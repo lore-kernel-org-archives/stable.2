@@ -1,79 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797308468;
-	b=CQE1PbTRPxuyZSHLoK3iJO/IqTWpZhoNYiYG9UpOx/vhtNpxVr4eMTB8uRNPsjYb10Op
-	 i5RtVkg81K37LJaG0OuBxprSUwJHwsFSUkuSEOntGVNREvFHiT/KLAM3yETPsGnEvmpQp
-	 JNP3/1o8JDdra/uRTHmtBiqyRvk+QYky0uZitPKx+NR7SgVEh6vIDSyZo9n1wX0Jri+jH
-	 amwktRuOLaqC9TNMmNdWoLNdfHMVuiwZKLWUR6Z0A/F27cBsbjcq49a5QLUVQEygcGgl1
-	 b9sbhcWMajA3m0YKD3PgrtkizHoAD431uIFWISXsgadzb2bJcRe3cm15hMS/gZ0RxSg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308468;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dF+1rkgQmB0unpWHbLTwXWKRR/jSvG5fBfdL8emC7HM=;
-	b=lfb2cIW9eQR1uFWVE0/BLJnmiQNwU6D2b6EAkXCDkR9sFJOyQ9hmeR5ggZ8GRtqeWRay
-	 Y3A8oHThAkq6ZiOSHtfvlx03/n9H5O0SyjBTyhTrokXb8yLTgdK71GMe66j08NNfW7PT4
-	 D7FMRcuCB/csmyQsb4H63XaiKpLqRp6B22v5as4EoPAOBmBFRJREAm7QkHMxVn56dPind
-	 ugRCjGJ+M9eRUe0GwOizi3L5nbxnhzNfQXOEK1hT9e+JIquBb4lN1O85YNKJXm3xfft/2
-	 Sldk2DZ7nEP5yCq3WxRz0gwG7vUWHXXhiHPb1o3PXtcRmNClx0Cm7ageyvQCmIJNfSA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjTUDxex;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797308649;
+	b=aAjtxO0ChO/q5mTq0kjTpJgvllntN7dUxytezq47bJkRpmvs1PzZzkaJbYOG60UsIJ1x
+	 S9Rx4wbFqhgjxS1lEokE+RJ3uCAI9hNJh2b9dsR6c3dKcsgDsvU8V9SqRJdPadKmFmg2h
+	 IGxi4djaX9w6WrHdgMbgE+9N0jq6L/6zn8qj92Gm1Axb4a8FKoJp4lyUgccHRv2JtYYFX
+	 tr0PmVxiONRMQiuI36UeOCP0UqPqBC41meBGqCrs5Jliq2Sd1qtOa6bmSY637hlxtydO5
+	 aBPIAKWdGvdcfHYPrybJrudw5m+TZThlKXJx+Dc+n8QIABot/eXHvdgdCdb8S8PDyQw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308649;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=+9z4iuZjJFkqZehrSaYt9C/cNhpWG++CmmOQy2zTGfU=;
+	b=3oBr3BunH8Vbw/zrCwlUYZx8FIi9qX7iPx/uVSmu7tAA4XKuvLz0pbODyA6OuSOZFdHp
+	 KTsxjH53ekM6xOcwXYMWKPgpPI49wFtyCvj132LKAh4jp5rjaF3a13CxchBd9HJYJnRjd
+	 k/NTL4RsPyMhhxGPU2UjtHObTBMW6JEOqmFz7IyG8+BgQIAKXqIlEO4vPJHA8Sh1+l2B5
+	 lhAZMOIpdrHjYuBQBn7BEjUFl2dpSaGmyRi4f0YsZ4Vn0aSbak+wMHRopZHtKXBvN4SXU
+	 ERgrdqD/AS9xCP0d/jqpeOvy7eec7/vqMqvElzFLtz2h/Bj1QzRpGyAEDS8Xu8NiUPA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=e8TzLjgM;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B14606A31D;
-	Tue, 15 Dec 2026 04:21:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25CFE606A31D;
+	Tue, 15 Dec 2026 04:24:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OjTUDxex
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797308468;
-	b=TYsYlX97pTHjJWlJ7RSeCAyyBt3FpmShuGskRBr5fqgaHulyXnF/2Md5HGSOF61SRFY5
-	 RXIiQEPmWGuF4sQiVVPY7VUxpBqqADUunmFnQaIBxm1V+1GtVLT831Yc51t9ybvuen4ec
-	 XKYbVywj17x3bGhwrsIwIBiSU07qEqYEt0ubcTlLYL9J753VqNS2mZaU89MTfo/FlRAFw
-	 y0f58N40rZCVo5Woio65Y2sH1ybdHlwSMHc21ZdyLvljk9yxbF0kD8eMxbwMUE92IDnO5
-	 NOf0xPu3jy27lbfRTaDeTUzRpIIjR6dGHixjdeMKWftiw2pnw8zsZ7iX/0WOUUMNkdg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797308468;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dF+1rkgQmB0unpWHbLTwXWKRR/jSvG5fBfdL8emC7HM=;
-	b=07TnqPzNwDAxmlqHj1BEJW7njlHJqg9odh8XFKTANaTbc4nl9h9vHni7dMtEm+bjQx1h
-	 DuRR94zX748XaClbHeRBBzziM1Q4uhmEjk2mstwxNQkTa+/PVQjKuPloERVagfpnwbLY8
-	 G8i5DQzfrhjwvpDj7cq49vCXVzLYSMhKsbFOrfbkPdApJe1ruu3EaqYx71v14k22pwlTc
-	 W7RQy0ySJJNG9kpxYZ+SF92cF4IoRV9RpCup6auuXgo9pbXPvmQgPImmgo2jBp9hRAQ9j
-	 O9lgB6PmQwS9v41DKeuUUYs6fsYlqpFYwKbvYxpHhlqlV+aVa9kimBU6lQPaNHI/orA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C2D2D1F00936;
-	Tue, 15 Dec 2026 04:21:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308468;
-	bh=dF+1rkgQmB0unpWHbLTwXWKRR/jSvG5fBfdL8emC7HM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=OjTUDxexfrwY/16UBNzKjoVXVFCFr8iOvmDq6JSd73FnghI4zRlY3TXEFAGQjkk75
-	 gEP+g3b0UUQYbiIg19W4k3TCsIa1WmNqFigr6hgeBZsw+S0I0VMp1M4apS5wovM4Bw
-	 v2Je2tSEWyBf0GQsZaWcqqgS4Ihdl7C1m9HSMJ8TDum5T3ulHI4Snqt2szFMD5AtUC
-	 s0Iaw6tc48rLY2ET6WWzCK8cRKGcD88uZHxCa+MC6VTgWCztdrjgTTm2drSvP/++kw
-	 aAxjUWPTtagQWaCTZs3UhwD04VqFfoZSxfm1Ecm7sQByhz9rI8lirHIrFY7VP2sqaQ
-	 xvSoVvZS1emAA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2412853F73;
-	Tue, 15 Dec 2026 04:21:07 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 11:21:07 +0700
-Subject: [PATCH] drm/i915/userptr: Fix sg table size for objects of 4 GiB
- or more
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=e8TzLjgM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 812071F00936;
+	Tue, 15 Dec 2026 04:24:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797308648;
+	bh=+9z4iuZjJFkqZehrSaYt9C/cNhpWG++CmmOQy2zTGfU=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=e8TzLjgMc1TcW3Jy/pZv6UVUZoq5qmrNPitvv6yqLEz6D5NzEflM7c8KiANBYc1VC
+	 qY6vq0lf5+nzyBZ8L4cNUG6BsXpk6WYvMaOnkxPMrfN02GIdwqlZlsYmazcL/HKlHU
+	 r420Cgze1sfYf6IXSW4RyT/zTNMcsFUvKEqArMWk=
+Date: Mon, 14 Dec 2026 20:24:08 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,nphamcs@gmail.com,
+	mason@kernel.org,hannes@cmpxchg.org,david@kernel.org,alexghiti@meta.com,
+	alex@ghiti.fr,yosry@kernel.org,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261209194716.661271-1-yosry@kernel.org>
+References: <20261209194716.661271-1-yosry@kernel.org>
+Subject: + mm-zswap-avoid-oom-kills-during-zswap-writeback.patch added to mm-unstable branch
+Message-Id: <20261215042408.812071F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,87 +53,136 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-kbug-l3171-v1-1-b76978276693@gmail.com>
-X-B4-Tracking: v=1; b=H4sIADLAIGsC/yXMQQ5AMBBA0avIrDUxlWq4ilhUDQZBWkQi7q5Yv
- sX/F3hyTB6K6AJHB3te5gCMI7C9mTsS3ASDTGSGEpUY670TU4oaRZYr1NJYrYyBEKyOWj6/WVn
- 99ns9kN3eA9z3A6mZlXFuAAAA
-X-Change-ID: 20261215-kbug-l3171-695172ac75aa
-To: Jani Nikula <jani.nikula@linux.intel.com>, 
- Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>, 
- Tvrtko Ursulin <tursulin@ursulin.net>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Nirmoy Das <nirmoy.das@intel.com>, intel-gfx@lists.freedesktop.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797308466; l=1975;
- i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
- bh=PBUfCn3X/xIsjJDszctUb0wOEA/CFF1ju8cpH8SSjYg=;
- b=H4rXgJ9YNSSgf4Gh/1P34Hs4xPeIqD5dbVm/43UPwDCH1oCGgtaZ2fp9BMjDu5KOGNsfTqmmK
- CdPq69W4mFZApa/jWFcUvfESSK5Y0sQ0K6NMVONRgdzxXTBB5Hzo2dB
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
- auth_id=1820
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
 
-i915_gem_userptr_get_pages() computes the sg table size as
-num_pages << PAGE_SHIFT in 32 bits, which wraps for userptr objects of
-4 GiB or more. The sg table then covers less than the object: the GPU
-mapping is wrong, and page lookups near the end of the object walk past
-the end of the table. Widen num_pages before the shift.
+The patch titled
+     Subject: mm: zswap: avoid OOM kills during zswap writeback
+has been added to the -mm mm-unstable branch.  Its filename is
+     mm-zswap-avoid-oom-kills-during-zswap-writeback.patch
 
-Tested under KASAN on the i915 mock device in a KVM guest with userptr
-objects from 2 GiB to 8 GiB: at 4 GiB and above the unpatched kernel
-hits a slab-out-of-bounds read on the last page, while the patched
-kernel matches every page and passes i915.mock_selftests=-1. Built
-cleanly on x86_64 and i386 with GCC and Clang (W=1).
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/mm-zswap-avoid-oom-kills-during-zswap-writeback.patch
 
-Found by a static analysis tool.
+This patch will later appear in the mm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-Fixes: c3bfba9a2225 ("drm/i915: Check for integer truncation on scatterlist creation")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
----
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/gpu/drm/i915/gem/i915_gem_userptr.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/gpu/drm/i915/gem/i915_gem_userptr.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
 
-diff --git a/drivers/gpu/drm/i915/gem/i915_gem_userptr.c b/drivers/gpu/drm/i915/gem/i915_gem_userptr.c
-index 043095f93ac6..fa709b1030e0 100644
---- a/drivers/gpu/drm/i915/gem/i915_gem_userptr.c
-+++ b/drivers/gpu/drm/i915/gem/i915_gem_userptr.c
-@@ -123,7 +123,7 @@ static int i915_gem_userptr_get_pages(struct drm_i915_gem_object *obj)
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
+
+------------------------------------------------------
+From: Yosry Ahmed <yosry@kernel.org>
+Subject: mm: zswap: avoid OOM kills during zswap writeback
+Date: Wed, 09 Dec 2026 19:47:16 +0000
+
+Zswap writeback allocates a folio in the swap cache, decompresses the
+previously stored page into it, and then writes it out to the backing swap
+device.  The allocated folio is charged to the memory cgroup that the page
+was originally swapped out from.
+
+As the folio allocation uses GFP_KERNEL, the allocation can trigger the
+OOM killer if reclaim fails.  This could lead to an idle cgroup getting an
+OOM kill somewhat randomly due to a task in a different cgroup invoking
+zswap writeback.  This is possible in the limit-based writeback worker as
+well as non-reclaim shrinker paths like drop_caches, which unlike normal
+reclaim do not run with PF_MEMALLOC and therefore do not force the cgroup
+charge.
+
+Use __GFP_NORETRY | __GFP_NOWARN when allocating a folio in the writeback
+path, similar to readahead_gfp_mask(), to avoid invoking the OOM killer. 
+To avoid the LRU walk hammering on memory cgroups that hit their limits,
+return LRU_STOP from shrink_memcg_cb() to stop the walk on -ENOMEM.
+
+zswap_writeback_entry() currently mistakenly returns -ENOMEM if a zswap
+entry was already invalidated, which would unnecessarily halt the LRU
+walk.  Return -ENOENT instead.
+
+Link: https://patch.msgid.link/20261209194716.661271-1-yosry@kernel.org
+Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instantiation")
+Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Chris Mason <mason@kernel.org>
+Suggested-by: Nhat Pham <nphamcs@gmail.com>
+Reviewed-by: Alexandre Ghiti <alex@ghiti.fr>
+Acked-by: Nhat Pham <nphamcs@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Alexandre Ghiti <alexghiti@meta.com>
+Cc: <stable@vger.kernel.org>
+
+ mm/zswap.c |   23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
+
+--- a/mm/zswap.c~mm-zswap-avoid-oom-kills-during-zswap-writeback
++++ a/mm/zswap.c
+@@ -1091,8 +1091,14 @@ static int zswap_writeback_entry(struct
+ 		return -ENOENT;
  
- alloc_table:
- 	ret = sg_alloc_table_from_pages_segment(st, pvec, num_pages, 0,
--						num_pages << PAGE_SHIFT,
-+						(unsigned long)num_pages << PAGE_SHIFT,
- 						max_segment, GFP_KERNEL);
- 	if (ret)
+ 	mpol = get_task_policy(current);
+-	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
+-					 NO_INTERLEAVE_INDEX);
++
++	/*
++	 * Avoid OOM kills, reclaim will fall back to other memcgs or using disk
++	 * swap if possible. Otherwise, an idle cgroup at its limit can be
++	 * randomly OOM killed from writeback.
++	 */
++	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL | __GFP_NORETRY | __GFP_NOWARN,
++					 BIT(0), NULL, mpol, NO_INTERLEAVE_INDEX);
+ 	put_swap_device(si);
+ 
+ 	/*
+@@ -1118,7 +1124,7 @@ static int zswap_writeback_entry(struct
+ 	 */
+ 	tree = swap_zswap_tree(swpentry);
+ 	if (entry != xa_load(tree, offset)) {
+-		ret = -ENOMEM;
++		ret = -ENOENT;
  		goto err;
+ 	}
+ 
+@@ -1230,9 +1236,9 @@ static enum lru_status shrink_memcg_cb(s
+ 	 *
+ 	 *    Temporary failures, where the same entry should be tried
+ 	 *    again immediately, almost never happen for this shrinker.
+-	 *    We don't do any trylocking; -ENOMEM comes closest,
+-	 *    but that's extremely rare and doesn't happen spuriously
+-	 *    either. Don't bother distinguishing this case.
++	 *    We don't do any trylocking; -ENOMEM comes closest (e.g. when a
++	 *    memcg is at its limit), in which case retrying immediately is
++	 *    unlikely to help and the walk is stopped.
+ 	 */
+ 	list_move_tail(item, &l->list);
+ 
+@@ -1259,10 +1265,15 @@ static enum lru_status shrink_memcg_cb(s
+ 		 * Encountering a page already in swap cache is a sign that we are shrinking
+ 		 * into the warmer region. We should terminate shrinking (if we're in the dynamic
+ 		 * shrinker context).
++		 *
++		 * Also stop hammering if the allocation is failing (e.g. hit
++		 * memcg limit).
+ 		 */
+ 		if (writeback_result == -EEXIST && ctl->encountered_page_in_swapcache) {
+ 			ret = LRU_STOP;
+ 			*ctl->encountered_page_in_swapcache = true;
++		} else if (writeback_result == -ENOMEM) {
++			ret = LRU_STOP;
+ 		}
+ 	} else {
+ 		zswap_written_back_pages++;
+_
 
----
-base-commit: 508ef3a1c389c1e24eb9a96d673bc09297527d2c
-change-id: 20261215-kbug-l3171-695172ac75aa
+Patches currently in -mm which might be from yosry@kernel.org are
 
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
-
+mm-zswap-rename-mem_cgroup_zswap_writeback_enabled.patch
+mm-zswap-add-folio_memcg_zswap_writeback_enabled.patch
+mm-zswap-avoid-oom-kills-during-zswap-writeback.patch
 
