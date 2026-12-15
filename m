@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357077;
-	b=EYIdWSr71vl/zAVo+zFFO3PVmVTqXhBw4CYvzDlZnvzaYCVZwB6+Aqx6T5x3A49wrAtc
-	 JKYINkV4AMpGRJzTWKGjWn8K1mGFBpSR14nPbQ7ZQzn0xYwGpo/ZUDN6xEGkTVAiwhOc2
-	 c8kDHqhPxB05GfDzDQf3S3jr8+DIwYNV0gXhTvcQCgE9BKhpCBM7CLIhe5DpmUKetnyjY
-	 hGJrhCXju80S/UGmU90uKY542EkGU6VDMSs9H+916Y+adqPcHiBUj5nK5RSwSRBB4DP+J
-	 be3iLlcjZAh3qm3dPJP+phKirG7jqLvJefIkh1/QHZ02B0Aq8xwBVR3lCWGpDjaSUmw==
+	t=1797357108;
+	b=r7H9rbIVMUoQ1eJwDMcipwss/uJiTpytKZlRRtUPX19TkNMo9IyxqiNshhq/QJZmO+98
+	 aITQLBjelWlEY2pubZQxmgJFm94jM3qyzRgDX4ux5bysAd6jKbitMkaBefCD4T/khjQm3
+	 +gpxrDQAeYhRVAk8rFVbMtRJNa/ejpVbRP6JXFlj73e8ZmcKocjjw0w2O4CzpUGSX1cVq
+	 TfDwBiPI5nK9UCY3UN7A7agca0d+F0zaLe9oGVW4afexeZmJYN+AjB5AaUS97HepRoo4/
+	 WheBnOBw4vIYOh/i4xG9soFk/9v5osYq62c5VhPU59EoTxEoLWQeo1VBTm4BIg+PmCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357108;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ds/8n4eSSAeNDnrQjHDmEFfN4K1lIcz1w2EPeQsD/3U=;
-	b=qDOTsajfwF9QuvjyMvFcIJX1+9USg4erlXrBthC8jcergxhJJd8fk81cqndrmVBbmoLV
-	 ZkXUaz3ArY+VKDTz526VqxODqUZUQIwckufar0XToFK9mCd6EmE5GW6vNGeXQAO0otf82
-	 bm2zOm3MVrOCsG6lHD/wP0dR0ckgAmHpPCINWjpm5OF4KII9+/2p9aLrp1ewY3djOQDPm
-	 8HD+azali//5xfIDlm7+OPPu7SYI55EU9v/58HRrSa4rTJrpWGgtvA8wv+9QGRyad2fH3
-	 shV3RscrUFJz5eMwfkzxHyfI1lhyDWyxr3RTW9mVBUVGZ3SiS8EHkuenUHJvCoj5AAg==
+	bh=F9H/YKMX3jx1dlBk+tXSIE9KTu3rc1lPK7rH8r9RRyk=;
+	b=yL6kEsZ2mCyJs4qQrIR+ZKVNwO9gJyH16GpUbMOWUKRZaa0X3r0OHU7IXT+hbiBGnkFz
+	 sD/PXmxb9dGIavC9hKczezwNBpMqKMaQsLoyRiQjchuEDc835PFCPq1nmKQswL5xHgXVz
+	 A7ipCERWMMSAKetECpNIj/gbF7CPGRGe2OOjxm3PIV2JYQzQ4V9Zgxpja2BT2+UWwxB2q
+	 FKwkJR1ReMXkqPZ46M6AzbSWHOkO+VcANgm73TEemmWaq21pgp3E763cWf8N+k8UaoN7C
+	 7wd8wMaa3b36wWvI//QMhdmEm7a9n1E237H7fAkqmoofVp3FOwCUap0FkLGuNLD9u6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtKXs6rg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWKdFthF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3D10606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:51:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 172FC606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:51:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtKXs6rg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0706B1F01565;
-	Tue, 15 Dec 2026 17:51:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWKdFthF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58DE91F00936;
+	Tue, 15 Dec 2026 17:51:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797357077;
-	bh=ds/8n4eSSAeNDnrQjHDmEFfN4K1lIcz1w2EPeQsD/3U=;
+	s=k20260515; t=1797357107;
+	bh=F9H/YKMX3jx1dlBk+tXSIE9KTu3rc1lPK7rH8r9RRyk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TtKXs6rgjlhpUMUg5jic+zyqHEFqZEeWfDjx64sxHv6AV7lO//mOpcg+liWxmT/gz
-	 wXpawfbZxvdGI0/mUgbBNJIApwnv23oyZ2e1243uHpAf5vrM6QaGleAQLlRi5qXuWi
-	 jrrfvCmIVcc3z6PcrRrloxcCBlPpqQ03MQ27qBYkC6rex75gvati8OQRaqxHe9xvH+
-	 WUEr/YCQgXW3fM1oohRNGvmqyUzTW3Bo2f++TxqxGwDsM+VEoWHNjIHwCypXAlYgbo
-	 enSW0VAi+RqNtyi3ZQ0lHVAg4Z3vfJi8bTUwZrToueJM8xcpg8mDmGodyoaxNO9LBX
-	 AWRzIXUUIg8Xg==
+	b=CWKdFthFKyMHdcy1EFGg8sBsRlM9TDm3JCDqCkGyXsqa/rTIkHuXmK+1Df0FNU1+P
+	 2tqRdq+AkfdCe6iHOUm08LjVslMsx98CEn6GPbWher+qBAiSiRx83BwbyJeIUczRKY
+	 qrfcZ6AVyDblpChvK4Be+Jr/C9weQw+Zn0DdloE9gpOcujasJfD9vteeyBdQpJplbX
+	 eWz95+XctfldXnbdQST3Tvp3a8JbPum30cnBY93RRyYcjNzFYo1kb9gW4EgDrf2aWS
+	 IbL2L5xvorz3FK7Vr5N7LaIi8AwqTWaaszptMFLgSe5C+7cHD555+akpXZYCbK70b7
+	 0rQxEbz7IEvmw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Wentao Liang <vulab@iscas.ac.cn>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	stable+noautosel@kernel.org,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 4/4] memory: atmel-ebi: Disable SMC clock on probe failure
-Date: Tue, 15 Dec 2026 12:51:13 -0500
-Message-ID: <20261215175100.1230161-4-sashal@kernel.org>
+Subject: [PATCH 7.3.y 1/2] udp: fix auto-selected port colliding with an existing SO_REUSEPORT socket
+Date: Tue, 15 Dec 2026 12:51:45 -0500
+Message-ID: <20261215175119.1240731-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215175100.1230161-1-sashal@kernel.org>
-References: <2026121533-sandpit-contently-d72d@gregkh>
- <20261215175100.1230161-1-sashal@kernel.org>
+In-Reply-To: <2026121504-tableware-shadow-1881@gregkh>
+References: <2026121504-tableware-shadow-1881@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,97 +62,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-[ Upstream commit c3cc990de568e949bf6a3cc93c8950bc1bd58dc1 ]
+[ Upstream commit 20d020a075366d201fc95001dc5b6cb92cb04195 ]
 
-Unprepare and drop the SMC clock reference, if probe fails to avoid
-resource leakage e.g. during probe deferral.
+Observed with two independent servers in the same process:
 
-There is no remove() callback, presumably on purpose so only error paths
-are handled.
+  fd1 = socket(AF_INET, SOCK_DGRAM, 0);
+  setsockopt(fd1, SOL_SOCKET, SO_REUSEPORT, ...);
+  bind(fd1, port 0);          /* got 40000 */
 
-Cc: stable@vger.kernel.org
-Fixes: 87108dc78eb8 ("memory: atmel-ebi: Enable the SMC clock if specified")
-Reported-by: Wentao Liang <vulab@iscas.ac.cn>
-Closes: https://lore.kernel.org/all/20260917101623.2146392-1-vulab@iscas.ac.cn/
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-8e236c81-01b2-4274-a213-11c3f31acfc2
-Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261030152405.281376-2-krzysztof.kozlowski@oss.qualcomm.com
-Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+  fd2 = socket(AF_INET, SOCK_DGRAM, 0);
+  setsockopt(fd2, SOL_SOCKET, SO_REUSEPORT, ...);
+  bind(fd2, port 0);          /* got 40000 as well */
+
+Both sockets end up on the same port and join the same reuseport
+group, so each of them takes part of the other's datagrams. The same
+port sharing happens with SO_REUSEADDR, without the reuseport group.
+
+udp_lib_lport_inuse() keeps the reuse rules when it scans for a free
+port: a socket with SO_REUSEADDR set, or one with SO_REUSEPORT and
+the same uid, is not a conflict, so its port is never marked in the
+bitmap and the scan can hand it out again. Those rules only make
+sense when the user asks for a specific port. bind(0) wants a free
+port and has no way to know whose port it lands on.
+
+TCP already does this: inet_csk_find_open_port() passes relax=false
+and reuseport_ok=false, so the scan treats every port in use as a
+conflict whatever options the sockets have. Commit aacd9289af8b
+("tcp: bind() use stronger condition for bind_conflict") did it for
+SO_REUSEADDR and commit 0643ee4fd1b7 ("inet: Fix get port to handle
+zero port number with soreuseport set") for SO_REUSEPORT.
+
+Do the same for UDP: ignore both options during a scan, keep them
+for an explicit port.
+
+This changes bind(0) for SO_REUSEADDR sockets once the port range is
+full: it used to share a port and now fails with EADDRINUSE, like
+TCP. Sharing a port on purpose when the range is full is a feature,
+TCP has net.ipv4.ip_autobind_reuse for it, off by default. UDP can
+get the same knob later, this patch only fixes the scan.
+
+Fixes: ba418fa357a7 ("soreuseport: UDP/IPv4 implementation")
+Cc: stable+noautosel@kernel.org # bind() behaviour change
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20260928023145.301855-1-jiayuan.chen@linux.dev
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: d77700039d09 ("udp: only quit inuse scan early on identical SO_REUSEPORT sockets")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/memory/atmel-ebi.c | 27 ++++++++++++++++++++-------
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ net/ipv4/udp.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/memory/atmel-ebi.c b/drivers/memory/atmel-ebi.c
-index 00ea70214b00c..d200f805eca52 100644
---- a/drivers/memory/atmel-ebi.c
-+++ b/drivers/memory/atmel-ebi.c
-@@ -562,7 +562,7 @@ static int atmel_ebi_probe(struct platform_device *pdev)
- 	}
- 	ret = clk_prepare_enable(ebi->smc.clk);
- 	if (ret)
--		return ret;
-+		goto err_put_clk;
+diff --git a/net/ipv4/udp.c b/net/ipv4/udp.c
+index de87f6f021a2d..25592d23cb3ed 100644
+--- a/net/ipv4/udp.c
++++ b/net/ipv4/udp.c
+@@ -139,25 +139,26 @@ static int udp_lib_lport_inuse(struct net *net, __u16 num,
+ 	kuid_t uid = sk_uid(sk);
+ 	struct sock *sk2;
  
- 	/*
- 	 * The sama5d3 does not provide an EBICSA register and thus does need
-@@ -572,14 +572,16 @@ static int atmel_ebi_probe(struct platform_device *pdev)
- 		ebi->regmap =
- 			syscon_regmap_lookup_by_phandle(np,
- 							ebi->caps->regmap_name);
--		if (IS_ERR(ebi->regmap))
--			return PTR_ERR(ebi->regmap);
-+		if (IS_ERR(ebi->regmap)) {
-+			ret = PTR_ERR(ebi->regmap);
-+			goto err_disable_clk;
-+		}
- 	}
- 
- 	ret = of_property_read_u32(np, "#address-cells", &val);
- 	if (ret) {
- 		dev_err(dev, "missing #address-cells property\n");
--		return ret;
-+		goto err_disable_clk;
- 	}
- 
- 	reg_cells = val;
-@@ -587,7 +589,7 @@ static int atmel_ebi_probe(struct platform_device *pdev)
- 	ret = of_property_read_u32(np, "#size-cells", &val);
- 	if (ret) {
- 		dev_err(dev, "missing #address-cells property\n");
--		return ret;
-+		goto err_disable_clk;
- 	}
- 
- 	reg_cells += val;
-@@ -603,11 +605,22 @@ static int atmel_ebi_probe(struct platform_device *pdev)
- 
- 			ret = atmel_ebi_dev_disable(ebi, child);
- 			if (ret)
--				return ret;
-+				goto err_disable_clk;
++	/* With @bitmap we are scanning for a free port: every port in use
++	 * is marked, whatever reuse options the sockets have. Without it
++	 * we are checking a specific port and honour the reuse options.
++	 */
+ 	sk_for_each(sk2, &hslot->head) {
+ 		if (net_eq(sock_net(sk2), net) &&
+ 		    sk2 != sk &&
+ 		    (bitmap || udp_sk(sk2)->udp_port_hash == num) &&
+-		    (!sk2->sk_reuse || !sk->sk_reuse) &&
++		    (bitmap || !sk2->sk_reuse || !sk->sk_reuse) &&
+ 		    (!sk2->sk_bound_dev_if || !sk->sk_bound_dev_if ||
+ 		     sk2->sk_bound_dev_if == sk->sk_bound_dev_if) &&
+ 		    inet_rcv_saddr_equal(sk, sk2, true)) {
+-			if (sk2->sk_reuseport && sk->sk_reuseport &&
+-			    !rcu_access_pointer(sk->sk_reuseport_cb) &&
+-			    uid_eq(uid, sk_uid(sk2))) {
+-				if (!bitmap)
++			if (!bitmap) {
++				if (sk2->sk_reuseport && sk->sk_reuseport &&
++				    !rcu_access_pointer(sk->sk_reuseport_cb) &&
++				    uid_eq(uid, sk_uid(sk2)))
+ 					return 0;
+-			} else {
+-				if (!bitmap)
+-					return 1;
+-				__set_bit(udp_sk(sk2)->udp_port_hash >> log,
+-					  bitmap);
++				return 1;
+ 			}
++			__set_bit(udp_sk(sk2)->udp_port_hash >> log, bitmap);
  		}
  	}
- 
--	return of_platform_populate(np, NULL, NULL, dev);
-+	ret = of_platform_populate(np, NULL, NULL, dev);
-+	if (ret)
-+		goto err_disable_clk;
-+
-+	return 0;
-+
-+err_disable_clk:
-+	clk_disable_unprepare(ebi->smc.clk);
-+err_put_clk:
-+	clk_put(ebi->smc.clk);
-+
-+	return ret;
- }
- 
- static __maybe_unused int atmel_ebi_resume(struct device *dev)
+ 	return 0;
 -- 
 2.53.0
 
