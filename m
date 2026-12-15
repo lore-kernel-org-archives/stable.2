@@ -1,58 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343494;
-	b=xzbpIgI2uDyCh8ZlgLX1FHX1To17vmJw/6EIwHNZ+5yZtO7zfpXI85bYj6p/oSAtHz3T
-	 j7Kpw//MDYAEBlfrFhLZn3mbvcAzgBptv+8EGHGmPMv87gfgxZdBgqo+8HgyYZBaB1xUv
-	 5huS35bpzfXzGU8HT51TRJixWWvBcheygPn5IMg/7fplV4+TpSlD0AMkBtdh9rc4deEPU
-	 R9A8BmIvwkCk1ohQmjp5pXVfdNjBq7s53FKEaVMY6xexILqWrrJ+B1E2durAjQHyfHLTV
-	 nvdgTnL85/zJVyR/hqj8DWafGy963bb0cVOEEOxmlKfFc0cVM0KiW485K/nI4XGBKTg==
+	t=1797343566;
+	b=Y4Th2PVR1buzs+0yIzOM23SXdx/LHnXck5CDr/JdOOB5oYfXbyKCuHtZAajKFDdGzswK
+	 np7EWkc4wKeLS/VdwqiVL9ZRFCNfgv9PZm+LKo68b3T6rs5ZPmRur+lrSQ1/pk5YM694a
+	 Jjg8yC5AfN1z5gr03/yg8VmSw/Qt31VrCsYhpAkrPXIfQ71ol6o8hQ1Uv8z4Lab5SLFtE
+	 Jlfvw0vWh+IKm6VSGnV/OW4sXk6YVdKKANEB+gr7K4LFKle0uYGzsEhye3/Bwrs2mxsIy
+	 /u72NeTJ9X4EdaP7FlTlnEoRQPkM7Z7Klnfrd4ok/SWKaX2p/lxsks9fRx+2kTijcAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343494;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=gBU2Ifm3aotSrdc0WZAk/0ZUEI2IuHn/OdzZDNW3qOI=;
-	b=Cee8bP459GNxjJ3bCGwH5PUwym9bo9gEqmLG6byjjWjKW0ej7vaNa7YUT2L0yQ/Td/QX
-	 IuFW6heidPQ7ianvA5YM+l2YUzD2pSyLl7CmX2KMPjjWP4Kb6DF8yvmkOnRuLxMz1DxpM
-	 Db4EDcvug6TotP9Jp4h9m4+EkWLeXCPGChcOraSC66AHjG3KCseB2m9HxTPPnubuNoAIg
-	 sCvaFTooGa9IEspdBKJTKO/twXDT7Mk2Wboh0k8QyoBtuabpZj9huc6TKiWGswYtwVkFS
-	 t8GYpYqi7QVQbBeQw8JDfon3MEteq8FKIdxiBuKnyGsZuBaaiwuBJSEgLi07dzjfmzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343566;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=uDlnPfSzFlFZk8NtQ7t1drnD0s/j0qp+G9vq3ELQR2w=;
+	b=IzHijG7tLPFHH5PiHkgVl+jsbhKam2uqesydj65E5nWlg1KtBQiB6Mr0E/KCoQwrdi+I
+	 s73HfTosc3KQEfCI3Qroj8aDc1VbVRFn07I0xTUEgknbSWmQxU6jvNjm1W5qHIcFKfJI7
+	 AO0PIfMMmVLuUWrSdEnZq6TdEpsWsfGZhn10+VWmNw9GfdurdwY1Ns2a4CnDqTCitPD8w
+	 z/8Hpgk1kWA5dAa4SPiec1yoGhshYs7C/36huop7xnfBzbpX7pBXkrvVIPLgSagrnoXKV
+	 3dBJJtDeAYLjM1QklGYJbOiVnAeCeAYkHsh++pp3uwV9GE/ELiOTe5YI3KuqC0tmeig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcGiu+qw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94501606A32E;
-	Tue, 15 Dec 2026 14:04:54 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=f4t244YR;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4A0E5606A31D;
+	Tue, 15 Dec 2026 14:06:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A0E5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcGiu+qw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8C9C1F01564;
-	Tue, 15 Dec 2026 14:04:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343494;
-	bh=gBU2Ifm3aotSrdc0WZAk/0ZUEI2IuHn/OdzZDNW3qOI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=DcGiu+qwRqAMradEa/LAcPOgmI/CtwnaK2NDP9tsUFHugurj/mXV1bsDRe4XCBBUa
-	 97yKwxKmkn7dzurUVf50tE3iIHs7GJ/sNrrfRblDv4F5IR2PC4v2DEG1mCigh3+6mJ
-	 m3JsZgEpZuQ4dgHTR8hpzCNNlLfO6h728Z8BnlwGwo/ut2hTIkbPGYEAd0h+cc2bIx
-	 UHMf4MsQGaynIaTeSpch0PAU+zN9/dsajmzAbIxeoV/wjKsxFnvoEZN29Q0Ae9770e
-	 ttBunuhvtPGJyyKy4PsVc1B5bcGd++auPhqxN2jQDvXli/DFU7vNJqZWwm5hWleANj
-	 qybLGLihC9FLA==
-Subject: Re: [PATCH net 4/4] ovpn: recheck UDP socket family before transmit
-From: netdev-bot+sashiko@kernel.org
-To: antonio@openvpn.net
-Cc: netdev@vger.kernel.org, sd@queasysnail.net, kuba@kernel.org,
- pabeni@redhat.com, davem@davemloft.net, edumazet@google.com,
- andrew+netdev@lunn.ch, ralf@mandelbit.com, stable@vger.kernel.org
-Date: Tue, 15 Dec 2026 14:04:53 +0000
-Message-ID: <179734349339.3136.2817664099477785453@kernel.org>
-In-Reply-To: <20261214135827.1480856-5-antonio@openvpn.net>
-References: <20261214135827.1480856-5-antonio@openvpn.net>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=f4t244YR
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB64A497;
+	Tue, 15 Dec 2026 06:06:02 -0800 (PST)
+Received: from [10.0.138.98] (LRYFGMQP07.cambridge.arm.com [10.0.138.98])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A1B8A3F628;
+	Tue, 15 Dec 2026 06:06:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797343565; bh=vsJLYauaUJT6JdeZgSwTgrLEmzkHXlIIJXs8mBt6gfI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=f4t244YRAThZzvpsou01EbuzscV4m/bAQipJlZHZ8EEFnC9UdZ9k7Z8Oowxm6AvOQ
+	 W6MILNUVbBcDzMITT3qyvYRyI+nmoeyvriTrRsj8/29/nSj3OkemO/U2goGhDlGH89
+	 p1btQ4lc4f6W6/eRhIR9qAtxeoNkqDHNt/UKeyho=
+Message-ID: <93e2a779-e525-4b67-ab3c-265ee3069a89@arm.com>
+Date: Tue, 15 Dec 2026 14:06:01 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,116 +53,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
+ CoW faults
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Dev Jain
+ <dev.jain@arm.com>, Linu Cherian <linu.cherian@arm.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Kevin Brodsky <kevin.brodsky@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
+ =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261215065636.3559103-1-linu.cherian@arm.com>
+ <20261215065636.3559103-2-linu.cherian@arm.com>
+ <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
+ <eb7e1ff8-c9e1-44c7-87e3-976ecbe333f1@arm.com>
+ <0e35f308-31e0-47fc-b2d2-45601d46209f@kernel.org>
+From: Ryan Roberts <ryan.roberts@arm.com>
+Content-Language: en-GB
+In-Reply-To: <0e35f308-31e0-47fc-b2d2-45601d46209f@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On 15/12/2026 12:11, David Hildenbrand (Arm) wrote:
+> On 12/15/26 11:07, Dev Jain wrote:
+>>
+>>
+>> On 15/12/26 1:42 pm, Ryan Roberts wrote:
+>>> On 15/12/2026 06:56, Linu Cherian wrote:
+>>>> Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+>>>> flushes pending TLB invalidations before installing a CoW folio, but
+>>>> uses flush_tlb_page. On arm64, that issues an invalidation with
+>>>> a level 3 TTL hint. This can go wrong if the old entry was at the L2
+>>>> level (block mapped).
+>>>>
+>>>> Use flush_tlb_page_any_level for this fault path, which defaults to
+>>>> flush_tlb_page for other architectures and flush_tlb_range for arm64.
+>>>
+>>> No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
+>>> implementation is wrong, or it is incorrectly spec'ed for this job and we must
+>>> use flush_tlb_range() for all arches.
+>>>
+>>> I was the one who added the optimisation to the arm64 implementation. From the
+>>> generic docs at Documentation/core-api/cachetlb.rst:
+>>>
+>>>   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+>>>
+>>>         This time we need to remove the PAGE_SIZE sized translation from the
+>>>         TLB...
+>>>
+>>> So my interpretation is that we can only use flush_tlb_page() when we know the
+>>> TLB translation is PAGE_SIZE. In this case we have no idea what might have been
+>>> there previously because we dropped the PTL before flushing, so we have to use
+>>> flush_tlb_range().
+>>>
+>>> I vote for changing this to flush_tlb_range(). Alternatively, if others think
+>>> I've misinterpreted the spec, then we should improve the spec and fix
+>>> flush_tlb_page() to conform.
+>>
+>> A PMD-sized pagecache folio can be mapped with a PMD-leaf when we read from a
+>> private-file mapping. A concurrent zap can come, then we write on this mapping,
+>> CoW will install a PTE mapped page.
+>>
+>> So we should use flush_tlb_range().
+> 
+> That's not a scalable approach. What if we had PUD-sized folios, should we zap a
+> PUD range?
+> 
+> Simply because of a corner case scenario?
+> 
+> There must be a better way ;)
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+I'm not suggesting the range has to cover the entire PMD/PUD. You only need to
+specify the PAGE_SIZE range, because that's the only bit you need to guarantee
+to clear:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+flush_tlb_range() spec:
+  ...after running, there will be no entries in the TLB for 'mm' for virtual
+  addresses in the range 'start' to 'end-1'...
 
-- [Medium] ovpn: cross-family RX float causes peer deletion in
-  ovpn_udp_output()
-- [Low] The comment in ovpn_nl_peer_modify() (drivers/net/ovpn/netlink.c)
-  is wrong once this patch is applied.
+flush_tlb_page() spec:
+  This time we need to remove the PAGE_SIZE sized translation from the TLB.
 
---
-
-ovpn: recheck UDP socket family before transmit
-
-This patch makes ovpn_udp_output() check the socket family against the
-peer remote family again before picking the IPv4 or IPv6 UDP transmit
-path. On a mismatch it drops the packet with -EAFNOSUPPORT and schedules
-peer deletion with TRANSPORT_ERROR. TCP now uses the same shared
-transport-error work item instead of its own deferred delete work item.
-
-> diff --git a/drivers/net/ovpn/udp.c b/drivers/net/ovpn/udp.c
-> index 055cdb1bee13b..b61df89453913 100644
-> --- a/drivers/net/ovpn/udp.c
-> +++ b/drivers/net/ovpn/udp.c
-
-[ ... ]
-
->  #if IS_ENABLED(CONFIG_IPV6)
->  	case AF_INET6:
-> +		/* IPv6 remote on an AF_INET socket: the peer floated here via
-> +		 * another socket
-> +		 */
-> +		if (unlikely(sock_family != AF_INET6)) {
-> +			net_warn_ratelimited("%s: peer %u: IPv6 remote, IPv4 socket\n",
-> +					     netdev_name(peer->ovpn->dev),
-> +					     peer->id);
-> +			ovpn_peer_del_transport_error(peer);
-> +			break;
-> +		}
-> +
->  		ret = ovpn_udp6_output(peer, bind, cache, sk, skb, key);
->  		break;
->  #endif
-
-[Severity: Medium]
-Doesn't this turn the cross-family float described in the commit
-message into a way for an on-path attacker to tear down a peer?
-
-The outer IP and UDP headers are not covered by the AEAD. By the time
-ovpn_aead_decrypt() runs, ovpn_udp_encap_recv() has already pulled the
-UDP header, and the associated data is only the OVPN_AAD_SIZE bytes of
-the OpenVPN header. ovpn_udp_encap_recv() then finds the peer with
-ovpn_peer_get_by_id() without checking that the receiving socket is
-peer->sock, or even that it has a compatible family.
-
-So someone who can observe one fresh DATA_V2 packet from the client
-can deliver its UDP payload to the other-family socket of the same
-instance before the original arrives. It decrypts fine and passes the
-replay check, and ovpn_decrypt_post() calls
-ovpn_peer_endpoints_update(), which installs an IPv6 bind on an AF_INET
-peer (or an IPv4 bind on an IPV6_V6ONLY peer) and sends a float
-notification to userspace. The next packet sent to that peer, which can
-be just a keepalive, then hits the new check in ovpn_udp_output() and
-ovpn_peer_del_transport_error() deletes the peer.
-
-With a same-family spoof the bind is fixed again by the client's next
-legitimate packet. Here the peer is gone and the client has to go
-through a full reconnect, all because of a single redirected packet.
-For the IPV6_V6ONLY case this is also a change in behaviour, as before
-this patch such a peer was not deleted.
-
-The TX check is still needed for IPV6_V6ONLY being set after attach,
-and dropping the packet is clearly better than the oops in
-ip6_dst_lookup_flow(). But would it make sense to also refuse the
-incompatible float on RX, either by ignoring endpoints of the wrong
-family in ovpn_peer_endpoints_update(), or by checking the receiving
-socket against peer->sock in ovpn_udp_encap_recv()? Or is tearing down
-the peer from TX the intended behaviour here?
-
-[Severity: Low]
-This isn't a bug, but should the comment in ovpn_nl_peer_modify() in
-drivers/net/ovpn/netlink.c be updated along with this change? The
-previous patch in the series, "ovpn: reject UDP remotes incompatible
-with socket family", added this comment:
-
-drivers/net/ovpn/netlink.c:ovpn_nl_peer_modify() {
-    ...
-		/* The socket is owned by userspace: make sure it can reach the
-		 * remote. An IPv6 remote on a socket without IPv6 state would
-		 * crash the TX path in ip6_dst_lookup_flow.
-		 */
-    ...
-}
-
-With the check above, ovpn_udp_output() returns -EAFNOSUPPORT before it
-calls ovpn_udp6_output(). That means ip6_dst_lookup_flow() is never
-reached with an AF_INET socket, so the crash that comment describes can
-no longer happen.
-
-The netlink check is still useful because it fails early and returns an
-extack error to userspace. Could the comment give that as the reason,
-so that later readers don't conclude the TX path has no guard, or that
-one of the two checks is redundant?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214135827.1480856-2-antonio%40openvpn.net
+I've optimised the arm64 implementation of flush_tlb_page() on the basis that it
+only needs to target PAGE_SIZE translations, and is therefore different from
+flush_tlb_range(addr, PAGE_SIZE), which invalidates translations of any size
+that intersect the page sized region.
