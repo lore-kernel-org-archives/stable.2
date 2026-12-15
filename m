@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355635;
-	b=1UGilXvamjfl+IFJCPobYljPIgdo1fO7N8y8MZWjsWptePDjlLrjRlnusDbSbjVnvJtZ
-	 2X+Ql0a/0oPzUoVjECZ14AHlL5zEQrhPuS/vEdjqx79bcWl24uZhkA2RKrehZ2N/lHfhq
-	 OHp7MM3YIfkRqsT2w5PObHJPNcp7/a+s3bw9Vw1pf9cYrto1QEEN8miBvjaYhlfCkIsvO
-	 dWL5gVFbMdHDiBoHFRCpBsFFDEOfGebDY9kFTaT/c9ABitNC9TRhOKd4LEXrOqai2+snr
-	 6vi0v7dmQ3qb//ks9qItrYECxHz9NtXxJMcknUpm75Ts98KLvA6KBd2z2JWNxBj98WQ==
+	t=1797355638;
+	b=SYaep0szOSu00njbeMgH/IQtWbM9WHPT7oMy6c2A6VDEfSVqkCoyqln89ZTi7h9MQw4b
+	 NnGHeUqiissOIqWgkM7QxzPR9bkKZ81g6p6WI8gy3O5iOUWCU9Lyl2Rpa/H6r27nUlYTh
+	 +NQkJ1+3j98Mh1r6ITuPur+2lYNYoleuTpaeAUpqwSzFQ1eRLAsaQ5IiYd8FHIVJgI483
+	 3yIsc7gKN1AmIU+AKwP741Mp5Y6QJOrS80cXVlJBPu/0m3b4dg1MBNuaFXty0jOBwWJ8l
+	 6mIzwuV3QyzZ0zb0wpPrLv7oSxZqVEbDF9Q61posYP5vSNp04eMNFhlunQMC7lHsybg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355635;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355638;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=AbtgvgJkDNB+S8BRmeJPZSMymb8R6azpfwupcW6s6sk=;
-	b=cu8I7g7NhMP/U7im/9flFZ13xwxY3M+7JU4ouy8RSzSolB8ODjlgac1Y+Otcmo/KC54J
-	 t6KaeMF5M9obxBt1dOuVRRalG6cQg5kZem/7Oiw50gyA6PthMSjP0spguPDIg317LJUXU
-	 DZWc10tFdprZYx/h+tX25KBBE6OVjluD5tBgsLB9Ya+6+CemmqhuYgpg+3lgdbhnPG6t3
-	 CL0s5fUhfOKz2tf++CbqSl2oOiQEt/VmwHhAX+p5UgMliP9n/JfS9kr+Rlj+MLW73iDzb
-	 tMn/vYEGUqgZymdDXp+OHsn3BJBqLgVouenaKhMZvYpuHEq7FyiXmKEkrJ+jyzMi9LQ==
+	bh=lf4pguiBaMUY5w64nbNnanEVsEQGuF7v1bYoIGG5+Fs=;
+	b=PNRKOniWi9g86S6uc5itvB8V4RP/DOQ/n8/hFcvHQ2AS8fkERXouJgoDKzVZz93+fis6
+	 tOGTC5c474KrFCDMZEhTYzbQOHQA09liXMYQACBwcI4WoMrkZOl75LjC43UyhzVO1C277
+	 WCcYV+SLTEn4NeLCuZYFQb4O7CaBZ4oiyH7Nb+gytUn/UfefLeMEvtOSqYroqDTrZP5+f
+	 r8ONwJq5Dd72qLP/FctGlJJoC0UyE/GW273SfUnVZ6aZFGoF/9+4qlsQJ1vt6wBNqmjkB
+	 8Q+Vw2qBpPqc+o3KtSXs+7BYrLytJ5hl1VvpQyp3T1esjFMv3KSztyZF3tLmBKh4lZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y8NKKT1d;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OfD4tV7z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E05606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E162F606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y8NKKT1d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1A21F00936;
-	Tue, 15 Dec 2026 17:27:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OfD4tV7z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E130B1F00936;
+	Tue, 15 Dec 2026 17:27:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797355634;
-	bh=AbtgvgJkDNB+S8BRmeJPZSMymb8R6azpfwupcW6s6sk=;
+	s=korg; t=1797355637;
+	bh=lf4pguiBaMUY5w64nbNnanEVsEQGuF7v1bYoIGG5+Fs=;
 	h=Subject:To:Cc:From:Date;
-	b=y8NKKT1dCs44Tc5yb6u7rrIAg+4/8uEBxIl2gbDuXvKpNEofxrQdoP6/KsHtmqkAX
-	 X/YjwgnoE1CMkAGLvej8qYen3lR2RTmbv+WC/gnF4xpm4FAhSSV7rP4TYlhb4jk4LE
-	 nLowJgkjLPB+BWbRF+NIv79gXCxktNJ2yexNIqPg=
-Subject: FAILED: patch "[PATCH] power: supply: core: fix use-after-free of supplier names" failed to apply to 6.6-stable tree
+	b=OfD4tV7zHsD5PmKH/mS1KleXHPok3svMmUP0mPkt+65S75k6F0lZ56o7XYd4Vljva
+	 6a3qKeoftNwBpEGpRLylNGcH2ML2QK9n9L94PIwXS66O3ZMp5CT9H0934rM8flupOl
+	 CRsxyH8pKC5dCLGv7+gTgI3rBLG66SzZC5jYe0FU=
+Subject: FAILED: patch "[PATCH] power: supply: core: fix use-after-free of supplier names" failed to apply to 6.1-stable tree
 To: andre.draszik@linaro.org,sebastian.reichel@collabora.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 18:17:31 +0100
-Message-ID: <2026121531-negative-chafe-e659@gregkh>
+Date: Tue, 15 Dec 2026 18:17:32 +0100
+Message-ID: <2026121532-ecology-recreate-82a6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x ae66bd41b86fd8f69950054d5de8c721550161da
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121531-negative-chafe-e659@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121532-ecology-recreate-82a6@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
