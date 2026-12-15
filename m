@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352135;
-	b=1z0KMLwxCk1DMC3H2Xl8D0zE5Oi0fM9bNJuTNywa6WITVJgdodPrYM+YdleYS7rpiMgQ
-	 XQNqDkd161hIq/XB/53usWd7jfQljzLo3Y1eiqu9zGcv6REEWEwhKxEOv8lfCJvAmA3nS
-	 /enWK3rUSR+pBIxb4QXZcSuFL55rFn6mYeQ2Tegw1fDh3rHFOKUBrESmYmq0mHTehchmG
-	 OI7ZDN/JxoiYXNvypDv2rtAaOoUF10z+rpHRD+zeBdelHZ4d8dHp9A6cLtpZdNWbRISwm
-	 VNNrz9gW8CkXUNSS/tZBd6OFTl4Bmlm1AqPfDYt1ZgG9ECRaEjRJYXgd6rMBGeCnAMg==
+	t=1797352167;
+	b=jWN8Gz/4YTOi1U0N1PR+g5iZOXMkgbYl7Y1Uy349dyzMoVq89TaNwdIXBclTDeWlSsre
+	 Ya+66nyro3MIy1yz/MWueGNMggFiTIDAorE8Gj03a03VlpuNWMFVQF3OqTaUzSppvnc+H
+	 10oe8fyK9ebCyeFSUaMVvC5jd0nPFziPhaHMAt0F//jQkS4daLg+SfBoUwdpo9Segmw91
+	 8/LbhEgIFyTXzZiTBzzvJp6I0jTqltMZzwLVnr8L5qQMH9Q+0/lkbOw7dwFJJbOSw1L6Y
+	 +ZwJZbMfmXzmZOH0FsgRLiIe4UEHxH3/iZ8kjJ/GZQZjIaLqVl7vC0yn5cD+91ujXjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352135;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352167;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rkIO/pJUame+O/DKwhm7q1dtqszfB+lb6nzXWY45Bd8=;
-	b=FZflciWxMcld9+gqm94dO4XuPLl6iRY2Go/uzZNWD30jBgE302P1DkMkfVXAhtL+3D7O
-	 Ktut5MsFqL2bQJWxpq+3am+x1DSi9bwMMqIAkW9v4SdbSmEk8zMusHblZLKjnjjr+L/N0
-	 K46lgetyfbvXM45xFw78Cen4LG+KnkOTcEta9OlGMiwMh3BbkkO+LdAAt6Xhm94Qfv5uo
-	 1bVIM3tbEpw5T7PDFR9Zk/xEPfcCnpS0lpj/nUnzyhag5B+9Nq2EawPfs7CfU8Wx/Pyz6
-	 tSN/b2gnE/amja5lMgHqs7gEsgMmu4xSA6vu+Zg09NIkGPopuc7au0XlJDclK9YdNdg==
+	bh=/rVR/FR7wVuve4QmojKzA+9fB7n5Buo3eQhHhS+OqvA=;
+	b=yHEFKv/5eMQ4rqXtqctlQsdiP+SBH5WWdhbMxYiiMqEu4tlLUW2lTO28onOlSEdpEQsu
+	 26YQilYr/tr5OeOnx4dAD6HWrt6fCFkTd74NwPz9TT5sNj99V/WqqWze981ALKGzgvgZl
+	 CgaEUr13aG6ejgbAW7yA+ocdlMOcAfEqztrJQf9KLlKLJ+m5PnWTYGnYCzz7gxBzOxvIY
+	 2wYWHhmUrO1jRzz5/LgIybXwD+jbc4xYCMJfl13EQuD5AWl1+rWWTzmvuIjijjdPdDAfB
+	 TCPFnaOJKNbwlRZP0rbXp+8sBpqLm0RIZBg9gKE2efIKC0cUFi/0YuJ67H0AQuIywQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ls0h13cQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqeM6jqC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE1B606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:28:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47D3A606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:29:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ls0h13cQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E2991F00936;
-	Tue, 15 Dec 2026 16:28:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HqeM6jqC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C5861F00936;
+	Tue, 15 Dec 2026 16:29:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797352134;
-	bh=rkIO/pJUame+O/DKwhm7q1dtqszfB+lb6nzXWY45Bd8=;
+	s=k20260515; t=1797352167;
+	bh=/rVR/FR7wVuve4QmojKzA+9fB7n5Buo3eQhHhS+OqvA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ls0h13cQZBqg5d3P/wabiiz+6pphpcR9wXHAtrTXMyQGrSbJEac9hcLLDQxLDpNXu
-	 yCGOnSUw2fCw/egVyAWu9Q1uZrzDemtmCsX8XCEBRLi6znKUZLcDIq8N8e1wxvU645
-	 w2ZB2LHUbaqPzCOPLSlN2HKFfi0WbOyPSoyxmiOlAOD75HgT36QA8PiZtw5veyyNP9
-	 OKd9slX6nat05a1Ljft3B7AVt/LKAe8PC/as+troJ9kh+YITBOvEpjg4hxLkePaUgY
-	 B6+viSuilnPFfWuOnAWSX9MtDFouDdzaGh4fe4WdwGrFj+pesPrhSK5hDNChkUb3IG
-	 8rR1ZYJJdnTrA==
+	b=HqeM6jqCOzQjjTRNZxenlUmFJW8R7jK/xE8/Z55U2rLl//ZSSKHnt+2D9pfmrbuYr
+	 ExOAw3SFoMEpB8gJH+7KnvxAWE7NT/sUqqaX7mgdnQf0acZXPwzYN46T8J+Zb5T8kC
+	 yDAkZao0hyEdaPoLBfUSnsYKiemLRX3cMKzz5MWvIiCuFRyI1LzrMim0e3s+mFlNMq
+	 TQenZTm6uBDcCFuF4XRh5UI9GTxKEGr39xRh1RO7TININhyH8jvM4KfTy4fVKFjRw3
+	 3aqoZi8Wuo+jJbOb1xh6lIWSyq7c2Kk1y4f6taqoLtW7+BIg8GHsc4+tSAASyCs0F2
+	 y1KM1DI1fIY6g==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
+Cc: Fernand Sieber <sieberf@amazon.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] ARM: dts: samsung: exynos4210-trats: fix BCM4330 Bluetooth GPIOs
-Date: Tue, 15 Dec 2026 11:28:53 -0500
-Message-ID: <20261215162841.405074-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] sched/deadline: Clear stale rq->dl_server when core-sched replaces a pick
+Date: Tue, 15 Dec 2026 11:29:25 -0500
+Message-ID: <20261215162853.270272-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121512-cried-heritage-0ca7@gregkh>
-References: <2026121512-cried-heritage-0ca7@gregkh>
+In-Reply-To: <2026121515-supreme-said-3464@gregkh>
+References: <2026121515-supreme-said-3464@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,71 +62,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+From: Fernand Sieber <sieberf@amazon.com>
 
-[ Upstream commit a6b33da67ef16a4bdf359d4e76870b1ba1a1360a ]
+[ Upstream commit d2583cb031135d3e2f6eeec9049fc2066fd3655c ]
 
-According to the board schematic, BT_REG_ON (BT_EN) line of the BCM4330
-WLAN/BT combo chip is connected to GPL0[4], while GPL1[0] is connected
-to BT_RST (BT_nRST). The Bluetooth node however used GPL1[0] as
-shutdown-gpios and left the real BT_REG_ON line undriven, so it was kept
-low by the default SoC pull-down.
+With core scheduling and the fair server, the forced-idle accounting
+warns from an idle core:
 
-This worked only by accident: the internal regulators of the BCM4330 are
-enabled when either WL_REG_ON or BT_REG_ON is high, so the Bluetooth core
-was powered via WL_REG_ON driven by the SDIO WLAN power sequence, while
-toggling GPL1[0] only released it from reset. Once 'cap-power-off-card'
-was added to the SDIO node, the MMC core started to power off the WLAN
-part (asserting WL_REG_ON low) whenever it was idle, what cut off the
-Bluetooth power as well and resulted in HCI command timeouts:
+  WARNING: kernel/sched/core_sched.c:263 at __sched_core_account_forceidle+0x1d6/0x1f0, CPU#0: swapper/0/0
 
-  Bluetooth: hci0: Opcode 0x0c03 failed: -110
+The core is in forced idle with no sibling running a task. The reason
+is a stale rq->dl_server causing the idle task to incorrectly be
+considered as carried by the deadline server. The idle task then wins
+over a runnable sibling task and the whole core is idle despite having
+runnable tasks.
 
-Fix this by using GPL0[4] as shutdown-gpios and describing GPL1[0] as
-active-low reset-gpios, together with the respective pin configuration.
+The timeline below describes the issue:
 
-Fixes: 132e900a47b8 ("ARM: dts: exynos: Enable Bluetooth support for Trats board")
-Cc: stable@vger.kernel.org
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Link: https://patch.msgid.link/20261102125811.3111427-1-m.szyprowski@samsung.com
-Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+  Setup. CPU0 and CPU1 are SMT siblings.
+  - CPU1 runs R, a SCHED_FIFO task with cookie X.
+  - CPU0 has C, a CFS task with no cookie, which has been starved.
+    So CPU0's fair server is due to step in.
+
+  t0, CPU0 picks for the core.
+  - pick_task(rq0) goes through the deadline class, which picks the
+    fair server, which picks C. As a side effect it sets
+    rq0->dl_server = &rq0->fair_server.
+  - pick_task(rq1) picks R.
+
+  t1, ranking. C->dl_server is only set once C is switched in, so C
+  ranks as CFS. R (RT) beats C (CFS), so the core cookie becomes X.
+
+  t2, matching. CPU0's pick C has cookie 0, not X, so it is replaced.
+  There is no cookie-X task on CPU0, so the replacement is idle, and
+  CPU0 is forced idle.
+  - The code sets rq0->core_pick = idle and rq0->core_dl_server = NULL.
+  - The bug: it leaves rq0->dl_server pointing at CPU0's fair server,
+    even though idle didn't come through any server.
+
+  t3, CPU0 switches. CPU0 is the selecting CPU, so next = idle, and
+  put_prev_set_next_task() hands the stale rq0->dl_server to it. Now
+  idle->dl_server is CPU0's fair server.
+
+  t4, C leaves. Load balancing moves C to another core, so CPU0 has
+  nothing runnable. The stale link stays on idle.
+
+  t5, the next core-wide selection (when CPU1 reschedules, say on a
+  wakeup).
+  - CPU0's pick is idle, and the ranking sees idle->dl_server set, so
+    it ranks idle as a deadline task.
+  - idle now beats R, and the core cookie becomes idle's cookie, 0.
+  - CPU1's R has cookie X, not 0, so CPU1 is forced idle.
+
+  t6, result. The whole core is idle. R is runnable but can't run, and
+  nothing runs on either CPU. That's the WARN in
+  __sched_core_account_forceidle(): forced idle with no sibling running
+  a task. It lasts until CPU0 goes through a full schedule that resets
+  its server link.
+
+With this patch, step t2 also does rq0->dl_server = NULL. At t3 idle
+gets no server, and at t5 it ranks as plain idle, so R wins and keeps
+running on CPU1.
+
+Fixes: bd9bbc96e835 ("sched: Rework dl_server")
+Signed-off-by: Fernand Sieber <sieberf@amazon.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20261112161548.78189-2-sieberf@amazon.com
+[ sashal: Kept the single-argument idle_sched_class.pick_task() call without rf. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Depends on <20261215160659.163459-1-sashal@kernel.org>
+ kernel/sched/core.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
- arch/arm/boot/dts/samsung/exynos4210-trats.dts | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm/boot/dts/samsung/exynos4210-trats.dts b/arch/arm/boot/dts/samsung/exynos4210-trats.dts
-index 20fe148387fc2..ae4327770799a 100644
---- a/arch/arm/boot/dts/samsung/exynos4210-trats.dts
-+++ b/arch/arm/boot/dts/samsung/exynos4210-trats.dts
-@@ -469,6 +469,12 @@ EN32KHZ_CP {
- 
- &pinctrl_1 {
- 	bt_shutdown: bt-shutdown-pins {
-+		samsung,pins = "gpl0-4";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+	};
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 53061fa6a4501..531c8a87446b4 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -6222,10 +6222,15 @@ pick_next_task(struct rq *rq, struct rq_flags *rf)
+ 				p = sched_core_find(rq_i, cookie);
+ 			if (!p)
+ 				p = idle_sched_class.pick_task(rq_i);
 +
-+	bt_reset: bt-reset-pins {
- 		samsung,pins = "gpl1-0";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-@@ -548,9 +554,10 @@ bluetooth {
++			/*
++			 * Neither a core tree pick nor idle comes through a
++			 * DL server; drop the one the replaced pick left.
++			 */
++			rq_i->core_dl_server = rq_i->dl_server = NULL;
+ 		}
  
- 		max-speed = <3000000>;
+ 		rq_i->core_pick = p;
+-		rq_i->core_dl_server = NULL;
  
--		pinctrl-0 = <&bt_shutdown &bt_device_wakeup &bt_host_wakeup>;
-+		pinctrl-0 = <&bt_shutdown &bt_reset &bt_device_wakeup &bt_host_wakeup>;
- 		pinctrl-names = "default";
--		shutdown-gpios = <&gpl1 0 GPIO_ACTIVE_HIGH>;
-+		shutdown-gpios = <&gpl0 4 GPIO_ACTIVE_HIGH>;
-+		reset-gpios = <&gpl1 0 GPIO_ACTIVE_LOW>;
- 		device-wakeup-gpios = <&gpx3 1 GPIO_ACTIVE_HIGH>;
- 		host-wakeup-gpios = <&gpx2 6 GPIO_ACTIVE_HIGH>;
- 	};
+ 		if (p == rq_i->idle) {
+ 			if (rq_i->nr_running) {
 -- 
 2.53.0
 
