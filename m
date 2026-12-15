@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340966;
-	b=xUlYflM/JPjjjsRsoE0C10WPjTByN53R4p6A1qU1albap0//cwq+9jGikKKhhjG4nNXh
-	 qSAdKzvsxkQ5gFGoGvcv22rtTL1hRDxAI1PcdwwGVm713VyrAZR+SVnudieb6p3NAZ2J4
-	 cnEptD+xFILaa8NKuacpMzidLVxtB1+f+J/1cCjcITNU20TVx+0IaShkSsOnvBwcLq2Um
-	 CSRH2LIuz9St8ztrXPe6a+O2va0OCTvDAgH6O2E6M0nV8zKn3bxfAyvjJMB5kkRbA9Kaf
-	 EvCVYamAQ27UWSKRtarJ0nQvnmFizrNSARiFpnP5wo7AuEKYWNEuAopEU6b2F5CiBIA==
+	t=1797340969;
+	b=r6YAtjjDjlZgcTQY0GOFcPqV3VZbp2kgS8bHW9KhDanBa8Ze02lCnAhlSSdpvn5hlibY
+	 PJ1F9l2PH00c5tafWk++ZnD7u1sJ07fWq34SFkAgvkRXKpih4eusl10oZTmQpZS3D4vCm
+	 HpcY4esNLMwBrcXmtdlyFn9ElAoa7DU5FI4CTNfwGhg8RIFSGELwp7xnhcgexTyfLQb8C
+	 sjhGKIadYnwMO+u7bgoRg7yT3lwVO9zsZ1n5BZpfCj3dyD+/co464M3reWd5V+bI6nmHo
+	 wa4AbvRz3uWbqN8Q5K8NwaR5XiogxfDW4Z7IL0dhzzLwja3O918wbxebgFyIo0Dt5DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340966;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340969;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WNdCDu1XzCRtOlJNcz+2/SugEboFd1QpFYe1wXY7r80=;
-	b=g5avvWMtmppGHo3BbYnL9uBkc5TkIP6x/2+MWys8wioTzv8pj+7bsi5X9ptHbSea13EN
-	 oTDTSpwk/4NokTbUR9Sh75IhcOeJXt0ZsaRPL/JNHprDuKPgqi3UnoslThd89O2KqK3+C
-	 3BXkOhML9Ssm348zkbnCAShMsEIP2z7ioky23FzzsWbWDx9oKwlV3X/SJMdN+fKP4qsna
-	 dlM8S6UD5Ldg35wFSRoQ5nNWp0xSDq2UYLHmbZFZAkhLaelTqKNpJM1voFQNkrloYRn8b
-	 vYB4Yd+rt+MS6HOp51lQpw7BeeuULuuLMxGWaQtmlK8r+PB5sqMBWYIUsyxx/9eCDPg==
+	bh=uB5EzvZ1orjnAh1dhtQy10FTAN6fTGQnnLHWPAUUHNA=;
+	b=KzRx1J0C384y0FcgBqHAD3+IoNHoONRbA8f3DokB4L6VkKbmpygnBXyjjEIdKJqrG0d5
+	 Mw/1dJfD8f69Tt0lUsMN1Qu75Lxse1w6DvnMTC7JrNN0QdWIy7GBeTErQ0CiPE3sz9XLM
+	 FcR9VfrPNINkL+WaEf4VsWJNitZ7eTpmi1SufGrU/IuZMoQRwZI8A5MTU0g9PM45+++FD
+	 TJup5VAu9N4TjrMODaalkicKIZ/IK09KYvtGZpVMf7YRhZnIrLTBkttpAvZCHhnFc2xEF
+	 /MVO8ClMEPRnSviD+ng6vulySigSoD5IHayYXrrjklZC49rpieik7/88kLaye5TM27w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q0vjrZcG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xixiXP8q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E44F0606A322
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:22:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74934606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:22:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q0vjrZcG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F3AF1F01564;
-	Tue, 15 Dec 2026 13:22:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xixiXP8q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27D2F1F00936;
+	Tue, 15 Dec 2026 13:22:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340965;
-	bh=WNdCDu1XzCRtOlJNcz+2/SugEboFd1QpFYe1wXY7r80=;
+	s=korg; t=1797340968;
+	bh=uB5EzvZ1orjnAh1dhtQy10FTAN6fTGQnnLHWPAUUHNA=;
 	h=Subject:To:Cc:From:Date;
-	b=Q0vjrZcGQyGqFhnqCBVqj+5YzkRCJUWJF8GAQQQd/Ff/iIolguI78jeIwyZDgpYm/
-	 2ESZMkACwGZFsRXPRq8VT6bvvZtNUmLE+VmA3g1Z81aXLS7geASuTOKJpBMGFPk6Pi
-	 xcQQMSWwjLF3byf84ixuYiO2dCm5Nhl4HR/RkktQ=
-Subject: FAILED: patch "[PATCH] hwmon: (yogafan) Fix fan paths for Yoga Pro 7 14IAH10" failed to apply to 7.3-stable tree
-To: navonjohnlukose@gmail.com,linux@roeck-us.net,sergiomelas@gmail.com
+	b=xixiXP8qm3B3SlFhDDhOUf0e15dh9O1vKO7WJOzffnmq3yiuuBZ+U1FXTEYqlx2eq
+	 WOC6V70d8SYutK8bRt799T+b4SnRCajbOXr4XUDP5YveorYvIETCohAUP3gD6UfhTk
+	 UCEt5S5JiVLcts6crw+F2uZNdhwu+gZHv+7Xx0qM=
+Subject: FAILED: patch "[PATCH] hwmon: (pmbus/max34440): Do not treat ASCII MFR_REVISION as" failed to apply to 6.18-stable tree
+To: william@wkennington.com,linux@roeck-us.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:18:13 +0100
-Message-ID: <2026121513-sliceable-pavement-abf3@gregkh>
+Date: Tue, 15 Dec 2026 14:18:43 +0100
+Message-ID: <2026121543-doing-ride-b407@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 03699c24d1ca308e117c5500dc4360b884719412
+git cherry-pick -x 11815f8f5b3200e209d495e796b0d600110bab53
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121513-sliceable-pavement-abf3@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121543-doing-ride-b407@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,62 +79,51 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 03699c24d1ca308e117c5500dc4360b884719412 Mon Sep 17 00:00:00 2001
-From: Navon John Lukose <navonjohnlukose@gmail.com>
-Date: Mon, 14 Sep 2026 03:17:13 +0530
-Subject: [PATCH] hwmon: (yogafan) Fix fan paths for Yoga Pro 7 14IAH10
+From 11815f8f5b3200e209d495e796b0d600110bab53 Mon Sep 17 00:00:00 2001
+From: "William A. Kennington III" <william@wkennington.com>
+Date: Sat, 28 Nov 2026 02:52:23 +0000
+Subject: [PATCH] hwmon: (pmbus/max34440): Do not treat ASCII MFR_REVISION as
+ MAX34451ETNA6+
 
-The Yoga Pro 7 14IAH10 entry names \_SB.PC00.LPCB.EC0.FANS, which this
-machine's DSDT does not have, so probe matches on DMI, fails to resolve the
-path and returns -ENODEV. The EC exposes its two fan tachometers as FA1S
-and FA2S, and loq_15iax9_8bit_dual_cfg already describes that layout. Point
-the entry at it, and update the reference table row to match.
+Per the MAX34451 datasheet, legacy MAX34451 parts return two ISO/IEC
+8859-1 characters in MFR_REVISION (0x9b). On an NPCM730 BMC, both
+MAX34451 devices (MFR_ID 0x4d, MFR_MODEL 0x59) return 0x3236.
 
-Fixes: 9c110a467686 ("hwmon: (yogafan) Add support for new Lenovo models")
+Comparing rv >= MAX34451ETNA6_MFR_REV (0x0012) and rv >=
+MAX34451ETNA8_MFR_REV (0x0014) without checking the upper byte
+misidentifies these legacy chips as MAX34451ETNA8+. That switches
+PSC_VOLTAGE_OUT from 1 mV/LSB to 8 mV/LSB, reporting every voltage
+rail 8x too high, and exposes unsupported VIN channels reading -8 mV.
+
+Require rv < 0x0100 before applying the ETNA6+/ETNA8+ quirks. Tested
+on that hardware: the voltage rails read 1x again and the bogus VIN
+channels disappear.
+
+Fixes: 19932f844f3f ("hwmon: (pmbus/max34440) Fix support for max34451")
+Fixes: 596f410c05b1 ("hwmon: (pmbus/max34440): add support for newer version of max34451")
 Cc: stable@vger.kernel.org
-Signed-off-by: Navon John Lukose <navonjohnlukose@gmail.com>
-Link: https://patch.msgid.link/20260913214713.205208-1-navonjohnlukose@gmail.com
-Acked-by: Sergio Melas <sergiomelas@gmail.com>
+Signed-off-by: William A. Kennington III <william@wkennington.com>
+Link: https://patch.msgid.link/20261128025223.2680033-1-william@wkennington.com
 Signed-off-by: Guenter Roeck <linux@roeck-us.net>
 
-diff --git a/Documentation/hwmon/yogafan.rst b/Documentation/hwmon/yogafan.rst
-index 239c7b5761ca..57d528cdd6f4 100644
---- a/Documentation/hwmon/yogafan.rst
-+++ b/Documentation/hwmon/yogafan.rst
-@@ -105,7 +105,8 @@ immediately to ensure the user knows the fan has stopped.
-  83KF           | XiaoXinPro 13ARE    | 0x06/0xFE | \_SB.PCI0.LPC0.EC0.FANS/FA2S   |  8-bit | 100
-  82KU           | IdeaPad 3 15ALC6    | 0x06      | \_SB.PCI0.LPC0.EC0.FAN0        |  8-bit | 100
-  83RU           | Legion Pro 7 16     | 0x03/0x06 | \_SB.PCI0.LPC0.EC0.FANS/FA2S   |  8-bit | 100
-- 83KF           | Yoga Pro 7 14IAH    | 0x06      | \_SB.PC00.LPCB.EC0.FANS        |  8-bit | 100
-+ 83KF           | Yoga Pro 7 14IAH    | 0x104     | \_SB.PC00.LPCB.EC0.FA1S (Fan1) |  8-bit | 100
-+ 83KF           | Yoga Pro 7 14IAH    | 0x137     | \_SB.PC00.LPCB.EC0.FA2S (Fan2) |  8-bit | 100
-  83BS           | Yoga 7 16ARP8       | 0x03/0x06 | \_SB.PCI0.LPC0.EC0.FANS/FA2S   |  8-bit | 100
-  *Legacy*       | Pre-2020 Models     | 0x06      | \_SB.PCI0.LPC.EC.FAN0          |  8-bit | 100
-  -------------------------------------------------------------------------------------------------------
-diff --git a/drivers/hwmon/yogafan.c b/drivers/hwmon/yogafan.c
-index 6d1284c09048..285bc7184352 100644
---- a/drivers/hwmon/yogafan.c
-+++ b/drivers/hwmon/yogafan.c
-@@ -89,12 +89,6 @@ static const struct yogafan_config xiaoxin_8bit_dual_cfg = {
- 	.paths = { "\\_SB.PCI0.LPC0.EC0.FANS", "\\_SB.PCI0.LPC0.EC0.FA2S" }
- };
+diff --git a/drivers/hwmon/pmbus/max34440.c b/drivers/hwmon/pmbus/max34440.c
+index b59e9fd42401..390dc32f6f41 100644
+--- a/drivers/hwmon/pmbus/max34440.c
++++ b/drivers/hwmon/pmbus/max34440.c
+@@ -352,7 +352,14 @@ static int max34451_set_supported_funcs(struct i2c_client *client,
+ 	if (rv < 0)
+ 		return rv;
  
--static const struct yogafan_config yoga_pro_7_14iah10_cfg = {
--	.multiplier = 100,
--	.fan_count = 1,
--	.paths = { "\\_SB.PC00.LPCB.EC0.FANS", NULL }
--};
--
- /*
-  * Lenovo Yoga Pro 9 16IMH9 (83DN) uses the PC00 namespace and has two
-  * 8-bit fan tachometer fields.
-@@ -267,7 +261,7 @@ static const struct dmi_system_id yogafan_quirks[] = {
- 			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
- 			DMI_MATCH(DMI_PRODUCT_FAMILY, "Yoga Pro 7 14IAH10"),
- 		},
--		.driver_data = (void *)&yoga_pro_7_14iah10_cfg,
-+		.driver_data = (void *)&loq_15iax9_8bit_dual_cfg,
- 	},
- 	{
- 		.ident = "Lenovo Yoga 7 16ARP8",
+-	if (data->id == max34451 && rv >= MAX34451ETNA6_MFR_REV) {
++	/*
++	 * Legacy MAX34451 parts report MFR_REVISION (0x9b) as two ISO/IEC
++	 * 8859-1 characters (e.g. 0x3236), whereas MAX34451ETNA6+ / ETNA8+
++	 * use single-byte binary revisions 0x0012 / 0x0014. Require a zero
++	 * upper byte so legacy parts keep 1 mV/LSB scaling and do not
++	 * expose unsupported VIN/IIN channels.
++	 */
++	if (data->id == max34451 && rv >= MAX34451ETNA6_MFR_REV && rv < 0x0100) {
+ 		max34451_na6 = true;
+ 		data->info.format[PSC_VOLTAGE_IN] = direct;
+ 		data->info.format[PSC_CURRENT_IN] = direct;
 
