@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.216.189.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350614;
-	b=E8m6ER50n7vrfeDR6ywhIoCMAECc+HfVImJEgHyLxJor5DgCH1d2nHSDGWrsC4ofqTnL
-	 zwp+vUr2lv/oDfRb38xv9aZa0IWNAWZbAqssdyobc2nOVtptDPkh1qfQWMoVT8223LEcl
-	 EoCDb/QR0UWdd/3YhM7/ybNKXiYJ2LnbPZTHCnGPLQTt7ASEuIjBCeVtA03Y7DdqwrZhC
-	 MecLN6pTpMzMB7a4UMKmVgYmzvYrtFeHv8eFWF4WPKt+NUTb2HbqYqqHsKm+pD2/k/Gjn
-	 J1SV2sXUGhc0tccBIvPZcbBNld5Eoy10heJ79H0a1mh+R+cDHjYbGyEPPY6aNp7O3fg==
+	t=1797350617;
+	b=xjd79gCJHctpfHTjaMfyNIO/zZ91Hj+GPGa9UIecAORlhqPoswOWWMaWYYTHJJ0EINfk
+	 64HVKGOEiPIZ4woydoZkfezO0n6mhQCU/X9CSWBNxb+MrU6PkP1iUu+RGZWuw75q7C983
+	 y6snOM76DMb7kG1w09EYwmooiODPIki9BCN2v4NMNk95MTrZw39PcfMvimYI2AsAQn9Ml
+	 RMWohWv4Bg/+3S0dNyHc32t0pL2ORV5sl2bWrVb13exectMsBYT+wP5RMGa1asS3P0FBg
+	 R81aD4wTBILlOxZ9OdiYaboajI0lY4Ftk1ICItft2ikkXS2bhihVrQCUeyznpiEoOdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350614;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=q9czbhSDSEvFyAKSrltRilZT+e3+YTcJ38I5lFsTAnI=;
-	b=SSkQH//B8QHZumzPQaPozTS7cs/3z5mnBFmDnIXhQ3W4ly/MXKAL/kQTekKeAUTXHyQ4
-	 FyovDjawLtNKPZ/wI0qLjSypHzpvnmeM1b1pgCPkSZYjkmDL6a6bgl3gZnxYpUBaxKxPG
-	 YXG9Yzz+Nkji749IKcO+o6kv54VoqVsgwyLBZkxFI+pFgUaBn+3nLjJx3716CuSJFE1SI
-	 YjZ4kBWUpunAoLUOV8VjwDE0YsyLL+CG87UMpmSTZnx/uC/rtqj8k7Qh7u2qyyCnqdgxe
-	 IBYA/wKtj5LyRdjz0OJu3bF4P4TC9Fef5z9aXURA6ckx/1pemP+E/2gMovwDqbauFEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350617;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:Mail-Followup-To:X-Mailer:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=D6s+3khv6A/C0eLiXgdTsjXbkxCltOcu7UHezfSzvfk=;
+	b=U9IPYuX4j/SL8+/DwEZWmipdiE3t9FTVSj53Y6AlmO3tZkea17+JM7RcDj2VRUkVr9BG
+	 J2aamcMgSS4VbesO72QWpTeYdCI9Ov1ylDFDcRQnI2c8Uw6EKEFdRaDRk9WA8S0pXjM8C
+	 FXS7eYqKIujE7vTBrmTR2K2nhVC2s90WklAIWGatjgBYt/Hxy9WSY+jny3EGsEXrwRFtB
+	 dkvZURG3ZIDZdPkBFIdtg7uKU3zR1Bw4nQ+px13WjfeFUk5NfgEgcLrdoKlwoeC9W3bBQ
+	 urqvO0kplN/amAGweW2iLZEXYSaHrgDLaWI5DWQwHHbP5a1XY5/7WIQQELxJgsYv9qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K+DK45sI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=archlinux.org;
+	spf=pass smtp.mailfrom=archlinux.org;
+	dkim=pass header.d=archlinux.org header.i=@archlinux.org header.a=rsa-sha256 header.s=dkim-rsa header.b="s/bexP/8";
+	dkim=pass header.d=archlinux.org header.i=@archlinux.org header.a=ed25519-sha256 header.s=dkim-ed25519 header.b=cQtG7ZOF;
+	arc=none smtp.remote-ip=95.216.189.61
+Received: from mail.archlinux.org (mail.archlinux.org [95.216.189.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B001606A324
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:03:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795B6606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:03:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 795B6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=archlinux.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=archlinux.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K+DK45sI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFEFA1F00936;
-	Tue, 15 Dec 2026 16:03:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350614;
-	bh=q9czbhSDSEvFyAKSrltRilZT+e3+YTcJ38I5lFsTAnI=;
-	h=Subject:To:Cc:From:Date;
-	b=K+DK45sIrsdAYU3XMN1cpojO90oAXx0cVAkYDGDQig863j0FH5Um27iMkt5Rfscwv
-	 gL4bZeNHqGN8OjicDUgScOf3kqt/P1KEdEpwAn5Up0hsAVnQ2qiekR2P0kr5TYyiWg
-	 1gn0KKAZXCo21pzL7f4/tqpCpoSVgi3SvJoYhKiU=
-Subject: FAILED: patch "[PATCH] kprobes: Fix reuse_unused_kprobe() and unoptimization when" failed to apply to 6.12-stable tree
-To: mhiramat@kernel.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:51:22 +0100
-Message-ID: <2026121522-punk-grower-65d5@gregkh>
+	dkim=pass (4096-bit key) header.d=archlinux.org header.i=@archlinux.org header.a=rsa-sha256 header.s=dkim-rsa header.b=s/bexP/8;
+	dkim=pass header.d=archlinux.org header.i=@archlinux.org header.a=ed25519-sha256 header.s=dkim-ed25519 header.b=cQtG7ZOF
+Date: Tue, 15 Dec 2026 17:03:28 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=archlinux.org;
+	s=dkim-rsa; t=1797350610;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=D6s+3khv6A/C0eLiXgdTsjXbkxCltOcu7UHezfSzvfk=;
+	b=s/bexP/8VgAxWWJW4Ue/Udi4oxFssMMYAzXgrpsD0KhT6y95XhOC7cLZochsy6YrkajSnn
+	as4DjvimGv2MG59DBqOen0YGSqdbR+zlo8DtbdDV2Ghzf3VgirFTZxoIbjsA8bheBCHQ8I
+	Th6aphuHri3sKJZS2VsqwGsGjArwV1EPbPnHCEBWQ9WUsLyJeS/i/htUW2g6k9aQi1KJzG
+	gxw+ruHO7brwAZIgBzQQ4MyleYGBqWYIubZZ9tNuz3Y07DoWpg2P2g6/o1Lt4+hS9FNli4
+	brXt5fdvwhWo8e3VP89Jpb54HXfYIQNMHXbOs5R+rtmDpTCaRsQvFWo/eW6W8s8WYAuyjc
+	sjJNHrX8AtYh8Uc6ljA6g88mAlCICAm3gr2T6V/qVw1wRYYEw+Mgu0nD5qiDq9iGdjcOCE
+	BiuS565tY0TXT5OA8phACGnmu+eilQ1f+ZPwUcTnrrslAdHr9WsPQAAu4DHEUT06Kv4I98
+	SY3kbctXpGdOtZf3XWBGyYu1CYH0Ae0o2N8vS0UQ0dy/JzYoESoL8WxmpfaJdsHldkZSL2
+	xVa6Ks0H4VVr2c3EzBPyhUNv9gzYSKB0s/rYZRuUi+wumKU5QO8CkKxyAki2uCDZfR2BCI
+	xaEFycg/e8N+ThHn8xb1OKI3WKoHCZqMa4hu+JdRxZdI/I6M+PlQo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=archlinux.org;
+	s=dkim-ed25519; t=1797350610;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=D6s+3khv6A/C0eLiXgdTsjXbkxCltOcu7UHezfSzvfk=;
+	b=cQtG7ZOFR/iIVkKvYvsSqlckKmHEKbzWgz7XYFIvcGz4Y/uzaY/iFnvMMJRIqA27kqrkHB
+	JSJSvIRC823nbxAg==
+Authentication-Results: mail.archlinux.org;
+	auth=pass smtp.auth=freswa smtp.mailfrom=freswa@archlinux.org
+From: Frederik Schwan <freswa@archlinux.org>
+To: stable@vger.kernel.org
+Cc: Frederik Schwan <freswa@archlinux.org>, 
+	Ronald Rechenmacher <ron@fnal.gov>, Imre Deak <imre.deak@intel.com>, 
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Subject: [PATCH 6.1.y] drm/i915/dp: Fix source PHY updates for UHBR links
+ with LTTPRs
+Message-ID: <20261215160306.201098-1-freswa@archlinux.org>
+Mail-Followup-To: stable@vger.kernel.org, 
+	Ronald Rechenmacher <ron@fnal.gov>, Imre Deak <imre.deak@intel.com>, 
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+X-Mailer: git-send-email 2.56.1
+References: <2026121529-mushiness-antarctic-fb51@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,278 +84,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <2026121529-mushiness-antarctic-fb51@gregkh>
 
+commit c68fd850e226fc93a41d92cdf8dcc397766cc079 upstream.
 
-The patch below does not apply to the 6.12-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+128b/132b links use LTTPR-transparent training even when LTTPRs are
+present. The DPRX is trained directly in a single phase, without first
+training each LTTPR PHY separately. The source must therefore program
+its FFE parameters during this DPRX training phase.
 
-To reproduce the conflict and resubmit, you may use the following commands:
+The source signal-level update is currently guarded by
+intel_dp_phy_is_downstream_of_source(). With LTTPRs present, this only
+accepts the source-adjacent LTTPR PHY and rejects DP_PHY_DPRX. That is
+appropriate for non-transparent 8b/10b training, but skips the source
+FFE update during 128b/132b training. This affects legacy and DP-alt
+port modes; in TBT-alt mode the Thunderbolt subsystem owns and programs
+the source PHY.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
-git checkout FETCH_HEAD
-git cherry-pick -x 60d7b31ffca306d1f6b43daf09d83728a1553cff
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121522-punk-grower-65d5@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+Program the source signal levels for UHBR regardless of the detected
+LTTPRs. Also make the per-lane capability check used by
+intel_dp_get_lane_adjust_tx_ffe_preset() use the source PHY's capability
+for UHBR, rather than treating the DPRX as a separately trained
+receiver behind an LTTPR. Preserve the existing 8b/10b behavior.
 
-Possible dependencies:
+Enabling UHBR tunneling exposed this older bug on a ThinkPad P1 Gen 8
+with a ThinkPad Thunderbolt 5 Smart Dock 7500. Updating the source FFE
+presets restores four-lane UHBR20 training and both DP displays.
 
+[Backport to 6.1: Keep the existing i915-based display version check (>=
+11); do not backport the unrelated BXT/GLK per-lane drive settings
+enablement. Adapted and validated with Codex assistance.]
 
+Fixes: a421d8a99216 ("drm/i915/dp: rewrite DP 2.0 128b/132b link training based on errata")
+Cc: stable@vger.kernel.org # v5.18+
+Link: https://lore.kernel.org/regressions/40e2af4139b94eaeecd41fcdccb4ec1ef3dc098a@intel.com/
+Assisted-by: Codex:gpt-6
+Signed-off-by: Frederik Schwan <freswa@archlinux.org>
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17848
+Reported-and-tested-by: Ronald Rechenmacher <ron@fnal.gov>
+Link: https://lore.kernel.org/all/DS5PR09MB1353241C0DFC9781B60E696C2DC442@DS5PR09MB13532.namprd09.prod.outlook.com
+Acked-by: Imre Deak <imre.deak@intel.com>
+Signed-off-by: Imre Deak <imre.deak@intel.com>
+Link: https://patch.msgid.link/20261123120954.1115838-1-imre.deak@intel.com
+(cherry picked from commit 2ce1acf5ecdb445fa3bc9b4ccb96f349d08216e6)
+Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+---
+ .../drm/i915/display/intel_dp_link_training.c    | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 60d7b31ffca306d1f6b43daf09d83728a1553cff Mon Sep 17 00:00:00 2001
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Date: Sun, 13 Dec 2026 19:59:45 +0900
-Subject: [PATCH] kprobes: Fix reuse_unused_kprobe() and unoptimization when
- disarmed
-
-When an unused optprobe aggregator is queued on unoptimizing_list and a
-new kprobe is registered at the same address, reuse_unused_kprobe()
-unconditionally clears KPROBE_FLAG_DISABLED and calls optimize_kprobe().
-This causes several corner-case bugs:
-
-1. If kprobes_all_disarmed is true, optimize_kprobe() returns early while
-   leaving the aggregator on unoptimizing_list with KPROBE_FLAG_DISABLED
-   cleared. do_unoptimize_kprobes() then checks only kprobe_disabled()
-   and leaves an armed breakpoint in kernel text that is never disarmed
-   on subsequent unregistration.
-2. If the new probe has KPROBE_FLAG_DISABLED set, the aggregator is
-   still enabled with a live jump.
-3. If kprobe_optready() is false, KPROBE_FLAG_DISABLED is cleared before
-   returning -EINVAL.
-4. If the new probe has a post_handler or optimize_kprobe() cannot
-   resume optimization, the aggregator remains on unoptimizing_list with
-   a live jump.
-
-Pass the new probe to reuse_unused_kprobe() so it respects
-kprobes_all_disarmed, KPROBE_FLAG_DISABLED, post_handler, and
-kprobe_optready(), falling back to a disarmed or normal breakpoint with
-cooling when optimization cannot be resumed. Also check
-kprobes_all_disarmed (excluding trampoline kprobes) when disarming in
-do_unoptimize_kprobes() and unoptimize_kprobe(), and avoid disarming the
-breakpoint twice in __disarm_kprobe().
-
-Link: https://lore.kernel.org/all/20261212110432.59937-3-mhiramat@kernel.org/
-
-Fixes: 6274de4984a6 ("kprobes: Support delayed unoptimizing")
-Fixes: 0490cd1f9d99 ("kprobes: Reuse unused kprobe")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index 722ea604165c..6a413a8a322c 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -633,11 +633,13 @@ static void do_unoptimize_kprobes(struct list_head *unopt_list,
- 		/* Switching from detour code to origin */
- 		op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
- 		/*
--		 * Disarm probes if marked disabled and not gone. Unhashed probes
-+		 * Disarm probes if marked disabled (or globally disarmed,
-+		 * excluding trampoline kprobes) and not gone. Unhashed probes
- 		 * were disarmed before they were unhashed.
- 		 */
--		if (kprobe_disabled(&op->kp) && !kprobe_gone(&op->kp) &&
--		    !hlist_unhashed(&op->kp.hlist))
-+		if ((kprobe_disabled(&op->kp) ||
-+		     (kprobes_all_disarmed && !arch_trampoline_kprobe(&op->kp))) &&
-+		    !kprobe_gone(&op->kp) && !hlist_unhashed(&op->kp.hlist))
- 			arch_disarm_kprobe(&op->kp);
- 		if (kprobe_unused(&op->kp)) {
- 			/*
-@@ -1006,14 +1008,18 @@ static void force_unoptimize_kprobe(struct optimized_kprobe *op)
- 	op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
+diff --git a/drivers/gpu/drm/i915/display/intel_dp_link_training.c b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+index 1d9e4534287b..77c92c2534b1 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp_link_training.c
++++ b/drivers/gpu/drm/i915/display/intel_dp_link_training.c
+@@ -342,11 +342,14 @@ static u8 intel_dp_phy_preemph_max(struct intel_dp *intel_dp,
  }
  
--/* Unoptimize a kprobe if p is optimized */
--static void unoptimize_kprobe(struct kprobe *p, bool force)
-+/*
-+ * Unoptimize a kprobe if p is optimized.
-+ * Returns true if this function already disarmed the breakpoint.
-+ */
-+static bool unoptimize_kprobe(struct kprobe *p, bool force)
+ static bool has_per_lane_signal_levels(struct intel_dp *intel_dp,
++				       const struct intel_crtc_state *crtc_state,
+ 				       enum drm_dp_phy dp_phy)
  {
- 	struct optprobe_generation *cur;
- 	struct optimized_kprobe *op;
-+	bool disarmed = false;
+ 	struct drm_i915_private *i915 = dp_to_i915(intel_dp);
  
- 	if (!kprobe_aggrprobe(p) || kprobe_disarmed(p))
--		return; /* This is not an optprobe nor optimized */
-+		return false; /* This is not an optprobe nor optimized */
+-	return !intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy) ||
++	/* UHBR training always adjusts the source PHY, even with LTTPRs. */
++	return (!intel_dp_is_uhbr(crtc_state) &&
++		!intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy)) ||
+ 		DISPLAY_VER(i915) >= 11;
+ }
  
- 	op = container_of(p, struct optimized_kprobe, kp);
- 	cur = &optprobe_gens[optprobe_cur_gen];
-@@ -1027,9 +1033,18 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
- 				 * for cooling down (or freeing if unused).
- 				 */
- 				force_unoptimize_kprobe(op);
--				/* Disarm probes if marked disabled and not gone */
--				if (kprobe_disabled(&op->kp) && !kprobe_gone(&op->kp))
-+				/*
-+				 * Disarm probes if marked disabled (or globally
-+				 * disarmed, excluding trampoline kprobes) and
-+				 * not gone.
-+				 */
-+				if ((kprobe_disabled(&op->kp) ||
-+				     (kprobes_all_disarmed &&
-+				      !arch_trampoline_kprobe(&op->kp))) &&
-+				    !kprobe_gone(&op->kp)) {
- 					arch_disarm_kprobe(&op->kp);
-+					disarmed = true;
-+				}
- 				if (kprobe_unused(&op->kp)) {
- 					hlist_del_init_rcu(&op->kp.hlist);
- 					list_move(&op->list, &cur->freeing_list);
-@@ -1044,8 +1059,10 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
- 				 * Already unoptimized, move to freeing list for
- 				 * release afterwards.
- 				 */
--				if (!kprobe_gone(&op->kp))
-+				if (!kprobe_gone(&op->kp)) {
- 					arch_disarm_kprobe(&op->kp);
-+					disarmed = true;
-+				}
- 				hlist_del_init_rcu(&op->kp.hlist);
- 				list_move(&op->list, &cur->freeing_list);
- 				kick_kprobe_optimizer();
-@@ -1063,11 +1080,11 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
- 			list_move(&op->list, &cur->cooling_list);
- 			kick_kprobe_optimizer();
- 		}
--		return;
-+		return disarmed;
+@@ -359,7 +362,7 @@ static u8 intel_dp_get_lane_adjust_tx_ffe_preset(struct intel_dp *intel_dp,
+ {
+ 	u8 tx_ffe = 0;
+ 
+-	if (has_per_lane_signal_levels(intel_dp, dp_phy)) {
++	if (has_per_lane_signal_levels(intel_dp, crtc_state, dp_phy)) {
+ 		lane = min(lane, crtc_state->lane_count - 1);
+ 		tx_ffe = drm_dp_get_adjust_tx_ffe_preset(link_status, lane);
+ 	} else {
+@@ -382,7 +385,7 @@ static u8 intel_dp_get_lane_adjust_vswing_preemph(struct intel_dp *intel_dp,
+ 	u8 voltage_max;
+ 	u8 preemph_max;
+ 
+-	if (has_per_lane_signal_levels(intel_dp, dp_phy)) {
++	if (has_per_lane_signal_levels(intel_dp, crtc_state, dp_phy)) {
+ 		lane = min(lane, crtc_state->lane_count - 1);
+ 
+ 		v = drm_dp_get_adjust_request_voltage(link_status, lane);
+@@ -592,7 +595,12 @@ void intel_dp_set_signal_levels(struct intel_dp *intel_dp,
+ 			    TRAIN_SET_PREEMPH_ARGS(intel_dp->train_set));
  	}
  
- 	if (!kprobe_optimized(p))
--		return;
-+		return false;
- 
- 	/* Optimized kprobe case */
- 	if (force) {
-@@ -1078,16 +1095,17 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
- 		list_add(&op->list, &cur->unoptimizing_list);
- 	}
- 	kick_kprobe_optimizer();
-+	return false;
+-	if (intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy))
++	/*
++	 * UHBR links use transparent training, so the source PHY must be
++	 * programmed during the DPRX training phase even with LTTPRs present.
++	 */
++	if (intel_dp_is_uhbr(crtc_state) ||
++	    intel_dp_phy_is_downstream_of_source(intel_dp, dp_phy))
+ 		encoder->set_signal_levels(encoder, crtc_state);
  }
  
- /* Cancel unoptimizing for reusing */
--static int reuse_unused_kprobe(struct kprobe *ap)
-+static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
- {
- 	struct optimized_kprobe *op;
- 
- 	/*
- 	 * Unused kprobe MUST be on the way of delayed unoptimizing (means
--	 * there is still a relative jump) and disabled.
-+	 * there is still a relative jump) or cooling down, and disabled.
- 	 */
- 	op = container_of(ap, struct optimized_kprobe, kp);
- 	WARN_ON_ONCE(list_empty(&op->list));
-@@ -1095,13 +1113,52 @@ static int reuse_unused_kprobe(struct kprobe *ap)
- 	if (optprobe_queued_cooling(op))
- 		return 0;
- 
--	/* Enable the probe again */
--	ap->flags &= ~KPROBE_FLAG_DISABLED;
-+	/*
-+	 * If all kprobes are disarmed, or the new disabled probe has a
-+	 * post_handler (which cannot reuse the jump on enable_kprobe()),
-+	 * forcibly unoptimize and disarm it now so it does not stay on
-+	 * unoptimizing_list with a live jump or leave a dangling breakpoint.
-+	 */
-+	if (kprobes_all_disarmed || (kprobe_disabled(p) && p->post_handler)) {
-+		force_unoptimize_kprobe(op);
-+		if (!kprobe_gone(ap))
-+			arch_disarm_kprobe(ap);
-+		list_move(&op->list,
-+			  &optprobe_gens[optprobe_cur_gen].cooling_list);
-+		kick_kprobe_optimizer();
-+		return 0;
-+	}
-+
-+	/*
-+	 * If only the new probe is disabled (and has no post_handler), leave
-+	 * ap disabled on unoptimizing_list so a subsequent enable_kprobe() can
-+	 * reuse the jump without synchronous IPIs, while
-+	 * do_unoptimize_kprobes() will disarm it if it remains disabled.
-+	 */
-+	if (kprobe_disabled(p))
-+		return 0;
-+
- 	/* Optimize it again. (remove from 'op->list') */
- 	if (!kprobe_optready(ap))
- 		return -EINVAL;
- 
--	optimize_kprobe(ap);
-+	/* Enable the probe again */
-+	ap->flags &= ~KPROBE_FLAG_DISABLED;
-+	if (!p->post_handler)
-+		optimize_kprobe(ap);
-+
-+	/*
-+	 * If optimization could not be resumed (e.g. post_handler is set,
-+	 * kprobes_allow_optimization is false, or arch_check_optimized_kprobe()
-+	 * rejected it), forcibly fall back to an armed normal breakpoint and
-+	 * cool down the detour buffer.
-+	 */
-+	if (!list_empty(&op->list) && optprobe_queued_unopt(op)) {
-+		force_unoptimize_kprobe(op);
-+		list_move(&op->list,
-+			  &optprobe_gens[optprobe_cur_gen].cooling_list);
-+		kick_kprobe_optimizer();
-+	}
- 	return 0;
- }
- 
-@@ -1333,7 +1390,8 @@ static void __disarm_kprobe(struct kprobe *p, bool reopt)
- 	lockdep_assert_held(&text_mutex);
- 
- 	/* Try to unoptimize */
--	unoptimize_kprobe(p, kprobes_all_disarmed);
-+	if (unoptimize_kprobe(p, kprobes_all_disarmed))
-+		return;
- 
- 	if (!kprobe_queued_unopt(p)) {
- 		arch_disarm_kprobe(p);
-@@ -1372,7 +1430,6 @@ static void __init init_optprobe(void)
- 
- #define init_optprobe()				do {} while (0)
- #define optimize_kprobe(p)			do {} while (0)
--#define unoptimize_kprobe(p, f)			do {} while (0)
- #define kill_optimized_kprobe(p)		do {} while (0)
- #define prepare_optimized_kprobe(p)		do {} while (0)
- #define try_to_optimize_kprobe(p)		do {} while (0)
-@@ -1382,7 +1439,12 @@ static void __init init_optprobe(void)
- #define wait_for_kprobe_optimizer_locked()			\
- 	lockdep_assert_held(&kprobe_mutex)
- 
--static int reuse_unused_kprobe(struct kprobe *ap)
-+static inline bool unoptimize_kprobe(struct kprobe *p, bool force)
-+{
-+	return false;
-+}
-+
-+static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
- {
- 	/*
- 	 * If the optimized kprobe is NOT supported, the aggr kprobe is
-@@ -1668,7 +1730,7 @@ static int register_aggr_kprobe(struct kprobe *orig_p, struct kprobe *p)
- 			init_aggr_kprobe(ap, orig_p);
- 		} else if (kprobe_unused(ap)) {
- 			/* This probe is going to die. Rescue it */
--			ret = reuse_unused_kprobe(ap);
-+			ret = reuse_unused_kprobe(ap, p);
- 			if (ret)
- 				return ret;
- 		}
+-- 
+2.56.1
 
