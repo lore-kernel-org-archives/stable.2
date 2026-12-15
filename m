@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345728;
-	b=Yxa/rD7Id2gN3ox5BxRbF1+18nuLjzVjr5cVt/w5LrKwC4QM/zGA2DO1HdOto54MUbMB
-	 +CcuBswb6s9jQ4v8qvjymTa/UesGg+0DVmf15qLAIQDojlKthxc/wdCkDF5S+vZdjxy24
-	 6UA2scyXIPhuWVJTb9hSraUjoLOZu6vgUVkMJwCu4r01XqQvP4c2om2oAxvuPmeAwEgvd
-	 oAj7+pn9WQosKrs+uWKDV4Zp56yrZ5a/FI+b3pd1Q7j3FWMPW8L0XieoaLGzPdy48CuEN
-	 KDZihZ9iVQqqBY+uvdTLrxgvXo/A2aVjD4bSGNoym4/QJcirE+P8GS9oagNcFlAfbhg==
+	t=1797345731;
+	b=QZQRoEd6jmhAqEeaVITYjk42VidFfwVkfitUjNWbanhhz/7WIlZFJJXeI6pytwooiVqE
+	 ZCKvq0JXeNMi12PXRiwAdFcW9ySz5olErbQwQZVkxTgD99njc84J7BSBYVM7YlQwVN5pW
+	 04x1QI16aqTcULFwhXR8CPE2D2eEYLjgUb/EmXhxXFGVIXXaBza1VITU2P35GbowtXAfS
+	 Ek+8pqOdW6kdOJ2nm49n6U0eE3l8/xzBihhOXHyeLExDloIR8nrAj+Dv2bFfYrcEW+lZb
+	 nz9ROuGnIe56Xy6xzMq75PuL+7h5SUZZf84+j+DqSPjW2oIvGm5q9180dy+le9S19XA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345728;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345731;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=7vgVqqZhUbMgopTQqOc0v0+qqlxEyj40vdm1AJqW4Z4=;
-	b=XY/X3aW+gVPmJCY0INDumUuf0DLYWtwHMz7B3XNhNLn2KOeiX6fkmO3GtizUJXO+mAZW
-	 dgZeCgJ1w3HDopMhg7ZOVktC2DoLqCJpSf8sLaM4Mz0gvsNMD+EZpZgg/kzHBFjw/e7j/
-	 3sFtVhs6l/JsWlqIrEJFNTUJLuUC8bfKlZBEvqCo1tQSBQzLOPDfZDU0JI+YX1iRltaDp
-	 3B2VFEiFb7/cJ1eIxBL+SOsM5cE26j7xRjNbjxHl9W095SlrPZmkjCY4MXCPNKANvmqji
-	 IgN4xmJyj/l+u95dAV2DVQoYiIUkS9XUeo8Zv5TRvyUA5kI+5iHV+Sd0b6mr5UapNrw==
+	bh=/w1OPsXmXihiyQ/wnYZJt5pc7y19hyr6+BiMz7+FPTI=;
+	b=U9GpUxXLWu/38+lK6fEOT9PH5tMCKfJQU+hrwQRF4GQ3ews/iNR1rQrzVtGB1531SVDq
+	 nUQIe7mrSct5PFZKLy+1nhAF3j3wFu9J/SIPSDsPJ6ATr36H/nKNgl10TVJ8bNJLSTH+l
+	 vb6JuRo3DiQZBv8MylMZX57OSaagtZv/H9v2MtU+fMu/v/kMpaj1314MqzJg0WMQ1VuzM
+	 /8hRmAQzaCNW0SYXU2NKK7X9sAGHewzFayFWoPntIwkN1fOIaikXJywNmaWV5hiFijV9V
+	 CTdzZ2tJ0ETpL8vLSF/oDi+V1bFpVe4oFwoZ0VMPWnGIu30FMWDHPvQxgii3OLVNlkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OrEP+1GH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dox2znJe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCDCD606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:42:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7FC1606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:42:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OrEP+1GH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2941F00936;
-	Tue, 15 Dec 2026 14:42:07 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dox2znJe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D47601F00936;
+	Tue, 15 Dec 2026 14:42:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797345728;
-	bh=7vgVqqZhUbMgopTQqOc0v0+qqlxEyj40vdm1AJqW4Z4=;
+	s=korg; t=1797345731;
+	bh=/w1OPsXmXihiyQ/wnYZJt5pc7y19hyr6+BiMz7+FPTI=;
 	h=Subject:To:Cc:From:Date;
-	b=OrEP+1GHAxCSeuqDGlAgQDkGpFLVsXTA5cJKinukV53X0kQgkN6oxLxL5fgPttOWh
-	 RC8dWCsy1b9nKmlWX98qPL/qoewZsgBzBw9mR1LiWf84S+8gU96D3+YTznBUZnfFpd
-	 MGmm96fwUmn09VXzjaskz84b8e5dbACXXv42jFcY=
-Subject: FAILED: patch "[PATCH] drm/amd/display: Fix DCE crossbar for RGBA8888 surface format" failed to apply to 6.1-stable tree
+	b=Dox2znJev3oocZkfy+wHJdWt+hh9hMHQ2q1O00jtnmjZo6PIoh4uaAjH2wMFd7jgS
+	 QOTYe53euXCXO1Van2VcUikRXJSrX4Wqs2HXNUyAvDq5q20PYZUaoIWYjSenQLVW+R
+	 OE4TfORjjNVNf5pGV5C4ujWq9MT1ofw70lx+QKRM=
+Subject: FAILED: patch "[PATCH] drm/amd/display: Fix DCE crossbar for RGBA8888 surface format" failed to apply to 6.6-stable tree
 To: harry.wentland@amd.com,Wayne.Lin@amd.com,alexander.deucher@amd.com,daniel.wheeler@amd.com,nicholas.kazlauskas@amd.com,pinglei.lin@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 15:40:16 +0100
-Message-ID: <2026121516-evaluator-gurgling-cde9@gregkh>
+Message-ID: <2026121516-outnumber-immunize-1be3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 3024a6cb596a5ee5303d8516af8a13260b4a412a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121516-evaluator-gurgling-cde9@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121516-outnumber-immunize-1be3@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
