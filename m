@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347049;
-	b=zbRRjr4I5OXqZMqajOxQTA28X9g+XV1ABIsfTHYS5hNyFCBR1M6mk9m+JF0VypteW5Zg
-	 8A0APuix1UURvoCV2/64UzfSXK9FJT/+ojSY8rLeqN9mKkMD3bqEVR3yjHIwslxV/0pXv
-	 p5oSSvPi5o523HO1qg6NzSBIoUjbqfznDbyup2ko2rwHBg5DvCTOHn6sXkV9U/aQjVfr9
-	 hEkKESey/9+8FRB7Dt5661bm24DCj2j5+AJ50tRfy8QCwcOGazIgOHiPcxQHxJAkvHPyO
-	 P0NQoeoCU2LdaHSc/Bd7/Dr/UqC9U72WhPHusCaJcdVi2MyJ8/vU1shq4W/SkqNXBwQ==
+	t=1797347052;
+	b=5LomQQO8qpPq5VEeRWqpksEGtyzIPROwuOaeHyInukLyrdoIJNTVP7toaf+WJTpvUqns
+	 fzuoJFg59TrBTdVCOcEFX+UFBRSPKpkGW9ZXF/1APxdAvvnIXgszgt9Ed1PG8/UlcDiM0
+	 DID2dwVmGGhkxXvuHoEzFPvc3TmqV4UHOKCbA+zwdIAaMEzWVaC0VAChAyLXC2wUtUGN+
+	 FgKrCPhYRlA6sVNNBi4bd900qBskD9xYKpbReF523sziAwvs9RGRU+FhEl4BNtsNk0ajN
+	 36P1um/KABxnEbnamYts0N4gxymrERZeXds5c8sSUdBmFo/TfBfsBJrtw8qrI+AJ0bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347052;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=SraGjwxn+MeQrQ8fSNj0ilOApu1azKbwXteB37i13CU=;
-	b=pxzqRJ3zVskSoDmgwqtc/39+C0NMU3ybffd1ij5F0uyLEhDdNF4sNYwnItQyAz4CtAz0
-	 wE3esNXh0jVB9ZCOfRi/nXgnHxSrkJq1uR4wpWLH5cSi7azarzcaSoP6JWJ2xA1X17Ufm
-	 lL+yXpllkAS3eYsxBRGeDvOwa3ySKDg2GrQeGFcI1TVnH3b86uf9PKGVy2S6aKG+ujrTM
-	 +jf8XgGi/cbbzzgemlYmcyjLBbflNhJLo0oOLvQ00zeAZ05WMEYHcjHITn7Bi94G1t0yq
-	 t2ySR1YvdEtP1OlhWrXRqKLHmnLQJTMGSFQXQ4dqmownlRSAK6E7LCn+x/X98h8hy6g==
+	bh=qwkDfUXM9UiBOCAvZAzPWUE85Z9ve7VvlWTHsdUAfZ4=;
+	b=XlkW/mPruy6kHdLoMZFXXODLRr7v6giDd71otwn3jx3JfVsBfipAvwHrP02vvfBMWUxZ
+	 HHvOol4uq6cAPjPtpwRa7wkfKgXEonXFkdHvDgaRk7qyeHp3UDOwt41eQNZQGfw4gcbbJ
+	 0n5X4LBlXEG95ih1i38tKM7v0sSIiyrbRogbDAFmBkmy6WMLBNhJZDFNROpUYzL7tvi6f
+	 rGcyu0bZ9tOlZD18/LfCZiwUPWY0XDV7+ML6aMtyo/TLE0OjPvwDcfzBoi3dqF7T2vLSb
+	 YkVokdnNGtt4Foz7dI8F5umqam4CGwpb2R+akiPLpfMsUVLYJayHZxOCbQrq8ZFncUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eVsXvTJy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZNWvNJbh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64118606A322
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C5E606A331
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eVsXvTJy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA05E1F00936;
-	Tue, 15 Dec 2026 15:04:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZNWvNJbh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A16AC1F00936;
+	Tue, 15 Dec 2026 15:04:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797347049;
-	bh=SraGjwxn+MeQrQ8fSNj0ilOApu1azKbwXteB37i13CU=;
+	s=korg; t=1797347052;
+	bh=qwkDfUXM9UiBOCAvZAzPWUE85Z9ve7VvlWTHsdUAfZ4=;
 	h=Subject:To:Cc:From:Date;
-	b=eVsXvTJy3fWmsmz7VSnH7fxEvVOzcXPry9ErS4w7Rlj+s4hCNAPUOcunw1JQeVZg7
-	 BFWye9wd6+mixp+kRyQiSzird692kro89jfE1pnLfNiAug5QTxAWQGUDeLrd+TuWiT
-	 UzVTZXv2RK+Ml60WpuMTDtlL+f0N0n3JH7WqXbe0=
-Subject: FAILED: patch "[PATCH] drm/i915/backlight: Convert GOP PWM level to nits for VESA" failed to apply to 6.18-stable tree
-To: suraj.kandpal@intel.com,arun.r.murthy@intel.com,joonas.lahtinen@linux.intel.com,ville.syrjala@linux.intel.com
+	b=ZNWvNJbhvulDcOXDUyWozsAajIMiOODbqZj/Mj6WyS6/h+63juvCMKsMxSEWa1KV2
+	 Xg9y2t+Lsf2SWbB1CSYs593UH3bb75/OSs5WJFSeoIkvzBPiqQbIZspMyhJ8uUOkJn
+	 +bhkrlC/YekKmZNPm63mBymmCdlCh/ZcWlp3CF2E=
+Subject: FAILED: patch "[PATCH] drm/i915/bios: Add quirk to allow eDP joiner on ASUS ROG" failed to apply to 7.3-stable tree
+To: ankit.k.nautiyal@intel.com,jani.nikula@linux.intel.com,joonas.lahtinen@linux.intel.com,stable@vger.kernel.org,suraj.kandpal@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:55:07 +0100
-Message-ID: <2026121507-luxury-amiable-5cd6@gregkh>
+Date: Tue, 15 Dec 2026 15:55:14 +0100
+Message-ID: <2026121514-protegee-luckiness-76b8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,23 +51,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x 876c9f9097e94af6d85b102d4b3487240c8aae5c
+git cherry-pick -x 202103f76df364623ef3f64303f4ed070d41476b
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121507-luxury-amiable-5cd6@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121514-protegee-luckiness-76b8@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,72 +79,105 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 876c9f9097e94af6d85b102d4b3487240c8aae5c Mon Sep 17 00:00:00 2001
-From: Suraj Kandpal <suraj.kandpal@intel.com>
-Date: Mon, 7 Dec 2026 12:11:02 +0530
-Subject: [PATCH] drm/i915/backlight: Convert GOP PWM level to nits for VESA
- luminance
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From 202103f76df364623ef3f64303f4ed070d41476b Mon Sep 17 00:00:00 2001
+From: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+Date: Fri, 13 Nov 2026 17:41:06 +0530
+Subject: [PATCH] drm/i915/bios: Add quirk to allow eDP joiner on ASUS ROG
+ Strix SCAR 18
 
-The panel target luminance is only meaningful when the panel is in
-DPCD backlight control mode. When GOP leaves the panel in PWM mode we
-read it as 0 and enable the backlight at 0 nits, leaving the screen
-black until userspace restores the brightness.
+On Arrow Lake, VBT defaults the eDP pipe joiner enable bit to
+disabled, and commit 650471948e49 ("drm/i915/dp: Avoid joiner for
+eDP if not enabled in VBT") made the driver honor that default.
 
-Read the luminance from DPCD only in DPCD mode. Otherwise convert the
-current PWM level to nits, falling back to max if the PWM is off.
+On the ASUS ROG Strix SCAR 18 (G835LXG), the bit in VBT is left to
+the platform default instead of enabling it, even though the
+3840x2400@240Hz panel requires the joiner to reach its native
+mode. As a result the mode is pruned and the panel is limited to
+120Hz.
 
-Fixes: 8d502933ac20 ("drm/i915/backlight: Setup nits based luminance via VESA")
-Cc: stable@vger.kernel.org # v6.18+
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15671
-Suggested-by: Ville Syrjälä <ville.syrjala@linux.intel.com>
-Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
-Reviewed-by: Arun R Murthy <arun.r.murthy@intel.com>
-Link: https://patch.msgid.link/20261207064102.1508207-1-suraj.kandpal@intel.com
-(cherry picked from commit 996fd57f7904b1031a337eb37c09de2ba58e87a3)
+Since the VBT bit cannot be relied upon globally for ARL (it is
+needed to block the joiner on at least one other machine), add a
+machine-specific quirk, to bypass the VBT restriction and allow the
+joiner on this machine.
+
+v2: set panel->vbt.edp.pipe_joiner_enable directly in intel_bios.c
+(Jani)
+
+Fixes: 650471948e49 ("drm/i915/dp: Avoid joiner for eDP if not enabled in VBT")
+Cc: Suraj Kandpal <suraj.kandpal@intel.com>
+Cc: Jani Nikula <jani.nikula@linux.intel.com>
+Cc: <stable@vger.kernel.org> # v7.1+
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/16854
+Signed-off-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
+Link: https://patch.msgid.link/20261113121106.3241899-1-ankit.k.nautiyal@intel.com
+(cherry picked from commit 6d00cec4c9becea6540f75820bc0837d14ea7611)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 
-diff --git a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-index dc2f0f3088a9..2dc30cc96e58 100644
---- a/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-+++ b/drivers/gpu/drm/i915/display/intel_dp_aux_backlight.c
-@@ -534,6 +534,20 @@ static void intel_dp_aux_vesa_disable_backlight(const struct drm_connector_state
- 						    intel_backlight_invert_pwm_level(connector, 0));
+diff --git a/drivers/gpu/drm/i915/display/intel_bios.c b/drivers/gpu/drm/i915/display/intel_bios.c
+index 7b6a6f8c3cf1..b77d1599482a 100644
+--- a/drivers/gpu/drm/i915/display/intel_bios.c
++++ b/drivers/gpu/drm/i915/display/intel_bios.c
+@@ -41,6 +41,7 @@
+ #include "intel_display_types.h"
+ #include "intel_display_utils.h"
+ #include "intel_gmbus.h"
++#include "intel_quirks.h"
+ #include "intel_rom.h"
+ #include "intel_vdsc.h"
+ 
+@@ -1575,6 +1576,10 @@ parse_edp(struct intel_display *display,
+ 	if (display->vbt.version >= 261)
+ 		panel->vbt.edp.pipe_joiner_enable =
+ 			panel_bool(edp->pipe_joiner_enable, panel_type);
++
++	/* Some machines need the joiner regardless of what VBT says */
++	if (intel_has_quirk(display, QUIRK_ALLOW_EDP_JOINER))
++		panel->vbt.edp.pipe_joiner_enable = true;
  }
  
-+static u32 intel_dp_aux_vesa_level_from_pwm(struct intel_connector *connector, enum pipe pipe)
+ static void
+diff --git a/drivers/gpu/drm/i915/display/intel_quirks.c b/drivers/gpu/drm/i915/display/intel_quirks.c
+index e3303d5146e8..ec3a79c87e73 100644
+--- a/drivers/gpu/drm/i915/display/intel_quirks.c
++++ b/drivers/gpu/drm/i915/display/intel_quirks.c
+@@ -108,6 +108,16 @@ static void quirk_enable_dpcd_backlight(struct intel_dp *intel_dp)
+ 	drm_info(display->drm, "Applying Enable DPCD Backlight quirk\n");
+ }
+ 
++/*
++ * VBT on some machines defaults the eDP pipe joiner to disabled even though
++ * the panel requires it to achieve its native mode, so allow it regardless.
++ */
++static void quirk_allow_edp_joiner(struct intel_display *display)
 +{
-+	struct intel_panel *panel = &connector->panel;
-+	u32 level;
-+
-+	if (!panel->backlight.pwm_enabled)
-+		return panel->backlight.max;
-+
-+	level = intel_backlight_level_from_pwm(connector,
-+					       panel->backlight.pwm_funcs->get(connector, pipe));
-+
-+	return level > panel->backlight.min ? level : panel->backlight.max;
++	intel_set_quirk(display, QUIRK_ALLOW_EDP_JOINER);
++	drm_info(display->drm, "Applying allow eDP joiner quirk\n");
 +}
 +
- static int intel_dp_aux_vesa_setup_backlight(struct intel_connector *connector, enum pipe pipe)
- {
- 	struct intel_display *display = to_intel_display(connector);
-@@ -584,8 +598,13 @@ static int intel_dp_aux_vesa_setup_backlight(struct intel_connector *connector,
- 			panel->backlight.max = 512;
- 			panel->backlight.min = 0;
- 		}
--		panel->backlight.level = intel_dp_aux_vesa_get_backlight(connector, 0);
--		panel->backlight.enabled = panel->backlight.level != 0;
-+		if (current_mode == DP_EDP_BACKLIGHT_CONTROL_MODE_DPCD) {
-+			panel->backlight.level = intel_dp_aux_vesa_get_backlight(connector, 0);
-+			panel->backlight.enabled = panel->backlight.level != 0;
-+		} else {
-+			panel->backlight.level = intel_dp_aux_vesa_level_from_pwm(connector, pipe);
-+			panel->backlight.enabled = false;
-+		}
- 	} else if (panel->backlight.edp.vesa.info.aux_set) {
- 		panel->backlight.max = panel->backlight.edp.vesa.info.max;
- 		panel->backlight.min = 0;
+ struct intel_quirk {
+ 	int device;
+ 	int subsystem_vendor;
+@@ -271,6 +281,9 @@ static struct intel_quirk intel_quirks[] = {
+ 	/* Xiaomi Book Pro 14 2026 */
+ 	{ 0xb081, 0x1d72, 0x2424, quirk_disable_psr2 },
+ 	{ 0xb080, 0x1d72, 0x2424, quirk_disable_psr2 },
++
++	/* ASUS ROG Strix SCAR 18 G835LXG */
++	{ 0x7d67, 0x1043, 0x3b29, quirk_allow_edp_joiner },
+ };
+ 
+ static const struct intel_dpcd_quirk intel_dpcd_quirks[] = {
+diff --git a/drivers/gpu/drm/i915/display/intel_quirks.h b/drivers/gpu/drm/i915/display/intel_quirks.h
+index 4996419ae76b..c64d0fc39905 100644
+--- a/drivers/gpu/drm/i915/display/intel_quirks.h
++++ b/drivers/gpu/drm/i915/display/intel_quirks.h
+@@ -24,6 +24,7 @@ enum intel_quirk_id {
+ 	QUIRK_DISABLE_EDP_PANEL_REPLAY,
+ 	QUIRK_DISABLE_PSR2,
+ 	QUIRK_ENABLE_DPCD_BACKLIGHT,
++	QUIRK_ALLOW_EDP_JOINER,
+ };
+ 
+ void intel_init_quirks(struct intel_display *display);
 
