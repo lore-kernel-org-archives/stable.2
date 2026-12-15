@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348217;
-	b=A+DM+3FzX0+uh2/ldo4J5ssLmbRe3T0C/bC+fG+gS2yDTtxwaDlhxnAhQJkmoZ7J9OP0
-	 FdX/4rx6asUU2/o3e/H9RW4FObn9JwNDiEid0vFIn2aJN4NZUDEy/fjam5p70iakVnnsR
-	 mjmqS/i0i/qQ2Yr2vHiuu54b2Kmt4fj0A1IYltPM1EETmyVrUrxlejzevoZ1U7tnPfLua
-	 6eLmm30WHKuhIIMBFB/yl6rVH5U2uhaZgV4CU8BWdUMHJMUVMOmgoh+CI5JkMkZtiWHnZ
-	 gnEmm4XZ3IQbPbtXmLkDCRbyvqXPr4msIS/boceHFrcfySrvkUrwCsCCkxHjU9q6+9A==
+	t=1797348220;
+	b=5hVX64mQQQmcO60Ve9pk6QtlTurCY3IXMSLo2guDGyExY49S55VcmdyRGd7DzL4A3E8f
+	 CWSKuOnIj+aHI5F8HMdq9cmmMoncfL+BoyAdAXkwZtAC6vx3Z5oo3M3v5elj+SPEz3Iu8
+	 0lPJRLOJv06xRVHUwvZzyvSV6VE77snsQwV8Uz7bugFN79EgdDVHjuu9zJNdvDia3Oy2t
+	 2B1uaFc2MiEFEI295VqHyxf1YmyiO5zzHCWx29mwbaRBEh6Bh99SG8c0KJzzpWsGxLng5
+	 Tg418clU5BAB5yLjDHdxqIUkW9LVQ82CntgQSrEF1xMFNS5334s485Qbza1yVgSRvmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348220;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=j8hsGY8ZmbALiD5V+dEYY1A8uyMcG7p0GKD3TQVdlss=;
-	b=gLAOJVwAN4dgtqGUa96M6YKtemBs1dQjGSf9sNdN8Wq9Ozo+ioNlYVyocr+NvmSHMXoX
-	 IMZT8xhuKkiUDY2BwSrDjGHsIMg+4nUzFApGftJXXN6sfCY9S71k+4a94/3yFJEIkRMDT
-	 VXC5schtP3blxWeMcyoy+pfbvfAFVtLieKMxV5d+prcfpiSq7vGRYPybOKrS1hoci0kXo
-	 2Bd6BCSDuhoGoD7xC137l5+cPVA7uvTRTS8RIDOK1qwH0kwFx0DNytcLbwIF8OF1NTTk0
-	 nS6bi09wBiIEv0Xsxf97KMTMG+nIBKVrkohkoZr6M5btVTnvmtG2L7JqEQqaDqmFI+w==
+	bh=J6+8hPcn8iGLjiYdOQmr7jzTawzwjUqlCC73ssr1/vI=;
+	b=VEPONF82vcBomm97Tskx0G3S8WYuCvlHOx9yWp5LrZGE24dH+Z7UqFGNdhuakJua/hn1
+	 9aFTFm6gEFHYyH+Li30OzfhCqVZVDqikhfuIrxpKx7usOjJTBygMIg50axZwPXD3DpFj9
+	 nxhX+IYuhfkL6aB/cuAtzQwsUEcMeZQCe7o97yxCq5kKAd9tzzjeIk411+2aC2JBCYZtr
+	 F3iwloB1WCVSsoArWsqPuPFTDMEZRDXnF/DhxwbN8FcyXWO04ChEmS3i8G6QqQePdQwtm
+	 GoUbiBQJSDaKIKtTPxu9tfGBdRRaPw2V2J2ehYQEXGgmzrf2WNBJ3Kj1wYsWEk2E8IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aGpN2mn1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K6mpTaqL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59C1D606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:23:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FA6A606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:23:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aGpN2mn1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACB001F00936;
-	Tue, 15 Dec 2026 15:23:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K6mpTaqL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9921F00936;
+	Tue, 15 Dec 2026 15:23:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797348217;
-	bh=j8hsGY8ZmbALiD5V+dEYY1A8uyMcG7p0GKD3TQVdlss=;
+	s=korg; t=1797348220;
+	bh=J6+8hPcn8iGLjiYdOQmr7jzTawzwjUqlCC73ssr1/vI=;
 	h=Subject:To:Cc:From:Date;
-	b=aGpN2mn18LUfc1CBO+5ESy9XYtoBuNdejeOPMFSDVFE7VjPCVpHJWWOY9IUUCL5PE
-	 fmYum+FspMWhabVn5NPt4UTRUUP8gqYefJNOEQpUHAjg0HbKhEGD+R23mrlnxo0Mde
-	 fwaOrNhXnELZkvxrst39/CSP+WdYsrzBwHhX7jSk=
-Subject: FAILED: patch "[PATCH] usbnet: don't lose rx mode updates that arrive during" failed to apply to 6.1-stable tree
-To: m.yary16@gmail.com,willemb@google.com
+	b=K6mpTaqL6GR4u7penkyySq/SnMf6yUeVktMwyuF2kQkciPo/58Akdriuv4onOTx+L
+	 7bo7F85o1XsyLyWtt9r8CpS2j5B6BFfjBaCt22kawwD7oLIXLQX7toVdF8A6Ki1xA1
+	 GLD5ufipIq1lIZBmK8LF2vQig5TapTzKs16NNAKE=
+Subject: FAILED: patch "[PATCH] usb: gadget: uvc: fix dwFrameInterval array leak on frame" failed to apply to 6.12-stable tree
+To: priyankamani2100@gmail.com,gregkh@linuxfoundation.org,stable@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:11:02 +0100
-Message-ID: <2026121502-esquire-crafter-7f8b@gregkh>
+Date: Tue, 15 Dec 2026 16:13:31 +0100
+Message-ID: <2026121531-boaster-poise-8c75@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 90184cf628a974db485023fa033338c56cfb51c7
+git cherry-pick -x 8709574b038995b47a473dd4073ee62baf02f87c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121502-esquire-crafter-7f8b@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121531-boaster-poise-8c75@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,102 +79,77 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 90184cf628a974db485023fa033338c56cfb51c7 Mon Sep 17 00:00:00 2001
-From: Mahdi Yari <m.yary16@gmail.com>
-Date: Thu, 3 Dec 2026 14:43:59 +0330
-Subject: [PATCH] usbnet: don't lose rx mode updates that arrive during
- set_rx_mode()
+From 8709574b038995b47a473dd4073ee62baf02f87c Mon Sep 17 00:00:00 2001
+From: Priyanka Mani <priyankamani2100@gmail.com>
+Date: Tue, 3 Nov 2026 06:29:25 +0000
+Subject: [PATCH] usb: gadget: uvc: fix dwFrameInterval array leak on frame
+ removal
 
-usbnet_deferred_kevent() tests EVENT_SET_RX_MODE, calls the
-minidriver's set_rx_mode() and only then clears the bit. set_rx_mode()
-may sleep in a control transfer. If the rx mode changes meanwhile,
-usbnet_set_rx_mode() sets the bit and requeues the kevent, but the
-trailing clear_bit() wipes that request, so the rerun finds the bit
-clear and the new filter is never sent.
+uvcg_frame_dw_frame_interval_store() allocates the frame interval array
+and stores it in uvcg_frame::dw_frame_interval. The array is only freed
+when it is replaced by a later write to the dwFrameInterval attribute.
 
-This was observed on a machine in real use: an OpenWrt router whose LAN
-port, an ASIX AX88179A (0b95:1790) on cdc_ncm, is bridged with a WiFi
-AP. After boot or a USB replug, WiFi clients could not reach hosts
-behind the USB port. The bridge enables allmulti and promisc while the
-first SET_ETHERNET_PACKET_FILTER is in flight, and usbmon shows that
-request as the only one, without promisc:
+Frame items use the generic uvcg_config_item_release(), which frees the
+frame itself but not the interval array, so the array is leaked every
+time a frame directory is removed after dwFrameInterval was written.
+This happens on every normal teardown of a configfs UVC gadget, and
+kmemleak reports it as:
 
-  S Co:1:009:0 s 21 43 000e 0000 0000 0
+  unreferenced object 0xffff8881027f5040 (size 8):
+    comm "uvc-frame-inter", pid 281, jiffies 4294827366
+    hex dump (first 8 bytes):
+      15 16 05 00 00 00 00 00                          ........
+    backtrace (crc 60980708):
+      __kmalloc_noprof+0x4ca/0x7a0
+      uvcg_frame_dw_frame_interval_store+0x299/0x440 [usb_f_uvc]
+      configfs_write_iter+0x2ac/0x490
+      vfs_write+0x60f/0x1100
+      ksys_write+0xf9/0x1d0
+      do_syscall_64+0xfa/0x5e0
 
-so the adapter keeps dropping unicast for other MACs. Setting promisc
-by hand afterwards (ip link set eth1 promisc on) sends 000f and fixes
-it. The cause was found by reading usbmon traces and the code, with
-the help of an AI coding assistant (Claude), which also helped write
-and test this patch.
+Give frames their own release callback that frees the interval array
+together with the frame.
 
-Reproducing it needs no kernel changes: add the cdc_ncm port to a
-bridge, replug the adapter (or reload the usbnet modules) and watch
-usbmon for "s 21 43" requests. The race does not hit every time.
+The leak was found with kmemleak while exercising configfs gadget
+functions in a VM.
 
-Clear the bit with test_and_clear_bit() before calling set_rx_mode(),
-so a request made while it runs is handled by the requeued kevent.
-No retry is lost: the bit was already cleared whether or not
-set_rx_mode() succeeded.
+Fixes: 46919a23ee87 ("usb: gadget: uvc: configfs support in uvc function")
+Cc: stable <stable@kernel.org>
+Signed-off-by: Priyanka Mani <priyankamani2100@gmail.com>
+Link: https://patch.msgid.link/7f7db2bcb2c5d248cf72a270bd18afc71cf01559.1793687064.git.priyankamani2100@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-test_and_clear_bit() is fully ordered, but the set_bit() in
-usbnet_defer_kevent() is not. On weakly ordered CPUs a kevent that is
-already running could see the bit before the rx mode change behind it,
-such as a new multicast address, clear the bit and send the old
-filter, and the requeued kevent would then skip the update. Add
-smp_mb__before_atomic() in usbnet_set_rx_mode() to pair with
-test_and_clear_bit(). It goes there rather than in
-usbnet_defer_kevent() so the other events are unchanged.
-usbnet_defer_kevent() starts with the set_bit(), so no access sits
-between the barrier and the atomic.
-
-Tested with that reproducer on the same hardware (Intel Atom x5-Z8350,
-AX88179A on cdc_ncm) running OpenWrt 25.12.5, kernel 6.12.94, with
-this change backported. In runs where the race hit, the unpatched
-kernel never sent promisc (4 of 4 module reloads) and bridged traffic
-failed. With the fix the requeued kevent sent it (3 of 3 reloads, 2 of
-2 replugs) and bridged traffic worked. Those runs were without the
-barrier, which compiles to nothing on x86. Not tested on a
-weakly ordered CPU, not run-tested on net and not tested with kernel
-selftests. On net, usbnet.o builds with W=1 for allmodconfig and
-allyesconfig without new warnings.
-
-Fixes: 1efed2d06c70 ("usbnet: add a callback for set_rx_mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mahdi Yari <m.yary16@gmail.com>
-Link: https://patch.msgid.link/20261203111359.36444-1-m.yary16@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-
-diff --git a/drivers/net/usb/usbnet.c b/drivers/net/usb/usbnet.c
-index 97a30dd22c54..5f39e54cca87 100644
---- a/drivers/net/usb/usbnet.c
-+++ b/drivers/net/usb/usbnet.c
-@@ -1176,6 +1176,10 @@ void usbnet_set_rx_mode(struct net_device *net)
- {
- 	struct usbnet		*dev = netdev_priv(net);
+diff --git a/drivers/usb/gadget/function/uvc_configfs.c b/drivers/usb/gadget/function/uvc_configfs.c
+index 88d78edec4b2..a8717c95e5ed 100644
+--- a/drivers/usb/gadget/function/uvc_configfs.c
++++ b/drivers/usb/gadget/function/uvc_configfs.c
+@@ -2143,14 +2143,26 @@ static struct configfs_attribute *uvcg_frame_attrs2[] = {
+ 	NULL,
+ };
  
-+	/* order the rx mode change before the bit, pairs with
-+	 * test_and_clear_bit() in usbnet_deferred_kevent()
-+	 */
-+	smp_mb__before_atomic();
- 	usbnet_defer_kevent(dev, EVENT_SET_RX_MODE);
- }
- EXPORT_SYMBOL_GPL(usbnet_set_rx_mode);
-@@ -1184,8 +1188,6 @@ static void __handle_set_rx_mode(struct usbnet *dev)
- {
- 	if (dev->driver_info->set_rx_mode)
- 		(dev->driver_info->set_rx_mode)(dev);
--
--	clear_bit(EVENT_SET_RX_MODE, &dev->flags);
- }
++static void uvcg_frame_release(struct config_item *item)
++{
++	struct uvcg_frame *frm = to_uvcg_frame(item);
++
++	kfree(frm->dw_frame_interval);
++	kfree(frm);
++}
++
++static const struct configfs_item_operations uvcg_frame_item_ops = {
++	.release	= uvcg_frame_release,
++};
++
+ static const struct config_item_type uvcg_frame_type1 = {
+-	.ct_item_ops	= &uvcg_config_item_ops,
++	.ct_item_ops	= &uvcg_frame_item_ops,
+ 	.ct_attrs	= uvcg_frame_attrs1,
+ 	.ct_owner	= THIS_MODULE,
+ };
  
- /* work that cannot be done in interrupt context uses keventd.
-@@ -1295,7 +1297,7 @@ usbnet_deferred_kevent(struct work_struct *work)
- 	if (test_bit(EVENT_LINK_CHANGE, &dev->flags))
- 		__handle_link_change(dev);
- 
--	if (test_bit(EVENT_SET_RX_MODE, &dev->flags))
-+	if (test_and_clear_bit(EVENT_SET_RX_MODE, &dev->flags))
- 		__handle_set_rx_mode(dev);
- 
- 
+ static const struct config_item_type uvcg_frame_type2 = {
+-	.ct_item_ops    = &uvcg_config_item_ops,
++	.ct_item_ops    = &uvcg_frame_item_ops,
+ 	.ct_attrs       = uvcg_frame_attrs2,
+ 	.ct_owner       = THIS_MODULE,
+ };
 
