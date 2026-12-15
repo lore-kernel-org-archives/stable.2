@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342234;
-	b=MvNZRFppr/6nKR80qiF0vd98vuCwpNF+P4AzJ7B/ZAT/XT783A3kry/+YWSKJcz3Xm7/
-	 k5xeVwVwEqDc4er6b3+R8a0iXjfM3sB28ToUvtvWBnGPJ1r7CeDV3oS2no3SUwfSlUPQa
-	 Y+VT8p1Yng3qVZpkNq/sP7hCj7DjkdihF+nUPO2aBc9zLzIQvX4jYpAxlBqgPpAtO/bNj
-	 MzucLf1D3anojTJQ3vvr3lKmC/vXBy1pq9ejEJ7e53fk7J+TRE1PRCizXDqcThmhy2tl4
-	 gOj8V/eYglnOjhcbhJwWMFVn3riTsjeS0H1rbmLQbWrpkIi0fUmfyMqv+csA+Pi0HrQ==
+	t=1797342236;
+	b=d5rs5GhPUNQqk/i+JDnGLI6pOGOs3H11QpwIXSqc/2LVp+od/fsioO36d9sWQonBUWy6
+	 yCKC6ulr8wtZY6+Ybo2jQsMTfki4KhBgbWPQm+4iDUvPZ3p4+Q6W2MI+55sDVQ30zu7WM
+	 UsmMZejR3YTzz2KEUPx8+OUG4reKKoTutC4vJdbt9rF11ULcF/L6JjTCjBvjQyKOGrUdP
+	 msHVKwSjFnMtRZ/BvrODeTM1ute45nOGTMMhs79gWEQUiKPNdyWeDuIHk6LJo6slLDSQb
+	 jHODygcFvOBmGzCKIaxO/hYqnWQkJHvQXsG6rnl/6tv2pSvAmdi5tYaBk8qHSb/+JJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342236;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=w+N6vkcNhoM5nU2iY1il/dYFjtfl1SM0MBuQuVF4vdw=;
-	b=P9WTJfaSA9Wgr04vqP4uiE9FrFP7Cs2WepjoucV6kq+64+pMhId9Fbuu0b6iGBBPG8Iq
-	 L9f536jXrFuRQARXB9qP7h4AwdEmumW3mn0g2v9ZcU4shwovnWDqFy8oMi+lVlKXa74zu
-	 fPI8A8KPAJFO/jBhSUmb6gojOgnYYHyAH16n6g/XX+6fvVzWqKvErifzDs1/gyXZCawkv
-	 a5uIoNNOmJGgWljJDzq9PJs07MCBaNZammaBVAg1Q3erW8BvQiJijVjvAbFNObzQ/ytFq
-	 qMxwcFCcjvppCk23uOwaWqWLcPy0/V/d3eXE3Dn/Su0RXCGEfULnQDnzwbtv1N9eSuA==
+	bh=+Cr6Hff6iZkT6szOvE4dBWzeKVc7PAW5p4k/kEFWxJw=;
+	b=OdHWV1CIBB5PJxwd7yOAaEmpD/bMIJbY3EcurMA/aWcfUJQ/xeGaE/QrZ+5n0C0Chri8
+	 hawOx3LkA5PYngcK3xnrDiNIGBposlFkn2Qy8kXCvpSZ364/LvYrh2to6zXAC8RXcM0dV
+	 guyujtF0kid3pnuN5zpIDhB+pnb83EwvASy4Udw66T+q2zEda5/T2aNCP+f3WPfdOzGSs
+	 v0TZCls7/UEOFpOKWluUxfqPChFLd9aseXTl1Of9u9uzcTt7Z+xb2V+K/RLdfMhF40vmp
+	 JgKV2RG9+ko5Qfw9c3D89VexiiGwcDUbKTHRzAjHMrKA5JLu3V6q7A/gweDc/DIqvGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f9tmKiku;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BHQGenTS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB7D5606A684
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:43:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4908606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f9tmKiku
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DE9F1F01564;
-	Tue, 15 Dec 2026 13:43:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BHQGenTS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16D2F1F01564;
+	Tue, 15 Dec 2026 13:43:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797342233;
-	bh=w+N6vkcNhoM5nU2iY1il/dYFjtfl1SM0MBuQuVF4vdw=;
+	s=korg; t=1797342236;
+	bh=+Cr6Hff6iZkT6szOvE4dBWzeKVc7PAW5p4k/kEFWxJw=;
 	h=Subject:To:Cc:From:Date;
-	b=f9tmKiku0seNIEYqukJuj2qIeV8W2wAEqyCfwM7KE1VIoYgk0d35/I7NZG288WUTo
-	 bAng9Xk6Tk+Jw8dQD6+BFpg4GR+++i73HD9ZIEiQPWa/LKMEzbxS1shLhROE9q14co
-	 grDG3bWaPqNJWjhGaRfnD68hT+/mYJ5rYjjun3Cs=
-Subject: FAILED: patch "[PATCH] scsi: target: core: Reject emulated data-in commands with a" failed to apply to 6.12-stable tree
+	b=BHQGenTSCxFkb8dEG8tmM5P66qS7mqT324oFQXqwQioq7DDhOltfZxpfjVF7h72Oh
+	 P8R7ez0Di3YxHl/b5/qWkp5jFkLqcY9PhXgvvNJqtHo+Uwwy92gecuhgoXY4EiqHo5
+	 JQeRx+oOVngcNNgtRtPXrKqaLEmxo2HhsaXGsNbM=
+Subject: FAILED: patch "[PATCH] scsi: target: core: Reject emulated data-in commands with a" failed to apply to 6.1-stable tree
 To: zakaria.belkadi@inria.fr,michael.christie@oracle.com,mkp@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:37:02 +0100
-Message-ID: <2026121502-semester-fastness-c63c@gregkh>
+Date: Tue, 15 Dec 2026 14:37:03 +0100
+Message-ID: <2026121502-debtless-unimpeded-de44@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 5024fac61bb1733f07a930ccfda9526be45fc849
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121502-semester-fastness-c63c@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121502-debtless-unimpeded-de44@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
