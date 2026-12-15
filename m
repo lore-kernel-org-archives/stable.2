@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340204;
-	b=4cFCmDQ12+YQakV0tCtSifqnYLPnJ2TdJw84RWdS7FsdNeEW/ErfVFGorwaRMYHGl5A/
-	 Z0fwP1wOUWqWXRUJeb8rHbD9d24iHVpk3x9KAf4h2NayprfbbaC2dRRLmiI2NwEs8tdjC
-	 bw9oABJp0+iffomIp3d44IpsAvk0hBoULzsOO5obzhB+oSqbLMleXRRtiip/pz7bujZ1N
-	 UNv3FNc463GDfzXeN6cZr5Z+LoCngCL3V6ZLbk0+g2Rj6RPD8JQBJ8juM/D+odih/HNN8
-	 fzsQ30UalwhIX9nPljiD5uiXyd5tU/9fS4sKdTsAaiTejvr5AdPP1gSvgibUTRyKyzA==
+	t=1797340208;
+	b=mVStFVw2Ol2cg1Z9TOjgMPBPwcvXAE0GLMgXhZjQLcxJosuGovtkpvMVlTr4V2TORTaL
+	 Rn+gZpmDSjZCGQdV3ElymWN0dyIxTvp6dz9ZW1+MccmU+gUepGDXK04I3tR9FzpFIB/sa
+	 AfXUTxBIuhEJZ7g+JnCTCGrlfopLPcdcRFK/TcFcs3AA4bfe11SxohopiGQ9FHZj94bjf
+	 T4iLeI89l2Zz6fLRllS8XWUHn8h5vcJdzEyJninIfVkz7ywJ28G9gzRHyOSWQ3YF6wZ+N
+	 BmHJoja/M0IrNF3e3Kfo2HTXloWhHdNxGscv1Sun9DoJsJgScwunTnjsJ7bejGCD8bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340208;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=wHyZ+rIFi0fzCABKc4cUUZ4Zy/g5Ce4dzXLp75aZ8Ec=;
-	b=N71YuespqQrZfpJXPlFUdU9ZN7JVds+cNNM8jXo5CpsFsBpfnNTUGKxzM9f9JFJ8b0To
-	 s8zHZ/0bgsaNIji9Cj2gw1kniuzckvQqmecLbBN+JrumI919ZDTC02KwAQRB9fuddYlUo
-	 tNyMqoR/G6Vw7qV7DyIQnlH3+9Cy+pAm59XbR1wkac5z1xJGDosvELnMGFcMxASDl0hjI
-	 xPoM6f+LVPVZ/zFu8+udTv3imTX0/Ss9dfM5NtJ2bfpRlA7FJbJshvlwbek5nM15wZJUI
-	 u3/3BjrtL5FbobiM716pqv0XQ64Zcb493rA9/OfXO9o57igOj3x/PupED8yH5dmwqGA==
+	bh=2Cgdw0zpwJQ0q1NlU6PNWSDX+3Dq7QUu23J8OutBi/A=;
+	b=YWYWnPCIm0lMOBN7eImbNn35AhQLJnWhV8yjgQ5OknI2FZ50A2ZlRUKhyO4f67aWMPi0
+	 soz2yAmmGyNt8h++WFWtSTHf5BZFAJZUVK4n+f+GyiEPb4J15Cm0nWlWQfVRKvsc45H+O
+	 8faFShNp08Da+kv1fkH9JmlaHXiS0uLA5gMRR8QCTqobqjvEmV2omEz/ScX1lnB6/hJNO
+	 ZJ/Dr9HCkp7rVxuWHP6dXwb5drAtwkh+5fvksT57ItytjdMNPx4QBJx1R1ZJtnaIHYNzK
+	 CFUKZgQXRMKe6sONlWs+YSWY7FXVn3canp+JYnpjLJBCtvACiW4zzGHyxt6R2wRh/Jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=psCcdHeE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qp7WEg92;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844EC606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:10:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E129606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:10:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=psCcdHeE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE5911F00936;
-	Tue, 15 Dec 2026 13:10:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qp7WEg92
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 530D01F01565;
+	Tue, 15 Dec 2026 13:10:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340204;
-	bh=wHyZ+rIFi0fzCABKc4cUUZ4Zy/g5Ce4dzXLp75aZ8Ec=;
+	s=korg; t=1797340207;
+	bh=2Cgdw0zpwJQ0q1NlU6PNWSDX+3Dq7QUu23J8OutBi/A=;
 	h=Subject:To:Cc:From:Date;
-	b=psCcdHeE70PUYdkzHI6XKrnTQQkIzzRD4v6FLj48oCegC9CLYPOSDDzFEvWH4F8mw
-	 d7LNZFP8rzlIHGEKPaiCWIC20zqA3bA/EmaoM9qxd6qKhbdt+DODlh1dhlLilZbcFr
-	 kDDckwspzSW3sNFoU0fqVpIKqWxp9VNiBXdwQCAs=
-Subject: FAILED: patch "[PATCH] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT" failed to apply to 6.1-stable tree
-To: neelx@suse.com,PeterNaulls@eaton.com,dsterba@suse.com,wqu@suse.com
+	b=qp7WEg926iqBmJGmLJFvFTZkTO+KlPt4HSJGpAAbX+irihoqz8YF2PaTCbvbiTpO1
+	 OJdMPIlBJZMeFripbfqIqYNeNs51ikuujCGVGf/yFTZuMBeNLBrWsE+oUX74OnS0AO
+	 7cIeItkRkUo31dYuxtywC4+I7Tuh2WDVtI5t6RKY=
+Subject: FAILED: patch "[PATCH] btrfs: fix double release of data space on failed direct IO" failed to apply to 6.18-stable tree
+To: boris@bur.io,dsterba@suse.com,fdmanana@suse.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 13:57:15 +0100
-Message-ID: <2026121515-huddling-commend-ff01@gregkh>
+Date: Tue, 15 Dec 2026 13:57:24 +0100
+Message-ID: <2026121524-pending-junkie-08d5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 6b456f4640f5319f1f3223cba5faddb5970ae809
+git cherry-pick -x 71d71bd5f9d025dca5c885cb0044b20a9c70f6e3
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121515-huddling-commend-ff01@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121524-pending-junkie-08d5@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,123 +79,104 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 6b456f4640f5319f1f3223cba5faddb5970ae809 Mon Sep 17 00:00:00 2001
-From: Daniel Vacek <neelx@suse.com>
-Date: Fri, 30 Oct 2026 15:28:03 +0100
-Subject: [PATCH] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
+From 71d71bd5f9d025dca5c885cb0044b20a9c70f6e3 Mon Sep 17 00:00:00 2001
+From: Boris Burkov <boris@bur.io>
+Date: Fri, 13 Nov 2026 15:09:19 -0800
+Subject: [PATCH] btrfs: fix double release of data space on failed direct IO
+ COW write
 
-Peter reported [1] that running multiple RR tasks doing sync() on fully
-preemptible kernel may starve other/normal sync() tasks due to
-fs_info::trans_lock turned into rt_mutex.
+btrfs_dio_iomap_begin() reserves data space for the whole range
+(data_alloc_len) before locking it. For a COW write,
+btrfs_new_extent_direct() then converts len of that reservation into a
+reserved extent: btrfs_reserve_extent() -> btrfs_add_reserved_bytes()
+moves it from bytes_may_use to bytes_reserved. If
+btrfs_create_dio_extent() fails after that (ENOMEM allocating the extent
+map or the ordered extent), btrfs_new_extent_direct() frees the reserved
+extent, which only drops bytes_reserved, and the error propagates to the
+err label of btrfs_dio_iomap_begin(), which releases all of
+data_alloc_len from bytes_may_use. The len the extent consumed is
+released twice.
 
-This is caused by RR tasks contending over the mutex with priority over
-other tasks, which in turn lack progress and they are no longer able to
-remove TRANS_STATE_COMPLETED transactions from the fs_info::trans_list.
+The success path knows the extent consumed len and releases only
+data_alloc_len - len. Make the error path do the same: record in
+dio_data how much btrfs_reserve_extent() consumed and release only the
+rest from bytes_may_use. The qgroup reservation is still freed for the
+whole range: alloc_ordered_extent() either had not released it yet, or
+released it and freed it on its own error path, and
+btrfs_qgroup_free_data() frees only what is still reserved.
 
-The offenders start looping in wait_for_commit() expecting the completed
-transactions to get off the trans_list but since they're bouncing the
-trans_lock the tasks with other/normal priority which are about to delist
-such transactions never get a chance to do so due to lower priority.
+On an otherwise idle filesystem the second release underflows
+bytes_may_use at once and btrfs_space_info_update_bytes_may_use() warns
+and clamps it to zero. With other reservations outstanding nothing
+underflows; the extra release takes len out of another reservation and
+the deficit surfaces only when that one is released.
 
-A simple reproducer can be found in the mentioned email thread [1].
+Reproduced with fail_function injecting -ENOMEM into
+btrfs_alloc_ordered_extent() for one O_DIRECT 1M write to a new file on
+a fresh filesystem, where data bytes_may_use is 0 before the write:
 
-The situation can be resolved by boosting the priority of the starved
-tasks or dropping priority of the offenders. Thought this fix prevents
-the situation from happening in the first place. We simply delist the
-transactions before changing them to completed state. That breaks the
-loop condition.
+  WARNING: fs/btrfs/space-info.h:282 at btrfs_free_reserved_data_space_noquota+0x218/0x290 [btrfs]
+  Call Trace:
+   btrfs_free_reserved_data_space+0x47/0x70 [btrfs]
+   btrfs_dio_iomap_next+0x7f7/0xd80 [btrfs]
+   iomap_iter+0x57/0x3f0
+   __iomap_dio_rw+0x24b/0x930
+   btrfs_direct_write+0x258/0x530 [btrfs]
 
-[1] https://lore.kernel.org/linux-btrfs/SJ0PR17MB4288C46458DCE2C015839D0FBB9E2@SJ0PR17MB4288.namprd17.prod.outlook.com/
+The error path this patch changes was rewritten in v5.19 by
+commit f5585f4f0ef5 ("btrfs: fix deadlock between concurrent dio writes when low on free data space")
+so this patch can apply to stable kernels later than that.
 
-Reported-by: Naulls, Peter <PeterNaulls@eaton.com>
-Fixes: 5fd76bf31ccfe ("btrfs: fix relocation crash due to premature return from btrfs_commit_transaction()")
-CC: stable@vger.kernel.org # 5.15+
-Tested-by: Naulls, Peter <PeterNaulls@eaton.com>
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Daniel Vacek <neelx@suse.com>
+I was inspired to notice this by:
+Link: https://lore.kernel.org/linux-btrfs/20261113170926.1468850-1-vlad.wing@gmail.com/T/#u
+
+Fixes: 18513091af94 ("btrfs: update btrfs_space_info's bytes_may_use timely")
+CC: stable@vger.kernel.org # 6.1+
+Reviewed-by: Filipe Manana <fdmanana@suse.com>
+Signed-off-by: Boris Burkov <boris@bur.io>
 Signed-off-by: David Sterba <dsterba@suse.com>
 
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index 4356e0b3368c..86788234d186 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -4367,10 +4367,6 @@ static void warn_about_uncommitted_trans(struct btrfs_fs_info *fs_info)
- 			   trans->transid, dirty_bytes);
- 		btrfs_cleanup_one_transaction(trans);
+diff --git a/fs/btrfs/direct-io.c b/fs/btrfs/direct-io.c
+index d77a96cf0ee3..f354c0a5b5e9 100644
+--- a/fs/btrfs/direct-io.c
++++ b/fs/btrfs/direct-io.c
+@@ -12,11 +12,13 @@
+ #include "volumes.h"
+ #include "bio.h"
+ #include "ordered-data.h"
++#include "qgroup.h"
  
--		if (trans == fs_info->running_transaction)
--			fs_info->running_transaction = NULL;
--		list_del_init(&trans->list);
--
- 		btrfs_put_transaction(trans);
+ struct btrfs_dio_data {
+ 	loff_t old_isize;
+ 	struct extent_changeset *data_reserved;
+ 	struct btrfs_ordered_extent *ordered;
++	u64 data_space_consumed;
+ 	bool data_space_reserved;
+ 	bool nocow_done;
+ 	bool updated_isize;
+@@ -195,6 +197,7 @@ static struct extent_map *btrfs_new_extent_direct(struct btrfs_inode *inode,
  	}
- 	ASSERT(!found);
-@@ -5043,7 +5039,13 @@ void btrfs_cleanup_one_transaction(struct btrfs_transaction *cur_trans)
- 				     EXTENT_DIRTY);
- 	btrfs_destroy_pinned_extent(fs_info, &cur_trans->pinned_extents);
+ 	if (ret)
+ 		return ERR_PTR(ret);
++	dio_data->data_space_consumed = ins.offset;
  
--	cur_trans->state =TRANS_STATE_COMPLETED;
-+	spin_lock(&fs_info->trans_lock);
-+	if (cur_trans == fs_info->running_transaction)
-+		fs_info->running_transaction = NULL;
-+	list_del_init(&cur_trans->list);
-+	spin_unlock(&fs_info->trans_lock);
+ 	file_extent.disk_bytenr = ins.objectid;
+ 	file_extent.disk_num_bytes = ins.offset;
+@@ -610,9 +613,13 @@ static int btrfs_dio_iomap_begin(struct inode *inode, loff_t start,
+ 			       EXTENT_LOCKED | EXTENT_DIO_LOCKED, &cached_state);
+ err:
+ 	if (dio_data->data_space_reserved) {
+-		btrfs_free_reserved_data_space(BTRFS_I(inode),
+-					       dio_data->data_reserved,
+-					       start, data_alloc_len);
++		const u64 consumed = dio_data->data_space_consumed;
 +
-+	cur_trans->state = TRANS_STATE_COMPLETED;
- 	wake_up(&cur_trans->commit_wait);
- }
- 
-@@ -5079,12 +5081,6 @@ static int btrfs_cleanup_transaction(struct btrfs_fs_info *fs_info)
- 		}
- 		btrfs_cleanup_one_transaction(t);
- 
--		spin_lock(&fs_info->trans_lock);
--		if (t == fs_info->running_transaction)
--			fs_info->running_transaction = NULL;
--		list_del_init(&t->list);
--		spin_unlock(&fs_info->trans_lock);
--
- 		btrfs_put_transaction(t);
- 		spin_lock(&fs_info->trans_lock);
++		if (consumed < data_alloc_len)
++			btrfs_free_reserved_data_space_noquota(BTRFS_I(inode),
++						data_alloc_len - consumed);
++		btrfs_qgroup_free_data(BTRFS_I(inode), dio_data->data_reserved,
++				       start, data_alloc_len, NULL);
+ 		extent_changeset_free(dio_data->data_reserved);
  	}
-diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
-index 8df7b47b09e0..684382b51403 100644
---- a/fs/btrfs/transaction.c
-+++ b/fs/btrfs/transaction.c
-@@ -2154,12 +2154,7 @@ static void cleanup_transaction(struct btrfs_trans_handle *trans, int err)
- 
- 	spin_unlock(&fs_info->trans_lock);
- 
--	btrfs_cleanup_one_transaction(trans->transaction);
--
--	spin_lock(&fs_info->trans_lock);
--	if (cur_trans == fs_info->running_transaction)
--		fs_info->running_transaction = NULL;
--	spin_unlock(&fs_info->trans_lock);
-+	btrfs_cleanup_one_transaction(cur_trans);
- 
- 	if (trans->type & TRANS_SB_INTWRITER_MASK)
- 		sb_end_intwrite(fs_info->sb);
-@@ -2677,6 +2672,10 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
- 		btrfs_clear_space_info_full(fs_info);
- 
- 	btrfs_set_last_trans_committed(fs_info, cur_trans->transid);
-+
-+	spin_lock(&fs_info->trans_lock);
-+	list_del_init(&cur_trans->list);
-+	spin_unlock(&fs_info->trans_lock);
- 	/*
- 	 * We needn't acquire the lock here because there is no other task
- 	 * which can change it.
-@@ -2686,10 +2685,6 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
- 	wake_up(&cur_trans->commit_wait);
- 	btrfs_trans_state_lockdep_release(fs_info, BTRFS_LOCKDEP_TRANS_COMPLETED);
- 
--	spin_lock(&fs_info->trans_lock);
--	list_del_init(&cur_trans->list);
--	spin_unlock(&fs_info->trans_lock);
--
- 	btrfs_put_transaction(cur_trans);
- 	btrfs_put_transaction(cur_trans);
  
 
