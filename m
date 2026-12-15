@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797297332;
-	b=wALhpaaUP/UIuMTSv0/ebzdNqiJQeucKmhXEiqX1m2uME+x/lE62qunexQgkn3/ITDh0
-	 H6ZMUdH5AR+xIpf4Or//uu6dgp9KANUIQ0I1YWTiUTFlQRdLtD5phsSmmxcClPZwGMEsT
-	 xasAsA9b/EZtWHz6ofc/bl773fJZpeKpz/1Rt1gBE1qWZMpf7Zk5tr3HUVS1NWQSMi0xk
-	 O1egEH1/kdgqgodII44yuBlcjKeb58SD2hDsZVPZ+3jg00Nj+4uUTInnPIB5vyL/A3gTY
-	 jq94Oz7ChiHxOJGCZqtpalY/+T90T0ZRCRZC5AwUQac+1QBQltuPiD/zt3oij7E1dQA==
+	t=1797297421;
+	b=tPYj2dDcSB+NPiH62khOE4R2sF9hitbtjJsSN0zomzEFwKC9VAj3JZzrZrUo+Tp+2LBr
+	 0frrg/kQaZkNcnU6YHIN466m3R7hMFZi4ynzQMIz6ancQaKJdWagCOpAK+j1TvKkrGJvF
+	 mbLFuPyTcM7bekCICaJMTxT1lp7nhsRjlzbPYW87eoGi9Q67wX9WhNs2RXXGtETAuHZDU
+	 Fi+qVsbX6J6g2hJy3WAMavSvB8azhgBcLLVcQrift71uLidx4e9Dn1gjQFuLD1j9KMTLp
+	 sz/w2HHGETFngxgR+Tn0D92gYh8J8W4pyS0CcBfLfvPda4FKEcrtS9SdiX5gUtq9bcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297332;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297421;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=1ySjxPDSAFj4rWMEOgUvCq0FDCs3KF0pJ7kHDABC3Jc=;
-	b=KRqN76hqDDdg/JI2jNPKHp1jU7pF/nrEQN53hHZ0296nJzG8AVNl1Qr84p/f8D4kiKv/
-	 DznTqnKs272Q4h+LOM2Q1RCrZjQWUqM/oGtD3OqBYL5Z7hlXXFdaPXPmf8hYnYof/lDey
-	 oulvb9HiPcJMq6X8lt/N3TDxl1iZVqj4Dur3/eVsHyluYkHHDkHIS6wyaW2Wk7hRj/SAR
-	 L5jUx1T8oi1gCaWTVtSJLEZYRz8ym0tp1bAJuzcCDNYMFvUBP/TXOCRxrGJgzIk2WBQoO
-	 /uPuJkqq6yhxZ8mHCV31Lx/bAM/BMTgVZRC+FMrxLlGPgUp+X1AfV22pOX/Hm3hdnyQ==
+	bh=9pyVcxQGLJMr0LoZzcNf6lhBUnzqTs2hPQR+pSz33JI=;
+	b=uw54TKT+BQKqsTNYgEIjS4G8+FCA/z+595tnFkGz9EgghJyLnHEvzcxaVxvaz4+7LPSE
+	 N2Vfqmwpcf8iNRf7bPa/4iYwZPahWWJutNB7ZJRXPwYtwFJX4a1X+ltJ+OnsOPsLb3kgq
+	 DsZUV5w/70VvAs3GZbsM87qBT4IwLcwJvLgkJFgi/94V+BnAfacGwguFzWUuC32Os9x9A
+	 Maza9GkUued0VwEOgSsHmJQd1uXvoXkzH/xAKZK/vq2y0gnskqledx5IjyTBv0pQKRedO
+	 EfbylcK0LsAcT4pp7BD8S/6+/FHDMdu3K6vlZXVwH01iVj/K3028p3Pso5g3lXlvtcw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=proton.me;
 	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=D+MpKvRw;
-	arc=none smtp.remote-ip=109.224.244.31
-Received: from mail-24431.protonmail.ch (mail-24431.protonmail.ch [109.224.244.31])
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Wle14pYd;
+	arc=none smtp.remote-ip=109.224.244.24
+Received: from mail-24424.protonmail.ch (mail-24424.protonmail.ch [109.224.244.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18FE606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 01:15:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C18FE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6F39606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 01:17:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6F39606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=D+MpKvRw
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=Wle14pYd
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797297323; x=1797556523;
-	bh=1ySjxPDSAFj4rWMEOgUvCq0FDCs3KF0pJ7kHDABC3Jc=;
+	s=protonmail2; t=1797297418; x=1797556618;
+	bh=9pyVcxQGLJMr0LoZzcNf6lhBUnzqTs2hPQR+pSz33JI=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=D+MpKvRwPGagy0qsKQLOwTcqTZPmC1Jlh5WHlTBplstQURqWBZgGZ2v4PHxXCjX03
-	 pU1V1Z2FshDlrRBf+09GYM3NPnrP/a9fmCb57QoIoYJ2RxvuqmbJEtDfFAZpMq13aM
-	 DMLWSR9SFnwOePCa9++fmNCsqv4WiLTOXIFusnn++kgabGkTvqBm+v4AY7mMxKQRlM
-	 s1gTZ1ax70bioP6c4VzZaoBkIfkL0uYeA8e9xNSoxx9LCpRjd1XJH44Q5K6TkgScfW
-	 cQA8W3ZOExf8WLpwZ1dnVZuhW6W5l8RdatMX7jmOL8VmKgxs1YtzklfaUwR/9Ihwdt
-	 aTn9BkMkBmcAA==
-Date: Tue, 15 Dec 2026 01:15:14 +0000
+	b=Wle14pYdFTR4qgs/4E1OuHF+UPVwVzXku7Y5oFYpx+pcarb6AYUNdOJ+efxKwL9iP
+	 d3Y1uTTFdaQcit6bDQjhaGd8aDXM5ucBQqbSf+mIkXZN827humaoTpUNQzLmHw56aF
+	 LTSnZgXjms4DkuGUkT/ygfcwBdwLcZ2kpmFvsIxShBAxksWIZY5q0IF01lcCu/vLvf
+	 5N48exeyscvwE2vBjAkGvpmCJxgfMAx/5o0iADwgbIi0J0B4G2tPYjEcY86wXeE3im
+	 1PGjnF8wR/66hqnF6N4WSpv9+sfIa30FPe3MLgYNR4cFqDozr0gvRHur57KN1qq9xH
+	 49VUYriXm1DEw==
+Date: Tue, 15 Dec 2026 01:16:51 +0000
 To: liubaolin <liubaolin12138@163.com>
 From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, ntfs@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/6] ntfs: compressed write fixes
-Message-ID: <179729730695.1229797.12563902124581368326.b4-reply@b4>
-In-Reply-To: <767d5f37-0f70-4ce5-ad60-34958484311c@163.com>
-References: <20261211-b4-ntfs-compress-fix-v3-0-bb0a356aa6e2@proton.me> <767d5f37-0f70-4ce5-ad60-34958484311c@163.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
+Subject: Re: [PATCH v9 13/18] ntfs: zero a write fault's new cluster before the runlist shows it
+Message-ID: <179729739995.1263229.8546643500075211404.b4-reply@b4>
+In-Reply-To: <ac9b6f2b-9edb-42d4-9a27-d22b2b65a44b@163.com>
+References: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me> <20261211-b4-ntfs-delalloc-fixes-v9-13-989a44664d2d@proton.me> <ac9b6f2b-9edb-42d4-9a27-d22b2b65a44b@163.com>
 Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: 0d7365577467d46f05150c18c4a6e4ea1f060c82
+X-Pm-Message-ID: 7fa0fc3f1ac26202681537b4661e181b6626f76c
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,15 +69,19 @@ Content-Transfer-Encoding: quoted-printable
 
 Hi Baolin,
 
-Thank you for the review and the tests. v4 fixes both points.
-In patch 1, each bio is submitted before the next one is allocated.
-The mrec_lock problem is older than this series, so it has its own
-patch, with a reproducer that gets a KASAN use-after-free report from
-getxattr().
+I agree, and I prefer a separate patch too. I reproduced the bug with
+dm-flakey. Without the patch, when every write fails while fallocate()
+fills a hole of 896 KiB, fallocate() returns EIO, and the whole hole
+then reads back data from a deleted file, even after a remount.
 
-While testing that I found one more bug, also in ntfs-next. A write
-to part of a compression block past 2 GiB loses the rest of the block.
-v4 has a patch for it too, so patches 5 and 6 are now 7 and 8.
+The patch passes zero_new =3D true and drops the later
+ntfs_dio_zero_range(), as you suggested. The zeroing now runs under
+mrec_lock and the runlist lock, so the patch fills a large hole in steps
+of at most 16 MiB, the limit writeback uses for one mapping. I sent
+it on top of v10 with your Reported-by tag:
+
+https://lore.kernel.org/all/20261215-ntfs-fallocate-zero-v1-1-6f331bc982b8@=
+proton.me/
 
 Thanks,
 Ernest
