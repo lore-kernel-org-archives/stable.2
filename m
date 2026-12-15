@@ -1,82 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328078;
-	b=WyxMsUrWlyWWcz2S6Do53n5RaD76S7nqVxQeYEkmDS0R8eyEampHWsNypFP0lvq4+PMP
-	 ErGc879Oj1aIgFZYpxQVoz2iqIleHwZF8lvZXjO+qQ4mgysXqr59NTDMKS6KjcFPm0SbJ
-	 9P5TK1XkO+Gbmtr4x+3s6AGE4b1/YzVQFNTPKe8Zv+xbrbGn04VBj0B7pbofNK8FTCPju
-	 CSHFOz5ad/EOAHVKpbpAtHNPu37y9KGyRkcY+I8FPYNVN2k5uaDWBt4+wzpViLvVJf96u
-	 +iydom27mdugLgWvUgm/R7Pvh1ltwaKuCETkf8P3NUVAhF298KHfw3b68i5hHUtYvJw==
+	t=1797328108;
+	b=sQOTFSF9mXoUPHUVzbMbknF2oZMVJrqTwtpUSxm2H655uH3vXRdUdgTmyunS0vdxb30D
+	 fuGgIHampKLDbDihmrCYkbr8YwjSViHaoYm/vrvbeEESZQHf2IzILhfmJViXq/xe4beeR
+	 piaE/2k+GeXhy38ooFMKRqLDXckaTdoojqi4aIFR/KARuNOpGQki/VLh43DbbaT4h76kG
+	 jaWGMzXyc3T6hScOA7i+QRjpHS0FRogiilCzIxWr7xTgwcKufOgN4KdSxMA5jyF9YVBwL
+	 FVw/RpOLO58HuUJIES1AmKDIQLNJ2izLo+34HA/9J6qoifDJQjFH0P1HiT8870G73GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328078;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=C5oL1n5EBgtS1vUycNbigH8WV6Ghu9a7m0twwbFV7gQ=;
-	b=tv4w/+XL3Gb7xt8Gera4RmLBaFbMA2FF65ik1Jll1A0o8B17RxPL/3+Y9K7uxQyAoGhM
-	 GcPOw4cKLPNaKsggKOKGSYdkkfTguIQIJo4AijShsXuA0ZZza/JZ0QP1EuYXrW7XIcAvZ
-	 6CU92TAKRThNVlEJY/t73u79bFd59oysBw953XG0dwuNxfIvuGhdhay1IW0AF0vHlLjJL
-	 GnRrlxCCo2LUkbpKf74s5sCKAKmnNwcHnM+bfkIp6skHFAkd2bS7CRxFwxcDGJz+9HXlY
-	 pGVASvUHznWmiLzL6nMIodrFbYMQxjwL5jIAr6UAc91Uoa+YftYBFDWn3Gum75WLQXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328108;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=lg4/E9gY8ep+7wG7zA/oI3yl84lSOnZNVLHsVWlmujE=;
+	b=Y8SISI9u+QXWkbn+ZTzQeTUvD0dREqQooZkEbKnJxilxA6jY5TZbiBnQwaMOvpUl4MDc
+	 tR9dQkiBbOkVDiHHcyGmgLFL3G602+BARoXI16BNiz1L+DmbrAkjw7wnvVG0mEjLnPFkB
+	 GZmcikfg4H0mLXka1IgPnI0zqziT5i5BPe5F3fi5ThMaQR44LH5K49XWY6eYYOtJF/NVU
+	 etzNrsBNmEqFJM+mRN7MuYyIPQDwj5HgLd67UIS9jrASpSaNcR8kpARNX4cAkOjkL3XoL
+	 FQPWUyZTfa60Fw+6rYg66XXezBDtyoNnsGZu7PjCegVywT4a7ujNX0Sr0xxksbWoITQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uQOZezOZ;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV4Na30p;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4D0960A5BC7;
-	Tue, 15 Dec 2026 09:47:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4D0960A5BC7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E96606A339;
+	Tue, 15 Dec 2026 09:48:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uQOZezOZ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797328068; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=C5oL1n5EBgtS1vUycNbigH8WV6Ghu9a7m0twwbFV7gQ=;
-	b=uQOZezOZKAW3W7TACKfQ+tFx5CaHiNicCgB9n6wSXks9LHOfdwo8fv04lVJNQRGz7+/X7TA6AQVDersrXQvCJ4E5w6j9yzo+T7rl01PAwcTiPOrBU/RIfixD3EWYp0ny7WP+ptWSWuJTMWGadVdI0qCI/vDRnulIYsJAia9mF8U=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHPZNOo_1797328066;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHPZNOo_1797328066 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 17:47:47 +0800
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-To: stable@vger.kernel.org
-Cc: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Yu Kuai <yukuai@fnnas.com>,
-	Xiao Ni <xiao@kernel.org>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Alasdair Kergon <agk@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	joseph.qi@linux.alibaba.com,
-	linux-raid@vger.kernel.org,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 6.6.y 15/17] md/raid5: Fix UAF on IO across the reshape position
-Date: Tue, 15 Dec 2026 17:47:35 +0800
-Message-Id: <20261215094737.97638-16-yunye.zhao@linux.alibaba.com>
-X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <20261215094737.97638-15-yunye.zhao@linux.alibaba.com>
-References: <20261215094737.97638-1-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-2-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-3-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-4-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-5-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-6-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-7-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-8-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-9-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-10-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-11-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-12-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-13-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-14-yunye.zhao@linux.alibaba.com>
- <20261215094737.97638-15-yunye.zhao@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LV4Na30p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D20AB1F01566;
+	Tue, 15 Dec 2026 09:48:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797328107;
+	bh=lg4/E9gY8ep+7wG7zA/oI3yl84lSOnZNVLHsVWlmujE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=LV4Na30pWjTWhvj9FU8Q6FbXqCHSyWZ7QD9EY0Y06oJw8ZyeRE5BRcUrNHo1n/DC7
+	 +b2Ip8TLcO67IL8EFVQTFGO8iB4pF524nww5dGtnQ1XO50ddKigaNKTDvwdk3VUYdj
+	 0HKN310rWMJHcaLjUwkE7WcFMKvRiWXEIYVp9kUPHpFvIJJftPeAFUc99Id0D2B2cg
+	 NDGvvbWqAbV/m8IHUnL4GVgTF+5M5t4h+KVTVllMirPqV4GyawCNaysEaz4ITkLyPw
+	 JdHd550A0VVliaWN/ZWViC6sS1ptoo3L/wYrLaDr5sKt1vze1Xnt3GBCjaK6Ds7psE
+	 vn5Y4s9dpgr1w==
+Subject:
+ Re: [PATCH net] igb: initialize PTP before publishing the clock device
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
+ intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ andrew+netdev@lunn.ch, richardcochran@gmail.com, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Tue, 15 Dec 2026 09:48:26 +0000
+Message-ID: <179732810639.3136.4803964593818924933@kernel.org>
+In-Reply-To: <20261211092035.561022-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211092035.561022-1-yuanfuxie@stu.pku.edu.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,146 +65,182 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Benjamin Marzinski <bmarzins@redhat.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-[ Upstream commit 418b3e64e4459feb3f75979de9ec89e085745343 ]
+Critical: 0 · High: 1 · Medium: 1 · Low: 1
 
-If make_stripe_request() returns STRIPE_WAIT_RESHAPE,
-raid5_make_request() will free the cloned bio. But raid5_make_request()
-can call make_stripe_request() multiple times, writing to the various
-stripes. If that bio got added to the toread or towrite lists of a
-stripe disk in an earlier call to make_stripe_request(), then it's not
-safe to just free the bio if a later part of it is found to cross the
-reshape position. Doing so can lead to a UAF error, when bio_endio()
-is called on the bio for the earlier stripes.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Instead, raid5_make_request() needs to wait until all parts of the bio
-have called bio_endio(). To do this, bios that cross the reshape
-position while the reshape can't make progress are flagged as needing to
-wait for all parts to complete. When raid5_make_request() has a bio that
-failed make_stripe_request() with STRIPE_WAIT_RESHAPE, it sets
-bi->bi_private to a completion struct and waits for completion after
-ending the bio.  When the bio_endio() is called for the last time on a
-clone bio with bi->bi_private set, it wakes up the waiter. This
-guarantees that raid5_make_request() doesn't return until the cloned bio
-needing a retry for io across the reshape boundary is safely cleaned up.
+- [High] Use-after-free / page fault from ptp_overflow_work that is never
+  cancelled when CONFIG_PTP_1588_CLOCK=n.
+- [Medium] When no PHC is registered (ptp_clock_register() failed or
+  returned NULL), ptp_tx_work can now be scheduled but is never…
+- [Low] The 'added PHC on %s' message now logs the PCI device name
+  instead of the interface name.
 
-There is a simple reproducer available at [1]. Compile the kernel with
-KASAN for more useful reporting when the error is triggered (this is not
-necessary to see the bug).
+--
 
-[1] https://gist.github.com/bmarzins/e48598824305cf2171289e47d7241fa5
+igb: initialize PTP before publishing the clock device
 
-Signed-off-by: Benjamin Marzinski <bmarzins@redhat.com>
-Reviewed-by: Xiao Ni <xni@redhat.com>
-Link: https://lore.kernel.org/r/20260408043548.1695157-1-bmarzins@redhat.com
-Signed-off-by: Yu Kuai <yukuai@fnnas.com>
+This commit moves igb_ptp_init() ahead of register_netdev() in igb_probe().
+Inside igb_ptp_init(), the lock, work items, timestamp config and
+igb_ptp_reset() now run before ptp_clock_register(). This closes a window
+where /dev/ptpN callbacks could see uninitialized state. The overflow work
+is now cancelled if registration fails, and igb_ptp_stop() is added to the
+err_register unwind path.
 
-[yunye: kept the 6.6 'mddev->bitmap' check instead of md_bitmap_enabled().]
-Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
----
- drivers/md/md.c    | 31 ++++++++-----------------------
- drivers/md/md.h    |  1 -
- drivers/md/raid5.c |  7 ++++++-
- 3 files changed, 14 insertions(+), 25 deletions(-)
+> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+> index 131df3e09ba14..4302aeb38380f 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+> @@ -3535,6 +3535,9 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+>  	 */
+>  	igb_get_hw_control(adapter);
+>  
+> +	/* do hw tstamp init after resetting */
+> +	igb_ptp_init(adapter);
+> +
+>  	strcpy(netdev->name, "eth%d");
+>  	err = register_netdev(netdev);
 
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 3b1b1205ff67..dd6ec4c32d17 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -8913,9 +8913,11 @@ static void md_bitmap_end(struct mddev *mddev, struct md_io_clone *md_io_clone)
- 
- static void md_end_clone_io(struct bio *bio)
- {
--	struct md_io_clone *md_io_clone = bio->bi_private;
-+	struct md_io_clone *md_io_clone = container_of(bio, struct md_io_clone,
-+						       bio_clone);
- 	struct bio *orig_bio = md_io_clone->orig_bio;
- 	struct mddev *mddev = md_io_clone->mddev;
-+	struct completion *reshape_completion = bio->bi_private;
- 
- 	if (bio_data_dir(orig_bio) == WRITE && mddev->bitmap)
- 		md_bitmap_end(mddev, md_io_clone);
-@@ -8927,7 +8929,10 @@ static void md_end_clone_io(struct bio *bio)
- 		bio_end_io_acct(orig_bio, md_io_clone->start_time);
- 
- 	bio_put(bio);
--	bio_endio(orig_bio);
-+	if (unlikely(reshape_completion))
-+		complete(reshape_completion);
-+	else
-+		bio_endio(orig_bio);
- 	percpu_ref_put(&mddev->active_io);
- }
- 
-@@ -8953,7 +8958,7 @@ static void md_clone_bio(struct mddev *mddev, struct bio **bio)
- 	}
- 
- 	clone->bi_end_io = md_end_clone_io;
--	clone->bi_private = md_io_clone;
-+	clone->bi_private = NULL;
- 	*bio = clone;
- }
- 
-@@ -8964,26 +8969,6 @@ void md_account_bio(struct mddev *mddev, struct bio **bio)
- }
- EXPORT_SYMBOL_GPL(md_account_bio);
- 
--void md_free_cloned_bio(struct bio *bio)
--{
--	struct md_io_clone *md_io_clone = bio->bi_private;
--	struct bio *orig_bio = md_io_clone->orig_bio;
--	struct mddev *mddev = md_io_clone->mddev;
--
--	if (bio_data_dir(orig_bio) == WRITE && mddev->bitmap)
--		md_bitmap_end(mddev, md_io_clone);
--
--	if (bio->bi_status && !orig_bio->bi_status)
--		orig_bio->bi_status = bio->bi_status;
--
--	if (md_io_clone->start_time)
--		bio_end_io_acct(orig_bio, md_io_clone->start_time);
--
--	bio_put(bio);
--	percpu_ref_put(&mddev->active_io);
--}
--EXPORT_SYMBOL_GPL(md_free_cloned_bio);
--
- /* md_allow_write(mddev)
-  * Calling this ensures that the array is marked 'active' so that writes
-  * may proceed without blocking.  It is important to call this before
-diff --git a/drivers/md/md.h b/drivers/md/md.h
-index 231502e039f3..93770b40b21f 100644
---- a/drivers/md/md.h
-+++ b/drivers/md/md.h
-@@ -812,7 +812,6 @@ extern void md_finish_reshape(struct mddev *mddev);
- void md_submit_discard_bio(struct mddev *mddev, struct md_rdev *rdev,
- 			struct bio *bio, sector_t start, sector_t size);
- void md_account_bio(struct mddev *mddev, struct bio **bio);
--void md_free_cloned_bio(struct bio *bio);
- 
- extern bool __must_check md_flush_request(struct mddev *mddev, struct bio *bio);
- extern void md_super_write(struct mddev *mddev, struct md_rdev *rdev,
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index ff01c868be41..a0cf3b1fbfb5 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -6305,7 +6305,12 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
- 	if (rw == WRITE)
- 		md_write_end(mddev);
- 	if (res == STRIPE_WAIT_RESHAPE) {
--		md_free_cloned_bio(bi);
-+		DECLARE_COMPLETION_ONSTACK(done);
-+		WRITE_ONCE(bi->bi_private, &done);
-+
-+		bio_endio(bi);
-+
-+		wait_for_completion(&done);
- 		return false;
- 	}
- 
+[Severity: Low]
+This isn't a bug, but igb_ptp_init() now runs before the "eth%d" template
+is copied and before register_netdev() assigns the interface name. At this
+point netdev->name still holds the value set earlier in igb_probe():
+
+	strscpy(netdev->name, pci_name(pdev), sizeof(netdev->name));
+
+So the message in igb_ptp_init():
+
+	dev_info(&adapter->pdev->dev, "added PHC on %s\n",
+		 adapter->netdev->name);
+
+will print something like "added PHC on 0000:01:00.0" instead of
+"added PHC on eth0". On the new err_register path, the "removed PHC on %s"
+message in igb_ptp_stop() also prints the name of a netdev that was never
+registered.
+
+Could this message be printed after register_netdev(), or log the PHC
+index instead?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/intel/igb/igb_ptp.c b/drivers/net/ethernet/intel/igb/igb_ptp.c
+> index 638d8242b66bb..85b0df5b71d67 100644
+> --- a/drivers/net/ethernet/intel/igb/igb_ptp.c
+> +++ b/drivers/net/ethernet/intel/igb/igb_ptp.c
+> @@ -1378,27 +1378,29 @@ void igb_ptp_init(struct igb_adapter *adapter)
+>  		return;
+>  	}
+>  
+> +	spin_lock_init(&adapter->tmreg_lock);
+> +	INIT_WORK(&adapter->ptp_tx_work, igb_ptp_tx_work);
+> +
+> +	if (adapter->ptp_flags & IGB_PTP_OVERFLOW_CHECK)
+> +		INIT_DELAYED_WORK(&adapter->ptp_overflow_work,
+> +				  igb_ptp_overflow_check);
+> +
+> +	adapter->tstamp_config.rx_filter = HWTSTAMP_FILTER_NONE;
+> +	adapter->tstamp_config.tx_type = HWTSTAMP_TX_OFF;
+> +
+> +	igb_ptp_reset(adapter);
+> +
+>  	adapter->ptp_clock = ptp_clock_register(&adapter->ptp_caps,
+>  						&adapter->pdev->dev);
+>  	if (IS_ERR(adapter->ptp_clock)) {
+>  		adapter->ptp_clock = NULL;
+>  		dev_err(&adapter->pdev->dev, "ptp_clock_register failed\n");
+> +		if (adapter->ptp_flags & IGB_PTP_OVERFLOW_CHECK)
+> +			cancel_delayed_work_sync(&adapter->ptp_overflow_work);
+
+[Severity: High]
+What happens here when CONFIG_PTP_1588_CLOCK=n? IGB only depends on
+PTP_1588_CLOCK_OPTIONAL, and the stub in include/linux/ptp_clock_kernel.h
+returns NULL rather than an ERR_PTR:
+
+static inline struct ptp_clock *ptp_clock_register(struct ptp_clock_info *info,
+						   struct device *parent)
+{ return NULL; }
+
+On 82576/82580/i350/i354, IGB_PTP_OVERFLOW_CHECK is set. That means the
+igb_ptp_reset() call above has already done this:
+
+	if (adapter->ptp_flags & IGB_PTP_OVERFLOW_CHECK)
+		schedule_delayed_work(&adapter->ptp_overflow_work,
+				      IGB_SYSTIM_OVERFLOW_PERIOD);
+
+When the stub returns NULL, neither branch runs. The work is not cancelled
+and IGB_PTP_ENABLED is not set. igb_ptp_overflow_check() re-arms itself,
+and igb_ptp_suspend() returns early:
+
+	if (!(adapter->ptp_flags & IGB_PTP_ENABLED))
+		return;
+
+As a result, none of these paths ever cancel the work:
+
+  igb_remove()->igb_ptp_stop()
+  the new igb_ptp_stop() on the err_register path of igb_probe()
+  __igb_shutdown()
+
+Can the work then fire after free_netdev() has freed the adapter (which
+embeds the delayed_work) and pci_iounmap() has unmapped hw_addr? That looks
+like the "Workqueue: events igb_ptp_overflow_check" oops that commit
+b888c510f7b3 fixed. Its message covers "If ptp_clock_register() fails or
+CONFIG_PTP isn't enabled", and only the first case is handled here.
+
+In this configuration the work also keeps running across runtime and system
+suspend. If a SYSTIM read in D3 returns all-ones, igb_rd32() clears
+hw->hw_addr, logs "PCIe link lost" and WARNs.
+
+Would checking IS_ERR_OR_NULL(adapter->ptp_clock) fix this? Another option
+is to make igb_ptp_suspend()/igb_ptp_stop() cancel the work items whenever
+they were initialized.
+
+>  	} else if (adapter->ptp_clock) {
+>  		dev_info(&adapter->pdev->dev, "added PHC on %s\n",
+>  			 adapter->netdev->name);
+>  		adapter->ptp_flags |= IGB_PTP_ENABLED;
+
+[Severity: Medium]
+Can ptp_tx_work hit a similar problem when no PHC is registered, either
+because ptp_clock_register() failed or because it returned NULL?
+
+ptp_tx_work is now initialized whether or not registration succeeds. On
+82580/i350/i354/i210/i211, igb_ptp_reset() also programs TSIM with
+TSYNC_INTERRUPTS and unmasks E1000_IMS_TS in that case.
+
+igb_ptp_hwtstamp_set() has no IGB_PTP_ENABLED check, so HWTSTAMP_TX_ON can
+still be enabled without a PHC. After that, the work gets scheduled from:
+
+  82576:  igb_xmit_frame_ring()->schedule_work(&adapter->ptp_tx_work)
+  82580+: igb_tsync_interrupt()->schedule_work(&adapter->ptp_tx_work)
+
+igb_ptp_tx_work() re-schedules itself until the timestamp is valid or
+IGB_PTP_TX_TIMEOUT expires. On 82576 that can take seconds if the frame was
+dropped, for example when igb_down() cleans the TX rings during removal.
+
+Because igb_ptp_suspend() returns early without IGB_PTP_ENABLED,
+igb_remove()->igb_ptp_stop() and the new err_register path both skip this:
+
+	cancel_work_sync(&adapter->ptp_tx_work);
+	if (adapter->ptp_tx_skb) {
+		dev_kfree_skb_any(adapter->ptp_tx_skb);
+
+If the device is removed while a TX timestamp is pending, can the work keep
+running against the freed adapter, and is ptp_tx_skb leaked?
+
+Before this patch, the 82580+ TS interrupts were never unmasked without a
+PHC, and teardown was gated on the same condition as init. Making
+igb_ptp_suspend() cancel the work items whenever they were initialized
+would cover this as well as the overflow work.
+
+[ ... ]
+
 -- 
-2.19.1.6.gb485710b
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211092035.561022-1-yuanfuxie%40stu.pku.edu.cn
