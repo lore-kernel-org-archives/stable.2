@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348209;
-	b=Z2ufma+PzSanuPyDL9LCBTgfi16KM9y33DyJ4EApUOvSpn8mwwxJYsPJtGNiXJOCES8G
-	 dWqi3aNtHRQnLGB6MKafv5k4msyJ9zXzdgwZmozwc60G9EEMQ9AFZked7doc6TfGt+gYI
-	 azXmEWyx7+79WqXspertFWs18hqEQ4HstlJhc76YlUrpmAB1Si1V6Ns0fn744Uac2Mj3k
-	 M+cb19kgWC17t1PXSJUQi1R3ZRtBotAtTvYL3+UnWHfur1gwE2cMD0euQ8RzUggwkftFG
-	 3Ac5XoeY0MnFsTr7SMvzgjz8DHCCPkAKbckTMFtbuEsqzUq5cKFI6Ex90+3DUm9wxrw==
+	t=1797348211;
+	b=E1ZW4SafmYPDOK5h7RCBOxGhueh5eJvxlDS4lonhkZppGSYKj42JajY6/0oyEDfN92+e
+	 xXuEfBy1PvioIif+WHvEZQ927zayC88isrHpD9UBmqc1W0GSdMVhUGYO7Yqc6wARlYjGw
+	 vMssZhKGqMceZFTEcASkH/0+87wLj0YwShsjNKnkfM3lLuIdfxjhfnesUtgdCUfLsE1PU
+	 b2BPhiZgH8aiCZ6/v987b8WdlGSbrYqq9MCfnvEKgrZTaU0BfLm1FcMgVPgo37a9QgZD7
+	 suAY+rJcVMOyqOStrDjOviA19KzeC2dn77LMIIqdGhj5eSY7NFVDey1+2J+k/ziE4EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348211;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=wNYfJGPLEiuqyeDbM16Jc4gEoCAz0MagiBbNQSkmxAI=;
-	b=v8MR9ZM67J5/OihJSM+qVh800Z8/HSKECHHjypsaqsm804LmbsDVdoXll11c7cgQJUpR
-	 lCIrLvoZE6/zYNhKSssi2jGDZRiHm/r9WF/DvfAk/rEK17Se/r/40Ku5jNgQiz+5z06bj
-	 pL2a0/VUM8nlmY3phWGc+G8AGbhiBZE5e2RKxTJgT2rr56k7Bwo8pikIsrEfMoIEcW+bx
-	 hvykYohOv5RdvKVKpMcEL2HT2jA0r6BFNLljhCLLBCE/di/ymxIkjlsEERvrCBRSyYGxT
-	 lkGxl6/xfX71TgH/+iBIUgvHhm4IRx74LGhmP0KR3UGd6dOrDmQrFyfEehI9s6jpdQw==
+	bh=skiSWfBT7PpJGJyXjXGnywY0Vm2qiDSwi9NmncLkmf0=;
+	b=M7VD4JJICn7hrZmYlw6USS25FRr5zxJ5RTLwGY9nrEd3Uj1PlfZKdNu3WRJs4gmHbs5G
+	 ZW38DeUUwnOeNeIX8dKtd948S180AfIMmhG6+8oCEoWAU+1INAd0nP8im1oNc68+qSjYK
+	 gpWfFzbRM3QyjLIWof6UcxBAWX0IesPoILpLGlfc5zIyuiobN9udtTOPeCFv8FW8ma3cL
+	 OSvN7VduyEYaKfIGWVMy1k6MRB4wNFQ+reLigMSSXuBZE8J4Dsm55JwaNGwnJnWg74Ugj
+	 V9CW9KyaBKKPOgLI5rUahhtkbsGCZ3uGdtYm8SXJwfTLScQ8opvJD+bX/RG8EHlkurA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I6aSAP9i;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="C2a3u/rf";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E68A4606A326
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:23:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABC19606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:23:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I6aSAP9i
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 45B861F00936;
-	Tue, 15 Dec 2026 15:23:28 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C2a3u/rf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B94C1F00936;
+	Tue, 15 Dec 2026 15:23:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797348208;
-	bh=wNYfJGPLEiuqyeDbM16Jc4gEoCAz0MagiBbNQSkmxAI=;
+	s=korg; t=1797348211;
+	bh=skiSWfBT7PpJGJyXjXGnywY0Vm2qiDSwi9NmncLkmf0=;
 	h=Subject:To:Cc:From:Date;
-	b=I6aSAP9i7uwtaf9ZKR7UHalBCF2kwyMU1NcMLRxrOwypPRRkBT9a1NaQs7zjpGtQk
-	 L1TiZ/qWG/0x5ePNyOljC4A48Gai1MSInfAkZAHO7RKGZuN1/06BmaPj7qd8Zlpay2
-	 2FS9wNpv0rJEBWNQQnKaX2S1jq+HS0CyzUN0ONDA=
-Subject: FAILED: patch "[PATCH] usbnet: don't lose rx mode updates that arrive during" failed to apply to 6.18-stable tree
+	b=C2a3u/rfHKSNzmSYKR6VvB6kB5HDyKMpDh6+9+5TqeObI63ednq+Br7uMvQ7lTmOU
+	 x5rldS9H6AA9Uqfx+jp/ZgoSSmv+niJl4Zy+WMpknHEOctH2jTxrgXevCNf4SdDoaX
+	 rwOxvc8sz8Mlip/cAFM/Gj4odCFnUdJWqJ8tUDNw=
+Subject: FAILED: patch "[PATCH] usbnet: don't lose rx mode updates that arrive during" failed to apply to 6.12-stable tree
 To: m.yary16@gmail.com,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:10:53 +0100
-Message-ID: <2026121553-handmade-shortcake-eddf@gregkh>
+Date: Tue, 15 Dec 2026 16:10:57 +0100
+Message-ID: <2026121556-punk-impound-8918@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 90184cf628a974db485023fa033338c56cfb51c7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121553-handmade-shortcake-eddf@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121556-punk-impound-8918@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
