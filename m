@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340364;
-	b=u6hHBwY2VIMBdvQ16iy5Av7hIZuE5X1QAJ+xBSWEYu6YX85m4bzdkz7VOyOZSDhorBMY
-	 +gXcFgJ0qkW9UsFbaZZWKy/RsHyGFnoWYk5oFN43cS7tX3m6lRLIrpNewSP7DeOTik/F4
-	 qu6kO5PPFGanwjRA1vezJpEIo1TkMC7YT0XIJbRkloBXdNEBIwS9khxQr0s12wD09oR5D
-	 XemO4YGIS7GFj/081KYxnClOfJ0DLzawtzqH93H9T2PPwco23o5ye/2yh/1cHKKdkNx08
-	 0fndjM/LW3X07Rd3NXdE9te5SWZiHhdg4VDGlta/T0sLQOzw3/+xoY9F9xBFs4NK+Kg==
+	t=1797340368;
+	b=dgq991TiWstWPsl4xSGYvIJCq5RZ8TfEF7kjBH5x7/DnXF2QKHS5/obEzBQpRBVCzEXP
+	 BjqcOZv2tmqLnx7aAK/apU0dSTObkZMDGRIt7LZ/ypIgn2iPMV3c+LkqQADWJs47pCFN3
+	 galkZw4HuSiYI5yUtDx3NKVW0ARoPXigACgXbgo2kXUN2VfVE8TFNb+7+iDFhBAKd+cuQ
+	 ZMSE5El6K4gN9d73rn7CZPBcND2HgVhH3KO8yMtfPMPTFDFLlDVIswctfd7IDpOwneaJU
+	 /+FR6mr6YM6wvT/5jg1GOBni0hcZxGvt/TGKq5NCjNqSOA9TEDW2KjlA4amukkysFnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340364;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340368;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=OARgG4jbAJ16wBilQ1/tTAKJcr+V6noRgYYRI4aShv8=;
-	b=vwDEFm36FzSEbJp++80v1FxJcb0viIy0gbwvFT5uo42Z4lMnQ648jXSYlnO1o1duJy2X
-	 b1XEDr9+z4fptMoVHYxtc60MAU5RY2daG+OEXiTe6xaT9a7ueUmJvblMOtqKq+apSn6YZ
-	 TeXvOKr4JtG8pPSAFrxQ1OjIEA+IRuZzAC1UrlSrRp4eEQqBMIA6AcNRbn1wm/U88wmAl
-	 UGJFnMIKuUFx3bJWDi4auq+2mm88bcsy1y4PcEsOC95ij2ZcgdqUz5xxti1ujCJ37htOF
-	 uqqHiYD6QutWEEAsdqxJQaN1dHfY4XN4g0tDXh9I2U91k2heQd53h3awCTAXwZFdwRw==
+	bh=MMfevQ5Huwz9BbKZv16jYqQb9ND6UFuvigiwXk8UJ0E=;
+	b=hLTKpAKPknUucoCRqBmpT71vzISyGGLfoMbNG/L3xMci9ied8wteA8CuZgHk2sW7jRgz
+	 jzJfdwG6kzJLxGM3Ytzpg4whAIMjhg6CRYAB41He7SM45Mna7KoT6ERHqocU/OCJqdI6K
+	 mjwX8MaWDqlMsgV6GUJz4ZcSlNJnKfBEx5BkZ2uGtNrMiK+75GNFRPYxCBNeDI5Ahh3oj
+	 +w5vyiStcEGcoLHLL9zXHYV7ryBpOmBdQKcAHF1f8zPG19peWRcgQoBAV3TYZlIXoY+6/
+	 EpCUaesgPHjDLbCH+CIWgEjFjsvtEWF8LssqeIihxjjMC+4HTVoNIjZAnPgWq/VQ6ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x68tSaqB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sD7591zk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADCA4606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01516606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x68tSaqB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E93D61F00936;
-	Tue, 15 Dec 2026 13:12:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sD7591zk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 400D11F01564;
+	Tue, 15 Dec 2026 13:12:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340364;
-	bh=OARgG4jbAJ16wBilQ1/tTAKJcr+V6noRgYYRI4aShv8=;
+	s=korg; t=1797340367;
+	bh=MMfevQ5Huwz9BbKZv16jYqQb9ND6UFuvigiwXk8UJ0E=;
 	h=Subject:To:Cc:From:Date;
-	b=x68tSaqBeXGkVcPt6lqe66/5p3bZObnhhEgk8XIrQI2PUXx36i+V+ZanbV/tAOIN+
-	 WO51C9jpyezl/UaPryo4bOq/pzpyMZN1YEHMqQTpegLFLBipu2OWWlHw8tCGs+XAz0
-	 FlEAFOK6u65F+xmm9urF+SB5rq1cnII58bItfWv8=
-Subject: FAILED: patch "[PATCH] sched_ext: Fix unbounded format string reads in the bstr" failed to apply to 6.12-stable tree
-To: arighi@nvidia.com,maghasi@disroot.org,tj@kernel.org
+	b=sD7591zkI9hs4eabt3npuI/EaEG6dmRUryLJVZex4lGsdEOo3786kebzwzc2pRNau
+	 OYpYMTjzsFbcX0wNSPa2NME0Je4JlANOzSj6wDYoRAXF2bfojp+AYRZsDGfI6yd2DX
+	 WnZbDV4PhB+wEJwI3PcVSBZPaebbPjxZJWqpBY2I=
+Subject: FAILED: patch "[PATCH] sched_ext: Factor out release_dispatching_and_lock_task_rq()" failed to apply to 7.3-stable tree
+To: jpiecuch@google.com,tj@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:03:35 +0100
-Message-ID: <2026121535-dictator-override-6460@gregkh>
+Date: Tue, 15 Dec 2026 14:03:56 +0100
+Message-ID: <2026121556-crook-sprawl-9f4f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x b2b011d3d9cd7e01308ba8fa5775dcd1f2f11f70
+git cherry-pick -x 1f7898e1336d203ebee1623553948fdb2efaa0c7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121535-dictator-override-6460@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121556-crook-sprawl-9f4f@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,223 +79,120 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From b2b011d3d9cd7e01308ba8fa5775dcd1f2f11f70 Mon Sep 17 00:00:00 2001
-From: Andrea Righi <arighi@nvidia.com>
-Date: Mon, 30 Nov 2026 18:19:47 +0100
-Subject: [PATCH] sched_ext: Fix unbounded format string reads in the bstr
- kfuncs
+From 1f7898e1336d203ebee1623553948fdb2efaa0c7 Mon Sep 17 00:00:00 2001
+From: Kuba Piecuch <jpiecuch@google.com>
+Date: Wed, 25 Nov 2026 11:28:35 +0000
+Subject: [PATCH] sched_ext: Factor out release_dispatching_and_lock_task_rq()
 
-The bstr kfuncs pass their format string to bpf_bprintf_prepare() with a
-UINT_MAX length, but the verifier only checks that a single byte is
-readable. An unterminated format makes strnchr() scan past the end of
-the BPF object (overflowing the int parsing index past INT_MAX bytes),
-and a format in writable .data can change between bpf_bprintf_prepare()
-and bstr_printf(), which then interprets unvalidated arguments.
+Factor the holding_cpu + SCX_OPSS_NONE + switch_rq_lock() handoff out of
+dispatch_to_local_dsq() into release_dispatching_and_lock_task_rq() so
+that other remote dispatch paths can share it.
 
-Fix this by snapshotting the format into a private kernel buffer with a
-bounded, fault-safe read and using only the snapshot for both steps.
-Formats of SCX_BSTR_FMT_LEN (1024) bytes or more, including the NUL, are
-rejected with -E2BIG. The buffer lives next to the existing output
-buffers in scx_exit_info and scx_bstr_buf, which already have a single
-user at any time, and nested scx_bpf_dump_bstr() calls from tracing
-programs on the dumping CPU are ignored so they can't replace the
-snapshot of the outer call.
+No functional change.
 
-The bounded read may still go up to SCX_BSTR_FMT_LEN bytes past the BPF
-object, which is fine since loading struct_ops requires CAP_PERFMON.
-The kfunc prototypes are unchanged, so existing and newly built BPF
-schedulers keep working on both old and fixed kernels.
-
-Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-Cc: stable@vger.kernel.org # v6.12+
-Reported-by: Masoud Aghasi <maghasi@disroot.org>
-Link: https://lore.kernel.org/r/20261130054957.570822-1-maghasi@disroot.org
-Signed-off-by: Andrea Righi <arighi@nvidia.com>
+Cc: stable@vger.kernel.org # v7.1+
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
 Signed-off-by: Tejun Heo <tj@kernel.org>
 
 diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index b8e5251edd2b..4139b90d37fb 100644
+index efa1d01d03af..d6505d90e2c6 100644
 --- a/kernel/sched/ext/ext.c
 +++ b/kernel/sched/ext/ext.c
-@@ -272,6 +272,7 @@ static DEFINE_RAW_SPINLOCK(scx_dump_lock);
- struct scx_dump_data {
- 	s32			cpu;
- 	bool			first;
-+	bool			busy;
- 	s32			cursor;
- 	struct seq_buf		*s;
- 	const char		*prefix;
-@@ -7389,6 +7390,7 @@ void scx_bypass(struct scx_sched *sch, bool bypass)
- static void free_exit_info(struct scx_exit_info *ei)
- {
- 	kvfree(ei->dump);
-+	kfree(ei->fmt);
- 	kfree(ei->msg);
- 	kfree(ei->bt);
- 	kfree(ei);
-@@ -7405,9 +7407,10 @@ static struct scx_exit_info *alloc_exit_info(size_t exit_dump_len)
- 	ei->exit_cpu = -1;
- 	ei->bt = kzalloc_objs(ei->bt[0], SCX_EXIT_BT_LEN);
- 	ei->msg = kzalloc(SCX_EXIT_MSG_LEN, GFP_KERNEL);
-+	ei->fmt = kzalloc(SCX_BSTR_FMT_LEN, GFP_KERNEL);
- 	ei->dump = kvzalloc(exit_dump_len, GFP_KERNEL);
+@@ -3166,6 +3166,48 @@ bool scx_consume_global_dsq(struct scx_sched *sch, struct rq *rq)
+ 	return scx_consume_dispatch_q(sch, rq, &sch->pnode[node]->global_dsq, 0);
+ }
  
--	if (!ei->bt || !ei->msg || !ei->dump) {
-+	if (!ei->bt || !ei->msg || !ei->fmt || !ei->dump) {
- 		free_exit_info(ei);
- 		return NULL;
- 	}
-@@ -11355,14 +11358,35 @@ __bpf_kfunc void scx_bpf_reenqueue_local___v2(const struct bpf_prog_aux *aux)
- 
- __bpf_kfunc_end_defs();
- 
--__printf(5, 0)
--static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
--			 size_t line_size, char *fmt, unsigned long long *data,
--			 u32 data__sz)
-+/*
-+ * @fmt may be unterminated and writable by BPF, use only the bounded copy in
-+ * @dst to prepare and format the string.
++/**
++ * release_dispatching_and_lock_task_rq - Release DISPATCHING and lock task_rq
++ * @p: task being dispatched, owned by the caller (e.g. through
++ *     %SCX_OPSS_DISPATCHING)
++ * @locked_rq: currently locked rq
++ * @src_rq: @p's rq, stable while the caller owns @p
++ *
++ * @p is on a possibly remote @src_rq which we need to lock. If dequeue is in
++ * progress, it'd be locking @src_rq and waiting on DISPATCHING, so we can't
++ * grab @src_rq lock while holding DISPATCHING.
++ *
++ * As @p is wholly ours, we can pretend that we're moving from a DSQ and use the
++ * same mechanism - mark the task under transfer with holding_cpu, release
++ * DISPATCHING and then follow the same protocol. See
++ * unlink_dsq_and_switch_rq_lock().
++ *
++ * On return, @src_rq is locked. Return %true if @p is still ours, with
++ * holding_cpu cleared. Return %false if @p was lost to a dequeue.
 + */
-+static s32 scx_snapshot_fmt(char *dst, size_t size, const char *fmt)
++static bool release_dispatching_and_lock_task_rq(struct task_struct *p,
++						 struct rq *locked_rq,
++						 struct rq *src_rq)
 +{
-+	long ret = strncpy_from_kernel_nofault(dst, fmt, size);
++	p->scx.holding_cpu = raw_smp_processor_id();
 +
-+	if (ret < 0)
-+		return ret;
-+	/* @size means truncated or NUL in the last byte, reject both */
-+	if (ret == size)
-+		return -E2BIG;
-+	return 0;
-+}
++	/* store_release ensures that dequeue sees the above */
++	atomic_long_set_release(&p->scx.ops_state, SCX_OPSS_NONE);
 +
-+static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *fmt_buf,
-+			 char *line_buf, size_t line_size, const char *fmt,
-+			 unsigned long long *data, u32 data__sz)
- {
- 	struct bpf_bprintf_data bprintf_data = { .get_bin_args = true };
- 	s32 ret;
- 
-+	ret = scx_snapshot_fmt(fmt_buf, SCX_BSTR_FMT_LEN, fmt);
-+	if (ret < 0) {
-+		scx_error(sch, "failed to read format string (%d)", ret);
-+		return ret;
++	if (locked_rq != src_rq)
++		switch_rq_lock(locked_rq, src_rq);
++
++	/* task_rq couldn't have changed if we're still the holding cpu */
++	if (likely(p->scx.holding_cpu == raw_smp_processor_id()) &&
++	    !WARN_ON_ONCE(src_rq != task_rq(p))) {
++		/* the handshake is over, see unlink_dsq_and_switch_rq_lock() */
++		p->scx.holding_cpu = -1;
++		return true;
 +	}
 +
- 	if (data__sz % 8 || data__sz > MAX_BPRINTF_VARARGS * 8 ||
- 	    (data__sz && !data)) {
- 		scx_error(sch, "invalid data=%p and data__sz=%u", (void *)data, data__sz);
-@@ -11375,18 +11399,17 @@ static s32 __bstr_format(struct scx_sched *sch, u64 *data_buf, char *line_buf,
- 		return ret;
- 	}
++	return false;
++}
++
+ /**
+  * dispatch_to_local_dsq - Dispatch a task to a local dsq
+  * @sch: scx_sched being operated on
+@@ -3189,7 +3231,7 @@ static void dispatch_to_local_dsq(struct scx_sched *sch, struct rq *rq,
+ {
+ 	struct rq *src_rq = task_rq(p);
+ 	struct rq *dst_rq = container_of(dst_dsq, struct rq, scx.local_dsq);
+-	struct rq *locked_rq = rq;
++	struct rq *locked_rq;
  
--	ret = bpf_bprintf_prepare(fmt, UINT_MAX, data_buf, data__sz / 8,
--				  &bprintf_data);
-+	ret = bpf_bprintf_prepare(fmt_buf, SCX_BSTR_FMT_LEN, data_buf,
-+				  data__sz / 8, &bprintf_data);
- 	if (ret < 0) {
- 		scx_error(sch, "format preparation failed (%d)", ret);
- 		return ret;
- 	}
- 
--	ret = bstr_printf(line_buf, line_size, fmt,
--			  bprintf_data.bin_args);
-+	ret = bstr_printf(line_buf, line_size, fmt_buf, bprintf_data.bin_args);
- 	bpf_bprintf_cleanup(&bprintf_data);
- 	if (ret < 0) {
--		scx_error(sch, "(\"%s\", %p, %u) failed to format", fmt, data, data__sz);
-+		scx_error(sch, "(\"%s\", %p, %u) failed to format", fmt_buf, data, data__sz);
- 		return ret;
- 	}
- 
-@@ -11417,8 +11440,8 @@ bool scx_exit_bstr(struct scx_sched *sch, enum scx_exit_kind kind,
- 	if (!scx_claim_exit(sch, kind))
- 		return false;
- 
--	ret = __bstr_format(fmt_blame, data_buf, ei->msg, SCX_EXIT_MSG_LEN,
--			    fmt, data, data__sz);
-+	ret = __bstr_format(fmt_blame, data_buf, ei->fmt, ei->msg,
-+			    SCX_EXIT_MSG_LEN, fmt, data, data__sz);
- 	if (ret < 0)
- 		scnprintf(ei->msg, SCX_EXIT_MSG_LEN,
- 			  "exit message formatting failed (%d)", ret);
-@@ -11512,20 +11535,30 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
+ 	/*
+ 	 * We're synchronized against dequeue through DISPATCHING. As @p can't
+@@ -3203,36 +3245,11 @@ static void dispatch_to_local_dsq(struct scx_sched *sch, struct rq *rq,
  		return;
  	}
  
-+	/*
-+	 * A tracing program can call this on the dumping CPU in the middle of
-+	 * another invocation. Ignore nested calls, they would clobber the shared
-+	 * buffers of the outer one.
-+	 */
-+	if (READ_ONCE(dd->busy))
-+		return;
-+	WRITE_ONCE(dd->busy, true);
-+	barrier();
-+
- 	/* append the formatted string to the line buf */
--	ret = __bstr_format(sch, buf->data, buf->line + dd->cursor,
-+	ret = __bstr_format(sch, buf->data, buf->fmt, buf->line + dd->cursor,
- 			    sizeof(buf->line) - dd->cursor, fmt, data, data__sz);
- 	if (ret < 0) {
- 		scx_dump_line(dd->s, "%s[!] (\"%s\", %p, %u) failed to format (%d)",
--			      dd->prefix, fmt, data, data__sz, ret);
--		return;
-+			      dd->prefix, buf->fmt, data, data__sz, ret);
-+		goto out;
- 	}
+-	/*
+-	 * @p is on a possibly remote @src_rq which we need to lock to move the
+-	 * task. If dequeue is in progress, it'd be locking @src_rq and waiting
+-	 * on DISPATCHING, so we can't grab @src_rq lock while holding
+-	 * DISPATCHING.
+-	 *
+-	 * As DISPATCHING guarantees that @p is wholly ours, we can pretend that
+-	 * we're moving from a DSQ and use the same mechanism - mark the task
+-	 * under transfer with holding_cpu, release DISPATCHING and then follow
+-	 * the same protocol. See unlink_dsq_and_switch_rq_lock().
+-	 */
+-	p->scx.holding_cpu = raw_smp_processor_id();
+-
+-	/* store_release ensures that dequeue sees the above */
+-	atomic_long_set_release(&p->scx.ops_state, SCX_OPSS_NONE);
+-
+ 	/* switch to @src_rq lock */
+-	if (locked_rq != src_rq) {
+-		switch_rq_lock(locked_rq, src_rq);
+-		locked_rq = src_rq;
+-	}
+-
+-	/* task_rq couldn't have changed if we're still the holding cpu */
+-	if (likely(p->scx.holding_cpu == raw_smp_processor_id()) &&
+-	    !WARN_ON_ONCE(src_rq != task_rq(p))) {
++	locked_rq = src_rq;
++	if (release_dispatching_and_lock_task_rq(p, rq, src_rq)) {
+ 		bool fallback = false;
  
- 	dd->cursor += ret;
- 	dd->cursor = min_t(s32, dd->cursor, sizeof(buf->line));
- 
- 	if (!dd->cursor)
--		return;
-+		goto out;
- 
- 	/*
- 	 * If the line buf overflowed or ends in a newline, flush it into the
-@@ -11537,6 +11570,9 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
- 	 */
- 	if (dd->cursor >= sizeof(buf->line) || buf->line[dd->cursor - 1] == '\n')
- 		ops_dump_flush();
-+out:
-+	barrier();
-+	WRITE_ONCE(dd->busy, false);
- }
- 
- /**
-diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
-index c77f62cd7bc9..9fa3bc0913be 100644
---- a/kernel/sched/ext/internal.h
-+++ b/kernel/sched/ext/internal.h
-@@ -124,6 +124,9 @@ struct scx_exit_info {
- 	/* informational message */
- 	char			*msg;
- 
-+	/* snapshot of the BPF-supplied format string for @msg */
-+	char			*fmt;
-+
- 	/* debug dump */
- 	char			*dump;
- };
-@@ -2251,6 +2254,7 @@ struct scx_enable_cmd {
- /* string formatting from BPF */
- struct scx_bstr_buf {
- 	u64			data[MAX_BPRINTF_VARARGS];
-+	char			fmt[SCX_BSTR_FMT_LEN];
- 	char			line[SCX_EXIT_MSG_LEN];
- };
- 
-diff --git a/kernel/sched/ext/types.h b/kernel/sched/ext/types.h
-index 38514d6bf149..6450e94cc840 100644
---- a/kernel/sched/ext/types.h
-+++ b/kernel/sched/ext/types.h
-@@ -36,6 +36,7 @@ enum scx_consts {
- 
- 	SCX_EXIT_BT_LEN			= 64,
- 	SCX_EXIT_MSG_LEN		= 1024,
-+	SCX_BSTR_FMT_LEN		= 1024,
- 	SCX_EXIT_DUMP_DFL_LEN		= 32768,
- 
- 	SCX_CPUPERF_ONE			= SCHED_CAPACITY_SCALE,
+-		/* the handshake is over, see unlink_dsq_and_switch_rq_lock() */
+-		p->scx.holding_cpu = -1;
+-
+ 		/*
+ 		 * If @p is staying on the same rq, there's no need to go
+ 		 * through the full deactivate/activate cycle. Optimize by
 
