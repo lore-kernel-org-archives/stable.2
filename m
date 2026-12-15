@@ -1,95 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355058;
-	b=AoQlKJ2RBspv0Y0slsiXRbKeIOy72XaTzdsBZpsaJggTtjX0EnHhJSAObUkUDlIqnWeK
-	 5oJmjKoImLhr4q1/exMGukRmUTPHbxE9Pylqu94h2kATs2exDW1fMcDgmhX70jToklwO7
-	 ZaujwQ6nD8uzd8UCJ1VZpuUOzk8H/nLlyb5D49kattv7JsRab48Xr2UmYJqjsL2Y6Brqh
-	 J73Op5l7dEsv/FWV4iYkghfr7HDb5WZgB4mhfs8qyAVMUXF/+sFCV8CSfvqsY7+WQAHHg
-	 bLyhkSqolHNmrcgEPprWRflLzsIFvP/bxa+SXPBhxYcERJhLKxQOZqr9vPLIRQ22hqA==
+	t=1797355114;
+	b=l5xRHvsU+AI4EOTDUisXd6ziasQrfPhI17VKrO9cgHic6Nmuoiw1lbKXfYM2tMoD8TUO
+	 JmUgPihdAj1z46jk0Y0B4GMXrWpaGkU9Wm7a3jO/KwCqKb6T6WnNrzc7Vi7Gg5ZKxb5C4
+	 EBPEtLorwvRj57tTEqZYLUHnvrH/u1RSqSBTYz0DGgTwB6dDvw0+L539n2VEdNiqClWcY
+	 AKFeK4/14ZfM9fzHbE4bdm7Z8mRHmclw0vz2vUO3s9kR6Qm3Rse6RmYRhbLbMMLP0+VWc
+	 zB+rmxnBXTL9zAAAf7kCJyQ0IzK4jbAuAdlEorVhtd5yvab+9MuSruWaHxv2+fmRtwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355058;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=900d9xerVmzLf3iUHHMHvaARp8hz8pTWnD5LFYrCD4M=;
-	b=PH+bwUpz+jcaY3meK0Te13o5F5XU6+UzQ7LaU3dDaHLCROfZZFfZInupjovs9q5ct0bN
-	 JzjK123mueTdovGxcyVRmsBFrXI5s6qQ91kjyHQRoSmqkW/MqCVrRyyOptu6BPHzVE/++
-	 3Vmmy8vFHnnRnd2BsUmz1f151ZSLJAMdbVe9O4UuF+t73tROKpf1K0DiN8oXQ/alxvMLS
-	 k/6+9vKpzFvoE9urh/hMtJDL4F+ow4+kVqVCWBBfXX9oDjkb18qu6wOPJwYtTcRuHfFzq
-	 932Xv9nLERHxEtvLqVa5AT3UM014LtH2Os8+y4ZoJevrpghfRDMMM18W57FJ4jDAq1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355114;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=AC4CgFi185sZwFsek0qWamrTORksKcMK79gdocji7EQ=;
+	b=GGIQOUaVMI485BsDpK4o2IsqwG99YRU4AXp1BKL0SdVbQNOU0mMOfTM3Fmqd3+SH3X4s
+	 8Jyjfzl+8Ibi2aZRS6y9N4xpVj2vh6BJFgMDbzm/helcWKJIDoxvbXx0saufhcFBVagBg
+	 k+VWXKKeron2PS21mtR7RHt0/En6vwZXzSGMlz31+7zmB4MoKPMTEapuCJO+Gio8Viklh
+	 XwJzI3g5MjvEt8Wqx/MH7YmkXjLmfoNsm//7oaHY0wzcN65mCc0HaKZW8OHmgqdC6gX9r
+	 +lYkBTxlLnNW6FtCkx3gbJ7CpMuJ51j6VsLcb02lvKBI/DANps9Xayhn+vMDYNcFx2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="CVB/X1dd";
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=oGAZWEwc;
+	arc=none smtp.remote-ip=203.205.221.210
+Received: from out203-205-221-210.mail.qq.com (out203-205-221-210.mail.qq.com [203.205.221.210])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699F2606A322
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:17:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 699F2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2798606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:18:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2798606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CVB/X1dd
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a7a3b29c11so1010425e9.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 09:17:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797355057; x=1797959857; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=900d9xerVmzLf3iUHHMHvaARp8hz8pTWnD5LFYrCD4M=;
-        b=CVB/X1dd2fjmRrIQKBAPVwNB4+ejs8gke9dFhP+vHyZQcPHBsnawFtNR/f7i/h9RIP
-         rKamL5ycHLe9pKwAOWprdVB8ID7YqAAa4cxXiAk3OqgripnrEkn1vIJIUoiOsXTg04Lm
-         8jrGYDwVk1Z0WW8sKm7D+BK+ta1CMelswThHSg57JcYD5hQJTaFoGRfGuNZ5X7Oewtk4
-         g92kTcwB+2WcmQgQwNIE1nUpUppqrzs7ix0JjOeA/vcKcHnHtVwsVY0yShyYLeN/PZoj
-         5evbZVfWpExJxXQxSR4bvILZid+1vmcup53UU54xEQnaTq3rSFu3EcG+crcih3vA+JPv
-         C60w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797355057; x=1797959857;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=900d9xerVmzLf3iUHHMHvaARp8hz8pTWnD5LFYrCD4M=;
-        b=11ZZTqlwrxivoBfFkiXi9B5oSyHuWzlPIplm0lkkrvznXZC4MkeP8YCTA5hd7I/zD1
-         n+yuzGovPT7ikPTQb55Gz6LU+Gchpsf88sVllO4e6pqRh6klzBEF4tI3va5QK39Br43p
-         XnZCr3oHDqsACSmbtVfj4nkeM7XShe2QxoqiuX9u6Q2UPpR0x7b0EIKyKfOuybXZfBDN
-         LR3UoZvoqSr9EeBeyreSjUF7w5XyPrpVQTdvdXwirRnisYKXrnmCLVt32GY50aXu1dgH
-         M58QIgWJe6qfWqSdXP31mYLaR+rnZEJl1u2LrBGqZb4OieBF0swuwZl6TtE5SGyvdvVD
-         O6Lg==
-X-Forwarded-Encrypted: i=1; AL+hErHGpDoVjkWBpzcSVO72jj5UhwlhJ3G4bjobCMVTRMUWUiQbWSY+1mJwCJqi77U4iXIAZ0aiYbk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuOvCBZKAcdmOd5uq7+z0S2OAt7GFMwJnCYa5cDCvVZPjrBgMz
-	eUuhcE1VB5NV2TjZnCHGcZqzlKtusV7Jjorrbilq/F+bm8uxQ6onate9
-X-Gm-Gg: AZFdTZeG96HYQerY1+yIuByQxXFcqnL03XQIxmVsCKqfpRanG0gK8vDGzXWyWD4jVoy
-	XQggPKJlMROUVmbIBe/qo5xushNl0o73Fd2YbCuwpswCMuxvFp0F7lWP+RHj9xCqFhS0MUDH14r
-	IJxQtxELL7PiemuMNVBe+EVQpjYequfijw1MSH79oql4x+d1+XNgvNqs4b61BBtTDMY53O+m+wg
-	d2HvWf1QhsLL32NiDnQUY4h9m8fyxUFQa5xrBxXlVMMhT9BxOB35pU8+DaUrgUsEDQ2bAgg1K5y
-	iCLSgbTWdHuPdQCLbb6nWhTwfvlJ03kVXbsrL8S+73p+cBT5EkBx/Rg/BHcykSGoBqlpT5XLh2J
-	U4zvM8nbhG0TezjhRXIRB7QD6WKbdb63T0rv1P/kPW57bFNKGumam4B4kPIqsvxYzf1sSsHfcUi
-	ywTVdN9MoNX6O0LtHAgjWQM8qV4RqkURYNNmLQ1yOSvHTdaT+XjSbAQt6X/Pydza+6ePa88+PmD
-	KpzymrITaj3Ylar8Snk2K5ejcMmy3OOtFkTjyV9jhQnkknBCitOmz3G40WMWZncZXzS9w2AVxWH
-	RPCg7ICf7bt2tSikhdFXTiJDa9pAdCbWt70Tb5yPoCc1i3Zc7UFhcHN9KBmnreug1BD/4Jtn2Z9
-	KXDwg
-X-Received: by 2002:a05:6000:22c1:b0:492:3672:eea5 with SMTP id ffacd0b85a97d-4e3e101f005mr24272894f8f.2.1797355055547;
-        Tue, 15 Dec 2026 09:17:35 -0800 (PST)
-Received: from localhost.localdomain ([2a02:e0:5b02:1800:389a:990e:90c6:ae0e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f295577sm4528564f8f.51.2026.12.15.09.17.34
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 09:17:35 -0800 (PST)
-From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
-To: linux-media@vger.kernel.org
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] media: dvb-usb-v2: fix double free of URBs on allocation failure
-Date: Tue, 15 Dec 2026 20:17:31 +0300
-Message-ID: <20261215171731.87694-1-ahmetbilalyazicioglu@gmail.com>
-X-Mailer: git-send-email 2.56.0
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=oGAZWEwc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797355110;
+	bh=AC4CgFi185sZwFsek0qWamrTORksKcMK79gdocji7EQ=;
+	h=From:To:Cc:Subject:Date;
+	b=oGAZWEwcdNEPqig5iYwdDpOJSHBgdRQSmOg0pGB/j38m2uXT5H9gTUSBihy3z6hpZ
+	 kuPfaA2khOQClxEr9gSmXfwLZw+1xElAKDx30E+FMlqYDBpMpWCjm4V58uvQJ9ZJLO
+	 rtterOwCXo9ltGXzeDq4zTugeKuA1o6g/GXM5GQc=
+Received: from DESKTOP-Q6DHU79 ([61.242.135.17])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 49AA2631; Wed, 16 Dec 2026 01:18:26 +0800
+X-QQ-mid: xmsmtpt1797355106t2p6h7qx9
+Message-ID: <tencent_53AD3209A9C2204BEFDABE0A9B21785BDA07@qq.com>
+X-QQ-XMAILINFO: NHWsITUsYMGeg1VMz7XRWrCjX3u3j/NqvFLBy7drxGCrV/8tK8y0z2NTmh5fBK
+	 Z2Jd90zKGSTb4/8+3sXEmHu0zr6L43o9oOwXk5HvpKaW82rGNtUo5hDMxiCil1uzmd7490dpdgyk
+	 unfrxoOxlk6LxbbBaDrah0OR+nOJsh2mTl9bTKow8+AR19Q5DNLCKf9puWKYEY0utgIWn6l42HBV
+	 FTjjoiSE8HHM/lbf5nKixDulPiqtf6xgH3YwGHnbqhdrjOHbu6aboA13qCLEHcYBFiU78nUkteeh
+	 SYjYcaRNq2z1wut7g6UZ55awgCpxt4J6CXeqQJhvnRyNmpIWPvL6P+JVWzmIYkFeAYlVWKZzZJch
+	 pq2/TIXL2VmgriUSuvenSkmMD/P6oawlT393QjubTTdmK35FKYx7GZ9izVbCHmVqN+N7u8oZfrM6
+	 6nKLJVFUAe7ZI3Wi7nJZ1dnZ2x64OYAqOcBidxc+/1yxvvBqki7g8mxTj/hxXjoH0DAXfr5OCip3
+	 p6YPhFlKd4rFSfPLDi5HzYEmDAeE87gxzmL8o0o3weaePi7IsIg/t4I7pVb8TCeZ6Gh5iNCj5jaE
+	 aGyB1E9msStv1tG0Cwac5JUYh1MeqKOK5xrAXjxfIbB3lb9SyuBk8xNPCPd54yhtUhC+g523S8rP
+	 UXDVb1UjlfD3FW00N4KiudXrykC7Ed74905c9ryfv/o7g5xJjuBjW1galC2aFtst+566UWvXfmiU
+	 pi0KmAeatKy8mcBcgiaRqciJ4E1P8c6jrMUP0dvJxyKKFojZsl7r6TtVomZJtUoDg7Lqba3kZSPl
+	 ZS3cYwKdOcYZB0OSlDFfgZatUaJpE3UvaK7h97UlOZUhUnqbtavXVWeqtdJSFY49AT/M2kBvtEla
+	 QNwXw2ida2bPp5y/cclXRmZnLCT6Gilu6S1y8H0AQYop4dr8hB7s6sHQ6ciRAt1+rJQivIRB2LtQ
+	 9byWNCC8UK7tYicp8+ZNZLklJRvVre97V2Xg1+kzIF5I7YOVhzkkwlEcednj0N+v7ZfXR+06jZgz
+	 Kx2XBDABT7pgFni6TDKAhFRWvZuu1mhDU1gqiD2ncPRWEXIIa8d8RL5FUUIwkp8c3kRkNXbw==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Xiaobo Jin <jinxiaobo25@foxmail.com>
+To: jinxiaobo25@foxmail.com
+Cc: stable@vger.kernel.org
+Subject: [PATCH net] net: hns3: fix copper link down on skipped MAC config
+Date: Wed, 16 Dec 2026 01:18:26 +0800
+X-OQ-MSGID: <20261215171826.134-1-jinxiaobo25@foxmail.com>
+X-Mailer: git-send-email 2.52.0.windows.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,66 +76,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If usb_alloc_urb() fails in usb_urb_alloc_bulk_urbs() or
-usb_urb_alloc_isoc_urbs(), the previously allocated URBs are freed
-without updating urb_list[] or urbs_initialized. The probe error
-path then calls usb_urb_free_urbs() through usb_urb_exitv2(),
-freeing the same URBs again.
+Commit c711f6d1cee9 ("net: hns3: fix permanent link down deadlock after
+reset") changed the explicit MAC speed/duplex configuration condition from
+"!mac.autoneg" to "!mac.req_autoneg", so that the user requested autoneg
+state is used instead of the hardware state read back from the firmware.
 
-Remove the cleanup loops and let usb_urb_free_urbs() handle the
-cleanup, since urbs_initialized already tracks the number of
-successfully allocated URBs.
+For copper ports, however, the new condition is never true:
 
-I found this issue using failslab and KASAN, with help from
-Claude Code in scripting the tests. I reproduced the issue and
-tested the fix on an RTL2832U stick.
+ - hclge_configure() initializes req_autoneg to AUTONEG_ENABLE, and
+   hclge_init_ae_dev() only re-syncs it from the firmware for non-copper
+   media, since autoneg on copper is handled by the external PHY;
+ - support_autoneg is only reported by hclge_get_sfp_info(), which
+   hclge_update_port_info() never reaches for copper media, so it stays 0.
 
-With the second usb_alloc_urb() call failing, KASAN reports a
-slab-use-after-free in usb_free_urb() before the fix and no errors
-afterwards. Streaming and rebinding work as before. The isoc path
-was only compile-tested.
+As a result hclge_cfg_mac_speed_dup_hw() is never called, the IMP
+firmware reports the MAC rate as unconfigured and keeps the port link
+down.
 
-Fixes: c79b339f9292 ("[media] dvb_usb_v2: copy current dvb_usb as a starting point")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+The link-up path cannot recover either. hclge_mac_adjust_link() calls
+hclge_cfg_mac_speed_dup(), which returns early when the requested speed
+equals the cached mac->speed. Since the cache is pre-populated with
+cfg.default_speed, a PHY that negotiates exactly that speed results in
+the command being silently dropped, and tx_timeout storms follow.
+
+Fix this by additionally requiring support_autoneg, so that ports whose
+MAC does not do autoneg always get their MAC speed/duplex configured
+explicitly. Fiber behavior is unchanged, as support_autoneg is set for
+those ports.
+
+Tested on a 4-PF HNS3 NIC (19e5:a224) with a YT8521 copper PHY: f0 and
+f2 both link up at 1000Mb/s and tx_timeout stops increasing.
+
+An AI coding assistant (Claude Code 1.2.2, glm-5.2) helped analyze the
+root cause and draft this changelog; the fix was reviewed and tested by
+the submitter.
+
+Fixes: c711f6d1cee9 ("net: hns3: fix permanent link down deadlock after reset")
+Cc: stable@vger.kernel.org # 7.2+
+Closes: https://atomgit.com/openeuler/kernel/issues/9784
+Signed-off-by: Xiaobo Jin <jinxiaobo25@foxmail.com>
 ---
- drivers/media/usb/dvb-usb-v2/usb_urb.c | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/usb/dvb-usb-v2/usb_urb.c b/drivers/media/usb/dvb-usb-v2/usb_urb.c
-index 2ad2ddeaff51..469d3682da2c 100644
---- a/drivers/media/usb/dvb-usb-v2/usb_urb.c
-+++ b/drivers/media/usb/dvb-usb-v2/usb_urb.c
-@@ -135,7 +135,7 @@ static int usb_urb_free_urbs(struct usb_data_stream *stream)
+diff --git a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+index e6af939c1c19..a33401c565f3 100644
+--- a/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
++++ b/drivers/net/ethernet/hisilicon/hns3/hns3pf/hclge_main.c
+@@ -9488,7 +9488,12 @@ static int hclge_set_autoneg_speed_dup(struct hclge_dev *hdev)
+ 			return ret;
+ 	}
  
- static int usb_urb_alloc_bulk_urbs(struct usb_data_stream *stream)
- {
--	int i, j;
-+	int i;
- 
- 	/* allocate the URBs */
- 	for (i = 0; i < stream->props.count; i++) {
-@@ -143,8 +143,6 @@ static int usb_urb_alloc_bulk_urbs(struct usb_data_stream *stream)
- 		stream->urb_list[i] = usb_alloc_urb(0, GFP_ATOMIC);
- 		if (!stream->urb_list[i]) {
- 			dev_dbg(&stream->udev->dev, "%s: failed\n", __func__);
--			for (j = 0; j < i; j++)
--				usb_free_urb(stream->urb_list[j]);
- 			return -ENOMEM;
- 		}
- 		usb_fill_bulk_urb(stream->urb_list[i],
-@@ -173,8 +171,6 @@ static int usb_urb_alloc_isoc_urbs(struct usb_data_stream *stream)
- 				stream->props.u.isoc.framesperurb, GFP_ATOMIC);
- 		if (!stream->urb_list[i]) {
- 			dev_dbg(&stream->udev->dev, "%s: failed\n", __func__);
--			for (j = 0; j < i; j++)
--				usb_free_urb(stream->urb_list[j]);
- 			return -ENOMEM;
- 		}
- 
+-	if (!hdev->hw.mac.req_autoneg) {
++	/* Copper ports have their autoneg handled by the external PHY, so
++	 * support_autoneg is 0 and the MAC speed/duplex must always be
++	 * configured explicitly, regardless of req_autoneg. Otherwise the
++	 * firmware reports the port link down and tx_timeout storms follow.
++	 */
++	if (!hdev->hw.mac.support_autoneg || !hdev->hw.mac.req_autoneg) {
+ 		ret = hclge_cfg_mac_speed_dup_hw(hdev, hdev->hw.mac.req_speed,
+ 						 hdev->hw.mac.req_duplex,
+ 						 hdev->hw.mac.req_lane_num);
 -- 
-2.56.0
+2.52.0.windows.1
 
