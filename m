@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366190;
-	b=2tP29g0p1zCPhjA+iN6AQ2rzDKiNXy9+82iudWQmDTjq7buJ3BisMG0H3zgFdFh1935R
-	 0t1Jp5UFQRBo8ZqqYkstz4tm0AHSBPCGxqZi4TWH/SPoWK1O+C3yVea38gvDc4iAIkaZL
-	 fjnKUxjheQnwcds1FWlRtMr3Q04cJfOYHRopV/FsQjIANKPmpS2Mgar3kfMYOrZW2thRw
-	 t3PuEyMpKCPkKumGfv2/V6XTsUdMN/4twK8u3u4K4nZLZ9k+pPMED9XoadH7/Afs2iGcj
-	 aLxkxEEQTCWvl5SCNGSY1Ko/3nUDVaztpWnafLp7rL8fYDXnaBQGEIyR4SZahWTjeNA==
+	t=1797366275;
+	b=LCex1koRSLn/i4SQKWJ9d0GrPWyZLzCp8i8VUv6CftLXbZZPEKlJ2OND2PQ9AxmfsRLS
+	 +VSUXUHqJsajzhe8oM0mNHGtjx5mmlB2CAr3DxynPWKmpAYpCSiDK3oydlQXvKUZ68fa7
+	 XUYiM7XVL9J8E6Q1BdkPBRtOAnBSvP5m0L7qpT8IJe4R1iGKZqlbAQ1PBEmaxNfNlyHco
+	 2RU9QUvzwCyJiGpJzU1q2zhxIWaPWPkP1FjcMgZI2rfJBbajBZ5xFKmx3+uLl9Ss9y4lH
+	 ERw5WRSlyrosEKLUxZ8SduvYfq1QMhxoZG70QxF32urz2+fEfTc1wCRXO6WSR+lbDbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366275;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=15tNHhi2l0fq7w5wBSy1bLToQ0nm/0AjmlmvMP7MU1k=;
-	b=3wPVwHUBOWvT8a12mP2oO5wIYQw8A9HiIz8m9ah4lxQ8Sv/Q7oOWas29+vJrmGOyKxjQ
-	 1ZFBigsXzqP3CzTLoULqT+K0FpWi5ZqT8Fey07rsbl93pH+WagrBJjpH1Hflsf1d8J8vj
-	 IxZMSdmGos7rZoX4eHqNamAW8ey+VdIrR2MkTDKNOMj7g82qtVxJxMONmnWHsLDPgZDFJ
-	 Vjcm0x+ydecOUu01OYlM48aLi3AddiX/k+lg25hUM2ESMuwzxptMnlXRxi37wc8mJT/fQ
-	 PQMrR9UrOF63qkSaTougIz/QvbxdSzf2JBQpHDc191WVD+ebd4IjZaBSdlbXNIRD68w==
+	bh=DgWnGMbiNC4Qzu37sYkjLfNp68q2I8d4x+rLu69ciSc=;
+	b=4vWgV/CjZwcm+VMSOauw3CCgCDp45JaOiA9zf38RW9NYxAda+Tiu17F/lwNHxLYdVa6o
+	 YHJo6LLnUfv7w4Tgh6x4FQblo0qunlqWI9QqRJsxymzvwhGWMs2oL99+jrZWZ4Y6Q0xAP
+	 DQIj98tWcYv97ABus8uD8XJo4Ga1bja73xikUz+SUWjdwWzp0OUd/Xgr0+8Fcslz8k5qk
+	 6pnVydt1IUygcg2A8OaCdUDTpb6pbjJtnyfFP6ezyhCgFAdLtrhLMVRQvWMQoSi2vUrW5
+	 T889WQT36R9P8be60dotTgJLL9ijcUmmQE5XOSZYS9fYuIGe0Jhj7woRd7e73PQwymA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDZ6awmM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRJNPpZ5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E92F606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:23:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA334606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:24:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bDZ6awmM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E877C1F00936;
-	Tue, 15 Dec 2026 20:23:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRJNPpZ5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6CFA1F01564;
+	Tue, 15 Dec 2026 20:24:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797366189;
-	bh=15tNHhi2l0fq7w5wBSy1bLToQ0nm/0AjmlmvMP7MU1k=;
+	s=k20260515; t=1797366275;
+	bh=DgWnGMbiNC4Qzu37sYkjLfNp68q2I8d4x+rLu69ciSc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bDZ6awmMa3AGmN5VxtmEl3jUas+UInnxTalhK2MAUdvwWnH6qDEV07afsrwsUZWzD
-	 8FeWK7aXP6epbKomeuciIXZurEwr3QyKXszBWYK8YFVvCguShr/uXJ06E1Dh+Pc2VD
-	 NGhfwPQps/3slxQUHpY61V9M9v6rmMnnA959MUHoOWzjuGbWln1iU8GmLp+OjMLg9C
-	 bbF0gAu0ZWenO8Qw8J/ulaihlNk/Kx8/Es4j6XRxFVjQk1F4OEtbGrwoMF4HBvMC+o
-	 d4fZBe8Jpbk+yRY0xUHI9mgGzOEvgMqJm0KXdZA+W8U21rV5B3OrJN/C864bm6jNmD
-	 k6uFrvefXVO6A==
+	b=dRJNPpZ532+uO+MaIiEV9CGC/ATBpMwKjS1Ubd6Mnq6ptzRfDuAmxAwELGGNB4uqD
+	 CAuC20tkb4ne6CDt1urnNN7W3SXYmSFCQE4Uy4UfGqeTtJt/Q9BTiYYpeRKzfUkLUe
+	 RYU5hPV1NxfZJrnRpieURP5PYYO6OEhd7og8+mqk+a7BRdErN9RXS8tda9JlOgSnWk
+	 dF/AP8VCuaDRiLkrT1LHVH2oSJMqhGkwEjDEu+fao6mvSMS2cOENcwmgatkZvGM82e
+	 bzIS2A1AYK2AIA43YzefdNHH4Tr8dePsiw4BwnO+S+Wz3+6QTuQooRFEydX5Hi/4+3
+	 fDW6AJjwq3IlQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Ibrahim Elshahed <lshahed@amazon.de>,
-	Roman Kagan <rkagan@amazon.de>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>,
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] sched/core: Clear a stale rq->core_pick after dequeue
-Date: Tue, 15 Dec 2026 15:23:07 -0500
-Message-ID: <20261215202246.1891411-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] wifi: iwlwifi: mvm: fix VHT NSS reporting on pre-MQ devices
+Date: Tue, 15 Dec 2026 15:24:33 -0500
+Message-ID: <20261215202420.1892640-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121510-payer-bucktooth-13fd@gregkh>
-References: <2026121510-payer-bucktooth-13fd@gregkh>
+In-Reply-To: <2026121541-onset-coziness-6127@gregkh>
+References: <2026121541-onset-coziness-6127@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,55 +62,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ibrahim Elshahed <lshahed@amazon.de>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-[ Upstream commit b704f052aa943903be7140fa8bd805b1de9d5afb ]
+[ Upstream commit f77034f1f5b11fa4b2312d21668655fc8bb54145 ]
 
-A core-wide selection leaves the task chosen for each sibling in that
-sibling's rq->core_pick until pick_next_task() on the sibling consumes
-it. If the task is dequeued before the sibling consumes it, for example
-migrated away, the pointer stays until the sibling's next
-pick_next_task() overwrites it. Until then
-__sched_core_account_forceidle() keeps charging forced idle time to a
-task that no longer runs there and, with schedstats enabled, to its
-cgroup, even after the task has exited.
+iwl_mvm_rx_rx_mpdu() and iwl_mvm_rx_handle_tcm() parse the rate_n_flags
+they get from struct iwl_rx_phy_info, which is in the version 1 format.
+There, the number of spatial streams minus one is encoded in bits 4-5,
+i.e. RATE_VHT_MCS_NSS_MSK, but both of them used RATE_MCS_NSS_MSK.
 
-Clear rq->core_pick and rq->core_dl_server in sched_core_dequeue() once
-the pending pick is dequeued, and don't wait for pick_next_task() to
-overwrite them.
+This used to work by accident: RATE_MCS_NSS_MSK was BIT(4), which
+overlaps the low bit of the version 1 field, and that is enough for our
+2x2 devices. Since the version 3 rate format was introduced,
+RATE_MCS_NSS_MSK is BIT(5), which is always 0 in a version 1 rate, so
+every received VHT frame is now reported as single stream.
 
-Fixes: 4feee7d12603 ("sched/core: Forced idle accounting")
-Co-developed-by: Roman Kagan <rkagan@amazon.de>
-Signed-off-by: Roman Kagan <rkagan@amazon.de>
-Signed-off-by: Ibrahim Elshahed <lshahed@amazon.de>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
+On an 8260 this shows up as half the actual rate being reported:
+
+	rx bitrate: 390.0 MBit/s VHT-MCS 8 80MHz short GI VHT-NSS 1
+
+instead of 780.0 MBit/s with VHT-NSS 2.
+
+Devices using the multi-queue RX path are not affected, they convert the
+rate to the version 3 format before parsing it.
+
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221685
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261120105822.7770-2-lshahed@amazon.de
-[ sashal: Omitted the assignment to rq->core_dl_server because struct rq lacks that field. ]
+Assisted-by: LLM
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Reviewed-by: Johannes Berg <johannes.berg@intel.com>
+Link: https://patch.msgid.link/20260930122439.67a780de1fc6.Ia9429e120ea269c781a36d5fa2fe601c7deb1a39@changeid
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+[ sashal: Added the missing RATE_VHT_MCS_NSS_MSK definition as 0x30. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/sched/core.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/net/wireless/intel/iwlwifi/fw/api/rs.h | 1 +
+ drivers/net/wireless/intel/iwlwifi/mvm/rx.c    | 4 ++--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 6369234fd3a13..2539f2d00cc34 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -250,6 +250,13 @@ void sched_core_dequeue(struct rq *rq, struct task_struct *p, int flags)
- 		RB_CLEAR_NODE(&p->core_node);
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/api/rs.h b/drivers/net/wireless/intel/iwlwifi/fw/api/rs.h
+index a1a272433b09b..951f185209595 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/api/rs.h
++++ b/drivers/net/wireless/intel/iwlwifi/fw/api/rs.h
+@@ -375,6 +375,7 @@ enum {
+ 
+ /* Bit 4-5: (0) SISO, (1) MIMO2 (2) MIMO3 */
+ #define RATE_VHT_MCS_RATE_CODE_MSK	0xf
++#define RATE_VHT_MCS_NSS_MSK		0x30
+ 
+ /*
+  * Legacy OFDM rate format for bits 7:0
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/rx.c b/drivers/net/wireless/intel/iwlwifi/mvm/rx.c
+index 8beedd2e4def5..24d45409302f2 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/rx.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/rx.c
+@@ -257,7 +257,7 @@ static void iwl_mvm_rx_handle_tcm(struct iwl_mvm *mvm,
+ 				ARRAY_SIZE(thresh_tpt)))
+ 			return;
+ 		thr = thresh_tpt[rate_n_flags & RATE_VHT_MCS_RATE_CODE_MSK];
+-		thr *= 1 + FIELD_GET(RATE_MCS_NSS_MSK, rate_n_flags);
++		thr *= 1 + FIELD_GET(RATE_VHT_MCS_NSS_MSK, rate_n_flags);
  	}
  
-+	/*
-+	 * @p left this rq, so it can no longer be the pick a sibling made.
-+	 * This also avoids forced idle accounting charging it once it is gone.
-+	 */
-+	if (rq->core_pick == p)
-+		rq->core_pick = NULL;
-+
- 	/*
- 	 * Migrating the last task off the cpu, with the cpu in forced idle
- 	 * state. Reschedule to create an accounting edge for forced idle,
+ 	thr <<= ((rate_n_flags & RATE_MCS_CHAN_WIDTH_MSK_V1) >>
+@@ -504,7 +504,7 @@ void iwl_mvm_rx_rx_mpdu(struct iwl_mvm *mvm, struct napi_struct *napi,
+ 		u8 stbc = (rate_n_flags & RATE_MCS_STBC_MSK) >>
+ 				RATE_MCS_STBC_POS;
+ 		rx_status->nss =
+-			FIELD_GET(RATE_MCS_NSS_MSK, rate_n_flags) + 1;
++			FIELD_GET(RATE_VHT_MCS_NSS_MSK, rate_n_flags) + 1;
+ 		rx_status->rate_idx = rate_n_flags & RATE_VHT_MCS_RATE_CODE_MSK;
+ 		rx_status->encoding = RX_ENC_VHT;
+ 		rx_status->enc_flags |= stbc << RX_ENC_FLAG_STBC_SHIFT;
 -- 
 2.53.0
 
