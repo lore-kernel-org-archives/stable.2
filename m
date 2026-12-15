@@ -1,85 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355799;
-	b=0uQqQZ0BkKxloD9s+IHXVuircLdLUM5EJAWINIqBBKjHVXlcuvt8qZU9UDf7foe4XsOJ
-	 Ternr9+N/YJarOMVey2B4jwvGkPjXLRfVC6uHIdpHoZ6l8/uhuauVZEhxh1D3ndCkcs7V
-	 wrlB9ccHPI9XSj0svxL4BIkKPdwtciUaMFxD5i0NvyoU3hSOp2efikZsheW8nuA0yMhFu
-	 L4f4yfGnmnsqkFq6erudR78LCF1YV/xOymHWuuiPr7G4K21stF6fomyHRrRrIOOU6yFXl
-	 qD8Q8kuOgVPkvFWwNYeXTZO9ulDAsNEfiJ0jKFGaFMMLVVB54t4wxA/2G0ZrTH6vQDA==
+	t=1797355987;
+	b=1UJ8/HsIBcuBMrFn2y60Rv95veXpfrqstFviVsu1sC4xVWXKGQOl9tx57zvk++VqK+Jh
+	 GtIb1pn1Fb4+QpShmhotz+sqFVDtYp/00E+KSqH/JolwMr2vCC8VROJmfF50ydP039cgI
+	 MbDYGrTspQnVCbYghvCiBjkW+DkTyKVyuy9bl4DD492/VPieMu5qhf4HHDem9mJcMAaAh
+	 98xR5kdEFPT6nOZwTJWxogZdpH+PQFzEOvg9o1AkHIeqog+/yRZsJIVWW0Mb8c41QQ7P6
+	 JUfqayY7CDSNhcYKgp8w6Eyu0C8mXJYiB6OEeJtcW9H8etZvyxamDuZE8UDTKQ5e8fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355799;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=QamuVzJgpx+V8xceaF2PeBFosE3/SIrsD6E1Fdis1Dg=;
-	b=t+s2FoLxHnPPnRYfW8ZG4p/iCP8d4A8MRLbzMISEgTVDOlG87EiiBONTMfshKvdu9T92
-	 ImtBn2SmurepoUr+PrAaRuQZV13wRCc0cPMMjgnthXCisGcntSGRrN8JBnEbPof916u9S
-	 P2qX6DdG5oeNq6cz5tIF2wf5Wrcskv0oA4G2oCEBPtzsnZg4ZqUFsIFbdPOh3W3ANceEW
-	 fAsIK9uRdnY1TGhALfQx1pT18SUclRDjHlsHowi5Z7GZFEwjSWrPeiww+SKiSIDMJzxOp
-	 tUqbre+Qmt28gelsm86pl9KFGAB+ISKdHiNUJzFFhtwfKSZiZO5T/x+X/9BLDUslgzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355987;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=V/7NgnsOqCS/TPFHt0H3qOw95EgrOe0WbzBcb/psa5A=;
+	b=jQpb0BC7YpH4IIZqu9a8mvgR85E+12R3gFY5jAqnGGRZ8g64X4PPQB8ygrd7KaXuNdD2
+	 zWIQtvcDjawOlmf+LOQJGfisUrkotgIjxNV2EU3HyUotIP2IUVq4e4QaFuk0NLBxq94dY
+	 itxiLAv09j/R98TqbXzSG8CwKlDm9h20Pivv2/EXjPC3DKsM6/XxpgX1H2sjnN9SSh1fu
+	 S8HfkDy9UjBfsr2a1IIBkspxRID2sO0hJHYCCDXekdXlws+H0qt51xv5ElQ1ksiVsAIWZ
+	 42Bzq1M9HLU01Sv1lu6LKmH5PysycuN9alJpwYf9nZpv2TnAgr3U8qJhbe/1pj71y6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ujrH+zAD;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/JyVcyz";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D0DA606A322
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:29:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D0DA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13B95606A329
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:33:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ujrH+zAD
-Received: from eig-obgw-5004b.ext.cloudfilter.net ([10.0.29.208])
-	by cmsmtp with ESMTPS
-	id dUEXxrvj44vCDdWLexB7xw; Tue, 15 Dec 2026 17:29:58 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dWLdxgzaTDPUgdWLexU6or; Tue, 15 Dec 2026 17:29:58 +0000
-X-Authority-Analysis: v=2.4 cv=LeQ86ifi c=1 sm=1 tr=0 ts=6b217916
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=8AirrxEcAAAA:8
- a=r0K1Fs9XUto5O090RI4A:9 a=CjuIK1q_8ugA:10 a=ST-jHhOKWsTCqRlWije3:22
- a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=QamuVzJgpx+V8xceaF2PeBFosE3/SIrsD6E1Fdis1Dg=; b=ujrH+zAD31G5sJMY21XXOUZgYE
-	v/nM2BR7wLhcTqf6MIO2wiAqGixWk5PUAIpVhfGR9zOdTnxQgyyinO08r4tiPTEuPzAZzUq4nt7MC
-	1zb6SC855rYbrzAeS1fpNowUG0iPiu5wAmzrjc/EQMJTVr7P2TBfHTc8fZFA1rfBGJ5DD65L9F8sC
-	jED1QgrNttTmrrz/KkZJwHOVXkVyALlPWwztPIJIGUb5HPPnHrKYGaJt/xzswhvIWtnJ6uxqEV6A8
-	Q+5YzgasfiNQ1saPoLkVN5cTiO59rusABpXhMI5K5S/juft4qQWN0uocmi81/a3jzztBW44/uQqWp
-	fs7OtQQA==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:49846 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdWLa-00000001LCE-26Sf;
-	Tue, 15 Dec 2026 22:59:54 +0530
-Date: Tue, 15 Dec 2026 09:29:51 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Frank Li <Frank.Li@nxp.com>,
-	Frank.Li@kernel.org, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Alice Guo <alice.guo@nxp.com>,
-	LnxRevLi@nxp.com, linux-watchdog@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] watchdog: imx2_wdt: Use dev_err_probe() for the
- clock lookup
-Message-ID: <6599fea2-1b39-44af-ac98-057cdbb264ff@roeck-us.net>
-References: <20261215125024.2253228-1-stefan.ghetu@nxp.com>
- <20261215125024.2253228-2-stefan.ghetu@nxp.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/JyVcyz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAD4C1F01565;
+	Tue, 15 Dec 2026 17:33:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797355986;
+	bh=V/7NgnsOqCS/TPFHt0H3qOw95EgrOe0WbzBcb/psa5A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=i/JyVcyzR8am5yiSmkFXY3aT6l5ijf/0F6jBuktqPfHHW3PdPy1ulLIW8gbPmFJdk
+	 QtXgS+phLgY8r+iUBu0/4Nonx5VNzGW9xN5Dtn0+8821FoQA1tfU8Yf8HvNa+QygOm
+	 hdPBW+Z88FmDHG5M9leQuoK0xIlIYKYqlx1tLlx9JujinmtWBUnZf0M01YbzYZio9u
+	 VW1M0s8xNth9ZRUzrVUjJkUlUBHQarTbKWetMYgZUPP02ftyek8WqVIkJu2hG+0/XO
+	 rTqQT9nVbub/Heic6p0Asq14Hd8SU1n1iG4WIMvQVFoR0E5UX+KlIQ3GspCbySR0ad
+	 TEXcm2yZOCRFQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Oleksandr Natalenko <oleksandr@natalenko.name>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Youngjun Park <youngjun.park@lge.com>,
+	Rafael Aquini <aquini@redhat.com>,
+	Christopher Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] mm/swapfile: really fix integer overflow in swap_show() and swapon()
+Date: Tue, 15 Dec 2026 12:33:04 -0500
+Message-ID: <20261215173231.1055054-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121519-threaten-hazy-14b0@gregkh>
+References: <2026121519-threaten-hazy-14b0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,41 +67,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215125024.2253228-2-stefan.ghetu@nxp.com>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdWLa-00000001LCE-26Sf
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:49846
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 22
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfIx3QRtbofQoa+wCIXVA31aqMKKdjEtA3mZKvW1vKZP+7FF0j/rqC37nC/HCVzFnt03AFnLnfk61rPh7uxIdcUqP5XNSS2mtpF7piCLjOo7U19zQobcO
- e/uKCSJZrwIR+aQaH6NNgbVL/mzRu6SOrh2cgSpHlcECD5y2/G4z9RPGreoVfaRo8m+6YRVkA+G4+EgagHcos69Snm8z+S9UAf6VGfMBVf2TesH62tb7Pkkt
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 02:50:22PM +0200, Stefan Ghetu wrote:
-> devm_clk_get() can return -EPROBE_DEFER when the clock provider is not
-> yet available. Use dev_err_probe() so that this case is not logged as an
-> error and the deferral reason is recorded instead.
-> 
-> This is a preparation for allowing deferred probe of the driver.
-> 
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+From: Oleksandr Natalenko <oleksandr@natalenko.name>
 
-Applied.
+[ Upstream commit 190936e7a5da594ffcc3bee75eabb586a3866443 ]
 
-Thanks,
-Guenter
+One of the enterprise customers uses 6 TiB of swap, and the values
+reported in /proc/swaps as well as in dmesg are still not correct.
+
+Cast si->pages to long explicitly so that the bitshift in K() doesn't
+truncate the value to 32 bits.
+
+Also do the same in swapon() for the same reason.
+
+Link: https://patch.msgid.link/20261118112610.122799-1-oleksandr@natalenko.name
+Fixes: 642929a2ded0 ("mm/swapfile: fix an integer overflow in swap_show()")
+Signed-off-by: Oleksandr Natalenko <oleksandr@natalenko.name>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Nhat Pham <nphamcs@gmail.com>
+Reviewed-by: Youngjun Park <youngjun.park@lge.com>
+Cc: Rafael Aquini <aquini@redhat.com>
+Cc: Christopher Li <chrisl@kernel.org>
+Cc: Kairui Song <kasong@tencent.com>
+Cc: Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Barry Song <baohua@kernel.org>
+Cc: <stable@vger.kernel.org>
+
+ mm/swapfile.c |    6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+[ sashal: Adapted K() calls to direct shifts by casting page counts to unsigned long before shifting. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ mm/swapfile.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/mm/swapfile.c b/mm/swapfile.c
+index 48ec57f66fda1..c2cbc6167436d 100644
+--- a/mm/swapfile.c
++++ b/mm/swapfile.c
+@@ -2654,8 +2654,8 @@ static int swap_show(struct seq_file *swap, void *v)
+ 		return 0;
+ 	}
+ 
+-	bytes = si->pages << (PAGE_SHIFT - 10);
+-	inuse = READ_ONCE(si->inuse_pages) << (PAGE_SHIFT - 10);
++	bytes = (unsigned long)si->pages << (PAGE_SHIFT - 10);
++	inuse = (unsigned long)READ_ONCE(si->inuse_pages) << (PAGE_SHIFT - 10);
+ 
+ 	file = si->swap_file;
+ 	len = seq_file_path(swap, file, " \t\n\\");
+@@ -3215,8 +3215,8 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
+ 		  (swap_flags & SWAP_FLAG_PRIO_MASK) >> SWAP_FLAG_PRIO_SHIFT;
+ 	enable_swap_info(p, prio, swap_map, cluster_info, frontswap_map);
+ 
+-	pr_info("Adding %uk swap on %s.  Priority:%d extents:%d across:%lluk %s%s%s%s%s\n",
+-		p->pages<<(PAGE_SHIFT-10), name->name, p->prio,
++	pr_info("Adding %luk swap on %s.  Priority:%d extents:%d across:%lluk %s%s%s%s%s\n",
++		(unsigned long)p->pages << (PAGE_SHIFT - 10), name->name, p->prio,
+ 		nr_extents, (unsigned long long)span<<(PAGE_SHIFT-10),
+ 		(p->flags & SWP_SOLIDSTATE) ? "SS" : "",
+ 		(p->flags & SWP_DISCARDABLE) ? "D" : "",
+-- 
+2.53.0
+
