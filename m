@@ -1,99 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358380;
-	b=xA2qbcd8JNlz0fLsbhQ/S7loJWCBRX6CZP7WpL0wzr5jceki3rT5DRzNqMWWmUPgGYp8
-	 9CV6v9gt6+rdaI1aeINwdcN7PncGjssnK6SvBTRT89C0GCzyN5Ko69UjVTc7xwYJ2nzg5
-	 /elEDME5ludEaG+zE1CcxhHrABq3hQA2bXzsoPe4pT+LQZAaQCent+uJTH1Qu3YlZCSMy
-	 chlB3PMgjdo+/0HP6GJqcd+0t62jDJOJGFOLRUIIZRSnsUk/WcuLtCcrkfCbAUzmOfRwV
-	 K6ePXqV59YJAhnO2V8p70TcUfI1e6EGENnuSHd1rPs6g/3cAC8XQdHWhrnhJoT32tRg==
+	t=1797358411;
+	b=JAShiTIJI0n53S1kCStgr/F6JXYfvJnGefp2JVM2TwggxSD1muzH9OzcnriV7cz4Uq6M
+	 sJ0dClrQmSmLsdrLEX/KbbB//vTgnrSveXY616fyfTleKeUSHLc0RBVet7VkmMMdeMfIP
+	 KH6fLhb1qMQ2YPjsTNaB3bNtOY2ykCH5dd5pofHZ1Shw6Pk819887yVhZC+DqhNOzK5qP
+	 nsOK6x5nrzMREK7p8MXrKpdim5U/lVbI8Ui3gOFxcSWZexecCsDJm8Dq78DowtliZwUOl
+	 Vd590TrXsA+juk26NPonheeA4lnhnw2y5Ct9UMC/PweV3EpyhZeVw3E2hwdl6oKzyjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358380;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uH+j1VTgDhXXdENpFRaeEJn5X29dlB2DZHlyNSBgjSI=;
-	b=tJrx1+2Pvi53NHEvRk5htU8zJs6xT8tCbryBJfBCndsIVV5J6mjGFI7AJ35vlnZIsN7K
-	 sjikIyEM85XZiVpwCnQf1g8BrCmj8rc2vMVCaNEh+sKeSi1iFgRwja/hEi9HTyb1eWjUr
-	 YQKWAjSOUFbr4NbPdP+2LOx/Vvf0YGp+0gHv9/xZJdLT83mLkz1f563iYf7Pi5x7GV/qR
-	 nD25d/720A+8Gu7QVHJ3iVjM5q+3RlYshn++Ns19bXbPZ17xd7KC5zXSQuXxzp2yWqM/M
-	 QPZCzoFquXwsmZwimyusFNQ2x1CN7ArUup9pZ18DXVBPEEMAs9ZeG+R69XfKUNuKYew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358411;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=TP1hpWC5gpLPhEomFdZ7+K1O3kSrOLj+klGsHad3Qog=;
+	b=1TFGiKtz8m/skHcI7PAD5YhkQTRZkC6uXaxubOkdVB+q1T+bosw/bLEsUEkjttv4BYER
+	 fR9u1C8jSGP0w6gqdWMmPpvFjMrVa04GxaiLmMvspJpR5GCJGTy1QlHWCocjfi9SIsXPa
+	 8RXXmYeIn16VAa2+TXZsPQ/kDXYMLIPtF0eDeiZg4tOt8NKV3c0wHlECAbAP9p1s9Kt8k
+	 Y+N0fqnQpo0RUhjzdtcEiXxwAb9ZqOHTbeY0BXCWgHRsCwbc5PcCDMvs3F5VG3zNvi39T
+	 S8K8/6Z8QoMXAjTD8xLo6oQTeexfUCvT4h+3yjNojk52FrFmGkH8q32wFIWVV8iW4PQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U7a0H1du;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMcG9DC3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5056606A693
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:12:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5056606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08ADE606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U7a0H1du
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5ffcf160dso1050816c88.1
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 10:12:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797358379; x=1797963179; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uH+j1VTgDhXXdENpFRaeEJn5X29dlB2DZHlyNSBgjSI=;
-        b=U7a0H1duaqYd/EhepDZShzLPcTaKSkMSlVeaFjC2TwHMhuZyczRtZASTlfTMxmwSGR
-         NiGEKCaliDv1U5u5cvpafpSbh2SEWFPswxu0+U1r+kl22saVCMnzQo1vt0RHToPdV4VD
-         CxWYiYWupP7+Tu8EV6FsWHtJ/7SxhND1hyu1aoQLBzgRPf5NK75DJsPcU5fzCZiPGH1R
-         XJLQFHs5qbmK+d3Xe9E2PiITI5J0A3lJ2c4dDLaIvS7mROB4QLpeLFPXXwtPepZ7cEs2
-         dkfoU6gkCBkd4323rHQn9C9dGr4vjU9kRSDXQXZIVr4DxRzDI+2XwcFzYPeKJRrXgRUW
-         tplA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797358379; x=1797963179;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uH+j1VTgDhXXdENpFRaeEJn5X29dlB2DZHlyNSBgjSI=;
-        b=tmQ9ThBSrpVRxhGfrHhDIWx0caVN0u0SQWpnVJ+s70VDugbyjsWdko6PutpL25yK8Y
-         SHYuAOrYLH4JKxd0CugcfNcfjtCMQmygpJLPtwqW+NbGUEiRTnBlXvHGb7faYKo0wn+5
-         hbAOBrk1YwX/47QaEibD1SggWI4RBE/ydl5K2eENOYdzuSa/GtFG2V1hSkWeoIK09e4h
-         e6U1hTAKsOUGpa8st9pGr3K6hM8I52lLXH/52hB8+gk04xsZyLyOSwZXeK76ZLlNh310
-         ay5N6ms/I7CHxy2KJz/LEF8STzQ0e8jvZ3YbIDX5b2+LrH65MvV599em/JDtciXs3IhN
-         hKYg==
-X-Forwarded-Encrypted: i=1; AL+hErF3ui/m6cjXhkrrJ1H4nIDUomTsrgL/cDDevtJ0V7W9T/GsTjVPb6xxFK5joFj3gxTxry3Iqss=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHs+dwMVjJHesxog9lyUIPkRwjTHOiF5BJRJQN/yZcoxnG18bdU
-	kp4YACtwYKodh+6tGMHmU4HuwEVYOiYXwu8bsWxYoVAcOJkrTbrlCGiItEwb9ywN
-X-Gm-Gg: AZFdTZfIm6aKRssFzV4mFan7DK/bqfJLD8hi27fUwv0npQ59u6LjnjbQQFIHnhXO1j5
-	b6MAEFkMOYzOSUvMVhbYrbbyK2zZpvtB1NcoDofXv/aiKbB3EYQqmgy8UeyAiDykk7TnQCELZxp
-	T6f5dcm+ll+s05p1DUKweMlDOnETUYuwtndlp1qM7EFJrEFuIdcNHlbYJfjyOy2FHuoMTfFZgu9
-	GQK25kOnoGSkNT9vqXcINBgnUgpJTdSRKksP15a6TgPvy1LVFBW1YOvuIdDYHmXEyUud/a/9vaY
-	SekgX1AtkuS8cwEP2LobkF54bTRbgVPx/mL4JCkRpF2P4o48WFAtu3PrivP22bb1B/Y1aLj+K7l
-	877Ddbq2s9ki2dtanh0K+37QBljqwqon73IYu3pvxjGf31bxu426G3sTPGNLDxbGjXjwfIymfSE
-	IcTB/LUv05aoNKCry9FHrwBLrobl5D8ycFTbSoH214vVNBm3vZj0NpyWaDiXyhHdoE0r7mMA4RR
-	ZAyV+VLI39XJPCBTjJinErmEphyC0aIUfRXCE42vYht7SvTfIIL1JIoSPtFZ/woQcWIBcIs4csa
-	B0aPQ8rms6OgMLUHIe+ToBevXnyfvNqdjDG1/DPzH2XYYOcrNjTluKXKRcPBL+XAniQsEeHpc3h
-	EpixgdBX/kZJ79be3TnhY7/3lkpCB+Q==
-X-Received: by 2002:a05:701a:8148:10b0:1b5:aa3f:5ed6 with SMTP id a92af1059eb24-1b85c855374mr227131c88.18.1797358378610;
-        Tue, 15 Dec 2026 10:12:58 -0800 (PST)
-Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b86sm5156393c88.3.2026.12.15.10.12.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:12:58 -0800 (PST)
-From: "Derek J. Clark" <derekjohn.clark@gmail.com>
-To: jikos@kernel.org,
-	bentiss@kernel.org
-Cc: linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	linux-usb@vger.kernel.org,
-	pgriffais@valvesoftware.com,
-	derekjohn.clark@gmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH v4 8/9] HID: hid-msi: Defer RGB updates while the MCU is suspended
-Date: Tue, 15 Dec 2026 10:12:50 -0800
-Message-ID: <20261215181251.742256-9-derekjohn.clark@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215181251.742256-1-derekjohn.clark@gmail.com>
-References: <20261215181251.742256-1-derekjohn.clark@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XMcG9DC3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0584E1F00936;
+	Tue, 15 Dec 2026 18:13:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797358410;
+	bh=TP1hpWC5gpLPhEomFdZ7+K1O3kSrOLj+klGsHad3Qog=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XMcG9DC3rqm4PkUCgcYreDIs/elMgRhJFo1ybHrCftpcKcDG8znOsfrROS9p8HoHW
+	 VMxNhltsjHyGXRsNc4jTnhEon2Pjl7/2L+OAVTxA59sxjr5eQ8qqAwz5we31DvRvkf
+	 mGsYj/EwA/0Dx3duz59NaqChIMn3alBjlpycRoF8TwKc8EiWAl4bVTMb8dElou+s1M
+	 SeOO3YZcNvGaQ5N2/QKnZzMQ25VXkI7BP8E7EKXi+YrLhrJM/1me69fMOidntgDzun
+	 UiW+PTMapsyIH3L0T25ieNqls6E+wz5S9Mg0rvgiqPMc0cU0/ncAcl7JQIaNgQTY7G
+	 2Z60WBekpxV7w==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Ankit Garg <nktgrg@google.com>,
+	Eric Dumazet <edumazet@google.com>,
+	Jordan Rhee <jordanrhee@google.com>,
+	Harshitha Ramamurthy <hramamurthy@google.com>,
+	Joshua Washington <joshwash@google.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/3] gve: fix SW coalescing when hw-GRO is used
+Date: Tue, 15 Dec 2026 13:13:26 -0500
+Message-ID: <20261215181151.1305008-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121527-lego-unsubtly-f63f@gregkh>
+References: <2026121527-lego-unsubtly-f63f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,100 +65,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An RGB update that arrives while the MCU is suspended, or is still
-coming back after resume, is rejected with -EBUSY and lost. The sysfs
-store has already committed the new value, so it reports a setting the
-MCU never received.
+From: Ankit Garg <nktgrg@google.com>
 
-The queue worker now retries. A busy return re-arms at 500 ms unless the
-device is suspended: suspend owns the drain and a re-arm would survive
-its cancel, while the dirty flag replays the state on resume. A failed
-write re-arms up to three times keeping the flag set, so a dead MCU does
-not spin, and the retry count resets after a clean pass. A store that
-raced the work item start and lost its re-arm is picked up by the same
-path, which also makes the commit attribute's -EAGAIN refusal temporary
-instead of permanent.
+[ Upstream commit ea4c1176871fd70a06eadcbd7c828f6cb9a1b0cd ]
 
-After a resync the re-read returns the MCU's ROM profile, not the user's
-pending values. While state is dirty, snapshot the LED class values into
-the driver instead of publishing the stale copy the re-read returned.
+Leaving gso_segs unpopulated on hardware GRO packet prevents further
+coalescing by software stack because the kernel's GRO logic marks the
+SKB for flush because the expected length of all segments doesn't match
+actual payload length.
 
-Fixes: f27e2e3c80ed ("HID: hid-msi: Add RGB control interface")
-Cc: stable@vger.kernel.org
-Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+Setting gso_segs correctly results in significantly more segments being
+coalesced as measured by the result of dev_gro_receive().
+
+gso_segs are derived from payload length. When header-split is enabled,
+payload is in the non-linear portion of skb. And when header-split is
+disabled, we have to parse the headers to determine payload length.
+
+Signed-off-by: Ankit Garg <nktgrg@google.com>
+Reviewed-by: Eric Dumazet <edumazet@google.com>
+Reviewed-by: Jordan Rhee <jordanrhee@google.com>
+Reviewed-by: Harshitha Ramamurthy <hramamurthy@google.com>
+Signed-off-by: Joshua Washington <joshwash@google.com>
+Link: https://patch.msgid.link/20260303195549.2679070-3-joshwash@google.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Stable-dep-of: bda3c8381653 ("gve: fix checksum state and gso_segs of HW-GRO packets")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-msi.c | 42 ++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 38 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/google/gve/gve_rx_dqo.c | 23 ++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/hid/hid-msi.c b/drivers/hid/hid-msi.c
-index 33641c3a70e5..49e09f9b09b6 100644
---- a/drivers/hid/hid-msi.c
-+++ b/drivers/hid/hid-msi.c
-@@ -380,6 +380,7 @@ struct claw_drvdata {
- 	bool rgb_enabled;
- 	u32 rgb_gen; /* Bumped on every queued update, guards rgb_dirty */
- 	bool rgb_dirty; /* State held by the driver that the MCU has not taken */
-+	u8 rgb_retries; /* Consecutive write failures by the RGB queue worker */
- 	u8 rgb_speed;
- 	u16 rgb_addr;
- };
-@@ -1597,9 +1598,33 @@ static void claw_rgb_queue_fn(struct work_struct *work)
+diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+index 49ae40c72013e..525f8d6f65680 100644
+--- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
++++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+@@ -970,11 +970,16 @@ static int gve_rx_complete_rsc(struct sk_buff *skb,
+ 			       struct gve_ptype ptype)
+ {
+ 	struct skb_shared_info *shinfo = skb_shinfo(skb);
++	int rsc_segments, rsc_seg_len, hdr_len;
+ 
+-	/* Only TCP is supported right now. */
++	/* HW-GRO only coalesces TCP. */
+ 	if (ptype.l4_type != GVE_L4_TYPE_TCP)
+ 		return -EINVAL;
+ 
++	rsc_seg_len = le16_to_cpu(desc->rsc_seg_len);
++	if (!rsc_seg_len)
++		return 0;
++
+ 	switch (ptype.l3_type) {
+ 	case GVE_L3_TYPE_IPV4:
+ 		shinfo->gso_type = SKB_GSO_TCPV4;
+@@ -986,7 +991,21 @@ static int gve_rx_complete_rsc(struct sk_buff *skb,
+ 		return -EINVAL;
  	}
  
- 	ret = claw_apply_rgb_state(drvdata);
--	if (ret)
-+	if (ret == -EBUSY) {
-+		/* Suspend owns the drain, and re-arming here would survive
-+		 * its cancel. The dirty flag replays the state on resume.
-+		 * Any other busy source is transient, so try again.
+-	shinfo->gso_size = le16_to_cpu(desc->rsc_seg_len);
++	if (skb_headlen(skb)) {
++		/* With header-split, payload is in the non-linear part */
++		rsc_segments = DIV_ROUND_UP(skb->data_len, rsc_seg_len);
++	} else {
++		/* HW-GRO packets are guaranteed to have complete TCP/IP
++		 * headers in frag[0] when header-split is not enabled.
 +		 */
-+		if (!READ_ONCE(drvdata->suspended))
-+			mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
-+					 msecs_to_jiffies(500));
-+		return;
++		hdr_len = eth_get_headlen(skb->dev,
++					  skb_frag_address(&shinfo->frags[0]),
++					  skb_frag_size(&shinfo->frags[0]));
++		rsc_segments = DIV_ROUND_UP(skb->len - hdr_len, rsc_seg_len);
 +	}
++	shinfo->gso_size = rsc_seg_len;
++	shinfo->gso_segs = rsc_segments;
 +
-+	if (ret) {
- 		dev_err(&drvdata->hdev->dev, "Failed to apply RGB state: %d\n", ret);
+ 	return 0;
+ }
  
-+		/* Keep dirty. Retry a bounded number of times so a dead MCU
-+		 * does not spin; the next store or resume picks the state up.
-+		 */
-+		if (drvdata->rgb_retries < 3) {
-+			drvdata->rgb_retries++;
-+			mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
-+					 msecs_to_jiffies(500));
-+		}
-+		return;
-+	}
-+
-+	drvdata->rgb_retries = 0;
-+
- 	/* The write clears dirty only while the generation holds still. A
- 	 * store that raced the work item start can lose its re-arm, so
- 	 * close that gap here.
-@@ -2037,9 +2062,18 @@ static void cfg_setup_fn(struct work_struct *work)
- 	 * event already see the re-synced state.
- 	 */
- 	if (was_resync && rgb_ready && rgb_registered) {
--		/* led_access before frame_lock, matching claw_rgb_snapshot_color() */
--		guard(mutex)(&drvdata->led_mc.led_cdev.led_access);
--		claw_rgb_publish(drvdata);
-+		/* Re-read dirty after the sync: a queued update keeps the
-+		 * user's values in the driver and LED class, so snapshot
-+		 * those instead of publishing the stale copy the re-read
-+		 * brought back. snapshot takes led_access itself.
-+		 */
-+		if (smp_load_acquire(&drvdata->rgb_dirty)) {
-+			claw_rgb_snapshot_color(drvdata);
-+		} else {
-+			/* led_access before frame_lock, matching claw_rgb_snapshot_color() */
-+			guard(mutex)(&drvdata->led_mc.led_cdev.led_access);
-+			claw_rgb_publish(drvdata);
-+		}
- 	}
- 
- 	if (gp_registered)
 -- 
-2.56.1
+2.53.0
 
