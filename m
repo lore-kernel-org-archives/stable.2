@@ -1,66 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363394;
-	b=ozwqhcguHkhdTUNSrSUqXqp0npZJlHmun26qHkoSpufWLCkNJP8Dr7s3kTzeVfCAcXCJ
-	 b3SH8rUS5Ml/P16nbIJSdewlReeCZnGypcWZcDZJV75xsMVell7NwdYTn6GvbOr+bdGd2
-	 OHjN9olwqEDbN5gwVSlD41yNIEVBvjDg5QuSaSsed5Syc4IfCuAZr3HQVNNd5O2waEwi3
-	 79nYK0aq45qq1hWzRjop68zpBIsxHn0z8BHi4LLdwivljaQ0baz7nyM4b1xbXBSc3C1c7
-	 DmtbY8zLpwCbb10lqZd4GisrcpY4uTZYlvrQnzCJoIlenVIk3ZdwTo913viDsxZ7pag==
+	t=1797363473;
+	b=iqHsAHmFug/joA3nOvODFpWlFXpX8YXu5zbSXwGTUyS/ImIaV4yE8v9j6YD+9a5MwX+j
+	 oQK9I8eEFyqpdiaU7Isa23UXlQz5Bceu0Z30/rLZS6ZnJUENC69JuWv0zAYHzOj7CIk2M
+	 JRFf+mzbI5Ku/6KIszd113TFtxD66bBiL/XnUhixAJoJmNfN2gofgEbsrjlcdiHLOO2Zc
+	 Fg31lc0OqHkAt+2Ob84xrEWrugkmGO6WGQPgW5xwSOfutXzdLNdea5GUGuK4Jb44D6YqD
+	 wfvoiDfvqBvamwREMqUuM58XgnECwyyxOlEJNM3ybD0Lm64lGO+nhOIPyunDs0jOTQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363394;
-	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Su/h34yPyuvtmCztLXaRCDwtTj5AvPCt3oK+kcDrD0k=;
-	b=dM+mVwmlG01YSczWJ06bxG9RmjdaLSI2L8iJwUzXrJR8fPmkgI+izclULCQXLiYiw2sp
-	 Unur6NpSUcQhpoccCjIMYiLhQkSTkPJPz7BBAy2XKkMgtflryOCfd3LJogX1HSZrb2u2C
-	 AkyZJUDgEbx2dcq4n3ySiZt0dgz7Jpxo3t0J3nL/9OzSLBQvm4NmCWtVpoiFc2jGeYPsI
-	 iXcmE5YwELn8eDT7iQD89SAZYjjtAmpiXXhi5+t8U8/wQdTpf5VduRKkJ46XflVmgHJ5i
-	 EOzHh5ZMsa7V9fNkQ80uOH1afSHQnrhEmCI9SH4vPzjJHjPKdfAH/7GyNiaoZqFLEEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363473;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Content-Type;
+	bh=8VF+1HDbaTv7gtlDBt2XlmCzMzg/tEZfNXU/MdirmR4=;
+	b=A17Uc5M4nMoltVy/lMhxZNNODmZtZIHljs/kVnvbqfcUw6e2DWMcDvESQa9bpsdNY3e0
+	 PnAAbsbfd1dPd683H0sxs1grndnzL/Jyk0Rh+c6env2lvawqjx8jxupzkV75oFclH5dsg
+	 5aLCiiPpe5YiJrloabe31H601b2mzX4xwtjoGsA5pRFKv5eCRj+8EA1Inv83n3rT7u1vV
+	 mQAZW3M1avc75Plbd5To1DV105eWJXqObU2vjknDMrnrHIYhu/F7pk8JRVb6Xx8jTRZgx
+	 KsQ/3CTRShcIxEQ/aMcW3ulkcS0TxeU/YESwE7glBvUt/Ckx0Kr9t6k8IIMufWqvzjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d21xy2Km;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rkolchmeyer.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ua2zbzYL;
+	arc=none smtp.remote-ip=74.125.82.197
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5B2606A31D;
-	Tue, 15 Dec 2026 19:36:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCBA606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 19:37:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CCBA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rkolchmeyer.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d21xy2Km
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B3781F00936;
-	Tue, 15 Dec 2026 19:36:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363394;
-	bh=Su/h34yPyuvtmCztLXaRCDwtTj5AvPCt3oK+kcDrD0k=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=d21xy2KmZ5EH+DLM0P1MB4+6PhBTlmhgxdc/sdmno1//0ozK4HER1pIDUGQQPF80n
-	 f4hXKLxTDZ4ZlBgAApgek5LXxw8nDdoa19Q10snXYFbqLpbkCuMluZ+wAmYWUjiJrC
-	 w2MVpP87I82ICPMaYFmCCmA4/L4RxAgvL5XlOJEgCmzbv8/1ni67cuBkUldfTDqo8O
-	 FeI3MpUzNJrDD8iMyyYkuBerZz3RN+sJ1U4hTjkA3NPf3rpFe1XDHa44XB/vKis2fZ
-	 76l5Lm7vUd3NoyLkDnkG0mo0UaFpdMico+YwGtcK0m2ima1YYkzzxzdnFcUk7IA3aB
-	 7V4kK3E7/Pk9w==
-Date: Tue, 15 Dec 2026 09:36:33 -1000
-Message-ID: <c6ccfcb7f336f17a9567258b36df57f1@kernel.org>
-From: Tejun Heo <tj@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Jin Huang <studyjinhuang@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Muchun Song <muchun.song@linux.dev>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	cgroups@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] selftests: cgroup: fix pipe fd leak in test_memcg_sock()
-In-Reply-To: <20261210010125.723547-1-studyjinhuang@gmail.com>
-References: <20261210010125.723547-1-studyjinhuang@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ua2zbzYL
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38a3b2cd6aaso2843920eec.1
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 11:37:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797363472; x=1797968272; darn=vger.kernel.org;
+        h=content-type:to:from:subject:message-id:mime-version:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=8VF+1HDbaTv7gtlDBt2XlmCzMzg/tEZfNXU/MdirmR4=;
+        b=Ua2zbzYLpxCIYgsK/XQOAwtJS7SkxZeRYOvAi1JWslki4JGjP6pa03yh0I3rAXfB6U
+         fAE3gXatGmlHR2c0cN15EcHftHVFbNt9l3f3kxY34096Hd8e8oVgdFCp5Bx2+ZBCdkPy
+         m749/apXcplsL5zAFvtBhqt0RRXruJ9MTBwR78pUUJaCzZaSb+eeLJKKbNeypePjcPqm
+         tdzjvulhKECV9W19i/Iyxh8/eJrJ6JUj0wxbGebVS6oKupsT+BkKcLxIz9sSqsuBec61
+         LLRwgA3EYG3Xv9vdf1fNWqqIxOlw3GieIPjgIwwJyTEmjWBxx9qFOHv/bcRLUNUhcQq8
+         t6gg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797363472; x=1797968272;
+        h=content-type:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8VF+1HDbaTv7gtlDBt2XlmCzMzg/tEZfNXU/MdirmR4=;
+        b=HGNpqKbDXxz5cvYnZgubynhgcd5R3wadqwZGoUIBYnUs9OKIuCXnEwh20GBDX/L0yH
+         A6U7i1U+O7lz1mxweV2o0iU5QOdkiRIBjB3x1dM7ZBFwBshVzKcRN7LUCq0Z7I6DKy4X
+         bMF6+ENQSESiP1JwP/MpX8Tm4k1Yg8k7x5INUZOI7T5DvW/G0VFjTE6QKEurkjuoUgE5
+         TEeNS2/TzsqApi8TQVUcqkw4nsPlJhSniR7KA6EJI7gkQjtkq8OaOvsDtaTp9uqt5j0Y
+         REMyEFeOhxvAFZblpP71CS4Wg3NV1OlcUZI1nHNNLqCghzY/nBl2/C3XVcwibN9S54vX
+         0QCg==
+X-Forwarded-Encrypted: i=1; AL+hErFMvYR38YwHhFSq8ugTmv8mrEZbdEIKjrW1WP/cE0bqE7Dif+xTF7F0e27gf/tMzv7aNWZrkTI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5crrG5pKCWovW7K8dDbACjiGxEmRY5VjucoXOmKGYNj0vZ/fe
+	wf4uWQONmGCsvLkSNjVt+kYsx39fQAtDKXMq9bCIMz+1UZp0PxxDd8auxvdqRxM6WIkqy9CPbzw
+	eKWCBw9vpipByXDV2iaik1n+1
+X-Received: from dyay26.prod.google.com ([2002:a05:693c:62da:b0:386:e30f:2e14])
+ (user=rkolchmeyer job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:4352:b0:389:c26b:7cd2 with SMTP id 5a478bee46e88-38a546f0b49mr395160eec.28.1797363471970;
+ Tue, 15 Dec 2026 11:37:51 -0800 (PST)
+Date: Tue, 15 Dec 2026 11:37:51 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,33 +75,78 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261215193751.1607768-1-rkolchmeyer@google.com>
+Subject: [PATCH 6.12 6.18] idpf: avoid double-free of rx_ptype_lkup on vport dealloc
+From: Robert Kolchmeyer <rkolchmeyer@google.com>
+To: rkolchmeyer@google.com, stable@vger.kernel.org, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 09, 2026 at 06:01:25PM -0700, Jin Huang wrote:
-> test_memcg_sock() creates a pipe for each tcp_server child it starts,
-> through which the child reports whether it could set up its listening
-> socket. Two error paths jump to cleanup without closing that pipe:
->
-> - if cg_run_nowait() fails, both ends of the pipe are leaked;
-> - if the report cannot be read, e.g. because the child exited or was
->   killed before writing it, the read end is leaked.
->
-> The leaked fds stay open until test_memcontrol exits.
->
-> Close the remaining pipe ends on both error paths.
->
-> Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Closes: https://sashiko.dev/#/bug/linux-fe34da2e-65ed-4efa-8c39-30afefad3e4b
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
+Commit f6242b354605 ("idpf: fix memory leak in idpf_vport_rel()") added
+kfree(vport->rx_ptype_lkup) to idpf_vport_rel() to fix a memory leak
+during reset, but left the earlier kfree(vport->rx_ptype_lkup) in
+idpf_decfg_netdev() before unregister_netdev().
 
-Andrew, as we recently had a conflict in this file between -mm and
-cgroup, do you want to take this one? It applies cleanly on mm-stable.
+Because idpf_decfg_netdev() runs without holding rtnl_lock(), it can
+race with a concurrent idpf_initiate_soft_reset() holding rtnl_lock():
 
-Thanks.
+  CPU A (soft reset, rtnl_lock held)       CPU B (PCI unbind / remove)
+  ----------------------------------       ---------------------------
+  idpf_initiate_soft_reset():
+    memcpy(new_vport, vport, ...)
+      // snapshots vport->rx_ptype_lkup
+    idpf_send_add_queues_msg() // sleeps
+                                           idpf_vport_dealloc():
+                                             idpf_decfg_netdev():
+                                               kfree(vport->rx_ptype_lkup)
+                                               vport->rx_ptype_lkup = NULL
+                                               unregister_netdev() // blocks on rtnl_lock
+    memcpy(vport, new_vport, ...)
+      // restores stale freed rx_ptype_lkup
+    rtnl_unlock()
+                                             unregister_netdev() returns
+                                             idpf_vport_rel():
+                                               kfree(vport->rx_ptype_lkup) // double-free!
 
---
-tejun
+This causes either an immediate SLUB freelist double-free BUG_ON in
+idpf_vport_dealloc() or silent kmalloc-4k freelist corruption leading to
+delayed GPFs in unrelated callers.
+
+Remove the premature kfree(vport->rx_ptype_lkup) from
+idpf_decfg_netdev(). idpf_decfg_netdev() is only called from
+idpf_vport_dealloc(), which unconditionally calls idpf_vport_rel() after
+unregister_netdev() has serialized and drained all netdev operations.
+
+Mainline is not affected because commit 822cd0923344 ("idpf: avoid
+calling get_rx_ptypes for each vport") moved rx_ptype_lkup out of
+struct idpf_vport to the adapter level and removed both kfree() sites.
+
+Fixes: f6242b354605 ("idpf: fix memory leak in idpf_vport_rel()")
+Signed-off-by: Robert Kolchmeyer <rkolchmeyer@google.com>
+---
+Note for stable maintainers:
+Applies cleanly to both linux-6.12.y and linux-6.18.y. Mainline fixed
+this incidentally via the larger refactor in 822cd0923344 ("idpf: avoid
+calling get_rx_ptypes for each vport"), which is not appropriate for
+stable backporting.
+
+ drivers/net/ethernet/intel/idpf/idpf_lib.c | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+index fd41d4bba8e7..ba9fa3c17752 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
++++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
+@@ -1050,9 +1050,6 @@ static void idpf_decfg_netdev(struct idpf_vport *vport)
+ 	struct idpf_adapter *adapter = vport->adapter;
+ 	u16 idx = vport->idx;
+ 
+-	kfree(vport->rx_ptype_lkup);
+-	vport->rx_ptype_lkup = NULL;
+-
+ 	if (test_and_clear_bit(IDPF_VPORT_REG_NETDEV,
+ 			       adapter->vport_config[idx]->flags)) {
+ 		unregister_netdev(vport->netdev);
+-- 
