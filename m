@@ -1,129 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797345675;
-	b=ULf68jptHd7JXdm8xLxFGmezmU4tf8jZSl0uJ40Za1Z1KjknFoRTuir/xK9Ny8RJQ5Ow
-	 3O7hV7MbPFWHzkCh8QNf6TBndokYiqL4jkYa1J6LY9bJJMxc1mMl8Xg8nx/zTwF20UJjx
-	 GlaaRFmucPvnlLzElA8DtTrttgl5LL55Ikp/zYzNd8BuEaCNuDTpo703wCnErWaE7F8Q+
-	 tbcg7EwO6+LcLObNkbrwVlSJVTD6sAlI6ifegfl5gyUezpp7fRLWUV+IeKmr0+jF+PEIQ
-	 IkPwDS/akcxz/B2TnXCUn7tZ27pNC73wYfSBo64QOaVY415k8pVm4t4KyGjqrYNzVVw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345675;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=5xVUEewGf/wY+xCdi700LPthGr/vVkAuJyvD/93HGKI=;
-	b=2SoUd0wQp4peqow538LiAH6R03LjLvyxi7g0hsi46av/ZPIHcZ9Nd0EAJaFgnFSarO/T
-	 2kSuMjvk9l/+q1FR2GX/3c5e5xXjMs4rlbtg/ZkyZsw5/JNT7a41BSI4yfeFYrhZFKL5c
-	 +GPB1QJJ7iNA+grkEyO82EEfRghxeEOfM7chAJKgYWcavHmdbCiGhZgThwRnwSUoQ/JwP
-	 YmjXW9mYkyUK/KuOhEjK7V2Eg6r+Kedwvcnf1CjQHfxeiQKf6d3oqTZOKktwJ3pLJ6N33
-	 +qyj/QrRXL7dn86+04Frq3FHSbNGS1+GHvMe4yP0spHQsdLMCpdLUOdc8aBEHOO8Xkw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZuyMJxHg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797345709;
+	b=ZD0XWnENlpgTnzQtPoUYDHSHza3MZ3lBu7KZzBa1YiWCzqzOJMCSJUKfwRqcIzR3Z/ag
+	 Q7sBQn4rBRyw4GBVYYaaoTc+ebysntLi43VI4M7XMyVYliYcmPiPuS+B+HZp0iuY4qp7v
+	 WFEpwyrp8XgdDVUnnlqJWhrYgmrvX8XGvFBaMOwIZHFUHYZnA0kBtC+3yF2UqNW1xQiUi
+	 mOeMFEjuOmpuxymcgIiWI4i08NeLg/JIGKRk1JGdNiE0Lkzn7JmeORXOBXvY9CBi/v3dV
+	 BIwUTLHCmURPM89wXm4sfVTe0NYhhcKwAFgomw2s7Kg7nv7X9gjAyrVUzQiGm+gCjGw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345709;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=YZeD7GWWp2bMrIpji73OJ5eW7DBYCuL4juog9WJD8kc=;
+	b=aAOulVthpCJQvl4iWK7X1khY09JsxH70n5Ozgr8HSaiWLZx2iLQiBAqNJ59Lx/BYeVDg
+	 Nt4RtrFcEbWGUwWcWbNh0+tXsDzuAPPDWcN2sL6teMey2jIWfiHRyfz77NgDTWDeev1pf
+	 ObYe4l+/6gWTmbF4fpiIzSffYqwykTQ6tCSEpSUklLIMzhNwuu3kFwV/7iN7SgiwFsyDK
+	 jXg5OorvUzF5q1Q9pqvtykVeZG5lCmK14jqabMT8eoSNnuJP1HnhMH1/ksulK0RY3JH0p
+	 Q4SVLOeEoDiM36fKRYBTODKF4ErS5hnAbRNm9fC5HVsT/Jlh4lrfMLjnAudNu76I+7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EWqDFrEN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F88606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:41:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26F88606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F345606A322
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:41:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZuyMJxHg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797345673; x=1828881673;
-  h=from:to:cc:subject:date:message-id:
-   content-transfer-encoding:mime-version;
-  bh=5xVUEewGf/wY+xCdi700LPthGr/vVkAuJyvD/93HGKI=;
-  b=ZuyMJxHgZv1yE6xtJsU19Q9cWfF6AbaoxkWjXNsoWclONeWzru6N/v75
-   rAKwWq7T9Jr6wEXUMiMJBCImOgeuQlA3g1WtKjANdaMbDp6kwBCE1OKit
-   rbiKqYH7MN5kZFCyuaP74qcd2cQdcRVs++NR4c0+skDdTmeaHQF8N++q8
-   Hep/pP3iz13DxxPw5POmCXmRQGryZlFmCOaphJ112U8tyStnmEHxEt9Ta
-   m7FDx3Ic0GtaVVQqIc7+UoF8XFsJfsd4ZzsmK6kO6y7U7wVxVlduNUl8r
-   rwk7FopIKLHFUjAdBV0CDcvjxuHcdb81NBOMKqCECD8dtFz0ClAp4t+bI
-   A==;
-X-CSE-ConnectionGUID: /eqGAJ4eSQaCZVr4Zd8Srg==
-X-CSE-MsgGUID: EOes+TudTtymilR3AvWaDQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6401341"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6401341"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 06:41:11 -0800
-X-CSE-ConnectionGUID: RltKA761TNmTgDFLZyJvqA==
-X-CSE-MsgGUID: kSxG0vxESAuVSRyafJcdPQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17206102"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by orviesa001.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 06:41:10 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 06:41:09 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 06:41:09 -0800
-Received: from CH4PR04CU002.outbound.protection.outlook.com (40.107.201.47) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 06:41:09 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NscyAMBa/eDro7UfOGoAjhPJQzpm8/WIGiSinGsdF/10i5EXtWg+OPBCMLvBOFiiSMlmu4XD57f2zeACYAHmXBxHEnHP0FzKzDVDnZ0Rvz1PLTmiV4m4BjRHK4LKwUZqhMIE7UAmhEwyVo+aCSMvMrDeuSvft+s3vLC5wX09t6T2f3UO8pka35MU5KdV4FdJbWM1nGTOC1a+XXovKy2tHZ41QLxIK2JUBsyslQ+FB/UfIPoGFFeCNdTs9lMQeybH0xKmP0Lxj8wCiL9g09Dd8qrHnAqAH4bl6OIXyYrU9u2mPJ7xuBYIzm7L/wwApLD9qLSAEygkwMB5ukiCgA7dbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5xVUEewGf/wY+xCdi700LPthGr/vVkAuJyvD/93HGKI=;
- b=Oj9t+AyTr7iVf1Q/Htj9fkQTlBU3CiGLPZolzAVufNnzk028PU00Yu4mTJYO9HD/dN6mViuGq5VQHQtRW9bs4wLrE4Rquei13s8De0UMeb+lry2QnwjilOyOf8ilm9WZ58Q/GNAasP7q/eSklJ3gAchSdKSJQzhXsha/9wdoaPfc6PdStvooyr7rSpJM6g6gU7PbnxUPyjJDnLgRqcYTINFm7X76fQ5uLKknAiPbejaUtaMw/Bxog05Ze/tJqwrji/c7/9rMMj/DkqRJU+z6ZvMT0ybcx0L/oeyX4Ta7fmEIE+AAKqkr4Qjll7dUPTwq7wnBgy3LCPnj/76c4Hk16Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com (2603:10b6:8:71::5) by
- MW4PR11MB6740.namprd11.prod.outlook.com (2603:10b6:303:209::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.10; Tue, 15 Dec
- 2026 14:40:56 +0000
-Received: from DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899]) by DS7PR11MB5990.namprd11.prod.outlook.com
- ([fe80::133c:5eed:3aec:b899%6]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 14:40:53 +0000
-From: Rodrigo Vivi <rodrigo.vivi@intel.com>
-To: <intel-gfx@lists.freedesktop.org>
-CC: <dri-devel@lists.freedesktop.org>, Tvrtko Ursulin <tursulin@ursulin.net>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, Matthew Brost
-	<matthew.brost@intel.com>, Daniele Ceraolo Spurio
-	<daniele.ceraolospurio@intel.com>, Andi Shyti <andi.shyti@kernel.org>, "Ian
- Romanick" <ian.d.romanick@intel.com>, Javier MV <javiermv@duck.com>, "Rodrigo
- Vivi" <rodrigo.vivi@intel.com>, <stable@vger.kernel.org>
-Subject: [PATCH v2] drm/i915/gt: Report request watchdog cancellation as a context reset
-Date: Tue, 15 Dec 2026 09:40:40 -0500
-Message-ID: <20261215144039.3486209-2-rodrigo.vivi@intel.com>
-X-Mailer: git-send-email 2.56.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SJ0PR03CA0292.namprd03.prod.outlook.com
- (2603:10b6:a03:39e::27) To DS7PR11MB5990.namprd11.prod.outlook.com
- (2603:10b6:8:71::5)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EWqDFrEN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 727471F0156C;
+	Tue, 15 Dec 2026 14:41:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797345709;
+	bh=YZeD7GWWp2bMrIpji73OJ5eW7DBYCuL4juog9WJD8kc=;
+	h=Subject:To:Cc:From:Date;
+	b=EWqDFrENzot9xs7JizQtPTmhRS9R8MFmVFKVC3FYj0prmgd0zRiXzb827vOb6q64Z
+	 PWOG3+4n5s397cxXZwThr5om5/qahfeievjHA0PhPZXynHSJUukgtNuJYY4N8qj919
+	 /tUnptoY1wqY8l+w9jR/cH0DeMHp4UMXtZZu9BkM=
+Subject: FAILED: patch "[PATCH] drm/amdgpu: add helper for determining removable devices" failed to apply to 6.12-stable tree
+To: alexander.deucher@amd.com,superm1@kernel.org
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 15 Dec 2026 15:33:42 +0100
+Message-ID: <2026121542-legibly-uplifting-3447@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -133,233 +51,163 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS7PR11MB5990:EE_|MW4PR11MB6740:EE_
-X-MS-Office365-Filtering-Correlation-Id: 681c5cd4-c69d-4a7e-bfb2-08df5ab96ba1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|18002099003|261021121427099003|10067099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261021123027099003|261022105027099003|261022075727099003|261009223027099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: Nm4bgf9V3EdVf32AjQV6OoDMTdfKDuBXU2ohDWwsLIpWtjoreeWThq2auxPUDA8EVRarvDYBZQByKu0dwXS10rW2lPkuYj1TrVvGtb3puEQSj8WZwqoey6ittcwIC2Pi6Rnw/GD97P8VKS+eF90Eyaz2cmaH2F4L9be+sJKPCPzRol5SBpP3E2mpla69E+YZXuQgyUeNplg6LFJkPNgOBk0+DhHFK888XqNDqVwPOPECCvbmESm+0P85xXAUvuonELTukTw7g2OIrI5+qwKRygJCI8rStrBuVAXpk5yrIWF3clJ4C+mKF9xJMHUVBfV4wSck8w35J3Cmd73C2h5CsMw8sf3cCN2UmpSDWHbqWA6G30tzhIWF4nMQKXe6gWmv6I4vMMHBydQXnh3EIKB/nSG+p4FDWle2cuFC8Qxa0AgtcfJZAwbQXTJcLw41MsD0xY7KOCLpXanQpFNFdm7IQ7Q7EnY3p0Rer476uZ4dZmBHiBEVZ0XZ/SZCNQxzSqnrZ00vcjUGAGJoKAZLcD7avFDmB5RWVMLTSbwICbc6/FLGPlR92kzNE5aoCdNUdPCPUtNEMTQKXhyWI3ujNQ58Zh0PbK8VB0Vixs62NUGAShQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR11MB5990.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(18002099003)(261021121427099003)(10067099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261021123027099003)(261022105027099003)(261022075727099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?HKsk7aG4mgK874pnibQHlIJx4XIttjbtGYBeMaybfsfOqj25kCFrqIyb0LgI?=
- =?us-ascii?Q?1U0U7GtzNVrpQJQYinndsTT1h2EDxep4a4HdV/chcoRoRN4bPCepDnAMQ++l?=
- =?us-ascii?Q?Wx61n4/DdLjKuhl7NWFMj/Dg9yXPm6vd7KoPZ4De2ttSWO5RXXDOLEx3YVyN?=
- =?us-ascii?Q?9d15XupeX1kmOr/hWfyYn/Obst+L90e0W0yW41esWbvtceoNM8y0u6DG/aa7?=
- =?us-ascii?Q?hRwWJWM2HaiX8LRmqCHnJzz/BSv36sLg3iNRAx1smHTzXAUsdgVEmCMYl33c?=
- =?us-ascii?Q?L67xFMyaDLtRDZqjnL8HjTpEBuDXH7kBUjmTqdl4Z4yNfdlWSpsuGLOR7riD?=
- =?us-ascii?Q?hyzEm9AVxWSEsfjiPiLm3e3dHBO8bcQB1fWYo3B6Dlz/kdUU9LNe1lXaQEEU?=
- =?us-ascii?Q?4s7WZ+hrl/kH7fXAsXJTLtbzoDspVpHHY+2Yk9uN8f9JveBUQ3dtXpAWMKEV?=
- =?us-ascii?Q?9eYag/d9bCS8LiDMrhVZCcMkRpL30ezrutQmf6h8FR6J0LQHW7ruGd+HrdVu?=
- =?us-ascii?Q?c20x9tN+dwDUJP+/XDEB53WPeif2c5U4NAGs78jyE7ItEwo+nvzRtlBsGC+j?=
- =?us-ascii?Q?2F26yEhyV49LV6NKT4GRq3hS5n4ax3J6cqSVdoQ5MnzEORimx+cjOLBPEoXu?=
- =?us-ascii?Q?Gx2bK/ilKma84kcK7bRLOAqgRXW684kt6QwuDUMRziDU7iedxjDIh6TiWlYK?=
- =?us-ascii?Q?yUegFAu7Qd7B35IzqXVAEbmq6L1iBCkCIcxMsEf9fa1kN0Cq7BS8ns2niWSA?=
- =?us-ascii?Q?s2KCj0w1MNYwsWq7PC71rPdEs5+s1FHd2A+kjrQKUXfm/LKe2qq1o3j3Qg06?=
- =?us-ascii?Q?h4xA7biGZjS3LBEpF4MhPhTvAzuA0GXtbAbFGc+Irx9dBZQNMyVycN72Wia9?=
- =?us-ascii?Q?7T2PGr+80XPkVc7wNrW3+P/5d1jq87tHZdZ4WY4vY6GYijgKb8qHHstJDJVr?=
- =?us-ascii?Q?olnSSTyI1OZdJ86X/XTJ+q7BohqBky+7QMKwBBIWg97jE6zYXFp30yZkld3h?=
- =?us-ascii?Q?aWERlF4XSseMcfUJMQUNdlZcHPEfUsipT4lCqaDJwLmKPC6ePA9HVAbzbBn3?=
- =?us-ascii?Q?ugxWNXyJz1zdMKp3sfRqotFaDRXiWAi/qezn9c8dAnHG39rsOL0sL9WdtR5I?=
- =?us-ascii?Q?5WHSby7LeCwwEwTuaPpMrVDgl7vPd//34jH4eBbm7W8rrELNxTuawadMu6Cm?=
- =?us-ascii?Q?v/pJ4aPS0DpgqztKkRtg9YI4cKHs7KIG+45H7u4M+nJ7fbi07jc6AWfEerAc?=
- =?us-ascii?Q?W0P4vEv6mXvKV0GLGL9v27fZDCgiE/inZCrcGrJy9fFJI8txw8SMmSmazuuv?=
- =?us-ascii?Q?usedsjDPU7774Y/OUOpxLt3X0+leCTd2bq6FcBTVDZevGxoHQaFKLrJHctDK?=
- =?us-ascii?Q?NDqoBn24PYMQihDSIJSG5ihg3+AE5w1SdeyCFSuDimW8QNwB/mx2XQ4GVvxc?=
- =?us-ascii?Q?tywBCm/VcerjoNBbChkhK11iAt7YgY7uBN5VjAdcxKcKBuVlm94ECzzFBJ9M?=
- =?us-ascii?Q?kiRAHCzLxRAsdndbHcJteK2rA/17moDwUApDQghpMEp4fypJsJ5FeZtmtk19?=
- =?us-ascii?Q?LNUDH/3oYYpni8N65IhofywXOcJpSLpEMzgsvxWQ9obqQUzjC9larPEGJFRl?=
- =?us-ascii?Q?QbFYPLIvV+MFJvrQu+EF7b3A+MLmDXw5ozb8gGYinieRz4xNwtsARgA06NKm?=
- =?us-ascii?Q?WvLTl0aInkdNn5TkQ14FbDjH7jzzmAJA+jsvMbpfn7J21PZRoy8SwsRb1FW9?=
- =?us-ascii?Q?ssPSTdzO2w=3D=3D?=
-X-Exchange-RoutingPolicyChecked: Jp42uIEYQXcbgGr/q6Y8KAMnEebQy3tBktTNRFhbeHOzLhcVKGNdiHPELvD+zSgMW1uOzLpXdQstxDqMSCybtpf33nwHOEaUI7hrrlNi/XTJMyQaTOwQqu1sn24J7ohaRgrt+VT0j7zUUYHlPDyZ8vUs/XDp41OhYXxcRlQ5FBgLGhp02FqihE7iyJHDBY2JbnjwIePceE+OKVoA9QtAG0qdMV0c/+QpsLY0J9ROHtc4y7vwkNtiec9ci90Z8hb2l3yZXBJA1zFUzB8sg/JEXFsbungFaMYCDcSYyB4pyPyTbAML86GPam8lnYydSnZ0BlyD+6iNIYdVmBYCLc96fg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 681c5cd4-c69d-4a7e-bfb2-08df5ab96ba1
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR11MB5990.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:40:53.3307
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: bHauQ4rQKjMex/z2Q5XdvQ5AvHVdOhFnMpSULl8ATIuf5pLZ1cOM3VH8/MbyUyWWh11iLhe9RCGZt4LGmucwnQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR11MB6740
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
 
-The request watchdog cancels a request without recording a reset, so
-userspace never learns its work was dropped. Vulkan apps get wrong
-results with VK_SUCCESS.
 
-Account it like a hang: guilty if the request had started, innocent
-if not, and ban the context per the hang policy. Don't account it
-twice if the cancel escalates to an engine reset.
+The patch below does not apply to the 6.12-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-Closes: https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16166
-Fixes: e8dbb566b338 ("drm/i915: Fail too long user submissions by default")
+To reproduce the conflict and resubmit, you may use the following commands:
+
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git checkout FETCH_HEAD
+git cherry-pick -x 5ea445d4ac85931fc73a6f65a307a1de3cfd328b
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121542-legibly-uplifting-3447@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 5ea445d4ac85931fc73a6f65a307a1de3cfd328b Mon Sep 17 00:00:00 2001
+From: Alex Deucher <alexander.deucher@amd.com>
+Date: Wed, 18 Nov 2026 17:24:17 -0500
+Subject: [PATCH] drm/amdgpu: add helper for determining removable devices
+ (USB4, TB)
+
+Apparently some Intel TB ports don't set dev_is_removable() on attached
+devices and thus the current check fails.  Add a helper to check both
+dev_is_removable() and TB attached.
+
+Cc: superm1@kernel.org
+Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6163
+Fixes: d9b3a066dfcd ("drm/amd: Exclude dGPUs in eGPU enclosures from DPM quirks")
+Fixes: 7b1c6263eaf4 ("drm/amdgpu: don't use pci_is_thunderbolt_attached()")
+Fixes: 432e664e7c98 ("drm/amdgpu: don't use ATRM for external devices")
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit b11c2bd60f0bba17c14a91b208ccb3071dc07520)
 Cc: stable@vger.kernel.org
-Tested-by: Javier MV <javiermv@duck.com>
-Signed-off-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
----
-v2:
-- Claim the request before accounting it, hold RCU around
-  mark_guilty() (Sashiko)
-- Patches 2-3 of v1 dropped, timeout policy stays as is (Sima, Joonas)
 
-On GuC this needs Javier's "drm/i915/guc: Fix requests of a banned
-context never completing". Without it a second watchdog expiry on the
-banned context can leave requests incomplete.
-
-Written with Claude Code (Claude Opus 5.5), reviewed by me.
-
-v1: https://patchwork.freedesktop.org/series/181174/
-
- drivers/gpu/drm/i915/gt/intel_gt_requests.c | 16 ++++++++++++++-
- drivers/gpu/drm/i915/gt/intel_reset.c       | 22 +++++++++++++++++++--
- drivers/gpu/drm/i915/gt/intel_reset.h       |  1 +
- drivers/gpu/drm/i915/i915_request.c         | 11 ++++++++---
- drivers/gpu/drm/i915/i915_request.h         |  1 +
- 5 files changed, 45 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/gpu/drm/i915/gt/intel_gt_requests.c b/drivers/gpu/drm/i915/gt/intel_gt_requests.c
-index 93298820bee2..760b88a7578e 100644
---- a/drivers/gpu/drm/i915/gt/intel_gt_requests.c
-+++ b/drivers/gpu/drm/i915/gt/intel_gt_requests.c
-@@ -7,11 +7,13 @@
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+index c7577b608f3e..32e4779ea9ac 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
+@@ -1050,6 +1050,8 @@ int amdgpu_do_asic_reset(struct list_head *device_list_handle,
  
- #include "i915_drv.h" /* for_each_engine() */
- #include "i915_request.h"
-+#include "intel_context.h"
- #include "intel_engine_heartbeat.h"
- #include "intel_execlists_submission.h"
- #include "intel_gt.h"
- #include "intel_gt_pm.h"
- #include "intel_gt_requests.h"
-+#include "intel_reset.h"
- #include "intel_timeline.h"
+ int amdgpu_device_reinit_after_reset(struct amdgpu_reset_context *reset_context);
  
- static bool retire_requests(struct intel_timeline *tl)
-@@ -261,7 +263,19 @@ void intel_gt_watchdog_work(struct work_struct *work)
- 				  rcu_dereference(timeline),
- 				  f->seqno);
- 			rcu_read_unlock();
--			i915_request_cancel(rq, -EINTR);
++bool amdgpu_device_is_removable(struct amdgpu_device *adev);
 +
-+			if (i915_request_set_error_once(rq, -EINTR) &&
-+			    !i915_request_completed(rq)) {
-+				bool banned = false;
-+
-+				if (!intel_context_is_banned(rq->context))
-+					banned = __i915_request_watchdog_reset(rq);
-+
-+				__i915_request_cancel(rq);
-+
-+				if (banned)
-+					intel_context_ban(rq->context, NULL);
-+			}
- 		}
- 		i915_request_put(rq);
- 	}
-diff --git a/drivers/gpu/drm/i915/gt/intel_reset.c b/drivers/gpu/drm/i915/gt/intel_reset.c
-index 6053f3e8aa27..facc5542fb77 100644
---- a/drivers/gpu/drm/i915/gt/intel_reset.c
-+++ b/drivers/gpu/drm/i915/gt/intel_reset.c
-@@ -125,6 +125,8 @@ static void mark_innocent(struct i915_request *rq)
+ int emu_soc_asic_init(struct amdgpu_device *adev);
  
- void __i915_request_reset(struct i915_request *rq, bool guilty)
- {
-+	/* Already accounted by the request watchdog */
-+	bool cancelled = READ_ONCE(rq->fence.error) == -EINTR;
- 	bool banned = false;
+ /*
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c
+index f9315e0472fe..ccb91969b734 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c
+@@ -369,7 +369,7 @@ static bool amdgpu_atrm_get_bios(struct amdgpu_device *adev)
+ 	bool found = false;
  
- 	RQ_TRACE(rq, "guilty? %s\n", str_yes_no(guilty));
-@@ -135,10 +137,12 @@ void __i915_request_reset(struct i915_request *rq, bool guilty)
- 		i915_request_set_error_once(rq, -EIO);
- 		if (!i915_request_signaled(rq))
- 			__i915_request_skip(rq);
--		banned = mark_guilty(rq);
-+		if (!cancelled)
-+			banned = mark_guilty(rq);
- 	} else {
- 		i915_request_set_error_once(rq, -EAGAIN);
--		mark_innocent(rq);
-+		if (!cancelled)
-+			mark_innocent(rq);
- 	}
- 	rcu_read_unlock();
+ 	/* ATRM is for on-platform devices only */
+-	if (dev_is_removable(&adev->pdev->dev))
++	if (amdgpu_device_is_removable(adev))
+ 		return false;
  
-@@ -146,6 +150,20 @@ void __i915_request_reset(struct i915_request *rq, bool guilty)
- 		intel_context_ban(rq->context, rq);
- }
+ 	while ((pdev = pci_get_base_class(PCI_BASE_CLASS_DISPLAY, pdev))) {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+index 8435210e96be..ad4b6260bc6a 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -617,8 +617,7 @@ void amdgpu_device_detect_runtime_pm_mode(struct amdgpu_device *adev)
+ 	int bamaco_support;
  
-+bool __i915_request_watchdog_reset(struct i915_request *rq)
-+{
-+	bool banned = false;
-+
-+	rcu_read_lock(); /* protect the GEM context */
-+	if (i915_request_started(rq))
-+		banned = mark_guilty(rq);
-+	else
-+		mark_innocent(rq);
-+	rcu_read_unlock();
-+
-+	return banned;
-+}
-+
- static bool i915_in_reset(struct pci_dev *pdev)
- {
- 	u8 gdrst;
-diff --git a/drivers/gpu/drm/i915/gt/intel_reset.h b/drivers/gpu/drm/i915/gt/intel_reset.h
-index 724ea6d64f33..33c99b9246a1 100644
---- a/drivers/gpu/drm/i915/gt/intel_reset.h
-+++ b/drivers/gpu/drm/i915/gt/intel_reset.h
-@@ -39,6 +39,7 @@ int __intel_engine_reset_bh(struct intel_engine_cs *engine,
- 			    const char *reason);
- 
- void __i915_request_reset(struct i915_request *rq, bool guilty);
-+bool __i915_request_watchdog_reset(struct i915_request *rq);
- 
- int __must_check intel_gt_reset_trylock(struct intel_gt *gt, int *srcu);
- int __must_check intel_gt_reset_lock_interruptible(struct intel_gt *gt, int *srcu);
-diff --git a/drivers/gpu/drm/i915/i915_request.c b/drivers/gpu/drm/i915/i915_request.c
-index d2c7b1090df0..2852647c31cb 100644
---- a/drivers/gpu/drm/i915/i915_request.c
-+++ b/drivers/gpu/drm/i915/i915_request.c
-@@ -760,14 +760,19 @@ void i915_request_unsubmit(struct i915_request *request)
- 	spin_unlock_irqrestore(&engine->sched_engine->lock, flags);
- }
- 
-+void __i915_request_cancel(struct i915_request *rq)
-+{
-+	set_bit(I915_FENCE_FLAG_SENTINEL, &rq->fence.flags);
-+
-+	intel_context_cancel_request(rq->context, rq);
-+}
-+
- void i915_request_cancel(struct i915_request *rq, int error)
- {
- 	if (!i915_request_set_error_once(rq, error))
+ 	adev->pm.rpm_mode = AMDGPU_RUNPM_NONE;
+-	if (pci_is_thunderbolt_attached(adev->pdev) ||
+-	    dev_is_removable(&adev->pdev->dev)) {
++	if (amdgpu_device_is_removable(adev)) {
+ 		dev_info(adev->dev,
+ 			 "Runtime PM disabled for externally attached device\n");
  		return;
- 
--	set_bit(I915_FENCE_FLAG_SENTINEL, &rq->fence.flags);
--
--	intel_context_cancel_request(rq->context, rq);
-+	__i915_request_cancel(rq);
+@@ -1286,6 +1285,16 @@ bool amdgpu_device_seamless_boot_supported(struct amdgpu_device *adev)
+ 	return amdgpu_ip_version(adev, DCE_HWIP, 0) >= IP_VERSION(3, 0, 0);
  }
  
- static int
-diff --git a/drivers/gpu/drm/i915/i915_request.h b/drivers/gpu/drm/i915/i915_request.h
-index b09135301f39..b53117fe8f0f 100644
---- a/drivers/gpu/drm/i915/i915_request.h
-+++ b/drivers/gpu/drm/i915/i915_request.h
-@@ -433,6 +433,7 @@ void __i915_request_unsubmit(struct i915_request *request);
- void i915_request_unsubmit(struct i915_request *request);
++bool amdgpu_device_is_removable(struct amdgpu_device *adev)
++{
++	/* older TB systems don't set dev_is_removable so check both here */
++	if (dev_is_removable(adev->dev) ||
++	    pci_is_thunderbolt_attached(adev->pdev))
++		return true;
++
++	return false;
++}
++
+ #if IS_ENABLED(CONFIG_X86)
+ static const struct x86_cpu_id amdgpu_pcie_dynamic_switching_quirks[] = {
+ 	/*
+@@ -1308,8 +1317,8 @@ static const struct x86_cpu_id amdgpu_pcie_dynamic_switching_quirks[] = {
  
- void i915_request_cancel(struct i915_request *rq, int error);
-+void __i915_request_cancel(struct i915_request *rq);
+ static bool amdgpu_device_pcie_dynamic_switching_supported(struct amdgpu_device *adev)
+ {
+-	/* eGPU change speeds based on USB4 fabric conditions */
+-	if (dev_is_removable(adev->dev))
++	/* eGPU change speeds based on USB4/TB fabric conditions */
++	if (amdgpu_device_is_removable(adev))
+ 		return true;
  
- long i915_request_wait_timeout(struct i915_request *rq,
- 			       unsigned int flags,
-
-base-commit: 508ef3a1c389c1e24eb9a96d673bc09297527d2c
--- 
-2.56.0
+ 	/* Hosts have problems with dynamic speed switching */
+@@ -2075,7 +2084,7 @@ static int amdgpu_device_ip_early_init(struct amdgpu_device *adev)
+ 	    (amdgpu_is_atpx_hybrid() ||
+ 	     amdgpu_has_atpx_dgpu_power_cntl()) &&
+ 	    ((adev->flags & AMD_IS_APU) == 0) &&
+-	    !dev_is_removable(&adev->pdev->dev))
++	    !amdgpu_device_is_removable(adev))
+ 		adev->flags |= AMD_IS_PX;
+ 
+ 	if (!(adev->flags & AMD_IS_APU)) {
+@@ -3768,9 +3777,8 @@ static void amdgpu_device_sys_interface_fini(struct amdgpu_device *adev)
+ static bool
+ amdgpu_device_should_register_switcheroo(struct amdgpu_device *adev, bool px)
+ {
+-	return !pci_is_thunderbolt_attached(adev->pdev) &&
+-	       (px || (!dev_is_removable(&adev->pdev->dev) &&
+-		       apple_gmux_detect(NULL, NULL)));
++	return !amdgpu_device_is_removable(adev) &&
++		(px || apple_gmux_detect(NULL, NULL));
+ }
+ 
+ /**
+diff --git a/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c b/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c
+index 04041b398781..3da92fb09495 100644
+--- a/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c
++++ b/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c
+@@ -357,7 +357,7 @@ static void nbio_v2_3_enable_aspm(struct amdgpu_device *adev,
+ 
+ 		data |= NAVI10_PCIE__LC_L0S_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L0S_INACTIVITY__SHIFT;
+ 
+-		if (dev_is_removable(&adev->pdev->dev))
++		if (amdgpu_device_is_removable(adev))
+ 			data |= NAVI10_PCIE__LC_L1_INACTIVITY_TBT_DEFAULT  << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
+ 		else
+ 			data |= NAVI10_PCIE__LC_L1_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
+@@ -476,7 +476,7 @@ static void nbio_v2_3_program_aspm(struct amdgpu_device *adev)
+ 
+ 	def = data = RREG32_PCIE(smnPCIE_LC_CNTL);
+ 	data |= NAVI10_PCIE__LC_L0S_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L0S_INACTIVITY__SHIFT;
+-	if (dev_is_removable(&adev->pdev->dev))
++	if (amdgpu_device_is_removable(adev))
+ 		data |= NAVI10_PCIE__LC_L1_INACTIVITY_TBT_DEFAULT  << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
+ 	else
+ 		data |= NAVI10_PCIE__LC_L1_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
 
