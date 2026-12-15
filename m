@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348231;
-	b=DmzHmUgKaNUKU15TdO7/7sVOm4eTjtS4WWyFKEzfcD88vsXmCBrA9N/575x8r82P3TB9
-	 hKJEf6fh/HKz0R6p+xkD3qqnbHFn+z/kaEagNMqFf8C7kyZpyXS1qZu6a5pwHtnd0E2g8
-	 5kIi3LeIXwhbjJa51UgNa0tF65gofBri9gZ/LO7nkUdlLVS5GWyX9xP4JDQh+iSy5DpYh
-	 yTQxPHbkJoda2b2ou3IfIAgDLe9tnZoGs4NbXYc1Yzje6ukxuhxFf6u2pm+j20a/cBLP5
-	 k1KlJM8EbhFT8gVl+t8hHEz8TIGSgGbksRbd3S9tph9YdpAn0sLkMPFOzviMo2Jvemg==
+	t=1797348234;
+	b=KvcPI0O9l8smjYugE5QFr9/5P0UD+CpmmE8SIfHQvCuqjQtuEwQwoXAa+fqdetACj0Qe
+	 /boePVX1+6Ve4LJleBuJ9cTzPmIPLSv/p8RLd2b5jwiY89vBGY7NSaYe0Vkpdzj8ll5Je
+	 /evVk1VmjmpoYw3IR/SbvUoC7Sm4LisgGpUrctOvfjv58T8l/p1GDoOpDSV8YZgN2CUSF
+	 GYSzi9HsvxJkTDvlQ7pjyhb5HWVg8xLmefUmbsLzFt9PvYC+3+Cbdqa/dtA1KC2NjFRef
+	 pqGnsCjVtLT/Sxj8kCdDxZmyd8CnKYe8oZtYwbdbM/puVn/brYOGvZ7nsZRDUJdme+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348231;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348234;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GIVTB4DMwYn2b+9JiAH6LJ88kY3ogDMLCyzskZPD1ms=;
-	b=BowayCDHW/ACPA1M8jYYRFdgX54/WBiMdEXI4+6xFKPmYLd2cBQPJpcTKjFqqhihzV7U
-	 rkQRBYp/tvJWNLq2aL26rWjU5/UeAPGkJH44f+ic3qy0nnqpUjVJOxVHHcaiPjG/7iUBV
-	 z/tnnz62+yVFz+tkKtPOgZS8t1L7/XCT2qNLCDE/iplwOKLZxrEOmeX6NEx2pyMfFSr/o
-	 myEGCd/QVX2eNfte9JvE6J3wYeb+dpSmSEfeOacY6HvA5oR3uDnUWVJVdqdpIj/i/iPoG
-	 EfCxTFLq8+Cf4lhCOSNnHV9rw/PRKV7TCotrx7x52F35ug52yhE29z+DMSSRgcljbGQ==
+	bh=Y4XlFo2apCf8tvJKezaa7bq3qj/nL6sph8SuWwfsRcQ=;
+	b=pleNztIIO6Y0IlR1OS3iEQGRSlhq8yNWUt5XIlEGdC/riSi4W5jbLFahLykHYbB/5U31
+	 hJnw1VV4x7HEDBr5sBnVazXiUagQyTCQ33kGBKlUq1/R1/pU84DElEbXRuL+0wj6RzgQs
+	 rzIj3m5BjIAbbQU641jN88I8o0AHM8ieCeCwayYrmlew0IQn23mbXtzRgftYlfA7riKyF
+	 BW0Jut7At8Gs7mg54+4BNCfZTmaom4ShH5M6HWv9ijeVqd4D1C/CG7X5ASC30RF61SIbL
+	 J2gK4DsOpkrcTnhmm2h06a+RtmSDGdaFMV3uTnKyd66fSdDg/BE32jlJFA+Yd7sQ9yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Re0XUOi9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H6Fkj1Ad;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A60B8606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:23:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D149E606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:23:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Re0XUOi9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 035841F00936;
-	Tue, 15 Dec 2026 15:23:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H6Fkj1Ad
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE14A1F00936;
+	Tue, 15 Dec 2026 15:23:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797348231;
-	bh=GIVTB4DMwYn2b+9JiAH6LJ88kY3ogDMLCyzskZPD1ms=;
+	s=korg; t=1797348234;
+	bh=Y4XlFo2apCf8tvJKezaa7bq3qj/nL6sph8SuWwfsRcQ=;
 	h=Subject:To:Cc:From:Date;
-	b=Re0XUOi9WeGNy6gLkU33oEv/TXNPgZuBNcfUS4Pwpz95bWJfp7qlAi+VTFntfqAMw
-	 fstcK4JWitQTgWLnMMP6FJtsr63A18gdub76tpGfMoGd0c7L74XqiShrWThog9kRej
-	 PkKHg07AzPmi8dTZidJypblykyvA2reE+0bEgNgg=
-Subject: FAILED: patch "[PATCH] usb: gadget: r8a66597: free the IRQ before deleting the timer" failed to apply to 6.18-stable tree
+	b=H6Fkj1AdPLmo0+8hkVJwBubKzcXiNizGNgQgvyeuGG0n66rVrhC2iOH/BO7dqhs0S
+	 0/yNBNI0/RQcLsgtZEnkDA30ZwGyTrzUcxpc7eh2bqY9hfvTvYQAwULpUwaccTbUb2
+	 W0TepSmXfom5ERmDJBgkKcN7gV2W+PUTxQkU0AKg=
+Subject: FAILED: patch "[PATCH] usb: gadget: r8a66597: free the IRQ before deleting the timer" failed to apply to 7.3-stable tree
 To: lui2012qwq@gmail.com,gregkh@linuxfoundation.org,nkapron@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 16:16:55 +0100
-Message-ID: <2026121555-purifier-atonable-9ef9@gregkh>
+Message-ID: <2026121555-grab-overarch-73e9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
 git cherry-pick -x e1af5eba00a4fd13a8e638eefaa00e00e3d7fa1c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121555-purifier-atonable-9ef9@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121555-grab-overarch-73e9@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
