@@ -1,99 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377804;
-	b=5DjCpZZ4azu/h5FCfSnf+sVVUP/aPcq8s+/310eCJARqIG5YOIaVDXG7SVK5gcoiPjmW
-	 Meb3HrTPChw72AIYn74g3QQdwB/BUmHQ1RlqTK64E7ZA4gD6ZCo6vI4VYVCTKrBCFsS25
-	 Ju4RWE0C3vGABZgekgMWzKrUDO6ALx5jaj8vrULROX7t9dsLuX2C70RTq6ICnF155WxE2
-	 LrqHI8sLpM6YZ05DqbcZALlDNsH/y3LymDD4veBK3VVo0Yd7cBxbq1HUOU+iYq+4zaFV7
-	 wofsHEE+SKpe3bDIIxwN0JYNCWvX6KEFt83CaxnkqKyaM6vbNpaHSKYtb+ieCnN43BQ==
+	t=1797377896;
+	b=rIrGuzUqgkV/eKyRs9oMiOcs4NObEqTyvi7xnigbG7QFiWyNceimfoAIcJo4Ui3dHy21
+	 BYrZ9jQWNMNXISHqArWS8AWd75l7lhLLtqxaOSqnVk/HCzV9JFlq5UO7FNbAA5OdDobk/
+	 CvBiEbVR0bqxGUqarA8KiSn5ELBptcyLiiZtwBpN4CPywkGVMmDbfdp2FgRPQFy7AcHew
+	 VHtnlryIcOJECNje1ssfvW5I5fv/LdEPcAY3uYwyF4c6GorVM9hMk7biJmBWctQLkT5mo
+	 6DiRbAd+/4/7DBU4G8TyP7V//R4EqjmleMMC6eAz8M2uUeLApJP9ecxhHeaG+tC+p2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377804;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9Zf01xJyzQ54JKNt5farPT0r8cPdf7/ypHHmVGareC4=;
-	b=GdBTV16DeKDMIu/g+SCEW6prtOh0xhXxnyWW4EGmLboLaZminLos69RZ4KVB2xgFWBaD
-	 EqwgaiFBNSki5JrQ8mb3zTS6e8EwlWtxqwlNX8eff9mq/gBcinyOSb1p0yLAONfB+mk2v
-	 ZZAiXYwZJ4RwUqS4swHvDwgXTUtNawHdzmZZiR4EWyhSbdqvvH1Pa3gGLvJe/1FWHBItq
-	 jW9rmpeQYmWPelRO82ApcPznDWwp+b/AaV4VbR9d8M0A+cVwuGevGddPEfmYKQsQewvyi
-	 6YdwmTp3K7lnn9V+CiBlhHdCkzeHybiOnN5kkYPRe+7YvP8eYKoh8pHLfQTcrsM/2iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377896;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FMFJckev8vM/GTqPntoCR/9VluPcV6JHAzvas/UM7VI=;
+	b=R+SYAKiMAxELHqb/ETvNcxgyLfa/fPjAEkwlqJOc8nPhvYiTlctXclgzNnYNuowczIzU
+	 B/dRTfSunD89ADapsmvUVfnXTFsrupl/hBSa8bMj4OWQYyYRb26V1zgzojXkKvOU9Lu1M
+	 UdhdJ/ekgjHAOOGQzpI98+sYpwUlhLj+23lNNb6X0B5RNHrGltFPYJHR5bhc7mh0PIzpw
+	 HA1BtJVo5uqHMdVoRrjNQOlnUSy5mNn14V5C2oNVpSh6NjwEk75p3lVbE2d87iRDQ7FzL
+	 6W4MskGWLNRMuAC9QirMCy78pzV+PPYmXhGGArN6rlFuKmrhDJf4JpcxINF4qZgUCoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n2EF0Lnd;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgbNXwOz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93653606A32E
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:36:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93653606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E52D606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:38:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n2EF0Lnd
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b589050416so1737395c88.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:36:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797377802; x=1797982602; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9Zf01xJyzQ54JKNt5farPT0r8cPdf7/ypHHmVGareC4=;
-        b=n2EF0LndL+3XZsY8kPPrIRjxsCyI+J3HwySP/SiZgeJdv7tPAnveNvRnSxnjQVk4Ii
-         367WKLqGxgyoulurRCUQI55EfqL1LCJQJ2J7Ll42BYmJ++fOtpyogSp57b9sOhGOpbcN
-         LycYqvykwEc154STljRKtVUX0diH4+vJxzECdq0jul1rMR6ZGyiE0oqwtbYYuZdHoI9p
-         mTNA4lSvfjuyJCn0jgKq+ubdq2SUMs96k2IxILeZdENBB496n9B5vYTDgLc1mJJ98wAL
-         n8c2CHTQu3qDx8/x+Z09I7OMJKCnVB/HAEP553MUSMEPAem/pFRntItsalvhM2a1+bX9
-         PFNA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797377802; x=1797982602;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9Zf01xJyzQ54JKNt5farPT0r8cPdf7/ypHHmVGareC4=;
-        b=oh8jtclJzXNunMjzfPkoKwsGTBaUmjwP6UzO4ZnxUXWAnaXYD/MBAzzKmy3GxaYPAF
-         +AXe0bTxsUebm5NwiicQxz/X9z+IUdRuMpAz89G3V+ig/adDCQ5WtOloE1005U/H2rAX
-         b6E33JO2y+WdQN0CsyOXCsfDzvzJNKE2SbiYj0VARCvZ+72jzMXiGdCM3d+bnYrtBmub
-         Mx2etkKQAb+GMg0pE02lXRvFocCIOTo5anA/DQyujdD/bmzUBXQbfV8/V3fYsbjwnzWm
-         KAD9/G022NJsM8bO2hkNgg9bdpZcqpAgOz9+JayUt0EDo42ahyfFEyxQ48ZAS3z4tPkr
-         sGMw==
-X-Forwarded-Encrypted: i=1; AL+hErFyBDoF/2ZjH2yJZYhQSk/sV9Yl7vQGCFDrRh0nWewf37H0KbDqgDxm615JWqr2+Y9Uhh/Fh0I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE646OFAXY8gd4qn8+VcRBFLS/TzFFZf2rcU8An+qwfGEznafgU
-	hpODRCOOlxRQlrsLIoBKtuNA7fjvyfYJ4L6O8KMSc9iIOIv7Jo7BGWZq
-X-Gm-Gg: AZFdTZc0jFXbrrLQPY9gnoQ3MrtiTg1YBvK1jrTeipo59a3djvTv5e5Gc44HosGO2a/
-	aN7Pxw4jqx+cO1RmRW+wlfjMocHQkQ1YRrznf1yhitIOtWMHNTt8iqJJwhkICUzIOokMylULxoe
-	nK0W5rlRRbHKOStLMq6nT7x58JPv3v/0zwGSmVOIUmICGJF9NmpgaYwh0Vn2nEKla/SiZB6ad+J
-	FGxL7CZ0OsSe0Bctn/Y+PiwFVG3bTWLxPcr0GdV3lDivIebzDjlDHx16SRx9ElcQyRZHiJC9+BZ
-	1I2fBimFwzq7WQQbGOyDJfkO7oFIaPg2tHfVklNxPstDNB5cRcjh6eRRyaBoL9tQb2hYhf6KUk+
-	3IkQBXpHyg9Bv4Cq8ubTfsCJCLApzcNp5+CtZ5XfYxW3Ryle21Ag0zd3YsBIwZDjrjPwSchLJ2f
-	J5lvPI9QYr60YhBII3K//zCFKUB3AFrCnOfkELAyPHyP8I0cop9b/+fSMjm9jqSQB2/Qgvz287N
-	XdwzWK8tb54Gxt/rI3KZPD/k7w0hMpZtiOvXqk1o7dXjGa97txBroJCY6sKTeS1uUFy+5DQBwwg
-	/Lf1BDUAZ8BV8g2pQMuKQDXbLzSHD/8qkRuue9KI6pb+iCk3Eu1qqbUDGwfhC0oE9FVyrziV8Kl
-	G//jW0DN6gt+HL2WUwPS4qqEKBqO5iog+mYBlqUzexeQrFFgTRdw=
-X-Received: by 2002:a05:701a:6951:10b0:1b7:8093:dd17 with SMTP id a92af1059eb24-1b8e7632a94mr343046c88.1.1797377801983;
-        Tue, 15 Dec 2026 15:36:41 -0800 (PST)
-Received: from lappy.taila8a9bd.ts.net (108-228-232-20.lightspeed.sndgca.sbcglobal.net. [108.228.232.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm7088865c88.11.2026.12.15.15.36.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:36:41 -0800 (PST)
-From: "Derek J. Clark" <derekjohn.clark@gmail.com>
-To: jikos@kernel.org,
-	bentiss@kernel.org
-Cc: linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	linux-usb@vger.kernel.org,
-	pgriffais@valvesoftware.com,
-	derekjohn.clark@gmail.com,
-	stable@vger.kernel.org
-Subject: [PATCH v2 4/6] HID: hid-lenovo-go-s: Re-queue setup on a resume without a reset
-Date: Tue, 15 Dec 2026 15:36:32 -0800
-Message-ID: <20261215233634.1433248-5-derekjohn.clark@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215233634.1433248-1-derekjohn.clark@gmail.com>
-References: <20261215233634.1433248-1-derekjohn.clark@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JgbNXwOz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230CC1F00936;
+	Tue, 15 Dec 2026 23:38:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797377895;
+	bh=FMFJckev8vM/GTqPntoCR/9VluPcV6JHAzvas/UM7VI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=JgbNXwOza9EqhG32Hw8dyNe/fB8YL4RY7eaj04zzh9lmwwqp7/kjTC3oAG/RLkUFK
+	 hWzjSeq08+EdEUrEsSzFqu7VUh9HJzQxF06hxJ9RZ0HdzAODLEw+l80BJP71Z9OmPG
+	 W5wDZXOFogvrUE99B/lmUXLBtdJeIXWPIfZ7DV3VmvdpCBGINAHh+6SOz0B4pUnpgD
+	 qJyvnuJhRLhc/6M30ZBgbBjDmfeAX/wggDyXZn3nrDq7uj+1m1U+MB6Arr7O8zGfgy
+	 rSQi7i0C4o24icoQgiVKJcbg1C5NG2cxZM4nKH6dd5OJUkLGlohb4FxjefeedlHFzm
+	 XIAB+qz7J4/eQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: =?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	"Li, Chong(Alan)" <Chong.Li@amd.com>,
+	chong li <chongli2@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y] drm/amdgpu: switch vm->tlb_seq to dma_fence_chain handling v4
+Date: Tue, 15 Dec 2026 18:38:13 -0500
+Message-ID: <20261215233534.260894-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121556-mashed-recant-565d@gregkh>
+References: <2026121556-mashed-recant-565d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,129 +62,437 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The driver cancels gos_cfg_setup in .suspend but has no .resume
-callback. gos_cfg_setup is only re-queued from
-hid_gos_cfg_reset_resume(), and USB calls .reset_resume only when the
-interface was reset while resuming. On a suspend that keeps the bus
-powered, which includes s2idle and runtime autosuspend, the work item
-stays cancelled.
+From: Christian König <christian.koenig@amd.com>
 
-A device that suspends before cfg_setup() finished then never completes
-registration. The gamepad configuration attributes and the RGB LED stay
-absent until the next reset or reconnect.
+[ Upstream commit 512bf5c2e57d4b4a139fdc3ab055e069630ac897 ]
 
-Add a resume callback that re-queues gos_cfg_setup when either
-registration flag is still clear. When registration completed, the
-callback sends nothing to the MCU. A resume without a reset leaves the
-MCU configured, so restoring the OS mode remains a job for
-.reset_resume.
+The vm->tlb_seq handling for per VMID based TLB invalidation was always
+rather fragile and relied on grabbing the dma_fence spinlock to make sure
+that callbacks executed in the right order. Otherwise it could happen that
+different callbacks raced with each other (e.g. callback 1 starting
+worker while callback 2 incremented the sequence which is read by
+worker).
 
-hid_gos_cfg_reset_resume() opens with the same decision as
-hid_gos_cfg_resume(). A second check after queueing could see a setup
-that finished in between and restore the OS mode from a stale value,
-so the flag is checked once. The registration check moves to
-cfg_registered() because both paths need it.
+Alan now pointed out that even this doesn't work correctly because
+different PTDE/PTE updates might use different locks and their signaling
+is not necessarily in the same order and on the same GPU.
 
-Fixes: e69b64d3d75eb10177f75d3d4947e032cb46eeb9 ("HID: hid-lenovo-go-s: Add suspend function and gate access under bool.")
+Ditch the whole approach and drop the callback, instead use a
+dma_fence_chain to track all PDE/PTE updates and just iterate over them
+to get the last completed one when asked. Also make sure that PDE updates
+use the same path as PTE updates for consistency.
+
+This not only fixes rare GPU page faults in the kernel queues but also
+potentially issues with the user queues should a PDE update make a TLB
+invalidation necessary.
+
+v2: also handle the case where the chain head is already signaled as
+    pointed out by Alan.
+v3: keep stub fence and add NULL pointer check for CPU update
+v4: fix memory leak in amdgpu_vm_update_pdes and improve GC.
+
+Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6077
+Signed-off-by: Christian König <christian.koenig@amd.com>
+Reported-by: Li, Chong(Alan) <Chong.Li@amd.com>
+Reviewed-by: chong li <chongli2@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit d4ff70871a0040681ae577f1a617d54a18cd152c)
 Cc: stable@vger.kernel.org
-Signed-off-by: Derek J. Clark <derekjohn.clark@gmail.com>
+[ sashal: Used existing eviction lock helpers with an explicit vm->evicting check in place of the missing critical section helpers. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/hid/hid-lenovo-go-s.c | 56 ++++++++++++++++++++++++++---------
- 1 file changed, 42 insertions(+), 14 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c        | 180 ++++++++++--------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h        |  32 +---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c    |   6 +-
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c   |   3 -
+ .../gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c  |   2 +-
+ 5 files changed, 104 insertions(+), 119 deletions(-)
 
-diff --git a/drivers/hid/hid-lenovo-go-s.c b/drivers/hid/hid-lenovo-go-s.c
-index 53974522783c..3692d6d5d23b 100644
---- a/drivers/hid/hid-lenovo-go-s.c
-+++ b/drivers/hid/hid-lenovo-go-s.c
-@@ -1678,30 +1678,43 @@ static void hid_gos_cfg_remove(struct hid_device *hdev)
- 	hid_set_drvdata(hdev, NULL);
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index 91943dcc811ad..ce3fe16d4224d 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -27,6 +27,7 @@
+  */
+ 
+ #include <linux/dma-fence-array.h>
++#include <linux/dma-fence-chain.h>
+ #include <linux/interval_tree_generic.h>
+ #include <linux/idr.h>
+ #include <linux/dma-buf.h>
+@@ -112,21 +113,6 @@ struct amdgpu_prt_cb {
+ 	struct dma_fence_cb cb;
+ };
+ 
+-/**
+- * struct amdgpu_vm_tlb_seq_struct - Helper to increment the TLB flush sequence
+- */
+-struct amdgpu_vm_tlb_seq_struct {
+-	/**
+-	 * @vm: pointer to the amdgpu_vm structure to set the fence sequence on
+-	 */
+-	struct amdgpu_vm *vm;
+-
+-	/**
+-	 * @cb: callback
+-	 */
+-	struct dma_fence_cb cb;
+-};
+-
+ /**
+  * amdgpu_vm_assert_locked - check if VM is correctly locked
+  * @vm: the VM which schould be tested
+@@ -996,6 +982,74 @@ uint64_t amdgpu_vm_map_gart(const dma_addr_t *pages_addr, uint64_t addr)
+ 	return result;
  }
  
-+static bool cfg_registered(struct gos_cfg_drvdata *drvdata)
++/**
++ * amdgpu_vm_tlb_seq - return tlb flush sequence number
++ * @vm: the amdgpu_vm structure to query
++ *
++ * Returns the tlb flush sequence number which indicates that the VM TLBs needs
++ * to be invalidated whenever the sequence number change.
++ */
++uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm)
 +{
-+	/* Pairs with smp_store_release from gos_cfg_setup */
-+	if (!smp_load_acquire(&drvdata->gp_registered))
-+		return false;
-+	/* Pairs with smp_store_release from gos_cfg_setup */
-+	return smp_load_acquire(&drvdata->rgb_registered);
++	struct dma_fence *fence;
++	u64 tlb_seq = 0;
++
++	rcu_read_lock();
++	fence = dma_fence_get_rcu_safe(&vm->last_seq_flush);
++	rcu_read_unlock();
++
++	if (dma_fence_is_signaled(dma_fence_chain_contained(fence))) {
++		tlb_seq = fence->seqno;
++		dma_fence_put(fence);
++	} else {
++		do {
++			tlb_seq = to_dma_fence_chain(fence)->prev_seqno;
++			fence = dma_fence_chain_walk(fence);
++		} while (fence);
++	}
++	return tlb_seq;
 +}
 +
-+static int hid_gos_cfg_resume(struct hid_device *hdev)
++/**
++ * amdgpu_vm_tlb_flush - prepare TLB flush
++ *
++ * @params: parameters for update
++ * @chain: dma_fence_chain for the signaling callback
++ * @fence: input fence to sync TLB flush with
++ *
++ * Increments the tlb sequence to make sure that future CS execute a VM flush.
++ */
++static void
++amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params *params,
++		    struct dma_fence_chain *chain,
++		    struct dma_fence *fence)
 +{
-+	struct gos_cfg_drvdata *drvdata = hid_get_drvdata(hdev);
++	struct amdgpu_vm *vm = params->vm;
++	struct dma_fence *prev;
 +
-+	if (!drvdata)
-+		return -ENODEV;
++	++vm->tlb_seq;
++	prev = rcu_dereference_protected(vm->last_seq_flush,
++					 lockdep_is_held(&vm->eviction_lock));
++	dma_fence_chain_init(chain, prev, dma_fence_get(fence), vm->tlb_seq);
++	rcu_assign_pointer(vm->last_seq_flush, dma_fence_get(&chain->base));
 +
-+	if (cfg_registered(drvdata))
-+		return 0;
++	/* Unlink chain nodes which have already signaled and drop initial ref */
++	dma_fence_put(dma_fence_chain_walk(&chain->base));
 +
-+	schedule_delayed_work(&drvdata->gos_cfg_setup, msecs_to_jiffies(2));
-+	return 0;
++	/* Prepare a TLB flush fence to be attached to PTs */
++	/* The check for need_tlb_fence should be dropped once we
++	 * sort out the issues with KIQ/MES TLB invalidation timeouts.
++	 */
++	if (!params->unlocked && vm->need_tlb_fence) {
++		amdgpu_vm_tlb_fence_create(params->adev, vm, fence,
++					   &vm->last_tlb_inv);
++
++		/* Makes sure no PD/PT is freed before the flush */
++		dma_resv_add_fence(vm->root.bo->tbo.base.resv,
++				   vm->last_tlb_inv, DMA_RESV_USAGE_BOOKKEEP);
++	}
 +}
 +
- static int hid_gos_cfg_reset_resume(struct hid_device *hdev)
+ /**
+  * amdgpu_vm_update_pdes - make sure that all directories are valid
+  *
+@@ -1013,6 +1067,7 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *adev,
  {
- 	struct gos_cfg_drvdata *drvdata = hid_get_drvdata(hdev);
--	bool gp_registered, rgb_registered;
- 	u8 os_mode;
- 	int ret;
+ 	struct amdgpu_vm_update_params params;
+ 	struct amdgpu_vm_bo_base *entry, *tmp;
++	struct dma_fence_chain *chain;
+ 	bool flush_tlb_needed = false;
+ 	int r, idx;
  
- 	if (!drvdata)
+@@ -1024,11 +1079,23 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *adev,
+ 	if (!drm_dev_enter(adev_to_drm(adev), &idx))
  		return -ENODEV;
  
--	os_mode = drvdata->os_mode;
--/* Pairs with smp_store_release from gos_cfg_setup */
--	gp_registered = smp_load_acquire(&drvdata->gp_registered);
--/* Pairs with smp_store_release from gos_cfg_setup */
--	rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
--	if (!gp_registered || !rgb_registered) {
--		ret = schedule_delayed_work(&drvdata->gos_cfg_setup, msecs_to_jiffies(2));
--		if (!ret) {
--			dev_err(&hdev->dev, "Failed to schedule startup delayed work\n");
--			return -ENODEV;
--		}
-+	/* An unconfigured device gets a setup re-queue and nothing else. */
-+	if (!cfg_registered(drvdata))
-+		return hid_gos_cfg_resume(hdev);
- 
--		return 0;
--	}
-+	os_mode = drvdata->os_mode;
- 
- 	ret = mcu_property_out(drvdata->hdev, SET_GAMEPAD_CFG,
- 			       FEATURE_OS_MODE, &os_mode, 1);
-@@ -1796,6 +1809,20 @@ static int hid_gos_reset_resume(struct hid_device *hdev)
- 	return 0;
- }
- 
-+static int hid_gos_resume(struct hid_device *hdev)
-+{
-+	int ep = get_endpoint_address(hdev);
-+
-+	switch (ep) {
-+	case GO_S_CFG_INTF_IN:
-+		return hid_gos_cfg_resume(hdev);
-+	default:
-+		break;
++	chain = dma_fence_chain_alloc();
++	if (!chain) {
++		r = -ENOMEM;
++		goto error_dev_exit;
 +	}
 +
-+	return 0;
-+}
+ 	memset(&params, 0, sizeof(params));
+ 	params.adev = adev;
+ 	params.vm = vm;
+ 	params.immediate = immediate;
+ 
++	amdgpu_vm_eviction_lock(vm);
++	if (vm->evicting) {
++		r = -EBUSY;
++		goto error;
++	}
 +
- static int hid_gos_cfg_suspend(struct hid_device *hdev)
+ 	r = vm->update_funcs->prepare(&params, NULL,
+ 				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES);
+ 	if (r)
+@@ -1047,74 +1114,24 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *adev,
+ 	if (r)
+ 		goto error;
+ 
+-	if (flush_tlb_needed)
+-		atomic64_inc(&vm->tlb_seq);
++	if (flush_tlb_needed) {
++		amdgpu_vm_tlb_flush(&params, chain, vm->last_update);
++		chain = NULL;
++	}
+ 
+ 	list_for_each_entry_safe(entry, tmp, &vm->kernel.needs_update,
+ 				 vm_status)
+ 		amdgpu_vm_bo_idle(entry);
+ 
+ error:
++	dma_fence_chain_free(chain);
++	amdgpu_vm_eviction_unlock(vm);
++
++error_dev_exit:
+ 	drm_dev_exit(idx);
+ 	return r;
+ }
+ 
+-/**
+- * amdgpu_vm_tlb_seq_cb - make sure to increment tlb sequence
+- * @fence: unused
+- * @cb: the callback structure
+- *
+- * Increments the tlb sequence to make sure that future CS execute a VM flush.
+- */
+-static void amdgpu_vm_tlb_seq_cb(struct dma_fence *fence,
+-				 struct dma_fence_cb *cb)
+-{
+-	struct amdgpu_vm_tlb_seq_struct *tlb_cb;
+-
+-	tlb_cb = container_of(cb, typeof(*tlb_cb), cb);
+-	atomic64_inc(&tlb_cb->vm->tlb_seq);
+-	kfree(tlb_cb);
+-}
+-
+-/**
+- * amdgpu_vm_tlb_flush - prepare TLB flush
+- *
+- * @params: parameters for update
+- * @fence: input fence to sync TLB flush with
+- * @tlb_cb: the callback structure
+- *
+- * Increments the tlb sequence to make sure that future CS execute a VM flush.
+- */
+-static void
+-amdgpu_vm_tlb_flush(struct amdgpu_vm_update_params *params,
+-		    struct dma_fence *fence,
+-		    struct amdgpu_vm_tlb_seq_struct *tlb_cb)
+-{
+-	struct amdgpu_vm *vm = params->vm;
+-
+-	tlb_cb->vm = vm;
+-	if (fence && !dma_fence_add_callback(fence, &tlb_cb->cb,
+-					     amdgpu_vm_tlb_seq_cb)) {
+-		dma_fence_put(vm->last_seq_flush);
+-		vm->last_seq_flush = dma_fence_get(fence);
+-	} else {
+-		amdgpu_vm_tlb_seq_cb(NULL, &tlb_cb->cb);
+-	}
+-
+-	/* Prepare a TLB flush fence to be attached to PTs */
+-	/* The check for need_tlb_fence should be dropped once we
+-	 * sort out the issues with KIQ/MES TLB invalidation timeouts.
+-	 */
+-	if (!params->unlocked && vm->need_tlb_fence) {
+-		amdgpu_vm_tlb_fence_create(params->adev, vm, fence,
+-					   &vm->last_tlb_inv);
+-
+-		/* Makes sure no PD/PT is freed before the flush */
+-		dma_resv_add_fence(vm->root.bo->tbo.base.resv,
+-				   vm->last_tlb_inv, DMA_RESV_USAGE_BOOKKEEP);
+-	}
+-}
+-
+ /**
+  * amdgpu_vm_update_range - update a range in the vm page table
+  *
+@@ -1147,16 +1164,16 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+ 			   struct ttm_resource *res, dma_addr_t *pages_addr,
+ 			   struct dma_fence **fence)
  {
- 	struct gos_cfg_drvdata *drvdata = hid_get_drvdata(hdev);
-@@ -1840,6 +1867,7 @@ static struct hid_driver hid_lenovo_go_s = {
- 	.probe = hid_gos_probe,
- 	.remove = hid_gos_remove,
- 	.raw_event = hid_gos_raw_event,
-+	.resume = pm_ptr(hid_gos_resume),
- 	.reset_resume = pm_ptr(hid_gos_reset_resume),
- 	.suspend = pm_ptr(hid_gos_suspend),
- };
+-	struct amdgpu_vm_tlb_seq_struct *tlb_cb;
+ 	struct amdgpu_vm_update_params params;
+ 	struct amdgpu_res_cursor cursor;
++	struct dma_fence_chain *chain;
+ 	int r, idx;
+ 
+ 	if (!drm_dev_enter(adev_to_drm(adev), &idx))
+ 		return -ENODEV;
+ 
+-	tlb_cb = kmalloc_obj(*tlb_cb);
+-	if (!tlb_cb) {
++	chain = dma_fence_chain_alloc();
++	if (!chain) {
+ 		drm_dev_exit(idx);
+ 		return -ENOMEM;
+ 	}
+@@ -1260,14 +1277,14 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+ 		goto error_free;
+ 
+ 	if (params.needs_flush) {
+-		amdgpu_vm_tlb_flush(&params, *fence, tlb_cb);
+-		tlb_cb = NULL;
++		amdgpu_vm_tlb_flush(&params, chain, *fence);
++		chain = NULL;
+ 	}
+ 
+ 	amdgpu_vm_pt_free_list(adev, &params);
+ 
+ error_free:
+-	kfree(tlb_cb);
++	dma_fence_chain_free(chain);
+ 	amdgpu_vm_eviction_unlock(vm);
+ 	drm_dev_exit(idx);
+ 	return r;
+@@ -2789,7 +2806,6 @@ void amdgpu_vm_fini(struct amdgpu_device *adev, struct amdgpu_vm *vm)
+ 	struct amdgpu_bo_va_mapping *mapping, *tmp;
+ 	bool prt_fini_needed = !!adev->gmc.gmc_funcs->set_prt;
+ 	struct amdgpu_bo *root;
+-	unsigned long flags;
+ 	int i;
+ 
+ 	amdgpu_amdkfd_gpuvm_destroy_cb(adev, vm);
+@@ -2798,10 +2814,6 @@ void amdgpu_vm_fini(struct amdgpu_device *adev, struct amdgpu_vm *vm)
+ 	amdgpu_bo_reserve(root, true);
+ 	dma_fence_wait(vm->last_unlocked, false);
+ 	dma_fence_put(vm->last_unlocked);
+-	dma_fence_wait(vm->last_seq_flush, false);
+-	/* Make sure that all fence callbacks have completed */
+-	dma_fence_lock_irqsave(vm->last_seq_flush, flags);
+-	dma_fence_unlock_irqrestore(vm->last_seq_flush, flags);
+ 	dma_fence_put(vm->last_seq_flush);
+ 	dma_fence_put(vm->last_tlb_inv);
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
+index 7e60c77792a50..7fbd4b2aee841 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.h
+@@ -402,8 +402,8 @@ struct amdgpu_vm {
+ 	struct drm_sched_entity	delayed;
+ 
+ 	/* Last TLB seq/fence */
+-	atomic64_t		tlb_seq;
+-	struct dma_fence	*last_seq_flush;
++	u64			tlb_seq;
++	struct dma_fence __rcu	*last_seq_flush;
+ 	atomic64_t		kfd_last_flushed_seq;
+ 	uint64_t		tlb_fence_context;
+ 	struct dma_fence	*last_tlb_inv;
+@@ -625,33 +625,6 @@ int amdgpu_vm_pt_map_tables(struct amdgpu_device *adev, struct amdgpu_vm *vm);
+ 
+ bool amdgpu_vm_is_bo_always_valid(struct amdgpu_vm *vm, struct amdgpu_bo *bo);
+ 
+-/**
+- * amdgpu_vm_tlb_seq - return tlb flush sequence number
+- * @vm: the amdgpu_vm structure to query
+- *
+- * Returns the tlb flush sequence number which indicates that the VM TLBs needs
+- * to be invalidated whenever the sequence number change.
+- */
+-static inline uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm)
+-{
+-	unsigned long flags;
+-	spinlock_t *lock;
+-
+-	/*
+-	 * Workaround to stop racing between the fence signaling and handling
+-	 * the cb. The lock is static after initially setting it up, just make
+-	 * sure that the dma_fence structure isn't freed up.
+-	 */
+-	rcu_read_lock();
+-	lock = dma_fence_spinlock(vm->last_seq_flush);
+-	rcu_read_unlock();
+-
+-	spin_lock_irqsave(lock, flags);
+-	spin_unlock_irqrestore(lock, flags);
+-
+-	return atomic64_read(&vm->tlb_seq);
+-}
+-
+ /*
+  * vm eviction_lock can be taken in MMU notifiers. Make sure no reclaim-FS
+  * happens while holding this lock anywhere to prevent deadlocks when
+@@ -683,6 +656,7 @@ void amdgpu_vm_update_fault_cache(struct amdgpu_device *adev,
+ 				  uint64_t addr,
+ 				  uint32_t status,
+ 				  unsigned int vmhub);
++uint64_t amdgpu_vm_tlb_seq(struct amdgpu_vm *vm);
+ void amdgpu_vm_tlb_fence_create(struct amdgpu_device *adev,
+ 				struct amdgpu_vm *vm,
+ 				struct dma_fence *dep,
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
+index b31ff6f56f0d6..aa954a9df092e 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
+@@ -121,8 +121,10 @@ static int amdgpu_vm_cpu_commit(struct amdgpu_vm_update_params *p,
+ {
+ 	struct amdgpu_device *adev = p->adev;
+ 
+-	if (p->needs_flush)
+-		atomic64_inc(&p->vm->tlb_seq);
++	if (fence) {
++		dma_fence_put(*fence);
++		*fence = dma_fence_get_stub();
++	}
+ 
+ 	mb();
+ 	/* A reset flushed the HDP anyway, so that here can be skipped when a reset is ongoing */
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+index 652266e937664..77fb12477a87b 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+@@ -116,9 +116,6 @@ static int amdgpu_vm_sdma_commit(struct amdgpu_vm_update_params *p,
+ 	WARN_ON(ib->length_dw == 0);
+ 	amdgpu_ring_pad_ib(ring, ib);
+ 
+-	if (p->needs_flush)
+-		atomic64_inc(&p->vm->tlb_seq);
+-
+ 	WARN_ON(ib->length_dw > p->num_dw_left);
+ 	f = amdgpu_job_submit(p->job);
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
+index f2f143a6bd921..98824e10fd496 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_tlb_fence.c
+@@ -112,7 +112,7 @@ void amdgpu_vm_tlb_fence_create(struct amdgpu_device *adev,
+ 	spin_lock_init(&f->lock);
+ 
+ 	dma_fence_init64(&f->base, &amdgpu_tlb_fence_ops, &f->lock,
+-			 vm->tlb_fence_context, atomic64_read(&vm->tlb_seq));
++			 vm->tlb_fence_context, vm->tlb_seq);
+ 
+ 	/* TODO: We probably need a separate wq here */
+ 	dma_fence_get(&f->base);
 -- 
-2.56.1
+2.53.0
 
