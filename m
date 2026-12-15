@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797297532;
-	b=QYi3Cu/+09zwAYZkn7z/xXFmVOz+14xS4NT/7osZcx1icr5tfyGqAYP+/XVgHYZAcjBk
-	 7KWdvrNMCoWfWlqvxHz7RepwbeIutvoMwNb2flUnMi4cqhsWEEw/2zI+OpyIcm5/r7u2y
-	 b/vDGf0R7aE3SV2oSKwHtiu587XGx5N+qA2ca6VmLxWwUHZyLSWuHsjlCd9+Eq9YehWMX
-	 0h0xgyg5yEgg00L0I+A/1gXCPDWhraZzKZdn/wwher5zy2Nal3tSZll9qhkaIvzohWRMI
-	 JDHBafdhbEkhZkBQ1BVXi6lzx5Gj8sWXCuGjgd5FdAfrJKjwS6Bh2cEDDSo0pbocwIA==
+	t=1797297610;
+	b=gpTm5oIBF1PpbIa/pNL5OZrmtmw4bB4+azgOROZkps2oilBcen89gp5pdw9eIvgLFdcV
+	 FtkAqvZpvigbkBVICDC8neTyCvShs+B5W77GNpSTWTFuIUPB3kDrHHeM4Msaa0LuL9Oai
+	 FZ4zdAG1Ch+e1zBDZNffiRj3u9WprIlMZypFOosoaaDyXDS6UrD9ivgtV9VsAMBWQI2Z8
+	 xx8wT2fjW8H8HlQvIdrEgsBI18T/PGUQekmjTiVWNKhHqtnm2sGrni+L36mC9xYy6i0pY
+	 gBUOFMV1TnkLsPTYp0CHdHFz06C0d6zXAlzQE+V9d7/IS+1Vz+4ns5XvIS8xdTvoQDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297532;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=B6K6tymuHpJ3RTZ3mkY9HmmzfIm0kBIFKtJ9Ke6lasQ=;
-	b=sFH3QYULrIR/Tl5gaNdxcGHMPpu+/AXQfKkfgrPa+r8gdOVAOnQphz9S9KCk0ihlIWw/
-	 3oDUo+Y1sSxWv53XGpzerBk2ckujQgOyIlgGa2jojRQn7etYDg5ZDY+4xjkJG7aDHcAkw
-	 jvIkDAuVqBZfOKnoenidqiGIX6awv2s9NL6Xr432493cl8EFEKj6Mkb9qezwudNHmelLW
-	 GpUrj3DEmbPWDfOPAti34X5xu2qPWOxdY7JPcyNnwNS8YDVEIv7eP0RfKVeJJRxcpgaIM
-	 tK8+BLoLKEHB3a+zNRaFJspa804V3jcd+aO/701pbIVGiKdHqN+lS9d7LtgZtOru+wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297610;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=RRemq4b454LKoyrVu9PCVCl7o107/mawypjNRl7dwM8=;
+	b=3yBmsLX9PLh/rOzFt4PK9Wem4V3UdOF11xXXji5oKH8Jy03awcXCmilCEUrG/RuuA5pU
+	 SQEsFRciTP5jfmBOWKniccgf5OLzDHroNgVvC87ydjj5AzsphlzXpaurtMzE7uBXrkQRn
+	 MzeBFKssaNydWxoeQb22hLjuGgLgCLP9dIFZsseifNwLdlx0pL8Wy/cF8hgs3BlOrXvAz
+	 ekYGscC9+JV2/jVuInuPxjG0Yv8p02MsK7Djm+bRbi2+4RLL81BnSa8AOWWmUKA6uSTx/
+	 hAO/MNhQ8Zhfb0OQBFQl4dIVeq23LdV6wOw175kQ0La7EzQkGPtl/mQ+GBcMLYx7fxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=fiv3rbg2;
-	arc=none smtp.remote-ip=109.224.244.25
-Received: from mail-24425.protonmail.ch (mail-24425.protonmail.ch [109.224.244.25])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOkFOpz+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E15606A31D;
-	Tue, 15 Dec 2026 01:18:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E15606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F93C606A331;
+	Tue, 15 Dec 2026 01:20:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=fiv3rbg2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797297529; x=1797556729;
-	bh=B6K6tymuHpJ3RTZ3mkY9HmmzfIm0kBIFKtJ9Ke6lasQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=fiv3rbg28Ux31pyxQXHoobe6HNdK5is/8mHwoa0SW2umJ+MxHk9HbU9S2vcUPhtrV
-	 +eX8fdX3FMzNelKbevIab1reKl7BmMyCAJYMlYMNtG8jIYv8/WVWt5F3me4DbNtC/5
-	 NGCQoNdklVCe02Vxt2W4K5mqIF08PLu+IwZ4ku7SxarkNNddKvhKZsQj2U0VR6xteT
-	 r8hNMcLq56JUT1XxGEf7kfdnLWYqoFeVr1IwKlq6WaWrNCCWftL9oI2cU2ykskTYJc
-	 lvzm98C5Q8PDzvQkL4WWEmRH6xPKCwREOWnqBVarc/h2u617Sdk5FoaWYQhzhr5iDU
-	 IhQCqMwZwybLA==
-Date: Tue, 15 Dec 2026 01:18:43 +0000
-To: liubaolin <liubaolin12138@163.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH v9 18/18] ntfs: check and reserve free clusters in one step
-Message-ID: <179729751328.1302536.7003727731836310568.b4-reply@b4>
-In-Reply-To: <91afc923-e7da-445b-88b6-b74953b56f9f@163.com>
-References: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me> <20261211-b4-ntfs-delalloc-fixes-v9-18-989a44664d2d@proton.me> <91afc923-e7da-445b-88b6-b74953b56f9f@163.com>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: a4d98561f34cfc4a22b06137e566ee070a4cabfd
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOkFOpz+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2736C1F01565;
+	Tue, 15 Dec 2026 01:20:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797297610;
+	bh=RRemq4b454LKoyrVu9PCVCl7o107/mawypjNRl7dwM8=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=jOkFOpz+tnvh+ThBhkp8gj5u+zOQm4Gss4Zfc1nhFeg6nqqTIqo+ZyLW9KBivIfc6
+	 6Fy+cDAx3sF84OkHYlXFXpFBmtcLZdE8ptf2JuHOQCUSFK5G5JVK70IecclECZvJNs
+	 FNqi5LNP+oJelYYsmJmixLQKIIhSQIqTTEDRijFI3OATc+HqZ/0LYxux9P5OVkk7kC
+	 xGz2Bcw8eCAhOxk5dz1Xeb6dk1dAFm4Wfl38cXsGR4bifUen770R6lmwtmbvoZlFa8
+	 oGo68KKvrQIR5Yf6l93JLcy8v9knxYvjEKFtoCUfz7F1BUJY8FeuDrooSXlxm7x6Xc
+	 KSjgSyzH3q62g==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA503805DAD;
+	Tue, 15 Dec 2026 01:20:10 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,16 +53,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net 0/9] mptcp: misc fixes for v7.4-rc8
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179729760890.3778592.2981695070424103942.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 01:20:08 +0000
+References: 
+ <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
+In-Reply-To: 
+ <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
+To: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org,
+ mptcp@lists.linux.dev, mason@kernel.org, stable@vger.kernel.org
 
-Hi Baolin,
+Hello:
 
-Agreed. v10 has one helper, ntfs_take_reserved_clusters(), which takes
-only the number of clusters taken and keeps the clamp.
-ntfs_cluster_alloc() now calls it in one place for both kinds
-of allocation.
+This series was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Thanks,
-Ernest
+On Wed, 09 Dec 2026 13:28:46 +0100 you wrote:
+> Here are some unrelated fixes:
+> 
+> - Patch 1: in a memory shortage, retry pushing the data left unsent, not
+>   to stall an idle connection. A fix for a fix introduced in v6.19 and
+>   backported to v6.1.
+> 
+> - Patch 2: after a fallback to TCP, send a reset when closing with
+>   unread data, as TCP does: the peer got a truncated stream, followed by
+>   EOF. A fix for a fix introduced in v6.18 and backported to v6.1.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,1/9] mptcp: arm the rtx timer if a push leaves data behind
+    https://git.kernel.org/netdev/net/c/29a4a1f948e9
+  - [net,2/9] mptcp: reset the subflow on abort after fallback
+    https://git.kernel.org/netdev/net/c/595c602643cd
+  - [net,3/9] mptcp: start close timeout on initial sf shutdown
+    https://git.kernel.org/netdev/net/c/7ec9d7df2f8c
+  - [net,4/9] mptcp: drop non-MP_JOIN cookie ACKs on PM listeners
+    https://git.kernel.org/netdev/net/c/7655122a008a
+  - [net,5/9] mptcp: close a subflow reset for a bad mapping
+    https://git.kernel.org/netdev/net/c/41cded202ca5
+  - [net,6/9] mptcp: send the infinite map in a single segment
+    https://git.kernel.org/netdev/net/c/b1be7850ce93
+  - [net,7/9] mptcp: do not fallback while old data is in flight
+    https://git.kernel.org/netdev/net/c/a153469511b7
+  - [net,8/9] mptcp: stop resending data to a peer that fell back
+    https://git.kernel.org/netdev/net/c/95c616c962fb
+  - [net,9/9] mptcp: don't resend data acked without MPTCP opts
+    https://git.kernel.org/netdev/net/c/2bf5f1f400fa
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
