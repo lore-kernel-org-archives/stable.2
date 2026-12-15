@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797377272;
-	b=xM9v2HvmBwDoBzVRKupNtLnAG2TYnMHNSJZmfelRzkEscGaxSemEfu5tbjV7ar2T5G6r
-	 aosIISVh503lYkUOWLyZ8n4a7b345he8FkdEF2Zrrd4xZdf/hVCx2XiLJ7q2jC78/u4hQ
-	 HVVqsdW/uYGHYt4Df1OWclBCQJaaI5tivHnHVHB2s31gleefEqTXOHiCHYq7vK1Pznmku
-	 37wBnvZPN/ooHQLpfGl40B+XC9kCfce9gBglyNwk8B0QTAXw2coU3H9IZEPfCkutjt2p9
-	 VDi6Dq0FJ4kLBDv3vUCQMFXBjzkxAK4LBRjrqwcYWZSpmjD1ebVbTag+mG2ptLEs86w==
+	b=JeiKwkMHAl7LU1oOyk7kxsruRzJth2wmsAde9T5rfTZ3Pb22mcDJDw3jBXAVYyBsg3+l
+	 g9eJ3jWufRmw0f8Yae0J92Spmfm7U+6ee1QxLrf9UruOm0GRR+5uu38DL4B+XgFmulD1F
+	 P1AIrOfp/PIijca3FafRto/LpzU3cIgUXP2BofxSwde3R9QxarRKfqs1lFjDDM+toDMTJ
+	 4ajL+xR8A0CJpquDnkHelzqIJ/ZboidKP14cY1JoVqVAsbfZWbvOx53CrcYu9icOmi/iM
+	 QMPJbs2PCQgeQ3BGspsC/yJdTOrQO2qWtQmSfw4RMhv7moSmIYOVG6fmsT6Z+8npE/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797377272;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HBBebMm9a9X4lOvZ8mUHDj5dcbgIEjRktOKLrfaZ0LQ=;
-	b=Ai01SjvjMu/1e59UwRhys4aESX2oUANyTl15ztQOZ1pRLBmZTyLIdqUirhNBjCdFXG05
-	 vhOzPaYeb7mFBIyuJ/JRPU8AWTVtAMiJuKK6qbqCpOmLK5lnEAW4aZemhjM3osmWJCKln
-	 fB76SCrmtvCyQTbrmUuupwTVFIKb0mHqh5uMepigToC/imPp6jmrD+uBd+NXEUcUFSFJ+
-	 IYA71r3luU6IiaixrWLmD0FwXHW44HA+YRSTU3+C8jbGdJSb6wIQZ1o9GzJCd0RjbTk5D
-	 hXFuYJkBdDv3NvXWT+zmLKjH9F5YSA/cS/q/xx9r0qs6wFASGFNPsmAN4E9I5zAoe3A==
+	bh=2oQsCrLgiW5Sx3JLBPpN74EhnBx+XGQrCVmWz5qtybo=;
+	b=K+jnRxpOs4QZ8oGxFIMBfqAHQdEUMtqJMrXX8urX7ItxjdMfKdI2pxu+vf1rloiODl/L
+	 V/QYhLAiQjgGVDjwCtFbbSjssggfeefZRJIlc/Tdb+xlaE+x8oaze9aCIKNHKMXlA0l0G
+	 DecKjT73fe2aP2cNBZnaXXdgOvsheI5GE0PIqW2epihkQhoWeoKizKO8q39nVcWFEKWs+
+	 AEAKrm6+UC1PayES2LqyiFHj3MlwffKgiJUkuUGLSImAg2/MPxLNnTQWm+b9+Wgs56w9C
+	 VDQFZTWwcyBeHG6ZaaLF5YXE0SmUmggwulEtfY7eL4yga78zD0erTGDDjvqjWynfShg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+zSOTHw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Az0F1B5k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC811606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:27:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4B7606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:27:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W+zSOTHw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA3AF1F0156C;
-	Tue, 15 Dec 2026 23:27:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Az0F1B5k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6D271F01564;
+	Tue, 15 Dec 2026 23:27:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797377271;
-	bh=HBBebMm9a9X4lOvZ8mUHDj5dcbgIEjRktOKLrfaZ0LQ=;
+	s=k20260515; t=1797377272;
+	bh=2oQsCrLgiW5Sx3JLBPpN74EhnBx+XGQrCVmWz5qtybo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W+zSOTHwpW20WwUGAZhjm96WMWFRg7CzLVohDTrvbGzcj5UI52g/tW0REvv5jjWOp
-	 1Nxpx2S7v8Ox6tq9KGIhlajoA2E+pkzPmX1HQ63Iaw6of8ThxTUxLGnpUFwOjHGOJm
-	 s0PLV6QaKQFCmtXMnnRogQIbJn9Gjms91V/91EPKpo9xKv50NdZjy+PXD4Hs0gnn0+
-	 iDB4eA9eJeUbjjC/ttsiaueoQOtTmI4/CZRuligpyduo+wn6K8aiJvCr46uWTHAbtV
-	 hqnsaSuBQrpG1Ul+3ghvnWJRR8ThMCc8ptTEqysEcRSB6t/D8/TKQWegb0/aQXZ5Go
-	 +oyw+L+Nia4cQ==
+	b=Az0F1B5kbuQv80m9eZ4upvL22itdymAwpiG5p6RvIrGQ7eo42245hiMzc9xrhQtQX
+	 A9kUYk3dCMVCUXynduL91JS4LbyZYDaJs06TmjpYhtdBFXBpEcRCvijIKZ4oVvHzj9
+	 elf2tvNovwEfS4mOflNM4m+Q7yzBnWhN37/kBPDF+UBH4UIUtTu1WRyszkWpSul2+U
+	 emeEPs2WiIPhcAFE5feAGPoTYVX42P6sl/VAG08DDubEhz/YrjkJntpmDWpqemPAhG
+	 80Ue9uRxBiQJYCeP9k/DIVqcxsjDWZgu37EH+op1M+YI2NpPxnO7vOTjrkqvMxNTO5
+	 ZaUWqH36QaPiw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Shiwu Zhang <shiwu.zhang@amd.com>,
-	Hawking Zhang <Hawking.Zhang@amd.com>,
+Cc: Alex Sierra <alex.sierra@amd.com>,
+	Mukul Joshi <mukul.joshi@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 1/3] drm/amdgpu: retire rb settings from gfx v12.1.0
-Date: Tue, 15 Dec 2026 18:27:47 -0500
-Message-ID: <20261215232730.177995-1-sashal@kernel.org>
+Subject: [PATCH 7.3.y 2/3] drm/amdgpu: disable XNACK replay for all VMIDs on GC 12.1.0 A0
+Date: Tue, 15 Dec 2026 18:27:48 -0500
+Message-ID: <20261215232730.177995-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121544-cape-much-7364@gregkh>
+In-Reply-To: <20261215232730.177995-1-sashal@kernel.org>
 References: <2026121544-cape-much-7364@gregkh>
+ <20261215232730.177995-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,95 +63,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Shiwu Zhang <shiwu.zhang@amd.com>
+From: Alex Sierra <alex.sierra@amd.com>
 
-[ Upstream commit 188edb8a6243f47fbdd4caae7fb80b0457ebaaa1 ]
+[ Upstream commit acef787228d7e8fd57cb6a2e8681e5be97b033b9 ]
 
-Use the default all zero settings.
+XNACK is not supported on A0. Updating RETRY_DISABLE only for the VMID
+in use gives unreliable control, so all VMIDs must be programmed
+identically.
 
-Signed-off-by: Shiwu Zhang <shiwu.zhang@amd.com>
-Reviewed-by: Hawking Zhang <Hawking.Zhang@amd.com>
+Set SH_MEM_CONFIG.RETRY_DISABLE = 1 on rev_id 0 for every VMID in both
+constants init and compute VMID init, so XNACK replay is off from device
+boot up.
+
+Signed-off-by: Alex Sierra <alex.sierra@amd.com>
+Reviewed-by: Mukul Joshi <mukul.joshi@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Stable-dep-of: f16f5f0ca1d5 ("drm/amdgpu: Disable XNACK retry on GFX12.1")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c | 56 --------------------------
- 1 file changed, 56 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c | 20 ++++++++++++++++++--
+ drivers/gpu/drm/amd/amdgpu/soc_v1_0.h  | 22 ++++++++++++++++++++++
+ 2 files changed, 40 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-index 254bb40db5dc2..39bbbe00e9688 100644
+index 39bbbe00e9688..9a7441b94e966 100644
 --- a/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
 +++ b/drivers/gpu/drm/amd/amdgpu/gfx_v12_1.c
-@@ -1649,61 +1649,6 @@ static u32 gfx_v12_1_get_sa_active_bitmap(struct amdgpu_device *adev,
+@@ -1649,11 +1649,23 @@ static u32 gfx_v12_1_get_sa_active_bitmap(struct amdgpu_device *adev,
  	return sa_mask & (~(gc_disabled_sa_mask | gc_user_disabled_sa_mask));
  }
  
--static u32 gfx_v12_1_get_rb_active_bitmap(struct amdgpu_device *adev,
--					  int xcc_id)
--{
--	u32 gc_disabled_rb_mask, gc_user_disabled_rb_mask;
--	u32 rb_mask;
--
--	gc_disabled_rb_mask = RREG32_SOC15(GC, GET_INST(GC, xcc_id),
--					   regCC_RB_BACKEND_DISABLE);
--	gc_disabled_rb_mask = REG_GET_FIELD(gc_disabled_rb_mask,
--					    CC_RB_BACKEND_DISABLE,
--					    BACKEND_DISABLE);
--	gc_user_disabled_rb_mask = RREG32_SOC15(GC, GET_INST(GC, xcc_id),
--						regGC_USER_RB_BACKEND_DISABLE);
--	gc_user_disabled_rb_mask = REG_GET_FIELD(gc_user_disabled_rb_mask,
--						 GC_USER_RB_BACKEND_DISABLE,
--						 BACKEND_DISABLE);
--	rb_mask = amdgpu_gfx_create_bitmask(adev->gfx.config.max_backends_per_se *
--					    adev->gfx.config.max_shader_engines);
--
--	return rb_mask & (~(gc_disabled_rb_mask | gc_user_disabled_rb_mask));
--}
--
--static void gfx_v12_1_setup_rb(struct amdgpu_device *adev)
--{
--	u32 rb_bitmap_width_per_sa;
--	u32 max_sa;
--	u32 active_sa_bitmap;
--	u32 global_active_rb_bitmap;
--	u32 active_rb_bitmap = 0;
--	u32 i;
--	int xcc_id;
--
--	for (xcc_id = 0; xcc_id < NUM_XCC(adev->gfx.xcc_mask); xcc_id++) {
--		/* query sa bitmap from SA_UNIT_DISABLE registers */
--		active_sa_bitmap = gfx_v12_1_get_sa_active_bitmap(adev, xcc_id);
--		/* query rb bitmap from RB_BACKEND_DISABLE registers */
--		global_active_rb_bitmap = gfx_v12_1_get_rb_active_bitmap(adev, xcc_id);
--
--		/* generate active rb bitmap according to active sa bitmap */
--		max_sa = adev->gfx.config.max_shader_engines *
--			 adev->gfx.config.max_sh_per_se;
--		rb_bitmap_width_per_sa = adev->gfx.config.max_backends_per_se /
--					 adev->gfx.config.max_sh_per_se;
--		for (i = 0; i < max_sa; i++) {
--			if (active_sa_bitmap & (1 << i))
--				active_rb_bitmap |= (0x3 << (i * rb_bitmap_width_per_sa));
--		}
--
--		active_rb_bitmap |= global_active_rb_bitmap;
--	}
--
--	adev->gfx.config.backend_enable_mask = active_rb_bitmap;
--	adev->gfx.config.num_rbs = hweight32(active_rb_bitmap);
--}
--
++static u32 gfx_v12_1_get_sh_mem_config(struct amdgpu_device *adev)
++{
++	u32 sh_mem_config = DEFAULT_SH_MEM_CONFIG;
++
++	/* GC 12.1.0 A0 requires RETRY_DISABLE in SH_MEM_CONFIG. */
++	if (SOC_V1_0_DIE_REV_XCD(adev->rev_id) == 0)
++		sh_mem_config |= 1 << SH_MEM_CONFIG__RETRY_DISABLE__SHIFT;
++
++	return sh_mem_config;
++}
++
  static void gfx_v12_1_xcc_init_compute_vmid(struct amdgpu_device *adev,
  					    int xcc_id)
  {
-@@ -1801,7 +1746,6 @@ static void gfx_v12_1_constants_init(struct amdgpu_device *adev)
+ 	int i;
+ 	uint32_t sh_mem_bases;
++	uint32_t sh_mem_config;
+ 	uint32_t data;
  
- 	num_xcc = NUM_XCC(adev->gfx.xcc_mask);
+ 	/*
+@@ -1665,12 +1677,13 @@ static void gfx_v12_1_xcc_init_compute_vmid(struct amdgpu_device *adev,
+ 				     (adev->gmc.private_aperture_start >> 58));
+ 	sh_mem_bases = REG_SET_FIELD(sh_mem_bases, SH_MEM_BASES, SHARED_BASE,
+ 				     (adev->gmc.shared_aperture_start >> 48));
++	sh_mem_config = gfx_v12_1_get_sh_mem_config(adev);
  
--	gfx_v12_1_setup_rb(adev);
- 	gfx_v12_1_get_cu_info(adev, &adev->gfx.cu_info);
- 	gfx_v12_1_get_tcc_info(adev);
- 	adev->gfx.config.pa_sc_tile_steering_override = 0;
+ 	mutex_lock(&adev->srbm_mutex);
+ 	for (i = adev->vm_manager.first_kfd_vmid; i < AMDGPU_NUM_VMID; i++) {
+ 		soc_v1_0_grbm_select(adev, 0, 0, 0, i, GET_INST(GC, xcc_id));
+ 		/* CP and shaders */
+-		WREG32_SOC15(GC, GET_INST(GC, xcc_id), regSH_MEM_CONFIG, DEFAULT_SH_MEM_CONFIG);
++		WREG32_SOC15(GC, GET_INST(GC, xcc_id), regSH_MEM_CONFIG, sh_mem_config);
+ 		WREG32_SOC15(GC, GET_INST(GC, xcc_id), regSH_MEM_BASES, sh_mem_bases);
+ 
+ 		/* Enable trap for each kfd vmid. */
+@@ -1713,8 +1726,11 @@ static void gfx_v12_1_xcc_constants_init(struct amdgpu_device *adev,
+ 					 int xcc_id)
+ {
+ 	u32 tmp;
++	u32 sh_mem_config;
+ 	int i;
+ 
++	sh_mem_config = gfx_v12_1_get_sh_mem_config(adev);
++
+ 	/* XXX SH_MEM regs */
+ 	/* where to put LDS, scratch, GPUVM in FSA64 space */
+ 	mutex_lock(&adev->srbm_mutex);
+@@ -1722,7 +1738,7 @@ static void gfx_v12_1_xcc_constants_init(struct amdgpu_device *adev,
+ 		soc_v1_0_grbm_select(adev, 0, 0, 0, i, GET_INST(GC, xcc_id));
+ 		/* CP and shaders */
+ 		WREG32_SOC15(GC, GET_INST(GC, xcc_id),
+-			     regSH_MEM_CONFIG, DEFAULT_SH_MEM_CONFIG);
++			     regSH_MEM_CONFIG, sh_mem_config);
+ 		if (i != 0) {
+ 			tmp = REG_SET_FIELD(0, SH_MEM_BASES, PRIVATE_BASE,
+ 				(adev->gmc.private_aperture_start >> 58));
+diff --git a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.h b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.h
+index 16c220fcc4e92..ea05bd05d9717 100644
+--- a/drivers/gpu/drm/amd/amdgpu/soc_v1_0.h
++++ b/drivers/gpu/drm/amd/amdgpu/soc_v1_0.h
+@@ -25,6 +25,28 @@
+ 
+ extern const struct amdgpu_ip_block_version soc_v1_0_common_ip_block;
+ 
++/*
++ * die_info[0].die_id from IP discovery encodes the silicon revision:
++ *   bit[15:12] Reserved
++ *   bit[11:8] MID revision
++ *   bit[7:4]  AID revision
++ *   bit[3:0]  XCD revision
++ * The value is copied into adev->rev_id[15:0] (rev_id[31:16] are 0) and mapped
++ * to adev->external_rev_id in soc_v1_0_set_rev_id().
++ */
++#define SOC_V1_0_DIE_REV_XCD__SHIFT 0
++#define SOC_V1_0_DIE_REV_XCD__MASK  0x00f
++#define SOC_V1_0_DIE_REV_AID__SHIFT 4
++#define SOC_V1_0_DIE_REV_AID__MASK  0x0f0
++#define SOC_V1_0_DIE_REV_MID__SHIFT 8
++#define SOC_V1_0_DIE_REV_MID__MASK  0xf00
++#define SOC_V1_0_DIE_REV(mid, aid, xcd)           \
++	(((mid) << SOC_V1_0_DIE_REV_MID__SHIFT) | \
++	 ((aid) << SOC_V1_0_DIE_REV_AID__SHIFT) | \
++	 ((xcd) << SOC_V1_0_DIE_REV_XCD__SHIFT))
++#define SOC_V1_0_DIE_REV_XCD(rev_id)          \
++	(((rev_id) & SOC_V1_0_DIE_REV_XCD__MASK) >> SOC_V1_0_DIE_REV_XCD__SHIFT)
++
+ void soc_v1_0_grbm_select(struct amdgpu_device *adev,
+ 			  u32 me, u32 pipe,
+ 			  u32 queue, u32 vmid,
 -- 
 2.53.0
 
