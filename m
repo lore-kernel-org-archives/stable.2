@@ -1,55 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376133;
-	b=Rs0JrZjia1yRMDOaz8kOQWjxNKWxy49whHACgBJTv4fhcsHyayeW0g0PyFiyhzVoGYEb
-	 2cOKzF0sZWBh4sWVExv8Fcv+afUYLxiZFXhD3590dK6qX1Ns7fc6w3MgJ34TfBnGQkPEr
-	 y21YTaecmxW6v0i1ePgBVvxFKEsSIz8jl/PFMXa5x17IF0u3P0D22iZf4l0jmkBcEaqLM
-	 wDQrIR4aK/fLKqkeZ568NvxIBoZvH3GHVdxqCvhpb2xavLXinSyTOzMQVpDZHRURum//B
-	 14haFnPqVBjn5BjjI/FEvuDC7UGp7teZyhEY2YxqvzyzB6+m9dWXV7hg1UwBsGeJQMQ==
+	t=1797376243;
+	b=xHHtcgyeA6AUftR7FxNDfY/O4WOWW5Kr2nSQxFvAohSW57TKSURIuCzbxRGMOq+1gWiS
+	 x/bw5+00pES74jIxjw0Vw58CF3nBUY+eU9m19WDbrlLn6ccUQfKXYVBnEcti/7jmEuTht
+	 ZkREu6UiLtl31xT2F+GyuwdKD/mxc32Z4dT3GfsmPzD2uee+DgLvbANfcQtFtZelATyts
+	 FM5cx6i/1ZlkgEOmQgGLka/TjLFQsIkl7EnG42o3mpahqNEm8+CEPy0HiP6CY2bGYRRM2
+	 S4qWHzna53wZbvzFDsZAed7Yd9sPkfJ3LnMIyTmIiUCptwnwujSkJ19aTI4PY7lowgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376133;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=V0cb+n/siF0xNN8D8LteWWStUstuyaQbHeRTe9KhAbs=;
-	b=m8r8VQDZMnKyUzuvdK5kyFg5kUK/4MJs76VAAs358h9rniTUXzB8nvoUg6E6kcbk3J6t
-	 EbPVjSOpVVHQddKviMXV+pqkJLg4L9PgTY70h/lD2AQDSRDElFF9L2kCqbLHwD6sVObaI
-	 nVBRno5DvgzTPkmRVHzgZZTrnj8feBN1tlStDH8d3VCMUV9QEFOXgCin+qzh+ehG/saK4
-	 MNhXCmFtZTh4+mJYbJEA8IQ81qHgKbkCXwVQyrjl88HSzM6sQlKwkkKjqgGtskj1yFEPb
-	 ahGtbXZbwMpdHQN8I3lk16+YbN5/4rcH4aPqjaCjOqnFYxgf5zdP3yaQzvUXtL4T9Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376243;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=YuOoJ3jrhHVtnrivqhB5SpM0iVg7bCpDR6z2mGuVI24=;
+	b=iNAqyevB/Zbor+jpfiq/yF4jg1S0YPc6FE5Tah8T+gG3SXVOZSDuNHMViK4GwcIZGyyY
+	 FjDWfN2Otc3q0iofDkj6jsMaRtH4vI0pEK5/6AHorxslPiYRYAZQnfYyK5zHSvs1/KeMX
+	 DKgM4IwC+z42wvx3migPpjuz1ESrkiYiteyoHInu1Jm7KgAaY8hjsRYxAoMRhXfMdS+Yi
+	 JO3ckTqd655zSEglS7Ir8ynITHnCDZp8XbxPoI13xdnwZQtmdLBrVKiZvgQftrwFtgWRZ
+	 Lu9zdNdLOb7xQHvmUPzYvxJ5Fs/k2nHURQQsOxiwiwSbW1oaQLIG2WKiR6PynWa9wfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izeONTgk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=b4+ndRH0;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D50DC606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:08:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649B9606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:10:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 649B9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izeONTgk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA5C41F00936;
-	Tue, 15 Dec 2026 23:08:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797376133;
-	bh=V0cb+n/siF0xNN8D8LteWWStUstuyaQbHeRTe9KhAbs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=izeONTgkW+JDphzMN79sIWWHEwyhj9fh93IUwOY5ctyNjsfPziSiis8DTW8vIdkb0
-	 OeOX1RAix2e/V5vAU7nZ/CwPlfHPyZjn7mvf6c9TO8zHyeOFOYBI82EPb4Se5wWPU4
-	 NQTwNOoj72plzFfTVG7hqjLMhR/smSPEJI7EZZHvtkULzDI1tWLpam1KLtXvVEEJf/
-	 1F2PJj9Y4UDb3nj4mUoYmWw2j4IXx9TkO0fFi+8Py9BBiD0HFUpVBuroD1ZrW+obCw
-	 h8eeeCdmte+vGl96Z2lhmVYVhFyWv//noCLjeRUNbaObfuNNn3hb+gYLvHxag2Dsq5
-	 gH6zWVMHxl2HA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Alex Deucher <alexander.deucher@amd.com>,
-	superm1@kernel.org,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] drm/amdgpu: add helper for determining removable devices (USB4, TB)
-Date: Tue, 15 Dec 2026 18:08:51 -0500
-Message-ID: <20261215230825.4119566-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121543-dodge-travesty-dbd3@gregkh>
-References: <2026121543-dodge-travesty-dbd3@gregkh>
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=b4+ndRH0
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9215934a14cso11859046d6.0
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:10:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797376242; x=1797981042; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=YuOoJ3jrhHVtnrivqhB5SpM0iVg7bCpDR6z2mGuVI24=;
+        b=b4+ndRH0qAgEuKFFVOyKFNuiFu7Pypw9ooesLPVsx9Owfoy0Bwfoah8z4TMEUZXhWr
+         AH2sAANrD2oOVpj/ZWdnLLbyHYn+kw8FRf/cKsZXeesvOA0w23bLPekJ8fuLcJnVpAGB
+         HqUNM9WKf5zkLVANXF+0vSA3miYPVbdzghVsSxHBWRryBzpLEnEKZNXjxZb0QseBPM1J
+         uONaIinY4voF7a7LuiMwcZ5NYRDLwdzizt6m8lZeSUMVV6j71h4UGg6+CKPmtpEZwTw2
+         fgsWWH9IUF4aV8xtk7+moY3xSh9ecq3sl+Vhh0LtC3UWgfpKufvdST1CEYT6Xk2i1LgM
+         EIVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797376242; x=1797981042;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YuOoJ3jrhHVtnrivqhB5SpM0iVg7bCpDR6z2mGuVI24=;
+        b=Mi4GNohWWd5FA98SS/5/1Ntit0VINnNWuenBxTm1RvyEThfsInlo12DjoyHagYc25S
+         tSKH9Plte7+37R8ZPoDLJqbZWRqlFnMsr8haD/tHTfI+WHfFyYbd9EdeSgnLn4Dn6mc3
+         4y4/zQgqC8TxQtWivupvo+si34ReMJ10DUE2jp+5WPFPRCIPVZ3XZdVppXlk+pkiaOsd
+         l+r6R1c/ocraouMco1YkZnSvqvkKADUYptsWIoVDMxfaNA66uVAucp2PnITP1vDUwZfa
+         blk/6TU74aRtIr5mj91lEHbjx4zRFVFIiyuk8bntBK2v73L5JsV5RU0+s1lka44V4bGa
+         vzcQ==
+X-Forwarded-Encrypted: i=1; AL+hErHYTNXoURokFUh1CPv0s7+FUIzpDHPweIkaWvF6woPW4cbliLdu6jNVtT6BTjjj94eIGoW4sB8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqS2YIIJJ4JaTmxmObj6Wz9lFsWyHhIqmnXivKCh7hEZM67Wmk
+	EXIDLcnQJVipppR4hu7aTUtrW+jv0AxRG5ghgAWTtgmXxf2yjHgMmKz2pKw8dq5JsK8=
+X-Gm-Gg: AZFdTZeJ80rJqnP3yTgA22gWS6OXDQv5w8J8JzkwUqmYSJLy+HPm9F1p7Tj9GWqaVhP
+	6A56/uscuHiRrnUwol0eNZ23ENwXL5IRzU/bhRUmtl9GKraxNQrpxFS9M/smuDsVrfZ234VYFUN
+	sKJVY8H58N/JF5VidPAnPtImy6J9yk8JTK3p2CPnDTl6HU7DZrkL2Mlz+6zP4cd1SOSQ26NY7Fm
+	xa0RXly+9PcpCZfag6K4Gr+MOKoaCTmZbl4w2nihNfz1kSaXlfYpMjC7ZuWGUFWPs0ipu4WKEkX
+	mmxiP/eLkmKG7KLfQCPfvBybHAzsVQCWL/eTSLft1ILvzVMPaHVdaWVKRDcHPExQn9trBFqdbJD
+	DMCdIcC2igi3MWOCfbx1AFaKuVwrUeFjphVrR0QkpcX6M0sVLeVYaG0/EGtG3DZ41sHf43FPdvL
+	jgaiIChXZPubvR7cY76cGDdH4wnrSWdD9Gc7lr0yTVwtVHIApQyPy1BJpJzniXjds4kMfbhcMLy
+	kcZ3j2Jm96QXQEgRCPEqJjRkwWAWXpyYE6y6NDsawy4u5ecr7STo6lYYGjIYcRJTFPZqOqVwHjC
+	9QxvZgNjOsvds2NbmsaqVmYqwI+LvCsXK8Nmgcdoh33cLsiFCm678Qw5Gx9wg304hY31k/1F3yk
+	Jpb3/CQ==
+X-Received: by 2002:a05:6214:46a0:b0:921:5577:a429 with SMTP id 6a1803df08f44-924364b1a28mr11177726d6.6.1797376242190;
+        Tue, 15 Dec 2026 15:10:42 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355be14csm5650586d6.3.2026.12.15.15.10.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 15:10:41 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,139 +89,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 1/4] mm: support PFN remap mmap actions on nommu
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
+ Peter Xu <peterx@redhat.com>, 
+ =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
+ Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
+ Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Ying Huang <huang.ying.caritas@gmail.com>, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <20261215-sashiko-bug-fixups-v1-1-8973fe8293d6@kernel.org>
+References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
+ <20261215-sashiko-bug-fixups-v1-1-8973fe8293d6@kernel.org>
+Date: Tue, 15 Dec 2026 18:10:41 -0500
+Message-Id: <179737624109.1830275.8748936692473404601.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-From: Alex Deucher <alexander.deucher@amd.com>
+On 2026-12-15 14:22 +0000, Lorenzo Stoakes (ARM) wrote:
+> Commit ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
+> converted /dev/mem to specify a PFN remap mmap action rather than invoking
+> remap_pfn_range() directly.
+> 
+> However, on nommu, mmap_action_prepare() and mmap_action_complete() treat
+> PFN remap actions as unsupported, issuing a warning and failing the mapping
+> with -EINVAL.
+> 
+> This is despite nommu providing remap_pfn_range(), which simply checks that
+> the address matches the PFN and sets the appropriate VMA flags.
+> 
+> As a result, mmap() of /dev/mem on nommu, which previously worked, now
+> fails.
+> 
+> Fix this by having the nommu mmap action handlers invoke remap_pfn_range()
+> and io_remap_pfn_range() for these actions.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Fixes: ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-[ Upstream commit 5ea445d4ac85931fc73a6f65a307a1de3cfd328b ]
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
-Apparently some Intel TB ports don't set dev_is_removable() on attached
-devices and thus the current check fails.  Add a helper to check both
-dev_is_removable() and TB attached.
-
-Cc: superm1@kernel.org
-Closes: https://gitlab.freedesktop.org/drm/amd/-/work_items/6163
-Fixes: d9b3a066dfcd ("drm/amd: Exclude dGPUs in eGPU enclosures from DPM quirks")
-Fixes: 7b1c6263eaf4 ("drm/amdgpu: don't use pci_is_thunderbolt_attached()")
-Fixes: 432e664e7c98 ("drm/amdgpu: don't use ATRM for external devices")
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit b11c2bd60f0bba17c14a91b208ccb3071dc07520)
-Cc: stable@vger.kernel.org
-[ sashal: Applied the runtime PM change in amdgpu_driver_load_kms() instead of amdgpu_device_detect_runtime_pm_mode(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu.h        |  2 ++
- drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c   |  2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_device.c | 17 +++++++++++++----
- drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c    |  3 +--
- drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c     |  4 ++--
- 5 files changed, 19 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu.h b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-index c8e619ae33f41..da8053d86ecf3 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu.h
-@@ -1136,6 +1136,8 @@ int amdgpu_device_pre_asic_reset(struct amdgpu_device *adev,
- int amdgpu_do_asic_reset(struct list_head *device_list_handle,
- 			 struct amdgpu_reset_context *reset_context);
- 
-+bool amdgpu_device_is_removable(struct amdgpu_device *adev);
-+
- int emu_soc_asic_init(struct amdgpu_device *adev);
- 
- /*
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c
-index 649e6624309f6..8866e758e2d95 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_bios.c
-@@ -305,7 +305,7 @@ static bool amdgpu_atrm_get_bios(struct amdgpu_device *adev)
- 		return false;
- 
- 	/* ATRM is for on-platform devices only */
--	if (dev_is_removable(&adev->pdev->dev))
-+	if (amdgpu_device_is_removable(adev))
- 		return false;
- 
- 	while ((pdev = pci_get_class(PCI_CLASS_DISPLAY_VGA << 8, pdev)) != NULL) {
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-index e490728f3a157..b9ff577d1fba5 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
-@@ -1356,6 +1356,16 @@ bool amdgpu_device_need_post(struct amdgpu_device *adev)
- 	return true;
- }
- 
-+bool amdgpu_device_is_removable(struct amdgpu_device *adev)
-+{
-+	/* older TB systems don't set dev_is_removable so check both here */
-+	if (dev_is_removable(adev->dev) ||
-+	    pci_is_thunderbolt_attached(adev->pdev))
-+		return true;
-+
-+	return false;
-+}
-+
- /*
-  * Intel hosts such as Raptor Lake and Sapphire Rapids don't support dynamic
-  * speed switching. Until we have confirmation from Intel that a specific host
-@@ -2243,7 +2253,7 @@ static int amdgpu_device_ip_early_init(struct amdgpu_device *adev)
- 	    (amdgpu_is_atpx_hybrid() ||
- 	     amdgpu_has_atpx_dgpu_power_cntl()) &&
- 	    ((adev->flags & AMD_IS_APU) == 0) &&
--	    !dev_is_removable(&adev->pdev->dev))
-+	    !amdgpu_device_is_removable(adev))
- 		adev->flags |= AMD_IS_PX;
- 
- 	if (!(adev->flags & AMD_IS_APU)) {
-@@ -3638,9 +3648,8 @@ static const struct attribute *amdgpu_dev_attributes[] = {
- static bool
- amdgpu_device_should_register_switcheroo(struct amdgpu_device *adev, bool px)
- {
--	return !pci_is_thunderbolt_attached(adev->pdev) &&
--	       (px || (!dev_is_removable(&adev->pdev->dev) &&
--		       apple_gmux_detect(NULL, NULL)));
-+	return !amdgpu_device_is_removable(adev) &&
-+		(px || apple_gmux_detect(NULL, NULL));
- }
- 
- /**
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-index f4cdcbb880dbe..166b15d40206c 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_kms.c
-@@ -150,8 +150,7 @@ int amdgpu_driver_load_kms(struct amdgpu_device *adev, unsigned long flags)
- 	}
- 
- 	adev->pm.rpm_mode = AMDGPU_RUNPM_NONE;
--	if (pci_is_thunderbolt_attached(adev->pdev) ||
--	    dev_is_removable(&adev->pdev->dev)) {
-+	if (amdgpu_device_is_removable(adev)) {
- 		dev_info(adev->dev,
- 			 "Runtime PM disabled for externally attached device\n");
- 	} else if (amdgpu_device_supports_px(dev) &&
-diff --git a/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c b/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c
-index 73937ce8829cc..f6a8dfc5e9c98 100644
---- a/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c
-+++ b/drivers/gpu/drm/amd/amdgpu/nbio_v2_3.c
-@@ -362,7 +362,7 @@ static void nbio_v2_3_enable_aspm(struct amdgpu_device *adev,
- 
- 		data |= NAVI10_PCIE__LC_L0S_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L0S_INACTIVITY__SHIFT;
- 
--		if (dev_is_removable(&adev->pdev->dev))
-+		if (amdgpu_device_is_removable(adev))
- 			data |= NAVI10_PCIE__LC_L1_INACTIVITY_TBT_DEFAULT  << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
- 		else
- 			data |= NAVI10_PCIE__LC_L1_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
-@@ -481,7 +481,7 @@ static void nbio_v2_3_program_aspm(struct amdgpu_device *adev)
- 
- 	def = data = RREG32_PCIE(smnPCIE_LC_CNTL);
- 	data |= NAVI10_PCIE__LC_L0S_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L0S_INACTIVITY__SHIFT;
--	if (dev_is_removable(&adev->pdev->dev))
-+	if (amdgpu_device_is_removable(adev))
- 		data |= NAVI10_PCIE__LC_L1_INACTIVITY_TBT_DEFAULT  << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
- 	else
- 		data |= NAVI10_PCIE__LC_L1_INACTIVITY_DEFAULT << PCIE_LC_CNTL__LC_L1_INACTIVITY__SHIFT;
 -- 
-2.53.0
-
+Gregory Price (Meta) <gourry@gourry.net>
