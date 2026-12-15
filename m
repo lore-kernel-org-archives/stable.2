@@ -1,111 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797337652;
-	b=vxFbol7yApEvHnRqfcRGgvSL8GnBQE2ko5wln0whsYdPHCK1RTKM1jgFlX5EE6LkWXhX
-	 fQ7YdmO3JCNxrzWpPQlR0xJx1auiLZUpFC/BDUaMartGFCrQ8N1n5JGcvwslWJExdkGJB
-	 PeOgcVwe6o458M6BUGNrb0guEsIWjbCvQlOTPMalZTg5H4OW8zVb6DWx/XsKtAs+UF+XS
-	 dHpjeSE4nnNvG6Rp5hqgho+mUfAMn9pslLuVXhnwkBiF85zgCx5V2AIkHVIdPGEHXyChL
-	 y9NnEtH+Tqybxi5et4pXggbeKTG/X8yyBSxitpt+u9TsNtH4VsJaGSgBykwi6EEsoyw==
+	t=1797337956;
+	b=lw6MUr/nJebPK+Q8QLKjlZOIYXUNYzQk+C6rhjp7k0+FXicoOxxcxgFXLrUTE+/NtcKO
+	 zh9d4t7TuaYjCme/+Lp/Urr8TbZybl0oNLYAg/2yqppN6wM1kcfsEDaf45y6EBnZo/C/t
+	 EPb3RhbH4ACyY/38H6oHebOtqy3qKAvhdH5UuKnEsvb+s4GzsuxcAjkkeIyE/Seci5j+E
+	 G8ynzDNBEOIEtUnXxZLsjpFU/FtRvRTCIIcy1RCgwvBDp573NFCKSvZjG6zJuZbRbqaRH
+	 pCVTOB8vgHbfjtlpt+DT1GDLH4uAZKjlqugHc38Mav1Bi7aM4rX1NLUD5vZ0qUeww9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797337652;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=IJIBhgGeEs7tUmyrWAXIc02x/TdLt+iiYWZCCZ5NPYI=;
-	b=Z/GgiP6WBGG75q/0TEX7J+CGuFANSs3o8p95A0UNmRwmPAuGvvGetfs5icEaDdevCSdq
-	 YDUPNHEccAgbvzN6+GkL5f3OK1B900tiRlmQKTDtksCcyFAceu06Vj/dE0BE+eqWhMh3L
-	 o0oEo0qBJonLOwAI58Hse5Cf/XbORjQjt7OBni3paEoQq891vo7cs0VH/jhNLh5ktjQh9
-	 Ve3o6Ila/RiD7RrI1jO0ifk4RGaCLHh7I1sXxQ+PiZfpCg/OgtaHyltA0chroihAb8rty
-	 0aRuWauBd77k+Y4pRcZsB5605nuZKITlQ5RIdSdxwaQsgcirLa+uifIplHJQMy1MgAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797337956;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=IsHHHYUIE0pBPCIAYNKOnk+9c7xuXE5N3cOGDjYxWVc=;
+	b=2kiowRzRYKvdCQJKRp2IHdvbARTAawXm9qxIYm3lpj0c4dijiG+NNVJ8LCh9aGqowNcJ
+	 cHkVVJT7MknJ2OVcru80x4wv8VhH62qV9cvChWa8EVLAI571l4rCyTcXwV32Cs5LIbkdv
+	 wXXUIgcs8UUTpEImDRoSOClkyvI8u2wKKxZxmBRP2qgJ/xxPFzFKVY0PflyDCgCgibTAp
+	 vz8ATpQc1jqUcMmPzNJMxL0bPU/2SHhRJwmb77HozmyVuGi9zmkcc7P+TV8uoyQymJyXq
+	 Tg59NXNyAIGUqUVEMew5KZeedoaMXjS/oT7ErpDMZNJ8ske1EZSJWxNBXare6lYwA1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jZvyE2eo;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dXfit21f;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=AIP8j8jk;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 235B7606A326
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:27:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 235B7606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B30606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:32:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B30606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jZvyE2eo;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dXfit21f
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF7U2672433937
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:27:31 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	IJIBhgGeEs7tUmyrWAXIc02x/TdLt+iiYWZCCZ5NPYI=; b=jZvyE2eoo59zO9zG
-	lU5Ao72Y9aHn12lpQxB5jv8TPoupOFMwRaeVd2RUR/6FWetT2U4kIklh5TxrLWYK
-	gBDMH98OgA3953Mvd7nJmSLiYPTUwe298IuP4Xh2z70yX7KZ3rrxEzQw3q86bYfm
-	XKi6+wgn5IQojmoh8RuRL66TyqCMkoxRHAP0OyhfT6qNBwsfXV8azHsI7D0GiPvL
-	F2M0gyoFP38trVTvVGQrSKoEKPG4LHs9QyfE7SahEgWeSCm3pFRZSjw/H1jVaZdt
-	Pnp3CJhXMQ6llPwtPLA+8VhdrDancve30uI+I4tlqyZaRqtaQSQ/7Q9EGlFHYk5C
-	fBLVIQ==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk17e1bc4-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:27:31 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5602cdecf95so784511cf.2
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 04:27:31 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=AIP8j8jk
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so4286445e9.3
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 04:32:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797337650; x=1797942450; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IJIBhgGeEs7tUmyrWAXIc02x/TdLt+iiYWZCCZ5NPYI=;
-        b=dXfit21fzZvezdNbhggMEdJcGm6i0TyUFFMcnjURoRy1rcTHUucF/PdCRxz6lKbnz+
-         sP8P1Oa2XHZCMr8N0ozQYpY4Y2bGAy01yzipX/oNsvXE7ZNH8ckc3whOhwrbZoFG9r2z
-         uyo04cRn3qwStoqqwcZk+AxuSMnsA4cLi2NGlm/dxuJFiS3FzNLZka/VNn5svWhJLhfd
-         uvURl2O3fYVf/agEyrsOxRqQoitM/avkUbIjFVCr2rxsSYD0YxbVLWizOSEJfjE5OKtq
-         Vth2g2YVjEKlU8YipUkWsWlJ2QV8WKwD9e46NiFVPEf9QMJMVfupm+caEGeSmfyVZOWu
-         0+6Q==
+        d=flipper.net; s=google; t=1797337954; x=1797942754; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=IsHHHYUIE0pBPCIAYNKOnk+9c7xuXE5N3cOGDjYxWVc=;
+        b=AIP8j8jky5axrPUfLfIY2NGfrJ5nErcGWWKN3scoc82xAvsRpLesXyBVmwI8Zy1gSK
+         a9nlUUceImyxb2W7Pp2rTsEzSU0AVMB3YZLsL7N8JSCJiyqanjDgzF9TOmHIFXM74aIM
+         8JUKuPtvumpMuUSqazrHk3wnPIoPYnLPdhI+b038kx82Rzvy560cxTcp2Z7QYCH++mOh
+         3fo4VjJJTBZcy779/smAvdACmogkE2+UvOmuX8jIEwWVQYu+R1c87nXMV7MjC0BrJdaM
+         EVJmHlOo2ir40AYS7OQuxfZbgambqhkCTl3mQCzwtEBD+wOEvW0e5XznM5oEZj/rfAmb
+         yJkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797337650; x=1797942450;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IJIBhgGeEs7tUmyrWAXIc02x/TdLt+iiYWZCCZ5NPYI=;
-        b=endpLbnmdjhOSnoGS53XwiYIm3mdOogRqvog217I+ijMnFOWkBVLMVVbFX3R3x+gcL
-         7xjcSa0Hvq0vbZYa2oGeo9AuCbTU7i3Eqh//gOzekcyjxYjO/glT7h1rme4pvFRHzj0a
-         Ek0m4LqUTtF0w+6AuoRXf1+apVh6Gq3LWOFsAA9x71pyuZz6oRzPnujdabnZTLxUiR16
-         huJjeyGUPxnI0rYUoGjL5tBR7kZwVK/UTfUrFeev9NZQ4FQvKgr+8OC6mPnKtbmB3sOr
-         i6YcVR9bTpP0/YGkfAEITyAKrb3Lze42jQwpp9BFMFLbQckfEmuYwXSUT0RsXHcQx0zx
-         J7cA==
-X-Forwarded-Encrypted: i=1; AL+hErED2CekBIUMTBcqKAIwy56imPAwTTmVILklDRhfUbimwbL6DIVomiKgbt0oEIgCCCwXm85Edzk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4aehpIWdqta2ULKNGmSLVzGXoR+wvOlqmR3ju2G06TXAiLt38
-	y1KliQUBUn256yBfwrJ7MTMoE7ZQhWORwfKa0oUfez+5GD/bC3Hinhb39qtQVTRzcsw1kPR8Z/c
-	lRMVHPuh9a3D3prj0+lcKVn2znMvft4itXMGy9l4N/gzuTG33W7+/1PIOkdI=
-X-Gm-Gg: AZFdTZeBlRbn8OxEcov/i7l+0Pgn6+wOTLL7k8LiPewxbTMLAGyo6+dEgngH2uTiefK
-	prO5qf8QDzu1goJcX7gZQqTetYKcZTPGFraghVgEWlRtwWSPvFSlxHdSvTQ/4HGJihfTABKMpef
-	g2mhlZ+yoMlOFa+atEcIvaKTzIanwhs2/GOLGW4k4vkiT+0NBnD8Py/WS/YelE0iLfD0n43ZOkY
-	wFTajJQVXu/+WL6ToHVUoIvaWEaV/BteF3QHy2ala8htKeKReupdALLVrmLmstftSAstOFaK4Jb
-	zgn02/TQJRuRRYlfTifDj1VAr6GKvxdf5YaO2xO7NBY3cJZp3AjRdL3gMRbiWt9JOP4MT90DGv1
-	/7MuUsqbUBrn5M16rpqOhhS/aTx8+tlqI8Enb98Fadk6fuiOeyEZT6YVs/sH6AZGRbvwJJ5c=
-X-Received: by 2002:a05:622b:3c8:b0:560:369c:1a62 with SMTP id d75a77b69052e-560369c1fddmr11461291cf.1.1797337650142;
-        Tue, 15 Dec 2026 04:27:30 -0800 (PST)
-X-Received: by 2002:a05:622b:3c8:b0:560:369c:1a62 with SMTP id d75a77b69052e-560369c1fddmr11460741cf.1.1797337649639;
-        Tue, 15 Dec 2026 04:27:29 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56578d3914sm52694966b.69.2026.12.15.04.27.27
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 04:27:28 -0800 (PST)
-Message-ID: <54166774-d513-4bc3-8984-725ef02986fe@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 13:27:26 +0100
+        d=1e100.net; s=20260707; t=1797337954; x=1797942754;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=IsHHHYUIE0pBPCIAYNKOnk+9c7xuXE5N3cOGDjYxWVc=;
+        b=tZ59zvIIGr8LHOpqxvPICsT8yg+x41hMTktYBwWXC6Plv6rWAoLkGmqD+AlkQTmxBl
+         LRq5KwIKJdOou+/iRpDEl1RjugT8NvQG2giP4FULYCPZUeFSNwfsvz2+LP1TzhRUZ6Jt
+         W6V5XDBU8II+Goue9Zma/nqScNF4JCVtgvECOoZY44WgvqNOcI4nRbqv3vhyCKX8UOmx
+         o+Zy0uMYxYYuehY1wcMfOOU/cu/LKnmNsiNZpskUFX9JIlFotYuW2SFc7KIcZNhmwnUU
+         DTvkdPCwM2TL1FSzKf6OhgtPN9HYgUeqRZE6U6M/oZBlEItkOjmIbcAtDIjIiNXMaedF
+         OjwA==
+X-Forwarded-Encrypted: i=1; AL+hErGCVBRnNGeaw7jaqDEij8jl2/2vi6Jcd/DuRgadCmWCsmjVS2KCIG8pigcuxrxxmqj5YgbYPCY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHu6ZlieHbJFZsDAP3G1KvFEhEQ8PrWxRDU1zCu3l2UfbTZpcWC
+	0O3IWOc0C6CUtSjEpswujyCJyyTgmpiTk1mzw2EcUlzaAmMf1NvCE9BiP+w4bK0kJqc=
+X-Gm-Gg: AZFdTZdaYHpFC2c1MHlTnAhS51GoUqJs88WPfZmtKQvv+C8LmrN4IGIq2Jbv1Xo1cDm
+	i8vfpcCysmfTFS+Q9D+sNx/J9+9RcWk4f03xSGXeLM6O3L0kjw7Px/dUzfgw8AV0LPseIQ44UQ4
+	Us8EhfWX3pqUgOHCd3gVie2sunf3l1wpC4swYMEQcm3Z6KdQKsR5r8Bwl+Ps9pRVcvapwWWDx5n
+	/eJbkT/H0vH6KJ1mItU3G/x7DUWrJ93iIZvXhHqehZ4VqTE5dPrY4a5r8ZGMGy5iL21rag7MtrI
+	+7/FlHualk9U+pewfw//WiuPCuSIB3crcjPEZtEtfMIQY/t6OV8oh4ck+vgXo7vGVhtBzrmkvU/
+	AFxVi38NXmEHoG3Hh6ih0xmXAJ+MKOm2yyg6uO5WY0PUfqbWT+d8AKHAA9F4ryKq7AVAF4Mw8EW
+	5GWCm2t56CTtY/a5q+0uoYuo38hM/0qiixwpiVAzZr8QWBpQj6mZOer/n4BLENFrExQrCLGycnK
+	9YuSZP4kEtr2cBpoKwaJmBxiwGbPkSB3waoQtwESi916jlfebDou+4DE8SnkSNodPpMzoMIgz7t
+	m1Z7YZGSFPplaSQQg4kLbvWXxKhjTrzfiZb3XX1JOZCgn0dnDYpc13za0LPpYA4nGALijdIF1yi
+	fXd9Fq2eDWojrpOIkhV43njZaQBEbXjc=
+X-Received: by 2002:a05:600c:4f49:b0:4bd:8168:edb5 with SMTP id 5b1f17b1804b1-4bd8c0fd1a6mr35762045e9.2.1797337954213;
+        Tue, 15 Dec 2026 04:32:34 -0800 (PST)
+Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95edca3b5sm3363615f8f.44.2026.12.15.04.32.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 04:32:33 -0800 (PST)
+From: Alexey Charkov <alchark@flipper.net>
+Date: Tue, 15 Dec 2026 16:32:26 +0400
+Subject: [PATCH net v4] net: stmmac: dwmac-rk: Stop the DMA on shutdown
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,96 +92,212 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFT v2] clk: qcom: clk-alpha-pll: Fix the rate of Zonda
- PLLs with a negative alpha
-To: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
-        Jonathan Marek <jonathan@marek.ca>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        Satya Priya Kakitapalli <quic_skakitap@quicinc.com>,
-        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-        Sashiko <sashiko-bot@kernel.org>
-References: <20261207-clk-qcom-zonda-signed-alpha-v2-1-79b8bc894007@oss.qualcomm.com>
- <621aac6f-eb74-461b-afe3-092950b4617d@oss.qualcomm.com>
- <wznsbx5rpqyidsnfespfkhrbmwcgu2jdrfqskathrlx66dkunl@m5kducjqfpg6>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <wznsbx5rpqyidsnfespfkhrbmwcgu2jdrfqskathrlx66dkunl@m5kducjqfpg6>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0OSBTYWx0ZWRfX/gZNKnRxNPxJ
- Ab5v94X72CErHHaJJUj+f9X0NY8qtxsRB+/o5Yr6WKl7EQjfQgXjsABw3thw/ic1yE3veFJKByN
- Rtwa3QnSorTnGkTahBoIVguKfwO4YFY=
-X-Authority-Analysis: v=2.4 cv=W8atxhWk c=1 sm=1 tr=0 ts=6b213233 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=c92rfblmAAAA:8 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=UwdpKx-fOaSEFqaQeXcA:9
- a=QEXdDO2ut3YA:10 a=dawVfQjAaf238kedN5IG:22 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-ORIG-GUID: fsG0TEVywYV-LxSuXTn9_TsVh7OlUhpU
-X-Proofpoint-GUID: fsG0TEVywYV-LxSuXTn9_TsVh7OlUhpU
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0OSBTYWx0ZWRfX2LDHaSxaC+aj
- jAyvgFQ7rPvFfnhpJKB+ufA5yDhIRkdnlqjB7Whh+WqV/BzVHl010wgAcinYjdyJKuCH4B4qLnI
- sac50aXdj/xnw5KIDWwFUdpdcyZEoz9MxEgx8mGycwV9Ov8YClQTxpEJApdiwrW4kkP5aIjeE9R
- 25l44ngYWtEuTsiOccQNSN+IRKvW4MAAsQz9SuX87aeTlcbi/8AfcBwGGpfnaZDZ+fQ3JjJ9aR8
- n9LBYN4TFChmgnVrgtUdmy+ggv4pkJm02srBd2H0BjoGKt2/NlG1yNpBvj/5kji1BivDI2mJso0
- kl1zp2+UNHAI0ZH8lebTw7KDiKyvWZrAedRZlK2vU0gJWvkrTZo3eyrwAjO4cmjFM7ILNTxaN+A
- JrYzAq7I6PF/pDhCTvvQMv5Q4sv674RvVicLJdcAhhDsh+k6e44j3gCo/RMVLpsazL+Cyg/ZJIZ
- FHrcpGjknLLLG2G3+JA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0
- adultscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150049
+Message-Id: <20261215-rk-dwmac-shutdown-v4-1-4e05195c1c07@flipper.net>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NywrCMBAF0F8pWRuZSWqkrvwPcdGkExsfbUn6U
+ KT/bqwIisXlHe6ce2eBvKPANsmdeepdcHUVQ7pImCnz6kDcFTEzAUKhgIz7Ey+GS254KLu2qIe
+ KS21ySAGMXSGLf40n666TuWMVtWz/OoZOH8m0T+1ZK11oa3+blnucyn9GeuTICZRWEjNVSLu1Z
+ 9c05JfvhV58GAhzhojGGoUhK/NsrdJfQ34aOGfIaACllqSxoDV9G+M4PgDZkXhLUwEAAA==
+X-Change-ID: 20261209-rk-dwmac-shutdown-3bca0400cf51
+To: Heiko Stuebner <heiko@sntech.de>, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Roger Chen <roger.chen@rock-chips.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, stable@vger.kernel.org, 
+ Alexey Charkov <alchark@flipper.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8121; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=01XVIHPVCEDTCaXww0Dxp/5mG9vMvQ4CGpH7dw8CEbM=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWQrGsdL6p+VsJl+7OSiz90VtpFsmyblFaSv3W2j/jbI4
+ 3XXUtdJHRNZGMS4GCzFFFnmfltiO9WIb9YuD4+vMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
+ oZGOsY4RAxenAEw1gzzD/2De5GydSpEHxk8e/Tc88Wkvr+iG9s+KOv+141tu89cFRDMyrHDuEMi
+ qiZSI8MvyuF5ZluSRIyHVV7lTQOv7vAhuh7XcAA==
+X-Developer-Key: i=alchark@flipper.net; a=openpgp;
+ fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 
-On 12/14/26 10:47 PM, Abel Vesa wrote:
-> On 26-12-14 15:33:11, Konrad Dybcio wrote:
->> On 12/7/26 1:12 PM, Abel Vesa wrote:
->>> The alpha value of the Zonda and Regera PLLs is a signed fraction.
->>> clk_zonda_pll_set_rate() accounts for that by programming L one higher
->>> whenever the alpha value has its MSB set, but both PLL types use
->>> clk_trion_pll_recalc_rate(), which takes the alpha value as unsigned.
->>> For such a configuration, the rate reported to the clock framework, and
->>> so to all the children of the PLL, is higher than the actual one by the
->>> parent rate.
->>>
->>> Add a recalc_rate operation for these PLLs that takes the sign of the
->>> alpha value into account. Use the alpha width of the PLL to find the
->>> sign bit, so that this also covers the Zonda OLE PLLs with a 28-bit
->>> alpha value, which share the Zonda ops.
->>>
->>> Fixes: f21b6bfecc27 ("clk: qcom: clk-alpha-pll: add support for zonda pll")
->>> Fixes: 0c31f6a3ab7f ("clk: qcom: clk-alpha-pll: Add support for Regera PLL ops")
->>> Cc: stable@vger.kernel.org
->>> Reported-by: Sashiko <sashiko-bot@kernel.org>
->>> Closes: https://sashiko.dev/#/bug/linux-17339f1f-7afb-40a5-96cd-70361917e0f2
->>> Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
->>> ---
->>> Tested on the X1E80100 CRD, which boots without new warnings, but does
->>> not exercise this change: the registers of gpu_cc_pll0 read as zero
->>> while the GX domain is off, so its rate is reported as 0 either way.
->>
->> You should be able to test that on an x13s if you have one
->> (camcc pll2)
-> 
-> Already tried.
-> 
-> The OV5675 uses mclk at 19.2 MHz, which comes straight from TCXO.
-> 
-> For camcc pll2 to be used, it would need a different sensor.
+Stop the DMA on shutdown, so that it no longer writes to memory once
+kexec hands that memory to the next kernel. The Rockchip glue driver has
+no .shutdown callback and nothing else on the platform bus stops the
+controller: received frames otherwise keep landing in buffers the old
+kernel had posted, until the next kernel probes the device and resets
+it. Put the shutdown logic in the stmmac core, behind a platform
+wrapper, so that the other glue drivers can adopt it as they get tested.
 
-Get crafty ;)
+Don't rely on userspace taking the interface down first: "kexec -e" from
+kexec-tools does, unless given --no-ifdown, but "systemctl kexec" issues
+the reboot syscall itself since systemd v261, as do initramfs loaders.
+On an RK3576 board with the link up and LAN traffic flowing, the next
+kernel then fails to unpack its initramfs ("ZSTD-compressed data is
+corrupt") or oopses later, with frames sent after the handover found in
+its memory.
 
-- F(19200000, P_BI_TCXO, 1, 0, 0),
-+ F(19200000, P_CAMCC_PLL2_OUT_EARLY, 10, 1, 5),
+Stop only the queues, the DMA and the MAC, as suspend does, and leave
+the PHY alone: closing the interface would detach the PHY and assert its
+reset, cutting off Wake-on-LAN through the PHY on power-off.
 
-Konrad
+Cc: stable@vger.kernel.org
+Fixes: 7ad269ea1a2b ("GMAC: add driver for Rockchip RK3288 SoCs integrated GMAC")
+Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Signed-off-by: Alexey Charkov <alchark@flipper.net>
+---
+Testing: on an RK3576 board. To make the problem visible, kexec with
+--no-ifdown while another host sends frames to an unused unicast address
+and the old kernel's interface is in promiscuous mode, then scan the new
+kernel's RAM through /proc/kcore for frames sent after the old kernel
+printed "Bye!". Without the fix, the next kernel failed to unpack its
+initramfs, hung before mounting the root filesystem or oopsed, and the
+scan found such frames in pages the old receive ring had posted. With
+it, 5 of 5 kexecs booted with no such frames.
+
+As after stmmac_suspend(), the interface stays up with NAPI disabled, so
+a dev_close() after shutdown would disable NAPI a second time and never
+return. Nothing in the shutdown path closes it at that point.
+
+The other platform glue drivers will follow through net-next, once this
+reaches it.
+---
+Changes in v4:
+- Stop only the queues, the DMA and the MAC in a new stmmac_shutdown(),
+  leaving the PHY alone instead of closing the interface, which drops
+  the Wake-on-LAN and adapter reset handling (Maxime)
+- Link to v3: https://patch.msgid.link/20261211-rk-dwmac-shutdown-v3-1-0e4fe3cf0bbe@flipper.net
+
+Changes in v3:
+- Use the helper in dwmac-rk only, leaving the other glue drivers to a
+  follow-up through net-next (Maxime)
+- Point Fixes: back at the dwmac-rk driver
+- Leave an interface alone on power-off when its PHY handles
+  Wake-on-LAN too, and check for that under RTNL (Sashiko)
+- Drop a pending adapter reset on shutdown (Sashiko)
+- Mention "systemctl kexec" in the commit message, as systemd issues the
+  reboot syscall itself since v261
+- Link to v2: https://patch.msgid.link/20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net
+
+Changes in v2:
+- Move the shutdown hook into a stmmac_pltfr_shutdown() helper and use
+  it in every platform glue driver, calling it from the dwmac-sun8i
+  shutdown callback too (Maxime)
+- Leave an interface armed for Wake-on-LAN alone on power-off
+- Point Fixes: at the original driver, which every platform glue
+  inherits the problem from
+- Link to v1: https://patch.msgid.link/20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net
+---
+ drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c     |  1 +
+ drivers/net/ethernet/stmicro/stmmac/stmmac.h       |  1 +
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 26 ++++++++++++++++++++++
+ .../net/ethernet/stmicro/stmmac/stmmac_platform.c  | 12 ++++++++++
+ .../net/ethernet/stmicro/stmmac/stmmac_platform.h  |  1 +
+ 5 files changed, 41 insertions(+)
+
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+index 051f338bb71f..dfe87c2461bc 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+@@ -1810,6 +1810,7 @@ MODULE_DEVICE_TABLE(of, rk_gmac_dwmac_match);
+ 
+ static struct platform_driver rk_gmac_dwmac_driver = {
+ 	.probe  = rk_gmac_probe,
++	.shutdown = stmmac_pltfr_shutdown,
+ 	.driver = {
+ 		.name           = "rk_gmac-dwmac",
+ 		.pm		= &stmmac_simple_pm_ops,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+index db5d144adbc9..740aedf29fe2 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+@@ -424,6 +424,7 @@ void stmmac_xdp_release(struct net_device *dev);
+ int stmmac_get_phy_intf_sel(phy_interface_t interface);
+ int stmmac_resume(struct device *dev);
+ int stmmac_suspend(struct device *dev);
++void stmmac_shutdown(struct device *dev);
+ void stmmac_dvr_remove(struct device *dev);
+ int stmmac_dvr_probe(struct device *device,
+ 		     struct plat_stmmacenet_data *plat_dat,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 033e1a1bd3b6..f02f1c400306 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -8533,6 +8533,32 @@ int stmmac_suspend(struct device *dev)
+ }
+ EXPORT_SYMBOL_GPL(stmmac_suspend);
+ 
++/**
++ * stmmac_shutdown - stop the DMA on shutdown
++ * @dev: device pointer
++ * Description: Stops the DMA, so that it no longer writes to memory once
++ * kexec hands it to the next kernel. Leaves the PHY alone.
++ */
++void stmmac_shutdown(struct device *dev)
++{
++	struct net_device *ndev = dev_get_drvdata(dev);
++	struct stmmac_priv *priv = netdev_priv(ndev);
++
++	rtnl_lock();
++	netif_device_detach(ndev);
++
++	if (netif_running(ndev)) {
++		mutex_lock(&priv->lock);
++		stmmac_disable_all_queues(priv);
++		stmmac_stop_all_dma(priv);
++		stmmac_mac_set(priv, priv->ioaddr, false);
++		mutex_unlock(&priv->lock);
++	}
++
++	rtnl_unlock();
++}
++EXPORT_SYMBOL_GPL(stmmac_shutdown);
++
+ static void stmmac_reset_rx_queue(struct stmmac_priv *priv, u32 queue)
+ {
+ 	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+index fc5c62b77588..b5cc3121de0c 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+@@ -913,6 +913,18 @@ void stmmac_pltfr_remove(struct platform_device *pdev)
+ }
+ EXPORT_SYMBOL_GPL(stmmac_pltfr_remove);
+ 
++/**
++ * stmmac_pltfr_shutdown - stop the DMA on shutdown
++ * @pdev: pointer to the platform device
++ * Description: Stops the DMA, so that it no longer writes to memory once
++ * kexec hands it to the next kernel.
++ */
++void stmmac_pltfr_shutdown(struct platform_device *pdev)
++{
++	stmmac_shutdown(&pdev->dev);
++}
++EXPORT_SYMBOL_GPL(stmmac_pltfr_shutdown);
++
+ static int stmmac_bus_clks_config(struct stmmac_priv *priv, bool enabled)
+ {
+ 	struct plat_stmmacenet_data *plat_dat = priv->plat;
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
+index 6e6561e29d6e..6da0f0d403d8 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
+@@ -27,6 +27,7 @@ int devm_stmmac_pltfr_probe(struct platform_device *pdev,
+ 			    struct plat_stmmacenet_data *plat,
+ 			    struct stmmac_resources *res);
+ void stmmac_pltfr_remove(struct platform_device *pdev);
++void stmmac_pltfr_shutdown(struct platform_device *pdev);
+ extern const struct dev_pm_ops stmmac_pltfr_pm_ops;
+ 
+ static inline void *get_stmmac_bsp_priv(struct device *dev)
+
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261209-rk-dwmac-shutdown-3bca0400cf51
+
+Best regards,
+--  
+Alexey Charkov <alchark@flipper.net>
+
