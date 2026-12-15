@@ -1,47 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340979;
-	b=j+fMDru8qnh0AvvTr+1bJE0718r6x0I8JTOQZs4v5rSlwjhIHJEIfA/ZG94z5hfDJQhI
-	 c1sgS3BbSCa1VYLl1XIlcyJdYKEgcBfzsRqS88SGJISvO4WOuOtBsPNjBMnkPSsZNdNvv
-	 Hv9uWRsudbadEpVrjnrhtAQt2Arq15Uq6Gzza5310Jdl8I5IxPIpkNoMFNmlLSI3+gfWy
-	 35bGNYev4MCabnf5PycUC3pdPeFImHyuF1Gp3WjL2Z17UBK85MvQhAGfBVI0Xv3MhsgIt
-	 FSmgk667PJ76c6jtkPh0FVFLRC1r/GgW07wLs/zAv41GpQSN7UvIeEDPvGDImeZfQ3Q==
+	t=1797341193;
+	b=Lt3B4EH6vHAL7c5MwGzw1EPlyMPCvIcZmRcvrXREtd9sfT79QpUYaxDTJD190UUrSHK0
+	 P4bvD9UFME3NZvDwIqiMRkhslstT205uYKQrjMC0TuKYm3mMYXmB28tHaqsBVb4mavFG3
+	 dv78E6Aa1azxIoGZJ7JtGwiEF+cEmcYxKELu2GdUwmnw7I7JhcNWTpC+bRouEjvCZD8jm
+	 inDKx9y0a4m7EQThTN9RTDmTlBAaUVg3FvvZ3X5UHH040SSIKWqtTlTTU1Mz9viq8O3i8
+	 UcvuC3khVkWwDWy2COxvdMLSbMfQUt+eYNPALpk/82IWfSX/EU3ZLNJJv0lBLzYjrEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340979;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Zz1RdaT6iw6GDa68dEL6/JwryP3OM44vl3+/Im1qu1o=;
-	b=OcqrXYCH4qavyVZ8vvexPQB/kXoQLCWJe/p+12RcT9FvcX/31EqjgQLvs1Es69b1dWw0
-	 5NTxzGS/ky0HKHqXEYcY2LGkEzhKFzAm/YIm7eJLp2u2AIUqjnxiPii8HdqeYtA/zRgdd
-	 zkkIGxqXD23B2F50CZxRXqqwtQs0CW/1vXcPN2Q6BSLRicyQzA7EAAQnj67ZmIGdjM4Yv
-	 af6NjBipqwfTCZ55whJy7wRUAy9uqEqv+OrkejH7ORgKCN5yhDbPPn6mRJwF0FSmvROP0
-	 Q07fkJwH2ZJLIdT1lPzVIA8e+SBSOyuvXFl5edbtSgpb359PUQXIunNAGH/0oFhZjSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341193;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=7kpnUZhDKXMWhz1E2pHN5KDRYjmLQV7ttbwGWbHuIKw=;
+	b=0nD4cmpM5WKdB5XeLzNkLvUCIAqBbPmGo0kBoW10hI6QooENV3WTmcu9PV61FwFMutHc
+	 TuKMWoLMKQI2ph7I7RcflDjMIoGobcKYTFYxVk2xS+oLXnDMuTsyF4MB8OfgTgCe00Eap
+	 CmpUD+EmpnBBdmcou9ACstWhku84X9DXvGIrXQsBBHAepy23q4qdPVjJ5h8Zpn2ECGwQT
+	 Km8uBVoikmnljRRzLNJ/xjYaVOfyq7QAbfja7DmLa1zhE5knWrrFjswnyRer2tvlYFghH
+	 cKYa5a0LZyO44EWV1xoUZEE3eBQmPIBmCf529OzYQ81mIWmQMFoSBUDoz6BsKRdwAEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUACpSJ8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LLq2QuRH;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB51A606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:22:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87BAF606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:26:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87BAF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sUACpSJ8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BBAA1F01564;
-	Tue, 15 Dec 2026 13:22:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340979;
-	bh=Zz1RdaT6iw6GDa68dEL6/JwryP3OM44vl3+/Im1qu1o=;
-	h=Subject:To:Cc:From:Date;
-	b=sUACpSJ8UPwJJJPn5jdqRlYD8UX/GK8j3LRPmhGpsLWk06zXXSDN6SyRApOUnemW8
-	 RLq1xk6F0P/Dx54wb/x20osYX0/AN7yt1kPYAI+8+osO2tJED0gNSOCI/Tp5CySr7D
-	 ftoJbe5ksvDwnzVlhMO/hkyt+p17nVbZFIa8cZRg=
-Subject: FAILED: patch "[PATCH] hwmon: (gpd-fan) Allow forcing the Duo board quirk" failed to apply to 6.18-stable tree
-To: cryolitia@uniontech.com,linux@roeck-us.net,shymega@shymega.org.uk
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:19:39 +0100
-Message-ID: <2026121539-raffle-maternity-b761@gregkh>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=LLq2QuRH
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0Dbj604830;
+	Tue, 15 Dec 2026 13:26:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=7kpnUZ
+	hDKXMWhz1E2pHN5KDRYjmLQV7ttbwGWbHuIKw=; b=LLq2QuRHu2weS4AaDcs2aw
+	Hx4cjHk56eqVmC3dQvr7X1umsYb/rcIeJpntFZYLoGJaPhwCZosHv7TFSsJU6Fgd
+	ywl6b/KgkzgWpEfgSDJsUkXEuBTfWao7JA8bhfz4BaIxj5Qz+8gv2vPlsiDOL914
+	DvVpldJXPGnapCGnDWRt6Ro2BkwUgd2+8u1BQ9vD1oSOH5j2XZESLGqd9hNfXMbn
+	IPlOY+8Kk7Cu5jjXIyYn5WgM0Ve+G8Di4I2w1yvjr1JBZrq8uti09H5fMM1vf5V+
+	jtMFwudFuLzhu7RCsQbJcO1QQrgLO5i0A69AFD7ScO9RI0KFrPy8B/vegfL/N82A
+	==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfw7gmg-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 13:26:09 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4RF62507256;
+	Tue, 15 Dec 2026 13:26:09 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhk9yh9sh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 13:26:08 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFDQ6LF24838856
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 13:26:07 GMT
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id AF90358059;
+	Tue, 15 Dec 2026 13:26:06 +0000 (GMT)
+Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B7D9558058;
+	Tue, 15 Dec 2026 13:25:58 +0000 (GMT)
+Received: from [9.43.33.217] (unknown [9.43.33.217])
+	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 13:25:58 +0000 (GMT)
+Message-ID: <c50c866c-167a-489b-8f1c-c8fefe3476af@linux.ibm.com>
+Date: Tue, 15 Dec 2026 18:55:56 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,64 +86,201 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 0/4] powerpc/kdump: Support high crashkernel
+ reservation
+To: Mukesh Pilaniya <mpilaniy@redhat.com>, linuxppc-dev@lists.ozlabs.org,
+        maddy@linux.ibm.com, mpe@ellerman.id.au, ritesh.list@gmail.com
+Cc: npiggin@gmail.com, chleroy@kernel.org, shivangu@linux.ibm.com,
+        hbathini@linux.ibm.com, mahesh@linux.ibm.com, adityag@linux.ibm.com,
+        venkat88@linux.ibm.com, stable@vger.kernel.org, haren@linux.ibm.com,
+        kexec@lists.infradead.org, baoquan.he@linux.dev, pratyush@kernel.org,
+        akpm@linux-foundation.org
+References: <20261214083544.156366-1-sourabhjain@linux.ibm.com>
+ <d853ad68-cf18-4d94-89a2-d1a137a6693d@redhat.com>
+Content-Language: en-US
+From: Sourabh Jain <sourabhjain@linux.ibm.com>
+In-Reply-To: <d853ad68-cf18-4d94-89a2-d1a137a6693d@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b213ff2 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=Q9gjguzfAAAA:8
+ a=JfrnYn6hAAAA:8 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=92T6KlIqAAAA:8
+ a=3KkEyyzgXh61swlaBO0A:9 a=lqcHg5cX4UMA:10 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=fRmZstU1dMpfLDatDf21:22 a=1CNFftbPRP8L7MoqJWF3:22
+ a=dAVT6Dem0QRoua7Y0Xd5:22
+X-Proofpoint-ORIG-GUID: -WV_n76a3aXG6KoVa-KN-jTIsa7Z82hs
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MSBTYWx0ZWRfX1fW3s+tsFOVA
+ RjogFqyQyE5zMBvPP8Hqoe3VwMmRJc8RPaFhpMUR9XUi42BBqW8nGjFRiAsZgLdd1KgX6dEqRPI
+ +wTYW/Rfn8GaBKi/7kUrOIUfOk5Sn7M=
+X-Proofpoint-GUID: RncjyLDuTSeU0SkEgLSM3KYlLQshZOXI
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MSBTYWx0ZWRfX72TjpVmlVgOY
+ LTs5F2sFpbqb/AVbh2N+0wYZX5YmF3dEuErnxiGZgrzCESP0PpitWu4w4MVzXcIOntLfDVw+EPI
+ 1FJ/I8szFxe63DKdcIqA5esOmDCiEb+5PlLrYKjk0PAsIyJWLl4rQZMDFtGhJvNV/mrt9K8RYyP
+ 6RRw9MiOGOHZa6sb3r3n1U05amxTVaY1kFtZOLM58IUBRa1l4jMbV5BRKMLMR6M1VlK89EEmidw
+ 4aIub2BwgYELNifDmRXB3xJE5JGFLpR+c/3JV6GNYdyct6OcJklFT0r8BmqDXvoPDwuN8kiF4Gm
+ ySHS4TR9XeM1IvYe01C7OKlZKI1kNoL5CXwKylFNDBVGyYq02TCVFDRvlO3LeGHlkAFqF7J7zv4
+ k59UezMuJOyqCGmm0J5cZGJz8PK0Spez/2SJFLgel/eH1f9BOO7SpNG0yPqtIebv5BoxqeWoOtP
+ 2sCZ2ACMbFJCLRa3gMA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150051
+
+Hi Mukesh,
+
+On 15/12/26 11:49, Mukesh Pilaniya wrote:
+> Hi Sourabh,
+>
+> On 14/12/26 2:05 pm, Sourabh Jain wrote:
+>>   Content preview:  Add support for reserving crashkernel memory in higher address
+>>      ranges using the crashkernel=xxM,high command-line option. With this feature,
+>>      most of the crashkernel memory for kdump is reserved in high memory regions,
+>>      while only a small portion (64 MB) is reserved in low memory for RTAS usage.
+>>      This helps free up low memo [...]
+>>   
+>>   Content analysis details:   (-2.6 points, 5.0 required)
+>>   
+>>    pts rule name              description
+>>   ---- ---------------------- --------------------------------------------------
+>>   -0.0 SPF_PASS               SPF: sender matches SPF record
+>>    0.0 SPF_HELO_NONE          SPF: HELO does not publish an SPF Record
+>>   -0.1 DKIM_VALID             Message has at least one valid DKIM or DK signature
+>>    0.1 DKIM_SIGNED            Message has a DKIM or DK signature, not necessarily valid
+>>   -1.9 BAYES_00               BODY: Bayes spam probability is 0 to 1%
+>>                               [score: 0.0000]
+>>   -0.7 RCVD_IN_DNSWL_LOW      RBL: Sender listed at https://www.dnswl.org/, low
+>>                               trust
+>>                               [148.163.158.5 listed in list.dnswl.org]
+>>   -0.0 DMARC_PASS             DMARC pass policy
+>>    0.0 RCVD_IN_MSPIKE_H5      RBL: Excellent reputation (+5)
+>>                               [148.163.158.5 listed in wl.mailspike.net]
+>>    0.0 RCVD_IN_MSPIKE_WL      Mailspike good senders
+>> X-BeenThere: kexec@lists.infradead.org
+>> X-Mailman-Version: 2.1.34
+>> Precedence: list
+>> List-Id: <kexec.lists.infradead.org>
+>> List-Unsubscribe: <http://lists.infradead.org/mailman/options/kexec>,
+>>   <mailto:kexec-request@lists.infradead.org?subject=unsubscribe>
+>> List-Archive: <http://lists.infradead.org/pipermail/kexec/>
+>> List-Post: <mailto:kexec@lists.infradead.org>
+>> List-Help: <mailto:kexec-request@lists.infradead.org?subject=help>
+>> List-Subscribe: <http://lists.infradead.org/mailman/listinfo/kexec>,
+>>   <mailto:kexec-request@lists.infradead.org?subject=subscribe>
+>> Sender: "kexec" <kexec-bounces@lists.infradead.org>
+>> Errors-To: kexec-bounces+mpilaniy=redhat.com@lists.infradead.org
+[...]
+>>
+>> Add support for reserving crashkernel memory in higher address ranges
+>> using the crashkernel=xxM,high command-line option.
+>>
+>> With this feature, most of the crashkernel memory for kdump is reserved
+>> in high memory regions, while only a small portion (64 MB) is reserved
+>> in low memory for RTAS usage. This helps free up low memory for other
+>> components that require allocations in that region.
+>>
+>> For example, if crashkernel=2G,high is specified, the kernel reserves
+>> 2 GB of crashkernel memory near the end of system RAM and an additional
+>> 64 MB of low memory (below 1 GB) for RTAS to function properly.
+>>
+>> Currently, this feature is supported only on PPC64 systems with:
+>> - 64-bit RTAS support
+>> - Radix MMU enabled
+>>
+>> HASH MMU is currently not supported because kexec segments are loaded
+>> into higher memory by default when using high crashkernel reservation,
+>> and HASH MMU does not support booting kernels loaded at higher memory
+>> addresses.
+>>
+>> To support this feature:
+>>
+>> - CPU feature discovery is moved before crashkernel reservation so the
+>>    MMU type is known before selecting crashkernel regions. (Patch 01/04)
+>> - RTAS argument handling, allowing RTAS to correctly return to kernel
+>>    addresses above 4 GB. (Patch 02/04)
+>>
+>> This patch series leverages the new firmware capability property
+>> ("ibm,rtas-64-capable") to enable 64-bit RTAS support and significantly
+>> changes RTAS call handling. Feedback is requested, particularly on the
+>> overall approach and implementation of the 64-bit RTAS support.
+>>
+>> - The approach used for enabling 64-bit RTAS support
+>> - The handling and conversion of RTAS arguments for 64-bit RTAS calls
+>> - The RTAS call flow and MSR handling in 64-bit mode
+>>
+>> The new DT property "ibm,rtas-64-capable" is currently not described in
+[...]
+>> PAPR.
+>>
+>> Changelog:
+>> ----------
+>> v4:
+>> - Do not introduce a new device tree property, linux,rtas-64.
+>>    ibm,rtas-64-capable property is sufficient. (02/04 – Haren)
+>> - Update the comment to clarify that the first memory block
+>>    added is usable memory. (03/04 - Haren)
+>> - Rebase the series on top of v7.4-rc7.
+> Sashiko has flagged several issues. I haven't had a chance to go through
+> all of them yet, but some appear to be legitimate, could you please take
+> a look?
+
+Yes I will go through the reported issues and will address them in them
+in the next version.
+
+Thanks,
+Sourabh Jain
 
 
-The patch below does not apply to the 6.18-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
-
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
-git checkout FETCH_HEAD
-git cherry-pick -x 9f86f7570d6ea8c493b01521cb75e509972eb3a3
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121539-raffle-maternity-b761@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 9f86f7570d6ea8c493b01521cb75e509972eb3a3 Mon Sep 17 00:00:00 2001
-From: Cryolitia PukNgae <cryolitia@uniontech.com>
-Date: Thu, 10 Dec 2026 15:18:41 +0800
-Subject: [PATCH] hwmon: (gpd-fan) Allow forcing the Duo board quirk
-
-The GPD Duo board data is not listed in gpd_module_drvdata, so the
-gpd_fan_board parameter cannot select its quirk explicitly.
-
-Add the missing entry.
-
-Reported-by: Dom Rodriguez <shymega@shymega.org.uk>
-Fixes: 0ab88e239439 ("hwmon: add GPD devices sensor driver")
-Cc: stable@vger.kernel.org
-Link: https://github.com/Cryolitia/gpd-fan-driver/issues/27
-Signed-off-by: Cryolitia PukNgae <cryolitia@uniontech.com>
-Link: https://patch.msgid.link/20261210-gpd-v1-1-299f1027eeec@uniontech.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-
-diff --git a/drivers/hwmon/gpd-fan.c b/drivers/hwmon/gpd-fan.c
-index 547d6d0bff54..ea9b51a053b6 100644
---- a/drivers/hwmon/gpd-fan.c
-+++ b/drivers/hwmon/gpd-fan.c
-@@ -244,7 +244,8 @@ static const struct dmi_system_id dmi_table[] = {
- };
- 
- static const struct gpd_fan_drvdata *gpd_module_drvdata[] = {
--	&gpd_win_mini_drvdata, &gpd_win4_drvdata, &gpd_wm2_drvdata, &gpd_mpc2_drvdata, NULL
-+	&gpd_win_mini_drvdata, &gpd_win4_drvdata, &gpd_wm2_drvdata,
-+	&gpd_mpc2_drvdata, &gpd_duo_drvdata, NULL
- };
- 
- // Helper functions to handle EC read/write
+>
+>> v3:
+>> https://lore.kernel.org/all/20260824081202.264913-1-sourabhjain@linux.ibm.com/
+>> - Fix minor format issues 1/4
+>> - Handle the kexec where prom_init() is not called 2/4
+>> - Single API to find high crash kernel support 4/4
+>>
+>> v2:
+>> https://lore.kernel.org/all/20260708143357.673251-1-sourabhjain@linux.ibm.com/
+>> - Detect 64-bit RTAS capability using "ibm,rtas-64-capable" instead of
+>>    relying on instantiate-rtas-64 failure handling
+>> - Add proper 64-bit RTAS argument structure conversion and return value
+>>    handling
+>> - Add dedicated 64-bit RTAS entry path
+>> - Read the actual "linux,rtas-64" DT property value instead of checking
+>>    only property presence
+>> - Simplify rtas_64 initialization and tracking
+>>
+>> v1:
+>> https://lore.kernel.org/all/20251027151338.819957-1-sourabhjain@linux.ibm.com/
+>>
+>> Sourabh Jain (4):
+>>    powerpc/mmu: do MMU type discovery before crashkernel reservation
+>>    powerpc/rtas: Add support for 64-bit RTAS
+>>    powerpc/kdump: consider high crashkernel memory if enabled
+>>    powerpc/kdump: add support for high crashkernel reservation
+>>
+>>   arch/powerpc/include/asm/book3s/64/mmu.h |  1 +
+>>   arch/powerpc/include/asm/crash_reserve.h |  6 +++
+>>   arch/powerpc/include/asm/kexec.h         |  1 +
+>>   arch/powerpc/include/asm/mmu.h           |  1 +
+>>   arch/powerpc/include/asm/rtas-types.h    |  8 ++++
+>>   arch/powerpc/include/asm/rtas.h          | 10 +++++
+>>   arch/powerpc/kernel/prom.c               | 29 ++++++++------
+>>   arch/powerpc/kernel/prom_init.c          | 17 ++++++--
+>>   arch/powerpc/kernel/rtas.c               | 48 ++++++++++++++++++++--
+>>   arch/powerpc/kernel/rtas_entry.S         | 17 +++++++-
+>>   arch/powerpc/kexec/core.c                | 51 ++++++++++++++++++------
+>>   arch/powerpc/kexec/elf_64.c              | 10 +++--
+>>   arch/powerpc/kexec/file_load_64.c        |  5 ++-
+>>   arch/powerpc/kexec/ranges.c              | 22 +++++++---
+>>   arch/powerpc/mm/init_64.c                | 26 +++++++-----
+>>   15 files changed, 200 insertions(+), 52 deletions(-)
+>>
 
