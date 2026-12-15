@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358974;
-	b=EhPrb3KXj+v6qdJv/jrd+5Mx2X+0qwg0NvleiyS9OeMiwAQkjYXHlYOcJvSYEhYOEPsv
-	 qKKE6Ld3B2kHJC5ifKlCAiMjgKRSSqNxufK/q/ghUVN2HuHoHzwGL9mLKxJYaArWfrOKL
-	 +XI8/N1oe02E9DJHW2lfqCE/MzZEw3d5Wa0ZHZQFt79g6wzf8+zD/68n8ajASKPRDH1DF
-	 X/u31QbjlzHIhORzNB7y+urEbkiTX+pE2CNsJMTBpOdHoTZNgHBFRaEkx2PIUxS2NWaV1
-	 B0KZ9XMuodizrNdkNAV3GomRvrSElfd/kuRywma0Y0CW5puHPyO/Atvrh7g9tnMsdzQ==
+	t=1797359053;
+	b=OpkefCExaKLW342vI0tKm6dgGPGCMBUL96gYH+xUWC/19zajLseWYQbZfjcFMDCn9Bs4
+	 OsJw7MnqTXQq5uOKmNV6xvDkqeadC2D/9TCH2LXy2XcV3Ns0Grtp0w3XybGzJ+5vFALGF
+	 lborZqOVLwlp75SEMxSKq7BuOjnAR4IM4QoT/PUtFJb6cUHRbXMYogL3LkyRV5I/HzPah
+	 v5j7anCQOxouFwD1Rk9EMW3BOoczbHiR7uMQ8q5COoBi6dLho1hdTdxLiH934I8BAm83i
+	 wRl1xCPBauz7sEh2CHDPPSnJ6M8fvETAI+rlIbhF0ju9bhFvvJpgrWna5q16Ky29oWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359053;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=mtAYNXr9V5wnhUBr7NpIrTOsEu1HPPlnz68Buca8Bv4=;
-	b=BkhxUTfw4a0iEkHdsOvPq769rEL7rCWDQBOlV5PVzwuNXn0K+eUwagTQpwELF6IgmXP6
-	 KQ+MI8OKHUdei4S0rZL8dNfZI234BDF2Ew52kAX95AWw86rmpk1NmwL0yrE1PfiF6pK6o
-	 KiC6qKvz1vyh618aIutRiWhHQheO+pyOgedguYG05UNpD2pLZdB92PKEeVA0ydfWqdzPF
-	 17a5BnNuF6VZd5vuERMS+31T370pKTuOPBMMd7zYHw/CB06YYyTeD4ynGZ+Laj7XYBTRI
-	 lgMDDp8vfCCH3RRKaOF2/J3x7awaD+XS1vwEh9J0GsmeI8EjnEvEM4SKuEQqiJ+EdaA==
+	bh=uxLsRRgG0QXxAtsJHgSzzqagp2RqtAeBGqNTgL8xDtA=;
+	b=bdYI54yZxmm+MHcrWsY4kfeIzQOXDZInMBAEGoisy9jBkJoB/fQNhFT9kQuVk/u5KUS4
+	 PvOBSSeDrzo8Z2Qn8qWbdV+gEPLGm9b5W4drEuP97CDe9eKVQjGnBOwfH+PKy5S08OpWu
+	 kMZWK42l7fSAFLkvwOTbHBfj4R+/eRdwa0XjmlHIfHyr7MesRuTuUaoW+JVSn9QGzmmyl
+	 6COWPpBL+GgyZFiWDgEAli7R4M5QEAUmSqtv5MYgKwfwEgxDDsBY8QzolQQtUsL0WgURg
+	 BqfqAuuFhcsHWd7zYSEo+zznQ1ZBrAMbq9OeFXh9WkLEtP0ecs9G6dZAzAucPAfa7Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POK5ir3+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+4Pi7nk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B3DC606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70123606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:24:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=POK5ir3+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 806511F00936;
-	Tue, 15 Dec 2026 18:22:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+4Pi7nk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A6CD1F00936;
+	Tue, 15 Dec 2026 18:24:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797358974;
-	bh=mtAYNXr9V5wnhUBr7NpIrTOsEu1HPPlnz68Buca8Bv4=;
+	s=k20260515; t=1797359053;
+	bh=uxLsRRgG0QXxAtsJHgSzzqagp2RqtAeBGqNTgL8xDtA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=POK5ir3+/cEBA//Vu3BvOSpNE+7VHjRgWw3IQfGPaTWwFH5nRRCcufTtPvIZQ+zus
-	 PzJS+KWgL9UzjUlQV2HRpceq0MiSexRDKGem+7NB8qO8aabCeMU/hk3aiZMzgxkrRQ
-	 LSs8R7bbjHsUI+vOIBxc2RWaAGkQVj+ReLSHYo3Ns9pCkBLSsCnLOvW48kXTc2HgRc
-	 MN45j4Eki+ucP6bJZP9qGBdfd7PYwHjO5e5lfz5BS8Flu81cxp+6JX3f5xpL5+t8Jv
-	 +nKG/+HPbqUuprdgnMQ2JvFIqm4j4AnXrTwJJlPLJZGcxI9cq2nV4vr3NgdG8EDisp
-	 Wc5qz+6bVVicg==
+	b=c+4Pi7nkDDtlsYP4CIUgyuxqNUhVYUW2w+Z1kURWsaxISxL4OLJIjWD5HJ+j3JKSl
+	 PzGo7rJDFaZpmmwNYlzlB7qB/bo94FoMvHKHRwuRu15WebcI0O8wAiAMH9dCHVrXFv
+	 t80l0r6+CIxW0T8Z0EaTlCqiQaKs6VHXIytaw3k3dNU4MXMbU733p5VCqO1m4twoBr
+	 sp1gMkTMQSDbPeDdkkF+cWqgdJtDzlg+Nh7p920Re0vNxavBUzQg+Zeh6OGSGeTbB9
+	 Z0zZ3BYI/4jKQESf9Hsx1fHjN42rjGcIDDY/gtMh0t5KbO+/sLyUvYq6ZSFx43auF0
+	 B6v8ul7uwgqDQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Masanori Suto <suto@geek-masa.com>,
-	London grad <londongrad@gmail.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] ALSA: ua101: clamp playback packet sizes instead of rejecting UA-1000
-Date: Tue, 15 Dec 2026 13:22:52 -0500
-Message-ID: <20261215182126.1332448-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/3] Bluetooth: hci_qca: Don't use the serdev port after a failed reopen
+Date: Tue, 15 Dec 2026 13:24:09 -0500
+Message-ID: <20261215182401.1344582-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121542-erased-chevy-9ff1@gregkh>
-References: <2026121542-erased-chevy-9ff1@gregkh>
+In-Reply-To: <2026121535-tried-overtone-02d4@gregkh>
+References: <2026121535-tried-overtone-02d4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,109 +62,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Masanori Suto <suto@geek-masa.com>
+From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
 
-[ Upstream commit 322021fca80d71464fc49df9d46227383fd55845 ]
+[ Upstream commit 45e28b01e4d06282d03f08888f09722709d4b552 ]
 
-Commit 86f86e6fdedc ("ALSA: ua101: reject mismatched capture/playback
-packet sizes") rejects a device at probe time when a capture packet of
-wMaxPacketSize bytes would carry more frames than fit into a playback
-packet.  It assumed that genuine hardware declares proportional packet
-sizes, but the UA-1000 does not:
+If serdev_device_open() fails in qca_port_reopen(), qca_regulator_init()
+or the qca_setup() retry path, the port is left closed but
+HCI_UART_PROTO_READY stays set. The error reaches qca_setup(), whose
+retry loop calls serdev_device_close() again, and hci_uart_close() or
+hci_uart_unregister_device() close it once more later. The HCI core
+also calls hci_uart_flush() from hci_dev_close_sync() before
+hdev->close(), which writes to the closed port.
 
-  capture  EP 0x81: 12 ch x 4 bytes, wMaxPacketSize 720 -> 15 frames
-  playback EP 0x02: 10 ch x 4 bytes, wMaxPacketSize 560 -> 14 frames
+serdev_device_close() and serdev_device_write_flush() have no "not open"
+check. ttyport_open() clears serport->tty when it fails, so both end up
+passing NULL to the tty layer, and the runtime PM usage count is dropped
+once too often.
 
-so the UA-1000 now fails to probe with
+Keep HCI_UART_PROTO_READY in sync with the port state in hci_qca: clear
+it when the port is closed, set it only after a successful open, and
+only call serdev_device_close() when it was set. hci_uart_open() already
+treats the flag as "port is open" and reopens the port when it is
+clear, so the next power on recovers. Make hci_uart_flush() skip the
+port flush when the flag is clear, as it already does for the proto
+flush.
 
-  playback packet size 560 too small for 15 capture frames
-
-In practice the device sends about rate/8000 frames per packet at high
-speed (6 at 48 kHz, 12 at 96 kHz), which always fits the playback
-packet.
-
-The out-of-bounds write has a single source: capture_urb_complete()
-stores the received frame count in rate_feedback[], and both
-start_usb_playback() and playback_work() take their packet sizes only
-from that FIFO.  Clamp the value there to what fits into one playback
-packet, so the playback URB buffer cannot be overrun whatever the
-descriptors say, and relax the probe check to require only that one
-packet at the nominal rate fits.
-
-Tested on a UA-1000 (0582:0044): the device probes again, and playback
-and capture both work.
-
-Fixes: 86f86e6fdedc ("ALSA: ua101: reject mismatched capture/playback packet sizes")
-Cc: stable@vger.kernel.org
-Reported-by: London grad <londongrad@gmail.com>
-Closes: https://lore.kernel.org/all/CANd6Td+b6ituLFzkhvX09vricCY541fQapNOk3rTa=74zWA5LA@mail.gmail.com/
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222261
-Signed-off-by: Suto, Masanori <suto@geek-masa.com>
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Link: https://patch.msgid.link/010101a21bc150d7-627da1ea-4ebf-499d-9ae0-edf88db3e063-000000@us-west-2.amazonses.com
-[ sashal: Adjusted indentation in capture_urb_complete() to match the existing locking structure. ]
+Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Stable-dep-of: 62fd917f6d2d ("Bluetooth: hci_serdev: stop write_work before closing the port")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/usb/misc/ua101.c | 30 +++++++++++++++++++++++++-----
- 1 file changed, 25 insertions(+), 5 deletions(-)
+ drivers/bluetooth/hci_qca.c    | 33 +++++++++++++++++++++++++++------
+ drivers/bluetooth/hci_serdev.c |  6 ++++--
+ 2 files changed, 31 insertions(+), 8 deletions(-)
 
-diff --git a/sound/usb/misc/ua101.c b/sound/usb/misc/ua101.c
-index db9dd58b20322..2afef8d3eb33f 100644
---- a/sound/usb/misc/ua101.c
-+++ b/sound/usb/misc/ua101.c
-@@ -371,7 +371,7 @@ static void capture_urb_complete(struct urb *urb)
- 	struct ua101 *ua = urb->context;
- 	struct ua101_stream *stream = &ua->capture;
- 	unsigned long flags;
--	unsigned int frames, write_ptr;
-+	unsigned int frames, max_frames, write_ptr;
- 	bool do_period_elapsed;
- 	int err;
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index d977d995c0a1c..5116dfaace04d 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -1749,6 +1749,27 @@ static bool qca_wakeup(struct hci_dev *hdev)
+ 	return wakeup;
+ }
  
-@@ -403,6 +403,21 @@ static void capture_urb_complete(struct urb *urb)
- 			goto stream_stopped;
- 		}
- 
-+		/*
-+		 * The playback stream reuses this packet size, but its
-+		 * URB buffers hold only playback.max_packet_bytes.  The
-+		 * capture packet size comes from the device, so clamp it
-+		 * to what fits into one playback packet.
-+		 */
-+		max_frames = ua->playback.max_packet_bytes /
-+			     ua->playback.frame_bytes;
-+		if (unlikely(frames > max_frames)) {
-+			dev_warn_ratelimited(&ua->dev->dev,
-+					     "capture packet of %u frames clamped\n",
-+					     frames);
-+			frames = max_frames;
-+		}
-+
- 		/* append packet size to FIFO */
- 		write_ptr = ua->rate_feedback_start;
- 		add_with_wraparound(ua, &write_ptr, ua->rate_feedback_count);
-@@ -1046,12 +1061,17 @@ static int detect_usb_format(struct ua101 *ua)
- 	ua->playback.usb_pipe = usb_sndisocpipe(ua->dev, usb_endpoint_num(epd));
- 	ua->playback.max_packet_bytes = usb_endpoint_maxp(epd);
- 
--	if (ua->capture.max_packet_bytes / ua->capture.frame_bytes *
-+	/*
-+	 * capture_urb_complete() clamps the packet sizes passed to the playback
-+	 * stream to playback.max_packet_bytes, so only the nominal rate must
-+	 * fit here.  wMaxPacketSize of the capture endpoint may legitimately
-+	 * be larger (e.g. UA-1000).
++static void qca_port_close(struct hci_uart *hu)
++{
++	/* HCI_UART_PROTO_READY tracks whether the port is open, so a port
++	 * left closed by a failed qca_port_open() is not closed again by
++	 * hci_uart_close() or hci_uart_unregister_device().
 +	 */
-+	if (DIV_ROUND_UP(ua->rate, ua->packets_per_second) *
- 	    ua->playback.frame_bytes > ua->playback.max_packet_bytes) {
- 		dev_err(&ua->dev->dev,
--			"playback packet size %u too small for %u capture frames\n",
--			ua->playback.max_packet_bytes,
--			ua->capture.max_packet_bytes / ua->capture.frame_bytes);
-+			"playback packet size %u too small for %u Hz\n",
-+			ua->playback.max_packet_bytes, ua->rate);
- 		return -ENXIO;
++	if (test_and_clear_bit(HCI_UART_PROTO_READY, &hu->flags))
++		serdev_device_close(hu->serdev);
++}
++
++static int qca_port_open(struct hci_uart *hu)
++{
++	int ret;
++
++	ret = serdev_device_open(hu->serdev);
++	if (!ret)
++		set_bit(HCI_UART_PROTO_READY, &hu->flags);
++
++	return ret;
++}
++
+ static int qca_port_reopen(struct hci_uart *hu)
+ {
+ 	int ret;
+@@ -1758,8 +1779,8 @@ static int qca_port_reopen(struct hci_uart *hu)
+ 	 * Without this, we will have RTS and CTS synchronization
+ 	 * issues.
+ 	 */
+-	serdev_device_close(hu->serdev);
+-	ret = serdev_device_open(hu->serdev);
++	qca_port_close(hu);
++	ret = qca_port_open(hu);
+ 	if (ret) {
+ 		bt_dev_err(hu->hdev, "failed to open port");
+ 		return ret;
+@@ -1783,12 +1804,12 @@ static int qca_regulator_init(struct hci_uart *hu)
+ 	qcadev = serdev_device_get_drvdata(hu->serdev);
+ 
+ 	if (!qcadev->bt_power->vregs_on) {
+-		serdev_device_close(hu->serdev);
++		qca_port_close(hu);
+ 		ret = qca_regulator_enable(qcadev);
+ 		if (ret)
+ 			return ret;
+ 
+-		ret = serdev_device_open(hu->serdev);
++		ret = qca_port_open(hu);
+ 		if (ret) {
+ 			bt_dev_err(hu->hdev, "failed to open port");
+ 			return ret;
+@@ -2064,8 +2085,8 @@ static int qca_setup(struct hci_uart *hu)
+ 		if (retries < MAX_INIT_RETRIES) {
+ 			bt_dev_warn(hdev, "Retry BT power ON:%d", retries);
+ 			if (hu->serdev) {
+-				serdev_device_close(hu->serdev);
+-				ret = serdev_device_open(hu->serdev);
++				qca_port_close(hu);
++				ret = qca_port_open(hu);
+ 				if (ret) {
+ 					bt_dev_err(hdev, "failed to open port");
+ 					return ret;
+diff --git a/drivers/bluetooth/hci_serdev.c b/drivers/bluetooth/hci_serdev.c
+index 48ba017e219bc..d2c48df341996 100644
+--- a/drivers/bluetooth/hci_serdev.c
++++ b/drivers/bluetooth/hci_serdev.c
+@@ -101,11 +101,13 @@ static int hci_uart_flush(struct hci_dev *hdev)
+ 		kfree_skb(hu->tx_skb); hu->tx_skb = NULL;
  	}
+ 
++	if (!test_bit(HCI_UART_PROTO_READY, &hu->flags))
++		return 0;
++
+ 	/* Flush any pending characters in the driver and discipline. */
+ 	serdev_device_write_flush(hu->serdev);
+ 
+-	if (test_bit(HCI_UART_PROTO_READY, &hu->flags))
+-		hu->proto->flush(hu);
++	hu->proto->flush(hu);
+ 
  	return 0;
+ }
 -- 
 2.53.0
 
