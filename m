@@ -1,75 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345162;
-	b=bXiKm16ZMifn1UKYgHY5ESUUfJ8hAaSOGoAoZDsbDHAFF5gUQziivPRfTzc+F/lspNy3
-	 zg9Ov6ECsLN7W1RWyM1ydZznES8JxSew/IVW5bzJRP2rXrEn6yqvzx4F0hZoAm9qffuzl
-	 SBXUFjeCwt5ItDN+Dw0sfA8uQFPjzsngdgtVDGOIqTW+iELQleHMA3NskjDLY0fZtF0bu
-	 yg57YAXDj90W9TziWU+N9ZWd/XGQjcWimvK2KZQyevRN6G8hP+a1ZqvNhQQaf0Y/mOM00
-	 AW1Rhl1mlfWuLFrlC40BARORNXu3p+K2msovcNkGB+7UoSaoRXo4UUvGHEaRwoKAbUQ==
+	t=1797345661;
+	b=y/WaS3BkK+/+GyKzVLq3R79w/+v/tYCE21+1zhHiaalQDOPV//q/59mo2q4DZV42U6oE
+	 2LJF1EsBF8Yx8XXSTYwPd8Dx2B6LO7QuhxAn6LB+jvamssBl96noLulPV+1yfGz4nlt6G
+	 QeZBa8aJadToKGufLGfm7o1Zqy3bYMYMw/CATE5LLz/Fr88JWWMGaZ82SjKnC7f2IgP2H
+	 yGqjpkAPM34PpXarFywxTh6TjETUtyutUaUE/kWMH7SgIP6YuvmrH46f+MZOxjt8EG2SX
+	 rRUP4m3eE/6mO6jPBzE2ODcQlEQRk8uBKd7c1SVgBHC3lBKpOCnWF4Leug7aKWMFVKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345162;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=gJwbUX3cx9yjQnC2PFRchnwznbXLMehVkX4Rwpn0KyY=;
-	b=UKLc7NGHpS4buSFgccnnMJCoDAjJaVjhdfX2XB8ll67ze1NGv5L52KL7PRK+uFNd+xBT
-	 vDWIwkU96281pdDMS7PcbL9lRLfKTVDeCgu6jVoiVrrSU8ykae+5aCZpfs3Cb1JUOoLLq
-	 CzA5n7ZXoajN0+U0vHkV39IwM6Olk24Hs+/tTM1Vb4pj42wB1GAo2Dlar+6QimwwEnOMK
-	 ydIAoZ+lFe8R6MT3bkz4lUCNFWg8GhysG1p1FrAnChu3qcAizuVbPlQkFk2PzFSjJl+t5
-	 CBkZmo9CNfcOndie1TQMKFUnIq+ojAl30XpBBjZMxoSo9mtCz7bTQS1N2UGKQC4TQPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345661;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=WbW5BiFf+rIgV0VlYqIJI0iNyYdaqSPc+CBtGOpuvU8=;
+	b=KLq0hpSjgV40kQanNQoVBYDtfRxFOauEasXAkl5Fx6sqmpMhMuGeqTG/QmZ5FBWlaOf2
+	 KbWKDtm3Uybp3oPEdP6Va6JYAhomPbLARNYWe1wP3G+JCgbKBxcCWu2yzG2pqMQWw0JfA
+	 ZyfNTkOAzBa1TI3bmSNV8DjKk05TDlWP9xZnUVWEMLqYSwon92jlQ80mbK2b1soDrEGte
+	 OOmbNf0PklbfX7din6iXPLkAdDULvKh9kUDEMg1aoZA2xF04p3GTHZGRDUhH+BDXPbYVj
+	 OOS9vdIgnDsPDhSefzkFxYUt+7zcMbYXmbD7f/2LMuG25Xg5PYqmxqlbcdOMHD9jFyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qH5wxsM9;
-	arc=none smtp.remote-ip=209.85.167.71
-Received: from mail-lf1-f71.google.com (mail-lf1-f71.google.com [209.85.167.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jdS1DJNf;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0EB9606A6A2
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0EB9606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6975B606A31D;
+	Tue, 15 Dec 2026 14:41:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6975B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=qH5wxsM9
-Received: by mail-lf1-f71.google.com with SMTP id 2adb3069b0e04-5c3a0b8a7a3so401769e87.2
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 06:32:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797345160; x=1797949960; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gJwbUX3cx9yjQnC2PFRchnwznbXLMehVkX4Rwpn0KyY=;
-        b=qH5wxsM9NLZqX24nls1eNRDRcp7k1za50hZLPOsocuy22z5Dabx7yMSkYsAkSQqdTQ
-         fGGZ1hm9Z8wps7aTS8mI1vjcE06AEP2ybsI3x27fa4hxmrogx44hRpMIBniu17zVXuuH
-         5/yabB7J8tsBg0C3ogDYs3rPhx3Z0VgpkL2LwaufMZ52SI3osyjEQR/yrgMNvH3cmfok
-         bopNxXgneJLlVTZ7QBFwn6loHHAQ03T6GuQ1jzmGiMAuOTe7ZoXExr2sXFpJfZFYV4Mz
-         gS7VTb7uPXkgRG9dkx6WALEsIGqnniHlEbmQ9CqF8tGeHFWINESXfTFmacv6H79ErY2S
-         tu+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797345160; x=1797949960;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gJwbUX3cx9yjQnC2PFRchnwznbXLMehVkX4Rwpn0KyY=;
-        b=ufeYvQDmDw2vMi1PKH81RKuwNzDMnALsfYZyXa7iIVdy09zt+faFLX9WHeUybYWU0M
-         42onFq2s1lpr6FaL1/TvCynzoW1THWhEVXhbONlPYZ6o8jHcPSLcON/c/zv2ZABgaoTu
-         Nwirpwe+xk2W5uB3ytXufjdZZFxhgAoZAIIPNDKIivK4+dz/uYcLFWProO0amsrjvtBH
-         qdcjwQSVJIMw1d8hOvPtZwIpsN6FYl9C0oywy3g3U6twtCOEm5VedU0VnXzK7KDoUKBf
-         9KH4InM1PQ/wbVsyftj1faHDf1cSm8raa/W/fF2+5nA30TeaVpqk5v/ArTMH8iQeORnA
-         bG5g==
-X-Forwarded-Encrypted: i=1; AL+hErHBgBa048Vf9BIw1yo9HieIj1ByaNI0vOw//Ydq197IRn14wvJxQJgJK4E53FLsG+huiXogf7A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdOgpWX9MTticRsz/HY10cAWy40zKD8Z2gdQLDZ/oVeDb6xef/
-	q4TrIJWYUh1omcVM0ilSbj64flZBTII/gHY2DlCWO2rcUDkr9R+m1jhF0AyiZSOh7ZNQqirm214
-	xa3vIKuJ3tueSAEquvw==
-X-Received: from wrwt12.prod.google.com ([2002:a5d:6a4c:0:b0:4c4:b8e5:88fa])
- (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6512:3f10:b0:5c3:35f6:bc44 with SMTP id 2adb3069b0e04-5c53f1f4d96mr921568e87.42.1797345159720;
- Tue, 15 Dec 2026 06:32:39 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:32:26 +0000
-In-Reply-To: <20261215-binder-kvvec-v1-0-ff0fc90293bc@google.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jdS1DJNf
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0GIa3555428;
+	Tue, 15 Dec 2026 14:40:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=WbW5Bi
+	Ff+rIgV0VlYqIJI0iNyYdaqSPc+CBtGOpuvU8=; b=jdS1DJNfAFjnuRubWDvT3+
+	M5LO5itYv/GMsgWaUIyn8fJJyD0/MrJtkk6bLwaHk8Av68kbigSLSKKndQjtz6bZ
+	BxGEzn4BLboB//oLWuGzaZIucdvqHAcmskoe1HSb01j8L3lfxYbtsMujSrnVrsnF
+	3BltuAuFzDWOuXznMXrUvbwFl18GEbx8xcF0N50vKBTWgrRl8TtjHNPhO5Vg6pHK
+	rm2GyYNQRG7r0coUHzCyH3WkUJjql8G1PC9EPEY5fXRIaHPwCFTd9ykbasm59ZS5
+	F7Sn6E8KKz12cQoNTtp23ASIcQ8n2sdm+U4Faal+YmiTTu8rMI2lKzoMhUolt/Pw
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfq72j-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 14:40:52 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4MnM1379058;
+	Tue, 15 Dec 2026 14:40:52 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtghmdn-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 14:40:52 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFEepLJ13959698
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 14:40:51 GMT
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B52DD58052;
+	Tue, 15 Dec 2026 14:40:50 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6429758045;
+	Tue, 15 Dec 2026 14:40:49 +0000 (GMT)
+Received: from [9.61.48.250] (unknown [9.61.48.250])
+	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 14:40:49 +0000 (GMT)
+Message-ID: <39f645f0-0cc2-47f8-94c1-1ad38d2510b4@linux.ibm.com>
+Date: Tue, 15 Dec 2026 09:40:48 -0500
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,75 +84,87 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261215-binder-kvvec-v1-0-ff0fc90293bc@google.com>
-X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1753; i=aliceryhl@google.com;
- h=from:subject:message-id; bh=S7i68V2splzsIL+vqiO8nXq7Zs68LLybax6vO1SQD+g=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrIU9/IH7afVE8IQ1RsnVlhc6hFCiD8dYpu4geS
- IMWGhSxMMqJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCayFPfwAKCRAEWL7uWMY5
- RluOD/9Oc+YHPwRhmgp8afiEGngjsB8VDjDqMCRLpX/jpcskKVK2W3bFmthbp7e0OWSZsPVSLZI
- +jzz/C+GXLSxAYSCJG6eRwCEdGm5x0+c5R+3R2MUPsAX8AjosvqA82Wsd8iIfo2JhCvoKryO1Io
- QR6mxmxclc2Ld8IVCSlLCisQmaCgtlJlm7tSRp9n1QVB/omZeqV8lG07daJEdR6Mq1KbqmduBf2
- nefiE21mzboArhg6jZfaYWxPOak2Oy7dGLrx9t6rKkO7BbMiwHVf+EvueJxmJj+KvLFBM5lVWbJ
- Fvk5S0GhjPcCFvgor2kI5UMpq5d6ZSvdNH2thDGj9Q7DDvQ31xgzMxsh6FwR1wPfJurhJn9P+Lc
- 3hKzQP8MzvlTTufnhgQQRqYcFY7pMrpqRqTwkCsBlM2HxDh9aQ7OMHqoTHADKLs/lkLPCXZtnLD
- JuM2wswePPsH4AgOdZsyF2yidz39grJPa8tgkWDPTS3O9rtE9h7g10GzPC6wyj9YCsE6ZSg4hfQ
- xMso0NC4iFCfjLXP/oqxmcABtl5bFqY1X7GBx7cVjo1qTv9yp54M5Vzs6j3HQBlMBF+3jXQYeHM
- iIiRoVw5foGk874t4cNsPrmFSIKwFbhtLm353z6dASfHCpTeugj4SteuGX+cCBQd/HSAZQHoXRX 0R/PUfML/uZEHPQ==
-X-Mailer: b4 0.14.3
-Message-ID: <20261215-binder-kvvec-v1-3-ff0fc90293bc@google.com>
-Subject: [PATCH 3/3] rust_binder: use KVVec for procs in ioctl_freeze()
-From: Alice Ryhl <aliceryhl@google.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	"=?utf-8?q?Bj=C3=B6rn_Roy_Baron?=" <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, 
-	Andreas Hindborg <a.hindborg@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
-	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
-	Alexandre Courbot <acourbot@nvidia.com>, "=?utf-8?q?Onur_=C3=96zkan?=" <work@onurozkan.dev>, rust-for-linux@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 6/7] s390/vfio-ap: clear matrix_mdev link for queues
+ not reset on unassign
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
+        borntraeger@linux.ibm.com, agordeev@linux.ibm.com, gor@linux.ibm.com,
+        hca@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
+        jrossi@linux.ibm.com, stable@vger.kernel.org
+References: <20261211183954.526982-1-jjherne@linux.ibm.com>
+ <20261211183954.526982-7-jjherne@linux.ibm.com>
+From: Matthew Rosato <mjrosato@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <20261211183954.526982-7-jjherne@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: Gyj1ARtMIgD_QRtTRX8Dy1_y9xMbjstr
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NyBTYWx0ZWRfXwFwseDWgsXtM
+ S2sS5eWD2zBTDpbAIAlSIwe38PP0fIkwuSdRmkaIJg88RBwFtOZYMWOKfCrQ9yjslv8AtkIVYlw
+ E59hxhCD0RUYwh9X6gJrM7QTzq8d22I=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NyBTYWx0ZWRfX0BFBFRa8BMgm
+ sUXX7+PJZlU1QUmG+ytfEd2aW9EJPLb1JdHT8zqxQmbyenz5jwN6NWcFCrgpC4fgsheEbDxXN2W
+ NwJ+zGEOqCn57KQeISog4iSHmVvXUboz/lKI5q1EmIAEjdxRvftG64CD44WsB2JDIjQBjy2ZPs6
+ B3YapyNrGEPl/4pqz5fXn00TFWiTdIDNHrykPbQkIpXm3/0zY/Jmn1lj5lzypd35K+ixnHLcs8f
+ GksfYvq8IAgCRIH0erWMGZSZLH7clpVSPBoWrFs7oBrajW90qXVKHB1ZcbINioTyTnsFT5ii4xZ
+ prTU69NFQ2zLdDNhfz6dfKZznx2R1G0eidEm5DlEVcjSo9w9BCsYcpDVOBErnkrltbcwvV3kODk
+ 3G/rLJ6prxagUo3UdD85rNZp0FiH5EKqKeKuP23PnHi/1U1RwDt45zgJsrIzfOmslEmROtgx/Zz
+ NaT5lsEY/SHS6Yxli/g==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b215174 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8
+ a=2Zm6pdTPE0m2N4LzJE4A:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: Gyj1ARtMIgD_QRtTRX8Dy1_y9xMbjstr
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150057
 
-`ioctl_freeze()` currently collects all matching `Process` objects for
-the target PID into a `KVec`, but a process can open binder arbitrarily
-many times (up to `RLIMIT_NOFILE` / `fs.file-max`), allowing `procs` to
-exceed `KMALLOC_MAX_SIZE` (4 MiB) and trigger `WARN_ON_ONCE` in
-`___kmalloc_large_node()`. Thus, switch to kvmalloc().
+On 12/11/26 1:39 PM, Jason J. Herne wrote:
+> When an adapter or domain is unassigned from a matrix mdev,
+> vfio_ap_mdev_unlink_adapter() and vfio_ap_mdev_unlink_domain() remove
+> each affected queue from the mdev's hash table. Only queues that are in
+> the guest's APCB are added to the reset list. A queue that was already
+> filtered from the APCB is unlinked but never added to that list, so
+> vfio_ap_unlink_mdev_fr_queue() is never called for it. Its
+> q->matrix_mdev keeps pointing at the mdev.
+> 
+> The mdev's matrix.apm/aqm no longer include the adapter or domain at
+> this point, so vfio_ap_mdev_unlink_fr_queues() called from
+> vfio_ap_mdev_remove() will not visit the queue either. When the mdev is
+> freed, q->matrix_mdev is left dangling. Later paths that dereference it,
+> such as vfio_ap_mdev_remove_queue(), can then access freed memory.
+> 
+> Clear the link for these queues in an else branch. Queues that are added
+> to the reset list keep their link until the reset completes, as before.
+> 
+> Clearing the link has a side effect. vfio_ap_free_aqic_resources()
+> needs q->matrix_mdev to unpin the NIB page and unregister the ISC, and
+> vfio_ap_mdev_remove_queue() calls it for queues that are no longer in
+> the host's AP configuration. Such a queue can still hold AQIC resources.
+> This happens when the adapter or domain is removed from the host
+> configuration while a guest is using AP interrupts. That path only
+> clears the shadow APCB bits and does not reset the queue. If the
+> adapter or domain is then unassigned before the AP bus removes the
+> queue device, the link is cleared first. The later cleanup hits
+> WARN_ON(!q->matrix_mdev) and leaks the pinned page and the ISC
+> registration.
 
-Even with `KVVec`, a machine with sufficient RAM and fd limits could
-technically allow a process to hold over 268M open binder fds and grow
-`procs` past `kvmalloc()`'s `INT_MAX` (2 GiB) limit. Thus, switch
-`procs` to `KVVec` with `__GFP_NOWARN` so both warnings are avoided and
-the allocation fails cleanly with `ENOMEM`.
+Does this make us more likely to now hit this WARN_ON condition?
 
-Cc: stable@vger.kernel.org
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
----
- drivers/android/binder/process.rs | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I think this fix is needed to get rid of the invalid pointers, so:
 
-diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
-index 1089d71478ac..6a4acc9f4aa7 100644
---- a/drivers/android/binder/process.rs
-+++ b/drivers/android/binder/process.rs
-@@ -1663,12 +1663,12 @@ fn ioctl_freeze(reader: &mut UserSliceReader) -> Result {
- 
-     // Very unlikely for there to be more than 3, since a process normally uses at most binder and
-     // hwbinder.
--    let mut procs = KVec::with_capacity(3, GFP_KERNEL)?;
-+    let mut procs = KVVec::with_capacity(3, GFP_KERNEL)?;
- 
-     let ctxs = crate::context::get_all_contexts()?;
-     for ctx in ctxs {
-         for proc in ctx.get_procs_with_pid(info.pid as i32)? {
--            procs.push(proc, GFP_KERNEL)?;
-+            procs.push(proc, GFP_KERNEL | __GFP_NOWARN)?;
-         }
-     }
- 
+Reviewed-by: Matthew Rosato <mjrosato@linux.ibm.com>
 
--- 
-2.56.1.987.g2ec0ab4260-goog
+But I'm wondering if there's a way to re-work the "adapter or domain is
+removed from the host configuration while a guest is using AP
+interrupts" path in a follow-up.
 
