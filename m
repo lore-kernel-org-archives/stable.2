@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797296771;
-	b=SlLX0bvTDzR9wFroEnP9gjp/fTlYnyI7KTlmQN/2YT21O/4B3wwbD67UL+7gU3gXkBN1
-	 FbZGx9YwqYnbZf4zxkCFmPa9BK8JLoLIf8T9pbKeCaBRfB699OxvSpXc0fYC1RQkxKJmk
-	 iejZzhWa0NoqthYl6NAdUE1B++9KfjawdKnbuvLosyIYuZUgIGftIJSwK4Z97ytWFDdP1
-	 43Mp4VJ9NNRu/Ek5LtUFaCyLMJ4SENcXhcc4Q8MHjPZVjh5zp8/qxnu8o1Pze99gkTip7
-	 LIkCqY6T6wZWvBcr6aVAoRe4S+LqtkExC6Z5VWcEXNu5v3tm8k6ENMUdASgF4mtAymw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797296771;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Y61li3y5Tj3GTvIMpVIhHI0s6ldLfMbARA54qElwSX4=;
-	b=MFFjqSwbkatL8sG0lwXDbGL9d/h1jd6FweQQOP0RBp/Xis65olyBspsx4onAbRof18SC
-	 34Za9AHJNKeOmrTT1Vk6y0Hn6xYLFSrBxdAsEk1Eqjk+cqRknnE4bO7jMKFDRHmqbBNzV
-	 dn4nupfROzcReLa83YDTomJkKADlt2zn49bSQqZShKN3Gi3kS3EqJTXGR58F5ewinUjc8
-	 M+vv2emU1bUinLMHHZsZAzR+oXmT4i9vmyMgrigH2nsfFcNI6cY9AOTLO5KfV3mAzVawY
-	 KW4HcvLZJlwwNVdJOyAzGwHGdtmzDep/H5FbXCH0lxtw5DMWBqjxSjR8D6jBP7fud0Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IZ6bh2aF;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797297159;
+	b=Zhav6zsgBjHi0G1rIFJ2Qy1Wi5OBnqAxQ+M2ANeGBlPeH46I4fJiQi2Q+y1IZ0C/hwv/
+	 cpgMOYrG2JkZPQFIJgNW8Mf4s/jSS6JGXgnNPtWwT4Y15R3As8dHLL7qLeHQqJcSiLtSw
+	 d60a8lrsKLhK8toCmuFBDmNKGB9fgFFXoAU02kul4BsO75SBgbzrpE26lpFrhxlf5kjbf
+	 QLMEBKmeGcT9kDrO6KE3TSVfee2ZDpnJunjJuulImIZzuu7gGdNwekuN8t7RblUVloYaC
+	 vRqHSiVYUUsXtym+Y6bdeVDNqwaGWRcQzhZpqPh+jogUBVfdmIzOoyPL/a6pV87zAJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297159;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=HcWlH8ojzKXGLPPtUtDs5fqVEphhPyR0qFn/LU7bX1Y=;
+	b=yjOLMx2whSmi4JlnMYzWKxywhRKL8MBebHCTvc7fAGXMmvmJIMt2d9Zh/nunQ3FAOP75
+	 UFc5vD2RiNhpefon+ABO5YWmfZyFxKiF1AjVhkqtNrVMkLXbOX6agwj1IHqn5V2dUVu4y
+	 cWUzqbVR1jZwMzhBy6fytoJbt4KRJPES3la9bkhsIJ6ZLcU1gu8pwBcdONUwfBm0uflcr
+	 KLOky42R+ZP0Ed85YXp6SdzW78+xMapJXLFtqx6mxgY77z6DmCt28tWXxym45APSzShOW
+	 es7otMFBJK5e7ITUWyqcpHn3L5i6meej5ebgzrEXKqfnCbzLd0u1fNj2yrUl8peLt8w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHgPNnqV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F136606A31D;
+	Tue, 15 Dec 2026 01:12:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHgPNnqV
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797297158;
+	b=X4JVzkMHQovxYYDBHPh/15r33F6LwFqFgey2fDjA4aIt3tJMHiLdnWxkCceRvSvcbi8A
+	 lnbFvw2zdrNrOy3Q8rlr5bFejF3Jsggwf76S1hyv2Yp84d6NzHhJNLz0OjCuN+m4S2dhD
+	 UhK3YcP6H3A/cLhE0bZy4pJuKzAfqIN5/JpP+Lb5+Iucfw0+I5rP9vn4DqJiePhZts3aG
+	 UQIK+4K9Skv9L7siBYLbXtQMJmVI5xGMtFcmnc/Cob2FsuGM0Abpvn7QPKAEBzH5Uo4E7
+	 6rccJv304kARPsPdR/DwQ/2AEfE2IFpztCG9rNPUhyIJ4coVlMH7FP5b7jYzM36rTrw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797297158;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=HcWlH8ojzKXGLPPtUtDs5fqVEphhPyR0qFn/LU7bX1Y=;
+	b=PXM3yCWh+HFylGfx7HMOctIWFEfAZco0JTifGOpKn6znw3D+9cL7Pg5X/cenMu9XhkJx
+	 Hzrgakicy21Ms9Gy0eMneA2aqdfGBjnzeheY8gIkKbQiwyg+mRMCeHcE7nO8mPz76kfUB
+	 T4vs5OSuEeo/SIeSRg0NWvCC1AH14NujWlty5z9IgZnM6TB6z9MugLIxUoJMK5Yo/XIIG
+	 wPTW5Gtyv1eu1CUUDxZX+/8rwur5LJUYAOhWj8e+I8nTSM+TT7G/PgjU1+dmRCs/Mrf4E
+	 SyTY6SqIv4R8UYDLvM/JBjjt0Re2zaQE7+1CbG2DdrdJKE8PENDfCp1bN9RJvkITHwg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FAA606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 01:06:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47FAA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IZ6bh2aF
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce1af1d8f9cso90291a12.1
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 17:06:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797296769; x=1797901569; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Y61li3y5Tj3GTvIMpVIhHI0s6ldLfMbARA54qElwSX4=;
-        b=IZ6bh2aFAKGcjA8ohnO+J43nrz0++Ejx3hjT1kJAaaBd6MH3/+DxmQqMvtOLcbik9/
-         wFh5BfgTuM/QGu9pAPU4FC67YF4vyZg9sB2SoOVb9G3K9d9tOVQupKHIlPRVTSIQ5vUD
-         ZDYpxvmMgJHmSdWuNB6xEIn9Fvc4WinErJ7GO95qcvdzQ6P6hSKP+g5UHhl7kk1PqL/t
-         dnkEiZCiEufukiodMY0ktcvPNsynzVNEyKvVDAPDcDamo8T3l6+ogyFgXxshD71xUMv0
-         aYHMCJgRuYXOVuo2MofOLu/m6trfIWIJs0Rkmo5U00gfhVz8oV2ioXS1VNaWoto9hFR+
-         ic+w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797296769; x=1797901569;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Y61li3y5Tj3GTvIMpVIhHI0s6ldLfMbARA54qElwSX4=;
-        b=gE037UZkFkU0NKjxybr3GrZETv0d+XTHETKUoSZEq5KV+elMtQ5Wb12n10cEukMt19
-         pzCANo5++1LI2XM6M2GCsFXCHy8/bBiR6F5/pa8D0Qhv2YtQe0hYbYTKs/sdBfwv3blf
-         AgfO905sHgVMhJUBL4UJ0/QP3gAdI+P2BvJt1UvGjkXpcYxaxejbWxeAwAN4uy5rFOc3
-         vEyZqi1BMe0vs9REhh2pn+dUvmbTK84hXr1K6yXp4zMeWMQcgMINms8uB1nLRcJOD7W/
-         K8z4TNnVeIfxmQpmCvqH26QLZV2xvBGzZ+WhuaHz8SqcRMVQggrlI2sYUsIo7tNQz4jn
-         Nabg==
-X-Forwarded-Encrypted: i=1; AL+hErH1HwbX7noJjB2OSuuInGixK3ZSzEWYAtTcUqpV2YXQNPh9JEam1J4n2T2g33XyDCegLBAKNb0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Djt2VZ4jMP99O+Hg6jQERehhKIl2QX+n0gDP9aiRqvoTbFj4d
-	k4ZXHA+IDYVhda/Jw+80HpxFhObV8zVIZxocqR+PRBtIZJl2035sLJJ9
-X-Gm-Gg: AZFdTZdUdfxyETkefABCWQYC4e9QP/2f9gUxqmWYMdvI0CHOGXwXTSIJSoemK74/F1F
-	ZuJvPQhz7DQF6MvGBlSHboAG9De93Pvx73Z8CJuitlJ8Mt7VyZ3CUDLaAkSsykVwgmGOE/EJiPt
-	9R5y9kQ8wXt/MtROvq/UjcMZm6Q8Ro91cozE1CIvG9VzsXrurb2ael0Syxz9aJbt/+fWktx5K/l
-	RZlzUCdDITaOgHZt1RD84iq9nnhk+BKStgSFnbsyEgsGVmXaDhpguD0J57ngj8hfTuNELhRzgGO
-	QTeHOvvlANnsIlcfjjq+95Yr1CoMBtqyGTZKXqspsP1D8VSGhtCw94kBw7f4e9fkSS7REW+LKFc
-	Czjp9+JYspIQVDGlj9gEEO4aQ4VnB1van7uNHfMvsIa4L1JYsJyVXrqWlBH8FQ15lM2eCGd8sGQ
-	kc1cu7Qn8Jgxk41INHtXzUnpzvMpnXFor2zyZt9MPpgolWFl2NDmSa1q/NhelRjpimb8wS2lgFv
-	iMFYXkoEgMJ+m4Lv3rzEDizaFmTxifHwz5ClfVVuBDBX97+Fvbu6xNIsG/zdVOOaQm2RkmXf7nr
-	M+xPR9t8Ppw=
-X-Received: by 2002:a05:6a20:a11b:b0:3e2:8ca9:5c6c with SMTP id adf61e73a8af0-42340a2e823mr7832267637.20.1797296769545;
-        Mon, 14 Dec 2026 17:06:09 -0800 (PST)
-Received: from localhost ([2001:67c:1562:8007::aac:4468])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3c5fb19e8sm238558a12.29.2026.12.14.17.06.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 17:06:08 -0800 (PST)
-From: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andrei Kuchynski <akuchynski@chromium.org>
-Cc: Benson Leung <bleung@chromium.org>,
-	Hsin-Te Yuan <yuanhsinte@chromium.org>,
-	Jacob Riff <jacob@riff.dk>,
-	Johan Hovold <johan@kernel.org>,
-	linux-usb@vger.kernel.org,
-	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3] usb: typec: ucsi: Fix deadlock between port unregistration and DP altmode work
-Date: Tue, 15 Dec 2026 09:05:59 +0800
-Message-ID: <20261215010559.1800104-1-acelan@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 49E7B1F00936;
+	Tue, 15 Dec 2026 01:12:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797297158;
+	bh=HcWlH8ojzKXGLPPtUtDs5fqVEphhPyR0qFn/LU7bX1Y=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=KHgPNnqVDvB7W6Ckabl5c+wgoRtQF8/WL7H6AbpvNwCZjyN4yX4m8cPkJjd4dVyWw
+	 IJg2OY/am+zZUgCkPM3jDo1zhHgM+ObZYnbdZ7eMgk5xzZDah9S59MpuQ355FPE0IX
+	 HPWtRvoF5ShwumqJod2RCPkZF03EkzeBo5FZ0LHGuR4jLHy16MMlwDXhHSyUWd+oBb
+	 HZWyRNjYDQK8pF97lS+f8qQKDCE+RucTvQPiEVCx1GJhCUBHe4cFsWYzYZdwDaFWSO
+	 zRqsaRvjtSR0SQQ/92pQaauXS0Al+LBAnZQlm76lAJXnua5RW0dz/WnS4AnPg0XRfi
+	 nZ43RfqDTo0/w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id CEEB653E66;
+	Tue, 15 Dec 2026 01:12:37 +0000 (UTC)
+From: Ernest Borowski via B4 Relay <devnull+ernest.borowski.git.proton.me@kernel.org>
+Subject: [PATCH v4 0/8] ntfs: compressed write fixes
+Date: Tue, 15 Dec 2026 02:12:34 +0100
+Message-Id: <20261215-b4-ntfs-compress-fix-v4-0-e1a889d07151@proton.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,73 +83,113 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43Pz24CIRAG8FcxnIvl34LbU9/D9DDgbJcmggEkN
+ mbfXVgvxtikx28YfvnmSjImj5l8bK4kYfXZx9CCetsQN0P4RuoPLRPBhOZccGoVDWXK1MXjKWH
+ OdPIXKlBP3BipmDCkfW0vbbyy+697zmf7g650q29YyEhtguDmPurk++oGvJS+MPtcYvpdi1Xeo
+ XsHwdnrDpVTRlEZp+3IYJSHz1OKJYbtEUnvUMUj8schVTRk2MGod0wNAOYZkf9BZEOsZSAHDaB
+ RPCLLstwAhX5+2XUBAAA=
+X-Change-ID: 20261121-b4-ntfs-compress-fix-2e6f17734027
+To: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+ Baolin Liu <liubaolin12138@163.com>
+Cc: ntfs@lists.linux.dev, stable@vger.kernel.org, 
+ Ernest Borowski <ernest.borowski.git@proton.me>, 
+ Baolin Liu <liubaolin@kylinos.cn>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3994;
+ i=ernest.borowski.git@proton.me; s=default; h=from:subject:message-id;
+ bh=vNaKpu6WjTrnzSXMcjUWvstAUBaI6Dw9y5cFWMhObGg=;
+ b=owGbwMvMwCVWzJ65uCpJ5D/jabUkhmyFKczRu3bqxTCGX3epqtpq65fDwhhyizFzvbnZPpZAJ
+ +a9eWYdpSwMYlwMsmKKLB3/b4T4hHz7tCxOqw9mDisTyBAGLk4BmEjfPYb/Za+7OXNDQnoX5Pgm
+ 587UZT3ud8fq3qU3UicvbZqhvNLAgOF/wX3tU+LOkl4cz3k1XVMtAh4m7Dye/kr41pwv8nHbl61
+ jAwA=
+X-Developer-Key: i=ernest.borowski.git@proton.me; a=openpgp;
+ fpr=88FFD8544C54F6F2A65E2A8E730769A37A6214FF
+X-Endpoint-Received: by B4 Relay for ernest.borowski.git@proton.me/default
+ with auth_id=1589
+X-Original-From: Ernest Borowski <ernest.borowski.git@proton.me>
+Reply-To: ernest.borowski.git@proton.me
 
-From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
+Writing to a compressed file on a volume whose free space is fragmented
+overwrites other files, directory index blocks and MFT records.
+ntfs_write_cb() asks for one contiguous run, gets a shorter one, and
+still writes the whole compression block there. Patch 1 fixes that, and
+the other patches fix bugs found while testing it:
 
-Since commit 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and
-ordering in port unregistration"), ucsi_unregister_port() holds
-con->lock while it unregisters the partner and its alternate modes.
-Unregistering the DisplayPort partner altmode ends in dp_altmode_remove(),
-which does cancel_work_sync(&dp->work).
+  1  allocate and write a compression block run by run
+  2  allow creating files in a compressed directory
+  3  read pages past the initialized size as zeroes, so an extending
+     write does not fail with -EIO
+  4  do not take other files' delalloc reservations, which makes their
+     writeback fail with -ENOSPC
+  5  keep the start of a compression block in a loff_t, so a partial
+     write past 2 GiB does not lose the rest of the block (new in v4)
+  6  hold mrec_lock while a compressed write updates the mapping pairs,
+     so that a concurrent getxattr() does not use the freed attribute
+     list (new in v4)
+  7  keep the old compression block until the new one is in place
+  8  restore the runlist when a hole punch cannot write the mapping
+     pairs, so that the range does not read as zeroes
 
-If dp->work is running at that point, it is waiting in
-ucsi_displayport_enter() -> ucsi_con_mutex_lock(). That helper only gives
-up when the connector reports disconnected. With a monitor still
-attached the connector stays connected, so the work spins on
-mutex_trylock()/msleep(20) forever and cancel_work_sync() never returns:
+Each patch has a reproducer in https://github.com/xerrni/linux-ntfs
+(tests/ntfs_compressed_*.sh and tests/ntfs_punch_hole_errors.sh), run
+with KASAN, lockdep, UBSAN and fail-nth at every allocation site,
+on 512 B and 4 KiB clusters (up to 64 KiB for hole punches). All fail
+on ntfs-next and pass with this series, except one dmesg check. Reading
+the files back in ntfs3 hits a double unlock in ntfs3's ntfs_readdir(),
+fixed by [1] in vfs.fixes. The files read back intact in ntfs, ntfs-3g
+and ntfs3, and ntfsck -n is clean.
 
-  INFO: task kworker/u98:3:351 blocked for more than 368 seconds.
-  Workqueue: events_dfl_long ucsi_init_work [typec_ucsi]
-   cancel_work_sync
-   dp_altmode_remove
-   device_release_driver
-   device_del
-   typec_unregister_altmode
-   ucsi_unregister_altmodes
-   ucsi_unregister_partner
-   ucsi_unregister_port
-   ucsi_init
-   ucsi_init_work
+This series and the delalloc series (v10 follows this mail) merge
+without conflicts, but the result does not build. Patch 8 removes
+ntfs_rl_punch_hole(), which patch 8 of the delalloc series calls. I will
+rebase whichever lands second.
 
-The altmode work itself does not show up in the hung task report
-because the trylock/msleep loop keeps scheduling.
+[1] https://lore.kernel.org/all/tencent_DEBEA5691557400C67C2D73D54FA91054305@qq.com/
 
-This is hit when ucsi_init() fails after the ports were registered (for
-example on a PPM command timeout) with a DP sink connected. The stuck
-worker also holds the device lock, so a later poweroff hangs in
-device_shutdown().
-
-Clear the cached UCSI_CONSTAT_CONNECTED bit in ucsi_unregister_port()
-before tearing down the partner, so ucsi_con_mutex_lock() sees the
-connector as disconnected, the altmode work bails out and
-cancel_work_sync() can complete.
-
-Fixes: 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and ordering in port unregistration")
-Suggested-by: Andrei Kuchynski <akuchynski@chromium.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
 ---
-v3: Removed the comment from the code, since the commit message is detailed enough.
-v2: Drop the new 'unregistering' flag; clear the cached
-    UCSI_CONSTAT_CONNECTED bit in ucsi_unregister_port() instead,
-    as suggested by Andrei Kuchynski.
----
- drivers/usb/typec/ucsi/ucsi.c | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v4:
+- Rebased onto ntfs-next b327e561ac1e.
+- Patch 1: each bio is submitted before the next one is allocated.
+  v3 held one bio back for bio_chain() while it allocated the next,
+  which block/bio.c forbids for bios from the same pool. The runs
+  are still written in parallel, with a single wait for all of them.
+- Patches 2, 3 and 4: no changes. Added Baolin Liu's tags, Reviewed-by
+  on all three and Tested-by on 2 and 3.
+- New patch 5: fix writes past 2 GiB. New reproducer:
+  tests/ntfs_compressed_past_2g.sh.
+- New patch 6: hold mrec_lock while a compressed write updates
+  the mapping pairs. New reproducer:
+  tests/ntfs_compressed_xattr_race.sh.
+- Patch 7 (was 5): ntfs_attr_replace_clusters() runs under that
+  mrec_lock and checks it with lockdep.
+- Patch 8 (was 6): no changes.
+- Link to v3: https://patch.msgid.link/20261211-b4-ntfs-compress-fix-v3-0-bb0a356aa6e2@proton.me
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index e117bd7a1e61..ba5aff80276c 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -2031,6 +2031,7 @@ static void ucsi_unregister_port(struct ucsi_connector *con)
- 
- 	if (con->wq) {
- 		mutex_lock(&con->lock);
-+		clear_bit(UCSI_CONSTAT_CONNECTED.offset, con->status);
- 		ucsi_unregister_partner(con);
- 		/*
- 		 * queue delayed items immediately so they can execute
--- 
-2.53.0
+---
+Ernest Borowski (8):
+      ntfs: allocate and write a compression block run by run
+      ntfs: allow index root resizes in compressed directories
+      ntfs: read pages past the initialized size of a compressed file as zeroes
+      ntfs: do not consume delalloc reservations for compressed writes
+      ntfs: fix compressed writes past 2 GiB
+      ntfs: hold mrec_lock while a compressed write updates the mapping pairs
+      ntfs: keep the old compression block until the new one is in place
+      ntfs: restore the runlist when a hole punch cannot be written
+
+ fs/ntfs/attrib.c   | 149 +++++++++++++++++++++++---------
+ fs/ntfs/attrib.h   |   2 +
+ fs/ntfs/compress.c | 247 +++++++++++++++++++++++++++++++++++++----------------
+ fs/ntfs/runlist.c  |  22 +++--
+ fs/ntfs/runlist.h  |   6 +-
+ 5 files changed, 305 insertions(+), 121 deletions(-)
+---
+base-commit: b327e561ac1e6a63d6a718ea05534089d68a1534
+change-id: 20261121-b4-ntfs-compress-fix-2e6f17734027
+
+Best regards,
+--  
+Ernest Borowski <ernest.borowski.git@proton.me>
+
 
