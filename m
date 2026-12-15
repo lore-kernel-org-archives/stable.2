@@ -1,110 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354684;
-	b=IzEmpzvFLL+sGatbPIpXCb3Vlla056HMbrxbvr4xMOx+SAEcZ5/N2H62MHOyq89peWEz
-	 V/YOMj50Ty5xaDXKf0lzJ1IRHDLg+uFNp7eNwEaUmM1RpGwrmwHrD8kdqD0cI8tEOB+1H
-	 ehkLKfYfU4I3RAPDKEtvsBOtPGxrg6d3puk3nNhp2o1jExofVwKz4Ss2RU1/kvbZ/jGzH
-	 PokiPB7+63OEiyPGivcWNn24bU7KKJ3nUhHpES+6UtVyKemm4Wn6zAZ2F9/veAl0Jd/3R
-	 UmEhHWBW6D9zo2ju4LwZdg9b6FZuMF8m871aOVwyKqUMG1HnKFzKjGfc1GWVUL/Nbsg==
+	t=1797354737;
+	b=fZreLNa62OWFwMGLGHGrYJEh4NcOu5QAKKXS7ZeXwH1B3kwpMjBiahQ4h529PFb9cHnD
+	 MCJntzWOjn1OKqKtblLoehqRtlpWWKfk4su/nrUh7E02pJDv61yhW2VRsS0sjku51r04X
+	 0EPe7vNjkfYGmZ+F9mj3Wigu1OKYpUWp+ue7yEhoODuacNWorNDYFE4Cr+zQ3Xld/3Xs8
+	 vHoIsk4jmh2O6eKtQqFTGb88ek5tQsljJEQBf4Y2ZvEyMdxcwLlBy64wm4GONPBbPYq1g
+	 1pzNiIE1x2myD4CEFhhsdB9xNLzbn0dLxH/QHdACylioSB/qW0h7AqR4TkwAIfWoh5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354684;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=uUEfBtnYeG3tZ7YnSKs+DSOEB+YCtuAaQbc5UA6uNKQ=;
-	b=uw7e+WDJ5Ajmk2CsPnVi5+w+CjPkLOPzEaNxuX+nLyEBckzDpVIunqKZy8bG+S0ZDfAB
-	 +QFVkovOufS37cIkAZAMpbNean0txW2CPJ+mozRJNqEuJWXlT1WYrmj0EFmHTeIV1KllE
-	 MKuzgxCZfgKoFi3Hqgxq1zxvOMSUC2hxLG35BAHx0eTwKwYzKxuMyHCRaZ5aMGXHOy3F6
-	 R+bdaoiqMc9NCn2HLudyO8oFaFZzx3hC2HBlka8J4XmHx2oYBPzGGyEKO+UQwt7+TEDDc
-	 VmBEkwuu3B+9Sw4X1nPmXKNuS0ObPI1QRQEW619H0VTSlmvdDKBps6E38PCTBMXwmOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354737;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=F41A5w3huFdu3LpikI9U4l+XyMSHqIQ4gxNXd80Fmck=;
+	b=QWRa5R2Extdcqv9FruBPQ4eJGDkyggx07Y9Rf3+oevNwUK6qq6DiPWvJYW96iVthPdTx
+	 eOAGg+COUUL0oz76tJ6Ji0P3brmolBUbq+ROnYfFKSX33ImWXHI6i1DfO74HaO+Td5YqZ
+	 cBAzzgY83L9ZSw9qq5HlFjG8RHYT1ERMZqzvxv/xE10mTZTxsmSIkm3ktO1p4gJGkxfkF
+	 hTfxjqfKUdUCmoKnkcyKyvJRFQgAZpB75e+O0FQhLS17hUUm0vb+7GmutSsxT4bbN7xtV
+	 bIwMr1FjkrTykgpfvAOttAwRJJz8fwaghKrqOqHqrDLTAVpK5OGPqCrb42RcT43m9Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AdVx46h2;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWbQIEWU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F11C4606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:11:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F11C4606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B4AC606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:12:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AdVx46h2
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386d1859e1cso785179eec.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 09:11:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797354683; x=1797959483; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uUEfBtnYeG3tZ7YnSKs+DSOEB+YCtuAaQbc5UA6uNKQ=;
-        b=AdVx46h2yUpLZwRfmXsr5jyvfUCPWwix55sdHLFmSX59QGJ/0ToTnGhEH8fO2P5iiW
-         YXrKJskboBojmMTZBE8vpZLFyR3rmp4fD5HEiSMjYzWdpD5JpUHw9MNpWp+JOwmFkMdt
-         zPaxew7UGBL1LbXD5IgeQh2X4nW1Uqhn7ooNe3UkEOa2fvM2OB9REqzoMiVhLe6FlqKv
-         QdsL7y4f8Kznuk7WesHB18bOJBp/vmfS804+CGTqJLI+g+H2qGSKYMzELNr03ULQoJe7
-         DiNQKfFLs65imSteV+NPCPwcO7iSLrFEnfmtpz4gi3EWkl7zSCN7HkZVw1mdU1WznfgK
-         JZ/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797354683; x=1797959483;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uUEfBtnYeG3tZ7YnSKs+DSOEB+YCtuAaQbc5UA6uNKQ=;
-        b=RPw10evj66dGr6i8lK9aFMYs+M8yh7LkMqj0QYUeaO0JSqg6WZRywg596GG2yjs2TN
-         2wRga9BtINfyTqi55WXM6ihRS0APxtgTNONK9I8BhMoUVMwyMTaQVTDmr9cwKkbIbX8g
-         u2FRyHYXXQDExdTaHN0uLJJCtKvSmtaCohbQnmLJ3IaWcZTBbxNrjiHP3dqTEflIuIYu
-         5Lf54GbEhK3ZRY47Vy0u8eRPZ4Mfv4Vc7Fjt0Wymg4Xx+Q1uqPHDHEz2G7QNhvAolGms
-         lA45YnvUm3ZPnc58Cp+4DhKfhFGMd3dVNZTHCbBSq/rz2z4+sG2GbGEHEnla12tX9rkR
-         0Tlg==
-X-Forwarded-Encrypted: i=1; AL+hErFXMozZxbMuTLdRRUOVSHctrYmbNfmthZeIzReGzFGQhjwi68yObkEMNqCYdF+FQPpsB98iTN8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFME35NJ2vTK6ZbNkKnT7PbgBO/kBqx51U+Qwr/+WKS/u7sCd/J
-	Ct1fOgzkJ/a8qhfPJxe1kDqWbouE8MKlNsmVspKW/4nzBiRRTkyk6+EmGn5ry6fX
-X-Gm-Gg: AZFdTZcc6dmtNiNbZZBVxyus4QMslChyuUqisTson5rFJ+J8WCrr0RlsRvopy7iUd+Y
-	/Ti+TqOfZXQlKFVw+9a++YJy6wK6P3mIRL69/1r45rA6jt/ush3YtCHoWJDDbrsvk33nI8HzOgH
-	8xM1Bum9PQJrimFK+w0B3rTvmdvL5R1ewOQMyVPPTYBcD2otJvF72qsNNgaWZl05TSs/t025eYf
-	bsg0Mq+N56qv32MjZc5wB125pPmLCU47H9UFuxcLbTDHjZxh+Oz9xmDvHf06LLMC93C694C2a6k
-	qCxbhhD5fVlAwhNm5sCqA2qvV/5Y6b9hQ5VItOUGTnBUXxC0cxkkALVbpX0+bNqG4dxtX5LrrOZ
-	Eczsy19ei4S2dOKCiB+1Goopu9V648BTAiDjqF4eaSeKsKp8wngZcz0V7olMhPwNGuxNv5dSezQ
-	bq30c4FtEvYjXnEVqFT2gxVz0cxjGz0rx1ooMohRegzam9ucS2yL+yrr2Hg6J3hP8ei2PYC/ONi
-	ci5ch8B/en+4PqtC42ttSI4GMMQxTICyLoikHHvdTyu8eigKUH1evi0faqV5ADeuS3pCsfwOD/G
-	njjcmOfQiCdNT3wXbx1UqqZ52FwCYVrfOMg+TB9/CAQ8jCxaqG6mTVAdTX/OZVrnl9ZL1T0uuEP
-	Q
-X-Received: by 2002:a05:7301:4705:b0:386:b4f1:dab0 with SMTP id 5a478bee46e88-38a3ea82985mr3037831eec.1.1797354683011;
-        Tue, 15 Dec 2026 09:11:23 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm6316175eec.13.2026.12.15.09.11.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 09:11:18 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Sergei Khomenkov <shomenkow@gmail.com>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Benjamin Gaignard <benjamin.gaignard@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	Hugues Fruchet <hugues.fruchet@foss.st.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	linux-media@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 3/3] media: verisilicon: leave room for the JPEG header and one stream burst
-Date: Tue, 15 Dec 2026 17:10:49 +0000
-Message-ID: <20261215171051.2074901-6-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261124-hantro-buflimit-v3-3-780903970ca0@gmail.com>
-References: <20261124-hantro-buflimit-v3-0-780903970ca0@gmail.com> <20261124-hantro-buflimit-v3-3-780903970ca0@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWbQIEWU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433141F00936;
+	Tue, 15 Dec 2026 17:12:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797354736;
+	bh=F41A5w3huFdu3LpikI9U4l+XyMSHqIQ4gxNXd80Fmck=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jWbQIEWU2kIiUGmkxuD/tAjtkG9gSQudrARLb0NFdLRn5WjGxODvilmjBekK1ZZ+E
+	 W6ynf6eAS5djijT8QsVZUYqkC1tr+zRQaQ+SWAu6Fm01JgZcP3oKp+kUpgGJT/HBbL
+	 Ix6pJMKv3QEr1NAW+cudhNmmNXY3TGCrlfEPb3FmCLdU5pJEqvKXyzB86Do5z9/KET
+	 o/ZZFxF/Q6rBAV11S28BZfzqtVDJ2k3GYpljRUII5nxFFSbf4zu/gsIpCv6LDre4l9
+	 IB6XWH5Z6AbcfwHU0b38qKI8/DazzXCIURUSQNh3fIWpvjpput76HirFjvb/93ceFG
+	 M4CQGYCcxS4qg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y] x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS in recursive kbuild
+Date: Tue, 15 Dec 2026 12:12:15 -0500
+Message-ID: <20261215171148.812025-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121509-tank-unhitched-4615@gregkh>
+References: <2026121509-tank-unhitched-4615@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -114,21 +60,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 24, 2026 at 04:40:19PM +0300, Sergei Khomenkov wrote:
-> Add a minimum plane size to struct hantro_fmt, set it to header_size +
-> 64 in the JPEG encoder formats of the Rockchip and STM32MP25 variants,
-> and raise a smaller coded sizeimage to it in hantro_try_fmt().
+From: Thomas Weißschuh <linux@weissschuh.net>
 
-Hi Sergei,
+[ Upstream commit b21a7b379e7c9cfc9b8683f35f146ef52d580611 ]
 
-On the RK3588's VEPU121 (v7.4-rc6 plus the laptop's own patches, then
-your v3 and Arun Iyengar's "Fix the JPEG encoder format handling" v3): a
-sizeimage of 100, 600 and 700 reads back 688, 688 and 700. Three jobs
-into the 688-byte plane ended empty, with no fault.
+Currently the initial modification of RETPOLINE_RUSTFLAGS is an append.
+There is no initial (re)set of the value.
 
-Tested-by: Weihong Guan <weihong.guan@gmail.com> # RK3588 VEPU121
+When kbuild is invoked recursively, for example through a top-level
+`make pacman-pkg` invocation, then the inner instance of kbuild will
+inherit the value from the outer one and append the same values again.
 
-Thanks,
-Weihong
+Switching between recursive and non-recursive invocations of kbuild in
+the same build tree changes the Rust compilation command line and Rust
+code is rebuilt. While this is harmless, it is slow and unnecessary.
+
+[ Since commit 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix`
+  for RETPOLINE builds"), this is not harmless anymore: for Rust < 1.91.0,
+  the duplicated flag is `-Zllvm_module_flag`, which breaks recursive
+  builds with `CONFIG_RUST_INLINE_HELPERS=y`.
+
+  For reference, the error looks like:
+
+    module flag identifiers must be unique (or of 'require' type)
+    !"indirect_branch_cs_prefix"
+    llvm-link: error: linked module is broken!
+    make[2]: *** [rust/Makefile:806: rust/kernel.o] Error 1
+
+      - Miguel ]
+
+Replace the initial append operation with a regular assignment. This
+avoids the duplicated values in a recursive kbuild invocation and
+therefore also the spurious rebuilds.
+
+RETPOLINE_CFLAGS is not affected as it is always reset to a fixed value
+further up in the Makefile.
+
+Fixes: d7868550d573 ("x86/rust: support MITIGATION_RETHUNK")
+Fixes: 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds")
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261201-rust-x86-rethunk-rebuilds-v2-1-ea701ba5400f@weissschuh.net
+[ Reworded for typos. - Miguel ]
+Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+[ sashal: Adjusted context to preserve the existing cc-option probe for -mindirect-branch-cs-prefix. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ arch/x86/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/x86/Makefile b/arch/x86/Makefile
+index 01c848855f992..c1cdfda305b99 100644
+--- a/arch/x86/Makefile
++++ b/arch/x86/Makefile
+@@ -21,7 +21,7 @@ RETPOLINE_CFLAGS	:= -mretpoline-external-thunk
+ RETPOLINE_VDSO_CFLAGS	:= -mretpoline
+ endif
+ RETPOLINE_CFLAGS	+= $(call cc-option,-mindirect-branch-cs-prefix)
+-RETPOLINE_RUSTFLAGS	+= $(if $(call rustc-min-version,109100),-Zindirect-branch-cs-prefix,-Zllvm_module_flag=indirect_branch_cs_prefix:u32:1:override)
++RETPOLINE_RUSTFLAGS	:= $(if $(call rustc-min-version,109100),-Zindirect-branch-cs-prefix,-Zllvm_module_flag=indirect_branch_cs_prefix:u32:1:override)
+ 
+ ifdef CONFIG_MITIGATION_RETHUNK
+ RETHUNK_CFLAGS		:= -mfunction-return=thunk-extern
+-- 
+2.53.0
+
