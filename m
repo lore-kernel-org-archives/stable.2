@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346093;
-	b=AcIdvoqlG+wTN7APbpVPJkY9MddY7twbWn+b/+W1MZMhhEBicX2Y8OtBurzybnbX7D3z
-	 4LCuK2Oepukz3PG+BLavN1kjrCO3NhhbVs+acfgGOzVshXNruAsz6guHA6kQvYh5/EdK2
-	 hCxDcyxpKrcB3e2akVyVfmr1LOwbtl8s/4gSA/7fvPm0B6lY2Sclr2XCuJ5Jm2BzVm5vM
-	 yGwjMsVp2bXfPhm2+4uyuRBF5r7aC71BQEfC2cffKK8Ot1ICF4Qsv6/LqULhbFK6F1mS7
-	 U6hKLViLCDh0gjK2b+k2VOKg+HYS1xmXx8NONVTq8VFmTAiZ4eo9M5cQGJzueDyvdPw==
+	t=1797346096;
+	b=Q+YabzqpEND6G4DDjEZgcBa/V4QNjjwK5Fq1WfprR3mjcMygAULKOoRHH4B1rorWDxLu
+	 4nIzwSAIHXWZKdWyLzeobtibAbFH6dgSmR/elfaLS1pTVu1JlpcM2T3M/jflgYtsCLR6L
+	 fAKUn3bkXN0sGku8Nqhtp7NoLa2UCT4zjwKrwZ7c6ETk1BCGl6yImY3bAt84Y7J+1sk80
+	 X2n4VKPMaYt/KSdMKVYkziTA3TiHtgWXAfajueQN22LVNrmi+Mq9axifE9uQk5JZUGW+a
+	 h1FN+T3Ew0UaBnH+lUSHIne1iSs1XCAgjrTQac/bTaWQRHiExNIGrmuvt4aiw2ak+eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346096;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JegLUy6OJMndealDkVAZSNLZlkH3MfyUgMs2v7xBH4Q=;
-	b=m4I/shK+2iJcszIh6aWRT1a0zYjTzOSHvUmihK/NLBGsnmKAd0ELRMo4A/6UkSYpA/vE
-	 XbEMxuYis8cjCCCuf8lYfvZNsehiMef/ca3mChldYD1OjpS1LF1YUefz3+32W51kH16e1
-	 mW/ABM9aiI7DVa9+oJbeXrFS3HQJTFX3PuejKqXRWHejv6CbX79VpinH10PXV4ya98MWP
-	 1WxyR9YER24sMFXaMysj1RwyVOoYEsmgJSKL0g+5hxYC1rycLcLfKpGkqvgVWGrOnIqwi
-	 lWpq5SIemB2P1EZwY1sDOPMQ1DBrUXPtlaVKx5PPZawu+VdOmA9mnB0Fwnte4CprZiA==
+	bh=Qcz9WW0pL2F7OTVdvgGaxsCk9u/2Y6Nd8sYHZeGm6FI=;
+	b=OFu+GdRkCacL0IVWkwpc52C7Lzk9U+HQ4Yh13bptrhq/ay5B8OullMqwUAlqYVuEgh12
+	 4C5zG6Ez7wjIpzn0pJUgo7WzMJMp5M1YZo1UR32iILDNoD6nhAL8T/1kUtRb653VHUSZW
+	 o/r2wsIg5wb/l8WxozJBvU2q9bvwPCfGcX5CyfjAL/yK2LoaCHpaAOZIt0tb4dH+JIAMX
+	 HHUHLYa//FMoNbwFBIPfaVrJK5eiDAfvMxcQAcpFQxgdcnNk9T9Gb5Lg0sJFqgYQAOywn
+	 FhwJjxUUES4UaZFHHHV++hNb1BulhYXi/VE+LgDRpiN/T6tvGJbY8D48o7uHAyH0bDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dYBjkgUN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rqH5pXGL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D627C606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:48:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF879606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:48:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dYBjkgUN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35CED1F00936;
-	Tue, 15 Dec 2026 14:48:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rqH5pXGL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A9AF1F01564;
+	Tue, 15 Dec 2026 14:48:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797346093;
-	bh=JegLUy6OJMndealDkVAZSNLZlkH3MfyUgMs2v7xBH4Q=;
+	s=korg; t=1797346096;
+	bh=Qcz9WW0pL2F7OTVdvgGaxsCk9u/2Y6Nd8sYHZeGm6FI=;
 	h=Subject:To:Cc:From:Date;
-	b=dYBjkgUNsXf9LmMWFGe0bSW8wsajYUjaCjgU7MBBQg+1K/KroeTfX1dAy/cUnkmWh
-	 Z2tNiS1IQtz6/qRT3sGF4UlqTzMJmuzvZUqL75EP2DhDHyJXoq1wBkWA5pikXLk1Ho
-	 1oZ+kFC9LxXCZCV7yw1BpzQOBrArOTQpA41uyv+g=
-Subject: FAILED: patch "[PATCH] drm/amdkfd: invalidate destroyed events and track all active" failed to apply to 6.1-stable tree
-To: shunsheng1218@gmail.com,alexander.deucher@amd.com,felix.kuehling@amd.com
+	b=rqH5pXGLvuTgWYGWdMLklH5rLyVdkXqjreUTE2nzyM7bP0gyJHnaKftnJNqDT0RAR
+	 pyLuOHxEIjTCtfyJsxsIbxZT5yupahc143q+vpYi+VQ33gray9Z5rd2hnP2M7tz+YU
+	 QDtrFR5YFkc8dy6sRI8PbFVx6sODMK1v2sfeocBE=
+Subject: FAILED: patch "[PATCH] drm/amd/display: Disallow idle on cursor update during ISM" failed to apply to 7.3-stable tree
+To: claudioforain@gmail.com,alexander.deucher@amd.com,sunpeng.li@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:46:06 +0100
-Message-ID: <2026121506-handclasp-extent-988c@gregkh>
+Date: Tue, 15 Dec 2026 15:46:34 +0100
+Message-ID: <2026121534-graded-postnasal-46db@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x 5935007cb10431d878b45a9406c2aae23ae1f199
+git cherry-pick -x 7b7139e470ec9e4d9901ba252c2e2bee22f5dbcb
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121506-handclasp-extent-988c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121534-graded-postnasal-46db@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,334 +79,212 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 5935007cb10431d878b45a9406c2aae23ae1f199 Mon Sep 17 00:00:00 2001
-From: Yaohan Li <shunsheng1218@gmail.com>
-Date: Sat, 5 Dec 2026 13:38:08 +0800
-Subject: [PATCH] drm/amdkfd: invalidate destroyed events and track all active
- waiters
+From 7b7139e470ec9e4d9901ba252c2e2bee22f5dbcb Mon Sep 17 00:00:00 2001
+From: Claudio Forain <claudioforain@gmail.com>
+Date: Sun, 15 Nov 2026 18:11:51 -0600
+Subject: [PATCH] drm/amd/display: Disallow idle on cursor update during ISM
+ hysteresis
 
-Fix two event-destruction lifetime issues:
+[Why]
+Idle optimizations are HW-wide, but the Idle State Manager (ISM) runs per
+CRTC. With two displays, a static CRTC's ISM reaches OPTIMIZED_IDLE and
+allows idle optimizations while another CRTC is receiving legacy cursor
+updates, which hold no vblank reference. The cursor CRTC's ISM then sits in
+HYSTERESIS_WAITING, and BEGIN_CURSOR_UPDATE only moves it to
+HYSTERESIS_BUSY without touching idle.
 
-1. RCU readers can access kfd_events after they have been destroyed.
-   Remove the event from p->event_idr first, mark ev->type with an
-   internal KFD_EVENT_TYPE_INVALID state under ev->lock, and check the
-   event type under ev->lock across the RCU signaling paths via a
-   spin_lock_event_type() helper (and in set_event_from_interrupt(),
-   returning false so partial-ID interrupts fall back to the full scan).
+Every cursor update then calls dc_stream_program_cursor_attributes(),
+which exits and re-enters idle through synchronous DMUB commands. On DCNs
+that set debug.exit_idle_opt_for_cursor_updates,
+dc_stream_program_cursor_position() does the same, for up to four DMUB
+commands per cursor update under dc_lock. On Xorg with an RX 9070 XT
+(DCN401) the cursor visibly speeds up and slows down.
 
-2. ev->wq.head does not track all waiters referencing an event, because
-   waiters with satisfied conditions are never queued on ev->wq and
-   others are auto-removed when woken.  Track all active waiters on a
-   separate ev->waiters list so destroy_event() clears every stale
-   waiter->event pointer and wakes any wait_for_all task still sleeping
-   on another event.
+ISM tracing on v7.3.3 while moving the cursor: of 12675 cursor updates that
+started in HYSTERESIS_WAITING, 9172 ran with idle allowed; none of the 866
+that started in FULL_POWER_RUNNING did, as vblank was enabled there.
 
-Fixes: 5273e82c5f47 ("drm/amdkfd: Improve concurrency of event handling")
-Fixes: 34d292d57973 ("drm/amdkfd: Asynchronously free events")
-Suggested-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
-Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
-Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
+[How]
+When BEGIN_CURSOR_UPDATE moves a CRTC from HYSTERESIS_WAITING to
+HYSTERESIS_BUSY, disallow idle. The CRTC's hysteresis timer, re-armed on
+END_CURSOR_UPDATE, allows idle again once the cursor stops. Only idle is
+touched; static screen optimizations are left alone. FULL_POWER states
+are not changed: no timer is pending there that would allow idle again.
+The change is not DCN specific, as the cursor attributes path exits idle
+on every DCN.
+
+With this change, the same trace shows none of 22732 cursor updates
+running with idle allowed, and idle is allowed again once the cursor
+stops. Static desktop GPU power is unchanged (25.9 W average over 40 s,
+with and without the change).
+
+Add KUnit tests for the veto and for FULL_POWER_RUNNING leaving idle
+untouched.
+
+Fixes: 754003486c3c ("drm/amd/display: Add Idle state manager(ISM)")
+Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6115
+Link: https://gitlab.freedesktop.org/drm/amd/-/issues/4906
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Claudio Forain <claudioforain@gmail.com>
+Reviewed-by: Leo Li <sunpeng.li@amd.com>
 Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-(cherry picked from commit bc35bd39374d4bc88486f91993ea571605f5d196)
+(cherry picked from commit 712a9f853a44510de019e784e8ef272fabe9a46a)
 Cc: stable@vger.kernel.org
 
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.c b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-index 6e32a892d56f..662476645a56 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
-@@ -41,6 +41,7 @@
-  */
- struct kfd_event_waiter {
- 	wait_queue_entry_t wait;
-+	struct list_head event_list; /* Link on ev->waiters */
- 	struct kfd_event *event; /* Event to wait for */
- 	bool activated;		 /* Becomes true when event is signaled */
- 	bool event_age_enabled;  /* set to true when last_event_age is non-zero */
-@@ -219,20 +220,31 @@ int kfd_event_init_process(struct kfd_process *p)
- 
- static void destroy_event(struct kfd_process *p, struct kfd_event *ev)
- {
--	struct kfd_event_waiter *waiter;
-+	struct kfd_event_waiter *waiter, *tmp;
-+	int type = ev->type;
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
+index 127eaba4de60..21eeae66cbb1 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_ism.c
+@@ -401,6 +401,23 @@ static enum amdgpu_dm_ism_event dm_ism_dispatch_power_state(
+ 			mod_delayed_work(system_dfl_wq, &ism->delayed_work,
+ 					 nsecs_to_jiffies(delay_ns));
+ 		break;
++	case DM_ISM_STATE_HYSTERESIS_BUSY:
++		/*
++		 * Idle optimizations are HW-wide, so another CRTC's ISM may have
++		 * allowed them while this CRTC was still in hysteresis. Every
++		 * cursor update would then exit and re-enter idle through DMUB.
++		 * Disallow idle when a cursor update starts here; this CRTC's
++		 * hysteresis timer, re-armed on END_CURSOR_UPDATE, allows it
++		 * again once the cursor stops. Only idle is touched, not static
++		 * screen optimizations.
++		 */
++		if (ism->previous_state == DM_ISM_STATE_HYSTERESIS_WAITING) {
++			struct amdgpu_crtc *acrtc = ism_to_amdgpu_crtc(ism);
++			struct dc *dc = drm_to_adev(acrtc->base.dev)->dm.dc;
 +
-+	/* Remove from IDR first so new RCU lookups skip the dying event. */
-+	idr_remove(&p->event_idr, ev->event_id);
- 
- 	/* Wake up pending waiters. They will return failure */
- 	spin_lock(&ev->lock);
--	list_for_each_entry(waiter, &ev->wq.head, wait.entry)
-+	WRITE_ONCE(ev->type, KFD_EVENT_TYPE_INVALID);
-+	list_for_each_entry_safe(waiter, tmp, &ev->waiters, event_list) {
-+		list_del_init(&waiter->event_list);
- 		WRITE_ONCE(waiter->event, NULL);
-+		/* A wait_for_all task may still be sleeping on another event. */
-+		if (list_empty(&waiter->wait.entry))
-+			wake_up_process(waiter->wait.private);
-+	}
- 	wake_up_all(&ev->wq);
-+	list_for_each_entry_safe(waiter, tmp, &ev->wq.head, wait.entry)
-+		remove_wait_queue(&ev->wq, &waiter->wait);
- 	spin_unlock(&ev->lock);
- 
--	if (ev->type == KFD_EVENT_TYPE_SIGNAL ||
--	    ev->type == KFD_EVENT_TYPE_DEBUG)
-+	if (type == KFD_EVENT_TYPE_SIGNAL ||
-+	    type == KFD_EVENT_TYPE_DEBUG)
- 		p->signal_event_count--;
- 
--	idr_remove(&p->event_idr, ev->event_id);
- 	kfree_rcu(ev, rcu);
++			dc_allow_idle_optimizations(dc, false);
++		}
++		break;
+ 	case DM_ISM_STATE_OPTIMIZED_IDLE:
+ 		sso_delay_ns = dm_ism_get_sso_delay(ism, acrtc_state->stream);
+ 		if (sso_delay_ns > 0) {
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
+index a9c6485e2a9e..6c511298265a 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/tests/amdgpu_dm_ism_test.c
+@@ -1375,6 +1375,114 @@ static void dm_test_ism_commit_disallows_idle_on_timer_aborted(struct kunit *tes
+ 	amdgpu_dm_ism_flush(&acrtc->ism);
  }
  
-@@ -264,6 +276,18 @@ static bool event_can_be_cpu_signaled(const struct kfd_event *ev)
- 	return ev->type == KFD_EVENT_TYPE_SIGNAL;
- }
- 
-+static int spin_lock_event_type(struct kfd_event *ev, int type)
++/*
++ * Config and history shared by the cursor tests below: a non-zero idle-allow
++ * delay parks the FSM in HYSTERESIS_WAITING, and sso_num_frames = 0 lets the
++ * timer cascade straight to OPTIMIZED_IDLE_SSO.
++ */
++static const struct amdgpu_dm_ism_config dm_ism_test_cursor_config = {
++	.filter_num_frames = 5,
++	.filter_entry_count = 3,
++	.activation_num_delay_frames = 10,
++	.filter_history_size = 8,
++	.filter_old_history_threshold = 0,
++	.sso_num_frames = 0,
++};
++
++/**
++ * dm_test_ism_cursor_in_hysteresis_disallows_idle - cursor vetoes foreign idle
++ * @test: KUnit test context
++ *
++ * Idle optimizations are HW-wide; here another CRTC is modelled as having
++ * allowed them while this CRTC waits in HYSTERESIS_WAITING. A cursor update
++ * (BEGIN_CURSOR_UPDATE -> HYSTERESIS_BUSY) must disallow idle so that cursor
++ * programming does not exit and re-enter idle per update. END_CURSOR_UPDATE
++ * must re-arm the hysteresis timer without re-allowing, and the timer must
++ * allow idle again.
++ */
++static void dm_test_ism_cursor_in_hysteresis_disallows_idle(struct kunit *test)
 +{
-+	if (READ_ONCE(ev->type) != type)
-+		return -EINVAL;
-+	spin_lock(&ev->lock);
-+	if (ev->type != type) {
-+		spin_unlock(&ev->lock);
-+		return -EINVAL;
++	struct amdgpu_device *adev;
++	struct amdgpu_crtc *acrtc = alloc_test_acrtc(test, &adev);
++	struct amdgpu_dm_ism_config config = dm_ism_test_cursor_config;
++	struct dc_stream_state *stream;
++
++	stream = setup_commit_test(test, acrtc, &config);
++	setup_idle_delay_history(&acrtc->ism, stream);
++
++	scoped_guard(mutex, &adev->dm.dc_lock) {
++		amdgpu_dm_ism_commit_event(&acrtc->ism,
++					   DM_ISM_EVENT_ENTER_IDLE_REQUESTED);
++		KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
++				(int)DM_ISM_STATE_HYSTERESIS_WAITING);
++
++		/* Another CRTC's ISM allowed HW-wide idle. */
++		adev->dm.dc->idle_optimizations_allowed = true;
++
++		amdgpu_dm_ism_commit_event(&acrtc->ism,
++					   DM_ISM_EVENT_BEGIN_CURSOR_UPDATE);
++		KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
++				(int)DM_ISM_STATE_HYSTERESIS_BUSY);
++		KUNIT_EXPECT_EQ(test, dm_ism_test_idle.calls, 1);
++		KUNIT_EXPECT_FALSE(test, dm_ism_test_idle.last_allow);
++		KUNIT_EXPECT_FALSE(test, adev->dm.dc->idle_optimizations_allowed);
++
++		amdgpu_dm_ism_commit_event(&acrtc->ism,
++					   DM_ISM_EVENT_END_CURSOR_UPDATE);
++		KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
++				(int)DM_ISM_STATE_HYSTERESIS_WAITING);
++		KUNIT_EXPECT_TRUE(test, delayed_work_pending(&acrtc->ism.delayed_work));
++		KUNIT_EXPECT_EQ(test, dm_ism_test_idle.calls, 1);
++		KUNIT_EXPECT_FALSE(test, adev->dm.dc->idle_optimizations_allowed);
++
++		/* Run the hysteresis timer's event by hand. */
++		cancel_delayed_work(&acrtc->ism.delayed_work);
++		amdgpu_dm_ism_commit_event(&acrtc->ism,
++					   DM_ISM_EVENT_TIMER_ELAPSED);
++		KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
++				(int)DM_ISM_STATE_OPTIMIZED_IDLE_SSO);
++		KUNIT_EXPECT_EQ(test, dm_ism_test_idle.calls, 2);
++		KUNIT_EXPECT_TRUE(test, dm_ism_test_idle.last_allow);
++		KUNIT_EXPECT_TRUE(test, adev->dm.dc->idle_optimizations_allowed);
 +	}
-+	return 0;
++
++	amdgpu_dm_ism_flush(&acrtc->ism);
 +}
 +
- static int kfd_event_page_set(struct kfd_process *p, void *kernel_address,
- 		       uint64_t size, uint64_t user_handle)
- {
-@@ -339,8 +363,12 @@ int kfd_event_create(struct file *devkfd, struct kfd_process *p,
- 		     uint64_t *event_page_offset, uint32_t *event_slot_index)
- {
- 	int ret = 0;
--	struct kfd_event *ev = kzalloc_obj(*ev);
-+	struct kfd_event *ev;
- 
-+	if ((int)event_type == KFD_EVENT_TYPE_INVALID)
-+		return -EINVAL;
++/**
++ * dm_test_ism_cursor_in_full_power_leaves_idle - FULL_POWER cursor is a no-op
++ * @test: KUnit test context
++ *
++ * A CRTC in FULL_POWER_RUNNING has no pending hysteresis timer that would
++ * allow idle again, so a cursor update there must not disallow idle;
++ * otherwise idle could stay off after the cursor stops.
++ */
++static void dm_test_ism_cursor_in_full_power_leaves_idle(struct kunit *test)
++{
++	struct amdgpu_device *adev;
++	struct amdgpu_crtc *acrtc = alloc_test_acrtc(test, &adev);
++	struct amdgpu_dm_ism_config config = dm_ism_test_cursor_config;
 +
-+	ev = kzalloc_obj(*ev);
- 	if (!ev)
- 		return -ENOMEM;
- 
-@@ -350,6 +378,7 @@ int kfd_event_create(struct file *devkfd, struct kfd_process *p,
- 
- 	spin_lock_init(&ev->lock);
- 	init_waitqueue_head(&ev->wq);
-+	INIT_LIST_HEAD(&ev->waiters);
- 
- 	*event_page_offset = 0;
- 
-@@ -414,7 +443,8 @@ int kfd_criu_restore_event(struct file *devkfd,
- 	}
- 	*priv_data_offset += sizeof(*ev_priv);
- 
--	if (ev_priv->event_id > INT_MAX) {
-+	if (ev_priv->event_id > INT_MAX ||
-+	    (int)ev_priv->type == KFD_EVENT_TYPE_INVALID) {
- 		ret = -EINVAL;
- 		goto exit;
- 	}
-@@ -431,6 +461,7 @@ int kfd_criu_restore_event(struct file *devkfd,
- 
- 	spin_lock_init(&ev->lock);
- 	init_waitqueue_head(&ev->wq);
-+	INIT_LIST_HEAD(&ev->waiters);
- 
- 	mutex_lock(&p->event_mutex);
- 	switch (ev->type) {
-@@ -668,15 +699,23 @@ static void acknowledge_signal(struct kfd_process *p, struct kfd_event *ev)
- 	WRITE_ONCE(p->signal_page[ev->event_id], UNSIGNALED_EVENT_SLOT);
- }
- 
--static void set_event_from_interrupt(struct kfd_process *p,
--					struct kfd_event *ev)
-+static bool set_event_from_interrupt(struct kfd_process *p,
-+				     struct kfd_event *ev)
- {
--	if (ev && event_can_be_gpu_signaled(ev)) {
-+	bool signaled = false;
++	setup_commit_test(test, acrtc, &config);
++	adev->dm.dc->idle_optimizations_allowed = true;
 +
-+	if (!ev)
-+		return false;
++	scoped_guard(mutex, &adev->dm.dc_lock) {
++		amdgpu_dm_ism_commit_event(&acrtc->ism,
++					   DM_ISM_EVENT_BEGIN_CURSOR_UPDATE);
++		KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
++				(int)DM_ISM_STATE_FULL_POWER_BUSY);
++		amdgpu_dm_ism_commit_event(&acrtc->ism,
++					   DM_ISM_EVENT_END_CURSOR_UPDATE);
++		KUNIT_EXPECT_EQ(test, (int)acrtc->ism.current_state,
++				(int)DM_ISM_STATE_FULL_POWER_RUNNING);
 +
-+	spin_lock(&ev->lock);
-+	if (event_can_be_gpu_signaled(ev)) {
- 		acknowledge_signal(p, ev);
--		spin_lock(&ev->lock);
- 		set_event(ev);
--		spin_unlock(&ev->lock);
-+		signaled = true;
- 	}
-+	spin_unlock(&ev->lock);
-+
-+	return signaled;
- }
- 
- void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
-@@ -700,9 +739,7 @@ void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
- 		ev = lookup_signaled_event_by_partial_id(p, partial_id,
- 							 valid_id_bits,
- 							 signal_mailbox_updated);
--	if (ev) {
--		set_event_from_interrupt(p, ev);
--	} else if (p->signal_page) {
-+	if (!(ev && set_event_from_interrupt(p, ev)) && p->signal_page) {
- 		/*
- 		 * Partial ID lookup failed. Assume that the event ID
- 		 * in the interrupt payload was invalid and do an
-@@ -754,8 +791,10 @@ static struct kfd_event_waiter *alloc_event_waiters(uint32_t num_events)
- 	if (!event_waiters)
- 		return NULL;
- 
--	for (i = 0; i < num_events; i++)
-+	for (i = 0; i < num_events; i++) {
- 		init_wait(&event_waiters[i].wait);
-+		INIT_LIST_HEAD(&event_waiters[i].event_list);
++		KUNIT_EXPECT_EQ(test, dm_ism_test_idle.calls, 0);
++		KUNIT_EXPECT_TRUE(test, adev->dm.dc->idle_optimizations_allowed);
 +	}
- 
- 	return event_waiters;
- }
-@@ -771,6 +810,7 @@ static int init_event_waiter(struct kfd_process *p,
- 
- 	spin_lock(&ev->lock);
- 	waiter->event = ev;
-+	list_add_tail(&waiter->event_list, &ev->waiters);
- 	waiter->activated = ev->signaled;
- 	ev->signaled = ev->signaled && !ev->auto_reset;
- 
-@@ -886,16 +926,20 @@ static void free_waiters(uint32_t num_events, struct kfd_event_waiter *waiters,
- {
- 	uint32_t i;
- 
--	for (i = 0; i < num_events; i++)
--		if (waiters[i].event) {
--			spin_lock(&waiters[i].event->lock);
--			remove_wait_queue(&waiters[i].event->wq,
--					  &waiters[i].wait);
-+	for (i = 0; i < num_events; i++) {
-+		struct kfd_event *ev = waiters[i].event;
 +
-+		if (ev) {
-+			spin_lock(&ev->lock);
-+			list_del_init(&waiters[i].event_list);
-+			remove_wait_queue(&ev->wq, &waiters[i].wait);
- 			if (undo_auto_reset && waiters[i].activated &&
--			    waiters[i].event && waiters[i].event->auto_reset)
--				set_event(waiters[i].event);
--			spin_unlock(&waiters[i].event->lock);
-+			    ev->type != KFD_EVENT_TYPE_INVALID &&
-+			    ev->auto_reset)
-+				set_event(ev);
-+			spin_unlock(&ev->lock);
- 		}
-+	}
- 
- 	kfree(waiters);
- }
-@@ -1033,12 +1077,10 @@ static void lookup_events_by_type_and_signal(struct kfd_process *p,
- 
- 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 	idr_for_each_entry_continue(&p->event_idr, ev, id)
--		if (ev->type == type) {
-+		if (!spin_lock_event_type(ev, type)) {
- 			send_signal = false;
--			dev_dbg(kfd_device,
--					"Event found: id %X type %d",
--					ev->event_id, ev->type);
--			spin_lock(&ev->lock);
-+			dev_dbg(kfd_device, "Event found: id %X type %d",
-+				ev->event_id, ev->type);
- 			set_event(ev);
- 			if (ev->type == KFD_EVENT_TYPE_MEMORY && ev_data)
- 				ev->memory_exception_data = *ev_data;
-@@ -1145,10 +1187,9 @@ void kfd_signal_vm_fault_event(struct kfd_process_device *pdd,
- 
- 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 	idr_for_each_entry_continue(&p->event_idr, ev, id)
--		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
--			spin_lock(&ev->lock);
-+		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
- 			ev->memory_exception_data = data ? *data :
--							memory_exception_data;
-+						memory_exception_data;
- 			set_event(ev);
- 			spin_unlock(&ev->lock);
- 		}
-@@ -1218,16 +1259,14 @@ void kfd_signal_reset_event(struct kfd_node *dev)
- 
- 		id = KFD_FIRST_NONSIGNAL_EVENT_ID;
- 		idr_for_each_entry_continue(&p->event_idr, ev, id) {
--			if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
--				spin_lock(&ev->lock);
-+			if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_HW_EXCEPTION)) {
- 				ev->hw_exception_data = hw_exception_data;
- 				ev->hw_exception_data.gpu_id = user_gpu_id;
- 				set_event(ev);
- 				spin_unlock(&ev->lock);
- 			}
--			if (ev->type == KFD_EVENT_TYPE_MEMORY &&
--			    reset_cause == KFD_HW_EXCEPTION_ECC) {
--				spin_lock(&ev->lock);
-+			if (reset_cause == KFD_HW_EXCEPTION_ECC &&
-+			    !spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
- 				ev->memory_exception_data = memory_exception_data;
- 				ev->memory_exception_data.gpu_id = user_gpu_id;
- 				set_event(ev);
-@@ -1339,15 +1378,13 @@ void kfd_signal_poison_consumed_event(struct kfd_node *dev, u32 pasid)
- 	rcu_read_lock();
- 
- 	idr_for_each_entry_continue(&p->event_idr, ev, id) {
--		if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
--			spin_lock(&ev->lock);
-+		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_HW_EXCEPTION)) {
- 			ev->hw_exception_data = hw_exception_data;
- 			set_event(ev);
- 			spin_unlock(&ev->lock);
- 		}
- 
--		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
--			spin_lock(&ev->lock);
-+		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
- 			ev->memory_exception_data = memory_exception_data;
- 			set_event(ev);
- 			spin_unlock(&ev->lock);
-@@ -1377,8 +1414,7 @@ void kfd_signal_process_terminate_event(struct kfd_process *p)
- 	/* iterate from id 1 for KFD_EVENT_TYPE_SIGNAL events */
- 	id = 1;
- 	idr_for_each_entry_continue(&p->event_idr, ev, id)
--		if (ev->type == KFD_EVENT_TYPE_SIGNAL) {
--			spin_lock(&ev->lock);
-+		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_SIGNAL)) {
- 			set_event(ev);
- 			spin_unlock(&ev->lock);
- 		}
-diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.h b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-index 827a2c7d7721..3ef593d24a71 100644
---- a/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-+++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
-@@ -60,7 +60,8 @@ struct kfd_event {
- 	int type;
- 
- 	spinlock_t lock;
--	wait_queue_head_t wq; /* List of event waiters. */
-+	wait_queue_head_t wq; /* List of sleeping event waiters. */
-+	struct list_head waiters; /* All active waiters referencing ev. */
- 
- 	/* type specific data */
- 	union {
-@@ -80,6 +81,9 @@ struct kfd_event {
- #define KFD_EVENT_TYPE_DEBUG 5
- #define KFD_EVENT_TYPE_MEMORY 8
- 
-+/* Internal state for events being torn down */
-+#define KFD_EVENT_TYPE_INVALID (-1)
++	amdgpu_dm_ism_flush(&acrtc->ism);
++}
 +
- extern void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
- 				       uint32_t valid_id_bits,
- 				       bool signal_mailbox_updated);
+ /**
+  * dm_test_ism_exit_from_optimized_idle_disallows_idle - leaving OPTIMIZED_IDLE
+  * @test: KUnit test context
+@@ -1615,6 +1723,8 @@ static struct kunit_case dm_ism_test_cases[] = {
+ 	KUNIT_CASE(dm_test_ism_commit_allows_idle_on_optimized_idle),
+ 	KUNIT_CASE(dm_test_ism_commit_enables_sso_on_optimized_idle_sso),
+ 	KUNIT_CASE(dm_test_ism_commit_disallows_idle_on_timer_aborted),
++	KUNIT_CASE(dm_test_ism_cursor_in_hysteresis_disallows_idle),
++	KUNIT_CASE(dm_test_ism_cursor_in_full_power_leaves_idle),
+ 	/* dm_ism_dispatch_power_state previous-state arms */
+ 	KUNIT_CASE(dm_test_ism_exit_from_optimized_idle_disallows_idle),
+ 	KUNIT_CASE(dm_test_ism_exit_from_sso_disallows_idle),
 
