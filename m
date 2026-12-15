@@ -1,62 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364287;
-	b=HmTiZ8LNCM9zHPPPfe6dgrUgHzNkwW9Z0HenT/sZa53Dcn5NfnkFoBULZi7kri6wkdfG
-	 sZGLyN/Ivmv3Vo/OptHxBQZZl3cW+nV34PXZBsjQb6p0JlR/jYnCvLQLpNenMoovVRKyi
-	 sRuImRZz/QTCbNqJ/djoO2fOto0L1MnoRN05U+5M1b1ih1GwkjzLjuDzNvrMN/v382Xhj
-	 2581C+e+4wqj659vGwkkTQYhVwS4eU6frULc8Bwj+zOMmde0kouKZdLcB4DCNSmd+Gf8q
-	 6KRLu1Kng+xLnanI5boLFqMSoOyrIoc/+GGMOy5t+reiD1v038nzvBscih0mlbWKGrQ==
+	t=1797364342;
+	b=ZPho/MZoGC2VE0MHw9xZKQAdg2iy8YNSuQa/W+Fj3YJRFMvPbE99/nL0Y2zhre7ZB4YR
+	 fHfb2WSYvCP8xjB3XIvW+IAUu2RTcRgwl3gLllDi3tnoMIjJLdmbEVpKl5LiUlGPnu/WJ
+	 8NWxHuuWm619cSLD+OzIKbe6G5eLdeB2E6gjlJ6TUty1WJ5W8nIYiRYSSxW7S2/45RL/J
+	 Gc/gc91ozyOUSzUrH8H6iFIitOA94oCyiPbwksnrkAtazrSVEtqRhoiJvQXPbeSk5TWRk
+	 aLN0lTZ9++sNfZay+kzSQ5kRxPdz5LdyfXwFAnXYL/0rsm02XOu3Mug2xKoYjMj2pzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364287;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WyjpAcZzcmHxgZcwm6ahTVo5FbtGfSoApc7wGZXTtUM=;
-	b=ly1cWTiFOkBDQ6tt/qh0boHvBZudZh8/4Hjq/jpYVNcrlCrLH5tQ/6hiigdA61kkgBlf
-	 ffp+T0IepTrC52UEHq8ywoITGh69jXZ1QcTyXQqkxNH6qtQGNOVsYJo0YgChN+QhK5H7b
-	 dGnh3VhPnm2N140SRgq40llTD8Sb8L8ozD50ArvZH/Nf7Lcoa7tB8pxufoPu26NlzQ4Ar
-	 GCf636Ar65v0TgPyB1550w8hmQj+BGIXnmTRBN/LsUh+RXO6w0Zu/c4gzW9NXxiWRis/3
-	 jXVteqn1vF5fMrWca+FYugN3N/OI7V1fmOpta2lDkMwCQqcU1ybvgxBbB+BXESZ0XNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364342;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=rGVlvpT9UuaSjHPVXwHb/L9Vwtqbrc0c+Jzw6dmxvB4=;
+	b=EuBJvZRASCNGlkjrio60yxckNEU76qkdc4/g7il4/xeO/mo3Iv/0SPdHDPsH7Xna6Wf5
+	 6DK8e8T8nqO1ycrgALrWQX58yvgMkDyZuK79X9AItb5LG+LcimMHEBAqVZ4046fjfndnj
+	 v+i6BYf/RV/9NidMwO45NMkouX7PH28OJZqrrEomAAe9+QEKMiMLKduN8H/9Cf7mZ+Dm4
+	 Iy/ynHxrQxAc7eZaI6g8lZXZCLLGp3I6WyrtKF+FAcaTS6zT1G/44ZTAxccjoG4YmUr6v
+	 RDop8qLzoE/CrSEON5FmVUyC6ceuPY+8PucBFrPc7MsP7JaGId93QrrIkDJtMvbESCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBmIks6B;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hqwwvnhS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FF3606A31D;
-	Tue, 15 Dec 2026 19:51:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED86606A31D;
+	Tue, 15 Dec 2026 19:52:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBmIks6B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DB991F00936;
-	Tue, 15 Dec 2026 19:51:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797364287;
-	bh=WyjpAcZzcmHxgZcwm6ahTVo5FbtGfSoApc7wGZXTtUM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HBmIks6BRtk5zDxvPZX8Lv04ondz/FW1gKjHb9darkTku1/T7AMqu6GLuSxDA2HxV
-	 hGWYjgVxt/+JJB8/0PAcka3pIqCSpwwedkTmCI+Sj8EatW6d4sELJKWRNYDFAh2UX7
-	 SS4D2rDkT2BFYLCEKib10JaHRt1Sg7q951wIYwS0Jj96/u2Prw7gj7n9mP+KNL7yox
-	 NpbYlyX0gn2NcxrPkhsREkWkSnGFteo3X3lLia9Y9ppILjvQRUDz7ZpRHdvZcV4hPI
-	 J6s1XPjBRn0X0r8ApJ3cOab2eyck2StnD5MeGQmZsLyydwy0vE5GegeIZfLqCWqVLZ
-	 N/HeDvQkvOVGA==
-From: Simon Horman <horms@kernel.org>
-To: luob87709@gmail.com
-Cc: Simon Horman <horms@kernel.org>,
-	david@ixit.cz,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	oe-linux-nfc@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v4 1/2] nfc: rawsock: serialize SEND_SHUTDOWN and write queue teardown
-Date: Tue, 15 Dec 2026 19:51:11 +0000
-Message-ID: <20261215195111.946932-1-horms@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207065256.457-2-luob87709@gmail.com>
-References: <20261207065256.457-2-luob87709@gmail.com>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=hqwwvnhS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E58E1F00936;
+	Tue, 15 Dec 2026 19:52:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797364342;
+	bh=rGVlvpT9UuaSjHPVXwHb/L9Vwtqbrc0c+Jzw6dmxvB4=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=hqwwvnhSWsi1d3P+RvBqR5TsrZcoKWLza4keIVc8Am5LeOU3NvLStu7vnU2gz+IPd
+	 y1uN/DTnlzfShd2thyEQYE0c8dWpo3AqNvpN5nRRGEEWFZq5m0vp52nGDLFIM4+5Xu
+	 icsK6RviDIbFE+2IvH4v2DY+zoB80x5J38mU8s6g=
+Date: Tue, 15 Dec 2026 11:52:21 -0800
+To: mm-commits@vger.kernel.org,tj@kernel.org,stable@vger.kernel.org,
+	shuah@kernel.org,shakeel.butt@linux.dev,rppt@kernel.org,
+	roman.gushchin@linux.dev,muchun.song@linux.dev,mkoutny@suse.com,
+	mhocko@kernel.org,hannes@cmpxchg.org,studyjinhuang@gmail.com,
+	akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261210010125.723547-1-studyjinhuang@gmail.com>
+References: <20261210010125.723547-1-studyjinhuang@gmail.com>
+Subject: + selftests-cgroup-fix-pipe-fd-leak-in-test_memcg_sock.patch added to mm-unstable branch
+Message-Id: <20261215195222.2E58E1F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,143 +55,93 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-This is an AI-generated review of your patch. The human sending this
-email says "This does appear to be a legitimate concern."
-Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207065256.457-2-luob87709@gmail.com?part=1
----
-nfc: rawsock: serialize SEND_SHUTDOWN and write queue teardown
 
-This patch serializes three things in net/nfc/rawsock.c under
-sk->sk_write_queue.lock: SEND_SHUTDOWN updates and checks, write queue
-purging, and tx_work scheduling. rawsock_tx_work() now returns cleanly
-when the queue is empty, and rawsock_sendmsg() refuses to queue new data
-once SEND_SHUTDOWN is set.
+The patch titled
+     Subject: selftests: cgroup: fix pipe fd leak in test_memcg_sock()
+has been added to the -mm mm-unstable branch.  Its filename is
+     selftests-cgroup-fix-pipe-fd-leak-in-test_memcg_sock.patch
 
-> 2. rawsock_tx_work() checks SEND_SHUTDOWN without sk_write_queue.lock
->    and then passes skb = skb_dequeue(&sk->sk_write_queue) directly to
->    skb_get_kcov_handle(skb) and nfc_data_exchange() without checking
->    for NULL.  If rawsock_report_error() purges sk_write_queue in
->    between, skb is NULL and dereferencing it crashes.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/selftests-cgroup-fix-pipe-fd-leak-in-test_memcg_sock.patch
 
-[Severity: Low]
-Is there a concrete interleaving where this can happen?
+This patch will later appear in the mm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-rawsock_report_error() has two callers:
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
-  rawsock_tx_work(), after its own dequeue
-  the error path of rawsock_data_exchange_complete()
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
 
-The second caller can only run while an exchange is in flight. During that
-time tx_work_scheduled stays true, so rawsock_sendmsg() does not schedule
-tx_work:
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
-    if (!nfc_rawsock(sk)->tx_work_scheduled) {
-        schedule_work(&nfc_rawsock(sk)->tx_work);
-        nfc_rawsock(sk)->tx_work_scheduled = true;
-    }
+------------------------------------------------------
+From: Jin Huang <studyjinhuang@gmail.com>
+Subject: selftests: cgroup: fix pipe fd leak in test_memcg_sock()
+Date: Wed,  9 Dec 2026 18:01:25 -0700
 
-The only other place that schedules tx_work is the success path of
-rawsock_data_exchange_complete(), and that path doesn't call
-rawsock_report_error().
+test_memcg_sock() creates a pipe for each tcp_server child it starts,
+through which the child reports whether it could set up its listening
+socket.  Two error paths jump to cleanup without closing that pipe:
 
-Work items don't run reentrantly. nci_data_exchange_complete() in
-net/nfc/nci/data.c also claims the completion only once:
+- if cg_run_nowait() fails, both ends of the pipe are leaked;
+- if the report cannot be read, e.g. because the child exited or was
+  killed before writing it, the read end is leaked.
 
-    if (!test_and_clear_bit(NCI_DATA_EXCHANGE, &ndev->flags)) {
-        kfree_skb(skb);
-        return;
-    }
+The leaked fds stay open until test_memcontrol exits.
 
-So the callback can't fire twice for one exchange.
+Close the remaining pipe ends on both error paths.
 
-The only possible route is outside rawsock. nci_data_exchange_complete()
-reads cb_context before it claims the bit. An unsolicited target frame
-that races with a new transceive from another socket might then deliver a
-stale completion to an earlier socket. That would be a separate NCI issue,
-and the commit message doesn't describe it.
+Link: https://patch.msgid.link/20261210010125.723547-1-studyjinhuang@gmail.com
+Fixes: 5f8f019380b8 ("selftests: cgroup/memcontrol: add basic test for socket accounting")
+Signed-off-by: Jin Huang <studyjinhuang@gmail.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-fe34da2e-65ed-4efa-8c39-30afefad3e4b
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Acked-by: Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Michal Koutný <mkoutny@suse.com>
+Cc: Shuah Khan <shuah@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: <stable@vger.kernel.org>
 
-The locked __skb_dequeue() and the NULL check look like reasonable
-hardening. Could the commit message either describe a concrete
-interleaving (driver and context), or present this part as defensive?
+ tools/testing/selftests/cgroup/test_memcontrol.c |    9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-> diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
-> index f7d7a599fade7..2fa0f05aff2dc 100644
-> --- a/net/nfc/rawsock.c
-> +++ b/net/nfc/rawsock.c
+--- a/tools/testing/selftests/cgroup/test_memcontrol.c~selftests-cgroup-fix-pipe-fd-leak-in-test_memcg_sock
++++ a/tools/testing/selftests/cgroup/test_memcontrol.c
+@@ -1449,12 +1449,17 @@ static int test_memcg_sock(const char *r
+ 		port = args.port = 1000 + rand() % 60000;
+ 
+ 		pid = cg_run_nowait(memcg, tcp_server, &args);
+-		if (pid < 0)
++		if (pid < 0) {
++			close(args.ctl[0]);
++			close(args.ctl[1]);
+ 			goto cleanup;
++		}
+ 
+ 		close(args.ctl[1]);
+-		if (read(args.ctl[0], &err, sizeof(err)) != sizeof(err))
++		if (read(args.ctl[0], &err, sizeof(err)) != sizeof(err)) {
++			close(args.ctl[0]);
+ 			goto cleanup;
++		}
+ 		close(args.ctl[0]);
+ 
+ 		/* Skip if address family not supported by protocol */
+_
 
-[ ... ]
+Patches currently in -mm which might be from studyjinhuang@gmail.com are
 
-> @@ -239,14 +250,19 @@ static int rawsock_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
->  	}
->  
->  	spin_lock_bh(&sk->sk_write_queue.lock);
-> -	__skb_queue_tail(&sk->sk_write_queue, skb);
-> -	if (!nfc_rawsock(sk)->tx_work_scheduled) {
-> -		schedule_work(&nfc_rawsock(sk)->tx_work);
-> -		nfc_rawsock(sk)->tx_work_scheduled = true;
-> +	if (sk->sk_shutdown & SEND_SHUTDOWN) {
-> +		rc = -EPIPE;
-> +		kfree_skb(skb);
+selftests-cgroup-fix-pipe-fd-leak-in-test_memcg_sock.patch
 
-[Severity: Low]
-Should this branch check for a pending socket error before it returns
--EPIPE?
-
-sock_alloc_send_pskb() in net/core/sock.c reports sk_err first:
-
-    err = sock_error(sk);
-    if (err != 0)
-        goto failure;
-
-    err = -EPIPE;
-    if (READ_ONCE(sk->sk_shutdown) & SEND_SHUTDOWN)
-        goto failure;
-
-rawsock_ops uses sock_no_shutdown, so SEND_SHUTDOWN here can only come from
-rawsock_report_error(). rawsock_release() can't run at the same time
-because sendmsg holds a file reference.
-
-rawsock_report_error() always sets sk_err right before SHUTDOWN_MASK:
-
-    WRITE_ONCE(sk->sk_err, -err);
-    spin_lock_bh(&sk->sk_write_queue.lock);
-    sk->sk_shutdown = SHUTDOWN_MASK;
-
-Consider this sequence:
-
-  thread A passes nfc_alloc_send_skb()->sock_alloc_send_pskb() while
-  sk_err == 0, then runs memcpy_from_msg()
-
-  meanwhile a failing rawsock_data_exchange_complete() calls
-  rawsock_report_error()
-
-  thread A takes sk_write_queue.lock and sees SEND_SHUTDOWN
-
-Thread A then returns -EPIPE. The driver error (for example -EIO or
--ETIMEDOUT) stays in sk_err until a later syscall reports it.
-
-That seems to go against the commit message's stated goal that waiters
-"observe the NFC error rather than -EPIPE". Would something like this be
-more consistent?
-
-    rc = sock_error(sk) ? : -EPIPE;
-
-> +	} else {
-> +		__skb_queue_tail(&sk->sk_write_queue, skb);
-> +		if (!nfc_rawsock(sk)->tx_work_scheduled) {
-> +			schedule_work(&nfc_rawsock(sk)->tx_work);
-> +			nfc_rawsock(sk)->tx_work_scheduled = true;
-> +		}
->  	}
->  	spin_unlock_bh(&sk->sk_write_queue.lock);
->  
-> -	return len;
-> +	return rc ? : len;
->  }
-
-[ ... ]
--- 
-pw-bot: changes-requested
