@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348203;
-	b=3fmK9+AO0LvIyz7rkgHfZPihgsRKQiDpwO+rIc+sxft4iGOtcwgdpGJAuOa627F92Ypj
-	 G7PyWpuEth79K8drMp+W1vKyuJ+vZEb1/nBfIU/CnqIf37/ajC8h05l6Kf4QhnLaL9SlW
-	 qgFZO2aMWZnYZD9Wt/g6feQ9aXcQ0JFcK9n8M15vY5456yNunw4JEGdnLhUf7MZCTIv0u
-	 liShY1dj/heGRW/citijPFpxDQvocWRhkw0hQY2WmDXGDKQasgEV2+QFPgS6UAaAYmtJX
-	 AK9oNuINuQ+Agyjw8PWfZIhdDoItRX/ObCzK026hB576rGEENNBsZtCFCfFaNaTo7rA==
+	t=1797348206;
+	b=gXr+eGxNFYTUKlJs1uBMG8Fm8gcGxySD4pFTLXjkB9dGy/pERedOn5t2zkWJk0m4wlwp
+	 PRb07um1vyOVQGfJxMt2lHrIsOMifcdBsw9WhMc9GyB9zmIFMDsYrz/HBni2tsLwcLFdd
+	 zPIZst+M2nMbsCtkXs1NcVhX6uANFCrKPcZjMeeVk6ce6oUUsikRSVdNBKL7yBQE9aIpf
+	 UtNKE9tTD/0cTyrNF4dcIz6si4+xGJMeAkHAPnrMeqyRCITdi5TOwZ9VgP+iq2tMMLmZa
+	 RFc0utvhC/pKiZ+mB4yN7JAuk5MG0YsJZ7CXZUli04TBvewkU2rys2qvRnWGTWS3G1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348206;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LXSp4H8ccgEB3fSwc5RijJ/bp2mv2WZKWzLthZg5GLc=;
-	b=USuBDNM10HcPlpqFGtAhv4JvJ4EfAtVy4WTr4I+PtNu7pGDD4t/Dz0guwRNHjf0FC0We
-	 aG8/fbCW2/OE2Gi52c4PSVDLRlrJJr0xeCiYSrc3vPZQ5fu3SVYlWvcnZyMGHP8y3xpxy
-	 juwNmE6Tt9HX6C9Zi8J7aaIh0L7GKCwwmnaaRJ2k2SBIv5efeEO2MFabqbvcoPBdIl6+O
-	 Zmnxe3wSSStGjWrlAaRr1zjayhuUwtwTow+TsknYlFwLnLupzTpbtTqr0tYtkgCQIip2l
-	 hXMX79g4EdSQvFq8s048TxYdXr3EmP56Nfa6G+R4ji431/DjKokQlxWz2KyPtMc4ICw==
+	bh=N1NYxoFLsAV1Mj6ofR29emLlbI8hVNWdeMX2yJNWa4Y=;
+	b=xuKOo+3AbFwMOHq1hqbf5UWsdTmTdsGMkM351MMgwV6BTvWiHNdEH4WXprs2UWj6zZh2
+	 ZvegQA1/n6LQTNMgwlzOQxd8hHw+84cw1JPJRNVUl94WSfAqz0ehf8bzr4lxz7DUmskc5
+	 rhfsQJRVz5IaCnV+bDMjWqMuvVVcRZqK9BxojJqkoJuCL1dXoZ/ms2VsAZ/8RbH1oVYvo
+	 mvu7Pz/3xctg3n1jhPVan5gjRJY8i8SuqHfxuGiFiRovHROA13vcwuPD/TSIkvotk4l7P
+	 2w3iVbe9zgOfJSssD6vD1fz70zEFKqPXs4+SRo+Wap8KNoWLZ00ZeVjlbrk9uKl26gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HPoHpcvQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PCEexL6u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF8B606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:23:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E79606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:23:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HPoHpcvQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA4BC1F00936;
-	Tue, 15 Dec 2026 15:23:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PCEexL6u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B70A1F00936;
+	Tue, 15 Dec 2026 15:23:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797348203;
-	bh=LXSp4H8ccgEB3fSwc5RijJ/bp2mv2WZKWzLthZg5GLc=;
+	s=korg; t=1797348206;
+	bh=N1NYxoFLsAV1Mj6ofR29emLlbI8hVNWdeMX2yJNWa4Y=;
 	h=Subject:To:Cc:From:Date;
-	b=HPoHpcvQ1jF2QPDHGpk4XndcS3dg8CtDarCuItv0DYwUI3LkEqTwz3GanBIHb3U2J
-	 Yj6R0K0AOyl8XfDEFtc27AbsMgCnB/c53d/27DGU3J4yTvC4gX2GgCvT3IfmzRIyIj
-	 IT6BpC442sjthrFM7S25cv2RUFMLuPOjCkgNykzk=
-Subject: FAILED: patch "[PATCH] drm/msm/a6xx: Fix stale boot up BW vote" failed to apply to 6.18-stable tree
-To: jie.zhang@oss.qualcomm.com,akhilpo@oss.qualcomm.com,konrad.dybcio@oss.qualcomm.com,robin.clark@oss.qualcomm.com
+	b=PCEexL6ulfgAYC+c2fLaqCKDIif3SkDTx/Hh79JHWdKElV3dmjNaQpidISI079D0u
+	 huJbw+wnT3fGzZIYfmVoKychVzjeR39+VYrp8f0ixL2tUhuKDzFnFjXAPoCZWm8AZz
+	 f0wggPmfcdsIkf4txVvXWvb6pHEGCye9jiV9xO+g=
+Subject: FAILED: patch "[PATCH] xsk: fill in header offsets for TX checksum offload" failed to apply to 6.12-stable tree
+To: kerneljasonxing@gmail.com,bjorn@kernel.org,maciej.fijalkowski@intel.com,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:09:26 +0100
-Message-ID: <2026121526-rimmed-skeleton-5ea2@gregkh>
+Date: Tue, 15 Dec 2026 16:10:27 +0100
+Message-ID: <2026121527-dismount-willfully-b5f9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,23 +51,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 0989920b0904cc27ee79dbcdc384aef49298bde3
+git cherry-pick -x 67d7d9d30d976a1f72cdb993e1a19fedbcfc585e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121526-rimmed-skeleton-5ea2@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121527-dismount-willfully-b5f9@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,102 +79,167 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 0989920b0904cc27ee79dbcdc384aef49298bde3 Mon Sep 17 00:00:00 2001
-From: Jie Zhang <jie.zhang@oss.qualcomm.com>
-Date: Sat, 24 Oct 2026 16:00:09 +0530
-Subject: [PATCH] drm/msm/a6xx: Fix stale boot up BW vote
+From 67d7d9d30d976a1f72cdb993e1a19fedbcfc585e Mon Sep 17 00:00:00 2001
+From: Jason Xing <kerneljasonxing@gmail.com>
+Date: Tue, 1 Dec 2026 15:57:31 +0800
+Subject: [PATCH] xsk: fill in header offsets for TX checksum offload
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-An initial bus bandwidth is voted during boot to bring up the GMU. In GPUs
-where the GMU drives bandwidth scaling, this boot-time BW vote is
-redundant and can be removed.
+An XDP_TXMD_FLAGS_CHECKSUM request is turned into an skb carrying
+CHECKSUM_PARTIAL by xsk_skb_metadata() where csum_start/csum_offset/
+ip_summed are set.
 
-Fixes: 7047e655a567 ("drm/msm: adreno: find bandwidth index of OPP and set it along freq index")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jie Zhang <jie.zhang@oss.qualcomm.com>
-Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/762796/
-Message-ID: <20261024-assorted-fixes-oct-v1-3-2977f974ddb7@oss.qualcomm.com>
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+However skb->protocol stays 0, the offload never actually reaches
+the hardware and checksum ends up being computed in software:
+1. harmonize_features() strips the checksum features on devices.
+2. ice_features_check() rejects the frame on NETIF_F_HW_CSUM capable ice.
 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-index 7e80670736a6..991db3c9cd96 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-@@ -76,6 +76,13 @@ static irqreturn_t a6xx_hfi_irq(int irq, void *data)
- 	return IRQ_HANDLED;
+The frame layout comes from user space, and request.csum_start is
+already the offset of the L4 header from the start of the frame. It is
+checked against the L3 header length found in the frame, and the L4
+protocol has to be TCP or UDP with a matching csum_offset, so the
+transport header is known exactly.
+
+Only the L2 length has to be found, by parsing the Ethernet header and,
+when present, the VLAN tag stack. skb_header_pointer() is used for that,
+so it works for frames whose data is not in the linear part of the skb.
+
+skb->protocol is set to the outer ethertype, as the rest of the stack does
+for in-band VLAN tags, so skb_vlan_tagged() and vlan_features_check()
+keep seeing the tags. can_checksum_protocol() and the drivers get the L3
+type through vlan_get_protocol(). The mac header is anchored by the
+previous commit ("net: reset the mac header in __dev_direct_xmit()").
+
+A frame whose L2 header cannot be parsed, whose L3 type is not IPv4 or
+IPv6, whose csum_start does not match the L3 header length, or whose L4
+protocol and csum_offset disagree is left untouched, so
+validate_xmit_skb() keeps deciding between hardware offload and software
+checksum as before.
+
+The patch is based on Maciej suggestion: 1) do not rely on mac header that
+probe in AF_PACKET uses, 2) use skb_header_pointer and walk vlan tags to
+inspect the accurate location of each field that existing drivers
+possibly use.
+
+[1]: https://lore.kernel.org/all/arKm5gCaERk6MaGA@boxer/
+
+Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload support")
+Cc: stable@vger.kernel.org # depends on "net: reset the mac header in __dev_direct_xmit()"
+Suggested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Link: https://patch.msgid.link/20261201075731.36746-3-kerneljasonxing@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+
+diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+index 48a835e53518..c01e7087020f 100644
+--- a/net/xdp/xsk.c
++++ b/net/xdp/xsk.c
+@@ -11,8 +11,14 @@
+ 
+ #define pr_fmt(fmt) "AF_XDP: %s: " fmt, __func__
+ 
++#include <linux/if_arp.h>
++#include <linux/if_vlan.h>
+ #include <linux/if_xdp.h>
+ #include <linux/init.h>
++#include <linux/ip.h>
++#include <linux/ipv6.h>
++#include <linux/tcp.h>
++#include <linux/udp.h>
+ #include <linux/sched/mm.h>
+ #include <linux/sched/signal.h>
+ #include <linux/sched/task.h>
+@@ -1009,12 +1015,77 @@ static int xsk_skb_metadata(struct sk_buff *skb, void *buffer,
+ 	return 0;
  }
  
-+bool a6xx_gmu_scales_bw(struct a6xx_gmu *gmu)
-+{
-+	struct a6xx_gpu *a6xx_gpu = container_of(gmu, struct a6xx_gpu, gmu);
-+
-+	return a6xx_gpu->base.info->a6xx->bcms && gmu->nr_gpu_bws > 1;
-+}
-+
- bool a6xx_gmu_sptprac_is_on(struct a6xx_gmu *gmu)
+-static int xsk_skb_sw_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
++static int xsk_skb_csum(struct sk_buff *skb, struct xsk_buff_pool *pool)
  {
- 	u32 val;
-@@ -169,7 +176,6 @@ void a6xx_gmu_set_freq(struct msm_gpu *gpu, struct dev_pm_opp *opp,
- 		       bool suspended)
- {
- 	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
--	const struct a6xx_info *info = adreno_gpu->info->a6xx;
- 	struct a6xx_gpu *a6xx_gpu = to_a6xx_gpu(adreno_gpu);
- 	struct a6xx_gmu *gmu = &a6xx_gpu->gmu;
- 	u32 perf_index;
-@@ -187,7 +193,7 @@ void a6xx_gmu_set_freq(struct msm_gpu *gpu, struct dev_pm_opp *opp,
- 			break;
+-	if (unlikely(pool->tx_sw_csum &&
+-		     skb->ip_summed == CHECKSUM_PARTIAL))
++	struct ethhdr eth_buf, *eth;
++	int csum_start, l4_proto;
++	int nhoff = ETH_HLEN;
++	__be16 proto;
++
++	if (unlikely(skb->ip_summed != CHECKSUM_PARTIAL))
++		return 0;
++
++	if (unlikely(pool->tx_sw_csum))
+ 		return skb_checksum_help(skb);
  
- 	/* If enabled, find the corresponding DDR bandwidth index */
--	if (info->bcms && gmu->nr_gpu_bws > 1) {
-+	if (a6xx_gmu_scales_bw(gmu)) {
- 		unsigned int bw = dev_pm_opp_get_bw(opp, true, 0);
- 
- 		for (bw_index = 0; bw_index < gmu->nr_gpu_bws - 1; bw_index++) {
-@@ -1393,6 +1399,10 @@ int a6xx_gmu_resume(struct a6xx_gpu *a6xx_gpu)
- 	/* Set the GPU to the current freq */
- 	a6xx_gmu_set_initial_freq(gpu, gmu);
- 
-+	/* Clear the boot bus quota to allow GMU-driven BW scaling */
-+	if (a6xx_gmu_scales_bw(gmu))
-+		dev_pm_opp_set_opp(&gpu->pdev->dev, NULL);
++	if (unlikely(skb->dev->type != ARPHRD_ETHER))
++		return 0;
++
++	eth = skb_header_pointer(skb, 0, sizeof(*eth), &eth_buf);
++	if (unlikely(!eth))
++		return 0;
++
++	proto = eth->h_proto;
++	if (eth_type_vlan(proto)) {
++		proto = __vlan_get_protocol(skb, proto, &nhoff);
++		if (unlikely(!proto))
++			return 0;
++	}
++
++	csum_start = skb_checksum_start_offset(skb);
++
++	switch (proto) {
++	case htons(ETH_P_IP): {
++		struct iphdr ip_buf, *iph;
++
++		iph = skb_header_pointer(skb, nhoff, sizeof(*iph), &ip_buf);
++		if (!iph || iph->version != 4 || iph->ihl < 5 ||
++		    csum_start != nhoff + iph->ihl * 4)
++			return 0;
++		l4_proto = iph->protocol;
++		break;
++	}
++	case htons(ETH_P_IPV6): {
++		struct ipv6hdr ip6_buf, *ip6h;
++
++		ip6h = skb_header_pointer(skb, nhoff, sizeof(*ip6h), &ip6_buf);
++		if (!ip6h || ip6h->version != 6 ||
++		    csum_start != nhoff + (int)sizeof(*ip6h))
++			return 0;
++		l4_proto = ip6h->nexthdr;
++		break;
++	}
++	default:
++		return 0;
++	}
++
++	switch (l4_proto) {
++	case IPPROTO_TCP:
++		if (skb->csum_offset != offsetof(struct tcphdr, check))
++			return 0;
++		break;
++	case IPPROTO_UDP:
++		if (skb->csum_offset != offsetof(struct udphdr, check))
++			return 0;
++		break;
++	default:
++		return 0;
++	}
++
++	skb->protocol = eth->h_proto;
++	skb_set_network_header(skb, nhoff);
++	skb_set_transport_header(skb, csum_start);
 +
  	return 0;
+ }
  
- disable_irq:
-@@ -1913,7 +1923,7 @@ static int a6xx_gmu_rpmh_votes_init(struct a6xx_gmu *gmu)
- 		gmu->gmu_freqs, gmu->nr_gmu_freqs, "cx.lvl", "mx.lvl");
+@@ -1265,7 +1336,7 @@ static int __xsk_generic_xmit(struct sock *sk)
+ 			continue;
+ 		}
  
- 	/* Build the interconnect votes */
--	if (info->bcms && gmu->nr_gpu_bws > 1)
-+	if (a6xx_gmu_scales_bw(gmu))
- 		ret |= a6xx_gmu_rpmh_bw_votes_init(adreno_gpu, info, gmu);
- 
- 	return ret;
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.h b/drivers/gpu/drm/msm/adreno/a6xx_gmu.h
-index d3f6cd8b9741..b9e966e602e2 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.h
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.h
-@@ -239,6 +239,7 @@ bool a6xx_gmu_gx_is_on(struct adreno_gpu *adreno_gpu);
- bool a7xx_gmu_gx_is_on(struct adreno_gpu *adreno_gpu);
- bool a8xx_gmu_gx_is_on(struct adreno_gpu *adreno_gpu);
- bool a6xx_gmu_sptprac_is_on(struct a6xx_gmu *gmu);
-+bool a6xx_gmu_scales_bw(struct a6xx_gmu *gmu);
- void a6xx_sptprac_disable(struct a6xx_gmu *gmu);
- int a6xx_sptprac_enable(struct a6xx_gmu *gmu);
- 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_hfi.c b/drivers/gpu/drm/msm/adreno/a6xx_hfi.c
-index 6b34e704a70d..ac684d72d2b4 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_hfi.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_hfi.c
-@@ -810,7 +810,7 @@ static int a6xx_hfi_send_bw_table(struct a6xx_gmu *gmu)
- 	if (!msg)
- 		return -ENOMEM;
- 
--	if (info->bcms && gmu->nr_gpu_bws > 1)
-+	if (a6xx_gmu_scales_bw(gmu))
- 		a6xx_generate_bw_table(info, gmu, msg);
- 	else if (adreno_is_a618(adreno_gpu))
- 		a618_build_bw_table(msg);
+-		err = xsk_skb_sw_csum(skb, xs->pool);
++		err = xsk_skb_csum(skb, xs->pool);
+ 		if (unlikely(err)) {
+ 			xsk_drop_skb(skb);
+ 			goto out;
 
