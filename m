@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348246;
-	b=zH0VD8MapDuY3e52lYak5z2bQX01YFlV9KuUbvS4Be/aJfSRtjb2Y6o4C9pP4ZcY7Jfj
-	 IMqu992i3bqMXJ3v20UQFtWBZyHJ117No/6OihQDxSVN6MsCIqiqCa61HEIu5JAlXOkiK
-	 cYof1bHHI3QtEdtjcFLNbYsVV0YYmq2ha2jIrPXDzlhuTjcSC3StnAZGDu8j7ymuLRb9v
-	 hJSHsMgESi/jBaksTEKSTdrOoC1qGqSrWPEFSipL8eG3iFANxQ+XBN749GPAryWxMnn4B
-	 rHVUxE1KNW6x+QfT5shA9K9efxIUL0jlGqY1rfVfVaf+9E0NgxPUuCsL76+6mVJmxrQ==
+	t=1797348248;
+	b=tNk40+tQkdTMisrkljx+gpF/xO0NcMDXvYMSLzDmI84q1L2hRzQ/LnMPm1Oscwe8iEnV
+	 rtSUfyBF+UhS4gDwhhI/0wqKAHzguXQaO8R4PC+CbVPwKPVtecCxLnRU1X65qGJ9MgbFR
+	 oK3DQWAKbKQZDcPGPZ++pboXQq/CpSDHl/2Fr42VCbJKnaLjWV/x2cnP8gZ8CKE6PdAaU
+	 SKk8LGsuNl9bQPKbdH1W8+QLlcLaI+wuh5wWKt2fiW8kYIa7VkTg7ObtDr5XudrirGYmN
+	 PsgLoZHbU71Yfrb8IzAqFU/dAVpHSP14s12rV3dmCFXIn8vzTR8bnEB2rxUKNN9o+YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348248;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=bNPjzluf3QqkOC/zjDZ7vLnVbqImHFDTN8O/xNTYKZQ=;
-	b=J3d07Wz9kkhiHKtwDeiQKJkG/zN+IgqwD1Ay336XahQqIIkWxM9BGe8mEFaucROzhQC/
-	 Int0xN1KK3tqOjtibdnFy8nFXdkYWO6rXlKiFsBeaGqnHovx0BGV/9vR47taZbyy5wBl0
-	 B0nt8vEfj+zno1Mj0TGAsxPExQ8qIMiycfBlA0xWuP26E3bXwAXZQ7kRS4v0239u1eZhP
-	 Rpvt58wCmzak883LMZLacNUGjQFBjiOiNAkhuBrXKpr54mL0+nK+dH4mAcgT3le+919hD
-	 GCwbQa9mdo0lFsfvvple69zsGEg4r6/Nxw9MalGYOPDZp8WaaOrlAAhAwZ6iw5jn/1w==
+	bh=+W9p1im7zuo9Df4CHm81E4rRXmCViGqmF1ZIDWwDIuQ=;
+	b=L/Ui7U+waDeyijksQ9qHqQWClkfsPWYrTWQyGoJ3iWhWBolfJSV1NCsG/aGjhOW27BnX
+	 gYRoqYQC3YW10gSz2+rDQHFDbTgfXJ4UsR0gXcD7GflNUJTwhFqdRK+sChEN24GS1gdPP
+	 F8sA/S41C0q8rDgw0OExqVLDyhXgAC4fbDYDTE5tdlYQIFFcFV6ck0R9GLrD2GV1D2a2j
+	 uIsxQ0Kf8GlZqcW/A8cu/QnTTJSvNIHLBND1ggeg8ly0WX8pEKltKUuoMpxQxRz3Zq9EL
+	 I7W3au5bBwQVlQcBVeIFaSKn4RK3rdktktLe0v8z0525t1x8Jkt5nAqJZSoc04o868g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AdDHG1sw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hIblt5iq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA631606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:24:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93DD606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:24:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AdDHG1sw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CA201F00936;
-	Tue, 15 Dec 2026 15:24:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hIblt5iq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D2511F00936;
+	Tue, 15 Dec 2026 15:24:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797348245;
-	bh=bNPjzluf3QqkOC/zjDZ7vLnVbqImHFDTN8O/xNTYKZQ=;
+	s=korg; t=1797348248;
+	bh=+W9p1im7zuo9Df4CHm81E4rRXmCViGqmF1ZIDWwDIuQ=;
 	h=Subject:To:Cc:From:Date;
-	b=AdDHG1sw/ghcYlL5A+HpBQ+nHDDGUNlm23IC7HeqjkcoatXhdadH0eKcV1pnMJxoo
-	 GbLhsszwd+XCYQ0LHr75leerVWIpCAUVJJI1wRcr8ZB2TcKP3qYCH3OCSpzhMR4Am9
-	 DHUS4P43VGhX7sdpqR2SNjyFgDrqLw+lWsRuIV54=
-Subject: FAILED: patch "[PATCH] usb: xhci: Fix ep0 maxpacket update on enabled slots" failed to apply to 6.1-stable tree
+	b=hIblt5iqiBtHTOP7bQQiSmaFjaukLvdw6YcBpTxcG3wjjW3zWVjjFc2S3gJUNr81Z
+	 gsXTcr0CH9SN7coKxoqoiqtARy44H89hiKBSxMFhHFvLfr1KXTHEfEwjQ9uqXo/yVd
+	 cX9hlvEBue3edum/gcwsvcTbVTorfTi9FAGGdVzw=
+Subject: FAILED: patch "[PATCH] usb: xhci: Fix ep0 maxpacket update on enabled slots" failed to apply to 6.6-stable tree
 To: michal.pecio@gmail.com,gregkh@linuxfoundation.org,mathias.nyman@linux.intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 16:19:07 +0100
-Message-ID: <2026121507-brush-styling-394e@gregkh>
+Message-ID: <2026121507-distinct-dedicate-e36f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x e214556a001aa4c5b4e6597acb20a3007e6a763d
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121507-brush-styling-394e@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121507-distinct-dedicate-e36f@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
