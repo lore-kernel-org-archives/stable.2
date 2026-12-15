@@ -1,111 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336362;
-	b=a/gLrQcoBZlYv6nJVEY9R6bThQcAgkwj4vez+VdSAXXJlU0TNQpoCRYVGreutKQUnfj6
-	 L3YBvvJAWPNdqH5v6AxvD9oDTKgaq43pRrgyRYvG7TB6t0f0YPTR4yNzKjZE7Fb7X1O3O
-	 18HR1KBTdV7wEPqvR3Tum5KoOvflM9sN7zhk5mnP8xOJE2h+KC+i+OUNnNx5R0YePURDc
-	 XwpX8zrV1t+YOvEDa86LdFngp92mAPOceozb8zS9ryb8o1/9VT3zuz4osUnsjoyK9ylS7
-	 2iGn3YfUGvaBen2vnIeEz8t78k1Z07f5F6TlqAW4AITh0hxlwzvAd9SUCGv9tn3Fhfw==
+	t=1797336368;
+	b=pzL7RbmGMRQ850/Xf7vSub6ulmtSOhQYFqXHOYz7RooawwiJ7J+7w51U76SmBRc1mDHc
+	 NdS/cm6xPRKcXUm416x3OSqzFi8Pw1tbYVgJK6VsImOkKOc2i83oYXO6NmYeH8V5YT4ms
+	 dOUy4YvQWVpJP4lWqIMYBNMaVX6Ym71K2yAw6UTMDs0KTe65G1f6MH9xX0eXRmGJPxpNc
+	 aSn2SN5UaPMWaKGwau1o0yS3A5L3xZRlQ6DWhlqBdiTaTu4soK044SFJ65FfMyVKz9AFR
+	 Ta3QLhqEhx6d3ncZodea/46m40d3XEDWe+ziwgpsJ/4MSCeVcTXiS15OFFCugzpPdAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336362;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=feAonxzkxyJZqikU0rBPFzKaMEuzDyQSxCM/NTHVZQ0=;
-	b=YP6IQe6JTGkrmZ4VtkkqNLG+n1z+QPZpM+fgvYN15KOLWTsI/nspWg2zHnegClfawWXn
-	 fFB1F1X0w67+NC6lF64XKBMnbMW+96pBHsrITQ9+EprqWqaslgOTgsZiD4lSmeA74Oowq
-	 VIp8G4hHiO4CaAj6cA6RmlDNeSRVQWSvLZpql9OSY2w3n1bUP8BTPmxI1BuJwgijUEjk4
-	 HtQtplhLt8Sj+5DImSk0JC7VUkuhWcZYs3BpVSe2nTUcxtpd/FMU4CxH3niFok+9vCYUJ
-	 WdyNWcHzrRoPjKbbcoiG5UFYf0ARWFsVc+8gQk+Up9mRTPPmo2aOr+wg4ZkAdH9AyCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336368;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=nbYFpcBgeVHLMmtt6kjlKBDhiHNFygr2crI1O1kqdbA=;
+	b=mrVQsh6lWDq9GLSVWssS0xM5vESPifPUZMXzA9nYRhnAFr4b4pubywRzCUkGLCGtDjax
+	 jZuJfPfcJi/31+ilRO/kHdZGcdqorlEUSkGhlM8ZGNDLLnS7oAQPHmxoUP852UJfNHUMz
+	 Ze1ySxgX8djyeD+2zMTzqUsFrmSP8rMPo+3qcELj/6C839uzw/IcFT5MkuX035XCv5IfQ
+	 d+gaxrng1yZWlJZCaQNmkqP2e0FKx+5rbuNa/s2Q66GUG0azMgODSC/3yHfjEl2XhA9VV
+	 HikTfXWBYYAT0MyiQK0FGzwvjxM88uFRXDyKv9X6ojrn9cFRYTNQ3JWdMQEnCt1YKzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="Ln/9jRSx";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GM+arEt7;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=J00SFlUm;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Wr0FeHfH;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=mtijuzws;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ioOzxHzF;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C15B0606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:06:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C15B0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B16B606A321;
+	Tue, 15 Dec 2026 12:06:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B16B606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ln/9jRSx;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GM+arEt7
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF9ocdd144735
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:06:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	feAonxzkxyJZqikU0rBPFzKaMEuzDyQSxCM/NTHVZQ0=; b=Ln/9jRSx8Z/bVfMK
-	56q9XjgbuuGxVc6l9ZOmT/vP9/N8RykkZeSTzRYZ0FW5KTzX5D1FPREs6ZVDhtCg
-	ei9Jr4tZFQWDhPXEgFvvduvj50MlPx6z8ecdkYrZMG0sfv4mEcmLhK3i3MNjAoHt
-	7ZctB5KJI/o67ENrPwkAfeoy+9ATPwsR3teGQyB4q+WyQT43HrMipSk3d6Gu71ob
-	Z3/ENRfUscljFz6SVM9A/5PgxWJb0jTxtdH4C1YHqxFwnjivrJbu+a0FWpArRxfG
-	Nim9+/Z2ChIeAVbDvVLfgxymnKFuEr6cUiTywR+7fSdy0wCc/n06BOdJYWWftXcJ
-	qIrMwg==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjy2mhtaw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:06:00 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f04d6b4736so20550e0c.2
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 04:06:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797336360; x=1797941160; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=feAonxzkxyJZqikU0rBPFzKaMEuzDyQSxCM/NTHVZQ0=;
-        b=GM+arEt77637x8N2KtB+yDRKNBevRGPqxvXigG06yUSZS6xNDm0KIPGjEvsy3cbPky
-         AWNhVKbnsqFXk26hbszX/oU2zTEH4Akox7SINShO01q0dKana13LMHV1Atrnh0Cq8ZV7
-         eTKWXv0+szGJt5Pk4+OonMk0c+KsW6MC/deykTw8twwsQGMLQqyrGdIMRq+FJ3jRBi/Z
-         MtAMZWlgQkOF/OY75eJwuWtkWwGub1vfIe5FyYvOhroFDMLpo27xR0oCY+qVJs60Y52i
-         4y/xmvhFmWECmpJFKMZvjWDVXsv3K5CKP5cjbwcAuT+U4Y8wXTu8fQ2Y9JB0QIIpf1tO
-         xwTA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797336360; x=1797941160;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=feAonxzkxyJZqikU0rBPFzKaMEuzDyQSxCM/NTHVZQ0=;
-        b=gUs/AjwEG/8n8BYG5TjS+tUcyjNhJ8Lwep/aVhWj9msvPypt2dp5T1zIQ1IUkaAVJ/
-         BBvE0gMU6Ai7jg0Uaqkr/e6vi/zru1l26JEVW4tbem2ON7nPbtNqumagLLZ1XrAUeruf
-         8t1WZLJ8fjmElb6GJNQCug9t8vKQr1kFgYidy/4hd7BQYB00r06KPihKi3u2hsGS3HOw
-         R4LEYRypU6t+88xeI8OUSBWwCSiqL5T081GevtzmZRr96fQQA/XHTTILc1XTqTuzzisy
-         lH1mOIy/AdM5B49GQg6zai/UModX1lWryfP7UdSsdb6FgU/yRL7TyJve85YXFq7d4mkQ
-         aBDQ==
-X-Forwarded-Encrypted: i=1; AL+hErGqKWKb7x/dXWINIekr9iizcSYzmARfgwDM52FaMuyCnpi/Y0KyCUHB5zVS5WbfcXT3fu/AP+Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFsBYcstKjpqmS0cIOSqE7h88xlwRcbUHOnpQ2h9aHI2VhFT+jO
-	DN+wcmHFnX1MxmOgbY3mOaLM3Cl4e25zmbo0pXwOIUGQbH9nlfDXvDRZDUQ+p/sJEPUf8MXrweS
-	jXj5AKqftZhI5nET7pjDUkZhsirLokLC4f7fyvLtEVbaCiNyPH4BwoD2zUmM=
-X-Gm-Gg: AZFdTZegykIOOg2631DW1bJUQBfUpKSz0fSUNfRTi0pd3ZnNFtctuWl694Sappk82WF
-	tucgEvdIQS2HIXWLQbFN39eWjEbgcKRhclqOEdA4gbshi2pLaXReZgJCBaNlQ3uo9nF0yQEfyln
-	hn3SeBU45kI/DTyPWrt/seffv5IDanQYQ4bnKq9TkHNrwGKGdfnJqZzy3zN9l37uTt/Qlmfq1ok
-	DS4R7YYkkPA3J/Onhxyza5g/qtyPCXVwddYDz95siOD8NUDHTQxBV39GctE8v0LC46F+T0+D8k0
-	6pYBjwg6mAadduCUbEysXBCnl0lh0IXjiLY74yVSLsCjIxHU1blFLWOLNH/15GbVIwKYsuJiR3d
-	vZaGKQg9U3j3pTXvY3nFF0O6VEpJgnKVkyXLjEFIzS+NnWwofqHOIH0/LZIbEUUMudUMr614=
-X-Received: by 2002:a05:6122:4a52:10b0:5c9:91ba:5d7a with SMTP id 71dfb90a1353d-5f1a16bf2ebmr547278e0c.1.1797336359941;
-        Tue, 15 Dec 2026 04:05:59 -0800 (PST)
-X-Received: by 2002:a05:6122:4a52:10b0:5c9:91ba:5d7a with SMTP id 71dfb90a1353d-5f1a16bf2ebmr547246e0c.1.1797336359508;
-        Tue, 15 Dec 2026 04:05:59 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56577f85d0sm51471166b.25.2026.12.15.04.05.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 04:05:58 -0800 (PST)
-Message-ID: <7c6305d0-9018-43d4-a290-e81ca944352b@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 13:05:55 +0100
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=J00SFlUm;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Wr0FeHfH;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=mtijuzws;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=ioOzxHzF
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id D6133222ED;
+	Tue, 15 Dec 2026 12:06:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797336366; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nbYFpcBgeVHLMmtt6kjlKBDhiHNFygr2crI1O1kqdbA=;
+	b=J00SFlUmY0tItr08MGFZwJlVqAwdhfbp0jB/EnAwCRcn8gB4hjofEFRLaSkrsdqGvwgInH
+	x8CuE+0sB+p7z2j79dBD1zQba6wLBL/u9OJyoX0Nw9xU+RtNNG03LFOAR5jfMpqbH7C5ts
+	25NJOO5s/tb6LLCfwfF5A2woE740w7M=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797336366;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nbYFpcBgeVHLMmtt6kjlKBDhiHNFygr2crI1O1kqdbA=;
+	b=Wr0FeHfHYiSoRMLjCjVE/eanCnHSyvMr1HOd4OIWcRpNKaW3lo0u4FRqjgvrNCbQ+0rUYG
+	0gHw3L5dj5cf1OCQ==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=mtijuzws;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=ioOzxHzF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797336364; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nbYFpcBgeVHLMmtt6kjlKBDhiHNFygr2crI1O1kqdbA=;
+	b=mtijuzws9ZCu9CaPUnIAePzPtoiIvtiiDttaSTJt7mNqvvenWQ8s3163SHv2dtZjgPydAc
+	hU1FCB0Xv9k4R6ZtZX5ILAkSKf65YZfPaHgmLYeDVFv6vEa7x5tyNMXeeF7D4iiOUacNK8
+	ltrZV7EDqC+ziv1PKHwhvPpHHhgWYh0=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797336364;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=nbYFpcBgeVHLMmtt6kjlKBDhiHNFygr2crI1O1kqdbA=;
+	b=ioOzxHzFtks8Jfflftjg+gzORVXPv6lQqdA0/FboyQQYQBjE05jgCktxbPzYy4YskiVJpU
+	4Y+VMZxIidyvIUBQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 99D9813408;
+	Tue, 15 Dec 2026 12:06:04 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id S3aMICwtIWv3SAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 12:06:04 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 329F011E99D; Tue, 15 Dec 2026 13:06:00 +0100 (CET)
+Date: Tue, 15 Dec 2026 13:06:00 +0100
+From: Jan Kara <jack@suse.cz>
+To: Christian Brauner <brauner@kernel.org>
+Cc: linux-fsdevel@vger.kernel.org, Jann Horn <jannh@google.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Jan Kara <jack@suse.cz>, linux-kernel@vger.kernel.org, 
+	Lennart Poettering <lennart@poettering.net>, stable@vger.kernel.org
+Subject: Re: [PATCH RFC v5 1/9] xattr: retry inserting simple xattrs while
+ the hashtable is resized
+Message-ID: <k2q4g6aaxduzk4nepipjtfdnufy6k72atquev622ign7qebrah@qxcxrdi4ozco>
+References: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
+ <20261207-work-pidfs-inode-owner-v5-1-0ed934e3fd23@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,95 +115,130 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/6] drm/msm/dp: don't depopulate the eDP AUX bus on
- component unbind
-To: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov
- <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Jordan Crouse <jordan@cosmicpenguin.net>,
-        Antonino Maniscalco <antomani103@gmail.com>,
-        Sharat Masetty <smasetty@codeaurora.org>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, tingwei.zhang@oss.qualcomm.com,
-        stable@vger.kernel.org
-References: <20261215-dpu_unbind_rebind_display-v2-0-c54133fdf882@oss.qualcomm.com>
- <20261215-dpu_unbind_rebind_display-v2-1-c54133fdf882@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261215-dpu_unbind_rebind_display-v2-1-c54133fdf882@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: ot_bYQw2uD7iJgvZpKHMnisjjO1yJ1-R
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0OCBTYWx0ZWRfX8YTy13dnPoit
- nRRXV6h9HMG4AVDmYng3EM+vSnuw1DJKf7YJYSZ29nc46v9JqFs2B5debzxsXH82d+qsta37Ljj
- 38QA6keSak7KUpCLaHVr4cIdBJ/Ikq45we8XuC1LleNnEbX6KY3VfIaaUq74DO7/G+81pgm5LaV
- 5ZwX7rKgsjZN405uz+FqDWRGWoJDp/0K/w5x400Y5T9AyFhRAdhF5oFI8Uv96ZV22n1X1DsFCSa
- fFyrSzi8BEk5ygzT8iqHElij9XvqaIrmRscUM1e6yKvl2p9mG4NgtZJ5Es/EJLjVdbIfVV/V5IL
- 0/ohPoi6GdODYxt1xe9OmdlQ7LaszCwDS8T/mcauj3vRDGq4eqDB4dX6gbeZRBhRgjufd7QJ0Gd
- Rf9M9XgICWzzygMUNhHY8im8z2P5jBWEbvJ+wCI+oefwL8iqWD9XzbuYUjylsA+3vP4fPdHShgW
- SDE+uSYVXhGFGoFdCng==
-X-Proofpoint-ORIG-GUID: ot_bYQw2uD7iJgvZpKHMnisjjO1yJ1-R
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0OCBTYWx0ZWRfXwq9YpIc+LLMh
- 5PGQUrL52cUrdTYSeApsgrAgYlwvIM72KRFyaYS3R8/hMltbL6cn3x2zj7tPDbKRDo6g2UVCJrX
- jbUzgpXBXbfOTtm85eXxcLm7NOu9gwo=
-X-Authority-Analysis: v=2.4 cv=BZlNQbt2 c=1 sm=1 tr=0 ts=6b212d28 cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=c92rfblmAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=OF2pVuE9MXJa06HEay4A:9
- a=QEXdDO2ut3YA:10 a=hhpmQAJR8DioWGSBphRh:22 a=GvGzcOZaWPEFPQC_NcjD:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 bulkscore=0 clxscore=1015 adultscore=0 spamscore=0
- suspectscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150048
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207-work-pidfs-inode-owner-v5-1-0ed934e3fd23@kernel.org>
+X-Spamd-Result: default: False [-13.01 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	MISSING_XM_UA(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.cz:dkim,suse.cz:email,suse.com:email];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_TLS_LAST(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -13.01
+X-Spam-Level: 
+X-Rspamd-Queue-Id: D6133222ED
+X-Spam-Flag: NO
 
-On 12/15/26 9:19 AM, Yuanjie Yang wrote:
-> Since commit e2969ee30252 ("drm/msm/dp: move of_dp_aux_populate_bus() to
-> eDP probe()") the eDP AUX bus is populated at probe time with
-> devm_of_dp_aux_populate_bus(), but msm_dp_display_unbind() still
-> depopulates it. This frees the panel while dp->next_bridge keeps
-> pointing at it, and the first connector probe after a rebind crashes:
+On Mon 07-12-26 15:36:54, Christian Brauner wrote:
+> Setting user.* xattrs on sockets fails with EBUSY when enough processes
+> do it at the same time. With 16 processes each setting and removing an
+> xattr on its own socket for 10 seconds fsetxattr() failed in 11 of them:
 > 
->   Unable to handle kernel paging request at virtual address
->   0000000800000000
->   Workqueue: events output_poll_execute
->    panel_edp_get_modes+0x1b8/0x480 [panel_edp]
+>   task 14 iteration 101445: fsetxattr: Device or resource busy
+>   task 5 iteration 463913: fsetxattr: Device or resource busy
 > 
-> Drop the depopulate and leave it to the devm action registered at probe
-> time.
+> Since commit 1e7cd8a53b72 ("simpe_xattr: use per-sb cache") all simple
+> xattrs of a superblock live in a single hashtable. For sockfs that's one
+> table for all sockets on the system. rhashtable_insert_fast() fails with
+> -EBUSY if it races with a resize of the table. When the table it inserts
+> into is above 100% load it wants to grow it. But if a concurrent removal
+> has brought the table back below 75% by then and another resize is
+> still in progress it gives up. Before the switch to a shared table
+> writers to a table were serialized so the number of elements couldn't
+> change underneath an insertion. Now any user can make other users'
+> setxattr() calls fail. Automatic shrinking makes it a lot more likely as
+> constant insertions and removals keep the table resizing.
 > 
-> Fixes: e2969ee30252 ("drm/msm/dp: move of_dp_aux_populate_bus() to eDP probe()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanjie Yang <yuanjie.yang@oss.qualcomm.com>
+> The failure is transient. Retry the insertion just like
+> lib/test_rhashtable.c does. All callers can sleep as they allocate the
+> xattr with GFP_KERNEL.
+> 
+> Fixes: 1e7cd8a53b72 ("simpe_xattr: use per-sb cache")
+> Cc: stable@vger.kernel.org # v7.2+
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+
+Looks good. Feel free to add:
+
+Reviewed-by: Jan Kara <jack@suse.cz>
+
+								Honza
+
 > ---
->  drivers/gpu/drm/msm/dp/dp_display.c | 2 --
->  1 file changed, 2 deletions(-)
+>  fs/xattr.c | 22 ++++++++++++++++++----
+>  1 file changed, 18 insertions(+), 4 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-> index 3493cffb989a..bcbcb1aa013f 100644
-> --- a/drivers/gpu/drm/msm/dp/dp_display.c
-> +++ b/drivers/gpu/drm/msm/dp/dp_display.c
-> @@ -239,8 +239,6 @@ static void msm_dp_display_unbind(struct device *dev, struct device *master,
->  	struct msm_dp_display_private *dp = dev_get_dp_display_private(dev);
->  	struct msm_drm_private *priv = msm_drm_get_priv(master);
+> diff --git a/fs/xattr.c b/fs/xattr.c
+> index 0705801a62cc..9e55a1a0bc8b 100644
+> --- a/fs/xattr.c
+> +++ b/fs/xattr.c
+> @@ -1313,6 +1313,22 @@ static const struct rhashtable_params simple_xattr_params = {
+>  	.automatic_shrinking = true,
+>  };
 >  
-> -	of_dp_aux_depopulate_bus(dp->aux);
-
-Sashiko has major concerns:
-
-https://sashiko.dev/#/patchset/20261215-dpu_unbind_rebind_display-v2-1-c54133fdf882@oss.qualcomm.com
-
-Konrad
+> +/*
+> + * rhashtable_insert_fast() fails with -EBUSY if it races with a resize of
+> + * the table. That's transient so just try again.
+> + */
+> +static int simple_xattr_insert(struct rhashtable *ht, struct simple_xattr *xattr)
+> +{
+> +	int err;
+> +
+> +	for (;;) {
+> +		err = rhashtable_insert_fast(ht, &xattr->hash_node, simple_xattr_params);
+> +		if (err != -EBUSY)
+> +			return err;
+> +		cond_resched();
+> +	}
+> +}
+> +
+>  /**
+>   * simple_xattr_get - get an xattr object
+>   * @cache: anchor for the hash table
+> @@ -1485,9 +1501,7 @@ struct simple_xattr *simple_xattr_set(struct simple_xattr_cache *cache, struct l
+>  		 * new value simply insert it.
+>  		 */
+>  		if (new_xattr) {
+> -			err = rhashtable_insert_fast(ht,
+> -						     &new_xattr->hash_node,
+> -						     simple_xattr_params);
+> +			err = simple_xattr_insert(ht, new_xattr);
+>  			if (err)
+>  				return ERR_PTR(err);
+>  
+> @@ -1673,7 +1687,7 @@ int simple_xattr_add(struct simple_xattr_cache *cache, struct list_head *xattrs,
+>  		return PTR_ERR(ht);
+>  
+>  	new_xattr->parent = xattrs;
+> -	err = rhashtable_insert_fast(ht, &new_xattr->hash_node, simple_xattr_params);
+> +	err = simple_xattr_insert(ht, new_xattr);
+>  	if (err)
+>  		return err;
+>  
+> 
+> -- 
+> 2.53.0
+> 
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
