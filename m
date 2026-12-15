@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350620;
-	b=GbDLc3BJPq2BwNBEVmEvwcONyszCc58+cg9/F/ginwWSPobYkhjb1rFjoqeMEDDJOduL
-	 WbblapJ5XrkrdrCkvRyEOgDTsKuHppquXDkdj9+/1+7+BIRIhKe569EJ1a5EbmfZp2edN
-	 RLuzZaX6hvLmL7xLZwyAKAFM7zYxEPRsula0wPADzOA5RwjhIy3shPXVMEIBRF2XWUwpE
-	 qMCE3XMcBjbdtc0uD8whYT/64anVAqzJuszmlBCy2nLRxNjBurZ82qcqj1QjKmxswt27v
-	 BctUr/zdP9M8ZCamrGn+OGQtIg3jtW1Qjlv/sT0Ap9RLuwKbatTRV8sgDUIVRgfwT+g==
+	t=1797350623;
+	b=B4ccVQkg53gqVSXYabZ4MXx4zqI2//X7zG/nC/89N+eBzSx7StHrROfbz3cInQuIMfUX
+	 tglyDBHJGIIhh9ugi4xwkuqbePxfs5/4Q9lhVNK/c+E26q1Nv19PHuG56PuBNUfvAJGgj
+	 mj6/kBY3OcRC7QWQeYWxyhid2dh+L1+2FWxAXyZEy6hYmI3Uou4rR13fi+vpTZHXH6tjS
+	 d7lVRx5HcqTixuTn5NA3K+KSy/JBbza9yAs/mxlyiPUZBboHLcuCdX2M/GpB1m5vwSJcX
+	 POm7VpFqATr0PkriWY7RzPFIt9GKupnA+fG3PyE79SPGuMY2Z2dcZueGyagPPmzU2Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350623;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=On1yCoabaZ345ia30NMd1ToU1cEFeFEWQ0QWrc+mDJk=;
-	b=qNcTM1EvNI+70HjDDNgzQDg2+9HTgRVPPU6tW8SgVppSqYAPGwSiUzFYZ+pyZPWjwoA4
-	 qgORu3dkcEy3Gb+hRpridOBQ1nDS88cF/W4dANIBSlPw3ft0LuajLGGoRIINq4AEEHfSt
-	 6np28Np/7Vs8K9oz4wrEGcsLQtsBx7THmpZ17SVen7abyZYQIzrzegogu64r5oT3D42B3
-	 qbWupBMl4JR/upOYDDUBXJ3Mpm+fXmnHAujYPRaF3oZmNlAEY2I5OBStZD/YHmt/aPuHb
-	 Id7++xBjxDnZaQbBwk/LePu41ik9tFLZqyCrv+VfHvF/jpiAwV02ihnwOGj2dv8X9XQ==
+	bh=lJWMt4+wBgJ31meysKSMfBXNHtLfTya0bROezcw5Lgg=;
+	b=H9KSKJEiPmIZ8Q2lw+RAeSmD8/xuAlZTEI9YWfRBfAoAHg2/AqEeSdRzXOJdCIi+Rv9f
+	 YQjrgVjzAPXY0L8RZtCvWVqPcl+fuygNHnIETWxoIp3N7bbjQBchMoaFTUWKfXwqceo/c
+	 IW/oWXfDqOef+itpLVI6XUWkNugh+kYiucFp8Hvxcii0dIsOppvciuzak0D/jcB/9djFw
+	 f2nU2hMIteYYtVDMh81wILEOUEvXkRhuccCkmDyxEyqjXGupkLXp2gbd5vu1axOdX2hxS
+	 7nM+ZNSbkFx07mvdsvpxUFv3gJJmxvE4GJNHw4Ldgh4UqAF+uFTkm/IboGyXA1SqKDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="k/RBkW/h";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LfoOjPdj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42101606A322
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:03:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5516E606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:03:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=k/RBkW/h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 836AA1F00936;
-	Tue, 15 Dec 2026 16:03:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LfoOjPdj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A59E1F00936;
+	Tue, 15 Dec 2026 16:03:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350620;
-	bh=On1yCoabaZ345ia30NMd1ToU1cEFeFEWQ0QWrc+mDJk=;
+	s=korg; t=1797350623;
+	bh=lJWMt4+wBgJ31meysKSMfBXNHtLfTya0bROezcw5Lgg=;
 	h=Subject:To:Cc:From:Date;
-	b=k/RBkW/h8v1m2rZ6b2EVsFBhidkF45/BIQ8yevM/EpU7h151bk49Zw9ssDJMIUo3Z
-	 Ru6w6z4c5dCWfeXnAUND75c6yry7l+yfum/+nydjB5Tf2OO+1HqShKj9Ev3hWGqDGN
-	 2FeogJkJxH11sCHyDmEsTEi1Q36wTJHs5N1W9jN0=
-Subject: FAILED: patch "[PATCH] kprobes: Fix reuse_unused_kprobe() and unoptimization when" failed to apply to 6.1-stable tree
+	b=LfoOjPdjnSOJ2TBIuYWEGx/rzBP22E6riib4C0xmPLZZWECW5MPg2saakLmy2i5UC
+	 YFX6c+aBZFmYURMBQ01deAujkIE3fJl0XpWyE6JhP847j9IHT78pai9tL7hMrrtERd
+	 aWSyXMYNMcnvh5x9wDGnPjhrzZxZS1AIIl9+lp0w=
+Subject: FAILED: patch "[PATCH] kprobes: Fix reuse_unused_kprobe() and unoptimization when" failed to apply to 6.6-stable tree
 To: mhiramat@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 16:51:23 +0100
-Message-ID: <2026121523-cleaver-lapdog-87a0@gregkh>
+Message-ID: <2026121523-conjuror-refract-e082@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 60d7b31ffca306d1f6b43daf09d83728a1553cff
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121523-cleaver-lapdog-87a0@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121523-conjuror-refract-e082@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
