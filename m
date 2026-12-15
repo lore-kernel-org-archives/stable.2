@@ -1,80 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797353724;
-	b=2IfgbNSphLRM4qNe2ns3Tw++xq5e2paifYzgWUd2P09VqUaQc7dR5tVJqGdzRBBeqAVd
-	 3MK7Cn/Q5RVHYh8pLtI5ZSW83pDNvglcqQCL6SJs0rWkNyAsXyvJ62R1t3rN+E5ssXZ8V
-	 Jf+VGaN9x8SssFdDaJb+MvkNtZs2srqleHVr/m/dfJvaoB+3+lC8JJrrGz60LdwMA/bTk
-	 UnYQzCyN1F2rzRcX640nefmREvsLyhdKE2MqvVGGjpbOHnEANCiemgKrSOWzRfXp3j8fy
-	 6CygwCrJ/GAdpnBkqSSNwOP7HF4tch57NLytaN9GPVvGMIH+Q0rCATsYFnT+dlJ/ynA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353724;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=pxHUsQZ7EculBz1iUJFXDASi/1tpdCUWQehI0mqpCCM=;
-	b=wQpgkJf6F4SI0vF5We9x6vGzcJa9zoVLRPrk417PG19eGfJxUTQPmbytiaNIaduoMwAr
-	 GYCVtWLo9soJ0R4uIYjEwI6R5ddlXTgaeFaLsrhiZJRIXaQKsJsjfIVdKJZNccp7kmzOB
-	 QR7MWuzYaAcwAs3h5gc3SK9vH4jYFDatfo0xg+NLBgPNlPhcduzAEcqICCiAxQ82BYp4F
-	 rLwo7jxSd2bPns7uulBVvePvnzqVdOWKxQjnDRqwPwVWSl8cbTWN9hgGBJyfxulqntkTa
-	 EWBtSyASeJEHfo4k9dJMqAXnUB1NKg+SmiKAO9yX6/fzhFJ3ihHnvsTRzkDc+Cwe3pw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=M4fZDu9O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797353982;
+	b=MBC8hV7gC8PR1WTdUVh5j8sQFp25hNz2GBcUtRDJLVl+flnQ+S3xbXxIrjuqjb35Hu8P
+	 SzAxIZZaOkDvx6n2TjoM0a/HnMSUqP0gg9/wnZVW8+AVZxqy25WUVXdKZ3Dm+7U8AWzT7
+	 sn1TewsbgeZXzfr26x26ZGABDWI7itqcQvE76KicY1hBRfhoO0Mmw4crWZo6Y916u6YZD
+	 8zBD6corUGxv4hTh2BCizzxI/Cn9BpXMEFgWfElPrQ2E9WCKKSdKZ0tWzaJEBUFdykl3R
+	 UV0KNs3bl+jYXwXPzbxtz0nxRPAObC8IVfMaSQrIUvzUkOiAXeY+nSKE/IFc+feUt4w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353982;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=eaEYOwbDWCxdksI06aBPsOJ27rY13/DfAimo+DHOYd4=;
+	b=clwdN3iUGdldgU8DCkDH7LH+cDlAEYt0nn+v0ZnTpYCRyLfl6JyxCBTlWeFxMsZBQsZU
+	 GdMSfs2JqVkqULwujUTTHZ7qSr4Y/H2Pae++2T0q4slC4Z0D3AMG+uv4rmdGKa7PKQ7lP
+	 tyhQ/AiquOhk5wtZ5jYyS9ErIkWnzVYkcKr5FDGaLjt2qx5ldnjVUkSb7N/jRmPvmgbsn
+	 n52jhrtC+hYexURRLI/VQA2ScR1/QEykYvn8/IBv8TUt/fL/7PhoG9tz6coWZxB2p0d2q
+	 xWcqoIcO20KQ5ErOI2abeLx+C2T6rJMsFGfCPrzTRKsisxHJIEyqO/15qEInPlwjx3g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQX5rROR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC7F606A31D;
-	Tue, 15 Dec 2026 16:55:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC7F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A62A0606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:59:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=M4fZDu9O
-Received: from pengutronix.de (p20030102af17cb0001c2620096965fa7.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:1c2:6200:9696:5fa7])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 5CD92205A9F;
-	Tue, 15 Dec 2026 17:55:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797353718;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=pxHUsQZ7EculBz1iUJFXDASi/1tpdCUWQehI0mqpCCM=;
-	b=M4fZDu9OEjM1zDmrcRQxmAwMCyBMqO2TzOSOWBQ7hLNtvibip77QpRKTO5NGavkb0IBZr5
-	2IxWdrcyBsU9EfMkbLXrOjCeo5xbYzK/ybrplq3oZG+Acq7fOeFLpgUS9qc52DP7i3cCxk
-	utd3MAOY74TSIIUF0S7DOxKcComQ/i9RlTBUvl83PETjrukMltYfYNEMkERg+06UEUQQqD
-	aVTaaz5mpy5qN29CiDfBXg0onqtZ0KNmUI7BxMtn4u1axt/hqNP8sbclhApYVaWOTwhIyd
-	/g53TrxJdwLx5ewLbyXs61L/c6UnPqZfFkvqNCS2R6pWNk6DniI0kjFFhmxKSQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797353718;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=pxHUsQZ7EculBz1iUJFXDASi/1tpdCUWQehI0mqpCCM=;
-	b=Ls6c7FFIvojp3Ow9BGCLxOuBIbubXQ+gOJfbND4W+kQLYen8wpT82femqZ9V8uZezDqkMz
-	m8jXTY764GNEMMw+3wqOI7EOgktNK3YRYXRjJOg9geOYahLN5xVaTlSNJ3Jj8DL2ABU4KM
-	jek9uSEkl0t2aWHwYi3O0BWq3SFfp6xk+C9CcsrRFOrDplfOuXfg8XgurN/pzwxRKSMqlh
-	buwArEjDruLm14MqAyriA5mgqBvRi5uDoYy4oc4g86E5sWReXUCfP+6/ZblKSXUtPfDgVE
-	3tfPYt1NJXWpfg22tlbwe0tsYJsDw8bGhF/3AnZRcF4S3HHXF64xUMrzB23+rA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797353718; a=rsa-sha256;
-	cv=none;
-	b=ZpD4I5PAAM4iJcusSdOn0NjRLqp0UdZfFsTMXRwF+uUTiNp5sRb5TwOWCa1foa7ZquVqFH
-	PtNqRYAnzStRx8bIJemghNYcKOZRXPBOkwvAGvJNu9KF8gP6CA6b9v2q5ZU6jGBEM7BKB3
-	h28LnLg7AcTATXJKS5h8zGCK+g0zCkpJMuOrie6wdB4eVW8SkGSpFDezou1i3JjIebMq/v
-	ASt/fXKbimQ6jnu5gXqurCTcO1l9ym9YyGzGjIdfGJKQgaaDD687GERB9E21OWFEDvPUf8
-	P9h5vA1BAFArDTx7y7/IlwpVu1nj0I9BCWjakRAz1KfMGClxoL8MuO3Dvln5pg==
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-Date: Tue, 15 Dec 2026 17:54:55 +0100
-Subject: [PATCH next 3/3] siox: siox_master_unregister(): fix potential
- polling thread leak on master unregister
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQX5rROR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DC8F1F00936;
+	Tue, 15 Dec 2026 16:59:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797353982;
+	bh=eaEYOwbDWCxdksI06aBPsOJ27rY13/DfAimo+DHOYd4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=eQX5rRORRuSHaM10uI2vCDd4pE6k1rRaTA7bN2xqunIlLxTMapjEyyNuZ6ArlEQXl
+	 b5ljMRi4FzfqOZDfDAuN11Mi8pyleJmdEDSlSjPHqapHjSVtMtm2IAj8xBCPO8wAkz
+	 YvtBrSQgaYxs34UxBodjJeTWubv4HkpWOQJohm6/VWZAkudWjQAk71ygSXY3CUf30m
+	 E3MRKWOXbEwfAkdidOPntEH6kgzDDSHbRty6L2cPYzrQd6KWKIKHtxoElTkruXiZMs
+	 Vugt3jbWL5UI3An1Tf/8ZUoQf9Df8k3ar1Mxugo8/Po3LWpa6I62rG/mm0raB7gr9+
+	 YtptGtQl//EaA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Kuba Piecuch <jpiecuch@google.com>,
+	Andrea Righi <arighi@nvidia.com>,
+	Tao Cui <cuitao@kylinos.cn>,
+	Tejun Heo <tj@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] sched_ext: Don't route tasks to SCX before __scx_enabled is fully patched
+Date: Tue, 15 Dec 2026 11:59:40 -0500
+Message-ID: <20261215161939.189160-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121531-rare-obsessive-7cd6@gregkh>
+References: <2026121531-rare-obsessive-7cd6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,61 +61,109 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-siox-fixes-v1-3-dd1090dfb875@pengutronix.de>
-References: <20261215-b4-siox-fixes-v1-0-dd1090dfb875@pengutronix.de>
-In-Reply-To: <20261215-b4-siox-fixes-v1-0-dd1090dfb875@pengutronix.de>
-To: Thorsten Scherer <t.scherer@eckelmann.de>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Gavin Schenk <g.schenk@eckelmann.de>
-Cc: kernel@pengutronix.de, linux-kernel@vger.kernel.org, 
- Marc Kleine-Budde <mkl@pengutronix.de>, 
- Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev-f0275
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1136; i=mkl@pengutronix.de;
- h=from:subject:message-id; bh=7ljOKNwJRmKrU2gIzF58xMSasR/eQef5aKDE5fvAZVU=;
- b=owGbwMvMwCV2xirl17qZay8xnlZLYshWLHgesjXmXRkvB8vx30rfN895YP6NbZODvlXa62VuC
- 4+rq6871lHKwiDGxSArpsiy9McJRYFAh9LelwmTYOawMoEMYeDiFICJvDvC8L9aw3/Bnb6pPhaJ
- ZpNEP557vfNYYeI+kVenrzn2v1ZjEdZn+B+1oJDTufzsjCxd72dzwtnElFd+0eV+OXH6dDFhs+9
- AOwE=
-X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
- fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
+Content-Transfer-Encoding: 8bit
 
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+From: Kuba Piecuch <jpiecuch@google.com>
 
-siox_master_unregister() stops transfers but leaves the polling thread
-running. The thread retains its reference to the master and prevents
-the master from being released.
+[ Upstream commit 8e156b9218f9f1f8b866d8e253145afdb01cf289 ]
 
-Stop the thread after dropping the master lock, which the thread also
-takes, and before dropping the registration reference.
+scx_root_enable_workfn() sets scx_switching_all and calls
+static_branch_enable(&__scx_enabled) before switching tasks, and
+task_should_scx() gates only on scx_enabled(). static_branch_enable()
+patches jump-label sites in address order rather than atomically:
+task_should_scx() may be patched before __schedule().
 
-This issue was found by our static analysis tool under development.
+If a concurrent fork or sched_setscheduler() runs in that window,
+task_should_scx() observes scx_enabled() and moves the running task
+from fair_sched_class to ext_sched_class, setting need_resched on the
+class degradation. The following __schedule() can still observe
+!scx_enabled() in next_active_class(), skip ext_sched_class, and pick
+rq->idle while the runnable SCX task is still rq->donor:
 
-Fixes: bbecb07fa0af ("siox: new driver framework for eckelmann SIOX")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Reviewed-by: Marc Kleine-Budde <mkl@pengutronix.de>
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+  WARNING: kernel/sched/ext/ext.c:3840 at put_prev_task_scx+0x405/0x7a0
+  Sched_ext: enq_select_cpu (enabling+all), task: runnable_at=+0ms
+  Call Trace:
+   __schedule+0x5cc/0x1100
+   preempt_schedule_common+0x12/0x40
+   preempt_schedule_thunk+0x16/0x40
+   __sched_setscheduler+0x8d8/0x920
+
+Gate task_should_scx() on a scx_task_switch_enabled flag that is set with
+release semantics only after static_branch_enable(&__scx_enabled) has
+finished patching all call sites and scx_switching_all is updated, and
+cleared on disable alongside scx_switching_all.
+
+This bug was found and the patch was written with the help of an AI
+coding assistant.
+
+Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
+Cc: stable@vger.kernel.org # v6.12+
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
+Reviewed-by: Andrea Righi <arighi@nvidia.com>
+Tested-by: Tao Cui <cuitao@kylinos.cn>
+Reviewed-by: Tao Cui <cuitao@kylinos.cn>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ sashal: Adapted scheduler identifiers to the older scx_ops naming convention. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/siox/siox-core.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/sched/ext.c | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/siox/siox-core.c b/drivers/siox/siox-core.c
-index bd50ee9bfce9..f9f677711761 100644
---- a/drivers/siox/siox-core.c
-+++ b/drivers/siox/siox-core.c
-@@ -799,6 +799,7 @@ void siox_master_unregister(struct siox_master *smaster)
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index b460a15796d89..08391b788e3b7 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -871,6 +871,7 @@ static atomic_t scx_ops_enable_state_var = ATOMIC_INIT(SCX_OPS_DISABLED);
+ static int scx_ops_bypass_depth;
+ static DEFINE_RAW_SPINLOCK(__scx_ops_bypass_lock);
+ static bool scx_ops_init_task_enabled;
++static bool scx_task_switch_enabled;
+ static bool scx_switching_all;
+ DEFINE_STATIC_KEY_FALSE(__scx_switched_all);
  
- 	siox_master_unlock(smaster);
+@@ -4568,6 +4569,16 @@ bool task_should_scx(int policy)
+ 	if (!scx_enabled() ||
+ 	    unlikely(scx_ops_enable_state() == SCX_OPS_DISABLING))
+ 		return false;
++
++	/*
++	 * static_branch_enable(&__scx_ops_enabled) patches call sites one by one.
++	 * Wait until all sites are patched before routing tasks to SCX, so
++	 * __schedule() never sees !scx_enabled() when a task is on SCX. Pairs
++	 * with smp_store_release() in scx_ops_enable_workfn().
++	 */
++	if (unlikely(!smp_load_acquire(&scx_task_switch_enabled)))
++		return false;
++
+ 	if (READ_ONCE(scx_switching_all))
+ 		return true;
+ 	return policy == SCHED_EXT;
+@@ -4780,6 +4791,7 @@ static void scx_ops_disable_workfn(struct kthread_work *work)
  
-+	kthread_stop(smaster->poll_thread);
- 	put_device(&smaster->dev);
- }
- EXPORT_SYMBOL_GPL(siox_master_unregister);
-
+ 	static_branch_disable(&__scx_switched_all);
+ 	WRITE_ONCE(scx_switching_all, false);
++	WRITE_ONCE(scx_task_switch_enabled, false);
+ 
+ 	/*
+ 	 * Shut down cgroup support before tasks so that the cgroup attach path
+@@ -5524,11 +5536,14 @@ static void scx_ops_enable_workfn(struct kthread_work *work)
+ 	percpu_up_write(&scx_fork_rwsem);
+ 
+ 	/*
+-	 * All tasks are READY. It's safe to turn on scx_enabled() and switch
+-	 * all eligible tasks.
++	 * All tasks are READY. Finish patching all scx_enabled() sites before
++	 * opening task_should_scx() and switching eligible tasks.
+ 	 */
+-	WRITE_ONCE(scx_switching_all, !(ops->flags & SCX_OPS_SWITCH_PARTIAL));
++	WARN_ON_ONCE(scx_task_switch_enabled);
+ 	static_branch_enable(&__scx_ops_enabled);
++	WRITE_ONCE(scx_switching_all, !(ops->flags & SCX_OPS_SWITCH_PARTIAL));
++	/* pairs with smp_load_acquire() in task_should_scx() */
++	smp_store_release(&scx_task_switch_enabled, true);
+ 
+ 	/*
+ 	 * We're fully committed and can't fail. The task READY -> ENABLED
 -- 
 2.53.0
 
