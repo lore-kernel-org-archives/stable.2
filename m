@@ -1,80 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797297650;
-	b=ofNEbH1HS1IxjFc7Wx/K3bOcUWILqoii+fpssIdQQ0U7W1F4Ka17I5vMP9uacSbMWxRQ
-	 qmTHi8IoFqvTKJJE+6afRoL/0Oarzuvt1J7qP7yIBm2KEUp79ZjRyEZBfyRDd23x5cut9
-	 9xNj+Xm41XZgz8kK91X1peUU1qe+Jbx/ZmzaBl7Oheu+RRNelI8Aqa/fnuqNCRUMOQEeR
-	 14E48s0phGWSIbOzlA6HY6Tyqdl5DH6cvdDgZOqyU5SwAknTyPwVo8hMnZFtxtnB3McJ6
-	 N38v6TYmWIV2DG3eKYUPlqDGqAYqo089fofsZ1lxwxCC3RfHytzwB3Ilbbao4l8El5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297650;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=avX0XmXClZ04ZlU2aTzw9oRUwP8fyJnuIDxJu2Np6xo=;
-	b=B25A6lzp9UELSBB37Sw0HSHm+uWqdk4uTddYRyXTvf7Fw6vq/AjXx+McCQt8LAUia/d6
-	 tTeDHmGz1zpNJcYlw1oyCbgLercqpLahx4MTYL208NO5M657ip2Y11h4wZImesX3FilZI
-	 3AEIEWNtJ8EaFrkIOOUbaSD2Zv1NxtFKejncmdP7tnrJrw1+4ItxPjilD7KEhUaKRxzeb
-	 i6p4yo+UFDjDevpJkqkoz6mFMELJvDQbtAssJ0ktY6qXLcdgyinyzmXyC+v487+x3mfjY
-	 qhsIU3LTWCRemCVOeSp7FWDwKOJvPw7F0/GlnDRHrnR+Eht2HGYb2lshBv1kMjWFovw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1QLcqYX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B18606A31F;
-	Tue, 15 Dec 2026 01:20:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S1QLcqYX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797297649;
-	b=v+JYiYEOizp1nHInru97CtEg3I+/VguKBYms0inAMrTE+qtaSQVI+uwnAFk5l3UBXYSG
-	 VPYbBzkyTRlohTtHqlowtn3o46Ya2CZ3SHbZF8Dw9/EGVkP0KjhROzZnxKsva4vjGV1Gd
-	 qr0Zjy1IQlu/tvBRUanSjGWh3ecb3y/ERrLOzEOwBiIGNEZ25AhSnemad6AKO8QH5+VF4
-	 PpFdDqCl2lyw8nqfgPLlCNSMOWv8pj8sVIKfBpElTRSjoqtSVFlN6GCh+jqN/KK0niLYh
-	 3yj+TzQ/1wUJBIRWho9juhrOvFT8Kj5k2ObQJf5R+GUNpjDYceW/cD+kEJnE5OHzUwA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797297649;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=avX0XmXClZ04ZlU2aTzw9oRUwP8fyJnuIDxJu2Np6xo=;
-	b=Ts6ipG17kbFshetocKM/btYXwGTdo17y7WjEyA3ZO7l+22htX3DSKChJrW50C4ieo4jp
-	 /e+GM9Fm26bWisazXft1hbE1IMTzWTo6Oo54mVQ7QVVUH8M1Yg2o6rkyuM6aTI8yz0lYq
-	 Nvfjtb/eAEgi1GUJCnLRLE3JGXgWY4CFROQBfKcuHVynCG7KPHIwg9bz/Xs56ziAEJKJS
-	 zIhZlR/sGBvXXifeWn/cqeTzH8aZPSr6dpdbFwrneKyqF1TlV3if5RVqmPiJmHaW6+Dqq
-	 UuzNUXPX7vKENnRed7pk1zWSPBgqwydnMRqkIulUBmHyoUMzYeCFxqmZp+TIPuAbvkw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.114
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797297826;
+	b=sdOENrGp8jOSqn8qf8UXwMJEu8ikaQwacJHZo0FfVpWTLvOdb7XVxoLksMZZqvVMJJwy
+	 oAE8SZSOcBaLzRVgQFX6e0ILyLLEDwHpmgZgqQ+iaplcQ7KT+7zZmPKLCZKY2YOQdQxWE
+	 KAoZsz9+94gr9r7zmg7hst0rhOYSGU8O1ahRVBv7PFowXXbjH2rMiiKmCeL/WXTqH743F
+	 PLIbRxKVH7tywbI7m2cFfgIS8SehxNQniXibo7GU/jfPONPOfO/PRJplHYFATrPPr22I7
+	 WG/YqWJJHxxUcYwpln1AQE2fkREEopA4y8Vvz8dRtw2U2NH0sqj7gWwgSqxG/mpa0kw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297826;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FqwA86o8S+aeP8RhfEUVnzTxfoPmwWNiQqqYaTyUbAM=;
+	b=U8K5OyvpgSgHNHJgSLwBZCpqVYeGBOyg+biQueUF+A1rTdlc+u0oqilJKJGZMhhZJ/FO
+	 EpC/MMnGqEtJlwOhZpX8izI25EQl7H7NYWO55alwZ3Bbn06PLq1wQ3JDKvMv7Mr4asdXq
+	 O3agwYrjlmgOpxV1xc6Ti974cXG/ObANg26iKq45gUX77r7q5J3gKTwcgT3WewPPGix3p
+	 zV1xClwTlc2LBK/z6RUfONL01LldTsUN0vrgBRT/TJijz/YetsQYFAWmsLBUH6OD9zokE
+	 fNWaTSmhe1gLB/k93J8+xZ0FGf28DNdQqO1+OxXXe2AvdKM22ru88sn+k9A16rBQyMw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tC0HD43q;
+	arc=none smtp.remote-ip=91.218.175.114
+Received: from mta0.migadu.com (out-114.mta0.migadu.com [91.218.175.114])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 437EF1F01564;
-	Tue, 15 Dec 2026 01:20:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797297649;
-	bh=avX0XmXClZ04ZlU2aTzw9oRUwP8fyJnuIDxJu2Np6xo=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=S1QLcqYXxo/+Ok5ByDx44O7Gvz9OVExFh4ZKxB8ohddXKeThVY7JTOFDfmnrO1FHx
-	 g2cAYHsPRmawgzCNODOi9JceG4/KSc1LyBkxgX8JHY99zcF7bgIA6U07Beo8496nol
-	 qJyurJXEn7Vzxh7jPNSgtiVgzDXuijdcmIIqm5btnOa2RmVAjd49AAhDcQg0ctFm6/
-	 5n8gEX6w9khtaomxWenMzl8wthq6rZtPTof1J2/5WdgykBPHI+dFZcKWT87RPYZRpD
-	 M3S/0DvTlXt9f+3eI/EndsPeu4xCmohQUHeManzH1tv2jycmHxbB+lDAotduSXBb4V
-	 abAoqhIFgjhkg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 96B5A53EE6;
-	Tue, 15 Dec 2026 01:20:48 +0000 (UTC)
-From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
-Subject: [PATCH v2 0/2] ceph: remove a closed session's caps before
- unregistering it
-Date: Tue, 15 Dec 2026 02:20:35 +0100
-Message-Id: <20261215-b4-ceph-capfix-session-close-v2-0-b87824aad2be@clyso.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A651606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 01:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A651606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=tC0HD43q
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=XWKOx+OABBYfyKx+/TTfznELQq8zUbSbE4DEuJ7Xr5Y=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797297823; v=1; x=1797902623;
+ b=tC0HD43q4WbVltlDq5fdtPxtrA6kcY52tjZ3Zytkenp4S5Vmy4S8qe4mHkDKuFNBOgKNPcNH
+ 5AB0c1Brte76Bg+KUwxMGsQjg+8lScj8KETC3feh480H99EczQpy8DHwyvSyQLeXowL+rH0NjER
+ 0W2EXX/C356RUOuDpzYkkWNU=
+X-Envelope-To: stable@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 0090a181a53d767f;
+	Tue, 15 Dec 2026 01:23:43 +0000
+X-Mizu-Trace-ID: 0090a181a53d767f
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 15 Dec 2026 09:23:38 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: "Barry Song (Xiaomi)" <baohua@kernel.org>
+Cc: akpm@linux-foundation.org, david@kernel.org, kasong@tencent.com,
+	axelrasmussen@google.com, baolin.wang@linux.alibaba.com,
+	hannes@cmpxchg.org, kaleshsingh@google.com,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, mason@kernel.org,
+	mhocko@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev,
+	stable@vger.kernel.org, weixugc@google.com, yuanchu@google.com,
+	yuzhao@google.com, Kairui Song <ryncsn@gmail.com>
+Subject: Re: [PATCH v2] mm/mglru: Fix a potential memory leak in
+ reset_bloom_filter()
+Message-ID: <ayCWmjCDllHxyzl4@fedora>
+References: <20261214200839.47372-1-baohua@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,78 +69,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NQQ6CMBBFr0Jm7RhaRJSV9zAs6DBIDVLSQSIh3
- N0WL+DyJe+/v4KwtyxQJit4nq1YNwTQhwSoq4cHo20Cg071WWmVojkh8dgh1WNrPygscYLUO2H
- MrrpIVVPnZAoIidFzkPb8vfqxvM2TaYrNaHRWJueX/X9W0fvzalaosClMri95Rm3GN+oXcUdyL
- 6i2bfsC+IEaqtoAAAA=
-X-Change-ID: 20261210-b4-ceph-capfix-session-close-392701da5cb7
-To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
- Viacheslav Dubeyko <slava@dubeyko.com>
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797297646; l=2313;
- i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
- bh=0NWi++I/rY6ePwzuXq0dfZKxB4z8LlvvAyFyUrMmNNE=;
- b=bzWKdZjJarWn4sF2Vx8u+MX6Tr54S6n4ZO8TppBLCdV+eHHEkKS50hLvIISwqSCAjpA3GTTiG
- wutSQzX3tgOCenwXo3ok/x5PrEEbbkmfwQUAigwgNPK8EtxhZV8I/XA
-X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
- pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
-X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
- auth_id=840
-X-Original-From: Xiubo Li <xiubo.li@clyso.com>
-Reply-To: xiubo.li@clyso.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214200839.47372-1-baohua@kernel.org>
 
-A session that the MDS closes, or that a manual session reset tears
-down, is unregistered before its caps are removed.  A new session to the
-same MDS can then take over a cap of the old one, and
-remove_session_caps() hits BUG_ON(session->s_nr_caps > 0) with
-s_cap_lock held; the other CPUs then spin on that lock and the machine
-locks up.
+On 12/15/26 at 04:08am, Barry Song (Xiaomi) wrote:
+> From: Chris Mason <mason@kernel.org>
+> 
+> reset_bloom_filter() leaks a Bloom filter if two page table walkers race
+> to allocate it for the same lruvec.
+> 
+> iterate_mm_list() picks the first walker of an iteration under
+> mm_list->lock, but that walker calls reset_bloom_filter() after dropping
+> the lock. lru_gen_del_mm() can move mm_state->head back to &mm_list->fifo
+> in between, which makes the next walker the first one too:
+> 
+>     walker 1                          walker 2
+>     ========                          ========
+>     iterate_mm_list()
+>       spin_lock(&mm_list->lock)
+>       first = true
+>       spin_unlock(&mm_list->lock)
+>       reset_bloom_filter()
+>         filters[gen] == NULL
+>                                       iterate_mm_list()
+>                                         first = true
+>                                         reset_bloom_filter()
+>                                           filters[gen] == NULL
+>                                           filters[gen] = bitmap_zalloc()
+>         filters[gen] = bitmap_zalloc()
+> 
+> Nothing points to walker 2's filter after that, so it is never freed.
+> 
+> Fix the race by using cmpxchg() to install the newly allocated Bloom
+> filter and bitmap_free() to free it if another walker has already
+> installed one.
+> 
+> Fixes: 7f63cf2d9b9b ("mm: Multi-gen LRU: remove wait_event_killable()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> Suggested-by: Kairui Song <ryncsn@gmail.com>
+> [baohua@kernel.org: Changed the title and implemented Kairui's suggested
+>  fix using cmpxchg() and bitmap_free()]
+> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+> ---
+>  The patch was originally proposed by Chris and passed on to
+>  Kairui and Barry by David.
+> 
+>  v1 -> v2:
+>  - Use cmpxchg() and bitmap_free() instead of moving
+>    reset_bloom_filter() under mm_list->lock, as suggested by Kairui.
+>    This avoids a potential lock ordering inversion on PREEMPT_RT.
+>  v1 link:
+>  https://lore.kernel.org/all/20261212091933.58467-1-baohua@kernel.org/ 
+> 
+>  mm/vmscan.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
+> 
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index 5f95176f7969..e4847142b566 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -3180,7 +3180,7 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
+>  	unsigned long *filter;
+>  	int gen = filter_gen_from_seq(seq);
+>  
+> -	filter = mm_state->filters[gen];
+> +	filter = READ_ONCE(mm_state->filters[gen]);
+>  	if (filter) {
+>  		bitmap_clear(filter, 0, BIT(BLOOM_FILTER_SHIFT));
+>  		return;
+> @@ -3188,7 +3188,8 @@ static void reset_bloom_filter(struct lru_gen_mm_state *mm_state, unsigned long
+>  
+>  	filter = bitmap_zalloc(BIT(BLOOM_FILTER_SHIFT),
+>  			       __GFP_HIGH | __GFP_NOMEMALLOC | __GFP_NOWARN);
+> -	WRITE_ONCE(mm_state->filters[gen], filter);
+> +	if (filter && cmpxchg(&mm_state->filters[gen], NULL, filter))
+> +		bitmap_free(filter);
 
-Patch 1 removes the caps first and unregisters the session afterwards,
-and keeps the handlers that were already dispatched for the session
-from adding caps to it once it is torn down.  Patch 2 fixes
-check_new_map(), which drops its session reference before its last use
-of the session and can move a session that was torn down meanwhile back
-to RESTARTING.
+Reviewed-by: Baoquan He <baoquan.he@linux.dev>
 
-Tested on a KASAN + lockdep + DEBUG_LIST kernel with two active MDSs:
-fault injection for each window reported on v1 (see the commit
-messages), and the original stress run with MDS failovers, dir pin
-flips, manual session resets and fsstress.
-
-Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
----
-Changes in v2:
-- Purge an exported cap whose target session was torn down, dropping
-  its dirty metadata with a writeback error and waking up the cap flush
-  waiters, instead of removing the auth cap and leaving the dirty state
-  behind (Alex).
-- Mark the session CLOSED under mdsc->mutex and close its connection
-  before removing the caps; drop cap messages, replies and session
-  messages for a CLOSED session that were already dispatched, so none
-  of them adds a cap to it after the final removal pass (Alex).
-- New patch 2: keep the session reference in check_new_map() until its
-  last use, and skip a session that was torn down meanwhile (Alex).
-- Link to v1: https://patch.msgid.link/20261210-b4-ceph-capfix-session-close-v1-1-d7b52853cf3e@clyso.com
-
----
-Xiubo Li (2):
-      ceph: remove a closed session's caps before unregistering it
-      ceph: hold the session reference until its last use in check_new_map()
-
- fs/ceph/caps.c       |  44 +++++++++++++++++-
- fs/ceph/mds_client.c | 124 ++++++++++++++++++++++++++++++++++++++++++++++-----
- 2 files changed, 156 insertions(+), 12 deletions(-)
----
-base-commit: 27102e1331bc102fb241ecd79091024b605a566d
-change-id: 20261210-b4-ceph-capfix-session-close-392701da5cb7
-
-Best regards,
---  
-Xiubo Li <xiubo.li@clyso.com>
-
-
+>  }
+>  
+>  /******************************************************************************
+> -- 
+> 2.39.3 (Apple Git-146)
+> 
