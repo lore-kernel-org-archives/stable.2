@@ -1,49 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323144;
-	b=Z6znhSrDce6CHgB7zD0C8al4YyF5/JP9CzMMRf5nYdSs6WglEEvLec7jnJ12qi0hALqm
-	 QYiZ+Sfaal1H540IucDRRxcyNK6hkDKKUFX8gDqoeXRGPFjLiJjhv3wnZ3Pu2v1zIy/ZN
-	 FHk6x+tcXJ9QPxRRJlbvkAHAG6sO63t2xa9nIGailHQfki/VOwnheDuOwAIXw/Krna01B
-	 HNzl10X2z/Shonfbk9KfwTpFTrYccDHxAni2tH4he76Km1+ThtEmyIWPSEHTrrRR3DwSa
-	 EQbv8ok2BENiEafkEEJAuWBgmSFJseVvGvHhmj5ptW8Sj58pDKNUqIlj3s8ama7X3xg==
+	t=1797323205;
+	b=c07fs7mvPXZHQd3idPoGSHxvJWdV30wFhJKKqMH8mMwAhtdwFTj9/kUgLicF31HHj54b
+	 4jd1keKaknzZvbvY0xTGUC2K7wzJGT+FW8lUb6FwM2dbq9aFNUX1pe4fA+gWVDVrKyDYR
+	 SKPgkhH0Aed9n3FfSCXdohlFJ24AklcD74OHI1j8TrrEBCskQVEjrUE3cLN5KCx6pYKZo
+	 XnrciyzLMc536KPjBkeVKsv8C+3IX2b7UM061vYfES1Lf4xgwnIWo+FN7HH6e0itOMWW3
+	 98SsOdneP4ZllsCc3bDmE7fFtjCKG8p0WKs/h2LlyHODogNxxz22ThbqS/gpw140cYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323144;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=m8xASknS9FJU79lHweOfmPWzN5lwPT6C4rGFGI6d+yE=;
-	b=UQlw4ysoXADjY300Mc1Fg4iA+KrWRxCMLzcX2r8wKDoC77KN1wXPqMU3uEwcwO1HfcvI
-	 jM+HEiUE7a4eEtZq67ZNShC7CG8vxkDLe9rdFhDwvKKvDrrYdH1CZt+mJLq8fE2us9q/D
-	 D+gBxJW9nQlTZAVGDxDSyP5kdjyO/OSzhxGmZhIoUnD6+1HiH5TYqTTbBEFMUHhsEMf4H
-	 OVW99F8cc/FMXiYpFn8SsQTca016TYfM0iMoSvQ59brS4ylz+tbcHjvYFJyrEwinCNC58
-	 hGuAdDprJO3W5xGqBoxKElCAqhzs2+JZvOT1ESBVWB8LFL4LzzrwTK+ez05IQ81B9dQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323205;
+	h=DMARC-Filter:DKIM-Signature:Cc:Message-Id:X-Lms-Return-Path:To:From:
+	 Subject:Mime-Version:X-Original-From:X-Mailer:Date:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=ajeBLkulLlbw3Niv75O3eMSdYKHkLF1HB1LQ5jYosdA=;
+	b=eP4toCSiyLVMfwuqiRpvsQDiyt2oGlkjLsMybd474/gL6V/DJZ2v7aNkTEKCYKuU3Uu+
+	 IonkICOGzcQfv75YxXV/OVuiVr+DjV06Kq//d6lzkty02wGq35Fi1rHdPeXw7QSagI5Hq
+	 CraBfGP1Lx+UcFcMVE0n/kEC3RGvxmFHOgx5USM9p6j7XsK6IXegQgFOPc3B/tHGi31v1
+	 sZBwZCGhj4hmt9jvdW940Uf6n7q1eT8vxUyAHIWdAoSRvjE8qNMyeCVxhIBJ/SEUddQbh
+	 /jLK4yDe86MvVQMTZyhFkw9bLFtqi9fderbRBNi3HZRP/VCk1xCub4l5AkkPQK2aVgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ACE0E3K0;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9CCAB606A31D;
-	Tue, 15 Dec 2026 08:25:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CCAB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WdU+K42z;
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8688C606A324
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 08:26:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8688C606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ACE0E3K0
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3C0A51477;
-	Tue, 15 Dec 2026 00:25:40 -0800 (PST)
-Received: from [10.57.91.191] (unknown [10.57.91.191])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4306B3F86F;
-	Tue, 15 Dec 2026 00:25:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797323142; bh=LfCvm4RtiBIu5of8GJ8kd5Z35pwat/JSKRxKhQQZb50=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ACE0E3K0c+vTxAILW/dMQ0D4PwHmhj47tQIdzlR21wOtR1dmleLeh8onmfxg/atPt
-	 KbQM5V4YOJ1IEzO4WGIi2bSC9qHlWFLOmC/nNPH4fzM2a/pCQJfozfKeYauelQLIiO
-	 7LB5r0n53tUOjhNXkCvBYdYKUeBULRCQLTXOdj2g=
-Message-ID: <6a2b28a1-3632-4b4e-a4c2-2ca180e00961@arm.com>
-Date: Tue, 15 Dec 2026 08:25:37 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=WdU+K42z
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797323193; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=ajeBLkulLlbw3Niv75O3eMSdYKHkLF1HB1LQ5jYosdA=;
+ b=WdU+K42zHkHCRuBoigjZbIZDX+NkskD4m6AhB1wdf1Y/Ys0CuYmwGZEc5nQbG05A6z67Eu
+ EU/rzLN3rVIQjf7vrpawzISUaRfEeIIBoOqz8puEv0KT3kHJbmDH2XwjrOflU0wnBqu4/x
+ WVmgE4OJodo+wp+LEci4gA0A6iFoXFEEnJqZZxUX+RVrD+SzUi2YJIprkSkVpGoDNgaGep
+ bov64vm67HiE5GwPwwemQpXc1KAry9Faxl8LnbMBtqQ1Tji+nE2okguJM8X2pG8HrkMwpu
+ SdkORQxgCy6BWCi3qaoeJMn3mFMQPxnu6ZgwpRSXb46JtGDUH5A16Np4fBRFJg==
+Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, "Song Liu" <song@kernel.org>, 
+	"Yu Kuai" <yukuai@fygo.io>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>
+Message-Id: <20261215082616.54811-1-jiacheng.98@bytedance.com>
+X-Lms-Return-Path: <lba+26b20f9b7+ca93ac+vger.kernel.org+jiacheng.98@bytedance.com>
+To: <linux-raid@vger.kernel.org>
+From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
+Subject: [PATCH v2] md: fix NULL pointer dereference in action_store()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,100 +59,58 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 02/14] mm/userfaultfd: flush pending reclaim batch
- before filling private shmem PTEs
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
- Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
- Linu Cherian <linu.cherian@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-3-ryan.roberts@arm.com>
- <ec77db77-4f99-4565-9008-4ea7e1ad8a38@kernel.org>
- <64cfe338-9699-4900-9e12-99840fed2f5d@arm.com>
- <b1933fef-20ff-45da-bd64-469b4d8e8220@kernel.org>
-From: Ryan Roberts <ryan.roberts@arm.com>
-Content-Language: en-GB
-In-Reply-To: <b1933fef-20ff-45da-bd64-469b4d8e8220@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Mime-Version: 1.0
+X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Date: Tue, 15 Dec 2026 16:26:16 +0800
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
 
-On 14/12/2026 19:51, David Hildenbrand (Arm) wrote:
-> On 12/14/26 18:25, Ryan Roberts wrote:
->> On 14/12/2026 16:50, David Hildenbrand (Arm) wrote:
->>> On 12/14/26 17:41, Ryan Roberts wrote:
->>>> Reclaim can clear a read-only PTE mapping that maps a shmem folio and
->>>> release the PTL while the TLB flush is still pending. For a MAP_PRIVATE
->>>> mapping, UFFDIO_COPY can fill that empty PTE with an anonymous page
->>>> containing data supplied by userspace. UFFDIO_ZEROPAGE can install the
->>>> zero page. Neither operation needs the old shmem folio's lock, so either
->>>> can complete before reclaim flushes the old translation.
->>>>
->>>> On x86 and arm64, a thread can therefore read the old shmem data even
->>>> after the ioctl has returned and another thread sees the new contents.
->>>> On arm64, installing the replacement PTE before the old translation has
->>>> been invalidated can also violate break-before-make requirements.
->>>>
->>>> CPU 0 (reclaim)          CPU 1 (UFFD handler)     CPU 2 (reader)
->>>> =======================  =======================  ======================
->>>>                                                   Cache VA -> A (RO).
->>>> Clear the PTE for A.
->>>> Batch the TLB flush.
->>>> Drop the PTL.
->>>>                          UFFDIO_COPY takes PTL.
->>>>                          Find the PTE empty.
->>>>                          Install VA -> B.
->>>>                          Drop PTL and return.
->>>>                                                   Load VA through the
->>>>                                                   cached mapping to A.
->>>
->>> I think I argued somewhere already why we don't really care about it, and why i
->>> skipped this (and more similar things, like during UFFDIO_MOVE). In short:
->>> that's not how UFFD is used. UFFD users either zap or never fault in in the
->>> first place.
->>>
->>> Otherwise your UFFDIO_COPY / MOVE / ZEROPAGE will just fail unpredictably.
->>>
->>> So I don't think we have to worry about this in the context of this series.
->>
->> Hmm, I think you're saying that if user space does dumb stuff with the API, and
->> end up losing coherence, when we don't care? Dev has a reproducer that shows the
->> user definitely can do this.
->>
->> I guess on x86 the user is only hurting themself, but on arm64, this also
-> 
-> Ah, yes, that's what I meant. "nobody cares" but in fact "arm64 cares for
-> different reasons" :)
-> 
->> violates BBM requirement, so left unfixed, a rogue user could theoretically
->> force amalgamation in the TLB, which would be a security escape.
->>
->> I can look into fixing it only for arm64 if that's preferred?
-> 
-> I guess we can fix this here for all. I was just confused for a second why we
-> should care ...
-> 
-> Would it really hurt if we just unconditionally flush_tlb_batched_pending() and
-> get rid of mfill_sync_tlb?
+Writing "reshape" to /sys/block/mdX/md/sync_action while the array is
+being stopped can dereference a NULL mddev->pers.
 
-I have no idea; I was trying to minimise the chances of actually flushing.
+action_store() checks mddev->pers before taking reconfig_mutex and, for
+reshape, suspends the array before taking the lock. If do_md_stop() gets
+the lock first, __md_stop() clears mddev->pers before the writer acquires
+the lock. With the default legacy_async_del_gendisk mode, MD_DELETED is
+not set, so mddev_lock() succeeds and mddev_start_reshape() dereferences
+the NULL pointer.
 
-I'm using mfill_sync_tlb() in a later patch as a convenient place to put the
-sync_tlb_flush_for_bbm() call. But I guess we are going to try to figure out a
-cleaner way to do that.
+Re-check mddev->pers after taking reconfig_mutex and return -ENODEV if
+the array was stopped in the meantime. Use the existing out path so a
+reshape operation resumes the array before returning.
 
-If we don't care about performance here (or are convinced this won't hurt it),
-I'm happy to change this to unconditional flush_tlb_batched_pending().
+Fixes: 6791875e2e53 ("md: make reconfig_mutex optional for writes to md sysfs files.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
+---
+Changes in v2:
+- Add the correct Fixes tag suggested by sashiko.
 
-Thanks,
-Ryan
+ drivers/md/md.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 680b34a63cb3d..62e9cd3427fad 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -5292,6 +5292,17 @@ retry:
+ 		return ret;
+ 	}
+ 
++	/*
++	 * The array can be stopped while we are waiting for reconfig_mutex,
++	 * in which case __md_stop() has already cleared mddev->pers.  The
++	 * check before mddev_suspend() is unlocked, so re-check under the
++	 * lock.
++	 */
++	if (!mddev->pers) {
++		ret = -ENODEV;
++		goto out;
++	}
++
+ 	if (work_busy(&mddev->sync_work)) {
+ 		mddev_unlock(mddev);
+ 		goto retry;
+
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
