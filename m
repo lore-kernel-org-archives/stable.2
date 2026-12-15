@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350464;
-	b=UyWrnZygyQQyxITWhAsxmaFTBhw6tL3BYbnvAyjK/C10EhgiO66IsnbtJp65BSc6Fl3j
-	 P+jvOnNahH6Kpd0W9NFk0uBhct8oDLKF+8UYuUrcp6NGY5sudUuGbHnk4o9M2Z2Q+0eR0
-	 okhzz6yIZy2mtzgyQX8aKOex6dlsl/vM38aczIXln5G3lPfhFlniPTgihUFDVa5L+nHIM
-	 CytVcAdnCYP7sXhe6kI3Ff6x7E2WAROMIZhgHEssMc5whppld3dVXnSYa/JaQQOCceTJ+
-	 trqgPranAxic38Uz86H1UTKe3jOwCNFaTXHVh9v8W6q6kJT/gW+MFfTz7A37vzOZ5Gg==
+	t=1797350467;
+	b=rwOtguxHxcsch+xbr6Dw8H/3lB9O8cp5ALQd5FArqHBXEx6TeXRXUgQDOv8IdPqgD8js
+	 LZ5vl6jpf1AKT6PNZcVPN8JW+SqIWTRT1lDhizWMIVqW7mhrPY32QHqhadVfFnfH0VAVX
+	 Qcxjopb4BC5J9fGOZIbpW1+PwjOPlW3TGlZXcl8Ihif1ACacaAFGf/sF/1Jc1yhPF4KDy
+	 FCLU4FAXFR7DY+ExOS1ovktGhIljRxB7BAyUWhqMudTv3VipTrKZ67bVKCyd3d4MsTFqU
+	 FfzhhCvFsQOuggB7LoQMKgGjEs5JW/h21ujnNMxWqKMRYGDZEcoxY5TwRzZjt49mDxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350467;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=XXCh3TkrwetG7y6EUC+OOYAU47IxeqN34VBgschsGHY=;
-	b=ausEaBNJQORqIxmK+4UxkEYudQlr5E7F4i6m39p46o7y4Ny4k3JeqhyLL0s0ym161+Dh
-	 VTESAxk6wJmLcp+WHG6sapSlJKgs7/eMFpdfv4Ee+3DxTB3tEGxVc5q/uECgunhjhwFj6
-	 WuTSsVz/b6DhBxSBUCvEBSPWP5STG5laNZbs6E+y/eur95LiGNyg74ucfvnlQ5nz+2qdv
-	 D3qdBdoqmkiao5JtS39LDL7xbpswn0oUDbqnEIRXjIQcVe2YtLxFdjC4lJMg01v9AmP+b
-	 llhJaSoLkcRtFbvc0maz4X5y3vv+qXF3JRRKdv4X508Q9n/zp8+du6il+osr72sNhCw==
+	bh=22vMRK+h6tgs/B89DPi0FAMwVKVet7NV94Tail7wAw0=;
+	b=dxUYrCaxTg+zYfSDJ310YgS6Foysi84T8YERNUPDtlrZ1vsEpy+AzGoqeQiiI/Fq9P2V
+	 D4GJOUa/VhbvZiC7L0hZC8EbEDbD4whymOxYoHZ1yufmuhA6pVWyuko4mN/p8i7x5cI1M
+	 GDGRnv6rsQ65NAjOYVnRTa3bsU/471u9n2CzilAUu6rykHPy9GafM8D+fDWuQlcrkHBha
+	 OKTk/EdrxAdrrLVhn26VfjEYBf8W5KSrm3QsmWAIKda0prVbtp/wszsrOLGJGV20jhqrT
+	 zzaVkNpxcyhcJiB0yFrc2JX11IIxnoDsJBeclyxov+hMXy5rw4lC0VHdBy7410etwkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RXQu5QVe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ypvpKCio;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AABE606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CCD606A324
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RXQu5QVe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D56B91F00936;
-	Tue, 15 Dec 2026 16:01:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ypvpKCio
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A354F1F01568;
+	Tue, 15 Dec 2026 16:01:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350464;
-	bh=XXCh3TkrwetG7y6EUC+OOYAU47IxeqN34VBgschsGHY=;
+	s=korg; t=1797350467;
+	bh=22vMRK+h6tgs/B89DPi0FAMwVKVet7NV94Tail7wAw0=;
 	h=Subject:To:Cc:From:Date;
-	b=RXQu5QVeuBwWaNqrusXp4fla9cvHyjSVIsn6W0VC7bpQcvMJrgAbW6lYMEB6o3uzt
-	 RlS4QOzTQGq0jqz1ZemV3ktmqpRaYXUqitnI1cJfSJMRPENnfPgFsxOEBzF4/M5F4Y
-	 VWg4jS2SToK0v+Q3Ej3di3HtJ61qV45enWknrk50=
-Subject: FAILED: patch "[PATCH] thermal: intel: hfi: Guard against uninitialised hfi_instance" failed to apply to 6.1-stable tree
+	b=ypvpKCioxcLAEA30jQKCCUXAZjlt/JcFw6u0mAnCfJHdHGnOgAJbz3tvaRBhyJJ5Y
+	 MJpCpAHPdIn6yaVJYXLXKuLvF2eI4hAkL06TwhSxmIQnExbsBNyTUwcYycJ9MUuYKy
+	 cwGQajElJcslNd37kfsDSHnIQqCnkzS3+VmYySw8=
+Subject: FAILED: patch "[PATCH] thermal: intel: hfi: Guard against uninitialised hfi_instance" failed to apply to 6.6-stable tree
 To: lee@kernel.org,rafael.j.wysocki@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 16:44:02 +0100
-Message-ID: <2026121502-elephant-greedy-fe6c@gregkh>
+Message-ID: <2026121502-think-marshland-9666@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 8a578fc474fc74d3934a67ecbaaf81e22b2554f4
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121502-elephant-greedy-fe6c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121502-think-marshland-9666@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
