@@ -1,50 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313637;
-	b=mEaXjkeFEyY20SqGnlasNlcQN3c5Tr2dVyjUJlkqV4bNLh35sQSeuQaAvRoX3RNKredt
-	 cpVIVQ3QcYxqh65tsGWAWpkK6WdBr7HH53pIEzTMN9930X8QMoZRPreG9/F2InQi4ZPZh
-	 /HZXq+1O6zHt7vTzac9IrmYaF3YldqAD6CdGPsyV2YoExRQwyu2IDAs9NYZhW24/k01ry
-	 8BQzjq5npSjxI7KqHKFsIWqtjq8WHaY1FTULq7k9qFfPedpDfH2vDvJJrnLsaibvI05Lm
-	 NklPWdAHy+IlryB6qRhX/QirXt7tPOTOXPLmEJxBz0+jGMgb5AN+h7c//udnyCe9QOg==
+	t=1797313719;
+	b=w6nhMMf2qD0cTggsOfTM0XlnHByox9C5RZlYV+hUVGuv1c0VLF1qgT+A5Ul7p/66kL6i
+	 q1PbjjgM1gKYlDDHjoxiJxIQ+H/y1JfWSlnLIGJ/38fLigYWIm0wqgLtV0Yig9foDpY12
+	 /pg5rA1FvUWNPPTXQTHltX1wgr0oliIi2Kkymds/SR1oaT66BGyFlbrNTi4Dgycx4PKoh
+	 TDyebyqVt+DsrASAfCAE1lQ1nuukrcQ4YMzxRJTxjFCgTOvnGFQASoeUNgRv9gejC1YPy
+	 EhXuv1ca6bKPxJ0wSD9cJdRYrSL66Coj9jVFn7AUjCJWNw6/lc0m9d+pfTagDSQDv/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313637;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=y7WWSO1bVHd2UHS7daWlmgMwbsk5O6F6qZH+9rZpPaY=;
-	b=DyHohHoMj1HYHEM/diR2FQROjjfDbhlLL0dS0Sd38H9sXhL4yG2XnYs94esCULrDFMr6
-	 XgTO+WfZ9dYNjUKJPPn+gBl71dAyCb93V2LRl2kb/+qE6ac51Xa9kcqKHIaL7ouxgchOU
-	 Ng28o6taYjZV2WhLbQ/x3z/yg+Spf4ny7b9zIbnZzrV6c/NEOZmBnEfiKKDkmKhTZDA1a
-	 QqUR8o35Fs4WKCksBw+c0zgYbBltqT5s2+IkdzbdeKpyOCoFOuwcNGVx5YwQQKklTBAnq
-	 1TThmORq8Z9tMWgAxIUfWGBJ0xygeDf9DfatJp7rntXhW0iwGbXkQzg4cRfLCB17isA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313719;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gRqwH/b3DJ/PuxWGo0UN36z63tBfAq5TTbigbPhKf0c=;
+	b=W7mB2wb7PoD/MqADRY1iNDxF1jQnWvVWRTiof+AcDXJG5LIGBzyzSUAFiT1tIdvj7Bwa
+	 Pbg3aRLXR7ylAmpdfKMJmnuP10iYlbFbXfryKN5FZ1Vqd+vuGBJNee4daggR3JM666fEd
+	 ZahBAhdJYhfCySqt/8vIVcEtZ+X10qIf34exk3PrlREImiHaDeWT5gwGa1dLB19UzRNvl
+	 CmL9rYr7i5ilmyp0oE68TIQ20p1TXnCRShEgqeSU3lyCrwVB9iH9THAAUGbbcRZZOwmmQ
+	 lJBU0wZWioKyfjLOERr600SsiPPGi2SyVP1PDC7nlzndQ747hfpPaeAbQpU37yLQsOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WeNWLlwD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=YMeM01G0;
+	arc=none smtp.remote-ip=43.163.128.52
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC1F8606A31D;
-	Tue, 15 Dec 2026 05:47:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BB3606A31D;
+	Tue, 15 Dec 2026 05:48:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4BB3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=WeNWLlwD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B68B31F00936;
-	Tue, 15 Dec 2026 05:47:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797313636;
-	bh=y7WWSO1bVHd2UHS7daWlmgMwbsk5O6F6qZH+9rZpPaY=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=WeNWLlwDk9iAnJbAkl7r2q7g9WfGrU7klklFOQMNIqgWL65dBOTRW6fVLD6V7QajA
-	 1tkIjJf8VAVDJn6YiEIzESxBCjHZyR0jST9NLyu1+fk52zNECIPtgLddu6y7n10XV/
-	 75VGdJBpCVvNkyq3vRhnOmj5dPLW2CvvZdBwCD74=
-Date: Mon, 14 Dec 2026 21:47:16 -0800
-To: mm-commits@vger.kernel.org,wuqiang.matt@bytedance.com,
-	stable@vger.kernel.org,mhiramat@kernel.org,akpm@linux-foundation.org,
-	jain.sm@gmail.com
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20260928084125.67104-2-jain.sm@gmail.com>
-References: <20260928084125.67104-2-jain.sm@gmail.com>
-Subject: [merged mm-nonmm-stable] objpool-keep-objpool_push-correct-when-a-push-from-nmi-nests-in-it.patch removed from -mm tree
-Message-Id: <20261215054716.B68B31F00936@smtp.kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=YMeM01G0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797313708;
+	bh=gRqwH/b3DJ/PuxWGo0UN36z63tBfAq5TTbigbPhKf0c=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YMeM01G0EBkaJrbyAMeRkk7reuGzjT5/1cuVwo6MqwA7/dwb4Nzn4/WOegWPzIDd5
+	 Vz5vaB36jmV3fBWNPfp5gmwFPm1/ca3HnkvzOmMJZq6joe8oQSsgO2KGoSU1Of0Ff4
+	 HMijwQX3Af54Smwba55qs7tT97bCUJjVLal5ubxg=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id C19822D5; Tue, 15 Dec 2026 13:48:25 +0800
+X-QQ-mid: xmsmtpt1797313705t7ofz3eni
+Message-ID: <tencent_7BDF3FCF906E60EB3A78A24BD84A3C877108@qq.com>
+X-QQ-XMAILINFO: NbgegmlEc3Juq7nKapzW0mzeXko0l2U+EqOrmd9q/bDCiQe2wrDtR45/xCXvx0
+	 YAB2DjsST3YHMi3jYxNf2aTHfw5IZZ9C3QIcrle1lPTr1rdPmLOuAVNmaV67Ic9A2X61iRcJIZCZ
+	 BxwnD+OBbuHGWNmaKSheM24YPrqaFzyTXbGAMNX30f4+z/KpJw76CJi6LAA3BX489sfdBn8jyaoX
+	 qAgLYanIMdASicL3J3sLEyt6R0mQqIFJgJoOzdWmbBpnCv3B9/BwhzZCDVa7fu5p4NiyhRLib+Xm
+	 TWVz9cGj+aAbYLnnpHK1/MtV8eZ19pPezsHP+2aiDMo4WOd+oNjl5CHujexQaE/b6pmCDxDXDUKq
+	 SV1GI0jyMZsYoRavLes0ab2OJVDtxNpkC7D00jLrlrcs93/tSOaouIIkufs97QNvGz8xO2zH3KF6
+	 mpoOMwiEqtVK/aIbJeS5nNeWMEn83o0dfSDfxLsUVNveLo/QVRG4COl+evziT6bwkZeU+cijpZkg
+	 thOVb12o7blU7jZwcHILAkvHCquYsjU1CuZlfeDR8YB1TjnEcSCe/JTBC9BTnN5O6HgdfCekbu8w
+	 tqIPuLFoKtOBpDwexCzvSYKFkGmSAlD+F8qouHBC2J89Tw2ZzEeGXG9ZRStzGr1q7ztN+sdY2BRB
+	 uZR31pyL3pZccnZ++962N6MKlH8ANtza4h2GluoQorZzFPUgzb5pHQThjBfPace5m73uKL4Ej2KO
+	 lrE2loCV4Zco8cfnqbCGI/8XPMikfUMhsHoi6KBk45Yo0aUcijZl8nx5Fhmxgb6+LajjQ6Q3hw9s
+	 5k1M2lCwaXtR4omcUFJWyAh918GiTayqnfLV6Ztkku/N2l1K////AsHHY4QSBVF8clF05wMpzJ2p
+	 orG7wbxCUjf8kXiAPu4jV4kYTGewXh1Zys/1VJN4j9A5FwB+33251PNbO1DCgn/1Ef6+bCgsfZbx
+	 +PHvfA6IvIBJ/YCsFB+qz+HdM+D29jnt9S4EZFLeyPKDCvp0cESZBeOLnMjBiuzXalrcg5q9ee7P
+	 1sEiiigvpxjQYDVA7IkJPmiXCKn/AQRUVJ0uRobXHAJ6nwP2jSRy4kj+QCaNHQITBAlbcOiMU9bT
+	 jZjA8SKoESQWesjxYW4t/S6ri8z29M9T0qOs7S0ClQMzJZnCs=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Al Cooper <alcooperx@gmail.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] serial: 8250_bcm7271: release DMA IRQ before freeing buffers
+Date: Tue, 15 Dec 2026 05:48:22 +0000
+X-OQ-MSGID: <20261215054822.2352638-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-267728@kernel.org>
+References: <sashiko-outbox-267728@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,232 +87,132 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+brcmuart_remove() frees the RX and TX DMA buffers while the DMA IRQ
+handler is still registered. serial8250_unregister_port() releases the
+port IRQ, but the driver requests the separate DMA IRQ with
+devm_request_irq(), so devres releases it only after brcmuart_remove()
+returns.
 
-The quilt patch titled
-     Subject: objpool: keep objpool_push() correct when a push from NMI nests in it
-has been removed from the -mm tree.  Its filename was
-     objpool-keep-objpool_push-correct-when-a-push-from-nmi-nests-in-it.patch
+Port shutdown masks DMA interrupts, but brcmuart_isr() does not check
+priv->shutdown. If it handles an RX completion after the buffers have
+been freed, brcmuart_rx_buf_done_isr() can copy data from the freed RX
+buffer into the tty flip buffer.
 
-This patch was dropped because it was merged into the mm-nonmm-stable branch
-of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+KASAN reported this use-after-free with a synthetic device.
 
-------------------------------------------------------
-From: Shashank Mohan Jain <jain.sm@gmail.com>
-Subject: objpool: keep objpool_push() correct when a push from NMI nests in it
-Date: Mon, 28 Sep 2026 14:11:24 +0530
+  BUG: KASAN: use-after-free in __tty_insert_flip_string_flags+0x104/0x280
+  Read of size 1792
+  Call Trace:
+   __tty_insert_flip_string_flags+0x104/0x280
+   brcmuart_rx_buf_done_isr+0x1d5/0x440 [8250_bcm7271]
+   brcmuart_isr+0x3d5/0x8c0 [8250_bcm7271]
 
-Patch series "objpool: fix nested pushes from NMI context".
+The DMA IRQ handler can also run while serial8250_unregister_port()
+tears down the port and reinitializes its lock. Its out-of-sequence RX
+path can restart DMA after shutdown, leaving RX DMA active when
+brcmuart_free_bufs() frees the buffers.
 
-objpool_push() runs with interrupts disabled, but a kretprobe that
-returns in NMI context can push to the same per-CPU slot in the middle
-of it. With rethook-based kretprobes (and, before v6.14, fprobe) this is
-reachable since kretprobes moved to objpool in v6.7. The nested push
-publishes slot->last past the unwritten entry of the interrupted push,
-so a pop on another CPU can take a NULL or stale pointer, which hands
-an object out twice and loses another, and slot->last can move
-backwards, after which a pop on the owning CPU spins with interrupts
-disabled.
+Use request_irq() for the named DMA IRQ, quiesce the DMA engine, and
+release the IRQ with free_irq() before serial8250_unregister_port().
+Make brcmuart_isr() ignore events after priv->shutdown. free_irq() waits
+for any running handler to complete before port teardown and buffer
+release.
 
-Patch 1 publishes the entries in order with a cmpxchg() on slot->last.
-Patch 2 adds a KUnit test in which a pinned hard hrtimer stands in for
-the NMI. It fails without patch 1 and passes with it.
+Fixes: 41a469482de2 ("serial: 8250: Add new 8250-core based Broadcom STB driver")
+Cc: stable@vger.kernel.org
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+---
 
-The race was found with a TLA+ model of __objpool_try_add_slot() and
-__objpool_try_get_slot() on one slot: a task push that an NMI push can
-interrupt at every step, pops on another CPU, and recycled objects.
-Memory is sequentially consistent, with one level of nesting. TLC finds
-the bug in current code, no violation with patch 1 (up to five objects,
-four task pushes, three nested pushes, five remote pops), and shows that
-a plain-store version of the fix lets last fall behind head. The model
-(Objpool.tla and its .cfg files) can be posted if that is useful.
+Tested on Linux 7.4-rc6 (292ac9b693fa) with KASAN and a synthetic UART
+in QEMU using separate port and DMA IRQs. A kretprobe extended the window
+after dma_free_attrs() by 2000 ms during unbind. With an RX-ready DMA
+IRQ injected via hard irq_work, the unmodified driver hit a page-level
+use-after-free in all three runs.
 
-No earlier report of this was found: searches of patchwork (objpool,
-rethook, kretprobe, objpool_push) and of the linux-kernel archive on
-marc.info (objpool NMI, objpool_push, rethook NMI, kretprobe NMI) turned
-up nothing related. lore was not searched.
+A reproducer is available privately on request.
 
-Testing is described under "---" in each patch. In short: KUnit on UML
-x86_64 (4 CPUs, 3 runs before and after, plus 1 CPU and CONFIG_SMP=n),
-W=1 builds for x86_64 and i386, checkpatch --strict. Not tested: real
-NMIs through a kretprobe on hardware, weakly ordered architectures, and
-performance in the kernel.
+ drivers/tty/serial/8250/8250_bcm7271.c | 30 ++++++++++++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
 
-This series was prepared with Claude Code (Anthropic), model Claude
-Opus 5.5 (claude-opus-5-5). The code, the test, the changelogs and this
-cover letter were written with the assistant; the TLA+ model checker
-TLC found the race.
+Changes in v2:
+- Quiesce DMA and free the DMA IRQ before serial8250_unregister_port(),
+  as suggested by Sashiko.
+- Replace devm_request_irq() with request_irq() and free_irq().
+- Ignore DMA events after shutdown.
 
-This patch (of 2):
+Link: https://lore.kernel.org/r/tencent_70081D455165EC179E8BB8BE9F2A48353007@qq.com
 
-objpool_push() adds an object to the slot of the local CPU with
-interrupts disabled. It reserves an entry with a cmpxchg() on
-slot->tail, writes the entry, and publishes it with
-smp_store_release(&slot->last, tail + 1).
-
-A push from NMI context can still interrupt it and push to the same
-slot. kretprobes may run in NMI context since commit e03b4a084ea6
-("kprobes: Remove NMI context check"). At the time, kretprobe instances
-came from a CAS-based lockless freelist, which tolerates that. Commit
-4bbd93455659 ("kprobes: kretprobe scalability improvement") moved
-kretprobes and rethook to objpool.
-
-With rethook, rethook_trampoline_handler() recycles instances with
-objpool_push() after the user handler has run, when no kprobe is marked
-running anymore; rethook_flush_task() does the same. An NMI that arrives
-during such a push and runs a function probed by the same kretprobe takes
-an instance in pre_handler_kretprobe(), and when the function returns
-inside the NMI, pushes it back to the same slot. This needs a kretprobe
-on a function that runs both in NMI context and outside it, for instance
-one that perf calls from the PMU NMI handler on x86. Before v6.14, fprobe
-also used rethook and could push from NMI the same way, with one pool
-shared by all functions of an fprobe.
-
-kretprobes without rethook are not affected: kretprobe_trampoline_handler()
-and kprobe_flush_task() run under kprobe_busy_begin(), so a kprobe hit in
-NMI context is counted as missed.
-
-If the NMI lands between the reservation and the publication of the
-interrupted push, it reserves the next entry, writes it and moves
-slot->last past the entry of the interrupted push, which is not written
-yet:
-
-  CPU0 (irqs off)          CPU0 NMI              CPU1
-  ---------------          --------              ----
-  reserve entry t
-                           reserve entry t+1
-                           write entry t+1
-                           last = t+2
-                                                 pop: t < last,
-                                                 returns entries[t]
-  write entry t
-  last = t+1
-
-This has three effects:
-
-- A pop on another CPU can take entry t before it is written. It gets
-  whatever the ring held at that position: NULL, or a stale pointer to
-  an object that was popped earlier and may still be in use, so the same
-  object is handed out twice. The object pushed at t can never be popped
-  again, so it is lost to the pool.
-- The interrupted push moves slot->last backwards. If both entries were
-  popped in between, head is now ahead of last, and
-  __objpool_try_get_slot() spins with interrupts disabled until the next
-  push to that slot. Only the owning CPU pushes there, so a pop on that
-  CPU never comes back.
-- Even without a concurrent pop, the entry of the NMI stays invisible
-  until the next push. The WARN_ON_ONCE() sanity check can also fire
-  spuriously, because it compares a snapshot of tail taken before the
-  NMI with head read after it.
-
-During the review of objpool, nested pushes were assumed not to happen
-because the push runs with interrupts disabled. kretprobes push from NMI
-context, though.
-
-Publish the entries in order instead:
-
-- A push advances slot->last only while last points at its own entry,
-  meaning all earlier entries are written. It then also publishes the
-  entries of pushes that interrupted it, which have completed by the
-  time it resumes.
-- A push that interrupted another one leaves slot->last alone. The
-  interrupted push publishes both entries when it resumes.
-- This needs a cmpxchg(). Masami sketched a plain-store version of
-  this catch-up loop during the objpool review [1]. With a plain store,
-  a nested push can take over as soon as last reaches its entry and
-  publish it, and the store of an older tail by the interrupted push
-  then moves last backwards, below head if a remote pop took the
-  entries meanwhile. A pop from NMI on this CPU would then spin
-  forever, as the interrupted push cannot resume to repair last.
-- Read head for the sanity check only once the entry is reserved.
-
-Without nesting, the push now costs one cmpxchg() and one extra read of
-tail instead of one store.
-
-Found with a TLA+ model of the push and pop paths (sequentially
-consistent memory, one level of nesting), with a task push that an NMI
-push can interrupt at every step and pops on another CPU. TLC finds pops
-of unwritten entries, objects handed out twice and last moving backwards
-with the current code. With this change it finds no violation for up to
-five objects, four task pushes, three nested pushes and five remote
-pops. In the same model, the plain-store variant hands out no bad
-objects but lets last fall behind head.
-
-On 4-CPU UML, the KUnit test added in the next patch lets an hrtimer
-push while a task push is in progress. Before this change, it leaves
-6960 to 7053 entries unpublished in 5 seconds. With a popper on another
-CPU, it hands out objects twice and loses them until all 30 objects of
-the task are gone. After this change, none of these happen (3 runs
-each).
-
-Link: https://lore.kernel.org/20260928084125.67104-1-jain.sm@gmail.com
-Link: https://patch.msgid.link/20260928084125.67104-2-jain.sm@gmail.com
-Link: https://lore.kernel.org/all/20231012230237.45726dfad125cf0e8d00ba53@kernel.org/ [1]
-Fixes: b4edb8d2d464 ("lib: objpool added: ring-array based lockless MPMC")
-Signed-off-by: Shashank Mohan Jain <jain.sm@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Tested-by: Andrew Morton <akpm@linux-foundation.org>
-  Link: https://lore.kernel.org/20261208204103.617761328555faf7c9784883@linux-foundation.org
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Cc: Matt Wu <wuqiang.matt@bytedance.com>
-Cc: <stable@vger.kernel.org>
-
- include/linux/objpool.h |   37 +++++++++++++++++++++++++++++--------
- 1 file changed, 29 insertions(+), 8 deletions(-)
-
---- a/include/linux/objpool.h~objpool-keep-objpool_push-correct-when-a-push-from-nmi-nests-in-it
-+++ a/include/linux/objpool.h
-@@ -194,19 +194,40 @@ __objpool_try_add_slot(void *obj, struct
- 	struct objpool_slot *slot = pool->cpu_slots[cpu];
- 	uint32_t head, tail;
+diff --git a/drivers/tty/serial/8250/8250_bcm7271.c b/drivers/tty/serial/8250/8250_bcm7271.c
+index 65df87a..267ad60 100644
+--- a/drivers/tty/serial/8250/8250_bcm7271.c
++++ b/drivers/tty/serial/8250/8250_bcm7271.c
+@@ -211,6 +211,7 @@ struct brcmuart_priv {
+ 	const u32	*rate_table;
+ 	ktime_t		char_wait;
+ 	struct uart_8250_port *uport;
++	int		dma_irq;
+ 	struct hrtimer	hrt;
+ 	bool		shutdown;
+ 	bool		dma_enabled;
+@@ -569,6 +570,11 @@ static irqreturn_t brcmuart_isr(int irq, void *dev_id)
+ 	/* Clear all interrupts */
+ 	udma_writel(priv, REGS_DMA_ISR, UDMA_INTR_CLEAR, interrupts);
  
--	/* loading tail and head as a local snapshot, tail first */
-+	/*
-+	 * Only the local CPU pushes to its slot, with irqs disabled, but a
-+	 * push from NMI context (a kretprobe'd function returning in NMI)
-+	 * can interrupt this one at any point.
-+	 */
- 	tail = READ_ONCE(slot->tail);
-+	while (!try_cmpxchg_acquire(&slot->tail, &tail, tail + 1))
-+		;
- 
--	do {
--		head = READ_ONCE(slot->head);
--		/* fault caught: something must be wrong */
--		WARN_ON_ONCE(tail - head > pool->nr_objs);
--	} while (!try_cmpxchg_acquire(&slot->tail, &tail, tail + 1));
-+	/*
-+	 * fault caught: something must be wrong.  Read head only after the
-+	 * reservation: a nested push and a pop on another CPU could have
-+	 * moved head past an older snapshot of tail.
-+	 */
-+	head = READ_ONCE(slot->head);
-+	WARN_ON_ONCE(tail - head > pool->nr_objs);
- 
- 	/* now the tail position is reserved for the given obj */
- 	WRITE_ONCE(slot->entries[tail & slot->mask], obj);
--	/* update sequence to make this obj available for pop() */
--	smp_store_release(&slot->last, tail + 1);
-+
-+	/*
-+	 * Update 'last' to make this obj available for pop(), in order:
-+	 * 'last' must never move past an entry that is not written yet.
-+	 * If this push interrupted another push to this slot, the entry of
-+	 * the interrupted push comes first and is not written yet: leave
-+	 * 'last' alone, the interrupted push publishes both when it resumes.
-+	 * Pushes that interrupted this one have completed by now, so publish
-+	 * their entries too.  A plain store is not enough: another nested
-+	 * push can take over publishing as soon as 'last' reaches its entry.
-+	 */
-+	while (try_cmpxchg_release(&slot->last, &tail, tail + 1)) {
-+		if (++tail == READ_ONCE(slot->tail))
-+			break;
++	if (priv->shutdown) {
++		uart_port_unlock_irqrestore(up, flags);
++		return IRQ_HANDLED;
 +	}
- 
- 	return 0;
++
+ 	rval = UDMA_IS_RX_INTERRUPT(interrupts);
+ 	if (rval)
+ 		brcmuart_rx_isr(up, rval);
+@@ -949,6 +955,21 @@ static void brcmuart_init_debugfs(struct brcmuart_priv *priv,
  }
-_
-
-Patches currently in -mm which might be from jain.sm@gmail.com are
-
+ 
+ 
++static void brcmuart_quiesce_dma(struct brcmuart_priv *priv)
++{
++	struct uart_8250_port *up = priv->uport;
++	unsigned long flags;
++
++	uart_port_lock_irqsave(&up->port, &flags);
++	priv->shutdown = true;
++	stop_rx_dma(up);
++	stop_tx_dma(up);
++	udma_writel(priv, REGS_DMA_ISR, UDMA_INTR_MASK_SET,
++		    UDMA_RX_INTERRUPTS | UDMA_TX_INTERRUPTS);
++	udma_writel(priv, REGS_DMA_ISR, UDMA_INTR_CLEAR, 0xffffffff);
++	uart_port_unlock_irqrestore(&up->port, flags);
++}
++
+ static int brcmuart_probe(struct platform_device *pdev)
+ {
+ 	struct resource *regs;
+@@ -1093,8 +1114,9 @@ static int brcmuart_probe(struct platform_device *pdev)
+ 			ret = dev_err_probe(dev, dma_irq, "no IRQ resource info\n");
+ 			goto err1;
+ 		}
+-		ret = devm_request_irq(dev, dma_irq, brcmuart_isr,
+-				IRQF_SHARED, "uart DMA irq", &priv->uport->port);
++		priv->dma_irq = dma_irq;
++		ret = request_irq(dma_irq, brcmuart_isr, IRQF_SHARED,
++				  "uart DMA irq", &priv->uport->port);
+ 		if (ret)
+ 			goto err1;
+ 	}
+@@ -1117,6 +1139,10 @@ static void brcmuart_remove(struct platform_device *pdev)
+ 	struct brcmuart_priv *priv = platform_get_drvdata(pdev);
+ 
+ 	debugfs_remove_recursive(priv->debugfs_dir);
++	if (priv->dma_enabled) {
++		brcmuart_quiesce_dma(priv);
++		free_irq(priv->dma_irq, &priv->uport->port);
++	}
+ 	serial8250_unregister_port(priv->uport);
+ 	hrtimer_cancel(&priv->hrt);
+ 	brcmuart_free_bufs(&pdev->dev, priv);
 
