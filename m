@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342220;
-	b=j8BUFA6R55I/L7/JFE29dPyWSI5mWEgHUzP3EhlMBTMRMn9RYOxNDgnBj31Vm24ml6uK
-	 95RRZRMvrscUTjtP2owcISP7AfgnLZrrtnHxHQnLpdlCUTxCU8nui/xFYSiG4RMfjTvco
-	 i23L+FhTTb2RqxG8aqVnTWSuHcdTk2AJYPpAbwUS3XnTX2eyocQN42sNq0+5K06/mrKom
-	 13eKy2RfQiH2/2F6TxlcDgnFtHJaUUoSmqGSCwE2AVbY4t+q+uoC00AFAk2kIzHS0MJaV
-	 jpORfdkkopAiQkKCRKl9AICEIc+VOy+TwTXzrTpCDHoNwQXUVdtXMyxix/wt8SBWleA==
+	t=1797342222;
+	b=YIu1xm5eLTzjsYrBQXhNZQh2Pq/MLtsZV7rIhWaVWSz4UgFovBv8n+3TdYX6KY9d3wJW
+	 qVpsCYJ3wiOBBfiFaGNm6RUTPWgTa8/VIU5TbRfyxyuem8INDqeG6ZV6AmR3Re3mWsLCW
+	 T3K0P7TQ3fYaCMzspQkCg3PC1x04w+xBxRXvqFmvixDrOr7UWCpigtI1EOEMETCT6GEGH
+	 08PpgGjuk1QpyX11N2lu/inuOyty2JGZSOcvn4uUZKh1jHpTg3Dhik6WJA6Im9h3J/e2X
+	 j7AdNGUDeLsDTw+x8laVA2gu/Y0xGDKEbuImFetzX+2nM9rqRnBqD5Q1AG9DfX1J9Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342220;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342222;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WqpqIp/mzc4qTUV6QWQoHF+yIDr+/6u+YyCcOANc/vo=;
-	b=oN0batik0X20qYdkDGuKJ1z9odVJElm2CzbtmSbgl6DFsfJq3+pgjDVretN+fFNDgji/
-	 qX+TMw+S7ZP5upuALKN4EZbaSJMx4OjhUNw4PX/KnF39yLdPhTg84lKJXqhijPpElt3XK
-	 5VV5UETugW5Y+3jdKD7HXXOur+KLSFkC9J+5W30aJ30MVTL5OlpR3YK6rTJoWyOQ+bF6l
-	 k1uNLxTroiy76LXsgwPLfnprmmqJ8sc0Xi9hB8DVcxDjr0//vZJYqrWpCD/eBAYu5JZ+g
-	 Qn8LcYF4ridACJ2kXaKpjzcmY7NtIBnEzNxYScNuFMz+8vJ1d+wzDCdUt9AhoFwoWlQ==
+	bh=UGrvLZWcEJWkdVS4GN20JkYHNCbW1ciTtYuuIs0sswA=;
+	b=mw/DmkjMXseacb6DSSgz2I/0gt9/eyk2tnpAFfM0gZftIN93iVep4RrrJGphhN48gBIV
+	 XeualoorIesjlGxARWohtBFsLJigc8xvYraC039gdzgz9gDsGMFzn3tgbDDT4SS2NE/6c
+	 DLZAKg8zW+q7AnGw32H8S5zFMrzYNLFCqtwwAWHcERKlec6lyuwFk3OeEElGC+4eAFg6C
+	 O+wKXh/HrFosCrlLgJ9XehIRfz6M18UjwW7SmgIxA603FuiGm0jsGFEsiBxbld81fQo3+
+	 7QmrXyQbEeoPL9b0dl+ucshv84m1wLFuxepaO2S4/RyrjT5YT6adrA2UIgPNtDqTHIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mjZl8pdy;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TisYp7uY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE4D3606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:43:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC13606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:43:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mjZl8pdy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4995D1F01565;
-	Tue, 15 Dec 2026 13:43:39 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TisYp7uY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DAF71F01565;
+	Tue, 15 Dec 2026 13:43:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797342219;
-	bh=WqpqIp/mzc4qTUV6QWQoHF+yIDr+/6u+YyCcOANc/vo=;
+	s=korg; t=1797342222;
+	bh=UGrvLZWcEJWkdVS4GN20JkYHNCbW1ciTtYuuIs0sswA=;
 	h=Subject:To:Cc:From:Date;
-	b=mjZl8pdyS4mBvkg8pT7OowC7ZsNmmYmaw8PS9vZkg5LRm+ZGabQ596YMHFdOKQ7vN
-	 vUXOTBsPFPIjxxuv2kDuQ0zexuMlts8mc75qaI6oEyRol1RCQoTvArLf233dVEKx/J
-	 Xt5/CYnVUHXYJR8ztTg4XpdrhQdXEr+SRDqmfAHU=
-Subject: FAILED: patch "[PATCH] scsi: qla2xxx: Take the port from ISP control/status" failed to apply to 6.18-stable tree
+	b=TisYp7uYkvZM0GcYz3NUadh/JmAOt2cMi3S9PWKSuXtYtM6NogqAtmkkXIue+K1Rw
+	 C5NhDP25Ds8H2v+gtpgtAe/1mjzqbwZ6pE7xqcjVXFRKbXDQcdEyGivIsldt44hrVy
+	 3SHOfpuaLoy3981M6ewjeeHqNrILY87uxMIm+9BQ=
+Subject: FAILED: patch "[PATCH] scsi: qla2xxx: Take the port from ISP control/status" failed to apply to 6.1-stable tree
 To: njavali@marvell.com,loberman@redhat.com,mkp@kernel.org,sashiko-dev@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:36:46 +0100
-Message-ID: <2026121546-emotion-facsimile-00b5@gregkh>
+Date: Tue, 15 Dec 2026 14:36:47 +0100
+Message-ID: <2026121547-palpable-certainly-3939@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 71aad41ffe4e439baa2be47244f8f1be77e8a048
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121546-emotion-facsimile-00b5@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121547-palpable-certainly-3939@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
