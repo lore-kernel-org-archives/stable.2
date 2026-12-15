@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322388;
-	b=rljyxSbSeJQfA0EcEy52joguKl7TMrI9h/GVAdLkzXJfwu+AIMU62RAhfnCKuS8CqbRT
-	 SrOSNlXz2nlng13kunZd7cgX7Scrk2jWO7pQjTSC/DNivPmt8bA++8Ya8eAShO3L7r+c3
-	 aNvGX1f4p7zu+PwIU1zhxEYksWEowZMngipqjO+Ays30jsFcpnjM1AwQmK/7AEGnvI/cm
-	 2/qzbKRUVeA7GzKcvQVz7qMm59quHdSKBJgnlJfA94fOkayjeRBFS3MlRBoPZrj1LK4cU
-	 B8Ihjdn/i9+cGH9Tp74eaGHMTqLV4yVIG1xghyn3J21DH5v7H5+gNUtXYaoe8DZgw7w==
+	t=1797322859;
+	b=wPpBDPhTcqEQK8VCjtCetNK9yoN3p1AubcE0tuX3DRZsyRR7AfXygjyC02Pzu6Qmm334
+	 FpkbRYNDtD1K2obD34yDvLF56//zJ6p9rREP+3kahbPIVTtRjwx95HyywWy6L3AeRbaAA
+	 UsOULcHRxCUQf0BZKYPpkXom3qy179Ppv3SADb8lWZAYj/VrFPmIBn041gr2SdxYJbeAm
+	 glVTWuvXjaDJWDFErterbHDX4TPSOcAZiA86wFJe/uRDqmYmw8uiivKAKyoy4/ZX2Y3sb
+	 BqTmmcMOqHdmpetGSt/Bd50lGvpXIoQTL6pksmQSUlKZrwXMXw8HWsjEP+JSxflvnDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322388;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322859;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=NBjW/LzRAgoGbDJNNhXdU2qazlJh/hpuvhEErF9rASU=;
-	b=Mj4DC7dZYDP7nKRTsY0oLjpuz8WfB8VpE3uG8ojUTRJDX0/uVQsN5lXG8w9Akkpi8eWJ
-	 wMb7wODsdw/sLFEMrwzHyMKiPT2KtR+4eLSomelDAxpyiBPBYR+qSFEfTscInjk0ya3lR
-	 Sf9A2FYXsZPhkN+/hdnuIu0r6mFiAoAs/AMvSeFvmNDAhA6miALGZE2SDir2gZ8z0lMYs
-	 +AL6rW1P48mP0PvhdARzIq5e+O1XJ778ANm4nBTg3EMHXPzn3Hwr+nhlmg7rQuwajMZn1
-	 8nuOD3ChmoUOeU3OTvKvTxzPLS2NCMA0xs/UZ++VziaPCY49rJ+5LFUvRM3mIAt01bw==
+	bh=UZpWAbaYvJ5+jye0+Yga3AblYnre9dl07CM5VfXTVOY=;
+	b=b97/ZDqJZ5k6aymPkhf9G3kkA4Yh2RH9v0qzzZyjNOjnYqUhogaiqc/IUp7UhH4PEVyS
+	 D3N48IRjar4R6TsnuOAxtXttjeAGLwb/HzeI8YHEO2sqVKy0dizDMfmwuZYdHwcnAokZt
+	 umpmwN6QHGbAcuWLn6cIThtWJeB1LLGbEigaMGbumEjslGtDUnpTtsCETjCofT9Eu4Cvr
+	 XhcDM5N7GBbHG/f2hP5NK9rC4wtwBWhItQzRlp5bxj5pKER3QZUpVrZs9xcWvp8zk4Jw8
+	 e8W11AL/zvYwz6whYdKsfs2d6Tcyd4Ib27YCiEMrhn+0LxIJQy0oMzpEBmbHxq6ztgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QP5IQfEY;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GD3hYS+8;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C0E2606A31D;
-	Tue, 15 Dec 2026 08:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C0E2606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B6960606A31D;
+	Tue, 15 Dec 2026 08:20:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6960606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QP5IQfEY
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=GD3hYS+8
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 537D91692;
-	Tue, 15 Dec 2026 00:13:03 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3E5021477;
+	Tue, 15 Dec 2026 00:20:55 -0800 (PST)
 Received: from [10.57.91.191] (unknown [10.57.91.191])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 297733F86F;
-	Tue, 15 Dec 2026 00:13:02 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 32CC43F86F;
+	Tue, 15 Dec 2026 00:20:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797322386; bh=zCDvx4yLhBCAeBDUGi+yoHTPMcA2HAB8sUylfnTQrLU=;
+	t=1797322857; bh=gB+Bqk8FFA7WbjOxzOdt/GfRJzg71tQrllB0ASwACt0=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=QP5IQfEYN5zsDGwuUJ1yUR2mtSW7fi2eQUkt/aDKgmF3NdN2ZHXWAp5DrcONI8m5R
-	 +YdfGHsYHygUGj4LnSVSeluERofIGt2/stYJXhSVnYuz4wExVHCO8p0HcOKa6cPwPk
-	 FyDKsfticUBCtY2Q2TUM5cr5d1FtCaxeM9UgA6r8=
-Message-ID: <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
-Date: Tue, 15 Dec 2026 08:12:59 +0000
+	b=GD3hYS+8Mfbv9DXnl6kdU3Jw7LXVJhK9Q6mCYQHUYRhpGRb9iZasznIE+u0Ka98rq
+	 LjyLF1EMXDkJ0CZLuDqZ/DOSlqWGyVJDLJSHHbwzEdgpxZonlgkEpMywecbtDgObEb
+	 qbZX2/3xZ9rKzrtwgbI7Fi00LjqBhnXSoGoK40Ow=
+Message-ID: <8a8eeace-e70d-442f-8017-04b6099a7aee@arm.com>
+Date: Tue, 15 Dec 2026 08:20:52 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,110 +54,137 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
- CoW faults
-To: Linu Cherian <linu.cherian@arm.com>, David Hildenbrand
- <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Kevin Brodsky <kevin.brodsky@arm.com>,
- Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+Subject: Re: [PATCH v1 01/14] mm/migrate_device: flush the TLB before dropping
+ the PTL to split a folio
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
+ Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
  Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
- =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261215065636.3559103-1-linu.cherian@arm.com>
- <20261215065636.3559103-2-linu.cherian@arm.com>
+ Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
+ Linu Cherian <linu.cherian@arm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mm@kvack.org, stable@vger.kernel.org
+References: <20261214164156.176202-1-ryan.roberts@arm.com>
+ <20261214164156.176202-2-ryan.roberts@arm.com>
+ <7f872029-9f2c-482c-9848-3146f5aafe8c@kernel.org>
 From: Ryan Roberts <ryan.roberts@arm.com>
 Content-Language: en-GB
-In-Reply-To: <20261215065636.3559103-2-linu.cherian@arm.com>
+In-Reply-To: <7f872029-9f2c-482c-9848-3146f5aafe8c@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 15/12/2026 06:56, Linu Cherian wrote:
-> Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
-> flushes pending TLB invalidations before installing a CoW folio, but
-> uses flush_tlb_page. On arm64, that issues an invalidation with
-> a level 3 TTL hint. This can go wrong if the old entry was at the L2
-> level (block mapped).
+On 14/12/2026 21:38, David Hildenbrand (Arm) wrote:
+> On 12/14/26 17:41, Ryan Roberts wrote:
+>> migrate_vma_collect_pmd() replaces present PTEs with migration entries
+>> and batches the TLB flush across the PTEs it collects. Normally it
+>> flushes before releasing the page-table lock. If the walk encounters a
+>> large folio, however, it drops the lock to split that folio while a
+>> flush for earlier PTEs can still be outstanding.
+>>
+>> A concurrent zap can clear one of those migration entries without
+>> waiting for the locked source folio. Since the entry is non-present,
+>> clearing it does not itself require a TLB flush. A subsequent fault can
+>> then map a different page at the same address while another CPU can
+>> still read from the old page through its cached translation. This
+>> effectively breaks coherency and applies to at least x86 and arm64,
+>> (presumably all architectures are affected). Additionally, on arm64,
+>> installing the new mapping can also violate the architecture's
+>> break-before-make requirements.
+>>
+>> Flush the collected range under the PTL before dropping it in either
+>> split path, as the normal exit already does. This ensures that a zap
+>> taking the same lock can remove a migration entry only after the old
+>> translation has been invalidated. On retry, start a new batch at the
+>> address of the folio that required splitting.
+>>
+>> CPU 0 (device migration)   CPU 1 (same mm)          CPU 2 (same mm)
+>> ========================   ======================   ====================
+>>                                                     VA -> A cached
+>> migrate_vma_collect_pmd()
+>>   Replace PTE for A with
+>>   a migration entry.
+>>   Drop PTL to split a
+>>   later folio. TLB flush
+>>   for VA still pending.
+>>                            madvise(MADV_DONTNEED)
+>>                              zap_nonpresent_ptes()
+>>                              Clear migration entry.
+>>                            Subsequent access faults:
+>>                              do_anonymous_page()
+>>                              Map VA -> B.
+>>                                                     Load VA using stale
+>>                                                     translation VA -> A.
+>>   Flush collected range.
+>>
+>> Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
+>> Cc: <stable@vger.kernel.org>
+>> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
+>> ---
+>>  mm/migrate_device.c | 28 ++++++++++++----------------
+>>  1 file changed, 12 insertions(+), 16 deletions(-)
+>>
+>> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+>> index c2c5dbe603d8..dd03f6a6f667 100644
+>> --- a/mm/migrate_device.c
+>> +++ b/mm/migrate_device.c
+>> @@ -256,18 +256,16 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+>>  
+>>  		if (ret == -EAGAIN)
+>>  			goto again;
+>> -		if (ret == 0) {
+>> -			if (unmapped)
+>> -				flush_tlb_range(walk->vma, start, end);
+>> +		if (ret == 0)
+>>  			return 0;
+>> -		}
+>>  	}
+>>  
+>> -	ptep = pte_offset_map_lock(mm, pmdp, start, &ptl);
+>> +	ptep = pte_offset_map_lock(mm, pmdp, addr, &ptl);
+>>  	if (!ptep)
+>>  		goto again;
+>>  	lazy_mmu_mode_enable();
+>> -	ptep += (addr - start) / PAGE_SIZE;
+>> +	start = addr;
+>> +	unmapped = 0;
+>>  
+>>  	for (; addr < end; addr += PAGE_SIZE, ptep++) {
+>>  		struct dev_pagemap *pgmap;
+>> @@ -312,16 +310,15 @@ static int migrate_vma_collect_pmd(pmd_t *pmdp,
+>>  				if (folio != fault_folio)
+>>  					folio_get(folio);
+>>  				lazy_mmu_mode_disable();
 > 
-> Use flush_tlb_page_any_level for this fault path, which defaults to
-> flush_tlb_page for other architectures and flush_tlb_range for arm64.
+> I have a very similar fix pending here. I don't have the hung above.
 
-No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
-implementation is wrong, or it is incorrectly spec'ed for this job and we must
-use flush_tlb_range() for all arches.
+Sorry not sure what you mean by "don't have the hung above"?
 
-I was the one who added the optimisation to the arm64 implementation. From the
-generic docs at Documentation/core-api/cachetlb.rst:
+> 
+> In my variant, I set "unmapped = 0;" whenever we flushed the TLB, so we can skip
+> the flush_tlb_range() later.
 
-  4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+So does my version; after a tlb flush, we "goto again", which sets unmapped=0.
 
-        This time we need to remove the PAGE_SIZE sized translation from the
-        TLB...
+> 
+>> +				/* A zap and refault can replace our entries after unlock. */
+> 
+> And here (and below) I have:
+> 
+> +                               /*
+> +                                * Once we drop the PTL, the migration entries
+> +                                * can get zapped without a TLB flush.
+> +                                */
+> 
+> (I think this is clearer)
 
-So my interpretation is that we can only use flush_tlb_page() when we know the
-TLB translation is PAGE_SIZE. In this case we have no idea what might have been
-there previously because we dropped the PTL before flushing, so we have to use
-flush_tlb_range().
-
-I vote for changing this to flush_tlb_range(). Alternatively, if others think
-I've misinterpreted the spec, then we should improve the spec and fix
-flush_tlb_page() to conform.
+Yeah fine by me. I'm happy to drop this if you already have a similar fix.
 
 Thanks,
 Ryan
 
 > 
-> Fixes: a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Linu Cherian <linu.cherian@arm.com>
-> ---
->  arch/arm64/include/asm/tlbflush.h | 3 +++
->  include/linux/pgtable.h           | 4 ++++
->  mm/memory.c                       | 2 +-
->  3 files changed, 8 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
-> index a05520d3a013..d318a1d4cf7b 100644
-> --- a/arch/arm64/include/asm/tlbflush.h
-> +++ b/arch/arm64/include/asm/tlbflush.h
-> @@ -66,6 +66,9 @@
->  #define TLBI_TTL_TG_16K		2
->  #define TLBI_TTL_TG_64K		3
->  
-> +#define flush_tlb_page_any_level(vma, addr)			\
-> +	flush_tlb_range(vma, addr, addr + PAGE_SIZE)
-> +
->  static inline unsigned long get_trans_granule(void)
->  {
->  	switch (PAGE_SIZE) {
-> diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
-> index b920984c4c4b..727967ce2613 100644
-> --- a/include/linux/pgtable.h
-> +++ b/include/linux/pgtable.h
-> @@ -1503,6 +1503,10 @@ static inline void arch_swap_restore(swp_entry_t entry, struct folio *folio)
->  #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp) do { } while (0)
->  #endif
->  
-> +#ifndef flush_tlb_page_any_level
-> +#define flush_tlb_page_any_level(vma, address)		flush_tlb_page(vma, address)
-> +#endif
-> +
->  /*
->   * When walking page tables, get the address of the next boundary,
->   * or the end address of the range if that comes earlier.  Although no
-> diff --git a/mm/memory.c b/mm/memory.c
-> index 7a0ed3a9ed2d..b0d84acd5e22 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-> @@ -5921,7 +5921,7 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
->  		 * the TLB yet. Flush before installing a new folio.
->  		 */
->  		if (mm_tlb_flush_pending(vma->vm_mm))
-> -			flush_tlb_page(vma, addr);
-> +			flush_tlb_page_any_level(vma, addr);
->  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
->  		folio_add_lru_vma(folio, vma);
->  	} else {
 
