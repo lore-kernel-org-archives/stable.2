@@ -1,55 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797321635;
-	b=dvw57c2ZugK/wLtwUfH5NHTNfj74hElPH3tcJSGwQpgRWcyA4Eb324/rdEq3mqzX06f4
-	 BOsrid98gq8oRNcvZHoOZmo7+cuNTrCuOhSmod94bMDyvLwpDbTqvzXad9W5rzvP/3xh8
-	 kzW1kxOHqkrUkpYL9LMAnuSOO2lJzxC7vVCUvcBcTsKn7n5Z1bIar8ee+votenHt970CG
-	 W14f057glnBSOrrEH9CfFdIKCrwEIkTu7K071bLVQM+SEZaoATO1b+n9Su/txoP9EQBAW
-	 QE3j9GJZ+CguUPle19nJKsZUGpeOSg7ytdmBg/G2PlMVoWlr0JrbdFcO76D/nd0/Kfg==
+	t=1797321644;
+	b=eVR7WbrIWFoFNX3ERrT+YermDVOzwkNR5D5ibhrO5S0p2STpGz9MgGsXEYqgJmWYspo+
+	 S0GmVRoEmPCpeD9El+0RG/i/goRYsgWurb12pvQkdo5JJTAgarhijyLW1fU1B7gzZHWV8
+	 niPfnebJSxAvbV7jV1KEkh9DaRQcnBrXhIn6qW5Guu49vdFXBdr2Bdlz6yHg+F9i6N1ZF
+	 lMC2Vt2FcuHAjU6kpg1EYuPBzPML+ulcXj9evQJMLp3Q+qYbeDLj5mBKaq9Jy97iIQGCl
+	 0uaOG3dtWTSvRKOSq4JcTk6IOyA8ciOIiWVrw07nYZeOHGfX7yzCV6KIvkOV6lKdprA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321635;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=hw8oA/zfDRFEm5PRiLU6NcpdTqnp2pinBNs5/JmqLOQ=;
-	b=w/ac5kgoXeu3ooJSe+YIoQv7wdS4Y0AZG5vPsMxjLC5g0KDBW04xo54UXn4ZDPM7Rjv4
-	 eEG4mCEOZuodYvzYotPmUgYf+0zAwwQQmM0awhdbzL643f8tqkgsVRY+08qJ0Q98TJhO4
-	 tLoiow9Aivhn9TIICMf8ACqKE23rMl3yfBKdiOGOzfqm7ElQIlI8vSyx7OL70mkVNdXS6
-	 fNCp/tdVOD9ix5q56pVu2mUlE7DtFoTfG+QNKPJRNASx7Ab5G47H0dfM/p+IJQwDG8dG1
-	 iAOEdDygalNKL4kdOjLGkfaEwhGbM38XUhJVVO0vs3igNWXHpB41+TREOT/awdT1V/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321644;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=jJL2dJyxmmQhJO8TBs0t5x3r4WD40aXDzg7HIfeHVdc=;
+	b=INSnf5i2M0jyWnwataPEz7Dl0haasRoUOJW+D5bYlhc9TnI+Ml8XatQxnUqtxZ980BYd
+	 3S8VAiGdXp7QXxqs1imq9zLh469AA3JUeCWq3c9Pi+/vcfwhR/2FJ6VJUtRy4mFc40aM7
+	 EVZ6czRjNMX6Q30tMXwMI4EjIr9AhCT08k+KjCdE2sl+z0K99woJH4rBXPYhrQenyQj7s
+	 0bKneshBv5j1Qo/0O4ZpZnly3G2TCnSiPOAYBxxQj+GG2nb7fUooALerB4cyfLKL9rC3A
+	 WOz6fVQcfyGm8mVEWFB3Nl4/hK6zjLaYLJT/ybAfcRwbWQI0J/EToHUmm+h7e6Rl+/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M1CwZHpL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zehajRsi;
+	arc=none smtp.remote-ip=209.85.161.42
+Received: from mail-oo1-f42.google.com (mail-oo1-f42.google.com [209.85.161.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 165B8606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 08:00:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FB3606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 08:00:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FB3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M1CwZHpL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEF811F00936;
-	Tue, 15 Dec 2026 08:00:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797321634;
-	bh=hw8oA/zfDRFEm5PRiLU6NcpdTqnp2pinBNs5/JmqLOQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M1CwZHpLmZSa9KE9GoLtEdH+Xebwd55RK8yPGE9SksB95DQEHMo8BUOwOOT3HeB8E
-	 RWm/O6A+1zSuNt4mCG5Rg3hSxQmj5FWVimBqGQSkGnG3Jn9UOWtK1IypTYch2B+6Sl
-	 /h7I7QFKOrL+mAV26vpGEbHs6RndkcqbvberyL2s=
-Date: Tue, 15 Dec 2026 08:54:00 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Viktor =?iso-8859-1?Q?J=E4gersk=FCpper?= <viktor_jaegerskuepper@freenet.de>
-Cc: Sasha Levin <sashal@kernel.org>, stable@vger.kernel.org,
-	Dan Wheeler <daniel.wheeler@amd.com>, Wayne Lin <Wayne.Lin@amd.com>,
-	Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>,
-	Harry Wentland <harry.wentland@amd.com>,
-	James Lin <pinglei.lin@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>,
-	amd-gfx@lists.freedesktop.org
-Subject: Re: Backport request for two AMD display commits
-Message-ID: <2026121550-handled-denim-805c@gregkh>
-References: <1ab91277-e7cd-4493-b533-92bbce76e0a4@freenet.de>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zehajRsi
+Received: by mail-oo1-f42.google.com with SMTP id 006d021491bc7-71b45386310so316976eaf.3
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 00:00:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797321643; x=1797926443; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=jJL2dJyxmmQhJO8TBs0t5x3r4WD40aXDzg7HIfeHVdc=;
+        b=zehajRsiB+j5ri6JSN9oaVTQIzRxbw7BHEvtdAJJbXmS4QoI6UQFICV+XjKy3DFsKS
+         a8pz8ju14mtBJ8qwmu5NrJBmh8quHcxrhikML/e3q2JNFgSAcuzbvcI07KVouTVtOiPn
+         Hg5Rbu6FZPII4p2C4XeiLb06+W2z/zQ5okEzc5zyml4ObXt4V03pVuED1zTkvckBlxLy
+         tYsw+h5KoAOFcJtU9gCgfC2YeEyOu2orui//Kymf5EdN2iebHNQazywh7dWCPurkcNyV
+         8iQ/Hx8mus4hFdxR7U6qnC/fD+XrdsecKFy0zXFi6hF8sZTO/N2xACsGUE+I9//PJw2I
+         dl1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797321643; x=1797926443;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jJL2dJyxmmQhJO8TBs0t5x3r4WD40aXDzg7HIfeHVdc=;
+        b=mzU83YxdbJtzzZf5MKqlLYdEjx/DoYW1FDG9wIKlRh/h3Wb+SjBcmEvX7BUEktbyHp
+         8g4fBE6EjUiVGEkT7ju+rfjPfuMGtTcZzhSAPI9YbPCoeUJJBrqlFrGjklDrHHn+x76f
+         +Pzlk3t93ugUH8BaNf475AFOH32BY5M/BDOFNa2Gv5n/Er/WRUgwmcgF8QPBoilYBHcZ
+         3fh9OeteuTM1802LxPdYCDi4Ju4UjSftO21extyM4g+dLrhPrIWO9pb4vNhD4zQHg0ks
+         tzi4wBvMaFD8K3syYtJVoz6VYvfriwDIH0B6IuFrifPC0CQyM4EJkxFI4U2xDMnV1SkM
+         61Xw==
+X-Forwarded-Encrypted: i=1; AL+hErFQfc44ZlunquOB+z7DGbgVDF3yiPhFfHU2pG9b5YQHK5+o6gTIW8rlKpVQp9bQQTmd0hY1PKA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z//NCKicxuwVBQjp33lmH51ClziwaoGGS8BI4D5wHHuBjX4OzoZ
+	26F6q7smpL+BkhJo+ZAlHmFSrkGjA82L9i0/bdM+ZlYiTNp3aIC4KMwJ
+X-Gm-Gg: AZFdTZc4fJoTtUxAcq4+CvvisSvF/T/psCRlaO+g/k6DFjZHP3v/ACCI+obQO5lVsts
+	lKZLQLB1MjCdrhK+lRVQ0IJoiYYgdliCZtVV5xN8GJYEI/DtbyM/TvbtwcgD+8qUEuuz4hAlnUM
+	3aIZ02cpMrfYjBsiaDZK07CSi11+r41oofABh7seRRbMLl68d2K+RxJC+NqA6sg5kX/MOpQ75cT
+	d2QSHD7dCGQ8rn1YeuU9q2nPl9hfmTSfoT9CORhx+y8tuJNdseiHK2jp2kEwldnWcCblj3xA++B
+	dwgBX8hAJGQK/k1D4gu8QLrVla4jkZMDEILpD6iLUf5hmF9174M7cT1kiVwM5JJBCYiLYr7pS3x
+	7PHdB2kVtXUd075Q7sH2ljEBum+3BwbUXCMmpGOHtDtWr0aECui3xGW8aKr7uYj4AQ8nMMLJZUb
+	Di2tNNGx2bvrXd99v9Am72F0bIvydbT3VSrOgke+UCyIqk8pEdm1BRfYxBezUGRP/R9v+0udX7X
+	62YAWAx7Yi3XrplSfiHIq4whYW6S5VgoNlZM40U5zMkuis2QYkyZJmk4I4c0atwekgMxdSl2HIT
+	aKSIx0O7EuBjyDlheLsRDc5b110/KbwdsfGJRf9F7GwgnUUYFyGJjU1NKx2w21Y44NQS5BRILvg
+	uYHb/DtV9qodNPrdChoeUxtHBQn1E1OY7L9SP4mLvITzJLk0AS8TaZ9J3w2bBO1pGe/kqKvFQyV
+	Irz5kHr8YjKmrGhyRpItIMSiySB2RzEDsUpZt2fii+ezgo5m9ek2dg6X2fo6lFI+TYDzK2m6cMA
+	Utf
+X-Received: by 2002:a05:6820:e007:b0:71b:911c:9d6c with SMTP id 006d021491bc7-71c623939d9mr6294220eaf.26.1797321642661;
+        Tue, 15 Dec 2026 00:00:42 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa2d0271sm1076671eaf.9.2026.12.15.00.00.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 00:00:42 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH 00/16] serial: 8250: fix port reuse, runtime PM and DMA
+ handling
+Date: Tue, 15 Dec 2026 01:00:25 -0700
+Message-Id: <20261215-submit-serial-8250-fixes-v1-v1-0-3bdc9adf25a1@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,23 +95,246 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <1ab91277-e7cd-4493-b533-92bbce76e0a4@freenet.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NQQ6CMBBFr0K6dqiggnAVw6LFoVSgYDslGMLdL
+ eJq8vLf/7Myh1ajY2W0Mouzdno0AZJTxOpWGIWgn4FZek6zJE2u4LwcNMFeEz3c09sZGr2ggzm
+ BIhN5fcllUzTIwsJk8ZeFgUd1cKi/sKZ98m9YfPvwlg6NSeEQyCKWUUs0uZJzpSnu0Brs49EqP
+ nnJXT3wXhu/8CPYHa4sqq7lRJ84YBQuGFyIVdv2BWUsT6zoAAAA
+X-Change-ID: 20261214-submit-serial-8250-fixes-v1-96a7c37bf9fe
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, 
+ Jisheng Zhang <jszhang@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, stable@vger.kernel.org, 
+ Leo Yu-Chi Liang <leo.liang@sifive.com>, 
+ Raul E Rangel <rrangel@chromium.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
+ "Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, Vinod Koul <vkoul@kernel.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Ferry Toth <ftoth@exalondelft.nl>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Tony Lindgren <tony@atomide.com>, "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ John Keeping <jkeeping@inmusicbrands.com>
+X-Mailer: b4 0.17-dev
 
-On Mon, Dec 14, 2026 at 10:00:55PM +0100, Viktor Jägersküpper wrote:
-> Hi Greg and Sasha,
-> 
-> please backport the following two commits from mainline to the 7.3 stable kernel:
-> 
-> 7e3c6322940e drm/amd/display: Add RGBA8888 surface pixel format support
-> 3024a6cb596a drm/amd/display: Fix DCE crossbar for RGBA8888 surface format
-> 
-> Both have "Cc: stable@vger.kernel.org". They fix an issue which can lead to
-> freezes of the KDE GUI under certain conditions and which affects all
-> generations supported by the amdgpu driver, see [1].
+This series combines eight previously posted 8250 submissions and
+applies directly to tty-next.
 
-They are in my queue to get to "soon", thanks.
+Patches 1-5 prevent a reused port from calling the previous driver's
+divisor or RX trigger handlers and fix baud rate changes on busy
+DesignWare UARTs.
 
-greg k-h
+Patches 6-8 serialize Intel MID receive timeouts with DMA completion,
+account for dropped input and fall back to PIO if DMA setup fails.
+
+Patches 9-10 program the Renesas RZ/N1 UART with the length of the
+current DMA block, including when the transmit buffer wraps.
+
+Patch 11 accounts for completed transfers and stops DMA callbacks
+from restarting a closing port. Patch 12 lets serial core shut down
+OMAP ports on removal so shutdown cannot race the first open.
+
+Patches 13-15 keep software RS-485 direction changes in sync with
+the transmitter across timer expiry, DMA flushes and live changes
+to the port configuration.
+
+Patch 16 blocks late TX starts during shutdown, honors the RS-485
+post-send delay and releases the transmit runtime PM reference.
+
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes since the separate submissions:
+- Clear stale divisor callbacks on removal and direct replacement.
+- Pick up Leo's Tested-by for the DesignWare divisor fix. Try DLAB
+  first on fractional ports, retry the full update on BUSY and
+  preserve the console's interrupt mask.
+- Split RX trigger cleanup on removal from replacement on registration.
+- Keep a full aligned RZ/N1 buffer in one DMA block and synchronize
+  the buffer and arm the UART before submitting the descriptor.
+- Account for completed TX DMA blocks during shutdown on both generic
+  8250 and OMAP so resume does not retransmit them. Preserve RX data
+  from completed transfers and paused timeout flushes, and serialize
+  the final OMAP RX flush with its callback. Let an in-flight MediaTek
+  RX callback finish copying data without submitting another transfer.
+- Separate OMAP removal, RS-485 timer expiry, DMA flushes and live
+  configuration changes from the TX runtime PM fix.
+- Mask THRI and clear pending DMA retries when blocking TX at shutdown.
+  Honor the RS-485 post-send delay even when shutdown precedes the
+  final TX interrupt. Keep the original deadline if already armed.
+- Consume the RS-485 start timer before synchronous TX and ignore
+  stale callbacks when either timer has been rearmed.
+
+Previous submissions and their revision histories:
+
+1. DesignWare fractional divisor (v5)
+https://lore.kernel.org/r/20261204-submit-serial-8250-dw-divisor-v1-v5-1-722389dea6aa@gmail.com/
+
+Changes in v5:
+- Rebase on current tty-next for resubmission.
+- Add Andy's Reviewed-by.
+- Link to v4: https://patch.msgid.link/20261027-submit-serial-8250-dw-divisor-v1-v4-1-41714a75e15a@gmail.com
+
+Changes in v4:
+- Leave fractional-divisor calculator selection in dwlib, removing the
+  platform driver's DLF capability check and getter assignment.
+- Preserve dwlib's existing getter callback through a static wrapper
+  around the shared calculator, as requested by Andy.
+- Link to v3: https://patch.msgid.link/20261026-submit-serial-8250-dw-divisor-v1-v3-1-7dbd194e1f38@gmail.com
+
+Changes in v3:
+- Move the fractional-divisor support check into the shared DLF setter,
+  allowing the BUSY-safe platform setter to call it directly, as requested
+  by Ilpo.
+- Rebase onto current tty-next.
+- Link to v2: https://lore.kernel.org/r/20261024-submit-serial-8250-dw-divisor-v1-v2-1-032ca5338359@gmail.com
+
+Changes in v2:
+- Share the fractional-divisor calculation and DLF write through exported
+  dwlib helpers, and use them in the platform driver as requested by Andy.
+- Select the fractional calculator only when DLF is implemented, preserving
+  the existing core calculation for integer-only ports.
+- Link to v1: https://lore.kernel.org/r/20261023-submit-serial-8250-dw-divisor-v1-v1-1-f452d4bb1b1f@gmail.com
+
+Previously included in the DMA cancellation series v4:
+https://lore.kernel.org/r/20261023-submit-serial-8250-dma-cancel-v1-v4-0-e759de1839de@gmail.com
+
+Changes in DMA cancellation v4:
+- Keep DesignWare's BUSY-safe divisor setter after fractional-divisor
+  discovery, writing DLF and DLL/DLH only after confirming DLAB.
+- Link to v3: https://patch.msgid.link/20261023-submit-serial-8250-dma-cancel-v1-v3-0-d78f9e4c4932@gmail.com
+
+2-3. RX trigger callbacks (v3)
+https://lore.kernel.org/r/20261210-submit-serial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com/
+
+Changes in v3:
+- Rebase on tty-next after c7f84eab214a, keeping its GPIO cleanup
+  before clearing the RX trigger callbacks.
+- Link to v2: https://patch.msgid.link/20261204-submit-serial-8250-rxtrig-lifetime-v1-v2-1-86264f63cefa@gmail.com
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Explain why access through sysfs does not require an open port.
+- Link to v1: https://patch.msgid.link/20261024-submit-serial-8250-rxtrig-lifetime-v1-v1-1-731b78d5003d@gmail.com
+
+4. Intel MID receive timeout (v2)
+https://lore.kernel.org/r/20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com/
+
+Previously included in the DMA cancellation series v4:
+https://lore.kernel.org/r/20261023-submit-serial-8250-dma-cancel-v1-v4-0-e759de1839de@gmail.com
+---
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261024-submit-serial-8250-mid-rx-lock-v1-v1-1-2b9afdf869d7@gmail.com
+
+5. RX DMA accounting (v2)
+https://lore.kernel.org/r/20261204-submit-serial-8250-dma-rx-accounting-v1-v2-1-f84eb4abbb2d@gmail.com/
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-rx-accounting-v1-v1-1-c11795914ab4@gmail.com
+
+6. DMA channel configuration (v2)
+https://lore.kernel.org/r/20261204-submit-serial-8250-dma-config-errors-v1-v2-1-fbfbd59a41bc@gmail.com/
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-config-errors-v1-v1-1-c067587d1ef2@gmail.com
+
+7-8. TX DMA length and flow control (v5)
+https://lore.kernel.org/r/20261213-submit-serial-8250-dma-tx-length-v1-v5-0-954aa7c4fabf@gmail.com/
+
+Changes in v5:
+- Point patch 2â€™s Fixes tag at the change that first submitted both FIFO
+  segments in one TX DMA descriptor.
+- Link to v4: https://patch.msgid.link/20261210-submit-serial-8250-dma-tx-length-v1-v4-0-e955a693166c@gmail.com
+
+Changes in v4:
+- Keep the reviewed length-ordering fix as patch 1.
+- Limit peripheral-controlled TX to one contiguous block per handshake.
+- Link to v3: https://patch.msgid.link/20261204-submit-serial-8250-dma-tx-length-v1-v3-1-7a6250992bd6@gmail.com
+
+Changes in v3:
+- Rebase on current tty-next for resubmission.
+- Add Miquel's Reviewed-by.
+- Link to v2: https://patch.msgid.link/20261023-submit-serial-8250-dma-tx-length-v1-v2-1-c3106ef4d2df@gmail.com
+
+Changes in v2:
+- Correct the Fixes tag to the kfifo conversion, as pointed out by
+  Miquel Raynal.
+- Add Cc: stable@vger.kernel.org.
+- Link to v1: https://patch.msgid.link/20261022-submit-serial-8250-dma-tx-length-v1-v1-1-18cecc89a099@gmail.com
+
+9. DMA shutdown (v2)
+https://lore.kernel.org/r/20261204-submit-serial-8250-dma-shutdown-v1-v2-1-ebc7ee4852f1@gmail.com/
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-shutdown-v1-v1-1-3d3ce383c614@gmail.com
+
+10. TX runtime PM (v4)
+https://lore.kernel.org/r/20261213-submit-serial-8250-tx-pm-shutdown-v1-v4-1-5047034d69be@gmail.com/
+
+Changes in v4:
+- Restore the RS-485 idle direction after masking IRQs and releasing DMA,
+  before the final FIFO reset.
+- Stop late TX interrupts and DMA callbacks from refilling the transmitter.
+- Link to v3: https://patch.msgid.link/20261210-submit-serial-8250-tx-pm-shutdown-v1-v3-1-4b7771301ee2@gmail.com
+
+Changes in v3:
+- Drain software RS-485 timers before generic or OMAP shutdown.
+- Serialize the final TX PM put with CTS changes and allow TX on reopen.
+- Link to v2: https://patch.msgid.link/20261204-submit-serial-8250-tx-pm-shutdown-v1-v2-1-f32936284ef7@gmail.com
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261022-submit-serial-8250-tx-pm-shutdown-v1-v1-1-0e894afa3bb8@gmail.com
+
+---
+James Hilliard (16):
+      serial: 8250: clear divisor callbacks when removing a port
+      serial: 8250: replace both divisor callbacks on registration
+      serial: 8250_dw: preserve BUSY-safe fractional divisor programming
+      serial: 8250: clear RX trigger callbacks when removing a port
+      serial: 8250: replace both RX trigger callbacks on registration
+      serial: 8250_mid: lock RX DMA timeout flushing
+      serial: 8250: account for partial receive DMA delivery to TTY
+      serial: 8250: check DMA channel configuration errors
+      serial: 8250: calculate TX length before preparing DMA flow control
+      serial: 8250: limit peripheral-controlled TX DMA to one block
+      serial: 8250: prevent DMA callbacks from restarting a closing port
+      serial: 8250_omap: let serial core shut down the port on removal
+      serial: 8250: ignore stale RS-485 timer expiries
+      serial: 8250: keep RS-485 direction through TX DMA completion and flush
+      serial: 8250: serialize live RS-485 changes with transmission
+      serial: 8250: release the transmit PM reference on shutdown
+
+ drivers/tty/serial/8250/8250.h       |  75 ++++++++++-
+ drivers/tty/serial/8250/8250_core.c  |  26 ++--
+ drivers/tty/serial/8250/8250_dma.c   | 101 ++++++++++----
+ drivers/tty/serial/8250/8250_dw.c    |  98 +++++++++-----
+ drivers/tty/serial/8250/8250_dwlib.c |  13 +-
+ drivers/tty/serial/8250/8250_dwlib.h |   1 +
+ drivers/tty/serial/8250/8250_mid.c   |   6 +-
+ drivers/tty/serial/8250/8250_mtk.c   |   3 +-
+ drivers/tty/serial/8250/8250_omap.c  | 112 ++++++++++------
+ drivers/tty/serial/8250/8250_port.c  | 249 ++++++++++++++++++++++++++++-------
+ drivers/tty/serial/serial_core.c     |  72 +++++++---
+ include/linux/serial_8250.h          |   1 +
+ include/linux/serial_core.h          |   4 +
+ 13 files changed, 580 insertions(+), 181 deletions(-)
+---
+base-commit: c1bfad76b83cd66f588688f3bed274c497bd9677
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
+change-id: 20261214-submit-serial-8250-fixes-v1-96a7c37bf9fe
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
