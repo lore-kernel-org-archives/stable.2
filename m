@@ -1,58 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350488;
-	b=VWgKXZvroBsObRyI3QtHO/RfN5rphvZQGGRwWIDuxvMvYfgu3QNxdaOiL+z6t/TXlUl3
-	 3zNwUge3NgWYV1XEVzs5FXj0scrBQhdRSqK5FWQr1wEGkoC1ZN23EYHh4SdEMUPhbDIo9
-	 1bGEKfjcx6LgS0dkCmxVWmAiUD2LhiRC2oKiHDye3FzsFmtJS9sRP3K6SaEpgSsmr+Mup
-	 PbJcxXFGk9H6Qt0SwswgHXZUwFsiZFC56NfIzgA/vP5Hr2QmOoYAfOBmXTHfcp9pmQH7N
-	 7scKx7/xGHDpIEn15sNAEKZlwUosQ/FIszDMbKtNApsqd7iKYjLA+p1xMJ3mCwljfPQ==
+	t=1797350490;
+	b=mHX/5NaAhKLFvhnvRBV4e5VL9s6wNhAPkI8HE3WfvPYilxzpFIjlmGLFZwYna8kzldDf
+	 WRNB15s5hzXttw6+QI/Yqc1nqog5RpLKbl4wVZK7e5MS7YXhuQyb72d19Uy8GrECjp8B6
+	 wTreQgGTksWqPCjbkBFBZ9vprPr6ODOUGWYBEQcQiuXP7vOsbgOe7KzN1yHQ5zFafOF8Y
+	 uUAjS/0zgX7bHEL0RnwSXV0sDWmuesWXDDhbee3KyxoaU0Tk3Vf3cTKHg4rIsnN48BpZ8
+	 TCgDioBpAv3eKdTJtnAhLiMN1KGlq1C2mrUJHMEfiyglmfTYmZxqTvZ/EbSWS3PiQoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350488;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=73MRYYSXU1nz/9J1Ys2m2/AomE7V0lj7VOHJkVlKz48=;
-	b=pO6QfiQxPxtygBQEHrxsPJeMuZBhSiSooF06VNx6IpGRau4jmo8r2utId66HP6m0tzWl
-	 9Z5vwjLK1rdg/HDEY9cwYABAOnupNxMfo5U011u37rlbQRwcchzt6kq9IpmguS5q7+Tq/
-	 85gs0GB9vISrBxEuyVNUXZXlV8qsPIT7maUSLZzkB7de4/+lJa8fmNOVn9NnzOHKgIsY/
-	 XDdR5I+EMJ0ZuMlLo91Mvdkghbgj3s+sOkQA2WglfqzBAu0cL9QISU0NyyfNYTWHCfmTZ
-	 BbWUaNwdI6lU00Fb9ZJSF5lvujzeCur2pB12yc1qYQq40DNtlBrYqKTHdhl9Xmsf2Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350490;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JBEyJSaSDXmDiGLXdnl8DREXyx3ac9OaxKlMp96A32E=;
+	b=xxx4S3s3CX41qtvfLKodXm8+xQnHj4eCf1dzjHaA7OMZD95nMf8026gxi+gg7cEFlWWi
+	 NxN/wtFT/2uF18gd4xrVLRTwxX0HbuFke3HLVcIgE3EtwqOlyz0Der/A7pIsY+oKWArdj
+	 HIwLIuBweL8EWmL2daqXaSAIgCwqGSGqFJKJqZ52L5bNT7N+oeV4fxdkSMu9TVvTKRknm
+	 liKwyWc5T9kRTVAeuZgWRUS6Q+sFL9fSbSonP/OALOIC4GnCj/h3WC6Q3mbEuo6/q6hHF
+	 yasu1tNHErkq4vxeHf1Au7kP3mcdbHh/PnefVag/wXVGwOOO5r5Ew+NdehIGJgdzwIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="rwT/tAzj";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AF56D606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF56D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IFbh9qkt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62109606A688
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rwT/tAzj
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4342B497
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 08:01:23 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id B5E073F632
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 08:01:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797350485; bh=fLVtra1N7A/4aSQP0kYKYjDwAne3ou9grBH023Jmglo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=rwT/tAzjCbIQ1e4UlOgOc/jbQN+MOpIhRIYYaY70QXmQjK5VQsiH9vZadSpkyShvj
-	 c23pL8XjG8fKuPWPDh/lvSsGM79g++7kL8LQ7TL/6DDdoR4sS69dlMnNYv9ANnIXrm
-	 p34UqzJ1b7bVTwbGGJDtQLsWwpBwxYQv5OkXZpdU=
-Date: Tue, 15 Dec 2026 16:01:16 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: dri-devel@lists.freedesktop.org, simona@ffwll.ch, tzimmermann@suse.de,
-	mripard@kernel.org, maarten.lankhorst@linux.intel.com,
-	airlied@gmail.com, stable@vger.kernel.org
-Subject: Re: [PATCH v2] drm/arm/komeda: Publish sysfs attributes only after
- probe succeeds
-Message-ID: <ayFkTGBi705irMfJ@e142607>
-References: <20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn>
- <20261212-b131-v2-v2-1-acfdf4ab84c0@stu.pku.edu.cn>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IFbh9qkt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D0861F01579;
+	Tue, 15 Dec 2026 16:01:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797350490;
+	bh=JBEyJSaSDXmDiGLXdnl8DREXyx3ac9OaxKlMp96A32E=;
+	h=Subject:To:Cc:From:Date;
+	b=IFbh9qktwUmTkISG43hL2nRrdjIKqKMsQBwDMDUc8z14kTRtYV54OHk1s5tDmv9a9
+	 5MdXrJxPtPqzGEX0VO+uf1V5f5FXELsIAlrqx7XRgO51OtcmO/SnoiBaQ+OBeBSk2T
+	 42V/AK33MpuZgkwzF4LE3nw/kM4y5MfJDM6pdxXs=
+Subject: FAILED: patch "[PATCH] spi: geni-qcom: Fix sub-byte transfer packing and length" failed to apply to 6.18-stable tree
+To: somesh.dey@oss.qualcomm.com,broonie@kernel.org
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 15 Dec 2026 16:45:14 +0100
+Message-ID: <2026121514-cramp-pushiness-e56d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,210 +51,238 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261212-b131-v2-v2-1-acfdf4ab84c0@stu.pku.edu.cn>
-
-On Sat, Dec 12, 2026 at 09:53:42PM +0800, Yuanfu Xie wrote:
-> komeda_platform_probe() publishes the core_id, config_id and aclk_hz
-> sysfs attributes from inside komeda_dev_create(), but only assigns the
-> device driver data after komeda_kms_attach() succeeds.  The show
-> handlers resolve the komeda_dev with dev_to_mdev(), which returns NULL
-> while dev->driver_data is unset, so a user reading one of these
-> attributes during probe makes the show handler dereference NULL:
-> core_id_show() reads mdev->chip.core_id at
-> NULL+offsetof(struct komeda_dev, chip)+4 and the kernel oopses.
-> config_id_show() and aclk_hz_show() have the same problem.  Observed on
-> a fabricated Mali-D71 platform device during module probe:
-> 
->   BUG: KASAN: null-ptr-deref in core_id_show+0x1f/0x40 [komeda]
->   Read of size 4 at addr 0000000000000014 by task cat/96
-> 
->   Call Trace:
->    <TASK>
->    core_id_show+0x1f/0x40 [komeda]
->    dev_attr_show+0x3b/0x90
->    sysfs_kf_seq_show+0x129/0x1b0
->    seq_read_iter+0x2a3/0x7d0
->    do_syscall_64+0x11a/0x610
->    entry_SYSCALL_64_after_hwframe+0x77/0x7f
->    </TASK>
-> 
->   RIP: 0010:core_id_show+0x1f/0x40 [komeda]
->   CR2: ...
-> 
-> Register the group through the driver's dev_groups, the way
-> malidp_drv.c does, so that the driver core adds the attributes only
-> after ->probe() has succeeded, when mdrv->mdev is fully set up, and
-> removes them again before ->remove() runs.  No sysfs read can observe a
-> half-initialized komeda_drv any more, and the attributes are no longer
-> created and removed on every -EPROBE_DEFER retry.
-> 
-> Set the driver data right after allocating mdrv, before
-> komeda_dev_create() and pm_runtime_enable(), so that the runtime PM
-> callbacks find it, and drop the now duplicate store at the end of
-> probe.
-> 
-> Fixes: 55223394d56b ("drm/komeda: Add sysfs attribute: core_id and config_id")
-> Fixes: 5fcd055193c5 ("drm/komeda: Add ACLK rate to sysfs")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Changes in v2:
-> - Register the sysfs group through .dev_groups, so the attributes appear
->   only after ->probe() succeeds and are removed before ->remove(); the v1
->   NULL guards are dropped as dead code.
-> - Drop the duplicate dev_set_drvdata() after komeda_kms_attach().
-> - Point the Fixes: tags at 55223394d56b and 5fcd055193c5, which added the
->   sysfs group and the aclk_hz attribute.
-> 
-> Link to v1: https://lore.kernel.org/r/20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn
-> 
-> Testing: v1 was run on 7.4-rc6 (KASAN + LOCKDEP, QEMU) with komeda built
-> out-of-tree from unmodified sources and the window widened by a 1500 ms
-> kretprobe at the return of komeda_dev_create(): reading core_id in that
-> window hit a KASAN null-ptr-deref in 3/3 runs, and the same read without
-> widening also faulted in several runs; with the v1 patch the read returned
-> -ENODATA and probe completed without warnings. v2 compile-tested with
-> default and W=1; v2 runtime negative control was not rerun.
-
-So you've constructed a convoluted way of exposing the sysfs entries before
-komeda_dev_create() finishes. Can you tell me what you're *actually* fixing?
-
-> 
-> A reproducer is available privately on request.
-
-And this is where you've lost my interest in reviewing or accepting the patches.
 
 
-> ---
->  drivers/gpu/drm/arm/display/komeda/komeda_dev.c | 15 ++++++---------
->  drivers/gpu/drm/arm/display/komeda/komeda_dev.h |  2 ++
->  drivers/gpu/drm/arm/display/komeda/komeda_drv.c |  5 ++++-
->  3 files changed, 12 insertions(+), 10 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_dev.c b/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
-> index 1732f4574638..9c54f9fc2d09 100644
-> --- a/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
-> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
-> @@ -101,10 +101,15 @@ static struct attribute *komeda_sysfs_entries[] = {
->  	NULL,
->  };
->  
-> -static struct attribute_group komeda_sysfs_attr_group = {
-> +static const struct attribute_group komeda_sysfs_attr_group = {
->  	.attrs = komeda_sysfs_entries,
->  };
->  
-> +const struct attribute_group *komeda_dev_groups[] = {
-> +	&komeda_sysfs_attr_group,
-> +	NULL,
-> +};
+The patch below does not apply to the 6.18-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-have a look at ATTRIBUTE_GROUPS() macro.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-> +
->  static int komeda_parse_pipe_dt(struct komeda_pipeline *pipe)
->  {
->  	struct device_node *np = pipe->of_node;
-> @@ -253,12 +258,6 @@ struct komeda_dev *komeda_dev_create(struct device *dev)
->  
->  	clk_disable_unprepare(mdev->aclk);
->  
-> -	err = sysfs_create_group(&dev->kobj, &komeda_sysfs_attr_group);
-> -	if (err) {
-> -		DRM_ERROR("create sysfs group failed.\n");
-> -		goto err_cleanup;
-> -	}
-> -
->  	mdev->err_verbosity = KOMEDA_DEV_PRINT_ERR_EVENTS;
->  
->  	komeda_debugfs_init(mdev);
-> @@ -278,8 +277,6 @@ void komeda_dev_destroy(struct komeda_dev *mdev)
->  	const struct komeda_dev_funcs *funcs = mdev->funcs;
->  	int i;
->  
-> -	sysfs_remove_group(&dev->kobj, &komeda_sysfs_attr_group);
-> -
->  	debugfs_remove_recursive(mdev->debugfs_root);
->  
->  	if (mdev->aclk)
-> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_dev.h b/drivers/gpu/drm/arm/display/komeda/komeda_dev.h
-> index 5b536f0cb548..41fb415880e5 100644
-> --- a/drivers/gpu/drm/arm/display/komeda/komeda_dev.h
-> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_dev.h
-> @@ -235,6 +235,8 @@ void komeda_dev_destroy(struct komeda_dev *mdev);
->  
->  struct komeda_dev *dev_to_mdev(struct device *dev);
->  
-> +extern const struct attribute_group *komeda_dev_groups[];
-> +
->  void komeda_print_events(struct komeda_events *evts, struct drm_device *dev);
->  
->  int komeda_dev_resume(struct komeda_dev *mdev);
-> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_drv.c b/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
-> index 703ff7827835..4a0a0d72856f 100644
-> --- a/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
-> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
-> @@ -67,6 +67,8 @@ static int komeda_platform_probe(struct platform_device *pdev)
->  	if (!mdrv)
->  		return -ENOMEM;
->  
-> +	dev_set_drvdata(dev, mdrv);
-> +
->  	mdrv->mdev = komeda_dev_create(dev);
->  	if (IS_ERR(mdrv->mdev)) {
->  		err = PTR_ERR(mdrv->mdev);
-> @@ -86,7 +88,6 @@ static int komeda_platform_probe(struct platform_device *pdev)
->  		goto destroy_mdev;
->  	}
->  
-> -	dev_set_drvdata(dev, mdrv);
->  	drm_client_setup(&mdrv->kms->base, NULL);
->  
->  	return 0;
-> @@ -100,6 +101,7 @@ static int komeda_platform_probe(struct platform_device *pdev)
->  	komeda_dev_destroy(mdrv->mdev);
->  
->  free_mdrv:
-> +	dev_set_drvdata(dev, NULL);
->  	devm_kfree(dev, mdrv);
->  	return err;
->  }
-> @@ -164,6 +166,7 @@ static struct platform_driver komeda_platform_driver = {
->  		.name = "komeda",
->  		.of_match_table	= komeda_of_match,
->  		.pm = &komeda_pm_ops,
-> +		.dev_groups = komeda_dev_groups,
->  	},
->  };
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git checkout FETCH_HEAD
+git cherry-pick -x 5bb070e3f968b58901b5899b6a8970042ecf2882
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121514-cramp-pushiness-e56d@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
-Overall I tend to see this as a NAK: there is a reason why we delay until
-komeda_dev_create() the creation of sysfs nodes so that we allow for the
-underlying code to add new nodes. I know that in the current shape upstream
-that's not obvious, but I want to keep the flexibility as it is.
+Possible dependencies:
 
-Best regards,
-Liviu
 
->  
-> 
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261212-b131-v2-d31ba544bd07
-> 
-> Best regards,
-> -- 
-> Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> 
 
--- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 5bb070e3f968b58901b5899b6a8970042ecf2882 Mon Sep 17 00:00:00 2001
+From: Somesh Dey <somesh.dey@oss.qualcomm.com>
+Date: Wed, 18 Nov 2026 18:26:07 +0530
+Subject: [PATCH] spi: geni-qcom: Fix sub-byte transfer packing and length
+ calculation
+
+On iq-9075-evk, short four-bit SPI loopback transfers can time out
+immediately after boot. The failure is reproduced with spidev_test:
+
+  ./spidev_test -D /dev/spidev0.0 -s 2500000 -b 4 -l -I 10 -v
+
+The test reports "can't send spi message: Connection timed out", with
+the following kernel messages:
+
+  [  732.730335] spidev spi0.0: SPI transfer timed out
+  [  732.735216] geni_spi 880000.spi: Can't set CS when prev xfer running
+  [  732.742882] spi_master spi0: failed to transfer one message from queue
+  [  732.749619] spi_master spi0: noqueue transfer failed
+
+At BPW 4, the driver requests eight protocol words per 32-bit FIFO
+entry. The GENI helper needs one packing vector per sub-byte word
+but only supports four vectors, so it returns without programming
+the packing registers. This leaves the transfer dependent on the
+previous packing configuration.
+
+The driver also assumes that a buffer byte contains two four-bit
+words. Linux SPI buffers store each sub-byte word in a separate byte,
+so the programmed transfer length can exceed the available data.
+
+Use byte-sized packing slots for sub-byte transfers and derive word
+counts from spi_bpw_to_bytes(). Share the packing count across hardware
+configuration, FIFO accounting and DMA selection. Account for storage
+padding in the last received word, and drain leftover FIFO entries
+without relying on a cached word width.
+
+Fixes: 561de45f72bd ("spi: spi-geni-qcom: Add SPI driver support for GENI based QUP")
+Cc: stable@vger.kernel.org
+Signed-off-by: Somesh Dey <somesh.dey@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261118-spi-bpw-fix-v1-1-e475586ca8e8@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+
+diff --git a/drivers/spi/spi-geni-qcom.c b/drivers/spi/spi-geni-qcom.c
+index 91e75e213f92..bde3d434e4ca 100644
+--- a/drivers/spi/spi-geni-qcom.c
++++ b/drivers/spi/spi-geni-qcom.c
+@@ -14,7 +14,6 @@
+ #include <linux/interrupt.h>
+ #include <linux/io.h>
+ #include <linux/iopoll.h>
+-#include <linux/log2.h>
+ #include <linux/module.h>
+ #include <linux/panic_notifier.h>
+ #include <linux/platform_device.h>
+@@ -306,22 +305,26 @@ static bool spi_geni_is_abort_still_pending(struct spi_geni_master *mas)
+ 	return false;
+ }
+ 
++static unsigned int geni_spi_words_per_fifo(struct spi_geni_master *mas,
++					    unsigned int bits_per_word)
++{
++	/* Each sub-byte SPI word occupies a separate byte in memory. */
++	unsigned int packing_bits = max_t(unsigned int, bits_per_word, BITS_PER_BYTE);
++
++	if (mas->fifo_width_bits % packing_bits)
++		return 1;
++
++	return mas->fifo_width_bits / packing_bits;
++}
++
+ static void spi_setup_word_len(struct spi_geni_master *mas, u16 mode,
+ 					unsigned int bits_per_word)
+ {
+-	unsigned int pack_words;
++	unsigned int pack_words = geni_spi_words_per_fifo(mas, bits_per_word);
+ 	bool msb_first = (mode & SPI_LSB_FIRST) ? false : true;
+ 	struct geni_se *se = &mas->se;
+ 	u32 word_len;
+ 
+-	/*
+-	 * If bits_per_word isn't a byte aligned value, set the packing to be
+-	 * 1 SPI word per FIFO word.
+-	 */
+-	if (!(mas->fifo_width_bits % bits_per_word))
+-		pack_words = mas->fifo_width_bits / bits_per_word;
+-	else
+-		pack_words = 1;
+ 	geni_se_config_packing(&mas->se, bits_per_word, pack_words, msb_first,
+ 								true, true);
+ 	word_len = (bits_per_word - MIN_WORD_LEN) & WORD_LEN_MSK;
+@@ -451,13 +454,7 @@ static int setup_gsi_xfer(struct spi_transfer *xfer, struct spi_geni_master *mas
+ 		peripheral.rx_len = 0;
+ 	} else if (xfer->rx_buf) {
+ 		peripheral.cmd = SPI_RX;
+-		if (!(mas->cur_bits_per_word % MIN_WORD_LEN)) {
+-			peripheral.rx_len = ((xfer->len << 3) / mas->cur_bits_per_word);
+-		} else {
+-			int bytes_per_word = (mas->cur_bits_per_word / BITS_PER_BYTE) + 1;
+-
+-			peripheral.rx_len = (xfer->len / bytes_per_word);
+-		}
++		peripheral.rx_len = xfer->len / spi_bpw_to_bytes(xfer->bits_per_word);
+ 	}
+ 
+ 	peripheral.loopback_en = !!(spi_slv->mode & SPI_LOOP);
+@@ -523,15 +520,7 @@ static int setup_gsi_xfer(struct spi_transfer *xfer, struct spi_geni_master *mas
+ static u32 get_xfer_len_in_words(struct spi_transfer *xfer,
+ 				struct spi_geni_master *mas)
+ {
+-	u32 len;
+-
+-	if (!(xfer->bits_per_word % MIN_WORD_LEN))
+-		len = xfer->len * BITS_PER_BYTE / xfer->bits_per_word;
+-	else
+-		len = xfer->len / (xfer->bits_per_word / BITS_PER_BYTE + 1);
+-	len &= TRANS_LEN_MSK;
+-
+-	return len;
++	return (xfer->len / spi_bpw_to_bytes(xfer->bits_per_word)) & TRANS_LEN_MSK;
+ }
+ 
+ static bool geni_can_dma(struct spi_controller *ctlr,
+@@ -548,7 +537,7 @@ static bool geni_can_dma(struct spi_controller *ctlr,
+ 		return true;
+ 
+ 	len = get_xfer_len_in_words(xfer, mas);
+-	fifo_size = mas->tx_fifo_depth * mas->fifo_width_bits / xfer->bits_per_word;
++	fifo_size = mas->tx_fifo_depth * geni_spi_words_per_fifo(mas, xfer->bits_per_word);
+ 
+ 	if (len > fifo_size)
+ 		return true;
+@@ -725,16 +714,8 @@ static int spi_geni_init(struct spi_geni_master *mas)
+ 
+ static unsigned int geni_byte_per_fifo_word(struct spi_geni_master *mas)
+ {
+-	/*
+-	 * Calculate how many bytes we'll put in each FIFO word.  If the
+-	 * transfer words don't pack cleanly into a FIFO word we'll just put
+-	 * one transfer word in each FIFO word.  If they do pack we'll pack 'em.
+-	 */
+-	if (mas->fifo_width_bits % mas->cur_bits_per_word)
+-		return roundup_pow_of_two(DIV_ROUND_UP(mas->cur_bits_per_word,
+-						       BITS_PER_BYTE));
+-
+-	return mas->fifo_width_bits / BITS_PER_BYTE;
++	return geni_spi_words_per_fifo(mas, mas->cur_bits_per_word) *
++		spi_bpw_to_bytes(mas->cur_bits_per_word);
+ }
+ 
+ static bool geni_spi_handle_tx(struct spi_geni_master *mas)
+@@ -742,7 +723,7 @@ static bool geni_spi_handle_tx(struct spi_geni_master *mas)
+ 	struct geni_se *se = &mas->se;
+ 	unsigned int max_bytes;
+ 	const u8 *tx_buf;
+-	unsigned int bytes_per_fifo_word = geni_byte_per_fifo_word(mas);
++	unsigned int bytes_per_fifo_word;
+ 	unsigned int i = 0;
+ 
+ 	/* Stop the watermark IRQ if nothing to send */
+@@ -751,6 +732,7 @@ static bool geni_spi_handle_tx(struct spi_geni_master *mas)
+ 		return false;
+ 	}
+ 
++	bytes_per_fifo_word = geni_byte_per_fifo_word(mas);
+ 	max_bytes = (mas->tx_fifo_depth - mas->tx_wm) * bytes_per_fifo_word;
+ 	if (mas->tx_rem_bytes < max_bytes)
+ 		max_bytes = mas->tx_rem_bytes;
+@@ -782,25 +764,30 @@ static void geni_spi_handle_rx(struct spi_geni_master *mas)
+ 	unsigned int rx_bytes;
+ 	unsigned int rx_last_byte_valid;
+ 	u8 *rx_buf;
+-	unsigned int bytes_per_fifo_word = geni_byte_per_fifo_word(mas);
++	unsigned int bytes_per_fifo_word;
+ 	unsigned int i = 0;
+ 
+ 	rx_fifo_status = readl(se->base + SE_GENI_RX_FIFO_STATUS);
++
++	/* Clear out the FIFO and bail if nowhere to put it. */
++	if (!mas->cur_xfer || !mas->cur_xfer->rx_buf) {
++		for (i = 0; i < (rx_fifo_status & RX_FIFO_WC_MSK); i++)
++			readl(se->base + SE_GENI_RX_FIFOn);
++		return;
++	}
++
++	bytes_per_fifo_word = geni_byte_per_fifo_word(mas);
+ 	rx_bytes = (rx_fifo_status & RX_FIFO_WC_MSK) * bytes_per_fifo_word;
+ 	if (rx_fifo_status & RX_LAST) {
+ 		rx_last_byte_valid = rx_fifo_status & RX_LAST_BYTE_VALID_MSK;
+ 		rx_last_byte_valid >>= RX_LAST_BYTE_VALID_SHFT;
+-		if (rx_last_byte_valid && rx_last_byte_valid < 4)
++		/* Include the padding in the last in-memory SPI word. */
++		rx_last_byte_valid = round_up(rx_last_byte_valid,
++					      spi_bpw_to_bytes(mas->cur_bits_per_word));
++		if (rx_last_byte_valid && rx_last_byte_valid < bytes_per_fifo_word)
+ 			rx_bytes -= bytes_per_fifo_word - rx_last_byte_valid;
+ 	}
+ 
+-	/* Clear out the FIFO and bail if nowhere to put it */
+-	if (!mas->cur_xfer) {
+-		for (i = 0; i < DIV_ROUND_UP(rx_bytes, bytes_per_fifo_word); i++)
+-			readl(se->base + SE_GENI_RX_FIFOn);
+-		return;
+-	}
+-
+ 	if (mas->rx_rem_bytes < rx_bytes)
+ 		rx_bytes = mas->rx_rem_bytes;
+ 
+
