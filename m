@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354315;
-	b=Dzbb6gqHqrgyrQxdwIGCTBL5LHkLWsyMXdIn+CETVjaWDdg9RH2x3ITLPtHzQisKu7bn
-	 RwkVi9BbK+g+VMSvCVzbc/BoYWtDrPsr+Hvt7boaFD5fuZxE78lYSgK4z9phaCISYnMmR
-	 dUDX3vZSyoVSr9sajZNdlwZo7qotMcJIXSNiDhQ8lAB/fNAhvkg04fsoU5vJmmGM96cgN
-	 nv9Nd1n3o5Bc0nP3mvGl0GcoV4nEDCts1lOwG1qSdXVGnXO7wylaK42lQkPD4bvGbqQv4
-	 4rXgkBGvVlyFHfjj9uiDd6gxcPDQ92/iCHbNrhBBx+3MVG/Jea6mg7Cmex7yiBLQ1gQ==
+	t=1797354346;
+	b=toBjUETKBuqS7tMc07hsAHBP1ZcNREtkrn4MeL26SxGJy+V6jRIEVS2yIMw8zWSL1pHB
+	 Ie8+9/LCXqfFtbDE9PVFgGfno4vgQx65tUec2ErXN/r9lG/ME24ayYS0/VpBNlwXI456S
+	 PdYXK1XXczKx+iRNhysajdbAc+UPwTgD08EGZ0/TUo+6yBq314B4KS4sQvo54Tzi8dvS/
+	 Go9q1hkT9dcckRYDKtvRYPogpKFPvfDZaC6ed1RcNzmfPqhVRSjjooFdDNkuPOqu4nUaW
+	 rqpv5K+0FI5x1mys6VhEVdPrLbV7PWas5tteqq4cEBMb3sn9iDer5HyTSIQZIzYB2xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354315;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=EO8gQr/+FdhqVED9HgMbFvQ3CNRiFlM69dPEF4aLc/4=;
-	b=gw8CsZ86BiSnLNxxMwlc0uFCdrIc5j5FfYoiMQUU2cHc19EMjvO8DMq+46KPmAohyNpQ
-	 ozA6q8ss2pYHkNRmv+EfBh9oT8pcih/COuwAylnxLj1mhGqPWJBydL1Nn/UUE+RHVrCNX
-	 BLD6vMnqcFzHEvDVgLb8aljm7qoRIHHhRo0P94F+ToVpad14nbKfqIX0wApSLWvdQhNZk
-	 t5vpH27f5yGHUN6wg9ClGVOHqT+Fc6t5F2ZFhQApPVcpCjPQjF3po5+4nOlhxe62l0HEK
-	 +gSnSIah6r2v+vCR+D/CuC6Q+lF5GnuguvOn6pENzZ//xpn1h45fal9iYlM4Ga9qviQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354346;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=39XI6pUls9okc4DrMpmoW3SQRW5MCuMPMBKsp8+iMWU=;
+	b=PTVbQydY0fIW/vksW1oGXSvahDOxgZfrTUD9PzMLBjQmXcXDnQqPcdaWR59B01D4T5dC
+	 tJzcYSwDtD3m3usKfmnMNN9Jk4YN+W+RH26LjobkfNBeWAF1q5n7Hx7gqGBiPmDgwnXKM
+	 jF2zXO5KLVaWim++Vj8d/PAsxk7wD1JD35gMP2WjMC+0E4xdHDoBZ+MGVY2/DEssoVgyU
+	 kalpNsFUZgS9RBGIejdJChC6SpX3RaBIGrGWgW3np9LnMTM47uk0kUBbeHSjSBWBmKVW7
+	 TFNn4w24iwnuF3ll4Wr5LyEOz0sOJ14dO/NWDaICXYh5uyToC22InyFInA2usZ3WaQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hZ7n+XWL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCbBceTG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B96A606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:05:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F2BA606A31D;
+	Tue, 15 Dec 2026 17:05:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hZ7n+XWL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 589CE1F00936;
-	Tue, 15 Dec 2026 17:05:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797354314;
-	bh=EO8gQr/+FdhqVED9HgMbFvQ3CNRiFlM69dPEF4aLc/4=;
-	h=Subject:To:Cc:From:Date;
-	b=hZ7n+XWLTBv9Tp1GwtQgjjETog6nzCJqbc8SfA/vOpzld3iZH9zDsQ+JU5BLPSdDG
-	 0lY6hH2ECnvH/nzsY4+qjmoVx1qf9M6btFRt2dKAF0xFH9HKD6x66oe5Oud1BDw3SW
-	 tzsG0cB1he9J+gYGYQCWHyP25x9h+aQDdULWP2rE=
-Subject: FAILED: patch "[PATCH] ring-buffer: Avoid reader_lock deadlock during panic" failed to apply to 6.6-stable tree
-To: vdonnefort@google.com,rostedt@goodmis.org,sashiko-bot@kernel.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 18:04:27 +0100
-Message-ID: <2026121527-tactics-shame-dc4a@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kCbBceTG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A0F31F00936;
+	Tue, 15 Dec 2026 17:05:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797354346;
+	bh=39XI6pUls9okc4DrMpmoW3SQRW5MCuMPMBKsp8+iMWU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=kCbBceTGWFBwijMfcFVNPskvQWYaeksMJ8EsYuw50dZh5w1yfvXn2XWUpuk8FmfT2
+	 jMyywbZzMzRyCd/IX/2vnpM2pg+rlu7yLCjwCcTGFxnP6TWP0xeZO+RA4+5/hIgRI2
+	 M4+v5gl/9qhqfHmRohtno/7AlPmnRrTPc9bK4GrnPKOAAvCqQ3dSmuqQXNsjukZHuv
+	 xuNypaOPhrV7w0ewkjHrLuNvx+wkAneF3H9yq3W0uM362oo5QuO8pOVcRF5qewKDXs
+	 oUAc9whrV2Idy8DtJm+t+RkaJB45jEysofq1vbzhgBEzKXa2+vKbFT2YgOVHC4TfyS
+	 dexQmhgjVOmqg==
+Message-ID: <047bbdc2-aee9-47cf-baf2-ef96df9fb949@kernel.org>
+Date: Tue, 15 Dec 2026 17:05:41 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,71 +51,120 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 2/6] bpf: Allow dereference of BTF_KIND_LOC_PARAM
+ address
+To: Jiri Olsa <jolsa@kernel.org>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
+Cc: stable@vger.kernel.org, Alan Maguire <alan.maguire@oracle.com>,
+ bpf@vger.kernel.org, Martin KaFai Lau <martin.lau@linux.dev>,
+ Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Quentin Monnet <qmo@kernel.org>
+References: <20261214213350.856157-1-jolsa@kernel.org>
+ <20261214213350.856157-3-jolsa@kernel.org>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <20261214213350.856157-3-jolsa@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+On 12/14/26 9:33 PM, Jiri Olsa wrote:
+> The BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST location describes
+> a parameter whose value is an address. Many inlined calls instead
+> take the value of a global or static variable, so the parameter
+> has to be read from the memory at the variable's address.
+> 
+> Allow the BTF_LOC_PARAM_DEREF flag for the address location to
+> describe that, so pahole can emit such parameters instead of leaving
+> them without a location.
+> 
+> As with the register dereference, the size is the size of the value
+> stored at the address, so it does not determine the number of value
+> words. The address is stored in one or two words regardless of size.
+> 
+> The section name is allowed for the dereferenced address as well.
+> 
+> The 7.4 kernel rejects the dereferenced address as invalid, so BTF
+> generated by newer pahole that emits it fails to load there. Allow it
+> in 7.4 as well, so it stays compatible with such BTF.
+> 
+> Fixes: 33c5a3278bdb ("btf: Extend UAPI to support BTF location (inline site) info")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Alan Maguire <alan.maguire@oracle.com>
+> Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 
-The patch below does not apply to the 6.6-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Acked-by: Alan Maguire <almagui@kernel.org>
 
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
-git checkout FETCH_HEAD
-git cherry-pick -x 19a9a8c4c63bd4335e70d0771463c88f76048e77
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121527-tactics-shame-dc4a@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 19a9a8c4c63bd4335e70d0771463c88f76048e77 Mon Sep 17 00:00:00 2001
-From: Vincent Donnefort <vdonnefort@google.com>
-Date: Mon, 30 Nov 2026 15:23:35 +0000
-Subject: [PATCH] ring-buffer: Avoid reader_lock deadlock during panic
-
-Although reader_lock is taken with IRQs disabled, panic shutdown can
-stop CPUs with NMIs (most likely if the first attempt with maskable
-interrupts failed). Those NMIs may stop a CPU while it holds the
-reader_lock. Use trylock when panic_on_this_cpu() just like in_nmi().
-
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261130152335.2304881-3-vdonnefort@google.com
-Fixes: 289a5a25c5d0 ("ring-buffer: Give NMIs a chance to lock the reader_lock")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/linux-trace-kernel/20260924151509.23AEE1F000FF@smtp.kernel.org/
-Signed-off-by: Vincent Donnefort <vdonnefort@google.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-
-diff --git a/kernel/trace/ring_buffer.c b/kernel/trace/ring_buffer.c
-index ffc1d0f08f17..bdd010fa5cf7 100644
---- a/kernel/trace/ring_buffer.c
-+++ b/kernel/trace/ring_buffer.c
-@@ -22,6 +22,7 @@
- #include <linux/kthread.h>	/* for self test */
- #include <linux/module.h>
- #include <linux/percpu.h>
-+#include <linux/panic.h>
- #include <linux/mutex.h>
- #include <linux/delay.h>
- #include <linux/slab.h>
-@@ -6324,7 +6325,7 @@ EXPORT_SYMBOL_GPL(ring_buffer_iter_peek);
- 
- static inline bool rb_reader_lock(struct ring_buffer_per_cpu *cpu_buffer)
- {
--	if (likely(!in_nmi())) {
-+	if (likely(!in_nmi() && !panic_on_this_cpu())) {
- 		raw_spin_lock(&cpu_buffer->reader_lock);
- 		return true;
- 	}
+thanks for fixing this!> ---
+>  Documentation/bpf/btf.rst      | 5 +++++
+>  include/uapi/linux/btf.h       | 4 ++++
+>  kernel/bpf/btf.c               | 8 ++++++++
+>  tools/include/uapi/linux/btf.h | 4 ++++
+>  4 files changed, 21 insertions(+)
+> 
+> diff --git a/Documentation/bpf/btf.rst b/Documentation/bpf/btf.rst
+> index c3b8edfc9a8d..43857f525e00 100644
+> --- a/Documentation/bpf/btf.rst
+> +++ b/Documentation/bpf/btf.rst
+> @@ -598,6 +598,11 @@ The ``flags`` field describes how to interpret ``values``:
+>      address of the whole object. For example, a ``BTF_KIND_LOC_PARAM`` named
+>      ``.data`` with value ``0x40`` is the address ``0x40`` bytes from the start
+>      of the loaded ``.data`` section.
+> +  * ``BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_CONST | BTF_LOC_PARAM_DEREF``
+> +    dereferences the address described above; the parameter is the value
+> +    stored at that address, for example the value of a global variable. In
+> +    this case ``size`` is the size of that value and the address is stored in
+> +    one or two value words.
+>    * ``BTF_LOC_PARAM_REG`` with one word describes a register number; with two
+>      words it describes a multi-register parameter.
+>    * ``BTF_LOC_PARAM_REG | BTF_LOC_PARAM_OFFSET`` describes an address held in
+> diff --git a/include/uapi/linux/btf.h b/include/uapi/linux/btf.h
+> index 54399b43466e..2fba9a3b35a3 100644
+> --- a/include/uapi/linux/btf.h
+> +++ b/include/uapi/linux/btf.h
+> @@ -237,6 +237,10 @@ struct btf_loc_param {
+>   *   respect to the runtime base address of that section instead. That's the
+>   *   case for relocatable objects like kernel modules, where sections are
+>   *   loaded separately and there's no base address for the whole object.
+> + * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST|BTF_LOC_PARAM_DEREF dereferences
+> + *   the address above, the parameter is the value stored at that address.
+> + *   The size describes the represented parameter, while the address has
+> + *   the width of the value words.
+>   * - a BTF_LOC_PARAM_REG with vlen 1 is a simple register number;
+>   *   with vlen 2 it is a multi-register parameter.  Register numbers are
+>   *   numbers derived from DW_OP_reg values, i.e. 0 is DW_OP_reg0; since
+> diff --git a/kernel/bpf/btf.c b/kernel/bpf/btf.c
+> index 4a4ee0296084..5cf222a7d485 100644
+> --- a/kernel/bpf/btf.c
+> +++ b/kernel/bpf/btf.c
+> @@ -4874,6 +4874,14 @@ static s32 btf_loc_param_check_meta(struct btf_verifier_env *env,
+>  		if (vlen != (size > sizeof(__u32) ? 2 : 1))
+>  			goto invalid_vlen;
+>  		break;
+> +	case BTF_LOC_PARAM_CONST | BTF_LOC_PARAM_ADDR | BTF_LOC_PARAM_DEREF:
+> +		/*
+> +		 * The size is the size of the value stored at the address,
+> +		 * so it does not determine the vlen of the address.
+> +		 */
+> +		if (vlen > 2)
+> +			goto invalid_vlen;
+> +		break;
+>  	case BTF_LOC_PARAM_REG:
+>  		/* Reg or reg/reg pair */
+>  		if (vlen > 2)
+> diff --git a/tools/include/uapi/linux/btf.h b/tools/include/uapi/linux/btf.h
+> index 54399b43466e..2fba9a3b35a3 100644
+> --- a/tools/include/uapi/linux/btf.h
+> +++ b/tools/include/uapi/linux/btf.h
+> @@ -237,6 +237,10 @@ struct btf_loc_param {
+>   *   respect to the runtime base address of that section instead. That's the
+>   *   case for relocatable objects like kernel modules, where sections are
+>   *   loaded separately and there's no base address for the whole object.
+> + * - a BTF_LOC_PARAM_ADDR|BTF_LOC_PARAM_CONST|BTF_LOC_PARAM_DEREF dereferences
+> + *   the address above, the parameter is the value stored at that address.
+> + *   The size describes the represented parameter, while the address has
+> + *   the width of the value words.
+>   * - a BTF_LOC_PARAM_REG with vlen 1 is a simple register number;
+>   *   with vlen 2 it is a multi-register parameter.  Register numbers are
+>   *   numbers derived from DW_OP_reg values, i.e. 0 is DW_OP_reg0; since
 
