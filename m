@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340331;
-	b=tqdjZqewz7ddlRdrMO/OwZ0UhXoyJW5y0gHSgDJMoQjGClVXZHVBuAUnyvPKam5ZJfNe
-	 r3BBXCZFXL9LFKawQn5scQG1UV+ntGU/rZVr5Xh55lZp0KNf1fhAW1WRJPr8PAAsxJI1l
-	 Pbqt9+gYi4ecvaAaiNPYer/85ydBi0GHNzHsW4KX/DOu+NYB7DTR2XYbUueJAgCF6/mdh
-	 eBJrAQZ62ECfXETS4OEe7DYrtg7KuJLXg28ZlVNIXKA736pLrgl4+dcpF93AbBhdFHdst
-	 8MRCtsYGUzjYsgGYhQ12gSsTaTQViNjEwjMsM34QjR6bBzwN02460AYOPuj/bgrkf8A==
+	t=1797340334;
+	b=Xz23l8qfGtdwHG5Xll6oq6hLMvAY03BgDccJwmD+KODAg6FEtZcenioIKKaq/TmxCN84
+	 2VqvXG5+PCXb1EAHdErStAE/8Dl+BcF4Qbv2HIAxOiIP8MGwBB/QC5t1UZmdmuosL5PQ/
+	 ORhgU0IW46+nnYryAJuaeu/+ITiM3Xh22vbe+Wk44u0g5F47WMI7FPuLJ5EhEJs2+HkqO
+	 hjuDkOYc6sJGvbY/ita0GpREzqM4/hBRU0wY5tu7EIKPW6s7inWf/Cx1W3HxDMf5wI23S
+	 IdKy9+KyPozxvSO9DTb/ApDnXDqI7WmG0eyr+WWq1qqXl6wmBNXJt86a3P4C6PXaChw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340331;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340334;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=wioH0upsfNpn3YMN8aN5En0cDcjnUf0cUo93CtLtVpo=;
-	b=mwxQMvGEW/1dGzIYm/sLtYkfeR21au2zP1H0DEp+PYYplKYk4CXxl/l7SWE4ex0rcADe
-	 aMCj3FmvtTmc8IzXzSE2zb45NwJwEhqpMPbt2E/fLY0W2XpLpKmTI63Qie/ZPCt212EOq
-	 YOlrC8vFoyOxD9M+98MF4jgEerOyUpG3Y6OY/e/l63PALSksIApXlk2YA5qyMW/rKf+Hg
-	 ydRyvYAMtzL9ZQsSnFGkN4p8iMlMYvO71iUU9yelfzjvYuPJcxwwHJbokRdkZv6DeBc8T
-	 T5O110phR/ZB/sjaHfYTrho3WqeSUlAq1q/TK4IcKsSK05kDXu8ajM2494YiVhDyZmQ==
+	bh=yy9XI3OWXw/bT/kMZOGWEcVTuGtTfMbr9D8GqBp+YRk=;
+	b=nQ3Fy/l0wfFAkY/gJwBmlrEKG87TBW2b1zGYBhEP6w3mAQQAjLhKdgccInGcbd9eAIt1
+	 B7geNgh7ZNOGF9AqF+dxOFzavNVNUDxrzqSBVmuAb/VlE8xRX+VwCA9GYXJsxrDs8csUd
+	 zWs3qXZIBSlySiXFcpvDWS8Jvef8U2ZqxU1JFQPQS4vGq17Dzdx3Z/SDXvgDfownMzC9v
+	 XMh1BsVnkJ/QSnKMaWRsXY1rfmLmF3/92bh07Kq6DBqt4zcSdBt494ErwiS6vDEtWqMDS
+	 DFKJpRew7DCgloacOvQy//4GM9YXd15B/Io8hzXTS7+D7p1YbBxcOECNYD652VrUP9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ViMI2ld2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="DNQQBS/A";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758AF606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE038606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ViMI2ld2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B13161F00936;
-	Tue, 15 Dec 2026 13:12:10 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DNQQBS/A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 090191F01565;
+	Tue, 15 Dec 2026 13:12:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340331;
-	bh=wioH0upsfNpn3YMN8aN5En0cDcjnUf0cUo93CtLtVpo=;
+	s=korg; t=1797340334;
+	bh=yy9XI3OWXw/bT/kMZOGWEcVTuGtTfMbr9D8GqBp+YRk=;
 	h=Subject:To:Cc:From:Date;
-	b=ViMI2ld2a5+0x43XOHHFw//Wvm1ufbbQlbr0orfGyJ1kOhuYfqVWP9PdYHqz9EDvL
-	 98NVVuL2Pe27Aqs0KMBp5rhSsP6co5hN3bcBCxNB6jWEiDwRcKW7vYoX8JVzfUPQJ0
-	 h9fVGQfkXXDqxf2otSatBubHFzFQZeZniJ/jBaOg=
-Subject: FAILED: patch "[PATCH] ARM: dts: samsung: exynos4210-trats: fix BCM4330 Bluetooth" failed to apply to 6.12-stable tree
+	b=DNQQBS/A7MPcMu+8TEHaogENOy1aFeMUufatKBp2KsYVpkhhqWeXdZpUUUzxAtWWG
+	 F+JMDJgoDBG67MKOVehg8AbC985X+49n1RUsp2oGvSWEdJ7/ZuArwHhIWcTccWkCrP
+	 7SXz2+3G9s+ZQRuus32B9tyXtSErQMntnmaO/Q5o=
+Subject: FAILED: patch "[PATCH] ARM: dts: samsung: exynos4210-trats: fix BCM4330 Bluetooth" failed to apply to 6.18-stable tree
 To: m.szyprowski@samsung.com,krzk@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 14:02:12 +0100
-Message-ID: <2026121512-punch-hunger-e9a8@gregkh>
+Message-ID: <2026121512-cried-heritage-0ca7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x a6b33da67ef16a4bdf359d4e76870b1ba1a1360a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121512-punch-hunger-e9a8@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121512-cried-heritage-0ca7@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
