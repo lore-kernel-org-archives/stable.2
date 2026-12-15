@@ -1,55 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797367398;
-	b=vyJlRCxkqoxu9lQ7r7MfwLN7tOdZ4qMmDNLqpO4WSlU8i1IAcYGeHgZVBWJ93VS1XQ8y
-	 7ANsOWpWqx5FMD4K3HarHOeW1fDWyywdT9Hh0+eLEkXYMU2cPr1dBOd6EwOQVDHhmMQRu
-	 fnFLFHZpwcey4X3Byd2u4Ktf5yyFXNcild+Bp5mThXrbhj9x74pj/XQILoArY5Jx3VdAA
-	 bggnMtrprj+/QBkVohVpglBqXrPSmHFFjKI67QImHDhhgzaVdzgbSy5WMXNssUWT1LeBJ
-	 NfTF6z89FKiMW03k6UB81bWWJsUI48nxhWbkbnSxFul1qVHUMxL1oDh79yxqad8MvLA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367398;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=u/sUkBIWHmTaT4D0srgV6oa0Mw9BOee5Wk+1DPq+MWA=;
-	b=3eR4Y+CaOOOr0nvMGBSkhOBfOkIatjq5RntTNwnp6zq4cCTVm3tuK0BuWjUU2VSNZGhs
-	 Rb5wkoh1zVUmHKiQHOWVkO4n425oNCbil8YQhOcqb2JB9USINVfRq3fGj/WxMF2yN7VuC
-	 ozV9xEm/IK3dK9IkVBVT220lhRy4Daza3OwA6TVIAUKl+Ubf+hq9DEzH6PAFiZiLybofU
-	 niXlqDPMbK65tVZmYthFOc5rlenHp3H3ogzJgdtREmY1JemqdbKj3ajMQDuOf2BQFJ1Du
-	 aj1q04CQ7A4U8j/g3kgG1IIFg6MlSv6n2FWxtHMu/Lp6BDNV4LckOKxpV94VW7y9+ow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="eoFXX/Fq";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.34
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797367421;
+	b=v6ZnLtbGPfwBayAN5EulKvQVMfuP/RNY5B6XrtTp9C4/hXhRuO3EKZYHSAqciyLqEXFf
+	 LGYpGjcDAm+ViZ0ov3VwXiqzsiIP+frzpvTEeA8Cq9E+jwCSQo7X0E5gBMcGAUwfqSfJh
+	 o2/I1+avHLN5nQjGexV42Dg3WX3StnIr18xpKXdrENXiC2/tJLlMCTZWd1jcGg/VhN6Lp
+	 kZuUrXREtmpUoavq0Lcy8oaZAv8fnZfFed1PgXY5Nx765ffdVIZZDv3xx6nMmWPlGM6qW
+	 v5GC+GMebBBGjCA38E9qS1IsgRVNq0jJK+IEtFjC6RduHdPwP3xPFroujd2zDgHIOgA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797367421;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DuR1vO3h6/a4APrL8J3WZ+ZzFJRgHylgHvSGsmBgUPk=;
+	b=lQC9M4znGQ6KELEDZJRZcoN45PrsvRjP2nB2G4bSlGAWJZbOgKz5EVcmdfetvCpQyPTD
+	 H6g063ZFjtDuV8WohJtHardrMIw0NRXMkYkPpTK33oyOW9q0HaFr6eTxAtIUjAyrFv4jp
+	 1lvp74Rf+nefGqcheHqQI1+q4RJP1rP+k5v4lWqRYpzTO1c+/6RKlwwQ8fKa12aKEJQdA
+	 GwlZLZmBKG1U6Ly5k1WdXZvvZxM9Di4n9lRk42akZg8t8y9dE6dOMtixKwiGRyl5filZw
+	 ZfdTqH1e9NMfpC8v60hUPoVtRUOfDqDZt7JVEPh1pUE3L7djXOdzSFL8WcY9ConR/tQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ky13smsJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.34
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013034.outbound.protection.outlook.com [40.107.159.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57AAC606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:43:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7820606A31D;
+	Tue, 15 Dec 2026 20:43:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7820606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoFXX/Fq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 570481F00936;
-	Tue, 15 Dec 2026 20:43:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797367397;
-	bh=u/sUkBIWHmTaT4D0srgV6oa0Mw9BOee5Wk+1DPq+MWA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eoFXX/Fq1+XyyFvY4RYHouz0hZ0RBuD8g5oTwU3sbLeQIw/WSSpqZqV+MFO50d3iw
-	 hEYwTZk4fJkbnfdHjA9tEk2TRmRSx7YAwDRS2fqNOVDb5CTPHKLPhcIRNFV+48SBOY
-	 jjyc/PguNfILOtXZoK1o+OuC9M8n9p06rjqtpe86DeFcY4cPvkctbheKpcrW0Kr7MS
-	 F+7Zgd3gj0xHVIhmUl2bJ6rikA0BAzrhJHYz63OmNxujCQxhJRmbgqtBaxx08bFG6T
-	 Ays384VLSDUDgTlwcNrGwvFNr/1rNidPnDKdL2J7CipntMypeU2FGR29omaH/uCLv3
-	 ym/s5lQHdkgAw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Ciro Iriarte <ciro.iriarte+software@gmail.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] scsi: target: core: Compare all six ISID bytes when identifying a nexus
-Date: Tue, 15 Dec 2026 15:43:14 -0500
-Message-ID: <20261215204009.2130526-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121557-treading-starting-3642@gregkh>
-References: <2026121557-treading-starting-3642@gregkh>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ky13smsJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Iqf9Gotzlv2S3OEjb14y+CSrnnssQXXyx+kjsntrOoSkp8IPr9Sns5U+mgErmmsfqE+dSNQanRcfbhwE2x9Qid44FN6aV0JtVg2ExFzEU0TO92Ra5/SP75QvLSVzn3U7j78v3ZRPb3UGpPLUHlp6sk7ncAOhUAXYm4qJhynNrwzRIHdCTynhpHCRZJPe1fnV3mQZegGpU/h+6pjzeNtS+9LmeeXpVZUejs8qX6VgVqj1Azl3z3aA+MoEr+06/XOB9Hx/ICunr8ETLIlqEN8uxmwLmENf99isywjd59MH/wZEmIOd1v26Y8J9qiiy8LQXxQxeRDOWKChBxG1GoNWhJw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DuR1vO3h6/a4APrL8J3WZ+ZzFJRgHylgHvSGsmBgUPk=;
+ b=CE4cLzwc0lQjXV9ohiCuzvDhBeAD+9NTciHGeRT+X6ZPE7gnC6wOaNIn6O1Xny/8JuHsaonqopW9Z3NONBxf48yFn2dtKCblzdSl6iLF0Zormmzz6wtM6Oe8BSe4ELsnciTYqTtJ1MLw3ff+uALn6sba0BoxfYS/nNLrRu7vFg3SNJ5gJXQnS0jQVc0A9HS7kgxVlq/u386BoUBhX3gdhjUVDHsZudiOFAsNsMugIrVhr7jZryMC98RYu5EGLduPKfsykB4JhuMzU5XpuEXx1mjO7OveIyDKP9rN5WdcODiOZxWKZR7dwPUJAyJoLoyAFyQJWGdo9JoGxW1wGz3VVA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DuR1vO3h6/a4APrL8J3WZ+ZzFJRgHylgHvSGsmBgUPk=;
+ b=ky13smsJLS0g83Lxyh0Y6ZLgI+Mtj3UhmsppWm6F6xXsbOSr4MbTsjJiu4pw6EWGFZQCIaNlSyZL10YAWNN517nX5EQ/KxmukviM3ov3Zs91n7MTQRChzDVFwkEozfRQqz+6zaBH0tLNq9wDDlCyIkUHIo3JXYYOQ+0v1uc+BwuvqAWJCZMMQdHu1xx0mYEISzd0iImE10w00OzdlFs2ruRlcoslZbCbQdCIMm6py2GxL5Cx8/qIaNu+68WGRK/nGqnmRvRGHAF0yAsPABEORTLq7LNq9KkUce4Gb2koK+fzhllW5QXIm8i+LMf5WV+TLb0Vn69hHxHc6kCEh5uCGw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI1PR04MB9785.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 20:43:36 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 20:43:36 +0000
+Date: Tue, 15 Dec 2026 15:43:31 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Vinicius Costa Gomes <vinicius.gomes@intel.com>
+Cc: Dave Jiang <dave.jiang@intel.com>, Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>,
+	Shuai Xue <xueshuai@linux.alibaba.com>, dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	Zhenzhong Duan <zhenzhong.duan@intel.com>
+Subject: Re: [PATCH v2 7/8] dmaengine: idxd: Do not release interrupt handles
+ on terminate_all()
+Message-ID: <ayGmc9mwi0laxqYr@lizhi-Precision-Tower-5810>
+References: <20261125-wt-idxd-fixes-v2-0-25a4691dfb9e@intel.com>
+ <20261125-wt-idxd-fixes-v2-7-25a4691dfb9e@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-wt-idxd-fixes-v2-7-25a4691dfb9e@intel.com>
+X-ClientProxiedBy: CPBP307CA0017.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:2::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,221 +98,145 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI1PR04MB9785:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: c9eef18c-5ffc-41ec-ab79-f084fb0a21e7
+request-id: 61440fce-b60f-425a-e0fe-08df5aec17bd
+X-MS-Office365-Filtering-Correlation-Id: 61440fce-b60f-425a-e0fe-08df5aec17bd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|19092799006|366016|23010399003|1800799024|11063799006|56012099006|4143699003|261009223027099003|22082099003|18002099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261022075727099003|261022105027099003|261021135927099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	vCGE8Wpb0lzzgBS+HQC3FqtRa3wIAUpLC0gdGQ1lWBnjXduDG3Kp1rP7QKZgu8ZnqR6JloEu9ev/AObD5nksp/H+ThG/wGgqIJcY46lq0viCfPwyo8CiT2tlFIH9n8yUVDFdtAvT2QCjXyWGZzUISXlzdI/ojdhkNIBOgrUeGM6dExJuYf23qqMjytK3gqvhWRgFConvW3Z2/DYgGwyZeRkAO/mjpameuQQdyBqptru7ZQCPC0r2O0pVt2ffP95nTwAQKsEBR+yQX9F2wQgJ8zutj96OVLYM4YKdH5cqcwDdjofDv7h3gFZoAfPqJzMI567KBAnNBmSKgJ1IpS7I79DWt5fE6unGOltc1DU0FRJmHg6OucR4LuaLYjP8rUxlv46y5jN4xva8EGkIFxok23KdDqvSrLCxVsE0GoawKEixCEAr0E5mpdnBWPPjMqBH6jPIp15nzHhww8gYWTquEemyrmYjCVzTx5yNLY69eyywyP9EcMWgZb1jhNeuvVjg1WUw+jC77EDKRYJKjWdRxavgT2gH4tq0eDvSLSl4YCAHCUGr9zY4wC4KcAxNRO43qGp0uJsjrkIBRSW5Iy/encUMeihpnQYV2QC2nT86hYSpc1t3s+UQ2cq/QyefMRfqag2x7rGeAWSA/ploNQk/NX1LxLtnCYmzlQYI3R0a/68=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(19092799006)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021135927099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?rzEWHVg5W7AHSbd1RnYMHKdp5KpndWyIfFulrSQp13+zVZjx1IQT6JV7Kt+Y?=
+ =?us-ascii?Q?mfls9VP46x9UsTBa4k/rU1ygBsqNH85TDMO8shzq+nnovID2vg+nwU03V2Hr?=
+ =?us-ascii?Q?yqkWTMTjaG0MtFSlbv5KkSndPUTvlz1NGBmtFuVGW4pdx/6lW5AhG87/fOdK?=
+ =?us-ascii?Q?tLq2ykZg37ONhOx92YAsdEU9JcRqGQJj2Eq16OlhsASXsuiiHKYRLo9+MeVX?=
+ =?us-ascii?Q?WBWJA8oCXpvAph4ZxYAqMdX1HhCTjaeUkzgXkY35zZiGHw1h32V27cxtRvgq?=
+ =?us-ascii?Q?mNsmZzjdjqPWGvZQ/yBPljRGrWQXjhswDmcUZB0V4VF+xUspApw6VM+/7bd9?=
+ =?us-ascii?Q?VRsvbZLwVzUwO68C0ilcZ5/qv+f7vekzPMH62oCjiA/EoLwKy0KFjFP8poGk?=
+ =?us-ascii?Q?pGvnNqi5i2OjqqOpmD7YJbLVDLIvYWXA5smiGoElaFiRZCu4qOkH5367WFY8?=
+ =?us-ascii?Q?Ui6UNCyPirTJ2I9w2h+yehJdeOoJERMyL1512kFLT24+ooZXlXJmxpiGhLpV?=
+ =?us-ascii?Q?NlC8uQ43Rhh019w7ReypKkgHH80dPsl7OYFFnMXLLTXRPoRPiCzkF4kTxfko?=
+ =?us-ascii?Q?gfowAP68+yeHqVzkesDqw+QJIQdE2astnyZFn9xhtI4JwdDwhDLZlqfIUI8o?=
+ =?us-ascii?Q?EKvsE8i0HMEBlhU06IlvsXbv64jS0tNzXx3bfJvpE3ff+jjNzyBCnIGESpeF?=
+ =?us-ascii?Q?7Jeh77Z+8RlN16+RKlHwkU38vvJkrjv5fjSxGpIvdDaM8vrKmnuvGCjV4tFU?=
+ =?us-ascii?Q?tCS8u5U8Hig8Xkwqm0odqUSZFQSGhaFHG697+K1jyJZK1G+pdulyqaiz4ds3?=
+ =?us-ascii?Q?ley0QqWvhkz+X7eLIPjc7oRG7pmtUB/1rJIZ7YnHxS92CqMjORDaN+dzjl2g?=
+ =?us-ascii?Q?0G1zKj2dCfdJVsePDbkVhowp7OuZH+flZWoog+ah2/f23sly2M6pSf2XWyDw?=
+ =?us-ascii?Q?Z5lAzX4dXTQtCfzyy3tIHwCcaqKAHvq2W/5omhaZ0n4q/ZoKrruiPJyl7AdA?=
+ =?us-ascii?Q?oetCtnkAVMKBWV8s/dGfEdGGA4hi7XqLnFTbFiLQ3LovlYnRSgQlZvImB/Ro?=
+ =?us-ascii?Q?1f+iXCIq0OcppSXgqWTD16cVQAY5ALvUxMvM0/pQYbjfr9+lv3rKBGq4p8ue?=
+ =?us-ascii?Q?nmYtkSvzg8Vrr5Rxq8Kyf0/M2s3FcS3pc+UJlMyeNsMSum3lFbT1iLuU7oah?=
+ =?us-ascii?Q?gaDZaH8am70ZcaLYHsPqXPve9KwgPbjTIDZ6FVRLblw+LXcgI1vpnIJ6Um9Z?=
+ =?us-ascii?Q?uOSN3f11E3e9ST3ihU06CedpxyljMmyKCgYMv08Q7E2L10YyCwVlOmaaCHTv?=
+ =?us-ascii?Q?kubVw4ivpKmd1krg/olh/CEXxJSsrArAuE4xKOTuj9/k5a2ys1AO7L09S+D9?=
+ =?us-ascii?Q?6lfUoxMPUc7HJqMEqo20uNeY2Gp0VNGoZIccqTDZUZQxTuAcW2C/QN0FJjnM?=
+ =?us-ascii?Q?sAThIB19zl5m+HK/Kgz3cKr+lkGC5VSFU0sVpOkO7hwnFiSwkqk1dJ6fEMEQ?=
+ =?us-ascii?Q?7uhSb5FJ1+cE8GvYlvOGnfoyIYBm278Eruxu0opRWuIb+CMADIDi+hst3Xwu?=
+ =?us-ascii?Q?OE7a0c4WQBy/rjhy5h+brUx6GnFWjjSLP9DvBXI9/v95/+ngfqt4REWTKaza?=
+ =?us-ascii?Q?Kl39M+hVBVuNgF58hbIDFU9rWaMrCRxiVrduAufEsBGreRvAkpj+8+i6p3j4?=
+ =?us-ascii?Q?g/q09z+ALuwUXjddCwcG1Tk1+m/1dyFsIangPyVj+NZRPoyujhMfR918f+aQ?=
+ =?us-ascii?Q?F6moa9Fkoi9REMGgXSNvLtfLArh2Tr5Htmsg77zxl3YuydPyTZ06?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 61440fce-b60f-425a-e0fe-08df5aec17bd
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 20:43:36.7540
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: V78X+0NWdZwajkFp9S2Tr0bCl+r7rCObH4yjlZZ+Dr8nQkzRCj4U1f7ryOSxoow741nEj8hzzoLMZKZKfUdCEByLET/Y0sX58ApxN0y3YwINxNF6xNdHOFeFe4vjNvVg
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB9785
 
-From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+On Wed, Nov 25, 2026 at 03:49:05PM -0800, Vinicius Costa Gomes wrote:
+> idxd_dma_terminate_all() calls idxd_wq_flush_descs(), which also
+> releases the WQ's interrupt handle. The WQ stays enabled, but the
+> handle is never requested again, so the device fails every later
+> descriptor with "Device error 0x19" (invalid interrupt handle).
+> dmatest shows it on its second run on a channel.
+>
+> Move the release to idxd_wq_release_int_handle(), called only from the
+> FLR path, which needs both. Skip a handle that is already invalid, as a
+> failed refresh after a revoke leaves it.
+>
+> Fixes: 2a93f5747d0e ("dmaengine: idxd: Flush all pending descriptors")
+> Cc: stable@vger.kernel.org # 7.0.x
+> Reported-by: Zhenzhong Duan <zhenzhong.duan@intel.com>
+> Signed-off-by: Vinicius Costa Gomes <vinicius.gomes@intel.com>
+> ---
 
-[ Upstream commit fb8fd1da808feef6af8686986fedcfe45c693dc8 ]
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-lio_sess_get_initiator_sid() reports the ISID as twelve hex digits, and
-iSCSI TransportIDs carry the same digits. __transport_register_session(),
-__core_scsi3_do_alloc_registration() and
-core_scsi3_alloc_aptpl_registration() turn that text into sess_bin_isid and
-pr_reg_bin_isid with get_unaligned_be64(), which takes the first eight
-characters, i.e. the first four ISID bytes.
-
-open-iscsi ISIDs start with 00023d00 and differ only in the qualifier in
-the last two bytes, so every session of one initiator gets the same binary
-ISID. target_scsi2_reservation_check() and
-target_scsi3_pr_reservation_check() then treat any session of the
-reservation holder's initiator as the holder:
-
- - after RESERVE(6) on one session, another session of the same
-   initiator can still write;
-
- - with a Write Exclusive persistent reservation, another session that
-   is not registered, or registered but not the holder, can still write.
-
-Reproduced with two open-iscsi sessions (ifaces default and if2) to a
-ramdisk LUN: on v6.12.113 every TEST UNIT READY, READ(10) and WRITE(10) the
-test sent from the second session completed with GOOD, under RESERVE(6) and
-under each persistent reservation type, whether or not that session was
-registered.
-
-Convert all six bytes. Text that is not exactly twelve hex digits keeps the
-old conversion of its first eight characters, now copied into a zeroed
-buffer so that a shorter string, such as an initiator_sid written to
-res_aptpl_metadata, is not read past its end.
-
-An all-zero ISID now converts to 0, which
-target_scsi2_reservation_reserve() took to mean "no ISID". Set
-DRF_SPC2_RESERVATIONS_WITH_ISID when the fabric reports ISIDs instead.
-Also update the TransportID parser comment that referred to the
-get_unaligned_be64() read.
-
-With distinct ISIDs, target_scsi3_pr_reservation_check() now sets
-isid_mismatch for the holder initiator's other sessions, and
-core_scsi3_pr_seq_non_holder() treated every such session as unregistered:
-DEF_PR_REG_ACTIVE is kept per se_dev_entry, which all sessions of the
-initiator share, so it cannot tell them apart. A session that registered
-its own key would then get RESERVATION CONFLICT for writes under a
-Registrants Only or All Registrants reservation, and for PREEMPT, CLEAR and
-RELEASE. Look up that session's own registration with
-core_scsi3_locate_pr_reg() instead.
-
-With this patch, TEST UNIT READY and WRITE(10) from the second session
-under RESERVE(6) return RESERVATION CONFLICT. Under Write Exclusive,
-WRITE(10) from the second session conflicts whether or not it is
-registered, and READ(10) is allowed. Under the Registrants Only and All
-Registrants types, WRITE(10) from the second session conflicts until it
-registers, as does READ(10) under the Exclusive Access types; once
-registered it has access and can PREEMPT the holder.
-
-Initiators that relied on the old behaviour, reserving through one session
-and writing through another without registering it, will now see
-RESERVATION CONFLICT, as SPC requires.
-
-Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
-Link: https://patch.msgid.link/8b1ac7d9-b0e4-42ac-b8a2-c4c70cccdddc@gmail.com
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
-[ sashal: Adjusted the context for adding hex.h because the fs_struct.h include was absent. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/target/target_core_fabric_lib.c |  9 ++---
- drivers/target/target_core_pr.c         | 46 ++++++++++++++++++++++---
- drivers/target/target_core_pr.h         |  1 +
- drivers/target/target_core_transport.c  |  2 +-
- 4 files changed, 49 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/target/target_core_fabric_lib.c b/drivers/target/target_core_fabric_lib.c
-index a1ee106971cb0..c78171be8c77f 100644
---- a/drivers/target/target_core_fabric_lib.c
-+++ b/drivers/target/target_core_fabric_lib.c
-@@ -371,10 +371,11 @@ static bool iscsi_parse_pr_out_transport_id(
- 			return false;
- 		}
- 		/*
--		 * The registration code reads the ISID as a C string,
--		 * and its first 8 bytes with get_unaligned_be64(), so
--		 * require 8 bytes after the separator and a NUL inside
--		 * the rest of the descriptor.
-+		 * The registration code reads the ISID as a C string, so
-+		 * require a NUL inside the rest of the descriptor.  Keep the
-+		 * existing minimum of 8 bytes after the separator: a valid
-+		 * ISID is twelve hex digits, and target_isid_to_bin() falls
-+		 * back to the first eight characters of anything else.
- 		 */
- 		if (buf + tid_len - p < 8 || !memchr(p, '\0', buf + tid_len - p)) {
- 			pr_err("Incomplete or unterminated ISID in iSCSI Initiator port TransportID\n");
-diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index 25df74b2e3559..7308260a396a8 100644
---- a/drivers/target/target_core_pr.c
-+++ b/drivers/target/target_core_pr.c
-@@ -18,6 +18,7 @@
- #include <linux/file.h>
- #include <linux/fcntl.h>
- #include <linux/fs.h>
-+#include <linux/hex.h>
- #include <scsi/scsi_proto.h>
- #include <linux/unaligned.h>
- 
-@@ -29,6 +30,28 @@
- #include "target_core_pr.h"
- #include "target_core_ua.h"
- 
-+/*
-+ * lio_sess_get_initiator_sid() prints the six ISID bytes as twelve hex
-+ * digits, and iSCSI TransportIDs carry the same digits.  Convert all six
-+ * bytes: reading the first eight digits as a big-endian u64 keeps only the
-+ * first four ISID bytes, so two sessions of one initiator that differ only
-+ * in the qualifier, the usual case, would compare equal.  Text in any other
-+ * format keeps the old conversion of its first eight characters, without
-+ * reading past the end of a shorter string.
-+ */
-+u64 target_isid_to_bin(const char *isid)
-+{
-+	u8 bin[6];
-+	char raw[8] = {};
-+
-+	if (strnlen(isid, 2 * sizeof(bin) + 1) == 2 * sizeof(bin) &&
-+	    !hex2bin(bin, isid, sizeof(bin)))
-+		return get_unaligned_be48(bin);
-+
-+	memcpy(raw, isid, strnlen(isid, sizeof(raw)));
-+	return get_unaligned_be64(raw);
-+}
-+
- /*
-  * Used for Specify Initiator Ports Capable Bit (SPEC_I_PT)
-  */
-@@ -284,7 +307,11 @@ target_scsi2_reservation_reserve(struct se_cmd *cmd)
- 
- 	dev->reservation_holder = sess;
- 	dev->dev_reservation_flags |= DRF_SPC2_RESERVATIONS;
--	if (sess->sess_bin_isid != 0) {
-+	/*
-+	 * An all-zero ISID converts to 0, so test whether the fabric has
-+	 * ISIDs rather than the value.
-+	 */
-+	if (tpg->se_tpg_tfo->sess_get_initiator_sid) {
- 		dev->dev_res_bin_isid = sess->sess_bin_isid;
- 		dev->dev_reservation_flags |= DRF_SPC2_RESERVATIONS_WITH_ISID;
- 	}
-@@ -322,7 +349,18 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
- 			 * RESERVATION CONFLICT on some CDBs */
- 
- 	if (isid_mismatch) {
--		registered_nexus = 0;
-+		struct t10_pr_registration *pr_reg;
-+
-+		/*
-+		 * Another I_T nexus of the holder's initiator.  DEF_PR_REG_ACTIVE
-+		 * is shared by all of its sessions, so look for a registration
-+		 * made through this one.
-+		 */
-+		pr_reg = core_scsi3_locate_pr_reg(cmd->se_dev, nacl, se_sess);
-+		if (pr_reg) {
-+			registered_nexus = 1;
-+			core_scsi3_put_pr_reg(pr_reg);
-+		}
- 	} else {
- 		struct se_dev_entry *se_deve;
- 
-@@ -673,7 +711,7 @@ static struct t10_pr_registration *__core_scsi3_do_alloc_registration(
- 	 * save it to the registration now.
- 	 */
- 	if (isid != NULL) {
--		pr_reg->pr_reg_bin_isid = get_unaligned_be64(isid);
-+		pr_reg->pr_reg_bin_isid = target_isid_to_bin(isid);
- 		snprintf(pr_reg->pr_reg_isid, PR_REG_ISID_LEN, "%s", isid);
- 		pr_reg->isid_present_at_reg = 1;
- 	}
-@@ -865,7 +903,7 @@ int core_scsi3_alloc_aptpl_registration(
- 	 * SCSI Initiator Port, restore it now.
- 	 */
- 	if (isid != NULL) {
--		pr_reg->pr_reg_bin_isid = get_unaligned_be64(isid);
-+		pr_reg->pr_reg_bin_isid = target_isid_to_bin(isid);
- 		snprintf(pr_reg->pr_reg_isid, PR_REG_ISID_LEN, "%s", isid);
- 		pr_reg->isid_present_at_reg = 1;
- 	}
-diff --git a/drivers/target/target_core_pr.h b/drivers/target/target_core_pr.h
-index b793c99637ab9..4debfe4be4d69 100644
---- a/drivers/target/target_core_pr.h
-+++ b/drivers/target/target_core_pr.h
-@@ -72,6 +72,7 @@ extern void core_scsi3_free_pr_reg_from_nacl(struct se_device *,
- 					     struct se_node_acl *);
- extern void core_scsi3_free_all_registrations(struct se_device *);
- extern unsigned char *core_scsi3_pr_dump_type(int);
-+u64 target_isid_to_bin(const char *isid);
- 
- extern sense_reason_t target_scsi3_emulate_pr_in(struct se_cmd *);
- extern sense_reason_t target_scsi3_emulate_pr_out(struct se_cmd *);
-diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
-index 3dc49f6c7832e..9e965803fa8ef 100644
---- a/drivers/target/target_core_transport.c
-+++ b/drivers/target/target_core_transport.c
-@@ -419,7 +419,7 @@ void __transport_register_session(
- 			memset(&buf[0], 0, PR_REG_ISID_LEN);
- 			se_tpg->se_tpg_tfo->sess_get_initiator_sid(se_sess,
- 					&buf[0], PR_REG_ISID_LEN);
--			se_sess->sess_bin_isid = get_unaligned_be64(&buf[0]);
-+			se_sess->sess_bin_isid = target_isid_to_bin(buf);
- 		}
- 
- 		spin_lock_irqsave(&se_nacl->nacl_sess_lock, flags);
--- 
-2.53.0
-
+>  drivers/dma/idxd/device.c | 15 ++++++++++++++-
+>  drivers/dma/idxd/idxd.h   |  1 +
+>  drivers/dma/idxd/irq.c    |  1 +
+>  3 files changed, 16 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
+> index 131138483b87..21a0c32325ea 100644
+> --- a/drivers/dma/idxd/device.c
+> +++ b/drivers/dma/idxd/device.c
+> @@ -1349,6 +1349,16 @@ void idxd_wq_free_irq(struct idxd_wq *wq)
+>  }
+>
+>  void idxd_wq_flush_descs(struct idxd_wq *wq)
+> +{
+> +	guard(mutex)(&wq->wq_lock);
+> +
+> +	if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
+> +		return;
+> +
+> +	idxd_flush_pending_descs(&wq->ie);
+> +}
+> +
+> +void idxd_wq_release_int_handle(struct idxd_wq *wq)
+>  {
+>  	struct idxd_irq_entry *ie = &wq->ie;
+>  	struct idxd_device *idxd = wq->idxd;
+> @@ -1358,7 +1368,10 @@ void idxd_wq_flush_descs(struct idxd_wq *wq)
+>  	if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
+>  		return;
+>
+> -	idxd_flush_pending_descs(ie);
+> +	/* Revoked and not re-acquired, or released by an earlier FLR */
+> +	if (ie->int_handle == INVALID_INT_HANDLE)
+> +		return;
+> +
+>  	if (idxd->request_int_handles)
+>  		idxd_device_release_int_handle(idxd, ie->int_handle, IDXD_IRQ_MSIX);
+>  	idxd_device_clear_perm_entry(idxd, ie);
+> diff --git a/drivers/dma/idxd/idxd.h b/drivers/dma/idxd/idxd.h
+> index ce78b9a7c641..f4aed90560e0 100644
+> --- a/drivers/dma/idxd/idxd.h
+> +++ b/drivers/dma/idxd/idxd.h
+> @@ -804,6 +804,7 @@ int idxd_wq_init_percpu_ref(struct idxd_wq *wq);
+>  void idxd_wq_free_irq(struct idxd_wq *wq);
+>  int idxd_wq_request_irq(struct idxd_wq *wq);
+>  void idxd_wq_flush_descs(struct idxd_wq *wq);
+> +void idxd_wq_release_int_handle(struct idxd_wq *wq);
+>
+>  /* submission */
+>  int idxd_submit_desc(struct idxd_wq *wq, struct idxd_desc *desc);
+> diff --git a/drivers/dma/idxd/irq.c b/drivers/dma/idxd/irq.c
+> index 6a25e1fd0e62..26d75d744797 100644
+> --- a/drivers/dma/idxd/irq.c
+> +++ b/drivers/dma/idxd/irq.c
+> @@ -405,6 +405,7 @@ static void idxd_wqs_flush_descs(struct idxd_device *idxd)
+>  		struct idxd_wq *wq = idxd->wqs[i];
+>
+>  		idxd_wq_flush_descs(wq);
+> +		idxd_wq_release_int_handle(wq);
+>  	}
+>  }
+>
+>
+> --
+> 2.56.1
+>
