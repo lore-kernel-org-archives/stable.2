@@ -1,56 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371633;
-	b=3Gek8Y8qjo5xdJv+viTEafyfGi4wTRuGI8uQ55GHG586b41kuxsb+1nOBrkIPJFLs8ze
-	 PmHIDOI4OyGAd9f5ZLZlLpQr1Wwst+Yq0TAMxEhdz5PnhKAD49sJvJRPJp8kpyaPp3wDH
-	 baDLXdiJ76OG8zVhdmuAbGGjOTetGxVK41ZjGCNfLqoZged6uw4SkY4uX/rg3Fm5LsAox
-	 sQRihDjbnxEDFQCEr6uv0fSCDZYdhtAnNQBbpDoyaTLmt8IkUGxSbVEo3V8N0rk1vJ9DI
-	 L1LUpvTNBxj3Ov5FHPAXDs75lGtw54ADMJbca84UBZ3BD+uQvoDV6zbSr+dWJ0XDhNg==
+	t=1797371831;
+	b=oChZCTcY63u/X14XlsRhG+wVHrdF/Gc5Ag+GIMGCtX/rWbLHrhNdV3vkXboDaFxWDRzI
+	 HPpfTGfRcM96cVFfLDPawxKDNM9/BcE6FR6Iz2Ls0pfMwu/8mjP35o+eRpQcqZVvyNNdz
+	 yhQZat5krc7wID+P4XvzceBLf5YLR/K33/WUh17Jzc4jmcwdWlmDPmIjW1XrHvx6Scxp/
+	 95PCpGjYY8wOD/AQI5JC2l5gC4oyQstrZFHTvrhvFlgfXa8ssjJaHxxRDO5+FiZ36+FHC
+	 9UOeVgEDl55Dtq+qnO5+dH2MRQRXtojGeK06qK5EfbkRSyk5suZtRKr5vahxPeZpcRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371633;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=pCR12boHtQnsZGPkgs45SNYe9BUfn0CdAdZ4VZ4eUT8=;
-	b=FOo2ZLL/Vb4/l8+OLvnGrB1plKVgHorX7AnZbUgu9kIJNKXquNnkFiQmbtGULENPS88z
-	 LzViTHtOFcCut6UnavfIH1mADluPu3ZpZJIaiAS5tJCkh1eRq5Y9kOkihBf9lBJ73exlF
-	 e2l5/wzywtC+p91xauRquE90rVcbRSLxM5xvhvyOdijlAwjpPrlYcxtFVOVXHcQVY9fic
-	 UNnr6o9Q5we2fvyxf6jwtXwCY7y2KJ/T/Zn5YvTXKqYqWuv2j5GSs2EKZOjbXJueD48Br
-	 oBWhgGnQgYTfWFophHacezxBB3GaXXWLLfm/5CVp2KCxXTnI+u40gntgZMwX/PmJueA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371831;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=VrgP4IWyqrYk8EiaY3FUdeYdQX3NLZkFThAkYuk8OuU=;
+	b=w0jLX5ufjejq/VEsfGuApRgBA5RvU0+0TMMSFPiAfOTnbJpuPBDv42nH7LsvUN6Fmu7c
+	 zGYHekKsC5jIAJAtT04+lJ7JZX62HPQ8BT7eHZ3qulWuLo9Jh4yh73nXEPP4Be0tmqC2E
+	 dnVXELedcVM7sz0Y0O3AoHwGf6izJiUAqZre6hyGwQYOFndig3CiwEikT7dOCLjzcMPcM
+	 477B28dyWxgJnKCw3msfPT2ibTpJY34HfyYim6AGiD20efGBmWHiK+RxkoeZ4rjn7LJjE
+	 t4We8vZD4WdgRo/1E0CLm4G60Eg8U8XBi2dmBt/cTvb29ydSsxcCur+EHajzg4nH3qQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrVanlPT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="HPI27Z/t";
+	arc=none smtp.remote-ip=44.246.1.125
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD030606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 21:53:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B9A606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 21:57:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1B9A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BrVanlPT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD11D1F01565;
-	Tue, 15 Dec 2026 21:53:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797371633;
-	bh=pCR12boHtQnsZGPkgs45SNYe9BUfn0CdAdZ4VZ4eUT8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BrVanlPTVZC3+UqSw9xQNQJGYo9zL+gUNweUAzQzWDcNEGZpjq4aP0pgohvNcuGeD
-	 /g9w8yXk8Pz2fbd26T132cjsD1NxkPOSVgdWi109wVPUEDt8ceuof6yDy0qhajD3xt
-	 0iCU1XifS1YuAzm06spO38BKBDE+Nio7yMfURREomzmmfI7gOdwujI3zdS1LgJumOL
-	 +Jg7BpJHD+bRu99QRDoD3obcKNjR2fb6Ks6RZry8VJjpKNxlBUwaRt3KfWtTYuwfrd
-	 J6YKyduVfCaD+uYSbDGUmmIcKIuJ6Y1jSUUpSuaWn0KEOAmTETadyFcvVhqfLUE7nj
-	 AG63eVyD/DfjA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Philipp Stanner <phasta@kernel.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] dma-buf/dma-fence: Prevent misordering for error checks
-Date: Tue, 15 Dec 2026 16:53:51 -0500
-Message-ID: <20261215215320.2978918-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121540-refusal-unsubtly-def5@gregkh>
-References: <2026121540-refusal-unsubtly-def5@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=HPI27Z/t
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797371830; x=1828907830;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=VrgP4IWyqrYk8EiaY3FUdeYdQX3NLZkFThAkYuk8OuU=;
+  b=HPI27Z/trVCxmVQsFBMiJEUC0ECQp2N7lHZodvz/7W99PF7tM+hA0cNX
+   9ytdDpln8lnt4W9boTHaW7x+lAhlGfhBq2RaODqrJ9fCfCfFjF2F/fdGW
+   zxm9wjy0WEmDx++2IG4o0vjXh6Kmkk8ZzayRp+IIZNBBLIZLnPyS5+iAQ
+   XCzQAaI6ZGx5mmjpZUEc/1FbxMjlnXecqHJ876nerU6W/A8HePJnGowC6
+   IdguiTdPHBaFzo+haO3yKTxy6XXo39KmtjhixeotTe9pcfxp+cbdc/qd9
+   psztwuOSQ+4NgLeRVJy3Iz+CMLoXsaOpSLQ3VEVyVpEKB2jWAorPHbb9o
+   w==;
+X-CSE-ConnectionGUID: OAwJQaPJTOadRjhFvW7plw==
+X-CSE-MsgGUID: xjo/mnXfT6ClAswnctYfkA==
+X-IronPort-AV: E=Sophos;i="6.29,104,1794873600"; 
+   d="scan'208";a="37070282"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 21:57:10 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:25821]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.71:2525] with esmtp (Farcaster)
+ id aa667b55-a097-4b08-a7a1-d65b73f81a32; Tue, 15 Dec 2026 21:57:10 +0000 (UTC)
+X-Farcaster-Flow-ID: aa667b55-a097-4b08-a7a1-d65b73f81a32
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 15 Dec 2026 21:57:09 +0000
+Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 15 Dec 2026 21:57:09 +0000
+From: Mark Bundschuh <mkbund@amazon.com>
+To: <stable@vger.kernel.org>
+CC: Miklos Szeredi <mszeredi@redhat.com>, Sashiko <sashiko-bot@kernel.org>,
+	Mark Bundschuh <mkbund@amazon.com>
+Subject: [PATCH 6.1.y] fuse: fix possible UAF in fuse_direntplus_link()
+Date: Tue, 15 Dec 2026 21:57:04 +0000
+Message-ID: <20261215215702.850553-1-mkbund@amazon.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,143 +82,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-From: Philipp Stanner <phasta@kernel.org>
+From: Miklos Szeredi <mszeredi@redhat.com>
 
-[ Upstream commit 878c885830ef004a32e8974c4d1ae14e2ea30c5a ]
+[ Upstream commit 9191c2c1a76a759ac97be72481fdd4f9e920c902 ]
 
-Many users of dma_fence do things like:
+In fuse_direntplus_link() a use-after-free occurs on struct fuse_inode when
+linking a newly allocated in-lookup dentry during FUSE_READDIRPLUS
+processing fails inside d_splice_alias().
 
-// Thread A
-dma_fence_set_error(f, -EINVAL);
-dma_fence_signal(f); // <- test_and_set_bit() orders against the above.
+When d_in_lookup(dentry) is true, fuse_iget() returns an inode with an
+incremented reference count and fi->nlookup, which is then passed to
+d_splice_alias(). Inside d_splice_alias_ops(), if the directory inode has
+an existing alias and splicing fails with -ELOOP in d_ancestor() or -ESTALE
+in __d_unalias(), the function drops the alias reference via dput(new) and
+unconditionally consumes the caller's inode reference via iput(inode)
+before returning the error pointer.
 
-// Thread B
-if (dma_fence_is_signaled(f)) // <- Does test_bit(), no ordering.
-	pr_info("err: %i\n", f->error); // <- Can be loaded first.
+If the existing alias is concurrently unhashed and dropped, iput(inode)
+drops the final inode reference and evicts the inode immediately via
+fuse_evict_inode(), sending a FUSE_FORGET request for fi->nlookup and
+freeing struct fuse_inode via RCU. Because fuse_direntplus_link()
+subsequently checks !IS_ERR(inode) outside an RCU read-side critical
+section, it dereferences the freed inode to acquire fi->lock and decrement
+fi->nlookup, and its caller parse_dirplusfile() then invokes
+fuse_force_forget() on the error return, issuing a duplicate FUSE_FORGET
+request to the server.
 
-There is no memory ordering between reading of the signaled-bit and
-reading of the error code. This can result in outdated, wrong error
-codes being evaluated by the user. That's a significant bug when we
-consider that fences' purpose is to propagate the state of jobs running
-on hardware.
-
-dma_fence_get_status() does take the fence lock, presumably to ensure
-ordering, but it is broken, too, because the read misordering can simply
-happen within the critical section.
-
-It's not entirely clear since when this bug exists, but at least since
-dma_fence_get_status() was added, which is why its birth commit is
-marked as the Fixes commit here.
-
-Ensure ordering for everyone evaluating the error code centrally by
-using test_bit_acquire() in dma_fence_test_signaled_flag().
-
-Cc: stable@vger.kernel.org
-Fixes: d6c99f4bf093 ("dma-fence: Wrap querying the fence->status")
-Reviewed-by: Christian König <christian.koenig@amd.com>
-Signed-off-by: Philipp Stanner <phasta@kernel.org>
-Link: https://patch.msgid.link/20261120111615.2940647-2-phasta@kernel.org
-[ sashal: Used test_bit_acquire() directly at each call site because dma_fence_test_signaled_flag() is missing. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: b8bd342d50cb ("fuse: nlookup missing decrement in fuse_direntplus_link")
+Cc: stable@vger.kernel.org #v6.6+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-0a00a32c-3732-46fe-9cdb-3c67a11903cc
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+[ Context differs due to commits: 69eb56f69efb 9dc10a54abe5 ]
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
 ---
- drivers/dma-buf/dma-fence.c | 12 ++++++------
- include/linux/dma-fence.h   |  8 ++++++--
- 2 files changed, 12 insertions(+), 8 deletions(-)
+ fs/fuse/readdir.c | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/dma-buf/dma-fence.c b/drivers/dma-buf/dma-fence.c
-index 30ede384c7a5c..fb4d7b2974b4b 100644
---- a/drivers/dma-buf/dma-fence.c
-+++ b/drivers/dma-buf/dma-fence.c
-@@ -545,7 +545,7 @@ void dma_fence_release(struct kref *kref)
- 	trace_dma_fence_destroy(fence);
+diff --git a/fs/fuse/readdir.c b/fs/fuse/readdir.c
+index 3dc7c6db67f9..857c747868c9 100644
+--- a/fs/fuse/readdir.c
++++ b/fs/fuse/readdir.c
+@@ -240,9 +240,13 @@ static int fuse_direntplus_link(struct file *file,
+ 		inode = fuse_iget(dir->i_sb, o->nodeid, o->generation,
+ 				  &o->attr, entry_attr_timeout(o),
+ 				  attr_version);
+-		if (!inode)
+-			inode = ERR_PTR(-ENOMEM);
++		if (!inode) {
++			d_lookup_done(dentry);
++			dput(dentry);
++			return -ENOMEM;
++		}
  
- 	if (WARN(!list_empty(&fence->cb_list) &&
--		 !test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags),
-+		 !test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags),
- 		 "Fence %s:%s:%llx:%llx released with pending signals!\n",
- 		 fence->ops->get_driver_name(fence),
- 		 fence->ops->get_timeline_name(fence),
-@@ -594,7 +594,7 @@ static bool __dma_fence_enable_signaling(struct dma_fence *fence)
- 	was_set = test_and_set_bit(DMA_FENCE_FLAG_ENABLE_SIGNAL_BIT,
- 				   &fence->flags);
++		ihold(inode); /* d_splice_alias() eats a reference */
+ 		alias = d_splice_alias(inode, dentry);
+ 		d_lookup_done(dentry);
+ 		if (alias) {
+@@ -250,15 +254,15 @@ static int fuse_direntplus_link(struct file *file,
+ 			dentry = alias;
+ 		}
+ 		if (IS_ERR(dentry)) {
+-			if (!IS_ERR(inode)) {
+-				struct fuse_inode *fi = get_fuse_inode(inode);
++			struct fuse_inode *fi = get_fuse_inode(inode);
  
--	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
-+	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
- 		return false;
- 
- 	if (!was_set && fence->ops->enable_signaling) {
-@@ -658,7 +658,7 @@ int dma_fence_add_callback(struct dma_fence *fence, struct dma_fence_cb *cb,
- 	if (WARN_ON(!fence || !func))
- 		return -EINVAL;
- 
--	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
-+	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
- 		INIT_LIST_HEAD(&cb->node);
- 		return -ENOENT;
+-				spin_lock(&fi->lock);
+-				fi->nlookup--;
+-				spin_unlock(&fi->lock);
+-			}
++			spin_lock(&fi->lock);
++			fi->nlookup--;
++			spin_unlock(&fi->lock);
++			iput(inode);
+ 			return PTR_ERR(dentry);
+ 		}
++		iput(inode);
  	}
-@@ -775,7 +775,7 @@ dma_fence_default_wait(struct dma_fence *fence, bool intr, signed long timeout)
- 
- 	spin_lock_irqsave(fence->lock, flags);
- 
--	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
-+	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
- 		goto out;
- 
- 	if (intr && signal_pending(current)) {
-@@ -792,7 +792,7 @@ dma_fence_default_wait(struct dma_fence *fence, bool intr, signed long timeout)
- 	cb.task = current;
- 	list_add(&cb.base.node, &fence->cb_list);
- 
--	while (!test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags) && ret > 0) {
-+	while (!test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags) && ret > 0) {
- 		if (intr)
- 			__set_current_state(TASK_INTERRUPTIBLE);
- 		else
-@@ -824,7 +824,7 @@ dma_fence_test_signaled_any(struct dma_fence **fences, uint32_t count,
- 
- 	for (i = 0; i < count; ++i) {
- 		struct dma_fence *fence = fences[i];
--		if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
-+		if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags)) {
- 			if (idx)
- 				*idx = i;
- 			return true;
-diff --git a/include/linux/dma-fence.h b/include/linux/dma-fence.h
-index 0e84cd00d6ea5..3e6716f323588 100644
---- a/include/linux/dma-fence.h
-+++ b/include/linux/dma-fence.h
-@@ -46,6 +46,10 @@ struct dma_fence_cb;
-  * atomic ops (bit_*), so taking the spinlock will not be needed most
-  * of the time.
-  *
-+ * Testing DMA_FENCE_FLAG_SIGNALED_BIT with test_bit_acquire() pairs with
-+ * test_and_set_bit() in dma_fence_signal_timestamp_locked() so readers
-+ * see stores made before signaling, including the write to @error.
-+ *
-  * DMA_FENCE_FLAG_SIGNALED_BIT - fence is already signaled
-  * DMA_FENCE_FLAG_TIMESTAMP_BIT - timestamp recorded for fence signaling
-  * DMA_FENCE_FLAG_ENABLE_SIGNAL_BIT - enable_signaling might have been called
-@@ -418,7 +422,7 @@ void dma_fence_enable_sw_signaling(struct dma_fence *fence);
- static inline bool
- dma_fence_is_signaled_locked(struct dma_fence *fence)
- {
--	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
-+	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
- 		return true;
- 
- 	if (fence->ops->signaled && fence->ops->signaled(fence)) {
-@@ -448,7 +452,7 @@ dma_fence_is_signaled_locked(struct dma_fence *fence)
- static inline bool
- dma_fence_is_signaled(struct dma_fence *fence)
- {
--	if (test_bit(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
-+	if (test_bit_acquire(DMA_FENCE_FLAG_SIGNALED_BIT, &fence->flags))
- 		return true;
- 
- 	if (fence->ops->signaled && fence->ops->signaled(fence)) {
+ 	if (fc->readdirplus_auto)
+ 		set_bit(FUSE_I_INIT_RDPLUS, &get_fuse_inode(inode)->state);
+
+base-commit: 69b5e7ce35d05db6f1ce2d86e6aa3251eef12e96
 -- 
-2.53.0
+2.50.1
 
