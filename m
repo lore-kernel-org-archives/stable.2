@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355651;
-	b=Jar/TCufZp4X5lmRwNzsXG7Ub5RZilradjI3NfI/Q3ER9G5SolL7Yj/b/zaJGhmsyvLG
-	 6QLROSaUfjKdPyXIqBji7q9ShapKtYrg1GIkwTGGF3Qsqt7AgRf7Vgedf435Jol6MORUe
-	 5MxZ1j/FLWltGF3RLWQ1Ra84kjnIngKvsXv1Vtg2jUzd3kLlcIE+8ia7453hadIaCjC7u
-	 uppM98xcO5t0kQn0eiKV2v3Rx0KJoCdZ4bd3vu3Ij0/bqMTiak7fkR9XHh02AretuF+Tq
-	 /SlFzfI6gtsFqEZ0Z5W//m7hykCJsV3/Z+uw1Lx6u27mWNHkXJwSC1aOgeac8XAka0w==
+	t=1797355654;
+	b=f/RiHURBEsn5prhTY3wuONkCoJA8wsNbplkhPFFeOFR1mmGlwz2gwZ0N3r27JU8oKzAs
+	 kM+bnJw0EyYzaTAWPUsRHo73lDOySC7RKUAM7Plq7pJGaFbolBsTa3atlKaFV4L4L9iZO
+	 T58cNjo7gRgk6AH0HrPKqWcaHsoMxOsMovInnb1qUGjsnN9NU+W8XznZS5VTBdGbm6GZ8
+	 kyZgexaRRHT7RniBbxyE/z28Eb26uLdARbD9DNWWx9V6hPVdpOccEJbKEPVePigvP941I
+	 +MsIFnLM+ShSi1YpANtfWM8RSJP4Y0T1JMsjlvI0kUMjpn6VUJQPcCtUV6nhvYpLjzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355651;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355654;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Tp+0auqSbdxdDrpAsh6Lthfz0/qJT9AIJoeQJ9O7xeQ=;
-	b=oQq5cfMFZNqMuJnSxPnoZPL++6cdasDClvtn74J6x2GSMO3Uso1ICmAM4Iadn0Az5IST
-	 JiEr+2SCHlGuE7BOQaSl62dzFFZa6bIZdyXX35heiu8lOmOCJeHsxC7DL77aYfNSWLiXZ
-	 Iga53jnCr5oHmszEmxTNq43Qd6YQ0Tej86glwosCq9TLIxmu1bjOhxRDUMYCos65hIrjI
-	 UqMHrthD6Guee7WiEC+VlD9GZlqN43BPqSNcO9PCZDlr7D0ZVt9neWeVvgVpHWJSVja2b
-	 G9nrzwbRiQ8AGRhMQ61d81PKxQkmuoEU/S0j7CwgmIaRTShopngGohs+V4tPQhOs8dw==
+	bh=fpWIjhLYGL5eA+zUD2/C5auJHi4bYNJqluzCYQQEQAM=;
+	b=3riqvyoJ6ikqF28Yx8fFqtXZU29TVpf3+strfbomv7n9/yaVxAlOZ8GTsCMA2bWy0p/d
+	 Bq4WOjOpviDqCRGrn+8JRNq2SzN+7VviWc2+OEYMKlWpa89SqvgGWeAckA4BB8RW+pjvN
+	 z/o/NSGwF+lIJ88ACp3mwtUtYKWzqzMgg7/4TcSmkaWL+t4pkASFoFgtQ0+8ykLEd3MZA
+	 iRMZf05Fx5xclGqaGJhgFC44pkAl4b6Ke1xUD4+OAIQq90+WkVUcTvcMRrP7DudMSh4rl
+	 pUvFuEMlVpaUcORkvIPl6snjXAsf21op3JbjaEfQsEPiEst2UZRD8x46X0PzspteTPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hy8aslzv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pNGmmZM9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8D6606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66399606A32C
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hy8aslzv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F0F561F00936;
-	Tue, 15 Dec 2026 17:27:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pNGmmZM9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2D31F01566;
+	Tue, 15 Dec 2026 17:27:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797355651;
-	bh=Tp+0auqSbdxdDrpAsh6Lthfz0/qJT9AIJoeQJ9O7xeQ=;
+	s=korg; t=1797355654;
+	bh=fpWIjhLYGL5eA+zUD2/C5auJHi4bYNJqluzCYQQEQAM=;
 	h=Subject:To:Cc:From:Date;
-	b=hy8aslzvcZqfHl/GAOUq3R5ukmhacYfpzzkrkBxXe6DvR4Pj/xaYj5R92PTm95f+r
-	 OBJ97x9frj0ps33tS3fRWFs8p7f9CAA0KF0aUn692j0mVSXezG4KZ93bieV863RJOp
-	 ta1v4RX77lOkyQlxXxG52b57zwTeUV07Y70OJIo4=
-Subject: FAILED: patch "[PATCH] phy: exynos5-usbdrd: Use dynamic phy_cfg size to prevent OOB" failed to apply to 6.1-stable tree
-To: selvarasu.g@samsung.com,alim.akhtar@samsung.com,andre.draszik@linaro.org,kernel@lvkasz.us,manivannan.sadhasivam@oss.qualcomm.com,peter.griffin@linaro.org,vkoul@kernel.org
+	b=pNGmmZM9vH6+6lGvrurPxODT6sVA00QFvURVwx1xBn1YT9fz1mT+f9e07BglTiEs6
+	 4PM3GfP7HNTU8SXoVY5r4KDkhsxtRtzPwIPuTgt+mWXYCWUQVAlOH/2pAUkVsGqczB
+	 5xrvZclTyX1Dm8pafd/LkKmMQhgTKszb80+kW6Tk=
+Subject: FAILED: patch "[PATCH] net: don't fragment decrypted skbs" failed to apply to 6.1-stable tree
+To: toddfreed@meta.com,willemb@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 18:18:11 +0100
-Message-ID: <2026121511-wing-scarce-cb54@gregkh>
+Date: Tue, 15 Dec 2026 18:19:44 +0100
+Message-ID: <2026121544-duke-hug-84c8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,7 +51,7 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x ba6618a1e7c02f384069f7817133ff8cb5c793b8
+git cherry-pick -x 7a4b2f431908edcaad6a2f21afd1c8d4b1dc70d1
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121511-wing-scarce-cb54@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121544-duke-hug-84c8@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,168 +79,89 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From ba6618a1e7c02f384069f7817133ff8cb5c793b8 Mon Sep 17 00:00:00 2001
-From: Selvarasu Ganesan <selvarasu.g@samsung.com>
-Date: Tue, 20 Oct 2026 12:05:59 +0530
-Subject: [PATCH] phy: exynos5-usbdrd: Use dynamic phy_cfg size to prevent OOB
- access
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From 7a4b2f431908edcaad6a2f21afd1c8d4b1dc70d1 Mon Sep 17 00:00:00 2001
+From: Todd Freed <toddfreed@meta.com>
+Date: Mon, 23 Nov 2026 17:05:55 -0800
+Subject: [PATCH] net: don't fragment decrypted skbs
 
-The probe loop currently iterates using EXYNOS5_DRDPHYS_NUM (2),
-creating both UTMI and PIPE3 PHY instances regardless of the SoC
-capability. Several SoCs (Exynos2200, Exynos7870, Exynos850, Exynos990,
-and ExynosAutoV920) provide phy_cfg arrays containing only a single
-element.
+On transmit, skb->decrypted means the device must encrypt the skb.
+If it can't do that, then the packet should be dropped, not transmitted
+in the clear.
 
-On these SoCs, when the loop reaches index 1, the driver reads past the
-end of the rodata array, populating the second PHY instance with garbage
-data. Since the configuration structure contains critical function
-pointers (phy_isol, phy_init, set_refclk), any subsequent access to this
-PHY instance via exynos5_usbdrd_phy_xlate could result in a kernel oops.
+ip_do_fragment() and ip6_fragment() on a decrypted skb produce
+fragments which have skb->decrypted unset, and can be sent out
+unencrypted.
 
-Fix this by adding 'n_phy_cfg' to struct exynos5_usbdrd_phy_drvdata to
-store the actual size of the phy_cfg array for each SoC. Update the
-probe loop and the xlate function to bound their access against this
-value instead of the hardcoded EXYNOS5_DRDPHYS_NUM.
+Tx of individually encrypted fragments would not work anyway, because
+encrypting needs the L4 header, which non-initial fragments do not have.
 
-Fixes: 59025887fb08 ("phy: Add new Exynos5 USB 3.0 PHY driver")
+kTLS could encrypt in software before fragmenting. That would not work
+for PSP offload, which does not have a software fallback path.
+
+TCP sizes segments to the MTU, so PSP and kTLS socket packets normally
+won't reach this path. An IPv4 TCP socket can be made to send fragments
+by setting a route MTU above the device MTU and disabling PMTUD on the
+socket (IP_PMTUDISC_OMIT). The selftest later in the series does this.
+
+Emitting fragments from an IPv6 TCP socket requires more steps, but is
+also possible. The test setup here uses IPVS, which sets ignore_df on
+forwarded packets. In ip6_fragment(), check skb->decrypted after the
+ignore_df and frag_max_size too-big checks, so that a local socket still
+gets PKT_TOOBIG for path MTU discovery.
+
+Tested with TLS Tx offload on mlx5 (ConnectX-7), over IPv4. Without
+this patch some fragments after the first go out in cleartext; with it
+they're dropped (IpFragFails) and the connection stalls.
+
+Tested over IPv6, with TLS Tx offload and PSP on mlx5 (ConnectX-7),
+through an IPVS DR service with a local client. Without this patch,
+fragments after the first go out in cleartext, and the peer reassembles
+them; with it they're dropped (Ip6FragFails).
+
+Fixes: e8f69799810c ("net/tls: Add generic NIC offload infrastructure")
+Fixes: 659a2899a57d ("tcp: add datapath logic for PSP with inline key exchange")
 Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Selvarasu Ganesan <selvarasu.g@samsung.com>
-Tested-by: Łukasz Lebiedziński <kernel@lvkasz.us>
-Reviewed-by: Alim Akhtar <alim.akhtar@samsung.com>
-Reviewed-by: André Draszik <andre.draszik@linaro.org>
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261020063559.3530901-1-selvarasu.g@samsung.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Signed-off-by: Todd Freed <toddfreed@meta.com>
+Link: https://patch.msgid.link/20261124010601.3995693-4-toddfreed@meta.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 
-diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-index 087d552eb511..f10cf7b6e0aa 100644
---- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
-+++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-@@ -477,6 +477,7 @@ struct exynos5_usbdrd_phy_config {
+diff --git a/net/ipv4/ip_output.c b/net/ipv4/ip_output.c
+index d42d776af273..94a40e7ed534 100644
+--- a/net/ipv4/ip_output.c
++++ b/net/ipv4/ip_output.c
+@@ -770,6 +770,14 @@ int ip_do_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+ 	struct ip_frag_state state;
+ 	int err = 0;
  
- struct exynos5_usbdrd_phy_drvdata {
- 	const struct exynos5_usbdrd_phy_config *phy_cfg;
-+	int n_phy_cfg;
- 	const struct exynos5_usbdrd_phy_tuning **phy_tunes;
- 	const struct phy_ops *phy_ops;
- 	const char * const *clk_names;
-@@ -1173,7 +1174,7 @@ static struct phy *exynos5_usbdrd_phy_xlate(struct device *dev,
- {
- 	struct exynos5_usbdrd_phy *phy_drd = dev_get_drvdata(dev);
++	/* PSP and TLS offload need the packet's L4 header, which non-initial
++	 * fragments do not have.
++	 */
++	if (unlikely(skb_is_decrypted(skb))) {
++		err = -EMSGSIZE;
++		goto fail;
++	}
++
+ 	/* for offloaded checksums cleanup checksum before fragmentation */
+ 	if (skb->ip_summed == CHECKSUM_PARTIAL) {
+ 		err = ip_check_csum_start(skb);
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index 5887e537f662..0236d9947eb7 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -929,6 +929,15 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+ 			mtu = IPV6_MIN_MTU;
+ 	}
  
--	if (WARN_ON(args->args[0] >= EXYNOS5_DRDPHYS_NUM))
-+	if (WARN_ON(args->args[0] >= phy_drd->drv_data->n_phy_cfg))
- 		return ERR_PTR(-ENODEV);
++	/* PSP and TLS offload need the packet's L4 header, which non-initial
++	 * fragments do not have. Checked after the too-big checks above,
++	 * so that PMTUD for a local socket works.
++	 */
++	if (unlikely(skb_is_decrypted(skb))) {
++		err = -EMSGSIZE;
++		goto fail;
++	}
++
+ 	if (np) {
+ 		u32 frag_size = READ_ONCE(np->frag_size);
  
- 	return phy_drd->phys[args->args[0]].phy;
-@@ -2021,6 +2022,7 @@ static const char * const exynos5_regulator_names[] = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos2200_usb32drd_phy = {
- 	.phy_cfg		= phy_cfg_exynos2200,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos2200),
- 	.phy_ops		= &exynos2200_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS2200_PHY_CTRL_USB20,
- 	.clk_names		= exynos5_clk_names,
-@@ -2034,6 +2036,7 @@ static const struct exynos5_usbdrd_phy_drvdata exynos2200_usb32drd_phy = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos5420_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos5,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
- 	.phy_ops		= &exynos5_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.pmu_offset_usbdrd1_phy	= EXYNOS5420_USBDRD1_PHY_CONTROL,
-@@ -2047,6 +2050,7 @@ static const struct exynos5_usbdrd_phy_drvdata exynos5420_usbdrd_phy = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos5250_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos5,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
- 	.phy_ops		= &exynos5_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.clk_names		= exynos5_clk_names,
-@@ -2059,6 +2063,7 @@ static const struct exynos5_usbdrd_phy_drvdata exynos5250_usbdrd_phy = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos5433_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos5,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
- 	.phy_ops		= &exynos5_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.pmu_offset_usbdrd1_phy	= EXYNOS5433_USBHOST30_PHY_CONTROL,
-@@ -2072,6 +2077,7 @@ static const struct exynos5_usbdrd_phy_drvdata exynos5433_usbdrd_phy = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos7_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos5,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
- 	.phy_ops		= &exynos5_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.clk_names		= exynos5_clk_names,
-@@ -2084,6 +2090,7 @@ static const struct exynos5_usbdrd_phy_drvdata exynos7_usbdrd_phy = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos7870_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos7870,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos7870),
- 	.phy_tunes		= exynos7870_tunes,
- 	.phy_ops		= &exynos7870_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
-@@ -2097,6 +2104,7 @@ static const struct exynos5_usbdrd_phy_drvdata exynos7870_usbdrd_phy = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos850_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos850,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos850),
- 	.phy_ops		= &exynos850_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.clk_names		= exynos5_clk_names,
-@@ -2125,6 +2133,7 @@ static const struct exynos5_usbdrd_phy_tuning *exynos990_tunes[PTS_MAX] = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos990_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos850,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos850),
- 	.phy_ops		= &exynos850_usbdrd_phy_ops,
- 	.phy_tunes		= exynos990_tunes,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS990_PHY_CTRL_USB20,
-@@ -2661,6 +2670,7 @@ static const struct phy_ops exynosautov920_usb31drd_combo_ssphy_ops = {
- static const
- struct exynos5_usbdrd_phy_drvdata exynosautov920_usb31drd_combo_ssphy = {
- 	.phy_cfg		= usb31drd_phy_cfg_exynosautov920,
-+	.n_phy_cfg		= ARRAY_SIZE(usb31drd_phy_cfg_exynosautov920),
- 	.phy_ops		= &exynosautov920_usb31drd_combo_ssphy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOSAUTOV920_PHY_CTRL_USB31,
- 	.clk_names		= exynos5_clk_names,
-@@ -2691,6 +2701,7 @@ exynos5_usbdrd_phy_config usbdrd_hsphy_cfg_exynosautov920[] = {
- static const
- struct exynos5_usbdrd_phy_drvdata exynosautov920_usbdrd_combo_hsphy = {
- 	.phy_cfg		= usbdrd_hsphy_cfg_exynosautov920,
-+	.n_phy_cfg		= ARRAY_SIZE(usbdrd_hsphy_cfg_exynosautov920),
- 	.phy_ops		= &exynosautov920_usbdrd_combo_hsphy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOSAUTOV920_PHY_CTRL_USB20,
- 	.clk_names		= exynos5_clk_names,
-@@ -2719,6 +2730,7 @@ static const struct exynos5_usbdrd_phy_config phy_cfg_exynosautov920[] = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynosautov920_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynosautov920,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynosautov920),
- 	.phy_ops		= &exynosautov920_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOSAUTOV920_PHY_CTRL_USB20,
- 	.clk_names		= exynos5_clk_names,
-@@ -2895,6 +2907,7 @@ static const char * const gs101_regulator_names[] = {
- 
- static const struct exynos5_usbdrd_phy_drvdata gs101_usbd31rd_phy = {
- 	.phy_cfg			= phy_cfg_gs101,
-+	.n_phy_cfg			= ARRAY_SIZE(phy_cfg_gs101),
- 	.phy_tunes			= gs101_tunes,
- 	.phy_ops			= &gs101_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy		= GS101_PHY_CTRL_USB20,
-@@ -3052,7 +3065,7 @@ static int exynos5_usbdrd_phy_probe(struct platform_device *pdev)
- 
- 	dev_vdbg(dev, "Creating usbdrd_phy phy\n");
- 
--	for (i = 0; i < EXYNOS5_DRDPHYS_NUM; i++) {
-+	for (i = 0; i < drv_data->n_phy_cfg; i++) {
- 		struct phy *phy = devm_phy_create(dev, NULL, drv_data->phy_ops);
- 
- 		if (IS_ERR(phy))
 
