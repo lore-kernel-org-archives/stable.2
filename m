@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.85
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797360662;
-	b=ApsrDat0wqYr6W1Jh8VLrQ9hxaFc0IBDCGmHqF6ql+lOKaGBEOvrvbpwYO/UnF4m30zz
-	 PKgPOBFJIhtYymQDMkKI9RE0vFEwzDh46SvGlNRHMOTr/ifP7fX2KKEjhTwomKQZ4Vhxt
-	 7Ql55nP+It8nv/bE7fG+NJXyY4Q51M1Apbzjh6hcv+U3pgMtPeDPtiG30WE9uKDCUTKMg
-	 WVq3VKXSXpvhTjDwB3sSCghdxO1VaJndSB7ccukhWu4RWN9pJzmEivEz7er23rvezjByr
-	 CzhejTiLBOjgOVj8EBTN6ph5M5SFGKj7NrhpmMTwVnvb7Foxj7yK0/FZPWAAfYqLEdw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360662;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=fM0I9dADRD4unBaGoBW4cp/gNfLJIMiJIfFmyat643c=;
-	b=NjgtrbAd+OBguwEYk3cnW3S3GU9iX848bQQ+4XtzPrO9mFu/Mj0a3dosUHXNqjdbcijS
-	 WQ9HHGESfgxJ7rtHlFBuSwm1Jxq3a/g0K6MoWuzUnIZXhZZD2DL90QLKdinFWNoqgoaWg
-	 rkffKU1/0D03a9Opj1vxgK457S6IAf6VBKPflz/rAicRZAL0EtkSi+DpgpienkwCJRUZM
-	 WVP+jJOODWyO9fO/qLYqwsgTLVUVVc7NBLws3F2f7NUu2aHoakPBtuOKmN15nrAGFCTUM
-	 KejlIvqNSaB/Yt1puNmJGg7CYlWLgpkHRC8gm/0jWQClRxYQvYY64GUFzPbxv3Lcytg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=21sw.us;
-	spf=pass smtp.mailfrom=21sw.us;
-	dkim=pass header.d=21sw.us header.i=@21sw.us header.a=rsa-sha256 header.s=selector1 header.b=Xxj9i4rp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.85
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11020085.outbound.protection.outlook.com [52.101.46.85])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797360738;
+	b=Zh+mPine76WRhqPjH7vx2IDmrKCs7H4RarUp3LEw+o8jqc7cRKlidUx2XS96K2jPxESX
+	 RGQFrTlcX6fHGBYGq0gcJXtfURSM5VrZlt7VxHqTMXxN6Kgp/uwc8nOfx8XKU+Q1DNzuz
+	 2FYnmp2T4voWVLOcw5UywCR/4TCWObDdwUngTzCqwsZx1AziDfnehTUTHHpkep0aUeUW9
+	 MPIDDFtxk9edWZqX7TEp36QRoWI7BVH0e/jSFE9HXA5GWBQYVjZQz5aXwoHfk8ZsYCYW1
+	 u0OMTkusbpbbzvAHct9BnvK1x32QdW8iYJ2h+MUV+vT8ttxB1qAM6VBFwdRxvgIuJiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360738;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=JSBQmhhIBiKKI/WmQ0ol/CTAeMwq4fAVpecj6PffcsM=;
+	b=0cfv0WgAUE7Ctg6HMPh7EGIOAkxpfo3w24DIq6fXzfa09PE8V+AfM5B7vLk4/+QGpPPu
+	 W5ZE2aEHdPYFPfDhjJTBAE3jTgQQlOeWLLp4iyyAeEQrKOoCtOuOE2VbghEeD9vHUmgFK
+	 0T9SF0W0pr7GbuNAHIjCb8kNNCiL6i4BJQfYPGI1A6CgZ8+PzNMdSxjXuda++sTXJUiiw
+	 ZPhTcFlzQ2L/VGdtmgHFzZKTlD84RDdSzWaPPQooQi0SOb5pDxinkMpc8z1fOtPg+h1EN
+	 rijpQSMtf6rrouE3BtC+ETKR+E0BwCC+bCYREI7gT4Vsw6RIm0VlEf9DU4ifAisqSsQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvuAsSc5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54B2606A322;
-	Tue, 15 Dec 2026 18:51:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D54B2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=21sw.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=21sw.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F171606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:52:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=21sw.us header.i=@21sw.us header.a=rsa-sha256 header.s=selector1 header.b=Xxj9i4rp
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=AkfLyD0qIvdfKwGRTE2PeHisk+Q1GL/wP4+aF2jOkDA63i2aPXsmMcWuMVZrjiTja6p3s9ZyATjLBHGL1zFfKQU/OLgmjJoT2+Q+pMjwejIgKm8KJ9+L7olsfEWwWdPnWlc3g1Y481sSvaXLu7fhnmke2kyLdQhcochAR5kKaVdHuisRM5X/0qIY/hN8xtvq2oRSRMOqhym2AJ/C2ioR2HN9MEln94x26p7WaJujy+xfXM9aLLOme1WFxDl8yv0cFm0LIbqL2ulZvl79n1za9nkQDJMUQF4+f1jAedrC91LJWEOHTNG4XCifuEy8rvLRHexVHJgzfTvAsN498wjn4g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=fM0I9dADRD4unBaGoBW4cp/gNfLJIMiJIfFmyat643c=;
- b=ZNMYWFxo+8/tpzKMXBB/cDzdxFuaCGKmw5g/xMLBMtKf+10ihLY7Znqk73xxEW1uqcDbzR7AsA1WLlocswIvKXZOIrzYAYFkCvzRA/xv5abheW6ifT5brh8tnqtbTR3pffrq46XZ+mmFGi1/LxJOiBCBKyyoUomrAP61NCf2MXGnG125iLVEGFs9AaQdKWZevvbRetdlL16QkI6xRqTsR9QSH1e07vGSNGXQL+pA/hDiALiDu70iaWhGa1Nd7ONf8+Au4tVH/xUQabLRYAXYkPTOeBSn3hHqqg73GdaktyWYE/RvCQrkZ8W1+0f4mfOr+jRdve5J7HfFeVWJl3MbYQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=21sw.us; dmarc=pass action=none header.from=21sw.us; dkim=pass
- header.d=21sw.us; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=21sw.us; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=fM0I9dADRD4unBaGoBW4cp/gNfLJIMiJIfFmyat643c=;
- b=Xxj9i4rpIJzl/skXxL5retpHv53RqD5GEX/YskDfYh5kLVvlQpRsknTBSeWFk/QOgMsM8aNllW3Nj+2wPwYHGhU9f9apzG9GpaO7FtvojPaEkNi7ko/RHK4bJz5g/q0iKOfiQwP1KkTH7Bit/znjXJDZBIDyWr44oR6b6JOp3tjg2k3hakEhnQvE/nAsCWDABib3Tui8CkgRPiRJPIKaNfGvY46vAC3qjN2etS+5jxpbFZKecCV1peH/2I3Coxhdv1KCb6TY27KMcPrfG3NSOSlOE0LNxjJml9zuxDwK5SOMcvcRLA/bVvKJZya9ODwTBUeuS+J9Fkf+dTT2i9E7gQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=21sw.us;
-Received: from SA1PR22MB4335.namprd22.prod.outlook.com (2603:10b6:806:386::16)
- by IA2PR22MB5612.namprd22.prod.outlook.com (2603:10b6:208:4b8::5) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 18:50:59 +0000
-Received: from SA1PR22MB4335.namprd22.prod.outlook.com
- ([fe80::6342:9aa2:333e:ce13]) by SA1PR22MB4335.namprd22.prod.outlook.com
- ([fe80::6342:9aa2:333e:ce13%5]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 18:50:56 +0000
-From: John Day <jday@21sw.us>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WvuAsSc5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CB0C1F00936;
+	Tue, 15 Dec 2026 18:52:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797360738;
+	bh=JSBQmhhIBiKKI/WmQ0ol/CTAeMwq4fAVpecj6PffcsM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=WvuAsSc5J02MPEIBnNmJXPTTPwewVqrzZ0SXbSvFH0IKa5bYDDYUcuuCVQq7mw2nK
+	 oOmlovpb8dYy4Skr9qSe1Y5BjEIakXFUAVlyk1Crj4lkrI6hbIasQiKA96Z1ajW6Wa
+	 79KYVsI7fx/TxTANs0luM7i8cq9WK7eDmIrfSKxiTBUwdoj+d2IkeLJCk0vC1vXAI9
+	 Wxb/rgm5UgUFIwPu+aruW+U0AJvYLmeCasqg8ZbdUnfmMqs827wLWdqHpoT0BFzxS1
+	 Al0cJZvN/RC79k8P8RDeZeE/NxSTqHBY/VgfYEAtZsR+ZqwD0AqjR9sijAFD1sCyu9
+	 ZS0qAs5YipVVw==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: majortomtosourcecontrol@gmail.com,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	linux-fsdevel@vger.kernel.org,
-	Josef Bacik <jbacik@fb.com>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
-	Sasha Levin <sashal@kernel.org>,
-	Julian Sun <sunjunchao@bytedance.com>,
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>
-Subject: [PATCH 6.12.y v2 1/2] vfs: Remove unnecessary list_for_each_entry_safe() from evict_inodes()
-Date: Tue, 15 Dec 2026 10:50:48 -0800
-Message-ID: <20261215185050.4064372-2-jday@21sw.us>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215185050.4064372-1-jday@21sw.us>
-References: <20261215185050.4064372-1-jday@21sw.us>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: DSZP220CA0019.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:5:281::11) To SA1PR22MB4335.namprd22.prod.outlook.com
- (2603:10b6:806:386::16)
+Cc: Oliver Hartkopp <socketcan@hartkopp.net>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y 1/2] can: proc: remove pointers from CAN specific proc output
+Date: Tue, 15 Dec 2026 13:52:15 -0500
+Message-ID: <20261215185130.1474666-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121539-epilepsy-shredder-613e@gregkh>
+References: <2026121539-epilepsy-shredder-613e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,106 +60,294 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR22MB4335:EE_|IA2PR22MB5612:EE_
-X-MS-Office365-Filtering-Correlation-Id: c0fddc3f-1d53-48d7-0e47-08df5adc5a1f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|19092799006|1800799024|56012099006|261009223027099003|22082099003|80162021|18002099003|261102123227099003|261022105027099003|261026140227099003|261028144727099003|261021123027099003|10067099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	ZcGE9il6U+PErQEuchRX1h6aujiFITN/JcKbQ8Yy6Afq+WWsZZqtn8VeSYSFKzaAe+BUB5Ff9Nz1Xsz5X9GkPLXcz9SP+llYsO95YYhE1aRqfBPxz4Ir5u4KQ5g2X21wDSk4OAQo5CCF/P1voYLpCGbiE1sD9mHMeuaR3tf+t9AlhjqiEPMsH2BEVOwQ/MyOGSNftiPlYEdXPvxvHGVII6WsTIgQMQRIdO5rtLbXuYFNyINixSVNsanftvXzG61Ln+juyZHcUaOln6YAA62Zv38S0TiaPsGFqdk6yKVBlitBv0jKnUxDyDrYCqdkVLE/jg+ffLzCjOyw7uvI43wLoPyjSyghGO/E+pOFiFTC1G7cJ+/0JvGvBPCE5QLkb8hl7vRcOV3DzaNLNgO4dIt/o+SgGNPsU8nw5Da7zj4PkvjpZ2LK0w/Oq/yQHs9X+NzjNbTVnlqloS8LOotGDW5IqXGWuH3l2h1FrHMG1DB2z7Yh3IXmxuPy6c2t+SZH5h7BeepPRbgaZ45RyAMYVgFE4ljdBn7edKgW2qYq+9dMPTCw2/ytf03WqWRj7uatocJ+casSTxjOIJHPnaEUYwCJwXXMrs5HrZmzFAHk828diCqX6N4mAs8d1WqJiuST/E9/+6nVJCzQjHA/UiKyvLufN3RvICUZt4LEwT4JZtoS1fA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR22MB4335.namprd22.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(19092799006)(1800799024)(56012099006)(261009223027099003)(22082099003)(80162021)(18002099003)(261102123227099003)(261022105027099003)(261026140227099003)(261028144727099003)(261021123027099003)(10067099003)(261021121427099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?uOLgdsHD28uMr0FqpdYI5ZHyCymOLY8guAHGNLjkadvJlUG+0n2RGr+rHyo0?=
- =?us-ascii?Q?WmcZONqSQgWhyk7Qq5c9udy5zFZaUwC5RRoKYP/6gCftcoVx0Cn1s4JCZEXQ?=
- =?us-ascii?Q?BwlBRrLyUesSBjxeoAJmsUfau5WIRWvCSgqu8tcC6TeQ8+YceVKyMasdZBka?=
- =?us-ascii?Q?PQyaOwne08cI05qH9oDlXLjdKLq7eBhVcNskHfv08twDG8taf/yrBlUt808d?=
- =?us-ascii?Q?CUtx6NNfV414/8rZQUX845cBexStt7Y+PJr7aZfEd1FkPIBZRigan5okU5XS?=
- =?us-ascii?Q?lfyMuRTVn6An7GJEOPh+cpDW6wipODzifhnudy4vwJv2+YWjDxiTrNzhE/St?=
- =?us-ascii?Q?uIxR1q3TSllaiwgPKybtbBpXAitPSMD/q2XfMwsJzoGxH7VQkYsaDFIhu68n?=
- =?us-ascii?Q?sSmbZtDbYK2E0xirfL2pdFZNLDupgydqubUX6AWPKSmyKDuieJUK7hSzK9i1?=
- =?us-ascii?Q?iY8ICek4N2JY7EpTEEkksrvwT+Ztg1VY8vCe20sHcGNU2DOxz6u3xTTFdpzt?=
- =?us-ascii?Q?jyU/Vjk8NElPm0icNHh3F54PzEwFRWO/UZQQ4545kblGXpu5/EIb0pZtX6tm?=
- =?us-ascii?Q?fkqxjXO6KY2jfPfNqMKwTQCLT+udKkiOL1c+b/JIHe6dVRq7MAnY2uJeIm3b?=
- =?us-ascii?Q?EWUrRuj9ENYXHM//lRcb4douA31BEgKbt14fvaKwMwLd1iFX2zhKyI/o5sms?=
- =?us-ascii?Q?gGPRhtfLFEMrj4nwFFwjZhV/bgOahS9mhJp/fE3ktTqmlgrMSK3jnGUFk8Pk?=
- =?us-ascii?Q?KIQ3UqdGsIv3+ykwg6ilQDcQS1civ/9MXednNUnqBEYhDG3E8NpOagSspn/D?=
- =?us-ascii?Q?VpBTlbqdoH7b3KHUh2JqfUERkqCS2aeMDy0BVDzWCRRrPAoG3gbIZ7T5gEdd?=
- =?us-ascii?Q?ekVJmIWowjG0EJLa24OPq1xgPFlfIpRWRcITSl9R4MbPnyrY/jHPir91lQhq?=
- =?us-ascii?Q?/Iy9hj+Iv/MmqOBKJm9Ynj1+J06ICNCoPr8UNPG8P5En9jMMuyoEll1s1M7p?=
- =?us-ascii?Q?f5ZL6gsHp7lUL42gpaRzj/ylNrUwyGl0g88b/pfBxkxPhkYcoZdOa3CpZWSb?=
- =?us-ascii?Q?KeZyUO06L6IFksUphoeUb4m4h1pqvla0IZvMHDNGkJ20Ov0RQnGsr7K3EiFM?=
- =?us-ascii?Q?FSciYTpSqQddJr8G3rG6DHc6nKWgPaIQQiMgaFzgtSUjhqroJTwpfPV2V9CD?=
- =?us-ascii?Q?bPHd9bZoVoTYA2ZmuA6k06DoA5D5qp8M4Lw6ynHZqmdMJevKlET172YZwan+?=
- =?us-ascii?Q?hmeOS7DOg0SF+DWs6ygFBIPZiR/0JEs9bcbqh0PXTVnLn69MVM99XYMqK18p?=
- =?us-ascii?Q?/3tvsjP9DRZE0i4gGCCWRtwl57Rz7ffPZ0BLxp8XrYCNWXhi1g4/T0kxN5PM?=
- =?us-ascii?Q?zIREYVS0yjYFQtkgM3ESHI3JQaLQH6DONF79rO05BmetwShTItFEA3rdEHEm?=
- =?us-ascii?Q?eFpCc/x1KtOVtzI60Al7mP9xCuOVy9cOD2Xg5crtT5KNeODa5x2U8eFeW9J4?=
- =?us-ascii?Q?WbQ8E9qEeBq5i7J+8aZDeic0NdFzHSK8px8TRqGuJxfsy8fYunmyrz3/nBOX?=
- =?us-ascii?Q?OwzG8VgJAjk+klDMcZ1tUywNuJ92mUq+PNhg2XyVrjkZCPgNeHrC8EpP3WLE?=
- =?us-ascii?Q?/BSz+nhM1bO35pzKWa0wbZZsJ+2Xyu47C30XwSjrN8Dl+/+axKqguHO46EGP?=
- =?us-ascii?Q?X9DBeEJCR7WVfCle7+YwfF+6XN/v3cdIamnvYcZOgs3lqRQM?=
-X-OriginatorOrg: 21sw.us
-X-MS-Exchange-CrossTenant-Network-Message-Id: c0fddc3f-1d53-48d7-0e47-08df5adc5a1f
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR22MB4335.namprd22.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 18:50:56.4739
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 5f4ac144-0fc5-4d2d-b796-d7cf051f555a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HWeLw2TNT1N4ymvgiM0Pl1qBT1QD4fnJkZ1Cd3dFPmbak6dZ+m92AUyfTIg53c2s
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA2PR22MB5612
+Content-Transfer-Encoding: 8bit
 
-From: Jan Kara <jack@suse.cz>
+From: Oliver Hartkopp <socketcan@hartkopp.net>
 
-[ Upstream commit 3bc4e4410830d556b0f40dfa6671bfcaeacc1599 ]
+[ Upstream commit b98179a6e1948c87539f77b387ac785beb5802c6 ]
 
-evict_inodes() uses list_for_each_entry_safe() to iterate sb->s_inodes
-list. However, since we use i_lru list entry for our local temporary
-list of inodes to destroy, the inode is guaranteed to stay in
-sb->s_inodes list while we hold sb->s_inode_list_lock. So there is no
-real need for safe iteration variant and we can use
-list_for_each_entry() just fine.
+The proc content in /proc/net/can/ and /proc/net/can-bcm/ is intended to
+check the internal filter lists (af_can, can_raw) and the efficiency and
+functionality of can_bcm jobs. While exposing kernel addresses was
+acceptable when this code was written the times have changed and multiple
+attempts have been made to hash or remove such now sensitive data.
 
-Signed-off-by: Jan Kara <jack@suse.cz>
-Link: https://lore.kernel.org/20250709090635.26319-2-jack@suse.cz
-Reviewed-by: Matthew Wilcox (Oracle) <willy@infradead.org>
-Signed-off-by: Christian Brauner <brauner@kernel.org>
-Signed-off-by: John Day <jday@21sw.us>
+This patch removes the disclosure of pointers and instead provides the
+function names and sock inode numbers when available. When the function
+name can not be resolved (e.g. KALLSYMS=n or stripped module symbols)
+%ps would fall back to the raw text address. Therefore (unknown) is
+printed instead in this case. As there's no known tooling around the CAN
+specific proc output breaking the ABI with this rework creates no issue.
+
+Suggested-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
+Link: https://patch.msgid.link/20261027-can-rx-lock-v12-7-eb5afc2d8b9b@hartkopp.net
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Stable-dep-of: 2caf66eca1bc ("can: bcm: do not remove the procfs entry in bcm_notify()")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-v2: Added "Signed-off-by"
-v1: https://lore.kernel.org/stable/20261215183406.4039478-2-jday@21sw.us/
+ Documentation/networking/can.rst | 16 ++++++++++------
+ include/linux/can/core.h         |  2 +-
+ net/can/af_can.c                 |  6 +++---
+ net/can/af_can.h                 |  2 +-
+ net/can/bcm.c                    | 14 +++++++-------
+ net/can/gw.c                     |  2 +-
+ net/can/isotp.c                  |  4 ++--
+ net/can/j1939/main.c             |  2 +-
+ net/can/proc.c                   | 26 ++++++++++++++++----------
+ net/can/raw.c                    |  4 ++--
+ 10 files changed, 44 insertions(+), 34 deletions(-)
 
-Notes:
-    Backport to 6.12.y of upstream commit 3bc4e4410830 (mainline since v6.17-rc1).
-    It is a prerequisite of the next patch in this series.
-    The upstream commit applies without changes.
-    6.18.y: has it (upstream since v6.17-rc1).
-    Compile-tested on arm64. Not runtime-tested.
-
- fs/inode.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/fs/inode.c b/fs/inode.c
-index a9a038c863d3..79f5f39a6ec2 100644
---- a/fs/inode.c
-+++ b/fs/inode.c
-@@ -783,12 +783,12 @@ static void dispose_list(struct list_head *head)
+diff --git a/Documentation/networking/can.rst b/Documentation/networking/can.rst
+index 536ff411da1d1..51bc70748f753 100644
+--- a/Documentation/networking/can.rst
++++ b/Documentation/networking/can.rst
+@@ -1040,17 +1040,21 @@ As described in :ref:`socketcan-receive-lists` the SocketCAN core uses several f
+ lists to deliver received CAN frames to CAN protocol modules. These
+ receive lists, their filters and the count of filter matches can be
+ checked in the appropriate receive list. All entries contain the
+-device and a protocol module identifier::
++CAN network device, the filter (can_id/can_mask), the number of filter
++matches, the inode number of the subscribing socket and the name of the
++receive function. A sock_inode of 0 denotes a kernel internal subscriber
++without a socket (e.g. CAN gateway or J1939). When the function name can
++not be resolved (e.g. with CONFIG_KALLSYMS=n) "(unknown)" is printed::
+ 
+     foo@bar:~$ cat /proc/net/can/rcvlist_all
+ 
+     receive list 'rx_all':
+-      (vcan3: no entry)
+-      (vcan2: no entry)
+-      (vcan1: no entry)
+-      device   can_id   can_mask  function  userdata   matches  ident
+-       vcan0     000    00000000  f88e6370  f6c6f400         0  raw
+       (any: no entry)
++      device   can_id   can_mask   matches  sock_inode  function
++       vcan0     000    00000000         0       63586  raw_rcv [can_raw]
++      (vcan1: no entry)
++      (vcan2: no entry)
++      (vcan3: no entry)
+ 
+ In this example an application requests any CAN traffic from vcan0::
+ 
+diff --git a/include/linux/can/core.h b/include/linux/can/core.h
+index 2de74c2b78b6c..effb5c31ef401 100644
+--- a/include/linux/can/core.h
++++ b/include/linux/can/core.h
+@@ -51,7 +51,7 @@ extern void can_proto_unregister(const struct can_proto *cp);
+ int can_rx_register(struct net *net, struct net_device *dev,
+ 		    canid_t can_id, canid_t mask,
+ 		    void (*func)(struct sk_buff *, void *),
+-		    void *data, char *ident, struct sock *sk);
++		    void *data, u64 ino, struct sock *sk);
+ 
+ extern void can_rx_unregister(struct net *net, struct net_device *dev,
+ 			      canid_t can_id, canid_t mask,
+diff --git a/net/can/af_can.c b/net/can/af_can.c
+index 167b2dc40eebc..0f3051a61aab5 100644
+--- a/net/can/af_can.c
++++ b/net/can/af_can.c
+@@ -418,7 +418,7 @@ static struct hlist_head *can_rcv_list_find(canid_t *can_id, canid_t *mask,
+  * @mask: CAN mask (see description)
+  * @func: callback function on filter match
+  * @data: returned parameter for callback function
+- * @ident: string for calling module identification
++ * @ino: inode number of sock (0 = unknown)
+  * @sk: socket pointer (might be NULL)
+  *
+  * Description:
+@@ -443,7 +443,7 @@ static struct hlist_head *can_rcv_list_find(canid_t *can_id, canid_t *mask,
   */
- void evict_inodes(struct super_block *sb)
+ int can_rx_register(struct net *net, struct net_device *dev, canid_t can_id,
+ 		    canid_t mask, void (*func)(struct sk_buff *, void *),
+-		    void *data, char *ident, struct sock *sk)
++		    void *data, u64 ino, struct sock *sk)
  {
--	struct inode *inode, *next;
-+	struct inode *inode;
- 	LIST_HEAD(dispose);
+ 	struct receiver *rcv;
+ 	struct hlist_head *rcv_list;
+@@ -473,7 +473,7 @@ int can_rx_register(struct net *net, struct net_device *dev, canid_t can_id,
+ 	atomic_long_set(&rcv->matches, 0);
+ 	rcv->func = func;
+ 	rcv->data = data;
+-	rcv->ident = ident;
++	rcv->ino = ino;
+ 	rcv->sk = sk;
  
- again:
- 	spin_lock(&sb->s_inode_list_lock);
--	list_for_each_entry_safe(inode, next, &sb->s_inodes, i_sb_list) {
-+	list_for_each_entry(inode, &sb->s_inodes, i_sb_list) {
- 		if (atomic_read(&inode->i_count))
- 			continue;
+ 	hlist_add_head_rcu(&rcv->list, rcv_list);
+diff --git a/net/can/af_can.h b/net/can/af_can.h
+index 87887014f5628..6e593ed5db5f0 100644
+--- a/net/can/af_can.h
++++ b/net/can/af_can.h
+@@ -55,7 +55,7 @@ struct receiver {
+ 	atomic_long_t matches;
+ 	void (*func)(struct sk_buff *skb, void *data);
+ 	void *data;
+-	char *ident;
++	u64 ino;
+ 	struct sock *sk;
+ 	struct rcu_head rcu;
+ };
+diff --git a/net/can/bcm.c b/net/can/bcm.c
+index 068319c8478a1..7114210a7c30f 100644
+--- a/net/can/bcm.c
++++ b/net/can/bcm.c
+@@ -222,9 +222,7 @@ static int bcm_proc_show(struct seq_file *m, void *v)
+ 	struct bcm_sock *bo = bcm_sk(sk);
+ 	struct bcm_op *op;
  
+-	seq_printf(m, ">>> socket %pK", sk->sk_socket);
+-	seq_printf(m, " / sk %pK", sk);
+-	seq_printf(m, " / bo %pK", bo);
++	seq_printf(m, ">>> sock inode %s", bo->procname);
+ 	seq_printf(m, " / dropped %lu", bo->dropped_usr_msgs);
+ 	seq_printf(m, " / bound %s", bcm_proc_getifname(net, ifname, bo->ifindex));
+ 	seq_printf(m, " <<<\n");
+@@ -1527,7 +1525,7 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
+ 						      op->can_id,
+ 						      REGMASK(op->can_id),
+ 						      bcm_rx_handler, op,
+-						      "bcm", sk);
++						      sock_i_ino(sk), sk);
+ 
+ 				/* keep a tracked reference so that a later
+ 				 * unregister can safely reach the device even
+@@ -1551,7 +1549,8 @@ static int bcm_rx_setup(struct bcm_msg_head *msg_head, struct msghdr *msg,
+ 		} else {
+ 			err = can_rx_register(sock_net(sk), NULL, op->can_id,
+ 					      REGMASK(op->can_id),
+-					      bcm_rx_handler, op, "bcm", sk);
++					      bcm_rx_handler, op,
++					      sock_i_ino(sk), sk);
+ 		}
+ 
+ 		if (err) {
+@@ -2073,8 +2072,9 @@ static int bcm_connect(struct socket *sock, struct sockaddr_unsized *uaddr, int
+ 
+ #if IS_ENABLED(CONFIG_PROC_FS)
+ 	if (net->can.bcmproc_dir) {
+-		/* unique socket address as filename */
+-		sprintf(bo->procname, "%llu", sock_i_ino(sk));
++		/* use unique socket inode number as filename */
++		snprintf(bo->procname, sizeof(bo->procname),
++			 "%llu", sock_i_ino(sk));
+ 		bo->bcm_proc_read = proc_create_net_single(bo->procname, 0644,
+ 						     net->can.bcmproc_dir,
+ 						     bcm_proc_show, sk);
+diff --git a/net/can/gw.c b/net/can/gw.c
+index 54bb5bd3242af..8a5327d8a00e8 100644
+--- a/net/can/gw.c
++++ b/net/can/gw.c
+@@ -580,7 +580,7 @@ static inline int cgw_register_filter(struct net *net, struct cgw_job *gwj)
+ {
+ 	return can_rx_register(net, gwj->src.dev, gwj->ccgw.filter.can_id,
+ 			       gwj->ccgw.filter.can_mask, can_can_gw_rcv,
+-			       gwj, "gw", NULL);
++			       gwj, 0, NULL);
+ }
+ 
+ static inline void cgw_unregister_filter(struct net *net, struct cgw_job *gwj)
+diff --git a/net/can/isotp.c b/net/can/isotp.c
+index 163519cf6596e..642fec500af9d 100644
+--- a/net/can/isotp.c
++++ b/net/can/isotp.c
+@@ -1651,13 +1651,13 @@ static int isotp_bind(struct socket *sock, struct sockaddr_unsized *uaddr, int l
+ 
+ 	/* register for echo skb's first (no echo traffic at this point) */
+ 	err = can_rx_register(net, dev, tx_id, SINGLE_MASK(tx_id),
+-			      isotp_rcv_echo, sk, "isotpe", sk);
++			      isotp_rcv_echo, sk, sock_i_ino(sk), sk);
+ 	if (err)
+ 		goto out_put_dev;
+ 
+ 	if (isotp_register_rxid(so)) {
+ 		err = can_rx_register(net, dev, rx_id, SINGLE_MASK(rx_id),
+-				      isotp_rcv, sk, "isotp", sk);
++				      isotp_rcv, sk, sock_i_ino(sk), sk);
+ 		if (err) {
+ 			/* unregister echo skb subscription */
+ 			can_rx_unregister(net, dev, tx_id, SINGLE_MASK(tx_id),
+diff --git a/net/can/j1939/main.c b/net/can/j1939/main.c
+index 5e5e6c228f225..d9384cf0e356f 100644
+--- a/net/can/j1939/main.c
++++ b/net/can/j1939/main.c
+@@ -184,7 +184,7 @@ static int j1939_can_rx_register(struct j1939_priv *priv)
+ 
+ 	j1939_priv_get(priv);
+ 	ret = can_rx_register(dev_net(ndev), ndev, J1939_CAN_ID, J1939_CAN_MASK,
+-			      j1939_can_recv, priv, "j1939", NULL);
++			      j1939_can_recv, priv, 0, NULL);
+ 	if (ret < 0) {
+ 		j1939_priv_put(priv);
+ 		return ret;
+diff --git a/net/can/proc.c b/net/can/proc.c
+index fb144d2adc35d..b7496d2a37cd1 100644
+--- a/net/can/proc.c
++++ b/net/can/proc.c
+@@ -204,26 +204,32 @@ static void can_print_rcvlist(struct seq_file *m, struct hlist_head *rx_list,
+ 	struct receiver *r;
+ 
+ 	hlist_for_each_entry_rcu(r, rx_list, list) {
++		char symcheck[4];
+ 		char *fmt = (r->can_id & CAN_EFF_FLAG)?
+-			"   %-5s  %08x  %08x  %pK  %pK  %8ld  %s\n" :
+-			"   %-5s     %03x    %08x  %pK  %pK  %8ld  %s\n";
++			"  %6s  %08x  %08x  %8ld  %10llu" :
++			"  %6s     %03x    %08x  %8ld  %10llu";
+ 
+ 		seq_printf(m, fmt, DNAME(dev), r->can_id, r->mask,
+-			   r->func, r->data, atomic_long_read(&r->matches),
+-			   r->ident);
++			   atomic_long_read(&r->matches), r->ino);
++
++		/* %ps falls back to the raw text address when the symbol
++		 * can not be resolved (KALLSYMS=n, stripped module symbols)
++		 */
++		snprintf(symcheck, sizeof(symcheck), "%ps", r->func);
++		if (strncmp(symcheck, "0x", 2))
++			seq_printf(m, "  %ps\n", r->func);
++		else
++			seq_puts(m, "  (unknown)\n");
+ 	}
+ }
+ 
+ static void can_print_recv_banner(struct seq_file *m)
+ {
+ 	/*
+-	 *                  can1.  00000000  00000000  00000000
+-	 *                 .......          0  tp20
++	 *    device   can_id   can_mask   matches  sock_inode  function
++	 *     vcan0     000    00000000         0       43798  raw_rcv [can_raw]
+ 	 */
+-	if (IS_ENABLED(CONFIG_64BIT))
+-		seq_puts(m, "  device   can_id   can_mask      function          userdata       matches  ident\n");
+-	else
+-		seq_puts(m, "  device   can_id   can_mask  function  userdata   matches  ident\n");
++	seq_puts(m, "  device   can_id   can_mask   matches  sock_inode  function\n");
+ }
+ 
+ static int can_stats_proc_show(struct seq_file *m, void *v)
+diff --git a/net/can/raw.c b/net/can/raw.c
+index a6d9c9dc7709d..b69eaadc5e93a 100644
+--- a/net/can/raw.c
++++ b/net/can/raw.c
+@@ -229,7 +229,7 @@ static int raw_enable_filters(struct net *net, struct net_device *dev,
+ 		cond_resched();
+ 		err = can_rx_register(net, dev, filter[i].can_id,
+ 				      filter[i].can_mask,
+-				      raw_rcv, sk, "raw", sk);
++				      raw_rcv, sk, sock_i_ino(sk), sk);
+ 		if (err) {
+ 			/* clean up successfully registered filters */
+ 			while (--i >= 0)
+@@ -250,7 +250,7 @@ static int raw_enable_errfilter(struct net *net, struct net_device *dev,
+ 
+ 	if (err_mask)
+ 		err = can_rx_register(net, dev, 0, err_mask | CAN_ERR_FLAG,
+-				      raw_rcv, sk, "raw", sk);
++				      raw_rcv, sk, sock_i_ino(sk), sk);
+ 
+ 	return err;
+ }
+-- 
+2.53.0
+
