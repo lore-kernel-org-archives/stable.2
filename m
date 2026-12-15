@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347066;
-	b=zD0u3ZovK+wvFhtfRkx1I2AGA5Yahn3WsOWt5Z8oP6hFLOkNzhad3sJKg6xPnBL35FDY
-	 kMn+AFy9vR7OWxyz6ynVp2m3PMY9ZDOnKoVMm4cWGv+wVTUirJb5acLuPu0FehSJqRGsA
-	 WGSEdOkuC/7l+f3T4O9nLQXhCE8Hq/N3Ly/Sf6uZ10BKfifNz8uPuukkJppsVUS4jSZn0
-	 QgGi1wL/B8IXX2+NmJJs/5ul9/a2fmLWqzvMIOQzBXadWIlHS7l8N3uf6pvJn5grRMjvZ
-	 LzaxK4kLJqFr5TWz8MCadzmatoWy70DEvq0GZE+2wUGNa7yfAp7pBGUeLrZw0jZj87A==
+	t=1797347069;
+	b=eud8LtTE8QScv+q1iEw91qun0jSTXjrdfW+JuoiokdIGvDNLJ/nmLrlGx5EGXALOjWza
+	 +QFitfFEQwjwjiakL1myhpBlXmFiGv5Wr2AFeo7bsRyT+tdVCfu3bza+s/l7Xipa+g8Lo
+	 S/MT1+9m3pzBztTMzVxX+mGX/gQoueAx1f8TeVLB6/Mp9XKVPPCaJLkeQDQoLwxiNNdgi
+	 rB2KIGsQhYTZJYBik+pC9cs/IQ9ldSp/fc1mhcEThb35Gfq15RXnT45UktvEkHDA1PQoY
+	 9hSi5T8qRtFuGQ53VGvLyD0d0LfuqCYanXFA6aC4GIqsibA13b12fzb8f4XKRV4qCzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347069;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=81nMvzjlAk60ybP4OXGZuAw23lMv3wimHLiyLy73AwU=;
-	b=OtmWoHUQ1779SsjiH+e6Ua6jJCHHEZSa5PNGmOYIsDY4DuCy0nGOCy2PFzf832+n5hCd
-	 JQqR2p3Sdu38UxyjQTl8hxVGeVq96nl9o9ykvzuKN5zq7cKiQYJ/e1VzFAWfwVCK0tfHy
-	 jbpiDE7owldnaRQL/4nRSiOhJcDbaiTpE1SraR+18LBoe3SxrBILAUYNi/yGnTnnoneSZ
-	 J2pbtxI+fGtfcTuVa6+I1IvJJ4qNM/evRM+aqA+0gxz/I+ddgPkjcLyiHqmlg4hJ9aLKc
-	 aWoUz+YHCeNoknOR7r0w2z8AviSYFr1/YnOmGq7VCCEzj90mN2NMQF72nW+Qjhq1qHQ==
+	bh=ztZ5BwsR5N9wTnTsKjnOiMGva5Xu5TPGqyjYCT3ITyQ=;
+	b=1KDJXWOtiJbfLJfCRHU0BBIQ1uk3cs83ml+KS9vnvGf8n9lZOwwxoKRazLUZsiS0JNP/
+	 +rt75gT7QUYvvyKgFfdTA3feeO/VhSa3rggI2c4mN3BndzPgPwI+uYNUIFLRI/Kz4wgTM
+	 iewl5NgCS+iYGG8OK0YoIJoAxygmqJvy/VwisDBf34AOGUxlOeiUe8MzY0RqmFLzgjR0O
+	 88ksjYijBPvP68WJkIac0LVnro6Ld7yUtA0tRyA/1zCjkrrdkytwRqS8COIss3T4r9SPd
+	 eDgTk727aI+mKaWr4kga0M59h50hox2xW9IG8pISRBl6uxKMneI3JJcAWVvGFLbtrsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="N4Qix/L9";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z49E+waM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FC85606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 388D0606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=N4Qix/L9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C32CB1F00936;
-	Tue, 15 Dec 2026 15:04:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=z49E+waM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9641F00936;
+	Tue, 15 Dec 2026 15:04:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797347066;
-	bh=81nMvzjlAk60ybP4OXGZuAw23lMv3wimHLiyLy73AwU=;
+	s=korg; t=1797347069;
+	bh=ztZ5BwsR5N9wTnTsKjnOiMGva5Xu5TPGqyjYCT3ITyQ=;
 	h=Subject:To:Cc:From:Date;
-	b=N4Qix/L9bFDiPciK2pmpC2JfE/Y32k3l4cAsjU2JAiI33QMKACogmN97T8HtxaZeD
-	 vWmGTXoKncwGGojE+vDH6t4qSRLB+BwRh5rQA9BX1rOkc7/nqMfZjNHs7VIoRt3e0D
-	 9116aDE+GA3P7seR6mqvT705B61wElTVDm1alWMo=
-Subject: FAILED: patch "[PATCH] drm/i915/gem: Count mapped pages in a folio" failed to apply to 7.3-stable tree
+	b=z49E+waMpRBKbJ05JEc+4IN3Sj1Mvx71GR8+q9iHbqdPy2DrlT4cCdPKHzLLNLtSR
+	 49+GVJTIBh0QYRWsV19PtFo65cSWuBEje03wrmuZNpxBh1ch/m3UClzr5ZXT5NKpDa
+	 VCTtoeDVdBMxBP34YKG4pt/J1DxUuqCXoygGWsTQ=
+Subject: FAILED: patch "[PATCH] drm/i915/gem: Count mapped pages in a folio" failed to apply to 6.6-stable tree
 To: krzysztof.karas@intel.com,andi.shyti@linux.intel.com,janusz.krzysztofik@linux.intel.com,joonas.lahtinen@linux.intel.com,sebastian.brzezinka@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:56:16 +0100
-Message-ID: <2026121516-appear-slashed-4526@gregkh>
+Date: Tue, 15 Dec 2026 15:56:17 +0100
+Message-ID: <2026121517-charity-bobsled-3ebe@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 30a4416d49b0e0f37e92e05dad150d3b5d079f32
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121516-appear-slashed-4526@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121517-charity-bobsled-3ebe@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
