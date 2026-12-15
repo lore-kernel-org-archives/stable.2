@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350551;
-	b=O8t/td4BTS6Hs8DuKAeJtfIzMBj8gVGARzB0270V8yeCtX4kpwjntNmrmDeiZEGknnek
-	 k61oKs9X/OGU5jHXPfx3p9El/QXOl+tfd7icAQ5hQX4rMmDfB7K9/e5b2xn9J0h2T4mpv
-	 mQauECmXsjEohQ3uzSoUG5oZRI4gOmkRcep1EWaq+A15YWf1xCurVibWmD1vT5AVaQ+Z0
-	 P0d3mVX3++3SVhrF2DzWTX5/TbFaA3skEQR/eVXo3EVZjzJUaqUNgEIdmNWzaLYspMNTM
-	 cEPjMur69q2ByuCi7MnlMcZcNeK+4MB5GZRwLb/vO+/sJxUJE6gdUG4vSzn/Wfdl/6Q==
+	t=1797350554;
+	b=A1YVEY0T8/P36vF+RTFvc5vY4dGv/q9XZ93TNIeXnOoSUVo4kzE5NxOtppRXa6nssjxE
+	 K4wH6uSt16X1W+ZIee/Vrx2ydInir5PXIOf0rLksknC+pZT1wmVCnyUs3MBRQww1OOcQt
+	 eDyfq6P8iKYyLuKoew1St5db0d+u8E+Kw+ZG+xdZZKpoF5qb2RVXJE5uGA0UKc8DYX1PO
+	 84dShpl2TNs4NyRU5NqY39h/Qa+kjYx9Xgh3p9YT4Ul966NsQfLl0YAM1NEoKhdEK2zAl
+	 7XVi4/kgm+UVhgJ/wX3fN350yow5Pifzbhb5/r5i/gg6aKmSjw+mGQqm+WltM7LV4FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350554;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=589HjmnQykebBpVl8y/LutQeXUI7NKmd/xYu3RtuTeU=;
-	b=mPN4aY9vec/CobW+C/OXcJPauj1vNhDsLEgOvPTMfD3dnHrzl7JX2WzQEy8B0h9fbqCx
-	 1VQ6vdYeCyJ6cBgUmF8Crroesj2ANPlGsq6b4KxGf+tYAXl5dIiWp/fQTZo6tzvatz9mr
-	 EZpjpMNyk2TF4gZYd6RFdmymu4Hsxk/P4/t6q1JFpY2mSxTRfv7KAwtU5eOlIEJoKL8dy
-	 wLSqhEGdWRg9lpn9OKTbDu/EyNW+5NaOrDljZ1PW4Z4y6FG5+/v5WnR5q7GEOduN4zSEh
-	 e1RYhFFcPJ65OWD8QmMbpAU1AvicQIj1LHox/miUcl75sSPgI1HCcVAs0tnjrgxXHcA==
+	bh=f2p2o6PzY31Z7NQLs+Aqtlp5fhDIukijIQnfTakdFD0=;
+	b=5ZOD9t1XTW3zcb3SQQbCXqdyhcNuEDHh+IjsXB7zWEbMLDcRCyKHaGlnx3HQVPzDoo9g
+	 fFdYdvwMJ7AVuexl0Y0pDu8sT/4sYLFGL7LOL5tHeYs7dQtzFtOUbf1AdDuUkH5SpQceP
+	 Kb9oQ9w487gXXlwjpQN51oc3inUhUU1sTt2m8WuSRs05S/+M38ZB6lvYtHVQp7wuHDSZm
+	 Aoo9jzwrLOTdkgMZ2TiVM3KrgaRAvYiyfcMJq4rGVRRKrSdkmMcUNj/FJdUqM2BOAQEzq
+	 F5wprb0Ck4cJCYXMml/+niBd8c1a5v4bNertV0XcSYAs+mWU7mHvvY94Bw/J5hRJ1GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yF3niWAO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wHXh4DMT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30CB606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766D9606A329
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yF3niWAO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 144781F00936;
-	Tue, 15 Dec 2026 16:02:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wHXh4DMT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB94B1F00936;
+	Tue, 15 Dec 2026 16:02:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350551;
-	bh=589HjmnQykebBpVl8y/LutQeXUI7NKmd/xYu3RtuTeU=;
+	s=korg; t=1797350554;
+	bh=f2p2o6PzY31Z7NQLs+Aqtlp5fhDIukijIQnfTakdFD0=;
 	h=Subject:To:Cc:From:Date;
-	b=yF3niWAOgcwKC5udj1yhlqWS4aNoYttqnphA2Z/tShQitFx+nCOCedV/lBvZCTVS1
-	 37cDd25Gd5nmJQRWd65c0WKC1bjL3ffanCi0u2+1JKmA2DPjBjM0GNGg8vsBcqkglp
-	 fzkpMDRn3f49vUH9RzmEivHQwQgditgKW2JmUJHc=
-Subject: FAILED: patch "[PATCH] fuse: don't truncate under a shared inode lock in" failed to apply to 6.1-stable tree
+	b=wHXh4DMT4+a6HZ3nwLL9b+3rTFUSvj061bisR+aTNgqrQep9vHiwzSpWYtLnrq5J7
+	 auX+YyAK5qXL9A34Ixjlp6DUMSLi2rI0v735b2GlQC/KarXW+hSFasGfbTMVozXTSF
+	 jWq4rWl5KJYjChYbq8vhof4GisaWZabu1mj2TSW0=
+Subject: FAILED: patch "[PATCH] fuse: don't truncate under a shared inode lock in" failed to apply to 6.6-stable tree
 To: mszeredi@redhat.com,sashiko-bot@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 16:49:17 +0100
-Message-ID: <2026121517-gallantly-oozy-38a8@gregkh>
+Message-ID: <2026121517-captivity-gurgle-853b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 19a98978259e6b447d1eb2eaba35d897762b4ab5
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121517-gallantly-oozy-38a8@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121517-captivity-gurgle-853b@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
