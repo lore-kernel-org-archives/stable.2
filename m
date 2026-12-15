@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340974;
-	b=Y7GgJyeByfBW3JvXoUc+6rYN7Tc5yEHaFbghIERE1Z0eBHOPmegKolNPNKwNWYATCl+w
-	 EF9ErwI/SFAl9vmZ3oQQr9Laj4RHvJH0LtH1wU0M2RGCuCStJ4J/vGSg7WyixWlH8/dLB
-	 Dc5b6ViougaeWSnxMWhw+4jsE/hH8FoQ8hxNZKWCQg9814fYvpq7ofZwcV/+M8YGdsIlI
-	 qtKaCswSGel1aCc1CS2JvHhJwBVkH/+u8qy5N4DFAzViFpRCm/RYkI8zkiaocaeDzMOik
-	 lEX8E0yUeRnQqVcOkUuX6W8lJudtg2hw0utUzZlXvmN1G6xzFjDmO0CqnuZuXR2neUw==
+	t=1797340977;
+	b=5hQ6UqIICgMZslwk+hn//l9Vl+ne6yWuuztsvmEmGO7cWA2/1SGJ7bvVy4nnzMEBcAQ7
+	 9vaeaRhC43h3ksc3iv46ko4sIOueD9lwNuoYoxloq5hOOqQvNKsl/2Pwg5lu1mzZETuFv
+	 EZA435B8d29vhL+zAMt8AriYGuS9TSyGJrwvjRwDEEQYxJ+QirkEdOL1VmSdCYW+x//AK
+	 bHGFuIubJPOG49x5OvjJ63ABZeouXqs5znbHNO2Oqcq43CY3QVrFIXZSylIm0HHw+GMdr
+	 e5/Ul2VC9gn8XiJJR4nlQsMELwvfjud4Nn0qs7KNlGWd66BQ8nsZr/8bF4Q24BtIPNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340974;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340977;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sv4C9TYGddOIC3OjpD1QY9OiOWD4ADOdIHCh34TTOs4=;
-	b=KguU3LVGEzfKZxMQ6gnCiNJMzE9yb+9FRBtCMYPU6Ha25NOv+aIWQlTpjvBsyxFsN13y
-	 OVBErw4kWwzeAwsf622kFfjalvkALaZd2HSgfWTX1qAHevrIAnjTnrecER9s7qlqpKNK0
-	 E3akwUQJHVfXkbipNA0x7tPPxEpKa/gac/aswsuPjOAeAD5QLDn0KG2xZGaWMZGTuTWsK
-	 OeMW+4pK5VNlXgzgVoh9XZ0fyCtabN1XusKhnl3SHfGUTYnvCdp1ZIcg/l7ZXcDU4oyDo
-	 jLf7pS0/FGTrJvxuQmg5YlhthucaO3yWYSv33PIEi42Yr/YffOjD4HKOs1MJQCLUhCg==
+	bh=a0FwpX7005ETk2Bb7Plc9Tlghz3vQ9C4DmNqs+9PURw=;
+	b=GvDnbIGhWABoBCNldWGuvJ0rTiqsD7PCDk6yXazDdLiT10MPwQfXeupYJPIo+8Fu5ML3
+	 e82i/o8KCfvY9b40A/+mKmRRoDZrJTT+Jec8JVoHdbOfU7TWS4DL+4Zjo5Qe4DYxLMGqE
+	 Y54Xxw8o2MT8eBntQwrFzYEWRYiNPGHeqblcUk3sI6fusveQpgRhWb8TsKqGCuGZFzppt
+	 fQ4c6M2SFHi1lxQ+9u35YBPOt7PDI73QwJII3wxlaW5vVxffnVUPdAYIy2q4jpTZ0wXCM
+	 bsxIlm9I5MIV7Za6fNrVDljEc4aOxGQescLpcjl8X7ZC3iZ1rexhrkUJWQevyR289KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ntjnDMSn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fwJYDFJ6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58318606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:22:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50E98606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:22:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ntjnDMSn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC1E41F00936;
-	Tue, 15 Dec 2026 13:22:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fwJYDFJ6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D4B11F00936;
+	Tue, 15 Dec 2026 13:22:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340974;
-	bh=sv4C9TYGddOIC3OjpD1QY9OiOWD4ADOdIHCh34TTOs4=;
+	s=korg; t=1797340976;
+	bh=a0FwpX7005ETk2Bb7Plc9Tlghz3vQ9C4DmNqs+9PURw=;
 	h=Subject:To:Cc:From:Date;
-	b=ntjnDMSnqzSZkVvS7TLVzDlCCsmiombSqFBjg5jCPJYJjOhqn5tXv+xs2fGNlPIK5
-	 AO/nRKTjDCHtYyTIS/8qDhWZNkAWy9OCIFx5J0mN4VzxcmMYGYcVLg26CkY4xp50VE
-	 vIxkYMMWOucbLqeUPCZv1cWsr5Zvtxpe2JZFW9r4=
-Subject: FAILED: patch "[PATCH] hwmon: (pmbus/max34440): Do not treat ASCII MFR_REVISION as" failed to apply to 6.12-stable tree
+	b=fwJYDFJ6gIRUoVQB58ToIcaRiu9gP6H/gwxaSGQUFJOeVOj5pqcstcE0Sfc05Xkc3
+	 pOVf0GDOTxWYw/zJiclv2mGs0BNt4SO4L9MP3Pq/8qjI0SObZrE6Y+yNaRZ2fkXxzn
+	 4IYPaJ1aPKXJgMBhuM479dz4CAEBOAUbcep2Ky7k=
+Subject: FAILED: patch "[PATCH] hwmon: (pmbus/max34440): Do not treat ASCII MFR_REVISION as" failed to apply to 6.1-stable tree
 To: william@wkennington.com,linux@roeck-us.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:18:44 +0100
-Message-ID: <2026121544-uneatable-activity-59cd@gregkh>
+Date: Tue, 15 Dec 2026 14:18:45 +0100
+Message-ID: <2026121545-bonus-impose-8bf1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 11815f8f5b3200e209d495e796b0d600110bab53
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121544-uneatable-activity-59cd@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121545-bonus-impose-8bf1@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
