@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343756;
-	b=p4q7PPUDYoCLCGtQLkGujqsDKq2OYNQBuNjf4bYdhgAsyvZL3errntnQ8QQfqQH0h9Ie
-	 +lKiqWSC2VSkShEeaagn8WP/la2Bt0IpdcpuYPO5OUdvAHt60LRKlnM3amB0jdDcXJMDe
-	 A/Heu+6IS4btmKHRUsH620QvC9MbfbFsqogI5bExOpqFgohwVKmAEKqbWsyfMiCFyT3Wv
-	 bNHTQ7dsO91BEJ3lTUZ21Fg7YejFoaQv7Q6WzIaBP7gf6Vm1emqUm1XBLkKA+07Cwtoij
-	 QL88os6rppWXfWfWJCU96Kg+r1rRDVE/ux+28ysRpMCfUl9m1B2BOVJ/20Ssu/QBheg==
+	t=1797343759;
+	b=LpUYfLnQuypSqZSeyC7aS4YM4Z5ujoM7rc6Y8JKVRwQKC6DVrqsnBrgpGoM9Awk7FFRC
+	 UbK1L6xnCKILVompgOmbkYabfi19er4zP+I5gj7tcQ9RiQdAxIDjDwUdC1BdxEWecyN6Y
+	 3I8N9zE6nIfrPdSuDxHy+4hagQVtx2vnZnV6OqMtVXO0X9YiFDKugLm37IyEL8JnPwmyM
+	 F5cOj6eIAZXU3ANVrWFuqxSYiIiZ43TH5JiIyrV+9RwykQCBkgbMQjmKF3TJL99IxTaEI
+	 ndIlhsv2TjgXav3EdvcgVOA0aQiXm00XY83PQQKkvKvZyBCIkkIDM3Bxdc5L+DuR/WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343756;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343759;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=nH+9VfHojtp8PbkRFvKv2W4XvNDbGdtO0+1xMQm4M9c=;
-	b=4+GqN+lssg1Gex2iRKErpHT8e9PooCcRl4aY0l0Vs7wv3xLy8+R0KrZbYejO2O4zZGgf
-	 UguPgsyqXujZel9E4AqVBjUgG07LF1vwiFa8shTqNRCxtAWJacnTH0skckFVwRTmy6ndN
-	 GH2QSzhXCFzaIzIfURTMIa7wbn3uX9kb5WwS4M4eL8vBu4Q9NnGxje5YsAhVSRHIQA1qD
-	 LRx746A1Ni9Bfk+FK0rzpIkQSPHIxMxYnnkDMX9V0WYjEdNeR8urJarA7HTlgdrLwZutR
-	 olUcwO/xmUNB2Ua7ihyRF7lkG7VaKbkXHKCBPxY4B+fX10zre66uQFnaVM944ieyJow==
+	bh=z6Rzp/HyetjRWA/aREM5WMibPHQkgVR3yAEVtcWs2CU=;
+	b=M9CWNLjS+pzj/QXrHIX9mbM884wsElBdSq1xH8yg5NZ1+gnq3MIG93MQ9t3RIzNlKeUA
+	 c2u2UNjJuShRmeUw/E4iXbUN3HQVz0BbpxnKWCkciNtmWE46KryarncTFTCsBEvid9CTG
+	 ysYDD0TeZNdvbLZmjp6iWD4XE4bFeWttPNwpobB7CHhxwCDyBu8dCgDDs11b2PdIAiEhJ
+	 xcjSvzx4TWQDTf4hbLxECHun4Ta3h26EFKJLv3lrgw5gdYncDooZ5x4SLTsy9aa5fW/JP
+	 uyDN3aAHHT/UvC+igFuInKkP0KZj0L2PcrHTrvjzICMUs+jbKQkfDzwafn7BQu32wfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="a/fAsKmS";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aWLkXQar;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39B2E606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:09:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D41606A331
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:09:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a/fAsKmS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DA621F00936;
-	Tue, 15 Dec 2026 14:09:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aWLkXQar
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A0F51F01569;
+	Tue, 15 Dec 2026 14:09:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797343756;
-	bh=nH+9VfHojtp8PbkRFvKv2W4XvNDbGdtO0+1xMQm4M9c=;
+	s=korg; t=1797343759;
+	bh=z6Rzp/HyetjRWA/aREM5WMibPHQkgVR3yAEVtcWs2CU=;
 	h=Subject:To:Cc:From:Date;
-	b=a/fAsKmSI5Ca03LhqPTVE+jGClx4yVPqH7KElAph2MZj40ifHanynH3d2nDAUjsbN
-	 FddJZM0PHpH/SQXdiyJySNZ4kDfU9ORx7PclE2fynKo+ObfRtakOLKkRTZ6MFl+NFd
-	 Du2BToFBhkLLbjuWnQlk9K+2bp8CWHKkzYRyLg6c=
-Subject: FAILED: patch "[PATCH] gpiolib: cdev: don't sleep in the SRCU read section in read()" failed to apply to 6.1-stable tree
+	b=aWLkXQarBIxpIKnwfKFqUg1kDwKzKzej0eN/LTZDapNCocUvCwisnslCkyYQt0ks+
+	 u2ogqsBHii6gU6Gt671NWeIT33tZ4T9YSYyBFSqe50azj75hamonRe0GRmX/PFRyno
+	 2soIRlCboQbddR88U15Lr5NbVUyYu9wPhU2e/RiY=
+Subject: FAILED: patch "[PATCH] gpiolib: let the character device free its IRQs first on chip" failed to apply to 6.18-stable tree
 To: aambrozewicz@nvidia.com,bartosz.golaszewski@oss.qualcomm.com,warthog618@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:01:02 +0100
-Message-ID: <2026121502-pushover-baggage-0e0f@gregkh>
+Date: Tue, 15 Dec 2026 15:02:14 +0100
+Message-ID: <2026121514-multiply-wildfowl-24a1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x a3a1dbaf7460ad69d3c8d01d42832411531bc4d8
+git cherry-pick -x 93552fdc4a400ed2742f57502c42439a4b7da293
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121502-pushover-baggage-0e0f@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121514-multiply-wildfowl-24a1@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,148 +79,217 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From a3a1dbaf7460ad69d3c8d01d42832411531bc4d8 Mon Sep 17 00:00:00 2001
+From 93552fdc4a400ed2742f57502c42439a4b7da293 Mon Sep 17 00:00:00 2001
 From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Date: Tue, 24 Nov 2026 11:20:35 +0200
-Subject: [PATCH] gpiolib: cdev: don't sleep in the SRCU read section in read()
+Date: Tue, 24 Nov 2026 11:20:38 +0200
+Subject: [PATCH] gpiolib: let the character device free its IRQs first on chip
+ removal
 
-linereq_read(), lineevent_read() and lineinfo_watch_read() stay in the
-gdev->srcu read section while they sleep waiting for an event, so
-gpiochip_remove() blocks in synchronize_srcu() until an event arrives
-or the reader is signalled. The device lock is held meanwhile, which
-also blocks device_shutdown():
+gpiochip_remove() force-frees the remaining IRQs, removes the irqchip,
+and only then calls the notifier on which the character device frees
+its IRQs. It may then free an IRQ it no longer owns, after its mapping
+was disposed of and the number reused, or from a release racing
+gpiod_free_irqs() and gpiochip_irqchip_remove(). free_irq() then warns
+"Trying to free already-free IRQ" or uses a disposed descriptor.
 
-  task:init state:D stack:0 pid:1 tgid:1 ppid:0
-  Call Trace:
-   __synchronize_srcu
-   gpiochip_remove
-   devres_release_all
-   device_release_driver_internal
-   platform_device_unregister
-   gpio_sim_device_deactivate
+Herve Codina first proposed calling the notifier earlier [1]. Call it
+after the chip pointer is cleared and SRCU synchronized, when no ioctl
+can request IRQs, then free the rest. The release paths now free their
+IRQs before unregistering, under the lock the callback takes
+(config_mutex, or a new mutex for v1 line events). Initialise
+config_mutex on allocation: linereq_free() takes it, also on
+linereq_create()'s error returns.
 
-Check the chip in a scoped SRCU section only; nothing after the check
-dereferences it. End the wait once the chip is gone, and return -ENODEV
-if there is no event to report.
+IRQs left requested by in-kernel users are now freed after the chip
+pointer is cleared, when gpiod_*() calls fail.
 
-Reproduced with gpio-sim: setting "live" to 0 hangs while a reader is
-blocked in read() on a line request; with this change, the write
-returns at once and read() fails with -ENODEV.
+Reproduced with a test chip on the hierarchical irqchip: both races
+warned in 30 of 30 cycles; with this change, none.
 
-Fixes: bdbbae241a04 ("gpiolib: protect the GPIO device against being dropped while in use by user-space")
+Link: https://lore.kernel.org/all/20240227113426.253232-1-herve.codina@bootlin.com/ [1]
+Fixes: ec8b6f55b981 ("gpio: free irqs that are still requested when the chip is being removed")
 Cc: stable@vger.kernel.org
-Reviewed-by: Kent Gibson <warthog618@gmail.com>
 Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Link: https://patch.msgid.link/20261124-gpiolib-chip-removal-v8-4-aambrozewicz@nvidia.com
+Reviewed-by: Kent Gibson <warthog618@gmail.com>
+Link: https://patch.msgid.link/20261124-gpiolib-chip-removal-v8-7-aambrozewicz@nvidia.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
 diff --git a/drivers/gpio/gpiolib-cdev.c b/drivers/gpio/gpiolib-cdev.c
-index e6d41a8aba70..f2da4f2646bc 100644
+index d829f7d00b5e..ceecce572a52 100644
 --- a/drivers/gpio/gpiolib-cdev.c
 +++ b/drivers/gpio/gpiolib-cdev.c
-@@ -1508,6 +1508,20 @@ static __poll_t linereq_poll(struct file *file,
- 	return events;
+@@ -1590,19 +1590,25 @@ static void linereq_free(struct linereq *lr)
+ {
+ 	unsigned int i;
+ 
++	/*
++	 * Stop edge detection while still registered for the notification, so
++	 * that gpiochip_remove() does not get past it until the IRQs are freed.
++	 */
++	scoped_guard(mutex, &lr->config_mutex) {
++		for (i = 0; i < lr->num_lines; i++)
++			edge_detector_stop(&lr->lines[i]);
++	}
++
+ 	if (lr->device_unregistered_nb.notifier_call)
+ 		blocking_notifier_chain_unregister(&lr->gdev->device_notifier,
+ 						   &lr->device_unregistered_nb);
+ 
+-	for (i = 0; i < lr->num_lines; i++) {
+-		if (lr->lines[i].desc) {
+-			edge_detector_stop(&lr->lines[i]);
+-			gpiod_free(lr->lines[i].desc);
+-		}
+-	}
++	for (i = 0; i < lr->num_lines; i++)
++		gpiod_free(lr->lines[i].desc);
+ 	kfifo_free(&lr->events);
+ 	kfree(lr->label);
+ 	gpio_device_put(lr->gdev);
++	mutex_destroy(&lr->config_mutex);
+ 	kvfree(lr);
  }
  
-+/*
-+ * For the read() paths, which must not stay in the SRCU read section while
-+ * sleeping: that would stall gpiochip_remove() until an event arrives.
-+ */
-+static int gpiodev_check_chip(struct gpio_device *gdev)
-+{
-+	guard(srcu)(&gdev->srcu);
-+
-+	if (!rcu_access_pointer(gdev->chip))
-+		return -ENODEV;
-+
-+	return 0;
-+}
-+
- static ssize_t linereq_read(struct file *file, char __user *buf,
- 			    size_t count, loff_t *f_ps)
+@@ -1673,6 +1679,7 @@ static int linereq_create(struct gpio_device *gdev, void __user *ip)
+ 	if (!lr)
+ 		return -ENOMEM;
+ 	lr->num_lines = ulr.num_lines;
++	mutex_init(&lr->config_mutex);
+ 
+ 	lr->gdev = gpio_device_get(gdev);
+ 
+@@ -1690,7 +1697,6 @@ static int linereq_create(struct gpio_device *gdev, void __user *ip)
+ 			return -ENOMEM;
+ 	}
+ 
+-	mutex_init(&lr->config_mutex);
+ 	init_waitqueue_head(&lr->wait);
+ 	INIT_KFIFO(lr->events);
+ 	lr->event_buffer_size = ulr.event_buffer_size;
+@@ -1790,6 +1796,7 @@ static int linereq_create(struct gpio_device *gdev, void __user *ip)
+  * @eflags: the event flags this line was requested with
+  * @irq: the interrupt that trigger in response to events on this GPIO
+  * @irq_label: the name @irq was requested with
++ * @irq_lock: serializes freeing @irq on release and on chip removal
+  * @wait: wait queue that handles blocking reads of events
+  * @device_unregistered_nb: notifier block for receiving gdev unregister events
+  * @events: KFIFO for the GPIO events
+@@ -1804,6 +1811,8 @@ struct lineevent_state {
+ 	u32 eflags;
+ 	int irq;
+ 	char *irq_label;
++	/* release vs. chip removal notifier */
++	struct mutex irq_lock;
+ 	wait_queue_head_t wait;
+ 	struct notifier_block device_unregistered_nb;
+ 	DECLARE_KFIFO(events, struct gpioevent_data, 16);
+@@ -1839,8 +1848,10 @@ static int lineevent_unregistered_notify(struct notifier_block *nb,
+ 	struct lineevent_state *le = container_of(nb, struct lineevent_state,
+ 						  device_unregistered_nb);
+ 
+-	free_line_irq(le->irq, le, &le->irq_label);
+-	le->irq = 0;
++	scoped_guard(mutex, &le->irq_lock) {
++		free_line_irq(le->irq, le, &le->irq_label);
++		le->irq = 0;
++	}
+ 
+ 	wake_up_poll(&le->wait, EPOLLIN | EPOLLERR);
+ 
+@@ -1920,14 +1931,18 @@ static ssize_t lineevent_read(struct file *file, char __user *buf,
+ 
+ static void lineevent_free(struct lineevent_state *le)
  {
-@@ -1516,10 +1530,9 @@ static ssize_t linereq_read(struct file *file, char __user *buf,
- 	ssize_t bytes_read = 0;
- 	int ret;
++	scoped_guard(mutex, &le->irq_lock) {
++		free_line_irq(le->irq, le, &le->irq_label);
++		le->irq = 0;
++	}
+ 	if (le->device_unregistered_nb.notifier_call)
+ 		blocking_notifier_chain_unregister(&le->gdev->device_notifier,
+ 						   &le->device_unregistered_nb);
+-	free_line_irq(le->irq, le, &le->irq_label);
+ 	if (le->desc)
+ 		gpiod_free(le->desc);
+ 	kfree(le->label);
+ 	gpio_device_put(le->gdev);
++	mutex_destroy(&le->irq_lock);
+ 	kfree(le);
+ }
  
--	guard(srcu)(&lr->gdev->srcu);
--
--	if (!rcu_access_pointer(lr->gdev->chip))
--		return -ENODEV;
-+	ret = gpiodev_check_chip(lr->gdev);
-+	if (ret)
-+		return ret;
+@@ -2101,6 +2116,7 @@ static int lineevent_create(struct gpio_device *gdev, void __user *ip)
+ 	le = kzalloc_obj(*le);
+ 	if (!le)
+ 		return -ENOMEM;
++	mutex_init(&le->irq_lock);
+ 	le->gdev = gpio_device_get(gdev);
  
- 	if (count < sizeof(le))
- 		return -EINVAL;
-@@ -1534,9 +1547,12 @@ static ssize_t linereq_read(struct file *file, char __user *buf,
- 					return -EAGAIN;
+ 	if (eventreq.consumer_label[0] != '\0') {
+@@ -2836,5 +2852,4 @@ int gpiolib_cdev_register(struct gpio_chip *gc, dev_t devt)
+ void gpiolib_cdev_unregister(struct gpio_device *gdev)
+ {
+ 	cdev_device_del(&gdev->chrdev, &gdev->dev);
+-	blocking_notifier_call_chain(&gdev->device_notifier, 0, NULL);
+ }
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index 9832f755312f..e0ba17a73c4b 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -854,11 +854,22 @@ bool gpiochip_line_is_valid(const struct gpio_chip *gc,
+ }
+ EXPORT_SYMBOL_GPL(gpiochip_line_is_valid);
  
- 				ret = wait_event_interruptible_locked(lr->wait,
--						!kfifo_is_empty(&lr->events));
-+						!kfifo_is_empty(&lr->events) ||
-+						!rcu_access_pointer(lr->gdev->chip));
- 				if (ret)
- 					return ret;
-+				if (kfifo_is_empty(&lr->events))
-+					return -ENODEV;
- 			}
+-static void gpiod_free_irqs(struct gpio_desc *desc)
++static void gpiod_free_irqs(struct gpio_chip *gc, struct gpio_desc *desc)
+ {
+-	int irq = gpiod_to_irq(desc);
+-	struct irq_desc *irqd = irq_to_desc(irq);
++	struct irq_desc *irqd;
+ 	void *cookie;
++	int irq;
++
++	/* Called with gdev->chip already NULL, so gpiod_to_irq() can't be used. */
++	if (!gc->to_irq)
++		return;
++	irq = gc->to_irq(gc, gpiod_hwgpio(desc));
++	if (irq <= 0)
++		return;
++
++	irqd = irq_to_desc(irq);
++	if (!irqd)
++		return;
  
- 			if (kfifo_out(&lr->events, &le, 1) != 1) {
-@@ -1831,10 +1847,9 @@ static ssize_t lineevent_read(struct file *file, char __user *buf,
- 	ssize_t ge_size;
- 	int ret;
+ 	for (;;) {
+ 		/*
+@@ -890,7 +901,7 @@ static void gpiochip_free_remaining_irqs(struct gpio_chip *gc)
+ 	struct gpio_desc *desc;
  
--	guard(srcu)(&le->gdev->srcu);
--
--	if (!rcu_access_pointer(le->gdev->chip))
--		return -ENODEV;
-+	ret = gpiodev_check_chip(le->gdev);
-+	if (ret)
-+		return ret;
+ 	for_each_gpio_desc_with_flag(gc, desc, GPIOD_FLAG_USED_AS_IRQ)
+-		gpiod_free_irqs(desc);
++		gpiod_free_irqs(gc, desc);
+ }
  
- 	/*
- 	 * When compatible system call is being used the struct gpioevent_data,
-@@ -1862,9 +1877,12 @@ static ssize_t lineevent_read(struct file *file, char __user *buf,
- 					return -EAGAIN;
+ static void gpiodev_release(struct device *dev)
+@@ -1439,7 +1450,6 @@ void gpiochip_remove(struct gpio_chip *gc)
+ 	/* FIXME: should the legacy sysfs handling be moved to gpio_device? */
+ 	gpiochip_sysfs_unregister(gc);
+ 	gpiochip_free_hogs(gc);
+-	gpiochip_free_remaining_irqs(gc);
  
- 				ret = wait_event_interruptible_locked(le->wait,
--						!kfifo_is_empty(&le->events));
-+						!kfifo_is_empty(&le->events) ||
-+						!rcu_access_pointer(le->gdev->chip));
- 				if (ret)
- 					return ret;
-+				if (kfifo_is_empty(&le->events))
-+					return -ENODEV;
- 			}
- 
- 			if (kfifo_out(&le->events, &ge, 1) != 1) {
-@@ -2608,10 +2626,9 @@ static ssize_t lineinfo_watch_read(struct file *file, char __user *buf,
- 	int ret;
- 	size_t event_size;
- 
--	guard(srcu)(&cdev->gdev->srcu);
--
--	if (!rcu_access_pointer(cdev->gdev->chip))
--		return -ENODEV;
-+	ret = gpiodev_check_chip(cdev->gdev);
-+	if (ret)
-+		return ret;
- 
- #ifndef CONFIG_GPIO_CDEV_V1
- 	event_size = sizeof(struct gpio_v2_line_info_changed);
-@@ -2629,9 +2646,12 @@ static ssize_t lineinfo_watch_read(struct file *file, char __user *buf,
- 					return -EAGAIN;
- 
- 				ret = wait_event_interruptible_locked(cdev->wait,
--						!kfifo_is_empty(&cdev->events));
-+						!kfifo_is_empty(&cdev->events) ||
-+						!rcu_access_pointer(cdev->gdev->chip));
- 				if (ret)
- 					return ret;
-+				if (kfifo_is_empty(&cdev->events))
-+					return -ENODEV;
- 			}
- #ifdef CONFIG_GPIO_CDEV_V1
- 			/* must be after kfifo check so watch_abi_version is set */
+ 	scoped_guard(mutex, &gpio_devices_lock)
+ 		list_del_rcu(&gdev->list);
+@@ -1448,6 +1458,14 @@ void gpiochip_remove(struct gpio_chip *gc)
+ 	/* Numb the device, cancelling all outstanding operations */
+ 	rcu_assign_pointer(gdev->chip, NULL);
+ 	synchronize_srcu(&gdev->srcu);
++
++	/*
++	 * No new interrupts can be requested through the character device now.
++	 * Have it free the ones it holds before forcibly freeing the rest, and
++	 * both before the irqchip and its mappings go away.
++	 */
++	blocking_notifier_call_chain(&gdev->device_notifier, 0, NULL);
++	gpiochip_free_remaining_irqs(gc);
+ 	gpio_device_teardown_shared(gdev);
+ 	gpiochip_irqchip_remove(gc);
+ 	acpi_gpiochip_remove(gc);
 
