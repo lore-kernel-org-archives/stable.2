@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350453;
-	b=oFkQPtTkbvTc7kKiyUgNQyKf0q0sVBF+GOpBhfg2V7TkYgiFciOPqgeuqHfI/lic5EBh
-	 mGNQiKanaZgD+lYxIW/6qBi/duZd2HBW4WHDYRCo82Efp3Zr+Qe/W0n1IVa20WsUCyx0V
-	 TK9hhsor5BxEWip2YIJtL1CEH99FDySrdtF7gUsIbjTi4BUFHoRF00xPRNPr2gFRcjxWr
-	 ZXLQNHY1Dq3sobwiVf6cbB6lFWKQfAQAkaglV6dQQcW+C7MOS3Op4E0kvpJJl1M0BcRDR
-	 K/kdjakyexpjbIeljnt1zz1DaJTrF3ULHk6zj5PEyUjvvVq59od9Ul+rI7oOWkLz5Lw==
+	t=1797350455;
+	b=cMyu/T4S7o8BD0cxw+lj6CBp50oYFZ15QkO4xLVKYBnZ/hqFfLF1b6pcBAOPrzpC0KmO
+	 yfrRnYzRQEIzntYBRRqG4uF0rLKhxrGETkIZQq44m848DtCYEHV3SGhEoRVtVrHNovh5/
+	 jss3QjKYtJEfCWsHL6x0+wYbsbbZPFLWoxHUtXiqEvtEqE2wvDseVq0+Y6hGaUJ6L4zqR
+	 kSlSSKXOJc6gGVdcnNrZleB8+qioo6vslZPdezNK1q16NZcPuVI6FlZfAFPv9BRN8lKQj
+	 /3JNt4y8EZOOProm4yj7X2dCtKazCqdAECrINJzDC3yhtsHKkL7lMPVCA6kV1P59ULA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350455;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=0p1BE6G2tQR/v2njioKtMitgwfj2RTGo0V5NW5bAfNk=;
-	b=xlcvuWSAl2Cdre68W2vn8O6rnVM5+7CuixWqGjrOf6AxDZocoEk4Wu5Fjr1PI9ACYfao
-	 Ga3HzeWMOzQZt5vx6wOX70xqBSiHOm34Di1WkEccpxCogb76b7Nvns/zh+q3x/2dMMlUi
-	 xiRN/ALrArdPN537ymesA/flAPYZHmjvv4TGD1cAoLZnOOrSbS+Gpy/m3VOKB1EJic1WQ
-	 pPsmo+v5wQTRQaDvLCIQHzlGzM/7iXxEB8qgYfZSHPAFe/Q6MLRp6/tU9dFytKzjqv9Tq
-	 f4egm879NvvgwvXkfx6TSl7dzoQN4vXV0uuyg0jM9mj7IiAh+206/YcxcJlO3Yy0CPg==
+	bh=pRJeakOjovsSMBxvjw/3cZLdf8elhnz6RroEaxU+RDc=;
+	b=dhaRCqtnhVg546EF6+FYlYC/uEvDHenTK1slqqeZRpETAq/UCQWLGp51CDr5/4JEAbwP
+	 W3iBPuxFYiU4Phn1Uh76pM/o00AQ6cT9xhpzJGF6rFHhF0Ga8JoOh9VajVqnwjxrrRakp
+	 47YNBQZLSO3gSWkLEMLWuE4ZtDHmFOKhCfaIbWkBQEdz0TVaCgY5phoVIx4WQtRl9pN+t
+	 UXjn0kMH2KsolPfUX8Cf5rp/ccWuG3ngFIFarYWEU2o9LmGhLzCUbzPSzw3aR+hTf6J+m
+	 zhG/wVJfRQZB8rNtCxzYs/psxdxs1ttWx1xc4xh15pLZo4NquZaxYUuuVwDTqLkHRTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JOHWuMA9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QVG7vpdr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A981606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:00:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D043B606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:00:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JOHWuMA9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 577331F01564;
-	Tue, 15 Dec 2026 16:00:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QVG7vpdr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BE161F00936;
+	Tue, 15 Dec 2026 16:00:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350452;
-	bh=0p1BE6G2tQR/v2njioKtMitgwfj2RTGo0V5NW5bAfNk=;
+	s=korg; t=1797350455;
+	bh=pRJeakOjovsSMBxvjw/3cZLdf8elhnz6RroEaxU+RDc=;
 	h=Subject:To:Cc:From:Date;
-	b=JOHWuMA9LlwwrmCgvvyFPocUEAEkT7JD5+DL6sBSeBv70v3NBt0ymjks+unGaJMEn
-	 t66GLYHtVLM1Xo65PukgZeLA74rDTxqj666klcdoVxqX6yQxbQdUDS9bNLuwBFNJw2
-	 Ggp9N3/6oov5M0z9RA+lMWhoINRk9ABI9Fl/K4Go=
-Subject: FAILED: patch "[PATCH] thermal: sysfs: take the zone lock in the tzp attribute" failed to apply to 6.18-stable tree
+	b=QVG7vpdroME6F6TYdWO9yr8iOipyCU2YADojkLJclrbZEGE02QxR64/kv1P2SN7lH
+	 /vE5hno3X/8lcJzbVSrMWHl71gs7UkUT+JyAT7W8ymUihRXo8MbPBpMgIpLz0wA+XP
+	 zgiT6Zj3Vs4vAhu+uHToWbCEW5KgsRso/8yTvRC8=
+Subject: FAILED: patch "[PATCH] thermal: sysfs: take the zone lock in the tzp attribute" failed to apply to 6.12-stable tree
 To: yuz08559@gmail.com,rafael.j.wysocki@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:43:27 +0100
-Message-ID: <2026121527-gathering-cultural-9256@gregkh>
+Date: Tue, 15 Dec 2026 16:43:28 +0100
+Message-ID: <2026121528-quarterly-outshine-89a5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 52424a7805a05286743a5e9cb2dfe6548480b4af
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121527-gathering-cultural-9256@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121528-quarterly-outshine-89a5@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
