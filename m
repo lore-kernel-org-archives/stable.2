@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340455;
-	b=DJI1c7BjKdPE3zYr0B6R4MXMbuTb6jW6gQocBjx8vEI3TsuSsINJBVC7H3t7KeZTFJYJ
-	 ZvVxjFb5Ooq5i3hWZhzUD4b0Wg+tGxViMfi0epwg/+tp6gTQ1LdFv+y8l4c+wZSmfl7EU
-	 4V0PP5hV8cOqwVtfEdQwKb8h8jLqRc8RTONBZZnUHR/DWerRGrlnLveQlysAruuG6kmZI
-	 acfkbRJo3O3qo5OvBFORJqOCCQNyO/V7LdFfL39IFgswloIbnPnUk59l9ntrGxCYNGRut
-	 54hlTZ3pdUukO36PeUqJLAr6jikaiYzwqfW2oGTyPNYspFn6mayk/hFyv1gh4nVAjTw==
+	t=1797340458;
+	b=EZ2rHKHkH2PF+SkhHoltZANbKRvEpfa27dg623h5B05+v+gZS2DhXu7D2QETEzZQuCs5
+	 AkILazB0INNlKz8KHXHz+6+sE3y70mHrHBxfMheySZ3NJpBR9GX2PJe9pSgeMBQD7maKE
+	 Sz72WxcEHX66XLU+/6fxkCzBdlP/3VjAJ9GCUL19t6LF8cZtAkQY5xEoyeqZZ8HUxP+mY
+	 IbZNqER3tiHzFGItwU/C3pv/UrRmz/M/xE6S/LbKndFNS37526B8kyFMPwuTyletktw7g
+	 Dsy4E5erqz38ueId5STjrsKrpx56hDvOKyY0KMcEHmhUiEHieEBn0WtXns3A574tpGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340458;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ug2iWNz7TKoJjHq/QAKYiWLq0caOXg/ElMgYDL3PQfY=;
-	b=OkPTIlH5kxXYCCqv4Wfvek8FQZd+8Jw73Lu3oX5t/J84NYJE8Xf3Txuzj/ya4Zd+e4TU
-	 UuzfJcrc/s7cn1ghs2CszhMq3rA71ADUBIncKM0ZPmb0APczKxyKAdJjBTIzKvcq1EzEf
-	 jscAr4eLUBx4htG1mHYLiu6r7bM4eqriVu1Zww6Zb/Oz09cMdkmmjWaCdan3fQ1qfmXdv
-	 UYD8wJUDZsMlEWFflaMg1h83hhIVdPdBmd3n9WPO0QZ1b3XkOrLsJsqGDqPZnvLhZP7sX
-	 r/dH49j347sM9BL+Ay/7P+FaG1vZutNyyVPjxL+gM/2Vr2/zMBsiRPfqKzkHgp49Osw==
+	bh=6pMsxV49H1o+fkLqibB03I5WWtKR+BjLIzJSbOIfsEA=;
+	b=MMBmcDfZy4+8CBM0u9Rd0uDKFzlkj2o4i8cDN6wNue5j0Fm8qaAsN3A7p+g5t0lIgfD/
+	 8cgGL5SYjRLTHu1th6915UogAXw3VgoN+EaKeZY3chapUDpsgQr2SEzYQhq6IAW3hqSVM
+	 4YJLt/DzK8J/XOeXpPxTHWEVo3Jy09kM45j1WZzecBbVkh4iCfI4HbdclMqt8A4XElTqe
+	 kWqijUdpxAiaY3SDPXULDzgi79hyqcLRBjMa/teOrdf4iRmRmYtt1h+i9+TF539wXpD4C
+	 sNJ6wxApiSuOSGXvHJtR4xNsc1VkRP/XLCIC0rxGtRWCqOs4dEbAjmxErWoW0m+Mtsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xe+ENzT5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qq4FcbsV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A98D606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:14:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1936606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:14:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xe+ENzT5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 941421F00936;
-	Tue, 15 Dec 2026 13:14:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qq4FcbsV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D601F1F00936;
+	Tue, 15 Dec 2026 13:14:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340455;
-	bh=ug2iWNz7TKoJjHq/QAKYiWLq0caOXg/ElMgYDL3PQfY=;
+	s=korg; t=1797340458;
+	bh=6pMsxV49H1o+fkLqibB03I5WWtKR+BjLIzJSbOIfsEA=;
 	h=Subject:To:Cc:From:Date;
-	b=xe+ENzT5z8PEk/qPtaOb4XToZmgFzN9O4T/PDYSHP9SD6DOitXak+1VGIPVuBZT7w
-	 JspcSSupcM9IRzqpWsfUS+vwO8Cf1m8bRLMPSEvYrGfAieP9AqRaROYWlMYM4Y66w9
-	 GgWkThx8YLH4RvPAHyoJXJySQFTJm0Fw5vDQjmxw=
-Subject: FAILED: patch "[PATCH] psp: don't encapsulate ipv6 packets with extension headers" failed to apply to 6.18-stable tree
-To: toddfreed@meta.com,willemb@google.com
+	b=qq4FcbsVmr0AoKaKGmS893nOP5N1+FMaM0PtsvoPVo7IKzZID4NH+GhL9PG/AKBWM
+	 tOm+1KR/Gv1wSmwyzW13FYrWWBqPfqmJQ0rucoVEya4M8VKDuRWLOy/UOFMkyCd4wi
+	 swTtOFej2HCbOMNC0LRMRoBZslZcKrOe6EBanS8Q=
+Subject: FAILED: patch "[PATCH] gve: fix checksum state and gso_segs of HW-GRO packets" failed to apply to 6.18-stable tree
+To: nktgrg@google.com,edumazet@kernel.org,jordanrhee@google.com,joshwash@google.com,pabeni@redhat.com,pkaligineedi@google.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:09:10 +0100
-Message-ID: <2026121510-unsent-humility-01c3@gregkh>
+Date: Tue, 15 Dec 2026 14:09:27 +0100
+Message-ID: <2026121527-lego-unsubtly-f63f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x ad1ce01d218acbf1fea40c8d5e4abf6f2f57c452
+git cherry-pick -x bda3c8381653343f1b94d26853f531f30b3ddfc9
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121510-unsent-humility-01c3@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121527-lego-unsubtly-f63f@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,78 +79,193 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From ad1ce01d218acbf1fea40c8d5e4abf6f2f57c452 Mon Sep 17 00:00:00 2001
-From: Todd Freed <toddfreed@meta.com>
-Date: Mon, 23 Nov 2026 17:05:54 -0800
-Subject: [PATCH] psp: don't encapsulate ipv6 packets with extension headers
+From bda3c8381653343f1b94d26853f531f30b3ddfc9 Mon Sep 17 00:00:00 2001
+From: Ankit Garg <nktgrg@google.com>
+Date: Wed, 18 Nov 2026 13:20:45 -0800
+Subject: [PATCH] gve: fix checksum state and gso_segs of HW-GRO packets
 
-psp_dev_encapsulate() inserts the UDP+PSP headers at the transport
-header, rewrites the protocol of the fixed IP header to UDP, and writes
-TCP as the PSP next header. So TCP must directly follow the fixed
-header.
+With HW-GRO enabled, gve_rx_complete_rsc() turns a coalesced packet into
+a GSO skb by setting gso_size, gso_segs and gso_type, but leaves it
+CHECKSUM_UNNECESSARY with th->check as the device wrote it. Unlike
+tcp4_gro_complete() and tcp6_gro_complete() for a SW-GRO packet, it does
+not seed th->check with the TCP pseudo-header checksum or set
+CHECKSUM_PARTIAL.
 
-If the packet is an IPv6 packet with extension headers, UDP+PSP is
-placed after them, but the next header indicating the L4 protocol is on
-the last extension header in the chain, not in the fixed header.
-Therefore this produces a malformed packet.
+The GRO stack completes a HW-GRO skb itself only if it holds the skb for
+merging (since commit 5eddb24901ee ("gro: add support of (hw)gro packets
+to gro stack")). Otherwise the skb is delivered as is, e.g. with rx-gro
+off or for a packet that is flushed immediately (e.g. with PSH set). If
+such an skb is forwarded out of a TSO-capable device, netif_needs_gso()
+accepts it as CHECKSUM_UNNECESSARY and the device segments it with a
+bogus checksum seed, so every segment is dropped by the receiver. This
+blackholes forwarded TCP traffic on VMs acting as routers or NAT
+gateways and was observed on VMs in real use.
 
-In addition to being malformed, with mlx5 this kind of packet goes out
-unencrypted. Since the Tx association encodes intent to send encrypted
-packets, drop such packets instead.
+Fix it in a manner consistent with other drivers with HW-GRO: set the
+network and transport headers and, for packets whose checksum the device
+verified, seed th->check with the pseudo-header checksum and call
+tcp_gro_complete(), passing gso_segs through NAPI_GRO_CB(skb)->count.
+skb->data points at the Ethernet header on the napi_gro_frags() path and
+at the IP header on the header-split and copybreak paths, so account for
+that when setting the network header. Since the header layout now
+matters, tell IPv4 from IPv6 by the EtherType, as qede and bnx2x do,
+rather than by the packet type.
 
-A PSP TCP socket emits such packets if certain socket options are set on
-it (e.g. IPV6_DSTOPTS). Refusing the combination of such socket options
-with a PSP association would be helpful but is not implemented here.
-Since extension headers can also come from a route, the datapath check
-is needed anyway.
+The device only coalesces TCP directly over IPv4 or IPv6, without VLAN
+tags, IPv6 extension headers or encapsulation, so the IP header always
+follows the Ethernet header and the TCP header always follows the IP
+header. The IP and TCP header lengths are read from the packet, so check
+that the headers are in the linear part before using them, and drop the
+packet otherwise.
 
-The check also covers IPv4: the L4 protocol must be TCP, and the
-transport header must follow the IP header and its options. Packets of
-a PSP TCP socket always pass it.
+Also compute gso_segs from the TCP payload length. It was computed from
+skb->data_len, which is 0 for a packet that rx_copybreak copied whole
+into the linear part, leaving such packets with gso_segs 0 and a
+non-zero gso_size. Such small packets usually carry a single segment, so
+deliver a packet with at most one segment of payload as a non-GSO skb.
 
-Fixes: fc724515741a ("psp: provide encapsulation helper for drivers")
+Fixes: e637c244b954 ("gve: Advertise NETIF_F_GRO_HW instead of NETIF_F_LRO")
 Cc: stable@vger.kernel.org
-Signed-off-by: Todd Freed <toddfreed@meta.com>
-Link: https://patch.msgid.link/20261124010601.3995693-3-toddfreed@meta.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
+Reviewed-by: Jordan Rhee <jordanrhee@google.com>
+Reviewed-by: Praveen Kaligineedi <pkaligineedi@google.com>
+Signed-off-by: Ankit Garg <nktgrg@google.com>
+Signed-off-by: Joshua Washington <joshwash@google.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://patch.msgid.link/20261118212045.3575303-1-joshwash@google.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 
-diff --git a/net/psp/psp_main.c b/net/psp/psp_main.c
-index 273b010d2355..c071f507261b 100644
---- a/net/psp/psp_main.c
-+++ b/net/psp/psp_main.c
-@@ -245,6 +245,24 @@ static void psp_write_headers(struct net *net, struct sk_buff *skb, __be32 spi,
- 	memset(&psph->iv, 0, sizeof(psph->iv));
+diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+index 82ed5e48b00a..b4dbfb1ba39b 100644
+--- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
++++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+@@ -13,6 +13,7 @@
+ #include <linux/ipv6.h>
+ #include <linux/skbuff.h>
+ #include <linux/slab.h>
++#include <net/gro.h>
+ #include <net/ip6_checksum.h>
+ #include <net/ipv6.h>
+ #include <net/tcp.h>
+@@ -1000,13 +1001,34 @@ static int gve_rx_dqo(struct napi_struct *napi, struct gve_rx_ring *rx,
+ 	return -ENOMEM;
  }
  
-+/* UDP+PSP goes in at the transport header, the protocol of the fixed IP
-+ * header becomes UDP, and TCP the PSP next header: TCP must directly follow
-+ * the fixed header. It doesn't with IPv6 extension headers, whose last one
-+ * holds the L4 protocol.
++/* Prepare a HW-GRO packet the way tcp4/6_gro_complete() prepare a SW-GRO
++ * packet, so that it can be resegmented by GSO or TSO if it is forwarded:
++ * seed th->check with the TCP pseudo-header checksum and set CHECKSUM_PARTIAL.
 + */
-+static bool psp_dev_encap_ok(const struct sk_buff *skb)
++static void gve_rx_fixup_gro_checksum(struct sk_buff *skb)
 +{
-+	u32 network_len = skb_network_header_len(skb);
++	int len = skb->len - skb_transport_offset(skb);
++	struct tcphdr *th = tcp_hdr(skb);
 +
-+	if (skb->protocol == htons(ETH_P_IP))
-+		return ip_hdr(skb)->protocol == IPPROTO_TCP &&
-+		       network_len == ip_hdrlen(skb);
-+	if (skb->protocol == htons(ETH_P_IPV6))
-+		return ipv6_hdr(skb)->nexthdr == IPPROTO_TCP &&
-+		       network_len == sizeof(struct ipv6hdr);
-+	return false;
++	if (skb_shinfo(skb)->gso_type & SKB_GSO_TCPV4)
++		th->check = ~tcp_v4_check(len, ip_hdr(skb)->saddr,
++					  ip_hdr(skb)->daddr, 0);
++	else
++		th->check = ~tcp_v6_check(len, &ipv6_hdr(skb)->saddr,
++					  &ipv6_hdr(skb)->daddr, 0);
++
++	NAPI_GRO_CB(skb)->count = skb_shinfo(skb)->gso_segs;
++	tcp_gro_complete(skb);
 +}
 +
- /* Encapsulate a TCP packet with PSP by adding the UDP+PSP headers and filling
-  * them in.
-  */
-@@ -255,8 +273,7 @@ bool psp_dev_encapsulate(struct net *net, struct sk_buff *skb, __be32 spi,
- 	u32 ethr_len = skb_mac_header_len(skb);
- 	u32 bufflen = ethr_len + network_len;
+ static int gve_rx_complete_rsc(struct sk_buff *skb,
+ 			       const struct gve_rx_compl_desc_dqo *desc,
+ 			       struct gve_ptype ptype)
+ {
+ 	struct skb_shared_info *shinfo = skb_shinfo(skb);
+-	int rsc_segments, rsc_seg_len, hdr_len;
++	int rsc_seg_len, hdr_len, nhoff, thoff, gso_type, payload;
+ 	skb_frag_t *frag;
++	__be16 proto;
+ 	void *va;
  
--	if (skb->protocol != htons(ETH_P_IP) &&
--	    skb->protocol != htons(ETH_P_IPV6))
-+	if (!psp_dev_encap_ok(skb))
- 		return false;
+ 	/* HW-GRO only coalesces TCP. */
+@@ -1017,20 +1039,11 @@ static int gve_rx_complete_rsc(struct sk_buff *skb,
+ 	if (!rsc_seg_len)
+ 		return 0;
  
- 	if (skb_cow_head(skb, PSP_ENCAP_HLEN))
+-	switch (ptype.l3_type) {
+-	case GVE_L3_TYPE_IPV4:
+-		shinfo->gso_type = SKB_GSO_TCPV4;
+-		break;
+-	case GVE_L3_TYPE_IPV6:
+-		shinfo->gso_type = SKB_GSO_TCPV6;
+-		break;
+-	default:
+-		return -EINVAL;
+-	}
+-
+ 	if (skb_headlen(skb)) {
+-		/* With header-split, payload is in the non-linear part */
+-		rsc_segments = DIV_ROUND_UP(skb->data_len, rsc_seg_len);
++		/* With header-split or copybreak, eth_type_trans() has already
++		 * pulled the Ethernet header.
++		 */
++		nhoff = 0;
+ 	} else {
+ 		/* HW-GRO packets are guaranteed to have complete TCP/IP
+ 		 * headers in frag[0] when header-split is not enabled.
+@@ -1039,7 +1052,6 @@ static int gve_rx_complete_rsc(struct sk_buff *skb,
+ 		va = skb_frag_address(frag);
+ 		hdr_len =
+ 			eth_get_headlen(skb->dev, va, skb_frag_size(frag));
+-		rsc_segments = DIV_ROUND_UP(skb->len - hdr_len, rsc_seg_len);
+ 		skb_copy_to_linear_data(skb, va, hdr_len);
+ 		skb_frag_size_sub(frag, hdr_len);
+ 		/* Verify we didn't empty the fragment completely as that could
+@@ -1049,10 +1061,50 @@ static int gve_rx_complete_rsc(struct sk_buff *skb,
+ 		skb_frag_off_add(frag, hdr_len);
+ 		skb->data_len -= hdr_len;
+ 		skb->tail += hdr_len;
++		/* napi_gro_frags() pulls the Ethernet header later. */
++		nhoff = ETH_HLEN;
+ 	}
+-	shinfo->gso_size = rsc_seg_len;
+-	shinfo->gso_segs = rsc_segments;
+ 
++	/* The header lengths come from the packet, so make sure the headers are
++	 * in the linear part before reading them and writing th->check.
++	 */
++	if (unlikely(skb_headlen(skb) < nhoff + sizeof(struct iphdr)))
++		return -EINVAL;
++
++	skb_set_network_header(skb, nhoff);
++	proto = nhoff ? ((struct ethhdr *)skb->data)->h_proto : skb->protocol;
++	switch (proto) {
++	case htons(ETH_P_IP):
++		gso_type = SKB_GSO_TCPV4;
++		thoff = nhoff + ip_hdrlen(skb);
++		break;
++	case htons(ETH_P_IPV6):
++		gso_type = SKB_GSO_TCPV6;
++		thoff = nhoff + sizeof(struct ipv6hdr);
++		break;
++	default:
++		return -EINVAL;
++	}
++	if (unlikely(skb_headlen(skb) < thoff + sizeof(struct tcphdr)))
++		return -EINVAL;
++	skb_set_transport_header(skb, thoff);
++	if (unlikely(skb->len < thoff + tcp_hdrlen(skb)))
++		return -EINVAL;
++
++	/* With at most one segment of payload, this is not a GSO packet. */
++	payload = skb->len - thoff - tcp_hdrlen(skb);
++	if (payload <= rsc_seg_len)
++		return 0;
++
++	shinfo->gso_type = gso_type;
++	shinfo->gso_size = rsc_seg_len;
++	shinfo->gso_segs = DIV_ROUND_UP(payload, rsc_seg_len);
++
++	if (!IS_ENABLED(CONFIG_INET) ||
++	    unlikely(skb->ip_summed != CHECKSUM_UNNECESSARY))
++		return 0;
++
++	gve_rx_fixup_gro_checksum(skb);
+ 	return 0;
+ }
+ 
 
