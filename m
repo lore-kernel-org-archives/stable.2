@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350576;
-	b=zoK21OUSChA53xQsp04mlhxUElvAvwdbQ4NdCxXqCI5tFjlMKJlBeLHhHkE1fA8QoA40
-	 QoWt8DvxBNSEXReRGzCbP0A5pasm/2KEdIlECCl+e659XEyfxAkdeIcL8nzFowTA6MVnl
-	 vThj0k+X+jnrVcXNZuCWb2qhD7n/Gen6QfhrEj97Lbfoft2E0vGQXFryT01O5+7x8sJjQ
-	 HuVNtjtIkCNNDweG4XToBRWaDWBFtLDyJbGDI150nTTJhT3SPpCcXUdyFxq+Zwe2s969P
-	 EnH1V/8kHKXnWjuoxqKZxJrbys3glmJgpLfLy4Mgeyg3FVRlxFkykGRkhqI0rRx7PeQ==
+	t=1797350579;
+	b=Qt6jwu1Wf8B0gClhJOV0H0KViGqFR/8BXMaPd48HEPC8SXTvJnYMnNbGTfeoUudcLW+c
+	 JA//f3RwbumkrkKP10AmgqxrcDdAiob9CdHi1LI8PSAg/7a3Yl6zwuA7oPk0OW9nFGT47
+	 vHGk45Ohr+TMvcPAnGBWpOKOnJt6LL6sB37HDRN0Mwq9HqVW52stsymuSIq1F1LL2dQLD
+	 6JC6r6C0bRLBabd0SM6Mj0n6PlGC6XYV9PDg2kkUtAdxhp7kKa+rNTSrnzqgUv4VxOhov
+	 ZL/2US66PQqq+Th9l3z1kJSCEd5mH1G9LdqYcs8otsQqAtEFmmEeWIzdQ52eCVXgNkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350576;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350579;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=tXKpGravL8J1RB9Oa+qTc57HyszVzxoo8eOcWoshYys=;
-	b=US4OlxEox4HSDgqrx67whm33uf8kr4Pmzbrunb4utOHZJZMKc9mCDZKe5x/rpk1Mny5m
-	 e9ksF8x4OvJLUlezSPAaoO0RnSm6cKNSiWS6xGFsL0y4hR2hXGvirD47C9mKUbZmrDYbU
-	 5Cf9VAt8E6tbMCWSycKO5rMlZt2fTL1UhfvznfGqslBDdS90nC7oUJEYLRGUG2ymUkQV6
-	 ppXXOMQggrD6e1Ze24JttErBzw7buCTKPkfkHMg6sDX69VRwbcS4uJgNH4PUHyGFjGKRr
-	 xosPHtNSCLi16c0k2fx/nQawaYwImOsE4UqbLPW/koAj0uUZG5Uv/7A/JaK1ATH4C5w==
+	bh=n7/54hD1qdTt9wvBUkLzxUlPKVyrjmXyWicYh//ialI=;
+	b=ZLXAqtJvQuCF9wfSaobDtjl32azJp2uFzyQHJ5+cuVM2FWH3a+/PVjdIQ2lE/+54RG8G
+	 mbuPt+iO76nN1Mf26yFLArvMr4NhaeWHZ6h69buKiItAdv9GphXBkM2hVXlRMHLNtocAc
+	 iV5YAXvLro8m2UJjs5K92cMG8Tj0mDab2BVVTxlSSxBq1mbDvNXxkhqI+ETIu/eZB6tAD
+	 G4x1z25Y4XXmR+pgzSOT7+deV3iQZujjXsijir1yNJ8vkO441PqIFwPceynx/ubmhkfWJ
+	 1318hUxKcXQvphAIOXm9WUhburgPARC9p6i5qO871FG4WmJX6SgsthUaHwAAVut7Piw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vr1i2lxt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rrr9E29k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E7F606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7346D606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vr1i2lxt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF8BB1F01564;
-	Tue, 15 Dec 2026 16:02:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rrr9E29k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B43331F01564;
+	Tue, 15 Dec 2026 16:02:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350576;
-	bh=tXKpGravL8J1RB9Oa+qTc57HyszVzxoo8eOcWoshYys=;
+	s=korg; t=1797350579;
+	bh=n7/54hD1qdTt9wvBUkLzxUlPKVyrjmXyWicYh//ialI=;
 	h=Subject:To:Cc:From:Date;
-	b=Vr1i2lxtMySyiIpyfHS94UHYMufzRf8DuIJXxPT84PHdNeVimDBnATbQUKUfXAUVr
-	 J9S8eVhAdMfctMtT1I066Jokz99VRLHFq8l2zY8QSkOk4qPCI2y4fplhFlKb6uTWna
-	 Tys8JtyLwy84KrkoYO75oEgW3vX1cWxWM3A4ONUc=
-Subject: FAILED: patch "[PATCH] fuse: refuse kernel-internal files as passthrough backing" failed to apply to 6.12-stable tree
+	b=rrr9E29k4dxI74x9Sh9rd5MI99Rx+Zd3NaHLz0LlJ7Y4Bm4bbxYDlGYWWihGuiKwz
+	 H6UfPhmc3vIcjkpotiGLxB69jFOd4i27A+axnwr/YKxC3ksIuo9A2WeOdNUyyfeNl8
+	 3i1FOuBiVERjL+gjoR7ki6L1SSAQuU/hB1n9InDw=
+Subject: FAILED: patch "[PATCH] fuse: refuse kernel-internal files as passthrough backing" failed to apply to 6.18-stable tree
 To: amir73il@gmail.com,dmnk@google.com,ljs@kernel.org,mszeredi@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 16:49:52 +0100
-Message-ID: <2026121552-sixtieth-gathering-cb3a@gregkh>
+Message-ID: <2026121551-pushy-breeching-a085@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 22767ac8b0a55a17e2fa50ea463c2b14e78872d1
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121552-sixtieth-gathering-cb3a@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121551-pushy-breeching-a085@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
