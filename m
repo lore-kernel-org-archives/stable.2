@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373821;
-	b=QnxmV6RD0MwYAfP9PvmSH++p6CENk6fB/Gty2PVwoBr1W22FktFGAp2015wvz/TA3gBR
-	 AwXrKzGqewF2htPHB7Ex4xNSUxhbRpsFdxGSfwdm6kh3caD01aL6jshjplky0QPYEbLoa
-	 Or+/CyUbOFm/mIXcIuTe+HdAm2XqFl+kJUxiz2gjlMI1VvK4uEFN97PHhXVEwY+lvN8UL
-	 yNEiULxG0ybwsWGcnBVeYjvO5wD3PfWvIVTj8p1LRPYAmvZOntM10cb1VmEut8dQQWjHF
-	 3i76fDT1UwyxXhFbt5xvZ3QsNTnbQfXSGKArEnUyaqgwlaketOOQODkAw1fFa+Iw5rA==
+	t=1797373863;
+	b=uBma/6qt05jIIESAZuOEhNSMFvJKOo7DjGXsmV+8ehNL/APPAb6DXCIys3UXGYVMnVCy
+	 JqwKFwEclLIAq63Mqv3RmDZzLS/wIIdd0ybAXpSvpVBLK7gJ2DlNJ7sGAzFtx7bxlI7yr
+	 jeuVGl6yJV6rwI3AQowPf/RaA+Kyq+y9UfeWEBIIGUaAo3z1HwTqvUiPXU5aJVaEIWbUD
+	 aPGsS2etE7WT3rR0nZx63I5NVgujpi400C8O2QkVRhzfjzz/AtQt+yypUwvoX6EATnnnf
+	 T2ohAGGnbhN+JHP5flfrYUioIoNqnnzirVHzo4WiSOeuGwUzVAOXNR9BtotKIBZaqXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373863;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HQDM6I9ys7DxvmoTaAmJ8Z63lETMGR54jidK+O00U1M=;
-	b=zgqmOqbA3N3DkJy6UuWoUQf9YwdD+rmfuvhqJU/xfV1ZCJbn9bJrra2n62+fpYXrreVr
-	 TokfsuRXy4LplCtBJu3WuAtqJv/V0q0Z66BVEshuKjGhQKL6U11LBw4SgHYmUKv1NGpKQ
-	 5uUIfl618Yse9PYq3+HqIkLg1CZrwqPNt7nvccyiQUhJI76WjywukCHxTmEo7ASIB7UZ7
-	 6UTv9mq9tr4yjbNjZNA6ydPQ5KM6ACvANaKWzapKBuU/8PA12Q+wDyECz9ST4uwfspnfU
-	 xRafGfdqB2WLuL7RfUCcjEIVbjuGs5qY4eEkaGnPflCBl9BWz3lrxE9hkENBv1jmAzg==
+	bh=Efnu97Ufmq4LEIks71JEsQDZkkHOiQqhTfHwpQXxllA=;
+	b=vqMNyyixM/wc3H2sdNhrPTBfq+x4H8cKpA7nGhS/nMluJamtA3OfMVlsBCnMaL4m8Nk5
+	 +kAE3zFRc2CeAT7IMhRYksfTF8p9EKJWhtUf+xRp0+lghtDKupc/pjB1m6GBhDX2MPAH/
+	 LMXPitWWMnlECSq6OIlOddd6asf95kqopkzQdwyYGZsHPAlqJeaCjCUxTKQlzViOFoO21
+	 n1BwgeGxKsH2kgTjON4HGN9A56jH5NFtCwCiXOBZidFM7eDVgbNhFFFKRJhxwseMnfUgM
+	 F6OMh13V/7xuQgpLA4E51w4IOKLec3WgQ4u48F+z85AZ9v78f2irCOhmLmFRAfnEEyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xu4KX229;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YY8tsVRN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B85D606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 22:30:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BBD7606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 22:31:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xu4KX229
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22EFE1F00936;
-	Tue, 15 Dec 2026 22:30:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YY8tsVRN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BEFE1F00936;
+	Tue, 15 Dec 2026 22:31:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797373820;
-	bh=HQDM6I9ys7DxvmoTaAmJ8Z63lETMGR54jidK+O00U1M=;
+	s=k20260515; t=1797373863;
+	bh=Efnu97Ufmq4LEIks71JEsQDZkkHOiQqhTfHwpQXxllA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Xu4KX2296ppdYBBJFXbRdSbd/DDNAysnhqfThqnLaEZIf2CM2Dgu6PPbmEcjSlL+Y
-	 QM1AY3ePMaUdRKG0bApDCHS47uDDENL7CmERXCbPwGM23GzfVDC0WMH2SLgkGiOlP3
-	 uGjR3NjxdvJFLCM/+WVzF8Wljr3WWa0BubZLwJa3/5BCutWwcf65MV8hgBcBGP9QC5
-	 IP2RdjN01fcOGRnq2qgEYn5fCnWMSYhmP6TX1+9ZLKRHTdNnKMT+JTjZfh7GCEXuKp
-	 iCZBR4VZnD7+4hxhUKXwTsO114gLdIfHzP6gHHDr5s2sp6K15WSv09PIXOVux80Gw2
-	 kbW36LNKhEeQw==
+	b=YY8tsVRN4zG0cJYeEGtbclAu5ooaoFrUOAxGCs975tS4qSlo5ZGB7O1JAIgQSuN9m
+	 K8qh4mAykJEjzDVPAm/wroZQsHNVXTvEVWCw6iAvxAuKUyuJ+ch1XgYFCIE8z97BTx
+	 NDgejySwIvxTz6iYTStDv1eA3pir8TaU6TCggIQk2Gv0OqjlGLgDFbnbPdzZjTYJie
+	 uw1e0B21pdR4UjlkY0awEms0eEWOmSffRpxAMVbNLhE3HpqT0zLMa3zXEfI4q8MPra
+	 9sYS28RuqKo8PwvjZLrMfm0GbK5tfRe28BHFLqiTM1NK7fmx4YzhILj8DBhvoreDaU
+	 HzyWEfwgMu6sg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Adrian Ambrozewicz <aambrozewicz@nvidia.com>,
-	Kent Gibson <warthog618@gmail.com>,
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
 	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] gpiolib: let the character device free its IRQs first on chip removal
-Date: Tue, 15 Dec 2026 17:30:18 -0500
-Message-ID: <20261215222919.3330768-1-sashal@kernel.org>
+Subject: [PATCH 7.3.y] gpio: wm831x: Fix firmware node reference count underflow
+Date: Tue, 15 Dec 2026 17:31:01 -0500
+Message-ID: <20261215223044.3316572-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121516-unhitched-evacuee-de3a@gregkh>
-References: <2026121516-unhitched-evacuee-de3a@gregkh>
+In-Reply-To: <2026121535-unluckily-daughter-38d2@gregkh>
+References: <2026121535-unluckily-daughter-38d2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,223 +64,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-[ Upstream commit 93552fdc4a400ed2742f57502c42439a4b7da293 ]
+[ Upstream commit 6c1b116560b1173598d32418526df872fc77c861 ]
 
-gpiochip_remove() force-frees the remaining IRQs, removes the irqchip,
-and only then calls the notifier on which the character device frees
-its IRQs. It may then free an IRQ it no longer owns, after its mapping
-was disposed of and the number reused, or from a release racing
-gpiod_free_irqs() and gpiochip_irqchip_remove(). free_irq() then warns
-"Trying to free already-free IRQ" or uses a disposed descriptor.
+wm831x_gpio_probe() attaches the parent MFD device's firmware node to
+the child platform device using device_set_node() without taking a
+reference. On teardown, platform_device_release() drops a firmware node
+reference and removes any attached software node, underflowing the
+parent's reference count and prematurely tearing down a parent software
+node.
 
-Herve Codina first proposed calling the notifier earlier [1]. Call it
-after the chip pointer is cleared and SRCU synchronized, when no ioctl
-can request IRQs, then free the rest. The release paths now free their
-IRQs before unregistering, under the lock the callback takes
-(config_mutex, or a new mutex for v1 line events). Initialise
-config_mutex on allocation: linereq_free() takes it, also on
-linereq_create()'s error returns.
+Pass the parent device's firmware node directly via gpio_chip.fwnode
+while keeping the platform device as the GPIO chip parent. This avoids
+mutating the registered platform device during probe, preventing
+re-probe reference leaks and platform_device_set_fwnode() warnings on
+software or secondary nodes while remaining backportable to older stable
+kernels.
 
-IRQs left requested by in-kernel users are now freed after the chip
-pointer is cleared, when gpiod_*() calls fail.
-
-Reproduced with a test chip on the hierarchical irqchip: both races
-warned in 30 of 30 cycles; with this change, none.
-
-Link: https://lore.kernel.org/all/20240227113426.253232-1-herve.codina@bootlin.com/ [1]
-Fixes: ec8b6f55b981 ("gpio: free irqs that are still requested when the chip is being removed")
+Fixes: 6dbe6c07f94f ("gpio: Propagate firmware node from a parent device")
 Cc: stable@vger.kernel.org
-Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-Reviewed-by: Kent Gibson <warthog618@gmail.com>
-Link: https://patch.msgid.link/20261124-gpiolib-chip-removal-v8-7-aambrozewicz@nvidia.com
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Link: https://patch.msgid.link/20261202-gpio-arizona-fwnode-fix-v1-5-3899179bf9d1@gmail.com
 Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-[ sashal: Adapted IRQ cleanup to use the existing FLAG_USED_AS_IRQ and gpio_chip_hwgpio() names. ]
+[ sashal: Adjusted patch context to match the existing devm_kzalloc() call instead of devm_kzalloc_obj(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpio/gpiolib-cdev.c | 30 ++++++++++++++++++++++++------
- drivers/gpio/gpiolib.c      | 28 +++++++++++++++++++++++-----
- 2 files changed, 47 insertions(+), 11 deletions(-)
+ drivers/gpio/gpio-wm831x.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/drivers/gpio/gpiolib-cdev.c b/drivers/gpio/gpiolib-cdev.c
-index f8233bf0d8dac..f4fdb5dd70c98 100644
---- a/drivers/gpio/gpiolib-cdev.c
-+++ b/drivers/gpio/gpiolib-cdev.c
-@@ -1729,6 +1729,15 @@ static void linereq_free(struct linereq *lr)
- 	struct line *line;
- 	unsigned int i;
+diff --git a/drivers/gpio/gpio-wm831x.c b/drivers/gpio/gpio-wm831x.c
+index 489479d6f32b3..27fb4dd152899 100644
+--- a/drivers/gpio/gpio-wm831x.c
++++ b/drivers/gpio/gpio-wm831x.c
+@@ -265,8 +265,6 @@ static int wm831x_gpio_probe(struct platform_device *pdev)
+ 	struct wm831x_pdata *pdata = &wm831x->pdata;
+ 	struct wm831x_gpio *wm831x_gpio;
  
-+	/*
-+	 * Stop edge detection while still registered for the notification, so
-+	 * that gpiochip_remove() does not get past it until the IRQs are freed.
-+	 */
-+	scoped_guard(mutex, &lr->config_mutex) {
-+		for (i = 0; i < lr->num_lines; i++)
-+			edge_detector_stop(&lr->lines[i]);
-+	}
-+
- 	if (lr->device_unregistered_nb.notifier_call)
- 		blocking_notifier_chain_unregister(&lr->gdev->device_notifier,
- 						   &lr->device_unregistered_nb);
-@@ -1738,7 +1747,6 @@ static void linereq_free(struct linereq *lr)
- 		if (!line->desc)
- 			continue;
- 
--		edge_detector_stop(line);
- 		if (line_has_supinfo(line))
- 			supinfo_erase(line);
- 		gpiod_free(line->desc);
-@@ -1746,6 +1754,7 @@ static void linereq_free(struct linereq *lr)
- 	kfifo_free(&lr->events);
- 	kfree(lr->label);
- 	gpio_device_put(lr->gdev);
-+	mutex_destroy(&lr->config_mutex);
- 	kvfree(lr);
- }
- 
-@@ -1815,6 +1824,7 @@ static int linereq_create(struct gpio_device *gdev, void __user *ip)
- 	if (!lr)
- 		return -ENOMEM;
- 	lr->num_lines = ulr.num_lines;
-+	mutex_init(&lr->config_mutex);
- 
- 	lr->gdev = gpio_device_get(gdev);
- 
-@@ -1834,7 +1844,6 @@ static int linereq_create(struct gpio_device *gdev, void __user *ip)
- 		}
- 	}
- 
--	mutex_init(&lr->config_mutex);
- 	init_waitqueue_head(&lr->wait);
- 	INIT_KFIFO(lr->events);
- 	lr->event_buffer_size = ulr.event_buffer_size;
-@@ -1955,6 +1964,7 @@ static int linereq_create(struct gpio_device *gdev, void __user *ip)
-  * @eflags: the event flags this line was requested with
-  * @irq: the interrupt that trigger in response to events on this GPIO
-  * @irq_label: the name @irq was requested with
-+ * @irq_lock: serializes freeing @irq on release and on chip removal
-  * @wait: wait queue that handles blocking reads of events
-  * @device_unregistered_nb: notifier block for receiving gdev unregister events
-  * @events: KFIFO for the GPIO events
-@@ -1969,6 +1979,8 @@ struct lineevent_state {
- 	u32 eflags;
- 	int irq;
- 	char *irq_label;
-+	/* release vs. chip removal notifier */
-+	struct mutex irq_lock;
- 	wait_queue_head_t wait;
- 	struct notifier_block device_unregistered_nb;
- 	DECLARE_KFIFO(events, struct gpioevent_data, 16);
-@@ -2004,8 +2016,10 @@ static int lineevent_unregistered_notify(struct notifier_block *nb,
- 	struct lineevent_state *le = container_of(nb, struct lineevent_state,
- 						  device_unregistered_nb);
- 
--	free_line_irq(le->irq, le, &le->irq_label);
--	le->irq = 0;
-+	scoped_guard(mutex, &le->irq_lock) {
-+		free_line_irq(le->irq, le, &le->irq_label);
-+		le->irq = 0;
-+	}
- 
- 	wake_up_poll(&le->wait, EPOLLIN | EPOLLERR);
- 
-@@ -2085,14 +2099,18 @@ static ssize_t lineevent_read(struct file *file, char __user *buf,
- 
- static void lineevent_free(struct lineevent_state *le)
- {
-+	scoped_guard(mutex, &le->irq_lock) {
-+		free_line_irq(le->irq, le, &le->irq_label);
-+		le->irq = 0;
-+	}
- 	if (le->device_unregistered_nb.notifier_call)
- 		blocking_notifier_chain_unregister(&le->gdev->device_notifier,
- 						   &le->device_unregistered_nb);
--	free_line_irq(le->irq, le, &le->irq_label);
- 	if (le->desc)
- 		gpiod_free(le->desc);
- 	kfree(le->label);
- 	gpio_device_put(le->gdev);
-+	mutex_destroy(&le->irq_lock);
- 	kfree(le);
- }
- 
-@@ -2266,6 +2284,7 @@ static int lineevent_create(struct gpio_device *gdev, void __user *ip)
- 	le = kzalloc(sizeof(*le), GFP_KERNEL);
- 	if (!le)
- 		return -ENOMEM;
-+	mutex_init(&le->irq_lock);
- 	le->gdev = gpio_device_get(gdev);
- 
- 	if (eventreq.consumer_label[0] != '\0') {
-@@ -2958,5 +2977,4 @@ int gpiolib_cdev_register(struct gpio_device *gdev, dev_t devt)
- void gpiolib_cdev_unregister(struct gpio_device *gdev)
- {
- 	cdev_device_del(&gdev->chrdev, &gdev->dev);
--	blocking_notifier_call_chain(&gdev->device_notifier, 0, NULL);
- }
-diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
-index db00720032e3d..f88b6fd5cf1f4 100644
---- a/drivers/gpio/gpiolib.c
-+++ b/drivers/gpio/gpiolib.c
-@@ -716,11 +716,22 @@ bool gpiochip_line_is_valid(const struct gpio_chip *gc,
- }
- EXPORT_SYMBOL_GPL(gpiochip_line_is_valid);
- 
--static void gpiod_free_irqs(struct gpio_desc *desc)
-+static void gpiod_free_irqs(struct gpio_chip *gc, struct gpio_desc *desc)
- {
--	int irq = gpiod_to_irq(desc);
--	struct irq_desc *irqd = irq_to_desc(irq);
-+	struct irq_desc *irqd;
- 	void *cookie;
-+	int irq;
-+
-+	/* Called with gdev->chip already NULL, so gpiod_to_irq() can't be used. */
-+	if (!gc->to_irq)
-+		return;
-+	irq = gc->to_irq(gc, gpio_chip_hwgpio(desc));
-+	if (irq <= 0)
-+		return;
-+
-+	irqd = irq_to_desc(irq);
-+	if (!irqd)
-+		return;
- 
- 	for (;;) {
- 		/*
-@@ -752,7 +763,7 @@ static void gpiochip_free_remaining_irqs(struct gpio_chip *gc)
- 	struct gpio_desc *desc;
- 
- 	for_each_gpio_desc_with_flag(gc, desc, FLAG_USED_AS_IRQ)
--		gpiod_free_irqs(desc);
-+		gpiod_free_irqs(gc, desc);
- }
- 
- static void gpiodev_release(struct device *dev)
-@@ -1180,7 +1191,6 @@ void gpiochip_remove(struct gpio_chip *gc)
- 	/* FIXME: should the legacy sysfs handling be moved to gpio_device? */
- 	gpiochip_sysfs_unregister(gdev);
- 	gpiochip_free_hogs(gc);
--	gpiochip_free_remaining_irqs(gc);
- 
- 	scoped_guard(mutex, &gpio_devices_lock)
- 		list_del_rcu(&gdev->list);
-@@ -1189,6 +1199,14 @@ void gpiochip_remove(struct gpio_chip *gc)
- 	/* Numb the device, cancelling all outstanding operations */
- 	rcu_assign_pointer(gdev->chip, NULL);
- 	synchronize_srcu(&gdev->srcu);
-+
-+	/*
-+	 * No new interrupts can be requested through the character device now.
-+	 * Have it free the ones it holds before forcibly freeing the rest, and
-+	 * both before the irqchip and its mappings go away.
-+	 */
-+	blocking_notifier_call_chain(&gdev->device_notifier, 0, NULL);
-+	gpiochip_free_remaining_irqs(gc);
- 	gpiochip_irqchip_remove(gc);
- 	acpi_gpiochip_remove(gc);
- 	of_gpiochip_remove(gc);
+-	device_set_node(&pdev->dev, dev_fwnode(pdev->dev.parent));
+-
+ 	wm831x_gpio = devm_kzalloc(&pdev->dev, sizeof(*wm831x_gpio),
+ 				   GFP_KERNEL);
+ 	if (wm831x_gpio == NULL)
+@@ -276,6 +274,7 @@ static int wm831x_gpio_probe(struct platform_device *pdev)
+ 	wm831x_gpio->gpio_chip = template_chip;
+ 	wm831x_gpio->gpio_chip.ngpio = wm831x->num_gpio;
+ 	wm831x_gpio->gpio_chip.parent = &pdev->dev;
++	wm831x_gpio->gpio_chip.fwnode = dev_fwnode(pdev->dev.parent);
+ 	if (pdata && pdata->gpio_base)
+ 		wm831x_gpio->gpio_chip.base = pdata->gpio_base;
+ 	else
 -- 
 2.53.0
 
