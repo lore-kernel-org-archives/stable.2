@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376109;
-	b=ePKf8InldBhNRo8M5+MXjsQFdJHQlT8jc8KK+RUGCYKh1/91ZzdNlXCeSxzE/ZnqDRjj
-	 pTG9ubsYMX0oIYGMDhvI/ymqVjfpIJP3pRBH3qdftWyI8hrgyKUqrEepJxAqLKYYbRmYR
-	 fXYkqDgxOZtF8nGaq34cJ5TNRzG8JE5y0ZBUaL9SvkvZ0NqvdRcQg4ezdLMDAyv2KjvXc
-	 hye/cVZPvcw9REGE2PLRiH8Yj7vQuB48RgObNuysHCOfucysb3roHEVQIMgmpWbDs6GQ1
-	 UDWOFF9QNh+8fGAoRI4Le+wa7vdB7CEs1uH0wLVDv9aLD6Q3Rj0aBoswJuufoe5DmYA==
+	t=1797376110;
+	b=KxdzM4SiP0r4keaXbhXhn/Llr/3oL9reyq0UlTLgQpEpO4w0SKXfRBrD4E9hUvUg8DYR
+	 COxnzDSLkaOlLDHpThGP+/povrBLIccJAMMO7NVe8K1bpoAMHd/AF8hm0kzD7Qsh/6qKq
+	 VwPee4OqufF+ewHzrQ42PoQN083aFmqQ0tkYKYs6hmfkYKPX/eIHY+BsNkcT7JC5J9JHY
+	 EWXA21890Ke7Q+Cj1BpngTClz67QFMTRMRMYyA9L8ICB45rMN1KELs5YChvZc1usk2mgg
+	 32EHokEu3/hL+8KKA2lVKCN42LJoc5Uc3clirZhbLjGNQU/l6pz1UD2TOVoOI8AoSzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376110;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bIbpKjrXIaRjMagmIgBucof23+WjF4/5FbgdC/JS6Bs=;
-	b=b944KlcL+78IpfSFwlgJWBxwSnZsYmXtFwLq3wt1+socAOln2jIrGCVdzbk7l5rmErUA
-	 Qad+IlHCguy+vkiBCQK2C5f2I27OHZjD/vOmqkiC0AQdGRgqDPcdPWKGJP1mLtZUsgRZ1
-	 9IIrlqeWZ8bb2Drq12Uer9KkxaWAGz1NCi0f7sH5gFUkwArEi8MEdeiqYHh8l4jI0vXo6
-	 Lfi9iYGTg5EPbhQ0fgTpeLiWX3QkbAmVBoNaXH09tiFAF27KauHdvPuXXtTvS48c0wq2f
-	 DKcFxzU4SuhNLNXzKVviTqToAO8XMqV4Fd7q5qYuyxPpC8VpN3UcBKDrgDJ7Yzust+Q==
+	bh=cXy5siomUTP5DrkcUFSAxFF6x0DYlRDVxOYlG5ZT9D0=;
+	b=3dZeCHX28NSaRKVIcprkyYUtP1kFT7nDkJkrJRA6kJn3ODbghZq4aSuQ7z8ELi6vOgRx
+	 5Tp5c/qsx436lUsmAWGt7trc2XN7Eew2ePFxeBiW0TGoHDr2fImTTMAVmZO9ty7DVh9rU
+	 g1nvt58RBE5d1MWHsiyPiMQuh/ISk9r7XqwaZTpTJd2A3O2gR9slRyr6pWKeygce7uReB
+	 j6eQBdie6vvp2QHX69tSoGSoVAoGuYQH98QHQH0E3PuJ5ox75HPHN8apQg4frRUT8HeE0
+	 7oETxtt0iZCPF3KTPkwkZJfj3k6HV+x840MFuL4tk8kZs28r1kgccvvHOjxvYLfkSYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bt9J6l3Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQgW07JF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 695EF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2950606A31D
 	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:08:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bt9J6l3Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6068C1F01566;
-	Tue, 15 Dec 2026 23:08:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZQgW07JF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 421751F01567;
+	Tue, 15 Dec 2026 23:08:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797376109;
-	bh=bIbpKjrXIaRjMagmIgBucof23+WjF4/5FbgdC/JS6Bs=;
+	bh=cXy5siomUTP5DrkcUFSAxFF6x0DYlRDVxOYlG5ZT9D0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bt9J6l3QRleRKsvx3NlaQj9uygpDR3PRw5qDQmOUD6Rdh9c5nvTaft/IP/xfUN9Ff
-	 qAmVOHRoSU4Ln6JijQwWDW9HDyqGbmUfX/+Me96L6xPCvOPJ8viKIOHDNh5FH0TMKv
-	 xIOlsOeedLXYTIL9mG0lyoWlHHboPJDK3yvybKSj1FSVK+e7Hx9p3ZYWAgSa6Ynkaz
-	 BBoozBPswMoj+QTkX7pYfBo6SQ6Rr8bh7AoPgoripurF4Xf4siwCK0TZ6qsPxFIIUA
-	 vRmuLCcW8b5NSIaZrY/Dhh9VX/VFCFjizpP8FYauIqyUDaO2gGpqYZGuK+smQGcUOP
-	 OqVlkwBcwJJ7Q==
+	b=ZQgW07JFPsxVByeKbaT/kjZQryGDDx2SdZdO6WfxYShaCHUJiGyb77Eis+8roDCSJ
+	 50U//emxMbV1QzkCa9eRdMvOAriqc/f4Vr2v5ZUz4uSxqHgDCtX6exWW4aL+Qtjyu+
+	 rPErdmopmOCnCQVywRPGe6R1iRa5vwM30nu3PeUH0pkS4ZmoqmkQ/9HIDBO/1JwGUr
+	 WAomXZfrSzR81Ax3oiTEc/u6Q6zeNcqkfsUg6wb2COO5CzG2CBT4eJPzqIXTa/avdd
+	 KY38aM6TRWMe+hQjG3aKrnVpT6y7KQN2qCEmfz2ua3FsDpt7whiaVEdxJZMCQw4b3d
+	 UZxClT8TbF4WQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Zhu Lingshan <lingshan.zhu@amd.com>,
 	Felix Kuehling <felix.kuehling@amd.com>,
 	Alex Deucher <alexander.deucher@amd.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/4] amdkfd: mark the first kfd_process as the primary one
-Date: Tue, 15 Dec 2026 18:08:24 -0500
-Message-ID: <20261215230715.4005127-2-sashal@kernel.org>
+Subject: [PATCH 6.18.y 3/4] amdkfd: Introduce kfd_create_process_sysfs as a separate function
+Date: Tue, 15 Dec 2026 18:08:25 -0500
+Message-ID: <20261215230715.4005127-3-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215230715.4005127-1-sashal@kernel.org>
 References: <2026121544-knelt-subdued-3d2b@gregkh>
@@ -65,13 +65,15 @@ Content-Transfer-Encoding: 8bit
 
 From: Zhu Lingshan <lingshan.zhu@amd.com>
 
-[ Upstream commit 3272cd887f2bc27825a6c053ca174dbb6eabc636 ]
+[ Upstream commit 4cd255b9694647b784f085ae144b727b6ffdfbfc ]
 
-The first kfd_process is created through open(),
-this commit marks it as the primary kfd_process
-by assigning a primary id for its context_id.
+KFD creates sysfs entries for a kfd_process in
+function kfd_create_process when creating it.
 
-Only the primary process should register the mmu_notifier.
+This commit extracts the code creating sysfs
+entries to a separate function because it
+would be invoked in other code path like
+creating secondary kfd contexts (kfd_process).
 
 Signed-off-by: Zhu Lingshan <lingshan.zhu@amd.com>
 Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
@@ -79,89 +81,106 @@ Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
 Stable-dep-of: 389ce3e5088d ("drm/amdkfd: fix use-after-free in create_process() error path")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |  5 +++++
- drivers/gpu/drm/amd/amdkfd/kfd_process.c | 20 ++++++++++++--------
- 2 files changed, 17 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/amd/amdkfd/kfd_priv.h    |  1 +
+ drivers/gpu/drm/amd/amdkfd/kfd_process.c | 66 +++++++++++++++---------
+ 2 files changed, 42 insertions(+), 25 deletions(-)
 
 diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-index 18f57d6625a90..6b78f1abd623e 100644
+index 6b78f1abd623e..3ab18a8fb231b 100644
 --- a/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
 +++ b/drivers/gpu/drm/amd/amdkfd/kfd_priv.h
-@@ -1031,9 +1031,14 @@ struct kfd_process {
- 
- 	/* if gpu page fault sent to KFD */
- 	bool gpu_page_fault;
-+
-+	/*kfd context id */
-+	u16 context_id;
- };
- 
- #define KFD_PROCESS_TABLE_SIZE 8 /* bits: 256 entries */
-+#define KFD_CONTEXT_ID_PRIMARY	0xFFFF
-+
- extern DECLARE_HASHTABLE(kfd_processes_table, KFD_PROCESS_TABLE_SIZE);
- extern struct srcu_struct kfd_processes_srcu;
- 
+@@ -1070,6 +1070,7 @@ int kfd_process_create_wq(void);
+ void kfd_process_destroy_wq(void);
+ void kfd_cleanup_processes(void);
+ struct kfd_process *kfd_create_process(struct task_struct *thread);
++int kfd_create_process_sysfs(struct kfd_process *process);
+ struct kfd_process *kfd_get_process(const struct task_struct *task);
+ struct kfd_process *kfd_lookup_process_by_pasid(u32 pasid,
+ 						 struct kfd_process_device **pdd);
 diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_process.c b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-index a52030ed2003e..c76ddd5ce081d 100644
+index c76ddd5ce081d..f5606522b8b62 100644
 --- a/drivers/gpu/drm/amd/amdkfd/kfd_process.c
 +++ b/drivers/gpu/drm/amd/amdkfd/kfd_process.c
-@@ -68,7 +68,7 @@ static struct workqueue_struct *kfd_restore_wq;
- static struct kfd_process *find_process(const struct task_struct *thread,
- 					bool ref);
- static void kfd_process_ref_release(struct kref *ref);
--static struct kfd_process *create_process(const struct task_struct *thread);
-+static struct kfd_process *create_process(const struct task_struct *thread, bool primary);
+@@ -825,6 +825,44 @@ static void kfd_process_device_destroy_ib_mem(struct kfd_process_device *pdd)
+ 	kfd_process_free_gpuvm(qpd->ib_mem, pdd, &qpd->ib_kaddr);
+ }
  
- static void evict_process_worker(struct work_struct *work);
- static void restore_process_worker(struct work_struct *work);
-@@ -867,7 +867,7 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
- 	if (process) {
- 		pr_debug("Process already found\n");
- 	} else {
--		process = create_process(thread);
-+		process = create_process(thread, true);
- 		if (IS_ERR(process))
- 			goto out;
- 
-@@ -1514,7 +1514,7 @@ void kfd_process_set_trap_debug_flag(struct qcm_process_device *qpd,
-  * On return the kfd_process is fully operational and will be freed when the
-  * mm is released
-  */
--static struct kfd_process *create_process(const struct task_struct *thread)
-+static struct kfd_process *create_process(const struct task_struct *thread, bool primary)
++int kfd_create_process_sysfs(struct kfd_process *process)
++{
++	int ret;
++
++	if (process->kobj) {
++		pr_warn("kobject already exsists for the kfd_process\n");
++		return -EINVAL;
++	}
++
++	process->kobj = kfd_alloc_struct(process->kobj);
++	if (!process->kobj) {
++		pr_warn("Creating procfs kobject failed");
++		return -ENOMEM;
++	}
++	ret = kobject_init_and_add(process->kobj, &procfs_type,
++				   procfs.kobj, "%d",
++				   (int)process->lead_thread->pid);
++	if (ret) {
++		pr_warn("Creating procfs pid directory failed");
++		kobject_put(process->kobj);
++		return ret;
++	}
++
++	kfd_sysfs_create_file(process->kobj, &process->attr_pasid,
++			      "pasid");
++
++	process->kobj_queues = kobject_create_and_add("queues",
++						process->kobj);
++	if (!process->kobj_queues)
++		pr_warn("Creating KFD proc/queues folder failed");
++
++	kfd_procfs_add_sysfs_stats(process);
++	kfd_procfs_add_sysfs_files(process);
++	kfd_procfs_add_sysfs_counters(process);
++
++	return 0;
++}
++
+ struct kfd_process *kfd_create_process(struct task_struct *thread)
  {
  	struct kfd_process *process;
- 	struct mmu_notifier *mn;
-@@ -1530,6 +1530,7 @@ static struct kfd_process *create_process(const struct task_struct *thread)
- 	process->lead_thread = thread->group_leader;
- 	process->n_pdds = 0;
- 	process->queues_paused = false;
-+
- 	INIT_DELAYED_WORK(&process->eviction_work, evict_process_worker);
- 	INIT_DELAYED_WORK(&process->restore_work, restore_process_worker);
- 	process->last_restore_timestamp = get_jiffies_64();
-@@ -1573,12 +1574,15 @@ static struct kfd_process *create_process(const struct task_struct *thread)
- 	 * After this point, mmu_notifier_put will trigger the cleanup by
- 	 * dropping the last process reference in the free_notifier.
- 	 */
--	mn = mmu_notifier_get(&kfd_process_mmu_notifier_ops, process->mm);
--	if (IS_ERR(mn)) {
--		err = PTR_ERR(mn);
--		goto err_register_notifier;
-+	if (primary) {
-+		process->context_id = KFD_CONTEXT_ID_PRIMARY;
-+		mn = mmu_notifier_get(&kfd_process_mmu_notifier_ops, process->mm);
-+		if (IS_ERR(mn)) {
-+			err = PTR_ERR(mn);
-+			goto err_register_notifier;
-+		}
-+		BUG_ON(mn != &process->mmu_notifier);
- 	}
--	BUG_ON(mn != &process->mmu_notifier);
+@@ -874,31 +912,9 @@ struct kfd_process *kfd_create_process(struct task_struct *thread)
+ 		if (!procfs.kobj)
+ 			goto out;
  
- 	kfd_unref_process(process);
- 	get_task_struct(process->lead_thread);
+-		process->kobj = kfd_alloc_struct(process->kobj);
+-		if (!process->kobj) {
+-			pr_warn("Creating procfs kobject failed");
+-			goto out;
+-		}
+-		ret = kobject_init_and_add(process->kobj, &procfs_type,
+-					   procfs.kobj, "%d",
+-					   (int)process->lead_thread->pid);
+-		if (ret) {
+-			pr_warn("Creating procfs pid directory failed");
+-			kobject_put(process->kobj);
+-			goto out;
+-		}
+-
+-		kfd_sysfs_create_file(process->kobj, &process->attr_pasid,
+-				      "pasid");
+-
+-		process->kobj_queues = kobject_create_and_add("queues",
+-							process->kobj);
+-		if (!process->kobj_queues)
+-			pr_warn("Creating KFD proc/queues folder failed");
+-
+-		kfd_procfs_add_sysfs_stats(process);
+-		kfd_procfs_add_sysfs_files(process);
+-		kfd_procfs_add_sysfs_counters(process);
++		ret = kfd_create_process_sysfs(process);
++		if (ret)
++			pr_warn("Failed to create sysfs entry for the kfd_process");
+ 
+ 		kfd_debugfs_add_process(process);
+ 
 -- 
 2.53.0
 
