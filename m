@@ -1,57 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366954;
-	b=iSVn0m3I74fNQxEnnXt/P+N/HX9jm9cN9x9kRGEixJoWftW+7imz9N+9J5xjVPh4UBsJ
-	 hBBj4NZjaWR2vC/ls6y1e/xBpN0jKo1F/WvxEjc2s0ewjF7MwpajmcqdtgB/Y5pSQrTcA
-	 s6PTLsj9nSvrjzF70lGQ5oILBFtazfIhwrx069/tAB1vLAFB1O2W01YfXrhuHg8A8QrtP
-	 rcTEN16A2wXF117CZGd7rCpVrG2eb1ITb58bmHHUENmwWrhwwX5hts45eJAtSaE1ajLcm
-	 ou0D2m2r2TVPrsXAT7+GWIgV99gGnFEA3w5i+6W7+MoMl86iTuI/J3Qtez+VqLtY1mw==
+	t=1797366956;
+	b=EUlfC2fAXRGj3fiwt2V7Y0nJpMiR7iHdLnlJzmgYNE3v4V8YDI6MHxc6qe5zcl4FVdrD
+	 VulfvT4DmwSQu4oIXRxOpeTRXcUc5qNu8/hZ5NXPbpxc5UEDy/nu4lUll7zQtUKj8xRFt
+	 GopgvKFJrqzTF9FHBUg2Nv97SX1o0ax3zOfB9SGvGMWQitb7tpfH7+BLJfQuMd2gZuV9F
+	 O9bxbjj+l8gkn0+7RvfDQ3H8YaO/LXZObzo7xQ9h4d0+ghJ2OzmFWRfpdgnjHm159AaYU
+	 tM5jnX+ODTgRgGZUoafhnE/pduHNs7qGT/oa1IKJ8KMnfPUX2I/YFu9MlYnDCxQMYaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366956;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=T7GFYmE4ojvmXEyDbIg7coqX607PlxQMxe3+OY4hUDM=;
-	b=RYIZcx4CiOOsfL8qmnpe9p3LCqS28DeZdS+MuNdUMzR9Qf1KfL6AXEfPhY4eDw9DHyCc
-	 ulLMff5Otx3Npw7tlk5RKsdhR7YsnIL2nO4m+IGO3To0ngFbsuAuOv/iNF+BBE/wTwglN
-	 Xl7ckLNRD0hUV5XbzoaRr8QqxuRoQ3hm6A5QXB6733j9hZikMLxmRVf1T0xVALmwEb54B
-	 kgV4ROZOAWX2vn09RwJv1nE//zHh8nmT9IjTApCVCGP3Ah0ThqicWbpAMElkEdHxAH49q
-	 nei8Ao49kLZnQVQAzCdYE1AJHYOd/8/w94XE4SJ/c0d8QwyO98lgGdLQXgGj8fSQF9g==
+	bh=efJU/lr+fwPBpzfNgN0LeUpxd4DS9UaHUMsoh0zYe9g=;
+	b=gz/cLjGLvQvdgofXckEZQSfShDss/xf1tGz3wxFh+BwssO1c1qnVyKESwbdEZETlC3sg
+	 p0bsBQGSFo/ClVm/GRGTvKSr9UBiERJ1NVrOeKMvSSeVzr9szDiXssP5aRibvqQs0/tI4
+	 CL2WgmzSD+wIx6/KOLTSUponf8qJZ+Hv8bPd9ROoku+vwMIiDqIbZWeDl0lozL2rSm9oZ
+	 LJjmBlfZc8pjTucBIJHGyBIGXy7zDjT7od2BvXOTrA9kgeRh/7stbQLwl+c8BE/iEQXRX
+	 cqMPPK9LYRCK4EQEnS4+8RFbHJkUxbV+uxpbEUq5P/hatUlUQQuYz/ITtYRFeFJ0gvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hC7iy0Q8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGzTNBng;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB960606A327
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:35:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3AF3606A31D;
+	Tue, 15 Dec 2026 20:35:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hC7iy0Q8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC1F71F00936;
-	Tue, 15 Dec 2026 20:35:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGzTNBng
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC2C31F01568;
+	Tue, 15 Dec 2026 20:35:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797366954;
-	bh=T7GFYmE4ojvmXEyDbIg7coqX607PlxQMxe3+OY4hUDM=;
+	s=k20260515; t=1797366956;
+	bh=efJU/lr+fwPBpzfNgN0LeUpxd4DS9UaHUMsoh0zYe9g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hC7iy0Q8BCHDQe8RuyOGd7FbehegIkm8gwq0xicKScTOzFH1MyzsWY2pDspWl3Tsv
-	 6VdLEj+0VUzuXle8v5e+el9QFO1Sk3/Lu55Ck01/dPXfsE9MLohxaKySkRqv9sr/FL
-	 zIiSLveYFocFK0XRExUoWe6zM51N6Fq1MKwmIcb6tlSUBFMEVT65s4zT27dyKGN67Y
-	 cbHafRjLkIppfxIc/t6LPTVbY85rEqGLoFxLdtM+FCDPJZWPygrakKI7sMzA8JPyUE
-	 3mMzhr8uVMEwro0aPl6tLoLHvvQV+UISuHSXm7ocAgViTu79sXxq63mCV+k75KjjQa
-	 lJ9UXRTA41u2w==
+	b=XGzTNBng4h34d8bQh9tskcAejfp9fdcwnlvUo2KkBN0RU1FcGXe94GyUOVl+WjNF3
+	 1/tdV3fG0y6qia2JhPrdpfWGr99y1sMFqHFP1i4q/MoXn6XksIxWOfEvRIf0qoGiJO
+	 LQKU+3wbKVh4RzumpnuSKcbFIUg4L2u+CySyGD0kCkdokADWNK0Pir4q4cXtt7SX3e
+	 BzhPrz8MLtc1VIv1QKm/ZDwzW3nXGxcE40zCT+zeVM0N/ECP85YYg/u/iEQ25awmXV
+	 58YEBy7wTAOSVKsrIV2W/w/ZC+sB+0feh96IZSiIS1ke3BUx8xlhFjA+6z+T4nkonT
+	 OQ4JT+/KxMdjQ==
 From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
+To: Yun Wang <arsenova@a7snv.com>
 Cc: Sasha Levin <sashal@kernel.org>,
-	njavali@marvell.com,
-	mkp@kernel.org,
-	Sashiko <sashiko-dev@google.com>,
-	Laurence Oberman <loberman@redhat.com>
-Subject: Re: [PATCH 6.1.y] scsi: qla2xxx: Take the port from ISP control/status
-Date: Tue, 15 Dec 2026 15:35:32 -0500
-Message-ID: <2026-12-15-1-daily-reply-0014@kernel.org>
+	stable@vger.kernel.org,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Marcel Holtmann <marcel@holtmann.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
+	ZhaoJinming <zhaojinming@uniontech.com>,
+	Michael McAllister <me@michaelmcallister.org>,
+	linux-bluetooth@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [REGRESSION] stable 5.10+: hci_qca oops in qca_close() on unbind; please backport 21139b3ac62a
+Date: Tue, 15 Dec 2026 15:35:33 -0500
+Message-ID: <2026-12-15-1-daily-reply-0015@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215142918.2570568-1-loberman@redhat.com>
-References: <20261215142918.2570568-1-loberman@redhat.com>
+In-Reply-To: <20261215115054.4052254-1-arsenova@a7snv.com>
+References: <20261215115054.4052254-1-arsenova@a7snv.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,9 +70,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [PATCH 6.1.y] scsi: qla2xxx: Take the port from ISP control/status
+> I would keep 21139b3ac62a queued, since the oops it fixes is much easier
+> to hit, and send the backports once 0b70f26a31f3 is in mainline. If you
+> would rather hold 21139b3ac62a until they can go in together, that is
+> fine with me too.
 
-Queued for 6.1, thanks.
+Thanks for testing this!
 
 -- 
 Thanks,
