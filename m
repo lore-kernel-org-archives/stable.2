@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346058;
-	b=2JNWlt0OixqVtu+dVQkh7ZL2kraskw9tmgP2qutZxyXHNv29VPaRhjTHZVTqHO+fY8H2
-	 g7vUZTuAi/ochNHV7wUHb23ArBiMslzwTKzLKmQKTkcU1JNSUVGcczdokqkJEsdUEOyrA
-	 xDqLF9DNm+rus8HnltxQ4E10hTsfvIv+z6KXmrwFhrjS1Q9oLKmLwMw5Cn+Ridnol3Rh4
-	 16DHNrEZSsCQ1y4Fu3tRPbhTTy4YxnmDy1Iq+w9MVC8W9hsLpgdNQB/BQgR5dhgHy1IQC
-	 Uhs2/s1Gnrmabxw+hAg1gFdPzvCJ7hSMxaNazz3CHDnswCPK8eiSaglpnN5MSIonZRA==
+	t=1797346061;
+	b=N2FSw6qVRERLYbjcBKPaLptxtJRB3vh38YI8Ul4yWh6Txc2f3xzYQozKlhM3/ghIBg30
+	 S4KqcFfyoHIAKX+Qw03WWRnIKKmvZpt1124jbefbFXp26YO7Sp1EAdEhxLVxcVhar+wzw
+	 DV2/Q291pGsy3eqI/9b3h8P8JjdOukImahKLcc4+enzV3JBWkXI2nDWFY4zg3CnjXGnZs
+	 aEDIJEsu3kn+IYByfgTEJABEoCrurED0BV2WyHWwnKEFhrr4/55fr+8XSYe4hCgkY6Fiz
+	 NHtdGSaNpg383hcYX2d1lzimyTpIwS38KcgY64D5CDivHUJlmC5xiHU4iTB/j05o+xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346058;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346061;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sr/l039H8y3j5+yduN3etD8eFe4oHvW/CtU5JOc6UUg=;
-	b=5qnuchurn4c2soPxiEuS+sBS54N4sTpM4f7Brpyeap4irbuLy5jqQbw501RVEUVbTR3b
-	 I2di1sGyJ9z0U4HSz9ieeARw7FRpuP2z6XRMs0ufCQmk5z4d9lyvxHfzEjbswEfMcwgBr
-	 5bvIIS/mHWKM9gGcR6FMZ78+yeem8HLnTA0fn9EG47Po57tucVxSKygVtT2nij7Rqntl1
-	 r3nYMuRiI8eUuEf/0JG5mJu1YWX3ugDGgQHFVvrr8bAm7lFMb1hDs+cL8XgAh/JzPldHF
-	 H2f4Vmwju0LEQKsjNxXhmS6jwQGxahDvaYXL+EaP1BTm+0s84VKIu1otdtXiKMIHApQ==
+	bh=YkZltN5CGPBhhEj3K26EUR8LgOlvxmupSK0cxKFWQ9s=;
+	b=XzTfELcy/UAE1yS1bRudSBGbB1Zqix+bWHVx/JaGJoygFLk0DQqKY9GXomGUTu2gZ/Bk
+	 8GWHea03e7FEbVckpVkBEwYN0n4n2HAG6FzRhIK8fIRMT8H+zh6ot+8fldo/SgtRBlALr
+	 w8gjyBJIv4u7yCAnz/6jeIUTcdesFe4qQuODv7VVmmZxTuxNVIzaduD4i8PeUhQyzVKWD
+	 HYd0z6ThaTUibVnMGC/NP7PRCOusHeJO7FkWcLts6q7NQZu0eU28Zwsq/JBz2fNxL1PvK
+	 17vFAPHpiJnka4JjmLQidAobFvq7AGo4PWzYGPvRnGyqk0J/IROFFK7IkgUWbbSvh1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F4uLfnTO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f70C9Ltl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE589606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:47:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD7FF606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F4uLfnTO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C0CA1F00936;
-	Tue, 15 Dec 2026 14:47:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f70C9Ltl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 132981F00936;
+	Tue, 15 Dec 2026 14:47:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797346058;
-	bh=sr/l039H8y3j5+yduN3etD8eFe4oHvW/CtU5JOc6UUg=;
+	s=korg; t=1797346061;
+	bh=YkZltN5CGPBhhEj3K26EUR8LgOlvxmupSK0cxKFWQ9s=;
 	h=Subject:To:Cc:From:Date;
-	b=F4uLfnTO5o4nWmPvgsLhtfvXcGBMaq1O3IPV3sWdq9bEyihKvIBv+qF75b20RHRqT
-	 kfXMFDs629SHJ5hZ/4YXwtUdpPJ1Gxy4coYxjiHcUCF4xCXGbgrDA3BHdxsnNObbCI
-	 OfB+a/LNv2H46S+zOeq7ooLpSlBqloGx3odgTXGI=
-Subject: FAILED: patch "[PATCH] drm/amdkfd: fix use-after-free in create_process() error path" failed to apply to 6.18-stable tree
+	b=f70C9LtlneR7UyJc1RkxaIDlisinwv2PNBfit9xUaWPwKKBApr07g9+JpTfrBS/Ab
+	 Uai7XFJIPRbwJ8ocNnxz2sWRUv0PZE4P/pueNJ7/bNhcXgwW28QF4oyt+IhMhq20eD
+	 T+ZeV+wWb9F4k8XfJthKVrBhXZN9etpHDpc/KX6Y=
+Subject: FAILED: patch "[PATCH] drm/amdkfd: fix use-after-free in create_process() error path" failed to apply to 6.1-stable tree
 To: getshell@seu.edu.cn,alexander.deucher@amd.com,felix.kuehling@amd.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:44:44 +0100
-Message-ID: <2026121544-knelt-subdued-3d2b@gregkh>
+Date: Tue, 15 Dec 2026 15:44:45 +0100
+Message-ID: <2026121545-nugget-distance-bc72@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 389ce3e5088d5156921fba809f759dc778d834b4
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121544-knelt-subdued-3d2b@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121545-nugget-distance-bc72@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
