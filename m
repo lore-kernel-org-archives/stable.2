@@ -1,56 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350832;
-	b=TfaxfJcQ/AUtXY+wEoMzjNVlZU2ZJOkIINdyBLmuCAmPHWQ/REOk6jMNVDcnb21woalw
-	 pRcsRnCFEw5TVzlLzIUh7ci8s719EFlm1TKHIbxPaHJI7otltMzAFjY2umVUYEA9L+Vz7
-	 6/NHdNk07QpWdQxuNZhSkvYH57v3ksEEkhGzibS/qR8tWyociZ5WjWk0JDUQoVVr5ds6A
-	 asirdRzDqf6e9qOixsXMq9+H+5kaZYVqpRQtJVYv/5VgIvENVb8bqTcfABeqOR4jHWZHV
-	 4dzRoN7c/q8q2C2ZQ78A6Tc/iKZOaFag8NPaF59kNXuJTNr40NBzi5ikqLTcBZ9RMWA==
+	t=1797350938;
+	b=ENdXm/7McWFtygVENcMfbQtu0HMk7Ii32qNsAY2mOmAYjBlt0le78vmbPXPg9SXRn7IY
+	 m5+8AmH6YkLSKt8/7VNjBQ6ycLmniuWTnwQXRLjfI4w5isSabAGQy26nOhYpedV76vw/5
+	 Rozqbrpg+m7FD+m7ZNeh3S4JS6lexHJoLKFXg9KCPLr2LqNvvNrxYvQvMCPOV3gvx1rdw
+	 /1SDmzS5m/AkSyGF4QwuqN4riO6h4lWWh2Hpy0hqJ8ZK8cJVZdyyPdu9/SUaZqfORr7v3
+	 JAiIwFiSBOrDhDo7tnd4Dh2YdnOYlZ6IOWFniJ+x6WiJ8MAbEtb4adlmwfCSLrqp2dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350832;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0KI1b6kLGqUu/ydaI//3GtHvaxJxlS7OhTl6wmf7K5A=;
-	b=sZeQaLA/WwQGfmb/3Zz8RCelY9Te93MMRMqjCUBpThK9CnbfdicyyBYXTTuPrIktE4wZ
-	 dOwIGT64e5pMP4YaBdW7phgBOxlKPqhA8qAPOxQhNb+0G1KhJtRYAa1IKATaTmJF+lQvD
-	 pB4TM9nBuXYKRuoe7Sq0hGaM4JSReP2+Ow8UZD3Bd67E+fTd9LqytNpBmjzp1sGiaMi8P
-	 1X9+vruveocm2x5a74T7jh6acxLaX6B4FdP+zOxlM5jPGMwg8lD/rWEKesFH5r2qFzR2v
-	 EB7Kt8FczzyneixwuVCLx6y8BrLvCa1BfOQTxfHPD+fP/5CirOkpcAXriMZ6GW9sYIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350938;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:In-Reply-To:References;
+	bh=CWx7WaUtljiSVl6nxeM3wUZcyrzsvVqd/wjGTghulSA=;
+	b=WVlfXoyxNFVu5RT5eBzxVAj1hzd+yRyJ2EClMtSWS1En5B/IiQ6I4XOcZoX32yRgvfP4
+	 zcBDlCL8zgONxFRHkY1KbDJnHDUghkUhcUfQ8z7QgLAfnuk3dZLjqIrWkyZSRQXsYA4O2
+	 yU4QjR5qBVr75QT/KXyvsw+DAclGPnnvJubMcZiQopOXjXWkMIIeN099QRUe9/FjH5esj
+	 fLmPT80vGWkuQzzzNncKJIEc0j7woa6y59AUXHEKTL+tJzqDNMBMU73HCvnnLBg6AowaA
+	 CeV6kpy19EywxhOrwk/FM9Q6lhULGClDvo/X2s16udF81xx6Mjz2x0IlfsygEAMX9DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adoOcHrY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ibLGOIOU;
+	arc=none smtp.remote-ip=74.125.227.139
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7497606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:07:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AED9606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:08:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AED9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=adoOcHrY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 240031F01568;
-	Tue, 15 Dec 2026 16:07:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797350832;
-	bh=0KI1b6kLGqUu/ydaI//3GtHvaxJxlS7OhTl6wmf7K5A=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=adoOcHrYC1N1PU8SMcy2gYEVMOtMUx69K7oGdcVv6OqVlUSJvUfKSlmt6TTbGZk+U
-	 a6Nxs5noRWeQoigPUalY5eOUrlWdBJ9SXDGrQnwhhVKbSuK8gTmuGAHy8wrP0RXYWl
-	 RL875vSGuaVWwm0wu5bacKP0CHtN03RwakOs/PALhOwwEPyLlM7eW4uWvOcmLgy1fp
-	 LfHcxLMcg2tzzWRL4BQwlhypOzJ+bgtJCZVqk9mglE3e8pLtcrqyClB9gWRX/8i1B2
-	 64tEbyVqKSeMM0T1WdFo2l90Eds8IteT0TUg+Bcr/w/4WcOQP1B9mJl43gOUVHETAc
-	 SyPMp6hs8wbiw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/2] ARM: dts: samsung: exynos4210-universal_c210: fix BCM4330 Bluetooth GPIOs
-Date: Tue, 15 Dec 2026 11:07:10 -0500
-Message-ID: <20261215160659.163459-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215160659.163459-1-sashal@kernel.org>
-References: <2026121502-mama-pulse-5061@gregkh>
- <20261215160659.163459-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ibLGOIOU
+Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f19728fa01so8145065ad.0
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 08:08:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797350938; x=1797955738; darn=vger.kernel.org;
+        h=references:in-reply-to:cc:to:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CWx7WaUtljiSVl6nxeM3wUZcyrzsvVqd/wjGTghulSA=;
+        b=ibLGOIOU94zA6JLPMLfHXfC91kJTH3fAqnyARgMjxnHI8Y+PZj0yvpJ7HXWUKc3P99
+         KuU5tdOHo3lm1Pilo6YiCGmr/nkWjLhzB4XVmZsw0xAuqTn/822rSTaPEY7T3O9NcEmm
+         8obFIr/NRje35wrI/u+yIe42eZ0pJbMoLXOOG3VuWB8ZebfOR6s7v1pr18ZH+Qeuh33e
+         c3PtbZPb4QlR6Yk89KVyiLE6Sv4OdUeUiq9GLc8afJ54Zi0jdOYaDqKN1gI/NOnqdSSy
+         S2bDnObmNlUvBfbs2ct6WkXJnfmGJOimndeS2bQCTCz6SbySp+lrnM/4/M7TI35IsErc
+         2ngQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797350938; x=1797955738;
+        h=references:in-reply-to:cc:to:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CWx7WaUtljiSVl6nxeM3wUZcyrzsvVqd/wjGTghulSA=;
+        b=0XjaF8E627QPe9m1IbQ8iTWUInTx8AT51b9GJhSrQ81d79lQANZMAfsBAWM6dN09V2
+         xiGeB1ssF0dLZS7L6dQPpBPX1XfJ3qi02sdF44/p9pw2IB66r38Q7yRIgC760ekDRDiN
+         j9kBhK6fCKKm159y7qmZNANs8B6fuZNbxTH0vJjvIHOARmB+ponWUq2l9L/wfg6tV/eT
+         dQZix/4lPC2/A75qTCgQenKipih/wb0EOpu6VoEbYAxtPSuC6D94fETt1cVB/FsjDVBC
+         vsZt/uIZ31pdSUzxGXnon/TfSW2Eyhms8+pvMGwMXDWSBzfXccpcs6BIAIr6JKP5rXOj
+         wPIg==
+X-Gm-Message-State: AB4q+uGgDJZ+Pc80BBCbECVn7T4Oajdtkc+an6JvXgRuosrjkpN2Zuz1
+	6pO9QxKZDzO7BHusS3gcrN3KCa90FvpIp86oQRmzmEwmk95rHGNdyCYQ3tiL62dsdn3GMlEk
+X-Gm-Gg: AZFdTZelvCyO8UGURRi7180HxdhHnevKQEJ3bmFxne99d3+zMJ3Ut9txZWOcqGHitX1
+	bTW6S49sQVfhhFFjVi44JlKXN+rLk5vyqh02zT/d/VSGUVni8Fh9qoB93JtGF0B9Vj4FqdGbCVj
+	UUzHg43QAcwRDUCAnELiWDIyE2MAENr15U0J4lGowSUfNvxPf4Mj3I8IFQE/Kio/JQZeE0o0eD8
+	aSKYVJHQiFrCNI1w8y74MIXwRjhLeovFWPDMPsxPVEAT9r1y5eOPdg+W8i5MwXiWU3vegHRtreH
+	zKvHe3uGBWPvpzOZM8HAZ9HqtF8Fjl6nF3nZwQ0PV+/ETSk8cCHn4zqEw8bQRpg731+ViCZbQrc
+	ssLRWDjfES8sbbJ4CF3jl9dRbc5GZg6wDDFow4V9YYszXE0J46Pj6BS7BHqfBf56W5V4lBr8tJA
+	F6TLtN4LZpRI2ummjfA6RY7ZLx1+sm6JGqMoNhALaG0Q188psjU6Ymyow9LJMy1gYFNrvzgjpU9
+	Psy71Nu7AXkgu65aW3ieQJEJ1qOU5K2xTNThLtsv/F9shsGJUQ1fN0hj/xDlM6P+HyM5/4/+0HY
+	df50KaF+ri6B3GmEOhP+KBDEYby/Sw1FAWo790qJpxJoiH1A+AKZjpjduwHGSmRoLgdW7G26tOm
+	Jg0rjFpJOxa2hOgqhngVBDEpCz084uKVqluRQAZSaFhJMBMyuElOU+uxK0nFwsS8PHs0W6kzZj3
+	DpRqZFZyPK
+X-Received: by 2002:a17:903:4b2b:b0:2e9:8505:5471 with SMTP id d9443c01a7336-2f4a91f5997mr91228135ad.7.1797350937368;
+        Tue, 15 Dec 2026 08:08:57 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cfc3c5sm23464005ad.75.2026.12.15.08.08.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:08:57 -0800 (PST)
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Wed, 16 Dec 2026 03:06:27 +1100
+Subject: [PATCH 6.18.y] drm/amdkfd: preserve the byte address when removing
+ retry faults
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,82 +93,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-drm-amdkfd-retry-6-18-v1-1-66360cdf7fe2@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y3M0Q7CIAwF0F9Z+mynkIUQf8X4UKBzaIambMZl2
+ b8L08d7e3tWyCyRM5ybFYTfMcdnKkEdGvADpRtjDCWDPmmjtDIYZEQaw6MPKDzJggaVReYudF5
+ b54mh/L6E+/jZ3QuYVtl2geuvz7O7s58qWpeOMqMTSn6oVeGPf36/VB227QvyWrRrqAAAAA==
+X-Change-ID: 20261216-drm-amdkfd-retry-6-18-ee4d4c28bcae
+To: stable@vger.kernel.org
+Cc: Alex Deucher <alexander.deucher@amd.com>, 
+ Sashiko <sashiko-bot@kernel.org>, Felix Kuehling <felix.kuehling@amd.com>
+X-Mailer: b4 0.16.0
+In-Reply-To: <2026121559-unlovable-mummified-a6e9@gregkh>
+References: <2026121559-unlovable-mummified-a6e9@gregkh>
 
-From: Marek Szyprowski <m.szyprowski@samsung.com>
+commit f37d2c36832eb335b96c29cf41a1b5ac3e86de0a upstream.
 
-[ Upstream commit 78d082e4eb600de4a28e36db89cc528712b2e928 ]
+svm_range_restore_pages() receives a CPU page number, but passes it
+unchanged to amdgpu_gmc_filter_faults_remove() when recovery is deferred
+or returns -EAGAIN. The software fault filter uses a byte address and
+PASID as its key, so this can leave the fault filtered until the entry
+ages out.
 
-BT_REG_ON (BT_EN) line of the BCM4330 WLAN/BT combo chip is connected to
-the XMMC1CMD pad (GPK1[1]), while the XMDMADDR_4 pad (GPE1[4]) is
-connected to BT_RST (BT_nRST). The Bluetooth node however used GPE1[4]
-as shutdown-gpios and left the real BT_REG_ON line undriven, so it was
-kept low by the default SoC pull-down.
+Pass the original byte address to svm_range_restore_pages() and derive
+the CPU page number locally for range operations. Use the original
+address for both filter removals. This also preserves the GPU subpage
+offset when CPU pages are larger than the 4 KiB GPU page size.
 
-This worked only by accident: the internal regulators of the BCM4330 are
-enabled when either WL_REG_ON or BT_REG_ON is high, so the Bluetooth core
-was powered via WL_REG_ON driven by the SDIO WLAN power sequence, while
-toggling GPE1[4] only released it from reset. Once 'cap-power-off-card'
-was added to the SDIO node, the MMC core started to power off the WLAN
-part (asserting WL_REG_ON low) whenever it was idle, what cut off the
-Bluetooth power as well and resulted in HCI command timeouts.
-
-Fix this by using GPK1[1] as shutdown-gpios and describing GPE1[4] as
-active-low reset-gpios. While touching this, move the GPE1[4] pin
-configuration to the pinctrl_0 node, as GPE1 bank belongs to that pin
-controller, what fixes the following error:
-
-  samsung-pinctrl 11000000.pinctrl: does not have pin group gpe1-4
-
-Fixes: 4e7787929854 ("ARM: dts: exynos: Enable Bluetooth support for Universal C210 board")
+Fixes: b3dc91f97317 ("drm/amdkfd: enable subsequent retry fault")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/sashiko-outbox-203586@kernel.org
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 1686421350c18d4943a72e795846d114ea78bf05)
 Cc: stable@vger.kernel.org
-Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
-Link: https://patch.msgid.link/20261102125826.3111447-1-m.szyprowski@samsung.com
-Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+[ Aveline: Adjust the call to svm_range_restore_pages() for
+  the older VM locking code. ]
+Signed-off-by: Aveline Noir <jm5905938@gmail.com>
 ---
- .../boot/dts/samsung/exynos4210-universal_c210.dts  | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c | 2 +-
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.c   | 7 ++++---
+ drivers/gpu/drm/amd/amdkfd/kfd_svm.h   | 4 ++--
+ 3 files changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts b/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts
-index 744039068e8f3..79c0c27d9377b 100644
---- a/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts
-+++ b/arch/arm/boot/dts/samsung/exynos4210-universal_c210.dts
-@@ -537,7 +537,7 @@ &ohci {
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+index d113e63a7b3a..0f59b98610a4 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+@@ -2975,7 +2975,7 @@ bool amdgpu_vm_handle_fault(struct amdgpu_device *adev, u32 pasid,
+ 		return false;
  
- &pinctrl_1 {
- 	bt_shutdown: bt-shutdown-pins {
--		samsung,pins = "gpe1-4";
-+		samsung,pins = "gpk1-1";
- 		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
- 	};
-@@ -572,6 +572,12 @@ i2c_ddc_bus: i2c-ddc-bus-pins {
- 		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
- 		samsung,pin-drv = <EXYNOS4_PIN_DRV_LV1>;
- 	};
-+
-+	bt_reset: bt-reset-pins {
-+		samsung,pins = "gpe1-4";
-+		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
-+		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
-+	};
- };
+ 	if (is_compute_context && !svm_range_restore_pages(adev, pasid, vmid,
+-	    node_id, addr >> PAGE_SHIFT, ts, write_fault)) {
++	    node_id, addr, ts, write_fault)) {
+ 		amdgpu_bo_unref(&root);
+ 		return true;
+ 	}
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+index 975a2d54ec62..a52502b3cb79 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.c
+@@ -3033,8 +3033,9 @@ svm_fault_allowed(struct vm_area_struct *vma, bool write_fault)
+ int
+ svm_range_restore_pages(struct amdgpu_device *adev, unsigned int pasid,
+ 			uint32_t vmid, uint32_t node_id,
+-			uint64_t addr, uint64_t ts, bool write_fault)
++			uint64_t fault_addr, uint64_t ts, bool write_fault)
+ {
++	uint64_t addr = fault_addr >> PAGE_SHIFT;
+ 	unsigned long start, last, size;
+ 	struct mm_struct *mm = NULL;
+ 	struct svm_range_list *svms;
+@@ -3149,7 +3150,7 @@ svm_range_restore_pages(struct amdgpu_device *adev, unsigned int pasid,
+ 	mutex_lock(&prange->migrate_mutex);
  
- &pwm {
-@@ -641,9 +647,10 @@ bluetooth {
+ 	if (svm_range_skip_recover(prange)) {
+-		amdgpu_gmc_filter_faults_remove(node->adev, addr, pasid);
++		amdgpu_gmc_filter_faults_remove(node->adev, fault_addr, pasid);
+ 		r = 0;
+ 		goto out_unlock_range;
+ 	}
+@@ -3253,7 +3254,7 @@ svm_range_restore_pages(struct amdgpu_device *adev, unsigned int pasid,
  
- 		max-speed = <3000000>;
- 
--		pinctrl-0 = <&bt_shutdown &bt_device_wakeup &bt_host_wakeup>;
-+		pinctrl-0 = <&bt_shutdown &bt_reset &bt_device_wakeup &bt_host_wakeup>;
- 		pinctrl-names = "default";
--		shutdown-gpios = <&gpe1 4 GPIO_ACTIVE_HIGH>;
-+		shutdown-gpios = <&gpk1 1 GPIO_ACTIVE_HIGH>;
-+		reset-gpios = <&gpe1 4 GPIO_ACTIVE_LOW>;
- 		device-wakeup-gpios = <&gpx3 1 GPIO_ACTIVE_HIGH>;
- 		host-wakeup-gpios = <&gpx2 6 GPIO_ACTIVE_HIGH>;
- 	};
+ 	if (r == -EAGAIN) {
+ 		pr_debug("recover vm fault later\n");
+-		amdgpu_gmc_filter_faults_remove(node->adev, addr, pasid);
++		amdgpu_gmc_filter_faults_remove(node->adev, fault_addr, pasid);
+ 		r = 0;
+ 	}
+ 	return r;
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_svm.h b/drivers/gpu/drm/amd/amdkfd/kfd_svm.h
+index 01c7a4877904..61edb75358b9 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_svm.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_svm.h
+@@ -174,7 +174,7 @@ int svm_range_vram_node_new(struct kfd_node *node, struct svm_range *prange,
+ 			    bool clear);
+ void svm_range_vram_node_free(struct svm_range *prange);
+ int svm_range_restore_pages(struct amdgpu_device *adev, unsigned int pasid,
+-			    uint32_t vmid, uint32_t node_id, uint64_t addr, uint64_t ts,
++			    uint32_t vmid, uint32_t node_id, uint64_t fault_addr, uint64_t ts,
+ 			    bool write_fault);
+ int svm_range_schedule_evict_svm_bo(struct amdgpu_amdkfd_fence *fence);
+ void svm_range_add_list_work(struct svm_range_list *svms,
+@@ -225,7 +225,7 @@ static inline void svm_range_list_fini(struct kfd_process *p)
+ static inline int svm_range_restore_pages(struct amdgpu_device *adev,
+ 					  unsigned int pasid,
+ 					  uint32_t client_id, uint32_t node_id,
+-					  uint64_t addr, uint64_t ts, bool write_fault)
++					  uint64_t fault_addr, uint64_t ts, bool write_fault)
+ {
+ 	return -EFAULT;
+ }
+
+base-commit: a3c82e3f4eda6662daba4bc5b67b4078cc76aa60
 -- 
-2.53.0
+2.56.1
 
