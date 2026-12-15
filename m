@@ -1,105 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338041;
-	b=s7Nskiu+AoGvu2+83IejF9vwXHWgKprM/HtHtsKmQDfyjZhoi1xJjC+h3UkeTcLzg3Dx
-	 pNPooLQ7Wu97wXoraArWcG5PMYDY+Ur2BJBqw4sa2Nikyjb3Z7NYmFXL/wn7+2lBE+tz4
-	 fNM6EX7CRoEjHksC8Vdb1fjYRVvyMTqO8kYdZoDcb7cMzMkjxo+TsR2MIN+7B6FpUn/bX
-	 hkN4RYiaOGDI1TB3SUYULNlq+I01Q/pXTIoSoC9LsC4tJWLp+ipYFVYrddxj/Duy1j0Jq
-	 dJeB1ZxFVn3lbXfNLRmWcAwkwnaWmqtd0VoOwRPNa1ZcIHQ3IdE95uIawBpWrL4DCFQ==
+	t=1797338188;
+	b=vA1Sbu4stHY3cO2pg3gBvVyEosAoqVgD9pitzU7Jrlm2adm1LWAwTIB2+HM2dbvulLtL
+	 OeOPY61cujDD6ONyQns12lfpbwVTmPIcWlizMd6X1TLsk//oQLdruqllMQlNBLjc9/6g4
+	 /44XflotcUjYzqOypS8z4jnBctRlrQYJAyROZMFwq9peAtZW+91sJ6KlZssPcq1EC8g/Z
+	 1LsBiA3ZH9CtfHHF70Jn0PT13lX4H3ijPLI3ckaQJepvezEg9EVd+7oAy05mMX17BEC3M
+	 2FF6haZ2pF0omwylI5hmUekHALji5Qrur2UQqoonKxX9f873tXpoZhWQqYcayt1963Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338041;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=CW6KdBM8ewlcF1hlKaT/2jH+6UoZzRo2C/yhIGs6imE=;
-	b=dVy3WWp8zCs42CBFnwVyvxwEuiP8rddLRGDock0Q1SqdZIJIWO9HEzvjZEab0NkWGzFC
-	 L0rfPTYvoDysa7l0CfuK1mk1vJVLibucDwqOXPSVJ7PXIIKwZdCOwGn+18cj7G3Luyk5K
-	 kF/fd0zcVA++jga44lXGH2+rmw+mD0zfwUEK+8Tjngo3a/7e2krUtcyfhldTLdQCzSwob
-	 HP9rfZSs0lh7XfZWLLXQoq0QHbRaOq14tVsxZ/MSICJl8NkQvAsIOFu+MdC9816ecH0aL
-	 Pw24eKrv79eJGg1XhAWTGZkX0ouGtjKmsl9D3O9liIwz44sdAJyA93bhAM83o0cbZjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338188;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Originating-IP:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info;
+	bh=bBZHASIzJN3bS8HkAmF5PYuiQhW8N3j8cK42hBSBzO0=;
+	b=K7ULL+mD/xmAYi5GQNDmZWHRJMQBPOMxvXJSLMhAojFZJ/pOkfSgsFGY6Cnf3UIUJB6X
+	 dp8pXRW8FF1lURn1Y8ixXdN0z4Kes6HiKjWFJ0gAtsLCrvNlp+MTtfOq5dDCycc8GcPZh
+	 nCBMGjZOkpF/EE+hH3bckKRrlX1WL/1Ysa5paQKcNOlSGgeViPg+obBqx4q4auVu+rnLB
+	 JBN9DA+XXsJNRLNPffaOYKrVN86pFgoPWNpqoq6bW59EeuEnZND5ikL4THXgaYTaYHcpW
+	 gSOHPksfVBiOV7Yata84ywrnOwqjf7DUFrDKpWtMbobFkB3oBNa7xpHU/wRssOIeg1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=APRGQch5;
-	arc=none smtp.remote-ip=185.125.188.123
-Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b="qZoA/34H";
+	arc=none smtp.remote-ip=91.207.212.86
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B84606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:33:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63B84606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 858BD606A324;
+	Tue, 15 Dec 2026 12:36:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 858BD606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=APRGQch5
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 9D8083F6E8
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:33:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1797338032;
-	bh=CW6KdBM8ewlcF1hlKaT/2jH+6UoZzRo2C/yhIGs6imE=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
-	b=APRGQch5O2rapKHRZHAAoEJEz4iVcqT+8JzHKUxOT7GISSAgy4NTqiXKYMamu1Hb7
-	 USttGbdtE8ZdijQDzK60vgwkrt9fOTf0W9LwB9XEa505o/R6YKgm1oF8eXzTjsC8qK
-	 ZlDMOEYjwt/aPbGO5v8k9l2ix2/RWPvfa/9pJuR4iWXKz/FvhG0Ix1q5nOv1Gi9rjs
-	 iHqSP7gfpBQ1Dle6Y7d5K9Ls5Lc2MvJw3HD+SHQhkT7VWQbAH256S3Im3E2rUtLgh1
-	 r9qGt3sl6pNo0zZ7G3tGdXBJXINYeokB2Xuz5USQaN9vGIWWnYih0qt3J0vLRe3524
-	 ns+7lqEn7qPuBD2v2BIXvvNb3hqzUTd129VClE7IjJQroLLpLbzr5AEoJSuD4s2fS0
-	 Eghp+8xk2MxwInyUe3dU6iLurn3IXSUstPtcKVZ3apIPxZOrVAEShnVMt3vYmHp2W9
-	 WQjFYcvC8ExZWbXdFp1EZlsyPPqIsWY/OzXCAXgIEyU0tR6YdBXoqDdXcQPvFzJi/S
-	 Dtpxj7xgvT2MC/4oZPzk95QX0KWGT51j3s76XwDh990GKB7O0HFK9Gn9obiOJb6WO3
-	 YXyjrMU1OI6QHyrw3CQWGwkapMSEiZMQNQxu5KfMPMWhwQy2K0uz5iDdYLdQgGGfYB
-	 culiPvcUADplkQ8Dzj0t5DLU=
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b4232374d6so880289a91.2
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 04:33:52 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797338031; x=1797942831;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=CW6KdBM8ewlcF1hlKaT/2jH+6UoZzRo2C/yhIGs6imE=;
-        b=piiNNjww30ZRWbtN4HokAF7M/omAasCFHs1UWIU/jkkWMF7YB+mGClNRfLfFXHL3G5
-         25pd91q5ul00CitxrTy3cbt0A7R3tK+gYmGOIkvHcc7OGuGzfdSuvywqUq2h2FiqLa9Q
-         n+XTLNYeP2WmR7xJST+2secZL5P8Motz01Mqn4En+S2YWlrR0BsLDyi7XWEi62qohAKC
-         iR1EkMlnckTN2iGQFJlDkkHtbBPX/Lg7i6eia6UAhiCgEW9wGQTCFq0uyojYwl5xaBLQ
-         tZALZ5KBwudnzZt+kVJh+GIOAJdX0Tw/YRmqdW5pa1YE7ABMhPM/F+/MgmwyV3pqhd7X
-         e+aA==
-X-Forwarded-Encrypted: i=1; AL+hErED0EP4UCsqGrGYnXIiT958+4eTRv4Ere/74xfbzkzCtnfeANtENCZa0o+id8+cRX5BNmXP7ZI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuc2NdkREkB47HKcn2yFgP/mApdvrejU7iuMve9Pmh+y8I688Q
-	uGvrabymfrrsLULOhT/OZM0Mpx30VfIhq4yUGRF6mVtGRMjgMWpOCZhFU57T7etO28+GZ8MbTDg
-	hcWSDpsoiD9Y7itdDg2UOBvMZV7tuCYL1mUAZxpEyvIBzobuzRm9S2wDRH2mLtncoGlQj4zW3Uw
-	==
-X-Gm-Gg: AZFdTZeoBSWu52SCR4I6qAWpefRrTmDEem+SkdCvVPQuTgzoBHLp5+anueYHE7zkHlL
-	IvyQShAVyQDAJ7G9zg62ZAQ58FNvJcWVY4wU551i521xHlpbKYa4dpofus4oEGW+hYJrdVkbEwF
-	iKv37A8+A6fMKvdJu3g9Y/zaa79afe2BWFoq7jvfvdyyWC+e+zEsFlUAkxU91s/Gs6qDexOfz8X
-	R6RW0lIfwUIzWUh9pgW8C4/+TAXZbEsi5QdayGKNVrqDNj7kap3OSyemrgEKqcqgRMryZGhIBCt
-	b21xhSkCndoS22+4eYnd2kEKOD4uuMc3VTJPTPYxgeAtRBqOHm1cysyRQyYE2LW69kL2DzvqVkm
-	YURCbxWygId1gPFFFnB8A4O93OsI0dsvxtjNnywKUkAEbc1HAhpMr5UJ4Jh57TnHHjVfDSg==
-X-Received: by 2002:a17:90b:44:b0:3b8:b7c8:a863 with SMTP id 98e67ed59e1d1-3b93135911fmr1950894a91.53.1797338030746;
-        Tue, 15 Dec 2026 04:33:50 -0800 (PST)
-X-Received: by 2002:a17:90b:44:b0:3b8:b7c8:a863 with SMTP id 98e67ed59e1d1-3b93135911fmr1950874a91.53.1797338030302;
-        Tue, 15 Dec 2026 04:33:50 -0800 (PST)
-Received: from ZBook.gateway ([123.208.39.53])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba5881sm3976608a91.10.2026.12.15.04.33.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:33:50 -0800 (PST)
-From: Changwei Zou <changwei.zou@canonical.com>
-To: alexandre.belloni@bootlin.com
-Cc: linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	nmydeen@mvista.com,
-	cminyard@mvista.com,
-	changwei.zou@canonical.com,
-	stable@vger.kernel.org
-Subject: [PATCH v1] rtc: m41t80: Fix the time written when kickstarting the oscillator
-Date: Tue, 15 Dec 2026 23:33:42 +1100
-Message-ID: <20261215123342.120479-1-changwei.zou@canonical.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=qZoA/34H
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BF737C4057570;
+	Tue, 15 Dec 2026 12:36:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=dk201812; bh=bBZHASIzJN3bS8HkAmF5PYu
+	iQhW8N3j8cK42hBSBzO0=; b=qZoA/34HJXeJpBUyIuZ1rJtOeWwoOz/f5GecQET
+	GAEpD2bfqsB+dzxaMp+ps4w71/JF0dZv+yiSK92LoXKa97J1rysjNtG5N9XDo3Ey
+	iMWkh3UcqL0QxLK7pNoaahHpc5KuukKOSY5rlDqk7TumPp+oJrPi3Eo0y11EEKmR
+	2OUMETGpTXG6zRwKtNboCNu2w9JGvDeCkRoGcjR+m3uxdIACTKS7AHnh51c3kC+5
+	4GgoCHjLzDkHYnh6NlmdE5gb7ggOHJp59PmdYh4AEJSFWIQQl76jPkGh5Q5R3Mhn
+	ZLqLVd1WMyvNlOTmUkddiNVYeM2BHk2bn9VJt1ZxKdoXRUA==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jgwdwjctq-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Tue, 15 Dec 2026 12:36:08 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.128.225) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
+ 2026 12:36:05 +0000
+From: Brajesh Gupta <brajesh.gupta@imgtec.com>
+Subject: [PATCH v2 0/3] drm/imagination: Relax padding requirement for
+ output only DEV_QUERY IOCTL
+Date: Tue, 15 Dec 2026 18:05:34 +0530
+Message-ID: <20261215-output_only_ioctl-v2-0-90b6a90e4b7b@imgtec.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,127 +70,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIABc0IWsC/32NQQqDMBBFryKzbooJKNpV71FEzGTUATWSxKCId
+ 2/qAbp8D/77J3hyTB5e2QmOInu2SwL1yADHbhlIsEkMKlelVLIQdgvrFlq7TEfLFsMkUKu6Q2n
+ KSheQdqujnve7+WkSj+yDdcd9EeXP/qtFKXJhetREtdEV4pvnIRA+0c7QXNf1BVhCghizAAAA
+X-Change-ID: 20261215-output_only_ioctl-cb29ac1d68b5
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        David Airlie <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>,
+        Brajesh Gupta
+	<brajesh.gupta@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1519;
+ i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
+ bh=crThZ44RKoOxrrVTXcZxGr/R7boj0jhthyrNtGg+8yA=;
+ b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrITQxa+GBl40r99LlnI8tp53RB/d18+MHUpw/i
+ seDngE1fVOJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCayE0MQAKCRDQJndZfgLx
+ cLYgEACEZvYYopgNvLWPtz1fjwPDfbqw0u7EieYUPR4PmWL7LV47ns5N4iFoQYTI/1Krtpo04tb
+ amtDASpL57FUGCmQOI3D+c7zxxxyfuXVBYuwWvm79rAY8q7skxr9tImUKc7uS08okMvcFYYyXk4
+ MXKmT1LLPr7VBV2GiLuhUqXHqYQ7Bt1DNCoZiQQdwNo+sKEtwxBmaB54Q7cn7wRFT621mAcQr8H
+ Fpy5NiTBNtRhL0Kw4lVo1vwb0JfnSv0SBDsrtL/jAn+QRheMpJKb7e+Qp/wSbduSRd3BbAAblbE
+ 1V/iExu8vxKsAHx3zCHWYFH2POcEsaH/fY6MYOdC4nFbGyEm4PBLlH2pAKh0azFSeFF6MFTksto
+ PhPXzIHDNtym3pz/Ncujj+FOYoisQ+AedJwidRGfnmnDyempDUAqTai/s/TSfVYyJzvuv+zBMhK
+ /MYGcYBNTKIxR8Kli9sdtqg+t77nQ5sWY6GxaZqQaO3iA2mIY0RB4aKykQ2hIdAE59EGRbeocTt
+ surjjIw05uZ186SMhQrqCid+JyiuaGUJoEz1iA7PRtwOnXVEafxzNVr2r/CLoloWzvSeiRRQU+Q
+ CHsXnuxbEextifbvetshS70e3f09rlvC6mE2ohHB4/QoksIn0yheik6t4/x6imxx8DaSp4VfWyA
+ CV6lYqVhccy0m4A==
+X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
+ fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
+X-Authority-Analysis: v=2.4 cv=W6+txhWk c=1 sm=1 tr=0 ts=6b213438 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=HYrZrZQ_E1YA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=VwQbUJbxAAAA:8 a=r_1tXGB3AAAA:8 a=bC-a23v3AAAA:8 a=CQj461ePjVDZif4WjUgA:9
+ a=QEXdDO2ut3YA:10 a=t8nPyN_e6usw4ciXM-Pk:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-ORIG-GUID: GnuMvgl5kRULyscnP2BmSOpFYAqtnBz7
+X-Proofpoint-GUID: GnuMvgl5kRULyscnP2BmSOpFYAqtnBz7
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MCBTYWx0ZWRfX8XYC6Ply7L3+
+ l25V6LuE5e3wPJt+srEyKWL2qU0JUnBMBSmYduNC/3ZDkkQmLhOkWS3wQuq1VMx4/YzqxlJJ0xt
+ oy9YV9nq50zcuWD59Qee69A4RrkwXQqFddFAt04trJcKudv9R9LlYJm4K+D7IRzDQlAjU3w7kGl
+ f9nfJZW+Rlz8d5tD7b1wzLbOIDmdh6+sZvuzcokCxgYIM+sVw2YSHhkrmgoriGWtf0jApRVDNNf
+ XHXjAXc+Ojxdok7+WQTF9HJlFn3bSqroip0Ox2TRiWkdFeFQQcer/8CgkhYoJDs3fNzPInTRrWe
+ tO0im9DkwfMx8nhJ3esM9lGCf4ymCLvXdNl6mx+tEfQB5tRe6mEZYsPIo18HwPg4CsiX1NzHRYF
+ 43lnqblhDg81caPjGvNdY2ojILloCpwqgDmwL1SDKTefrE6mf0N7vtQ6VwS/icxl1NdDaG69Wpl
+ 0AdZse1PfVq6fOH6CKA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MCBTYWx0ZWRfX9nIzBhLpYSxQ
+ okUJd8Ui2yPXUhBbaGZV3T8/ksVrpnS2fEYVOi4SfurAPvA1UyMpcBpdPGSOzeWVFVN7G7KK7gR
+ i+p4nIi4ixqR4Apx6qvW70Vt+vgcAdk=
 
-When the OF (oscillator failure) flag is set, setting the time on an
-M41T8x gives a wrong result. To reproduce, on an M41T83 with no backup
-battery (here rtc1), remove power long enough for the oscillator to
-stop, then boot. At boot, the driver reports "Oscillator failure",
-which means OF is set. Then set the time, check that the driver took
-the OF path, and read the time back:
+Update zero-initialized padding field requirement on input parameters
+for output only DEV_QUERY IOCTLs.
 
-  $ hwclock --set --date '2026-12-14 12:00:30' -f /dev/rtc1
-  $ dmesg | grep -o 'OF bit.*'
-  OF bit is still set, kickstarting clock.
-  $ hwclock -r -f /dev/rtc1
-  2026-12-14 12:00:18.237742+00:00
+FW info DEV_QUERY IOCTL is not included in any released kernel yet.
 
-Why 12:00:18:
+Reference to an earlier attempt to enfore zero padding field
+requirement for all cases is in
+https://lore.kernel.org/dri-devel/20261208-dev_query_ioctl_fix-v3-0-faf5c5fa4cde@imgtec.com/.
 
-On the M41T8x, the seconds register (0x01) holds two things:
-
-  - bit 7:    ST (Stop). 1 stops the oscillator, 0 lets it run.
-  - bits 0-6: the seconds, in BCD: each hex digit is one decimal
-              digit, e.g. 0x30 = 30 seconds, 0x14 = 14 seconds.
-
-Because they share one register, every write that changes ST also
-writes the seconds.
-
-When OF is set, m41t80_rtc_set_time() does:
-
-  time += 4;                   /* add 4 s to the given time     */
-  write time registers;        /* RTC = given time + 4 s        */
-  write(SEC, 0x80);            /* ST=1, oscillator stopped      */
-  write(SEC, flags & ~0x80);   /* ST=0, seconds = flags         */
-  msleep(4000);                /* oscillator runs for 4 s       */
-  write(FLAGS, flags & ~OF);   /* clear OF                      */
-
-Step by step:
-
-  1. The driver adds 4 s to the time it is given, assuming the clock
-     will not count during the 4 s sleep, and writes it to the time
-     registers.
-  2. To restart the oscillator, it sets ST and then clears it. The
-     write that clears ST uses flags, the value of the Flags register
-     (0x0f), not the seconds.
-  3. With no backup battery, the Flags register holds OF (0x04) and
-     BL (battery low, 0x10): 0x04 | 0x10 = 0x14. Reading it after
-     boot, before the time is set, confirms this:
-
-       $ i2cget -f -y 2 0x68 0x0f
-       0x14
-
-     So the seconds register gets 0x14, which in BCD is 14 seconds.
-     The time is now 12:00:14: the seconds that were written in
-     step 1 are lost.
-  4. The oscillator is running again, and the driver sleeps 4 s.
-     By the time it is read back, 12:00:14 has become 12:00:18.
-
-With a good backup battery the oscillator keeps running across power
-cycles, OF stays clear and this path is not taken. It is still hit
-whenever OF is set: when the time is first set on a new board, or after
-the battery was missing, flat or replaced. Without a backup battery it
-is hit after every power cycle.
-
-Fix:
-
-  - Don't add 4 s to the time.
-  - In the write that clears ST, write the seconds that were written
-    to the time registers instead of the Flags value:
-
-      write(SEC, buf[SEC] & ~0x80);  /* ST=0, seconds kept */
-
-With the fix, the same test, with OF set, gives:
-
-  $ hwclock --set --date '2026-12-14 12:00:30' -f /dev/rtc1
-  $ dmesg | grep -o 'OF bit.*'
-  OF bit is still set, kickstarting clock.
-  $ hwclock -r -f /dev/rtc1
-  2026-12-14 12:00:35.225771+00:00
-
-This is the expected result: the time read back has advanced by the
-time hwclock --set took, about 5 s (time(1) measured 5.1 s in a
-separate run). This also shows that the clock counts during the 4 s
-sleep, so the 4 s compensation is not needed.
-
-Fixes: 1a7ed2fffbe3 ("rtc: m41t80: kickstart ocillator upon failure")
-Cc: stable@vger.kernel.org
-Signed-off-by: Changwei Zou <changwei.zou@canonical.com>
+Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
 ---
- drivers/rtc/rtc-m41t80.c | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+Changes in v2:
+- Restrict dropping zero-padding field validation requirement to output
+  only DEV_QUERY IOCTL as reported by Sashiko.
+- Update return value for FW info DEV_QUERY IOCTL after dropping zero
+  padding field check as reported by Sashiko.
+- Update expectation on query info DEV_QUERY IiOCTL params as reported
+  by Sashiko.
+- Link to v1: https://patch.msgid.link/20261215-output_only_ioctl-v1-0-dfcbee9db8cc@imgtec.com
 
-diff --git a/drivers/rtc/rtc-m41t80.c b/drivers/rtc/rtc-m41t80.c
-index cfab27aaa518..24bf9e87ff74 100644
---- a/drivers/rtc/rtc-m41t80.c
-+++ b/drivers/rtc/rtc-m41t80.c
-@@ -229,16 +229,10 @@ static int m41t80_rtc_set_time(struct device *dev, struct rtc_time *in_tm)
- 	struct rtc_time tm = *in_tm;
- 	unsigned char buf[8];
- 	int err, flags;
--	time64_t time = 0;
- 
- 	flags = i2c_smbus_read_byte_data(client, M41T80_REG_FLAGS);
- 	if (flags < 0)
- 		return flags;
--	if (flags & M41T80_FLAGS_OF) {
--		/* add 4sec of oscillator stablize time otherwise we are behind 4sec */
--		time = rtc_tm_to_time64(&tm);
--		rtc_time64_to_tm(time + 4, &tm);
--	}
- 	buf[M41T80_REG_SSEC] = 0;
- 	buf[M41T80_REG_SEC] = bin2bcd(tm.tm_sec);
- 	buf[M41T80_REG_MIN] = bin2bcd(tm.tm_min);
-@@ -273,7 +267,8 @@ static int m41t80_rtc_set_time(struct device *dev, struct rtc_time *in_tm)
- 			dev_dbg(&client->dev, "Can't set ST bit\n");
- 			return err;
- 		}
--		err = i2c_smbus_write_byte_data(client, M41T80_REG_SEC, flags & ~M41T80_SEC_ST);
-+		err = i2c_smbus_write_byte_data(client, M41T80_REG_SEC,
-+						buf[M41T80_REG_SEC] & ~M41T80_SEC_ST);
- 		if (err < 0) {
- 			dev_dbg(&client->dev, "Can't clear ST bit\n");
- 			return err;
--- 
-2.53.0
+---
+Brajesh Gupta (3):
+      drm/imagination: Relax zero-padding requirements for DEV_QUERY IOCTL
+      drm/imagination: Relax padding field expectation for FW info query IOCTL
+      drm/imagination: Relax padding field expectation for GPU info query IOCTL
+
+ drivers/gpu/drm/imagination/pvr_drv.h | 2 +-
+ drivers/gpu/drm/imagination/pvr_fw.c  | 7 -------
+ include/uapi/drm/pvr_drm.h            | 9 +++++----
+ 3 files changed, 6 insertions(+), 12 deletions(-)
+---
+base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
+change-id: 20261215-output_only_ioctl-cb29ac1d68b5
+
+Best regards,
+--  
+Brajesh Gupta <brajesh.gupta@imgtec.com>
 
