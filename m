@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797350544;
-	b=OZACBqhUObPylTKaVf27YjfHhRxkHH7x1/lfDc9kx5Ln13GOrsUPKkzGqztHp73GWtOf
-	 FZlgAcILEFRzxEgP8NS2hb0ynR3taVqAurUkukTH/0O8UdTlMrW9yoI42mf/XLVL8odjO
-	 CIEnO1o2E3gOrfgrJ72qQP0H1P5WVnMxape/uHlATtUtVKlcoJ42Gb9LS6k+w/RUmjVVu
-	 dW6fgZxV2/J+7FZeJwdQr1m7ZopNe90ascDGUtweZ2COJipvFqzjfBe24FI8vseSKdeDY
-	 VLKDEFb9XNzcWvYpbsHDxKgsRmJyc3hux59AJKEB2pud9OuWMLt32NIp0IQ2BygXLsA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350544;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jGz+0sFkY1XqKjtrc6Z8fXvoOgFlEicLg1rZv/XvovA=;
-	b=R85XsMRkmfo7tUS+O5dUG8HVBvW2IdUa/tvWun6ipXZP/vlJiHRaCK5Anz2/rioNC2YX
-	 FaRMh8/co1Mwlo7RFMNPpNfBqaiBS0LlfjIkLM3O6rCvOwGLud8EBI1ed2ICKetzqHVMO
-	 h3sSLgAaIR39E1FK0HyLjo7nio1D0h479ntbTMxWZ8DkChl8Lxnw4NRG8mH55lBqBMzCO
-	 eS3gQcGpbhhiNlCnJfI5zGE5fJFT+sxsm+e6aZzrbmJ5sKLLZMLU1eTYPofjo71EuFGcY
-	 kSw4hVHwnKXcKPQwjxnIYxK+ZoV4JtIRIdk24FMK2uW7Lszvn8f29jZQFEFvisS6WqQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2OMLZfn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797350551;
+	b=O8t/td4BTS6Hs8DuKAeJtfIzMBj8gVGARzB0270V8yeCtX4kpwjntNmrmDeiZEGknnek
+	 k61oKs9X/OGU5jHXPfx3p9El/QXOl+tfd7icAQ5hQX4rMmDfB7K9/e5b2xn9J0h2T4mpv
+	 mQauECmXsjEohQ3uzSoUG5oZRI4gOmkRcep1EWaq+A15YWf1xCurVibWmD1vT5AVaQ+Z0
+	 P0d3mVX3++3SVhrF2DzWTX5/TbFaA3skEQR/eVXo3EVZjzJUaqUNgEIdmNWzaLYspMNTM
+	 cEPjMur69q2ByuCi7MnlMcZcNeK+4MB5GZRwLb/vO+/sJxUJE6gdUG4vSzn/Wfdl/6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350551;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=589HjmnQykebBpVl8y/LutQeXUI7NKmd/xYu3RtuTeU=;
+	b=mPN4aY9vec/CobW+C/OXcJPauj1vNhDsLEgOvPTMfD3dnHrzl7JX2WzQEy8B0h9fbqCx
+	 1VQ6vdYeCyJ6cBgUmF8Crroesj2ANPlGsq6b4KxGf+tYAXl5dIiWp/fQTZo6tzvatz9mr
+	 EZpjpMNyk2TF4gZYd6RFdmymu4Hsxk/P4/t6q1JFpY2mSxTRfv7KAwtU5eOlIEJoKL8dy
+	 wLSqhEGdWRg9lpn9OKTbDu/EyNW+5NaOrDljZ1PW4Z4y6FG5+/v5WnR5q7GEOduN4zSEh
+	 e1RYhFFcPJ65OWD8QmMbpAU1AvicQIj1LHox/miUcl75sSPgI1HCcVAs0tnjrgxXHcA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yF3niWAO;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24531606A326;
-	Tue, 15 Dec 2026 16:02:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30CB606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2OMLZfn
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797350544;
-	b=Mv96jGEhSJd1gMqfsgDjJfiTuJrKTYsJrDAWftudv5xjlrGwoiJMfq2Vv98zGYvtPeWS
-	 7ftgJ3nfKN3SM34iTo75Bm9Q2WEqXZye+c3+3M7ZJtsAYO5m9HWMdG4Ekz48bpWgrBQ6i
-	 pIpvFoCwKNukDXYHloZLNaQpekuI+Cz52ySapK17wSUPzomYaaB3ugXcdHDU6WgIk1FhK
-	 EWfnvFBhdk9hzUWnxOyxXnZxrCBY7x0w5pgAQ0u1hc4k7D01azYFn+BHbNcDOBLdlGF3H
-	 e663FHhq8hrbvI86kqGtMYHFq1R1SDCUA6eQAOHJCj0EERdshTZQCuSDToZDHO0tEgQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797350544;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jGz+0sFkY1XqKjtrc6Z8fXvoOgFlEicLg1rZv/XvovA=;
-	b=FgCgkdnxHX61VtatowirbAKZRC+4G1U7Rnn1wn6if3rbs8mbkoeuUk1lgmId0iHNgt7K
-	 qooYSg05bczbEuMdWHknKV34OfwtnvFIylvwcfVlvFj4H5pI8ov5SbusmXsyyikwKj1/r
-	 mmDiRV8slE5T5Q4JwTHLjFt9VrYK8ZtvbOc7Dx70aodk8l4qbwN1HlBXAZgZNEsBLzPEd
-	 Q1dvxI5qJaBJFoKb3ZYR2f2zq0Pd2drVI3XS2Sbm/CnwXVYxSKyZ+JfhcRvAMYMCuGHIl
-	 ys4NREoZKz/0PUVM/Yq1AJeOrd8GyOUcWCdtAoj49zgka/f/69tt+RjeuGQlnwDMiSQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 671481F01565;
-	Tue, 15 Dec 2026 16:02:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797350543;
-	bh=jGz+0sFkY1XqKjtrc6Z8fXvoOgFlEicLg1rZv/XvovA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=I2OMLZfnnOr/ZVYiDc8DkOKdXB380fYaC2/DMXhSC1Ttf409B0YSEVl1D36fwvzW4
-	 xEuSG+f6MhmES7pCGMddZI6O1rT9OJa01tN9o74QXuc9TbVC3yTqFaVeJnhBpRxnmN
-	 XzJyr2sawvMA810Xop1Z2xXIQ4Uur82q+8ljsjP2pSC+R+HObfUVrY/q8OT86UGrTT
-	 36UYA9q3c93WOz7WfaxPFK2Y0+2m4x0bmd2XG+wNa3KK15yGjVhlzjGCM5Pbs52w2Z
-	 Ajbx0IaqF8tO8V0WDbMFYArZc3aceinFvzZoDEyTS1wr074Cj06ZirGnHSyHGKRScg
-	 Nq3qbqrYsG/jQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E0B7954253;
-	Tue, 15 Dec 2026 16:02:22 +0000 (UTC)
-From: Serafin Leschke via B4 Relay <devnull+serafin.leschke.hexagon.com@kernel.org>
-Date: Tue, 15 Dec 2026 17:01:32 +0100
-Subject: [PATCH wireless] wifi: iwlwifi: mvm: fall back to non-A-MSDU TSO
- when no subframe fits
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yF3niWAO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 144781F00936;
+	Tue, 15 Dec 2026 16:02:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797350551;
+	bh=589HjmnQykebBpVl8y/LutQeXUI7NKmd/xYu3RtuTeU=;
+	h=Subject:To:Cc:From:Date;
+	b=yF3niWAOgcwKC5udj1yhlqWS4aNoYttqnphA2Z/tShQitFx+nCOCedV/lBvZCTVS1
+	 37cDd25Gd5nmJQRWd65c0WKC1bjL3ffanCi0u2+1JKmA2DPjBjM0GNGg8vsBcqkglp
+	 fzkpMDRn3f49vUH9RzmEivHQwQgditgKW2JmUJHc=
+Subject: FAILED: patch "[PATCH] fuse: don't truncate under a shared inode lock in" failed to apply to 6.1-stable tree
+To: mszeredi@redhat.com,sashiko-bot@kernel.org
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 15 Dec 2026 16:49:17 +0100
+Message-ID: <2026121517-gallantly-oozy-38a8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,121 +51,157 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-mvm-tso-zero-subframes-v1-1-4b472c8792f8@hexagon.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBAFf6Xs2QUTSUF/RTzE9kVXTCO7bRVL/
- 92ox2GYWcigAqNDs5BiFpMyVHCbhrprHC5g6SuT3/rWeRc4z5lHK/yGFrbpnDRmGEff7vsQI3Y
- hUY0fiiSv3/hIT1HcYUanv6nZDd34/dK6fgC+rRlIhAAAAA==
-X-Change-ID: 20261215-mvm-tso-zero-subframes-a269d5aae35f
-To: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Cc: linux-wireless@vger.kernel.org, stable@vger.kernel.org, 
- Oliver Facklam <oliver.facklam@hexagon.com>, 
- Markus Staeuble <markus.staeuble@hexagon.com>, 
- Serafin Leschke <serafin.leschke@hexagon.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797350542; l=3992;
- i=serafin.leschke@hexagon.com; s=default; h=from:subject:message-id;
- bh=vt31vurqPrVUf/EagS/9Cc9bK3Xn3JnhP/DnF32giJw=;
- b=MvE8f8VcWCd7O5mjY8gslqXCF/7wg0S2Q6hL5KNyrg1OhSYHqMgyhmfuKvw7cb5CvN5CKLvPg
- EoNc1Mca7x/CHSSH4+vWCZz3ukSUg52JFauIahOWg70jQpBVQmxOXaR
-X-Developer-Key: i=serafin.leschke@hexagon.com; a=ed25519;
- pk=VUhpFzaCzKoLmKI05mS/7hTnJQ1MvWRS12QCwPOpIxA=
-X-Endpoint-Received: by B4 Relay for serafin.leschke@hexagon.com/default
- with auth_id=1891
-X-Original-From: Serafin Leschke <serafin.leschke@hexagon.com>
-Reply-To: serafin.leschke@hexagon.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
 
-From: Serafin Leschke <serafin.leschke@hexagon.com>
 
-iwl_mvm_tx_tso() computes how many TCP segments fit into one A-MSDU:
+The patch below does not apply to the 6.1-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-	num_subframes = (max_amsdu_len + pad) / (subf_len + pad);
+To reproduce the conflict and resubmit, you may use the following commands:
 
-and iwl_tx_tso_segment() then segments the skb with a gso_size of
-num_subframes * mss.
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git checkout FETCH_HEAD
+git cherry-pick -x 19a98978259e6b447d1eb2eaba35d897762b4ab5
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121517-gallantly-oozy-38a8@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
-mvmsta->max_amsdu_len is checked for zero at the top of
-iwl_mvm_tx_tso() and read again in iwl_mvm_max_amsdu_size(). The TLC
-notification handler updates mvmsta->amsdu_enabled and
-mvmsta->max_amsdu_len without synchronisation against the TX path. If
-the firmware disables A-MSDU between the two reads, max_amsdu_len is 0
-and so is num_subframes.
+Possible dependencies:
 
-skb_gso_segment() is then called with a gso_size of 0. On a 6.8-based
-PREEMPT_RT kernel, skb_segment() never advanced and allocated segments
-until it failed with -ENOMEM, stalling the whole system for 40 to 70
-seconds with RCU stall reports.
 
-Send plain MPDUs in that case, through the same path used for TIDs
-without A-MSDU, as commit 92cee08dc4f0 ("wifi: iwlwifi: mld: fix TSO
-segmentation explosion when AMSDU is disabled") does for the mld
-driver.
 
-Fixes: 08f7d8b69aaf ("iwlwifi: mvm: bring back mvm GSO code")
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 19a98978259e6b447d1eb2eaba35d897762b4ab5 Mon Sep 17 00:00:00 2001
+From: Miklos Szeredi <mszeredi@redhat.com>
+Date: Mon, 23 Nov 2026 17:08:58 +0100
+Subject: [PATCH] fuse: don't truncate under a shared inode lock in
+ fuse_direct_IO()
+
+On a failed write fuse_direct_IO() rolls back the i_size extension done
+by a partially completed extending write.
+
+	/* For extending writes we already hold exclusive lock */
+	if (ret < 0 && offset + count > i_size)
+		fuse_do_truncate(file);
+
+The comment states the safety argument: if the write extends past EOF,
+then fuse_dio_lock() must have taken the inode lock exclusively, so
+fuse_do_truncate() -> fuse_do_setattr() -> fuse_set_nowrite() is
+serialized against other truncates.
+
+That argument does not hold, because the two sides test different
+snapshots of i_size.  fuse_dio_wr_exclusive_lock() decides on the lock
+mode using fuse_io_past_eof(), and fuse_direct_IO() re-reads
+i_size_read() afterwards.  i_size is not protected by the inode lock in
+fuse, only by fi->lock, so it can shrink in between.
+
+Fix this by only rolling back when the inode lock is held exclusively,
+which is what fuse_do_truncate() requires.  Pass that down from
+fuse_direct_write_iter(), which already knows; the ->direct_IO instance
+is only reached for writes through generic_file_direct_write() from
+fuse_cache_write_iter(), which always holds the lock exclusively.  It is
+also reached for reads from generic_file_read_iter() with no inode lock
+held at all, but the rollback is write-only, so the flag is ignored
+there.
+
+Skipping the rollback in the shared case is correct: the write was
+non-extending when the lock mode was decided, so there is nothing to roll
+back.  Should a concurrent shrink have left i_size larger than the
+server's size, fuse_invalidate_attr_mask(FUSE_STATX_MODSIZE) has already
+been called and the next getattr resyncs it.
+
+Fixes: 153524053bbb ("fuse: allow non-extending parallel direct writes on the same file")
 Cc: stable@vger.kernel.org
-Reported-by: Oliver Facklam <oliver.facklam@hexagon.com>
-Suggested-by: Markus Staeuble <markus.staeuble@hexagon.com>
-Signed-off-by: Serafin Leschke <serafin.leschke@hexagon.com>
----
-Seen on Jetson AGX Thor and Orin systems with Intel AX210 (firmware
-86.fb5c9aeb.0) in station mode, running NVIDIA's 6.8.12-based
-PREEMPT_RT kernel. With the rate-control debug log and a kprobe trace
-enabled, one system froze 17 times in under four hours. Each freeze
-followed a TLC notification that set the A-MSDU size to 0 (395 such
-notifications that night). The trace shows iwl_mvm_max_amsdu_size()
-returning 0, and about 2 us later on the same thread
-iwl_mvm_tx_tso_segment() entered with num_subframes == 0. On 6.8 the
-WARN_ON_ONCE() on the skb_gso_segment() result then fired with
--ENOMEM once the allocations failed; current trees return -ENOMEM
-without a warning.
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-dd214614-11a0-4836-a4f8-d013da3d86b7
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 
-The double read is unchanged in current mvm, so wireless/main has the
-same window.
-
-Unlike the mld fix, no WARN_ON_ONCE() is added: in mvm a zero result
-is reachable whenever the firmware disables A-MSDU while a TSO skb is
-being prepared, so it does not indicate a driver bug.
-
-Reading mvmsta->max_amsdu_len only once would close the race, but
-would still rely on no non-zero limit ever being smaller than one
-subframe. The check covers both cases and leaves
-iwl_mvm_max_amsdu_size(), which rate control also calls, unchanged.
-
-Testing: compile-tested on wireless/main (arm64, W=1). The same change
-on the 6.8-based kernel has run on eight of our systems for one to seven
-days without an RCU stall. Four of them had logged RCU stalls in the
-weeks before. It has not been runtime-tested on wireless/main.
-
-The analysis, the patch and this changelog were prepared with an AI
-coding assistant (Claude) working from our traces and the driver
-source; I reviewed the result and can answer for it.
----
- drivers/net/wireless/intel/iwlwifi/mvm/tx.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-index d3c2fe830477..2f19d62d431f 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/tx.c
-@@ -962,6 +962,10 @@ static int iwl_mvm_tx_tso(struct iwl_mvm *mvm, struct sk_buff *skb,
- 	 */
- 	num_subframes = (max_amsdu_len + pad) / (subf_len + pad);
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index 993a1d2b3151..545d29dedcd7 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -1825,14 +1825,15 @@ static ssize_t __fuse_direct_read(struct fuse_io_priv *io,
+ 	return res;
+ }
  
-+	/* Limit smaller than one subframe, send without A-MSDU */
-+	if (!num_subframes)
-+		return iwl_tx_tso_segment(skb, 1, netdev_flags, mpdus_skb);
+-static ssize_t fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter);
++static ssize_t __fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter,
++				bool exclusive);
+ 
+ static ssize_t fuse_direct_read_iter(struct kiocb *iocb, struct iov_iter *to)
+ {
+ 	ssize_t res;
+ 
+ 	if (!is_sync_kiocb(iocb)) {
+-		res = fuse_direct_IO(iocb, to);
++		res = __fuse_direct_IO(iocb, to, true);
+ 	} else {
+ 		struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
+ 
+@@ -1856,7 +1857,7 @@ static ssize_t fuse_direct_write_iter(struct kiocb *iocb, struct iov_iter *from)
+ 
+ 		task_io_account_write(res);
+ 		if (!is_sync_kiocb(iocb)) {
+-			res = fuse_direct_IO(iocb, from);
++			res = __fuse_direct_IO(iocb, from, exclusive);
+ 		} else {
+ 			struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
+ 
+@@ -2774,8 +2775,13 @@ static inline loff_t fuse_round_up(struct fuse_conn *fc, loff_t off)
+ 	return round_up(off, fc->max_pages << PAGE_SHIFT);
+ }
+ 
++/*
++ * @exclusive tells whether the inode lock is held exclusively.  Only then is
++ * it allowed to truncate the file in the error path below.  It is only looked
++ * at for writes, so read callers may pass anything.
++ */
+ static ssize_t
+-fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
++__fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter, bool exclusive)
+ {
+ 	DECLARE_COMPLETION_ONSTACK(wait);
+ 	ssize_t ret = 0;
+@@ -2869,14 +2875,31 @@ fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
+ 
+ 	if (iov_iter_rw(iter) == WRITE) {
+ 		fuse_write_update_attr(inode, pos, ret);
+-		/* For extending writes we already hold exclusive lock */
+-		if (ret < 0 && offset + count > i_size)
++		/*
++		 * Rolling back a failed extending write needs the exclusive
++		 * inode lock.  The i_size read above may have raced with a
++		 * concurrent shrink by the server, in which case this is not
++		 * an extending write after all and there's nothing to roll
++		 * back; the attributes were invalidated above anyway.
++		 */
++		if (exclusive && ret < 0 && offset + count > i_size)
+ 			fuse_do_truncate(file);
+ 	}
+ 
+ 	return ret;
+ }
+ 
++/*
++ * Writes only get here through generic_file_direct_write(), which is always
++ * invoked with the inode lock held exclusively.  Reads also get here from
++ * generic_file_read_iter() without any inode lock, but @exclusive is not
++ * looked at in that case.
++ */
++static ssize_t fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
++{
++	return __fuse_direct_IO(iocb, iter, true);
++}
 +
- 	if (sta->max_amsdu_subframes &&
- 	    num_subframes > sta->max_amsdu_subframes)
- 		num_subframes = sta->max_amsdu_subframes;
-
----
-base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
-change-id: 20261215-mvm-tso-zero-subframes-a269d5aae35f
-
-Best regards,
---  
-Serafin Leschke <serafin.leschke@hexagon.com>
-
+ static int fuse_writeback_range(struct inode *inode, loff_t start, loff_t end)
+ {
+ 	int err = filemap_write_and_wait_range(inode->i_mapping, start, LLONG_MAX);
 
