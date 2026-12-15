@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343759;
-	b=LpUYfLnQuypSqZSeyC7aS4YM4Z5ujoM7rc6Y8JKVRwQKC6DVrqsnBrgpGoM9Awk7FFRC
-	 UbK1L6xnCKILVompgOmbkYabfi19er4zP+I5gj7tcQ9RiQdAxIDjDwUdC1BdxEWecyN6Y
-	 3I8N9zE6nIfrPdSuDxHy+4hagQVtx2vnZnV6OqMtVXO0X9YiFDKugLm37IyEL8JnPwmyM
-	 F5cOj6eIAZXU3ANVrWFuqxSYiIiZ43TH5JiIyrV+9RwykQCBkgbMQjmKF3TJL99IxTaEI
-	 ndIlhsv2TjgXav3EdvcgVOA0aQiXm00XY83PQQKkvKvZyBCIkkIDM3Bxdc5L+DuR/WQ==
+	t=1797343762;
+	b=t0Sebg+wx/vL4lKT3TkNOV8sD5tDwQ56Z8dtcq3PmdPMl678BpR3SXWwe+UGAJ7n5OWd
+	 4QfVgsYHZxKoxJpBS6oFHkpKTNegoW0GBF1xd9LlQOT6JmmegmCWxNJTQY6hRskR+ahqq
+	 XI+5fotAjQy3FcWv8HZ8qfSusuLaflm5oaYmA+oHJV/hPQuNNd3SrNkh/WW7a2T26GFWv
+	 qVu6fG5J/JW2W+8dju1PMUNcec/+nwe/VvqvODvhGRW9/Fj+yW+ja0l/LRh68p9I/8OxF
+	 9MbaZ2D4Zx1WYJapLJ3K1+MVZ0YaV+vU1dt5rdnlsN3W8zkEI3GUD8+gKBN/p6bOK7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343759;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343762;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=z6Rzp/HyetjRWA/aREM5WMibPHQkgVR3yAEVtcWs2CU=;
-	b=M9CWNLjS+pzj/QXrHIX9mbM884wsElBdSq1xH8yg5NZ1+gnq3MIG93MQ9t3RIzNlKeUA
-	 c2u2UNjJuShRmeUw/E4iXbUN3HQVz0BbpxnKWCkciNtmWE46KryarncTFTCsBEvid9CTG
-	 ysYDD0TeZNdvbLZmjp6iWD4XE4bFeWttPNwpobB7CHhxwCDyBu8dCgDDs11b2PdIAiEhJ
-	 xcjSvzx4TWQDTf4hbLxECHun4Ta3h26EFKJLv3lrgw5gdYncDooZ5x4SLTsy9aa5fW/JP
-	 uyDN3aAHHT/UvC+igFuInKkP0KZj0L2PcrHTrvjzICMUs+jbKQkfDzwafn7BQu32wfA==
+	bh=mm6Rx/9s2pnFiajncmazLiQyimE12yrHvRb8j43T8d0=;
+	b=p8+e5UUdERHqzf5Gh9K8UPyBAFbKmRPV0a/u6TJO4tCookH6Fd4XN41D2JWTRmp+uWkd
+	 ndgOyK61Cw4ZebP5pAGrc7bkp7CJRi2bMPa9GGxY/ETGr9JeEKurzK+Wi2YjGcLN9MlkX
+	 XbufC9a+jfbDi4PrY6XOtxm1NkxBgXlLGG9n3Cmko8/VXUPeeCH7AvGGs0lWwKBFnrUvS
+	 SngooMA/GkNuLvWphUWeEN4WA0GPi/5ZwE7pgdxZ0u4TDLyYUyzFyAA11tBEjWq1rqBlk
+	 n0Zy1YhKbhnNKjWT36F9+bflY8sr6AajaZuZq60ryzF4xVJPa63hL3TCJr5RXxAmTPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aWLkXQar;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W8cm88QZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D41606A331
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:09:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 517E8606A326
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:09:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=aWLkXQar
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A0F51F01569;
-	Tue, 15 Dec 2026 14:09:18 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W8cm88QZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 883BE1F01564;
+	Tue, 15 Dec 2026 14:09:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797343759;
-	bh=z6Rzp/HyetjRWA/aREM5WMibPHQkgVR3yAEVtcWs2CU=;
+	s=korg; t=1797343762;
+	bh=mm6Rx/9s2pnFiajncmazLiQyimE12yrHvRb8j43T8d0=;
 	h=Subject:To:Cc:From:Date;
-	b=aWLkXQarBIxpIKnwfKFqUg1kDwKzKzej0eN/LTZDapNCocUvCwisnslCkyYQt0ks+
-	 u2ogqsBHii6gU6Gt671NWeIT33tZ4T9YSYyBFSqe50azj75hamonRe0GRmX/PFRyno
-	 2soIRlCboQbddR88U15Lr5NbVUyYu9wPhU2e/RiY=
-Subject: FAILED: patch "[PATCH] gpiolib: let the character device free its IRQs first on chip" failed to apply to 6.18-stable tree
+	b=W8cm88QZ7fYs7YJsAzYM2c89KBldGUoqYgBR+ZgahjTcqprrreSL2uVnHqj1JJWee
+	 OhHXBuGrA3ODcsdAxuI2SN+dA5Zhhj6G9V/MkMRdEDM5vS2NaDOt/LRz6GHpkJM6ya
+	 Ab6e+qdiu7iVl411fYUDE7luHT9E7o46RDt+bmz8=
+Subject: FAILED: patch "[PATCH] gpiolib: let the character device free its IRQs first on chip" failed to apply to 6.12-stable tree
 To: aambrozewicz@nvidia.com,bartosz.golaszewski@oss.qualcomm.com,warthog618@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:02:14 +0100
-Message-ID: <2026121514-multiply-wildfowl-24a1@gregkh>
+Date: Tue, 15 Dec 2026 15:02:16 +0100
+Message-ID: <2026121516-unhitched-evacuee-de3a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 93552fdc4a400ed2742f57502c42439a4b7da293
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121514-multiply-wildfowl-24a1@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121516-unhitched-evacuee-de3a@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
