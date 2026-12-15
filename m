@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343493;
-	b=xiI1QNpRJ2DueK0QCoLGNp8IdEBvOVqVF9StWOS/f7KFwjcSsq9fTQQWsLfjir3pQjAC
-	 6nmHlYvTq+U3MVb6b/O8Y5EizYat3iZX/scVO1oUWLxW69w9FVkXClC6M8CkRZdWIerhe
-	 59EqCwo6nHPdY4YPeUX8ERbyhqyUf41w4zVP3RDbgMEm3Ym8wlaHQ8T9LPPpLMYOE08Sd
-	 jFJtPxUQSZbEWNylQONbLV+5MObnzRMumOMyXk0eora7aa45dCu8sE/UdOB0GdtT9KMCi
-	 gyoVgfZmFsF1m4hPg1hG22RCybSthM6N0bRy3ZGNsB66Gc+CdYgjOGSKZDwKK6g3kOw==
+	t=1797343494;
+	b=xzbpIgI2uDyCh8ZlgLX1FHX1To17vmJw/6EIwHNZ+5yZtO7zfpXI85bYj6p/oSAtHz3T
+	 j7Kpw//MDYAEBlfrFhLZn3mbvcAzgBptv+8EGHGmPMv87gfgxZdBgqo+8HgyYZBaB1xUv
+	 5huS35bpzfXzGU8HT51TRJixWWvBcheygPn5IMg/7fplV4+TpSlD0AMkBtdh9rc4deEPU
+	 R9A8BmIvwkCk1ohQmjp5pXVfdNjBq7s53FKEaVMY6xexILqWrrJ+B1E2durAjQHyfHLTV
+	 nvdgTnL85/zJVyR/hqj8DWafGy963bb0cVOEEOxmlKfFc0cVM0KiW485K/nI4XGBKTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343494;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=gOsKNzXPB2A3sQj8tUPgLZQKj14foFgNtlL1mqMyHxM=;
-	b=hb57VIICyM/Cuo3v0LLjUkpzPV+73DCRed+QforjeSLvahZKT0Kwuo51qHwVCapmhYSW
-	 NzlDUDM/j6qeRTTgfLmPdrYckfFh0gTmvOkh8CWAE1ndqVsMYorHM+iVd3rzpuVvJk+Tf
-	 PCoIMFgq75pP7akB7oSy3SiL4ugw8WGzeTZWljY/2wd1tcGtvCdLJ6RFx6XXzrm2hbHJZ
-	 JKk/1k4D0Vv+LHRbQPgw9396hKyN3tFdFfuAqGvnm6YwyTlUM4r0zUFRzQHeiRZWSmxZI
-	 hYjqmVOfv6nA5DWam576SFj66KCdqgJyeqsyuobHxR2PoyGlD38MIuh1TAm//xPpE4A==
+	bh=gBU2Ifm3aotSrdc0WZAk/0ZUEI2IuHn/OdzZDNW3qOI=;
+	b=Cee8bP459GNxjJ3bCGwH5PUwym9bo9gEqmLG6byjjWjKW0ej7vaNa7YUT2L0yQ/Td/QX
+	 IuFW6heidPQ7ianvA5YM+l2YUzD2pSyLl7CmX2KMPjjWP4Kb6DF8yvmkOnRuLxMz1DxpM
+	 Db4EDcvug6TotP9Jp4h9m4+EkWLeXCPGChcOraSC66AHjG3KCseB2m9HxTPPnubuNoAIg
+	 sCvaFTooGa9IEspdBKJTKO/twXDT7Mk2Wboh0k8QyoBtuabpZj9huc6TKiWGswYtwVkFS
+	 t8GYpYqi7QVQbBeQw8JDfon3MEteq8FKIdxiBuKnyGsZuBaaiwuBJSEgLi07dzjfmzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lq8SW0e1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcGiu+qw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F54606A33E;
-	Tue, 15 Dec 2026 14:04:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94501606A32E;
+	Tue, 15 Dec 2026 14:04:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lq8SW0e1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3D691F01564;
-	Tue, 15 Dec 2026 14:04:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DcGiu+qw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8C9C1F01564;
+	Tue, 15 Dec 2026 14:04:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343493;
-	bh=gOsKNzXPB2A3sQj8tUPgLZQKj14foFgNtlL1mqMyHxM=;
+	s=k20260515; t=1797343494;
+	bh=gBU2Ifm3aotSrdc0WZAk/0ZUEI2IuHn/OdzZDNW3qOI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lq8SW0e1kKZZilufFxGSiTck7jv/z1qv6dv7DFNDHwz68v0VWpmoftbMcnhDmZx1P
-	 mVu5ZP0+wC8MMdzC9VK3hzqvwHJupx2ClqafJs7NRh9kOGYSdnEBx6kM83/UYNQqoV
-	 SUj3ohXLaJKUFt/7nLkUXYunDSJvqZ5MN8KkLypTT9Yu+dpk4WETcwpleODUqRpXng
-	 hd8+t7FC7xnliRPg0PqpcLfC3GmyHzu4rU5+PRM7XCSk1+Am3pld87S10NNkeR1O0H
-	 vzpGUfUgq/c4Q1gn775UGegQnD0px/kMwADQVcQooar/EL44lH8Fz2XQTek+ErdrKj
-	 dZfL4iLPfULww==
-Subject:
- Re: [PATCH net 2/4] ovpn: validate sockets before attaching peer transports
+	b=DcGiu+qwRqAMradEa/LAcPOgmI/CtwnaK2NDP9tsUFHugurj/mXV1bsDRe4XCBBUa
+	 97yKwxKmkn7dzurUVf50tE3iIHs7GJ/sNrrfRblDv4F5IR2PC4v2DEG1mCigh3+6mJ
+	 m3JsZgEpZuQ4dgHTR8hpzCNNlLfO6h728Z8BnlwGwo/ut2hTIkbPGYEAd0h+cc2bIx
+	 UHMf4MsQGaynIaTeSpch0PAU+zN9/dsajmzAbIxeoV/wjKsxFnvoEZN29Q0Ae9770e
+	 ttBunuhvtPGJyyKy4PsVc1B5bcGd++auPhqxN2jQDvXli/DFU7vNJqZWwm5hWleANj
+	 qybLGLihC9FLA==
+Subject: Re: [PATCH net 4/4] ovpn: recheck UDP socket family before transmit
 From: netdev-bot+sashiko@kernel.org
 To: antonio@openvpn.net
 Cc: netdev@vger.kernel.org, sd@queasysnail.net, kuba@kernel.org,
  pabeni@redhat.com, davem@davemloft.net, edumazet@google.com,
  andrew+netdev@lunn.ch, ralf@mandelbit.com, stable@vger.kernel.org
-Date: Tue, 15 Dec 2026 14:04:52 +0000
-Message-ID: <179734349230.3136.12237469523361677423@kernel.org>
-In-Reply-To: <20261214135827.1480856-3-antonio@openvpn.net>
-References: <20261214135827.1480856-3-antonio@openvpn.net>
-X-sashiko-severity: Low
+Date: Tue, 15 Dec 2026 14:04:53 +0000
+Message-ID: <179734349339.3136.2817664099477785453@kernel.org>
+In-Reply-To: <20261214135827.1480856-5-antonio@openvpn.net>
+References: <20261214135827.1480856-5-antonio@openvpn.net>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -64,96 +63,115 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-- [Low] ovpn_socket_new() (drivers/net/ovpn/socket.c) now decides between
-  its TCP and UDP branches with `sk_is_tcp()`/`sk_is_udp()`, held in the…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] ovpn: cross-family RX float causes peer deletion in
+  ovpn_udp_output()
+- [Low] The comment in ovpn_nl_peer_modify() (drivers/net/ovpn/netlink.c)
+  is wrong once this patch is applied.
 
 --
 
-ovpn: validate sockets before attaching peer transports
+ovpn: recheck UDP socket family before transmit
 
-ovpn_nl_peer_new_doit() now rejects a socket unless sk_is_udp() or
-sk_is_tcp() is true, because sk_protocol alone does not identify the
-socket layout. ovpn_socket_new() also switches to sk_is_tcp() and
-sk_is_udp() to choose its TCP and UDP branches.
+This patch makes ovpn_udp_output() check the socket family against the
+peer remote family again before picking the IPv4 or IPv6 UDP transmit
+path. On a mismatch it drops the packet with -EAFNOSUPPORT and schedules
+peer deletion with TRANSPORT_ERROR. TCP now uses the same shared
+transport-error work item instead of its own deferred delete work item.
 
-> diff --git a/drivers/net/ovpn/socket.c b/drivers/net/ovpn/socket.c
-> index 6cbeb2caaeeca..4765f4063b712 100644
-> --- a/drivers/net/ovpn/socket.c
-> +++ b/drivers/net/ovpn/socket.c
-> @@ -126,13 +126,15 @@ static int ovpn_socket_attach(struct ovpn_socket *ovpn_sock,
->  
->  /**
->   * ovpn_socket_new - create a new socket and initialize it
-> - * @sock: the kernel socket to embed
-> + * @sock: the kernel socket to embed; must be a real UDP or TCP socket
->   * @peer: the peer reachable via this socket
->   *
->   * Return: an openvpn socket on success or a negative error code otherwise
->   */
->  struct ovpn_socket *ovpn_socket_new(struct socket *sock, struct ovpn_peer *peer)
->  {
-> +	const bool tcp = sk_is_tcp(sock->sk);
-> +	const bool udp = sk_is_udp(sock->sk);
->  	struct ovpn_socket *ovpn_sock;
->  	struct sock *sk = sock->sk;
->  	int ret;
+> diff --git a/drivers/net/ovpn/udp.c b/drivers/net/ovpn/udp.c
+> index 055cdb1bee13b..b61df89453913 100644
+> --- a/drivers/net/ovpn/udp.c
+> +++ b/drivers/net/ovpn/udp.c
+
+[ ... ]
+
+>  #if IS_ENABLED(CONFIG_IPV6)
+>  	case AF_INET6:
+> +		/* IPv6 remote on an AF_INET socket: the peer floated here via
+> +		 * another socket
+> +		 */
+> +		if (unlikely(sock_family != AF_INET6)) {
+> +			net_warn_ratelimited("%s: peer %u: IPv6 remote, IPv4 socket\n",
+> +					     netdev_name(peer->ovpn->dev),
+> +					     peer->id);
+> +			ovpn_peer_del_transport_error(peer);
+> +			break;
+> +		}
+> +
+>  		ret = ovpn_udp6_output(peer, bind, cache, sk, skb, key);
+>  		break;
+>  #endif
+
+[Severity: Medium]
+Doesn't this turn the cross-family float described in the commit
+message into a way for an on-path attacker to tear down a peer?
+
+The outer IP and UDP headers are not covered by the AEAD. By the time
+ovpn_aead_decrypt() runs, ovpn_udp_encap_recv() has already pulled the
+UDP header, and the associated data is only the OVPN_AAD_SIZE bytes of
+the OpenVPN header. ovpn_udp_encap_recv() then finds the peer with
+ovpn_peer_get_by_id() without checking that the receiving socket is
+peer->sock, or even that it has a compatible family.
+
+So someone who can observe one fresh DATA_V2 packet from the client
+can deliver its UDP payload to the other-family socket of the same
+instance before the original arrives. It decrypts fine and passes the
+replay check, and ovpn_decrypt_post() calls
+ovpn_peer_endpoints_update(), which installs an IPv6 bind on an AF_INET
+peer (or an IPv4 bind on an IPV6_V6ONLY peer) and sends a float
+notification to userspace. The next packet sent to that peer, which can
+be just a keepalive, then hits the new check in ovpn_udp_output() and
+ovpn_peer_del_transport_error() deletes the peer.
+
+With a same-family spoof the bind is fixed again by the client's next
+legitimate packet. Here the peer is gone and the client has to go
+through a full reconnect, all because of a single redirected packet.
+For the IPV6_V6ONLY case this is also a change in behaviour, as before
+this patch such a peer was not deleted.
+
+The TX check is still needed for IPV6_V6ONLY being set after attach,
+and dropping the packet is clearly better than the oops in
+ip6_dst_lookup_flow(). But would it make sense to also refuse the
+incompatible float on RX, either by ignoring endpoints of the wrong
+family in ovpn_peer_endpoints_update(), or by checking the receiving
+socket against peer->sock in ovpn_udp_encap_recv()? Or is tearing down
+the peer from TX the intended behaviour here?
 
 [Severity: Low]
-This can't be triggered today, but should ovpn_socket_new() also reject
-the case where both tcp and udp are false? The new kernel-doc says the
-socket must be UDP or TCP, but nothing in the function checks that.
+This isn't a bug, but should the comment in ovpn_nl_peer_modify() in
+drivers/net/ovpn/netlink.c be updated along with this change? The
+previous patch in the series, "ovpn: reject UDP remotes incompatible
+with socket family", added this comment:
 
-The only caller, ovpn_nl_peer_new_doit(), drops these sockets before it
-calls ovpn_socket_new(), so nothing reaches this path right now.
-
-Inside the helper, though, the new booleans no longer match the callees.
-Those still pick a path from sk_protocol alone:
-
-drivers/net/ovpn/socket.c:ovpn_socket_attach() {
-	if (sock->sk->sk_protocol == IPPROTO_UDP)
-		return ovpn_udp_socket_attach(ovpn_sock, sock, peer->ovpn);
-	else if (sock->sk->sk_protocol == IPPROTO_TCP)
-		return ovpn_tcp_socket_attach(ovpn_sock, peer);
-	...
+drivers/net/ovpn/netlink.c:ovpn_nl_peer_modify() {
+    ...
+		/* The socket is owned by userspace: make sure it can reach the
+		 * remote. An IPv6 remote on a socket without IPv6 state would
+		 * crash the TX path in ip6_dst_lookup_flow.
+		 */
+    ...
 }
 
-drivers/net/ovpn/socket.c:ovpn_socket_release() {
-	...
-		if (sock->sk->sk_protocol == IPPROTO_UDP) {
-			netdev_put(sock->ovpn->dev, &sock->dev_tracker);
-	...
-}
+With the check above, ovpn_udp_output() returns -EAFNOSUPPORT before it
+calls ovpn_udp6_output(). That means ip6_dst_lookup_flow() is never
+reached with an AF_INET socket, so the crash that comment describes can
+no longer happen.
 
-ovpn_socket_release_kref() also uses sk_protocol to choose the detach
-call.
-
-Suppose a SOCK_RAW socket with sk_protocol == IPPROTO_UDP got here:
-
-- Both tcp and udp would be false.
-- The encap_type and sk_user_data ownership check would be skipped.
-- ovpn_sock->ovpn would never be set, and netdev_hold() would never be
-  called.
-- ovpn_socket_attach() would still call ovpn_udp_socket_attach() on the
-  socket, which is the wrong-type access this commit is meant to block.
-- Later, ovpn_socket_release() would dereference a NULL sock->ovpn.
-
-Could ovpn_socket_new() return -EOPNOTSUPP early when neither tcp nor udp
-is set? Another option is to pass the computed booleans down to the attach
-and release paths, so every site uses the same check.
-
-The same mix shows up in netlink.c. ovpn_nl_peer_modify() still tests
-sk_protocol == IPPROTO_TCP, while ovpn_nl_peer_new_doit() now uses
-sk_is_tcp(). For a socket that is already attached both checks give the
-same answer, but the file now uses both styles.
-
-Nothing later in the series touches socket.c, so this mismatch is still
-there at the end of the series.
+The netlink check is still useful because it fails early and returns an
+extack error to userspace. Could the comment give that as the reason,
+so that later readers don't conclude the TX path has no guard, or that
+one of the two checks is redundant?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214135827.1480856-2-antonio%40openvpn.net
