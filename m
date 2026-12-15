@@ -1,55 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298713;
-	b=fOLHRGYV6ZbxluzumAlUBVTdyhO+m/8MSx7YGuri2d96nC/1tlaFe1LTFwNR25nT4xex
-	 cjgYPqeQJI2Hl1RX+N57X27N7HZ7E15x9cLoIVtgnuMIu2HDu7Se55cM01+T8h8TxjRQC
-	 +tENmyYplE2d0GYY0KOJqeBuJK/5n55TRp3uhN85fFVAXSEl/r48AfBDoIITcPNy2jdsO
-	 H+meg12/4+iiHSqczQDktRTS4ws8G4TNEfPkDsBeo7RiFVv4EmIt3E3fL/yjWvadCYNco
-	 fj2xJfeSsmXFnmTY37j0tHccfy1vSvKHfeliAmBCBJt8Llm3J+M+XQ3ryHYocNjZxwQ==
+	t=1797298906;
+	b=IP5iItTSvPWxVm8Jk7FJYI3hke0Kl2NRYNHbUQelY9aCXfIWCw0wH6RMw7fvH2AxQ1n0
+	 Fxzzz8R1ryAS+sPN7CfWrA3iG8vFuTP9GtxVPXyHtQ3fL40az/HLm1dGX3LPmvcWG+qD2
+	 xsbAptRz3IfLGEROfg1H5DgrOVO6KRi7BZGzWpmRdkDZLsTOSqIUl5/tgD0OUxcmqzhXB
+	 HyOD1mgDVge8aFrdRRZeJ0LPkPeHAcE9BUqwsFr51hRGTgxpjpk39eIqHfjRg0fZYxaTX
+	 j38Xug9bFm3Jwv9FNerU9//JglyRGlFvwkjeRCnqtqwzgZu7s5m/cct52rmpM0O5dAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298713;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Zz1l/xtNUMo2S+RZJpfEtJ6T6tggboPQMfV4CWZnpmc=;
-	b=5jtgs+B+7KFSWX6Uv7zPWjAkW5AImkjzs4/JiMegowMndHEFsT6JJIHSDS70HUx4dC9U
-	 x34lc+cxrp63TU/p93Yn/dBMq74oWxw/eGQsSoq7KwoKUXet69YvBp4rFhka+ksYYGsYt
-	 LgT2I1PB1Mzqs50CsGjapGEPEwFzFNdOt1dP3lFwS65ejevGB2q9e3LVz5Ha9soQNVxKD
-	 PFjYjOL9NcxtawpK4us5trgClxFW7SM69HqbGGDciN3oGzwZ3zci8Jb74BeYScZf4T/kx
-	 Jj9p9xGG7/27J5AFSsSXnGeB6zrAwPFfXE6xAWgQ+XGGMdm/oD3h4HFSrSIHVuWkhUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797298906;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-OQ-MSGID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4OkNTVX6ZQ1Hdbz6Wml8O2Ip5XDgMkmDt5FSnj7UuRs=;
+	b=Xs0qfffclRDsRC3ALRg+D8uueU5dLmHQUIQmgmsMZnctD0cQgwxYuhcBd59m6PKQ1zIB
+	 gCJ4qfuas50YTRQEksbIxY8um2TYsFe76Pzz1IKsw9mEc0Nd4QpDDhEIoRlkgpaYc+Zk2
+	 CT3Tj0wl6ydItfbts+4REelYm1ojYoMXunPmAZZJd4x6xDuYAQQNKEbxt2XWbEbk13JCv
+	 sDSbjEeYHyVSabfjAsl6mF3pd+yTmIpfA4LNWprP+zgOtvqNw1h3RW5QQMh4mA3DjodZM
+	 9CQe2KFDBL32PPm0dVR40dyglf7sFwC2nvVnDO/33usEZOKeNB+3T1sY76mmhQ5cRjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kO//Naxk";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=ikJEgeDp;
+	arc=none smtp.remote-ip=43.163.128.54
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.54])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED9A606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 01:38:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D16D4606A327;
+	Tue, 15 Dec 2026 01:41:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D16D4606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kO//Naxk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8A2C1F01568
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 01:38:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797298712;
-	bh=Zz1l/xtNUMo2S+RZJpfEtJ6T6tggboPQMfV4CWZnpmc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=kO//NaxkJo1WRGuLIc4sw6kBOPh1FdvWkfbhbvWZiE0UNGMHlN1vKFeeki27Mu+gR
-	 /e2zJEb67Xis4AQJqu626Wnz8+h8lYuCLHoMtqibkjRLjWRuLQEoNfSJrHnl6YoEwv
-	 8MNd+cIGQ5bHJurju44YCNVWWLna8PRIjA/P4pRatXzrEENr55aM7+mluVZ/ODfKex
-	 SIfsxPFWfPh1eELOV3hHs2WbCtXDTO0Ros6QM3Blec5hSZ0Pe1THhcGe/9wnw/mppQ
-	 34YGr/uuTpq6kQp9Jc7XOHUThp3wXRmYmcFlYBMxlea8+QqTqd/XMbP7/JzTXYHcN3
-	 c1S6t+cW0KNLw==
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-93f20c3aaa5so21089285a.2
-        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 17:38:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErESerwnV7BrJfnQQTcyoSHcLeQWFWa5/eK3F7qk10i3Ri3VOlYxm3tPtqhkg+b1v0N8n/+L/Zk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+45U27WGKpAd4d2T8uu8IVU0uQKyDT658DxD/An6etDe21zsdV
-	z7l0ugyNaD9+YBOuz02GiHLIMT6msINSVZOD8Y0D2/4Nk6lVqAtjQU6aFmADiGC01/qkTErCIvc
-	lMWoa1MCeHkehlNiCQOxzAKyVq/K0s4A=
-X-Received: by 2002:a05:620a:c44:b0:94c:9f1a:ccbf with SMTP id
- af79cd13be357-94cae950c61mr121226085a.34.1797298712116; Mon, 14 Dec 2026
- 17:38:32 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=ikJEgeDp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797298899;
+	bh=4OkNTVX6ZQ1Hdbz6Wml8O2Ip5XDgMkmDt5FSnj7UuRs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ikJEgeDpruglDFxP8URqDhlTriXK0cyFo7IDh+wP69RrUN1CM5LC+/1w9lUw0OLit
+	 meKzIcG44s520VHrTklhocdzWrazg4YpYxW/tjspI2xi0fEqsgPDFkTAir40SWd1B5
+	 9HLSs0P6s5LRtjfBItFLMFccL86SP6i7gV5ngJLM=
+Received: from [198.18.0.1] ([58.206.201.31])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id A64B608D; Tue, 15 Dec 2026 09:41:36 +0800
+X-QQ-mid: xmsmtpt1797298896t2o9io3ar
+Message-ID: <tencent_7AE2E27E86215FC05474F2451FB051788E09@qq.com>
+X-QQ-XMAILINFO: No7DFzN00JnR5HYTuJZPlS2LcIc57PeD536+BA27IEviLa7YVbiOFYrgm2BYen
+	 ce587qlZ+4Q2FzQ/ssWHLl8M4rsLrjmj9S0wJBJNIHhSVH5MEzoTdBYJwS2a5iUNBLEb4fJY/3OM
+	 8Ezv6vLsN5YWiL6/8OxntF2kQLpq2+dsTffphSsbH1bKhJg9tpF/pwkSd5ZWcJE3VGKV7JeEuTQT
+	 V2WRnzg7k4YJv7WBSM7Tvqvc8Q1P3Vj44LM20E+8gG5dvFyDMZ0g+XEjhAwichWYLiOicB0ot+IH
+	 by8iGr/N44WuQ7WWG6lnmO8U8Crw3mHjI08alA9iP0MH6+d2O+b429br0UvfwPLP24PWIhs8/NIW
+	 RWaLAMr5wMON7AoOQ+lKUXfFupvjFFfu2gNi52uSIUtDa4Y/71G3pzzkdiZ5YyNNH5yqfJR66tNS
+	 fDdYGL8GuavJoKHl2BnHcVVdT0b/FnNRKYWaUZPjoN5mEQOYj6ny8x6io+UP77VcybiPD37WOaUo
+	 TvA82Wn/jfd0A8xdAXWTPQwtPQNl9ROqP56SyWpwt42Ke83YqTYirT/efXBF2KE3Yo95toIluwM3
+	 DKc27QTYkiA1/LGFbF84DSCxjcKE04RemlskOhP6S4H5Dj0Y1JBeNU7x0ayNAvxBFZ1e62gcjaky
+	 eze480IpiYr9Lb1X0oBZDMgnne2JAf72lhRgt11hXdt2VzsSSzDnZcKVdiEE/5vo8UtOQ2V4i3j3
+	 KFHVcYALWtBrHHpgFvUGv9YtW7x2R7fW3lF6a+BGHdzKYSEdwez+Yt5YWqcEMZE5soZgcTGbet9e
+	 WIIomq0RxZgXP+vsBlq24E5rfY0cOY/uRU2/GpMswKvVARr4wpAyf0LRcdNYQmbta4wO2RDtG5Y6
+	 hciUGjQ8RaNyle6bzU++1suERchDTSYnk5GOMA35lDqrz/QKzmAIVRquAZFSjEgDWA4QwiQJikJO
+	 otTs+Z6FLK8eRw4Ewg3Rr6TPyAH6xdUlpcNR3TLaFA1XVc2XvlpyxS/B+Ii/Km9FySlzSBvAKR96
+	 oVSKtZQFaLCTpEzcfhkOK7bQKBqCM7V3iSXdKukVm4A02zTu3h
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-OQ-MSGID: <a8967088-5520-4739-9974-2f18485ec4e4@foxmail.com>
+Date: Tue, 15 Dec 2026 09:41:36 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,49 +72,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-mthp_orders_below_swapfile_cluster-v2-1-185b55654ae7@igalia.com>
- <ayCZHK6C5jnW9yf9@fedora>
-In-Reply-To: <ayCZHK6C5jnW9yf9@fedora>
-From: Barry Song <baohua@kernel.org>
-Date: Tue, 15 Dec 2026 09:38:21 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4w+TXgTksqQsfLb9U8eGiE9FAC-vbLMcm8gJT9cMuCmPg@mail.gmail.com>
-X-Gm-Features: Aa3M54oDu9mOtx-O3LmO0STQJpcsRrqmdjZEeUPcbx7dFIpaeQh8ViTJmeIDzqk
-Message-ID: <CAGsJ_4w+TXgTksqQsfLb9U8eGiE9FAC-vbLMcm8gJT9cMuCmPg@mail.gmail.com>
-Subject: Re: [PATCH v2] mm: swap: do not try to swapin large folios on
- non-THP_SWAP configs
-To: Baoquan He <baoquan.he@linux.dev>
-Cc: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, linux-mm@kvack.org, Usama Arif <usama.arif@linux.dev>, 
-	Alexandre Ghiti <alex@ghiti.fr>, kernel-dev@igalia.com, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ASoC: amd: yc: free the parent IRQ before removing
+ children
+To: Mark Brown <broonie@kernel.org>
+Cc: Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+ Venkata Prasad Potturu <venkataprasad.potturu@amd.com>,
+ Liam Girdwood <lgirdwood@gmail.com>, Takashi Iwai <tiwai@suse.com>,
+ Jaroslav Kysela <perex@perex.cz>, linux-sound@vger.kernel.org,
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, stable@vger.kernel.org
+References: <tencent_15CFB0B379B2E20A7EE02059C19874024409@qq.com>
+ <179727106616.34690.17902930593799479153.b4-review@b4>
+From: Cheng Lingfei <chenglingfei@foxmail.com>
+In-Reply-To: <179727106616.34690.17902930593799479153.b4-review@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 9:34=E2=80=AFAM Baoquan He <baoquan.he@linux.dev> w=
-rote:
-[...]
-> >
-> > As large folio swapout on such systems will be split into 0-order
-> > folios, and those will rarely lead to aligned contiguous slots being
-> > used, such mTHP swapins will rarely happen. That means that checks for
-> > such alignments will also waste CPU time, so just not try to attempt
-> > such large swapins in those systems.
-> >
-> > Running thp_swap_allocater_test shows no such large swapins happen. Tha=
-t
->            ~~~~~~~~~~~~~~~~~~~~~ typo?
->
-> [~]git grep thp_swap_allocator_test
-> tools/mm/.gitignore:thp_swap_allocator_test
-> tools/mm/Makefile:BUILD_TARGETS +=3D thp_swap_allocator_test gup_bench
-> tools/mm/Makefile:      $(RM) page-types slabinfo page_owner_sort page_ow=
-ner_filter thp_swap_allocator_test gup_bench
-> tools/mm/thp_swap_allocator_test.c: * thp_swap_allocator_test
->
+On 12/15/2026 1:57 AM, Mark Brown wrote:
+>> snd_acp6x_remove() unregisters the PDM child devices before
+>> acp6x_deinit() disables the interrupt sources, and the managed IRQ is
+>> released only later by devres_release_all(). An IRQ in that window
+>> reaches acp6x_irq_handler(), which reads the child drvdata through
+>> adata->pdev[0] as the teardown frees the data and clears the drvdata.
+> 
+>>   
+>>   	adata = pci_get_drvdata(pci);
+>> +	acp6x_disable_interrupts(adata->acp6x_base);
+>> +	devm_free_irq(&pci->dev, pci->irq, adata);
+> 
+> If we're switching to devm_free_irq() in the remove function shouldn't
+> we just drop the use of devm for the interrupt entirely?
+> 
 
-Good catch! I guess Andrew could update the changelog accordingly?
+That makes sense. I will send a v2 that requests the IRQ with 
+request_irq() in probe and releases it with free_irq() in remove.
 
-Thanks,
-Barry
+-- 
+Best regards,
+Lingfei Cheng
+
