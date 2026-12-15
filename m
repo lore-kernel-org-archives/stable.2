@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346424;
-	b=LdVnuAXiGzkkKAcibF4A5wGInzPfUekIHDT3wYB37pqvq96+N67dLuFfLt94PRBhltKO
-	 GYIVbfLRVCjMgq4Mq/ai4G6ZwNSEQKFd/ZZgXFYLo4wd58nJgmSOoJFm7oO4oLgkgB3c7
-	 NlIywOcak63u5/gUdN++sAkFKXiAO3/c4fErSCIpyJ0uGhrJoeFM6DfV/8q+PQ+NswybO
-	 ZIjOjOj8wnpYnphYBJK+dQHJJlQ63gdCnKx9Q4vLqX0bDjH1Ns9wOJ1JqscuhSfnKD7Ky
-	 masOe60bDsNmEC26NcFPgRwZ/erxbCzgCYR/1xEFG2d2VnDxSQAX284lYcayxaeAtdQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346424;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=394JdPUokbg1et9/9QbJthiOPn0JdEagxQCzwCfw7uY=;
-	b=MK10HoREmSeiaJfy8CNaG6gDVjzX1XbCfw0xjuHo7viaLgbEQ15GVk4VqhP3nRdH1j8J
-	 TseNYBfkz3hst2x3EULxpzCnIyRuH459IYGKpTG2Le0f7sIX+9opg8IFHJPLNK9TQluiu
-	 q2oA0H427+t5QXgy5BDnKU0OUzSWJpHXyrFhCPkJmLvYT9u5U2xML+MjsFOB1mWt6c3T5
-	 TdSyj0r2Ie2ZmXvdG2MXKn4kTbFGPdaSUOEb9TULk5c77eQUBpRTvTs8a205IKol6pEhX
-	 fwXsLRi8+jBkk1uOw+3Xj8JX7ptxppe0O5Y5rGoaYHm8vxXCFdsFRgWB2enc7S0V/cQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fU89OBPJ;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797346427;
+	b=ZT6ENu/7O7ptZCpylpW75DHZkZNnpXeWgM7b22aOtma0H2FXBqPdsDowxAMZu0CWtHSJ
+	 jAKQOc5jJsp6qVXPl7sJEqhNdmlsbOE0tbfg3PeWZLbNMSHlAVsItNc/IQqEOOhJB9Yex
+	 x4XEww/vXKT34QLkeVzzIWN1z5dNRqD18LWHLnp9OvhSf7bPqfBlcwY6QxN04RmpzAmit
+	 1nhn/jXltYrC1NC9J/hZdlvjXG3JXlwCxAueosP68OHjFZJZAj6anKxQotn1TSLneHg8s
+	 Ea8mR/gNe597j9m1oG0isJlq8KYyN//YAMRZ5e0zZMUkjiiqe6Z/ACORHP00Z3a3ynQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346427;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=OV9liL4zI4fL/GoaFC2Tmmzm0HSb5UUtxJlDATm7KSQ=;
+	b=dNU8gf/bswWHR8dJtlBPqNpDTN/VPDsc6A/uvfxrEgSGetJVPwawo7Ljek/AnsqpZoms
+	 MGp9b8LgLms5qkcJSVYcdfscovEmNvSPfKh01Vhub5SvrJqZ5faabGKTZ430c2qOxSTQn
+	 4sMkDmHLvMf3tE1ydJqGFZIwR/rr5ZIEE/3HMh6NtnwKRhFSuKDemP549A6G3KAh7KXkZ
+	 QhwPciTs2PSEOrNjkRIIFcUTnUnQXpF9QYA9NZC4+V0FxgRfoC5iAl2vnXqgXMKn6Iw8n
+	 CA/n8tkOpi2Pc5k/J8FtnpEEK8Ncns6WuFRhsDKcofwe5lKGuZXTrz6AVMaVVHe6//g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cfMI8Dne;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA04606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D75E9606A6AA;
+	Tue, 15 Dec 2026 14:53:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fU89OBPJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BC361F01566;
-	Tue, 15 Dec 2026 14:53:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797346424;
-	bh=394JdPUokbg1et9/9QbJthiOPn0JdEagxQCzwCfw7uY=;
-	h=Subject:To:Cc:From:Date;
-	b=fU89OBPJOqzB8uU0WcG5yHTMS0WGgDy80P0T5pi974wJc1OatRJjxt6BwU9QZOOjh
-	 dmYmrvcqPfSJnzEYjcbqFMx0B4J9U+jaEOewk3JrNxsuzETnQWyyIemq9UQ/N6BqJY
-	 ab94DyGVlisJlDDya40v9nf0/klrIDuomos2at/A=
-Subject: FAILED: patch "[PATCH] gpio: aspeed: Fix potential coprocessor bank map leak" failed to apply to 6.18-stable tree
-To: liguangshuo@mail.sdu.edu.cn,bartosz.golaszewski@oss.qualcomm.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:51:59 +0100
-Message-ID: <2026121559-overture-overnight-8308@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cfMI8Dne
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797346427;
+	b=oD7gPUKRbE6mtwBC02/fb6f3Q+Sv/6IR02DEcoZuEu7LTfIOr8XeRJi9TfuyZVqDpmYb
+	 e8mdpHdL7Jlyy9qmF9I2/WRXsFRSTRgPh6sOkYNq2Xi540CQ3O079NUkx39EBqnrGAaT1
+	 iXHElY1yEd66vmRSXuVvz4s0/zPLxuyrVi1SR6v4SO/gZ45yVIuy7PVPMvoCVGBBCvabS
+	 18jtXWHivtUcmvkwI3KakkS2WVnbV2a4pu07yxwCzMWOZH4vEockt/+IUXM30OnPOl54I
+	 oqkaOqh2vRXoNCIO2nynbzz1TEJejsopzyPA6+zuAK2yTMWA1bB647MihF+9SYQJ2Lg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797346427;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=OV9liL4zI4fL/GoaFC2Tmmzm0HSb5UUtxJlDATm7KSQ=;
+	b=jtVgYdIPIBZ7NFyFeQxi4zufrLi7GyeyqTGEI9CTiHE+raPxJ9lgwl0BOrVWJhdSTHrZ
+	 +jF27gdQUwQJfsWAvA3jYpWPRNcmyDMa6sWbEW+U3hHZBjqLduvabtnVa7Z6ovPpW0BK4
+	 2JjH/h+3RiulpWGwtHLjPXLmvl36oBwUO/0/0SkAY0ZeifPXTU+UE6vdG2YHjoQLaY3F2
+	 /zb1njutH+2HlURZvfn2ieOKQrYZgOjt6srO9x4IwMpi8UwvuAG+d9weLkvRnINnwMGlg
+	 0xAk9pL23o+HPxKu9gGHuhnIrGuJUFc4jCopyo/eddJXomvXygqWwt3JaQ/zBp5voxQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0F5471F01566;
+	Tue, 15 Dec 2026 14:53:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797346427;
+	bh=OV9liL4zI4fL/GoaFC2Tmmzm0HSb5UUtxJlDATm7KSQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=cfMI8DneDIT/z5b3hYsUYho7x6ENyOEZqStWuA9/sbun3K2EH16AgjDyRr0BDMfKt
+	 JrpGtESDcbguC5hNdDbc0BcU6RRTcCo3a98i2zuoFGMPhORRrd17DBWi4uW+J6T7D9
+	 Rc2Qh9xnaveCreFwnPXPQP788ftlK9/0AF3GhgrtvET7YLka7sMnPmKhwaUfqbYZLh
+	 oJFoHl7hq8NsOj9kGb6YrVL3R2KE6hdt8Y2g2bTUafZS7V2hLm9cX7upYpsvC9thvX
+	 vzPqf3EnrtZMh6AjJP11nRBgXBKEBzKTlF4r4MW69vMsMcAOi7MbcQX5YUSIHaLiAL
+	 LzajKWp7/tMqA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 67A08541D5;
+	Tue, 15 Dec 2026 14:53:46 +0000 (UTC)
+From: Bagus Hanindhito via B4 Relay <devnull+hanindhito.bagus.my.id@kernel.org>
+Subject: [PATCH v2 0/2] drm/xe: Fix dma-buf import of large system-memory
+ BOs behind an IOMMU
+Date: Tue, 15 Dec 2026 14:53:45 +0000
+Message-Id: <20261215-xe-dmabuf-segsize-v2-0-bfeb50d8494d@bagus.my.id>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,83 +84,102 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAHlUIWsC/32Oyw6CMBREf4V0bUkfQtSV/2FY9HGBa8IjvUBA0
+ n+34N7lSWbOzM4IAgKxR7azAAsSDn0CdcmYa03fAEefmCmhSqnEja/AfWfsXHOChvCT8O6d0TW
+ 4UmqWemOAGtfT+ap+TLN9g5sO0ZFokaYhbOfoIo/cP/8iueCgnPbFVQhpi6c1zUx5t+XpWxVj/
+ AKhmJ8dxgAAAA==
+X-Change-ID: 20261208-xe-dmabuf-segsize-d9dca3fec613
+To: Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Bagus Hanindhito <hanindhito@bagus.my.id>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797346426; l=3383;
+ i=hanindhito@bagus.my.id; s=20261208; h=from:subject:message-id;
+ bh=oqDGB2Z8O/D+lndnCPUGkuG7bK8jSQal1klPrt5rOLE=;
+ b=5xBWGKE+/rxBmRITsI+UG556tEsxyzQFrNqZ9ipwPEd9lzTFnhuBS2UrTTWbOQlV+tJZXBdVw
+ mPJ4oIo+136A2ksp01TPEi6Nq79PSNDlpl6b8SuaaysOi/eqERQ8aO8
+X-Developer-Key: i=hanindhito@bagus.my.id; a=ed25519;
+ pk=0+Cz2ZVMrTO0M0BA4K5O3pTzRtODR/t9e15u1KX/sz4=
+X-Endpoint-Received: by B4 Relay for hanindhito@bagus.my.id/20261208 with
+ auth_id=1807
+X-Original-From: Bagus Hanindhito <hanindhito@bagus.my.id>
+Reply-To: hanindhito@bagus.my.id
 
+With two Arc Pro B70 GPUs and the Intel IOMMU in DMA translation mode,
+an 8 GiB host USM allocation in a Level Zero context that spans both
+GPUs cannot be used from the second GPU. The first GPU exports the BO
+and the second imports it; xe_dma_buf_map() builds the sg table with
+drm_prime_pages_to_sg(), whose segments can come close to 4 GiB, and the
+boundary padding in iommu_dma_map_sg() overflows sg->length.
 
-The patch below does not apply to the 6.18-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+On 6.17 this leaks IOMMU PTEs and floods the log with "DMA PTE ...
+already set" (the IOMMU side is fixed by commit 1c8f6308e557
+("iommu/dma: Catch scatterlist length overflows"), which turns it into
+-EINVAL). xe then returns -EBUSY from VM_BIND, which the compute runtime
+retries forever. On drm-tip (7.4.0-rc5) there is no leak, but the
+process still spins in VM_BIND -> xe_dma_buf_map() until it is killed
+(56 minutes in one run).
 
-To reproduce the conflict and resubmit, you may use the following commands:
+Patch 1 caps the segment size with xe_sg_segment_size() of the
+importer, as xe already does for its own TT sg tables, rounded down to
+a multiple of 2 MiB. Patch 2 returns
+the real mapping error instead of -EBUSY, so that a mapping failure is
+reported instead of retried.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
-git checkout FETCH_HEAD
-git cherry-pick -x f18a4698b0124f77549c23600fa5105bac2951f2
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121559-overture-overnight-8308@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+Bug report: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9944
 
-Possible dependencies:
+The fix is in xe only. An alternative is to cap the segment size in
+drm_prime_pages_to_sg() for all drivers, but that function only knows
+the exporting device, while the boundary that matters is the
+importer's.
 
+Tested on drm-tip 7.4.0-rc5 (64148b3cf): with v1 of the series, host
+buffers of 1 GiB to 24 GiB (17 runs, including 3 rounds of
+8/12/16/24 GiB) copy correctly to and from the second GPU with no DMAR
+errors or warnings, and host<->GPU bandwidth is unchanged from 1 to
+12 GiB on both GPUs. Without it, the second 8 GiB run after boot hung
+as above. Patch 1 was also tested backported to Ubuntu 6.17.0-41. The
+series builds on drm-xe-next with W=1 and CONFIG_DRM_XE_WERROR.
 
+The v2 change to patch 1 (the 2 MiB rounding) was tested backported to
+Ubuntu 6.17.0-41: host buffers of 4 GiB + 4 MiB, 8 GiB and 12 GiB copy
+correctly to and from the second GPU, and in all 12 traced sg tables of
+4 GiB or more, the DMA address minus the BO offset stays constant
+modulo 2 MiB.
 
-thanks,
+---
+Changes in v2:
+- Patch 1: round the segment size limit down to a multiple of 2 MiB.
+  The boundary padding after segments of 2 GiB - 4 KiB can be a
+  non-multiple of 2 MiB, which shifts the DMA addresses of the rest of
+  the BO off their 2 MiB phase and rules out 2 MiB GPU pages there
+  (pointed out by Sashiko).
+- Patch 1: explain in the commit message why drm_prime_pages_to_sg()
+  does not use the limit that xe sets with dma_set_max_seg_size():
+  it reads dma_max_mapping_size(), not max_segment_size (Matt).
+- Patch 2: add Matt's Reviewed-by.
+- Rebase on current drm-xe-next.
+- Link to v1: https://patch.msgid.link/20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id
 
-greg k-h
+---
+Bagus Hanindhito (2):
+      drm/xe: Limit the sg segment size of dma-buf mappings of TT BOs
+      drm/xe: Return the mapping error from xe_dma_buf_map()
 
------------------- original commit in Linus's tree ------------------
+ drivers/gpu/drm/xe/xe_dma_buf.c | 43 ++++++++++++++++++++++++++++++++---------
+ 1 file changed, 34 insertions(+), 9 deletions(-)
+---
+base-commit: 9d9f429ed638b953f817678dda9d258e2283eab7
+change-id: 20261208-xe-dmabuf-segsize-d9dca3fec613
 
-From f18a4698b0124f77549c23600fa5105bac2951f2 Mon Sep 17 00:00:00 2001
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Date: Tue, 24 Nov 2026 21:58:32 +0800
-Subject: [PATCH] gpio: aspeed: Fix potential coprocessor bank map leak
+Best regards,
+--  
+Bagus Hanindhito <hanindhito@bagus.my.id>
 
-The coprocessor bank map is allocated lazily but is never freed when
-the GPIO controller is removed. Its only owner is the device-managed
-GPIO private data.
-
-Allocate the map with the controller's managed resources before
-registering the GPIO chip, so chip removal finishes before the map
-is freed. Round up the bank count to cover a partial last bank.
-
-This issue was found by our static analysis tool under development.
-
-Fixes: a7ca13826e47 ("gpio: aspeed: Add interfaces for co-processor to grab GPIOs")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Link: https://patch.msgid.link/20261124135833.2275409-1-liguangshuo@mail.sdu.edu.cn
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-
-diff --git a/drivers/gpio/gpio-aspeed.c b/drivers/gpio/gpio-aspeed.c
-index 45e90ebaf078..8f66be7ff9b5 100644
---- a/drivers/gpio/gpio-aspeed.c
-+++ b/drivers/gpio/gpio-aspeed.c
-@@ -944,10 +944,6 @@ int aspeed_gpio_copro_grab_gpio(struct gpio_desc *desc,
- 	if (!aspeed_gpio_support_copro(gpio))
- 		return -EOPNOTSUPP;
- 
--	if (!gpio->cf_copro_bankmap)
--		gpio->cf_copro_bankmap = kzalloc(gpio->chip.ngpio >> 3, GFP_KERNEL);
--	if (!gpio->cf_copro_bankmap)
--		return -ENOMEM;
- 	if (offset < 0 || offset > gpio->chip.ngpio)
- 		return -EINVAL;
- 	bindex = offset >> 3;
-@@ -1381,6 +1377,14 @@ static int aspeed_gpio_probe(struct platform_device *pdev)
- 				gpio->config->llops->reg_bank_get(gpio, (i << 5), reg_rdata);
- 	}
- 
-+	if (aspeed_gpio_support_copro(gpio)) {
-+		gpio->cf_copro_bankmap = devm_kzalloc_objs(gpio->dev,
-+							   *gpio->cf_copro_bankmap,
-+							   DIV_ROUND_UP(gpio->chip.ngpio, 8));
-+		if (!gpio->cf_copro_bankmap)
-+			return -ENOMEM;
-+	}
-+
- 	if (gpio->config->llops->privilege_init)
- 		gpio->config->llops->privilege_init(gpio);
- 
 
