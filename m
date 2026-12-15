@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350540;
-	b=bfo+vBywuvo7BsQPD9D/nZ4w81TPe++vTH5wM4JB/jkcuP+U7MRqVkrEtIIacNQKhhdp
-	 3/blLRTrY6e18DEyTyTd6q6SkiaNA1ht2h+WfZybWatGFkqLfFG5BLfse2QH7mLIvoPzB
-	 WkjCbDgdhBWhK9U0l4RVGdHlYrV17VIT9RmXzDyzZFiPcSAG+bfRcyTgc44uzDybOBr/S
-	 XXXM1JjVORuu8u7fKosktNbDnxEcn8sTLEw+30KTEzSkk9Gz8Qs7P7eyEgiYVmInKQCDJ
-	 dLXdc0cAr8eOCcgjBFqItWCt8qe4fFoXnlLgp9obafU5TJJbDUVRWEErOmmVh2dkcCQ==
+	t=1797350543;
+	b=ekKBWBPRrSdHw+6URyF1hkjCrNGFOyP/7LhgbGxqAl8qwObvdIXT33APckolo9dBXBFQ
+	 PubjWWU7sXFKV1Y8oGI/wbLSMX2jBJIKOlkpOnN5kS2lRjer261p9tR5ckpEQIiuo2jsJ
+	 HIeWhxAVZON37owhDQysxWqQZSWmVgERRJlJIE69urXEXHt55TM3ucD4iYltn3L03ZgTa
+	 XpqwxiL9nZO6Ad+5CrsTit7K8mART+0at1oXv7QOTnorGZKZaxTFlUZ2C0rVP476f0Z1c
+	 uLl45edgzXL16cTPzHr8gVUBR9WHps4S1SrMZZpZd+ITom26Ds/FDta9bYs2bNfPfuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350540;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350543;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=fx7j0dGiyhXC7jfZkFOIg1m5lzK426HccdIocXOme5s=;
-	b=d4IxVXZOSALplRQyg+9o/smIt+RyDM1WlIEhocGilzGi7KdfB9UyeiqKtpzaNsrc7RIC
-	 AUCgX3dppUArT5VlduE2KaEtsXYHfCbjw8ZGAO+NSGc6ST37QKm0BITxv9Jr5anHLA7dk
-	 WJf6IXYrgFZGh/bQ1q/wSla/LYJIo3ZFPUZ5aZAKA9N+u/FA8o0kTRsy7qYlgZokj7N4R
-	 tbVcHlDFv+jOpVTXAxRgyB56VMaBmVVk/25bf7EM11BMsPcRGeESPXCMTOOd0f/DBqeOx
-	 kiwI392ikUYv1tCBgkZEzxehoR2KAozr4pdtvZvMqEOtgAXRWVJWyOR4/v24zsiXBJg==
+	bh=1MA5yVKKwrBJ9dv/sin9JOkPDe0APn3hkOtgi8/Z5Xc=;
+	b=ph+SYOquvNsG91pDMP9x9aOqXfapjrk41qRKsRlj63vdzXyuYgHEH7Xy8iy2B1nYrP1H
+	 zhArD8ssrmiIQKvG0tspiztU+NlB2/pjIYzlgb+zWNXZXeHbA8RAAUb+fJxful4fTC+oa
+	 1N4zFOb8WhqcGA4H2f6wGSZwOnJUxdkU2Ot/lcDWJSNFxckZf2VkR1QFcsY+vIsKetUpi
+	 ueF4fzcG/u7ChcydyL4yn/i84kdysaAFa8Ijbr+xbElM1ye6bTwaz/FZCkWIyZT9M6UfO
+	 405fV8OlLjv6rd468WfBR79DR1HRCv1GhP445p2xqDsq+XxtQVj00NCg3SD9qXL5t/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e06tb8k+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S5xLOsOn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9521606A327
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA6F606A326
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:02:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e06tb8k+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBE951F01564;
-	Tue, 15 Dec 2026 16:02:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=S5xLOsOn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4D3C1F01564;
+	Tue, 15 Dec 2026 16:02:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350540;
-	bh=fx7j0dGiyhXC7jfZkFOIg1m5lzK426HccdIocXOme5s=;
+	s=korg; t=1797350543;
+	bh=1MA5yVKKwrBJ9dv/sin9JOkPDe0APn3hkOtgi8/Z5Xc=;
 	h=Subject:To:Cc:From:Date;
-	b=e06tb8k+Sq25gvuet6aZdlU8CLzo3HOqKigykOisMPVF4j8q4eTk4O/cs3S/DiSPT
-	 xOj8pdcQudsMyYDUxqxCYdUE9dpg8G4ejRQlOK6nBjlVooJS6m3hTyl5uowsqtSXbt
-	 xhdNjK4se73ihDRSygTgAn3/vRzEqKBl4XyW+35s=
-Subject: FAILED: patch "[PATCH] erofs: validate fsoffset alignment and fix metadata reads" failed to apply to 6.18-stable tree
+	b=S5xLOsOntN+8pIEo7tXpl8BnWXypFL0cngtY+euln/8bseIvoyhNLpi0EeaWdzWUL
+	 o5xjW3ryttdAukTzBRCCwTy54NJgTqqF8cTbRy1TinlhdkjaMb+C+0jdYcLi9fIUEH
+	 Ems7aUFg3TFqGBBK1g3HnKEswqVkdbwHgLYPHz8g=
+Subject: FAILED: patch "[PATCH] erofs: validate fsoffset alignment and fix metadata reads" failed to apply to 7.3-stable tree
 To: fadouse@pm.me,xiang.gao@docker.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 16:48:53 +0100
-Message-ID: <2026121553-repave-factsheet-193b@gregkh>
+Message-ID: <2026121553-directive-spendable-b4cd@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
 git cherry-pick -x c9f1f6a547f699016bbe3425ea34828b042139c7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121553-repave-factsheet-193b@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121553-directive-spendable-b4cd@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
