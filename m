@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348223;
-	b=Evrmz5NV2IZjYskudsD472RFx2fY50vNuihFh84moLifyLWmnZKsvQIO6uqLOEBoqK7M
-	 4YzuPvCoqwi5fQZ+K/Bt+Hdhn/fNtTNZOOyYCuGEH1y0NuALO4mcVl/nmBY3vQxg4VgdQ
-	 PwYqQ8mEKfO9kIjaCveA70Qy5xNY91gSoau+1oYh7797YS11yK3xnCad6B8e6xVIvxqOc
-	 zwvqDrVkZD75ZuM0vKtz30Izuh8I4WtLyfgg3M19nUywi6pNuR20mMyknAZ2ZBDVhDGGg
-	 lv3jeTmHLEmmdnmbZEK0y9W6MbMv0Wv6/xix+8M7rNvmLvaDznvXUIFBtSlbzAP/7lw==
+	t=1797348226;
+	b=Um7af4pVHTUtOebCocs6IQsyWDWEzYtQZUvkjV7secG6OF4lOtZ71of0esdi3M5MCeNQ
+	 G/D7nA14a5Yv8qOHMgXI8IAl2y5Rt2y/ZaZt78gQK4BSmiiV1Ql3b8NPvwlQ8GNtqFTva
+	 mGoOIccBjGaFnVIzG7+ZUqWGDAXPqREXwD6T2Q7nKZhXND0c3lGhyU6Jw7hjJzJwIvBO0
+	 sDp4fxrQuGHvZZChT9Qd4tGlc+eQ972VjPPXgLIgNs0xoEV65yv1JCEYdT6TF8aa59E6x
+	 rFo0PXa3Isv45nq0BdY4QRNlAg/CX1j07xRuarz/nyASMAwbKfKEGMIlTP2mtrI/H4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348223;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348226;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=30tckY0+W1r38iu9JOln8JeenP8QbYpNF/JHI8hN0xs=;
-	b=1EDXXfB0sHNOe3eHAKPhPJFfIUh+c0aQ/XmKLwYzyZj+XACiZkBRoREjokcOfKOqM7j6
-	 U76d9SHe2/E57xNcDdOegLBDPrUKOKJye+PY63TDCYAq8I4z+/sAvDHxjj5eY0ZJuOGCI
-	 G46dvP3XBOQIFpqLLdByAbxjvpilfNcU1XpFzKpYaQF4+LuelTovzA8o1KguNXYXMKSYu
-	 KyeK9typjvof2LxtsRCzuFhnV5mtMxVIbpcQy7qNntkmOWCEjnFX22eKgytAEYyS+70Hp
-	 gjP9nXiJ4U29eTd49DMfv9Zq4w7sxMCEyH8sy1drjC6IEDyD/PVFPPVsTCzh5pgLxvA==
+	bh=a+lJrVyMYQh2AF7Dw0H3KTjoGn1Y6b8Y5DzlWExc8nk=;
+	b=Xz3Z3Bfiz114B6iQymuWXGbDKAbC3/uYyR7vqGll6MiRGRx/HjinSQPFXSVFs/zkvAcG
+	 GFZv/YNDVSQg69MNzSisWyYK7OWI3gbLDFiv2mlVpnjVMr9LpcWYBv9D8Jgh6lWx5BJ3d
+	 oGKs+cHn85ZZjicElQxsFjIdsl/Fh0Di3CJS7ddq/QelhTvnfyAcNakwOMylV5hM9fV2H
+	 sDKgULGZ1OkwpKrik6pNgn7k5B+8cnicxKNP969o0Mx8l4mn+wQ2wVdpIpSwVjJO8YMaJ
+	 5Iw7h2gnZMO2OmzwdbS6+vYJfp47xY2QK5EalW6ont49SSi4i5clIQqZDJaCxpISNbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BwBgU8GR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fgfcj3kJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E28606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:23:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F32606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:23:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BwBgU8GR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75CC21F01564;
-	Tue, 15 Dec 2026 15:23:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fgfcj3kJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465B11F00936;
+	Tue, 15 Dec 2026 15:23:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797348223;
-	bh=30tckY0+W1r38iu9JOln8JeenP8QbYpNF/JHI8hN0xs=;
+	s=korg; t=1797348225;
+	bh=a+lJrVyMYQh2AF7Dw0H3KTjoGn1Y6b8Y5DzlWExc8nk=;
 	h=Subject:To:Cc:From:Date;
-	b=BwBgU8GRsA9cBboPMY655FzSm1BTzyyOd1ZPH4Xr1Ch1I58WTbYNhdJ9CymK57xWC
-	 cWX8V0dX9uCcpmsgw1C6crVyIL1UujGkTz0a6bS65EoIRHNwIx8M4i5qSa9ZiSAXmS
-	 +WgNLgag0Ysbe/v0kCVvt1A5K/lBYxvTVLrAWoVk=
-Subject: FAILED: patch "[PATCH] usb: gadget: uvc: fix dwFrameInterval array leak on frame" failed to apply to 6.1-stable tree
+	b=fgfcj3kJ8I0NMu/5hLSJpqKmkrkdPx/Wka0GE8Sou0IMOP+LQNr+hSloRokHj/zCU
+	 /krq8YwcLnvOT2JEaZYZ8kRA+phWrleUqyX+23u8Ndq2eIC3WojT8ISEoh1yFtrddJ
+	 B/AiN1yLgQvEBjVdNCWM+5cUBuGKlwbQMXRogaeg=
+Subject: FAILED: patch "[PATCH] usb: gadget: uvc: fix dwFrameInterval array leak on frame" failed to apply to 6.6-stable tree
 To: priyankamani2100@gmail.com,gregkh@linuxfoundation.org,stable@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 16:13:32 +0100
-Message-ID: <2026121532-defendant-palpitate-b9e4@gregkh>
+Message-ID: <2026121532-troubling-tipping-cb7c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 8709574b038995b47a473dd4073ee62baf02f87c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121532-defendant-palpitate-b9e4@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121532-troubling-tipping-cb7c@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
