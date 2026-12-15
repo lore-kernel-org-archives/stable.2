@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359364;
-	b=UbKroI9sqMIDQKCjhGpzIdHLvYgOaS1JjNXYXVmzBwSF47AbJ4a21kDvLfaCCenIVfs/
-	 jT/Sbbbv66zI2TMjaWVJdCJmp5kYB6aiImZKOJv1DQfyoFGtw2O53X9JEffNPnwWBoQcE
-	 0KZ6faxqCNVoEo0j8nhvR4tNKdp6UJIV/cjdLDgQwtujmA+iiNcfw6rmPOZFFL2gUNt4b
-	 qVtwTYtMf4uz8oKiIE7OYU0eQbpSf4x5G8dI9CrTSyh0nUPlH2WHZhWu7Qk1G6Zje2e31
-	 RWN1JYp8fMRi6Ci5IWi+UjdewkMijE7dQquvQ9121fgwupYwji5MBE5XrjzWDFLc/lg==
+	t=1797359396;
+	b=0atbO6M1a1LQsVMI1+TC5v4TdYj1JaHSYNqWvPMQRdFvKlQ1fmUDH8APNos+XMlwAw8H
+	 qdWnbJ6gE/bWc3VORoz+KCeIQsy03Y3CXpIKQ13JSgfNthpZRn7VGSzA0riY7P5P7Hi2N
+	 RlKZnxtqL40RQGNuhTqV8bVugg+J8PZX5U44XAtN70IQF9bUSa1+Hmxa1LsasQ7pdC+uR
+	 KzQEK2kgpAbJI9vdO2XLBPZ1xbNI3lqpe/C1B24u/TSMA+EQGKx98OmxuG7m0kw9rJ6wl
+	 NnUORGxeb0VVz7G0vEEB3lmW6NzAVIGArmqISkFMY53fvdXPwDqwajus5csWZgF3ElA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359364;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359396;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5YFnkpH51XiCEjPu6poKudJ0toHZXU8baukUufqOcyo=;
-	b=Nv5vRRw8KjGVmUmHQoVf1yYraThhgkQtFTne3BmiUgX3Vg7VQiHhebvYLvOBpmLSTUS5
-	 tEziSVFquMjVvR7TuEy7MB+NV3fR+hhpO/Yp+MZeWf8PKSvsDDgga8dWXwSATBVjSdho1
-	 V9BQWa/n19rVvF7dEzKshgw7j2GJzvqop34HxzMZCpYn1NKBw0IZz8YHUN2WCjTzV9ZJj
-	 zWGl5qyp4FPTV/+R5FbOaaFId/QKqO+dAXy+FQCc0ZYJk80y/ciS3BcKGZSHAFdUDcRDl
-	 9XaAKt2g0Zjqa6Ct2WKcb3TTWafEKzTdMVnuUmOLQxPfzGRwCQw9PwiqTOuH+jfL/Ig==
+	bh=KW+SMFEJd4+19L3LPIuSmosGf9A6D0+F+0aoC2/oWPs=;
+	b=vpBNguQelIqyVVD3QCTLeyzrdAY0rJUUyOxHJROy5I58/TS39YGe4fT00ZK0fahtgusv
+	 LngriFsifa110d3vEEtPZDuZiDv76fzxVeDIh1W2gwi9VE7jqasOA6JK/+JyZaCn1OGFQ
+	 BV/4Rw912Hul6BvdrWgxrUCvelXQfXyYHDyzP7onpTHJT67AbpF3VSlqo1RbNBRcqRwTB
+	 QX+hIYEwRqYnpzsaM8HOdAMGBlsHxdZ6lrUKxj8PO2HvE/WuU3zfh5xOYWbYAjmMrrMFP
+	 L0w1pr8cMiIE5oXDavi74HyaoatzItMsWWWM3vFHp6koWuxvEixxohwbEhAzt8lzxHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=DJhMa3Te;
-	arc=none smtp.remote-ip=109.224.244.29
-Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jaUmGMMF;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83E24606A327
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:29:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83E24606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F910606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 18:29:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F910606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=DJhMa3Te
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797359350; x=1797618550;
-	bh=5YFnkpH51XiCEjPu6poKudJ0toHZXU8baukUufqOcyo=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=DJhMa3TenHE5aF29LmC4dmkrgHUnUBI9df3q0I6wvnBaHhuq/LLeUUBg4i/yKXU2V
-	 kIRXyC6NfBDRt/vM5dU5QWTQdC+hRO/KPHTOuJTF4LTWMK65cXk6zUWewoeS7Z5qci
-	 dzOWWCvNsk9RYwQI8rDNxgR8z3cKnxC/dBntZRgefKT3zzP1uVhNFg54U6PaTFI//y
-	 aOmFIB19T4UJDO3E8+OQ5lESe/X1UCkwyOFU8wJjhcDTRHhFMnQtscrmAGkVEfjxO6
-	 pJxdAB/DDafu1M4ZDlNXUd5kjU/JoIshgd40cSwt7q7L15CDOEiSMfKlrHJkdOTg2z
-	 ZbOnokRPL3N0g==
-Date: Tue, 15 Dec 2026 18:28:58 +0000
-To: "luiz.dentz@gmail.com" <luiz.dentz@gmail.com>
-From: mobrodykares <mobrodykares@protonmail.com>
-Cc: "simongomezarango123@gmail.com" <simongomezarango123@gmail.com>, "linux-bluetooth@vger.kernel.org" <linux-bluetooth@vger.kernel.org>, "marcel@holtmann.org" <marcel@holtmann.org>, "kiran.k@intel.com" <kiran.k@intel.com>, "stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [PATCH] Bluetooth: btusb: Set HCI_QUIRK_BROKEN_ENHANCED_SETUP_SYNC_CONN for Intel 3168
-Message-ID: <UhFshYvLy86lUjSIv3-IkBg5cindK-vdX0Tj_j1_bYrt-KpnHS32hDgunkm4eAeiu7ZaO4usW8kFo2LUDlJB9b6chIiju2cPrkOmqDBhA_Y=@protonmail.com>
-Feedback-ID: 43179369:user:proton
-X-Pm-Message-ID: b15d27a1d7fb07859560b36f56b00dc959a86c49
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jaUmGMMF
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so11365215e9.1
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 10:29:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797359394; x=1797964194; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KW+SMFEJd4+19L3LPIuSmosGf9A6D0+F+0aoC2/oWPs=;
+        b=jaUmGMMFXzNEXwoXgl4C952GRBW4N1tQVkW/roznigv7tbLsjJ2ghHR5GNUfj4Qh4e
+         k5lxyo84FW8p9gOVKLnjxMefxjge+d5hT3A31tUKuhMBPYwkp2WjEp+53+TXbdAW8fwD
+         u4zJ+JDREzQDM8vEVHW3e3O7MOG2cx4n6/WGHosGDejE/3zZDmohldDLqcbhgvYhjJyY
+         8ZUY/Z79qXbnbY8u2dkvJRBb9Gr4KLtahhM9R4etxMNsFQ+SYeS639Q62RB1V8ZU+Kn1
+         ulBERefWGQodZSk6B23EUNxxhrvZmw6dK559H/jbvWm13adTltzo0Qf2f4+95JyTiAY7
+         xcBw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797359394; x=1797964194;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KW+SMFEJd4+19L3LPIuSmosGf9A6D0+F+0aoC2/oWPs=;
+        b=IDcfKMA41jx3fdwaqz2PULYbqZndsahp/Usf3/RMtAkwN8+y4bZO8x6+q2TW60x7Dp
+         XR8m4qiS/4LUR5y3YD5ONavIJSRlhsdPcawXoUrQ6w3OieihPe24j5pSSnyxgBcRn67D
+         vfDy/gOu74E2+Kxof7FcL5tbsY+YVDaOeSdoKZnDiCwQHYbW4nqaOKSDAYyhRc2G46or
+         qYDIBBLJm85ZX9ur7e+3yxctoXvEHwYlce930DAfHBcrSFKg8u/X/5BwyU7MQ/WPEg0n
+         VJkSrMFMfMjVDYDdaDEdMSyXfbkliNfi86o5/u+B/qGppDB9pry03iUfeXhVeCHbukDZ
+         kCOA==
+X-Forwarded-Encrypted: i=1; AL+hErEQfZGPDSSNFT6l5LGJVXQ27sg5nkjzyzaLk4DwMO69rWGzDivN+I1/J9o+PyNH1dwMo/Y92IQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG+HBJrfO51hMvf7LZSJu7e8NXTqCXXGuG8SBWqlWLZ3xx7GVwB
+	UjrDXOCKvuabntev//IivgDlS/YT+9fnrGxHjsnYu47CRwsi/ImM7F7V
+X-Gm-Gg: AZFdTZcebhNY0Ig2zhrvMBRZRypUv6z3a5jhyHY7NTFJvuk1L0tUSoLK3JR1i9ffrsh
+	sRxfEAmgpgh2HBAbRoW/C7Dp37ErBmt2mtbYw+g2jvKVDRmfbyt90xuQxLjuY8HMW38hpzd70R5
+	/zT3j7MmGFOokKvkFAyUhN69uCXPskKYiezXyImZ5q1KXM+L7ENs7KPfiaM16p0dlYWXhU3S72i
+	TLeNURiTUSs0hJxamB8ZgrjJ91zHE/apqGvFhsCOOSuTRJIf+0lRWv98Q04+VFXxbEbxUpPr+76
+	/teC3PsWS3M0daAhNTg8J+r7+xghsWvgLq5NGCbFb5Qhzp/+4xmdie86u+aadw3GVN58301vgci
+	c72f7haUAlz8za1U/5KRtQZ0gOtHsXGKxVJAercFQUjxrs/Uag/a3BqTqk+OLnjhAUgXXqAp4Po
+	NLKArbmUS1L94urWES2mruZGQtaAZfkLyHRaY5IZsX99VYbuwe66PZBCWJp7EkVSvMwzG5xR8j6
+	3zR85ccN6v0TCWPribDWci8moz/VYT4pLvPsZBrrB8nfpLwvd5m6S7IBIetOlV2Z7YZSSQGJrbD
+	0yV/FbcZ+cGSAKdxd4snSKbD+XPFu95WX1Q=
+X-Received: by 2002:a05:600c:8b28:b0:4bd:8751:8a59 with SMTP id 5b1f17b1804b1-4bd92d0b145mr1878135e9.18.1797359394500;
+        Tue, 15 Dec 2026 10:29:54 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5bf52882sm119337f8f.32.2026.12.15.10.29.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 10:29:53 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Oleksij Rempel <o.rempel@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Stefan Eichenberger <eichest@gmail.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	linux-i2c@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	mehmet.fide@screeningeagle.com
+Subject: [PATCH v5 0/2] i2c: imx: fixes for a DMA write that is not acknowledged
+Date: Tue, 15 Dec 2026 19:29:50 +0100
+Message-ID: <20261215182952.2883404-1-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,62 +105,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-In reply to:
-https://lore.kernel.org/linux-bluetooth/CABBYNZKsR8ycvJtyGhGGPQ_enNr2pMTh-b=
-tB8szB+vNd6JX_HA@mail.gmail.com/
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-Hi Luiz, Simon,
+Patch 2 makes a NACKed DMA write fail with -ENXIO at once instead of
+-ETIMEDOUT after DMA_TIMEOUT. Patch 1 makes i2c_imx_stop() wait for a
+late interrupt handler, which could otherwise end the DMA wait of the
+next transfer.
 
-I have the same Intel Wireless-AC 3168 (8087:0aa7, Legacy ROM 2.x
-revision 5.0 build 25 week 20 2015) and can add one data point about
-the root cause.
+Tested on a Colibri VF50 with PREEMPT_RT: 500 NACKed DMA writes failed
+with -ENXIO within 31 ms. A handler delayed by fault injection after a
+NACK failed the next write 300 of 300 times with v4 and never with v5.
 
-> The transport unit sizes are already 0 here, so commit
-> 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_Size for
-> HCI data path") does not help this controller.
+Changes in v5:
+- 1/2: new, synchronize_irq() in i2c_imx_stop() (Sashiko)
+- 2/2: was 4/4; 1/4 to 3/4 are in i2c/i2c-fixes
 
-On my machine this controller does accept Enhanced Setup Synchronous
-Connection on kernels without 3efdadae3a25, so for me it is a
-regression introduced by that commit rather than a long-standing issue.
+Changes in v4:
+- 4/4: end the wait only while I2CR_DMAEN is set (Sashiko)
+- 2/4: no Cc stable (Frank)
 
-Good: 7.3.6, 6.18.65
-Bad:  7.3.7, 7.3.8, 6.18.66, 6.18.67
-(bisected with btrfs snapshots; same headset, same userspace)
+Changes in v3:
+- 2/3 split into 2/4 and 3/4 (Frank)
 
-btmon, CVSD over HCI data path. The two 59-byte commands are identical
-except for the transport unit size fields:
+Changes in v2:
+- 2/3: new, unmap the buffer of a terminated transfer (Sashiko)
+- 3/3: check the acknowledge of the last DMA byte (Sashiko)
 
-  7.3.6: ... 02 02 00 00 00 00 10 10 0a 00 80 03 01
-  7.3.8: ... 02 02 00 00 00 00 00 00 0a 00 80 03 01
+v4: https://lore.kernel.org/linux-i2c/20261208181036.1795541-1-mehmet.fide@gmail.com/
+v3: https://lore.kernel.org/linux-i2c/20261207172344.3616028-1-mehmet.fide@gmail.com/
+v2: https://lore.kernel.org/linux-i2c/20261119134225.265242-1-mehmet.fide@gmail.com/
+v1: https://lore.kernel.org/linux-i2c/20261113073250.1037215-1-mehmet.fide@gmail.com/
 
-7.3.6 (unit size 16):
-  > HCI Event: Command Status (0x0f) plen 4
-        Enhanced Setup Synchronous Connection (0x01|0x003d) ncmd 1
-        Status: Success (0x00)
-  > HCI Event: Synchronous Connect Complete (0x2c) plen 17
-        Status: Success (0x00)
-        Link type: eSCO (0x02)
-        Air mode: CVSD (0x02)
-  followed by normal SCO RX/TX traffic
+Mehmet Fide (2):
+  i2c: imx: wait for the interrupt handler when a transfer stops
+  i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
 
-7.3.8 (unit size 0):
-  > HCI Event: Command Status (0x0f) plen 4
-        Enhanced Setup Synchronous Connection (0x01|0x003d) ncmd 1
-        Status: Invalid HCI Command Parameters (0x12)
-  no SCO link, no SCO data
+ drivers/i2c/busses/i2c-imx.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-So the Fixes: tag may be better pointed at 3efdadae3a25, which would
-matter for which stable branches pick up the fix. Keeping a unit size
-of 16 for these legacy-ROM controllers might also be an option,
-alongside falling back to the legacy command as the quirk does.
 
-Happy to test a v2 (e.g. the INTEL_ROM_LEGACY_NO_WBS_SUPPORT based
-approach) on this hardware and send a Tested-by. Full btmon captures
-from both kernels are available if useful.
+base-commit: b707db9a2cb2c808f7012ad068941184eb4383e0
+-- 
+2.56.0
 
-Regards,
-
-John
