@@ -1,47 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343821;
-	b=NAClHYKwJdSNdPKA+dFwWUiMy1cAW1CP/qW7BwRztMv54G/w1/kyUqP/IJG6h8ERo7Fb
-	 sYoKoPEgBXORLzSwMimAt6QBJ3ESkhOaeUtZiBgWqjbVHe/l/2bdd31BIHb4U2javhSR1
-	 ZShaomHwNhJt9wOYoXdxhyqKF+KIXaQj5boqu0VFumtK14NlX+wQy3smkR9YgKJ8ShD9o
-	 xqWWlntbxSAVtqfmT7P3ysiRXjc0gtnwkZSWwOqXuriLfSCWqZb9DGOHaKKfmdDRxFbqZ
-	 WDFuV1D6ITFuYh39Yy+jPafDCH0m9NPnhXXOJP7uLexy6U1KTIEEGK1QwLG+zsIX1ow==
+	t=1797343879;
+	b=2ESINlFUiNYI0P9Ana+3ltugh6Ml2kIvQ0HJ8URDHGbPAS5sibNp5/flqjoFHr/j5Sia
+	 w8WvJg2Vkhq2A6tlqBXQ2UEQZ5SFgmUYqC+1Ap6G3gFEAAh3Xx33VI3YVFBxEPqgYrr3L
+	 oTNYkI69ue9xfIQWFS8xwtByNoPmkC8KWAC2C/7e/2tOgsAtpcs6jupU1LltZnwFFm87g
+	 O7TJ+xOup5J5HmM1z14wDR8qXWWprvCPfphb13v53G8SAK+/owRNFmV3jVCyMDGr+6lmr
+	 UQME8h0/ZmFdsQJvMU2HR0q9iMCYEGdiOZgFSuSZ10Ms1L+sBGXt1J8jMt+5PNrdiOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343821;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vwn2v228zNN9e0tWjY/9K6UYLxtwb1+4ItixxGIsKAI=;
-	b=29WK3S9LV/37t23emXzsbLN/y71yH871/Hwrxg2mhnl9JS/JXE6YwKtx6XmY5VnIxh9D
-	 OrmHMQxrLT12OOXgCo6MEvQz8xT6+MKPYNFJMgR1F4iFvxauMZIDwblXzldnOSsUi8B0p
-	 CgMNEQDw4eujBFoThWV49h5m9ar+AFJM9XFXddGeO/Tniv7+e/DeVqowAvW6aSrkGFL5L
-	 vmQba6Ze+oxtaqaUvN1qzklefqwY0JjPQ3eCv/UnJd8xOc45HXOfbD96s3qtr1fpQb5lR
-	 IKPkYPpdLPtGHiGG15ufVtyxsvoFobUA19PlVZ2Um5sj0OHtXo0aqK8DKXrnVwr9rkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343879;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info;
+	bh=Mkz4lpZ6Bi2OhitvAZ4MM/ey65weZWbIH6t1pMPnGLM=;
+	b=JZ/SHxafvXXcmCF8LSaozMQ3rm6c75RuwgldcBwPdcmL1w+TAzzM51qJGCkrTCIzKdiH
+	 ZQfMXCLWqWAF2prafaYNt/5L3H8ikaWmEr6rD5Dr5ZRO104RmkYmKm2vkATQ52OTYvG3W
+	 PNrLiNLkSyg0qH7Fd+LFVBvDYMFQqqCOImRoqYnliQ6TKNlbK+gQnWK4WNY15hnMbyskM
+	 Gp6/R6eQfpDiEWDeomYUKjgSMNQ8Yc3q2QAzI5TSP3AnZxUfI89cJtj/jsu75k8wL1FIH
+	 /gbO8v3ay69r41pE2XvP98JssNufdEe6P4wsB1qbzzN2+qEW5htdsMJ6KVhWmjvLzIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Bh/dNp35";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=GF7J7XC8;
+	arc=none smtp.remote-ip=91.207.212.86
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E22C606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:10:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AE94606A326;
+	Tue, 15 Dec 2026 14:11:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AE94606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bh/dNp35
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1CBE1F00936;
-	Tue, 15 Dec 2026 14:10:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797343821;
-	bh=vwn2v228zNN9e0tWjY/9K6UYLxtwb1+4ItixxGIsKAI=;
-	h=Subject:To:Cc:From:Date;
-	b=Bh/dNp35ur9EBJxTVcbuArdL0zwiljQAxOcyvItsA8ipFabvECx/OxsJRloadV+7j
-	 rBJyk/DgnW8OwDCW3KZ8Wmc4BgVZepI3BSvPluBDNFidn1HDigP1PGp9zPvAHRhxZw
-	 yFArdziYv4AAJXnEb6Q420ISD+aFhfgtLwSZyVzc=
-Subject: FAILED: patch "[PATCH] drm/v3d: Fix double free of query arrays on parse failure" failed to apply to 6.12-stable tree
-To: wangxiaolei01@kaihong.com,mcanal@igalia.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:06:55 +0100
-Message-ID: <2026121555-crusher-embolism-f9a0@gregkh>
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=GF7J7XC8
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BF6YBN5003296;
+	Tue, 15 Dec 2026 14:11:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=M
+	kz4lpZ6Bi2OhitvAZ4MM/ey65weZWbIH6t1pMPnGLM=; b=GF7J7XC8iT4Wcyw85
+	I99ICVxRgGTkj7gW9D9xfigj6ZlqO53G0iZpgUUoy77ONzdCsWrCpwnAlWwhFrOk
+	9TjFeTkxNZ5D4djysk7IjuYuqlexLrLaqxaYaMf39bwqBDy05Nrj8AyehUxDHUVc
+	vY0BNM6pqVHN8q8JHq/mWaUQZ9YWNuYIGW3Tdrtdluo9gT1RIuv6d1CeZX7gXVHj
+	9jcKXJeCqXUNYsZSOODYayCD3RWoo094wKGmKXQ7DMrgu5ycpP6+C92u25t6LPKA
+	zC6qMnZhBB8MfeZxnE+kLySaacSBgT9hHTlht3rBvLwPApTTmzKpzUN+QYx1iVih
+	5mwwg==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jgwdwjf4t-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Tue, 15 Dec 2026 14:11:03 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.128.225) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
+ 2026 14:10:58 +0000
+From: Brajesh Gupta <brajesh.gupta@imgtec.com>
+Date: Tue, 15 Dec 2026 19:40:36 +0530
+Subject: [PATCH v4 1/3] drm/imagination: Relax zero-padding requirements
+ for DEV_QUERY IOCTL
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,464 +70,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261215-output_only_ioctl-v4-1-e66fa74df5d0@imgtec.com>
+References: <20261215-output_only_ioctl-v4-0-e66fa74df5d0@imgtec.com>
+In-Reply-To: <20261215-output_only_ioctl-v4-0-e66fa74df5d0@imgtec.com>
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        David Airlie <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>,
+        Brajesh Gupta
+	<brajesh.gupta@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=999;
+ i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
+ bh=HAcx+OIS7Yoy5grc9EHzX+AYu4gfUtmNO2OL8Adaa6Y=;
+ b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrIUpudpIP6oYWa8/CeuvIHeJyoxfrD9DwRMGtB
+ fJ+RNVl5mSJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCayFKbgAKCRDQJndZfgLx
+ cMsrD/9HkHvnlJ2cBhC5kZBiGWfJU9imzBnEFgnBrE9kNdRDuI9wCz+ZFrFEab+Lq9+FWwoI1qL
+ GLZu2tFujTXYF3DuZxelhRPYjVhftRNTq6L7lHAVCp8V0ddc4kKUo6t43UGz4aev67ep4GEMZFH
+ kfs8eVaWH4B1pZ7G2e9+A3KL+PcdT5dVR9DlKvRZeNRYsv+byO375P60NqHO+U3bE0tEWRSYQ62
+ pbwKXNtyw/SjvS8wIpGN6FNUq/m64e4eEjnN54wenS1vymtZGP/cLZ6FWBi1cNeRUHD0mtlxend
+ WFezCdfBxC+Ewp0JUENL783Ah24byLdKCvtpZ4g6gPEZIf6QU2po2DWRKgtknqhY7uswc0ostj2
+ mAtkL+uhrKhmGVYXdlUULm19R9vsNtzN+7SLNLJSWUbRZCD2O9QIgcX2MtWBiz3aWFwbrPP9GFQ
+ ns+Qie0ZHIarysJSgwGPVTBfpnoaLzi/qwn0HIuiqjfkGZDWDVMIWrO2gCn5n4DEhCMTUxSFa1q
+ QODqX+rCN0Z4SFxLQOqd0fMXBXP41MRS/pESiCMPagmvq4aPJQrjNm/BbOT3rPpzbUzWSsjoePu
+ lF/lNW9ZUj16F7jnDszDaYwh90VB7W1mHhi+v8ohuVMuQmVgS6+JLHhGMYmnc5gMJjTBbEPcRBF
+ CrOx1ueFWKKkwyw==
+X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
+ fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
+X-Authority-Analysis: v=2.4 cv=W6+txhWk c=1 sm=1 tr=0 ts=6b214a77 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=HYrZrZQ_E1YA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=r_1tXGB3AAAA:8 a=iqZK_EJEZBiHy-BOLsAA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-ORIG-GUID: ZAKHXGQp9JoYXJgr6o0Mz0t1gyY6msIB
+X-Proofpoint-GUID: ZAKHXGQp9JoYXJgr6o0Mz0t1gyY6msIB
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NiBTYWx0ZWRfXwXa/xA5g2Z6g
+ IwsczeRZWC4BP4cTviDgVmWp6nElxgdwscnr3Du9F5oGXPpmAZHQ1sEzgNKUhht/6GjAuGmT/NR
+ BLy6ECCAWK6POHdpSLpf+2jgHq4dmnI0tIrDzdNhWEa/lxAPoc5T9k/X0NC61tf3eGx+buWXrzs
+ zIyqHoQhyuplQ9yDlypAAmr1/GmlnfIAB95i9D1QjwwcbKsu+KUkV0cYBIhK0XsPfFfeJ675/AL
+ XNUJ0ni7i2Gwb8OHwzYTu1616Uj+aeS8X2Ujj5zHyde9RRqjMAC8qTvnC16R8INu9nmjJzz2UF1
+ PIFVJAfH8xTjU4u0Sl4oIBAAP6EWJHMQLzYnmZYq80bW6hsIbFdP19LoBZYOJRfFsNzrZ/A9jdg
+ BL6DysfdRA/+ClbV/NrKsgO6pynvjj46Rri/8nc2/KUpwAjtyv2hOWxMr9pSaijpRSRwrjPZr6H
+ EXN0dH30ynraxN82Y2A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NiBTYWx0ZWRfX83wUnk6bfyaG
+ kfukf1I4lJGQa0Jbe6ZZhj7cHGvdKUcdYZgXZYVAosBZPrSrbS+IlOunfrPR7K47fRMtrp0xusY
+ Htq9MaLv3QbLViPuLxGQbJ8WjIlRrL0=
 
+Remove the requirement to enforce zero-initialized padding fields on
+input parameters for output-only DEV_QUERY IOCTLs.
 
-The patch below does not apply to the 6.12-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
+---
+ include/uapi/drm/pvr_drm.h | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-To reproduce the conflict and resubmit, you may use the following commands:
+diff --git a/include/uapi/drm/pvr_drm.h b/include/uapi/drm/pvr_drm.h
+index d8e9c457c0e7..75541e7d6c21 100644
+--- a/include/uapi/drm/pvr_drm.h
++++ b/include/uapi/drm/pvr_drm.h
+@@ -33,8 +33,9 @@ extern "C" {
+  *
+  * In addition to the IOCTL argument structs, the PowerVR UAPI makes use of
+  * DEV_QUERY argument structs. These are used to fetch information about the
+- * device and runtime. These structs are subject to the same rules set out
+- * above.
++ * device and runtime. DEV_QUERY IOCTL argument structures are subject to the
++ * same rules outlined above, except that zero-padding field validation is
++ * performed only when the structure is used to pass input parameters.
+  */
+ 
+ /**
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
-git checkout FETCH_HEAD
-git cherry-pick -x 1c986bc5918cbbb438eb57211c9d0b3de2878cd0
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121555-crusher-embolism-f9a0@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 1c986bc5918cbbb438eb57211c9d0b3de2878cd0 Mon Sep 17 00:00:00 2001
-From: Xiaolei Wang <wangxiaolei01@kaihong.com>
-Date: Tue, 24 Nov 2026 11:37:23 +0000
-Subject: [PATCH] drm/v3d: Fix double free of query arrays on parse failure
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-
-On a parse error the timestamp and performance parsers free the query
-array, and the job release path then frees it again: query_info->count
-had not been set yet, so no syncobj was put twice, but the stale array
-was handed to kvfree() a second time.
-
-Make the job the only owner: the parsers just fill the array and record
-how far they got. count is set before the parse loop, the arrays are
-zero allocated, and the free helpers stop at the first entry that was
-never set up, which keeps put-count equal to find-count. That also
-removes the inline kvfree() of kperfmon_ids and the count arguments of
-the free helpers.
-
-Tested on Raspberry Pi 5 (v3d).
-
-Cc: stable@vger.kernel.org # v6.8+
-Fixes: 9ba0ff3e083f ("drm/v3d: Create a CPU job extension for the timestamp query job")
-Fixes: bae7cb5d6800 ("drm/v3d: Create a CPU job extension for the reset performance query job")
-Signed-off-by: Xiaolei Wang <wangxiaolei01@kaihong.com>
-Link: https://patch.msgid.link/20261124113723.3055530-1-wangxiaolei01@kaihong.com
-Reviewed-by: Maíra Canal <mcanal@igalia.com>
-Signed-off-by: Maíra Canal <mcanal@igalia.com>
-
-diff --git a/drivers/gpu/drm/v3d/v3d_drv.h b/drivers/gpu/drm/v3d/v3d_drv.h
-index 7c7bdf6e51a5..e5c9ad86449a 100644
---- a/drivers/gpu/drm/v3d/v3d_drv.h
-+++ b/drivers/gpu/drm/v3d/v3d_drv.h
-@@ -669,10 +669,8 @@ static __always_inline int v3d_pm_runtime_put(struct v3d_dev *v3d)
- }
- 
- /* v3d_sched.c */
--void v3d_timestamp_query_info_free(struct v3d_timestamp_query_info *query_info,
--				   unsigned int count);
--void v3d_performance_query_info_free(struct v3d_performance_query_info *query_info,
--				     unsigned int count);
-+void v3d_timestamp_query_info_free(struct v3d_timestamp_query_info *query_info);
-+void v3d_performance_query_info_free(struct v3d_performance_query_info *query_info);
- struct v3d_stats *v3d_stats_alloc(void);
- void v3d_stats_release(struct kref *refcount);
- void v3d_job_update_stats(struct v3d_job *job);
-diff --git a/drivers/gpu/drm/v3d/v3d_sched.c b/drivers/gpu/drm/v3d/v3d_sched.c
-index 1be2cd5bbf67..cc4e6d0dddab 100644
---- a/drivers/gpu/drm/v3d/v3d_sched.c
-+++ b/drivers/gpu/drm/v3d/v3d_sched.c
-@@ -96,33 +96,41 @@ v3d_sched_job_free(struct drm_sched_job *sched_job)
- }
- 
- void
--v3d_timestamp_query_info_free(struct v3d_timestamp_query_info *query_info,
--			      unsigned int count)
-+v3d_timestamp_query_info_free(struct v3d_timestamp_query_info *query_info)
- {
--	if (query_info->queries) {
--		unsigned int i;
-+	unsigned int i;
- 
--		for (i = 0; i < count; i++)
--			drm_syncobj_put(query_info->queries[i].syncobj);
-+	if (!query_info->queries)
-+		return;
- 
--		kvfree(query_info->queries);
-+	for (i = 0; i < query_info->count; i++) {
-+		if (!query_info->queries[i].syncobj)
-+			break;
-+
-+		drm_syncobj_put(query_info->queries[i].syncobj);
- 	}
-+
-+	kvfree(query_info->queries);
- }
- 
- void
--v3d_performance_query_info_free(struct v3d_performance_query_info *query_info,
--				unsigned int count)
-+v3d_performance_query_info_free(struct v3d_performance_query_info *query_info)
- {
--	if (query_info->queries) {
--		unsigned int i;
-+	unsigned int i;
- 
--		for (i = 0; i < count; i++) {
--			drm_syncobj_put(query_info->queries[i].syncobj);
--			kvfree(query_info->queries[i].kperfmon_ids);
--		}
-+	if (!query_info->queries)
-+		return;
- 
--		kvfree(query_info->queries);
-+	for (i = 0; i < query_info->count; i++) {
-+		kvfree(query_info->queries[i].kperfmon_ids);
-+
-+		if (!query_info->queries[i].syncobj)
-+			break;
-+
-+		drm_syncobj_put(query_info->queries[i].syncobj);
- 	}
-+
-+	kvfree(query_info->queries);
- }
- 
- static void
-diff --git a/drivers/gpu/drm/v3d/v3d_submit.c b/drivers/gpu/drm/v3d/v3d_submit.c
-index 7548faab67ba..fc85ad4defb7 100644
---- a/drivers/gpu/drm/v3d/v3d_submit.c
-+++ b/drivers/gpu/drm/v3d/v3d_submit.c
-@@ -174,11 +174,9 @@ v3d_cpu_job_free(struct kref *ref)
- 	struct v3d_cpu_job *job = container_of(ref, struct v3d_cpu_job,
- 					       base.refcount);
- 
--	v3d_timestamp_query_info_free(&job->timestamp_query,
--				      job->timestamp_query.count);
-+	v3d_timestamp_query_info_free(&job->timestamp_query);
- 
--	v3d_performance_query_info_free(&job->performance_query,
--					job->performance_query.count);
-+	v3d_performance_query_info_free(&job->performance_query);
- 
- 	if (job->indirect_csd.indirect)
- 		drm_gem_object_put(job->indirect_csd.indirect);
-@@ -734,7 +732,6 @@ v3d_get_cpu_timestamp_query_params(struct drm_file *file_priv,
- 	struct drm_v3d_timestamp_query timestamp;
- 	struct v3d_timestamp_query_info *query_info = &job->timestamp_query;
- 	unsigned int i;
--	int err;
- 
- 	if (!v3d_validate_cpu_job(file_priv, job))
- 		return -EINVAL;
-@@ -747,43 +744,34 @@ v3d_get_cpu_timestamp_query_params(struct drm_file *file_priv,
- 
- 	job->job_type = V3D_CPU_JOB_TYPE_TIMESTAMP_QUERY;
- 
--	query_info->queries = kvmalloc_objs(struct v3d_timestamp_query,
-+	query_info->queries = kvzalloc_objs(struct v3d_timestamp_query,
- 					    timestamp.count);
- 	if (!query_info->queries)
- 		return -ENOMEM;
- 
-+	query_info->count = timestamp.count;
-+
- 	offsets = u64_to_user_ptr(timestamp.offsets);
- 	syncs = u64_to_user_ptr(timestamp.syncs);
- 
--	for (i = 0; i < timestamp.count; i++) {
-+	for (i = 0; i < query_info->count; i++) {
- 		u32 offset, sync;
- 
--		if (get_user(offset, offsets++)) {
--			err = -EFAULT;
--			goto error;
--		}
-+		if (get_user(offset, offsets++))
-+			return -EFAULT;
- 
- 		query_info->queries[i].offset = offset;
- 
--		if (get_user(sync, syncs++)) {
--			err = -EFAULT;
--			goto error;
--		}
-+		if (get_user(sync, syncs++))
-+			return -EFAULT;
- 
- 		query_info->queries[i].syncobj = drm_syncobj_find(file_priv,
- 								  sync);
--		if (!query_info->queries[i].syncobj) {
--			err = -ENOENT;
--			goto error;
--		}
-+		if (!query_info->queries[i].syncobj)
-+			return -ENOENT;
- 	}
--	query_info->count = timestamp.count;
- 
- 	return 0;
--
--error:
--	v3d_timestamp_query_info_free(&job->timestamp_query, i);
--	return err;
- }
- 
- static int
-@@ -795,7 +783,6 @@ v3d_get_cpu_reset_timestamp_params(struct drm_file *file_priv,
- 	struct drm_v3d_reset_timestamp_query reset;
- 	struct v3d_timestamp_query_info *query_info = &job->timestamp_query;
- 	unsigned int i;
--	int err;
- 
- 	if (!v3d_validate_cpu_job(file_priv, job))
- 		return -EINVAL;
-@@ -805,37 +792,30 @@ v3d_get_cpu_reset_timestamp_params(struct drm_file *file_priv,
- 
- 	job->job_type = V3D_CPU_JOB_TYPE_RESET_TIMESTAMP_QUERY;
- 
--	query_info->queries = kvmalloc_objs(struct v3d_timestamp_query,
-+	query_info->queries = kvzalloc_objs(struct v3d_timestamp_query,
- 					    reset.count);
- 	if (!query_info->queries)
- 		return -ENOMEM;
- 
-+	query_info->count = reset.count;
-+
- 	syncs = u64_to_user_ptr(reset.syncs);
- 
--	for (i = 0; i < reset.count; i++) {
-+	for (i = 0; i < query_info->count; i++) {
- 		u32 sync;
- 
- 		query_info->queries[i].offset = reset.offset + 8 * i;
- 
--		if (get_user(sync, syncs++)) {
--			err = -EFAULT;
--			goto error;
--		}
-+		if (get_user(sync, syncs++))
-+			return -EFAULT;
- 
- 		query_info->queries[i].syncobj = drm_syncobj_find(file_priv,
- 								  sync);
--		if (!query_info->queries[i].syncobj) {
--			err = -ENOENT;
--			goto error;
--		}
-+		if (!query_info->queries[i].syncobj)
-+			return -ENOENT;
- 	}
--	query_info->count = reset.count;
- 
- 	return 0;
--
--error:
--	v3d_timestamp_query_info_free(&job->timestamp_query, i);
--	return err;
- }
- 
- /* Get data for the copy timestamp query results job submission. */
-@@ -848,7 +828,6 @@ v3d_get_cpu_copy_query_results_params(struct drm_file *file_priv,
- 	struct drm_v3d_copy_timestamp_query copy;
- 	struct v3d_timestamp_query_info *query_info = &job->timestamp_query;
- 	unsigned int i;
--	int err;
- 
- 	if (!v3d_validate_cpu_job(file_priv, job))
- 		return -EINVAL;
-@@ -861,37 +840,32 @@ v3d_get_cpu_copy_query_results_params(struct drm_file *file_priv,
- 
- 	job->job_type = V3D_CPU_JOB_TYPE_COPY_TIMESTAMP_QUERY;
- 
--	query_info->queries = kvmalloc_objs(struct v3d_timestamp_query,
-+	query_info->queries = kvzalloc_objs(struct v3d_timestamp_query,
- 					    copy.count);
- 	if (!query_info->queries)
- 		return -ENOMEM;
- 
-+	query_info->count = copy.count;
-+
- 	offsets = u64_to_user_ptr(copy.offsets);
- 	syncs = u64_to_user_ptr(copy.syncs);
- 
--	for (i = 0; i < copy.count; i++) {
-+	for (i = 0; i < query_info->count; i++) {
- 		u32 offset, sync;
- 
--		if (get_user(offset, offsets++)) {
--			err = -EFAULT;
--			goto error;
--		}
-+		if (get_user(offset, offsets++))
-+			return -EFAULT;
- 
- 		query_info->queries[i].offset = offset;
- 
--		if (get_user(sync, syncs++)) {
--			err = -EFAULT;
--			goto error;
--		}
-+		if (get_user(sync, syncs++))
-+			return -EFAULT;
- 
- 		query_info->queries[i].syncobj = drm_syncobj_find(file_priv,
- 								  sync);
--		if (!query_info->queries[i].syncobj) {
--			err = -ENOENT;
--			goto error;
--		}
-+		if (!query_info->queries[i].syncobj)
-+			return -ENOENT;
- 	}
--	query_info->count = copy.count;
- 
- 	job->copy.do_64bit = copy.do_64bit;
- 	job->copy.do_partial = copy.do_partial;
-@@ -900,73 +874,51 @@ v3d_get_cpu_copy_query_results_params(struct drm_file *file_priv,
- 	job->copy.stride = copy.stride;
- 
- 	return 0;
--
--error:
--	v3d_timestamp_query_info_free(&job->timestamp_query, i);
--	return err;
- }
- 
- static int
- v3d_copy_query_info(struct v3d_performance_query_info *query_info,
--		    unsigned int count,
- 		    unsigned int nperfmons,
- 		    u32 __user *syncs,
- 		    u64 __user *kperfmon_ids,
- 		    struct drm_file *file_priv)
- {
- 	unsigned int i, j;
--	int err;
- 
--	for (i = 0; i < count; i++) {
-+	for (i = 0; i < query_info->count; i++) {
- 		struct v3d_performance_query *query = &query_info->queries[i];
- 		u32 __user *ids_pointer;
- 		u32 sync, id;
- 		u64 ids;
- 
--		if (get_user(sync, syncs++)) {
--			err = -EFAULT;
--			goto error;
--		}
-+		if (get_user(sync, syncs++))
-+			return -EFAULT;
- 
--		if (get_user(ids, kperfmon_ids++)) {
--			err = -EFAULT;
--			goto error;
--		}
-+		if (get_user(ids, kperfmon_ids++))
-+			return -EFAULT;
- 
- 		query->kperfmon_ids =
- 			kvmalloc_array(nperfmons,
- 				       sizeof(struct v3d_performance_query *),
- 				       GFP_KERNEL);
--		if (!query->kperfmon_ids) {
--			err = -ENOMEM;
--			goto error;
--		}
-+		if (!query->kperfmon_ids)
-+			return -ENOMEM;
- 
- 		ids_pointer = u64_to_user_ptr(ids);
- 
- 		for (j = 0; j < nperfmons; j++) {
--			if (get_user(id, ids_pointer++)) {
--				kvfree(query->kperfmon_ids);
--				err = -EFAULT;
--				goto error;
--			}
-+			if (get_user(id, ids_pointer++))
-+				return -EFAULT;
- 
- 			query->kperfmon_ids[j] = id;
- 		}
- 
- 		query->syncobj = drm_syncobj_find(file_priv, sync);
--		if (!query->syncobj) {
--			kvfree(query->kperfmon_ids);
--			err = -ENOENT;
--			goto error;
--		}
-+		if (!query->syncobj)
-+			return -ENOENT;
- 	}
- 
- 	return 0;
--
--error:
--	v3d_performance_query_info_free(query_info, i);
--	return err;
- }
- 
- static int
-@@ -987,12 +939,13 @@ v3d_get_cpu_reset_performance_params(struct drm_file *file_priv,
- 	job->job_type = V3D_CPU_JOB_TYPE_RESET_PERFORMANCE_QUERY;
- 
- 	query_info->queries =
--		kvmalloc_objs(struct v3d_performance_query, reset.count);
-+		kvzalloc_objs(struct v3d_performance_query, reset.count);
- 	if (!query_info->queries)
- 		return -ENOMEM;
- 
-+	query_info->count = reset.count;
-+
- 	err = v3d_copy_query_info(query_info,
--				  reset.count,
- 				  reset.nperfmons,
- 				  u64_to_user_ptr(reset.syncs),
- 				  u64_to_user_ptr(reset.kperfmon_ids),
-@@ -1000,7 +953,6 @@ v3d_get_cpu_reset_performance_params(struct drm_file *file_priv,
- 	if (err)
- 		return err;
- 
--	query_info->count = reset.count;
- 	query_info->nperfmons = reset.nperfmons;
- 
- 	return 0;
-@@ -1027,12 +979,13 @@ v3d_get_cpu_copy_performance_query_params(struct drm_file *file_priv,
- 	job->job_type = V3D_CPU_JOB_TYPE_COPY_PERFORMANCE_QUERY;
- 
- 	query_info->queries =
--		kvmalloc_objs(struct v3d_performance_query, copy.count);
-+		kvzalloc_objs(struct v3d_performance_query, copy.count);
- 	if (!query_info->queries)
- 		return -ENOMEM;
- 
-+	query_info->count = copy.count;
-+
- 	err = v3d_copy_query_info(query_info,
--				  copy.count,
- 				  copy.nperfmons,
- 				  u64_to_user_ptr(copy.syncs),
- 				  u64_to_user_ptr(copy.kperfmon_ids),
-@@ -1040,7 +993,6 @@ v3d_get_cpu_copy_performance_query_params(struct drm_file *file_priv,
- 	if (err)
- 		return err;
- 
--	query_info->count = copy.count;
- 	query_info->nperfmons = copy.nperfmons;
- 	query_info->ncounters = copy.ncounters;
- 
+-- 
+2.43.0
 
