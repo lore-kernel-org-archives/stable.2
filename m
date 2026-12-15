@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797327877;
-	b=FoiWhNGB916tVe71VIpuHq/XZ+Lb/XNLGdpdVpPpr8hcuxWdmBmbIBHo4o0YcGq7YmGb
-	 oCpR37RiMRz1qX5tgilMh6LW8BfHhaGGsdXF7y0bYOCJJHWPQJpPYkGb0mm0lk7ErAy7J
-	 pLwbKpaa/iFuX0fFe7Za6XvFC4h+PaX3JZiNEEYjwMadjBO9UKf1n191HGdQ3aHBTqVas
-	 UgicT06mObDkeebxpN90UPMvfcFl91ofj10t+rdHvbO3Tt9n+wE/CmauGSM1o65rh+Wck
-	 Dn9HYIEyFSsnmLL9LO0yMTw/8M/Rd2FK35rlevU38BoQavwwUgns+6RWArT5eqOHHHA==
+	t=1797327916;
+	b=i+VGxCxaPFhn5iZ5plVxOtz2FlIJQ/VLNMgUesDI8cP/jbi6uLQkDvH8K7AMsxDJH34o
+	 J3mT/9RcPKjMEBMVmejTYwWnMSjuNuSQNKYmAhoNp0aTVdB8m127iHJzT50xDPJI8tmS3
+	 5+03qqowj6BtkcPG3aCu3AzfE1pSKjLai6eRBptd4T0KvUxbcIZ6EsNLUls8stUp1YVd9
+	 2pMkaKWPWvPbzJLYtunZIaNfTP5Mkj2WKdJY6BoSmdFAkPc4djlW22h6dKLIq9St5VRz2
+	 SPvbaDMGLyCIG7b2tZEabA+YYshhnfVVk0pAygttZjFW5SKU+zXat8tm0VoTnNvT1/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797327877;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327916;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
 	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=rgBswhUGHWFmdrEhHfIeLIA0bVZGsEYXevfts7mOJy4=;
-	b=LkzC+oFSHa5gpU0PhDu7XqO2LHUbOsh32vIhba18wOzbDv+yjbXvHzi5PVYHq4gibyRS
-	 5t+ebPwmXb+pjJl6a56lqObKlneLtGl1+EmByu27lqeiXpoSEbi9O8idjrbOQ/Nxh5rC7
-	 TpxUP7OWVJCBNtGrapZbYhDMyqHiRofi/bWQPSb2yngsyL27bUkLQo8xp4iYYIbHCnXec
-	 fB7O+Hpo8OYsYgVwLirN0QVeSczKPrA7vN33vzYR4fTATU+E2q5InlvcxOAPZxlm1gqM4
-	 7GrV+XFjfFrIXcxdHrkknmYtS2YLGD1aXkS1wpYNCIPF/+6KTuJuZXSGV+j3e4ibk8A==
+	bh=khXQqDZOk184+vl10Zi+4Ld0olrngS0QzOlC4JPl1yI=;
+	b=R8hIO8eAvK+iVk0OH11PjUNWGi6ZgTsFLCu0GzwenRqE7mVwvb/Yk9yzxViMiufhYzjO
+	 +3rce5WlBeUHavVlBChrAmW6PhhS/I81qEYMaElFs7biY45zvssdYTS5g+jLl5vc3y+im
+	 hiJFs6uL4Uy9azBgV6gBJ5K3pa/7D/ukEo3rpBN1i6WHio7iqa7ogwhDRs9FlWdt34WBc
+	 fWyJtjPVzz3dZY/b9ttKIJBHYXpx+0wQZcZwD5z6ixG10TvqNyup/bjEc0Uw1PiZuYR+S
+	 mgjq7R4brqjDMaA24jQERmLVObAchPMogYk4RQyNBARpLwWnKMEA9HgIjd1Jsl2Hh+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=protonmail.com;
 	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=jL8Vk1zX;
-	arc=none smtp.remote-ip=185.70.43.22
-Received: from mail-4322.protonmail.ch (mail-4322.protonmail.ch [185.70.43.22])
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=u3lwlCsL;
+	arc=none smtp.remote-ip=109.224.244.18
+Received: from mail-24418.protonmail.ch (mail-24418.protonmail.ch [109.224.244.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34342606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 09:44:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34342606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F40D0606A322;
+	Tue, 15 Dec 2026 09:45:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F40D0606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=jL8Vk1zX
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=u3lwlCsL
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797327874; x=1797587074;
-	bh=rgBswhUGHWFmdrEhHfIeLIA0bVZGsEYXevfts7mOJy4=;
+	s=protonmail3; t=1797327913; x=1797587113;
+	bh=khXQqDZOk184+vl10Zi+4Ld0olrngS0QzOlC4JPl1yI=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=jL8Vk1zXp4pLftMp6xjET8kO9wxbA3DHZPsOuEoiE3Ir2dtJGWacyWxYfGsACW8t2
-	 wlvZRF8srbRr6eykpx5vLWRIh6oF3sKlOPsaM2Ufo0GycSq1e+tTJU7MKBvyfr95J/
-	 wwO3kFnBedYblH2k9kTyLpt/JGFYQjrLVu6EFx1CUnBd1Sh430voHRBq4nhsPXp+dY
-	 zUKbBhAcxDlkW5SZs+3Dw+EVoijEci1Oz+1S05GSvn7Dopc3CspZmJWSjWG3AfGwrU
-	 OwTK3PzIbvn59217zVL63FCMPAs0UWxynbADQ/v3T92f5Je7Od9KLa3kA+XDD65ydj
-	 ixshN8VEKsi4Q==
-Date: Tue, 15 Dec 2026 09:44:27 +0000
+	b=u3lwlCsLTWGmomjafvmQ0oxnMxw77Rfq9uh7OeCVxowfrpe9gi3BruVdaFIhZS/dy
+	 DhdN43spwnW6OPBWEp5Uob5wqmgAQJhuiggiDkZsUVbUjJlNSQM1k0DcNHQfwiRBVo
+	 Fi2LRGSOsF/72jks61/vhkrHZ2VNtUSz3QDjoyI5J4q0KGjK7CxfMAdnsLPQcfxKA+
+	 A+Qn3gXNjj7e54iqZ6yDtw7l5WABhiIqzGm15cA/kaSm9JnHjnGVBR9nJ6ckKPR6hK
+	 ztTB8a5wa1jD3kYEtkSSmYRr5HUlokmgPuNzF6bgIdM0RKBV0zqS1MYwTjX+2vesNW
+	 XvAbCh369476Q==
+Date: Tue, 15 Dec 2026 09:45:07 +0000
 To: karpacho8@gmail.com
 From: Roman Vivchar <rva333@protonmail.com>
 Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Rex-BC Chen <rex-bc.chen@mediatek.com>, dri-devel@lists.freedesktop.org, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] drm/mediatek: ovl: Disable the interrupt at probe
-Message-ID: <MF4HNqFdVjUmNCCUQjaGHTBHYAKKc9uUCtsjG4mJYQi3Z3TOJPSYm-ldbOnYD6qXNe0RZdGWdN_ntVPfNhI89dPFzze_5rRKatm2GIlpzbA=@protonmail.com>
-In-Reply-To: <20261215-mtk-drm-probe-order-v1-1-67d5723e5fba@gmail.com>
-References: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com> <20261215-mtk-drm-probe-order-v1-1-67d5723e5fba@gmail.com>
+Subject: Re: [PATCH 0/2] drm/mediatek: Two fixes for the bind order
+Message-ID: <003Ve9X5HMqE_QwlbdSQu7CJg4BiNHisQpFIImsuC56JnYdPYm5_dbv3aKjXc6-GFAl1NQwmqyEiUCLSEdjR41R2NWI9CryyEaACcOEqcY8=@protonmail.com>
+In-Reply-To: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
+References: <20261215-mtk-drm-probe-order-v1-0-67d5723e5fba@gmail.com>
 Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 49de3498788b783bd419242a0e130a8b6aa9288f
+X-Pm-Message-ID: 5d5b966728222a6dd2c426eda99eeb9639723d7b
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,59 +70,34 @@ Content-Transfer-Encoding: quoted-printable
 On Tuesday, December 15th, 2026 at 11:11 AM, Karp Arabachyan via B4 Relay <=
 devnull+karpacho8.gmail.com@kernel.org> wrote:
 
-> From: Karp Arabachyan <karpacho8@gmail.com>
+> Two crashes in mtk_drm_bind() and the crtc it creates, found while
+> bringing up the display of the Samsung Galaxy A13 (SM-A137F, MT6768),
+> whose bootloader keeps its splash screen up when it starts Linux:
 >=20
-> mtk_crtc_create() registers mtk_crtc_ddp_irq() as the vblank callback
-> of its components before it initializes the crtc, and the crtc gets
-> its state only later, at the mode config reset. From then on the OVL
-> interrupt handler calls the callback whenever the frame done interrupt
-> fires, but the OVL driver leaves the interrupt as it found it until
-> vblank is first enabled.
+> 1. The OVL interrupt is left as the bootloader set it until vblank is
+>    first enabled, while the vblank callback is already registered
+>    before the crtc is initialized.
 >=20
-> A bootloader that keeps a splash screen up may leave the interrupt
-> enabled, as the one of the Samsung Galaxy A13 (MT6768) does. A frame
-> done interrupt during the bind then reaches mtk_crtc_ddp_irq() before
-> the crtc is initialized, which dereferences crtc->dev while it is
-> still NULL.
+> 2. The bind goes on when the mutex device exists, whether or not its
+>    driver has bound.
+>=20
+> Both were in our tree for the phone on v7.3, where the display binds
+> from the bootloader's state. The OVL patch is the same code there. The
+> mutex check ran there together with a second check in mtk_mutex_get(),
+> which is not part of this series. The series is rebased onto
+> next-20261214, where it builds without new warnings with W=3D1 (arm64)
+> and passes checkpatch --strict.
+>=20
+> The MT6768 display support itself will come as a separate series.
 
-This happens *only* because you're using LK and your DT doesn't
-have resets property wired up. Consider either using proper
-bootloader [1] or at least adding resets to the DT.
+There's an active mt6768 effort [1] for more than a year, with initial
+support already on the list [2], and display support in the fork.
+Before sending any mt6768 patches, please coordinate with us instead
+of duplicating work.
 
->=20
-> Disable and clear the interrupt at probe, as the RDMA driver does.
-> mtk_ovl_enable_vblank() enables it when DRM turns vblank on.
->=20
-> Fixes: b74d921b900b ("drm/mediatek: Add vblank register/unregister callba=
-ck functions")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
-> ---
->  drivers/gpu/drm/mediatek/mtk_disp_ovl.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
->=20
-> diff --git a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c b/drivers/gpu/drm/me=
-diatek/mtk_disp_ovl.c
-> index efa19d02c..eab5013b2 100644
-> --- a/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-> +++ b/drivers/gpu/drm/mediatek/mtk_disp_ovl.c
-> @@ -637,6 +637,14 @@ static int mtk_disp_ovl_probe(struct platform_device=
- *pdev)
->  =09priv->data =3D of_device_get_match_data(dev);
->  =09platform_set_drvdata(pdev, priv);
->=20
-> +=09/*
-> +=09 * Disable and clear pending interrupts: the vblank callback is
-> +=09 * registered when the crtc is created, before it has a state, and a
-> +=09 * bootloader showing a splash screen may have left the interrupt on.
-> +=09 */
-> +=09writel(0x0, priv->regs + DISP_REG_OVL_INTEN);
-> +=09writel(0x0, priv->regs + DISP_REG_OVL_INTSTA);
-> +
-
-This assumes the power domain is already on by the bootloader.
-
-[1] https://github.com/mt6768-mainline/u-boot
+[1] https://github.com/mt6768-mainline
+[2] https://lore.kernel.org/linux-mediatek/20261126-6768-init-v1-0-abc364a2=
+447e@protonmail.com/
 
 Best regards,
 Roman
