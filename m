@@ -1,80 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797320474;
-	b=ze/TnxeLdgpXeajxqug5o74wnaCsOIPcSIFM96EIsV2H+u4RXkezuIn8VEqXiVdbloDa
-	 8I3lWzaDyXRUqwF544TVQ0YEBFaXxOYck5yCgLT2BOsWEHDIoAm8MwvELdHe9i9LcfuGl
-	 wLVl+FDSK2xvkQuwcrJeH1NMYfB+snPckteC7fXvsunDUPt3nkCe11JVxdHNV5+nbNAaT
-	 EVZuqaOomVTUarKT6mwYj3N6/v1dxd630xopCz+c/LWIlqP0NYx+OTUPI+6KrXoIeN0zk
-	 RGXyRc+q4INDxp/34RSVpZhCZL+aTsgGTLtSjoWec1VC0gN6QUneQ3SRZ762oKA9u7Q==
+	t=1797320571;
+	b=yyXJd71I9Jv6wSL0CxpieYukY5QzKGUJ/mMRZsw1q1xKqGoLKdyGvrNDX66LdbdwuUPi
+	 1YvxArYOMMY+b4qtqxygVdmAyPmhgWZBklvr0m77+QD9isTXwwjVf8WCW8j02taxy5ni7
+	 V3EPIDgeKFO+hFqUKWMYtEfKwdZKZ/uG9FKbr+EnfJT/oVJNTVdrxXWKLYaRr/4yLFXCi
+	 RC4EVqSXUusE4PrltWBXKKOQ+eqDaRUmTOBOWWqDHXko9E3FiMpNxF1M4tOJCY/Gzi2Iz
+	 tJ2/Tck7fMDD/ARqoW3c44oU6zKbHEtyW8sI1Gce8VhA09Ebuadn6sWR1Oz8qEShNrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797320474;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=TPPmNEvPedoaTHjzkQEbF3kJozKTNSeGVJhHoAwTF80=;
-	b=ZnlL07Vqub+yhXwfcnilsmZDjTSvzqvEzhCkxkhp1NE9+iOuMET2hyrzprBjjfX/mVfs
-	 fKUtFO7AyfJ5py8431MqTAO6RZ/r3pxIdvLsu6GfHFCgdAwSqzJ42KuXJWY+XkTXYGfF2
-	 K7EZPBi1th0bJqm0h/CWXM6Wv+mjbIS2v3O5XBjO34Vr6DTeaOIcxAANVJdfXQng3b12Q
-	 tmczNH7kfZA1YGARYmodqHdFBXjbBhnWCMt36sEdZbAFS+R+f18rRXaoi7O1Z2sBZHlwf
-	 VPFWvwiw/KS8TR5FrqGhvsduHC9ghsJzDrO6X160J8WVBTYwmNBo1EJQ2ZUPFICCEdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797320571;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=NZeknwjrfRqcALZXoxjSJlejfxMMJzCeD2KXyaFfOkU=;
+	b=r+UvzGelBsEOMDyO4lAbcj/PsAQzRFLGbHipq7b5QkTaPMoPjS1rgt1kJZexk7l3955e
+	 lUZNaJwxkZ8HKLxJSv0xaY+plRwbxM+vbkkmPjufMK/TTofgVyH69bXlUpSVz6hvybS17
+	 9RBqDBvFHE6XFRQyW9Juo/mG3L9O7wH8wjlpkfkYabcOJvGeuCVgOCOlNZL6x2w740ZyK
+	 u5F92fKCbiLk7mpcmz9c18MlRSFNY6WpuVhMlhdXKbPoyVY+MRIqCr5SmCRgNYMYEegXi
+	 j95bfZcpUaGipdG3OX449hr8VWx2JliP5yPQxlYSp7ECPKgQOL7E5+QFwECiWWV9w/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JQt0t276;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aZ3wHJ8p;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IvtTenxa;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8912606A31D;
-	Tue, 15 Dec 2026 07:41:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8912606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49240606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 07:42:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49240606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JQt0t276
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aZ3wHJ8p;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IvtTenxa
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF4tlAJ1465253
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 07:42:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	NZeknwjrfRqcALZXoxjSJlejfxMMJzCeD2KXyaFfOkU=; b=aZ3wHJ8p6AttRU9q
+	W7MXLhDg5cSs7xxHlska+uVWD4rU2QlOdVBzCqbvk4QWdviFOepqxvlMqqUEJfUH
+	QusGxrNJ6Q4m+8wHu6iows6eyNfKMDPko6VMblOaj21VxBqDA2dzBXGkqOJsj20+
+	rR8c813XdxBvo2aERdsEPyqBuBipdogM6S07YfiytpcykJ7a2SmHwf5GcB68yuNx
+	4peZXppvBpMU2kezZaltpLEfkIzDFUQgo/ijMsHFdWOMRVfygvlIvvrdBaSZ0PE+
+	kUjjpevvXXUTugxbB2xg7h+obqD50kQx/AU64qjiX02Iy/GZrSy9paake3CVsfDD
+	KJYyig==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjxy40jeu-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 07:42:49 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cdaf2073b0cso291682a12.0
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 23:42:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797320474; x=1828856474;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=TPPmNEvPedoaTHjzkQEbF3kJozKTNSeGVJhHoAwTF80=;
-  b=JQt0t276abXHiKL/dQIudMx6yv+vnMV8/OCJrjPaBOPBLKY86A3ZDZRG
-   sLLHEeb5UKzaTLbt3nhdibVtvOM8mvV0O5N/eA5h5JMKBQEF5dioRe5zo
-   T+8tHrk44CUCkMhOBAu5gX4RHXlHvPUvDusaPAQxNQ9slLbckqGjF25Op
-   yTWSOmDt4gvWKLUlahe5w2R/y3TBJR3RlKaRDkxiOFPP+9QpWGnEsephc
-   9zSPa8SIg8gDLbagqrZkntO1LI15Hab+c573Jd92Y+Ta4IMfo601Z47Ec
-   Wh8bLIdhrm7ywhFgj722vlgbPmfAnyAACFNMtdNQPLtLK/lF9oLf0tTDs
-   g==;
-X-CSE-ConnectionGUID: NnFpNxwZT223Jxzkvngdrw==
-X-CSE-MsgGUID: euY3XUDgTEKX31gF0tnf2g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6283885"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6283885"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 23:41:14 -0800
-X-CSE-ConnectionGUID: kNvb+/vUQDSnyuW7JxSfvQ==
-X-CSE-MsgGUID: O+lDkM6uRLWNt+1ReVoORA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16702801"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by orviesa005.jf.intel.com with ESMTP; 14 Dec 2026 23:41:11 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1001)
-	id 3975899; Tue, 15 Dec 2026 08:41:10 +0100 (CET)
-Date: Tue, 15 Dec 2026 08:41:10 +0100
-From: Mika Westerberg <mika.westerberg@linux.intel.com>
-To: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
-Cc: andreas.noever@gmail.com, westeri@kernel.org, YehezkelShB@gmail.com,
-	Sanath.S@amd.com, mario.limonciello@amd.com,
-	linux-usb@vger.kernel.org, stable@vger.kernel.org,
-	Mario Limonciello <superm1@kernel.org>
-Subject: Re: [PATCH v2 4/4] thunderbolt: Defer DP tunnel creation while DPRX
- is pending
-Message-ID: <20261215074110.GZ210128@black.igk.intel.com>
-References: <20261214104633.2490836-1-Basavaraj.Natikar@amd.com>
- <20261214104633.2490836-5-Basavaraj.Natikar@amd.com>
+        d=oss.qualcomm.com; s=google; t=1797320569; x=1797925369; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NZeknwjrfRqcALZXoxjSJlejfxMMJzCeD2KXyaFfOkU=;
+        b=IvtTenxaS1F6nxtr5+E8Qqs5/S4GWBz7WaYXzvIRew6wIKy07Pmfa/jKOyi5GHdj+j
+         0iIdA6A1uBdd/ToWJRUv2hLdU51mcm/Q7NvTBsrvhEpKBV4xo0uJN9h67b+41Vl511Ru
+         2R2jKNJLMoODaW7whQ5e3AVhmYvVkW+cd2c99KbFLIEJmWWfmk6OATWcRRsZrX8X0rAI
+         4OnOLorOvgzwrDLj2v/u+RUI7NKyEaP6btHpNddAAnuWew0R6HlzB8pdBkCqYbdWwgGs
+         cGYm4mU5Z62Ok19b15lJkNZdeaHgVM1HIb5w1kEsKV1yEEncd2Ilvv9+RkoWND+FjMwg
+         tzZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797320569; x=1797925369;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=NZeknwjrfRqcALZXoxjSJlejfxMMJzCeD2KXyaFfOkU=;
+        b=KPGT4jT1XX+CYdb9lDQeqZMnq1JULv0B+vWXEre9D/UkEFYOpCtZgYJmDl+Rix6/ml
+         5ypBi6q4sYC7GHpONaAWfLCwh8yKPCd0pRWIbgGzbcchctdFOIhtDFe57wjQ3EFqvP4v
+         LNbj7ikP6mgNTtkrlM9NU6LcZLrt4c52OhGdWvev69iwU/1WcPmFrgkDBUqCHW8oe45N
+         ewY71GkbTu289QpyQdJq0dZnZt2YZ++mj1WOEjY+uz78xRK6I47VYAu1RlmZ8aICEGAF
+         bdkZEO8TnZwi0Fs5twGuqk5NfXgjmJ0c4ScmJe5RNxt2inxw4GjwGKxmCuLHR2pGOs1p
+         pedA==
+X-Forwarded-Encrypted: i=1; AL+hErG8wJbKgYU2GPOtx12Dml8KFOF+VisZ8XByyC9gJuvrGZSiWPPbrMwyAapwWZWL9krM+U97KWE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/4yvMY3T+ECCgFH6bAGKyOfI5t+eaodW0LiH2rIbj+z1YzCAeG
+	Iz3e9Iw5x04oPmRCBwVY4/Soy6U0Hpyfr+CCIHI3bXKkyGXGACV9OtnTIen3tk1SI69Guf/SbCC
+	OMCHuhK7V31t3P7NYyfir4zcUEIs7p3qV0ykMjmxY2XxHueW0pE5CqZUepNw=
+X-Gm-Gg: AZFdTZfASUewqTWk7KXA8NDcSGUxCYNcBrZatck+GmVXjB2C2n7Ry5/95U+JxjxuAzX
+	Z54R5sDCQ4VLpSI3k+vXahir13EMkedDWa7hJoBI4LkPp+3kpTGi+ijQ7AcS8/DEQz45XhCXcdg
+	a6UHy2pvK/wZgvBnyaApfMzXG6V0sZNz3SgTShi7PHUAGBaNsmuT0R61MpWxHVIrF7oMuS+/uyL
+	oF60jv42kYONz39Aet4DOjJ8xyM+W25tJWbPJLVBXirjitRVIrNo8JW4IXJ5u+xBK9cwBBZqtxc
+	Jk8ff21+whDM0yEVuIFcKle3SbanIOz5WP58/SJ2nGD4SC5o43A4pgDErmkiiv6wlJ2bujy1rpT
+	uFU9vPxwcQvwQ9XMN2AM3r/l8F1vFwC90rgdBY0Vn2hcKiwrtB5Qo9d8x8lP2pN+zTGmKKg+BoN
+	zJYkI5RBIqF0g=
+X-Received: by 2002:a05:6a20:7f95:b0:41d:8af1:cf0 with SMTP id adf61e73a8af0-42341e1b65fmr8555617637.55.1797320568622;
+        Mon, 14 Dec 2026 23:42:48 -0800 (PST)
+X-Received: by 2002:a05:6a20:7f95:b0:41d:8af1:cf0 with SMTP id adf61e73a8af0-42341e1b65fmr8555591637.55.1797320568134;
+        Mon, 14 Dec 2026 23:42:48 -0800 (PST)
+Received: from [10.219.56.59] ([202.46.23.19])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3c845ed7dsm776188a12.21.2026.12.14.23.42.44
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 23:42:47 -0800 (PST)
+Message-ID: <851bf7aa-53d3-4810-9f62-cd7105ff6926@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 13:12:43 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,153 +116,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261214104633.2490836-5-Basavaraj.Natikar@amd.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/14] arm64: dts: qcom: sc8280xp: Fix fastrpc compute-cb
+ nodes for cdsp
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>
+Cc: Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+References: <20261213075441.37369-1-shengchao.guo@oss.qualcomm.com>
+ <20261213075441.37369-2-shengchao.guo@oss.qualcomm.com>
+Content-Language: en-US
+From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+In-Reply-To: <20261213075441.37369-2-shengchao.guo@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=c4Y+0h9l c=1 sm=1 tr=0 ts=6b20ef79 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=ElUkNBwdA5l1zHgjEKAA:9 a=QEXdDO2ut3YA:10
+ a=bFCP_H2QrGi7Okbo017w:22
+X-Proofpoint-ORIG-GUID: j-apNiDsq48Mp0ptTcKufoH0ypqVvX2m
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMCBTYWx0ZWRfX/jzW68d1nKVj
+ HasLENTUJ/ye6av+NraFftzFSHG6q0LkimmePcM1lSBD4X/IZaMtmwXd5d7W58lrJBDNy9hd9ee
+ zXrIiqYWtDbC+36uJdK608aUIW8+D5Lr3E8DV+/UthvU1qxWlRvUDTu9Cl5MVJPvOYY1mc7sPuE
+ X0ertfEnT1FFw854paXOOxZhtIEwJ+vk6091ITn/9bYuj2GPhy5HTIunCx1+aS2teo+onuLmLtG
+ mj4rBl6PtHihiSeT/8I2p5fw5SP4I1Ygc3MvdOtSF3py7b4SdS8/Lx24QakACq+A6EkLvGgxRQB
+ kf1sS4maHzU1viArZ6Zk7GNs9BBn8MIr1WzFQBeU9OhAVGoLZuQqvcAWkD3QKu1+6u1f+xl0dFA
+ TDRJQ9F4dZf+yqpe3xS2hLxsqmz25y6kqorn+C35hPQ8rddTcUM7EQIzEWGLSWKBK6Yk6bng9Wo
+ DSwsRo1NjqiOvqra7bA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMCBTYWx0ZWRfX0ptJ8BbfkL1I
+ oRcCHYVBhPmoqlI3R02NzTOszP67Q+t3uHfbVLvmGg/bclKwO3ULCTU9e9b9rxBkqEjX/ICTW+5
+ nUVbQPhtEiMjRAqctNFwbmPHKD+EWcs=
+X-Proofpoint-GUID: j-apNiDsq48Mp0ptTcKufoH0ypqVvX2m
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 spamscore=0 bulkscore=0 phishscore=0 priorityscore=1501
+ adultscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150030
 
-Hi,
-
-On Mon, Dec 14, 2026 at 04:16:33PM +0530, Basavaraj Natikar wrote:
-> Since commit d6d458d42e1e ("thunderbolt: Handle DisplayPort tunnel
-> activation asynchronously") we do not wait for the DPRX capabilities
-> read to complete anymore before the next DisplayPort tunnel is created.
-> However, until the read completes the tunnel consumes as much as it
-> reserved initially, see tb_dp_consumed_bandwidth(), so a tunnel created
-> in the meantime may fail or end up with a reduced rate even though
-> there would be enough bandwidth once the first one has settled.
+On 13-12-2026 13:24, Shawn Guo wrote:
+> The reg value of a compute-cb node is used by the fastrpc driver as the
+> session SID and must match the context bank (the lower nibble of the
+> IOMMU stream ID) it is associated with. On SC8280XP, CDSP context banks
+> 1 to 8 are application streams, 9 is content protection, 0xa does not
+> exist, and 0xb to 0xf are protected application streams owned by HLOS.
 > 
-> For example Apple Pro Display XDR has two DP OUT adapters. On a 36000
-> Mb/s link the first tunnel reserves 25920 Mb/s (HBR3 x4) and consumes
-> 17280 Mb/s (HBR2 x4) after the DPRX capabilities read. The second tunnel
-> is created while the first one still waits so there is only 10080 Mb/s
-> available and it is reduced to HBR x4. If the monitor ends up using
-> that tunnel it cannot be driven in its native 6016x3384 resolution.
-> Once the read has completed there is 18720 Mb/s available and the second
-> tunnel gets HBR2 x4.
+> The cdsp fastrpc node instead describes compute-cb@9 with stream ID
+> 0x318b, a duplicate of the next node's, and compute-cb@10 to
+> compute-cb@14 with reg values of 10 to 14 for stream IDs 0x318b to
+> 0x318f, so each session SID is off by one from its context bank.
 > 
-> Fix this by deferring DisplayPort tunnel creation as long as there is a
-> tunnel in the domain waiting for DPRX, and trying again from
-> tb_dp_tunnel_active() once it completes. If the DPRX negotiation fails
-> or the tunnel is torn down we already call tb_tunnel_dp().
+> On a Windows Dev Kit 2023, running fastrpc_test on the CDSP with other
+> sessions held open, to move it up through the context banks, shows the
+> breakage. Invokes fail on compute-cb@9 and compute-cb@10, which share an
+> IOMMU group, and sessions on compute-cb@11 and compute-cb@14 fault on
+> stream IDs 0x31ab and 0x31ae, following their reg values rather than
+> their iommus, and crash the CDSP:
 > 
-> If reading the consumed bandwidth of the tunnel fails we tear it down.
-> However, at that point the tunnel is still referenced by the DPRX work
-> so its HopIDs are reserved and pairing the adapters again would fail.
-> Handle this the same way as failed DPRX negotiation by calling
-> tb_dp_resource_unavailable() which removes the DP IN from the available
-> resources and pairs the remaining ones from tunnel_dp_work.
+>   arm-smmu 15000000.iommu: Unhandled context fault: fsr=0x402, iova=0xfffff000, fsynr=0x30003, cbfrsynra=0x31ab, cb=18
+>   qcom_q6v5_pas 1b300000.remoteproc: fatal error received: EX:kernel:0x1:frpck_0_0:0x199:PC=0xf021de40:LR=0xf021ddbc
+>   remoteproc remoteproc1: crash detected in cdsp: type fatal error
 > 
-> This applies to tunnels using bandwidth allocation mode too because the
-> graphics driver enables it only after it has read the DPRX
-> capabilities.
+> Remove compute-cb@9, as the content protection context bank is not for
+> HLOS use, and fix the reg values of the remaining nodes to match their
+> context banks 0xb to 0xf, renaming the nodes accordingly. With this
+> change, the same test passes on context banks 4 to 8 and 0xb to 0xf
+> without SMMU faults or CDSP crashes.
 > 
-> As a side effect a tunnel waiting for DPRX now delays the following
-> DisplayPort tunnels of the domain. In our testing this was between 80
-> ms and 3 seconds depending on whether the graphics driver was already
-> running. If the read never completes the delay is dprx_timeout (12
-> seconds by default, no limit if set to -1).
-> 
-> Fixes: d6d458d42e1e ("thunderbolt: Handle DisplayPort tunnel activation asynchronously")
+> Fixes: 152d1faf1e2f ("arm64: dts: qcom: add SC8280XP platform")
 > Cc: stable@vger.kernel.org
-> Suggested-by: Mario Limonciello <mario.limonciello@amd.com>
-> Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-> Co-developed-by: Sanath S <Sanath.S@amd.com>
-> Signed-off-by: Sanath S <Sanath.S@amd.com>
-> Signed-off-by: Basavaraj Natikar <Basavaraj.Natikar@amd.com> 
-> ---
->  drivers/thunderbolt/tb.c | 36 +++++++++++++++++++++++++++++++++++-
->  1 file changed, 35 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/thunderbolt/tb.c b/drivers/thunderbolt/tb.c
-> index 4807886af36b..e9531953fa1e 100644
-> --- a/drivers/thunderbolt/tb.c
-> +++ b/drivers/thunderbolt/tb.c
-> @@ -98,6 +98,7 @@ static void tb_dp_resource_unavailable(struct tb *tb, struct tb_port *port,
->  static void tb_queue_dp_bandwidth_request(struct tb *tb, u64 route, u8 port,
->  					  int retry, unsigned long delay);
->  static void tb_dp_tunnel_active(struct tb_tunnel *tunnel);
-> +static void tb_tunnel_dp(struct tb *tb);
->  
->  static void tb_queue_hotplug(struct tb *tb, u64 route, u8 port, bool unplug)
->  {
-> @@ -1958,7 +1959,12 @@ static void tb_dp_tunnel_active(struct tb_tunnel *tunnel)
->  		if (ret) {
->  			tb_tunnel_warn(tunnel,
->  				       "failed to read consumed bandwidth, tearing down\n");
-> -			tb_deactivate_and_free_tunnel(tunnel);
-> +			/*
-> +			 * This also retries the deferred DP INs once the
-> +			 * tunnel has released its HopIDs.
-> +			 */
-> +			tb_dp_resource_unavailable(tb, in,
-> +						   "failed to read consumed bandwidth");
->  		} else {
->  			tb_reclaim_usb3_bandwidth(tb, in, out);
->  			/*
-> @@ -1978,6 +1984,11 @@ static void tb_dp_tunnel_active(struct tb_tunnel *tunnel)
->  			 * CL0s to work.
->  			 */
->  			tb_increase_tmu_accuracy(tunnel);
-> +			/*
-> +			 * This tunnel no longer reserves all bandwidth,
-> +			 * retry deferred DP INs.
-> +			 */
-> +			tb_tunnel_dp(tb);
->  		}
->  	} else {
->  		struct tb_port *in = tunnel->src_port;
-> @@ -2092,6 +2103,24 @@ static void tb_tunnel_one_dp(struct tb *tb, struct tb_port *in,
->  	pm_runtime_put_autosuspend(&in->sw->dev);
->  }
->  
-> +/*
-> + * A DP tunnel keeps its initial bandwidth reservation until DPRX completes,
-> + * so the next DP IN has to wait for it.
-> + */
-> +static bool tb_has_dp_reserving_tunnel(struct tb *tb)
+> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
 
-I would call this tb_dp_activation_in_progress()
-
-> +{
-> +	struct tb_cm *tcm = tb_priv(tb);
-> +	struct tb_tunnel *tunnel;
-> +
-> +	list_for_each_entry(tunnel, &tcm->tunnel_list, list) {
-> +		if (tb_tunnel_is_dp(tunnel) && tunnel->dprx_started &&
-> +		    !tb_tunnel_is_active(tunnel))
-
-And this check can be:
-
-	if (tb_tunnel_is_dp(tunnel) && tb_tunnel_is_activating(tunnel))
-		return true;
-
-> +			return true;
-> +	}
-> +
-> +	return false;
-> +}
-> +
->  static void tb_tunnel_dp(struct tb *tb)
->  {
->  	struct tb_cm *tcm = tb_priv(tb);
-> @@ -2119,6 +2148,11 @@ static void tb_tunnel_dp(struct tb *tb)
->  			continue;
->  		}
->  
-> +		if (tb_has_dp_reserving_tunnel(tb)) {
-> +			tb_port_dbg(port, "DP tunnel negotiation in progress, deferring\n");
-
-Here,
-
-"DP tunnel activation in progress, dereferring\n"
-
-or something like that.
-
-> +			return;
-> +		}
-> +
->  		in = port;
->  		tb_port_dbg(in, "DP IN available\n");
->  
-> -- 
-> 2.34.1
+Reviewed-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
