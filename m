@@ -1,90 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351188;
-	b=kQN8vvV+ohs1AA7z/TAG2DpjSUoV84rUfOMcV4x8xb1IVw8QjUjze3S5qB+SbaJXIxue
-	 ZDMXDaXATjn7+qqV8FFJHsFbfdyL1GQU8J62Bhe1YI4WqllQUaGb716BsHN0eyv82/hmt
-	 Q5J1tz6jtbPSzlTkJv9c7pFoUOG/ekMnHEy2R5aNBH1lKmdUJay5dT19JQI26YJhf4IzF
-	 7V/aOxNJg4NzTNs4ZtPjUAR1tB0r9mDebv4f9oKIJtCnBCtpziXpKhDiGFYdzxTKk6G15
-	 7iabnnpbzcaVJ+0w/tgdgJFavVQ5WFNXqu2P282vxl18IGO8XEbyiMQF5vmYX7XVY0A==
+	t=1797351202;
+	b=cs+rYodn8olB/T1WZNJu4mP4iRj53a7IqrfxivjdPR6BCb60pymcwOmzxlURMF610X8e
+	 +jHnYCwm75oVW4JKVh002GUsQC/n9LdlYinuSuDxQosipGKzAmC1GOIQ0UjYtOtvZZO1q
+	 EnnL80Sf+Uv9GbGXW/furqypQc8SuqXRYy4Qk+qIfgFQkxWfvphc/AJuwlfpeRTAUieAY
+	 ecwku/a+76v50kf/3243Lw8NNLvCL/qAiyfjNSCSiTVQ7v95c8TzCLTO/ygeC8jdPhgRl
+	 8Hkr3+IuAk7dC/AozyWpKASPy4nsRj3qQAJah/kdkqgu39NgMuqJFnmusHDBXcMQ62Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351188;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:X-Spamd-Result:
-	 X-Rspamd-Action:X-Rspamd-Server:X-Spam-Score:X-Spam-Level:
-	 X-Rspamd-Queue-Id:X-Spam-Flag;
-	bh=7xxjvq3cKo7ocQsavLQe7Jfy4B69GmlCO32tdYPxpds=;
-	b=HZN6gkmazO/grEKtobI47ksC73Zh8CS8ouVVxij3qdQ1YtoSIGklGwlxjhRqXZGxs+/t
-	 JeucqcUgr5gOAS8i1BP/qmf4ieRsWAeArulGgWF0S2Iy2SvEzBkx6zmunT6lqjqZdfULn
-	 QfgBBTCOiL9ZX/DXna8wkudaJPluR0gidWul8YUOfgfjxWA47buZW6isIPXafyfbka/gu
-	 k8KRvQAQdWTY45AoKJid4SiNR1vbbYRzv+owHq+/mkmZfOh4YkLhRNjVmTH/A+VZyQDEu
-	 44d2n8BiB1ezSRMW09qVtEsztgiggYmG37PjcMlL/1N9KBMPsTTGj/73TZ8kXOF2skA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351202;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MIME-Autoconverted:Content-Type;
+	bh=CBfUtOs2AgiaP82q7zI1DJR/fZCQhed+S+dggRIDgvM=;
+	b=sFXjDRiwq8tc5dPEkOhga6ZApg5/AjJoa/iSRgvPbvqlYZGEpYSz3+FikhJEQlKoUpYi
+	 zI13BNBHCCmCVHu28cvERUZPnQ4l686g6TBrjCVWcb1iOvODAhGaAqQtA30RGvEm+iGCU
+	 TvGKR88RRsY1IQ6VDwyrMDJ/sP7IVsPzj983vD9eS/HOdafDPkZerpimtLdrKWfZ5jYFX
+	 GZ3/S6X5Xh0LLqjm0sSx6mHsSxtdPwPXxpw0Ys/EHUnCUALmJDPPlN3WtZm6LqNUNFEcV
+	 PCuPmK73tYZ359ABI2yv6cXxD7yBYV+wZCJ4NtN2E1fj/dj99RdbQu/ef76SIx8ZTvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=hhYD3UfD;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=SoTNkfBY;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=vincentlarkin.com;
+	spf=pass smtp.mailfrom=vincentlarkin.com;
+	dkim=pass header.d=vincentlarkin.com header.i=@vincentlarkin.com header.a=rsa-sha256 header.s=purelymail2 header.b=WJOB+D71;
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=uN2JDP+n;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0675606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0675606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF078606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:13:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF078606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vincentlarkin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vincentlarkin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=hhYD3UfD;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=SoTNkfBY
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 030D821E89;
-	Tue, 15 Dec 2026 16:13:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797351186; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7xxjvq3cKo7ocQsavLQe7Jfy4B69GmlCO32tdYPxpds=;
-	b=hhYD3UfDcona5bi9AOduRkPhZMfHCoCizes9DAyHtO/C7F33R4mfdWRULYbW7EhF+rlIOx
-	RIhgmWpXkcsPHFvio6BRBbPWfSd6RKs6niU1Q2mmVZk+pJmwRZDflnfjG8mFnIMgrhUrDK
-	YZtWUDFMfeoNsev7BB2QiqW6FhA6jLA=
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.com header.s=susede1 header.b=SoTNkfBY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797351185; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=7xxjvq3cKo7ocQsavLQe7Jfy4B69GmlCO32tdYPxpds=;
-	b=SoTNkfBYX8JcrcA8r9lXe6UsM917WetP2PhGauY+VQdl/TXo9iNTbHYPwYluv/Gwn3Iaqc
-	AfSMURdtpF7QPyCEpl34otPnzHTELk+T7im0x1dDtt+/hhVBN2nL0MT9g+I+9gvXpzPGvD
-	mE3x+9JLVzu1GuMHtYUDkwkElXoC0XQ=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id B09A013408;
-	Tue, 15 Dec 2026 16:13:04 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id jVMzKRBnIWuNYQAAD6G6ig
-	(envelope-from <neelx@suse.com>); Tue, 15 Dec 2026 16:13:04 +0000
-From: Daniel Vacek <neelx@suse.com>
+	dkim=pass (2048-bit key, unprotected) header.d=vincentlarkin.com header.i=@vincentlarkin.com header.a=rsa-sha256 header.s=purelymail2 header.b=WJOB+D71;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=uN2JDP+n
+DKIM-Signature: a=rsa-sha256; b=WJOB+D716Dacxx0N9yyO1Db8JOIfphBDaud7NHKC79nXz7wmMrDXgLhO4hdHi72bdO54vV/YIKL25sD9hthZoSR/x4m1uCZnXcl2px2PpF8wjAvf1j4hA0+caFR6HwsK6ej+XppmAG/cUqMITIFjJnmflbZDg8LSGOCJ4nuXPk07JdxPGQCByP/5dzLcStEE+lDcOCFTpBFevjD+JYQ/T5IkKQLDe8PxLgqZbkkJXQ3Q0a8FkTJHOQe0uoKQTEJaiYSEMcXFw3xzSrCrqhshW0Ix0bZp8OIUgvbeI+TlbplaCuF7UxuTXgF21Xw8vrZL+s3SfC8ru0fbcxuOVvhmOA==; s=purelymail2; d=vincentlarkin.com; v=1; bh=vQZ5SKBVW4QBnd+MhkBW1YJK0Ql6a4/yG2miSZ1kdxs=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=uN2JDP+niDSkwfHbX6DVAYFci6jZoCnxoBKfMwLXSJELe3Jk3GmDcXuLNvfdLAiXBdOAHDXAe3xIncxSpibGNAfwjRmK/RYV0MyZidd+IKm8l0yKMczAMN5NYlKzr5amxkRPCmBzLHVhFVoPnSWmGGyB9nLHvD/aKyJ1Dqd9Xhc59GfymlH9okQacUJ6mncIz1eFh0wCa0PqFAw27QnA7UvCDqIz0k64hNfKuKyxQnvJpWAO/R+uihWVJbI3eFQIHAugG2AyTxgjktBDRdyLWTdFbU1ZpL/txlHfVsN1sYbZtkOQi/xn1tMWl2ev+dBHEBzmzC2GvqjIgRobLQ59kg==; s=purelymail2; d=purelymail.com; v=1; bh=vQZ5SKBVW4QBnd+MhkBW1YJK0Ql6a4/yG2miSZ1kdxs=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 378115:29859:null:purelymail
+X-Pm-Original-To: stable@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1082298841;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Tue, 15 Dec 2026 16:13:14 +0000 (UTC)
+From: Vincent Larkin <vincent@vincentlarkin.com>
 To: stable@vger.kernel.org
-Cc: Daniel Vacek <neelx@suse.com>,
-	"Naulls, Peter" <PeterNaulls@eaton.com>,
-	Qu Wenruo <wqu@suse.com>,
-	David Sterba <dsterba@suse.com>
-Subject: [PATCH 6.12.y] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
-Date: Tue, 15 Dec 2026 17:13:02 +0100
-Message-ID: <20261215161302.1310053-1-neelx@suse.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121513-creative-circus-9015@gregkh>
-References: <2026121513-creative-circus-9015@gregkh>
+Cc: Takashi Iwai <tiwai@suse.de>
+Subject: [PATCH 7.3.y] ALSA: usb-audio: Add quirk flags for NexiGo HelloCam Lite webcam
+Date: Tue, 15 Dec 2026 10:12:57 -0600
+Message-ID: <20261215161257.22889-1-vincent@vincentlarkin.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <2026121550-eggshell-ditto-8757@gregkh>
+References: <2026121550-eggshell-ditto-8757@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,169 +62,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-12.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.com:s=susede1];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	TO_DN_SOME(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	ARC_NA(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:dkim,suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	RCPT_COUNT_FIVE(0.00)[5];
-	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from,2a07:de40:b281:106:10:150:64:167:received];
-	DKIM_TRACE(0.00)[suse.com:+]
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Spam-Score: -12.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 030D821E89
-X-Spam-Flag: NO
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
-Peter reported [1] that running multiple RR tasks doing sync() on fully
-preemptible kernel may starve other/normal sync() tasks due to
-fs_info::trans_lock turned into rt_mutex.
+The NexiGo HelloCam Lite (USB ID 3443:e972) exposes its microphone as
+a UAC1 capture device, but every captured sample is zero. The stream
+runs at the expected rate and the mixer controls respond, yet the data
+is pure digital silence at every supported sample rate and volume
+setting, with or without video streaming.
 
-This is caused by RR tasks contending over the mutex with priority over
-other tasks, which in turn lack progress and they are no longer able to
-remove TRANS_STATE_COMPLETED transactions from the fs_info::trans_list.
+Applying the same flags as the sibling NexiGo N930AF (1bcf:2283) and
+N930W (3443:930d) entries fixes it. Tested on 7.3.4 via the
+quirk_flags module parameter, each case after a physical replug:
 
-The offenders start looping in wait_for_commit() expecting the completed
-transactions to get off the trans_list but since they're bouncing the
-trans_lock the tasks with other/normal priority which are about to delist
-such transactions never get a chance to do so due to lower priority.
+  no flags                                         -> all-zero samples
+  QUIRK_FLAG_GET_SAMPLE_RATE                       -> all-zero samples
+  QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16 -> real audio
 
-A simple reproducer can be found in the mentioned email thread [1].
+The resolution flag is the one that matters here: GET_SAMPLE_RATE
+alone does not help, and unlike the N930W this device never logs
+"cannot get freq". MIC_RES_16 alone was not tested; both flags are
+kept to match the sibling entries. Re-enumerating the device in
+software after changing the flags was not enough; a physical replug
+was needed.
 
-The situation can be resolved by boosting the priority of the starved
-tasks or dropping priority of the offenders. Thought this fix prevents
-the situation from happening in the first place. We simply delist the
-transactions before changing them to completed state. That breaks the
-loop condition.
-
-[1] https://lore.kernel.org/linux-btrfs/SJ0PR17MB4288C46458DCE2C015839D0FBB9E2@SJ0PR17MB4288.namprd17.prod.outlook.com/
-
-Reported-by: Naulls, Peter <PeterNaulls@eaton.com>
-Fixes: 5fd76bf31ccfe ("btrfs: fix relocation crash due to premature return from btrfs_commit_transaction()")
-CC: stable@vger.kernel.org # 5.15+
-Tested-by: Naulls, Peter <PeterNaulls@eaton.com>
-Reviewed-by: Qu Wenruo <wqu@suse.com>
-Signed-off-by: Daniel Vacek <neelx@suse.com>
-Signed-off-by: David Sterba <dsterba@suse.com>
-(cherry picked from commit 6b456f4640f5319f1f3223cba5faddb5970ae809)
-Signed-off-by: Daniel Vacek <neelx@suse.com>
+Cc: stable@vger.kernel.org
+Signed-off-by: Vincent Larkin <vincent@vincentlarkin.com>
+Link: https://patch.msgid.link/20261129025538.1177602-1-vincent@vincentlark=
+in.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+(cherry picked from commit 052a737e3ac2ec487f8e85b08f973779354b34fe)
+[ Context adjusted: the MOONDROP DAWN PRO2 (35d8:011d) entry that
+  follows in mainline is not present in 7.3.y ]
+Signed-off-by: Vincent Larkin <vincent@vincentlarkin.com>
 ---
-cherry-pick: A simple prototype change:
+ sound/usb/quirks.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
---	btrfs_cleanup_one_transaction(trans->transaction);
-+-	btrfs_cleanup_one_transaction(trans->transaction, fs_info);
--+	btrfs_cleanup_one_transaction(cur_trans);
-++	btrfs_cleanup_one_transaction(cur_trans, fs_info);
-
-Signed-off-by: Daniel Vacek <neelx@suse.com>
----
- fs/btrfs/disk-io.c     | 18 +++++++-----------
- fs/btrfs/transaction.c | 15 +++++----------
- 2 files changed, 12 insertions(+), 21 deletions(-)
-
-diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
-index c6b43e61460f..b5781ff4c813 100644
---- a/fs/btrfs/disk-io.c
-+++ b/fs/btrfs/disk-io.c
-@@ -4178,10 +4178,6 @@ static void warn_about_uncommitted_trans(struct btrfs_fs_info *fs_info)
- 			   trans->transid, dirty_bytes);
- 		btrfs_cleanup_one_transaction(trans, fs_info);
- 
--		if (trans == fs_info->running_transaction)
--			fs_info->running_transaction = NULL;
--		list_del_init(&trans->list);
--
- 		btrfs_put_transaction(trans);
- 		trace_btrfs_transaction_commit(fs_info);
- 	}
-@@ -4848,7 +4844,13 @@ void btrfs_cleanup_one_transaction(struct btrfs_transaction *cur_trans,
- 				     EXTENT_DIRTY);
- 	btrfs_destroy_pinned_extent(fs_info, &cur_trans->pinned_extents);
- 
--	cur_trans->state =TRANS_STATE_COMPLETED;
-+	spin_lock(&fs_info->trans_lock);
-+	if (cur_trans == fs_info->running_transaction)
-+		fs_info->running_transaction = NULL;
-+	list_del_init(&cur_trans->list);
-+	spin_unlock(&fs_info->trans_lock);
-+
-+	cur_trans->state = TRANS_STATE_COMPLETED;
- 	wake_up(&cur_trans->commit_wait);
- }
- 
-@@ -4884,12 +4886,6 @@ static int btrfs_cleanup_transaction(struct btrfs_fs_info *fs_info)
- 		}
- 		btrfs_cleanup_one_transaction(t, fs_info);
- 
--		spin_lock(&fs_info->trans_lock);
--		if (t == fs_info->running_transaction)
--			fs_info->running_transaction = NULL;
--		list_del_init(&t->list);
--		spin_unlock(&fs_info->trans_lock);
--
- 		btrfs_put_transaction(t);
- 		trace_btrfs_transaction_commit(fs_info);
- 		spin_lock(&fs_info->trans_lock);
-diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
-index ea0382b1a8b3..c430f70799f6 100644
---- a/fs/btrfs/transaction.c
-+++ b/fs/btrfs/transaction.c
-@@ -2091,12 +2091,7 @@ static void cleanup_transaction(struct btrfs_trans_handle *trans, int err)
- 
- 	spin_unlock(&fs_info->trans_lock);
- 
--	btrfs_cleanup_one_transaction(trans->transaction, fs_info);
--
--	spin_lock(&fs_info->trans_lock);
--	if (cur_trans == fs_info->running_transaction)
--		fs_info->running_transaction = NULL;
--	spin_unlock(&fs_info->trans_lock);
-+	btrfs_cleanup_one_transaction(cur_trans, fs_info);
- 
- 	if (trans->type & __TRANS_FREEZABLE)
- 		sb_end_intwrite(fs_info->sb);
-@@ -2588,6 +2583,10 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
- 		btrfs_clear_space_info_full(fs_info);
- 
- 	btrfs_set_last_trans_committed(fs_info, cur_trans->transid);
-+
-+	spin_lock(&fs_info->trans_lock);
-+	list_del_init(&cur_trans->list);
-+	spin_unlock(&fs_info->trans_lock);
- 	/*
- 	 * We needn't acquire the lock here because there is no other task
- 	 * which can change it.
-@@ -2596,10 +2595,6 @@ int btrfs_commit_transaction(struct btrfs_trans_handle *trans)
- 	wake_up(&cur_trans->commit_wait);
- 	btrfs_trans_state_lockdep_release(fs_info, BTRFS_LOCKDEP_TRANS_COMPLETED);
- 
--	spin_lock(&fs_info->trans_lock);
--	list_del_init(&cur_trans->list);
--	spin_unlock(&fs_info->trans_lock);
--
- 	btrfs_put_transaction(cur_trans);
- 	btrfs_put_transaction(cur_trans);
- 
--- 
-2.53.0
+diff --git a/sound/usb/quirks.c b/sound/usb/quirks.c
+index ee08b4dfb..a3e6415aa 100644
+--- a/sound/usb/quirks.c
++++ b/sound/usb/quirks.c
+@@ -2571,6 +2571,8 @@ static const struct usb_audio_quirk_flags_table quirk=
+_flags_table[] =3D {
+ =09=09   QUIRK_FLAG_MIXER_PLAYBACK_MIN_MUTE),
+ =09DEVICE_FLG(0x3443, 0x930d, /* NexiGo N930W 60fps Webcam */
+ =09=09   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16),
++=09DEVICE_FLG(0x3443, 0xe972, /* NexiGo HelloCam Lite */
++=09=09   QUIRK_FLAG_GET_SAMPLE_RATE | QUIRK_FLAG_MIC_RES_16),
+ =09DEVICE_FLG(0x36f9, 0xc009, /* XIBERIA K03S */
+ =09=09   QUIRK_FLAG_FORCE_IFACE_RESET | QUIRK_FLAG_IFACE_DELAY),
+ =09DEVICE_FLG(0x3c20, 0x3d21, /* AB13X USB Audio */
+--=20
+2.56.1
 
