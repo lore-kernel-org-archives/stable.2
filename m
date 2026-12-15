@@ -1,58 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348031;
-	b=ke3TX2Fuc6y6T+6AUQMIK0W+KEPO3RGsKlPgzFFZhtzzNLUc/otipP12b28adEh26pGQ
-	 OrbfBujrerkhvE2WCqHCXkHTwOjeQJ+J+tVbV82cM8KVbTKZczXQdOulBgR4q/AcCf3nk
-	 cznTbQa5wWIUt8VfXXaIOx2mYHLyaGD24/W60WQytPg44609qC2XYKkO/BP3ligFx85gn
-	 w1OO43rXz2TFu7rTL//NOvthUODERZU10YQjHpBQDKSAd4eUAUFjJJHutwQASGD9UCNY/
-	 ZeDJ6zFYuakmCj37zvrwiHopcLVHfP63cnaV+NS9bO0VaVuWkTDa+gFGsdDXq3fGIgw==
+	t=1797348042;
+	b=N95weU42K9gp7wdGRLbe3YZ0SXiPYLlLUBGDY2UZIhk3sM74FyuULtpyKKKTaYABTncR
+	 xZzyoBVBI3DfMxmSHjYQslaPywckG/6yoU927x/kkv/3oPGEPxXEaMmLtL0+UYWofQ6EP
+	 IU7rrXLSPfZOIGrKq47XK20e9JBD+t1gVi1shu5nnUPnwLk0TCl4wKJMsw9vwpw8niIDt
+	 O/GHz++o1e+dRc1nI+Iv8wIZmnvqhSWQWPrBC1CBsLdATOcbZr7MXjkS6AJz17XTho7wb
+	 mhdsiWWYlhIeNWbQGzIhObs/W282Eh6TXo8HPD+cBShOeZZ/sa+2/DXUR2l49ciogKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348031;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=l0o/HUWrmZhcOO4M/cpwCO3VkvizR4vx08BdRTVAm6Q=;
-	b=vPYQAtG+5/Lj3fWdIr9XE2lGywxln80T7YrOhOQC+wWawZEToW5FktgppsVKAvnjzJQn
-	 GnJGMppd8oW/LdBOGEOCVgUjA0katYB4RkHuxl55/0YWqdJtSqlQFrK8UA3POAqySe4g5
-	 tekF8NN2OKOQiL+Ryla7wmmE2Mab8t9/cUFWwElysuAY0bFp1Z5qg3QoYq7XPaHmqtSPv
-	 KC5YNtFHkDRw3T8dStiK5LkhDJVrx5QYLyrZomrx4Wum/mkV41QRIQZPMNA8hyaygT8Oi
-	 6wAGeH3JYwyv1ZdQJ8AkJwOIDlg6Vc1lAXksDIjoQiMMp1G2tTXKXqHFj+siTJikozg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348042;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Bj4avwI/Srdzj3TGOE+dU/KKNUj7VMNIx/0i3DCABVg=;
+	b=ZRJ1ZLRbLcyahBxuVo0K1GDm39L+btZ07HfNfMyOHTtRT5FT17kVeXallRoTKgQ5Uckr
+	 yAflh55g/uyUjqMPTKGxnxUyh006a1qkPhMkFzHLy6sGrwKsRyudcKlYcS4A4TmWPztNF
+	 N7vmFW9dxA75L2x0zPwswsHnJ8CH8BZPNsDMWvF2/DMiLAZgIySm51TYEz/nz0iJXZKCT
+	 J0Lj4PLQfrb8+Y5nZibF6X44c8xTL3VciN53eevprkabcA58ZHxnrzHKe0b4QSwL/E+O9
+	 U3ANUrINGQwx0JXO6bZ2W15HPYZJo1W5WXIIZ1DZVAmgQl7d8QEDorz9ilzVDohduPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDvFOwd0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nQECgcou;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ACC8606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:20:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C743606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDvFOwd0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 284B81F00936;
-	Tue, 15 Dec 2026 15:20:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348030;
-	bh=l0o/HUWrmZhcOO4M/cpwCO3VkvizR4vx08BdRTVAm6Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SDvFOwd0B3erE82p2EojgiwG3Ur96KxKY5C9xwg1DLxAy1jRgFEZ0PB/mKz7NeZTi
-	 HXER07WANHGC5lNSV3yuQAnNbQzU+xAwNfRjzsCtHW7sPqeAJwJddFpR9qKlf91zAq
-	 foJUUIciJQQvtbO1BXbKryvqZJ6TSE8L7xSphbi/Hnskukhu0wIhzH1yThyh+K3/tf
-	 N9JBVjfoNU+gBZmEl6WxDGbMOfyPDWaWoDVjKW3cpMKoP6RnAkURmbtsswLxZV1fG7
-	 EVo7LnRyBnzxl1pwfG0bKI/WMpvblR7/YwqQ8YM9lMuIagUhvLtvok5TAXpL3/FnsM
-	 oINubvPICrQ9Q==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Baokun Li <libaokun1@huawei.com>,
-	Jan Kara <jack@suse.cz>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Theodore Ts'o <tytso@mit.edu>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 4/8] ext4: convert EXT4_FLAGS_* defines to enum
-Date: Tue, 15 Dec 2026 10:20:21 -0500
-Message-ID: <20261215151850.3570993-4-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215151850.3570993-1-sashal@kernel.org>
-References: <2026121522-rumor-showcase-c619@gregkh>
- <20261215151850.3570993-1-sashal@kernel.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nQECgcou
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0D531F01564;
+	Tue, 15 Dec 2026 15:20:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797348042;
+	bh=Bj4avwI/Srdzj3TGOE+dU/KKNUj7VMNIx/0i3DCABVg=;
+	h=Subject:To:Cc:From:Date;
+	b=nQECgcou4jipaMZOZsQ0n6xKETzt2msnE0BfMfEPJeXC2lMwVI3thtO7cNiY30R6I
+	 6Mkh9fk/6bbDv45cKda9VL3ZXj58QLfrQATRIpHZG5Dvd0/7uwIsGZUpMuV1UxlfC+
+	 7cVf0WsOZRw3xukxIsGPqqHCeyY0kt69/oy/i9dU=
+Subject: FAILED: patch "[PATCH] gpio: aspeed: Fix potential coprocessor bank map leak" failed to apply to 7.3-stable tree
+To: liguangshuo@mail.sdu.edu.cn,bartosz.golaszewski@oss.qualcomm.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 15 Dec 2026 16:04:01 +0100
+Message-ID: <2026121501-debtless-prevent-01ae@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,44 +51,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-From: Baokun Li <libaokun1@huawei.com>
 
-[ Upstream commit 99708f8a9d30081a71638d6f4e216350a4340cc3 ]
+The patch below does not apply to the 7.3-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-Do away with the defines and use an enum as it's cleaner.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-Signed-off-by: Baokun Li <libaokun1@huawei.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
-Link: https://patch.msgid.link/20250122114130.229709-2-libaokun@huaweicloud.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Stable-dep-of: 2cfcd9fa8734 ("ext4: return an error when a journal block is not mapped")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- fs/ext4/ext4.h | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git checkout FETCH_HEAD
+git cherry-pick -x f18a4698b0124f77549c23600fa5105bac2951f2
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121501-debtless-prevent-01ae@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index 2b79e5a012d45..be66ee27f445d 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -2240,9 +2240,11 @@ extern int ext4_feature_set_ok(struct super_block *sb, int readonly);
- /*
-  * Superblock flags
-  */
--#define EXT4_FLAGS_RESIZING	0
--#define EXT4_FLAGS_SHUTDOWN	1
--#define EXT4_FLAGS_BDEV_IS_DAX	2
-+enum {
-+	EXT4_FLAGS_RESIZING,	/* Avoid superblock update and resize race */
-+	EXT4_FLAGS_SHUTDOWN,	/* Prevent access to the file system */
-+	EXT4_FLAGS_BDEV_IS_DAX,	/* Current block device support DAX */
-+};
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From f18a4698b0124f77549c23600fa5105bac2951f2 Mon Sep 17 00:00:00 2001
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Date: Tue, 24 Nov 2026 21:58:32 +0800
+Subject: [PATCH] gpio: aspeed: Fix potential coprocessor bank map leak
+
+The coprocessor bank map is allocated lazily but is never freed when
+the GPIO controller is removed. Its only owner is the device-managed
+GPIO private data.
+
+Allocate the map with the controller's managed resources before
+registering the GPIO chip, so chip removal finishes before the map
+is freed. Round up the bank count to cover a partial last bank.
+
+This issue was found by our static analysis tool under development.
+
+Fixes: a7ca13826e47 ("gpio: aspeed: Add interfaces for co-processor to grab GPIOs")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Link: https://patch.msgid.link/20261124135833.2275409-1-liguangshuo@mail.sdu.edu.cn
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+
+diff --git a/drivers/gpio/gpio-aspeed.c b/drivers/gpio/gpio-aspeed.c
+index 45e90ebaf078..8f66be7ff9b5 100644
+--- a/drivers/gpio/gpio-aspeed.c
++++ b/drivers/gpio/gpio-aspeed.c
+@@ -944,10 +944,6 @@ int aspeed_gpio_copro_grab_gpio(struct gpio_desc *desc,
+ 	if (!aspeed_gpio_support_copro(gpio))
+ 		return -EOPNOTSUPP;
  
- static inline int ext4_forced_shutdown(struct super_block *sb)
- {
--- 
-2.53.0
+-	if (!gpio->cf_copro_bankmap)
+-		gpio->cf_copro_bankmap = kzalloc(gpio->chip.ngpio >> 3, GFP_KERNEL);
+-	if (!gpio->cf_copro_bankmap)
+-		return -ENOMEM;
+ 	if (offset < 0 || offset > gpio->chip.ngpio)
+ 		return -EINVAL;
+ 	bindex = offset >> 3;
+@@ -1381,6 +1377,14 @@ static int aspeed_gpio_probe(struct platform_device *pdev)
+ 				gpio->config->llops->reg_bank_get(gpio, (i << 5), reg_rdata);
+ 	}
+ 
++	if (aspeed_gpio_support_copro(gpio)) {
++		gpio->cf_copro_bankmap = devm_kzalloc_objs(gpio->dev,
++							   *gpio->cf_copro_bankmap,
++							   DIV_ROUND_UP(gpio->chip.ngpio, 8));
++		if (!gpio->cf_copro_bankmap)
++			return -ENOMEM;
++	}
++
+ 	if (gpio->config->llops->privilege_init)
+ 		gpio->config->llops->privilege_init(gpio);
+ 
 
