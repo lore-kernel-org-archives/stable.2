@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350640;
-	b=KwomlrHPLHQzx6Gpik+/uRFW+TiCHHVUrFrdQMt7gt0FX5YexRxX2pFz/pBaHXL8qTTd
-	 NLq4eA7qH4T1O04u9tuwzvRgQ+lhLJ4GgCcysoAiZZ3NJKtKnA62XaL1UqiNUd0liAEYx
-	 hUQ99uEx8eQlsPKvvs9gCEpTPggG16dSiQHDBAvn9e6EJ/QH2Qq+8oqor1RL/klo5ZDbo
-	 6hWC2+X8K6HLvxtCnWxVLDosHz5lEJEwGajC2ROkQVCCTR9X4ZOiqj4L+SxUw0F2U/wVp
-	 lF6PfqjXtgt9qJ4leY97OOHloY7jt3HI5mMnWMfcNowuj1O/GeM2tMQ8tar15e+CNLA==
+	t=1797350643;
+	b=MU30SGIADa4SV2I32H9UsUQU6f3Wvff/FOqlKJv1xL99gO6OzgjlCK7trB6rXK3sp+EJ
+	 0w+eSEo0RoVtIGbqtmBDIJR+majrqdGiIrkdxDtsmxg8jhv0DJlUiO233jlmo+oIXNHC1
+	 t9wnb1VHSMPHMZ2Lv9KllDnTpRhUgdgkUTWUebv2i0ywngkPqlpzzr4C9zfLJdZKXe9bx
+	 NVQnyFgyVscBWtBwJ4+RIg8vmtfEFdP7DYqMqEMB2jjQVboAcDxPExEc84e1Gy8oWO7DH
+	 be6ZFr9dXPg8/7wuv4GkRCcVIY+5Zs+lj+n1lgWH/7aMmfs0b4Bpq/2OWBK0xV6E8iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350640;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350643;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=mvRBM1CN7amknuB+ySBoom/ISVSXMZosK0dyZWDKAQw=;
-	b=nIoFErHe2pywfAszaAqI3TL4MU/XIP4NxbxlmKSd56KGNOTW82KWFRdgQ1Ri7dxlqMk7
-	 cCL9fGofN5nwVLvkj1id56HLg2Ncz0P78kYpCo/UT4W+EDD8uFMMMZjWGP1eumJUPG6t1
-	 SjWgvOd4zhlcykJoarZ5QNbaNUwhbZ+msCV4cq2HS+J/g2QzGPO43Iqrwc02XkqAwHWYw
-	 ry5ME7mPBheGK8r4bHx+hFv1VLF2DEGUELdFiob6JI1myzFH4/4LHfbxFD3FxurxwyyKU
-	 zy+HwIjjZwb/Sr2tLi2pUM/9YKppqwoV/d+XFaSiTObicuaE1jTYRA46TkBa1Ac44fA==
+	bh=goPWaG/+DaH0XyaZCw1pqwzGu2Rtnk2W93xHbjtFIXQ=;
+	b=370n6OiGIblTdXK7y9fyawBNV9llnSJz0fjESu2ltABWBqNhmGO4PjecxZjDb0LtDd9n
+	 3pi+oHhPqIPovPMgIxRFu0xVnE21uJQ0R5yWQz1FjsHUmjx+rliTKb0Bd3xRl4Dq6SaWT
+	 IuA4nkvfYchDGucyjAmwfQgIieb98FeFafpBLKlefMG37nNmrZUIsbhKEQYPlf/dLzJfM
+	 8UAPFMNaqTwrIrqkE32WCjqmsvxlqeOBT7lO5Q2rjxGKVTo/1The1VDaUvl73T0VyJmgq
+	 qfsG5gUFuZkbZRuAIP3V3aTCI9Aj5LSbBEqDJ6PTX0Ln1GhRYi6c5lN6lWinwkP4gow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="y3f/t+RS";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TlrsxMy0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC5B606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:04:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E93D606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:04:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=y3f/t+RS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A0D1F00936;
-	Tue, 15 Dec 2026 16:03:59 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TlrsxMy0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DCD01F00936;
+	Tue, 15 Dec 2026 16:04:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350640;
-	bh=mvRBM1CN7amknuB+ySBoom/ISVSXMZosK0dyZWDKAQw=;
+	s=korg; t=1797350643;
+	bh=goPWaG/+DaH0XyaZCw1pqwzGu2Rtnk2W93xHbjtFIXQ=;
 	h=Subject:To:Cc:From:Date;
-	b=y3f/t+RSJ3l3mZR5syIuL0vTzYnX/1rryKhxvIzUbIm/wtI1L/Ayl9mFa4Jt7ph5Q
-	 XOWMAqsNkuflbvgrt70JSLs6K2m2spWRn9AEgLcdihB4AjaUgPtkMTkoC1W77YGNxU
-	 rb7Zui4GdUjr/X2IUPoKOzDqUJE+WzYtCkf63c2s=
-Subject: FAILED: patch "[PATCH] memcg: free the private ID of a memcg that never comes online" failed to apply to 6.12-stable tree
+	b=TlrsxMy0ZGqpmWCeiX10Re9g7B/A5WJZmEj0jdS635vlNdFDvMr7Vpa8CSvVcDc+P
+	 ZiOcGcDbC4RlzUKKexLIZk5gmf3jA5M4f8JMyyrtXKegucO8JLR4QJmN1SaUzazQ96
+	 B5uYLccbz8Xs0EtuYwM64XPz+ZEMNUZyOaHl+rAY=
+Subject: FAILED: patch "[PATCH] memcg: free the private ID of a memcg that never comes online" failed to apply to 6.1-stable tree
 To: shakeel.butt@linux.dev,akpm@linux-foundation.org,hannes@cmpxchg.org,mhocko@kernel.org,mhocko@suse.com,mkoutny@suse.com,muchun.song@linux.dev,roman.gushchin@linux.dev,stable@vger.kernel.org,tj@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:51:59 +0100
-Message-ID: <2026121559-obstacle-actress-eb39@gregkh>
+Date: Tue, 15 Dec 2026 16:52:00 +0100
+Message-ID: <2026121500-defiance-deflected-c45d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x bd33a71136e17fdc9e2c82f8dcfef632e4a5debf
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121559-obstacle-actress-eb39@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121500-defiance-deflected-c45d@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
