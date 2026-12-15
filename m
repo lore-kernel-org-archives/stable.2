@@ -1,101 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797365274;
-	b=ok+kpVWuITRizJKs3Wrkb9FJH7S4oPs5p8dP22kMe0+NVPpU7NrKwKj7GH4qscE6V5vv
-	 BsB2QYhBPN1AhzKbvwsitqz1NjJAgHfJW0wyvMzN3Tz/7IsTxIw+t/nBX0j/mGgip3m9B
-	 3Gvu6DcR/LGx1YcLnkEmVFQPNe69OkdXssTHUN1DRLtLKjw/McfbRl94n5DceRQPme7S4
-	 9BWJuuElDYcQ+WEdLXfzrV8n6tlC63hBdUnqYadxQchRbqO+BYSqnzQkp6mwDMZ0w1iQF
-	 PvsjzgzeOe9EmIsnE0C5e85kecnf9+tuQd2pdkFBP91GKX+kQlXbQwrTUXQKb+dYdZA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365274;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cYKJGJLDzLv5tS4vEaBewDDJutQww+/zRnOLnADuBq0=;
-	b=MxejyKWiouPn6tatVdRyII5NzHL3SJQBmMt1tOFzqGq16aWEGQLlXBILIBQUOHKccOOX
-	 W0K3zWXhVnOTtQe14VJz1AUv+CVughPM4yRRDhZ2zqlh936DTZojf5ojWxfFPfmv3csdv
-	 9UoUt1x897gMugai/aAL7NKAJPGhOCcNGIXssGW+N0dc22F+ddeEmlkw7JLKPIO4UD3lL
-	 UFYFhkPrioze03I7q0E8aLDEGjdVg+DoW2CdBx/3BTMjsX+BhhweWCsW5mPqhSU0qnvg9
-	 GBc5jUK36PeFgI9HOtbgVeiKe3r7Cgp/D2ZTvmCbXStMQz6AhK2OHlyqaxsWS99xwew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KW2cS2cW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797365275;
+	b=MrZVMTmskJu71u1POsXGIj/UbeUKabXrP/9S8+qa1mTLxBjqip/awR6GZMGL4svQrXVR
+	 fVF8hvJfPMUsg5Wk6vzwlp9JmcQ7LaUEmqiSeNG3h51zhHt1iLiTREwO2qPD+dX+MZcAt
+	 IEySC/zydUn3cHhEHfZhtRmJOJxZu4HSaHQdQTOsw9B+RmVG5CNuIw8z9xEY7ihkCnpL0
+	 DIUNn9Sjjo58IRquoGwcLOZzRcQjWI3BAXNxvljunNKEvIrGnvBYKXJTnuGMUTteNAMoF
+	 khduRcwYlktA+UxAYLbZI9cz8TZrIxEQAgEmgOdWwpK9FtqDTb4oqJjQWKm5ldru4wA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365275;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=4WlV6Ea+0Tr2uTIVmgzi/+Ex7JwrjakXqy+LJI+B+eU=;
+	b=IPt3mcGP9Xnc7/91p0gV5veIpgta5w5NfD/W1uQeRC346iUud1dZ95uqgkJXOmdIiGEa
+	 FdSPyNMam31Uc3Uz1zHToN56h4/9g8soCHsw4FuosC5Fd/XmCfaqpDgC15kFyBGj26SY7
+	 Uci++etMxKhYEy6cwdSaUOVdVxrhIJm+vrZWnzLuX5O3MmMBJ+ZzNrGuAG1PU8Oj2utQx
+	 AL/drFnZvff5FPHeUG4KKHAtx9fFoANYqoZ3kxQTWSbuOoim7vV4jfB3AxIvwNJH/vD+H
+	 WHMpIouAFDKNVX4pKuROjLTJMUjKibX8uCOIvodvp+iahgaHeuoboxV15FCa6UHkPwg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFmedeO0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B204606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5942606A31D
 	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:07:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B204606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KW2cS2cW
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b02bf2d335so1364411fa.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:07:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797365273; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Qli1u7ewVJjfyEUE1EKuA5z0jqLOOjqasYRMycvG4L8J/8rjqI6IS8W0bD5Huzsqks
-         qVwGY6hwGGfvqPDd9p3rLIrOMZDMM/rQKqA+75k+wSPJpVVlG3Hf8ddPvuhyKBiv9TSN
-         q/wV4ojPbxp+eN3ie4YJHA5oVFSZ/Qx3ZraQucMAmccQnwvZ+S0EalpElYS/ErYUw2RR
-         j21mUAS87YrIrm9542+PbnqFQsdgtznZEfnl4b1mB6h2z3LI6y9qBa6fidx5Qkbqzcml
-         ZtmBiuhX9tJWBnWo8sdkRjLsiwoqO1tWZrYUw5dtvscYmdTrEJOCNylXJdYI9Mq63wlz
-         XnVg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=cYKJGJLDzLv5tS4vEaBewDDJutQww+/zRnOLnADuBq0=;
-        fh=7SL3bgbJ4va34KPSZu7k+RWSux++89Ii8L8jy86skAE=;
-        b=beyB2PFIQF/OdUtrTzHXFTIpCM91IevZQfxK3zkGfx0Oal3ASUvYCo/IO72Zm6UAiY
-         u/IQ1PRZ26+g0LJJaKPNBy3QZK5Vg6AhHQ6+nA6ZL391DFDEA/CZS4x8OgF548yF357j
-         kFJiSPgB55NBfl4IW66VIDXhn5lSahp2N6qnTH1BT31C8IfhmJ34IfDbHPTiM/tXoHW2
-         2At+YZ+COXWYTsn8HQD8TKb8WLe689WGlleG4B8aucxHGYwgllHg8tSwCCeMk1XKhj4m
-         LlDvCcZGoZWrdcT0gZfhEs1kZjkOuIj+5qQBARwY7gp8J1JMzTgdWKCCInYIjtc9c/Oe
-         CHWQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797365273; x=1797970073; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cYKJGJLDzLv5tS4vEaBewDDJutQww+/zRnOLnADuBq0=;
-        b=KW2cS2cW12vRfAReWAKi/rU0cwyWDCSqSe0c7DxNQZ4RHaPwznH5LUFwV0SWn4+43j
-         Re1obVLpGWC0Icv+uwVHjbf10NltKGyzyb2QtB1Wzs4zOYXOkkIcC8Qdo8nmeU/0aAmC
-         VfuwEsrSe6xRQEtaIx2dkw3C+l8THiqK27EdSWnKLV9zSS9R9diNcXn9PkBMYeRsBBc3
-         t4RwZFod5QiW/fkftZCmwq7FV9FI+lHz1jBBSUcuXMSO24HpqYvgLAbqicvNPtHb7w6w
-         EBApqqUKNOUps3d3hlMBlW1D5ujtbx0iqUpRucq+uwBLRSQ+mWLMLdq3htK71XFt1wob
-         b5GA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797365273; x=1797970073;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cYKJGJLDzLv5tS4vEaBewDDJutQww+/zRnOLnADuBq0=;
-        b=o60Qzfs4RiYtgitCfukBlR305Fn/nHQMJfGU/IaNeCdfH6zmXx/NLJJm45yU9nqM3V
-         xefbdQYizk3csNUMB6J6iwCxudy5+IuVqHI1aZssS2pjl6AQvWkBwqT7pi72SGXfvp6n
-         vgED6kOYTQRtbNgzXy/btoMcXZZGEAqBYqoVVkzBZIMOWiTIF8xRX1NBiRepPmmDXOIz
-         bwtRuz542EFPfPpbl0oHzT/3ez8gYQPy6dp2QfA8HXJah6jmfjJDVDMIq6ZgbJQiSXcO
-         +cvgm8djfPu59O2Ac5lPdw41R/QNkAChpJ4dyXmuvuhZkMtpqSpJTCLHnvxai0XteTIN
-         tqsA==
-X-Gm-Message-State: AB4q+uGFqtz5eW6fc2lzXrg+Gfh0rIiag4xkR4pMXTq133b61Cz871eu
-	0GxwyQC6AqQbKoqAfxUeZLfekHhGNOsUOfhRJXK6iOxeMrlyXbPPUK/DYHLxkBESFvY/y7CFgat
-	TBDVfCNmmPe0SEGsY/yhN3V7Vn8MMCpdhFaIO
-X-Gm-Gg: AZFdTZeP1QGMVOj/E2Ph+aO0tdZkwOw8qiD5mMXRquOkTQspLWBiIscHzoMRmzy141e
-	x8GOdMdF+4YXEAdm4XpmxZj49vngJzpFSNmIgtIuPVyjxvhKJC/Sls7CgOoYvulC0HoydEiEDxi
-	nnate2czFRG6aofas4PnkkRQGn7wvXHx3cCd9wAVZ6zCMU7ht7UcqgLvyxjlwESoIZKAkPI+Tje
-	BIeAEjAvU1LU5fQ95dN3AOz9OFmXeoDkZAA1cuRew5RxgfTAd891Q0o+1lKrk4GNWbvUah51GMK
-	GQIULvSWMbnV2hJhRxEabHfzzEQgDJe85GPXVG1M5LeKvCCnsGlrbtN8RoFUCDv+CC0IJ6TCWkC
-	ru0UUy4F0i8hWCwDp5Ij3h2/0akUl+2H7UQEO443VP3cPRBVOMFOfB0q9SZJiCkqCsg/cPFwJ13
-	cqzjCov4UgQ3n6QCrMiGOaDxhMwr0ZkE/acOSX4cOZX9jRXsiIBFxMFTNaNcxnbCBTnsLalLZuU
-	8m/3oXqSoDRgwzR5ZJ+2MRA0I5FmDrh05rpJ1rhvHqoz4lUYmBSFvyRccu+aYO3C5JoJmim
-X-Received: by 2002:a05:6512:159d:b0:5c3:3a8b:9e9 with SMTP id
- 2adb3069b0e04-5c54bfe37ecmr90016e87.4.1797365272433; Tue, 15 Dec 2026
- 12:07:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FFmedeO0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 343F01F01564;
+	Tue, 15 Dec 2026 20:07:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797365274;
+	bh=4WlV6Ea+0Tr2uTIVmgzi/+Ex7JwrjakXqy+LJI+B+eU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FFmedeO0nq6K2X44TDjn0Gh20EiAm89s4B2/WPXh9t+4IdHM4+jyWDoLMYTgoYagQ
+	 aOcXpT/TYzb65o06MY6GzLtXRB9v9S1+uCGZP3smByE0VYNcftVf5/M8QJSGI/lMDj
+	 X2pJrjkhZsiNHD44lOV4VQ4COrqIgzsbMUJ8A37urIyeSIm4HvPDdGLhTAB0HqyqFH
+	 ynzbO3d7JHQ6EC6b5OzZLAPimGqIm4XJ4ha4EwutMUaA4ig1YOG/tk9eCPuUgsCRb6
+	 JEmrNHrwXe3orEPQduK0Zcg0FrNs3yHxvDfb+QtK7HXrVfYv01kxzgnjF50RhMKqLx
+	 0mziuKgqBfESQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
+	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y 4/5] wifi: iwlwifi: split bios_value_u32 to separate the header
+Date: Tue, 15 Dec 2026 15:07:49 -0500
+Message-ID: <20261215200714.1711203-4-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215200714.1711203-1-sashal@kernel.org>
+References: <2026121509-props-gestation-9081@gregkh>
+ <20261215200714.1711203-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,74 +60,150 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <2026121510-reviving-employer-31dd@gregkh> <20261215172034.889588-1-sashal@kernel.org>
-In-Reply-To: <20261215172034.889588-1-sashal@kernel.org>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Tue, 15 Dec 2026 21:07:41 +0100
-X-Gm-Features: Aa3M54oErd7Y7SPihqREBCwc8h4SImuFgNMkAG72O0eA1_gL3mIXAcRafcfeaHA
-Message-ID: <CANiq72=+jZt-ZpSQ7H15MpAULJx+DHCb7Q3HTCwLQavWRcoX2g@mail.gmail.com>
-Subject: Re: [PATCH 6.18.y] x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS
- in recursive kbuild
-To: Sasha Levin <sashal@kernel.org>
-Cc: stable@vger.kernel.org, =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
-	Miguel Ojeda <ojeda@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 6:21=E2=80=AFPM Sasha Levin <sashal@kernel.org> wro=
-te:
->
-> From: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
->
-> [ Upstream commit b21a7b379e7c9cfc9b8683f35f146ef52d580611 ]
->
-> Currently the initial modification of RETPOLINE_RUSTFLAGS is an append.
-> There is no initial (re)set of the value.
->
-> When kbuild is invoked recursively, for example through a top-level
-> `make pacman-pkg` invocation, then the inner instance of kbuild will
-> inherit the value from the outer one and append the same values again.
->
-> Switching between recursive and non-recursive invocations of kbuild in
-> the same build tree changes the Rust compilation command line and Rust
-> code is rebuilt. While this is harmless, it is slow and unnecessary.
->
-> [ Since commit 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix`
->   for RETPOLINE builds"), this is not harmless anymore: for Rust < 1.91.0=
-,
->   the duplicated flag is `-Zllvm_module_flag`, which breaks recursive
->   builds with `CONFIG_RUST_INLINE_HELPERS=3Dy`.
->
->   For reference, the error looks like:
->
->     module flag identifiers must be unique (or of 'require' type)
->     !"indirect_branch_cs_prefix"
->     llvm-link: error: linked module is broken!
->     make[2]: *** [rust/Makefile:806: rust/kernel.o] Error 1
->
->       - Miguel ]
->
-> Replace the initial append operation with a regular assignment. This
-> avoids the duplicated values in a recursive kbuild invocation and
-> therefore also the spurious rebuilds.
->
-> RETPOLINE_CFLAGS is not affected as it is always reset to a fixed value
-> further up in the Makefile.
->
-> Fixes: d7868550d573 ("x86/rust: support MITIGATION_RETHUNK")
-> Fixes: 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix` for RET=
-POLINE builds")
-> Signed-off-by: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
-> Cc: stable@vger.kernel.org
-> Link: https://patch.msgid.link/20261201-rust-x86-rethunk-rebuilds-v2-1-ea=
-701ba5400f@weissschuh.net
-> [ Reworded for typos. - Miguel ]
-> Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
-> [ sashal: adjusted context because RETPOLINE_CFLAGS uses cc-option instea=
-d of CONFIG_CC_OPT_INDIRECT_BRANCH_CS_PREFIX ]
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
 
-Acked-by: Miguel Ojeda <ojeda@kernel.org>
+[ Upstream commit 1e00423de0f8a9bf1a669a6e427fe32202403b35 ]
 
-Cheers,
-Miguel
+This header will be reused in other firmware API structures
+
+Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
+Link: https://patch.msgid.link/20260111193638.2f191a5f33fe.I7797134967b980bbda9ba29daa360e50a2196d7d@changeid
+Stable-dep-of: b1d515352b88 ("wifi: iwlwifi: mvm: don't send LARI_CONFIG_CHANGE to old FW")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ .../net/wireless/intel/iwlwifi/fw/api/nvm-reg.h  | 16 ++++++++++++----
+ .../net/wireless/intel/iwlwifi/fw/regulatory.c   |  6 ++++--
+ drivers/net/wireless/intel/iwlwifi/mld/debugfs.c |  6 +++---
+ .../net/wireless/intel/iwlwifi/mld/regulatory.c  |  8 ++++----
+ drivers/net/wireless/intel/iwlwifi/mvm/fw.c      |  5 +++--
+ 5 files changed, 26 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/api/nvm-reg.h b/drivers/net/wireless/intel/iwlwifi/fw/api/nvm-reg.h
+index 4644fc1aa1ec9..48f407baed39b 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/api/nvm-reg.h
++++ b/drivers/net/wireless/intel/iwlwifi/fw/api/nvm-reg.h
+@@ -503,18 +503,26 @@ enum bios_source {
+ };
+ 
+ /**
+- * struct bios_value_u32 - BIOS configuration.
++ * struct iwl_bios_config_hdr - BIOS configuration header
+  * @table_source: see &enum bios_source
+  * @table_revision: table revision.
+  * @reserved: reserved
+- * @value: value in bios.
+  */
+-struct bios_value_u32 {
++struct iwl_bios_config_hdr {
+ 	u8 table_source;
+ 	u8 table_revision;
+ 	u8 reserved[2];
++} __packed; /* BIOS_CONFIG_HDR_API_S_VER_1 */
++
++/**
++ * struct bios_value_u32 - BIOS configuration.
++ * @hdr: bios config header
++ * @value: value in bios.
++ */
++struct bios_value_u32 {
++	struct iwl_bios_config_hdr hdr;
+ 	__le32 value;
+-} __packed; /* BIOS_TABLE_SOURCE_U32_S_VER_1 */
++} __packed; /* BIOS_CONFIG_DATA_U32_API_S_VER_1 */
+ 
+ /**
+  * struct iwl_tas_config_cmd - configures the TAS.
+diff --git a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
+index 4563370466d02..815246112c35b 100644
+--- a/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
++++ b/drivers/net/wireless/intel/iwlwifi/fw/regulatory.c
+@@ -376,8 +376,10 @@ int iwl_fill_ppag_table(struct iwl_fw_runtime *fwrt,
+ 		num_sub_bands = IWL_NUM_SUB_BANDS_V2;
+ 		gain = cmd->v7.gain[0];
+ 		*cmd_size = sizeof(cmd->v7);
+-		cmd->v7.ppag_config_info.table_source = fwrt->ppag_bios_source;
+-		cmd->v7.ppag_config_info.table_revision = fwrt->ppag_bios_rev;
++		cmd->v7.ppag_config_info.hdr.table_source =
++			fwrt->ppag_bios_source;
++		cmd->v7.ppag_config_info.hdr.table_revision =
++			fwrt->ppag_bios_rev;
+ 		cmd->v7.ppag_config_info.value = cpu_to_le32(fwrt->ppag_flags);
+ 	} else {
+ 		IWL_DEBUG_RADIO(fwrt, "Unsupported PPAG command version\n");
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/debugfs.c b/drivers/net/wireless/intel/iwlwifi/mld/debugfs.c
+index b9c9cd3f44e40..5c2a2033b3fde 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/debugfs.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/debugfs.c
+@@ -244,7 +244,7 @@ static size_t iwl_mld_dump_tas_resp(struct iwl_dhc_tas_status_resp *resp,
+ 	}
+ 
+ 	pos += scnprintf(buf + pos, count - pos, "TAS Report\n");
+-	switch (resp->tas_config_info.table_source) {
++	switch (resp->tas_config_info.hdr.table_source) {
+ 	case BIOS_SOURCE_NONE:
+ 		pos += scnprintf(buf + pos, count - pos,
+ 				 "BIOS SOURCE NONE ");
+@@ -260,13 +260,13 @@ static size_t iwl_mld_dump_tas_resp(struct iwl_dhc_tas_status_resp *resp,
+ 	default:
+ 		pos += scnprintf(buf + pos, count - pos,
+ 				 "BIOS SOURCE UNKNOWN (%d) ",
+-				 resp->tas_config_info.table_source);
++				 resp->tas_config_info.hdr.table_source);
+ 		break;
+ 	}
+ 
+ 	pos += scnprintf(buf + pos, count - pos,
+ 			 "revision is: %d data is: 0x%08x\n",
+-			 resp->tas_config_info.table_revision,
++			 resp->tas_config_info.hdr.table_revision,
+ 			 resp->tas_config_info.value);
+ 	pos += scnprintf(buf + pos, count - pos, "Current MCC: 0x%x\n",
+ 			 le16_to_cpu(resp->curr_mcc));
+diff --git a/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c b/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c
+index 40571125b3ab2..75051c5970a95 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c
++++ b/drivers/net/wireless/intel/iwlwifi/mld/regulatory.c
+@@ -165,8 +165,8 @@ static int iwl_mld_ppag_send_cmd(struct iwl_mld *mld)
+ {
+ 	struct iwl_fw_runtime *fwrt = &mld->fwrt;
+ 	union iwl_ppag_table_cmd cmd = {
+-		.v7.ppag_config_info.table_source = fwrt->ppag_bios_source,
+-		.v7.ppag_config_info.table_revision = fwrt->ppag_bios_rev,
++		.v7.ppag_config_info.hdr.table_source = fwrt->ppag_bios_source,
++		.v7.ppag_config_info.hdr.table_revision = fwrt->ppag_bios_rev,
+ 		.v7.ppag_config_info.value = cpu_to_le32(fwrt->ppag_flags),
+ 	};
+ 	int ret;
+@@ -373,8 +373,8 @@ void iwl_mld_init_tas(struct iwl_mld *mld)
+ 	for (u8 i = 0; i < data.block_list_size; i++)
+ 		cmd.block_list_array[i] =
+ 			cpu_to_le16(data.block_list_array[i]);
+-	cmd.tas_config_info.table_source = data.table_source;
+-	cmd.tas_config_info.table_revision = data.table_revision;
++	cmd.tas_config_info.hdr.table_source = data.table_source;
++	cmd.tas_config_info.hdr.table_revision = data.table_revision;
+ 	cmd.tas_config_info.value = cpu_to_le32(data.tas_selection);
+ 
+ 	ret = iwl_mld_send_cmd_pdu(mld, cmd_id, &cmd);
+diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/fw.c b/drivers/net/wireless/intel/iwlwifi/mvm/fw.c
+index 7c8cfae9c40e4..cb794af5b699d 100644
+--- a/drivers/net/wireless/intel/iwlwifi/mvm/fw.c
++++ b/drivers/net/wireless/intel/iwlwifi/mvm/fw.c
+@@ -1155,8 +1155,9 @@ static void iwl_mvm_tas_init(struct iwl_mvm *mvm)
+ 		for (u16 i = 0; i < data.block_list_size; i++)
+ 			cmd_v5.block_list_array[i] =
+ 				cpu_to_le16(data.block_list_array[i]);
+-		cmd_v5.tas_config_info.table_source = data.table_source;
+-		cmd_v5.tas_config_info.table_revision = data.table_revision;
++		cmd_v5.tas_config_info.hdr.table_source = data.table_source;
++		cmd_v5.tas_config_info.hdr.table_revision =
++			data.table_revision;
+ 		cmd_v5.tas_config_info.value = cpu_to_le32(data.tas_selection);
+ 	} else if (fw_ver == 4) {
+ 		cmd_size = sizeof(cmd_v2_v4.common) + sizeof(cmd_v2_v4.v4);
+-- 
+2.53.0
+
