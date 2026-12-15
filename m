@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345157;
-	b=oIxq07fAjyUb+jxF3jBHT79PW6WjEL3SoXDjl0geLynISkkdaabaSDeQQK7pipxPrASg
-	 1jHPFKiiv1N2Uq5g2oJqwOAJUMsfcaG3j0vBEiUuT5tN3tlXprw81ryE9Tp7gymyKhr0s
-	 MBn/uN/quWmNVhvgGSVUnO3YPCljKVL8Wswt1YDX50qMwFc0ysNIXi7dLdrOUWJ0m8kGy
-	 tKQT1NvVLtJWdcbmAjwbKS7dbYoVRmLFtkZjs7zP44zhkiEWGhScfo9H73dkhxLuI50Vn
-	 FLvyFxtUzxoJByFWPBvAWo3eeKZfexzf9thHYmDsINYcSalY15fURpycLXXu9l4/prw==
+	t=1797345160;
+	b=xzpsvqHzKksM/zk56DyGMWf0RX0RILNz6EaM2XLK3BDOOFor2sWl4+IUcUyFnLpeS4p2
+	 uVArLeDp/IUYuxbVi3szHYqjipGdEi2Mnu97GYVPAuLnWLb+grsyUfehLJDjfTB52Z8Ai
+	 RIf/4GMlMMbDi2yMG9rYSLStcEAJmfem5lhhpKg65EeLs6WQhD0Ys1yyqviYiJ3u1EcXY
+	 vUg5bPGVI9ka/NwaujWmvOJGNQK//+qsyb89PsROVHtJU8TVUjEBB2AB/M65ifyQKxhps
+	 Ew6exuzUO0AjoI05365SNw7h5S4vzq45zsrvQjcDTJKfmAUTL8YU40YuRYtBnz//SNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345157;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345160;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Developer-Key:X-Developer-Signature:
 	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=EV0B2ABH7cUVOQMlqLFNhoF9CDEuZCytqNhFGllDJYs=;
-	b=jrC5MRx8BMK6ZhP1W8pdQ3OFwYYW/ekMS5NuEy5jInhX07bVQjsFwfCs9u89bGs0BxbQ
-	 BB919YrioNGuS3ZndNxY9lDNMLU0Zw9OeEHgkUPtbxmBXy9/oc6R97kwtPgelo+ctVprx
-	 unje9c0NIYcga56Z6Wxh1AKUEqoluHC8k7dMBpCZCzIDkroJIFG77TO6W0cWmyzmDensi
-	 ximPMEAz/seIF+V/MwiveOUYyC3G1fiwV6w7Ndxb41QUev72d9NWd0sEUFP9u/7gfzUTL
-	 GMN+L2Mdh6+ajYjvHDS7ByJ02pK1a/UKMpkIWN4RxDPvMONCFEecXeQn3ojGJrf2mBQ==
+	bh=XmL9bkbeEAeB0NVsb0bEoqA2YEizOCeHCn2ZpIsNcNs=;
+	b=etQtWZeP0mXSiJtv0TvbrtgG1iF6MNuiwmZzYzJfYnFKvuSrGQfKo16YLB9p0eqVcs8I
+	 Yh6r5oniE9Qh6os/JihxbfpQjtlwgenXWKI4M0dFvaq4bTiU9VXW3UFXOiz06dFUKbVbC
+	 jl5DTXSW/pJYzh9ofG/V7/ehU6BdfqdWn1XiXUID225YtT/kiTbZZqBpa9LS68ajCdyda
+	 fOXX2z2OKaR9KgObD/sp3X6Se4Qmv6fqwBAFhB9P3TenQPINljUA0/2U0wAyJKl6DYMSQ
+	 lB9SbMa+96gFIJaAVchGQ1RVp7fW2N7KsoJ/J01JgqxVfQQUJzZTyT46q/TEelZNsUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ETDGXMRW;
-	arc=none smtp.remote-ip=209.85.128.69
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RqUTfY7l;
+	arc=none smtp.remote-ip=209.85.218.69
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E5B7606A683
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:32:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E5B7606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59F7C606A32E
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:32:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59F7C606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--aliceryhl.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ETDGXMRW
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bc2ca01c9dso6596235e9.2
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 06:32:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RqUTfY7l
+Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c55f07466aaso100561966b.1
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 06:32:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797345156; x=1797949956; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797345158; x=1797949958; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EV0B2ABH7cUVOQMlqLFNhoF9CDEuZCytqNhFGllDJYs=;
-        b=ETDGXMRW2lX0EHvfagPVB80l1FzUvbhHlUA+Rl9yTR0/EzT/0HzTOFIUK2otj6zljm
-         9YNcUnWnyKf0gfRQ4Z1Cqr1DQIobp3Cwd+XAK8TwagvD9zakZIello1SlTKqzmqP+I2H
-         4Dc1SpNcYkqmgcUE1MXb+RlJdav7ql15mFjo/TPRyQ6TmCs1O98usePNMwC8xg4S9q95
-         c1vac+rT6vlWkCEDhddTLW5zGPM0rqgbnOgcrzGXmVaBGLTkMMYm9mAXcHH2n49K45n4
-         d4X1AXFbMJBYsrjSFMOw4AEcfAGqjYMgMp0dJtRAtckcVfleWR9WAYv0euqAH5sUIToH
-         RfSg==
+        bh=XmL9bkbeEAeB0NVsb0bEoqA2YEizOCeHCn2ZpIsNcNs=;
+        b=RqUTfY7l6MZKj8Cxj2lJAQ3JjRaepQJATLAR7+ouWI5XXY2T9PbiKslCpq4y3+h4Nx
+         4BS/FrwQoWEEtRNDkBEacXoa860iOjRkTWH4aUhzSEofRae/XcM3FdRngnBIMZW1lOb8
+         j4OBwfzk0ig6DZziti9JqpOqQ8e84Hn1aHXE4G390TMPReFBxDkQRSlMlw6r6RFMXLuC
+         aYkJFeP28jemioMI8eepfPNvM923/a1y5AGrKVv6sgURW9uA7YUWBP+4arZ6hE5fqgB4
+         WU4OG8u0c4sVamjWHP8SgiP8QWpSbuWAMDwfN3rhVaMMJoO3xJGqNC4neUi3yMVjunVz
+         LtbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797345156; x=1797949956;
+        d=1e100.net; s=20260707; t=1797345158; x=1797949958;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EV0B2ABH7cUVOQMlqLFNhoF9CDEuZCytqNhFGllDJYs=;
-        b=rM11IQ7HxTGwpN+a5ST2A72YEcTLfFn9n2O5ZaHaHmJSoXaXOenq3e39rjHfXT97NV
-         Fb21Sp2e22oJoa9cDIj+hEjXyYcEgTEsyXBMpXVxDqVcx3+zuH+roKP68GAQyPRRQZGM
-         t+btSa/qSsAkHZMlq1mMW9SjokoUKtJ/wJo9dCcVJfnomohuD9vKAC35q+Cusz92dx6L
-         19mFqUFnPzuGfTwfFSV9o1NuaOq6VKEWZriciub0xBv/WRDF+B98sfwXU1amngtTGA+g
-         3yzHB7APAtufwBFo0J3Udf6+5XqTZFVVmWrN/R08wpJbr91a8iIbwh8a1daG4H/jJ4xd
-         BbSQ==
-X-Forwarded-Encrypted: i=1; AL+hErGBHiWDI7YRJFTcf4sr3YB0Mh3YwE1rJ3RvDpASLieQwCuJqEkZQTj/24p95wFQr+kYXA25Gsg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9uvqhPT/qoSZNUrq0xI7UQx8joyMjTgI4xoP8sojZNC1tqsOh
-	hz2UJQYCezhcfcQnUqOSLlqHt72778vkAmEjNNTJ2PMtFLO1HgATo9DTi1sNyUGL/3pwCCNbMY9
-	V1w+7NXcO14224Zi+0g==
-X-Received: from wmoq9.prod.google.com ([2002:a05:600c:46c9:b0:4bc:1d3f:4e3a])
+        bh=XmL9bkbeEAeB0NVsb0bEoqA2YEizOCeHCn2ZpIsNcNs=;
+        b=cNqYipQ+ypRtlfSRdoslIA45Vf/N9PC7I3BLY8tQQcZ1c8wDxPvXEUWKFFbXoueDdI
+         trGaf3w40BVSoGLrPbL77M7LSi/YqJUW5JQ35jHXSbjv3CIlybVcUmqaFCxf4iRrgSKD
+         r3o8Z588V8NlCJxJyyBqFrYm0N4V4GRMOr9lfFXShP+d6ietAUgHT7Gsn7SSzMa/oFGh
+         OdOtWJMsdsH9HwSAr/WD61C+RfeAdjWstmUmGbRK+ruXOeG/XRS6OGAlaYx4SCSmDNHM
+         9SxTy9IF0cxAioZnHGD8S1PmwnrBTgwL67ALdQHXhtj6UaU5tNaEy85OegodFC2Ct/3j
+         JvVg==
+X-Forwarded-Encrypted: i=1; AL+hErGuRJT1I+ETfBI4RppMC5YgJt33YI28H9FuWja+Jzq/KJ3PT1dFnBZUgG+ndDKBu4siJ+n9KWk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8IWQFHqtIvMaWE98uVoBS9AjYqYEaJVgIWlC1C+k2LBLr1j3bU
+	SVoN4t44sAkeo0RgmDColsDi8chOZ4O7Yn30363AplHNznEeF/V+wCws9ihibLeBH4/Vc6Vv9Kd
+	S9koxHZEpixbyT0gcpw==
+X-Received: from wrpz1.prod.google.com ([2002:adf:f741:0:b0:4b7:fd6a:1010])
  (user=aliceryhl job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:8012:b0:4bc:32b9:c413 with SMTP id 5b1f17b1804b1-4bc3681e7d6mr176706225e9.1.1797345155616;
- Tue, 15 Dec 2026 06:32:35 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:32:24 +0000
+ 2002:a17:907:b04b:10b0:c52:7180:8abf with SMTP id a640c23a62f3a-c564b366549mr146600566b.49.1797345157619;
+ Tue, 15 Dec 2026 06:32:37 -0800 (PST)
+Date: Tue, 15 Dec 2026 14:32:25 +0000
 In-Reply-To: <20261215-binder-kvvec-v1-0-ff0fc90293bc@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -81,22 +81,22 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261215-binder-kvvec-v1-0-ff0fc90293bc@google.com>
 X-Developer-Key: i=aliceryhl@google.com; a=openpgp; fpr=49F6C1FAA74960F43A5B86A1EE7A392FDE96209F
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4640; i=aliceryhl@google.com;
- h=from:subject:message-id; bh=o1yUd5qAK3YeWVlTlu8D5WY7DIc6w/WHKXqWjIqyB2M=;
- b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrIU9+hKBzr57cPLXuToxXrLEI8GUOpf20O4aE9
- oOi5Nd/8y+JAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCayFPfgAKCRAEWL7uWMY5
- RlNgD/9aBVVgy7zmvzA/QaSF0Z/FJQ1k8uK4sjPCojTeAOm7zk+7aP0pzDl+RHRV8Ti+L7yhEWY
- y+CXNRrPQ5l3q8f5PnVbPr3vCqU4XR2cnppaOIsLEs8W83QAZ/iBThN94N1PzSSQ3j0EuJAUme5
- eRMcWuorzP+5gPUVpnbNlJN3FTe21SVsX5Qa9J2amiB/q9COrlNbTUUjwXMt2cwzHEgYpHJqZuw
- CrGMlD7fsQp9N04LH2rulYlpG69/etG9rNrcXPR5oP5hUVuEiNpP9A75qb3wm+I7uyrDVEOyIdb
- KTt2CB1iO+EAgnSGZYa92MSwuhcH/2Wl6GHayC2dr0rn16dRvn0RcNXubsUQCXo1BFiEVpESuSC
- 4RktIVXi2ImvSs4C63lr7/dWGpsf0XfGndiS1lUEGwuoK2QMPzifiJxGxZfYYaiHtBnhO3gpO8b
- v9iPX7i5p2OKCKQoXfM3meoBOy0BT8q898GAnDMd1i2FXySXrE9djQT+gunNMj63hYQtQJVH2qz
- u7zvy73fSr7R1lnNW2OXz3rbVCO3bbBNCCb11LKLUh5Jb50Y/hZEz476xCktvX2gLAoTTbdsgSx
- MzINj1neAEq9ax7rj/erGd/s6Eh3HIIETzHqujx4vrXEyb7q2ACtlr40b6X7kAsh0V9lllAG7lR XtVpyXLJit3Z97A==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3934; i=aliceryhl@google.com;
+ h=from:subject:message-id; bh=T9ObRkTF3vJ1/hGyl4TYsxPDPREQvR9FQFrhF7mAk+Y=;
+ b=owEBbQKS/ZANAwAKAQRYvu5YxjlGAcsmYgBrIU9+TIsKM4DVGGPsYLCOtQEnmMmuZNlD5esRI
+ bexhBR4kxWJAjMEAAEKAB0WIQSDkqKUTWQHCvFIvbIEWL7uWMY5RgUCayFPfgAKCRAEWL7uWMY5
+ RpmND/91q9vu/CZOKt4BUoEULZcS84iNZElamlRmyamrfKBQu42WsN5heRFP4+Ct3QygdHOFwEX
+ Iqgap4tIedRuF0AlyA3RKly/nxAYE+rZR2Ktof9qjtrcic+y2D5fWfe9JLXew0b1L3gJViknQ0/
+ Rf5g0jLLgsSKa11HgIlDH0qoINF+Ucs7DCZZKJ6jGQ9u7k0xhV9IGNhuRCFt3nIVHvWKVie0mFT
+ HaIlJpu59Z9k6l1am8nR3W2bTRX+nsKYZjzD8k7iD7FojkTJtctm377yAc7LnuOvhlPrY9Yq0Pq
+ YTwGgwCPzoyGmUE4GT+K8zqb+8sfTfxzEh44lnmGcBM1mlr8/XJwuvc9VewNVjTU6wGLa9DA0CT
+ rJhSVgvkgIjb03aDnwET6rkApCylC2xMjPdYzkWKSC0ev5iKV+dsh121trnmi+QK+b5oxeTiO42
+ lClmS31Nl3HlQTrGV8hOkndost2x9QMNEBTEEm7C2/xy97sA4unFNSuR389TBY9d04OcO1WIJoq
+ bMLYqwscBXZYXmFV/aDGK/SNW64fc3Tt9cO+qL+rua/cKEiVTZkZpKJwxrGBLSO2idyo8K7QwT1
+ +Q/rZSPPoHH0oce3lEOlNi0XOBDPs0xKEXgmfPB/EzAyUdIE3FCkKWzAFHS9IzRacYjpGhnyYEL 9c840NzeJwjgJSw==
 X-Mailer: b4 0.14.3
-Message-ID: <20261215-binder-kvvec-v1-1-ff0fc90293bc@google.com>
-Subject: [PATCH 1/3] rust_binder: use KVVec for transaction-bounded vectors
+Message-ID: <20261215-binder-kvvec-v1-2-ff0fc90293bc@google.com>
+Subject: [PATCH 2/3] rust_binder: use KVVec for debug_print() snapshots
 From: Alice Ryhl <aliceryhl@google.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Carlos Llamas <cmllamas@google.com>
 Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
@@ -108,115 +108,97 @@ Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <ga
 	linux-kernel@vger.kernel.org, stable@vger.kernel.org
 Content-Type: text/plain; charset="utf-8"
 
-These vectors contain values related to things embedded in a single
-transaction. Since each transaction is bounded above by the 4 MiB binder
-buffer limit, these arrays cannot grow unreasonably large.
+Process::debug_print() currently snapshots a process's threads and
+nodes into `KVec`s, so a process with more than 524,288 live nodes
+exceeds `KMALLOC_MAX_SIZE` (4 MiB) and triggers `WARN_ON_ONCE` in
+`___kmalloc_large_node()`. Thus switch to kvmalloc().
 
-But it turns out that they can still grow larger than KMALLOC_MAX_SIZE,
-which can lead to a WARN_ON() in certain cases.
-
-Thus, use kvmalloc() instead.
+Even with KVVec, `all_nodes` has no hard upper bound, so an unbounded
+snapshot could exceed kvmalloc()'s INT_MAX (2 GiB) limit and also
+iterate indefinitely while holding `self.inner.lock()`. Thus, cap both
+`all_threads` and `all_nodes` at `MAX_DEBUG_PRINT_ITEMS` (65536) and
+print a truncation notice when exceeded.
 
 Cc: stable@vger.kernel.org
 Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
 Signed-off-by: Alice Ryhl <aliceryhl@google.com>
 ---
- drivers/android/binder/allocation.rs |  8 ++++----
- drivers/android/binder/thread.rs     | 14 +++++++-------
- 2 files changed, 11 insertions(+), 11 deletions(-)
+ drivers/android/binder/process.rs | 39 ++++++++++++++++++++++++++-------------
+ 1 file changed, 26 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/android/binder/allocation.rs b/drivers/android/binder/allocation.rs
-index f998744f075d..4f83080f0822 100644
---- a/drivers/android/binder/allocation.rs
-+++ b/drivers/android/binder/allocation.rs
-@@ -218,7 +218,7 @@ pub(crate) fn translate_fds(&mut self) -> Result<TranslatedFds> {
-         let files = core::mem::take(&mut file_list.files_to_translate);
+diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
+index 25de88492afe..1089d71478ac 100644
+--- a/drivers/android/binder/process.rs
++++ b/drivers/android/binder/process.rs
+@@ -606,12 +606,16 @@ pub(crate) fn debug_print(
+         seq_print!(m, "proc {}\n", self.pid_in_current_ns());
+         seq_print!(m, "context {}\n", &*ctx.name);
  
-         let num_close_on_free = files.iter().filter(|entry| entry.close_on_free).count();
--        let mut close_on_free = KVec::with_capacity(num_close_on_free, GFP_KERNEL)?;
-+        let mut close_on_free = KVVec::with_capacity(num_close_on_free, GFP_KERNEL)?;
+-        let mut all_threads = KVec::new();
+-        let mut all_nodes = KVec::new();
+-        loop {
++        const MAX_DEBUG_PRINT_ITEMS: usize = 65536;
++
++        let mut all_threads = KVVec::new();
++        let mut all_nodes = KVVec::new();
++        let (threads_truncated, nodes_truncated) = loop {
+             let inner = self.inner.lock();
+-            let num_threads = inner.threads.iter().count();
+-            let num_nodes = inner.nodes.iter().count();
++            let raw_threads_count = inner.threads.iter().take(MAX_DEBUG_PRINT_ITEMS + 1).count();
++            let raw_nodes_count = inner.nodes.iter().take(MAX_DEBUG_PRINT_ITEMS + 1).count();
++            let num_threads = usize::min(raw_threads_count, MAX_DEBUG_PRINT_ITEMS);
++            let num_nodes = usize::min(raw_nodes_count, MAX_DEBUG_PRINT_ITEMS);
  
-         let mut reservations = KVVec::with_capacity(files.len(), GFP_KERNEL)?;
-         for file_info in files {
-@@ -586,7 +586,7 @@ fn type_to_size(type_: u32) -> Option<usize> {
- #[derive(Default)]
- struct FileList {
-     files_to_translate: KVVec<FileEntry>,
--    close_on_free: KVec<u32>,
-+    close_on_free: KVVec<u32>,
- }
+             if all_threads.capacity() < num_threads || all_nodes.capacity() < num_nodes {
+                 drop(inner);
+@@ -620,22 +624,28 @@ pub(crate) fn debug_print(
+                 continue;
+             }
  
- struct FileEntry {
-@@ -614,7 +614,7 @@ impl TranslatedFds {
-     pub(crate) fn new() -> Self {
-         Self {
-             reservations: KVVec::new(),
--            close_on_free: FdsCloseOnFree(KVec::new()),
-+            close_on_free: FdsCloseOnFree(KVVec::new()),
+-            for thread in inner.threads.values() {
+-                assert!(all_threads.len() < all_threads.capacity());
+-                let _ = all_threads.push(thread.clone(), GFP_ATOMIC);
++            for thread in inner.threads.values().take(num_threads) {
++                let res = all_threads.push_within_capacity(thread.clone());
++                kernel::warn_on!(res.is_err());
+             }
+ 
+-            for node in inner.nodes.values() {
+-                assert!(all_nodes.len() < all_nodes.capacity());
+-                let _ = all_nodes.push(node.clone(), GFP_ATOMIC);
++            for node in inner.nodes.values().take(num_nodes) {
++                let res = all_nodes.push_within_capacity(node.clone());
++                kernel::warn_on!(res.is_err());
+             }
+ 
+-            break;
+-        }
++            break (
++                raw_threads_count > MAX_DEBUG_PRINT_ITEMS,
++                raw_nodes_count > MAX_DEBUG_PRINT_ITEMS,
++            );
++        };
+ 
+         for thread in all_threads {
+             thread.debug_print(m, print_all, hashed)?;
          }
-     }
++        if threads_truncated {
++            seq_print!(m, "  ... (more threads omitted)\n");
++        }
  
-@@ -627,4 +627,4 @@ pub(crate) fn commit(self) -> FdsCloseOnFree {
-     }
- }
+         let mut inner = self.inner.lock();
+         for node in all_nodes {
+@@ -644,6 +654,9 @@ pub(crate) fn debug_print(
+             }
+         }
+         drop(inner);
++        if nodes_truncated {
++            seq_print!(m, "  ... (more nodes omitted)\n");
++        }
  
--pub(crate) struct FdsCloseOnFree(KVec<u32>);
-+pub(crate) struct FdsCloseOnFree(KVVec<u32>);
-diff --git a/drivers/android/binder/thread.rs b/drivers/android/binder/thread.rs
-index 3431e561b35a..2fa83bab442c 100644
---- a/drivers/android/binder/thread.rs
-+++ b/drivers/android/binder/thread.rs
-@@ -47,10 +47,10 @@ struct ScatterGatherState {
-     /// A struct that tracks the amount of unused buffer space.
-     unused_buffer_space: UnusedBufferSpace,
-     /// Scatter-gather entries to copy.
--    sg_entries: KVec<ScatterGatherEntry>,
-+    sg_entries: KVVec<ScatterGatherEntry>,
-     /// Indexes into `sg_entries` corresponding to the last binder_buffer_object that
-     /// was processed and all of its ancestors. The array is in sorted order.
--    ancestors: KVec<usize>,
-+    ancestors: KVVec<usize>,
- }
- 
- /// This entry specifies an additional buffer that should be copied using the scatter-gather
-@@ -67,7 +67,7 @@ struct ScatterGatherEntry {
-     /// The minimum offset of the next fixup in this buffer.
-     fixup_min_offset: usize,
-     /// The offsets within this buffer that contain pointers which should be translated.
--    pointer_fixups: KVec<PointerFixupEntry>,
-+    pointer_fixups: KVVec<PointerFixupEntry>,
- }
- 
- /// This entry specifies that a fixup should happen at `target_offset` of the
-@@ -814,7 +814,7 @@ fn translate_object(
-                         offset: alloc_offset,
-                         sender_uaddr: obj.buffer as usize,
-                         length: obj_length,
--                        pointer_fixups: KVec::new(),
-+                        pointer_fixups: KVVec::new(),
-                         fixup_min_offset: 0,
-                     },
-                     GFP_KERNEL,
-@@ -920,7 +920,7 @@ fn translate_object(
-                     .checked_add(parent_offset)
-                     .ok_or(EINVAL)?;
- 
--                let mut fda_bytes = KVec::new();
-+                let mut fda_bytes = KVVec::new();
-                 UserSlice::new(UserPtr::from_addr(fda_uaddr as usize), fds_len)
-                     .read_all(&mut fda_bytes, GFP_KERNEL)?;
- 
-@@ -1102,8 +1102,8 @@ pub(crate) fn copy_transaction_data(
-                     offset: offsets_end,
-                     limit: offsets_end + buffers_size,
-                 },
--                sg_entries: KVec::new(),
--                ancestors: KVec::new(),
-+                sg_entries: KVVec::new(),
-+                ancestors: KVVec::new(),
-             });
- 
-             // Traverse the objects specified.
+         if print_all {
+             let mut refs = self.node_refs.lock();
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
