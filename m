@@ -1,57 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353982;
-	b=MBC8hV7gC8PR1WTdUVh5j8sQFp25hNz2GBcUtRDJLVl+flnQ+S3xbXxIrjuqjb35Hu8P
-	 SzAxIZZaOkDvx6n2TjoM0a/HnMSUqP0gg9/wnZVW8+AVZxqy25WUVXdKZ3Dm+7U8AWzT7
-	 sn1TewsbgeZXzfr26x26ZGABDWI7itqcQvE76KicY1hBRfhoO0Mmw4crWZo6Y916u6YZD
-	 8zBD6corUGxv4hTh2BCizzxI/Cn9BpXMEFgWfElPrQ2E9WCKKSdKZ0tWzaJEBUFdykl3R
-	 UV0KNs3bl+jYXwXPzbxtz0nxRPAObC8IVfMaSQrIUvzUkOiAXeY+nSKE/IFc+feUt4w==
+	t=1797353988;
+	b=Je7ZlyGAG1Tvwb0gcbEJqujgMl7wqw8rcqZxmlBveaWVd/DYR46FgyPZcfsJmpPAhKgW
+	 L0IVnui/mmJdV3ULUXmJfRSwzG2iphkW4I6aqOF5YZ9JHt91XfOvG4DzNwNjed25YPqKQ
+	 oTpn41nsCRl0D1VewQkfqW1YQlEUhAPPOKxiVjg+SOKQtOkDx3sa9XS5YbvE2kCEysfeA
+	 LYifsEzs2n5ZtMIGmmbkvoGiUq6Clk+4LZAjDcru4lAdHtbqyKUVJSpYGtvzok3M42uyV
+	 Kyz1VII/q1ObcvmQOQp+jMpoMujPb2V4BpLibk/N29L1Rbmm6fd2XEN+orJdLTVJZ0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353982;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=eaEYOwbDWCxdksI06aBPsOJ27rY13/DfAimo+DHOYd4=;
-	b=clwdN3iUGdldgU8DCkDH7LH+cDlAEYt0nn+v0ZnTpYCRyLfl6JyxCBTlWeFxMsZBQsZU
-	 GdMSfs2JqVkqULwujUTTHZ7qSr4Y/H2Pae++2T0q4slC4Z0D3AMG+uv4rmdGKa7PKQ7lP
-	 tyhQ/AiquOhk5wtZ5jYyS9ErIkWnzVYkcKr5FDGaLjt2qx5ldnjVUkSb7N/jRmPvmgbsn
-	 n52jhrtC+hYexURRLI/VQA2ScR1/QEykYvn8/IBv8TUt/fL/7PhoG9tz6coWZxB2p0d2q
-	 xWcqoIcO20KQ5ErOI2abeLx+C2T6rJMsFGfCPrzTRKsisxHJIEyqO/15qEInPlwjx3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353988;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JX7DXv5jEXR6MHIowBMImRbrbMCdEQT7T86zHInxoOw=;
+	b=IL+BAGEqhaWstwIUVBHN/v8UqClB0a+xQn0WO1PQ6QW2URBG7HhA8HyoabmzHhZdCfCS
+	 IdtLev485mvWub7IpPcjLIjeX7lY81cigNzpaRZ5mZjKSFYTYW38jLfB0uiw5CUDaqxpp
+	 56lZlHvGvkbEset1U4tLXWRhFRfZRflm/R8a2PoKnG+UooSImNclk57LHdVDPydE1CMsu
+	 Z6qQJc4c/fMEv/+g3r0zTqN1yvnnygHim05Aeb4/0KD7Q93ZYvFgpHaqD2bXd5EU5SBfw
+	 sYA1DC76qQ+VPJEYWB3X7QUYV9+kU7blPCpsvDxUhRoj7TYg+LpjjMpYMx7/xJLbAkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQX5rROR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eJ4YMbt+;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A62A0606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:59:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F8A606A321
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36F8A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eQX5rROR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DC8F1F00936;
-	Tue, 15 Dec 2026 16:59:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797353982;
-	bh=eaEYOwbDWCxdksI06aBPsOJ27rY13/DfAimo+DHOYd4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eQX5rRORRuSHaM10uI2vCDd4pE6k1rRaTA7bN2xqunIlLxTMapjEyyNuZ6ArlEQXl
-	 b5ljMRi4FzfqOZDfDAuN11Mi8pyleJmdEDSlSjPHqapHjSVtMtm2IAj8xBCPO8wAkz
-	 YvtBrSQgaYxs34UxBodjJeTWubv4HkpWOQJohm6/VWZAkudWjQAk71ygSXY3CUf30m
-	 E3MRKWOXbEwfAkdidOPntEH6kgzDDSHbRty6L2cPYzrQd6KWKIKHtxoElTkruXiZMs
-	 Vugt3jbWL5UI3An1Tf/8ZUoQf9Df8k3ar1Mxugo8/Po3LWpa6I62rG/mm0raB7gr9+
-	 YtptGtQl//EaA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Kuba Piecuch <jpiecuch@google.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Tao Cui <cuitao@kylinos.cn>,
-	Tejun Heo <tj@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] sched_ext: Don't route tasks to SCX before __scx_enabled is fully patched
-Date: Tue, 15 Dec 2026 11:59:40 -0500
-Message-ID: <20261215161939.189160-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121531-rare-obsessive-7cd6@gregkh>
-References: <2026121531-rare-obsessive-7cd6@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eJ4YMbt+
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-389abda70cbso1588559eec.0
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 08:59:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797353987; x=1797958787; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JX7DXv5jEXR6MHIowBMImRbrbMCdEQT7T86zHInxoOw=;
+        b=eJ4YMbt+yZD7aI7HjFXHHK/QZUo+Nfay/cor1iU+Bwr/mZoH2XXfjOQtSpRe78Ovr/
+         gVGp+8UfOtqkJHXRmEFdwWLQmqXllssuam1sqHBzwhRWlJNSvqAh3V0RxEbHBCymdskd
+         7j05r5yC5mezSh5t6wiEXNUZeKHiwtJZay7UreZaIy1aFEORHr90t54/j+iX3QVYZAgI
+         DcM2vXuqVXxOUP2v1a1WV+LOXKF6TovLuKIZhAsc7wMWvc0BbJIm6GHYZvZLs0aBs7c3
+         EoYpChFDPf62OGl6hOQGL0ZhyapCWBc1WroY2htMrdwDW2p5bCB8PHtAd7tUhoMf0ere
+         gNXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797353987; x=1797958787;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JX7DXv5jEXR6MHIowBMImRbrbMCdEQT7T86zHInxoOw=;
+        b=EoMFM0jBs66qTKOYodYETw1YYtQjo2pndIqMT7jTKais3+/qFRMzaR6NCliX67ZihA
+         FFIm93atvbOSPDRaLPBeqIj5t5JA3L3EDkLORzENEfNg6rvmbwTwKkNBJKq0LdvHqHuT
+         L7+KdRydoYLqTwQDi2s5cqVz/x9vYcx7ONLE/UQv0Jamn4cVc8JEqtKIN6YJPIG/N6AU
+         lDi449kAQf9nivg5KfM2ke3zhWrMQy09azl38Tc8PJLw2zc/MIw7DS10RDoJJQNqcnPx
+         ytMk2jSh4RTJOe8Ww+nJu82cELGBCQI5p15BzmKfvAxfkFET/8msQXU5uyfuiDpmnFWQ
+         quCw==
+X-Forwarded-Encrypted: i=1; AL+hErEWxo6MvBe4O3+Z8rit5cFYzC1SWzpW2VNG85qyeBSCKTAFgI0ULoXuD6ZR719/QOfgDBhrGbg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF2XZvz5ZnAR50DlssQAhaJ/68z8v7KqDmQXXv/6F3sQUI3xtB6
+	C6/kHVOr5jeoCxHi4q+q4qrQfV0jySYj8lsWzC3NkVS4/YpdQIS+wISb
+X-Gm-Gg: AZFdTZfdt38H955HNZ+GZ8ZgcdeX9xAFQDFohaQT/bxYlBdRDH/WiICQ+6nGD4hAPOu
+	PMl+UjCU0BIqm5Vg25rqBiNyynvrEAtG6zTVmZ5uCmcbvNTHAXiNbkxNkrztPJN2kJVihbLb0tg
+	bAl3rUrRME2zD54OyzIiVJ9Y0pyyI03fm3uEPaZ5lKrmO4HZ1LFMbKztbmWuZQt4XB1kBwcIOx/
+	mbpA7UEU/FDjy2z+1NEw8V9wv1T69km6GupQnunR98lORmcjRg0wC7miCXIq005GYdTZqetK8d3
+	RylOYszIsCN/A3Z1sFmTPYowqn6aAFCT66yOLeHCPBleh+T8BLRNI25t7fm5a5r2hUO8Sp0YC+u
+	MBm1SMEiiLqCU+RumUwAj4+IU8re95RyCzzjvzhwV+eWKXkanrOCBTMzrVxntLawWCMK5tUbOJ+
+	lnplCnFnA9MDB7ede4RQA9OinwJ0yL7aH6G4PYcNRxZ5Qu1EuPHo9+DLC3BQ8IbWg5BZCLndgrL
+	M5oR8XUfExheo9y0MkC+Qul1wdD7yodSzIjSjVe8rDhKQgh0PlgnrAyHlg5vNI1zBZKe8cz4zQ3
+	4gVjheMzX3oBvrOu8AYl6HGz9wxGBkQPO3zop5AMwBFqeL5aYoLsxxF0v517qHIY34rEja+v017
+	0csqe2xLPoRu/H2t0gg+ruMw=
+X-Received: by 2002:a05:7300:8c14:b0:38a:654:a30d with SMTP id 5a478bee46e88-38a40a8cd38mr3312736eec.6.1797353986181;
+        Tue, 15 Dec 2026 08:59:46 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm6028412eec.1.2026.12.15.08.59.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:59:45 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: linuxppc-dev@lists.ozlabs.org,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
+	Alexander Graf <agraf@suse.de>,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	co+4b8e7267f77ad4b4@bugs.sh,
+	stable@vger.kernel.org
+Subject: [PATCH] KVM: PPC: Book3S PR: Fix off-by-one SLB index bounds checks
+Date: Tue, 15 Dec 2026 08:57:32 -0800
+Message-ID: <20261215165729.2509040-4-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,107 +109,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Kuba Piecuch <jpiecuch@google.com>
+kvmppc_core_vcpu_create_pr() sets vcpu->arch.slb_nr to 64 while
+vcpu->arch.slb[] has 64 entries, but kvmppc_mmu_book3s_64_slbmte(),
+kvmppc_mmu_book3s_64_slbmfee(), and kvmppc_mmu_book3s_64_slbmfev() check
+slb_nr with '>' instead of '>='.
 
-[ Upstream commit 8e156b9218f9f1f8b866d8e253145afdb01cf289 ]
+With slb_nr == 64, vcpu->arch.slb[64] indexes one element past slb[],
+overlapping slb_max, slb_nr, and the start of vcpu->arch.mmu in struct
+kvm_vcpu_arch. A supervisor-mode guest executing slbmfee or slbmfev with
+RB = 64 reads the host mmu.slbmfee or mmu.slbmfev function pointer into
+a guest GPR, while guest slbmte or KVM_SET_SREGS with index 64
+overwrites those fields.
 
-scx_root_enable_workfn() sets scx_switching_all and calls
-static_branch_enable(&__scx_enabled) before switching tasks, and
-task_should_scx() gates only on scx_enabled(). static_branch_enable()
-patches jump-label sites in address order rather than atomically:
-task_should_scx() may be patched before __schedule().
+Reject slb_nr >= vcpu->arch.slb_nr in all three helpers.
 
-If a concurrent fork or sched_setscheduler() runs in that window,
-task_should_scx() observes scx_enabled() and moves the running task
-from fair_sched_class to ext_sched_class, setting need_resched on the
-class degradation. The following __schedule() can still observe
-!scx_enabled() in next_active_class(), skip ext_sched_class, and pick
-rq->idle while the runnable SCX task is still rq->donor:
+This change was developed with assistance from an LLM.
 
-  WARNING: kernel/sched/ext/ext.c:3840 at put_prev_task_scx+0x405/0x7a0
-  Sched_ext: enq_select_cpu (enabling+all), task: runnable_at=+0ms
-  Call Trace:
-   __schedule+0x5cc/0x1100
-   preempt_schedule_common+0x12/0x40
-   preempt_schedule_thunk+0x16/0x40
-   __sched_setscheduler+0x8d8/0x920
-
-Gate task_should_scx() on a scx_task_switch_enabled flag that is set with
-release semantics only after static_branch_enable(&__scx_enabled) has
-finished patching all call sites and scx_switching_all is updated, and
-cleared on disable alongside scx_switching_all.
-
-This bug was found and the patch was written with the help of an AI
-coding assistant.
-
-Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-Cc: stable@vger.kernel.org # v6.12+
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
-Reviewed-by: Andrea Righi <arighi@nvidia.com>
-Tested-by: Tao Cui <cuitao@kylinos.cn>
-Reviewed-by: Tao Cui <cuitao@kylinos.cn>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ sashal: Adapted scheduler identifiers to the older scx_ops naming convention. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: e71b2a39afff ("Add book3s_64 guest MMU")
+Reported-by: <co+4b8e7267f77ad4b4@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Cc: stable@vger.kernel.org
 ---
- kernel/sched/ext.c | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ arch/powerpc/kvm/book3s_64_mmu.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index b460a15796d89..08391b788e3b7 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -871,6 +871,7 @@ static atomic_t scx_ops_enable_state_var = ATOMIC_INIT(SCX_OPS_DISABLED);
- static int scx_ops_bypass_depth;
- static DEFINE_RAW_SPINLOCK(__scx_ops_bypass_lock);
- static bool scx_ops_init_task_enabled;
-+static bool scx_task_switch_enabled;
- static bool scx_switching_all;
- DEFINE_STATIC_KEY_FALSE(__scx_switched_all);
+diff --git a/arch/powerpc/kvm/book3s_64_mmu.c b/arch/powerpc/kvm/book3s_64_mmu.c
+index 61290282fd9e..b897064a0cb4 100644
+--- a/arch/powerpc/kvm/book3s_64_mmu.c
++++ b/arch/powerpc/kvm/book3s_64_mmu.c
+@@ -372,7 +372,7 @@ static void kvmppc_mmu_book3s_64_slbmte(struct kvm_vcpu *vcpu, u64 rs, u64 rb)
+ 	esid_1t = GET_ESID_1T(rb);
+ 	slb_nr = rb & 0xfff;
  
-@@ -4568,6 +4569,16 @@ bool task_should_scx(int policy)
- 	if (!scx_enabled() ||
- 	    unlikely(scx_ops_enable_state() == SCX_OPS_DISABLING))
- 		return false;
-+
-+	/*
-+	 * static_branch_enable(&__scx_ops_enabled) patches call sites one by one.
-+	 * Wait until all sites are patched before routing tasks to SCX, so
-+	 * __schedule() never sees !scx_enabled() when a task is on SCX. Pairs
-+	 * with smp_store_release() in scx_ops_enable_workfn().
-+	 */
-+	if (unlikely(!smp_load_acquire(&scx_task_switch_enabled)))
-+		return false;
-+
- 	if (READ_ONCE(scx_switching_all))
- 		return true;
- 	return policy == SCHED_EXT;
-@@ -4780,6 +4791,7 @@ static void scx_ops_disable_workfn(struct kthread_work *work)
+-	if (slb_nr > vcpu->arch.slb_nr)
++	if (slb_nr >= vcpu->arch.slb_nr)
+ 		return;
  
- 	static_branch_disable(&__scx_switched_all);
- 	WRITE_ONCE(scx_switching_all, false);
-+	WRITE_ONCE(scx_task_switch_enabled, false);
+ 	slbe = &vcpu->arch.slb[slb_nr];
+@@ -426,7 +426,7 @@ static u64 kvmppc_mmu_book3s_64_slbmfee(struct kvm_vcpu *vcpu, u64 slb_nr)
+ {
+ 	struct kvmppc_slb *slbe;
  
- 	/*
- 	 * Shut down cgroup support before tasks so that the cgroup attach path
-@@ -5524,11 +5536,14 @@ static void scx_ops_enable_workfn(struct kthread_work *work)
- 	percpu_up_write(&scx_fork_rwsem);
+-	if (slb_nr > vcpu->arch.slb_nr)
++	if (slb_nr >= vcpu->arch.slb_nr)
+ 		return 0;
  
- 	/*
--	 * All tasks are READY. It's safe to turn on scx_enabled() and switch
--	 * all eligible tasks.
-+	 * All tasks are READY. Finish patching all scx_enabled() sites before
-+	 * opening task_should_scx() and switching eligible tasks.
- 	 */
--	WRITE_ONCE(scx_switching_all, !(ops->flags & SCX_OPS_SWITCH_PARTIAL));
-+	WARN_ON_ONCE(scx_task_switch_enabled);
- 	static_branch_enable(&__scx_ops_enabled);
-+	WRITE_ONCE(scx_switching_all, !(ops->flags & SCX_OPS_SWITCH_PARTIAL));
-+	/* pairs with smp_load_acquire() in task_should_scx() */
-+	smp_store_release(&scx_task_switch_enabled, true);
+ 	slbe = &vcpu->arch.slb[slb_nr];
+@@ -438,7 +438,7 @@ static u64 kvmppc_mmu_book3s_64_slbmfev(struct kvm_vcpu *vcpu, u64 slb_nr)
+ {
+ 	struct kvmppc_slb *slbe;
  
- 	/*
- 	 * We're fully committed and can't fail. The task READY -> ENABLED
+-	if (slb_nr > vcpu->arch.slb_nr)
++	if (slb_nr >= vcpu->arch.slb_nr)
+ 		return 0;
+ 
+ 	slbe = &vcpu->arch.slb[slb_nr];
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-2.53.0
+2.56.1
 
