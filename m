@@ -1,47 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350487;
-	b=Fg0LotgdSOTYL4OBNEK4Wk7dOYeeKgLLDGSw1bdmKCUf/VjvipP2zIQ4b3hCI0j8qNAA
-	 uAcPRwEJAyQiU+LxBzsfhWy5YgSHW1xeD/Cf5ij9bMeTZFi5ZQEpFzh6KK4wRq4sOGDAL
-	 Hq5Eb46X+deI57fp+xyXqzqxLG31JCMIWXAe8ik+AB4vHIjNfR3/CFdL+yZBUwk//Amk0
-	 Jj52NbiMeSLgm4UYSNARvzmI+fuOzw5SJ4PxXr2WoSTPgBpTlBb79A41V0JBB9jvuhvkJ
-	 7iOAa+irnqKBBu19i0NlRQNjTGUo9rkBUPBvKP8ivA5aLcSMp0WfXo0YQMdA/8dCjqQ==
+	t=1797350488;
+	b=VWgKXZvroBsObRyI3QtHO/RfN5rphvZQGGRwWIDuxvMvYfgu3QNxdaOiL+z6t/TXlUl3
+	 3zNwUge3NgWYV1XEVzs5FXj0scrBQhdRSqK5FWQr1wEGkoC1ZN23EYHh4SdEMUPhbDIo9
+	 1bGEKfjcx6LgS0dkCmxVWmAiUD2LhiRC2oKiHDye3FzsFmtJS9sRP3K6SaEpgSsmr+Mup
+	 PbJcxXFGk9H6Qt0SwswgHXZUwFsiZFC56NfIzgA/vP5Hr2QmOoYAfOBmXTHfcp9pmQH7N
+	 7scKx7/xGHDpIEn15sNAEKZlwUosQ/FIszDMbKtNApsqd7iKYjLA+p1xMJ3mCwljfPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350487;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=bdtjebGmj1UnQSEWpFq3VprXfV+sBCW/h41Vvke6grM=;
-	b=4xuITyRIB5zeMbg5cml1U1QzkOFfytwgdEO6koWYrupsPSZB2vjqeY2b6OaSlAvws2fk
-	 lCjmOAUMdxGHKUTj/MCjtTaemsC76On7u6kpZXcxt3+L/8rGKd3jECe24vueTtf3DcXSZ
-	 nrwEgh8z+hOkynt1/0xEshe5cNyfzep9d0lAltPAQBsQvGDBMdNnZ1jRB6Wx7T8U4N5o7
-	 OKCCIr9KglDs4Ond7tnE4FTcGnt0YYCfgqbdzINCidNMg9k95wvYu26a2I5Gwu9OojMEF
-	 CVKdfL5gpvSzPPnAREvNdl7nRbxqu/IuEbHyYZVsuomhwTkRgcYV9qTNjy4O/5jFHgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350488;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=73MRYYSXU1nz/9J1Ys2m2/AomE7V0lj7VOHJkVlKz48=;
+	b=pO6QfiQxPxtygBQEHrxsPJeMuZBhSiSooF06VNx6IpGRau4jmo8r2utId66HP6m0tzWl
+	 9Z5vwjLK1rdg/HDEY9cwYABAOnupNxMfo5U011u37rlbQRwcchzt6kq9IpmguS5q7+Tq/
+	 85gs0GB9vISrBxEuyVNUXZXlV8qsPIT7maUSLZzkB7de4/+lJa8fmNOVn9NnzOHKgIsY/
+	 XDdR5I+EMJ0ZuMlLo91Mvdkghbgj3s+sOkQA2WglfqzBAu0cL9QISU0NyyfNYTWHCfmTZ
+	 BbWUaNwdI6lU00Fb9ZJSF5lvujzeCur2pB12yc1qYQq40DNtlBrYqKTHdhl9Xmsf2Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oZRF7myE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C01606A324
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="rwT/tAzj";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id AF56D606A31D
 	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF56D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oZRF7myE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DA0B1F01564;
-	Tue, 15 Dec 2026 16:01:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350487;
-	bh=bdtjebGmj1UnQSEWpFq3VprXfV+sBCW/h41Vvke6grM=;
-	h=Subject:To:Cc:From:Date;
-	b=oZRF7myEyG2XHS/+TjjegqWExuf83l2Fjz3ygLzS5+MmZnWCgVu1CwcJMxqkUjo/o
-	 nu9PPgZw42BfrHK1vQxWSoJtPK6YfMu4wr8zrYrKHsDVl45tdDuBcoKGxhParHIkm4
-	 /DKkzKJhS6EsmZ3D2+ORAaSzHpbMkwHPUQqqalWc=
-Subject: FAILED: patch "[PATCH] thunderbolt: Keep the USB4 port when component_add() fails" failed to apply to 6.6-stable tree
-To: stevewong@hust.edu.cn,alok.a.tiwari@oracle.com,kaixuan.li@ntu.edu.sg,mika.westerberg@linux.intel.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:44:44 +0100
-Message-ID: <2026121544-employed-cylinder-20c9@gregkh>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rwT/tAzj
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4342B497
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 08:01:23 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id B5E073F632
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 08:01:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797350485; bh=fLVtra1N7A/4aSQP0kYKYjDwAne3ou9grBH023Jmglo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=rwT/tAzjCbIQ1e4UlOgOc/jbQN+MOpIhRIYYaY70QXmQjK5VQsiH9vZadSpkyShvj
+	 c23pL8XjG8fKuPWPDh/lvSsGM79g++7kL8LQ7TL/6DDdoR4sS69dlMnNYv9ANnIXrm
+	 p34UqzJ1b7bVTwbGGJDtQLsWwpBwxYQv5OkXZpdU=
+Date: Tue, 15 Dec 2026 16:01:16 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: dri-devel@lists.freedesktop.org, simona@ffwll.ch, tzimmermann@suse.de,
+	mripard@kernel.org, maarten.lankhorst@linux.intel.com,
+	airlied@gmail.com, stable@vger.kernel.org
+Subject: Re: [PATCH v2] drm/arm/komeda: Publish sysfs attributes only after
+ probe succeeds
+Message-ID: <ayFkTGBi705irMfJ@e142607>
+References: <20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn>
+ <20261212-b131-v2-v2-1-acfdf4ab84c0@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,127 +62,210 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261212-b131-v2-v2-1-acfdf4ab84c0@stu.pku.edu.cn>
+
+On Sat, Dec 12, 2026 at 09:53:42PM +0800, Yuanfu Xie wrote:
+> komeda_platform_probe() publishes the core_id, config_id and aclk_hz
+> sysfs attributes from inside komeda_dev_create(), but only assigns the
+> device driver data after komeda_kms_attach() succeeds.  The show
+> handlers resolve the komeda_dev with dev_to_mdev(), which returns NULL
+> while dev->driver_data is unset, so a user reading one of these
+> attributes during probe makes the show handler dereference NULL:
+> core_id_show() reads mdev->chip.core_id at
+> NULL+offsetof(struct komeda_dev, chip)+4 and the kernel oopses.
+> config_id_show() and aclk_hz_show() have the same problem.  Observed on
+> a fabricated Mali-D71 platform device during module probe:
+> 
+>   BUG: KASAN: null-ptr-deref in core_id_show+0x1f/0x40 [komeda]
+>   Read of size 4 at addr 0000000000000014 by task cat/96
+> 
+>   Call Trace:
+>    <TASK>
+>    core_id_show+0x1f/0x40 [komeda]
+>    dev_attr_show+0x3b/0x90
+>    sysfs_kf_seq_show+0x129/0x1b0
+>    seq_read_iter+0x2a3/0x7d0
+>    do_syscall_64+0x11a/0x610
+>    entry_SYSCALL_64_after_hwframe+0x77/0x7f
+>    </TASK>
+> 
+>   RIP: 0010:core_id_show+0x1f/0x40 [komeda]
+>   CR2: ...
+> 
+> Register the group through the driver's dev_groups, the way
+> malidp_drv.c does, so that the driver core adds the attributes only
+> after ->probe() has succeeded, when mdrv->mdev is fully set up, and
+> removes them again before ->remove() runs.  No sysfs read can observe a
+> half-initialized komeda_drv any more, and the attributes are no longer
+> created and removed on every -EPROBE_DEFER retry.
+> 
+> Set the driver data right after allocating mdrv, before
+> komeda_dev_create() and pm_runtime_enable(), so that the runtime PM
+> callbacks find it, and drop the now duplicate store at the end of
+> probe.
+> 
+> Fixes: 55223394d56b ("drm/komeda: Add sysfs attribute: core_id and config_id")
+> Fixes: 5fcd055193c5 ("drm/komeda: Add ACLK rate to sysfs")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Changes in v2:
+> - Register the sysfs group through .dev_groups, so the attributes appear
+>   only after ->probe() succeeds and are removed before ->remove(); the v1
+>   NULL guards are dropped as dead code.
+> - Drop the duplicate dev_set_drvdata() after komeda_kms_attach().
+> - Point the Fixes: tags at 55223394d56b and 5fcd055193c5, which added the
+>   sysfs group and the aclk_hz attribute.
+> 
+> Link to v1: https://lore.kernel.org/r/20261212074151.3139471-1-yuanfuxie@stu.pku.edu.cn
+> 
+> Testing: v1 was run on 7.4-rc6 (KASAN + LOCKDEP, QEMU) with komeda built
+> out-of-tree from unmodified sources and the window widened by a 1500 ms
+> kretprobe at the return of komeda_dev_create(): reading core_id in that
+> window hit a KASAN null-ptr-deref in 3/3 runs, and the same read without
+> widening also faulted in several runs; with the v1 patch the read returned
+> -ENODATA and probe completed without warnings. v2 compile-tested with
+> default and W=1; v2 runtime negative control was not rerun.
+
+So you've constructed a convoluted way of exposing the sysfs entries before
+komeda_dev_create() finishes. Can you tell me what you're *actually* fixing?
+
+> 
+> A reproducer is available privately on request.
+
+And this is where you've lost my interest in reviewing or accepting the patches.
 
 
-The patch below does not apply to the 6.6-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+> ---
+>  drivers/gpu/drm/arm/display/komeda/komeda_dev.c | 15 ++++++---------
+>  drivers/gpu/drm/arm/display/komeda/komeda_dev.h |  2 ++
+>  drivers/gpu/drm/arm/display/komeda/komeda_drv.c |  5 ++++-
+>  3 files changed, 12 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_dev.c b/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
+> index 1732f4574638..9c54f9fc2d09 100644
+> --- a/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
+> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_dev.c
+> @@ -101,10 +101,15 @@ static struct attribute *komeda_sysfs_entries[] = {
+>  	NULL,
+>  };
+>  
+> -static struct attribute_group komeda_sysfs_attr_group = {
+> +static const struct attribute_group komeda_sysfs_attr_group = {
+>  	.attrs = komeda_sysfs_entries,
+>  };
+>  
+> +const struct attribute_group *komeda_dev_groups[] = {
+> +	&komeda_sysfs_attr_group,
+> +	NULL,
+> +};
 
-To reproduce the conflict and resubmit, you may use the following commands:
+have a look at ATTRIBUTE_GROUPS() macro.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
-git checkout FETCH_HEAD
-git cherry-pick -x 65f634533c8eacd6e6e8acb38cd905ce11e765ef
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121544-employed-cylinder-20c9@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+> +
+>  static int komeda_parse_pipe_dt(struct komeda_pipeline *pipe)
+>  {
+>  	struct device_node *np = pipe->of_node;
+> @@ -253,12 +258,6 @@ struct komeda_dev *komeda_dev_create(struct device *dev)
+>  
+>  	clk_disable_unprepare(mdev->aclk);
+>  
+> -	err = sysfs_create_group(&dev->kobj, &komeda_sysfs_attr_group);
+> -	if (err) {
+> -		DRM_ERROR("create sysfs group failed.\n");
+> -		goto err_cleanup;
+> -	}
+> -
+>  	mdev->err_verbosity = KOMEDA_DEV_PRINT_ERR_EVENTS;
+>  
+>  	komeda_debugfs_init(mdev);
+> @@ -278,8 +277,6 @@ void komeda_dev_destroy(struct komeda_dev *mdev)
+>  	const struct komeda_dev_funcs *funcs = mdev->funcs;
+>  	int i;
+>  
+> -	sysfs_remove_group(&dev->kobj, &komeda_sysfs_attr_group);
+> -
+>  	debugfs_remove_recursive(mdev->debugfs_root);
+>  
+>  	if (mdev->aclk)
+> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_dev.h b/drivers/gpu/drm/arm/display/komeda/komeda_dev.h
+> index 5b536f0cb548..41fb415880e5 100644
+> --- a/drivers/gpu/drm/arm/display/komeda/komeda_dev.h
+> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_dev.h
+> @@ -235,6 +235,8 @@ void komeda_dev_destroy(struct komeda_dev *mdev);
+>  
+>  struct komeda_dev *dev_to_mdev(struct device *dev);
+>  
+> +extern const struct attribute_group *komeda_dev_groups[];
+> +
+>  void komeda_print_events(struct komeda_events *evts, struct drm_device *dev);
+>  
+>  int komeda_dev_resume(struct komeda_dev *mdev);
+> diff --git a/drivers/gpu/drm/arm/display/komeda/komeda_drv.c b/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
+> index 703ff7827835..4a0a0d72856f 100644
+> --- a/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
+> +++ b/drivers/gpu/drm/arm/display/komeda/komeda_drv.c
+> @@ -67,6 +67,8 @@ static int komeda_platform_probe(struct platform_device *pdev)
+>  	if (!mdrv)
+>  		return -ENOMEM;
+>  
+> +	dev_set_drvdata(dev, mdrv);
+> +
+>  	mdrv->mdev = komeda_dev_create(dev);
+>  	if (IS_ERR(mdrv->mdev)) {
+>  		err = PTR_ERR(mdrv->mdev);
+> @@ -86,7 +88,6 @@ static int komeda_platform_probe(struct platform_device *pdev)
+>  		goto destroy_mdev;
+>  	}
+>  
+> -	dev_set_drvdata(dev, mdrv);
+>  	drm_client_setup(&mdrv->kms->base, NULL);
+>  
+>  	return 0;
+> @@ -100,6 +101,7 @@ static int komeda_platform_probe(struct platform_device *pdev)
+>  	komeda_dev_destroy(mdrv->mdev);
+>  
+>  free_mdrv:
+> +	dev_set_drvdata(dev, NULL);
+>  	devm_kfree(dev, mdrv);
+>  	return err;
+>  }
+> @@ -164,6 +166,7 @@ static struct platform_driver komeda_platform_driver = {
+>  		.name = "komeda",
+>  		.of_match_table	= komeda_of_match,
+>  		.pm = &komeda_pm_ops,
+> +		.dev_groups = komeda_dev_groups,
+>  	},
+>  };
 
-Possible dependencies:
+Overall I tend to see this as a NAK: there is a reason why we delay until
+komeda_dev_create() the creation of sysfs nodes so that we allow for the
+underlying code to add new nodes. I know that in the current shape upstream
+that's not obvious, but I want to keep the flexibility as it is.
 
+Best regards,
+Liviu
 
+>  
+> 
+> ---
+> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+> change-id: 20261212-b131-v2-d31ba544bd07
+> 
+> Best regards,
+> -- 
+> Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> 
 
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 65f634533c8eacd6e6e8acb38cd905ce11e765ef Mon Sep 17 00:00:00 2001
-From: Suyuan Wang <stevewong@hust.edu.cn>
-Date: Thu, 12 Nov 2026 09:57:03 +0000
-Subject: [PATCH] thunderbolt: Keep the USB4 port when component_add() fails
-
-When component_add() fails, usb4_port_device_add() unregisters the
-device but doesn't return:
-
-    ret = component_add(&usb4->dev, &connector_ops);
-    if (ret) {
-            dev_err(&usb4->dev, "failed to add component\n");
-            device_unregister(&usb4->dev);
-    }
-
-The port was registered just before, so device_unregister() normally
-drops the last reference and usb4_port_device_release() frees usb4.
-The function still goes on to set up runtime PM on usb4->dev and
-returns usb4 to usb4_switch_add_ports(), which stores the stale pointer
-in port->usb4. When the router is removed later,
-usb4_switch_remove_ports() calls component_del() and
-device_unregister() on that pointer again.
-
-component_add() can fail on allocation, or when binding the aggregate
-driver fails. It isn't common, but when it happens the result is a
-use-after-free and a double unregister.
-
-The USB4 port can keep working without the component link. Keep the
-port registered when component_add() fails, and track whether the
-component was added, so that usb4_port_device_remove() only calls
-component_del() for a registered component. Otherwise component_del()
-would hit its WARN_ON().
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: 5dddb4169284 ("thunderbolt: Link USB4 ports to their USB Type-C connectors")
-Reported-by: Alok Tiwari <alok.a.tiwari@oracle.com>
-Closes: https://lore.kernel.org/all/20250622140455.2884518-1-alok.a.tiwari@oracle.com/
-Suggested-by: Mika Westerberg <mika.westerberg@linux.intel.com>
-Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
-
-diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
-index e86845762e22..8ed373e94b65 100644
---- a/drivers/thunderbolt/tb.h
-+++ b/drivers/thunderbolt/tb.h
-@@ -314,6 +314,7 @@ struct tb_port {
-  * @can_offline: Does the port have necessary platform support to move
-  *		 it into offline mode and back
-  * @offline: The port is currently in offline mode
-+ * @component_added: The port was added to the component framework
-  * @margining: Pointer to margining structure if enabled
-  */
- struct usb4_port {
-@@ -321,6 +322,7 @@ struct usb4_port {
- 	struct tb_port *port;
- 	bool can_offline;
- 	bool offline;
-+	bool component_added;
- #ifdef CONFIG_USB4_DEBUGFS_MARGINING
- 	struct tb_margining *margining;
- #endif
-diff --git a/drivers/thunderbolt/usb4_port.c b/drivers/thunderbolt/usb4_port.c
-index 890de530debc..7582acadf37c 100644
---- a/drivers/thunderbolt/usb4_port.c
-+++ b/drivers/thunderbolt/usb4_port.c
-@@ -320,11 +320,12 @@ struct usb4_port *usb4_port_device_add(struct tb_port *port)
- 		return ERR_PTR(ret);
- 	}
- 
-+	/* The port works fine without the component, so don't fail here */
- 	ret = component_add(&usb4->dev, &connector_ops);
--	if (ret) {
--		dev_err(&usb4->dev, "failed to add component\n");
--		device_unregister(&usb4->dev);
--	}
-+	if (ret)
-+		dev_err(&usb4->dev, "failed to add component: %d\n", ret);
-+	else
-+		usb4->component_added = true;
- 
- 	if (!tb_is_upstream_port(port))
- 		device_set_wakeup_capable(&usb4->dev, true);
-@@ -348,7 +349,8 @@ struct usb4_port *usb4_port_device_add(struct tb_port *port)
-  */
- void usb4_port_device_remove(struct usb4_port *usb4)
- {
--	component_del(&usb4->dev, &connector_ops);
-+	if (usb4->component_added)
-+		component_del(&usb4->dev, &connector_ops);
- 	device_unregister(&usb4->dev);
- }
- 
-
+-- 
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
