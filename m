@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339748;
-	b=f4JVmY8huWGqk+Vs5TQKT0k5Hx89NsNfV2C9NRkorKLGU41wwystMTKFfdWK4HYmLBzx
-	 jzTBm0V38StPoDOlgrhwm9KbiySLpi66IJrMNs7Zu0ERR0eGErUNX0j41mqVic7fc6oBi
-	 Z7/bhYh5kuGfOgrU5ICMvrlJIKLr0b5zswBSzv6Lh9nSCDL8P2XqDIca9oVMmYcswih78
-	 wKpyBojIM7YOKo/aGtN80Ea/6TI+wI2aJmdzNmLvC4F7e9s5ckAXpX9aDojhBWKtMSwQ3
-	 gVBwvh+vRQa4mOiqJ2yFxMSrxCuEbFzfnd3MyQIAmjNfwkwKAWABa2TxtZc/ZUrwFzg==
+	t=1797339751;
+	b=AYPWP9sULE3nrfEUcHSjczSQqP+76FtDOfneA1MTy9qDG3vkhY8GKwCHxfYLX4V6YMRN
+	 BDszhmAIcEo44geUsUumHyXyw5ZXz5b2KpfnUFXrI4FKHyj7zNnWbVWGCEzicSRdd7oY6
+	 tK9eskKo5wJ4P8+lRxgw2fuWZVYkrF3T3MuIbU5uLDVNNBbRhmhPqKFcBtqohJLOl8z/S
+	 fB/Y0gOoLgnOisOEdt/wXP5VdOHB9zBDj3nsBCU64a2ZkRtIQFZ8rGJxs0D33BGo++crg
+	 A7RC4vZG2/hrCGGGu7Jv9DWOnUEg1561IcR29ibvlzbNS5EPfB3ZppwuVGUNgbZWTUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339748;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339751;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=QhpbRAtUqSQnxW8ZYLbSFuIDGjXkbNff9ovVAZrwio0=;
-	b=5Esen4PILgAxgAYAnceF9USxhGpzOmkjIn/WMu2BYvgShG8b4y5Dx1n7qO0vVFwZcYmS
-	 qUh5uLEu1VYtB7ZoE26OWz9wi65z0LQrgHwt1czE+Ya7K5/TOSi185O4dRP/KiqsXB9j3
-	 jq3UNElAlePDRL2IKxltiiMxWjKgCKGhE5XOcPaerIodpGGOh5T5GrQSNESs661OXolSG
-	 LmvU6LO9Th854pCZ3BkFaTZiB1LaiUCpNfs5q9bAqO7hwY1gRl0BS/pg+cEJR5fCeYEb1
-	 IQ+qUgQsoXRT2NVkFZrPpMXwxZ0clsghkpgOXufXjoIC8Nz7CcG+6OLjqTKv2TtlIyg==
+	bh=l7hk+tmER5r6Ci88ogxkbQVONbNjLcPoFnjWveAWSqM=;
+	b=FzUHOouNGltKNPTdPpH0VGmFOCuaAQCK9Maz7YYB/EQ86LnxfGc/MGSbCgdmkTPcR+bO
+	 vVmKKI+k3X0niBK7N2k+sFeVGoJlJCxsabPLoGOAZ3XPh0TZQYVsiTp6A68ofsXRzdpB8
+	 dpdHt5GPaBuu3ROJ37ZTLjeuEEEc8xj9AUZ2nVAOshrtyAF1EihauRY3yDDbjA0Lk7/qt
+	 vQt7UwrKte5Hz8YeeXnpvrIRfHXrwQyXDpEIv3I0GHAzP0xYBEaJQQmqGMb5wXx4x3h00
+	 wRuqa/mQ/gZi1qAaU2P4GufVFS8mvc/xaWUGk/JupoBF0rLlLETrnqQ937OHsq9gZAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rly2QT1E;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w5E7w72H;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7997E606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:02:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD2BC606A32C
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:02:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rly2QT1E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B09691F00936;
-	Tue, 15 Dec 2026 13:02:27 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=w5E7w72H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03DE21F00936;
+	Tue, 15 Dec 2026 13:02:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797339748;
-	bh=QhpbRAtUqSQnxW8ZYLbSFuIDGjXkbNff9ovVAZrwio0=;
+	s=korg; t=1797339751;
+	bh=l7hk+tmER5r6Ci88ogxkbQVONbNjLcPoFnjWveAWSqM=;
 	h=Subject:To:Cc:From:Date;
-	b=rly2QT1EL7JHt8nR2jM6I6B5n4d9MgAPEfaDOvwKnSf+brWg2wMii25or48BuYdZ2
-	 pbndt+BPL8SV4PpEQpFyaoCXTCQPp3mthnTgM+l/L5CgBHccJ8Ks40yTXzboaIVzv9
-	 DOrlqKZYPrlL+DHLBv4zgbEAXT42PUVFjVcvd0ag=
-Subject: FAILED: patch "[PATCH] ext4: complete dropbehind writeback in task context" failed to apply to 6.18-stable tree
-To: tz2294@columbia.edu,jack@suse.cz,libaokun@linux.alibaba.com,tytso@mit.edu,yi.zhang@huawei.com
+	b=w5E7w72HPMTqNDCa0lXspVN2TKoAwLnuE/+DbsvRDJcMPDlIucpcaw9Z6Q/uQJfja
+	 zW1SjEu7wEc4GAKs12ItUd+IB7S19O/8t/SboSwSwEbcWOXKE67zdyB4mOkREAuKM+
+	 Mrtf/q/5kQeojP6ZAKUh2LkY5nuMcFA56uDH/YRM=
+Subject: FAILED: patch "[PATCH] ext4: drop extra ea_inode ref in cached-block reuse path" failed to apply to 6.18-stable tree
+To: matthias.goergens@gmail.com,jack@suse.cz,tytso@mit.edu
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 13:49:41 +0100
-Message-ID: <2026121541-pouring-implant-f25e@gregkh>
+Date: Tue, 15 Dec 2026 13:50:38 +0100
+Message-ID: <2026121538-upgrade-hazard-b52a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 7d7c9c83c8227c113aa4f1bae9a8d43b8ea6c839
+git cherry-pick -x 180354ab292fae2d0448df3ea61ba9ebf1e9f3bc
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121541-pouring-implant-f25e@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121538-upgrade-hazard-b52a@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,69 +79,79 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 7d7c9c83c8227c113aa4f1bae9a8d43b8ea6c839 Mon Sep 17 00:00:00 2001
-From: Tal Zussman <tz2294@columbia.edu>
-Date: Mon, 12 Oct 2026 14:04:37 -0400
-Subject: [PATCH] ext4: complete dropbehind writeback in task context
+From 180354ab292fae2d0448df3ea61ba9ebf1e9f3bc Mon Sep 17 00:00:00 2001
+From: Matthias Goergens <matthias.goergens@gmail.com>
+Date: Wed, 16 Sep 2026 15:10:46 +0800
+Subject: [PATCH] ext4: drop extra ea_inode ref in cached-block reuse path
 
-ext4_end_bio() ends writeback directly from bio completion, which
-usually runs in interrupt context, unless the io_end has unwritten
-extents to convert and is completed from ext4's workqueue.
-folio_end_dropbehind() only invalidates the folios of an RWF_DONTCACHE
-write when it runs in task context, and silently skips them otherwise.
-So on ext4, dontcache writes that overwrite blocks that are already
-written, or that allocate blocks without unwritten extents, leave their
-folios in the page cache. Dropping them was best effort so far, as there
-was no way to get task context from bio completion.
+ext4_xattr_block_set() takes a reference on the ea_inode via
+ext4_xattr_inode_lookup_create() before it builds the new xattr block.
+The new-block path drops that reference once
+ext4_xattr_inode_inc_ref_all() has counted every entry in the block.
+When a separately built block is discarded in favour of an identical
+cached block, the cached block already counts its entries and the
+lookup reference is left unbalanced.
 
-Use the task-context bio completion infrastructure instead: set
-BIO_COMPLETE_IN_TASK on bios that carry dropbehind folios in
-io_submit_add_bh(), so that bio_endio() runs their completion from a
-worker. ext4's iomap buffered I/O path already gets this from iomap, so
-only the buffer_head based writeback is affected. Skip the flag when the
-io_end already has unwritten extents, as ext4 then defers the completion
-itself. A later extent can still make the io_end unwritten after an
-earlier bio was built. That bio's completion is then deferred twice,
-which is not optimal, but harmless.
+Each affected reuse leaks one on-disk reference, and the ea_inode and
+its data blocks stay allocated after the last xattr referring to them
+is gone.  Setting the same xattr on two files is enough when the value
+needs an EA inode and the entry does not fit in the inode body: the
+second set reuses the first file's block and leaves the ea_inode at
+refcount 2, and removing the xattr from both files leaves it at 1.
 
-This changes behavior only for bios that carry dropbehind folios: their
-completion now runs from a worker instead of in interrupt context.
+Drop the reference when the entry was not written into the old block in
+place.  new_bh != bs->bh is not the right test: the in-place path can
+reach 'inserted' and match a different cached block, and there the
+reference belongs to the old block and ext4_xattr_release_block() drops
+it, so dropping it here too would under-count.  Conversely, new_bh ==
+bs->bh with a cloned s->base (re-setting an unchanged external value on
+a shared block) leaks the reference as well, so the check follows both
+branches.
 
-On the unpatched kernel a dontcache overwrite of already-written blocks,
-or a dontcache write into a new file on a dioread_lock mount, leaves
-every folio in the page cache (16384/16384 for a 64M file). With the
-patch, none remain in the page cache. A dontcache write into a new file
-with unwritten extents already drops its folios on both kernels, as
-expected, and a plain write keeps them.
+If the decrement fails the filesystem is already broken: report the
+error and return it without rolling back, putting and clearing ea_inode
+first so that cleanup does not retry the decrement.  The reused block
+keeps its incremented refcount and its block quota charge; e2fsck
+corrects the refcount.
 
-Signed-off-by: Tal Zussman <tz2294@columbia.edu>
+Found by the Sashiko AI review bot while reviewing commit 54b6bd40898d
+("ext4: stop retrying saturated xattr cache entries"):
+https://sashiko.dev/#/patchset/20260802065941.1726052-1-matthias.goergens@gmail.com?part=1
+
+Fixes: 0a46ef234756 ("ext4: do not create EA inode under buffer lock")
+Cc: stable@vger.kernel.org
+Signed-off-by: Matthias Goergens <matthias.goergens@gmail.com>
 Reviewed-by: Jan Kara <jack@suse.cz>
-Fixes: ae21c0c0ac56 ("ext4: support uncached buffered I/O")
-Reviewed-by: Baokun Li <libaokun@linux.alibaba.com>
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
-Link: https://patch.msgid.link/20261012-ext4-dontcache-complete-in-task-v1-1-6ac801557041@columbia.edu
+Link: https://patch.msgid.link/20260916071046.2182813-1-matthias.goergens@gmail.com
 Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Cc: stable@kernel.org
 
-diff --git a/fs/ext4/page-io.c b/fs/ext4/page-io.c
-index 734d856a6d47..e556598ce9e1 100644
---- a/fs/ext4/page-io.c
-+++ b/fs/ext4/page-io.c
-@@ -458,6 +458,16 @@ static void io_submit_add_bh(struct ext4_io_submit *io,
- 		io_submit_init_bio(io, inode, folio, bh);
- 	if (!bio_add_folio(io->io_bio, folio, bh->b_size, bh_offset(bh)))
- 		goto submit_and_retry;
-+
-+	/*
-+	 * Dropbehind folios can only be invalidated in task context. An
-+	 * io_end with unwritten extents is completed from ext4's workqueue
-+	 * anyway, so only ask the block layer to defer the others.
-+	 */
-+	if (folio_test_dropbehind(folio) &&
-+	    !(io->io_end->flag & EXT4_IO_END_UNWRITTEN))
-+		bio_set_flag(io->io_bio, BIO_COMPLETE_IN_TASK);
-+
- 	wbc_account_cgroup_owner(io->io_wbc, folio, bh->b_size);
- 	io->io_next_block++;
- }
+diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
+index 5c310747b965..d9e60b5952d2 100644
+--- a/fs/ext4/xattr.c
++++ b/fs/ext4/xattr.c
+@@ -2113,6 +2113,24 @@ ext4_xattr_block_set(handle_t *handle, struct inode *inode,
+ 			mb_cache_entry_touch(ea_block_cache, ce);
+ 			mb_cache_entry_put(ea_block_cache, ce);
+ 			ce = NULL;
++			if (ea_inode && !(bs->bh && s->base == bs->bh->b_data)) {
++				/*
++				 * The cached block already owns its EA inode
++				 * references.  For an in-place update the lookup
++				 * reference belongs to the old block and is
++				 * dropped when that block is released.
++				 */
++				error = ext4_xattr_inode_dec_ref(handle,
++								 ea_inode);
++				if (error) {
++					EXT4_ERROR_INODE(inode,
++							 "dec ref error=%d",
++							 error);
++					ext4_put_ea_inode(ea_inode);
++					ea_inode = NULL;
++					goto cleanup;
++				}
++			}
+ 		} else if (bs->bh && s->base == bs->bh->b_data) {
+ 			/* We were modifying this block in-place. */
+ 			ea_bdebug(bs->bh, "keeping this block");
 
