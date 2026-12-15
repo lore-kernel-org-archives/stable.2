@@ -1,49 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797297610;
-	b=gpTm5oIBF1PpbIa/pNL5OZrmtmw4bB4+azgOROZkps2oilBcen89gp5pdw9eIvgLFdcV
-	 FtkAqvZpvigbkBVICDC8neTyCvShs+B5W77GNpSTWTFuIUPB3kDrHHeM4Msaa0LuL9Oai
-	 FZ4zdAG1Ch+e1zBDZNffiRj3u9WprIlMZypFOosoaaDyXDS6UrD9ivgtV9VsAMBWQI2Z8
-	 xx8wT2fjW8H8HlQvIdrEgsBI18T/PGUQekmjTiVWNKhHqtnm2sGrni+L36mC9xYy6i0pY
-	 gBUOFMV1TnkLsPTYp0CHdHFz06C0d6zXAlzQE+V9d7/IS+1Vz+4ns5XvIS8xdTvoQDQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297610;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=RRemq4b454LKoyrVu9PCVCl7o107/mawypjNRl7dwM8=;
-	b=3yBmsLX9PLh/rOzFt4PK9Wem4V3UdOF11xXXji5oKH8Jy03awcXCmilCEUrG/RuuA5pU
-	 SQEsFRciTP5jfmBOWKniccgf5OLzDHroNgVvC87ydjj5AzsphlzXpaurtMzE7uBXrkQRn
-	 MzeBFKssaNydWxoeQb22hLjuGgLgCLP9dIFZsseifNwLdlx0pL8Wy/cF8hgs3BlOrXvAz
-	 ekYGscC9+JV2/jVuInuPxjG0Yv8p02MsK7Djm+bRbi2+4RLL81BnSa8AOWWmUKA6uSTx/
-	 hAO/MNhQ8Zhfb0OQBFQl4dIVeq23LdV6wOw175kQ0La7EzQkGPtl/mQ+GBcMLYx7fxw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOkFOpz+;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797297650;
+	b=f8Ltf/DqsLKxgm98spVp4pcfz7XXnV2ACtVZIIpdXWpReMzblzfc3stusU9k1uhLnZSc
+	 dWj3/fQTW/EtWQODugSWKaxey0nZJ7xNhrLEu6xdUmjclKtSuXjXj0zbXCekzHrdvs58G
+	 4W6W/2mOjaE/4bdG2bnVH4yx4ErABYXX/mKvWI7gMjiZd1+2PVyvVo7zDMz+OgqWvQ/PR
+	 dNCE1DahniloYpmIcywMKsudpgtYVgVusoQRM+nDzkexCkZQ3RdRzz/vGOquYOu9jDdT7
+	 fyYvJAK9zh8vlj8L6u0l29wr8k0HHOdhj8ZQvkmXKsZSBqn8uqEJKDP3+uxxWtTE0ew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297650;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AXeSxvd9qMksSfJI8T49XeF3vZNh7xRKq7Jrdsrd+Nk=;
+	b=4XG7bHxDN3e0lsu4Rb143FX3s8LbTXPKnBDjOdT/ne2pYxz8133BDUq5fBtRQT8yjOcD
+	 R76W+JNcTqYPe1oOSNE9k6nHLCdM0XETT/a8mMZYq5O7ce/7dWj6a16MIJWVHO2P28wU+
+	 fi5zyLll10qwmZ6hCJDwl6hUn0b8rFTX0CpXCbaZDOYHbdqS3vnGsvWPz5nEyghi/dNcu
+	 R05lfrJ1z71LkwFYIStrkWlevJWpLosEEsaqzs4KcYZip6MNy8MP2dEgZsGIplw8tSypF
+	 HTsoq8vgyO7CORCGB99Zmn8iWCqWhzNuTIlQIdfyVq8HkXPUbjlscmwp5067fVGMGWw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sppd7xY7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F93C606A331;
-	Tue, 15 Dec 2026 01:20:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD9D8606A329;
+	Tue, 15 Dec 2026 01:20:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jOkFOpz+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2736C1F01565;
-	Tue, 15 Dec 2026 01:20:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sppd7xY7
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797297650;
+	b=hvZ8XStlYW07XWXZ7ngtRKqAv3nS38IqK8OiJFpjc95hxktit0l1o78i7KzbtWrAiJWR
+	 xjnYCHqmaOO6yRxspgX0MEuvsjRmSOMeuGdMv7fw2IPrWubOU3tg0ojW+6gwLs1oyOg23
+	 9vEmDAD0xGAR6P03+fWvJ/sYE+YJG0LBd56rUwbpM3SfAqcjq+RY8Fm76el9uZGf7CXwP
+	 eujmzq26Fi8U2SDXF6P+5r/4qT7xtn7M1ERmGJ2Kemwm8W06W1Cv8yOKL4/SJyAMdCdXv
+	 nnKthuCY+852V97mDiP5OeQ7KDLpn5g59IYBnLOJw5egI6E05dqB+KEJRBx5jy/7wUw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797297650;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=AXeSxvd9qMksSfJI8T49XeF3vZNh7xRKq7Jrdsrd+Nk=;
+	b=jKgMD3mYawuiZDEASAcujKHEzZquyIM6slZDxXmeXxr0InOTxJt3nm+eJoTlTaWOb5gm
+	 1qldSmzRDCqqV25ksI6lKeXgmfYvO3GbELpb74yCCgVAmVXU9PdIctx1mlGv6JvR2q9Gh
+	 WB/xAqAEwouhaqUkJ6o/5Hns398CaKC+RV4FF+zg8G2U3LUdkPMawqpB60ccDQ1j0QE+c
+	 Nq6holYdLpnPG8KJlLEtHmM3nqVU23eYwdtoAv1f+XFwhYpwRI6aVYzVlU6wW1Ftxqjt6
+	 0K29tBdX4EBtnYrYj8klBzZuY5tRDHkk1/v88gQYssUt2cH/1RZpQLBNHW703QJkcvg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9C2BE1F01566;
+	Tue, 15 Dec 2026 01:20:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797297610;
-	bh=RRemq4b454LKoyrVu9PCVCl7o107/mawypjNRl7dwM8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=jOkFOpz+tnvh+ThBhkp8gj5u+zOQm4Gss4Zfc1nhFeg6nqqTIqo+ZyLW9KBivIfc6
-	 6Fy+cDAx3sF84OkHYlXFXpFBmtcLZdE8ptf2JuHOQCUSFK5G5JVK70IecclECZvJNs
-	 FNqi5LNP+oJelYYsmJmixLQKIIhSQIqTTEDRijFI3OATc+HqZ/0LYxux9P5OVkk7kC
-	 xGz2Bcw8eCAhOxk5dz1Xeb6dk1dAFm4Wfl38cXsGR4bifUen770R6lmwtmbvoZlFa8
-	 oGo68KKvrQIR5Yf6l93JLcy8v9knxYvjEKFtoCUfz7F1BUJY8FeuDrooSXlxm7x6Xc
-	 KSjgSyzH3q62g==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA503805DAD;
-	Tue, 15 Dec 2026 01:20:10 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797297650;
+	bh=AXeSxvd9qMksSfJI8T49XeF3vZNh7xRKq7Jrdsrd+Nk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Sppd7xY7VtnCH0cosDwlBjaUCXoSF2q1ev6V/ocKcTL2soLjw+dvao7ZljnEscexk
+	 p6qRhCArq65HpWp2wOMN4k+q3wifndc/hNPO8k2HyEMhAt3V0aJF2dUdjGkKDlKEUv
+	 9YCPshEd7VZyWGaItO5mYdzcX/1IuppBPzT1qP6F5Axsnlm3PAo9PE8goCtSzds0vA
+	 ZSHYuzB2RxNI6Mh32NPIJMy/kdLw3XZ87Bvw2jAlgdR9aTpSIvk+WVNHjWvwp/9ajj
+	 aS681FEzD5m1eBii5gydNGfqMD2jeTqrWosp7xxXgzkS+gwjEv4q8ERlB5LiVFq0Si
+	 y6SfqYry7GOyg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2812953EEE;
+	Tue, 15 Dec 2026 01:20:49 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Date: Tue, 15 Dec 2026 02:20:37 +0100
+Subject: [PATCH v2 2/2] ceph: hold the session reference until its last use
+ in check_new_map()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,63 +83,143 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/9] mptcp: misc fixes for v7.4-rc8
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179729760890.3778592.2981695070424103942.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 01:20:08 +0000
-References: 
- <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
-In-Reply-To: 
- <20261209-net-mptcp-misc-fixes-7-4-rc8-v1-0-60e7d20d3bb6@kernel.org>
-To: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, fw@strlen.de, netdev@vger.kernel.org,
- mptcp@lists.linux.dev, mason@kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-b4-ceph-capfix-session-close-v2-2-b87824aad2be@clyso.com>
+References: <20261215-b4-ceph-capfix-session-close-v2-0-b87824aad2be@clyso.com>
+In-Reply-To: <20261215-b4-ceph-capfix-session-close-v2-0-b87824aad2be@clyso.com>
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797297646; l=4176;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=ZALD2YSZVoBJzZ4d1rga7E0qfcbBgpNrtUZ3wuyleY8=;
+ b=oJjX0zZyRr6e22QiZQofNZH/Rpt5eEKUKMRx33JsYVE9LZEfhXrESdJJyTMxG2KOyCMz4VQJd
+ qQ9EMRmORPAA2PBDwgvCcc6Qb1Ee6J+giAHd+0lwuEcU+z5sPoYOw/N
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
+Content-Transfer-Encoding: 7bit
 
-Hello:
+From: Xiubo Li <xiubo.li@clyso.com>
 
-This series was applied to netdev/net.git (main)
-by Willem de Bruijn <willemb@google.com>:
+check_new_map() drops mdsc->mutex to take a session's s_mutex when the
+MDS address changed, when it sends a reconnect, and when the MDS went
+active.  It takes a reference on the session first, but puts it right
+after retaking the locks and then goes on using the session: it closes
+its connection and moves it to RESTARTING, or kicks its flushing caps.
+A session reset or a SESSION_CLOSE can tear the session down and
+unregister it meanwhile.  The put can then drop the last reference,
+and the session is used after it is freed; or, if someone else still
+holds a reference, a session that was already torn down is moved from
+CLOSED back to RESTARTING.
 
-On Wed, 09 Dec 2026 13:28:46 +0100 you wrote:
-> Here are some unrelated fixes:
-> 
-> - Patch 1: in a memory shortage, retry pushing the data left unsent, not
->   to stall an idle connection. A fix for a fix introduced in v6.19 and
->   backported to v6.1.
-> 
-> - Patch 2: after a fallback to TCP, send a reset when closing with
->   unread data, as TCP does: the peer got a truncated stream, followed by
->   EOF. A fix for a fix introduced in v6.18 and backported to v6.1.
-> 
-> [...]
+Keep the reference until the session is no longer used, and after
+retaking the locks go on only if the session is still registered and
+not CLOSED.  A session that was torn down meanwhile is left alone: the
+teardown kicks the requests of that MDS itself.
 
-Here is the summary with links:
-  - [net,1/9] mptcp: arm the rtx timer if a push leaves data behind
-    https://git.kernel.org/netdev/net/c/29a4a1f948e9
-  - [net,2/9] mptcp: reset the subflow on abort after fallback
-    https://git.kernel.org/netdev/net/c/595c602643cd
-  - [net,3/9] mptcp: start close timeout on initial sf shutdown
-    https://git.kernel.org/netdev/net/c/7ec9d7df2f8c
-  - [net,4/9] mptcp: drop non-MP_JOIN cookie ACKs on PM listeners
-    https://git.kernel.org/netdev/net/c/7655122a008a
-  - [net,5/9] mptcp: close a subflow reset for a bad mapping
-    https://git.kernel.org/netdev/net/c/41cded202ca5
-  - [net,6/9] mptcp: send the infinite map in a single segment
-    https://git.kernel.org/netdev/net/c/b1be7850ce93
-  - [net,7/9] mptcp: do not fallback while old data is in flight
-    https://git.kernel.org/netdev/net/c/a153469511b7
-  - [net,8/9] mptcp: stop resending data to a peer that fell back
-    https://git.kernel.org/netdev/net/c/95c616c962fb
-  - [net,9/9] mptcp: don't resend data acked without MPTCP opts
-    https://git.kernel.org/netdev/net/c/2bf5f1f400fa
+Tested with a delay injected where check_new_map() has dropped
+mdsc->mutex for an MDS whose address changed (mds fail), and a manual
+session reset run in that window (KASAN + lockdep kernel, 2 active
+MDSs):
 
-You are awesome, thank you!
+  base and with the previous patch only:
+    session closed and unregistered when the locks are retaken,
+    then moved to RESTARTING ("now restarting, registered 0")
+  with this patch:
+    the torn-down session is skipped; reconnect goes to the new
+    session, file system usable, no KASAN/lockdep report
+
+The use-after-free itself did not show in these runs: another
+reference to the session was still held when check_new_map() put its
+own.
+
+Fixes: b52861897be8 ("ceph: add client reset state machine and session teardown")
+Cc: stable@vger.kernel.org
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
+---
+ fs/ceph/mds_client.c | 37 ++++++++++++++++++++++++++++++++-----
+ 1 file changed, 32 insertions(+), 5 deletions(-)
+
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index c0ce56cc6fa9..f5e034795be0 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -6028,6 +6028,20 @@ int ceph_mdsc_schedule_reset(struct ceph_mds_client *mdsc,
+ }
+ 
+ 
++/*
++ * Whether a session that was looked up before mdsc->mutex was dropped is
++ * still registered and has not been torn down meanwhile.
++ *
++ * called under mdsc->mutex.
++ */
++static bool __session_is_live(struct ceph_mds_client *mdsc,
++			      struct ceph_mds_session *s)
++{
++	return s->s_mds < mdsc->max_sessions &&
++	       mdsc->sessions[s->s_mds] == s &&
++	       s->s_state != CEPH_MDS_SESSION_CLOSED;
++}
++
+ /*
+  * compare old and new mdsmaps, kicking requests
+  * and closing out old connections as necessary
+@@ -6094,10 +6108,16 @@ static void check_new_map(struct ceph_mds_client *mdsc,
+ 			mutex_unlock(&mdsc->mutex);
+ 			mutex_lock(&s->s_mutex);
+ 			mutex_lock(&mdsc->mutex);
+-			ceph_put_mds_session(s);
++			if (!__session_is_live(mdsc, s)) {
++				/* torn down while mdsc->mutex was dropped */
++				mutex_unlock(&s->s_mutex);
++				ceph_put_mds_session(s);
++				continue;
++			}
+ 			ceph_con_close(&s->s_con);
+-			mutex_unlock(&s->s_mutex);
+ 			s->s_state = CEPH_MDS_SESSION_RESTARTING;
++			mutex_unlock(&s->s_mutex);
++			ceph_put_mds_session(s);
+ 		} else if (oldstate == newstate) {
+ 			continue;  /* nothing new with this mds */
+ 		}
+@@ -6118,6 +6138,11 @@ static void check_new_map(struct ceph_mds_client *mdsc,
+ 					       "mds%d reconnect failed: %d\n",
+ 					       i, rc);
+ 			mutex_lock(&mdsc->mutex);
++			if (!__session_is_live(mdsc, s)) {
++				/* torn down while mdsc->mutex was dropped */
++				ceph_put_mds_session(s);
++				continue;
++			}
+ 			ceph_put_mds_session(s);
+ 		}
+ 
+@@ -6135,10 +6160,12 @@ static void check_new_map(struct ceph_mds_client *mdsc,
+ 			mutex_unlock(&mdsc->mutex);
+ 			mutex_lock(&s->s_mutex);
+ 			mutex_lock(&mdsc->mutex);
+-			ceph_put_mds_session(s);
+-			ceph_kick_flushing_caps(mdsc, s);
+-			wake_up_session_caps(s, RECONNECT);
++			if (__session_is_live(mdsc, s)) {
++				ceph_kick_flushing_caps(mdsc, s);
++				wake_up_session_caps(s, RECONNECT);
++			}
+ 			mutex_unlock(&s->s_mutex);
++			ceph_put_mds_session(s);
+ 		}
+ 	}
+ 
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+2.53.0
 
 
