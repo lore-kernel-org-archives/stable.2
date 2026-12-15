@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347058;
-	b=qPrF05fsA3KYLvp6PxYN/MmAq6hwv+Lc5oc8Ugzn/CKzw7KaY+RP9e5rV+MvmDpaBP0v
-	 g3xHO2P1oXEBQKq4MLUZG09nGN+E/Ck00Wa7OjEnHAwPvPJjIKu6+gfVkHXGVjGN1XQPy
-	 x7RzE5vFK/5bVrQsMvCCb2TYBXrkh8EzN8Md1iw92AEQqXD/9Xbj6pN9/5C7T2vR+FaV+
-	 O+paERSRQF13+0bBxfKp0QV9LEH2CnwnrXSXs+lASmk/FusaRyBn5zNy/uZAAlSJFdbE2
-	 KUdZaIpxEKNidVblVC6zyJcOxwg5IpKO5DMFMiCA78xnQ+RvB4xoO5Jc9iuXelvHJhQ==
+	t=1797347061;
+	b=yen+eDccLFQsI0Kc3g/o34P8kHmJRmwpoVxpYWbUldjjLwNNYpoOjAUM232aEppqsHWp
+	 Lj0rCarSSIv23y3E7JcO7gNFfA0e+9T0TyB8xtdJAgMnPyc3CtpZRiGzqfCEJ0ooP6PEg
+	 gdgLG3KD8Xc9cCbX0jkjuADs+TjvcgzUR++anqrmdWwU59VWDIyZ/fvE5RZNBtjnX8b6W
+	 2+QvhknVLUUhtWe4mz2sDswyszI4sGVbnTR9RhwSafUL2N6WO1yetpKeVyyl1JCuN0Zuk
+	 xyUrH1eG3IXkKL7dRG6NFV1/QzDuq2T+NjkFKzw+SdQ3q0nbOA6GUe7QoKileWej5Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347058;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347061;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=otFuOWfPmZ5/JIenpSd2D7s28quCbDqSkvQ7Ab9J0Eo=;
-	b=gfsdbiq4kVkvI3yKw/FDQOL4s99mdW6ruWinkpPbbtAwFeQ4+GFeNQq4S5gXsC0U63Ib
-	 KgOJLeyGDLt+LTbAgB2XAp/hDRFA4wUyr4Z2OCq+4Do1GyCebgT+R/pezTSlOZUT/wPvT
-	 bX3lytDrBpCZ7xs9sBo/7r8hbkowB0VfTE5hg0XXUW1NKWewjVJNJ4nApdjnjXOppB47q
-	 tZJN0P0YGFaqIKv30GGHY1tdgjNGgMpQB+Jo7zYtHRUCehSSpClYnA4uzDMVG0Tc75V/D
-	 n3mBep4iPTmgiBizIlAbRMF9IjYIdN2ktTJ/a6ROsPFp9ZZLc6cfHB6Lgr5vNsNPy1A==
+	bh=lJQO9+gadRK0xqPKzK+OUzdtLQalsiuXsNVBmp6Frt0=;
+	b=QMBOUkmXEDNhU49NDB1MovsYKQZdsTLelnjlEVRp+yhor69ttqwViMeiF9UGnDHLXMzq
+	 3k8+0VKhZ9ciZpOFQwdLvcpSPGcKcy6HCJEfzsj/7FnCCBEj3ipsMexybpz2aF+7w9aQc
+	 CpepV5x3d5KfBX4F44T5BHnU9LUjcCFk+E7QTULS1uGoMzbHMF+ncWxvJUo8dFyOeudJm
+	 58qLW2K86Sp39uZ3iccHz4W/ZoKGE1tnQiHS0XFlCZ9pylTAAJihZ8SWzs3Y0SshehtGK
+	 zKzFrE01uTg/WH0XtCKv8XcS87rTqndIiPjzKuf//kr2ipMzD0X3hy4/kRjNcaUafgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qshzt68U;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bK1io4WJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4295D606A33B
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFBB5606A33B
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qshzt68U
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77D551F01565;
-	Tue, 15 Dec 2026 15:04:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bK1io4WJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4107F1F00936;
+	Tue, 15 Dec 2026 15:04:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797347058;
-	bh=otFuOWfPmZ5/JIenpSd2D7s28quCbDqSkvQ7Ab9J0Eo=;
+	s=korg; t=1797347060;
+	bh=lJQO9+gadRK0xqPKzK+OUzdtLQalsiuXsNVBmp6Frt0=;
 	h=Subject:To:Cc:From:Date;
-	b=qshzt68UNt34Nloud11D4/YSfOtSUEbcZZaeFZHr1/+20mF0tedM/HB+tpr+grZOG
-	 XJxs6e5sewALmQtTa7JtL0MROw9z4dnB8EWrM00y1Q9z92pOkQLL68ZlNwXdTSvOhn
-	 7WsPIYx4mdtMzt6gvTX6QMKxWdrs3r+xs2xZeV6k=
-Subject: FAILED: patch "[PATCH] drm/i915/dp: Fix source PHY updates for UHBR links with" failed to apply to 6.12-stable tree
+	b=bK1io4WJZPgGYNx8f6B218+9cysX2peGLs6mVMCcIPgVOqZo6x0Dv2hHvIW8azycp
+	 tEQhQcyeH3VwLsvwNRaLDB/ZE7wqeZolxT0MPUO5zVsDMUuPnblW9MMHSNWqFr2BSL
+	 JSS65Drv94cp5FSdDGosByQlz1vxyZDjK8MzU190=
+Subject: FAILED: patch "[PATCH] drm/i915/dp: Fix source PHY updates for UHBR links with" failed to apply to 6.1-stable tree
 To: freswa@archlinux.org,imre.deak@intel.com,joonas.lahtinen@linux.intel.com,ron@fnal.gov
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:55:28 +0100
-Message-ID: <2026121527-sweep-chivalry-6835@gregkh>
+Date: Tue, 15 Dec 2026 15:55:29 +0100
+Message-ID: <2026121529-mushiness-antarctic-fb51@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x c68fd850e226fc93a41d92cdf8dcc397766cc079
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121527-sweep-chivalry-6835@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121529-mushiness-antarctic-fb51@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
