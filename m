@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340187;
-	b=5Fupv98bCSgwk3U/ubzwVWf2SWSc5Bg7hrLzLaMxXPJ+RsUmYn5Taef+SyDkeq9NAZ1u
-	 LIn2VT0LSz6mIAbCnzoIOqI2YUh9V2jR0TgKsW0+JL21dzkITUz727KG9pAR+h1MhoCfe
-	 oxI/JhSRi0q/SUZShBoRmROf7s1FSt82U8URNgAUqKKE7UC1iqgFScy7AsEo7pUxl4Qf0
-	 m+0/eczijGz7EzTRsY1jUcvS0S14aXLH2YyroKYXU6krRdYmN89C2icTPcU44MxnLmpmX
-	 P7XZj5Xxlr5zTktnXYYX5VF2f3QJQ+xW4gzXFTB3s1hWrFj5T/AgSTR9b6KKOty8riw==
+	t=1797340191;
+	b=jzuHRJKOgk5c6ZCaaySweyCdmsTiRgBvhXp63Ca8JYNFaww446EUdWJIGuBhpDve1MN4
+	 gt2/zj12WerxMfsyMrgwuAMNAjysLLIMW7DBc4exZU9hXZ78rYevCWD+3sndTH+Ro6s6o
+	 NwKgMSk0tqxhbt0YxvLYKgfleVuSc9Fs83+GSk+7ez3AJvgjlOTpaxMW06+We3isNkrBy
+	 NjMuhJEx+OIOxPdHIw1ycbqr2d9prfVi0tH3brHFn7oIkI0KHG73oib864cGPtY0lYYAx
+	 aoSJPIke71+3r/KT6Na+v+c+RaG8N9pvJT0JTysJ8L+fwRlCB3xzZP/P1veyanxgzUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340191;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=wyJuHfrqqASW0kW+JE/F59yyxtedufZUc+VZju0aw1Y=;
-	b=hGl2XqFQ7azy7hq2sv2V061ufxt0cZIUFmjd7wdQoiX1veDo4s58Qyd4dovNnua6PqNm
-	 Iau3UniXDb0w6lYagjqcdegyrSPB0HDGocfB0fYasJWH4GGcYZk/XRAIuyzZ5qoCvwdVw
-	 /UaYQPxACCaQQb/m3QbYR48vmgwFbLRGmCjMumLbXlhDURr7JqjrMixife8p1s2ekve8R
-	 cbJB4hVpMePkLfu1haUv59b4TPOwe/CoLY5SlnxWexIL8HBgMJ1sJVlArxjN4src3tB9J
-	 KWZ21szuGJe6iEf1xuruDKoB0kM3CJkiXtvZ5CPlslvlfDbA6E2XpK9Z8Gb0Pipa19g==
+	bh=5xHR/yDCJ4+KAqo9BcTtuNxmUywqTXbvMOEgMcBFE3Y=;
+	b=TRBYmEW9FWRU1ffhVm47rkfqgbJKTHEMiJb1pOYLnsDk3gCLO7nkK6ANPNVkVH2GCUdv
+	 kLGCkOtwfnxvdv1P0nJ2fC1/dlAsAmwSi3QAjoO1p+OIvsacFA81Ys0fZrcMmPrin9jYV
+	 QS9E8bOkd8eHKIsgVqwy1lqPPW3p2RaikyEh48970+uCBD3Kj8O366ruGW9ZPkV7NDZaM
+	 VNBJ5GoNeTIIpDHGLilXHVZTuLwtSC4sAgFpi2fTOYKICzRnQM7Bt7A+sYxB7GgP2bHC5
+	 l0XQmUpGXd9Dr5/bfcOoCgwjgWnufR/V01X9VlYrpKYRkwjyv9TPmnOoUbBYS0lLKDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q6fRlB0h;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hy+qpOzc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9207606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:09:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F536606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:09:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Q6fRlB0h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E8011F00936;
-	Tue, 15 Dec 2026 13:09:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Hy+qpOzc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8C41F01565;
+	Tue, 15 Dec 2026 13:09:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340187;
-	bh=wyJuHfrqqASW0kW+JE/F59yyxtedufZUc+VZju0aw1Y=;
+	s=korg; t=1797340191;
+	bh=5xHR/yDCJ4+KAqo9BcTtuNxmUywqTXbvMOEgMcBFE3Y=;
 	h=Subject:To:Cc:From:Date;
-	b=Q6fRlB0hkz59r0iIL4TgVdDFASTnkNAuJjobS76JHL80UvYiT/if+Gx0v2Mk6ihkA
-	 T+pcwyXVRCaMSkBojMZllAWlEFT2lplqS8Zu7MGZHRwdFumisPZs3Vwy8nGx2V0tZF
-	 9++1mKGE4Mdw2SP5c31WlMcrci0atW46bzJDQ4dM=
-Subject: FAILED: patch "[PATCH] btrfs: don't wait for ordered extents in nowait buffered" failed to apply to 6.12-stable tree
+	b=Hy+qpOzc0dt7Mu1IlhrHERTKTpkpJzrMV5VOKu0YFWsjaPX9A9iYHzdbz1N2l0lCd
+	 JQm2+h4DgDqev5B9oU9qjYsGCtLL7IJE4qzQvcQFJHqZ8px7HyWslCuYq+KBJeEZtz
+	 37MZ5U6Zx8aA0xgNYSva4RXvZSms/1wsOO76+xJc=
+Subject: FAILED: patch "[PATCH] btrfs: don't wait for ordered extents in nowait buffered" failed to apply to 6.1-stable tree
 To: joseph.qi@linux.alibaba.com,dsterba@suse.com,fdmanana@suse.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 13:56:58 +0100
-Message-ID: <2026121558-untangled-jailer-41f0@gregkh>
+Date: Tue, 15 Dec 2026 13:57:00 +0100
+Message-ID: <2026121500-upper-primal-1be9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 0dbdb81da6fb510c0ea24c6e19d65f24e9e8a21e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121558-untangled-jailer-41f0@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121500-upper-primal-1be9@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
