@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347142;
-	b=GvQgh6NC1urmXfpQTVd0QL3JrULoFA+za3hUjXx0rvsGsl+YrxOqkYWH1/F1oFOxSyKt
-	 hZbBH+rAZ0H31wuCoGfu2PL6XOrXsF2viP2dYxtPBLuP656vyfdON8g9+UW7boeNpgTlm
-	 AmrY9Mkq32bsPVO98yWZ9mFL7Ujc3FQ1Xe971R4VqxxqUfaS8pXt1N7xaNuqSYIrusAK3
-	 OvNCFCIZOh2+FP7TneLJeEZUcukPMVmnt7lf/tcN6y1U/wuQyf0XOZ6SuDYG74LVYy6DH
-	 SIMLaXNXuAJOMYASTIaFTExxB/oqcJE6NiO8yoIm6ddClMGyUEy/ckql/bS4WcdYifg==
+	t=1797347148;
+	b=dfAPUyu1JICONOs+BtTpPThB0HALdzSSH89SheFS7r+QQML9KxPrAZ1qRWfcrpX/H8Aj
+	 jppW37PtF0lh9N6s58HtoroPncxAt/LofmY9vK94juvGb+XRvs2tskG1YSBPEYXf/Mg6p
+	 jBYGTz6meXBlwjVZoZSQxKsBMjdlrNx0pCFLKc2VK/iectVC1wdlrat9iIAjIbhF6WGfI
+	 QCRFjzB1foz0EzDeESRZbRDIvXqkqGYWzbki8Q188NQ+9evq4CV09xuevVJ1p2jEQ9A/+
+	 mCrFDx9ryUVxkUoRBUbK2WgBeKcr9RfYo1jn7EAMEHO/Ki/tGJ/xFsQ46m5k6JMVF3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347142;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+ih+7Bsnyu4slMEbB/wy3mW5jRFQbEAeRRU3LrfrjBE=;
-	b=XnNuyDn/hG89XxwT74ht/KekCasGb7haVBQL0lUbECKwR+Neu8jix88gQwEIFWCk6FSh
-	 2KEhnZyM5eZMfryDtIUCfOmMOSlu+6OTPsHgnFyVN9j25Nxf0sN3OBAkNcKvI1R3+MrDs
-	 jiE56wD72Fe51VSwMEdYqopRbARf8wYZVCz2yeEGgiYeMTDK8Dnqv4a3jjD6zK7lyrIZN
-	 MFBc2XBwgzh6jVyT1TzCMaJgiS7fMs6tgyo54Yvh00pP1mi+j3jtEo1Vf4SD0zK6Cf2fJ
-	 4XivPmhev1+qB+iMzYIqO3v6B/W88MRv0NxgfysrV8TqS+GOF16v5D7jJYBXmORQDbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347148;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=D1wgLA6526dLoYeu5FYo4mt2rmoTbAmvvj+WKsLWchI=;
+	b=0KSiFpoOB/ZS4jP3YrMbJA3MQcIuK6mX+aBm87GlfNaB8EuaUrD78RIiGQmvjboZBvh+
+	 ymSgcg5turQtCaUt6uSTZw+7v0EcwWXO+wJqeMPqD/bkdHmzqPcSfxgXnh2rYxvxSSaYW
+	 Rohbluzdpwq75P92xNi1STifenKOVg7VnDFrl5ATwNH7ZAeWmAA3DOuKK7PTjoPkFl3qM
+	 fcybx3XOhshwyk37OL7X0k6NuJvZpQ5UMt2F8gENytlPOm1WHRuVaHSNi78YCvpTvK/LT
+	 kAWxzVmOquSC9TWgdIbEPuw+ZD8iPm/SUlOmh8fJ9MD7tgq2XnWXzsMb1yIThJultiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HohlRzXJ;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EFEB606A339;
-	Tue, 15 Dec 2026 15:05:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EFEB606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUAFj16a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C72606A338
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:05:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HohlRzXJ
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E18691476;
-	Tue, 15 Dec 2026 07:05:37 -0800 (PST)
-Received: from e123648.arm.com (unknown [10.57.22.48])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 284693F632;
-	Tue, 15 Dec 2026 07:05:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797347140; bh=xHmt3my7RCkqUpX4bQQZr8fT+6oqKLKrQTLyEaOzBX8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=HohlRzXJ7KIzzHSK2tTfiLBdh1DvBkidDjnh9n7KpQrBvnzc+96Fc0oiLoTCfOu9D
-	 E+ITsqJI62OFqfXS7UTPxoHmRDu9BwNj4fg+HJdLRuMcECjM+zyLtuLr3OevhiJb+1
-	 5IHL6gCS7HQQqsk+yJSRUy28m/SStqxX3XO+6lkM=
-From: Lukasz Luba <lukasz.luba@arm.com>
-To: rafael@kernel.org,
-	mingo@redhat.com,
-	peterz@infradead.org,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org
-Cc: dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] sched/fair: Use one EM table per performance domain in EAS
-Date: Tue, 15 Dec 2026 15:05:28 +0000
-Message-Id: <20261215150529.304774-2-lukasz.luba@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261215150529.304774-1-lukasz.luba@arm.com>
-References: <20261215150529.304774-1-lukasz.luba@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EUAFj16a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E72B51F01566;
+	Tue, 15 Dec 2026 15:05:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797347148;
+	bh=D1wgLA6526dLoYeu5FYo4mt2rmoTbAmvvj+WKsLWchI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EUAFj16aZG36FMVtmuYWLjXnt/RCuKzJQYrR5k9IMOmbm9qzf/rx5xSR9MaWdhF/N
+	 aHuBg+YZz9PXPhoSdrujYz6G10Y3fSD4KA3YyHbAKqDhsJvOeLybVJitrIvhkfuz3d
+	 7wbZu5qe5nG/HqELquyZF+Pa0O8IMQO3aiMi/13+mUbE6pUBXAIjbkPm8L8NsOLrUs
+	 JP1yz14vub62iS1VoKLRhW+Od/AKMk7oxkKFFCl7BTk8V7tml1zxkL9fKNvD6um47i
+	 nnSDqJRNi7dVotzP+RG1P74a6ryF/pGRIFZxXlgfLmjgX5WFKKPsXjH02xv5ZiY9kN
+	 iTBwjFk5vrwPQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Lukas Czerner <lukas@czerner.cz>,
+	Theodore Ts'o <tytso@mit.edu>,
+	stable@kernel.org,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] ext4: free fast commit replay state on failed mounts
+Date: Tue, 15 Dec 2026 10:05:46 -0500
+Message-ID: <20261215150520.3511026-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121541-neurosis-tingly-7d3f@gregkh>
+References: <2026121541-neurosis-tingly-7d3f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,182 +62,63 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Energy Aware Scheduling (EAS) estimates the energy cost of placing a
-waking task on a CPU by comparing the energy of the performance domain
-(PD) with and without the task.
+From: Lukas Czerner <lukas@czerner.cz>
 
-Each call to em_cpu_energy() looks up the Energy Model (EM) table
-independently. RCU keeps the table alive, but a concurrent EM update
-can replace it between the baseline and candidate estimates.
+[ Upstream commit f62b22b69aefa031ab65b46794a64e448edaa9ae ]
 
-If the update lowers the cost of a performance state, the estimated
-energy with the task can fall below the baseline without the task.
-find_energy_efficient_cpu() interprets this as a change in CPU
-utilization and stops evaluating candidates.
+ext4_fc_replay_cleanup() is only ever called on the success path of
+__ext4_fill_super(). Fast commit replay runs from jbd2_journal_load(),
+so a mount that fails after that point leaks the fc_regions and
+fc_modified_inodes allocated during replay.
 
-Use em_perf_state_from_pd_all() in find_energy_efficient_cpu() to
-look up the EM table once per PD. Pass the same table through
-compute_energy() to em_cpu_energy() for the baseline and all candidate
-placements in that PD. The existing RCU read-side critical section in
-the wakeup path keeps the table valid throughout the comparison.
+Call ext4_fc_replay_cleanup() from the failed_mount3a error path, which
+every failure after jbd2_journal_load() goes through. Do it after
+draining deferred EA inode iputs, so evictions still run with
+EXT4_FC_REPLAY set. On paths where no replay happened both are NULL so
+this would be a no-op.
 
-Fixes: 977230d5d503 ("PM: EM: Introduce em_dev_update_perf_domain() for EM updates")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
+Failures after the success path ext4_fc_replay_cleanup() call fall
+through failed_mount3a as well, so set both pointers to NULL after
+freeing them to avoid a double free.
+
+Fixes: 8016e29f4362 ("ext4: fast commit recovery path")
+Signed-off-by: Lukas Czerner <lukas@czerner.cz>
+Link: https://patch.msgid.link/20261024104407.1037354-1-lukas@czerner.cz
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Cc: stable@kernel.org
+[ sashal: Adjusted context at failed_mount3a due to the missing flush_delayed_work() call. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/energy_model.h | 43 +++++++++++++++++++++++++++++++-----
- kernel/sched/fair.c          | 20 +++++++++++------
- 2 files changed, 50 insertions(+), 13 deletions(-)
+ fs/ext4/fast_commit.c | 2 ++
+ fs/ext4/super.c       | 1 +
+ 2 files changed, 3 insertions(+)
 
-diff --git a/include/linux/energy_model.h b/include/linux/energy_model.h
-index c909a8ba22e8..e7117b617dac 100644
---- a/include/linux/energy_model.h
-+++ b/include/linux/energy_model.h
-@@ -224,10 +224,38 @@ em_pd_get_efficient_state(struct em_perf_state *table,
- 	return max_ps;
+diff --git a/fs/ext4/fast_commit.c b/fs/ext4/fast_commit.c
+index c8b8e90f24b06..de848695a0003 100644
+--- a/fs/ext4/fast_commit.c
++++ b/fs/ext4/fast_commit.c
+@@ -2036,7 +2036,9 @@ void ext4_fc_replay_cleanup(struct super_block *sb)
+ 
+ 	sbi->s_mount_state &= ~EXT4_FC_REPLAY;
+ 	kfree(sbi->s_fc_replay_state.fc_regions);
++	sbi->s_fc_replay_state.fc_regions = NULL;
+ 	kfree(sbi->s_fc_replay_state.fc_modified_inodes);
++	sbi->s_fc_replay_state.fc_modified_inodes = NULL;
  }
  
-+/**
-+ * em_perf_state_from_pd_all() - Get the performance states of a PD
-+ * @pd: Performance domain for which the states are requested
-+ *
-+ * Similar to em_perf_state_from_pd(), but accepts any RCU read-side
-+ * critical section. An explicit rcu_read_lock() is not required when
-+ * preemption or interrupts are already disabled, as in the scheduler
-+ * wakeup path.
-+ * This function must be used only for CPU devices. There is no validation.
-+ * It is called from the scheduler code quite frequently.
-+ *
-+ * The caller must remain in the RCU read-side critical section for
-+ * the entire duration of the performance states table access.
-+ *
-+ * Return: A pointer to the array of performance states of @pd.
-+ */
-+static inline struct em_perf_state *
-+em_perf_state_from_pd_all(struct em_perf_domain *pd)
-+{
-+	struct em_perf_table *table;
-+
-+	lockdep_assert(rcu_read_lock_any_held());
-+
-+	table = rcu_dereference_all(pd->em_table);
-+	return table->state;
-+}
-+
- /**
-  * em_cpu_energy() - Estimates the energy consumed by the CPUs of a
-  *		performance domain
-  * @pd		: performance domain for which energy has to be estimated
-+ * @table	: pointer to the performance states table
-  * @max_util	: highest utilization among CPUs of the domain
-  * @sum_util	: sum of the utilization of all CPUs in the domain
-  * @allowed_cpu_cap	: maximum allowed CPU capacity for the @pd, which
-@@ -241,15 +269,13 @@ em_pd_get_efficient_state(struct em_perf_state *table,
-  * a capacity state satisfying the max utilization of the domain.
-  */
- static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
-+				struct em_perf_state *table,
- 				unsigned long max_util, unsigned long sum_util,
- 				unsigned long allowed_cpu_cap)
- {
--	struct em_perf_table *em_table;
- 	struct em_perf_state *ps;
- 	int i;
- 
--	lockdep_assert(rcu_read_lock_any_held());
--
- 	if (!sum_util)
- 		return 0;
- 
-@@ -267,9 +293,8 @@ static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
- 	 * Find the lowest performance state of the Energy Model above the
- 	 * requested performance.
- 	 */
--	em_table = rcu_dereference_all(pd->em_table);
--	i = em_pd_get_efficient_state(em_table->state, pd, max_util);
--	ps = &em_table->state[i];
-+	i = em_pd_get_efficient_state(table, pd, max_util);
-+	ps = &table[i];
- 
- 	/*
- 	 * The performance (capacity) of a CPU in the domain at the performance
-@@ -375,7 +400,13 @@ static inline struct em_perf_domain *em_pd_get(struct device *dev)
- {
- 	return NULL;
- }
-+static inline struct em_perf_state *
-+em_perf_state_from_pd_all(struct em_perf_domain *pd)
-+{
-+	return NULL;
-+}
- static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
-+			struct em_perf_state *table,
- 			unsigned long max_util, unsigned long sum_util,
- 			unsigned long allowed_cpu_cap)
- {
-diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-index ea90e0c3d0ce..40e0629e9075 100644
---- a/kernel/sched/fair.c
-+++ b/kernel/sched/fair.c
-@@ -9755,7 +9755,8 @@ eenv_pd_max_util(struct energy_env *eenv, struct cpumask *pd_cpus,
-  */
- static inline unsigned long
- compute_energy(struct energy_env *eenv, struct perf_domain *pd,
--	       struct cpumask *pd_cpus, struct task_struct *p, int dst_cpu)
-+	       struct em_perf_state *table, struct cpumask *pd_cpus,
-+	       struct task_struct *p, int dst_cpu)
- {
- 	unsigned long max_util = eenv_pd_max_util(eenv, pd_cpus, p, dst_cpu);
- 	unsigned long busy_time = eenv->pd_busy_time;
-@@ -9764,7 +9765,8 @@ compute_energy(struct energy_env *eenv, struct perf_domain *pd,
- 	if (dst_cpu >= 0)
- 		busy_time = min(eenv->pd_cap, busy_time + eenv->task_busy_time);
- 
--	energy = em_cpu_energy(pd->em_pd, max_util, busy_time, eenv->cpu_cap);
-+	energy = em_cpu_energy(pd->em_pd, table, max_util, busy_time,
-+			       eenv->cpu_cap);
- 
- 	trace_sched_compute_energy_tp(p, dst_cpu, energy, max_util, busy_time);
- 
-@@ -9853,6 +9855,7 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
- 		long prev_spare_cap = -1, max_spare_cap = -1;
- 		unsigned long rq_util_min, rq_util_max;
- 		unsigned long cur_delta, base_energy;
-+		struct em_perf_state *em_table;
- 		int max_spare_cap_cpu = -1;
- 		int fits, max_fits = -1;
- 
-@@ -9929,13 +9932,16 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
- 			continue;
- 
- 		eenv_pd_busy_time(&eenv, cpus, p);
-+
-+		/* Get snapshot of EM table data for computing energy */
-+		em_table = em_perf_state_from_pd_all(pd->em_pd);
- 		/* Compute the 'base' energy of the pd, without @p */
--		base_energy = compute_energy(&eenv, pd, cpus, p, -1);
-+		base_energy = compute_energy(&eenv, pd, em_table, cpus, p, -1);
- 
- 		/* Evaluate the energy impact of using prev_cpu. */
- 		if (prev_spare_cap > -1) {
--			prev_delta = compute_energy(&eenv, pd, cpus, p,
--						    prev_cpu);
-+			prev_delta = compute_energy(&eenv, pd, em_table, cpus,
-+						    p, prev_cpu);
- 			/* CPU utilization has changed */
- 			if (prev_delta < base_energy)
- 				return target;
-@@ -9958,8 +9964,8 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
- 			    (cpu_actual_cap <= best_actual_cap))
- 				continue;
- 
--			cur_delta = compute_energy(&eenv, pd, cpus, p,
--						   max_spare_cap_cpu);
-+			cur_delta = compute_energy(&eenv, pd, em_table, cpus,
-+						   p, max_spare_cap_cpu);
- 			/* CPU utilization has changed */
- 			if (cur_delta < base_energy)
- 				return target;
+ static bool ext4_fc_value_len_isvalid(struct ext4_sb_info *sbi,
+diff --git a/fs/ext4/super.c b/fs/ext4/super.c
+index a43a66d7f41c0..4125dfcc3ed12 100644
+--- a/fs/ext4/super.c
++++ b/fs/ext4/super.c
+@@ -5675,6 +5675,7 @@ failed_mount8: __maybe_unused
+ 		ext4_journal_destroy(sbi, sbi->s_journal);
+ 	}
+ failed_mount3a:
++	ext4_fc_replay_cleanup(sb);
+ 	ext4_es_unregister_shrinker(sbi);
+ 	ext4_es_destroy_stats(sbi);
+ failed_mount3:
 -- 
-2.34.1
+2.53.0
 
