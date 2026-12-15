@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797367740;
-	b=NoUOjGFBOo+k7TIalCoLRaFCsbCdzVhVEmUUApWlovihovRnkRTC4MtuxtQNihEQplHA
-	 mG3Mye5IMmjlq+YXWt2kC/QCVbUN00MaASZ3mpnA0kRdpSKky+xMog6qz2xDUqAgjSy10
-	 wBDYVNL5FBylTXzgbNOM5m80QB+f5NRIDzJofbKVyqNlSDWrhu9+Nm3XwLptJbIjqT8jR
-	 +XglfQLOEAqj1aIGSFpI9nonIO6AZHK1ndE7DO+3XKOQbBQfIjPW2l6K0jjuzajQmKv+F
-	 tJL9R4Io1wiq/jyMn5O5cK3cxh3Wq5zfS4x5R4TL78jT36Z2QYiOdHdaIUFrubIBTlw==
+	t=1797367764;
+	b=AMq8UPElVRoC2aABrekO5VYebPhFLwCV/+TG1Qsmf8vN3SBjrtOqnEPnj5GaA/wyqxq4
+	 zA3ZZuoqc4uXXm6e933paCspT5SvC/AOEEST0k2ysxfBW2W5+I9/9fEHRlxtwpodh9bfn
+	 AlAV0JWTwEj/eOQRzCT7TiNwLaEFD7x+NqVUmYWrXNy1EEZRUWGOyREUoZH74S0BNtfyb
+	 aep8l56yMKqULxYdQKL0gR7YLTT04Qf7mCAcsif5TAqlyMbpd3mBEUn2ztR2OfRWypAtG
+	 IN5dYtVJOrIfwWkIcsuTDr7/DN2aVRN+anIYwX+MJU2TXdSA0mM7UEttszr2cKX3hSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797367764;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7xJXaIWKkwWAYrMe2vg3MHae3KzjuGHPnUTV0sB7S8M=;
-	b=bsvu/BD/Q5mQ2TDz6t6faGIOjTvdj1S/GDtBElpOUISs7Uqz6/ZnXaDjpJjYGyHgSM1+
-	 V5TJVtI3mF9GYXUJBnwO8GtzNfFpl1KIeYdTipdFZqq2cbtmUkR/KqPAKB5MeA50GMPeh
-	 KAnshXis6ZJBVREOTYgEaOA/ciQQDI2tnTP4tljLREpU8pCTid8/ABvbmcUsgG9c+4D/Y
-	 +iSscU9LXS35bEXvPW9FVJTp6ALNxIeiD73P29MeyuqiQQLHajtveEcQ4iLj+rm8fcScg
-	 bkJWLJQ7H8kAvXRFjoiM0CO6RPQcfZA+f9scnCl1ueKULbMeIHst5h/JldmE9cwp6JA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=NGHiyN6LWvWwM0w/D1BP13Xomjv5Cf976STJfznp9QU=;
+	b=rGuXq8RU0V32/d6ZlecvA/+H1Y+5IhhUN1ZOGeHzIDVYR+MAMRBhls943Hs7mHWQoBAB
+	 HFkgtxjyKWRn5Cbm+HJv/apGWM37Vc6FDCx0n9nfiNV6dyhaY7xnvD0hms3fG1svcpq02
+	 +wFq1mWGT0eYWPbFs9rHz9AiP0NiPaDe6W78I0NQujoDtdPwK9froFwzyf2y1yIqvnML7
+	 cGtsld5X3JOQvmvXimBT7itVFD5LXpALDtyCzWWDXhANSb341sTnAfAaRZzxu0dzScLMX
+	 6/CntTocbXY+gM0A1zRzpTF6A6s/9X3kLqVV4V2Zw9mcxm2tHvDZ/fkwF3mhMGPGBmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJkyAq+r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WAQD/Bua";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C94D7606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:49:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 990B1606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:49:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJkyAq+r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D0511F00936;
-	Tue, 15 Dec 2026 20:48:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WAQD/Bua
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADA9D1F00936;
+	Tue, 15 Dec 2026 20:49:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797367740;
-	bh=7xJXaIWKkwWAYrMe2vg3MHae3KzjuGHPnUTV0sB7S8M=;
+	s=k20260515; t=1797367764;
+	bh=NGHiyN6LWvWwM0w/D1BP13Xomjv5Cf976STJfznp9QU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NJkyAq+rQ0/9Ac+zRH5T+TDUAyLTFXiNjY11kAN1FEP46NA3pG0NkNTzQRbk+UCDS
-	 rjvAX5kil067S2Etv4MSP+CFFXOqxWFvT0g7T+lRWshDZa7c+EFs2LKKJTNZ3ySj/i
-	 q++N0Psv5xNKwpDnDrBUGKz9ge9qsjzGwqveeRkdBy+yUXPLiGBAK5NSJfSE0chxJU
-	 SuewFN5Ct7dPfbiXZTOHVHRoE33j4eDEAIHKIbj/3xXijZKId/ZiT1hSgSLjn3y0WF
-	 tUAbsDmq7julh0GzhvP0aYKl9OwBUyPZrhvpPLgTw6H536QpbzDdQZ7zx75FbkN9IR
-	 OhwA6gAnFYJYw==
+	b=WAQD/Bua570gRYc4cdchotGIi/ce3HZ6ChNzktF1pOBKj7mCO5IbYQ38j9t+WSeII
+	 aovoSWb8NcrfRix3sMUHistS3At4Uf9pqt0ChifrDDIRaLHGcnojCqSxB3FvedyE4g
+	 d7pVYwAMEGQdp2qvArlmF7xhWutfxcvL0n7HCxcRYG7mYsPjL3xNJYBMn95ZX5q8ay
+	 Zk+qKlcPNfqt8HV98w6Lb6Jgr6e+jsp6/DR+33gBhJqckgtEIN1bp00rtFjN0tPojl
+	 kJKwx+GkdK6tsVZNYY8RbCQurHRwjYp8qu4gR+pxS7EWaIRKSOcbvQCGWMOWMHY6uh
+	 1hYRiArWmycVg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Todd Freed <toddfreed@meta.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
+Cc: Ciro Iriarte <ciro.iriarte+software@gmail.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] ipv4: icmp: don't quote decrypted payload in icmp errors
-Date: Tue, 15 Dec 2026 15:48:58 -0500
-Message-ID: <20261215203834.2055716-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] scsi: target: core: Compare all six ISID bytes when identifying a nexus
+Date: Tue, 15 Dec 2026 15:49:22 -0500
+Message-ID: <20261215204818.2206829-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121528-ditto-strongbox-05a2@gregkh>
-References: <2026121528-ditto-strongbox-05a2@gregkh>
+In-Reply-To: <2026121558-twilight-outspoken-3f6c@gregkh>
+References: <2026121558-twilight-outspoken-3f6c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,96 +59,221 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Todd Freed <toddfreed@meta.com>
+From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
 
-[ Upstream commit 098c4ae912cd1e6fcb10d3df4cfd685272ffad6a ]
+[ Upstream commit fb8fd1da808feef6af8686986fedcfe45c693dc8 ]
 
-An ICMP error quotes as much of the invoking packet as fits in 576
-bytes. If the device had decrypted the packet (as indicated by
-skb->decrypted), then the ICMP error is sending part of it back out onto
-the network in cleartext.
+lio_sess_get_initiator_sid() reports the ISID as twelve hex digits, and
+iSCSI TransportIDs carry the same digits. __transport_register_session(),
+__core_scsi3_do_alloc_registration() and
+core_scsi3_alloc_aptpl_registration() turn that text into sess_bin_isid and
+pr_reg_bin_isid with get_unaligned_be64(), which takes the first eight
+characters, i.e. the first four ISID bytes.
 
-The two offloads encrypt different parts of the packet:
+open-iscsi ISIDs start with 00023d00 and differ only in the qualifier in
+the last two bytes, so every session of one initiator gets the same binary
+ISID. target_scsi2_reservation_check() and
+target_scsi3_pr_reservation_check() then treat any session of the
+reservation holder's initiator as the holder:
 
-- kTLS encrypts the TCP payload. The TCP header is in the clear on the
-  wire, so a quote of the IP header and the TCP header, without the
-  payload, would be fine.
+ - after RESERVE(6) on one session, another session of the same
+   initiator can still write;
 
-- PSP encryption also covers the TCP header. The quote could include
-  just the IP header, but then that's not really useful. Linux receivers
-  want to look at the L4 layer on the quoted packet to look up the
-  related flow, so such a truncated ICMP error packet is just dropped
-  (icmp_socket_deliver()).
+ - with a Write Exclusive persistent reservation, another session that
+   is not registered, or registered but not the holder, can still write.
 
-A decrypted PSP skb carries SKB_EXT_PSP, so the two could be told apart,
-and an error about a kTLS skb could still quote up to the TCP header.
-But then whether the TCP header of a PSP packet goes out in cleartext
-would depend on the extension not being lost anywhere between the
-device and here, while skb->decrypted is what the device itself set. So
-don't send an error about a received decrypted skb at all.
+Reproduced with two open-iscsi sessions (ifaces default and if2) to a
+ramdisk LUN: on v6.12.113 every TEST UNIT READY, READ(10) and WRITE(10) the
+test sent from the second session completed with GOOD, under RESERVE(6) and
+under each persistent reservation type, whether or not that session was
+registered.
 
-On Tx, skb->decrypted is also set. An error about a locally originated
-skb (skb_iif is 0) is sent in full as before, if it is routed to a local
-address (RTCF_LOCAL on the route to the packet's source address).
+Convert all six bytes. Text that is not exactly twelve hex digits keeps the
+old conversion of its first eight characters, now copied into a zeroed
+buffer so that a shorter string, such as an initiator_sid written to
+res_aptpl_metadata, is not read past its end.
 
-iptables REJECT, and nft reject in the ip and inet families, send their
-ICMP error with icmp_send(), through nf_send_unreach(). So now, a
-received packet which the device decrypted, and which hits such a reject
-rule in the PREROUTING, INPUT or FORWARD chain, or in an inet ingress
-chain, is dropped without a reply, like a drop rule. nft reject in the
-netdev and bridge families builds its own error
-(nf_reject_skb_v4_unreach()); a separate nf patch applies the same rule
-there.
+An all-zero ISID now converts to 0, which
+target_scsi2_reservation_reserve() took to mean "no ISID". Set
+DRF_SPC2_RESERVATIONS_WITH_ISID when the fabric reports ISIDs instead.
+Also update the TransportID parser comment that referred to the
+get_unaligned_be64() read.
 
-Packets which weren't decrypted are rejected as before, and so are
-locally originated ones in the OUTPUT chain, if the error goes to a
-local address as above.
+With distinct ISIDs, target_scsi3_pr_reservation_check() now sets
+isid_mismatch for the holder initiator's other sessions, and
+core_scsi3_pr_seq_non_holder() treated every such session as unregistered:
+DEF_PR_REG_ACTIVE is kept per se_dev_entry, which all sessions of the
+initiator share, so it cannot tell them apart. A session that registered
+its own key would then get RESERVATION CONFLICT for writes under a
+Registrants Only or All Registrants reservation, and for PREEMPT, CLEAR and
+RELEASE. Look up that session's own registration with
+core_scsi3_locate_pr_reg() instead.
 
-The next patch does the same for ICMPv6.
+With this patch, TEST UNIT READY and WRITE(10) from the second session
+under RESERVE(6) return RESERVATION CONFLICT. Under Write Exclusive,
+WRITE(10) from the second session conflicts whether or not it is
+registered, and READ(10) is allowed. Under the Registrants Only and All
+Registrants types, WRITE(10) from the second session conflicts until it
+registers, as does READ(10) under the Exclusive Access types; once
+registered it has access and can PREEMPT the holder.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261023234640.1459291-1-toddfreed%40meta.com
-Suggested-by: Jakub Kicinski <kuba@kernel.org>
-Suggested-by: Björn Töpel <bjorn@kernel.org>
-Fixes: 784abe24c903 ("net: Add decrypted field to skb")
+Initiators that relied on the old behaviour, reserving through one session
+and writing through another without registering it, will now see
+RESERVATION CONFLICT, as SPC requires.
+
+Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
 Cc: stable@vger.kernel.org
-Signed-off-by: Todd Freed <toddfreed@meta.com>
-Link: https://patch.msgid.link/20261124010601.3995693-5-toddfreed@meta.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ sashal: Replaced the missing skb_is_decrypted() helper with direct skb->decrypted access guarded by CONFIG_TLS_DEVICE. ]
+Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+Link: https://patch.msgid.link/8b1ac7d9-b0e4-42ac-b8a2-c4c70cccdddc@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+[ sashal: Adjusted the include context for the missing fs_struct.h header and the existing unaligned.h include. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/ipv4/icmp.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ drivers/target/target_core_fabric_lib.c |  9 ++---
+ drivers/target/target_core_pr.c         | 46 ++++++++++++++++++++++---
+ drivers/target/target_core_pr.h         |  1 +
+ drivers/target/target_core_transport.c  |  2 +-
+ 4 files changed, 49 insertions(+), 9 deletions(-)
 
-diff --git a/net/ipv4/icmp.c b/net/ipv4/icmp.c
-index 5d8bbf9ec94a9..e090ebd8a4115 100644
---- a/net/ipv4/icmp.c
-+++ b/net/ipv4/icmp.c
-@@ -784,6 +784,20 @@ void __icmp_send(struct sk_buff *skb_in, int type, int code, __be32 info,
- 	if (IS_ERR(rt))
- 		goto out_unlock;
+diff --git a/drivers/target/target_core_fabric_lib.c b/drivers/target/target_core_fabric_lib.c
+index be92cd880d207..92836583033d1 100644
+--- a/drivers/target/target_core_fabric_lib.c
++++ b/drivers/target/target_core_fabric_lib.c
+@@ -371,10 +371,11 @@ static bool iscsi_parse_pr_out_transport_id(
+ 			return false;
+ 		}
+ 		/*
+-		 * The registration code reads the ISID as a C string,
+-		 * and its first 8 bytes with get_unaligned_be64(), so
+-		 * require 8 bytes after the separator and a NUL inside
+-		 * the rest of the descriptor.
++		 * The registration code reads the ISID as a C string, so
++		 * require a NUL inside the rest of the descriptor.  Keep the
++		 * existing minimum of 8 bytes after the separator: a valid
++		 * ISID is twelve hex digits, and target_isid_to_bin() falls
++		 * back to the first eight characters of anything else.
+ 		 */
+ 		if (buf + tid_len - p < 8 || !memchr(p, '\0', buf + tid_len - p)) {
+ 			pr_err("Incomplete or unterminated ISID in iSCSI Initiator port TransportID\n");
+diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
+index 4402b650fbe1f..bc74c1c276a30 100644
+--- a/drivers/target/target_core_pr.c
++++ b/drivers/target/target_core_pr.c
+@@ -18,6 +18,7 @@
+ #include <linux/file.h>
+ #include <linux/fcntl.h>
+ #include <linux/fs.h>
++#include <linux/hex.h>
+ #include <scsi/scsi_proto.h>
+ #include <asm/unaligned.h>
  
-+#ifdef CONFIG_TLS_DEVICE
-+	/* Don't send parts of a decrypted skb onto the network. A received skb
-+	 * was decrypted by the device, and the transport header may have been
-+	 * encrypted. The different offloads can't be distinguished in all cases
-+	 * so simply don't send the error.
-+	 *
-+	 * A locally originated skb to be encrypted may be quoted if its source
-+	 * address (target of the error) is local.
-+	 */
-+	if (unlikely(skb_in->decrypted) &&
-+	    (skb_in->skb_iif || !(rt->rt_flags & RTCF_LOCAL)))
-+		goto ende;
-+#endif
+@@ -29,6 +30,28 @@
+ #include "target_core_pr.h"
+ #include "target_core_ua.h"
+ 
++/*
++ * lio_sess_get_initiator_sid() prints the six ISID bytes as twelve hex
++ * digits, and iSCSI TransportIDs carry the same digits.  Convert all six
++ * bytes: reading the first eight digits as a big-endian u64 keeps only the
++ * first four ISID bytes, so two sessions of one initiator that differ only
++ * in the qualifier, the usual case, would compare equal.  Text in any other
++ * format keeps the old conversion of its first eight characters, without
++ * reading past the end of a shorter string.
++ */
++u64 target_isid_to_bin(const char *isid)
++{
++	u8 bin[6];
++	char raw[8] = {};
 +
- 	/* peer icmp_ratelimit */
- 	if (!icmpv4_xrlim_allow(net, rt, &fl4, type, code, apply_ratelimit))
- 		goto ende;
++	if (strnlen(isid, 2 * sizeof(bin) + 1) == 2 * sizeof(bin) &&
++	    !hex2bin(bin, isid, sizeof(bin)))
++		return get_unaligned_be48(bin);
++
++	memcpy(raw, isid, strnlen(isid, sizeof(raw)));
++	return get_unaligned_be64(raw);
++}
++
+ /*
+  * Used for Specify Initiator Ports Capable Bit (SPEC_I_PT)
+  */
+@@ -284,7 +307,11 @@ target_scsi2_reservation_reserve(struct se_cmd *cmd)
+ 
+ 	dev->reservation_holder = sess;
+ 	dev->dev_reservation_flags |= DRF_SPC2_RESERVATIONS;
+-	if (sess->sess_bin_isid != 0) {
++	/*
++	 * An all-zero ISID converts to 0, so test whether the fabric has
++	 * ISIDs rather than the value.
++	 */
++	if (tpg->se_tpg_tfo->sess_get_initiator_sid) {
+ 		dev->dev_res_bin_isid = sess->sess_bin_isid;
+ 		dev->dev_reservation_flags |= DRF_SPC2_RESERVATIONS_WITH_ISID;
+ 	}
+@@ -322,7 +349,18 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
+ 			 * RESERVATION CONFLICT on some CDBs */
+ 
+ 	if (isid_mismatch) {
+-		registered_nexus = 0;
++		struct t10_pr_registration *pr_reg;
++
++		/*
++		 * Another I_T nexus of the holder's initiator.  DEF_PR_REG_ACTIVE
++		 * is shared by all of its sessions, so look for a registration
++		 * made through this one.
++		 */
++		pr_reg = core_scsi3_locate_pr_reg(cmd->se_dev, nacl, se_sess);
++		if (pr_reg) {
++			registered_nexus = 1;
++			core_scsi3_put_pr_reg(pr_reg);
++		}
+ 	} else {
+ 		struct se_dev_entry *se_deve;
+ 
+@@ -672,7 +710,7 @@ static struct t10_pr_registration *__core_scsi3_do_alloc_registration(
+ 	 * save it to the registration now.
+ 	 */
+ 	if (isid != NULL) {
+-		pr_reg->pr_reg_bin_isid = get_unaligned_be64(isid);
++		pr_reg->pr_reg_bin_isid = target_isid_to_bin(isid);
+ 		snprintf(pr_reg->pr_reg_isid, PR_REG_ISID_LEN, "%s", isid);
+ 		pr_reg->isid_present_at_reg = 1;
+ 	}
+@@ -864,7 +902,7 @@ int core_scsi3_alloc_aptpl_registration(
+ 	 * SCSI Initiator Port, restore it now.
+ 	 */
+ 	if (isid != NULL) {
+-		pr_reg->pr_reg_bin_isid = get_unaligned_be64(isid);
++		pr_reg->pr_reg_bin_isid = target_isid_to_bin(isid);
+ 		snprintf(pr_reg->pr_reg_isid, PR_REG_ISID_LEN, "%s", isid);
+ 		pr_reg->isid_present_at_reg = 1;
+ 	}
+diff --git a/drivers/target/target_core_pr.h b/drivers/target/target_core_pr.h
+index b793c99637ab9..4debfe4be4d69 100644
+--- a/drivers/target/target_core_pr.h
++++ b/drivers/target/target_core_pr.h
+@@ -72,6 +72,7 @@ extern void core_scsi3_free_pr_reg_from_nacl(struct se_device *,
+ 					     struct se_node_acl *);
+ extern void core_scsi3_free_all_registrations(struct se_device *);
+ extern unsigned char *core_scsi3_pr_dump_type(int);
++u64 target_isid_to_bin(const char *isid);
+ 
+ extern sense_reason_t target_scsi3_emulate_pr_in(struct se_cmd *);
+ extern sense_reason_t target_scsi3_emulate_pr_out(struct se_cmd *);
+diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
+index f4e3ba173dbe3..9d2ca43de158e 100644
+--- a/drivers/target/target_core_transport.c
++++ b/drivers/target/target_core_transport.c
+@@ -419,7 +419,7 @@ void __transport_register_session(
+ 			memset(&buf[0], 0, PR_REG_ISID_LEN);
+ 			se_tpg->se_tpg_tfo->sess_get_initiator_sid(se_sess,
+ 					&buf[0], PR_REG_ISID_LEN);
+-			se_sess->sess_bin_isid = get_unaligned_be64(&buf[0]);
++			se_sess->sess_bin_isid = target_isid_to_bin(buf);
+ 		}
+ 
+ 		spin_lock_irqsave(&se_nacl->nacl_sess_lock, flags);
 -- 
 2.53.0
 
