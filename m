@@ -1,105 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343992;
-	b=BD420Uy30HVeTUgEGTI1pJc3iMuAz6gQSvutDziubGmxkHxwIZRfIqT4Az91uexmBHHo
-	 RLCyNn4FFFZhY8e4umDi+O+w3pu4OeH8VmDB4oUTHscwkR0/wPMCJ9bsbKqHQhQlcqvXb
-	 TFOIoRR6r7WpWBvY8Fu/dV4kkiBg1GxZwyNSZ18kP6X6ncpOO/JyyMaARgV5oofaweD8m
-	 Gxjs1IYcy0bBfAIHAr8XRUYoMhkSDyz3brmhIDbyYl9j66UwxmtyxuvpENzSsi6KTBd5n
-	 MyrjD4vcHaKgON6Os9NjinHRfbZRgFlI+NTJDnesz0sEhX7+oVgYLuSIV3vnO6TwbQw==
+	t=1797344098;
+	b=TQBuJgFzIqYsDt+0pbDyGYmnxnZ/ZjM44S7FcFZhyLrhBbk2Le7Yu5vOHqPgPzBJUNBk
+	 XjqQigBG4WqBU2Ellht6k25VbBYrYzQtQ6cFcX/pO6ZmZjx/vdyfBGRsM6sCPLTeqRzux
+	 jfrLfeRbUGbeATbwev0pWLfl8kR9CglxT3x/QIdyYBoFdtdCHEDbqrPNgDbyPzs7OWNZ/
+	 1DkOa/BfM2zU1DJ08EbsCwIU2WXK4oErZBy6cO3ysrotzHTQRMiwDOZf9dWXsewXw6obY
+	 U1IKJkufythL1wmXwP4Fsw89utnTyiA/e7fm9RTWl2PSJHvPpYc1xZF66vaVEVJg4mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343992;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jdxb0cKVn4FKy7EiamIbOzHtf5mcxdISdCKzmho17DE=;
-	b=xdGu/LPJ4lMYcbMeKJS2HxgMY+y85bdjewBM/5YXrBJEIjLFtWDqcUchc4i9Y/oXLlqB
-	 R7SbiEw0KixWv0+0FAFI+iaWyqGNn+Xohj8hytQYQIBvG74BFypQJKp+tkqhfAcgwwC1A
-	 cZ8XBw20T83ccnjEa6KmD5L/v/8ZhzNbpmPYIoZaDyQmShKpSRpDuFCWmpDlkZdnSbyg6
-	 MIvrVfbqIEGiThZ06nd3rGYTOc2Ky1DqvYIDitVRbyX8JCVkcujZhM4sDdY0yort47npx
-	 K44En09quQw53TDrcieAKvlajgpqoTvbirAVp8f4Y/uqLTN4ZP2XJWDG7v+rce0Y4lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344098;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=bHQXLLTP9j2wmGQcj3gdRVvTV/6YxmzwpdADfvquCVM=;
+	b=oQLRP9SJmazMi1RwaA8I+RlsnaSpwpQQBuz5ehIp4p6QRI0qwdcesJjSSvtZJ7+z9+y2
+	 cxXLbi6LBga2anbKI9ZjFqULI+wHYhhCIzb/XI2hwwPjR0Y8w2h02FLFWMjtW4NWYypix
+	 s/3PIDFqRNuOlxO6bT+H4jBRJ7DkDGRVOmlDerVBNTC/LV0316dhqrS1uuIY72mmxv9/P
+	 2bPZM1GmCVGWoayvIzIjvKYEHprv9o11iTXnaaJaJ+jk+dV2Nzo2TNh95jEdW+i26XR6l
+	 MTZhmGw6xCgnBsWSIyyOnsJ0zMVmIKdxGLg4oN90XYMbeJgWJ4V34XrZNNM2R+KyG3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oettCebm;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1aUrNnO0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9834A606A32C
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:13:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9834A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC3C606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:14:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oettCebm
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso464170a91.3
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 06:13:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797343991; x=1797948791; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jdxb0cKVn4FKy7EiamIbOzHtf5mcxdISdCKzmho17DE=;
-        b=oettCebm7l6rgWJeMdTulWuk0FEFrmz3WdNxodE9y2at2S2z8+FAYX0ybRQaByvJRH
-         See+brFsfkHcrUrYiaJZn9il6kNawiPdVKXFBKb1XJx6xM6xxkDhzmT9yRifBHemq6q9
-         JEjB9LfGKF9OKkt1IELMPExZaLGGiKfYu+Mm2EtKi94hL7I9XFn5TTAfl84eOI/pG24o
-         4ap1VgsPu7g6uf5KcBFkNWVwhNQeu+Y7GTMh2IoCw6uGQOZyE3fZGYwsqCK9CGvGX9fm
-         pyxGKKTROuukEzD9l0Rc0DCZjNPEy53ZOCsqK8MhpHPzuyRvyErqIQM7ztlBNBEoHhYy
-         tmuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797343991; x=1797948791;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jdxb0cKVn4FKy7EiamIbOzHtf5mcxdISdCKzmho17DE=;
-        b=EqVTDwLSOCP/YUA15gNwnRtqfvFaMPhKkxXJJRoqNA47S8zoIIW3uECaj/9mZR7k8p
-         gTAEyPli56nVCdUzcaYWRk3w8HLy8RGMY1FHfyLiW9mX0maUg5diMZioh5iSAJbr8kmk
-         uvEo9g/qL1wx0lqVNyVkQLzQcB7QddCff8quv+xETuG+dzwn34CWaZliNXNemmdm7F+V
-         uVzHvTtACrLLxrX5H54dd68VyTzy1+/POsCc8pU71o7AaJrNar248cG5WfxPZuZhAuYn
-         e3Qt/Ee/YFgwiWX81ifr09JiJb765c+BeQO7JDwYDUbEw9lgBAo1xPd63XRT0Cpt0hQy
-         eHvw==
-X-Forwarded-Encrypted: i=1; AL+hErHc47+WuJ3qzsTPKypmKF3zQS6C/Cv4/wjzbKvzMeID7crDnnuZu6TiQsvUbTzK/im1ME+RgoQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWDUiZpx9ZRe3L8Boy9m3bZSbCmERSFmRF0ff2pajmmJkm5n73
-	Q9U86KNmugkAR35SxMHezLENFtgexjj3R6O/OzfMYK4kwPBxxw/pi2tA
-X-Gm-Gg: AZFdTZfM6U4c4PHTY3SQK5qfC/fzWkHCktmb4ioZrVC82U8b7bHvi3gmf7fCqwiPn/p
-	5woExwoorhSrOo56p7gge1dtpE9m2sejLL0eUElV5LknJiXaz43+Yz0Mr7s0OXyoDSl8daiB6W/
-	T1Vt2gsEtiI/If3PJBNk6Q7mnRQOucghauOzztZhkHLx1Ft+6FEx8WRDkQiDTP1uZYCm/lsos3s
-	LO7tDNh1NRKvm5Rox+rwBnResbeJtO3x+zSGZsGZyB7TeLHo9YXy82mG4O8LnpnahcfcdcaaX0w
-	CuI/XhNL9N7UsZqMvbeXpQNumheNEWskHXTo91U74mDFE0Rs1+Hj8MOEsoBt9zDRmHm/LlxaKYs
-	cYmnGN74+3gNUoQWqZ6upky4BnKPevGO5YuQu9usOHGbN46G9nHf6Hl3PltIXazPLhS0jkqHDaF
-	LrXlQE3dQWUSQeNVxQUSTrTOpNT80Da/BnlpwJQReF0vQJn6Vdsw+b4/ZsU+lMKI/uSsjovm4Dt
-	rhqZu9HsMUrKOTs4zE7/Df9NvWpPI8/CFtzYSeQv+oXm9dkGntzLc1l+O5ahVK9l3WSCHgmoefm
-	D0SAGbuf8mlmbtGwGBhhP8vmm6fXJ6kii4PqncnlfK6qvsVJBeJuX6QEbhBVgL6dqLTSCRo2xtR
-	DCA==
-X-Received: by 2002:a17:90b:1c12:b0:3b4:c66c:ba01 with SMTP id 98e67ed59e1d1-3b8ea01a38fmr8525893a91.50.1797343991039;
-        Tue, 15 Dec 2026 06:13:11 -0800 (PST)
-Received: from arch.localdomain ([107.175.82.149])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e35153sm4522258a91.1.2026.12.15.06.13.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:13:10 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	mfd@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 8/8] regulator: bq257xx: Add platform device ID table
-Date: Tue, 15 Dec 2026 22:12:09 +0800
-Message-ID: <20261215141210.617139-9-jerrysteve1101@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215141210.617139-1-jerrysteve1101@gmail.com>
-References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1aUrNnO0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F134C1F00936;
+	Tue, 15 Dec 2026 14:14:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797344098;
+	bh=bHQXLLTP9j2wmGQcj3gdRVvTV/6YxmzwpdADfvquCVM=;
+	h=Subject:To:Cc:From:Date;
+	b=1aUrNnO0lGZ+r9L2QlEQ0TRX8gJuPUwvrUdBq9zNzgkV7+46Qryjy9lpHuhOsAPCE
+	 l/cpf+WW1fU6CtEh0hFDew+UzT7Q7uJKhxXXsP4km7pAuduHBAtr2okd7IUzwfRnUg
+	 h0qvbgVprCx8Pg1JmDNxCe0+O5mM3vav0CA5x1Zw=
+Subject: FAILED: patch "[PATCH] drm/amdgpu/vpe: align with reg read permission" failed to apply to 7.3-stable tree
+To: chih-wei.chien@amd.com,alexander.deucher@amd.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 15 Dec 2026 15:09:28 +0100
+Message-ID: <2026121527-unfreeze-siesta-2e28@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,40 +51,110 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-The bq257xx MFD core registers the regulator sub-device as a platform
-device using MFD_CELL_NAME(), so udev reports a "platform:<name>"
-modalias. Add a platform_device_id table with MODULE_DEVICE_TABLE() so
-the driver is auto-loaded when the parent MFD device probes.
 
-Fixes: 981dd162b635 ("regulator: bq257xx: Add bq257xx boost regulator driver")
+The patch below does not apply to the 7.3-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
+
+To reproduce the conflict and resubmit, you may use the following commands:
+
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git checkout FETCH_HEAD
+git cherry-pick -x d305cb6d999161fd0f8058a48a7b727f9d8b5a58
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121527-unfreeze-siesta-2e28@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From d305cb6d999161fd0f8058a48a7b727f9d8b5a58 Mon Sep 17 00:00:00 2001
+From: Caden Chien <chih-wei.chien@amd.com>
+Date: Tue, 17 Nov 2026 10:34:45 +0800
+Subject: [PATCH] drm/amdgpu/vpe: align with reg read permission
+
+As register VPEC_F32_CNTL could be unreadable, we hardcode the default
+value instead of reading it.
+
+Signed-off-by: Caden Chien <chih-wei.chien@amd.com>
+Acked-by: Alex Deucher <alexander.deucher@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit 456b0ec278ff81333cbc5e7b207573df21843b01)
 Cc: stable@vger.kernel.org
-Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
----
- drivers/regulator/bq257xx-regulator.c | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/regulator/bq257xx-regulator.c b/drivers/regulator/bq257xx-regulator.c
-index f45c14970332..8a0477244789 100644
---- a/drivers/regulator/bq257xx-regulator.c
-+++ b/drivers/regulator/bq257xx-regulator.c
-@@ -372,11 +372,18 @@ static int bq257xx_regulator_probe(struct platform_device *pdev)
- 	return 0;
- }
+diff --git a/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c b/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c
+index cefb8d739faf..9367ffe0c7ad 100644
+--- a/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/vpe_v2_0.c
+@@ -36,6 +36,7 @@ MODULE_FIRMWARE("amdgpu/vpe_2_0_0_p.bin");
+ MODULE_FIRMWARE("amdgpu/vpe_2_2_0.bin");
  
-+static const struct platform_device_id bq257xx_reg_id[] = {
-+	{ .name = "bq257xx-regulator" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, bq257xx_reg_id);
+ #define VPE_THREAD1_UCODE_OFFSET	0x8000
++#define regVPEC_F32_CNTL_DEFAULT	0x08084001
+ 
+ static uint32_t vpe_v2_0_get_reg_offset(struct amdgpu_vpe *vpe, uint32_t inst, uint32_t offset)
+ {
+@@ -82,7 +83,7 @@ static int vpe_v2_0_load_microcode(struct amdgpu_vpe *vpe)
+ 	if (adev->firmware.load_type == AMDGPU_FW_LOAD_PSP) {
+ 
+ 		f32_offset = vpe_get_reg_offset(vpe, 0, regVPEC_F32_CNTL);
+-		f32_cntl = RREG32(f32_offset);
++		f32_cntl = regVPEC_F32_CNTL_DEFAULT;
+ 		f32_cntl = REG_SET_FIELD(f32_cntl, VPEC_F32_CNTL, HALT, 0);
+ 		f32_cntl = REG_SET_FIELD(f32_cntl, VPEC_F32_CNTL, TH1_RESET, 0);
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/vpe_v3_0.c b/drivers/gpu/drm/amd/amdgpu/vpe_v3_0.c
+index 9077ae138d2a..ca3b27e76251 100644
+--- a/drivers/gpu/drm/amd/amdgpu/vpe_v3_0.c
++++ b/drivers/gpu/drm/amd/amdgpu/vpe_v3_0.c
+@@ -34,6 +34,7 @@ MODULE_FIRMWARE("amdgpu/vpe_3_0_0.bin");
+ MODULE_FIRMWARE("amdgpu/vpe_3_0_1.bin");
+ 
+ #define VPE_THREAD1_UCODE_OFFSET	0x8000
++#define regVPEC_F32_CNTL_DEFAULT	0x08084001
+ 
+ static uint32_t vpe_v3_0_get_reg_offset(struct amdgpu_vpe *vpe, uint32_t inst, uint32_t offset)
+ {
+@@ -80,7 +81,7 @@ static int vpe_v3_0_load_microcode(struct amdgpu_vpe *vpe)
+ 	if (adev->firmware.load_type == AMDGPU_FW_LOAD_PSP) {
+ 
+ 		f32_offset = vpe_get_reg_offset(vpe, 0, regVPEC_F32_CNTL);
+-		f32_cntl = RREG32(f32_offset);
++		f32_cntl = regVPEC_F32_CNTL_DEFAULT;
+ 		f32_cntl = REG_SET_FIELD(f32_cntl, VPEC_F32_CNTL, HALT, 0);
+ 		f32_cntl = REG_SET_FIELD(f32_cntl, VPEC_F32_CNTL, TH1_RESET, 0);
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/vpe_v6_1.c b/drivers/gpu/drm/amd/amdgpu/vpe_v6_1.c
+index 45876883bbf3..c758f7385fac 100644
+--- a/drivers/gpu/drm/amd/amdgpu/vpe_v6_1.c
++++ b/drivers/gpu/drm/amd/amdgpu/vpe_v6_1.c
+@@ -61,6 +61,8 @@ MODULE_FIRMWARE("amdgpu/vpe_6_1_3.bin");
+ #define regVPEC_PUB_DUMMY2_6_1_1                                                0x004c
+ #define regVPEC_PUB_DUMMY2_6_1_1_BASE_IDX                                       0
+ 
++#define regVPEC_F32_CNTL_DEFAULT                                                0x08084001
 +
- static struct platform_driver bq257xx_reg_driver = {
- 	.driver = {
- 		.name = "bq257xx-regulator",
- 	},
- 	.probe = bq257xx_regulator_probe,
-+	.id_table = bq257xx_reg_id,
- };
+ static uint32_t vpe_v6_1_get_reg_offset(struct amdgpu_vpe *vpe, uint32_t inst, uint32_t offset)
+ {
+ 	uint32_t base;
+@@ -159,7 +161,7 @@ static int vpe_v6_1_load_microcode(struct amdgpu_vpe *vpe)
+ 		uint32_t f32_offset, f32_cntl;
  
- module_platform_driver(bq257xx_reg_driver);
+ 		f32_offset = vpe_get_reg_offset(vpe, 0, regVPEC_F32_CNTL);
+-		f32_cntl = RREG32(f32_offset);
++		f32_cntl = regVPEC_F32_CNTL_DEFAULT;
+ 		f32_cntl = REG_SET_FIELD(f32_cntl, VPEC_F32_CNTL, HALT, 0);
+ 		f32_cntl = REG_SET_FIELD(f32_cntl, VPEC_F32_CNTL, TH1_RESET, 0);
+ 
+
