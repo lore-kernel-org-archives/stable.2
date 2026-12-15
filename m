@@ -1,109 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.9
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797328627;
-	b=dp1BpN5MOb961Xcmfp3PIk0YHXGJWwZHP+BvcYAPSz+Y1JvRdbMimJNeqifzl5mkZz2H
-	 B36Vf/IgIz8NnMyqYBwjrqk7S67MgGkYWf2YmFJwgrLl4omNxi3Sh6CfTrjF9dpxOk+oD
-	 T9gtYpw68KhHs6WH2Fy1L9EsztQe7qojNWwy6CZbbnIYgHe3WG9dHsMdNDFC2CGgnpcCj
-	 xpaVhSBj4OwfNVMZO9Ys02AEVu1egfknygd2TNtRRklSdEExji/ky2Ut2klUIJLxywc4+
-	 f1IFK/sKFVF23eQQkch9diuF6XzJvcZoXI3eYbSeWT5IP+VvIakR9asTNkUu5k69XCw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328627;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0sWalBieNBgrlwGccv0aFs3Ngn1yy9j0taGvsHEn5y4=;
-	b=MVc9r0a84bgtI8r6/B6ciOektaeeQ4jpEgDQmHDdAIINyt+1Dd7p/0EhOFYnwoJ9Iee6
-	 DERDWLEqYjmYqQ40Eo64VgdItiHR7ROK2KAyD+zFYXhBFsT8uInyRmAezS6HN/8DOjXwt
-	 RKx7mTlL8IRcQB1+e4YQIlsS18tLpjPU3+4B2L8arhzHRkzdbQ5rZ+Bocg+3SE/HPz2sM
-	 ZeDVQYUwDfxYC1goNZe9+ezHxrdeR8rolnDy8sP+DbVGpgPAtiIdmpsMwX6Q8yibRKLyk
-	 zICuew5tPXbMxwYkSbpxgZHDqETjux7vDysYE/uSwLzfvb6ZFd+Jarvy767c2NpRA3g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NhpuOuRs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.9
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013009.outbound.protection.outlook.com [40.93.196.9])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BD4606A6A9;
-	Tue, 15 Dec 2026 09:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65BD4606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797328976;
+	b=RVjXRQSBzST6ESCzLTOUaIXniogWx+fV24Qvbg/F6a2rtrhKHXxm/1G4FpJn5opzZPsL
+	 F96AkLDFe8fXHCYBkP8HF3brNqOpbb42bR28tKparyhSu5UnM6b86k5Ba7lx70jPkc8/8
+	 eMZX17i6bzEWAUcGakm6hNBAxC1w1Hidxt0w6vc4LjBYd8cs0vdH7SZypi3twJMlGDQzJ
+	 l5LRC7E8FX55GVirrw+vJ1M+Umh+tTOgQ9zjEiT+5Zndr3dRE3QpoLoM/hSZndyWXeIQS
+	 Jwn0kPTGuFkNFpXojeWGHhMgmP5sd5XeEvjaQcKyY9uAWeyKBrxCIfIEGbuMKVvXBhA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328976;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=sWfBa+sL87oOcJgozKE9R/HZw2TKqWoTaRkwb6p6tOU=;
+	b=zz6KyfTBjSrjOCRIuIpUSUSI0SNad0xa9M6wvnWvvyMm7xLTWJS1Hz7OXJcrpBsJiT7r
+	 HWnrsCXbXL5E0w19b/T9NFdWS2GlD5n8wDP+afzlCE0ofCuo2uQkZwzubRJ5yPaIaK3vl
+	 Jwiskt/CIhOxKAIiOUjugzntVM+joMFc3h/XADK7dfvym0EnE5wnj+1gZ8CqgpzRTum+j
+	 SvDNU6iyKNiQfKmuX7fvBLjjV7oMHI+AQVFEtKbzMWuuyvz0ot7xISMmgkZUvg/0/51TW
+	 ODPrkXU3ZKrnesUyGjVi0VGvQK4Do7J0jnLcVXPOP6JNJjwSngjLZawSktOP0VhXI+Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ye00yAu+;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 028F2606A31D;
+	Tue, 15 Dec 2026 10:02:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 028F2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=NhpuOuRs
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FpcV382FiLqWzHhSrMpiahn7FDOD2NQOpab5i2jXirYrj80BGqZeUh22xpE0ocQDpFsc8aYMMWjT80j6F5sunEi5VKciT3EnNnQyzCckHNVX3eUxmR2YRabZY0xDxlltlU2YtD9VV1YSbWRUKA6o5N5NpXcTofqJHn+VmVu1AiA0NsbANkb0LR0QJmJrXqtTB1tkX/JztX92nj9NME6P9ElC0FDcHrMQaiPE5c3EPOkEwkmRB9wNBvlD3KW2VUqQbftKoLbDJohOf1m45a2UpJB8/J6kSLfBSantXyLbhlPBQeaT5pgUCAPIGRg3IY/UZzQWD7OHeUkXFs1B1xyFSA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0sWalBieNBgrlwGccv0aFs3Ngn1yy9j0taGvsHEn5y4=;
- b=IbFBeqlxiNckE4h46ZZ8e496f059CeyWzQQYnD9aHCbK8L8mP8+sJ9MBGaw4tfBqFf+fZOZAXrIhHeb00r13r2HeWcWODKgscytINKZy4fOOVwkpNX9KtRFYKwNRwiiOX4k44XU/0PLyQgWNqVufmVd5s6jdsLxtjboPkShcrwYn1epbn3oMaw+gIQA/vaSKM5/ndGUcd9d5nR8waD8evg5PV94xXqulYRHnUpWOsYPm5JixBvEtFYXmI8MR0YxZo9hI4EOHpjV80OXOiOqaGYJW/SFAsDaujD+F74bvrdSly80Zd//wzEgww4LIhCxuBPWQgg6F8MmR1ifr//AG6g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0sWalBieNBgrlwGccv0aFs3Ngn1yy9j0taGvsHEn5y4=;
- b=NhpuOuRsKOWihlT3Oumc4GwhJmB5SzphFulUqm6x+Uu/G7WTA5a1PrcybHhNQKeY6PGbsbUwdBOel+BvfVSz4HqqWzWEt2y2j0CGTGVVdNzNwJUs6bZK7IRzVB4q+4mrptA6jMpM8zLY2Ort74oS5oKl42/swuQoI0+PsOeVxO4vDYidaQLJkJBFybZVKBXnM3mY4w3TP47C8tduBchzUPcJnPRQLHbF73Boj8v5ZLQ38rn7Y37quTlac4oLjfHaJYO7BnBRZdcnocz3T/FvnecoXWIsyRUHLD31ajmPk+uUiF3HXlC7fjRiPgJtHxaw+kVIlsb5czu1mG/5CmBGig==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
- by CY8PR12MB7681.namprd12.prod.outlook.com (2603:10b6:930:84::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 09:57:03 +0000
-Received: from PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
- ([fe80::f5a5:bbc3:e9da:f8a0%6]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 09:57:03 +0000
-From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	Corentin Chary <corentin.chary@gmail.com>,
-	"Luke D. Jones" <luke@ljones.dev>,
-	Denis Benato <denis.benato@linux.dev>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	David Lee <david.lee@trailofbits.com>,
-	Rong Zhang <i@rong.moe>,
-	James Ye <jye836@gmail.com>,
-	Armin Wolf <W_Armin@gmx.de>,
-	Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>,
-	linux-input@vger.kernel.org,
-	platform-driver-x86@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	sashiko-reviews@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 4/5] leds: multicolor: Refuse multi_intensity writes while sysfs is disabled
-Date: Tue, 15 Dec 2026 10:56:38 +0100
-Message-ID: <20261215-leds-unregister-v3-4-aambrozewicz@nvidia.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215-leds-unregister-v3-0-aambrozewicz@nvidia.com>
-References: <20261215-leds-unregister-v3-0-aambrozewicz@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: TL0P290CA0006.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:5::9)
- To PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ye00yAu+
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 68B9B143D;
+	Tue, 15 Dec 2026 02:02:50 -0800 (PST)
+Received: from [10.0.138.98] (unknown [10.0.138.98])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id EBCC43F632;
+	Tue, 15 Dec 2026 02:02:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797328973; bh=QrEX9rvhLAoSFNBfWbghyy0lCkSgg02p/no4Te2bIXk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=Ye00yAu+Q6pJ7wzD5ztjK7+TyKzAwtOUKTZAoMChahBX4BzInyGR9e3Vw6PAFen8d
+	 daeJ4soZQi9JXFdStl3UVLthMS/BtYD6e0jnsNUUH88RI5qTVq83YzFfTc1XjNS9IN
+	 ontFlkG2XYR4GO0yduyVk1c04CgntInY0kub1nuE=
+Message-ID: <f399836d-d4cd-43a9-8330-d34c9806af00@arm.com>
+Date: Tue, 15 Dec 2026 10:02:48 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -113,99 +53,147 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|CY8PR12MB7681:EE_
-X-MS-Office365-Filtering-Correlation-Id: bd30e0bc-270b-4d84-6ba5-08df5a91c4ff
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|22082099003|18002099003|261028144727099003|10067099003|261026140227099003|261009223027099003|261022105027099003|261022075727099003|261026121527099003|261021121427099003|261102123227099003|6133799003|56012099006|11063799006|5023799004;
-X-Microsoft-Antispam-Message-Info:
-	7WzPWOSCF8WLSwSHWx8naki0Mm+wPaMF1h9dmmViXlo4rH1grRn2dVHm71W6L0whfKl51BY099Tjt/S4CNTJk+s2TijciwuO2+rr1cfMu4gG5rHvU5F7INTme9Au4ucp0HWMwwjIy7ofJuEhPqpfo+XEepPu2Pf6GdxSLLqJaL9Z0dl+bKBEPN5y87A5vEmcGKFH6Lgn0cLSF/GUT/j/fI2NGLtxxPnQ0raC0XeuUKNfo+x0MnyqBgLv8Umr8aGYGW37ZlV3tcszmq+UelDI4boPap4Dr+zmRzgHZj+61dVmt9BT2S1KFOzhnZllWwT24QapmFHHgYkS/FSfsiSAW7f8s01OWpzLKfD5Bi8f/UM8uHK3t+fEdGkveMPGXTwSK3Mi3vcDeaZpf/TwBC9poKM/Tn6JDtwCLH9hUS58KMnirtSRpoxnGwAD/QJnuxamkgY/0z92vWzLTQqKnMOAmI1QSCWwwlPqNW/foFl9fmubqhzGA8WTxDLvvAK0yPGdNT+JEmZgfaQORTpIs10bMxZydM3X8H8z7G3tb73gZg83aS+sIOZwaQ4Ec71v4J8iJjxSCRsqqd9EYcgYfXnCd/vp+U38Tt5RDWg/epBMyUuj7+fZEzfBGy2VUT3WfAtUAjpm3qhTnwJ1h5ZeuhAFZT/mcIfXMTSUnlZjk0Ic0zY=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(22082099003)(18002099003)(261028144727099003)(10067099003)(261026140227099003)(261009223027099003)(261022105027099003)(261022075727099003)(261026121527099003)(261021121427099003)(261102123227099003)(6133799003)(56012099006)(11063799006)(5023799004);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?g23GpxsvnG4b4NKYjcEpVrdRyCUwGPaHQYYiwBYZNustKyovbalKmJzhOrhq?=
- =?us-ascii?Q?5YkwKtn5JrOd6s3gcNzUrorlShc5klu9/Wpgn8go5vQSvz1owJrdXFHniNNE?=
- =?us-ascii?Q?zSC1bpL8blnD7eE03oUPZiVBjFAjZGxGUe0dQHNVR8poa1SFVYDtAVvvEp/I?=
- =?us-ascii?Q?EFmcAS62VGEPrvyy5w+BFQ6SJ/MKV4lTISLshR3v/Li1P18g2KU/hF40xp36?=
- =?us-ascii?Q?TfMdRwmq+Kuwo1CLy/lOjYU7wnvrgk/jXoNgFvfwo37i2sWhkPccZKtd2Wxn?=
- =?us-ascii?Q?m1SKocoAXQfImpvnDWb6PyENVqhmvXtOsz5xcTVcS/3dmdpuEVfgpHH/tSHv?=
- =?us-ascii?Q?+b5dnEMJbuVJ9t94FG+seFjEmRH+aIjTF1g3MSujLoF2FoOLx4byPbCP8rqp?=
- =?us-ascii?Q?n5VxkdE19AIzpmiNi8KMrmfrK+8kZClgxZXruyBUllaWWzH7nNKYC0qx5uv3?=
- =?us-ascii?Q?i5xHCy+s7ijjlFcU3L9f6zcOcwI3EMMeTcrTNpIIvFAvCJomtOXWT4SX0pbz?=
- =?us-ascii?Q?LAkGzae5Sp/SreW9DKYwqvml4MmIK279Gxxn6+UECtJ3gCSMUUG6k4iSxSiv?=
- =?us-ascii?Q?klQl4CeyFrRkjvAwc4atC3jbfgDN0CT/Ek84ikwQdjO6/9/2PYpUJApoHJ9/?=
- =?us-ascii?Q?X4XPaKsGIBLApDBTYDLP42Z6K7GXW0IDXwJsNkuCAEEyV87tROFEAbOaAHsz?=
- =?us-ascii?Q?3WMEdDFvb9qsYZl+T/8uT7yFVWgEEesLK+SoXUtrSlDd8gq4UmpdNVFJeEpO?=
- =?us-ascii?Q?2eJhdZlWey2+ceIZW8+CiDR+lTMcwarGKZQQ71o/o3LDiOQTJJwBD/KA0QKc?=
- =?us-ascii?Q?42p9xowbDpkvHMgphDSHWkASSbEDybPj55xNcaBaJ+auojkSRjAJ5go5cGXR?=
- =?us-ascii?Q?BCoL4xIsXRNIjjdHUs8Dri0I+2kx06I9XqXtVxQ7WCj/bM/uubxObVBC9psB?=
- =?us-ascii?Q?OgHNmdF+0rabgDWEJWzN2eHRY7H3OB0xGzmgeRhbn+QQGVgwvtQrqaA6h85h?=
- =?us-ascii?Q?1rdFBaegIvmZUSbRyAdwcihNPF8N49szzADCs4tgGsf4FgmfOwlsKxRdj9Rh?=
- =?us-ascii?Q?Qy6gVRvmAjxzF9OYm+/0V9y5EaXKTkCr88+wqnSEw3A3b4ICcibaCt5LPU8i?=
- =?us-ascii?Q?iP0sDuolkBaSbm0I6jQACvCg13AklWCPgQtO+WodesZ52zQVqVEjsl9iKSfo?=
- =?us-ascii?Q?f8XyuSRAbNxTDjKrZWOxA1mhF27XlYODZL8zxSUP/oa+D0yeRjCcJZdZKoWb?=
- =?us-ascii?Q?1NB1o2pk50l+GyzBHFrYTgr0iftpjyW8Xaj+EqpOGzmqYByNyg26SwqzeIph?=
- =?us-ascii?Q?PkUq2ih3pxrb5ysUo/qVOZdN5BGXeKGsoe9YIE26YxnSRNGUZWOztTUGadc+?=
- =?us-ascii?Q?il5SQWBVtlbgCRxrzLKi838KkjjE9Bar55WjyY/bQveYk9eg0F+29ps49/9s?=
- =?us-ascii?Q?3/oM9rqB/2zuHTuoxU92JYY66RQVWC8lsZgoGFngY6OxFh46SBY/Y51aKpxY?=
- =?us-ascii?Q?xTi4evS55yAosTqHtmjnzdRPF0540J1zdjKhUGL/sEMzkG52pFhHAssPkK+/?=
- =?us-ascii?Q?bp0U1K9z8FWoE8hlzyU1HsEaSEqbg9jUXunvVLvsblh04MHIvCi2YtxGWAG9?=
- =?us-ascii?Q?QC+GEqGHmOFDqportoWxnbxCqFo2H+ZknvurJZk3L5Te7Prl37JLMnpq1c4u?=
- =?us-ascii?Q?6I+W6SKoI90TXIhPI5k3+FgjiEm9BJO53J1wtw3tr7ad6JYGu8Wj/UbpFaBd?=
- =?us-ascii?Q?VwyK/son/g=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bd30e0bc-270b-4d84-6ba5-08df5a91c4ff
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:57:03.4205
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: o98dr87eI+fJnpRto4oKpyF8ZVNsFJbydQCghHZbsXLixeIocleoAZ9l743Xaji3bx/iNcvilc+QaKQa5OSgtg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7681
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
+ CoW faults
+To: Linu Cherian <linu.cherian@arm.com>
+Cc: David Hildenbrand <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Kevin Brodsky <kevin.brodsky@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
+ =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261215065636.3559103-1-linu.cherian@arm.com>
+ <20261215065636.3559103-2-linu.cherian@arm.com>
+ <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
+ <dqj6iw55dlcptldo32bno74ky6ynwurxegs2rztqeawrolzucq@ab2mo5illpwg>
+ <lx74omtfb6nrcggackwb5un5csaibyrineibiq7qxn6lunrvzz@2opjno7rjuhz>
+From: Ryan Roberts <ryan.roberts@arm.com>
+Content-Language: en-GB
+In-Reply-To: <lx74omtfb6nrcggackwb5un5csaibyrineibiq7qxn6lunrvzz@2opjno7rjuhz>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-multi_intensity_store() takes led_access but, unlike the brightness and
-trigger stores, never checks led_sysfs_is_disabled(). It ends in
-led_set_brightness(), which queues set_brightness_work for an LED with
-brightness_set_blocking(), so a write that races led_classdev_unregister()
-can still leave the work queued against an LED its driver is about to
-free. It also ignores led_sysfs_disable().
+On 15/12/2026 08:57, Linu Cherian wrote:
+> On Tue, Dec 15, 2026 at 02:23:07PM +0530, Linu Cherian wrote:
+>> Hi,
+>>
+>> On Tue, Dec 15, 2026 at 08:12:59AM +0000, Ryan Roberts wrote:
+>>> On 15/12/2026 06:56, Linu Cherian wrote:
+>>>> Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+>>>> flushes pending TLB invalidations before installing a CoW folio, but
+>>>> uses flush_tlb_page. On arm64, that issues an invalidation with
+>>>> a level 3 TTL hint. This can go wrong if the old entry was at the L2
+>>>> level (block mapped).
+>>>>
+>>>> Use flush_tlb_page_any_level for this fault path, which defaults to
+>>>> flush_tlb_page for other architectures and flush_tlb_range for arm64.
+>>>
+>>> No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
+>>> implementation is wrong, or it is incorrectly spec'ed for this job and we must
+>>> use flush_tlb_range() for all arches.
+>>>
+>>> I was the one who added the optimisation to the arm64 implementation. From the
+>>> generic docs at Documentation/core-api/cachetlb.rst:
+>>>
+>>>   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+>>>
+>>>         This time we need to remove the PAGE_SIZE sized translation from the
+>>>         TLB...
+>>>
+>>> So my interpretation is that we can only use flush_tlb_page() when we know the
+>>> TLB translation is PAGE_SIZE. In this case we have no idea what might have been
+>>> there previously because we dropped the PTL before flushing, so we have to use
+>>> flush_tlb_range().
+>>>
+>>> I vote for changing this to flush_tlb_range(). Alternatively, if others think
+>>> I've misinterpreted the spec, then we should improve the spec and fix
+>>> flush_tlb_page() to conform.
+>>>
+>>> Thanks,
+>>> Ryan
+>>
+>>
+>> Would like to add some additional context why its done this way.
+>> A possible regression on x86 was flagged during LLM review,
+>> ie. flush_tlb_range is costly compared to flush_tlb_page on x86 for
+>> single page invalidation and also that flush_tlb_page
+>> would correctly invalidate the page address even if its part of large page.
+>> Please correct me if iam wrong here.
 
-Refuse the write with -EBUSY, as the other LED class stores do. This
-patch depends on patch 3 of this series, "leds: multicolor: Adopt guard()
-for mutex", for the plain return, and for the unregistration case on
-patch 1, "leds: class: Refuse sysfs writes once unregistration has
-started".
+I think x86 has freed_tables=false, which is equivalent to arm64's
+TLBF_NOWALKCACHE? So we also have that optimization for flush_tlb_page(), which
+we lose for flush_tlb_range().
 
-Sashiko found this in a review of an earlier fix [1]; it was reproduced
-with an AI coding assistant (Claude).
+> 
+> But then if this race is considered to be race, probably that doesnt
+> matter as well.
 
-Fixes: 55d5d3b46b08 ("leds: multicolor: Introduce a multicolor class definition")
-Cc: stable@vger.kernel.org # see patch description, needs "leds: multicolor: Adopt guard() for mutex"; the unregistration case also needs "leds: class: Refuse sysfs writes once unregistration has started"
-Link: https://lore.kernel.org/linux-leds/20260709103011.60FE51F000E9@smtp.kernel.org/ [1]
-Reviewed-by: Rong Zhang <i@rong.moe>
-Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
----
- drivers/leds/led-class-multicolor.c | 2 ++
- 1 file changed, 2 insertions(+)
+Yes this is a race that should be extremely rare in practice I think. Personally
+I'd go with flush_tlb_range(). But if others disagree, then suggest clarifying
+the flush_tlb_page() spec and removing the level 3 hint from the arm64 impl.
 
-diff --git a/drivers/leds/led-class-multicolor.c b/drivers/leds/led-class-multicolor.c
-index 81b38697cbce..fa39e615ed5c 100644
---- a/drivers/leds/led-class-multicolor.c
-+++ b/drivers/leds/led-class-multicolor.c
-@@ -84,6 +84,8 @@ static ssize_t multi_intensity_store(struct device *dev,
- 	ssize_t ret;
- 
- 	guard(mutex)(&led_cdev->led_access);
-+	if (led_sysfs_is_disabled(led_cdev))
-+		return -EBUSY;
- 
- 	for (i = 0; i < mcled_cdev->num_colors; i++) {
- 		ret = sscanf(buf + offset, "%u%n",
--- 
-2.43.0
+Thanks,
+Ryan
+
+> 
+>>
+>  > 
+>>>>
+>>>> Fixes: a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+>>>> Cc: stable@vger.kernel.org
+>>>> Signed-off-by: Linu Cherian <linu.cherian@arm.com>
+>>>> ---
+>>>>  arch/arm64/include/asm/tlbflush.h | 3 +++
+>>>>  include/linux/pgtable.h           | 4 ++++
+>>>>  mm/memory.c                       | 2 +-
+>>>>  3 files changed, 8 insertions(+), 1 deletion(-)
+>>>>
+>>>> diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
+>>>> index a05520d3a013..d318a1d4cf7b 100644
+>>>> --- a/arch/arm64/include/asm/tlbflush.h
+>>>> +++ b/arch/arm64/include/asm/tlbflush.h
+>>>> @@ -66,6 +66,9 @@
+>>>>  #define TLBI_TTL_TG_16K		2
+>>>>  #define TLBI_TTL_TG_64K		3
+>>>>  
+>>>> +#define flush_tlb_page_any_level(vma, addr)			\
+>>>> +	flush_tlb_range(vma, addr, addr + PAGE_SIZE)
+>>>> +
+>>>>  static inline unsigned long get_trans_granule(void)
+>>>>  {
+>>>>  	switch (PAGE_SIZE) {
+>>>> diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+>>>> index b920984c4c4b..727967ce2613 100644
+>>>> --- a/include/linux/pgtable.h
+>>>> +++ b/include/linux/pgtable.h
+>>>> @@ -1503,6 +1503,10 @@ static inline void arch_swap_restore(swp_entry_t entry, struct folio *folio)
+>>>>  #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp) do { } while (0)
+>>>>  #endif
+>>>>  
+>>>> +#ifndef flush_tlb_page_any_level
+>>>> +#define flush_tlb_page_any_level(vma, address)		flush_tlb_page(vma, address)
+>>>> +#endif
+>>>> +
+>>>>  /*
+>>>>   * When walking page tables, get the address of the next boundary,
+>>>>   * or the end address of the range if that comes earlier.  Although no
+>>>> diff --git a/mm/memory.c b/mm/memory.c
+>>>> index 7a0ed3a9ed2d..b0d84acd5e22 100644
+>>>> --- a/mm/memory.c
+>>>> +++ b/mm/memory.c
+>>>> @@ -5921,7 +5921,7 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
+>>>>  		 * the TLB yet. Flush before installing a new folio.
+>>>>  		 */
+>>>>  		if (mm_tlb_flush_pending(vma->vm_mm))
+>>>> -			flush_tlb_page(vma, addr);
+>>>> +			flush_tlb_page_any_level(vma, addr);
+>>>>  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
+>>>>  		folio_add_lru_vma(folio, vma);
+>>>>  	} else {
+>>>
 
