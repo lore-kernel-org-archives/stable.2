@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340421;
-	b=BMyRrnU2tzFbbvJoAM6iDMLJcnJMbMDoHyE/ne9tyUkMixKOEXGcJLXutJmYyHu/Mpi2
-	 oL0MrzTtO4Pe7CG6fibWQJ6keJhDTc40euvUZa8YrQcp6RNdUOcOR1uxRW55yOaqz0gQP
-	 cmC2gAARg9imXsT2CuSsikek2nMCFYFQujOCSLI7rTHdfKx3OxcpMdAQwBLCHCXwwsYOq
-	 m6C5/oXWwDoCLVR+i7VuTrw3Yxv5hAkhNKUeFrMBdOCf8frxTlAWq7A6jncQQLcW5rwXS
-	 oiyYWAKuzGkUDHn8kkkLM9Ze6D7XFxnmUEb8q19It2/gYEliOSHf2DDjQEe15BoIhOQ==
+	t=1797340425;
+	b=gVab6rH1tKTv6F+D64E1xGuawFEIAL6QoXIPKGYBEsc26EXV3GHL6gAAKF5JYZlC9b2q
+	 lW7hrgmpK8wOIdmp2kzaffl0GwkbWItAfFxzf1CyvT8z8u9WfL9GY9LlQI+BkSdIk5k1R
+	 aJ4eDyCnA+1RWeOzguIrNfRS0hQ87qRC277omsLKCih3LMGAj4JAfI4UhoB24Ee0tDSz9
+	 oWJRGwcis5Ih5Jx27fKMWjGxbPaqxqrHlfKxuhbDnZRK4CXd7wqY7VTdzSwnsTh4eFmIF
+	 t5OAh132bwliZZIfBhHeqq0zRr0She3u6SphAQmwe5T06tt9duUt7Z3KuiEZSPYLzgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340425;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=VNbXqdk7LdFTBtLjHgPtMPHcLH/JZS1OR5bf5lw7kdc=;
-	b=4Mls63kbc2zTQtx2agONBdZ8J0QUAuU+o16lRULwHibgedas0Hy83xiN/QaDAtif4vB1
-	 Q7Uoe4XAXiQAy/xct1d6WzXuIueQMZrnqoh+LskSjh1octTcMiTPQFQYuQL8bBaBPmKl/
-	 M38Rs5FUWu3ui8kSHuFaRdWnJ6h28nqzMoxHZq/s1iYe83TPkKvajkv9U/shJStJAvj1W
-	 m+f4xxLTLFiwJh3jQhQJwOZ49w9g5Le20JYnnTPtFyi3842hC8Oz+OjOCn4sgn5eITaQF
-	 LIP11nq+269WsvClAG6xIapRzmbERe5py0+gT/DpFCsIhKzkRRUAdxHuRCGPpO0h20A==
+	bh=mgP2mVaf3BiaRUp8j+Fyh9U4qTVjd5LSDTwPKqPrAzQ=;
+	b=cGcZddS320ToauHrpEX6H5AMtr4v+v8et7HviBdPvyJXi0Jl/hZsUnsW2xgKZwSIrNBo
+	 ZCqLREEIyOe4+ln2u5MvJqboxDFnu1DNG/6Fd2p16UzVgjLRJbXzI2uOKGWs25WisBJ5c
+	 19InkELyJ1u7zqG4+FIYdm/iuuZlI/MXhA4KK1djrY3l53N0h/RvaheBa1FTAZcmOQ310
+	 C5Ly6H+D5idcCa7c+X2FYrfKiyfrBjMdxT1Su+v/fJHTzvlCKrcGdv3QTWhevDSjVILhm
+	 dWP1sYVg945wdN+psiaWN2oiTvq68euydUm/oAX3TH9lLkp4GZkpeqxZWOTbCFDqFDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DUkOoqsa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CK3Cz6z7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC2D7606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:13:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B5F1606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:13:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DUkOoqsa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230881F00936;
-	Tue, 15 Dec 2026 13:13:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CK3Cz6z7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639961F00936;
+	Tue, 15 Dec 2026 13:13:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340421;
-	bh=VNbXqdk7LdFTBtLjHgPtMPHcLH/JZS1OR5bf5lw7kdc=;
+	s=korg; t=1797340425;
+	bh=mgP2mVaf3BiaRUp8j+Fyh9U4qTVjd5LSDTwPKqPrAzQ=;
 	h=Subject:To:Cc:From:Date;
-	b=DUkOoqsaw97VaAtJZgz7aDNaLKJlPnLjS6JMMsEVPCxRH/zK0bXt7wt7fdEoxyLlQ
-	 1GVnzVp8D6ebsJ5q6ZI99FIWfOFcgZBahBAZQ8rYY5eyriEzy8q7KQvmk2k7jGVUlP
-	 dEIIjZZG32MKKwTGURV7a+cv6Doi0Hs51ihdi9lc=
-Subject: FAILED: patch "[PATCH] mm/swapfile: really fix integer overflow in swap_show() and" failed to apply to 6.1-stable tree
-To: oleksandr@natalenko.name,akpm@linux-foundation.org,aquini@redhat.com,baohua@kernel.org,baoquan.he@linux.dev,chrisl@kernel.org,kasong@tencent.com,nphamcs@gmail.com,shikemeng@huaweicloud.com,stable@vger.kernel.org,youngjun.park@lge.com
+	b=CK3Cz6z70GK1kJ8xcUE4X1GFV4snfZDSAjwXYkBlq5nsr7VvXrdOHJhfeUoWEyLVU
+	 QUEmsv+9ntjQNIdLBLTEOLLHPVviDWa60dsqcUIfa9R679E+hPz25dmUvmoyQzOlU6
+	 xp8UvIZqaejHZkpweglmOb1DHw8vei+fECXdfCfY=
+Subject: FAILED: patch "[PATCH] memory: atmel-ebi: Disable SMC clock on probe failure" failed to apply to 6.1-stable tree
+To: krzysztof.kozlowski@oss.qualcomm.com,krzk@kernel.org,sashiko-bot@kernel.org,vulab@iscas.ac.cn
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:07:19 +0100
-Message-ID: <2026121519-threaten-hazy-14b0@gregkh>
+Date: Tue, 15 Dec 2026 14:07:34 +0100
+Message-ID: <2026121534-stalling-manual-d3c3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x 190936e7a5da594ffcc3bee75eabb586a3866443
+git cherry-pick -x c3cc990de568e949bf6a3cc93c8950bc1bd58dc1
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121519-threaten-hazy-14b0@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121534-stalling-manual-d3c3@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,59 +79,92 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 190936e7a5da594ffcc3bee75eabb586a3866443 Mon Sep 17 00:00:00 2001
-From: Oleksandr Natalenko <oleksandr@natalenko.name>
-Date: Wed, 18 Nov 2026 12:26:10 +0100
-Subject: [PATCH] mm/swapfile: really fix integer overflow in swap_show() and
- swapon()
+From c3cc990de568e949bf6a3cc93c8950bc1bd58dc1 Mon Sep 17 00:00:00 2001
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Date: Fri, 30 Oct 2026 16:24:06 +0100
+Subject: [PATCH] memory: atmel-ebi: Disable SMC clock on probe failure
 
-One of the enterprise customers uses 6 TiB of swap, and the values
-reported in /proc/swaps as well as in dmesg are still not correct.
+Unprepare and drop the SMC clock reference, if probe fails to avoid
+resource leakage e.g. during probe deferral.
 
-Cast si->pages to long explicitly so that the bitshift in K() doesn't
-truncate the value to 32 bits.
+There is no remove() callback, presumably on purpose so only error paths
+are handled.
 
-Also do the same in swapon() for the same reason.
+Cc: stable@vger.kernel.org
+Fixes: 87108dc78eb8 ("memory: atmel-ebi: Enable the SMC clock if specified")
+Reported-by: Wentao Liang <vulab@iscas.ac.cn>
+Closes: https://lore.kernel.org/all/20260917101623.2146392-1-vulab@iscas.ac.cn/
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-8e236c81-01b2-4274-a213-11c3f31acfc2
+Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261030152405.281376-2-krzysztof.kozlowski@oss.qualcomm.com
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
 
-Link: https://patch.msgid.link/20261118112610.122799-1-oleksandr@natalenko.name
-Fixes: 642929a2ded0 ("mm/swapfile: fix an integer overflow in swap_show()")
-Signed-off-by: Oleksandr Natalenko <oleksandr@natalenko.name>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Nhat Pham <nphamcs@gmail.com>
-Reviewed-by: Youngjun Park <youngjun.park@lge.com>
-Cc: Rafael Aquini <aquini@redhat.com>
-Cc: Christopher Li <chrisl@kernel.org>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Barry Song <baohua@kernel.org>
-Cc: <stable@vger.kernel.org>
-
- mm/swapfile.c |    6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/mm/swapfile.c b/mm/swapfile.c
-index 4451f178ce39..226230dda0aa 100644
---- a/mm/swapfile.c
-+++ b/mm/swapfile.c
-@@ -3452,7 +3452,7 @@ static int swap_show(struct seq_file *swap, void *v)
- 		return 0;
+diff --git a/drivers/memory/atmel-ebi.c b/drivers/memory/atmel-ebi.c
+index 1e8e8aba2542..7dc2f7add1b1 100644
+--- a/drivers/memory/atmel-ebi.c
++++ b/drivers/memory/atmel-ebi.c
+@@ -562,7 +562,7 @@ static int atmel_ebi_probe(struct platform_device *pdev)
+ 	}
+ 	ret = clk_prepare_enable(ebi->smc.clk);
+ 	if (ret)
+-		return ret;
++		goto err_put_clk;
+ 
+ 	/*
+ 	 * The sama5d3 does not provide an EBICSA register and thus does need
+@@ -572,14 +572,16 @@ static int atmel_ebi_probe(struct platform_device *pdev)
+ 		ebi->regmap =
+ 			syscon_regmap_lookup_by_phandle(np,
+ 							ebi->caps->regmap_name);
+-		if (IS_ERR(ebi->regmap))
+-			return PTR_ERR(ebi->regmap);
++		if (IS_ERR(ebi->regmap)) {
++			ret = PTR_ERR(ebi->regmap);
++			goto err_disable_clk;
++		}
  	}
  
--	bytes = K(si->pages);
-+	bytes = K((unsigned long)si->pages);
- 	inuse = K(swap_usage_in_pages(si));
+ 	ret = of_property_read_u32(np, "#address-cells", &val);
+ 	if (ret) {
+ 		dev_err(dev, "missing #address-cells property\n");
+-		return ret;
++		goto err_disable_clk;
+ 	}
  
- 	file = si->swap_file;
-@@ -3968,8 +3968,8 @@ SYSCALL_DEFINE2(swapon, const char __user *, specialfile, int, swap_flags)
- 	/* Sets SWP_WRITEOK, resurrect the percpu ref, expose the swap device */
- 	enable_swap_info(si);
+ 	reg_cells = val;
+@@ -587,7 +589,7 @@ static int atmel_ebi_probe(struct platform_device *pdev)
+ 	ret = of_property_read_u32(np, "#size-cells", &val);
+ 	if (ret) {
+ 		dev_err(dev, "missing #address-cells property\n");
+-		return ret;
++		goto err_disable_clk;
+ 	}
  
--	pr_info("Adding %uk swap on %s.  Priority:%d extents:%d across:%lluk %s%s%s%s\n",
--		K(si->pages), name->name, si->prio, nr_extents,
-+	pr_info("Adding %luk swap on %s.  Priority:%d extents:%d across:%lluk %s%s%s%s\n",
-+		K((unsigned long)si->pages), name->name, si->prio, nr_extents,
- 		K((unsigned long long)span),
- 		(si->flags & SWP_SOLIDSTATE) ? "SS" : "",
- 		(si->flags & SWP_DISCARDABLE) ? "D" : "",
+ 	reg_cells += val;
+@@ -603,11 +605,22 @@ static int atmel_ebi_probe(struct platform_device *pdev)
+ 
+ 			ret = atmel_ebi_dev_disable(ebi, child);
+ 			if (ret)
+-				return ret;
++				goto err_disable_clk;
+ 		}
+ 	}
+ 
+-	return of_platform_populate(np, NULL, NULL, dev);
++	ret = of_platform_populate(np, NULL, NULL, dev);
++	if (ret)
++		goto err_disable_clk;
++
++	return 0;
++
++err_disable_clk:
++	clk_disable_unprepare(ebi->smc.clk);
++err_put_clk:
++	clk_put(ebi->smc.clk);
++
++	return ret;
+ }
+ 
+ static __maybe_unused int atmel_ebi_resume(struct device *dev)
 
