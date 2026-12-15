@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350501;
-	b=O1gl9K0A9lxDfW3UKktKH8lW80URd18K1Vbjc9NRSk7EUYeS/3QbaU+65GRUlgn4Zoyp
-	 KO1FPgEjIhILwQ+LSsjX8llVkZL+lzrP1DVf+vi1tyPhTjS+t1HjSy68eaxIcek/IBlRW
-	 EJz9kccEqs6jqVNyX1o+iRJhw8ah4osq33D1D4kzTcHD9E9B8Hbt+1NDvDkY+iS2f8rxg
-	 kIevc3/IRYFvYQ9UlRgfHWojaju5hE0pOEZSRBkV7Iv9KSlEdqHe/nrKEo0J7kNfW1m07
-	 wyHfZQBsFrGRajnv3MVEGQN+dl3l7nr/k4mSPVr/6Dq6bm0kkPLKkwCj6LrnvUZVq3Q==
+	t=1797350504;
+	b=Wf7YGYt2/fvcCUl2tJQ/GyNXZJJWKXVE5a312JEKoP5AvYOx1mfclncqTpcJ/+T19UDm
+	 v97WIqYhZc2m7Sw3BTdhoTuC+aK7vbWJJPJOR4J1aYOIfkzELJdjDnL647gVrd0ESmQCd
+	 PjfuAWAIl7zXYM8G5SlflOgiyPbMfF6VPDA5EpT7s35R701HCAEA/o/k+0jDSpub4ODDl
+	 a66pqkqCQ1UZ8JRlrEHky1Hp3tuvyuWzO5l07p17OUM6BcUXPGBaKiLlSNerC+mGh3Dvo
+	 PWu1huPzC3u0UBbKHjzmrdBzNQ7TCdHum2nXOoMpByDzMZZkqVHvT30B524U9QR2+7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350504;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=j5Kx7bMM0Ki0NtzI4XOBU4FbvIrPpYMRi9i6KXmIyAc=;
-	b=Y5NH3U7M5ogKKs14K4a8yLas3oNi94ccs6UXXmUrhnK/r2R0z3qYGt0tbOoLB3x6lx5O
-	 DtJmA2L4LThvfD5zkA5CRwZiLCuCsPqvL4GxBjJEwpYdOAae+CrXKhrdccqpIjAmR2inI
-	 JZLIcYXP1guAcmqtMj1aeS5cD4y2uAV3IKUw3Q4aGt+EFtC3mLacb9tNLHgLre0gatHVb
-	 GHGi8GuIdW0rf6KtPIt0D+uTzU0Kjj4djNRX30m436kauUm2KHRnEcqXw52h9nCgmBCzo
-	 fD0TC5DSzJ/PALRsYmgkr2F9mWttTBVuOg7lwLApNpLN6xWDqficaiZnI1L4cmw3q0A==
+	bh=96OsZUzMKdCNneyGQE3iL+G08EU/yD8RdnEEOxnTKzM=;
+	b=j/OS5kFUcQGu0AvX3gB4RfCzqW+A0zo6GkHn4Ot4iNmPEvp1jn6MPKAlbuUvKbhM1VNh
+	 kKTaX4SVmmVCP7K/PG2aUOjUQo5AZM7RBkM9uwdBELs10cAoLc/QxKZGcKef3kjtlHOOH
+	 en2ayKzn2pFC8QBEq/U/XR3u41VPqxtbdouFbvsBPqZFJGqCM+F1ZnTgPz+j+p42w+SUz
+	 4dIRvAC+ENaY0l8pzsN4B9Z6ESI/t64fCHec3EXChj71lF5rSUxokeqZmJvoNOgWkjSJe
+	 us/miHzCyB7chVu4531nH1RUWowICUUQGxDWV7pxnbkauhbVPeNrlg3I4iQvfY79TAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="lf/t6yPX";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="e/cuuH0i";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E924606A329
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 171E1606A681
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:01:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lf/t6yPX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4E891F01565;
-	Tue, 15 Dec 2026 16:01:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e/cuuH0i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F22F1F01564;
+	Tue, 15 Dec 2026 16:01:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797350501;
-	bh=j5Kx7bMM0Ki0NtzI4XOBU4FbvIrPpYMRi9i6KXmIyAc=;
+	s=korg; t=1797350503;
+	bh=96OsZUzMKdCNneyGQE3iL+G08EU/yD8RdnEEOxnTKzM=;
 	h=Subject:To:Cc:From:Date;
-	b=lf/t6yPXvCYuEiIiSGLbEPH1aqRnlZYq46XIjCDM6Qu7ksMt00XVe4BS5Sejo+iSh
-	 olciQ6Ws/u9a/TZAWW+0tGsHbehu0X2b6MS2pBzGxo3nYKOfZqLjr0p0pshn8ecFTr
-	 dvCHJnlc6Ii9DuNH28gHqq7su8oi0o1upj4wmjE8=
-Subject: FAILED: patch "[PATCH] spi: geni-qcom: Fix sub-byte transfer packing and length" failed to apply to 6.1-stable tree
-To: somesh.dey@oss.qualcomm.com,broonie@kernel.org
+	b=e/cuuH0iS05e2s3QKlYaxvbbG5UtB7yUTFP/qm+iMnX3mxRDVShYrv2KpeC0oNgUP
+	 Y7KQb2kIjDqg+JKR3oBKAGdWPlYXcF52oH+/QGf87FQDHHQIQzsi3+g8+FFLR44jrv
+	 FsUXw3E7DyhG05ZZMlMKfH4jubtlMsnN0naNwXBU=
+Subject: FAILED: patch "[PATCH] spi: virtio: fix mode bits propagation from device to driver" failed to apply to 6.18-stable tree
+To: francesco@valla.it,broonie@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 16:45:16 +0100
-Message-ID: <2026121516-ancient-landline-ef0e@gregkh>
+Date: Tue, 15 Dec 2026 16:45:38 +0100
+Message-ID: <2026121538-reflector-dosage-37d5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 5bb070e3f968b58901b5899b6a8970042ecf2882
+git cherry-pick -x 4a55c15e6024d245281efe1f36590c477c83330e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121516-ancient-landline-ef0e@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121538-reflector-dosage-37d5@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,210 +79,53 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 5bb070e3f968b58901b5899b6a8970042ecf2882 Mon Sep 17 00:00:00 2001
-From: Somesh Dey <somesh.dey@oss.qualcomm.com>
-Date: Wed, 18 Nov 2026 18:26:07 +0530
-Subject: [PATCH] spi: geni-qcom: Fix sub-byte transfer packing and length
- calculation
+From 4a55c15e6024d245281efe1f36590c477c83330e Mon Sep 17 00:00:00 2001
+From: Francesco Valla <francesco@valla.it>
+Date: Sun, 29 Nov 2026 21:32:16 +0100
+Subject: [PATCH] spi: virtio: fix mode bits propagation from device to driver
 
-On iq-9075-evk, short four-bit SPI loopback transfers can time out
-immediately after boot. The failure is reproduced with spidev_test:
+The initial value of the device's mode_bits is set with an incorrect
+mask, because VIRTIO_SPI_CS_HIGH and VIRTIO_SPI_MODE_LSB_FIRST are not
+meant for the propagation of device capabilities but for transfers.
+This has the effect of:
 
-  ./spidev_test -D /dev/spidev0.0 -s 2500000 -b 4 -l -I 10 -v
+  - setting SPI_CS_HIGH when the device advertises support for CPOL=0;
+  - setting SPI_LSB_FIRST when the device advertises support for CPOL=1;
+  - completely ignoring the CS_HIGH support advertised by the device.
 
-The test reports "can't send spi message: Connection timed out", with
-the following kernel messages:
+Use the correct VIRTIO_SPI_MF_ macros instead.
 
-  [  732.730335] spidev spi0.0: SPI transfer timed out
-  [  732.735216] geni_spi 880000.spi: Can't set CS when prev xfer running
-  [  732.742882] spi_master spi0: failed to transfer one message from queue
-  [  732.749619] spi_master spi0: noqueue transfer failed
+While at it, use the correct macros also for the mode_bits assignments
+that follow, selecting the ones from the spi namespace (no functional
+change there, since their value is the same as the corresponding ones
+from the virtio namespace).
 
-At BPW 4, the driver requests eight protocol words per 32-bit FIFO
-entry. The GENI helper needs one packing vector per sub-byte word
-but only supports four vectors, so it returns without programming
-the packing registers. This leaves the transfer dependent on the
-previous packing configuration.
-
-The driver also assumes that a buffer byte contains two four-bit
-words. Linux SPI buffers store each sub-byte word in a separate byte,
-so the programmed transfer length can exceed the available data.
-
-Use byte-sized packing slots for sub-byte transfers and derive word
-counts from spi_bpw_to_bytes(). Share the packing count across hardware
-configuration, FIFO accounting and DMA selection. Account for storage
-padding in the last received word, and drain leftover FIFO entries
-without relying on a cached word width.
-
-Fixes: 561de45f72bd ("spi: spi-geni-qcom: Add SPI driver support for GENI based QUP")
+Fixes: f98cabe3f6cf ("SPI: Add virtio SPI driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Somesh Dey <somesh.dey@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261118-spi-bpw-fix-v1-1-e475586ca8e8@oss.qualcomm.com
+Signed-off-by: Francesco Valla <francesco@valla.it>
+Link: https://patch.msgid.link/20261129-spi-virtio-modebits-fix-v1-1-0a406aff25f7@valla.it
 Signed-off-by: Mark Brown <broonie@kernel.org>
 
-diff --git a/drivers/spi/spi-geni-qcom.c b/drivers/spi/spi-geni-qcom.c
-index 91e75e213f92..bde3d434e4ca 100644
---- a/drivers/spi/spi-geni-qcom.c
-+++ b/drivers/spi/spi-geni-qcom.c
-@@ -14,7 +14,6 @@
- #include <linux/interrupt.h>
- #include <linux/io.h>
- #include <linux/iopoll.h>
--#include <linux/log2.h>
- #include <linux/module.h>
- #include <linux/panic_notifier.h>
- #include <linux/platform_device.h>
-@@ -306,22 +305,26 @@ static bool spi_geni_is_abort_still_pending(struct spi_geni_master *mas)
- 	return false;
- }
- 
-+static unsigned int geni_spi_words_per_fifo(struct spi_geni_master *mas,
-+					    unsigned int bits_per_word)
-+{
-+	/* Each sub-byte SPI word occupies a separate byte in memory. */
-+	unsigned int packing_bits = max_t(unsigned int, bits_per_word, BITS_PER_BYTE);
-+
-+	if (mas->fifo_width_bits % packing_bits)
-+		return 1;
-+
-+	return mas->fifo_width_bits / packing_bits;
-+}
-+
- static void spi_setup_word_len(struct spi_geni_master *mas, u16 mode,
- 					unsigned int bits_per_word)
- {
--	unsigned int pack_words;
-+	unsigned int pack_words = geni_spi_words_per_fifo(mas, bits_per_word);
- 	bool msb_first = (mode & SPI_LSB_FIRST) ? false : true;
- 	struct geni_se *se = &mas->se;
- 	u32 word_len;
- 
--	/*
--	 * If bits_per_word isn't a byte aligned value, set the packing to be
--	 * 1 SPI word per FIFO word.
--	 */
--	if (!(mas->fifo_width_bits % bits_per_word))
--		pack_words = mas->fifo_width_bits / bits_per_word;
--	else
--		pack_words = 1;
- 	geni_se_config_packing(&mas->se, bits_per_word, pack_words, msb_first,
- 								true, true);
- 	word_len = (bits_per_word - MIN_WORD_LEN) & WORD_LEN_MSK;
-@@ -451,13 +454,7 @@ static int setup_gsi_xfer(struct spi_transfer *xfer, struct spi_geni_master *mas
- 		peripheral.rx_len = 0;
- 	} else if (xfer->rx_buf) {
- 		peripheral.cmd = SPI_RX;
--		if (!(mas->cur_bits_per_word % MIN_WORD_LEN)) {
--			peripheral.rx_len = ((xfer->len << 3) / mas->cur_bits_per_word);
--		} else {
--			int bytes_per_word = (mas->cur_bits_per_word / BITS_PER_BYTE) + 1;
--
--			peripheral.rx_len = (xfer->len / bytes_per_word);
--		}
-+		peripheral.rx_len = xfer->len / spi_bpw_to_bytes(xfer->bits_per_word);
- 	}
- 
- 	peripheral.loopback_en = !!(spi_slv->mode & SPI_LOOP);
-@@ -523,15 +520,7 @@ static int setup_gsi_xfer(struct spi_transfer *xfer, struct spi_geni_master *mas
- static u32 get_xfer_len_in_words(struct spi_transfer *xfer,
- 				struct spi_geni_master *mas)
- {
--	u32 len;
--
--	if (!(xfer->bits_per_word % MIN_WORD_LEN))
--		len = xfer->len * BITS_PER_BYTE / xfer->bits_per_word;
--	else
--		len = xfer->len / (xfer->bits_per_word / BITS_PER_BYTE + 1);
--	len &= TRANS_LEN_MSK;
--
--	return len;
-+	return (xfer->len / spi_bpw_to_bytes(xfer->bits_per_word)) & TRANS_LEN_MSK;
- }
- 
- static bool geni_can_dma(struct spi_controller *ctlr,
-@@ -548,7 +537,7 @@ static bool geni_can_dma(struct spi_controller *ctlr,
- 		return true;
- 
- 	len = get_xfer_len_in_words(xfer, mas);
--	fifo_size = mas->tx_fifo_depth * mas->fifo_width_bits / xfer->bits_per_word;
-+	fifo_size = mas->tx_fifo_depth * geni_spi_words_per_fifo(mas, xfer->bits_per_word);
- 
- 	if (len > fifo_size)
- 		return true;
-@@ -725,16 +714,8 @@ static int spi_geni_init(struct spi_geni_master *mas)
- 
- static unsigned int geni_byte_per_fifo_word(struct spi_geni_master *mas)
- {
--	/*
--	 * Calculate how many bytes we'll put in each FIFO word.  If the
--	 * transfer words don't pack cleanly into a FIFO word we'll just put
--	 * one transfer word in each FIFO word.  If they do pack we'll pack 'em.
--	 */
--	if (mas->fifo_width_bits % mas->cur_bits_per_word)
--		return roundup_pow_of_two(DIV_ROUND_UP(mas->cur_bits_per_word,
--						       BITS_PER_BYTE));
--
--	return mas->fifo_width_bits / BITS_PER_BYTE;
-+	return geni_spi_words_per_fifo(mas, mas->cur_bits_per_word) *
-+		spi_bpw_to_bytes(mas->cur_bits_per_word);
- }
- 
- static bool geni_spi_handle_tx(struct spi_geni_master *mas)
-@@ -742,7 +723,7 @@ static bool geni_spi_handle_tx(struct spi_geni_master *mas)
- 	struct geni_se *se = &mas->se;
- 	unsigned int max_bytes;
- 	const u8 *tx_buf;
--	unsigned int bytes_per_fifo_word = geni_byte_per_fifo_word(mas);
-+	unsigned int bytes_per_fifo_word;
- 	unsigned int i = 0;
- 
- 	/* Stop the watermark IRQ if nothing to send */
-@@ -751,6 +732,7 @@ static bool geni_spi_handle_tx(struct spi_geni_master *mas)
- 		return false;
- 	}
- 
-+	bytes_per_fifo_word = geni_byte_per_fifo_word(mas);
- 	max_bytes = (mas->tx_fifo_depth - mas->tx_wm) * bytes_per_fifo_word;
- 	if (mas->tx_rem_bytes < max_bytes)
- 		max_bytes = mas->tx_rem_bytes;
-@@ -782,25 +764,30 @@ static void geni_spi_handle_rx(struct spi_geni_master *mas)
- 	unsigned int rx_bytes;
- 	unsigned int rx_last_byte_valid;
- 	u8 *rx_buf;
--	unsigned int bytes_per_fifo_word = geni_byte_per_fifo_word(mas);
-+	unsigned int bytes_per_fifo_word;
- 	unsigned int i = 0;
- 
- 	rx_fifo_status = readl(se->base + SE_GENI_RX_FIFO_STATUS);
-+
-+	/* Clear out the FIFO and bail if nowhere to put it. */
-+	if (!mas->cur_xfer || !mas->cur_xfer->rx_buf) {
-+		for (i = 0; i < (rx_fifo_status & RX_FIFO_WC_MSK); i++)
-+			readl(se->base + SE_GENI_RX_FIFOn);
-+		return;
-+	}
-+
-+	bytes_per_fifo_word = geni_byte_per_fifo_word(mas);
- 	rx_bytes = (rx_fifo_status & RX_FIFO_WC_MSK) * bytes_per_fifo_word;
- 	if (rx_fifo_status & RX_LAST) {
- 		rx_last_byte_valid = rx_fifo_status & RX_LAST_BYTE_VALID_MSK;
- 		rx_last_byte_valid >>= RX_LAST_BYTE_VALID_SHFT;
--		if (rx_last_byte_valid && rx_last_byte_valid < 4)
-+		/* Include the padding in the last in-memory SPI word. */
-+		rx_last_byte_valid = round_up(rx_last_byte_valid,
-+					      spi_bpw_to_bytes(mas->cur_bits_per_word));
-+		if (rx_last_byte_valid && rx_last_byte_valid < bytes_per_fifo_word)
- 			rx_bytes -= bytes_per_fifo_word - rx_last_byte_valid;
- 	}
- 
--	/* Clear out the FIFO and bail if nowhere to put it */
--	if (!mas->cur_xfer) {
--		for (i = 0; i < DIV_ROUND_UP(rx_bytes, bytes_per_fifo_word); i++)
--			readl(se->base + SE_GENI_RX_FIFOn);
--		return;
--	}
--
- 	if (mas->rx_rem_bytes < rx_bytes)
- 		rx_bytes = mas->rx_rem_bytes;
- 
+diff --git a/drivers/spi/spi-virtio.c b/drivers/spi/spi-virtio.c
+index 2eeb79ff5aa2..66edc4dae02a 100644
+--- a/drivers/spi/spi-virtio.c
++++ b/drivers/spi/spi-virtio.c
+@@ -265,12 +265,13 @@ static void virtio_spi_read_config(struct virtio_device *vdev)
+ 	mode_func_supported =
+ 		virtio_cread32(vdev, offsetof(struct virtio_spi_config,
+ 					      mode_func_supported));
+-	ctrl->mode_bits = mode_func_supported &
+-			  (VIRTIO_SPI_CS_HIGH | VIRTIO_SPI_MODE_LSB_FIRST);
++	ctrl->mode_bits = 0;
++	if (mode_func_supported & VIRTIO_SPI_MF_SUPPORT_CS_HIGH)
++		ctrl->mode_bits |= SPI_CS_HIGH;
+ 	if (mode_func_supported & VIRTIO_SPI_MF_SUPPORT_CPHA_1)
+-		ctrl->mode_bits |= VIRTIO_SPI_CPHA;
++		ctrl->mode_bits |= SPI_CPHA;
+ 	if (mode_func_supported & VIRTIO_SPI_MF_SUPPORT_CPOL_1)
+-		ctrl->mode_bits |= VIRTIO_SPI_CPOL;
++		ctrl->mode_bits |= SPI_CPOL;
+ 	if (mode_func_supported & VIRTIO_SPI_MF_SUPPORT_LSB_FIRST)
+ 		ctrl->mode_bits |= SPI_LSB_FIRST;
+ 	if (mode_func_supported & VIRTIO_SPI_MF_SUPPORT_LOOPBACK)
 
