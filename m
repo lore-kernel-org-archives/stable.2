@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340867;
-	b=ZRfJ3Ldipw33DlcR7ThDoZWNPIZVMj/1PjUKjVn5ocPIWTN7l5VeHPV97CQD9j199JVk
-	 pytIFC5sRdFU0dzC6jAEgO4H0ddSfUxLdBKeDScrGDb0O8NBYOI18XCBOlZNmCrCJo1fe
-	 7RUNXF9xThvu5XoJ+NLrxrwqvwQw2i2f0/LxefR4H38ZU21mrFE8IUl2bvfv9Dco05tuv
-	 axXq+ZqgVJgFqfrdjUb66y6wLQfk/C5Is/Fnc8FyHEWTPLPywkyia/CLCDBPtvVxCf7Fz
-	 hwDshaRVhS4f24k4hUnQIVrelfegl1p1tR8zSZfDIgnSCbc5SZirPJ1ySfzXf1Mp/Mg==
+	t=1797340869;
+	b=L4dlQR45MqeNV58DBg/DidybBAKg6jRowWjFQiGNDxvl8YuJP8sgg9f7tsz7pKAmi74W
+	 8F52kx28/5Pi5N4cbHCGSFiWRFIchA47RDxpAQk2/FciPUSqkPFrkb01IfV3zg7N6/KgN
+	 tlMMADvalpeUgUdPE3VW8UzXmH2actSh8ehuC4jS7Lyjc/4asPTmujHZPxcaAyotAxA89
+	 Nz+USIqMLiy4+lc3u2V/Ihbh2L4+AJl9Q5jQJhyXY6Vq6j6whehv8iScfMiti4ke9mu4M
+	 fFtcPKEIuBkTq2/96HnIuil1SmIde6U5DWSozHCpAOlpjHIk09Ynp0sUnU2q5CI/LtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340869;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JzLLidp/7vQfTMmfNjZCUe4riudzrGytyoA2l2MujBk=;
-	b=qoRKaEX2XN5bqq1jI8IZ2hOxeVMuSWF+9AobXYYa1dmPPqATkEfcwA3v14uu1/XYumhy
-	 RKt6SvIask5dzen80xBmnMBbmnAbgYTxCITXzznnC9GVRw3T/9HlD5iCm+OlOA1k4GeKP
-	 ijENnG4bOPL00yiKmL3KK0kHdSWbnpxD9oaEMC72b/S/9VQnDjFrYzN6LWltJiy7wSwiW
-	 iL3PQAtTZ4g8IeRR3v1Nnv+1aP+2rAN22tf4yE9/p9i4UzAZusiwsz2nqTJNX27BI5Z5x
-	 PpbSJbDzkThBxUl3cNQyIEHhxvsP+UWaCitXzmkYqyESSlk6Df8Oto2GGskTJwQ1gYA==
+	bh=qDmpI9sAcHqVBAbq8KYTsKPYy5ZDzf1rj1Imfd9lIuE=;
+	b=KXap2Q5oSgrU8wGxCxQ4HFJBakR5fNtnG+pJhhoCEyArgLT3a0nJ7ivsNiHHatgkttjF
+	 yl6UTqVSmDuR3bFBlfWCf/7rPLVIAw4j1EIucKuAEqby4ZMLCwZIba00qB6nXYBXcf4xo
+	 iIIPbquDB8O6gCHtQWwTrfPGTmbiwd2E44sEcxjL0kVpY2GLV9MnTfnD366CD37tppHJF
+	 bJTpgQSsJgxf+ycpZ/gRhg0KYkwdNnLcj3oMlOgDrIh0KMuunyFCaT/rH3RQtrl4wlDfd
+	 EO53h3A6D0aoZqv18GLuNxgWMlM5KUUPyYWJcBLv25AusszpRz3eODU8mF+jqZ6aT7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GNVyNtgi;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OShFOGdY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FB7606A327
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:21:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1D47606A326
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:21:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GNVyNtgi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E2D91F01565;
-	Tue, 15 Dec 2026 13:21:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OShFOGdY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6BF41F00936;
+	Tue, 15 Dec 2026 13:21:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340866;
-	bh=JzLLidp/7vQfTMmfNjZCUe4riudzrGytyoA2l2MujBk=;
+	s=korg; t=1797340869;
+	bh=qDmpI9sAcHqVBAbq8KYTsKPYy5ZDzf1rj1Imfd9lIuE=;
 	h=Subject:To:Cc:From:Date;
-	b=GNVyNtgi4jyKH4OdWs/G1aB4wfcdf3m38TphnwazMAt9cLnOA9z6SXTKFktd5v4jY
-	 6VN6j5Vri4XiYDX2B/DHHTdG3aaMGIZdS3ZD8lUP3gzT+k0bPGDCJ0d0TB40ndVt8N
-	 4xOZz4JN+dwWw85ywQ2HjFsSRao7zZWIXw5PlXII=
-Subject: FAILED: patch "[PATCH] Bluetooth: RFCOMM: Fix slab-use-after-free in" failed to apply to 6.18-stable tree
+	b=OShFOGdYZCXVIrLSmfHeseftWLpRfMx2umTo46fsB9EIcWUI/N1Can7V/qHNOdP8K
+	 6S+DFyNo1vhJ53RI7f9yOYDnmHeeorrJls2wjPKquNjCbssmPEYkQQ2Sx4zomHRIIg
+	 Juxq02v7AunGz65t18gkTAFR7L4c7ocqAV/2MVXg=
+Subject: FAILED: patch "[PATCH] Bluetooth: RFCOMM: Fix slab-use-after-free in" failed to apply to 6.1-stable tree
 To: leicheng.dev@gmail.com,luiz.von.dentz@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:10:22 +0100
-Message-ID: <2026121522-properly-repeal-e05e@gregkh>
+Date: Tue, 15 Dec 2026 14:10:23 +0100
+Message-ID: <2026121523-parabola-snore-2ae9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x cc0b0a62cbdec439eb67fd94dd6e7e2c061c62eb
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121522-properly-repeal-e05e@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121523-parabola-snore-2ae9@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
