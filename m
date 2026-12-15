@@ -1,47 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338408;
-	b=zAmqReVeJBKPJsghpYe63dQk33wkPbi2sxyBCOaB8k87c6negjZmdbW8/OIAloAo8mvx
-	 HC3W6YRbUKe2j53ZykZCBjyHdVXDRtX2N+NAa/4YdVTwme/F5TuNXJS5uu9/HKZ4kDj/P
-	 69x5JY8w33YBTGQug5gjsrwOwQ4aTw5N7znshwnrDx1P885BM96gp2FWzigffYb1qnZjp
-	 0xzhksr6ZRwq05iZ1EA6J4k8TA/DfcYwKXWKLmziFtihCnn42D9ZqfQ+faZPKNtAiCT3V
-	 3LeUDu63+aiPaSLGOVFnm0HxjauBL06RMitMyMYzS8iLQU1H8t8W3+72Xt530+QNa/Q==
+	t=1797338799;
+	b=KHHTDN++ZQ7S/zgJ0mlkcie/XuQpm7ivnOoGdBdFJso7cUOt181M9iHSBcR5WQ6IUXfx
+	 x1ajLxKxrTHYzaFYdbNLqba1ZAWElEjye8kwda+PhDxQjE75a13GmR25pQ/OJZX1E18xr
+	 L6/nOdqg47aIVyLNahvYmX/mD+XDfZgNLHRvovyo/IUzRG4MZFD+XhdmsT/yV35FHV96A
+	 mnAa0Di0ZTOWeZwFyofVA36+bRr9ankWHUrjLSxy6SWD7k8yjJvoG58X+Y4FDfyESPBSI
+	 G7egw5n+QtPStglNAEmjOo5xkXUOBN0kve9KcxQ1pJ3UrYcVv1Er+O4XJHxmVXuq0/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338408;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=IF/xC/MzLxRywRToh65Bv6M+14puk8/wfFU+hLo5sWc=;
-	b=XTh6uHOhNOSfWMo/Ts39xDyAgUXQwoYB8JX3RWyppl5iGdCpEcUuHINtcOSL7/4hi44C
-	 tUwU+/Kq0T8KH/N9lhb7YWQuAmm5ZVkxpUwjMmZS1/nFiC/zDWRNkztaocnVu7EEjQHzl
-	 OlixEqT1IJKTQSrRU5+G8rpci8yfc/p6Y6VUPvZmASJRU6HVkReJprnQUScSyH9j1Yn4d
-	 J2E8J8Wz8ky7koZZiDGh6eM6yI2UUIORX7jQ73xMZuZKsqQyRUoMCk1trqq30J3DbWARl
-	 hQ5gULjuf8dP9Zx4Nc4qg//BaVz6gTeDR4v1z3aA5zqdaCyBpX6dfrqMSdDI19SV48A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338799;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=NUCC0vbODVajEwsBe85ITsUfV7Gtzq2kJOCHF3xVjRA=;
+	b=tvlBeKU2xVhKV5gTI9X6ex+dItNMIyCFuqFLy5ilpErXSfQXa7qsWkRpMLDvizJp6x8d
+	 II1/IptiMN47iHu9pxU5oFBEkz4yUI3W89vzpFKB8zibEuexaBZtueI1NRE5r3Go3fSb8
+	 Im3ceZjaZZLmhSKk17qmN4gzxe5RRb6erNepgUaIDPHn4fYXm5e+Eah+MeBpdZHIcvKiZ
+	 duZQGcY6YCNuVzd0QgHSkSZ9PslkwGDzvnYcquQw35Jk+X50m4/vt2Ya8wqMC/ILgdUWM
+	 9MmsJriBYXyAvs12Cn1Q5AV5MPfMUvLGav7uAQkRQNMRFMJrfI5R80X3JUv9PFYiMAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KaQxFn+I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Db4mkiOz;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 132F1606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572FA606A31D;
+	Tue, 15 Dec 2026 12:46:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 572FA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KaQxFn+I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D5891F01564;
-	Tue, 15 Dec 2026 12:40:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797338407;
-	bh=IF/xC/MzLxRywRToh65Bv6M+14puk8/wfFU+hLo5sWc=;
-	h=Subject:To:Cc:From:Date;
-	b=KaQxFn+IOMbCFg1hRcx0rqZasGw5zuLIOI3XANNJfREzKxlAkbwVT5gZHnLxFWvph
-	 y3HGX3LoF1Mnn+XD9R7UZ1360V0hw00synaX9IZix5NvHuA3MD0Rl02bIh46Y6fdj6
-	 bUDllkfYu30OKEjxsdojrpY8KvWCEx5LZrruN8XQ=
-Subject: FAILED: patch "[PATCH] ext4: don't cache unzeroed blocks as written after a failed" failed to apply to 6.1-stable tree
-To: daejun7.park@samsung.com,jack@suse.cz,ojaswin@linux.ibm.com,tytso@mit.edu
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 13:33:20 +0100
-Message-ID: <2026121520-guy-doubling-046f@gregkh>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Db4mkiOz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797338800; x=1828874800;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=NUCC0vbODVajEwsBe85ITsUfV7Gtzq2kJOCHF3xVjRA=;
+  b=Db4mkiOzQOGT+NlX+Sijs+M3WzTj1BiC1H4sWz1EKfvGB7jFVqVqaEHL
+   QuvyCh8ZvjHJlozPViYmvfY4IcovQ0DIleCAMHgzIz8WyEOLfy92ArV2y
+   5q9tI984Qo+cEgyzXQm7dj9XN0b7cW3+5UIq2aZaNMR2lzRFSDZSYEz8R
+   hUWXijou1/CmyJDQOwJPA9oK51205RTPsf7rb2933117dd1t2MOC+XjZG
+   oYfCCpcW47X7MZS1+oKCjjoghuelhs6d64DEUjMEmrlYOcdkLd3F+gyB7
+   uPMnFDwwY49T8Mx5VP3wp6qOXi7iJfIky0ofYtZXSbSEcigrXWT79I06J
+   Q==;
+X-CSE-ConnectionGUID: mNn7eZ8ORxWDsYszq5/x1g==
+X-CSE-MsgGUID: UCo70/yFSbeCq+OXxV7zsQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6377971"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6377971"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:46:39 -0800
+X-CSE-ConnectionGUID: DKtjPb8vTQeCYipUUQPgAg==
+X-CSE-MsgGUID: Y62Ai+1kSg+ucSXxjhp92w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16905977"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 04:46:36 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id 31AE59B; Tue, 15 Dec 2026 13:46:35 +0100 (CET)
+Date: Tue, 15 Dec 2026 13:46:35 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Lingfei Cheng <chenglingfei@foxmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-usb@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Dan Carpenter <error27@gmail.com>, a-govindraju@ti.com,
+	rogerq@kernel.org, radhey.shyam.pandey@amd.com, sven@kernel.org,
+	ethantidmore06@gmail.com, marian.c.rotariu@gmail.com,
+	sashiko-bot@kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3] usb: typec: tipd: fix stale connect error in polling
+ mode
+Message-ID: <ayE2q2O7fPWqixgc@black.igk.intel.com>
+References: <tencent_119A4E882821361B0F445CC8CF386407D806@qq.com>
+ <ax0fmBcws5hfstzR@stanley.mountain>
+ <tencent_319874A444E7B0FD78BCE3267E6221ADC109@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,94 +87,38 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_319874A444E7B0FD78BCE3267E6221ADC109@qq.com>
 
+On Sun, Dec 13, 2026 at 10:48:23AM +0000, Lingfei Cheng wrote:
+> If the connect callback fails, tps6598x_probe() logs the error but
+> continues with interrupt setup. In polling mode, it queues tps->wq_poll
+> and then jumps to err_disconnect because ret still holds the connect
+> error. This leaves the work queued, so tps6598x_poll_work() can run
+> after devres has freed the driver data.
+> 
+>   BUG: KASAN: slab-use-after-free in regmap_raw_read+0xa4/0x8c0
+>   Read of size 8 at addr ffff888010dce8e8 by task kworker/u8:0/13
+>   Workqueue: events_power_efficient tps6598x_poll_work [tps6598x]
+>   Call Trace:
+>    __asan_load8+0x94/0x100
+>    regmap_raw_read+0xa4/0x8c0
+>    tps6598x_block_read+0x12b/0x200 [tps6598x]
+>    tps6598x_interrupt+0xf1/0x540 [tps6598x]
+>    tps6598x_poll_work+0x4a/0xc0 [tps6598x]
+> 
+> Move the ret check into the client->irq branch immediately after
+> devm_request_threaded_irq(), so only IRQ registration failure takes the
+> error path. Polling mode no longer inherits the connect error and probe
+> can complete successfully.
+> 
+> Fixes: 0d6a119cecd7 ("usb: typec: tps6598x: Add support for polling interrupts status")
+> Cc: stable@vger.kernel.org
+> Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
 
-The patch below does not apply to the 6.1-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
 
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
-git checkout FETCH_HEAD
-git cherry-pick -x 79906e00636e7e7831489e9c6a53dad1ec7a3399
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121520-guy-doubling-046f@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 79906e00636e7e7831489e9c6a53dad1ec7a3399 Mon Sep 17 00:00:00 2001
-From: Daejun Park <daejun7.park@samsung.com>
-Date: Thu, 8 Oct 2026 10:25:36 +0900
-Subject: [PATCH] ext4: don't cache unzeroed blocks as written after a failed
- zeroout
-
-ext4_ext_convert_to_initialized() may zero out the blocks before and
-after the range being written and convert them to written together with
-it, instead of splitting them off the unwritten extent. If
-ext4_ext_zeroout() fails for one side, it falls back to splitting the
-extent, so the blocks on that side stay unwritten in the extent tree.
-But zero_ex1 or zero_ex2 keeps its length, and ext4_zeroout_es() still
-inserts those blocks into the extent status tree as written.
-
-Until that entry goes away, a read of those blocks returns whatever was
-on the disk before the extent was allocated. A write to them is mapped
-from the cache and goes in place without converting the extent, so its
-data would read back as zeroes once the entry is dropped. To reproduce
-on 4 KiB blocks with -o nodelalloc: fallocate 32 KiB, map the last seven
-blocks of that extent to dm-error, write the first block, restore the
-mapping and read the second block. It returns the old disk contents
-instead of zeroes.
-
-Clear the length of an extent that could not be zeroed out, so that
-ext4_zeroout_es() skips it, as the comment at the out label intends.
-
-Fixes: 308c57ccf431 ("ext4: if zeroout fails fall back to splitting the extent node")
-Cc: stable@vger.kernel.org
-Reviewed-by: Jan Kara <jack@suse.cz>
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
-Reviewed-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Link: https://patch.msgid.link/20261008-ext4-fc-zeroout-v2-1-55cab1e24fa3@samsung.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-
-diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-index 453c4492805c..c8fb68bbbf74 100644
---- a/fs/ext4/extents.c
-+++ b/fs/ext4/extents.c
-@@ -3755,8 +3755,10 @@ ext4_ext_convert_to_initialized(handle_t *handle, struct inode *inode,
- 				ext4_ext_pblock(ex) + split_map.m_lblk +
- 				split_map.m_len - ee_block);
- 			err = ext4_ext_zeroout(inode, &zero_ex1);
--			if (err)
-+			if (err) {
-+				zero_ex1.ee_len = 0;
- 				goto fallback;
-+			}
- 			split_map.m_len = *allocated;
- 		}
- 		if (split_map.m_lblk - ee_block + split_map.m_len <
-@@ -3769,8 +3771,10 @@ ext4_ext_convert_to_initialized(handle_t *handle, struct inode *inode,
- 				ext4_ext_store_pblock(&zero_ex2,
- 						      ext4_ext_pblock(ex));
- 				err = ext4_ext_zeroout(inode, &zero_ex2);
--				if (err)
-+				if (err) {
-+					zero_ex2.ee_len = 0;
- 					goto fallback;
-+				}
- 			}
- 
- 			split_map.m_len += split_map.m_lblk - ee_block;
-
+-- 
+heikki
