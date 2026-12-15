@@ -1,72 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363473;
-	b=iqHsAHmFug/joA3nOvODFpWlFXpX8YXu5zbSXwGTUyS/ImIaV4yE8v9j6YD+9a5MwX+j
-	 oQK9I8eEFyqpdiaU7Isa23UXlQz5Bceu0Z30/rLZS6ZnJUENC69JuWv0zAYHzOj7CIk2M
-	 JRFf+mzbI5Ku/6KIszd113TFtxD66bBiL/XnUhixAJoJmNfN2gofgEbsrjlcdiHLOO2Zc
-	 Fg31lc0OqHkAt+2Ob84xrEWrugkmGO6WGQPgW5xwSOfutXzdLNdea5GUGuK4Jb44D6YqD
-	 wfvoiDfvqBvamwREMqUuM58XgnECwyyxOlEJNM3ybD0Lm64lGO+nhOIPyunDs0jOTQA==
+	t=1797363622;
+	b=mxEULNS31m/FeQ+3I+7K4cgAea0NxyP6D7Gmi5zfpcD4gkH4qraoA1B4CAwSk62XP9uF
+	 GVwDl9Si4bakwLRSbX2mX0svUA5DZTMQ2cYwJEt7BPuDzhdRDSyZQ8OSmw+SRNSYpur0U
+	 8tqv30n+zjT8H7EOGKY2eBckwKdZ3RmSuhLWCO92tejeuSCHBPrwndxXLdxbyseGbo+19
+	 HdIVBGFq8GbcSBlv1deobFZJtgvBkNlUykssAYoCfrDX8k4Nh9P+m+TIw2x6vvTzTzFjz
+	 EDTl+gLyqVu56jwbpOg/gBKtcxT48rU2Pk2tRQa6m1tydDAw3ox1JWwKPYqUyx5/d+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363473;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Content-Type;
-	bh=8VF+1HDbaTv7gtlDBt2XlmCzMzg/tEZfNXU/MdirmR4=;
-	b=A17Uc5M4nMoltVy/lMhxZNNODmZtZIHljs/kVnvbqfcUw6e2DWMcDvESQa9bpsdNY3e0
-	 PnAAbsbfd1dPd683H0sxs1grndnzL/Jyk0Rh+c6env2lvawqjx8jxupzkV75oFclH5dsg
-	 5aLCiiPpe5YiJrloabe31H601b2mzX4xwtjoGsA5pRFKv5eCRj+8EA1Inv83n3rT7u1vV
-	 mQAZW3M1avc75Plbd5To1DV105eWJXqObU2vjknDMrnrHIYhu/F7pk8JRVb6Xx8jTRZgx
-	 KsQ/3CTRShcIxEQ/aMcW3ulkcS0TxeU/YESwE7glBvUt/Ckx0Kr9t6k8IIMufWqvzjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363622;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5xtT7Ig3rqjZslep53/DEvT32A25ShgVH6H5AZbV/dE=;
+	b=jY3Ws5ftCLsAbCvwB4F/nkTqC864Z9fYKfXOmZeAcSHyLkGq+fHppmS27ppOkIEovh75
+	 4lhEm14kqzv8INKEQC3VnTdky/JE/igQBCnBj6aw3nMgqtfnPLzrb6qh7cYCoxMTMb3ta
+	 HCbLu1Wa6Z/pYYjjpV8yKkZ/9COg2GeRk5PtymHQV2S+gANTy6jf4v+plxdgyA58V/Laq
+	 U6Vovntmabn2CsAf/ZypmoIbSH0IyG1i0S7Q8QLSli5pChuyHw1ddfjyQW3XwUOfNcQIz
+	 8YXKpjsUBv9ONNuIE320vztp6j4od3miYAiazf9m8PJpYzs+5wX1VHWxauhZS2+cAsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rkolchmeyer.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ua2zbzYL;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mMG900eV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCBA606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 19:37:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CCBA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rkolchmeyer.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06B22606A336;
+	Tue, 15 Dec 2026 19:40:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ua2zbzYL
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-38a3b2cd6aaso2843920eec.1
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 11:37:53 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=mMG900eV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAC331F00936;
+	Tue, 15 Dec 2026 19:40:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797363472; x=1797968272; darn=vger.kernel.org;
-        h=content-type:to:from:subject:message-id:mime-version:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=8VF+1HDbaTv7gtlDBt2XlmCzMzg/tEZfNXU/MdirmR4=;
-        b=Ua2zbzYLpxCIYgsK/XQOAwtJS7SkxZeRYOvAi1JWslki4JGjP6pa03yh0I3rAXfB6U
-         fAE3gXatGmlHR2c0cN15EcHftHVFbNt9l3f3kxY34096Hd8e8oVgdFCp5Bx2+ZBCdkPy
-         m749/apXcplsL5zAFvtBhqt0RRXruJ9MTBwR78pUUJaCzZaSb+eeLJKKbNeypePjcPqm
-         tdzjvulhKECV9W19i/Iyxh8/eJrJ6JUj0wxbGebVS6oKupsT+BkKcLxIz9sSqsuBec61
-         LLRwgA3EYG3Xv9vdf1fNWqqIxOlw3GieIPjgIwwJyTEmjWBxx9qFOHv/bcRLUNUhcQq8
-         t6gg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797363472; x=1797968272;
-        h=content-type:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8VF+1HDbaTv7gtlDBt2XlmCzMzg/tEZfNXU/MdirmR4=;
-        b=HGNpqKbDXxz5cvYnZgubynhgcd5R3wadqwZGoUIBYnUs9OKIuCXnEwh20GBDX/L0yH
-         A6U7i1U+O7lz1mxweV2o0iU5QOdkiRIBjB3x1dM7ZBFwBshVzKcRN7LUCq0Z7I6DKy4X
-         bMF6+ENQSESiP1JwP/MpX8Tm4k1Yg8k7x5INUZOI7T5DvW/G0VFjTE6QKEurkjuoUgE5
-         TEeNS2/TzsqApi8TQVUcqkw4nsPlJhSniR7KA6EJI7gkQjtkq8OaOvsDtaTp9uqt5j0Y
-         REMyEFeOhxvAFZblpP71CS4Wg3NV1OlcUZI1nHNNLqCghzY/nBl2/C3XVcwibN9S54vX
-         0QCg==
-X-Forwarded-Encrypted: i=1; AL+hErFMvYR38YwHhFSq8ugTmv8mrEZbdEIKjrW1WP/cE0bqE7Dif+xTF7F0e27gf/tMzv7aNWZrkTI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG5crrG5pKCWovW7K8dDbACjiGxEmRY5VjucoXOmKGYNj0vZ/fe
-	wf4uWQONmGCsvLkSNjVt+kYsx39fQAtDKXMq9bCIMz+1UZp0PxxDd8auxvdqRxM6WIkqy9CPbzw
-	eKWCBw9vpipByXDV2iaik1n+1
-X-Received: from dyay26.prod.google.com ([2002:a05:693c:62da:b0:386:e30f:2e14])
- (user=rkolchmeyer job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:4352:b0:389:c26b:7cd2 with SMTP id 5a478bee46e88-38a546f0b49mr395160eec.28.1797363471970;
- Tue, 15 Dec 2026 11:37:51 -0800 (PST)
-Date: Tue, 15 Dec 2026 11:37:51 -0800
+	d=linux-foundation.org; s=korg; t=1797363621;
+	bh=5xtT7Ig3rqjZslep53/DEvT32A25ShgVH6H5AZbV/dE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=mMG900eVn6qW+NLh0KdKJFeKYz2+rJ9KhA1r7SlLkp3U2UHUAwIl5dwCSWia/WMCa
+	 RUBKiJYx5YVpobMncj9FHuWqya7s0Jv/ArqW/0CYZ140p/orC3qrfJoVJk4EErLcSA
+	 N5dAwsW6ZUpkBzGNbhlCf0bUMNUWYwEEiXx0Wsws=
+Date: Tue, 15 Dec 2026 11:40:20 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport
+ <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet
+ <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Suren Baghdasaryan <surenb@google.com>, Shakeel
+ Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn
+ <jannh@google.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh
+ Dickins <hughd@google.com>, =?ISO-8859-1?Q?J=E9r=F4me?= Glisse
+ <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra
+ <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>, SJ Park
+ <sj@kernel.org>, Chris Mason <mason@kernel.org>, Josef Bacik
+ <josef@toxicpanda.com>, linux-mm@kvack.org, linux-doc@vger.kernel.org,
+ stable@vger.kernel.org, Hugh Dickins <hughd@google.com>
+Subject: Re: [PATCH 0/4] mm: yet further AI fixes
+Message-Id: <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
+In-Reply-To: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
+References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,77 +67,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261215193751.1607768-1-rkolchmeyer@google.com>
-Subject: [PATCH 6.12 6.18] idpf: avoid double-free of rx_ptype_lkup on vport dealloc
-From: Robert Kolchmeyer <rkolchmeyer@google.com>
-To: rkolchmeyer@google.com, stable@vger.kernel.org, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Commit f6242b354605 ("idpf: fix memory leak in idpf_vport_rel()") added
-kfree(vport->rx_ptype_lkup) to idpf_vport_rel() to fix a memory leak
-during reset, but left the earlier kfree(vport->rx_ptype_lkup) in
-idpf_decfg_netdev() before unregister_netdev().
+On Tue, 15 Dec 2026 15:47:34 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 
-Because idpf_decfg_netdev() runs without holding rtnl_lock(), it can
-race with a concurrent idpf_initiate_soft_reset() holding rtnl_lock():
+> The usual deal - some more fixes found by our algorithmic overlords,
+> filtered and beat into shape for your viewing pleasure.
+> 
+> I filtered 11 patches down to 4 (!), and we're left with:
+> 
+> * mlock (~medium priority) - per-CPU mlock batching could race in such
+>   a way that folios are left mlock()'d even after being munlock()'d.
+> 
+> * mlock (low priority) - don't mlock ZONE_DEVICE folios, which nothing
+>   ever munlocks, leaving the Mlocked count too high.
+> 
+> * madvise (low priority) - don't hold zapped pages while waiting for
+>   uffd.
+> 
+> * madvise (low priority) - stop MADV_GUARD_INSTALL on a fatal signal.
+> 
+> None really need to be prioritised for 7.4, can send all for the 7.5 merge
+> window.
 
-  CPU A (soft reset, rtnl_lock held)       CPU B (PCI unbind / remove)
-  ----------------------------------       ---------------------------
-  idpf_initiate_soft_reset():
-    memcpy(new_vport, vport, ...)
-      // snapshots vport->rx_ptype_lkup
-    idpf_send_add_queues_msg() // sleeps
-                                           idpf_vport_dealloc():
-                                             idpf_decfg_netdev():
-                                               kfree(vport->rx_ptype_lkup)
-                                               vport->rx_ptype_lkup = NULL
-                                               unregister_netdev() // blocks on rtnl_lock
-    memcpy(vport, new_vport, ...)
-      // restores stale freed rx_ptype_lkup
-    rtnl_unlock()
-                                             unregister_netdev() returns
-                                             idpf_vport_rel():
-                                               kfree(vport->rx_ptype_lkup) // double-free!
+Sure.  I'll scoop these into mm-new - I'm accumulating a little pile in
+there for the next cycle.  I expect I'll be retransmitting many of
+these to others once various trees are set up, we'll see.
 
-This causes either an immediate SLUB freelist double-free BUG_ON in
-idpf_vport_dealloc() or silent kmalloc-4k freelist corruption leading to
-delayed GPFs in unrelated callers.
+This makes things (much) more convenient for me and for others when
+preparing new material, poking at things, testing, trying fixups, etc.
 
-Remove the premature kfree(vport->rx_ptype_lkup) from
-idpf_decfg_netdev(). idpf_decfg_netdev() is only called from
-idpf_vport_dealloc(), which unconditionally calls idpf_vport_rel() after
-unregister_netdev() has serialized and drained all netdev operations.
 
-Mainline is not affected because commit 822cd0923344 ("idpf: avoid
-calling get_rx_ptypes for each vport") moved rx_ptype_lkup out of
-struct idpf_vport to the adapter level and removed both kfree() sites.
 
-Fixes: f6242b354605 ("idpf: fix memory leak in idpf_vport_rel()")
-Signed-off-by: Robert Kolchmeyer <rkolchmeyer@google.com>
----
-Note for stable maintainers:
-Applies cleanly to both linux-6.12.y and linux-6.18.y. Mainline fixed
-this incidentally via the larger refactor in 822cd0923344 ("idpf: avoid
-calling get_rx_ptypes for each vport"), which is not appropriate for
-stable backporting.
+Claude isn't very happy with [1/4], so I did a quick runtime test:
 
- drivers/net/ethernet/intel/idpf/idpf_lib.c | 3 ---
- 1 file changed, 3 deletions(-)
+: 1) The direct path takes the lruvec lock once per folio where the batch
+: took it once per 31 folios, and that hurts when several processes mlock
+: the same file.
+: 
+: Test: a 64 CPU KVM guest with one NUMA node.  One process keeps a 64MB
+: memfd mlocked.  N more processes map the same memfd and loop, either
+: mlock() + munlock() of pages which are already mapped, or mmap() +
+: mlock() + munmap() so that mlock() faults the pages in.  Millions of
+: pages mlocked per second, median of three 10 second runs:
+: 
+:                              before    after
+:     mapped,    1 process      11.56    10.85     94%
+:     mapped,   16 processes    25.53     5.68     22%
+:     mapped,   64 processes    22.48     3.32     15%
+:     faulting,  1 process       7.07     7.04    100%
+:     faulting, 64 processes    15.15     2.67     18%
+: 
+: With 64 processes the time spent in mlock() goes from 1.5us to 18.6us
+: per page.  I don't have a profile, but the lruvec lock is the obvious
+: suspect.
 
-diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-index fd41d4bba8e7..ba9fa3c17752 100644
---- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
-+++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-@@ -1050,9 +1050,6 @@ static void idpf_decfg_netdev(struct idpf_vport *vport)
- 	struct idpf_adapter *adapter = vport->adapter;
- 	u16 idx = vport->idx;
- 
--	kfree(vport->rx_ptype_lkup);
--	vport->rx_ptype_lkup = NULL;
--
- 	if (test_and_clear_bit(IDPF_VPORT_REG_NETDEV,
- 			       adapter->vport_config[idx]->flags)) {
- 		unregister_netdev(vport->netdev);
--- 
+A 6x slowdown is a lot.  Many processes mlocking the same file is the
+case which Hugh's mlock rework was written for (ebcbc6ea7d8a
+"mm/munlock: delete page_mlock() and all its works").  He said "We have
+recommended some applications to mlock their userspace" so presumably
+real-world workloads care about this.
+
+: 2) A batched mlock cannot tell "my munlock has already run" from "this
+: is a second mapping".  If two mlocks of one small folio are both queued
+: before either batch is drained, mlock_count now ends up as 1.  That
+: needs no race and no second CPU:
+: 
+: - map 8 pages of a memfd twice, mlock2(MLOCK_ONFAULT) both mappings
+: - touch the pages through the first mapping, then through the second
+: - munmap() the first mapping
+: 
+: nr_mlock then drops by 8 pages although the second mapping is still
+: VM_LOCKED.  Without the patch it stays where it was.  Reclaim will mlock
+: the folios again when it finds them, and mm/mlock.c already allows
+: mlock_count to undercount, but until now that needed the folio to be off
+: the LRU at the wrong moment.
+
+I haven't got my head around this at all yet, but it seems minor. 
+Shall poke at it between eggnogs.
