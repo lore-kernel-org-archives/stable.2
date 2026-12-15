@@ -1,102 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342185;
-	b=yRiqY3Q233HD6otcNSGRYc9RkbwCBVopI/+ZkOlPPu00anSnZdNkyvfJqbO/nOJHzR1v
-	 QtterzaShtdqBGKWUvyASNd0gaURQOK7KuI/LYGEC2hDre5tsGi42qsWJRKVFpyG8gHZu
-	 P8ixvlG62szdVctWg6Pqw/JV1fqbiPWw8jyyasn06S0tgncWkljLfmLTBjI73SfuJRJtQ
-	 GN1tViYFRCBpNnqXydKCUYwQvtiqVkPJbmYpd+BYDgdsV7yJndOzomxcpscydBSSVNkq2
-	 baDLHhm6B4skkYMUWehYmHwWr774Xpvu/P3OvSMdQc3Jf/rXM2JpMLnDvcz6s4pd5rQ==
+	t=1797342186;
+	b=Ej/N3Waux6fYXKn+FUdYTv80UqEuE+5t9AYc3mMnkfhyxruoeke3k8qx0Y5xkdk0q3iX
+	 ixR2TG8hmZZnuz1z0akGzHxMhaDnMhCt9dsHhDrkU3NqRuImY7/rX8mdy+JB1s457n+7s
+	 avNRuXB2U2pXpnUC4+wtfrS27IGkv2B4IR0KyhgleGoVWrAPj4sK90a5yyZ3QicDJjYvV
+	 lsjOumhKidAq4u/lNaZuFfx7CA/B0rR46otHRHhKEfyhL9njwUtkOv2cdYirRZ5ynlhyx
+	 FYUGFJPRcASryeYkXWcMV6GJGOkGTc9Bcqny5Pxyi2KB+9qnFJEsaCphgygcnicN3Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342185;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0Iq7JK20rgrLZ02Vopnv0TnxDR572FmcT2voiPjjofI=;
-	b=GuCceN0SxK6IcpQukPQFnb1F+us9K727jyO1nB4fq9c2FLtCBAW1Mj3YwW5wZIbD8SFj
-	 30b71QOZD1hPS/AMlMP/Nd7Q2g5TKEkejl+N8u/P8aHG8DozaluD5oHDEmIWvZKk2lpl1
-	 8ppq/3xPe/qDSwN7dAhrG+ZT8UVj0J0lVluvmEheStE0obvgwbO5neqQ2JpcSvVidVy9Y
-	 nR3SxpmzeMTtdYXC0Yp2EfrjYP8c6TE5SemiuCNUR2ctYCv6R3tlc7eNpMOg15wM3PWze
-	 AfgyFPpgaq7su+dksiZh9tArPC0Xx0kyLCpqI5azWnXR9TnpSyyML+HqY2xMDmg5QAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342186;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=/zvKMe6FOZDyWDNwWCJu7A0zaoUaL/ybcaDJbUIuavc=;
+	b=nEAjfEXEfPmub2tGztX740/vhvY3Cx1cGgaxs24RvG4IWDeooXGSNj7LZW4kkhPnbVxy
+	 j7mbrJVTrWdF9cGhG4xfvIMJNws/1Wk/3wVydwt4u0Q+vDhAyxVcIBeK9VZTCXCIeKL25
+	 EqjPNlnrghphduS1XpDf39AZkBNk24Gt1q7TGvswyu/IZIDBRnoWFOOmyX9R/nOMpwT0e
+	 B5vy0bpxiY5Jx6YOnm/k5g2ek9qsxXam/hyER/z97Ixw6dYRm2K43wsBBT/aiL+DaAoJO
+	 aUaj8/Y98kH2UZ1Gq67/nsiYAWay8pmHpzABh1CWdKwDwfAPAtrIpgghN/vihc5SRlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloudlinux.com;
-	spf=pass smtp.mailfrom=cloudlinux.com;
-	dkim=pass header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=ZHJOjtnS;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PC33malO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B77C4606A32C
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:43:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B77C4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cloudlinux.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cloudlinux.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96D5606A32C
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloudlinux.com header.i=@cloudlinux.com header.a=rsa-sha256 header.s=google header.b=ZHJOjtnS
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so318589a12.1
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 05:43:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloudlinux.com; s=google; t=1797342184; x=1797946984; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0Iq7JK20rgrLZ02Vopnv0TnxDR572FmcT2voiPjjofI=;
-        b=ZHJOjtnSxtHgHaSewHc9TGsEWxxcz4auQ+MM9MGV5tumY8n/o7U6/QBRsm+dTwh2b4
-         qhyEfo4hIAmYcb63HMLc2CKqzkGUruXYQrpXvEZjSehOy7at1R4QbvAuxFN50C5CkYNi
-         CeB/mQ6O473xYMNco64PLPappEJzfbvJi6+c9MOjfow8pBvra4Ndrz1Fq23A49mfnaOd
-         SSBG0tg1yqzKTpAjXSnqSUovHCdWcX/WY1jSMUmvr1wI7y096zPT1xmM0AytuMNDfuuM
-         jksyVMvJSMQJi9ow7yND/K5QpLg/61zHqmA6s8BCIJ+waOsgI6x9QOL8ih5XanKvNsPI
-         InfQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797342184; x=1797946984;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0Iq7JK20rgrLZ02Vopnv0TnxDR572FmcT2voiPjjofI=;
-        b=twDymT/7sy5pHs9qUrYmJP4ieNqN9AEDd1VOWwYKKWrTk/L+2ezxPfOSoJvO6IgvSC
-         LpLjnsw+xYZzIUqZrdvfug89vIabwm0zxFRfDAyVFkKk2H1gk60qkNkllQn4F+TaxQFO
-         BybGjPjpaOG2ZVIdbXK0pSE1aBfw43HHy6+kK8N0MPxTwAm5tKxdpzC/2UyTwtT7KpRV
-         xMX3t+Cu+8F26eqU+QAItEmkMoPyrQBCexqcnoexqs3XR7YecYP2p9pv+e6KD+OtUvUu
-         Uxha1vGFiq48HLP2GlRVs3DkfOX6+P/Edk96gP0GlK7IzT9Fo8Obz/qMT/WkVVfn3fAu
-         64aQ==
-X-Forwarded-Encrypted: i=1; AL+hErEDgOaxrcbeg9iItPtqKxRY63wkipdhR1ZMFJP5qjtfSmsPUBau34rlck1Q8W6/jtj14pM/Cm4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGADbplRSG57ks15zg/zxyVC8c16RXYeyI8onq/+H9BlxZa8rlv
-	Jp/PpV0enVzoaJ8MSJnLkEqG2i2Ygx6pi2QZnUfb3s+prtVF7JhAyLXchn634i8liNk=
-X-Gm-Gg: AZFdTZdFuvv3VVqmf2qnbtlLDMPlPsIQOB/TU13sLvVt88wSM9rhPWIZcAuZGAmQDdy
-	SpiL528Zsj/kI6+Tzoh8XYOKI4AWgWB4rXl/MMR4ZNyWG0DyATPiGbhEL/4Q0WkUQw6bGJNPM4Z
-	EHCTqT52jQz63GW4qZQUBg6hv7xtLfredL++IR6JhJmcNuP2Z8jR05A/3WXOZ2G9XpWw84p/pa1
-	TJrV1p1FUJobIXm9c+F5DwiMIsEiVap0TKzREXz3t7YDQFfThUE9cWGMD5Bzn5G8hp4+KT7Qg95
-	IG3zkyKGJdbvEvS3ivwz/titIs9O0cZUnnNXceEF0HW7+fu7uZ8Di/bRWUwdC49v/ZkddzHavQ4
-	fH0aJAsku5YPxh+n20ArFn3eh5MItF8jAx7LBXnvwfqSaI/m6Yo9kl+nYMtgRNDm+EaUEc8t5Eu
-	bYkdJBrZKrwQkRwGKwErPO5ofwQTBjZ+KNBovLlSGu7P1/5VbqvOBAVvXEMCeyv9HAJg/rX0sxc
-	hbA2FK7ZNAqg7BzU1HeXxjrkyfyxV1LK/rcedzxoMg3QBS0TBiSMdXfzsfPPhtNfxLN9pp+1Ati
-	vzUblFZPwuQ3Ub33ILowHStiWSFnad4tVxDd6CMePu4P
-X-Received: by 2002:a05:6a21:ed13:b0:3e1:9071:acb6 with SMTP id adf61e73a8af0-42341a253f9mr9329704637.46.1797342184067;
-        Tue, 15 Dec 2026 05:43:04 -0800 (PST)
-Received: from rmustafin-laptop ([2001:fd8:c304:de00:4b07:c31d:c6c8:dac4])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3c8462575sm1716639a12.23.2026.12.15.05.43.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 05:43:03 -0800 (PST)
-From: Rustam Mustafin <rmustafin@cloudlinux.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Rustam Mustafin <rmustafin@cloudlinux.com>,
-	stable@vger.kernel.org
-Subject: [PATCH ipsec v4 1/2] xfrm: use the frame's own socket in the too big checks
-Date: Tue, 15 Dec 2026 20:42:55 +0700
-Message-ID: <20261215134256.1953484-1-rmustafin@cloudlinux.com>
-X-Mailer: git-send-email 2.52.0
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PC33malO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465F51F0156D;
+	Tue, 15 Dec 2026 13:43:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797342185;
+	bh=/zvKMe6FOZDyWDNwWCJu7A0zaoUaL/ybcaDJbUIuavc=;
+	h=Subject:To:Cc:From:Date;
+	b=PC33malOme7bf7E9myILGzMX3NFLUw7HlOC111NIxhBiVrZX1Xe15qZWdy0vAvr7/
+	 hIuRgGj+4HA9iW32X45cnCIlGGAvV2Q0sv0osulcngG7oV9RjD47Tqfa2MNf1TCQib
+	 KB3BJNtJJlOpWVAAqmeRksTsedbOsBP7skO8GrCo=
+Subject: FAILED: patch "[PATCH] scsi: target: core: Compare all six ISID bytes when" failed to apply to 6.12-stable tree
+To: ciro.iriarte+software@gmail.com,mkp@kernel.org
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 15 Dec 2026 14:35:57 +0100
+Message-ID: <2026121557-treading-starting-3642@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,104 +51,239 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
-When a frame is too big for an IPv6 tunnel mode bundle, __xfrm6_output()
-checks sk, but xfrm_local_error() then dereferences skb->sk. A UDP tunnel
-such as vxlan passes its own socket as sk, while a frame it forwards has
-no skb->sk:
 
-  Oops: general protection fault, probably for non-canonical address
-  0xdffffc0000000002: 0000 [#1] SMP KASAN NOPTI
-  KASAN: null-ptr-deref in range [0x0000000000000010-0x0000000000000017]
-  RIP: 0010:xfrm_local_error+0x92/0x190
-  Call Trace:
-   <IRQ>
-   xfrm6_output+0x599/0xae0
-   udp_tunnel6_xmit_skb+0x713/0xd90
-   vxlan_xmit_one+0x1ebc/0x3490
-   vxlan_xmit+0x1369/0x6540
-   dev_hard_start_xmit+0xe3/0x5b0
-   __dev_queue_xmit+0x18e7/0x3550
-   ip6_output+0x360/0xec0
-   ip6_forward+0x1573/0x35c0
+The patch below does not apply to the 6.12-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-Call xfrm_local_error() only when the frame has its own socket. A
-forwarded frame then reaches ip6_fragment(), which sends an ICMPv6 Packet
-Too Big. Callers that pass a NULL sk, such as ip6_tunnel, are not
-affected.
+To reproduce the conflict and resubmit, you may use the following commands:
 
-Call xfrm6_local_rxpmtu() only when sk is the frame's own socket. Before,
-if the tunnel socket had IPV6_DONTFRAG set, a forwarded frame was silently
-dropped, and a local sender could get the tunnel endpoint address.
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git checkout FETCH_HEAD
+git cherry-pick -x fb8fd1da808feef6af8686986fedcfe45c693dc8
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121557-treading-starting-3642@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
-Found by an AI code review agent. Reproduced with KASAN on an unmodified
-kernel by forwarding a frame through vxlan over an IPv6 ESP tunnel. With
-the fix the reproducer no longer oopses and the xfrm selftests pass.
+Possible dependencies:
 
-Fixes: 1620c88887b1 ("xfrm: Fix the usage of skb->sk")
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From fb8fd1da808feef6af8686986fedcfe45c693dc8 Mon Sep 17 00:00:00 2001
+From: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+Date: Mon, 9 Nov 2026 11:31:01 -0300
+Subject: [PATCH] scsi: target: core: Compare all six ISID bytes when
+ identifying a nexus
+
+lio_sess_get_initiator_sid() reports the ISID as twelve hex digits, and
+iSCSI TransportIDs carry the same digits. __transport_register_session(),
+__core_scsi3_do_alloc_registration() and
+core_scsi3_alloc_aptpl_registration() turn that text into sess_bin_isid and
+pr_reg_bin_isid with get_unaligned_be64(), which takes the first eight
+characters, i.e. the first four ISID bytes.
+
+open-iscsi ISIDs start with 00023d00 and differ only in the qualifier in
+the last two bytes, so every session of one initiator gets the same binary
+ISID. target_scsi2_reservation_check() and
+target_scsi3_pr_reservation_check() then treat any session of the
+reservation holder's initiator as the holder:
+
+ - after RESERVE(6) on one session, another session of the same
+   initiator can still write;
+
+ - with a Write Exclusive persistent reservation, another session that
+   is not registered, or registered but not the holder, can still write.
+
+Reproduced with two open-iscsi sessions (ifaces default and if2) to a
+ramdisk LUN: on v6.12.113 every TEST UNIT READY, READ(10) and WRITE(10) the
+test sent from the second session completed with GOOD, under RESERVE(6) and
+under each persistent reservation type, whether or not that session was
+registered.
+
+Convert all six bytes. Text that is not exactly twelve hex digits keeps the
+old conversion of its first eight characters, now copied into a zeroed
+buffer so that a shorter string, such as an initiator_sid written to
+res_aptpl_metadata, is not read past its end.
+
+An all-zero ISID now converts to 0, which
+target_scsi2_reservation_reserve() took to mean "no ISID". Set
+DRF_SPC2_RESERVATIONS_WITH_ISID when the fabric reports ISIDs instead.
+Also update the TransportID parser comment that referred to the
+get_unaligned_be64() read.
+
+With distinct ISIDs, target_scsi3_pr_reservation_check() now sets
+isid_mismatch for the holder initiator's other sessions, and
+core_scsi3_pr_seq_non_holder() treated every such session as unregistered:
+DEF_PR_REG_ACTIVE is kept per se_dev_entry, which all sessions of the
+initiator share, so it cannot tell them apart. A session that registered
+its own key would then get RESERVATION CONFLICT for writes under a
+Registrants Only or All Registrants reservation, and for PREEMPT, CLEAR and
+RELEASE. Look up that session's own registration with
+core_scsi3_locate_pr_reg() instead.
+
+With this patch, TEST UNIT READY and WRITE(10) from the second session
+under RESERVE(6) return RESERVATION CONFLICT. Under Write Exclusive,
+WRITE(10) from the second session conflicts whether or not it is
+registered, and READ(10) is allowed. Under the Registrants Only and All
+Registrants types, WRITE(10) from the second session conflicts until it
+registers, as does READ(10) under the Exclusive Access types; once
+registered it has access and can PREEMPT the holder.
+
+Initiators that relied on the old behaviour, reserving through one session
+and writing through another without registering it, will now see
+RESERVATION CONFLICT, as SPC requires.
+
+Fixes: c66ac9db8d4a ("[SCSI] target: Add LIO target core v4.0.0-rc6")
 Cc: stable@vger.kernel.org
-Signed-off-by: Rustam Mustafin <rmustafin@cloudlinux.com>
----
+Signed-off-by: Ciro Iriarte <ciro.iriarte+software@gmail.com>
+Link: https://patch.msgid.link/8b1ac7d9-b0e4-42ac-b8a2-c4c70cccdddc@gmail.com
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 
-Notes:
-    Assisted by Claude Opus 5.5 (claude-opus-5-5).
-    
-    v4:
-    - take the IPV6_DONTFRAG path only when sk is the frame's own socket. The
-      skb_to_full_sk(skb) check in v3 could report the tunnel endpoint address
-      to the sender.
-    - keep the sk check before xfrm_local_error(). Without it, as in v3, a
-      sender through ip6_tunnel could get no error at all.
-    - add a selftest for the vxlan case (2/2)
-    v3: https://lore.kernel.org/all/20261207141707.927138-1-rmustafin@cloudlinux.com/
-    v3: add how the bug was found
-    v2: https://lore.kernel.org/all/20261123104236.4179425-1-rmustafin@cloudlinux.com/
-    v2: also use skb_to_full_sk(skb) for the IPV6_DONTFRAG test, as the
-    review of v1 suggested; drop the code comment.
-    v1: https://lore.kernel.org/all/20261114125552.1319352-1-rmustafin@cloudlinux.com/
-    
-    Tested with KASAN on 36727e33dc6a: a frame forwarded through vxlan over
-    IPv6 ESP oopses without the patch and not with it. A too big frame sent
-    through ip6ip6 over an IPv6 ESP tunnel gets the same ICMPv6 Packet Too Big
-    with and without the patch.
-    
-    Not touched here:
-    - xfrm6_local_error() reports the outer destination when the inner checksum
-      was done in software, for example for a UDP sender with MSG_MORE through
-      vxlan; the same without the patch.
-    - iptfs_is_too_big() has the same mismatch (IPv6 oops, IPv4 silent drop);
-      it was pointed out in two reviews:
-      https://lore.kernel.org/all/20260908224856.1591189-1-kuba@kernel.org/
-      https://lore.kernel.org/all/179369310739.488856.16665150928122536725@kernel.org/
-    - skb_to_full_sk() can read a freed listener when a bpf syncookie request
-      socket is redirected and queued; the bpf_sk_assign series handles it:
-      https://lore.kernel.org/all/20261119142231.2612515-2-razor@blackwall.org/
-
- net/ipv6/xfrm6_output.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/net/ipv6/xfrm6_output.c b/net/ipv6/xfrm6_output.c
-index 44b221a09a0c..0c1359155599 100644
---- a/net/ipv6/xfrm6_output.c
-+++ b/net/ipv6/xfrm6_output.c
-@@ -88,14 +88,14 @@ static int __xfrm6_output(struct net *net, struct sock *sk, struct sk_buff *skb)
+diff --git a/drivers/target/target_core_fabric_lib.c b/drivers/target/target_core_fabric_lib.c
+index ad024009df56..ccfeba64518c 100644
+--- a/drivers/target/target_core_fabric_lib.c
++++ b/drivers/target/target_core_fabric_lib.c
+@@ -372,10 +372,11 @@ static bool iscsi_parse_pr_out_transport_id(
+ 			return false;
+ 		}
+ 		/*
+-		 * The registration code reads the ISID as a C string,
+-		 * and its first 8 bytes with get_unaligned_be64(), so
+-		 * require 8 bytes after the separator and a NUL inside
+-		 * the rest of the descriptor.
++		 * The registration code reads the ISID as a C string, so
++		 * require a NUL inside the rest of the descriptor.  Keep the
++		 * existing minimum of 8 bytes after the separator: a valid
++		 * ISID is twelve hex digits, and target_isid_to_bin() falls
++		 * back to the first eight characters of anything else.
+ 		 */
+ 		if (buf + tid_len - p < 8 || !memchr(p, '\0', buf + tid_len - p)) {
+ 			pr_err("Incomplete or unterminated ISID in iSCSI Initiator port TransportID\n");
+diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
+index ca1a2802aa22..0f2ff9d42150 100644
+--- a/drivers/target/target_core_pr.c
++++ b/drivers/target/target_core_pr.c
+@@ -19,6 +19,7 @@
+ #include <linux/fcntl.h>
+ #include <linux/fs.h>
+ #include <linux/fs_struct.h>
++#include <linux/hex.h>
+ #include <scsi/scsi_proto.h>
+ #include <linux/unaligned.h>
  
- 	toobig = skb->len > mtu && !skb_is_gso(skb);
+@@ -30,6 +31,28 @@
+ #include "target_core_pr.h"
+ #include "target_core_ua.h"
  
--	if (toobig && xfrm6_local_dontfrag(sk)) {
-+	if (toobig && sk == skb_to_full_sk(skb) && xfrm6_local_dontfrag(sk)) {
- 		xfrm6_local_rxpmtu(skb, mtu);
- 		kfree_skb(skb);
- 		return -EMSGSIZE;
- 	} else if (toobig && xfrm6_noneed_fragment(skb)) {
- 		skb->ignore_df = 1;
- 		goto skip_frag;
--	} else if (!skb->ignore_df && toobig && sk) {
-+	} else if (!skb->ignore_df && toobig && sk && skb_to_full_sk(skb)) {
- 		xfrm_local_error(skb, mtu);
- 		kfree_skb(skb);
- 		return -EMSGSIZE;
--- 
-2.52.0
++/*
++ * lio_sess_get_initiator_sid() prints the six ISID bytes as twelve hex
++ * digits, and iSCSI TransportIDs carry the same digits.  Convert all six
++ * bytes: reading the first eight digits as a big-endian u64 keeps only the
++ * first four ISID bytes, so two sessions of one initiator that differ only
++ * in the qualifier, the usual case, would compare equal.  Text in any other
++ * format keeps the old conversion of its first eight characters, without
++ * reading past the end of a shorter string.
++ */
++u64 target_isid_to_bin(const char *isid)
++{
++	u8 bin[6];
++	char raw[8] = {};
++
++	if (strnlen(isid, 2 * sizeof(bin) + 1) == 2 * sizeof(bin) &&
++	    !hex2bin(bin, isid, sizeof(bin)))
++		return get_unaligned_be48(bin);
++
++	memcpy(raw, isid, strnlen(isid, sizeof(raw)));
++	return get_unaligned_be64(raw);
++}
++
+ /*
+  * Used for Specify Initiator Ports Capable Bit (SPEC_I_PT)
+  */
+@@ -285,7 +308,11 @@ target_scsi2_reservation_reserve(struct se_cmd *cmd)
+ 
+ 	dev->reservation_holder = sess;
+ 	dev->dev_reservation_flags |= DRF_SPC2_RESERVATIONS;
+-	if (sess->sess_bin_isid != 0) {
++	/*
++	 * An all-zero ISID converts to 0, so test whether the fabric has
++	 * ISIDs rather than the value.
++	 */
++	if (tpg->se_tpg_tfo->sess_get_initiator_sid) {
+ 		dev->dev_res_bin_isid = sess->sess_bin_isid;
+ 		dev->dev_reservation_flags |= DRF_SPC2_RESERVATIONS_WITH_ISID;
+ 	}
+@@ -323,7 +350,18 @@ static int core_scsi3_pr_seq_non_holder(struct se_cmd *cmd, u32 pr_reg_type,
+ 			 * RESERVATION CONFLICT on some CDBs */
+ 
+ 	if (isid_mismatch) {
+-		registered_nexus = 0;
++		struct t10_pr_registration *pr_reg;
++
++		/*
++		 * Another I_T nexus of the holder's initiator.  DEF_PR_REG_ACTIVE
++		 * is shared by all of its sessions, so look for a registration
++		 * made through this one.
++		 */
++		pr_reg = core_scsi3_locate_pr_reg(cmd->se_dev, nacl, se_sess);
++		if (pr_reg) {
++			registered_nexus = 1;
++			core_scsi3_put_pr_reg(pr_reg);
++		}
+ 	} else {
+ 		struct se_dev_entry *se_deve;
+ 
+@@ -674,7 +712,7 @@ static struct t10_pr_registration *__core_scsi3_do_alloc_registration(
+ 	 * save it to the registration now.
+ 	 */
+ 	if (isid != NULL) {
+-		pr_reg->pr_reg_bin_isid = get_unaligned_be64(isid);
++		pr_reg->pr_reg_bin_isid = target_isid_to_bin(isid);
+ 		snprintf(pr_reg->pr_reg_isid, PR_REG_ISID_LEN, "%s", isid);
+ 		pr_reg->isid_present_at_reg = 1;
+ 	}
+@@ -866,7 +904,7 @@ int core_scsi3_alloc_aptpl_registration(
+ 	 * SCSI Initiator Port, restore it now.
+ 	 */
+ 	if (isid != NULL) {
+-		pr_reg->pr_reg_bin_isid = get_unaligned_be64(isid);
++		pr_reg->pr_reg_bin_isid = target_isid_to_bin(isid);
+ 		snprintf(pr_reg->pr_reg_isid, PR_REG_ISID_LEN, "%s", isid);
+ 		pr_reg->isid_present_at_reg = 1;
+ 	}
+diff --git a/drivers/target/target_core_pr.h b/drivers/target/target_core_pr.h
+index b793c99637ab..4debfe4be4d6 100644
+--- a/drivers/target/target_core_pr.h
++++ b/drivers/target/target_core_pr.h
+@@ -72,6 +72,7 @@ extern void core_scsi3_free_pr_reg_from_nacl(struct se_device *,
+ 					     struct se_node_acl *);
+ extern void core_scsi3_free_all_registrations(struct se_device *);
+ extern unsigned char *core_scsi3_pr_dump_type(int);
++u64 target_isid_to_bin(const char *isid);
+ 
+ extern sense_reason_t target_scsi3_emulate_pr_in(struct se_cmd *);
+ extern sense_reason_t target_scsi3_emulate_pr_out(struct se_cmd *);
+diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
+index 927861c30afc..4629c9343bb6 100644
+--- a/drivers/target/target_core_transport.c
++++ b/drivers/target/target_core_transport.c
+@@ -419,7 +419,7 @@ void __transport_register_session(
+ 			memset(&buf[0], 0, PR_REG_ISID_LEN);
+ 			se_tpg->se_tpg_tfo->sess_get_initiator_sid(se_sess,
+ 					&buf[0], PR_REG_ISID_LEN);
+-			se_sess->sess_bin_isid = get_unaligned_be64(&buf[0]);
++			se_sess->sess_bin_isid = target_isid_to_bin(buf);
+ 		}
+ 
+ 		spin_lock_irqsave(&se_nacl->nacl_sess_lock, flags);
 
