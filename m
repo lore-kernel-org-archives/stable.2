@@ -1,56 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343764;
-	b=cTN3qPOCPn2EjlP4UQCP4qbVJaqaoVXiwflkzTqhM+R6B3/NNUjSSWiEcOdu0q2V45tw
-	 JeJDHBX1ZERnJYlamH+IQ3LdSmYAyhPWRxN9sGAT7mjrZStrqTDEeUS2PmeYGtIbmYmH7
-	 RtrieRgE06K6Djehr+TwOXwpq6Sm639Vh4EZUbmyk8gaEOcKmwxVYw5irRgiKHWaRkugM
-	 8lrneUJuZF2HjixLVt0JPwo6+S49F7eKjaG2SfXXvKos1IAVGioF665pc9dCxcl40HNyW
-	 BjKyyHOHH35I5IqAJx5zwnX+0jYgeorSiSLivninexNCOmzAOOfQ0pTcp9Y5yJ86tFA==
+	t=1797343765;
+	b=luKf1C74jVqo+ts+n0hmSYy6+vsP1fDLOXF+FaZuWs97mM2FtnbRTKj2f/7I8XkFeNQf
+	 PNW1GFtP46Z4hYqEnx+Hm67v0uHhMi8zBZpOU6P+d+oeY65CttZeGnLQlmR0VyJ791X4o
+	 jpHYu+QauIN0oM0U4GsnMF40+yZaA3Eyu781hYLP3H3X/nHVuLdL+aGI4UyJqyzL2gdVZ
+	 RCzKOGI48j7lqG0I51Q+qPen6ChK1rOelTd8GPM++ZiNTeIllEvO8F0QYohET6//Bmkpl
+	 tl3I2vGmqRyggipDbKxrguA3YfUWDbm9taGP3bF0PT5of/IOBGaapdro9/2LRSHRS3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343764;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=5xzXRm0wowjEbcojW+0jXY8IBQM5OF3CG8OtkBoNgcM=;
-	b=dUXBsvR5jpufk/m6irKzUXIviZQlw3CfzlkN5KrhiWPGT7bvfLpJpy+wblFimaQ5egUe
-	 iSZ6jOyMmrja7z0EXL3oMNYOBQEBg3LEMUt31cZLJwBZl/qS7sxKRnLLDsiuwufw06f24
-	 W4LZQ9IJQM5TEYDBOG2WTdPBGDMSz3iuN7fcS7eM4Y+3jTDSfIjkDGyOg4AevNzSnOBC+
-	 KmyiUHojSIZqUe0PcZnma4cylR0PqnHi7LQ46/hMGIJjK8NM7psJ20ZAjdu0oHHhjdbe2
-	 pLplMCN6qRGkvihdUCxim9yZvayE0TQI5iBd+NlnvenswFyJZ6JjXjSfT47aZVyqczQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343765;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=krrn7SY506wCrG/qNiluieUJ/sVJGQ4gni8Kq5ijZjQ=;
+	b=szEyM9ABi9jf106FEZbj6zUoF3rWNjK8uAqzzIUl9+GatW2Rbo5c2XH8a3ldZ8KjppjH
+	 E9EROh95wLgdOHI36bVD5kKqzVKlx1c0d/rxOw6D9PXQ//5g626I4nTiXRYXTrjrhn7/7
+	 yfCFBzyRC3o4R833evXc8ydnx3xOpg+QXSX2NsauawOhfpDuFYAJmoLDUZ72jt83IqgKc
+	 aq6eHeOuiufUJxbLrDE3cdeFsGrkm8yLHHVMUBpuIEIN/1MPrFc6HV60X0iNXJNZ5Rf36
+	 TACyp4EwwIqO8HRFc5/xe1Az3J7F+lhVhbWRolfezFbGB6zLgfGfBzp3FUtQeWTuEKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9nqx1Tu;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bnZ24Xaw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CADF2606A31D;
-	Tue, 15 Dec 2026 14:09:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41946606A327
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:09:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9nqx1Tu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E714A1F00936;
-	Tue, 15 Dec 2026 14:09:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343764;
-	bh=5xzXRm0wowjEbcojW+0jXY8IBQM5OF3CG8OtkBoNgcM=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=X9nqx1Tuk1GRCqkalsUg33z7HPfBybmFhaZwvJ/B4a0dj++RbVxH5WgTpyRZDXjV1
-	 mj3jtic2vHL+aPNfeigqMsJz1Sxx1uJQg7DnDTyX7snUgYRLdYVnpVWqJzE1EORlSI
-	 l5qoyuPkGbTTBMobOY3XcGISZnboAnXqAESakS05FOW+otAVzhfanVoV6xR5dotHg1
-	 rd/OruCtG6i9DQ+z83dEBDaYjgCSDBbBT6ZEb/wNHfPo/SUMpggSjzLk6Gw+q5VMx9
-	 seganoXqf1rW3ZfHqem7TqgqUzZdAccKBAtwh1jIybCK0oWDzISh3vujOO1cCwOdv0
-	 bS925E0yC7Fsw==
-From: Mark Brown <broonie@kernel.org>
-To: srini@kernel.org, Jiekai He <i@seaslug.moe>
-Cc: lgirdwood@gmail.com, perex@perex.cz, tiwai@suse.com, 
- linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <010601a2511aeb17-0f405f3a-7ff9-4b3d-afe5-b398aee9feb1-000000@ap-northeast-1.amazonses.com>
-References: <010601a2511aeb17-0f405f3a-7ff9-4b3d-afe5-b398aee9feb1-000000@ap-northeast-1.amazonses.com>
-Subject: Re: [PATCH 1/2] ASoC: qcom: q6afe: widen cdc_dma_cfg.sample_rate
- to u32
-Message-Id: <179727510353.34690.3651233266123174139.b4-ty@b4>
-Date: Mon, 14 Dec 2026 19:05:03 +0000
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bnZ24Xaw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904BE1F01565;
+	Tue, 15 Dec 2026 14:09:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797343765;
+	bh=krrn7SY506wCrG/qNiluieUJ/sVJGQ4gni8Kq5ijZjQ=;
+	h=Subject:To:Cc:From:Date;
+	b=bnZ24Xaw53PRNRUlBplMm7U4p1SKh8WfebjkuyrcFc2mSmCzT0TPV8YRw2gtIMjRm
+	 iNon8E86r/GHXZIh2WX4nRwxsh2f27E3cjHUFpIeNd4MleuFF6wTdLQNmIjUebbQqb
+	 eDhxvzNzvGCYKp/V4hGOShzwzus7Uq7Q9gOT8q2E=
+Subject: FAILED: patch "[PATCH] gpio: cdev: fix memory leak in lineinfo_changed_notify" failed to apply to 6.12-stable tree
+To: l1za0.sec@gmail.com,bartosz.golaszewski@oss.qualcomm.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 15 Dec 2026 15:03:07 +0100
+Message-ID: <2026121507-hypnotize-defensive-747d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,48 +51,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1251; i=broonie@kernel.org;
- h=from:subject:message-id; bh=GL26OI5pZGCcA2nvDT1XEMgzE+ardCS1eQoOlzvVEuQ=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVvQRYpmybbb3rzMn54r91rR+eON/3fdcBCbPc02sFf
- Fu+zcj16ShlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBE3A4z/A/auTSA9fiJHMfM
- S+26K1vFnpgK5gmHKFW48KRsvyrs0QNU8SFnQvzH6wt5Ph1j4Cy9+KKy4WD0VNvUKqMn6ouleX5
- xAQA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
 
-On Mon, 07 Dec 2026 15:24:08 +0000, Jiekai He wrote:
-> ASoC: qcom: q6afe: widen cdc_dma_cfg.sample_rate to u32
 
-Applied to
+The patch below does not apply to the 6.12-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+To reproduce the conflict and resubmit, you may use the following commands:
 
-Thanks!
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git checkout FETCH_HEAD
+git cherry-pick -x b7ec917b515d0d3cdafc248d7b823b408ee1181c
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121507-hypnotize-defensive-747d@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
-[1/2] ASoC: qcom: q6afe: widen cdc_dma_cfg.sample_rate to u32
-      https://git.kernel.org/broonie/sound/c/54643d20a9c3
-[2/2] ASoC: qcom: q6adm: mark endpoint_id_2 unused in device open
-      https://git.kernel.org/broonie/sound/c/f2f2231ce41d
+Possible dependencies:
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+thanks,
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+greg k-h
 
-Thanks,
-Mark
+------------------ original commit in Linus's tree ------------------
+
+From b7ec917b515d0d3cdafc248d7b823b408ee1181c Mon Sep 17 00:00:00 2001
+From: Haocheng Yu <l1za0.sec@gmail.com>
+Date: Thu, 26 Nov 2026 20:47:51 +0800
+Subject: [PATCH] gpio: cdev: fix memory leak in lineinfo_changed_notify
+
+Commit 1feb5d39b05a ("gpio: cdev: fix kernel stack leak to
+user-space in error path") made gpio_desc_to_lineinfo() return an error
+when the GPIO chip guard cannot be acquired, introducing a new error
+path in lineinfo_changed_notify().
+
+This error path can be reached when a watched line changes state while
+its GPIO chip is being removed. The state-change path may decide to
+emit a notification while the chip is still present, but before
+gpio_desc_to_lineinfo() enters its own SRCU read-side critical section,
+gpiochip_remove() may clear gdev->chip. The newly acquired chip guard
+then observes a NULL chip and gpio_desc_to_lineinfo() returns -ENODEV.
+Driver unbind, hot-unplug, or device-tree overlay removal can create
+this race with line request, release, or configuration changes.
+
+At this point lineinfo_changed_notify() drops the file reference and
+returns, but it neither frees the newly allocated notification context
+nor queues the work that normally takes ownership of and frees it.
+
+Free the context before returning to avoid leaking it whenever the race
+is hit.
+
+Fixes: 1feb5d39b05a ("gpio: cdev: fix kernel stack leak to user-space in error path")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+Link: https://patch.msgid.link/20261126124751.3184158-1-l1za0.sec@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+
+diff --git a/drivers/gpio/gpiolib-cdev.c b/drivers/gpio/gpiolib-cdev.c
+index ceecce572a52..17b6285acb68 100644
+--- a/drivers/gpio/gpiolib-cdev.c
++++ b/drivers/gpio/gpiolib-cdev.c
+@@ -2605,6 +2605,7 @@ static int lineinfo_changed_notify(struct notifier_block *nb,
+ 	ret = gpio_desc_to_lineinfo(desc, &ctx->chg.info, true);
+ 	if (ret) {
+ 		fput(fp);
++		kfree(ctx);
+ 		return NOTIFY_DONE;
+ 	}
+ 
 
