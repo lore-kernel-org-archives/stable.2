@@ -1,67 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354414;
-	b=D6bmfoDlTPgDDlWpVMT/6qi+6oXY6+hK4VlGDezKONR9arjp/uO+79z1y7W7jHJ17PwW
-	 iOtWvNkBEtITQr+uXa+EAKTYB8rzxSM4b+UCuBkWkRIehYt91H/kCBpFHDVv6c6dk0Huk
-	 tXWTn/7m6A01GM6Y6yJ/DT/DQEKu4B5+7oiaLp/8N9pGxQ5QRFsyTLxbnqVVJ7RAA4aLf
-	 fu1CTFQQ6ygYFeucle+hYH0f2tInznRz9iRBw5lXgvZepQ7dgTejNTq+4peL2rrUVXURi
-	 PU32dad2KoecxcAKSQoQIVkMIivg2+a+yP7d/3D1CJl0kUtSMtO9TWBdVcvGZuSWBTA==
+	t=1797354437;
+	b=KBmLINcH+axLBHA7Kwt7w+fwxwmUij37OMfShCty0MESAhOhwWKfQCL3NtJEErnll12p
+	 q6OyUun2/1Al1BOu4UIdvxQNii3/cpb3sW4uyP6KTwMVH+FMgaCNdKFoArtgkQlNZZ4K2
+	 Kxh7+lldw/1H+uey4U7dvnI27xIAN1fN7L/6MOJh3C9bD5j70HeC8muk7VoOSsd1Oz1H0
+	 uaWtXb5h5F+Q3GT5OINwq/GyxPbpaREKDmYh3zuijHvWXMqeVwew6mni198zUSJ6vyGnA
+	 fp9d8mHRILdwjWSZhgYBf783N4LMsIgtFN8SC9SfBL+w24licI2Wh8UKz5BO8CrAecQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354414;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sumboCitym4YEB66JQLtyZPQycdISCjyrDvFucvxdwI=;
-	b=A6vD+LbJJlG/7nW/INmK3/PefTv11NoUDovCA23fTubeswZLQyWceiB89zqxzJrt4OOb
-	 vllA+Spkclf6AJ6kIHCriCubkg2Hfi7WmDJAIjuNP+jOi9BDHVqZABDXnw2PjdMu1NDBf
-	 zXJZ648jF1oS01YT3JaDL4lpUic40US+jc/duVmQ95rZ6n1UuRM0ROTRIcn14APehIdva
-	 i2fbSl0TzCLXADLYzkKR+zbnbm9eo6anGYD6IJLS8U4fhCJ/hpvKhnwDEHMc+3y785xvV
-	 k94o8ZJhXo29wgcUdbOhUrGZ5KB6RIPmRSwkvR5n2Bu+874KXtjYpmBWrlY/8DZQOxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354437;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=V/EC1ZBgN7iIAMcg8TGIX7a1P63jX8Db/V27yTw3C4E=;
+	b=J/NDncY4s6bRMn4W3Vz6AF/RvgCjIsA4MaX0eCTFL7dskcGhJ6oXeZfM+sBHAZadURlZ
+	 LJc8beDnMu8Y2gIGOQS/KDdA3mbVuJ2bLBRNU9iQteud7D+nCDKEpVXOC5W1LIrIh7+qj
+	 BBni+jc16zCB2mgbUcuLKJLtMBXEduVJzvdwdYlNuy7W2L+Pm9mLZ+0wzdZh+VxAm/YTo
+	 UffHrP+E7xAUIPYwzbdfUYTR94uZhMl8UqkzxBhcpbVueEBmtBwHuvvJaKDQY7MIXSIJ5
+	 8Y3oJJyg3lEKVl2pB6mCoE2lB182noqjdTgmAGSR5Y/UOrx8q175xwhGPkHwji0syig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uOWvuVGT;
-	arc=none smtp.remote-ip=95.215.58.30
-Received: from mta1.migadu.com (out-30.mta1.migadu.com [95.215.58.30])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=kroah.com;
+	spf=pass smtp.mailfrom=kroah.com;
+	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=FJ2COg+M;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=N29NE91f;
+	arc=none smtp.remote-ip=202.12.124.156
+Received: from fhigh-b5-smtp.messagingengine.com (fhigh-b5-smtp.messagingengine.com [202.12.124.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BBD1606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:06:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BBD1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA742606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:07:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA742606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uOWvuVGT
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=trySewpseXVE1vT84BUnL8YT8Og4cOuJaCmYlEUyqJY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797354411; v=1; x=1797959211;
- b=uOWvuVGTEwo5aOMApyGu+HFhF/WbQk9q1tw3VzBuZX9ebfiXJ9g0j60BHBTwfjF2a3P2X23c
- EJOz2IhwYZ/8CuQR+vP+ltGm9EZut38mxvFP2TBtFnYAeAKrrXYhxPPm23iAybbYO6zTZ3BWe+9
- yeW2UPHCGcp4D89ZRpBwrgqk=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 84838b7ca7d3ca23;
-	Tue, 15 Dec 2026 17:06:51 +0000
-X-Mizu-Trace-ID: 84838b7ca7d3ca23
-X-Migadu-Flow: FLOW_OUT
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: gregkh@linuxfoundation.org
-Cc: arighi@nvidia.com,
-	maghasi@disroot.org,
-	stable@vger.kernel.org,
-	tj@kernel.org,
-	jserv@ccns.ncku.edu.tw,
-	chia7712@gmail.com,
-	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-Subject: [PATCH 6.12.y] sched_ext: Fix unbounded format string reads in the bstr kfuncs
-Date: Wed, 16 Dec 2026 01:06:39 +0800
-Message-ID: <20261215170640.27429-1-cheng-yang.chou@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <2026121535-dictator-override-6460@gregkh>
-References: <2026121535-dictator-override-6460@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=FJ2COg+M;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=N29NE91f
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 0EEEF7A00D3
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:07:11 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Tue, 15 Dec 2026 12:07:11 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797354430; x=1797440830; bh=V/EC1ZBgN7
+	iIAMcg8TGIX7a1P63jX8Db/V27yTw3C4E=; b=FJ2COg+MEQSjfXOEYdy0qC06jP
+	tP2gzjrSh40E48uL/LswHa1YnY4R8Tsrb2jao6xRjNh/LSTjMgFBYgV4d/e/aCQs
+	enRDV2R9CQm1sEcp2DSIHDTPJcOPhknrfui0MpKHGumngbjgXz9Yn+lMrMGXYEsZ
+	2ne2AwfWf4FXPdJF4gB35pF8uvedrPKfWF0MpEt9jVBV0aWV9uCC1KgUSAFOb8Ld
+	VOdyl6bL6zIOFdQTl6P8A687EJWv6TOH/Mi9ZBR0RbrVlWfNFWYicJlx8qViO2Qr
+	1pW7SzZtkTaUQxFZ8FqUGEou3AfI/pkvxE9tVPF3MwoCIftWGv02kgDKy/8w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797354430; x=1797440830; bh=V/EC1ZBgN7iIAMcg8TGIX7a1P63jX8Db/V2
+	7yTw3C4E=; b=N29NE91fHa163KZeLVfY0KQSGQyM9uFwNgJ6lIPOpebvKOpYx2r
+	Cww4haeoxXTTHh/O49wnjzlL1Z5pPUv0a6QjCzKKapPXQkyeC+4g30PVt6TCxpoy
+	zsBOsPQTzGixKmz+wa9KXnv9iR8nGwZNw0mvOxjTFDdrS2+KZIfwG/bKVYhoGt6c
+	Fk/0lBGP9gUo2jCc8YF0+D4f2L/4D3KkeudbAI06cU85GLCssKjRdIT7RcCD4Rt9
+	7C8d+E3quO7hlrlKjhiND7tktXeUz/TMz3znR1FDsWKwKsNXlqBGgqOFwW7JuMX4
+	qWrKb2ghGCFFvQtN+gE89qW8ldeCdM3qtyw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kroah.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797354430; d=kroah.com;
+	mf=PGdyZWdAa3JvYWguY29tPg==;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:foJ4Ud/VtOLOMDYqxa0+y1XQlnVgZ9DNqJbKsocNhH3MFA3
+	k1Ac4KQiU29xYi8F8cgxA/94LVTILF/yqJThPaZ8PnpGGYgvcqnnO+y637T+rHO+
+	LvSu9Bv1yJoyzOoru+FBWK9cWDcBmIK66Bvc+Lfp3kNPddHeWxyWwcnZfrs+V2t4
+	IX0gegLhRyL9kWUGxKU73kj2PaW56EnvcZGbi+aqJvik5g9sNiS53L0cVxdya5mU
+	pK5ur88v/PleRoqSVjHCmnqLyBTUkw15QzndBqgVuoDz1HalqBAhjwGcUYwQbh7L
+	YmlNJQIxMs17i1e0rFhG+9bnANZMUZ0uE8QtB2A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:QcGCVPX7pmc0FxmZ/Ei6JmR7GDvRioRmFdf2TCtQ6ms=:T1kvn4PtYgZd5OXXWdCwY67mfnZ/2DIb0SvxS+cq9yE=;
+X-ME-Sender: <xms:vnMhazDfI95UHtxb2X6ibsFG_IuPCi2RLmdkvLLHCg5j-RmkaYpE3Q>
+    <xme:vnMhaxs4ffKyamLE705BlUYE4RJ5jaJgcp4qcf8pHj11blNMUPcP81TfBBwY2n6n0
+    63sciTYycZ4ZMS_FwBamGTcUrERk5Cc05QjhlwV2j_A1c5RR1U>
+X-ME-Received: <xmr:vnMha6LnF2wwLPPlISVV6wTKPRlqzxdTPn_K-SeVqQ6VOzGRFIZ6x-BsIKQIUFMxvsLYdsTj6bBH5rUlXyHZ7pvG>
+X-ME-Proxy-Cause: dmFkZTEHBQ1Yi6L3+IaZbdpnVlbwQcUrwpuY979LtiwVGHX+VJF+wJ8tqSN/7GnedNGzot
+    81YWCnlwhAh3GBmiXTUUnjiBPPbPzxOtZaNqE4b6JMJ9Tz69uGtd0uwmM8gFVY8kl3h3BC
+    Tu8/vCIDdmjBxKBl3TW8LpP8dCGTUPbcfhSquTQH7ZwTDNMo88+wDZUSLGDsvG/sriWeV5
+    pI2Z1wAZQwMCLQ/J4WaQy1B3IJ4kIxiswrTdFk/VMM89lYerYNhuqZuZNA4bDo9/hMJhFd
+    FXootYt7j4a5lfBGT4B3ppx+LNFQdZJ5VdjuAhBZhMvFBQBK9u0M9TaC47lwqCXulc1rZ2
+    OfDRdkeDFFjL62J0Ks6PKL6cY5t7jUZAIrOD7LAqUozciFdP9SHLoMr1S+CnccTHLSemed
+    XY4Rvmu+o5HDevbwxy4zwP0Rynx52/lEDDVvkprvFyxnvSeZsLSXStR1/+auSpVtAfvAxp
+    EKy4ZssiIU+LTCw6rUsTNbdcnvysbqqmnCnEc+2bf26rworgvyRlbWrwykB6O5RLeCN0yh
+    rWObBskHOVGTl3rFf0nv2gP9YB1jDDcVMT2zhw1j4FuORTBmaWs61aYPbE4dpCuW9gqvVO
+    t9uJRJ/qKcFH6yR0IBN5jBxYwutI6/SEqlTnzhFB4V9gDuK4ps7Hh52KeH2A
+X-ME-Proxy: <xmx:vnMhawayGei-wTDavHrSfAvzEeevtPybo_R70YdJdS8-t5z90bqUYA>
+    <xmx:vnMha0B0uDG04d0aEvnC_jPYkrsXrP8TsFNzlEY0prPe24QzhDXqfg>
+    <xmx:vnMhaybS34WCzxudvCIifyNDq31GVNRh7_fAmrUP6kBRQccnP60ZCA>
+    <xmx:vnMha0m57ZU520XFY54jhtbiCmjm3oi5T2aP50K4y5mv2XoFhdPxQA>
+    <xmx:vnMha1vh9tOooW2NH0gBWWncTy-W40R7hs5rTYT0uoOM0zRRKx000y4r>
+Feedback-ID: i787e41f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 12:07:09 -0500 (EST)
+Date: Tue, 15 Dec 2026 18:06:56 +0100
+From: Greg KH <greg@kroah.com>
+To: Wijnand Modderman-Lenstra <maze@maze.io>
+Cc: stable@vger.kernel.org, bpf@vger.kernel.org,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Daniel Borkmann <daniel@iogearbox.net>
+Subject: Re: 6.1.y: ld_abs subprog exit backtracking fix (CVE-2026-98085)
+ missing
+Message-ID: <2026121549-eclair-swear-0013@gregkh>
+References: <c38806ca-f061-4315-955c-b42e101105e5@maze.io>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,190 +123,24 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c38806ca-f061-4315-955c-b42e101105e5@maze.io>
 
-From: Andrea Righi <arighi@nvidia.com>
+On Tue, Dec 15, 2026 at 05:49:39PM +0100, Wijnand Modderman-Lenstra wrote:
+> Hi,
+> 
+> 6.1.y has carried commit ee861486e377 ("bpf: Fix ld_{abs,ind} failure
+> path analysis in subprogs") since 6.1.183, as de1055e7f9e6. It does
+> not have the follow-up 387b1baefbb7 ("bpf: backtrack_insn(): Handle
+> ld_{abs,ind} subprog exit edge", CVE-2026-98085), which went to 6.6.160,
+> 6.12.114, 6.18.57 and 7.2.7. I assume it was left out because it does
+> not apply: 6.1 has no backtrack.c, no bt_subprog_enter() and no
+> per-frame backtracking masks.
 
-commit b2b011d3d9cd7e01308ba8fa5775dcd1f2f11f70 upstream.
+That is correct, so what exactly is the problem?  Please send a fix for
+what you feel is needed.
 
-The bstr kfuncs pass their format string to bpf_bprintf_prepare() with a
-UINT_MAX length, but the verifier only checks that a single byte is
-readable. An unterminated format makes strnchr() scan past the end of
-the BPF object (overflowing the int parsing index past INT_MAX bytes),
-and a format in writable .data can change between bpf_bprintf_prepare()
-and bstr_printf(), which then interprets unvalidated arguments.
+thanks,
 
-Fix this by snapshotting the format into a private kernel buffer with a
-bounded, fault-safe read and using only the snapshot for both steps.
-Formats of SCX_BSTR_FMT_LEN (1024) bytes or more, including the NUL, are
-rejected with -E2BIG. The buffer lives next to the existing output
-buffers in scx_exit_info and scx_bstr_buf, which already have a single
-user at any time, and nested scx_bpf_dump_bstr() calls from tracing
-programs on the dumping CPU are ignored so they can't replace the
-snapshot of the outer call.
-
-The bounded read may still go up to SCX_BSTR_FMT_LEN bytes past the BPF
-object, which is fine since loading struct_ops requires CAP_PERFMON.
-The kfunc prototypes are unchanged, so existing and newly built BPF
-schedulers keep working on both old and fixed kernels.
-
-Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-Cc: stable@vger.kernel.org # v6.12+
-Reported-by: Masoud Aghasi <maghasi@disroot.org>
-Link: https://lore.kernel.org/r/20261130054957.570822-1-maghasi@disroot.org
-Signed-off-by: Andrea Righi <arighi@nvidia.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ chengyang: 6.12 formats exit messages in scx_exit_bstr_buf, so snapshot
-  the format only in struct scx_bstr_buf ]
-Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
----
- kernel/sched/ext.c | 62 +++++++++++++++++++++++++++++++++++++---------
- 1 file changed, 50 insertions(+), 12 deletions(-)
-
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index b460a15796d8..89c990915087 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -15,6 +15,7 @@ enum scx_consts {
- 
- 	SCX_EXIT_BT_LEN			= 64,
- 	SCX_EXIT_MSG_LEN		= 1024,
-+	SCX_BSTR_FMT_LEN		= 1024,
- 	SCX_EXIT_DUMP_DFL_LEN		= 32768,
- 
- 	SCX_CPUPERF_ONE			= SCHED_CAPACITY_SCALE,
-@@ -983,6 +984,7 @@ static struct scx_dsp_ctx __percpu *scx_dsp_ctx;
- /* string formatting from BPF */
- struct scx_bstr_buf {
- 	u64			data[MAX_BPRINTF_VARARGS];
-+	char			fmt[SCX_BSTR_FMT_LEN];
- 	char			line[SCX_EXIT_MSG_LEN];
- };
- 
-@@ -993,6 +995,7 @@ static struct scx_bstr_buf scx_exit_bstr_buf;
- struct scx_dump_data {
- 	s32			cpu;
- 	bool			first;
-+	bool			busy;
- 	s32			cursor;
- 	struct seq_buf		*s;
- 	const char		*prefix;
-@@ -7066,12 +7069,35 @@ __bpf_kfunc void bpf_iter_scx_dsq_destroy(struct bpf_iter_scx_dsq *it)
- 
- __bpf_kfunc_end_defs();
- 
--static s32 __bstr_format(u64 *data_buf, char *line_buf, size_t line_size,
--			 char *fmt, unsigned long long *data, u32 data__sz)
-+/*
-+ * @fmt may be unterminated and writable by BPF, use only the bounded copy in
-+ * @dst to prepare and format the string.
-+ */
-+static s32 scx_snapshot_fmt(char *dst, size_t size, const char *fmt)
-+{
-+	long ret = strncpy_from_kernel_nofault(dst, fmt, size);
-+
-+	if (ret < 0)
-+		return ret;
-+	/* @size means truncated or NUL in the last byte, reject both */
-+	if (ret == size)
-+		return -E2BIG;
-+	return 0;
-+}
-+
-+static s32 __bstr_format(u64 *data_buf, char *fmt_buf, char *line_buf,
-+			 size_t line_size, const char *fmt,
-+			 unsigned long long *data, u32 data__sz)
- {
- 	struct bpf_bprintf_data bprintf_data = { .get_bin_args = true };
- 	s32 ret;
- 
-+	ret = scx_snapshot_fmt(fmt_buf, SCX_BSTR_FMT_LEN, fmt);
-+	if (ret < 0) {
-+		scx_ops_error("failed to read format string (%d)", ret);
-+		return ret;
-+	}
-+
- 	if (data__sz % 8 || data__sz > MAX_BPRINTF_VARARGS * 8 ||
- 	    (data__sz && !data)) {
- 		scx_ops_error("invalid data=%p and data__sz=%u",
-@@ -7085,19 +7111,18 @@ static s32 __bstr_format(u64 *data_buf, char *line_buf, size_t line_size,
- 		return ret;
- 	}
- 
--	ret = bpf_bprintf_prepare(fmt, UINT_MAX, data_buf, data__sz / 8,
--				  &bprintf_data);
-+	ret = bpf_bprintf_prepare(fmt_buf, SCX_BSTR_FMT_LEN, data_buf,
-+				  data__sz / 8, &bprintf_data);
- 	if (ret < 0) {
- 		scx_ops_error("format preparation failed (%d)", ret);
- 		return ret;
- 	}
- 
--	ret = bstr_printf(line_buf, line_size, fmt,
--			  bprintf_data.bin_args);
-+	ret = bstr_printf(line_buf, line_size, fmt_buf, bprintf_data.bin_args);
- 	bpf_bprintf_cleanup(&bprintf_data);
- 	if (ret < 0) {
- 		scx_ops_error("(\"%s\", %p, %u) failed to format",
--			      fmt, data, data__sz);
-+			      fmt_buf, data, data__sz);
- 		return ret;
- 	}
- 
-@@ -7107,7 +7132,7 @@ static s32 __bstr_format(u64 *data_buf, char *line_buf, size_t line_size,
- static s32 bstr_format(struct scx_bstr_buf *buf,
- 		       char *fmt, unsigned long long *data, u32 data__sz)
- {
--	return __bstr_format(buf->data, buf->line, sizeof(buf->line),
-+	return __bstr_format(buf->data, buf->fmt, buf->line, sizeof(buf->line),
- 			     fmt, data, data__sz);
- }
- 
-@@ -7180,20 +7205,30 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
- 		return;
- 	}
- 
-+	/*
-+	 * A tracing program can call this on the dumping CPU in the middle of
-+	 * another invocation. Ignore nested calls, they would clobber the shared
-+	 * buffers of the outer one.
-+	 */
-+	if (READ_ONCE(dd->busy))
-+		return;
-+	WRITE_ONCE(dd->busy, true);
-+	barrier();
-+
- 	/* append the formatted string to the line buf */
--	ret = __bstr_format(buf->data, buf->line + dd->cursor,
-+	ret = __bstr_format(buf->data, buf->fmt, buf->line + dd->cursor,
- 			    sizeof(buf->line) - dd->cursor, fmt, data, data__sz);
- 	if (ret < 0) {
- 		dump_line(dd->s, "%s[!] (\"%s\", %p, %u) failed to format (%d)",
--			  dd->prefix, fmt, data, data__sz, ret);
--		return;
-+			  dd->prefix, buf->fmt, data, data__sz, ret);
-+		goto out;
- 	}
- 
- 	dd->cursor += ret;
- 	dd->cursor = min_t(s32, dd->cursor, sizeof(buf->line));
- 
- 	if (!dd->cursor)
--		return;
-+		goto out;
- 
- 	/*
- 	 * If the line buf overflowed or ends in a newline, flush it into the
-@@ -7205,6 +7240,9 @@ __bpf_kfunc void scx_bpf_dump_bstr(char *fmt, unsigned long long *data,
- 	 */
- 	if (dd->cursor >= sizeof(buf->line) || buf->line[dd->cursor - 1] == '\n')
- 		ops_dump_flush();
-+out:
-+	barrier();
-+	WRITE_ONCE(dd->busy, false);
- }
- 
- /**
--- 
-2.56.0
-
+greg k-h
