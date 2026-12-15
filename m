@@ -1,45 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336705;
-	b=oOy8V8pUd4p4V0uFKJSt4koUtT0/MIRvv7B4+WsHPIq9/5A+ZwfMn2HIRdbCADpSdMAr
-	 /IJTIMhajaBtHSso4g0voM/oA7jQTwigMK38t0hhspujHRVLJfXvo2aSr84WFtO/WbSok
-	 KnMn78VrRxei+/trAnWJU3jRT1OWy/FcVce2diqnnuqkyGbL9MaThUY2UTb4YbflaRh/x
-	 b3WKYZ+X9+lqua6hROIcpDqD0/iz/jNB4Cjm7m3Ys0hiRBhvW8gRdrU2QFtnryJpyxZHh
-	 Lo99EuXTgJd6tRA5NZRufrBal4mR0JtA1wYUUL8y0sHYjiJjZCrPfN7kGZQ15DHItXw==
+	t=1797336710;
+	b=bd6W011kr4xWi/MQVwylVUEA3a61mZiQNtyxB7djEKQa820JZQl3XpuO2FX0v074pG3o
+	 NkcfTKzxnQkzXVHdA1e6OYwsdstsAscudgqnlRvhIYETFw3+m37hLLd6DQKetofncyCem
+	 SYhyspIeZAjfNtT94rF+H5IbP5P2oBbuVZ450fgTd3VJ5bbqKMeyT9sf29orVIs1/5AI/
+	 lXZm/lxzyUaJAB0LLl5Jh3GHROLhEtkZeep2bz5b/YBpXvjzKgsV7OjpnBbPM5mBM1E/M
+	 kuYv+oLhf2w6Dec8Ama1CT+/pX7O+KqOKG5rFIsm8oi7Tod97tZLWP+pgSZ+BcaUZhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336710;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CskeVLZf+NRc+snGaURhI9B7OPM8RA+H+peGbgA3LI4=;
-	b=QgU0TC8ANeCSHSsYgoEIQXojM4y9rDX2KsRZ+yleFYsq9PuHBc7ov3Kj/JEdMT8XvH3H
-	 UPOjvsvv0i3g2pYZAx+rTaxSG+WFxDGCHh7ZGbPyp3YCqXiNJtvzXU+wC1mPyy2Q74Vjv
-	 F4b10yWBTE/JvGYLbWCxnrvRNxnKk4A96Hq3GlAXA+pPgB8+FwXvSsIAh1SBfo4S70ERp
-	 QvvzYSOVy+zAwMiVFdOC/VWUwScrBNVp65oG8kHctjvpJuqmD8REOv6K/aw9nIt4wVpdy
-	 Aufg+BHbO063TPBnEImQ631BwEcYwfMKfM5SqC4OyzEfUOIL8WqN7yLLs7hGdDLVhuw==
+	bh=UjjAof4AjQvEH0eOs87RB7fn+CvleExVsiCvta9I84w=;
+	b=vvTmfLJInnxxA5L++23yDLZAmIjY6z66aVxzHgSlj5iyi5PHHMacL+HJZsNamtrN/0k7
+	 lbcNH2pbaPt/Oai/WEUdDqtpBXTBtecqc+9mT8jkq0FeE+08pOLtF0K+CQPg2PnDl5rmD
+	 wok1rJ6yrKvoFtKbTxLmcooVRejBMMRB9DvOMO+badmFLjU/J5GvdMMdPyFx+rCl+AkRL
+	 HIqGEOzsNtD0Tp1UOqEqdT3F+Bx5e1M/sOojpEAr8UxrJZITdNWhe+dd3uNLLEtPZ5WCZ
+	 xtKZIZCN5WLevckjAF7m5ZOv0S2HLlrSE4kwSPDHYCTFqX/ZWrZRla/iL2CFOSBS86w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=qNGflBui;
-	arc=none smtp.remote-ip=115.124.28.146
-Received: from out28-146.mail.aliyun.com (out28-146.mail.aliyun.com [115.124.28.146])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=mVj0iTwv;
+	arc=none smtp.remote-ip=115.124.28.218
+Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B077C606A31D;
-	Tue, 15 Dec 2026 12:11:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B077C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4495A606A329;
+	Tue, 15 Dec 2026 12:11:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4495A606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=qNGflBui
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=mVj0iTwv
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797336697; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=CskeVLZf+NRc+snGaURhI9B7OPM8RA+H+peGbgA3LI4=;
-	b=qNGflBuikqLapUtH87glN1uUl/diGUUqAI4lt/ouWVB7QmRyb49uC5VxXshSbjYVRotGO8WH5aE0PGpRt3mRggpxeXHw3eN52bdZ67VyhupmLe0S5mRce+hAj6VflqfXbX9lQsVSfhZMqJuy5LElhfsKddzjAqb/kwnmK++UFsc=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07481411|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.00266341-0.0008891-0.996448;FP=18117653541617878194|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kOTaBkV_1797336696;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kOTaBkV_1797336696 cluster:ay29)
+	t=1797336698; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=UjjAof4AjQvEH0eOs87RB7fn+CvleExVsiCvta9I84w=;
+	b=mVj0iTwvujBTNOKdTzbljvfQldxLVwkNxsZYYU5L1b2ke/IY1ejVpka8q8ZvvwaqXa6DKFIKfGdoDe2EsxODre+a+k/hA70VsAOFRzik7v5Qu3Bu5nB7i93Iz61yeTmVcWAoOpExKmLzFlBohB7axIsI9eoZNvw78SUB1+jFkis=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07858293|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00637078-0.000985139-0.992644;FP=4573079584829425314|8|2|7|0|-1|-1|-1;HT=maildocker-contentspam033037028158;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kOTaBlK_1797336697;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kOTaBlK_1797336697 cluster:ay29)
           by smtp.aliyun-inc.com;
           Tue, 15 Dec 2026 20:11:37 +0800
 From: Guo Zihao <guozh23@xiaopeng.com>
@@ -49,12 +49,13 @@ Cc: Andreas Larsson <andreas@gaisler.com>,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] gpio: grgpio: compare the irqmap size with the number of entries used
-Date: Tue, 15 Dec 2026 20:11:35 +0800
-Message-ID: <20261215121136.1731486-1-guozh23@xiaopeng.com>
+Subject: [PATCH v2 2/2] gpio: grgpio: reject irqmap values outside the uirqs array
+Date: Tue, 15 Dec 2026 20:11:36 +0800
+Message-ID: <20261215121136.1731486-2-guozh23@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261214082312.3537528-1-guozh23@xiaopeng.com>
+In-Reply-To: <20261215121136.1731486-1-guozh23@xiaopeng.com>
 References: <20261214082312.3537528-1-guozh23@xiaopeng.com>
+ <20261215121136.1731486-1-guozh23@xiaopeng.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,27 +67,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-grgpio_probe() reads the irqmap property and checks its length against the
-lines of the chip:
+grgpio_probe() takes the index of the underlying irq that serves a line
+from the irqmap property and stores it in lirq->index, which is used to
+index priv->uirqs[].  The previous patch made sure that the property is
+long enough to be read; this one bounds the values themselves.
 
-	irqmap = (s32 *)of_get_property(np, "irqmap", &size);
-	if (irqmap) {
-		if (size < gc->ngpio) {
+	for (i = 0; i < gc->ngpio; i++) {
+		lirq = &priv->lirqs[i];
+		lirq->index = irqmap[i];
 
-size is the length of the property in bytes, while ngpio counts entries,
-and each entry is 32 bit wide.  A property that holds at least one byte
-per line but fewer than four passes the check, and the loop that follows
-reads irqmap[i] for every line, past the end of the property.  The values
-read this way are used as interrupt indices.
+		if (lirq->index < 0)
+			continue;
 
-Compare the property length against the size the entries occupy.
+		ret = platform_get_irq(ofdev, lirq->index);
+		if (ret <= 0)
+			continue;
 
-A userspace copy of the probe, given an eight-byte irqmap property for a
-chip with eight lines, is reported by AddressSanitizer:
+		priv->uirqs[lirq->index].uirq = ret;
+		atomic_set(&priv->uirqs[lirq->index].refcnt, 0);
+	}
+
+uirqs[] holds GRGPIO_MAX_NGPIO (32) entries and the property value is
+not bounded.  A value between 32 and 127 passes the "no irq" test and
+both assignments write past the end of the array.  grgpio_irq_map(),
+which a consumer reaches through gpiod_to_irq(), takes the address of
+priv->uirqs[index] as well, so such a value hands it a pointer outside
+the array.
+
+A value of 0x100 fails in a different way: lirq->index is an s8, so the
+store truncates it to 0 and the line silently moves to the first
+underlying irq.
+
+Ignore the values that do not name one of the underlying irqs, and leave
+those lines without an irq.
+
+A userspace copy of the probe, given irqmap = <100> for a chip with 32
+lines and a platform with interrupt entries to match, is reported by
+AddressSanitizer:
 
   ERROR: AddressSanitizer: heap-buffer-overflow
-  READ of size 4
-  0 bytes to the right of 8-byte region
+  WRITE of size 1
+
+uirqs[100] sits 800 bytes into the 256-byte array, and the same input
+makes no access outside it once the values are checked.
 
 Fixes: 08ffb2229faf ("gpio: grgpio: Add irq support")
 Cc: stable@vger.kernel.org
@@ -94,34 +117,36 @@ Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
 ---
 
-v2: Use dev_err_probe() instead of dev_err() followed by a separate
-return of -EINVAL, as suggested by Bartosz Golaszewski.
+v2: No changes to this patch.
 
- drivers/gpio/gpio-grgpio.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ drivers/gpio/gpio-grgpio.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/gpio/gpio-grgpio.c b/drivers/gpio/gpio-grgpio.c
-index e4fa84e22726..c2e8abdcc36f 100644
+index c2e8abdcc36f..10543f86d252 100644
 --- a/drivers/gpio/gpio-grgpio.c
 +++ b/drivers/gpio/gpio-grgpio.c
-@@ -387,12 +387,11 @@ static int grgpio_probe(struct platform_device *ofdev)
- 	 */
- 	irqmap = (s32 *)of_get_property(np, "irqmap", &size);
- 	if (irqmap) {
--		if (size < gc->ngpio) {
--			dev_err(dev,
--				"irqmap shorter than ngpio (%d < %d)\n",
--				size, gc->ngpio);
--			return -EINVAL;
--		}
-+		if (size < gc->ngpio * (int)sizeof(*irqmap))
-+			return dev_err_probe(dev, -EINVAL,
-+					     "irqmap shorter than ngpio (%d < %d)\n",
-+					     size,
-+					     gc->ngpio * (int)sizeof(*irqmap));
+@@ -407,13 +407,17 @@ static int grgpio_probe(struct platform_device *ofdev)
  
- 		priv->domain = irq_domain_create_linear(dev_fwnode(&ofdev->dev), gc->ngpio,
- 							&grgpio_irq_domain_ops, priv);
+ 		for (i = 0; i < gc->ngpio; i++) {
+ 			struct grgpio_lirq *lirq;
++			int index;
+ 			int ret;
+ 
+ 			lirq = &priv->lirqs[i];
+-			lirq->index = irqmap[i];
+-
+-			if (lirq->index < 0)
++			index = irqmap[i];
++			if (index < 0 || index >= GRGPIO_MAX_NGPIO) {
++				lirq->index = -1;
+ 				continue;
++			}
++
++			lirq->index = index;
+ 
+ 			ret = platform_get_irq(ofdev, lirq->index);
+ 			if (ret <= 0) {
 -- 
 2.50.1
 
