@@ -1,49 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353174;
-	b=l8hJZh2Se2zK9Vcwrgt0D63FXX+2SRl82tDYAcdGSucqdR2kmB4vkaIvoTiQ9e+btzVb
-	 Hf6SzDIa28l9RbHZvkn8d4cYYJltE2syqekF73kRvz/ZuXL3S/6HUSsywfr/Fh91Czevd
-	 r0P1/t8TbJ6rzX9NcQlSSciGcNRoIhfJOvU3jmTnxGgZDuVz/EAp0PCJ6GBpHsWVHfrN6
-	 E+xbbPnQPg087FAV3nSrY1jD9KK1zy3oF3Qg7S+PcuJwZfJuOZULFWGnG5W6fR1GUEani
-	 YEIHnnIysyewhgLqw4onRu11l8oQXm+BK6Qu0An3bKE9FH8oeeBAUoG+l71JuGH6gJg==
+	t=1797353178;
+	b=WimvIlpu2WnEx0MND0NWNpSWz63xUAB8ASc52YYdPyr+h9yfTvUJlHTJMflqSeMQnNxC
+	 HWvGXhPqJ9ux6Nyjl1FqFNNDo+E7u8u1CUW9ZutQnvhUVkIubb8Z+6cFyKK/Fbnh9tFvX
+	 tVtr2lNjCA+PUFIFELYKyarrh3MwOLdfjrV7K0hFgqZWqXGFUAHGUEV5HKaz9EHC/hRDf
+	 FbvcsrvjweRYCrfYYjpmfzdYqFj20nfOYOiaGJu9EeVbO7ycTy/iBy8At7PIWQhP7vf//
+	 MqGBBQOuJED7dg5XqyVRZlj0HQB4xTkluuIYF+JgaafzcMTpH+UCC7E8sLaUP7p5F4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353174;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=US0OUMvpe4AcLGeuhAx3oFzYbNGLWNy/NcbOetUjDOY=;
-	b=3DB/n4TzdMg9DhtsW4FbVoUPcA8GLu43GUNBWL2ObnoNin2PW99AOWPu6s98E/D7KlZw
-	 XLnsprSKCswxlYB/NXMTYv/rp9VfW0iLK6T0OwNFR7XFuyMPQaZi1Q6zCM8WI/xSu2zp+
-	 sV86UkcA0vYTmHmSWbHLaFxDMg57dluicIAZKJJ4/MN7Aa42vpfEM5woN5G6oidbi+qsY
-	 +iIFbuK9bwMpfklUTL41R5OmZJjtB+XsWBFReYN4zuk0zu5d2+fuPfQ3BCDhRnK0Zbjnw
-	 IHirH3iQJmoJu9S74bZM1CGRlyKm4GRFi0fOBdBqLmifLXCr2lEjfnrBGuGf9PaQq8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353178;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Z2pClR+keK3m6ODP3kyV+Na6AOzCY6h6iX8czpMvLJs=;
+	b=A2707/QLa2GNjaVaR1KfyjKzScXEFbRYBqQEFWLt3I2c+/6KmQzXp//7qrA3y9uub+Uz
+	 JKLbqwPbB0bP1052IpEwFXb3wDCNk1EAgjNNfanA08QG6XF74+Ojd7z1azeBBmRrH2koD
+	 jGEV5Q34BCwh8gGfjm1B4OvtQ1Vc+T06weuNYp10a5BnUQFGzfjR1O3zk3WV7mamMTl7I
+	 /l69ee4UH7A7pdHJL88IEHeLcUf5528NyQgB5u9c12NZZGmNDomn06PUEoKNDBjNpsdaA
+	 64KI4lbx+m8C3wf4v1zTS5dKuX4m8LZfxSiKSeQ/5pRCdXCCB4PzwstxuHzbELNkOXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J++qjriz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YiIpKzbr;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17977606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:46:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E186606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:46:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E186606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J++qjriz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7F031F00936;
-	Tue, 15 Dec 2026 16:46:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797353173;
-	bh=US0OUMvpe4AcLGeuhAx3oFzYbNGLWNy/NcbOetUjDOY=;
-	h=From:Date:Subject:To:Cc;
-	b=J++qjrizNxOxJNtSkF0LfHymq49y55iym9gerQeyMxgKgBe3SzCSko8hDxpjSBXiv
-	 8DcWK18J7J70p9LTYrZe4PZy6tTaTyYmIX4VkNP89yOEzZgFmWUCMuCj7lpoQs44SB
-	 ZMpJKovOog69+T3t1PoVHnEMbw6Hj/9IWcPvHvQzbsDXalw1IkhxOzCJkIZXcvP5W7
-	 +KO1+GrWynW1hWD/38BDicRxpRFoaDATrpZpZFQ/C+YbQmJUO3o5LAZoV8VxDewT3c
-	 Dyhkr6UW142giSPLlR/6K4/PNQyPUOnIIWE7scyxueryv6VseaUKcat0cgFKZsoqKO
-	 JXSz1VeRhLXtg==
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Tue, 15 Dec 2026 16:46:04 +0000
-Subject: [PATCH v2] mm/mincore: use correct swap entry for large swapped
- out shmem folios
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YiIpKzbr
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f1a4443407so5528745ad.3
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 08:46:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797353177; x=1797957977; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Z2pClR+keK3m6ODP3kyV+Na6AOzCY6h6iX8czpMvLJs=;
+        b=YiIpKzbrOYCF+UoYN8ZE3/tWKw//AG5DOcCHKZ/Ip7HOd4bn7agP/v2/uf+iYNbCtX
+         At/yabD2baIpGGzVsWB29q3cu4oL7j2/EZrx+LUIXBzTtFNqGY7d7+aV6wKZE3HMjfDR
+         zGfq0LMbVYvfVK1NWworb5nuXS4lK4ZvWtOYm1vAZjWZjmBW0GHDTLKXixJxGrhcjpgW
+         WnNhTm/7wYf/YKfwEAFuopxHjRZAV4HYztMnvdWPllsOKcN6skaOo7DpZexNnQ7NF4xD
+         TedrylPLyPekpnWjYtZNrmf5eKa7RFbEqPCVU8i00bg/7yQcpNJnkkvG1hlvEOKRY6HG
+         ZCuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797353177; x=1797957977;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Z2pClR+keK3m6ODP3kyV+Na6AOzCY6h6iX8czpMvLJs=;
+        b=UTIrMgKBOStc3o5pIyoCqk3wolaD7XC2dU0gfVGcgWQBvXR/QOE7RuGskRVWhEg82g
+         vVRItu6ndVeAwY0/aMXB5ANdsNDNid4cFIdVTP5WJkbSjP5t4oBKSZWYgvMzaETBrexm
+         cgCFgvEjOwBpDdA7X63pkwnuVe/4eGEO+A77z52sEyr/iy4HEJYb7fmJjNyZCKKr83Uv
+         66KyEI8hIQGwNGn9W7aWpr4eBiqcNxq1qdn1iiv8sHVgAwgWEX3oYnfIgKJt65DEJpCe
+         4UIxfQkMfTMos+WqjWKi6RQGOXPrOjESehLl5pkXkvkSv5A5vWqBeE/6ttrx/2G1SSIY
+         ib5Q==
+X-Forwarded-Encrypted: i=1; AL+hErFAUa/aBEN0/lwmF4OeiJEhJmiATZ1k97fCTU5S1v9qHUJ0n2tfamIdK2DD8m2N1EN0MU0Nhd8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGAFl0TnLjRwDYvCzl0Dg/yVlU9HiVKy6ljnqAw1zEtJ/YAddWP
+	SJvm8K8mnrF7LKmVHKyF5dbHeake18TXzfS9mRR1axrfD7Vl+9eIFbor
+X-Gm-Gg: AZFdTZc3f58GFBC7NTHzRnBhwty7R+56BdUtYJ5qgd/Ich3rYCQXnqPp6yD6hcpm6Vt
+	nPYDupyfB/JX/r5zS8ZSN8yHp81JrOKJ+sbfCb4lbvzVf0cbfuLfRExZNq5XEpKaxU7aorf/F71
+	QNV8yakcHRkV+HIENOHUj06lcPzVQTJ1AEB2mg7vVyMG5n6qHNUhh12oMSjVozVcnhdsz+SfBRz
+	AVKkPmFVo3sedaF2YxvhC+f3j1/fzC73IxtxfoRogvWYqsxst9UGEGyfrWrJlMiBLERBjPCRFpc
+	OeEzJYrb+WX/tMPPxDgS3cZ3DIK2pWDOaZ2gO462y5MBA8C6sXQESCSpkMgbClQ6eEeMNuSXngI
+	c5S+ownTrY0g2dkFmwJ0kcKXjUVIct4oSa6hiuHM3MS+6RY6UqVupHDNWE4aTTZdrGydx3g81b/
+	NHRN5qNwGFCrAbK8CUlFzjgvs4OdtBP6AZed6L3MFwOdZIlQrNgEQzUoDwiyrrMq59gY8uCY07W
+	LtS9JvE4d3xMwnYzpeaMv8/MzCP7323pv9iScx8faIcGZ4FwvkgRynJWrZ5DY6XwOOI2gwisZ3e
+	6/VNJOlVHXtIsSBxSw==
+X-Received: by 2002:a17:90b:5247:b0:3b8:23d1:bb48 with SMTP id 98e67ed59e1d1-3b946189fe1mr67025a91.49.1797353177096;
+        Tue, 15 Dec 2026 08:46:17 -0800 (PST)
+Received: from dell ([188.253.117.187])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba5881sm5087859a91.10.2026.12.15.08.46.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:46:16 -0800 (PST)
+From: Yuansheng Yang <0xbeac@gmail.com>
+To: Selvin Xavier <selvin.xavier@broadcom.com>,
+	Kalesh AP <kalesh-anakkur.purayil@broadcom.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] RDMA/bnxt_re: clear sq->swq pointer on error in bnxt_re_setup_qp_swqs()
+Date: Wed, 16 Dec 2026 00:46:09 +0800
+Message-ID: <20261215164609.262618-1-0xbeac@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,202 +97,186 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NQQ6CMBBA0as0s2ZMWxSQlfcwLEoZYKK0ZGoQQ
- 7i7kRO4/Yv3N0gkTAlqtYHQwoljgFrZTIEfXRgIuYNagdW2MFaX2POKEwcfhfDpZCBM40QTpre
- bMfdVm1+r1hntIVMwC/W8Hvy9yRSMnF5RPsdtMb/6J7wYNOiKtnSaLoXrzrcHSaDnKcoAzb7vX
- 0039gPJAAAA
-X-Change-ID: 20261207-fix-mincore-large-shmem-swap-3c8b398ba10c
-To: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, 
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, ljs@kernel.org, 
- Hang Zhengyang <hang.zhengyang1010@gmail.com>, stable@vger.kernel.org, 
- Rik van Riel <riel@surriel.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5879; i=ljs@kernel.org;
- h=from:subject:message-id; bh=aKGhp2/XUrqkkKFMrfwjMT5bTBwRMocdNYfaI5lTqOk=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIV8y5+vnF+QhPzBTvJ9Qv5tRZHvc9sNLBYxRTXYyDdP
- FvwVodoRykLgxgXg6yYIsvzL+L7g0TC5nVe8HeDmcPKBDKEgYtTACbCv4Hhn875TX/cxY7yMR3/
- NLujy+7/GwZD5u6Y5h0bN0pNW7dDYgPDXxEZ2/aT207eTTj38Bfbg3liF8KEsr36kiv+fNh2fc+
- aSl4A
-X-Developer-Key: i=ljs@kernel.org; a=openpgp;
- fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
+Content-Transfer-Encoding: 8bit
 
-A swapped out large shmem folio is stored in the page cache as a single
-multi-index entry, which however contains the swap entry of its first page
-only.
+In bnxt_re_setup_qp_swqs(), which only runs for kernel QPs
+(!qplqp->is_user; user QPs return early at the top of the function), if
+rq->swq allocation fails when !qplqp->srq after sq->swq has already been
+allocated, the error path frees sq->swq via kfree(sq->swq) without
+resetting sq->swq to NULL.
 
-mincore_page() as a result incorrectly looks up this entry for every page
-in the folio's range and checks the swap cache for the first entry only,
-thus misreporting residency.
+Both callers, bnxt_qplib_create_qp1() and bnxt_qplib_create_qp(), destroy
+the firmware QP and propagate the error back to bnxt_re_create_qp(),
+whose free_hwq unwind label calls bnxt_qplib_free_qp_res(). Because
+qp->sq.swq is still non-NULL, bnxt_qplib_free_qp_res() calls
+kfree(qp->sq.swq) a second time on the already-freed buffer.
 
-This is an issue as the swap cache may contain only some of the folio's
-pages if it is partially swapped in.
+Clear sq->swq to NULL after freeing it in bnxt_re_setup_qp_swqs() so
+subsequent cleanup via bnxt_qplib_free_qp_res() is safe.
 
-For instance, madvise(..., MADV_WILLNEED) could read in only the first page
-of a folio, after which mincore() reports the entire range as resident.
-
-Fix this by introducing shmem_swap_entry() and using it in mincore_page().
-
-This function looks up the entry and its order under the i_pages lock and
-offsets the swap entry to that of the page at the specified index.
-
-While here, de-duplicate shmem swap sub-entry lookup with
-shmem_swapin_folio() in shmem_swap_sub_entry().
-
-Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
-Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
+Fixes: 13f9a813eee5 ("RDMA/bnxt_re: Refactor bnxt_qplib_create_qp() function")
 Cc: stable@vger.kernel.org
-Reviewed-by: Rik van Riel <riel@surriel.com>
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Signed-off-by: Yuansheng Yang <0xbeac@gmail.com>
 ---
-v2:
-* Factored out a helper for offsetting into a large swap entry and used it in
-  shmem_swapin_folio(), as per Baolin.
-* Collected Rik's Reviewed-by, thanks.
+Changes in v2:
+- Remove the trimmed KASAN snippet from the commit message and describe
+  the double-free call path directly in prose, since the KASAN trace was
+  captured with a synthetic QEMU out-of-tree test harness rather than on
+  physical Broadcom RDMA hardware.
+- Add full details of the QEMU fault-injection reproduction and the full
+  KASAN report below the '---' line, as requested by Leon Romanovsky.
 
-v1:
-https://lore.kernel.org/r/20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org
----
- include/linux/shmem_fs.h |  1 +
- mm/mincore.c             |  5 +++-
- mm/shmem.c               | 66 ++++++++++++++++++++++++++++++++++++++++++++----
- 3 files changed, 66 insertions(+), 6 deletions(-)
+v1: https://lore.kernel.org/r/20261205145220.1712012-1-0xbeac@gmail.com
 
-diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
-index f89b4b151133..fecdc466a614 100644
---- a/include/linux/shmem_fs.h
-+++ b/include/linux/shmem_fs.h
-@@ -171,6 +171,7 @@ static inline void shmem_uncharge(struct inode *inode, long pages)
- #endif
- extern unsigned long shmem_partial_swap_usage(struct address_space *mapping,
- 						pgoff_t start, pgoff_t end);
-+softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index);
- 
- /* Flag allocation requirements to shmem_get_folio */
- enum sgp_type {
-diff --git a/mm/mincore.c b/mm/mincore.c
-index 0fe50f8a7e62..1e4e8ab3bc57 100644
---- a/mm/mincore.c
-+++ b/mm/mincore.c
-@@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
- 		return 0;
- 
- 	if (xa_is_value(folio)) {
-+		softleaf_t entry;
-+
- 		if (!shmem_mapping(mapping))
- 			return 0;
--		return mincore_swap(radix_to_swp_entry(folio), true);
-+		entry = shmem_swap_entry(mapping, index);
-+		return mincore_swap(entry, true);
- 	}
- 	present = folio_test_uptodate(folio);
- 	folio_put(folio);
-diff --git a/mm/shmem.c b/mm/shmem.c
-index a5713109c843..783e4ac07471 100644
---- a/mm/shmem.c
-+++ b/mm/shmem.c
-@@ -1238,6 +1238,66 @@ static bool shmem_free_swap(struct address_space *mapping,
- 	return nr_pages;
+Testing:
+This issue was found by code inspection and was NOT tested on physical
+Broadcom RDMA hardware.
+
+1. Compile-tested drivers/infiniband/hw/bnxt_re/qplib_fp.o with W=1 on
+   x86_64 (CONFIG_INFINIBAND=y, CONFIG_INFINIBAND_BNXT_RE=y,
+   CONFIG_KASAN=y): 0 warnings, 0 errors.
+2. Exercised in an x86_64 KASAN QEMU guest (v7.4-rc5, CONFIG_FAILSLAB=y)
+   using an out-of-tree test module (bnxt_re_swq_repro) that constructs
+   a dummy bnxt_qplib_rcfw/qp context, calls bnxt_qplib_create_qp() with
+   a kretprobe arming fail_nth=2 after CREATE_QP so sq->swq succeeds and
+   rq->swq fails in bnxt_re_setup_qp_swqs(), and then calls
+   bnxt_qplib_free_qp_res() (matching bnxt_re_create_qp()'s free_hwq
+   unwind path).
+   - Before fix: triggers the KASAN double-free below.
+   - After fix: 10/10 iterations unwind cleanly with rc=-12,
+     qp->sq.swq == NULL, and 0 KASAN, BUG, or WARNING diagnostics.
+
+Full KASAN report from the QEMU out-of-tree test module (timestamps
+stripped):
+
+==================================================================
+BUG: KASAN: double-free in bnxt_qplib_free_qp_res+0x5b/0x180
+Free of addr ffff888012a67100 by task insmod/353
+
+CPU: 3 UID: 0 PID: 353 Comm: insmod Tainted: G           O        7.4.0-rc5 #7 PREEMPT(lazy) 
+Tainted: [O]=OOT_MODULE
+Hardware name: QEMU Ubuntu 26.04 PC (i440FX + PIIX, 1996), BIOS 1.17.0-debian-1.17.0-1ubuntu1 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0x97/0xe0
+ ? bnxt_qplib_free_qp_res+0x5b/0x180
+ ? bnxt_qplib_free_qp_res+0x5b/0x180
+ print_report+0x153/0x4c6
+ ? __pfx__raw_spin_lock_irqsave+0x10/0x10
+ ? vprintk_emit+0x1c0/0x490
+ ? bnxt_qplib_free_qp_res+0x5b/0x180
+ ? bnxt_qplib_free_qp_res+0x5b/0x180
+ kasan_report_invalid_free+0xa5/0xd0
+ ? bnxt_qplib_free_qp_res+0x5b/0x180
+ check_slab_allocation+0xf8/0x130
+ ? bnxt_qplib_free_qp_res+0x5b/0x180
+ kfree+0x119/0x410
+ bnxt_qplib_free_qp_res+0x5b/0x180
+ run_single_iteration+0xdbb/0xf20 [bnxt_re_swq_repro]
+ ? __pfx_run_single_iteration+0x10/0x10 [bnxt_re_swq_repro]
+ ? __wake_up_klogd+0x78/0xb0
+ ? __pfx_vprintk_emit+0x10/0x10
+ ? __pfx_register_kprobe+0x10/0x10
+ ? __pfx_repro_fw_complete_work+0x10/0x10 [bnxt_re_swq_repro]
+ ? __pfx_delayed_work_timer_fn+0x10/0x10
+ ? __pfx_register_kretprobe+0x10/0x10
+ ? __pfx_init_module+0x10/0x10 [bnxt_re_swq_repro]
+ bnxt_re_swq_repro_init+0x105/0xff0 [bnxt_re_swq_repro]
+ do_one_initcall+0xb5/0x440
+ ? __pfx_do_one_initcall+0x10/0x10
+ ? __kmalloc_cache_noprof+0x15d/0x360
+ ? kasan_unpoison+0x44/0x70
+ do_init_module+0x27c/0x7a0
+ ? __pfx_do_init_module+0x10/0x10
+ ? __kasan_slab_free+0x57/0x80
+ ? load_module+0x5725/0x5d90
+ load_module+0x57a7/0x5d90
+ ? __pfx_load_module+0x10/0x10
+ ? kernel_read+0xce/0x220
+ ? security_kernel_post_read_file+0x2b/0xb0
+ ? kernel_read_file+0x416/0x980
+ ? shmem_file_read_iter+0x590/0x920
+ init_module_from_file+0x15c/0x180
+ ? __pfx_init_module_from_file+0x10/0x10
+ ? __pfx_shmem_file_read_iter+0x10/0x10
+ ? security_file_permission+0x21/0x80
+ ? _raw_spin_lock+0x7f/0xd0
+ ? __pfx__raw_spin_lock+0x10/0x10
+ ? __pfx_cred_has_capability.isra.0+0x10/0x10
+ idempotent_init_module+0x21f/0x750
+ ? __pfx_idempotent_init_module+0x10/0x10
+ ? fdget+0x194/0x440
+ __x64_sys_finit_module+0xba/0x120
+ do_syscall_64+0xdc/0x4d0
+ ? clear_bhb_loop+0x40/0x90
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f2dc3fb84f9
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 8b 0d e7 68 0d 00 f7 d8 64 89 01 48
+RSP: 002b:00007fff698fdae8 EFLAGS: 00000246 ORIG_RAX: 0000000000000139
+RAX: ffffffffffffffda RBX: 000055d8f374c4d0 RCX: 00007f2dc3fb84f9
+RDX: 0000000000000000 RSI: 000055d8f374b2a0 RDI: 0000000000000003
+RBP: 0000000000000000 R08: 0000000000000000 R09: 00007f2dc40965c0
+R10: 0000000000000000 R11: 0000000000000246 R12: 000055d8f374b2a0
+R13: 0000000000000000 R14: 000055d8f374b3d0 R15: 0000000000000003
+ </TASK>
+
+Allocated by task 353:
+ kasan_save_stack+0x30/0x50
+ kasan_save_track+0x14/0x40
+ __kasan_kmalloc+0x7f/0x90
+ __kmalloc_noprof+0x1a5/0x450
+ bnxt_qplib_alloc_init_swq+0x59/0x260
+ bnxt_re_setup_qp_swqs+0x68/0x120
+ bnxt_qplib_create_qp+0x860/0x1580
+ run_single_iteration+0xcff/0xf20 [bnxt_re_swq_repro]
+ bnxt_re_swq_repro_init+0x105/0xff0 [bnxt_re_swq_repro]
+ do_one_initcall+0xb5/0x440
+ do_init_module+0x27c/0x7a0
+ load_module+0x57a7/0x5d90
+ init_module_from_file+0x15c/0x180
+ idempotent_init_module+0x21f/0x750
+ __x64_sys_finit_module+0xba/0x120
+ do_syscall_64+0xdc/0x4d0
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+Freed by task 353:
+ kasan_save_stack+0x30/0x50
+ kasan_save_track+0x14/0x40
+ kasan_save_free_info+0x3b/0x60
+ __kasan_slab_free+0x57/0x80
+ kfree+0x162/0x410
+ bnxt_re_setup_qp_swqs+0xf2/0x120
+ bnxt_qplib_create_qp+0x860/0x1580
+ run_single_iteration+0xcff/0xf20 [bnxt_re_swq_repro]
+ bnxt_re_swq_repro_init+0x105/0xff0 [bnxt_re_swq_repro]
+ do_one_initcall+0xb5/0x440
+ do_init_module+0x27c/0x7a0
+ load_module+0x57a7/0x5d90
+ init_module_from_file+0x15c/0x180
+ idempotent_init_module+0x21f/0x750
+ __x64_sys_finit_module+0xba/0x120
+ do_syscall_64+0xdc/0x4d0
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+The buggy address belongs to the object at ffff888012a67100
+ which belongs to the cache kmalloc-192 of size 192
+The buggy address is located 0 bytes inside of
+ 192-byte region [ffff888012a67100, ffff888012a671c0)
+
+ drivers/infiniband/hw/bnxt_re/qplib_fp.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/infiniband/hw/bnxt_re/qplib_fp.c b/drivers/infiniband/hw/bnxt_re/qplib_fp.c
+index 5301e4f21..aee7407dc 100644
+--- a/drivers/infiniband/hw/bnxt_re/qplib_fp.c
++++ b/drivers/infiniband/hw/bnxt_re/qplib_fp.c
+@@ -832,6 +832,7 @@ static int bnxt_re_setup_qp_swqs(struct bnxt_qplib_qp *qplqp)
+ 	return 0;
+ free_sq_swq:
+ 	kfree(sq->swq);
++	sq->swq = NULL;
+ 	return rc;
  }
  
-+/*
-+ * A large swap entry is that of the first page in its range, so if index points
-+ * to the middle of it, offset it to get the sub entry.
-+ */
-+static softleaf_t shmem_swap_sub_entry(softleaf_t swap, pgoff_t index,
-+		int order)
-+{
-+	pgoff_t offset;
-+
-+	if (!order)
-+		return swap;
-+
-+	offset = index - round_down(index, 1 << order);
-+	return swp_entry(swp_type(swap), swp_offset(swap) + offset);
-+}
-+
-+/* Get raw softleaf entry at specified index, and the order of the entry. */
-+static softleaf_t __shmem_softleaf_entry(struct address_space *mapping,
-+		pgoff_t index, int *order)
-+{
-+	softleaf_t softleaf = softleaf_mk_none();
-+	XA_STATE(xas, &mapping->i_pages, index);
-+	void *entry;
-+
-+	*order = 0;
-+
-+	xas_lock_irq(&xas);
-+	entry = xas_load(&xas);
-+	if (xa_is_value(entry)) {
-+		softleaf = radix_to_swp_entry(entry);
-+		*order = xas_get_order(&xas);
-+	}
-+	xas_unlock_irq(&xas);
-+
-+	return softleaf;
-+}
-+
-+/**
-+ * shmem_swap_entry() - Look up the softleaf entry backing a page of a
-+ * swapped out shmem mapping.
-+ * @mapping: The shmem mapping.
-+ * @index: The page offset within @mapping.
-+ *
-+ * Large swapped-out folios comprise single entries in the mapping spanning the
-+ * folio's range, so account for this by offsetting into the entry as necessary.
-+ *
-+ * Return: The swap entry of the page at @index, a swapin-error marker if one is
-+ * present there, or an empty entry if it is not swapped out.
-+ */
-+softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index)
-+{
-+	int order;
-+	const softleaf_t entry = __shmem_softleaf_entry(mapping, index, &order);
-+
-+	if (!softleaf_is_swap(entry))
-+		return entry;
-+
-+	return shmem_swap_sub_entry(entry, index, order);
-+}
-+
- /*
-  * Determine (in bytes) how many of the shmem object's pages mapped by the
-  * given offsets are swapped out.
-@@ -2538,7 +2598,6 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
- 	struct swap_info_struct *si;
- 	struct folio *folio = NULL;
- 	int error, nr_pages, order;
--	pgoff_t offset;
- 
- 	VM_BUG_ON(!*foliop || !xa_is_value(*foliop));
- 	index_entry = radix_to_swp_entry(*foliop);
-@@ -2562,10 +2621,7 @@ static int shmem_swapin_folio(struct inode *inode, pgoff_t index,
- 	}
- 
- 	/* index may point to the middle of a large entry, get the sub entry */
--	if (order) {
--		offset = index - round_down(index, 1 << order);
--		swap = swp_entry(swp_type(swap), swp_offset(swap) + offset);
--	}
-+	swap = shmem_swap_sub_entry(swap, index, order);
- 
- 	/* Look it up and read it in.. */
- 	folio = swap_cache_get_folio(swap);
-
----
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-change-id: 20261207-fix-mincore-large-shmem-swap-3c8b398ba10c
-
-Cheers,
 -- 
-Lorenzo Stoakes (ARM) <ljs@kernel.org>
-
+2.53.0
