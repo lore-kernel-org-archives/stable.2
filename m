@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340415;
-	b=x6ujtSJWp0W2fUtrPYfcip16jG+5oaDaA1JFMqibaQxoPriQoqmc0aOCHb3FkzMyS4SC
-	 n3jJI4AZFy1vz/fufWESxw9HoMieZTfcQmcgqZ2MkccWHHIlBGIBt93wNLSvnm0XHDHJu
-	 w6C0dJ5n82TZk847UXe3rCUEJ4FId2jgw5qPJwj4IcbhhlKaftaBbrXjPvM2CsYhfnAPH
-	 r1wXzQ5jfZ0U3pYf20t7HWWEtnQIuKeq7M0b5Ccajou4TRChtsMDhF8d3GxQsZxf2Ewhy
-	 Ug0ulgE3pJC9sTxrkC2/WmkJcC+TRBbOqDy8tMAZj2a7JFHeU3UB14DTWdynL6J5bIA==
+	t=1797340418;
+	b=gRWRm8awu4W78Qdyn/8eeECaL1a1mgHxLj9wJqnwDG/y631WO/9eRdVeD9m0vwTGypBr
+	 WGPsbLHHeW50ftXk3ZoqfozOw5MXxUvECOHihoomKO5dWh1sAAtxIZ7RsJn+O3/je997P
+	 DxgmbW7GrMtaVSc3CPqhnW7hQ3vjudiBDOp6I96QZq5Rr46+lI7oJG/9m8kL2Cik2EC9W
+	 c1j6Lc8ZiviCa+KyXkI8P664vj9mbPT9xNbH56qaVplnu7kbp/yVwkc61DHQc8I5Ozcn0
+	 Oxo0Usp9LRr9u0I27Tm7M1s8MKK/yzJtSPdWdsiq/QRDP0ifowt62rzK5/A1A7Mb3iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340415;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340418;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=OiRTMvzln15WCpcaVPA0hzLaeNRG2IGMzQULR6s70TE=;
-	b=lIDfRJCSXQ6TIwUOsdWsQ9bpeCTzLdD1MyIN+RDnXe+b4/O0ib19IL7E62H93DWRaP7p
-	 sD76uRcWBbyaTKe2cp6ekwleRtJKsOyl6enIg+0US1kAogAzlKgU/rQZLOCkimA3voYJq
-	 gzHoU5DU9EpNb+FwGnXEqc7eF8CJBOQrrnBilY8uVd7jChPmFhUFlSQvBMBYlXFyN7mG4
-	 Winrk3YAdIwCL6Ju6/nj4eA182ctznbobYd4BuLJHJ+kg/sS1YXH6iiuHtawPZ9QPlwNm
-	 XPjorAT7610eLU0EtJ+JL6b1K6dm3Wh9Qy+cl1kpx/Fm6qlwOr5dHZBAaiPKubzEucw==
+	bh=jGjMSE9czHkPktNYK9eG8PYTkSs8Y8yp/aFX1uUc0Ok=;
+	b=TcVneO/0vRxKA+Patw3UyikJ/oqit8nQZC1AwJ0gnl+3ncR/hQLubr1E11USBQ9RpL2O
+	 E6mWc7BKgImg/Xm7ZT9Cp1iBnzkFc+iz59uOpVhHbnl4aUdIBJeChYpcBgxh4x29XVdKl
+	 /L1pyxukyxwVQdxfuGdgmBmazfX+fbVxuLvQ9rrPzm92g8XUEKHGrbmj5g54v1yuLgVOZ
+	 1ETnntG2KdzU4gYZ3RhffxcIXQHOyn8AsmPixIJBkupkxRqXroPWEozk11oac8aTqjZJM
+	 wNN1a9DmMoi9APSzrwPR26/GSEwOi+SK1NXlSt7NogS7MWS9u/Vhnx/Re5yemVfLM1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ko3RNsXn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XTt8vNJ4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F82D606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:13:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9474F606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:13:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ko3RNsXn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A67A1F00936;
-	Tue, 15 Dec 2026 13:13:34 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XTt8vNJ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEACA1F00936;
+	Tue, 15 Dec 2026 13:13:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340415;
-	bh=OiRTMvzln15WCpcaVPA0hzLaeNRG2IGMzQULR6s70TE=;
+	s=korg; t=1797340418;
+	bh=jGjMSE9czHkPktNYK9eG8PYTkSs8Y8yp/aFX1uUc0Ok=;
 	h=Subject:To:Cc:From:Date;
-	b=Ko3RNsXnTpsSpS1eQ+eF+ICEeqib5bhHKMYD4TpZaRoVMmDELO3JtS9+cjEUZ5CtX
-	 g4WqqMvevSEpIJTrEZzQiysjrqMVDcKlEv+z3Q/9lbEKyWk0+QFGB0Vm52k9zJLNfB
-	 /ph5W+3KjuPfKMZhyH/DWhvnNx+f5pEunQH4GcJY=
-Subject: FAILED: patch "[PATCH] mm/swapfile: really fix integer overflow in swap_show() and" failed to apply to 6.6-stable tree
+	b=XTt8vNJ4mp0u9TwU0MT//kGzUN3n+rEFPeyKhx0QdCnjP03hX8PeYpXveAPzJfhrh
+	 as5pneO5GLKVY05MtQdXPYoLIO/4pZDKdCNmPAbjW+Kni8Cg/mMqN4DZ8P50XOJ/Hr
+	 sSHUX9f5ft2KghGS8tsP9gjEqeVEbV2HzJMQduDo=
+Subject: FAILED: patch "[PATCH] mm/swapfile: really fix integer overflow in swap_show() and" failed to apply to 6.12-stable tree
 To: oleksandr@natalenko.name,akpm@linux-foundation.org,aquini@redhat.com,baohua@kernel.org,baoquan.he@linux.dev,chrisl@kernel.org,kasong@tencent.com,nphamcs@gmail.com,shikemeng@huaweicloud.com,stable@vger.kernel.org,youngjun.park@lge.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 14:07:18 +0100
-Message-ID: <2026121518-scrabble-wispy-37d4@gregkh>
+Message-ID: <2026121518-yoyo-editor-a88e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 190936e7a5da594ffcc3bee75eabb586a3866443
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121518-scrabble-wispy-37d4@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121518-yoyo-editor-a88e@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
