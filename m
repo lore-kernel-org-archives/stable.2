@@ -1,59 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343776;
-	b=O69MoXhf4omiMXCk7fK8aKQqKxPLjQ5z30fpovgCyvWgKmZepi7hRxfbUcnNDEFq5zrp
-	 MH8tX8C6QQUXxZLZ9M5U/1Zighj8rHElD0AlqqCf512ISkfPud8mlwCbXTdjmv4G/XPgk
-	 J+m4Qsx0TRpwTOkpM4O6eRO/5A9hf5oyPdInAt0WNtsUt9zn5q6dZAD4g70vyO/LtHhK1
-	 b3eYhqmg2NCW9+HiC98Ej6ZSI1JRRi+eF+UIS1oC2A5dWWHjlgQhQc6oBzflC3AW8jlqc
-	 BgoS9kaoy2tfEan/9Aj0AlWD1ZGs7WH4ltww8iTXN8mXUC4dDQiBUq8B9eSuWdwHRiw==
+	t=1797343777;
+	b=hlhJswZV1wvibRByrNfgALPf3gXp4yJmAc2wsdTF4TKVvz/O8heL9bDCS8pkGFNZBmq9
+	 5mOeGKWQvKQX8eNUYW++SOaHDfQa8hn6eGW6iNr49SrRbDQzu1h+Vl74mCiYkwF1EZfyU
+	 GiktdI3RrZn+ryDqiP7IiUEir/e74XKBYz3CP/OkrB3UqQyyPVKdPfjrl6khBPDgGZusK
+	 v4NB/yeCWVOmyt5OOx8Hb/gBMi+4iKArmMT1qmpioIF4SZmoUtt5VzmjpR/rl18+aJfsI
+	 g9mzcdzq0krxlhnvO1pYO4pxuimK1STPTa0O+9HwBVyOarmQLboHr1f0ilBSmw50xWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343776;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Lw5PRCRdL9CFGO5OaxmgGuZXk4QeuSL583wW/fKOZpQ=;
-	b=J0CoW45vDBWI9WKX+DB/DotXrx5rHp5oWJoZT34PTKOZYzdYm1R5wqKtQXTbsivyqqQu
-	 T5Y114dYgE9ea6tLV4X1MsO8fdNzBSeGq+8EfQChlu1L7lhmEBz2OLRBH3c/PGIzKE5cH
-	 vZmr+h7EL5TmhesY8dKw/p6qo6E27gFa9PXCG5BXAA07NiihBgOZh55eDXMd4DYGL53nL
-	 4SJgGMkVBMRNw47Q7wRcfBMkSehr3aa9wzz8gxejplkAqwaZsFYxpQunmKyWF33Z5tDFC
-	 4oMA4k6Qai3KauEn8k/+3x2Ddd8gvbzKuq4Fdg3rfoEczbwfsHlxQxXyZh5G2x6uF5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343777;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=aOCNghelG1Z/m64euoMRFt7KtfuzGBQ7zuLl9Rte19E=;
+	b=iRwToPh2xEchjbEdfFbzaZbQ0fizCjawXyfSOwbR36NIEf8LSxCINqTBNmAGNaObcLOg
+	 fWDxvqs7Ls7KCmDE8IkKyk3gNCvgWzBIC4EaDOZnu+XMBFW2kbW0bDPp3EDBLHjg1JOd4
+	 +SJKuVELp3q1zyY6oVURYCQc0xNDbRSev9/bpqvAzjiFCz3TizPoRqivhR8Kv9lZuoKle
+	 yqnQofXOi42j7+QDD5rbfSpcgGrmRZZUeCk+y6M6gmMb/h52d5IsrApXBgtn2Y4rV5e7n
+	 5YlNWN48/s0EgeGv23DMUba5hCBliq0JLZRbyFDFKDeY7OlemEb203PanI5OK64qPfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnX1p+Pa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ls6RZZiC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61614606A31D;
-	Tue, 15 Dec 2026 14:09:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC201606A32F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:09:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnX1p+Pa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73E91F01565;
-	Tue, 15 Dec 2026 14:09:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343776;
-	bh=Lw5PRCRdL9CFGO5OaxmgGuZXk4QeuSL583wW/fKOZpQ=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=HnX1p+PajMEl26Yk2YQjdT60WYUaKapbhaMCe3ReCS+qgSI3NK92mlQXG8Wyx/C4N
-	 gjRkNPYEOBlFoiDFYwK3d1SYVwPTvME7GzAYcSo0IV9LJu4jWKiF6PvTtQonAGtG4T
-	 IwSQfUVGzsis9ipInFUQiCat/tqvZke3fb4a6jyxxZqRo0zHpjqzpjtC81z0yCCjH4
-	 ZsOwt8WV/yPFcn6U3qI8oTxo9XVxaXL+Vz2bo3pO4vF/SCsOxVZW242X2hIeC2SM7I
-	 2BvdAtsya/KcfBmbpiZsWRP+Us5stFg0hNqvaL24rz90wdnTMu83LCSRUQXfIfwT9Z
-	 nfNWeyWZpMhEA==
-From: Mark Brown <broonie@kernel.org>
-To: Shenghao Ding <shenghao-ding@ti.com>, Kevin Lu <kevin-lu@ti.com>, 
- Baojun Xu <baojun.xu@ti.com>, Sen Wang <sen@ti.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Ian Rogers <irogers@google.com>
-Cc: Annaliese McDermond <nh6z@nh6z.net>, llvm@lists.linux.dev, 
- linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261214181211.524793-1-irogers@google.com>
-References: <20261214181211.524793-1-irogers@google.com>
-Subject: Re: [PATCH] ASoC: tlv320aic32x4: Avoid storing stack pointers in
- static clock descriptor table
-Message-Id: <179727884153.34690.3045918608416227185.b4-ty@b4>
-Date: Mon, 14 Dec 2026 20:07:21 +0000
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ls6RZZiC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C77E1F00936;
+	Tue, 15 Dec 2026 14:09:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797343776;
+	bh=aOCNghelG1Z/m64euoMRFt7KtfuzGBQ7zuLl9Rte19E=;
+	h=Subject:To:Cc:From:Date;
+	b=ls6RZZiCZZjPXkJlf4/rz63G+cfC5aEt8r/ZKWa72SEzdjUoD7xFS+C+9LNAygoDc
+	 tuBEQ3U+ferLvoyPo17KFy/z/beRvgmOuNG9A1gjQSFW+r/dAKj+kjfXX23AFEQ4Fo
+	 3rOuEbi96ILu2wZVMoz8uEgYem7f/Wsv/dmTDfFY=
+Subject: FAILED: patch "[PATCH] gpio: wm831x: Fix firmware node reference count underflow" failed to apply to 6.12-stable tree
+To: dmitry.torokhov@gmail.com,andriy.shevchenko@linux.intel.com,bartosz.golaszewski@oss.qualcomm.com,ckeepax@opensource.cirrus.com,tzungbi@kernel.org
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Tue, 15 Dec 2026 15:04:37 +0100
+Message-ID: <2026121537-bakery-sibling-146d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,46 +51,81 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1180; i=broonie@kernel.org;
- h=from:subject:message-id; bh=WXTrVVu8U4eM5ncetnxseA6is/9w21XqK2G9rW2cBYY=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVvWSkbeR+vFLb2B0vXewn2sTyqH5F9y9DK8lLR/72L
- in+cCWmo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABOpWMLI8N3mwuXccmcf7wam
- I2EJoqkZqo9Uyjacap5/LWFG4venxUAVKYeE7d/xnvkuU8Ul39K1xftabdJXxqRj8QdupZ2Yk8A
- LAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 10:12:11 -0800, Ian Rogers wrote:
-> ASoC: tlv320aic32x4: Avoid storing stack pointers in static clock descriptor table
 
-Applied to
+The patch below does not apply to the 6.12-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+To reproduce the conflict and resubmit, you may use the following commands:
 
-Thanks!
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git checkout FETCH_HEAD
+git cherry-pick -x 6c1b116560b1173598d32418526df872fc77c861
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121537-bakery-sibling-146d@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
-[1/1] ASoC: tlv320aic32x4: Avoid storing stack pointers in static clock descriptor table
-      https://git.kernel.org/broonie/sound/c/a1035c895f6c
+Possible dependencies:
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+thanks,
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+greg k-h
 
-Thanks,
-Mark
+------------------ original commit in Linus's tree ------------------
+
+From 6c1b116560b1173598d32418526df872fc77c861 Mon Sep 17 00:00:00 2001
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Date: Wed, 2 Dec 2026 22:45:50 -0800
+Subject: [PATCH] gpio: wm831x: Fix firmware node reference count underflow
+
+wm831x_gpio_probe() attaches the parent MFD device's firmware node to
+the child platform device using device_set_node() without taking a
+reference. On teardown, platform_device_release() drops a firmware node
+reference and removes any attached software node, underflowing the
+parent's reference count and prematurely tearing down a parent software
+node.
+
+Pass the parent device's firmware node directly via gpio_chip.fwnode
+while keeping the platform device as the GPIO chip parent. This avoids
+mutating the registered platform device during probe, preventing
+re-probe reference leaks and platform_device_set_fwnode() warnings on
+software or secondary nodes while remaining backportable to older stable
+kernels.
+
+Fixes: 6dbe6c07f94f ("gpio: Propagate firmware node from a parent device")
+Cc: stable@vger.kernel.org
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
+Reviewed-by: Charles Keepax <ckeepax@opensource.cirrus.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Link: https://patch.msgid.link/20261202-gpio-arizona-fwnode-fix-v1-5-3899179bf9d1@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+
+diff --git a/drivers/gpio/gpio-wm831x.c b/drivers/gpio/gpio-wm831x.c
+index 059deb56d040..da614bf79cfc 100644
+--- a/drivers/gpio/gpio-wm831x.c
++++ b/drivers/gpio/gpio-wm831x.c
+@@ -265,8 +265,6 @@ static int wm831x_gpio_probe(struct platform_device *pdev)
+ 	struct wm831x_pdata *pdata = &wm831x->pdata;
+ 	struct wm831x_gpio *wm831x_gpio;
+ 
+-	device_set_node(&pdev->dev, dev_fwnode(pdev->dev.parent));
+-
+ 	wm831x_gpio = devm_kzalloc_obj(&pdev->dev, *wm831x_gpio);
+ 	if (wm831x_gpio == NULL)
+ 		return -ENOMEM;
+@@ -275,6 +273,7 @@ static int wm831x_gpio_probe(struct platform_device *pdev)
+ 	wm831x_gpio->gpio_chip = template_chip;
+ 	wm831x_gpio->gpio_chip.ngpio = wm831x->num_gpio;
+ 	wm831x_gpio->gpio_chip.parent = &pdev->dev;
++	wm831x_gpio->gpio_chip.fwnode = dev_fwnode(pdev->dev.parent);
+ 	if (pdata && pdata->gpio_base)
+ 		wm831x_gpio->gpio_chip.base = pdata->gpio_base;
+ 	else
 
