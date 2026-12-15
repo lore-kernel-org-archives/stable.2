@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347072;
-	b=I7W6VvA46Br2ax7FeusR/0IbeXd42sNcml5hNIJZS+D0P1/QZrizFc+tFIjNPPixT6oz
-	 zfu6gr22jeT+RpYbK2KbnuzUqKjfnaReoxbo468wQNVraOVF488ysiqB+unYmldWIBpEq
-	 IDKJFCeDjgLkcyL5sHS3PtY5446+Q1zNP8p3LCQSPaOiHy0MALvkMQd8hLz/qUFgUW6/3
-	 X02r7HMVktU04Z+BWLwoBzTTy8eettD5lv/A7zHbe6Oo69tTusJa41OHruxLGTG6VB4Hu
-	 /Hp5dZy5g1LDvhCSIC8AWJYDpnmRoChsgNBd2G7OLHhdlHfnBbFvNDBAFJ1zrUtJfCQ==
+	t=1797347074;
+	b=j2YXcAy+tGfGfNs2AdmN9rlf+Dw5r5eT8gnoQJ/UzUEovM6eZYSx6oM98UIlW+dyeIQ5
+	 7XLhU1urLxc9LZvkthbbXyhj78SOzIsGd4tp+sHKHKhGMmqZkOpmOiD1ucvFncn/r5WPD
+	 /+y+GgcZ8BDEkonGvVw5p1/m1ZVem+3G2vB8Wc36JEDNAZYJtKrO9Spd2OJSrWqgKpyWw
+	 nE5rA1UbZDbCR3iugT8L+v6MtrhUdW8dajNcb7bwbCDvGP196X8uh7+dGSW/S25ETfPBM
+	 gjUfqDb300soJnN/sC2SobmUtTb8HyWe1hhitaFvKGEEOiaG0Wy4tcSJY2aSwSElj9Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347074;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=83eL9JV0x1Z+WlUFhxw2FMv5D4ZH8L/tzbC1/jOgygU=;
-	b=r6/B8dv6bCybN8GtO8CnC4kykZoOBx29b+N8i1Z4QumUHuDvlexAsUNTlYgFvA102Mfj
-	 bgZ5JWCVKvmuXd4gY0hM7CGMXKO/KUUNGqCQowIGj7/DAwkVa/tCV9Q+Bwa7siOyLf+bl
-	 X1rY91zUZ+8ogfCWwLxd103BecIsv+yqGPCNzuVVMxsQamZRC5et5k/44Ukc4MmGTlNEt
-	 n0ukzAwMba+dsbN6Mr7bYs2JIsnMRWcZM0DpH8tTKC2eZ6NeyTo6u4/MRp4EhmUuJMNIj
-	 u8AtTZsVDsw+qYusSi6WLLij7TYp5RD8wc37xlzXX1/SKob9kX4OoSBkwgvNk/Yx2hg==
+	bh=b4TO6wwHdm/bCqMq2pUIxCn8TadWzrrVleGjFpsgJFk=;
+	b=ZAs+q7AqeI/kRJ8yO9DmSARaYePhNpNWYWECRQHMI9953G7YQJPL3MzilEzpXZbESMEU
+	 RUAA6qIkzQHSTOS/DAlT+5IXq/XSQNrgHCNYrJ1tRcAICDrLh5krq6HnKgBQU9lvAwfRf
+	 XtQ2Gj+Z6qS5uw4CmI6/Yxs2wgmtJvqrBoRvJJKrmNMujIew6MHg47jRS7jMnHgzApa2g
+	 yIQB5/kM/xXNkS6ctJoVe40ntFX5INZxmdEZ4wJXi3CGpWPr5zBs3ZLZofrjKCxGqC33r
+	 /vZ7T3SjjsG8nxkF2z66bqSZP5+g+pj5QQFYYHvS14WDwGDWuy8dqCBuMfsVmoJEB0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J8ac5Cn7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gQYiWXnS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F7F606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D19C7606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:04:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J8ac5Cn7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 579D91F00936;
-	Tue, 15 Dec 2026 15:04:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gQYiWXnS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 254311F00936;
+	Tue, 15 Dec 2026 15:04:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797347071;
-	bh=83eL9JV0x1Z+WlUFhxw2FMv5D4ZH8L/tzbC1/jOgygU=;
+	s=korg; t=1797347074;
+	bh=b4TO6wwHdm/bCqMq2pUIxCn8TadWzrrVleGjFpsgJFk=;
 	h=Subject:To:Cc:From:Date;
-	b=J8ac5Cn7aPkg4Tf5fuL8eMitqcDkz5DzaXTvjWzF6PuQQeobPh2jqeUnV+CytxZKY
-	 SNe25OGm4zDJFtwr84mLpAWdzvrMtUb+aIbh6cR40MCu4l9UWA0Y1ReueHhSoO5IEv
-	 caEQYoLyn2mIH4oOmne/tI5nirIfkTashq83Mje8=
-Subject: FAILED: patch "[PATCH] drm/i915/gem: Count mapped pages in a folio" failed to apply to 6.12-stable tree
-To: krzysztof.karas@intel.com,andi.shyti@linux.intel.com,janusz.krzysztofik@linux.intel.com,joonas.lahtinen@linux.intel.com,sebastian.brzezinka@intel.com
+	b=gQYiWXnSJgDFeJuDe9/iNSj0g9nyHA8L3hYjb4hEc1DOkxyeLo+uGjboyYpeyTOOX
+	 G+cWMTzVjdY0ZIWyySj9EIFrPR7FtMPMWXTPraUHucd7gUAMByp+Y+Mxbi8tWuYwFt
+	 p5ojLTs7RDer2p4eOwpM1yZzmY+fkWvcuxJDxERU=
+Subject: FAILED: patch "[PATCH] drm/i915/pps: Reject eDP ports whose PPS is already in use" failed to apply to 6.12-stable tree
+To: suraj.kandpal@intel.com,joonas.lahtinen@linux.intel.com,mika.kahola@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 15:56:17 +0100
-Message-ID: <2026121517-pasty-multitude-0943@gregkh>
+Date: Tue, 15 Dec 2026 15:56:28 +0100
+Message-ID: <2026121528-spearhead-percolate-a04e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 30a4416d49b0e0f37e92e05dad150d3b5d079f32
+git cherry-pick -x d42a18aece311f80ce8395e6fcff33c3a7c03216
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121517-pasty-multitude-0943@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121528-spearhead-percolate-a04e@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,188 +79,203 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 30a4416d49b0e0f37e92e05dad150d3b5d079f32 Mon Sep 17 00:00:00 2001
-From: Krzysztof Karas <krzysztof.karas@intel.com>
-Date: Mon, 9 Nov 2026 11:37:54 +0000
-Subject: [PATCH] drm/i915/gem: Count mapped pages in a folio
+From d42a18aece311f80ce8395e6fcff33c3a7c03216 Mon Sep 17 00:00:00 2001
+From: Suraj Kandpal <suraj.kandpal@intel.com>
+Date: Wed, 25 Nov 2026 09:54:28 +0530
+Subject: [PATCH] drm/i915/pps: Reject eDP ports whose PPS is already in use
 
-Before addition of commit 029ae067431a
-("drm/i915: Fix potential overflow of shmem scatterlist length")
-and after folios were introduced complete folios were always
-allocated, possibly overloading the scatterlist capacity which
-was never truly limited to PAGE_SIZE when requested via
-max_segment. The above commit addressed scatterlist overloading,
-but unintentionally disabled PAGE_SIZE as a valid max_segment
-value and failed to take care of remaining pages from folios
-above max_segment boundary.
-This created a state, where multitude of scatterlists were used
-for the same folio, but never counting enough of its pages to
-jump to the next folio.
+Some VBTs declare an unpopulated eDP port next to the real panel and
+assign both the same PPS. The ghost port adopts the VDD bit the real
+port turned on, and when its DPCD read fails it clears EDP_FORCE_VDD
+underneath the real port. The real port's VDD reference is then never
+released, leaking an AUX power domain reference and a runtime PM
+wakelock:
 
-Furthermore, current do-while loop goes over the same folio
-multiple times, increasing the refcount each time, and breaks
-get/put symmetry: many shmem_read_folio_gfp() gets and only one
-put in i915_gem_object_put_pages_shmem() per folio.
+  drm_WARN_ON(intel_dp->pps.vdd_wakeref)
+  i915 raw-wakerefs=1 wakelocks=1 on cleanup
 
-Track how many pages have already been counted in a folio and
-use that number as an offset on consecutive allocations from the
-same folio to ensure it is fully covered before reading next
-folio.
+Reject an eDP port in pps_initial_setup() if another eDP port already
+uses its PPS, before touching the PPS, and don't pick a PPS that is in
+use when the VBT doesn't say which one to use.
 
-Fixes: 029ae067431a ("drm/i915: Fix potential overflow of shmem scatterlist length")
-Cc: stable@vger.kernel.org
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15816
-Signed-off-by: Krzysztof Karas <krzysztof.karas@intel.com>
-Reviewed-by: Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>
-Reviewed-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
-Reviewed-by: Andi Shyti <andi.shyti@linux.intel.com>
-Signed-off-by: Andi Shyti <andi.shyti@linux.intel.com>
-Link: https://patch.msgid.link/20261109113758.1491891-3-krzysztof.karas@intel.com
-(cherry picked from commit 6cf5245f39e72ec5ef7c494c448b66fb7fcf9ec1)
+Fixes: ba21bb24810f ("drm/i915: Reject unusable power sequencers")
+Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17232
+Cc: stable@vger.kernel.org # v7.0+
+Signed-off-by: Suraj Kandpal <suraj.kandpal@intel.com>
+Reviewed-by: Mika Kahola <mika.kahola@intel.com>
+Link: https://patch.msgid.link/20261125042428.13167-1-suraj.kandpal@intel.com
+(cherry picked from commit 894167fd82a910d2cf189f7ae656d6ee9e3aa35a)
 Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
 
-diff --git a/drivers/gpu/drm/i915/gem/i915_gem_shmem.c b/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-index bf9e7480f0f5..89e54b7b829c 100644
---- a/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-+++ b/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-@@ -71,6 +71,7 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
- 	unsigned long i;
- 	struct scatterlist *sg;
- 	unsigned long next_pfn = 0;	/* suppress gcc warning */
-+	struct folio *folio = NULL;
- 	gfp_t noreclaim;
- 	int ret;
+diff --git a/drivers/gpu/drm/i915/display/intel_dp.c b/drivers/gpu/drm/i915/display/intel_dp.c
+index 47741957935a..8a7b0ec5eddf 100644
+--- a/drivers/gpu/drm/i915/display/intel_dp.c
++++ b/drivers/gpu/drm/i915/display/intel_dp.c
+@@ -7061,6 +7061,7 @@ static bool intel_edp_init_connector(struct intel_dp *intel_dp,
+ 	struct intel_encoder *encoder = &dp_to_dig_port(intel_dp)->base;
+ 	bool has_dpcd;
+ 	const struct drm_edid *drm_edid;
++	int ret;
  
-@@ -101,7 +102,7 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
- 	sg = st->sgl;
- 	st->nents = 0;
- 	for (i = 0; i < page_count; i++) {
--		struct folio *folio;
-+		unsigned long folio_page_index;
- 		unsigned long nr_pages;
- 		const unsigned int shrink[] = {
- 			I915_SHRINK_BOUND | I915_SHRINK_UNBOUND,
-@@ -109,51 +110,61 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
- 		}, *s = shrink;
- 		gfp_t gfp = noreclaim;
+ 	if (!intel_dp_is_edp(intel_dp))
+ 		return true;
+@@ -7083,7 +7084,15 @@ static bool intel_edp_init_connector(struct intel_dp *intel_dp,
+ 	intel_bios_init_panel_early(display, &connector->panel,
+ 				    encoder->devdata);
  
--		do {
--			cond_resched();
--			folio = shmem_read_folio_gfp(mapping, i, gfp);
--			if (!IS_ERR(folio))
--				break;
-+		if (!i || (next_pfn >= folio_pfn(folio) + folio_nr_pages(folio))) {
-+			/* Grab the next folio if we exhausted the current one. */
-+			do {
-+				cond_resched();
-+				folio = shmem_read_folio_gfp(mapping, i, gfp);
-+				folio_page_index = 0;
-+				if (!IS_ERR(folio))
-+					break;
+-	if (!intel_pps_init(intel_dp)) {
++	ret = intel_pps_init(intel_dp);
++	if (ret == -EBUSY) {
++		drm_info(display->drm,
++			 "[ENCODER:%d:%s] PPS already in use, disabling eDP\n",
++			 encoder->base.base.id, encoder->base.name);
++		goto out_fini_panel;
++	}
++
++	if (ret) {
+ 		drm_info(display->drm,
+ 			 "[ENCODER:%d:%s] unusable PPS, disabling eDP\n",
+ 			 encoder->base.base.id, encoder->base.name);
+@@ -7214,6 +7223,7 @@ static bool intel_edp_init_connector(struct intel_dp *intel_dp,
  
--			if (!*s) {
--				ret = PTR_ERR(folio);
--				goto err_sg;
--			}
-+				if (!*s) {
-+					ret = PTR_ERR(folio);
-+					goto err_sg;
-+				}
+ out_vdd_off:
+ 	intel_pps_vdd_off_sync(intel_dp);
++out_fini_panel:
+ 	intel_bios_fini_panel(&connector->panel);
  
--			i915_gem_shrink(NULL, i915, 2 * page_count, NULL, *s++);
+ 	return false;
+diff --git a/drivers/gpu/drm/i915/display/intel_pps.c b/drivers/gpu/drm/i915/display/intel_pps.c
+index 8f1bfe434097..2c808f71f2e5 100644
+--- a/drivers/gpu/drm/i915/display/intel_pps.c
++++ b/drivers/gpu/drm/i915/display/intel_pps.c
+@@ -384,12 +384,34 @@ static bool intel_pps_is_valid(struct intel_dp *intel_dp)
+ 	return true;
+ }
+ 
+-static int
+-bxt_initial_pps_idx(struct intel_display *display, pps_check check)
++static bool pps_in_use(struct intel_dp *intel_dp, int pps_idx)
+ {
++	struct intel_display *display = to_intel_display(intel_dp);
++	struct intel_encoder *encoder;
++
++	for_each_intel_dp(display->drm, encoder) {
++		struct intel_dp *dp = enc_to_intel_dp(encoder);
++
++		if (dp == intel_dp || encoder->type != INTEL_OUTPUT_EDP)
++			continue;
++
++		if (dp->pps.pps_idx == pps_idx)
++			return true;
++	}
++
++	return false;
++}
++
++static int
++bxt_initial_pps_idx(struct intel_dp *intel_dp, pps_check check)
++{
++	struct intel_display *display = to_intel_display(intel_dp);
+ 	int pps_idx, pps_num = intel_num_pps(display);
+ 
+ 	for (pps_idx = 0; pps_idx < pps_num; pps_idx++) {
++		if (pps_in_use(intel_dp, pps_idx))
++			continue;
++
+ 		if (check(display, pps_idx))
+ 			return pps_idx;
+ 	}
+@@ -397,7 +419,7 @@ bxt_initial_pps_idx(struct intel_display *display, pps_check check)
+ 	return -1;
+ }
+ 
+-static bool
++static int
+ pps_initial_setup(struct intel_dp *intel_dp)
+ {
+ 	struct intel_display *display = to_intel_display(intel_dp);
+@@ -408,7 +430,7 @@ pps_initial_setup(struct intel_dp *intel_dp)
+ 
+ 	if (display->platform.valleyview || display->platform.cherryview) {
+ 		vlv_initial_power_sequencer_setup(intel_dp);
+-		return true;
++		return 0;
+ 	}
+ 
+ 	/* first ask the VBT */
+@@ -422,13 +444,15 @@ pps_initial_setup(struct intel_dp *intel_dp)
+ 
+ 	/* VBT wasn't parsed yet? pick one where the panel is on */
+ 	if (intel_dp->pps.pps_idx < 0)
+-		intel_dp->pps.pps_idx = bxt_initial_pps_idx(display, pps_has_pp_on);
++		intel_dp->pps.pps_idx = bxt_initial_pps_idx(intel_dp, pps_has_pp_on);
+ 	/* didn't find one? pick one where vdd is on */
+ 	if (intel_dp->pps.pps_idx < 0)
+-		intel_dp->pps.pps_idx = bxt_initial_pps_idx(display, pps_has_vdd_on);
++		intel_dp->pps.pps_idx = bxt_initial_pps_idx(intel_dp, pps_has_vdd_on);
+ 	/* didn't find one? pick any */
+ 	if (intel_dp->pps.pps_idx < 0) {
+-		intel_dp->pps.pps_idx = bxt_initial_pps_idx(display, pps_any);
++		intel_dp->pps.pps_idx = bxt_initial_pps_idx(intel_dp, pps_any);
++		if (intel_dp->pps.pps_idx < 0)
++			return -EBUSY;
+ 
+ 		drm_dbg_kms(display->drm,
+ 			    "[ENCODER:%d:%s] no initial power sequencer, assuming %s\n",
+@@ -441,7 +465,13 @@ pps_initial_setup(struct intel_dp *intel_dp)
+ 			    pps_name(intel_dp));
+ 	}
+ 
+-	return intel_pps_is_valid(intel_dp);
++	if (pps_in_use(intel_dp, intel_dp->pps.pps_idx))
++		return -EBUSY;
++
++	if (!intel_pps_is_valid(intel_dp))
++		return -ENODEV;
++
++	return 0;
+ }
+ 
+ void vlv_pps_reset_all(struct intel_display *display)
+@@ -1705,9 +1735,9 @@ void intel_pps_encoder_reset(struct intel_dp *intel_dp)
+ 	}
+ }
+ 
+-bool intel_pps_init(struct intel_dp *intel_dp)
++int intel_pps_init(struct intel_dp *intel_dp)
+ {
+-	bool ret;
++	int ret;
+ 
+ 	intel_dp->pps.initializing = true;
+ 	INIT_DELAYED_WORK(&intel_dp->pps.panel_vdd_work, edp_panel_vdd_work);
+@@ -1716,10 +1746,11 @@ bool intel_pps_init(struct intel_dp *intel_dp)
+ 
+ 	with_intel_pps_lock(intel_dp) {
+ 		ret = pps_initial_setup(intel_dp);
 -
--			/*
--			 * We've tried hard to allocate the memory by reaping
--			 * our own buffer, now let the real VM do its job and
--			 * go down in flames if truly OOM.
--			 *
--			 * However, since graphics tend to be disposable,
--			 * defer the oom here by reporting the ENOMEM back
--			 * to userspace.
--			 */
--			if (!*s) {
--				/* reclaim and warn, but no oom */
--				gfp = mapping_gfp_mask(mapping);
-+				i915_gem_shrink(NULL, i915, 2 * page_count, NULL, *s++);
- 
- 				/*
--				 * Our bo are always dirty and so we require
--				 * kswapd to reclaim our pages (direct reclaim
--				 * does not effectively begin pageout of our
--				 * buffers on its own). However, direct reclaim
--				 * only waits for kswapd when under allocation
--				 * congestion. So as a result __GFP_RECLAIM is
--				 * unreliable and fails to actually reclaim our
--				 * dirty pages -- unless you try over and over
--				 * again with !__GFP_NORETRY. However, we still
--				 * want to fail this allocation rather than
--				 * trigger the out-of-memory killer and for
--				 * this we want __GFP_RETRY_MAYFAIL.
-+				 * We've tried hard to allocate the memory by reaping
-+				 * our own buffer, now let the real VM do its job and
-+				 * go down in flames if truly OOM.
-+				 *
-+				 * However, since graphics tend to be disposable,
-+				 * defer the oom here by reporting the ENOMEM back
-+				 * to userspace.
- 				 */
--				gfp |= __GFP_RETRY_MAYFAIL | __GFP_NOWARN;
--			}
--		} while (1);
-+				if (!*s) {
-+					/* reclaim and warn, but no oom */
-+					gfp = mapping_gfp_mask(mapping);
- 
--		nr_pages = min3(folio_nr_pages(folio),
-+					/*
-+					 * Our bo are always dirty and so we require
-+					 * kswapd to reclaim our pages (direct reclaim
-+					 * does not effectively begin pageout of our
-+					 * buffers on its own). However, direct reclaim
-+					 * only waits for kswapd when under allocation
-+					 * congestion. So as a result __GFP_RECLAIM is
-+					 * unreliable and fails to actually reclaim our
-+					 * dirty pages -- unless you try over and over
-+					 * again with !__GFP_NORETRY. However, we still
-+					 * want to fail this allocation rather than
-+					 * trigger the out-of-memory killer and for
-+					 * this we want __GFP_RETRY_MAYFAIL.
-+					 */
-+					gfp |= __GFP_RETRY_MAYFAIL | __GFP_NOWARN;
-+				}
-+			} while (1);
-+		} else {
-+			/*
-+			 * Otherwise, we are still inside the same folio,
-+			 * so just update its page index.
-+			 */
-+			folio_page_index = next_pfn - folio_pfn(folio);
+-		pps_init_delays(intel_dp);
+-		pps_init_registers(intel_dp, false);
+-		pps_vdd_init(intel_dp);
++		if (ret != -EBUSY) {
++			pps_init_delays(intel_dp);
++			pps_init_registers(intel_dp, false);
++			pps_vdd_init(intel_dp);
 +		}
-+
-+		nr_pages = min3(folio_nr_pages(folio) - folio_page_index,
- 				page_count - i, max_segment / PAGE_SIZE);
+ 	}
  
- 		if (!i ||
-@@ -163,13 +174,19 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
- 				sg = sg_next(sg);
+ 	return ret;
+diff --git a/drivers/gpu/drm/i915/display/intel_pps.h b/drivers/gpu/drm/i915/display/intel_pps.h
+index f7c96d75be45..b1e04fc744bb 100644
+--- a/drivers/gpu/drm/i915/display/intel_pps.h
++++ b/drivers/gpu/drm/i915/display/intel_pps.h
+@@ -43,7 +43,7 @@ void intel_pps_vdd_off_sync(struct intel_dp *intel_dp);
+ bool intel_pps_have_panel_power_or_vdd(struct intel_dp *intel_dp);
+ void intel_pps_wait_power_cycle(struct intel_dp *intel_dp);
  
- 			st->nents++;
--			sg_set_folio(sg, folio, nr_pages * PAGE_SIZE, 0);
-+			sg_set_page(sg, folio_page(folio, folio_page_index),
-+				    nr_pages * PAGE_SIZE, 0);
- 		} else {
- 			nr_pages = min(nr_pages, (max_segment - sg->length) / PAGE_SIZE);
+-bool intel_pps_init(struct intel_dp *intel_dp);
++int intel_pps_init(struct intel_dp *intel_dp);
+ void intel_pps_init_late(struct intel_dp *intel_dp);
+ void intel_pps_encoder_reset(struct intel_dp *intel_dp);
  
- 			sg->length += nr_pages * PAGE_SIZE;
- 		}
--		next_pfn = folio_pfn(folio) + nr_pages;
-+
-+		/*
-+		 * Store the next PFN, so contiguous physical pages
-+		 * can be merged into the same SG entry.
-+		 */
-+		next_pfn = folio_pfn(folio) + folio_page_index + nr_pages;
- 		i += nr_pages - 1;
- 
- 		/* Check that the i965g/gm workaround works. */
 
