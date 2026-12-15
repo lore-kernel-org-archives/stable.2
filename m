@@ -1,120 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797329297;
-	b=SwNXxdbjYX5+TRg1BBXYNFuH5583oyLBzu8U9MDbDIDSgwJ41XNyuFwoaTi3h9F90/lg
-	 yAcYLXrIpgVDcdlUEFw+l02037rLkIkpuHiJ76Kj/KGi00dnQYUeuaMimw76NqAvGq7Yf
-	 Jb+N+8I2oGDt51nkjWXaKFeq36JcV5v6u/Aj7wJ6CtSR9SqH/wogWBp/PchB8rQMY4DxR
-	 60OmpYm5D/7qJ/1V5HAoxCuNym6g7D/r7kxrhzb0lPuGg6jWkoFmlHxZu5Gw+KexsGlVg
-	 h8YkgySK3e0J9sGQjNVxuVnMqc5bvCqhUYaL/8wkwM2ByLhiUxCl2z4zkoz2K92IiJQ==
+	t=1797329611;
+	b=jfi2Y6GG4kDuYteGqcSwuNJdQ7X9xPE4qYeEgk9yWa0zdXkinOMjFdsnlBozA65yS79l
+	 RvVT8E1FdywTHGvXr0a7d/e5Hia1miK9OOebDFPy31uMQd5YUVYOLtZ5K1H9X3BFjDgeD
+	 QnAY5egLWkuRiVEmPkztuIrv8bWoTSMFql8kqZdVh4sYTgicAfI0utRTTVMvzBWWiRCVh
+	 DVIaHgKBCGo8hLS+oHdU3ojX9KqRuljxUupyIsoTHmIoj+Q22hXBW8jfaBPSkEzQohZ8u
+	 xK109A4G/i46SD4R6o3nfZD/iPSs6ptWD9nUoD19Ax5eo90SylwSPpzjmJ7/rv4Z+Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329297;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=r8OMg8/gIb9hI4dWJCdvtaBIp8GIbXivorPJgVchTX4=;
-	b=t/2RaOWkkNm6oUfyUYSp4PJPigiFvs0AnTHwPg32k62UaUPSmSNoZ+1e0ts38yjQViRz
-	 cWUz1wlPEz8rfTJOZPN1X7UbuqWFesPTEdwSLC6nNTjbRK1m8to+jDO0oGzTOheJWvqQT
-	 g6SHcJdR5UUBo05F+dYSZT8QE063Bd5vFdZpPZaezOWtqpGBZLHNOCgoTQn2rasgX7n+r
-	 ZjEcYAsLZNJiQiuFlvIAwvGYE85LxyquNBVGbfz8eNAm5yucCpz1ocG6Ni3YnualXXWLv
-	 8QGt41pKVm2PcGmnprXtWAKSww3xawnwvAR5h3Zx5Ua3s+wOWouRl9PSo8rLEymNdXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797329611;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lqz9PLKVQe0O2WxUv5PIgTFvsAk/7MVHesdY2BLxQiw=;
+	b=Jg8UBoxUGGVg03Q5ZTn3osO3758v/PBOeb8IfpCXgJpl0VNsdAbXRjRSKFeyL6d1kokB
+	 dGtpZV6HssbY8dcQQHd6jVG8s06a+s3Nal3l4/CHLeg3+p2s3rFKprNx8JChP0yp0Rxu+
+	 SZJKE4iL7rtqfzTipbdYM5mPwcrzTCh0qZqeQo9v6nbbIaHqFKcEcb36IVWcFf8DzqBsQ
+	 0GlTFhmx55NviN+c41qP8rJlhQGyhJWabCIO+hhUO7An2WtiWhi01r5IPfTx9eooYxwax
+	 WzvVuJ7fRP6hOIZ+i5dpFpcd2WA2koRzTKeaGKTm1hojAQC4rI1SDqPcZlv4YMRgVPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IN9fbS1Z;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YY4mDot+;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BL2NL11e;
+	arc=none smtp.remote-ip=91.218.175.76
+Received: from mta0.migadu.com (out-76.mta0.migadu.com [91.218.175.76])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 809A3606A33B
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 10:08:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 809A3606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17F1F606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 10:13:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17F1F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IN9fbS1Z;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YY4mDot+
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF8sGkC4126544
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 10:08:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	r8OMg8/gIb9hI4dWJCdvtaBIp8GIbXivorPJgVchTX4=; b=IN9fbS1Z9AO356av
-	kRVOZzT/m5XUad6R8vePQAiVkvmdd6H7N7RDwjoWpJk0Gx4pluW1YXB4/MntBpYI
-	Di+t6h8NedS9m3C/saK/NtoFOrdSj0Yl9in7obyBtstSBIx/6Wl69D+HNGYKKsSG
-	H1lKJz8DnR0xh46bHO12FvwVB2LkcyXOIHvD3TGbm5pPQ5h4bjMnt+AEJiJiQUAz
-	tyyXYRhAb2FWak+BcriR0sl2MeKpdAGqZUGk6pqTln+/W99Ex7LJwH6XP3LF4cA9
-	xpECqsKmsyHwXXhUy2ILPme+ioex8JERuP/Unc4bj/b+rmwOTk0BUeJv+fIRSYUa
-	KxU16A==
-Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuf24hc-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 10:08:16 +0000 (GMT)
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55d7544d113so10746441cf.1
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 02:08:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797329296; x=1797934096; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=r8OMg8/gIb9hI4dWJCdvtaBIp8GIbXivorPJgVchTX4=;
-        b=YY4mDot+BzyAehGckEdJSOi0AXfAtFRdfb2bLDKY73mqpyVJ5rUq5tYLHpf9t/3K2g
-         Bb7ykHdL3wAEVktte7jTcU+iK3w5w9QYD8x85r9omOJ+BWbMvDwxi9edB3lvtzhTz6KI
-         eB98EnJtgP4lCBTQyPUt5+EZMtofHKF6jwvIlpU0LwlON5uRDAx19ApI5S9toI/ePTqe
-         +UePiStmyY+nwuqPvFow5J8cNTEVMh8NJHTMVCBLah21EZ2mptqKfde6MTEFQgYvrmyO
-         Ccs+9gDDMNUAMMO4I+Cf7ddJOAA4R/kt/fbQh/MU8WBOt2rnFDW70ru9C+zjwk2WTucT
-         37dw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797329296; x=1797934096;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r8OMg8/gIb9hI4dWJCdvtaBIp8GIbXivorPJgVchTX4=;
-        b=cgGK5HA2NWnM1eXGzWQrQ70moerjKjCbIQ5xGpoUIL1OKuHARtHDVlnCbhCTEuKEZR
-         +CnYZZFm++nN8S7SQVnOP0efr9Y9vSnsGTSNtIELIKjGOkzeJq0pMIqGy971v7UHMn9V
-         OY/2H6hG0mRh52tXwwjI44VR58LONi4i9s58uUeOQ1SRDT7E/pM1ibmvEHuyxeTz/tyC
-         dOwHqN1c3jSXfzm8wYkzg2JbeQhbkxBsjIDGDsS90NsIIJdZxSnufrsxKAaCqMH1FlLE
-         Vo1GrN0oNb9RctSHV0hpVZ4/V1KvfjwaoNOXFIzNogjEsAljxbSSJbm4rYy2oQpn6rIZ
-         oAKA==
-X-Forwarded-Encrypted: i=1; AL+hErH7+QvXhrqAhGNvn4JlU3uMAHSgXQjfxV2UxR7uu9aJkEsIIslMnVEvYqo0jKNkRBNtyUZ2gLk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/sOPYifiRHKoP+XfNvUqgtbu5pM4tRxWCbQhEeGGuC37fhxhYG
-	7QSFC1oH3s8BjeMRwV1lTHFinShmXWTW3IneAiH1ufXJ9Y/YU3YekhR3khqbaX1ytj+WThBLac+
-	v80isRsX/fpuPLhlIRUt1LMBbYAE+fRkNleDZDiG8Juys9BGpqEh3Cv0CNVA=
-X-Gm-Gg: AZFdTZeBihbOmC8UpFC7p8ZcDLBVVqoEeA/Y/Fa38aOMS9mo6CRCTdYTb/9X3lVCSTM
-	067+2vjDgN79zfsSydWeMwNy3ZfmA2uw0PIqoRFt4qE0AZniKpEuQr88Mo3SyB9WskIMzddWIwD
-	iq23hzJjXSo1ZeQVqOn493s77yg7X0j2aOC7OaeFC3nAZnOlCQ4AdI0M1R/BCNV2g65fCwV+6Ji
-	9MOUsMITKlqVH36Ji35ZlpAyH+pjbf3TXRpluNUf8R2ssrWHI8QFX7+9nJjzsJLwK4l465Onx04
-	5rUXV+mZF9q2a7Sa618OB1cVQMkY4uwsOEsYMW5+Ioe0CuD5mi6kGbdG/cjjM5uW0LrDQdhMwno
-	0cHGhxSzpzEH1D273odhouykjAm2alDwQjMOszbIQhcOvMOAxlnx12/2Vs09yHkUOgDyDEEsuzF
-	tHBESNkbH1VO+NIZ3pmoYDrXoS8/TRMybmGI8vh20MWOZmduzZ7W/ngtT66Ep9Ulj24IAzeqJQ
-X-Received: by 2002:a05:622a:316:b0:560:2227:b28a with SMTP id d75a77b69052e-5602227b65cmr107873321cf.14.1797329295553;
-        Tue, 15 Dec 2026 02:08:15 -0800 (PST)
-X-Received: by 2002:a05:622a:316:b0:560:2227:b28a with SMTP id d75a77b69052e-5602227b65cmr107873121cf.14.1797329295151;
-        Tue, 15 Dec 2026 02:08:15 -0800 (PST)
-Received: from brgl-qcom.home (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8911sm37370035e9.4.2026.12.15.02.08.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:08:14 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
-        Ziheng Wei <zihengw03@163.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] gpio: nomadik: fix line label leak in nmk_gpio_dbg_show_one()
-Date: Tue, 15 Dec 2026 11:08:12 +0100
-Message-ID: <179732929028.28594.16176126729107519432.b4-ty@oss.qualcomm.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214132554.227855-1-zihengw03@163.com>
-References: <20261214132554.227855-1-zihengw03@163.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=BL2NL11e
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=wENTQiIkKVdK4ZlqXI8FS77SRMkxj1soo1qjBFGcLJY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797329607; v=1; x=1797934407;
+ b=BL2NL11eG0c6dqkHn+bDSozTdtu5/nXzJvZt2yziYJLjyvErM0edGiTcxTdxXve0+3h7IXsf
+ YMuqiba7UgiI4wqXur+s1VYlYvlNkP2TooUvB537Pt/5AVvB83bEWknFGUzFQghN1CGwr3652x8
+ eIgDtZRnVrO58JqzHjp35JGQ=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e0839f526d4b00ea;
+	Tue, 15 Dec 2026 10:13:27 +0000
+X-Mizu-Trace-ID: e0839f526d4b00ea
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 15 Dec 2026 10:13:27 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Mark Rutland <mark.rutland@arm.com>
+CC: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Brown <broonie@kernel.org>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_1/2=5D_arm64/fpsimd=3A_signal=3A_Req?=
+ =?US-ASCII?Q?uire_ZA_context_when_restoring_ZT_context?=
+In-Reply-To: <ayANa90hDjj1yJTa@J2N7QTR9R3.cambridge.arm.com>
+References: <20261110221836.3265929-1-bradley.morgan@linux.dev> <20261110221836.3265929-2-bradley.morgan@linux.dev> <ayANa90hDjj1yJTa@J2N7QTR9R3.cambridge.arm.com>
+Message-ID: <15641288-8928-459E-B1FC-BFFBA277CFF8@linux.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -124,56 +67,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=cuoOAF4i c=1 sm=1 tr=0 ts=6b211190 cx=c_pps
- a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=n_zvBqYVOmfeBzSgKksA:9 a=QEXdDO2ut3YA:10 a=ZXulRonScM0A:10
- a=dawVfQjAaf238kedN5IG:22
-X-Proofpoint-GUID: QbmzKjQtusnHPRTO4zbZSM4tYTQILpmF
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MCBTYWx0ZWRfX6TwYgE23m0xO
- mGHqnrM9GBIpvgPPu2MMP+Xbe5gqk0Wyv5q0Y9F1m7+qwKWSFaD5S9qx9XjKzN0cg29lbj/116N
- I/Y0+Mqz8HS6vu+rYXetXNhcTLSj8QeA3SYNNBs+wjs1srWFyZTWDhBWiLrlKHId12n3vg/SUwL
- HfAlLEM8kPDgSU5KHIPvkuPFkx2B7jpIfKu6UynhQMsNWyRMtrdTHu7wLCEZN8n5wKAwOGjx2+k
- 6qfPRDWe22l6JkVE8hvXtH/740VyMYIgXPR95mEHoW4HKHHQ/wrDfrcS9Q581ACU2YQ2duVovDi
- 0aU9ro9D3S0FIFKx358JoGvgCKzQzlOBl0bFyvdYNUqySso5R1tQ6/rKDY+1DXJ5akinpxKVp6f
- ErwfATlopdhrQeTA8O4F5RRDVfAoTEe9CPxfGe+bxhLT2gSKv9OyO87VnZdXWRy7xeaEya3fVZ1
- XSXtfbbMu+/KlcDbbxg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MCBTYWx0ZWRfX85gSK/3KtDv+
- jl96SIhZe8oyQJ2iKhpgFCT0jFlcTkQW5tcedJqLmHU4xRGzeTq4en/dXLhamzELiV+KoCnMceA
- NQzbLBvfxM9ikp7mcGgpyxGq8iAnTc4=
-X-Proofpoint-ORIG-GUID: QbmzKjQtusnHPRTO4zbZSM4tYTQILpmF
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 adultscore=0 bulkscore=0 malwarescore=0
- lowpriorityscore=0 spamscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150040
 
+On 14 December 2026 15:38:19 GMT, Mark Rutland <mark.rutland@arm.com>
+wrote:
+>At a high-level, I don't think we should take this patch. Rationale
+>below.
+>
+>On Tue, Nov 10, 2026 at 10:18:35PM +0000, Bradley Morgan wrote:
+>> When restoring the signal frame, restore_zt_context() checks whether ZA
+>> is enabled via thread_za_enabled(&current->thread). However, if user.za
+>> is omitted from the signal frame, restore_za_context() is skipped
+>entirely.
+>
+>That's a common pattern for signal frames.
+>
+>Per restore_sigframe(), when resetoring signal frames, we don't mandate
+>the presence of:
+>
+>* The GCS frame (GCS_MAGIC)
+>* The TPIDR2 sigframe (TPIDR2_MAGIC)
+>* The FPMR frame (FPMR_MAGIC)
+>* The ZA frame (ZA_MAGIC)
+>* The ZT frame (ZT_MAGIC)
+>* The POE frame (POE_MAGIC)
+>
+>For all of those, if the signal frame doesn't exist, the current state
+>(before the sigreturn) will be inherited.
+>
+>However, per setup_sigframe(), we create the following:
+>
+>* FPSIMD_MAGIC, if system_supports_fpsimd()
+>* ESR_MAGIC, always
+>* GCS_MAGIC, if system_supports_gcs()
+>* SVE_MAGIC, if (system_supports_sve() || system_supports_sme())
+>* TPIDR2_MAGIC, if system_supports_tpidr2()
+>* FPMR_MAGIC, if system_supports_fpmr()
+>* POE_MAGIC, if system_supports_poe()
+>* ZA_MAGIC, if system_supports_sme()
+>* ZT_MAGIC, if system_supports_sme2()
+>
+>In order to have a ZT_MAGIC frame without a ZA_MAGIC frame, userspace
+>would have to remove or corrupt the ZA_MAGIC frame, which it can equally
+>do for any of the other signal frames above.
+>
+>Why do we care about that specifically, and not all the other cases
+>above?
+>
+>> If the signal handler touched SME prior to rt_sigreturn(), ZA remains
+>> enabled in current->thread.svcr from the handler context, causing
+>> thread_za_enabled() to succeed and restore_zt_context() to write
+>userspace
+>> ZT data without restoring ZA state.
+>
+>For this to happen, userspace must have corrupted the signal frames. The
+>live ZA state will be inherited across the sigreturn, which can equally
+>happen *without* a ZT signal frame.
+>
+>> Require user->za to be present in the signal frame before restoring ZT.
+>> 
+>> Fixes: ee072cf70804 ("arm64/sme: Implement signal handling for ZT")
+>
+>What functional bug is this fixing?
+>
+>AFAICT, the only potential concerns here are:
+>
+>* When userspace corrupts the ZA signal frame, userspace will inherit
+>  its own live ZA state across a sigreturn. This is not a security
+>  concern.
+>
+>* When userspace corrupts the ZA signal frame, the restore of the ZT
+>  signal frame might fail non-deterministically depending on whether the
+>  signal handler set PSTATE.ZA. Again, this is not a security concern.
+>
+>Am I missing something?
+>
+>While I'm not against being stricter on signal return generally, as-is
+>this is not a functional fix (and doesn't need to be CC'd to stable),
+>and I don't see a reason to do this specifically in isolation.
 
-On Mon, 14 Dec 2026 21:25:54 +0800, Ziheng Wei wrote:
-> nmk_gpio_dbg_show_one() duplicates the GPIO line label using
-> gpiochip_dup_line_label(), which allocates a string with kstrdup(), but
-> never frees it on any return path. Repeatedly reading the debugfs GPIO
-> file leaks memory on every requested line.
-> 
-> Use __free(kfree) on label so the duplicated string is released on both
-> the early IS_ERR(desc) return and normal exit. <linux/cleanup.h> is
-> already included and the kfree cleanup handler safely handles
-> IS_ERR_OR_NULL().
-> 
-> [...]
+AHH crap, fair enough :( could you review patch 2??
 
-Applied, thanks!
+>
+>Mark.
+>
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
+>> ---
+>>  arch/arm64/kernel/signal.c | 2 +-
+>>  1 file changed, 1 insertion(+), 1 deletion(-)
+>> 
+>> diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
+>> index 6a06a4e352b1d..20d5f19921e0d 100644
+>> --- a/arch/arm64/kernel/signal.c
+>> +++ b/arch/arm64/kernel/signal.c
+>> @@ -678,7 +678,7 @@ static int restore_zt_context(struct user_ctxs
+>*user)
+>>  	u16 nregs;
+>>  
+>>  	/* ZA must be restored first for this check to be valid */
+>> -	if (!thread_za_enabled(&current->thread))
+>> +	if (!user->za || !thread_za_enabled(&current->thread))
+>>  		return -EINVAL;
+>>  
+>>  	if (user->zt_size != ZT_SIG_CONTEXT_SIZE(1))
+>> -- 
+>> 2.53.0
+>> 
+>
 
-[1/1] gpio: nomadik: fix line label leak in nmk_gpio_dbg_show_one()
-      https://git.kernel.org/brgl/c/567d998a3ecad398fdc3c2d9bdc9d2afdbd01379
-
-Best regards,
--- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+--- Thanks!
