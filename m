@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355629;
-	b=VHtW6fzRURgCCmOEnUCnATg+IRpk+XIF1Nh/SaSGmCIxpxlAxmAVfHrqENBy8ZpG5mOB
-	 g+WQjDXd5pwTIH2t0IY3ZGu3sLkfFJCxEI+NdiaCrwh2rx2itRMHYH+kY3lfBOnff2sKf
-	 nAsV69GV6blcj8tNwYwl1B/Y2SZXGYSWe4/LbpA+clV79nIvi4fEx3WPE/xoAw+VbiRUM
-	 VfLOT+2VInYcntUs2jtZI4YpegX2NIx0eFCT/vUkg8IL8phVgK/Q/Ze6gEPK38ojwliGb
-	 tzYs1v6aY8h3+hVuKOx8F6BEM6k0nRSWIvtNHC5K6yqZ+mtRlqbsA/ygXS0NYWD5y/g==
+	t=1797355632;
+	b=V7Avca5xi89g8YN3sYu8zvCASb1eFp/ISYWN6XJpWEN/39Wm1oM3FXwkfIVCiWF8U0Rz
+	 Jj+kMPYRxfIdoniMPybj/Sc4+YPPnt1keCM9Wb7UWuBBJMHK4n5La48fp4xU2akTcoXLU
+	 uU8J+2YlsHwYHXm6YDpRI8mLkvc/1FzMxyUZbto8Hd8+wUzh7KubHYBWjolb7yPSrq36z
+	 +i80a9+RhCynad23O0WwznJ5Yod6pP7iqCSUSdKTmvNqu1G17goglTaco1dQoy/pvDxb5
+	 fGfzhsdRo5Q3y/dLTzc/X1aaJ5IxAU6vXY5DwjqT0xkZSAN/HQziTq0/j71Iw86d7hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355632;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ZDVUw7YAaL3cbqdX2uQbPipmDS0MLYG3I6iP5Q29aqA=;
-	b=2Sndo7EDh6mQ7Z1+GbjfPvJkPQI6g+tvcAV9U7yE+U4j+UDON6TxwSekMDrGOaT0dfAW
-	 uQqHVqN66798fh8zc6R5wp4GmXA0Xxv7gGf05E2PpG/kD1NqWePy+D6+zbHnCyu2tq4jP
-	 FSA6du/gBtISxRAoIUQStenMUty1b1oi4AP1zCnalfx/DmfdUoDRYdHoWsXNGtxnWu661
-	 CAxdebSG583obeTBBA8X6ygpJ2YVJUNsKFaVxdRis4E4KAwq6Fzlzlealg4ruD1YcXu6C
-	 uE5BZnxvgBJkF27TED5C5dEs3WNyglI6InY4RvD53jq+zaDQbsoWGb7gA1iWLnBrZvg==
+	bh=+Nuj87CZ0DrUkcordp0GD/zi8sLx7t1GL1osbeUcJWM=;
+	b=UZJB7xZikcAJPGXPHpwVoputpkjA9bPWEYa7jIZeOws9w3buDwbHT/mpvW3I5d2bH1Wm
+	 Rx6c+ft1wqaChylhc6x6bTz1Dmqq5UxuLOVlIUR29REfYdKiJXzqskbXYdd1+q2LhzeVa
+	 0fXlRniRV4w6+Z6u23URFbQdYqtAaiRbHNln7WESY2GvIhM5lqGOzbZQFIRGiX4ZJ0P9x
+	 8fxU1fEmcE3AxxLezaabl5y3eKJe0tzUyxqBCIEPVwV5uLudRqgdz8xzz5qqNRHjfaDKF
+	 IHk3nCfFc4ITXf5Q0sT002CU1D6LyflTLMFfj1v9zod5RxIVscEKTdf8mpG029IqX1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q04HCZPo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ok0isDJy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19F17606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E75F3606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=q04HCZPo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C5B91F00936;
-	Tue, 15 Dec 2026 17:27:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ok0isDJy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A6D51F00936;
+	Tue, 15 Dec 2026 17:27:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797355628;
-	bh=ZDVUw7YAaL3cbqdX2uQbPipmDS0MLYG3I6iP5Q29aqA=;
+	s=korg; t=1797355631;
+	bh=+Nuj87CZ0DrUkcordp0GD/zi8sLx7t1GL1osbeUcJWM=;
 	h=Subject:To:Cc:From:Date;
-	b=q04HCZPoNgkmgSQJMLfn/70o8sToXnAxZXRoIzXZhd1fi0o2Iw7imXASL/URkM480
-	 3bQEzFBM0Ix/eHvb/j77agGEYXppswvV8+eydBqNfVRXZXs5CDB2XIXfnM1BISKkcn
-	 4V8niEIeN3d2ctcdQMK0bYKDOdPusufAB9Eushuo=
-Subject: FAILED: patch "[PATCH] rtnetlink: look the device up under RTNL in full" failed to apply to 7.3-stable tree
-To: kernel@cbannister.uk,pabeni@redhat.com
+	b=Ok0isDJy09yZydJXH+kVpZ08TsQjB3ZtS0nvbz7KIashKXdW4gb8v8rwDqwg6CwAx
+	 KfEqn/q/iLYIn8plREnaESo+gPC83qMYC5p8H0ce8+JQAeUyxvQTL5qv8KvmA0ae1k
+	 sB3HfIst4JY65J174mWJXA+E+e/rBBM98U7DTPJ0=
+Subject: FAILED: patch "[PATCH] power: supply: core: fix use-after-free of supplier names" failed to apply to 6.12-stable tree
+To: andre.draszik@linaro.org,sebastian.reichel@collabora.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 18:17:19 +0100
-Message-ID: <2026121519-banked-quit-db54@gregkh>
+Date: Tue, 15 Dec 2026 18:17:30 +0100
+Message-ID: <2026121530-mustard-footpad-5150@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,23 +51,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 6bdcf4b4e99daa87108245eaf5b37b80497ac037
+git cherry-pick -x ae66bd41b86fd8f69950054d5de8c721550161da
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121519-banked-quit-db54@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121530-mustard-footpad-5150@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,184 +79,124 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 6bdcf4b4e99daa87108245eaf5b37b80497ac037 Mon Sep 17 00:00:00 2001
-From: Chris Bannister <kernel@cbannister.uk>
-Date: Sun, 29 Nov 2026 22:36:26 +0000
-Subject: [PATCH] rtnetlink: look the device up under RTNL in full
- rtnl_getlink() requests
+From ae66bd41b86fd8f69950054d5de8c721550161da Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>
+Date: Thu, 26 Nov 2026 12:07:52 +0000
+Subject: [PATCH] power: supply: core: fix use-after-free of supplier names
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Until commit e896e5c0734b ("rtnetlink: do not acquire RTNL in
-rtnl_getlink() with RTEXT_FILTER_NAME_ONLY"), rtnetlink_rcv_msg()
-held RTNL around the whole of rtnl_getlink(), so the device lookup
-in the target netns and rtnl_fill_ifinfo() shared one RTNL critical
-section. Unregistering a device, renaming it and moving it to another
-netns all require RTNL, so a successful reply always described the
-device that the requested ifindex or name resolved to in the target
-netns at the time the reply was built.
+A consumer's psy->supplied_from[] array keeps pointing at the supplier's
+desc->name after the supplier is unregistered. That pointer dangles once
+the name is freed or when the name lives in the supplier's module
+.rodata and the module is unloaded.
 
-That commit made the handler run without RTNL and moved the
-lookup, for every request, into an RCU section that ends before
-rtnl_lock(). A request without RTEXT_FILTER_NAME_ONLY now sleeps on
-RTNL holding only a reference to the device. That commit checked
-nothing once it owned the lock. Commit f3c496105472 ("rtnetlink:
-use dev_isalive() in rtnl_getlink()") then added dev_isalive()
-there, since renamed netif_is_alive(), which tests reg_state alone.
-__dev_change_net_namespace() leaves reg_state at NETREG_REGISTERED,
-so when the device was moved to another netns in the meantime, the
-reply is built for a device that is no longer in the target netns. It
-carries the ifindex and name the device has in its new netns, along
-with its addresses, statistics and remaining attributes, and the link
-netnsids are computed against the requester's netns. In the same way,
-a request by name can be answered with a device that was renamed while
-the request waited and no longer has that name. The rename case was
-found by reading the code and has not been reproduced.
+Every subsequent power_supply_changed() passes that freed pointer to
+strcmp() in __power_supply_is_supplied_by(), triggering a
+use-after-free. If the freed memory is poisoned or reused, consumers
+also fail to match the supplier when it is bound again:
 
-Do the lookup under RTNL again whenever the reply is built under RTNL,
-which restores the previous guarantee for every reply built under RTNL
-without enumerating what may have changed across the lock. The RCU
-lookup and the device reference remain for RTEXT_FILTER_NAME_ONLY
-requests, which are the ones that avoid RTNL, and the reference is
-dropped as soon as the reply is filled.
+    BUG: KASAN: slab-use-after-free in strcmp+0x40/0x80
+    Read of size 1 at addr ffff0008039e8840 by task kworker/4:2/173
+    Workqueue: events power_supply_changed_work
+    Call trace:
+     kasan_report+0xb0/0x108
+     __asan_load1+0x98/0xa0
+     strcmp+0x40/0x80
+     __power_supply_is_supplied_by+0x98/0x160
+     __power_supply_changed_work+0x2c/0x68
+     psy_for_each_psy_cb+0x44/0x60
+     class_for_each_device+0x178/0x1c0
+     power_supply_changed_work+0x100/0x238
+     process_one_work+0x4a0/0x960
 
-This makes the netif_is_alive() check unnecessary: a device found in
-the netns tables under RTNL is registered, since
-unregister_netdevice_many_notify() unlists a device before it marks
-it NETREG_UNREGISTERING, without releasing RTNL in between.
+    Allocated by task 60:
+     devm_kmalloc+0x6c/0x180
+     tcpm_register_port+0x840/0xd30 [tcpm]
+     tcpci_register_port+0x2a8/0x400 [tcpci]
+     max_tcpci_probe+0x224/0x430 [tcpci_maxim]
+     i2c_device_probe+0x254/0x4c0
 
-A RTEXT_FILTER_NAME_ONLY reply that is built without RTNL still comes
-from a device that can be moved or renamed after the lookup, and this
-patch does not change that. It does change a name-only request that
-falls back to RTNL after -EMSGSIZE: the retry looks the device up again
-like any other locked request, so it describes the device that the
-ifindex or name resolves to at that point, or returns -ENODEV.
+    Freed by task 238:
+     kfree+0x228/0x5f0
+     dr_node_free+0x18/0x38
+     release_nodes+0xb4/0xe8
+     devres_release_group+0x1ec/0x248
+     i2c_device_remove+0x70/0x138
+     device_remove+0x74/0xc0
+     device_release_driver_internal+0x2b0/0x330
+     driver_detach+0x78/0x100
+     bus_remove_driver+0xa4/0x160
+     driver_unregister+0x4c/0x88
+     i2c_del_driver+0x5c/0xb0
+     max_tcpci_i2c_driver_exit+0x18/0x5a8 [tcpci_maxim]
 
-The netns case was discovered by an AI code review agent reading the
-series that contains e896e5c0734b, and was then reproduced on
-unmodified kernel.org builds in a VM, with no kernel change and no
-error injection. The reproducer sends RTM_GETLINK by name in one
-netns while a dummy device moves between that netns and another, and
-counts successful replies that carry the ifindex the device has in the
-other netns. It counted 6 such replies in 5,000 iterations on
-the regressing commit and none in 5,000 on its parent. The
-reproducer is at [1].
+__power_supply_populate_supplied_from() stores epsy->desc->name directly
+in psy->supplied_from[] without duplicating the string, so the consumer
+borrows memory tied to the supplier's device or module lifetime.
 
-Testing: on v7.4-rc4 the reproducer counted 47 such replies in 20,000
-iterations, and none in 20,000 with this series applied, with the same
-config, host and binary. A build of the series with lockdep,
-PROVE_RCU, KASAN and DEBUG_ATOMIC_SLEEP ran the same reproducers with
-no lockdep, KASAN, RCU or might-sleep report and stayed untainted. The
-selftest added in 3/3 failed in each of 20 runs on the regressing
-commit and on v7.4-rc4, and passed in each of 20 runs with this series
-applied. No other kernel selftests were run.
+Make psy->supplied_from const char ** (removing the now-redundant cast
+in power_supply_check_supplies_by_name()), duplicate the supplier name
+with devm_kstrdup_const() on the consumer device, and return -ENOMEM
+(releasing the fwnode reference) on allocation failure.
 
-AI assistance: the investigation, the reproducers, the fix, the
-selftest and these commit messages were produced by AI tools directed
-by the submitter: Claude Opus 5.5, Claude Fable 5.2 and Claude Sonnet
-5.5 (Anthropic), and OpenAI gpt-6.2-sol and gpt-6.2-astra via Codex.
-Claude Fable 5.2 found this bug in its review of the series and
-designed the fix, and gpt-6.2-astra reviewed it.
+Fixes: f6e0b081fb30 ("power_supply: Populate supplied_from hierarchy from the device tree")
+Cc: stable@vger.kernel.org # 6.18+
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+Link: https://patch.msgid.link/20261126-psy-core-supplier-fixes-v1-1-33de6aa53cd8@linaro.org
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-I read rtnl_getlink() and __dev_change_net_namespace(), reproduced the
-regression on a bare-metal machine with a separate C reproducer, and
-reviewed this patch.
-
-Link: https://github.com/zariel/linux-rtnetlink-getlink-regressions/tree/main/nlrace/go-netns [1]
-Fixes: e896e5c0734b ("rtnetlink: do not acquire RTNL in rtnl_getlink() with RTEXT_FILTER_NAME_ONLY")
-Cc: stable@vger.kernel.org
-Closes: https://lore.kernel.org/all/20261129215752.251291-1-kernel@cbannister.uk/
-Signed-off-by: Chris Bannister <kernel@cbannister.uk>
-Link: https://patch.msgid.link/20261129223628.2167924-2-kernel@cbannister.uk
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-
-diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
-index e141340172ce..985cb3b51bc5 100644
---- a/net/core/rtnetlink.c
-+++ b/net/core/rtnetlink.c
-@@ -4316,9 +4316,9 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
- 	struct net *net = sock_net(skb->sk);
- 	struct nlattr *tb[IFLA_MAX + 1];
- 	netdevice_tracker dev_tracker;
--	struct net_device *dev = NULL;
- 	struct net *tgt_net = net;
- 	u32 ext_filter_mask = 0;
-+	struct net_device *dev;
- 	struct ifinfomsg *ifm;
- 	struct sk_buff *nskb;
- 	int netnsid = -1;
-@@ -4344,29 +4344,25 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
- 		ext_filter_mask = nla_get_u32(tb[IFLA_EXT_MASK]);
+diff --git a/drivers/power/supply/power_supply_core.c b/drivers/power/supply/power_supply_core.c
+index 390968368886..e90d75abbd1d 100644
+--- a/drivers/power/supply/power_supply_core.c
++++ b/drivers/power/supply/power_supply_core.c
+@@ -209,8 +209,7 @@ static int power_supply_check_supplies_by_name(struct power_supply *psy)
+ 		return -ENOMEM;
  
- 	ifm = nlmsg_data(nlh);
--	rcu_read_lock();
--	if (ifm->ifi_index > 0) {
--		dev = dev_get_by_index_rcu(tgt_net, ifm->ifi_index);
--	} else if (tb[IFLA_IFNAME] || tb[IFLA_ALT_IFNAME]) {
--		dev = rtnl_dev_get_rcu(tgt_net, tb);
--	} else {
--		rcu_read_unlock();
-+	if (ifm->ifi_index <= 0 && !tb[IFLA_IFNAME] && !tb[IFLA_ALT_IFNAME]) {
- 		err = -EINVAL;
- 		goto out;
- 	}
--	netdev_hold(dev, &dev_tracker, GFP_ATOMIC);
--	rcu_read_unlock();
--
--	err = -ENODEV;
--	if (dev == NULL)
--		goto out;
+ 	ret = device_property_read_string_array(parent, "supplied-from",
+-						(const char **)psy->supplied_from,
+-						nval);
++						psy->supplied_from, nval);
+ 	if (ret < 0)
+ 		return ret;
  
- 	need_rtnl = !(ext_filter_mask & RTEXT_FILTER_NAME_ONLY);
+@@ -224,6 +223,7 @@ static int __power_supply_populate_supplied_from(struct power_supply *epsy,
+ {
+ 	struct power_supply *psy = data;
+ 	struct fwnode_handle *np;
++	const char *name;
+ 	int i = 0;
  
- retry:
- 	if (need_rtnl) {
-+		/* Look the device up under the lock the reply is built under:
-+		 * RTNL keeps it registered in tgt_net, with the requested
-+		 * ifindex or name, until the reply is complete.
-+		 */
- 		rtnl_lock();
--		if (!netif_is_alive(dev)) {
-+		if (ifm->ifi_index > 0)
-+			dev = __dev_get_by_index(tgt_net, ifm->ifi_index);
-+		else
-+			dev = rtnl_dev_get(tgt_net, tb);
-+		if (!dev) {
- 			err = -ENODEV;
- 			nskb = NULL;
- 			goto unlock;
-@@ -4378,6 +4374,18 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
- 		 * already report carrier on, even if it doesn't work yet.
- 		 */
- 		linkwatch_sync_dev(dev);
-+	} else {
-+		rcu_read_lock();
-+		if (ifm->ifi_index > 0)
-+			dev = dev_get_by_index_rcu(tgt_net, ifm->ifi_index);
-+		else
-+			dev = rtnl_dev_get_rcu(tgt_net, tb);
-+		netdev_hold(dev, &dev_tracker, GFP_ATOMIC);
-+		rcu_read_unlock();
-+		if (!dev) {
-+			err = -ENODEV;
-+			goto out;
-+		}
- 	}
+ 	do {
+@@ -232,9 +232,15 @@ static int __power_supply_populate_supplied_from(struct power_supply *epsy,
+ 			break;
  
- 	err = -ENOBUFS;
-@@ -4387,6 +4395,8 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
- 				       RTM_NEWLINK, NETLINK_CB(skb).portid,
- 				       nlh->nlmsg_seq, 0, 0, ext_filter_mask,
- 				       0, NULL, 0, netnsid, GFP_KERNEL);
-+	if (!need_rtnl)
-+		netdev_put(dev, &dev_tracker);
+ 		if (np == epsy->dev.fwnode) {
++			name = devm_kstrdup_const(&psy->dev, epsy->desc->name,
++						  GFP_KERNEL);
++			if (!name) {
++				fwnode_handle_put(np);
++				return -ENOMEM;
++			}
+ 			dev_dbg(&psy->dev, "%s: Found supply : %s\n",
+ 				psy->desc->name, epsy->desc->name);
+-			psy->supplied_from[i-1] = (char *)epsy->desc->name;
++			psy->supplied_from[i - 1] = name;
+ 			psy->num_supplies++;
+ 			fwnode_handle_put(np);
+ 			break;
+diff --git a/include/linux/power_supply.h b/include/linux/power_supply.h
+index 3cfe2520862e..e93099fe590c 100644
+--- a/include/linux/power_supply.h
++++ b/include/linux/power_supply.h
+@@ -346,7 +346,7 @@ struct power_supply {
+ 	char **supplied_to;
+ 	size_t num_supplicants;
  
- unlock:
- 	if (need_rtnl)
-@@ -4407,7 +4417,6 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
- 		err = rtnl_unicast(nskb, net, NETLINK_CB(skb).portid);
- 	}
- out:
--	netdev_put(dev, &dev_tracker);
- 	if (netnsid >= 0)
- 		put_net(tgt_net);
+-	char **supplied_from;
++	const char **supplied_from;
+ 	size_t num_supplies;
  
+ 	/* Driver private data */
 
