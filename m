@@ -1,85 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376243;
-	b=xHHtcgyeA6AUftR7FxNDfY/O4WOWW5Kr2nSQxFvAohSW57TKSURIuCzbxRGMOq+1gWiS
-	 x/bw5+00pES74jIxjw0Vw58CF3nBUY+eU9m19WDbrlLn6ccUQfKXYVBnEcti/7jmEuTht
-	 ZkREu6UiLtl31xT2F+GyuwdKD/mxc32Z4dT3GfsmPzD2uee+DgLvbANfcQtFtZelATyts
-	 FM5cx6i/1ZlkgEOmQgGLka/TjLFQsIkl7EnG42o3mpahqNEm8+CEPy0HiP6CY2bGYRRM2
-	 S4qWHzna53wZbvzFDsZAed7Yd9sPkfJ3LnMIyTmIiUCptwnwujSkJ19aTI4PY7lowgQ==
+	t=1797376333;
+	b=LW4iOdqxEREPBD1e1OThp/YsK0WBPMss6St9gCanpEhxupsmZqeXxsors8MzuhCpZOGT
+	 PGWe1BwMuJzVowJ/5915Sn4ja0k5fiK6K+72bfi8LKTgPFmmK/dw6gN+TyeByXrkHDJvs
+	 Q4M96/XIUl7trVNaRGzcxpUzFjamOF2+8WDBSS3douVraUUdaXfFXoVUdescMuogLiUmp
+	 uY8Gomz/m/V7hYlnwU5Ju3/GFSTWNz/4cL0EGJJeL9x53KvVA9/8cCKo0GhVcBf3a2wQx
+	 gTJ/7JReBQk54mPyl1ecDphmmsyamjqIDm+Cvx8Z7Vd4Jhh0/x7YARgb8+Om6tgXYTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376243;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=YuOoJ3jrhHVtnrivqhB5SpM0iVg7bCpDR6z2mGuVI24=;
-	b=iNAqyevB/Zbor+jpfiq/yF4jg1S0YPc6FE5Tah8T+gG3SXVOZSDuNHMViK4GwcIZGyyY
-	 FjDWfN2Otc3q0iofDkj6jsMaRtH4vI0pEK5/6AHorxslPiYRYAZQnfYyK5zHSvs1/KeMX
-	 DKgM4IwC+z42wvx3migPpjuz1ESrkiYiteyoHInu1Jm7KgAaY8hjsRYxAoMRhXfMdS+Yi
-	 JO3ckTqd655zSEglS7Ir8ynITHnCDZp8XbxPoI13xdnwZQtmdLBrVKiZvgQftrwFtgWRZ
-	 Lu9zdNdLOb7xQHvmUPzYvxJ5Fs/k2nHURQQsOxiwiwSbW1oaQLIG2WKiR6PynWa9wfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376333;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=q7LLkV3dHuxIsYbCKHWFcGDEpCKHgO3BrV+TeNcOwOc=;
+	b=G7N+5aAkznRpsfIsLNbqEzf6BXh0LE+cSRuObRzAmO7y0EI5JKyjhhSj9otUXK8ncnVU
+	 kcbaSEkMi1o596fo/VsieZdv/OkGo2lEFZrJ9BKGJjQdYIMtJBKoTzlwmMhAk/Th87R8O
+	 PWFG/o0qBU/uaU5e9U9lqQvE3F5KHty3I04IXDJhLKnse6MjFtS4NtVZ7NLtjm+FTeUcA
+	 ojgirPDKd8hYoSCtsaW1sGRbWrg1QFoT2PnV8urGT6VkZQdbZkNGmef6KMD5tJYdnWIri
+	 U38mIjV3hgAVnjJlqFOP/5NVzRbjWTFO3OYJcKgy/ql+MKU5iEtLdxG8kQFokv/KtLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=b4+ndRH0;
-	arc=none smtp.remote-ip=209.85.219.49
-Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rel8tRav;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 649B9606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:10:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 649B9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1198E606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:12:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=b4+ndRH0
-Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9215934a14cso11859046d6.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:10:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797376242; x=1797981042; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=YuOoJ3jrhHVtnrivqhB5SpM0iVg7bCpDR6z2mGuVI24=;
-        b=b4+ndRH0qAgEuKFFVOyKFNuiFu7Pypw9ooesLPVsx9Owfoy0Bwfoah8z4TMEUZXhWr
-         AH2sAANrD2oOVpj/ZWdnLLbyHYn+kw8FRf/cKsZXeesvOA0w23bLPekJ8fuLcJnVpAGB
-         HqUNM9WKf5zkLVANXF+0vSA3miYPVbdzghVsSxHBWRryBzpLEnEKZNXjxZb0QseBPM1J
-         uONaIinY4voF7a7LuiMwcZ5NYRDLwdzizt6m8lZeSUMVV6j71h4UGg6+CKPmtpEZwTw2
-         fgsWWH9IUF4aV8xtk7+moY3xSh9ecq3sl+Vhh0LtC3UWgfpKufvdST1CEYT6Xk2i1LgM
-         EIVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797376242; x=1797981042;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YuOoJ3jrhHVtnrivqhB5SpM0iVg7bCpDR6z2mGuVI24=;
-        b=Mi4GNohWWd5FA98SS/5/1Ntit0VINnNWuenBxTm1RvyEThfsInlo12DjoyHagYc25S
-         tSKH9Plte7+37R8ZPoDLJqbZWRqlFnMsr8haD/tHTfI+WHfFyYbd9EdeSgnLn4Dn6mc3
-         4y4/zQgqC8TxQtWivupvo+si34ReMJ10DUE2jp+5WPFPRCIPVZ3XZdVppXlk+pkiaOsd
-         l+r6R1c/ocraouMco1YkZnSvqvkKADUYptsWIoVDMxfaNA66uVAucp2PnITP1vDUwZfa
-         blk/6TU74aRtIr5mj91lEHbjx4zRFVFIiyuk8bntBK2v73L5JsV5RU0+s1lka44V4bGa
-         vzcQ==
-X-Forwarded-Encrypted: i=1; AL+hErHYTNXoURokFUh1CPv0s7+FUIzpDHPweIkaWvF6woPW4cbliLdu6jNVtT6BTjjj94eIGoW4sB8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHqS2YIIJJ4JaTmxmObj6Wz9lFsWyHhIqmnXivKCh7hEZM67Wmk
-	EXIDLcnQJVipppR4hu7aTUtrW+jv0AxRG5ghgAWTtgmXxf2yjHgMmKz2pKw8dq5JsK8=
-X-Gm-Gg: AZFdTZeJ80rJqnP3yTgA22gWS6OXDQv5w8J8JzkwUqmYSJLy+HPm9F1p7Tj9GWqaVhP
-	6A56/uscuHiRrnUwol0eNZ23ENwXL5IRzU/bhRUmtl9GKraxNQrpxFS9M/smuDsVrfZ234VYFUN
-	sKJVY8H58N/JF5VidPAnPtImy6J9yk8JTK3p2CPnDTl6HU7DZrkL2Mlz+6zP4cd1SOSQ26NY7Fm
-	xa0RXly+9PcpCZfag6K4Gr+MOKoaCTmZbl4w2nihNfz1kSaXlfYpMjC7ZuWGUFWPs0ipu4WKEkX
-	mmxiP/eLkmKG7KLfQCPfvBybHAzsVQCWL/eTSLft1ILvzVMPaHVdaWVKRDcHPExQn9trBFqdbJD
-	DMCdIcC2igi3MWOCfbx1AFaKuVwrUeFjphVrR0QkpcX6M0sVLeVYaG0/EGtG3DZ41sHf43FPdvL
-	jgaiIChXZPubvR7cY76cGDdH4wnrSWdD9Gc7lr0yTVwtVHIApQyPy1BJpJzniXjds4kMfbhcMLy
-	kcZ3j2Jm96QXQEgRCPEqJjRkwWAWXpyYE6y6NDsawy4u5ecr7STo6lYYGjIYcRJTFPZqOqVwHjC
-	9QxvZgNjOsvds2NbmsaqVmYqwI+LvCsXK8Nmgcdoh33cLsiFCm678Qw5Gx9wg304hY31k/1F3yk
-	Jpb3/CQ==
-X-Received: by 2002:a05:6214:46a0:b0:921:5577:a429 with SMTP id 6a1803df08f44-924364b1a28mr11177726d6.6.1797376242190;
-        Tue, 15 Dec 2026 15:10:42 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355be14csm5650586d6.3.2026.12.15.15.10.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:10:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rel8tRav
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FD941F00936;
+	Tue, 15 Dec 2026 23:12:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797376332;
+	bh=q7LLkV3dHuxIsYbCKHWFcGDEpCKHgO3BrV+TeNcOwOc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Rel8tRavcxq1H8PftCstAxwQ4Gm72PGWV2Z2hSg4nL82rjes2Dztl1eIXktHI2J6X
+	 64p1fOLvxOdVF81t7QNYddzBxFcxh8d1STlOK4k7D8Dme5Oo760tHQqMNBUTmX5lIj
+	 nTTTwu7nEAgdSiW2+dZ9Dhoc5qNem1J2uRvSuxzk/t2bqoNmzMXz6BGVwAafRy91ie
+	 HYSEmBOiswPyyrKfUeQEOvwwWx8MnjPe+7+y7K9yW4aZ/MtlPDy7q8x+733UWrxGlX
+	 UQvd2fhSWSvhYHWPTYxgDDpHFSqZ6rgWwiQ83yG7FtLCWffmPoWpesbQbAei076YW9
+	 7idgm2bWThT2g==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Yaohan Li <shunsheng1218@gmail.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] drm/amdkfd: invalidate destroyed events and track all active waiters
+Date: Tue, 15 Dec 2026 18:12:10 -0500
+Message-ID: <20261215231122.4154774-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121504-operable-barrette-c420@gregkh>
+References: <2026121504-operable-barrette-c420@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,58 +60,332 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/4] mm: support PFN remap mmap actions on nommu
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
- Peter Xu <peterx@redhat.com>, 
- =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
- Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
- Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
- Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Ying Huang <huang.ying.caritas@gmail.com>, linux-mm@kvack.org, 
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-In-Reply-To: <20261215-sashiko-bug-fixups-v1-1-8973fe8293d6@kernel.org>
-References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
- <20261215-sashiko-bug-fixups-v1-1-8973fe8293d6@kernel.org>
-Date: Tue, 15 Dec 2026 18:10:41 -0500
-Message-Id: <179737624109.1830275.8748936692473404601.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-15 14:22 +0000, Lorenzo Stoakes (ARM) wrote:
-> Commit ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
-> converted /dev/mem to specify a PFN remap mmap action rather than invoking
-> remap_pfn_range() directly.
-> 
-> However, on nommu, mmap_action_prepare() and mmap_action_complete() treat
-> PFN remap actions as unsupported, issuing a warning and failing the mapping
-> with -EINVAL.
-> 
-> This is despite nommu providing remap_pfn_range(), which simply checks that
-> the address matches the PFN and sets the appropriate VMA flags.
-> 
-> As a result, mmap() of /dev/mem on nommu, which previously worked, now
-> fails.
-> 
-> Fix this by having the nommu mmap action handlers invoke remap_pfn_range()
-> and io_remap_pfn_range() for these actions.
-> 
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Fixes: ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+From: Yaohan Li <shunsheng1218@gmail.com>
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+[ Upstream commit 5935007cb10431d878b45a9406c2aae23ae1f199 ]
 
+Fix two event-destruction lifetime issues:
+
+1. RCU readers can access kfd_events after they have been destroyed.
+   Remove the event from p->event_idr first, mark ev->type with an
+   internal KFD_EVENT_TYPE_INVALID state under ev->lock, and check the
+   event type under ev->lock across the RCU signaling paths via a
+   spin_lock_event_type() helper (and in set_event_from_interrupt(),
+   returning false so partial-ID interrupts fall back to the full scan).
+
+2. ev->wq.head does not track all waiters referencing an event, because
+   waiters with satisfied conditions are never queued on ev->wq and
+   others are auto-removed when woken.  Track all active waiters on a
+   separate ev->waiters list so destroy_event() clears every stale
+   waiter->event pointer and wakes any wait_for_all task still sleeping
+   on another event.
+
+Fixes: 5273e82c5f47 ("drm/amdkfd: Improve concurrency of event handling")
+Fixes: 34d292d57973 ("drm/amdkfd: Asynchronously free events")
+Suggested-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
+Reviewed-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Felix Kuehling <felix.kuehling@amd.com>
+Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+(cherry picked from commit bc35bd39374d4bc88486f91993ea571605f5d196)
+Cc: stable@vger.kernel.org
+[ sashal: Omitted the change to kfd_signal_process_terminate_event() because that function is absent. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/gpu/drm/amd/amdkfd/kfd_events.c | 119 ++++++++++++++++--------
+ drivers/gpu/drm/amd/amdkfd/kfd_events.h |   6 +-
+ 2 files changed, 83 insertions(+), 42 deletions(-)
+
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.c b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
+index aac5bc4d13fdb..06b60b1ed2ed2 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_events.c
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.c
+@@ -39,6 +39,7 @@
+  */
+ struct kfd_event_waiter {
+ 	wait_queue_entry_t wait;
++	struct list_head event_list; /* Link on ev->waiters */
+ 	struct kfd_event *event; /* Event to wait for */
+ 	bool activated;		 /* Becomes true when event is signaled */
+ 	bool event_age_enabled;  /* set to true when last_event_age is non-zero */
+@@ -264,20 +265,31 @@ int kfd_event_init_process(struct kfd_process *p)
+ 
+ static void destroy_event(struct kfd_process *p, struct kfd_event *ev)
+ {
+-	struct kfd_event_waiter *waiter;
++	struct kfd_event_waiter *waiter, *tmp;
++	int type = ev->type;
++
++	/* Remove from IDR first so new RCU lookups skip the dying event. */
++	idr_remove(&p->event_idr, ev->event_id);
+ 
+ 	/* Wake up pending waiters. They will return failure */
+ 	spin_lock(&ev->lock);
+-	list_for_each_entry(waiter, &ev->wq.head, wait.entry)
++	WRITE_ONCE(ev->type, KFD_EVENT_TYPE_INVALID);
++	list_for_each_entry_safe(waiter, tmp, &ev->waiters, event_list) {
++		list_del_init(&waiter->event_list);
+ 		WRITE_ONCE(waiter->event, NULL);
++		/* A wait_for_all task may still be sleeping on another event. */
++		if (list_empty(&waiter->wait.entry))
++			wake_up_process(waiter->wait.private);
++	}
+ 	wake_up_all(&ev->wq);
++	list_for_each_entry_safe(waiter, tmp, &ev->wq.head, wait.entry)
++		remove_wait_queue(&ev->wq, &waiter->wait);
+ 	spin_unlock(&ev->lock);
+ 
+-	if (ev->type == KFD_EVENT_TYPE_SIGNAL ||
+-	    ev->type == KFD_EVENT_TYPE_DEBUG)
++	if (type == KFD_EVENT_TYPE_SIGNAL ||
++	    type == KFD_EVENT_TYPE_DEBUG)
+ 		p->signal_event_count--;
+ 
+-	idr_remove(&p->event_idr, ev->event_id);
+ 	kfree_rcu(ev, rcu);
+ }
+ 
+@@ -326,6 +338,18 @@ static bool event_can_be_cpu_signaled(const struct kfd_event *ev)
+ 	return ev->type == KFD_EVENT_TYPE_SIGNAL;
+ }
+ 
++static int spin_lock_event_type(struct kfd_event *ev, int type)
++{
++	if (READ_ONCE(ev->type) != type)
++		return -EINVAL;
++	spin_lock(&ev->lock);
++	if (ev->type != type) {
++		spin_unlock(&ev->lock);
++		return -EINVAL;
++	}
++	return 0;
++}
++
+ static int kfd_event_page_set(struct kfd_process *p, void *kernel_address,
+ 		       uint64_t size, uint64_t user_handle)
+ {
+@@ -408,8 +432,12 @@ int kfd_event_create(struct file *devkfd, struct kfd_process *p,
+ 		     uint64_t *event_page_offset, uint32_t *event_slot_index)
+ {
+ 	int ret = 0;
+-	struct kfd_event *ev = kzalloc(sizeof(*ev), GFP_KERNEL);
++	struct kfd_event *ev;
++
++	if ((int)event_type == KFD_EVENT_TYPE_INVALID)
++		return -EINVAL;
+ 
++	ev = kzalloc_obj(*ev);
+ 	if (!ev)
+ 		return -ENOMEM;
+ 
+@@ -419,6 +447,7 @@ int kfd_event_create(struct file *devkfd, struct kfd_process *p,
+ 
+ 	spin_lock_init(&ev->lock);
+ 	init_waitqueue_head(&ev->wq);
++	INIT_LIST_HEAD(&ev->waiters);
+ 
+ 	*event_page_offset = 0;
+ 
+@@ -483,7 +512,8 @@ int kfd_criu_restore_event(struct file *devkfd,
+ 	}
+ 	*priv_data_offset += sizeof(*ev_priv);
+ 
+-	if (ev_priv->event_id > INT_MAX) {
++	if (ev_priv->event_id > INT_MAX ||
++	    (int)ev_priv->type == KFD_EVENT_TYPE_INVALID) {
+ 		ret = -EINVAL;
+ 		goto exit;
+ 	}
+@@ -500,6 +530,7 @@ int kfd_criu_restore_event(struct file *devkfd,
+ 
+ 	spin_lock_init(&ev->lock);
+ 	init_waitqueue_head(&ev->wq);
++	INIT_LIST_HEAD(&ev->waiters);
+ 
+ 	mutex_lock(&p->event_mutex);
+ 	switch (ev->type) {
+@@ -737,15 +768,23 @@ static void acknowledge_signal(struct kfd_process *p, struct kfd_event *ev)
+ 	WRITE_ONCE(page_slots(p->signal_page)[ev->event_id], UNSIGNALED_EVENT_SLOT);
+ }
+ 
+-static void set_event_from_interrupt(struct kfd_process *p,
+-					struct kfd_event *ev)
++static bool set_event_from_interrupt(struct kfd_process *p,
++				     struct kfd_event *ev)
+ {
+-	if (ev && event_can_be_gpu_signaled(ev)) {
++	bool signaled = false;
++
++	if (!ev)
++		return false;
++
++	spin_lock(&ev->lock);
++	if (event_can_be_gpu_signaled(ev)) {
+ 		acknowledge_signal(p, ev);
+-		spin_lock(&ev->lock);
+ 		set_event(ev);
+-		spin_unlock(&ev->lock);
++		signaled = true;
+ 	}
++	spin_unlock(&ev->lock);
++
++	return signaled;
+ }
+ 
+ void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
+@@ -768,9 +807,7 @@ void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
+ 	if (valid_id_bits)
+ 		ev = lookup_signaled_event_by_partial_id(p, partial_id,
+ 							 valid_id_bits);
+-	if (ev) {
+-		set_event_from_interrupt(p, ev);
+-	} else if (p->signal_page) {
++	if (!(ev && set_event_from_interrupt(p, ev)) && p->signal_page) {
+ 		/*
+ 		 * Partial ID lookup failed. Assume that the event ID
+ 		 * in the interrupt payload was invalid and do an
+@@ -832,8 +869,10 @@ static struct kfd_event_waiter *alloc_event_waiters(uint32_t num_events)
+ 	if (!event_waiters)
+ 		return NULL;
+ 
+-	for (i = 0; i < num_events; i++)
++	for (i = 0; i < num_events; i++) {
+ 		init_wait(&event_waiters[i].wait);
++		INIT_LIST_HEAD(&event_waiters[i].event_list);
++	}
+ 
+ 	return event_waiters;
+ }
+@@ -849,6 +888,7 @@ static int init_event_waiter(struct kfd_process *p,
+ 
+ 	spin_lock(&ev->lock);
+ 	waiter->event = ev;
++	list_add_tail(&waiter->event_list, &ev->waiters);
+ 	waiter->activated = ev->signaled;
+ 	ev->signaled = ev->signaled && !ev->auto_reset;
+ 
+@@ -964,16 +1004,20 @@ static void free_waiters(uint32_t num_events, struct kfd_event_waiter *waiters,
+ {
+ 	uint32_t i;
+ 
+-	for (i = 0; i < num_events; i++)
+-		if (waiters[i].event) {
+-			spin_lock(&waiters[i].event->lock);
+-			remove_wait_queue(&waiters[i].event->wq,
+-					  &waiters[i].wait);
++	for (i = 0; i < num_events; i++) {
++		struct kfd_event *ev = waiters[i].event;
++
++		if (ev) {
++			spin_lock(&ev->lock);
++			list_del_init(&waiters[i].event_list);
++			remove_wait_queue(&ev->wq, &waiters[i].wait);
+ 			if (undo_auto_reset && waiters[i].activated &&
+-			    waiters[i].event && waiters[i].event->auto_reset)
+-				set_event(waiters[i].event);
+-			spin_unlock(&waiters[i].event->lock);
++			    ev->type != KFD_EVENT_TYPE_INVALID &&
++			    ev->auto_reset)
++				set_event(ev);
++			spin_unlock(&ev->lock);
+ 		}
++	}
+ 
+ 	kfree(waiters);
+ }
+@@ -1156,12 +1200,10 @@ static void lookup_events_by_type_and_signal(struct kfd_process *p,
+ 
+ 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
+ 	idr_for_each_entry_continue(&p->event_idr, ev, id)
+-		if (ev->type == type) {
++		if (!spin_lock_event_type(ev, type)) {
+ 			send_signal = false;
+-			dev_dbg(kfd_device,
+-					"Event found: id %X type %d",
+-					ev->event_id, ev->type);
+-			spin_lock(&ev->lock);
++			dev_dbg(kfd_device, "Event found: id %X type %d",
++				ev->event_id, ev->type);
+ 			set_event(ev);
+ 			if (ev->type == KFD_EVENT_TYPE_MEMORY && ev_data)
+ 				ev->memory_exception_data = *ev_data;
+@@ -1268,10 +1310,9 @@ void kfd_signal_vm_fault_event(struct kfd_process_device *pdd,
+ 
+ 	id = KFD_FIRST_NONSIGNAL_EVENT_ID;
+ 	idr_for_each_entry_continue(&p->event_idr, ev, id)
+-		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
+-			spin_lock(&ev->lock);
++		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
+ 			ev->memory_exception_data = data ? *data :
+-							memory_exception_data;
++						memory_exception_data;
+ 			set_event(ev);
+ 			spin_unlock(&ev->lock);
+ 		}
+@@ -1341,16 +1382,14 @@ void kfd_signal_reset_event(struct kfd_node *dev)
+ 
+ 		id = KFD_FIRST_NONSIGNAL_EVENT_ID;
+ 		idr_for_each_entry_continue(&p->event_idr, ev, id) {
+-			if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
+-				spin_lock(&ev->lock);
++			if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_HW_EXCEPTION)) {
+ 				ev->hw_exception_data = hw_exception_data;
+ 				ev->hw_exception_data.gpu_id = user_gpu_id;
+ 				set_event(ev);
+ 				spin_unlock(&ev->lock);
+ 			}
+-			if (ev->type == KFD_EVENT_TYPE_MEMORY &&
+-			    reset_cause == KFD_HW_EXCEPTION_ECC) {
+-				spin_lock(&ev->lock);
++			if (reset_cause == KFD_HW_EXCEPTION_ECC &&
++			    !spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
+ 				ev->memory_exception_data = memory_exception_data;
+ 				ev->memory_exception_data.gpu_id = user_gpu_id;
+ 				set_event(ev);
+@@ -1397,15 +1436,13 @@ void kfd_signal_poison_consumed_event(struct kfd_node *dev, u32 pasid)
+ 	rcu_read_lock();
+ 
+ 	idr_for_each_entry_continue(&p->event_idr, ev, id) {
+-		if (ev->type == KFD_EVENT_TYPE_HW_EXCEPTION) {
+-			spin_lock(&ev->lock);
++		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_HW_EXCEPTION)) {
+ 			ev->hw_exception_data = hw_exception_data;
+ 			set_event(ev);
+ 			spin_unlock(&ev->lock);
+ 		}
+ 
+-		if (ev->type == KFD_EVENT_TYPE_MEMORY) {
+-			spin_lock(&ev->lock);
++		if (!spin_lock_event_type(ev, KFD_EVENT_TYPE_MEMORY)) {
+ 			ev->memory_exception_data = memory_exception_data;
+ 			set_event(ev);
+ 			spin_unlock(&ev->lock);
+diff --git a/drivers/gpu/drm/amd/amdkfd/kfd_events.h b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
+index 52ccfd397c2b3..6f0f7f28a68ca 100644
+--- a/drivers/gpu/drm/amd/amdkfd/kfd_events.h
++++ b/drivers/gpu/drm/amd/amdkfd/kfd_events.h
+@@ -61,7 +61,8 @@ struct kfd_event {
+ 	int type;
+ 
+ 	spinlock_t lock;
+-	wait_queue_head_t wq; /* List of event waiters. */
++	wait_queue_head_t wq; /* List of sleeping event waiters. */
++	struct list_head waiters; /* All active waiters referencing ev. */
+ 
+ 	/* Only for signal events. */
+ 	uint64_t __user *user_signal_address;
+@@ -84,6 +85,9 @@ struct kfd_event {
+ #define KFD_EVENT_TYPE_DEBUG 5
+ #define KFD_EVENT_TYPE_MEMORY 8
+ 
++/* Internal state for events being torn down */
++#define KFD_EVENT_TYPE_INVALID (-1)
++
+ extern void kfd_signal_event_interrupt(u32 pasid, uint32_t partial_id,
+ 				       uint32_t valid_id_bits);
+ 
 -- 
-Gregory Price (Meta) <gourry@gourry.net>
+2.53.0
+
