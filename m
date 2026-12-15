@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366490;
-	b=G2pIHApcuqKuBp1/iu/rdgCNT3QTQdRFTLyfTPGjs/IdxRy+RiBqK9EYlZZj0utXJJda
-	 mQkqLflsFx1xLd5ERsdPmzSmBDZaR3n+dn+2/gMAHu0ryR5ZD5Q2z1IRWrZhkjHNxkoTN
-	 bufUysAkgPiqp3I4cUDNUQ57aF2BrnEDxc6eu64yJVfdFOKSLUCkCP6+J0bDl9lhNrQz5
-	 DrFAnl8/VJ86g89CzOtFNwyCN4yaFxuOANu8py2HhxN4pPKjN4yns6g6AGRwClI6LUY60
-	 t/Im0ZsYzm1klOSKWHv5dWQ6NnrlcLE2ZN3MCtiNAd3xSD1s56u3tTKpmvjjlWEj5bg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366490;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VNHGmu1H3eaBn1L9wwXy1DSOaidCR4rZO81oTABPc+E=;
-	b=ql8+vGNrhqZkOrz/909Jl+9b01IAlC1I45zNIbU4imDOCZc+fq8pnY4NcUClVIojf20p
-	 Jwv4kZM41crzQNzdYu92t67sT6YukUBqlbxe+OIvAsxshAEnk2+UggUNE14bszQQOgYoM
-	 MazJw9e7QcD043NloTSSjEEMu8kzsnOM5EdlpQgkNRotprgVLZK2jOeovRWbCYFEtTYjB
-	 aFH8pIm2xj+75mYh8eCj/mNWHMOg4lTh/rAxspsd8N4pO9hTcTi6M4zIt5v8+TwX2znlZ
-	 RfkgczsVFcYYVFg04M286cBxQrSzT7AiAWkBn5E0t2cslWfoeimfQbLToulUmhilsqg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e90RYeMh;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797366582;
+	b=zoHKAZFt0Ytb08P/9qebSejqEWX1Z7l9NnMzY0Yq3YvUc3Xhz//FDHjS4xHkAM7zkfvI
+	 JPvHU3luvlMja4L+IQK6pptaokMpt+yhHZ7qQ5p/5Fpa7+cSVKTraQQMj1u/v19JfqQ/4
+	 3NBjMJurVlcZf+AsKG8vOelfE8HS1Qg5dNTjft+nwQXnG2gAYXcb6xhRI41yWKsZOdIXs
+	 hCanYSSBygxCkvhEcyjXk6yZDGg2UpkAOxRoQT78owdq+eY6Pk2v+5D5yi1kmFGj8dmPt
+	 cOEoRNe2GGNohtcp6KXT/IWEhaYrwuia4H/Ji0E0FguzNZ7c1h8yQ8/CPoDMT2ixiyw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366582;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cl8ywFWVqRvjVFhMkmcVZRfnCXQypPPUHkSjQTQ4xpk=;
+	b=NU2nQMmxN6FyA6FjTbE8Mqo+hpOkuj9KtuIdIxo7jsZ9WwzL1oKDs/U7cfvJTQfDgj2E
+	 snM3dZ64/0NgX5zhVPiewlFAAOFT2tXlysTN/esW6Dj96+NtWOCOMMG9yrA26IlaDG4+y
+	 Zv+M+lx3DTqYXYOl+6a/kBvyE01A5eP66nnZVrG4VFRmv9S50jSzMDdVUWUOlJonUqEUG
+	 pPzH+od7eNCw1zVfJrpFtibr0tP8Jqhpi0UTFSRVmWmE7kJB61t3Em/pBRJaSv5yIXBv8
+	 ZUiox/tN+pzWQIkhurW72/2e22aEsg/fyLM/l+FGBzC2vPErPJjZERqD5A/c3mTEslA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSWkDXaZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B81606A329
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:28:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E018B606A31D;
+	Tue, 15 Dec 2026 20:29:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e90RYeMh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16E561F0156B;
-	Tue, 15 Dec 2026 20:28:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSWkDXaZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797366581;
+	b=EB0RirlCeaFASv+FfQu0EaavxYRVVytQiWcltqR+iZpzxBS1V4X+pBS2GDz0y8s0ITrf
+	 L+5+b7RXDWkQ6RWX1rTe9gYUrTdtzuDSI/u0D4Fpch/y5pRBSkfOExRIpeOxpAef5woN/
+	 EBo98CZ2r42j5bvH00gq9qXH1IaEj9eCOuPFa1mtR4cklwfnrGkEacl/LUznsaIdI8aVW
+	 HHowDN6bpvJ0XpApy4wjGH9ZUco3AS/1r0qlUKswiRFYgGRBPU9yIgoaT8DTwdziGBdtI
+	 TqhMPezdk/Z4EJ+uT5rJlaWtp3KluEfKgZE40N/LTktNSLVrzZsf3MPYYLB9Hfqw5WQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797366581;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cl8ywFWVqRvjVFhMkmcVZRfnCXQypPPUHkSjQTQ4xpk=;
+	b=ERyloCnWtUzscEQUHIN83N4OtTFbb0gEqCNvnQybORCPKES+USDyEVPhg+BZeMCCilbr
+	 DQzJi3S3lCxipHY/yIrl8vvP4+GHEfYW8/iPmht0EbIUl+hEbv8y+SW9UEFepn5+iV19k
+	 0cZjiOBg0o+QUOQtxOfnjJ1cIbfCiprfv42QBHbij2maEcYuZPaQsRHNL47BkZFH1tYfQ
+	 oGMQPLVh1FTX4FwmcPpCQd93UoA7dJWMbnS1eh+Nd4oYXZJfE0CHR1qlmM6aFuRIF/VbB
+	 Y8KnDppUYCPXHnX/v7tn/HmeKpkPJqpC3mdcJ2eWZYpyoOg9R+Vh9SE9SQIlg1zG8og==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 224771F01565;
+	Tue, 15 Dec 2026 20:29:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797366489;
-	bh=VNHGmu1H3eaBn1L9wwXy1DSOaidCR4rZO81oTABPc+E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=e90RYeMhrbKKkplgE6la/p+pZp9ENesPtvX3WQ2H0GXB10Ky9jl333NIEwEUqlCiF
-	 ODR1KNobbu3KYYL4FQvJNAPPjXuCurMinZl/7FVkUrsBlYoY91m54kvNI4o4wD4dHm
-	 FgzsUtNpDRNiUVW9TJSlPbV0qaB10k3oBlmsnrsv5PWFG72cN/Z0r7hzEDCi9OXdIv
-	 1JqxjY9GKW0hElViEb7k/7UgggKjPZKcfmBchEzQUj1c6mCC9fOFN0bRt4bqYufEpL
-	 6ZXetP1YagFuL+9uZZu/OXl4EgXwj7rJgv5qdbGUQLCyQBX4E1wSLjBo9u1BuFBiFm
-	 Y7E7D3Sw+Qcxg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] wifi: iwlwifi: mvm: don't send LARI_CONFIG_CHANGE to old FW
-Date: Tue, 15 Dec 2026 15:28:08 -0500
-Message-ID: <20261215202747.2042250-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121510-semicolon-tyke-dfcb@gregkh>
-References: <2026121510-semicolon-tyke-dfcb@gregkh>
+	s=k20260515; t=1797366581;
+	bh=cl8ywFWVqRvjVFhMkmcVZRfnCXQypPPUHkSjQTQ4xpk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=fSWkDXaZamoxv7JYQ24UEY3kUrV6f9xDyj/gFB6I/i38Ahj5oV3IEZVh7M0R74d/4
+	 eFSo2IzYO2k78shdGlPslH7ZPtT3AmbdmD4iv6fsmhky3uw0ARg8n6dnmCmoGUb+Qc
+	 85Ls/O5Nc7azik8PbPboGdzUlp2U+lOX7UA4y7f218LdypyGS1vKIgQg/n1CXDoicF
+	 iBgGqsM5Slg5eN2xQJHjFWS+IGSS5WYq/QtqcD+hRCp5pRDu+F+08+pv5Oyyplp/oq
+	 SbIgjqFNwIjdZ+qYs1P2NN16WuU0UFJBD+VjxL54oR+dvAE+K1nA3lfNpTWq8hZAli
+	 dwCQX2JVvZsXg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9012554335;
+	Tue, 15 Dec 2026 20:29:40 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 14:29:41 -0600
+Subject: [PATCH] drm/radeon: Bound the IB size of non-VM command
+ submissions
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,43 +83,81 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-kbug-l2846-2-v1-1-c5fb026c7e34@gmail.com>
+X-B4-Tracking: v=1; b=H4sIADSjIWsC/yXMQQqDMBBA0avIrB1oBo1Dr1JcNHHUqWJLokUQ7
+ 27U5Vv8v0GUoBLhmW0Q5K9Rv1OCyTPw/XvqBLVJBnqQNWRKHNzS4UhcWCQUJ9xaZuLKQ0p+QVp
+ dr92rvh0X9xE/nw/Y9wNzmIszcAAAAA==
+X-Change-ID: 20261215-kbug-l2846-2-ebe8f688287c
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797366580; l=1756;
+ i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
+ bh=2GATG+EQfcVNh9uUwYVn6a+Q1XLL5Yz/5rbnBlvNJOU=;
+ b=w6rqnSMI25uZpSM4+SDZnhcEhZf8oRP1Y+GcqWnF1iV2ca8Ghewiz3dcsxqXy5/4fNt8YbBAO
+ 8C0yFOsST8dA5M7LrjV4sVth+FTYxTuRN+uD01j/TkN1qgRXwku2Cdd
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
+ auth_id=1816
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+From: Zijie Zhao <zzjas98@gmail.com>
 
-[ Upstream commit b1d515352b88395fa7401468e1a60087d55359ff ]
+radeon_cs_ib_fill() only limits the IB length for VM submissions since
+the non-VM check was dropped. Without it, length_dw * 4 can wrap and
+radeon_ib_get() returns an IB smaller than length_dw, so the command
+stream checker reads and patches memory past its end.
 
-Lari is not supported by 7260. The firmware doesn't understand this
-command and crashes with BAD_COMMAND.
-Devices 7260 / 3160 and 7265 that use -17.ucode are affected.
-Don't sent it to firmwares that are too old to support this command.
+Reject IBs larger than the IB pool. They could never be allocated, so
+no valid submission is affected.
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222030
+Found by a static analysis tool.
+
+Fixes: 28a326c592e3 ("drm/radeon: fixup locking inversion between, mmap_sem and reservations")
 Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Link: https://patch.msgid.link/20260930122439.a23d894e48dc.I245ab48bfddddf51e5f2bd4dad7fb316f27b93f5@changeid
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-[ sashal: Adjusted context in iwl_mvm_lari_cfg() for the missing LARI_CONFIG_EXTENSION block. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
 ---
- drivers/net/wireless/intel/iwlwifi/mvm/fw.c | 3 +++
- 1 file changed, 3 insertions(+)
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-diff --git a/drivers/net/wireless/intel/iwlwifi/mvm/fw.c b/drivers/net/wireless/intel/iwlwifi/mvm/fw.c
-index 4706df3ae81bb..fc89c93375215 100644
---- a/drivers/net/wireless/intel/iwlwifi/mvm/fw.c
-+++ b/drivers/net/wireless/intel/iwlwifi/mvm/fw.c
-@@ -1162,6 +1162,9 @@ static void iwl_mvm_lari_cfg(struct iwl_mvm *mvm)
- 	u32 value;
- 	struct iwl_lari_config_change_cmd_v6 cmd = {};
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/gpu/drm/radeon/radeon_cs.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/gpu/drm/radeon/radeon_cs.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/gpu/drm/radeon/radeon_cs.c b/drivers/gpu/drm/radeon/radeon_cs.c
+index 2b3a2e3377ff..04f88bc7e291 100644
+--- a/drivers/gpu/drm/radeon/radeon_cs.c
++++ b/drivers/gpu/drm/radeon/radeon_cs.c
+@@ -655,6 +655,10 @@ static int radeon_cs_ib_fill(struct radeon_device *rdev, struct radeon_cs_parser
+ 		}
+ 	}
+ 	ib_chunk = parser->chunk_ib;
++	if (ib_chunk->length_dw > RADEON_IB_POOL_SIZE * 64 * 1024 / 4) {
++		DRM_ERROR("cs IB too big: %u\n", ib_chunk->length_dw);
++		return -EINVAL;
++	}
  
-+	if (mvm->fw->ucode_ver < 26)
-+		return;
-+
- 	cmd.config_bitmap = iwl_acpi_get_lari_config_bitmap(&mvm->fwrt);
- 
- 	ret = iwl_acpi_get_dsm_u32(mvm->fwrt.dev, 0, DSM_FUNC_11AX_ENABLEMENT,
--- 
-2.53.0
+ 	r =  radeon_ib_get(rdev, parser->ring, &parser->ib,
+ 			   vm, ib_chunk->length_dw * 4);
+
+---
+base-commit: 9d51c9ed1cd033a1aa7318dee554635ca4a6661e
+change-id: 20261215-kbug-l2846-2-ebe8f688287c
+
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
+
 
