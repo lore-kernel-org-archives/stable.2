@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340946;
-	b=MfEauP6f+Lofp5SADAoUxPoGa9+vwjh04fJV5HoCxWGWcn++2T4F7xA6edHqzHDLBqKu
-	 UiHPG1dF6yuIuvQtmQ5SnR5tUDiLaMis5vM+a1ZePBIovF7Ytjc3P6RMIYibKjNE73WVW
-	 EyQgcICjN7VE+KqPe7Gv0JAl8MX1iEwbnal0+bAR4aOSl2+VEaDSF+AtRqQAXnk+zwBhr
-	 fxiI6iD2sZu4jJb8wcYcnhxnzeArGRvmC2fTFsbFmqxElU9ppZlD/7KUJSMbmz98A+Ycr
-	 cyvZo+0k6ZVp8dZZTHWEEipE1NGySH1OMlPufJaGaesGQ0/o0DTiDkIz+GnMjc0grkQ==
+	t=1797340949;
+	b=oV6Fop8uXMtgl9h+w++8h482kteD0RS1XgTaCUAQuxhsntTsvIO/LVpxyf4C8fF7yVgI
+	 IQfKmSgCriulIH+lrCOhdXWpz8LGaHfsAX28/5U512REJbDRreLL66w5gjMjZhB2uK+bR
+	 WI8FpZGUk8lcUyJBHyNnlZM5etq/tL2681jwvYV/pF2r8Kz+LbjQm2nny+5fwNgOGLUTy
+	 j+aoByUXxoSpacSMMlM/T1nEU+VWqlLVksJ25yqVW1If40dy7Ata/IWQTdJNjIxvsVUId
+	 rqpK24P0f224d+IIjWbJnezvb1B9rO/dFIutRlFwYRM6j4FXI0uzyMkL2x5epm4q17w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340949;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vcFt2VMYmu6JDQD7SIdkMfg2cmxAU2dmFg5soPZUDZU=;
-	b=3KFx6SXjY34SCdeP4VqhkfaILFKD4mI4jGvkPBcrEJhvgmay+hzM4LMk+wLmzLSBF5sr
-	 JSmQMidlyJMo7vYaD4Romz0ClVPQaExDJOaLgaQOyqBtVIxaIYiKAUUr60nT/Pf0K2TvX
-	 LBP0AA9W9sQ82xyNbV71EIQAgk52GuYRKfICHreQjfDxBZ0UZxeqK2wl7qBy4Tj4q3daP
-	 CpDKa+EyQhuOHwHzno8O3koXUi/BNAh5MIt+Yj19s0FW22z++luPN9oMvGP/DCVFjSB+m
-	 21+84r5RsuDsBOsI5N6NG2g7XYzLmchYq/n4ENXrGO5piOV7CUgcC9R17lySTBKNWSQ==
+	bh=9YogsplwTRJl4MPFJ7V6UXeNrp3heKM1QE63qgY5uao=;
+	b=zOGI0jv/4KEoJp67TAhPpaG/sA8zZRfZYJ0xWbhJ0RJnFHNwfiJ1n/LVNAD2CO7ApRCi
+	 aITp+nfQhHBcGTNxglS5gz52iNgrygL2PzktGxtPVVh8uy9oAIj16GjS9B1tp71geKLsU
+	 cxqP+PO1eH/9lj6q5Lcxmve9P2qYUXpDESWi1QMA6rlUtNj253mP1uRG6zJAGu2KfZvEH
+	 R5wXXG5XSUE2Z/MyEu3LA9rSOWnMQttLpZIKvWB5MPWYtCFBMEWirpF3FIHcT2xKlipdR
+	 Ns1x+6CwTWchJLVAwKz5qOjlvEEPZ7dkjT+mrzKnKw8D39DKs8rtWbjoy84QIcGzCMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fQ5CF8u+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0mARhbbR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75DB4606A326
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:22:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47DB2606A31F
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fQ5CF8u+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB9DE1F0156B;
-	Tue, 15 Dec 2026 13:22:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0mARhbbR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A61B1F01564;
+	Tue, 15 Dec 2026 13:22:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340946;
-	bh=vcFt2VMYmu6JDQD7SIdkMfg2cmxAU2dmFg5soPZUDZU=;
+	s=korg; t=1797340949;
+	bh=9YogsplwTRJl4MPFJ7V6UXeNrp3heKM1QE63qgY5uao=;
 	h=Subject:To:Cc:From:Date;
-	b=fQ5CF8u+sjba0bZN2SxRe4yc41ABsY7teDo0UkCSdtN6gJPc2JYX4YtxjVpel8Uaq
-	 RS1/XSZgwmQrtpIIv154ChIfCkJYMit/oUrUVzs6PfXhGQ9xo/yrwykJfiyobO1uEP
-	 bSKW3czjqFdHSP2nbCPEHRNoAkDM8qh2gPw78Bu4=
-Subject: FAILED: patch "[PATCH] can: bcm: do not remove the procfs entry in bcm_notify()" failed to apply to 6.6-stable tree
+	b=0mARhbbRExmB4MlnMLn5hHUJTTobeOO/xyteUIzQVfAIl7st99MFNdhHwxAA9ne7z
+	 IGKxJUouLUQA6JxJJO3m+U1G2oN7wsv+fOKWiksy7F5hUvKTYEY6qfNrxDB5rRwImS
+	 J7dInSPYwsSjm/4fPb6f3x0PO82JxcLKSD9sQXHI=
+Subject: FAILED: patch "[PATCH] can: bcm: do not remove the procfs entry in bcm_notify()" failed to apply to 6.12-stable tree
 To: socketcan@hartkopp.net,mkl@pengutronix.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 14:15:41 +0100
-Message-ID: <2026121541-margin-gravity-cd49@gregkh>
+Message-ID: <2026121541-buffer-jawline-96d2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 2caf66eca1bcbe77e47cd52e183bc65c25fa93b7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121541-margin-gravity-cd49@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121541-buffer-jawline-96d2@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
