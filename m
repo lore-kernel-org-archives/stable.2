@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340361;
-	b=1QFtkERnmrRFTgphyiDTIrp5Dz8YSinW6DKDLmmVcfSBBm72Zow6gHm9i8TU8scw0xpT
-	 khZHw9gEfHJItTTZXKbm56PKI3wQp1WE/UJTlJSfwW56iytfxJhEySDxqPTQ1s0T02akz
-	 MB7FiYuJVNXeTogyupylH9Z0H2QGtb54mQASm9uwZKoASeF9oVUmnq3pl8eunqQRC6FjW
-	 +wCpW3RICqXTX4CjiEctqV560QucNHbBxPVFeu8VluDg3YJBAPbwK++6cu+75DBSaUKRf
-	 XRZ1Cixqe8byOXGDTVV0jWaUM4uhjQ3c/v7HDlOOyMUo/L4sfdv7EO4uZNADtqPRssg==
+	t=1797340364;
+	b=u6hHBwY2VIMBdvQ16iy5Av7hIZuE5X1QAJ+xBSWEYu6YX85m4bzdkz7VOyOZSDhorBMY
+	 +gXcFgJ0qkW9UsFbaZZWKy/RsHyGFnoWYk5oFN43cS7tX3m6lRLIrpNewSP7DeOTik/F4
+	 qu6kO5PPFGanwjRA1vezJpEIo1TkMC7YT0XIJbRkloBXdNEBIwS9khxQr0s12wD09oR5D
+	 XemO4YGIS7GFj/081KYxnClOfJ0DLzawtzqH93H9T2PPwco23o5ye/2yh/1cHKKdkNx08
+	 0fndjM/LW3X07Rd3NXdE9te5SWZiHhdg4VDGlta/T0sLQOzw3/+xoY9F9xBFs4NK+Kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340364;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=vlqRKsorkWSH2Eroc8RjVUCssnh2f/hWLuuTIWjImS4=;
-	b=NjyGdKx0FoI/ncrHZd9U0L9qdDtiH+wOUENb3mHY9AYw5qV6rOVxgWZNqx17vXY4q1Fa
-	 KkGiwwNbjKzVA4aBbPMe2qEYmgwv5lkICCdjviBSIaEkCp2+ImTc9x6etkrY1ArnGNOml
-	 c8xoUv2vQZMZuu7hZkmMJcGMoNYf2Um1WhNmmVcWa2UHFKaiPxIrFT+ZrLEj9JdE0+Z49
-	 MZAZ5wNyUzPhJ4iFxUr/yZAPf15hSDnc2GIQgRKFx4ScxmAk6FGI7DALDq+50Te8+ej/R
-	 qKNwdx2O++/KaqyrsyHtSXfT8jH+yHqPSaw8fbx5/8Q1pISfFNxTCu7sm+shfhtv0Mg==
+	bh=OARgG4jbAJ16wBilQ1/tTAKJcr+V6noRgYYRI4aShv8=;
+	b=vwDEFm36FzSEbJp++80v1FxJcb0viIy0gbwvFT5uo42Z4lMnQ648jXSYlnO1o1duJy2X
+	 b1XEDr9+z4fptMoVHYxtc60MAU5RY2daG+OEXiTe6xaT9a7ueUmJvblMOtqKq+apSn6YZ
+	 TeXvOKr4JtG8pPSAFrxQ1OjIEA+IRuZzAC1UrlSrRp4eEQqBMIA6AcNRbn1wm/U88wmAl
+	 UGJFnMIKuUFx3bJWDi4auq+2mm88bcsy1y4PcEsOC95ij2ZcgdqUz5xxti1ujCJ37htOF
+	 uqqHiYD6QutWEEAsdqxJQaN1dHfY4XN4g0tDXh9I2U91k2heQd53h3awCTAXwZFdwRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fWwSPlnX;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x68tSaqB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E53606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADCA4606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 13:12:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fWwSPlnX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CDC11F01564;
-	Tue, 15 Dec 2026 13:12:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x68tSaqB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E93D61F00936;
+	Tue, 15 Dec 2026 13:12:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797340361;
-	bh=vlqRKsorkWSH2Eroc8RjVUCssnh2f/hWLuuTIWjImS4=;
+	s=korg; t=1797340364;
+	bh=OARgG4jbAJ16wBilQ1/tTAKJcr+V6noRgYYRI4aShv8=;
 	h=Subject:To:Cc:From:Date;
-	b=fWwSPlnX/Oo9CX8XEDzoiRNpsTcpQFCxTtJQ9ir4G8AYWYY+wDR148zClEzyxnClP
-	 IeL6zUYJ/EieYRSebMYh+NLir9YX2P4ISMxKv/IZs3jLPbrqsg1PgwJXteo47tqbJR
-	 qr40qr1pwfsvg3jYVHcv6Otwasl/A596uT8SIV00=
-Subject: FAILED: patch "[PATCH] sched_ext: Fix unbounded format string reads in the bstr" failed to apply to 6.18-stable tree
+	b=x68tSaqBeXGkVcPt6lqe66/5p3bZObnhhEgk8XIrQI2PUXx36i+V+ZanbV/tAOIN+
+	 WO51C9jpyezl/UaPryo4bOq/pzpyMZN1YEHMqQTpegLFLBipu2OWWlHw8tCGs+XAz0
+	 FlEAFOK6u65F+xmm9urF+SB5rq1cnII58bItfWv8=
+Subject: FAILED: patch "[PATCH] sched_ext: Fix unbounded format string reads in the bstr" failed to apply to 6.12-stable tree
 To: arighi@nvidia.com,maghasi@disroot.org,tj@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 14:03:34 +0100
-Message-ID: <2026121534-clubbing-fritter-62c4@gregkh>
+Date: Tue, 15 Dec 2026 14:03:35 +0100
+Message-ID: <2026121535-dictator-override-6460@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x b2b011d3d9cd7e01308ba8fa5775dcd1f2f11f70
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121534-clubbing-fritter-62c4@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121535-dictator-override-6460@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
