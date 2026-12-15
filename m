@@ -1,75 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326015;
-	b=iKqMhRpZ+cTtfj//HSGCgWw8S5DIv1PWQzCRonQCDjp3p2dF0DrzVy7YXJSJDSSiQBdd
-	 zD56au6FdXKzOMzg5A+lLAO+nsSQ5KPA+Sel9yPTaxcFGCzSjzPN3EAskzasghUHoVqZ5
-	 RmY1XWWwU06snUqkn5ZIOaVKbPzuhl+0snRg/cdpwiSuy7jLygCNcxj68jjHnb2c9J8/r
-	 vgpB48LIH2/O+auwkrbqZ7dDIrPMa9QD0Z+zICvC15xOAnZvR4zaHYM8ko77zBNgc3HlL
-	 phXuqFiWfhOqo5Tu6qlFHcghv/DDlut+0ucceJr7MUNv8DVqfCy6M5EE5GM6u5FuVJw==
+	t=1797326205;
+	b=lal1HT6FwiE+WgW3ysszEpuMJHUuovWMeAOa/lemGB/K91pgcfITwnR9E8z6SX820ZTX
+	 TWrv41M+QmWRUApb87sAOJbTrowShHStPZrY8Z4k9Epvfho1upHUmeaIWlCeuQy9eMDXY
+	 MnO7VjMWAmpZYx+/41Ff+A+RAMBoykteVrJdXbkHK7Wc1UyASe4hCbc5gmPQ3kBnwnZaT
+	 9KtK03jPPdWtmq/W37K989ptoUOG4BtemLepStANw9ul2Uff6IOUCVJ0M/orYieOozjkB
+	 O1LCf6oR1/RKrTcEFeZOBYOSR1Y1Vfs5Tsej/NB/ipkAUeHEQDl7B+x9KK3TJyM4/AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326015;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=jZyaaAXV3ZKZ3+cLUzenWUCukjJC9ZnM2UQOdc20mHs=;
-	b=EtW76ZW4h5/8Wa94AaC6+SjA1iEYz4x8I2tB1P9+GeP/y6nRe1FikKBNt9BB+8Hdyhg5
-	 0TsoBJyZXc+a9FqoCOlVU98fgUb7LzrwfDHhWAr7zgVbJa3s9V43oRR7sKydUQPDTKp9Y
-	 XdHjgy7EHiSGhxxgEezALFY/O0MIc71xF4ZBg9E1SMrroLHBnYMd1nQ524vJthfKxueNl
-	 v2tXI5BzbpfkYk402KLCkDpqsakQZs+liIZQrq9xnRj4Z9hWjEc23oDL4boeLkrrFwr7r
-	 xgcZL/9OEonHeHzay+CwKWwM0u7kNXwFvB7GFfFxJEP9pDHfO4axKfkQCzqY7nbraJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326205;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=A/jeLYuDi4oWRuzBxEJXIuCwrJWfJFdDJg4/fKoZmkk=;
+	b=Uyp44KO/uzpoQrcNtebuziES6lwqD0H3hj2mbj5LjzsEdtRuF4owPlq9g+bliD64d6Yn
+	 suQf5suWEFQJdLHvSeDwBwvLc0OJXb7X9T6CBElO2h6N0UXQ4H5Bj3AqOIATxc+2GCVeZ
+	 cinNntq4tRqA8tjgmF9yddlq3tmUj+Q+yzamCZ+bAAFmAZqyNON8E3Gl8+imBci7wVE8F
+	 tiNV2JjkgtoNsxm12sqGckfwKjAuY+d0n1I004egCCfzzOxdzJRx4QtfiLbaP6+Hi//27
+	 6qqHRaIfUQ6b/CXqNKGKbrV4BbFzPhezkkioNQEa3NuBa9cu4l23SUgahjQfif91b1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=umb5Gt5P;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=26PKvMYW;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sv191Wjb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5886606A69A;
-	Tue, 15 Dec 2026 09:13:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5886606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE35606A33B;
+	Tue, 15 Dec 2026 09:16:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=umb5Gt5P;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=26PKvMYW
-Date: Tue, 15 Dec 2026 09:13:28 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797326008;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jZyaaAXV3ZKZ3+cLUzenWUCukjJC9ZnM2UQOdc20mHs=;
-	b=umb5Gt5PIEVSdCXhrsaU/ApQSLt8v0MwS10hhuFm+UHsoIylIfODx0kWikhUuKQFpjCSwa
-	TrvHlOPhy8G8Hhf4igGRRrygJ5Rj/LQDYItQLieFDoEh6l9nlrD0Twfuhao3O5lEZHH1Nz
-	KHMaUH0zaPrFQif7ApWzDKYY5Azhsjis68JMQFQiKYPZN+bBBUOkSo079uPBhKmgmFqVuu
-	7guNRHKT714yAgz0ifFJZOelelWnqVIaeE5TflxllSIWNDmNEivdvJEjRiWZMCIr7CZFyJ
-	wH6hpyDNGO8geAAUK3DLmQ1U4yc19mJEla2sSJezIp2dORLTZZSyORGqth6FWg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797326008;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jZyaaAXV3ZKZ3+cLUzenWUCukjJC9ZnM2UQOdc20mHs=;
-	b=26PKvMYWo89GM3GHBpC8AZXzQmsm69KZWNboAhZzWlznWhD/tHWT3T0WkwIJCWY4vSsfd9
-	83Zl0J7sNCl2N8DA==
-From: "tip-bot2 for Ian Rogers" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: perf/urgent] perf/core: Fix stuck rotate_disable on fork()
- inheritance error
-Cc: Ian Rogers <irogers@google.com>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>, stable@vger.kernel.org,
- x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261214143451.3517877-1-irogers@google.com>
-References: <20261214143451.3517877-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sv191Wjb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C889C1F00936;
+	Tue, 15 Dec 2026 09:16:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797326205;
+	bh=A/jeLYuDi4oWRuzBxEJXIuCwrJWfJFdDJg4/fKoZmkk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Sv191WjbRwrxOPcyn7GcbmJRd+ISx+jwWdH1mHtdC5q3d824TZDFdZ6BRPXDpHM5f
+	 1D4PWmwVrBNcnzJXqeFzxlmYPxYtabNU/+hqoPEdvyGMPP3nnEXW+mj3+kQq3W62Uz
+	 UFQDeKQ/btmkvhO2DUSSooMi7XWiakFTrsbcJOooJP0d+REMrzZf48RlUVZexAwf0u
+	 wugpewHjsRxcFNmiccUkyLST00wu0oeb7KDzBrQFo668vwFOVZduLW1O/csf5gMcit
+	 yOwkKg5MZ7OsUw4jSrlAxH9QC4vZqk1K5peY2PySFfBxyeMwaKis5nLVsV1CAlOxdj
+	 naPEgjWcoMz7w==
+Subject:
+ Re: [PATCH net v4] net: atlantic: quiesce queue wakeups before stopping TX
+From: netdev-bot+sashiko@kernel.org
+To: hanson.wang@ugreen.com
+Cc: netdev@vger.kernel.org, sukhdeeps@marvell.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ stable@vger.kernel.org
+Date: Tue, 15 Dec 2026 09:16:44 +0000
+Message-ID: <179732620436.3136.4652953804770139672@kernel.org>
+In-Reply-To: <20261211085922.1100692-1-hanson.wang@ugreen.com>
+References: <20261211085922.1100692-1-hanson.wang@ugreen.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,65 +63,233 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179732600815.3375513.6174495137724048324.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
 
-The following commit has been merged into the perf/urgent branch of tip:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Commit-ID:     89c272030b677ec2ce0c61030f825ef92312ab4a
-Gitweb:        https://git.kernel.org/tip/89c272030b677ec2ce0c61030f825ef9231=
-2ab4a
-Author:        Ian Rogers <irogers@google.com>
-AuthorDate:    Mon, 14 Dec 2026 06:34:51 -08:00
-Committer:     Peter Zijlstra <peterz@infradead.org>
-CommitterDate: Tue, 15 Dec 2026 09:09:02 +01:00
+Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
 
-perf/core: Fix stuck rotate_disable on fork() inheritance error
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Before iterating parent_ctx->flexible_groups in
-perf_event_init_context(), parent_ctx->rotate_disable is set to 1 so
-rotate_ctx() will not modify the flexible_groups tree from interrupt
-context while sleeping allocations run in inherit_task_group().
+- [Medium] The patch moves netif_tx_disable() in aq_nic_stop()
+  (drivers/net/ethernet/aquantia/atlantic/aq_nic.c) to after…
 
-If inherit_task_group() returns an error while iterating
-flexible_groups, jumping directly to out_unlock skips resetting
-parent_ctx->rotate_disable to 0. Because the parent task survives the
-failed fork(), rotate_ctx() permanently returns early for parent_ctx
-until a subsequent fork() succeeds, starving overcommitted flexible
-events on the parent while perf_rotate_context() continues to trigger
-on every multiplexing tick.
+Pre-existing issues:
+- [High] aq_xdp_xmit() (drivers/net/ethernet/aquantia/atlantic/aq_ring.c)
+  breaks the ndo_xdp_xmit return-value contract.
+- [High] This problem wasn't introduced by this patch, but it leaves the
+  same freed-ring crash reachable on another path.
 
-Break out of the flexible_groups loop on error instead of jumping to
-out_unlock so parent_ctx->rotate_disable is always cleared under
-parent_ctx->lock. On error, inherit_task_group() either leaves
-child->perf_event_ctxp NULL or clears inherited_all, so the child_ctx
-cloning block is still skipped.
+--
 
-Fixes: e7cc4865f0f3 ("perf/core: Fix event inheritance on fork()")
-Signed-off-by: Ian Rogers <irogers@google.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261214143451.3517877-1-irogers@google.com
----
- kernel/events/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+net: atlantic: quiesce queue wakeups before stopping TX
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 14ac87e..d603784 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -15318,7 +15318,7 @@ static int perf_event_init_context(struct task_struct=
- *child, u64 clone_flags)
- 		ret =3D inherit_task_group(event, parent, parent_ctx,
- 					 child, clone_flags, &inherited_all);
- 		if (ret)
--			goto out_unlock;
-+			break;
- 	}
-=20
- 	raw_spin_lock_irqsave(&parent_ctx->lock, flags);
+The patch moves netif_tx_disable() and netif_carrier_off() in
+aq_nic_stop() so they run after service work, IRQs and NAPI are
+quiesced. This stops link updates and TX completions from waking the
+queues before the rings are freed. It also adds an xdp_tx_enabled gate
+in aq_xdp_xmit(), taken under rcu_read_lock() and drained with
+synchronize_net() in aq_nic_stop().
+
+Link: https://lore.kernel.org/netdev/20261109071935.2945421-1-hanson.wang@ugreen.com/
+
+> diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> index 42e0fe9248f28..8f53e5364fb69 100644
+> --- a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> +++ b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> @@ -597,6 +597,8 @@ int aq_nic_start(struct aq_nic_s *self)
+>  
+>  		netdev_set_tc_queue(self->ndev, i, self->aq_vecs, offset);
+>  	}
+> +	/* Publish the initialized rings to external XDP transmitters. */
+> +	smp_store_release(&self->xdp_tx_enabled, true);
+>  	netif_tx_start_all_queues(self->ndev);
+>  
+>  err_exit:
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can the same freed-ring
+crash still happen on the resume path?
+
+atl_resume_common() handles an aq_nic_start() failure like this:
+
+drivers/net/ethernet/aquantia/atlantic/aq_pci_func.c:atl_resume_common() {
+    ...
+		ret = aq_nic_start(nic);
+		if (ret)
+			goto err_exit;
+    ...
+err_exit:
+	if (ret < 0)
+		aq_nic_deinit(nic, true);
+    ...
+}
+
+Several steps in aq_nic_start() can still fail late:
+aq_pci_func_alloc_irq(), aq_ptp_irq_alloc(), request_threaded_irq() for
+the link vector, hw_irq_enable(), and the
+netif_set_real_num_tx_queues() and netif_set_real_num_rx_queues()
+calls. By then aq_vec_start() has already enabled NAPI,
+aq_nic_service_timer_cb() has armed the service timer and queued the
+service task, and some IRQs may already be registered.
+
+aq_nic_deinit() then frees the rings. Nothing calls aq_nic_stop(), so
+the timer, the service work, NAPI and the IRQs keep running. Suspend
+turned the carrier off, so with the link up the service task can reach:
+
+aq_nic_service_task()
+  aq_nic_update_link_status()
+    netif_carrier_on()
+    netif_tx_wake_all_queues()
+
+A later aq_ndev_start_xmit()->aq_nic_xmit() would then use the freed
+buff_ring. Any registered IRQ could also schedule NAPI onto the freed
+rings.
+
+aq_ndev_open() handles the same failure by calling aq_nic_stop() before
+aq_nic_deinit(). Should atl_resume_common() do the same?
+
+> @@ -1428,8 +1430,7 @@ int aq_nic_stop(struct aq_nic_s *self)
+>  {
+>  	unsigned int i = 0U;
+>  
+> -	netif_tx_disable(self->ndev);
+> -	netif_carrier_off(self->ndev);
+> +	WRITE_ONCE(self->xdp_tx_enabled, false);
+>  
+>  	timer_delete_sync(&self->service_timer);
+>  	cancel_work_sync(&self->service_task);
+> @@ -1448,6 +1449,18 @@ int aq_nic_stop(struct aq_nic_s *self)
+>  
+>  	aq_ptp_ring_stop(self);
+>  
+> +	/* Internal restarts disable NAPI without deleting it, so there is
+> +	 * no implicit RCU grace period. Drain external XDP transmitters
+> +	 * that passed the admission gate before stopping the TX queues.
+> +	 */
+> +	synchronize_net();
+> +
+> +	/* Service work, IRQs, NAPI and external XDP can no longer wake
+> +	 * queues. Drain SKB transmit before aq_nic_deinit() frees rings.
+> +	 */
+> +	netif_tx_disable(self->ndev);
+> +	netif_carrier_off(self->ndev);
+> +
+>  	return self->aq_hw_ops->hw_stop(self->aq_hw);
+>  }
+
+[Severity: Medium]
+With netif_tx_disable() moved here, the TX queues stay awake while
+hw_irq_disable(), the IRQ frees, aq_vec_stop(), aq_ptp_ring_stop() and
+synchronize_net() run. Can aq_ndev_start_xmit() still pass PTP packets
+to aq_ptp_xmit() during that window?
+
+Nothing in the stop path clears AQ_NIC_PTP_DPATH_UP. aq_ptp_xmit() also
+does not check queue or ring state before posting to ptp_tx:
+
+drivers/net/ethernet/aquantia/atlantic/aq_ptp.c:aq_ptp_xmit() {
+    ...
+	err = aq_ptp_skb_put(&aq_ptp->skb_ring, skb);
+    ...
+	frags = aq_nic_map_skb(aq_nic, skb, ring);
+
+	if (likely(frags)) {
+		err = aq_nic->aq_hw_ops->hw_ring_tx_xmit(aq_nic->aq_hw,
+						       ring, frags);
+    ...
+}
+
+By this point aq_ptp_ring_stop() has stopped ptp_tx with
+hw_ring_tx_stop() and has disabled the PTP NAPI. ptp_tx.hw_head only
+advances in aq_ptp_poll(), so it stays where it was.
+
+On teardown, aq_ptp_ring_deinit() calls aq_ring_tx_clean(). That loop
+only runs while sw_head != hw_head. aq_ring_tx_deinit() walks to
+sw_tail, but it is not used for this ring:
+
+drivers/net/ethernet/aquantia/atlantic/aq_ptp.c:aq_ptp_ring_deinit() {
+    ...
+	aq_ring_tx_clean(&aq_ptp->ptp_tx);
+	aq_ring_rx_deinit(&aq_ptp->ptp_rx);
+}
+
+Then aq_ptp_ring_free()->aq_ring_free() frees buff_ring.
+aq_ptp_skb_ring_release() drops only the extra skb_get() reference.
+
+Does this leak the skb reference, its DMA mappings and the socket wmem
+charge for each PTP skb sent during an internal restart or ndo_stop?
+
+Before this patch, netif_tx_disable() at the top of aq_nic_stop() kept
+those descriptors off the ptp_tx ring. The commit message says:
+
+  Keep the rings allocated while draining them
+
+But nothing appears to drain the PTP TX ring.
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
+> index e1193c6719d9d..6ff916fe25e42 100644
+> --- a/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
+> +++ b/drivers/net/ethernet/aquantia/atlantic/aq_ring.c
+
+[ ... ]
+
+> @@ -433,6 +442,8 @@ int aq_xdp_xmit(struct net_device *dev, int num_frames,
+>  			drop++;
+>  	}
+>  
+> +	rcu_read_unlock();
+> +
+>  	return num_frames - drop;
+>  }
+
+[Severity: High]
+This is a pre-existing issue, but since aq_xdp_xmit() is being changed
+here: does this loop follow the ndo_xdp_xmit return value contract?
+
+If a frame in the middle of the batch fails, the loop adds it to drop,
+keeps going, and returns num_frames - drop. bq_xmit_all() treats that
+value as the number of frames sent from the start of the batch:
+
+kernel/bpf/devmap.c:bq_xmit_all() {
+    ...
+	sent = dev->netdev_ops->ndo_xdp_xmit(dev, to_send, bq->q, flags);
+    ...
+	for (i = sent; unlikely(i < to_send); i++)
+		xdp_return_frame_rx_napi(bq->q[i]);
+    ...
+}
+
+Suppose frame k fails and frame k+1 succeeds. devmap then frees the last
+drop frames, and some of those are already posted to the TX ring with
+buff->xdpf set. When aq_ring_tx_clean() or aq_ring_tx_deinit() later
+completes those descriptors, they return the frames again. Would that
+double free the xdp_frame and its page_pool page? The frame that
+actually failed is never returned, so it leaks.
+
+A frame in the middle can fail in a few ways:
+
+  - aq_nic_map_xdp() returns 0 after a dma_mapping_error().
+  - A frame has more than AQ_CFG_SKB_FRAGS_MAX frags while the others
+    are smaller.
+  - aq_ring_update_queue_state() stops the subqueue for one frame and
+    wakes it for the next one, after concurrent NAPI cleaning frees
+    descriptors:
+
+aq_ring.c:aq_ring_update_queue_state() {
+	if (aq_ring_avail_dx(ring) <= AQ_CFG_SKB_FRAGS_MAX)
+		aq_ring_queue_stop(ring);
+	else if (aq_ring_avail_dx(ring) > AQ_CFG_RESTART_DESC_THRES)
+		aq_ring_queue_wake(ring);
+}
+
+Should the loop break on the first NETDEV_TX_BUSY and return the number
+of frames actually queued?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211085922.1100692-1-hanson.wang%40ugreen.com
