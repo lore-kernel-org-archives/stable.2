@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797365274;
-	b=vmBxfOj4CAnR3y5hSvXrw3a0czrfozxQB+y8q6ayfdfGtNdR1uuNaG2dAby63MOFp395
-	 uJC11ik3HKVBw8JCDbeXEbzBTZuKlSer6+7B3CaOSJ1WD/pZ+9naA4l4XMYu5Vv0LAsC2
-	 8TsQ1jLjPSeY+hvJsu7/FEgY/HcAujVvXJViUWebgG+6+46kGJFJMJEEzAReC9eq5rPZU
-	 nNAPdqpUrqnM6+os7CCcYGpF+HhbMgWIkEbvXbCinzAmFfMVvrRzYg7nNKoFRKSU+/Mfy
-	 qUsBV74triFTES3OCVHyEL+krJrN8s0sTrXcRyOqodZT0zB9SX+6IwL9EPbr7yjh/Aw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=ok+kpVWuITRizJKs3Wrkb9FJH7S4oPs5p8dP22kMe0+NVPpU7NrKwKj7GH4qscE6V5vv
+	 BsB2QYhBPN1AhzKbvwsitqz1NjJAgHfJW0wyvMzN3Tz/7IsTxIw+t/nBX0j/mGgip3m9B
+	 3Gvu6DcR/LGx1YcLnkEmVFQPNe69OkdXssTHUN1DRLtLKjw/McfbRl94n5DceRQPme7S4
+	 9BWJuuElDYcQ+WEdLXfzrV8n6tlC63hBdUnqYadxQchRbqO+BYSqnzQkp6mwDMZ0w1iQF
+	 PvsjzgzeOe9EmIsnE0C5e85kecnf9+tuQd2pdkFBP91GKX+kQlXbQwrTUXQKb+dYdZA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797365274;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=js2cH9PlT3IvWpv40oKskS+IC17JIlrDuU0N7QO0XeA=;
-	b=lpZQe06QkCQ6nRbscjVFQs6KvOqaB+RbkKWSn/hlfhpb+mY3qdMKzS7hrqEPyrIkB/Wx
-	 tU7lRs1Itcql/ICd/bSlmDFM1QyIJo95DAtnhoraYsQGDIiT9vwsvJ7/7kVb7s9y6sW0A
-	 mAoRUjMAVXqHUNJ1q66Cvd5PES9Day7Az1ZfRmcosLQXim8oeRaGVb61zNCSopexhmkQb
-	 Yh64YuyD3ttazvMUBAGz/X6Ze6tkb5po6eCIZy3hXRb5MmSi6V3XrdwEWii9S25+yDI2+
-	 BqXE+N6lPJWJEYUJw35brrIkXADh+9uiC5pj0QRwHM/TTIVDz1Fpy19m2qwd+/V74TA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5i81nGe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cYKJGJLDzLv5tS4vEaBewDDJutQww+/zRnOLnADuBq0=;
+	b=MxejyKWiouPn6tatVdRyII5NzHL3SJQBmMt1tOFzqGq16aWEGQLlXBILIBQUOHKccOOX
+	 W0K3zWXhVnOTtQe14VJz1AUv+CVughPM4yRRDhZ2zqlh936DTZojf5ojWxfFPfmv3csdv
+	 9UoUt1x897gMugai/aAL7NKAJPGhOCcNGIXssGW+N0dc22F+ddeEmlkw7JLKPIO4UD3lL
+	 UFYFhkPrioze03I7q0E8aLDEGjdVg+DoW2CdBx/3BTMjsX+BhhweWCsW5mPqhSU0qnvg9
+	 GBc5jUK36PeFgI9HOtbgVeiKe3r7Cgp/D2ZTvmCbXStMQz6AhK2OHlyqaxsWS99xwew==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KW2cS2cW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.169
+Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53085606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B204606A321
 	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:07:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B204606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L5i81nGe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A6D21F01568;
-	Tue, 15 Dec 2026 20:07:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797365273;
-	bh=js2cH9PlT3IvWpv40oKskS+IC17JIlrDuU0N7QO0XeA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L5i81nGeJezMbKgwc/4zTEf7At1HNJCaptdErOx2t41+OH+6iKOj2srxspOQdhT95
-	 XVOSguqaFKB2MvctmCecdAP8t2LMhrRF+lRbCrjVw0LL7zEAtIwXdWCViVSKYiZBsE
-	 mRm/qywWZWriail8o4sFk3FH3+6cCv8pZfn0YaS560x7F1Q7kIUPQ6zyLDyI/Dl9Y1
-	 WHG1PN9M+PUzsZ9kNZLT4nJsuoJNcMp0P/5Lh/QBErDZHEAsmEt6TeQV6TbUtTr7wf
-	 fFCM3IKB3NlCQU5S0cqRMOvmyBqEk+5RUSzxO0SyUC960xgQEJO3QYGXyFQgUZVNFX
-	 z7MWhLsvWjV2Q==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Miri Korenblit <miriam.rachel.korenblit@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 3/5] wifi: iwlwifi: acpi: cache the DSM functions
-Date: Tue, 15 Dec 2026 15:07:48 -0500
-Message-ID: <20261215200714.1711203-3-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215200714.1711203-1-sashal@kernel.org>
-References: <2026121509-props-gestation-9081@gregkh>
- <20261215200714.1711203-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KW2cS2cW
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3b02bf2d335so1364411fa.0
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 12:07:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797365273; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Qli1u7ewVJjfyEUE1EKuA5z0jqLOOjqasYRMycvG4L8J/8rjqI6IS8W0bD5Huzsqks
+         qVwGY6hwGGfvqPDd9p3rLIrOMZDMM/rQKqA+75k+wSPJpVVlG3Hf8ddPvuhyKBiv9TSN
+         q/wV4ojPbxp+eN3ie4YJHA5oVFSZ/Qx3ZraQucMAmccQnwvZ+S0EalpElYS/ErYUw2RR
+         j21mUAS87YrIrm9542+PbnqFQsdgtznZEfnl4b1mB6h2z3LI6y9qBa6fidx5Qkbqzcml
+         ZtmBiuhX9tJWBnWo8sdkRjLsiwoqO1tWZrYUw5dtvscYmdTrEJOCNylXJdYI9Mq63wlz
+         XnVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=cYKJGJLDzLv5tS4vEaBewDDJutQww+/zRnOLnADuBq0=;
+        fh=7SL3bgbJ4va34KPSZu7k+RWSux++89Ii8L8jy86skAE=;
+        b=beyB2PFIQF/OdUtrTzHXFTIpCM91IevZQfxK3zkGfx0Oal3ASUvYCo/IO72Zm6UAiY
+         u/IQ1PRZ26+g0LJJaKPNBy3QZK5Vg6AhHQ6+nA6ZL391DFDEA/CZS4x8OgF548yF357j
+         kFJiSPgB55NBfl4IW66VIDXhn5lSahp2N6qnTH1BT31C8IfhmJ34IfDbHPTiM/tXoHW2
+         2At+YZ+COXWYTsn8HQD8TKb8WLe689WGlleG4B8aucxHGYwgllHg8tSwCCeMk1XKhj4m
+         LlDvCcZGoZWrdcT0gZfhEs1kZjkOuIj+5qQBARwY7gp8J1JMzTgdWKCCInYIjtc9c/Oe
+         CHWQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797365273; x=1797970073; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cYKJGJLDzLv5tS4vEaBewDDJutQww+/zRnOLnADuBq0=;
+        b=KW2cS2cW12vRfAReWAKi/rU0cwyWDCSqSe0c7DxNQZ4RHaPwznH5LUFwV0SWn4+43j
+         Re1obVLpGWC0Icv+uwVHjbf10NltKGyzyb2QtB1Wzs4zOYXOkkIcC8Qdo8nmeU/0aAmC
+         VfuwEsrSe6xRQEtaIx2dkw3C+l8THiqK27EdSWnKLV9zSS9R9diNcXn9PkBMYeRsBBc3
+         t4RwZFod5QiW/fkftZCmwq7FV9FI+lHz1jBBSUcuXMSO24HpqYvgLAbqicvNPtHb7w6w
+         EBApqqUKNOUps3d3hlMBlW1D5ujtbx0iqUpRucq+uwBLRSQ+mWLMLdq3htK71XFt1wob
+         b5GA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797365273; x=1797970073;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cYKJGJLDzLv5tS4vEaBewDDJutQww+/zRnOLnADuBq0=;
+        b=o60Qzfs4RiYtgitCfukBlR305Fn/nHQMJfGU/IaNeCdfH6zmXx/NLJJm45yU9nqM3V
+         xefbdQYizk3csNUMB6J6iwCxudy5+IuVqHI1aZssS2pjl6AQvWkBwqT7pi72SGXfvp6n
+         vgED6kOYTQRtbNgzXy/btoMcXZZGEAqBYqoVVkzBZIMOWiTIF8xRX1NBiRepPmmDXOIz
+         bwtRuz542EFPfPpbl0oHzT/3ez8gYQPy6dp2QfA8HXJah6jmfjJDVDMIq6ZgbJQiSXcO
+         +cvgm8djfPu59O2Ac5lPdw41R/QNkAChpJ4dyXmuvuhZkMtpqSpJTCLHnvxai0XteTIN
+         tqsA==
+X-Gm-Message-State: AB4q+uGFqtz5eW6fc2lzXrg+Gfh0rIiag4xkR4pMXTq133b61Cz871eu
+	0GxwyQC6AqQbKoqAfxUeZLfekHhGNOsUOfhRJXK6iOxeMrlyXbPPUK/DYHLxkBESFvY/y7CFgat
+	TBDVfCNmmPe0SEGsY/yhN3V7Vn8MMCpdhFaIO
+X-Gm-Gg: AZFdTZeP1QGMVOj/E2Ph+aO0tdZkwOw8qiD5mMXRquOkTQspLWBiIscHzoMRmzy141e
+	x8GOdMdF+4YXEAdm4XpmxZj49vngJzpFSNmIgtIuPVyjxvhKJC/Sls7CgOoYvulC0HoydEiEDxi
+	nnate2czFRG6aofas4PnkkRQGn7wvXHx3cCd9wAVZ6zCMU7ht7UcqgLvyxjlwESoIZKAkPI+Tje
+	BIeAEjAvU1LU5fQ95dN3AOz9OFmXeoDkZAA1cuRew5RxgfTAd891Q0o+1lKrk4GNWbvUah51GMK
+	GQIULvSWMbnV2hJhRxEabHfzzEQgDJe85GPXVG1M5LeKvCCnsGlrbtN8RoFUCDv+CC0IJ6TCWkC
+	ru0UUy4F0i8hWCwDp5Ij3h2/0akUl+2H7UQEO443VP3cPRBVOMFOfB0q9SZJiCkqCsg/cPFwJ13
+	cqzjCov4UgQ3n6QCrMiGOaDxhMwr0ZkE/acOSX4cOZX9jRXsiIBFxMFTNaNcxnbCBTnsLalLZuU
+	8m/3oXqSoDRgwzR5ZJ+2MRA0I5FmDrh05rpJ1rhvHqoz4lUYmBSFvyRccu+aYO3C5JoJmim
+X-Received: by 2002:a05:6512:159d:b0:5c3:3a8b:9e9 with SMTP id
+ 2adb3069b0e04-5c54bfe37ecmr90016e87.4.1797365272433; Tue, 15 Dec 2026
+ 12:07:52 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,204 +105,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <2026121510-reviving-employer-31dd@gregkh> <20261215172034.889588-1-sashal@kernel.org>
+In-Reply-To: <20261215172034.889588-1-sashal@kernel.org>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Tue, 15 Dec 2026 21:07:41 +0100
+X-Gm-Features: Aa3M54oErd7Y7SPihqREBCwc8h4SImuFgNMkAG72O0eA1_gL3mIXAcRafcfeaHA
+Message-ID: <CANiq72=+jZt-ZpSQ7H15MpAULJx+DHCb7Q3HTCwLQavWRcoX2g@mail.gmail.com>
+Subject: Re: [PATCH 6.18.y] x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS
+ in recursive kbuild
+To: Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org, =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
+	Miguel Ojeda <ojeda@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
+On Tue, Dec 15, 2026 at 6:21=E2=80=AFPM Sasha Levin <sashal@kernel.org> wro=
+te:
+>
+> From: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
+>
+> [ Upstream commit b21a7b379e7c9cfc9b8683f35f146ef52d580611 ]
+>
+> Currently the initial modification of RETPOLINE_RUSTFLAGS is an append.
+> There is no initial (re)set of the value.
+>
+> When kbuild is invoked recursively, for example through a top-level
+> `make pacman-pkg` invocation, then the inner instance of kbuild will
+> inherit the value from the outer one and append the same values again.
+>
+> Switching between recursive and non-recursive invocations of kbuild in
+> the same build tree changes the Rust compilation command line and Rust
+> code is rebuilt. While this is harmless, it is slow and unnecessary.
+>
+> [ Since commit 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix`
+>   for RETPOLINE builds"), this is not harmless anymore: for Rust < 1.91.0=
+,
+>   the duplicated flag is `-Zllvm_module_flag`, which breaks recursive
+>   builds with `CONFIG_RUST_INLINE_HELPERS=3Dy`.
+>
+>   For reference, the error looks like:
+>
+>     module flag identifiers must be unique (or of 'require' type)
+>     !"indirect_branch_cs_prefix"
+>     llvm-link: error: linked module is broken!
+>     make[2]: *** [rust/Makefile:806: rust/kernel.o] Error 1
+>
+>       - Miguel ]
+>
+> Replace the initial append operation with a regular assignment. This
+> avoids the duplicated values in a recursive kbuild invocation and
+> therefore also the spurious rebuilds.
+>
+> RETPOLINE_CFLAGS is not affected as it is always reset to a fixed value
+> further up in the Makefile.
+>
+> Fixes: d7868550d573 ("x86/rust: support MITIGATION_RETHUNK")
+> Fixes: 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix` for RET=
+POLINE builds")
+> Signed-off-by: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
+> Cc: stable@vger.kernel.org
+> Link: https://patch.msgid.link/20261201-rust-x86-rethunk-rebuilds-v2-1-ea=
+701ba5400f@weissschuh.net
+> [ Reworded for typos. - Miguel ]
+> Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+> [ sashal: adjusted context because RETPOLINE_CFLAGS uses cc-option instea=
+d of CONFIG_CC_OPT_INDIRECT_BRANCH_CS_PREFIX ]
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-[ Upstream commit af60fe4b1236d7f355afc52a57b9b0b7a42792ac ]
+Acked-by: Miguel Ojeda <ojeda@kernel.org>
 
-Instead of reading the DSM functions on demand, just read them all
-when the first DSM function is called and cache the values for all
-the other DSM functions. This simplifies the flow.
-Since the same will be done for UEFI in the next patch, remove the
-ifdef CONFIG_ACPI around the relevant variables.
-
-Once UEFI's cache will be implemented, we'll be able to change
-iwl_bios_get_dsm to access the cache directly.
-
-Signed-off-by: Emmanuel Grumbach <emmanuel.grumbach@intel.com>
-Signed-off-by: Miri Korenblit <miriam.rachel.korenblit@intel.com>
-Link: https://patch.msgid.link/20260111193638.732ff6856796.Iff844bfbb0fea3c3d9654a53254a5b14dbaec8c1@changeid
-Stable-dep-of: b1d515352b88 ("wifi: iwlwifi: mvm: don't send LARI_CONFIG_CHANGE to old FW")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/net/wireless/intel/iwlwifi/fw/acpi.c  | 112 ++++++++++++------
- .../net/wireless/intel/iwlwifi/fw/runtime.h   |  11 +-
- 2 files changed, 84 insertions(+), 39 deletions(-)
-
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/acpi.c b/drivers/net/wireless/intel/iwlwifi/fw/acpi.c
-index 852c5ac36c221..bd9933fb910ff 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/acpi.c
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/acpi.c
-@@ -156,61 +156,101 @@ static int iwl_acpi_get_dsm_integer(struct device *dev, int rev, int func,
- }
- 
- /*
-- * This function receives a DSM function number, calculates its expected size
-- * according to Intel BIOS spec, and fills in the value in a 32-bit field.
-+ * This function loads all the DSM functions, it checks the size and populates
-+ * the cache with the values in a 32-bit field.
-  * In case the expected size is smaller than 32-bit, padding will be added.
-  */
--int iwl_acpi_get_dsm(struct iwl_fw_runtime *fwrt,
--		     enum iwl_dsm_funcs func, u32 *value)
-+static int iwl_acpi_load_dsm_values(struct iwl_fw_runtime *fwrt)
- {
--	size_t expected_size;
--	u64 tmp;
-+	u64 query_func_val;
- 	int ret;
- 
- 	BUILD_BUG_ON(ARRAY_SIZE(acpi_dsm_size) != DSM_FUNC_NUM_FUNCS);
- 
--	if (WARN_ON(func >= ARRAY_SIZE(acpi_dsm_size) || !func))
--		return -EINVAL;
-+	ret = iwl_acpi_get_dsm_integer(fwrt->dev, ACPI_DSM_REV,
-+				       DSM_FUNC_QUERY,
-+				       &iwl_guid, &query_func_val,
-+				       acpi_dsm_size[DSM_FUNC_QUERY]);
- 
--	expected_size = acpi_dsm_size[func];
-+	if (ret) {
-+		IWL_DEBUG_RADIO(fwrt, "ACPI QUERY FUNC not valid: %d\n", ret);
-+		return ret;
-+	}
- 
--	/* Currently all ACPI DSMs are either 8-bit or 32-bit */
--	if (expected_size != sizeof(u8) && expected_size != sizeof(u32))
--		return -EOPNOTSUPP;
-+	IWL_DEBUG_RADIO(fwrt, "ACPI DSM validity bitmap 0x%x\n",
-+			(u32)query_func_val);
- 
--	if (!fwrt->acpi_dsm_funcs_valid) {
--		ret = iwl_acpi_get_dsm_integer(fwrt->dev, ACPI_DSM_REV,
--					       DSM_FUNC_QUERY,
--					       &iwl_guid, &tmp,
--					       acpi_dsm_size[DSM_FUNC_QUERY]);
--		if (ret) {
--			/* always indicate BIT(0) to avoid re-reading */
--			fwrt->acpi_dsm_funcs_valid = BIT(0);
--			return ret;
-+	/* DSM_FUNC_QUERY is 0, start from 1 */
-+	for (int func = 1; func < ARRAY_SIZE(fwrt->dsm_values); func++) {
-+		size_t expected_size = acpi_dsm_size[func];
-+		u64 tmp;
-+
-+		if (!(query_func_val & BIT(func))) {
-+			IWL_DEBUG_RADIO(fwrt,
-+					"ACPI DSM %d not indicated as valid\n",
-+					func);
-+			continue;
- 		}
- 
--		IWL_DEBUG_RADIO(fwrt, "ACPI DSM validity bitmap 0x%x\n",
--				(u32)tmp);
--		/* always indicate BIT(0) to avoid re-reading */
--		fwrt->acpi_dsm_funcs_valid = tmp | BIT(0);
-+		/* This is an invalid function (5 for example) */
-+		if (!expected_size)
-+			continue;
-+
-+		/* Currently all ACPI DSMs are either 8-bit or 32-bit */
-+		if (expected_size != sizeof(u8) && expected_size != sizeof(u32))
-+			continue;
-+
-+		ret = iwl_acpi_get_dsm_integer(fwrt->dev, ACPI_DSM_REV, func,
-+					       &iwl_guid, &tmp, expected_size);
-+		if (ret)
-+			continue;
-+
-+		if ((expected_size == sizeof(u8) && tmp != (u8)tmp) ||
-+		    (expected_size == sizeof(u32) && tmp != (u32)tmp))
-+			IWL_DEBUG_RADIO(fwrt,
-+					"DSM value overflows the expected size, truncating\n");
-+		fwrt->dsm_values[func] = (u32)tmp;
-+		fwrt->dsm_funcs_valid |= BIT(func);
- 	}
- 
--	if (!(fwrt->acpi_dsm_funcs_valid & BIT(func))) {
-+	return 0;
-+}
-+
-+/*
-+ * This function receives a DSM function number, calculates its expected size
-+ * according to Intel BIOS spec, and fills in the value in a 32-bit field.
-+ * In case the expected size is smaller than 32-bit, padding will be added.
-+ */
-+int iwl_acpi_get_dsm(struct iwl_fw_runtime *fwrt,
-+		     enum iwl_dsm_funcs func, u32 *value)
-+{
-+	if (!fwrt->dsm_funcs_valid) {
-+		int ret = iwl_acpi_load_dsm_values(fwrt);
-+
-+		/*
-+		 * Always set the valid bit for DSM_FUNC_QUERY so that even if
-+		 * DSM_FUNC_QUERY returns 0 (no DSM function is valid), we will
-+		 * still consider the cache as valid.
-+		 */
-+		fwrt->dsm_funcs_valid |= BIT(DSM_FUNC_QUERY);
-+
-+		if (ret)
-+			return ret;
-+	}
-+
-+	BUILD_BUG_ON(ARRAY_SIZE(fwrt->dsm_values) != DSM_FUNC_NUM_FUNCS);
-+	BUILD_BUG_ON(BITS_PER_TYPE(fwrt->dsm_funcs_valid) < DSM_FUNC_NUM_FUNCS);
-+
-+	if (WARN_ON(func >= ARRAY_SIZE(fwrt->dsm_values) || !func))
-+		return -EINVAL;
-+
-+	if (!(fwrt->dsm_funcs_valid & BIT(func))) {
- 		IWL_DEBUG_RADIO(fwrt, "ACPI DSM %d not indicated as valid\n",
- 				func);
- 		return -ENODATA;
- 	}
- 
--	ret = iwl_acpi_get_dsm_integer(fwrt->dev, ACPI_DSM_REV, func,
--				       &iwl_guid, &tmp, expected_size);
--	if (ret)
--		return ret;
--
--	if ((expected_size == sizeof(u8) && tmp != (u8)tmp) ||
--	    (expected_size == sizeof(u32) && tmp != (u32)tmp))
--		IWL_DEBUG_RADIO(fwrt,
--				"DSM value overflows the expected size, truncating\n");
--	*value = (u32)tmp;
-+	*value = fwrt->dsm_values[func];
- 
- 	return 0;
- }
-diff --git a/drivers/net/wireless/intel/iwlwifi/fw/runtime.h b/drivers/net/wireless/intel/iwlwifi/fw/runtime.h
-index 57570ff15622e..b9e5f8ea8f947 100644
---- a/drivers/net/wireless/intel/iwlwifi/fw/runtime.h
-+++ b/drivers/net/wireless/intel/iwlwifi/fw/runtime.h
-@@ -116,10 +116,14 @@ struct iwl_txf_iter_data {
-  * @phy_filters: specific phy filters as read from WPFC BIOS table
-  * @ppag_bios_rev: PPAG BIOS revision
-  * @ppag_bios_source: see &enum bios_source
-- * @acpi_dsm_funcs_valid: bitmap indicating which DSM values are valid,
-+ * @dsm_funcs_valid: bitmap indicating which DSM values are valid,
-  *	zero (default initialization) means it hasn't been read yet,
-  *	and BIT(0) is set when it has since function 0 also has this
-- *	bitmap and is always supported
-+ *	bitmap and is always supported.
-+ *	If the bit is set for a specific function, then the corresponding
-+ *	entry in &dsm_values is valid.
-+ * @dsm_values: cache of the DSM values. The validity of each entry is
-+ *	determined by &dsm_funcs_valid.
-  * @geo_enabled: WGDS table is present
-  * @geo_num_profiles: number of geo profiles
-  * @geo_rev: geo profiles table revision
-@@ -213,7 +217,8 @@ struct iwl_fw_runtime {
- 	struct iwl_phy_specific_cfg phy_filters;
- 
- #ifdef CONFIG_ACPI
--	u32 acpi_dsm_funcs_valid;
-+	u32 dsm_funcs_valid;
-+	u32 dsm_values[DSM_FUNC_NUM_FUNCS];
- #endif
- };
- 
--- 
-2.53.0
-
+Cheers,
+Miguel
