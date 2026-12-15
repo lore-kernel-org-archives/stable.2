@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366948;
-	b=qsbX0bY2oL4EQ73A72uyv9TlniN/zIckUgk1eYuw3NHJbByuK6Wb5fi5mH4PtEW3hWNp
-	 yCpDQ2DLEnqY3EvEkYVLgieY8A6xJHGPcpU/Wsf6Bp6t00c7S0Ey4Umiwxg6mSKK4BfhS
-	 0rO8jyxJ1mPMSVy3t1Bg9dJiZFkT8N7AQ6A4s8MUii369cinMoCTs03FKhsUJBK1lg+z4
-	 SFDOwwTxOslvCWD1THfRODy+iDv004CJTD4E2cK08yYYec9K2rLG41W0r404vNJF9Agbk
-	 hTmedR0Zg5l/sfinkwWMhpN3V93l1YP2VnGKSWjz0WARvX/fwKmf2D1t781DgCdsvpQ==
+	t=1797366949;
+	b=ipGMWrBw362dwC4LrJLVsp9SAbUF4J9fuLZ+pKs7KClQwWlkT2D03Yjbq5G/V0H+PP5X
+	 LbFRHV+xB7EoGx9b/gVFS43sWlBxlqOie7tZrVXIUICjXKUa9skB6f0FKhvrUnF/qExMe
+	 8Sn90a0VkCWIUEvkQN/hyBzhmJ+FWQ3k6bfg404eLORtgMxtrSoKKcCt+t1C6h2bxtpaC
+	 kxi8hI/RJR4PJXN17cJSEgg3Fs7oXfOsshMbl1ETL/cNqLURpEafqsDK65SZ3DUSxOl56
+	 0qXEpI1Mm33sx36Sn6AQHb1enUk3Ff5nH4m//8UyOQB3pCfyGExGVRw8Q4nXsyLCeXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366948;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366949;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=p96+kQTDZYwq/e2TPP37nLce3VblztO+Pfl0Ymo7oFI=;
-	b=hBhMqIXLK5GBfHAd8JKF8B9eCHHtPhyaod6c8KzFV7jpQWIwRoP0MUhSLJ8ecv9mc63+
-	 5qulXiMS3P8Y/psQdqg+C8LSador19S29IGKk1qB00r2W2qMaIp7meE1t7CpGDEsWxML9
-	 oTWEfGMLlfazu4y9EwFf26yj5PMqq/9eWyXaFi9c9/+qVaNxiKa2B5j+gGqRrv4thfPUf
-	 ZgPJF/JSJFErxTXRjzMCD9XERLJTibyyMDVO4Db730G5xPCd7P1vtmBmd048Tket4X/tP
-	 ZmMpCzMb8qmO6d2/cP5cgpyxUbKoD5GsrZXdis5N8VHuSk05DzaNxLKqFwzzThRKqbg==
+	bh=Oi3Xd5Anr/ON12XKHK1OdmWjgNAHKfIYMdIOnTXCy00=;
+	b=jzlto9SyOwl9LSDqgaRyYo3GqPYsAJCWeKHbi/WBlSdl+XqKC7HxHCVy2GSWnnEZWejr
+	 qLqcuDEnbG3WqhsieGYLlkcezlfcVwq29+t1ZXhGDCzF8b1V92IrDMPLWPjFjTSsIZ+Ce
+	 N2IqRtyBCxe5dW2gxlpT1mHsLreeIoXIBD8jLcsxeE2MtrGtD2kwBEnIDAJJcoGFGJ5de
+	 cUPfV591D42xr0ZmQBdf0IlMyKx5HnVWFq6i+iCvEPUAoPFGM8dDB0A/Ok7UGmRDy4TAv
+	 guQqmwLzOI29k7sb95Q8Or9aYDGYo9PBHp3dGuZfbVMlwYDeBrS6XZEFk2m/YB6t5Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJMEHwcx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oqff+SBh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A59E606A684;
-	Tue, 15 Dec 2026 20:35:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54667606A338
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:35:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJMEHwcx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3498C1F01564;
-	Tue, 15 Dec 2026 20:35:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oqff+SBh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 82B261F01569;
+	Tue, 15 Dec 2026 20:35:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797366948;
-	bh=p96+kQTDZYwq/e2TPP37nLce3VblztO+Pfl0Ymo7oFI=;
+	s=k20260515; t=1797366949;
+	bh=Oi3Xd5Anr/ON12XKHK1OdmWjgNAHKfIYMdIOnTXCy00=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cJMEHwcxseIw8thLdttoKxh1UsKZ/tzLda/F2rAaZeNSVY+FobUZJkWX4NsEkChdq
-	 GxzqpUHuIj/fsdfB9vgRR0/ZcaXKTXCu5zQ+yKsyXxCmK4ctYUtx3veiSGo9nfV7bS
-	 2KMnt38tF5fZCrURCBPBIRkkVc0rDuRQZxTRQ6M83HgX7OM1OBAVRnFFyUdz8L2hBc
-	 HGPInHHJbyk0R4Oes6p+WftuLvlaNEHFuQXfGF8vkxh9jHauKfp7sfTPgjY431sNKp
-	 EusXoXfapWuhE5tdjOgvZ3zY+kSRRGfQS4QJTOeutgSCVe7E9bXrIbYmHp9ivMJqAv
-	 1vIVJAh/T2XHA==
+	b=Oqff+SBh1HYhauo9rLacrIomdAmFJUf3Flhzwfcke4hDPAP2qVRQ13vpG4w45/ia5
+	 sAzrS2669LDa2EbU86LQdta7e7IJj1mTVCmSikORSj1UAcXGaKB8D/1CiwS5DyNdFK
+	 VTSSgMbOdXVrup9HGjgk1MK2xLS51aRyGcGDGMm6aNNoVbNZdBDlj6rgiB1T+/Ptur
+	 6prMzRpXOR4cZ1YDHfLq9yq0J+AkJUDdfi9KPg+RnkaNKX96dzRH7Cpgx3pR6XN7l0
+	 wdOTgvzIZjuIVPcp02mXdvOJMhzKqyHYEQNoNEPAkHPlh4+nMXI5TL+Ii6yqFpom8Q
+	 BDe1GLGKJyKrg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	inux-ide@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Niklas Cassel <cassel@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Arthur Husband <artmoty@gmail.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	David ENJOLRAS <david.enjolras@r2s-cyberdefense.fr>
-Subject: Re: [REGRESSION] ahci: forced 32-bit DMA on JMB585 causes silent page cache corruption on Intel; please backport 6b28e0e7a073
-Date: Tue, 15 Dec 2026 15:35:25 -0500
-Message-ID: <2026-12-15-1-daily-reply-0007@kernel.org>
+	Alice Ryhl <aliceryhl@google.com>,
+	gregkh@linuxfoundation.org
+Subject: Re: [PATCH 6.18.y] rust_binder: use u64 for node and handle reference counts
+Date: Tue, 15 Dec 2026 15:35:26 -0500
+Message-ID: <2026-12-15-1-daily-reply-0008@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <PATP264MB7258ECB1A600CBA7FF91DB2C995F2@PATP264MB7258.FRAP264.PROD.OUTLOOK.COM>
-References: <PATP264MB7258ECB1A600CBA7FF91DB2C995F2@PATP264MB7258.FRAP264.PROD.OUTLOOK.COM>
+In-Reply-To: <20261215142529.3132797-1-aliceryhl@google.com>
+References: <20261215142529.3132797-1-aliceryhl@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,28 +61,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Please consider backporting upstream commit
->
->   6b28e0e7a073 ("Revert "ata: ahci: force 32-bit DMA for JMicron JMB582/JMB585"")
->
-> to the stable trees that carry the original quirk (at least 6.12.y and
-> 6.18.y, and 5.10.y if it still gets releases).
+> [PATCH 6.18.y] rust_binder: use u64 for node and handle reference counts
 
-Queued for 7.3, 6.18, 6.12 and 6.6, thanks. On 6.18, 6.12 and 6.6 the
-PCI table hunk was adjusted for the older table layout.
-
-6.1 is not taken. On 6.1 the AMD root-cause fix 4fde44822512
-("x86/PCI: Disable enhanced atomics on AMD NBIO 7.7 and 7.11") has no
-effect on NBIO 7.11 parts (Strix, Krackan, Strix Halo), because the
-x86/amd_nb PCI IDs it depends on are not in 6.1:
-
-  c64016609b6f ("x86/amd_nb: Add PCI IDs for AMD Family 1Ah-based models")
-  0e640f0a47d8 ("x86/amd_nb: Add new PCI IDs for AMD family 0x1a")
-  59c34008d3bd ("x86/amd_nb: Add new PCI IDs for AMD family 1Ah model 60h")
-
-Reverting the JMB582/585 quirk there would bring the AMD corruption back
-on those platforms. A 6.1 backport would need those IDs first, with a
-test on such a machine.
+Queued for 6.18, thanks.
 
 -- 
 Thanks,
