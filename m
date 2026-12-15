@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355665;
-	b=gUWPoY/v0CiGjhkf5LeoE7+Bzh2VQPIbmbMcJF2sji0mKxUQS6GYlP8hUuBV1hSj0vUx
-	 QXWrmWaeuyHXFbkCDaQtspz2iNepF1qoxz5G6MbL/DxFUaxI2N89lRP3wjSjzFIM4JRio
-	 9ThiCGP24WQmO8LcuOCS4+yTvBTXpSxxTph6nyKU1izFuepzx61L2VblNZeiOl79/LDU8
-	 KSAmKv3QwxVWjZOlxIae0sK3MzEkDIJXxWCZon2GrBjr8H7yjz6xQEyUWKLdq3hwjU3HC
-	 tYKO6pvgXtbAOkVHf4/TcPI8hCV/albiJLBFRL10v4uR5TvBLmUwBD/fBGdatnCiY/A==
+	t=1797355668;
+	b=g00/rgCDYE+tZcBrKUm5sGOw2DVfTvnQqkzymShwYHUSRXijAb1iSEWPmlNgIGk5ujZc
+	 4wqRSdnzPjNiU9JuWMNxL4V7TYzesOE0Z7m4hCTFq1ebN+1/R56lTuJ294Av8l8QXedQm
+	 /XBREOJoXYTh+w4pzBLhisjx4ELoOii+smCZTEHpzYvM6aHkHqw2xTAjQl/NT/iZC6x5o
+	 yXboRIIfEWyflgxjr5RIG1BoHIxLpfenk4BR993zI84lENj6Wm30bC53d1N9cdxhi1jJK
+	 EHQLwoyX30u33Bj/bQOvCeVFtP2ZeswaiK1S4wb54OFxtms2yewpsAJQcqLOS5x75dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355665;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355668;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qWaB9F9CCx9aVfH8l7LLzlhCzIAxVTpH4FTEMVGO1Bw=;
-	b=fsD63qHPDSYqA9JTpplMLFqz1Q9/YkWe2QsDAhjop/MEiznqR3UGu1J2YMB3X93CdF9f
-	 3dgQD8d7805l7UGi+ZYa76+fCNICiou8Dl6Bi+Q4n7lUsd3Vj2mhvrcZF0VmhlB82Q0E6
-	 IImG8x7ZCeCOFxaeVRT93xASEekV1sVGvLRD8IAcLk/+6GcXC40loKSfQjfX69QQIetLS
-	 hjFIiKoxl1kwU+x/5KMJWW361BHQJqQz211t0YQ+TBKPU7+UrLrFidtIlbjYY1dMp75Kd
-	 Xd1Y6lcGQko1lJsvy1QH/F9OBk9zbTxmUaBFPSIrOlsF8oSQzCJJEb9RSD+DU53pebg==
+	bh=BZNq7mKbFqr6w8EUtC/o8wncBf/7PTSZ/T6gKQVHEFA=;
+	b=SpTC95bY6IHJ/xUo+VhBAIuU100zSP5FZA5yl9SzaclIJ2eET1p0FVk/jyMEkLtO0a8I
+	 R9mV9V0nxl38rBEsyOTjpUwK/xoq64gfhxmRJ9ke5jBI4Vy2VozsSwaxJCf1bHwSLbfAm
+	 dLZPmw/ARaT+N4vlqmwnt0mrxOjBM0nHyD1RsjbbwEWJ6yiZUWt1f1E7Lf7DcCYngF7ou
+	 QfURXWnn9brSXzbyrDLqptMtPl0D4OVlw6nCGU7+AoNwKY919vEYRv0B6O4epA5IWTdUy
+	 0wswTQ4MGvXmolMxLIFk93l7pc8klDqygWze+T023NnJc1V0T/Ppz5V1upm2lZyozKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QneZGJK1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGSAuoKM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C73BD606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B9C606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:27:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QneZGJK1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EEB21F01564;
-	Tue, 15 Dec 2026 17:27:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OGSAuoKM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E97641F01565;
+	Tue, 15 Dec 2026 17:27:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797355665;
-	bh=qWaB9F9CCx9aVfH8l7LLzlhCzIAxVTpH4FTEMVGO1Bw=;
+	s=korg; t=1797355668;
+	bh=BZNq7mKbFqr6w8EUtC/o8wncBf/7PTSZ/T6gKQVHEFA=;
 	h=Subject:To:Cc:From:Date;
-	b=QneZGJK1etKL4jXAfQiTG7+IV2ThBVyLTMIgTgNQfe7HjJL4Mp9DN1ps8s+SC67cH
-	 OfCsuRhYf28JW3rAheFpzL5AtqOzlZfYmRiY0VCwezkgY1Use/bnEnrxjJ3BGwYLxl
-	 9rrcRA336azPkKSC5p0SK7DtX/y4t9kyd+o58C9c=
-Subject: FAILED: patch "[PATCH] mm/rmap: avoid reusing batched TLB flush generations" failed to apply to 6.12-stable tree
+	b=OGSAuoKMbUbS2S1EUF5ZS8IefSKjLO65sdfCa5pMQxSq9so0I/xexT/NTPzSDbf6H
+	 NtlN6AkHOEBL93oU6FtkPqttG+29wBtn1uMpqrZEXlzKPlr2DmzTSr4g3VQ6nKPHiR
+	 2vjRVanyxqidkDeaibqynYbQslfZ7IiwFtdfbb0Y=
+Subject: FAILED: patch "[PATCH] mm/rmap: avoid reusing batched TLB flush generations" failed to apply to 6.6-stable tree
 To: david@kernel.org,akpm@linux-foundation.org,azpijr@gmail.com,harry@kernel.org,swidowski@google.com,ying.huang@linux.alibaba.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Tue, 15 Dec 2026 18:21:09 +0100
-Message-ID: <2026121509-condense-amplify-fc75@gregkh>
+Date: Tue, 15 Dec 2026 18:21:10 +0100
+Message-ID: <2026121510-uniquely-pummel-a6e6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 40e0fcedf9c39c3a4a0100323c101506b4206394
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121509-condense-amplify-fc75@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121510-uniquely-pummel-a6e6@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
