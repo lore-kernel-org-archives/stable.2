@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797369411;
-	b=bw96DDz406kgXGZZ6lI7WtZnX6frbSEQyXSKf1PyjqK194IOFW13eu7ok8Dv6aUwLDcm
-	 /7ZjpvnC+XRHn7encqn+CeN+72eCHzh0BhFmS9Fn9uNOF5oGROCcHRH6fUlgi4kt5dDda
-	 FrBmsxwAmUBmbAasCe7ZbKswr64hjcxdODxvhLcuEUW+61GXt4eOJG+c/Q87xKqpSik/M
-	 c/kVUSkFMeLgO0oWko+1si64mnk4HppjLV/IdnhyspIBsijwNpvdE7QaZMV8kS3PfiNdq
-	 aVt97Bit3xWPLJ9BYR3uvwH3eXQdjZk4CvBB/Sp/5NvHWR77djeF5/oYWw41Xm1iVpg==
+	t=1797369488;
+	b=XDNJgoq2JPB5yXTkf/fQMrjAnb7i53Vmw3l2gkTlPNJ0kA3VYJvaTBAx1masb1kBb0GI
+	 VRLabkKK1e3taN/Lpv+J3SVleTi0bsZQS3l/TsH2ZpC2HF/rKBo3fO17U21oH+kqXH9zN
+	 dxGUFIANY+JRpQdluuEbZFtLUS6WlTXQB8ZdiuuiHVIl7bjEgFS7/+lBsUF6OjValH1Q0
+	 EAbcA/lyVTKHWkZ0Q7lIwTMvjt6UFsD27M5dztizULJDoC0yROtDrBEXGtU8rOBBld9N3
+	 auepdA9xW3ls40RrEglpbq7Ur/osVEXckvB2MVTdp/8V1UBSR4VVxqIrPImPK3aQnxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797369411;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797369488;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=d4URckstSRxVSBgwDmGm97LaHb19z3BabtthwbjiVz8=;
-	b=DXXG9HAFXJuQgJEfo65lXr1AxWmxYnClp/xIQNPoLx0hWxY6/k26GuhauKvEYk1QN/8P
-	 I5hr/Ub3X1LQZAhnNa8+1SNk/12BOg8kgtacdAYprZ9XWK/6zJvi3bhUwXXEM7HSGVjPY
-	 3GQGPRN3vTpgwxjXUcSzjvYJDZaEHnWArHwLZWuYbPfIYtxKRYmHV53e9wPKrn4bLzHgG
-	 s1GTitt+ysBjn8NTegvkpHGrHn+jqtjxE5MqyqRgD8L6ILFke2ciOh6yRlCKaQyuqROcf
-	 yWyC54LQKbxJzqbcwQ/joW6akQN157cuAm2zeNNm2q0Vi+LUWzZVokgFkly6FdR0QLA==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=vdmXJ/IQsQoueM45Fs2Zb/koTe2L0o9Se8DR8fPxCsU=;
+	b=lZmiOhYH8K+lRHknvO97IA8Z+3pLjTM/Ian3kqC7VfKvoIc1b2sESKPEuPF7nu0qoGfP
+	 B51V/CJ27gWwcc9ZFliorDSB1QV9KAhHTbzazyrrJ9TSomO7nnw+YpYDAlxfh1VidLpSV
+	 TyKsBC8FA3BQPmtDUBzoKR3HGB8DjMnNwABGo2kyTm4n5caQydxnC9sV+n/II+FL/Xm4S
+	 g5U52UmN6v0wrkPGi9aN43nBoSCwoPQMUwDAsWOmoOnT3Br8me3CfO7e30Cvk4iraqOdl
+	 TUjXnZ9iqzQMkXGqqekIdCnpdyyPmm3iMILprHck6QyB3EBityFUkDOVtWv9lMDpDPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQLXg3Vb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0mr2Q8N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89995606A31F
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 21:16:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20B5A606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 21:18:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hQLXg3Vb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C58301F00936;
-	Tue, 15 Dec 2026 21:16:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b0mr2Q8N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AD021F00936;
+	Tue, 15 Dec 2026 21:18:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797369411;
-	bh=d4URckstSRxVSBgwDmGm97LaHb19z3BabtthwbjiVz8=;
+	s=k20260515; t=1797369487;
+	bh=vdmXJ/IQsQoueM45Fs2Zb/koTe2L0o9Se8DR8fPxCsU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hQLXg3Vbex7W8wh7czdYix7GvwdN4dOIWl1z5GZn8nk5rSFcGGMP8rjEFCoFOqj/X
-	 vWwHGWEqrJXD8vSgRQ9vZjHibYTr2NGTIEcOhEG9TioQs+7uGnNvAxqKMA5Pl8MZhr
-	 wpPzCR9WGR8FvJ/jbqdN1hf2D7/pDT8+WnkN9BX/UJItkxmPWZNTdJgyeYjV/dId+b
-	 x2cZK5BxMa7LFOXKhZ4zB0/cRwN/Y/lUMj9ebNzkpH2Ow+kwUbecGXArpdg5YjXI1T
-	 3f5jhSjF2QPHOe2jOilVVjetHveiyTobUFutup0LMbZRdDCBsU2V6gFuD0K9ZBNnQD
-	 1UNpoq6VGbQEQ==
+	b=b0mr2Q8NDXOjDY4odYRyg+xWPho9CIfKQDW8fGpxKDbQ5pa4lj7FYmD9JhW94Q43V
+	 Rs3ame+xukhRBp4y6+o3Rd69ALcfoYYheHYU0gH/cYflijP5cAA+lLw0Uk33xkdumO
+	 ssSVUztc6Uwasdl31y9V5pYRpr8Y5kWke+mLnQF8cb5FxL2qqxbs2Pycz8xaJyo1X3
+	 86OqA9rr1OgVJNX/rXuy6aErRhLqWbu7CeWliO/6D5JBjtwrqNwAy22Wuswzq7OIVO
+	 akEt54mQL07OYZsv3ugib5CZqP4bxdmQRsCNrb89QkW0F9jrFb9NKpxhAP7hH873Op
+	 +A1NHtE1KPi8w==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Yadong Qi <yadong.qi@linux.alibaba.com>,
-	Huang Ying <ying.huang@linux.alibaba.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
+Cc: Todd Freed <toddfreed@meta.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] arm64: fixmap: fix missing break-before-make in __set_fixmap()
-Date: Tue, 15 Dec 2026 16:16:49 -0500
-Message-ID: <20261215211606.2294814-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] ipv4: icmp: don't quote decrypted payload in icmp errors
+Date: Tue, 15 Dec 2026 16:18:06 -0500
+Message-ID: <20261215210611.2256959-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121557-unburned-finishing-ad20@gregkh>
-References: <2026121557-unburned-finishing-ad20@gregkh>
+In-Reply-To: <2026121528-agnostic-washhouse-6db3@gregkh>
+References: <2026121528-agnostic-washhouse-6db3@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,99 +63,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yadong Qi <yadong.qi@linux.alibaba.com>
+From: Todd Freed <toddfreed@meta.com>
 
-[ Upstream commit 18817028301de963a3a25f6d7d652d1d3b79f570 ]
+[ Upstream commit 098c4ae912cd1e6fcb10d3df4cfd685272ffad6a ]
 
-__set_fixmap() installs a new PTE with __set_pte() but never invalidates
-the TLB; only the clear path calls flush_tlb_kernel_range(). The
-dsb(ishst)/isb that __set_pte() emits makes the new PTE visible to the
-table walker but does not invalidate stale TLB entries. Overwriting a
-still-valid slot therefore leaves the old translation cached and
-violates break-before-make: accesses may keep hitting the old output
-address, and changing the attributes of a cached entry can trigger TLB
-conflict aborts or CONSTRAINED UNPREDICTABLE behaviour.
+An ICMP error quotes as much of the invoking packet as fits in 576
+bytes. If the device had decrypted the packet (as indicated by
+skb->decrypted), then the ICMP error is sending part of it back out onto
+the network in cleartext.
 
-Two in-tree callers overwrite a valid FIX_EARLYCON_MEM_BASE slot:
+The two offloads encrypt different parts of the packet:
 
- - earlycon: earlycon_map() maps the UART before match->setup() runs.
-   If setup fails, con->write is unset, or the DT reg-io-width is
-   unsupported, the slot stays valid but no console is registered. The
-   console_is_registered() guard only blocks successful registrations,
-   so a later attempt (e.g. a failed DT earlycon followed by earlycon=
-   on the command line) remaps the slot to a different UART.
+- kTLS encrypts the TCP payload. The TCP header is in the clear on the
+  wire, so a quote of the IP header and the TCP header, without the
+  payload, would be fine.
 
- - samsung_tty: apple_s5l_early_console_setup() overrides the
-   just-installed entry from PROT_DEVICE_nGnRE (FIXMAP_PAGE_IO) to
-   PROT_DEVICE_nGnRnE on the normal successful boot path.
+- PSP encryption also covers the TCP header. The quote could include
+  just the IP header, but then that's not really useful. Linux receivers
+  want to look at the L4 layer on the quoted packet to look up the
+  related flow, so such a truncated ICMP error packet is just dropped
+  (icmp_socket_deliver()).
 
-Both are valid-to-valid changes (different output address or memory
-type), which arm64 requires to be break-before-make.
+A decrypted PSP skb carries SKB_EXT_PSP, so the two could be told apart,
+and an error about a kTLS skb could still quote up to the TCP header.
+But then whether the TCP header of a PSP packet goes out in cleartext
+would depend on the extension not being lost anywhere between the
+device and here, while skb->decrypted is what the device itself set. So
+don't send an error about a received decrypted skb at all.
 
-Fix this in __set_fixmap() by invalidating any existing valid mapping
-up front: clear the old PTE and flush the TLB, then install the new PTE
-only when setting. The old translation is gone before the new one is
-created, so the two can never coexist in the TLB. A first-time mapping
-(old entry invalid) skips the invalidation and pays no extra cost, and
-clearing a slot is handled by the same step.
+On Tx, skb->decrypted is also set. An error about a locally originated
+skb (skb_iif is 0) is sent in full as before, if it is routed to a local
+address (RTCF_LOCAL on the route to the packet's source address).
 
-A clear (!flags) always clears and flushes, even when the PTE is already
-invalid. An invalid PTE does not imply an invalid TLB: another CPU may
-have cleared the PTE but not yet completed its TLB flush, leaving a stale
-entry cached locally. Take KVM arm64 VNCR unmap path as example: in
-this_cpu_reset_vncr_fixmap(), a CPU that loses the atomic_xchg_relaxed()
-ownership race in unmap_l1_vncr() still calls clear_fixmap() on its own
-slot. Gating that flush on pte_valid() would let vcpu_put() return while
-the winner's TLB flush is still in flight, so a vCPU from another VM
-could remap the slot with the old translation still cached. The
-unconditional flush preserves clear_fixmap()'s TLB shootdown guarantee.
+iptables REJECT, and nft reject in the ip and inet families, send their
+ICMP error with icmp_send(), through nf_send_unreach(). So now, a
+received packet which the device decrypted, and which hits such a reject
+rule in the PREROUTING, INPUT or FORWARD chain, or in an inet ingress
+chain, is dropped without a reply, like a drop rule. nft reject in the
+netdev and bridge families builds its own error
+(nf_reject_skb_v4_unreach()); a separate nf patch applies the same rule
+there.
 
-This belongs in the callee, as on x86: __set_fixmap() there calls
-set_pte_vaddr(), which flushes the TLB unconditionally after writing the
-PTE. x86 can flush after the write because it has no break-before-make
-requirement; arm64 must invalidate and flush before installing the new
-valid entry to avoid TLB conflict aborts.
+Packets which weren't decrypted are rejected as before, and so are
+locally originated ones in the OUTPUT chain, if the error goes to a
+local address as above.
 
-Fixes: bf4b558eba92 ("arm64: add early_ioremap support")
+The next patch does the same for ICMPv6.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261023234640.1459291-1-toddfreed%40meta.com
+Suggested-by: Jakub Kicinski <kuba@kernel.org>
+Suggested-by: Björn Töpel <bjorn@kernel.org>
+Fixes: 784abe24c903 ("net: Add decrypted field to skb")
 Cc: stable@vger.kernel.org
-Reported-by: Huang Ying <ying.huang@linux.alibaba.com>
-Signed-off-by: Yadong Qi <yadong.qi@linux.alibaba.com>
-Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
-Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
-[ sashal: Retained __set_pte() instead of __set_pte_nosync() followed by emit_pte_barriers(). ]
+Signed-off-by: Todd Freed <toddfreed@meta.com>
+Link: https://patch.msgid.link/20261124010601.3995693-5-toddfreed@meta.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ sashal: replaced skb_is_decrypted(skb_in) with direct skb_in->decrypted access guarded by CONFIG_TLS_DEVICE ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/arm64/mm/fixmap.c | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ net/ipv4/icmp.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/arch/arm64/mm/fixmap.c b/arch/arm64/mm/fixmap.c
-index de1e09d986ad2..ab82d32bbb622 100644
---- a/arch/arm64/mm/fixmap.c
-+++ b/arch/arm64/mm/fixmap.c
-@@ -123,11 +123,18 @@ void __set_fixmap(enum fixed_addresses idx,
+diff --git a/net/ipv4/icmp.c b/net/ipv4/icmp.c
+index 28f0a10034e73..872fefee26494 100644
+--- a/net/ipv4/icmp.c
++++ b/net/ipv4/icmp.c
+@@ -784,6 +784,20 @@ void __icmp_send(struct sk_buff *skb_in, int type, int code, __be32 info,
+ 	if (IS_ERR(rt))
+ 		goto out_unlock;
  
- 	ptep = fixmap_pte(addr);
- 
-+	/*
-+	 * Break-before-make if the slot holds a valid mapping. Always
-+	 * flush on clear since another CPU may have cleared the pte
-+	 * without completing its TLBI yet.
++#ifdef CONFIG_TLS_DEVICE
++	/* Don't send parts of a decrypted skb onto the network. A received skb
++	 * was decrypted by the device, and the transport header may have been
++	 * encrypted. The different offloads can't be distinguished in all cases
++	 * so simply don't send the error.
++	 *
++	 * A locally originated skb to be encrypted may be quoted if its source
++	 * address (target of the error) is local.
 +	 */
-+	if (pte_valid(__ptep_get(ptep)) || !pgprot_val(flags)) {
-+		__pte_clear(&init_mm, addr, ptep);
-+		flush_tlb_kernel_range(addr, addr + PAGE_SIZE);
-+	}
++	if (unlikely(skb_in->decrypted) &&
++	    (skb_in->skb_iif || !(rt->rt_flags & RTCF_LOCAL)))
++		goto ende;
++#endif
 +
- 	if (pgprot_val(flags)) {
- 		__set_pte(ptep, pfn_pte(phys >> PAGE_SHIFT, flags));
--	} else {
--		__pte_clear(&init_mm, addr, ptep);
--		flush_tlb_kernel_range(addr, addr+PAGE_SIZE);
- 	}
- }
- 
+ 	/* peer icmp_ratelimit */
+ 	if (!icmpv4_xrlim_allow(net, rt, &fl4, type, code, apply_ratelimit))
+ 		goto ende;
 -- 
 2.53.0
 
