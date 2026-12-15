@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346073;
-	b=25SziD1uSvKM/JvbTmLeleKZ/5e/ueNJhBHojTNqH+MkiyQVNcsoF+nOHTocR27aviKZ
-	 c7+tIHCSDZp6N5kpnbOl+5B7fxM/A+A397IWwcT+3yXiJllKyrfDEP3tbLilaEsZtplwm
-	 LM6yXeAWO2WdVincnuNNDdaQYQAKZIbam4mjRZsXitXBUIHbfRKKdViaZcfr97IikRZEj
-	 bpVkeS/jXEdBHeJrqvBa7OiAZv03Lz6MDK14n0jbT59zdQ08VasrDLa7gxQIQQvF0vWIC
-	 6WX137uGDMo8EXo0jcnTNcGNrAbZlJhaKlk9mpmweRPiodl0DvK3fPkB2U7bbRzSSWw==
+	t=1797346076;
+	b=en+3T87bEOHMLwx+iN+Fzq9XOjvQ5gOiXtk6NE2BXNWfEPbsEk7mVKgKXpygMovazE5V
+	 PCTfrUxAp/rkrjTqx471WWlBCQJm0MjRSlgrzQFWtgFYzvq8GM4eS6wYvahqwZMcp08LU
+	 7v+KHXSdrTMQxcjFZG9+i6WRiaN0ZNnA2g2ldsoJptCJZ6+uwm7RkOpMTlA8wPJ0UcGKq
+	 kLlxczLaUvQY9uhBwL0xmcLgzRYbNk84SEBLeJbMyeWL+k/zQ7BXe4T0GgXtB6mgyqHep
+	 S58WGZpMaoF5AEJic09bgDQBcYPz9wO6+XKiL9L7BAQ0FnKKnvicDZYSN+gtopsodOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346073;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346076;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=6ZLy5lNC5n8pPehWC0u1/C3QgAPokS2yrDrlTZkkgK0=;
-	b=lUnTBeIxmXv7XPHqhnUq1m1P32k6lF+923dXR0uUQKRohr2RZsqJMSV4PAHFfHpu4W/W
-	 2wtkJ6l9YUxTi1Awn8N1Nl0luumPpjRkL8O6QB8sMD+wwhWrWNBUVKYDzK38ehQgll6rU
-	 P+o4WsKSDVd/D5yVp6FinpUzHKhso9P7/HDy+9yzHL1R29xQnRYDh5kchgvt9xckuZhaU
-	 nNt8MIxA29KVTjGdRj+wIDU7kxuYEn1GImg/z6/w/+vWmN4iExVNhPLHPeGVr2bipUTux
-	 RrxE78jHlp868F8iAOr+f1TdmAAeeBEhOGFrIqx3sfIuR+kdkZJ3Me4x2JRPDfJY+Ow==
+	bh=GCZWfv64ygkjpjrVdtcbN9Nsm85tAvJtaZgaB5kUi5k=;
+	b=Zw+DS9Ev+m/6LisamNHOFPIDgVs9zHAvAqhoO9PvhnITg5Y/Cs5D4WeE4x+Y1Zrs6FX4
+	 AeQnFBeptNBUxG0SSYL+rys5wNTJoq83AhU0uXSwTZM6/2zRN9+he0q7jhZNxkPqo0xV/
+	 nx7MoPzJ17Kw27O6zOgT8iRFEoN+bnNDhDVxA8t8OQ4fWhRxRK25H6OSMo9mC/xcJ2Dmw
+	 WjNTde19Of7Sep97WS7xeJso0AO3RUP6NELZO2Ek4xzhuHyXvtyiiazF7GDuTmBmzTwOM
+	 ZeOHwsysOAUiEVfeVi16E1CYkhYKPzdbPLz1XvL1n7uEZ/9B5JcKHDwJDJdvTLoFsaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="p+jMG4/N";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gJ5eHnj1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B703B606A324
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:47:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84414606A324
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 14:47:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=p+jMG4/N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E62E41F00936;
-	Tue, 15 Dec 2026 14:47:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gJ5eHnj1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6B321F01569;
+	Tue, 15 Dec 2026 14:47:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797346073;
-	bh=6ZLy5lNC5n8pPehWC0u1/C3QgAPokS2yrDrlTZkkgK0=;
+	s=korg; t=1797346076;
+	bh=GCZWfv64ygkjpjrVdtcbN9Nsm85tAvJtaZgaB5kUi5k=;
 	h=Subject:To:Cc:From:Date;
-	b=p+jMG4/N7umIoqHhYraOlsxvol3slvMB66F6wvhYl5/bJyjrDwy017iGgd6Jru3xs
-	 QKhMus/CQDQUpVU5XvsEee2+etBaCjPsGaQ65Ca5KVizqeOW5+bGawIDft3qsCS0aW
-	 Y7zo1t9mRt1igULM87k6bWOv1ylqyYOLN+YJROkA=
-Subject: FAILED: patch "[PATCH] drm/amdkfd: preserve the byte address when removing retry" failed to apply to 6.1-stable tree
+	b=gJ5eHnj1N+hxQ2hBShlOE2v4ltTuBx0jYA+YDF1TarJ7uN2nDO9x1K/0Qei+0MBdr
+	 447GGCNQNdsBnEHhr1kNAvrPi7PeIGyh/CPCqlbPqXySG8g9jqlgvnwIZ7UXV++Sfj
+	 jsAxb1nPSKJUUEQ9QorfOtYDD576eYjP+seXAgNQ=
+Subject: FAILED: patch "[PATCH] drm/amdkfd: preserve the byte address when removing retry" failed to apply to 6.6-stable tree
 To: jm5905938@gmail.com,alexander.deucher@amd.com,felix.kuehling@amd.com,sashiko-bot@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Tue, 15 Dec 2026 15:45:00 +0100
-Message-ID: <2026121500-astrology-panama-bd5c@gregkh>
+Message-ID: <2026121500-crafter-audio-53cc@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x f37d2c36832eb335b96c29cf41a1b5ac3e86de0a
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121500-astrology-panama-bd5c@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121500-crafter-audio-53cc@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
