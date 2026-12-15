@@ -1,111 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373097;
-	b=DVkPg1ldGyD5d/lRCGwnuSKlHzMM318Cbt2E6+H9v6Yhbpfv5x6v4ssjS5aGT1ZgUuWp
-	 6Xlv0TjYHSvlNztv9R3rauEJHcj+OaIiVbN1xkvt7fqj9r7f+7x78gKOVQ9caXj/ShFIw
-	 5BynZpS+z+RU1hYxn289pTSVnoZWkBO/pdTBbgrmSCUBdFwR8v3BzIGrry15CAhxAZirj
-	 zcD0Po3CWlaKDz6bSd4DCIs2gjqqgktJZT9uk6c59PUAhTpOceFKwo9AQ2k/fdrGtWNjn
-	 TeZdgp49pm51cVrO35WnnFx8IruuWVlbXewm4918dpty01qusThj7Ro2ifY8NaA7iMw==
+	t=1797373125;
+	b=4Gd337gjAlCQ48+FF7Xl5bApJlr1h0wETlIVt3b+Sw8fT1pmJRzm+NwtI/R3NRKDHg7o
+	 lGQvfjTblBnIa0deSGxPqh4tZA0UBtaWRmcxZNvuAgOqC16j3fwHShmAqZYZEPybpYhBf
+	 uWLCf9IVYawTqX4PQZ069dkH+Rt4VG17ZxXj21RYY6x+3RD9Bk6RIEa0xZ0mWUY8s4EXP
+	 SI0Z2TMWnz1WLcmL3oVFvu4OQHBhoG12avDBQpYX6tMwivYbLI4TyZaUscktKS3Z3sDxD
+	 ISSQLBSU5bbfsI2C7xOVRJSV86N8KUIhDgusfqTmDUy+8q7k+QfPuCVEC6BLqMsTl9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373097;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=;
-	b=cIIcPY90a0/4G1MzZ5xzanSb7kwvDG8xygkmYO3SxJ7TZJHJ8vH054qzOTT+0qaZXJ3Z
-	 uxIhipfEVGeeoVQtWpKGRBNv0fq0ED13JupCvFWmfPp6xHkQRqrdSgQPhnp7I8j5RVeuX
-	 vwGMN4N45Bcl1eLdnrO8VJXKEyRHy1bz2b3eP7awO1qqo8DVn0Cw9RN6z0rHhxsMLDug5
-	 Y8rWICmqyFeMrPLAF6OI/wk4cRQ3VYVmOJAFmnVgBpFtH9Ruls+ieJ96RvHzuwtRjmzjk
-	 wiWVKdYQzuyXHPXAHgTLpfO0XG9/C8h95yRiL8tjx1hUuO7A+AQTtfpCgtVK/sunEvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373125;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=F1HyUReIgq2WJkdZoqXQaWWZbhQWJO5nixhbW0NsGaE=;
+	b=TkqKN5qrHkG5uvVpp2rfhc5YlRmNOe/k1mBWHkNVMlU+7g6xRyUCxgKBqCwcai9/2qUK
+	 SNTp7Y8giKu02vV3UGI5wtSOb/+POMleLD1lJwMs1JUaTts7N7p0T5pVfC/blRD7505PL
+	 gw6WIfJIFtr5T16mLPC5MfBZPWqIppmINhPmgdc2PiUjwfTzHrf4OccLXa7M89f9wa0ai
+	 zXUEP4A6iTCPLVLBacnwNnahl30VJ0fdva77VQxlV6eSy4orH4URSF4RHGqJILoBmV3KR
+	 4Pb0znJxBYtposiE9srH+54Pa+9pdnkVUwQ5OcuGYjL+SZr8MI3nGqlG05fKyV1su1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=qIFsqBfF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNoNGSxD;
-	arc=none smtp.remote-ip=103.168.172.153
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dv8g2hAM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CA98606A322
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 22:18:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CA98606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277A3606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 22:18:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=qIFsqBfF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNoNGSxD
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id A3C6E14001D3
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:18:15 -0500 (EST)
-Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 17:18:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1797373093;
-	 x=1797459493; bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=; b=
-	qIFsqBfFOaguYJAVobotUrWt5E5TKxYZyV4qw2WGT5GJ/931w8IxgCpFiBZR68Xn
-	rBb2gF/W8UaD+/f5eovM1fOwsiJL80NCiJ629utX6M44AmMup8Rfk5IR3lT6YuWB
-	k3I52oFMaAsNFa/xiXg4E+gQSRN4+MCD7lWuA5z9OCTH/Zg8TJfNVdK9rTc2jbdC
-	kdHD0eUIkFT5bS3u77xhfJLu5kTCvv6i3IUVWXL1LirYyK65r4jIxGDeBZNUjeBD
-	QCNNhipOXqf9tq3mrpxG1bB1tFNpFvbErW/g1cIg6p6M2dPd5d6izg0haB4Ie0Zc
-	cbM5MhVKP8K1txgAygnVhQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797373093; x=
-	1797459493; bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=; b=F
-	NoNGSxDf9TjqrfYH4o7+zUPq+IRs5KMIFn8/Z22uXa5G4rSCKJ3TVWVAmdkaTD6x
-	GCQYHmACStMPOdjg24ir4o+SgkhI1mj6tBPadQZM6GuNx4R18p2coq3HAeh3hg4Z
-	A3Dbu7V8No+DAFTDHTFij51qoupE30TlgrjJ485GS4+yyckB737HITEpjv1i361y
-	a8fivLhAJfQT9pZ4mGVamRUo3lRqSPfmbFZihSPcqsJ8Jji78wAwdQGqvWvnBjDq
-	yAtMzBl21mP6Iv/ExnRtPVGlieXTscTxF00djGhDN7W5jhgLcGf3u7IkJmHyYAKn
-	ZCXdFA+k7kZvcrW/VEXEA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797373093; d=squebb.ca;
-	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:W3linPtwdmvvFC/7wHS2YUK3Qo94NQpLrSJerm9I8mxPXZe
-	Sb9qNb9FQ1sdYfrovC1INp09/5THe8LSC4qVzhpZcLyXUpO1NYIqwq83biVoDUSJ
-	/eR60jjNSrIh9y67qI/WRNydGlDIwO7QV1Wa9WXA2gNxpwhWyDfMaucqQ9Z9EURS
-	5PNxqo1XMpOJR5gyoC3qz6fLuyS8n0LmJAij9GfZpo3Jk1wj+97XD5ZoTdgpWvLj
-	8OEZMRKt9Kt/Wfg7SR0GHK2LZhj7ikN56PabXN9UIBuiC77iOiwEgzQTNO2j8UNC
-	fo0QF5fj+W+oNn5tEt6gKekA9raNi72AqXf7mNQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ZPwG4IfO5T995snB01GbAKpz4U3unGI6BtrmzMab+3s=:1iALTklkpZGOW4hBI0gMdbG95Y+A739ClxgnBqRzK5g=;
-X-ME-Sender: <xms:pLwha5YRElut2WFTO3Xl_5oim75DbBWBiQvveYkALVw22SbcCuMMTA>
-    <xme:pLwha7MUVSiOiKigU40YVVw8j20ZMqbzRjhcjKiCjdYOP8wcUKvfG3AGQBNKoe-Cf
-    icDwz6ySX98NJfce1OSsHixKfJxn2GXq3OeNEnTlZCdk6EtQXjsYdo>
-X-ME-Proxy-Cause: dmFkZTGWqXiBvgVE+O2V3e75NfYlMntxA71CKrv5IWokO9CGX4fLDbQKDnIE7LLx5LSGM2
-    RD+CK8+QWzqRxrgrflynn9j/i76nrHT1F3DHWcTpfCfaCkxytDFjjOI9oGEgM+KMPZO0ny
-    eIk1/Wh/k+NkWCOnbjWk7jmVNetROLPMjmBGN3rmdtX5PmIhUSxupFy+6ReZggAWlvVcT+
-    6rROmeNEokJxI68fhbfUenN4QX9dWoYicbix2oJw55LC14r8RA+K2SIiaQbV6LpMqVQOqg
-    zIDyxHau8/B3PfK4HKM3POak2CYp/ZIb4FbNBlg8opUv0eW8uOCx17gU93YCZyqnWTaWnW
-    0Go48GMBjriSF42QdxhTpSjD9p7j54zQfcxI+H6PHU/xwyzmr+SkOPa6mxwATaJObcrSpN
-    0jT/TlAO5SVXqcxMaWJPBlx/e/SldlLUsMFDlPwhkCNpOxfqwv1fCGhxgOOb5DT/F0opqB
-    yuzxM/BE1hhnAwvi5A4FF2SsDNL3L5yx43ZpPvSrQw5RMI5yFdCELtyUviO7n/uJh/Xbbd
-    2gINgQLwRJKtsyANe+ije3UCidoEiyGhP1g40OPeFPoQ0HsDLqNIkMCBzZTlRTUMG4b762
-    LYsafRRhdSiBzGHdbAGUHGZ02sJFwJidATjXlSOZsyzMdb+Grls8tJ3GPtYg
-X-ME-Proxy: <xmx:pLwha1W11YUkvPIbEq3PDNEQBkynRFSsA7gWalZ6WR-dslV9jARRFg>
-    <xmx:pLwha1C3q_iQ61g56sKUSk4_ePcc-aY9a1o3IGe3AlKc6Vtrz2UrNA>
-    <xmx:pLwhayfyuRmuAOlm3XO4-A17UIFKEpqjxoDfq6vBX1glP4mLhwJ5aQ>
-    <xmx:pLwha8qXWUUKf8cl4G1XM2-gLZRVFNP92Lkr7QW5pudh9ydKvab_6w>
-    <xmx:pbwha7w6ZTWzEHPb-TiZaLNQ8F_0GYFmxxjqIkB588QaikELXXDs40Cy>
-Feedback-ID: ibe194615:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 8BA762C00085; Tue, 15 Dec 2026 17:18:12 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dv8g2hAM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 10A2B1F00936;
+	Tue, 15 Dec 2026 22:18:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797373124;
+	bh=F1HyUReIgq2WJkdZoqXQaWWZbhQWJO5nixhbW0NsGaE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Dv8g2hAMK2MXrCgrOgwmO8FsIcI4XSqxeKNVse3q3nuI451TQ+1VrI8mpjb7DsyKF
+	 5eq3l1Ecz8+r2tqSOZ9aKMThJ1sc/+82XclM8haeye5SHbWvBLpuO8cnobEZsebtob
+	 07sXT/Ng7VH5tFLoooh97emv3jKEnF/qC9Ij6kz4fL/TLB/85YgQDcqk5HiYLG6+Yn
+	 25Fud4P/YOYTPTwmIf5yfdbARwTEwzz9vD4rWU9vzbCTq2988PXXgfDjEfaYdubNUc
+	 AmjURW/KsMPvJYGYFUfdXzPdd4rc20BqvoNwkOTqQAJZpxg2Ip6nGK/UJ5c2877w5v
+	 SqAB7JXw9QDiw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Adrian Ambrozewicz <aambrozewicz@nvidia.com>,
+	Kent Gibson <warthog618@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] gpiolib: let the character device free its IRQs first on chip removal
+Date: Tue, 15 Dec 2026 17:18:42 -0500
+Message-ID: <20261215221810.3234200-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121514-multiply-wildfowl-24a1@gregkh>
+References: <2026121514-multiply-wildfowl-24a1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,106 +60,225 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AjT8BP_GmRjN
-Date: Tue, 15 Dec 2026 17:17:52 -0500
-From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
-To: "Rong Zhang" <i@rong.moe>, "Derek J . Clark" <derekjohn.clark@gmail.com>,
- "Hans de Goede" <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "Armin Wolf" <W_Armin@gmx.de>, "Jonathan Corbet" <corbet@lwn.net>,
- "Shuah Khan" <skhan@linuxfoundation.org>,
- "Randy Dunlap" <rdunlap@infradead.org>
-Cc: "Vladyslav Karpenko" <karpenkovladyslav227@gmail.com>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- Gabriele <rocchiagabriele@proton.me>, stable@vger.kernel.org
-Message-Id: <b5e68c8d-787e-42eb-963c-057b00c6fabc@app.fastmail.com>
-In-Reply-To: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-Subject: Re: [PATCH 0/6] platform/x86: lenovo-wmi-other: Improve fan reporting and add
- simulated PWM control
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 13, 2026, at 12:12 PM, Rong Zhang wrote:
-> Fan monitoring and tuning through lenovo-wmi-other is of limited use in
-> practice. Fan channels are hidden unless the firmware provides
-> LENOVO_FAN_TEST_DATA, even on devices that advertise working RPM
-> attributes in LENOVO_CAPABILITY_DATA_00 and return live values. The RPM
-> constraints from Fan Test Data are consumed as-is, so meaningless values
-> produce nonsensical fanX_min/fanX_max and confusing tuning behavior.
-> Some firmware uses U32_MAX to signal that a reading is invalid, which
-> the driver reports as a real RPM. Finally, the only tuning interface is
-> fanX_target, which common fan control tools do not support, and its
-> 0=auto ABI is somewhat confusing.
->
-> This series fixes these problems and adds simulated pwmX/pwmX_enable
-> channels, so that standard userspace fan control tools can drive the
-> fans. pwmX is linearly mapped onto the fan's RPM range, and pwmX_enable
-> provides the usual full-speed/manual/auto modes.
->
-> Patch 1 fixes visibility of firmware attributes that are reported as
-> supported but return 0 at probe time. Visibility is decided once from a
-> runtime value, so attributes such as gpu_nv_cpu_boost are currently
-> hidden forever depending on the active thermal profile. Prefer a mode
-> that returns a non-zero value to keep the existing behavior, and fall
-> back to a zero-returning mode only when capdata01 reports full
-> VALID|GET|SET support and a valid zero-based range.
->
-> Patches 2 and 3 harden RPM handling: Fan Test Data is sanity-checked
-> and rounded to the RPM divisor before it is used or reported, and
-> readings above the maximum representable RPM are turned into -EIO
-> instead of being passed through to userspace.
->
-> Patch 4 keeps fan RPM telemetry available on devices without Fan Test
-> Data: readable channels are probed once at registration and exposed
-> read-only, while channels absent from a delivered Fan Test Data list
-> remain hidden by default so dummy fans stay hidden.
->
-> Patch 5 is a mechanical cleanup that replaces the open-coded HWMON
-> channel arrays with a helper macro based on a designated range
-> initializer. Patch 6 builds on it to add the PWM channels.
->
-> The PWM interface was requested in [1]. Patch 1 and the fan reporting
-> fixes (patches 3 and 4) were picked from Vladyslav Karpenko's series
-> [2][3], with commit messages and documentation reworked. The rest is
-> new in this series.
->
-> Reported-by: Gabriele <rocchiagabriele@proton.me>
-> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221347 [1]
-> Link: 
-> https://msgid.link/20261212-fix-lenovo-wmi-other-ro-fans-v2-0-99106e414897@gmail.com 
-> [2]
-> Link: 
-> https://msgid.link/20261212-fix-lenovo-wmi-other-zero-valued-attr-v2-1-ff2ea7bdb8ab@gmail.com 
-> [3]
-> Signed-off-by: Rong Zhang <i@rong.moe>
-> ---
-> Rong Zhang (3):
->       platform/x86: lenovo-wmi-other: Reject bogus RPM constraint
->       platform/x86: lenovo-wmi-other: Repeat HWMON channels with 
-> designated initializer
->       platform/x86: lenovo-wmi-other: Simulate HWMON PWM channels
->
-> Vladyslav Karpenko (3):
->       platform/x86: lenovo-wmi-other: Don't hide zero-valued attributes
->       platform/x86: lenovo-wmi-other: Return -EIO on invalid fan RPM
->       platform/x86: lenovo-wmi-other: Expose fan sensors without Fan Test Data
->
->  Documentation/wmi/devices/lenovo-wmi-other.rst |  18 ++
->  drivers/platform/x86/lenovo/wmi-other.c        | 340 ++++++++++++++++++++-----
->  2 files changed, 297 insertions(+), 61 deletions(-)
-> ---
-> base-commit: 98cb5733b2254ada642ae2f42d83d790c9625018
-> change-id: afe665eb-lwmi-fan-pwm-b8b14099b062
->
-The patches make for painful reading as I wish we could just fix these in FW and not have to go through these contortions. But I can see why they're needed right now as I don't have any levers to pull on.
+From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
 
-It looks like you have dev_warn/dev_info in useful places, so if a future platform that uses this driver gets added to the Linux program we have something to trigger off. Being able to identify the issue during the enablement phase would be helpful (I live in optimism). As I don't have hardware can you confirm that?
+[ Upstream commit 93552fdc4a400ed2742f57502c42439a4b7da293 ]
 
-Code looked good to me. Shame the FW implementation is all over the place.
+gpiochip_remove() force-frees the remaining IRQs, removes the irqchip,
+and only then calls the notifier on which the character device frees
+its IRQs. It may then free an IRQ it no longer owns, after its mapping
+was disposed of and the number reused, or from a release racing
+gpiod_free_irqs() and gpiochip_irqchip_remove(). free_irq() then warns
+"Trying to free already-free IRQ" or uses a disposed descriptor.
 
-For the series:
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+Herve Codina first proposed calling the notifier earlier [1]. Call it
+after the chip pointer is cleared and SRCU synchronized, when no ioctl
+can request IRQs, then free the rest. The release paths now free their
+IRQs before unregistering, under the lock the callback takes
+(config_mutex, or a new mutex for v1 line events). Initialise
+config_mutex on allocation: linereq_free() takes it, also on
+linereq_create()'s error returns.
 
-Mark
+IRQs left requested by in-kernel users are now freed after the chip
+pointer is cleared, when gpiod_*() calls fail.
+
+Reproduced with a test chip on the hierarchical irqchip: both races
+warned in 30 of 30 cycles; with this change, none.
+
+Link: https://lore.kernel.org/all/20240227113426.253232-1-herve.codina@bootlin.com/ [1]
+Fixes: ec8b6f55b981 ("gpio: free irqs that are still requested when the chip is being removed")
+Cc: stable@vger.kernel.org
+Signed-off-by: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+Reviewed-by: Kent Gibson <warthog618@gmail.com>
+Link: https://patch.msgid.link/20261124-gpiolib-chip-removal-v8-7-aambrozewicz@nvidia.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+[ sashal: adjusted context in gpiochip_remove() due to missing gpio_device_teardown_shared() ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/gpio/gpiolib-cdev.c | 37 ++++++++++++++++++++++++++-----------
+ drivers/gpio/gpiolib.c      | 28 +++++++++++++++++++++++-----
+ 2 files changed, 49 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/gpio/gpiolib-cdev.c b/drivers/gpio/gpiolib-cdev.c
+index d272397eaac5f..a9415374b1d1b 100644
+--- a/drivers/gpio/gpiolib-cdev.c
++++ b/drivers/gpio/gpiolib-cdev.c
+@@ -1612,19 +1612,25 @@ static void linereq_free(struct linereq *lr)
+ {
+ 	unsigned int i;
+ 
++	/*
++	 * Stop edge detection while still registered for the notification, so
++	 * that gpiochip_remove() does not get past it until the IRQs are freed.
++	 */
++	scoped_guard(mutex, &lr->config_mutex) {
++		for (i = 0; i < lr->num_lines; i++)
++			edge_detector_stop(&lr->lines[i]);
++	}
++
+ 	if (lr->device_unregistered_nb.notifier_call)
+ 		blocking_notifier_chain_unregister(&lr->gdev->device_notifier,
+ 						   &lr->device_unregistered_nb);
+ 
+-	for (i = 0; i < lr->num_lines; i++) {
+-		if (lr->lines[i].desc) {
+-			edge_detector_stop(&lr->lines[i]);
+-			gpiod_free(lr->lines[i].desc);
+-		}
+-	}
++	for (i = 0; i < lr->num_lines; i++)
++		gpiod_free(lr->lines[i].desc);
+ 	kfifo_free(&lr->events);
+ 	kfree(lr->label);
+ 	gpio_device_put(lr->gdev);
++	mutex_destroy(&lr->config_mutex);
+ 	kvfree(lr);
+ }
+ 
+@@ -1694,6 +1700,7 @@ static int linereq_create(struct gpio_device *gdev, void __user *ip)
+ 	if (!lr)
+ 		return -ENOMEM;
+ 	lr->num_lines = ulr.num_lines;
++	mutex_init(&lr->config_mutex);
+ 
+ 	lr->gdev = gpio_device_get(gdev);
+ 
+@@ -1713,7 +1720,6 @@ static int linereq_create(struct gpio_device *gdev, void __user *ip)
+ 		}
+ 	}
+ 
+-	mutex_init(&lr->config_mutex);
+ 	init_waitqueue_head(&lr->wait);
+ 	INIT_KFIFO(lr->events);
+ 	lr->event_buffer_size = ulr.event_buffer_size;
+@@ -1834,6 +1840,7 @@ static int linereq_create(struct gpio_device *gdev, void __user *ip)
+  * @eflags: the event flags this line was requested with
+  * @irq: the interrupt that trigger in response to events on this GPIO
+  * @irq_label: the name @irq was requested with
++ * @irq_lock: serializes freeing @irq on release and on chip removal
+  * @wait: wait queue that handles blocking reads of events
+  * @device_unregistered_nb: notifier block for receiving gdev unregister events
+  * @events: KFIFO for the GPIO events
+@@ -1848,6 +1855,8 @@ struct lineevent_state {
+ 	u32 eflags;
+ 	int irq;
+ 	char *irq_label;
++	/* release vs. chip removal notifier */
++	struct mutex irq_lock;
+ 	wait_queue_head_t wait;
+ 	struct notifier_block device_unregistered_nb;
+ 	DECLARE_KFIFO(events, struct gpioevent_data, 16);
+@@ -1883,8 +1892,10 @@ static int lineevent_unregistered_notify(struct notifier_block *nb,
+ 	struct lineevent_state *le = container_of(nb, struct lineevent_state,
+ 						  device_unregistered_nb);
+ 
+-	free_line_irq(le->irq, le, &le->irq_label);
+-	le->irq = 0;
++	scoped_guard(mutex, &le->irq_lock) {
++		free_line_irq(le->irq, le, &le->irq_label);
++		le->irq = 0;
++	}
+ 
+ 	wake_up_poll(&le->wait, EPOLLIN | EPOLLERR);
+ 
+@@ -1964,14 +1975,18 @@ static ssize_t lineevent_read(struct file *file, char __user *buf,
+ 
+ static void lineevent_free(struct lineevent_state *le)
+ {
++	scoped_guard(mutex, &le->irq_lock) {
++		free_line_irq(le->irq, le, &le->irq_label);
++		le->irq = 0;
++	}
+ 	if (le->device_unregistered_nb.notifier_call)
+ 		blocking_notifier_chain_unregister(&le->gdev->device_notifier,
+ 						   &le->device_unregistered_nb);
+-	free_line_irq(le->irq, le, &le->irq_label);
+ 	if (le->desc)
+ 		gpiod_free(le->desc);
+ 	kfree(le->label);
+ 	gpio_device_put(le->gdev);
++	mutex_destroy(&le->irq_lock);
+ 	kfree(le);
+ }
+ 
+@@ -2145,6 +2160,7 @@ static int lineevent_create(struct gpio_device *gdev, void __user *ip)
+ 	le = kzalloc(sizeof(*le), GFP_KERNEL);
+ 	if (!le)
+ 		return -ENOMEM;
++	mutex_init(&le->irq_lock);
+ 	le->gdev = gpio_device_get(gdev);
+ 
+ 	if (eventreq.consumer_label[0] != '\0') {
+@@ -2929,5 +2945,4 @@ int gpiolib_cdev_register(struct gpio_device *gdev, dev_t devt)
+ void gpiolib_cdev_unregister(struct gpio_device *gdev)
+ {
+ 	cdev_device_del(&gdev->chrdev, &gdev->dev);
+-	blocking_notifier_call_chain(&gdev->device_notifier, 0, NULL);
+ }
+diff --git a/drivers/gpio/gpiolib.c b/drivers/gpio/gpiolib.c
+index e1beb7be69012..b8aa077db41c8 100644
+--- a/drivers/gpio/gpiolib.c
++++ b/drivers/gpio/gpiolib.c
+@@ -814,11 +814,22 @@ bool gpiochip_line_is_valid(const struct gpio_chip *gc,
+ }
+ EXPORT_SYMBOL_GPL(gpiochip_line_is_valid);
+ 
+-static void gpiod_free_irqs(struct gpio_desc *desc)
++static void gpiod_free_irqs(struct gpio_chip *gc, struct gpio_desc *desc)
+ {
+-	int irq = gpiod_to_irq(desc);
+-	struct irq_desc *irqd = irq_to_desc(irq);
++	struct irq_desc *irqd;
+ 	void *cookie;
++	int irq;
++
++	/* Called with gdev->chip already NULL, so gpiod_to_irq() can't be used. */
++	if (!gc->to_irq)
++		return;
++	irq = gc->to_irq(gc, gpiod_hwgpio(desc));
++	if (irq <= 0)
++		return;
++
++	irqd = irq_to_desc(irq);
++	if (!irqd)
++		return;
+ 
+ 	for (;;) {
+ 		/*
+@@ -850,7 +861,7 @@ static void gpiochip_free_remaining_irqs(struct gpio_chip *gc)
+ 	struct gpio_desc *desc;
+ 
+ 	for_each_gpio_desc_with_flag(gc, desc, GPIOD_FLAG_USED_AS_IRQ)
+-		gpiod_free_irqs(desc);
++		gpiod_free_irqs(gc, desc);
+ }
+ 
+ static void gpiodev_release(struct device *dev)
+@@ -1282,7 +1293,6 @@ void gpiochip_remove(struct gpio_chip *gc)
+ 	/* FIXME: should the legacy sysfs handling be moved to gpio_device? */
+ 	gpiochip_sysfs_unregister(gdev);
+ 	gpiochip_free_hogs(gc);
+-	gpiochip_free_remaining_irqs(gc);
+ 
+ 	scoped_guard(mutex, &gpio_devices_lock)
+ 		list_del_rcu(&gdev->list);
+@@ -1291,6 +1301,14 @@ void gpiochip_remove(struct gpio_chip *gc)
+ 	/* Numb the device, cancelling all outstanding operations */
+ 	rcu_assign_pointer(gdev->chip, NULL);
+ 	synchronize_srcu(&gdev->srcu);
++
++	/*
++	 * No new interrupts can be requested through the character device now.
++	 * Have it free the ones it holds before forcibly freeing the rest, and
++	 * both before the irqchip and its mappings go away.
++	 */
++	blocking_notifier_call_chain(&gdev->device_notifier, 0, NULL);
++	gpiochip_free_remaining_irqs(gc);
+ 	gpiochip_irqchip_remove(gc);
+ 	acpi_gpiochip_remove(gc);
+ 	of_gpiochip_remove(gc);
+-- 
+2.53.0
+
