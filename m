@@ -1,67 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366943;
-	b=hb+RKAsNqHhMjEgQiFWVb6sywV/TCzbhJWbZ4f9ks5mDbNeWESLLQrrcCp4Qb/0lOfBb
-	 oMo+tYKtrbGs9ChTJfAsAUBJR0VHz6y8rOMxQrb8ek33S/D7y8WBFqtHpCyTkCwJr3CGe
-	 82iLYwgGgbTTFnBORFqXpa71enjaib3JN89dL1g366UkgoJC/qvc1/NhLTqtaDcDDo5jR
-	 6YCYv2aLv5idtoNLlxZymQWEAL/R92mbLhHLCqWiIi7Q0QiFw66CgU3WX4yHEr2s26F5l
-	 h/s8bciuJRMvWRjfArojmK6+khwGIFhTRyPajnNJ+fKs8+oDhPptSWQ856JqJ1e3bNg==
+	t=1797366948;
+	b=qsbX0bY2oL4EQ73A72uyv9TlniN/zIckUgk1eYuw3NHJbByuK6Wb5fi5mH4PtEW3hWNp
+	 yCpDQ2DLEnqY3EvEkYVLgieY8A6xJHGPcpU/Wsf6Bp6t00c7S0Ey4Umiwxg6mSKK4BfhS
+	 0rO8jyxJ1mPMSVy3t1Bg9dJiZFkT8N7AQ6A4s8MUii369cinMoCTs03FKhsUJBK1lg+z4
+	 SFDOwwTxOslvCWD1THfRODy+iDv004CJTD4E2cK08yYYec9K2rLG41W0r404vNJF9Agbk
+	 hTmedR0Zg5l/sfinkwWMhpN3V93l1YP2VnGKSWjz0WARvX/fwKmf2D1t781DgCdsvpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366943;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366948;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=egBjZhN9rO+Im7SLu/qZU1oC6hLlUmvc3v/olm2wcVE=;
-	b=Hi94VT750yewqEP7r8CbrJu7dMZzy+mINsuCMClyympi4ueCiqriXvDmD7AnmAcQ/+2R
-	 1i9m2KCaHzWhcw7i3YRA7uYYGF/h+tg8CoBXdZCMVIfcGTBujjei/AaNRU3t9axs/8o6L
-	 uUXa1Pz4kiYkFWk+5HHc9nyh8QUr8OFYN8Gk11zqhON8HqQGkiPxUorgzLoAARLJkS4Ii
-	 oqVBiUp0qjmsgFslv4d68/TC+h7PGioJdg6Myx41YyyFNOeo2tWbuQRMx+O5CcJYnD0XK
-	 DsSnmCiIe5QGBDlZuDp7DQr2Y9EtnT4hdBOYU7B/W9Y558Ax1bPBOL3VjdZv0KaN9cQ==
+	bh=p96+kQTDZYwq/e2TPP37nLce3VblztO+Pfl0Ymo7oFI=;
+	b=hBhMqIXLK5GBfHAd8JKF8B9eCHHtPhyaod6c8KzFV7jpQWIwRoP0MUhSLJ8ecv9mc63+
+	 5qulXiMS3P8Y/psQdqg+C8LSador19S29IGKk1qB00r2W2qMaIp7meE1t7CpGDEsWxML9
+	 oTWEfGMLlfazu4y9EwFf26yj5PMqq/9eWyXaFi9c9/+qVaNxiKa2B5j+gGqRrv4thfPUf
+	 ZgPJF/JSJFErxTXRjzMCD9XERLJTibyyMDVO4Db730G5xPCd7P1vtmBmd048Tket4X/tP
+	 ZmMpCzMb8qmO6d2/cP5cgpyxUbKoD5GsrZXdis5N8VHuSk05DzaNxLKqFwzzThRKqbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7psnwRf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJMEHwcx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75067606A327;
-	Tue, 15 Dec 2026 20:35:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A59E606A684;
+	Tue, 15 Dec 2026 20:35:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7psnwRf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827E71F01564;
-	Tue, 15 Dec 2026 20:35:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJMEHwcx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3498C1F01564;
+	Tue, 15 Dec 2026 20:35:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797366943;
-	bh=egBjZhN9rO+Im7SLu/qZU1oC6hLlUmvc3v/olm2wcVE=;
+	s=k20260515; t=1797366948;
+	bh=p96+kQTDZYwq/e2TPP37nLce3VblztO+Pfl0Ymo7oFI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I7psnwRfpOFIKCuukCMzXsgw4dxt0pg7M8pLgDIOoIBEHUbI2n50qNF9Gl9f+y/gJ
-	 DzttGvT+u4XuVfdi30qkbHIhSFBOcg2Fh03QhY4sU3SK3hbv3zq42eb+9yamghkvLS
-	 xRVR4EoJEfrUAIickbLGV45v1CXMpJFMM/cl2wes1UOrUkcNHTxH8mui05loJfngQb
-	 zdXyPoS1kytOGNQezSM/0wmX6emiAx2bzznS/QUUXWlsw5ADV6N3NRybmM7wA7vo9x
-	 yQ5S2Tg20ZgjegIyGcU7RF4HKql4nkgsJVEXtBtlkTAjH9TZ7DKSQ5zsVszZu2XfX2
-	 gm4yko8l0W6Kw==
+	b=cJMEHwcxseIw8thLdttoKxh1UsKZ/tzLda/F2rAaZeNSVY+FobUZJkWX4NsEkChdq
+	 GxzqpUHuIj/fsdfB9vgRR0/ZcaXKTXCu5zQ+yKsyXxCmK4ctYUtx3veiSGo9nfV7bS
+	 2KMnt38tF5fZCrURCBPBIRkkVc0rDuRQZxTRQ6M83HgX7OM1OBAVRnFFyUdz8L2hBc
+	 HGPInHHJbyk0R4Oes6p+WftuLvlaNEHFuQXfGF8vkxh9jHauKfp7sfTPgjY431sNKp
+	 EusXoXfapWuhE5tdjOgvZ3zY+kSRRGfQS4QJTOeutgSCVe7E9bXrIbYmHp9ivMJqAv
+	 1vIVJAh/T2XHA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Yu Kuai <yukuai@fnnas.com>,
-	Xiao Ni <xiao@kernel.org>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Alasdair Kergon <agk@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	joseph.qi@linux.alibaba.com,
-	linux-raid@vger.kernel.org,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yunye Zhao <yunye.zhao@linux.alibaba.com>
-Subject: Re: [PATCH 6.6.y 00/17] md/dm-raid: fix reshape/suspend regressions
-Date: Tue, 15 Dec 2026 15:35:22 -0500
-Message-ID: <2026-12-15-1-daily-reply-0004@kernel.org>
+	inux-ide@vger.kernel.org,
+	regressions@lists.linux.dev,
+	Niklas Cassel <cassel@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Arthur Husband <artmoty@gmail.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	David ENJOLRAS <david.enjolras@r2s-cyberdefense.fr>
+Subject: Re: [REGRESSION] ahci: forced 32-bit DMA on JMB585 causes silent page cache corruption on Intel; please backport 6b28e0e7a073
+Date: Tue, 15 Dec 2026 15:35:25 -0500
+Message-ID: <2026-12-15-1-daily-reply-0007@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215094737.97638-1-yunye.zhao@linux.alibaba.com>
-References: <20261215094737.97638-1-yunye.zhao@linux.alibaba.com>
+In-Reply-To: <PATP264MB7258ECB1A600CBA7FF91DB2C995F2@PATP264MB7258.FRAP264.PROD.OUTLOOK.COM>
+References: <PATP264MB7258ECB1A600CBA7FF91DB2C995F2@PATP264MB7258.FRAP264.PROD.OUTLOOK.COM>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,27 +67,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> 17 patches in upstream order: the fix series plus the 2026 follow-ups
-> (suspend wakeup, UAF, dm requeue, stale bi_status).
+> Please consider backporting upstream commit
+>
+>   6b28e0e7a073 ("Revert "ata: ahci: force 32-bit DMA for JMicron JMB582/JMB585"")
+>
+> to the stable trees that carry the original quirk (at least 6.12.y and
+> 6.18.y, and 5.10.y if it still gets releases).
 
-I can't take the series as is. 05/17 and 12/17 have problems on 6.6,
-see my replies to those two. Also:
+Queued for 7.3, 6.18, 6.12 and 6.6, thanks. On 6.18, 6.12 and 6.6 the
+PCI table hunk was adjusted for the older table layout.
 
-- 17/17 is tagged as a backport of 661102bb87e4 ("md/raid5: split
-  reshape bios before bitmap accounting"), but it has its own subject
-  ("md/raid5: clear bio status after waiting for reshape") and takes only
-  the bi_status clearing from that commit. Please send it as a
-  stable-only patch that says so.
+6.1 is not taken. On 6.1 the AMD root-cause fix 4fde44822512
+("x86/PCI: Disable enhanced atomics on AMD NBIO 7.7 and 7.11") has no
+effect on NBIO 7.11 parts (Strix, Krackan, Strix Halo), because the
+x86/amd_nb PCI IDs it depends on are not in 6.1:
 
-- 6.18 and 6.12 have the same stale BLK_STS_RESOURCE that 17/17 clears,
-  and nothing covers it there. I've queued 418b3e64e445 ("md/raid5: Fix
-  UAF on IO across the reshape position") for 6.18 and 6.12 and
-  97cb8be0fd4c ("dm-raid: only requeue bios when dm is suspending") for
-  6.12, but the bi_status fix needs to go to 6.18.y and 6.12.y first.
+  c64016609b6f ("x86/amd_nb: Add PCI IDs for AMD Family 1Ah-based models")
+  0e640f0a47d8 ("x86/amd_nb: Add new PCI IDs for AMD family 0x1a")
+  59c34008d3bd ("x86/amd_nb: Add new PCI IDs for AMD family 1Ah model 60h")
 
-- Please get an md or dm maintainer's ack on the 6.6 adaptations.
-
-Could you send a v2?
+Reverting the JMB582/585 quirk there would bring the AMD corruption back
+on those platforms. A 6.1 backport would need those IDs first, with a
+test on such a machine.
 
 -- 
 Thanks,
