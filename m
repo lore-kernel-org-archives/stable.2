@@ -1,62 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797305858;
-	b=TP5+htaNJw0uSGGPJTRo+nXQA2WGnhFZDPk+mp+0/D7xgVrmOYZn8m0ks22GkyooMQSa
-	 kbUTZ6YraFBgxrwLt2cLFhh8pE66JB9GlubCN4Afga/XIWlKQ7Nq33hZDVmRfu89uYOJC
-	 9xmDo9+WilR+HIIZTNPTn9u13Bhh82ZruOiswYxsuz1PtVmZUk/2mbU0Qeb0tV6ux52Rd
-	 Uh2gwUGlT5Wh+k9uK7/FBGk3M1TOS+qNJAiOJ0P8E5O6g2aNOgj4lNihhu0t9c7CYyxxm
-	 jcULhI2M3/ki8cNMCLDamfA7PqpcjWhleNjzh8crgKn//p7ykvVwN7S06yIU1y+OP2Q==
+	t=1797305960;
+	b=QDnOy1vK+UTibHFCk1ndE52GXXevSWJgMqI8SFzr7FFgxP/yREk9ynm5zQ/WFwaW0w/0
+	 HiHOoX1eRpx2c8fioeyc9z4gA0PfQmNGe+GMvuWsuOa/83zFm7w8jjS69ppIDCwtBtihM
+	 0157s3mhJwwUE6smwYTZ0hYzj53dRcpGFJ7OWrFam+6Qs/EGtYdfZT/QAKWpk1+n0LK5x
+	 ap9lMT6HqNuib4uPEq0kKFsnPrpm+yQ4G62JUgOFqsr/Pv06jHzAjl8MsEpav9QKihOd+
+	 83yIafo01Vii5ZLLKQrUncC7Gw3oU6YrUl1EK/msKKZdk1wXURzVj1+9KZ8F38o1Tcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797305858;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=v4mVqQIiArSqW2CpApobtIP3/zwxaEPubGN1dFQ61b4=;
-	b=YeZBKhQ6sI6cj9OtY6VHFk9SkskUENUeOmmRNZTY7MIZlQIlS11smelOyk4OCpy5p0Fs
-	 NwE6UkeGUccGMvM0SAt6PGQuWQTv5yy82MTVUcrD4qjZGiMCKMo8efF/S2S/qfiTbIaCH
-	 sU2vaY5JTJyRleSfpz0FJkRoG1U/MSeDfep+OssxgTGjTLZpFcULvJnnA2UxJP1XTJn7h
-	 MG4RG8k8niXqtJi/KbmeJyjYD0I4FiK2QSwzv/tWoSyqjftEjvfAZ0PAUdxql242plSjK
-	 Xem9ooLYnx2pM9Y0Vci9fm9O6w+1G9bjN4PTCbMkuGEYPFI9FjSecfPew2MJpI71D6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797305960;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ePk6FqlLpsjiQRhkxoYAAUZd+AJz4DPg/iSEkvM3Hnw=;
+	b=aX4xS0e/fRv/j23I70J8RYQWieDPDCIMaq/xp//vxencx/BtLRmcWtSDwmI4DPlJm/ca
+	 V9kbk+UqvnJmbrzFShL3W9r5NmFER/Fs4fegH/UWOC0WlClUmyix4mQucvaTzugs+EWjz
+	 /325iSDb6V9O3FGGfqEVJIRFO7vXY96c0rCXbMjPIKT6RHkV2D3gwaNwnsDOCls9Fi0TG
+	 38ce6uHQYZu3GJxLyYEdgsRTxtRCGraqUTvC+HXItNObnQsFz8vE1AlWKt/A0bWyIUlN9
+	 zoFZRXnFknhOrlI//cX1n6da98w42KQb6KXMrZiM2hss2AaDJN1v0WdHhUF/75UYE7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PmKfoVqL;
-	arc=none smtp.remote-ip=113.46.200.227
-Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dAd+XMG6;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6114A606A324;
-	Tue, 15 Dec 2026 03:37:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6114A606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0FC0606A31D
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 03:39:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0FC0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PmKfoVqL
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=v4mVqQIiArSqW2CpApobtIP3/zwxaEPubGN1dFQ61b4=;
-	b=PmKfoVqLwlALACQFLeBKmIWqZ0c+QSdtcpjQUOFtJBVFk110JtrGFzvaZnCtWJqUBVbyJitKM
-	2VtAlmHFE4ip34X4VI4RoGGUssa5TW/dvu0EUG9bGEQtfIcsqiwDSbC3DtjNCylpg/NklBB1vST
-	UZqocFtRi7vU5FDmhr7YWJA=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jpN486r9BznTVr;
-	Tue, 15 Dec 2026 11:35:52 +0800 (CST)
-Received: from dggpemr500003.china.huawei.com (unknown [7.185.36.129])
-	by mail.maildlp.com (Postfix) with ESMTPS id 6C4FB4057C;
-	Tue, 15 Dec 2026 11:37:33 +0800 (CST)
-Received: from whupemq100015.china.huawei.com (7.152.185.230) by
- dggpemr500003.china.huawei.com (7.185.36.129) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 15 Dec 2026 11:37:33 +0800
-Received: from [10.174.177.171] (10.174.177.171) by
- whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Tue, 15 Dec 2026 11:37:32 +0800
-Message-ID: <710c7f02-46fe-43d3-8725-e3e5d4ac68ec@huawei.com>
-Date: Tue, 15 Dec 2026 11:37:31 +0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dAd+XMG6
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921d44e2cebso3468276d6.2
+        for <stable@vger.kernel.org>; Mon, 14 Dec 2026 19:39:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797305959; x=1797910759; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ePk6FqlLpsjiQRhkxoYAAUZd+AJz4DPg/iSEkvM3Hnw=;
+        b=dAd+XMG6bo3j94BMhMddVK2gTEWMfWytzbYehE+apC+LhbaJ1SDFhzJxhdVFW+CK05
+         +BcFwPLsHu7OBSsVaG8XMop3Cj9naYWmMGimh9Ka/BBE5XiSUs/2/dDZ8UoCi/a4Y4Ld
+         crXJ/Uz0OAI3+zt844XQXI2Ka7ULlTzodquzTQjIpgIxUqZwRhwEVz+K/YkFqpLh5pVJ
+         eOgLN85oP5ODRPWFT474qilemjSI+3JiKphym36g1w1WBO7FIzOArZobcNafasAcv4wH
+         R+zj6nq1s4Ere3JpAb50fbsa/dEG+o41Dz0/wQ/m2r1Nu8H3z/k7f4doi+K+ybUtaFBv
+         882w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797305959; x=1797910759;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ePk6FqlLpsjiQRhkxoYAAUZd+AJz4DPg/iSEkvM3Hnw=;
+        b=xsT9sS9i0Gy/ysi1ebUTbW97NMRlwZpdV+2zrtmqIY1Y39Bn8n1nL0CcB2RLb1SBNE
+         hSQ3tt9K7DD5fve/MbHE/9/ySm9ZjMUMsR/qRPyQ6A5YAWbPE3rg0ZnhB1gqozlxx6HV
+         Q9at3Uk+0JMsbVdWaXev4REtiEUeuNUZ8gqbakZF4VjmhIa+YyrGSyniJqTxVN7+UrG7
+         nT8rprFpU50JVxCya/n16uBgf+b6/fjZwKcFzUDXDoBsNBbKJbMtK9NSvvH7AWCo5rMX
+         Mmn/vmdI1lCgRd9c0t27VtKarxlpLk/viEgkI819ZkatTK2VLKCq9swFhQ6MdppGE0Z+
+         oQtg==
+X-Forwarded-Encrypted: i=1; AL+hErEHrmFw245s41NNn6OxCcTXcEow4uKJuSRjoypMSV26qbT//vbhcIJrIJsCdvJYBRH/kWz1HpQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/JmzMFoCMiuaEGOpuyV9wHHz3hS0Grj6BKuu0mJAUWA1hL53IP
+	MLanfH6QCjDLewTx5XsCV3WkXYUv8aUwjG7K3WkHjJgaUKUkyFAZwLlbTLbwDRt9GxAyRyfhJ3q
+	Azgr3FQxwLg==
+X-Received: from qkpa26.prod.google.com ([2002:a05:620a:439a:b0:947:ae26:eb63])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:40c6:b0:94c:96be:5ae7
+ with SMTP id af79cd13be357-94c96be5b5emr883335185a.15.1797305958674; Mon, 14
+ Dec 2026 19:39:18 -0800 (PST)
+Date: Mon, 14 Dec 2026 22:39:18 -0500
+In-Reply-To: <179694478159.3148.15097576649671764579@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,140 +79,227 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ubifs: stop background thread and timers before freeing
- mount resources
-To: Ziheng Wei <zihengw03@163.com>, Richard Weinberger <richard@nod.at>
-CC: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-References: <20261214132501.227820-1-zihengw03@163.com>
-From: Zhihao Cheng <chengzhihao1@huawei.com>
-In-Reply-To: <20261214132501.227820-1-zihengw03@163.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
- whupemq100015.china.huawei.com (7.152.185.230)
+Mime-Version: 1.0
+References: <MA0PR01MB9217C91E66D2496FAF4A922BFD572@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
+ <179694478159.3148.15097576649671764579@kernel.org>
+Message-ID: <willemb.150920da0d3@google.com>
+Subject: Re: [PATCH net v3 2/2] net: stmmac: retry a failed RX refill from a timer
+From: Willem de Bruijn <willemb@google.com>
+To: netdev-bot+sashiko@kernel.org, Anandu.Padinhare@electrifex.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	netdev@vger.kernel.org, mcoquelin.stm32@gmail.com, 
+	alexandre.torgue@foss.st.com, ast@kernel.org, daniel@iogearbox.net, 
+	hawk@kernel.org, john.fastabend@gmail.com, sdf@fomichev.me, 
+	linux-stm32@st-md-mailman.stormreply.com, 
+	linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org, 
+	rmk+kernel@armlinux.org.uk, cfsworks@gmail.com, nb@tipi-net.de, 
+	david.wu@rock-chips.com, lorenzo@kernel.org, contact@c127.dev, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
+netdev-bot+sashiko@ wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>=20
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+>=20
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>=20
+> - [Medium] net: stmmac: stmmac_rx_refill_timer() leaves RX DMA IRQ
+>   unmasked
+> - [Low] Stable backport dependency not recorded.
+>=20
+> --
+>=20
+> net: stmmac: retry a failed RX refill from a timer
+>=20
+> When a poll leaves at most STMMAC_RX_REFILL_THRESH slots with the DMA,
+> this patch arms a per-channel timer that schedules RX NAPI about 10 ms
+> later, so a page_pool refill that failed gets retried without an RX
+> interrupt. It also moves the dirty_rx check in stmmac_rx() so it runs
+> before the descriptor status is read. When the refill then succeeds,
+> stmmac_rx() returns the full budget so NAPI polls again.
+>=20
+> Link: https://lore.kernel.org/netdev/20260331195927.3353cc6d@kernel.org/
+> Link: https://lore.kernel.org/netdev/20260402174049.0ac088cc@kernel.org/
+>=20
+> > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/driver=
+s/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > index 15c6fb5319650..b9fa2d65dc062 100644
+> > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+>=20
+> [ ... ]
+>=20
+> > @@ -284,6 +315,10 @@ static void __stmmac_disable_all_queues(struct stm=
+mac_priv *priv)
+> >  		if (queue < tx_queues_cnt)
+> >  			napi_disable(&ch->tx_napi);
+> >  	}
+> > +
+> > +	/* With NAPI disabled no poll can re-arm the refill timers */
+> > +	for (queue =3D 0; queue < rx_queues_cnt; queue++)
+> > +		timer_delete_sync(&priv->channel[queue].rx_refill_timer);
+> >  }
+>=20
+> [Severity: Low]
+> Should the applied commit message record the stable dependency on the
+> previous patch in the series?
+>=20
+> stmmac_setup_tc_block_cb() calls __stmmac_disable_all_queues(), so a
+> cls_u32 or flower offload change now cancels a pending refill timer. Afte=
+r
+> that, only the poll loop added by "net: stmmac: poll RX after the tc bloc=
+k
+> callback re-enables NAPI" can re-arm it:
+>=20
+> stmmac_setup_tc_block_cb() {
+>     __stmmac_disable_all_queues(priv);
+>     ...
+>     stmmac_enable_all_queues(priv);
+>     ...
+>     local_bh_disable();
+>     for (queue =3D 0; queue < priv->plat->rx_queues_to_use; queue++) {
+>         ...
+>             napi_schedule(&ch->rx_napi);
+>     }
+>     local_bh_enable();
+> }
+>=20
+> Suppose a stable tree takes this patch without that one. A tc change
+> during memory pressure would then cancel the retry with nothing to re-arm
+> it. RX could stay stalled, which is the failure the commit message says
+> this patch fixes.
+>=20
+> The applied message has a bare Cc: stable and a Fixes: tag for the initia=
+l
+> driver commit. The only mention of the other patch is this sentence:
+>=20
+>     With this patch and the previous one, receive came back by
+>     itself in every run
+>=20
+> The explicit dependency is only in the v3 changelog below the --- line,
+> and that changelog is dropped when the patch is applied. Could a
+> prerequisite note be added to the Cc: stable line, as described in
+> Documentation/process/stable-kernel-rules.rst?
+>=20
+> There is a similar question for stmmac_rx(). The at_dirty change reworks
+> the dirty_rx check added by 0bb05e6adfa9 ("net: stmmac: Prevent NULL dere=
+f
+> when RX memory exhausted"). It also fixes the missed-frame behaviour that
+> commit introduced. Should 0bb05e6adfa9 also be named, either in a Fixes:
+> tag or as a stable prerequisite?
+>=20
+> [ ... ]
+>=20
+> > @@ -263,6 +265,35 @@ static void stmmac_verify_args(void)
+> >  		pr_warn("stmmac: module parameter 'flow_ctrl' is obsolete - please r=
+emove from your module configuration\n");
+> >  }
+> > =20
+> > +/* The RX DMA suspends once it has used all its buffers, and not every=
+ core
+> > + * raises an interrupt that schedules RX NAPI when that happens, so a =
+refill
+> > + * that failed for lack of memory might never be retried. Retry it fro=
+m a
+> > + * timer when few slots are left with the DMA.
+> > + */
+> > +static bool stmmac_rx_refill_needed(struct stmmac_priv *priv, u32 queu=
+e)
+> > +{
+> > +	struct stmmac_rx_queue *rx_q =3D &priv->dma_conf.rx_queue[queue];
+> > +
+> > +	return CIRC_SPACE(rx_q->cur_rx, rx_q->dirty_rx,
+> > +			  priv->dma_conf.dma_rx_size) < STMMAC_RX_REFILL_THRESH;
+> > +}
+> > +
+> > +static void stmmac_rx_refill_timer_arm(struct stmmac_channel *ch)
+> > +{
+> > +	unsigned long expires =3D jiffies +
+> > +				msecs_to_jiffies(STMMAC_RX_REFILL_RETRY_MS);
+> > +
+> > +	if (!timer_pending(&ch->rx_refill_timer))
+> > +		mod_timer(&ch->rx_refill_timer, expires);
+> > +}
+> > +
+> > +static void stmmac_rx_refill_timer(struct timer_list *t)
+> > +{
+> > +	struct stmmac_channel *ch =3D timer_container_of(ch, t, rx_refill_tim=
+er);
+> > +
+> > +	napi_schedule(&ch->rx_napi);
+> > +}
+> > +
+> >  static void __stmmac_disable_all_queues(struct stmmac_priv *priv)
+> >  {
+> >  	u8 rx_queues_cnt =3D priv->plat->rx_queues_to_use;
+>=20
+> [Severity: Medium]
+> Does stmmac_rx_refill_timer() need to mask the RX DMA interrupt before
+> it schedules NAPI?
+>=20
+> stmmac_napi_poll_rx() arms rx_refill_timer, then usually completes NAPI
+> and calls stmmac_enable_dma_irq() for the channel, so the RX interrupt
+> is unmasked by the time the timer fires. The callback then calls
+> napi_schedule() directly and leaves it unmasked. The two existing
+> places that schedule NAPI for a channel, stmmac_napi_check() and the
+> sibling stmmac_tx_timer(), mask the channel interrupt first:
+>=20
+>     if (likely(napi_schedule_prep(napi))) {
+>         unsigned long flags;
+>=20
+>         spin_lock_irqsave(&ch->lock, flags);
+>         stmmac_disable_dma_irq(priv, priv->ioaddr, ch->index, 0, 1);
+>         spin_unlock_irqrestore(&ch->lock, flags);
+>         __napi_schedule(napi);
+>     }
+>=20
+> With the interrupt left unmasked, the poll started by the timer runs
+> with RX interrupts live. If the refill now succeeds, stmmac_rx_refill()
+> restarts the RX DMA, and if the poll stopped at dirty_rx, stmmac_rx()
+> returns limit so NAPI stays scheduled. Each RX interrupt that arrives
+> meanwhile goes through stmmac_napi_check(), where napi_schedule_prep()
+> fails because NAPIF_STATE_SCHED is already set. That sets
+> NAPIF_STATE_MISSED and skips stmmac_disable_dma_irq(), so the mask is
+> never applied. When a poll finally completes under budget,
+> napi_complete_done() sees MISSED and reschedules, so the interrupt
+> stays unmasked across polls for as long as frames keep arriving.
+>=20
+> On cores without RIWT (use_riwt =3D=3D 0), stmmac_rx_need_ic() sets IC on
+> every descriptor, so this is one hard interrupt per frame while NAPI
+> is already polling, which is the load NAPI masking exists to avoid.
+> It is not a stall, and it clears once traffic pauses long enough for a
+> poll to finish with no interrupt in between. But it lands in exactly
+> the recovery path this patch adds, under memory pressure with a burst
+> of traffic waiting.
+>=20
+> Could the callback follow stmmac_tx_timer() instead, using
+> napi_schedule_prep(), then stmmac_disable_dma_irq(priv, priv->ioaddr,
+> ch->index, 1, 0) under ch->lock, then __napi_schedule()? That looks
+> safe against teardown too. napi_disable() leaves NAPIF_STATE_SCHED set
+> before timer_delete_sync() runs, so napi_schedule_prep() would fail
+> without touching the DMA registers.
+>=20
+> --=20
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/MA0PR01MB9217FBE758C5792E5F413750FD572%40MA0PR01MB9217.INDPRD01.PROD.OU=
+TLOOK.COM
 
-
-在 2026/12/14 21:25, Ziheng Wei 写道:
-> In mount_ubifs(), the background thread c->bgt is started before
-> ubifs_read_master(), LPT setup, journal replay, and recovery. On a failure
-> after kthread_run(), the error path currently frees orphans, destroys the
-> journal, frees LPT structures, and frees c->mst_node and c->rcvrd_mst_node
-> before calling kthread_stop(c->bgt), while free_wbufs() also frees
-> c->jheads without canceling write-buffer hrtimers.
-> 
-> During a read/write recovery mount (such as ubifs_recover_size()),
-> non-synchronous journal writes can arm write-buffer timers whose callback
-> wakes c->bgt. Stopping c->bgt and freeing c->jheads without first
-> canceling those timers leaves both c->bgt and wbuf_timer_callback_nolock()
-> able to access freed mount state.
-
-Hi Ziheng,
-I think the problem can theoretically happen in ubifs authentication 
-mode, and there is only one place ('ubifs_recover_size(c, false)') could 
-trigger aysnc journal write. And I hope you can provide a reproducer to 
-verify it.
-
-I think a better solution looks like the error handling path in 
-ubifs_bg_wbufs_sync, how do you think?
-diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
-index 38972786817e..7f4a64ae800b 100644
---- a/fs/ubifs/super.c
-+++ b/fs/ubifs/super.c
-@@ -1198,7 +1198,7 @@ static int check_free_space(struct ubifs_info *c)
-   */
-  static int mount_ubifs(struct ubifs_info *c)
-  {
--       int err;
-+       int err, i;
-         long long x, y;
-         size_t sz;
-
-@@ -1578,6 +1578,13 @@ static int mount_ubifs(struct ubifs_info *c)
-  out_master:
-         kfree(c->mst_node);
-         kfree(c->rcvrd_mst_node);
-+       for (i = 0; i < c->jhead_cnt; i++) {
-+               struct ubifs_wbuf *wbuf = &c->jheads[i].wbuf;
-+
-+               mutex_lock_nested(&wbuf->io_mutex, wbuf->jhead);
-+               cancel_wbuf_timer_nolock(wbuf);
-+               mutex_unlock(&wbuf->io_mutex);
-+       }
-         if (c->bgt)
-                 kthread_stop(c->bgt);
-  out_wbufs:
-
-> 
-> Add a ubifs_stop_bgt() helper above mount_ubifs()'s kernel-doc comment
-> to cancel write-buffer timers and stop c->bgt, invoke it at out_orphans,
-> out_journal, out_lpt, and out_master, and cancel wbuf timers inside
-> free_wbufs() before freeing c->jheads.
-> 
-> Compile-tested only on x86_64.
-> 
-> Fixes: 1e51764a3c2a ("UBIFS: add new flash file system")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ziheng Wei <zihengw03@163.com>
-> ---
->   fs/ubifs/super.c | 21 +++++++++++++++++++--
->   1 file changed, 19 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
-> index 38972786817e..7e12b3105971 100644
-> --- a/fs/ubifs/super.c
-> +++ b/fs/ubifs/super.c
-> @@ -875,6 +875,7 @@ static void free_wbufs(struct ubifs_info *c)
->   
->   	if (c->jheads) {
->   		for (i = 0; i < c->jhead_cnt; i++) {
-> +			hrtimer_cancel(&c->jheads[i].wbuf.timer);
->   			kfree(c->jheads[i].wbuf.buf);
->   			kfree(c->jheads[i].wbuf.inodes);
->   			kfree(c->jheads[i].log_hash);
-> @@ -1189,6 +1190,20 @@ static int check_free_space(struct ubifs_info *c)
->   	return 0;
->   }
->   
-> +static void ubifs_stop_bgt(struct ubifs_info *c)
-> +{
-> +	int i;
-> +
-> +	if (c->jheads) {
-> +		for (i = 0; i < c->jhead_cnt; i++)
-> +			hrtimer_cancel(&c->jheads[i].wbuf.timer);
-> +	}
-> +	if (c->bgt) {
-> +		kthread_stop(c->bgt);
-> +		c->bgt = NULL;
-> +	}
-> +}
-> +
->   /**
->    * mount_ubifs - mount UBIFS file-system.
->    * @c: UBIFS file-system description object
-> @@ -1570,16 +1585,18 @@ out_infos:
->   	list_del(&c->infos_list);
->   	spin_unlock(&ubifs_infos_lock);
->   out_orphans:
-> +	ubifs_stop_bgt(c);
->   	free_orphans(c);
->   out_journal:
-> +	ubifs_stop_bgt(c);
->   	destroy_journal(c);
->   out_lpt:
-> +	ubifs_stop_bgt(c);
->   	ubifs_lpt_free(c, 0);
->   out_master:
-> +	ubifs_stop_bgt(c);
->   	kfree(c->mst_node);
->   	kfree(c->rcvrd_mst_node);
-> -	if (c->bgt)
-> -		kthread_stop(c->bgt);
->   out_wbufs:
->   	free_wbufs(c);
->   out_cbuf:
+Please address the Sashiko findings in v4: in patch 1/2, extend the
+catch-up loop to cover non-ZC tx_napi queues up to max(rx, tx) queues
+(and consider guarding the NAPI disable/enable/schedule sequence on
+netif_running()), and in both patch 1/2 and patch 2/2's
+stmmac_rx_refill_timer(), mask the channel DMA IRQ under ch->lock after
+napi_schedule_prep() before __napi_schedule() (matching
+stmmac_tx_timer()). Since we are at v7.4-rc6 and these are long-standing
+issues, please also target net-next for v4.
 
