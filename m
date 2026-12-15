@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354737;
-	b=fZreLNa62OWFwMGLGHGrYJEh4NcOu5QAKKXS7ZeXwH1B3kwpMjBiahQ4h529PFb9cHnD
-	 MCJntzWOjn1OKqKtblLoehqRtlpWWKfk4su/nrUh7E02pJDv61yhW2VRsS0sjku51r04X
-	 0EPe7vNjkfYGmZ+F9mj3Wigu1OKYpUWp+ue7yEhoODuacNWorNDYFE4Cr+zQ3Xld/3Xs8
-	 vHoIsk4jmh2O6eKtQqFTGb88ek5tQsljJEQBf4Y2ZvEyMdxcwLlBy64wm4GONPBbPYq1g
-	 1pzNiIE1x2myD4CEFhhsdB9xNLzbn0dLxH/QHdACylioSB/qW0h7AqR4TkwAIfWoh5g==
+	t=1797355058;
+	b=AoQlKJ2RBspv0Y0slsiXRbKeIOy72XaTzdsBZpsaJggTtjX0EnHhJSAObUkUDlIqnWeK
+	 5oJmjKoImLhr4q1/exMGukRmUTPHbxE9Pylqu94h2kATs2exDW1fMcDgmhX70jToklwO7
+	 ZaujwQ6nD8uzd8UCJ1VZpuUOzk8H/nLlyb5D49kattv7JsRab48Xr2UmYJqjsL2Y6Brqh
+	 J73Op5l7dEsv/FWV4iYkghfr7HDb5WZgB4mhfs8qyAVMUXF/+sFCV8CSfvqsY7+WQAHHg
+	 bLyhkSqolHNmrcgEPprWRflLzsIFvP/bxa+SXPBhxYcERJhLKxQOZqr9vPLIRQ22hqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354737;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355058;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=F41A5w3huFdu3LpikI9U4l+XyMSHqIQ4gxNXd80Fmck=;
-	b=QWRa5R2Extdcqv9FruBPQ4eJGDkyggx07Y9Rf3+oevNwUK6qq6DiPWvJYW96iVthPdTx
-	 eOAGg+COUUL0oz76tJ6Ji0P3brmolBUbq+ROnYfFKSX33ImWXHI6i1DfO74HaO+Td5YqZ
-	 cBAzzgY83L9ZSw9qq5HlFjG8RHYT1ERMZqzvxv/xE10mTZTxsmSIkm3ktO1p4gJGkxfkF
-	 hTfxjqfKUdUCmoKnkcyKyvJRFQgAZpB75e+O0FQhLS17hUUm0vb+7GmutSsxT4bbN7xtV
-	 bIwMr1FjkrTykgpfvAOttAwRJJz8fwaghKrqOqHqrDLTAVpK5OGPqCrb42RcT43m9Cg==
+	bh=900d9xerVmzLf3iUHHMHvaARp8hz8pTWnD5LFYrCD4M=;
+	b=PH+bwUpz+jcaY3meK0Te13o5F5XU6+UzQ7LaU3dDaHLCROfZZFfZInupjovs9q5ct0bN
+	 JzjK123mueTdovGxcyVRmsBFrXI5s6qQ91kjyHQRoSmqkW/MqCVrRyyOptu6BPHzVE/++
+	 3Vmmy8vFHnnRnd2BsUmz1f151ZSLJAMdbVe9O4UuF+t73tROKpf1K0DiN8oXQ/alxvMLS
+	 k/6+9vKpzFvoE9urh/hMtJDL4F+ow4+kVqVCWBBfXX9oDjkb18qu6wOPJwYtTcRuHfFzq
+	 932Xv9nLERHxEtvLqVa5AT3UM014LtH2Os8+y4ZoJevrpghfRDMMM18W57FJ4jDAq1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWbQIEWU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="CVB/X1dd";
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B4AC606A31D
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:12:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 699F2606A322
+	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 17:17:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 699F2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jWbQIEWU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433141F00936;
-	Tue, 15 Dec 2026 17:12:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797354736;
-	bh=F41A5w3huFdu3LpikI9U4l+XyMSHqIQ4gxNXd80Fmck=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jWbQIEWU2kIiUGmkxuD/tAjtkG9gSQudrARLb0NFdLRn5WjGxODvilmjBekK1ZZ+E
-	 W6ynf6eAS5djijT8QsVZUYqkC1tr+zRQaQ+SWAu6Fm01JgZcP3oKp+kUpgGJT/HBbL
-	 Ix6pJMKv3QEr1NAW+cudhNmmNXY3TGCrlfEPb3FmCLdU5pJEqvKXyzB86Do5z9/KET
-	 o/ZZFxF/Q6rBAV11S28BZfzqtVDJ2k3GYpljRUII5nxFFSbf4zu/gsIpCv6LDre4l9
-	 IB6XWH5Z6AbcfwHU0b38qKI8/DazzXCIURUSQNh3fIWpvjpput76HirFjvb/93ceFG
-	 M4CQGYCcxS4qg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: =?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y] x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS in recursive kbuild
-Date: Tue, 15 Dec 2026 12:12:15 -0500
-Message-ID: <20261215171148.812025-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121509-tank-unhitched-4615@gregkh>
-References: <2026121509-tank-unhitched-4615@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CVB/X1dd
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a7a3b29c11so1010425e9.0
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 09:17:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797355057; x=1797959857; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=900d9xerVmzLf3iUHHMHvaARp8hz8pTWnD5LFYrCD4M=;
+        b=CVB/X1dd2fjmRrIQKBAPVwNB4+ejs8gke9dFhP+vHyZQcPHBsnawFtNR/f7i/h9RIP
+         rKamL5ycHLe9pKwAOWprdVB8ID7YqAAa4cxXiAk3OqgripnrEkn1vIJIUoiOsXTg04Lm
+         8jrGYDwVk1Z0WW8sKm7D+BK+ta1CMelswThHSg57JcYD5hQJTaFoGRfGuNZ5X7Oewtk4
+         g92kTcwB+2WcmQgQwNIE1nUpUppqrzs7ix0JjOeA/vcKcHnHtVwsVY0yShyYLeN/PZoj
+         5evbZVfWpExJxXQxSR4bvILZid+1vmcup53UU54xEQnaTq3rSFu3EcG+crcih3vA+JPv
+         C60w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797355057; x=1797959857;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=900d9xerVmzLf3iUHHMHvaARp8hz8pTWnD5LFYrCD4M=;
+        b=11ZZTqlwrxivoBfFkiXi9B5oSyHuWzlPIplm0lkkrvznXZC4MkeP8YCTA5hd7I/zD1
+         n+yuzGovPT7ikPTQb55Gz6LU+Gchpsf88sVllO4e6pqRh6klzBEF4tI3va5QK39Br43p
+         XnZCr3oHDqsACSmbtVfj4nkeM7XShe2QxoqiuX9u6Q2UPpR0x7b0EIKyKfOuybXZfBDN
+         LR3UoZvoqSr9EeBeyreSjUF7w5XyPrpVQTdvdXwirRnisYKXrnmCLVt32GY50aXu1dgH
+         M58QIgWJe6qfWqSdXP31mYLaR+rnZEJl1u2LrBGqZb4OieBF0swuwZl6TtE5SGyvdvVD
+         O6Lg==
+X-Forwarded-Encrypted: i=1; AL+hErHGpDoVjkWBpzcSVO72jj5UhwlhJ3G4bjobCMVTRMUWUiQbWSY+1mJwCJqi77U4iXIAZ0aiYbk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHuOvCBZKAcdmOd5uq7+z0S2OAt7GFMwJnCYa5cDCvVZPjrBgMz
+	eUuhcE1VB5NV2TjZnCHGcZqzlKtusV7Jjorrbilq/F+bm8uxQ6onate9
+X-Gm-Gg: AZFdTZeG96HYQerY1+yIuByQxXFcqnL03XQIxmVsCKqfpRanG0gK8vDGzXWyWD4jVoy
+	XQggPKJlMROUVmbIBe/qo5xushNl0o73Fd2YbCuwpswCMuxvFp0F7lWP+RHj9xCqFhS0MUDH14r
+	IJxQtxELL7PiemuMNVBe+EVQpjYequfijw1MSH79oql4x+d1+XNgvNqs4b61BBtTDMY53O+m+wg
+	d2HvWf1QhsLL32NiDnQUY4h9m8fyxUFQa5xrBxXlVMMhT9BxOB35pU8+DaUrgUsEDQ2bAgg1K5y
+	iCLSgbTWdHuPdQCLbb6nWhTwfvlJ03kVXbsrL8S+73p+cBT5EkBx/Rg/BHcykSGoBqlpT5XLh2J
+	U4zvM8nbhG0TezjhRXIRB7QD6WKbdb63T0rv1P/kPW57bFNKGumam4B4kPIqsvxYzf1sSsHfcUi
+	ywTVdN9MoNX6O0LtHAgjWQM8qV4RqkURYNNmLQ1yOSvHTdaT+XjSbAQt6X/Pydza+6ePa88+PmD
+	KpzymrITaj3Ylar8Snk2K5ejcMmy3OOtFkTjyV9jhQnkknBCitOmz3G40WMWZncZXzS9w2AVxWH
+	RPCg7ICf7bt2tSikhdFXTiJDa9pAdCbWt70Tb5yPoCc1i3Zc7UFhcHN9KBmnreug1BD/4Jtn2Z9
+	KXDwg
+X-Received: by 2002:a05:6000:22c1:b0:492:3672:eea5 with SMTP id ffacd0b85a97d-4e3e101f005mr24272894f8f.2.1797355055547;
+        Tue, 15 Dec 2026 09:17:35 -0800 (PST)
+Received: from localhost.localdomain ([2a02:e0:5b02:1800:389a:990e:90c6:ae0e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f295577sm4528564f8f.51.2026.12.15.09.17.34
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 09:17:35 -0800 (PST)
+From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] media: dvb-usb-v2: fix double free of URBs on allocation failure
+Date: Tue, 15 Dec 2026 20:17:31 +0300
+Message-ID: <20261215171731.87694-1-ahmetbilalyazicioglu@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,68 +102,63 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thomas Weißschuh <linux@weissschuh.net>
+If usb_alloc_urb() fails in usb_urb_alloc_bulk_urbs() or
+usb_urb_alloc_isoc_urbs(), the previously allocated URBs are freed
+without updating urb_list[] or urbs_initialized. The probe error
+path then calls usb_urb_free_urbs() through usb_urb_exitv2(),
+freeing the same URBs again.
 
-[ Upstream commit b21a7b379e7c9cfc9b8683f35f146ef52d580611 ]
+Remove the cleanup loops and let usb_urb_free_urbs() handle the
+cleanup, since urbs_initialized already tracks the number of
+successfully allocated URBs.
 
-Currently the initial modification of RETPOLINE_RUSTFLAGS is an append.
-There is no initial (re)set of the value.
+I found this issue using failslab and KASAN, with help from
+Claude Code in scripting the tests. I reproduced the issue and
+tested the fix on an RTL2832U stick.
 
-When kbuild is invoked recursively, for example through a top-level
-`make pacman-pkg` invocation, then the inner instance of kbuild will
-inherit the value from the outer one and append the same values again.
+With the second usb_alloc_urb() call failing, KASAN reports a
+slab-use-after-free in usb_free_urb() before the fix and no errors
+afterwards. Streaming and rebinding work as before. The isoc path
+was only compile-tested.
 
-Switching between recursive and non-recursive invocations of kbuild in
-the same build tree changes the Rust compilation command line and Rust
-code is rebuilt. While this is harmless, it is slow and unnecessary.
-
-[ Since commit 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix`
-  for RETPOLINE builds"), this is not harmless anymore: for Rust < 1.91.0,
-  the duplicated flag is `-Zllvm_module_flag`, which breaks recursive
-  builds with `CONFIG_RUST_INLINE_HELPERS=y`.
-
-  For reference, the error looks like:
-
-    module flag identifiers must be unique (or of 'require' type)
-    !"indirect_branch_cs_prefix"
-    llvm-link: error: linked module is broken!
-    make[2]: *** [rust/Makefile:806: rust/kernel.o] Error 1
-
-      - Miguel ]
-
-Replace the initial append operation with a regular assignment. This
-avoids the duplicated values in a recursive kbuild invocation and
-therefore also the spurious rebuilds.
-
-RETPOLINE_CFLAGS is not affected as it is always reset to a fixed value
-further up in the Makefile.
-
-Fixes: d7868550d573 ("x86/rust: support MITIGATION_RETHUNK")
-Fixes: 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds")
-Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+Fixes: c79b339f9292 ("[media] dvb_usb_v2: copy current dvb_usb as a starting point")
 Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261201-rust-x86-rethunk-rebuilds-v2-1-ea701ba5400f@weissschuh.net
-[ Reworded for typos. - Miguel ]
-Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
-[ sashal: Adjusted context to preserve the existing cc-option probe for -mindirect-branch-cs-prefix. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
 ---
- arch/x86/Makefile | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/media/usb/dvb-usb-v2/usb_urb.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/arch/x86/Makefile b/arch/x86/Makefile
-index 01c848855f992..c1cdfda305b99 100644
---- a/arch/x86/Makefile
-+++ b/arch/x86/Makefile
-@@ -21,7 +21,7 @@ RETPOLINE_CFLAGS	:= -mretpoline-external-thunk
- RETPOLINE_VDSO_CFLAGS	:= -mretpoline
- endif
- RETPOLINE_CFLAGS	+= $(call cc-option,-mindirect-branch-cs-prefix)
--RETPOLINE_RUSTFLAGS	+= $(if $(call rustc-min-version,109100),-Zindirect-branch-cs-prefix,-Zllvm_module_flag=indirect_branch_cs_prefix:u32:1:override)
-+RETPOLINE_RUSTFLAGS	:= $(if $(call rustc-min-version,109100),-Zindirect-branch-cs-prefix,-Zllvm_module_flag=indirect_branch_cs_prefix:u32:1:override)
+diff --git a/drivers/media/usb/dvb-usb-v2/usb_urb.c b/drivers/media/usb/dvb-usb-v2/usb_urb.c
+index 2ad2ddeaff51..469d3682da2c 100644
+--- a/drivers/media/usb/dvb-usb-v2/usb_urb.c
++++ b/drivers/media/usb/dvb-usb-v2/usb_urb.c
+@@ -135,7 +135,7 @@ static int usb_urb_free_urbs(struct usb_data_stream *stream)
  
- ifdef CONFIG_MITIGATION_RETHUNK
- RETHUNK_CFLAGS		:= -mfunction-return=thunk-extern
+ static int usb_urb_alloc_bulk_urbs(struct usb_data_stream *stream)
+ {
+-	int i, j;
++	int i;
+ 
+ 	/* allocate the URBs */
+ 	for (i = 0; i < stream->props.count; i++) {
+@@ -143,8 +143,6 @@ static int usb_urb_alloc_bulk_urbs(struct usb_data_stream *stream)
+ 		stream->urb_list[i] = usb_alloc_urb(0, GFP_ATOMIC);
+ 		if (!stream->urb_list[i]) {
+ 			dev_dbg(&stream->udev->dev, "%s: failed\n", __func__);
+-			for (j = 0; j < i; j++)
+-				usb_free_urb(stream->urb_list[j]);
+ 			return -ENOMEM;
+ 		}
+ 		usb_fill_bulk_urb(stream->urb_list[i],
+@@ -173,8 +171,6 @@ static int usb_urb_alloc_isoc_urbs(struct usb_data_stream *stream)
+ 				stream->props.u.isoc.framesperurb, GFP_ATOMIC);
+ 		if (!stream->urb_list[i]) {
+ 			dev_dbg(&stream->udev->dev, "%s: failed\n", __func__);
+-			for (j = 0; j < i; j++)
+-				usb_free_urb(stream->urb_list[j]);
+ 			return -ENOMEM;
+ 		}
+ 
 -- 
-2.53.0
+2.56.0
 
