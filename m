@@ -1,58 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441285;
-	b=mtVIUih+Il+Es4is8O6MKJrZjPSzKfDh/TXJkvPACpuIqiPJa5itCd/s9V0sbXLDs82M
-	 U5SRUlT0EDj3HkvMLrpWugMW0HMynU2d+8SFPj1X/6Rwpygz4Jds3HkhgilancTBlrDcU
-	 weblLxXZzegrD1dVVtcp12zMNC6IIoolDUIu/C5BMwa2ikj4JlVH0zvsNDAh6AfKopOUt
-	 uoXALS8X+eMlPZzJxXQz3/8ThgoHZ1RS+pJapnp2MDrIa4osn+7DpYUh4jDYKC4vefAlC
-	 g55KWHRrjTZSC6djR3iQRiUTHrkgMh3qYX93idOkYAj5QPVu3bVI200vd8FD8Pk2HAQ==
+	t=1797441290;
+	b=O3ezSYmly0WCL0dpI8NlUAxGJTJ2MnOExJGpCoW3QRRbrZC78VGZBOYmYqKsmW5oh179
+	 gphuCfagHvIUZgy+IO0+dF2z9vgizwtB1BgHan5zM4zzrjv3/8NlKjqEJo3OKNsbnLruB
+	 r46Q46hJdyDDs24Ip5pdoT+x/mj4YpMvxm8/xqDnkr1aOKH0Lm+txupvGFsvim9xB6b3D
+	 x1XrXRyIwy6w3mLp/8c18WJIyCAxUYRm8i5PrNXIWUKcSsCXKZTBO9APniSxApBhZb82I
+	 7Pm6G5BurpDAusyZOP3pQbTq1hJdiv3f/350ojvA3If5935E2QdGUMp9qv3a77MtJVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441285;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=0kDP1MoZa+S6nY/sVBTpcU+L1X3n74/jOAl++Ylt3ik=;
-	b=praIBYBYEBor4HK3OT0L/dEPoUdECLAUxTGs3m895jlXdi3xgJqEiysLoXDk3qj+U2Fi
-	 YIeeSvexThM+7g34dkZGQxHR+nAiF3CLVCsEXzV1Pv6zFZZ4CjuI5Ff5ewnGfBhjtjJga
-	 5LZy9YjgZJ98oioR+Rv+hqWXtmddmRVLrH8ZSAPtZTfg/2gTa9wNXecHps8KSd+NsQ32X
-	 0UlbZURiUA/LYppejZ9IKlBuRh1/h8ih+YAcqrIdZ9pW6S5Oq0Aj8xH01BL44IQN4AlB4
-	 09cxxemtjPg1tgZ8RyCaXgriCL4gI/VvdjmADtmymsxlP/ryOhDqnNelgruVDOg+U0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441290;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=sH301HEiIGpPozfaeejt+vaXcG3Vphu5KE2llErymyY=;
+	b=2P8p0gicXl7C4RmkFa1GTskw7ZKOPglM8h4wt/kj6KE4qMdHtztEbnoHauTRhEdvE0fy
+	 HyA69oWSub+VCUzC0n/SSlVGwQvnnzyWR48rzAX74n+5JMcOigZVscBrKvsH8PqEcx4ff
+	 AET2kV43oyQH/UOE26KJ07ewfm2APp+tMy+k5D3kSkkiHsYLKJqez1yyHQWrtorveFyxT
+	 fxSMKaJUK85ziIZA0CJsB1MDqmhNM64MDvOYJaWSvHWjRbo+dW6PaHyvHBGifad2SEHll
+	 rulpVM8xgBiY0WJ+WxdGd3lgEu5nhsVRmL00LUBsRVqWcqDMwo+aeaojSAw90RN1niQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AJaTIh6d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCnRTdDl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A6D606A320;
-	Wed, 16 Dec 2026 17:14:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2154B606A339;
+	Wed, 16 Dec 2026 17:14:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AJaTIh6d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 272341F00936;
-	Wed, 16 Dec 2026 17:14:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441285;
-	bh=0kDP1MoZa+S6nY/sVBTpcU+L1X3n74/jOAl++Ylt3ik=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AJaTIh6d2PKNuz6xwhLl+DWHfAorP4frvquAcGEDa69yuFUL8udjv22mjUX/euxMt
-	 qIb2lfBy3qej20m03z+uFsKwTUVC+hwxFP/sRCX7bWPB6zJ2t6ecjbCg61O6BTdLYQ
-	 uLxLrwzMd3I3YuxXz2MolDN6wDY8Dr5KbD5EQaF8=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	co+24977a105aa177de@bugs.sh,
-	Xiang Mei <xmei5@asu.edu>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.12 370/747] udp: unlink GSO segments before per-segment receive
-Date: Wed, 16 Dec 2026 15:47:20 +0100
-Message-ID: <20261216145315.999211380@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
-References: <20261216145305.510565757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KCnRTdDl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 019FA1F00936;
+	Wed, 16 Dec 2026 17:14:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797441289;
+	bh=sH301HEiIGpPozfaeejt+vaXcG3Vphu5KE2llErymyY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=KCnRTdDlFTY4Xxz9E0c1MpmZMrvCkdAL48IznpH4IwzMcAa7SBKuXHLkIz5RuBMGI
+	 V4mPXWqsNn8+tAwMZEs95EH5sSp48Pys8SAvfV1BRwImxgKHIPs6lD2z6DcEBU6Uug
+	 WQjFThifnLR5BXn5lajYoM66zt5O3v80domEqF5ES959Ne5rbge3b3Jt8QaI5fxoBg
+	 bZvgdvIzVHcnEAuw+AlVRA1UoIDFvMQsCaU0DEgwI7sslBI9RmzFiLXFo/wnFf2Nqn
+	 7h2NeH6Zsxx/13eAknKpNpx0Zlv1kCu/oY3VEqndVWlA2rQWih9svS7uJfJBGm++xb
+	 cxvNlm0oaeUqA==
+Subject: Re: [PATCH net 5/9] mptcp: keep room for infinite map after fallback
+From: netdev-bot+sashiko@kernel.org
+To: matttbe@kernel.org
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, dcaratti@redhat.com, cpaasch@openai.com, fw@strlen.de,
+ dmytro@shytyi.net, netdev@vger.kernel.org, mptcp@lists.linux.dev,
+ mason@kernel.org, stable@vger.kernel.org
+Date: Wed, 16 Dec 2026 17:14:48 +0000
+Message-ID: <179744128854.3136.10141536414697888946@kernel.org>
+In-Reply-To: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-5-39063154cdfb@kernel.org>
+References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-5-39063154cdfb@kernel.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,87 +64,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-------------------
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-From: Xiang Mei <xmei5@asu.edu>
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-commit a5b9826329a6c87b12eab6f5b1ac342f3f85240f upstream.
+- [Medium] The patch reserves room for the infinite-mapping DSS in the
+  MSS only while `subflow->send_infinite_map` is set.
 
-udp_queue_rcv_skb() and udpv6_queue_rcv_skb() split a GSO packet into
-segments and pass them on one by one, but each segment still points to
-the next one via skb->next.  If the receiver sends the skb back out (the
-GTP echo responder does), the transmit path sends the whole chain, and
-the loop then uses segments it no longer owns:
+--
 
-  Oops: general protection fault, ... address 0xdffffc0000000021: ...
-  KASAN: null-ptr-deref in range [0x0000000000000108-0x000000000000010f]
-  RIP: 0010:__xfrm_policy_check2.constprop.0 (./include/net/xfrm.h:1311)
-  Call Trace:
-   <IRQ>
-   udpv6_queue_rcv_one_skb (./include/net/xfrm.h:1353 net/ipv6/udp.c:820)
-   udpv6_queue_rcv_skb (net/ipv6/udp.c:899 net/ipv6/udp.c:885)
-   udp6_unicast_rcv_skb (net/ipv6/udp.c:1037)
-   ip6_protocol_deliver_rcu (net/ipv6/ip6_input.c:479)
-   ip6_input_finish (net/ipv6/ip6_input.c:538)
-   ip6_input (... net/ipv6/ip6_input.c:549)
-   ipv6_rcv (... net/ipv6/ip6_input.c:351)
-   __netif_receive_skb_one_core (net/core/dev.c:6451)
-   process_backlog (net/core/dev.c:6564 net/core/dev.c:6915)
-   __napi_poll (net/core/dev.c:8001)
-   net_rx_action (net/core/dev.c:8064 net/core/dev.c:8221)
-   handle_softirqs (kernel/softirq.c:669)
-   do_softirq.part.0 (kernel/softirq.c:569)
-   </IRQ>
-   ...
-   __local_bh_enable_ip (kernel/softirq.c:561 kernel/softirq.c:473)
-   __dev_queue_xmit (... net/core/dev.c:5135)
-   packet_sendmsg (net/packet/af_packet.c:3177 net/packet/af_packet.c:3209)
-   __sock_sendmsg (net/socket.c:800 net/socket.c:818)
-   __sys_sendto (net/socket.c:2283)
-   __x64_sys_sendto (net/socket.c:2290 net/socket.c:2286)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:61 arch/x86/entry/syscall_64.c:89)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:121)
-  Kernel panic - not syncing: Fatal exception in interrupt
+mptcp: keep room for infinite map after fallback
 
-Clear skb->next before passing each segment on, as the similar segment
-loops in ip_finish_output_gso() and ip6_finish_output_gso_slowpath_drop()
-already do.
+When an MPTCP socket has fallen back to TCP but the infinite mapping is
+still waiting to be sent, the NULL-skb MSS estimate now keeps room for
+the DSS option. The aim is that the skb carrying the infinite mapping
+fits in the MTU. A comment in mptcp_sendmsg_frag() is also updated.
 
-Cc: stable@vger.kernel.org
-Fixes: cf329aa42b66 ("udp: cope with UDP GRO packet misdirection")
-Reported-by: co+24977a105aa177de@bugs.sh
-Signed-off-by: Xiang Mei <xmei5@asu.edu>
-Link: https://patch.msgid.link/20261129014848.3203646-1-xmei5@asu.edu
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- net/ipv4/udp.c |    1 +
- net/ipv6/udp.c |    1 +
- 2 files changed, 2 insertions(+)
+> diff --git a/net/mptcp/options.c b/net/mptcp/options.c
+> index bd9b2b73cad55..4643025c4c13d 100644
+> --- a/net/mptcp/options.c
+> +++ b/net/mptcp/options.c
+> @@ -894,9 +894,11 @@ int mptcp_established_options(struct sock *sk, struct sk_buff *skb,
+>  	opts->suboptions = 0;
+>  
+>  	/* Force later mptcp_write_options(), but do not use any actual
+> -	 * option space.
+> +	 * option space, except for an infinite mapping still to be sent.
+>  	 */
+> -	if (unlikely(__mptcp_check_fallback(msk) && !mptcp_check_infinite_map(skb)))
+> +	if (unlikely(__mptcp_check_fallback(msk) &&
+> +		     !mptcp_check_infinite_map(skb) &&
+> +		     (skb || !subflow->send_infinite_map)))
+>  		return 0;
 
---- a/net/ipv4/udp.c
-+++ b/net/ipv4/udp.c
-@@ -2290,6 +2290,7 @@ static int udp_queue_rcv_skb(struct sock
- 	__skb_push(skb, -skb_mac_offset(skb));
- 	segs = udp_rcv_segment(sk, skb, true);
- 	skb_list_walk_safe(segs, skb, next) {
-+		skb_mark_not_on_list(skb);
- 		__skb_pull(skb, skb_transport_offset(skb));
- 
- 		udp_post_segment_fix_csum(skb);
---- a/net/ipv6/udp.c
-+++ b/net/ipv6/udp.c
-@@ -855,6 +855,7 @@ static int udpv6_queue_rcv_skb(struct so
- 	__skb_push(skb, -skb_mac_offset(skb));
- 	segs = udp_rcv_segment(sk, skb, false);
- 	skb_list_walk_safe(segs, skb, next) {
-+		skb_mark_not_on_list(skb);
- 		__skb_pull(skb, skb_transport_offset(skb));
- 
- 		udp_post_segment_fix_csum(skb);
+[Severity: Medium]
+Is the DSS room kept for long enough here? The same mptcp_sendmsg_frag()
+call that builds the infinite-map skb also clears send_infinite_map:
 
+net/mptcp/protocol.c:mptcp_update_infinite_map() {
+    ...
+	mpext->infinite_map = 1;
+	mpext->data_len = 0;
+    ...
+	mptcp_subflow_ctx(ssk)->send_infinite_map = 0;
+}
 
+>From then on, every NULL-skb estimate takes the early "return 0" above,
+but the skb itself still has mpext->infinite_map set.
+
+tcp_current_mss(), as reached from tcp_push_pending_frames(),
+tcp_data_snd_check() and tcp_retransmit_skb(), would then leave out the
+DSS. __tcp_transmit_skb() would still write the full DSS (24 to 28
+bytes) for that skb.
+
+tcp_established_options() lets SACK use whatever option space MPTCP
+leaves. Can the infinite-map segment then grow past the MTU without any
+PMTU change? Without timestamps:
+
+- At creation there are no SACK blocks. The MSS is MTU - 40 - 28, so
+  skb->len is MTU - 68.
+- Later, one SACK block or a D-SACK is pending. tcp_current_mss()
+  returns MTU - 40 - 12, which is larger than skb->len. Neither
+  tcp_write_xmit() nor tcp_retransmit_skb() splits the skb.
+- __tcp_transmit_skb() writes the DSS (28) plus one SACK block (12),
+  which is 40 bytes of options. The segment is MTU + 12.
+
+With DF set, would ip_fragment() or ip6_fragment() drop it with
+-EMSGSIZE? Each retry would then fail the same way until the SACK or
+D-SACK state clears.
+
+With timestamps, only 4 bytes remain after TS + DSS. In that case it
+looks like only the AccECN and BPF option paths could still grow the
+header.
+
+The commit message says:
+
+  This room is only kept until the skb carrying the infinite mapping is
+  created, not until it is acked: an MSS decrease in between, e.g. after
+  a PMTU drop, is unlikely right after an MP_FAIL
+
+SACK and D-SACK blocks show up whenever inbound data is lost or
+reordered, so this window looks easier to hit than a PMTU drop.
+
+The regular path seems to have the same window, since the fallback
+happens in mptcp_update_infinite_map() itself.
+
+Could the DSS room be kept until the infinite-map skb is acked? For
+example, it could be kept while an skb with infinite_map set is still
+in the write or retransmit queue, instead of being dropped when the skb
+is created.
+
+>  
+>  	if (unlikely(skb && TCP_SKB_CB(skb)->tcp_flags & TCPHDR_RST)) {
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb%40kernel.org
