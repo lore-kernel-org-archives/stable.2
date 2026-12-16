@@ -1,58 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797438980;
-	b=I0V+vxFFVgalu1IdWHgOAf9qukIQmeWJf5BO2xXqYyU1VBznhtpV54PaG+Ph6qP8Y9z9
-	 YHrNNbf1gH+8ALexwBUNY8UnLdm32zeSpogQbLJSDd/ZjDLy+5W5T5CJlMsnbIDq8gTr8
-	 B3vhdaGk/llGthgARV11ONiy+Ja4tojDXkb74EzlyPGJx9kcgRfMJ3y6kImu6HjcL9n3N
-	 UXEPWOqracP00li9H9D78lknnsE4aISFxwReUEukN/3QUXEDdl6mzIHUFGrh6uVC5oW8g
-	 2hl+BjwlUCu6DdaZ/yS785HwR1+DmE4jdobOb2VVefy8NB11eJqJK3pavwu8Lozqifg==
+	b=ZL6591+bfjEBmcwbdJtHtOtu2QQIUOjgB8j5Noz5hAQSlVv6iJR/6gXzN2wzhzuj6tl1
+	 aimqEM80SCh/5ZcaQ7b+5yrUiavr0vUIFJ2GCN1pe9WfPoP/r1DWLv6+GSrvzx2qvViVg
+	 cKS/xjMfdt8ITLsmpyiozisxCRkeERnazU4svjCaGy4ebuQvulDf8mJv6VMd+MAVFoO/n
+	 FjnZkVKgQucJ2DSpTkZnmdNaOY7XwxLpY1LN+PyXRntGAn9Z3AVV2qplewWGrbtsKqC64
+	 mEA8JfbimPNWowBOGhkShyy06KO9fvfTszDDsmWHkH8bGTUW2tWhFhyeb2nMIiUQeRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797438980;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=thZ5GqWqpeO3lMXKXSlEtknVs8EGTMKku86r/6/vB+Q=;
-	b=aZotMrcfQUCZvyGGwAD0dXKQ7Ox3K9dXJwUNU7qJO7vw+rGTKAMRZg4FXuR8dJ52GoBZ
-	 NAb7msttNfnIh9yoPPdqoTWnjD9zkp5ou8wiVZlVCEmF4E/+y3Fvt7rGmLock7Hb/Pfid
-	 vUPDrVKQmr/sU8OH4VELpoCpSkOoAQEbrDgv8OSApMBib/eM6KTIQuopfaA+qhPrdpSh9
-	 OMLoTzMyx1BtyWSaTNtMZeFN1GFPpAseGcbiPNPawBlY2zJZJTI6DSxJvYoxq4YJWicFn
-	 yR0CwfXs2SVwIUi95jvQfBUDCBxHceALD5ESI/NtDKwiGuWecQokggJ+uUtp2mbUIYg==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BGyjDDFpXYFp4h9GA5VDZYzdsHbObCETXafle4/8puU=;
+	b=uhHdtogt6mdcMa8psz7PHCpTV+zccWLqpDKONnpwvqjU4bVv6/TuJHmQUu8H08ohs0L/
+	 15hem42iBqlnv1eP0gg/ase29aqiXE/dlwXftGTjYFnL43fM0P+ZOsIdXnTYue8zWPfhd
+	 ObUYzqXcm7WYxibmjWc46e/JCCWrPwnSsgSB7hhAX1x/pgwYBQtrm0Oz82t3UFmaYh5It
+	 gOL4IfQKuB1uSrX5mbg8BIVVmYiY5R+dloeZT4daBbXh8jZIDhmxDrHYT8T23qfJvJqU1
+	 +FxftKAuJg4I/WrxwkI5nLTxLGYSEEf8iDpCSeHUncDqNZD3qaPWbShsnMpMGQy8acQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M30N0rSP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=T4a1C3Bz;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95EF7606A322;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E396606A31D;
 	Wed, 16 Dec 2026 16:36:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E396606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M30N0rSP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4F301F01565;
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=T4a1C3Bz
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jqKLC73hTzlfhPm;
 	Wed, 16 Dec 2026 16:36:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438980;
-	bh=thZ5GqWqpeO3lMXKXSlEtknVs8EGTMKku86r/6/vB+Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M30N0rSPD5QndTbLY7aZJS47B7S6odjgRC/SzyKCQD2Iik4mPPIWnDn9YF5+yxZL8
-	 YVxgyT83VlhesXPpEtA9EPW7C0fK8jyLv6+t9bgFDQWZs05nT1tFNutaa1Y03I1rtF
-	 Rf2DYZRl3jn7soiEbgpzHlt6ThWL4hSVqLqi9egQ=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	James Calligeros <jcalligeros99@gmail.com>,
-	Lee Jones <lee@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 535/986] mfd: macsmc: Add new __SMC_KEY macro
-Date: Wed, 16 Dec 2026 15:46:34 +0100
-Message-ID: <20261216145341.786948223@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-References: <20261216145329.350441726@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797438977; x=1800030978; bh=BGyjDDFpXYFp4h9GA5VDZYzd
+	sHbObCETXafle4/8puU=; b=T4a1C3BzNdEKBIxYzmHTMCrZdr898SLh13AIWvMe
+	s6/tCMatkCBQL2LuykkKdQvE3AXJbx7VjpHV92hPfH1Z7idXsJHslLD/yapDB/yN
+	cVW/nwnjVfdqRCAjabAAwsEQgs0w0U1w1D8EvjhsYqhPft56iYV9FFXuuNmntzbr
+	Iq7+d2YzsA2ONCIOelHNqHUPL88TZ/jmLlDMea4cwzLrga0Xm/m/V9ULUvIMhKA2
+	7mYipab2V22vjpYkCkFEZQzAEt/mwTJJ9Qb0p5Xk0yCVyDl2sAjjZvHtp2UcW4Ec
+	MhHgXcPXddFC0PE/7/dDnLUt5EzFeu4CHTDrdLmknIEFtw==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id PCl9AIBqIl9A; Wed, 16 Dec 2026 16:36:17 +0000 (UTC)
+Received: from [100.71.29.13] (unknown [104.133.198.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jqKL93Gdpzlfvq0;
+	Wed, 16 Dec 2026 16:36:17 +0000 (UTC)
+Message-ID: <70fb71cb-1822-46eb-92bb-e84375702e87@acm.org>
+Date: Wed, 16 Dec 2026 08:36:16 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,43 +70,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] scsi: scsi_debug: Fix UAF in target fail_reset debugfs
+To: luob87709@gmail.com,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: Douglas Gilbert <dgilbert@interlog.com>, linux-scsi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261216064515.380-1-luob87709@gmail.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261216064515.380-1-luob87709@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+On Wed, Dec 16, 2026 at 06:45:15AM +0000, Bin Luo wrote:
+ > Pass targetip directly as inode->i_private instead of starget, and use
+ > READ_ONCE()/WRITE_ONCE() for targetip->reset_fail.  Because
+ > sdebug_tartget_cleanup_async() removes targetip->debugfs_entry via
+ > debugfs_remove() before kfree(targetip), debugfs waits for all active
+ > fail_reset readers and writers to finish before targetip is freed, and
+ > the debugfs handlers no longer dereference starget.
 
-------------------
+This fix looks good to me: passing targetip directly avoids any
+use-after-free on starget after scsi_target_destroy() drops host_lock
+and frees starget, debugfs_remove() drains active fail_reset readers
+and writers before targetip is freed, and READ_ONCE()/WRITE_ONCE()
+closes the concurrent access race on targetip->reset_fail.
 
-From: James Calligeros <jcalligeros99@gmail.com>
+ > @@ -1275,17 +1272,16 @@ static int 
+sdebug_target_reset_fail_open(struct inode *inode, struct file *file)
+[...]
+ >  static const struct file_operations sdebug_target_reset_fail_fops = {
 
-[ Upstream commit b340412a3b22b60b5e19cce8726940c7b5b14439 ]
+sdebug_target_reset_fail_fops does not set .owner = THIS_MODULE, nor do
+sdebug_error_fops or sdebug_corrupt_fops. How about converting this
+patch into a two-patch series and including a fix for that issue too?
 
-When using the _SMC_KEY macro in switch/case statements, GCC 15.2.1 errors
-out with 'case label does not reduce to an integer constant'. Introduce
-a new __SMC_KEY macro that can be used instead.
+Thanks,
 
-Signed-off-by: James Calligeros <jcalligeros99@gmail.com>
-Link: https://patch.msgid.link/20251025-macsmc-subdevs-v4-5-374d5c9eba0e@gmail.com
-Signed-off-by: Lee Jones <lee@kernel.org>
-Stable-dep-of: fe9810da1280 ("hwmon: (pmbus/ltc4286) support building the sensor as a module")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- include/linux/mfd/macsmc.h | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/include/linux/mfd/macsmc.h b/include/linux/mfd/macsmc.h
-index 6b13f01a85924..f6f80c33b5cf7 100644
---- a/include/linux/mfd/macsmc.h
-+++ b/include/linux/mfd/macsmc.h
-@@ -41,6 +41,7 @@ typedef u32 smc_key;
-  */
- #define SMC_KEY(s) (smc_key)(_SMC_KEY(#s))
- #define _SMC_KEY(s) (((s)[0] << 24) | ((s)[1] << 16) | ((s)[2] << 8) | (s)[3])
-+#define __SMC_KEY(a, b, c, d) (((u32)(a) << 24) | ((u32)(b) << 16) | ((u32)(c) << 8) | ((u32)(d)))
- 
- #define APPLE_SMC_READABLE BIT(7)
- #define APPLE_SMC_WRITABLE BIT(6)
--- 
-2.53.0
-
-
-
+Bart.
