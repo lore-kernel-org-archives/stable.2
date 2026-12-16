@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425660;
-	b=CypRBFt1vDcPdslMKQnAwLzacSFdoHchDRgdn0IqrnQw7HhImhLWMFdbuZDtUBdAiogS
-	 /bb7VluIAyE89duq/azHtHUfxMiFYHp8C2pVvCfxQkFaRMPDb6qGJh1+5iYAe0nguQgyC
-	 wccmVvjfcx+3NMlnSuefuBnVsGuKfaf4mWcUHxLD4ZykV/sV37MuzLWKmK0O0Ke6lYwPQ
-	 M/jInLJa7j1oLC+GgIazfxxZDiFeMq5nXzlkqywbWu99RFpD8SpjCGVCmOXNWXVYzMc7J
-	 2PfAUBWhj9KDuNbRL8rpEDQ7WXHMbpgSCMbfwVSM/r9ukXmiSmXX8XfJM4SwVijLEXg==
+	t=1797425663;
+	b=ygHCpf+swAMmE+cFI44UBZAoNm18u3WlnENWD5FsMoPys4Ahn3UVZLSrvVvM2JW+gD3Q
+	 /tCov1SvrDopiu0tQBK7O5FfP3cRXygfdmiRO0JsH50v6836TyoEQlt/UCmRs2e7lHvZq
+	 o/A4PWEDNfpNu6Ltpul7ZUsUlD1AU/wsto128efemQehg6XQt4e00iUHHeraVUis5Uiqy
+	 KQZMplWFWHBPuyrmgJ/UgqwN85FRkS5krBsFRwmndC5WYEsDDgPAGsWgWNyqJacXzL0i2
+	 WX4P+LWFwwU2VqYhoxBFDupJakZMjQS5gF5+cIeg+g1PcMMy3P7jg0O8ivvxgXSKytw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425663;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=stsXgPPo24aqMgnY+INGoUTx77Ha5YSEPwI3E2svbqo=;
-	b=ydNKPu4e9Zhx3ORGJpnThW/5e4rjrV751Rq48bjbRpftgH20z3w6FCTpo3OkRQWDpGjA
-	 faCc9o9uPvyhmceVJK4CBnNT/uZkNDxTPRbxExyE455VWkhL9Ie3zfc5kQLzmtpXm+iXP
-	 ytmm2r3dd9mE0BaWhp7VDneV9G16e9A9asjr2W8KuavzthNlXh7MOMyd2Bjpe0w6Fj6HY
-	 BbYnobWjErrK0YMUDs1Yx8sD6XD1g1pinr6MlYRVFfK00AGFesYE7CJGzwvidEMJUeWen
-	 849ThhXNAiVkxUuy4BnB0DoKUxD+MX2tLVaLc8Xe54tKHEq1pD6rcwVn59s1iLWx7Ug==
+	bh=8ShLt4g5PRLBUlttJx+TmugjaU9IlAJ++i9XwIArc20=;
+	b=xY5IhUuHzhyjAa+mciJ5E0NYjUN1XIYbbROH+Gpy2l6BIz1OFix0P8+mbfm4e9Jp83v1
+	 JykWgI/UKtWKowT1YWaO6LVey6myPqwS98luT+BDA5jMUjMFYoHaOq99jFAMgnaI+7jxj
+	 JUDXlwlY7vPGawuN2Lk8PI8P23A2J+gdhO3X3DwFi5L5PjVa9rhO1wVP3780IkNIDeEKW
+	 S84YRwk2QQm26MNChn89lqf0LCl5TuKFY5jkhSlIb+zMkSq+tkyv+ZvLckEMBCVU9zMNk
+	 +0xqOftSBJ1/5p/cUgl8IzFh5EGjBACB9CjbTrShrG50ZkcMvUb1P18M8vv3v4BYXpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sZ553qJe;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TTapTNJg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C027606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:54:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DE6F606A322
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:54:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sZ553qJe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05E61F00936;
-	Wed, 16 Dec 2026 12:54:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TTapTNJg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8277F1F00936;
+	Wed, 16 Dec 2026 12:54:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797425660;
-	bh=stsXgPPo24aqMgnY+INGoUTx77Ha5YSEPwI3E2svbqo=;
+	s=korg; t=1797425663;
+	bh=8ShLt4g5PRLBUlttJx+TmugjaU9IlAJ++i9XwIArc20=;
 	h=Subject:To:Cc:From:Date;
-	b=sZ553qJeZ7MnKLCp549zUNaeuf/wCiC3CkaFolaDGlfWCimEIOnzgaEv+gIjuyN3k
-	 1I8GWooM79Gw5I3raf2aUf7THE5wlfe4H0IlGjc4GkSAiH7jVvVw/EtSO7auEu4Nkd
-	 yHaZzN9QZcTogupDqgkQxKRdgqSaYZzYOyEjNEzU=
-Subject: FAILED: patch "[PATCH] smb: smbdirect: use separate cqes for MR registration and" failed to apply to 6.18-stable tree
+	b=TTapTNJgQn8Lb3+5PR38I1a9OfOYMIj5ApENGOG3lvfpiRjYEumxF4cxyLjl2PWWF
+	 hQquVyBYDSGpdkyETQbND3vTYYAA/hUylgjDLN76Pw15G5Lglmf8iWy2wYz57LfbZL
+	 6ioIUjM0XoB3kdaC0RX8DPS09ktWGZq1Q9N/GuFQ=
+Subject: FAILED: patch "[PATCH] smb: smbdirect: use separate cqes for MR registration and" failed to apply to 6.6-stable tree
 To: metze@samba.org,linkinjeon@kernel.org,pc@manguebit.org,ronniesahlberg@gmail.com,tom@talpey.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 11:10:47 +0100
-Message-ID: <2026121647-darwinism-cavalier-8b80@gregkh>
+Date: Wed, 16 Dec 2026 11:10:48 +0100
+Message-ID: <2026121648-quintuple-finance-d7a5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 108fabae9ab2430f29bc0510b158c92506f6331f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121647-darwinism-cavalier-8b80@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121648-quintuple-finance-d7a5@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
