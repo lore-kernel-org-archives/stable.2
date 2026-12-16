@@ -1,55 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423782;
-	b=F8lcIAw3BhVpWrG9N5cx+HuNhzavjZeBqcvUD3smCSXH2zaRAJzVGhsLATQ30Z4LjMYQ
-	 A974IgxeJWVD6sukp44Nl09LG9q1moqOBN3y5ySGW47+N1UwnzqJdlDPnd0tWfLWjIql8
-	 nlIbfc8Y/9aCbMZ6/GCh+cosZZal27tYGVZpzA8CqSPBLJZ9ulGFwGR1Km6XtgIZyVwY0
-	 3sLAj/nUb7ZDT4KNHTD7A9XzZwTcozSP2SydXOy7U3hf5NOt06yzhin2ByP321BC/u8FP
-	 QuVijAnXTGf/QERpX/Bxb7+thS3BNYM+cnSfCwHBt8YecCAXy0UuY1MuCuop6lbr/RQ==
+	t=1797423789;
+	b=Rxij/1fItCkIO9dE3ih2oAbjRGp+WIpgT1+nJ3poYdtSlWJd1NCpmOGRrBaYFTBNxk9/
+	 Af7JDwsrz7yi2Rg5xNMAFQsJtm5X9T6qlQiDuKQZX4SneN0Wo6OMZmwLG4z8APbwzvP3C
+	 oR5isTjSONDzK5Dt8ce93KR21s9THG8sqav4ujMEUhIYxq/qnqXk/y+VPvAVdz4Fx7cGv
+	 tjXx1yJAm3H4aYfu2AgdTPQZ2z3z3qpQ/tM1W5HHxW6zI+qN/y06gkKQu+v+2BXRYbbpF
+	 u1S51Vu46YdHCstEKPtnhqrVvUmDpFZXE3Agon8F7pH/Cl1BJTQ/WBt6T8bB64bXMDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423782;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZnCCMbWIe2oyB4z7l21IQe9cJcLiIBnYxAqCbPlHyPM=;
-	b=ttdrmJGosZd3kBJM2VBmXBuR7JZx5ckuWnUEIs99S13ZnTN9FxwilpTetoSf4ZRFUIo1
-	 AXLfMwXcl9LBVTGFsNGTgCkR7lUQvABOsi7El0Sbt1hD7Kg5gDhPkyr9ybwv+HnvvQT2n
-	 HDaCIcokI53z/m5A4ueAyUdruM45hh2pLrTyotOu2QZNQstT6PrW+Bc0iEjU4Tnkb71RS
-	 q0GDQa1wouF9VvfZB9VceZg+Gfwn7DmoVm51f9Imy0otUAxr35RxUY6V0EsgFexdN/Fka
-	 dNFgi65sq3nrAqbgZRlXw52O1yqFztHbDgLDesExUdCBGUFLxHTT9z05Lrfq3vc8iTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423789;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=xxaJVrJQj3IY9fX+fXWvtLCZBJlHupB7f9kjPW+mquI=;
+	b=yfqZ0rdItAhXkQXmVZOKiBIUXBxZkFiGb7+gWF+WWi5KgL4zbrOOWaoX1dgD4ia8LeLm
+	 XVtkWERQZBKWI7pV/bxxENCOcgPX9IRFRYUJEJ2plNZWh30kYQCi3TZgNIqYOLYi8hBWe
+	 dnpjW+zWsx89QZbaAzsWsJ4Dv8ObTkYgd2vqNUFgcr+vM5/eJEgFsjjqw22K91REJmuU+
+	 dAkWDB/Kp2R4h6y+OeByFlCnoh0nwPA3NyAEPfojnPdEYrefWyygaSqq/vBKi9uttwh8T
+	 Fh6mJQQmtW8rsEGXD6cbhPxUvTU499jAWHObLJcnTMk5cLfVUE2UDydP7KN3PUd5bXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llZ35EOe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWfMivUv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB90A606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:23:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A720606A31D;
+	Wed, 16 Dec 2026 12:23:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=llZ35EOe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 025531F01567;
-	Wed, 16 Dec 2026 12:23:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CWfMivUv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FB2A1F00936;
+	Wed, 16 Dec 2026 12:23:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423782;
-	bh=ZnCCMbWIe2oyB4z7l21IQe9cJcLiIBnYxAqCbPlHyPM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=llZ35EOe0DhZpGbSEo/NgtCbq1nEAP08/+9jFFa2tQQlMgOQTp4tKOkNvK9JnrmDQ
-	 m+51WX5DKODoLflo7nztOcbrjsCfThTT8CnYbvmcJ1gtF/wzsOpUlkrvxOy9tQ0Eli
-	 wQ42ghKNQHVxsLCZLOZxfk4z3zUu4FTI8J1gEpIQ36qMvzypSSCSmSM6qiB8llhJfb
-	 B8d/1dZ3RhZhqOi86gG5fqdNo1OC9OzFXkgCTkphL3CqkBqQ9alLXfulyQdIFUYnL7
-	 Xqzglgz/6OkbThgsyDFgPfZJWel0srQLLnnSJsvk9MyOw4/NR7jPkrUpuoOYtrgj2Z
-	 xvrxY6hClqPYw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 5/5] kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
-Date: Wed, 16 Dec 2026 07:22:58 -0500
-Message-ID: <20261216122135.2802764-5-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216122135.2802764-1-sashal@kernel.org>
-References: <2026121522-defame-fancied-f824@gregkh>
- <20261216122135.2802764-1-sashal@kernel.org>
+	s=k20260515; t=1797423789;
+	bh=xxaJVrJQj3IY9fX+fXWvtLCZBJlHupB7f9kjPW+mquI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=CWfMivUvxKUX+bGl5XUbFf2q+7amzLszUHlIGASn6VEnO9/RJ+AAORwVTfmeWL7kM
+	 7U/Z5F9Pcso5o9+lhjk861fR80CEcOK0MoeEwgNaLjWjgrJzs6A+VEUYdESrHkwIYJ
+	 uhu4k2p/MsGToNef8HhcoLLMa+N48e3CgRYfSp8QlWZIZEk2f/5dgcQ0GPqsW3v24a
+	 /skfliEcXL2QnAGnCIbjScLJSSMfWAoRCUH+fb3xOj9YPt6TNNvuR9ryezcUY7d1ZZ
+	 sCAJIsYEoVk/AxQFQs6+1kMzhGdDZv+3IyIJac8erfYHu4PbOBAdQ/03CZ7bZHgOzK
+	 Ou1BrbI6eukPA==
+Subject:
+ Re: [PATCH net v2] net: ravb: request the IRQ after driver state is ready
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: niklas.soderlund@ragnatech.se, netdev@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, paul@pbarker.dev, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ claudiu.beznea.uj@bp.renesas.com, s.shtylyov@omp.ru,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 16 Dec 2026 12:23:08 +0000
+Message-ID: <179742378816.3136.3195229045269248167@kernel.org>
+In-Reply-To: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
+References: <20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,256 +65,171 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-[ Upstream commit 60d7b31ffca306d1f6b43daf09d83728a1553cff ]
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
-When an unused optprobe aggregator is queued on unoptimizing_list and a
-new kprobe is registered at the same address, reuse_unused_kprobe()
-unconditionally clears KPROBE_FLAG_DISABLED and calls optimize_kprobe().
-This causes several corner-case bugs:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-1. If kprobes_all_disarmed is true, optimize_kprobe() returns early while
-   leaving the aggregator on unoptimizing_list with KPROBE_FLAG_DISABLED
-   cleared. do_unoptimize_kprobes() then checks only kprobe_disabled()
-   and leaves an armed breakpoint in kernel text that is never disarmed
-   on subsequent unregistration.
-2. If the new probe has KPROBE_FLAG_DISABLED set, the aggregator is
-   still enabled with a live jump.
-3. If kprobe_optready() is false, KPROBE_FLAG_DISABLED is cleared before
-   returning -EINVAL.
-4. If the new probe has a post_handler or optimize_kprobe() cannot
-   resume optimization, the aggregator remains on unoptimizing_list with
-   a live jump.
+- [Medium] Moving ravb_setup_irqs() moves the IRQ number lookup too, not
+  just the request.
+- [Low] On Gen4, IRQ setup failures now leak the ptp-timer OF node
+  reference.
 
-Pass the new probe to reuse_unused_kprobe() so it respects
-kprobes_all_disarmed, KPROBE_FLAG_DISABLED, post_handler, and
-kprobe_optready(), falling back to a disarmed or normal breakpoint with
-cooling when optimization cannot be resumed. Also check
-kprobes_all_disarmed (excluding trampoline kprobes) when disarming in
-do_unoptimize_kprobes() and unoptimize_kprobe(), and avoid disarming the
-breakpoint twice in __disarm_kprobe().
+Pre-existing issues:
+- [High] The teardown side has the same problem the patch fixes on the
+  request side, and it can lead to a use-after-free.
 
-Link: https://lore.kernel.org/all/20261212110432.59937-3-mhiramat@kernel.org/
+--
 
-Fixes: 6274de4984a6 ("kprobes: Support delayed unoptimizing")
-Fixes: 0490cd1f9d99 ("kprobes: Reuse unused kprobe")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- kernel/kprobes.c | 102 +++++++++++++++++++++++++++++++++++++----------
- 1 file changed, 82 insertions(+), 20 deletions(-)
+net: ravb: request the IRQ after driver state is ready
 
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index cf8075e0eb00c..267b4fb063ca7 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -633,11 +633,13 @@ static void do_unoptimize_kprobes(struct list_head *unopt_list,
- 		/* Switching from detour code to origin */
- 		op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
- 		/*
--		 * Disarm probes if marked disabled and not gone. Unhashed probes
-+		 * Disarm probes if marked disabled (or globally disarmed,
-+		 * excluding trampoline kprobes) and not gone. Unhashed probes
- 		 * were disarmed before they were unhashed.
- 		 */
--		if (kprobe_disabled(&op->kp) && !kprobe_gone(&op->kp) &&
--		    !hlist_unhashed(&op->kp.hlist))
-+		if ((kprobe_disabled(&op->kp) ||
-+		     (kprobes_all_disarmed && !arch_trampoline_kprobe(&op->kp))) &&
-+		    !kprobe_gone(&op->kp) && !hlist_unhashed(&op->kp.hlist))
- 			arch_disarm_kprobe(&op->kp);
- 		if (kprobe_unused(&op->kp)) {
- 			/*
-@@ -999,14 +1001,18 @@ static void force_unoptimize_kprobe(struct optimized_kprobe *op)
- 	op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
- }
- 
--/* Unoptimize a kprobe if p is optimized */
--static void unoptimize_kprobe(struct kprobe *p, bool force)
-+/*
-+ * Unoptimize a kprobe if p is optimized.
-+ * Returns true if this function already disarmed the breakpoint.
-+ */
-+static bool unoptimize_kprobe(struct kprobe *p, bool force)
- {
- 	struct optprobe_generation *cur;
- 	struct optimized_kprobe *op;
-+	bool disarmed = false;
- 
- 	if (!kprobe_aggrprobe(p) || kprobe_disarmed(p))
--		return; /* This is not an optprobe nor optimized */
-+		return false; /* This is not an optprobe nor optimized */
- 
- 	op = container_of(p, struct optimized_kprobe, kp);
- 	cur = &optprobe_gens[optprobe_cur_gen];
-@@ -1020,9 +1026,18 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
- 				 * for cooling down (or freeing if unused).
- 				 */
- 				force_unoptimize_kprobe(op);
--				/* Disarm probes if marked disabled and not gone */
--				if (kprobe_disabled(&op->kp) && !kprobe_gone(&op->kp))
-+				/*
-+				 * Disarm probes if marked disabled (or globally
-+				 * disarmed, excluding trampoline kprobes) and
-+				 * not gone.
-+				 */
-+				if ((kprobe_disabled(&op->kp) ||
-+				     (kprobes_all_disarmed &&
-+				      !arch_trampoline_kprobe(&op->kp))) &&
-+				    !kprobe_gone(&op->kp)) {
- 					arch_disarm_kprobe(&op->kp);
-+					disarmed = true;
-+				}
- 				if (kprobe_unused(&op->kp)) {
- 					hlist_del_init_rcu(&op->kp.hlist);
- 					list_move(&op->list, &cur->freeing_list);
-@@ -1037,8 +1052,10 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
- 				 * Already unoptimized, move to freeing list for
- 				 * release afterwards.
- 				 */
--				if (!kprobe_gone(&op->kp))
-+				if (!kprobe_gone(&op->kp)) {
- 					arch_disarm_kprobe(&op->kp);
-+					disarmed = true;
-+				}
- 				hlist_del_init_rcu(&op->kp.hlist);
- 				list_move(&op->list, &cur->freeing_list);
- 				kick_kprobe_optimizer();
-@@ -1056,11 +1073,11 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
- 			list_move(&op->list, &cur->cooling_list);
- 			kick_kprobe_optimizer();
- 		}
--		return;
-+		return disarmed;
- 	}
- 
- 	if (!kprobe_optimized(p))
--		return;
-+		return false;
- 
- 	/* Optimized kprobe case */
- 	if (force) {
-@@ -1071,16 +1088,17 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
- 		list_add(&op->list, &cur->unoptimizing_list);
- 	}
- 	kick_kprobe_optimizer();
-+	return false;
- }
- 
- /* Cancel unoptimizing for reusing */
--static int reuse_unused_kprobe(struct kprobe *ap)
-+static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
- {
- 	struct optimized_kprobe *op;
- 
- 	/*
- 	 * Unused kprobe MUST be on the way of delayed unoptimizing (means
--	 * there is still a relative jump) and disabled.
-+	 * there is still a relative jump) or cooling down, and disabled.
- 	 */
- 	op = container_of(ap, struct optimized_kprobe, kp);
- 	WARN_ON_ONCE(list_empty(&op->list));
-@@ -1088,13 +1106,52 @@ static int reuse_unused_kprobe(struct kprobe *ap)
- 	if (optprobe_queued_cooling(op))
- 		return 0;
- 
--	/* Enable the probe again */
--	ap->flags &= ~KPROBE_FLAG_DISABLED;
-+	/*
-+	 * If all kprobes are disarmed, or the new disabled probe has a
-+	 * post_handler (which cannot reuse the jump on enable_kprobe()),
-+	 * forcibly unoptimize and disarm it now so it does not stay on
-+	 * unoptimizing_list with a live jump or leave a dangling breakpoint.
-+	 */
-+	if (kprobes_all_disarmed || (kprobe_disabled(p) && p->post_handler)) {
-+		force_unoptimize_kprobe(op);
-+		if (!kprobe_gone(ap))
-+			arch_disarm_kprobe(ap);
-+		list_move(&op->list,
-+			  &optprobe_gens[optprobe_cur_gen].cooling_list);
-+		kick_kprobe_optimizer();
-+		return 0;
-+	}
-+
-+	/*
-+	 * If only the new probe is disabled (and has no post_handler), leave
-+	 * ap disabled on unoptimizing_list so a subsequent enable_kprobe() can
-+	 * reuse the jump without synchronous IPIs, while
-+	 * do_unoptimize_kprobes() will disarm it if it remains disabled.
-+	 */
-+	if (kprobe_disabled(p))
-+		return 0;
-+
- 	/* Optimize it again. (remove from 'op->list') */
- 	if (!kprobe_optready(ap))
- 		return -EINVAL;
- 
--	optimize_kprobe(ap);
-+	/* Enable the probe again */
-+	ap->flags &= ~KPROBE_FLAG_DISABLED;
-+	if (!p->post_handler)
-+		optimize_kprobe(ap);
-+
-+	/*
-+	 * If optimization could not be resumed (e.g. post_handler is set,
-+	 * kprobes_allow_optimization is false, or arch_check_optimized_kprobe()
-+	 * rejected it), forcibly fall back to an armed normal breakpoint and
-+	 * cool down the detour buffer.
-+	 */
-+	if (!list_empty(&op->list) && optprobe_queued_unopt(op)) {
-+		force_unoptimize_kprobe(op);
-+		list_move(&op->list,
-+			  &optprobe_gens[optprobe_cur_gen].cooling_list);
-+		kick_kprobe_optimizer();
-+	}
- 	return 0;
- }
- 
-@@ -1323,7 +1380,8 @@ static void __disarm_kprobe(struct kprobe *p, bool reopt)
- 	lockdep_assert_held(&text_mutex);
- 
- 	/* Try to unoptimize */
--	unoptimize_kprobe(p, kprobes_all_disarmed);
-+	if (unoptimize_kprobe(p, kprobes_all_disarmed))
-+		return;
- 
- 	if (!kprobe_queued_unopt(p)) {
- 		arch_disarm_kprobe(p);
-@@ -1362,7 +1420,6 @@ static void __init init_optprobe(void)
- 
- #define init_optprobe()				do {} while (0)
- #define optimize_kprobe(p)			do {} while (0)
--#define unoptimize_kprobe(p, f)			do {} while (0)
- #define kill_optimized_kprobe(p)		do {} while (0)
- #define prepare_optimized_kprobe(p)		do {} while (0)
- #define try_to_optimize_kprobe(p)		do {} while (0)
-@@ -1372,7 +1429,12 @@ static void __init init_optprobe(void)
- #define wait_for_kprobe_optimizer_locked()			\
- 	lockdep_assert_held(&kprobe_mutex)
- 
--static int reuse_unused_kprobe(struct kprobe *ap)
-+static inline bool unoptimize_kprobe(struct kprobe *p, bool force)
-+{
-+	return false;
-+}
-+
-+static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
- {
- 	/*
- 	 * If the optimized kprobe is NOT supported, the aggr kprobe is
-@@ -1658,7 +1720,7 @@ static int register_aggr_kprobe(struct kprobe *orig_p, struct kprobe *p)
- 			init_aggr_kprobe(ap, orig_p);
- 		} else if (kprobe_unused(ap)) {
- 			/* This probe is going to die. Rescue it */
--			ret = reuse_unused_kprobe(ap);
-+			ret = reuse_unused_kprobe(ap, p);
- 			if (ret)
- 				return ret;
- 		}
+This patch moves ravb_setup_irqs() in ravb_probe(). It used to run right
+after the netdev was allocated and now runs just before register_netdev().
+The goal is that the IRQ handlers cannot run before priv->addr, priv->lock,
+priv->ts_skb_list and NAPI are initialized.
+
+> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+> index 5a07cc0180d8b..ddbf6004bdc75 100644
+> --- a/drivers/net/ethernet/renesas/ravb_main.c
+> +++ b/drivers/net/ethernet/renesas/ravb_main.c
+> @@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
+>  		priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
+>  	}
+>  
+> -	error = ravb_setup_irqs(priv);
+> -	if (error)
+> -		goto out_reset_assert;
+> -
+>  	priv->clk = devm_clk_get(&pdev->dev, NULL);
+>  	if (IS_ERR(priv->clk)) {
+>  		error = PTR_ERR(priv->clk);
+
+[ ... ]
+
+> @@ -3180,6 +3174,10 @@ static int ravb_probe(struct platform_device *pdev)
+>  			netif_threaded_enable(ndev);
+>  	}
+>  
+> +	error = ravb_setup_irqs(priv);
+> +	if (error)
+> +		goto out_napi_del;
+> +
+
+[Severity: Medium]
+This moves the IRQ number lookup as well as the request. Can ravb_probe()
+now return -EPROBE_DEFER after it has already registered child devices?
+
+ravb_setup_irq() returns any negative lookup result unchanged:
+
+ravb_setup_irq() {
+    ...
+		irq_num = platform_get_irq_byname(pdev, irq_name);
+    ...
+		irq_num = platform_get_irq(pdev, 0);
+    ...
+	if (irq_num < 0)
+		return irq_num;
+    ...
+}
+
+Before this patch the lookup ran before probe had set up anything that
+needed unwinding. It now runs after ravb_mdio_init()->of_mdiobus_register().
+By then the mii_bus device (parent &pdev->dev) and its PHY devices are
+registered, and the PHYs may have bound to drivers.
+
+Documentation/driver-api/driver-model/driver.rst says -EPROBE_DEFER must
+not be returned once probe has created child devices. Bindings during probe
+re-trigger deferred probing, which can lead to repeated .probe() calls.
+
+The commit message doesn't mention this change in behaviour, and the patch
+is tagged for stable. Could the platform_get_irq*() lookups stay early, with
+only devm_request_irq() moved after the state setup?
+
+[Severity: Low]
+On Gen4, does a failure here leak the ptp-timer OF node reference?
+
+info->ptp->probe() now runs before this point. ravb_gen4_ptp_probe() keeps
+a counted reference:
+
+	priv->of_gptp = of_parse_phandle(priv->pdev->dev.of_node, "ptp-timer", 0);
+
+Only ravb_remove() calls of_node_put(priv->of_gptp). None of the probe
+unwind labels from out_napi_del down to out_free_netdev drop it.
+
+Before this patch, a ravb_setup_irqs() failure returned before the
+reference was taken. Now each of these failures reaches free_netdev() with
+the reference still held:
+
+- a platform_get_irq_byname() error
+- a devm_kasprintf() failure
+- a devm_request_irq() failure
+
+With -EPROBE_DEFER, every retry leaks another reference.
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. The
+teardown side seems to have the same ordering problem that this patch
+fixes on the request side, and the new error path can reach it.
+
+The IRQs are requested through devres with dev_id = ndev. On the single-IRQ
+variants (multi_irqs not set) they are also IRQF_SHARED:
+
+	error = devm_request_irq(dev, irq_num, handler, flags, devname, ndev);
+
+devres frees these IRQs only after probe has failed or remove has returned.
+By then, both the probe unwind and ravb_remove() have already done:
+
+	pm_runtime_disable(&pdev->dev);
+	...
+	reset_control_assert(priv->rstc);
+	free_netdev(ndev);
+
+The handler's only guard is a runtime PM check:
+
+ravb_interrupt() {
+    ...
+	pm_runtime_get_noresume(dev);
+
+	if (unlikely(!pm_runtime_active(dev)))
+		goto out_rpm_put;
+
+	spin_lock(&priv->lock);
+	/* Get interrupt status */
+	iss = ravb_read(ndev, ISS);
+    ...
+}
+
+pm_runtime_active() returns true when disable_depth is non-zero, so this
+check passes once runtime PM is disabled. Would ravb_interrupt() then take
+priv->lock and read through priv->addr from the freed ndev, against a
+block that is held in reset? ravb_multi_interrupt() and
+ravb_emac_interrupt() dereference priv in the same way.
+
+With CONFIG_DEBUG_SHIRQ, __free_irq() calls an IRQF_SHARED handler one
+extra time on purpose:
+
+devm_irq_release()->free_irq()->__free_irq()->ravb_interrupt(irq, ndev)
+
+That would make it happen on every unbind of a Gen2 or RZ/G2L device and
+on every register_netdev() failure. The same applies when a later
+ravb_setup_irq() call fails after earlier IRQs are already live. Without
+DEBUG_SHIRQ, an interrupt from another device on the shared line during
+that window has the same effect.
+
+This looks like it dates back to commit 32f012b8c01c ("net: ravb: Move
+getting/requesting IRQs in the probe() method"), and ravb_remove() is not
+changed here.
+
+>  	/* Network device register */
+>  	error = register_netdev(ndev);
+>  	if (error)
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213-b160-v2-v2-1-fc74efef1115%40stu.pku.edu.cn
