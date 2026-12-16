@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797382397;
-	b=jBgF1WbaFiWRpIVWCz1T5Tg6TMp4Aq0xUyMujTZqJ3FxGOAUopyqOuNWX4DqF4N4+7fK
-	 pqYn60GN+PAiwDK03+gDx86iPFRKiswG4EZ3qwP8Hig34tvm109w5DK4ugpopH/sGOq9L
-	 LTaC2nDbMnEQHtnoXL0ZZ7ZwO/Dm1rGkJGKGXJRocoo7Sq884VwbwuQuNcdqq61ciExBe
-	 Q6zP5riV9xtDRS6lkLASG0tcSUCO2rauwrm417e0Scf9/y1Pm7Px042JjilWw6LUNTjei
-	 Rdw7Ava4jzUyjyuKmFN9Gg1aC7wsoaYWasfY52waroZGArighdWtog8lz6Dzud/U/lA==
+	t=1797382530;
+	b=JfxKezOODV2Xyhey6XWJ+Zu869V/TgXcVP81xgT4y1nUr+fngXZ26pTv8Scpa8mIDb46
+	 JxrNR4Emk4jAzWzsivV4ZJUawW63t+GGwYGDldZ+pPId6lx7Um0QU5lAHbGJJ1cTk6Led
+	 ELq3A5yXxwJpxnyB/vmX+j4UfTxWBIeGHPAs6TgDFSS2fKEGyY3n+43UzceWLZNql2Dj3
+	 d9JyFQxbPPN7REVJ26X6WG4sfdJ4qWVJgB98fIZMRl4xCOypJZEle4siDL365xfnO7fg0
+	 gn6sS3pO3FlrNIcw4haTbk8TfmRuHBqQmldBxmgYt/5xIKGrkd15yYvBDAO1a0XPXKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797382530;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uyHzMUQ2AhwWSH1lZbdnZw+Qi+kpmfTyTSPLe8o7LlY=;
-	b=k30k1251gwVUQjLpNgvqLtQ4NvfFSYa0FpZjl9RMz5BOG+AJK48FHyZ7nFgC8HG4hpkQ
-	 g3L+ugUXZ02y6bxcRSHu9yF7/ip1bz8JS8cLprEUixyMnVjT6kyYGnmqLBpuXNyM/U3ta
-	 z48ZgNC14T2on7e/8Erin3MGyt+FgtdZsjhdngD5qBjHMk+7QqZ8FX4pri0ybpcryC3iH
-	 kgsrP3wzHA4V+8RNNYUE9MZA9fKhJjjg7DdslNDaZY0IFZdtonXLyPdtkSvqaBga96fjS
-	 57HG6PBs1861giupHnQ82zc+6ZFDepS+FIbl2sk+LjB9Ey9XBs1P+4B1yX+QobMvBzw==
+	bh=ht1eR8MdwF531d71Wzt6pRx4uEun67GukmppavpdU0I=;
+	b=0TAp7kj1TdRt8iAhJgBXKl//R19qLyjWEa4kRrPn0KYxGLdgmIe0CWJSorwaI6kJpQYA
+	 jqf9dFr4tlHixPYtH07vCpIO71uXIJf0XgTuPjfd68g/vRaF54FCWwTOo/Fpq5mJc16YZ
+	 /kft5Y//jItQXTGV9l+CwtOyn5ACHPaeUI24NhtOKKVHaPbgiY+7FfMjneRM87LxmH2uV
+	 juJkkXbL2Ly260pjgcv8uv9XRqXgjcpiXLWc64hGa+3Iigv1qtqz+czaJxtjr/4rYTDsH
+	 9u46tqnjmUPTxbRZtVbgJmX+lBlPbLkdBl5GMx1f1i7J3Bz8a/4fN7umOc14JpEXKSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ri6Q/G6l";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3O4cmch;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4722E606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:53:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EAED606A329
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:55:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ri6Q/G6l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56AD51F00936;
-	Wed, 16 Dec 2026 00:53:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3O4cmch
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B8601F00936;
+	Wed, 16 Dec 2026 00:55:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797382396;
-	bh=uyHzMUQ2AhwWSH1lZbdnZw+Qi+kpmfTyTSPLe8o7LlY=;
+	s=k20260515; t=1797382529;
+	bh=ht1eR8MdwF531d71Wzt6pRx4uEun67GukmppavpdU0I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ri6Q/G6lSUh9TtvYi8JoInW/rS05diHljEuyozlgtmSkdI1LXxlYxgEhkrWhoBCgo
-	 7r2PCAkXWXhkcYvOxjtg+4HcD6bF3EGO+3r1I56QLTcmEkga5WpTTYsWhfpqqma8TW
-	 zDr3tizIn7blOP079ZXKXbkOjcq7Q7N/ZNQsFMGOaqB8QI/IUzJpr/tpwXlezpjFFL
-	 kNfbANPW7zkc/Jl9TSiz9/nnrRV9IS6jEBTBh0Q/CVHUwtNEgQ2C2b5XGMIN1XW0u/
-	 Wp8WT4rK8HH2amH+QJCIbrCR5VH1UM3+1CLsJgLDtIsPkH/e1cfISVGw3NLgCkqrhr
-	 QDQxOQq+Bjqjw==
+	b=A3O4cmchHrYc/gUjFuLzr34+JlwUgUcUQyafP65sOomLZRPYKS97tUnSw6rAGtxUQ
+	 0Hy5QUCBiDb/ykPcsldAXTwU1SplMMmPo/7I4rXDm8lzvc4nKa682efLtqL3FjgQJq
+	 bNhe3/hBHyEU7vxMAdcsMJ7VRL5ywrqVAhW/Zrqz2wLkc9nTXtUcGMD6h45JrQYHnu
+	 Dj9P8WGNV0vL+aAnur6ld9g+L9gxbITQztHHGjc/c6xAf9w9ORwJaIyinY0h6NwjRu
+	 3nL7CgQ+TGiaWtvTxO+I0Dbz3jIAO46ZQ8qDa7FxSvwXBzwtWTwrnhtmoKctJb8rnR
+	 N4Ap/EuCSmaSA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Chengyu Liu <lui2012qwq@gmail.com>,
-	Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: Thorsten Blum <blum@kernel.org>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] usb: gadget: r8a66597: free the IRQ before deleting the timer
-Date: Tue, 15 Dec 2026 19:53:14 -0500
-Message-ID: <20261216005249.1224012-1-sashal@kernel.org>
+Subject: [PATCH 7.3.y 1/2] thermal: sysfs: Fix indentation in create_s32_tzp_attr()
+Date: Tue, 15 Dec 2026 19:55:27 -0500
+Message-ID: <20261216005522.1224160-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121556-finless-dance-6835@gregkh>
-References: <2026121556-finless-dance-6835@gregkh>
+In-Reply-To: <2026121526-thinning-grab-3fd4@gregkh>
+References: <2026121526-thinning-grab-3fd4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,73 +61,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chengyu Liu <lui2012qwq@gmail.com>
+From: Thorsten Blum <blum@kernel.org>
 
-[ Upstream commit e1af5eba00a4fd13a8e638eefaa00e00e3d7fa1c ]
+[ Upstream commit 361da59d7909a63b978fa1cd19cde65c34c86ffd ]
 
-r8a66597_remove() deletes r8a66597->timer while the interrupt is
-still live: the IRQ is devm-managed and only freed at detach, and
-r8a66597_irq() re-arms the timer when sampling VBUS (VBINT).  An
-interrupt landing after timer_delete_sync() re-arms the timer, and
-r8a66597_timer() then runs on freed memory.
+Indent the show callback consistently with the store callback and use an
+early return if the thermal zone parameters are not available.
 
-Store the requested IRQ number at probe time and free it before
-deleting the timer; freeing also waits for any running handler, so
-nothing can re-arm the timer past the delete.
-
-Found by static analysis.
-
-Fixes: c41442474a26 ("usb: gadget: R8A66597 peripheral controller support.")
-Cc: stable@vger.kernel.org
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
-Link: https://patch.msgid.link/20261113063409.47485-4-lui2012qwq@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Adjusted context for del_timer_sync() and the existing IRQ request error handling. ]
+Signed-off-by: Thorsten Blum <blum@kernel.org>
+Link: https://patch.msgid.link/20261003000011.58045-3-blum@kernel.org
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Stable-dep-of: 52424a7805a0 ("thermal: sysfs: take the zone lock in the tzp attribute handlers")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/gadget/udc/r8a66597-udc.c | 8 ++++++++
- drivers/usb/gadget/udc/r8a66597-udc.h | 1 +
- 2 files changed, 9 insertions(+)
+ drivers/thermal/thermal_sysfs.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/usb/gadget/udc/r8a66597-udc.c b/drivers/usb/gadget/udc/r8a66597-udc.c
-index beff7a29ab60c..eba7132c2d81c 100644
---- a/drivers/usb/gadget/udc/r8a66597-udc.c
-+++ b/drivers/usb/gadget/udc/r8a66597-udc.c
-@@ -1822,6 +1822,13 @@ static void r8a66597_remove(struct platform_device *pdev)
- 	struct r8a66597		*r8a66597 = platform_get_drvdata(pdev);
- 
- 	usb_del_gadget_udc(&r8a66597->gadget);
-+
-+	/*
-+	 * The interrupt handler re-arms the timer on VBUS changes; the
-+	 * IRQ is devm-managed and freed only at detach, so free it
-+	 * before deleting the timer.
-+	 */
-+	devm_free_irq(&pdev->dev, r8a66597->irq, r8a66597);
- 	del_timer_sync(&r8a66597->timer);
- 	r8a66597_free_request(&r8a66597->ep[0].ep, r8a66597->ep0_req);
- 
-@@ -1910,6 +1917,7 @@ static int r8a66597_probe(struct platform_device *pdev)
- 		dev_err(dev, "request_irq error (%d)\n", ret);
- 		goto clean_up2;
- 	}
-+	r8a66597->irq = irq;
- 
- 	INIT_LIST_HEAD(&r8a66597->gadget.ep_list);
- 	r8a66597->gadget.ep0 = &r8a66597->ep[0].ep;
-diff --git a/drivers/usb/gadget/udc/r8a66597-udc.h b/drivers/usb/gadget/udc/r8a66597-udc.h
-index 9a115caba6610..08acabe02421d 100644
---- a/drivers/usb/gadget/udc/r8a66597-udc.h
-+++ b/drivers/usb/gadget/udc/r8a66597-udc.h
-@@ -110,6 +110,7 @@ struct r8a66597 {
- 	unsigned char interrupt;
- 	unsigned char isochronous;
- 	unsigned char num_dma;
-+	int irq;
- 
- 	unsigned irq_sense_low:1;
- };
+diff --git a/drivers/thermal/thermal_sysfs.c b/drivers/thermal/thermal_sysfs.c
+index 96fe5d591a0a4..47daba943a764 100644
+--- a/drivers/thermal/thermal_sysfs.c
++++ b/drivers/thermal/thermal_sysfs.c
+@@ -287,12 +287,12 @@ sustainable_power_store(struct device *dev, struct device_attribute *devattr,
+ 	name##_show(struct device *dev, struct device_attribute *devattr, \
+ 		char *buf)						\
+ 	{								\
+-	struct thermal_zone_device *tz = to_thermal_zone(dev);		\
++		struct thermal_zone_device *tz = to_thermal_zone(dev);	\
++									\
++		if (!tz->tzp)						\
++			return -EIO;					\
+ 									\
+-	if (tz->tzp)							\
+ 		return sysfs_emit(buf, "%d\n", tz->tzp->name);		\
+-	else								\
+-		return -EIO;						\
+ 	}								\
+ 									\
+ 	static ssize_t							\
 -- 
 2.53.0
 
