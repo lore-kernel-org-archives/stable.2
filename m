@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420706;
-	b=XM7CXKA86x6tftCN92sPuzWY8jqtjZ2umhEzKvjcHoKReNk5jr0kpUm66ISOccdtPLxI
-	 G2i69ctdCX1FWaVE/jaZjrc5tb6AI2+YFGA4F45XowOgkYcaFWIwI+oCURlTgWDQ3Wi16
-	 5YllNLRNtiBzfFbkozMVLdmgldENIrcRaNms0CzIxz3+Qia48qj7Gq1CwrawQraI6+nGN
-	 3WwrLdLCPXgVzOG2ozK0ShprtCstpInaNRLExKjQcFV7Pbz+IY05ME57TA6vdeIItipQg
-	 vDvdtz9+dUTfEKyrGgcKqVnoLglSg8ml/tnYfYcUvL890YZ+Q3VcjVTL8CfwevtsjYA==
+	t=1797420709;
+	b=Pc2lpuKuTUDrriv62TYQTa7L2WUjSRVyLG4gKe2U7QsC6udsMb8wxoIqqt/wPzdZIvZ7
+	 QOUJ4vW5mmwvY81G/k0S3weZBV/wBUpmJVMHFAYgwTovm0U/CYKL/cB8sY+qdWh6s0Ik0
+	 SgeJGMfO0/qfPnLuBp83I94X3lCULSV6hCd+RKmKecNutfRX5S+u14sVs5ycnmZ4M7QW4
+	 DidLr9wPjAIOLByxxHC8rtiCYcwjfcvA16Z2cFYYRN2/DDc0xFld1pUVoSekuxGhCIykc
+	 F5sY6pO/jgoRNM3ml0aZzHZ/uHJ59Qt5X/Xe1NDLlTtyrJx7O7oB3lyrIAls38SA0dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420709;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UjXS7corz11H2DjaodzM7Zqf7haz+b0Qu7iaFb9YC64=;
-	b=VJ8aRz0H9GK5K0p/j9DTT+DCTS/St9giC+ovXV94SQQolkOFqxKomRp8b93Hab5mMu9R
-	 2qiTqyTNGv4PCO6QGL7olCjjAl0K3kuHaHPTrSQq0F+an4u3p99RC3jr19Gft9gZMH8tr
-	 Yl0CT5Kr3jRxIpFY9WQaDJ5xZT99ImSoCagyE97qnMScry7Q3zZp683xRcURpJQqrU4Yl
-	 hmoBf0coWvHWYCQCcQ/kUWE1/S8L78qSFhbVQhSdcAmbd6yDcJ/q7PVdYDvYBaHfS5Szn
-	 tXHxH5t8eRe8ZACDany/lpthGzwUeQR5bywuPjlA+uLxGoF0lVlyzL/jkmD4pukqIkg==
+	bh=2h4x2JOGGL4DlyI/zhDTTGi2HjogICfSqnRMAkncdOk=;
+	b=h6vV72GOyYON647Ca3i2Ju42L7A7Vf7XQ1ganonmbAxTP82fq64YeAAUIunfnVdErRrP
+	 Ygplqiz4GIVeaSdqaWcOdsHUcbYO5Lm7+rmoITlkwRAKFZg6VjJh2LmoIu/SsTOTMfT0i
+	 UrGFXvIG7N12YxEZMU4Mf0pe1CfWr+3GKqkG0CHt1lmoYrv4uGbFzPy3rqKsGo3cwEv9c
+	 lCCBY3wDWay9X8P70tkPxb+F8He61Nj7qPHCQJ4xn9c+0uymzOxwn1P5VrX3wjEForXEd
+	 XMerm2cdH6eBIyU216bjgd8HgUPJe+5HNOaiPxoBN4HHqpGrISQ3q8gTlhY5+biZjug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X+MHXLS8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=leysavwm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89E84606A321
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75E93606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:31:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=X+MHXLS8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC62B1F00936;
-	Wed, 16 Dec 2026 11:31:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=leysavwm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C23E11F01562;
+	Wed, 16 Dec 2026 11:31:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420706;
-	bh=UjXS7corz11H2DjaodzM7Zqf7haz+b0Qu7iaFb9YC64=;
+	s=korg; t=1797420709;
+	bh=2h4x2JOGGL4DlyI/zhDTTGi2HjogICfSqnRMAkncdOk=;
 	h=Subject:To:Cc:From:Date;
-	b=X+MHXLS8sSKFiFsr2ocrkC7XAbfIbge2EjXxqBz+9Fd0nYhLAkZCgk2Gj1DLsUN66
-	 SPyhfgHilapxnaGnULo6g6URmvPJuiyWf12tjXJACrrsH0+VZHcHLvSOm91t++fFLo
-	 yTzFY6NDBGgaUB4nhIFh+FQgnE4pWIVg+wFJSaRc=
-Subject: FAILED: patch "[PATCH] perf/core: Drop css refcount on perf_cgroup_ensure_storage()" failed to apply to 6.1-stable tree
+	b=leysavwmOtgO5kKwX4uY31sg9OueHcKywe/AL19OYyg+hDBs4r8J13BNkRMav5EbD
+	 4FUU8H+Fjby9G7b8ZIvosTWOy4Rh6tyZ4NkEiuIHajOWK3kJD9cuFJG4N1wXYKRb9+
+	 gnFoT3IqIrAiN0PB3N4ZwvplV17v1TYS40V1Qf+Q=
+Subject: FAILED: patch "[PATCH] perf/core: Drop css refcount on perf_cgroup_ensure_storage()" failed to apply to 6.6-stable tree
 To: wangqing7171@gmail.com,mingo@kernel.org,peterz@infradead.org,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 16 Dec 2026 10:54:01 +0100
-Message-ID: <2026121601-richness-edgy-37d0@gregkh>
+Message-ID: <2026121601-splicing-keenly-7cc4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 5637dd68129a35e0935eda7e7989a86e6d17ff52
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121601-richness-edgy-37d0@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121601-splicing-keenly-7cc4@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
