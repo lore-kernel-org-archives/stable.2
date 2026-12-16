@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381577;
-	b=MGg+LNYvmbIeFGyiPjQvCFeGBhS1L62S69hgwtPz8pVl2gtWMnBwq+DKRTiIS9S9Igje
-	 5OcMHH/g1E+VdcU2ZbFz1a58Xjj4ZtEkg9zQQLxwns18R6odS7yX4nV6+/oOHL1QmxfmO
-	 PEVCW90HDVXnFnda6RQWnOwsR+qX100y9K7njb4J9AHQ92PIcJ5N1IzFTPUMvzlbrhRQt
-	 Kmhm/tW8unEWoy+6jmW5BKkOpbScT8f6qgj4e8o6vwlkMvL20kyJxdj1ZG6NqlIGA49dw
-	 1johBf4nfGhO4F+ykPm6S7KxY4QRuNYGb1yvi7xFFdpiG7howV6YWB8hWMAE8PZ4VLw==
+	t=1797381585;
+	b=QX54DGWrdfTY8n0fjhOFaxcJF4DlXnDjSKFKvqB6WdPYqaf/7/wASp3xT3OYoRGL25n7
+	 +dwa4XxTM2SJAJPsC34kfvl19l4bcWgM2yLVT7dHmae9FoDP86AejVj4lsmwoCIHcDN7I
+	 qzfsajiQEIj8rTvoapoo1U2IH9jIYCFpu2ovCG/WYi1pb4kRUmRhES1txUNOnnZxB61SD
+	 k3uPAtduH89lCne0Wb6BJ1VE3j8cblzg3Knej5rk62MjuKBitCQZU8RlcJCSRDNbYM4f6
+	 4N5e+HeWR34Mh6OQpvm2IyVFyYmW0R4dtfMbv5tV6UzGt4za0cKBG2yMSMSgplx6J7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381585;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=FbMDnWoZ49+qq9CtIxBwmRTi0GfccgcjHO5PVXqEX0w=;
-	b=PWEaBKBk1ZznOXblOeiHi7A5d2koPpw0V8Zyc6erLFIl0NCiydKXYX7N89bjicbxyoSb
-	 +cUeWvQV8lHZyJoVNG1TC8tbLJ9KhLCq8HXNaK+mlNrtELostpkL0h7pD+qh1NQGHzUEv
-	 xa1+maXR5HYrZBFyDZqOUPD+n3Xz1KXhjJIy/NuVffKsRdfXmGoMP4gSbf+rccDGHfli5
-	 bO6HgEMgkmnWcnGnO3QX0g4HsHVMNjP15ypF0WRreeIZlFJN58cgV2wFLZRxEmKpDxTbu
-	 s0ceDMYWnUZDCZeEDdZLSsZLwzfNyPE1DlRnUSfKpDgcPRPQJXGgnYKifnSUDAIhPsQ==
+	bh=72ZBM/HI92NkGNhNOMAyt4C9RiMyL9os5Jz4j1yVUGY=;
+	b=4sArmZxbXBOaYlYweYGwvMXywQVi21Jz3FyNRh1lURdM2zdm4BZ0qjBH4A/bXsMWCfoX
+	 zp6w16wwoNMpZ2elly4ZxAGnYUQey0nBIqETHoNNeCibjoGflVNJdZ107t2qfB4ZEb+xS
+	 GJal5VX6h1YVuKLgTdPTlqoq1awsuplmkWu1SpyaKHwKw3WiL77vp8d2u9FOauH9DZHrs
+	 FZaoUtdRVsNF/DaEClv9IPMWEonJJtYMZh+0PT/AYhtNf2j3v7MFYGw7zZDpCfVzxg8wx
+	 rFxALZaodY6nA3G3PEN9C1ZegvDrnZsr9IDRq5hfNlsJeIliYhtocoH9AFkomWS7CvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iAkYOBxS;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dHct2qMR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0712D606A31D;
-	Wed, 16 Dec 2026 00:39:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E54606A321;
+	Wed, 16 Dec 2026 00:39:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iAkYOBxS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4FA51F01565;
-	Wed, 16 Dec 2026 00:39:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dHct2qMR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 328701F01562;
+	Wed, 16 Dec 2026 00:39:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381576;
-	bh=FbMDnWoZ49+qq9CtIxBwmRTi0GfccgcjHO5PVXqEX0w=;
+	d=linux-foundation.org; s=korg; t=1797381584;
+	bh=72ZBM/HI92NkGNhNOMAyt4C9RiMyL9os5Jz4j1yVUGY=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=iAkYOBxSTd1TeBKDSwiL+7AqAGRMKNJN/BgZApCfR9ecF6aKPo0mcSGDhfm5nznB4
-	 BMX67irJ1ZSxSji+riGFWp2n3SeJGDmQNhZtbFKa4eTOamgfafWw2pR/SjnsuPS1fy
-	 +bOgotaL2RH0Em3f+k04nPQA34a2NK3KFdltidNg=
-Date: Tue, 15 Dec 2026 16:39:36 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,osalvador@suse.de,
-	muchun.song@linux.dev,david@kernel.org,wujianyue000@gmail.com,
+	b=dHct2qMRcRMUVw0RHQkWtYT4JGhX/Ju0eiaHWN6LqHuPiT+Wfdr6hRrBwIjk9Gh10
+	 9dpjGvV7brnZ/XrkRFXrRuBEpEJtJzFnvpKdQWZs4oecVpEUq/sHplvR2yIqnueLrH
+	 5ZWMmjdPmuqbLss4dJkjemjha+gNTETzHFjbX8kc=
+Date: Tue, 15 Dec 2026 16:39:43 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
+	ritesh.list@gmail.com,qi.zheng@linux.dev,pavrampu@linux.ibm.com,
+	mpe@ellerman.id.au,maddy@linux.ibm.com,lance.yang@linux.dev,david@kernel.org,
+	chris@chrisdown.name,aneesh.kumar@linux.ibm.com,songmuchun@bytedance.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261210130607.149402-1-wujianyue000@gmail.com>
-References: <20261210130607.149402-1-wujianyue000@gmail.com>
-Subject: [merged mm-stable] mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch removed from -mm tree
-Message-Id: <20261216003936.C4FA51F01565@smtp.kernel.org>
+In-Reply-To: <20261205032627.4745-7-songmuchun@bytedance.com>
+References: <20261205032627.4745-7-songmuchun@bytedance.com>
+Subject: [merged mm-stable] powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch removed from -mm tree
+Message-Id: <20261216003944.328701F01562@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,96 +58,99 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: preserve HPAGE_RESV_UNMAPPED across VMA splits and mremap
+     Subject: powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap.patch
+     powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Jianyue Wu <wujianyue000@gmail.com>
-Subject: mm/hugetlb: preserve HPAGE_RESV_UNMAPPED across VMA splits and mremap
-Date: Thu, 10 Dec 2026 21:06:07 +0800
+From: Muchun Song <songmuchun@bytedance.com>
+Subject: powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
+Date: Sat, 05 Dec 2026 11:26:26 +0800
 
-When the reservation owner cannot allocate a HugeTLB CoW folio, it unmaps
-that folio from other private VMAs.  It sets HPAGE_RESV_UNMAPPED on those
-VMAs so later faults fail with SIGBUS instead of silently replacing their
-data.
+PowerPC radix vmemmap population can reuse an existing PMD mapping for
+a device DAX range marked HVO-enabled. The reused mapping is ordinary:
+its tail struct pages are not remapped to the shared tail page.
 
-A VMA split copies vm_private_data before it takes the file rmap lock.  If
-the owner unmaps a folio in that interval, it marks only the source VMA. 
-The new VMA can cover the unmapped address without the flag.
+Leaving the section marked HVO-enabled makes memmap_init_zone_device()
+treat the range as optimized and skip initializing real tail struct pages
+that remain in use. This first triggers a zone mismatch warning, then
+faults while initializing the pageblock flags:
 
-The same problem occurs when mremap() copies a VMA.  The owner can unmap
-the source after the VMA copy but before the page-table move.  The move
-then skips the empty source PTE and leaves the destination without the
-flag.
+  WARNING: mm/mm_init.c:600 at __init_single_page+0xd0/0xf4
+  Call Trace:
+    memmap_init_zone_device+0x164/0x430
+    memremap_pages+0x43c/0x93c
+    devm_memremap_pages+0x3c/0xa4
+    dev_dax_probe+0x264/0x3d0
+    dax_bus_probe+0x140/0x1c8
 
-Both races can cause silent data loss in userspace: the affected address
-remains in a VMA without HPAGE_RESV_UNMAPPED, so a later fault supplies a
-zeroed folio instead of failing with SIGBUS.
+  BUG: Kernel NULL pointer dereference on read at 0x00001400
+    __set_pfnblock_flags_mask.constprop.0+0x34/0x160
+    memmap_init_zone_device+0x358/0x430
 
-Copy HPAGE_RESV_UNMAPPED from the source VMA in hugetlb_split() and
-move_hugetlb_page_tables().  Both helpers hold the file rmap write lock,
-which also protects unmap_ref_private().  Copy the flag before completing
-the split or moving the PTEs.  If the owner unmaps the folio later, it can
-find the destination mapping.
+Without these diagnostics, the uninitialized metadata remains latent until
+userspace accesses the device DAX range and triggers a later panic.
 
-With a widened race, both VMA split and mremap reproduced the bug: after
-the owner's failed CoW allocation, the copied VMA lost HPAGE_RESV_UNMAPPED
-and a later fault returned zeroes.  With the patch, the same interleavings
-retained the flag and the fault delivered SIGBUS.  Successful-CoW controls
-preserved the original data on both kernels.
+Mark the section non-HVO when reusing a PMD mapping so its state matches
+the actual vmemmap layout and core ZONE_DEVICE code initializes all real
+struct pages.
 
-Link: https://patch.msgid.link/20261210130607.149402-1-wujianyue000@gmail.com
-Fixes: 04f2cbe35699 ("hugetlb: guarantee that COW faults for a process that called mmap(MAP_PRIVATE) on hugetlbfs will succeed")
-Signed-off-by: Jianyue Wu <wujianyue000@gmail.com>
+The Fixes target predates the section-based vmemmap optimization
+infrastructure, so this patch cannot be applied directly to some older
+kernels. Older kernels instead need to pass the vmemmap bounds to a
+range-aware vmemmap_can_optimize() and reject optimization on PowerPC if
+a PMD leaf overlaps the range. This reuses the existing mapping normally
+and makes core ZONE_DEVICE code initialize all real tail entries.
+
+Link: https://patch.msgid.link/20261205032627.4745-7-songmuchun@bytedance.com
+Fixes: f2b79c0d7968 ("powerpc/book3s64/radix: add support for vmemmap optimization for radix")
+Signed-off-by: Muchun Song <songmuchun@bytedance.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-b89ccaf3-004c-438f-993c-41b1dce2da11
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-Cc: Oscar Salvador <osalvador@suse.de>
+Reported-by: Pavithra <pavrampu@linux.ibm.com>
+Closes: https://lore.kernel.org/r/97f85592bb78a273be8519e6897e7f9b9bd31469.1793070429.git.ritesh.list@gmail.com
+Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Reviewed-by: Chris Down <chris@chrisdown.name>
+Reviewed-by: Lance Yang <lance.yang@linux.dev>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
 Cc: David Hildenbrand <david@kernel.org>
-Cc: <stable@vger.kernel.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: <stable@vger.kernel.org> # see patch description, needs a different fix for <= 7.3
 
- mm/hugetlb.c |   16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ arch/powerpc/mm/book3s64/radix_pgtable.c |   11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
---- a/mm/hugetlb.c~mm-hugetlb-preserve-hpage_resv_unmapped-across-vma-splits-and-mremap
-+++ a/mm/hugetlb.c
-@@ -4978,6 +4978,14 @@ void hugetlb_split(struct vm_area_struct
- 	vma_assert_write_locked(new);
- 	i_mmap_assert_write_locked(vma->vm_file->f_mapping);
+--- a/arch/powerpc/mm/book3s64/radix_pgtable.c~powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds
++++ a/arch/powerpc/mm/book3s64/radix_pgtable.c
+@@ -1229,7 +1229,16 @@ static int __meminit vmemmap_populate_co
+ 			return -ENOMEM;
  
-+	/*
-+	 * The reservation owner can unmap a folio after vm_area_dup(),
-+	 * leaving the new VMA without the flag that makes faults fail.
-+	 */
-+	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
-+	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
-+		set_vma_resv_flags(new, HPAGE_RESV_UNMAPPED);
+ 		if (pmd_leaf(READ_ONCE(*pmd))) {
+-			/* existing huge mapping. Skip the range */
++			unsigned long addr_pfn = page_to_pfn((struct page *)addr);
++			struct mem_section *ms = __pfn_to_section(addr_pfn);
 +
- 	/* Shared PMDs require a hugetlb VMA lock. */
- 	if (!__vma_shareable_lock(vma))
- 		return;
-@@ -5360,6 +5368,14 @@ unsigned long move_hugetlb_page_tables(s
- 	/* Prevent race with file truncation */
- 	hugetlb_vma_lock_write(vma);
- 	i_mmap_lock_write(mapping);
-+	/*
-+	 * The reservation owner can unmap the source folio before the
-+	 * move, leaving the destination VMA without the flag that makes
-+	 * faults fail.
-+	 */
-+	if (!vma_test(vma, VMA_MAYSHARE_BIT) &&
-+	    is_vma_resv_set(vma, HPAGE_RESV_UNMAPPED))
-+		set_vma_resv_flags(new_vma, HPAGE_RESV_UNMAPPED);
- 	if (anon_vma)
- 		anon_vma_lock_write(anon_vma);
- 	for (; old_addr < old_end; old_addr += sz, new_addr += sz) {
++			/*
++			 * Existing PMD mappings can cover the edges of a valid
++			 * HVO populate range. They are ordinary vmemmap mappings,
++			 * so the current section must not be treated as HVO-backed
++			 * when its struct pages are initialized later.
++			 */
++			section_set_compound_order(ms, 0);
+ 			next = pmd_addr_end(addr, end);
+ 			continue;
+ 		}
 _
 
-Patches currently in -mm which might be from wujianyue000@gmail.com are
+Patches currently in -mm which might be from songmuchun@bytedance.com are
 
+mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization.patch
+documentation-arch-powerpc-drop-the-vmemmap_deduprst-document.patch
+documentation-mm-generalize-vmemmap-optimization-documentation.patch
 
