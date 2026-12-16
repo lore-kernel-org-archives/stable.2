@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797388969;
-	b=vtdXYsLwHNrvdZART2spkBB2FnoQs/hsKUSIu92fKYQB2z+/WRQlCiV+0PDrXdmAYR6V
-	 J5WC37xejaLUZa8G/mPCj2I6toY1RasHgMQ8Fu9yR8pmHe+oCdL7Vk36SxU8G0TylNT2r
-	 P0bOb17cCqM2S4SSgRW1HyzsvMJs5YmPGpsxfUPs3Q53dO6thuDkAcxRCnxNdbQ0EsyIs
-	 hZ7ibKK1kl5gwHTjw133zqmcyU2IKWx2mqjxm3pDgCkirUhxIGChhXetiipPkec6H3oIM
-	 GxrmgtMjQInpX0xkuAX4By/U++J9Q0Oe3m42RAdIwZYgipdwr9dkXamsO1WoSC3WNWg==
+	t=1797389598;
+	b=PcShdILrTMtdshRy03ws49fz1OyqFOIPJ1GvOz83jfjCYqcEcWhji/QGZIjVbAyfx4P/
+	 0yaZ0ArjYSDaDYxctaOKXWDzUEr+jRZGBhA7zljA4EipWO/mBU/IAWXAEnKvZeknpHiF0
+	 JUBbhe+frVRgP5tU7FvAMennoTkpgZ4Druj3OvW3W0cuOqLjpjdVHmaVDk8ajSVHeYYN5
+	 1YzBmV23cCNhz0w5wJundZvocyrg+ysd5t85lWIyTuK3mFa0GRB0Pjtw6meRsvxPVoYXM
+	 BKqBi3SkUlRKdClXg/asRitJcbwVaSebLsvvvWUZ+Lbo3dJXplxEkjJ7Ja5jfi8X4Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797388969;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389598;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lQoCkbrSuAtwgEsnzcQIdXK7rVGSEtHP1zPKW1fPyu0=;
-	b=GLYT+gTwJ/KEAQlqcV8PBuf7VuSkT9xJhOvMpzRiE6oESS3XOcJByFeskTC3LZDs90tw
-	 kWBdYcJpkBu5AdLxNLyv8PlS/v2icFDgnx4Sk5Pnzt+k98YqVSjJSxmxnzWIfRA+P6aAt
-	 /Oo7emse/fENJ8yCIJ3qr5WuRVOwJdBd881Hk7xrRrzCCxuegQgO0jgBT1AFLpGyZAls6
-	 FH3qlD4cjPwZUOZ+ctS9nUoZD+m912Z9XikMhJmqkE5wpp25Dc6vDb2G9orKTl6wATVtg
-	 yrufATFWwiB64qhCbtsDSzTo5CIjGVGSBp0dgogGW08NwSwJIAb2e8APLhV6TKuLLwg==
+	bh=hSodbWk9Ux9m6b5KGWUl0YMFFaYuysK43SOzZ+/SD9o=;
+	b=qHAxPO+8hY5HSfZqZciShRIKkexOROWIVhLqcETm0Ot4Ii53Y6yI0JMDl1nA8zhkFlcJ
+	 drjVVOFFV4+KLYHFrCwPxcDqSajh6ngbI/SuSzbeKrQNXcqvU58XV3pQagt6ZCEpIE1Ms
+	 STTyKGWnak49nwqekFzSlZNdU1zbhlEnQdcWDDt2A+Sao3FIqNUeuX2pFxZLetCH/UTfa
+	 aR+Ftrm1f9EEMha7CO0q1wq3bLxjP6x9Hb28NsJV7QKao9pmoD8S8cUv8F9oonfjz09Zy
+	 8eA0nAb8tw1yNGkPKQkcSWiNapSNwrlpwG6f7RaGCpTR5u8FPLMiL3SGsEkzRXqI2Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyghWjff;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIQwpqBV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D901606A33B
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:42:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE64606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:53:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyghWjff
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60E281F00936;
-	Wed, 16 Dec 2026 02:42:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DIQwpqBV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F3D81F00936;
+	Wed, 16 Dec 2026 02:53:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797388968;
-	bh=lQoCkbrSuAtwgEsnzcQIdXK7rVGSEtHP1zPKW1fPyu0=;
+	s=k20260515; t=1797389597;
+	bh=hSodbWk9Ux9m6b5KGWUl0YMFFaYuysK43SOzZ+/SD9o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fyghWjffimH2DstZVMBY6QO8iLeXkZqXXP++kFpz8xtyToRj7CnA0v9yvLoUq1V48
-	 KYIob5w2bEBwk39cUHXiQlYPAu4d8IHAbEINwsEpeokQ3ltpAPA9hq/bNCUiNIEkzY
-	 KDHoRayXWZTgymUb5YV8COursoh4ZvyzbbBX9dYXQ7cdoL2e3yTHKsMBbW4ReUzCr/
-	 xcmDoQPjxQJzQOAqdcovfuZhF503Lr0Mm0FITAvcDXu1aww3JYqZ0A0dR+S782lgNm
-	 zZcRKP/ixsu3dyoWsQFq/JISbNZy+GFI0sWdhWRePMVh6u8w7/78HRbr4ggI8bITUk
-	 hRlB1RwNj8NEA==
+	b=DIQwpqBV/LTg4C67D3W6Wvs6tS/6o6gVeCNkAHSLh2HEHA0sOTcdXdi2kIx4vcjx6
+	 3uCIalv9kjz19bMwfgzsHj80QfydDYibp1grY35yY5gyjnAuXM1HxBXW94wbNFoctu
+	 SuCuH8oO63jwU+n4GP0WEDXmYuYkd7lrJGkms/Xtr6tTOeMX8ElDK1hPDD00HIbTbC
+	 RNzS0M+xilh1ewXC06SpMzOe3V6rkkybiW2JIxOzBGiDDXfmBwm5Vmn/Abw1KAX3QR
+	 eNb9RC91GLpAOHaNUO9w+4mB+eZG7HR58Zwc8WY05SIzyfVgVc+4w0z55owEG+afOW
+	 3E942+pJ4Zv5Q==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Miklos Szeredi <mszeredi@redhat.com>,
-	Sashiko <sashiko-bot@kernel.org>,
+	Amir Goldstein <amir73il@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] fuse: fix readdir cache size overflow on 32-bit
-Date: Tue, 15 Dec 2026 21:42:47 -0500
-Message-ID: <20261216024222.1634063-1-sashal@kernel.org>
+Subject: [PATCH 7.3.y 1/2] fuse: add helpers for EIO return value with kernel message
+Date: Tue, 15 Dec 2026 21:53:15 -0500
+Message-ID: <20261216025221.1638437-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121547-guidable-prodigal-0859@gregkh>
-References: <2026121547-guidable-prodigal-0859@gregkh>
+In-Reply-To: <2026121551-carless-whimsical-1dab@gregkh>
+References: <2026121551-carless-whimsical-1dab@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,72 +63,297 @@ Content-Transfer-Encoding: 8bit
 
 From: Miklos Szeredi <mszeredi@redhat.com>
 
-[ Upstream commit 0c3202996b79d2c9fa55e95cc821cee1b37df3df ]
+[ Upstream commit b89c73703eb50e28c95a0efa958b649ec3ca1c7b ]
 
-fuse_add_dirent_to_cache() computed the new size of the readdir cache as
+Conditions are triggered by a buggy fuse server will result in -EIO which
+is hard to interpret without any context.
 
-	fi->rdc.size = (index << PAGE_SHIFT) + offset + reclen;
+Add helpers that print a short message to the kernel log as well as
+returning the error value.  This serves a dual purpose:
 
-where index is a pgoff_t.  On 32-bit architectures the shift is
-evaluated in 32-bit arithmetic, so it wraps once the cache grows beyond
-4GiB (page index 1048576), and the truncated result is then stored into
-the 64-bit fi->rdc.size.
+ - documents the error condition inside the code
 
-Instead of fixing up the shift, keep the position of the new entry in a
-loff_t from the start and derive the page index from that.  The same
-value is used both for the offset within the folio and for the new cache
-size, so no 32-bit intermediate remains.
+ - allows the implementor of the fuse server to get the context for the
+   error
 
-Fixes: 69e34551152a ("fuse: allow caching readdir")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-4b4222e6-7496-43b6-a0cd-fbd47bdeddb0
+Some debug messages are removed in favor of this.
+
+This also changes the mmap return value from -ETXTBSY to -ENODEV if a
+passthrough open raced with the prior check.  This makes both cases return
+-ENODEV if the file is in passthrough mode.
+
+Additionally change the return value of fuse_file_cached_io_open() from an
+error value to a bool (true on success) as the error value is translated
+anyway.
+
+Currently these use the pr_notice_once() variant.  Possibly should be
+changed to a ratelimit of e.g. once per minute.
+
+Reviewed-by: Amir Goldstein <amir73il@gmail.com>
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
-[ sashal: Omitted the offset_in_folio() change because the code uses pages instead of folios. ]
+Stable-dep-of: 22767ac8b0a5 ("fuse: refuse kernel-internal files as passthrough backing files")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/fuse/readdir.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ fs/fuse/file.c        |  6 ++--
+ fs/fuse/fuse_i.h      |  4 ++-
+ fs/fuse/iomode.c      | 75 ++++++++++++++++++-------------------------
+ fs/fuse/passthrough.c | 19 ++++-------
+ 4 files changed, 43 insertions(+), 61 deletions(-)
 
-diff --git a/fs/fuse/readdir.c b/fs/fuse/readdir.c
-index 3dc7c6db67f9c..658f445f9ebb6 100644
---- a/fs/fuse/readdir.c
-+++ b/fs/fuse/readdir.c
-@@ -36,7 +36,7 @@ static void fuse_add_dirent_to_cache(struct file *file,
- 	size_t reclen = FUSE_DIRENT_SIZE(dirent);
- 	pgoff_t index;
- 	struct page *page;
--	loff_t size;
-+	loff_t size, cache_pos;
- 	u64 version;
- 	unsigned int offset;
- 	void *addr;
-@@ -57,12 +57,14 @@ static void fuse_add_dirent_to_cache(struct file *file,
- 	version = fi->rdc.version;
- 	size = fi->rdc.size;
- 	offset = size & ~PAGE_MASK;
--	index = size >> PAGE_SHIFT;
- 	/* Dirent doesn't fit in current page?  Jump to next page. */
- 	if (offset + reclen > PAGE_SIZE) {
--		index++;
-+		cache_pos = PAGE_ALIGN(size);
- 		offset = 0;
-+	} else {
-+		cache_pos = size;
- 	}
-+	index = cache_pos >> PAGE_SHIFT;
- 	spin_unlock(&fi->rdc.lock);
+diff --git a/fs/fuse/file.c b/fs/fuse/file.c
+index 99726a6ace8c4..0e8858ceafbf8 100644
+--- a/fs/fuse/file.c
++++ b/fs/fuse/file.c
+@@ -2423,7 +2423,6 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
+ 	struct fuse_file *ff = file->private_data;
+ 	struct fuse_conn *fc = ff->fm->fc;
+ 	struct inode *inode = file_inode(file);
+-	int rc;
  
- 	if (offset) {
-@@ -87,7 +89,7 @@ static void fuse_add_dirent_to_cache(struct file *file,
+ 	/* DAX mmap is superior to direct_io mmap */
+ 	if (FUSE_IS_DAX(inode))
+@@ -2465,9 +2464,8 @@ static int fuse_file_mmap(struct file *file, struct vm_area_struct *vma)
+ 		 * After first mmap, the inode stays in caching io mode until
+ 		 * the direct_io file release.
+ 		 */
+-		rc = fuse_file_cached_io_open(inode, ff);
+-		if (rc)
+-			return rc;
++		if (!fuse_file_cached_io_open(inode, ff))
++			return -ENODEV;
  	}
- 	memcpy(addr + offset, dirent, reclen);
- 	kunmap_local(addr);
--	fi->rdc.size = (index << PAGE_SHIFT) + offset + reclen;
-+	fi->rdc.size = cache_pos + reclen;
- 	fi->rdc.pos = dirent->off;
- unlock:
- 	spin_unlock(&fi->rdc.lock);
+ 
+ 	if ((vma->vm_flags & VM_SHARED) && (vma->vm_flags & VM_MAYWRITE))
+diff --git a/fs/fuse/fuse_i.h b/fs/fuse/fuse_i.h
+index c8d4c5f3af7e8..5f8616c9eceee 100644
+--- a/fs/fuse/fuse_i.h
++++ b/fs/fuse/fuse_i.h
+@@ -11,6 +11,8 @@
+ # define pr_fmt(fmt) "fuse: " fmt
+ #endif
+ 
++#define fuse_EIO(fmt, ...) (pr_notice_once("%s: " fmt "\n", __func__, ##__VA_ARGS__), -EIO)
++
+ #include "args.h"
+ #include <linux/fuse.h>
+ #include <linux/fs.h>
+@@ -1242,7 +1244,7 @@ int fuse_fileattr_set(struct mnt_idmap *idmap,
+ 		      struct dentry *dentry, struct file_kattr *fa);
+ 
+ /* iomode.c */
+-int fuse_file_cached_io_open(struct inode *inode, struct fuse_file *ff);
++bool fuse_file_cached_io_open(struct inode *inode, struct fuse_file *ff);
+ int fuse_inode_uncached_io_start(struct fuse_inode *fi,
+ 				 struct fuse_backing *fb);
+ void fuse_inode_uncached_io_end(struct fuse_inode *fi);
+diff --git a/fs/fuse/iomode.c b/fs/fuse/iomode.c
+index 3728933188f30..b31da3b021a5c 100644
+--- a/fs/fuse/iomode.c
++++ b/fs/fuse/iomode.c
+@@ -27,15 +27,15 @@ static inline bool fuse_is_io_cache_wait(struct fuse_inode *fi)
+  * Blocks new parallel dio writes and waits for the in-progress parallel dio
+  * writes to complete.
+  */
+-int fuse_file_cached_io_open(struct inode *inode, struct fuse_file *ff)
++bool fuse_file_cached_io_open(struct inode *inode, struct fuse_file *ff)
+ {
+ 	struct fuse_inode *fi = get_fuse_inode(inode);
+ 
+ 	/* There are no io modes if server does not implement open */
+ 	if (!ff->args)
+-		return 0;
++		return true;
+ 
+-	spin_lock(&fi->lock);
++	guard(spinlock)(&fi->lock);
+ 	/*
+ 	 * Setting the bit advises new direct-io writes to use an exclusive
+ 	 * lock - without it the wait below might be forever.
+@@ -53,8 +53,7 @@ int fuse_file_cached_io_open(struct inode *inode, struct fuse_file *ff)
+ 	 */
+ 	if (fuse_inode_backing(fi)) {
+ 		clear_bit(FUSE_I_CACHE_IO_MODE, &fi->state);
+-		spin_unlock(&fi->lock);
+-		return -ETXTBSY;
++		return false;
+ 	}
+ 
+ 	WARN_ON(ff->iomode == IOM_UNCACHED);
+@@ -64,8 +63,7 @@ int fuse_file_cached_io_open(struct inode *inode, struct fuse_file *ff)
+ 			set_bit(FUSE_I_CACHE_IO_MODE, &fi->state);
+ 		fi->iocachectr++;
+ 	}
+-	spin_unlock(&fi->lock);
+-	return 0;
++	return true;
+ }
+ 
+ static void fuse_file_cached_io_release(struct fuse_file *ff,
+@@ -85,19 +83,16 @@ static void fuse_file_cached_io_release(struct fuse_file *ff,
+ int fuse_inode_uncached_io_start(struct fuse_inode *fi, struct fuse_backing *fb)
+ {
+ 	struct fuse_backing *oldfb;
+-	int err = 0;
+ 
+-	spin_lock(&fi->lock);
++	guard(spinlock)(&fi->lock);
+ 	/* deny conflicting backing files on same fuse inode */
+ 	oldfb = fuse_inode_backing(fi);
+-	if (fb && oldfb && oldfb != fb) {
+-		err = -EBUSY;
+-		goto unlock;
+-	}
+-	if (fi->iocachectr > 0) {
+-		err = -ETXTBSY;
+-		goto unlock;
+-	}
++	if (fb && oldfb && oldfb != fb)
++		return -EBUSY;
++
++	if (fi->iocachectr > 0)
++		return -ETXTBSY;
++
+ 	fi->iocachectr--;
+ 
+ 	/* fuse inode holds a single refcount of backing file */
+@@ -107,9 +102,7 @@ int fuse_inode_uncached_io_start(struct fuse_inode *fi, struct fuse_backing *fb)
+ 	} else {
+ 		fuse_backing_put(fb);
+ 	}
+-unlock:
+-	spin_unlock(&fi->lock);
+-	return err;
++	return 0;
+ }
+ 
+ /* Takes uncached_io inode mode reference to be dropped on file release */
+@@ -121,8 +114,11 @@ static int fuse_file_uncached_io_open(struct inode *inode,
+ 	int err;
+ 
+ 	err = fuse_inode_uncached_io_start(fi, fb);
+-	if (err)
+-		return err;
++	if (err) {
++		if (err == -EBUSY)
++			return fuse_EIO("mismatched backing");
++		return fuse_EIO("conflicting caching mode");
++	}
+ 
+ 	WARN_ON(ff->iomode != IOM_NONE);
+ 	ff->iomode = IOM_UNCACHED;
+@@ -173,9 +169,11 @@ static int fuse_file_passthrough_open(struct inode *inode, struct file *file)
+ 	int err;
+ 
+ 	/* Check allowed conditions for file open in passthrough mode */
+-	if (!IS_ENABLED(CONFIG_FUSE_PASSTHROUGH) || !fc->passthrough ||
+-	    (ff->open_flags & ~FOPEN_PASSTHROUGH_MASK))
+-		return -EINVAL;
++	if (!IS_ENABLED(CONFIG_FUSE_PASSTHROUGH) || !fc->passthrough)
++		return fuse_EIO("passthrough not enabled");
++
++	if (ff->open_flags & ~FOPEN_PASSTHROUGH_MASK)
++		return fuse_EIO("conflicting open flags");
+ 
+ 	fb = fuse_passthrough_open(file, ff->args->open_outarg.backing_id);
+ 	if (IS_ERR(fb))
+@@ -197,7 +195,6 @@ int fuse_file_io_open(struct file *file, struct inode *inode)
+ {
+ 	struct fuse_file *ff = file->private_data;
+ 	struct fuse_inode *fi = get_fuse_inode(inode);
+-	int err;
+ 
+ 	/*
+ 	 * io modes are not relevant with DAX and with server that does not
+@@ -208,11 +205,12 @@ int fuse_file_io_open(struct file *file, struct inode *inode)
+ 
+ 	/*
+ 	 * Server is expected to use FOPEN_PASSTHROUGH for all opens of an inode
+-	 * which is already open for passthrough.
++	 * which is already open for passthrough.  Using incorrect open mode is
++	 * a server mistake, which results in user visible failure of open()
++	 * with EIO error.
+ 	 */
+-	err = -EINVAL;
+ 	if (fuse_inode_backing(fi) && !(ff->open_flags & FOPEN_PASSTHROUGH))
+-		goto fail;
++		return fuse_EIO("FOPEN_PASSTHROUGH expected");
+ 
+ 	/*
+ 	 * FOPEN_PARALLEL_DIRECT_WRITES requires FOPEN_DIRECT_IO.
+@@ -233,23 +231,12 @@ int fuse_file_io_open(struct file *file, struct inode *inode)
+ 		return 0;
+ 
+ 	if (ff->open_flags & FOPEN_PASSTHROUGH)
+-		err = fuse_file_passthrough_open(inode, file);
+-	else
+-		err = fuse_file_cached_io_open(inode, ff);
+-	if (err)
+-		goto fail;
++		return fuse_file_passthrough_open(inode, file);
+ 
+-	return 0;
++	if (!fuse_file_cached_io_open(inode, ff))
++		return fuse_EIO("conflicting passthrough open");
+ 
+-fail:
+-	pr_debug("failed to open file in requested io mode (open_flags=0x%x, err=%i).\n",
+-		 ff->open_flags, err);
+-	/*
+-	 * The file open mode determines the inode io mode.
+-	 * Using incorrect open mode is a server mistake, which results in
+-	 * user visible failure of open() with EIO error.
+-	 */
+-	return -EIO;
++	return 0;
+ }
+ 
+ /* No more pending io and no new io possible to inode via open/mmapped file */
+diff --git a/fs/fuse/passthrough.c b/fs/fuse/passthrough.c
+index f2d08ac2459b7..295803607e768 100644
+--- a/fs/fuse/passthrough.c
++++ b/fs/fuse/passthrough.c
+@@ -155,34 +155,29 @@ struct fuse_backing *fuse_passthrough_open(struct file *file, int backing_id)
+ 	struct fuse_conn *fc = ff->fm->fc;
+ 	struct fuse_backing *fb = NULL;
+ 	struct file *backing_file;
+-	int err;
+ 
+-	err = -EINVAL;
+ 	if (backing_id <= 0)
+-		goto out;
++		return ERR_PTR(fuse_EIO("invalid backing_id"));
+ 
+-	err = -ENOENT;
+ 	fb = fuse_backing_lookup(fc, backing_id);
+ 	if (!fb)
+-		goto out;
++		return ERR_PTR(fuse_EIO("backing not found"));
+ 
+ 	/* Allocate backing file per fuse file to store fuse path */
+ 	backing_file = backing_file_open(file, file->f_flags,
+ 					 &fb->file->f_path, fb->cred);
+-	err = PTR_ERR(backing_file);
+ 	if (IS_ERR(backing_file)) {
+ 		fuse_backing_put(fb);
+-		goto out;
++		return ERR_PTR(fuse_EIO("failed to open backing file (%ld)", PTR_ERR(backing_file)));
+ 	}
+ 
+-	err = 0;
+ 	ff->passthrough = backing_file;
+ 	ff->cred = get_cred(fb->cred);
+-out:
+-	pr_debug("%s: backing_id=%d, fb=0x%p, backing_file=0x%p, err=%i\n", __func__,
+-		 backing_id, fb, ff->passthrough, err);
+ 
+-	return err ? ERR_PTR(err) : fb;
++	pr_debug("%s: backing_id=%d, fb=0x%p, backing_file=0x%p\n", __func__,
++		 backing_id, fb, ff->passthrough);
++
++	return fb;
+ }
+ 
+ void fuse_passthrough_release(struct fuse_file *ff, struct fuse_backing *fb)
 -- 
 2.53.0
 
