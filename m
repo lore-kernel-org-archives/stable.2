@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420617;
-	b=lIOksdRtZ065lX64GuRv65l7Yp1a1q48GM7k+uqGuO/rPaz8u/eAHBP2Nf14ZalZ1plA
-	 Ly97YHa2hh7w+9+IaepTJHFQYdHrEmxU+Qy58jEOqLAeif5DsFWg+hYTCbzfBatsXJFfC
-	 7topZMJdayYQ8mN8fgjOUkYx0mTgTeTfgr5JvaaBheNsLaGXVtnRaHWkcu4xF52D8aly0
-	 ZQoPrlgHI87uNO1Oj1cK0YOAjwmPMcaEkmD0pmsYy9ZIu0xJVPgZ9KHxxUmjWXetGeDGM
-	 AH7GqQmR1d7w+G5XKCimuDpsucEiTCrOKdP+BggOSl55ntTKLzsTedT+sR4lk2oqcxw==
+	t=1797420620;
+	b=KDM6zPbHNQukKIZYw/MAWHsbnSfZaQAe8g4n/JltbouRxYwf6QZzQq1isQ4K2wMoJcpl
+	 qSSS6pJ2CGHqMLBp7lbto7oT+8V4xtz0jStpBZt0+Pv/11SlI61mIXZ7QDNSEsizAY6G7
+	 sEEw1qNul64TlRnSpo/NbGSSF6i447F2Y8M5tz4M1XLNU1/WkbNWdelhBe4tMUtlHycG6
+	 sIkff2u6jL7dAyVnErnefh3YqDfcp1DjHtfh+GWoUgS8M2t51QWyz2c3Oyr3Qgid1/2gY
+	 fJnap0XD8NeeAsO2KBPEg7TnvBWb2W9TUpsRJN6Ne7AGnQnROXoRMq25p/lC6YDKz7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420620;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=l0yYHljfatG9lekgqnIkI5DK0PR0M6NV75D/f1nLJw4=;
-	b=SgQdQndJK1WWiBSHnt2Uecp+nsk40WQVblrKCUe0lU2cqYqLJoySCKoVctwbMw+7ILQF
-	 NlH7XOzlgS6+T2OOYFT4PLQaL12Iq/iXz0/z6O65j8xyIAHWSpnfrCm411m6W3jiplHwv
-	 KbcRQ3odwityAAqvRYDUlBLIgbFaa4uMg7xYFBEJZ9zXPXZvq2pUBYJmCorX4xqp7b+yH
-	 ctU1c3FK1ByuLDUuydRE7iGgC1j5ayDDvO1129U2RuZAwdHjWJbUrfrrODmgxBVU5NotM
-	 5lRoif4j1qjDCcpEZmjQdr8JDMf54ZlCU/eL28dJbgKWUSIC5RS4LapSTzqny28gySw==
+	bh=8uiMSEndX1d5qdol18bG24RYIHuppt32ylE7BsvxKO4=;
+	b=NpaMGN2WSxC4+H7mDT8UkOSzGbZCZo8OlDS3T+bUJRh7gpEEGCPH13IlMDH9YSa85wdj
+	 D1kLw6RleRzwba0LtQ2SCB1B7lM+iIkZtBUl0+INpRSwHLfFA3WVsD+ONu564yvGqrmx4
+	 PefQNneNFxpgMvParnL8P5Bl84Y062tsDDpiJyxxXtVj4vzXhV94nuQtUAV7wHU3Ub8t0
+	 2fY+J6vBuUgF+prZ99dSrtJvS+nAR0Ko+OhyNOVC4iKNcADbAVZVhiXXluo6ufmLerfRH
+	 osxYN3KblBMOq2y9Wqw/AhGas4LjuQZV+yKdTfpn1rejgHViPuhE6Jxtso1RpiuhUxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="u9M/UjbH";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e7N96wFB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C284606A329
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:30:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C2DD606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:30:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=u9M/UjbH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C12AD1F01562;
-	Wed, 16 Dec 2026 11:30:16 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e7N96wFB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 815991F01562;
+	Wed, 16 Dec 2026 11:30:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420617;
-	bh=l0yYHljfatG9lekgqnIkI5DK0PR0M6NV75D/f1nLJw4=;
+	s=korg; t=1797420620;
+	bh=8uiMSEndX1d5qdol18bG24RYIHuppt32ylE7BsvxKO4=;
 	h=Subject:To:Cc:From:Date;
-	b=u9M/UjbHq9G4vGLjc78LyL91I2Rk8AZsA/uWjYvMISQ+JF9IZSVyILothQooNo5W6
-	 +CCigUpljxpWCTvTEv/sgRB8WIWLaxjzXD+UGfZVIVGzrwvvQeW9acpDOXhgYJt0eA
-	 etk1b3e2zMivEtdzy2uTrODXojLq70BxLNycuuVQ=
-Subject: FAILED: patch "[PATCH] watchdog: octeon-wdt: Serialise countdown and IRQ state with" failed to apply to 6.6-stable tree
-To: lee@kernel.org,linux@roeck-us.net
+	b=e7N96wFBajjaqnXnm0Cytb4pUJtQZWDPu0WeF+r1Q9ugEmoaBFsF/HUD8d7rAtAZM
+	 51vjmdvrfU+2MjBqj7T2/BKFdrhWAIgMMj0mEZAZwDdSma6uCzW0bNIYh5F+MUqQno
+	 LBoNDzyZv/di/vynKGbGXYgzzDTv3LaPlBnv2uv0=
+Subject: FAILED: patch "[PATCH] misc: fastrpc: avoid duplicate DMA mappings in" failed to apply to 6.18-stable tree
+To: jianping.li@oss.qualcomm.com,gregkh@linuxfoundation.org,srini@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:48:31 +0100
-Message-ID: <2026121631-hardness-salutary-1793@gregkh>
+Date: Wed, 16 Dec 2026 10:51:11 +0100
+Message-ID: <2026121611-confront-docile-5919@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x eea65827b92bef91daa37fa434ccc5b97652cc4e
+git cherry-pick -x f116b7202308edfe857ce95e9de5f806fbb6448e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121631-hardness-salutary-1793@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121611-confront-docile-5919@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,214 +79,176 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From eea65827b92bef91daa37fa434ccc5b97652cc4e Mon Sep 17 00:00:00 2001
-From: Lee Jones <lee@kernel.org>
-Date: Tue, 8 Dec 2026 12:49:57 +0000
-Subject: [PATCH] watchdog: octeon-wdt: Serialise countdown and IRQ state with
- per-CPU raw spinlock
+From f116b7202308edfe857ce95e9de5f806fbb6448e Mon Sep 17 00:00:00 2001
+From: Jianping Li <jianping.li@oss.qualcomm.com>
+Date: Fri, 27 Nov 2026 10:43:54 +0000
+Subject: [PATCH] misc: fastrpc: avoid duplicate DMA mappings in
+ fastrpc_create_maps()
 
-octeon_wdt_poke_irq() runs in hardirq context (IRQF_NO_THREAD) and
-updates per_cpu_countdown[], disables the watchdog IRQ, and clears
-irq_enabled_cpus without locking.  Concurrently, octeon_wdt_ping()
-writes per_cpu_countdown[] and tests irq_enabled_cpus in process
-context.  This allows octeon_wdt_ping() to miss the cleared bit and
-leave the watchdog IRQ permanently disabled, or lose a countdown reset.
+DMA handles passed as invoke arguments (scalars beyond nbufs) may refer
+to the same dma_buf fd as an input/output buffer argument. Taking an
+extra reference for such DMA handle maps leads to duplicate mappings and
+an unbalanced reference count, since DMA handle maps are released
+separately when the DSP returns the fd through the fdlist.
 
-Protect per-CPU countdown and IRQ-enable state with a per-CPU
-raw_spinlock_t across the IRQ handler, ping, and CPU hotplug callbacks
-so hardirq handlers on different CPUs never contend with one another,
-use READ_ONCE()/WRITE_ONCE() for do_countdown and countdown_reset,
-defer enable_irq() and panic() until after the lock is released, and
-guard online-CPU iterations with cpus_read_lock().
+Fix this by not taking an extra reference for DMA handle arguments
+(take_ref = false) and tagging them with FASTRPC_MAP_DMA_HANDLE. As
+these maps are borrowed references, fastrpc_get_args() re-validates the
+map via fastrpc_map_lookup() before dereferencing it, so it is not used
+after being freed. fastrpc_put_args() only releases maps flagged as
+FASTRPC_MAP_DMA_HANDLE and clears the flag to guarantee the map is freed
+exactly once.
 
-Fixes: 4c076fb41ac9 ("WATCHDOG: Add watchdog driver for OCTEON SOCs")
-Closes: https://sashiko.dev/#/bug/linux-1d98fa88-4055-42e9-b51b-69f0073793a8
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261208125014.4059679-4-lee@kernel.org
-[groeck: Dropped panic_on_timeout handling, to be introduced in 7.5]
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Fixes: 10df039834f84 ("misc: fastrpc: Skip reference for DMA handles")
+Cc: stable@kernel.org
+Signed-off-by: Jianping Li <jianping.li@oss.qualcomm.com>
+Link: https://lore.kernel.org/all/20260805060940.41414-1-jianping.li@oss.qualcomm.com/
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261127104354.8452-7-srini@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 
-diff --git a/drivers/watchdog/octeon-wdt-main.c b/drivers/watchdog/octeon-wdt-main.c
-index 171b46d780e6..52239a2b5d49 100644
---- a/drivers/watchdog/octeon-wdt-main.c
-+++ b/drivers/watchdog/octeon-wdt-main.c
-@@ -55,6 +55,8 @@
- #include <linux/cpu.h>
- #include <linux/irq.h>
- #include <linux/irqdomain.h>
-+#include <linux/percpu.h>
-+#include <linux/spinlock.h>
- #include <linux/stringify.h>
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index 3cdf25f97645..56284a7e42ca 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -52,6 +52,9 @@
+ #define FASTRPC_CTXID_SEQ_SHIFT	16
+ #define FASTRPC_CTXID_SEQ_MASK	GENMASK_ULL(63, 16)
  
- #include <asm/mipsregs.h>
-@@ -85,6 +87,7 @@ static unsigned int countdown_reset;
- static unsigned int per_cpu_countdown[NR_CPUS];
- 
- static cpumask_t irq_enabled_cpus;
-+static DEFINE_PER_CPU(raw_spinlock_t, octeon_wdt_lock);
- 
- #define WD_TIMO 60			/* Default heartbeat = 60 seconds */
- 
-@@ -133,8 +136,11 @@ static irqreturn_t octeon_wdt_poke_irq(int cpl, void *dev_id)
- 	int cpu = raw_smp_processor_id();
- 	unsigned int core = cpu2core(cpu);
- 	int node = cpu_to_node(cpu);
-+	raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+	unsigned long flags;
- 
--	if (do_countdown) {
-+	raw_spin_lock_irqsave(lock, flags);
-+	if (READ_ONCE(do_countdown)) {
- 		if (per_cpu_countdown[cpu] > 0) {
- 			/* We're alive, poke the watchdog */
- 			cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
-@@ -148,6 +154,8 @@ static irqreturn_t octeon_wdt_poke_irq(int cpl, void *dev_id)
- 		/* Not open, just ping away... */
- 		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
- 	}
-+	raw_spin_unlock_irqrestore(lock, flags);
++/* Map the DMA handle in the invoke call for backward compatibility */
++#define FASTRPC_MAP_DMA_HANDLE  0x20000
 +
- 	return IRQ_HANDLED;
+ /*
+  * Newer DSP firmware implements a PD (Protection Domain) notification
+  * framework that sends PD state notifications upon request. The PD exit
+@@ -251,6 +254,7 @@ struct fastrpc_map {
+ 	u64 len;
+ 	u64 raddr;
+ 	u32 attr;
++	u32 flags;
+ 	struct kref refcount;
+ };
+ 
+@@ -950,7 +954,7 @@ static dma_addr_t fastrpc_compute_dma_addr(struct fastrpc_user *fl, dma_addr_t s
  }
  
-@@ -328,6 +336,8 @@ static int octeon_wdt_cpu_pre_down(unsigned int cpu)
- 	unsigned int core;
- 	int node;
- 	union cvmx_ciu_wdogx ciu_wdog;
-+	raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+	unsigned long flags;
+ static int fastrpc_map_attach(struct fastrpc_user *fl, int fd,
+-			      u64 len, u32 attr, struct fastrpc_map **ppmap)
++			      u64 len, u32 attr, struct fastrpc_map **ppmap, int mflags)
+ {
+ 	struct fastrpc_session_ctx *sess = fl->sctx;
+ 	struct fastrpc_map *map = NULL;
+@@ -967,6 +971,7 @@ static int fastrpc_map_attach(struct fastrpc_user *fl, int fd,
  
- 	core = cpu2core(cpu);
- 
-@@ -341,6 +351,11 @@ static int octeon_wdt_cpu_pre_down(unsigned int cpu)
- 	cvmx_write_csr_node(node, CVMX_CIU_WDOGX(core), ciu_wdog.u64);
- 
- 	free_irq(octeon_wdt_cpu_to_irq(cpu), octeon_wdt_poke_irq);
-+
-+	raw_spin_lock_irqsave(lock, flags);
-+	cpumask_clear_cpu(cpu, &irq_enabled_cpus);
-+	raw_spin_unlock_irqrestore(lock, flags);
-+
- 	return 0;
+ 	map->fl = fl;
+ 	map->fd = fd;
++	map->flags = mflags;
+ 	map->buf = dma_buf_get(fd);
+ 	if (IS_ERR(map->buf)) {
+ 		err = PTR_ERR(map->buf);
+@@ -1041,13 +1046,13 @@ static int fastrpc_map_attach(struct fastrpc_user *fl, int fd,
+ 	return err;
  }
  
-@@ -352,6 +367,8 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
- 	int node;
- 	struct irq_domain *domain;
- 	int hwirq;
-+	raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+	unsigned long flags;
- 
- 	core = cpu2core(cpu);
- 	node = cpu_to_node(cpu);
-@@ -362,7 +379,10 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
- 	ciu_wdog.u64 = 0;
- 	cvmx_write_csr_node(node, CVMX_CIU_WDOGX(core), ciu_wdog.u64);
- 
--	per_cpu_countdown[cpu] = countdown_reset;
-+	raw_spin_lock_irqsave(lock, flags);
-+	per_cpu_countdown[cpu] = READ_ONCE(countdown_reset);
-+	cpumask_set_cpu(cpu, &irq_enabled_cpus);
-+	raw_spin_unlock_irqrestore(lock, flags);
- 
- 	if (octeon_has_feature(OCTEON_FEATURE_CIU3)) {
- 		/* Must get the domain for the watchdog block */
-@@ -385,8 +405,6 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
- 		irq_set_affinity(irq, cpumask_of(cpu));
- 	}
- 
--	cpumask_set_cpu(cpu, &irq_enabled_cpus);
--
- 	/* Poke the watchdog to clear out its state */
- 	cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
- 
-@@ -408,18 +426,30 @@ static int octeon_wdt_ping(struct watchdog_device __always_unused *wdog)
- 	if (disable)
+-static int fastrpc_map_create(struct fastrpc_user *fl, int fd,
+-			      u64 len, u32 attr, struct fastrpc_map **ppmap)
++static int fastrpc_map_create(struct fastrpc_user *fl, int fd, u64 len, u32 attr,
++			      struct fastrpc_map **ppmap, bool take_ref, int mflags)
+ {
+-	if (!fastrpc_map_lookup(fl, fd, ppmap, true))
++	if (!fastrpc_map_lookup(fl, fd, ppmap, take_ref))
  		return 0;
  
-+	cpus_read_lock();
- 	for_each_online_cpu(cpu) {
-+		raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+		unsigned int reset = READ_ONCE(countdown_reset);
-+		unsigned long flags;
-+		bool reenable = false;
+-	return fastrpc_map_attach(fl, fd, len, attr, ppmap);
++	return fastrpc_map_attach(fl, fd, len, attr, ppmap, mflags);
+ }
+ 
+ /*
+@@ -1118,23 +1123,25 @@ static int fastrpc_create_maps(struct fastrpc_invoke_ctx *ctx)
+ 	int i, err;
+ 
+ 	for (i = 0; i < ctx->nscalars; ++i) {
++		bool take_ref = i < ctx->nbufs;
++		int mflags = 0;
+ 
+ 		if (ctx->args[i].fd == 0 || ctx->args[i].fd == -1 ||
+ 		    ctx->args[i].length == 0)
+ 			continue;
+ 
+-		if (i < ctx->nbufs)
+-			err = fastrpc_map_create(ctx->fl, ctx->args[i].fd,
+-				 ctx->args[i].length, ctx->args[i].attr, &ctx->maps[i]);
+-		else
+-			err = fastrpc_map_attach(ctx->fl, ctx->args[i].fd,
+-				 ctx->args[i].length, ctx->args[i].attr, &ctx->maps[i]);
++		/* Set the DMA handle mapping flag for DMA handles */
++		if (i >= ctx->nbufs)
++			mflags = FASTRPC_MAP_DMA_HANDLE;
 +
- 		coreid = cpu2core(cpu);
- 		node = cpu_to_node(cpu);
- 		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(coreid), 1);
--		per_cpu_countdown[cpu] = countdown_reset;
--		if ((countdown_reset || !do_countdown) &&
-+
-+		raw_spin_lock_irqsave(lock, flags);
-+		per_cpu_countdown[cpu] = reset;
-+		if ((reset || !READ_ONCE(do_countdown)) &&
- 		    !cpumask_test_cpu(cpu, &irq_enabled_cpus)) {
--			/* We have to enable the irq */
--			enable_irq(octeon_wdt_cpu_to_irq(cpu));
- 			cpumask_set_cpu(cpu, &irq_enabled_cpus);
-+			reenable = true;
++		err = fastrpc_map_create(ctx->fl, ctx->args[i].fd, ctx->args[i].length,
++					 ctx->args[i].attr, &ctx->maps[i], take_ref, mflags);
+ 		if (err) {
+ 			dev_err(dev, "Error Creating map %d\n", err);
+ 			return -EINVAL;
  		}
-+		raw_spin_unlock_irqrestore(lock, flags);
-+
-+		if (reenable)
-+			enable_irq(octeon_wdt_cpu_to_irq(cpu));
+-
  	}
-+	cpus_read_unlock();
- 	return 0;
- }
- 
-@@ -444,7 +474,7 @@ static void octeon_wdt_calc_parameters(int t)
- 	 * then to the nmi, so we subtract them off.
- 	 */
- 
--	countdown_reset = periods > 2 ? periods - 2 : 0;
-+	WRITE_ONCE(countdown_reset, periods > 2 ? periods - 2 : 0);
- 	heartbeat = t;
- 	timeout_cnt = ((octeon_get_io_clock_rate() / divisor) * timeout_sec) >> 8;
- }
-@@ -465,6 +495,7 @@ static int octeon_wdt_set_timeout(struct watchdog_device *wdog,
- 	if (disable)
- 		return 0;
- 
-+	cpus_read_lock();
- 	for_each_online_cpu(cpu) {
- 		coreid = cpu2core(cpu);
- 		node = cpu_to_node(cpu);
-@@ -475,6 +506,7 @@ static int octeon_wdt_set_timeout(struct watchdog_device *wdog,
- 		cvmx_write_csr_node(node, CVMX_CIU_WDOGX(coreid), ciu_wdog.u64);
- 		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(coreid), 1);
- 	}
-+	cpus_read_unlock();
- 	octeon_wdt_ping(wdog); /* Get the irqs back on. */
- 	return 0;
- }
-@@ -482,13 +514,13 @@ static int octeon_wdt_set_timeout(struct watchdog_device *wdog,
- static int octeon_wdt_start(struct watchdog_device *wdog)
- {
- 	octeon_wdt_ping(wdog);
--	do_countdown = 1;
-+	WRITE_ONCE(do_countdown, 1);
- 	return 0;
- }
- 
- static int octeon_wdt_stop(struct watchdog_device *wdog)
- {
--	do_countdown = 0;
-+	WRITE_ONCE(do_countdown, 0);
- 	octeon_wdt_ping(wdog);
- 	return 0;
- }
-@@ -519,7 +551,10 @@ static enum cpuhp_state octeon_wdt_online;
-  */
- static int __init octeon_wdt_init(void)
- {
--	int ret;
-+	int cpu, ret;
 +
-+	for_each_possible_cpu(cpu)
-+		raw_spin_lock_init(per_cpu_ptr(&octeon_wdt_lock, cpu));
+ 	return 0;
+ }
  
- 	octeon_wdt_bootvector = cvmx_boot_vector_get();
- 	if (!octeon_wdt_bootvector) {
+@@ -1266,6 +1273,16 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
+ 		list[i].num = ctx->args[i].length ? 1 : 0;
+ 		list[i].pgidx = i;
+ 		if (ctx->maps[i]) {
++			/* It is possible that map is created with
++			 * mflags FASTRPC_MAP_DMA_HANDLE and take_ref
++			 * is false. Check if map still exists or is
++			 * being freed as take_ref is false
++			 */
++			if (fastrpc_map_lookup(ctx->fl, ctx->args[i].fd,
++					       &ctx->maps[i], false)) {
++				ctx->maps[i] = NULL;
++				return -EINVAL;
++			}
+ 			pages[i].addr = ctx->maps[i]->dma_addr;
+ 			pages[i].size = ctx->maps[i]->size;
+ 		}
+@@ -1315,8 +1332,17 @@ static int fastrpc_put_args(struct fastrpc_invoke_ctx *ctx,
+ 	for (i = 0; i < FASTRPC_MAX_FDLIST; i++) {
+ 		if (!fdlist[i])
+ 			break;
+-		if (!fastrpc_map_lookup(fl, (int)fdlist[i], &mmap, false))
++		/*
++		 * DMA handle maps are released when the DSP returns the corresponding fd in
++		 * fdlist. The DSP is expected to return a specific fd only once in fdlist,
++		 * so no two fastrpc_put_args() paths should clear the DMA_HANDLE flag for
++		 * the same map concurrently.
++		 */
++		if (!fastrpc_map_lookup(fl, (int)fdlist[i], &mmap, false) &&
++		    mmap->flags == FASTRPC_MAP_DMA_HANDLE) {
++			mmap->flags = 0;
+ 			fastrpc_map_put(mmap);
++		}
+ 	}
+ 
+ 	return ret;
+@@ -1692,7 +1718,7 @@ static int fastrpc_init_create_process(struct fastrpc_user *fl,
+ 	fl->pd = USER_PD;
+ 
+ 	if (init.filelen && init.filefd) {
+-		err = fastrpc_map_create(fl, init.filefd, init.filelen, 0, &map);
++		err = fastrpc_map_create(fl, init.filefd, init.filelen, 0, &map, true, 0);
+ 		if (err)
+ 			goto err;
+ 	}
+@@ -2314,7 +2340,7 @@ static int fastrpc_req_mem_map(struct fastrpc_user *fl, char __user *argp)
+ 		return -EFAULT;
+ 
+ 	/* create SMMU mapping */
+-	err = fastrpc_map_create(fl, req.fd, req.length, 0, &map);
++	err = fastrpc_map_create(fl, req.fd, req.length, 0, &map, true, 0);
+ 	if (err) {
+ 		dev_err(dev, "failed to map buffer, fd = %d\n", req.fd);
+ 		return err;
 
