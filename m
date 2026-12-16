@@ -1,73 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417399;
-	b=EckzEqJTe7BWZ1bXyMxPOt8oeLyMe2uiPD/gv2ArnKSnIS7BV/TYljueY35gNbsviocm
-	 g7mN9q8/ppF3X/a4kIE32+m6cR4Cn5MucGo5y9kJiCsCJWxqai59hwOOwQbDmHjh6eMX3
-	 r7yWrh31vronXpnfTDZ41TzyW5MeLrS5VZKYEmm4GO11eRF1tDj7uN9EH0mrYnVqYIUuv
-	 WLXXGYjJrMWWuMQolUl/eeNg9VTaoKSdmJ7C7ghGNxJmo0+QTWFGRGdQK8mif8BjPTzOJ
-	 FoNQWyy1KlfP0dA1OJbOiEvYzFedXujPz2OxZbqZmLkdDOYRpvMHHsAdEh0VJB9znnA==
+	t=1797417545;
+	b=NPgl046YkZj+vhKpYfqleRPXNVEpkhpCaFyTdcX3IoURfnOwyoxrQYwme4fRaOofQski
+	 gDaedpCz/Q9FkrD/YV6h4ntWUxFY3B81DHKftw/GxONs/Wu4aYmXi3oG9/59w57ravQRK
+	 rYEp6QXOjCF8ekcI9ak0mjSfSuCGX+GV6k1/SPceArwlPbaXc0VEHFZGnucbYaIVzcY3e
+	 FCZKjpFCsSO0K8doMQyg8/3wX5udhtc2pLKXz+Cf6h4Q1zMvb5MWEb1EnhspUSH37vDWc
+	 MWMfCAsBTPkia1S4wDmWdGylxRI5ab4uygrsXZ899tgggCoh27zXsb1I72VEWXoA6FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417399;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+eEc7NnQwHkw7nJYXDpXegUbt8+BiHc8FtkC0YLp8qg=;
-	b=h73df8u4+Wz1qxD877wiAYq9iQfPtFetCtmklp5xlhVVs2SBrdpvkx55OeLRsm+PZekn
-	 75lC2tcrjnQX01NvJWO9tsWKdnKgIAbTv9Hx143JqEFLlkAfIiGN8YAWQ8dVBlJAd9zcA
-	 UopgQRFFMfuxzu1o5taG7/t5lH3Q737KmdBedyPU8XIWkIPJPnFTa+ok9iCeitMBWnqjc
-	 4xbg4qEbrvk3iUBbCskUABcGoGawcBXBw9oevOHluZknwrmJioRgTwdCkvLJXtzf9Yr3B
-	 4vuiwyd/W4KOf9PZapoJSd/HleAHl7p+I2gQxwTFjg3cETutm82dRtAMY8ft6+JytIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417545;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Yt9CRR9EsS6q5nCYzF2XuO29NrTHxZw+AG2u5F2PYQE=;
+	b=j8A1NP09CUiNRVesHiKs45ukOv+O6RHRBhGsNk+P9EZuTkMW0+OU8Ir1wmCtwSRrIu1w
+	 Rca0DoX0/EbvCRF7eEofDB2XNlfa0QXIcpCyQSBcuVsLspPrqjaC1WskOrVKIqDrwcozU
+	 pjX1mIK/HBaLrfeJ3iOx5x8966uV0Tr7dO3pVMaXVZKhBwHqrfpxYHzwWNmFAsR2cKNhc
+	 94jcZ3auJBmUhxANe6bKWBlkS0EhQ8T9KIxcQM5AnnU6gISr6MFzROaQVkt54c74tsRdG
+	 W3EQe4kl/dUTDFbk3DvdF1AvDtPxlVrQKObpcM5j99WcOJwjgJ4hn4w04NHX5m+si2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=xhWDzDwW;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xI6m3Vgw;
+	arc=none smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28880606A683;
-	Wed, 16 Dec 2026 10:36:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28880606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E298F60A2601
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:39:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E298F60A2601
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=xhWDzDwW
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=+eEc7NnQwHkw7nJYXDpXegUbt8+BiHc8FtkC0YLp8qg=; b=xhWDzDwW5LD+7ni6FkKXMHlfpU
-	1mTxxx7XvMzOtxZFbFXfBz8aj58WuTiKrfhUNWcSkw2aBkPcdvGtqiQaSvovI1Ih0Y6XWCYH41qhp
-	5HAv5w6c2PyOkpLXv73eJJXyRgP/erhIZWq9+PJOVGbaO2egh8P1Kne1dPyezBB7JlJbV/cf+mB+3
-	udv39LRI3ebsQ36nR3BaWKv85cwIiADziBJ9ncHpaH12kyYFMDjOMOnORtNDEhL6P37PN5VdJpFJC
-	PCumBzdbcDpROQ0EzfrODdCs9gn5U0B3dn5/rwWIiBtNYNPdbo6izhje5C/bxnVfkY4x3AhUz5G6z
-	x0it4jSaT8aktwGGr4QgPf5A+sgs8xRde4DhUvEJzwWzT1e7BfroVdk/hyHXxQFKdo3/UP0cFTPto
-	9osmD4cv4FykLhwKxhg6BEKo9WHXqiU2ACj9ovk5CxPjcG1wc3a0WnM/Y2mc3CHNvEpK4DtLTtWzv
-	RhKGJf1vIVCgNLynqk1zF5BI;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xdmK0-00000003Wwe-44Re;
-	Wed, 16 Dec 2026 10:33:21 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Wang Zhaolong <wangzhaolong3@outlook.com>,
-	Enzo Matsumiya <ematsumiya@suse.de>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 22/23] smb: client: don't share a byte between the mid flags
-Date: Wed, 16 Dec 2026 11:29:41 +0100
-Message-ID: <2e3a9410dfe386bcd0f8a51292a7c38dd8fd8424.1797416283.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797416283.git.metze@samba.org>
-References: <cover.1797416283.git.metze@samba.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xI6m3Vgw
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so2314622c88.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:39:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797417544; x=1798022344; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Yt9CRR9EsS6q5nCYzF2XuO29NrTHxZw+AG2u5F2PYQE=;
+        b=xI6m3VgwUabcCYtnDC01/gYrQ4W3IVPPQxi64KoDEdwPnfKpZTyR7p7U81gZc/IFD5
+         fRTdya7wK6ifsr5+jfM+ayqXDOFI5T98kUW1VnUp4SmonjrN3fKKf249Wwbqa/qAMqni
+         dbTTu0/4hwmFRpHp9249bRTHVX8FeJCWyXitd1IQa9jXW4RtSJJqUrbIgszSkldqCZ97
+         kONJIF8KQXBN3Dbgwk68MtmcVWHBteESq0c5PmKLg9zApI4vp00w374AFM8QEEv18h4O
+         HvkTtqEtpk8cih+59TCpu5+0Rjsi+wuU6giXkIn79kOFLtvnCwj5xLRdocVPx62JQJpH
+         I+SQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797417544; x=1798022344;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Yt9CRR9EsS6q5nCYzF2XuO29NrTHxZw+AG2u5F2PYQE=;
+        b=cJtEdSL6dOvFmTqw6ZtL22NKRJEDljN94Xsq84G31zCjbI4z+qdYLCvPYJZwKq39vC
+         f3z1vl7eEx2+d/1jBcg6/U68go+hI5UAijCUnUoBUuiWQUwCMAOipo2gRyp+SspZjI2w
+         ovvUkMlpUuCC5hGObNZrG7HYG0gSG5ejGB6XmsjXq0doXB/9ePP7RLP3MHIqMOTyOUAO
+         7qGmSYPACBTxk2iAmWuOP1pobMVH94atDYt0T/zYNJ5mbBeXlP6ePeEl0eJwy8CXhQLt
+         t0wAbMgE7ae2QnlvckmAS93go0Dq2qbQKfRNUATmbUmAjH9805T+UYw5vQyG8Y0V4tZt
+         Y+FQ==
+X-Forwarded-Encrypted: i=1; AL+hErFruYOTBMsI1FruzRZNb9hQ11dU+GnL5MUOROQ4hCcNEDlG07H5KNkDdeV03ARWt1w3h6EDuhI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG88F8mY/NCKjFQpMnsh6uXvaEmpO6eUNJ4dMCm/9FtYvpn/3D0
+	o+1wY8gm4WU6Ny/Mmu3YLdQP4qbAyP4PhlRcqTDVRKO3YUNXzkfcXNvtEJ92JmFq
+X-Gm-Gg: AZFdTZftRuCZ5M5anrSD0jbdKWefsNfvGvM5d1SzA2yBN70wrwf1PDlAjS1kSrgAUEV
+	e+oxqMX7RjOS7+J1baBRZHf+3/EnhParxYsJ+xNmBSD1sckzkMtzURNefwGahXg9iqqs1Iuk8d5
+	MRIGbbx+jhD9b45z39zk/VnZ77BJy8JpBxj9YWSQ+Ka2ikSd3aMsMQ6tPMYQTwfFlIdBzhFS1BZ
+	JChmjM4lhPQq3CLAgIxGwoKIbj64HqiOvz9UUKn7op0UbVlIMaya6GX5e1ou1PCti9NjuUGGFQi
+	iSELvge0ZajJ/X1H5Hhpbg3x5gcw88Q9f74ep4285qoG7AnTID+CaTzA513h5Xp0fs+CGXoEHqs
+	Hfu/0A+qcrMONXTYPu0tXCuo5b8246CeJCe2NQG2YKhTU72jo95yz9I+PFoGLWJM/5tRh+pmxqk
+	Kr8JV/XVVLLB+COxwWni4ytUTgWSyDLSCiip9gz71KrfUqPunsa1JOjcDdjqv06pZx5McVPByAL
+	aGH8XM7+Ihp036nhHG+exMcPlEjlDfpH2iGvDwcGvlL6azNK38MZzF79fr/QPqFHlyWixIapjdQ
+	z56HE6BGXsXGPVkl5EgSwc6OUK0yHmw1rbo1WhoASNx2GIu9HQcqw/EjSDGTChGzeFBmwk0OmMy
+	99XtQa4gHyQ==
+X-Received: by 2002:a05:701a:cc4a:10b0:1b6:2b65:a576 with SMTP id a92af1059eb24-1b8ebb08e90mr1837778c88.17.1797417543859;
+        Wed, 16 Dec 2026 02:39:03 -0800 (PST)
+Received: from Notebook35 (167-250-30-148.b3dns.com.br. [167.250.30.148])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d8409sm9645961c88.12.2026.12.16.02.39.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 02:39:03 -0800 (PST)
+From: Diego Francio <dfrancio@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: marcel@holtmann.org,
+	luiz.dentz@gmail.com,
+	Diego Francio <dfrancio@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/2] Bluetooth: Add HCI_QUIRK_BROKEN_LL_PRIVACY
+Date: Wed, 16 Dec 2026 07:38:56 -0300
+Message-ID: <20261216103857.52989-2-dfrancio@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216103857.52989-1-dfrancio@gmail.com>
+References: <20261216103857.52989-1-dfrancio@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,83 +102,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The flags of struct mid_q_entry are bitfields, which share one byte,
-but they are written under different locks: wait_cancelled under
-mid_lock, deleted_from_q under mid_queue_lock, large_buf, multiRsp,
-multiEnd and decrypted by the demultiplex thread or the decrypt offload
-work without a lock. Each write is a read-modify-write of the whole
-byte, so a concurrent write of another flag can be lost, e.g. when a
-request is interrupted while the connection is reconnected:
+Add a quirk that makes ll_privacy_capable() return false for such
+controllers, so that the resolving list and the related commands are
+never used, mirroring what le_coded_capable() does for
+HCI_QUIRK_BROKEN_LE_CODED.
 
-CPU0                              cifsd
-__compound_send_recv()
-  wait_for_response() interrupted
-  spin_lock(&mid->mid_lock)
-  load byte (deleted_from_q=0)
-                                  cifs_abort_connection()
-                                    spin_lock(&server->mid_queue_lock)
-                                    list_move(&mid->qhead, &retry_list)
-                                    mid->deleted_from_q = true
-  store byte (wait_cancelled=1,
-              deleted_from_q=0)
-  spin_unlock(&mid->mid_lock)
-  delete_mid()
-    list_del_init(&mid->qhead)    <-- removes it from retry_list,
-                                      which cifsd walks without a lock
-
-Or a lost large_buf lets __release_mid() free a large response buffer
-as a small one, a lost wait_cancelled skips handle_cancelled_mid(),
-which leaks the handle of a cancelled open on the server.
-
-Use plain bools, which are written separately.
-
-Fixes: 3fd8ec2fc93b ("smb: client: smb: client: eliminate mid_flags field")
-Fixes: e3835731e169 ("smb: client: fix mid_q_entry memleak leak with per-mid locking")
 Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: Wang Zhaolong <wangzhaolong3@outlook.com>
-Cc: Enzo Matsumiya <ematsumiya@suse.de>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Signed-off-by: Diego Francio <dfrancio@gmail.com>
 ---
- fs/smb/client/cifsglob.h | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ include/net/bluetooth/hci.h      | 8 ++++++++
+ include/net/bluetooth/hci_core.h | 3 ++-
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index 2ad4f58aa520..bf6d6f697442 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -1779,12 +1779,17 @@ struct mid_q_entry {
- 	spinlock_t mid_lock;
- 	/* got an interim response, under mid_queue_lock */
- 	bool interim_received;
--	bool wait_cancelled:1;  /* Cancelled while waiting for response */
--	bool deleted_from_q:1;  /* Whether Mid has been dequeued frem pending_mid_q */
--	bool large_buf:1;	/* if valid response, is pointer to large buf */
--	bool multiRsp:1;	/* multiple trans2 responses for one request  */
--	bool multiEnd:1;	/* both received */
--	bool decrypted:1;	/* decrypted entry */
+diff --git a/include/net/bluetooth/hci.h b/include/net/bluetooth/hci.h
+index 50ba26f77..a189f264d 100644
+--- a/include/net/bluetooth/hci.h
++++ b/include/net/bluetooth/hci.h
+@@ -392,6 +392,14 @@ enum {
+ 	 */
+ 	HCI_QUIRK_BROKEN_READ_PAGE_SCAN_TYPE,
+ 
 +	/*
-+	 * No bitfields, they are written under different locks or
-+	 * none, a read-modify-write of a shared byte could lose the
-+	 * update of another one.
++	 * When this quirk is set, ll_privacy_capable() returns false even if the
++	 * controller reports LL Privacy support. Use it for controllers whose
++	 * firmware crashes, or does not resolve addresses, once the resolving
++	 * list is programmed.
 +	 */
-+	bool wait_cancelled;	/* Cancelled while waiting for response */
-+	bool deleted_from_q;	/* Whether Mid has been dequeued from pending_mid_q */
-+	bool large_buf;		/* if valid response, is pointer to large buf */
-+	bool multiRsp;		/* multiple trans2 responses for one request  */
-+	bool multiEnd;		/* both received */
-+	bool decrypted;		/* decrypted entry */
++	HCI_QUIRK_BROKEN_LL_PRIVACY,
++
+ 	__HCI_NUM_QUIRKS,
  };
  
- struct close_cancelled_open {
+diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
+index 41070da03..c3acafaae 100644
+--- a/include/net/bluetooth/hci_core.h
++++ b/include/net/bluetooth/hci_core.h
+@@ -2113,7 +2113,8 @@ void hci_conn_del_sysfs(struct hci_conn *conn);
+ #define scan_coded(dev) (((dev)->le_tx_def_phys & HCI_LE_SET_PHY_CODED) || \
+ 			 ((dev)->le_rx_def_phys & HCI_LE_SET_PHY_CODED))
+ 
+-#define ll_privacy_capable(dev) ((dev)->le_features[0] & HCI_LE_LL_PRIVACY)
++#define ll_privacy_capable(dev) (((dev)->le_features[0] & HCI_LE_LL_PRIVACY) && \
++				 !hci_test_quirk((dev), HCI_QUIRK_BROKEN_LL_PRIVACY))
+ #define ll_privacy_enabled(dev) (le_enabled(dev) && ll_privacy_capable(dev))
+ 
+ #define privacy_mode_capable(dev) (ll_privacy_capable(dev) && \
 -- 
-2.43.0
+2.53.0
 
