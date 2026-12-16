@@ -1,91 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456447;
-	b=ucqwxBmVxMlXtNFXs238QTnkRqw0uBlDn+jVJKFHV0SdFAJKhY9qivPIcauRGuBQOGe4
-	 6Mo+nP15M4B9Sj1rj03BIUlvLRSEyOuwKhCOSkq6QVq1oS+lmI1uYLJU74jCVHb6vR1lX
-	 aPcVZcALjGKwlLEGyG1swVn462uL2+MOG3RdjG0+6p8XY/iI5Ybt8es/mXdw9oarOKeaD
-	 5SKIHlO51Mdiu1ql0kFNCEZrQk66bp2JNalOlY/QP3/LJxkMvGjITVD+VR0hAY6Yd0udG
-	 2pjd+f5G99QfbDp2zjwQrUaE/5XKI567W20gfqGj09n3Ze0cGhfkKQQvZI8BxCWqpUA==
+	t=1797456537;
+	b=BZS98ObQHV4S7eb45hqcB452YInndY4SfJ8gLXmDjr+VyNqRgOQNFUfGSEWeEtDkkYGa
+	 eqrn2a/L+vlZUWZreGMyWjD5tv5rHJPzYfi9bLAAGZc4vgZ0WfFWrjWM0Uwc1JScjQ9Ur
+	 NOHPE+qIjRY/6EpOyoBZlzQpCCLBRts5Syg2iPdeZbf5hWJRxFo5qubSbGVglgrYP+NSp
+	 SNz1xZGLPVzoIU0JButuO6NZDN0jr2JZUKNZnR2gIP731cqRfsVsHthAhateAD86LLosJ
+	 9bAGB/OuqtmG/BeAG98rvBl/yFfLkRDE3zpMXBlb/UVts3PQnKWEvAVPt96FBPDJv/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456447;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=J2lhviGpSyb7pOS5uJeyOw8q0af0626dmmITCVh2v5c=;
-	b=DRvQTMHYOuLF+IQA0RcKrU4aevUGK+VRiCaxALjpaFQBtptjkDly8+WgA1/dyJRc41QE
-	 0J1CMw1jL+LS4T+C7CgBXPbhHEttpLM9byOX5uiqyrzkD13fgYk/Jv/FZPmfpAFRAEjQ7
-	 FvULq9E1uds/LixYsJuYWs51Ynv1T1zuwiin+yWEyTabZm5kE64RKP86lZNpHqNIwfosQ
-	 zGp9g7o2wSTnQhhI/e/pWfy7s/5XBMVWKQoRdstK9e9DAke9+VJ6qtp49he8gJOKGrfMX
-	 EOiKh48/Liz2kQ5thpAt3VueQQBuOdPahSvrOo8zEo5RC2w5dNOXuQcOnUCdAfIomAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456537;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Y6IORffXw8T1qwi1rxj1ubCGRH8wi3ybLbNCotA0liY=;
+	b=rMp5LiI+QbKesXrEg/l6FAdiIC2e3sXyEeekqJ68kQwGBsnf2vt0NQasvAO/lcARQzUj
+	 gpR/MiV+eA+mPOfrBJzNKNlN97p+uYXrb4/ogQdU6WkP5E2KoRLiS04m/VxTGjMDzwNru
+	 twPA5QXtLL+JvbRe1kOEnArq/pjS4CQQjHNKWw/vW9VuP9hVb4ujKCCpdq8UeIT/IkH00
+	 eUERIkIBZ0wMdqnlziI32NvDzf/i5jucONnQZIO+WzlFmkx4QDe//+CrJh2cBdOp0kFHC
+	 0H28Nrg/JCAs17A6qwVtEmq0CsxQ2l5OE33kIvpK2m5ma5M+W1pxm2Gj4b8/Hzfps9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jvbUCWXW;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odM0bgMu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A20D606A33A
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:27:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A20D606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F73606A338
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:28:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jvbUCWXW
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso975545e9.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:27:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797456445; x=1798061245; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:in-reply-to
-         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=J2lhviGpSyb7pOS5uJeyOw8q0af0626dmmITCVh2v5c=;
-        b=jvbUCWXW+cVduRxCN0oPTQFNmd1vWcwTWA5lFV5GuDw5C0gplu9XcqOqZuGhGLZNGT
-         yDfzPHZg8NIGn4Jh+RY1GVRVEdL3SpYN4MvuFTPrcFOjrIjCnmGDblXA8uLkUCvw5yM3
-         Uem6ZCn74aFAYw4lKqHj40qyGawdsOVUGKQiPphWibWNUWMzTgyQXpozOG1sbj6t4Jcj
-         VsuaXupwpJdUo0nDKOpoJMTmGzr2JOlOJeIBNlPkFFMy/56YKKYpi/eQn2+kFXt15ezI
-         uL1rFQvZ3AOqC1d+NZ68SBkysUHFnuel03szclDAUf0C3sjqMEtdU0bwRVxb+8BgeuYp
-         HwRw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797456445; x=1798061245;
-        h=content-transfer-encoding:content-type:mime-version:in-reply-to
-         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=J2lhviGpSyb7pOS5uJeyOw8q0af0626dmmITCVh2v5c=;
-        b=idW4VTG/V4D6nHYDfWAqeNlmMYLZyxqHeU9tHYPHW7PxytxgbqEZ1ik5JAdfUDMaE3
-         wcVbAKDEICTQeGSND3AePSqUc9YvVSi6/65cemXg+rMDiS+U3EZJejfA9fyf/EBwa/Vd
-         aq591+Mr+Fpj0RKsp9SQ2GRPdNlZapVnyqeDx+rfQ2M46eCdIwhqmu5Kk5L2Pxlqai4U
-         TiRrFRTJeG+d9WTKS8/j1tBoFd6uDlzwP8VvKzPj+LlmYb44d8y7t2DkRxMWeJRmada4
-         ftalEIsMsFF6gPm+UHuC+WATXpfsXUdTsBOm4MmvE8WBM9KVwqPeu86Snoy467YTk0Xp
-         yBuQ==
-X-Forwarded-Encrypted: i=1; AL+hErGKoDrgZ8Mtzu9t7osn4VaAbawKvnNj9RxQTYSl2SeXtxZ50jN7MkYcgJc55WcGgSacJbcpAC8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8zAsRaX2tStHj8j2tUhXlf0KUocm913ALUWF4d55tmUro3F1E
-	d9OlBWvjqACj0mCb2OTqWbXHP9A27eQUp4QMFS6YVy9uRPBrQky9nVUDsjvLF5OV
-X-Gm-Gg: AZFdTZeGaxvUxjEP0bZgTh2qwJdfXiigBwTmX0HV8d4fsrjslMMcNfVXtqV9MrGTeJA
-	p3HqDX5dMdszDfCmL7UqvNiozyjFgmsJ5O2BP7Ylbe0fCOmi0td4Yy+jkPHEceNbiOBDRY/u0a6
-	ZuAIqq7I5vNsdXJuYBS0NcXRmEx7pMIpaPucUS5Mya5FqVMbzaTUd1Q9Mss3XV7eNUrFF42+qGJ
-	MaDIm2xpxk3jLH0KhLIup3r1uZAT1daTQ/31D1JJXm90FGMd3SuDka8HjR7aMLGwYjt5QTDb3nO
-	8bwI9HDbyn9uBDu953djLG97DQB6fpbQI+4cj+64MzKycLD+xa58KTzTlErADKL1nBNnFyv7bli
-	IBreCGQCSvmuyZvvqHR42Fy0BpEQ7aUnLEcqL2VQpu/tg+IFciUx41kHYOC2fUf6yA1ZMKcuZB/
-	+px5W9jwUfUNXM0qN8S+ebtu3HayJns+JU+WIgPryP0MXm0HIdrHgzGx9PeK5K8d4zz2BVJHUYK
-	jgpeS6bFgbnDUtR6gUkR8k3nWXke1PRq+PGCAlnUTOKBwYSlDPP5cqa3UiSiuZrI5H6bgS2wW8z
-	SEgPydlClri1m2hVvyaz76wPh9iYyoD7/g2Fdr5gzXsi3Ygg129BbGey6SIvp3k=
-X-Received: by 2002:a05:600c:c166:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bd936b5204mr71988265e9.7.1797456444689;
-        Wed, 16 Dec 2026 13:27:24 -0800 (PST)
-Received: from foxbook (bfj121.neoplus.adsl.tpnet.pl. [83.28.47.121])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8970ee8bsm180008305e9.1.2026.12.16.13.27.23
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Wed, 16 Dec 2026 13:27:23 -0800 (PST)
-Date: Wed, 16 Dec 2026 22:27:32 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: sashal@kernel.org, stable@vger.kernel.org
-Cc: gregkh@linuxfoundation.org, mathias.nyman@linux.intel.com,
- oneukum@suse.com
-Subject: Re: [PATCH 6.18.y 1/8] xhci: use BIT macro
-Message-ID: <20261216222732.642c5a68.michal.pecio@gmail.com>
-In-Reply-To: <20261216004342.1174380-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odM0bgMu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEE901F01566
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:28:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797456536;
+	bh=Y6IORffXw8T1qwi1rxj1ubCGRH8wi3ybLbNCotA0liY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=odM0bgMuTSwKsnAFWlRDeI7+eRUnF5xJCdURgfT3OW+VfnWOH+8XjWPuMRrT4M+jm
+	 iLNV7qQagJHGcmmabSgLDVMyFrjiZrxfgsM2BUkeIrUOxN6/HjvSXwaZUGTY1e5MP0
+	 VECkFWDczVexY9E/hUasNDkN/FubKXPKneZT4+7iOKtZdBAnw4bgDB6KRv3IEa5lSe
+	 To4aUPIMri/PhYaC8qygKzCFDsP44OmyCdDKK0klGFY+ZFPobRm3yTScmHjYNGxJcw
+	 viscs27QZ7/uqeafEM9u1qNTnvLbPggcLNxwOHZg00j6fxFFn/DKqihLl1lGDxCvvU
+	 Qo3p3V14gqlCA==
+Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c566eb60272so20829966b.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:28:56 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFbMYHIOfuAiEwSDi1BbsTiSMxtmQ6BQZpQNqvFbW0ZkabcquJR+pzHc9ueDf9Cy8ELIWtyexg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFFoG8e/D3IBquX/oSO4XoWG59aHqbuB5iftlYJClNSSy021Iux
+	vdd6cm5RvF7hGbeCMJNljZCTt7hIgf11l6MHmQQm4XY+8Zhw41u8+TtHx1SVaBxTIDSIgHDsc+I
+	uGzq59wamOSZ0lfFYyZ3TzQun112HI8c=
+X-Received: by 2002:a17:907:e0d3:10b0:c56:7fdc:e368 with SMTP id
+ a640c23a62f3a-c567fdce571mr177685666b.13.1797456535666; Wed, 16 Dec 2026
+ 13:28:55 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,32 +59,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
+ <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal>
+In-Reply-To: <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 16 Dec 2026 13:28:43 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
+X-Gm-Features: Aa3M54q78l8sjKHJfNtTHURkd8WhQrIV_fEkNURv4i2sjCfEJC6FCOtZcHS0sBI
+Message-ID: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
+Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
+ leaving nested
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
+	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> From: Oliver Neukum <oneukum@suse.com>
-> 
-> [ Upstream commit abe93f27cdd7838007703ff02d0c5f7fc0e5d7f6 ]
-> 
-> We have the macro. Use it.
-> 
-> Signed-off-by: Oliver Neukum <oneukum@suse.com>
-> Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-> Link: https://patch.msgid.link/20260402131342.2628648-2-mathias.nyman@linux.intel.com
-> Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-> Stable-dep-of: 3a8ea89f0189 ("xhci: fix NULL pointer dereference of rhub_port in xhci_urb_enqueue()")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+On Wed, Dec 16, 2026 at 1:23=E2=80=AFPM Sean Christopherson <seanjc@google.=
+com> wrote:
+>
+> On Wed, Dec 09, 2026, Yosry Ahmed wrote:
+> > KVM flushes the TLB on nested VM-Enter and nested VM-Exit, but not when
+> > forcefully leaving nested. In this case, L2 TLB entries can leak into
+> > L1. Flush the TLB after forcefully exiting L2, similar to nested
+> > VM-Exits.
+> >
+> > Note that vmx_leave_nested() handles this correctly, as it reuses
+> > nested_vmx_vmexit(), which handles the necessary TLB flushes on an L2 -=
+>
+> > L1 transition.
+>
+> I would very strongly prefer to have svm_leave_nested() synthesize a nest=
+ed #VMEXIT,
+> and yes, send that to stable@.  As Sashiko pointed out[*] (and I'm pretty=
+ sure I've
+> pointed out the same TSC issues), there are more flaws lurking, probably =
+far more
+> than we realize.
+>
+> AFAICT, this doesn't have a hard dependency until the nSVM portion of the=
+ series,
+> so I'm thinking I'll grab these shortly after the 7.5 merge window:
+>
+>   KVM: nSVM: Drop svm->nested.initialized
+>   KVM: SVM: Only flush the fallback ASID when used by a different vCPU
+>   KVM: SVM: Use a static ASID per vCPU
+>   KVM: SEV: Explicitly initialize the per vCPU ASID on SEV VM migration
+>   KVM: SEV: Expose sev_get_asid() outside of sev.c
+>   KVM: SEV: Do ASID initialization at VMCB initialization
+>   KVM: SVM: Fallback to flush everything if FLUSHBYASID is not available
+>   KVM: SVM: Add helpers to set/clear ASID flush in VMCB
+>   KVM: x86/mmu: Support specifying reserved TLB tags
+>   KVM: VMX: Generalize VPID allocation to be vendor-neutral
+>   KVM: SVM: Document number of ASIDs CPUID setting
+>
+> and then let you iterate on the nSVM side of things.  Or I may post a new=
+ version
+> of just the above patches in order to pre-resolve conflicts with "Always =
+target L1
+> when handling steal-time PV TLB flushes" (which is what got me looking at=
+ this).
 
-How does this meet stable rules?
-
-And the rest of this series is the EP_DROP_PENDING stuff with
-(partial) bugfixes to it, which has just received yet another
-regression report last week.
-
-And I learned about the whole deal due to to an email about one
-further patch (for a bug in this exact commit) queued for 6.18.
-
-I think that's a bit excessive.
-
-Regards,
-Michal
+IIUC, you want svm_leave_nested() to be reworked to synthesize a
+nested #VMEXIT as the stable backported fix *and* a prerequisite to
+the rest of the series (the nSVM) portion, and you'll grap patches
+2-12 in the meantime. Did I get that right?
