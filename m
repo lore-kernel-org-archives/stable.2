@@ -1,67 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433504;
-	b=DTBJfOqORZmQ9ZEiDQZs4Lvux2BLjxwsMS0VifniDN4zNfPMLsnI5077H7FT/FlbX9gB
-	 R7MwFS/xyg2VGFzHxKsVslc00JuojCebmKUNSTXMKRCcLMTweLxp+hE5jqR+khvdXAXzE
-	 8JKWjGyy03f9SNj/NUdKxQLc32Tb3G54HLELeLxqjcoMU8KfIOM8uTTxz/pif3mb+1vc1
-	 CBRSfA8/Z6BmJXaPK0zLSPEZ4fjtT3Ejw9vAR9dCONgjIxGFeMJXVJNckJLgBAQm3kgWY
-	 p/DWrQF8qZ1/FGjGI9OlaBLJabwwonKObR86WF28NQwMyZLKd8X8sMlDjCS1UiFvU+w==
+	t=1797433505;
+	b=b89OcGAd5Z/tntni/co/W3m1Upbdc+i3shegV2IeF2C4hgTm2ctICJvEs2HVwMNw++KH
+	 BAbztWjw9jOwvcja4niLHZbgtKRhK6H81pW5veUEnQFXOr5f9fUGE9xiixC18A/w+E7Ig
+	 2CYzEmOhiVQ2KGMA9qGk3Hr9Lk4Oly9TY3I2D0DUgezb7q12qOEA8N9VFwTIf8g7Szv2/
+	 bA6IaLjcDOp8Kh6f+4u83tY6S1iammfqWbx1b9tfBRGGCL5R0+KKmGqKUOOxz3WpeKl9B
+	 tIaLFP17bjqTZrPugPPA+GRrCMplxrJzPIdx4jeH53hGzHSvdI9rSYUyFi7TdY3FUkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=k8Gvn6k37brIbjlt7ZA3YdoM/ZMBGkZi43TZ+755OFw=;
-	b=1bm3Y7SDP2aEP6XbFFkmGfmog4tGRwTLJuv2rs5BC+1Wso+LZgzr+FhSv9M0riKgMgtq
-	 eXUgeDyAHzBkispQBGcHXs/sz6wE9HaikFNwasGetyeHxiiFt5Ft/VPBroFQR19T/QykO
-	 N0Si4qabMY+lSIvjGYLMFoiJtbHfjn7rPbeyE+t1QGINltkcSypsm0Pl5/fH6lWAwWmrb
-	 gkFho500W4k1FfTg3xnciTsZWvR/7QofDkjZEckXH52M5QAmf+ZUpzzPiXP8MC8XRDYHj
-	 +eP7Rn6kYmB4FDeP8ExI2sVk3mmODFCmuxFdgRfUExBAniC1yBvG8TY/mZ/9p4qd+9A==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Bbujr8iHM/BxTNUfZ+v2O52cLrnocLZqigEb1F23tDw=;
+	b=RIdXbkEghYq2qB36O501+yBI/AyrylOUuIM2LtDOUKQjurBYLjj4/qRBN+HxhD5m9dvh
+	 se3Myjkfey6BqsrPA0olyX3LrCgVD6FIXX5bEp0uncjcYhzdT+zqx/y52RbrFa0RS5g9C
+	 37iqADVHxYeNDmIzPUSjx0o8jEcJTDqumosG4Plp8wGG4gkAiDkKmQgS8YndmS9Yhou5/
+	 YJs8YqzpISwaaj/PTrWPTjRqq6dxFhFB2HQg5cquBVn0lT/9jgqlMLmKs0bdIbZkTb3KV
+	 DHXalaoYvtkAB05tY0rr1DSCW24Dniq6NL/0vqLnAWQQIUJCgZDJwczMDTFEzylO+Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="W98/VSNq";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lpm8zrpg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94912606A31D;
-	Wed, 16 Dec 2026 15:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7F75606A320;
+	Wed, 16 Dec 2026 15:05:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W98/VSNq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22C31F00936;
-	Wed, 16 Dec 2026 15:05:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433504;
-	bh=k8Gvn6k37brIbjlt7ZA3YdoM/ZMBGkZi43TZ+755OFw=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lpm8zrpg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A1251F01562;
+	Wed, 16 Dec 2026 15:05:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797433505;
+	bh=Bbujr8iHM/BxTNUfZ+v2O52cLrnocLZqigEb1F23tDw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W98/VSNqApGpg43q5kTpJwwfgX41n4Zn9bS1in08i/0boggHMgx/H4/Z9RwphYpRo
-	 6Kq6CqsLbGSeQrZxg11OYthTDywS4Z93x9ldOPknw21FNokzVvtQhr/8YwYJZDBCSA
-	 4EVOksrR6u/CkYpjAijcv4tqONlUsDROFdDc1PRA=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=Lpm8zrpgBV10bzCnXKme8V6qjBEfi8zJYfgLNtVXGXHGUaBh61/QRb9JOfAFDYkQl
+	 DTuotLzE9U24o+X7zeIfHdTmnwUkTRHX9YgbVBipozHjow3DqRYB2LgT6ZU09Gq/+H
+	 wzTypC3QBrKS0wt2O10myKF3fS30dFsZzz577+GiiDG88/Ht40qD2MJpnxYlRgWfdp
+	 bSR7CQxJHwSVLXo5mNTiCs8gn127TPK7tgxwUqw5wIZd4UKfs0hI9rklsqpZ+iMjPK
+	 YqjQK120wRi8W4z+GKQjOPDGkncNEG4EE/I9xMYFVPisd9jqNCXJ8cfiCWcigUcew0
+	 um+g8WtdrMH2g==
+From: SJ Park <sj@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	James Clark <james.clark@linaro.org>,
-	Li RongQing <lirongqing@baidu.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Ian Rogers <irogers@google.com>,
-	Ingo Molnar <mingo@redhat.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Arnaldo Carvalho de Melo <acme@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0227/1124] perf intel-bts: Free the old snapshot reference array after growing it
-Date: Wed, 16 Dec 2026 15:39:28 +0100
-Message-ID: <20261216145348.189807569@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	damon@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: [PATCH 6.18.y] mm/damon/core: do not update stat for core filter rejecting region
+Date: Wed, 16 Dec 2026 07:04:56 -0800
+Message-ID: <20261216150457.96628-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <2026121610-untoasted-duh-f658@gregkh>
+References: <2026121610-untoasted-duh-f658@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,52 +63,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+damos_apply_scheme() update stats for regions that were unable to apply
+the scheme due to the quota.  Those are counted as tried and failed.  It
+doesn't update stats for regions that were rejected by DAMOS core filters.
+Those are counted as not tried at all.
 
-------------------
+However, the DAMOS quota-driven failure is handled before DAMOS core
+filters.  Regions that would be rejected by the core filter can, hence, be
+accounted as tried and failed.  As a result, users could show confusing
+stat changes.
 
-From: Li RongQing <lirongqing@baidu.com>
+Fix by handling core filters before quotas.
 
-[ Upstream commit e48155a1bbf1a867d76241c66bac270aa0509dde ]
+The user impact is not critical.  No crash or leak happens.  Only the
+DAMOS stat could occasionally move in an unexpected way.
 
-The snapshot reference array grows when a mapping index exceeds its
-capacity. Its old entries are copied into a new allocation, but the old
-array is abandoned when snapshot_refs is replaced.
-
-Release the old array after copying it so expanding past sixteen
-mappings does not leak it.
-
-Fixes: d0170af7004dce9c ("perf tools: Add Intel BTS support")
-Reviewed-by: James Clark <james.clark@linaro.org>
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
-Cc: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Ian Rogers <irogers@google.com>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Jiri Olsa <jolsa@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>
-Cc: Namhyung Kim <namhyung@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
+Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
+Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
+(cherry picked from commit 3bf51e1c8407258d5560bd0be4d480f26697a6d9)
+Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Signed-off-by: SJ Park <sj@kernel.org>
+Cc: <stable@vger.kernel.org> # 6.6.x
 ---
- tools/perf/arch/x86/util/intel-bts.c | 1 +
- 1 file changed, 1 insertion(+)
+ mm/damon/core.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/tools/perf/arch/x86/util/intel-bts.c b/tools/perf/arch/x86/util/intel-bts.c
-index d44d568a6d210..9403681297c1d 100644
---- a/tools/perf/arch/x86/util/intel-bts.c
-+++ b/tools/perf/arch/x86/util/intel-bts.c
-@@ -299,6 +299,7 @@ static int intel_bts_alloc_snapshot_refs(struct intel_bts_recording *btsr,
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index 369a58ad9c27d..a929ea7111f69 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -2015,6 +2015,9 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
+ 	}
  
- 	memcpy(refs, btsr->snapshot_refs, cnt * sz);
- 
-+	free(btsr->snapshot_refs);
- 	btsr->snapshot_refs = refs;
- 	btsr->snapshot_ref_cnt = new_cnt;
- 
+ 	if (c->ops.apply_scheme) {
++		if (damos_filter_out(c, t, r, s))
++			return;
++		sz = damon_sz_region(r);
+ 		if (quota->esz && quota->charged_sz + sz > quota->esz) {
+ 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
+ 					c->min_sz_region);
+@@ -2023,8 +2026,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
+ 			if (damon_split_region_at(t, r, sz))
+ 				goto update_stat;
+ 		}
+-		if (damos_filter_out(c, t, r, s))
+-			return;
+ 		sz = damon_sz_region(r);
+ 		ktime_get_coarse_ts64(&begin);
+ 		trace_damos_before_apply(cidx, sidx, tidx, r,
+
+base-commit: 0f1c9c6d203c875ebbdcaef9b14ee154a6f9bdf0
 -- 
-2.53.0
-
-
-
+2.47.3
