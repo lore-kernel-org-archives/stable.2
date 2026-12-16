@@ -1,63 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391441;
-	b=rQhjquYehSVFWfoqmlwPE5TdQ4hGv9O3KeGIZdZ+kf7Onlygn1KMBDSxRo5iXANNyKJM
-	 gHuVCIPduWS3mwyNn47v4MFK6dRHH+Z+wOh8yKoElQr+xOsZCntax/tirsApRwoHvxUxJ
-	 j/BDNd3FLjmbq4o6fkVxzrZUjgiYGwuubSHMxn7Dthlgm/a1tQX6Mk35L5FinwNx6XLey
-	 a56Msm42l7vQMWSYo1zN9MRKFqM2kn1kCAONAroHclHs+otpRE6eKtcxexQk3edd4B9od
-	 Pc4PFK3cvjqEab9lp6opDAL2VKuNm4fugV0NjHfMwWC8zxBqtSxub///+mS8ETNGuwA==
+	t=1797391508;
+	b=e2o0ARW+bA/ciArmlteC2fio3NGblKtxZYN6BHVYRdCajcpw/IDft3smFYparMemYjEX
+	 NkW2iDadadID8xibZUXiy9QjbV39HA3eXiK3gSV6k8dasVcp5j+wID2uomkVo7QyNyY1m
+	 buqoZc/07flcWDrOqKYxiSDsfaa/19hTLQX/s3EAeoQzQHLgY/4QxRUxpsCxYi8HM8ZSx
+	 wgpGFf4xqiqywreZlDsrXG2lFHDzCv4ZuB5KKNSuQyW6hsnst9voFC0JW7ZHYEoVAJHTm
+	 jv1Y5USaLU9YtOh7r5cCgA0c0TW5cfdBzEvjB9o5+hNSV5HzA8Kh5nTZ+bZcdx/HWzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391441;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391508;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Yxwy6ho4l24w4u+UvWUg1NvGJaySg0BBqWQFhYLhj8Y=;
-	b=tCB+JQ5e3cRQBlTrwO7o1vrMwDceDzNtcTw0EVt5J3TkvNKdsKA7HCdW17OI+hm6puYw
-	 yHeAvtoRKFvV2mgAwryDWmMnTB8mVcNDn4irBsoea5U8QdNljcp9n08+3wxTwjbagvgOJ
-	 GhVU2dMnpkRcME1r+EkIt7htKwbEtUTddqWZI5hnlxa6WIG2MyHS2ibyeKYaoq+65X8KP
-	 EwG0/Ht7y3KiSeaLGb4pnluarpMZkFcpegP6NKjdydGSqwhk/mZ9aMUqG2KIMNpuwxTZF
-	 P2bQRIREQQagjKiVUMYzQShdmIj+GZ6FJJ73PNx6s6cSSZQ9XRD9Or5bV6UwpSjztNQ==
+	bh=UfuD4Vz3rPhoe4tvq7tdf0ITM8SUJ0BV++UbSbAnGJ4=;
+	b=Mwt+K9PxGQpao0b6NXF0277NuJeJuK+flsGjIsWQSqrui95EBKYtw0v9NKMgiokbkM7V
+	 +kMkV5YKrMv6ADMZXwSVMHlOptNAs9VvNe9Bylwe9OdVPCj6sFy5ePw6yCN5YnQChGCx2
+	 OQYKU5PSFdZi4gFrgqUr5o/UPRPB4f/H1cuyW2DS3p03pXcCQzvuxB1TpWlMtbX9u7rOY
+	 khDtBP/BghgPrcqnKIM14+30hKVoJaew5ouB8zZwQCkFo507kIT9Ahu1bBh3exJf+fBuA
+	 cJ0BSZWBeyyXtLwCZbErRzKDnuH43KYoE6zgGyX1ZBsdpKByRA3vcQEFB1XponOKjtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=FfyiA3NT;
-	arc=none smtp.remote-ip=115.124.28.99
-Received: from out28-99.mail.aliyun.com (out28-99.mail.aliyun.com [115.124.28.99])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZBvLUPjZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A330B606A31D;
-	Wed, 16 Dec 2026 03:23:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A330B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F11BA606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:25:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=FfyiA3NT
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797391428; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=Yxwy6ho4l24w4u+UvWUg1NvGJaySg0BBqWQFhYLhj8Y=;
-	b=FfyiA3NTvxevkeI/UQNW5VbtmHcZlqCmvyuAll0WNvwMNFZw/11BgbKUWo9ehtk4z+rss5Bhti7E3NvnGIq/VZrcutUS+yVoN8Qb1LIeyIQHlb94h1z+1Te3RrJ78/tcwv15kVSlueYJeYPkoiQfl00nlIZs6MdACNBHc7RY458=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1537074|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_news_journal|0.0172383-0.000739397-0.982022;FP=3305605372590618448|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kOvSM.0_1797391426;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kOvSM.0_1797391426 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 11:23:47 +0800
-From: Weibin Liu <liuwb@xiaopeng.com>
-To: Mimi Zohar <zohar@linux.ibm.com>,
-	linux-integrity@vger.kernel.org
-Cc: Roberto Sassu <roberto.sassu@huaweicloud.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	linux-security-module@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Zhu Guanglei <zhugl3@xiaopeng.com>,
-	Lin Qiaojie <linqj@xiaopeng.com>
-Subject: Re: [PATCH v4] ima: fix races when deleting measurement list records
-Date: Wed, 16 Dec 2026 11:23:46 +0800
-Message-ID: <20261216032346.289431-1-liuwb@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <124f6dc00d17882aaeecbd85cf068e159d371286.camel@linux.ibm.com>
-References: <20261113145610.1826692-1-liuwb@xiaopeng.com> <09e4d8ab77804ed42709f0c59778f988e450656a.camel@linux.ibm.com> <c1c13dec-5234-4df9-ab88-3317f5483485@huaweicloud.com> <124f6dc00d17882aaeecbd85cf068e159d371286.camel@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZBvLUPjZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 129881F00936;
+	Wed, 16 Dec 2026 03:25:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797391507;
+	bh=UfuD4Vz3rPhoe4tvq7tdf0ITM8SUJ0BV++UbSbAnGJ4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZBvLUPjZHt2eUXu67jIRlv029vU15ajmcLFDzgH+s2nDN1afK13pRZq6c3osQU+VI
+	 YPCT55C5fVbj3PlYxhie+7aIjLuuOpIJzTPD59GztrE4YIhj03T6RfCrphHh3Z20lX
+	 txuzyO5Sc+jZNEw8MSKeqcf4wgPDFljrhP3dU+zbgOL3HdV0UW3LJcSgctePaAhfIv
+	 E5MHF202aRwjTvHsv7yeDXRNSlcZ6y8XB6m/g2SCo9EnwKS08dx4oMc0diiQ0Uw4Na
+	 33YMc4VzrBbmj9IHrOL/yZl99WBu0V6q3YOzp9r6vf6QhoGT9iKG05j7qfuBKmJljC
+	 0gE5SkDgJLwlg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Jeff Vander Stoep <jeffv@google.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y 1/2] lsm: Preserve full ioctl commands in audit records
+Date: Tue, 15 Dec 2026 22:25:04 -0500
+Message-ID: <20261216032453.1782549-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121539-mullets-drainable-0882@gregkh>
+References: <2026121539-mullets-drainable-0882@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,12 +61,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Mimi,
+From: Mickaël Salaün <mic@digikod.net>
 
-thanks for cleaning this up. Your version says everything the original
-did in half the space, so please go with it.
+[ Upstream commit eb221044db2d687be7253cd203df4ee648232c3b ]
 
-Thanks,
-Weibin
+Ioctl commands are unsigned int values, with their encoded direction and
+size in the upper 16 bits.  However, struct lsm_ioctlop_audit keeps only
+a u16, and the common audit formatter uses %hx.  This logs 0xc00ffeee as
+0xfeee and makes distinct commands with matching low 16 bits
+indistinguishable.
+
+Change cmd to unsigned int and use %x.  Pass the full command through
+ioctl_has_perm() as well.  Its driver and xperm values remain u8 values
+derived from the same low 16 bits, so SELinux enforcement does not
+change.  Commands that fit in 16 bits keep the same audit text.
+
+Cc: Jeff Vander Stoep <jeffv@google.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Fixes: 671a2781ff01 ("security: add ioctl specific auditing to lsm_audit")
+Signed-off-by: Mickaël Salaün <mic@digikod.net>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
+Stable-dep-of: cd045136b894 ("lsm: don't call d_path() when current->fs is NULL")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ include/linux/lsm_audit.h | 2 +-
+ security/lsm_audit.c      | 2 +-
+ security/selinux/hooks.c  | 6 +++---
+ 3 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/include/linux/lsm_audit.h b/include/linux/lsm_audit.h
+index 584db296e43b2..fc68ca94f05a0 100644
+--- a/include/linux/lsm_audit.h
++++ b/include/linux/lsm_audit.h
+@@ -44,7 +44,7 @@ struct lsm_network_audit {
+ 
+ struct lsm_ioctlop_audit {
+ 	struct path path;
+-	u16 cmd;
++	unsigned int cmd;
+ };
+ 
+ struct lsm_ibpkey_audit {
+diff --git a/security/lsm_audit.c b/security/lsm_audit.c
+index 737f5a263a8f7..a7891a75d0aab 100644
+--- a/security/lsm_audit.c
++++ b/security/lsm_audit.c
+@@ -231,7 +231,7 @@ void audit_log_lsm_data(struct audit_buffer *ab,
+ 			audit_log_format(ab, " ino=%llu", inode->i_ino);
+ 		}
+ 
+-		audit_log_format(ab, " ioctlcmd=0x%hx", a->u.op->cmd);
++		audit_log_format(ab, " ioctlcmd=0x%x", a->u.op->cmd);
+ 		break;
+ 	}
+ 	case LSM_AUDIT_DATA_DENTRY: {
+diff --git a/security/selinux/hooks.c b/security/selinux/hooks.c
+index b0ca5d560250d..5dbc9bfbbbb61 100644
+--- a/security/selinux/hooks.c
++++ b/security/selinux/hooks.c
+@@ -3931,7 +3931,7 @@ static void selinux_backing_file_free(struct file *backing_file)
+  * operation to an inode.
+  */
+ static int ioctl_has_perm(const struct cred *cred, struct file *file,
+-		u32 requested, u16 cmd)
++		u32 requested, unsigned int cmd)
+ {
+ 	struct common_audit_data ad;
+ 	struct file_security_struct *fsec = selinux_file(file);
+@@ -4002,14 +4002,14 @@ static int selinux_file_ioctl(struct file *file, unsigned int cmd,
+ 	case FIOCLEX:
+ 	case FIONCLEX:
+ 		if (!selinux_policycap_ioctl_skip_cloexec())
+-			error = ioctl_has_perm(cred, file, FILE__IOCTL, (u16) cmd);
++			error = ioctl_has_perm(cred, file, FILE__IOCTL, cmd);
+ 		break;
+ 
+ 	/* default case assumes that the command will go
+ 	 * to the file's ioctl() function.
+ 	 */
+ 	default:
+-		error = ioctl_has_perm(cred, file, FILE__IOCTL, (u16) cmd);
++		error = ioctl_has_perm(cred, file, FILE__IOCTL, cmd);
+ 	}
+ 	return error;
+ }
+-- 
+2.53.0
+
