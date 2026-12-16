@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438427;
-	b=f2Qi1lTKJM/QtJngqPOFF1t4tslRTmMUCKTTg7uvVerqeK5QDrhpZtdr/DDhzM+9ky7b
-	 c/L/1jKRyHf+WfTKlE0/I+Fka89nqTYTgbX5JmYO7kjNaWHhqDq6fjpLsBvVTAL9sKZ/9
-	 a1uz+2SwE08/zbgy04zA/qI/0Mp+cARjmVFmO8Z97Rjfbi8AUEReGWBSaPOyVglBCdQ9a
-	 9F+RD1G2dh6E0r+XEKo+FI50TcV5MBUs0N+H4ouf+LD73AsPxQKpIS9BkRB0zbs5+yiYn
-	 LIhxbLbEF/M7MOi089GJ/QQ7TJMytx3g6BDYCIsgD/YlDElPvlICEITRQxe1IDl/GnQ==
+	t=1797438433;
+	b=D0+/5KAP2Vtr4kE8HTmuSN2SKWEccxpUNHSKAfU/RLNFlOL5QR5Jz9jVUqu7atmwGUSH
+	 1XrCQbewrgK1uEnIAYAlXrB3O6zhXyb1bzv+mG1aPraP7+ZiyxENmQaGFDMzUwOuyzWDu
+	 4TMIMuhnQjwZb74fEWDyYRaMl0GCsEeygLD5SO9HQ9G36xB/X40J0SoQ7Z62VWuUda25L
+	 QEfnNlSiQgqCrNyVENZjJrBR9D++l24eBSVZEQBvEIxg+3JgErEqS+GWqBhMwjTSdbyCA
+	 uYzfWhqm0K2gn5X10yAY+XuqVx3UiuPfBOms9Ig2h5+n4xM6vjvGSLjGBMj0RAyZeqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438433;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nbTVBWH4ogJE/uZJMsuQKtHX/KWHROC6oE+G24Ho4wc=;
-	b=cwkSpsEQOqIiIxmZxlrzf02vzkGZR25kA3iBFN74z1b47tHEHvw0tFclvxq41Y1oJXIn
-	 +JmuLWIuJiNBJ9Dhvocj3d4XE0LTMQZpG/TNhD9102btF+MZSwPDf43G8Ouwd2xpwtgO+
-	 r+rsSK0dN51a9todQvZ/ruuG5KlsfxoobaFdQGc2ZF7lXeLf8Bki+xjQ9Cpo82FLi5Ear
-	 BMn+Z/4A7vbSuHS65eAOslyxc3CuZUmgo58jQggF1L703WkNRlm66UXQqtdqrQkGxFHol
-	 bEguzRkT82aTqLRpctk1FtxGuw73ep/djc2ID2IkZ4IuFsFiUhKtKy3pW4L60nZy4kg==
+	bh=nAz+C8nf49YiJUZ6P4OE/OP6e1duuaNBTJpk43Cm9Z4=;
+	b=2JMYlCxrUxrs/ELCu7xmQcuP7YWQ1FugIun07oZUNHJHtSPbj2/f36B9V3xezSsSiQjC
+	 n6KmGwcuq72x0ysXgzrW2aXdviMiMrfQF8pzPgajY56+FpVmWPJ0HaNBq0o2RiwZfyiIQ
+	 WK/O1i1oFgS6MkFAOTIbev3T85Vcbws9uHBpp3qhNqt8YsBVJFCOKXvTgOAkKRmf+rfK8
+	 VplxuLdZpZkH1DPUDeM/I4TkQaoawrY8eUVpiwkcL7ixwvREJorpchQM3FAo50hcWkHe7
+	 hNL2cLuiayf17IXgk7pXN+So/ZNlZhSXocagIr5mCL4MoYSxXk9HZnPKckuHwprPLaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="n/l9euFP";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ow/yAjqK";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74EBE606A31D;
-	Wed, 16 Dec 2026 16:27:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57FBA606A32F;
+	Wed, 16 Dec 2026 16:27:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=n/l9euFP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C90851F00936;
-	Wed, 16 Dec 2026 16:27:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ow/yAjqK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9741C1F00936;
+	Wed, 16 Dec 2026 16:27:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438427;
-	bh=nbTVBWH4ogJE/uZJMsuQKtHX/KWHROC6oE+G24Ho4wc=;
+	s=korg; t=1797438433;
+	bh=nAz+C8nf49YiJUZ6P4OE/OP6e1duuaNBTJpk43Cm9Z4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=n/l9euFP42ah5k6WiZKv2qQZS5Pb4IxB0IEUCjsxKVmcu7zluoeYJ1C4LpKuKjU81
-	 Zq1cp9nkdm+9aZWalWzXczVK+H9lhNI395bwm6CFe2BKYpLfF7118dHZYROudaBXbR
-	 ChFvtzOLGd4LOOM7b96ZlTIZO1TRC9hg2viXkvZA=
+	b=ow/yAjqKtapy6Ha/lhhZGB2jY07SNuUUUX2YIe2lg/7tm60QopJGZ3Zc+I0mpiHoT
+	 kqOF/z+QjPFRKSKInxdjnMLAIqEqIyjz4YSfB+qBETi3LQ2y9mTeo1rxRu0lCV0hT4
+	 qEGpb7dVOQimjscWzYsvMP5KL3NjvsuIaxJiSVvY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	David Howells <dhowells@redhat.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Matthew Wilcox <willy@infradead.org>,
-	netfs@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	Dickson Wu <dickson.wu@certik.com>,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Benjamin Tissoires <bentiss@kernel.org>,
+	Jiri Kosina <jikos@kernel.org>,
+	Luis Chamberalin <mcgrof@kernel.org>,
+	"Uladzislau Rezki (Sony)" <urezki@gmail.com>,
+	Gyokhan Kochmarla <gyokhan@amazon.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 338/986] netfs: Fix readahead synchronisation issues by loading all folios upfront
-Date: Wed, 16 Dec 2026 15:43:17 +0100
-Message-ID: <20261216145337.400942893@linuxfoundation.org>
+Subject: [PATCH 6.18 340/986] mm/execmem: handle potential allocation errors in the maple tree
+Date: Wed, 16 Dec 2026 15:43:19 +0100
+Message-ID: <20261216145337.444583615@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -74,485 +73,106 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Howells <dhowells@redhat.com>
+From: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-commit fed0b33e6c584986ba70018ec9f9787a98216e64 upstream.
+commit d80773cedde2eb66e5702d383b5eff0190e7693d upstream.
 
-There are some synchronisation issues that derive from the app thread
-adding more folios to the rolling buffer whilst the collector thread is
-looking at them or trying to clear them, such as determining the setting of
-front_folio_order when the next folio hasn't been added yet,
+execmem_cache_clean() and execmem_cache_alloc_locked() ignore potential
+allocation failures in mas_store_gfp().
 
-The reason for the rolling buffer approach is that loading the buffer
-upfront and then dropping all the refs just acquired is quite a slow
-operation, and loading progressively allows some of the cost to be deferred
-until after at least some of the I/O is started.
+While in practice they are unlikely to happen, it's better to handle those
+errors and ensure the integrity of the ROX cache.
 
-Instead, a better way is to load all the folios into the rolling buffer
-upfront - and then drop the refs later, once the I/O is in progress.  (Even
-better would be for the refs not to be there at all.)
+Preallocate the maple tree nodes for the stores that must not fail and
+order the maple tree updates so that there won't be any failures once a
+tree has been modified.
 
-Fix this by changing the rolling buffer loader to load all the folios
-selected by the VM for readahead upfront into the folio queue.  The folio
-queue is allocated a batch worth at a time as we don't know how many folios
-are involved (the readahead_control struct, alas, has a page count, not a
-folio count).
-
-The folio refs acquired from readahead are then dropped in bulk once the
-first subrequest is dispatched as it's quite a slow operation.  The
-collector waits for NETFS_RREQ_NEED_PUT_RA_REFS to be cleared so that it
-doesn't unlock folios before the xarray has been scanned for them.
-
-This simplifies the buffer handling later and isn't noticeably slower as
-the xarray doesn't need to be modified and the folios are all already
-pre-locked.
-
-Fixes: ee4cdf7ba857 ("netfs: Speed up buffered reading")
-Link: https://sashiko.dev/#/patchset/20260824120224.504575-1-dhowells%40redhat.com
-Signed-off-by: David Howells <dhowells@redhat.com>
-Link: https://patch.msgid.link/20260827134304.2075713-8-dhowells@redhat.com
-Acked-by: Paulo Alcantara <pc@manguebit.org>
-cc: Paulo Alcantara (Red Hat) <pc@manguebit.org>
-cc: Matthew Wilcox <willy@infradead.org>
-cc: netfs@lists.linux.dev
-cc: linux-mm@kvack.org
-cc: linux-fsdevel@vger.kernel.org
-Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-[ adapted to 6.18.y: keep unsigned long long start, no uoff_t here ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Link: https://lore.kernel.org/20260903-execmem-rox-cache-pmd-v1-v1-2-11beb2a3d249@kernel.org
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Assisted-by: copilot:claude-opus-5
+Cc: Benjamin Tissoires <bentiss@kernel.org>
+Cc: Jiri Kosina <jikos@kernel.org>
+Cc: Luis Chamberalin <mcgrof@kernel.org>
+Cc: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
+[ 6.18: 6.18.y still restores the direct map with execmem_set_direct_map_valid()
+  in execmem_cache_clean() because 4c4b2ed5b783 ("mm/execmem: use
+  VM_FLUSH_RESET_PERMS for ROX cache allocations") is absent. Keep that call
+  and move it after the new mas_preallocate() check, so a preallocation
+  failure leaves the chunk in the cache unchanged. ]
+Signed-off-by: Gyokhan Kochmarla <gyokhan@amazon.de>
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/netfs/buffered_read.c       | 99 ++++++++++++++++++++--------------
- fs/netfs/internal.h            |  1 +
- fs/netfs/misc.c                | 19 +++++++
- fs/netfs/read_collect.c        |  7 +++
- fs/netfs/read_retry.c          |  7 +++
- fs/netfs/rolling_buffer.c      | 81 ++++++++++++++++++----------
- include/linux/netfs.h          |  1 +
- include/linux/rolling_buffer.h |  6 +--
- include/trace/events/netfs.h   |  3 ++
- 9 files changed, 153 insertions(+), 71 deletions(-)
+ mm/execmem.c | 32 ++++++++++++++++++++++----------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
-diff --git a/fs/netfs/buffered_read.c b/fs/netfs/buffered_read.c
-index 42afe367d0e09..fb2fb448b5de0 100644
---- a/fs/netfs/buffered_read.c
-+++ b/fs/netfs/buffered_read.c
-@@ -54,6 +54,42 @@ static void netfs_rreq_expand(struct netfs_io_request *rreq,
- 	}
- }
+diff --git a/mm/execmem.c b/mm/execmem.c
+index 9560441e57ab1..cce6a2ac66b46 100644
+--- a/mm/execmem.c
++++ b/mm/execmem.c
+@@ -172,8 +172,16 @@ static void execmem_cache_clean(struct work_struct *work)
+ 		    IS_ALIGNED(mas.index, PMD_SIZE)) {
+ 			struct vm_struct *vm = find_vm_area(area);
  
-+/*
-+ * Drop the folio refs acquired from the readahead API.
-+ */
-+static void netfs_bulk_drop_ra_refs(struct netfs_io_request *rreq)
-+{
-+	struct folio_batch fbatch;
-+	struct folio *folio;
-+	pgoff_t nr_pages = DIV_ROUND_UP(rreq->len, PAGE_SIZE);
-+	pgoff_t first = rreq->start / PAGE_SIZE;
-+	XA_STATE(xas, &rreq->mapping->i_pages, first);
++			/*
++			 * Preallocate to ensure mas_store does not fail
++			 * If there is no memory for the tree update, bail out,
++			 * next execmem_free() might be more lucky
++			 */
++			if (mas_preallocate(&mas, NULL, GFP_KERNEL))
++				break;
 +
-+	folio_batch_init(&fbatch);
-+
-+	rcu_read_lock();
-+
-+	xas_for_each(&xas, folio,  first + nr_pages - 1) {
-+		if (xas_retry(&xas, folio))
-+			continue;
-+
-+		if (!folio_batch_add(&fbatch, folio))
-+			folio_batch_release(&fbatch);
-+	}
-+
-+	rcu_read_unlock();
-+	folio_batch_release(&fbatch);
-+	trace_netfs_rreq(rreq, netfs_rreq_trace_ra_put_ref);
-+	clear_bit_unlock(NETFS_RREQ_NEED_PUT_RA_REFS, &rreq->flags);
-+	wake_up(&rreq->waitq);
-+}
-+
-+static void netfs_maybe_bulk_drop_ra_refs(struct netfs_io_request *rreq)
-+{
-+	if (test_bit(NETFS_RREQ_NEED_PUT_RA_REFS, &rreq->flags))
-+		netfs_bulk_drop_ra_refs(rreq);
-+}
-+
- /*
-  * Begin an operation, and fetch the stored zero point value from the cookie if
-  * available.
-@@ -74,12 +110,8 @@ static int netfs_begin_cache_read(struct netfs_io_request *rreq, struct netfs_in
-  *
-  * Returns the limited size if successful and -ENOMEM if insufficient memory
-  * available.
-- *
-- * [!] NOTE: This must be run in the same thread as ->issue_read() was called
-- * in as we access the readahead_control struct.
-  */
--static ssize_t netfs_prepare_read_iterator(struct netfs_io_subrequest *subreq,
--					   struct readahead_control *ractl)
-+static ssize_t netfs_prepare_read_iterator(struct netfs_io_subrequest *subreq)
- {
- 	struct netfs_io_request *rreq = subreq->rreq;
- 	size_t rsize = subreq->len;
-@@ -87,30 +119,6 @@ static ssize_t netfs_prepare_read_iterator(struct netfs_io_subrequest *subreq,
- 	if (subreq->source == NETFS_DOWNLOAD_FROM_SERVER)
- 		rsize = umin(rsize, rreq->io_streams[0].sreq_max_len);
- 
--	if (ractl) {
--		/* If we don't have sufficient folios in the rolling buffer,
--		 * extract a folioq's worth from the readahead region at a time
--		 * into the buffer.  Note that this acquires a ref on each page
--		 * that we will need to release later - but we don't want to do
--		 * that until after we've started the I/O.
--		 */
--		struct folio_batch put_batch;
--
--		folio_batch_init(&put_batch);
--		while (rreq->submitted < subreq->start + rsize) {
--			ssize_t added;
--
--			added = rolling_buffer_load_from_ra(&rreq->buffer, ractl,
--							    &put_batch);
--			if (added < 0) {
--				folio_batch_release(&put_batch);
--				return added;
--			}
--			rreq->submitted += added;
--		}
--		folio_batch_release(&put_batch);
--	}
--
- 	subreq->len = rsize;
- 	if (unlikely(rreq->io_streams[0].sreq_max_segs)) {
- 		size_t limit = netfs_limit_iter(&rreq->buffer.iter, 0, rsize,
-@@ -208,8 +216,7 @@ static void netfs_issue_read(struct netfs_io_request *rreq,
-  * slicing up the region to be read according to available cache blocks and
-  * network rsize.
-  */
--static void netfs_read_to_pagecache(struct netfs_io_request *rreq,
--				    struct readahead_control *ractl)
-+static void netfs_read_to_pagecache(struct netfs_io_request *rreq)
- {
- 	struct netfs_inode *ictx = netfs_inode(rreq->inode);
- 	unsigned long long start = rreq->start;
-@@ -288,7 +295,7 @@ static void netfs_read_to_pagecache(struct netfs_io_request *rreq,
- 		break;
- 
- 	issue:
--		slice = netfs_prepare_read_iterator(subreq, ractl);
-+		slice = netfs_prepare_read_iterator(subreq);
- 		if (slice < 0) {
- 			ret = slice;
- 			netfs_cancel_read(subreq, ret);
-@@ -302,6 +309,7 @@ static void netfs_read_to_pagecache(struct netfs_io_request *rreq,
+ 			execmem_set_direct_map_valid(vm, true);
+-			mas_store_gfp(&mas, NULL, GFP_KERNEL);
++			mas_store_prealloc(&mas, NULL);
+ 			vfree(area);
  		}
- 
- 		netfs_issue_read(rreq, subreq);
-+		netfs_maybe_bulk_drop_ra_refs(rreq);
- 
- 		if (test_bit(NETFS_RREQ_PAUSE, &rreq->flags))
- 			netfs_wait_for_paused_read(rreq);
-@@ -339,6 +347,7 @@ void netfs_readahead(struct readahead_control *ractl)
- {
- 	struct netfs_io_request *rreq;
- 	struct netfs_inode *ictx = netfs_inode(ractl->mapping->host);
-+	ssize_t added;
- 	unsigned long long start = readahead_pos(ractl);
- 	size_t size = readahead_length(ractl);
- 	int ret;
-@@ -360,11 +369,23 @@ void netfs_readahead(struct readahead_control *ractl)
- 
- 	netfs_rreq_expand(rreq, ractl);
- 
--	rreq->submitted = rreq->start;
--	if (rolling_buffer_init(&rreq->buffer, rreq->debug_id, ITER_DEST, rreq->gfp) < 0)
-+	/* Load the folios to be read into a bvecq chain.  Note that this
-+	 * acquires a ref on each folio that we will need to release later -
-+	 * but we don't want to do that until after we've started the I/O.
-+	 */
-+	added = rolling_buffer_bulk_load_from_ra(&rreq->buffer, ractl,
-+						 rreq->debug_id, rreq->gfp);
-+	if (added < 0) {
-+		ret = added;
- 		goto cleanup_free;
--	netfs_read_to_pagecache(rreq, ractl);
-+	}
-+	__set_bit(NETFS_RREQ_NEED_PUT_RA_REFS, &rreq->flags);
-+
-+	rreq->submitted = rreq->start + added;
-+	rreq->cleaned_to = rreq->start;
- 
-+	netfs_read_to_pagecache(rreq);
-+	netfs_maybe_bulk_drop_ra_refs(rreq);
- 	return netfs_put_request(rreq, netfs_rreq_trace_put_return);
- 
- cleanup_free:
-@@ -457,7 +478,7 @@ static int netfs_read_gaps(struct file *file, struct folio *folio)
- 	iov_iter_bvec(&rreq->buffer.iter, ITER_DEST, bvec, i, rreq->len);
- 	rreq->submitted = rreq->start + flen;
- 
--	netfs_read_to_pagecache(rreq, NULL);
-+	netfs_read_to_pagecache(rreq);
- 
- 	ret = netfs_wait_for_read(rreq);
- 	if (ret >= 0) {
-@@ -539,7 +560,7 @@ int netfs_read_folio(struct file *file, struct folio *folio)
- 	if (ret < 0)
- 		goto discard;
- 
--	netfs_read_to_pagecache(rreq, NULL);
-+	netfs_read_to_pagecache(rreq);
- 	ret = netfs_wait_for_read(rreq);
- 	netfs_put_request(rreq, netfs_rreq_trace_put_return);
- 	return ret < 0 ? ret : 0;
-@@ -696,7 +717,7 @@ int netfs_write_begin(struct netfs_inode *ctx,
- 	if (ret < 0)
- 		goto error_put;
- 
--	netfs_read_to_pagecache(rreq, NULL);
-+	netfs_read_to_pagecache(rreq);
- 	ret = netfs_wait_for_read(rreq);
- 	netfs_put_request(rreq, netfs_rreq_trace_put_return);
- 	if (ret < 0)
-@@ -761,7 +782,7 @@ int netfs_prefetch_for_write(struct file *file, struct folio *folio,
- 	if (ret < 0)
- 		goto error_put;
- 
--	netfs_read_to_pagecache(rreq, NULL);
-+	netfs_read_to_pagecache(rreq);
- 	ret = netfs_wait_for_read(rreq);
- 	netfs_put_request(rreq, netfs_rreq_trace_put_return);
- 	return ret < 0 ? ret : 0;
-diff --git a/fs/netfs/internal.h b/fs/netfs/internal.h
-index 4c175eff62e40..451893270fcb0 100644
---- a/fs/netfs/internal.h
-+++ b/fs/netfs/internal.h
-@@ -79,6 +79,7 @@ ssize_t netfs_wait_for_read(struct netfs_io_request *rreq);
- ssize_t netfs_wait_for_write(struct netfs_io_request *rreq);
- void netfs_wait_for_paused_read(struct netfs_io_request *rreq);
- void netfs_wait_for_paused_write(struct netfs_io_request *rreq);
-+void netfs_wait_for_put_ra_refs(struct netfs_io_request *rreq);
- int netfs_clear_stale_pre_isize(struct inode *inode, unsigned long long from,
- 				unsigned long long to, bool nowait);
- 
-diff --git a/fs/netfs/misc.c b/fs/netfs/misc.c
-index d8a67ea348f7f..aeb447e077f61 100644
---- a/fs/netfs/misc.c
-+++ b/fs/netfs/misc.c
-@@ -551,6 +551,25 @@ void netfs_wait_for_paused_write(struct netfs_io_request *rreq)
- 	return netfs_wait_for_pause(rreq, netfs_write_collection);
- }
- 
-+/*
-+ * Wait for the readahead-acquired refs to be put.
-+ */
-+void netfs_wait_for_put_ra_refs(struct netfs_io_request *rreq)
-+{
-+	DEFINE_WAIT(myself);
-+
-+	for (;;) {
-+		trace_netfs_rreq(rreq, netfs_rreq_trace_wait_put_ra_refs);
-+		prepare_to_wait(&rreq->waitq, &myself, TASK_UNINTERRUPTIBLE);
-+		if (!test_bit(NETFS_RREQ_NEED_PUT_RA_REFS, &rreq->flags))
-+			break;
-+		schedule();
-+	}
-+
-+	trace_netfs_rreq(rreq, netfs_rreq_trace_waited_put_ra_refs);
-+	finish_wait(&rreq->waitq, &myself);
-+}
-+
- /**
-  * netfs_clear_stale_isize - Clear stale pagecache in a to-be-created hole
-  * @inode: The inode to act upon.
-diff --git a/fs/netfs/read_collect.c b/fs/netfs/read_collect.c
-index a2f3f31eb9797..de589299f2100 100644
---- a/fs/netfs/read_collect.c
-+++ b/fs/netfs/read_collect.c
-@@ -134,6 +134,13 @@ static void netfs_read_unlock_folios(struct netfs_io_request *rreq,
- 		slot = 0;
  	}
+@@ -243,30 +251,34 @@ static void *execmem_cache_alloc_locked(struct execmem_range *range, size_t size
+ 	addr = mas_free.index;
+ 	last = mas_free.last;
  
-+	/* We have to wait for readahead refs to have been released before we
-+	 * can unlock any folios as the ref-dropper walks i_pages and the only
-+	 * thing preventing these folios from being removed is the folio lock.
-+	 */
-+	if (test_bit(NETFS_RREQ_NEED_PUT_RA_REFS, &rreq->flags))
-+		netfs_wait_for_put_ra_refs(rreq);
++	mas_set_range(&mas_free, addr, addr + size - 1);
++	if (mas_preallocate(&mas_free, NULL, GFP_KERNEL))
++		return NULL;
 +
- 	for (;;) {
- 		struct folio *folio;
- 		unsigned long long fpos, fend;
-diff --git a/fs/netfs/read_retry.c b/fs/netfs/read_retry.c
-index a2150676bd981..980f78820d0e1 100644
---- a/fs/netfs/read_retry.c
-+++ b/fs/netfs/read_retry.c
-@@ -301,6 +301,13 @@ void netfs_unlock_abandoned_read_pages(struct netfs_io_request *rreq)
- {
- 	struct folio_queue *p;
+ 	/* insert allocated size to busy_areas at range [addr, addr + size) */
+ 	mas_set_range(&mas_busy, addr, addr + size - 1);
+ 	err = mas_store_gfp(&mas_busy, (void *)addr, GFP_KERNEL);
+ 	if (err)
+-		return NULL;
++		goto err_destroy_mas_free;
  
-+	/* We have to wait for readahead refs to have been released before we
-+	 * can unlock any folios as the ref-dropper walks i_pages and the only
-+	 * thing preventing these folios from being removed is the folio lock.
-+	 */
-+	if (test_bit(NETFS_RREQ_NEED_PUT_RA_REFS, &rreq->flags))
-+		netfs_wait_for_put_ra_refs(rreq);
-+
- 	for (p = rreq->buffer.tail; p; p = p->next) {
- 		for (int slot = 0; slot < folioq_count(p); slot++) {
- 			struct folio *folio = folioq_folio(p, slot);
-diff --git a/fs/netfs/rolling_buffer.c b/fs/netfs/rolling_buffer.c
-index e1342312a2c7f..d30d5ef6d86ec 100644
---- a/fs/netfs/rolling_buffer.c
-+++ b/fs/netfs/rolling_buffer.c
-@@ -115,42 +115,65 @@ int rolling_buffer_make_space(struct rolling_buffer *roll, gfp_t gfp)
- }
- 
- /*
-- * Decant the list of folios to read into a rolling buffer.
-+ * Decant the entire list of folios to read into a rolling buffer.
-  */
--ssize_t rolling_buffer_load_from_ra(struct rolling_buffer *roll,
--				    struct readahead_control *ractl,
--				    struct folio_batch *put_batch)
-+ssize_t rolling_buffer_bulk_load_from_ra(struct rolling_buffer *roll,
-+					 struct readahead_control *ractl,
-+					 unsigned int rreq_id, gfp_t gfp)
- {
- 	struct folio_queue *fq;
--	struct page **vec;
--	int nr, ix, to;
--	ssize_t size = 0;
-+	ssize_t loaded = 0;
- 
--	if (rolling_buffer_make_space(roll, GFP_KERNEL) < 0)
--		return -ENOMEM;
-+	while (ractl->_nr_pages - ractl->_batch_count > 0) {
-+		unsigned int nr;
- 
--	fq = roll->head;
--	vec = (struct page **)fq->vec.folios;
--	nr = __readahead_batch(ractl, vec + folio_batch_count(&fq->vec),
--			       folio_batch_space(&fq->vec));
--	ix = fq->vec.nr;
--	to = ix + nr;
--	fq->vec.nr = to;
--	for (; ix < to; ix++) {
--		struct folio *folio = folioq_folio(fq, ix);
--		unsigned int order = folio_order(folio);
+-	mas_store_gfp(&mas_free, NULL, GFP_KERNEL);
++	mas_store_prealloc(&mas_free, NULL);
+ 	if (area_size > size) {
+-		void *ptr = (void *)(addr + size);
 -
--		fq->orders[ix] = order;
--		size += PAGE_SIZE << order;
--		trace_netfs_folio(folio, netfs_folio_trace_read);
--		if (!folio_batch_add(put_batch, folio))
--			folio_batch_release(put_batch);
-+		/* Allocate a folioq to put some folios into and attach it to
-+		 * the rolling buffer.
-+		 */
-+		fq = netfs_folioq_alloc(rreq_id, gfp,
-+					netfs_trace_folioq_make_space);
-+		if (!fq)
-+			goto nomem_unlock;
-+		fq->prev = roll->head;
-+		if (!roll->tail)
-+			roll->tail = fq;
-+		else
-+			roll->head->next = fq;
-+		roll->head = fq;
-+
-+		/* Get a batch of folios and note their orders. */
-+		nr = __readahead_batch(ractl, (struct page **)fq->vec.folios,
-+				       folioq_nr_slots(fq));
-+		if (WARN_ON_ONCE(!nr))
-+			break;
-+		fq->vec.nr = nr;
-+
-+		for (int slot = 0; slot < nr; slot++) {
-+			struct folio *folio = folioq_folio(fq, slot);
-+			unsigned int order;
-+
-+			order = folio_order(folio);
-+			fq->orders[slot] = order;
-+			loaded += PAGE_SIZE << order;
-+			trace_netfs_folio(folio, netfs_folio_trace_read);
-+		}
+ 		/*
+ 		 * re-insert remaining free size to free_areas at range
+ 		 * [addr + size, last]
++		 * the range matches an existing entry, so this cannot allocate
+ 		 */
++		ptr = (void *)(addr + size);
+ 		mas_set_range(&mas_free, addr + size, last);
+-		err = mas_store_gfp(&mas_free, ptr, GFP_KERNEL);
+-		if (err) {
+-			mas_store_gfp(&mas_busy, NULL, GFP_KERNEL);
+-			return NULL;
+-		}
++		mas_store_gfp(&mas_free, ptr, GFP_KERNEL);
  	}
--	WRITE_ONCE(roll->iter.count, roll->iter.count + size);
+ 	ptr = (void *)addr;
  
--	/* Store the counter after setting the slot. */
--	smp_store_release(&roll->next_head_slot, to);
--	return size;
-+	WRITE_ONCE(roll->iter.count, loaded);
-+	iov_iter_folio_queue(&roll->iter, ITER_DEST, roll->tail, 0, 0, loaded);
-+	return loaded;
+ 	return ptr;
 +
-+nomem_unlock:
-+	for (fq = roll->tail; fq; fq = fq->next) {
-+		for (int slot = 0; slot < folioq_count(fq); slot++) {
-+			folio_unlock(fq->vec.folios[slot]);
-+			folioq_mark(fq, slot);
-+		}
-+	}
-+	rolling_buffer_clear(roll);
-+	roll->head = NULL;
-+	roll->tail = NULL;
-+	return -ENOMEM;
++err_destroy_mas_free:
++	mas_destroy(&mas_free);
++	return NULL;
  }
  
- /*
-diff --git a/include/linux/netfs.h b/include/linux/netfs.h
-index fff3d4fc69ebf..7fb6f62610ce7 100644
---- a/include/linux/netfs.h
-+++ b/include/linux/netfs.h
-@@ -277,6 +277,7 @@ struct netfs_io_request {
- #define NETFS_RREQ_FOLIO_COPY_TO_CACHE	10	/* Copy current folio to cache from read */
- #define NETFS_RREQ_UPLOAD_TO_SERVER	11	/* Need to write to the server */
- #define NETFS_RREQ_USE_IO_ITER		12	/* Use ->io_iter rather than ->i_pages */
-+#define NETFS_RREQ_NEED_PUT_RA_REFS	17	/* Need to put the folio refs RA gave us */
- #define NETFS_RREQ_USE_PGPRIV2		31	/* [DEPRECATED] Use PG_private_2 to mark
- 						 * write to cache on read */
- 	const struct netfs_request_ops *netfs_ops;
-diff --git a/include/linux/rolling_buffer.h b/include/linux/rolling_buffer.h
-index 9e5dad29669cf..a97f7cfaacaad 100644
---- a/include/linux/rolling_buffer.h
-+++ b/include/linux/rolling_buffer.h
-@@ -45,9 +45,9 @@ struct rolling_buffer_snapshot {
- int rolling_buffer_init(struct rolling_buffer *roll, unsigned int rreq_id,
- 			unsigned int direction, gfp_t gfp);
- int rolling_buffer_make_space(struct rolling_buffer *roll, gfp_t gfp);
--ssize_t rolling_buffer_load_from_ra(struct rolling_buffer *roll,
--				    struct readahead_control *ractl,
--				    struct folio_batch *put_batch);
-+ssize_t rolling_buffer_bulk_load_from_ra(struct rolling_buffer *roll,
-+					 struct readahead_control *ractl,
-+					 unsigned int rreq_id, gfp_t gfp);
- ssize_t rolling_buffer_append(struct rolling_buffer *roll, struct folio *folio,
- 			      unsigned int flags, gfp_t gfp);
- struct folio_queue *rolling_buffer_delete_spent(struct rolling_buffer *roll);
-diff --git a/include/trace/events/netfs.h b/include/trace/events/netfs.h
-index 3fe3980902c24..610cf1e70b6a0 100644
---- a/include/trace/events/netfs.h
-+++ b/include/trace/events/netfs.h
-@@ -59,6 +59,7 @@
- 	EM(netfs_rreq_trace_free,		"FREE   ")	\
- 	EM(netfs_rreq_trace_intr,		"INTR   ")	\
- 	EM(netfs_rreq_trace_ki_complete,	"KI-CMPL")	\
-+	EM(netfs_rreq_trace_ra_put_ref,		"RA-PUT ")	\
- 	EM(netfs_rreq_trace_recollect,		"RECLLCT")	\
- 	EM(netfs_rreq_trace_redirty,		"REDIRTY")	\
- 	EM(netfs_rreq_trace_resubmit,		"RESUBMT")	\
-@@ -70,9 +71,11 @@
- 	EM(netfs_rreq_trace_unpause,		"UNPAUSE")	\
- 	EM(netfs_rreq_trace_wait_ip,		"WAIT-IP")	\
- 	EM(netfs_rreq_trace_wait_pause,		"--PAUSED--")	\
-+	EM(netfs_rreq_trace_wait_put_ra_refs,	"WAIT-P-RA")	\
- 	EM(netfs_rreq_trace_wait_quiesce,	"WAIT-QUIESCE")	\
- 	EM(netfs_rreq_trace_waited_ip,		"DONE-IP")	\
- 	EM(netfs_rreq_trace_waited_pause,	"--UNPAUSED--")	\
-+	EM(netfs_rreq_trace_waited_put_ra_refs,	"DONE-P-RA")	\
- 	EM(netfs_rreq_trace_waited_quiesce,	"DONE-QUIESCE")	\
- 	EM(netfs_rreq_trace_wake_ip,		"WAKE-IP")	\
- 	EM(netfs_rreq_trace_wake_queue,		"WAKE-Q ")	\
+ static void *__execmem_cache_alloc(struct execmem_range *range, size_t size)
 -- 
 2.53.0
 
