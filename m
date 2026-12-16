@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419925;
-	b=tQALujsARlI/p5rur1CXEhPz8Uzy5dhQVMFOL4NDIjDMTwcnP4fhXegL/a12mpD5Nw6F
-	 czB117piCTqvmxcsOkxHZ8CFzzjPCeECFPdxLnIwYUwXSAzhPPNUA2zL2dFhOzU6rr6Zr
-	 psqfkfi/5ks/CtmHKX8L9paDWUzqdkrLUCPWxG3xp9CtxI8h0vNeJWSy96TiaaLjMc91K
-	 GuZuEuctSQWel+oNVTmfwxVXaS1YKDBhYjsuUMlmJvAG08Q3ugQ3KtDfZuSyskpjRVIWO
-	 RAawPgPfk+k6fG/DHGQiPmwCFkeOKNijJDXrFiIYXFoissrsBNIqeuAsxB9lAvauCjA==
+	t=1797419928;
+	b=SOf4+SoFU0fFvtlXyy4tZzu8GkEjFks45tXz559ADMbMiYvxiN3u3n/OPVFKQJP9x37Q
+	 z00hQxlEXJ9+xTlWyuau5TpJl8GSm/3acWgoacnBrtDgu790u0Ui4BYZ4VmNRQYW33r75
+	 S2tSsKkT/k9xthE7PJtQYxAFmFpWFWDbh2oA++QfdVs6RcVvurHGdlQUg3HgRkscAyAKB
+	 GW1xgspKZ6x6pH7dh3Z3rYgK5jCr0PKOhUgZnbkZ9AgOMJmi68iQDhyEZIMr+Z2oprKSJ
+	 RnY0P0UFgFlLO6A1AKb3X/D88kG1ct1Iv7StdO1r89g5DsAfuyWhn/+y2DdkoVBvEcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419925;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419928;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CStkk8MM7Us70GZ9+0doMFyV1CW+ly032o+kORjCsHs=;
-	b=ldkfL6op9zdXTZ7beLyw0WBUtoQIan7Qg0XXMMIkklmdmPqaDKqZ1pcsP99+S0IHny9L
-	 7oQHTcNi+2fmsszSb1GUbLwvSOfXfOjEmn1Oa24tvw2kjsp3Q2ecg5DGhsEhB2/fkP4Yy
-	 YWrpj8t5DDpOF8D7Mp0Q8M3e4nArjJ0o83yCSmdyXQoK3Zx4RrsYkpq07gfu0rqtU8ig2
-	 s1btwYAhDQOtnMg6qvJF2mXhctVSmZwbHlBh4RjpebfCRZfDiNJfTj7oJI7MX3CcUX19c
-	 lSiafQe3naHvxkG8zOvMg8zu29ib9UQFk5KpzINDJcvh5ZGm064gaWGDHIbPsRfx5FQ==
+	bh=4ec1WaEzdj6Ip/z9B/jZgi7dNfRh67BRQzvx4Fn0pdE=;
+	b=mCC+uYBe8sBSIIKCd6eL5rWRyQNB50Ow0rHi/+ycxCc20QnalJMXe51b9qny7yCvQbWE
+	 1HIAewEQgAyNjE6pmqappmX+P15NIIFQk5OVlSCT50oUcMvE0UDUw3cTm3SjkA8ZWHyWj
+	 njRV3JlBc5GadZE2ryC+vG8f4Lqb0RbowXvHhSPBAWQlIdYExn+rzP5aSDGIhHw1AsZW9
+	 foop+peCDybEYTGxZta4+G0a6E/38r0VCsKXNeMWS/OKQ1p52w/d9vqjG0xhrmT6pghsM
+	 XHbeLyoZa0aBYYcbloqC91oO4C9oO57YgHVqYoBqQm4fVivTgOatpMc9NrDJc65fBdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GSaOisKM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fIH21fq8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA67F606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:18:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B514606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:18:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GSaOisKM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 301231F00936;
-	Wed, 16 Dec 2026 11:18:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fIH21fq8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D3C61F00936;
+	Wed, 16 Dec 2026 11:18:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797419924;
-	bh=CStkk8MM7Us70GZ9+0doMFyV1CW+ly032o+kORjCsHs=;
+	s=korg; t=1797419928;
+	bh=4ec1WaEzdj6Ip/z9B/jZgi7dNfRh67BRQzvx4Fn0pdE=;
 	h=Subject:To:Cc:From:Date;
-	b=GSaOisKME03rVZbUFGF3GAoRMc2pYOU2zbr1Z0guwTte1x/z4zBz+4qF+6V6foKNV
-	 73SRc3+texCMm/R2R0hnXegRGytSU+3ARFbaKefQ5CuxmummGnltQ4c1gzeYqC29QQ
-	 IEoI/GKApNJA0kds0zdcw0hUM7I8r3nJr3rqozjU=
-Subject: FAILED: patch "[PATCH] nvme-multipath: delete the ANATT timer after draining" failed to apply to 6.6-stable tree
+	b=fIH21fq8yexcuJqFRKkduDhqn5sPzJicxfmDHh/nt/XZl2+US3y4cCX3TcAJaWnF/
+	 88rvZidoWEvu5qqqVM0CSzwN/z35uM8Zj/yJy/idGDAywb/SWcX0FeTdVuy4VNl1Dn
+	 SiB2KUAcACuQKl1gX+cQaQ7xcfwOXWtS51d6yVFQ=
+Subject: FAILED: patch "[PATCH] nvme-multipath: delete the ANATT timer after draining" failed to apply to 6.12-stable tree
 To: kanie@linux.alibaba.com,hare@kernel.org,hch@lst.de,kbusch@kernel.org,nilay@linux.ibm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 16 Dec 2026 10:40:50 +0100
-Message-ID: <2026121650-stucco-detract-ab9b@gregkh>
+Message-ID: <2026121650-last-unopened-3ada@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 083775310ce4fa21fa80f82b852f85de05f30329
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121650-stucco-detract-ab9b@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121650-last-unopened-3ada@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
