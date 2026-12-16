@@ -1,94 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452573;
-	b=2V7RVMo8KidONuiN3QX4WsNyXnnB3Ql7KgdVR8dq1K2ObJhL2d6PDdK7yx53efgficIb
-	 OhG3LldH3ivN0JBsSg30hepKNUgGTum+AlyT2mtuMG7bigID+qkqx0nSf6P0bX6b8HmhK
-	 7aF3O2PcxcB+rq3PL0EtTu0h4Q87gppMhQvYynEQXmmjqUKJKXLe3y/cMgShqMa6aZzGX
-	 uwzLrY7yBqGStDYplDlVDqd16KO90qr0L7oZkL8H98tbujr9jtIyBfxcPjMfiaA2KhLK6
-	 biSwHgtfF6S47UtGdZGH+v+e7/BnoaJFqO4e4iZ2zCDXScM2+dEsnOmT110C6YMe5tQ==
+	t=1797452652;
+	b=aot0Gn7KRmaQ92U4KVj1tmXgCrh7SffRr+s7qUPIUTMI/b572WLYcpwxQiqjiG53wQyv
+	 Yit2NwEPjAms2cqihMkBBwZMJ5GHB7e6fcRYXNqBWmLe/Nui/KRrbS9YbcLx3QR1lBqU7
+	 cyu84f5laNbx0kb0cgS6c2mst2QHsMmwfg/6Jpz1IC+GH+6QNhRYtbEO73V8fJbHZKsNq
+	 QZ6A9W5aSyKc+c/paDoFQUPJjciCEddAlj7ZnlDfV3bKzw0w/YGog7y1cJkeRLD9ETwUN
+	 PSU3ywYJ53LNM7i6dnynbw0LR+TMH3hOp/Rd6ePHCPAz5mmhZIQ+KqU2b1vw9ba4X7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452573;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Us4baydyF/DVadZAhchOXXpVgG+9cxeH+LBJntgvJyI=;
-	b=JUSlueN+TIz6B+N/2pPa26AILvD8Bjg4ieCN/Y0mpUVq8uhnXV6KGj2qZeZnrQWkq+Sq
-	 JbSxdYq/f0awj+wI1pifMaAM4rTNw4SOr8r2SP1VagOy3B1f8L0UmPJlkiZ4Wy8O9Ptgw
-	 ZAk5KyOOj62zEd8a24eHY1YB2ZgMj7xAQ458ulzlhK9bK7VhgnxOR20l8yVXom7Y8hbtB
-	 E9tWuJg5CPvDSfhFtz6+pZTIZkkDwaaRPYK/HCWYgsQhjV08CIcB8KSSk+0avYTlkDAGq
-	 +YbUKfLPtcm3/Pz/NgnCa/LLkoTi5YMk0FqbXU1zMtv0AMbkjOK77ccodvPMMr7+3KQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452652;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=k0gKizUmgYvw+JXdzyRBVi8vYRPzEgY4nnJZtAWa6tI=;
+	b=eBiwXvFLy6Jqaw5x6dkfpVufPDequoMGqaW5CQIeG9Qtf3DMAGP9loL2yqqWn4owQ/ZP
+	 jKWhqnDjcv0H4n7UV1BAJfPE/ILy4KdEVxgKENPmhw2lL96YvRjmeBSzqb7jJiDbA6JRx
+	 /x2D5mmGi9Sz48mhBXm9p+hLn11XJeO66O81yRJqlJXBe/ykTydMmG4JsXHrUjvFmql4N
+	 wfdT/zPJZ0xF5ARxNgZrwju6yqO4n4bXPDO0ZD95x5iQ7DjLilr3pxOU3fRW8e+Nn27Cy
+	 8gnihkYaT78mpI/SEa0HtJukCf7RQigchlB8AE0Gar+uI9VFg5BogWsfa6ibMnXcAbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="f2nJSH/x";
-	arc=none smtp.remote-ip=209.85.214.174
-Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcfN6Hby;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0CB1606A331
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:22:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0CB1606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 264ED606A682
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:24:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f2nJSH/x
-Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f5298ef30cso83485ad.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:22:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797452570; x=1798057370; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Us4baydyF/DVadZAhchOXXpVgG+9cxeH+LBJntgvJyI=;
-        b=f2nJSH/xnIakstmrHCiJuu0HD2OJTakxUEihj/3x99XMbtzGy1Jr+5t9YRXnYpDdRe
-         leuRgLC9qY3ay5ue8j7KCE2Emxproe63XcwA9eB/xnLzOEsFytlg+u1l0WKTG2maZTUw
-         AM7oHmVEm2k2Wny7JBLTYAaYOFX9nydBkaYR/gISnX6qW28w9S8t0LKnj5+JaSnQ1pHj
-         q2XmVzwfmtueZ+OcPBAL3HCVXl44+C98zlhLw4sGx9ZjtwTleRDMepCAoy/sW5BhNsiG
-         SZuCLy4wV/4RmfmCnnqJVJKwdfAz0vGZFuIIV9afzagZvJvwH5HGQotdk0lpuUxnbg6g
-         YdtQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797452570; x=1798057370;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Us4baydyF/DVadZAhchOXXpVgG+9cxeH+LBJntgvJyI=;
-        b=h+iOAEg2b/fwAC/gH5QTtiNWO7Gj7usAEfDUTm+DNDZeb4j7Bdt3lrZvbuHkGVbgsr
-         oeOdZskH9jAWdq8+FKMbVSk/k4KJvz4Il8k8IzsURA4oFD8vfHHkR2rNW7jwzSojbw01
-         XfcY5WSWStv9gMcid0BFU56zuO0gaoK5Ow5zVU3WUxc7YRdNvihgXsT4ywsSbxLdb13f
-         bWNfwzJx/jYIIAOnCLF3C5ZnUM+z2mwdozrgz24F4IvOijn2Gg7O+TpHI6WfYfPyNHKL
-         w5N/QRHaIckweKadQeEXmMWKrVnDEBMZoM3lWyuAacoMdfFR+b+KBZ7I1EGhC8hGPtw8
-         2rBA==
-X-Forwarded-Encrypted: i=1; AL+hErG8S/rxDi8qFx/6CazGNUfhwSpdnzyA6QsIvqURCK+pJxnMuBqHyqCNnhH0y1Q+EXnA3Ev9mWE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGqbEKF6Q/thVxFG55kmonRZogKbrJ8WDfhchqQEeBwr/ZEYJHv
-	PO8xQAAu50HB8eRsNlu2pt0dFmMCeCuMo6irjJCHxQiojsWYaywq2Pk=
-X-Gm-Gg: AZFdTZde5ukpJgPmPI6rpSnZaQ4zNCLugkXyj811CNfE1DUQtqBDKapJAkpOGWAPWkQ
-	bt7yruaCGAvlAq1/391uonewiBmlBNwCK76cJv2sSOIykuj7a/c0PFZTB7YrW8akqpLbKXRx8Gj
-	UP+TDcIchHVPQ9ZsVOw2hzWdZKvZmefXkmcMOGEyDaKaAHJrsItcnxgOuZeNqYL+IIAYSpMIHnS
-	qI3x6vwOev6y6DDN5xcs7kF3wylr+YF/nCDqdc6o/Dc7H5I1RL2tGZaK14wQFpickuYMvB4pELc
-	LWWHiZSMTzsCfJ7kjPQ+gMmIduvQv0DtxejIvv+FX6YaTX9lailr5yOD+ldGLptRpycB4G3JUSH
-	ga1ITI+rNjXR/L6ED+z4FLnbfLqyU3qHLGV2XJFPH3j5JYVeLvm5Isrm5LdapydwrtihVZQ5Y54
-	lpu34AvFc4kqAyHr5o9t+IKT/Hy4kmUeL41zhWph3ALX2Bb3+tc12L1natk0O+xg22fuMVNLxhG
-	XfzldvyX7NPckrIS+LStIplrMj/o4UN7Gro5OOJ0W5onHoVZS6vm1QQQQLhww/oY3g6HpuidnQ/
-	kL8dI0vzjlV/y94NLjqDvAkxvqLft1kP8mbQK8CwRvAk4QeX81CZlenKDaSBotfXAA5swnOo2te
-	XuevAWcscwCP5WbaJpj7P3fNZFhkCZqdekE6N
-X-Received: by 2002:a17:903:2a85:b0:2f5:3ada:3bab with SMTP id d9443c01a7336-2f53ada3bcamr12532575ad.40.1797452570000;
-        Wed, 16 Dec 2026 12:22:50 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm57391085ad.7.2026.12.16.12.22.48
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 12:22:49 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] scsi: pmcraid: Do not put the host when resume fails
-Date: Thu, 17 Dec 2026 04:22:43 +0800
-Message-ID: <rc-900-20261201-vc-423-c141c2d95bd9@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PcfN6Hby
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC3A41F01562
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:24:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797452651;
+	bh=k0gKizUmgYvw+JXdzyRBVi8vYRPzEgY4nnJZtAWa6tI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=PcfN6HbyI/gZe7WvKYXoR7YCxFs6E3taFm2m/WONVECH25GLIGA8veB9JMghcgeH8
+	 KgsLZj1wDoWVBNkkig5LKMxv/Q6RlqEMTHf9j1lmWO+FcGuw28Q7Kd0lO0kyQCXlJ0
+	 M40AFgzYC3YvRujAfhVa+HDZhoVnuQjmv+C/pnvt/LTelmHnJMbWGr3rfEESBtsNK5
+	 aF+/y2uaGTUMaFuZTwKwwkGL3f/Wi2ttgN1eTCh69tUC8qOz0mCPe+1P2+muRGhRwT
+	 tW92yxdYxv4SRalXlxTX37f0d+8z3FO8Hbug7H8hMz7kpavFtdSyY7eAoxS+FJHHrO
+	 HjsUDuakQcnzA==
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3b00573377eso532811fa.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:24:11 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEdTMif7+Iq/+Zs+UK9XKn5EYwiMjLWQOhWuAjz6JCGh9mCnw5ktseE02prawNyGJWVJukR154=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEf2VVxiSEqx0fEdcoiucsGZiKsjOa00SWDSnGjiBykT6QGwYBv
+	bqIN1UZofsGNpNihZfkJvGvZ8Cj4+ayCUPtety3JJCjGuwEZzcbaJiTmtFM5bXsyUEjYpsQ5Rq3
+	iaRLNsMdJSfxe0HVaP310f4NzbgSOWWs=
+X-Received: by 2002:a05:651c:a170:b0:3b0:3fac:36ee with SMTP id
+ 38308e7fff4ca-3b9ca5b5e94mr12001791fa.13.1797452650576; Wed, 16 Dec 2026
+ 12:24:10 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,67 +59,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261216191002.2963792-1-lee@kernel.org> <20261216191002.2963792-2-lee@kernel.org>
+In-Reply-To: <20261216191002.2963792-2-lee@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 16 Dec 2026 21:23:55 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnuGsssAzFM7_EPvwOWwpj7RNeFrxOz43w7t2dnQgu=YA@mail.gmail.com>
+X-Gm-Features: Aa3M54oxSUCbInFAHJDusOGzVo0oBUFo3EhY7dm1wRSOK1HhZffj5hw_Rfzt4ns
+Message-ID: <CAD++jLnuGsssAzFM7_EPvwOWwpj7RNeFrxOz43w7t2dnQgu=YA@mail.gmail.com>
+Subject: Re: [PATCH v4 1/8] dmaengine: pl08x: Defer OF DMA controller
+ registration until slave setup
+To: Lee Jones <lee@kernel.org>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+	Peter Pearse <peter.pearse@arm.com>, Joachim Eastwood <manabian@gmail.com>, dmaengine@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Frank Li <Frank.Li@nxp.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-pmcraid_resume() takes no reference on the Scsi_Host, yet when the
-interrupt handlers cannot be registered again or the IOA does not come
-back to operational state, its error path calls scsi_host_put() on the
-host that pmcraid_probe() registered. The PM core only logs the error
-and the device stays bound, so a later pmcraid_remove() (unbind, rmmod
-or PCI hot-unplug) frees the host, together with the pmcraid_instance
-in its hostdata, while they are still in use, and puts the host once
-more. This needs an adapter that fails to come back on resume, thaw or
-restore.
+On Wed, Dec 16, 2026 at 8:10=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
 
-Remove the scsi_host_put() from pmcraid_resume(); the reference belongs
-to the bound device and pmcraid_remove() drops it. The interrupt
-registration failure now jumps straight to the exit, as
-pmcraid_register_interrupt_handler() already unwinds itself. That
-pmcraid_remove() then frees interrupts that are no longer requested is
-a separate, pre-existing issue.
+> pl08x_of_probe() registers the controller with
+> of_dma_controller_register() before pl08x_dma_init_virtual_channels()
+> initialises the slave channels list and before
+> dma_async_device_register() registers the slave DMA device, and
+> pl08x_probe() does not unregister the OF DMA controller if subsequent
+> initialisation fails.
+>
+> Move of_dma_controller_register() after dma_async_device_register() for
+> the slave device and unwind slave device registration if OF controller
+> registration fails.
+>
+> Fixes: aa4734da6674 ("dmaengine: pl08x: support dt channel assignment")
+> Closes: https://sashiko.dev/#/bug/linux-4e233fb9-3b0c-4442-b601-c6706c9f5=
+aba
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-Fixes: 89a368104150 ("[SCSI] pmcraid: PMC-Sierra MaxRAID driver to support 6Gb/s SAS RAID controller")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_PCI=y CONFIG_SCSI=y CONFIG_NET=y CONFIG_PM_SLEEP=y CONFIG_SCSI_PMCRAID=m (object only, no new warnings).
-Not runtime-tested.
-Trigger: the adapter does not return to operational state (or its interrupts cannot be registered again) on resume, thaw or restore after a root-initiated suspend or hibernation, which the device controls; the use-after-free then needs root (unbind, rmmod) or a PCI hot-unplug to run pmcraid_remove().
-Found by our LLM-integrated static analysis tool under development.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
- drivers/scsi/pmcraid.c | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
-
-diff --git a/drivers/scsi/pmcraid.c b/drivers/scsi/pmcraid.c
-index 34f10df..9a1325d 100644
---- a/drivers/scsi/pmcraid.c
-+++ b/drivers/scsi/pmcraid.c
-@@ -4813,7 +4813,6 @@ static int __maybe_unused pmcraid_resume(struct device *dev)
- {
- 	struct pci_dev *pdev = to_pci_dev(dev);
- 	struct pmcraid_instance *pinstance = pci_get_drvdata(pdev);
--	struct Scsi_Host *host = pinstance->host;
- 	int rc = 0;
- 
- 	if (sizeof(dma_addr_t) == 4 ||
-@@ -4836,7 +4835,7 @@ static int __maybe_unused pmcraid_resume(struct device *dev)
- 		dev_err(&pdev->dev,
- 			"resume: couldn't register interrupt handlers\n");
- 		rc = -ENODEV;
--		goto release_host;
-+		goto disable_device;
- 	}
- 
- 	pmcraid_init_tasklets(pinstance);
-@@ -4863,9 +4862,6 @@ static int __maybe_unused pmcraid_resume(struct device *dev)
- 	pmcraid_kill_tasklets(pinstance);
- 	pmcraid_unregister_interrupt_handler(pinstance);
- 
--release_host:
--	scsi_host_put(host);
--
- disable_device:
- 
- 	return rc;
-
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+Yours,
+Linus Walleij
