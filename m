@@ -1,49 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451736;
-	b=Gre3aVf/Y0FK84sg1qKnaeBNi8M0y37O1n6B67AuNNQ7Bk2c0Laq5/agtRNHaA2r/iLR
-	 qOTZflEYoty0sqjNVqAh3zZnhC8JM8VubdIusYgyIOkBXUG0Oa2oqum1s0kul3WW79OJF
-	 ONLnFv3IsFJJ7CJptlisJOeCxI/i+8JAWIbrH590u+B8KlTldVYfQELCoyGuuj6lQhDsF
-	 Y9lY5d9XclM8KfqyUssdDRa+d6RMb5YGwfeCF2tap9TCFWV5m9JheId64vHmPJKvbRG8/
-	 vpmjZx0bsoZQy91nUN62+QekdRMdHv4QIP5arasx5Rs1e8HBnP4hyTE8RUUCqATILNw==
+	t=1797451752;
+	b=EAvBHdXQ/4IweS8z1u/RowtVpp9Y37iy5MzZ3pIHW0Xk9UFfiqvf6o87v+GtMQUui9hI
+	 KQEhJH/XMt0FCYr2eU528JCvqFYW4QYAayLIPIoGm5eEa7fwVv6HHdbXq/eFjoK/mBNqv
+	 v2hYE5gMBSAppaj6M/YM03NPJl3xir9ghjpo6MS29WCwE7DkugfDL27eQFtBDyaNEGbJO
+	 u1miT5xqKGGHO2KISkmzhR9LIgFJXD3PXUrOFzO6MplORjMwb82jkdKaZOVywZNDQbOwJ
+	 CfKySz799R1mlCtZ6Tjhx/LuohLUV8lFqkoPPIXk6EV5EeeCzMLV+v3O7iFU5zZTCIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451736;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=bexcjSiZ40ygOmYyghStAPNJS/LN09WIC+9CznIL8XU=;
-	b=CY1Hdnth/4O3gWQPlfZ9ZAkv4T28vPWOzmtBqVAK6P9huTWa+PcpyjMVDXEAT0EYGAZ6
-	 /otzUXImu67sQu47lgRLnvDChWXOMnJ/+G0NIxa5iYmVnbOTvDUqWoHSigChlNZnmwyoH
-	 5/EgooPNXCHiyH8zvM18NaG5L/bvNLHAoTu4FRQkb38uDP5Xh+WTImMJpdlNy+Y/ci+gU
-	 8vgIIEtbZEF7KfUYWxggPYjUCk3TqasjBQ3HaUd4RlHdbYSqbaXcQx0vz+pqGIphAOH1B
-	 BnWEjbupYJJ6kOBsax7oe8tXC0i33nkA9eoqsvF0kcDQ81iOGTlIS7wZmiEgB+ZFV8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451752;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:
+	 X-Spam-Level;
+	bh=Cv6EOBoNbiMVVhwc2PjJl8aHkXFnSy6FWgYtPGH8DGo=;
+	b=hJz8eEgfboSs5M9HVEOOmc5uqr3qOd9LZw33U1dZwcJjnONRhenW0AjntjFTtZFPHF8o
+	 1w6w9HsQOgmtxqRi5OzgI1Y7wWCrHX51m4om3wdSSvTwNNMzmcu6z23G534pVkn+IjCkS
+	 3LqkozBBwy+AwotRzonlEm3yInMNaM/PI3ArHVyXBtdJJXzbV6AZdrKzdhdSvDFTUQEjS
+	 3thnHrKeyN7fuTq8Ln81as43cadmzC4lAEsJCuCwei4QztWDHotITvqNQVq5Jb3j28QPU
+	 JbOKilgcqLeRdEjE/nBi+HnfuzoUpllTm8eDO+v1epiJGFpAy2MQEkBnhk3KSuj/IcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROl+7mx6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=qubQwcZx;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=qubQwcZx;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D70D6606A692;
-	Wed, 16 Dec 2026 20:08:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D96606A690
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:09:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71D96606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ROl+7mx6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 395BE1F0156E;
-	Wed, 16 Dec 2026 20:08:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451736;
-	bh=bexcjSiZ40ygOmYyghStAPNJS/LN09WIC+9CznIL8XU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ROl+7mx6Vp3XBnwXp+6r659mrT/3pqpXU5CFu+647nrZ9Ck9ql5Fi+iC1+6wXXV1T
-	 TES0X8DpVHDnXDqHJJCiodRrnD9N0zDhWFoCEoZnJI3VviZ1dZ/wbvQsRVYU+Sivk/
-	 3eaANU9lpm2YzDrbxf01S7jf/C7rY97WZ/y6U04O4dQq5nXQeO8EcwIhlBetWvudMB
-	 UWizZZ0QDduQSSoxqh2QhwHtXu0+MiVwypkceN+ITN/aQvu5PoSLKvC29h9CGFpzJX
-	 /D5ue6cjAhpKXTXanKOvwXsq29rnsQmvlJmwgt0vJXLttMUnEkWJ4YoNBHMV91ozCm
-	 vBfe4/Ng19Bxw==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:22 +0100
-Subject: [PATCH 22/28] mm/highmem: don't truncate offsets in
- zero_user_segments()
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=qubQwcZx;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=qubQwcZx
+Received: from fisk.suse.cz (unknown [10.149.250.42])
+	by smtp-out1.suse.de (Postfix) with ESMTP id 0042F21DD8;
+	Wed, 16 Dec 2026 20:09:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797451747; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=Cv6EOBoNbiMVVhwc2PjJl8aHkXFnSy6FWgYtPGH8DGo=;
+	b=qubQwcZxuYTk0Jn6rODL1Nrd5fb7ECYhMisDJ3oNLQI7G4qOGqkccuyGk3avSey6oHvHjT
+	BZ7ixHOcG2SEyKYLDL88ScfZ6fpGR0lUzMcgGJ7eeleUHBFfjpQTG2cMh9QdZ7TdEQSvlh
+	UHWZBXNOrUCUz4biKkBbFmbom71ncMw=
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797451747; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:  content-transfer-encoding:content-transfer-encoding;
+	bh=Cv6EOBoNbiMVVhwc2PjJl8aHkXFnSy6FWgYtPGH8DGo=;
+	b=qubQwcZxuYTk0Jn6rODL1Nrd5fb7ECYhMisDJ3oNLQI7G4qOGqkccuyGk3avSey6oHvHjT
+	BZ7ixHOcG2SEyKYLDL88ScfZ6fpGR0lUzMcgGJ7eeleUHBFfjpQTG2cMh9QdZ7TdEQSvlh
+	UHWZBXNOrUCUz4biKkBbFmbom71ncMw=
+From: Nikolay Borisov <nik.borisov@suse.com>
+To: nik.borisov@suse.com
+Cc: x86@kernel.org,
+	stable@vger.kernel.org,
+	"Naveen N Rao (AMD)" <naveen@kernel.org>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Dan Williams <dan.j.williams@intel.com>
+Subject: [PATCH v4] x86/devmem: Drop /dev/mem access for confidential guests
+Date: Wed, 16 Dec 2026 22:09:06 +0200
+Message-ID: <20261216200906.293323-1-nik.borisov@suse.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,142 +76,149 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-22-294d43c772ab@kernel.org>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
-In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
-To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
- Naman Jain <namjain@linux.microsoft.com>, 
- Michael Kelley <mhklinux@outlook.com>, 
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
- Gerd Hoffmann <kraxel@redhat.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
- Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3274; i=david@kernel.org;
- h=from:subject:message-id; bh=J244RavdkhqL/yJIF2fxqhGAfgPpqiUuVIUabt9MFdc=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jVKXXl0bFFFi4zHtH8bdvbP3yZT8kXh9u/OJr/+D
- 7s/Fazf3lHKwiDGwSArpsgSFHzf4OXLdbXVbnzMMHNYmUCGMHBxCsBESpoYGd7Nc1TfyCF1+UT3
- rQ57bY3VPBvXvPP8+DyodiFbWeoUpZ+MDJsfhlknsbN/tW5Sqrh6U0LmxU69hX5+n/yv3phTucl
- uHT8A
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	ARC_NA(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	RCVD_COUNT_ZERO(0.00)[0];
+	TO_DN_SOME(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[fisk.suse.cz:helo,arndb.de:email,suse.com:email,intel.com:email]
+X-Spam-Score: -11.80
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-folio_zero_segment(), folio_zero_segments() and folio_zero_range() take
-size_t offsets into the folio, and hugetlbfs_zero_partial_page() uses
-folio_zero_segment() to zero the partial huge page when punching a hole.
+From: Dan Williams <dan.j.williams@intel.com>
 
-However, the folio helpers pass the offsets on to zero_user_segments(),
-which takes unsigned offsets. Consequently, with 16 GiB hugetlb folios
-(e.g., arm64 with 64K pages), offsets >= 4 GiB into the folio get
-truncated, and the BUG_ON() only checks the truncated values.
+Accessing /dev/mem in a Coco guest is fraught with situations which can
+trigger an EPT violations and result in guest termination. While certain cases
+of such danger accesses to ram got fixed under TDX, other cases for MMIO acceses
+can't be fixed. Similarly, SEV-SNP  also exhibits cases where raw access to
+memory could cause guest termination.
 
-When punching a hole, we can therefore zero data outside of the hole, and
-leave the hole itself unzeroed. If the truncated end is not above the
-truncated start, we don't zero anything.
+A non-exhaustive list of causes:
 
-Let's fix it by making zero_user_segments() take and internally use
-size_t offsets, like its folio wrappers.
+- devmem access to "unaccepted" confidential memory, i.e non-ram pages
+  below 1mb, this is pertinent to SEV-SNP.
 
-This has low urgency, as it requires 16 GiB huge pages. Still CC stable,
-as we can corrupt data.
+- For *system RAM* above 1MB, it's possible the kernel maps it as
+  shared which will conflict with the private access via /dev/mem
 
-Fixes: 68d32527d340 ("hugetlbfs: zero partial pages during fallocate hole punch")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
+- Accessing an address without a backing memory, as such access via
+  /dev/mem is mapped private, which in turn would cause an
+  EPT_VIOLATION, which eventually will be propagated to QEMU as
+  KVM_EXIT_MEMORY_FAULT and result in guest termination
+
+- For TDX Connect MMIO accesses, it's possible for a private access to
+  MMIO to be initiated to an unaccepted memory which can cause a VM
+  hang/termination
+
+While there is an existing mitigation to simulate and redirect access to
+the BIOS data area with STRICT_DEVMEM=y, it is insufficient.
+Specifically, STRICT_DEVMEM=y traps read(2) access to the BIOS data
+area, and returns a zeroed buffer.  However, it turns out the kernel
+fails to enforce the same via mmap(2), and a direct mapping is
+established. This is a hole, and unfortunately userspace has learned to
+exploit it [2].
+
+This means the kernel either needs: a mechanism to ensure consistent
+plus accepted "encrypted" mappings of this /dev/mem mmap() hole, close
+the hole by mapping the zero page in the mmap(2) path, block only BIOS
+data access and let typical STRICT_DEVMEM protect the rest, or disable
+/dev/mem altogether.
+
+The simplest option for now is to revoke memory access via /dev/mem for
+confidential guests. Require confidential guest userspace to jettison
+legacy dependencies on /dev/mem similar to how other legacy mechanisms
+are jettisoned for confidential operation. Recall that modern methods
+for BIOS data access are available like /sys/firmware/dmi/tables.
+
+Preventing access to /dev/mem constitutes a user-visible change but it's
+not expected to cause problems for modern guests.
+
+Cc: x86@kernel.org
+Link: https://sources.debian.org/src/libdebian-installer/0.125/src/system/subarch-x86-linux.c/?hl=113#L93 [2]
+Reported-by: Nikolay Borisov <nik.borisov@suse.com>
+Closes: http://lore.kernel.org/20250318113604.297726-1-nik.borisov@suse.com [1]
+Fixes: 9aa6ea69852c ("x86/tdx: Make pages shared in ioremap()")
 Cc: stable@vger.kernel.org
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
+Acked-by: Naveen N Rao (AMD) <naveen@kernel.org>
+Acked-by: Ard Biesheuvel <ardb@kernel.org>
+Acked-by: Arnd Bergmann <arnd@arndb.de>
+Tested-by: Naveen N Rao (AMD) <naveen@kernel.org>
+Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+Signed-off-by: Nikolay Borisov <nik.borisov@suse.com>
 ---
- include/linux/highmem.h | 8 ++++----
- mm/highmem.c            | 8 ++++----
- 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/include/linux/highmem.h b/include/linux/highmem.h
-index c3240f70471d5..2b5e155aa41da 100644
---- a/include/linux/highmem.h
-+++ b/include/linux/highmem.h
-@@ -361,12 +361,12 @@ static inline bool tag_clear_highpages(struct page *page, int numpages,
-  * If we pass in a head page, we can zero up to the size of the compound page.
+V4:
+ - Added Ard's/Arnd's Ack-by tag
+ - Removed Dan as the patch has gone several iteration and he hasn't commented on them
+ - Reworked the changelog to include reasoning from Xiaoyao Li's
+ - Incorporated Rick's suggestions in the changelog
+
+ arch/x86/Kconfig   | 2 ++
+ arch/x86/mm/init.c | 9 +++++++++
+ 2 files changed, 11 insertions(+)
+
+diff --git a/arch/x86/Kconfig b/arch/x86/Kconfig
+index 3159852fd6b3..52daab4758cf 100644
+--- a/arch/x86/Kconfig
++++ b/arch/x86/Kconfig
+@@ -901,6 +901,7 @@ config INTEL_TDX_GUEST
+ 	depends on X86_X2APIC
+ 	depends on EFI_STUB
+ 	depends on PARAVIRT
++	select STRICT_DEVMEM if DEVMEM
+ 	select ARCH_HAS_CC_PLATFORM
+ 	select X86_MEM_ENCRYPT
+ 	select X86_MCE
+@@ -1490,6 +1491,7 @@ config AMD_MEM_ENCRYPT
+ 	bool "AMD Secure Memory Encryption (SME) support"
+ 	depends on X86_64 && CPU_SUP_AMD
+ 	depends on EFI_STUB
++	select STRICT_DEVMEM if DEVMEM
+ 	select DMA_COHERENT_POOL
+ 	select ARCH_USE_MEMREMAP_PROT
+ 	select INSTRUCTION_DECODER
+diff --git a/arch/x86/mm/init.c b/arch/x86/mm/init.c
+index 079f8c7e9e3c..b4ff015cd770 100644
+--- a/arch/x86/mm/init.c
++++ b/arch/x86/mm/init.c
+@@ -8,6 +8,7 @@
+ #include <linux/kmemleak.h>
+ #include <linux/sched/task.h>
+ #include <linux/execmem.h>
++#include <linux/cc_platform.h>
+ 
+ #include <asm/set_memory.h>
+ #include <asm/cpu_device_id.h>
+@@ -866,6 +867,14 @@ void __init poking_init(void)
   */
- #ifdef CONFIG_HIGHMEM
--void zero_user_segments(struct page *page, unsigned start1, unsigned end1,
--		unsigned start2, unsigned end2);
-+void zero_user_segments(struct page *page, size_t start1, size_t end1,
-+		size_t start2, size_t end2);
- #else
- static inline void zero_user_segments(struct page *page,
--		unsigned start1, unsigned end1,
--		unsigned start2, unsigned end2)
-+		size_t start1, size_t end1,
-+		size_t start2, size_t end2)
+ int devmem_is_allowed(unsigned long pagenr)
  {
- 	void *kaddr = kmap_local_page(page);
- 	unsigned int i;
-diff --git a/mm/highmem.c b/mm/highmem.c
-index a33e411839517..8e2298421ac1a 100644
---- a/mm/highmem.c
-+++ b/mm/highmem.c
-@@ -401,8 +401,8 @@ void kunmap_high(const struct page *page)
- }
- EXPORT_SYMBOL(kunmap_high);
- 
--void zero_user_segments(struct page *page, unsigned start1, unsigned end1,
--		unsigned start2, unsigned end2)
-+void zero_user_segments(struct page *page, size_t start1, size_t end1,
-+		size_t start2, size_t end2)
- {
- 	unsigned int i;
- 
-@@ -420,7 +420,7 @@ void zero_user_segments(struct page *page, unsigned start1, unsigned end1,
- 			start1 -= PAGE_SIZE;
- 			end1 -= PAGE_SIZE;
- 		} else {
--			unsigned this_end = min_t(unsigned, end1, PAGE_SIZE);
-+			const size_t this_end = min_t(size_t, end1, PAGE_SIZE);
- 
- 			if (end1 > start1) {
- 				kaddr = kmap_local_page(page + i);
-@@ -434,7 +434,7 @@ void zero_user_segments(struct page *page, unsigned start1, unsigned end1,
- 			start2 -= PAGE_SIZE;
- 			end2 -= PAGE_SIZE;
- 		} else {
--			unsigned this_end = min_t(unsigned, end2, PAGE_SIZE);
-+			const size_t this_end = min_t(size_t, end2, PAGE_SIZE);
- 
- 			if (end2 > start2) {
- 				if (!kaddr)
-
--- 
++	/*
++	 * Enforce encrypted mapping consistency and avoid unaccepted
++	 * memory conflicts, "lockdown" /dev/mem for confidential
++	 * guests.
++	 */
++	if (cc_platform_has(CC_ATTR_GUEST_MEM_ENCRYPT))
++		return 0;
++
+ 	if (region_intersects(PFN_PHYS(pagenr), PAGE_SIZE,
+ 				IORESOURCE_SYSTEM_RAM, IORES_DESC_NONE)
+ 			!= REGION_DISJOINT) {
+--
 2.56.1
 
