@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433861;
-	b=KfO/lf4UG2PKqBybWY+o8ks3kn2Cb1BTMXE3OZVByazmarPnFV+IwfMahgrfW0dCylPi
-	 3x1Edx1HS7sukzlfFvW5aSlaqHzVOdRPbsfSWG117PRT9zpqlOMAcgZwYbpyLQ0btQBev
-	 qU6xspUqex6GvEswL4hFgbtHJG7g0nsbDTXdgKPs2O4phKbCeGuUR1MWbRLIIsE/2ewB1
-	 3y/NPdH6u8nufzwvMnKzdN5cLsNMwD+vak0NIuPxFQo9W2ks8xD8GOz/TCPxWsPVycwHp
-	 z4mruwcQS3AZiDdCR7VXD8mkhUp63WD7WytRi285cqmK4it3xDg5NR5F1BA3kNRjnCQ==
+	t=1797433862;
+	b=OhIEoSOlejYJts6SiodAovUtg9gyzJ3IyC+vwkHeTwnF3+3P5JSvWDWqqUy4PAQcvMM/
+	 7BMf9am3i0+QVgptTMFMOQPdNA8JK9HeR2bu7K7MhjT5am3mDBAl7YbUClQn+smjVT+My
+	 fCcRePq/hvmXnWUlhqiJY7IhVj37hbVRgnbpDOF0r9he5InlNIgMiU7gZIHTHSkWqUCLo
+	 gY1yTFN3ao6xr58mEM+sCfziLwHeiMJHC9TltXEt6Rzq1tt/qrbzPBLCJDbTiOS3alUya
+	 5bkZuxLmQLm2X2rL85dwznOdNgofUgliXKDf7WiCkktZSnmbgiHWh/HSJlK5DJGawdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433862;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Nu+6fxDKOEj/2Em7afNpynyQeBsUj0ie8XI4IInQcDw=;
-	b=d04Z/U8LWTEM5sMtLZ2ohxoGA9LupkXEBcWrKFllegfWNyCggVo7J12n+KU6MhyJOiY6
-	 V/k9vQtZZrTlYrZjXoSUIjHZOFWDxseaudIyFI7eCi9la+UQKinXkhq0XmqUcdGZ+gpiP
-	 tOZw54/Nt6pk2TohOM4qBwnOAxNVDhwTkdvB0ek7PXtIjIHT20gU06hQapFQRkuBpy0pv
-	 x9mwII5P2E5n/5nOaZig1iqWkLQwfJdkRC7zeFJtWHJyu+F5rvnun4YhJ4j/2nw9l7IZ8
-	 SqP4Umodn6bd7lZvjdTYZPWB5gBeEpE2TGzGuOiPGa+fRpuOs/mLCXonGGIIW1ZpqBQ==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=W2Sw9/PixwVRyCKB33QNIJpF+ra+0a+ew+BJeQJKjvk=;
+	b=M74FpJErqVDs6ISgmsuvz+SUvdbHf4ryIKZs9hXpR4xaV8hY6u47/YoTbi/CmgY+Qv9T
+	 1pJlA4EmVAXzt+RVcGKOHd5UWdLHEO5VwDA5uRU+ncS5H+e3RK0YmIMNPhiJw3AojD/uG
+	 8DTK16R4/TYRMxBQjwlpaEds+ayvQM8/lvRPU41OVnQTSgOuptlm/7qXKxbuzdUSyCVJS
+	 KcY2zwnNNlU7i1Whx4L54lhtj+3T56xEyuevIMWd7McrO5bl7mwlhyiiiCE/1gel+qC0K
+	 3I9PRlJBip/mnSOhY38LsXD4wvsjtD26DGkaIYAW3dXxZzVE4R6iZOF9mHbze4CkE8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiFoQJgU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y2BsIbhQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32EAA606A320;
-	Wed, 16 Dec 2026 15:11:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270A9606A336;
+	Wed, 16 Dec 2026 15:11:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiFoQJgU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3DEC1F01568;
-	Wed, 16 Dec 2026 15:11:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433861;
-	bh=Nu+6fxDKOEj/2Em7afNpynyQeBsUj0ie8XI4IInQcDw=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y2BsIbhQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E93A1F00936;
+	Wed, 16 Dec 2026 15:11:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797433862;
+	bh=W2Sw9/PixwVRyCKB33QNIJpF+ra+0a+ew+BJeQJKjvk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jiFoQJgUPg0xL6g1NMZRbRC97egRkTBT0HML6XmBWxYf3hluNflIZnQgmigX3KCrS
-	 nnslTN0ZDxxGSMRgygUFy8+/eFJHNTDr1fs2iV/mQFrEZD3FcYRJCH6hC8PKD3DXsR
-	 WmOftw+8K8VzoamNgDouygnJNNRR7pgCGpl180P2tRS8H8P8aaWqNR86NRMoVNgi0k
-	 CQ00zSiOOgW/vTAXztjOmdu0tSEBMhznMIoE0cIExFEDaGBEHQyvi1cx/uvBWy5+eV
-	 icaY9IaxqE01XigDKk0QxeKCQgokqguclsM46epi6c4ZGIBYTrmNfzYo5UmXL1/raE
-	 TagfUmqJ/imCA==
-From: SJ Park <sj@kernel.org>
+	b=Y2BsIbhQ1DvYQwbUqYnadRnyr1lMhoVTPZt9mVw0BHHwKRoHRynv05gBb7nlfbGg+
+	 OuRxUoD+XaIr7s8T0N179JpCQGNiukPxy5StSZhcUbH0p0gf6mHf5ASagEtbH6i70h
+	 j/EcVuDRC7Fg91CQDLdvH3S4F4ZZoJEkXAYNdHTM=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [PATCH 6.6.y] mm/damon/core: do not update stat for core filter rejecting region
-Date: Wed, 16 Dec 2026 07:10:47 -0800
-Message-ID: <20261216151048.119837-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <2026121611-trend-undocked-a1e4@gregkh>
-References: <2026121611-trend-undocked-a1e4@gregkh>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Mallesh Koujalagi <mallesh.koujalagi@intel.com>,
+	Riana Tauro <riana.tauro@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0347/1124] drm/xe/ras: Treat non-fatal PCIe errors as recovered
+Date: Wed, 16 Dec 2026 15:41:28 +0100
+Message-ID: <20261216145351.124618625@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,57 +65,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-damos_apply_scheme() update stats for regions that were unable to apply
-the scheme due to the quota.  Those are counted as tried and failed.  It
-doesn't update stats for regions that were rejected by DAMOS core filters.
-Those are counted as not tried at all.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-However, the DAMOS quota-driven failure is handled before DAMOS core
-filters.  Regions that would be rejected by the core filter can, hence, be
-accounted as tried and failed.  As a result, users could show confusing
-stat changes.
+------------------
 
-Fix by handling core filters before quotas.
+From: Riana Tauro <riana.tauro@intel.com>
 
-The user impact is not critical.  No crash or leak happens.  Only the
-DAMOS stat could occasionally move in an unexpected way.
+[ Upstream commit ffb03b2068bdc3bc11b61b7b3fb2c46735b0e859 ]
 
-Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
-Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
-Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
-(cherry picked from commit 3bf51e1c8407258d5560bd0be4d480f26697a6d9)
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Signed-off-by: SJ Park <sj@kernel.org>
-Cc: <stable@vger.kernel.org> # 6.6.x
+On systems lacking RAS capability, only PCIe errors are reported, via
+AER, not device errors. Non-fatal PCIe errors reported at the Upstream
+Switch Port (USP) have no impact on link or device state, so treat
+them as recovered without requiring a secondary bus reset (SBR).
+
+Fixes: 25913a062cd4 ("drm/xe/xe_ras: Add support for uncorrectable core-compute errors")
+Reviewed-by: Mallesh Koujalagi <mallesh.koujalagi@intel.com>
+Link: https://patch.msgid.link/20261112060701.3327125-14-riana.tauro@intel.com
+Signed-off-by: Riana Tauro <riana.tauro@intel.com>
+(cherry picked from commit f416c3899d2a0fe5f05921567164c10e5e36dbde)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/damon/core.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/xe/xe_ras.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index d5959c1a2478d..dde6ebe93da4a 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -1005,6 +1005,9 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
- 	int err = 0;
+diff --git a/drivers/gpu/drm/xe/xe_ras.c b/drivers/gpu/drm/xe/xe_ras.c
+index d98ff9453f609..227730193e5be 100644
+--- a/drivers/gpu/drm/xe/xe_ras.c
++++ b/drivers/gpu/drm/xe/xe_ras.c
+@@ -386,7 +386,7 @@ enum xe_ras_recovery_action xe_ras_process_errors(struct xe_device *xe)
+ 	int ret;
  
- 	if (c->ops.apply_scheme) {
-+		if (damos_filter_out(c, t, r, s))
-+			return;
-+		sz = damon_sz_region(r);
- 		if (quota->esz && quota->charged_sz + sz > quota->esz) {
- 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
- 					DAMON_MIN_REGION);
-@@ -1013,8 +1016,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
- 			if (damon_split_region_at(t, r, sz))
- 				goto update_stat;
- 		}
--		if (damos_filter_out(c, t, r, s))
--			return;
- 		sz = damon_sz_region(r);
- 		ktime_get_coarse_ts64(&begin);
- 		if (c->callback.before_damos_apply)
-
-base-commit: 84d5497a8410b6acf5d583acf01ab96f78128d82
+ 	if (!xe->info.has_sysctrl)
+-		return XE_RAS_RECOVERY_ACTION_RESET;
++		return XE_RAS_RECOVERY_ACTION_RECOVERED;
+ 
+ 	/* Default action */
+ 	final_action = XE_RAS_RECOVERY_ACTION_RECOVERED;
 -- 
-2.47.3
+2.53.0
+
+
+
