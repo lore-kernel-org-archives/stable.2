@@ -1,100 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428688;
-	b=IuA8ElmVOsMyi8Dy4Gtx4JQWEe4kZ9eDCWK06ZkLjTpwxsgQeXlST7Oz0L1SX6EUlRtZ
-	 EIzICMkNZIWfrkdA0eXpxbZeouhAqQA7fZQCcHxXVwHc4bgOp2dknusOmltqD8kxZrbHF
-	 s3POjPzkelNYd26UlLFptYBmMUkAsP7baFpAsOROEQYMVdTxftl9gB+SG9MLBx6MYVoTP
-	 70RbbAKgzP5Es/4fo+nTMNXnkGwFFTYxAHI0xEGKFZ4wldkTGonAbmEtYxKEYVOJVnNpo
-	 17imuMK8oIJn2u1FnM8STsTe6fZFEKzx54bJN68uliJhaMNhh6xG7LN8z2eOhxPQrcQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428688;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=KwQhLQajoGQE0MMcVRhOpIkbJpXOjEPVEuBZ+vJnwVY=;
-	b=AoPIpZY2YejoLn/Mu8LgyaY6rdXEL+MXX0YEJHFAt30rTxfB0P07NqM52s+BnXx8x2QC
-	 qNM56zlTqI129wNka7qCcHfMuuDaRtSX4+/Ggk3eSaqV1CF9smEviV/EB+FtBJ7dM+mDI
-	 xV8BQJojnK5o335mLDhUQymGneu6qJEPGsqTif04nzMKueTXwL7MB/5Lj29oFi1tdh/bS
-	 ozPycGt1QsRWAwrNp0ZccPAMutmIuOJdh5SPM7Hma/geTjy2CvyjNEKLzPjQWzbgfkpRy
-	 lUhf2q0YFMZ7VU+6cgVWf6Sua/Y746mHtIHr/P9flT+8bwUEarmdAISy3flycA0ovaw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GmUvekFe;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.32
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797428910;
+	b=2BrJ4yjITV6EZv0QC1i0bVkFFJ5vUXIp2Wue4EngBGZo7Fo30hpoecT+TFtM4YxcC7VL
+	 Q+1W+DcvINLbMefJqzeXUaWWd6fFckW11TzgH7Uw1YmKVFej/ymGMwnXcMaSOJFtB3FQo
+	 +N204uzxZ4qQYu0nyr4Pc5M92auuGQVqfjwgxzTOof9U/7oaiRZG15IU41m3OE2S+i2Yf
+	 /7BYFzXjechaabDpiKIDOc4Fqdw9E8QxGMvaTLU+zf19/NfDr4qKiqwoLOllI9SS1leVL
+	 PBjZYsJnAsl9iOtN4dQd1ESyTIJLVaOHR//id0E5iYRrmBX/rRbMvR5wFtfOfP58xNw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428910;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=FVqn9Zo9Y6XE6JZ45n5WrW4Lmr9ioh2WK8tchNvU4jA=;
+	b=iaNfFX6Yhu+g+zLPIKlVEiB6v2p61Qq8lDCytm6c7dAf5ffQIXyz9MfLQ3H01hoIjPME
+	 KvGileULLNUsDMNAebAtc4/sEL+QJCmdQKyNr9SHsTkJXAYiHv+hY5Qjq9jy1MtotOt4o
+	 uN3JM33RUbaYkpRQfB81+vYYxOeXO1BejmFQCgMsYSnvUVNeFGOU9GswnBU7jGCIxLl7K
+	 aaO0vvjN3ku4TJXp5M80nCDekNRxIxD2jZW5YRih4A+2Bxg0ms126V8V1aCuyI2rfve+F
+	 UgjAcqVcGLoXob+p2SbbQhE6duiiu2r+2VkTlCNvdjY1DnftC5fy39vdxn1nqylDyFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nRrtPptL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.32
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012032.outbound.protection.outlook.com [52.101.53.32])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4BE6606A321
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:44:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4BE6606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C36F1606A683
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:48:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C36F1606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GmUvekFe
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so1108046b3a.3
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 05:44:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797428687; x=1798033487; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KwQhLQajoGQE0MMcVRhOpIkbJpXOjEPVEuBZ+vJnwVY=;
-        b=GmUvekFeLSNI/cJ5CtUmO4yR+sZw0+YJEwSIdVcUcpzuP4IdRSDO4w5IlQRrBUvcHc
-         mDThNc3O/XV7Ojwz7Ze+8r5KOSBTMu3NthkIc/0igUFb7QP0S5bLvVsrqnzDVSrH2c65
-         l3pP912Rtpy0PZNXMmHZgcO9sj7nUEG76FyJGdNmPclLkgP6XhQ5Xr9iC7iNvX4psuN9
-         6k1tMnkuOejTpg8IIO4qcsXGnZOCl6LE72C2js171uMOve4l8CbjwE3OSgujx37BZ0fF
-         8M9Y3NFvtHEPDxyIwcAnCp7k7Fk0MwiCTtjhSonJcLZydTNg5uqyQySnOOffJjVYH2s4
-         xXlA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797428687; x=1798033487;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KwQhLQajoGQE0MMcVRhOpIkbJpXOjEPVEuBZ+vJnwVY=;
-        b=zImSYXGVhDehCjjLBusXsMMQcCFKCedOC0QEDJSVZgjyMMv+P5WSRzHaip/0GtmcAB
-         gJLmJQ21JgaWwFz3sSZBvBk3LDOJwk0sNDThzcNV7kiqvGZb1hMdlXZX0gyE6X7Ycr0t
-         /HNjG7wbfDDv7m+gfVSUdV+iOLc/vXpDgbEx3l/rpx34nElJe/3XxYm1IsBsyTK++WxD
-         ujytj8qMNQ+WLj3bJ+9KiJCCe0O3h5e8eJk1JHrKVRCYSh4T8gvRid+xAM4Egk0JYW7I
-         FFWo058NPUfm7/JHjFo6obEUD7TvrClrLeAU15Q0geDodGwRS3mcjhhb5RyNqb1c5RxK
-         uBPg==
-X-Forwarded-Encrypted: i=1; AL+hErED7IJSpwCNUWKiif6vobPy5ztxp0b40hQRQhJPdDaCz43SCmfXlXGPyWytFXDrAELoGC2A/3c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFiqkbcqsU7Z+4nU9zH3qOvIWBWZp1ff+IrJxg4ljWkGP6ZH16p
-	XkLuViKQBUhaVzzpYlcSuHbwalAcikWm8KPMEXklBhCyNYirM9ufWkXB
-X-Gm-Gg: AZFdTZf5sgHLRyzEVol6/zPTDlDrcHEd2XFtH+HOmsLgLdXFATXSDLLYzzjK1lwbifS
-	MBwq1cUxkXDjPCMxC5ZdIz0Ha/T/Q2jD81QfxypZtJJrOFDXh16cynuiLen4kWOo6tYqjJz4pMU
-	l0Uns/WU2vmOzXlva7eOvrXjOMz3Oh3vZidRvPisK/0f2WKBlDwyBbbRLwHfVVJgYT7parFF8hg
-	3bE1zD2FvXKCkFvdmaed01t86YhEkjec3qIwYJoLI52Gg3tds/+D5idpmYwNKtS2/yfMC8d0Yqx
-	djow8jj2qoiUkdfsQ3U38aYzw1MbRqajV/YY7/vDc1iWpItdtcYveAhYmtc3g9tPjHyjmQ2uoXL
-	2Y8sCZm+Ughd41jy6s08tvE/mTwgpRGf3u4jljdfYZmzlDnkxCqPMdmjDxCl2ruXFgOltOR9zRl
-	EpVJW3DtScwtnZ8rH8KfgqzGoJ0/6ObeGAyti6RklGaSmFmXOcAD/DqrpGG21OCPK5iZFP/LxT+
-	R0of/YkBpFkX3fibHKfA25Fqgd7W74l9mK93B6ZunGCm2mi3qQ0TJCWdi7mtUKCPgydHMXCouVD
-	rye7LEkYmHvthUxJLSCt7YbLVIIqXWFn
-X-Received: by 2002:a05:6a00:400e:b0:8df:f053:7233 with SMTP id d2e1a72fcca58-8f0a2b66726mr1924933b3a.54.1797428686818;
-        Wed, 16 Dec 2026 05:44:46 -0800 (PST)
-Received: from localhost ([2001:67c:1562:8007::aac:4468])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7ab74110sm5178335b3a.57.2026.12.16.05.44.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:44:46 -0800 (PST)
-From: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andrei Kuchynski <akuchynski@chromium.org>
-Cc: Benson Leung <bleung@chromium.org>,
-	Hsin-Te Yuan <yuanhsinte@chromium.org>,
-	Jacob Riff <jacob@riff.dk>,
-	Johan Hovold <johan@kernel.org>,
-	linux-usb@vger.kernel.org,
-	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v5] usb: typec: ucsi: Fix deadlock between port unregistration and DP altmode work
-Date: Wed, 16 Dec 2026 21:44:37 +0800
-Message-ID: <20261216134437.2156407-1-acelan@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216045006.2076332-1-acelan@gmail.com>
-References: <20261216045006.2076332-1-acelan@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nRrtPptL
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=T7iuwiJGjEOBiTnIhii1+7jDroJULid1O8BLXnZT/MZQiTHaJXMOiBD+Jy7V+WSPBVGJFp/nVV9+om10VAz6zCraLwlag3wt+L3LIikETkLkG9buEyJQrDKncVp5hmbtd8Zy87Z4bXniZ0yjNyLXnC7Fe95eenuyACFzz35C9kihGWCHPOHFUBRAr+eTvtCD0jcGWEcFvfp4KMgRDEAouWyTByapQLw9+frS+DXw3jViT3Q/lpT9S/FbrBvPhnP3FUxnRQ/QGkEHhgqV3n5d72ip7IRjnC9MRlnY4VOAeZslioJYOd+m4wtKpbLYIcaR7RLu7z/k2kPWDHa6yO+m2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=FVqn9Zo9Y6XE6JZ45n5WrW4Lmr9ioh2WK8tchNvU4jA=;
+ b=rlOWObE9QVuNi/K3rh/M4nXIwiEzLo+zvyl30OGv4jl9HjJoDY/6CFFY6EE7HULGrMRqR5/rm9nfxLFQiNm73xpTtf6AJndiCdknZWoafDK7HyD4wLUCIf4b8FpYOkXaMPX7az89ZBkz8HBKqZ22OyS8ecUlg7Y3AJ6j9QEEKathIrlWQ/voMAkzgWKJ9MPScr2cxOUZpl611fGcLhCy/AZ1KE5HNU5a/d7TaMsae1WY0vumxdWlaWd3BL+SvLPAvOv95xV004eWkJtunQOLXIWmhFPqx8Aeqey6sH0yvvrMbJNezk1CkR5kH1fmIi/kA5WZjFX05/1z1uF0zfnNyg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=FVqn9Zo9Y6XE6JZ45n5WrW4Lmr9ioh2WK8tchNvU4jA=;
+ b=nRrtPptLPJmq16AuG14KBZ4mW3owHzuAlbrUojwtwukc0oytn5/Dz/UTiWNx/cRPBDt1T6H/H6S5oTPNaCE8v93nYJkGVfYzblzqveXX6lnAZCiVycdSLmBXaNdMH/ZJjdf/d9dgW2slLcQ26UOxXrR8/CMrsFWY29qIs7SHA3IchToldAX52v/fWbZqfdwXGNJikCf57iYncxWl+bjAp/ne0xLR0d0kOXAoJos8e46pwyVMUx5Z5yR+NsfuCYCoQHBqMdC7b981Db7lO/GHovB95RBJjWDBrP3GyrBDKVfoWlPRwKDyjhrIqjO/3CEb00q5lcuwnGlcISLRd8Xkag==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com (2603:10b6:510:1d9::19)
+ by PH7PR12MB6444.namprd12.prod.outlook.com (2603:10b6:510:1f8::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Wed, 16 Dec
+ 2026 13:48:25 +0000
+Received: from PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0]) by PH7PR12MB5974.namprd12.prod.outlook.com
+ ([fe80::f5a5:bbc3:e9da:f8a0%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 13:48:25 +0000
+From: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org,
+	Kent Gibson <warthog618@gmail.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH 6.6.y] gpiolib: cdev: don't sleep in the SRCU read section in read()
+Date: Wed, 16 Dec 2026 14:48:21 +0100
+Message-ID: <20261216134820.2266274-2-aambrozewicz@nvidia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261215220920.3101314-1-sashal@kernel.org>
+References: <2026121501-naturist-voting-01b0@gregkh> <20261215220920.3101314-1-sashal@kernel.org>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: TL2P290CA0019.ISRP290.PROD.OUTLOOK.COM
+ (2603:1096:950:3::14) To PH7PR12MB5974.namprd12.prod.outlook.com
+ (2603:10b6:510:1d9::19)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,120 +97,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5974:EE_|PH7PR12MB6444:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6c746b6a-18e2-42a9-0af2-08df5b7b41cb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|4143699003|56012099006|11063799006|18002099003|22082099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	pB/azenBl8oLVuFvLO6/dELvG8qvr7TrALnfILwtab5sUkxXdVfRlFcCO97APcy4JRnB68RHdc4Mn3vjVwrsuChvZoRfv+CHBElf7WwzbYP1ENhJA/B3T/a0n6OEQZOJhTHYUfkuLfwrEHMnbe9fTjMwNGISS4raCFC6VKMHxRj9GZjjZvGkBCEZQABpZXC62ag38EiLADhAJ0lg4LmzfSEoVt8Y4DhKLBsLP+IcIJe2qpzAh8z/3GuXwdCQKv1nrfyechzbXZ5eA+3J+O82WdhVHrlVtS1N4G+Dcr1H1Wz4lJqx7YfqmIxFhFkik0hROBLF/nrYxghpX+Wg1WqHcMXFWZvYX6zlvwItmPlmLs6OkeLfbICsSeAaUywZ1VS3BK7NRkmklsTCUPUKX1ptiHWIYMLxrvWaULy/w7BYQbZ3aeyFyA0NcuveJ9DrJn+Y4uIQvhs6ve/jNdNspxD8Aq4ZlWUnlgpe3fGgG4OQAOZ5/ragu+XAqDUN21StSeziRXXAs+64TAZ5nndmO1GnUjWo5WyGnAFu4KDXNsvORLS+qrfxZSQm1nTTpxVpFPDAeJ6So7ocXbHmAiO3KY2NMTz8VllTTRHmr6Hkb3OaYcgmgO/KumWzib2WNuSAxfLTueteJB19QKGpyn4fQduHwNpOmqsnYXZC1bLygRIgMqY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5974.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(4143699003)(56012099006)(11063799006)(18002099003)(22082099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?7WcJU9D9sBF/TzS76BQeHTW5c2EhMqNUQ+rVVUIn2Ld27IScMfpsf6coi/9N?=
+ =?us-ascii?Q?JvuPM0Xcxhw3k/DHlrEjflCJjyG6S2H6zoclsoA9IusC31+EbmAzFsL1L/qx?=
+ =?us-ascii?Q?Ii/LlfPXA80JcvJNawyOCYnKsZ9cmc8YKnTtX2HyTwoVLnJpJXPazmIOd5AA?=
+ =?us-ascii?Q?Jh7TpPl7T1bUE1LfsFbbMaBe0ndj2OWNS/vDFZuNd8lODYjqFt1utt0YQk4h?=
+ =?us-ascii?Q?yZLAh7RxZGaK6hpQh/92YEfWVfaBhfNlDMjoeU04LA1q+IpEot6rnGiBh7Hq?=
+ =?us-ascii?Q?Q5r2rJyOaa8Qq760+FkvTmpzWDVqAB27YzqdabO9BAHnOiJbJb1c3Bg8w64L?=
+ =?us-ascii?Q?eKcUKKzGevoYROIAfOhgBqdutIS5Rvnk/cp6cgbCMT/VVsv+2Rn2658N+a9f?=
+ =?us-ascii?Q?Rf+MaKWPhrwrUF9H0h55lisdOdFXkzb9MlDWmoEKclvWbRPLJFD19Lkejte3?=
+ =?us-ascii?Q?m7K1Pm0hABSaaJNehkqULpaybt+JOu7FOeVJQD9ewUo5t7yWIJXc17uRVP1D?=
+ =?us-ascii?Q?iV+V5ocJCMsgdDNdWwEjvv326o2hcjZ5IJe5cTfRuJeIztRHgKLNamHs1GpK?=
+ =?us-ascii?Q?qCLbzExR/X4DwQV9tQT0+RsTvBOYvwIBufgo24aYV1n20xQ0ZYKtjY8btopr?=
+ =?us-ascii?Q?UQTKJjmy8defFYX89NzdWEfxY5lbxxemYyCfv5SsrWiNEv8WeJhe4gdUxs7k?=
+ =?us-ascii?Q?SOheaKy8HJtqbRj0UMdHg7l+7zliPyTCd+pkhCxLKTTJDJSZnA88KTqY+McP?=
+ =?us-ascii?Q?wDAPaTP4+/96M3kzXcF21vrwLoyM/1OWRR/bHc3DmTc7R9+NGIkGYp+3dHXC?=
+ =?us-ascii?Q?bjxVjKHXk6ZzUDVH8ZlgI8fc4F02LmStg8jX/p7r8wcm/FDSFCwr3BcSQx8U?=
+ =?us-ascii?Q?0z99tJVwByR7tVJEi8crvGKt8iPJPLD/s9NyaEiX+rsBiuws1Ni3JOQYAeq4?=
+ =?us-ascii?Q?/qYcGWx8BpUrSYBdqHS820YZlUgZb7JqY2halG3R51/yniaruAL/UTVnIE6D?=
+ =?us-ascii?Q?Y3MteTN530ZMymhNy8y+8bbSforgXyWpUTN3ok0BQwtyMCwO9fFbPf2r65q6?=
+ =?us-ascii?Q?qjlw+kkzfG+u0K1Gpj6XF58fhyXt1/LKSlE6gNL6PXihgob4SjiTtSXMbcbM?=
+ =?us-ascii?Q?SCSa+Zr4WsjGhCQGTIW4ULK+sw9jNPV26MRU4V0S3By7mdcxtvY8kqaS+bpa?=
+ =?us-ascii?Q?QB/GbnNm1sc6+ksW1sRSsc1OW8yWwcDoNAcPF6oENEssmbEEBlGT09eVnERh?=
+ =?us-ascii?Q?lojqzq3e3XDqvZ4X6ov3mUKimsfGRBE0V6e5Dp1zAkuMxax46+5EAHAi5WyO?=
+ =?us-ascii?Q?yU2PjX/bMhuerXdHC02TGvIeNfJYMN5jFmTB/6Dc71mBk44yekxMljvCrWfi?=
+ =?us-ascii?Q?reuw7uHgLtouGMpNPsuytvW7oxibt92Fst1TKb1HZlDzndAnqzcAsG+3eCBP?=
+ =?us-ascii?Q?Z7Y3VyB1HZOxKtSmYcFDI4siM+ttynJFrELOGS+vj+bEHjmbR+el2UX3t+E3?=
+ =?us-ascii?Q?sS2Atf19tUghdZXrSKRK+lB/gnOYtvhuK47tzyEBTDY6u6DEBmyhQwAfZWIa?=
+ =?us-ascii?Q?nvStL7isM1KzrVbyPR4xTReD05+DX4TLv6htzwpUOJgulxQebAbPquJwsN61?=
+ =?us-ascii?Q?vWqJe+z39lNrTKmGHBxBhWXHRMYmap/0B3u7ZeEeyMopToi0om1Z+3sxSj6I?=
+ =?us-ascii?Q?viYElLd46KuC84HC0BRoObe+Q09npWXxhPxVLx7AtqaxnBPGaTORjb3y5Yc0?=
+ =?us-ascii?Q?S+ixT9o6xQ=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6c746b6a-18e2-42a9-0af2-08df5b7b41cb
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5974.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 13:48:25.4281
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: +s+hai1aUlWIyrCMCXZopIszixl5trxC83cX7O3fDPB7Dp9JAwN7UdfIWcGbVB0XHbYle3vPbBykOw0Goir+AA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6444
 
-From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
+Hi Sasha,
 
-Since commit 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and
-ordering in port unregistration"), ucsi_unregister_port() holds
-con->lock while it unregisters the partner and its alternate modes.
-Unregistering the DisplayPort partner altmode ends in dp_altmode_remove(),
-which does cancel_work_sync(&dp->work).
+Thanks for the backport, but it does not build on 6.6:
 
-If dp->work is running at that point, it is waiting in
-ucsi_displayport_enter() -> ucsi_con_mutex_lock(). That helper only gives
-up when the connector reports disconnected. With a monitor still
-attached the connector stays connected, so the work spins on
-mutex_trylock()/msleep(20) forever and cancel_work_sync() never returns:
+> +	scoped_guard(srcu, &gdev->srcu) {
+> +		if (!READ_ONCE(gdev->chip))
+> +			return -ENODEV;
+> +	}
 
-  INFO: task kworker/u98:3:351 blocked for more than 368 seconds.
-  Workqueue: events_dfl_long ucsi_init_work [typec_ucsi]
-   cancel_work_sync
-   dp_altmode_remove
-   device_release_driver
-   device_del
-   typec_unregister_altmode
-   ucsi_unregister_altmodes
-   ucsi_unregister_partner
-   ucsi_unregister_port
-   ucsi_init
-   ucsi_init_work
+struct gpio_device has no srcu member there. In 6.6, call_read_locked()
+holds gdev->sem for reading while the reader waits for an event, and
+gpiochip_remove() takes it for writing: the same hang in a different
+form. 6.1 has the same code.
 
-The altmode work itself does not show up in the hung task report
-because the trylock/msleep loop keeps scheduling.
+With gdev->sem in place of SRCU, your patch should be all that 6.6
+needs: the unregister notifier already wakes the readers once
+gdev->chip is NULL. 6.1 lacks that notifier, so there the readers also
+need a wake-up.
 
-This is hit when ucsi_init() fails after the ports were registered (for
-example on a PPM command timeout) with a DP sink connected. The stuck
-worker also holds the device lock, so a later poweroff hangs in
-device_shutdown().
+I can send both, but with the holidays only in a couple of weeks.
+Would you rather carry it? If not, please drop this backport for now.
 
-Clear the cached UCSI_CONSTAT_CONNECTED bit in ucsi_unregister_port()
-before tearing down the partner, so ucsi_con_mutex_lock() sees the
-connector as disconnected, the altmode work bails out and
-cancel_work_sync() can complete. ucsi_con_mutex_lock() reads the bit
-without holding con->lock, so use test_bit() there to pair with the
-atomic clear_bit().
-
-UCSI_DECLARE_BITFIELD() expands to an unparenthesized compound literal
-whose initializer contains commas, so its .offset cannot be passed as
-an argument to test_bit() or to clear_bit() on architectures where that
-is a macro. Wrap the expansion in parentheses.
-
-Fixes: 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and ordering in port unregistration")
-Suggested-by: Andrei Kuchynski <akuchynski@chromium.org>
-Cc: stable@vger.kernel.org
-Reviewed-by: Andrei Kuchynski <akuchynski@chromium.org>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
----
-v5: Parenthesize the UCSI_DECLARE_BITFIELD() expansion; v4 failed to
-    build because the compound literal's commas split the test_bit()
-    and clear_bit() macro arguments (reported by Sashiko AI review).
-    Kept the Reviewed-by tags from Andrei (v3) and Heikki (v4); the
-    only change is this mechanical build fix.
-v4: Use test_bit() instead of UCSI_CONSTAT() in ucsi_con_mutex_lock()
-    to pair with the atomic clear_bit() and avoid a KCSAN data race,
-    as suggested by Heikki Krogerus.
-    Carried Andrei's Reviewed-by from v3; the change is limited to
-    the reader side of the same approach.
-v3: Removed the comment from the code, since the commit message is detailed enough.
-v2: Drop the new 'unregistering' flag; clear the cached
-    UCSI_CONSTAT_CONNECTED bit in ucsi_unregister_port() instead,
-    as suggested by Andrei Kuchynski.
----
- drivers/usb/typec/ucsi/ucsi.c | 3 ++-
- drivers/usb/typec/ucsi/ucsi.h | 4 ++--
- 2 files changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index e117bd7a1e61..a5532ea87922 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -2031,6 +2031,7 @@ static void ucsi_unregister_port(struct ucsi_connector *con)
- 
- 	if (con->wq) {
- 		mutex_lock(&con->lock);
-+		clear_bit(UCSI_CONSTAT_CONNECTED.offset, con->status);
- 		ucsi_unregister_partner(con);
- 		/*
- 		 * queue delayed items immediately so they can execute
-@@ -2358,7 +2359,7 @@ bool ucsi_con_mutex_lock(struct ucsi_connector *con)
- 
- 	while (connected && !mutex_locked) {
- 		mutex_locked = mutex_trylock(&con->lock) != 0;
--		connected = UCSI_CONSTAT(con, CONNECTED);
-+		connected = test_bit(UCSI_CONSTAT_CONNECTED.offset, con->status);
- 		if (connected && !mutex_locked)
- 			msleep(20);
- 	}
-diff --git a/drivers/usb/typec/ucsi/ucsi.h b/drivers/usb/typec/ucsi/ucsi.h
-index 7dfebe17558b..15b5aea6edd3 100644
---- a/drivers/usb/typec/ucsi/ucsi.h
-+++ b/drivers/usb/typec/ucsi/ucsi.h
-@@ -414,11 +414,11 @@ struct ucsi_cable_property {
- 	  UCSI_DECLARE_BITFIELD(UCSI_VERSION_3_0, (_offset_), (_size_))
- 
- #define UCSI_DECLARE_BITFIELD(_ver_, _offset_, _size_)			\
--(struct ucsi_bitfield) {						\
-+((struct ucsi_bitfield) {						\
- 	.version = _ver_,						\
- 	.offset = _offset_,						\
- 	.size = _size_,							\
--}
-+})
- 
- struct ucsi_bitfield {
- 	const u16 version;
--- 
-2.53.0
-
+Thanks,
+Adrian
