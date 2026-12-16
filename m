@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451645;
-	b=gJIZ8NeNzeYnol7FbhaZvOPZ4cPnMhDgvvl2U5UV9cDFhBmCO0zx+uxBPdNMZWKH8GP2
-	 C/l13BNIXresj2qft79i3UIFcUvEy7uwknuNEOLQhaCDxAahhnq+/EMCeWO7yoti1opFb
-	 xhM0T3IZCOc1tFmEs8VIEcJhhYZbVqg8w4VtV87VGUgcWvq0+wkD6VhymEyW+uFn6jfEg
-	 qF6lYZqf4hd8ZG/6SQzvifu1Ls+GOfQdrQdtnkOfEc5GX7BVYVErEES0hXj+IYLEN6VTK
-	 /yRlU7NTeAHZvhaOzipjADhUEyMN2axumE0f7AWMn8yAtFBhFTT54E/L4hA9MAN9HSg==
+	t=1797451676;
+	b=PLr+3+nUuIPHNir/oWn0596LfrqIloW8CAJ0iXLWoYHeRvlgI949deVFPF40jxGVgynB
+	 orl8XLMOtDR+URC0WlsVHlmIwjja2mpBAoiQX28aiAuY3HeBg8AsaoEYOQWVaWTHspDnb
+	 Hd4LkDEyd+A7f1OJWV70flkKtGdta/uFmLY0PImdsPIdx/6kuuNqZDnAsG2QyLcQ41Q+L
+	 +dnvV9mApb7CwF5oHXTGB/yQ3hFvF1vfR7Gur8CL7JbUFMaveRPKRHzGsFoooxI/tKBun
+	 uKrvgEkpG5WLeernHHA+ij7H7OHMgEKVMl8WQgMGSwzF0VpLZI3NOoPKjJ6bU+rDF5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451645;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451676;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6RJrg+Dwsa18md8lyanCsQiN8NYjzvS79Bmb5vndJEs=;
-	b=wN0R+ZmUTCGmTbVddBML07mCvAE4bEP4+/DfmnXj5fjQWQz4AgpfsIKAQfvml00Hxoo2
-	 OsABpLNQy9E2Efjpzn4JZfFTY6rK5mI61hxljQWELb/LojKVSCFt67M1uEBKjW4I63JrO
-	 PFMDQ9B8L2t1JGoDxla2abJwtwlXa8Zu2bCB/kyj6RJAy6YBuP6Jd0wEWhJDtvu3ybRVj
-	 hmnFsr7INnluzg1ktr3cu7cjjtSoLtJW9RU0ONgxLW6iz5QpmT5ngnle1pOYYhA5GDCOA
-	 Xw6UO8IZTGr+oQO+75jXBHuuvCggKWW67fjmLK68BoOADenSYoDt2LfZavBpduYFGOA==
+	bh=rNSl27cPQflB7uI5TYJFgkuWqF64NlJggUMniQYY59Y=;
+	b=AkZwjlC2FrKhScTtDnAFkncqKqSLsCX8o4S+UttaZePOt9qR0l2WQ44WvjqIZ8fSbhs9
+	 BWG3WKn+Fq2AlPVKvzBWSWMRhacmAOLMg7KQ3Rwewl5jujNtudYaxB1qtkCUN2nngViRH
+	 5zX7+h8pZFoXFGjomTCzWoIKdCSTQAHxU6KKOwAfCTW230NNLXVkyEyLsQHCGcu0t2e1W
+	 NVq9kNEU+R4JO8g6IDrJ35WvaMD5cO4Gi+ucaY4oz+xy8xDjM1jKPUtfqB1Tlpfve1Wvs
+	 GdRXCHWZbw4awVy6JWeGVjPAUAng7BE8MKonHSG1Qop1tNsN5AWhxBWhAfTjPYNmOlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V78zfWl1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N00860aT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1760606A6B8;
-	Wed, 16 Dec 2026 20:07:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E85606A681;
+	Wed, 16 Dec 2026 20:07:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V78zfWl1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9604F1F00936;
-	Wed, 16 Dec 2026 20:07:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N00860aT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 182E61F00936;
+	Wed, 16 Dec 2026 20:07:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451644;
-	bh=6RJrg+Dwsa18md8lyanCsQiN8NYjzvS79Bmb5vndJEs=;
+	s=k20260515; t=1797451675;
+	bh=rNSl27cPQflB7uI5TYJFgkuWqF64NlJggUMniQYY59Y=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=V78zfWl1pmagAXBXCXpq7mhzkMKqXICKAnTm4zNjKfQBtq3QSUcpvanqaBXL1PHMF
-	 d/hp1NcySU66g6ySIJKiFT6LMRhtoq+I6u2mGuOXcqIK93TBap+t1POaAqspbtA4MQ
-	 h1YcaskQ3rz1q4juNqaB6wtNjZpdaLExKRO1B0SQl9PHN+jGxJCgwbPnIQgAxhcVex
-	 +QI0pj7PDogEdEEycsfrxezo5ejSXHuqION54lNI//4N2GpryvXf3hCK1FZs+RfHiW
-	 cwDXAj6lbJoS+sk6N+KAJZD8ExAd1zYj4i+WHpIs0x0APCm9RkUqwRqN5NC5TGHN/r
-	 YF26S9UHd04Wg==
+	b=N00860aTvhE0h93QId1ooNUN/TzCuN98rgGY988KnHeDcmAeiXcgzpTEoBPm3GK+s
+	 AeqJecRusUdiib88qI9LTdZvyNKr1Im+/hEfBmYcQL0XdABkseGNAXYUHfH0mNsj8p
+	 4CiJCiVrKTGPZOGusLq6io26BZPlmbUDU6FxwOzNqunXRzo7/GmqGlIknj2D9llpjr
+	 h7iBoxG/ja6C02Xuj+G0PFmFZoMdpitwZT/Sdhzw2Fv3kMHp5cMxVb2b9QLzffbz1u
+	 nP2RL8BhWpKdOW+qrX2bwXCzPSlOCEoevoTyrX8wDGgjD3zpy8wGY+87bOt0nuYii2
+	 aD4+e2iVsX+5g==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:16 +0100
-Subject: [PATCH 16/28] mm/huge_memory: read i_size after unmap in file
- splits
+Date: Wed, 16 Dec 2026 21:03:18 +0100
+Subject: [PATCH 18/28] mm/shmem: don't pin inodes in the huge shrinker
+ without __GFP_FS
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-16-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-18-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -97,107 +97,124 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  "David Hildenbrand (Arm)" <david@kernel.org>, 
  Chris Mason <mason@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3393; i=david@kernel.org;
- h=from:subject:message-id; bh=lMLoWxb3mgq7r1ih9SqgOqYR0Zc49mcdOddB6kye6tM=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jUwcU+cdH5yjsrzLV2Tv4Yzd0kp7forv/ao2e+i8
- z62qnpSHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEykhIvhv5dDceziXTxnGYR2
- TxI9/Hbm8WMRxn5HahauUNJ88CFVrI2R4erFs0s+/HbglT9zK9LiyOudH9VS/nM5X2f/NKsoYlu
- LOjsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4340; i=david@kernel.org;
+ h=from:subject:message-id; bh=3f5KUZ1LSE/pwLcaWLmnKhT1F+DpyqPgcmCmYSWwmJ4=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jXm/kw7IMK+xj7pxZf3D6+o5V75P8nw91/VaXZLY
+ 62ORP7g7yhlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAiu8sYGZ7kdMSfqDg5Sf7O
+ PoPJJcfPf9v1//7zvTL3ElewdjoLn1ZnZOiNZP3W269+56THjmnNftm5xh21vkcYeqa2aMRvK16
+ rzQkA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-From: Chris Mason <mason@kernel.org>
+shmem_alloc_and_add_folio() unconditionally calls
+shmem_unused_huge_shrink() when running out of space to split large folios
+beyond i_size.
 
-When splitting a large file folio, __folio_freeze_split_file() drops the
-new folios beyond EOF from the page cache. As i_size_read() cannot nest
-inside the i_pages lock on 32-bit, it reads i_size early, before
-unmapping the folio, relying on the folio lock to serialize against
-truncation.
+However, as it doesn't check for __GFP_FS, shmem_unused_huge_shrink() might
+drop the last reference to an inode. Eviction then waits for swapoff (or,
+since commit 8f59173b5ca3 ("mm/shmem: hold off eviction in
+shmem_writeout()"), writeout) of that inode, which might in turn wait for
+us.
 
-However, i_size can grow without the folio lock, and shmem maps large
-folios across EOF. Consequently, a task can grow a shmem file through
-ftruncate() and store beyond the old EOF through an existing mapping, or
-through a GUP pin, while we are splitting the folio. We then drop the
-written pages based on the stale i_size, losing data.
+For example, the loop worker of a tmpfs-backed loop device used for swap
+can trigger this.
 
-Let's fix it by reading i_size only after unmapping the folio and making
-sure that nobody else holds a reference, so nobody can write to the folio
-anymore. For that, we now freeze the folio before taking the i_pages lock,
-like we already do for anon folios.
+Let's fix it by not grabbing temporary inode references without
+__GFP_FS, like we already do when eviction is disallowed. To have that
+check next to where we grab the reference, forward the gfp mask to
+shmem_unused_huge_shrink().
 
-This has low urgency, as it is hard to trigger in practice. But do CC
-stable as we can lose data.
+Without __GFP_FS, we therefore no longer split large folios beyond i_size
+when running out of space. That only affects unusual setups, such as
+tmpfs-backed loop devices or NFS localio, or writers in NOFS/NOIO
+contexts.
 
-Fixes: 006d3ff27e88 ("mm/huge_memory: fix lockdep complaint on 32-bit i_size_read()")
+Maybe in the future we can just avoid the temporary inode reference?
+That would clean all that up.
+
+This has low urgency, as it requires an unusual setup, and we were not
+able to reproduce it. Still, CC stable.
+
+Fixes: af53d3e9e040 ("mm: swapoff: shmem_unuse() stop eviction without igrab()")
+Reported-by: Chris Mason <mason@kernel.org>
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: simplify comments and description ]
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/huge_memory.c | 38 +++++++++++++++++++++++---------------
- 1 file changed, 23 insertions(+), 15 deletions(-)
+ mm/shmem.c | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 49660d86b7df2..cd79003e8e7b8 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -4340,33 +4340,41 @@ static int __folio_freeze_split_file(struct folio *folio,
- 	/* Currently device private folios can only back anonymous memory. */
- 	VM_WARN_ON_ONCE_FOLIO(folio_is_device_private(folio), folio);
+diff --git a/mm/shmem.c b/mm/shmem.c
+index 52d061d054562..44311de947be5 100644
+--- a/mm/shmem.c
++++ b/mm/shmem.c
+@@ -864,6 +864,7 @@ static void shmem_unused_huge_del(struct inode *inode)
+ struct shmem_unused_huge_scan {
+ 	struct list_head list;
+ 	struct shrink_control *sc;
++	gfp_t gfp;
+ };
  
-+	ret = unmap_folio(folio);
-+	if (ret)
-+		goto fail_mmap_unlock;
-+
-+	/*
-+	 * Page cache lookups spin on a frozen folio, so we must not get
-+	 * preempted while the folio is frozen. Disable IRQs, which the
-+	 * i_pages lock below keeps disabled until we unfreeze the folio.
-+	 */
-+	local_irq_disable();
-+
-+	if (!folio_ref_freeze(folio, old_nr_pages + 1)) {
-+		local_irq_enable();
-+		ret = -EAGAIN;
-+		goto fail_mmap_unlock;
-+	}
-+
- 	/*
--	 * The loop below may need to trim off pages beyond
--	 * EOF: but on 32-bit, i_size_read() takes an irq-unsafe
--	 * seqlock, which cannot be nested inside the page tree lock.
--	 * So note end now: i_size itself may be changed at any moment,
--	 * but folio lock is good enough to serialize the trimming.
-+	 * Read i_size only once nobody can write to the folio anymore, as
-+	 * i_size can grow without the folio lock (e.g., shmem). On 32-bit,
-+	 * i_size_read() cannot nest inside the i_pages lock, so read it
-+	 * before taking the i_pages lock.
- 	 */
- 	end = DIV_ROUND_UP(i_size_read(mapping->host), PAGE_SIZE);
- 	if (shmem_mapping(mapping))
- 		end = shmem_fallocend(mapping->host, end);
- 
--	ret = unmap_folio(folio);
--	if (ret)
--		goto fail_mmap_unlock;
--
--	xas_lock_irq(&xas);
-+	xas_lock(&xas);
+ static enum lru_status shmem_unused_huge_isolate(struct list_head *item,
+@@ -885,11 +886,11 @@ static enum lru_status shmem_unused_huge_isolate(struct list_head *item,
+ 		return LRU_SKIP;
  
  	/*
- 	 * Check if the folio is present in page cache.
- 	 * We assume all tail are present too, if folio is there.
+-	 * Do not grab temporary inode references if eviction is disallowed, as
+-	 * we might later put the last remaining one and deadlock (e.g.,
+-	 * swapoff).
++	 * Do not grab temporary inode references if we might not be able to
++	 * put the last remaining one: without __GFP_FS, or if eviction is
++	 * disallowed (e.g., swapoff).
  	 */
- 	if (xas_load(&xas) != folio) {
--		ret = -EAGAIN;
--		goto fail;
--	}
--
--	if (!folio_ref_freeze(folio, old_nr_pages + 1)) {
-+		folio_ref_unfreeze(folio, old_nr_pages + 1);
- 		ret = -EAGAIN;
- 		goto fail;
+-	if (atomic_read(&info->stop_eviction)) {
++	if (!(scan->gfp & __GFP_FS) || atomic_read(&info->stop_eviction)) {
+ 		spin_unlock(&info->lock);
+ 		return LRU_SKIP;
  	}
+@@ -991,7 +992,7 @@ static void shmem_unused_huge_requeue(struct inode *inode, struct folio *folio)
+ }
+ 
+ static unsigned long shmem_unused_huge_shrink(struct shmem_sb_info *sbinfo,
+-		struct shrink_control *sc, unsigned long nr_to_free)
++		struct shrink_control *sc, unsigned long nr_to_free, gfp_t gfp)
+ {
+ 	struct shmem_unused_huge_scan scan;
+ 	struct inode *inode;
+@@ -1002,6 +1003,7 @@ static unsigned long shmem_unused_huge_shrink(struct shmem_sb_info *sbinfo,
+ 
+ 	INIT_LIST_HEAD(&scan.list);
+ 	scan.sc = sc;
++	scan.gfp = current_gfp_context(gfp);
+ 	if (sc)
+ 		list_lru_shrink_walk(&sbinfo->shrinklist, sc,
+ 				     shmem_unused_huge_isolate, &scan);
+@@ -1088,7 +1090,7 @@ static long shmem_unused_huge_scan(struct super_block *sb,
+ 	if (!list_lru_shrink_count(&sbinfo->shrinklist, sc))
+ 		return SHRINK_STOP;
+ 
+-	return shmem_unused_huge_shrink(sbinfo, sc, 0);
++	return shmem_unused_huge_shrink(sbinfo, sc, 0, sc->gfp_mask);
+ }
+ 
+ static long shmem_unused_huge_count(struct super_block *sb,
+@@ -1112,7 +1114,7 @@ static void shmem_unused_huge_del(struct inode *inode)
+ }
+ 
+ static unsigned long shmem_unused_huge_shrink(struct shmem_sb_info *sbinfo,
+-		struct shrink_control *sc, unsigned long nr_to_free)
++		struct shrink_control *sc, unsigned long nr_to_free, gfp_t gfp)
+ {
+ 	return 0;
+ }
+@@ -2334,7 +2336,7 @@ static struct folio *shmem_alloc_and_add_folio(struct vm_fault *vmf,
+ 		 * Try to reclaim some space by splitting a few
+ 		 * large folios beyond i_size on the filesystem.
+ 		 */
+-		shmem_unused_huge_shrink(sbinfo, NULL, pages);
++		shmem_unused_huge_shrink(sbinfo, NULL, pages, gfp);
+ 		/*
+ 		 * And do a shmem_recalc_inode() to account for freed pages:
+ 		 * except our folio is there in cache, so not quite balanced.
 
 -- 
 2.56.1
