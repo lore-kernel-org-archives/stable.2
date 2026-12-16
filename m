@@ -1,47 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445731;
-	b=CRlpwgVGe4gIhIgc1vZJKYTa+9aXWSEhg6KiAia0Lub4Js9xz8iPpgZSF97wS/4yx1cE
-	 VlZNTNZ6csfR3oUypCGOtGl6FN9hlg0NYALphMNwl1Bgw7ECRKGiLGUxFhp1/OW0JsWOh
-	 CD01UD1ATycQKlDjv+pw4meDBt/qmtpynaipmRBkcSZmLbhSqvJjz2lX9BFuHtYLeMbJG
-	 6rGw1EdZf5xRsFYzM+Rt9MaReeGUZsa32mnJ2SHQlNmZ7zS/lJagMbF+SC/9j4LYXNxIF
-	 2/W8hgNPpjV5ohDesbQoyRHfzVDdp/6RF5A1kSvoxpSZcZIUNppz2pExNHavm/GRZbw==
+	t=1797445793;
+	b=WvXIo0PLczIT75T2liI/eoR/CGbvRI6xkqwuggcTdLrLzaTE49dM39qzKjGDeh8bUhMe
+	 gdXRIR/HreF5Sd+nPYgH48P0I9uQCl7Ye+ij5akXWcMfJwVm0jObk/hrzZI7M0CiDcF+q
+	 0eQnTNC7YZs+YYKihPrbyqdfMRar1Dx7474MDbDzdlRUZ9rSWj/sl5XzpJscmJMwXaNJN
+	 +dflw+mF2sM4mML0TV7bg188F8IdRvHMEp02Nr2cTeSMUGM0W6zWDmewBlgYSUmUC+mNI
+	 AViXwKabD9NHd42fKRDqSQoHfmHDG6sfsoE8wZdYaeBjRneesDo5iwTQRGRQ9+z4Uow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445731;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/fSEnmRoWE6twJtY7TgqyaR2llcAiXiEeQn+ApuHKII=;
-	b=ALB7AiI/FgKM0iV5pHplol2gLCcJPt2aXmxLkZ2u0oxWKwWBCKuboMo/bctsYX72lLRQ
-	 Jgx+Y282f6WaNO1yUiOPoRtzEQVGRlHnoMQjFNu4A33CpR+/RugJnuF0FoWs6FV8fEwIp
-	 8CqXT4WOgGvu39NUNE1OgbBIDqv8v9jQL7sHXvQXSikXIz1NGTLwVW2GTMcRXPlJlqwXX
-	 WjfmydYs2sb11yceBVl3oalNm80sWCoaO8YHruSg5++rkTruDI9ardFfVODjtL9ED/+3I
-	 aSmo6Z5/AtDKEQt9atS9Rj9g95uZvZH0QF/6hg0BsvZm3U24g3Bh2WNRCoggvuKA3zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445793;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=a0/hdqnW9PPK89zi8uTEzUpy5DaG6zd85GYKdUQgrVw=;
+	b=lA2amgXonNxPMEa8uew55sDnjVXVlUgChQ2sG8wiUDcCkzc15vDJkg0mTKxSPeHOLGdE
+	 ogUxJOkiYwJZcOsLcmX2F+05HYgctKQHBdx3o1pK07Hy9+EPQqURML4HVGHqlcC2Yd30x
+	 B+p4ZTE3ns7zbEFh2ndaTqzcVl+CWjcW+QiCgWucEn1UpCfgk8iey8wJABTNy5Q68FTmx
+	 ipyF4MQtCp6xu2J5kqlGOSAa68BNlnsNVbRx+PvhYsMriGqcPANbJ4SKS2iH8v3SfvDzs
+	 9vWYWVOHWzMJSKp1EjeDwvlwkb2biDDNiKFQZlcTFgiWj1tnUph54tCS6/TLo60wjSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OF9WwmDB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pk4WFRqt;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D396606A321
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 18:28:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A56B1606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 18:29:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A56B1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OF9WwmDB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D5071F01565;
-	Wed, 16 Dec 2026 18:28:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445731;
-	bh=/fSEnmRoWE6twJtY7TgqyaR2llcAiXiEeQn+ApuHKII=;
-	h=Subject:To:Cc:From:Date;
-	b=OF9WwmDBTyYwg8LREqzMMO4b20VkiFEaUKHygY140Z7ewj5Caq34m4Affe9kQJY6X
-	 6wQiIV+BlRsF7RCtvNnhwqxWSDjqKZJnM1hz1eqWojV+ddq4cNHvNv5/jopd6IE4gw
-	 xOxVSZ+Ka0A1F3EyZ9K5W7x6bZwgrCtxMXBkl9so=
-Subject: FAILED: patch "[PATCH] s390/pci: Fix use-after-free race in zpci floating interrupt" failed to apply to 6.18-stable tree
-To: ts@linux.ibm.com,hca@linux.ibm.com,schnelle@linux.ibm.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 16:46:37 +0100
-Message-ID: <2026121637-skier-glacial-e351@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pk4WFRqt
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-389abda70cbso3722308eec.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:29:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797445792; x=1798050592; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=a0/hdqnW9PPK89zi8uTEzUpy5DaG6zd85GYKdUQgrVw=;
+        b=Pk4WFRqtzHWLG6M8GPhPMGwhXIDVpFrUCa4N0NHRPGT6idUpro9ewHQe2w5p3T8zD8
+         mrkPMN+xkQnbE3dhR9CBQ6x+3Zoip48Nj/YhzO5MCg4dLpkVQURDlvh/DoO/4v1l49lI
+         w8wTat2yn6GtMN7KrmwwljRdlEJaUM1X4rcWMdtlV5ANqDphU6siy1ooiAdRBSs0RQgu
+         4dIjTkuyRpXU1fpj62qW6aPlAqRX9MVhdbN21ijiSJF1xSG+c1TkGaa4Lmh3JmfRc77i
+         Diq+/AVoVU3V3p08TJc9F/QP897QTbFQA3JwaDmsaIkdBXLIwNbbEsFt37hqj5AjtD6G
+         fRMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797445792; x=1798050592;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=a0/hdqnW9PPK89zi8uTEzUpy5DaG6zd85GYKdUQgrVw=;
+        b=NOupG3GE6s1QBA5hlGr5vUT7TbOsLE/WqAN0KpZ58AHCtmtVbrZ0Orh9KQyuhUEPFR
+         cyobwBEfLmjvboIRwIsMMQFRStNEso/AnDQ7V2dxtNAp7DHQo6GJzv4sOIEuwNG2Sp/8
+         1BaAFF444hVbVWWJSnm0stzeP8v81iiKnzuVEfQHQFj9qH13itByjUkFRd4RCgM5cuE5
+         T/xc+dsoqgFaGN3PM1XFA59SXpEXlUiVIt7o7jnUybw81lgBSz/8pTUYZqLFUz8bVffH
+         T61xGya8PSolPN8rr3shNHs/dFwTVB/7qvqx8q5hZ3EMn65axhed2gJkW6PLCD7c3byl
+         hbyw==
+X-Forwarded-Encrypted: i=1; AL+hErE5+Ywc+pD4FcjkSS/9mW14FmVBNvR6pp031OPmo6goMPrviX4l6Pr9irpnsY2VvEJ+3vjx0xQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHCYWXkwN+FhLDnRt/LGyPwU71K+h+YH7czfIX75yW61f2xyibR
+	oFFJly3v9GPzrxNggz03A0VakO4b+KH3dPQ7Vy2+Rj96+2up7c5K2Fz9
+X-Gm-Gg: AZFdTZf4/uPeGtxJO3hy9E1iT3dH2ZD8exT6wNk4dBVwF9XZpNKJM/FdkRW5QeapO5Y
+	WjA+qRORLbcEdl/mXxv6y3S9f+/crR0vUHKeaBVfw5zs/nslRsmAmzc+3SzeMMqZZS7qQEK51Nj
+	SGNVQQlcUMn3nrOg2nQKUqayoUhKiQEs6IE5QHD+9+u038h8/D/qIBgZVBqZErDMy/sOUdV/owp
+	pjWECobXyx95IZkwqjbHS7uOoyRugNLRvRBtlWsmvB6O0z+d+Pc7gYaC2mwEymr0mRL8oeR+Jc+
+	3njEdK1i/5lOOHra67lD315g+XHN667LG+EwwLmOl3F7r5JarCiSrKtPq0HGYOjS/lHqROCXhCc
+	g+3s5NLBGtiEDFIdFBO6e6/BVmgJ7nAu0qX2+hgZFvkeiffdpYp5GZZNPgVkEtoOw08/vI1w7YS
+	N9CxMdQnSEoo7sZue76bxcN85FxH9OqmjhGLE2bUx99RGcZps5OerE2YUsRQdCeW9299bZ1T1mQ
+	7k8tN/E1peSBIYo72nmRdSUlEes025wXDat+vUgAi6VNsGCgrKrJRx/hNS2iP9MtNbtJINXuF0X
+	4dIq7kbBx8wAfTQbk0LVyIW1bhHYUHk85N2u5RmnplpE7LXNcF3l0fSFCECNZbrLOqyiyA+Qbng
+	LjusAPePOf5mHYw==
+X-Received: by 2002:a05:7300:5b95:b0:386:cffd:bda6 with SMTP id 5a478bee46e88-38a53f8f604mr5068190eec.5.1797445791570;
+        Wed, 16 Dec 2026 10:29:51 -0800 (PST)
+Received: from ?IPV6:2620:10d:c085:21e8::1450? ([2620:10d:c090:400::4:678c])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb30dsm13449576eec.5.2026.12.16.10.29.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 10:29:51 -0800 (PST)
+Message-ID: <036776cb-f491-4031-b82f-defab28b8465@gmail.com>
+Date: Wed, 16 Dec 2026 10:29:49 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,217 +93,88 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
-
-
-The patch below does not apply to the 6.18-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
-
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
-git checkout FETCH_HEAD
-git cherry-pick -x 422d75ad5bc96b8eb9cb3cfd9d68fc685a0a9b75
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121637-skier-glacial-e351@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
-
-Possible dependencies:
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: shaper: reset the node leaves count when
+ deleting a node shaper
+To: Chenguang Zhao <chenguang.zhao@linux.dev>, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org
+Cc: hmohsin@meta.com, p@1g4.org, jiri@resnulli.us, netdev@vger.kernel.org,
+ Chenguang Zhao <zhaochenguang@kylinos.cn>, stable@vger.kernel.org
+References: <20261216123516.2392578-1-chenguang.zhao@linux.dev>
+Content-Language: en-US
+From: Mohsin Bashir <mohsin.bashr@gmail.com>
+In-Reply-To: <20261216123516.2392578-1-chenguang.zhao@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
 
-thanks,
+On 12/16/26 4:35 AM, Chenguang Zhao wrote:
+> From: Chenguang Zhao <zhaochenguang@kylinos.cn>
+> 
+> Deleting a node shaper re-parents its children before calling the
+> driver's delete op, but nothing on that path updates the node's
+> leaves count. If the delete then fails, the node is left behind
+> childless with a stale count. Later set and group operations start
+> from the stored shaper and keep the stale count alive, so the usual
+> leaves cleanup never reclaims the node, and deleting it again sends
+> the driver a group() call with no leaves.
+> 
+> Zero the count once the children have been re-parented, so the
+> leftover node stays consistent with its empty children list, as the
+> recursive parent cleanup in __net_shaper_delete() already does.
+> 
+> Fixes: bf230c497d31 ("net-shapers: implement delete support for NODE scope shaper")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chenguang Zhao <zhaochenguang@kylinos.cn>
+> ---
+> 
+> This issue was caught by the Sashiko AI review while it was looking
+> at my netdevsim patch. That patch still needs another spin to address
+> a few remaining comments, so I'm sending this core fix to net first,
+> on its own.
+> 
+>    https://lore.kernel.org/all/20261207082349.1017115-1-chenguang.zhao@linux.dev/
+>    https://lore.kernel.org/all/179686951767.3148.9460371893455684572@kernel.org/
+> 
+>   net/shaper/shaper.c | 2 ++
+>   1 file changed, 2 insertions(+)
+> 
+> diff --git a/net/shaper/shaper.c b/net/shaper/shaper.c
+> index b65b356da16b..2da838d4a4b9 100644
+> --- a/net/shaper/shaper.c
+> +++ b/net/shaper/shaper.c
+> @@ -1229,6 +1229,8 @@ int net_shaper_nl_delete_doit(struct sk_buff *skb, struct genl_info *info)
+>   		ret = net_shaper_pre_del_node(binding, shaper, info->extack);
+>   		if (ret)
+>   			return ret;
+> +
+> +		shaper->leaves = 0;
 
-greg k-h
+Hi Chenguang,
 
------------------- original commit in Linus's tree ------------------
+Thanks for taking a look. AFAIU, the fix for this issue is not as simple 
+as clearing the counter.
 
-From 422d75ad5bc96b8eb9cb3cfd9d68fc685a0a9b75 Mon Sep 17 00:00:00 2001
-From: Tobias Schumacher <ts@linux.ibm.com>
-Date: Fri, 9 Oct 2026 08:15:51 +0200
-Subject: [PATCH] s390/pci: Fix use-after-free race in zpci floating interrupt
- cleanup
+On the delete path, the core first moves the children of the target node 
+to its parent by issuing a group() operation, and only after that asks 
+the driver to delete the node. So if the driver's delete() fails, the 
+children have already been moved and the node is still left around. Your 
+change fixes the stale leaves count in the core, but the operation is 
+still only partially completed from userspace's point of view (userspace 
+gets an error, while the hierarchy has already changed).
 
-zpci_clear_irq() stops the adapter from raising new interrupts for the
-function, but a zpci_floating_irq_handler() already running on another CPU
-can still be scanning zdev->aibv when zpci_msi_teardown_floating() releases
-it.
+For the device state, assuming the driver's group() succeeded, the 
+device should also have the children moved to the parent and the node 
+still present. So clearing leaves makes the leftover core node match 
+that state better, but it does not address the larger problem that the 
+failed delete already committed the reparenting.
 
-Clear the zpci_ibv[] entry so no further handler picks the vector up, then
-wait for a grace period before releasing it. The handler runs inside the
-rcu_read_lock() section that do_airq_interrupt() holds across
-airq->handler(), so synchronize_rcu() drains any handler still in flight.
-Release the vector and free the summary bit only after the grace period, so
-neither can be reused while a reader still holds the old pointer.
+I am also not sure how likely this is without a driver bug or some prior 
+core/driver state mismatch. It is not obvious to me that the node delete 
+can fail after the reparenting has already succeeded.
 
-zpci_ibv served both delivery modes, indexed by function under
-FLOATING and by cpu under DIRECTED. Only the floating vectors are
-published to and torn down under the interrupt handler, so split the
-directed vectors out into zpci_dibv and annotate zpci_ibv __rcu, which
-lets sparse check the accessors above.
-
-Fixes: f770950a4709 ("s390/pci: Migrate s390 IRQ logic to IRQ domain API")
-Cc: stable@vger.kernel.org
-Signed-off-by: Tobias Schumacher <ts@linux.ibm.com>
-Reviewed-by: Niklas Schnelle <schnelle@linux.ibm.com>
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-
-diff --git a/arch/s390/pci/pci_irq.c b/arch/s390/pci/pci_irq.c
-index d5763c5feb09..c5fabad38139 100644
---- a/arch/s390/pci/pci_irq.c
-+++ b/arch/s390/pci/pci_irq.c
-@@ -22,12 +22,11 @@ static enum {FLOATING, DIRECTED} irq_delivery;
-  */
- static struct airq_iv *zpci_sbv;
- 
--/*
-- * interrupt bit vectors
-- * FLOATING - interrupt bit vector per function
-- * DIRECTED - interrupt bit vector per cpu
-- */
--static struct airq_iv **zpci_ibv;
-+/* FLOATING - interrupt bit vector per function */
-+static struct airq_iv __rcu **zpci_ibv;
-+
-+/* DIRECTED - interrupt bit vector per cpu */
-+static struct airq_iv **zpci_dibv;
- 
- /* Modify PCI: Register floating adapter interruptions */
- static int zpci_set_airq(struct zpci_dev *zdev)
-@@ -169,7 +168,7 @@ static struct irq_chip zpci_irq_chip = {
- 
- static void zpci_handle_cpu_local_irq(bool rescan)
- {
--	struct airq_iv *dibv = zpci_ibv[smp_processor_id()];
-+	struct airq_iv *dibv = zpci_dibv[smp_processor_id()];
- 	union zpci_sic_iib iib = {{0}};
- 	struct irq_domain *msi_domain;
- 	irq_hw_number_t hwirq;
-@@ -279,7 +278,9 @@ static void zpci_floating_irq_handler(struct airq_struct *airq,
- 		}
- 
- 		/* Scan the adapter interrupt vector for this device. */
--		aibv = zpci_ibv[si];
-+		aibv = rcu_dereference(zpci_ibv[si]);
-+		if (!aibv)
-+			continue;
- 		for (ai = 0;;) {
- 			ai = airq_iv_scan(aibv, ai, airq_iv_end(aibv));
- 			if (ai == -1UL)
-@@ -299,7 +300,7 @@ static int __alloc_airq(struct zpci_dev *zdev, int msi_vecs,
- {
- 	if (irq_delivery == DIRECTED) {
- 		/* Allocate cpu vector bits */
--		*bit = airq_iv_alloc(zpci_ibv[0], msi_vecs);
-+		*bit = airq_iv_alloc(zpci_dibv[0], msi_vecs);
- 		if (*bit == -1UL)
- 			return -EIO;
- 	} else {
-@@ -320,7 +321,7 @@ static int __alloc_airq(struct zpci_dev *zdev, int msi_vecs,
- 		}
- 
- 		/* Wire up shortcut pointer */
--		zpci_ibv[*bit] = zdev->aibv;
-+		rcu_assign_pointer(zpci_ibv[*bit], zdev->aibv);
- 		/* Each function has its own interrupt vector */
- 		*bit = 0;
- 	}
-@@ -342,13 +343,16 @@ static struct airq_struct zpci_airq = {
- 
- static void zpci_msi_teardown_directed(struct zpci_dev *zdev)
- {
--	airq_iv_free(zpci_ibv[0], zdev->msi_first_bit, zdev->msi_nr_irqs);
-+	airq_iv_free(zpci_dibv[0], zdev->msi_first_bit, zdev->msi_nr_irqs);
- 	zdev->msi_first_bit = -1U;
- 	zdev->msi_nr_irqs = 0;
- }
- 
- static void zpci_msi_teardown_floating(struct zpci_dev *zdev)
- {
-+	rcu_assign_pointer(zpci_ibv[zdev->aisb], NULL);
-+	synchronize_rcu();
-+
- 	airq_iv_release(zdev->aibv);
- 	zdev->aibv = NULL;
- 	airq_iv_free_bit(zpci_sbv, zdev->aisb);
-@@ -428,9 +432,9 @@ static int zpci_msi_domain_alloc(struct irq_domain *domain, unsigned int virq,
- 
- 		if (irq_delivery == DIRECTED) {
- 			for_each_possible_cpu(cpu) {
--				airq_iv_set_ptr(zpci_ibv[cpu], bit + i,
-+				airq_iv_set_ptr(zpci_dibv[cpu], bit + i,
- 						(unsigned long)zbus->msi_parent_domain);
--				airq_iv_set_data(zpci_ibv[cpu], bit + i, hwirq + i);
-+				airq_iv_set_data(zpci_dibv[cpu], bit + i, hwirq + i);
- 			}
- 		} else {
- 			airq_iv_set_ptr(zdev->aibv, bit + i,
-@@ -455,8 +459,8 @@ static void zpci_msi_clear_airq(struct irq_data *d, int i)
- 
- 	if (irq_delivery == DIRECTED) {
- 		for_each_possible_cpu(cpu) {
--			airq_iv_set_ptr(zpci_ibv[cpu], bit + i, 0);
--			airq_iv_set_data(zpci_ibv[cpu], bit + i, 0);
-+			airq_iv_set_ptr(zpci_dibv[cpu], bit + i, 0);
-+			airq_iv_set_data(zpci_dibv[cpu], bit + i, 0);
- 		}
- 	} else {
- 		airq_iv_set_ptr(zdev->aibv, bit + i, 0);
-@@ -550,7 +554,7 @@ static void __init cpu_enable_directed_irq(void *unused)
- 	union zpci_sic_iib iib = {{0}};
- 	union zpci_sic_iib ziib = {{0}};
- 
--	iib.cdiib.dibv_addr = virt_to_phys(zpci_ibv[smp_processor_id()]->vector);
-+	iib.cdiib.dibv_addr = virt_to_phys(zpci_dibv[smp_processor_id()]->vector);
- 
- 	zpci_set_irq_ctrl(SIC_IRQ_MODE_SET_CPU, 0, &iib);
- 	zpci_set_irq_ctrl(SIC_IRQ_MODE_D_SINGLE, PCI_ISC, &ziib);
-@@ -570,8 +574,8 @@ static int __init zpci_directed_irq_init(void)
- 	iib.diib.disb_addr = virt_to_phys(zpci_sbv->vector);
- 	zpci_set_irq_ctrl(SIC_IRQ_MODE_DIRECT, 0, &iib);
- 
--	zpci_ibv = kzalloc_objs(*zpci_ibv, num_possible_cpus());
--	if (!zpci_ibv)
-+	zpci_dibv = kzalloc_objs(*zpci_dibv, num_possible_cpus());
-+	if (!zpci_dibv)
- 		return -ENOMEM;
- 
- 	for_each_possible_cpu(cpu) {
-@@ -579,12 +583,12 @@ static int __init zpci_directed_irq_init(void)
- 		 * Per CPU IRQ vectors look the same but bit-allocation
- 		 * is only done on the first vector.
- 		 */
--		zpci_ibv[cpu] = airq_iv_create(cache_line_size() * BITS_PER_BYTE,
--					       AIRQ_IV_PTR |
--					       AIRQ_IV_DATA |
--					       AIRQ_IV_CACHELINE |
--					       (!cpu ? AIRQ_IV_ALLOC : 0), NULL);
--		if (!zpci_ibv[cpu])
-+		zpci_dibv[cpu] = airq_iv_create(cache_line_size() * BITS_PER_BYTE,
-+						AIRQ_IV_PTR |
-+						AIRQ_IV_DATA |
-+						AIRQ_IV_CACHELINE |
-+						(!cpu ? AIRQ_IV_ALLOC : 0), NULL);
-+		if (!zpci_dibv[cpu])
- 			return -ENOMEM;
- 	}
- 	on_each_cpu(cpu_enable_directed_irq, NULL, 1);
-@@ -660,10 +664,12 @@ void __init zpci_irq_exit(void)
- 
- 	if (irq_delivery == DIRECTED) {
- 		for_each_possible_cpu(cpu) {
--			airq_iv_release(zpci_ibv[cpu]);
-+			airq_iv_release(zpci_dibv[cpu]);
- 		}
-+		kfree(zpci_dibv);
-+	} else {
-+		kfree(zpci_ibv);
- 	}
--	kfree(zpci_ibv);
- 	if (zpci_sbv)
- 		airq_iv_release(zpci_sbv);
- 	unregister_adapter_interrupt(&zpci_airq);
-
+IMHO this needs to go beyond just dropping the count, or we need to be 
+explicit that this path can partially succeed even though userspace sees 
+an error.
