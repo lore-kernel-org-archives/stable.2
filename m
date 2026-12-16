@@ -1,82 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797406358;
-	b=rwoeAVMXx7Eo5QO2aZuulxGNxR7R39m6z18dJIDMOvJMj+4wtx+uKM2O+BC2i3Vi4iHk
-	 4W3TO5+OrbCrjgz6u4roIYEMpksC91vXB8MBrPry8NLmOac/MMENlKOWcdJobTZ7aH030
-	 XrM/wjSwrI4ko98LqkaGR8/siS8tPQOTb/5+dXdAuUJeIaMdjFAkEO3h9R7gVcxbiehba
-	 Od3nO0gPKI0RzH34LgdXjN+eNDnE5G2l5loId4k75UX4yOVAoAyuqBZmPyd1nwjeI8C14
-	 /8bb4/UeZ1VBYEywuGVfjOtG8/V5pIlsmz4ZxDOihftCP1oaf1JBalj3M3Qdg0H76vg==
+	t=1797406542;
+	b=iD0fhuvN8HZ84pGlCbGCFvDotTDJUml44T/0/2D2CXwOKOeIAS+b0j5fmBrYPG16R4S+
+	 YyjkaH39n0Yrf9v38o3rdVk9dt7C78wX2vwC5k6MkSx0DkI/eOLJTPdBuikTF+D8ArWou
+	 hGqCWC5SOBJ2d2PvPkDJtG+ubf4ogaxmn9E7WI1f802p39aF0Cg09kYq0HSLo04rbX37b
+	 tr5Tmb1jMORzANp2G0kdyL2l4fnZ1PEycd4hEfiZ77zUBjMccG5wygQ8Omq0LGttvoOV8
+	 gywWpYwjKBbCnhXMUOEiK4nPVKT0UX/C9jxc4IE6qzutJu7hGJaPzAtA7mb3KKG1erA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406358;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ARns1FNOkdQ5sdDkd+Z7YHEx+2GV5FS/YmVRNhX0+2s=;
-	b=KcdXd7NbpFZm6B8mWK4xFz2ihmxqxqJmuoUUJDPb9vRdyvM9N6Mcse37ir2DvKTs/1XX
-	 3IoOwb5it8/XPP4fzlWKstjw4tSVnEoib4WC3urvq/zblKbmu9BwzLsUmjGy1sbHtYaJm
-	 5xjGdpdeAJLs7FSvSq2sW7/208gJnZj4j/V5IOq4eGSrtZoPJTDUxOU0ZeCVMq/0cDkTx
-	 d+3N5no9s6yJULYMVhNkf891bPNvY4GkEForpHv7KfccdGYnoWXELrbIRoYu9TJNtDPbB
-	 LsAV5PzmNdOuDdmi80OG8E0qLpw4rJkIXRluAnQaeuxdHfubI2sprDiqZbI/R5yaENw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406542;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=l9qOTWij+y88JIbRZOl5iBSZjna1N83WRz+7vTmK6GI=;
+	b=atN3RjUYkQ3zPUQF9XwOze7mMx3D0EVbKHjEffXzFkovIiM41JxJzgUwsm8WHQTBvzl/
+	 5dFz22HLDTIH9Oge1RzkjQKbBOnMOs3ZFY1nTrfFTDwfUGO7AVmkNacMV8kQMFDXpW0j+
+	 XHv5oQyGi4QqgjrY/v++MHBn82XFf3uzJtYzz9S3EFLmGCeCsSv6q49JBLX+4znHvp+vR
+	 Q7WKh1zmsskaOILS8jmm+H2W2yHNPh8MOquahfLDRWNiaZW0N1Zviu2BYNRRn9jsBJdjW
+	 1N8UYwg2BW+Te+WrdrxD/9UjyCD4vb2sqRhp6StnCZLrgd83xny6aRF8l+H9Pxd9D3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l5PuVqb7;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbYtk7h8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E61606A338;
-	Wed, 16 Dec 2026 07:32:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36E61606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BDB7606A31D;
+	Wed, 16 Dec 2026 07:35:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l5PuVqb7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797406358; x=1828942358;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=ARns1FNOkdQ5sdDkd+Z7YHEx+2GV5FS/YmVRNhX0+2s=;
-  b=l5PuVqb7i1qzJZFM2RD9xvSrF77RSzXY50A+8u3w/8baxvccc4kKYf+b
-   3RWLkGT11gg3+wopPR3G7iyn2jF+T2omQgeT3yZd+j2UwMRJpY+7yh1lX
-   wA/GhgI46xuEjZI2REgNzeRCnlblpADcRRqriR9UTqHHuGfQOyuRzD2rl
-   DHN4HDCiY1SNyyg+6IZ+XT19tmArkFXR2H7RmXqjmdEx4q3e3khXxcIMU
-   yjllOzPuTIPVfOLtcCHh/5gxAZzHRdIrLE7CVKtLYBs5wz+Ono1LIFw7p
-   gn9v+bjKTzJSCEex9+kUP/BPqKkQv/sXbb7PcHnT1d84CDxFoLgQh1w3s
-   w==;
-X-CSE-ConnectionGUID: HLq387j3SI2MOWP8DFPg8Q==
-X-CSE-MsgGUID: Wds3c4AnTv2xWFkeiy3WRA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6415479"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6415479"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:32:37 -0800
-X-CSE-ConnectionGUID: b/zrgg8aRAKv9YRg2SCysw==
-X-CSE-MsgGUID: YShHJ+qcR2ujle4mXQWr5g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17207724"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa006.jf.intel.com with ESMTP; 15 Dec 2026 23:32:32 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdjUz-00000000Kbr-3CRr;
-	Wed, 16 Dec 2026 07:32:29 +0000
-Date: Wed, 16 Dec 2026 15:31:51 +0800
-From: kernel test robot <lkp@intel.com>
-To: "Derek J. Clark" <derekjohn.clark@gmail.com>, jikos@kernel.org,
-	bentiss@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org, linux-usb@vger.kernel.org,
-	pgriffais@valvesoftware.com, derekjohn.clark@gmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v4 5/9] HID: hid-msi: Add a commit attribute for MCU
- settings
-Message-ID: <20261216152341.uRF5WbXf-lkp@intel.com>
-References: <20261215181251.742256-6-derekjohn.clark@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbYtk7h8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E308E1F01565;
+	Wed, 16 Dec 2026 07:35:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797406541;
+	bh=l9qOTWij+y88JIbRZOl5iBSZjna1N83WRz+7vTmK6GI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=mbYtk7h8qIz/pwb9O5Xb8Ss0/js3KoxayHiq9PggpZTu6LahJzz9VZ9xBsYUWuDDK
+	 VXMYPRj6B8h5OQm/xVk7vlKEYmhMZe+5N/OIaMxAuh7Wyp24g8/jMtdIxbF1ebDx3I
+	 ykvVFfIEBIJTRT4EhLCHpAeFeqxBC6FuaaGJwKegn/X9SjeE+8BrUGknSBjCepedfW
+	 p61ATTvKh3AAS4SBPp4DcwWthX0ldJkLwZ3oZDveevEhbRXjK3c+31NyEqG70iNyZJ
+	 sns7U7gbKuMIyoF9f7MLTrphbcHMIQlA8wjbgOPHkPSs1PBrmUwr8uEmVVOwUR91k5
+	 BeMoVPhVw0TSw==
+Subject:
+ Re: [PATCH net v3] net: ravb: request the IRQ after driver state is ready
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: niklas.soderlund@ragnatech.se, netdev@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, paul@pbarker.dev, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ claudiu.beznea.uj@bp.renesas.com, s.shtylyov@omp.ru, jacob.e.keller@intel.com,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 16 Dec 2026 07:35:40 +0000
+Message-ID: <179740654045.3136.14302863761240395468@kernel.org>
+In-Reply-To: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
+References: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,161 +65,185 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215181251.742256-6-derekjohn.clark@gmail.com>
 
-Hi Derek,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-kernel test robot noticed the following build warnings:
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
 
-[auto build test WARNING on 47d0d5ce3cfca63a04eabcbeef7086d06240ff97]
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Derek-J-Clark/HID-hid-msi-Queue-the-RGB-work-item-on-system_dfl_wq/20261215-101243
-base:   47d0d5ce3cfca63a04eabcbeef7086d06240ff97
-patch link:    https://lore.kernel.org/r/20261215181251.742256-6-derekjohn.clark%40gmail.com
-patch subject: [PATCH v4 5/9] HID: hid-msi: Add a commit attribute for MCU settings
-config: sh-allmodconfig (https://download.01.org/0day-ci/archive/20261216/20261216152341.uRF5WbXf-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216152341.uRF5WbXf-lkp@intel.com/reproduce)
+- [Medium] This patch moves ravb_setup_irqs() in ravb_probe()
+  (drivers/net/ethernet/renesas/ravb_main.c:3179) to after…
+- [Low] After this patch, ravb_setup_irqs() (ravb_probe(),
+  drivers/net/ethernet/renesas/ravb_main.c:3179) runs after…
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216152341.uRF5WbXf-lkp@intel.com/
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the shared IRQ
+  handler can still run on a freed net_device.
 
-All warnings (new ones prefixed by >>):
+--
 
-   drivers/hid/hid-msi.c: In function 'cfg_setup_fn':
->> drivers/hid/hid-msi.c:1939:1: warning: label 'update_kobjects' defined but not used [-Wunused-label]
-    1939 | update_kobjects:
-         | ^~~~~~~~~~~~~~~
+net: ravb: request the IRQ after driver state is ready
 
+This patch moves ravb_setup_irqs() in ravb_probe() from early in probe to
+just before register_netdev(). At that point the MMIO mapping, spinlock,
+timestamp list, MDIO bus and NAPI instances are already set up. The goal
+is to keep the shared ravb_interrupt() handler from running against
+uninitialized driver state.
 
-vim +/update_kobjects +1939 drivers/hid/hid-msi.c
+Link: https://lore.kernel.org/r/20261213-b160-v2-v2-1-fc74efef1115@stu.pku.edu.cn
 
-0e2aa35846f9ecd Derek J. Clark 2026-12-15  1832  
-a9517958e828429 Derek J. Clark 2026-07-20  1833  static void cfg_setup_fn(struct work_struct *work)
-a9517958e828429 Derek J. Clark 2026-07-20  1834  {
-a9517958e828429 Derek J. Clark 2026-07-20  1835  	struct delayed_work *dwork = container_of(work, struct delayed_work, work);
-a9517958e828429 Derek J. Clark 2026-07-20  1836  	struct claw_drvdata *drvdata = container_of(dwork, struct claw_drvdata, cfg_setup);
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1837  	bool gamepad_ready = false, rgb_ready = false, gp_registered, rgb_registered;
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1838  	bool commit_registered;
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1839  	bool dirty;
-a9517958e828429 Derek J. Clark 2026-07-20  1840  	int ret;
-a9517958e828429 Derek J. Clark 2026-07-20  1841  
-a9517958e828429 Derek J. Clark 2026-07-20  1842  	ret = claw_hw_output_report(drvdata->hdev, CLAW_COMMAND_TYPE_READ_GAMEPAD_MODE,
-a9517958e828429 Derek J. Clark 2026-07-20  1843  				    NULL, 0, 25);
-a9517958e828429 Derek J. Clark 2026-07-20  1844  	if (ret) {
-a9517958e828429 Derek J. Clark 2026-07-20  1845  		dev_err(&drvdata->hdev->dev,
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1846  			"Failed to read gamepad mode: %d\n", ret);
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1847  		goto prep_rgb;
-a9517958e828429 Derek J. Clark 2026-07-20  1848  	}
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1849  	gamepad_ready = true;
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1850  
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1851  prep_rgb:
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1852  	/* Pairs with smp_store_release from claw_rgb_schedule_locked */
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1853  	dirty = smp_load_acquire(&drvdata->rgb_dirty);
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1854  	if (dirty) {
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1855  		rgb_ready = true;
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1856  		goto try_gamepad;
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1857  	}
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1858  
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1859  	ret = claw_read_rgb_config(drvdata->hdev);
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1860  	if (ret) {
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1861  		dev_err(&drvdata->hdev->dev,
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1862  			"Failed to read RGB config: %d\n", ret);
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1863  		goto try_gamepad;
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1864  	}
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1865  	rgb_ready = true;
-a9517958e828429 Derek J. Clark 2026-07-20  1866  
-a9517958e828429 Derek J. Clark 2026-07-20  1867  	/* Add sysfs attributes after we get the device state */
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1868  try_gamepad:
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1869  	scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1870  		/* Pairs with smp_store_release from below */
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1871  		gp_registered = smp_load_acquire(&drvdata->gp_registered);
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1872  
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1873  	if (!gp_registered && gamepad_ready) {
-a9517958e828429 Derek J. Clark 2026-07-20  1874  		ret = device_add_group(&drvdata->hdev->dev, &claw_gamepad_attr_group);
-a9517958e828429 Derek J. Clark 2026-07-20  1875  		if (ret) {
-a9517958e828429 Derek J. Clark 2026-07-20  1876  			dev_err(&drvdata->hdev->dev,
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1877  				"Failed to create gamepad attrs: %d\n", ret);
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1878  			goto try_rgb;
-a9517958e828429 Derek J. Clark 2026-07-20  1879  		}
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1880  
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1881  		scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
-a9517958e828429 Derek J. Clark 2026-07-20  1882  			/* Pairs with smp_load_acquire in attribute show/store functions */
-a9517958e828429 Derek J. Clark 2026-07-20  1883  			smp_store_release(&drvdata->gp_registered, true);
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1884  			gp_registered = true;
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1885  		}
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1886  	}
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1887  
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1888  try_rgb:
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1889  	/* Add and enable RGB interface once we have the device state */
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1890  	scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1891  		/* Pairs with smp_store_release from below */
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1892  		rgb_registered = smp_load_acquire(&drvdata->rgb_registered);
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1893  
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1894  	if (!rgb_registered && rgb_ready) {
-0e2aa35846f9ecd Derek J. Clark 2026-12-15  1895  		claw_rgb_seed_led_state(drvdata);
-0e2aa35846f9ecd Derek J. Clark 2026-12-15  1896  
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1897  		ret = led_classdev_multicolor_register(&drvdata->hdev->dev,
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1898  						       &drvdata->led_mc);
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1899  		if (ret) {
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1900  			dev_err(&drvdata->hdev->dev, "Failed to create led device: %d\n", ret);
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1901  			goto try_commit;
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1902  		}
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1903  
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1904  		ret = device_add_group(drvdata->led_mc.led_cdev.dev, &claw_rgb_attr_group);
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1905  		if (ret) {
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1906  			dev_err(&drvdata->hdev->dev, "Failed to create RGB attrs: %d\n", ret);
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1907  			led_classdev_multicolor_unregister(&drvdata->led_mc);
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1908  			goto try_commit;
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1909  		}
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1910  
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1911  		scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1912  			/* Pairs with smp_load_acquire in attribute show/store functions */
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1913  			smp_store_release(&drvdata->rgb_registered, true);
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1914  			rgb_registered = true;
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1915  		}
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1916  	}
-a9517958e828429 Derek J. Clark 2026-07-20  1917  
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1918  	/* The commit attribute serves whichever interface registered */
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1919  try_commit:
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1920  	if (gp_registered || rgb_registered) {
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1921  		scoped_guard(spinlock_irqsave, &drvdata->registration_lock)
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1922  			/* Pairs with smp_store_release from below */
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1923  			commit_registered = smp_load_acquire(&drvdata->commit_registered);
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1924  
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1925  		if (!commit_registered) {
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1926  			ret = device_add_group(&drvdata->hdev->dev, &claw_commit_attr_group);
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1927  			if (ret) {
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1928  				dev_err(&drvdata->hdev->dev,
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1929  					"Failed to create commit attr: %d\n", ret);
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1930  			} else {
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1931  				scoped_guard(spinlock_irqsave, &drvdata->registration_lock) {
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1932  					/* Pairs with the loads in cfg_setup_fn and claw_remove */
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1933  					smp_store_release(&drvdata->commit_registered, true);
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1934  				}
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1935  			}
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1936  		}
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1937  	}
-8af6dcb9d47bbed Derek J. Clark 2026-12-15  1938  
-f27e2e3c80edb2f Derek J. Clark 2026-07-20 @1939  update_kobjects:
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1940  	if (gp_registered)
-a9517958e828429 Derek J. Clark 2026-07-20  1941  		kobject_uevent(&drvdata->hdev->dev.kobj, KOBJ_CHANGE);
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1942  	if (rgb_registered)
-f27e2e3c80edb2f Derek J. Clark 2026-07-20  1943  		kobject_uevent(&drvdata->led_mc.led_cdev.dev->kobj, KOBJ_CHANGE);
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1944  
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1945  	/* Arming through claw_rgb_schedule_locked here would bump the
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1946  	 * generation and force a second pass.
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1947  	 */
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1948  	if (rgb_ready && smp_load_acquire(&drvdata->rgb_dirty))
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1949  		mod_delayed_work(system_dfl_wq, &drvdata->rgb_queue,
-0bd4f3908b0c9a0 Derek J. Clark 2026-12-15  1950  				 msecs_to_jiffies(50));
-a9517958e828429 Derek J. Clark 2026-07-20  1951  }
-a9517958e828429 Derek J. Clark 2026-07-20  1952  
+> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+> index 5a07cc0180d8b..578df51f2127a 100644
+> --- a/drivers/net/ethernet/renesas/ravb_main.c
+> +++ b/drivers/net/ethernet/renesas/ravb_main.c
+> @@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
+>  		priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
+>  	}
+>  
+> -	error = ravb_setup_irqs(priv);
+> -	if (error)
+> -		goto out_reset_assert;
+> -
+>  	priv->clk = devm_clk_get(&pdev->dev, NULL);
+>  	if (IS_ERR(priv->clk)) {
+>  		error = PTR_ERR(priv->clk);
+
+[ ... ]
+
+> @@ -3180,6 +3176,10 @@ static int ravb_probe(struct platform_device *pdev)
+>  			netif_threaded_enable(ndev);
+>  	}
+>  
+> +	error = ravb_setup_irqs(priv);
+> +	if (error)
+> +		goto out_napi_del;
+> +
+
+[Severity: Medium]
+Can probe now return -EPROBE_DEFER from here, after child devices have
+already been registered?
+
+By this point ravb_mdio_init() has called of_mdiobus_register(). That
+registers the mii_bus device and the PHY devices under it.
+ravb_setup_irq() then looks up the IRQ and returns any error unchanged:
+
+ravb_setup_irq() {
+    ...
+		irq_num = platform_get_irq_byname(pdev, irq_name);
+    ...
+		irq_num = platform_get_irq(pdev, 0);
+    ...
+	if (irq_num < 0)
+		return irq_num;
+    ...
+}
+
+Both lookups go through platform_get_irq_affinity()->of_irq_get(). That
+returns -EPROBE_DEFER when the interrupt parent's irq domain is not
+registered yet.
+
+Documentation/driver-api/driver-model/driver.rst says -EPROBE_DEFER must
+not be returned once probe() has created child devices, because it can
+cause an infinite loop of probe() calls. The loop works like this:
+
+- A PHY driver binds during of_mdiobus_register().
+- driver_bound() bumps deferred_trigger_count.
+- driver_probe_device() sees the change and re-triggers deferred probe
+  straight away.
+- ravb_probe() registers and unregisters the MDIO bus and PHYs again.
+
+This repeats for as long as the IRQ domain is missing.
+
+Before this patch the lookup ran before any child device existed, so
+deferring did no harm.
+
+Would it work to keep the platform_get_irq*() lookups early, store the IRQ
+numbers, and move only devm_request_irq() to this point?
+
+The commit message also doesn't mention that the deferral point moved past
+child-device registration, and the patch is tagged for stable.
+
+[Severity: Low]
+Does this new error path leak the priv->of_gptp node reference on Gen4?
+
+ravb_setup_irqs() now runs after info->ptp->probe(). On Gen4,
+ravb_gen4_ptp_probe() keeps a reference:
+
+	priv->of_gptp = of_parse_phandle(priv->pdev->dev.of_node, "ptp-timer", 0);
+
+None of the labels from out_napi_del through out_free_netdev call
+of_node_put(priv->of_gptp). Only ravb_remove() does.
+
+Any ravb_setup_irqs() failure therefore leaks one reference. That covers
+platform_get_irq_byname() errors, devm_kasprintf() returning -ENOMEM and
+devm_request_irq() failures. Each -EPROBE_DEFER retry leaks another one.
+
+Before this patch, IRQ setup failures happened before ptp->probe() and
+could not leak it. Other later error paths already have the same leak.
+Adding of_node_put(priv->of_gptp) to the unwind, as ravb_remove() does,
+would cover all of them.
+
+>  	/* Network device register */
+>  	error = register_netdev(ndev);
+>  	if (error)
+
+[Severity: High]
+This is a pre-existing issue, but can ravb_interrupt() still run on a
+freed net_device?
+
+ravb_setup_irq() requests the single IRQ through devres, with
+flags = IRQF_SHARED and dev_id = ndev:
+
+	error = devm_request_irq(dev, irq_num, handler, flags, devname, ndev);
+
+devres only frees this IRQ after probe() returns an error or after
+ravb_remove() returns.
+
+If register_netdev() fails here, the unwind goes out_napi_del -> ... ->
+out_free_netdev. free_netdev(ndev) then runs while the shared handler is
+still installed.
+
+ravb_remove() has the same ordering:
+
+ravb_remove() {
+    ...
+	pm_runtime_disable(&pdev->dev);
+    ...
+	reset_control_assert(priv->rstc);
+	free_netdev(ndev);
+    ...
+}
+
+The IRQ is only freed later, from devres_release_all().
+
+With CONFIG_DEBUG_SHIRQ, __free_irq() calls the handler one more time for
+IRQF_SHARED actions:
+
+	if (action->flags & IRQF_SHARED) {
+		local_irq_save(flags);
+		action->handler(irq, dev_id);
+		local_irq_restore(flags);
+
+So every unbind runs ravb_interrupt() on the freed ndev. The handler reads
+priv->info and priv->pdev and takes spin_lock(&priv->lock).
+
+Its only gate is pm_runtime_get_noresume() plus pm_runtime_active().
+pm_runtime_active() returns true once pm_runtime_disable() has run, so the
+handler goes on to ravb_read(ndev, ISS) on a device held in reset.
+
+Without DEBUG_SHIRQ, the same thing happens if another device on the shared
+line raises an interrupt in that window.
+
+This patch narrows the window but does not close it. Would freeing the IRQ
+explicitly fix this, with devm_free_irq() or request_irq()/free_irq(),
+before netif_napi_del()/free_netdev() on both the probe error path and in
+ravb_remove()?
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-b160-v2-v3-1-4a2ff2f29804%40stu.pku.edu.cn
