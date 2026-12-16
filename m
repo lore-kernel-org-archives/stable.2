@@ -1,98 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391105;
-	b=tBBH3653PU1bjJVzefYtvuDRffmiunMNy+64ryGYRMDpfqZj/S7NFo3oDAL+C5/X8eqx
-	 jTOewsuJquTBRiMwGjV0elLALVVulfAYvoPgi58JyT352dl8lO9hDOZQjn78Lo2PrYAzg
-	 +uWaq23wcF72Vw9dfIc1sgRgnZ++rpbO01iwWU3xXmCD6aIDBcwp4GtAoScdrFi2ppsyQ
-	 SDoKKmhxxPmpizI7vUHorGxlLt3EWGNbJ26BWHjcoerCecLjDqImeIBg0QJhEdZLLV0TS
-	 s1vBsvrFmKJAxhw4CagncyiAgu+mbsgtCNmVyiX7E8Cf6052+DQ/sraO1aLnckQIn1g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391105;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=LINYlMLVqYZ78g3UU9cQp0MdIRe8EGhet/YHOjlOJNk=;
-	b=0tMPDzPAEzx/4LbagkFSH5i63WlzP+PTvSZ4vYXHf+2J+UkNpEgBdBG5strgFh4/nkJC
-	 bxPY2B0YLejuDqA5WB62A5qWIfQKfZrqN8kmRjwKKev4OSU935IAqv4gMVHQxd0GlxRoR
-	 ve9WgOAW/kBOhG5TdRaYIMWGz39S0sGvNyS9wN99AmhwdECFebdvxXe9NzemgckWCgpMi
-	 0KDjJ2jR06OBAhGab+f0nq82Il00kr2mcgRF0OHtWrAKID3BF/r18FLOpo+ooB72ACfcZ
-	 RxmDu1lloCJgQALb/sliIrPkfelB4BtkdkC5BOYxH+ubgvp0/n41hERpTEYIH9NXh5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K1zNIgIc;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797391179;
+	b=B04EH42zMBjpDapaSaRFZePO6Eq4tmGEpOs4TayDGO3B10LNppYhir1dEWqnlAi+2buS
+	 YGIl8x2B6kuWs8+k2JYCTlc4CH6mpBF/+M0a9R/PKi729LeC1SwVdWOZsc4Tc9jIpOuiG
+	 bdCBVIy6LLhc4wxLFxtMNxHlB44D13JIH27Oz3Tg1q8WYqTKySfx7xNs53NUt3cZ4pnM9
+	 HUtt/b4Kc4uqneD2IBouKSNk/+ZjF0y2cEW4OvWp7lzaefHVR488sW0+SJWPjRkCMnMzq
+	 eejJitJ21MKJeXy7QLiKt3NP98pb4WzwGvfrfyB18VfuBzbYQbC/mK4JFFwyVtHzwVg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391179;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bj3S9uX+QeToDG55KfLy+sTohZW2FYknBk6sGxZWyN4=;
+	b=znx3D4WTqTK7ooRvOl8314Cvp9PXOUTCdkTnwIwT+aJeTTdese49/h7ZASMr9jFKq2hF
+	 1CbufINV+cerJjI48H2jiMuMCnqrRd2FGKisntFOi1rSci/JsT7ZFQtSCGlocZSIANQCV
+	 fAnv7PAkigsgasOj1I7v7q+gGG+8X4O2dn8g21laosHLavIILKw+f1VrWJxaUyqY4sJ47
+	 A1Iy7Rfxx8+XGkvKEvuUbVNPi91yyoF6u63zRQJlzk4IgQfNGlVt/VfUknCmQtwBlg6KZ
+	 k8hCqEnYpH1J0+ylM5A5exTKx3hAyT/jA6x2Ivhz5eROEAs3R+Qt7LiC501u+PWMX/Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coaBgh93;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE72606A321;
+	Wed, 16 Dec 2026 03:19:39 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coaBgh93
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797391179;
+	b=nS88tqjWh9M2tjfG3sgLQH+9wc+Q/3NQUUWCwB3sI7WcL5LhrSrjwJ6MUOL3eaZW24qW
+	 FKVEg+K/EQH0y3HJoPY9g8gGysKfew8jqlDrUR59L5Nzb8IVpZcPccXN56cSkElKndygc
+	 Ob9VeMIICAOvc6QtoyTgbnkLuNiCvN1DmGgpTrkkp/fUrepjablEE0HSzZQB6+htmm2/h
+	 7dmE7oPHdu5UndD2pF3tEznpTKCtL9DzMggyz6vOywuq7OhLBvODzxv120Tzaa3BKM8I3
+	 g06Dd2i5vVHao/V8zVJT7sgeDzq/Ff1XLbOS59QNvZvuizyF9C1K0gt8D6/OR9Ebc0Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797391179;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=bj3S9uX+QeToDG55KfLy+sTohZW2FYknBk6sGxZWyN4=;
+	b=XSzMXixXcgqbuJ5E+DoLm784naHL0fo8H9Eho+tH/8ZA66pOFofGlIFCrjxi0rcX4y5w
+	 84iMprcEGDLrBdBYzqXlji0fPCzkgOXJPN+zseJpNIeAF9W8t7gm2+MVk6q1t1F4FRXoH
+	 vCoCBHXSoNhJz8h+srqoIirJDO8431zdYFYuSEGvTuxmyniDnJrABmE+C5s4D59ijK7uu
+	 /H36vMa9Ml9G1bYPfKYBpnMN27ZvfYCGkEQrkWvDy34lP+i4r26UO1Q6iI8pfGwTFClAF
+	 vk8k9Y2yBrFmL9fFjJa6RqSHVcJ3RCxEclYq8wHDK84lU3VeBbfrq+KkQk44fCE1U4g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B385606A31F;
-	Wed, 16 Dec 2026 03:18:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B385606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K1zNIgIc
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20OU82395871;
-	Wed, 16 Dec 2026 03:18:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=LINYlM
-	LVqYZ78g3UU9cQp0MdIRe8EGhet/YHOjlOJNk=; b=K1zNIgIcS5cS4jgkFK36/8
-	B7wRZVjZczHpU5HDyF6m6Y/eLFRMUGBmsyhDiDuY0D9mF4vVGFEPfyzT5OYgw9TI
-	O27oXWK/mpg3oYg8h6f8NfLCTwz+9/gXZCy18mGHTMNlnY95NYjT4Q2y5QjUbsFx
-	cOc9dWglJ1XKru+bNjqPBju4h6yqBihygoe4YsJ8y9uDt3oS8T4jaFvR4vFhh2ib
-	byBV3FOYAPysb9EjUS8ZDNklVR8XHF9wxXeaJvl2Z2t3GDQ8iNK1vUDNuKr7RUMa
-	9CPjmRadx2Fq2TXuOhxRB625MzyByKrBasFUCZ5kdeh01ZBfeHW8MAUinxw1jCYA
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmkb5a-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 03:18:10 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1ndRn2257645;
-	Wed, 16 Dec 2026 03:18:09 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcb927n-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 03:18:09 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG3I8ne18875062
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 03:18:08 GMT
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 2CCEC5806F;
-	Wed, 16 Dec 2026 03:18:08 +0000 (GMT)
-Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7C64758068;
-	Wed, 16 Dec 2026 03:18:01 +0000 (GMT)
-Received: from Linuxdev.damusercontent.com (unknown [9.43.48.174])
-	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 03:18:01 +0000 (GMT)
-From: Madhavan Srinivasan <maddy@linux.ibm.com>
-To: Michael Ellerman <mpe@ellerman.id.au>,
-        Josef Schlehofer <pepe.schlehofer@gmail.com>
-Cc: Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>,
-        Ritesh Harjani <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        =?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
-        =?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-        Andrew Lunn <andrew@lunn.ch>, devicetree@vger.kernel.org,
-        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
-        stable@vger.kernel.org
-Subject: Re: [PATCH] powerpc: dts: turris1x.dts: Describe switch PHYs on the MDIO bus
-Date: Wed, 16 Dec 2026 08:47:59 +0530
-Message-ID: <179739038674.235156.10176914810459128574.b4-ty@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261018015311.4822-1-pepe.schlehofer@gmail.com>
-References: <20261018015311.4822-1-pepe.schlehofer@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id B71151F00936;
+	Wed, 16 Dec 2026 03:19:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797391179;
+	bh=bj3S9uX+QeToDG55KfLy+sTohZW2FYknBk6sGxZWyN4=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=coaBgh93Ni3sE+EykXG6P/kmcDxaoNLw8MYylGSnvXaWPwwEjebjNNtaAL3HKqCeU
+	 CLABkPBVtHDx14O8/pyoFnN+B/M1iRuXOQpmLvV57+pb5pT2m7J675WFRbyLt0Htkj
+	 eUjp5FhGCL6fI2xpwee0h7/3wbACE/I63Mr3Uw7a6Y7mMM6z68UGGgYLhCAwzbSNWM
+	 f+7DtIw/Fqy0TqzXTruTs913x7uMiyPnYiRFuxqH5nn6Ia6FrCiVMiOcTFGqV10vfU
+	 oAsPorCEsC9nfMJcsZAiYeWK74kddfHZErWJyixfoe/d3sbWUJ35NI6YPq3Cwf0jAT
+	 ayMJSd06BM8gQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 137EF5446B;
+	Wed, 16 Dec 2026 03:19:38 +0000 (UTC)
+From: Devon Openheim via B4 Relay <devnull+devopenm.proton.me@kernel.org>
+Date: Wed, 16 Dec 2026 04:19:37 +0100
+Subject: [PATCH] usb: common: usb-conn-gpio: skip charger registration
+ without vbus-gpios
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,51 +84,85 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b2202f2 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=jLwNSzrLI3J3wEE-Nw4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: 8xeAY2lol68GIUV2eCboRJj6_Gxq3tV_
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXzXLJPgfEIu6z
- F8gt9ZULRM5koiENZPIxpyU8OY7E+qypWi+GNb7rw7XEX9US5Vb5OgrNsromcv0t0xmbSWpUBsq
- Hrv5EuHxWS8e8nGENhqBdE+XVkd/e4U=
-X-Proofpoint-GUID: xolzgdHxoJgMznbr1Me-bMoW57DZ7ftL
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXxeZOtMv1Wc1+
- zcmHrbh5WY8QjoLinVOV1bW11uiRSetn4zb47bSYisa9UZAEQQ4yI/UQdWQ1BUhDoTnbSYy2hiq
- PQvhy2F0b0isQ/JFaSZwX2L3bhWXpjQ7ZKfO5D7Ms0WRI5ZWgxoU+oCEoTs/++Npzuhvs81oZjZ
- 4LQ6o8hYSqE1WnXIgQwXOusuPrdNOpzSteLOa73APNRnTgAcCyVWHgA4TVeV/zjg93peQ7XCsoV
- 2iAaS4t1QAWkMTbitbYWFRVbYKcJAbGmxS6sBcRE/10m2a3TeG1gZu6jn3CnIiHxdzV0cVmLJtJ
- F0Xr74ngq3GevXSjNvb6eyuk2Sr2Dbv5WjxYPAijSQch1HVEduvHgDijhVCnjjFXbEz02N9xChz
- pgEAIb3DUvNt3nwsEiOl1YYVDGIo6iR5/A413n1Vssb8i08EqlN2yS5VlmScO27aYUoGERWDT6R
- clf6TWstC4q046afsAg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160011
+Message-Id: <20261216-b4-usb-conn-gpio-no-vbus-psy-v1-1-6cb77c8cacd5@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBAAv1L27EobYgN+RTxk17WNh6RkbaiU/
+ t1EjzMMs4NKDqJw7XbIUoKGFCsMpw549nESDI/KYHozDmYYkSyuSsgpRpyWkDAmLLQqLvpBuvT
+ OS2+EnYW6WLI8w/bb3+5/1pVewu/2bAV5FaTsI89NFXe2mNlh83AcXzikvQqgAAAA
+X-Change-ID: 20261216-b4-usb-conn-gpio-no-vbus-psy-b507ae02ec74
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org, 
+ Devon Openheim <devopenm@proton.me>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797391177; l=2099;
+ i=devopenm@proton.me; s=20261208; h=from:subject:message-id;
+ bh=IeNElC1h8++70ctgS10DfnQ2MW/VP1FArv9u+pJib28=;
+ b=jHSYPp7RVwOKU760DwLjk70eQs6WEx1C6QVhT9BeaKZAb8qrZQ1MygKf2THn1x7NVTLOLiT2y
+ dlngCGP35elBrVdxGVfVvwceUsOcdvvmqD17jIk7UJKXyEuxJtO3ywt
+X-Developer-Key: i=devopenm@proton.me; a=ed25519;
+ pk=5QN9wX/PLHcvwrRZJtOUPxIcu+sgtgwwMGDIbYnlbeM=
+X-Endpoint-Received: by B4 Relay for devopenm@proton.me/20261208 with
+ auth_id=1792
+X-Original-From: Devon Openheim <devopenm@proton.me>
+Reply-To: devopenm@proton.me
+Content-Transfer-Encoding: 7bit
 
-On Sun, 18 Oct 2026 03:53:11 +0200, Josef Schlehofer wrote:
-> The QCA8337's integrated PHYs are visible on the same MDIO bus as the
-> KSZ9031, at addresses 0–4. Since they are not described in the device
-> tree, qca8k accesses them through the switch's MDIO master.
-> 
-> Describe the PHYs and reference them from the switch ports so phylib
-> accesses them directly through the MDIO bus. This fixes intermittent
-> WAN link recovery failures on Turris 1.x.
-> 
-> [...]
+From: Devon Openheim <devopenm@proton.me>
 
-Applied to powerpc/next.
+When vbus-gpios is omitted (for example, on boards with an ID-only
+gpio-usb-b-connector where VBUS is sensed by a separate PMIC charger
+driver), usb_conn_detect_cable() falls back to vbus = id. Whenever no
+OTG host cable is attached (id == 1), last_role remains USB_ROLE_DEVICE
+and the registered usb-charger-N power_supply permanently reports
+POWER_SUPPLY_PROP_ONLINE = 1 even when unplugged. This prevents
+userspace power managers such as UPower from detecting battery state
+and triggering idle suspend.
 
-[1/1] powerpc: dts: turris1x.dts: Describe switch PHYs on the MDIO bus
-      https://git.kernel.org/powerpc/c/4db0ccf57cab7e34694d26a346c5793a7586a1b1
+Skip registering the charger power_supply when info->vbus_gpiod is
+absent, and guard power_supply_changed() on info->charger.
 
-cheers
+Fixes: e3ee0e740c38 ("usb: common: usb-conn-gpio: Register charger")
+Cc: stable@vger.kernel.org
+Signed-off-by: Devon Openheim <devopenm@proton.me>
+---
+ drivers/usb/common/usb-conn-gpio.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/usb/common/usb-conn-gpio.c b/drivers/usb/common/usb-conn-gpio.c
+index 6850d45c1..00c9329fa 100644
+--- a/drivers/usb/common/usb-conn-gpio.c
++++ b/drivers/usb/common/usb-conn-gpio.c
+@@ -118,7 +118,8 @@ static void usb_conn_detect_cable(struct work_struct *work)
+ 		dev_dbg(info->dev, "vbus regulator is %s\n",
+ 			str_enabled_disabled(regulator_is_enabled(info->vbus)));
+ 
+-	power_supply_changed(info->charger);
++	if (info->charger)
++		power_supply_changed(info->charger);
+ }
+ 
+ static void usb_conn_queue_dwork(struct usb_conn_info *info,
+@@ -236,9 +237,11 @@ static int usb_conn_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, PTR_ERR(info->role_sw),
+ 				     "failed to get role switch\n");
+ 
+-	ret = usb_conn_psy_register(info);
+-	if (ret)
+-		goto put_role_sw;
++	if (info->vbus_gpiod) {
++		ret = usb_conn_psy_register(info);
++		if (ret)
++			goto put_role_sw;
++	}
+ 
+ 	if (info->id_gpiod) {
+ 		info->id_irq = gpiod_to_irq(info->id_gpiod);
+
+---
+base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+change-id: 20261216-b4-usb-conn-gpio-no-vbus-psy-b507ae02ec74
+
+Best regards,
+--  
+Devon Openheim <devopenm@proton.me>
+
+
