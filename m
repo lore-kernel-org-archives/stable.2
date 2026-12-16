@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400412;
-	b=cWln7Nd6eIhg58Zmxx1UrgRrMQFJznLClkmrhXvsxWQhcjfIwxpEtl8wZkyHXsDat0mB
-	 tXTk67WwSF305J71gQp4Zz0bGH6xKgyWL+ALTGr3v+RhnNfEQ7u4Y9g8INmKUoYvG88aQ
-	 QTZRZpVtOarZfFsbqjNT7ljbXkhE+z2LrIlZuTQt7Y4s58S9EanS8Ri3bq0dvU0gFnImf
-	 P2chhh0Bh7kJcqf7AxVvKC8/Oz4ylc+t78Pc2XeTFva+ZBgsGJ6c1kpnquPIfrtXfvbvj
-	 etMfuaV5abYeCZeic3ECwOcUppm/ImwAzlNCIi4ZMZIrPvDPwgA4Vbp/I0o6L1Q+gNA==
+	t=1797400755;
+	b=uy/dPXbcKDjU/I7BgEufzhmrgeCxFLgAeMMjvSULPv5/zOySlRlTkxfbXcBjgkvun9Xb
+	 GkmFMpwBq1aBiqGDL4LmsDy3o367XnxRbECA+0CythKARmzAGQAl5ijU8HppYS+IDdLUC
+	 X1c+bwm4WHn21lvA+H5Bl9YKsJJU8rUVTiXPHQBTYQJjCcDvztkyEC8Q4g4VOrSOSmvdd
+	 N08FrzNuhJCq+KQU2wJRgmn/Sow2+unxH7+h4oGgtp6W6bbHdLFdud+Fv1/bIoaXunWpm
+	 QQedkYA/K/zMI01z5eRbDdvb+KD3GGSyfcsFna44gVgfluF8czvw08DWtKdGokwUZWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400755;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=M7NmYC/Iylm9myghHwqILim55SAUt9QrM+UZYk0eJlw=;
-	b=pfJN76mkwjuhhQbmr1auapwD6N9hFQ7qW/YCJawUdds/086Zj9iuRAKjS7my+REhRpIs
-	 s8+NaSvSVBivbtJfaXvBoTe9C3TYoozITSeGNdmzExWtRoW9ydEZwT3MzMhMJZ9BUdfy9
-	 wJYBdYuGg4jfq/s1/ZvncRh2ioZOq12YNtFIxf10pL/AIw3kVVEiQv5hA3ZFf1pFY0WR3
-	 gCBAH27zn+d0YiC+uvQgvLjsKzlLO8ant+t9KcV13d922YtSlqnIN3+qmyK5v4Jtvysuu
-	 tP1rbgzmQBGCs+kA5uRCE+qzw9UrMDMZchpgXfAToDtmcFznwHxuHXGCktxb3bTDsvg==
+	bh=dNVUV/A49Io3rJbv1pxsxCW+OrYWpx4aOvd30GMM9ts=;
+	b=0AT6IZi24Z+TLSxLhZ72a7PZpdOAnMEqJ15e3F9HAin/3fKN/2y1pOmaVoZlTm3W7RVc
+	 5jSZ0NchgPtUY0lbJsA+ft4fOMGusBr2jslSDXieTybb/WHgztenPzigjEsnlhgmTS7Kn
+	 7ujJbLR6ZHbo+VbdIbidoARnf9Ra9lHV6YCgiR79akRbWFA7vjNLbW0NUWh34NXe2pSyT
+	 g3ZStHPHlWQXmlSwcOYzmID5h+HCPcOvg7DXmhlcoScDxbteZYmB7jlNlHc8SvloLT59K
+	 nXG5wM1xwHHqkjKQYvbpwULQWmaHOfbzm/jA7mt3hOa5hjmXwQ/vJtFhISLeNn+o5hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lst.de;
 	spf=pass smtp.mailfrom=lst.de;
@@ -23,24 +23,25 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from verein.lst.de (verein.lst.de [213.95.11.211])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA5CD606A33A
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 05:53:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA5CD606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D070C606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 05:59:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D070C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
 Received: by verein.lst.de (Postfix, from userid 2407)
-	id 0429B68D0D; Wed, 16 Dec 2026 06:53:28 +0100 (CET)
-Date: Wed, 16 Dec 2026 06:53:27 +0100
+	id 034BD68D0D; Wed, 16 Dec 2026 06:59:10 +0100 (CET)
+Date: Wed, 16 Dec 2026 06:59:09 +0100
 From: Christoph Hellwig <hch@lst.de>
-To: Chung-Wei Lan <zwwe1f@gmail.com>
-Cc: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>, Hannes Reinecke <hare@suse.de>,
-	Keith Busch <kbusch@kernel.org>, linux-nvme@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] nvmet-tcp: use an aligned buffer for the TLS record
- type
-Message-ID: <20261216055327.GB19841@lst.de>
-References: <20261215191826.110245-1-zwwe1f@gmail.com>
+To: bbusacker@micron.com
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Weidong Zhu <weizhu@fiu.edu>, Chao Shi <coshi036@gmail.com>,
+	Sungwoo Kim <iam@sung-woo.kim>, Dave Tian <daveti@purdue.edu>,
+	linux-nvme@lists.infradead.org, stable@vger.kernel.org
+Subject: Re: [PATCH] nvme: allow Host Behavior Support Set Features
+ passthrough again
+Message-ID: <20261216055909.GB19945@lst.de>
+References: <20261215-nvme-hbs-passthru-v1-1-31c798fbf08e@micron.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,10 +53,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215191826.110245-1-zwwe1f@gmail.com>
+In-Reply-To: <20261215-nvme-hbs-passthru-v1-1-31c798fbf08e@micron.com>
 User-Agent: Mutt/1.5.17 (2007-11-01)
 
-Looks good:
+On Tue, Dec 15, 2026 at 04:19:34PM -0700, Brandon Busacker via B4 Relay wrote:
+> From: Brandon Busacker <bbusacker@micron.com>
+> 
+> Commit 1161be71d1ec ("nvme: reject passthrough of driver-managed Set
+> Features") rejects admin passthrough of Set Features for Host Behavior
+> Support (FID 16h) unconditionally, before the CAP_SYS_ADMIN check, so
+> even root now gets -EACCES.
+> 
+> That breaks existing userspace.
 
-Reviewed-by: Christoph Hellwig <hch@lst.de>
+And that is intentional.  The Host Behavior Suppored bit is the guard in
+the spec to not allow passthrough users to enable features that the
+kernel driver does not support.  Allowing passthrough breaks the whole
+promise of that handshake.
+
+I have to admit I have no idea why the Telemetry supported used a Host
+Behavior Supported bit, so please do some research why that was added in
+the spec, and then add the required bits to the kernel and enable it
+from the kernel.
 
