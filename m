@@ -1,63 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434210;
-	b=tnYKhFQGYBzerPQuset4G90AZ9TzyjXF0smMsVRJ6sPyxBITV9Iw3MrsOMJDMKPkJn0W
-	 CjIakEl4VJKtcW4uXuRJEkXt+RkRbt1RZIzrL0LFgTePwLJZVD+9Uo96rIcVnVsuy73Sf
-	 RwaoHE6s7BUmbAbAJLIM216d6b4o6Sxt0kWkgtSqtlxbsUrhlnpVrqx0eHDNFllKUERIM
-	 k4NCjmtvcVAHqo9lvhKIoOh9D1h8ItRfhLMQOJieXKr9YJf7fHXkCePepayiEQd37DJz0
-	 PS068nL4bpa/5A0noItMTwHPFS9vuDyy6fj16wbdLonsfaGkPOcaOLulTcTrgg4g9Ag==
+	t=1797434588;
+	b=44NDm4gx9XJuXFHczbazHHPGzqVC7zOeUpAhUtUuOlOIkZCVj6XWdnyO6aE/c0o4HZXU
+	 NaUTjaFhdEzR8mfgYzqH3+nblEF+lsucrBBEdeDPbGFIuZvG4SAINcTzWNy5TiJetxEXE
+	 45Uq/EI33qs8gbUK8RTVSj4RLPM3rY+2Jwiaj1+N4T3bcMUXFdK+eXjvmpjS7vbX2SSIA
+	 0pBhPqiRluRm8zu4QotycH6Ha5vqUniR43o06OfA2jIuOrpgKPAjiBoeGAh49LXdFxttg
+	 DFieGTSE81tl3uP6IAfL3yddTqA8bliVHemylRnbnCpiTVXyj9v3O6Sk00Y5ibEJfNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434210;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jjISsQoOgsZc3df4NjVHnTi6YtxK+PBJdaRV//bBxaE=;
-	b=yhRuyQUnvFtG45es5qE8sTDhpoxnHxuLgLKWEKAjQTPi9K1K2ELTCc6H1v8ltwQZaDMY
-	 UURNK86qYbeYpYUjksnmTuLkpyv9wLe59TemFoS1UL8flb4oZXI8hrTiQv7Te994Rx1CM
-	 NJYgPc44QqGD0b/KP/Uq/55nPzFbh5IEiYAeKCILRwpJ+KvHM+RlWvK47kBX6k97NkIgN
-	 6sf95Qmqnqh4UcWmlxj+TgzhMf7VIxP/8FhPh3VNjuCL0/mNvjTIb/Se9HKXAyQ5FWK/h
-	 7P9Gsai0f9zfsTKyvPgYGscPveEfFvV1kaJ1YwGLO4pbfSwU27Rx5ANP61oWCXSgqFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434588;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uGhaSS4+z9zYwM2DOEXZUUEKEw59fZV1q/VDcqklFW8=;
+	b=wia7ZqbW+JQR+37NeURDBCBz3O571b6x2PMRxSRDX0LpvtrrQu4K7n9HI1s2qy145Qwl
+	 jC+b1CxIH70xn4UqeOKfIERw6cNANXYWbfZfg0eQN+k5LF0lAAj4J0VxCZSPZ8PS3cAOo
+	 qSQBfbVDhVRRyYh7N9Hw9DX3FyGYezCjZZIUJtdQsqyWFwDdy+UOxAXS801rgApVh7fQt
+	 9xQ7LV1IsO0BZT//6UHafB/yMbMW2nCk+Mii4obTAHyWrhf6bF1vERUr2w6ipxDT3nqUN
+	 h8In9Re0XX2SThkGIxfB5jdtGfaB9W4v67Da71VpAa/wEYuW+Ra1d3Kx/FvbYJjfP8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LX1V+PKC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MGQIXe8g;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD3AE606A31D;
-	Wed, 16 Dec 2026 15:16:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B87B8606A31D;
+	Wed, 16 Dec 2026 15:23:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LX1V+PKC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 787141F00936;
-	Wed, 16 Dec 2026 15:16:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434210;
-	bh=jjISsQoOgsZc3df4NjVHnTi6YtxK+PBJdaRV//bBxaE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LX1V+PKCkktfFiwre27T5xOXZ+l4k+TCsqN46o5VqiQrVRowc6KrKvwu6lI2Mg2Yq
-	 JSjF/Q7CM7GiomQFTO90inY+y++lXYZjVgH3j4IY05sTsLpPzmdEHlrDHKRY7Dllii
-	 ESDZ6Z0TK4Tsof1g9hW6dPTzKee/dLf6iusQKRg3Wpzne9N0gkPvomE8wUSuwS02zT
-	 tJbXyFPgQCcUJgBrwZIt9qIFrLhomRoVoNI6tnt5KmGAl0KjwcPxkE1kODD+WsWic3
-	 s/afKpIUwJzKALCZJ6AM3BwmHElAKXCKotoNfWiHGgA7RBPkBkSx3RT+7V/NAUYtIu
-	 NdA5aY+TogJMQ==
-Date: Wed, 16 Dec 2026 15:16:44 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh Dickins <hughd@google.com>, 
-	=?utf-8?B?SsOpcsO0bWU=?= Glisse <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-mm@kvack.org, 
-	linux-doc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 0/4] mm: yet further AI fixes
-Message-ID: <ayKrAyy5_09HltU_@gremlin>
-References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
- <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
- <ayJwZ_lXFziZ-a6L@gremlin>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MGQIXe8g
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18ABC1F00936;
+	Wed, 16 Dec 2026 15:23:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797434588;
+	bh=uGhaSS4+z9zYwM2DOEXZUUEKEw59fZV1q/VDcqklFW8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MGQIXe8gvPVs+vEYnXcxc6l209ZiVWyf9AcLEgncf4Y0NHPGL0RtDRhQFP4XGySEh
+	 isuFD5/sclORye02KEZIVABLC/kjVnofx0AlGFAK7DNsnVnFOCXmDRc91XJlpujjVU
+	 50txhT/m72NQQOPkIJsI3fWeL0kaUocOVoCt0Ljc=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	guolingxing <guolingxing@tju.edu.cn>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 7.3 0397/1124] ext4: fix folio reference leak in mpage_submit_partial_folio()
+Date: Wed, 16 Dec 2026 15:42:18 +0100
+Message-ID: <20261216145352.343871968@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,69 +62,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayJwZ_lXFziZ-a6L@gremlin>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 11:22:35AM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Tue, Dec 15, 2026 at 11:40:20AM -0800, Andrew Morton wrote:
-> > Claude isn't very happy with [1/4], so I did a quick runtime test:
-> >
-> > : 1) The direct path takes the lruvec lock once per folio where the batch
-> > : took it once per 31 folios, and that hurts when several processes mlock
-> > : the same file.
-> > :
-> > : Test: a 64 CPU KVM guest with one NUMA node.  One process keeps a 64MB
-> > : memfd mlocked.  N more processes map the same memfd and loop, either
-> > : mlock() + munlock() of pages which are already mapped, or mmap() +
-> > : mlock() + munmap() so that mlock() faults the pages in.  Millions of
-> > : pages mlocked per second, median of three 10 second runs:
-> > :
-> > :                              before    after
-> > :     mapped,    1 process      11.56    10.85     94%
-> > :     mapped,   16 processes    25.53     5.68     22%
-> > :     mapped,   64 processes    22.48     3.32     15%
-> > :     faulting,  1 process       7.07     7.04    100%
-> > :     faulting, 64 processes    15.15     2.67     18%
-> > :
-> > : With 64 processes the time spent in mlock() goes from 1.5us to 18.6us
-> > : per page.  I don't have a profile, but the lruvec lock is the obvious
-> > : suspect.
-> >
-> > A 6x slowdown is a lot.  Many processes mlocking the same file is the
-> > case which Hugh's mlock rework was written for (ebcbc6ea7d8a
-> > "mm/munlock: delete page_mlock() and all its works").  He said "We have
-> > recommended some applications to mlock their userspace" so presumably
-> > real-world workloads care about this.
->
-> Ack I'll take a look at it.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-OK I have a version that doesn't hammer the lruvec lock so hard, will send
-in v2.
+------------------
 
->
-> >
-> > : 2) A batched mlock cannot tell "my munlock has already run" from "this
-> > : is a second mapping".  If two mlocks of one small folio are both queued
-> > : before either batch is drained, mlock_count now ends up as 1.  That
-> > : needs no race and no second CPU:
-> > :
-> > : - map 8 pages of a memfd twice, mlock2(MLOCK_ONFAULT) both mappings
-> > : - touch the pages through the first mapping, then through the second
-> > : - munmap() the first mapping
-> > :
-> > : nr_mlock then drops by 8 pages although the second mapping is still
-> > : VM_LOCKED.  Without the patch it stays where it was.  Reclaim will mlock
-> > : the folios again when it finds them, and mm/mlock.c already allows
-> > : mlock_count to undercount, but until now that needed the folio to be off
-> > : the LRU at the wrong moment.
-> >
-> > I haven't got my head around this at all yet, but it seems minor.
-> > Shall poke at it between eggnogs.
->
-> OK let me investigate, wonder if it's similar to what Gregory mentioned?
+From: guolingxing <guolingxing@tju.edu.cn>
 
-The undercount was pre-existing it seems, and unrelated to this series.
+commit 0a10fca0f1545af1f9b55323b8d6958c12c7a7a6 upstream.
 
---
-Cheers, Lorenzo
+mpage_submit_partial_folio() obtains a folio reference with
+filemap_get_folio(). If the subsequent position check fails, it
+returns -EINVAL without dropping that reference.
+
+Call folio_put() before returning from this error path. Leave the
+folio locked so that the caller can invalidate and unlock it through
+mpage_release_unused_pages().
+
+Fixes: ded2d726a304 ("ext4: fix stale data if it bail out of the extents mapping loop")
+Cc: stable@vger.kernel.org
+Signed-off-by: guolingxing <guolingxing@tju.edu.cn>
+Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+Link: https://patch.msgid.link/20261016142524.655789-1-guolingxing@tju.edu.cn
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ fs/ext4/inode.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+--- a/fs/ext4/inode.c
++++ b/fs/ext4/inode.c
+@@ -2425,8 +2425,14 @@ static int mpage_submit_partial_folio(st
+ 	 */
+ 	pos = ((loff_t)mpd->map.m_lblk) << inode->i_blkbits;
+ 	if (WARN_ON_ONCE((folio_pos(folio) == pos) ||
+-			 !folio_contains(folio, pos >> PAGE_SHIFT)))
++			 !folio_contains(folio, pos >> PAGE_SHIFT))) {
++		/*
++		 * Leave the folio locked so that the caller can invalidate
++		 * and unlock it through mpage_release_unused_pages().
++		 */
++		folio_put(folio);
+ 		return -EINVAL;
++	}
+ 
+ 	mpage_submit_folio(mpd, folio);
+ 	/*
+
+
