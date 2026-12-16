@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420541;
-	b=F2juOznpjEGbFIpfKya9MydsNMljiKkjr+J5fu80Q9dfaqSSS2ZwUqgE9yLV3VhDRuLA
-	 UGZFwQuAntqCW8ihTPju5MpFBzhkFpr737lniwjG5UPS8UTjBACezO+4H+v8IGGALiLaw
-	 LUEAapKAjC23sHodJeWK8XIQDOM7hGZ45C7kcSu7wFpRX+gRJzTGebA+6KMQKYn4sIK2j
-	 27wJeAz7PDB1YPjQPoMnKMXZL2q+fCSaA+6sMc3e2fn1Pfdd5xNB9Bryyog9X3qYAxlqM
-	 BQlz4uWyaDFm8dSn1fFoq36fR0Z7jHolp6lBmC/Um39711YbLlUXtT8HVKSkXdfFkBA==
+	t=1797420544;
+	b=CpeILrRyNRQO6GbMgX9Q54lNEn29GxkKnBwjIzL0rjSsefTzfWrrmAaV7uVfTKnX6YSr
+	 x402VlFnO0qxCqLtmoO4a6HTaQJDUSQ4Q0Ab29TTEaL/eymPvpTfVco1HrFH6LXj83JN6
+	 KjvzYt4b9jgzrdj9gSsBpfSaj6Bi9nYhbLxGyZ81LNdusyvdWZ6IMo8ZMTHlKG3jALCeP
+	 lmVcuz8LcIAmijoKbk2bGSntUtkch2CEkmTPlLYsMpjtpLsZii0hhQECn5XVZbQO3UBjd
+	 eH8iedZzyS/bkprI7cD0P046b2OGMkKv30Hj5tYGP3xD7HHcbRbWX6loBuc7zvw9ehQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420544;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8baYny0pZkm/2gol5qbesGAgz0pprT/VTj/eCWGO1fo=;
-	b=EGaa4ZAUnbJzFbK1qnDv6WOoDe1GvZ1YU45eudkeDTSdPzOLvkiUU1/NkkAg8jkTCYsG
-	 7/e4mf/C9gR9Sdn8cv9Bv7zDUuJxCZk/QU77QWz3QzfyWCwspJ42VTS8zyE0DAs+v7reO
-	 AHQ1PkgSHuOKE2Ptbbj0zrayd8fU30qyMcQLZ8YmnqvP4ReJdr77VOe4z/HK9qDxL+YRl
-	 8u7sxHi393Gl7o9ey3JW4XRKSIGqcQDgAHe/kCk2+9fGoonKLNP4vEsA7iRtR13ZaFP+4
-	 DvUtwTWA5PsXFnBG6TMJ+5Hih42ygV9eowFtgUVvF3meU+01OBKfBHlAU1p/vcPZRSg==
+	bh=xhwS//rDcis/tEWRgFE0n3l+25/DeVKFQ9J1mZxjB4w=;
+	b=VCo+YQrwrfGrlpbPKAxW+cIWO1boFjPAZik4FMCiRuTCiX8dtp6sKYMvOmDJej6gz7/W
+	 O6N0r/48eouLeVvhQHx9MAEm01eU8Gz0hNgGHTYwu0E0omhYjrmMykey0Bbrb0fOKyywr
+	 z8+oKlS2YqRTAjqecN/xxQxueSryGC7Df/QL69UFhFh5hwKxOAlGRwEXHLCm3gvt+hHaf
+	 aPosMdGnBl4XvNfqO+s1Uf8FIwpAWpj3uZsGV1gS0RdIUXkMRlWxZhvVI0NADRavLT0CA
+	 0S8pRgD9mNRvRrSFsmENBPKLGiyr9EPKy0B5CqUMbzij4IMlfi6oJaDcUP+ooSDsdHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LeINzqFM;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zrONZj5L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1022606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:29:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97391606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:29:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LeINzqFM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F1491F0156B;
-	Wed, 16 Dec 2026 11:29:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zrONZj5L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC5F91F01562;
+	Wed, 16 Dec 2026 11:29:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420541;
-	bh=8baYny0pZkm/2gol5qbesGAgz0pprT/VTj/eCWGO1fo=;
+	s=korg; t=1797420544;
+	bh=xhwS//rDcis/tEWRgFE0n3l+25/DeVKFQ9J1mZxjB4w=;
 	h=Subject:To:Cc:From:Date;
-	b=LeINzqFMxQlroUnMW51xidRDiRWmhD0XQRLMO26S3J1fqkVV9tQ13Hlpa5tW3vrXP
-	 7C8U8WnTTK6Ygd3Rk68JtikOsCM1fPd4r12MwRM5Xk1PDsHK5VvwNiV1IeeyigkFYi
-	 koyqqDMaXU7viI4LsBUTMxWJs56cGkYyAykgOAf8=
-Subject: FAILED: patch "[PATCH] parisc: Use inc_irq_stat() for the FP assist and unaligned" failed to apply to 6.12-stable tree
+	b=zrONZj5LrjlOdCpYgHWy2LCLRAi0MDkAQKKzHWLQ9TPD3DWGUoXe/SmCqUpZPFmxJ
+	 NFDkxVbbjvN0q8SM8g8mjXyFMclrkdfKlSEunJigaoY7IhxlOYBCrJjer8TIRVXm7J
+	 V/NW5930E/wTYDYW/8F3+xYQOIeWmgsRdFRyW3NI=
+Subject: FAILED: patch "[PATCH] parisc: Use inc_irq_stat() for the FP assist and unaligned" failed to apply to 6.6-stable tree
 To: mattst88@gmail.com,deller@gmx.de
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:45:57 +0100
-Message-ID: <2026121657-routine-tinkling-d492@gregkh>
+Date: Wed, 16 Dec 2026 10:45:58 +0100
+Message-ID: <2026121658-angriness-gosling-7b2a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 6a923ca66ddd55f09b8005cd6968a715f0501015
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121657-routine-tinkling-d492@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121658-angriness-gosling-7b2a@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
