@@ -1,150 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797447855;
-	b=YRi8aroqwo8zBg9DE9IaPsI1hLN+ZTloCRzfFAcuFYvPXwvYRhHyk0BfC4w0hEGcK/0e
-	 chX5zc72ykg5FFdFVbv74YDMu9jo0YYEcyXq7aRZgIUkn6GsSrVOmr8Aj9SlEdoDL3YBA
-	 nJnNyvxHj1J/ZptjCCzQqJpk15OlCo00ttdFkpVWNssAySqsY6zytWFVeWdecNCEJfN4C
-	 oz/GQ2AGg9Ou6iW2pIqQBoDXXRxZhLW1hDq7BoKJ1iTLd2lPFK6KtTBnPcmAH4dcpkaV6
-	 fU25391VQCMGfwxzW4Wsx38YUW3tfFlEwc2cHsmjuxq45gejqhiY5Qbs7e+T4qyrfkQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447855;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=d5WpvAYQGGuTSH251KTWPVNTSgaMxFRRdmT1GEVUcRc=;
-	b=jZBLtoNVKVPzQ71BjXW+Sphpz/JIFoUvsZVqjUTzNp1s9f+YQIXYCPNniDF9HV7tlW3m
-	 Stj2g08qOpxuIvABgSVw0lSOoCmtJYRmecqZmqhpdf7qym0fJMWjk71X8Hp7+p+YAV8Pp
-	 DN2IPIXqB4hrf/Q4ebsTaDnrtptDq2HDnkqUNNwNEWc48/0Wa2iQs41OpsNH6d0lEZzDa
-	 Va2TSkb9Z0dA8sigRQthInb/ivbYR2QYelwjW7m3oXODI6ypz6W5rbe0sHC4WrR+uYkMg
-	 R1uoBbafSdtMyCHaLc/glwcX+g7aEtb9+94Txdozar8RHsHvQ8ftUKGHrxLwG7YNEaw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=micron.com;
-	spf=pass smtp.mailfrom=micron.com;
-	dkim=pass header.d=micron.com header.i=@micron.com header.a=rsa-sha256 header.s=selector2 header.b=LUI8VZGD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.15
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010015.outbound.protection.outlook.com [52.101.46.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797448089;
+	b=joJAhKrjgNnLr/WqbJWbq9yv2GY5KOoHGMtisUSml48rZMCxnfFtYwFoKZDyv+n/AmA3
+	 8ukLCyBGpmNMLF6OyB43zH/lF/HIkWLwoc2oHNB6pMAIpY0oDDv5T9QizOaoj2XJTIasa
+	 L8foF46ldK7waq9eRKumq+gNpxOY/pFmdc5FQl1O2CtAIHhfmVuA6EisWYyZO1v3YptGR
+	 6B6wng4WeDVprntAnsPmLi2nDW9DkPWqS6WqjzJaHK3T3xAlK3cG/swS9+XPn+87Spab/
+	 FRS3bHZGjHRMtHECrv6vztpRUJFEMgeYWd4bLzyItg2YPMwZJbdfUyTrPzv7NsEx5vA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448089;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=A/qBQI2BUgRKTQYLky58hqLtwy7fDWFyGdTDAk4de/o=;
+	b=LH4MJpw/kXorOlk3FCysIpOpwtqYM69efr5jAWl2l/c2wWAVxCIwjykeoqEPG8R2BZnt
+	 QrZF/ObnJZnlB7ekR5dVwZ4ySJoXR4tjpBi7Rfi3moM1uBJjwNkgJdNiyrfFsZ8EmLsn0
+	 3/5OS/S0ajaxq7GgN6yiA3BiKG8Dc40aSBJp501oNSkSrILcStefdzZD8Pdlh96vDLoNj
+	 c0bvI2ofXgixUoONKiquD8iC3fpeELQrRj7L/G4bF8SmwI64FM8mypiuCUYMkeVsed+5N
+	 JauJGhhdr0pz0pS3QQiP37MKeZNBR8K2yM8QAVMLOFXMq6IiN83Kdp72O9UPOQcpupA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IjSa9SB2;
+	arc=none smtp.remote-ip=209.85.215.182
+Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C08C606A326
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 19:04:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C08C606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=micron.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=micron.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CD8606A322
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 19:08:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47CD8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=micron.com header.i=@micron.com header.a=rsa-sha256 header.s=selector2 header.b=LUI8VZGD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pf75MeH/heL0bJLc4YrB1QgCRNC3T3NtLR3htYDIOsEyrynv+aG7HqaC+gdflkesg53B4yRDSLeLkhSIz+xp9exmsP7iD1kryztLt5LNxDtvHolVMmopq6bfVvcVTxBHDxLv6TybOXnvD08sEDTvArVlrNg/m+w3k1cCSwF4oNx9KtuQTcHrAEkJ5uyck/mfhPdoY6yucUVnrYEytVW9dcE47iw63xv7bEW5FioRSMkT5Y6ACGGSNrCifM+obP9xhDkPJ79NjW4syIQ/wmYMzncIGuiOp0JLMkXQGvj/ktf6f/rUpWllg+alKXc3JTxmosVpdN14C2XT2ZJIvUv4bQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=d5WpvAYQGGuTSH251KTWPVNTSgaMxFRRdmT1GEVUcRc=;
- b=uIXwEI6jCB1226QF5DN/aKF/4NHRMJDSJdOfyxNhCL0J83CoaO98q1379AU+pf7x171Em3xKpqa5ZkEf/yzRsOd9pSHp91m65HKF5Fh+rfQ2WkK11roezHjuBm12lUfyE1xbNqWsJIGFwgv/ITde4SqjX5YFEFCse3ywsLhZfLCbqyRT7/fdeJ+V8cqfLK58WuK3sZjWxvlTqjpho89Ow8frccW+keLngWQOgHHc5D77T2LCgBgztDgxsJM5qeYktU4qN23Q+CD6052o2ihieq/77welnpYKf5ipCKaQ9DdcckAZNKEaSZSWjZuaJ3vuEtTNMZos6lkGZgCGNKc9yg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=micron.com; dmarc=pass action=none header.from=micron.com;
- dkim=pass header.d=micron.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=micron.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=d5WpvAYQGGuTSH251KTWPVNTSgaMxFRRdmT1GEVUcRc=;
- b=LUI8VZGDAD4/8lPQVOKPdpQjFgUQGSB4k5jrqpSy8XKDOcA93YrHmf6FNZV7tDp0leJS9/rktnZLO+rkzzTfZbOnX8jQZbKoglJhnrBTBepG6vm62dhu/oCwbfT4E6571cF8zRdY8VThInT1YX1tXqpFUpWm04en4m5LOrpVZI3YSJ0Wd5Mjjau6JPfwrbjfRqU6UK3BAGh7qKXlO+LdvyT+LhlFphuFsa4yjvCfbE9p2EeXttxhmODMUSz70p0aJBUKGCLf4vWXI4olEpUq/GSsghEOc9Q7MtDXe6Muj/g8ql0DktjVsXWK+CaJXJCMpDTexZpFBLbVrrQ8F9q9MA==
-Received: from IA4PR08MB791158.namprd08.prod.outlook.com
- (2603:10b6:207:113::19) by IA3PPF4CC872924.namprd08.prod.outlook.com
- (2603:10b6:20f:fc02::28d) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 19:04:10 +0000
-Received: from IA4PR08MB791158.namprd08.prod.outlook.com
- ([fe80::8ed4:fcd3:3859:8f12]) by IA4PR08MB791158.namprd08.prod.outlook.com
- ([fe80::8ed4:fcd3:3859:8f12%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 19:04:10 +0000
-From: Brandon Busacker <bbusacker@micron.com>
-To: K <coshi036@gmail.com>
-CC: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph
- Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, Weidong Zhu
-	<weizhu@fiu.edu>, Sungwoo Kim <iam@sung-woo.kim>, Dave Tian
-	<daveti@purdue.edu>, "linux-nvme@lists.infradead.org"
-	<linux-nvme@lists.infradead.org>, "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: Re: Re: [PATCH] nvme: allow Host Behavior Support Set Features
- passthrough again
-Thread-Topic: Re: [PATCH] nvme: allow Host Behavior Support Set Features
- passthrough again
-Thread-Index: AQHdjZA7UcJVgobR+kOsi5PZfKJuBQ==
-Date: Wed, 16 Dec 2026 19:04:10 +0000
-Message-ID:
- <IA4PR08MB7911589A9455944F2F9ACDCA8FD95E2@IA4PR08MB791158.namprd08.prod.outlook.com>
-References: <20261215-nvme-hbs-passthru-v1-1-31c798fbf08e@micron.com>
- <CACd_6n3UYYbXSuYk6u_xU5StK7JcbY5LWgTYTFrYjkxVeZJ2CA@mail.gmail.com>
-In-Reply-To:
- <CACd_6n3UYYbXSuYk6u_xU5StK7JcbY5LWgTYTFrYjkxVeZJ2CA@mail.gmail.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_6fdea275-d6f3-438f-b8d8-013cab2023d3_Enabled=True;MSIP_Label_6fdea275-d6f3-438f-b8d8-013cab2023d3_SiteId=f38a5ecd-2813-4862-b11b-ac1d563c806f;MSIP_Label_6fdea275-d6f3-438f-b8d8-013cab2023d3_SetDate=2026-12-16T19:04:09.880Z;MSIP_Label_6fdea275-d6f3-438f-b8d8-013cab2023d3_Name=Public;MSIP_Label_6fdea275-d6f3-438f-b8d8-013cab2023d3_ContentBits=1;MSIP_Label_6fdea275-d6f3-438f-b8d8-013cab2023d3_Method=Privileged;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=micron.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: IA4PR08MB791158:EE_|IA3PPF4CC872924:EE_
-x-ms-office365-filtering-correlation-id: 8dd6a8aa-8f1b-4416-c1ac-08df5ba75de6
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|11063799006|5023799004|56012099006|4143699003|38070700021|22082099003|18002099003|261028144727099003|261026140227099003|261021121427099003|261026121527099003|261022105027099003|261022113327099003|261102123227099003|10067099003;
-x-microsoft-antispam-message-info:
- IQ/kvV9VFMpcFouDkimMalkmbyOKDFRpTTbkveMqlpwJJnqTNKW5RopvKU/4LofwW6B5bOBHMbDN0fluXtuPKFrB0L1WZbE7aAewW3gH1m1yzHDJ+DHh8c7kBP1gWmyOBOlFtnAelqjUsfuqelgnhJYtwBzZDDflKQC+vKQAEAj5ZdZzDf7d53zkNvFVEnJN0EKBgvP62s80x7bu+gKdm8k4OfadEiBUr3ix/4+4jmeEQQ+J3BbfIYmJnq9OuZIf5dnC794R4JkYCDn13UkRsif7y95FrXaDgWKyPWvqG+HpB4D7Lp5DWZtw7NneQRcCJxHiVLsF00ItjWvR6bBRmvLu6ZItBNxcE2Vv2cB7oAv3ALUsTPZ3fEcUWGKPq/qx0h+5hrghxcC8f91FxGP5e0OkVx7pY8Sc3M/trhj0yV6sJVzeoG/BR6apl3ECHqVUlVMHh3BhxyC26sQaMYRMWW0IwFLbVbkA1lAD2MwxvSW6hopfOPCSbxVcCKHOjpwBjvHWn1BGa4NWR2WI/r0zbrSGGcS3HOcjVvVkQp8MJ4c2V8A2ELLTus+Mb3N2+jiqz0doWYZGJkvGc9CT+Gus4Y8Ry01zvckEFFuHSIYf0jUAaYaF8paTwSmb0qwtyvbIvMn03wnaoclgsB3v4dQMC3WO4j6jKAu3xoyJbdtkI9hrFaQSQpFTAArHMDscWjDH9Cfzo+PqAprLEtVdGsvZorMvrcLc68ElN/MNlWdvghc=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA4PR08MB791158.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(11063799006)(5023799004)(56012099006)(4143699003)(38070700021)(22082099003)(18002099003)(261028144727099003)(261026140227099003)(261021121427099003)(261026121527099003)(261022105027099003)(261022113327099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?uyAtwNw3WjpumRTiDjZuQVS9lVH1HPzMcfHPV5WPNGZIelfIzzgT9Dg69v?=
- =?iso-8859-1?Q?JEgoTXGg4lapXXmlf2CYR9B3brvB+R4mZJ1gHWxA0YW+7/fEvzVqp7AfF7?=
- =?iso-8859-1?Q?uiaMOR2wH2htqzQROt8j6FAxQWjJveWjyAG31iR5FWu3TPngdgTh3ywKjE?=
- =?iso-8859-1?Q?42qbz1J7GIe5CTxsJO1reuTY7ztGJNdnznUJSuFG6lh3aeYNKsdOipDY1w?=
- =?iso-8859-1?Q?X5YZHYfyJbiponvv2X+sl5TBrMioE6mk4RbgWksY1sowquICIueORTOJtN?=
- =?iso-8859-1?Q?yCJT+6jqnPkzvVC3xbDgs2y29JHHQUXktekSjNHFs9D6gXNXsqKYyxwBa8?=
- =?iso-8859-1?Q?NBzkE+3v7JMZ+6oWADerhvCo8yhqUtgqkS7hsknkPUYAf1jpqEHnscizJu?=
- =?iso-8859-1?Q?eBgcdmmLWn63q38AaQoXfiuZfpj19OT9BM/id3pJFcwZrerUV3GAVU1Gsc?=
- =?iso-8859-1?Q?jMjncnrKnEsw2o5Pcwd8tn+MgK6nx0HYEU9TlAQTRi+B+tjaI+k0seUkBK?=
- =?iso-8859-1?Q?waW3V+ekTS0IFmerUMIXj9JpekJNcUG7dAN3481f1VFquvZ3kKUpJt3hE4?=
- =?iso-8859-1?Q?u3n5Y6edDjdyLXbLdlVJNkEB2gsAqw3DePmUKRS7sNP/L+zUQpl8Iu+hYJ?=
- =?iso-8859-1?Q?BoWQ4H+et0cXEHWWJYmGctvXe1SXcm098r56EOrLeFKEkdUoCWwNNjhau6?=
- =?iso-8859-1?Q?2QiiOhzgXfAtC1FG5ZCwzV2L7iRTpOqBVoNoxjSZQQcYzS7vJXIWZEnkuV?=
- =?iso-8859-1?Q?9WC1h2D0rW9f+OXfDOSAiHnRd4jxLCxkJNn2G4OPa1h0ybZBnprMsUUN9w?=
- =?iso-8859-1?Q?P1tgZ+T+I2u8kh4bBHHCcovEUbQS1RCss9/ud0YHZuTHTV21h7l43/+Hlu?=
- =?iso-8859-1?Q?Z0EeXoR5zqQGhXMMrGBB8LFEX0L0H180qtQ6i4gPENGOCBpJbsN0bNkJCM?=
- =?iso-8859-1?Q?IO1jUx7c7H0/AxpQK/ynWxTuP/XTmzmQi7mvqmAiqy9ibG/fWmhcZDaXIO?=
- =?iso-8859-1?Q?oykGyik7AFAqEiKZJgUZLJjPm8zpvyy+Y76trdLAuSyIIxlaHbSJ3rISmU?=
- =?iso-8859-1?Q?vmZwnB+oE0KiVukL4WZaumR6ARWSuRHvVLqNpFTbm586eYYLDs+EJ6UoUL?=
- =?iso-8859-1?Q?pdnyw9zNF+lu6LOvCtgqKNFqy/DG8GJAyt/+X0D4ZdGlWF+EDY/KK7ppWf?=
- =?iso-8859-1?Q?FaFQ8v5pQ1rgehjxPin3UHWaHqJOWgvKv1ePJCf2KY+r3dPHkzhiC9daua?=
- =?iso-8859-1?Q?KFwQSlie3XV8MUaxx4DDOqI370+N1yg/n3nr/xAYipUam3bRt+yvjT/IOh?=
- =?iso-8859-1?Q?Gbxa+sZPlVSELTTnlDYOpwatfg8AjespBkiDNR3Vpb8SDWBHjEREDafPTe?=
- =?iso-8859-1?Q?L2kldu++Kfp1ImUb4Kr69x9zVhpVNMnupd0AxsRNqAWo9KmfM0ta2Ag/4b?=
- =?iso-8859-1?Q?rIaPuGABVI9kzzs9TefsMnB+AICpSQRASfpqokZLuI09EGb3IW6fyt4okZ?=
- =?iso-8859-1?Q?gk1V0UKkzX+DB0FQV9BoPAYknOexcEJuvQjHyvpeIeqcZlML7AkwWS4z2D?=
- =?iso-8859-1?Q?1+IYm1Idh0lJBRnXds2A3BiXmkamBBtKpM/o3j734pBaJiTNV591Qk4h70?=
- =?iso-8859-1?Q?+d0OR2lW7qAQw+1aK29kKZKWLu0HnEw2Jpd9MqisGsn+iK50InRU5YPalN?=
- =?iso-8859-1?Q?ZUZ9DOT0pj7K/iUi2BvVQSV3qPIIdjV6QkkWDUFN0u4FBoh6/Nil2pvusw?=
- =?iso-8859-1?Q?Ow/1z8wGx/qNfcKEUwfBjzP78MpOOwFrKSbjA6Fj+sqOlyLSIPS4+uJuhw?=
- =?iso-8859-1?Q?AvwkfeUpqQ=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IjSa9SB2
+Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce1b324c772so1293281a12.2
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:08:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797448088; x=1798052888; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=A/qBQI2BUgRKTQYLky58hqLtwy7fDWFyGdTDAk4de/o=;
+        b=IjSa9SB20dq7KG47j6PKdCE1ude/EqmKGfipkhmVHyP93UhFFZ9+uII6dYdJCwc9YV
+         JjanpIVr1p3xtPton16QJEjcG4ChEU2GqMTnWOwPrLy6r+FVUgkTYZIpnXkIDJ7oxY2Y
+         S5TbdPGyqrw7f0GQpNiLSoBNB4MjbC+xQS5gLAq4NRH8keCtVs8vuqmD8nAvOk0ul5yc
+         sNhDmLnJuONVhDgJ8WyTcULenjfc/uMUXPXrQMgeFiXWVCioNY5o0c8LMthSUZowBnK5
+         YVkppWlF+wUfhCpv80WBWHxr9SRmo6kYxC3nKYHRR29jxUqac9fdWQV0hgMt8DyP7cTG
+         f2qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797448088; x=1798052888;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=A/qBQI2BUgRKTQYLky58hqLtwy7fDWFyGdTDAk4de/o=;
+        b=mGKN+ARyNYp5jEWsLEFnO0pwLn1xXQcbVq3v3/3GpAx9S15XXGuBqrFLtpeY2PbuAP
+         Fqq445SLrrFUb+Q9WEcszbhnMsZyA9GmV9W8dgbbroB9VNM+/pNBbnU/wTjqUzujssnJ
+         YXUM4ZfWN2TaRzTRjcIMyfJ5y+AShb7QD0gW+Zpw44ibw7ZYfT6MY/XX0NRXFy3K03Dq
+         H1QGQDkhmOPE9WmKOoyT0UxMTThJjmcpZU5oKn48TvcLQf+RyAPe3kwuU4JUc+ewIoZu
+         26q7N2sFjvZAhp1RnYYrr+kEYo/R9d4aXOE4DxE3mLHQN5MFc0LmAFb5jOsz3T2c3DoR
+         O/mQ==
+X-Forwarded-Encrypted: i=1; AL+hErFUl22bCffF+Xt9vXVcJmnNTG1SMkGNtjT++xJghrnkaieTXBKKmKMG9ExWixEJAF5SBN2Dxu8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFCYE3DSKtT7ncLwB0hFMbo82Nt5c9Av/wGy7/V5c/9KlK9xPLb
+	3LKPg85qhHDKcw94V5/nI9CJ/0fZn5939zvUHXrhVoUERaeR8zdCU+xdMI8A
+X-Gm-Gg: AZFdTZdMZDrZGPnAVMfuFZMjRd5YFGyA9PouVmXg7ty6X185MNcV53R/zyQxi6snYGI
+	+pZf6xn1p+V889gy3yLa+y0V9+rAmIwXFpkGiIYv61aPzBGfa8Ay+YepVTBUWMBi72U3shWqILd
+	V7vufhMiQlnj61e6ZIO2lAl+A368UwUTXqjTatHOtWtuPRzfU2AvVtphe5Q9m8hwPZ7gSrboZNv
+	3Ouac4b6V30gh2vOuyPdWsjBPzXh8Sq8vwS+5AY++u8MwfSxOUG3IAbJDznsCnIyGHNuCc93udX
+	Sph2VgzMs4ixUSwogEB2PiTUyiK6rE7vI7uRkJthraF9tPwON7sNKDl/b99tIJXUlvAgLgXnBT4
+	yGOZOLiwA+8LhUSRG3/vIAteUMv1x58fL0sPKYWiZyixwo97fjPevPz5o0O/AmLB2DMYRHyTdRv
+	gtzM7PNCK9W4InIvyI46J9OuVzU2IcSLX1W2r6tAoAYGdIhiXnBwj/y533YBwjLbYqFo9zVgOYt
+	9LGPvuX911USgMp7XykGXouvTP/13OT3/YIbks1uH46oxktxSx/IzvBCuy+p9gQFEJQBRqZo8jR
+	lvqtd7D6B6bFZSAT6CMRAt7+b5uca4D+YUSGrjso16Tbi1lulpM4osKPBhVsn32FTuQJUFYvJdi
+	7jA23b9DxnX8kHg==
+X-Received: by 2002:a17:90b:4b0f:b0:3b3:fe22:273d with SMTP id 98e67ed59e1d1-3b94c958bbamr2946611a91.41.1797448088458;
+        Wed, 16 Dec 2026 11:08:08 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e35153sm11948525a91.1.2026.12.16.11.08.06
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 11:08:08 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Hans Verkuil <hverkuil@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: bttv: delete I2C adapter on control handler error in probe
+Date: Thu, 17 Dec 2026 03:08:03 +0800
+Message-ID: <rc-900-20261212-vc-444-858cf1e82718@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -154,53 +98,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: micron.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: IA4PR08MB791158.namprd08.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8dd6a8aa-8f1b-4416-c1ac-08df5ba75de6
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 19:04:10.1971
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: f38a5ecd-2813-4862-b11b-ac1d563c806f
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: RSMDLZMqku64AJxCYvG4OxD9mus/SgN+1N31APALpKe0Q2nW6r+K750gMx9KFHcTWimX4oecB/6V/X2vUqXnkw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PPF4CC872924
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 08:57:18AM +0000, Chao Shi wrote:=0A=
-> On Tue, Dec 15, 2026 at 04:19:34PM -0700, Brandon Busacker wrote:=0A=
-> > The Set HBS column is from a direct "nvme set-feature". nvme-cli 2.13=
-=0A=
-> > "telemetry-log -d 4" exits 0 on all four kernels, because it ignores a=
-=0A=
-> > failed ETDAS set.=0A=
->=0A=
-> Thanks for your work, I checked nvme-cli v2.13 and could not find any=0A=
-> ETDAS code in=0A=
-> telemetry-log (get_telemetry_log() in nvme.c), so I was wondering=0A=
-> where "it ignores a failed ETDAS set" comes from?=0A=
-=0A=
-You're right, thanks for checking. That sentence is wrong. v2.13 never=0A=
-touches ETDAS. get_telemetry_log() just uses dalb4 when the controller=0A=
-sets LPA bit 6. nvme-cli started setting ETDAS around DA4 retrieval in=0A=
-e6deb5e877 ("nvme: Enable retrieving telemetry log data area 4"), which=0A=
-first shipped in v2.16. So 2.16 and 3.x are the versions that hit the=0A=
--EACCES.=0A=
-=0A=
-That also means the hardware table overstated two things:=0A=
-=0A=
- - "DA4 pulled" on the 6.1 and patched rows only shows that 2.13 read=0A=
-   the log. On that drive (7500 PRO, FW E3AW000), DA4 is empty either=0A=
-   way: the DA4 last block equals the DA3 last block with ETDAS 0 or 1.=0A=
-   So those rows say nothing about DA4.=0A=
-=0A=
- - The "Set HBS ok" on the 6.1 row wasn't a direct set in that run. I've=0A=
-   since done it: on 6.1.190, "nvme set-feature -f 0x16" with ETDAS=3D1=0A=
-   succeeds and reads back 1, and restoring it works.=0A=
-=0A=
-The -EACCES results on kernel6.12 6.12.114 and the as-is 6.12.116 build,=0A=
-and the set/get on the patched build, were direct set-feature runs and=0A=
-still hold. Christoph has asked for a different approach anyway, with=0A=
-the kernel setting ETDAS itself, so I'll fix the changelog in v2.=0A=
-=0A=
-Thanks,=0A=
-Brandon=0A=
+bttv_probe() registers the I2C adapter embedded in struct bttv with
+init_bttv_i2c(), but the two later exits taken when the control
+handlers report an error go to fail2, which never calls
+fini_bttv_i2c() and ends with kfree(btv). The adapter stays registered
+on the I2C bus with its struct device in freed memory, so registering
+any I2C driver, which walks the bus, or reading the adapter's sysfs
+name uses freed memory. The RISC buffer allocated by
+bttv_risc_init_main() is leaked on the same exits. Root takes this
+path by loading bttv with an out-of-range control option such as
+coring=4; an allocation failure while setting up the controls also
+does.
+
+Add a fail3 label for these exits that calls fini_bttv_i2c() while the
+IRQ is still installed. These are also the only exits that reach
+free_irq() after init_irqreg() has unmasked the chip's interrupts, so
+an interrupt the card raises afterwards can leave a shared interrupt
+line asserted with no handler. Mask and acknowledge the interrupts in
+fail2 before free_irq(), as bttv_remove() does, but after
+fini_bttv_i2c(), because transfers in hardware I2C mode wait for the
+I2CDONE interrupt. Free the RISC buffer after free_irq(), so the
+interrupt handler cannot touch it. On the earlier exit to fail2 the
+mask is still clear and btcx_riscmem_free() ignores a buffer that was
+never allocated. The RISC engine is never started and btv->timeout is
+never armed before these exits.
+
+Fixes: 01df530c2791 ("[media] bttv: convert to the control framework")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
+Yaohan Li's patch [1] addresses bttv_remove(). This patch fixes
+the error exits in bttv_probe() and can be applied independently.
+
+[1] https://lore.kernel.org/r/20261203085257.2392387-1-shunsheng1218@gmail.com
+
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_VIDEO_BT848=m (object only, no new warnings).
+Not runtime-tested.
+Trigger: root loads bttv with an out-of-range control option (e.g. coring=4) on a machine with a Bt848/Bt878 card; an allocation failure during control setup takes the same exits.
+Found by our LLM-integrated static analysis tool under development.
+
+ drivers/media/pci/bt8xx/bttv-driver.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/pci/bt8xx/bttv-driver.c b/drivers/media/pci/bt8xx/bttv-driver.c
+index 8b9ca59f9434..9004e49f95ed 100644
+--- a/drivers/media/pci/bt8xx/bttv-driver.c
++++ b/drivers/media/pci/bt8xx/bttv-driver.c
+@@ -3397,7 +3397,7 @@ static int bttv_probe(struct pci_dev *dev, const struct pci_device_id *pci_id)
+ 		v4l2_ctrl_handler_setup(hdl);
+ 	if (hdl->error) {
+ 		result = hdl->error;
+-		goto fail2;
++		goto fail3;
+ 	}
+ 	/* mute device */
+ 	audio_mute(btv, 1);
+@@ -3408,7 +3408,7 @@ static int bttv_probe(struct pci_dev *dev, const struct pci_device_id *pci_id)
+ 				v4l2_ctrl_radio_filter, false);
+ 		if (btv->radio_ctrl_handler.error) {
+ 			result = btv->radio_ctrl_handler.error;
+-			goto fail2;
++			goto fail3;
+ 		}
+ 		set_input(btv, btv->input, btv->tvnorm);
+ 		bttv_crop_reset(&btv->crop[0], btv->tvnorm);
+@@ -3433,8 +3433,14 @@ static int bttv_probe(struct pci_dev *dev, const struct pci_device_id *pci_id)
+ 	bttv_num++;
+ 	return 0;
+ 
++fail3:
++	fini_bttv_i2c(btv);
++
+ fail2:
++	btwrite(0, BT848_INT_MASK);
++	btwrite(~0x0, BT848_INT_STAT);
+ 	free_irq(btv->c.pci->irq,btv);
++	btcx_riscmem_free(btv->c.pci, &btv->main);
+ 
+ fail1:
+ 	v4l2_ctrl_handler_free(&btv->ctrl_handler);
+
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
