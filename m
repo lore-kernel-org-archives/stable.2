@@ -1,64 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797433029;
-	b=Jsf2jTf7SgbOv/jXTGFEZtSVyjleu0QEamgUUZlpe/FHEi9Yj747oehdCZckb6svdYIO
-	 Zsu7WhkgREX2a0NPsMAL1U2ctIeZGT9d00WG4E2W5gXGKGEBYvaFEtBiLtxnTE7GfZnQD
-	 TtXdfypry3AOjZVagWykTs0WgwYNrDo6yUzti77KAKwS+34DV3vIrWVVPbNfJ44CZVj9E
-	 5Oj6sOtFVC5qdoBOpmbl+A0r2ysVtBHHrVOsmnV5zSXtVJ+98NzNthHU+N862kqbYW4JX
-	 O9Mt56ygBGEboswKL2vXBjS5lexASlfRK9FofJntoDiqMRGN1ToIOkQ7+uy+r/S3FRg==
+	b=CyAElVn1sPLLphnnC6gMAdeEEN0+147PMy7K7lW4ePiklfRBCdJwTkaoejI86kNZBLqt
+	 tsjBx2E1syadmuJmWA4qDRcsDXSITl71FYl7ZDKUQEg30PJps9HgiKak/6JnvaSvP1tuE
+	 uVtVwyZ2F6xSnEP7sDmWFAcAHvdTSpkXqwGPWT1U8KQlRWs0FMiFKmpA923WuJpyXIBaV
+	 vYO9nrAk+W+CmPpVkHvZyQt6gcuK1Ef0HNtfldbxt4eLyVb6Nk0ugcAdR1GTuNAhtfEL8
+	 wSwpBy7gBi+9/njiA4TSTpwa/JCE3KGJoDQya3PukCZyxkyrexdYjem/8IHMF9u+J8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797433029;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kKfhZ828NH25SpTh2xTxWx88HAfLgu430MqOagTbsq8=;
-	b=XuCQaBDIfBepJwdoUbL8cA0tHbhkISVRW2ALR7T8vr42NmI/Wz7hh98D0W8gWcug05sy
-	 7fKS1GjVxaRDf8dGqgiC7s4kf/9kcNdSIaeeERxAFzaRNkGHokaf89j4e8Y2mclaSphxZ
-	 tFo4v19DnSBE5YntQTgjZM59hwctIhncnZyeNaIHNf+T2rPrmIbPVsh0OrE8QolrSJklq
-	 km2qBX8/AxHwGNggJoOnK3N8qPRNPFOO4AVFuIcSqX9jLidsoOe9dukUmd3PdJqpXG2/2
-	 56XuSP1DadyVQFcFXH3dJjSExcHFyHUnDINd+64l/TsPff4rUTYt5sPx3GdoPBLyjYQ==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Q2v1rabh7xEoQr/MhI7KM9dSR7HhGcEkclznm/jPg9Y=;
+	b=mg3I3UoU71BMQU4Dpd8Va3vgMo1BINhEppmJGRwdonWGunwEtW0VFW0gCCa8iAkdBW8W
+	 f+ab/ghbSihvpwWmWNKFkLTzlVE05msfi2dDvWAhEm1kUFjVTtFzm4A25RrmBbB0YZJU4
+	 JOWNtt5veEUuaEf1zyYTAGUnXqffR64dooG+3RSSUObwuEUKrEJaKo4kdG614hb45gi6p
+	 QfUxxAT0hXWt7eBWgqyoVCc9WmjIt74sBbyypQ+xg9GGeFE1JbS+3CTD99sPAsNmqkj1v
+	 axel93bgBb/nGrM8pSZH9aKAm3m8usoc3MPS3QKwhhH4mZvvSmVgPvjcvqR6OfSPpoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAOe4jES;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jhb+JtzU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED83606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9BC3606A326;
 	Wed, 16 Dec 2026 14:57:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TAOe4jES
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 743911F01566;
-	Wed, 16 Dec 2026 14:57:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433029;
-	bh=kKfhZ828NH25SpTh2xTxWx88HAfLgu430MqOagTbsq8=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Jhb+JtzU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A6861F00936;
+	Wed, 16 Dec 2026 14:57:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797433029;
+	bh=Q2v1rabh7xEoQr/MhI7KM9dSR7HhGcEkclznm/jPg9Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TAOe4jES1gPLHHZ2r0DzTSi1LttxFqFkTN2fI+bEcfNVvZQijIGYgKIcytuIVNAxo
-	 FWCvEv4fORlO0umVkHwCwbVWVVioOtx+xGOCSOVW/QDpcpaknodDTorH7FH7NxatW5
-	 CVHcQdKCVDPZBi6aJ3qjZUxoVAqp5jBj90HTZgcXMA+R68IV6OZQte07Tip1C2vTL8
-	 Sq+9ynNJor8FI9B56Abff07zdrkKICg/LeFU1ftltzGX9xrao5BK63m3LP6RlSPxel
-	 R/dFA/mtCpleK398v9CEw7gSZG8Fm9LDhxUiRhqKiFEuqlCDh2F24KK5KVX+tokKTO
-	 QYUZFE6LCIzSQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Muhammad Bilal <meatuni001@gmail.com>,
-	Rong Zhang <i@rong.moe>
-Subject: [PATCH v3 01/10] platform/x86/amd: pmc: Release devres group before pci_dev_put()
-Date: Wed, 16 Dec 2026 14:55:43 +0000
-Message-ID: <20261216145656.2305738-2-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216145656.2305738-1-lee@kernel.org>
-References: <20261216145656.2305738-1-lee@kernel.org>
+	b=Jhb+JtzUV6cKS2pPfLD6FiFcqZG2qAFijJVSJFIjDsL3xHN7Gn4BsksWqo8ZfqhrW
+	 N1dc2SPEvEYdLyZz0P7rAkmDvSOm//BLJh8cSjqNyyVzplLlGLXAEx4S37vgyKu7k4
+	 tNLony3bjukI8GfIjDzwNSopFGH07TkCHS3R1QDo=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Mikhail Zaslonko <zaslonko@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0059/1124] s390/mm: Skip holes in identity mapping in set_memory()
+Date: Wed, 16 Dec 2026 15:36:40 +0100
+Message-ID: <20261216145344.145808958@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,50 +66,175 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-amd_mp2_stb_deinit() drops its reference on pdev with pci_dev_put(pdev)
-before calling devres_release_group(&pdev->dev, mp2->devres_gid).  If
-that put releases the last reference on pdev, devres_release_group()
-operates on a freed struct device.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-Release the devres group before calling pci_dev_put(pdev).
+------------------
 
-Fixes: 2dc77993cb5e ("platform/x86/amd/pmc: Add AMD MP2 STB functionality")
-Closes: https://sashiko.dev/#/bug/linux-65ffb871-dbdb-47e2-bb32-23c9d818b68a
-Cc: stable@vger.kernel.org
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
-Reviewed-by: Rong Zhang <i@rong.moe>
-Signed-off-by: Lee Jones <lee@kernel.org>
+From: Heiko Carstens <hca@linux.ibm.com>
+
+[ Upstream commit 44ae1baa5e5c545045d820b4f6be0284af027e28 ]
+
+With debug_pagealloc=on, vmem_map_init() panics with "Failed to set
+kernel mapping permissions" if the identity mapping contains holes, e.g.
+standby memory. __set_memory_4k() is called for [0, ident_map_size),
+which may include holes, and change_page_attr() returns -EINVAL for the
+first empty page table entry, which was silently ignored before the
+referenced fixed commit.
+
+Fix this by skipping empty entries if the range is within the identity
+mapping, similar to x86.
+
+Note: the fixes tag points to the commit which reveals this bug, but it
+exists since much longer. Nobody noticed so far, since hardly anybody
+uses debug_pagealloc, and also hardly anybody has configurations with
+holes within the identity mapping.
+
+Fixes: edc1e4b6e265 ("s390/vmem: split pages when debug pagealloc is enabled")
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Acked-by: Mikhail Zaslonko <zaslonko@linux.ibm.com>
+Tested-by: Mikhail Zaslonko <zaslonko@linux.ibm.com>
+Reviewed-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ arch/s390/mm/pageattr.c | 53 +++++++++++++++++++++++++++++++----------
+ 1 file changed, 41 insertions(+), 12 deletions(-)
 
-v2 => v3:
- - Fold Reviewed-by tags from Mario Limonciello, Muhammad Bilal, and Rong Zhang
- - Rebase onto latest linux-next
-
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
-
- drivers/platform/x86/amd/pmc/mp2_stb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/platform/x86/amd/pmc/mp2_stb.c b/drivers/platform/x86/amd/pmc/mp2_stb.c
-index 293cb4602fef..dd8283183717 100644
---- a/drivers/platform/x86/amd/pmc/mp2_stb.c
-+++ b/drivers/platform/x86/amd/pmc/mp2_stb.c
-@@ -213,11 +213,11 @@ void amd_mp2_stb_deinit(struct amd_pmc_dev *dev)
- 		if (mp2->mmio)
- 			pci_clear_master(pdev);
- 
--		pci_dev_put(pdev);
--
- 		if (mp2->devres_gid)
- 			devres_release_group(&pdev->dev, mp2->devres_gid);
- 
-+		pci_dev_put(pdev);
-+
- 		dev->mp2 = NULL;
+diff --git a/arch/s390/mm/pageattr.c b/arch/s390/mm/pageattr.c
+index 1e202e3d08e75..47105a0921f23 100644
+--- a/arch/s390/mm/pageattr.c
++++ b/arch/s390/mm/pageattr.c
+@@ -76,6 +76,13 @@ static void pgt_set(unsigned long *old, unsigned long new, unsigned long addr,
  	}
  }
+ 
++static bool is_identity_range(unsigned long addr, unsigned long end)
++{
++	unsigned long identity_end = __identity_base + ident_map_size;
++
++	return addr >= __identity_base && end <= identity_end;
++}
++
+ static int walk_pte_level(pmd_t *pmdp, unsigned long addr, unsigned long end,
+ 			  unsigned long flags)
+ {
+@@ -86,8 +93,11 @@ static int walk_pte_level(pmd_t *pmdp, unsigned long addr, unsigned long end,
+ 	ptep = pte_offset_kernel(pmdp, addr);
+ 	do {
+ 		new = ptep_get(ptep);
+-		if (pte_none(new))
+-			return -EINVAL;
++		if (pte_none(new)) {
++			if (!is_identity_range(addr, addr + PAGE_SIZE))
++				return -EINVAL;
++			goto skip;
++		}
+ 		if (flags & SET_MEMORY_RO)
+ 			new = pte_wrprotect(new);
+ 		else if (flags & SET_MEMORY_RW)
+@@ -103,6 +113,7 @@ static int walk_pte_level(pmd_t *pmdp, unsigned long addr, unsigned long end,
+ 			new = set_pte_bit(new, PAGE_KERNEL);
+ 		}
+ 		pgt_set((unsigned long *)ptep, pte_val(new), addr, CRDTE_DTT_PAGE);
++skip:
+ 		ptep++;
+ 		addr += PAGE_SIZE;
+ 	} while (addr < end);
+@@ -172,9 +183,12 @@ static int walk_pmd_level(pud_t *pudp, unsigned long addr, unsigned long end,
+ 	pmdp = pmd_offset(pudp, addr);
+ 	do {
+ 		pmd = pmdp_get(pmdp);
+-		if (pmd_none(pmd))
+-			return -EINVAL;
+ 		next = pmd_addr_end(addr, end);
++		if (pmd_none(pmd)) {
++			if (!is_identity_range(addr, next))
++				return -EINVAL;
++			goto skip;
++		}
+ 		if (pmd_leaf(pmd)) {
+ 			need_split  = !!(flags & SET_MEMORY_4K);
+ 			need_split |= !!(addr & ~PMD_MASK);
+@@ -191,6 +205,7 @@ static int walk_pmd_level(pud_t *pudp, unsigned long addr, unsigned long end,
+ 			if (rc)
+ 				return rc;
+ 		}
++skip:
+ 		pmdp++;
+ 		addr = next;
+ 	} while (addr < end);
+@@ -260,9 +275,12 @@ static int walk_pud_level(p4d_t *p4d, unsigned long addr, unsigned long end,
+ 	pudp = pud_offset(p4d, addr);
+ 	do {
+ 		pud = pudp_get(pudp);
+-		if (pud_none(pud))
+-			return -EINVAL;
+ 		next = pud_addr_end(addr, end);
++		if (pud_none(pud)) {
++			if (!is_identity_range(addr, next))
++				return -EINVAL;
++			goto skip;
++		}
+ 		if (pud_leaf(pud)) {
+ 			need_split  = !!(flags & SET_MEMORY_4K);
+ 			need_split |= !!(addr & ~PUD_MASK);
+@@ -277,6 +295,7 @@ static int walk_pud_level(p4d_t *p4d, unsigned long addr, unsigned long end,
+ 		} else {
+ 			rc = walk_pmd_level(pudp, addr, next, flags);
+ 		}
++skip:
+ 		pudp++;
+ 		addr = next;
+ 	} while (addr < end && !rc);
+@@ -292,10 +311,14 @@ static int walk_p4d_level(pgd_t *pgd, unsigned long addr, unsigned long end,
+ 
+ 	p4dp = p4d_offset(pgd, addr);
+ 	do {
+-		if (p4d_none(p4dp_get(p4dp)))
+-			return -EINVAL;
+ 		next = p4d_addr_end(addr, end);
++		if (p4d_none(p4dp_get(p4dp))) {
++			if (!is_identity_range(addr, next))
++				return -EINVAL;
++			goto skip;
++		}
+ 		rc = walk_pud_level(p4dp, addr, next, flags);
++skip:
+ 		p4dp++;
+ 		addr = next;
+ 	} while (addr < end && !rc);
+@@ -308,18 +331,24 @@ static int change_page_attr(unsigned long addr, unsigned long end,
+ 			    unsigned long flags)
+ {
+ 	unsigned long next;
+-	int rc = -EINVAL;
+ 	pgd_t *pgdp;
++	int rc = 0;
+ 
+ 	pgdp = pgd_offset_k(addr);
+ 	do {
+-		if (pgd_none(pgdp_get(pgdp)))
+-			break;
+ 		next = pgd_addr_end(addr, end);
++		if (pgd_none(pgdp_get(pgdp))) {
++			if (!is_identity_range(addr, next))
++				return -EINVAL;
++			goto skip;
++		}
+ 		rc = walk_p4d_level(pgdp, addr, next, flags);
+ 		if (rc)
+ 			break;
+-	} while (pgdp++, addr = next, addr < end && !rc);
++skip:
++		pgdp++;
++		addr = next;
++	} while (addr < end && !rc);
+ 	return rc;
+ }
+ 
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.53.0
+
+
 
