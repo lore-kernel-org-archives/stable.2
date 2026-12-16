@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420763;
-	b=kyNzFVgV6koAAMFR1Gb6V+g19zWDNsFrxDTxz0fLvUKg17KP/j3IcILiLTdDjJ7PT+FF
-	 uMJWsICga4h6gn2bvoYxk73SJgQwgc837LwPzUcykGWB/8HdtKHiB21ZC4qE9hsNOPykh
-	 esJ8BmQ4iki2ijeHeQdpnTmBYICvHPMDvD/RyMKcP35QphowrTJoAw4n8eXGfzlVRl6OF
-	 aykg8SVf+lN3IB+E2ND+Uw0tuMpm8oc5zL7t/shpAxtDjAs4tKXVdpicAwkjpTjfarUKa
-	 bYTZfPzVL/dqEovPEag4wUTS9JPAcNH6RjwZXfMkjKjz5/WWxnJkklj9o70HNhaHggQ==
+	t=1797420766;
+	b=gyDDdg9likkLOx1qX4novLNtX+nuV8MVN+1FzeaMVWnETRLzOoDMpCg9vnJ/u7KN3n82
+	 fd6GUiREs7Tm5ycukBBXmoHuXizrKn1tfj+/EdIhrb7ljbZcyaacwgSIu3rsrGp9bKVm7
+	 P3oVTKq3Dp2y214r9G8c1OOjJxDq4Vt1PpQD168OYEPmoRV2rHLsR59m3znzIYwG2rndy
+	 ENh2BJIifo1F0jOeAmd3cNST5DbTNxbl+5Ukks7I66mVPiOBXu4cNzJSrT7bjm5RgDDIA
+	 NN/jptVPXcZpTRn9PL4mej8oleVV+PSz5/fAmH5hi4LDkAGShYeCMOK0PX+P13SlaEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420766;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=wXbS8jHYJHEq0Xv/cxu6eZNtj4OXBaSvaVgM2QNC9n4=;
-	b=YPXcOk/3/5JjDcG+9RG01+bbAjGyurHf5/i2j8XoZ8Z/PyCsl+11lEx2uKKcxcQ6sGYf
-	 3HVlPVddRT9UhL0+EFBfbW/a0vcFoHw2I7LKLp+s8vVnejx34pJNt+h2ZmLbdIJjs/RVZ
-	 q2Qtfec+1oVo7jpdIJFCp3Myw2tSjIQ867Wqo97ewgivOHdqeMVvQrL+7lsI67itX6GTV
-	 BWparzmUGyBXvT4zt5UTkojV9VoCdE0E9nEk//Pe6cxOT9he/4Pr8FkbvwawW5Z0GQ+BC
-	 3cIL3NlQRflucK63RqgqSixA0TVLrZcFL3DB4vllATRkzMidM2XbgFVb2u3u5H1z8kg==
+	bh=65YeRNGh13m55IKvtxsa3pw2a1zbJpEHvrxYKetXlnI=;
+	b=oENZrXkg4X6o0KTF8rbbSruHohLN2snpMNxod5uyVwmOabtWlo2qUz8xK3eZ2MnDm0Pp
+	 oHUFt52RWMWcwLeoqPwDRR85DxT7JJj3Spi0KplegeRAk12R0X84l6i87/1t0SrfevkYK
+	 V7ZZho+MPrTOIE816sgnVubWzaHxohI9nzWb6BupTpiPa4eRypeP/t6iLvUwIwe0O3ehE
+	 ruaGPB9HToF1kbD2sfWLofyKThP+4oLHIQ+uyb70VXeF/dD9dmOT3vQanihRWH2/ZYSOB
+	 xcjmhHey2ErCy6PWbMHC4wvOjOHvA3L64f936ee5MphfhwYeaVuOZJRU90baPttp2WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jWBPybv0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ipg5GuTQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AA1E606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:32:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F0B606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:32:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jWBPybv0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 702391F01562;
-	Wed, 16 Dec 2026 11:32:42 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ipg5GuTQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53C601F00936;
+	Wed, 16 Dec 2026 11:32:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420763;
-	bh=wXbS8jHYJHEq0Xv/cxu6eZNtj4OXBaSvaVgM2QNC9n4=;
+	s=korg; t=1797420765;
+	bh=65YeRNGh13m55IKvtxsa3pw2a1zbJpEHvrxYKetXlnI=;
 	h=Subject:To:Cc:From:Date;
-	b=jWBPybv0QO4AFBNefdxpcYcVE0urDCjC9hs2JUxcOyIwaIF6+QinPxGGlJrX81qsU
-	 Vc1o6QEI5ZWrm4ZjQcSXsD+nSPOfcGX8t3K6llcSAJb2ZwhtjJ6NCVCNaLZL26yQB1
-	 4NTHU9Ebl0k9N5e7d/WlpgdIgSjnPvJVqpQ49ZsU=
-Subject: FAILED: patch "[PATCH] mptcp: pm: kernel: c-flag: keep local_addr_used in sync" failed to apply to 6.1-stable tree
+	b=ipg5GuTQLAgdDu3KILhNW1pp0C4PtQrmFlBJqsdUIUnTEDH+3XoCoIer6US0rPt1a
+	 xjnGmMpEgCx9Or62CV1l9OV0zEvW6FAsWCR/dg1wJbAIPENoVX9uaho39u2OCGNYzY
+	 5eETy1um9001Fh3d6kygf39mlHsQgqsYISISyX44=
+Subject: FAILED: patch "[PATCH] mptcp: pm: kernel: c-flag: keep local_addr_used in sync" failed to apply to 6.6-stable tree
 To: matttbe@kernel.org,geliang@kernel.org,pabeni@redhat.com,yimingqian591@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 16 Dec 2026 10:57:18 +0100
-Message-ID: <2026121618-ember-statue-79b9@gregkh>
+Message-ID: <2026121618-frostbite-bleep-b533@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 0311dc00b4c1c69373b2051cdf952821e1e16af9
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121618-ember-statue-79b9@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121618-frostbite-bleep-b533@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
