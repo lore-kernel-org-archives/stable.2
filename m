@@ -1,58 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433035;
-	b=Yivs8a0qIwWXWz32uSJlX4SROalaCTTugbHz0GEn38s4KX0K7nAQWa/qV/kprIwdQDw3
-	 /r2vglH04H8KRnFAXTukQM0EPKhCG3g7CQ3ze2MdEvb0OhXXPzkglcJGpumDahNmHs/Fq
-	 Z7/8LUWS72f5NUIbC+RQ2dusRJ8jCXQJ5rykwd71QPsxX2/IglQ9Y7FzkQESoJCwlysym
-	 L9qqhX0DlIiREYEAQPEeqn6Frqka1Q3oWXGdf/yeY5Jx3o9BMFG5qNoexjGa21UgsUXsO
-	 6HP60i1fDq/5CZ8vGy3envUsh19POog4cybpTDvl3ogNbsorY9PfahbhWwllV1LufXQ==
+	t=1797433037;
+	b=L+O5vaqomSx255tgeT+iBPzVKv7IzOOL6f0fpXT1+AvYxq+PFsLEKSUghIcMNc0SstH1
+	 AV/pIUkIqfOrw9aSs4FakaIrpGio1vN3lqpyHzLNYuERfRKmp8XRLb8Fg9Z8LxFT91bZf
+	 5jTeuzDliPyD1ruRzeLutLmaE9JR7uglxkBo6OhNit8H2QhuaWLYEQdAqDLApngAzsmAa
+	 sSNHFww938P9K5cPVqHtwnxNLdn7t25DS5IcvHA3v5HfMvhMM4KhDCqPoBH+QehPHSySj
+	 rF0gtGhwprXFzma3qI2MMdbWNQb1z5/61cZEOVr6jj+2Nh2UIM5nNMs+EUL73mV2XtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433037;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=HbzUru12VDyT9r11hCN1mNZFWkHjZOyRcM9K81/oF3g=;
-	b=2LtIXuWmC+o4NwskYW29dw77XCtC/4k/CBWPozXQAKG5yWcnvnVtKzT28JAIkdT3AZVm
-	 r0eRSECzPG5k4LftxLSh6IsaPhY9Vq/WuiJFvcm5A47or4IbSFBmiIZJxSckiyixzqJF6
-	 xOI90sAuUE2+jXzBkSRn5unu/vAenntPaB9ZrpkNs0KyNPoCCLxqHW4afOZ6/1Z+NRjEv
-	 UU3aEeerCeui5jJCDNegQzwfQoXzCDpar7B1ENHreUYzQjfJCG0Bn6tMVKB1CmQl6GpKJ
-	 oX6O5sxIrmuoh7STkCL8rc94usPEfSKV08XpsjQnqo/RMQ7AQAZwbY4gyyWPdmutnhA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=u6IUrbskD/f2jvIgXy2N3Gdt+QjFOHl7Xwjd6T21C9U=;
+	b=KzGx/nOUmg3eevh62U9PHPBzwkyLUEQHgexG+3EjZXFNmn5+gxVi7+OxbelbsOiEDMw4
+	 kF0btWDvHFcw8tWnrkg5dXlMU7rjogoGlmf01yHonAm7fb9iVvLvmmNxY7BU4qojyX3lu
+	 GrfsL6IK7hc65Nj9yoWxjsiLVSbe7a//zdbEqcnMCO9vCf3HIFg5OtNT9MmuBGUxaTd5L
+	 VcGdglY7C92+fAqaA7XUZqEuOKpw2rcN2sZsgc3drQqptdPrCITIu6juS47P20g/+R4ME
+	 Kjwj/kRgnWP+BN+Y73u3ySkr/irciuoU4Ddre4ucALg5aZE+zwIe8vDEL9Sf+QlZfBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0QIyRjOj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozgT8kyB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 893F9606A31D;
-	Wed, 16 Dec 2026 14:57:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28124606A31D;
+	Wed, 16 Dec 2026 14:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0QIyRjOj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD1271F00936;
-	Wed, 16 Dec 2026 14:57:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433035;
-	bh=HbzUru12VDyT9r11hCN1mNZFWkHjZOyRcM9K81/oF3g=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozgT8kyB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8DE1F01565;
+	Wed, 16 Dec 2026 14:57:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797433037;
+	bh=u6IUrbskD/f2jvIgXy2N3Gdt+QjFOHl7Xwjd6T21C9U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0QIyRjOj9Pi+f5CXGz6f8iBip9DSfRgxEbFct4idb3U4YlgH6w+KsY/xrt2tkyZjf
-	 Fi4QzJpUHLpw/fOczUoUc2Yp+/mBT4aVzKOYF1Clwd27IOkR0SK0a1PeoqOdm10BsY
-	 eUFrWlyMAphHyCSTwOszvdlTylJQ1BpHROrTNpgo=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com>,
-	Johannes Berg <johannes.berg@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0034/1124] wifi: mac80211: Handle AP_VLAN in station link changes
-Date: Wed, 16 Dec 2026 15:36:15 +0100
-Message-ID: <20261216145343.547513496@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=ozgT8kyB1xwEpBtBAAypanzSmCOrGj5Zcy3uhMblCsQzKfMgi8Skva8MOm5qooIMx
+	 fbPaTA9QN6aSQoonM8hvSE8cTfEQmeV8NwR/XO8yz7tr6GbJy4auroBSxm+za1+fHh
+	 zJZV6mLWhLJka2qLKymFsccpI6iRCGh7avngvLj/JBuhCwaY4tWxI1aSG//UStyZZL
+	 SSeEuDGFsNZnlo/wf85cOiLQGJbWxibrVAdZcT4mYfCrW3PaOojZajozAIoOxXjYF+
+	 fJxPkPwLPgH/jrCip/wYcj5gpyA8USEE7jdA7RTf4DNxdt+CptSsGQ4RjVcqHAaEir
+	 Elf6zoX2q4AFw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Muhammad Bilal <meatuni001@gmail.com>,
+	Rong Zhang <i@rong.moe>
+Subject: [PATCH v3 02/10] platform/x86/amd: pmc: Check SMU command errors when fetching DRAM address
+Date: Wed, 16 Dec 2026 14:55:44 +0000
+Message-ID: <20261216145656.2305738-3-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <20261216145656.2305738-1-lee@kernel.org>
+References: <20261216145656.2305738-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,58 +67,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+amd_pmc_setup_smu_logging() ignores the return values of
+amd_pmc_send_cmd() when querying SMU_MSG_LOG_GETDRAM_ADDR_LO and
+SMU_MSG_LOG_GETDRAM_ADDR_HI.  If either command fails, phys_addr_low or
+phys_addr_hi remains uninitialised stack data, causing devm_ioremap()
+and memset_io() to zero arbitrary physical memory.
 
-------------------
+Check the return value of both amd_pmc_send_cmd() calls and abort on
+error.
 
-From: Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com>
-
-[ Upstream commit c5c2e33710b5925e1a5a0019e7b575c229c223b6 ]
-
-When removing a link of a WDS MLO station associated through an AP_VLAN
-interface, drv_change_sta_links() receives the AP_VLAN sdata.
-
-AP_VLAN interfaces are virtual interfaces and are not added to
-the driver. Therefore, IEEE80211_SDATA_IN_DRIVER is not set for
-the AP_VLAN sdata, triggering the following warning:
-
-WARNING: net/mac80211/driver-ops.c:597 at drv_change_sta_links+0x121/0x235,
-Failed check-sdata-in-driver check, flags: 0x0
-Call Trace:
-drv_change_sta_links
-ieee80211_sta_remove_link
-ieee80211_del_link_station
-nl80211_remove_link_station
-
-This prevents proper link removal for WDS stations associated through
-an AP_VLAN interface.
-
-Use get_bss_sdata() to resolve the parent AP interface before checking
-the driver state and invoking the driver's change_sta_links() callback.
-
-Fixes: 90233b0ad215 ("wifi: mac80211: Create separate links for VLAN interfaces")
-Signed-off-by: Aaradhana Sahu <aaradhana.sahu@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261119-handle-ap_vlan-in-station-link-changes-v1-1-35f1396f5a4e@oss.qualcomm.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 766205674962 ("platform/x86: amd-pmc: Add support for logging SMU metrics")
+Closes: https://sashiko.dev/#/bug/linux-cfe7dea0-bc1a-433c-82ef-375312d66622
+Cc: stable@vger.kernel.org
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
+Reviewed-by: Rong Zhang <i@rong.moe>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- net/mac80211/driver-ops.c | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/net/mac80211/driver-ops.c b/net/mac80211/driver-ops.c
-index 49753b73aba26..823317b2f6914 100644
---- a/net/mac80211/driver-ops.c
-+++ b/net/mac80211/driver-ops.c
-@@ -593,6 +593,7 @@ int drv_change_sta_links(struct ieee80211_local *local,
- 	might_sleep();
- 	lockdep_assert_wiphy(local->hw.wiphy);
+v2 => v3:
+ - Fold Reviewed-by tags from Mario Limonciello, Muhammad Bilal, and Rong Zhang
+ - Rebase onto latest linux-next
+
+v1 => v2:
+ - Rebase onto latest linux-next (no functional change)
+
+ drivers/platform/x86/amd/pmc/pmc.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
+index 67731cd7c02b..de1256fa5db6 100644
+--- a/drivers/platform/x86/amd/pmc/pmc.c
++++ b/drivers/platform/x86/amd/pmc/pmc.c
+@@ -275,9 +275,16 @@ static int amd_pmc_setup_smu_logging(struct amd_pmc_dev *dev)
+ 	if (!dev->smu_virt_addr) {
+ 		u32 phys_addr_low, phys_addr_hi;
+ 		u64 smu_phys_addr;
++		int rc;
++
++		rc = amd_pmc_send_cmd(dev, 0, &phys_addr_low, SMU_MSG_LOG_GETDRAM_ADDR_LO, true);
++		if (rc)
++			return rc;
++
++		rc = amd_pmc_send_cmd(dev, 0, &phys_addr_hi, SMU_MSG_LOG_GETDRAM_ADDR_HI, true);
++		if (rc)
++			return rc;
  
-+	sdata = get_bss_sdata(sdata);
- 	if (!check_sdata_in_driver(sdata))
- 		return -EIO;
+-		amd_pmc_send_cmd(dev, 0, &phys_addr_low, SMU_MSG_LOG_GETDRAM_ADDR_LO, true);
+-		amd_pmc_send_cmd(dev, 0, &phys_addr_hi, SMU_MSG_LOG_GETDRAM_ADDR_HI, true);
+ 		smu_phys_addr = ((u64)phys_addr_hi << 32 | phys_addr_low);
  
+ 		dev->smu_virt_addr = devm_ioremap(dev->dev, smu_phys_addr,
 -- 
-2.53.0
-
-
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
