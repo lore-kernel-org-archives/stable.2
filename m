@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797386277;
-	b=KUWBxilMVWgyJflYrXYNCJ7YCFPV9P2ZPeq1ph/YoYIXJg3nPXXQesvoge9I1n2yHCqz
-	 1P1wL1ipt9OQCPA7x3IxaONU74GmVw3ewLLUktABrV34ABeVIMt8XpzXlrlb7zo664tgB
-	 KhoDUpgF06dC44gFrpiWHXzBQgQdjrzFW4/oqnYDVzBG04Vd0MNioIoyN5c4Rx5VXbWcs
-	 QH/G3R4WWZYWAFHWI6g307FW/XptGJQx9Co79/7wv3TfCMu58EZXA4I69FhbXJERxY810
-	 piagTVAKI6mO+P2SFDg4xylUFlFLyRTC0ekndd/5TB1LMG7GuvICGUC1EGnoV7rSdwg==
+	b=vpOmXJD9yOovHentiMd0UFgDMbiAMudo1DJdAHNJDHGhxlC9ujVg7RnKy+gIzox43/IO
+	 TOMSecSlTCkr3LTL8Tbyr5mHQx7kamo27jAGe8aS2G1MczaCeHV1KP2D6FOncqe05kDmY
+	 F75LwDf/c344clpbhpbqda8xcMaLyjPS6KnW+RJqkUuoVSrh3zTpGPHsfEiFp9JJ0YBBi
+	 CsLROsppKRVzS3RcfYFIfp7Hj175KimVXJ820eyyeLApiXDVDwLjEOksuc8hwtmYO+6qW
+	 yaEr2yCHil9luyypby9jlSo5foCuSf9+JG1U7SD1xRki4YYLKPHbZSfuXbJBy0Cm1Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797386277;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=jNCrXhhpD/bpchLSQPadtRd+EPOUFGpaOyXt/yMdL2E=;
-	b=s2WLWETUNAbnxH19qiNyH/MTTC6j8IBo772EEd8kQoZNHM2oeMZFgj4bUIFL55WOrar0
-	 zf0ibx3t2rTBs1Vy3Sf65TYAnZedRx1sSaZGfu1nyp+7mx5mDXnbtADHGNyo/ggnKlOMZ
-	 UdltUhYst8GFdTLOGJBANP11VXEoIHbtAF+QkmHp3ed/n3ynQ2lKPg+VY+JP2h2ERxs6W
-	 jg9tCyvy46jN34S7n2GWJjzAxjMR39BNhaXsBozcmUGJ4+JOogxneE+/i63jiFUUPeX1S
-	 D8m7HbprPnJbyxRN+HLcxGJsZNWEo7uICa2Z7i0t/3BTRgU4t+0OvK6yIbEsZFsK5+w==
+	bh=axGV/TxqMmk571KZp0ZuKo2kJR4vyqGhoRRlqmUEtwY=;
+	b=exj41HgdDHrjB64jHEBMVZuslE0M/MlhqUcK9WTbMJBlOD1QNyvCdVwP8w7UXhANG6UP
+	 /lQBZ70dZE/T4U/VVwe7ziOyBbWvHRpMzfbWauMdIxp7V0vifwo0BHWq+GW/KPsGiBf9B
+	 /5SRGGGNsG4MHpXNiDNuPA2s8HOdoS+1506Imh376M7rTCsfe404A/5Yj48cGsTwGbpUs
+	 tJYISQX6YtYwdeQmhnXps24eBvSAgzendFqA/JOP7vxHookMzSCjDgpujpikWMYo1qTrI
+	 syY6N7HnjH0e+fgs1nT9F//GLpKCouuJi05+E5ptu7Ak3pzbGVsUwT9FajYnskB/miw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZIcT4Wl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiNVADjS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB6B606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:57:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A887E606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:57:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZIcT4Wl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3776B1F01562;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XiNVADjS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3A0E1F00936;
 	Wed, 16 Dec 2026 01:57:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797386276;
-	bh=jNCrXhhpD/bpchLSQPadtRd+EPOUFGpaOyXt/yMdL2E=;
+	s=k20260515; t=1797386277;
+	bh=axGV/TxqMmk571KZp0ZuKo2kJR4vyqGhoRRlqmUEtwY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IZIcT4WlOI+TmB52qtOTLE+Ne+6oFBANbITCNvMMYqfs1CA7G3SSBpxHfE2E6Mvsv
-	 G4CxKPxPPsB6rqRpo9HEsnxgCT6hWOAyx/Bx4/sN0F/aMKA5PX466YTrGoGBi/HWFg
-	 rna5H9G9Po4yFkdaZQtlsL4Cop/5p8a9dvmpMLew6uIiE4vvHur9Jgd1r/PRjoYFUD
-	 aZdy+kqXx57iw3EfxXAOSFTzw6rWy37HSuyIMqzrLrR25AahiwsNroTdAD6+8/0rUy
-	 F37Ii8vnGtUAHwR/XnRiOYbvjo4rNH+X8I5PFj+Ybcy8NMchHgPXb677K1FKDDQHb/
-	 Isawc40OO3CAA==
+	b=XiNVADjS1iI7Zlu1LWXbVkphJWxNo33u2pdroyyqJb2kr7zA3AKSmiNrbTbXQadfF
+	 VbfRH6TfoD46ifjNdQNN7bLOzSE+xBXIRWeMIuk8EsVEj3PYQGpg6Lvf6xVzO9hGfo
+	 33N52MYpw/aphJwasA5M9npgOXAgv25DWJXKlTmvplKiAKQPQi/9wjfdrc7qyAIwCV
+	 UXUYYX6eUWZuUwy6DfrfzNJlhSOxUOflfLUsazzCbNUPYabIZHwAr1rbVW9LqezpkQ
+	 7PwdbvvnSQdYMuMlfl3HKyYeoDecc6f9va3uPqqrJGVNMrEkU3I8S2uxKDuiGtQLGn
+	 YpGgp7H/KheeQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Zhiguo Niu <zhiguo.niu@unisoc.com>,
-	Gao Xiang <xiang@kernel.org>,
+Cc: YanXin Li <fadouse@pm.me>,
+	Gao Xiang <xiang.gao@docker.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 1/2] erofs: print error code in erofs_err() of erofs_readdir
-Date: Tue, 15 Dec 2026 20:57:54 -0500
-Message-ID: <20261216015747.1476473-1-sashal@kernel.org>
+Subject: [PATCH 7.3.y 2/2] erofs: validate fsoffset alignment and fix metadata reads
+Date: Tue, 15 Dec 2026 20:57:55 -0500
+Message-ID: <20261216015747.1476473-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121553-directive-spendable-b4cd@gregkh>
+In-Reply-To: <20261216015747.1476473-1-sashal@kernel.org>
 References: <2026121553-directive-spendable-b4cd@gregkh>
+ <20261216015747.1476473-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,96 +62,136 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Zhiguo Niu <zhiguo.niu@unisoc.com>
+From: YanXin Li <fadouse@pm.me>
 
-[ Upstream commit bb6713757f26cb11a12723b7a8ae0ec6e7200eeb ]
+[ Upstream commit c9f1f6a547f699016bbe3425ea34828b042139c7 ]
 
-Under system stress tests, the following log frequently shows up:
-erofs: (device dm-8): erofs_readdir: failed to readdir of logical
-block 0 of nid 124
+For block-backed mounts, fsoffset is validated too late, allowing
+out-of-bounds reads of the superblock, its checksum and compression
+configurations.  Metadata copies also ignore the backing offset.
 
-Without the err value, it is hard to tell whether the failure was
-caused by an interrupted read (e.g. -EINTR) or a real I/O problem.
-Print the error code so that we can get more clues to the problem.
+On a 4 KiB-page kernel with Generic KASAN, reproduce by placing a
+1 KiB-block image after a 3072-byte prefix in a loop backing file.
+With /dev/loopN exposing the whole file, run:
 
-Also fix the similar codes in other erofs_err() call sites where a
-real error code is available but not printed:
-- erofs_read_superblock: "cannot read erofs superblock"
-- z_erofs_init_pcpu_workers: per-cpu workers allocation and CPU
-  hotplug init
-- z_erofs_readahead: "readahead error at folio ... @ nid ..."
+  mount -t erofs -o fsoffset=3072 /dev/loopN /mnt
 
-Signed-off-by: Zhiguo Niu <zhiguo.niu@unisoc.com>
-Reviewed-by: Gao Xiang <xiang@kernel.org>
-Signed-off-by: Gao Xiang (Docker) <xiang@kernel.org>
-Stable-dep-of: c9f1f6a547f6 ("erofs: validate fsoffset alignment and fix metadata reads")
+The superblock falls in the next page, past the mapped page:
+
+  BUG: KASAN: use-after-free in erofs_fc_fill_super+0x2b04/0x36c0
+  Read of size 4 at addr ffff88800f8c1000 by task test_erofs_fsof/102
+  ...
+  erofs_fc_fill_super
+  get_tree_bdev_flags
+  erofs_fc_get_tree
+  vfs_get_tree
+  fc_mount
+  path_mount
+  __x64_sys_mount
+
+Fix this by validating sector alignment upfront, mapping the superblock
+at its actual offset, checking block alignment before checksumming and
+including the backing offset when bounding metadata copies.
+
+Fixes: c36ec00d7f67 ("erofs: add 'fsoffset' mount option to specify filesystem offset")
+Cc: stable@vger.kernel.org
+Signed-off-by: YanXin Li <fadouse@pm.me>
+[ Gao Xiang: adjust the logic a bit and refine the commit message. ]
+Signed-off-by: Gao Xiang <xiang.gao@docker.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/erofs/dir.c   | 5 +++--
- fs/erofs/super.c | 2 +-
- fs/erofs/zdata.c | 8 ++++----
- 3 files changed, 8 insertions(+), 7 deletions(-)
+ fs/erofs/super.c | 31 +++++++++++++++++--------------
+ 1 file changed, 17 insertions(+), 14 deletions(-)
 
-diff --git a/fs/erofs/dir.c b/fs/erofs/dir.c
-index 4aa52a5f204a0..a39489fe7df2c 100644
---- a/fs/erofs/dir.c
-+++ b/fs/erofs/dir.c
-@@ -83,8 +83,9 @@ static int erofs_readdir(struct file *f, struct dir_context *ctx)
- 
- 		de = erofs_bread(&buf, dbstart, true);
- 		if (IS_ERR(de)) {
--			erofs_err(sb, "failed to readdir of logical block %llu of nid %llu",
--				  erofs_blknr(sb, dbstart), EROFS_I(dir)->nid);
-+			if (de != ERR_PTR(-EINTR))
-+				erofs_err(sb, "failed to readdir of logical block %llu of nid %llu: %pe",
-+					  erofs_blknr(sb, dbstart), EROFS_I(dir)->nid, de);
- 			err = PTR_ERR(de);
- 			break;
- 		}
 diff --git a/fs/erofs/super.c b/fs/erofs/super.c
-index 9052c254b6d06..80e8e49bbcb50 100644
+index 80e8e49bbcb50..e550d00bce0b3 100644
 --- a/fs/erofs/super.c
 +++ b/fs/erofs/super.c
-@@ -273,7 +273,7 @@ static int erofs_read_superblock(struct super_block *sb)
+@@ -38,9 +38,9 @@ void _erofs_printk(struct super_block *sb, const char *fmt, ...)
+ 	va_end(args);
+ }
  
- 	data = erofs_read_metabuf(&buf, sb, 0, false);
- 	if (IS_ERR(data)) {
--		erofs_err(sb, "cannot read erofs superblock");
-+		erofs_err(sb, "cannot read erofs superblock: %pe", data);
- 		return PTR_ERR(data);
+-static int erofs_superblock_csum_verify(struct super_block *sb, void *sbdata)
++static int erofs_superblock_csum_verify(struct super_block *sb,
++					struct erofs_super_block *dsb)
+ {
+-	struct erofs_super_block *dsb = sbdata + EROFS_SUPER_OFFSET;
+ 	u32 len = 1 << EROFS_SB(sb)->blkszbits, crc;
+ 
+ 	if (len > EROFS_SUPER_OFFSET)
+@@ -109,8 +109,8 @@ void *erofs_read_metadata(struct super_block *sb, struct erofs_buf *buf,
+ 	*lengthp = len;
+ 
+ 	for (i = 0; i < len; i += cnt) {
+-		cnt = min_t(int, sb->s_blocksize - erofs_blkoff(sb, *offset),
+-			    len - i);
++		cnt = min_t(int, len - i, sb->s_blocksize -
++				erofs_blkoff(sb, buf->off + *offset));
+ 		ptr = erofs_bread(buf, *offset, true);
+ 		if (IS_ERR(ptr)) {
+ 			kfree(buffer);
+@@ -268,16 +268,14 @@ static int erofs_read_superblock(struct super_block *sb)
+ 	struct erofs_sb_info *sbi = EROFS_SB(sb);
+ 	struct erofs_buf buf = __EROFS_BUF_INITIALIZER;
+ 	struct erofs_super_block *dsb;
+-	void *data;
+ 	int ret;
+ 
+-	data = erofs_read_metabuf(&buf, sb, 0, false);
+-	if (IS_ERR(data)) {
+-		erofs_err(sb, "cannot read erofs superblock: %pe", data);
+-		return PTR_ERR(data);
++	dsb = erofs_read_metabuf(&buf, sb, EROFS_SUPER_OFFSET, false);
++	if (IS_ERR(dsb)) {
++		erofs_err(sb, "cannot read erofs superblock: %pe", dsb);
++		return PTR_ERR(dsb);
  	}
  
-diff --git a/fs/erofs/zdata.c b/fs/erofs/zdata.c
-index 6b07e73ee2aaa..f6882432b9ab2 100644
---- a/fs/erofs/zdata.c
-+++ b/fs/erofs/zdata.c
-@@ -416,13 +416,13 @@ static int z_erofs_init_pcpu_workers(struct super_block *sb)
- 
- 	err = erofs_init_percpu_workers();
- 	if (err) {
--		erofs_err(sb, "per-cpu workers: failed to allocate.");
-+		erofs_err(sb, "per-cpu workers: failed to allocate: %d", err);
- 		goto err_init_percpu_workers;
+-	dsb = (struct erofs_super_block *)(data + EROFS_SUPER_OFFSET);
+ 	ret = -EINVAL;
+ 	if (le32_to_cpu(dsb->magic) != EROFS_SUPER_MAGIC_V1) {
+ 		erofs_err(sb, "cannot find valid erofs superblock");
+@@ -289,6 +287,11 @@ static int erofs_read_superblock(struct super_block *sb)
+ 		erofs_err(sb, "blkszbits %u isn't supported", sbi->blkszbits);
+ 		goto out;
  	}
++	if (sbi->dif0.fsoff & ((1UL << sbi->blkszbits) - 1)) {
++		erofs_err(sb, "fsoffset %llu is not aligned to block size %lu",
++			  sbi->dif0.fsoff, 1UL << sbi->blkszbits);
++		goto out;
++	}
+ 	if (dsb->dirblkbits) {
+ 		erofs_err(sb, "dirblkbits %u isn't supported", dsb->dirblkbits);
+ 		goto out;
+@@ -296,7 +299,7 @@ static int erofs_read_superblock(struct super_block *sb)
  
- 	err = erofs_cpu_hotplug_init();
- 	if (err < 0) {
--		erofs_err(sb, "per-cpu workers: failed CPU hotplug init.");
-+		erofs_err(sb, "per-cpu workers: failed CPU hotplug init: %d", err);
- 		goto err_cpuhp_init;
+ 	sbi->feature_compat = le32_to_cpu(dsb->feature_compat);
+ 	if (erofs_sb_has_sb_chksum(sbi)) {
+-		ret = erofs_superblock_csum_verify(sb, data);
++		ret = erofs_superblock_csum_verify(sb, dsb);
+ 		if (ret)
+ 			goto out;
  	}
- 	erofs_info(sb, "initialized per-cpu workers successfully.");
-@@ -1903,8 +1903,8 @@ static void z_erofs_readahead(struct readahead_control *rac)
+@@ -569,6 +572,9 @@ static int erofs_fc_parse_param(struct fs_context *fc,
+ 			clear_opt(&sbi->opt, DIRECT_IO);
+ 		break;
+ 	case Opt_fsoffset:
++		if (result.uint_64 & (SECTOR_SIZE - 1))
++			return invalfc(fc, "fsoffset %llu is not " __stringify(SECTOR_SIZE) "-byte aligned",
++				       result.uint_64);
+ 		sbi->dif0.fsoff = result.uint_64;
+ 		break;
+ 	case Opt_inode_share:
+@@ -758,9 +764,6 @@ static int erofs_fc_fill_super(struct super_block *sb, struct fs_context *fc)
+ 			return -EINVAL;
+ 		}
+ 	}
+-	if (sbi->dif0.fsoff & (sb->s_blocksize - 1))
+-		return invalfc(fc, "fsoffset %llu is not aligned to block size %lu",
+-			       sbi->dif0.fsoff, sb->s_blocksize);
  
- 		err = z_erofs_scan_folio(&f, folio, true);
- 		if (err && err != -EINTR)
--			erofs_err(realinode->i_sb, "readahead error at folio %lu @ nid %llu",
--				  folio->index, EROFS_I(realinode)->nid);
-+			erofs_err(realinode->i_sb, "readahead error at folio %lu @ nid %llu: %d",
-+				  folio->index, EROFS_I(realinode)->nid, err);
- 	}
- 	z_erofs_pcluster_readmore(&f, rac, false);
- 	z_erofs_pcluster_end(&f);
+ 	if (test_opt(&sbi->opt, DAX_ALWAYS) && sbi->blkszbits != PAGE_SHIFT) {
+ 		erofs_info(sb, "unsupported blocksize for DAX");
 -- 
 2.53.0
 
