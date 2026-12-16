@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420746;
-	b=ZWRg6URSfH4U7V7dYEYrRfwMV7scsX+k6fuQfTFc5AYnmLXAw7CplEDbUWz0zC6Ps42C
-	 s+3uXGQczXFLUl1n6TO/y8G5qm37aVIgeB7KaGHzcCX3jHKj6bwzD03Y76qQNMhvBK6KT
-	 IbwTdka+XJe4jrZ1lgn2LLilkUG6jff+0Xv6ja7kmq9XxXg41QmH5nAyyP3c8LD7k+2hQ
-	 4+gwWNkokIdO93MgUkmnSVOgCpSppNKSU/DsgwydRw8q6mMNYRIaCSmBTg8pKB+k855d4
-	 dS5nXQFR2vLxFBqUz2YTlItJ8L3Ua9a3c9tscBsUWO3RwtY8b6M7XK4pEVmWUQzHBlw==
+	t=1797420748;
+	b=4FZbLoTX27futqJ7AQOy+pikHvIJD/n5g/HkHdEhnb1PDN7SYF1O2iB19yhpoDaerFUP
+	 YMU/6sv/fKcLscyTT/kmQ8jvHBL8G6HGbjpTA26gZYrBglG0uyOLGP+TLO+XQ7N9QGK2z
+	 eyffA5bu0i1zYD6jGDcYE/EChLAJcWTEWC4gcPKhy7ZwKyPLQd3HQxOY3/4dOxjwr6t37
+	 VOSuKWIq0B/sHI+1sdxHHlkvYb1oR9qPMxEMXNjW1jL7J6Rh9Yi8FtHCT0cbykEz61jFP
+	 5TNoLjAc2FqoTazVveSI1xhbBpi0yBkmnul/FrgvijMxzAgQNUfzo2b+UcrvGRxDIcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420748;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UMHrIh+9+LLikh7Zcdms9GhE52cQPaKFxkwuALXhG18=;
-	b=KuY2E/vbO35sSiOhY6Yo1rHlBGJDvorAjOub/inP/fXuLtHspsZxqF+baHXf0BSpSxSd
-	 oHs2iJVp64G3IAV8avWD+eyeN6qxZbFzsHssnEo9jVAjzOvvUYmvChr3wMZfEKjhYPDz5
-	 ARhqIQwqKW0tbg7UmYYUTvYhGNnvPc5FzYacjWUTiZB4QnlFMoFAlCP/eZ0XhYECvL4cl
-	 SiTq7H1X/Mcnb2RvlQcVHw9ZiVjfL0eWw6x6I5HK//K/FQZWB2g1fGPA4QnDHE98EM1En
-	 UQCtkDzOsyXoxbY7XibPiUIUYcVRv2JpEWuaGSzEW3NJqmEzpo6Hm1IphRzk+ZbnqGQ==
+	bh=wIrD2GTtCK++gKw6IBddzvyJw46HNfGWMYOAHLofqMo=;
+	b=O8aPhXGimGp9CQRtRSosjQx997cm8T0ZRdgnB+dK97Z0nXa0kx4QxiU4smzUBwK7RAqx
+	 /jlwJTFhdWhH6dJukRqbNbfYhY8Vnjk0TCMEe0Or4HzUPiRdSAdjsOZFBRxaXWlluHnI7
+	 rdpvwvYxU93AZJu6mZpfQtjq+r/WM9o/AUre7NE+g+WiAR5V97dd/7A7HuZu/wZxHZ2OY
+	 OSE2YfEZd7tFLW0Bc7Oape4mUUJUNyI94CQYqiTBOrTDnTGtf8L/x9kfZOGhWJM6a8v0q
+	 Z7BdYfy9B5j0fq4MFWhuW8IfQLjc9awAu6Ggkq1GLG4jrcbeFQeQQmYS8TW/4auvMgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=enGsu89q;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jk5T1fuW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2DFA606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:32:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA6E606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:32:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=enGsu89q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50C641F00936;
-	Wed, 16 Dec 2026 11:32:25 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jk5T1fuW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339C11F01565;
+	Wed, 16 Dec 2026 11:32:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420745;
-	bh=UMHrIh+9+LLikh7Zcdms9GhE52cQPaKFxkwuALXhG18=;
+	s=korg; t=1797420748;
+	bh=wIrD2GTtCK++gKw6IBddzvyJw46HNfGWMYOAHLofqMo=;
 	h=Subject:To:Cc:From:Date;
-	b=enGsu89qdKULKcz0rxNSHKlSpgIlyCelxgwK0cBo9tlbsvkNy57F2E3lw7ILiO2un
-	 jJ0MM21M/dYHzxp0echRdDcwJDymouxt5NxLX05R4IHkTpokj93bNjFateTjLpv3Ba
-	 HkcUGatS9yyX/LRic2cA+ctfs52D99N7MXit/uBM=
-Subject: FAILED: patch "[PATCH] pmdomain: mediatek: Don't power off default-off domains in" failed to apply to 6.18-stable tree
+	b=jk5T1fuWbp4eaPwl6KpOO9qsfve/gim2HrLzkGmuuvM5FeLpXkvQw1FESL+CnxYf9
+	 4Vc1iur2aR2AbVXM4HNT6IyviKbD+s74hEtcR5NC+/ylN2XDXdgXpq1dVuJdTR3AYm
+	 7TU1ZdP12RyqhCxmgPUOewe/RVm1yZvEE3j4uUNQ=
+Subject: FAILED: patch "[PATCH] pmdomain: mediatek: Don't power off default-off domains in" failed to apply to 6.12-stable tree
 To: nils@buechner.me,ulfh@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:56:17 +0100
-Message-ID: <2026121617-rogue-imperial-6e8b@gregkh>
+Date: Wed, 16 Dec 2026 10:56:18 +0100
+Message-ID: <2026121618-sabotage-deport-4caf@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 18aa3ee4772f621c77d049c7650092dd51e219dd
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121617-rogue-imperial-6e8b@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121618-sabotage-deport-4caf@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
