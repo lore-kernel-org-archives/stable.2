@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797401489;
-	b=XS5Z4Sw9n6pOHkdTxqsiOGcrKZMckuWOux9yMEEDUbPUzNKDPBnfrAfEayh22anmEIRh
-	 2QKxLOWh+HlU3WCZa7Wtnm/jdwwnoV/GnXM86xmrikKMkbMxV4ZJVrTZsSQEnUkRcGI/U
-	 LV9hmLUO8w10NjgyWOxYAF7n6jOIxBzml1pRfkXGATRAKb3rVzkyt225h1Lx5QFpgJVqi
-	 FBs7fXiPZRf16Re5wlSGzMXIt1yLfflspur110gte6f4oYIby4NV+uKN/wMoPStDHJuPD
-	 D15QOOE8zAgW1ZyatvMyy7p/mYy8cQcHuakuJC05sZmn8wdpgaMm5tplm7DTSChzTCQ==
+	t=1797401492;
+	b=4JPjB8liW+Ez0+410hjtS9jjGsVeBK0mjdCoPvgw58n7HooHWLDkulSJOej23zITP7Pd
+	 OQJ8FPOwfblrGxdzJb+zfi0ECegyMTtjyXaGnFKfb2PDSlb1msxR9fIxsIGKcXs9gcEWE
+	 QRgn4099w057zVrV3d+wAihJc9OSCnCch4VnxWVgBbQnLCEP7ssE3EyCsuo+I0yLHgKNT
+	 1E1XHbWQnx+mtCxpWwvogDok4x/GwVInw/rGn1a7YKjvY1SMIKpCU8+oiUNYf6eph+oaj
+	 0RmvLZi/4sHccLkQZ1n7LDG1Efx23eotszT4diOrX29Ud7ssy+PvBcfjUmwFJE9jOMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797401489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797401492;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=8cl/eZZipiZgBo3rEZmWiwa5FrYodwcLmXwW83Az+KA=;
-	b=EgVjYVlLgr4+nXdS59vGlQfyeeZl4yFelcRytDcfD+NuUmRqb7cN1jXEkc97N3wvZ9NN
-	 Fa/d/eqT2RAXMMStkZNlj9VUTzHXaXUfl7DLdWpYbgHBC0v407kF6V/P/5bcZULSi2Q0a
-	 mgfwwx27MuaXTc32zPFMJNXDnYPwgbbZ1VF0/B7Kl3eOKOsF4KprdgIO9zgJ59baKXxIn
-	 ajI4CdRZ3erlyE+Fp13U0d2twKrEKT6/aJ5qpjy6BurLioyFbIQ/brizZRVKj8OYyMCnG
-	 YLxZ0YmfBgVTlVMCoDe1IKeRZHSSA7fIUlMx9FwSRiqNYWwnDXlcd0X2uLpcabwVH7A==
+	bh=vixI6UXnYlLQIloIdzV+HZy/jlMLlyv5a2ybSUtRjWE=;
+	b=Vf+ex6afEWrgNLPTm8pCdwX/YeK5P/B2tZOGvC66wmBPjS0shxUrokoJNxuUEG8AwO9Q
+	 G516XwickkcC1upFdR6bqSD/OLw9RNBBfWIe3g9oBFWD8Un80sa8rxgbS9O5Mq+ZgossM
+	 9Jtm/NMZILvIxMOdM+8pKejDrqzWR77iP7dQbppyvdIpqXK/yBbOWtLznDu6ICW7D3/vr
+	 OO9Vj396M8Mrn4WBLp2TF/Ab+9v0BISJ3KTKo2f8LoOf+k3JEKhLiB1ttGNq7sCQcdog9
+	 4oeMeJ/4BvxQNc6CbvOMphZjRsZV5KIMRsbcctYLzsRP+oelokgtLkt0iwlZj7ErbIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PRWDqmki;
-	arc=none smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="OFuOo/Mn";
+	arc=none smtp.remote-ip=74.125.82.49
+Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A703D606A322
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 06:11:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A703D606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B649606A324
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 06:11:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B649606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PRWDqmki
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b589050416so2088487c88.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 22:11:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OFuOo/Mn
+Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5ffcf160dso1555679c88.1
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 22:11:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797401488; x=1798006288; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797401492; x=1798006292; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8cl/eZZipiZgBo3rEZmWiwa5FrYodwcLmXwW83Az+KA=;
-        b=PRWDqmkiMXYeUjdG8SPMfgQrtjwDFDeLZNpEoKSVPLlwtJZxejX+5aWG636F0WzJUs
-         H9jVRo0kvV9HjOhRRrqbUua6SmYvsZSwZnzIpOkm1q1QGdOXvFSfD03+CR4LDYxbjMWB
-         0rIKRS9K/3m/Vl+6lC+MULFOw/JCZ5yWeibQwUN7ix7Ybl8LzKVOnEFcaotfwUbgjonf
-         7yaboQvi2lzYwdrDUWKyaPpbG0GRGTgfvcC4IeN4FaSDbUEw0uNh7hwLYT+tb4z6tZfo
-         tGzsx3cWljvFBrGTBiQeP3LLV8dRgD4gCySbbqxiKKnqAa7gzyRIC4iMsydjLYKGiaHj
-         kCiw==
+        bh=vixI6UXnYlLQIloIdzV+HZy/jlMLlyv5a2ybSUtRjWE=;
+        b=OFuOo/MnU7p96MZnvsFlHspgBnF393e/Oopm2t04/BVaQuVv3+npcOkA7mht/Jz1yC
+         M/x7v11U7b0kgztAoRRO4xIGx94wn3m5ic8QHEmxKSnCH2HZHsuRKsxGeIGsUyjkxKvQ
+         QTSXIYLGC285wQ7GV6LiljIMCx2o/93maQSCA0f3LcBij7a8U2QUwt1TbhFlN6z2XXgh
+         UeWtTI3ImUKMK/KtXw9tgzjOkU06PpoNe3JeXEPZ4hcl5J8UNjVq8rW2x3RnffRXE4Nl
+         /8TJC7KEfgwJ9euax145Gc4y+3VYsIH5ZZxXC47ctaZsItbG+mgn/M8sn06GMrtMHN8z
+         to6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797401488; x=1798006288;
+        d=1e100.net; s=20260707; t=1797401492; x=1798006292;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8cl/eZZipiZgBo3rEZmWiwa5FrYodwcLmXwW83Az+KA=;
-        b=hwbHsRHKsVZ9HbuuyljPf3XCFPfXq/ZOm8c0ZuVc01MFSd29Q08Tvq4dWva/Gx6T5c
-         K60fyNrT2zoeUzZqTj8vQnSIPgOCG4KfsUouWE+BsDh04HuUsCaA4FnQ2t1uiey5lnhE
-         Oet+9BkOpNp/ZTHwt6l2vX/ZyDJubsamt50yNRVzBuVEGRYjdWs5lQQvmp59GadgwwD7
-         V4nDtoB/vIgywpltF8MWhuuUtzpiImWV7h1LE1SA1Q9yG8raXry1aKYOshbg1PwJaNfU
-         Jp0xyqKJrA4AA+yLPOIN7DgvTPdg4kcESB1MX432S4CTnVqv0vG1zhnT6e1qgrxGUrbw
-         Wcew==
-X-Forwarded-Encrypted: i=1; AL+hErHnFu28Yls0qMaHIM02ub5MueWe/QDIy4yi5ByUwzOyhsDWObe7B40zf4fHDfKzmzgJASzBnsM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpDu/xKgv59sgBwk95qYYdp/tkeL60FKIQBirDnZQc1dz5QNKO
-	z5wStGJjAGVPp79SraJHNsuHvhq1Adbkkd7yHiSKFuNSkwa9K23K9p5Q
-X-Gm-Gg: AZFdTZdyean+3tB2TNqAICQDy33HsYfoKf3iZV8FIAZ4e/xyjciei8iLKprYeY3JPMz
-	PtTvplZ0qneRZzP8GHGSpLJIs6ipaIDTTBq8oBOJ7NiQwv/L2tcanf8KXDDAImzKfGC6QxAhYgZ
-	dVgdUBP9qS4qwN4PFHA8rHQw00Tl9qCqEY32XELydbiHv8QsgZASc8e+aElVuIMCM/3RoQ2B8TD
-	tnexVEIxh6FyXjCW6oX7icD4hhVwgQjAHzvl7Rcx0vRZ2t9xoWUEa04soIAYLEq2q1F54Tn+JhW
-	qQ15LdhUkJIkxPEy11RoOV1nIpoh9P2tvdsP+mgMFFL24OXU5QuzcI02/wy9/vRE0tfj91CFW4r
-	49d7vhhJNvl87gex0vwFJFdKlYgid0hjD+tts64EtES46MIRAi8TGSfpO2BMIBN9X7koEzhgBBW
-	yrLIFCqO19wvoYjv4Pg7K2aU9J/rDwEjSEJ1FENIcGfGVWG5nXdFqp6DKNDu4l8BkKdO4vRiM5A
-	q4jtpT21e8pHn9uBXIrS93ncAI4BWbdbcmMp1Cgx4NwcYZKKJwtYD0oUBPP9q+qlQa8EMAXNsXW
-	/giJd9H4mPuQ/z83SBDf7i3TIglaMI2mADSj7zfWYUT+hRAL25AvLm+4+1zGLJlQzgOZUcqIhuC
-	rwKHvlQ==
-X-Received: by 2002:a05:7022:295:10b0:1b2:366a:e7d1 with SMTP id a92af1059eb24-1b8eee7be5emr1107636c88.32.1797401487735;
-        Tue, 15 Dec 2026 22:11:27 -0800 (PST)
+        bh=vixI6UXnYlLQIloIdzV+HZy/jlMLlyv5a2ybSUtRjWE=;
+        b=Cr3Ofkma8ktjw+gyt1XNsfyF3wh/jEACCJM39GJq/skgbwADQ5qkPoRRquQqdG6uDq
+         SZKl6GpNAat2EhAp1XS5QTB/AR5A86t5yy75NGNdMJxQ8fyx2nv/dWk3D7hvMt3YUKgn
+         j0MgwB6VvovJ4bBizD96G9ysAFcVELqvlimNRDPWaUAWTCgNzZam7Q8d9xaSCfB58uTs
+         CTJmplS3UO5dF3BRPZ7msKf0N3T5YrhPf1N71T9vv+uAHKc20FWZR+zpDWljK9vL90Qf
+         x3o6YMjphcHKtBHJKffJLMO9VKC46aBhJBfthdXzsMAabLNLrW9jsat/Lh6Efyoh+jQI
+         GxqQ==
+X-Forwarded-Encrypted: i=1; AL+hErEOwRNaGtTaE3bBF4TdLv9ABW0ax7gbII8y6deVIMl+OEE7TYqOWdv9t7GPZc2WGvWAVEn5UDw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIu4aURcvmydC8FOPDP11/UWYiF5majQuKL3Ywl9NItGnEqsS7
+	LngyfNZjp4Nq6GCIBqe5O0BjEjs4EAljrjSTgq1a7BZM+vMmhADKgb6W
+X-Gm-Gg: AZFdTZeOcX/km2jMblGNOsT1FO5CsYHGfSEPzMPAuE9XEEUao+AJzvF0Lq33a/CeQ4r
+	ugDuLQvI/ZApw/+2tsSuCFAQGDk04UM9gDykG6BX09ED4l0Jih/9hu84QwbkfUYStZKUDLGRTbs
+	9Ebe6AWUCaA5t7GA1hcZIfaDv6betIp1NrljGoEm25SmHDY0sFLkcymY7Ja/SLZVE++ZVF90Qmw
+	UN0969KFbcn2tEZjkh13ZLE4CkNSNZ36IisbNV9pI0fvHVvy7x6kQatnZo5Mnw/sDOPwT6Jn5ra
+	hDwGc68jXb4WWvvso2Sz+QA2g8IXSqCgwEZnUl04rpkon8eJT5Xdlv+sbu0G0p7RsXbkxTTjlAZ
+	LCahuLnrh88yXLckkDJxyRfyhVncb/2+VowkyvKwv8WekC9VpeNsN7+jixCT1uAlEGgFjCgtYqS
+	kOJc3gb2yBeL9tCo4J07kWEbCWuIHaVKcFyd2LOCFhBUR/rbD2vSzRgAJeA5pZtKmdClMj/TpUI
+	y/mPMWoCwkTfJvr4P/+vnf5P8CQChpUX2vOr2brwhoD5G2wNuM6wGW9YQLlgcdzxMg46EaOYsLp
+	ImMrWnRecOsAinwZfu55eBmCL2bMyIWnCUcgBpH6rWUhryXC83NM4qPvLxnvt1uOncskqHVfNKP
+	WaSOhYA==
+X-Received: by 2002:a05:701a:6948:10b0:1b5:f62f:962c with SMTP id a92af1059eb24-1b8ebfe48fdmr1199667c88.5.1797401491597;
+        Tue, 15 Dec 2026 22:11:31 -0800 (PST)
 Received: from Nidara (host86.190-225-170.telecom.net.ar. [190.225.170.86])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841bdb5csm8669802c88.9.2026.12.15.22.11.25
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841bdb5csm8669802c88.9.2026.12.15.22.11.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:11:27 -0800 (PST)
+        Tue, 15 Dec 2026 22:11:31 -0800 (PST)
 From: Paulneja <paulnejaoff@gmail.com>
 To: mst@redhat.com,
 	Jason Wang <jasowangio@gmail.com>,
@@ -93,9 +93,9 @@ Cc: Paolo Bonzini <pbonzini@redhat.com>,
 	target-devel@vger.kernel.org,
 	Paulneja <paulnejaoff@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] vhost-scsi: reject misaligned T10 PI segments
-Date: Wed, 16 Dec 2026 03:11:02 -0300
-Message-ID: <20261216061103.2950294-2-paulnejaoff@gmail.com>
+Subject: [PATCH 2/2] scsi: target: reject malformed passthrough protection scatterlists
+Date: Wed, 16 Dec 2026 03:11:03 -0300
+Message-ID: <20261216061103.2950294-3-paulnejaoff@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216061103.2950294-1-paulnejaoff@gmail.com>
 References: <20261216061103.2950294-1-paulnejaoff@gmail.com>
@@ -110,60 +110,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With VIRTIO_SCSI_F_T10_PI negotiated, the guest supplies the PI buffer
-and vhost_scsi_map_to_sgl() maps it into the protection scatterlist as
-is. The alignment check there only covers data segments.
+target_submit_prep() takes the protection scatterlist from the fabric
+without checking it. sbc_dif_generate() and sbc_dif_verify() walk it in
+tuples of 8 bytes and assume each entry holds whole tuples, and iblock
+expects one tuple per protected block and silently builds a short
+integrity payload otherwise. A fabric that forwards untrusted PI
+buffers, like vhost-scsi, can make the target core touch memory past the
+end of a scatterlist entry.
 
-sbc_dif_generate() and sbc_dif_verify() walk that scatterlist in tuples
-of 8 bytes and assume each entry holds whole tuples, and the block layer
-integrity code does not handle a PI payload that ends in the middle of a
-tuple. A guest can pass a PI segment whose offset or length is not a
-multiple of 8 and make the host read or write past the end of a
-scatterlist entry, or spin forever in the block layer if the LUN sits on
-a disk with PI support.
-
-Reject PI segments whose offset or length is not a multiple of the tuple
-size. Valid PI, made of whole tuples at aligned addresses, is not
-affected.
+Once the CDB is parsed and cmd->prot_length is known, reject protection
+scatterlists that split a tuple across entries or are shorter than
+cmd->prot_length.
 
 Found with the help of an LLM. Reproduced, and the fix tested, under
 QEMU/KVM with KASAN. Details are in the cover letter.
 
-Fixes: 95e7c4341b8e ("vhost/scsi: Enable T10 PI IOV -> SGL memory mapping")
+Fixes: def2b339b422 ("target: Add protection SGLs to target_submit_cmd_map_sgls")
 Cc: stable@vger.kernel.org
 Signed-off-by: Paulneja <paulnejaoff@gmail.com>
 ---
-Note for stable: before 7.4, the error label in vhost_scsi_map_to_sgl()
-is named revert_iter_get_pages, so a backport needs only that rename.
-Tested that way on 7.3.8. On 6.12.y the hunk also needs its context
-adjusted by hand.
+ drivers/target/target_core_transport.c | 33 ++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
- drivers/vhost/scsi.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/vhost/scsi.c b/drivers/vhost/scsi.c
-index 8beeff06a..9c756a6ea 100644
---- a/drivers/vhost/scsi.c
-+++ b/drivers/vhost/scsi.c
-@@ -28,6 +28,7 @@
- #include <linux/blk_types.h>
- #include <linux/bio.h>
- #include <linux/unaligned.h>
-+#include <linux/t10-pi.h>
- #include <scsi/scsi_common.h>
- #include <scsi/scsi_proto.h>
- #include <target/target_core_base.h>
-@@ -876,6 +877,13 @@ vhost_scsi_map_to_sgl(struct vhost_scsi_cmd *cmd,
+diff --git a/drivers/target/target_core_transport.c b/drivers/target/target_core_transport.c
+index 4629c9343..42c9a79c2 100644
+--- a/drivers/target/target_core_transport.c
++++ b/drivers/target/target_core_transport.c
+@@ -1772,6 +1772,35 @@ int target_init_cmd(struct se_cmd *se_cmd, struct se_session *se_sess,
+ }
+ EXPORT_SYMBOL_GPL(target_init_cmd);
  
- 	while (bytes) {
- 		n = min_t(unsigned int, PAGE_SIZE - offset, bytes);
-+		/*
-+		 * sbc_dif_generate()/sbc_dif_verify() expect every PI entry to
-+		 * hold whole 8-byte tuples, so reject segments that split one.
-+		 */
-+		if (is_prot &&
-+		    ((offset | n) & (sizeof(struct t10_pi_tuple) - 1)))
-+			goto revert_iter_extract_pages;
- 		/*
- 		 * The block layer requires bios/requests to be a multiple of
- 		 * 512 bytes, but Windows can send us vecs that are misaligned.
++/*
++ * sbc_dif_*() and the backends handle PI one tuple at a time. Check that a
++ * protection scatterlist from the fabric holds whole tuples and covers
++ * every protected block.
++ */
++static sense_reason_t
++target_check_prot_sgl(struct se_cmd *cmd, struct scatterlist *sgl,
++		      u32 sgl_count)
++{
++	u32 tuple_size = cmd->se_dev->prot_length;
++	struct scatterlist *sg;
++	u64 len = 0;
++	unsigned int i;
++
++	if (cmd->prot_type == TARGET_DIF_TYPE0_PROT || !tuple_size)
++		return 0;
++
++	for_each_sg(sgl, sg, sgl_count, i) {
++		if (sg->length % tuple_size)
++			return TCM_INVALID_CDB_FIELD;
++		len += sg->length;
++	}
++
++	if (len < cmd->prot_length)
++		return TCM_INVALID_CDB_FIELD;
++
++	return 0;
++}
++
+ /**
+  * target_submit_prep - prepare cmd for submission
+  * @se_cmd: command descriptor to prep
+@@ -1819,6 +1848,10 @@ int target_submit_prep(struct se_cmd *se_cmd, unsigned char *cdb,
+ 	 * if present.
+ 	 */
+ 	if (sgl_prot_count) {
++		rc = target_check_prot_sgl(se_cmd, sgl_prot, sgl_prot_count);
++		if (rc)
++			goto generic_fail;
++
+ 		se_cmd->t_prot_sg = sgl_prot;
+ 		se_cmd->t_prot_nents = sgl_prot_count;
+ 		se_cmd->se_cmd_flags |= SCF_PASSTHROUGH_PROT_SG_TO_MEM_NOALLOC;
