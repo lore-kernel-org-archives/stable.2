@@ -1,63 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433069;
-	b=mA8o4l9fwJYciZfcmawOAcWOS0ZGZVkkC4biUWUWIuuvFgCCtJV4bpLm/B5beL39wr2Y
-	 DaU0boveBUU8pE0zMZTgsAhzboqv+Et8fen2+ic/lkAfPJ9PshryZzSKB22Jal9/lMhVt
-	 CqYHfMPWNuBmcYwhWeO2Z26OmBgP3FYzLxgw8AZi19tiCpwxIDsSJ+JWC6fRw9dIKSox8
-	 uEItpmUVkQmg3+ipUsHDMch7DWt3uCLeH0fVDeWlSs+qmW2Ia/tm430Q3ACb4YSbw5TFM
-	 /GkFpaULvIX5uIkwVoB255JmU/m4fUvnM7Zn/1iiE+d07eELUJNTS4trN7PkerysI6g==
+	t=1797433071;
+	b=epFiffIBxIIokuOAvNieuHBRpRnW9LAf+WIcA7vA3F0hTH/TsbcaMIMJ5Fg4um7exu4f
+	 aeu9vwOfr1wECKJd9QuVL1+O/8LMNZ4Z32QcpjHknT8IYPdpf8C6A437HUDeftd50aERZ
+	 7KiodX5PkCZmh/SIr77nk5FT5EXMJGVAwiHzNPW3MpVeYeVeuFTq7coRJTGOF9zSycagi
+	 sVZnj/dM84xLyLbhfpHhEdfGyVv0RPcBT4sMcmXSryE5moFy5y/03eiFdjbWrjc2vJLnr
+	 rbTMeNuXdVT2ZHk3OX63hNIVR7Glp4+q4bQPO1ak0CmK8t3fYvkurEkBkOKKBlQQNdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433069;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433071;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=D5SwHLiu70A/SHRwNaMoTcpQr2b5wYG3MJxggXa1ARo=;
-	b=axYKXXqQoS02yr8hXi8n+VxKmvPWyYZyzZkl7LdWn4Moi6HXqHv1wjlnjko50ulpDIDH
-	 stcNFlXH68Xo+rAUl6XPZn0NLbc6rSCSSag9WdXP+Toq+SaG1qajh/vzYf1WlhlqVz3Av
-	 m73j5Y4XGyRL3P/cOuP4BPxIyZTGhtVHQ4LGkoWq35m0k7AwJ9sMpsH+RXd3Pl6o4haDN
-	 rh/yHMe4FPkW8gkVdGv1TQOyOaU7GqdqIUU/cdN6ON24s7SvSRkTxqjj8bhzb/ViT1OTK
-	 bQuDtKv8Qx7dhHqR+Hbd8+O9A7lcrCy//jBMJOOpYgpE2vV8XN1+YoB3b5UnzmMFmpw==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3j7CpbJ7yV1GCLf9snqkXRHnXSSx3cHl2CAtshL58JU=;
+	b=TpNrgKBVO79GQ8LduRUreV5Jpn8hzKMgjJ+SCl2XGFqfuI3GciQ45xoABXXD1hDSoHAC
+	 1w+PNZxMFHzpEcJ5kGQlqHzEUPgelg7oeoxTbYuOqFEi5tNtEswi1eubp2AfEaD0zRlzw
+	 eEYybvBQA6li0zWM8jRj+sReRG5xiee5KlQede/B4EIBVWO4KBWs0VtCc9uAyRN/D7Gr5
+	 ZgDehAHmJ6kG7CSzYtXh0imkBOl/gLfkUoaGK+AA3uVm5u2eHx1kkA9VN32i9LgjjgO59
+	 8QDVvw5KqB908eEuW+i+20q2PRctxvYVjCPmkLJwUPsjKKUiRamz70dRnmVHjLpCCUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j451dW0Z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RHbTjX5h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9996606A31D;
-	Wed, 16 Dec 2026 14:57:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D6A0606A32D;
+	Wed, 16 Dec 2026 14:57:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j451dW0Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37E7C1F01562;
-	Wed, 16 Dec 2026 14:57:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433069;
-	bh=D5SwHLiu70A/SHRwNaMoTcpQr2b5wYG3MJxggXa1ARo=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RHbTjX5h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92BC01F01566;
+	Wed, 16 Dec 2026 14:57:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797433071;
+	bh=3j7CpbJ7yV1GCLf9snqkXRHnXSSx3cHl2CAtshL58JU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=j451dW0ZVjmsuSebIhqO7Iwva5EDwcP0n7McKZ9buWBNQZaqFB5ckSVxfcNSd1Ohb
-	 ZM+w4bitHZD6CtNXg+MZaQTgGNznQAeXfZ9sZw1DMI2l4kkXrsTUahQ9hndOYRl71o
-	 U+0Q72n36JUs46oeUGCDNeQdgckFDxyU+PSq1cbVIIOjbsFmEIbr0gvWoHJFDPewtU
-	 bQzLIlgNAmLf3rlZJTIJ22dCMn0f8MhmTUlzACeiYW46BAww8CRuSE0t0TdDdxwHF9
-	 EU6gR9IsgVlpzUt62PCmmq2vR37Opoz77RQQ9jcpjwwcgSmHghl7uyrTfVFbgxJgmZ
-	 wDv9JT4HBJo3g==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jorge Lopez <jorge.lopez2@hp.com>,
-	Muhammad Bilal <meatuni001@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Rong Zhang <i@rong.moe>
-Subject: [PATCH v3 05/10] platform/x86: hp-bioscfg: Store sysfs kobj only after sysfs_create_group()
-Date: Wed, 16 Dec 2026 14:55:47 +0000
-Message-ID: <20261216145656.2305738-6-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216145656.2305738-1-lee@kernel.org>
-References: <20261216145656.2305738-1-lee@kernel.org>
+	b=RHbTjX5hsioZL9uGRnjwTYE5/DMZ3Ecztw3g5FdpJ0nYmM4TY64iCowPGLCZdbXL9
+	 WYiisDyyk5oR7Fc3QSS5W+uX90pY1LHNT/13Ds3IwBu3ruOCynW51+Eih8zDUENR/c
+	 KXSShJBekqc2E0fAeuolS1d6yXXmYXaTc4XKzi4s=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0072/1124] tcp: Pass inet_sdif() to __inet_lookup_established() in tcp_v4_err().
+Date: Wed, 16 Dec 2026 15:36:53 +0100
+Message-ID: <20261216145344.456431512@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,97 +66,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hp_populate_secure_platform_data() and hp_populate_sure_start_data()
-record attr_name_kobj before calling sysfs_create_group().  If
-sysfs_create_group() fails, the caller frees attr_name_kobj while the
-stored pointer remains dangling, causing use-after-free during cleanup.
-Furthermore, hp_exit_sure_start_attributes() passes
-bioscfg_drv.sure_start_attr_kobj unconditionally to sysfs_remove_group()
-even when it is NULL.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-Store the kobject pointers only after sysfs_create_group() succeeds and
-guard sysfs_remove_group() in hp_exit_sure_start_attributes() with a
-NULL check.
+------------------
 
-Fixes: b2715aa2e135 ("platform/x86: hp-bioscfg: spmobj-attributes")
-Fixes: 63e8f906e94e ("platform/x86: hp-bioscfg: surestart-attributes")
-Fixes: f40f939917b2 ("platform/x86: hp-bioscfg: Fix error handling in hp_add_other_attributes()")
-Closes: https://sashiko.dev/#/bug/linux-ce3cd227-2289-4501-b9c7-f442c15c7a81
-Cc: stable@vger.kernel.org
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
-Reviewed-by: Rong Zhang <i@rong.moe>
-Signed-off-by: Lee Jones <lee@kernel.org>
+From: Kuniyuki Iwashima <kuniyu@google.com>
+
+[ Upstream commit 5e5ef708e7ca42fe96b3ed5d7a7eddbe54a14ed9 ]
+
+tcp_v4_err() passes 0 sdif to __inet_lookup_established().
+
+So, ICMP error coming from VRF can be leaked to a socket not
+bound to the device.
+
+For example, this test fails at the last assert because the
+socket receives ICMP error:
+
+  --ip_version=ipv4
+   0 socket(..., SOCK_STREAM|SOCK_NONBLOCK, IPPROTO_TCP) = 3
+  +0 connect(3, ..., ...) = -1 EINPROGRESS (Operation now in progress)
+  +0 > S 0:0(0) <...>
+  +0 `ip link add vrf0 type vrf table 10`
+  +0 `ip link set vrf0 up`
+  +0 `ip link set dev tun0 master vrf0`
+  +0 `ip route add 192.0.2.0/24 dev tun0 table 10`
+  +0 < icmp unreachable port_unreachable [0:0(0)]
+  +0 %{ assert tcpi_state == TCP_SYN_SENT, tcpi_state }%
+
+Let's pass inet_sdif() to __inet_lookup_established().
+
+Fixes: 3fa6f616a7a4 ("net: ipv4: add second dif to inet socket lookups")
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Reviewed-by: David Ahern <dsahern@kernel.org>
+Link: https://patch.msgid.link/20261128080700.3828378-8-kuniyu@google.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ net/ipv4/tcp_ipv4.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-v2 => v3:
- - Fold Reviewed-by tags from Mario Limonciello, Muhammad Bilal, and Rong Zhang
- - Rebase onto latest linux-next
-
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
-
- .../x86/hp/hp-bioscfg/spmobj-attributes.c         | 11 ++++++++---
- .../x86/hp/hp-bioscfg/surestart-attributes.c      | 15 ++++++++++++---
- 2 files changed, 20 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c
-index 343b2356943e..721185714ecb 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/spmobj-attributes.c
-@@ -366,9 +366,9 @@ void hp_exit_secure_platform_attributes(void)
+diff --git a/net/ipv4/tcp_ipv4.c b/net/ipv4/tcp_ipv4.c
+index c52d4d598678e..8cb8be1293a77 100644
+--- a/net/ipv4/tcp_ipv4.c
++++ b/net/ipv4/tcp_ipv4.c
+@@ -504,7 +504,8 @@ int tcp_v4_err(struct sk_buff *skb, u32 info)
+ 	int err;
  
- int hp_populate_secure_platform_data(struct kobject *attr_name_kobj)
- {
-+	int ret;
-+
- 	/* Populate data for Secure Platform Management */
--	bioscfg_drv.spm_data.attr_name_kobj = attr_name_kobj;
--
- 	strscpy(bioscfg_drv.spm_data.attribute_name, SPM_STR);
- 
- 	bioscfg_drv.spm_data.is_enabled = 0;
-@@ -380,5 +380,10 @@ int hp_populate_secure_platform_data(struct kobject *attr_name_kobj)
- 	bioscfg_drv.spm_data.signing_key = NULL;
- 	bioscfg_drv.spm_data.auth_token = NULL;
- 
--	return sysfs_create_group(attr_name_kobj, &secure_platform_attr_group);
-+	ret = sysfs_create_group(attr_name_kobj, &secure_platform_attr_group);
-+	if (ret)
-+		return ret;
-+
-+	bioscfg_drv.spm_data.attr_name_kobj = attr_name_kobj;
-+	return 0;
- }
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
-index ad80d62ca9e3..8556dab4733f 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/surestart-attributes.c
-@@ -119,12 +119,21 @@ static const struct attribute_group sure_start_attr_group = {
- 
- void hp_exit_sure_start_attributes(void)
- {
--	sysfs_remove_group(bioscfg_drv.sure_start_attr_kobj,
--			   &sure_start_attr_group);
-+	if (bioscfg_drv.sure_start_attr_kobj) {
-+		sysfs_remove_group(bioscfg_drv.sure_start_attr_kobj,
-+				   &sure_start_attr_group);
-+		bioscfg_drv.sure_start_attr_kobj = NULL;
-+	}
- }
- 
- int hp_populate_sure_start_data(struct kobject *attr_name_kobj)
- {
-+	int ret;
-+
-+	ret = sysfs_create_group(attr_name_kobj, &sure_start_attr_group);
-+	if (ret)
-+		return ret;
-+
- 	bioscfg_drv.sure_start_attr_kobj = attr_name_kobj;
--	return sysfs_create_group(attr_name_kobj, &sure_start_attr_group);
-+	return 0;
- }
+ 	sk = __inet_lookup_established(net, iph->daddr, th->dest, iph->saddr,
+-				       ntohs(th->source), inet_iif(skb), 0);
++				       ntohs(th->source), inet_iif(skb),
++				       inet_sdif(skb));
+ 	if (!sk) {
+ 		__ICMP_INC_STATS(net, ICMP_MIB_INERRORS);
+ 		return -ENOENT;
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.53.0
+
+
 
