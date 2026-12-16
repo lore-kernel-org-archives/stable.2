@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797433330;
-	b=m5SpbpTXn85iEMFJYnRbcOKG4GwgeK2OXrTHRz4qTlWDmbSzytGf4wmCD5TulXvTn13E
-	 FQYazliyz6FMslpjBSJlGrzSHVt2WfGHi0WCHArj+d1mrWC3lZHF0+UF5eboK2OF650ST
-	 Rn0RicFT5v+6gmam1QxMmNNln6zlNnyFdQTiOMaKQQiNdfM5KZQjxy+J1QnjHU7vgppUz
-	 Zg1lMPeHVI+klOsTI1gOv2xb+MJ+X1sdOA+gzLjfyUaA2VAblGATWf0d8DJYDZhYiOE94
-	 9nZ1bpuYyixoGAf2lpwoR1LT8OsENPhRaYfJzMMMG34K9IKotrzF1ihDZhXjatfXCFg==
+	b=MPekti5LJWz8aSR93OzBCVpEF0INJYWvPVjb6CTaSE9PAymdmfkUm2PG2zEFKTj429uO
+	 Y7AnplcGA1lxYZ+KRqU6Wr/fwoh23NaNJ2A7O3RRTRwK+a/koSPX2OtuuWMEwRoEsClPj
+	 RBPT0rJpYbCg3M7Y/eTPwLx3KZvjJB5PndIhoLOnxzKTkDL5bwy7s80t9fANeqYuwXlch
+	 X8Byjn4wGGIC6s47zs0TRSYoReH2femsX3BwZhcBrbv13q+RTYr2R3eCwCguwEfUGPINm
+	 fb7mSpxEEvPACmii1iyzWDVcJAJyxgAchABlEO7gfURN15uFTHK5RpX0CNgvbxYjVRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797433330;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=P34mBN21DZ5j2EkpKVMBMtNZXu3ltx8C/8tcMsxuawI=;
-	b=EpupTRPDvAg4szZtlB4/Pmx0OlCWWKcfqCj+zgON8RdIW8AgC7dhcL66g5CADCNaYgAO
-	 uMEbD/QyOtCiOs8mftlvq+1ZQEYpTM3MZGmH7Oxz+FeaSlcz5EAxppSI4SG5O44wmD15+
-	 9cnoVjhT7cf1NVkOHeWa8jIVrMdkyCzsWohKWhLLJ/1lGobwkHerBQmbxpbgF3ohQVXcH
-	 EXtLjS0N+ZMYep5YgIIClz9ACkic0gjkBCc+r+hT1773xGbdMgRPdLvPkl8yhb5dBrDay
-	 khRvLzrVYX0rF9o2a50bUn7i3bfnQ/usE1b+uvOxrigwMDa3EaAJyMZ2zdqsy8b48mg==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ubd5Q0XMbLGQZbOmGUqMskSuDAd27qivJSpfa4t4VJg=;
+	b=K5NNxgs+I/FZDzXAd8bXX71ySsTqyPmbaR3knzAiRpyYfr96bPLzhyu6rqdM0fQnFbvW
+	 Ya45HwkRNecyt0yqODVcIOZVPDHVRPQOkvlc/BFvt/IQezXInULCYcTsQ0h9+peRe/kK/
+	 FyEtwlhDzpvQLUkv7kwaYW8e7umChPZ1OwZZD2gDuePBxgFThGTg5dUZBPfr/N9p/eye6
+	 laXH8evlXGseHwWXsvDryS/lQgqCUU0+egFEi352iF4DsusW90qIYx7ElViYIqHYuzhPy
+	 NfPknFz3x9NC5jIbj3feRZQD9TiTK60dIaOV9KcBVxAUud4jo08SGsuqUQhiuvlYkPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="e05yEJ/j";
-	arc=none smtp.remote-ip=79.135.106.28
-Received: from mail-10628.protonmail.ch (mail-10628.protonmail.ch [79.135.106.28])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ajAvUhIK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4AFC606A321;
-	Wed, 16 Dec 2026 15:02:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4AFC606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81FE7606A329;
+	Wed, 16 Dec 2026 15:02:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=e05yEJ/j
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797433317; x=1797692517;
-	bh=P34mBN21DZ5j2EkpKVMBMtNZXu3ltx8C/8tcMsxuawI=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=e05yEJ/jUs0Px5L2ez4SQxYO/Fu6/Enj3lPGUrHHZgoYaOc4WRMLSQPVe7gfTAswE
-	 rc91neCUOKd7fvPV4fUej1w7BxW0jAJNL+ueIgvfZFSusiyAh0VSecgTCut1pndn6l
-	 ubXYyjt4obYqP1WJG8Iw7aQSRClG2jrmeGR9JAKjZXh5+PjnSn4NUkD/mah4H2I/HS
-	 o0S5OcT2T9JvEqoTl1iR4mb9GFVrdni34aFCsenaY8zVrHCZJM3SGyHSVE14oqihh9
-	 kxT93ObLNincP3IIhWUXRyVTlZtxQZlxDNzusdp1GDKWGmmAZOPv2Bn07UNC2aTnUn
-	 Yfp3em9MZhQ6A==
-Date: Wed, 16 Dec 2026 15:01:48 +0000
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, Alex Deucher <alexander.deucher@amd.com>, =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-From: Ali Burak Sert <lckt0@protonmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Ali Burak Sert <lckt0@protonmail.com>, stable@vger.kernel.org, Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
-Subject: [PATCH 1/2] drm/amd/display: Bound DMUB waits when disable_timeout is set
-Message-ID: <20261216-dmub-bound-waits-v1-1-535d96192bb2@protonmail.com>
-In-Reply-To: <20261216-dmub-bound-waits-v1-0-535d96192bb2@protonmail.com>
-References: <20261216-dmub-bound-waits-v1-0-535d96192bb2@protonmail.com>
-Feedback-ID: 43716506:user:proton
-X-Pm-Message-ID: 0e0fd11835882b3a971c3996963f692c184bcdc5
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ajAvUhIK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EEFD1F01565;
+	Wed, 16 Dec 2026 15:02:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797433330;
+	bh=ubd5Q0XMbLGQZbOmGUqMskSuDAd27qivJSpfa4t4VJg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ajAvUhIKcOx1E6ibwj9D9sHbZyLn6HSfeEbFRFhkCleEeeFK0BSXu4+c7QQjVa5Q2
+	 SdbOy/BYQKVj3NS/yF7uIypYt0agy1s06Xecn+k4urIeZSUX6Bn8unuZBR7wBperE9
+	 25f3uYmpCeVUkZreOLNYjSzHiufMaRy7phZzLDYU=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Qu Wenruo <wqu@suse.com>,
+	Filipe Manana <fdmanana@suse.com>,
+	David Sterba <dsterba@suse.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0167/1124] btrfs: fix zeroing tail of copied inline extent when reflinking
+Date: Wed, 16 Dec 2026 15:38:28 +0100
+Message-ID: <20261216145346.745523313@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,256 +63,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-[Why]
-Commit 7c70e60fbf4b ("drm/amd/display: Disable DMCUB timeout for DCN35")
-made the DMUB waits in dc_dmub_srv.c retry until DMCUB answers, because
-continuing after a timeout could race with IPS and touch DCN while it is
-not accessible. The flag is now set for DCN 3.5, 3.6, 4.2 and 4.2b.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-The retries have no upper bound. If DMCUB stops responding instead of
-merely being slow, the loop never exits: the per-call timeout is never
-honoured and the error handling below each loop (DC_ERROR(),
-dc_dmub_srv_log_timeouts(), dc_dmub_srv_handle_failure()) is never
-reached. The waits affected are the ones in
-dc_dmub_srv_wait_for_pending(), dc_dmub_srv_reg_cmd_list_queue_execute(),
-dc_dmub_srv_fb_cmd_list_queue_execute(), dc_dmub_srv_wait_for_idle() and
-dc_dmub_srv_is_hw_pwr_up().
+------------------
 
-The original commit assumed the waits only run at low interrupt levels.
-That is no longer true. On an ASUS ROG Zephyrus G14 (GA403, Ryzen AI 9
-465, Radeon 880M, DCN 3.5) running 7.1 and 7.2 kernels, the full system
-froze four times in ten days:
+From: Filipe Manana <fdmanana@suse.com>
 
- - dc_dmub_srv_wait_for_idle(), reached from dcn20_pipe_control_lock() ->
-   dmub_hw_lock_mgr_cmd(), spun for at least 1228 seconds in state R
-   while holding the DC lock. The hung task detector reported a
-   backlight writer blocked behind that lock four times, always on the
-   same kworker. No DMUB error was logged, because the loop never exited.
+[ Upstream commit 5e41512e1134e5695149e264951a79dcac958fd2 ]
 
- - The same wait, reached from amdgpu_dm_crtc_vblank_control_worker() ->
-   dmub_psr_enable() with interrupts disabled, triggered the NMI hard
-   lockup detector. The stuck CPU stopped acknowledging TLB shootdown
-   IPIs. Within 37 seconds, 27 soft lockups were reported across 15 CPUs
-   and the machine had to be power cycled.
+When the fs block size is smaller than the page size or we are using large
+folios, we are zeroing the tail part of a block in the wrong range of the
+folio because we are not taking into account that the folio can contain
+multiple blocks. That is, we are ignoring the offset in the folio for
+the end offset of the inline extent's data.
 
-Waiting forever does not avoid the hang the original commit was
-preventing. It replaces a possible display hang with a certain hang of
-the whole machine, and it hides the problem because nothing is logged.
+Fix this by computing the correct folio offset.
 
-[How]
-Keep retrying while DMCUB is busy, but stop after a fixed time budget of
-2 seconds. After that, return through the existing failure path.
-
-The budget is measured in time, not in retries, because the call sites
-pass different per-call timeouts (100 ms by default, 500 ms for the
-hardware power-up wait, and caller-provided values through
-dc_dmub_srv_cmd_list_queue_execute_timeout()). 2 seconds is 20 times the
-default timeout, so the slow responses that the original commit was
-written for are still waited out. It is also well below the 10 second
-hard lockup threshold for the waits that run with interrupts disabled.
-
-dc_dmub_srv_is_hw_pwr_up() had a separate unbounded branch. It now uses
-the same bounded retry, and a failure is reported through its existing
-DC_ERROR() and false return value.
-
-When disable_timeout is not set, behaviour does not change. When DMCUB
-responds normally, behaviour does not change either: each loop exits on
-its first iteration.
-
-This patch does not fix whatever causes DMCUB to stop responding. It
-makes that condition visible and recoverable instead of fatal.
-
-Fixes: 7c70e60fbf4b ("drm/amd/display: Disable DMCUB timeout for DCN35")
-Cc: stable@vger.kernel.org
-Cc: Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
-Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
+Link: https://sashiko.dev/#/bug/linux-7e417e9c-465a-41aa-884e-d1c65fc614cb
+Fixes: 3115deb381e9 ("btrfs: reflink: make copy_inline_to_page() to be subpage compatible")
+Reviewed-by: Qu Wenruo <wqu@suse.com>
+Signed-off-by: Filipe Manana <fdmanana@suse.com>
+Reviewed-by: David Sterba <dsterba@suse.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c | 59 +++++++++++++++++++++---=
-----
- 1 file changed, 45 insertions(+), 14 deletions(-)
+ fs/btrfs/reflink.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c b/drivers/gpu/drm=
-/amd/display/dc/dc_dmub_srv.c
-index 220e3fc34..254d105c7 100644
---- a/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
-+++ b/drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c
-@@ -41,6 +41,30 @@
- #define DC_LOGGER CTX->logger
- #define GPINT_RETRY_NUM 20
-=20
-+/*
-+ * When disable_timeout is set, a DMUB wait that times out is retried inst=
-ead
-+ * of failing, because DMCUB can legitimately take longer than the per-cal=
-l
-+ * timeout and proceeding while it is still busy races with IPS. The retri=
-es
-+ * are bounded so that a DMCUB that has stopped responding is reported thr=
-ough
-+ * the existing error paths instead of spinning forever. The bound is far
-+ * above any observed legitimate latency and well below the hard lockup
-+ * threshold, since some of these waits run with interrupts disabled.
-+ */
-+#define DC_DMUB_RETRY_BUDGET_NS 2000000000ULL
+diff --git a/fs/btrfs/reflink.c b/fs/btrfs/reflink.c
+index d2567ee6e5fa3..c15ee56a53056 100644
+--- a/fs/btrfs/reflink.c
++++ b/fs/btrfs/reflink.c
+@@ -150,8 +150,12 @@ static int copy_inline_to_page(struct btrfs_inode *inode,
+ 	 *
+ 	 * So what's in the range [500, 4095] corresponds to zeroes.
+ 	 */
+-	if (datal < block_size)
+-		folio_zero_range(folio, datal, block_size - datal);
++	if (datal < block_size) {
++		const size_t foffset = offset_in_folio(folio, file_offset) + datal;
++		const size_t zero_len = round_up(foffset, block_size) - foffset;
 +
-+static bool dc_dmub_srv_should_retry(const struct dc_dmub_srv *dc_dmub_srv=
-,
-+=09=09=09=09     enum dmub_status status,
-+=09=09=09=09     unsigned long long start_ns)
-+{
-+=09struct dc_context *ctx =3D dc_dmub_srv->ctx;
-+
-+=09if (!dc_dmub_srv->disable_timeout || status =3D=3D DMUB_STATUS_OK)
-+=09=09return false;
-+
-+=09return dm_get_elapse_time_in_ns(ctx, dm_get_timestamp(ctx), start_ns) <
-+=09       DC_DMUB_RETRY_BUDGET_NS;
-+}
-+
- static void dc_dmub_srv_construct(struct dc_dmub_srv *dc_srv, struct dc *d=
-c,
- =09=09=09=09  struct dmub_srv *dmub)
- {
-@@ -85,6 +109,7 @@ bool dc_dmub_srv_wait_for_pending(struct dc_dmub_srv *dc=
-_dmub_srv)
- =09struct dmub_srv *dmub;
- =09struct dc_context *dc_ctx;
- =09enum dmub_status status;
-+=09unsigned long long start_ns;
-=20
- =09if (!dc_dmub_srv || !dc_dmub_srv->dmub)
- =09=09return false;
-@@ -92,9 +117,10 @@ bool dc_dmub_srv_wait_for_pending(struct dc_dmub_srv *d=
-c_dmub_srv)
- =09dc_ctx =3D dc_dmub_srv->ctx;
- =09dmub =3D dc_dmub_srv->dmub;
-=20
-+=09start_ns =3D dm_get_timestamp(dc_ctx);
- =09do {
- =09=09status =3D dmub_srv_wait_for_pending(dmub, DMUB_CMD_DEFAULT_MAX_WAIT=
-_US);
--=09} while (dc_dmub_srv->disable_timeout && status !=3D DMUB_STATUS_OK);
-+=09} while (dc_dmub_srv_should_retry(dc_dmub_srv, status, start_ns));
-=20
- =09if (status !=3D DMUB_STATUS_OK) {
- =09=09DC_ERROR("Error waiting for DMUB idle: status=3D%d\n", status);
-@@ -152,6 +178,7 @@ static bool dc_dmub_srv_reg_cmd_list_queue_execute(stru=
-ct dc_dmub_srv *dc_dmub_s
- =09struct dc_context *dc_ctx;
- =09struct dmub_srv *dmub;
- =09enum dmub_status status =3D DMUB_STATUS_OK;
-+=09unsigned long long start_ns;
- =09unsigned int i;
-=20
- =09if (!dc_dmub_srv || !dc_dmub_srv->dmub)
-@@ -162,9 +189,10 @@ static bool dc_dmub_srv_reg_cmd_list_queue_execute(str=
-uct dc_dmub_srv *dc_dmub_s
-=20
- =09for (i =3D 0 ; i < count; i++) {
- =09=09/* confirm no messages pending */
-+=09=09start_ns =3D dm_get_timestamp(dc_ctx);
- =09=09do {
- =09=09=09status =3D dmub_srv_wait_for_idle(dmub, timeout_us);
--=09=09} while (dc_dmub_srv->disable_timeout && status !=3D DMUB_STATUS_OK)=
-;
-+=09=09} while (dc_dmub_srv_should_retry(dc_dmub_srv, status, start_ns));
-=20
- =09=09/* queue command */
- =09=09if (status =3D=3D DMUB_STATUS_OK)
-@@ -195,6 +223,7 @@ static bool dc_dmub_srv_fb_cmd_list_queue_execute(struc=
-t dc_dmub_srv *dc_dmub_sr
- =09struct dc_context *dc_ctx;
- =09struct dmub_srv *dmub;
- =09enum dmub_status status;
-+=09unsigned long long start_ns;
- =09unsigned int i;
-=20
- =09if (!dc_dmub_srv || !dc_dmub_srv->dmub)
-@@ -218,9 +247,10 @@ static bool dc_dmub_srv_fb_cmd_list_queue_execute(stru=
-ct dc_dmub_srv *dc_dmub_sr
- =09=09=09if (status =3D=3D DMUB_STATUS_POWER_STATE_D3)
- =09=09=09=09return false;
-=20
-+=09=09=09start_ns =3D dm_get_timestamp(dc_ctx);
- =09=09=09do {
--=09=09=09=09=09status =3D dmub_srv_wait_for_inbox_free(dmub, timeout_us, c=
-ount - i);
--=09=09=09} while (dc_dmub_srv->disable_timeout && status !=3D DMUB_STATUS_=
-OK);
-+=09=09=09=09status =3D dmub_srv_wait_for_inbox_free(dmub, timeout_us, coun=
-t - i);
-+=09=09=09} while (dc_dmub_srv_should_retry(dc_dmub_srv, status, start_ns))=
-;
-=20
- =09=09=09/* Requeue the command. */
- =09=09=09status =3D dmub_srv_fb_cmd_queue(dmub, &cmd_list[i]);
-@@ -325,6 +355,7 @@ bool dc_dmub_srv_wait_for_idle(struct dc_dmub_srv *dc_d=
-mub_srv,
- {
- =09struct dmub_srv *dmub;
- =09enum dmub_status status;
-+=09unsigned long long start_ns;
-=20
- =09if (!dc_dmub_srv || !dc_dmub_srv->dmub)
- =09=09return false;
-@@ -333,9 +364,10 @@ bool dc_dmub_srv_wait_for_idle(struct dc_dmub_srv *dc_=
-dmub_srv,
-=20
- =09// Wait for DMUB to process command
- =09if (wait_type !=3D DM_DMUB_WAIT_TYPE_NO_WAIT) {
-+=09=09start_ns =3D dm_get_timestamp(dc_dmub_srv->ctx);
- =09=09do {
- =09=09=09status =3D dmub_srv_wait_for_idle(dmub, timeout_us);
--=09=09} while (dc_dmub_srv->disable_timeout && status !=3D DMUB_STATUS_OK)=
-;
-+=09=09} while (dc_dmub_srv_should_retry(dc_dmub_srv, status, start_ns));
-=20
- =09=09if (status !=3D DMUB_STATUS_OK) {
- =09=09=09DC_LOG_DEBUG("No reply for DMUB command: status=3D%d\n", status);
-@@ -1351,6 +1383,7 @@ bool dc_dmub_srv_is_hw_pwr_up(struct dc_dmub_srv *dc_=
-dmub_srv, bool wait)
- {
- =09struct dc_context *dc_ctx;
- =09enum dmub_status status;
-+=09unsigned long long start_ns;
-=20
- =09if (!dc_dmub_srv || !dc_dmub_srv->dmub)
- =09=09return true;
-@@ -1358,16 +1391,14 @@ bool dc_dmub_srv_is_hw_pwr_up(struct dc_dmub_srv *d=
-c_dmub_srv, bool wait)
- =09dc_ctx =3D dc_dmub_srv->ctx;
-=20
- =09if (wait) {
--=09=09if (dc_dmub_srv->disable_timeout) {
--=09=09=09do {
--=09=09=09=09status =3D dmub_srv_wait_for_hw_pwr_up(dc_dmub_srv->dmub, 5000=
-00);
--=09=09=09} while (status !=3D DMUB_STATUS_OK);
--=09=09} else {
-+=09=09start_ns =3D dm_get_timestamp(dc_ctx);
-+=09=09do {
- =09=09=09status =3D dmub_srv_wait_for_hw_pwr_up(dc_dmub_srv->dmub, 500000)=
-;
--=09=09=09if (status !=3D DMUB_STATUS_OK) {
--=09=09=09=09DC_ERROR("Error querying DMUB hw power up status: error=3D%d\n=
-", status);
--=09=09=09=09return false;
--=09=09=09}
-+=09=09} while (dc_dmub_srv_should_retry(dc_dmub_srv, status, start_ns));
-+
-+=09=09if (status !=3D DMUB_STATUS_OK) {
-+=09=09=09DC_ERROR("Error querying DMUB hw power up status: error=3D%d\n", =
-status);
-+=09=09=09return false;
- =09=09}
- =09} else
- =09=09return dmub_srv_is_hw_pwr_up(dc_dmub_srv->dmub);
-
---=20
-2.56.1
++		folio_zero_range(folio, foffset, zero_len);
++	}
+ 
+ 	btrfs_folio_set_uptodate(fs_info, folio, file_offset, block_size);
+ 	btrfs_folio_set_dirty(fs_info, folio, file_offset, block_size);
+-- 
+2.53.0
 
 
 
