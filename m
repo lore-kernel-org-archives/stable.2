@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459894;
-	b=dfKpAhipinwtVPNk6+1xb0M5VajBaee6lAP2Zq9VP8EswuzJbJICPGeCq4byeyLPhago
-	 3GQdmWiZJJgfYC9kYjH4Ax1o3n+VIzTck3/0RylzMtf2gPR16rHs8AZUo/Z1AdWimHpQ9
-	 w9T6ZuxwzGIe38XJIdm/ayfI3nHCYEeA2KRPGnSp0kwJ9Dcfr9+AlgEOqkB2W+wttOwNv
-	 Mw0A1iNPjnqo11x6oyLXrkvMzsRJLK/NjI5rtif+0co4RGXrmMzikHUoU2nLvWl3ASwAF
-	 YtGzMDXXny9JLwjGoKBnAkPGP1pogLtzrLtcNHQbUveOBCR14gF/dEO7Bezl5BXxrzg==
+	t=1797460085;
+	b=tcEokUhiRJBvxpJd4EEWzBVNBO+zxtfE+kFxSy4sRhN3YA/OebK+mULxutcGEyplNJyV
+	 S9vJ6IShy4ApyUSGczOcMfe0y290m7SwypIMuztWWGdMUY/ZHM3tDMN2LgCIrFxbj852q
+	 L8muEthEhYa8lfpS6kf05aWmsuJEVwhsJT7b0vXQLSfB4n4y6XvBGYeQdXkdSizrzz8Z4
+	 9v+owgN5o1W/yRBwuis+hPOVGigCC1rQ3/CdHSFc2DabTFpyXXZI+fSz9UQY5AhZbetrI
+	 jf17lRQ895yITRgK+923U6X3xqgTntxS4+C9Ay9/zzWBU+T09w6fukD33OgR6xkHszg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460085;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=fK6uh61rxspnwWfzXmkMALaLMFYuUDOjPl5qgWn40VU=;
-	b=HEGg62PJZkdWJAL49NjRtGZV7W1RFu8sB3TqZ3BHXk43mJBsEXh7syMLhiP7u8fV3Ql9
-	 yzHvXl2TxBY8uMFGgj33OdzEq+Qg7EOcb3RIbI9hYnESH6NjnCYHwrwsGf5NPeCh3uBVY
-	 81SePX1psDcndB/gQLuv8QuZNQajdFECp00iM07kLwRxWkqh9rSRO2Qt0kMgJahPCks64
-	 IAA1ISvlwAxUseGiTovX0Zh2fXjvXbg5UkgofX5KN4PRzSRhfSv8lhTIkwklBq4pt2vbB
-	 xSE+yasfRu1882x9ZdCpJyHEjqHwe5VWrfM4EODs8d3Sm+5ct6ukF0nJzIImLAISQwQ==
+	bh=Qmf2mUV/+nZlWuwsFDcViz9S/4I0kdbWQR9BTEbU49E=;
+	b=Tn3K9IGV0mOp2d+FkcjSl8qA1SlSOGw4FZShcp+v3PDckz9yxtqkPJHXzdDTEHhCt1+3
+	 ipi4TA0zbmnawCgEvd1mKC/JZHcylRe4Cb4Drjd2tqYWpGXnfp69icmGOkYh9kNH+JQ3H
+	 rJ9oner2IMA1TwCaLEU6fsCHSdTucUVMTFqSxMkyWXh/jufmSGhKsiw9p2/eXwC+tNJyN
+	 SnuXuH3rDZk8bNxeuNNFP0PZDUjbjlYF8VdM2RhUDVNkBIwsjWEF/5drpEeNOUsqH60Ow
+	 KY75tw97bjric2JWb5js4aq0OX4oZrVELcWMS8xZRQBTag4R/aQS4WVEBTTUO5ZCSRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0vAXaVS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXzGSlfB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33794606A31D;
-	Wed, 16 Dec 2026 22:24:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18182606A321;
+	Wed, 16 Dec 2026 22:28:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0vAXaVS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 385901F00936;
-	Wed, 16 Dec 2026 22:24:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXzGSlfB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00D8A1F01567;
+	Wed, 16 Dec 2026 22:28:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797459893;
-	bh=fK6uh61rxspnwWfzXmkMALaLMFYuUDOjPl5qgWn40VU=;
+	s=k20260515; t=1797460084;
+	bh=Qmf2mUV/+nZlWuwsFDcViz9S/4I0kdbWQR9BTEbU49E=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=K0vAXaVSBXzsNUs8V11qeHiamt2UdcMpnFd0HDDph51sdnebeo9WUcIB+kK9n2KLI
-	 YIaRADrDAd/k1GmIIzRHBC/n0FCovMvJk/LfvyL23mui22+JnXW7lU8r3oAU0e0tpz
-	 2A4cjVMp1KY1VMkE93y9tEYBmG06JGFmIpBKkSHryuikvnC1BlkxQTDzCnFYIo/lPj
-	 8hIpFxSt6D2IiWCO0R9hWjgZdmYGySdt/PlozKKXCNR/oc4fqxF4MwxCJ8D31grqB4
-	 XMzPVwb9pK72OysgzBneDblPaJPje3nQ2b2RMJ5m0RgxCB6YoNRQ1sa5/t+gCvUnIS
-	 A3jqgImooivSg==
-Subject: Re: [PATCH net] net/x25: keep the call when a signal interrupts a
- blocking connect()
+	b=GXzGSlfBiWvWK4FcDeA7I2vrG5EDvfcvx3JkWeUZwt2PBpnmkK7boa2zneuaEej5n
+	 1vsPm2L9fp7Xyxffx/cog0BzhJzBYAZEKrbRv+0hiGmkBowkeUR/AKf4Dk/qXR/UrB
+	 MjgRY11nJ2K81tJmP7VQbNagh9Fe9DxFlJjEofKGwG7MrjUHyOwrddJ8Hy5CKQucg8
+	 1710UJap9xUOwdWSQyfXA30QNzEv9yeDMHsJvPxZWb8nBeKbEbGMmWYk4bftz7Um3P
+	 tlnaeZ33UCFWRJthBxisIkyZIa4wL+30CShkMP5zykNCq68frl8r79x66ylnqC4urM
+	 OqSyn+RG8q17g==
+Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
+ the per-CPU lock
 From: netdev-bot+sashiko@kernel.org
-To: ms@dev.tdt.de
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- linux-x25@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
-Date: Wed, 16 Dec 2026 22:24:52 +0000
-Message-ID: <179745989273.3136.3617389040108873411@kernel.org>
-In-Reply-To: <20261214-x25-connect-signal-v1-1-60899c6e9117@dev.tdt.de>
-References: <20261214-x25-connect-signal-v1-1-60899c6e9117@dev.tdt.de>
+To: jhs@mojatatu.com
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
+ rostedt@goodmis.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
+ victor@mojatatu.com, sashiko-bot@kernel.org
+Date: Wed, 16 Dec 2026 22:28:03 +0000
+Message-ID: <179746008358.3136.6539067553102843364@kernel.org>
+In-Reply-To: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
+References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,7 +69,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,146 +77,70 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The commit message understates what the old signal path did.
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but x25_sendmsg()
-  and x25_output() still dereference x25->neighbour after retaking the…
+- [Medium] The patch's Fixes: tag is too narrow for one of the three bugs
+  its own commit message lists.
 
 --
 
-net/x25: keep the call when a signal interrupts a blocking connect()
+net/sched: sch_frag: keep the fragment state off the per-CPU lock
 
-When a signal interrupts the wait in
-x25_wait_for_connection_establishment(), x25_connect() now leaves the
-call in progress and returns -ERESTARTSYS. Before, it dropped the
-neighbour and reset x25->state, and the call was lost. This matches
-what is already done for a nonblocking connect().
+This patch drops the per-CPU sch_frag_data scratch and its nested-BH
+local_lock. The fragment state now lives in an on-stack sch_frag_state
+that embeds the fake dst, and sch_frag_xmit() gets it back from
+skb_dst() with container_of(). Re-entry through dev_queue_xmit() then no
+longer recurses on the lock or overwrites shared state.
 
-Link: https://lore.kernel.org/all/20261207-x25-kill-by-neigh-v4-1-88eea241a0cb@dev.tdt.de/
+Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezhang@tencent.com/
+Link: https://lore.kernel.org/netdev/179724002276.3136.13136276041353052247@kernel.org/
 
-> - x25_wait_for_connection_establishment() checks for a signal before
->   it checks for TCP_ESTABLISHED, so the same happens if CALL ACCEPTED
->   has already been processed. Then the next connect() returns 0, but
->   x25_sendmsg() fails with -ENETUNREACH. A thread that waits for
->   memory in x25_sendmsg() or x25_output() at that moment finds
->   x25->neighbour NULL once it has the socket again, and the fragments
->   it has queued stay on the write queue until the socket is closed.
+> - on non-RT the nested call overwrites the shared state, so the outer
+>   fragment loop resumes with the inner call's dst, cb and L2 header.
+
+[ ... ]
+
+> The fake dst has always been per call; only the bookkeeping attached to it
+> was per CPU.  The scratch and the re-entry path came with the fragment
+> support, so they predate the anchor; the nested-BH locking change turns the
+> re-entry into the recursive-lock report and the RT deadlock, and is where
+> the root_lock inversion enters.
+
+[ ... ]
+
+> Fixes: 20d677d389e7 ("net/sched: Use nested-BH locking for sch_frag_data_storage")
+
+[ ... ]
+
+> Cc: stable@vger.kernel.org
 
 [Severity: Medium]
-Does this cover everything that happens to a thread waiting in
-x25_sendmsg() or x25_output()?
+Should there be a second Fixes: tag for the non-RT overwrite listed as
+the third issue above?
 
-Before this patch, the -ERESTARTSYS path in x25_connect() went to
-out_put_neigh and set x25->neighbour = NULL. It set neither sk_err nor
-SEND_SHUTDOWN. It could do this while another thread had dropped the
-socket lock around sock_alloc_send_skb().
+The per-CPU struct sch_frag_data and the this_cpu_ptr(&sch_frag_data_storage)
+scratch in sch_frag_prepare_frag() and sch_frag_xmit() come from
+c129412f74e9 ("net/sched: sch_frag: add generic packet fragment
+support."). So does the data->xmit() re-entry path.
 
-x25_sendmsg() checks the pointer only before it drops the lock:
+20d677d389e7 only added the local_lock_t bh_lock, the
+local_lock_nested_bh() calls in sch_fragment() and the
+lockdep_assert_held() in sch_frag_xmit(). Its message also says it does
+not change behaviour for !PREEMPT_RT.
 
-net/x25/af_x25.c:x25_sendmsg() {
-    ...
-	rc = -ENETUNREACH;
-	if (!x25->neighbour)
-		goto out;
-    ...
-	release_sock(sk);
-	skb = sock_alloc_send_skb(sk, size, noblock, &rc);
-	lock_sock(sk);
-    ...
-	if (msg->msg_flags & MSG_OOB) {
-		if (x25->neighbour->extended) {
-    ...
-	} else {
-		if (x25->neighbour->extended) {
-    ...
-}
+The commit message here already says the scratch and the re-entry path
+predate the anchor. Because stable selection works from Fixes:, trees
+that have sch_frag but not 20d677d389e7 (for example 5.15, 6.1, 6.6 and
+6.12) may not be flagged.
 
-x25_output() does the same for every non-final fragment:
+Those trees would keep the case where a nested call through
+tcf_mirred_forward()->sch_frag_xmit_hook()->sch_fragment() overwrites the
+outer loop's saved dst, cb, l2_data and xmit.
 
-net/x25/x25_out.c:x25_output() {
-    ...
-			release_sock(sk);
-			skbn = sock_alloc_send_skb(sk, frontlen + max_len,
-						   noblock, &err);
-			lock_sock(sk);
-    ...
-			if (skb->len > 0) {
-				if (x25->neighbour->extended)
-    ...
-}
+Could this add:
 
-As far as I can tell, fragments are left on the write queue only when
-the window covers the allocation of the last fragment. In that case
-x25_kick() returns early because x25->state is X25_STATE_0. The header
-build in x25_sendmsg() and every non-final fragment in x25_output()
-would dereference a NULL x25->neighbour instead.
+Fixes: c129412f74e9 ("net/sched: sch_frag: add generic packet fragment support.")
 
-This also seems reachable in the first case the message describes
-(signal before CALL ACCEPTED). A sendto() whose msg_name matches
-dest_addr skips the TCP_ESTABLISHED check in x25_sendmsg(). So a sender
-can be in the allocation window while the call is still in TCP_SYN_SENT.
-
-Since this is tagged for stable, could the commit message say that the
-old signal path could cause a NULL pointer dereference in x25_sendmsg()
-and x25_output()?
-
-> diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
-> index ddb32d582e4f8..ac629fa34f2d3 100644
-> --- a/net/x25/af_x25.c
-> +++ b/net/x25/af_x25.c
-> @@ -816,6 +816,9 @@ static int x25_connect(struct socket *sock, struct sockaddr_unsized *uaddr,
->  		goto out_put_route;
->  
->  	rc = x25_wait_for_connection_establishment(sk);
-> +	/* Like a nonblocking connect, a signal leaves the call in progress */
-> +	if (rc == -ERESTARTSYS)
-> +		goto out_put_route;
->  	if (rc)
->  		goto out_put_neigh;
->  
-
-[Severity: High]
-This isn't a bug introduced by this patch, but x25->neighbour can still
-become NULL while x25_sendmsg() or x25_output() has the socket lock
-dropped. This happens through x25_disconnect():
-
-net/x25/x25_subr.c:x25_disconnect() {
-    ...
-	if (x25->neighbour) {
-		read_lock_bh(&x25_list_lock);
-		x25_neigh_put(x25->neighbour);
-		x25->neighbour = NULL;
-		read_unlock_bh(&x25_list_lock);
-	}
-}
-
-While the sender is between release_sock() and lock_sock(),
-x25_disconnect() can be reached from several places:
-
-- RX softirq. x25_receive_data() handles the frame directly when
-  !sock_owned_by_user(sk). A CLEAR REQUEST from the peer then goes
-  x25_process_rx_frame()->x25_state3_machine()->x25_disconnect(). In
-  state 1, the state 1 machine calls it with ECONNREFUSED.
-- Timer. T21 expiry moves the call to X25_STATE_2, then T23 expiry
-  calls x25_disconnect() with ETIMEDOUT from x25_do_timer_expiry().
-- x25_kill_by_neigh(), on link or netdev events.
-
-sock_alloc_send_pskb() checks sock_error() and SEND_SHUTDOWN only at
-the top of its wait loop, before it allocates. A disconnect during the
-GFP_KERNEL allocation, or between its return and lock_sock(), goes
-unnoticed, and a valid skb is returned.
-
-After lock_sock(), x25_sendmsg() reads x25->neighbour->extended before
-any sk_state check. x25_output() does the same for non-final fragments.
-A sendto() whose msg_name matches dest_addr can also hit this window
-while the call is still in TCP_SYN_SENT.
-
-Could a CLEAR REQUEST from the peer, or a T23 timeout, then cause a NULL
-pointer dereference here with the socket lock held?
-
-Would it make sense to check x25->neighbour (or sk_state) again after
-each lock_sock() in these two functions?
+or else explain why the older trees do not need the non-RT part of the
+fix?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-x25-connect-signal-v1-1-60899c6e9117%40dev.tdt.de
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-R0QC.v3.r0.20261214121019-1%40mojatatu.com
