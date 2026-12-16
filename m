@@ -1,50 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381433;
-	b=1/GzalHFgLtE/Uu6BEul8iKl8VIwWmjCDX3KiDssmXWv+PJd9hN7KDa/GA6fC8fJm17B
-	 hjNpeHn8af23Avw2N/IrHSpBWTGOnIfThV/fa3QXo6cEBl3AkB8MenaILOXgFXtTRZktg
-	 Z519vSQF9TapzDzSMUA7D00tov0Gt8KHzzSDkhXFTatm3n5TAdv1CHddsgkoOhkxl7/VC
-	 Co1LQeM+ZQgreqL6w2I4GzJv4ltea6vToElMgEDWz6DO811ojl9GPiLR42mSW53XlHxEJ
-	 D2BVgxZrEFXeYpzGOtknEoNMJtPBf9VLdRfvQO2Oko2Xu8UdmXsfsv0nTqvktM0UxMw==
+	t=1797381436;
+	b=LTGAzGIEUNytF6SkItVoOWasw4PTOycGk1U2cvRB3U64uAsq2tBcu+MIsswdUXZc34TL
+	 YXvwgx+IRwtwY5I5rzG7p2SS67kLZXjJyJM0Gr0t69k1gyu+36uAsRkmOoQMN0KhnIjFx
+	 1UMjaem+GXFhVsURqfZWC1VJWcZ2HtgZMlIUcSpFU1DZVvWvqMeGFpDg2txEdr4+kkKon
+	 UVmyM1/YV4Nof3R83mmcFdQkhapxFwVECy0qVzIO+IVfum5qgGIAPTGJdiZCdyU0GJwFi
+	 2F9vzLhEGSL68RW3liuHaNQRh76iP8/6moQsdSeISEo9remGV7EXWkTmHWiMpK8z0EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381433;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381436;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=gEStpDTIQFiwOHqfB01koH4RLeFajTBjx2+u7nqLVvU=;
-	b=2BOtvCpptBQAnKjRqJhBo9PixDYmhtCZjbjODpoVFsrakBSGBlmcYVj7umQIfWoyxwWm
-	 0pJP2laQQqLZzViJbyUe/f4gFStO6EUGtMiAe5L+CHN4RfFfwfmvV/E+RrQV5OmizZ0xZ
-	 VfJR9EXx8TgBl0oRnfJFw75ZtMpjwF16Cd84y+7iDyzzLoc5/jvpYEBynwc6a10O8ecz/
-	 DZ6r0AQI30yS9WCfniYe7zwX7JbhmAJGDrP5yTrPJxC8HEo6uBUQ3V8jcnoNIIU8vWJxh
-	 WfQw1oyjkjSjyN4ua4draHwneY23MMZO9KPYYJuyisZ6XQ5EvIGbbkV02xvt+FRafKQ==
+	bh=mb3H8H/bGRR2+EKZehI8yKl+3tUkXWkTXAZ5Jaxb3yg=;
+	b=n/BwmJn5+QArujO8E7LkoKuanPzzBUi2DbBoBulRokE5beEtzSFPJPtOe9Q8ZmQnRItZ
+	 TXA2Z+uZq//DKrVKhtJjN89YMu6rVPEn51BP0cDs0r9s8JBRbiTiNR7SuUIn4xPJV7L2V
+	 eYv0hiE8ph8I9S9XVcs1XkTpsl4yEZsg2lS1NyyPHGTzSz5ntrMwQaHyJuVQ3uhnmoIkj
+	 pt8EtAWmqhyR8jt6jKSW93t8kOEnZjgByAGrRvljgeufe3wMGPbk9hKUvD5U9ZXUx1oQj
+	 sDcTIQ0OEm5kiLgpIRW+Za8aA43TafX2aYMSIEhX7tAqE5DhJbaclOk6IOshAw79xvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="n/BfAfsX";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=04L4G7we;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E09606A324;
-	Wed, 16 Dec 2026 00:37:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0ABE606A31D;
+	Wed, 16 Dec 2026 00:37:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=n/BfAfsX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61F661F00936;
-	Wed, 16 Dec 2026 00:37:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=04L4G7we
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD58B1F00936;
+	Wed, 16 Dec 2026 00:37:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381433;
-	bh=gEStpDTIQFiwOHqfB01koH4RLeFajTBjx2+u7nqLVvU=;
+	d=linux-foundation.org; s=korg; t=1797381435;
+	bh=mb3H8H/bGRR2+EKZehI8yKl+3tUkXWkTXAZ5Jaxb3yg=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=n/BfAfsX8t6MxF2djKGgsuafHYDdQc+uc7OWAYd7XxsUHShvt+fouRclPIlyfL2gn
-	 pVVwV4BAI46pmMQ0IUIp0x6Kf1qcDwTeBJeK45Y1lG8AFtq0wrXQJpxlpWo+xtU1oZ
-	 uqEwgP29Ude0gb10SgfEI+pN68d6S+KrEXIJ/a7Y=
-Date: Tue, 15 Dec 2026 16:37:12 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
-	leon@kernel.org,jgg@nvidia.com,james.bottomley@hansenpartnership.com,
-	hagen@jauu.net,david@kernel.org,mason@kernel.org,akpm@linux-foundation.org
+	b=04L4G7we0bd/uevTWpYTnC5XrHlC2h3n7dMuOyb4LUPYavO/qezEpVbOtLZVACHMm
+	 ijYeWtJe2MM2Owx2u4hJkIFc8CweIuIeEtBPUGnsuXS71ZzKNlI9TBpSUcm0yangHP
+	 bHdH5cZPVJEUcL4Evmt0DSovJNaGYbl4Un9ObHPk=
+Date: Tue, 15 Dec 2026 16:37:15 -0800
+To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
+	weixugc@google.com,stable@vger.kernel.org,shakeel.butt@linux.dev,
+	ridong.chen@linux.dev,qi.zheng@linux.dev,mhocko@kernel.org,
+	kasong@tencent.com,hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
+	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
+	mason@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org>
-References: <20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org>
-Subject: [merged mm-stable] mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch removed from -mm tree
-Message-Id: <20261216003713.61F661F00936@smtp.kernel.org>
+In-Reply-To: <20261129143759.96221-3-baohua@kernel.org>
+References: <20261129143759.96221-3-baohua@kernel.org>
+Subject: [merged mm-stable] mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch removed from -mm tree
+Message-Id: <20261216003715.BD58B1F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,79 +59,92 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hmm: refuse secretmem VMAs in hmm_range_fault()
+     Subject: mm/mglru: test PG_lru before taking a folio reference
 has been removed from the -mm tree.  Its filename was
-     mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
+     mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Chris Mason <mason@kernel.org>
-Subject: mm/hmm: refuse secretmem VMAs in hmm_range_fault()
-Date: Sun, 29 Nov 2026 09:47:02 +0100
+Subject: mm/mglru: test PG_lru before taking a folio reference
+Date: Sun, 29 Nov 2026 22:37:58 +0800
 
-secretmem folios are removed from the directmap.  GUP refuses secretmem
-VMAs for that reason, but hmm_range_fault() hands out secretmem folios to
-drivers.
+With MGLRU, reclaim that races with compaction for a folio can deadlock on
+the lruvec->lru_lock that it already holds.
 
-Consequently, drivers that are not aware of this might access these folios
-through the direct map, resulting in a kernel page fault.  For example,
-the rxe ODP code accesses the folios through kmap_local_page() when
-copying data or performing atomic operations on a memory region.
+isolate_folio() runs under the lru_lock.  It takes a reference, and drops
+it again if another isolator has already cleared PG_lru.  That folio_put()
+must not be the last one, since the free path takes the lru_lock if PG_lru
+is set.  But compaction can release the lru_lock while the folio is still
+on the list with PG_lru clear.  If the folio is truncated or unmapped
+meanwhile, the two isolators hold the only references:
 
-Let's fix it by refusing secretmem VMAs in hmm_range_fault(), just like
-GUP does.
+    isolate_migratepages_block()  evict_folios()
+    ============================  ==============
+    folio_get_nontail_page()
+    folio_test_clear_lru()
+    goto isolate_abort
+    lruvec_unlock_irqrestore()
+                                  lruvec_lock_irq()
+                                  isolate_folio()
+                                    folio_try_get()
+                                    folio_test_clear_lru() fails
+    folio_set_lru()
+    folio_put()
+                                    folio_put()
+                                      __page_cache_release()
+                                        folio_lruvec_lock_irqsave()
 
-This has low urgency, as it requires registering secretmem with a driver
-that uses hmm_range_fault(), such as rxe ODP.
+The fix used here is to leave a folio alone if PG_lru is already clear,
+before a reference is taken, as isolate_lru_folios() does.  An isolator
+that clears PG_lru after that test has to take the lru_lock before it
+drops its own reference.
 
-[akpm@linux-foundation.org: s/directmap/direct map/, per Mike]
-[david@kernel.org: adjust description and comment]
-Link: https://patch.msgid.link/20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org
-Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
+[kasong@tencent.com: Improved the comment]
+Link: https://patch.msgid.link/20261129143759.96221-3-baohua@kernel.org
+Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
 Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Leon Romanovsky <leon@kernel.org>
-Cc: James Bottomley <james.bottomley@hansenpartnership.com>
-Cc: Hagen Paul Pfeifer <hagen@jauu.net>
+Acked-by: Kairui Song <kasong@tencent.com>
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Qi Zheng <qi.zheng@linux.dev>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Axel Rasmussen <axelrasmussen@google.com>
+Cc: Yuanchu Xie <yuanchu@google.com>
+Cc: Wei Xu <weixugc@google.com>
+Cc: Baoquan He <baoquan.he@linux.dev>
+Cc: Ridong Chen <ridong.chen@linux.dev>
+Cc: Yu Zhao <yuzhao@google.com>
 Cc: <stable@vger.kernel.org>
 
- mm/hmm.c |    6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ mm/vmscan.c |    9 +++++++++
+ 1 file changed, 9 insertions(+)
 
---- a/mm/hmm.c~mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault
-+++ a/mm/hmm.c
-@@ -28,6 +28,7 @@
- #include <linux/pci-p2pdma.h>
- #include <linux/mmu_notifier.h>
- #include <linux/memory_hotplug.h>
-+#include <linux/secretmem.h>
+--- a/mm/vmscan.c~mm-mglru-test-pg_lru-before-taking-a-folio-reference
++++ a/mm/vmscan.c
+@@ -4792,6 +4792,15 @@ static bool isolate_folio(struct lruvec
+ {
+ 	bool success;
  
- #include "internal.h"
- 
-@@ -598,7 +599,7 @@ static int hmm_vma_walk_test(unsigned lo
- 
- 	if (!vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT) &&
- 	    !vma_test_single_mask(vma, VMA_SHADOW_STACK) &&
--	    vma_test(vma, VMA_READ_BIT))
-+	    !vma_is_secretmem(vma) && vma_test(vma, VMA_READ_BIT))
- 		return 0;
- 
- 	/*
-@@ -611,6 +612,9 @@ static int hmm_vma_walk_test(unsigned lo
- 	 *
- 	 * Devices must not gain ordinary write access to shadow stacks.
- 	 *
-+	 * secretmem folios have no direct map and drivers are not aware of
-+	 * that; refuse such mappings, just like GUP does.
-+	 *
- 	 * If a fault is requested for an unsupported range then it is a hard
- 	 * failure.
- 	 */
++	/*
++	 * If PG_lru is set, the folio_put() below can't be the last one and
++	 * free the folio: whoever clears the flag keeps its reference until
++	 * it sets the flag again or takes the folio off the list, and it has
++	 * to take the lru_lock we hold before it can do either.
++	 */
++	if (!folio_test_lru(folio))
++		return false;
++
+ 	/* raced with release_pages() */
+ 	if (!folio_try_get(folio))
+ 		return false;
 _
 
 Patches currently in -mm which might be from mason@kernel.org are
