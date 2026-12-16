@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425573;
-	b=ARzIutBz0VLzZwmlqnSiR1YH/ZuQhqiilU+uBs5qWJxBvDyMNW8Y3x9NYI8eDinyHDY0
-	 70NsJun0KzvC9MSv9MJW34HcM8423jPDOZl3xazrrx7reK7oLX5oFn1K/RVlrG/PB+1OC
-	 XkqL+V0SC4mz4bjQumnhCseHyjwq8pEF9aDs7sVVjz3UMPpoUh7QPe8v0IuUXYusR1Xl5
-	 Fyo5UC0RLSXKE7PqIDgZ/EdbBnIGnMEiGrujPvJQ22Hl0OVQwgf8OHv4euRcZHW8LqYTQ
-	 eANiT3a3NrF1raO/W/+n2tFO0NftJZN7tR5K3w/KuoAd4NdSAaW1B5uUhwcZ1hfDaaw==
+	t=1797425576;
+	b=QdMJK339dNeHHpxJlR/3PL8MA6ofZxVFMdHQ7RGrpyJDoo6X4urt9pv+m8EQ6Y/DxsiT
+	 /50efxYeSZi+oceh99Hw8wi4Vu/zgW8hIT7yjhaZv2tUFgzHhcC7s7EFtOIpsM8MXgjdi
+	 iyeAR4lJiSe0rpqzVckQm1Z0Kv9dJdHEE7v8WZ9jxjxsz80wD2TofFmKkt6qMGRwRZbXI
+	 pHmyVfF7YsJDY/xZieE0MTWNkII/qNSPoWXTk8IQMcI4ejwu2Y0WvVjDh0VicJi4sIl5u
+	 QGb3BZVXk0/814XekvSFjJOe40wjwP5Fnf9nf7v91Lh8Htv5LjSmIMs9iAU7MAss8eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425576;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=IEBVbNrdvFhZmuLOAg03wEDgR4qi5ky17trP/fC7bHc=;
-	b=znaz+ovtmyNRWmldid+Pn224gZFK0dRIDiMIJvYo/eHJ/FXRJvWKVpucdeDEKubLF1IC
-	 byKlbm+Mzvf34Gbb/aY8J8e2wNpKoWtt2ghbUAWjkfLRFSJQHC9AwTq5CivmAU8IgJ3JT
-	 AnS5sMZGPo+n1lVnLmQbuhszQzMMRcIRDX+KsA7iGN3ErQl5LZunJf+HdNwvRSXjSaPIv
-	 SaGKr5pwuKKvuZ/iIX6hKDmos3w3eX4MPkrRZcx8DRo2B1mi5d2QkA3ZFKr35Abgb2Z76
-	 2AwBhF0qBwjr0eXYGlm+NSp/i7Sth8EfBzAbhP3cyA9FzfepHQq1aAQAdYNBstced3A==
+	bh=bXLySC60zhmowXVX6/HsJWspZLq9spRLlf0XVTBqXAg=;
+	b=s4ncIZ5lWMDwiSM3btPe8ORAuasRzpygKCfp4BtRUtepxORwd64rrAHK8VhAVyaS5jNu
+	 0y/bbRClWFKzDLcV11wHj0PFT9yf1J7g60ufLCRFx4ymTVwVK51ur0VDk1id2HToUO/HR
+	 B6zJz9FvlxIrON760AOIO4W6bcyTnbEijVbVO1NU+PBQlvIKb86bOZYH6zOeu98IFzsm8
+	 kWT/tIrLKrjVydoJXzkdid+NlpVMeZYvvg5h1p1sgTIUBoLouGbkNfsWTxseIXtnlLkb3
+	 DQnp7oXR8WhUbvIA+ZD3uCVQ7eghlahg2ZSAvr9kB7Gp76VoPOZcvFMwikWTSazSvLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PGtaKkIw;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b4MYN3pC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F47606A324
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:52:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D938606A331
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:52:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PGtaKkIw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4AEE1F01565;
-	Wed, 16 Dec 2026 12:52:52 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=b4MYN3pC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A0C1F01562;
+	Wed, 16 Dec 2026 12:52:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797425573;
-	bh=IEBVbNrdvFhZmuLOAg03wEDgR4qi5ky17trP/fC7bHc=;
+	s=korg; t=1797425576;
+	bh=bXLySC60zhmowXVX6/HsJWspZLq9spRLlf0XVTBqXAg=;
 	h=Subject:To:Cc:From:Date;
-	b=PGtaKkIw6qgOU9UJeEOEfj3XpQTzpXnUs6/Dz2zgauXJdsYkhjushkNipecgE7w6+
-	 ZU0B6j06F+Q9UllwK/fjZ5OMpYCq3NnXAWX9S2WU6faQ6gBXz/niadebctNXios6x5
-	 StyiIihrXg1nK0jA0wU5PaQs8wY/3L428eSzwqP8=
-Subject: FAILED: patch "[PATCH] smb: compress: fix LZ77 match length on big-endian" failed to apply to 6.18-stable tree
+	b=b4MYN3pCGI5SA62ce0DiLCQwp9/SJHb4kgL/TTKqZNws8pjLESlSL1I3Rmm1sBnIN
+	 lNm1qHpikBqwjaAod++UbT22J3iT005W5fRVWGf4UI5PD0GjQxXo3FfgomYYfahqJy
+	 pxZxEz557Rk3BxgGbzI9vM2RwZ706f0JiPRW5mok=
+Subject: FAILED: patch "[PATCH] smb: compress: fix LZ77 match length on big-endian" failed to apply to 6.12-stable tree
 To: mike.michalo@gmail.com,linkinjeon@kernel.org,pc@manguebit.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 11:06:31 +0100
-Message-ID: <2026121631-careless-ascent-9b85@gregkh>
+Date: Wed, 16 Dec 2026 11:06:32 +0100
+Message-ID: <2026121632-snowman-shortcake-89fa@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 9b62aa64ed00237526f4ac67358d742e192c7a00
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121631-careless-ascent-9b85@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121632-snowman-shortcake-89fa@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
