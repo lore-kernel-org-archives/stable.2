@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425674;
-	b=DgQXOBZNODL++iv3omJfB3wo1LDjIw8Gik0eSo6mA8RvXxLjuajGoJsf0Wp6LQtz7goE
-	 lvJuhLnbUugpkJqbl+QW4UHWS5jnFck3mZj5khROfKPlXjag+IB2ulzYXpzvN2KgNmcS2
-	 eUK5+MjqUkzjXDhLT3nwFm62tfZB5soQwPt81QsC+Q8OpICMhsDzR7zLntHgOR0qlK/Z5
-	 IIGXKnrJp0D2+a90ZrTzSByypaLn8PnFKSN/NmyVpco1BkQwduisoRL2FPXAqAPbCZtvK
-	 Tko4zsaux0VSSAHyOk/GIQqu6pku8WTxGfkQdxmXiguQs4VFScEdmmvLDpszSABa8kQ==
+	t=1797425677;
+	b=ak+65A3dFtmZtk0CGBHqHPYSVf/iG79rTnxd7n3NON0ICEsOCRBpa0w4hAbLb5RpIC4W
+	 7/Ingwf/Qci1vL9Ckjxrp6amQdBsYdwz+lCtCGDE/Y24oNrH2NGs3HWrBICspBR5ZU50P
+	 a9Jrl+CA7AAhIx8P8mAr2ib/YlTC8weMmUnxxOd8tal2GZQnXuu77k8LWlUKJY5x5Aex5
+	 CKB81XaAr4uG/7UG26C7xM8fc8//xYYD85kpJs510svh/4n25jaRGW0NS9MBGj7qTD1um
+	 LI7MDtSJNBzN8sRqEt3fsZfKF1//xkwOzGPys8ZKwKRHSPTGSbUBSl805n0rTi3kiRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425674;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425677;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xORBVdfpGl3aYsCGrGQVcrQ6LXg99OzFxZNJLJ6uccs=;
-	b=IZE4iU1pp/H7hIhx3GhyIVMsBC5iBwk0kn6EOi6FUTgML8Ci/kl4qm9zy5tXK27Bjyb0
-	 zw6w0kZWBF4G2lJMS5UZ6d40mNDMoMOgT4Nx74nmbC/Yl1ZddgWWzkzGNs4VX26xOKg0H
-	 xk43tA8VxxfqfV+I4+K/gmRMwffPVwiT7qHGtNrvhoJ+kcAnhBv/xQUhhtzRwtL5aVLGn
-	 N6RPMzik8FWzgcdFVen07br7zEPdBubiEm4kk22+d88JpdoZDCsOqwjR4eZdd/34rblj7
-	 CptK6UZd8od2SPwXQkDgu2Mbudw7FEXNZneKaXH0UQgf8vIy+6nsOXJgfhvDrR9l0HA==
+	bh=SoLK8sRElaCcQz3ZvK7xc8+NAyHYgKl8G/Rt/2CFyBQ=;
+	b=mQEaxKhYDe0LUOmWgCNqW5gHZsYKNaN1r7w37jcDQ3LrCeEkzRWS7ylZroxo+wj7pUMv
+	 vlK7Orok1zoshNxtXyCATXIwZwpPjwj9P1jEtyJxJIx5VOefYadjJXzOSfp3WLnFoU0Yf
+	 RLzsP5dMgrEzJnFl1p2ExY/m8HY2rZXN9BcrZZ/2/nekMo6mqusYsi+M0KqzEHBiTydeJ
+	 RO02hBVJpAy78nPaN/2lhw7UQi5CQCROSIjSRc/sKK1O739QiK5fvrbdSs28oxGnhGwti
+	 kdju2yG68tjCpEvT/XGM6SbeQRweha/osCFK4X8vcJbdndJywS83s63YOoaXbcQNR7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SDR0WXxj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oRGq4u+L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5233F606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:54:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137E6606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:54:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SDR0WXxj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F4A51F00936;
-	Wed, 16 Dec 2026 12:54:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=oRGq4u+L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 688051F00936;
+	Wed, 16 Dec 2026 12:54:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797425674;
-	bh=xORBVdfpGl3aYsCGrGQVcrQ6LXg99OzFxZNJLJ6uccs=;
+	s=korg; t=1797425676;
+	bh=SoLK8sRElaCcQz3ZvK7xc8+NAyHYgKl8G/Rt/2CFyBQ=;
 	h=Subject:To:Cc:From:Date;
-	b=SDR0WXxjpLMI+WuepJGIuakQflh3tcWa/mXqCb/fKQ1sZI/za8c/2F6m+IwV3FTHw
-	 pUMKI8/RWGxQ/hY8rtFha9JQCgAkxA/l7fFvD3HWbIxK2GQQymuoli01PXUKJrHjwO
-	 qkSxTEI3kLa9MIel2lMDiM/f8b8nqdJZbUAhScWo=
-Subject: FAILED: patch "[PATCH] smb: smbdirect: don't expose DMA addresses as iova of our MRs" failed to apply to 6.12-stable tree
+	b=oRGq4u+LyriMROjrZeGrQX31frIZ35VXe762GOKrhXKN41z0z9YGdUui1Eg/n4x8+
+	 QUSu6iRB4fKHWN2BBcJlj3MjvSq/ozj4h9O/fhqEupykodAvb6GyOI84moB5wm18GM
+	 tajZ5n70rYpYvQ67KxYWJVOfjRVRp7DPhpZCIpyE=
+Subject: FAILED: patch "[PATCH] smb: smbdirect: don't expose DMA addresses as iova of our MRs" failed to apply to 6.6-stable tree
 To: metze@samba.org,jmoroni@google.com,linkinjeon@kernel.org,pc@manguebit.org,tatyana.e.nikolova@intel.com,tom@talpey.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 11:11:18 +0100
-Message-ID: <2026121618-marsupial-gumminess-3231@gregkh>
+Date: Wed, 16 Dec 2026 11:11:19 +0100
+Message-ID: <2026121619-ambiance-surgical-1863@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x bb1a167d17eba1a77efe02e128424500bd956081
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121618-marsupial-gumminess-3231@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121619-ambiance-surgical-1863@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
