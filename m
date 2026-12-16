@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797436368;
-	b=GcxmDmvY2suNwmB/SlHTGFM+CIRr2McEBcu7Tglh8/lAbGgdiYhZDPHXHDmAZSkfSuZU
-	 yQF1Wz4eYDVYe+H+VTJFEzOTz61E7LUpROWqX4qPlq0UI+trnAhaLlIgnvxqqJYkXxwNG
-	 qdARuEvaKc/AkcW7Hm+XJoA+HqXtUtUpBL/OUpJEou7Px4TrP4JiFYBRA62UPgZ/xp0xb
-	 DisOT0D9rTtp4tk5cf23fEtZWphFnoHlSFEBWvVe0LSm3lXqs9x39FUhbSvU+cFd3J5iT
-	 omm77xKQxV3/upy3IB3Uy+7mII954JR2sFZ3tsozJ8zFRiWrVL4q5ugmfzF9CP3RjhQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436368;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=0IrTjD+wK24pGEMZdhO1hZZriAmhZ25vxqCx3Nf6fPc=;
-	b=5jNlKDewwsQoLCjx6NNpHkdfd/aXasH2Tb2hX4xHqMYlzPk+TIuovZ7fUEr90nI0PYpj
-	 RtrUlCDVidu6Ddq2Cxv93QuFDdyeZxJiwYKJK/n9p1EaP1GEWRNSoyPAJootKNB1rMJj+
-	 y5PQhI0jATwzJEGIDFXDDsPi+9VPjCz7H3laqMmBPxqWNHcfcr8bEEKqQe894CZjhKsyI
-	 0WmazCn3y6AhLIXcxxIpbEPCacPITl5FLh7PSUQIlf0sUb16czeqD0+xWNI1FUmPkVI5K
-	 Q9L1mI521olcnmIgNPvIFfr7/QJeg+ARUM1rFr32DWfL1fdtfC0F7F5Nqh+aAqLuiGg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=e3Zbqazn;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797436373;
+	b=QSwkvB0DgzZBwnKjfP4nzfi3pNBD3LmX3zpYQX/OQbq0m1fWJsfd4gW1fUgCxLUyNfUG
+	 9YY4y0vcfxaypWXapYS1UVUrT29OBCmygTKLeazmAomoTO9K3DSHvwOIotmrOf7yzsYB2
+	 wGN3uLw38CE/6loshf0Sv8sirJsQ20xn4DnJoQWWVcinu1UsVcEVbt9YsQxGPS6c9toY1
+	 Qb6SD6DjIpLIVJID/Fo2ZJYnC7EASlvv8aWmvd5T0b61FJS1wNCt0DBLxOTy4OepWg7m6
+	 9MdK8xasTRiMlSytJiYUSNRuxCGiTh70w3D98y9AKbm28wmZQyDb8tr5ffLkRJ7Me4w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436373;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=y+JLB6eKE4N7nm4CunR6KPABuuw/pYXwy9Mw+uGCego=;
+	b=dL8hTjgnYyV8gOkB9WR4z4ANQIPHfbv4zcV8IaPZdoIc4gf5NhagFATo968RakHboFx8
+	 K0CnrpFofqeXnHQsK/56HiBcio6KbkW8RPHWrqpRoyCEXzwuxcX5oCtHmVXfnwMSb5K8a
+	 7MT0R7MHa/Q4Y/t2AvwIVxs72dWestUKPHSnjA+tpmyasD0PeU23T4ANpBcT/E/NxpUdM
+	 BX9fWZea6leHBwCC8ZfP1+TGWkIVT9ZRK8VFOyqG7wv/UJlNQOxrPB5O07XCmiaj77MVV
+	 CSSoe8O6cfxeDt4WZRQ3maTraSjt57mMF57t7NmTQRi5wsAtH5GvzE2NLC3yyDnkk5Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaWRYFFz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD08606A320;
-	Wed, 16 Dec 2026 15:52:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD08606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9BD0606A320;
+	Wed, 16 Dec 2026 15:52:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=e3Zbqazn
-ARC-Seal: i=1; a=rsa-sha256; t=1797436345; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=dWp6pT8yr5yqeZt+uxCRAc15RujahlR89PoIrxc+1xDTbjQ2bk/7UM15mx6GTai/nakRvODrXWebFBDcHcZT6IeeiG2pA+FJXET4E1XI5IqUJb/pp7y9+SGhmiJcDlAnkgWC9s3vf3HWNSQ+sliw+jlG/IbeHI04QM65qZscGmc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797436345; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=0IrTjD+wK24pGEMZdhO1hZZriAmhZ25vxqCx3Nf6fPc=; 
-	b=jASINRg2WejuauiKS7ZcjDVGJ2p3NWDJikKPakveHx7xxY389IGlyk9PG2UhENuHpkqyJCuo/PjW9TSHwi608bKZadJO39TfMkyOjTtehW/jIly+1xWQxgRlfooRvZr0Ukd23QYB79B56zmglk+/vRu5bzYAVrdl+Fhgo7t9Vb8=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=e3ZbqaznfnIopqy8H38Ikj4a7oF8JJFzzfHH6HYrPzcy9ednzeBK4ArJyM7sD1VxrQAFajaHlQDBdUcqkcAAC0edqrQSJ59HaRTwTOZfThVRn9NR8KPPQfemVFVUo2f71sedooA0WI0plFJpN1zz7X9zrfAVAw5i6FqqQvTOiTA=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=0IrTjD+wK24pGEMZdhO1hZZriAmhZ25vxqCx3Nf6fPc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797436343771823.1616362486625;
-	Wed, 16 Dec 2026 07:52:23 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Subject: [PATCH v2 0/2] Fix drm_sched_fini wqueue stop race
-Date: Wed, 16 Dec 2026 16:51:55 +0100
-Message-Id: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaWRYFFz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3171A1F01562;
+	Wed, 16 Dec 2026 15:52:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797436373;
+	bh=y+JLB6eKE4N7nm4CunR6KPABuuw/pYXwy9Mw+uGCego=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SaWRYFFzVvwmBPJyVzZR8OdMeTKdcuPOTtDwI6phTVJTKmNi9kc2kkvsjm4C9pLvW
+	 JVS86k5zJxDCS7Ftc5t7El5V1m+mBI+idcP1tfhpk/VOt/sJmyFGKkUDY+woao2g6T
+	 P2k5zgFmKRjt+yVIGySs7QYzCsBwHjAPqElKgVsY=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Mark Bundschuh <mkbund@amazon.com>,
+	Paulo Alcantara <pc@manguebit.org>
+Subject: [PATCH 7.3 1034/1124] smb: client: handle zero DataOffset in CIFSSMBRead()
+Date: Wed, 16 Dec 2026 15:52:55 +0100
+Message-ID: <20261216145408.662788110@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,81 +61,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22OwQ6CMBBEf4Xs2TVsMYqe/A/joS2LrBGqbSUaw
- 7/bgkePk8y8eR8I7IUDHIoPeB4liBtSUKsCbKeHC6M0KYMq1ZZIVdj4HoPtuMFWBkGvLePeUqN
- 0bYzZbSEt755bec3U03nJ4WmubGNG/RqeH890F5caGB0Yret7iYcin/QSLM4YzOdICokg4zoJ0
- fn37DzSvP7p1X/1RkLCfV1WzLVOmpujdbebNs7rdXqE8zRNX6osdnkJAQAA
-X-Change-ID: 20261123-drm-sched-fini-race-9c1d2a8bbb76
-To: Matthew Brost <matthew.brost@intel.com>, 
- Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- kernel@collabora.com, intel-xe@lists.freedesktop.org, 
- stable@vger.kernel.org
-X-Mailer: b4 0.15.2
 
-We've been told of a NULL pointer deref stack trace in
-drm_sched_run_job_work() on systems running panthor during teardown of a
-GPU context. The affected customer reported that by disabling the work
-items in drm_sched_fini(), rather than cancelling them through
-drm_sched_wqueue_stop(), the crash would go away. The reason was that a
-job could persist beyond the wqueue_stop, since they can be re-armed by
-one of the other work items being processed on a different CPU.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-Upon looking at the code I realised that drm_sched_wqueue_stop() was
-actually broken in several subtle ways that go beyond just changing
-which function of the workqueue APIs should be used.
+------------------
 
-Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+From: Mark Bundschuh <mkbund@amazon.com>
+
+commit 5449fa133d3aa0e0fe497b1fe793496b5c8f499f upstream.
+
+commit 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in
+CIFSSMBRead()") rejects any reply whose DataOffset points inside the
+READ_ANDX header, including a DataOffset of 0. Windows sends a DataOffset
+of 0 for a read at or beyond EOF, which cifs_readv_receive() and
+SMB2_read() both accept by treating the data as starting right after the
+header.
+
+Handle it the same way in CIFSSMBRead() rather than rejecting it, and
+keep the check that DataOffset + DataLength lies within the received
+response.
+
+Fixes: 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()")
+Cc: stable@vger.kernel.org # 6.19.x
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
-Changes in v2:
-- Get rid of flawed pause_lock mutex
-- Use SRCU to define and sync with a critical section, and turn
-  pause_submit into an atomic tristate for running/stopped/teardown that
-  prevents starts during teardown
-- Add patch to fix up the only other pause_submit user, which is Xe.
-- Link to v1: https://patch.msgid.link/20261128-drm-sched-fini-race-v1-1-9803ee8aa8b4@collabora.com
+ fs/smb/client/cifssmb.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-To: Matthew Brost <matthew.brost@intel.com>
-To: Danilo Krummrich <dakr@kernel.org>
-To: Philipp Stanner <phasta@kernel.org>
-To: Christian König <ckoenig.leichtzumerken@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-To: Maxime Ripard <mripard@kernel.org>
-To: Thomas Zimmermann <tzimmermann@suse.de>
-To: David Airlie <airlied@gmail.com>
-To: Simona Vetter <simona@ffwll.ch>
-To: Boris Brezillon <boris.brezillon@collabora.com>
-To: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-To: Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-Cc: kernel@collabora.com
-Cc: intel-xe@lists.freedesktop.org
+--- a/fs/smb/client/cifssmb.c
++++ b/fs/smb/client/cifssmb.c
+@@ -1737,6 +1737,9 @@ CIFSSMBRead(const unsigned int xid, stru
+ 		data_length += le16_to_cpu(pSMBr->DataLength);
+ 		*nbytes = data_length;
+ 
++		if (data_offset < sizeof(*pSMBr))
++			data_offset = sizeof(*pSMBr);
++
+ 		/*check that DataLength would not go beyond end of SMB */
+ 		if ((data_length > CIFSMaxBufSize)
+ 				|| (data_length > count)) {
+@@ -1745,8 +1748,7 @@ CIFSSMBRead(const unsigned int xid, stru
+ 			rc = smb_EIO2(smb_eio_trace_read_overlarge,
+ 				      data_length, count);
+ 			*nbytes = 0;
+-		} else if (data_offset < sizeof(*pSMBr) ||
+-			   (size_t)data_offset + data_length > rsp_iov.iov_len) {
++		} else if ((size_t)data_offset + data_length > rsp_iov.iov_len) {
+ 			/* check that the data lies within the received response */
+ 			cifs_dbg(FYI, "%s: bad data offset %u length %u for response of %zu\n",
+ 				 __func__, data_offset, data_length, rsp_iov.iov_len);
 
----
-Nicolas Frattaroli (2):
-      drm/sched: Prevent wqueue from restarting during teardown
-      drm/xe/guc: Replace direct pause_submit access
-
- drivers/gpu/drm/scheduler/sched_main.c | 58 +++++++++++++++++++++++-----------
- drivers/gpu/drm/xe/xe_guc_submit.c     |  2 +-
- include/drm/gpu_scheduler.h            |  6 ++--
- 3 files changed, 45 insertions(+), 21 deletions(-)
----
-base-commit: d12827a002b365044301cd9900a879c7f3a4bc86
-change-id: 20261123-drm-sched-fini-race-9c1d2a8bbb76
-
-Best regards,
---  
-Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
 
