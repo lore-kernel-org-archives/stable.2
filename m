@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797383162;
-	b=O6vzP7nqVYgIF41FT6fib1wlf5+BV0RAPblAIz7HppY5iIWbnfUbiyAYs/m9Zu3iqgQh
-	 VzEf93l+Xe+UDg/VJZxg3ab5jVY4MMIeCSw2amIeaT8BduoGDV6e6z0Pi2ycbn+aISYXz
-	 gW0ftqL0EcfCnFh2Y1vsyhUl3OF1kUyH5/MLRIq0nIJkSa5eg1r67XR/SIrKM/fXCoON8
-	 rBpajtkvl4RzQUkWi/AOmGqD4WNv66YZp3ijVkLiH1sGNfLZ5Vx7B4HV4D7QBg5AHK6dH
-	 Ii0off56dGKK1/zAXHPRFLTCH0c/GewYiYxPM8Re4KEKxWAEK43MJLSd8zyekbSMrlw==
+	t=1797383190;
+	b=KkBuItV2QRp21fWXshyCQLsfwnNA2LpQruYb9w6ruEBtrYk9zIY9XfwBVNt+sSPlDs47
+	 sgSYJwdinRelhafclQRD0/UhkeuYtNqyaf3Ompp6kMNW+4uRSXBDerPh6GxHfqDKuGmKS
+	 mc2UjJT9NR60gjX60hDMuHdGwdszxgihcNjKD3Ul0lszYnPk+GjMtLtSxwyeVlVy0NO7c
+	 Phskf/ZqO7RNKCEMM+hrQ/cRo8q6MrY0bGDEBvq10Ru5Do8tMDXgR8EM0RQLxIfC4EuEH
+	 UnioU0YXL1LdOy8H/zDFjj0pvpoRA/q9CgT5TCn2Eixq7tQan3/350sis4bfvgVIpVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797383162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383190;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MYk2mGA2KjZ/k88E8QN5bX64dJjWXBloEK+Wv1wqYA4=;
-	b=Ti82rVeBgz9Ov5vbMwj1Jx3eeyWc9j93AnNImWwu+UU+P3z+VfmCS3ovek1LMDLJE/2y
-	 jJUs1mx/hPXMANkBXVZVf250SMYm62Y8vPJQ5e1C8ypCAt+tXbCbtAfP3gUX6DIPNBPrY
-	 haEnu0jNqgcsL5rnUIqfOe9N0U8Le9OjEWWzzHYCyN6HvU06/QIF/p+LVFauKl6UMHzea
-	 bFrv+FWRfJ0kCkua2Xb896hiYV4jg/dw6xeNUpUSd1W0haDfwhKKbOVIuPFgbEZyH7Lse
-	 z+dsDF/ts0kBi0Qipe3KtXGYBOvHJ8lLHfq0CTLrCvZU31T3wAEDrd079LHFx9lP9Ww==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4dPJoH/jV5YV4fzKB4+TnzZuG60u3TtiKvvUIL9RIHA=;
+	b=a0sEoUSI54MduoSIC2yMPznf0Ij6hondSZYzxjCeAuI6XHrwgwFdjL94OQ1rTNS+U6wu
+	 Tw7HJeakDVHRnPX7m4GTY7oWCea5uEk7Gm8ghLhDu4hFkIVmmchO+l1FYoUrfUSfZ+GIp
+	 P5T4Jf9AqSISeLlbABIzv7ecOzPI8EuoSP35NqzRQqcCaZvVehXY8uMycl1foc33Mv6oN
+	 bGYmEgkrbjUdno07+aXze2rjLgoeF+fTtexHWHjNLL4FlxdfBnGUBU/8zz31FYQmpjMs8
+	 tnD4mQqo6zpSoYu3nJZRC7w2r9pGKDFBBbGsmpiTVDP5kXFsFKQH09pFRP0sEqCt5Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GewEuxW1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUehktd6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74031606A687
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:06:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D1A4606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:06:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GewEuxW1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 813B91F0156B;
-	Wed, 16 Dec 2026 01:06:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IUehktd6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A0AC1F00936;
+	Wed, 16 Dec 2026 01:06:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797383162;
-	bh=MYk2mGA2KjZ/k88E8QN5bX64dJjWXBloEK+Wv1wqYA4=;
+	s=k20260515; t=1797383189;
+	bh=4dPJoH/jV5YV4fzKB4+TnzZuG60u3TtiKvvUIL9RIHA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GewEuxW1twF/6QVT9lu6vkQrMGYXX+EylrF9NCNR9Vqe+xayC8WE8j2J/m5A/viKA
-	 ufPybAuI9pvwRF1FNT0o3Mmbwvzwbys+e9XGzMeVtZ+ochxcm41UlBcupMem3Jerrp
-	 W2qyyR9UfzU0VcsjVaWS9A3kx14Z1eHsx9n1rqzQ9fqRhy3r9dGp3HW0P0TL0AzUfA
-	 4qMsZ+gwBOBKfo6lEYozJ07yKJWVgOW1Mgot+OShHU7P5/lzusaX1yKhJq4008sqPR
-	 rnghqckjQ9Hp+YhLv7BmsVNS7t7yQITWWgyXiA/lDXBLSdjZbGJa3ZSx7yKTLSgqQ7
-	 fgS7m6cWrU/uQ==
+	b=IUehktd6uqrA15apo1rUAO6dSoy0xmN+Bt/xpMu7ndv3iyJDLNmOktPz0R7NFHk9y
+	 5cwXODV4CfkxUBlHu+ZmHKA6DriuBGP1cFihxRoU8zkSwZx1TVW4TNxvg8l5h09HrU
+	 ysWB5DMc30woggJ7WWExtTlTkBz8NatwdkA1ZHx9Ws2Tot0dCQbPDjRFSZWySPLdEQ
+	 nGan7IH/+8fJhuMXmBwFVFiA/5X4oibiR7MGFbq8xZNpomrRea+havktFZYLWCEurQ
+	 56qvxO+KyO6zH3H2bZG7ppzyRAWmy/8CwJUchaUgWThROCTuCGg2r6AaudoUjPbZjx
+	 SSSqHGdWxI/1A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Yu Zhang <yuz08559@gmail.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] thermal: sysfs: take the zone lock in the tzp attribute handlers
-Date: Tue, 15 Dec 2026 20:06:00 -0500
-Message-ID: <20261216010537.1268247-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y 1/2] phy: Switch back to struct platform_driver::remove()
+Date: Tue, 15 Dec 2026 20:06:27 -0500
+Message-ID: <20261216010621.1265780-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121529-wafer-jackal-59e9@gregkh>
-References: <2026121529-wafer-jackal-59e9@gregkh>
+In-Reply-To: <2026121521-calibrate-discharge-442c@gregkh>
+References: <2026121521-calibrate-discharge-442c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,121 +60,582 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Yu Zhang <yuz08559@gmail.com>
+From: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 
-[ Upstream commit 52424a7805a05286743a5e9cb2dfe6548480b4af ]
+[ Upstream commit 54234e3a69324c900715ccd8e0e17e7eb1bb47cd ]
 
-The thermal zone parameter (tz->tzp) sysfs attributes - sustainable_power,
-k_po, k_pu, k_i, k_d, integral_cutoff, slope and offset - dereference
-tz->tzp without holding the zone lock:
+After commit 0edb555a65d1 ("platform: Make platform_driver::remove()
+return void") .remove() is (again) the right callback to implement for
+platform drivers.
 
-	if (!tz->tzp)
-		return -EIO;
-	...
-	tz->tzp->name = value;
+Convert all platform drivers below drivers/phy/ to use .remove(), with
+the eventual goal to drop struct platform_driver::remove_new(). As
+.remove() and .remove_new() have the same prototypes, conversion is done
+by just changing the structure member name in the driver initializer.
 
-For a zone registered without thermal zone parameters (tzp == NULL at
-registration - the thermal testing zones, ACPI thermal and every driver
-using thermal_zone_device_register_with_trips(..., NULL, ...)),
-power_allocator_bind() allocates tz->tzp and power_allocator_unbind()
-frees it and sets it back to NULL, both under the zone lock:
+While touching these files, make indention of the struct initializer
+consistent in several files.
 
-	tz->tzp = kzalloc(sizeof(*tz->tzp), GFP_KERNEL);
-	...
-	params->allocated_tzp = true;
-	/* unbind */
-	if (params->allocated_tzp) {
-		kfree(tz->tzp);
-		tz->tzp = NULL;
-	}
-
-bind/unbind run from policy_store() -> thermal_zone_device_set_policy()
-under the zone lock when the governor is switched to or away from
-power_allocator.  The tzp attribute handlers take no lock, so a read or
-write of one of these files racing a governor switch dereferences a
-freed tz->tzp or a NULL pointer.  The read side (0644) is reachable by
-an unprivileged user.
-
-KASAN, one test thermal zone, one loop switching the policy between
-power_allocator and step_wise and one loop writing k_pu, panics in
-seconds:
-
-  BUG: KASAN: slab-use-after-free in k_pu_store+0xd7/0x130
-  Write of size 4 at addr ffff8880064e5c94 by task init
-   k_pu_store+0xd7/0x130
-   dev_attr_store+0x46/0x70
-   sysfs_kf_write+0xed/0x110
-   kernfs_fop_write_iter+0x29f/0x380
-   vfs_write+0x5df/0x950
-   ksys_write+0xfd/0x1e0
-  Allocated by task:
-   power_allocator_bind+0x51a/0x600
-   thermal_set_governor+0x86/0x170
-   thermal_zone_device_set_policy+0x58/0xb0
-  Freed by task:
-   power_allocator_unbind+0xad/0xd0
-   thermal_set_governor+0x57/0x170
-   thermal_zone_device_set_policy+0x58/0xb0
-
-Take the zone lock in the tzp attribute handlers, as mode_show() and
-weight_store() already do ("Don't race with governors using the
-'weight' value").  The governor already reads these fields under the
-zone lock, so this also serialises the PID constant updates against a
-running power_allocator.
-
-Fixes: f5cbb182586e ("thermal: power_allocator: don't require tzp to be present for the thermal zone")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yu Zhang <yuz08559@gmail.com>
-Link: https://patch.msgid.link/20261113045502.68053-1-yuz08559@gmail.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-[ sashal: replaced guard(thermal_zone)(tz) with guard(mutex)(&tz->lock) ]
+Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
+Link: https://lore.kernel.org/r/20241009065307.504930-2-u.kleine-koenig@baylibre.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Stable-dep-of: e7d2f93a4426 ("phy: rockchip: inno-hdmi: Fix potential stale clock provider")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/thermal/thermal_sysfs.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/phy/allwinner/phy-sun4i-usb.c            |  8 ++++----
+ drivers/phy/broadcom/phy-brcm-usb.c              |  2 +-
+ drivers/phy/cadence/cdns-dphy.c                  |  2 +-
+ drivers/phy/cadence/phy-cadence-sierra.c         |  2 +-
+ drivers/phy/cadence/phy-cadence-torrent.c        |  4 ++--
+ drivers/phy/freescale/phy-fsl-imx8qm-lvds-phy.c  |  6 +++---
+ drivers/phy/freescale/phy-fsl-lynx-28g.c         |  6 +++---
+ drivers/phy/freescale/phy-fsl-samsung-hdmi.c     |  4 ++--
+ drivers/phy/intel/phy-intel-lgm-combo.c          |  2 +-
+ drivers/phy/motorola/phy-cpcap-usb.c             |  2 +-
+ drivers/phy/motorola/phy-mapphone-mdm6600.c      |  2 +-
+ drivers/phy/phy-lgm-usb.c                        |  2 +-
+ drivers/phy/qualcomm/phy-qcom-apq8064-sata.c     | 10 +++++-----
+ drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c   |  2 +-
+ drivers/phy/qualcomm/phy-qcom-ipq806x-sata.c     |  8 ++++----
+ drivers/phy/realtek/phy-rtk-usb2.c               |  2 +-
+ drivers/phy/realtek/phy-rtk-usb3.c               |  2 +-
+ drivers/phy/renesas/phy-rcar-gen3-pcie.c         |  8 ++++----
+ drivers/phy/renesas/phy-rcar-gen3-usb2.c         |  2 +-
+ drivers/phy/renesas/phy-rcar-gen3-usb3.c         |  8 ++++----
+ drivers/phy/renesas/r8a779f0-ether-serdes.c      |  2 +-
+ drivers/phy/rockchip/phy-rockchip-inno-csidphy.c |  2 +-
+ drivers/phy/rockchip/phy-rockchip-inno-dsidphy.c |  2 +-
+ drivers/phy/rockchip/phy-rockchip-inno-hdmi.c    |  4 ++--
+ drivers/phy/rockchip/phy-rockchip-typec.c        |  2 +-
+ drivers/phy/st/phy-stm32-usbphyc.c               |  2 +-
+ drivers/phy/tegra/xusb.c                         |  2 +-
+ drivers/phy/ti/phy-am654-serdes.c                |  2 +-
+ drivers/phy/ti/phy-da8xx-usb.c                   |  4 ++--
+ drivers/phy/ti/phy-dm816x-usb.c                  |  2 +-
+ drivers/phy/ti/phy-j721e-wiz.c                   |  2 +-
+ drivers/phy/ti/phy-omap-usb2.c                   |  2 +-
+ drivers/phy/ti/phy-ti-pipe3.c                    |  2 +-
+ drivers/phy/ti/phy-twl4030-usb.c                 |  2 +-
+ drivers/phy/xilinx/phy-zynqmp.c                  |  2 +-
+ 35 files changed, 59 insertions(+), 59 deletions(-)
 
-diff --git a/drivers/thermal/thermal_sysfs.c b/drivers/thermal/thermal_sysfs.c
-index 0dea605faadbc..f8db18336de21 100644
---- a/drivers/thermal/thermal_sysfs.c
-+++ b/drivers/thermal/thermal_sysfs.c
-@@ -306,6 +306,8 @@ sustainable_power_show(struct device *dev, struct device_attribute *devattr,
- {
- 	struct thermal_zone_device *tz = to_thermal_zone(dev);
+diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
+index b0f19e9506010..cd159a71b23c3 100644
+--- a/drivers/phy/allwinner/phy-sun4i-usb.c
++++ b/drivers/phy/allwinner/phy-sun4i-usb.c
+@@ -1049,11 +1049,11 @@ static const struct of_device_id sun4i_usb_phy_of_match[] = {
+ MODULE_DEVICE_TABLE(of, sun4i_usb_phy_of_match);
  
-+	guard(mutex)(&tz->lock);
-+
- 	if (tz->tzp)
- 		return sprintf(buf, "%u\n", tz->tzp->sustainable_power);
- 	else
-@@ -319,6 +321,8 @@ sustainable_power_store(struct device *dev, struct device_attribute *devattr,
- 	struct thermal_zone_device *tz = to_thermal_zone(dev);
- 	u32 sustainable_power;
+ static struct platform_driver sun4i_usb_phy_driver = {
+-	.probe	= sun4i_usb_phy_probe,
+-	.remove_new = sun4i_usb_phy_remove,
++	.probe = sun4i_usb_phy_probe,
++	.remove = sun4i_usb_phy_remove,
+ 	.driver = {
+-		.of_match_table	= sun4i_usb_phy_of_match,
+-		.name  = "sun4i-usb-phy",
++		.of_match_table= sun4i_usb_phy_of_match,
++		.name = "sun4i-usb-phy",
+ 	}
+ };
+ module_platform_driver(sun4i_usb_phy_driver);
+diff --git a/drivers/phy/broadcom/phy-brcm-usb.c b/drivers/phy/broadcom/phy-brcm-usb.c
+index ad2eec0956016..6362ca5b7fb6b 100644
+--- a/drivers/phy/broadcom/phy-brcm-usb.c
++++ b/drivers/phy/broadcom/phy-brcm-usb.c
+@@ -667,7 +667,7 @@ MODULE_DEVICE_TABLE(of, brcm_usb_dt_ids);
  
-+	guard(mutex)(&tz->lock);
-+
- 	if (!tz->tzp)
- 		return -EIO;
+ static struct platform_driver brcm_usb_driver = {
+ 	.probe		= brcm_usb_phy_probe,
+-	.remove_new	= brcm_usb_phy_remove,
++	.remove		= brcm_usb_phy_remove,
+ 	.driver		= {
+ 		.name	= "brcmstb-usb-phy",
+ 		.pm = &brcm_usb_phy_pm_ops,
+diff --git a/drivers/phy/cadence/cdns-dphy.c b/drivers/phy/cadence/cdns-dphy.c
+index a24df36e5c376..1bd986cba8f7f 100644
+--- a/drivers/phy/cadence/cdns-dphy.c
++++ b/drivers/phy/cadence/cdns-dphy.c
+@@ -541,7 +541,7 @@ MODULE_DEVICE_TABLE(of, cdns_dphy_of_match);
  
-@@ -337,6 +341,8 @@ sustainable_power_store(struct device *dev, struct device_attribute *devattr,
- 	{								\
- 	struct thermal_zone_device *tz = to_thermal_zone(dev);		\
- 									\
-+	guard(mutex)(&tz->lock);					\
-+									\
- 	if (tz->tzp)							\
- 		return sprintf(buf, "%d\n", tz->tzp->name);		\
- 	else								\
-@@ -350,6 +356,8 @@ sustainable_power_store(struct device *dev, struct device_attribute *devattr,
- 		struct thermal_zone_device *tz = to_thermal_zone(dev);	\
- 		s32 value;						\
- 									\
-+		guard(mutex)(&tz->lock);				\
-+									\
- 		if (!tz->tzp)						\
- 			return -EIO;					\
- 									\
+ static struct platform_driver cdns_dphy_platform_driver = {
+ 	.probe		= cdns_dphy_probe,
+-	.remove_new	= cdns_dphy_remove,
++	.remove		= cdns_dphy_remove,
+ 	.driver		= {
+ 		.name		= "cdns-mipi-dphy",
+ 		.of_match_table	= cdns_dphy_of_match,
+diff --git a/drivers/phy/cadence/phy-cadence-sierra.c b/drivers/phy/cadence/phy-cadence-sierra.c
+index eac6819be8380..bc6b777cd187a 100644
+--- a/drivers/phy/cadence/phy-cadence-sierra.c
++++ b/drivers/phy/cadence/phy-cadence-sierra.c
+@@ -2724,7 +2724,7 @@ MODULE_DEVICE_TABLE(of, cdns_sierra_id_table);
+ 
+ static struct platform_driver cdns_sierra_driver = {
+ 	.probe		= cdns_sierra_phy_probe,
+-	.remove_new	= cdns_sierra_phy_remove,
++	.remove		= cdns_sierra_phy_remove,
+ 	.driver		= {
+ 		.name	= "cdns-sierra-phy",
+ 		.of_match_table = cdns_sierra_id_table,
+diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
+index 92feb45fb56e6..e0e9e06aa5e88 100644
+--- a/drivers/phy/cadence/phy-cadence-torrent.c
++++ b/drivers/phy/cadence/phy-cadence-torrent.c
+@@ -5463,8 +5463,8 @@ MODULE_DEVICE_TABLE(of, cdns_torrent_phy_of_match);
+ 
+ static struct platform_driver cdns_torrent_phy_driver = {
+ 	.probe	= cdns_torrent_phy_probe,
+-	.remove_new = cdns_torrent_phy_remove,
+-	.driver = {
++	.remove	= cdns_torrent_phy_remove,
++	.driver	= {
+ 		.name	= "cdns-torrent-phy",
+ 		.of_match_table	= cdns_torrent_phy_of_match,
+ 		.pm	= pm_sleep_ptr(&cdns_torrent_phy_pm_ops),
+diff --git a/drivers/phy/freescale/phy-fsl-imx8qm-lvds-phy.c b/drivers/phy/freescale/phy-fsl-imx8qm-lvds-phy.c
+index 38388dd04bdc1..7aef2f59e8eb4 100644
+--- a/drivers/phy/freescale/phy-fsl-imx8qm-lvds-phy.c
++++ b/drivers/phy/freescale/phy-fsl-imx8qm-lvds-phy.c
+@@ -433,12 +433,12 @@ static const struct of_device_id mixel_lvds_phy_of_match[] = {
+ MODULE_DEVICE_TABLE(of, mixel_lvds_phy_of_match);
+ 
+ static struct platform_driver mixel_lvds_phy_driver = {
+-	.probe	= mixel_lvds_phy_probe,
+-	.remove_new = mixel_lvds_phy_remove,
++	.probe = mixel_lvds_phy_probe,
++	.remove = mixel_lvds_phy_remove,
+ 	.driver = {
+ 		.pm = &mixel_lvds_phy_pm_ops,
+ 		.name = "mixel-lvds-phy",
+-		.of_match_table	= mixel_lvds_phy_of_match,
++		.of_match_table = mixel_lvds_phy_of_match,
+ 	}
+ };
+ module_platform_driver(mixel_lvds_phy_driver);
+diff --git a/drivers/phy/freescale/phy-fsl-lynx-28g.c b/drivers/phy/freescale/phy-fsl-lynx-28g.c
+index b86da8e9daa46..f7994e8983c8e 100644
+--- a/drivers/phy/freescale/phy-fsl-lynx-28g.c
++++ b/drivers/phy/freescale/phy-fsl-lynx-28g.c
+@@ -631,9 +631,9 @@ static const struct of_device_id lynx_28g_of_match_table[] = {
+ MODULE_DEVICE_TABLE(of, lynx_28g_of_match_table);
+ 
+ static struct platform_driver lynx_28g_driver = {
+-	.probe	= lynx_28g_probe,
+-	.remove_new = lynx_28g_remove,
+-	.driver	= {
++	.probe = lynx_28g_probe,
++	.remove = lynx_28g_remove,
++	.driver = {
+ 		.name = "lynx-28g",
+ 		.of_match_table = lynx_28g_of_match_table,
+ 	},
+diff --git a/drivers/phy/freescale/phy-fsl-samsung-hdmi.c b/drivers/phy/freescale/phy-fsl-samsung-hdmi.c
+index 9048cdc760c21..b1df52f622751 100644
+--- a/drivers/phy/freescale/phy-fsl-samsung-hdmi.c
++++ b/drivers/phy/freescale/phy-fsl-samsung-hdmi.c
+@@ -703,8 +703,8 @@ static const struct of_device_id fsl_samsung_hdmi_phy_of_match[] = {
+ MODULE_DEVICE_TABLE(of, fsl_samsung_hdmi_phy_of_match);
+ 
+ static struct platform_driver fsl_samsung_hdmi_phy_driver = {
+-	.probe  = fsl_samsung_hdmi_phy_probe,
+-	.remove_new = fsl_samsung_hdmi_phy_remove,
++	.probe = fsl_samsung_hdmi_phy_probe,
++	.remove = fsl_samsung_hdmi_phy_remove,
+ 	.driver = {
+ 		.name = "fsl-samsung-hdmi-phy",
+ 		.of_match_table = fsl_samsung_hdmi_phy_of_match,
+diff --git a/drivers/phy/intel/phy-intel-lgm-combo.c b/drivers/phy/intel/phy-intel-lgm-combo.c
+index f8e3054a9e597..9ee3cf61cdd00 100644
+--- a/drivers/phy/intel/phy-intel-lgm-combo.c
++++ b/drivers/phy/intel/phy-intel-lgm-combo.c
+@@ -605,7 +605,7 @@ static const struct of_device_id of_intel_cbphy_match[] = {
+ 
+ static struct platform_driver intel_cbphy_driver = {
+ 	.probe = intel_cbphy_probe,
+-	.remove_new = intel_cbphy_remove,
++	.remove = intel_cbphy_remove,
+ 	.driver = {
+ 		.name = "intel-combo-phy",
+ 		.of_match_table = of_intel_cbphy_match,
+diff --git a/drivers/phy/motorola/phy-cpcap-usb.c b/drivers/phy/motorola/phy-cpcap-usb.c
+index 7bbf729a7c90a..7cb020dd3423c 100644
+--- a/drivers/phy/motorola/phy-cpcap-usb.c
++++ b/drivers/phy/motorola/phy-cpcap-usb.c
+@@ -704,7 +704,7 @@ static void cpcap_usb_phy_remove(struct platform_device *pdev)
+ 
+ static struct platform_driver cpcap_usb_phy_driver = {
+ 	.probe		= cpcap_usb_phy_probe,
+-	.remove_new	= cpcap_usb_phy_remove,
++	.remove		= cpcap_usb_phy_remove,
+ 	.driver		= {
+ 		.name	= "cpcap-usb-phy",
+ 		.of_match_table = of_match_ptr(cpcap_usb_phy_id_table),
+diff --git a/drivers/phy/motorola/phy-mapphone-mdm6600.c b/drivers/phy/motorola/phy-mapphone-mdm6600.c
+index 376d023a0aa90..152344e4f7e44 100644
+--- a/drivers/phy/motorola/phy-mapphone-mdm6600.c
++++ b/drivers/phy/motorola/phy-mapphone-mdm6600.c
+@@ -655,7 +655,7 @@ static void phy_mdm6600_remove(struct platform_device *pdev)
+ 
+ static struct platform_driver phy_mdm6600_driver = {
+ 	.probe = phy_mdm6600_probe,
+-	.remove_new = phy_mdm6600_remove,
++	.remove = phy_mdm6600_remove,
+ 	.driver = {
+ 		.name = "phy-mapphone-mdm6600",
+ 		.pm = &phy_mdm6600_pm_ops,
+diff --git a/drivers/phy/phy-lgm-usb.c b/drivers/phy/phy-lgm-usb.c
+index 410729c7f513d..eb7c6fed20d34 100644
+--- a/drivers/phy/phy-lgm-usb.c
++++ b/drivers/phy/phy-lgm-usb.c
+@@ -271,7 +271,7 @@ static struct platform_driver lgm_phy_driver = {
+ 		.of_match_table = intel_usb_phy_dt_ids,
+ 	},
+ 	.probe = phy_probe,
+-	.remove_new = phy_remove,
++	.remove = phy_remove,
+ };
+ 
+ module_platform_driver(lgm_phy_driver);
+diff --git a/drivers/phy/qualcomm/phy-qcom-apq8064-sata.c b/drivers/phy/qualcomm/phy-qcom-apq8064-sata.c
+index 3642a5d4f2f3b..cae290a6e19fc 100644
+--- a/drivers/phy/qualcomm/phy-qcom-apq8064-sata.c
++++ b/drivers/phy/qualcomm/phy-qcom-apq8064-sata.c
+@@ -257,12 +257,12 @@ static const struct of_device_id qcom_apq8064_sata_phy_of_match[] = {
+ MODULE_DEVICE_TABLE(of, qcom_apq8064_sata_phy_of_match);
+ 
+ static struct platform_driver qcom_apq8064_sata_phy_driver = {
+-	.probe	= qcom_apq8064_sata_phy_probe,
+-	.remove_new = qcom_apq8064_sata_phy_remove,
++	.probe = qcom_apq8064_sata_phy_probe,
++	.remove = qcom_apq8064_sata_phy_remove,
+ 	.driver = {
+-		.name	= "qcom-apq8064-sata-phy",
+-		.of_match_table	= qcom_apq8064_sata_phy_of_match,
+-	}
++		.name = "qcom-apq8064-sata-phy",
++		.of_match_table = qcom_apq8064_sata_phy_of_match,
++	},
+ };
+ module_platform_driver(qcom_apq8064_sata_phy_driver);
+ 
+diff --git a/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c b/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c
+index 3b68d20142e01..8fcbc312fd616 100644
+--- a/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c
++++ b/drivers/phy/qualcomm/phy-qcom-eusb2-repeater.c
+@@ -269,7 +269,7 @@ MODULE_DEVICE_TABLE(of, eusb2_repeater_of_match_table);
+ 
+ static struct platform_driver eusb2_repeater_driver = {
+ 	.probe		= eusb2_repeater_probe,
+-	.remove_new	= eusb2_repeater_remove,
++	.remove		= eusb2_repeater_remove,
+ 	.driver = {
+ 		.name	= "qcom-eusb2-repeater",
+ 		.of_match_table = eusb2_repeater_of_match_table,
+diff --git a/drivers/phy/qualcomm/phy-qcom-ipq806x-sata.c b/drivers/phy/qualcomm/phy-qcom-ipq806x-sata.c
+index f0a72b82c770b..f5eb0bdac418b 100644
+--- a/drivers/phy/qualcomm/phy-qcom-ipq806x-sata.c
++++ b/drivers/phy/qualcomm/phy-qcom-ipq806x-sata.c
+@@ -184,11 +184,11 @@ static const struct of_device_id qcom_ipq806x_sata_phy_of_match[] = {
+ MODULE_DEVICE_TABLE(of, qcom_ipq806x_sata_phy_of_match);
+ 
+ static struct platform_driver qcom_ipq806x_sata_phy_driver = {
+-	.probe	= qcom_ipq806x_sata_phy_probe,
+-	.remove_new = qcom_ipq806x_sata_phy_remove,
++	.probe = qcom_ipq806x_sata_phy_probe,
++	.remove = qcom_ipq806x_sata_phy_remove,
+ 	.driver = {
+-		.name	= "qcom-ipq806x-sata-phy",
+-		.of_match_table	= qcom_ipq806x_sata_phy_of_match,
++		.name = "qcom-ipq806x-sata-phy",
++		.of_match_table = qcom_ipq806x_sata_phy_of_match,
+ 	}
+ };
+ module_platform_driver(qcom_ipq806x_sata_phy_driver);
+diff --git a/drivers/phy/realtek/phy-rtk-usb2.c b/drivers/phy/realtek/phy-rtk-usb2.c
+index e8ca2ec5998fe..248550ef98cab 100644
+--- a/drivers/phy/realtek/phy-rtk-usb2.c
++++ b/drivers/phy/realtek/phy-rtk-usb2.c
+@@ -1300,7 +1300,7 @@ MODULE_DEVICE_TABLE(of, usbphy_rtk_dt_match);
+ 
+ static struct platform_driver rtk_usb2phy_driver = {
+ 	.probe		= rtk_usb2phy_probe,
+-	.remove_new	= rtk_usb2phy_remove,
++	.remove		= rtk_usb2phy_remove,
+ 	.driver		= {
+ 		.name	= "rtk-usb2phy",
+ 		.of_match_table = usbphy_rtk_dt_match,
+diff --git a/drivers/phy/realtek/phy-rtk-usb3.c b/drivers/phy/realtek/phy-rtk-usb3.c
+index 96af483e5444b..cce453686db21 100644
+--- a/drivers/phy/realtek/phy-rtk-usb3.c
++++ b/drivers/phy/realtek/phy-rtk-usb3.c
+@@ -736,7 +736,7 @@ MODULE_DEVICE_TABLE(of, usbphy_rtk_dt_match);
+ 
+ static struct platform_driver rtk_usb3phy_driver = {
+ 	.probe		= rtk_usb3phy_probe,
+-	.remove_new	= rtk_usb3phy_remove,
++	.remove		= rtk_usb3phy_remove,
+ 	.driver		= {
+ 		.name	= "rtk-usb3phy",
+ 		.of_match_table = usbphy_rtk_dt_match,
+diff --git a/drivers/phy/renesas/phy-rcar-gen3-pcie.c b/drivers/phy/renesas/phy-rcar-gen3-pcie.c
+index 0ce7e9c944447..feca4cb2ff4d1 100644
+--- a/drivers/phy/renesas/phy-rcar-gen3-pcie.c
++++ b/drivers/phy/renesas/phy-rcar-gen3-pcie.c
+@@ -132,11 +132,11 @@ static void rcar_gen3_phy_pcie_remove(struct platform_device *pdev)
+ 
+ static struct platform_driver rcar_gen3_phy_driver = {
+ 	.driver = {
+-		.name		= "phy_rcar_gen3_pcie",
+-		.of_match_table	= rcar_gen3_phy_pcie_match_table,
++		.name = "phy_rcar_gen3_pcie",
++		.of_match_table = rcar_gen3_phy_pcie_match_table,
+ 	},
+-	.probe	= rcar_gen3_phy_pcie_probe,
+-	.remove_new = rcar_gen3_phy_pcie_remove,
++	.probe = rcar_gen3_phy_pcie_probe,
++	.remove = rcar_gen3_phy_pcie_remove,
+ };
+ 
+ module_platform_driver(rcar_gen3_phy_driver);
+diff --git a/drivers/phy/renesas/phy-rcar-gen3-usb2.c b/drivers/phy/renesas/phy-rcar-gen3-usb2.c
+index 8e5c3f2a40054..49e5a53dafca9 100644
+--- a/drivers/phy/renesas/phy-rcar-gen3-usb2.c
++++ b/drivers/phy/renesas/phy-rcar-gen3-usb2.c
+@@ -1068,7 +1068,7 @@ static struct platform_driver rcar_gen3_phy_usb2_driver = {
+ 		.of_match_table	= rcar_gen3_phy_usb2_match_table,
+ 	},
+ 	.probe	= rcar_gen3_phy_usb2_probe,
+-	.remove_new = rcar_gen3_phy_usb2_remove,
++	.remove = rcar_gen3_phy_usb2_remove,
+ };
+ module_platform_driver(rcar_gen3_phy_usb2_driver);
+ 
+diff --git a/drivers/phy/renesas/phy-rcar-gen3-usb3.c b/drivers/phy/renesas/phy-rcar-gen3-usb3.c
+index e2d630edd992d..5c267d148c90b 100644
+--- a/drivers/phy/renesas/phy-rcar-gen3-usb3.c
++++ b/drivers/phy/renesas/phy-rcar-gen3-usb3.c
+@@ -206,11 +206,11 @@ static void rcar_gen3_phy_usb3_remove(struct platform_device *pdev)
+ 
+ static struct platform_driver rcar_gen3_phy_usb3_driver = {
+ 	.driver = {
+-		.name		= "phy_rcar_gen3_usb3",
+-		.of_match_table	= rcar_gen3_phy_usb3_match_table,
++		.name = "phy_rcar_gen3_usb3",
++		.of_match_table = rcar_gen3_phy_usb3_match_table,
+ 	},
+-	.probe	= rcar_gen3_phy_usb3_probe,
+-	.remove_new = rcar_gen3_phy_usb3_remove,
++	.probe = rcar_gen3_phy_usb3_probe,
++	.remove = rcar_gen3_phy_usb3_remove,
+ };
+ module_platform_driver(rcar_gen3_phy_usb3_driver);
+ 
+diff --git a/drivers/phy/renesas/r8a779f0-ether-serdes.c b/drivers/phy/renesas/r8a779f0-ether-serdes.c
+index 737672113e304..4d12d091b0ab0 100644
+--- a/drivers/phy/renesas/r8a779f0-ether-serdes.c
++++ b/drivers/phy/renesas/r8a779f0-ether-serdes.c
+@@ -432,7 +432,7 @@ static void r8a779f0_eth_serdes_remove(struct platform_device *pdev)
+ 
+ static struct platform_driver r8a779f0_eth_serdes_driver_platform = {
+ 	.probe = r8a779f0_eth_serdes_probe,
+-	.remove_new = r8a779f0_eth_serdes_remove,
++	.remove = r8a779f0_eth_serdes_remove,
+ 	.driver = {
+ 		.name = "r8a779f0_eth_serdes",
+ 		.of_match_table = r8a779f0_eth_serdes_of_table,
+diff --git a/drivers/phy/rockchip/phy-rockchip-inno-csidphy.c b/drivers/phy/rockchip/phy-rockchip-inno-csidphy.c
+index 2c1f8e3645df1..f35089cb0f3dc 100644
+--- a/drivers/phy/rockchip/phy-rockchip-inno-csidphy.c
++++ b/drivers/phy/rockchip/phy-rockchip-inno-csidphy.c
+@@ -473,7 +473,7 @@ static struct platform_driver rockchip_inno_csidphy_driver = {
+ 		.of_match_table = rockchip_inno_csidphy_match_id,
+ 	},
+ 	.probe = rockchip_inno_csidphy_probe,
+-	.remove_new = rockchip_inno_csidphy_remove,
++	.remove = rockchip_inno_csidphy_remove,
+ };
+ 
+ module_platform_driver(rockchip_inno_csidphy_driver);
+diff --git a/drivers/phy/rockchip/phy-rockchip-inno-dsidphy.c b/drivers/phy/rockchip/phy-rockchip-inno-dsidphy.c
+index 6405943a26767..d5b1a4e2f7d34 100644
+--- a/drivers/phy/rockchip/phy-rockchip-inno-dsidphy.c
++++ b/drivers/phy/rockchip/phy-rockchip-inno-dsidphy.c
+@@ -784,7 +784,7 @@ static struct platform_driver inno_dsidphy_driver = {
+ 		.of_match_table	= of_match_ptr(inno_dsidphy_of_match),
+ 	},
+ 	.probe = inno_dsidphy_probe,
+-	.remove_new = inno_dsidphy_remove,
++	.remove = inno_dsidphy_remove,
+ };
+ module_platform_driver(inno_dsidphy_driver);
+ 
+diff --git a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
+index 053bd62e31ba7..8dcc2bb777b54 100644
+--- a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
++++ b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
+@@ -1424,8 +1424,8 @@ static const struct of_device_id inno_hdmi_phy_of_match[] = {
+ MODULE_DEVICE_TABLE(of, inno_hdmi_phy_of_match);
+ 
+ static struct platform_driver inno_hdmi_phy_driver = {
+-	.probe  = inno_hdmi_phy_probe,
+-	.remove_new = inno_hdmi_phy_remove,
++	.probe = inno_hdmi_phy_probe,
++	.remove = inno_hdmi_phy_remove,
+ 	.driver = {
+ 		.name = "inno-hdmi-phy",
+ 		.of_match_table = inno_hdmi_phy_of_match,
+diff --git a/drivers/phy/rockchip/phy-rockchip-typec.c b/drivers/phy/rockchip/phy-rockchip-typec.c
+index 4efcb78b0ab18..122ae0fdc785e 100644
+--- a/drivers/phy/rockchip/phy-rockchip-typec.c
++++ b/drivers/phy/rockchip/phy-rockchip-typec.c
+@@ -1210,7 +1210,7 @@ MODULE_DEVICE_TABLE(of, rockchip_typec_phy_dt_ids);
+ 
+ static struct platform_driver rockchip_typec_phy_driver = {
+ 	.probe		= rockchip_typec_phy_probe,
+-	.remove_new	= rockchip_typec_phy_remove,
++	.remove		= rockchip_typec_phy_remove,
+ 	.driver		= {
+ 		.name	= "rockchip-typec-phy",
+ 		.of_match_table = rockchip_typec_phy_dt_ids,
+diff --git a/drivers/phy/st/phy-stm32-usbphyc.c b/drivers/phy/st/phy-stm32-usbphyc.c
+index 797d45747406d..b44afbff8616b 100644
+--- a/drivers/phy/st/phy-stm32-usbphyc.c
++++ b/drivers/phy/st/phy-stm32-usbphyc.c
+@@ -812,7 +812,7 @@ MODULE_DEVICE_TABLE(of, stm32_usbphyc_of_match);
+ 
+ static struct platform_driver stm32_usbphyc_driver = {
+ 	.probe = stm32_usbphyc_probe,
+-	.remove_new = stm32_usbphyc_remove,
++	.remove = stm32_usbphyc_remove,
+ 	.driver = {
+ 		.of_match_table = stm32_usbphyc_of_match,
+ 		.name = "stm32-usbphyc",
+diff --git a/drivers/phy/tegra/xusb.c b/drivers/phy/tegra/xusb.c
+index c758145e912df..9860d0790edf2 100644
+--- a/drivers/phy/tegra/xusb.c
++++ b/drivers/phy/tegra/xusb.c
+@@ -1327,7 +1327,7 @@ static struct platform_driver tegra_xusb_padctl_driver = {
+ 		.pm = &tegra_xusb_padctl_pm_ops,
+ 	},
+ 	.probe = tegra_xusb_padctl_probe,
+-	.remove_new = tegra_xusb_padctl_remove,
++	.remove = tegra_xusb_padctl_remove,
+ };
+ module_platform_driver(tegra_xusb_padctl_driver);
+ 
+diff --git a/drivers/phy/ti/phy-am654-serdes.c b/drivers/phy/ti/phy-am654-serdes.c
+index 3bf3aff4b1c74..431b223996e0a 100644
+--- a/drivers/phy/ti/phy-am654-serdes.c
++++ b/drivers/phy/ti/phy-am654-serdes.c
+@@ -837,7 +837,7 @@ static void serdes_am654_remove(struct platform_device *pdev)
+ 
+ static struct platform_driver serdes_am654_driver = {
+ 	.probe		= serdes_am654_probe,
+-	.remove_new	= serdes_am654_remove,
++	.remove		= serdes_am654_remove,
+ 	.driver		= {
+ 		.name	= "phy-am654",
+ 		.of_match_table = serdes_am654_id_table,
+diff --git a/drivers/phy/ti/phy-da8xx-usb.c b/drivers/phy/ti/phy-da8xx-usb.c
+index 256f5238153a5..62fa6f89c0e61 100644
+--- a/drivers/phy/ti/phy-da8xx-usb.c
++++ b/drivers/phy/ti/phy-da8xx-usb.c
+@@ -278,11 +278,11 @@ MODULE_DEVICE_TABLE(of, da8xx_usb_phy_ids);
+ 
+ static struct platform_driver da8xx_usb_phy_driver = {
+ 	.probe	= da8xx_usb_phy_probe,
+-	.remove_new = da8xx_usb_phy_remove,
++	.remove	= da8xx_usb_phy_remove,
+ 	.driver	= {
+ 		.name	= "da8xx-usb-phy",
+ 		.pm	= &da8xx_usb_phy_pm_ops,
+-		.of_match_table = da8xx_usb_phy_ids,
++		.of_match_table	= da8xx_usb_phy_ids,
+ 	},
+ };
+ 
+diff --git a/drivers/phy/ti/phy-dm816x-usb.c b/drivers/phy/ti/phy-dm816x-usb.c
+index d5ae972a31fbc..e8f842d4e841b 100644
+--- a/drivers/phy/ti/phy-dm816x-usb.c
++++ b/drivers/phy/ti/phy-dm816x-usb.c
+@@ -259,7 +259,7 @@ static void dm816x_usb_phy_remove(struct platform_device *pdev)
+ 
+ static struct platform_driver dm816x_usb_phy_driver = {
+ 	.probe		= dm816x_usb_phy_probe,
+-	.remove_new	= dm816x_usb_phy_remove,
++	.remove		= dm816x_usb_phy_remove,
+ 	.driver		= {
+ 		.name	= "dm816x-usb-phy",
+ 		.pm	= &dm816x_usb_phy_pm_ops,
+diff --git a/drivers/phy/ti/phy-j721e-wiz.c b/drivers/phy/ti/phy-j721e-wiz.c
+index 84c655b427a00..a40d9f9d582f7 100644
+--- a/drivers/phy/ti/phy-j721e-wiz.c
++++ b/drivers/phy/ti/phy-j721e-wiz.c
+@@ -1702,7 +1702,7 @@ static DEFINE_NOIRQ_DEV_PM_OPS(wiz_pm_ops, wiz_suspend_noirq, wiz_resume_noirq);
+ 
+ static struct platform_driver wiz_driver = {
+ 	.probe		= wiz_probe,
+-	.remove_new	= wiz_remove,
++	.remove		= wiz_remove,
+ 	.driver		= {
+ 		.name	= "wiz",
+ 		.of_match_table = wiz_id_table,
+diff --git a/drivers/phy/ti/phy-omap-usb2.c b/drivers/phy/ti/phy-omap-usb2.c
+index 0fea766a98d75..c444bb2530ca2 100644
+--- a/drivers/phy/ti/phy-omap-usb2.c
++++ b/drivers/phy/ti/phy-omap-usb2.c
+@@ -524,7 +524,7 @@ static void omap_usb2_remove(struct platform_device *pdev)
+ 
+ static struct platform_driver omap_usb2_driver = {
+ 	.probe		= omap_usb2_probe,
+-	.remove_new	= omap_usb2_remove,
++	.remove		= omap_usb2_remove,
+ 	.driver		= {
+ 		.name	= "omap-usb2",
+ 		.of_match_table = omap_usb2_id_table,
+diff --git a/drivers/phy/ti/phy-ti-pipe3.c b/drivers/phy/ti/phy-ti-pipe3.c
+index 6a5e52af46a2c..4c1f5dab3900d 100644
+--- a/drivers/phy/ti/phy-ti-pipe3.c
++++ b/drivers/phy/ti/phy-ti-pipe3.c
+@@ -964,7 +964,7 @@ MODULE_DEVICE_TABLE(of, ti_pipe3_id_table);
+ 
+ static struct platform_driver ti_pipe3_driver = {
+ 	.probe		= ti_pipe3_probe,
+-	.remove_new	= ti_pipe3_remove,
++	.remove		= ti_pipe3_remove,
+ 	.driver		= {
+ 		.name	= "ti-pipe3",
+ 		.of_match_table = ti_pipe3_id_table,
+diff --git a/drivers/phy/ti/phy-twl4030-usb.c b/drivers/phy/ti/phy-twl4030-usb.c
+index e5918d3b486cc..a26aec3ab29e0 100644
+--- a/drivers/phy/ti/phy-twl4030-usb.c
++++ b/drivers/phy/ti/phy-twl4030-usb.c
+@@ -833,7 +833,7 @@ MODULE_DEVICE_TABLE(of, twl4030_usb_id_table);
+ 
+ static struct platform_driver twl4030_usb_driver = {
+ 	.probe		= twl4030_usb_probe,
+-	.remove_new	= twl4030_usb_remove,
++	.remove		= twl4030_usb_remove,
+ 	.driver		= {
+ 		.name	= "twl4030_usb",
+ 		.pm	= &twl4030_usb_pm_ops,
+diff --git a/drivers/phy/xilinx/phy-zynqmp.c b/drivers/phy/xilinx/phy-zynqmp.c
+index 9288247d66f32..240626b554750 100644
+--- a/drivers/phy/xilinx/phy-zynqmp.c
++++ b/drivers/phy/xilinx/phy-zynqmp.c
+@@ -1103,7 +1103,7 @@ MODULE_DEVICE_TABLE(of, xpsgtr_of_match);
+ 
+ static struct platform_driver xpsgtr_driver = {
+ 	.probe = xpsgtr_probe,
+-	.remove_new = xpsgtr_remove,
++	.remove = xpsgtr_remove,
+ 	.driver = {
+ 		.name = "xilinx-psgtr",
+ 		.of_match_table	= xpsgtr_of_match,
 -- 
 2.53.0
 
