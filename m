@@ -1,51 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427602;
-	b=un70lw7xsXTv5W7VS6QU6h7sm4o/XJ9aI2meIn+eG/+264MeNKhFVrMxwBtCFYqejqV/
-	 QQUuGMA+joN74UgYaxiUTHKGZAukElq8Gdb2pJhwFW8pLX1kXaKTkcc9mcc6lh9TExwRG
-	 YB06iJSpZfpPy0VQVv+ML4ipxFIpOjZf0WmapBQQia7Wp/3zX94GdnCUG21vdIYl6rQV5
-	 friEnc5P5QQy1WXYkwXG/BTpOg6Tk+aowR3+B2rlrr4VA7/MVlkNf4X5MTVBX7N0ts7vf
-	 B6KHPkjI+LYUO5VjO5x7/ZJOm3VRi66OWxujB9ae+B/kTHvS7QlSMTSgti6a3t4QECA==
+	t=1797427629;
+	b=cJxBr2Lq2vNaPdURvOxJMmr2fJQEXQOY6Ymgg7Bl6uKYrWRyvOQ+Fv8hpsb8OD8yfCit
+	 M+/3+zeaqXe/EMr+KWJUl5e8w0wxvTSeVmJboxhp87UScotHgLjHq6ifg1RgyFoGs2x+L
+	 tjbtnK2UKF+sWLfJims9YHZkE7L34Hwew8apj9x/kKwz0NvEYRnCXHjYCVYMW47+mZzhx
+	 3zma629Z2WsFPI0P39EZcs5f4OhpS+cpSrusmhMJjjsZNHrZPUeeHIXPdmcXY3+c/5JQA
+	 GbhCp/QAeXouDfFtosbfXiPl3yQw8Vt2KdGxM0xYOoBSE+HA4tO3NtcqR5vFXwP9Kjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427602;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=C8gjyGjng//EkP+vcdN3QeMGsNGF+wFipcai1l669jc=;
-	b=UEiiEfeZ84yfpbeZj6+ntrq4e/5mcx+4aWbvf241ar3BqZH+f1BlBqnaY+6SWqcZ438D
-	 OnFGo7OOD43z8vzuKLI80N5Bb3Q+TnZkt+fJfOqf9Mk/N4+MSUw4nmPBMkVVd1KIU2HjC
-	 tc1vhr9ypDeTd3wGxhofG1f9Q4SONFEwZyDAvXzWd5UKA0PtomKNIHVQp8Ys4L061IP9S
-	 zqxYM/HwKrAuF/800QB95wY1uNSfnErVM5XX9AJJ3s3Rov8TCZ96HX7BepdqV6utfRrC1
-	 g5br65+XqE/jGdCcvsiu7YDmqpGjXP3zSnJAwnsXLcuC+kQdnIVKrJLX7kENd/ExqzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427629;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=v876psnyWWeu1OKD5RSbtgUkJ6EbKhPpZ3muNnSQbiI=;
+	b=nlvQf+FmvHQBIlzfONCuTXDgYNWxINkzc0IdyK9def7hiEL7eVLGXXXJbUwKLZsRoqLf
+	 c/JjoG8n7ZU4W6atkbFo2YOt3xmM74p3mpRhR6smUEweN2ML07fNgpnN94gTwjShT1myU
+	 7CajuU7tuRGWFRwAKAa+eWs7vP9VueZhRmCISafNRoRfzDjTjLqXXWfP/QbGuad7RqnGp
+	 rD+xsI/7Itqf9+osJebUaqed4ahRJDsqmFaA4IaTNPNQzRHmbe9IunsHG32gmaM9YkEqg
+	 ori4yZ9kX40D/ytLuFpZgbOjiH+NLjqU4PtkYvME+QTQahPL+sVpY93T2INWyd9p4UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R1AGe4MV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsJfvn1t;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B93606A31D;
-	Wed, 16 Dec 2026 13:26:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC24606A320;
+	Wed, 16 Dec 2026 13:27:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=R1AGe4MV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA2E81F00936;
-	Wed, 16 Dec 2026 13:26:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797427602;
-	bh=C8gjyGjng//EkP+vcdN3QeMGsNGF+wFipcai1l669jc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R1AGe4MVFPIj6hyXklqlGI45Ad6A9UICfeCakHkcBBN4GA8ATgsDvcM9R857mgTPe
-	 nfEmw9R9kaFaXcg9RzHBzyBs32v+tkBkqVlo8pj6ENoDqDPpXoYpn8vHr8JBznZAZ0
-	 fsi5FkRQZUXTJm8pLCG3vbFc752W7fklwTg5FJUA=
-Date: Wed, 16 Dec 2026 14:26:06 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-Cc: stable@vger.kernel.org, Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>, linux-raid@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>, joseph.qi@linux.alibaba.com
-Subject: Re: [PATCH 6.18.y] md/raid5: clear bio status after waiting for
- reshape
-Message-ID: <2026121648-silencer-designate-b948@gregkh>
-References: <20261216130454.61083-1-yunye.zhao@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsJfvn1t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC01A1F00936;
+	Wed, 16 Dec 2026 13:27:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797427628;
+	bh=v876psnyWWeu1OKD5RSbtgUkJ6EbKhPpZ3muNnSQbiI=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=EsJfvn1t/AK2Ad1iY8w76Z4ud1kwC1pCXsR66lMArqYdW6X5MWnBrhuMsMkphGTj8
+	 AZ6yhS0zrzxYZLDjs/zQ15pjAltxfdhOc6ZkqPtqaVnngZWpQcgDKS/x8nGN11n2fV
+	 JUPeoZu3Xn/7NfVZsPvTVz8EGutSL0qPYG/LEz11nz4zYtkL6RkMn2bvIW+7pTuJt3
+	 Mn9Nw0FJDjpLxM/BEM+hhv2QwHGWV9wgY30AlKBMJcO5Dor80cQ9XYuLQ9iAQEdJab
+	 QKYT7khSaK3JRjV5FJuIdpY8JkibS+B/Q8QYdy/AKHw4g+cKHYpW6nADvxX5J5g45r
+	 kyIWaWWrO21+w==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, Runyu Xiao <runyu.xiao@seu.edu.cn>
+Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Samuel Ortiz <sameo@linux.intel.com>, Milo Kim <Milo.Kim@ti.com>, 
+ jianhao.xu@seu.edu.cn, stable@vger.kernel.org, 
+ Siying Cheng <chengsiying@seu.edu.cn>, Xiaohan Li <xiaohan-li@foxmail.com>
+In-Reply-To: <20261210032111.360429-1-runyu.xiao@seu.edu.cn>
+References: <20261210032111.360429-1-runyu.xiao@seu.edu.cn>
+Subject: Re: (subset) [PATCH] mfd: lp8788: Free IRQ with the registered
+ dev_id
+Message-Id: <179742762497.66793.12425435893777735241.b4-ty@b4>
+Date: Wed, 16 Dec 2026 13:27:04 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,25 +61,30 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216130454.61083-1-yunye.zhao@linux.alibaba.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-On Wed, Dec 16, 2026 at 09:04:53PM +0800, Yunye Zhao wrote:
-> The STRIPE_WAIT_RESHAPE path sets BLK_STS_RESOURCE on the md clone and
-> md_end_clone_io() propagates it to the original bio. A successful retry
-> never clears it (req_bio_endio() only writes bi_status on error), so the
-> IO completes with -ENOMEM. Clear front_bio->bi_status after the reshape
-> wait, as the non-split path of upstream commit 661102bb87e4 ("md/raid5:
-> split reshape bios before bitmap accounting") does.
+On Thu, 10 Dec 2026 12:21:11 +0900, Runyu Xiao wrote:
+> lp8788_irq_init() passes the struct lp8788_irq_data pointer (irqd) as
+> the dev_id cookie to request_threaded_irq() and stores it as host_data
+> on the IRQ domain. However, lp8788_irq_exit() calls free_irq(lp->irq,
+> lp->irqdm), passing the struct irq_domain pointer instead of irqd.
 > 
-> This is a stable-only patch taking just that status clearing. It applies
-> on top of commit 418b3e64e445 ("md/raid5: Fix UAF on IO across the
-> reshape position") queued for 6.18.y/6.12.y, which replaces
-> md_free_cloned_bio() with the completion wait.
+> Because the dev_id cookie does not match, free_irq() warns about freeing
+> an already-free IRQ and leaves the threaded IRQ handler active while
+> lp8788_remove() or the mfd_add_devices() error path in lp8788_probe()
+> destroys the IRQ domain and devres frees irqd, regmap, and lp. A
+> subsequent interrupt can then cause a use-after-free in
+> lp8788_irq_handler().
+> 
+> [...]
 
-Why not take what is in upstream instead?  That's always preferred.
+Applied, thanks!
 
-thanks,
+[1/1] mfd: lp8788: Free IRQ with the registered dev_id
+      https://git.kernel.org/lee/mfd/c/c2ac68a5914e
 
-greg k-h
+--
+Lee Jones [李琼斯]
+
