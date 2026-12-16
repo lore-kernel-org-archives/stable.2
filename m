@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457941;
-	b=OCZjUE2MHbPv86cDstvbNZdGS3mTDtQSpY7dta2mWb8hBTiAkL9uc5R72FwS8aXo7LVq
-	 3eQZ8rSarHu8OEGG3Rc2aXJRZvt1/gORUUU87QeBCVRbPt/KGMdU0DF+cZAjG+tWBi/Hd
-	 g1PTVgfOxVepZkHycUtYn1T/vajxiXNogC2VMbeKaVxdQFJc4vtyuGrYleodVlyDjsCHa
-	 QmAuQJyMCMQtorDfuaAQnkyWkJFG+1H5lIGGwtYXGubq2phkvcu8vDYXyCfOGQkHNhBZ2
-	 veW6hxUBsXpkB9cWicYuvCMW97fJuCwvqWXkCOwsGPSkdRYgTEuS2qNeN+XPUPp4m1Q==
+	t=1797458071;
+	b=ejoqxWzeHc74Kt5eYsn519LddV7s1v0U6svvT25S4mG+QngaqLHtnlVi/gj3L7bAnye7
+	 hWOUyJBLBtJCROX4a6C0jYecJt9R8NNhJs3HXzzY+wEfOnpvxN4z2xar0HvRQEzU7YZ1G
+	 8apaAl3IrOtJxLg8hVdVCCKy0VpaZNcIQd0Ks2Hw18+XtP+Uf0jMfyTSGplPXMHGd6h3K
+	 HBMxjrpWiVUOjFHhJtWL7A3cIxCBksa/bJPttSBhzdbEeiVOhUgSF4/1BRCNDjGraSs63
+	 sbjdGjd9Rsr57ic6lkBxV/wI7LTmRzd9X0tA9uJCkb4Rl2VxfJyc1wE4nfstgKWb2VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457941;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZMNkw8bY4jeHNLQr8VoPuw5JoKSt5IGt1dzZJHgUSqg=;
-	b=Uj7IegXoBAPSI/PE4b4qfNWKgK7/DEUDrpjSKXSmi9Xkxnb37kvQK4a3d+QiS6VgJKI9
-	 Lb1S8PKzzNtayHG4tZdX7RuII+HqMf4q5q2BoMwA+uAZgypeXzos1yGkNAh0vIhALn4Fy
-	 7nq5UPrvd1Dvifk3M4HPHzs+mtWflRbfdjMuc5Z1q7qTPxBXqWNLp3j8SN0aZ7tgVHiQd
-	 dOpUH0p94nnTSxq62I+WVIDR/h5jFSsIgFbUIYWOPSytakqc3a7CyCrDe3eftHHUidGhh
-	 slID157UKYrfzCIrfxn812vBzdeZFJJplsElXHFGDJf9KOoK4cxsEQXyCfMbP4eUw4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797458071;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=UExYERwn+9UGSvjk0WSY5et/lC+ttWQ/8urtUPMXIlA=;
+	b=d06eqiYGqc3C5DIf9tWhmID6HJgYWn1PeAPbI3gGfgTOuiu0vFDwfgRNj3wBBjD2K2Ti
+	 ojKIWXwHvf5NuXcceRUufiZdZWdGWNpkf/r/+zmGc+v3AjZfSvSNdgsjpOvU62S54BqFO
+	 nAO3XKFqesFOArmYYkRhipZPHuiirz6AXVYE/2f69GRGUfZL+H2z8PMhpXBfqt3CgcFR/
+	 koAJ1G3F4Tp6dD9qbNODcBWqdW1zumvGbo81G2/b3fZiwCEl37w/exNwuG3lEXUR3+cGa
+	 Vwd4jB/cefeEUBFrVa2Wz7+6jP5lXV86qBfvhEPfGs42apS5O65Ks7WTzj0S1x1r08A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OMrBQUOp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JUyLEsPa;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C39606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:52:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FF4606A31D;
+	Wed, 16 Dec 2026 21:54:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7FF4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OMrBQUOp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15D781F00936;
-	Wed, 16 Dec 2026 21:52:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797457940;
-	bh=ZMNkw8bY4jeHNLQr8VoPuw5JoKSt5IGt1dzZJHgUSqg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OMrBQUOp8VXaDtmMxVLQgHp5XgXuLtrkZECDthGssvBWuOdxWDSfh/8z0Uw9GLKk9
-	 vX/+PvR7ouJFhv10eRJgG9YhcdMVMuWP+ZNWtdn3YtgJElpMB1Iw8ZfKq9/OXx8Mm4
-	 ackcKAQGdvnm09hLv5SE8KlyZWbGa5i+npg5+OGhkSXZL5Nh9yOcAJa3AstB1lm6jL
-	 pyG0ooqTtztrko4McemQ7YinsbuTvH0Wcd1S3nPhnJprHCtZtWtn4Qo6aRF0XiHE0q
-	 RNBbmjG/dDAE5btfd2j7MxG2VtEoKxEkeKwt2ZzY8WpCSzIdCSXYpRLtANv1+CwwbN
-	 4YvJhdChPguyQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
-	"Borislav Petkov (AMD)" <bp@alien8.de>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	stable@kernel.org,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] EDAC/versalnet: Fix use-after-free in remove_one_mc()
-Date: Wed, 16 Dec 2026 16:52:18 -0500
-Message-ID: <20261216215157.2084774-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121513-visa-spotless-a8e0@gregkh>
-References: <2026121513-visa-spotless-a8e0@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JUyLEsPa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797458070; x=1828994070;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=UExYERwn+9UGSvjk0WSY5et/lC+ttWQ/8urtUPMXIlA=;
+  b=JUyLEsPaD5CizbLIGeXu7JuWJXSAof9+YhPGo3Gs3ihrnSvIVOBX8n3b
+   pY6NKMYgQpJ/qlAg2wIMXNTqx7O214hVXDyLskcm8B06nPCYWAqYqYtnG
+   +AEsry3LfUXTPsjYrUDeUtFLa5W43Pvk/nk9ecgX2QhDEk4vgl6+2toKV
+   AizQRsngHd3v6/uz3jTD4pj8h0rh/ydvcjM1GKyozZiwxXvRDIqjk/Y8A
+   8zUU/zOMXvcdscdlRuSOmDeackFYKoR3fAVqIHYlbH/Hp4Gg9BL+6x4jU
+   2GtEu5Er1i3qHbTCsyrD9bHaEw9M25J6cF0mYsdfDrxSqJnbiqZqjn7EH
+   w==;
+X-CSE-ConnectionGUID: E7iUHF5yT7uZ9di5zjpDsA==
+X-CSE-MsgGUID: t5wyO+97QzuvQeWujkTu8w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6560395"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6560395"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 13:52:27 -0800
+X-CSE-ConnectionGUID: w4b7HHMqT+ezmnEe54W0LA==
+X-CSE-MsgGUID: mJyKVZP/Rq+KwRcOfAYE3A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17712285"
+Received: from kniemiec-mobl1.ger.corp.intel.com (HELO [10.245.245.11]) ([10.245.245.11])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 13:52:23 -0800
+Message-ID: <662e3265-8f9e-4921-8740-159eea486ff8@linux.intel.com>
+Date: Wed, 16 Dec 2026 23:52:20 +0200
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,79 +72,136 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [REGRESSION] v7.3.8: xhci: Xbox-mode switch of GameSir/Zikway,
+ 2.4G dongle fails with -19, falls back to HID mode
+To: Saad Ahmed <saadahmedcronos@gmail.com>, Yiyu Zhou <yiyu@yiyuzhou.io>
+Cc: Michal Pecio <michal.pecio@gmail.com>,
+ Greg KH <gregkh@linuxfoundation.org>, Sasha Levin <sashal@kernel.org>,
+ Dennis Wissel <dennis@dsine.de>, stable@vger.kernel.org,
+ patches@lists.linux.dev, linux-usb@vger.kernel.org,
+ regressions@lists.linux.dev, Alan Stern <stern@rowland.harvard.edu>
+References: <20261204100636.290515864@linuxfoundation.org>
+ <394c5518-a492-4bcb-8ddd-3918505873c3@gmail.com>
+ <20261213045223.2750860-1-yiyu@yiyuzhou.io>
+ <0220a556-d06e-4022-b16b-b0886a1a0973@gmail.com>
+ <20261213211800.2689178-1-yiyu@yiyuzhou.io>
+ <c77b31c9-3a86-4a18-8619-2b45451b3f92@linux.intel.com>
+ <4fbf51a1-e5b6-4907-874a-44a746231a80@gmail.com>
+Content-Language: en-US
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
+In-Reply-To: <4fbf51a1-e5b6-4907-874a-44a746231a80@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-From: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+On 12/15/26 18:36, Saad Ahmed wrote:
+> On 12/15/26 4:38 AM, Mathias Nyman wrote:
+>> I asked Claude for suggestions to fix it, and result looks like something
+>> worth trying:
+>>
+>> diff --git a/drivers/usb/core/hub.c b/drivers/usb/core/hub.c
+>> [patch snipped]
+> Hi Mathias,
+> 
+> I tested this patch by applying it on top of 7.3.8-1 Arch
+> kernel with nothing else and I tested it 22 times with 10 of them
+> being on root port 3-1 while 12 being on 3-2 (the port I tested on
+> previously).
+> 
+> Some excerpts from the attached logs:
+> 
+>    966.525632 usb 3-2: New USB device found, idVendor=045e, idProduct=028e, bcdDevice= 1.10
+>    966.526180 usb usb3-port2: connection changed during enumeration, status -19
+>    967.045350 usb 3-2: New USB device found, idVendor=3537, idProduct=1041, bcdDevice= 1.00
+> 
+> As you can see, the patch was active due to the presence of the new
+> message it brought in.
+> 
+> However, in all of my attempts, the controller came up in HID mode.
+> Hope this data helps you and I am happy to test any more patches
+> you come up with.
 
-[ Upstream commit a95cfe28d0d96b68826498aab90e494b9f6bd22c ]
+Thanks for testing and the quick feedback.
 
-device_unregister() drops the last reference on the device and invokes
-versal_edac_release() which calls kfree(dev). The subsequent call to
-edac_mc_del_mc(mci->pdev) then dereferences the freed pointer.
+It appears that debounce after disconnect doesn't affect which 'mode' the
+device selects.
 
-Save the device pointer, call edac_mc_del_mc() and edac_mc_free() first, then
-device_unregister() last so the device is freed only after all users are done
-with it.
+Looks like Yiyu Zhou was on the right track with the USB_QUIRK_DEVICE_QUALIFIER
+quirk.
 
-  [ bp: Massage commit message. ]
+Current theory is that device won't select '045e:028e, xpad' mode if
+Get_Descriptor DEVICE_QUALIFIER request was sent, causing stall in the
+previous mode before device disconnects.
 
-Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
-Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
-Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Cc: <stable@kernel.org>
-Link: https://patch.msgid.link/20261118142213.100581-4-shubhrajyoti.datta@amd.com
-[ sashal: Applied the change directly in init_versalnet() and remove_versalnet() because remove_one_mc() is absent. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/edac/versalnet_edac.c | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+All other modes except '045e:028e, xpad' STALL on that request.
 
-diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
-index 9c886bf06a098..552840d08b88e 100644
---- a/drivers/edac/versalnet_edac.c
-+++ b/drivers/edac/versalnet_edac.c
-@@ -841,12 +841,13 @@ static int init_versalnet(struct mc_priv *priv, struct platform_device *pdev)
- 		if (!mci)
- 			continue;
- 
--		if (mci->pdev) {
--			device_unregister(mci->pdev);
--			edac_mc_del_mc(mci->pdev);
--		}
-+		dev = mci->pdev;
-+		if (dev)
-+			edac_mc_del_mc(dev);
- 
- 		edac_mc_free(mci);
-+		if (dev)
-+			device_unregister(dev);
- 	}
- 
- 	return rc;
-@@ -855,15 +856,19 @@ static int init_versalnet(struct mc_priv *priv, struct platform_device *pdev)
- static void remove_versalnet(struct mc_priv *priv)
- {
- 	struct mem_ctl_info *mci;
-+	struct device *dev;
- 	int i;
- 
- 	for (i = 0; i < NUM_CONTROLLERS; i++) {
--		device_unregister(priv->mci[i]->pdev);
--		mci = edac_mc_del_mc(priv->mci[i]->pdev);
--		if (!mci)
-+		dev = priv->mci[i]->pdev;
-+		mci = edac_mc_del_mc(dev);
-+		if (!mci) {
-+			device_unregister(dev);
- 			return;
-+		}
- 
- 		edac_mc_free(mci);
-+		device_unregister(dev);
- 	}
- }
- 
--- 
-2.53.0
+Reason why v7.3.7 worked was because device cycled through several modes
+(several disconnects) while core was waiting for URB to timeout.
+No Get_Descriptor DEVICE_QUALIFIER or other request was sent during
+that time, allowing device to reach 045e:028e, xpad mode
 
+Asked claude to do some trace analysis of the modes, disconnects and
+DEVICE_QUALIFYER requests
+
+Modes, identified by dmesg VID:PID and the configuration descriptor length:
+
+┌───────────────────┬───────────┬───────────┬──────────────────┬─────────────────────────────────┐
+│       Mode        │  VID:PID  │  Config   │ DEVICE_QUALIFIER │            Lifetime             │
+│                   │           │  length   │                  │                                 │
+├───────────────────┼───────────┼───────────┼──────────────────┼─────────────────────────────────┤
+│ A: "HID zk"       │ 3537:2106 │ 41        │ STALL            │ 8.4–10.3 s after first plug-in, │
+│                   │           │           │                  │  3–7 s inside the loop          │
+├───────────────────┼───────────┼───────────┼──────────────────┼─────────────────────────────────┤
+│ B: XInput probe   │ 045e:028e │ 153       │ STALL            │ 0.344–0.352 s after attach,     │
+│                   │           │           │                  │ every time (16 cases)           │
+├───────────────────┼───────────┼───────────┼──────────────────┼─────────────────────────────────┤
+│ C: HID gamepad    │ 3537:1041 │ 98        │ STALL            │ 5.8–8.5 s, then back to A       │
+│ (fallback)        │           │           │                  │                                 │
+├───────────────────┼───────────┼───────────┼──────────────────┼─────────────────────────────────┤
+│ D: XInput final   │ 045e:028e │ 105       │ answers 10/10    │ stays connected, xpad binds     │
+└───────────────────┴───────────┴───────────┴──────────────────┴─────────────────────────────────┘
+
+Sequence in each run:
+
+┌────────────────┬───────────────────────────────────────────────────────────────────┬───────────┐
+│      Run       │                             Sequence                              │  Result   │
+├────────────────┼───────────────────────────────────────────────────────────────────┼───────────┤
+│ 6.18 LTS       │ A → B (qualifier sent) → C                                        │ HID       │
+├────────────────┼───────────────────────────────────────────────────────────────────┼───────────┤
+│ 7.3.7          │ A → B (qualifier sent) → 3 periods the host never enumerated      │ xpad      │
+│                │ (2.2, 3.8, 2.8 s) → D                                             │           │
+├────────────────┼───────────────────────────────────────────────────────────────────┼───────────┤
+│ 7.3.8          │ A → B (qualifier sent) → C                                        │ HID       │
+├────────────────┼───────────────────────────────────────────────────────────────────┼───────────┤
+│ 7.3.8          │ A → B (qualifier sent) → 3 periods the host never enumerated      │ xpad      │
+│ xhcirevert     │ (2.3, 2.8, 2.8 s) → D                                             │           │
+├────────────────┼───────────────────────────────────────────────────────────────────┼───────────┤
+│ 7.3.8 quirk i  │ A → B (no qualifier; config 153 read) → D                         │ xpad      │
+├────────────────┼───────────────────────────────────────────────────────────────────┼───────────┤
+│ hubfix 449–460 │ A → B (qualifier sent) → C                                        │ HID       │
+│  s             │                                                                   │           │
+├────────────────┼───────────────────────────────────────────────────────────────────┼───────────┤
+│ hubfix repeat  │ (A → B → C) × 10                                                  │ HID,      │
+│                │                                                                   │ loops     │
+└────────────────┴───────────────────────────────────────────────────────────────────┴───────────┘
+
+Seems that DEVICE_QUALIFIER request, or its STALL decides the next mode.
+B always disconnects 0.344–0.352 s after attach, whatever the host is doing at
+that moment:
+   - With the default request order, that moment falls 1–2 ms after the qualifier
+     STALL, often during the host's retry.
+   - In the quirk run there was no qualifier request. The host had read the
+     153-byte config and was waiting on string 0 when B disconnected at 0.348s.
+
+   So B's lifetime is a device timer. What the device saw during B decides what follows:
+   - It saw a qualifier request, and the host enumerated the next mode
+     promptly: C, in all 13 such cases (6.18, 7.3.8, hubfix ×11).
+   - It saw no qualifier request: D (quirk run).
+   - It saw a qualifier request, but the host didn't enumerate the next periods
+     (7.3.7 and xhcirevert, stuck in URB timeouts): the device went through three
+     unseen modes and then came up as D.
+     
+So in conclusion, adding the quirk does look like the best solution.
+
+Thanks
+Mathias
