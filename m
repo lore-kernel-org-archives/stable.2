@@ -1,55 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.154.21.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450022;
-	b=CMsreJYBXE7NZ7ae3HIpjCzwBJ6M8kpKFEvX9kJjcLxITqK/6Nzto/TMwQk6PeCPg//J
-	 vm2zZgQ3caN776CSPSXOoJoeIvLxLyJMe6efKairo2V8Hul25eK/M5wDZCMUYAc906zFw
-	 CgkHitcqPlJuTcQCY2RgAxoc3TeT5qXnToe3Rwol6fgCSGCaklEDq3XMnZNUPytKHVCYp
-	 tCPwE01vT/O5YVBLfSMqpiD/TuNK9WycpuTij4AZy+uTdrqoDQG7l/lgO2yvlSbKY9/51
-	 bYaT+FQiS79pozU1zyi1hUeWi+m9sdgucAM+GrMiEd8BehniQnH/LFvrfO2p7LjMJsg==
+	t=1797450419;
+	b=TN/pNe7mQdoEz8QpKUa2UlZv4tATIWdo7SzQJgotBmv52x4mh2eBdXgu0oA7tIwqszRF
+	 xw0uACLpGQ+Ufgb8nxAPfroRGL2Xrx+U1tEq6qehU6Bx7XESDqYEpiQfJ42QjOsBNcIIe
+	 JULpDrIllJdxqYIQkNNWYl4K/9f6EhZUvre1O9RhP++R0ZbxzlVkAvqa8AWCTYf/7t87I
+	 vnoN3MuSuQ6fvU2+TOcnRzTnwSnnKQra7NsQCBWzfr3vVjELj8cUdGaB7rnKkqmK3dfLx
+	 xGWEsGJHwjCtSS+C8kC8jQ41UQZkboCzra6WCMtVKbtFlwxzSRPXXu3CyUj3Uel2LEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450022;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:CC:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy:X-KSE-ServerInfo:X-KSE-AntiSpam-Interceptor-Info:
-	 X-KSE-AntiSpam-Version:X-KSE-AntiSpam-Status:X-KSE-AntiSpam-Method:
-	 X-KSE-AntiSpam-Rate:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:X-KSE-AntiSpam-Info:
-	 X-KSE-AntiSpam-Info:X-KSE-Antiphishing-Info:
-	 X-KSE-Antiphishing-ScanningType:X-KSE-Antiphishing-Method:
-	 X-KSE-Antiphishing-Bases:X-KSE-Antivirus-Interceptor-Info:
-	 X-KSE-Antivirus-Info:X-KSE-Attachment-Filter-Triggered-Rules:
-	 X-KSE-Attachment-Filter-Triggered-Filters:
-	 X-KSE-BulkMessagesFiltering-Scan-Result;
-	bh=+E7XhDz1EzUK+VtObgbH9n00vpEB7RHDeJESUPJ/slY=;
-	b=FF4sSHFLX/zhLVMvgf6WLZxT5bijrSNFL0Wq/JGZgzwAazcVL8W67Q8y07sbtTAR6PlF
-	 8HLvfYls/f1eAS7IAXS8IdUb1scRJVxspjp8+Uw+NzpEEjMn6ngQ2IltB8C/zKLvDOfSp
-	 u+kQal1xGq1NaP0aG7tJoMF28sur5iyBcHERVWQvAuKBmHSW0fGQiPKfkZLeFkyYuoMBB
-	 zTncIeVcK65NP1FIlWmIzjU4v3LYyiFa+vG5Fx3nvy1nDiPUpV9lmVAvWirWZ9IFWqCVX
-	 VUXBi1w5qzqE0caVdnKv7W+3914E47dnrVU9j2NKZEZam6MbHjnnU5RfEgjGl16z4iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450419;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=e/okJxdYl6o7MgkiPJs63Ys48ylv6y+1w/bEVriJN4E=;
+	b=VFDdxbFYy5St9udl3/ObcOh3VXwWOFVD1NnLq8n9XbhFc8KsPsnSR8Ws9RAN1fXYMHYT
+	 P2wHN1mI8MaNuTTRcbpycx3oCOKqnbTJdTae7CPPkNlY6ZUqFNGZFHaTrvfHVRnC3rLoY
+	 FC5aVOrp/mpaVD59DclS63RrkNv5JSkXMFxWNjhB6rzofqx5wf8e0POX8LAt6HYYv2YoX
+	 7Zl/VZUO98wiN8DeHy153XHBG9pgKEKlW9CzXAFlf8WqdBVZ6ttCWbDsLRmVeQDqbVvNr
+	 5JWrSoiv2R+Vsi5BEmg7PQWobM6LCi5y1XoMCGvXwQJKUtRiB77AiEhUBGBa+LIhaJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=omp.ru;
-	spf=pass smtp.mailfrom=omp.ru;
-	arc=none smtp.remote-ip=90.154.21.10
-Received: from mx01.omp.ru (mx01.omp.ru [90.154.21.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=k1trfzvV;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19940606A320;
-	Wed, 16 Dec 2026 19:40:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19940606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=omp.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=omp.ru
-Received: from [192.168.2.104] (91.79.33.249) by msexch01.omp.ru (10.188.4.12)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id 15.2.1258.12; Wed, 16 Dec
- 2026 22:40:00 +0300
-Message-ID: <d7d2a2d8-b930-4cf5-9972-1f0515d3d08d@omp.ru>
-Date: Wed, 16 Dec 2026 22:39:59 +0300
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B57606A31D;
+	Wed, 16 Dec 2026 19:46:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B57606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=k1trfzvV
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=e/okJxdYl6o7MgkiPJs63Ys48ylv6y+1w/bEVriJN4E=; b=k1trfzvV8Zwy8kfiWS2hID7+Mw
+	H5xxmTw/tyctPtJllxXcORpoNlIeaZmfZFqX7UPPhDK69P82UTFf4vr2TMVcOqWVxlnDTwcRCFNrj
+	8NoDl1Er107hmYyticYohGGfB20L9shcPEKK3DzuyHyyGV2hrDVrx5xTqlLgItgZsb7dwEPLc+AMe
+	g8INk3vP8I/Oe8QVLzshWjjXuCCkcAkiUE55+pWDMnBhtUVlegpkkDAXA56t9LhGOcXlMrPiWw3j1
+	ZZEEBbktVx9n2TD71S4HmuEXj4CkXM428PALChfTZ96NAuKwyXljdJ3UIQDewwHwabFjKKtganFCg
+	5UNDh0ZFP0XxYipp+SqAxr7LYVWlzp/HdaYjtwFy1n43lgdRrsXo10klqb45jTPrxMM0UwksTKXZr
+	dXGy+9pESeP0hR3TJWNB8IrQ0aMF9/vgqKZYvvtJLFJSRWiT5INRfNFAHJ9iRlk1xA49dfJmbvi6s
+	kESh3YLqlsdmstuLLpZylPZj;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xduxe-00000003o3C-3kOd;
+	Wed, 16 Dec 2026 19:46:50 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: metze@samba.org,
+	Bernard Metzler <bernard.metzler@linux.dev>,
+	Yunseong Kim <yunseong.kim@est.tech>,
+	Yunseong Kim <yunseong.kim@ericsson.com>,
+	Jacob Moroni <jmoroni@google.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	Sean Hefty <shefty@nvidia.com>,
+	Ammar Ratnani <ammrat13@gmail.com>,
+	Chuck Lever <cel@kernel.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Li Xiasong <lixiasong1@huawei.com>,
+	Trond Myklebust <trondmy@kernel.org>,
+	Trond Myklebust <trondmy@gmail.com>,
+	Anna Schumaker <anna@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>,
+	NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	Yue Haibing <yuehaibing@huawei.com>,
+	Zhang Changzhong <zhangchangzhong@huawei.com>,
+	Wei Yongjun <weiyongjun1@huawei.com>,
+	Tim Menninger <tmenninger@everpuredata.com>,
+	linux-rdma@vger.kernel.org,
+	linux-nfs@vger.kernel.org,
+	linux-cifs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 0/3] RDMA: revert the forced disconnect event, report a DREQ that can't be sent in ib_cm
+Date: Wed, 16 Dec 2026 20:46:43 +0100
+Message-ID: <cover.1797450146.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,115 +92,109 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3] net: ravb: request the IRQ after driver state is
- ready
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>, =?UTF-8?Q?Niklas_S=C3=B6derlund?=
-	<niklas.soderlund@ragnatech.se>, <netdev@vger.kernel.org>,
-	<linux-renesas-soc@vger.kernel.org>
-CC: Paul Barker <paul@pbarker.dev>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Claudiu
- Beznea <claudiu.beznea.uj@bp.renesas.com>, Jacob Keller
-	<jacob.e.keller@intel.com>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-References: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
-Content-Language: en-US
-From: Sergey Shtylyov <s.shtylyov@omp.ru>
-Organization: Open Mobile Platform
-In-Reply-To: <20261214-b160-v2-v3-1-4a2ff2f29804@stu.pku.edu.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: msexch01.omp.ru (10.188.4.12) To msexch01.omp.ru
- (10.188.4.12)
-X-KSE-ServerInfo: msexch01.omp.ru, 9
-X-KSE-AntiSpam-Interceptor-Info: scan successful
-X-KSE-AntiSpam-Version: 6.1.1, Database issued on: 12/16/2026 19:24:43
-X-KSE-AntiSpam-Status: KAS_STATUS_NOT_DETECTED
-X-KSE-AntiSpam-Method: none
-X-KSE-AntiSpam-Rate: 19
-X-KSE-AntiSpam-Info: Lua profiles 208499 [Dec 16 2026]
-X-KSE-AntiSpam-Info: Version: 6.1.1.29
-X-KSE-AntiSpam-Info: Envelope from: s.shtylyov@omp.ru
-X-KSE-AntiSpam-Info: LuaCore: 138 0.3.138
- 1cb7477389d6c54661f6462440612b22bd165dc4
-X-KSE-AntiSpam-Info: {rep_avail}
-X-KSE-AntiSpam-Info: {Tracking_from_domain_doesnt_match_to}
-X-KSE-AntiSpam-Info: {SMTP from is not routable}
-X-KSE-AntiSpam-Info: {Found in DNSBL: 91.79.33.249 in (user)
- b.barracudacentral.org}
-X-KSE-AntiSpam-Info: {Found in DNSBL: 91.79.33.249 in (user) dbl.spamhaus.org}
-X-KSE-AntiSpam-Info:
-	omp.ru:7.1.1;91.79.33.249:7.1.3,7.1.4;d41d8cd98f00b204e9800998ecf8427e.com:7.1.1;127.0.0.199:7.1.2
-X-KSE-AntiSpam-Info: {Tracking_ip_hunter}
-X-KSE-AntiSpam-Info: {Tracking_test_not_seen_ips}
-X-KSE-AntiSpam-Info: {Tracking_test_seen_ips_negative}
-X-KSE-AntiSpam-Info: {Tracking_test_seen_urls_domains_negative}
-X-KSE-AntiSpam-Info: FromAlignment: s
-X-KSE-AntiSpam-Info: ApMailHostAddress: 91.79.33.249
-X-KSE-AntiSpam-Info: {DNS response errors}
-X-KSE-AntiSpam-Info: Rate: 19
-X-KSE-AntiSpam-Info: Status: not_detected
-X-KSE-AntiSpam-Info: Method: none
-X-KSE-AntiSpam-Info: Auth:dmarc=temperror header.from=omp.ru;spf=temperror
- smtp.mailfrom=omp.ru;dkim=none
-X-KSE-Antiphishing-Info: Clean
-X-KSE-Antiphishing-ScanningType: Heuristic
-X-KSE-Antiphishing-Method: None
-X-KSE-Antiphishing-Bases: 12/16/2026 19:26:00
-X-KSE-Antivirus-Interceptor-Info: scan successful
-X-KSE-Antivirus-Info: Clean, bases: 12/16/2026 5:22:00 PM
-X-KSE-Attachment-Filter-Triggered-Rules: Clean
-X-KSE-Attachment-Filter-Triggered-Filters: Clean
-X-KSE-BulkMessagesFiltering-Scan-Result: InTheLimit
+Content-Transfer-Encoding: 8bit
 
-On 12/14/26 10:33 AM, Yuanfu Xie wrote:
+Hi,
 
-> ravb_setup_irqs() registers ravb_interrupt() with IRQF_SHARED before
-> priv->addr, priv->lock and priv->ts_skb_list are initialized.  An
-> interrupt on the shared line can therefore run the handler with NULL or
-> uninitialized state:
-> 
->   BUG: KASAN: null-ptr-deref in ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
->   Read of size 8 at addr 0000000000000000 by task repro/82
->   Call Trace:
->    <IRQ>
->    ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
->    ravb_interrupt+0x13b/0x1e0 [ravb]
->    __handle_irq_event_percpu+0x115/0x430
->    handle_irq_event+0x59/0xc0
->    handle_simple_irq+0xdf/0x100
->    </IRQ>
->   BUG: kernel NULL pointer dereference, address: 0000000000000000
->   Oops: Oops: 0000 [#1] SMP KASAN NOPTI
->   RIP: 0010:ravb_timestamp_interrupt+0x239/0x3a0 [ravb]
-> 
-> Found by static analysis of the probe() ordering and reproduced with an
-> unmodified driver on a KASAN-enabled kernel.
-> 
-> Move ravb_setup_irqs() after netif_napi_add() and before
-> register_netdev(), so the driver state and NAPI instances are ready
-> before the handler can run.  Use out_napi_del for the new error path.
+commit ba88a28b47a7 ("RDMA/core: Force disconnect if DREP and DREQ
+fail") in v7.4-rc1 forces RDMA_CM_EVENT_DISCONNECTED whenever
+rdma_disconnect() can send neither a DREQ nor a DREP. That also happens
+for an active IB/RoCE connect that is still waiting for the REP, i.e.
+for a connection that was never established, and after a connect that
+already failed with RDMA_CM_EVENT_REJECTED or RDMA_CM_EVENT_UNREACHABLE,
+which RPC/RDMA doesn't expect, see:
+https://lore.kernel.org/linux-nfs/f491838c-f364-41a3-b886-ec75d281bf03@gmail.com/
 
-   After looking at the driver (and Sashiko's reviews) in some more detail,
-I think we have (at least) 2 issues:
+  - Patch 1 reverts it, as Chuck suggested:
+    https://lore.kernel.org/linux-nfs/426096d5-42e7-4b67-9e85-f4da470d0a4f@app.fastmail.com/
+    Leon, Jason: please take it for rdma-rc, so that v7.4 doesn't ship
+    the regression. It doesn't depend on anything else.
 
-1) pm_runtime_active() doesn't fit the purpose of filtering out the interrupts
-firing while the device is RPM-disabled as it lets the control flow to fall thru
-to reading ISS in that case;
+  - Patch 2 is the replacement in ib_cm, meant for rdma-next (v7.5)
+    and stable: if ib_send_cm_dreq() can't send the DREQ of an
+    established connection, ib_cm moves the cm_id to IB_CM_TIMEWAIT
+    and only reports IB_CM_TIMEWAIT_EXIT later, which rdma_cm drops
+    while still in RDMA_CM_CONNECT, so a caller waiting for
+    RDMA_CM_EVENT_DISCONNECTED after rdma_disconnect() waits forever.
+    That's the long-standing problem ba88a28b47a7 wanted to solve;
+    e.g. SMB Direct in cifs and ksmbd of the stable trees 6.6.y,
+    6.12.y and 6.18.y still waits for the event (mainline doesn't
+    since 4ca76b89917a, which is also in 7.2.y and 7.3.y).
+    It's now reported as IB_CM_DREQ_ERROR, which rdma_cm reports as
+    RDMA_CM_EVENT_DISCONNECTED, in order with the other events ib_cm
+    queues on the work_list of the cm_id (a DREQ that was posted but
+    not answered is still reported directly from the send handler, as
+    before), only for a connection established in ib_cm and only once.
+    It applies on top of patch 1 and to 6.18.y and 7.3.y, while 6.12.y
+    and 6.6.y need their own backport, as they predate fc0856c3a325
+    ("IB/cm: Rework sending DREQ when destroying a cm_id").
 
-2) ravb_probe() seems to call pm_runtime_resume_and_get() too early (seemingly
-without a need), before the driver is ready to serve the interrupts, i.e. before
-it prepares *struct* ravb_private.
+  - Patch 3 is a cleanup for rdma-next only: it uses the helper patch
+    2 adds for queueing on cm.wq in the remaining places as well, it
+    isn't needed for stable.
 
-   Using pm_runtime_get_if_active() seems a remedy for (1), and moving
-pm_runtime_resume_and_get() call after INIT_LIST_HEAD() -- remedy for (2)...
+Ammar: your patch is replaced by patch 2, with Suggested-by.
 
-> Fixes: 32f012b8c01c ("net: ravb: Move getting/requesting IRQs in the probe() method")
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Jacob Keller <jacob.e.keller@intel.com>
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-[...]
+The v1 patches that let rdma_disconnect() abort a connection that is
+still being set up (ib_send_cm_rej() cancelling our REQ,
+ib_cm_reject_pending_connect() and the rdma_cm patch, together with
+preparations for srpt, rtrs and srp) will come as a separate series
+after v7.5-rc1. For RPC/RDMA they depend on "xprtrdma: Wake connect
+worker on device removal" from Li Xiasong's series (its two
+predecessors are in linux-next already), and the iWarp part follows
+on top of them.
 
-MBR, Sergey
+These patches were developed with the help of Claude (Anthropic),
+which was used for code analysis, writing parts of the code and the
+commit messages. I reviewed all changes and take full responsibility
+for them.
+
+Testing: on our RDMA test setup with RoCEv2 (rxe, irdma and mlx5) the
+three patches were tested on top of other pending patches, without the
+v1 patches for aborting a pending connect. The runs did a forced
+disconnect of established connections by removing the address or
+setting the link down, also with cifs over SMB Direct (dd, reconnect,
+xfstests without new failures). The IB_CM_DREQ_ERROR path of patch 2
+was exercised with a debug-only module parameter, which isn't part of
+this series, that lets the DREQ allocation fail: rdma_cm reported
+RDMA_CM_EVENT_DISCONNECTED with -ETIMEDOUT on all three devices.
+IPoIB CM, srpt, srp, rtrs and RPC/RDMA were not tested specifically.
+
+Changes in v2:
+
+  - New patch 1: revert ba88a28b47a7 for v7.4, as Chuck suggested.
+
+  - New patch 2: report a DREQ that can't be sent as IB_CM_DREQ_ERROR
+    in ib_cm, instead of forcing RDMA_CM_EVENT_DISCONNECTED in
+    rdma_cm. That avoids the problems Sashiko and further reviews
+    found in the forced event: it came for connections that were
+    never established, raced with the REP and RTU upcalls and
+    IB_CM_TIMEWAIT_EXIT, could be queued more than once and came
+    early while our DREQ was still outstanding.
+
+  - New patch 3: use cm_queue_delayed_work() in the remaining places,
+    split out of patch 2, so that the stable backport stays small.
+
+  - The v1 patches for aborting a pending connect are deferred to a
+    separate series after v7.5-rc1, see above.
+
+v1: https://lore.kernel.org/linux-rdma/cover.1796215022.git.metze@samba.org/
+
+Base: linux-rdma/for-next (54d968ac9ab7).
+
+Stefan Metzmacher (3):
+  Revert "RDMA/core: Force disconnect if DREP and DREQ fail"
+  RDMA/cm: Report a DREQ that can't be sent as IB_CM_DREQ_ERROR
+  RDMA/cm: Use cm_queue_delayed_work() in the remaining places
+
+ drivers/infiniband/core/cm.c        | 273 ++++++++++++++++++++++++----
+ drivers/infiniband/core/cma.c       |  34 +---
+ drivers/infiniband/core/cma_trace.h |   1 -
+ include/rdma/ib_cm.h                |   8 +
+ 4 files changed, 246 insertions(+), 70 deletions(-)
+
+
+base-commit: 54d968ac9ab784aa537ba93b7732b1010904700e
+-- 
+2.43.0
 
