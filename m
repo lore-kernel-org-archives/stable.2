@@ -1,59 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440794;
-	b=jzvzB/DWv3nYDd2lab9ND8t5WD+ghzFqplo/CzXJ0G8yrhOyhg0l5gww2RTii3/JD4Rg
-	 PFeDJC7u3kXfUTBahBbr2bWKObEPQFNXz48m49Rqeh4o0ckhlkq8CMIGQkE96p3DIjlsz
-	 oP9V21tdz/fB+vyVIlzfUHwUuIJ7yH+ES9ZH0GV9slziFaEVLaOTgi2Ss+6ZTQLNEYPTo
-	 hsn2yCoNBD5TmLIpoVCND53K1ml5+a+Rc5pcxdg8Qt9w1SXUnXY8zb+E2fHE+MnJ/ktci
-	 c5G4kyZgVbK/6oHG+ToTw9vKC6FqzE/ugJyoxxDpS5Ho9a+YQIaxBW0UTwgHflAm7Bw==
+	t=1797440790;
+	b=xlEMMhkv/PXI+LIrwBEeT1hRQKRsc/vTb5jX6+tT+s4TIha2JvCqgOQuq0OwKxwkf0+C
+	 pGd1vGxAvll279qTw9xhTRxV5ohG1v013Xwe6KOidrO1NeGYWStOogunneLAzJWLH/Ffh
+	 H+kMRt9kSKDr+mYqS+8RWX/evzudC3HXJmFtEcAPQAT50zLLtcjVKXwaRi6ZbJXHBOfsx
+	 Q7pjxxiEtRSZDhXAGWxBZcIRXrGIz7aNdGVH7F8vOo1PqQ5DCjHBcS3gR7zfvUkSIs9hl
+	 7Gw6L1/RNE6C3CX160g7cVFf6W3gvFwBjg46TkPWiDAoIL0zsVU5vY/Ju3TC0QOddBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440794;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440790;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XOvHSH8+oN4QADDk0zOiYOyRKiQRZte77qc0ucAYmz4=;
-	b=wxq0NOuN/XrIPf3/eXZLyoea3uSUhTPhmPXjq3oGBqmgyLTRnKQ4ZpdC2kNVdds5YYVp
-	 gVuRsKuB7QXKcDzyerwgZbmB2i21BVc3iMpbaQZTtXRSfadtyCWFxyzqo8VV3sQG7t4+V
-	 dD/UDJDTK93sacpIsMF22huSiBaFkcn/VjWY7tpUQu5+mvssKKC67//F62vNIeQUIfNFy
-	 V9tVfCbFHssG7rouzUVSpTXS5dBh/h6Jx2dn3M/wZ3Fq103Lr8yNTEAj2mEm814Zkcb3a
-	 +aMDhXo5rlhzJAASrqrGs/yaaBXhkwx3qsw1XnNYPpGnmI9CQQHozX2y/ovY7FB1jHg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=3X/3n9B1mJHMyw9lKtDetyJzbpKB+8PcKo+j3sByErU=;
+	b=nmiwqxHayF8jq10ijBnM+/2SwumvE0Seh/WP9gwoE/fow0pJanpIGGCulGePnHjOibu/
+	 EgtEcfk2WTOC5Wf1TNIVF8E49f2usMblDaZXXVH7jPWQ909/Y8v5yBswmzyPFg02MaJvh
+	 XtH07NZKbaSFiBnwvYDgff62IMYeCY7AHf1LndD0WtIioyePl7T6wik2RTlQpLDuYm48g
+	 MvkMM6k0PhzjAfWZHXrqiXYMK227ABuaRFpgmHiLrizbqlxzR9N6zKyFSy+N4/Ui5sgXP
+	 RDLRvnZQRiXvUL9cTYYsFT+hUlPXyjuXcfXvZ8NFaHs3GJFPYKnMRonH85F9tz9GGFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0vluhIt8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5r9MkZl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D035606A322;
-	Wed, 16 Dec 2026 17:06:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C299606A31D;
+	Wed, 16 Dec 2026 17:06:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0vluhIt8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB0DC1F00936;
-	Wed, 16 Dec 2026 17:06:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440794;
-	bh=XOvHSH8+oN4QADDk0zOiYOyRKiQRZte77qc0ucAYmz4=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5r9MkZl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04CEE1F00936;
+	Wed, 16 Dec 2026 17:06:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797440790;
+	bh=3X/3n9B1mJHMyw9lKtDetyJzbpKB+8PcKo+j3sByErU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0vluhIt8MYWs62jhpTgxtcgFvhSeNUHPY1K0Lo4xT5NKwG7suUYRctaDwYFMqOMXD
-	 YR1qoe4XfFEsqfzbRfJD5L8fI0gYPHFMuF5TYnkZcLjDrk0uw68w4NCFUfZ7ErsNV2
-	 xsPeIOqmLuoS4so5d6peS8nQYWH3jL3nkpkSaH4k=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Adriana Kobylak <anoo@us.ibm.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 196/747] tools/bootconfig: Makefile: Create destination directory
-Date: Wed, 16 Dec 2026 15:44:26 +0100
-Message-ID: <20261216145311.027907611@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
-References: <20261216145305.510565757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=k5r9MkZl+/ia3j10vs/PWVwcJLv3dLcnRYmEPeO26D3cWdHUYghcEBPLIJxbHQtFu
+	 BacsNhdMk+VRlBBqOWCy4kbqxCBAsZJpFSCAMUtLKGtCS6w2SN6kn6oNkXdSMznZK1
+	 7h+EkTk3RIpQafE93oRsDL7x/Tp3T5EWbPTPaeGw8y7TQaqxjSi45Bqruegrxbf2VA
+	 jchwSCzbH7bwT621vHBd0L6ISVOJKTR/mX65jc1myJUwx6ViTnCSaoCCzpodr6Fsu1
+	 tKBE6Gw8rmfRYeyUJ96k3EVFU5TqbxXHBEYLEPEPMNshGn3YcwZhgwiFA64VNTHJNo
+	 1Q6RApBTSNriQ==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jiri Kosina <jikos@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Sanjay Chitroda <sanjayembeddedse@gmail.com>,
+	Archana Patni <archana.patni@intel.com>,
+	Ye Xiang <xiang.ye@intel.com>,
+	linux-input@vger.kernel.org,
+	linux-iio@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 3/3] iio: pressure: hid-sensor-press: Validate raw_len before reading samples
+Date: Wed, 16 Dec 2026 17:05:36 +0000
+Message-ID: <20261216170556.2647145-4-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <20261216170556.2647145-1-lee@kernel.org>
+References: <20261216170556.2647145-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,48 +71,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+press_capture_sample() unconditionally dereferences raw_data as u32 or
+s64 without checking raw_len, causing out-of-bounds reads on short HID
+reports.
 
-------------------
+Handle 1-, 2-, and 4-byte pressure fields explicitly (returning -EINVAL
+on unsupported lengths), and require raw_len == sizeof(s64) for
+timestamps.
 
-From: Adriana Kobylak <anoo@us.ibm.com>
-
-[ Upstream commit 8a0224da5f808694b1fd0d00e26f0c8dcad179b5 ]
-
-The DESTDIR path may not be available to the caller, such as
-when compiling the bootconfig tool from a Yocto native recipe. If
-the parent directory exists but bindir does not, install instead
-creates an executable file named after the directory.
-
-Create the destination directory before installing bootconfig.
-
-Link: https://lore.kernel.org/all/59a5d7371b55a65e09b53273c283c51327d4cd5c.1796744114.git.edumucelli@gmail.com/
-
-Fixes: 950313ebf79c ("tools: bootconfig: Add bootconfig command")
-Link: https://lore.kernel.org/lkml/1584373766-3509-1-git-send-email-anoo@linux.ibm.com/
-Signed-off-by: Adriana Kobylak <anoo@us.ibm.com>
-Acked-by: Masami Hiramatsu <mhiramat@kernel.org>
-Signed-off-by: Eduardo Mucelli Rezende Oliveira <edumucelli@gmail.com>
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: f64a799b8a49 ("iio: hid-sensors: Added Pressure Sensor driver")
+Fixes: 3304d2b69a36 ("iio: hid-sensor-press: Add timestamp channel")
+Closes: https://sashiko.dev/#/bug/linux-47e5af2a-d772-46e3-a9ec-eef6a3b60420
+Cc: stable@vger.kernel.org
+Acked-by: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- tools/bootconfig/Makefile | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/tools/bootconfig/Makefile b/tools/bootconfig/Makefile
-index 566c3e0ee561f..86c14e6fdcf11 100644
---- a/tools/bootconfig/Makefile
-+++ b/tools/bootconfig/Makefile
-@@ -24,6 +24,7 @@ test: $(ALL_PROGRAMS) test-bootconfig.sh
- 	./test-bootconfig.sh $(OUTPUT)
+v2 => v3:
+ - Add Fixes tag for commit 3304d2b69a36 ("iio: hid-sensor-press: Add timestamp channel")
+ - Fold Acked-by from Srinivas Pandruvada
+ - Rebase onto latest linux-next (no functional change)
+
+v1 => v2:
+ - Use an explicit case 4: with default: return -EINVAL and require
+   raw_len == sizeof(s64) for timestamps, per Jonathan Cameron
+
+ drivers/iio/pressure/hid-sensor-press.c | 20 ++++++++++++++++++--
+ 1 file changed, 18 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/iio/pressure/hid-sensor-press.c b/drivers/iio/pressure/hid-sensor-press.c
+index 8b41e1461993..2df8275e0432 100644
+--- a/drivers/iio/pressure/hid-sensor-press.c
++++ b/drivers/iio/pressure/hid-sensor-press.c
+@@ -8,6 +8,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/module.h>
+ #include <linux/slab.h>
++#include <linux/unaligned.h>
+ #include <linux/hid-sensor-hub.h>
+ #include <linux/iio/iio.h>
+ #include <linux/iio/buffer.h>
+@@ -181,12 +182,27 @@ static int press_capture_sample(struct hid_sensor_hub_device *hsdev,
  
- install: $(ALL_PROGRAMS)
-+	install -d $(DESTDIR)$(bindir)
- 	install $(OUTPUT)bootconfig $(DESTDIR)$(bindir)
- 
- clean:
+ 	switch (usage_id) {
+ 	case HID_USAGE_SENSOR_ATMOSPHERIC_PRESSURE:
+-		press_state->scan.press_data = *(u32 *)raw_data;
++		switch (raw_len) {
++		case 1:
++			press_state->scan.press_data = *(u8 *)raw_data;
++			break;
++		case 2:
++			press_state->scan.press_data = get_unaligned_le16(raw_data);
++			break;
++		case 4:
++			press_state->scan.press_data = get_unaligned_le32(raw_data);
++			break;
++		default:
++			return -EINVAL;
++		}
+ 		ret = 0;
+ 		break;
+ 	case HID_USAGE_SENSOR_TIME_TIMESTAMP:
++		if (raw_len != sizeof(s64))
++			return -EINVAL;
+ 		press_state->timestamp = hid_sensor_convert_timestamp(
+-			&press_state->common_attributes, *(s64 *)raw_data);
++			&press_state->common_attributes,
++			get_unaligned_le64(raw_data));
+ 		break;
+ 	default:
+ 		break;
 -- 
-2.53.0
-
-
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
