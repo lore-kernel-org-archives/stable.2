@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435574;
-	b=xeNRfVvZaCunvZTQJRs2lACN5DYD2q5j/YvuUIPF34925i2GUW9MZTNzJMoVXE2HhwCf
-	 91u7iH7wGyFiT1BrHvtvgii/61unys0QfHwBVsOwI3KyWQLJUNsZQP7e0dt+X44dc0nxW
-	 kBPZQNnwGTXWAH5lW+t4wYjngE9rCKPujQKXCmF0dPhu2XFgPq5PPsNrwBkBcLXiQRE6/
-	 ESEIzdsSk+11b8PHviipxEam72CyFTSbioM1177y+ibrvTGq+XHy7kevfegxKW5ufHL8h
-	 9J0jHRtRa9lXPL/etRD6DEHMb4AQUCWQYlBZ1On/mBwPeD8VHUj2YISxgUFKLyQqiEQ==
+	t=1797435575;
+	b=M/pXo1Xv3QT4hChrB6owDUneGF5EvYNCBu0moGpxpxD9s5jWkXmR45HCk43wS9mINB9T
+	 gMTn4IaW7+mVIL1JxDq3Piaiqx8eKyaJoH1VbJGzRhq5HQ+wbrYpIs9ks787sUkvNaDNU
+	 tzNpk/k2CwcqJ2E2EoDWydmL4I0WZCo27Pbog3Kd/GbBv0t2YufijEw2+89XIP+nQx8e+
+	 MctcCAVr1f/NvvR0Bq5GuL1mrvnq+TKpkjZm3k0dgHfRp67FrkX+8HDvHLUVPiau2dzur
+	 VWJPmXva6y/1rM6R0E+5Dk90KD8uvB6UVV++c9jNVeEwL1Tpv3RFBpjtOpFZ358QIdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435574;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mGHgyskSHgZUy/8M59PySyUmy44ou22Wfq7iYNSDKYw=;
-	b=R7RdFt/m3cmDnu+DW9VwLTH4c2w4mYP4m3Ni93R0LWmBPa8N94GwOV6wMQNYod05JEqY
-	 3NcueiwlJWXwc4+Fz3ZOS9u0B1JVwkTfxbr1etkpLTarfWlogVII0bIpUHAoqkFSbOsHm
-	 mq1CZImsi0DwZF5mfVYuWBrHgJ1w4ZcOaEBiz7rY9AsbkMcc+yJmX9ouaXDgilQOqaDrq
-	 KocFuHr59JBvX9zkAQizNvzj3JOqXxYuuUzZMclwi4AuDe6kj1EVFxi1a06aQ3T6zIwJU
-	 Ko9cICCzOaRrm1qNpTZuy8tywDQXwR3yBjm+KLkohFkGvKa/VBZR9ch+YOe9FC4UOuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435575;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=1YtpOE93FEIgktxrGJhaioSvAm3gPy2gmcINurisskQ=;
+	b=LJ7g73VSW7DYTJXSPMPpWHvUYIjR9nhcHioqJH/oYOUCV4nG+xDfzLcAfmFi5UfL+oqP
+	 MiYZ+50BDPcgeaT1dbinY7Tkq3PC/Dx5Gwl91Rt1U48gANOXW2PAmrBe0dfvujVCA4Qds
+	 JzsYxYgI8idLigNErJ07BDcTsOryOSwYxTVm0KUYJ/QKtWRPJF1KqdHBfXHXFI+t1IoQu
+	 dEOaYl2sDspOLHf+s4Mf7UFE33eFbw8h0WH/otRdBKwqQoxD/sXAiX0LydB7uTfb50OvO
+	 IvaVw1PeGO1rnNP1sUdKb9smZvTX4h340hqBb8fKTtCHOl4bdeg1HduWE39DhTRwLPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M1WO9osm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=E1RTiNud;
+	arc=none smtp.remote-ip=79.135.106.30
+Received: from mail-10630.protonmail.ch (mail-10630.protonmail.ch [79.135.106.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22450606A31D;
-	Wed, 16 Dec 2026 15:39:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FA8606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:39:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4FA8606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=M1WO9osm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 314411F00936;
-	Wed, 16 Dec 2026 15:39:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435573;
-	bh=mGHgyskSHgZUy/8M59PySyUmy44ou22Wfq7iYNSDKYw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=M1WO9osmIRQjzlgDMavn2vdadgilJxFguStBf+8hmwmAMA+mKuXd/wBMFOlhJaZQD
-	 MrHVdujj91cCSFsqMP9AyFjebIPYBZsGuQ5+HNuppwjA5/JClKtOL8Ubnm/B97Du81
-	 xOnmsWawu7U8ACGNrn0tS4JyJqbFfAd5xL5x8wUw=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	stable@kernel.org,
-	co+02480a85e1a0d4f5@bugs.sh,
-	Boyan Liu <yymhvert@gmail.com>
-Subject: [PATCH 7.3 0749/1124] usb: gadget: f_ncm: Fix use-after-free in ncm_wrap_ntb()
-Date: Wed, 16 Dec 2026 15:48:10 +0100
-Message-ID: <20261216145401.552803133@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=E1RTiNud
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797435561; x=1797694761;
+	bh=1YtpOE93FEIgktxrGJhaioSvAm3gPy2gmcINurisskQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=E1RTiNudnqtvIZTC1Fj4ixhipFcbCeB5fujMZCLnZ5kQRNKR3lZjUh9Qxfet6E74U
+	 5egDYSipYgbyZTULzHHZ4k17sudmbhbWX8mtC3Ulp7NAjl+/Z8uwUlTgorAayabtkb
+	 W5mOrLHwMBZJ9dQ7IGHsXnd0BRVVO3xx3PYQNNCrRx54wCsmAmVC+5LeLjnxIg8HzM
+	 3QT1QQVWO8MbP79I1m5ydzQy/kjDaCu7z6aQa5thW+FL4kIBswepKVQ27ZXbsoVlz6
+	 V27O5TZnf7AWn1h30+r1dF1ylSgRpnhHMGVCziBUGEkCxRm8MdmHmCFiYxP9wfufBh
+	 /lWjSKc5JpixQ==
+Date: Wed, 16 Dec 2026 15:39:17 +0000
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, Alex Deucher <alexander.deucher@amd.com>, =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Zaeem Mohamed <zaeem.mohamed@amd.com>, Ovidiu Bunea <ovidiu.bunea@amd.com>, Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>, Duncan Ma <duncan.ma@amd.com>, Alex Hung <alex.hung@amd.com>, Charlene Liu <charlene.liu@amd.com>, Roman Li <Roman.Li@amd.com>
+From: Ali Burak Sert <lckt0@protonmail.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Ali Burak Sert <lckt0@protonmail.com>, stable@vger.kernel.org
+Subject: [PATCH v2 0/3] drm/amd/display: Bound the waits that disable_timeout makes infinite
+Message-ID: <20261216-dmub-bound-waits-v2-0-2dbea3e09f00@protonmail.com>
+Feedback-ID: 43716506:user:proton
+X-Pm-Message-ID: b7f1822be5aa2359874e7ae6486fd19066e0c25a
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,73 +61,95 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+On DCN 3.5, 3.6, 4.2 and 4.2b, debug.disable_timeout is set by default.
+With that flag set, the DMUB waits in dc_dmub_srv.c and the SMU response
+waits in dcn35_smu.c and dcn42_smu.c retry with no upper limit. If the
+firmware never answers, the driver spins forever, often with dmub_lock
+held and interrupts disabled. The timeout and error handling written for
+that case are never reached.
 
-------------------
+I hit this on an ASUS ROG Zephyrus G14 (Radeon 880M, DCN 3.5): the
+machine froze completely four times in ten days. One trace shows
+dc_dmub_srv_wait_for_idle() spinning for over 20 minutes while holding
+the DC lock. Another shows the same wait triggering the NMI hard lockup
+detector, followed by soft lockups on every CPU. Details are in patch 2.
 
-From: Boyan Liu <yymhvert@gmail.com>
+The series keeps the intent of 7c70e60fbf4b ("drm/amd/display: Disable
+DMCUB timeout for DCN35"): a slow DMCUB is still waited for instead of
+the driver carrying on while IPS may be active. It only adds an upper
+bound, so that firmware that has stopped responding is logged and handled
+instead of taking the whole system down.
 
-commit 3146702513069d070a8374e20ee0da3a256da2d0 upstream.
+ - Patch 1 makes the IPS exit path stop treating a failed power-up wait
+   as success. On its own this changes nothing, because the wait cannot
+   fail yet.
+ - Patch 2 bounds the DMUB waits with a 2 second budget per submission.
+ - Patch 3 bounds the dcn35/dcn42 SMU waits the same way as dcn31 and
+   its derivatives.
 
-The err: path of ncm_wrap_ntb() frees ncm->skb_tx_data and
-ncm->skb_tx_ndp but never clears the pointers. The rest of the
-file treats NULL as "no aggregation in progress", and the other
-release site, package_for_tx(), clears them after freeing.
+Changes in v2:
+ - Patch 2: the budget is now shared across a whole submission
+   (queueing and completion in dc_dmub_srv_cmd_run_list(), and all
+   commands in a list) instead of starting again for every wait. Each
+   attempt is clamped to the time left. After a budget has run out,
+   waits make a single attempt until DMCUB responds again, so CPUs
+   queued on dmub_lock do not each spend another full budget with
+   interrupts disabled.
+ - Patch 2: corrected the commit message. The default per-call timeout
+   is 500 ms, not 100 ms, so 2 seconds is four times the default.
+ - New patch 1: dc_dmub_srv_is_hw_pwr_up() can now fail, and the IPS
+   exit path previously ignored that and cleared idle_allowed anyway.
+ - Patch 3: v1 only removed the counter cancellation, which would still
+   have left a 20 second udelay() loop per wait. The waits now use the
+   same 200000-retry (about 2 second) bound as dcn31, dcn314, dcn315 and
+   dcn316. Corrected the commit message, which wrongly said these
+   already used the same bound. Added the missing Fixes: tag for dcn42.
+ - Thanks to the Sashiko review for pointing these out.
 
-When the NTH skb allocation succeeds but the NDP skb allocation
-fails -- both GFP_ATOMIC, so this happens under memory pressure
--- the err: path frees both skbs and leaves stale pointers.
-The next transmit passes the guard on the freed skb_tx_data,
-reads ->len from the freed skb, and package_for_tx() may then
-write the NTB header through the freed skb's ->data:
+Not addressed here: Sashiko also found that IS_SMU_TIMEOUT() in
+dcn42_smu.c checks for 0x0 while the dcn42 wait returns 0xFC on timeout,
+and that the send_msg functions return the stale argument register after
+a post-send timeout. Those bugs are not caused by disable_timeout. I can
+send separate fixes if wanted.
 
-    BUG: KASAN: slab-use-after-free in ncm_wrap_ntb (drivers/usb/gadget/function/f_ncm.c:1044)
-    Read of size 4 at addr ffff888108582930 by task kworker/1:2/1623
-    Call Trace:
-     ncm_wrap_ntb (drivers/usb/gadget/function/f_ncm.c:1044)
-     eth_start_xmit (drivers/usb/gadget/function/u_ether.c:543)
-     __dev_queue_xmit (net/core/dev.c:4884)
-    Freed by task 4999:
-     napi_skb_cache_put (net/core/skbuff.c:1471)	/* deferred dev_kfree_skb_any() from err: */
-     net_tx_action (net/core/dev.c:5854)
-    The buggy address belongs to the object at ffff8881085828c0
-     which belongs to the cache skbuff_head_cache of size 240
+Testing:
+ - Each patch builds on its own against amd-staging-drm-next
+   (e7b61e848) with clang and W=3D1, with no new warnings.
+   checkpatch --strict reports only four alignment checks on function
+   signatures that follow the existing style of dc_dmub_srv.c.
+ - An earlier version of this approach, backported to 7.2, has been in
+   daily use on the affected laptop since September 2026, with no
+   freezes since.
+ - The DMUB hang itself has not recurred since then, so the new error
+   paths have not yet run on real hardware. When DMCUB responds, each
+   wait exits on its first attempt as before.
 
-Clear both pointers after freeing so the next transmit
-re-enters the allocation branch on a clean state instead of
-dereferencing freed skbs.
+v1: https://lore.kernel.org/all/20261216-dmub-bound-waits-v1-0-535d96192bb2=
+@protonmail.com/
 
-Fixes: 6d3865f9d41f ("usb: gadget: NCM: Add transmit multi-frame.")
-Cc: stable@kernel.org
-Reported-by: co+02480a85e1a0d4f5@bugs.sh
-Signed-off-by: Boyan Liu <yymhvert@gmail.com>
-Link: https://patch.msgid.link/20261015024508.3179-1-yymhvert@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
 ---
- drivers/usb/gadget/function/f_ncm.c |    8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Ali Burak Sert (3):
+      drm/amd/display: Don't treat a failed IPS exit as complete
+      drm/amd/display: Bound DMUB waits when disable_timeout is set
+      drm/amd/display: Bound the DCN 3.5 and 4.2 SMU response waits
 
---- a/drivers/usb/gadget/function/f_ncm.c
-+++ b/drivers/usb/gadget/function/f_ncm.c
-@@ -1132,10 +1132,14 @@ err:
- 
- 	if (skb)
- 		dev_kfree_skb_any(skb);
--	if (ncm->skb_tx_data)
-+	if (ncm->skb_tx_data) {
- 		dev_kfree_skb_any(ncm->skb_tx_data);
--	if (ncm->skb_tx_ndp)
-+		ncm->skb_tx_data = NULL;
-+	}
-+	if (ncm->skb_tx_ndp) {
- 		dev_kfree_skb_any(ncm->skb_tx_ndp);
-+		ncm->skb_tx_ndp = NULL;
-+	}
- 
- 	return NULL;
- }
+ .../drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c   |   9 +-
+ .../drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c   |   9 +-
+ drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c       | 195 +++++++++++++++++=
+----
+ drivers/gpu/drm/amd/display/dc/dc_dmub_srv.h       |   1 +
+ 4 files changed, 168 insertions(+), 46 deletions(-)
+---
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+change-id: 20261216-dmub-bound-waits-b0ca7be5270b
+
+Best regards,
+-- =20
+Ali Burak Sert <lckt0@protonmail.com>
+
 
 
