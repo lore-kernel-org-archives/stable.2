@@ -1,112 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415240;
-	b=iKbMOtTYrplZn2TJDqDWsFbud/DSOe4GZYMMmRm+Z9JpDOyznNiJSdl0sa/fHk6cohhX
-	 CG2PCNHnALc/EzylhzH9Zzxu19twZVfh+qVQOOT9i4GpcnNL2/Lk/Id49ybmHy1fG1M8g
-	 0K16hECClIBEbnxx4u5f7SBdk8zG7x19o56UCJHwixFdwpDFg1mmt5q3tKiGPu828wgTL
-	 8AuUNZg4QBjRtf/Ks8l1hKyTgqbi2bJEk0ZFXxrccOzXYRCMoBM8KjivgPOWlP5c7Dky3
-	 3kcMX1kG/cRdoas5b+/QCZ6NWLeJgymjtUaN3wU+trZBPATfC3vy87GNxSduFgq3pzQ==
+	t=1797415324;
+	b=hRmfSYLxjsN45LFwbwz08GhTStIvbZofPsCTsgt3Xb0Ou4D5/IlDfADyHscqXxJYHdSe
+	 LfBHbpAt7k83diUPPKn+okGc5sxu8k2o4tcvkvV9FGGl2LnC383DoArvUMPVwLNFz9a+b
+	 m1gLonq0Fz5BtQEmqf3OMebCKiXCkX01sq8X3oX7zJuwn/x4yBAHgqREa3LWUSSTjpXe4
+	 /cDTqwEiXFOq/2c86CPK8dxskAvcVBr0LoWBtpRriVDh0fIUolQXHU9/fo9t94cwepMyH
+	 m7IT7GHydCugSdTPD/hPjtOENDAMM/6eOrE3tWWZBm2l7xwf2EF5MEKKCyrhy7yDa3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415240;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ANhGxhZv4FLq0F//J9QKhER4R9Dt/lQmDiHfHwVOqBY=;
-	b=KBoJxPZHyI14MtT4yKlZCFRvXfdwEo35IO8OLNEYibikn3vf+SHw7MwCrgPcNSGUsOSE
-	 QENI+eT3EyUFyJzxG4i1FYLFE6CbOREZOAupofvC/mYnuZ6xav9nCgXA1AGROwhJgNaoB
-	 7lURPcad3zN2UhffOn0mXXFcLCi4GyNIiqAq0doWCy2Rw3FWxqckNp3EkOHoN7P/P6OaH
-	 OhdMHRiGdTGrfdz1h86jmqflTKfrVSPwXSUbmYLNA87GrrXBs6pJYIhSyTsWQOCN/aZr0
-	 egmMujN4lJgyoBqUJqTldCqLD46rnRB3wJZHh9cTyhuIkszsBYLJLlQz2TH8h9zEe7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415324;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=629TDcVckIeDDzZbSWnG190huwP/WfvnchOjgJRRLNk=;
+	b=ycWw8kfsSpEljGam5kIqOcbE5LFjmeeWB747yLWbbrQfTMW4rx7HG4kZ8pQA1Vgu2MPD
+	 10y3pZo8iKOpiPYFNxPDPjkO4WY8fS5ZOU0DtUJ2kEJTTtqdqz3v/WKJXHpxl3tv9yGDn
+	 2GfPyW6c7kL04Z8Xah7THfL8YDy3ufW01Y7CDMI8mwdGjvwkSJgKvhis92WuEtmjA0WHY
+	 oYhS6FbaWN62pvMWrmtKfTyI5nl5CnpHjgDhn6mRN1dkKnsVKIRjBPLxL98wKIOnPjOvs
+	 1x2KMm5rDCoE193HJOL52SZjSL4mi51QXBFLYMcdWkM5xZAIhlFTF7B32PebboJguJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eBwK2SUR;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y6xU8ubq;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=pereq.eu;
+	spf=pass smtp.mailfrom=cryspen.com;
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=UO8lGySL;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5601F606A329
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:00:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5601F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9418F606A321
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:02:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9418F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eBwK2SUR;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Y6xU8ubq
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8B50P3436840
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:00:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ANhGxhZv4FLq0F//J9QKhER4R9Dt/lQmDiHfHwVOqBY=; b=eBwK2SURUQe4H+0S
-	cn2vMB42UsDOxWFI9rVqlVpo02VbNtCfSAIgBMxJ0CC5Il4NPmjwujvJ2U8VbY08
-	bba1+fC6jc8tdP29nQUBlJNzT4ANa+PDnbSmj2fdyF/ZZroj7cPWdeYPGY5HvNTy
-	0nkTUWfXQLVrZDfjwh4xz2ycc2nMI4SV8qjOwALe4gjpf4dWfbp8IVYRizFN0f/Y
-	guLhetGnOHGLZWvQKSJoHr5dFx4k8MSPsluis3yVM9Zdt24cT78jN7m+lHjgMGEM
-	BRR6hagfXCo/Zb4s1cFM7xBZvo4syv4EB/ayG+hHKeRZIKIA4vY3tFwTlf5HJuNx
-	p0uuTw==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkgmh2183-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:00:39 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55eafd730b4so3255491cf.3
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:00:38 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=UO8lGySL
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so5265885e9.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:02:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797415238; x=1798020038; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ANhGxhZv4FLq0F//J9QKhER4R9Dt/lQmDiHfHwVOqBY=;
-        b=Y6xU8ubqT9lQNHOY++5Gt7HRoSlYpQmuw4rTWbN7m9LfKBI3SRfTY5i9qoZNH7FwBz
-         6T6DHD1bsJldDMTDYpfmM+1T1tpxwnxQRPuaq5eroFUrS7t6c2JffeMMwuLd2/18ruVe
-         7FGblUM+c+S/EU6VmiMKVVdlFUaMKkckiaRIMmATo83eEVz3RYZxWvgT5rHPDWcReZpZ
-         K9k9xwZJ37Avn4gabpTHGqt+U0hKqhItlBdQ8GF9u7u8awsq9/hXEfWauKc2p9m+V0dJ
-         ge8w90gN2W7abjCfJegMKEM9ZiyWIMp5lP2YSd/jZrrncd8nWa/bjr3pfq1yEL2MSztD
-         dhOw==
+        d=pereq.eu; s=google; t=1797415322; x=1798020122; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=629TDcVckIeDDzZbSWnG190huwP/WfvnchOjgJRRLNk=;
+        b=UO8lGySLguJCCIchYqfJt+ywSz3N0iahdq5iYmh8xAjOINiw7d1D/XEqjMzcng2TqZ
+         GiSu8uWgQ4gg/znbwyXGPP7yab0gHOxZTUVMBYaYH38W3W0h8m3XfwBHP5bqALdaVH96
+         BwRODukvN4XTR0TukspPYOswfPvR06pTyqNbPelDOhH2v4x59wJh+xSKeI1i+2nERnyf
+         PqvPtjxk2vn5NF5Laku/g20B9yMybXQ6rcKacHDj1yECvYiGx+Wl1Dzr/4gD4/x494Vk
+         PjtCn7Gq+GQZHyB5ndxSLPORTUoGFcJl1E5z6hGFmwjYP1xpON06TIYR6PEMseTR9pDV
+         I/7Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797415238; x=1798020038;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ANhGxhZv4FLq0F//J9QKhER4R9Dt/lQmDiHfHwVOqBY=;
-        b=lL04foWCovyhQKojdliQDOKJsYgGPpekAkyl2GhpF8yYBXSkEQAUyojPweTLCWFnyo
-         iS6WxWUHGiVUSpuEBNJ3kDk3gVe0FA8md6HG27pSVp/L5UmnNO5YKAy1M9/k3KidUpbQ
-         ykcArJ6uUcr2duOe23xrXYf1q4qGxdhJADyOdAPQTaEBVWjqhqFUSSgHwfqCuHfgf4hr
-         0qZaQa1IiXJHa3zmgU4/oFLzknjI1qHDn9iuuy82sZwUmgNf6qUT290dueFtdBHYYVpq
-         iygGSnRaG+9PNlenYvNGAPGvHVOkuqCx2yJ/0Y8m7dgx3G+m29iUvnUXAWyFOEP2OB5q
-         eoYA==
-X-Forwarded-Encrypted: i=1; AL+hErF5ezu3V1fy7RwGIyHPWsJ96owAPTVAh4i3TEEPuae884dL7qtbViwZpT1P3BIrr2dGXdXek84=@vger.kernel.org
-X-Gm-Message-State: AB4q+uED2gpstpP0jgzCpiNcABdMM7yfeGesilWRxQWNt9LcqX4c3S9E
-	aFoywSQxxlcfkqs96ZjUIs8E8cx7WmTGLqpraQgsB+0r35Tk/UAwkqa4XhrlNzcHF/Uh5cgzHC9
-	y4BKC+AY6D33GAnH+EU57F/eXs93yXp/NL1DyPdpQDSASBO/RpHU43/nGts4=
-X-Gm-Gg: AZFdTZeWNk+tpNvI+/C3QSf3rsbgftJGypMFKMuLiXtxGkiRJtFZqYD/k7omrKeeo+q
-	67rVE3x2pqid1ka9I7mUOGkes7GqFjYzx9ZXGxuG2fb1Lh9ywmcPo0B5Lo7i9ty9Gzyn9H1RzpO
-	u+3oTpnBpw5sFHChEI3EvzQ5oB60JlfRqfnQzIw43S/pXHAv9erBOKj3pFjkQ1Y/q0p++MfxvgJ
-	qN/Pk3RBZ10veGFg9CUXdqzmIpngp/s48av35GvQVSjuUODBJRy71YsneCEXO/7Z01Y8qgpk+KC
-	89Ktnwct5CjJbKqGXt1tjRehNewqIzloqOfHZRPTuMBYMOKjSEyqe72B42Dp78PTeAtOSp/eqyY
-	QHMDt5WMz5PNZTQMTQvl6Oo0eua04xDSFFpT3xUzjQqIf/Y8tn+3wn779g/3t4lhUpVIS4RvWLS
-	X8FZddlw==
-X-Received: by 2002:a05:622a:4c8a:b0:54d:abe1:b2bb with SMTP id d75a77b69052e-5603de29513mr34330521cf.4.1797415237848;
-        Wed, 16 Dec 2026 02:00:37 -0800 (PST)
-X-Received: by 2002:a05:622a:4c8a:b0:54d:abe1:b2bb with SMTP id d75a77b69052e-5603de29513mr34329771cf.4.1797415237125;
-        Wed, 16 Dec 2026 02:00:37 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9def7e246sm5046791fa.35.2026.12.16.02.00.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 02:00:35 -0800 (PST)
-Message-ID: <74775cd2-27b7-4b3b-9dd8-29fc68911522@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 11:00:33 +0100
+        d=1e100.net; s=20260707; t=1797415322; x=1798020122;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=629TDcVckIeDDzZbSWnG190huwP/WfvnchOjgJRRLNk=;
+        b=FMuscc99H+Jv8J0PUagY6qD5Uz33Kn6ygtapYmj/vTFUCv1oQ+YymVEt17GSIwqU7k
+         XPKCz0gXLrsHm3miSbc5oBr4GB7D7w449s07AqerkcRkIqz7AqhiuVeZfxAQKf28CBpB
+         DYnsTHh6uIzK4u+rOdGsGyEzG9N9Cil/LutA+HnaTGo7xt4Ltli9tIXRVnQvGT7MxsnV
+         MgHKaSoDBGQgkZL0GExlVUswypz5ghqbR+79RijY5+CsvH+3Z3i00JrL+mmnrOfjHefe
+         eRkqyaye9HTRQquvxtbtDp9FGqqo7I4mn5HbNDRprfsyhdjYYSnkTZCzL95v4cr95eTv
+         My8w==
+X-Forwarded-Encrypted: i=1; AL+hErFWssCDCu9s5eKgYF+TL5Dzd/8XZlv6PXfHWlvOJXxlFgS65mxcQSU+V/Pz8sigUkux/YgtO9M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFuurZXBu004GqjEqTMupPbhL2im5c6BPSztBxcohXGithckf4N
+	UQHcJyWNPZ6TYI7CqXeTcoTZiLa7fcNuJGiJeQRxInmCUKyzedh3Bsz6yq72AGhiRwo=
+X-Gm-Gg: AZFdTZdkLRstvcT3UcI4uBgLTIvW65Oj4Y0vYir8vC6D8riDwZOF3s/UG8YW4R0phL0
+	KutJ598dty+Gll6L9u4GCL8iOqWTYJw8LsQ5JhIi1Fd2cjIm5ExUKP9w5ZS2RbyUuStAxdfqNJe
+	UURutVdjtOoQCNGd9glgRSKQPpmQqD89CvcImk6Jov7li+/ASdB0zGW6cj8fYebENlVXWC/bA6J
+	1kDPxzdvXNUeyybyO4Oj5eggEf3gpS4cYtXFkpMV9Dakrc3X1N0OdsV2WHjHCWZebB68HNAr9mV
+	njH7x5RH78g37e4lVnpvVeFX0Ot8hR9CBfvba+HUFlfPK36xaEvawCf24EjahK+8zjSFp8M9pwm
+	AN+f+SzZYKahK/sSTzTEDH3VvLgFHd5fQxko9+LISOJ8RScWnCpT6NXjh0dt5KuOwGACsMi9W1O
+	NcRXuPju5/4WXooCHTvj4rpk8HVt4kHLvKr+jjkeyTXMsrL2ODZdloF4WmgW/QDGyNvnDFiKFsj
+	O67YcYfcKNdOZyilz4E74qkbIdhovf4XrmCM/VfiXRXB7JMUDyBf1NSwS5Izor+RyDvSMUk7GVl
+	UvRwoEslzcggJTdV2cYCItPt8KVwZPVMKtKpdQWeUcVOBd5cUV1levIHZ/t29lU=
+X-Received: by 2002:a05:600d:6504:20b0:4bd:84dc:6b3c with SMTP id 5b1f17b1804b1-4bd92d42d53mr27060465e9.27.1797415320527;
+        Wed, 16 Dec 2026 02:02:00 -0800 (PST)
+Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5bf52882sm4597694f8f.32.2026.12.16.02.01.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 02:02:00 -0800 (PST)
+From: Dan Carpenter <dan@pereq.eu>
+Subject: [PATCH v2 0/4] KVM: arm64: vgic-v2: Don't emulate GICV accesses
+ for a VM without a vgic
+Date: Wed, 16 Dec 2026 13:01:26 +0300
+Message-Id: <20261216-vgic-v2-proxy-v2-0-2f9b7b54a699@pereq.eu>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,87 +92,76 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mmc: sdhci-msm: resume the controller before removing the
- host
-To: arapaille@atlr-engineering.com, Adrian Hunter <adrian.hunter@intel.com>,
-        Ulf Hansson <ulfh@kernel.org>
-Cc: Pramod Gurav <pramod.gurav@linaro.org>, Georgi Djakov
- <djakov@kernel.org>,
-        linux-mmc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        stable@vger.kernel.org
-References: <20261216-sdhci-msm-remove-rpm-v1-1-57d8069574a4@atlr-engineering.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261216-sdhci-msm-remove-rpm-v1-1-57d8069574a4@atlr-engineering.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: UUH62bYAeDTcDFyN8OQyIC_AMpyLHE-Q
-X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b226147 cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=Knk3v0qlAAAA:8 a=VwQbUJbxAAAA:8 a=fd4saZVfZm9wnyv43DEA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22 a=L2g3GqtBoyQv0ocsUjqh:22
-X-Proofpoint-ORIG-GUID: UUH62bYAeDTcDFyN8OQyIC_AMpyLHE-Q
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfX2qNPMyn6y9Bd
- +tYOBioW+AagYH4ckpPJZrEM/7TTD4tXSfKJgxhGwGTtMx093FgfxhS9HXSW/EQknTQWwfxemz9
- 7OBnsHmCWcjtlDTKjaaXLgta+qY4/r8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfX2LsbZQgK1tJ6
- YUtzMSoT9HIKj6BJAJawPJGaqCQSaQGXsantS6+lxquTwMjWmCfs9ln8QMz5YeJSMAqNtjwV/pR
- rw0Bbm7xyO4hMjPyr6XBvIRWK4AGzAirisGTXqNrRzpBiSMat3ZEjObiPQ7C4UF3WGmN072QzrI
- sZTfGdX1iOnhZuCQ3N4P6zaTTbT+bzZ35ZF9Cf5xjlphmr/Dhd7ygBir/sqC5FuX6gHZ+KRANH+
- 4r2ldLc+eAAAdOE95OecHPtcmATJmGDjAdkDw+quYji4G5x4jBjZJbnzj50nPHWw5rau02pn80B
- w4XEMYmV0vwnR8rI+ecE/qT9CZa9sQYUokiurJjLUvQygA+6vToYkUrcsCFKSloOhmZZbQOB9gO
- QWGefX/jPUjVQcC5fboRmdNEXKAdgyYgIq55yWSRlR9CsaEVKZ0p/nK6e+0niLdYqZ6jUo/nRYL
- Ud6vdQLPmvCYyuZKhkg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 suspectscore=0 adultscore=0 priorityscore=1501 phishscore=0
- bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160039
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WOwQ6CMAyGX4X0bA3rVNST72E4wChQD4AbLBDCu
+ 7vhyYOn5mv/fvlXcGyFHdyTFSx7cdJ3AeiQgGmLrmGUKjBQShdF6oS+EYOecLD9vGCVkSZtsjA
+ VhJ/Bci3z7nvmX3ZT+WIzRklMlIVjLG3RmTaufnXxGEOtuLG3y97Kqyj7V8ArVHitsptRda11e
+ n4MbPl95Anybds+47qdNeAAAAA=
+X-Change-ID: 20261214-vgic-v2-proxy-d72323c7d721
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
+ Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+ Steffen Eiden <seiden@linux.ibm.com>, 
+ Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Zenghui Yu <yuzenghui@huawei.com>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ Mark Rutland <mark.rutland@arm.com>
+Cc: Karthik Bhargavan <karthik@pereq.eu>, 
+ =?utf-8?q?Cl=C3=A9ment_Blaudeau?= <clement@cryspen.com>, 
+ linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, 
+ Dan Carpenter <dan@pereq.eu>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-On 12/16/26 7:37 AM, Alexandre Rapaille via B4 Relay wrote:
-> From: Alexandre Rapaille <arapaille@atlr-engineering.com>
-> 
-> The driver core drops its runtime PM reference before ->remove(), so an
-> idle host can be suspended, clocks off, when sdhci_msm_remove() reads
-> SDHCI_INT_STATUS and resets the controller. On msm8974 this unclocked
-> access warm-resets the SoC.
-> 
-> Take the runtime PM reference first.
-> 
-> Fixes: 67e6db113c90 ("mmc: sdhci-msm: Add pm_runtime and system PM support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
-> ---
-> Tested on a Fairphone 2 (msm8974) with next-20261127, whose sdhci-msm.c
-> is identical to next-20261214. The test unbinds and rebinds the driver
-> of the empty, polled SD slot every 0.5 s: without the patch the board
-> reset within 5 s in 3 runs out of 3; with it, 3 runs of 10 minutes
-> (1574 cycles) completed with no reset and no warning.
-> ---
->  drivers/mmc/host/sdhci-msm.c | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
-> 
-> diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
-> index 32b1bcba47d6..58c7aa52165a 100644
-> --- a/drivers/mmc/host/sdhci-msm.c
-> +++ b/drivers/mmc/host/sdhci-msm.c
-> @@ -2925,12 +2925,13 @@ static void sdhci_msm_remove(struct platform_device *pdev)
->  	struct sdhci_host *host = platform_get_drvdata(pdev);
->  	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
->  	struct sdhci_msm_host *msm_host = sdhci_pltfm_priv(pltfm_host);
-> -	int dead = (readl_relaxed(host->ioaddr + SDHCI_INT_STATUS) ==
-> -		    0xffffffff);
-> +	int dead;
->  
-> +	pm_runtime_get_sync(&pdev->dev);
+The vgic-v2-cpuif-proxy code was emulating a VGIC that didn't exist.
 
-This can fail, but if it does we're sort of dead in the water..
-we should at least skip the read if it does
+In my first version, I fixed this by checking that the gicv_model was v2.
+However, the more complete fix is to set the gicv base addresses to
+VGIC_UNDEF_ADDR earlier (instead of leaving them as zero).  That way
+they aren't a valid address when we don't have a GICV.
 
-Konrad
+I'm still sending the original patch as patch 2, because it's the right
+thing to do, but the real fix is in patch 1.
+
+I also added two bonus fixes (patches 2 and 3) for the vgic-v2 proxy.  I
+was planning to send them later, but I realized that if I didn't send
+them now then Sashiko was going to find the bugs and complain at me.
+
+---
+Changes in v2:
+- Add new patches 1, 3 and 4.
+- Link to v1: https://patch.msgid.link/20261214-vgic-v2-proxy-v1-1-8d79c1ff3305@pereq.eu
+
+To: Marc Zyngier <maz@kernel.org>
+To: Oliver Upton <oupton@kernel.org>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+To: Joey Gouly <joey.gouly@arm.com>
+To: Steffen Eiden <seiden@linux.ibm.com>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>
+To: Zenghui Yu <yuzenghui@huawei.com>
+To: Catalin Marinas <catalin.marinas@arm.com>
+To: Will Deacon <will@kernel.org>
+To: Mark Rutland <mark.rutland@arm.com>
+Cc: Karthik Bhargavan <karthik@pereq.eu>
+Cc: Clément Blaudeau <clement@cryspen.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: kvmarm@lists.linux.dev
+Signed-off-by: Dan Carpenter <dan@pereq.eu>
+
+---
+Dan Carpenter (4):
+      KVM: arm64: vgic: Set the GIC addresses to VGIC_ADDR_UNDEF at VM creation
+      KVM: arm64: vgic-v2: Check VGIC model in __vgic_v2_perform_cpuif_access()
+      KVM: arm64: vgic-v2: Fix __is_be() for EL0 accesses
+      KVM: arm64: vgic-v2: Sign extend GICV reads done with LDRSW
+
+ arch/arm64/kvm/hyp/vgic-v2-cpuif-proxy.c | 13 +++++++++++--
+ arch/arm64/kvm/vgic/vgic-init.c          |  2 ++
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261214-vgic-v2-proxy-d72323c7d721
+
+Best regards,
+--  
+Dan Carpenter <dan@pereq.eu>
+
