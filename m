@@ -1,81 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444943;
-	b=ej0eWVi9+IBvoixC2YkyZUzw6ZhUlpVKwNDPUkZD/kASk2XJTPd5ptDMoYcM+yym0Y0n
-	 3ViZqB4TK00Xd8TfDluKUV0C4L6KpvWGsqyti/1WEe0StgM1lT+WK0aqnh1Zojrp9bLTe
-	 QrmHC66cfT5H2dXS1+48GwVdIWvX1r2KyFmLraUY63A70eTqP6vRfci3eMeW4YsACRClH
-	 EahbVZPw4RH8mu5jAkvK2F2RKsbmMmAEkb5b4OP1PQa4fEKNtQUXRLG3o3PaV7/yCUW13
-	 L8LsKB7ayjfIXw2MWEsNQ8FZZzyIyQkSlNMqGkAvTcSpjVkbAuf5q1tp6ccmy0oP7Qg==
+	t=1797444944;
+	b=iGqYj9hLT3Q8zKd4omMLfh+c7rsfZUu2Wja0QJIFEqZvlEOyE108QIBN0MBMjuh2gGb1
+	 W1DdFuOXiNnAxZ+d3dxhBQIPbBrl6DGsYD5qNi0N1PyryxrrerKBtBYtxJUPgDtpUb753
+	 0/Sym+fKQjbcj6LPMS132CitCi/hBWKO/bum3j30yXEMrWB64iZE+1+5xgxMexXX3hIsK
+	 TyYAqYcI1lSB3HqcemJLCNKJ8eydhGZS/9H5C69u22oqIPZJ/iLtc0XIktsFGDPm1b0l5
+	 DMqTD3ZvHgJlSLKY8JXxxf9oeRRGB0qhghCJ5Q1cRhGadJbVjs4golcFTAjGeo1Srmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444943;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=oP4jNOKG16l6SJTVM0gzKjBdZR1Fw8EAN5YNxzk1ELk=;
-	b=KF9+0D1rdXvCdGTLfqVLVbIxyUtBqIvQY7eS5HodZh/6D8v8SgrUUh5rd4+x9ryRMYL/
-	 2TM7FmOe/pKCHYkPx2DOnma/rBDIlUgugbaGWe/MhdrhJexnR+PTdVbA/eIKCRJdcqVAI
-	 dO0YnMhwtGRgqgmfC93PZB/16khQXS7rXWjH3no3qGApa0j35aViO4sFVV7e89CDT178x
-	 wk0BdoxwrCu5bCbjPByxjmHLQvZ0dO/56dCxjMRCDzKm92JB3260Ry3FZBNLcKTWYuak8
-	 SYBtn/n94j3COmAR5SsvpT+OPpkaohNOHj3cF3OdzFdDX/BdNVEx835M3/D0kouTcEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444944;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=1GEp/i2rItRTb5xY3MIVdVsLRHG+QvXrAscvipFxTJM=;
+	b=E/wlKX8KgZ+KY/UDTwqeBbiKQ4Yx0q6PJvsXxDw6Dg6S1EfinWrmB2xk6QHcEMuoB52o
+	 vZCe1duYV2tqa5qxrG7Ds5yQfoN2lVimssUK2jcDIpCWKxSYkDk1/0xWyPqq98af7fNFH
+	 hYXcOXS3MvIjUgI1e0wQa1JI4dHzSKLb+rASSueWmXnTqiovcWu/XdrXk7YtbMGJF2W0z
+	 h78ZAsaSGLx5SLfmriZWngg12wilCJltsDvpoi0IIG7kSh7U7mmNpVpmZ1rkoCVJhVi8V
+	 tYXEtlhmMHHV4/2h4H65ORhui/7pniutYLpEUCth6Y8wm3hwxJ/JGp66lbxlZrOSztA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DmelFire;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SUQVsdrH;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1C8606A320;
-	Wed, 16 Dec 2026 18:15:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E1C8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5A11606A337;
+	Wed, 16 Dec 2026 18:15:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DmelFire
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797444943; x=1828980943;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=oP4jNOKG16l6SJTVM0gzKjBdZR1Fw8EAN5YNxzk1ELk=;
-  b=DmelFire7QeOWhwxkq/6hlQ+Ov37u2deemEQ/S1Nfnqqo27p81bNKbP/
-   avmhdJa3tcvg1MsiCi9WToP9QEO6lb+faaKSerCNSHzl6it+1HXJdoYyB
-   0GbMEVW2cdHBtOR64Hn8agC7VuO+BfnP5Jmfzdj8CpYxZV76hzv00Mgps
-   OVAv5ylJFwuG3XbALkH/gOryilLHeQQTUshQlPo7/CbavqoTjw0ndhE00
-   cXbn399W2cLy665mLlKU38WDxiZt1LG5eovvyetrzqL5eWZCEkNP22ygZ
-   gNkI2xZwTVoxg5b8kLxhVTC/QYIc51VdPltL0j0GWppiWK6mFIwNRE/ji
-   w==;
-X-CSE-ConnectionGUID: r4OndzKgS8CSchDNmmgUwQ==
-X-CSE-MsgGUID: wgrJWiZGTm29sjHbNkBOjw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6453361"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6453361"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:15:42 -0800
-X-CSE-ConnectionGUID: rxanbiJ2RAO42c0vuVHF8w==
-X-CSE-MsgGUID: Ea95+PUYR7mVD25Doqv1iQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17187313"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:15:39 -0800
-Date: Wed, 16 Dec 2026 20:15:37 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org,
-	Michael Hennerich <Michael.Hennerich@analog.com>, linux@analog.com,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Pop Ioan Daniel <pop.ioan-daniel@analog.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] iio: adc: ad7405: fix missing BIT() in
- info_mask_shared_by_all
-Message-ID: <ayLVSaBw5biMV7C6@ashevche-desk.local>
-References: <20261216-iio-fix-ad7405-v1-1-46be84152820@analog.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SUQVsdrH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26CAA1F01568;
+	Wed, 16 Dec 2026 18:15:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797444944;
+	bh=1GEp/i2rItRTb5xY3MIVdVsLRHG+QvXrAscvipFxTJM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SUQVsdrHSO+kaMTG/w6VizE3SrhhPS8KJaw+EMT9gBHobH44IMJydWpUOEEWvzHwM
+	 1PHUm9+94qziPCZ9XZ5aBvO20KXjc1cs+DndLxKpDcFioUc2VnVF+SGK2+G4pg1D5G
+	 RM5E+TTEOAKuFDzUHtiKnnh5ATOlBjCZ/F486UaA=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Felix Hoffmann <f3lix.dev@gmx.de>,
+	Oleksij Rempel <o.rempel@pengutronix.de>,
+	Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH 6.1 285/540] can: j1939: avoid address-claim timer deadlock
+Date: Wed, 16 Dec 2026 15:49:02 +0100
+Message-ID: <20261216145254.068618763@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
+References: <20261216145245.998752809@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,23 +62,137 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261216-iio-fix-ad7405-v1-1-46be84152820@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Wed, Dec 16, 2026 at 02:56:43PM +0000, Nuno Sá wrote:
-> IIO_CHAN_INFO_SAMP_FREQ must be wrapped in BIT() when used in a mask.
-> Instead, plain IIO_CHAN_INFO_SAMP_FREQ was used enabling ABI not really
-> supported by the driver (and not exposing the supported one).
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-Good catch!
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
+------------------
 
--- 
-With Best Regards,
-Andy Shevchenko
+From: Felix Hoffmann <f3lix.dev@gmx.de>
+
+commit 32ef7b4de77b3462b1d784efecd2fcfd79ac9884 upstream.
+
+j1939_ac_process() holds priv->lock while synchronously canceling an
+ECU's address-claim hrtimer. The timer callback takes the same lock. If the
+callback starts on another CPU after the receive path takes the lock, the
+callback waits for priv->lock while hrtimer_cancel() waits for the callback
+to finish. This deadlocks both CPUs and makes the system unresponsive.
+
+Replace the callback's blocking lock acquisition with write_trylock(). If
+the lock is busy, move the expiry forward and restart the timer. This lets
+a concurrent hrtimer_cancel() observe the callback finish and remove the
+requeued timer. Without a cancellation, address mapping is retried shortly.
+
+The failed write trylock does not necessarily mean that the address-claim
+writer owns priv->lock. Receive processing also takes its read side for
+other frames, and an active reader prevents write_trylock() from
+succeeding. Document both the address-claim writer and receive-path readers
+as possible sources of contention.
+
+Name the 1 ms retry interval J1939_ECU_TIMER_RETRY_DELAY_MS instead of
+using a literal in the callback. Track consecutive failures per ECU, reset
+the counter when its timer starts, and emit a warning guarded by
+net_ratelimit() on the fifth retry. Five is a pragmatic threshold for
+detecting unusual delay; it is not specified by J1939.
+
+The timer uses HRTIMER_MODE_REL_SOFT, so its callback runs from
+HRTIMER_SOFTIRQ with bottom halves already disabled. write_trylock() does
+not change bottom-half state and must therefore pair with write_unlock() on
+success. The write_lock_bh()/write_unlock_bh() pair is unnecessary in this
+context.
+
+This patch was created with LLM assistance.
+
+Fixes: 9d71dd0c7009 ("can: add support of SAE J1939 protocol")
+Cc: stable@vger.kernel.org
+Signed-off-by: Felix Hoffmann <f3lix.dev@gmx.de>
+Acked-by: Oleksij Rempel <o.rempel@pengutronix.de>
+Link: https://patch.msgid.link/20260803101503.21023-1-f3lix.dev@gmx.de
+[mkl: convert Assisted-by: tag into prose]
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ net/can/j1939/bus.c        |   34 ++++++++++++++++++++++++++++++++--
+ net/can/j1939/j1939-priv.h |    1 +
+ 2 files changed, 33 insertions(+), 2 deletions(-)
+
+--- a/net/can/j1939/bus.c
++++ b/net/can/j1939/bus.c
+@@ -10,10 +10,19 @@
+  * Since rtnetlink, no real bus is used.
+  */
+ 
++#include <linux/net.h>
++
+ #include <net/sock.h>
+ 
+ #include "j1939-priv.h"
+ 
++#define J1939_ECU_TIMER_RETRY_DELAY_MS 1
++/*
++ * J1939 does not specify a lock-contention retry count. Five retries are a
++ * pragmatic threshold for warning about an unusual address-claim delay.
++ */
++#define J1939_ECU_TIMER_RETRY_WARN 5
++
+ static void __j1939_ecu_release(struct kref *kref)
+ {
+ 	struct j1939_ecu *ecu = container_of(kref, struct j1939_ecu, kref);
+@@ -109,6 +118,8 @@ void j1939_ecu_unmap_all(struct j1939_pr
+ 
+ void j1939_ecu_timer_start(struct j1939_ecu *ecu)
+ {
++	ecu->ac_timer_retries = 0;
++
+ 	/* The ECU is held here and released in the
+ 	 * j1939_ecu_timer_handler() or j1939_ecu_timer_cancel().
+ 	 */
+@@ -131,7 +142,26 @@ static enum hrtimer_restart j1939_ecu_ti
+ 		container_of(hrtimer, struct j1939_ecu, ac_timer);
+ 	struct j1939_priv *priv = ecu->priv;
+ 
+-	write_lock_bh(&priv->lock);
++	/*
++	 * j1939_ac_process() cancels this timer while holding priv->lock.
++	 * Don't block here, otherwise the timer and receive paths can
++	 * deadlock waiting for each other on different CPUs. Retry shortly
++	 * if the lock is held by the address claim writer or by a reader on
++	 * the receive path.
++	 */
++	if (!write_trylock(&priv->lock)) {
++		ecu->ac_timer_retries++;
++		if (ecu->ac_timer_retries == J1939_ECU_TIMER_RETRY_WARN &&
++		    net_ratelimit())
++			netdev_warn(priv->ndev,
++				    "address claim timer retried %u times due to lock contention, name: 0x%016llx\n",
++				    ecu->ac_timer_retries, ecu->name);
++
++		hrtimer_forward_now(hrtimer,
++				    ms_to_ktime(J1939_ECU_TIMER_RETRY_DELAY_MS));
++		return HRTIMER_RESTART;
++	}
++
+ 	/* TODO: can we test if ecu->addr is unicast before starting
+ 	 * the timer?
+ 	 */
+@@ -141,7 +171,7 @@ static enum hrtimer_restart j1939_ecu_ti
+ 	 * j1939_ecu_timer_start().
+ 	 */
+ 	j1939_ecu_put(ecu);
+-	write_unlock_bh(&priv->lock);
++	write_unlock(&priv->lock);
+ 
+ 	return HRTIMER_NORESTART;
+ }
+--- a/net/can/j1939/j1939-priv.h
++++ b/net/can/j1939/j1939-priv.h
+@@ -36,6 +36,7 @@ struct j1939_ecu {
+ 
+ 	/* indicates that this ecu successfully claimed @sa as its address */
+ 	struct hrtimer ac_timer;
++	unsigned int ac_timer_retries;
+ 	struct kref kref;
+ 	struct j1939_priv *priv;
+ 	netdevice_tracker priv_dev_tracker;
 
 
