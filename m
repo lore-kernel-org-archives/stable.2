@@ -1,96 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438464;
-	b=pgmkx2+NCSlk36uLz/q+Olh2HozSYlLxj23n+Qix7saZnkXDTNMX6pM900PhRJsQFn3H
-	 FsOqTkr5bv5lm48yil9eOOa6evqMOPOihBCye7Ppcy59IJ77YjLb+dD8FAlillwFxRdor
-	 5iJKbxecpZ8jBmGnLDJwjB/WL4QNJq7sdkJVd7nfGnQUTb25R+xTHpGeo+ahK42ba+Z1Z
-	 5JombPrr92d3zDzeF+Nj5tdsK2+6YSa52CXF0vWWT+ZK57E8bJu3y/OSfXUDaeVPCzxzs
-	 L8gAeXWVRe1r2sxaeVW7/SSRBfj0VHpkyWR98hXaGaV3NxKdPHlA9UyZHAm3SdL0vlQ==
+	t=1797438466;
+	b=IPGme/52+B+5RdsDywLIqPfgk6zgYeLKvDGDdB1gaqTXqQdfWYOKaVeHpYhoZBTn3Zab
+	 NzPyl8P3vTfAiNO9SXpAaX73PwSG/IH0nxSCOjvFGb58dA2un0mA2e64/4UhBDfWE6R7p
+	 SC5e2A+vpdOtzd1fgvIV4Fb8LNMAKk9yga25x2py0ag9wDJrPRfbX3vkzbAJlbmJqcOLw
+	 zLRBvjfIZbfJ3I4w4or1ctKNa+wB1WZuRSqmqxBMjUWpsgiD0BEIqsf0h7WJJhImgbho7
+	 KbzXTqnfh28wiJvyiQ2wsMe2m5yK7oR0+lUScHKiciOnTcQqpXmhB82bPE+bsY1KHyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438464;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=KLyoLzaEQUWHL7zirYeo28IxjvuLHgnd1+mtMlNwaDU=;
-	b=bzYpE7B7d7o7GVok9u/aPH2SFSZ103zY+sPKvjVXillf83DImSakWTUp3sJyWQfDELFQ
-	 tIjG9/AA6NddUGk/8AccH+tqZ+ajlDpvvb65T2E5IVBzVE7wViT84ILLrXINlDpIdcUM7
-	 s6fN6BI647fdyuaZaDywRo5lkjGoiMJHJvK7rH9Ajf2ftMloHkbeIRPtbK0rRc2LBj+Qm
-	 1th9ABKRZiXnhVMfunYKTMLNDduvuQ9bpDYvDSNxV+KuAyDjdD0ZqcpKVxDmu7PqWD7OC
-	 ETOCF6CfnEk3rlUnjGS5SbN1W0XDZ7ppOQVxCSyYPmUaWY4J1vAdc/a+XflUV42Nfow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438466;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QLnK56JtvrYvZo4drdDwVPrt/wfoTbg59pQ4OS5EQuA=;
+	b=uY4vrhbB3O6kE3IY2wlZQF0vxBUcY+iErsJamq3QLcSTrrT4mGM8pc0SXkExKAz4D2dP
+	 JHUjuN4GzUiT1RhAmeO1Unc5r4iQUnC7mqcRqk6+vL+DLQhNNecmjHHiuoNoY5BQAEH52
+	 sCTFiwgdU0TekPLW2D3y7i+FMhjzX9mkyv6fk5dmPWYhu8gVfuWsnYveXSWyTULBgxlaF
+	 oI16+bx9uxS3w9h7okxOFwKaAaOiYFE5SsKI7p0K8+lUtIhoj0S2N1kRYrhLM2qpOasFW
+	 D4sPspZOc3DtcwOJBt595t9yzeDpVlcVuTG30AlbxOcVHiYiQUc/zDXagcspPrEDutA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=XLDlir00;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GmVO7Mdl;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305AA606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 16:27:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 305AA606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9934606A322;
+	Wed, 16 Dec 2026 16:27:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=XLDlir00
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c94d1ef71fso1148433a12.2
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:27:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797438461; x=1798043261; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KLyoLzaEQUWHL7zirYeo28IxjvuLHgnd1+mtMlNwaDU=;
-        b=XLDlir00XMX4Y09LmTQp9g8WK+Iuji2tDsuaTS7+3QrzafENg0mmQk4yuJp//O5EPe
-         W0cR60MP+m5kCATA8PQL6yiYwWawOlL24f3jBstod7x9P6xWBTioamSmkZsJUZDV1w6K
-         XbNM4bKR+Zt4HmWdVEz9B7BckFRWcVlXeku7WgtqfmBNXtrbPO/4/8UHAteZGlY/tUOj
-         WkFrUyyoMJnSS/sPlQxUsMXRdyjZ8HglAabSNurzWeSl33W5+knDvcQl/mlntuGFWRxI
-         rjdxghIsceGPvUWMYNx1f6P5J0Quv0aXSGF81GW/sQV31NFnQfpK7xVdLcSPjlqO+V7h
-         lw5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797438461; x=1798043261;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KLyoLzaEQUWHL7zirYeo28IxjvuLHgnd1+mtMlNwaDU=;
-        b=U3rVwEHxD2iDXUrggxyQZ3WdIhMw+tziLCSbezgSxdDIZzL/lUj6necztDK2xLSVZ9
-         qID1c6OZoiAwAur/ZfwCDzAFLjCZRAntnHUkJkoeMQb4QH9eHat7bfRz4x9R9kAsVLIX
-         j7JyuHRmWb2qSugXrFKWEy7nf8tyfZkzMX2vE4VPqk2ej0HZ+/yauUPv2NHE6zrQA92z
-         mNdMdBZtHWGxzWJtQ+MaxXiPMBIUh55jXK5znCWMvaMgZq2zcQ+TB6PErlJlpSLgFf2M
-         S1ERkp21nRTQvFoBSqI1hZU1Tv0f6AIHsSLuoZBKGKv+Ip397+nWgS0RxChmKIkljXzd
-         aWvQ==
-X-Forwarded-Encrypted: i=1; AL+hErEZvfYtjNM49xEcfZ+a/Hf0HfBFJfFeCbeAhqtD+HSrhpaGOnffCClPrzwXdAoUgm11yGxShAc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRTLq7HuQrPpJiN/fklH2/MdK1k4DnVi52Mqf0R8ij09J0w1Ve
-	IoAX0AvtmiLzgyjntXpkHjpU8apcrKtjvgpgE3gPBmHHq5Ut5ikjoj73UJDyvpa0p2Q=
-X-Gm-Gg: AZFdTZcwYv2Sgh+HCqDb0S8AVWxLMXEUwVVo/FPKTFc92c3jKYCSlGkwT9MNt01RlVL
-	/a4pDpbGH8aDYfmBxCEj0mZOOTUyC/araqEFp0FEDwemkcR9+Y0GWxSTebsq7P8OxVT8yMjJOlh
-	NEiBuLYlBm6Z9KQQ68s1iCsFg0vVQT3EicsjsM3N/LnmgNRJnwZqQD14TIVJxwQrRB7EQBTTfZC
-	f4tqTnTl1vMD8Hz7h5K/X4zXpqOwJwPm7Rf31WOua/SersUmjkJdP2hJCnEonJ9hSVawjBFKPdG
-	7Cp0BpUvbNQjlmLtfivJJqWNGa+Awjqb6p4aS6swDw58mRGLcX/JbbhU6/oTq19gaag/uRqZy1D
-	L0SgjlzvEz2tgQC2jijspB4g1Cvu9XrCcbY3zyuFbruOUPJLzfpsHxxzOZ/no2iykJ1pmZ7BRy1
-	tHEpw1bpW9paL+47ur9aPi/xAjnUSO7N7hx2LEaKySljclW18C7BrAQ+6OjDD2nE/1UEUqniNXc
-	+lmH6lE50jeS1gOoKjdbrJXDtFoDes/oM0zz2l3tUAQCNKTv4AfrZRm7u2HJPjpfytGa5pNYQIG
-	vv9Vbl/GYyZw3OAYF79hZrGFES+H8cq/3fHo92HXKRYj8vqxMGs3LxmlPspxW8uoyjWb8e2rFfG
-	kTN3bkPUBSz7Dn/2w2mL9X54MqYajwUX3GJ6z
-X-Received: by 2002:a05:6402:46dc:b0:6c6:2dec:7017 with SMTP id 4fb4d7f45d1cf-6c960b5b1a5mr1524818a12.14.1797438461501;
-        Wed, 16 Dec 2026 08:27:41 -0800 (PST)
-Received: from localhost (p200300f65f125a08b6cce7510b401125.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:b6cc:e751:b40:1125])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327cc2sm6342174f8f.37.2026.12.16.08.27.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:27:40 -0800 (PST)
-Date: Wed, 16 Dec 2026 17:27:39 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Thorsten Scherer <t.scherer@eckelmann.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Gavin Schenk <g.schenk@eckelmann.de>, kernel@pengutronix.de, 
-	linux-kernel@vger.kernel.org, Guangshuo Li <lgs201920130244@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH next 1/3] siox: siox_master_register(): fix master memory
- leak on registration failure
-Message-ID: <ayK734_kgokU1XRG@monoceros>
-References: <20261215-b4-siox-fixes-v1-0-dd1090dfb875@pengutronix.de>
- <20261215-b4-siox-fixes-v1-1-dd1090dfb875@pengutronix.de>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GmVO7Mdl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A8D21F00936;
+	Wed, 16 Dec 2026 16:27:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797438466;
+	bh=QLnK56JtvrYvZo4drdDwVPrt/wfoTbg59pQ4OS5EQuA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=GmVO7MdlG1bBM0Y/udLL5DDupZw62xTqJgY/r2cpVootMxip3atpXc2yFwoyq4R6i
+	 Seark8bSuiyHJn2GkTHGDLX0Hbj0pzdqZ2CnItzDQAHXYRbDBSIu70L2JNdJDVE3Gs
+	 eawpF7FnPxRTJS80gzvFNitEBz+p7B71KUO5Xb+s=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Gaurav Suman <gauravsuman007@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 314/986] ASoC: codecs: wcd934x: keep MCLK enabled so init writes reach the codec
+Date: Wed, 16 Dec 2026 15:42:53 +0100
+Message-ID: <20261216145336.867770407@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
+References: <20261216145329.350441726@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,69 +62,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="bdpliu2o7wai3cee"
-Content-Disposition: inline
-In-Reply-To: <20261215-b4-siox-fixes-v1-1-dd1090dfb875@pengutronix.de>
+Content-Transfer-Encoding: 8bit
+
+6.18-stable review patch.  If anyone has any objections, please let me know.
+
+------------------
+
+From: Gaurav Suman <gauravsuman007@gmail.com>
+
+[ Upstream commit 34430741db6b166f5bce6363c93ca6825758db63 ]
+
+On an LG G8x (SM8150, WCD9340 over SLIMbus) the microphones record
+digital silence on roughly half of all boots. Register dumps look
+correct because they are served from the regmap cache, but the
+writes never reached the hardware: the WCD934x digital core ignores
+register writes while its MCLK/sysclk is off.
+
+wcd934x_comp_init() runs with MCLK off unless the SoundWire master
+happened to probe first and enabled the clock through
+wcd934x_swrm_clock(); __wcd934x_cdc_mclk_enable(false) then leaves it
+running because the SWR clock bit is set. Probe ordering is not
+deterministic, which matches the random good and bad boots.
+
+Enable MCLK before wcd934x_comp_init() and leave it enabled, which is
+what the good boots already do. With this change 8 of 8 boots had a
+working microphone (before: about 3 in 5 silent).
+
+Enabling MCLK only around wcd934x_comp_init() (and disabling it
+again afterwards, as wcd934x_enable_efuse_sensing() does) was not
+enough: 2 of 4 boots were silent again, so later writes made while
+the clock is off are lost as well. An alternative would be to mark
+the cache dirty and resync whenever MCLK goes from off to on; this
+patch takes the simpler route at the cost of keeping MCLK running.
+
+The fault was found, the change written and the boot tests run with the
+help of an AI coding assistant (Claude Opus 5.5, Anthropic); I reviewed
+the change and the test results.
+
+Signed-off-by: Gaurav Suman <gauravsuman007@gmail.com>
+Fixes: a61f3b4f476e ("ASoC: wcd934x: add support to wcd9340/wcd9341 codec")
+Link: https://patch.msgid.link/20261109-wcd934x-mclk-v1-1-ab86342e7ead@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ sound/soc/codecs/wcd934x.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/sound/soc/codecs/wcd934x.c b/sound/soc/codecs/wcd934x.c
+index c1a796b0ee309..c867d85354822 100644
+--- a/sound/soc/codecs/wcd934x.c
++++ b/sound/soc/codecs/wcd934x.c
+@@ -3007,6 +3007,12 @@ static int wcd934x_comp_probe(struct snd_soc_component *component)
+ 	/* Default HPH Mode to Class-H Low HiFi */
+ 	wcd->hph_mode = CLS_H_LOHIFI;
+ 
++	/*
++	 * The digital core drops register writes while MCLK is off, but the
++	 * regmap cache still records them. Keep MCLK running so the init
++	 * sequence below and later mixer/DAPM writes actually reach the codec.
++	 */
++	__wcd934x_cdc_mclk_enable(wcd, true);
+ 	wcd934x_comp_init(component);
+ 
+ 	for (i = 0; i < NUM_CODEC_DAIS; i++)
+-- 
+2.53.0
 
 
---bdpliu2o7wai3cee
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH next 1/3] siox: siox_master_register(): fix master memory
- leak on registration failure
-MIME-Version: 1.0
 
-On Tue, Dec 15, 2026 at 05:54:53PM +0100, Marc Kleine-Budde wrote:
-> From: Guangshuo Li <lgs201920130244@gmail.com>
->=20
-> siox_master_register() takes an additional reference on the master
-> device with get_device() so that the SIOX core owns a reference until
-> siox_master_unregister() is called.
->=20
-> If kthread_run() fails, siox_master_register() returns without dropping
-> this reference. Similarly, if device_add() fails, the poll thread is
-> stopped but the reference acquired by siox_master_register() is not
-> released.
->=20
-> For devm-allocated masters, the devres cleanup only drops the original
-> allocation reference. The additional registration reference therefore
-> remains held, preventing siox_master_release() from being called and
-> leaking the siox_master allocation.
->=20
-> Drop the reference acquired by siox_master_register() on both failure
-> paths. On device_add() failure, kthread_stop() first lets the poll thread
-> drop its own reference before the registration reference is released.
->=20
-> The issue was identified by a static analysis tool I developed and
-> confirmed by manual review.
->=20
-> Fixes: 2c12932b8e65 ("siox: Don't pass the reference on a master in siox_=
-master_register()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Guangshuo Li <lgs201920130244@gmail.com>
-> Reviewed-by: Marc Kleine-Budde <mkl@pengutronix.de>
-> Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
-
-Reviewed-by: Uwe Kleine-K=F6nig <u.kleine-koenig@baylibre.com>
-
-Best regards
-Uwe
-
---bdpliu2o7wai3cee
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsiu/gACgkQj4D7WH0S
-/k4R+wf9FcfR8DzdzZe471fs08vnQMVWrlCJUuxpXsBgjkaST9oh6UzZZ+LwqSYY
-PfS/zJ5oqHQLodGxWcfAJQBz7wZQp1ZgGfVgevT9D0xrER9O3wWv3FvBa9WD8gSF
-AQZRVsx6BdvN2cvNwyVI4093WvTH27ejbHm3wnolZqVV2Osf7gHkFphYt9MfGgrs
-ABp8WDQU2XZwYj7PHoC+Unm4ktzIyPkp5M/HwzBIlVFScgpc8919U9UJxc0K8pAB
-Z8XOBVbXsyc/vd18zkKj50FlwDyhCbdApvD2vtaWuLIn25QTj9rW5rbFkw92ota2
-1YNkdpPlOrIE3JgT5fvisnCC2JRpkg==
-=3fzz
------END PGP SIGNATURE-----
-
---bdpliu2o7wai3cee--
