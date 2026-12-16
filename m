@@ -1,58 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797448276;
-	b=CKmxQqDmKT9Iu3KqNJAOTEjIRyXEVspfU9pnej9XKrAQqYNGdC6WUIGWtqTbHUtTuvCC
-	 RoR8oy2YwpAonjJyASABwuWyBs7NxCwOwUVccWK09M1hAldInjjjvnfdvVNWu0npGjcuF
-	 c4od+2s4LT7Q+e4kqBbp3fGrYMX2sa8VMs5vlVWgQXgpncQ0R5o+s2hFueTkd+FbCNoe2
-	 8DgSs2UZxb90nvj+CxRnLkC/C2fS7nJep0cSV7bmcBqLh/dxy6OLKBWEeegUKkDnNBuYe
-	 H++RH/FvIc8PnbzKy/Lwk80GFU3VGdeayun3aIxcKabLt4nUWRBPOSv7qM6ZxGm9rbQ==
+	t=1797448286;
+	b=QgB5SkzZDPQIoNG4y9r02MkUD54MmPjsmKBB58c0tfm66It1LIChvBlLHVeukd5sVSAN
+	 KptvlZzKbb+ZU/Ue/6w/Raim5EuX7xpPG6NVuUPIsDD87ohFICRrnrVrNFdOCiYji+lZI
+	 g+2D5LAo55F+ECzaEJ8Fabxhv441EKE1rxgNvi/pVvVofK5voB1FUsljnmkaM/SFA64TI
+	 Hj3MMI09am5BqvqsxnD+uuQvSPn4zGPVW3TAWUIP+Mgt4htAMnz02gJ8SkKtWY+FPK7Z4
+	 VF3opc3Jv8IZCuwRXb14F9j/sD80bG96a3PQ8GRokZEaAoiI0QoGRLZKd7ZnZrtOq+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448276;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=LmKFwTjQ510aD0LAy0FwV3Cznmyu3q0RPU6R96RALqA=;
-	b=yz596CdNzToBCLULWtlA9Uxagzzs2nbqnjDkScIHh0tNjoy/BOblO/q8ZZwzLcKCHMOi
-	 AJ980Ih3drYTFSDeozkE8G7KbLg+MA1htlnlbJJRTXJfDD85ciIKu/OEy+wtOutP5zNyZ
-	 J5PYKeo869cvJLQURcfCFBD5ELIPrKEh/MObPF2heVehBF3R4y94evW9BnClNqqqUgYJn
-	 imwhDMl6+ZAuYy1hWeUyLKSyHaadJfbMrzQGGTXpApc1REuLew8vquHmk6E0IR8Mu3N/y
-	 YUS5Vu0+bg6RXlxv2oNuJ1LePJoZYqvZrFTCOK7O4+7QL+7VzIBdPAVpX7scH1+h0XA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448286;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WYA3OSJ6YLveMsfrftr6suysjsB+KfLUSRoo6U61yPk=;
+	b=Y592nG/1lqR7lkNLEiM93Rpw8moEDB1pYHJPUEliuuKSjG9CjabpZudemGbrC7Wvf5dK
+	 Wurt3tliYu50LnRz8L0jW9ubPa2LdXlAA5Utr3uAoBOD5aiyssScbaKhM/hARSF8Pwp8s
+	 94k7hQ5uJgaDclocC1lVt3HLz+j5HnGfDswuTSmek2f444JPLznsU+S3jVeOCaR0GUVQZ
+	 lP31rDwzz9u9Lct1iFg3/Asyb+BnOzrB9PBlvEyD/18DP7/EPp7oIpgX/NklST96OuvLP
+	 wxr6CISOYKp4LRKJNUtsQ09Qv4QVqfXXP7xx7nF17IrdiZWunbunLBc/rn8dgfcG+kA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YE6hLWTl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KaMuz2qV;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830BE606A320;
-	Wed, 16 Dec 2026 19:11:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E403C606A321
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 19:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E403C606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YE6hLWTl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB2971F00936;
-	Wed, 16 Dec 2026 19:11:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797448276;
-	bh=LmKFwTjQ510aD0LAy0FwV3Cznmyu3q0RPU6R96RALqA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YE6hLWTlC5V24GrJ3KBM9Fqn+39k7ptVRSlDUud2xP5665iDtCP2I/YN90WeeSDAR
-	 AU9LGxi1MDfSlXNFS06Bl8FVIQyvquaWwLlBVVmYY7ePYfpvmKOz1aVqrmxwCS8/PN
-	 IHKkTwsqaEvO+GoitdrP+ikx3Fm3wfxLqIs1QFamXMi8T7ndMUhvHtnHUhDNHv22ia
-	 NRZwhJyxoBayjTNziB5MwK7nitwXlk8qBWnPGPLaTbSRM35Dymfz8W/rILCwrwkSy/
-	 TuhHesDQ8kjX2OP2Y5Cd2CM5uWGsQc1M1OMeuU61F/reI9GYqKJ7rizXXgw6ktKI3k
-	 YsuItqBEeUH8g==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	Akinobu Mita <akinobu.mita@gmail.com>,
-	dmaengine@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KaMuz2qV
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f037bc348dso17309685ad.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:11:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797448285; x=1798053085; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WYA3OSJ6YLveMsfrftr6suysjsB+KfLUSRoo6U61yPk=;
+        b=KaMuz2qV2tGLiZz8eHcH4v4uwmE0b2/KmHtnsc5cvQC8MdLOTHZuL6Iqx8X+Xp3K4E
+         vx1mTilrgqJ/kopvhx+qNPhhEtEZodjAbrA5xEV3FeWgrGbgDY50j3xzLsGqQUfe8/+b
+         eFJUx2axHP0Ju9M92JjD4M3jJdDoqdYHo2bE4Us/68J5BW0FSfc60VtLEXPRuwiWjYEd
+         GothAYa4vjokJQtFqLv9Y6QyoSgDAQmn7LFaSNvMHChE9wUINriPA6stareQqPi54B/l
+         e6OeUbBfg49j2QI878qGM/DqozXeH3h1PADj1KQtJ2P/RXLi+7Gc8F9zROwDAdzNOc1Y
+         8pEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797448285; x=1798053085;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WYA3OSJ6YLveMsfrftr6suysjsB+KfLUSRoo6U61yPk=;
+        b=JzEzKw+XAGWCreTaY2vnh19I2EgMr+8TcyYomzex5JRUIb+xcR+1RAU18v/p+DyXwV
+         q/VbQl9+KIjjLxvjoZMBDhbhkaL0Fe/apq4f2nC0XhbgQu3BkUJ7V+Esj4e62kxYSufO
+         4slKmCQykIevETOWErQ1YUEvOlagGK97r078endS+nxW7b1t6j+04Bm90cIPrAF/6SVD
+         yxJyEdICuYBqTN9cM+nVwVkP0ArvP3yI9qpDGoYSft2d8lAHI9qrO9X0vj4ijq+RtiBz
+         p0E/8cchCFE+Yl6G1s9yV4pYZZIlTsVsc44laM+Krpf+bZfrxcH/z2RoBtz5cwJ/HNL0
+         qzEw==
+X-Forwarded-Encrypted: i=1; AL+hErFbCBJPf/HfIQSsRAf+76HUbFDTypG8IpRtVL0YidXHC+Y2iz7tmz9c13izsx0BfluXvBb58NI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNjvGIuHZzFUc4bXcX6+FtKMr9gTy0m9pIuAMrJeTIoY4X/1oI
+	GGVAcXIsH53iv7N+rEFedCOhQyPxjCLmmbv/XZKjzPnbvwxpo+H2Xe8=
+X-Gm-Gg: AZFdTZcHhgiIAIQ+XP0e4xewsg+X5I4qSuu5cwT5EXxhnWaRT/8p4VUkyR6tyFhpowG
+	YayP/LLeq5Qz0lekVN/gp+WWOcCKW8RGbpNNmD9NzP2YQe1Cv3uDeYQ63yJz25/xxtHSDmDVhkv
+	dhW92kyuORlBkgeqQn9r6BmWnxYglUvpJjezT8LDfLzkely5CRuvvLbv4fA5HPc93zXFIFYzIRJ
+	cnw+1trJH2+xg/WDfDkwWgAPpbVuhacdVs8YLYuvNZW0rGON4RhkiTJxcYlaVxmoJXIr805I3lJ
+	pV2kMEQ0L8+SnPfNK2jSGppMKi+mZocAOlhhLYpEI0GSXDVoNNMF5loCUKLqhjVJ6USOjAo1MJ4
+	hE/X4V64GOA2Jzm/7378bYCX+PDn8+pqLvsIEEI8/HOSL6MRML/o4jJlPcq30r0TgRrxVqtiuCf
+	n9wb90YacA2/WvhYpU8oUa/9JC7cxgvkzeJFwlZ+v8RT6XsA1speF4SIkTwKFz0Gu8m1TbIDYKk
+	DB2/1QHQmFzz/17ATRl/SGMD3buFJQZADSVVEvo+JCED/n4YTtaqOZJvs8tOJMdcZp74SlQBMUA
+	L0U+2ZGJk+BYzPgKMcJCV3caS5zTiHcPN7Tfi3Sxk8f5954yv4c6r1znl+Y7iyWeeJ1gfwh3QdV
+	cEkfeTwKBWrFjzGU3Yab0L8rgNPlXUwM5/r0=
+X-Received: by 2002:a17:902:f645:b0:2ed:edf:4e7b with SMTP id d9443c01a7336-2f51ff8d21fmr36677525ad.38.1797448285063;
+        Wed, 16 Dec 2026 11:11:25 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e3e88sm55784375ad.9.2026.12.16.11.11.21
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 11:11:24 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Inki Dae <inki.dae@samsung.com>,
+	Seung-Woo Kim <sw0312.kim@samsung.com>,
+	Kyungmin Park <kyungmin.park@samsung.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v4 8/8] dmaengine: dmatest: Avoid unsigned underflow in min_odd()
-Date: Wed, 16 Dec 2026 19:09:11 +0000
-Message-ID: <20261216191002.2963792-9-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216191002.2963792-1-lee@kernel.org>
-References: <20261216191002.2963792-1-lee@kernel.org>
+Subject: [PATCH] drm/exynos: g2d: fix GEM object leak on repeated buffer register
+Date: Thu, 17 Dec 2026 03:11:17 +0800
+Message-ID: <rc-300c-20261202-vc-245-ee4c8ef8d715@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,76 +108,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-min_odd() computes (val % 2 ? val : val - 1) on an unsigned int.  When
-val is 0 (for example, if max_xor or dma_maxpq() is 0), val - 1
-underflows to UINT_MAX, leading to bogus allocations and out-of-bounds
-writes.
+g2d_check_reg_offset() lets a cmdlist set the same buffer register,
+e.g. G2D_PAT_BASE_ADDR, more than once. g2d_map_cmdlist_gem() takes a
+GEM reference for each entry but stores it in buf_info->obj[reg_type],
+so each repeat overwrites the reference stored before it, and
+g2d_unmap_cmdlist_gem() puts only the one stored last. The overwritten
+objects keep their reference and are never freed, even after their
+handles and the DRM file are closed. Any user who can open the render
+node can repeat this with DRM_IOCTL_EXYNOS_G2D_SET_CMDLIST and leak GEM
+buffers without bound. The Sashiko AI review bot reported this leak in
+July 2026, in reply to Pengpeng Hou's patch that bounds cmd_buf_nr by
+MAX_REG_TYPE_NR; that bound alone still accepts repeated entries.
 
-Return 0 directly when val is 0, and abort dmatest_func() with -EINVAL
-and an error log when src->cnt is 0 (before allocating pq_coefs on the
-DMA_PQ path).
+Reject a buffer register that is already set in the same cmdlist,
+before any reference is taken. The kernel appends the only
+G2D_BITBLT_START after all buffer entries, so a repeated buffer
+register has no use. This also limits the buffer entries to
+MAX_REG_TYPE_NR, which keeps buf_info->reg_types[] in bounds.
 
-Fixes: 8be9e32b310c ("dmatest: adjust invalid module parameters for number of source buffers")
-Closes: https://sashiko.dev/#/bug/linux-9e3609e3-36a6-4773-9317-c216e1791213
+Fixes: 9963cb6ef9e6 ("drm/exynos: Deal with g2d buffer info more efficiently")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://lore.kernel.org/all/20260722040832.80135-1-pengpeng@iscas.ac.cn/
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_DRM=y CONFIG_DRM_EXYNOS=y CONFIG_DRM_EXYNOS_G2D=y (object only, no new warnings).
+Not runtime-tested.
+Trigger: any process that can open the Exynos DRM render node (kernel built with CONFIG_DRM_EXYNOS_G2D=y, on a board whose G2D is bound, e.g. Exynos4412) calls DRM_IOCTL_EXYNOS_G2D_SET_CMDLIST with the same buffer register twice, e.g. two G2D_PAT_BASE_ADDR entries.
+Found by our LLM-integrated static analysis tool under development.
 
-v3 => v4:
- - Log an error message, return -EINVAL instead of stale -ENOMEM, and
-   check !src->cnt before allocating pq_coefs on the DMA_PQ path
- - Drop Frank Li's v3 Reviewed-by following the code change
+ drivers/gpu/drm/exynos/exynos_drm_g2d.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-v2 => v3:
- - Rebase onto latest linux-next (no functional change)
-
-v1 => v2:
- - No changes
-
- drivers/dma/dmatest.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/dma/dmatest.c b/drivers/dma/dmatest.c
-index 2ae3469397f3..f66732eba995 100644
---- a/drivers/dma/dmatest.c
-+++ b/drivers/dma/dmatest.c
-@@ -457,6 +457,9 @@ static unsigned int min_odd(unsigned int x, unsigned int y)
+diff --git a/drivers/gpu/drm/exynos/exynos_drm_g2d.c b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
+index 280c1a41342a..df7081597260 100644
+--- a/drivers/gpu/drm/exynos/exynos_drm_g2d.c
++++ b/drivers/gpu/drm/exynos/exynos_drm_g2d.c
+@@ -1026,6 +1026,7 @@ static int g2d_check_reg_offset(struct g2d_data *g2d,
+ 				int nr, bool for_addr)
  {
- 	unsigned int val = min(x, y);
+ 	struct g2d_cmdlist *cmdlist = node->cmdlist;
++	unsigned long buf_mask = 0;
+ 	int reg_offset;
+ 	int index;
+ 	int i;
+@@ -1056,6 +1057,11 @@ static int g2d_check_reg_offset(struct g2d_data *g2d,
  
-+	if (!val)
-+		return 0;
+ 			reg_type = g2d_get_reg_type(g2d, reg_offset);
+ 
++			/* each buffer register can be set only once */
++			if (buf_mask & BIT(reg_type))
++				goto err;
++			buf_mask |= BIT(reg_type);
 +
- 	return val % 2 ? val : val - 1;
- }
- 
-@@ -640,15 +643,24 @@ static int dmatest_func(void *data)
- 		dst->cnt = 2;
- 		align = params->alignment < 0 ? dev->pq_align :
- 						params->alignment;
-+	} else {
-+		goto err_thread_type;
-+	}
- 
-+	if (!src->cnt) {
-+		pr_err("invalid source buffer count\n");
-+		ret = -EINVAL;
-+		goto err_thread_type;
-+	}
-+
-+	if (thread->type == DMA_PQ) {
- 		pq_coefs = kmalloc(params->pq_sources + 1, GFP_KERNEL);
- 		if (!pq_coefs)
- 			goto err_thread_type;
- 
- 		for (i = 0; i < src->cnt; i++)
- 			pq_coefs[i] = 1;
--	} else
--		goto err_thread_type;
-+	}
- 
- 	/* Check if buffer count fits into map count variable (u8) */
- 	if ((src->cnt + dst->cnt) >= 255) {
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+ 			/* check userptr buffer type. */
+ 			if ((cmdlist->data[index] & ~0x7fffffff) >> 31) {
+ 				buf_info->types[reg_type] = BUF_TYPE_USERPTR;
 
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
