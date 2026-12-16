@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425590;
-	b=zM4OLJmuhWml7gl/KT7Gl30sdEgklyBDCVYjIYi0S+Py5ULzyWUK6TB/uGyJpPHJqwCw
-	 blbtJZumCHraza/uZBKAQr3ZRnqUvJiwkwYFmm2+Qwi+lJajI/AIKJFRS/1QAZXPlMHcX
-	 AD4ys2mK13XWIdHHJ8GBh/lRvMcrlUON5xuOKs+Zwns7+TY9J1oqBuUD8BgSXVtQ8/WYA
-	 pP1ENJKfKkF2viSZa2qoImOq/9PqrUmGNvoS+/Y56WFuj057IxiiwBgX33FuALbAr1jwr
-	 9hlQpkswgHmyI0RwjcpFgSH5IxHD3nSyVId35PYtlyVLHK32SqDW2qq5Fu3dms5klcg==
+	t=1797425593;
+	b=Dh6jslhJWggKeX1uugPTcfBHT+IgKyIjU4CNn5cXSVj1sHFZk4hWYvd/m3meVo1jn5gW
+	 iAxyExCD1BeNS+PcubqpyTtg2CCc5tXX8UF1CsVRR/mg1LJfI2D4wcO/p8hJZbdY/mIEJ
+	 +mcz7FOtV0C3Fi4AuUUIHgR+s4bw2rZas4aeMFqMsJhSkbDCDnU8z7BlA9DGfb9k3d0PI
+	 mEepnH56Zcpfw3E5tNVAz6EwkD0cDsOZQbPtL+wox1jFhcxtRv5USblbR0yeAoSBAYyRP
+	 pbwYYAVq3Fxvpy5SPS9jJJ/ie7uap5mgjJ3LM0HL8/u+2bIFma6YkAIe7JLy/AThSdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425590;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425593;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=HFDNZW5e0SgezNXnLWNW3cLgKkIipjTyY8nw2rmraWs=;
-	b=vYgL4YGObil0TJiZAzyls1KnSe5b8/DzAJORs67rbYu999wGLy4HBUe11s9rvYHWV9op
-	 V7jMvnLJgqIIfixHonxjJcxx9ReN2NG+TicRWe/pSGuZFFg/H5TiGSI1LShc3SPk2jamr
-	 ry1YxeVRiNbZBsBCBbhCmKGWzYIrmYHP7ku/v9Du0z90IyqhSjUzfSKU7WH+A5i5UsfS9
-	 7jTp4S2C2vIM3WgzhbhynXxfj2/XKnACnKsd1UDCDJu8I7M9pFqqDKJ2N1ENN+GzuYbs0
-	 fnna+O4YoAa+FsXBjgSqQ0lcXIl/lcEWvCQL3X/tPOOvBpuu/XWN72ZmZ+2FGMG/exw==
+	bh=YZZtr5F66l87WANyDfxcrfufF3baxM5rIXQ6rJyxIAU=;
+	b=EeJx9PTFafXieuo+PqhRhjmKEIEPnGLs/rrEY+L/D0QcdDHlp1w+hbf8/6JBfoxPhA7K
+	 HaLDw1CE53Jfz7cAKTNwgJZQG5Qy51i/KtP8Bi4nvPQFChiv0y/ZlzOzH0OCAPm0ECZqq
+	 3+bNdh2isPQdpSX301RmlDldI3/7lchvJqUUfs65wjtN4xebXtOripqyAzBrONx+CysEm
+	 7e26UzDFqksi5CUQ0IBgOe62cjPz7twh5cdCmenkcqQ9MFlzHRr0S5G3HvYrJQS2q4f0x
+	 XCm3S6SkD5VidhOBmMREUm3uA1Ruk6HJjnqjihO07cY21mVHrIULAKeWuRKiucdJNqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KUWy1Xd0;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kEcVOHBs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38274606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03B1A606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KUWy1Xd0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BA561F00936;
-	Wed, 16 Dec 2026 12:53:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kEcVOHBs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56D1B1F00936;
+	Wed, 16 Dec 2026 12:53:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797425590;
-	bh=HFDNZW5e0SgezNXnLWNW3cLgKkIipjTyY8nw2rmraWs=;
+	s=korg; t=1797425592;
+	bh=YZZtr5F66l87WANyDfxcrfufF3baxM5rIXQ6rJyxIAU=;
 	h=Subject:To:Cc:From:Date;
-	b=KUWy1Xd0kVHkJrzqUZJO3xHRby3CiLSv28AGA2kgc/RNj6i2KnWKnt8spfbtMA6ct
-	 6o7jrUloaYeT7Nr26XMdUVMYRpIImuv46IXm7w2H+awY9w9dbkUmCeTzDKIn2rF8kp
-	 Rp2JXbcL/xhdhEYl3buXgXET5X0k8uYYKdoWD+xQ=
-Subject: FAILED: patch "[PATCH] ksmbd: ignore the allocation size create context on a" failed to apply to 6.6-stable tree
+	b=kEcVOHBs/ZvFxS7plxohJA9Elp4q0RdMcejpSfJFYH+HsPVv84CBuag5ifep0LY98
+	 0x7ely4pIZurZ6gHfLLE6XEfMKhyp/0HSgUwLOOWvJRX1N1RY3ctsiFRfTxIZl2Kcw
+	 MiR3aa0JcCmoKwBgkFrnf/DXJoS9I6xpfzFE8q64=
+Subject: FAILED: patch "[PATCH] ksmbd: ignore the allocation size create context on a" failed to apply to 6.12-stable tree
 To: icb@fastmail.org,linkinjeon@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 16 Dec 2026 11:07:04 +0100
-Message-ID: <2026121604-spinner-vaseline-126e@gregkh>
+Message-ID: <2026121604-dispense-luckily-0277@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x fecd3599f21255553989b4a4303de77ec05ac556
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121604-spinner-vaseline-126e@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121604-dispense-luckily-0277@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
