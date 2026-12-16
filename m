@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426193;
-	b=J3MU2+TzxCY5r9/PA53NHl3APsqfjUPVfQbixNKqgS1mr/ARjUEC62S1TBEiCVhTOLh/
-	 mzMTa/sdEY7WV6LY3xvSOZUhvy8jlDgpWBuHM80BBKHYMZ9jWQAT9WcG6wuGA2ZBgLYVb
-	 AN+7Ey6F3xJsTPZyEPhhhKtszcmSsmVvX0vqOcnkrE1nSY3TTMTpZYPDTzCZMIKjodf4c
-	 pUf1iSUnyIcNseFtm84GdYei0+GFhnD5sjKLSZiQ9xSCZ4+rHG0lHF5ciAky8H2hoytLb
-	 jemH6y5V3Bn3pVczTmJejWRQO6JoqBqHKN8tJ+HaRG9oQ/SwZiwgD6fYUpJYRsamlhA==
+	t=1797426195;
+	b=Z5I+v89zH7cvZtQMGdOINDiIluaiqjtJsR1cb2DLghxpIyQMBD+MACClPEmfieJkKYBT
+	 c1DMXhsOlBzYx6n1cnrnNQl17pr/SLfDcG4VH5Vliu7+wbSyqR8pRV3tzwUnlLskbCjPh
+	 C6PJc+3bzp3ye4ofJF7wMxA+lnbTca+z1FL++B+yI5BkNvzOx6qYMco0rdxuwaaYUZQiQ
+	 QVXfrhpcNZ4MvoweF3DL6aJF/uZ0vHwJuwvjmWfPUh+JX0VtogOCjiV2ydRuPb1+aHlLm
+	 sZl1ZFkuCwWK+Zcry5//M4VFDRa+8mHXNBcUwFWEhtrRT5Y35+pgiB1rmvsTnoV5yIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426193;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426195;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LBVSj8Ox/WrWHYPYDGTRDn/6+CNnNuNVMJqubbboGWk=;
-	b=gSjH22qSCAezQyWzSczxTT9YTpJJz5LeadmVr33QpVzUtE/ny1IDv2ZVG/RxW+0VU6J1
-	 CMNLAt8zfm7ZuVAtXBDPEdEyC69Z48nNB5xT0kTNiAtDnxy99Q59eP0a6J5z7bU48tkfR
-	 wL7XQhvHgqOYc9sqsPDRLwLhYlIxmeQs3E+FJaLorp224bOjiNpicYMmHy9Vyj+SA0ife
-	 CDA9Eyfvxo80ZkdqOLJkSl94bHw5LzvBRNdtKBj3rXeY09Xpy8sIST7HWqxTWql6TqWXn
-	 +Y0gcA/hQqPTVrOYqNe3aCtKH1XR+vA7cHimUPCOg/3V7uZlZQLjz9aKz7uXqgrJ32A==
+	bh=WlHT8yrEmPNQ54X0gTAly77ovtBdx/rFciDsy+Lx6Mg=;
+	b=lHKTb6y+GCFrsK+TQLTuCQ/BgcYZnn15XE+LsvKRHQTdWk8KUxhbMdTJ48Eo5pYRr/3U
+	 L4WFaddlcFiIgY2VUfajKUAfv48f/rVaMIL9nujVu9jtPC5ZpkDMkGi9vbVeTBHWRqVRd
+	 tJYlXEcjSx+1vR6iflHmJFCxYzxFjkYUMqQCUNDHvj8F7JRxHt816ffhr93wJnaxH+YU1
+	 2GhhXOpcfNkATOj9pLL13pWafX+YAU2FfNpk9xFnjljQnpiVyzW5xm8YDrz6ES7XntIMC
+	 LX9UAJIsKNYObL3wwVD2K+gCRlzee6rfXMJ0GLu/jGheiy9d0fOsjevYkIQ4Ec/el7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zlR0yIk6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wvMajz4s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E551B606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:03:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8B2606A321
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:03:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zlR0yIk6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4468A1F00936;
-	Wed, 16 Dec 2026 13:03:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wvMajz4s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E41C1F00936;
+	Wed, 16 Dec 2026 13:03:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797426192;
-	bh=LBVSj8Ox/WrWHYPYDGTRDn/6+CNnNuNVMJqubbboGWk=;
+	s=korg; t=1797426195;
+	bh=WlHT8yrEmPNQ54X0gTAly77ovtBdx/rFciDsy+Lx6Mg=;
 	h=Subject:To:Cc:From:Date;
-	b=zlR0yIk6JDlxhxlhKtudDryOQqURFtyZ/S8ogyjEQsYSj6Y0qE0oQhr/xtDAb3g66
-	 Q4TY7/evvDgvwLgLVNFHWX1yfygTgmFvr+4v81f52VyvGGIwt67l+PC/wS+ZyNAO1W
-	 eeoOjXdojpbZOOLqBIa1VNRf+1/xslgvIYruXCJw=
-Subject: FAILED: patch "[PATCH] mptcp: limit an orphan probing a zero window" failed to apply to 6.1-stable tree
+	b=wvMajz4sQRzBvLIgpZCtSv+x4P2z0xBY3jGTj4jfojwCLpnQ7xcweqrNE9XLxosDe
+	 07d54hO28MrNSc0UNkvbCIYFDsZOQfM08BVG/J+FJooyhLWN3A6wAUdzvjhuC+Ro9v
+	 0LrBn+NaltW8CeFsl8uXLbLRvKkQHAbTCnOVRF6Y=
+Subject: FAILED: patch "[PATCH] mptcp: count orphans as TCP does" failed to apply to 6.12-stable tree
 To: matttbe@kernel.org,martineau@kernel.org,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 13:01:58 +0100
-Message-ID: <2026121658-flaccid-kooky-b8ad@gregkh>
+Date: Wed, 16 Dec 2026 13:02:36 +0100
+Message-ID: <2026121635-aroma-corrosive-4324@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 0d3e282cfc3542f17a6e5dc1726a3ceca358a90e
+git cherry-pick -x 8d0127f2d6f4e1e9c72649e76bde3953516bb163
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121658-flaccid-kooky-b8ad@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121635-aroma-corrosive-4324@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,86 +79,108 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 0d3e282cfc3542f17a6e5dc1726a3ceca358a90e Mon Sep 17 00:00:00 2001
+From 8d0127f2d6f4e1e9c72649e76bde3953516bb163 Mon Sep 17 00:00:00 2001
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 2 Dec 2026 22:29:33 +0100
-Subject: [PATCH] mptcp: limit an orphan probing a zero window
+Date: Wed, 2 Dec 2026 22:29:34 +0100
+Subject: [PATCH] mptcp: count orphans as TCP does
 
-Since the previous commit, an orphan with data to send is kept while
-the peer acks something, at least the window probes: a peer keeping its
-window closed, e.g. not reading, could then keep the orphan forever.
+The MPTCP sockets orphaned by close() were not counted in
+tcp_orphan_count, contrary to TCP: tcp_max_orphans did not limit them,
+and they were not visible in /proc/net/sockstat.
 
-TCP limits this for its orphans: tcp_probe_timer() aborts them instead
-of probing again after the max interval. The subflows of an MPTCP orphan
-are not orphaned: they probe again then, and back off once more, up to
-tcp_retries2. So check if TCP would have aborted them, when the close
-timeout expires. Same with data in flight, when the peer has shrunk its
-window to zero: tcp_retransmit_timer() only aborts orphans then.
+This is all the more needed since commit "mptcp: keep an orphan while it
+can send its data": an orphan can then be kept longer than its close
+timeout, e.g., as Sashiko noticed, by a peer acking the data at the TCP
+level only, without moving the DATA_ACK.
 
-Two corner cases needing non-default settings are not covered, which is
-fine: an idle subflow refreshed by keepalives still keeps the orphan
-when the stale detection is disabled, and tcp_orphan_retries is ignored.
+Count them, and as TCP does, reset an orphan when there are too many
+orphans, or when TCP uses too much memory: at close(), and when its
+close timeout expires while it is kept to send its data. This is similar
+to what tcp_out_of_resources() does from the TCP timers, without the
+stricter limit for the stalled orphans. These resets are counted in
+TCPAbortOnMemory, not in a new MPTCP counter: the MPTCP orphans now
+share the TCP orphan count and limits.
 
-This was found by an AI code review agent, while reviewing the previous
-commit. With its reproducer and a long pause, the orphan was kept until
-the end of the pause. It is now reset as TCP does, respecting
-tcp_retries2.
-
-Note for the backports: this patch is needed with the previous one, and
-before v6.15, tcp_rto_max() can be replaced by TCP_RTO_MAX.
+This has been found by a review agent, and validated with a script
+closing 8 connections whose peer doesn't read, with tcp_max_orphans set
+to 4: the MPTCP orphans were all kept, without being counted, while
+other orphans were reset. Now, only 5 or 6 are kept, vs 4 or 5 with TCP,
+which also checks the limit from the timers of its orphans.
 
 Fixes: e16163b6e2b7 ("mptcp: refactor shutdown and close")
 Cc: stable@vger.kernel.org
 Reviewed-by: Mat Martineau <martineau@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-3-9f03efcb1a17@kernel.org
+Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-4-9f03efcb1a17@kernel.org
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 
 diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 82a0cbe38192..96b3baef341f 100644
+index 96b3baef341f..fc8aad7e2fde 100644
 --- a/net/mptcp/protocol.c
 +++ b/net/mptcp/protocol.c
-@@ -2814,6 +2814,32 @@ static bool mptcp_close_tout_expired(const struct sock *sk)
- 		  inet_csk(sk)->icsk_mtup.probe_timestamp + mptcp_close_timeout(sk));
+@@ -2840,6 +2840,16 @@ static bool mptcp_subflow_probe_timed_out(struct sock *ssk)
+ 	return ret;
  }
  
-+/* Would TCP abort this subflow if it were an orphan probing a zero window? */
-+static bool mptcp_subflow_probe_timed_out(struct sock *ssk)
++/* As TCP orphans: limited in number and memory */
++static bool mptcp_orphan_oom(struct sock *sk)
 +{
-+	u8 retries2 = READ_ONCE(sock_net(ssk)->ipv4.sysctl_tcp_retries2);
-+	struct inet_connection_sock *icsk = inet_csk(ssk);
-+	const struct tcp_sock *tp = tcp_sk(ssk);
-+	unsigned long limit;
-+	bool slow, ret;
-+	u64 when;
++	if (!tcp_check_oom(sk, 0))
++		return false;
 +
-+	slow = lock_sock_fast_nested(ssk);
-+	limit = tcp_rto_max(ssk);
-+	if (tp->packets_out) {
-+		ret = !tp->snd_wnd && icsk->icsk_rto >= limit;
-+	} else {
-+		if (icsk->icsk_backoff < retries2)
-+			limit *= 2;
-+		/* a shift of 32 already exceeds the limit */
-+		when = (u64)icsk->icsk_rto << min_t(u8, icsk->icsk_backoff, 32);
-+		ret = tcp_send_head(ssk) && when >= limit;
-+	}
-+	unlock_sock_fast(ssk, slow);
-+
-+	return ret;
++	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPABORTONMEMORY);
++	return true;
 +}
 +
  /* Before its DATA_FIN, keep an orphan while a subflow can send its data */
  static bool mptcp_orphan_keep(struct sock *sk)
  {
-@@ -2829,7 +2855,8 @@ static bool mptcp_orphan_keep(struct sock *sk)
- 		/* a live peer acks at least the probes, every TCP_RTO_MAX */
- 		if (__mptcp_subflow_active(subflow) &&
+@@ -2857,7 +2867,7 @@ static bool mptcp_orphan_keep(struct sock *sk)
  		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
--		    2 * TCP_RTO_MAX)
-+		    2 * TCP_RTO_MAX &&
-+		    !mptcp_subflow_probe_timed_out(ssk))
- 			return true;
+ 		    2 * TCP_RTO_MAX &&
+ 		    !mptcp_subflow_probe_timed_out(ssk))
+-			return true;
++			return !mptcp_orphan_oom(sk);
  	}
  
+ 	return false;
+@@ -3490,6 +3500,9 @@ static void __mptcp_destroy_sock(struct sock *sk)
+ 	sk_stream_kill_queues(sk);
+ 	xfrm_sk_free_policy(sk);
+ 
++	if (test_and_clear_bit(MPTCP_ORPHAN_COUNTED, &msk->flags))
++		tcp_orphan_count_dec();
++
+ 	sock_put(sk);
+ }
+ 
+@@ -3579,8 +3592,15 @@ bool __mptcp_close(struct sock *sk, long timeout)
+ 	/* all the subflows are closed, only timeout can change the msk
+ 	 * state, let's not keep resources busy for no reasons
+ 	 */
+-	if (subflows_alive == 0)
++	if (subflows_alive == 0) {
+ 		mptcp_set_state(sk, TCP_CLOSE);
++	} else if (sk->sk_state != TCP_CLOSE) {
++		/* as TCP orphans: counted, and limited */
++		tcp_orphan_count_inc();
++		set_bit(MPTCP_ORPHAN_COUNTED, &msk->flags);
++		if (mptcp_orphan_oom(sk))
++			mptcp_do_fastclose(sk);
++	}
+ 
+ 	sock_hold(sk);
+ 	pr_debug("msk=%p state=%d\n", sk, sk->sk_state);
+diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+index 7644651f01a8..05bf9c3f11b4 100644
+--- a/net/mptcp/protocol.h
++++ b/net/mptcp/protocol.h
+@@ -117,6 +117,7 @@
+ #define MPTCP_FALLBACK_DONE	2
+ #define MPTCP_WORK_CLOSE_SUBFLOW 3
+ #define MPTCP_RTX_ENABLED	4
++#define MPTCP_ORPHAN_COUNTED	5
+ 
+ /* MPTCP socket release cb flags */
+ #define MPTCP_PUSH_PENDING	1
 
