@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439068;
-	b=qw6Jlm6ZPfJdn3ME5ELhA4KUl9P+aTVh0BRhlPaVF7lAm3o/yQ0lSh+ZFC8/HI+CtHLX
-	 Puxh33rvAlQY7Y8k7sX+TVp2RQ3wsSCNlZFfiyHc6eighvh2hP4jmIEN17ibCGKlTdFnG
-	 kS/1YdRrQmiZeI0EZAKZyl5xVvcksJtxXCOh7Buhlmxjrnum+wYW5ws7bz02EJ/m2R8/X
-	 XBHP2c+qWRjJ9h0TJC+H5I9Y8gQwyVbTaFEjUTVfQy0d/+TS3K1OQTF8yQDJlxtiGUojI
-	 272hFbMd0tS4ltGANC/l88QmgLg2IT9svwZBuQUcxWOzqRUcqY8O1/ABTIXuJJoelUQ==
+	t=1797439071;
+	b=fUQlSjJ/0zKToWpw7Tv7QSNmstBwoPcFS3vNnoZ3jjMJvo8ncYb6mrNOnEYM+RFU1KyL
+	 kbVsUavg9eQxHyvljuts22EOBRsiYiw5VWf/UECNjSyjDc2xvlLwZ6zvDajE4B9sGCX1w
+	 YR3le5bka8Z6+TdZOJbKzGN0LXZGWwrRiRY6Y0bGHoX83YJWe2hrfvsQTHd97DY5GxRjV
+	 zwGZ//wsQ1xYwrrAq6vDti1fMGmAMDDjkyJRCKMm3YTMm/sYC9XrH3qrDaDLHXAhrkIu+
+	 bnc1VyZ202phGcbc4azhF0cdVOqnJfovp/9V2YYa6CH9S4PUmr9lHQUnnyIY4z9wLBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439068;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=8PQkI34rxjkFGa8mp6gw9aw9HsAYiR94Ejy0szCBh2w=;
-	b=xjl2gQSrAy49fGo2zUwryUDVOwyhP6bCxnWCJw+gLdb+9sF2kQ5+yKaWGq0Z/eUAsARc
-	 iObWS+rTR/DzskntYzJQSgwa1wsqTXY6aOoGB2c4sTTpylkLJ8791zh5FHkMSSWgAbTkN
-	 O+HpalROo+hz2/r8GKboH3u9wyiSu3pdnrGnoYH1j3Yf/P1MTl7uZgm0jAyjzUe+GObeR
-	 AFjTiwv0ATNAKDf6fjzgJiyyugFPIUKqPXerTXlYrRj3vYIo2I0wvGDnW7LquxIy3rl2L
-	 2Mjw5BhEjK4/5Lyp1fXolB6d/zbOMo+Nr/8goM4FlURcB9WBd9MeLHXwDSbA2E7DM5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439071;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AO37SLDjM51LxaTIDrNNd9Rj5Mubm39sA8rXC0cMFZg=;
+	b=os2Gdz3dqVeVCEitEpf5mEV08TQ4HUiGT9U6IP/JSGEjGkkAfgmbtr1jytOfMI3hhn2f
+	 wNy4eWN4ygf2KRD4djMVB0aC8iWckLASok0GpDGbK5HQj4cHWi8L8M9m/E1N1zOZyZjHi
+	 W3TQqrS+S5EfDiHVG5oC01vUavmDhCnAeXu+ke8TQ5ro+U0dZOCyAibknLFDLXJlaTqqn
+	 bRwgwkqkMbWzeLORFP/O6raGxx6ItfwGtlSEo0M5+ggjnVt8qPoZZ3B63Y0iJyMXpGsn7
+	 hGnSoSCINYUBopc+NY/h99bRY2hDhbMfqi4Fa5qC5WZb3EkVEMGw6g6F3JvqeYPsL+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCXisiCn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SxRFtMXE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DA8606A326
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 16:37:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 072E4606A321;
+	Wed, 16 Dec 2026 16:37:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCXisiCn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1CB11F01562
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 16:37:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797439067;
-	bh=8PQkI34rxjkFGa8mp6gw9aw9HsAYiR94Ejy0szCBh2w=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=gCXisiCnDl+k/zAS0d0KahzFd4fiT1mpoXoamG893XVTz1Z7DGKXgnaXoVqs6HbVL
-	 FDfE02yQkkXvQqZT1V8a7tqsjtr6hzJgvT2JYFKOfMb+qaRPW1yaJnct+ytXCBrSXb
-	 INMjVgl5KjPViBxbRkeSVHV9X8jXxAIjytpQ5MOXXH/jCfwTgxMX+vCg2XBGbjQg8w
-	 ORWWoL8FZAaMZBoiI5fCFSyUYRMiF2yMx7k1S4FnPOZvT6aqc17tDE2EVXA363PlXZ
-	 Sh/Z1oKufUWhmTS924xbad0CaIq9X4j729h/y4JL/hjqnkCFPV722StQKn189bkdsk
-	 CS5pdP5so5lpg==
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c50aaad19fbso267039666b.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:37:47 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGlUqH3H+JYmpaZV2Bgq1zLb56FPHeHTBP5FFwR8lACG5CimBvFIbwHbF8XyKm7RtQfa3bCEIw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQTepS23j+Za27wCSbJzAv+Mtf8W2qEQpHdeV9IOCfShY39y2K
-	H008/AehEQ6CHgkRSgS8RaWIUWQ1Eiw0RwTrz3XzQ2FSeFKuAbxpN1Q6Y/e5DKczqeelOt82hd1
-	q4eOnR7/tYwyKhsc6/GHedgUIxUobZ+E=
-X-Received: by 2002:a17:907:2d9e:b0:c56:9055:25d7 with SMTP id
- a640c23a62f3a-c56905527b4mr74736166b.15.1797439066775; Wed, 16 Dec 2026
- 08:37:46 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SxRFtMXE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 045301F00936;
+	Wed, 16 Dec 2026 16:37:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797439070;
+	bh=AO37SLDjM51LxaTIDrNNd9Rj5Mubm39sA8rXC0cMFZg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SxRFtMXEJ5d6g5Y0RIGcfJMHW+JQcpddUtaLxw0jZvc1A3U4Ufyc9zQX6hmRa9KYR
+	 bXHvhfVY1Alc/6pDZWjant05pxk2MSvhdmWphYtWUnQHQwC3OmbacqzjShaaWyFwSv
+	 /tjTc5h7VtrnZNpe79Uo15/2swNy0b1QSBtwuSpo=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Krzysztof Karas <krzysztof.karas@intel.com>,
+	Andi Shyti <andi.shyti@linux.intel.com>,
+	Sebastian Brzezinka <sebastian.brzezinka@intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Subject: [PATCH 6.18 568/986] drm/i915/gem: Free sg table on failure to acquire second folio
+Date: Wed, 16 Dec 2026 15:47:07 +0100
+Message-ID: <20261216145342.532091631@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
+References: <20261216145329.350441726@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,77 +63,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216154455.2928575-1-shakeel.butt@linux.dev>
-In-Reply-To: <20261216154455.2928575-1-shakeel.butt@linux.dev>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 16 Dec 2026 08:37:33 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zM2iA0x8yHbpW+3=6bO0=E0QQ_Ka2n+uDUU-w68db1hhw@mail.gmail.com>
-X-Gm-Features: Aa3M54q6ozjYwSb4dQpgVkC4w1Z27lq5VAQG9wex1u1oTI_sWi9KSeZGnPZLTwc
-Message-ID: <CAO9r8zM2iA0x8yHbpW+3=6bO0=E0QQ_Ka2n+uDUU-w68db1hhw@mail.gmail.com>
-Subject: Re: [PATCH] mm: don't disable IRQs for swap cache removal in __remove_mapping()
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>, 
-	cgroups@vger.kernel.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Meta kernel team <kernel-team@meta.com>, 
-	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, 
-	Masaharu Noguchi <nogunix@gmail.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 7:45=E2=80=AFAM Shakeel Butt <shakeel.butt@linux.de=
-v> wrote:
->
-> syzbot reported a lockdep warning in __zswap_pool_empty(). With IRQs
-> disabled, __remove_mapping() can free swap entries through
-> __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
-> zswap_invalidate(). When that drops the last reference to an old zswap
-> pool, __zswap_pool_empty() calls xa_erase_bh(), and spin_unlock_bh()
-> warns because IRQs are disabled.
->
-> __remove_mapping() takes the swap cluster lock with IRQs disabled when
-> it removes a swap cache folio. The lock itself doesn't need this, as it
-> is never taken from IRQ context. The only reason is __memcg1_swapout(),
-> which requires its caller to disable IRQs.
->
-> Only one part of __memcg1_swapout() needs IRQs disabled: the update of
-> the cgroup v1 per-CPU event counters in memcg1_charge_statistics() and
-> memcg1_check_events(). They use non-atomic __this_cpu_*() operations,
-> and the uncharge path can update the same counters from IRQ context.
-> The rest of the function is safe with IRQs enabled.
->
-> So disable IRQs around these updates inside __memcg1_swapout(), as
-> memcg1_commit_charge() and memcg1_uncharge_batch() already do. This
-> replaces preempt_disable_nested(), which was needed only on PREEMPT_RT
-> where spin_lock_irq() does not disable IRQs, and
-> VM_WARN_ON_IRQS_ENABLED(), which checked the caller.
->
-> Then take the swap cluster lock in __remove_mapping() without disabling
-> IRQs, and drop the IRQ requirement from the comments of
-> __memcg1_swapout() and __swap_cache_del_folio(). Nothing else under the
-> lock needs IRQs disabled. workingset_eviction() only does atomic
-> updates, the swap cache stats use the IRQ-safe helpers, and
-> swap_cache_del_folio() already calls __swap_cache_del_folio() with IRQs
-> enabled. Reclaim now removes a swap cache folio with IRQs enabled,
-> apart from the cgroup v1 event counter update.
->
-> VM_WARN_ON_IRQS_ENABLED() has no users left. Remove it, together with
-> CONFIG_DEBUG_VM_IRQSOFF, which only existed to enable it.
->
-> Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize=
- layer")
-> Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D8c0d16449ca24f4c9d82
-> Suggested-by: Yosry Ahmed <yosry@kernel.org>
-> Tested-by: Masaharu Noguchi <nogunix@gmail.com>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-LGTM, thanks:
+------------------
 
-Reviewed-by: Yosry Ahmed <yosry@kernel.org>
+From: Krzysztof Karas <krzysztof.karas@intel.com>
 
-Aside: I also wonder if shmem_replace_folio() should be disabling IRQs
-while locking the swap cluster.
+commit 4d6c459103197d6a7fe77919b11cf2c682fdc0ed upstream.
+
+We should release folios if the first entry was populated, but
+loop failed before sg advanced (st->nents == 1 && sg == st->sgl).
+
+Fixes: 957ad9a02be6 ("drm/i915/gem: Avoid iterating an empty list")
+Cc: stable@vger.kernel.org
+Signed-off-by: Krzysztof Karas <krzysztof.karas@intel.com>
+Reviewed-by: Andi Shyti <andi.shyti@linux.intel.com>
+Reviewed-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
+Signed-off-by: Andi Shyti <andi.shyti@linux.intel.com>
+Link: https://patch.msgid.link/20261109113758.1491891-4-krzysztof.karas@intel.com
+(cherry picked from commit fafc6928a0626d637a2ff8f055c88534236838c5)
+Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ drivers/gpu/drm/i915/gem/i915_gem_shmem.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+--- a/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
++++ b/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
+@@ -186,7 +186,7 @@ int shmem_sg_alloc_table(struct drm_i915
+ 	return 0;
+ err_sg:
+ 	sg_mark_end(sg);
+-	if (sg != st->sgl) {
++	if (st->nents) {
+ 		shmem_sg_free_table(st, mapping, false, false);
+ 	} else {
+ 		mapping_clear_unevictable(mapping);
+
+
