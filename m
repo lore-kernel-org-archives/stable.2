@@ -1,94 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454455;
-	b=I74iB4AYO9kbQPU2qLppJErQug0ZuYWuHNjbSnjI1Kd4ce18k+ujjaZdfEE5gLh44R7Q
-	 UrSbwNyDQb/rr6JQT0r5A3gvESMwO3bNZkjrVxfX4OEXL5dw59GyTlvcFhcEZnkve6fe6
-	 T0tprsoitXFCYOTDQ82ivJwkusS9jCAbexaMMqhEjy6wKZmEFpEc6Htvia7YT/q/OfK+c
-	 JhvWGJjmIF3wMAamexL9pX25DOklDGHmeRCLWTMfrRYdjXh21Bw8omPpHlWp9nMUAOPua
-	 RfDu1qoTeUy/qxIjgThDFw4qIGAfrjTBGc64HOEsvCk04rSYDGr1izpg75H7S8bvzCA==
+	t=1797454574;
+	b=Ca+Vy7f4yvhwhQl3FzUuuVefiHqDHMsjQDaRChTS+qcOSQ1+xLYwNxXZYxD/obW7HyRV
+	 hwLcx8F8OZv4kiR4RRXXTt7xMw2LdmybBqShrqtbntUgF2asq5hDxt2CAhPbU88Pfq1c3
+	 2G7jw1V1cd9kkSIv91Uzb42XHKi5V2qwUBL5ZGkfXZdVNNdOH/Ze+p4NLkidZuygEEiN8
+	 JwYfiBF6K+Cm69UmaqDpQrn8HgSBBDC16WDmBXDNilwp6VNVO7H3P0oivJOAbFFbTLqIw
+	 FrwZKHVAymmLjBRM4fGJ55CiL9V3eIk6cUPQp8z6D6GmE6boTaP5IIX2b093d4a1y1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454455;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454574;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=gqBe0d/0r+bdMH+qUZwCsfUNPVDnFcz3Ycvs2s7Zf8Q=;
-	b=mKTElXDCT+6nQKEHnepesDcrMnXgmzLDr/NaoC5XeVuC+vjODRBSKRcXscSjAY8B1Yq9
-	 wJMjPiJ/HFi/Zz04dmabVw0tx9ZaIoXw5BO7L6cwSfExh8LlB2auvwj3cNl/646wOgDxU
-	 Q1X2f0c0aCL96dc7Dp+juN++TbXDEGsrd01TndXPPiEcZxbf4h4lMWq2WNGVbnu6Y8wJh
-	 BfL1wcc3Pa8EjVgrbfhsQ6YV2YezLVigBk+YoJ5gO/qKSZCEzH16ppFkhXLTe26CVthfO
-	 WxUQYyfogFeVHRACm2iSkO67kDfJi4jfKWKKjckvRAW5y4iq5bIQMWJfLDlasXbfXxQ==
+	bh=Qss206RU7iU49ZnC1FGbiXRKDhyKK9MWguRBfu6RmqQ=;
+	b=Zi2L3VrTQkj53Lc7QzhfUrc8eJOP/rRvRNgVR9xMvpspSw3xwIJdgWuaIs0Vq7k7X4hF
+	 1V+k0gb71dHFITkCcjcPSRuKzb6XwEXn1Pdzll4jeMidwKODSSY/bzHXFE3OoX5DeN7++
+	 W1ey/rb0sDFp4wPm88epVj8YzYhsiwm6WmC5WsBInXKE6himlTQjS2od776r8gxr2tcIt
+	 zPDywG8G4cHw6XI2uthBac1GG5TdUiR+AHVqY76YXtVMFI6hpET+y8CzR8DwbxmBjV+pC
+	 +/XLtpdGi9l4tVW2RuT8RJcfPjKpz8jjhuN4pYmBBC80ns727UdBdL809dDnnQQzrew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6EEvOzY;
-	arc=none smtp.remote-ip=209.85.222.182
-Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=e+cHgLuR;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73477606A6A4
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:54:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73477606A6A4
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C05B606A33B;
+	Wed, 16 Dec 2026 20:56:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C05B606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6EEvOzY
-Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94c9138f7edso9152885a.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:54:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797454450; x=1798059250; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gqBe0d/0r+bdMH+qUZwCsfUNPVDnFcz3Ycvs2s7Zf8Q=;
-        b=K6EEvOzYcUlFI/jknUBeCQah4rB1c/A1iJuG3zjwFjxx4K8/Flcs3nqJqhC+S+XWL2
-         WWZvaA7Y40XDJ6VbaY2fbY3A1vo4yU0OJizuehK8m/bJAFD4cWhi+V+G6yVmcTxQt1PA
-         LfIKoqOsRwPJoVfj67k6uy6tCJl7i1OUYgxfYAIAgYWBC0hehLPeDLeCyHHl8G9Qygjn
-         M0rG8c/wkY8MASSdHq2/p/6ctT90hGQs2u4p2D1P7JxKzHlv+/QcLxIkzcj/DZaZdK42
-         n0UQ6iXI8wUGoVKSUldFJKLy4x9UcTh0se5wvWXlga2givWQ/b6+/mCwF20cK395Vecp
-         WJ6A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797454450; x=1798059250;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gqBe0d/0r+bdMH+qUZwCsfUNPVDnFcz3Ycvs2s7Zf8Q=;
-        b=y9vipDI1lCxN4B6vKXoMl0q0GNQXzZ9zJYNTzj717DMmn7ZoIyhocPoF7JJZz0mF7u
-         M09NJKTNdFvz74vO3C1rFRr8D/OwJd+Yv0mi2wckTc3cetNHFXZqidUHh7C8nacwyiZL
-         rJrzeRgLI9UrZ06bDoJxe/0CaHcNazL/ZKIByGNCmo6KTN7Ln8EDAporqEQs3c9SwJWB
-         /HDQfp1xk9cGtVOdq6cXtS8DRqt+WbHAaYmv2ubdoPbDioPv4GlL5Id9+4H57pTLceZn
-         pQ6tLirAkVWQe1p4oSt54n9F0+Bsftb5sTFPX8WDmYuVLmAseZEBCv3DvPLQFuD88urk
-         BvvA==
-X-Forwarded-Encrypted: i=1; AL+hErEjQx55Eo2FokD5QSzbD5gbtCw263IgVUjODQvDgdusstMfG2qQoYXueoF2ZVTSxsk57R39l0g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXGLhAL7oSApHUTP1ZOdNd9v7cspbqA8A6z0wiQf9NUz92vMvb
-	wbtN7OPcA+bbTDMHXx+ZdtmEkbqDrVGIz6BrcXdKStZlDcdtuTRzcRTDT+MJIIXY
-X-Gm-Gg: AZFdTZfyDDba4vuIQiyExmkcJlBEtbG0WWuyczHhuhuC6Ilm4plcxqapOR4upnAw4uG
-	vWxBsSTNuwwsA/UuUsHbNOM+ERUMHNVwKX+JrHtBNux18gii+oJI1fUNhjxU2ZNOnKAlM1/x8xF
-	5rlQRgqSL+0yd3GlIm/LA60gV3LiAaRtkUI5FcnpQYQH5DAfzAbsXiibq+qAacStmkCODXrfCru
-	bWMCKX1lPSmQm99w1FJ0lStRxTfFfdtuwkMagdCEehAzl+8McjFV8lwsoGE5a7zh+eznzLiOioq
-	v8oCWVKqnP0H3XTwRX8u2Ftr4WkOcZ6CrX3jK5BXvl0SiVszj1RwqrJ+ps7y413LaK2QYqZNHxV
-	utTQDKcnV6EvNk+SJURYphqTReznjtOOguUaAX+phBZrko/KwLOI+wUZMuTorc6k4W+TBgYcWRo
-	gFlYqGsa7X6dc48C0ibnhrPj+gm/DGPWcZlp6XyEPRowc65OyhZeofEgrI/Qcm4B5b1hoDOxfE2
-	FBBxVehqhGj5kJdMYVuwBVANUOyoWYEJcEKPGLWmFEYCOBImX/6SrcPg23OQL4CYye0bWO1sZzX
-	S7bnQ5JBc4f462ttvLSJE0zA8wA4U7P9Edj+/twzMi35g8YoF4q1S2PCVmZml3NO04XJP2bP+lW
-	1VHJU0R+kG+PbwH9K3otC3cFg5Da/u4BoKNfva2h1rtzHKAv8pCbiewd0
-X-Received: by 2002:a05:620a:414f:b0:94e:49e3:9ef0 with SMTP id af79cd13be357-94e4a034aaemr319054785a.63.1797454450342;
-        Wed, 16 Dec 2026 12:54:10 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([71.18.96.12])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e64f7bfsm264306085a.23.2026.12.16.12.54.08
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 12:54:09 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org,
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=e+cHgLuR
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=Qss206RU7iU49ZnC1FGbiXRKDhyKK9MWguRBfu6RmqQ=; b=e+cHgLuRnvqaI53L9ZD8ko57lp
+	FeVkAxcaVerKeyWoCVjJDuOAoKMjnjevI4GyEL5Lmi0hgb5lWUKLUm8knbhEXdbQfSXLVuzHvG2A7
+	dgNFUEJ20o4k3kaH30bd+rfJUFkHhhC2V58x7VUtJ/5HozYxItIe82z1yN68JWO0u2hgr88xx8SVR
+	rJAvWC6lNAujhHGtEScBNo18fVigXXWalqC7QBSKQE8yBPSfzrqdvqlZiRFeVOV/DRCSOlAm+Zr00
+	3i/rmp1Xpx+ckuRJE7nKDhaPSyls3TsSqkBAfdB68z5UF9rX6m8ENuNhNywaDNR/7yrXPw75J3dUi
+	xRkIhRghwOHBqsz8NJZAfuUg0etbB+qdOCLIrCyAVKeHueSJ2x3cP4QAxxe1Z4HhNVd7SgMfM5fPH
+	JzEz+W73Ik0u9/IwGCT524TjQLHLIJbxqEF53Zq8y9GGdn1sUEJjLuvoXa40z33onj87QwyMy6d4l
+	nzDIdfDqxNPEI0Eotmq7YDwj;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xdw2j-00000003pGL-3sc6;
+	Wed, 16 Dec 2026 20:56:09 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
 	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH rdma-next v2] RDMA/core: Use the local IPv4 address for RoCE GIDs
-Date: Wed, 16 Dec 2026 12:54:05 -0800
-Message-Id: <20261216205405.60391-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v9 12/24] smb: client: add cifs_server_wait_for_exit_ms()
+Date: Wed, 16 Dec 2026 21:54:04 +0100
+Message-ID: <c67dcd469c2153b82c1951a75c11dda9331d5dba.1797453368.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797453367.git.metze@samba.org>
+References: <cover.1797453367.git.metze@samba.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,87 +77,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-roce_gid_mgmt takes the IPv4 address of a GID from ifa_address.  For
-an address with a peer address, ifa_address is the peer and ifa_local
-is the address of the interface:
+It sleeps for at most the given time, but stops early once the
+server is exiting, as cifs_put_tcp_session() and
+clean_demultiplex_info() wake up server->response_q after setting
+CifsExiting.
 
-  # ip addr add 10.9.0.1 peer 10.9.0.2 dev veth0
-  # cat /sys/class/infiniband/rxe0/ports/1/gids/1
-  0000:0000:0000:0000:0000:ffff:0a09:0002
+Use it to replace the msleep() calls in the demultiplex thread,
+which retries after a failed buffer allocation and waits after a
+negative RFC 1002 session response, so that they don't delay the exit
+of the server.
 
-The GID table then holds the address of the other host and not the
-local one.  rdma_bind_addr() to the local address fails with -ENODEV
-and rdma_resolve_addr() ends in RDMA_CM_EVENT_ADDR_ERROR.
+This is also a prerequisite for "smb: client: use
+cifs_server_wait_for_exit_ms() for the replay back-off", so it carries
+the Fixes tag of that patch as well.
 
-Use ifa_local, both when the addresses of a net device are listed and
-when an address is added or removed.  Without a peer address the two
-fields are equal.
-
-Several addresses of a net device can have the same local address:
-10.9.0.1/24 and 10.9.0.1/16, and now also 10.9.0.1/24 and 10.9.0.1
-peer 10.9.0.2.  They share one GID, and removing one of them deleted
-it.  Keep the GID until the last of them is removed.
-
-Fixes: 03db3a2d81e6 ("IB/core: Add RoCE GID table management")
+Fixes: b8643e1b5253 ("[PATCH] cifs: Do not use large smb buffers in response path")
+Fixes: 665e18794804 ("cifs: Improve handling of NetBIOS packets")
+Fixes: 4f1fffa23769 ("cifs: commands that are retried should have replay flag set")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
-v2: keep the GID while another address of the net device has the same
-local address. With v1, deleting "10.9.0.1 peer 10.9.0.2" beside
-10.9.0.1/24 removed the GID of 10.9.0.1 (found by the Sashiko review).
-The same loss with 10.9.0.1/24 and 10.9.0.1/16 is older and is fixed
-too. Rebased on for-next (00beefb7c437).
-v1: https://lore.kernel.org/r/20261216035309.96056-1-evanfengff@gmail.com
+ fs/smb/client/cifsproto.h |  2 ++
+ fs/smb/client/connect.c   |  6 +++---
+ fs/smb/client/misc.c      | 17 +++++++++++++++++
+ 3 files changed, 22 insertions(+), 3 deletions(-)
 
-Tested in QEMU (arm64) with rxe on a veth pair. 57 steps add and delete
-addresses (with and without a peer, the same local address two and
-three times in every order of deleting, secondaries, VLAN, macvlan,
-bridge and bond above, MAC change, link down and up, scan at
-registration) and compare the IPv4 GIDs with the local addresses: the
-base is right in 19, v1 in 46, v2 in 57, and no step that is right on
-the base is wrong with v2. rping over a peer address fails on the base
-and works with v2. KASAN, lockdep and kmemleak: no report.
-irdma, cxgb4 and usnic read ifa_address in their own code: not touched,
-no hardware here.
-Found and written with the help of an AI coding assistant.
-
- drivers/infiniband/core/roce_gid_mgmt.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/infiniband/core/roce_gid_mgmt.c b/drivers/infiniband/core/roce_gid_mgmt.c
-index 59a504b648d5..b57337541b35 100644
---- a/drivers/infiniband/core/roce_gid_mgmt.c
-+++ b/drivers/infiniband/core/roce_gid_mgmt.c
-@@ -398,7 +398,7 @@ static void enum_netdev_ipv4_ips(struct ib_device *ib_dev,
- 			continue;
+diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
+index 0d0dd8f85398..e11c31381ee5 100644
+--- a/fs/smb/client/cifsproto.h
++++ b/fs/smb/client/cifsproto.h
+@@ -454,6 +454,8 @@ void cifs_wake_ses_waiters(struct cifs_ses *ses);
+ int cifs_wait_for_server_reconnect(struct TCP_Server_Info *server,
+ 				   struct cifs_tcon *tcon, int aborts,
+ 				   bool nowait);
++bool cifs_server_wait_for_exit_ms(struct TCP_Server_Info *server,
++				  unsigned int msecs);
  
- 		entry->ip.sin_family = AF_INET;
--		entry->ip.sin_addr.s_addr = ifa->ifa_address;
-+		entry->ip.sin_addr.s_addr = ifa->ifa_local;
- 		list_add_tail(&entry->list, &sin_list);
- 	}
+ static inline void cifs_put_smb_ses(struct cifs_ses *ses)
+ {
+diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
+index 67abf18e86d8..cd1248e1a3da 100644
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -690,7 +690,7 @@ allocate_buffers(struct TCP_Server_Info *server)
+ 		server->bigbuf = (char *)cifs_buf_get();
+ 		if (!server->bigbuf) {
+ 			cifs_server_dbg(VFS, "No memory for large SMB response\n");
+-			msleep(3000);
++			cifs_server_wait_for_exit_ms(server, 3000);
+ 			/* retry will check if exiting */
+ 			return false;
+ 		}
+@@ -703,7 +703,7 @@ allocate_buffers(struct TCP_Server_Info *server)
+ 		server->smallbuf = (char *)cifs_small_buf_get();
+ 		if (!server->smallbuf) {
+ 			cifs_server_dbg(VFS, "No memory for SMB response\n");
+-			msleep(1000);
++			cifs_server_wait_for_exit_ms(server, 1000);
+ 			/* retry will check if exiting */
+ 			return false;
+ 		}
+@@ -976,7 +976,7 @@ is_smb_response(struct TCP_Server_Info *server, unsigned char type)
+ 			 * mount context will fail at all.
+ 			 */
+ 			if (rc != 0)
+-				msleep(2000);
++				cifs_server_wait_for_exit_ms(server, 2000);
+ 		} else {
+ 			cifs_server_dbg(VFS, "RFC 1002 negative session response (unexpected)\n");
+ 			cifs_reconnect(server, true);
+diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+index a0e7818d3c8d..197f39c23119 100644
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -1078,6 +1078,23 @@ int cifs_inval_name_dfs_link_error(const unsigned int xid,
+ }
+ #endif
  
-@@ -921,9 +921,17 @@ static int inetaddr_event(struct notifier_block *this, unsigned long event,
- 	struct sockaddr_in	in;
- 	struct net_device	*ndev;
- 	struct in_ifaddr	*ifa = ptr;
-+	struct in_ifaddr	*other;
++/*
++ * Sleep for at most @msecs, but stop early once the server is exiting,
++ * cifs_put_tcp_session() and clean_demultiplex_info() wake up
++ * server->response_q after setting CifsExiting.
++ *
++ * Returns true if the server is exiting.
++ */
++bool cifs_server_wait_for_exit_ms(struct TCP_Server_Info *server,
++				  unsigned int msecs)
++{
++	wait_event_timeout(server->response_q,
++			   READ_ONCE(server->tcpStatus) == CifsExiting,
++			   msecs_to_jiffies(msecs));
 +
-+	if (event == NETDEV_DOWN) {
-+		in_dev_for_each_ifa_rtnl(other, ifa->ifa_dev) {
-+			if (other->ifa_local == ifa->ifa_local)
-+				return NOTIFY_DONE;
-+		}
-+	}
- 
- 	in.sin_family = AF_INET;
--	in.sin_addr.s_addr = ifa->ifa_address;
-+	in.sin_addr.s_addr = ifa->ifa_local;
- 	ndev = ifa->ifa_dev->dev;
- 
- 	return addr_event(this, event, (struct sockaddr *)&in, ndev);
-
-base-commit: 00beefb7c43778cdada3dd1162fa31d86263ade0
++	return READ_ONCE(server->tcpStatus) == CifsExiting;
++}
++
+ static bool reco_wait_done(struct TCP_Server_Info *server,
+ 			   struct cifs_tcon *tcon, int aborts)
+ {
 -- 
-2.39.3 (Apple Git-146)
+2.43.0
 
