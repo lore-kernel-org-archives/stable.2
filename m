@@ -1,82 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430593;
-	b=UcyRrO75SuPkjA6JUpftubNyVu7IdGvEdVUVciBbrR8AtqWh7kjgnkMD8oJ7m268/5Gh
-	 pvq8kWmn/99A+FH754F/Y6f5CSg5rQt/Y7KeGR8W1z4STETeDB03iKWJC07yB7x7FWG6q
-	 W3BPgzK7WmduQWbc/uJ40nhS2kZxAQP3AF/GrWtdtOXn4huBT1t5P4iaRCXIKtsxLnNjj
-	 oBiKfzdt8/1KGyWIlPVyDcvaVmhTH2y9l8xrb+EDp7U7L6Kdb4M16qt8XpKzhPSS+pxwS
-	 fgcDdT3h13YSfZo3dcbrPkIqWPiOKl+hiVs2Yini4OTJjnEZZ4TKpJu5v2Jpng+/+nw==
+	t=1797430639;
+	b=LqGJw75ZjmTwWQ17OOQeMT7Hrk5+H1ZOzzBHRQLoR538fPEVMtNHrZ43TYxu53wjiXrE
+	 Unh/a4ISb4cHeeyes6uu4QaC2gfBRmbMWJejZs790HUhnMsb1hPwgVmnnI6B0p23K7t4c
+	 nQsT6mhSP6RUAfUxOF+957YbSjSP9UnpXqgY5ly7gI3Xtd4lGCzQTG4s+/oDqepotXNPt
+	 UzeiH2ww89HHzesjlRLdcAVeqVYwfE7yqd8Fn1HEXq7ZesSEgn2RQba/KC0Q4fb19uuxh
+	 ZoJIfUrS0O8WfZvYRrgg1BZWxPAz1VEKx0xrlkcccdSyL1jTg/DsyYSqAh1OhOb46uA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430593;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=i4/okJkplaypEPfiD4SvVnBKOb42UW4i0V+9LfuqzXg=;
-	b=pEOdoARj/7CPl8ApAiZU4BftDqL00ML9EkjaFFQTXRTlqBGpHfY7hXBjJUgQNiPfGwgS
-	 TAKaKVgDPfqzlzyARCaooNXv2Yc7a7cKdcK8qM6sBnHa21qXmb4WZkDi+FwpwNoYaZFZH
-	 uaGAGUSjQMrmHVrUdMovzZ54eBuzI29yz5wda0oG0Epo1A8yUgKwzVXDfU91BRViyDBZ1
-	 XKHueeaw/B1UmoApWoy41CY+fdxe6gSl/WVDgKRQv2SP8XRqDjOb3qiK5NVvuxF6mkICU
-	 aCi+OgMh7evbso4FlsUCYInNv3t6TFjGkIm3tKNCdYO8XN99sZso9x4wCkVPpHnA+Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430639;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=mb7rwjo9iSJJbOPovW7cF7v7Jvzd0jwh/mGQfgwiyQk=;
+	b=TPE/rm7chWwcHn5ice/UOhhAfe/eGRfxwaIl6Z/eWkPPDKjSaXroq0QDXAmS6PRFklRu
+	 X8y2tEaT/uWW+KKMuiaMUd8fhE1BpPeVI8e9R3e+3QygXDRMOiORADeSW/8FK1xU9bBkN
+	 1LH2DjP+RAeL0iicSuriVTC2Vzi0eh3VNZyrNL9jfr8SvSJUi/DIl/iqJszSG5WFnKjDS
+	 iCSjSyZEZKw1NPV4Pauz7zbH8WaCCNJ7UpOpx+PKtzEMiMXVSEbzUL+kILljLkMyESVKH
+	 mz63cm0chcMRG8DS5WAlXI+OLJgRCcI/U+mEPHc8bzWugvyKscDNcol8vlcfNMIbM4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cJ727irC;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="Z689ZS/6";
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE902606A337
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 14:16:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE902606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A956F606A33A
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 14:17:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A956F606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cJ727irC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797430591;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=i4/okJkplaypEPfiD4SvVnBKOb42UW4i0V+9LfuqzXg=;
-	b=cJ727irC8H4aU6WzLJ2DzPWsAHW3gVDIWzH5a88bHBH8wzlu++XFvalh1BN2XBVmmjZrDw
-	OglSZ92OWo5sSqVtS2jPnxnS37K212vvvMRRR9pdwFAAJtlq4hlrbLPSaf/HVJZkw6K1RI
-	mCWxIgHstpQeUmmgJl5XyVqtqWo7yPA=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-202-CRkhkP-ENZmFo-PM_qQAQg-1; Wed,
- 16 Dec 2026 14:16:25 +0000
-X-MC-Unique: CRkhkP-ENZmFo-PM_qQAQg-1
-X-Mimecast-MFC-AGG-ID: CRkhkP-ENZmFo-PM_qQAQg_1797430584
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CE50E19560B4;
-	Wed, 16 Dec 2026 14:16:23 +0000 (UTC)
-Received: from gmonaco-thinkpadt14gen3.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D2A101956086;
-	Wed, 16 Dec 2026 14:16:20 +0000 (UTC)
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: linux-kernel@vger.kernel.org,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-trace-kernel@vger.kernel.org,
-	Gabriele Monaco <gmonaco@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	linux-doc@vger.kernel.org
-Cc: stable@vger.kernel.org,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Nam Cao <namcao@linutronix.de>
-Subject: [PATCH v6 2/2] rv: Adapt handle racing preemptions in nrp
-Date: Wed, 16 Dec 2026 15:16:09 +0100
-Message-ID: <20261216141609.334529-3-gmonaco@redhat.com>
-In-Reply-To: <20261216141609.334529-1-gmonaco@redhat.com>
-References: <20261216141609.334529-1-gmonaco@redhat.com>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Z689ZS/6
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c5552e47aa3so308489766b.3
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 06:17:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797430637; x=1798035437; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mb7rwjo9iSJJbOPovW7cF7v7Jvzd0jwh/mGQfgwiyQk=;
+        b=Z689ZS/6b0tY2EMV2asm7rs0OgDJpPYPxXiwCoQq/rdO+DDk2sLdb/JgHPdWV+Z/rL
+         jjl8tCZS3+i2OwsIArdOUDRQ4CmYBYFDA5c5TLhiZaYufwSutDdO4gS8M4XxkqDR/RXw
+         KmXPdmAUpNK8lwbaZ1RX/dK0sm6JuhXrHMEA+j3Z5wZKmOpkocv8L3mFzPagYTMkLkQB
+         pQnqDlY53j7hFcJ/5RDxJR172/7WIjPyT+/dKRbZvVS/EMc32jjdj2oxYIyrGV5h8tUC
+         t7YyVML5beBPrsFYpbj8jDLHe3ezq2HVV5rUwV/s/SM57qBay7NiT7d+mlVCrqhENf0v
+         ImKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797430637; x=1798035437;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mb7rwjo9iSJJbOPovW7cF7v7Jvzd0jwh/mGQfgwiyQk=;
+        b=lrJfiUWjr0Aa3ic1xA/VBoRFhAVnWrjDn65zMCCjRDDIpxJ2Po6xuPm2K/pMHEjGAT
+         kiFL5iFo6vjaByVWyv+YItshta40jtkxSjj+Q4y/ffYmskL/R9AVHc25vXSG6aXvkBi7
+         H3OZ2e/Ts4I9QGWdAycjQQB4nV7G0CRrgt0CQ8i8YUyp9NQNAetHe9OXgTYmsiphxnTM
+         CNPu3jltZx2re8+zsjWpbvTmj3nKAlYkE1R/QAzU2x+E+roJ237sH9f5DAmVkm8B9VAN
+         f0/mO1b+HFlS/glK3BPG0rot34lkCp6n2jbCCVTK1lyI2kIhQHvtd3tdtSTiew8JCr/4
+         DMPA==
+X-Forwarded-Encrypted: i=1; AL+hErHVoU3y4BuejGLhU4IUXtfcftxyuEpF+hzXuo2F5okO+UGWNWLmFxfpqCwbJSjY66IDmVbNdVI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFU2MIEeVoAvnpDNRa9Vgea4h248O9lhYPYuQ+ypPFVedukTI1A
+	q/0t5ILqjlu0SaccB4PRM7+hOihhF5Z3MruQCY/mXtch6uxjs6Oaa89jo5UJkaZN3kXdp/FKG/g
+	NebrvH3M=
+X-Gm-Gg: AZFdTZdr+GJYqWGM0QGZEQ8c2kMF/w56DrvacLV8RjdM3Z/zo4jSMdkEuL5QnG6iLEZ
+	TzDuKL5v9vLcT7BM5UOsTOVAJlxGZDx4IX99oHMLNRwgklh6wZsyRSnaItwgtO3xY35cMocsbmv
+	zcjxIqvY57RQUZilDn1kuc6Y4RZzdm07SaOnDP3aOQ3x37lCz4o+wE/NqLshJ75zpRPNgUvFeKw
+	Z1v0RuDp1nLFlX8T2wPJPdvjhy8ahNUBm7BTKuDxTbw7dGlQVCfhQpZ7ew5gxP5XbjhI920LG51
+	zUD53KeVph20PIELh+WgRh9R9k7MQPexVwnLfaBcGgq/2Gbjyxw512InHXsJ7f7IS9EepH9riJM
+	2uVQe/+ROgtEV9tevt5LB51ZtShEyYl1lSgZcvtK/d9vx6gfUSjJ1OqIPhKid44eLIxCP64ED9/
+	Q0gyJqjBwIelNBlpILLuHLtuSvG1LZHbAtcxuyPvC5bMhocuTNYMK3aLm/ZuoRcoNRmx8rRAsZF
+	yF6wKrDuH2b/SvCYw2EDLuyTraFlfnIYwW2YxbPCC0u4HDQH2pbfW2vT04kaq1MnCHmLgMC5rFG
+	BZ2I37ACqmIO1512qRzL2ba9hO7J2LHCBWoPEcPhcjwC0/WrO+l+o39+2PDmbMtk/gnZdzpsfRf
+	0z48nM5HTcx4sd6wbC/9xTbDvCgfYvl4WHRkqzNw=
+X-Received: by 2002:a17:907:2d9e:b0:c56:9055:25d7 with SMTP id a640c23a62f3a-c56905527b4mr26660366b.15.1797430637155;
+        Wed, 16 Dec 2026 06:17:17 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ed0da1sm85262166b.61.2026.12.16.06.17.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 06:17:16 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Date: Wed, 16 Dec 2026 14:17:01 +0000
+Subject: [PATCH v2 2/2] mfd: sec: Use REGCACHE_FLAT_S for s2mpg1x regmaps
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,494 +93,122 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+Message-Id: <20261216-sec-acpm-fixes-v2-2-6f20d64def7a@linaro.org>
+References: <20261216-sec-acpm-fixes-v2-0-6f20d64def7a@linaro.org>
+In-Reply-To: <20261216-sec-acpm-fixes-v2-0-6f20d64def7a@linaro.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Juan Yescas <jyescas@google.com>, 
+ kernel-team@android.com, linux-samsung-soc@vger.kernel.org, 
+ mfd@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.14.3
 
-As Prateek pointed out and Andrea validated, the schedule_entry event
-may be seen before the set_need_resched event that caused the
-preemption. This rare race can occur because the schedule_entry is
-emitted before taking the rq lock and is now emitted after the flag is
-visible. [1]
-The nrp model expects a strict order and catches this as a violation.
+All S2MPG10 and S2MPG11 regmaps in sec-acpm use REGCACHE_FLAT with
+.num_reg_defaults_raw. This causes two problems:
 
-Add a branch to handle this inverted order. Essentially allowing a
-preemption provided the set_need_resched is visible before being done
-scheduling (switch out or sched_exit if there was no switch).
+  * REGCACHE_FLAT does not implement .drop, so when an ACPM write to a
+    non-volatile register fails, regmap cannot invalidate the cached
+    entry and subsequent reads return the failed write's value instead
+    of hardware state.
+  * The common and meter regmaps on both PMICs, as well as the S2MPG11
+    PMIC regmap, have unreadable register gaps left invalid in the cache
+    bitmap by regcache_hw_init(). When debugfs inspects those gaps,
+    regcache_flat_read() warns about a zero-initialized flat cache and
+    returns 0.
 
-This weakens the model because it allows a preemption without
-need_resched where the flag is simply set later in an event unrelated to
-the preemption.
+Switch all seven s2mpg1x regmap configs to REGCACHE_FLAT_S so failed
+writes drop their cache entry and unpopulated entries return -ENOENT.
+Also drop .num_reg_defaults_raw so cacheable registers are populated
+from hardware on demand instead of triggering eager probe-time ACPM
+reads.
 
-Guard this by transforming nrp in a hybrid automaton and also mandate
-the TIF is set when a racing preemption occurs.
-
-Also use irq_entry_preempt (i.e. when the TIF is set) to catch races
-with both interrupts and need_resched events.
-
-Testing showed the is model stable on aarch64, so drop the note to keep
-it disable by default on such architecture.
-
-[1] - https://lore.kernel.org/lkml/arqhnt6lW8qiCo19@gpd4
-
+Fixes: 5338709089b7 ("mfd: sec: Add support for S2MPG10 PMIC")
+Fixes: 3a17ba6557e2 ("mfd: sec: Add support for S2MPG11 PMIC via ACPM")
 Cc: stable@vger.kernel.org
-Fixes: 53bc5c556b82 ("sched: Set TIF_NEED_RESCHED before calling __trace_set_need_resched()")
-Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- Documentation/trace/rv/monitor_sched.rst | 101 ++++++++++++++---------
- kernel/trace/rv/monitors/nrp/Kconfig     |   6 +-
- kernel/trace/rv/monitors/nrp/nrp.c       |  59 +++++++++++--
- kernel/trace/rv/monitors/nrp/nrp.h       |  56 +++++++++++--
- kernel/trace/rv/monitors/nrp/nrp_trace.h |   4 +
- kernel/trace/rv/rv_trace.h               |   2 +-
- tools/verification/models/sched/nrp.dot  |  23 ++++--
- 7 files changed, 188 insertions(+), 63 deletions(-)
+ drivers/mfd/sec-acpm.c | 21 +++++++--------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
 
-diff --git a/Documentation/trace/rv/monitor_sched.rst b/Documentation/trace/rv/monitor_sched.rst
-index d3ba7edc202f..5a1817f6a0bb 100644
---- a/Documentation/trace/rv/monitor_sched.rst
-+++ b/Documentation/trace/rv/monitor_sched.rst
-@@ -213,47 +213,66 @@ flag. This condition relaxes the monitor constraints and may catch false
- negatives (i.e. no real ``nested_preemptions``) but makes the monitor more
- robust and able to validate other scenarios.
- For simplicity, the monitor starts in ``preempt_irq``, although no interrupt
--occurred, as the situation above is hard to pinpoint::
--
--    schedule_entry
--    irq_entry                 #===========================================#
--  +-------------------------- H                                           H
--  |                           H                                           H
--  +-------------------------> H             any_thread_running            H
--                              H                                           H
--  +-------------------------> H                                           H
--  |                           #===========================================#
--  | schedule_entry              |                       ^
--  | schedule_entry_preempt      | sched_need_resched    | schedule_entry
--  |                             |                      schedule_entry_preempt
--  |                             v                       |
--  |                           +----------------------+  |
--  |                      +--- |                      |  |
--  |   sched_need_resched |    |     rescheduling     | -+
--  |                      +--> |                      |
--  |                           +----------------------+
--  |                             | irq_entry
--  |                             v
--  |                           +----------------------+
--  |                           |                      | ---+
--  |                      ---> |                      |    | sched_need_resched
--  |                           |      preempt_irq     |    | irq_entry
--  |                           |                      | <--+
--  |                           |                      | <--+
--  |                           +----------------------+    |
--  |                             | schedule_entry          | sched_need_resched
--  |                             | schedule_entry_preempt  |
--  |                             v                         |
--  |                           +-----------------------+   |
--  +-------------------------- |    nested_preempt     | --+
--                              +-----------------------+
--                                ^ irq_entry         |
--                                +-------------------+
--
--Due to how the ``need_resched`` flag on the preemption count works on arm64,
--this monitor is unstable on that architecture, as it often records preemption
--when the flag is not set, even in presence of the workaround above.
--For the time being, the monitor is disabled by default on arm64.
-+occurred, as the situation above is hard to pinpoint, later
-+``nested_preemptions`` require an interrupt with the preemption bit set
-+(``irq_entry_preempt``).
-+
-+The ``schedule_entry`` events are emitted before taking the rq lock, so they
-+can race with the ``need_resched`` event. In practice, although the
-+``need_resched`` event is what caused the reschedule to happen, the monitor
-+might see it *after* the ``schedule_entry_preempt`` event.
-+For this purpose, the model allows a ``racing_preempt`` provided it is followed
-+by a ``need_resched`` before being done scheduling.
-+
-+The ``schedule_entry_preempt`` leading to the ``racing_preempt`` branch
-+also contains a guard for ``need_resched == 1``, this is necessary to avoid
-+false negatives where scheduling is visible before ``need_resched``. It is
-+omitted in other cases as it may not be true due to a race::
-+
-+    sched_switch_preempt                                         |
-+    schedule_exit_vain                                           v
-+ +- sched_need_resched -- +-----------------------------------------+
-+ |  irq_entry_preempt     |               preempt_irq               | <---+
-+ +----------------------> +-----------------------------------------+     |
-+                            |                      ^             ^        |
-+                  schedule_entry_preempt           |             |        |
-+                  schedule_entry            sched_need_resched   |        |
-+                            |               irq_entry_preempt    |        |
-+    sched_switch_preempt    v                      |             |        |
-+ +- schedule_exit_vain -- +---------------------+  |             |        |
-+ |                        |    nested_preempt   | -+             |        |
-+ +----------------------> +---------------------+                |        |
-+                                  |                              |        |
-+                          schedule_entry_preempt      irq_entry_preempt   |
-+                          schedule_entry                         |        |
-+    schedule_entry                v                              |        |
-+ +- schedule_exit_vain -- #==========================================#    |
-+ |  sched_switch_preempt  H                                          H    |
-+ +----------------------> H             any_thread_running           H    |
-+                          H                                          H    |
-+ +- schedule_exit_vain -> #==========================================#    |
-+ |  sched_switch_preempt    |               |            ^                |
-+ |                          |               |            |                |
-+ |              schedule_entry_preempt;     |    schedule_entry           |
-+ | irq_entry_p*        need_resched == 1    |    schedule_entry_preempt   |
-+ |    /   \                 v               |            |                |
-+ |    \   +-----------------------+         |            |                |
-+ |     +> |     racing_preempt    |         |            |                |
-+ |        +-----------------------+         |            |                |
-+ |                |                         |            |                |
-+ |         sched_need_resched       sched_need_resched   |                |
-+ |                v                         |            |                |
-+ |        +-----------------------+         |            |                |
-+ +------- |     racing_resched    |         |            |                |
-+       +> +-----------------------+         |            |                |
-+      /    \                |               |            |                |
-+  irq_entry_p*      sched_need_resched      |            |                |
-+                            v               v            |                |
-+    sched_switch_preempt  +--------------------------------+              |
-+ +- schedule_exit_vain -- |                                |              |
-+ |  sched_need_resched    |          rescheduling          |  irq_entry_preempt
-+ +----------------------> |                                | -------------+
-+                          +--------------------------------+
- 
- Monitor sssw
- ------------
-diff --git a/kernel/trace/rv/monitors/nrp/Kconfig b/kernel/trace/rv/monitors/nrp/Kconfig
-index f5ec08f65535..db4ea9382d41 100644
---- a/kernel/trace/rv/monitors/nrp/Kconfig
-+++ b/kernel/trace/rv/monitors/nrp/Kconfig
-@@ -3,14 +3,12 @@
- config RV_MON_NRP
- 	depends on RV
- 	depends on RV_MON_SCHED
--	default y if !ARM64
--	select DA_MON_EVENTS_ID
-+	default y
-+	select HA_MON_EVENTS_ID
- 	bool "nrp monitor"
- 	help
- 	  Monitor to ensure preemption requires need resched.
- 	  This monitor is part of the sched monitors collection.
- 
--	  This monitor is unstable on arm64, say N unless you are testing it.
--
- 	  For further information, see:
- 	    Documentation/trace/rv/monitor_sched.rst
-diff --git a/kernel/trace/rv/monitors/nrp/nrp.c b/kernel/trace/rv/monitors/nrp/nrp.c
-index 4b5646a70094..8249027c1558 100644
---- a/kernel/trace/rv/monitors/nrp/nrp.c
-+++ b/kernel/trace/rv/monitors/nrp/nrp.c
-@@ -16,14 +16,43 @@
- 
- #define RV_MON_TYPE RV_MON_PER_TASK
- #include "nrp.h"
--#include <rv/da_monitor.h>
-+#include <rv/ha_monitor.h>
-+
-+static u64 ha_get_env(struct ha_monitor *ha_mon, enum envs_nrp env, u64 time_ns)
-+{
-+	if (env == need_resched_nrp)
-+		return test_tsk_need_resched(ha_get_target(ha_mon));
-+	return ENV_INVALID_VALUE;
-+}
-+
-+static inline bool ha_verify_guards(struct ha_monitor *ha_mon,
-+				    enum states curr_state, enum events event,
-+				    enum states next_state, u64 time_ns)
-+{
-+	bool res = true;
-+
-+	if (curr_state == any_thread_running_nrp && event == schedule_entry_preempt_nrp)
-+		res = ha_get_env(ha_mon, need_resched_nrp, time_ns) == 1ull;
-+	return res;
-+}
-+
-+static bool ha_verify_constraint(struct ha_monitor *ha_mon,
-+				 enum states curr_state, enum events event,
-+				 enum states next_state, u64 time_ns)
-+{
-+	if (!ha_verify_guards(ha_mon, curr_state, event, next_state, time_ns))
-+		return false;
-+
-+	return true;
-+}
- 
- #ifdef CONFIG_X86_LOCAL_APIC
- #include <asm/trace/irq_vectors.h>
- 
- static void handle_vector_irq_entry(void *data, int vector)
- {
--	da_handle_event(current, irq_entry_nrp);
-+	if (test_tsk_need_resched(current))
-+		da_handle_event(current, irq_entry_preempt_nrp);
- }
- 
- static void attach_vector_irq(void)
-@@ -58,7 +87,8 @@ static void detach_vector_irq(void) { }
- 
- static void handle_irq_entry(void *data, int irq, struct irqaction *action)
- {
--	da_handle_event(current, irq_entry_nrp);
-+	if (test_tsk_need_resched(current))
-+		da_handle_event(current, irq_entry_preempt_nrp);
- }
- 
- static void handle_sched_need_resched(void *data, struct task_struct *tsk,
-@@ -73,6 +103,15 @@ static void handle_sched_need_resched(void *data, struct task_struct *tsk,
- 		da_handle_start_event(tsk, sched_need_resched_nrp);
- }
- 
-+static void handle_sched_switch(void *data, bool preempt,
-+				struct task_struct *prev,
-+				struct task_struct *next,
-+				unsigned int prev_state)
-+{
-+	if (preempt)
-+		da_handle_event(prev, sched_switch_preempt_nrp);
-+}
-+
- static void handle_schedule_entry(void *data, bool preempt)
- {
- 	if (preempt)
-@@ -81,17 +120,25 @@ static void handle_schedule_entry(void *data, bool preempt)
- 		da_handle_event(current, schedule_entry_nrp);
- }
- 
-+static void handle_schedule_exit(void *data, bool is_switch)
-+{
-+	if (!is_switch)
-+		da_handle_event(current, schedule_exit_vain_nrp);
-+}
-+
- static int enable_nrp(void)
- {
- 	int retval;
- 
--	retval = da_monitor_init();
-+	retval = ha_monitor_init();
- 	if (retval)
- 		return retval;
- 
- 	rv_attach_trace_probe("nrp", irq_handler_entry, handle_irq_entry);
- 	rv_attach_trace_probe("nrp", sched_set_need_resched_tp, handle_sched_need_resched);
-+	rv_attach_trace_probe("nrp", sched_switch, handle_sched_switch);
- 	rv_attach_trace_probe("nrp", sched_entry_tp, handle_schedule_entry);
-+	rv_attach_trace_probe("nrp", sched_exit_tp, handle_schedule_exit);
- 	attach_vector_irq();
- 
- 	return 0;
-@@ -103,10 +150,12 @@ static void disable_nrp(void)
- 
- 	rv_detach_trace_probe("nrp", irq_handler_entry, handle_irq_entry);
- 	rv_detach_trace_probe("nrp", sched_set_need_resched_tp, handle_sched_need_resched);
-+	rv_detach_trace_probe("nrp", sched_switch, handle_sched_switch);
- 	rv_detach_trace_probe("nrp", sched_entry_tp, handle_schedule_entry);
-+	rv_detach_trace_probe("nrp", sched_exit_tp, handle_schedule_exit);
- 	detach_vector_irq();
- 
--	da_monitor_destroy();
-+	ha_monitor_destroy();
- }
- 
- static struct rv_monitor rv_this = {
-diff --git a/kernel/trace/rv/monitors/nrp/nrp.h b/kernel/trace/rv/monitors/nrp/nrp.h
-index 3270d4c0139f..f1f116361ae7 100644
---- a/kernel/trace/rv/monitors/nrp/nrp.h
-+++ b/kernel/trace/rv/monitors/nrp/nrp.h
-@@ -11,6 +11,8 @@ enum states_nrp {
- 	preempt_irq_nrp,
- 	any_thread_running_nrp,
- 	nested_preempt_nrp,
-+	racing_preempt_nrp,
-+	racing_resched_nrp,
- 	rescheduling_nrp,
- 	state_max_nrp,
- };
-@@ -18,16 +20,27 @@ enum states_nrp {
- #define INVALID_STATE state_max_nrp
- 
- enum events_nrp {
--	irq_entry_nrp,
-+	irq_entry_preempt_nrp,
- 	sched_need_resched_nrp,
-+	sched_switch_preempt_nrp,
- 	schedule_entry_nrp,
- 	schedule_entry_preempt_nrp,
-+	schedule_exit_vain_nrp,
- 	event_max_nrp,
+diff --git a/drivers/mfd/sec-acpm.c b/drivers/mfd/sec-acpm.c
+index b62372235a88..dbf0fa7bd2df 100644
+--- a/drivers/mfd/sec-acpm.c
++++ b/drivers/mfd/sec-acpm.c
+@@ -89,8 +89,7 @@ static const struct regmap_config s2mpg10_regmap_config_common = {
+ 	.rd_table = &s2mpg10_common_rd_table,
+ 	.volatile_table = &s2mpg10_common_volatile_table,
+ 	.precious_table = &s2mpg10_common_precious_table,
+-	.num_reg_defaults_raw = S2MPG10_COMMON_SPD_DEBUG4 + 1,
+-	.cache_type = REGCACHE_FLAT,
++	.cache_type = REGCACHE_FLAT_S,
  };
  
-+enum envs_nrp {
-+	need_resched_nrp,
-+	env_max_nrp,
-+	env_max_stored_nrp = need_resched_nrp,
-+};
-+
-+_Static_assert(env_max_stored_nrp <= MAX_HA_ENV_LEN, "Not enough slots");
-+
- struct automaton_nrp {
- 	char *state_names[state_max_nrp];
- 	char *event_names[event_max_nrp];
-+	char *env_names[env_max_nrp];
- 	unsigned char function[state_max_nrp][event_max_nrp];
- 	unsigned char initial_state;
- 	bool final_states[state_max_nrp];
-@@ -38,40 +51,71 @@ static const struct automaton_nrp automaton_nrp = {
- 		"preempt_irq",
- 		"any_thread_running",
- 		"nested_preempt",
-+		"racing_preempt",
-+		"racing_resched",
- 		"rescheduling",
- 	},
- 	.event_names = {
--		"irq_entry",
-+		"irq_entry_preempt",
- 		"sched_need_resched",
-+		"sched_switch_preempt",
- 		"schedule_entry",
- 		"schedule_entry_preempt",
-+		"schedule_exit_vain",
-+	},
-+	.env_names = {
-+		"need_resched",
- 	},
- 	.function = {
- 		{
-+			preempt_irq_nrp,
- 			preempt_irq_nrp,
- 			preempt_irq_nrp,
- 			nested_preempt_nrp,
- 			nested_preempt_nrp,
-+			preempt_irq_nrp,
- 		},
- 		{
--			any_thread_running_nrp,
-+			preempt_irq_nrp,
- 			rescheduling_nrp,
- 			any_thread_running_nrp,
--			INVALID_STATE,
-+			any_thread_running_nrp,
-+			racing_preempt_nrp,
-+			any_thread_running_nrp,
- 		},
- 		{
--			nested_preempt_nrp,
- 			preempt_irq_nrp,
-+			preempt_irq_nrp,
-+			nested_preempt_nrp,
-+			any_thread_running_nrp,
- 			any_thread_running_nrp,
-+			nested_preempt_nrp,
-+		},
-+		{
-+			racing_preempt_nrp,
-+			racing_resched_nrp,
-+			INVALID_STATE,
-+			INVALID_STATE,
-+			INVALID_STATE,
-+			INVALID_STATE,
-+		},
-+		{
-+			racing_resched_nrp,
-+			rescheduling_nrp,
-+			any_thread_running_nrp,
-+			INVALID_STATE,
-+			INVALID_STATE,
- 			any_thread_running_nrp,
- 		},
- 		{
- 			preempt_irq_nrp,
- 			rescheduling_nrp,
-+			rescheduling_nrp,
- 			any_thread_running_nrp,
- 			any_thread_running_nrp,
-+			rescheduling_nrp,
- 		},
- 	},
- 	.initial_state = preempt_irq_nrp,
--	.final_states = { 0, 1, 0, 0 },
-+	.final_states = { 0, 1, 0, 0, 0, 0 },
+ static const struct regmap_range s2mpg10_pmic_registers[] = {
+@@ -142,8 +141,7 @@ static const struct regmap_config s2mpg10_regmap_config_pmic = {
+ 	.rd_table = &s2mpg10_pmic_rd_table,
+ 	.volatile_table = &s2mpg10_pmic_volatile_table,
+ 	.precious_table = &s2mpg10_pmic_precious_table,
+-	.num_reg_defaults_raw = S2MPG10_PMIC_LDO_SENSE4 + 1,
+-	.cache_type = REGCACHE_FLAT,
++	.cache_type = REGCACHE_FLAT_S,
  };
-diff --git a/kernel/trace/rv/monitors/nrp/nrp_trace.h b/kernel/trace/rv/monitors/nrp/nrp_trace.h
-index 2e13497de3b6..70682a53261a 100644
---- a/kernel/trace/rv/monitors/nrp/nrp_trace.h
-+++ b/kernel/trace/rv/monitors/nrp/nrp_trace.h
-@@ -12,4 +12,8 @@ DEFINE_EVENT(event_da_monitor_id, event_nrp,
- DEFINE_EVENT(error_da_monitor_id, error_nrp,
- 	     TP_PROTO(int id, char *state, char *event),
- 	     TP_ARGS(id, state, event));
-+
-+DEFINE_EVENT(error_env_da_monitor_id, error_env_nrp,
-+	     TP_PROTO(int id, char *state, char *event, char *env),
-+	     TP_ARGS(id, state, event, env));
- #endif /* CONFIG_RV_MON_NRP */
-diff --git a/kernel/trace/rv/rv_trace.h b/kernel/trace/rv/rv_trace.h
-index 2f8a932432c9..373e939d8b3c 100644
---- a/kernel/trace/rv/rv_trace.h
-+++ b/kernel/trace/rv/rv_trace.h
-@@ -154,7 +154,6 @@ DECLARE_EVENT_CLASS(error_da_monitor_id,
  
- #include <monitors/wwnr/wwnr_trace.h>
- #include <monitors/snroc/snroc_trace.h>
--#include <monitors/nrp/nrp_trace.h>
- #include <monitors/sssw/sssw_trace.h>
- // Add new monitors based on CONFIG_DA_MON_EVENTS_ID here
+ static const struct regmap_range s2mpg10_rtc_registers[] = {
+@@ -172,8 +170,7 @@ static const struct regmap_config s2mpg10_regmap_config_rtc = {
+ 	.max_register = S2MPG10_RTC_OSC_CTRL,
+ 	.rd_table = &s2mpg10_rtc_rd_table,
+ 	.volatile_table = &s2mpg10_rtc_volatile_table,
+-	.num_reg_defaults_raw = S2MPG10_RTC_OSC_CTRL + 1,
+-	.cache_type = REGCACHE_FLAT,
++	.cache_type = REGCACHE_FLAT_S,
+ };
  
-@@ -189,6 +188,7 @@ DECLARE_EVENT_CLASS(error_env_da_monitor_id,
+ static const struct regmap_range s2mpg10_meter_registers[] = {
+@@ -217,8 +214,7 @@ static const struct regmap_config s2mpg10_regmap_config_meter = {
+ 	.wr_table = &s2mpg10_meter_wr_table,
+ 	.rd_table = &s2mpg10_meter_rd_table,
+ 	.volatile_table = &s2mpg10_meter_volatile_table,
+-	.num_reg_defaults_raw = S2MPG10_METER_BUCK_METER_TRIM3 + 1,
+-	.cache_type = REGCACHE_FLAT,
++	.cache_type = REGCACHE_FLAT_S,
+ };
  
- #include <monitors/stall/stall_trace.h>
- #include <monitors/nomiss/nomiss_trace.h>
-+#include <monitors/nrp/nrp_trace.h>
- // Add new monitors based on CONFIG_HA_MON_EVENTS_ID here
+ static const struct regmap_range s2mpg11_common_registers[] = {
+@@ -273,8 +269,7 @@ static const struct regmap_config s2mpg11_regmap_config_common = {
+ 	.rd_table = &s2mpg11_common_rd_table,
+ 	.volatile_table = &s2mpg11_common_volatile_table,
+ 	.precious_table = &s2mpg11_common_precious_table,
+-	.num_reg_defaults_raw = S2MPG11_COMMON_SPD_DEBUG4 + 1,
+-	.cache_type = REGCACHE_FLAT,
++	.cache_type = REGCACHE_FLAT_S,
+ };
  
- #endif
-diff --git a/tools/verification/models/sched/nrp.dot b/tools/verification/models/sched/nrp.dot
-index 77bb64669416..ce00d79291fa 100644
---- a/tools/verification/models/sched/nrp.dot
-+++ b/tools/verification/models/sched/nrp.dot
-@@ -6,22 +6,33 @@ digraph state_automaton {
- 	{node [shape = circle] "nested_preempt"};
- 	{node [shape = plaintext, style=invis, label=""] "__init_preempt_irq"};
- 	{node [shape = circle] "preempt_irq"};
-+	{node [shape = circle] "racing_preempt"};
-+	{node [shape = circle] "racing_resched"};
- 	{node [shape = circle] "rescheduling"};
- 	"__init_preempt_irq" -> "preempt_irq";
- 	"any_thread_running" [label = "any_thread_running", color = green3];
--	"any_thread_running" -> "any_thread_running" [ label = "schedule_entry\nirq_entry" ];
-+	"any_thread_running" -> "any_thread_running" [ label = "schedule_entry\nschedule_exit_vain\nsched_switch_preempt" ];
-+	"any_thread_running" -> "preempt_irq" [ label = "irq_entry_preempt" ];
-+	"any_thread_running" -> "racing_preempt" [ label = "schedule_entry_preempt;need_resched == 1" ];
- 	"any_thread_running" -> "rescheduling" [ label = "sched_need_resched" ];
- 	"nested_preempt" [label = "nested_preempt"];
- 	"nested_preempt" -> "any_thread_running" [ label = "schedule_entry_preempt\nschedule_entry" ];
--	"nested_preempt" -> "nested_preempt" [ label = "irq_entry" ];
--	"nested_preempt" -> "preempt_irq" [ label = "sched_need_resched" ];
-+	"nested_preempt" -> "nested_preempt" [ label = "sched_switch_preempt\nschedule_exit_vain" ];
-+	"nested_preempt" -> "preempt_irq" [ label = "sched_need_resched\nirq_entry_preempt" ];
- 	"preempt_irq" [label = "preempt_irq"];
- 	"preempt_irq" -> "nested_preempt" [ label = "schedule_entry_preempt\nschedule_entry" ];
--	"preempt_irq" -> "preempt_irq" [ label = "irq_entry\nsched_need_resched" ];
-+	"preempt_irq" -> "preempt_irq" [ label = "irq_entry_preempt\nsched_switch_preempt\nschedule_exit_vain\nsched_need_resched" ];
-+	"racing_preempt" [label = "racing_preempt"];
-+	"racing_preempt" -> "racing_preempt" [ label = "irq_entry_preempt" ];
-+	"racing_preempt" -> "racing_resched" [ label = "sched_need_resched" ];
-+	"racing_resched" [label = "racing_resched"];
-+	"racing_resched" -> "any_thread_running" [ label = "sched_switch_preempt\nschedule_exit_vain" ];
-+	"racing_resched" -> "racing_resched" [ label = "irq_entry_preempt" ];
-+	"racing_resched" -> "rescheduling" [ label = "sched_need_resched" ];
- 	"rescheduling" [label = "rescheduling"];
- 	"rescheduling" -> "any_thread_running" [ label = "schedule_entry_preempt\nschedule_entry" ];
--	"rescheduling" -> "preempt_irq" [ label = "irq_entry" ];
--	"rescheduling" -> "rescheduling" [ label = "sched_need_resched" ];
-+	"rescheduling" -> "preempt_irq" [ label = "irq_entry_preempt" ];
-+	"rescheduling" -> "rescheduling" [ label = "sched_need_resched\nsched_switch_preempt\nschedule_exit_vain" ];
- 	{ rank = min ;
- 		"__init_preempt_irq";
- 		"preempt_irq";
+ static const struct regmap_range s2mpg11_pmic_registers[] = {
+@@ -327,8 +322,7 @@ static const struct regmap_config s2mpg11_regmap_config_pmic = {
+ 	.rd_table = &s2mpg11_pmic_rd_table,
+ 	.volatile_table = &s2mpg11_pmic_volatile_table,
+ 	.precious_table = &s2mpg11_pmic_precious_table,
+-	.num_reg_defaults_raw = S2MPG11_PMIC_LDO_SENSE2 + 1,
+-	.cache_type = REGCACHE_FLAT,
++	.cache_type = REGCACHE_FLAT_S,
+ };
+ 
+ static const struct regmap_range s2mpg11_meter_registers[] = {
+@@ -371,8 +365,7 @@ static const struct regmap_config s2mpg11_regmap_config_meter = {
+ 	.wr_table = &s2mpg11_meter_wr_table,
+ 	.rd_table = &s2mpg11_meter_rd_table,
+ 	.volatile_table = &s2mpg11_meter_volatile_table,
+-	.num_reg_defaults_raw = S2MPG11_METER_LPF_DATA_NTC7_2 + 1,
+-	.cache_type = REGCACHE_FLAT,
++	.cache_type = REGCACHE_FLAT_S,
+ };
+ 
+ struct sec_pmic_acpm_shared_bus_context {
+
 -- 
-2.56.1
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
