@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385957;
-	b=LBWkm2Zx40FdFKPsmqrK1wVO/15Qga2oC9KyjRiVd1JgGiiDHronYWbMSa6A+pSkPKTk
-	 00U6VS5HSCkYoqsAZO65mrcwHVEkC4fPui6NMJeBIHi7c0fO91hplVbHLHopR8we0wLg9
-	 p8TtYuUW3bEcsLrS9S4Bz4dGh5PMybyo6X1QO6jlszDLvMAxQ6k3xteuQYu3d7PDles0T
-	 znru3XdgzzCRGovdM/9slqTp8gIC8jxcxuHoHk4JoZ41ef9nAxN/ibPtg8RBVAbXpT6tr
-	 kUeCaqQe3OJSRqsLP1qUbjIkbkJbYXpCSV/ySgTW92/JZmO+1wPw/Wlc06K0TOEamzA==
+	t=1797386044;
+	b=W+QQ6DMKuizosz/YALP+0k9PF1IFG1ZYZLLiEOWyu8/SstIp2uGrMG0SKRAhXJfkPNWV
+	 d1C6ySIaKMyD5xdU1momhm6ri+33GRsL6F3g02ujkZXN8e/5smIIXUd0M5C4+K2TUN4Wq
+	 /mFHvLvcbCcjfX70xWV9g/l9dDnNLOBYlHTMZ33U34fQau0QiVeuMtobYpj51tWsyMfCS
+	 nHRF7OGhAUo9Yzp8aIxoGq1SyQ3aUEp/CnqGHby+C3iLGgKzwDHlOCwmxBaml3R4pLeLI
+	 92HWAH4yYKMLe6duCmaZTR7NHAkKbCF9g/RqnASnwNfBhIb1BlllnL3mosdxm6BExGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386044;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ROH0kr87pWi3AN3DJLv60fy/tIK5TbOMD37xgFcnqNM=;
-	b=ivj9kNKBqz1c5e8XO6Yh+yWg0KtvEPHM48GYhllCUtXTLWsdFpWt7mVAauM221L25a41
-	 7a4LI1Ua+mj4uHPBLCc39jj13iUamL6IdMRnKOLJwRsGt8qimvO+fLfKe49NjuEfQEeuq
-	 7WSj3RjW3UyiC4PV/FUKoITGSAg4diupfKY+H3uapVkmkrPH9Gdar9t7tT7Ay0W/Vaz/B
-	 uSYJ1pna702jrXHBqr1BqECKEm6mXJyNX1NXKWd6rI9bUZuj059r3545l79L7JpmwGaEN
-	 JpnKBziFPvYTCw4zYVDjmu+BdtpjN0mfbERI5/y7Bd/dlP6rFL0iO4fB3ekU1/JdsuQ==
+	bh=VQFTGBQra2HW0S+kVkYd0xr64iIRM1e19Q/IKAMbMt8=;
+	b=tiZ0mZNgkcxIvNuSWAuqfehO2JuGp1Mz2qFMD0LqhdXO1tql4xn+pIH1miFsZb+IluN7
+	 gdvseh1V7Hn9Opx/9mtGaZO5kCyda/WJ+fiwLabKDiMeH8vZKJ6V9NVso0OOBXuIg5oLW
+	 Th43BvS/S0vb9wLQWzfRPPa3hNOzT/RYmTHLvVG+cMJiW6EBiH4/XoAi8kydsoo8wuhkE
+	 Fy9P4KqFsOXYONlZFe+9ftKX4wFsjlPqgDme4PpBm0bFJVlK28W67WxsQ+1ByAKNCPmZ7
+	 6bcyQD436RzyZ57onZ/Dl6lws3AzV0XP+0xkOugFRYSQolIolG7BRvzGyTyoyDk77RQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=erNTxvKb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YS5obZjm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3F6E606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:52:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39E0D606A31F
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:54:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=erNTxvKb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B4A21F01566;
-	Wed, 16 Dec 2026 01:52:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YS5obZjm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A37B1F00936;
+	Wed, 16 Dec 2026 01:54:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797385957;
-	bh=ROH0kr87pWi3AN3DJLv60fy/tIK5TbOMD37xgFcnqNM=;
+	s=k20260515; t=1797386043;
+	bh=VQFTGBQra2HW0S+kVkYd0xr64iIRM1e19Q/IKAMbMt8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=erNTxvKbGkES8v2su4OW9nK+K55UIYnmo15gIrVDYj7QkHPwqo7tHHz7sKYTc0LfF
-	 te5pYxM4Y2L3oBxG4t0mPusF+M/bM3lwuxfej88PXn5lSaS/sPj3xOVusFYGlyRxh3
-	 jv3SVVuCnd/DwSSGVjFuk+DCMM/dpQCmIq21r0YoVshxDh6X+JXtS34MHLJHaHikLR
-	 p6Wu0u+ejmvKtdICMmGMW5NjNbIB3D2GksiAGloLjEfr67+aBYhhC2damTFHvUAGjB
-	 KCvx1bnsIazV1M+nLqmVLl74MoiO+0hgYHt2ccpfNebtcW/CTYOknEJTgcButyO7BT
-	 wwL0sz8int0nw==
+	b=YS5obZjmK8pJ1BvsH950rFHDcxLeu5NhX5rpaB7PDY0hpa515W4+9SqRxjUg9hr4m
+	 76kgpO77/MTQiw6lsSuyrDURNfDkHTJs2nR6R/yKGDDsXTrNOS3AzhmshvQstzekUV
+	 O0P3iV+zNh6vjh36OY/PnmXVzxjbxFAGnbKV63WAUO5B7uVw3cVov0PlFaMj+s9ghB
+	 hrrR9PcfWQjJSG82lz55V7mpULUW6JU8Oye3VCRIkf1UwOk5atp+ti3N+fscRKj1Tv
+	 nI86FRRLuHDipWrgunPwj0IwnEVDHUBUKBYIoM4d7KSMDzv0uYNaCYlfNLWB8n0UT5
+	 9Iu2Cg0zV2Gmw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Shakeel Butt <shakeel.butt@linux.dev>,
+Cc: Chris Down <chris@chrisdown.name>,
 	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 2/2] cgroup/freezer: check own tasks and descendants for the frozen state
-Date: Tue, 15 Dec 2026 20:52:35 -0500
-Message-ID: <20261216015218.1469945-2-sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/2] selftests/cgroup: Test parsing of long fractions in cpu.uclamp.min
+Date: Tue, 15 Dec 2026 20:54:01 -0500
+Message-ID: <20261216015356.1472144-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216015218.1469945-1-sashal@kernel.org>
-References: <2026121503-reclusive-squire-8efb@gregkh>
- <20261216015218.1469945-1-sashal@kernel.org>
+In-Reply-To: <2026121519-outwit-grievous-cfc8@gregkh>
+References: <2026121519-outwit-grievous-cfc8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,130 +61,125 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
+From: Chris Down <chris@chrisdown.name>
 
-[ Upstream commit 4e381a1ef59ed36fbfcbb2061bad057a3b496d92 ]
+[ Upstream commit af8b797b745780ff011d38e3fe6aeae775248242 ]
 
-A cgroup with its own tasks and child cgroups can report frozen=1 while
-part of its subtree still runs. cgroup2 allows this layout in threaded
-cgroups, and in domain cgroups that don't enable a domain controller for
-their children.
+Add a test to test_cpu that writes values to cpu.uclamp.min and reads
+them back, checking that they are rounded to two decimal places and
+that malformed or out of range values are rejected.
 
-cgroup_update_frozen() only looks at the cgroup's own tasks, and
-cgroup_propagate_frozen() only looks at its descendants. So a parent can
-become frozen when only one of the two is frozen. The wrong state can also
-stay after a thaw: cgroup_do_freeze() skips the update while a descendant
-is unfrozen, and a stopped task is not woken to fix it.
-
-Use one test everywhere: CGRP_FREEZE is set, all own tasks are frozen and
-all descendants are frozen. Merge cgroup_propagate_frozen() into
-cgroup_update_frozen() and always call it from cgroup_do_freeze().
-
-Reproduced in a VM with a task stuck in D state, writing to an fsfreeze'd
-filesystem. With the stuck task in the child or in the parent, the parent
-reported frozen=1. With a stopped task moved into the parent, the parent
-still reported frozen=1 after the thaw. With this patch it reports
-frozen=0 in all three cases.
-
-Fixes: 76f969e8948d ("cgroup: cgroup v2 freezer")
-Cc: stable@vger.kernel.org # v5.2+
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Signed-off-by: Chris Down <chris@chrisdown.name>
 Signed-off-by: Tejun Heo <tj@kernel.org>
+Stable-dep-of: f7d2a428108d ("cgroup: Preserve sign for fractional input")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/cgroup/freezer.c | 63 ++++++++++++++++-------------------------
- 1 file changed, 24 insertions(+), 39 deletions(-)
+ tools/testing/selftests/cgroup/config     |  4 ++
+ tools/testing/selftests/cgroup/test_cpu.c | 71 +++++++++++++++++++++++
+ 2 files changed, 75 insertions(+)
 
-diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-index c09914eda052f..75a0b0ab418fa 100644
---- a/kernel/cgroup/freezer.c
-+++ b/kernel/cgroup/freezer.c
-@@ -31,53 +31,39 @@ static bool cgroup_update_frozen_flag(struct cgroup *cgrp, bool frozen)
+diff --git a/tools/testing/selftests/cgroup/config b/tools/testing/selftests/cgroup/config
+index 39f979690dd3b..c8b2c95a186e1 100644
+--- a/tools/testing/selftests/cgroup/config
++++ b/tools/testing/selftests/cgroup/config
+@@ -2,5 +2,9 @@ CONFIG_CGROUPS=y
+ CONFIG_CGROUP_CPUACCT=y
+ CONFIG_CGROUP_FREEZER=y
+ CONFIG_CGROUP_SCHED=y
++CONFIG_CPU_FREQ=y
++CONFIG_CPU_FREQ_GOV_SCHEDUTIL=y
+ CONFIG_MEMCG=y
+ CONFIG_PAGE_COUNTER=y
++CONFIG_UCLAMP_TASK=y
++CONFIG_UCLAMP_TASK_GROUP=y
+diff --git a/tools/testing/selftests/cgroup/test_cpu.c b/tools/testing/selftests/cgroup/test_cpu.c
+index 55394f8a63979..4555df4db1808 100644
+--- a/tools/testing/selftests/cgroup/test_cpu.c
++++ b/tools/testing/selftests/cgroup/test_cpu.c
+@@ -807,6 +807,76 @@ static int test_cpucg_max_nested(const char *root)
+ 	return ret;
  }
  
- /*
-- * Propagate the cgroup frozen state upwards by the cgroup tree.
-+ * A cgroup is frozen when it has to be frozen (CGRP_FREEZE bit set), all of
-+ * its own tasks are frozen and/or stopped, and all of its descendants are
-+ * frozen.  A non-leaf cgroup can have tasks of its own: threaded cgroups always
-+ * can, and domain cgroups can while no domain controller is enabled in their
-+ * subtree_control.
-  */
--static void cgroup_propagate_frozen(struct cgroup *cgrp, bool frozen)
-+static bool cgroup_frozen_state(struct cgroup *cgrp)
- {
--	int desc = 1;
--
--	/*
--	 * If the new state is frozen, some freezing ancestor cgroups may change
--	 * their state too, depending on if all their descendants are frozen.
--	 *
--	 * Otherwise, all ancestor cgroups are forced into the non-frozen state.
--	 */
--	while ((cgrp = cgroup_parent(cgrp))) {
--		if (frozen) {
--			cgrp->freezer.nr_frozen_descendants += desc;
--			if (!test_bit(CGRP_FREEZE, &cgrp->flags) ||
--			    (cgrp->freezer.nr_frozen_descendants !=
--			    cgrp->nr_descendants))
--				continue;
--		} else {
--			cgrp->freezer.nr_frozen_descendants -= desc;
--		}
--
--		if (cgroup_update_frozen_flag(cgrp, frozen))
--			desc++;
--	}
-+	/* __cgroup_task_count() walks the css_sets, test it last */
-+	return test_bit(CGRP_FREEZE, &cgrp->flags) &&
-+	       cgrp->freezer.nr_frozen_descendants == cgrp->nr_descendants &&
-+	       cgrp->freezer.nr_frozen_tasks == __cgroup_task_count(cgrp);
- }
- 
- /*
-- * Revisit the cgroup frozen state.
-- * Checks if the cgroup is really frozen and perform all state transitions.
-+ * Revisit the frozen state of @cgrp and propagate a change to the ancestors.
-+ * delta counts the cgroups below the one being looked at whose frozen state
-+ * changed in this update, negative if they were unfrozen.
-  */
- void cgroup_update_frozen(struct cgroup *cgrp)
- {
--	bool frozen;
-+	int delta = 0;
- 
--	/*
--	 * If the cgroup has to be frozen (CGRP_FREEZE bit set),
--	 * and all tasks are frozen and/or stopped, let's consider
--	 * the cgroup frozen. Otherwise it's not frozen.
--	 */
--	frozen = test_bit(CGRP_FREEZE, &cgrp->flags) &&
--		cgrp->freezer.nr_frozen_tasks == __cgroup_task_count(cgrp);
-+	lockdep_assert_held(&css_set_lock);
- 
--	/* If flags is updated, update the state of ancestor cgroups. */
--	if (cgroup_update_frozen_flag(cgrp, frozen))
--		cgroup_propagate_frozen(cgrp, frozen);
-+	do {
-+		bool frozen;
++static int test_cpucg_uclamp_parse(const char *root)
++{
++	static const struct {
++		char *input;
++		char *expected;	/* NULL if the write must fail */
++	} cases[] = {
++		{ "12.34", "12.34\n" },
++		{ "50", "50.00\n" },
++		{ "0.125", "0.13\n" },
++		{ "0.999", "1.00\n" },
++		{ "100.01", NULL },
++		{ "abc", NULL },
++		{ "0.5000000000000", "0.50\n" },
++		{ "0.123456789012", "0.12\n" },
++		{ "0.99999999999999999999", "1.00\n" },
++		{ "0.0000000000000000000000000000000000", "0.00\n" },
++	};
++	int ret = KSFT_FAIL;
++	char buf[64];
++	char *cpucg;
++	int i, err;
 +
-+		cgrp->freezer.nr_frozen_descendants += delta;
-+		frozen = cgroup_frozen_state(cgrp);
-+		if (cgroup_update_frozen_flag(cgrp, frozen))
-+			delta += frozen ? 1 : -1;
-+	} while (delta && (cgrp = cgroup_parent(cgrp)));
- }
- 
- /*
-@@ -214,8 +200,7 @@ static void cgroup_do_freeze(struct cgroup *cgrp, bool freeze)
- 	 * and cgroups which descendants are already in the desired state.
- 	 */
- 	spin_lock_irq(&css_set_lock);
--	if (cgrp->nr_descendants == cgrp->freezer.nr_frozen_descendants)
--		cgroup_update_frozen(cgrp);
-+	cgroup_update_frozen(cgrp);
- 	spin_unlock_irq(&css_set_lock);
- }
++	cpucg = cg_name(root, "cpucg_test");
++	if (!cpucg)
++		goto cleanup;
++
++	if (cg_create(cpucg))
++		goto cleanup;
++
++	if (cg_read(cpucg, "cpu.uclamp.min", buf, sizeof(buf))) {
++		ret = KSFT_SKIP;
++		goto cleanup;
++	}
++
++	for (i = 0; i < ARRAY_SIZE(cases); i++) {
++		err = cg_write(cpucg, "cpu.uclamp.min", cases[i].input);
++
++		if (!cases[i].expected) {
++			if (!err) {
++				ksft_print_msg("%s was accepted\n", cases[i].input);
++				goto cleanup;
++			}
++			continue;
++		}
++
++		if (err) {
++			ksft_print_msg("%s was rejected: %s\n", cases[i].input,
++				       strerror(-err));
++			goto cleanup;
++		}
++
++		if (cg_read(cpucg, "cpu.uclamp.min", buf, sizeof(buf)))
++			goto cleanup;
++
++		if (strcmp(buf, cases[i].expected)) {
++			ksft_print_msg("%s reads back as %s", cases[i].input,
++				       buf);
++			goto cleanup;
++		}
++	}
++
++	ret = KSFT_PASS;
++
++cleanup:
++	cg_destroy(cpucg);
++	free(cpucg);
++
++	return ret;
++}
++
+ #define T(x) { x, #x }
+ struct cpucg_test {
+ 	int (*fn)(const char *root);
+@@ -821,6 +891,7 @@ struct cpucg_test {
+ 	T(test_cpucg_nested_weight_underprovisioned),
+ 	T(test_cpucg_max),
+ 	T(test_cpucg_max_nested),
++	T(test_cpucg_uclamp_parse),
+ };
+ #undef T
  
 -- 
 2.53.0
