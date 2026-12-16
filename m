@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385467;
-	b=n1iMkYz5xtPsZe7txiMpgjDnnluJL9j2ojGSP+RqMfGrYgagwMDgqjt+WKWRYYIejuqf
-	 PmB86Hu4yIz7oKTrry8WoC9gU6Zd54Pc/IDQP96xY2r3m7pHUhE/qUhEmVemigMNBIJgl
-	 CC3MXyBDBnzOjlfdL/fcknHSnfcdiMx7d+B0dbyik6J8r2rp63ZwxB3ihdaJQ0J28iyMG
-	 qLh3sL0xjzD6hxbA6bNQPaaAx5xlaqQqcsIVcr89Me24ZShzRvP7Jc+OZi2WwHlNO5DPy
-	 Tt6O+9y1TIwdBdxkX7ln1cKLXeAVWfexRpjYau63KGqNfeTvkbx6QJp2ci0CFX0QeYg==
+	t=1797385477;
+	b=WUNZDsf1xZjTBJpyCQ/V2zHnsMpbj+Vv/jcB1DqQejo0zRg1Atw3Zqk9iGWOGryBLfhD
+	 cH75cjvlzm8ZUZmFYLsLlj9e9Yvm60taEVMsYKZ9ZCU+gTKobIjhB/P/yoiWDfrPOhCoC
+	 QSzGpeGVnHuzeiBjYrGGEIF2uk318oVHeUn8lTB1HuYJKC051g0U8IhLF935KQQEEti21
+	 G1LCWJcQ8d4vjsmvyEFGTu3zXgII4RCLUcKd85mug7TvcLGYUx0JcXNq+fv89y6EeEUNl
+	 w6K8VyNJD/XP12+2csWR/uz8M392GACOjWESEXXCy23fUI6y2qVkXpO21JnoSfWDLEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385467;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385477;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ROH0kr87pWi3AN3DJLv60fy/tIK5TbOMD37xgFcnqNM=;
-	b=KYTsWJp1Pi/68frMdUJ4OHtKZTLoTDe994lJQdsDnHRT3HD/+NWNj86WAd3BI7bx4Nnz
-	 VoIfkordGwm/LcgFzpAMTJf92lbrqU/8TC+UZFNqGe70DI/EA23L2L6T+kEczwaNlk+mu
-	 VREKxefUrbCl6kEv+A299ovxHvzMFA63X8AzkJwNMR0vwYRSgivB0S9GQ23E7vJEs/1Y1
-	 sCOXHNqdjMa4SqoRS1TKqeIpiO2cGCLKeap6OsQSG3RERew7NyscFxbBhUadw532mgyFA
-	 dWFio4bxGbW7Hk/+qOWw7oNTD/IPBiZK0pRQCHXewOOMzeGx+ty76qduna/GKGao8BA==
+	bh=Jlvf/OTjS496rVqdTlsOx4ta+YRxxStgr4kDPXoZrY4=;
+	b=F0OXkBVCmc8uMV4G9uBV4ZS0INjcOfoz4Uqx6ytUoO7mbH1hF8makknF0G5PXqlpTEBD
+	 X6yMuEN2AXTqs2mV/dWe/Vh8TimGli9lzaeY0zdVxYnipyEHWabTm8Rb0LjosFUowzI9W
+	 aNTjDxWEn/0gnzdm+kitCNSq/AQt/Z3JzlXX+qUfE2KPhzL+buOEt0itI+5J5T2IRYCBE
+	 VkCy+7BMzMK72iDJbJHJxoyfhcx82L1SIisoqCPxT/f3bEzF16XbtN+KAeplzvlUBla9I
+	 DMTG9LehCYYXReYjgJH45tA9mBjKn/JVmyEt05yrrsB89cs650VTl8782ImI9awFc5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGIm932C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNg4iQ7Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A0D606A33C
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:44:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD74606A33A
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:44:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LGIm932C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBDF11F01566;
-	Wed, 16 Dec 2026 01:44:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LNg4iQ7Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D30411F01562;
+	Wed, 16 Dec 2026 01:44:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797385467;
-	bh=ROH0kr87pWi3AN3DJLv60fy/tIK5TbOMD37xgFcnqNM=;
+	s=k20260515; t=1797385477;
+	bh=Jlvf/OTjS496rVqdTlsOx4ta+YRxxStgr4kDPXoZrY4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LGIm932CGs6XrqwCE1uWftbISktGv0xR+FVYtvmNmN5ULC3mHAaFcIONqQT7h+RbX
-	 EW+EY4UJ9kAQmrnNnsohQBzIiq/yog5ZA1jT88nFWIjzzm0n6yiGRLd0sWxM9ybs3M
-	 eXchSuckrKU2+hOAhCRF464JPCFAxylIoRsj8PgsR585MH63gHcetGiUoGfcC/FrKT
-	 0aF3ha+7Np0lviJ6e+XoL+UhF/QUkWwFOJRbZFinmIVSlOwz+cqr8dCqsgYekyVK+0
-	 XElbh/OO/YppHN5C1/NUvxVStBeW93wlpKK7KEHTMH8egNyOZzSs8w+ITYvYZURS2Z
-	 7BoKsNobUnTAA==
+	b=LNg4iQ7ZAoxaLYJQ6VEt+rm1AvVELPfTAUJo8F/tBBiV676qdzgDLwwQ2pXz6+SAQ
+	 xR/HB50CNZAeO6iQdOESCEr36+Jhu86OJKO9296oWeRz8BUADc30Jpi95DkmJPx+pP
+	 yN1i86P1itkSdH2xrXM/qlOHUTNPtnuzV0Fe4eLwoCV+OvTQsS6zzbrgJhHkvgK8gQ
+	 Gv/f56JYzDT1PPKg32Vao7wGmPCsfoggNNKsWPQviPQuuGNJW7x527PRHg2mPwzxsF
+	 jI6YW2+a6qRjKrrLd+Vk6/oRzlvo/Q+Nb9q8NhQMena1BPX7K/e4MIic9RhhDy4XT9
+	 frqgaxEN8nMhQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Shakeel Butt <shakeel.butt@linux.dev>,
-	Tejun Heo <tj@kernel.org>,
+Cc: Biju Das <biju.das.jz@bp.renesas.com>,
+	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 2/2] cgroup/freezer: check own tasks and descendants for the frozen state
-Date: Tue, 15 Dec 2026 20:44:24 -0500
-Message-ID: <20261216014406.1441627-2-sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/5] serial: sh-sci: Update rx_trigger size for RZ/T2H RSCI
+Date: Tue, 15 Dec 2026 20:44:31 -0500
+Message-ID: <20261216014428.1438628-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216014406.1441627-1-sashal@kernel.org>
-References: <2026121502-giddily-fondly-d1ff@gregkh>
- <20261216014406.1441627-1-sashal@kernel.org>
+In-Reply-To: <2026121516-construct-subfloor-250b@gregkh>
+References: <2026121516-construct-subfloor-250b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,131 +62,36 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Shakeel Butt <shakeel.butt@linux.dev>
+From: Biju Das <biju.das.jz@bp.renesas.com>
 
-[ Upstream commit 4e381a1ef59ed36fbfcbb2061bad057a3b496d92 ]
+[ Upstream commit 3a3ab10245b6779e32114bc70052ec7a8a380152 ]
 
-A cgroup with its own tasks and child cgroups can report frozen=1 while
-part of its subtree still runs. cgroup2 allows this layout in threaded
-cgroups, and in domain cgroups that don't enable a domain controller for
-their children.
+The RZ/T2H RSCI has 16-stage FIFO. Like other SoCs, set the default
+rx_trigger as the fifosize.
 
-cgroup_update_frozen() only looks at the cgroup's own tasks, and
-cgroup_propagate_frozen() only looks at its descendants. So a parent can
-become frozen when only one of the two is frozen. The wrong state can also
-stay after a thaw: cgroup_do_freeze() skips the update while a descendant
-is unfrozen, and a stopped task is not woken to fix it.
-
-Use one test everywhere: CGRP_FREEZE is set, all own tasks are frozen and
-all descendants are frozen. Merge cgroup_propagate_frozen() into
-cgroup_update_frozen() and always call it from cgroup_do_freeze().
-
-Reproduced in a VM with a task stuck in D state, writing to an fsfreeze'd
-filesystem. With the stuck task in the child or in the parent, the parent
-reported frozen=1. With a stopped task moved into the parent, the parent
-still reported frozen=1 after the thaw. With this patch it reports
-frozen=0 in all three cases.
-
-Fixes: 76f969e8948d ("cgroup: cgroup v2 freezer")
-Cc: stable@vger.kernel.org # v5.2+
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-Signed-off-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+Tested-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
+Link: https://patch.msgid.link/20251129164325.209213-3-biju.das.jz@bp.renesas.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Stable-dep-of: 36a24da14378 ("tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on T2H")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/cgroup/freezer.c | 63 ++++++++++++++++-------------------------
- 1 file changed, 24 insertions(+), 39 deletions(-)
+ drivers/tty/serial/sh-sci.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
-index c09914eda052f..75a0b0ab418fa 100644
---- a/kernel/cgroup/freezer.c
-+++ b/kernel/cgroup/freezer.c
-@@ -31,53 +31,39 @@ static bool cgroup_update_frozen_flag(struct cgroup *cgrp, bool frozen)
- }
- 
- /*
-- * Propagate the cgroup frozen state upwards by the cgroup tree.
-+ * A cgroup is frozen when it has to be frozen (CGRP_FREEZE bit set), all of
-+ * its own tasks are frozen and/or stopped, and all of its descendants are
-+ * frozen.  A non-leaf cgroup can have tasks of its own: threaded cgroups always
-+ * can, and domain cgroups can while no domain controller is enabled in their
-+ * subtree_control.
-  */
--static void cgroup_propagate_frozen(struct cgroup *cgrp, bool frozen)
-+static bool cgroup_frozen_state(struct cgroup *cgrp)
- {
--	int desc = 1;
--
--	/*
--	 * If the new state is frozen, some freezing ancestor cgroups may change
--	 * their state too, depending on if all their descendants are frozen.
--	 *
--	 * Otherwise, all ancestor cgroups are forced into the non-frozen state.
--	 */
--	while ((cgrp = cgroup_parent(cgrp))) {
--		if (frozen) {
--			cgrp->freezer.nr_frozen_descendants += desc;
--			if (!test_bit(CGRP_FREEZE, &cgrp->flags) ||
--			    (cgrp->freezer.nr_frozen_descendants !=
--			    cgrp->nr_descendants))
--				continue;
--		} else {
--			cgrp->freezer.nr_frozen_descendants -= desc;
--		}
--
--		if (cgroup_update_frozen_flag(cgrp, frozen))
--			desc++;
--	}
-+	/* __cgroup_task_count() walks the css_sets, test it last */
-+	return test_bit(CGRP_FREEZE, &cgrp->flags) &&
-+	       cgrp->freezer.nr_frozen_descendants == cgrp->nr_descendants &&
-+	       cgrp->freezer.nr_frozen_tasks == __cgroup_task_count(cgrp);
- }
- 
- /*
-- * Revisit the cgroup frozen state.
-- * Checks if the cgroup is really frozen and perform all state transitions.
-+ * Revisit the frozen state of @cgrp and propagate a change to the ancestors.
-+ * delta counts the cgroups below the one being looked at whose frozen state
-+ * changed in this update, negative if they were unfrozen.
-  */
- void cgroup_update_frozen(struct cgroup *cgrp)
- {
--	bool frozen;
-+	int delta = 0;
- 
--	/*
--	 * If the cgroup has to be frozen (CGRP_FREEZE bit set),
--	 * and all tasks are frozen and/or stopped, let's consider
--	 * the cgroup frozen. Otherwise it's not frozen.
--	 */
--	frozen = test_bit(CGRP_FREEZE, &cgrp->flags) &&
--		cgrp->freezer.nr_frozen_tasks == __cgroup_task_count(cgrp);
-+	lockdep_assert_held(&css_set_lock);
- 
--	/* If flags is updated, update the state of ancestor cgroups. */
--	if (cgroup_update_frozen_flag(cgrp, frozen))
--		cgroup_propagate_frozen(cgrp, frozen);
-+	do {
-+		bool frozen;
-+
-+		cgrp->freezer.nr_frozen_descendants += delta;
-+		frozen = cgroup_frozen_state(cgrp);
-+		if (cgroup_update_frozen_flag(cgrp, frozen))
-+			delta += frozen ? 1 : -1;
-+	} while (delta && (cgrp = cgroup_parent(cgrp)));
- }
- 
- /*
-@@ -214,8 +200,7 @@ static void cgroup_do_freeze(struct cgroup *cgrp, bool freeze)
- 	 * and cgroups which descendants are already in the desired state.
- 	 */
- 	spin_lock_irq(&css_set_lock);
--	if (cgrp->nr_descendants == cgrp->freezer.nr_frozen_descendants)
--		cgroup_update_frozen(cgrp);
-+	cgroup_update_frozen(cgrp);
- 	spin_unlock_irq(&css_set_lock);
- }
- 
+diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
+index 20a833a80baf4..692b239522f86 100644
+--- a/drivers/tty/serial/sh-sci.c
++++ b/drivers/tty/serial/sh-sci.c
+@@ -3156,7 +3156,7 @@ static int sci_init_single(struct platform_device *dev,
+ 			sci_port->rx_trigger = 8;
+ 		break;
+ 	case SCI_PORT_RSCI:
+-		sci_port->rx_trigger = 15;
++		sci_port->rx_trigger = 16;
+ 		break;
+ 	default:
+ 		sci_port->rx_trigger = 1;
 -- 
 2.53.0
 
