@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440732;
-	b=DZE2CQeQFE8URptORySxedYEB390uPFnNAWvNwb489w2tuvJxn57Cy7VLBWuQ+Z3IMEH
-	 BlbtL6Gajg1OZmpYejqdNo+gJRSE2xHPSBhnWJzlykgNP4FXolRO6A+VcAXIZ5TKHWP2v
-	 ImCqVoKroWRhG9/fq+Go1LZyWD1urpe1ISXWnyzhcaNF/Yh20IBH2nGBuygYkh4QmQxsj
-	 vcJinOr+urYl8s0u9k/14IBcZcLjxWzyISePgjy0X8ytO67HAaYcW6GqAmHD27q/Axdwt
-	 35hxjrpmJcY2EVS41RV+Lcckyti7j3UiFFfcGYjsEEvR+TMepQXojOL4/75R9UerpYA==
+	t=1797440733;
+	b=j2vI0q0VCdQENvBa39N9wIo8/QaaEnWpZgwFacUanvvXxEz1nqNb0KLjBoo2q6VUc3WP
+	 A7yer/rwMjhOFKPgsheGpv0gJ+EX04p9XYZU5wskTxsLK+Wj0zlkmyO0Cht0rtTGLk6Rx
+	 o+vA+nBetNT1NRN2asM5kOpXgqFfaP4cyc26xAs0E23UR1x15JGqr0TeKTLOD1B3+2yt+
+	 1BO4jwG8tShqEkTb7hEJULwIe9MSLnc2+w7qd4M3oSunSGB2/oxwB3a84C28YJyACA67g
+	 0PLJpwaAuH1TPQFo72uvldYYCB4DT6hJIlMRKH8KvI0hS2dE1ZWuNC3TP8D2n9lQ/cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440732;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=qHbIpCx/+QlFrZ/L4Qxnxbsg9IMxVHHh0px16/YD9b8=;
-	b=xc3SI4ytH2CYGCsouDyb9bDYrR3WOnV6UGo+e+uXKrfyM2lgMcJWkpwMAJZ6cUt+JxuP
-	 9cv4vSg7S5lJ14Ayl9uXlrf+LaopXh1RYwSD+nqR0zMJ+RjuGwXCbEoaucmGRZGPzr7w3
-	 /avF0Zdtf9xu93d1QINBgdJDRHDy9A8ndnkvUltizj2W0CSa2qzBSQEW76YTy94g8q39C
-	 0jWa5wKrsVcHy8A6yhvfa65elZI79Oa9TDniKGPheRfRoXQRFiRExvZNFeqRw2Ep04Ao8
-	 /r7Wr4uKiKEkcPwUM8w22vrZvUyMH54ipplx02UHLyqNIxLDh17XCup7rnCIItvdVqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440733;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lipcyA3CZdDKind9sCiQagZpR3EYV9+OyG5jSvv13UA=;
+	b=rE7m5iNu9s8xlCl5Nvk17RlxzBBXArkLAtPpua2kM9Xy372i2DxUsBbS8/V3S+KIK3n/
+	 xA0OhGptwoxOUVB7WAdpUZb0sFIhaVpbyr3CR8+Zb5H6eJy3NzytT9v7woV4a88fSPphx
+	 5YX9qK+HNxnPK3POW/98qTzXNQLy3RGEOtxq1QGQmiBAOeu39EcRJH/M+mUujuAMsEoUP
+	 mqpUlApkH/aDEDt94Blh87xxUPl0ooZBLrQcySF8nxPm6jYj2dEnyRXa0g8AGmWuBUucO
+	 PV/CLu9MrX1B7bAr9wFsLaov4eWwA5pXO/D3d+xV4TkqVl98K1q+Dvbhy4hAUoZkVgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=flkTZqO3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KQgmFXeg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D02EF606A324
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:05:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BAB4606A32E;
+	Wed, 16 Dec 2026 17:05:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=flkTZqO3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CA681F01571
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:05:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440732;
-	bh=qHbIpCx/+QlFrZ/L4Qxnxbsg9IMxVHHh0px16/YD9b8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=flkTZqO3LlBIkAWbchrQLskKzXerWT56b9EAHPesU0dt2HteMJaKaBlhNzhQg7xsL
-	 dXsI6sSDRofrr1VSIkmMCVa+Vie6J1ijDTgPGtt14UjnTTxoLs+LE9eXCJYTeB7KOt
-	 qxBxKR4mbjBMnKhT5SZ/sL3oe4H8dzGjx5obttSw3gyOhGkLF7xHJhzaCKqjymz7/I
-	 nI/p/37SDNLmmQbRzrCC5YiUclf1znq2fkFDjmdH20/wsQFY2WuNPWl/UGrHdZUfgh
-	 b6Qkeetu3lG69dPPqVWGZ4xmRLqEtj1lZB6EY5VYpmPnwwYQTi42LMoySvdj0us3zN
-	 ww7yUXiHZ6x3g==
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c4d28f75d62so325262766b.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:05:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE2xBhkjk3PYYqwDvCy9h4OppWBKueQxTl1ER3sliYGJIkfrpoIRT838huE8utkbJmKliaZ2rQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGfy6a4UlxIeCBc2tEMOxh94OQyDCK5yrpDzTg2ZeyaECAazaIx
-	twFzSE+RcJvya+xSXW9UrBHdVeKoo2AVcLr+IYK6KtkRY8AFJnvpwrJe+E86/aAIWD1g3TGyIl6
-	NyoslE8MnSv+fenL0U1aI2+FWGI+4G20=
-X-Received: by 2002:a17:907:7290:b0:c55:6b54:d327 with SMTP id
- a640c23a62f3a-c5675187cc7mr237574566b.24.1797440731570; Wed, 16 Dec 2026
- 09:05:31 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KQgmFXeg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7413B1F01562;
+	Wed, 16 Dec 2026 17:05:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797440733;
+	bh=lipcyA3CZdDKind9sCiQagZpR3EYV9+OyG5jSvv13UA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KQgmFXegje7lrJ1lOsVt6kYvpNP73bmaxRul0EeZyl21SUxgpOTknOzEvqMDhxUmT
+	 UzTzM8sqJGOH+o0Ji+jVFzZNW6shruoRiHRCYPop0qJgstyvobPhmkgQ1fHS/lenSK
+	 IyHWUw3w6mcisQvyrXBygMWZzCE2EITUyiR/e+i0=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Rosen Penev <rosenp@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12 172/747] gpio: mvebu: use a raw-locked regmap on Armada 7K/8K too
+Date: Wed, 16 Dec 2026 15:44:02 +0100
+Message-ID: <20261216145310.320286722@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
+References: <20261216145305.510565757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,31 +63,91 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216154455.2928575-1-shakeel.butt@linux.dev>
- <CAO9r8zM2iA0x8yHbpW+3=6bO0=E0QQ_Ka2n+uDUU-w68db1hhw@mail.gmail.com> <ayLEDoS37zHr3qJ6@linux.dev>
-In-Reply-To: <ayLEDoS37zHr3qJ6@linux.dev>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 16 Dec 2026 09:05:17 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zN22nUSBYKdtPmpp44CJ8Wx2KLDPCRNyet9SM4=wW=5bQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pOEGUYt-StE43ej6zdA4Gvrwm1RF2QxrkZwOWi2pcKSIl3JpjhTXyNv_E
-Message-ID: <CAO9r8zN22nUSBYKdtPmpp44CJ8Wx2KLDPCRNyet9SM4=wW=5bQ@mail.gmail.com>
-Subject: Re: [PATCH] mm: don't disable IRQs for swap cache removal in __remove_mapping()
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>, 
-	cgroups@vger.kernel.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Meta kernel team <kernel-team@meta.com>, 
-	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, 
-	Masaharu Noguchi <nogunix@gmail.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-> > Aside: I also wonder if shmem_replace_folio() should be disabling IRQs
-> > while locking the swap cluster.
->
-> Yes, shmem_replace_folio don't need IRQ disabling and even
-> __folio_migrate_mapping can be converted to not need IRQ disabling. Let's do
-> this cleanup after 7.5-rc1.
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Thanks for checking. I agree this should be done after 7.5-rc1.
+------------------
+
+From: Rosen Penev <rosenp@gmail.com>
+
+[ Upstream commit 8b666b6a7c6e70e22665ab082c5f7b1a15680def ]
+
+Commit 42269cdb3d3b ("gpio: mvebu: fix sleeping-while-atomic in
+mvebu_gpio_level_irq_mask()") made the driver's MMIO regmaps use raw
+spinlocks, because the irq_chip mask/unmask callbacks write the mask
+registers while holding the generic chip's raw gc->lock.  That only
+covers the regmaps the driver creates itself.  On Armada 7K/8K
+("marvell,armada-8k-gpio") the GPIO block sits inside a system
+controller and the driver uses the parent's syscon regmap, which syscon
+creates with an ordinary spinlock.  On PREEMPT_RT that lock sleeps, so
+masking or unmasking a GPIO interrupt there still sleeps in atomic
+context.
+
+The syscon regmap's lock cannot be changed from here, and nothing else
+accesses the GPIO bank's registers at its offset, so the shared lock is
+not protecting anything this driver needs.  Map the parent's register
+range again and create a regmap of our own with the raw-locked
+mvebu_gpio_regmap_config, as the non-syscon path already does.  The
+mapping is not requested, as syscon does not request it either.
+
+Fixes: b6730b20837e ("gpio: mvebu: Add support for the Armada 7K/8K SoCs")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reviewed-by: Linus Walleij <linusw@kernel.org>
+Link: https://patch.msgid.link/20261206092341.951083-2-rosenp@gmail.com
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/gpio/gpio-mvebu.c | 26 ++++++++++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpio/gpio-mvebu.c b/drivers/gpio/gpio-mvebu.c
+index 9e1d30333ab05..5c152cc6440ba 100644
+--- a/drivers/gpio/gpio-mvebu.c
++++ b/drivers/gpio/gpio-mvebu.c
+@@ -41,8 +41,8 @@
+ #include <linux/irq.h>
+ #include <linux/irqchip/chained_irq.h>
+ #include <linux/irqdomain.h>
+-#include <linux/mfd/syscon.h>
+ #include <linux/of.h>
++#include <linux/of_address.h>
+ #include <linux/pinctrl/consumer.h>
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+@@ -1140,7 +1140,29 @@ static int mvebu_gpio_probe_raw(struct platform_device *pdev,
+ static int mvebu_gpio_probe_syscon(struct platform_device *pdev,
+ 				   struct mvebu_gpio_chip *mvchip)
+ {
+-	mvchip->regs = syscon_node_to_regmap(pdev->dev.parent->of_node);
++	struct device_node *np = pdev->dev.parent->of_node;
++	void __iomem *base;
++	struct resource res;
++	int ret;
++
++	/*
++	 * The GPIO registers live inside the parent system controller, but
++	 * don't use its syscon regmap: that one is created with a normal
++	 * spinlock, which sleeps on PREEMPT_RT, and the irq_chip callbacks
++	 * write the mask registers under the raw gc->lock. This driver is
++	 * the only user of the registers at its offset, so map the parent's
++	 * range again and access it through a raw-locked regmap of our own.
++	 */
++	ret = of_address_to_resource(np, 0, &res);
++	if (ret)
++		return ret;
++
++	base = devm_ioremap(&pdev->dev, res.start, resource_size(&res));
++	if (!base)
++		return -ENOMEM;
++
++	mvchip->regs = devm_regmap_init_mmio(&pdev->dev, base,
++					     &mvebu_gpio_regmap_config);
+ 	if (IS_ERR(mvchip->regs))
+ 		return PTR_ERR(mvchip->regs);
+ 
+-- 
+2.53.0
+
+
+
