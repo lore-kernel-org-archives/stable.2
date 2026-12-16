@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457041;
-	b=t+UXgZbtc7nQiLSZlybClVf46tfeCDc9sW5td++EZalFmMYBDdV1VUoNzVkejZZDIQ+X
-	 tWNLN4teV1H+3O/Q1G5UhnmrG39hZBeFZN6AOb5d4er3rHctvvq7ZxfUusDULGiWn/Ygr
-	 kyEoYXaZ+QJpeISjpMjkK5xnVGpnscytJ9CcXLStvyVpIy8Rh1OqKhosbFyBxGeqsrpkI
-	 vxlu+cZkhtfVuh06Vtce5Re5BI4CKeZlYsF2PGvUg8XCojsohYOaPzayQUralZg52vXo/
-	 3+fveRC+Txm+WV3G4gKXDTnSMk/KEFF+f/3LQuXjEc7x4skcL7FOtKBD/DbeeCrVj0A==
+	t=1797457339;
+	b=czZDR8xBTRxlEjhWvpGohvWACstLPA52ntYf0y/OCmzkcWSVUr8NBaXWPyn4deGX0F60
+	 m4qJ59uXxQLZW03GC2lVN9WbiebwEdHG8vyNhTDJreWR3FPci3bhUIKAXdgIKLPpa41ni
+	 xISYAwKU8Cbrt2trDnGpyUbMPSrdbGKajIYooNQ4vKLX0PmC7mNnaFVQpACvEzHcqbqqj
+	 zWykBGZ08kBMizBAat0w0DaLGIi6Dqsi1roWiGrXmZCVpHdyF1+v9LEn2pQcQlZGHi1aT
+	 rFJSCgcSYyh/0yWXupVYXn8W0Ylny4xOwoxRK3wYm8V537Kw04cEE6GxrOQnjEEZxmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457041;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457339;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wNsuBvO7s4mVyDEeHOTIcxV6oG5tMQ9IKnYDIMmEmwY=;
-	b=qozeE+t9elktnWw6aAWwDRSPO9wM495L9+orQFmvK3t9UROsaCHb91Ik+z+XWJWlR6vm
-	 rvcla9yyf+SmFq9kXrylavYq2R4UvDtAMNUgtoPAGIpy2SygqFwes6Nny+HHivVQVh/lF
-	 19w63zFnW/nWcX68f6Kdl/QunE+aO1/nxZv2hXbHVN2+0V4YUiqN4c25nlxEsDQoMcw2v
-	 yhiSLkFlxF6zHcwO6n6piB/UBEUZ2rIsFQygukSAQe29D0uKVYU/hRNsOIkNaiTjHEzg7
-	 Qp45TYxdW29ReOHKws/SxtretL3ljzQyYvq3zpRUV2uZwwbDT8Ru4286qlCSSNkcoRQ==
+	bh=i18R2kF9A6a+3WbW4OEy3uLoyZtslqS4SMwTEfcpxk8=;
+	b=KMyYIJ9JY7M+Yt84CG7nsxqeHhFaGQkqOqmFjqfhMbg/tTqjrkHF+prgjSI5N2aE5zK7
+	 ApckG11HPn+PWk9Mu2xVZWb56I+wFlW7V1wfcCGI/7Gp0dLCiwleDFXNsCecOv25Cel/C
+	 MzzGKE0VHIDYL6RmcjgzkmcUPUqeFrqK2qZmBWQCbpyCVrqZDQ6YeQ8I9sh0JMpQlufKa
+	 MUVPDL6n4by7SZRCJj5Hgj1XntAEYxLtFkPtJBNCveSYZHACU9TEunsP3GMncx+1wI0BM
+	 liOrFYeDhCZKIY0nNvfUzwtx6UHoojBAKT3CVZE4Hm/inm3o6fDc+5urMPfnihuJuKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CnvcsB5B;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADcqD7Nx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDEC2606A324
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:37:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02D2B606A682
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:42:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CnvcsB5B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D00DD1F00936;
-	Wed, 16 Dec 2026 21:37:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ADcqD7Nx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25A1A1F00936;
+	Wed, 16 Dec 2026 21:42:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797457040;
-	bh=wNsuBvO7s4mVyDEeHOTIcxV6oG5tMQ9IKnYDIMmEmwY=;
+	s=k20260515; t=1797457338;
+	bh=i18R2kF9A6a+3WbW4OEy3uLoyZtslqS4SMwTEfcpxk8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CnvcsB5BGE60pG47QhUajT78FPMKxSQ7HgtbQU0Fq/njF/jNn/n7/cJY+HGx5a9IG
-	 FHGdZUo/MWkQEbiCyVE4YOfCaL1pD4wxKlKToTgWLjBYbCEMqgeXRtLMhJBqFseJJW
-	 o44eVa9W4Fa88EhKhOfS6YjFpS/LdocrtSJnPPevbKyaclNXBtjWzZYhq1Z32W3V+0
-	 FGPMuFW3X+jn+ui4raMt1OGXVDXgERcfaJh8wHAiksfP0sCk6cWbib0T5O1fQQx1dY
-	 mi1R8sRT08AVyIoxX6gOCSunb6p+hxl0ltper/8WKFmMflQgjVYXqUegWvb6uYI3B7
-	 pW6yoRFHJ2QBg==
+	b=ADcqD7NxgdzG3b4hjQ7RE0WGmLjnQELZDCErvgKKiHz2Xrgpfs+xwubSAPfgDSzBv
+	 hYjojptNDu55/eiY7FAXEqb6ElwYe1z2ZNBUm4ncLkHFAbgkDF1cp8DZ6YlDEXsPln
+	 lkQpEKI/wizAg927fnYtvmaVORsdmvTHQYLeYGDs5VDke3RShZivd9HhDlHTtekw7I
+	 hZNxHNTrWzyjue8eJfdyxs1bxSXkaDg4zvcteRYe9Rs97iFDl9dw1CUE1bY3LPlWc5
+	 CD+h1H+X9MdyV+n80+vH+GP4P+KFS1BjgHoKLCvxbHqCgyscwPJ8jUemNoDJEWffLb
+	 dvuetBCnS1b3w==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: "Uladzislau Rezki (Sony)" <urezki@gmail.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Li RongQing <lirongqing@baidu.com>,
-	Baoquan He <bhe@redhat.com>,
-	Ye Liu <liuye@kylinos.cn>,
-	Dev Jain <dev.jain@arm.com>,
-	Hillf Danton <hdanton@sina.com>,
+Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 4/4] mm/vmalloc: use dedicated unbound workqueues for vmap drain
-Date: Wed, 16 Dec 2026 16:37:15 -0500
-Message-ID: <20261216213702.2036102-4-sashal@kernel.org>
+Subject: [PATCH 6.1.y] clk: samsung: exynos5-subcmu: Defer probe until power domains are available
+Date: Wed, 16 Dec 2026 16:42:17 -0500
+Message-ID: <20261216214131.2053275-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216213702.2036102-1-sashal@kernel.org>
-References: <2026121540-underage-pelican-9509@gregkh>
- <20261216213702.2036102-1-sashal@kernel.org>
+In-Reply-To: <2026121546-turbofan-baffle-3615@gregkh>
+References: <2026121546-turbofan-baffle-3615@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,199 +61,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "Uladzislau Rezki (Sony)" <urezki@gmail.com>
+From: Marek Szyprowski <m.szyprowski@samsung.com>
 
-[ Upstream commit dbbff8e499fc6ded2195e3cd719bf153009d60aa ]
+[ Upstream commit 5fbe2d229bd3738ed63c7c9177466ad6bc130f18 ]
 
-drain_vmap_area_work() function can take >10ms to complete when there are
-many accumulated vmap areas in a system with high CPU count, causing
-workqueue watchdog warnings when run via schedule_work():
+Sub-CMU devices are added to their power domains with
+of_genpd_add_device() during exynos5_clk_probe(). Its return value is
+ignored, so if the power domain provider is not registered yet, the
+sub-CMU device is silently left outside of its power domain.
 
-  workqueue: drain_vmap_area_work hogged CPU for >10000us
+Since commit c09a3e6c97f0 ("soc: samsung: pm_domains: Convert to regular
+platform driver"), power domain providers are registered only when their
+platform devices are probed, which happens after exynos5_clk_probe() has
+already been called.
 
-Move the top-level drain work to a dedicated WQ_UNBOUND workqueue so the
-scheduler can run this background work on any available CPU, improving
-responsiveness.  Use the WQ_MEM_RECLAIM to ensure forward progress under
-memory pressure.
+When a sub-CMU device is outside of its power domain, its runtime PM
+callbacks race with the power domain state changes, which might result in
+losing the proper hardware state. In practice, some clock muxes are left
+switched to the oscillator instead of the respective PLLs.
 
-Move purge helpers to separate WQ_UNBOUND | WQ_MEM_RECLAIM workqueue.
-This allows drain_vmap_work to wait for helpers completion without
-creating dependency on the same rescuer thread and avoid a potential
-parent/child deadlock.
+Fix this by deferring exynos5_clk_probe() until the platform devices for
+all available power domains are instantiated. Since the probe function
+calls __init code, return -ENODEV if a deferred probe runs after the init
+sections have been freed.
 
-Simplify purge helper scheduling by removing cpumask-based iteration to
-iterating directly over vmap nodes checking work_queued state.
-
-Link: https://patch.msgid.link/20260905152717.11711-1-urezki@gmail.com
-Fixes: 72210662c5a2 ("mm: vmalloc: offload free_vmap_area_lock lock")
-Signed-off-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Li RongQing <lirongqing@baidu.com>
-Closes: https://lore.kernel.org/all/20260319074307.2325-1-lirongqing@baidu.com/
-Reviewed-by: Baoquan He <bhe@redhat.com>
-Reviewed-by: Ye Liu <liuye@kylinos.cn>
-Cc: Dev Jain <dev.jain@arm.com>
-Cc: Hillf Danton <hdanton@sina.com>
-Cc: <stable@vger.kernel.org>
-
- mm/vmalloc.c |   79 ++++++++++++++++++++++++++++++++-----------------
- 1 file changed, 52 insertions(+), 27 deletions(-)
-
+Fixes: c09a3e6c97f0 ("soc: samsung: pm_domains: Convert to regular platform driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Link: https://patch.msgid.link/20261030075325.517182-4-m.szyprowski@samsung.com
+Signed-off-by: Krzysztof Kozlowski <krzk@kernel.org>
+[ sashal: Added of.h instead of of_platform.h because the latter was already included. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/vmalloc.c | 79 ++++++++++++++++++++++++++++++++++------------------
- 1 file changed, 52 insertions(+), 27 deletions(-)
+ drivers/clk/samsung/clk-exynos5-subcmu.c | 25 +++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index 95b52cea05b0c..77a85f2868766 100644
---- a/mm/vmalloc.c
-+++ b/mm/vmalloc.c
-@@ -945,6 +945,7 @@ static struct vmap_node {
- 	struct list_head purge_list;
- 	struct work_struct purge_work;
- 	unsigned long nr_purged;
-+	bool work_queued;
- } single;
+diff --git a/drivers/clk/samsung/clk-exynos5-subcmu.c b/drivers/clk/samsung/clk-exynos5-subcmu.c
+index b48cccaeb84ec..a79040c6fdd4d 100644
+--- a/drivers/clk/samsung/clk-exynos5-subcmu.c
++++ b/drivers/clk/samsung/clk-exynos5-subcmu.c
+@@ -5,6 +5,7 @@
+ // Common Clock Framework support for Exynos5 power-domain dependent clocks
  
- /*
-@@ -1063,6 +1064,8 @@ static void reclaim_and_purge_vmap_areas(void);
- static BLOCKING_NOTIFIER_HEAD(vmap_notify_list);
- static void drain_vmap_area_work(struct work_struct *work);
- static DECLARE_WORK(drain_vmap_work, drain_vmap_area_work);
-+static struct workqueue_struct *drain_vmap_helpers_wq;
-+static struct workqueue_struct *drain_vmap_wq;
- 
- static atomic_long_t nr_vmalloc_pages;
- 
-@@ -2317,6 +2320,16 @@ static void purge_vmap_node(struct work_struct *work)
- 	reclaim_list_global(&local_list);
+ #include <linux/io.h>
++#include <linux/of.h>
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_domain.h>
+@@ -153,13 +154,31 @@ static int __init exynos5_clk_register_subcmu(struct device *parent,
+ 	return ret;
  }
  
-+static bool
-+schedule_drain_vmap_work(struct workqueue_struct *wq,
-+		struct work_struct *work)
-+{
-+	if (wq)
-+		return queue_work(wq, work);
-+
-+	return false;
-+}
-+
- /*
-  * Purges all lazily-freed vmap areas.
-  */
-@@ -2324,19 +2337,12 @@ static bool __purge_vmap_area_lazy(unsigned long start, unsigned long end,
- 		bool full_pool_decay)
+-static int __init exynos5_clk_probe(struct platform_device *pdev)
++static int __ref exynos5_clk_probe(struct platform_device *pdev)
  {
- 	unsigned long nr_purged_areas = 0;
-+	unsigned int nr_purge_nodes = 0;
- 	unsigned int nr_purge_helpers;
--	static cpumask_t purge_nodes;
--	unsigned int nr_purge_nodes;
- 	struct vmap_node *vn;
--	int i;
++	static const char pd_node_name[] = "samsung,exynos4210-pd";
+ 	struct device_node *np;
+ 	const char *name;
+ 	int i;
  
- 	lockdep_assert_held(&vmap_purge_lock);
- 
--	/*
--	 * Use cpumask to mark which node has to be processed.
--	 */
--	purge_nodes = CPU_MASK_NONE;
--
- 	for_each_vmap_node(vn) {
- 		INIT_LIST_HEAD(&vn->purge_list);
- 		vn->skip_populate = full_pool_decay;
-@@ -2356,10 +2362,9 @@ static bool __purge_vmap_area_lazy(unsigned long start, unsigned long end,
- 		end = max(end, list_last_entry(&vn->purge_list,
- 			struct vmap_area, list)->va_end);
- 
--		cpumask_set_cpu(node_to_id(vn), &purge_nodes);
-+		nr_purge_nodes++;
- 	}
- 
--	nr_purge_nodes = cpumask_weight(&purge_nodes);
- 	if (nr_purge_nodes > 0) {
- 		flush_tlb_kernel_range(start, end);
- 
-@@ -2367,29 +2372,31 @@ static bool __purge_vmap_area_lazy(unsigned long start, unsigned long end,
- 		nr_purge_helpers = atomic_long_read(&vmap_lazy_nr) / lazy_max_pages();
- 		nr_purge_helpers = clamp(nr_purge_helpers, 1U, nr_purge_nodes) - 1;
- 
--		for_each_cpu(i, &purge_nodes) {
--			vn = &vmap_nodes[i];
-+		for_each_vmap_node(vn) {
-+			vn->work_queued = false;
+-	for_each_compatible_node(np, NULL, "samsung,exynos4210-pd") {
++	/* Deferred probe might run after the init sections have been freed */
++	if (system_state >= SYSTEM_RUNNING)
++		return -ENODEV;
 +
-+			if (list_empty(&vn->purge_list))
-+				continue;
- 
- 			if (nr_purge_helpers > 0) {
- 				INIT_WORK(&vn->purge_work, purge_vmap_node);
-+				vn->work_queued = schedule_drain_vmap_work(
-+					READ_ONCE(drain_vmap_helpers_wq), &vn->purge_work);
- 
--				if (cpumask_test_cpu(i, cpu_online_mask))
--					schedule_work_on(i, &vn->purge_work);
--				else
--					schedule_work(&vn->purge_work);
--
--				nr_purge_helpers--;
--			} else {
--				vn->purge_work.func = NULL;
--				purge_vmap_node(&vn->purge_work);
--				nr_purged_areas += vn->nr_purged;
-+				if (vn->work_queued) {
-+					nr_purge_helpers--;
-+					continue;
-+				}
- 			}
--		}
- 
--		for_each_cpu(i, &purge_nodes) {
--			vn = &vmap_nodes[i];
-+			/* Sync path. Process locally. */
-+			purge_vmap_node(&vn->purge_work);
-+			nr_purged_areas += vn->nr_purged;
++	/* Defer until all needed power domains are registered */
++	for_each_compatible_node(np, NULL, pd_node_name) {
++		if (of_device_is_available(np)) {
++			struct platform_device *pd = of_find_device_by_node(np);
++
++			if (!pd) {
++				of_node_put(np);
++				return -EPROBE_DEFER;
++			}
++			put_device(&pd->dev);
 +		}
++	}
++
++	for_each_compatible_node(np, NULL, pd_node_name) {
+ 		if (of_property_read_string(np, "label", &name) < 0)
+ 			continue;
+ 		for (i = 0; i < nr_cmus; i++)
+@@ -177,7 +196,7 @@ static const struct of_device_id exynos5_clk_of_match[] = {
+ 	{ },
+ };
  
--			if (vn->purge_work.func) {
-+		/* Wait for completion if queued any. */
-+		for_each_vmap_node(vn) {
-+			if (vn->work_queued) {
- 				flush_work(&vn->purge_work);
- 				nr_purged_areas += vn->nr_purged;
- 			}
-@@ -2453,7 +2460,8 @@ static void free_vmap_area_noflush(struct vmap_area *va)
- 
- 	/* After this point, we may free va at any time */
- 	if (unlikely(nr_lazy > nr_lazy_max))
--		schedule_work(&drain_vmap_work);
-+		schedule_drain_vmap_work(READ_ONCE(drain_vmap_wq),
-+			&drain_vmap_work);
- }
- 
- /*
-@@ -5336,3 +5344,20 @@ void __init vmalloc_init(void)
- 	vmap_node_shrinker->scan_objects = vmap_node_shrink_scan;
- 	shrinker_register(vmap_node_shrinker);
- }
-+
-+static int __init vmalloc_init_workqueue(void)
-+{
-+	struct workqueue_struct *drain_wq, *helpers_wq;
-+	unsigned int flags = WQ_UNBOUND | WQ_MEM_RECLAIM;
-+
-+	drain_wq = alloc_workqueue("vmap_drain", flags, 0);
-+	WARN_ON_ONCE(drain_wq == NULL);
-+	WRITE_ONCE(drain_vmap_wq, drain_wq);
-+
-+	helpers_wq = alloc_workqueue("vmap_drain_helpers", flags, 0);
-+	WARN_ON_ONCE(helpers_wq == NULL);
-+	WRITE_ONCE(drain_vmap_helpers_wq, helpers_wq);
-+
-+	return 0;
-+}
-+early_initcall(vmalloc_init_workqueue);
+-static struct platform_driver exynos5_clk_driver __refdata = {
++static struct platform_driver exynos5_clk_driver = {
+ 	.driver	= {
+ 		.name = "exynos5-clock",
+ 		.of_match_table = exynos5_clk_of_match,
 -- 
 2.53.0
 
