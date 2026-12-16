@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797441291;
-	b=ZYOpL315P5HdlG+P+i2b7ZlFIRHy2OwktMavgO+O9RIPh4uM9oLt4EQlQ0B49NhI11nW
-	 ZzKPRP4w3lRqjkqKuH69Y1tNclUEubCRag1WzPs61rnSM3pQqTbRjWoZYehRwdSQtM7d/
-	 VrbR+IgVvlgy8AEnWR1S/a6giFiGPwwdV+ZhaJeC2KO/1AqmSSU69X/sPppAcULw5qFEs
-	 bGEK384WFmmyWYGK7H46BlMyRSHkOC0BQAT3XNdR3EvMQZhpWE2AN3IieItipbD1muhd3
-	 n6vbcJTSEwyIdr1HGsgxUa8S6tF6AuGJolHAl4PER/2yv1oLAAo0qTPi7qUzxnwuEDQ==
+	b=1sWUjgKFqa2k0hIldR9cPzpmTHE7jJ+Jgoht/MpdZ9NqxwKG246yhpGePXzz9ZmayhSF
+	 s27qDoa7VDjo3P4Vu54dO91iBgmLHFlMpHGlZCzgO5IgMSsVULUDZTZffEhqWqQjsS03w
+	 uFvzksvetI/AMWRvEpyXkme5/+DFpo2aITge1bIW7CFZUKYVbaMWh0jyLWLe6GJ9ovwgj
+	 XtWh6gNInW5l7yQtfp7vCC5FoXkcuiebNaUAxnSEACqWF6m1hiDoI8pF0VIoOYYNlIAfx
+	 YsGzb4nRJ0KLClJgnB0gFnoYXJ7UrJAr8+RCB0JebC2m2MCkMziaggANggBffumwNwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797441291;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=b73Gyj26PiKKao5zO/JQSmZ0nygmAkzumAjr0mjGxo4=;
-	b=oTKLUF58msVCA+YdV9vrLphgN5YrGhdvbRYzMV1Q6/UFAh+yi5WuR9pFnENAm2DnRAqB
-	 a4+LyGJxx5/lPkUeAVKCWE0qH9ZRsksX9yRVTm9BYIrzO8QUmA+oDVr+pTp+ke3DexFD8
-	 fAVzYmHF34rkXA8Zn8N0EG2oZnujsAL1YSQtEMOWaJKWhByhy+YTbNkCir/k2ZnRFKyfV
-	 +GxvVxqT756VwLdAfRXK4Grb3lIVNgRnqeRsIJL+jseMUg3s/klrbyRARD3V7trcoaAX9
-	 n6SyS7tilOzPYcXpyH4+xFrbnnybadsgOC6q0XdFkH1NPbxSnj7UlUfLKVUDG5+NFpg==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=gFetsfczASRfd05/LEs2IIfVSwm/ND4RGO0molLU8RY=;
+	b=5DYTMnN4u5PVYHBRwynQuu3xS6cLO/jlSSRW5tFPayrkk1nhfJZlJRUBasOg6NzjBxyu
+	 tjHmc+0UvoFruKJln5G31oCuNzi2XgyPBIZ16bMBvdQwU0jJxOsY78g80h3Lr8Vk2Z9RI
+	 Jm3HqSw0JKg5wNvlDxJvZqJApDrctpWOm3rtMnALID6uiU/iN0pZEDw4GjgBcuQliKLy0
+	 npMQnJD9kzQUKh6QGn3AAiYljpB72QdvzrEuQcQ5E2BItc0UVSHYRxQEAcuMkeIXbuuj7
+	 zGdl6GYtxkFtM5qcwTj0KcxipsdymYUASwqB25CR2f0Ti2+TNT0+Mgg6dmCNE3PUDdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWuNwrLp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=och8m8wP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B905606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A25B4606A322;
 	Wed, 16 Dec 2026 17:14:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWuNwrLp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 817D81F00936;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=och8m8wP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B13EC1F01565;
 	Wed, 16 Dec 2026 17:14:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797441291;
-	bh=b73Gyj26PiKKao5zO/JQSmZ0nygmAkzumAjr0mjGxo4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NWuNwrLpuJwAwrYR1sn3PE20S5Qc/7wOpIc4HaTev3GVwRrh7YN80GrCAxVdbRlMf
-	 HHA9tX6TibhJ3vHaoEBE2KqMk068Qe9FcFDdruAMhUR1UNPe3xrS5feHBX+2SZEtT6
-	 TVTBy9rHsykdd7Jw1Z93pq7cd3s9s9KTVQ4r1WYYCD/hGzYNEPY06Pi6O2XR8kXBnf
-	 2BER78REDwamusLjBEZhZ22Cl7Q1oSfamY2jR9Nb0KTCSNcuXXHWawYVv41e9FJTJ0
-	 gF1FJ6yiXsAKVqanchPu8iVTHjUni3rLyThbJFAS3unHOtKSkRYAr6foMWC4hEHrKw
-	 /+L9+pBW9XLmw==
-Subject: Re: [PATCH net 9/9] mptcp: continue the last mapping after a fallback
-From: netdev-bot+sashiko@kernel.org
-To: matttbe@kernel.org
-Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, dcaratti@redhat.com, cpaasch@openai.com, fw@strlen.de,
- dmytro@shytyi.net, netdev@vger.kernel.org, mptcp@lists.linux.dev,
- mason@kernel.org, stable@vger.kernel.org
-Date: Wed, 16 Dec 2026 17:14:50 +0000
-Message-ID: <179744129009.3136.8002242400937033710@kernel.org>
-In-Reply-To: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-9-39063154cdfb@kernel.org>
-References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-9-39063154cdfb@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797441291;
+	bh=gFetsfczASRfd05/LEs2IIfVSwm/ND4RGO0molLU8RY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=och8m8wPwXKb2L/1xvLiGp8Pbef6EUOBpcgqCTtgdjU6bO2FZDx6c1skZnG3hY57O
+	 VxZqVhcbwIWAetzuCpH07bnOqL9Y8c7vRueQSJfNxbfM9DuXpBVMudYW8UfP9Jk+iU
+	 8ZcdidSyNY3sgCcZrIFAhKGUqHCeMNGo6pFZSDzo=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Vincent Jardin <vjardin@free.fr>,
+	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Gabriel Goller <g.goller@proxmox.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.12 372/747] ipv6: check the scope of the best source address candidate in a VRF
+Date: Wed, 16 Dec 2026 15:47:22 +0100
+Message-ID: <20261216145316.051428499@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
+References: <20261216145305.510565757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,147 +64,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+------------------
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+From: Vincent Jardin <vjardin@free.fr>
 
-- [Medium] After this patch, if only the receiver falls back, data the
-  peer resends at the MPTCP level is delivered to the application again…
+commit b026cc5ce2f1049486fd4a12b97311e65c51cdf8 upstream.
 
---
+When a packet is sent through a device of a VRF, ipv6_dev_get_saddr()
+first checks the addresses of that device and of the VRF device.
+It stops there when the best of them has a scope that fits the
+destination.
 
-mptcp: continue the last mapping after a fallback
+Since the commit abb9a68d2c64 ("ipv6: take care of scope when
+choosing the src addr"), that is what the scopedist of the best
+candidate is tested for.
 
-This patch adds dsn_base and dsn_end to the subflow context to track the
-peer's last DSS mapping. After a fallback, the dummy mapping then continues
-from that mapping instead of from iasn. It also makes mptcp_try_fallback()
-fail while the peer's last mapping ends below dsn_end, so the subflow is
-reset.
+scopedist is only written when the rule scope compares 2 candidates.
+With a single candidate, the rules stop at the first one, which only
+tells that there was no candidate yet, then scopedist is read without
+having been written.
 
-> diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-> index 550aed4f2c590..a3136c9965dca 100644
-> --- a/net/mptcp/protocol.h
-> +++ b/net/mptcp/protocol.h
+It is 0 with CONFIG_INIT_STACK_ALL_ZERO, which passes the test:
+a device that only has an IPv6 link-local address sends to
+global destinations with that link-local address,
+although another device of the VRF has a global address.
 
-[ ... ]
+  # ip link add site2 type vrf table 30
+  # ip link set site2 up
+  # ip link add dummy0 type dummy
+  # ip link set dummy0 master site2 up
+  # ip addr add fd00:91::1/64 dev dummy0 nodad
+  # ip link add dummy1 type dummy
+  # ip link set dummy1 master site2 up
+  # ip -6 route add fd00:93::/64 vrf site2 dev dummy1
+  # ip -6 route get fd00:93::1 vrf site2
+  fd00:93::1 dev dummy1 table 30 src fe80::5cb7:13ff:fe96:87ac metric 1024 pref medium
 
-> @@ -1350,6 +1353,10 @@ static inline bool mptcp_try_fallback(struct sock *ssk, int fb_mib)
->  
->  	msk = mptcp_sk(sk);
->  
-> +	/* the peer might still be resending old data */
-> +	if (subflow->map_old && !__mptcp_check_fallback(msk))
-> +		return false;
-> +
->  	/* queued old data would be sent without mapping after a fallback */
->  	if (subflow->old_data_pending && !__mptcp_check_fallback(msk))
->  		return false;
-> diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-> index 712e23d2d7a52..85695fe00cc38 100644
-> --- a/net/mptcp/subflow.c
-> +++ b/net/mptcp/subflow.c
+When the scope rule does run, scopedist is negative, whether the scope
+fits or not: the test fails, and the other devices of the VRF are
+checked too. One of their addresses can then win on a later rule,
+the longest matching prefix for instance, over the address of the VRF
+device, which the first lookup is meant to prefer.
 
-[ ... ]
+So let's compare the scope of the best candidate with the scope of the
+destination instead.
 
-> @@ -1439,6 +1441,17 @@ static bool mptcp_subflow_fail(struct mptcp_sock *msk, struct sock *ssk)
->  	return true;
->  }
->  
-> +/* Fallback: dummy maps go on from the last valid one, unless it is old */
-> +static void subflow_update_dsn_base(struct mptcp_subflow_context *subflow)
-> +{
-> +	u32 end = subflow->map_seq + subflow->map_data_len;
-> +
-> +	subflow->dsn_base = subflow->map_seq - subflow->map_subflow_seq + 1;
-> +	subflow->map_old = before(end, subflow->dsn_end);
-> +	if (!subflow->map_old)
-> +		subflow->dsn_end = end;
-> +}
-> +
+This issue was found for a development of a UDP tunnel device with
+IPv6 addresses in a VRF selecting an IPv6 link-local source
+address for a global destination: then it was confirmed with the
+fib_tests.sh case of the next commit, whose first two checks fail without
+this fix on a CONFIG_INIT_STACK_ALL_ZERO=y kernel.
 
-[ ... ]
+Fixes: abb9a68d2c64 ("ipv6: take care of scope when choosing the src addr")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vincent Jardin <vjardin@free.fr>
+Reviewed-by: Nicolas Dichtel <nicolas.dichtel@6wind.com>
+Link: https://patch.msgid.link/20261123-for-upstream-ipv6-vrf-saddr-scope-v1-v1-1-f667ab150ade@free.fr
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Tested-by: Gabriel Goller <g.goller@proxmox.com>
+Reviewed-by: Gabriel Goller <g.goller@proxmox.com>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ net/ipv6/addrconf.c |    6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-> @@ -1533,9 +1549,8 @@ static bool subflow_check_data_avail(struct sock *ssk)
->  	subflow->map_data_len = skb->len;
->  	subflow->map_subflow_seq = TCP_SKB_CB(skb)->seq - subflow->ssn_offset;
->  	subflow->map_seq = __mptcp_expand_seq(subflow->map_seq,
-> -					      subflow->iasn +
-> -					      TCP_SKB_CB(skb)->seq -
-> -					      subflow->ssn_offset - 1);
-> +					      subflow->dsn_base +
-> +					      subflow->map_subflow_seq - 1);
+--- a/net/ipv6/addrconf.c
++++ b/net/ipv6/addrconf.c
+@@ -1892,8 +1892,10 @@ int ipv6_dev_get_saddr(struct net *net,
+ 							    master, &dst,
+ 							    scores, hiscore_idx);
+ 
+-			if (scores[hiscore_idx].ifa &&
+-			    scores[hiscore_idx].scopedist >= 0)
++			hiscore = &scores[hiscore_idx];
++			if (hiscore->ifa &&
++			    __ipv6_addr_src_scope(hiscore->addr_type) >=
++			    dst.scope)
+ 				goto out;
+ 		}
+ 
 
-[Severity: Medium]
 
-If only the receiver falls back, can this deliver resent data to the
-application a second time, as new in-order data?
-
-Once the msk has fallen back, get_mapping_status() returns before it looks
-at the skb's DSS mapping:
-
-net/mptcp/subflow.c:get_mapping_status() {
-    ...
-	if (mptcp_check_fallback(ssk))
-		return MAPPING_DUMMY;
-    ...
-}
-
-dsn_base now follows the peer's last mapping, so the dummy DSN computed
-here is exactly msk->ack_seq. The peer is still using MPTCP. If it resends
-old data at a new SSN after this point, that data lands at ack_seq and
-__mptcp_move_skb() takes it in order. That would put a duplicated chunk in
-the stream and shift every later byte.
-
-The new map_old check in mptcp_try_fallback() does not seem to cover two
-cases:
-
-- The old data arrives after the fallback. map_old is only updated in
-  subflow_update_dsn_base() when a DSS mapping is received, so it is never
-  re-evaluated.
-
-- The old data is itself the first segment whose DSS was stripped. map_old
-  then still describes the previous mapping, which was new data. It is 0,
-  so the fallback goes through.
-
-For example: a probe at SSN 1001 / DSN iasn + 999, then new data, then an
-MPTCP-level reinjection whose DSS is stripped. Before this patch, the dummy
-DSN came out one byte too high, so the data went to the out-of-order queue
-and the reader stalled. With this patch, it is placed at ack_seq and
-delivered as a duplicate.
-
-The commit message mentions this remaining case and relies on the sender
-reset added by 2bf5f1f400fa. That check in mptcp_sendmsg_frag() is:
-
-	if (unlikely(before64(data_seq, msk->snd_nxt) &&
-		     !test_bit(MPTCP_JOINED, &msk->flags) &&
-		     after(tcp_sk(ssk)->snd_una, subflow->opt_ack_seq))) {
-
-It only fires for resends decided after the receiver has started acking
-without MPTCP options.
-
-Would a reinjection already queued while the receiver was still sending DSS
-acks get past this check? If so, even between two Linux hosts one chunk
-could be duplicated before the reset. Older Linux senders and other
-implementations might never reset at all.
-
-A smaller point on the trailers: the commit message relies on 2bf5f1f400fa
-for the Linux-to-Linux behavior, but the Cc: stable line has no
-prerequisite note. 2bf5f1f400fa is already upstream and carries Cc: stable.
-Its Fixes target, 119d51e225fe, is older than 2834f8edd74d, so stable trees
-taking this patch should normally have it already. Would it still be worth
-noting the dependency next to Cc: stable?
-
->  	WRITE_ONCE(subflow->data_avail, true);
->  	return true;
->  }
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb%40kernel.org
