@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797410392;
-	b=o+7wGd+dkv8PlidfrKuy+gLri9i09fYFFvlW60cr2e1l0/il24/5gH3sXF2nTxUFvDqn
-	 psCxdSkSmLtU4bHgR7muuNNFZTQGFh2TPUmOp919gfkeW5FzrbB2fV1wj4IJyPDfafW+B
-	 eGqsS2qUFpS9KxDilbDOm0pHKs2OBSxPTYgc3W62cyJxF6GIf2VOpLEKPIGZThaQFOul+
-	 OK3VBUh4yMhPTMa1gNA2IG6+/+VzC5QPemuGv++4VRfvpwVYdrgLdHKrBxH3pxTSyMt6Q
-	 8tbMIoM44e7tUYF1Sck2zlqvmsF2g3csW8tVKI1jtcQsOFs2iOEzhX2GyfFUYYbEmtA==
+	t=1797410477;
+	b=wZZS4DsI1LghX1CLYUWMsHHgNfKHiSLmxS1v34IEMnHWfMJBbtyWbNJmRgFeIudYPIeG
+	 fKPNrVfU5yQfijePh+Jxc/9dwmUKV7UUqjJI8B3iR9CSg5w2/Lcpt9f5yDXQM814nEP4n
+	 FJuw62+XPfZkt0/ndk5+ulfMHW/sbdzQ7aN3jQeF5n5tOOtyHDBhxBg+TXX6dli81NWb1
+	 W+0DFFtP0UBCj0MsiUAHojvnpnm42KM5Wy6guzl1oYHlJQdfp/Wz9cmM2iD9sytFe8pyt
+	 8l45t++ADVPySrTLGHk6VAEc+5XZ4d+id931qwi1qUgC0D7MjMqACkYoIK/3RO9B/RA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410477;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FZ2NtNYnEOhTmiDKes7dMIr0cxmdXMCU3/Z3Ly3TDO4=;
-	b=pXAptM6fcdCRY+JOOdMy++iAD++Ccf21laesNfDkl7PRnOcRw84jT5sQHzsT6B/RGzvn
-	 udGBH3UCuzUWhAWcQiFBxB91O+JUkVxED3FXJzYj4ODJqKV6F4Vd0Lx5ewOOO6vrkVWKX
-	 u3UwzSSbykNKGWRxoMqy+NDeocTGw20ZRH8ID4PIrIg0q5sBBxYDeP66PnTlwffXJvQF9
-	 RjB9l6xEyuTc6LDzR9r84mdYO6beFT90jDf5mtn6BiYUjvB9NEIuuKJHUgtxSvCBGcfFc
-	 mpFx1SdtdsNtLABztlI6Iimkyt/mxd2dP8uMP9MzkHCWYU4Cv/8RRFQGh2S7y2cOpwA==
+	bh=IZw+Hi4wSPchr/2HYm+GbuOiiptvZlaXwNxf/vcB50g=;
+	b=hNS//vwxZVD204ljEKInWET0AwKIO8J3Gw17c0B7P/6SnSuwOue0kUG11X3pQcyAO1O2
+	 tGkH9+KRdvoB9jgMtYwxsMphnM0tu2GFIRvCwoBtDY93FBgNtiTNsNdJWaEyKr/gxbviM
+	 UsChC1Vd+27/xLnfSW8BDHbS11vav8L38ar+Eil0je5nAF5RH6LKN0U4iqyekiNeIasEJ
+	 oAGtiEeOf+zRYfjMCwGxhjq/vRG2IOaz/Sq6OCWQaZT70GT9w8i5+9IPClEoi/hhBTmx+
+	 iYzWIzeRvpNlIBNo+RHGlu6nyYm0w4x/2iuBxvt5sW9KRBrJpN49l7Pk56y7VS/QCXg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EskJ85Us;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RW97ZrVS;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ACBB606A326;
-	Wed, 16 Dec 2026 08:39:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34652606A31F;
+	Wed, 16 Dec 2026 08:41:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EskJ85Us
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RW97ZrVS
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797410391;
-	b=AbNhHCt9MjzUIopztcOutbmiIg9huyEupvLHd5Z3KF5wMW/sO/Xd6ZgQaL2YTTwW913m
-	 6IIVKih6zbKdsue9GpyM3CmdKgZClsdBZtz/EmRiMXxeJRX9K4FzbfsuagZnYwt+zCsKK
-	 hVf/1rsPnd4eF7AdGFmmcoJDWUPD/4JF+TR5GzlcoaWK61zMFxcy0w6GMHchMdxwti9He
-	 ffelszAP2anKXfmpXGv5y7L1aMCck3byKg+6F8LKSsnEp3U/BkrwfFoCnx6By4TDu/tEV
-	 2eG0ohCQU1CXvUgPAp8BXkhlWjmItECLWlmBDuyHTcFiW0UJpS6FHnEacTS8Yie9KgQ==
+	t=1797410476;
+	b=zznQ7EmqLwRmCX46DHPZP9SG6YEzOx5cft/0ZfKOrqQ3RoGZ7jlxz7XyqVGCUubtIvHG
+	 Sr5ybfFQjhs8FpVmniToyQKHcLB7ZcjhQS2ujnGKRY+qDCwqlLnFZ7JHkfC8zwf4cAYEG
+	 Pr6RKn+RQEs308f2EdZwj2PV3xYzrhHXuBdQdfOpsml//sXIHMH6LsBunbgEzqq672kM4
+	 bifzgq6sn5u63LfoEqDzwxlpglUkpjXKHGLjeQ5TWP1czsEP7KPdPronsj61W4SGnMhsW
+	 w0Dqb7xtEy/rjFN0nle7Rhh1ZUrQduykefdHGA/2WAkXI6BE7fFJ8GAZL9rn40539Fw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797410391;
+	c=relaxed/relaxed; t=1797410476;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=FZ2NtNYnEOhTmiDKes7dMIr0cxmdXMCU3/Z3Ly3TDO4=;
-	b=exi+3LCx8lvwf7zQ0MKQ52R2MzO6kSU9cFdjwLODYiKM2UwENioEFRl/Az/H/GKScmop
-	 Uwf1OStvJw6LGI79m6q/7XUMfFc42hIoE8HiMoI/U3bWiTGj3hhy9CQ+4YM5rFl0cd0ld
-	 WPQv4wArGdv9SNfzj9pvLSPBAGtLOE0YPgtf6UuJVRKVOVYStBYId8anjOtdd39Iz8Ruj
-	 uazYljV0+H9bmizmP7YjkXpFucV3qzgSqNf8IWmCCKfXvQEIIRJjySOw2hgX9sZFmLX3e
-	 /+KFZo7TWcefCQNPk5VwBiBu3KgVkPdxYgix35wY1Z3Gprhxi11A98rguwH8gB9CtjQ==
+	bh=IZw+Hi4wSPchr/2HYm+GbuOiiptvZlaXwNxf/vcB50g=;
+	b=twFw7uDEw6mdtd+jYNBeFrjvljZFsRKiXZpRV5xglYeoGO6OhniLE4/Fdr0PcvhlN3/c
+	 k1UqItNK4sc7K/3Rh7GgP3+5hClul09HL/jWW/VWibl92ELLbI1v6sl2iFsoNNKOf1M9i
+	 YF6wl1YhmH1iOEJv8V0FlRqF98+oz5nF5yOyWGnXMcjjhlbNm4bwHdsTnaZCudiACdbYG
+	 1fSeFP5w4M+OKVxhk0xCDkCXzd1z+VDyvQR/5JJ49V5rcTqrTbiOb3cte+02Iorc1ro86
+	 T1rk3sCvPdzL0RfT6u97KM09Mz11Gn39fIGHYhtcT32rgmO/sgpFR+hNpyu45F3HLkg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5415C1F00936;
-	Wed, 16 Dec 2026 08:39:51 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 42ED51F00936;
+	Wed, 16 Dec 2026 08:41:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410391;
-	bh=FZ2NtNYnEOhTmiDKes7dMIr0cxmdXMCU3/Z3Ly3TDO4=;
+	s=k20260515; t=1797410476;
+	bh=IZw+Hi4wSPchr/2HYm+GbuOiiptvZlaXwNxf/vcB50g=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=EskJ85UsN30z6/bqCzkhzOywkqGK04hEfViVeDmxw20NGRIHr/INgQ+V7LFB5aqSr
-	 VQPXFfdLl3IAp+UZOM2so4Dr1sTHiXDkxjHiuo2xGbSkxEa+LLUkmA0IjufUx6bZ5H
-	 PjaOzxkUEMJcThm216vOn3DVEOGJeBxFNJC7h9ku8t5w8dJ2WIzMzHYvoam1DKVK87
-	 Z5gBx4yZT1v6Z53CqNBBe1Qh98ksl00ndDKIpgmO3j+0rDkJt9jwZckSm8KCzdSeNf
-	 M0K6VBRBrDBtbAoAw3WJHw/Be+frpw+utNN9kLrQrWyCHPV4pnR6RTsbTV1wd5LSPc
-	 PuUZicnjpVDHg==
+	b=RW97ZrVSx10fH3nboVr8k4QxiZYnLAO6vr4BsQScsbPHg52KF6s+fTZbBvObFxwef
+	 D6X+ldZW/LGl85UrdsVBdTpOuAPZBLOE17XUEzhn7WAtU67pMq/N6iPY7FpTTLCjvQ
+	 S4rs1R8D4GbDLe+/8Y7q6WA4AZ12A2KRlBCsVOW777BuUEbxeRMd2TWrAPTBGRc2Ir
+	 4fy0sHnQKXKppaVYgP6WR89/0RJcXhSQ7E7H0HqlPss2v/XdkwE/Ut5Xlb6e9QJxPh
+	 9gd35gmF31PpF6kEpE21CzWY825SqTZJ5oWVP0HLT+779BfeVYJBXFTzEqPbt/AReS
+	 PsLmMep3BxZpQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C30825457B;
-	Wed, 16 Dec 2026 08:39:50 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 15:39:49 +0700
-Subject: [PATCH wireless] wifi: mwifiex: Fix skb leak for intra-BSS A-MSDU
- subframes in AP mode
+	by lkml.kernel.org (Postfix) with ESMTP id C44165458D;
+	Wed, 16 Dec 2026 08:41:15 +0000 (UTC)
+From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 11:41:13 +0300
+Subject: [PATCH] drm/amd/display: Initialize DM IRQ lists before allocating
+ workqueues
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,96 +84,123 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-kbug-l3409-v1-1-eb268a11c2a8@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAFROImsC/yWMwQ6CMBAFf4W8s03ahTTBXzEeWrrAIkHTFTUh/
- DtVj5PJzAblLKw4Vxsyv0TlvhRwpwrdGJaBjaTCIEvekfPmFtfBzHVjW0Otr0OTbAoUUYJH5l4
- +v9kFb8k8syquf6NrnLh7fl/Y9wOYhxUweAAAAA==
-X-Change-ID: 20261216-kbug-l3409-2963a4d0da2b
-To: Brian Norris <briannorris@chromium.org>
-Cc: Francesco Dolcini <francesco@dolcini.it>, 
- Johannes Berg <johannes@sipsolutions.net>, 
- Amitkumar Karwar <akarwar@marvell.com>, Cathy Luo <cluo@marvell.com>, 
- Kalle Valo <kvalo@kernel.org>, Xinming Hu <huxm@marvell.com>, 
- linux-wireless@vger.kernel.org, stable@vger.kernel.org, 
- Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410389; l=2606;
- i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
- bh=8cFhgLjouL5aZyCLVOFf5yLFenc000TDMJw8iVPnstU=;
- b=R0HCDMxvYyV1vTd+IKJwAGmgpoenQWdFZhLXrWLzEUQoNIePENd6/7yRdH/eiI3R1TTiCAhDP
- PRGohGCh/k0DC6dpi533qs8RMacUROG4AK/WZK+gmUfbSSbAGV0mSEv
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
- auth_id=1820
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
-Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-dm-irq-init-lists-v1-1-1e12b2289278@protonmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3M0QqCQBAF0F8Z7rMD7kKr7q9ED6ZTXbCtdiQE8
+ d+DzgecHW6V5siyo9qXzldBltAIpsdY7qackQWxjSnEkHR+KutHWbjqQl9dU3ca7RqHoe8mNIJ
+ 3tRu3/3m+HMcPOaXn2WMAAAA=
+X-Change-ID: 20261216-dm-irq-init-lists-675aeb29987c
+To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
+ Rodrigo Siqueira <siqueira@igalia.com>, 
+ Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Geoffrey McRae <geoffrey.mcrae@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410475; l=3584;
+ i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
+ bh=o20ckw2+rQnvxtuD+WuHzz+nAVwINJANfvPGlXmDXbU=;
+ b=OLonKpNYiJIgrHvfO+y0uSfOqhxqG2opFuHqSYMNNSBKi/p81YerqexV9TxJnSoTmOHzYUv9d
+ YhzPiJgX8htBSjpciWEHR17eYuQbb9Dyvo8CVlBoWYKIlCB4YpnFazx
+X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
+ pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
+X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
+ auth_id=1479
+X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Reply-To: erenozen@protonmail.com
+Content-Transfer-Encoding: 8bit
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+From: Eren Özen <erenozen@protonmail.com>
 
-When an A-MSDU subframe is addressed to another associated station,
-mwifiex_uap_recv_packet() queues a copy of it for transmission and
-returns without freeing the original skb. The caller does not free it
-either, so every such subframe is leaked.
+amdgpu_dm_irq_init() allocates two workqueues and returns -ENOMEM if
+either allocation fails. Both returns happen before the
+irq_handler_list_low_tab[] and irq_handler_list_high_tab[] list heads
+are initialized.
 
-Free the skb before returning.
+On that failure, amdgpu_dm_init() jumps to its error label, which calls
+amdgpu_dm_fini() and so amdgpu_dm_irq_fini(). That runs
+list_splice_init() on each list head. adev is zero-allocated, so the
+heads are still {NULL, NULL}. list_empty() returns false, and
+__list_splice() writes through the NULL list->next. The probe oopses in
+amdgpu_dm_irq_fini() with the IRQ table spinlock held instead of
+failing cleanly.
 
-Not tested on Marvell hardware. Tested in a KVM guest with a test-only
-bus backend that answers the firmware commands and injects station
-association events and received A-MSDU frames, with hostapd running an
-11n AP on the uap interface. On the unpatched kernel, 8000 subframes
-sent from one station to the other leave 8000 skbs allocated, kmemleak
-reports them, and a guest with 1 GB of memory runs out of it after
-about 95000 A-MSDU frames of two subframes each. On the patched kernel
-no skb is left after 600000 subframes, the copies still go out to the
-destination station, and KASAN reports nothing, also when skb
-allocations are made to fail.
+This affects every ASIC that uses DC, since amdgpu_dm_irq_init() is the
+first thing in amdgpu_dm_init() that can fail. It needs a workqueue
+allocation failure during probe, e.g. from fault injection.
 
-Found by a static analysis tool.
+Initialize the list heads before the first allocation so
+amdgpu_dm_irq_fini() sees empty lists on this path.
 
-Fixes: bf00dc22bc7a ("mwifiex: AMSDU Rx frame handling in AP mode")
+Fixes: 4a209ac67491 ("drm/amd/display: Use unbound workqueues for deferred DM work")
 Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+Signed-off-by: Eren Özen <erenozen@protonmail.com>
 ---
-Pending series "wifi: mwifiex: fix UAF and ext scan TLV bounds checks"
-(https://lore.kernel.org/all/20261125210038.1277960-1-elkin@google.com/)
-touches the same file but only mwifiex_uap_queue_bridged_pkt(). The two
-do not depend on each other and the hunks do not overlap.
+I found this while going through the amdgpu_dm_init() error path with
+an AI coding assistant (Claude). It also helped me test the fix and
+draft the patch.
 
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
+Tested on amd-staging-drm-next e7b61e848adb. The W=1 build of
+amdgpu_dm_irq.o is clean, and the amdgpu_dm KUnit suite passes
+(1968/1968 on UML, with CONFIG_DEBUG_OBJECTS_WORK=y).
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/net/wireless/marvell/mwifiex/uap_txrx.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
+To check the crash itself, I used a local hack (not part of this patch)
+that makes one of the two alloc_workqueue() calls return NULL and then
+calls amdgpu_dm_irq_fini(). Without the fix, both cases crash at
+amdgpu_dm_irq_fini+0xae on UML. With it, both pass. I haven't tried
+fault injection on real hardware.
+
+There's no KUnit test in the patch, since forcing alloc_workqueue() to
+fail needs a test-only hook in the driver. I can send one if you want
+it.
 ---
- drivers/net/wireless/marvell/mwifiex/uap_txrx.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/wireless/marvell/mwifiex/uap_txrx.c b/drivers/net/wireless/marvell/mwifiex/uap_txrx.c
-index 318bd4ed8399..c0ec3679f5f8 100644
---- a/drivers/net/wireless/marvell/mwifiex/uap_txrx.c
-+++ b/drivers/net/wireless/marvell/mwifiex/uap_txrx.c
-@@ -325,8 +325,10 @@ int mwifiex_uap_recv_packet(struct mwifiex_private *priv,
+diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+index 58470dd5a074..77067fd6ccf5 100644
+--- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
++++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
+@@ -400,6 +400,15 @@ int amdgpu_dm_irq_init(struct amdgpu_device *adev)
+ 	spin_lock_init(&adev->dm.irq_handler_list_table_lock);
+ 	spin_lock_init(&adev->dm.irq_reg_lock);
  
- 		mwifiex_queue_main_work(adapter);
- 		/* Don't forward Intra-BSS unicast packet to upper layer*/
--		if (mwifiex_get_sta_entry(priv, p_ethhdr->h_dest))
-+		if (mwifiex_get_sta_entry(priv, p_ethhdr->h_dest)) {
-+			dev_kfree_skb_any(skb);
- 			return 0;
-+		}
++	/* amdgpu_dm_init() calls amdgpu_dm_irq_fini() even if this fails */
++	for (src = 0; src < DAL_IRQ_SOURCES_NUMBER; src++) {
++		/* low context handler list init */
++		lh = &adev->dm.irq_handler_list_low_tab[src];
++		INIT_LIST_HEAD(lh);
++		/* high context handler init */
++		INIT_LIST_HEAD(&adev->dm.irq_handler_list_high_tab[src]);
++	}
++
+ 	adev->dm.irq_wq = alloc_workqueue("amdgpu_dm_irq",
+ 		WQ_UNBOUND | WQ_HIGHPRI, 0);
+ 
+@@ -415,14 +424,6 @@ int amdgpu_dm_irq_init(struct amdgpu_device *adev)
+ 		return -ENOMEM;
  	}
  
- 	skb->dev = priv->netdev;
+-	for (src = 0; src < DAL_IRQ_SOURCES_NUMBER; src++) {
+-		/* low context handler list init */
+-		lh = &adev->dm.irq_handler_list_low_tab[src];
+-		INIT_LIST_HEAD(lh);
+-		/* high context handler init */
+-		INIT_LIST_HEAD(&adev->dm.irq_handler_list_high_tab[src]);
+-	}
+-
+ 	return 0;
+ }
+ EXPORT_IF_KUNIT(amdgpu_dm_irq_init);
 
 ---
-base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
-change-id: 20261216-kbug-l3409-2963a4d0da2b
+base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
+change-id: 20261216-dm-irq-init-lists-675aeb29987c
 
 Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
+-- 
+Eren Özen <erenozen@protonmail.com>
 
 
