@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436746;
-	b=d3azfUPTL6Xz9K1YLhl/NVCmrbjEbau87crJuUpkNoRJGOIJBYzVkJkrXJZDnMUE0U78
-	 LXXmZKQgJ6lobxGEMZ26a1Fq3CqpnK7H7DHhw79ZPbDmWhNCvM5kacl3Z9COPP0A1sZI9
-	 ddoYpSWwi+mOSxfBJX18ZdspuRNVFGID0Zvf6zqkBPfwnrq67qhXZaVH21OfVNGGgeUC8
-	 UR7cjvLq8gb0hc9xS3FmkiM5IZqiDTVEY97IB9n8CPqFR9I+YMA+QG1me13OuHUKWbdR+
-	 D6Ph+BSjo7/JI0XbI5W+mbQSV8twflB9ZVnk18CcpPlRLlUGQPXo73fyT77aVtaBG3w==
+	t=1797436747;
+	b=jVPTqqF8WviKbxAriVE/62Rc+s3dj8otQxuk0ZEgJO1x9GLvvhRsl5ztrVqKkAAHht8j
+	 /51Gfd/FR//RtiKFJgE4f6uDhtq32TjKKCvOOKJCfMD29VKicJUTgO9zHDdNWwF4DODNY
+	 AeTcBWLuyXIEUDUCFsbKMrLvmDqJACTWuPBIUPUGGacz0o4QsHmzfUm+UanHnW6vsfxQV
+	 p9xbslJEiG/xZlo7t9+/Y2EL+tiWmMS/BK4YQn1Pg3PwsU4jal3W3i7Y625w2NXUUY3tR
+	 4oFXxkCR8ZTp4E9WTfvF2hFTOAaEpOpNkI2BsQ26MSsTNGDZvWSwUquC6AJr+slVN+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436747;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
 	 Date:Message-ID;
-	bh=AMylSktDCGHPkKiwCOP8xs7HwS8sWF61YvRtuP7ejIU=;
-	b=hTpWNGw2C7+o2SQOztxW35IuZ6CtT8X4h9PMSA55Azu/vmselKqzrUIpglSu+mYXLIIy
-	 aZ1agOwj5xzWFoqzqXgn89976fhguG+HJWdDXcTHh60GjY9QWxhJZjXjpDzSJIinNum/I
-	 zU6f10oqv3vlSoKauof1GqREzc4dczaqIAuT+gG1tTulDvc8OVUbi/kz8ayOZ7+7z+UHI
-	 k2mUeQxseZwY3M42YVFKVeq0p9CaxBMFOrWdWSbANaqo4Qs3oHAzgLEFRB7U3C0N5upwD
-	 xYmB117hFdlu43a4lEPUzKvVz5uX4uekhs9Ftp47+Q7CAf/JsCQoTnlt+n3Z73NLS0Q==
+	bh=42FVQI6NyUKMXGJh06IS62PDIgczrYqCTXNSWEx2tgo=;
+	b=sj1yP8Tvq7GLckToq05sIU/Rr64idj+xHlL+BPxvfGDyz57x+5FX/NfDzKbI5H6FcP6K
+	 ceGapD48ZFsryAReAiBVHjpYJucFGF5Ey6REHf3hhKpwU0Ck3x+TU+V1WrpOmOqgZOsA3
+	 81w9fjdfGWmYsV9qe8i3kzc3Ib/9LRECGTNOeKgc8hdbATooZxxm5gOsPUTFKE34I7IYX
+	 6ScK8jgBnZxx0WyZMf7iJX/bcpriZn6sy4GdonurUAQL4rDxYR2PR5iLWmAm8oVKmsdwV
+	 +G42C+IULP44yWjmakVjVbzK9jmzQSiRInQ2r+q8TJJb+IrhtTndpUHNHmX51j2OtPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernelci.org;
 	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=LeFzvf49;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=XhdtFxxb;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07A8606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:59:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B07A8606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37C8F606A321
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:59:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37C8F606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=LeFzvf49
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a456f1491so5835880eec.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:59:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=XhdtFxxb
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-3869f03af6aso200834eec.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:59:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1797436745; x=1798041545; darn=vger.kernel.org;
+        d=kernelci.org; s=google; t=1797436746; x=1798041546; darn=vger.kernel.org;
         h=message-id:date:reply-to:cc:to:from:subject
          :content-transfer-encoding:mime-version:content-type:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=AMylSktDCGHPkKiwCOP8xs7HwS8sWF61YvRtuP7ejIU=;
-        b=LeFzvf490nI3eITTnFmlI1/S7nXZAgKocUI7tYJk5dQHmbrKYzM1Q4Uwzc7e1bBgfz
-         ZOPTteejZ1LUDcnbKE3PyTTYO83nc5Eb493drP7brxvvO9e8QpDh+GNAump5cRmoJiJB
-         k7GG/IaD6p+gLQaziWf2WXQS2BdMmLNB9Z5sAvpSHLtPq6qmrqu/4/fMEE0CSy4i3Q2m
-         GxP7bsMMW2xEX0rGNdcE5GmxsojBNpXxeF8L8wmywS0eP+h5mTgHlIhLovv4965muOtZ
-         mvmpoll0GUkY9ju0OyFUEehApPXqUkXIifgyzROUARFSpEt4usyYqRGQ565++jpsdA6i
-         89IA==
+        bh=42FVQI6NyUKMXGJh06IS62PDIgczrYqCTXNSWEx2tgo=;
+        b=XhdtFxxbCUmhE510fxflrBpwGSShhdWZIeQkKr3vQiDx7bZPK9zsCGtQiGU2Pu5HwI
+         XoqITyNvD6WH7JJouSvZg9vkrocezpMpBtTvbyFbeL0AZwRJBzdFzX51Ps0Vsty5qgZA
+         ZsbVIKn9t+a2uIZ8ZWA9AFZK9lO2FIYJuiM6QbVH1KXan4kOUNp8iEAr92fYDl5VBOpA
+         N+ACd6Yyyaw+5mWboGQiWPxQ7EeHIuqiwbt6NL1cXcGzHysSqwUbEilTeZ0adhlaX3d8
+         sdnZTakm62BqeW0rmHrhLSSEE4DsyZk6Eu9tLoCZ/VLIazlMjREQ+8WGybmz37sqd2eJ
+         B2Ag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436745; x=1798041545;
+        d=1e100.net; s=20260707; t=1797436746; x=1798041546;
         h=message-id:date:reply-to:cc:to:from:subject
          :content-transfer-encoding:mime-version:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=AMylSktDCGHPkKiwCOP8xs7HwS8sWF61YvRtuP7ejIU=;
-        b=Folu+o85gJCwCrRdKnf5B+aOhRVw1w+r+AlYnJprJrfbN99Mdip+ldvw0635hBo7s+
-         Xfbr1RjjPe2J2sgRl0X4djYSkg4Gh1l7mwzIWyQypA9kDbFxpi/XsIcFSnbTIiuOQc79
-         /XgtDJvArJYVodQOmjZkHB0Z1f+/zEo8CYDGefjpi8szxGIr9XQbbdfL28vCuKb6u7vr
-         +Udck9VEDR3tnT+aJVOzAufXcJe7nybsY4OMFQoF5mbKDkJNfS6BaGisZmKcKGBfWE7t
-         jKYwjgc78zVTfeRY5AH1WmjLL15XckT2CF+xohfbBCW9iCFiRFP0mhYbtbSdKd9o1l8m
-         JDYw==
-X-Gm-Message-State: AB4q+uG+LTRVyGiYhR5yb1ArXgb8Ojh6nP+G1CgUAl2AxuQ/x1WZrV/+
-	/MYZXeM+zzUZu4WWg3+PzahYQrsy2tBr6B5rtqon//z+7DucmPKNOSGUKTODpD2ChqWY2xOZ1Aj
-	OPSTw
-X-Gm-Gg: AZFdTZczvX1YMZd8Nl9DzvcQA+kODYk3KO65STaGP05It+HB7wY+I4f9iPTZF58ojMS
-	YKrHaWzTnGk64twIWGgcVtRfWpVLvu6loGZoux48+V0wfRItAsfyOijpd78DgNkqVQ32HV//U8H
-	bpLQgUCcKMIv0lGwF6YjG/5ONzCrX1ZHCjRpe/svSIw0hP0Tw4ZbwjE2rXR6sA0sDLs6cfNP7PG
-	JdmF3n22+VA/OCNkfgsoCkfZ9xA9OIJ8lLQ+QjpDsQ3PAL+Fxxzd2Km3s5Pqivl9EvsTYsMFNzC
-	O5Fqt3buU8F0utpiJeXT+D8jgXCh8WkWFnE88elFT41Fn1Zj6tc7LUiQHDg1gNxG9zySDL1i4UI
-	ndJ5HkH9i1qmJq/NxBMKj3A2U4YCgGYl9kka6bt6TqwcvqPAFkRisTBjv6uStOBOULIYoZu6kj0
-	04wIksfsy7rLzBSnQqTTDtWW+2bU8Y3DORSO+DtQsKIliVtXxfN0qcW/6o1VNkEbqa1oYC4mUWL
-	OQ4p6q04daBpQC2dNbpnkzsqODd5QoQF29NpRMN6hTw+/99facJmmngJXUNnIJ6gj2Nimbw67QD
-	srhXq9kaIMSluydcUkifCFRQ5pTpOpyHG9W1PAruNUWd
-X-Received: by 2002:a05:7300:503:b0:386:c850:1f25 with SMTP id 5a478bee46e88-38a546813eemr4621122eec.21.1797436744684;
-        Wed, 16 Dec 2026 07:59:04 -0800 (PST)
+        bh=42FVQI6NyUKMXGJh06IS62PDIgczrYqCTXNSWEx2tgo=;
+        b=qP3feSnzupMx9Eh1Njk2jOlB3ZTHkWjkOvqLCCkwwcinK+70QOCG4ATNX/bK5bzSrz
+         H4W28Ams2y79u9REF/pvpYHu3fY/r2UNTP6uYTeWFqiOwXojH/5016lUHu+3Ad4XXYAw
+         WcEsz34GRWQa6XLAyAuVG4sJ+XwqV8SbMrTZ57HO+kxlh67YZMdJ/ObOUv2NIoFhY9fX
+         f82PdECBGIta4Mrm6ZKvidkmEymz1+wc8668VPJslnHvpurQ3K+SJ6zlO1kjwoli5I2O
+         3yk1tocpeWUtqGBG74tlX8KX5LPgGQDUv08shh87QHhQF+rPLViExP261CDLs/BDhlao
+         dUYw==
+X-Gm-Message-State: AB4q+uF2gq89m869HvTI6ZGEr0L7K64zSbW9v57y86P0iD9HryA5nn0w
+	Z2hB5MhfesRthhb87VNjbneizRNwOHrrSfaRyUIfSEoxXfZVSYsuSJk5vxjBQI8xYmQ=
+X-Gm-Gg: AZFdTZe4GISylO9BetablfcS1ChyU/UqXR8FfZXIx4gqy44Ek0JgcWZtR15dgAVV+QX
+	1r4DHXD6Qd5CPXnEOV8YP7QVsZB5qnRf1gGgCioRkSIqr6wgqPQMPHKIhZBNo4Nxy16Pz6aFVwC
+	2KV/Y0H3yYFeDeJdl6QzglpP6iw1LduSr+FMAkE7nF9ownI1ZyKyf89W0ZXQgghi7MSop/h+aWV
+	HFXbRRKiK6156qTWuW76V3pOizOOpwWj7F2Mdf9Ubm5anDjcOVb0X5aW1E9TABBJ8cchR8ouKnz
+	YmytG2HwU0aMd2kM8AM5+Fsk4ewfLO55rBdIA19TYYyoQEE5XKIL6uay1bRfgWniEsdKW58hC0D
+	oGeUTj/Ap2ZRcfsk/5Z2DYrmeA9MBTsxw26pwcZ+ElSNQs5iwupepVdo5GtMQ0UU1I8o69hEVRu
+	LMzxUa6kGW/F8UClj5Pwp13634F4quIw/QQhipSptE6ssRVr8DO9GPCSKErbd+FB3+QKEvk2cb3
+	6lkEsWSY5SMH3NxFz1Wh5bAO38s3aUtHfnEaATqx4zZP5XRpVg4U3rhDTC8zE29YaN/vC0QV16o
+	gjf7v/eGFtiodZJF/knZM8iC4Sr5gjpwhBbKC5AUICw=
+X-Received: by 2002:a05:693c:2298:b0:36c:dd3b:a3e4 with SMTP id 5a478bee46e88-38a6578d116mr606813eec.3.1797436746155;
+        Wed, 16 Dec 2026 07:59:06 -0800 (PST)
 Received: from 9d4d863af3b0 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841dd718sm11651941c88.14.2026.12.16.07.59.04
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cdbf8sm13129138eec.6.2026.12.16.07.59.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:59:04 -0800 (PST)
+        Wed, 16 Dec 2026 07:59:05 -0800 (PST)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -90,36 +89,53 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Subject: [REGRESSION] stable-rc/linux-6.6.y: (build)call to undeclared
+Subject: [REGRESSION] stable-rc/linux-6.1.y: (build)call to undeclared
  function
- 'disable_work_sync'; ISO C99 and later ...
+ 'SERVER_IS_CHAN'; ISO C99 and later do ...
 From: KernelCI bot <bot@kernelci.org>
 To: kernelci-results@groups.io
 Cc: stable@vger.kernel.org
 Reply-To: kernelci@lists.linux.dev
-Date: Wed, 16 Dec 2026 15:59:04 -0000
-Message-ID: <179743674341.314544.12667382053975781389@kernelci.org>
+Date: Wed, 16 Dec 2026 15:59:05 -0000
+Message-ID: <179743674488.314544.7121649646749260052@kernelci.org>
 
 Cc from: regression/stable-rc.yaml
 
-New build issue found on stable-rc/linux-6.6.y:
+New build issue found on stable-rc/linux-6.1.y:
 
 ---
-call to undeclared function 'disable_work_sync'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration] in drivers/mmc/host/dw_mmc.o (drivers/mmc/host/dw_mmc.c) [logspec:kbuild,kbuild.compiler.error]
+call to undeclared function 'SERVER_IS_CHAN'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration] in fs/smb/client/smb2ops.o (fs/smb/client/smb2ops.c) [logspec:kbuild,kbuild.compiler.error]
 ---
 
 Log excerpt:
 =====================================================
-/tmp/kci/linux/drivers/mmc/host/dw_mmc.c:3597:2: error: call to undeclared function 'disable_work_sync'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
- 3597 |         disable_work_sync(&host->bh_work);
-      |         ^
-/tmp/kci/linux/drivers/mmc/host/dw_mmc.c:3597:2: note: did you mean 'disable_irq_nosync'?
-/tmp/kci/linux/include/linux/interrupt.h:228:13: note: 'disable_irq_nosync' declared here
-  228 | extern void disable_irq_nosync(unsigned int irq);
+fs/smb/client/smb2ops.c:4531:6: error: call to undeclared function 'SERVER_IS_CHAN'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 4531 |         if (SERVER_IS_CHAN(server))
       |             ^
-/tmp/kci/linux/drivers/mmc/host/dw_mmc.c:3597:27: error: no member named 'bh_work' in 'struct dw_mci'
- 3597 |         disable_work_sync(&host->bh_work);
-      |                            ~~~~  ^
+fs/smb/client/smb2ops.c:4546:3: error: call to undeclared function 'trace_smb3_ses_not_found'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 4546 |                 trace_smb3_ses_not_found(ses_id);
+      |                 ^
+fs/smb/client/smb2ops.c:4546:3: note: did you mean 'trace_smb3_lease_not_found'?
+fs/smb/client/trace.h:930:1: note: 'trace_smb3_lease_not_found' declared here
+  930 | DEFINE_SMB3_LEASE_DONE_EVENT(lease_not_found);
+      | ^
+fs/smb/client/trace.h:920:51: note: expanded from macro 'DEFINE_SMB3_LEASE_DONE_EVENT'
+  920 | #define DEFINE_SMB3_LEASE_DONE_EVENT(name)        \
+      |                                                   ^
+./include/linux/tracepoint.h:539:2: note: expanded from macro '\
+DEFINE_EVENT'
+  539 |         DECLARE_TRACE(name, PARAMS(proto), PARAMS(args))
+      |         ^
+./include/linux/tracepoint.h:416:2: note: expanded from macro 'DECLARE_TRACE'
+  416 |         __DECLARE_TRACE(name, PARAMS(proto), PARAMS(args),              \
+      |         ^
+./include/linux/tracepoint.h:244:21: note: expanded from macro '__DECLARE_TRACE'
+  244 |         static inline void trace_##name(proto)                          \
+      |                            ^
+<scratch space>:74:1: note: expanded from here
+   74 | trace_smb3_lease_not_found
+      | ^
+  CC [M]  sound/usb/usx2y/usX2Yhwdep.o
 2 errors generated.
 
 =====================================================
@@ -132,28 +148,33 @@ Reported-by: kernelci.org bot <bot@kernelci.org>
 For complete logs and details about the environment used, see the issue
 on the KernelCI dashboard:
 
-- dashboard: https://d.kernelci.org/i/maestro:0fcc5fa51ef3b01ae9d3a2e1d87ff276e72f2fe5
+- dashboard: https://d.kernelci.org/i/maestro:4783eaccf1900108a9b21fd37a9e534231724cac
 - giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
-- commit HEAD:  f3a897cfb19716e30b35b18e02d6da552c713242
+- commit HEAD:  b864fa88a6c5397e2eb4bd565dc9f0f98385a57f
 
 # Builds where the incident occurred:
+
+## defconfig+allmodconfig on (arm64):
+- compiler: clang-21
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b22980b1849c4b872304a54
 
 ## defconfig+allmodconfig+CONFIG_FRAME_WARN=2048 on (arm):
 - compiler: clang-21
 - config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b2298bc1849c4b872307907
+- dashboard: https://d.kernelci.org/build/maestro:6b2298081849c4b872304a50
 
-## defconfig+arm64-chromebook+kselftest on (arm64):
+## i386_defconfig+allmodconfig+CONFIG_FRAME_WARN=2048 on (i386):
+- compiler: clang-21
+- config: https://files.kernelci.org/kbuild-clang-21-i386-allmodconfig-6b2298671849c4b8723076a9/.config
+- dashboard: https://d.kernelci.org/build/maestro:6b2298671849c4b8723076a9
+
+## x86_64_defconfig+allmodconfig on (x86_64):
 - compiler: clang-21
 - config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b2298c51849c4b87230790f
+- dashboard: https://d.kernelci.org/build/maestro:6b2298131849c4b872304a7a
 
-## multi_v7_defconfig on (arm):
-- compiler: clang-21
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b2298b81849c4b872307901
-
-#kernelci issue maestro:0fcc5fa51ef3b01ae9d3a2e1d87ff276e72f2fe5
+#kernelci issue maestro:4783eaccf1900108a9b21fd37a9e534231724cac
 
 --
 This is an experimental report format. Please send feedback in!
