@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386830;
-	b=v/dzQD7BCEXnt6wludHpzNp67KW3VM+DY+bZH+Gj+PtPJt2EfgJfrD4u6sDvKbFLNUsb
-	 TEMCoKgREk99Bl/2qvLc2oS7ZTvU0QAWN8rqLqbKs3irL7XzRoLyE8NUlutoGtxUL10AB
-	 LJNqVwDG9/tI56yzqmPVR+Zd1dzNUC19qiLR3wl6UZWKZmo4BOeD4DUgsJI6mzEbHl6/1
-	 3I+PO/U0zQho5a6g89rKaT1+wCBA8WdPfdK2RXaQ3OKxwXYHYTTZyjzGRZ5xUigo9LGGD
-	 1QMyT1BbVe3H0Uz3m93UXcrNq8Q68qyhLtGBLF4ZQt4quuqVifmZD8URjALrX07OzTg==
+	t=1797386831;
+	b=m90pkjbMh5wArdSJgUZ9s899FneRh41+FuOp0ne2H06jCOZcQwd5Xlk4Zr4uNQNBZzX1
+	 wQguIXeNb+9ADjRj2b8xoy2XqY4SGkgF2SNUdtfWp+Z1XQ4aHlYByJ5Yw9LDo2bXTA0Dh
+	 WZRFtl9gMIp4xt/wlGWR7ZhbCJ/4UP2ngssJRCusD1bT6eS4Qrkj6HQ3RWPCpz3ge+o7V
+	 0hcTwG0SLxWHZUvpBjiT5w9hFPNYjuZfuxGCG8Cw94FZiPRWKVGETil8/oc2veVPsZ74C
+	 pm0OGu0czWeOs0nR4kAs0ISqtuOxjIB7snd1RVHPc/PQ3kOI8aV+gSM3XNzJOwU1v1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386831;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=3Viwpc51JHVbY08rw7p8gQ1rtFRCSqmwsd15pby5Ems=;
-	b=UHNZxHKTGApqKzeewdFO7eBqRq3/ewCKPENlrrmkZ/zwUxZd3OeN6dgOnI300z3WZdQj
-	 asLDg34eqBlADLjRFRMUjI12ZrQUX9eABFKZTb0nBv/jaT6NEdfgkAgK/GlAtS2b6dh9N
-	 koLEwvOYS83KsfAoTmlQc+MpyN+Z7vt5dIXMH5ZMj3uxedjsJkfuZvhxRhvSG+amPRSZj
-	 +SrpPb9IackF0NPzrcjNhzfIJ4rOGzyrsC4diixkuHyl7wGrDxRtH6/GnrNihjw0HZW+V
-	 CxMBbgNJDPcgCRjFZu9t03tZPxG9beHlxFtEwqtjlIQDk0JOsx1JunxX+dIJ1GmOxhA==
+	bh=zYy7rgQMeqHoalqIMUc77a5rAKzEFQ6XLzBF19RoPnY=;
+	b=mmxbZiyJ0yCZHM/y6ueHMLT2E7tAiEMZKAxAwtoN4wZSWJ3uc7eVDjBugFrWrAqDqbi9
+	 VQbs1Dib+Hfxi05+B7z3g89aQLotuiXr9UnQH5TJ6ATUTdy6z1C3XBBx9W1pcc5+AkwEr
+	 KGcbr8F9Yj8m9ZJL7m0r+Dd9l5NSoUdejHcOp930QbflnUFg/rONDLMkBWO9ToO3xTpoy
+	 IPDlaYFnrvEtBt8ei8stq6lBw4NYyI+qRUuKwFzVMBJwCNeqC6CdJ8LUK5XSFHx1qzWBI
+	 eUVNryB73wgpZWa5pRCu+v7qlpmOtZti5Bx4m+64FtYpjXosSGFF1tW0zjS7AWYfMOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdKLMUMp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgqxd9vP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5CE9606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:07:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C0DE606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:07:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BdKLMUMp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBF071F00936;
-	Wed, 16 Dec 2026 02:07:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgqxd9vP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93C851F01565;
+	Wed, 16 Dec 2026 02:07:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797386830;
-	bh=3Viwpc51JHVbY08rw7p8gQ1rtFRCSqmwsd15pby5Ems=;
+	s=k20260515; t=1797386831;
+	bh=zYy7rgQMeqHoalqIMUc77a5rAKzEFQ6XLzBF19RoPnY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BdKLMUMpPFe0eByCKgZoGLPr7BctogiF8q7cYhABNi469hZ8T7aciKi3Ewc+82pgU
-	 OzYs/fxxFvFDroz3/lGBtjifT9j7Ixu8/CBeLDEXivqbXgy034t5ZL2VnM8nldPycT
-	 VGIw08by6jrcfEYQcJ9MjEOykoF0/lx0sOCMapW7BN9C5Xdzc8z7OAADAPnDlogiFs
-	 D+/FUBaanSUqteSkjO5Td8k3kUPWa6sotK6ig+gljBIb8NWTYkGgI7X9nH56lYE0Bk
-	 lrL4n/BOxfCEW11tainOILZYpklScsVhIZSugc1cnS9qLbK3/lsjq6cZXN5BNs2eX0
-	 y9jieROWSVXzw==
+	b=lgqxd9vPdSMIys/eKu6nPPpjz+YWqyOV0EqLIneEeZ25FPaLAfAadjH0pqUtQl7vx
+	 agpcT49vO0HrQkFN7MsUUYUILqbhZwrbch1ijWIvPnDoNg/bAHZ6qMTpnvmO6AoyGB
+	 t1aCf5NnfSeeQx7u65ltlR0LFR+umc7tPiXq29y21wvsdeZnbdUHkyFXUulFYvyFoM
+	 JTZU0b/8kuFyx0rM5BCiTssV9KO3U7lmj+OOlPzylt5Q/5Th2U7IjLQrDRoyLgrWOJ
+	 LkdKy9f2OKK4g05gDcVE0sNJgTY7wKDeCTWs+BhZapBh/BaeeTcJhN0iN9OlWFoXmk
+	 a6Js73i3hrW8A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Chris Down <chris@chrisdown.name>,
+Cc: Zhiqi Zhang <zhiqizhangg@gmail.com>,
 	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 1/2] selftests/cgroup: Test parsing of long fractions in cpu.uclamp.min
-Date: Tue, 15 Dec 2026 21:07:07 -0500
-Message-ID: <20261216020652.1506197-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 2/2] cgroup: Preserve sign for fractional input
+Date: Tue, 15 Dec 2026 21:07:08 -0500
+Message-ID: <20261216020652.1506197-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121521-clever-tweet-c043@gregkh>
+In-Reply-To: <20261216020652.1506197-1-sashal@kernel.org>
 References: <2026121521-clever-tweet-c043@gregkh>
+ <20261216020652.1506197-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,127 +62,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chris Down <chris@chrisdown.name>
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
 
-[ Upstream commit af8b797b745780ff011d38e3fe6aeae775248242 ]
+[ Upstream commit f7d2a428108d90a4e3fdd2c4d7e4660e780855ff ]
 
-Add a test to test_cpu that writes values to cpu.uclamp.min and reads
-them back, checking that they are rounded to two decimal places and
-that malformed or out of range values are rejected.
+cgroup_parse_float() parses the whole part with sscanf() and accumulates
+and rounds the fractional digits separately. The sign is only carried by
+the whole part, so "-0.5" is composed as 0.5 and "-1.5" as -0.5. If the
+fraction rounds up to a whole unit, "-1.999" at two decimal places is
+composed as zero.
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
+Callers such as cpu.uclamp.* and io.cost.qos reject negative parsed
+values. Losing the sign lets negative fractional input bypass those
+checks and be accepted as a nonnegative value.
+
+Read the leading sign once, after skipping whitespace, and parse the
+whole part with unsigned sscanf(). Compose the scaled unsigned magnitude
+with overflow checks, reject results above S64_MAX, and then apply the
+sign once at the end. This also rejects a large whole part that used to
+wrap during composition and be accepted as a small positive value.
+
+Extend the cpu.uclamp.min parsing selftest to cover negative fractions,
+rounding across a whole unit, rounding to zero, long negative fractions,
+whitespace after the sign, and whole-part overflow.
+
+Fixes: a5e112e6424a ("cgroup: add cgroup_parse_float()")
+Cc: stable@vger.kernel.org # v5.3+
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
 Signed-off-by: Tejun Heo <tj@kernel.org>
-Stable-dep-of: f7d2a428108d ("cgroup: Preserve sign for fractional input")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- tools/testing/selftests/cgroup/config     |  4 ++
- tools/testing/selftests/cgroup/test_cpu.c | 71 +++++++++++++++++++++++
- 2 files changed, 75 insertions(+)
+ kernel/cgroup/cgroup.c                    | 25 ++++++++++++++++++++---
+ tools/testing/selftests/cgroup/test_cpu.c |  9 ++++++++
+ 2 files changed, 31 insertions(+), 3 deletions(-)
 
-diff --git a/tools/testing/selftests/cgroup/config b/tools/testing/selftests/cgroup/config
-index 97d549ee894fa..13e4b199fdbb6 100644
---- a/tools/testing/selftests/cgroup/config
-+++ b/tools/testing/selftests/cgroup/config
-@@ -2,6 +2,10 @@ CONFIG_CGROUPS=y
- CONFIG_CGROUP_CPUACCT=y
- CONFIG_CGROUP_FREEZER=y
- CONFIG_CGROUP_SCHED=y
-+CONFIG_CPU_FREQ=y
-+CONFIG_CPU_FREQ_GOV_SCHEDUTIL=y
- CONFIG_MEMCG=y
- CONFIG_MEMCG_KMEM=y
- CONFIG_PAGE_COUNTER=y
-+CONFIG_UCLAMP_TASK=y
-+CONFIG_UCLAMP_TASK_GROUP=y
-diff --git a/tools/testing/selftests/cgroup/test_cpu.c b/tools/testing/selftests/cgroup/test_cpu.c
-index 24020a2c68dcd..019c919b3544b 100644
---- a/tools/testing/selftests/cgroup/test_cpu.c
-+++ b/tools/testing/selftests/cgroup/test_cpu.c
-@@ -679,6 +679,76 @@ static int test_cpucg_max_nested(const char *root)
- 	return ret;
+diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
+index 4d7b3a077c44c..c060b0ac93c01 100644
+--- a/kernel/cgroup/cgroup.c
++++ b/kernel/cgroup/cgroup.c
+@@ -39,6 +39,7 @@
+ #include <linux/magic.h>
+ #include <linux/mutex.h>
+ #include <linux/mount.h>
++#include <linux/overflow.h>
+ #include <linux/pagemap.h>
+ #include <linux/proc_fs.h>
+ #include <linux/rcupdate.h>
+@@ -7026,12 +7027,19 @@ static u64 power_of_ten(int power)
+  */
+ int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
+ {
+-	s64 whole, frac = 0;
++	u64 whole, frac = 0, scale, abs_v;
+ 	int wlen = 0;
+ 	unsigned int i;
+ 	const char *p;
++	bool negative = false;
+ 
+-	if (sscanf(input, "%lld%n", &whole, &wlen) != 1)
++	input = skip_spaces(input);
++	if (*input == '-') {
++		negative = true;
++		input++;
++	}
++
++	if (sscanf(input, "%llu%n", &whole, &wlen) != 1)
+ 		return -EINVAL;
+ 
+ 	p = input + wlen;
+@@ -7050,7 +7058,18 @@ int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
+ 			frac++;
+ 	}
+ 
+-	*v = whole * power_of_ten(dec_shift) + frac;
++	scale = power_of_ten(dec_shift);
++	if (check_mul_overflow(whole, scale, &abs_v) ||
++	    check_add_overflow(abs_v, frac, &abs_v))
++		return -ERANGE;
++
++	if (abs_v > S64_MAX)
++		return -ERANGE;
++
++	if (negative)
++		*v = -(s64)abs_v;
++	else
++		*v = abs_v;
+ 	return 0;
  }
  
-+static int test_cpucg_uclamp_parse(const char *root)
-+{
-+	static const struct {
-+		char *input;
-+		char *expected;	/* NULL if the write must fail */
-+	} cases[] = {
-+		{ "12.34", "12.34\n" },
-+		{ "50", "50.00\n" },
-+		{ "0.125", "0.13\n" },
-+		{ "0.999", "1.00\n" },
-+		{ "100.01", NULL },
-+		{ "abc", NULL },
-+		{ "0.5000000000000", "0.50\n" },
-+		{ "0.123456789012", "0.12\n" },
-+		{ "0.99999999999999999999", "1.00\n" },
-+		{ "0.0000000000000000000000000000000000", "0.00\n" },
-+	};
-+	int ret = KSFT_FAIL;
-+	char buf[64];
-+	char *cpucg;
-+	int i, err;
-+
-+	cpucg = cg_name(root, "cpucg_test");
-+	if (!cpucg)
-+		goto cleanup;
-+
-+	if (cg_create(cpucg))
-+		goto cleanup;
-+
-+	if (cg_read(cpucg, "cpu.uclamp.min", buf, sizeof(buf))) {
-+		ret = KSFT_SKIP;
-+		goto cleanup;
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-+		err = cg_write(cpucg, "cpu.uclamp.min", cases[i].input);
-+
-+		if (!cases[i].expected) {
-+			if (!err) {
-+				ksft_print_msg("%s was accepted\n", cases[i].input);
-+				goto cleanup;
-+			}
-+			continue;
-+		}
-+
-+		if (err) {
-+			ksft_print_msg("%s was rejected: %s\n", cases[i].input,
-+				       strerror(-err));
-+			goto cleanup;
-+		}
-+
-+		if (cg_read(cpucg, "cpu.uclamp.min", buf, sizeof(buf)))
-+			goto cleanup;
-+
-+		if (strcmp(buf, cases[i].expected)) {
-+			ksft_print_msg("%s reads back as %s", cases[i].input,
-+				       buf);
-+			goto cleanup;
-+		}
-+	}
-+
-+	ret = KSFT_PASS;
-+
-+cleanup:
-+	cg_destroy(cpucg);
-+	free(cpucg);
-+
-+	return ret;
-+}
-+
- #define T(x) { x, #x }
- struct cpucg_test {
- 	int (*fn)(const char *root);
-@@ -692,6 +762,7 @@ struct cpucg_test {
- 	T(test_cpucg_nested_weight_underprovisioned),
- 	T(test_cpucg_max),
- 	T(test_cpucg_max_nested),
-+	T(test_cpucg_uclamp_parse),
- };
- #undef T
- 
+diff --git a/tools/testing/selftests/cgroup/test_cpu.c b/tools/testing/selftests/cgroup/test_cpu.c
+index 019c919b3544b..d9b7efc7431a8 100644
+--- a/tools/testing/selftests/cgroup/test_cpu.c
++++ b/tools/testing/selftests/cgroup/test_cpu.c
+@@ -689,6 +689,15 @@ static int test_cpucg_uclamp_parse(const char *root)
+ 		{ "50", "50.00\n" },
+ 		{ "0.125", "0.13\n" },
+ 		{ "0.999", "1.00\n" },
++		{ "-0.5", NULL },
++		{ "-0.005", NULL },
++		{ "-0.999", NULL },
++		{ "-1.999", NULL },
++		{ "-0.004", "0.00\n" },
++		{ "- 0.5", NULL },
++		{ "- 0.004", "0.00\n" },
++		{ "-0.5000000000000000000000000000000000", NULL },
++		{ "-18446744073709551615", NULL },
+ 		{ "100.01", NULL },
+ 		{ "abc", NULL },
+ 		{ "0.5000000000000", "0.50\n" },
 -- 
 2.53.0
 
