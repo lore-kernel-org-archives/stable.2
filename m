@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407954;
-	b=LxME8NXBFuVdGBGL8XM7A4mYnTqLYQVXhJgkvtwsc8i8WXAlOoUqHt0NnUJ8WaEin5lb
-	 qqKxShExzB5sH7znpr4xI3jE2PZ7asPZSwS5YKBBq+CdRe4ugzK1Xh/9St3MPAMF0OCAC
-	 Ha0y8FeEcjrJV4R9K7hw7npzsD1f/10+k/43+QAgK8czNfu3QzZcFvyCGTuWGxc7pRh9J
-	 FHHZ1PHS4JdlxZ/1KNqN0wp05rdxxtLvaVC4i0MvGTaZeSIftsPb0a4OVMmd/lXX6CYcX
-	 GTI8zxtj+3yOdYwxYtp4wH22Np/lr090NhAQ+1LAEc2yAdqgsPUcRy8i8Mfs7WuGVWg==
+	t=1797407957;
+	b=V1hVmxwOh9ofo0HbvdNuTvYQzBl6mTD6ZRPP7rGiI7u5ArWdiZ6uA8Zb0WntdkW2TjL4
+	 xjy+Dxg8TuppUnpzJBXbayRQnxVolt31IYzZTX3FbZv9TqU/serqnSpHoe5qWBKRd1sgM
+	 K1wtP/eo3QQ9nn75MtyRv6bJ1cvcemsCAPQOoMbUILTB1kovWGqGc1nv89j5S8MIZgJpp
+	 4OpMVmq949pu3P/pegutOGEISTntd6PaLX6t9xfUBP4kt5YSDlQ8Ypatwbb8B5jvNYXWV
+	 07K8+o80ov8lDwQw18Oxr31fTAUjm/g6zHwtoudrFPXgWmt/cDepjO5S40oqZECtrnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407954;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407957;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JpfzB/f9RCtGQx28SZoxYVU+UzuxBtEcC/fesJHyYE0=;
-	b=hm9+DpCQeiosG6A75Sd52ZYeGcE2om43dhSbMLvyS1W1+VGWR3yY7ygGxGJ4K9+ktXSn
-	 m8Dbt9LnBHmF8gTCnp5l6J8YWSmxlgQDseTWrWU/bsNra9d1mWHviPGB2r9iuN2grJpyt
-	 fLno5wdRJKWMiJJaUQDm7RR65KFchmoefHNhjozbSt/Qy0c335JiX+AFTUg5t+h/zqUO3
-	 83DxjebiYuaT6SBroHL1M4dj1BB1Q5212UK3hOyWjMGUJjhOoDCx53RBRf/0r9EH40VQe
-	 lU5cZ67NIZuLPWBNptootpbYg/PyUP0OMPdljLule20U7Hd5UrjMYGPIdF2dGbhXAvQ==
+	bh=f2dRlsJtHjNatpZUBblKpeHgrG6+UN7wTCrIXeONZL8=;
+	b=qo1mDSUxWIem/l9S0uHSlyEG3LiC1pR86c7OiWC8rz5Ge0sygFDMOrYXMShr6+oTX+5n
+	 hvo33ODO1YIu15GS8bUOlBu3+LmRKU2li1ClBJ5dYoggs8s7zM6gzA0oFhHU3W8T4yvk5
+	 V5GrIP+W+6tPoZpu1yjrN9/Wo7/FW/ft5HxP3So9W+/Tgmd5Lw4xridbh27ZdAI9DhhYL
+	 HYK36njJr2U53mE33EsCp12LSfR8R8U48CSnQoOMDhTWMMSfE2awBGe91nm6jaWUl7NIi
+	 3s5MgOqcezm2zgxhg87rwXA30b8rMSHv/1QMJKlsps97fAipw27OSVBtSBEWf36187w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lb0aOfZC;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WL7VvGtM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD91606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:59:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6266A606A31F
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:59:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lb0aOfZC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2E9E1F00936;
-	Wed, 16 Dec 2026 07:59:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WL7VvGtM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD1FA1F00936;
+	Wed, 16 Dec 2026 07:59:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797407954;
-	bh=JpfzB/f9RCtGQx28SZoxYVU+UzuxBtEcC/fesJHyYE0=;
+	s=korg; t=1797407957;
+	bh=f2dRlsJtHjNatpZUBblKpeHgrG6+UN7wTCrIXeONZL8=;
 	h=Subject:To:Cc:From:Date;
-	b=Lb0aOfZC/uuJAJYl0XGEtLJy+beys0Xo2E0IFdnNhGS5JDBf3Esoj4depMY8Wa8+a
-	 Vj3FJRrddJmSk97zc4s/l8KNxGerwllQISjzuyW2vNJHroCHQRQA9XawltqMp+gc6K
-	 drBnE/0kywH3XOAy4D5aVx+B1OWZHZRDqdmphKdE=
-Subject: FAILED: patch "[PATCH] Input: ili210x - widen the firmware address types" failed to apply to 6.18-stable tree
+	b=WL7VvGtMDRowgEiks+xdej/p/jnEOBQdCfQe0xqvphpUJuGct8Oi376f9uO6fWenY
+	 AIPfj1jyw38y3H0R25rgLoUZN4Ncty7dPJ99KMrDsIHszvUI/T70VJ9hvvGSg1fwuT
+	 qlBwYoeNvgPTniOap1ROJNNeMagtw1dUPBsWFZVw=
+Subject: FAILED: patch "[PATCH] Input: ili210x - widen the firmware address types" failed to apply to 6.6-stable tree
 To: chenaibing@cmss.chinamobile.com,dmitry.torokhov@gmail.com,lkp@intel.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 08:55:24 +0100
-Message-ID: <2026121624-pushiness-edginess-33ff@gregkh>
+Date: Wed, 16 Dec 2026 08:55:25 +0100
+Message-ID: <2026121625-compactor-unusual-9cc5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 08de403f0d57428e749f04ccaf08aa4c1ad8ffbf
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121624-pushiness-edginess-33ff@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121625-compactor-unusual-9cc5@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
