@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797411008;
-	b=xhfzPRDwzKuR7eWEIp7FpLL46fSJu+rbrAWU2C8D0aNeUthDtACkdXOP0cuFWJIybVgW
-	 xizFQ6T3V7hFaoX6KveWxevW3NHUhTFt5uLXZn3RoXD2mOyI/2LJ2G+HbgNEEMdHFKrgM
-	 y9oMMjx/IRJ2SgL1qojCvIEU101twGEdL5u12S8iwM8Nb7ZlO3/9WJPCOkTNXvKdzeImi
-	 8qRCWrjVNNLN/3bgk+0FYWtQgiwXVPlmfUploLcNefpwPD83Q6poOExitgkw1xVyLsLFP
-	 yEfHTFquoLicsQeWoZh37IKazt0/HV9kIIkfXSnSECIxnPP+YCfdXh3F5LQnDSq1n0w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411008;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pnE4DwrYR6UMzzI4NXflYASHJ2Lx8+yCfc6oYUqAMlA=;
-	b=Ou7Q9D8tyia1BkOPO1z7JkaE5Z9loDFWttZ5a76IB5yPLYARMHSn8561JApNudWLAxwP
-	 97p2vYaw3FK1k5y/SVN2a9NdIj+Yw4bwFmGp79Cpv7Pb4kxy12hhnL5YVxMO4YDhHgFG0
-	 klM1ldk1rn+HTPgYgdtxPhi/qsmBqZX46pmzDtbEgC1lT2FMf++8yj6zTBICxIAkmf1+W
-	 P3ORsk9O6gxaPXVbc4m/g/okqpixH+VI69g+XjdnD5UcGEEjkTsma5tL0DxPvBCqzjwld
-	 p0cU0ybhqSoWvWsgu8jOT8t9lFO8jlgSscGT9BDnzgoHg3cCL/x0QmxH3jAgc2vXeAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f3gwVzaH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797411051;
+	b=TqJA2vklW4V9+1xX684zcLKf6/m+cw+MJH/xGnUar0G3/dTKZklo3DXDL4tfm2HRSlEa
+	 FWM4NtWmKURizdlsNxuan/bRvwPt4u/Mcpc9mddC6sX7JadTN8G+beFSrfhnTjZoeVKEh
+	 I1w7FZlCa+54J1zXlGip3F9isqf91Lhh9bWyAW84rVi+2PPKMx97QLQr9Kf7WTI/tV7ob
+	 v4ySqhAS71IUYBcokmDz/WUznaH6wzhk7wTodUIOQnBQOEkJouH8SQ/0kSUlHXpkf4+ek
+	 +KLAr4SBNfufQ0FTEgciRaF6Gd34JqJXQbggXyD5SxxzeFTVgrFLHfoChpDqZYDiVDA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411051;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=ctswlP/AytVORv+dLKm/sHnjqnnHwZCihkEMYLir5FI=;
+	b=MABHPbCFZRGgm751Gtju6NUWq9Jw98eRjs3UqxrexULSsFa/ezwKV6TCxmFrl+7Lv2Rg
+	 ucGNbPFrwq9SGpnBTszihf3rkKaQWZ+eM7znsUufFmOC3x9hjMspttE2PeXSw5PsGITvv
+	 CoWNfjYi7wKjky0hiTcJ8GSwr6LHrF1Ka+5HufYcrGh9d5WZbYqWz9ZlIYBzjdbzr6qPf
+	 mskUmVNA3ZnyVul62lSghnFjo58932Rp9YCqThW/qWfHO6oTobzQOYFElp6Zg3uF+fnl4
+	 lIjHnhlJP7kbNryldGhG089gY+7XJdOH8QOJZA4jLgh6mImjNchhOHfzrW6qXezvpQQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HhhRrke3;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=jptPX10E;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F9C7606A321
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:50:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F9C7606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1516606A31F;
+	Wed, 16 Dec 2026 08:50:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1516606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=f3gwVzaH
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c55410acdb0so245513366b.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:50:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797411006; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RbpV/Jxom/TDklCHmrmHaYqxu/Kf6ytxPCUvKmfUGraPOb5FgZILKKf/5SC7QH0oUl
-         8rG5fCA7RmYe+CdfQugQ/HEo8GEl/0GhVBBpnx1GZkylJ1dgnj2QOi89Lt1P+5te83Hq
-         KmWXS+MIVbuJZlhsY4mA4rggi50UO0VZpKp6n0CeGVkbFKfSEtOVPFVA8COEtpFojWwf
-         rWwBfK6aYuYnXaWSroRYw6gM6ljzSiu4+vfWC/QEYgjUtCP0ANXsDrfeC0AWdBfxTpZX
-         XHFXv3NvRnqkE0ssRKXvcQEaNpOMnFwcYDVj+PqCTKOaNzJBoiq0Kg0Czx85FlQ+zF3H
-         DU8g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pnE4DwrYR6UMzzI4NXflYASHJ2Lx8+yCfc6oYUqAMlA=;
-        fh=HUpp6ZskOKdrycUWYGx8mvVW2wo4Oz5mAfbLibSsbTk=;
-        b=UIgD3Pfl9EE1YnxSdR9PhFDwqnqLEyoqKZY1kemysUhP1z1NSyvAL4eBKPu3LV8Tav
-         bIiKIPvXpekGaVJQAfalRd+czQW8STI5oWQngxkpEuuK0rkq1qLZDjQc7xh54Nc2V6Cn
-         1xY3GyKuaLujjLol+uXU+eMoCXHqOKWd9UZUxL+HSno0quqe1zRVSAWWl2vLiihhxbTg
-         AmHtcmw0mT3FzHmf/4SwjEGUzLzkue74Q9IHDjrbTNd/amcw/DRqtoesqTN6X5/nRh77
-         7QWk0HkfHD7fXBaFX74VgkBQKyhHwn2x7mXx1ujsmVzabsX/WuBzoHlLSCULyviQ3Ya9
-         Pm3Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797411006; x=1798015806; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pnE4DwrYR6UMzzI4NXflYASHJ2Lx8+yCfc6oYUqAMlA=;
-        b=f3gwVzaH0m2RHuH1GRQoFb6yIQhd0AkYcmBvPlCDpQKnqnMatQpyFB6AKo0umQaplV
-         csDiusExKRwdI24pAmzcxQzjYOJdhIC7prDnUOWRg+whZmgw5EHs4IizT84ggAcTJcN2
-         n8ovH+KuyzVrz6kVyw+h0EjGTs25KzIPEsL1xvu0BjR9q0K3msTBrCP6S9I9ikectDdj
-         mKKFl4Q9LRgDwPO746jQS+2x0miHUc4Sq3bks0pRXK+TijeW0K5GPFhP9kcOJJ0CPlTg
-         p8E9Mk6/xpAbjyWSX6zHqLDPXtpXVmQpXqYuUUa0jNVBONRsRAT6sBuNraFJD8EHw8za
-         yJcQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797411006; x=1798015806;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pnE4DwrYR6UMzzI4NXflYASHJ2Lx8+yCfc6oYUqAMlA=;
-        b=pYATtH9halVTfRpnQUfe9PYWwN6TTS9Bp+cZzLjAUd76FAR5jeYlYWWJnc0hv4WwQ/
-         JTlTPONUQTVcPfLgmSAV032DFSDSw7UnfcCIe0+E675xpTq7K0g8alqEuDyM52U+duJq
-         Pn8X+bVbb3BxV5FihvhRiot8oYvKZN1Tt1MBd7AwzqBYo3WgE/pVCcLo5RfBhFDhjhfv
-         CIE/gYQJeNtRFr4LxD9KywG4HZefC5Gkq9ts3EE0lBM8An/V0KWV8vfmfUCUhTiQymZK
-         cq422B+84k7v+5xmbicyVn59dyp0WuS4TS1B/ux+qzdVS8xp4bdpThb/vzAhT4+6UPbH
-         P1mw==
-X-Forwarded-Encrypted: i=1; AL+hErF+oQGWAsEdmh6A6fRXToGZ764zDxQlPLWYC99uDwFX6EFyZg2rbNoZTEqYxOTzgkhlmgSSSBY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE2HOAxnFRSBcYgRHn6lfHkHO3eSEzTP6kGlZWGRt2AU9uPSu/I
-	G0R9CZ6XhJEfRD/AiKmMBfLEhFRvl4ZVlEpKQMncMH0q9cohCABnzIcwMbTURJ+i5Q+1lXKmW9f
-	YuiNQDXdMRQvMtFIrRZx3nj9fCVz2oO0=
-X-Gm-Gg: AZFdTZdAtN7OQZLLfsg8KrEfHOcdkeLavunSfAoPVbYdq8j7cgJ7YPmOtrJ4/jdoSuQ
-	KgZTHqfbvN0f7chB1sfXY+nxwRUI8TP/6SmkqdONaUwHSQv9qctpN+o7OnmXYevZlJUH+e7HjLP
-	nJpEbD1xIeATpuHb7H3MVSv5qqg0NP/Nn/cbdG7i8FORG5aKZtRZktd8dVXdvRZbwNa/O6RkhxJ
-	W9GmmISCk3IZTkk8RJA4cHS6tFQe1qQpO4pph0tvA9nbCJfrZaXujkgTr/ZVmXMhvdzCHMO+MYC
-	qfcvCyQvm9f4l3P82yKOZzazBurI7yWcZ2dt4vpGRliMCzS4rvp2X8KO9A22NZ1usX4SC4iRQLp
-	oLX23bwRw0qvwnZ8vhv0xorqygjcK58LxqEhpOw+7A3r0z5QnuuzoyLzaWpFmTIXPPVk4ozyEnq
-	xzmmREltvPNM4TsQ==
-X-Received: by 2002:a17:907:e98b:b0:c55:678c:5cf0 with SMTP id
- a640c23a62f3a-c5674ff9e4cmr97096466b.13.1797411006317; Wed, 16 Dec 2026
- 00:50:06 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=HhhRrke3;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=jptPX10E
+Date: Wed, 16 Dec 2026 08:50:47 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797411048;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ctswlP/AytVORv+dLKm/sHnjqnnHwZCihkEMYLir5FI=;
+	b=HhhRrke3oUrsibNtkWahjGOTIYw2Zzts7blUrCE12pyvSryiOgAB42N4FJ/zYUhYnLXNEM
+	Z81R0vlZeHpHerFuOlXEGOzydxCXYUA91XDI7IBrmoHQX7fwHBsmXFMSPeLMNcAGgZrI92
+	nu9QPdewV+feOQuHicVPxVg0PVHFsx3dpUAYO8uOQOdH8oNKHyRGAifFkbN9U2ImxNoVcL
+	jP7reEVAbZM26zVpuPKNqZ50HF6L+D0Hk8zIYWSmIpFZPOQgffJF/Bf7BHU7bitWg21Ksw
+	47tyn4tPiIMTZe9iFEgGzPEEhV5oxtYvogKaZlBxAQSsbqKffSI4xlayLyzNCA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797411048;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ctswlP/AytVORv+dLKm/sHnjqnnHwZCihkEMYLir5FI=;
+	b=jptPX10Ei3hdDFvvieKjmHmwOAcBq3nWZp8yz3NuRvVGh6ln+j6AhzAsagIqdLo0PE8n/H
+	C98gEm2YMBpviWCw==
+From: tip-bot2 for Thomas =?utf-8?q?Wei=C3=9Fschuh?= <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject: [tip: timers/core] time: Gate the compat gettimeofday() definition
+ behind CONFIG_COMPAT
+Cc: kernel test robot <lkp@intel.com>, thomas.weissschuh@linutronix.de,
+ Thomas Gleixner <tglx@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ stable@vger.kernel.org, x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261216-time-compat-ifdef-v2-1-4482fa42617e@linutronix.de>
+References: <20261216-time-compat-ifdef-v2-1-4482fa42617e@linutronix.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,183 +79,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215072415.2975393-1-wenst@chromium.org> <20261215072415.2975393-2-wenst@chromium.org>
-In-Reply-To: <20261215072415.2975393-2-wenst@chromium.org>
-From: Inki Dae <daeinki@gmail.com>
-Date: Wed, 16 Dec 2026 17:49:26 +0900
-X-Gm-Features: Aa3M54ouXAvwPUDbZECSchlSMxyoj1B7N_CCXT3R-EJiNJ9CXpT-8Hy5cCSBXfo
-Message-ID: <CAAQKjZOwYXDZBnDju9D_kdqJEdaFfH5ARbfTuPOtL5MWvx-bSg@mail.gmail.com>
-Subject: Re: [PATCH 1/3] drm/exynos: hdmi: Convert hdmi_mode_fixup() to atomic_check
-To: Chen-Yu Tsai <wenst@chromium.org>
-Cc: Seung-Woo Kim <sw0312.kim@samsung.com>, Kyungmin Park <kyungmin.park@samsung.com>, 
-	Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
-	Alim Akhtar <alim.akhtar@samsung.com>, Andrzej Hajda <andrzej.hajda@intel.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, 
-	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Message-ID: <179741104791.3929465.15390109276623245575.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Chen-Yu Tsai,
+The following commit has been merged into the timers/core branch of tip:
 
-2026=EB=85=84 12=EC=9B=94 15=EC=9D=BC (=ED=99=94) =EC=98=A4=ED=9B=84 4:24, =
-Chen-Yu Tsai <wenst@chromium.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> hdmi_mode_fixup() currently scans all connectors looking for one whose
-> legacy connector->encoder matches the HDMI encoder, and runs on every
-> atomic commit that includes the connector.
->
-> This causes two issues under atomic modesetting:
-> - On an initial enable from a disabled CRTC, legacy connector->encoder
->   is still NULL during atomic check, so hdmi_mode_fixup() skips mode
->   adjustment on the first modeset.
-> - drm_atomic_helper_check_modeset()'s mode_fixup() invokes encoder
->   ->mode_fixup() even when neither mode_changed nor connectors_changed
->   is set. On a subsequent non-modeset commit that includes the
->   connector, connector->encoder now matches and hdmi_mode_fixup() can
->   silently replace crtc_state->adjusted_mode with a fallback mode from
->   connector->modes without triggering a modeset, leaving hardware state
->   (such as Mixer's MXR_BIT_INTERLACE) out of sync with adjusted_mode and
->   skipping drm_atomic_add_affected_planes().
->
-> Convert hdmi_mode_fixup() to .atomic_check(), use &hdata->connector
-> directly instead of scanning legacy connector->encoder pointers, and
-> return early when neither mode_changed nor connectors_changed is set so
-> adjusted_mode is only modified during actual modesets. Also call
-> drm_mode_set_crtcinfo() after copying a fallback mode into
-> adjusted_mode.
->
-> This bug was identified and the fix and commit message were drafted with
-> an AI coding assistant (Antigravity / Gemini 4 Neon). Compile-tested for
-> arm64 with LLVM=3D1 W=3D1; not runtime-tested on Exynos hardware.
->
-> Fixes: 47a7deff3606 ("drm/exynos: atomic phase 3: use atomic .set_config =
-helper")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
-> ---
->  drivers/gpu/drm/exynos/exynos_hdmi.c | 40 ++++++++++------------------
->  1 file changed, 14 insertions(+), 26 deletions(-)
->
-> diff --git a/drivers/gpu/drm/exynos/exynos_hdmi.c b/drivers/gpu/drm/exyno=
-s/exynos_hdmi.c
-> index ad36446c6bbb..a961bf3718e3 100644
-> --- a/drivers/gpu/drm/exynos/exynos_hdmi.c
-> +++ b/drivers/gpu/drm/exynos/exynos_hdmi.c
-> @@ -993,34 +993,24 @@ static int hdmi_create_connector(struct drm_encoder=
- *encoder)
->         return ret;
->  }
->
-> -static bool hdmi_mode_fixup(struct drm_encoder *encoder,
-> -                           const struct drm_display_mode *mode,
-> -                           struct drm_display_mode *adjusted_mode)
-> +static int hdmi_atomic_check(struct drm_encoder *encoder,
-> +                            struct drm_crtc_state *crtc_state,
-> +                            struct drm_connector_state *conn_state)
->  {
-> -       struct drm_device *dev =3D encoder->dev;
-> -       struct drm_connector *connector;
-> +       struct hdmi_context *hdata =3D encoder_to_hdmi(encoder);
-> +       struct drm_display_mode *adjusted_mode =3D &crtc_state->adjusted_=
-mode;
-> +       struct drm_connector *connector =3D &hdata->connector;
+Commit-ID:     6e788a7c1af4849c7d7761cbb97950a531706cd6
+Gitweb:        https://git.kernel.org/tip/6e788a7c1af4849c7d7761cbb97950a5317=
+06cd6
+Author:        Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
+AuthorDate:    Wed, 16 Dec 2026 08:27:26 +01:00
+Committer:     Thomas Gleixner <tglx@kernel.org>
+CommitterDate: Wed, 16 Dec 2026 09:46:44 +01:00
 
-Using the HDMI connector directly fixes the first enable, when the
-legacy connector->encoder pointer may still be NULL.
+time: Gate the compat gettimeofday() definition behind CONFIG_COMPAT
 
->         struct drm_display_mode *m;
-> -       struct drm_connector_list_iter conn_iter;
->         int mode_ok;
->
-> -       drm_mode_set_crtcinfo(adjusted_mode, 0);
-> -
-> -       drm_connector_list_iter_begin(dev, &conn_iter);
-> -       drm_for_each_connector_iter(connector, &conn_iter) {
-> -               if (connector->encoder =3D=3D encoder)
-> -                       break;
-> -       }
-> -       if (connector)
-> -               drm_connector_get(connector);
-> -       drm_connector_list_iter_end(&conn_iter);
-> +       if (!crtc_state->mode_changed && !crtc_state->connectors_changed)
-> +               return 0;
+Compat system calls do not make sense without CONFIG_COMPAT. While the
+related CONFIG_COMPAT_32BIT_TIME has a similar name, it does not depend
+on CONFIG_COMPAT but can also be used on regular 32-bit systems.
+On a system with CONFIG_COMPAT=3Dn and CONFIG_COMPAT_32BIT_TIME=3Dy both the
+ENOSYS stub and the actual system call are defined.
 
-This early return preserves adjusted_mode on commits that leave the
-mode and connector configuration unchanged.
+Clang with CONFIG_LTO_CLANG_FULL detects this:
+  ld.lld: error: <unknown>:0: compat_sys_gettimeofday changed binding to STB_=
+GLOBAL
 
->
-> -       if (!connector)
-> -               return true;
-> +       drm_mode_set_crtcinfo(adjusted_mode, 0);
->
->         mode_ok =3D hdmi_mode_valid(connector, adjusted_mode);
-> -
->         if (mode_ok =3D=3D MODE_OK)
-> -               goto cleanup;
-> +               return 0;
->
->         /*
->          * Find the most suitable mode and copy it to adjusted_mode.
+Gate the compat system call behind CONFIG_COMPAT again.
 
-The fallback below walks connector->modes. That list is protected by
-mode_config.mutex, which the encoder atomic check need not hold.
-Connector probing can sort the list after dropping the connection
-lock. If we keep the fallback, how do we protect this walk against
-reprobe?
+Fixes: dce21fb3d570 ("time: Respect COMPAT_32BIT_TIME for old time type funct=
+ions")
+Reported-by: kernel test robot <lkp@intel.com>
+Signed-off-by: Thomas Wei=C3=9Fschuh <thomas.weissschuh@linutronix.de>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Reviewed-by: Arnd Bergmann <arnd@arndb.de>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261216-time-compat-ifdef-v2-1-4482fa42617e@l=
+inutronix.de
+Closes: https://lore.kernel.org/oe-kbuild-all/20261212222403.fiNPujte-lkp@int=
+el.com/
+---
+ kernel/time/time.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> @@ -1032,20 +1022,18 @@ static bool hdmi_mode_fixup(struct drm_encoder *e=
-ncoder,
->                         DRM_INFO("desired mode doesn't exist so\n");
->                         DRM_INFO("use the most suitable mode among modes.=
-\n");
->
-> -                       DRM_DEV_DEBUG_KMS(dev->dev,
-> +                       DRM_DEV_DEBUG_KMS(hdata->dev,
->                                           "Adjusted Mode: [%d]x[%d] [%d]H=
-z\n",
->                                           m->hdisplay, m->vdisplay,
->                                           drm_mode_vrefresh(m));
->
->                         drm_mode_copy(adjusted_mode, m);
-> +                       drm_mode_set_crtcinfo(adjusted_mode, 0);
-
-This updates adjusted_mode, but hdmiphy_conf_apply() still looks up
-state->mode.clock. The check can therefore pass with a fallback mode
-and fail to find a PHY configuration at enable time. Could v2 validate
-the clock the PHY will use and return -EINVAL if it is unsupported?
-
-That would also let us drop the fallback walk. If we keep it, the PHY
-and HDMI timings both need to use the selected mode.
-
->                         break;
->                 }
->         }
->
-> -cleanup:
-> -       drm_connector_put(connector);
-> -
-> -       return true;
-> +       return 0;
-
-If the fallback stays, please return an error when the loop finds no
-usable mode. This return currently reports success in that case too.
-
->  }
->
->  static void hdmi_reg_acr(struct hdmi_context *hdata, u32 freq)
-> @@ -1580,7 +1568,7 @@ static const struct drm_encoder_funcs exynos_hdmi_e=
-ncoder_funcs =3D {
->  };
->
->  static const struct drm_encoder_helper_funcs exynos_hdmi_encoder_helper_=
-funcs =3D {
-> -       .mode_fixup     =3D hdmi_mode_fixup,
-> +       .atomic_check   =3D hdmi_atomic_check,
->         .enable         =3D hdmi_enable,
->         .disable        =3D hdmi_disable,
->  };
-> --
-> 2.56.1.987.g2ec0ab4260-goog
->
->
+diff --git a/kernel/time/time.c b/kernel/time/time.c
+index 079ab34..9d179ba 100644
+--- a/kernel/time/time.c
++++ b/kernel/time/time.c
+@@ -232,6 +232,7 @@ SYSCALL_DEFINE2(settimeofday, struct __kernel_old_timeval=
+ __user *, tv,
+ 	return do_sys_settimeofday64(tv ? &new_ts : NULL, tz ? &new_tz : NULL);
+ }
+=20
++#ifdef CONFIG_COMPAT
+ #ifdef CONFIG_COMPAT_32BIT_TIME
+ COMPAT_SYSCALL_DEFINE2(gettimeofday, struct old_timeval32 __user *, tv,
+ 		       struct timezone __user *, tz)
+@@ -253,7 +254,6 @@ COMPAT_SYSCALL_DEFINE2(gettimeofday, struct old_timeval32=
+ __user *, tv,
+ }
+ #endif /* CONFIG_COMPAT_32BIT_TIME */
+=20
+-#ifdef CONFIG_COMPAT
+ COMPAT_SYSCALL_DEFINE2(settimeofday, struct old_timeval32 __user *, tv,
+ 		       struct timezone __user *, tz)
+ {
