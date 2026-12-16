@@ -1,47 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419944;
-	b=ooUBmWnuLC6Nfg9HvQtUK9u+9FsX5Ugc/ZAnyR2Ai62zNseGYIYC5WSVVTjKLgjtmOX/
-	 OJo+TxAnbwvEPeS1mIoMYFOKJABluvfDwOJKqnudxqggIHua2QMxPPN8aHJSN88Vs2guP
-	 00KpqDcaY/JO2lCv/01yuiHoXwbK0qjIjcvx/JBVbjVafacHd6A0DaGBsyVS+ieh976PC
-	 8NBR90bbH4W/jUdFNaz0T2RtIw1fWblxLAPB/OGUc0Z7LRI5QyQzsPi7Dk8K4cGlUU7pI
-	 s9iDDvzYpQoJV5LGwPxkNo9AUDtT61LNYMAi3IzmqW6IIdbdOB5lJCsiK7iuRDWbIMA==
+	t=1797420014;
+	b=cdeZt9sw8q8TQoz5nIaWz8m1RRH8u48AC7jN+lRqN2MBHKz0FR5FTdNJ0l8xv4XgTbk9
+	 B2ukNMoULy2GQ/3X8DaGjx/l1DEn5Pzu2vzkdJQOXX/Te6O4OFwwRjzeMa1b4fRdzEx1C
+	 1bEnC43D7/REaAnndQ9N4ttEXyKoTqD9QFdzeaPwHsVvZaQFFp2KIAZoNg+aQp6MIWEDH
+	 /OLx1SxjXt+d/VUX+ZYLeitHYMQFRWyZvgh7jlQlz1MmzWxyir3PxSq4VqauQkLJz/LG8
+	 qNbDd5cZAk22Ut5jk+faD29xBDjEODI5/4Da+brpyRxlUDz+Nhw/G1erN52Dx+F42+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419944;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8CGIi9e2j63NCcYl0LZ7uwVgQvEb+Gc21JKhtYlhRRY=;
-	b=XKS2KvS1ZgzpAcbaL9JJehuVRvpegr7nwmloFpkKhiWVFqOzjmxADq0E7WM5IHSLCbK+
-	 FEal4FYvlYPCbiAyPrAI2VvMG7wI2kCFO4gX+BAmCwBxCaS6SYhCiXvyoHM0hSbpLfvj8
-	 w92ZTrnMX3w68FK5nTzoz2JwpzO2zO+u16IZkDs86CN34+5jbC43a/MoKLr9nAGuWaFfH
-	 HUxL8bakjN0hJ5RubKC2oEuM79xPOBETs82yKGQ6jqc2jHD0cpp0+tSbjoGkfW9F6LLDE
-	 aezIvbpQeLrx6thCBiFodchaN4GMRiVHq3OgN7kyP4kT7D0ZnLCey3Q+adp6ZwT2SKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420014;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=jvG1VX3aLOVD1tRgJU4YKqga4x9qO7+gTs2kUBVSzR0=;
+	b=1lxSDLU2UlN3Xhqwi6CH8zPK/xKjm/OvxB2lAeXBihYdDDrw8XfXjcQSgZauEKfwaJIe
+	 L9c1rasMEEX1bGoLCek6s3Km1EWp9DLzzIFTUj3aIdNs48SNAK3QhfJ+otyqnZnV2ZfgP
+	 mjYbYcDXPRjxBamobiOmtZOjMbeLvcTypEErWIAnTw7VQTTGW7OYqG621kzj75ArQOdRI
+	 +/Kh63OsbJHEp7756ra2WoXuiRR6U+l9phB5qtHO6cQt2g1LkG2IgLJDNYpZWQ2iW/cSS
+	 w2uhoZKj9b04gzamvTECb6N7mUlfe66uAIyfFA0YELyXSsl4OGAggDs5/lU53YR3SUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="xSk/JTq0";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XUzA8WYG;
+	arc=none smtp.remote-ip=209.85.215.226
+Received: from mail-pg1-f226.google.com (mail-pg1-f226.google.com [209.85.215.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA324606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:19:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87BCB606A322
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:20:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87BCB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xSk/JTq0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F394C1F00936;
-	Wed, 16 Dec 2026 11:19:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797419944;
-	bh=8CGIi9e2j63NCcYl0LZ7uwVgQvEb+Gc21JKhtYlhRRY=;
-	h=Subject:To:Cc:From:Date;
-	b=xSk/JTq0H4/Pl14IKjJx1rUJ5OCCya8egPryFP+3tEdz0M+Bx/tTCRDYYH1OveAHK
-	 ilMx9lQWa48mVU00xT7V/r949LzsdrtIcaEr9i3ICc990JN9Y5vq4cE0zpuM6TM+nj
-	 DgdkcROLagD3j/npt+Ti8HRLBLUYZeeVSdwm6nPo=
-Subject: FAILED: patch "[PATCH] nvme: mask the status before checking for Host Identifier" failed to apply to 6.6-stable tree
-To: kanie@linux.alibaba.com,hch@lst.de,kbusch@kernel.org,nilay@linux.ibm.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:42:06 +0100
-Message-ID: <2026121606-sporty-idiocy-f06e@gregkh>
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XUzA8WYG
+Received: by mail-pg1-f226.google.com with SMTP id 41be03b00d2f7-ce23d98e37cso1021159a12.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:20:14 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797420014; x=1798024814;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jvG1VX3aLOVD1tRgJU4YKqga4x9qO7+gTs2kUBVSzR0=;
+        b=zzchxqHLqu8RZYuyVpjq8Y/2Re0oU4EM0tQ3vnpDlGyWkFeWx2+Kmd/xb11uihgIjO
+         9uUcxQR7YTsE+ZqvMtKVaLtk7jldsiU40LSOjwYJbnVRChPZiHXLtuLzwRVD2HGPdl97
+         1Xe7bhvETJ2WF3WXFoaXM4nJU3qLxzWndLq7z7s5zQWRCOxDVFqNEfqS4VDIQFFq8+OL
+         Zmqfp/d0o/4erDe3s+/xH3511zYYBr0S1aHLBGXmnqewDn64OnoifplKEoMWAAlpRxWZ
+         yb7MuiMMKvP2U/U+RB06k+zr4SxhWO+3ZJ9Fcb4G74W+mz0dF3CddNlhbQXtazgyYShv
+         V6Qw==
+X-Forwarded-Encrypted: i=1; AL+hErFgdRM5fQtCOEO6kJquDr0LlVavm39fNlBjCivw+t7DaKpCQbdnM6na4G9BGtYDWMIQgL5H6nw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRcO/QzNYWMkqebpMY9D311KEaCIJPQyNSQ+zK76hwFddPezYz
+	ak9kn1OGq7MYlDL8aa50WgEaeP3aBxitmfBPt5mprB7dnBAdy9seWMqyDIb49SjbkdR3D9CP8ae
+	8Bz+MAqPMgU5ZwvkWrxoXNvyG4JcWerwUdX5BG0LZ8w/LadYcQaxcc2Fv6Xph2F91QcP1g4v+6j
+	Dj8G5uws3RiLFsNuCrnfjSPCW6EfL/d47L0XGH8l7zXwCsMz9ttQdZ2iUbYNGMXXN6N5Wb38LCy
+	d5+GaPb24GKEpA=
+X-Gm-Gg: AZFdTZd3/vpywIuHmaNlvGxkxix7z8Mvx2AY+nz51mGZ86d8vttr5bbGICk7WpDmmpM
+	gmW5O8yN54lvTf0IOduDCXcc+oBWfuLj0qxGJILpJSKi1LWPy/JhjtZySJEpQpok26Ty13GIMRc
+	eFcn8v0c1gOpSFMAMQY9kouhc+CJaCAqdeEOrfi4wa4GJoHzORJMI9dCnTVsMCWsD6/vZIKL9wV
+	TLEY8Ovr6ZwpUvulqOIafWLE711tHuTQaSG3mvAM8NWqfFML/gtX7YkdzeHOdI/BHbbJh2qR3dC
+	c/0JZHPO/R/Dj1UYLbEfd+T+n2cb2MPpTu4pF+FKl065ORVrMZ8jNA/hk+7slAhfywfQgXXYW8S
+	ojaaTgG8maL2SD2OW6m2J9OClcp7nzP4ptGMgvv3ZAP/oCsmhhzmv0T9ltJJg0sVlJRHrGj7rjU
+	XHFkRPTmZW/1No8uN7/A8mow4tcUf3L5XjqpFqIZgTgg+xVx0=
+X-Received: by 2002:a17:90b:2743:b0:3b8:af5a:a9e5 with SMTP id 98e67ed59e1d1-3b9460225b2mr2137853a91.10.1797420013797;
+        Wed, 16 Dec 2026 03:20:13 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9510bc434sm640534a91.2.2026.12.16.03.20.13
+        for <stable@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 16 Dec 2026 03:20:13 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-383ec96a7deso2539605eec.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:20:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797420012; x=1798024812; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jvG1VX3aLOVD1tRgJU4YKqga4x9qO7+gTs2kUBVSzR0=;
+        b=XUzA8WYGDJ+1KO2TwvY7qd3+BMG/AsdX/OlvmMdat9PI1MXRzXKlrDUC0GuAGP1fXj
+         dPtg1TEBNUG3o+M/Nqx/QjEP8eyy4+QnWAZ8qka+29FXDPnzFGwwjlsCp+na0JoVE5Xh
+         e1gSfnPJrAntv8LB7ryT59teodAw5UFtvlU5M=
+X-Forwarded-Encrypted: i=1; AL+hErG6+s9Jx5e61tBaWWX1aX5cjO838CSQdRXfP9mmO8bdvTl5GV02CtFGNWE05aueqxIBjtWm71I=@vger.kernel.org
+X-Received: by 2002:a05:7300:bc10:b0:387:4e5c:397d with SMTP id 5a478bee46e88-38a54377313mr3423232eec.11.1797420012126;
+        Wed, 16 Dec 2026 03:20:12 -0800 (PST)
+X-Received: by 2002:a05:7300:bc10:b0:387:4e5c:397d with SMTP id 5a478bee46e88-38a54377313mr3423182eec.11.1797420011321;
+        Wed, 16 Dec 2026 03:20:11 -0800 (PST)
+Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb72dsm13231396eec.8.2026.12.16.03.20.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 03:20:10 -0800 (PST)
+From: Arend van Spriel <arend.vanspriel@broadcom.com>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Arend van Spriel <arend.vanspriel@broadcom.com>
+Subject: Re: [PATCH wireless] wifi: brcmfmac: attach P2P before wiphy_register()
+Date: Wed, 16 Dec 2026 12:20:06 +0100
+Message-ID: <20261216112006.1978118-1-arend.vanspriel@broadcom.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <11597277-F0D7-4A75-92F0-6C4867FE4DAE@stu.pku.edu.cn>
+References: <11597277-F0D7-4A75-92F0-6C4867FE4DAE@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,67 +116,31 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
+On Tue, 08 Dec 2026 22:48:34 +0800, Yuanfu Xie wrote:
+> Move brcmf_p2p_attach() in front of wiphy_register(), so that P2P is set
+> up before the driver's ops become reachable through nl80211.  Because
+> P2P is now attached at that point, the three failure paths after
+> wiphy_register() (wiphy_register() itself, brcmf_setup_wiphybands() and
+> brcmf_fweh_activate_events()) get a brcmf_p2p_detach() call, and a
+> failure of brcmf_p2p_attach() goes to priv_out, since the wiphy is not
+> registered yet.
 
-The patch below does not apply to the 6.6-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+[...]
 
-To reproduce the conflict and resubmit, you may use the following commands:
+> Fixes: 9f440b7bc786 ("brcmfmac: add peer-to-peer group discovery support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+>  drivers/net/wireless/broadcom/...cmfmac/cfg80211.c | 14 +++++++++-----
+>  1 file changed, 9 insertions(+), 5 deletions(-)
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
-git checkout FETCH_HEAD
-git cherry-pick -x fa213b4b77bbe032fd6b0ae8dc5bcce5531ef206
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121606-sporty-idiocy-f06e@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+This is a long-standing race rather than a current-cycle regression, so it
+should go through wireless-next rather than wireless.
 
-Possible dependencies:
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From fa213b4b77bbe032fd6b0ae8dc5bcce5531ef206 Mon Sep 17 00:00:00 2001
-From: Guixin Liu <kanie@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 19:58:52 +0800
-Subject: [PATCH] nvme: mask the status before checking for Host Identifier
- Inconsistent
-
-nvme_pr_resv_report() retries with the legacy data structure when the
-controller returns Host Identifier Inconsistent, but compares the raw
-status returned by nvme_execute_rq(). A controller that sets the DNR
-bit on that status never matches, so the fallback never happens and
-the reservation report fails against such controllers.
-
-Mask the status with NVME_SCT_SC_MASK, like nvme_status_to_pr_err()
-already does.
-
-Fixes: 5fd96a4e15de8 ("nvme: Add pr_ops read_keys support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-
-diff --git a/drivers/nvme/host/pr.c b/drivers/nvme/host/pr.c
-index f5711702b16a..f0aebf890e07 100644
---- a/drivers/nvme/host/pr.c
-+++ b/drivers/nvme/host/pr.c
-@@ -219,7 +219,7 @@ static int nvme_pr_resv_report(struct block_device *bdev, void *data,
- retry:
- 	ret = __nvme_send_pr_command(bdev, cdw10, cdw11, nvme_cmd_resv_report,
- 			data, data_len);
--	if (ret == NVME_SC_HOST_ID_INCONSIST &&
-+	if ((ret & NVME_SCT_SC_MASK) == NVME_SC_HOST_ID_INCONSIST &&
- 	    cdw11 == NVME_EXTENDED_DATA_STRUCT) {
- 		cdw11 = 0;
- 		*eds = false;
-
+Regards,
+Arend
