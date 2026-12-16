@@ -1,85 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797433150;
-	b=5FkxzP9CVUXxhMoe5TSKZIqtTsEr9n4u0iyRb0r1U+VgmYMDYjtKvjLxyvJoFGysWQlu
-	 sEI+7kiYY9LeoP9ptQolF0RAWeN7TCkyuUtENpF2sKI0V4lhSOPDyTDaMzblGKJ1vk2cK
-	 40Br+R7/9Eavslgq01ji/mK1oQGSDiBn9SfrIBFF7IcxGkE3VDgurrwB82hFvWhWckDdo
-	 VVUfzX0MfDPVtuErSyfolyPKQkwEUdkYhvJLtjENtUW5yDScueqJbAInZIhP9B11F8myf
-	 7e03eMKwVq3EAPZENqzpPmu0tAMJjEwy1kw76fK0wuFzcPcdT0mHnUm19vj1q36pTrw==
+	b=cIeQXbN5l0Jd9k77r8naQBB0z/xlvtzWtm2umM0wk0gJw9LqDkY2S7ZJEj88+XW3GD5x
+	 1Df2REjhDHxDfnCWmETQohoV73MXyyElM4TpInje4HgX2kEtiiyvrZ2qb2Xu5ooR+0eQc
+	 PDK8HMxXDDTFmL2K8rmgwgMHeO4dz5TF9z/q+gUtwKKD/G8Xfsd4MmeU5qFk5HSfgSq3h
+	 XyCf1uuQNEWeHSbw4REG7FdFK5a+M0WrtJ6mqjdWEHw5hrTayXJy6/IypcbFK2itGtRvk
+	 azrGqJT015NbcN6dQ+FVgC+ISHA/66ECb8BUXTPgQcON9QTP8arXatUTZ5Qw49HLXrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797433150;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
-	 Date:Message-ID;
-	bh=IbafZmGTAUWJxLwcpcXE55QcGaMfIBqwrD+AhVgUa/Y=;
-	b=BiaSBNwZrlPlrj8IP68+Q+VdwwxQl2A0Z2XvPmmMSfbQU7NHe/9wz/PuK7o+E9c4jgKD
-	 FKld94mZrP3DG/BAZFlRddf32ZPwzu/Q8RpD7fSJOmuKg/XdJR9tjFUMpPH625ctI62Bj
-	 YjIKPDB5fqAfA+Ny6ot7phq2lnIFzGoAq0ftNJQmcm7KIyaqOxrH3JpkSowlUoNY3L4ks
-	 XsCPh3urFuLXdkUlAGUHlvYMFOuMNcLFIz9T7NxIVvXbRfHjB7PJNIMqiXHDxDgN/EXOA
-	 NRkql+HiANTkSvDvwAwvhXDh+dYz2wI8YWm9/mFNCzmoQH6b2QID+LFhTc753tBViDg==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TpN65PrECkVAY807ZuNlhowiBJaLWbTj9SPXDqWfqfc=;
+	b=2q6AvnFzNjS7HuNWSyiyKLbWacLBs+qeLN6Qlo+yUsUZmYTAjyHMvwV0h+vSC0FCsw42
+	 XPUeTGxusnvUk+CNpRTjhpOqlOf8J5bp60Ri81r8y4RE7zXh7fhR43Uhufgl2azD62syB
+	 9vmbdHPj4+Fv7pwOL9nEOZj8OZDVFN0dG2VvlDLs1j3I26tjUP9pOTCUiEV9BINZPjVHq
+	 9oA7IFdGzclxBYQtETmePLfEzPZr5ctg1YFSiYGsh80uYFJLBAjyYazSL59J4Lb4/M/FE
+	 eC5GA74dR75o5GivjdTgC80wiciiIA51F4xqQ7X6G0c5U0DJx8a9cESMItqpzt/Tr7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=aoajExOw;
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=USktE3ch;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7752606A32E
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 14:59:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7752606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A6B0606A326;
+	Wed, 16 Dec 2026 14:59:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=aoajExOw
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so1401044b3a.3
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 06:59:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1797433149; x=1798037949; darn=vger.kernel.org;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IbafZmGTAUWJxLwcpcXE55QcGaMfIBqwrD+AhVgUa/Y=;
-        b=aoajExOwDac6KP8PeZYWDfd3oQzrIC26+Olo7GXhYAGmQXAm2kmesQyHHwJEhlXSpR
-         uB8BY/bxacHiFWYUH5+Fsdfs3u/IyO5Sp2SIm139HcCj+EriMV/kPZE+Lj3Tyf5+Ke/P
-         3xbOzsiYFcddBYYOKkhMOtgXIjMmiaddDr1mjeSYWjjBldeibGyXqmFICPDi91ZTSVnJ
-         hxFDupEO3HzCWtyRpSwMm8N6gJbvqmuwXnmFJODgkleTFz1XxgLZLPdeGM53d2V+MXbY
-         43/CMPkuMbEWT7Kh3VD7HJYF2PkOxTPWxLe557xro+Y8NadB2AgH+B2rn0uqgc9cwcGl
-         yKZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797433149; x=1798037949;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IbafZmGTAUWJxLwcpcXE55QcGaMfIBqwrD+AhVgUa/Y=;
-        b=N4Yu5T0iNY1Kst8aOCwM5l6vg/4tE7EyksowcGSdKrEgjM9xqS7seuJidl7fJeGNoA
-         uygUVle4U33v6mubMlGaLgbsSSo716xiNw5kIMBBSd/Hf4Cc04yoH8PIxPczSkE2ALo3
-         qQcaSZK1JyLYLQ9M0+2kSsKOHEptQXK55vUlnN+rAueTHl4eGgyMVj+u86kzm8aUkwBH
-         iBl2UaBzMB4wzj20cBkqzFd6s+ZyDzvj3jpNXeg3wuPDT7jSEBXc1FQKkZNt9RgxRihr
-         HhgPtUDbtOX8vAJ9bF29ZG15rCdRdRpfyO6ZO3gBWwma9eoJ8Ad8AWp2t6XHbQ5UvRM4
-         MBYg==
-X-Gm-Message-State: AB4q+uEb2shQkF5CsWPQLWcCoDn1ivR3zyKx5w6Ph2qCWh2D4qqMue2F
-	7jmx6aokn1nlwDo3v6sKRidEyE6zz68bUtTe8nPd8H9BJTIMRJkyfbFWzJ05bZ66fxZHCpLS8UA
-	d5WvT
-X-Gm-Gg: AZFdTZfS30Ex4yIOvDof4Vpa11Myjbg/QaNs6fiAubaI/Jp/qmgDHdp5m+2776BV6oB
-	mb+1GFRMNJczA40beXBR/4LhVuBYELElYkzPHaPXWw4I5IQtQEHfGWW2qckG4eI/n6RG9/AG3+O
-	HEq0ydbi1IgI/L8d0ANs7zxfdC+CSHO28j8aHPuAfN1njaP8ChCeZsESWtzZlOTRzXBnJhAe/hl
-	OD6P/Fjz01V3r09tR0xrhlAguIZOM+XD7HsDtyVRN/sbWtJTwAhGxU4/+TJuIdyE1QQ27uYa6Hr
-	9Q8uMemgRhQVXYjcqtEEUR/rCx31IEPsTRUZvL9/mfmM1qTGCo3l2FwQLyEcoqwBGY7rr23/Kyg
-	ygMU00wNM487kAMfxZ+6d45mQXbs2jKkAPgBPA8x+3wFIKzox6jtvJVO1twVPvtkzUdkBP6bowM
-	kzCHd2E/eE1o4E4ltmkt+BfWID1/IwFN0a5pl10nPmiR2De+kB4KmZ43cZgAPbD8HnuOr+RBJ6y
-	WwCE+2ljN1MRzjYQ7pvmb08WSijApvQVKbJhVt142HYFUufYILOFHn+K5NYIPey/5W1SrGHq9Vy
-	rtvAcFPmQH/fFbXjP3KBG6JEjv07I8ruW+DdZOvHKP8=
-X-Received: by 2002:a05:6a00:4106:b0:8e3:beab:f56d with SMTP id d2e1a72fcca58-8f08da9d1f1mr2229904b3a.41.1797433149074;
-        Wed, 16 Dec 2026 06:59:09 -0800 (PST)
-Received: from 9d4d863af3b0 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c3a3sm5464562b3a.5.2026.12.16.06.59.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:59:08 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=USktE3ch
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E1911F01567;
+	Wed, 16 Dec 2026 14:59:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797433150;
+	bh=TpN65PrECkVAY807ZuNlhowiBJaLWbTj9SPXDqWfqfc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=USktE3chRdzyx3+Q1U9JsqSGHPTMROtC+uHYxWhWFLDnZhOOW5+B0gSQ+sleH/HIC
+	 /bJrc1y8xN3qfZQB9K2y1XWgEiLe9Y//NYTA79U5aj0bDHy5zuNNkY45RHfQ7v++2Q
+	 CircW6QRu4ClN5a2wTRslI+wlWJkyJUMeQuwcyuU=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Xaver Hugl <xaver.hugl@kde.org>,
+	Melissa Wen <mwen@igalia.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0102/1124] drm/atomic: reject colorop property changes in async flips
+Date: Wed, 16 Dec 2026 15:37:23 +0100
+Message-ID: <20261216145345.180175285@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,65 +62,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Subject: [REGRESSION] stable-rc/linux-6.1.y: (build)shift count >= width of
- type
- [-Wshift-count-overflow] in drivers/mm...
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci-results@groups.io
-Cc: stable@vger.kernel.org
-Reply-To: kernelci@lists.linux.dev
-Date: Wed, 16 Dec 2026 14:59:08 -0000
-Message-ID: <179743314778.312299.17100742417136841053@kernelci.org>
+Content-Transfer-Encoding: 8bit
 
-Cc from: regression/stable-rc.yaml
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-New build issue found on stable-rc/linux-6.1.y:
+------------------
 
+From: Melissa Wen <mwen@igalia.com>
+
+[ Upstream commit f07e7628efe815fb7e4b17eeb3f0f00b7abeafd4 ]
+
+Commit 0e26cc72c71c ("drm: Refuse to async flip with atomic prop
+changes") only allows async flip with plane's framebuffer and a few
+related plane property changes and don't include color management
+properties.
+
+Apply the same rule to colorops: accept a value that matches the current
+state, so userspace can keep resubmitting its whole color pipeline with
+every flip, and reject any change with -EINVAL.
+
+Fixes: cfc27680ee20 ("drm/colorop: Introduce new drm_colorop mode object")
+Reviewed-by: Xaver Hugl <xaver.hugl@kde.org>
+Signed-off-by: Melissa Wen <mwen@igalia.com>
+Link: https://patch.msgid.link/20261124183532.1335786-1-mwen@igalia.com
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-shift count >= width of type [-Wshift-count-overflow] in drivers/mmc/core/mmc.o (drivers/mmc/core/mmc.c) [logspec:kbuild,kbuild.compiler.warning]
----
+ drivers/gpu/drm/drm_atomic_uapi.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Log excerpt:
-=====================================================
-/tmp/kci/linux/drivers/mmc/core/mmc.c:115:22: warning: shift count >= width of type [-Wshift-count-overflow]
-  115 |                 card->cid.serial        = UNSTUFF_BITS(resp, 16, 32);
-      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~
-/tmp/kci/linux/drivers/mmc/core/mmc.c:57:39: note: expanded from macro 'UNSTUFF_BITS'
-   57 |                 const u32 __mask = (__size < 32 ? 1 << __size : 0) - 1; \
-      |                                                     ^  ~~~~~~
-1 warning and 1 error generated.
+diff --git a/drivers/gpu/drm/drm_atomic_uapi.c b/drivers/gpu/drm/drm_atomic_uapi.c
+index 68d59e17ffc2d..5f5feddd55bb7 100644
+--- a/drivers/gpu/drm/drm_atomic_uapi.c
++++ b/drivers/gpu/drm/drm_atomic_uapi.c
+@@ -1315,6 +1315,14 @@ int drm_atomic_set_property(struct drm_atomic_commit *state,
+ 			break;
+ 		}
+ 
++		if (async_flip) {
++			/* no-op changes are always allowed */
++			ret = drm_atomic_colorop_get_property(colorop, colorop_state,
++							      prop, &old_val);
++			ret = drm_atomic_check_prop_changes(ret, old_val, prop_value, prop);
++			break;
++		}
++
+ 		ret = drm_atomic_colorop_set_property(colorop, colorop_state,
+ 						      file_priv, prop, prop_value,
+ 						      &replaced);
+-- 
+2.53.0
 
-=====================================================
 
-When fixing this issue, please attribute this report according to the
-patch submission rules:
 
-Reported-by: kernelci.org bot <bot@kernelci.org>
-
-For complete logs and details about the environment used, see the issue
-on the KernelCI dashboard:
-
-- dashboard: https://d.kernelci.org/i/maestro:0df083aacc2d36af6fb97c1f621b01e706869d36
-- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
-- commit HEAD:  b864fa88a6c5397e2eb4bd565dc9f0f98385a57f
-
-# Builds where the incident occurred:
-
-## defconfig+arm64-chromebook+kselftest on (arm64):
-- compiler: clang-21
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b22980f1849c4b872304a5b
-
-## multi_v7_defconfig on (arm):
-- compiler: clang-21
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b2298061849c4b872304a4d
-
-#kernelci issue maestro:0df083aacc2d36af6fb97c1f621b01e706869d36
-
---
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
-
-Made with love by the KernelCI team - https://kernelci.org
