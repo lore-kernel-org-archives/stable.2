@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426195;
-	b=Z5I+v89zH7cvZtQMGdOINDiIluaiqjtJsR1cb2DLghxpIyQMBD+MACClPEmfieJkKYBT
-	 c1DMXhsOlBzYx6n1cnrnNQl17pr/SLfDcG4VH5Vliu7+wbSyqR8pRV3tzwUnlLskbCjPh
-	 C6PJc+3bzp3ye4ofJF7wMxA+lnbTca+z1FL++B+yI5BkNvzOx6qYMco0rdxuwaaYUZQiQ
-	 QVXfrhpcNZ4MvoweF3DL6aJF/uZ0vHwJuwvjmWfPUh+JX0VtogOCjiV2ydRuPb1+aHlLm
-	 sZl1ZFkuCwWK+Zcry5//M4VFDRa+8mHXNBcUwFWEhtrRT5Y35+pgiB1rmvsTnoV5yIg==
+	t=1797426198;
+	b=dWX9ajt4I0qx/HoQ3wBiXTfe9r3fr8bPpGt63iEgdRCb2qaKZVTDZ+xJ4SGkG/4bI5kp
+	 zntDvYI10WRcme8iwIun4uVT5Sef/CpDsJpBXla6yvHBl6eKVRw1ol+nXNl16W6q+OHzu
+	 HF1e2Q64vNWwAa5UiMfMmgoN6czAu4a0lwnu6iTTxKQ7qpntNSFTmgthZSSGAYIR9T1NT
+	 t3CpS9iBr1KfDBrwY/eEpHewGM4xFruXOCf2b/gXDFIQStq1cWFPrHGRpFrj791WclOpc
+	 btvYeLAXflYsLzAjBbdb7gpWBi5H2E5NRXEXB/kFmU8TbvrmMUD+I7ojPy910CGRCkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426198;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=WlHT8yrEmPNQ54X0gTAly77ovtBdx/rFciDsy+Lx6Mg=;
-	b=lHKTb6y+GCFrsK+TQLTuCQ/BgcYZnn15XE+LsvKRHQTdWk8KUxhbMdTJ48Eo5pYRr/3U
-	 L4WFaddlcFiIgY2VUfajKUAfv48f/rVaMIL9nujVu9jtPC5ZpkDMkGi9vbVeTBHWRqVRd
-	 tJYlXEcjSx+1vR6iflHmJFCxYzxFjkYUMqQCUNDHvj8F7JRxHt816ffhr93wJnaxH+YU1
-	 2GhhXOpcfNkATOj9pLL13pWafX+YAU2FfNpk9xFnjljQnpiVyzW5xm8YDrz6ES7XntIMC
-	 LX9UAJIsKNYObL3wwVD2K+gCRlzee6rfXMJ0GLu/jGheiy9d0fOsjevYkIQ4Ec/el7g==
+	bh=3IV9x/hKIcsZ2w82o18CWPDCa71VXuD0J/N1WoPm59s=;
+	b=u3iu4o3CQVtIfXTt6ueqCttP2d+FLlNe0wZPoZQyZrBKDKGRDz/SBRPirXoc3GE1RyaR
+	 CsVNCZQ2p4zZOKtOfkVowlES8Kv4QzgP9AqPCUqHxdk9s4YWMLSFQ6jR/xWE+2DPB/rpL
+	 DXRgskYirxtLGr3PKoRFdOrEg8N7W1ultI0bKewdpzW4KQXMzudZ/ExUUyC2qHiSJIrTY
+	 YbSfZI8UMKRJqavJKSios6u45+a02QzRXxC4U10K5JeoKq6+ZV8g6FD/StC/1tuioZ1JO
+	 tdiorB3wUlnuJmOp/Mbj+8/9UG1lz76gNtBRLMGsE0vsI3AJBZLlsv3DNTy7dlY8BGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wvMajz4s;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NfXSqFte;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8B2606A321
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:03:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78832606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:03:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wvMajz4s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E41C1F00936;
-	Wed, 16 Dec 2026 13:03:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NfXSqFte
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC9611F00936;
+	Wed, 16 Dec 2026 13:03:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797426195;
-	bh=WlHT8yrEmPNQ54X0gTAly77ovtBdx/rFciDsy+Lx6Mg=;
+	s=korg; t=1797426198;
+	bh=3IV9x/hKIcsZ2w82o18CWPDCa71VXuD0J/N1WoPm59s=;
 	h=Subject:To:Cc:From:Date;
-	b=wvMajz4sQRzBvLIgpZCtSv+x4P2z0xBY3jGTj4jfojwCLpnQ7xcweqrNE9XLxosDe
-	 07d54hO28MrNSc0UNkvbCIYFDsZOQfM08BVG/J+FJooyhLWN3A6wAUdzvjhuC+Ro9v
-	 0LrBn+NaltW8CeFsl8uXLbLRvKkQHAbTCnOVRF6Y=
-Subject: FAILED: patch "[PATCH] mptcp: count orphans as TCP does" failed to apply to 6.12-stable tree
-To: matttbe@kernel.org,martineau@kernel.org,pabeni@redhat.com
+	b=NfXSqFteh6EzGnrV0DRjVgDICw4zbVU1rz37y5kgDlvLCHXgauB5dqAg6Xh3U16Wd
+	 a03JRQSvRF/D0Q5ToNOpCxDZx9jtGcjq7fji7dzHoRV7D9M2yHcxgmYwATUm7zVGUl
+	 LhlmF9U8ZhzQWbAoNMv6zhTRXKUnQ1oNNx+EzXsI=
+Subject: FAILED: patch "[PATCH] selinux: keep pending boolean values across policy loads" failed to apply to 6.1-stable tree
+To: cgzones@googlemail.com,paul@paul-moore.com,stephen.smalley.work@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 13:02:36 +0100
-Message-ID: <2026121635-aroma-corrosive-4324@gregkh>
+Date: Wed, 16 Dec 2026 13:03:45 +0100
+Message-ID: <2026121645-antennae-support-63b5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,23 +51,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x 8d0127f2d6f4e1e9c72649e76bde3953516bb163
+git cherry-pick -x 6c86abb463d23a25683aba4b884a85de697638ed
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121635-aroma-corrosive-4324@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121645-antennae-support-63b5@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,108 +79,110 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 8d0127f2d6f4e1e9c72649e76bde3953516bb163 Mon Sep 17 00:00:00 2001
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 2 Dec 2026 22:29:34 +0100
-Subject: [PATCH] mptcp: count orphans as TCP does
+From 6c86abb463d23a25683aba4b884a85de697638ed Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>
+Date: Mon, 9 Nov 2026 16:38:00 +0100
+Subject: [PATCH] selinux: keep pending boolean values across policy loads
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The MPTCP sockets orphaned by close() were not counted in
-tcp_orphan_count, contrary to TCP: tcp_max_orphans did not limit them,
-and they were not visible in /proc/net/sockstat.
+Setting a boolean via selinuxfs takes two steps: writing the pending
+value to /sys/fs/selinux/booleans/<name> and then committing all pending
+values via /sys/fs/selinux/commit_pending_bools.  A policy load in
+between recreates the pending values from the committed ones of the new
+policy, so the subsequent commit silently drops the change, while both
+writes report success.  With concurrent policy loads, setsebool(8)
+therefore occasionally loses updates.
 
-This is all the more needed since commit "mptcp: keep an orphan while it
-can send its data": an orphan can then be kept longer than its close
-timeout, e.g., as Sashiko noticed, by a peer acking the data at the TCP
-level only, without moving the DATA_ACK.
+Carry over the pending values of the booleans present in both the old
+and the new policy.  For booleans without a pending change this is a
+no-op, since security_preserve_bools() already transfers the committed
+values to the new policy.  Both the pending values and the policy load
+are serialized by the policy mutex.
 
-Count them, and as TCP does, reset an orphan when there are too many
-orphans, or when TCP uses too much memory: at close(), and when its
-close timeout expires while it is kept to send its data. This is similar
-to what tcp_out_of_resources() does from the TCP timers, without the
-stricter limit for the stalled orphans. These resets are counted in
-TCPAbortOnMemory, not in a new MPTCP counter: the MPTCP orphans now
-share the TCP orphan count and limits.
-
-This has been found by a review agent, and validated with a script
-closing 8 connections whose peer doesn't read, with tcp_max_orphans set
-to 4: the MPTCP orphans were all kept, without being counted, while
-other orphans were reset. Now, only 5 or 6 are kept, vs 4 or 5 with TCP,
-which also checks the limit from the timers of its orphans.
-
-Fixes: e16163b6e2b7 ("mptcp: refactor shutdown and close")
 Cc: stable@vger.kernel.org
-Reviewed-by: Mat Martineau <martineau@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-4-9f03efcb1a17@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
+Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 96b3baef341f..fc8aad7e2fde 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -2840,6 +2840,16 @@ static bool mptcp_subflow_probe_timed_out(struct sock *ssk)
- 	return ret;
+diff --git a/security/selinux/include/conditional.h b/security/selinux/include/conditional.h
+index 060833e2dba2..aa29189179fa 100644
+--- a/security/selinux/include/conditional.h
++++ b/security/selinux/include/conditional.h
+@@ -20,4 +20,6 @@ int security_set_bools(u32 len, const int *values);
+ 
+ int security_get_bool_value(u32 index);
+ 
++int security_get_bool_index(struct selinux_policy *policy, const char *name);
++
+ #endif
+diff --git a/security/selinux/selinuxfs.c b/security/selinux/selinuxfs.c
+index 310e19efff1d..96a33b7d2b7b 100644
+--- a/security/selinux/selinuxfs.c
++++ b/security/selinux/selinuxfs.c
+@@ -447,6 +447,27 @@ static void sel_remove_old_bool_data(unsigned int bool_num, char **bool_names,
+ 	kfree(bool_values);
  }
  
-+/* As TCP orphans: limited in number and memory */
-+static bool mptcp_orphan_oom(struct sock *sk)
++/*
++ * The pending boolean values of a new policy start out as its committed
++ * values.  Carry over the pending values of the booleans that exist in both
++ * policies, so a value written but not yet committed is not silently lost
++ * if a policy load happens in between.
++ */
++static void sel_keep_pending_bools(const struct selinux_fs_info *fsi,
++				   struct selinux_policy *newpolicy,
++				   int *bool_values)
 +{
-+	if (!tcp_check_oom(sk, 0))
-+		return false;
++	unsigned int i;
++	int index;
 +
-+	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPABORTONMEMORY);
-+	return true;
++	for (i = 0; i < fsi->bool_num; i++) {
++		index = security_get_bool_index(newpolicy,
++						fsi->bool_pending_names[i]);
++		if (index >= 0)
++			bool_values[index] = fsi->bool_pending_values[i];
++	}
 +}
 +
- /* Before its DATA_FIN, keep an orphan while a subflow can send its data */
- static bool mptcp_orphan_keep(struct sock *sk)
+ static int sel_make_policy_nodes(struct selinux_fs_info *fsi,
+ 				struct selinux_policy *newpolicy)
  {
-@@ -2857,7 +2867,7 @@ static bool mptcp_orphan_keep(struct sock *sk)
- 		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
- 		    2 * TCP_RTO_MAX &&
- 		    !mptcp_subflow_probe_timed_out(ssk))
--			return true;
-+			return !mptcp_orphan_oom(sk);
- 	}
+@@ -481,6 +502,8 @@ static int sel_make_policy_nodes(struct selinux_fs_info *fsi,
+ 	if (ret)
+ 		goto out;
  
- 	return false;
-@@ -3490,6 +3500,9 @@ static void __mptcp_destroy_sock(struct sock *sk)
- 	sk_stream_kill_queues(sk);
- 	xfrm_sk_free_policy(sk);
- 
-+	if (test_and_clear_bit(MPTCP_ORPHAN_COUNTED, &msk->flags))
-+		tcp_orphan_count_dec();
++	sel_keep_pending_bools(fsi, newpolicy, bool_values);
 +
- 	sock_put(sk);
+ 	ret = sel_make_classes(newpolicy, tmp_class_dir,
+ 			       &fsi->last_class_ino);
+ 	if (ret)
+diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
+index 6bc120ce23a7..d7e5932d8b4a 100644
+--- a/security/selinux/ss/services.c
++++ b/security/selinux/ss/services.c
+@@ -3077,6 +3077,22 @@ int security_get_bool_value(u32 index)
+ 	return rc;
  }
  
-@@ -3579,8 +3592,15 @@ bool __mptcp_close(struct sock *sk, long timeout)
- 	/* all the subflows are closed, only timeout can change the msk
- 	 * state, let's not keep resources busy for no reasons
- 	 */
--	if (subflows_alive == 0)
-+	if (subflows_alive == 0) {
- 		mptcp_set_state(sk, TCP_CLOSE);
-+	} else if (sk->sk_state != TCP_CLOSE) {
-+		/* as TCP orphans: counted, and limited */
-+		tcp_orphan_count_inc();
-+		set_bit(MPTCP_ORPHAN_COUNTED, &msk->flags);
-+		if (mptcp_orphan_oom(sk))
-+			mptcp_do_fastclose(sk);
-+	}
- 
- 	sock_hold(sk);
- 	pr_debug("msk=%p state=%d\n", sk, sk->sk_state);
-diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
-index 7644651f01a8..05bf9c3f11b4 100644
---- a/net/mptcp/protocol.h
-+++ b/net/mptcp/protocol.h
-@@ -117,6 +117,7 @@
- #define MPTCP_FALLBACK_DONE	2
- #define MPTCP_WORK_CLOSE_SUBFLOW 3
- #define MPTCP_RTX_ENABLED	4
-+#define MPTCP_ORPHAN_COUNTED	5
- 
- /* MPTCP socket release cb flags */
- #define MPTCP_PUSH_PENDING	1
++/*
++ * security_get_bool_index() - look up the index of a boolean by name in the
++ * given policy, e.g. one not yet committed.  Returns -ENOENT if the policy
++ * does not define the boolean.
++ */
++int security_get_bool_index(struct selinux_policy *policy, const char *name)
++{
++	struct cond_bool_datum *booldatum;
++
++	booldatum = symtab_search(&policy->policydb.p_bools, name);
++	if (!booldatum)
++		return -ENOENT;
++
++	return booldatum->value - 1;
++}
++
+ static int security_preserve_bools(struct selinux_policy *oldpolicy,
+ 				struct selinux_policy *newpolicy)
+ {
 
