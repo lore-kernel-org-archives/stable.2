@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380526;
-	b=yiJb+wSUfKOZbmLRCwVAt8snMXNDUv0KWt9akmQ9uJvP04e+2KL2FVKlxmduqjTvZaQU
-	 ithPfGrQ4/WKaJrPlL6L2h+2gvAbJ2JDVzRK/fEdV0p4RZjUJUAZZUHzF7RvTiIvxJuKi
-	 hXJ+vckJalGuSeu/NMhIb6yCv80Yl7QrcMrklLIQYb27gWSAUAXnoUA8pC+VSWuITTayA
-	 gfMsNJMHxTetZXdiYtJ/aoHmer4GBfY5iu+sa+snPLua9WhUC0seVm/VSKFew64ThvT8G
-	 RRLztN7lhdal/A+ehL/8NS9EB2/Fjz0ZQq8GKS+L6UWsN/RG7rMKgbd79xpWl/R9ADA==
+	t=1797380527;
+	b=mbQtGr6hUNu1VN31/0YvQkp9AzWqSjByKvuuhxvAd9fBVAyh9bJy0KUDDe5z/p2uPdqp
+	 1NDGMdIbmzBmhe8NWvlslvBBAtcgTzA/xN/Yz87iq4J+sndDP7jhSQbERYyta7lSNMWVd
+	 GzBQXwVUQAlJzmAwNy2giMkbc8K+Nul1M4v9yKsB3V7//AEUBgpSEObneQEe1/DivbB9A
+	 pd40Igj1p5z9zPpq71Pj37ngcGpFkjLuQ/MwdBQHB3Aw3flNXRyAzi2WKd/PSiQdQnvj+
+	 nn5UQy4GjiDg4zqZyCw4tdhdO780Eseqa+8cXuy+E0O/zpWurtFzxOt9Pvmqn/edszQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380526;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380527;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DVX3bjdfi97cs2kzYHHrUtmDlzmJFKqpq2rWpAh4FFg=;
-	b=IAXk5NpImCJ+K7wOZ0KtEv2GjLh4ARUtwEn27IElq1BOuC4jfroHLvJXGefyy3v8QEDZ
-	 m3ARdapRTUEsQBUrcnLmA3uWdzyVpRFaP9wZP2O6L+LAQmBg8Ju6cJkJkz9AVeeWUg3xO
-	 setYqQFTvmynEofFZCr/5sd+uyYdCAccHE2gkiWvRLMPyRL0e2r/aeu50btYCxOEm3OhW
-	 XVoDCl7ALS2BCmafPtIU2Cp9tAdq3FqI+DaNbODLb1gfLnYoRqtD8xV8b8T2490fkuSPQ
-	 V372J8w8whYiW0TD3no9ak9RIPepWOkkt91XeHJS+fZPFeOp8rFBkIyPBN3nfkLCOdA==
+	bh=5Vb+Zm66iqejWtla0CUYUuueRC827hRhPOH9aTOXVT8=;
+	b=SnCGKmB2YQ4bhl3NZW0dOWc+LyIeQTAib1amUJH0yxuq/rZB09AY17pfb1IObCup/iDf
+	 5+0ikZ8aYzxRot4SVapNjkfI4l3djrY5IPeWvJaedIbM2Kalhf7/+rcktvf253XUYgsFI
+	 suBDQkCXQqh/ZabGOCiRW6CDFwiZMZFn4dvCTNOqEs/IolT64hpoCvsJZr85Qd5iHrb+Z
+	 gVKEIferdcfuqBs5+jQwq47YFeiQJ0Jeb7h5jo+dTYB1TeBKwzOE5susriWNxEwQpYEq1
+	 0K89eVGLk6MRJlN4arN2ChtE8+KtUZyjlj/n57e1hLKqGdKiPy2tQF+j0e3mxQ5XRiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4+zewXL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esYSrpnA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D92E7606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:22:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A457606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:22:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4+zewXL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 349D91F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esYSrpnA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26A11F01562;
 	Wed, 16 Dec 2026 00:22:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797380526;
-	bh=DVX3bjdfi97cs2kzYHHrUtmDlzmJFKqpq2rWpAh4FFg=;
+	s=k20260515; t=1797380527;
+	bh=5Vb+Zm66iqejWtla0CUYUuueRC827hRhPOH9aTOXVT8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h4+zewXLKQdlD5OOSC1AGaFf3TY4xyEJQPhh2HIhPQyRnFpoAL2SR3R7MjMoA2AVi
-	 cI22SrOS+zuY8sjn+YpZEzF4H1R5oGb/4/xTyabIdhtuokiokHQ/NYRBoqOWO4k368
-	 +g4Sf/ndFqLBj6eZIa5Yithu3JVvU+WalcJ/y6nSrLn8S8xdotCOAZ+YunDQBDtqUz
-	 2COr9GhqwNiAZDjMNet1IkAAWgnr4Z6bc9gQCsHaFt0f3KAdSFNF7ndoCKGEUb/tls
-	 RD4tmmRZ3KVu2vHIw3Q6Nls3Pf0AWa/f7D4mW/eTV0nAfktYKeDVuEyDmWTZ1PFQrG
-	 yk/aRbM6/y+Yw==
+	b=esYSrpnAUls4aiLAOkF3kvQHLD2KGo5v0jqVA+vSwJNoZT9JrJCEKkCxkqMPfRewz
+	 NXLtz5dbkjWj1nVkQV/CZ/+bKGRdXRu0YKKIEOB9NrQqyRhcohi+n5GrtDKuBDuiVx
+	 NSWz4c7oV0WZh6LwjhHqJvrKNKrhkirmdtnX7VoQs4Gb778gybDF/k0o9GL32T5kyE
+	 IRpVUZ4T3+laXWTzLZYqCV57fx7L3pu7HqGj3UizLuqvt60Cgmm3zaph82DIUzelbp
+	 Gq4DSitZuj3A5SVaEPSuN2UQo41pSzYgi0sF9XpcnyKchSj/XyBDfswmS+AGHCkL+y
+	 jE6g+nSqjRE0g==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Matt Roper <matthew.d.roper@intel.com>,
-	Gustavo Sousa <gustavo.sousa@intel.com>,
+Cc: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 1/2] drm/xe/bo: Use scope-based runtime PM
-Date: Tue, 15 Dec 2026 19:22:04 -0500
-Message-ID: <20261216002129.847106-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y 2/2] drm/xe: Reject vm_ops->access on BO mappings of an unplugged device
+Date: Tue, 15 Dec 2026 19:22:05 -0500
+Message-ID: <20261216002129.847106-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121531-frenzy-stardust-b5ae@gregkh>
+In-Reply-To: <20261216002129.847106-1-sashal@kernel.org>
 References: <2026121531-frenzy-stardust-b5ae@gregkh>
+ <20261216002129.847106-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,42 +62,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Matt Roper <matthew.d.roper@intel.com>
+From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
 
-[ Upstream commit faa4b73bf75003ad89ed4d1afd3e9e59a48a63fd ]
+[ Upstream commit 62279a76302ad4a16b277037b09be12eb6a1f867 ]
 
-Use scope-based runtime power management in the BO code for consistency
-with other parts of the driver.
+A userspace mapping of a BO can outlive the device, e.g. across unbind
+or a PCI slot reset. After drm_dev_unplug() the fault handler only
+installs a dummy page, but ptrace, /proc/<pid>/mem and
+process_vm_readv() can't use get_user_pages() on these VM_PFNMAP vmas
+and fall back to vm_ops->access(), i.e. xe_bo_vm_access().
 
-v2:
- - Drop unnecessary 'ret' variable.  (Gustavo)
+xe_bo_vm_access() doesn't check whether the device is still there. For
+a BO in VRAM, xe_ttm_access_memory() then either goes through the VRAM
+iomap, which is unmapped on remove, or submits a migrate job after the
+GT has been torn down. This applies to GEM mmaps and to the OA buffer
+mmap of an OA stream that outlives the device.
 
-Reviewed-by: Gustavo Sousa <gustavo.sousa@intel.com>
-Link: https://patch.msgid.link/20251118164338.3572146-50-matthew.d.roper@intel.com
-Signed-off-by: Matt Roper <matthew.d.roper@intel.com>
-Stable-dep-of: 62279a76302a ("drm/xe: Reject vm_ops->access on BO mappings of an unplugged device")
+Enter a drm_dev_enter() section in xe_bo_vm_access() and fail with
+-ENODEV once the device is unplugged, like xe_bo_cpu_fault() does.
+
+Fixes: f85dc3c5abdd ("drm/xe: Add xe_bo_vm_access")
+Cc: stable@vger.kernel.org
+Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+Reviewed-by: Matthew Brost <matthew.brost@intel.com>
+Link: https://patch.msgid.link/20261124201150.405479-12-umesh.nerlige.ramappa@intel.com
+(cherry picked from commit d9723dafc5897ccfbc8a91aafded34c06d151792)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_bo.c | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/xe/xe_bo.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 91aa4add821de..5e687ce6e5ee3 100644
+index 5e687ce6e5ee3..11c1caf9e93cc 100644
 --- a/drivers/gpu/drm/xe/xe_bo.c
 +++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -2102,13 +2102,9 @@ static int xe_bo_vm_access(struct vm_area_struct *vma, unsigned long addr,
+@@ -2102,9 +2102,20 @@ static int xe_bo_vm_access(struct vm_area_struct *vma, unsigned long addr,
  	struct ttm_buffer_object *ttm_bo = vma->vm_private_data;
  	struct xe_bo *bo = ttm_to_xe_bo(ttm_bo);
  	struct xe_device *xe = xe_bo_device(bo);
--	int ret;
--
--	xe_pm_runtime_get(xe);
--	ret = ttm_bo_vm_access(vma, addr, buf, len, write);
--	xe_pm_runtime_put(xe);
++	int idx, ret;
  
--	return ret;
-+	guard(xe_pm_runtime)(xe);
-+	return ttm_bo_vm_access(vma, addr, buf, len, write);
+-	guard(xe_pm_runtime)(xe);
+-	return ttm_bo_vm_access(vma, addr, buf, len, write);
++	/*
++	 * A mapping can outlive the device. Once it's unplugged, VRAM is unmapped and the
++	 * migrate engines are gone, so refuse access, like the fault handler does.
++	 */
++	if (!drm_dev_enter(&xe->drm, &idx))
++		return -ENODEV;
++
++	scoped_guard(xe_pm_runtime, xe)
++		ret = ttm_bo_vm_access(vma, addr, buf, len, write);
++
++	drm_dev_exit(idx);
++	return ret;
  }
  
  /**
