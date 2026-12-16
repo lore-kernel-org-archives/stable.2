@@ -1,65 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444269;
-	b=xkhLF8OIONoVsid5l5gVh1U4GM4YTouVBVZPxhsRM8mbSE4aKYg1BrEiuTiD//hDsoID
-	 TuF8i1Yhnw1WDMflozfX7CZQrvfv5a7vKeQzvMcpX8bdwq1RYr5Jbvt9N2CinkWOjGt/h
-	 ZAvrX1UyYA4YoRWKR/ud51BjfnhTUZxWkSy7XsVYJB84yqSyIHMyZWRO7lwUF9ceodTXr
-	 CmPtpwcOjUnNkJqF1o99CcJsuVYZMtPvBpLRBL8uuFS5qRZTjXHPdPfF+f9T7hSE/xImY
-	 eWCTnVCTXX4h6IzywietYzqziL92hm308q63i6Fyc0+wnaCQ5hF4T39Z7dF95UAIpQQ==
+	t=1797444271;
+	b=2zQ52HoSsT7oNS0nj8FZ4D8ZYnz8vGUBJSQ7b1I1c2+CVO42fhrWb7kP6nNIBsMe5dQU
+	 rLuwviyruR7vxb5l19gLj/YaH527UjqFVoU8SB64zPXgC9EtpKzdcYKGypxHIlRAfG4KD
+	 1nyBmUdFbJeSQSFIRGMd6l/oQURvvqAp3woCVMtmXe3UjnzeVJ2ze+x75RuJfCAVZhu8E
+	 SReCaqE4JE+IPpN7G7God8pzrDZM4ggUoEXoJ9ICPc1qPJhbSsBbaL30ppe2HTZlhlqiL
+	 w+Qpo5DACFs5xFrkqLeMPy6Ha0fn1upz3bq75QNDj77RI1qpPNwD5iCYglMyxjYIDOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444271;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=oNSiy6TFlhdWTvHK/JBMXYCUej95jaisc5/kkTcPRv8=;
-	b=XcNe24B3sVtpifzkHTfTDGmfEyEJHWcgpGnecg0hH+nYHlXLVlwHPBLjsrJrQL98LVum
-	 lEYavnQZAtKOi/Ct2rp3zcdBH47wNUwYA/t0Qq8WEceLiY92ROF3wrAyulKsbua0e3ywi
-	 wEg/WI3seBYQ+oP2Fr7TknKchJmzevOb/eEGU55l23imrYA0b2NnddToiuit40yju2ZQT
-	 maFrFrtkQXjxjbEwxdWitI36zr9KtAejs97MugSaPfAY6pOFLHjpuPkIs43EG/okjTUZM
-	 FFmvzD4x2lkSgYngn5Y0Pq/nahqP1xZ0f5MTc0WQD7OeoTnuBxwnsVVVXnJKl9kG1Ag==
+	bh=rNUvaHmLwKBr6DjC0d2FUEKT/iiXE1Jb5IWrX3V2GH8=;
+	b=DnRctKm11rScB2z8I9wyg8VrfU7IgXBNQWjmpNVYn4RkUOV6Qn4IDvLce0dncCbVTHFu
+	 LZfGJnGRnVXVurUBv+aXHAcKU9ddBDf8txj1ZaJSaiEk5YAHkrzEYsKPtB/g3A7bDYok6
+	 Y61XOryDilRI1wxvtCC2ejlEUovkhqx4GAd1OqvIEdQxm7h7iAn975ssl0C0qD0vYUldg
+	 Oj6QdpcMVtDcfongWb4Qo7BgRNeJVULxbHWZ24KdWPs8WjjjcPm2sPY/QKxYXIjeFObWe
+	 YqZkNqK4u9hq27+ypcUv2ggGfE9rtMEdV7CKi8SxcOi7QEc6opvpWyvwyc1IlNW2VpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSXtZ2Iz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ohtkV8Vn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A89606A334;
-	Wed, 16 Dec 2026 18:04:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 185B160A2603;
+	Wed, 16 Dec 2026 18:04:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSXtZ2Iz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23C261F00936;
-	Wed, 16 Dec 2026 18:04:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797444268;
-	bh=oNSiy6TFlhdWTvHK/JBMXYCUej95jaisc5/kkTcPRv8=;
-	h=From:To:Cc:Subject:Date;
-	b=BSXtZ2IzvhxrvWmlzODSG5s9O3Neh0jrE5Z8XETQRTeOtJjJR8rpuTQGK4bKNrZ2d
-	 HeKOeWE5ac7y8lotSKM2gMpUGb49z6uc0IF9VXhrEKaUwXQ7FJ4/7lYolyadQEQSgx
-	 3L877ImBA4F8V+9D1XUciRd9Y+qs5P291tyntYudMXlaOqHVrj/4DaVLX63NQQUELn
-	 DwPkG1IxVZF68WGq5yGOKN4VD/X2ZTiJK1ZC+Gk2fr8cY/wCW3XmYX/VR+PFFYf5od
-	 5VxnOnsmzcZYS0D0na245/UN87yRd4fxUacJ/c8CXHsTcpPK6U9r/tOS1uiEGGtJrR
-	 F5ga47kcbZ/Kw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Sumit Semwal <sumits@kernel.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Carlos Munoz <carlos@kenati.com>,
-	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
-	linux-renesas-soc@vger.kernel.org,
-	linux-i2c@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linaro-mm-sig@lists.linaro.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Subject: [PATCH v3] i2c: sh_mobile: Terminate DMA before freeing bounce buffer in sh_mobile_xfer()
-Date: Wed, 16 Dec 2026 18:04:13 +0000
-Message-ID: <20261216180423.2798689-1-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ohtkV8Vn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30FED1F00936;
+	Wed, 16 Dec 2026 18:04:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797444270;
+	bh=rNUvaHmLwKBr6DjC0d2FUEKT/iiXE1Jb5IWrX3V2GH8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ohtkV8VnlXaTBQjQR4fc3qpAdYqSw0yvp0whE9WdowXIl0UUt+ZCfTyhVuhIwkerU
+	 wsbYfpi0E/sB0L2bOw5260Xp9TDj4WiDXByGPs3z2XxZN0dXm9EPGUbEOA0i3EwkX6
+	 o37NW/MGbJzacbk28a0BrlcS5fLWTrbZpC1d3DmY=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Atish Patra <atishp@meta.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	stable@kernel.org,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 054/540] x86/entry: Make SafeRET robust also against NMIs
+Date: Wed, 16 Dec 2026 15:45:11 +0100
+Message-ID: <20261216145247.654550997@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
+References: <20261216145245.998752809@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,125 +66,342 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sh_mobile_xfer() calls i2c_put_dma_safe_msg_buf() before checking
-time_left and calling sh_mobile_i2c_cleanup_dma(pd, true).  On timeout
-or early NACK (ICSR_TACK), the DMA bounce buffer is freed while the DMA
-channel is still active or its callback is running, causing a
-use-after-free.  In addition, calling sh_mobile_i2c_cleanup_dma() from
-both sh_mobile_i2c_dma_callback() and sh_mobile_xfer() races on
-pd->dma_direction.
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-Move both DMA cleanup and i2c_put_dma_safe_msg_buf() to a single point
-in sh_mobile_xfer() after poll_busy()/poll_dte() completes (keeping
-pd->dma_direction owned exclusively by the transfer thread), protect
-pd->stop_after_dma updates under pd->lock in
-sh_mobile_i2c_dma_callback(), and invoke dmaengine_terminate_sync() in
-sh_mobile_i2c_cleanup_dma() only when !pd->stop_after_dma so normal
-transfers incur no termination overhead.
+------------------
 
-Fixes: cebc07d84ad7 ("i2c: sh_mobile: fix leak when using DMA bounce buffer")
-Closes: https://sashiko.dev/#/bug/linux-af86edab-c752-40c1-9d09-2abb42f140f3
-Cc: stable@vger.kernel.org
-Suggested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Suggested-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
+From: Atish Patra <atishp@meta.com>
+
+[ Upstream commit 86d477c009ed7f3a24b420b7f4aa314fabe36be3 ]
+
+On NMI entry, the kernel copies three exception frames which are used in
+crazy ways in order to be able to handle nested NMIs.
+
+However, when that handler interrupts a SafeRET sequence of a #VC
+exception, it would copy the SafeRET-unfixed rSP and rIP into those
+frames.
+
+paranoid_entry() later will fix up the original frame but the IRET frame
+which is the one actually used to return from the NMI handler remains
+unfixed, leaving the two frames inconsistent.
+
+And because this is a #VC exception which gets to use
+__sev_es_ist_enter() to handle NMIs raised in the #VC exception entry
+code, that function will use the fixed up stack pointer from pt_regs.
+
+However, in doing so, it will overwrite the return address which the
+stale IRET frame still needs, leading up to the NMI returning to the
+old, now stale VC stack slot.
+
+Convert the SafeRET frame fixup code to asm and change it so that it
+can get a frame passed in and it can correct it before it gets worked on
+later.
+
+And because it is an asm macro, it doesn't need the LFENCE speculation
+stopper anymore.
+
+Fixes: 7e7f81cf6f5c ("x86/bugs: Make Safe-RET robust against interrupt injection")
+Signed-off-by: Atish Patra <atishp@meta.com>
+Co-developed-by: Thomas Gleixner <tglx@kernel.org>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Cc: <stable@kernel.org>
+[ sashal: Used a patchable jump to select the SafeRET variant because objtool rejected address relocations in the upstream alternative instruction block. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ arch/x86/entry/entry_64.S            |  8 +++-
+ arch/x86/include/asm/nospec-branch.h | 65 +++++++++++++++++++++++++---
+ arch/x86/kernel/cpu/bugs.c           | 39 -----------------
+ arch/x86/lib/retpoline.S             | 65 ++--------------------------
+ 4 files changed, 68 insertions(+), 109 deletions(-)
 
-v2 => v3:
- - Drop sh_mobile_i2c_cleanup_dma(pd, false) from sh_mobile_i2c_dma_callback()
-   and move both DMA cleanup and i2c_put_dma_safe_msg_buf() after
-   poll_busy()/poll_dte() as suggested by Wolfram Sang and Gianfranco
-   Mariotti
- - Protect pd->stop_after_dma updates under pd->lock in the callback and
-   call dmaengine_terminate_sync() only when !pd->stop_after_dma
- - Pass pd->stop_after_dma && !err to i2c_put_dma_safe_msg_buf()
-
-v1 => v2:
- - Call sh_mobile_i2c_cleanup_dma(pd, true) only on timeout or NACK so
-   normal DMA completions avoid dmaengine_terminate_sync() overhead
- - Preserve original sh_mobile_i2c_dma_callback() ordering so DMA unmap
-   finishes before SW_DONE can wake sh_mobile_xfer()
-
- drivers/i2c/busses/i2c-sh_mobile.c | 42 ++++++++++++++++++------------
- 1 file changed, 26 insertions(+), 16 deletions(-)
-
-diff --git a/drivers/i2c/busses/i2c-sh_mobile.c b/drivers/i2c/busses/i2c-sh_mobile.c
-index a2ade884b31e..b19e5507d878 100644
---- a/drivers/i2c/busses/i2c-sh_mobile.c
-+++ b/drivers/i2c/busses/i2c-sh_mobile.c
-@@ -449,8 +449,17 @@ static void sh_mobile_i2c_cleanup_dma(struct sh_mobile_i2c_data *pd, bool termin
- 				? pd->dma_rx : pd->dma_tx;
+diff --git a/arch/x86/entry/entry_64.S b/arch/x86/entry/entry_64.S
+index bd7868a568002..4a17b3a7ebc45 100644
+--- a/arch/x86/entry/entry_64.S
++++ b/arch/x86/entry/entry_64.S
+@@ -18,6 +18,7 @@
+  * - SYM_FUNC_START/END:Define functions in the symbol table.
+  * - idtentry:		Define exception entry points.
+  */
++#include <asm/ptrace-abi.h>
+ #include <linux/linkage.h>
+ #include <asm/segment.h>
+ #include <asm/cache.h>
+@@ -966,7 +967,7 @@ SYM_CODE_START_LOCAL(paranoid_entry)
+ 	IBRS_ENTER save_reg=%r15
+ 	UNTRAIN_RET
  
- 	/* only allowed from thread context! */
--	if (terminate)
--		dmaengine_terminate_sync(chan);
-+	if (terminate) {
-+		unsigned long flags;
-+		bool stop_after_dma;
+-	HANDLE_INTR_SAFERET 8(%rsp)
++	FIXUP_INTR_SAFERET %rsp
+ 
+ 	RET
+ SYM_CODE_END(paranoid_entry)
+@@ -1073,7 +1074,7 @@ SYM_CODE_START_LOCAL(error_entry)
+ 	cmpq	%rax, RIP+8(%rsp)
+ 	je	.Lbstep_iret
+ 
+-	HANDLE_INTR_SAFERET 8(%rsp)
++	FIXUP_INTR_SAFERET %rsp
+ 
+ 	cmpq	$.Lgs_change, RIP+8(%rsp)
+ 	jne	.Lerror_entry_done_lfence
+@@ -1235,6 +1236,9 @@ SYM_CODE_START(asm_exc_nmi)
+ 	jmp	swapgs_restore_regs_and_return_to_usermode
+ 
+ .Lnmi_from_kernel:
++	/* Repair the source frame before inspecting or copying it. */
++	FIXUP_NMI_INTR_SAFERET %rsp
 +
-+		spin_lock_irqsave(&pd->lock, flags);
-+		stop_after_dma = pd->stop_after_dma;
-+		spin_unlock_irqrestore(&pd->lock, flags);
+ 	/*
+ 	 * Here's what our stack frame will look like:
+ 	 * +---------------------------------------------------------+
+diff --git a/arch/x86/include/asm/nospec-branch.h b/arch/x86/include/asm/nospec-branch.h
+index 353344b8bb961..26088939c69c2 100644
+--- a/arch/x86/include/asm/nospec-branch.h
++++ b/arch/x86/include/asm/nospec-branch.h
+@@ -87,6 +87,46 @@
+ 	add	$(BITS_PER_LONG/8), %_ASM_SP;		\
+ 	lfence;
+ 
++/*
++ * Helper for detecting if an interrupt occurred at an unsafe location within
++ * Safe-RET.  If Safe-RET is interrupted after the CALL or LEA the RSB may get
++ * poisoned by the interrupt handler.
++ *
++ * The Safe-RET sequence is:
++ *
++ *	CALL	L1
++ * L1:	LEA	8(%RSP), %RSP
++ * L2:	RET
++ *
++ * The C equivalent of the ASM sequence below is:
++ *
++ *	if (ptr->RIP > L2)	// After RET?
++ *		goto done;
++ *	if (ptr->RIP < L1)	// Before LEA ?
++ *		goto done;
++ *	if (ptr->RIP == L1)	// At LEA ?
++ *		ptr->RSP += 8;	// Emulate LEA
++ *	tmp = *ptr->RSP;	// Read original return IP
++ *	ptr->RIP = tmp;		// Overwrite interrupt return IP
++ *	ptr->RSP += 8;		// Emulate RET
++ *
++ * This ensures that this interrupt returns to the original return IP without
++ * resuming the interrupted safe-RET sequence.
++ */
++#define __FIXUP_INTR_SAFERET(name, ptr, rip_offs, rsp_offs)	\
++	cmpq	$(name)+5, rip_offs(ptr);			\
++	ja	2f;						\
++	cmpq	$(name), rip_offs(ptr);				\
++	jb	2f;						\
++	jne	1f;						\
++	addq	$8, rsp_offs(ptr);				\
++	1:;							\
++	movq	rsp_offs(ptr), %rdx;				\
++	movq	(%rdx), %rdx;					\
++	movq	%rdx, rip_offs(ptr);				\
++	addq	$8, rsp_offs(ptr);				\
++	2:
 +
-+		if (!stop_after_dma)
-+			dmaengine_terminate_sync(chan);
-+	}
+ #ifdef __ASSEMBLY__
  
- 	dma_unmap_single(chan->device->dev, sg_dma_address(&pd->sg),
- 			 pd->msg->len, pd->dma_direction);
-@@ -461,12 +470,13 @@ static void sh_mobile_i2c_cleanup_dma(struct sh_mobile_i2c_data *pd, bool termin
- static void sh_mobile_i2c_dma_callback(void *data)
- {
- 	struct sh_mobile_i2c_data *pd = data;
-+	unsigned long flags;
+ /*
+@@ -201,14 +241,29 @@
+ #endif
+ .endm
  
--	sh_mobile_i2c_cleanup_dma(pd, false);
-+	spin_lock_irqsave(&pd->lock, flags);
- 	pd->pos = pd->msg->len;
- 	pd->stop_after_dma = true;
--
- 	iic_set_clr(pd, ICIC, 0, ICIC_TDMAE | ICIC_RDMAE);
-+	spin_unlock_irqrestore(&pd->lock, flags);
+-.macro HANDLE_INTR_SAFERET pt_regs
++.macro FIXUP_INTR_SAFERET ptr frame_offset=0
+ #ifdef CONFIG_CPU_SRSO
+-	ALTERNATIVE_2 "",							\
+-		      "call __handle_intr_saferet", X86_FEATURE_SRSO,		\
+-		      "call __handle_intr_saferet_alias", X86_FEATURE_SRSO_ALIAS
++	/* Keep the Safe-RET address relocations outside the alternative. */
++	ALTERNATIVE_2 "jmp .Ldone_\@", "", X86_FEATURE_SRSO, \
++		      "jmp .Lalias_\@", X86_FEATURE_SRSO_ALIAS
++	__FIXUP_INTR_SAFERET(srso_safe_ret, \ptr, RIP-\frame_offset+8, RSP-\frame_offset+8)
++	jmp	.Ldone_\@
++.Lalias_\@:
++	__FIXUP_INTR_SAFERET(srso_alias_safe_ret, \ptr, RIP-\frame_offset+8, RSP-\frame_offset+8)
++.Ldone_\@:
+ #endif
+ .endm
+ 
++/*
++ * Note the offsets encoding below:
++ *
++ * The IRET frame at call site in asm_exc_nmi() starts at 8(%rsp) (NMI handler
++ * users %rdx as a temp var so it pushes it on the stack on entry).
++ */
++.macro FIXUP_NMI_INTR_SAFERET fptr
++	FIXUP_INTR_SAFERET \fptr, RIP
++.endm
++
+ /*
+  * Macro to execute VERW insns that mitigate transient data sampling
+  * attacks such as MDS or TSA. On affected systems a microcode update
+@@ -288,10 +343,8 @@ extern void srso_alias_untrain_ret(void);
+ extern void entry_untrain_ret(void);
+ extern void entry_ibpb(void);
+ 
+-struct pt_regs;
+ void srso_safe_ret(void);
+ void srso_alias_safe_ret(void);
+-void handle_interrupted_saferet(struct pt_regs *regs);
+ 
+ #ifdef CONFIG_BPF_JIT
+ extern void bpf_arch_ibpb(void);
+diff --git a/arch/x86/kernel/cpu/bugs.c b/arch/x86/kernel/cpu/bugs.c
+index 04e7c4e70dcc6..662d13612ef4b 100644
+--- a/arch/x86/kernel/cpu/bugs.c
++++ b/arch/x86/kernel/cpu/bugs.c
+@@ -3438,42 +3438,3 @@ ssize_t cpu_show_vmscape(struct device *dev, struct device_attribute *attr, char
+ 	return cpu_show_common(dev, attr, buf, X86_BUG_VMSCAPE);
  }
+ #endif
+-
+-#ifdef CONFIG_CPU_SRSO
+-/*
+- * Called during exception/interrupt entry if interrupted during the
+- * safe-RET sequence.  The safe-RET sequence consists of 3 instructions:
+- *
+- *	CALL
+- *	LEA 8(%RSP), %RSP
+- *	RET
+- *
+- * An interrupt after the CALL or after the LEA could potentially lead
+- * to branch predictor poisoning and results in the sequence not being
+- * able to be safely resumed.
+- *
+- * Therefore, modify the regs state as if the remaining part of the
+- * safe-RET sequence executed so the interrupt returns back to the
+- * desired return target, instead of the to the safe-RET sequence.
+- */
+-void noinstr handle_interrupted_saferet(struct pt_regs *regs)
+-{
+-	unsigned long rip = regs->ip;
+-
+-	if (rip == (unsigned long) srso_safe_ret ||
+-	    rip == (unsigned long) srso_alias_safe_ret) {
+-		/* Modify stack pointer as if LEA executed: */
+-		regs->sp += 8;
+-	}
+-
+-	/*
+-	 * Adjust registers as if RET executed:
+-	 *
+-	 * 1. Read the return address off the stack and into rIP:
+-	 */
+-	regs->ip = *(unsigned long *)(regs->sp);
+-
+-	/* 2. Pop rIP off the stack: */
+-	regs->sp += 8;
+-}
+-#endif /* CONFIG_CPU_SRSO */
+diff --git a/arch/x86/lib/retpoline.S b/arch/x86/lib/retpoline.S
+index 245273a394172..8716d5b8b2b93 100644
+--- a/arch/x86/lib/retpoline.S
++++ b/arch/x86/lib/retpoline.S
+@@ -7,7 +7,6 @@
+ #include <asm/alternative.h>
+ #include <asm/export.h>
+ #include <asm/nospec-branch.h>
+-#include <asm/ptrace-abi.h>
+ #include <asm/unwind_hints.h>
+ #include <asm/frame.h>
+ #include <asm/nops.h>
+@@ -119,13 +118,13 @@ SYM_START(srso_alias_safe_ret, SYM_L_GLOBAL, SYM_A_NONE)
  
- static struct dma_chan *sh_mobile_i2c_request_dma_chan(struct device *dev,
-@@ -681,24 +691,24 @@ static int sh_mobile_xfer(struct sh_mobile_i2c_data *pd,
- 			time_left = wait_event_timeout(pd->wait,
- 					pd->sr & (ICSR_TACK | SW_DONE),
- 					pd->adap.timeout);
--
--			/* 'stop_after_dma' tells if DMA xfer was complete */
--			i2c_put_dma_safe_msg_buf(pd->dma_buf, pd->msg,
--						 pd->stop_after_dma);
- 		}
+ 	/*
+ 	 * Tell objtool that those are not function pointers referenced by
+-	 * __handle_intr_saferet() / __handle_intr_saferet_alias(). Below too.
++	 * FIXUP_[NMI_]INTR_SAFERET(). Below too.
+ 	 */
+ 	ANNOTATE_NOENDBR
  
--		if (!time_left) {
--			if (pd->dma_direction != DMA_NONE)
--				sh_mobile_i2c_cleanup_dma(pd, true);
+ 	/*
+ 	 * Safe-RET sequence. If you need to change it, adjust
+-	 * handle_interrupted_saferet() too.
++	 * FIXUP_[NMI_]INTR_SAFERET() too.
+ 	 */
+ 	lea 8(%_ASM_SP), %_ASM_SP
+ 	UNWIND_HINT_FUNC
+@@ -137,64 +136,6 @@ SYM_START(srso_alias_safe_ret, SYM_L_GLOBAL, SYM_A_NONE)
+ 	int3
+ SYM_FUNC_END(srso_alias_safe_ret)
+ 
+-#ifdef CONFIG_CPU_SRSO
+-	.pushsection .noinstr.text, "ax"
 -
-+		if (!time_left)
- 			err = -ETIMEDOUT;
--			break;
--		}
+-/*
+- * Out-of-line helpers for HANDLE_INTR_SAFERET.
+- *
+- * Called via ALTERNATIVE_2 from paranoid_entry / error_entry. There is one
+- * entry per SRSO variant so that each only checks its own Safe-RET range,
+- * mirroring the upstream per-feature ALTERNATIVE_2:
+- *
+- *   X86_FEATURE_SRSO       -> __handle_intr_saferet       (srso_safe_ret)
+- *   X86_FEATURE_SRSO_ALIAS -> __handle_intr_saferet_alias (srso_alias_safe_ret)
+- *
+- * If the interrupted RIP falls within the 5-byte Safe-RET sequence, emulate
+- * the remainder of the sequence by calling handle_interrupted_saferet().
+- *
+- * Stack layout on entry (CALL pushed return address):
+- *   pt_regs base at 16(%rsp), RIP field at RIP+16(%rsp)
+- *   (RIP is the pt_regs RIP offset (128) from <asm/ptrace-abi.h>; +16 = 8 for
+- *    pt_regs base at 8(%rsp) at the call site + 8 for the CALL return address)
+- *
+- * The pt_regs pointer is loaded into %rdi *before* FRAME_BEGIN so the 16(%rsp)
+- * offset does not depend on CONFIG_FRAME_POINTER (which would push %rbp and
+- * shift %rsp). FRAME_BEGIN/FRAME_END set up a frame pointer so the call to
+- * handle_interrupted_saferet() does not trip objtool's frame-pointer check on
+- * CONFIG_FRAME_POINTER builds; both are no-ops otherwise.
+- *
+- * Both entries are emitted from one macro: @safe_ret is the label at the start
+- * of the 5-byte Safe-RET sequence whose range the interrupted RIP is tested
+- * against; \@ yields a unique local label per macro instantiation.
+- */
+-.macro HANDLE_INTR_SAFERET_FN name safe_ret
+-SYM_FUNC_START(\name)
+-	UNWIND_HINT_FUNC
 -
--		if (pd->send_stop)
-+		else if (pd->send_stop)
- 			err = poll_busy(pd);
- 		else
- 			err = poll_dte(pd);
-+
-+		if (!pd->atomic_xfer) {
-+			if (pd->dma_direction != DMA_NONE)
-+				sh_mobile_i2c_cleanup_dma(pd, true);
-+
-+			/* 'stop_after_dma' tells if DMA xfer was complete */
-+			i2c_put_dma_safe_msg_buf(pd->dma_buf, pd->msg,
-+						 pd->stop_after_dma && !err);
-+		}
-+
- 		if (err < 0)
- 			break;
- 	}
+-	/* Load pt_regs pointer before FRAME_BEGIN adjusts %rsp. */
+-	leaq	16(%rsp), %rdi
+-	FRAME_BEGIN
+-
+-	/* Check range: [\safe_ret, \safe_ret + 5] */
+-	cmpq	$\safe_ret, RIP(%rdi)
+-	jb	.Ldone_\@
+-	cmpq	$\safe_ret + 5, RIP(%rdi)
+-	ja	.Ldone_\@
+-	lfence
+-	call	handle_interrupted_saferet
+-.Ldone_\@:
+-	FRAME_END
+-	RET
+-SYM_FUNC_END(\name)
+-.endm
+-
+-HANDLE_INTR_SAFERET_FN __handle_intr_saferet	   srso_safe_ret
+-HANDLE_INTR_SAFERET_FN __handle_intr_saferet_alias srso_alias_safe_ret
+-
+-	.popsection
+-#endif /* CONFIG_CPU_SRSO */
+-
+ 	.section .text..__x86.return_thunk
+ 
+ SYM_CODE_START(srso_alias_return_thunk)
+@@ -309,7 +250,7 @@ SYM_START(srso_untrain_ret, SYM_L_GLOBAL, SYM_A_NONE)
+ SYM_INNER_LABEL(srso_safe_ret, SYM_L_GLOBAL)
+ 	/*
+ 	 * Safe-RET sequence. If you need to change it, adjust
+-	 * handle_interrupted_saferet() too.
++	 * FIXUP_[NMI_]INTR_SAFERET() too.
+ 	 */
+ 	lea 8(%_ASM_SP), %_ASM_SP
+ 	ret
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.53.0
+
+
 
