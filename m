@@ -1,61 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.202.193.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797390592;
-	b=KDVC3mF/WYjFOh/PWa9MggKnsiCYLIjk3cLaoVLEhTRBURTZdAqgJDXSjpsP/ofy/ejj
-	 06gkPCdy6ZaDwVfPp3jyhGrWCkaCWXrndkZkabJgunc5sHdhhPgjhko4/i7cQBMQLD3Jv
-	 wJQ3lIOUF+6HNqKHHbR2wSrVZGvDgOFy5/FIl8fpSJ0Vk0Cx8rCMuq1d7WVGpsU8wnYON
-	 C4z8ijFd7AVshe7z8J/4PG39TFijk4eA4Vflrbky0skGIeVqmSGbPQIB4seedTnHVD0/u
-	 RZoH+J47ofMuO5ydCZ0RgYRnYhDsVgEE19TEF0tZx7jRL8Eois0+e3wAxe67IyWb5Tg==
+	t=1797390638;
+	b=qxs0fK4+Mis/Z1756AnSKMraMWYvJzH74d9O0YryY4tHBZ3JMHq+8NfIVSOcDlxBC+ld
+	 e6IV4fx6c6ot2c+Ir18UCzAelfwSNt+zj1zU5ggp29Gv+fXCiGanUk/J97vtWbSUiZhpA
+	 6agAW0LCk7nJjp6KCM5MiLkestLivyHLe+gANW8gm98m8HHx1XjoPX1tUtLV1J9dyNoP+
+	 ZMK1JII8g72tUl9yJ6eweUnTV1PfEc7pAiUy4gA//PEYkZEAsmF3c7nvyxkMcYjGsp+Nn
+	 X0Lj/dhfrJe/wgYZ9kfY86HShzEyD6NSU+JuxQka6s2FJ1rhHsMlPsfMLbTLOaHW7Ag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390592;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WMOEYWEqMek3iTsxP9arRGlIUlq/MnwOmPwEjXOlMMU=;
-	b=ZXlBbuoOwgDgi87xc2Ye24a859VItuNDouxqyN+tWeommfnsgna3gYvuJZZJlAr+uZk2
-	 yRMuexnKMGuZB2hY0OP6ONngyKcOWply7ANh0nx3rVot3gWBhzO1jODQVW0Z8JW1kEf27
-	 caCz/wxw1JPIva1qQzOpSmB8k2RfP4kg+PdEpuC8Cy4O2Ug4J8nErtNlop5gt84hmbE/S
-	 MTaGxg9q7VUV4YmOw2xgusu55CucDwQwAAnBiTbGpxX07Knff8YOLHsdSd3lL/v6FvOaz
-	 IKBj1rk+LgdvRbbn9wQ7bYKSeYwIf5JoY9qzEyTBZkzIqgVrnONxh57je27w1DIibDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390638;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Feedback-ID:
+	 X-Pm-Original-To:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-MIME-Autoconverted:
+	 Content-Type;
+	bh=ahbjAaxuU/1DofPg3VXNeoR4wCwSw8S5zIBX3aYs2nA=;
+	b=FvkmFmTqXTAAGMXdxOT81MhTnFIAuQ6Zot7Et2CSr/hiDWDmZ1We3oSdg4v6/vbLe7+z
+	 DYpbyNw6ObW49T5lFkd/26XpKwgBSlSgnWo1Slp/XlaUxUoGDq7LbxY3AS0e8YtabW0Bh
+	 rxH+/oUR0UjQg3vFdrXu6gYQYFPKKQk0QQoCO8s8zGAIqGiR002gQZOf81aIf6GcvLVhx
+	 dnOxKfjzV1a/F4XM6RbPzksbgdSlGStesuKqPR986uuv4YRlt5w7K0Mb6k8khll1gDnPr
+	 Br8J7bFUskCOi81I9dpMS20kqyMuyWD11zMiq9nIv3E0cL2m3F/dGMOqDe5He27tpFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=FIj9Hia+;
-	arc=none smtp.remote-ip=115.124.28.49
-Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com [115.124.28.49])
+	dmarc=pass header.from=vincentlarkin.com;
+	spf=pass smtp.mailfrom=vincentlarkin.com;
+	dkim=pass header.d=vincentlarkin.com header.i=@vincentlarkin.com header.a=rsa-sha256 header.s=purelymail2 header.b="1/QFs87r";
+	dkim=pass header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=UCwQL4uf;
+	arc=none smtp.remote-ip=34.202.193.197
+Received: from sendmail.purelymail.com (sendmail.purelymail.com [34.202.193.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F0D8606A321;
-	Wed, 16 Dec 2026 03:09:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F0D8606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F22E7606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:10:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F22E7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=vincentlarkin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vincentlarkin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=FIj9Hia+
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797390581; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=WMOEYWEqMek3iTsxP9arRGlIUlq/MnwOmPwEjXOlMMU=;
-	b=FIj9Hia+sIux/LAmXxgXKQJzPdXj/2TpqbUqanYUaw9YGZOI1Q+NLFS9BsGvCll2s2cJFD0ggm5S6l7tXC0qoqviv4/8CRxuWVXMgoqdETs9D3ZRjNYjl9tr2Z3IrUl7MmRU0zfJ0ZzO1T7cuF2gLT5DpCsTnM+olOn13ASHyx0=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07697665|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00795561-0.00029129-0.991753;FP=8530621797223264051|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=9;RT=9;SR=0;TI=SMTPD_---.kP0aFmW_1797390580;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kP0aFmW_1797390580 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 11:09:40 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>
-Cc: linux-watchdog@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org,
-	stable@vger.kernel.org,
-	Joel Stanley <joel@jms.id.au>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Liu Chao <liuc63@xiaopeng.com>
-Subject: [PATCH] watchdog: aspeed: fit the pretimeout in the interrupt field
-Date: Wed, 16 Dec 2026 11:09:39 +0800
-Message-ID: <20261216030939.283441-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=vincentlarkin.com header.i=@vincentlarkin.com header.a=rsa-sha256 header.s=purelymail2 header.b=1/QFs87r;
+	dkim=pass (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail2 header.b=UCwQL4uf
+DKIM-Signature: a=rsa-sha256; b=1/QFs87rtsTxooxbGNoBpNpUkNy1RUaL3+6eazaVGQ8uWhDZrzoKozVhSab7iwHt+ekG2NzFTUxgU2zk19KwdAbO2bBk13qoeYXTxlxqkA2eLdxSrpmYNrgCi60fvfaWi+M/StulauUjoh7adQqp4qgK7qTMg7uJuL8qHfwjL/cMnKzZkWcDuZB8SGkVPhcm6TDRvcHUrfjy6RxCWA/mnylrdAvw7R2x2YpNCjnoYfZtoKdK8xllzoXLfXwCYvxWkAOTZd7gV+EzrM2u+IABWLk9qn8Ny9A4WQxz3UD0Iiqiib8VSfn/hg5eAkuoWMCCQ0XwhDkEwwMirjvXuGRxUA==; s=purelymail2; d=vincentlarkin.com; v=1; bh=s8uZSxqJfXsX3t5Y1W/ZEqROqU/Wo6zW2WVnycnFIyg=; h=Received:From:To:Subject:Date:Message-ID;
+DKIM-Signature: a=rsa-sha256; b=UCwQL4ufgbj2LX89agWKiHkHog1AR71shJO7IcSVGUpgPFHU46oGepVm5sYb3fFYiWtDgKjg0qPc9MFXabay7i5z7Iw3cp2YqFJE3tXr1+OITWlPLZDwF7oihtMiEV/+JZubA5a7V6jgrVmVuZpUlfQBeSb+YBQFYYwb7EzWii+lysRumjDDJoes/rd50tY6rOBI4lnlcCbpgjGS3jCwvSKNl/yJmyluin7KgSoXq8crilPsjMMEiT1BJY+Wq+31fQgUGmB+m0dX8fvdgYJ2OFekaLgj71q8KqojEA5NMnuUqtfOpZkqLzhZOYKxDEpSnOdxf8nFnmh2SVcT5OJm+A==; s=purelymail2; d=purelymail.com; v=1; bh=s8uZSxqJfXsX3t5Y1W/ZEqROqU/Wo6zW2WVnycnFIyg=; h=Feedback-ID:Received:From:To:Subject:Date:Message-ID;
+Feedback-ID: 378115:29859:null:purelymail
+X-Pm-Original-To: stable@vger.kernel.org
+Authentication-Results: purelymail.com; auth=pass
+Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id -635454263;
+          (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+          Wed, 16 Dec 2026 03:10:23 +0000 (UTC)
+From: Vincent Larkin <vincent@vincentlarkin.com>
+To: luiz.dentz@gmail.com,
+	marcel@holtmann.org
+Cc: linux-bluetooth@vger.kernel.org,
+	dfrancio@gmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH] Bluetooth: btusb: Set HCI_QUIRK_BROKEN_LL_PRIVACY for ATS2851
+Date: Tue, 15 Dec 2026 21:10:14 -0600
+Message-ID: <20261216031016.26470-1-vincent@vincentlarkin.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,68 +63,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by Purelymail
+Content-Type: text/plain; charset=UTF-8
 
-The driver stores the pretimeout of the watchdog in the interrupt field
-of the control register as a number of 1MHz ticks:
+The Actions Semiconductor ATS2851 (USB 10d7:b012) sets the LL Privacy
+bit in its LE features, but address resolution doesn't work. With a
+bonded peer's IRK in the resolving list and address resolution enabled,
+the controller still reports the peer's advertisements with the raw
+resolvable private address (address type 0x01), never with the identity
+address. When the peer's IRK is in the resolving list, the host connects
+to the identity address and expects the controller to match it, so a
+bonded device that advertises from RPAs, like a phone, can't reconnect.
 
-    u32 actual = pretimeout * WDT_RATE_1MHZ;
-    ...
-    wdt->ctrl |= ((actual << s) & m) | WDT_CTRL_WDT_INTR;
+The controller also lists LE Set Privacy Mode as supported but rejects
+it with Unknown HCI Command, so every passive scan update logs:
 
-The field is narrower than the register: 20 bits on the AST2500 and 22
-bits on the AST2600 and the AST2700. The pretimeout comes from user
-space, and the core only checks that it stays below the timeout of the
-watchdog. The timeout itself may be as large as UINT_MAX / 1000
-seconds, because the driver advertises max_hw_heartbeat_ms.
+  Bluetooth: hci1: Opcode 0x204e failed: -56
+  Bluetooth: hci1: Unable to set privacy mode: -56
 
-A pretimeout that does not fit the field is truncated by the shift and
-the mask. On the AST2500 any value of 2 seconds or more programs a
-threshold below 1.05 seconds, while wdd->pretimeout still reports the
-value that was asked for, so the interrupt fires much earlier than the
-user asked for. The bound added by commit 62d7bde5363b ("watchdog:
-aspeed: bound the pretimeout before scaling it") keeps the
-multiplication from wrapping, but max_hw_heartbeat_ms is wider than the
-field: on the AST2500 the clamped value of 4294 seconds is still
-truncated to a threshold of 81 ms.
+Both problems started with commit e209e5ccc5ac ("Bluetooth: MGMT: Mark
+LL Privacy as stable"), which made the kernel use LL Privacy whenever a
+controller claims it.
 
-Reject a pretimeout that the field cannot hold, as the watchdog API
-expects, instead of programming a truncated threshold.
+Set HCI_QUIRK_BROKEN_LL_PRIVACY for the ATS2851 so the resolving list
+and LE Set Privacy Mode aren't used, and the host resolves RPAs itself.
 
-Fixes: 9ec0b7e06835 ("watchdog: aspeed: Enable pre-timeout interrupt")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+Tested on 7.3.8 with "Bluetooth: Add HCI_QUIRK_BROKEN_LL_PRIVACY"
+applied: an Xbox Wireless Controller reconnects and works as a gamepad,
+and the errors above are gone. An earlier test build with the same
+ll_privacy_capable() change also reconnected a phone that advertises
+from RPAs.
+
+Fixes: e209e5ccc5ac ("Bluetooth: MGMT: Mark LL Privacy as stable")
+Cc: stable@vger.kernel.org # 6.14+
+Signed-off-by: Vincent Larkin <vincent@vincentlarkin.com>
 ---
- drivers/watchdog/aspeed_wdt.c | 12 ++++++++++--
 
-Replaces v2 of "watchdog: aspeed: bound the pretimeout before
-scaling it", which was sent as a follow-up although v1 had been
-applied as commit 62d7bde5363b:
-https://lore.kernel.org/linux-watchdog/20261214084556.59287-1-zhugl3@xiaopeng.com/
+Notes:
+    Final analysis and test scripts drafted with Claude (claude-opus-5-5).
+   =20
+    This depends on "[PATCH 1/2] Bluetooth: Add HCI_QUIRK_BROKEN_LL_PRIVACY=
+"
+    from Diego Francio, which is not in bluetooth-next yet:
+    https://lore.kernel.org/linux-bluetooth/20261027164359.460369-2-dfranci=
+o@gmail.com/
 
-Compiled in an arm64 allmodconfig build (zero warnings).  The thresholds
-written for a range of pretimeouts were replayed with the expressions of
-the function in a userspace program.  No AST2500 board was available and
-the change was not exercised at runtime.
+ drivers/bluetooth/btusb_main.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/watchdog/aspeed_wdt.c b/drivers/watchdog/aspeed_wdt.c
-index 09cc4ff2bc2e..e5c5633af5c4 100644
-@@ -234,8 +234,16 @@
- 	u32 s = wdt->cfg->irq_shift;
- 	u32 m = wdt->cfg->irq_mask;
- 
--	if (pretimeout > wdd->max_hw_heartbeat_ms / 1000)
--		pretimeout = wdd->max_hw_heartbeat_ms / 1000;
-+	/*
-+	 * The pretimeout is stored in the interrupt field of the control
-+	 * register as a number of 1MHz ticks, and the field is narrower
-+	 * than the register: 20 bits on the AST2500 and 22 bits on the
-+	 * AST2600 and AST2700.  The shift and the mask below truncate
-+	 * anything wider, and the interrupt then fires much earlier than
-+	 * the user asked for.
-+	 */
-+	if (pretimeout > ((m >> s) / WDT_RATE_1MHZ))
-+		return -EINVAL;
- 
- 	actual = pretimeout * WDT_RATE_1MHZ;
- 	wdd->pretimeout = pretimeout;
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.=
+c
+index 1390dbd09..7c6de034a 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -4757,6 +4757,7 @@ static int btusb_probe(struct usb_interface *intf,
+ =09=09hci_set_quirk(hdev, HCI_QUIRK_BROKEN_READ_ENC_KEY_SIZE);
+ =09=09hci_set_quirk(hdev, HCI_QUIRK_BROKEN_EXT_CREATE_CONN);
+ =09=09hci_set_quirk(hdev, HCI_QUIRK_BROKEN_WRITE_AUTH_PAYLOAD_TIMEOUT);
++=09=09hci_set_quirk(hdev, HCI_QUIRK_BROKEN_LL_PRIVACY);
+ =09}
+=20
+ =09if (!reset)
+--=20
+2.56.1
+
