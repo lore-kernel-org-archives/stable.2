@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456537;
-	b=BZS98ObQHV4S7eb45hqcB452YInndY4SfJ8gLXmDjr+VyNqRgOQNFUfGSEWeEtDkkYGa
-	 eqrn2a/L+vlZUWZreGMyWjD5tv5rHJPzYfi9bLAAGZc4vgZ0WfFWrjWM0Uwc1JScjQ9Ur
-	 NOHPE+qIjRY/6EpOyoBZlzQpCCLBRts5Syg2iPdeZbf5hWJRxFo5qubSbGVglgrYP+NSp
-	 SNz1xZGLPVzoIU0JButuO6NZDN0jr2JZUKNZnR2gIP731cqRfsVsHthAhateAD86LLosJ
-	 9bAGB/OuqtmG/BeAG98rvBl/yFfLkRDE3zpMXBlb/UVts3PQnKWEvAVPt96FBPDJv/A==
+	t=1797456724;
+	b=DrD9xtL3b9b1nkxUVef7DQCbBUnDcd6V6Cj+q9v+r09L0OG1z5ILF8ZEtglX7HkVzvfa
+	 sb5HRdIwQNxzdYv8N3qCI16kin1JsOocGaQufU9/in59Oerwgzzb8BjfOQSDMTkONthYi
+	 y9wgq7TU1W6N7UDON9uM068El4iP5DZREl7vRbOlZmgvNb4NqJn8tF1hqZU8Xj+j+qxph
+	 pZmWsG9CeLgxXcQbKjgjbdQHzFh0DlZ/R+winW8luVDmARMU9kcy0/7UPnaGWndNhf+5c
+	 QbEytWi4Gu8A+++e7qK020gs5T40sv95pGlA0PcCPmlHAlhLDlIEeJ3Lu4DM/b9M1hg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456537;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Y6IORffXw8T1qwi1rxj1ubCGRH8wi3ybLbNCotA0liY=;
-	b=rMp5LiI+QbKesXrEg/l6FAdiIC2e3sXyEeekqJ68kQwGBsnf2vt0NQasvAO/lcARQzUj
-	 gpR/MiV+eA+mPOfrBJzNKNlN97p+uYXrb4/ogQdU6WkP5E2KoRLiS04m/VxTGjMDzwNru
-	 twPA5QXtLL+JvbRe1kOEnArq/pjS4CQQjHNKWw/vW9VuP9hVb4ujKCCpdq8UeIT/IkH00
-	 eUERIkIBZ0wMdqnlziI32NvDzf/i5jucONnQZIO+WzlFmkx4QDe//+CrJh2cBdOp0kFHC
-	 0H28Nrg/JCAs17A6qwVtEmq0CsxQ2l5OE33kIvpK2m5ma5M+W1pxm2Gj4b8/Hzfps9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456724;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=vCqaCqdkJ8zK399k1Uf0R4FMeXY/U0wHuESTv65Fw5U=;
+	b=fzVumxXXO+UlOGtqOrx2U8+0OnEXB2on2iXJbmBmIKWe47py4Uhn4T+eqDljlA7dHOx/
+	 HArtwdBxNg7Z5oAu+Qcnd0XUoQd9fCwtCk/m8fkBLOo73vV5XOvyOXrtG2JgHbipv8cqs
+	 Y4rWf1nhw/lzRTO6Ibk1at6rwcAdrytVxMTyZzO5puPsPJk3vo9cNpriA9gyziabCLiog
+	 DilCL7vJmYoaK4gvLhxZeBz8rzyLMDilaKGzD/GNhY+6DEVDwAS9MCaa25ehFzYRwlNZn
+	 d1Au7jhwBvcb8i8siYfHgKaqdPnZUj5ZSIlR2aEamnAAg1vcfNXtr4todNfzbHwvrww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odM0bgMu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SBzMjZDv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F73606A338
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:28:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AFC0606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:32:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odM0bgMu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEE901F01566
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:28:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SBzMjZDv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71B901F00936;
+	Wed, 16 Dec 2026 21:32:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797456536;
-	bh=Y6IORffXw8T1qwi1rxj1ubCGRH8wi3ybLbNCotA0liY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=odM0bgMuTSwKsnAFWlRDeI7+eRUnF5xJCdURgfT3OW+VfnWOH+8XjWPuMRrT4M+jm
-	 iLNV7qQagJHGcmmabSgLDVMyFrjiZrxfgsM2BUkeIrUOxN6/HjvSXwaZUGTY1e5MP0
-	 VECkFWDczVexY9E/hUasNDkN/FubKXPKneZT4+7iOKtZdBAnw4bgDB6KRv3IEa5lSe
-	 To4aUPIMri/PhYaC8qygKzCFDsP44OmyCdDKK0klGFY+ZFPobRm3yTScmHjYNGxJcw
-	 viscs27QZ7/uqeafEM9u1qNTnvLbPggcLNxwOHZg00j6fxFFn/DKqihLl1lGDxCvvU
-	 Qo3p3V14gqlCA==
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c566eb60272so20829966b.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:28:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFbMYHIOfuAiEwSDi1BbsTiSMxtmQ6BQZpQNqvFbW0ZkabcquJR+pzHc9ueDf9Cy8ELIWtyexg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFFoG8e/D3IBquX/oSO4XoWG59aHqbuB5iftlYJClNSSy021Iux
-	vdd6cm5RvF7hGbeCMJNljZCTt7hIgf11l6MHmQQm4XY+8Zhw41u8+TtHx1SVaBxTIDSIgHDsc+I
-	uGzq59wamOSZ0lfFYyZ3TzQun112HI8c=
-X-Received: by 2002:a17:907:e0d3:10b0:c56:7fdc:e368 with SMTP id
- a640c23a62f3a-c567fdce571mr177685666b.13.1797456535666; Wed, 16 Dec 2026
- 13:28:55 -0800 (PST)
+	s=k20260515; t=1797456724;
+	bh=vCqaCqdkJ8zK399k1Uf0R4FMeXY/U0wHuESTv65Fw5U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SBzMjZDvSWZDXO9rsjcY/yFW7aeFZk68aBHtFW1pnxW0G5L3vtC6ms9+7NvrTlC8Q
+	 WljWe+UkhNE7KGRnLARIRtlssPNmU8vx81h3T3cKBRh56xThdGGxxJ6/RUURPfjLQG
+	 RKsLrwquff0wwI3TORoa7Q23UCAlS0t+0Im2uZb3EYmZbji2AxmTT+C7qB906YxcNn
+	 g9Tj+Z3KSC/bv8JhrLW+LzPjSuj97WQRfW7YjKD/Uu4wKCpQ6+KqfAv9ZV3u42Glme
+	 G8CSDSM3i1H7OULsoCZ1V7i8mvCFblaHP+N5XFPih39Nm5btbFk8/iPCjC1SizmYWV
+	 xpZUniz6pzRFg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Zhan Xusheng <zhanxusheng@xiaomi.com>,
+	"Uladzislau Rezki (Sony)" <urezki@gmail.com>,
+	"Harry Yoo (Meta)" <harry@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] mm/slab: don't queue the page cache work under krcp->lock
+Date: Wed, 16 Dec 2026 16:32:02 -0500
+Message-ID: <20261216213128.1923713-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121522-kerchief-zesty-5bd1@gregkh>
+References: <2026121522-kerchief-zesty-5bd1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,70 +60,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
- <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal>
-In-Reply-To: <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 16 Dec 2026 13:28:43 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
-X-Gm-Features: Aa3M54q78l8sjKHJfNtTHURkd8WhQrIV_fEkNURv4i2sjCfEJC6FCOtZcHS0sBI
-Message-ID: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
-Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
- leaving nested
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
-	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 1:23=E2=80=AFPM Sean Christopherson <seanjc@google.=
-com> wrote:
->
-> On Wed, Dec 09, 2026, Yosry Ahmed wrote:
-> > KVM flushes the TLB on nested VM-Enter and nested VM-Exit, but not when
-> > forcefully leaving nested. In this case, L2 TLB entries can leak into
-> > L1. Flush the TLB after forcefully exiting L2, similar to nested
-> > VM-Exits.
-> >
-> > Note that vmx_leave_nested() handles this correctly, as it reuses
-> > nested_vmx_vmexit(), which handles the necessary TLB flushes on an L2 -=
->
-> > L1 transition.
->
-> I would very strongly prefer to have svm_leave_nested() synthesize a nest=
-ed #VMEXIT,
-> and yes, send that to stable@.  As Sashiko pointed out[*] (and I'm pretty=
- sure I've
-> pointed out the same TSC issues), there are more flaws lurking, probably =
-far more
-> than we realize.
->
-> AFAICT, this doesn't have a hard dependency until the nSVM portion of the=
- series,
-> so I'm thinking I'll grab these shortly after the 7.5 merge window:
->
->   KVM: nSVM: Drop svm->nested.initialized
->   KVM: SVM: Only flush the fallback ASID when used by a different vCPU
->   KVM: SVM: Use a static ASID per vCPU
->   KVM: SEV: Explicitly initialize the per vCPU ASID on SEV VM migration
->   KVM: SEV: Expose sev_get_asid() outside of sev.c
->   KVM: SEV: Do ASID initialization at VMCB initialization
->   KVM: SVM: Fallback to flush everything if FLUSHBYASID is not available
->   KVM: SVM: Add helpers to set/clear ASID flush in VMCB
->   KVM: x86/mmu: Support specifying reserved TLB tags
->   KVM: VMX: Generalize VPID allocation to be vendor-neutral
->   KVM: SVM: Document number of ASIDs CPUID setting
->
-> and then let you iterate on the nSVM side of things.  Or I may post a new=
- version
-> of just the above patches in order to pre-resolve conflicts with "Always =
-target L1
-> when handling steal-time PV TLB flushes" (which is what got me looking at=
- this).
+From: Zhan Xusheng <zhanxusheng@xiaomi.com>
 
-IIUC, you want svm_leave_nested() to be reworked to synthesize a
-nested #VMEXIT as the stable backported fix *and* a prerequisite to
-the rest of the series (the nSVM) portion, and you'll grap patches
-2-12 in the meantime. Did I get that right?
+[ Upstream commit 0983f88e2d6d734dc35cd9ba4f4c3b4082555024 ]
+
+Commit 56292e8609e3 ("rcu/tree: Defer kvfree_rcu() allocation to a
+clean context") deferred page allocations to a workqueue. To avoid
+deadlocks with the scheduler, it used hrtimer to queue the work instead
+of queueing it directly.
+
+Commit d0bfa8b3c411 ("kvfree_rcu: Release a page cache under memory
+pressure") later added a backoff mechanism under memory pressure, but
+did not consider that queue_delayed_work() with delay = 0 immediately
+queues the work and introduced the deadlock commit 56292e8609e3 tried to
+avoid.
+
+run_page_cache_worker() runs under krcp->lock, from kvfree_call_rcu()
+callers that may hold more, such as set_cpus_allowed_force() under
+pi_lock, so it kicks the refill work from an hrtimer. Under memory
+pressure it instead queues the work with a delay of
+rcutree.rcu_delay_page_cache_fill_msec, which may be 0, and a zero delay
+queues it at once, taking pool->lock under krcp->lock.
+
+With the delay set to 0, calling kvfree_rcu() on vmalloc memory under
+pi_lock after a drop_caches makes lockdep report:
+
+  Chain exists of:
+    &pool->lock --> &p->pi_lock --> krc.lock
+
+A zero delay also defeats the backoff, which is there to defer the
+refill under memory pressure.  Clamp the delay to [1:100000] ms, so that
+queue_delayed_work() always arms a timer, and update the documented
+range.
+
+Fixes: d0bfa8b3c411 ("kvfree_rcu: Release a page cache under memory pressure")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+Link: https://patch.msgid.link/20261120083707.296481-2-zhanxusheng1024@gmail.com
+Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+[ sashal: Applied the unchanged kfree_rcu_batch_init() hunk in the RCU core instead of the slab allocator. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ Documentation/admin-guide/kernel-parameters.txt | 2 +-
+ kernel/rcu/tree.c                               | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 67eb9eba78f47..487127f0c35c8 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -4772,7 +4772,7 @@
+ 	rcutree.rcu_delay_page_cache_fill_msec= [KNL]
+ 			Set the page-cache refill delay (in milliseconds)
+ 			in response to low-memory conditions.  The range
+-			of permitted values is in the range 0:100000.
++			of permitted values is in the range 1:100000.
+ 
+ 	rcutree.jiffies_till_first_fqs= [KNL]
+ 			Set delay from grace-period initialization to
+diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
+index d39d7efdaf798..3cfb9f64aac89 100644
+--- a/kernel/rcu/tree.c
++++ b/kernel/rcu/tree.c
+@@ -4812,12 +4812,12 @@ static void __init kfree_rcu_batch_init(void)
+ 	int cpu;
+ 	int i;
+ 
+-	/* Clamp it to [0:100] seconds interval. */
+-	if (rcu_delay_page_cache_fill_msec < 0 ||
++	/* Clamp it to [1:100000] milliseconds interval. */
++	if (rcu_delay_page_cache_fill_msec < 1 ||
+ 		rcu_delay_page_cache_fill_msec > 100 * MSEC_PER_SEC) {
+ 
+ 		rcu_delay_page_cache_fill_msec =
+-			clamp(rcu_delay_page_cache_fill_msec, 0,
++			clamp(rcu_delay_page_cache_fill_msec, 1,
+ 				(int) (100 * MSEC_PER_SEC));
+ 
+ 		pr_info("Adjusting rcutree.rcu_delay_page_cache_fill_msec to %d ms.\n",
+-- 
+2.53.0
+
