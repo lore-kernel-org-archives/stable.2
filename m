@@ -1,80 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797384946;
-	b=EAnRzykO0mcv5wjgXB+Ura96YdfYfp9vioUJABn9vzzMBBwVIYgd/D0laX8OMyRTkdLj
-	 p2O1YYEWV2MNpUJaI0hx9D8QJ36omZ8bnI9xaACSujszgYdnB0kQ8nDv5VxU9QXe9CRos
-	 7D8BoBR2ntSzJulidaUgTkY4n83wDpUXjj/VA13dxg+IaVYGQ1GI/vwRgwaFBzjv5UOJ/
-	 oGrfdxjbjILRo/BCrYRZMrGNTVjZQwcgZgeASrwZ6yuAqY87yrXNqRU5pd4tBykRAc6Do
-	 ysa/IWE3q1I4zShTs6vTYnPYYKh2JQEi4XIvDX5jqUIdr+Aqqio/spPC1CBrZLJSHoA==
+	t=1797385161;
+	b=fJdkqrHQa8cahIOFWt13hDk7Ue9HlEsy/apn0kXPev609UzeO6N6JuMyoWPXtIgNSJUc
+	 OWqZoHwlNJOfzS0FhsXy/AY94t5rkV9HWy6wGu39PHxioI/NGxqmOcQHYiomM8/fqTnEK
+	 XBlefIRVj/wF10Nq4Y0+9cEsyjz0qhV2tyZyiakP79A5hK6sPriFcjEMEZe3mPEPuMYMC
+	 nSWCvbccP74OwgVoueLrC1jkVrUvWEkSXQbX01tELySx36bWb5qOEha3P6As6eWn58P1G
+	 spzXOqxm8nmjAxYvBgBXbACwJc9XiYi2l5sPA3xKt9fxntjNTK97LjoBoSoypdBAGAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797384946;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=UjL0yHind7+ccg9tN7cWR9c9Oxu8k8ypPniQ1d2IELs=;
-	b=XE4TCFNVADiwmBoTUlF7xRZ99izYqAYlNM3dah00p2WFVuYNVw2O/RCSnx8xZm2PQP+/
-	 4130Mxfd6RYYreBJmuD56kEsCsjkNq7lEGqPEqoeycQPURhvnqYBny0gfnaw40AgRGZS5
-	 vW/rYLaE4dRbIQT06lsqXkRRm9i5MP0o04S4LzQu6dAzrUouskl5KYjNLkCxlPpjiBIry
-	 xa6HKLY2SksP9nWti2LBVkXWws5xhD8CE5TrjKfWDyaGMRGqauK9cmgemECsLIXEq8OY4
-	 bDJbyCzO5cYaKKwKy6tb442oerfG8RdRva+p8ZqlQd0o+nqA3JaFFmaj1RcJ5SHT3xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385161;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=VIlt5MX0s/+incjFeqMa52AXpWYa5ImgwTh25fF/rgw=;
+	b=Jl8Zeu3UCm5/E/KVCsa8spftg0o9FxKwOlAcC1lQaIrRsYPPiUGQFLQM0NwPPuKOeS/h
+	 SMlIHdmKEokQxIuJN8M6Ya/bLuM9C6cWW/A9znEnMSdcTwkf+WvvxVoyHvR1xuPjznp75
+	 /oMqbzvtvXkkUNceJ/lx1qpfXw6C4hxtpYEm2L0z5+sU598CTdnz7WNbRHO+WRes4pbs2
+	 mpj9IRDCqY+OQL79x6bDQw9wesoo/ZPJFkVS710vQo/+xl8tCX6xfzOuJ1nxLnVEfIfou
+	 2DcPKqLZPn0gqwmPtf9trqioB9W8Yyx9zxP09jL00usOLG2/Kbjm1Iw22PAD/JIi9jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=csXUqYnX;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9GNdDME;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A24FC606A31D;
-	Wed, 16 Dec 2026 01:35:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A24FC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4AC5606A329
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:39:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=csXUqYnX
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG1ZMXe8359896, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797384922; bh=UjL0yHind7+ccg9tN7cWR9c9Oxu8k8ypPniQ1d2IELs=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=csXUqYnXGgxedcmi/o37u8XhevTlbqzmII3ZflHx+KXJyac06Ue6AJPVRkt5pQpdw
-	 DV9lt8WN7ZgoUBwwUiy/I+Ucw2Htbtzzi87hDUQMoOHMpAmNT9Qhz8J7E1kqlct7sP
-	 FjOJ6/iYDWcvU2DnyZvE+d7mRvTMaq141ie089Rgc2aiG9Swo85GsNSTMKDn+ZGpmQ
-	 MJW3TRmr/755DSUHsMtZLW5Y0EB5RR4PrDeF6JNjcCGw01s+DYasHNSzL8VVavjb9V
-	 1+nnyYvSuhWzXqozRkWH5ZR57kuLP2V2pXoxInA0AR1DC63gbGxxHANIPAxmy3lLsa
-	 NhIY4QxdCASVg==
-Received: from mail.realtek.com (rtkexhmbs03.realtek.com.tw[10.21.1.53])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG1ZMXe8359896
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 16 Dec 2026 09:35:22 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS03.realtek.com.tw (10.21.1.53) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 09:35:23 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Wed, 16 Dec 2026 09:35:23 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Shuo Qin <23159100078@stu.xidian.edu.cn>
-CC: "linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Bin Yu
-	<byu@xidian.edu.cn>, XinCheng Wang <26031212453@stu.xidian.edu.cn>
-Subject: RE: [PATCH] wifi: rtlwifi: Check for a missing H2C callback in
- debugfs
-Thread-Topic: [PATCH] wifi: rtlwifi: Check for a missing H2C callback in
- debugfs
-Thread-Index: AQHdjJgP5j6mWLCy4UqaKy5lvokDYbde4gEg
-Date: Wed, 16 Dec 2026 01:35:22 +0000
-Message-ID: <b6f58250b542479ba93ee41c0d07dacc@realtek.com>
-References: <20261215132502.241580-1-23159100078@stu.xidian.edu.cn>
-In-Reply-To: <20261215132502.241580-1-23159100078@stu.xidian.edu.cn>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9GNdDME
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1005F1F00936;
+	Wed, 16 Dec 2026 01:39:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797385160;
+	bh=VIlt5MX0s/+incjFeqMa52AXpWYa5ImgwTh25fF/rgw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=O9GNdDME8gle/pPDC2CXaywYKLPC+e4D//FHdPwlrSs3mDnTraBQN+71wJC6tXAV/
+	 ulNssHcrXXevN0vzE7UREUeOJqo5nn63cJZ+lBvs1lNL3FbeoLfA37EQF7t/EJPkiy
+	 HygJGtQqDRRRcmMO52QK/sGBjV8a/SZc2gmToFuFJx/U1gO21fzKY3EqfqjdYvyDF0
+	 z+y0ORQtPV/Sqwjzwvogb+o+OR0XqRIlrP8BjQqKGfrMguajRinF2mrhAOAppbPweK
+	 gMgFrN15AeMzfEK6JA5wcnFDJ8fU5kFOAXyM8hTFv5CiT5d1Gb1oM4dBFfFmvumxaJ
+	 rgOz4YW0N8dPQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Markus Klotzbuecher <mk@mkio.de>,
+	Mark Brown <broonie@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] spi: omap2-mcspi: lock the DMA request bit updates
+Date: Tue, 15 Dec 2026 20:39:19 -0500
+Message-ID: <20261216013856.1399937-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121549-shading-endnote-7558@gregkh>
+References: <2026121549-shading-endnote-7558@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,21 +59,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Shuo Qin <23159100078@stu.xidian.edu.cn> wrote:
-> QEMU fuzzing reports for rtl8188ee and rtl8192de show a call to
-> address zero from rtl_debugfs_set_write_h2c(). The common debugfs
-> handler calls fill_h2c_cmd() even though neither driver provides it.
->=20
-> Return -EOPNOTSUPP before parsing the command if the callback is
-> missing. Devices that implement the callback keep their existing
-> behaviour.
-> AI assisted with review and drafting. Compile-tested on x86_64 only.
->=20
-> Fixes: 610247f46feb ("rtlwifi: Improve debugging by using debugfs")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-> Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+From: Markus Klotzbuecher <mk@mkio.de>
 
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
+[ Upstream commit a8e3a6453f2a83790fa29b462cd8079667912a18 ]
+
+omap2_mcspi_set_dma_req() does an unlocked read-modify-write of the
+cached CHCONF value to set or clear DMAR/DMAW. On full-duplex DMA
+transfers the RX and TX completion callbacks both call it to clear
+their own bit. The callbacks are invoked from the per-channel dmaengine
+tasklets, which can run concurrently on different CPUs. One of them
+can then write back a stale copy that still has the other's bit set.
+
+DMAR or DMAW then stays set in the cached value and is written back by
+every later CHCONF update. With a stale DMAR, the next PIO transfer
+times out waiting for RXS and the next RX DMA completes early.
+
+Protect the read-modify-write in omap2_mcspi_set_dma_req() with a
+spinlock. All other CHCONF updates run in the transfer thread while no
+DMA callback is pending, so only this helper needs the lock.
+
+Tested on a TI AM625 with linux-stable 6.18 PREEMPT_RT, a device on
+McSPI2 CS1 at 50 MHz and four spidev transfers per cycle, the larger
+ones via DMA. An instrumented kernel that flags stale DMAR/DMAW on PIO
+entry reported more than 720 stale bit events and DMA transfer errors
+in 15 minutes without this change, and none over an 11.5 hour soak
+with it.
+
+Fixes: 53741ed8f0a3 ("spi: omap2-mcspi: add DMA engine support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Markus Klotzbuecher <mk@mkio.de>
+Link: https://patch.msgid.link/20261125161340.1218564-1-mk@mkio.de
+Signed-off-by: Mark Brown <broonie@kernel.org>
+[ sashal: adjusted context for the existing master field instead of ctlr ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/spi/spi-omap2-mcspi.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/spi/spi-omap2-mcspi.c b/drivers/spi/spi-omap2-mcspi.c
+index aeb3628bbbd29..762123561c422 100644
+--- a/drivers/spi/spi-omap2-mcspi.c
++++ b/drivers/spi/spi-omap2-mcspi.c
+@@ -117,6 +117,8 @@ struct omap2_mcspi_regs {
+ 
+ struct omap2_mcspi {
+ 	struct completion	txdone;
++	/* serializes the DMAR/DMAW read-modify-write of the cached chconf */
++	spinlock_t		chconf_lock;
+ 	struct spi_master	*master;
+ 	/* Virtual base address of the controller */
+ 	void __iomem		*base;
+@@ -200,8 +202,11 @@ static inline int mcspi_bytes_per_word(int word_len)
+ static void omap2_mcspi_set_dma_req(const struct spi_device *spi,
+ 		int is_read, int enable)
+ {
++	struct omap2_mcspi *mcspi = spi_controller_get_devdata(spi->controller);
++	unsigned long flags;
+ 	u32 l, rw;
+ 
++	spin_lock_irqsave(&mcspi->chconf_lock, flags);
+ 	l = mcspi_cached_chconf0(spi);
+ 
+ 	if (is_read) /* 1 is read, 0 write */
+@@ -215,6 +220,7 @@ static void omap2_mcspi_set_dma_req(const struct spi_device *spi,
+ 		l &= ~rw;
+ 
+ 	mcspi_write_chconf0(spi, l);
++	spin_unlock_irqrestore(&mcspi->chconf_lock, flags);
+ }
+ 
+ static void omap2_mcspi_set_enable(const struct spi_device *spi, int enable)
+@@ -1585,6 +1591,7 @@ static int omap2_mcspi_probe(struct platform_device *pdev)
+ 	mcspi->base += regs_offset;
+ 
+ 	mcspi->dev = &pdev->dev;
++	spin_lock_init(&mcspi->chconf_lock);
+ 
+ 	INIT_LIST_HEAD(&mcspi->ctx.cs);
+ 
+-- 
+2.53.0
+
