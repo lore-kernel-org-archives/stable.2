@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420766;
-	b=gyDDdg9likkLOx1qX4novLNtX+nuV8MVN+1FzeaMVWnETRLzOoDMpCg9vnJ/u7KN3n82
-	 fd6GUiREs7Tm5ycukBBXmoHuXizrKn1tfj+/EdIhrb7ljbZcyaacwgSIu3rsrGp9bKVm7
-	 P3oVTKq3Dp2y214r9G8c1OOjJxDq4Vt1PpQD168OYEPmoRV2rHLsR59m3znzIYwG2rndy
-	 ENh2BJIifo1F0jOeAmd3cNST5DbTNxbl+5Ukks7I66mVPiOBXu4cNzJSrT7bjm5RgDDIA
-	 NN/jptVPXcZpTRn9PL4mej8oleVV+PSz5/fAmH5hi4LDkAGShYeCMOK0PX+P13SlaEw==
+	t=1797420769;
+	b=W74B+DN3IxxrcJyYDSP6MyZNkMOUBG/d+9rUHmYwNVSTHGTHJFe0tblujs2DH7JIvT1b
+	 zO3mH7LFYCG8Jl7ZRkmk/bWlllmvIixl9G9ENCqVnzeamIMj/Jvn6jTgij+VYquPSpGtu
+	 Yv41sW/FAc4IZqPVagwFQAA46AiyZZxamfKAB4g26irpkI6ybp/ZSoEstrzCmnTaNoXxk
+	 d4Cy5CpKLwBo5anXTJNnA1frFMQEeczypuWAM8TPDSF8Ur3IrPP7dvEj3fc1Chtl8i5p3
+	 5s/6ELCHYRRcB7y8g8olVrGSUxp6mVD0AaOTansNzjsEAvATfVYkOfh+QmucLkyQCJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420769;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=65YeRNGh13m55IKvtxsa3pw2a1zbJpEHvrxYKetXlnI=;
-	b=oENZrXkg4X6o0KTF8rbbSruHohLN2snpMNxod5uyVwmOabtWlo2qUz8xK3eZ2MnDm0Pp
-	 oHUFt52RWMWcwLeoqPwDRR85DxT7JJj3Spi0KplegeRAk12R0X84l6i87/1t0SrfevkYK
-	 V7ZZho+MPrTOIE816sgnVubWzaHxohI9nzWb6BupTpiPa4eRypeP/t6iLvUwIwe0O3ehE
-	 ruaGPB9HToF1kbD2sfWLofyKThP+4oLHIQ+uyb70VXeF/dD9dmOT3vQanihRWH2/ZYSOB
-	 xcjmhHey2ErCy6PWbMHC4wvOjOHvA3L64f936ee5MphfhwYeaVuOZJRU90baPttp2WQ==
+	bh=EkO25BNytWi1ZYiJQjRQaq97V5VE2SeTnxzgISpuid4=;
+	b=rRFNMzVVDIeTxdD8uCausjRpm4TxZCcXhVidO2KGbhxQRxVNagF+RjWAyL+F40++oRvH
+	 bvE0q7lPSxfyLttQUcTLvjcOu68iD1tehFm32TtMULJGI/1a9FsXdhEcVMsicI1n0xQvH
+	 rftUxmxEN2IoDPrvkiXerTI8sehSFTQfDku00SWHypsW5Mp23Mom1UlniJ60V3Ib1aFBu
+	 o4RWz8H6/F0ZtndL6K2lhlodEaI14/eSXTmEmu86gAi9LvKQPSYKf/y6i+vrQk4pmPVpA
+	 SxXDp/dQ7kfIVwYQHvjt2QtOZPGAkckwDjWbUYf2PCnZnp1zPVGdfQGm6fzRCuNv80Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ipg5GuTQ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="fMfeti5/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F0B606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:32:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1999C606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:32:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ipg5GuTQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53C601F00936;
-	Wed, 16 Dec 2026 11:32:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fMfeti5/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C691F00936;
+	Wed, 16 Dec 2026 11:32:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420765;
-	bh=65YeRNGh13m55IKvtxsa3pw2a1zbJpEHvrxYKetXlnI=;
+	s=korg; t=1797420768;
+	bh=EkO25BNytWi1ZYiJQjRQaq97V5VE2SeTnxzgISpuid4=;
 	h=Subject:To:Cc:From:Date;
-	b=ipg5GuTQLAgdDu3KILhNW1pp0C4PtQrmFlBJqsdUIUnTEDH+3XoCoIer6US0rPt1a
-	 xjnGmMpEgCx9Or62CV1l9OV0zEvW6FAsWCR/dg1wJbAIPENoVX9uaho39u2OCGNYzY
-	 5eETy1um9001Fh3d6kygf39mlHsQgqsYISISyX44=
-Subject: FAILED: patch "[PATCH] mptcp: pm: kernel: c-flag: keep local_addr_used in sync" failed to apply to 6.6-stable tree
-To: matttbe@kernel.org,geliang@kernel.org,pabeni@redhat.com,yimingqian591@gmail.com
+	b=fMfeti5/0jAm3C/6pii57IYlt+zkpK9hgOyuDtLJITegeIqzPhfD9dJ74jc88kJnP
+	 3MXHfQHpMkfmUqXKuSLn/R+h4TcxQOpW0BizU65ujnnNEEzkTy+2I+3g6LUPjLWHwB
+	 3hArfF6Ov3cvZfoCrblAXlLs97m2ObuJFrMW18FY=
+Subject: FAILED: patch "[PATCH] mptcp: count orphans as TCP does" failed to apply to 6.6-stable tree
+To: matttbe@kernel.org,martineau@kernel.org,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:57:18 +0100
-Message-ID: <2026121618-frostbite-bleep-b533@gregkh>
+Date: Wed, 16 Dec 2026 10:57:56 +0100
+Message-ID: <2026121656-encore-grimace-064e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x 0311dc00b4c1c69373b2051cdf952821e1e16af9
+git cherry-pick -x 8d0127f2d6f4e1e9c72649e76bde3953516bb163
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121618-frostbite-bleep-b533@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121656-encore-grimace-064e@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,60 +79,108 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 0311dc00b4c1c69373b2051cdf952821e1e16af9 Mon Sep 17 00:00:00 2001
+From 8d0127f2d6f4e1e9c72649e76bde3953516bb163 Mon Sep 17 00:00:00 2001
 From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
-Date: Wed, 2 Dec 2026 22:29:31 +0100
-Subject: [PATCH] mptcp: pm: kernel: c-flag: keep local_addr_used in sync
+Date: Wed, 2 Dec 2026 22:29:34 +0100
+Subject: [PATCH] mptcp: count orphans as TCP does
 
-The ID was marked as used before incrementing local_addr_used counter
-when the families were not matching.
+The MPTCP sockets orphaned by close() were not counted in
+tcp_orphan_count, contrary to TCP: tcp_max_orphans did not limit them,
+and they were not visible in /proc/net/sockstat.
 
-Marking endpoints as used while they are not can have an impact on the
-local_addr_used counter when endpoints not linked to the initial subflow
-are removed -- CAP_NET_ADMIN is required -- and active connections have
-such badly marked endpoints. In this case, the local counter will be
-decremented while it shouldn't. If the counter was already at 0, this
-warning will be emitted:
+This is all the more needed since commit "mptcp: keep an orphan while it
+can send its data": an orphan can then be kept longer than its close
+timeout, e.g., as Sashiko noticed, by a peer acking the data at the TCP
+level only, without moving the DATA_ACK.
 
-  WARNING: net/mptcp/pm_kernel.c:1080 at __mark_subflow_endp_available+0x46/0x50, CPU#0: a.out/149
-  RIP: 0010:__mark_subflow_endp_available (net/mptcp/pm_kernel.c:1080 (discriminator 2) net/mptcp/pm_kernel.c:1076 (discriminator 2))
-  Call Trace:
-   mptcp_pm_nl_del_addr_doit (net/mptcp/pm_kernel.c:1112 net/mptcp/pm_kernel.c:1227)
-   genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
+Count them, and as TCP does, reset an orphan when there are too many
+orphans, or when TCP uses too much memory: at close(), and when its
+close timeout expires while it is kept to send its data. This is similar
+to what tcp_out_of_resources() does from the TCP timers, without the
+stricter limit for the stalled orphans. These resets are counted in
+TCPAbortOnMemory, not in a new MPTCP counter: the MPTCP orphans now
+share the TCP orphan count and limits.
 
-The fix is easy: increment local_addr_used similar to what is done in
-mptcp_pm_create_subflow_or_signal_addr() for the non C-flag case.
+This has been found by a review agent, and validated with a script
+closing 8 connections whose peer doesn't read, with tcp_max_orphans set
+to 4: the MPTCP orphans were all kept, without being counted, while
+other orphans were reset. Now, only 5 or 6 are kept, vs 4 or 5 with TCP,
+which also checks the limit from the timers of its orphans.
 
-Fixes: 4b1ff850e0c1 ("mptcp: pm: in-kernel: usable client side with C-flag")
+Fixes: e16163b6e2b7 ("mptcp: refactor shutdown and close")
 Cc: stable@vger.kernel.org
-Reported-by: Yiming Qian <yimingqian591@gmail.com>
-Closes: https://lore.kernel.org/20261006114409.117190-1-yimingqian591@gmail.com
-Reviewed-by: Geliang Tang <geliang@kernel.org>
+Reviewed-by: Mat Martineau <martineau@kernel.org>
 Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-1-9f03efcb1a17@kernel.org
+Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-4-9f03efcb1a17@kernel.org
 Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index f7396628490e..d465524902f0 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -584,13 +584,15 @@ fill_local_addresses_vec_c_flag(struct mptcp_sock *msk,
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 96b3baef341f..fc8aad7e2fde 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -2840,6 +2840,16 @@ static bool mptcp_subflow_probe_timed_out(struct sock *ssk)
+ 	return ret;
+ }
  
- 		__clear_bit(local->addr.id, msk->pm.id_avail_bitmap);
- 
--		if (!mptcp_pm_addr_families_match(sk, &local->addr, remote))
--			continue;
--
- 		if (local->addr.id == msk->mpc_endpoint_id)
- 			continue;
- 
-+		/* Increment before checking families, similar to non C-flag */
- 		msk->pm.local_addr_used++;
++/* As TCP orphans: limited in number and memory */
++static bool mptcp_orphan_oom(struct sock *sk)
++{
++	if (!tcp_check_oom(sk, 0))
++		return false;
 +
-+		if (!mptcp_pm_addr_families_match(sk, &local->addr, remote))
-+			continue;
++	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPABORTONMEMORY);
++	return true;
++}
 +
- 		msk->pm.extra_subflows++;
- 		i++;
+ /* Before its DATA_FIN, keep an orphan while a subflow can send its data */
+ static bool mptcp_orphan_keep(struct sock *sk)
+ {
+@@ -2857,7 +2867,7 @@ static bool mptcp_orphan_keep(struct sock *sk)
+ 		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
+ 		    2 * TCP_RTO_MAX &&
+ 		    !mptcp_subflow_probe_timed_out(ssk))
+-			return true;
++			return !mptcp_orphan_oom(sk);
+ 	}
  
+ 	return false;
+@@ -3490,6 +3500,9 @@ static void __mptcp_destroy_sock(struct sock *sk)
+ 	sk_stream_kill_queues(sk);
+ 	xfrm_sk_free_policy(sk);
+ 
++	if (test_and_clear_bit(MPTCP_ORPHAN_COUNTED, &msk->flags))
++		tcp_orphan_count_dec();
++
+ 	sock_put(sk);
+ }
+ 
+@@ -3579,8 +3592,15 @@ bool __mptcp_close(struct sock *sk, long timeout)
+ 	/* all the subflows are closed, only timeout can change the msk
+ 	 * state, let's not keep resources busy for no reasons
+ 	 */
+-	if (subflows_alive == 0)
++	if (subflows_alive == 0) {
+ 		mptcp_set_state(sk, TCP_CLOSE);
++	} else if (sk->sk_state != TCP_CLOSE) {
++		/* as TCP orphans: counted, and limited */
++		tcp_orphan_count_inc();
++		set_bit(MPTCP_ORPHAN_COUNTED, &msk->flags);
++		if (mptcp_orphan_oom(sk))
++			mptcp_do_fastclose(sk);
++	}
+ 
+ 	sock_hold(sk);
+ 	pr_debug("msk=%p state=%d\n", sk, sk->sk_state);
+diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+index 7644651f01a8..05bf9c3f11b4 100644
+--- a/net/mptcp/protocol.h
++++ b/net/mptcp/protocol.h
+@@ -117,6 +117,7 @@
+ #define MPTCP_FALLBACK_DONE	2
+ #define MPTCP_WORK_CLOSE_SUBFLOW 3
+ #define MPTCP_RTX_ENABLED	4
++#define MPTCP_ORPHAN_COUNTED	5
+ 
+ /* MPTCP socket release cb flags */
+ #define MPTCP_PUSH_PENDING	1
 
