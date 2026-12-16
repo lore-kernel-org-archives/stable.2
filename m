@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407971;
-	b=hVc+Xlp1f46w01E5v5DRirzvwBuiGWe88Jo1vnlMt6xO/IgMH9J6VHDshkZHtldDx4UZ
-	 4WfcviccMiXZKw9qWdXCn8kMVx8fx4X+npxx3KTgTzZaumRzZS7th3u0nbegk0K/lRseO
-	 y/yZ0bCcHthPcNCDi4/71Bh5EyxhC1AdhRXNVMOmjnNDUbDe5UPM/eY26MYaT3bweJ0d4
-	 qSXZoGq9XUWgUXDT9I+76DjDnrVTbJ1DqsCpNgMe3N7jjyC91EhjZmVDXYVYC7+zibtTX
-	 lUQfzwGqEF0owKNOVY/V1mpnUBMy+i1kS8Zb1bLdFXZHcTZ6LVoIcwKZ1ySvBXzXR1w==
+	t=1797407974;
+	b=q8iA7ySlDq9eot3BQ8LeNyephCBvSYtjSt5WZKFwPqvsOEO6Wjma6samNZcbT9x9CsTW
+	 /z3eXXhgGHtvDldC3Y9QU3qIrID/E3rR2RIjMHBwusL1CnEUhgNfntuVhf/IDTsf8Gibw
+	 S6OtQiAUJzG/qdOixZ94IkLmcamdvpukNFeeYtQZw5F1Kb865hcucIAfxbYiQzwAnZd69
+	 NZsSABn1vxaY6ziUMpd7k5WYY+/csjhSxdamZOLK3BtS6491QDd1mv4Mo5Kj0+4/nBuH/
+	 5Dh4JUi6QYsynwZCleuWr+/bZH1QbD996HWJaKpNI/XccmNY4q4xmFosMc2tJaxZTMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407971;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407974;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=XTaouLv21aBqeChzYn2mSc58XRijynZmtDfnxXBlCHc=;
-	b=IiCISpb6Iu3X8AuBEXY6HOjXeSkceS1NBbU/YoUTLMPJwUHJbkGQa+eTUyUZEv9p8FIF
-	 nwbRscIRp0vzvIURdDJwXD2dxYwEDHsmw7ASj7FYH59K2l5n0e6tfhmiVGZoqICpGKIVh
-	 WNV3ft0qWzWC+xHZLwOFHEDKhyevtfVyIOHwhiUBQwSFhmpAM+PSFgN3J+4A+hZe7qudd
-	 Tsbgdb09R8usTDRqnrTt2nzalShh8iNNa1GPoysfM9A86ycFC45xv0K3RDePaTGLhvg6l
-	 LmW/uf3MIhUgcnIfA34V/YwiQ86c8mpBE56Fb/8L1kw0RnKTeaqNT53DSVtQV34s4hQ==
+	bh=city9V3H8uZzxHLwUaz/+n0UMwUn+YD8YjLIzf6JXkQ=;
+	b=ifLbIJd3vRnEHwBR3RFIBICm+v/pGChMHTpp63NncQ2r9bH1ud26WQGVr3sfaK34u/eh
+	 1Pw3bfOMsldKrv4KyQZ/IZhV6gWT1OxUcSzNBFGENT/8oFi5YanaDBW7k/0ABQqJQfLHU
+	 UK3Dayxr8XkW+WnXe6GodPr13fkIGeMtgfljFHMw198caOL7rgF/4gwRA/l1ukzXw0LZb
+	 GgXbpgdIA5NrwRyHiCIBBf/14VSOFrrso3Y+wtPzEQ9P4COcqVTRFEbiwTNweYo3zPgoJ
+	 9qzStGntc1Ly3UIPoRZp1W92N0h+gAXOQBaSFlpq+nf9csD40e6LQprrnTQ/FNhh8FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BypNrES6;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1XpgYwhI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6654606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:59:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F4F606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:59:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BypNrES6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06F7C1F00936;
-	Wed, 16 Dec 2026 07:59:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1XpgYwhI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3D181F00936;
+	Wed, 16 Dec 2026 07:59:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797407971;
-	bh=XTaouLv21aBqeChzYn2mSc58XRijynZmtDfnxXBlCHc=;
+	s=korg; t=1797407974;
+	bh=city9V3H8uZzxHLwUaz/+n0UMwUn+YD8YjLIzf6JXkQ=;
 	h=Subject:To:Cc:From:Date;
-	b=BypNrES6dfWgK0WdMt7B2qg0fAmqf4UDcFzaT+j3BLkCCKvSB7NybwUooZgfIhj7k
-	 wODCGS4fDWjReYaxuyovDLNH2Cew26VcGoqJTEd0j1T/Dq3weYd5QMnamEQR9ZEi5d
-	 aQR4+0jjKA+9bww/w8AuSCKa2A3PA93qZB8xXJ8Y=
-Subject: FAILED: patch "[PATCH] Input: pinephone-keyboard - fix firmware node reference leak" failed to apply to 6.1-stable tree
-To: vulab@iscas.ac.cn,dmitry.torokhov@gmail.com
+	b=1XpgYwhICrWVJ5jU+D9S/xS8kfHEUER1uEP0EaNpmlED8wplFto8Vrgg1HD8C2dpa
+	 zBXIQUOT1zCMYmuxw4kJJhqFuMhvOOFs1Lyc4u37dd0PhTilfyQ3qa3k0CUliUy0AF
+	 EzePUVjy6ZJ1/FfWXDxbG7ZklFMtux2V/3gh3iH8=
+Subject: FAILED: patch "[PATCH] Input: raydium_i2c_ts - validate report parameters" failed to apply to 6.1-stable tree
+To: pooyan.azadparvar@gmail.com,dmitry.torokhov@gmail.com,meatuni001@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 08:55:51 +0100
-Message-ID: <2026121651-snitch-pulverize-15b0@gregkh>
+Date: Wed, 16 Dec 2026 08:56:09 +0100
+Message-ID: <2026121609-robin-squid-9403@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x 7b4177c6edc89f3626798007704cb730d225fd94
+git cherry-pick -x 47d15cbc6b0d602f237108e415f15e57640fb7c7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121651-snitch-pulverize-15b0@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121609-robin-squid-9403@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,77 +79,93 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 7b4177c6edc89f3626798007704cb730d225fd94 Mon Sep 17 00:00:00 2001
-From: Wentao Liang <vulab@iscas.ac.cn>
-Date: Fri, 6 Nov 2026 19:03:32 +0800
-Subject: [PATCH] Input: pinephone-keyboard - fix firmware node reference leak
+From 47d15cbc6b0d602f237108e415f15e57640fb7c7 Mon Sep 17 00:00:00 2001
+From: Pooyan Azad <pooyan.azadparvar@gmail.com>
+Date: Mon, 28 Sep 2026 18:26:16 +0200
+Subject: [PATCH] Input: raydium_i2c_ts - validate report parameters
 
-of_get_child_by_name() returns a reference which is stored in the
-adapter's device but never released, leaking one reference on every
-probe.
+The controller supplies packet and per-contact sizes used to allocate and
+parse touch reports. The driver trusts these values without validation.
 
-The adapter device needs its firmware node while it is registered, so keep
-the reference for as long as the adapter lives: register the release as a
-devres action before the adapter is added, so that it runs after the
-adapter has been removed.
+A packet size smaller than the two-byte checksum makes report_size wrap,
+allowing the IRQ handler to read beyond the report buffer. A zero or
+undersized contact size can cause a divide by zero or make the contact
+parser read beyond a record.
 
-While here, use device_set_node() so that dev.fwnode and dev.of_node point
-to the same node.
+Validate both sizes before publishing them, and reject reports that
+describe more contacts than the input device has slots. Return main
+firmware query errors from initialization as well; otherwise rejecting
+invalid parameters would not stop probe or firmware update.
 
-Fixes: 63c5eb157cfd ("Input: pinephone-keyboard - support the proxied I2C bus")
-Reported-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Closes: https://lore.kernel.org/all/aqwBtYAcIiwSSMmK@google.com/
+Fixes: 48a2b783483b ("Input: add Raydium I2C touchscreen driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Link: https://patch.msgid.link/20261106110332.422167-1-vulab@iscas.ac.cn
+Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
+Signed-off-by: Pooyan Azad <pooyan.azadparvar@gmail.com>
+Link: https://patch.msgid.link/26ac42dd18a98c4928cbe7f6b6adb4b396be4c8e.1790612085.git.pooyan.azadparvar@gmail.com
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-diff --git a/drivers/input/keyboard/pinephone-keyboard.c b/drivers/input/keyboard/pinephone-keyboard.c
-index 472bef6177f2..46a8cf58f79d 100644
---- a/drivers/input/keyboard/pinephone-keyboard.c
-+++ b/drivers/input/keyboard/pinephone-keyboard.c
-@@ -317,13 +317,18 @@ static void ppkb_close(struct input_dev *input)
- 	ppkb_set_scan(client, false);
+diff --git a/drivers/input/touchscreen/raydium_i2c_ts.c b/drivers/input/touchscreen/raydium_i2c_ts.c
+index d046eba4b12d..68ada037f694 100644
+--- a/drivers/input/touchscreen/raydium_i2c_ts.c
++++ b/drivers/input/touchscreen/raydium_i2c_ts.c
+@@ -21,6 +21,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
++#include <linux/overflow.h>
+ #include <linux/pm_wakeirq.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/slab.h>
+@@ -64,6 +65,7 @@
+ #define RM_CONTACT_PRESSURE_POS	5
+ #define RM_CONTACT_WIDTH_X_POS	6
+ #define RM_CONTACT_WIDTH_Y_POS	7
++#define RM_MIN_CONTACT_SIZE	(RM_CONTACT_WIDTH_Y_POS + 1)
+ 
+ /* Bootloader relative info */
+ #define RM_BL_WRT_CMD_SIZE	3	/* bl flash wrt cmd size */
+@@ -332,6 +334,7 @@ static int raydium_i2c_query_ts_info(struct raydium_data *ts)
+ 	struct i2c_client *client = ts->client;
+ 	struct raydium_data_info data_info;
+ 	__le32 query_bank_addr;
++	u8 report_size;
+ 
+ 	int error, retry_cnt;
+ 
+@@ -341,6 +344,17 @@ static int raydium_i2c_query_ts_info(struct raydium_data *ts)
+ 		if (error)
+ 			continue;
+ 
++		if (check_sub_overflow(data_info.pkg_size, RM_PACKET_CRC_SIZE,
++				       &report_size) ||
++		    data_info.tp_info_size < RM_MIN_CONTACT_SIZE ||
++		    data_info.tp_info_size > report_size ||
++		    report_size / data_info.tp_info_size > RM_MAX_TOUCH_NUM) {
++			dev_err(&client->dev,
++				"invalid report sizes: packet=%u contact=%u\n",
++				data_info.pkg_size, data_info.tp_info_size);
++			return -EINVAL;
++		}
++
+ 		/*
+ 		 * Warn user if we already allocated memory for reports and
+ 		 * then the size changed (due to firmware update?) and keep
+@@ -352,7 +366,7 @@ static int raydium_i2c_query_ts_info(struct raydium_data *ts)
+ 				 ts->pkg_size, data_info.pkg_size);
+ 		} else {
+ 			ts->pkg_size = data_info.pkg_size;
+-			ts->report_size = ts->pkg_size - RM_PACKET_CRC_SIZE;
++			ts->report_size = report_size;
+ 		}
+ 
+ 		ts->contact_size = data_info.tp_info_size;
+@@ -428,7 +442,7 @@ static int raydium_i2c_initialize(struct raydium_data *ts)
+ 	if (ts->boot_mode == RAYDIUM_TS_BLDR)
+ 		raydium_i2c_query_ts_bootloader_info(ts);
+ 	else
+-		raydium_i2c_query_ts_info(ts);
++		error = raydium_i2c_query_ts_info(ts);
+ 
+ 	return error;
  }
- 
-+static void ppkb_put_fwnode(void *data)
-+{
-+	fwnode_handle_put(data);
-+}
-+
- static int ppkb_probe(struct i2c_client *client)
- {
- 	struct device *dev = &client->dev;
- 	unsigned int phys_rows, phys_cols;
- 	struct pinephone_keyboard *ppkb;
- 	u8 info[PPKB_MATRIX_SIZE + 1];
--	struct device_node *i2c_bus;
-+	struct fwnode_handle *fwnode;
- 	int ret;
- 	int error;
- 
-@@ -371,15 +376,20 @@ static int ppkb_probe(struct i2c_client *client)
- 
- 	i2c_set_clientdata(client, ppkb);
- 
--	i2c_bus = of_get_child_by_name(dev->of_node, "i2c");
--	if (i2c_bus) {
-+	fwnode = device_get_named_child_node(dev, "i2c");
-+	if (fwnode) {
- 		ppkb->adapter.owner = THIS_MODULE;
- 		ppkb->adapter.algo = &ppkb_adap_algo;
- 		ppkb->adapter.algo_data = client;
- 		ppkb->adapter.dev.parent = dev;
--		ppkb->adapter.dev.of_node = i2c_bus;
- 		strscpy(ppkb->adapter.name, DRV_NAME, sizeof(ppkb->adapter.name));
- 
-+		error = devm_add_action_or_reset(dev, ppkb_put_fwnode, fwnode);
-+		if (error)
-+			return error;
-+
-+		device_set_node(&ppkb->adapter.dev, fwnode);
-+
- 		error = devm_i2c_add_adapter(dev, &ppkb->adapter);
- 		if (error) {
- 			dev_err(dev, "Failed to add I2C adapter: %d\n", error);
 
