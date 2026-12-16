@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380771;
-	b=XHY5ng6+vVmjpYIoUAvsj1+MIDf5RL5xnBRd9xRBJpXjFRmSvA8lpRtfY+Iz4Kgfq7T7
-	 ETP7DUUFcMHr0eA5kd8Vza0UMLagDvxbOphnuP15BRmmu+wohlgXfL/qCc0QFaPG4nwND
-	 FcnfPWoZMSHb8slhvcS+NOB8cz8b9RIIH1QLq6JdwQ4PaPzll0p/MwVatxJ7lPok0a/Jq
-	 M0YtDV9Rj8J262Cl5Hanmgs6EfYZC/PQ+4RfeukYH7yYUsSytWijFYWTKkWVj/sOzbV+M
-	 hbUwiPn3q2yIy3TNSsxsfBDobdZbCyy3NXsXTK7mDSVtW/V1b0739mUrTGxkIDRK1+g==
+	t=1797380820;
+	b=U1IWVfVo6mfZGxgCZMwVrYDl7VGSCy/Vi4ZhryNp5abzFSkHD17OmivlyhAHhofW/XCu
+	 It/hKeSPlSIuaLjNEDpGsEmu71//KqB0Gk2kTefrmY9X74xOX0b8cJZb8r/wzk1avA3HO
+	 T7FepoUGEa+BfM7YTXguUV3j3/uCcF1U1meV2bQDMHmePB+7xF8DOgK6yhwol2nloszOE
+	 U0aqXBeAs77A+gvFmEh0nv9X34S8UxLjvHRXS3gKi+6SIDmU+sQk0TmjZRWNVgZql23Cz
+	 gXtkkP1PhCvh2ULz+aoGxuDCBX/wx2YdmDHlyneqsGaID+bDaWYLxaZu7sgQEZCr48w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380771;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pu+5YlLg3TzgHYFPGnAtq/95bvmuRIMM/lMZZjE+6es=;
-	b=wwYvVNfMWn/wuKJfyhrJAXxNAlsBJTElDVuBhewvJmotO1p4gZxOnb+edyLiJzeZwsEK
-	 5VcDGVT/8j1xeUdgDwIzYrn9kscyvZZkyMskI6ImggF/HSYyU+zXHi45IRFsP47lw86MH
-	 CeMpj6IAPrD4cXEyXaIs01P4x8MIKd9vni6r1x+WeP74T63Sz57E6yOjVKJLGbF8BOd4d
-	 91bBrj2jEUjzsuA/CYkGERA47vmphcbxEza7Hr2LBiIV3Zob8mLVOZ1pyPHYQ4SbU8kei
-	 biv7bGZFgzZzJKtjddu/W4uydfFqyIBCxJz/xXI1gIoZfBVA2EPJwMbOMA+4He5P/7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380820;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=SYAMW/tHuq/RMW7nSoiqdtfp7SIgMOVuPweF7a+Zt4g=;
+	b=LbT/7250rB7oYe+3L8MnFost9pcMqvvQagPON0vzHyJkhrkzLGDBj2WoV+pdk0fruX96
+	 vYm/8cpiJEqnEZdsRsHyZCf0sresn4i/Y+awT10tBJl3FqqnsL2mi6sptrawhacj2uOjh
+	 r08AIcvIOZWrPdAtFhcCpsj+sMPYdn04fGzOf+8F3weuzgKWZ6uvKSMt08JelLuPTwXZu
+	 3Vebnbp8nBty0fyZDOabM9sPHPJGk8chVVIPCc0OwSxIHU2405U0bQvroXkItrWTN6nOq
+	 MDfu1hmK8TTx3CIDtDl6aIroM/RYTq/wUoQbePD51o26tOHyIFAa0GVWH6B6fXNEsVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Sq1T82F/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxoYnCAr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C195606A31F;
-	Wed, 16 Dec 2026 00:26:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFDE2606A334
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:26:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sq1T82F/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47A261F00936;
-	Wed, 16 Dec 2026 00:26:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LxoYnCAr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29E971F0156E;
+	Wed, 16 Dec 2026 00:26:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797380771;
-	bh=pu+5YlLg3TzgHYFPGnAtq/95bvmuRIMM/lMZZjE+6es=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=Sq1T82F/LOEddNV2U3biRNCTRTzo6qgVyPVn/IWI1i8jT2BARR/8xvGSYwsPMnspu
-	 UHbHj+Saty2klNnN1CpbL86PKXlG0v7u4UzwOEkuPC2aPO/lVwu7TiofHWBTW0TMOO
-	 mhvmbxxkZZa6hQzIoo06NPUNy0eH9Yy4bPBPI6EU5Yg3msLFqkgk40HL+2wJytqvCj
-	 wjvNHFQFHsSo2/0c+Ol925AzFaIb7B5QAe2B7/PHxVfZw226t+cf4j3o8TdP1Wle8e
-	 MLpCV9IngtZHTEAflnn7r8dyZ4ZZatBYBmB28+r60qlEjwcWhqGx2/NBmPbGUPFckx
-	 oi3j+D97XW/Iw==
-Date: Tue, 15 Dec 2026 18:26:10 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Daniel Walker <daniel@prophecytech.org>
-Cc: "linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"regressions@lists.linux.dev" <regressions@lists.linux.dev>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: Re: [REGRESSION] 7.3: NVIDIA dGPU BAR1 enumerates at 256 MiB instead
- of ReBAR size on Lenovo Legion 5 Pro Gen 7 (Alder Lake PEG 8086:460d); state
- persists across warm reboot
-Message-ID: <20261216002610.GA2633756@bhelgaas>
+	s=k20260515; t=1797380819;
+	bh=SYAMW/tHuq/RMW7nSoiqdtfp7SIgMOVuPweF7a+Zt4g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LxoYnCArKPHD3uDmOrx4+GFlbc3owFPjQJslaephj1t8Wuoj6Pb8pzJinGF3TuusC
+	 w10qCET1FaaXiD7lffgJEPDy6ECR4ULh/IiJ2d0DLpq/XW279vp1Va/ePJ5tkba/xS
+	 UdHJfIOQFiYrLDnmeh9bRLnP9zGGOz0W85JpNmB2J4Cp2lu1zPgpi3QK7rWOprc4/x
+	 TSHpN8SG1h6LSHmwctQAqnV3Dn5MSvfv4bkU2pPE1VUrziFSg7MhzjOFp/otaZhYGW
+	 y9Ky7wR8lDOfL69XjCwC7kyHnBL9PS4FLe0it2n3LKeYkrb+R9MXIoV/ycLV2Io12p
+	 P2b/rxtj2rwaQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Jason Xing <kerneljasonxing@gmail.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] xsk: fill in header offsets for TX checksum offload
+Date: Tue, 15 Dec 2026 19:26:58 -0500
+Message-ID: <20261216002623.931386-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121527-dismount-willfully-b5f9@gregkh>
+References: <2026121527-dismount-willfully-b5f9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,106 +62,175 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <NDNktz1AKq7HBowBVQKaDglTkShXDUXucz_Kn2owZID07aR_jSiXOP1oDwmM-tZAdTUnrVwO5J_h4ewpdTuMQwBFht1XII2mxMiLBUMNDYc=@prophecytech.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 03:46:25PM +0000, Daniel Walker wrote:
-> Agreed, the GPU isn't behaving well here. My guess is the 2.5 GT/s
-> retrain resets it, so it answers with power-on defaults until its own
-> init finishes. Linux never writes the ReBAR control; it goes from 0x801
-> to 0xc01 by itself.
-> 
-> The quirk also reads the device too early, though. PCIe r6.0 sec 6.6.1
-> says to wait 100 ms after link training before config requests below a
-> port faster than 5 GT/s. Here the first read comes ~30 ms after the
-> retrain. Before ff8a969f7dc8, the timeouts on the empty 00:1d.0 port
-> hid that.
+From: Jason Xing <kerneljasonxing@gmail.com>
 
-Huh, that seems like a good possibility.
+[ Upstream commit 67d7d9d30d976a1f72cdb993e1a19fedbcfc585e ]
 
-> Would you take a 100 ms wait after a successful retrain in
-> pcie_failed_link_retrain()? With that wait, 10 of 10 test boots were
-> good, and I've used it as my daily kernel since Dec 3. Happy to test a
-> patch.
+An XDP_TXMD_FLAGS_CHECKSUM request is turned into an skb carrying
+CHECKSUM_PARTIAL by xsk_skb_metadata() where csum_start/csum_offset/
+ip_summed are set.
 
-I think there are more paths to link retraining, e.g.,
-pcie_cooling_set_cur_level(), where we might need to be careful about
-this.
+However skb->protocol stays 0, the offload never actually reaches
+the hardware and checksum ends up being computed in software:
+1. harmonize_features() strips the checksum features on devices.
+2. ice_features_check() rejects the frame on NETIF_F_HW_CSUM capable ice.
 
-I think pcie_retrain_link() itself only touches the upstream
-component, which doesn't need the delay, but it looks like we probably
-need the delay before any caller touches the device below the port.
+The frame layout comes from user space, and request.csum_start is
+already the offset of the L4 header from the start of the frame. It is
+checked against the L3 header length found in the frame, and the L4
+protocol has to be TCP or UDP with a matching csum_offset, so the
+transport header is known exactly.
 
-> On Sunday, December 6th, 2026 at 3:55 PM, Bjorn Helgaas <helgaas@kernel.org> wrote:
-> 
-> > On Fri, Dec 04, 2026 at 12:49:28AM +0000, Daniel Walker wrote:
-> > > #regzbot introduced: ff8a969f7dc8
-> > > #regzbot title: PCI: Legion 5 Pro Gen 7 dGPU BAR1 sized at 256 MiB since empty-port Target Speed quirk skip removed an incidental 2 s delay
-> > >
-> > > Hi,
-> > >
-> > > Follow-up with a cause and a tested workaround. Two corrections to my
-> > > report first:
-> > >
-> > > - The range "v7.2..v7.3" was wrong. Mainline v7.3 is not affected as
-> > >   far as I can tell; the failing kernels are the stable releases that
-> > >   carry this backport:
-> > >
-> > >     ff8a969f7dc8 ("PCI: Skip Target Speed quirk on clamped ports
-> > >     with no link")
-> > >     linux-7.3.y:  6ef8cc5c3441, first in 7.3.4
-> > >     linux-6.18.y: a3048a0145db, first in 6.18.63
-> > >
-> > > - I said the timing around the GPU port looked the same on good and
-> > >   bad kernels. That came from journald receive timestamps, which
-> > >   compress early boot. The real kernel timestamps differ by ~2 s.
-> > >
-> > > The commit itself looks correct. What it changed on this machine is
-> > > how long the kernel waits before it first reads the GPU. With the
-> > > real timestamps (7.2.15 vs 7.3.4, representative boots):
-> > >
-> > >   7.2.15:
-> > >     0.5518  00:01.0: removing 2.5GT/s downstream link speed restriction
-> > >     0.5788  00:1d.0: removing 2.5GT/s downstream link speed restriction
-> > >     1.5788  00:1d.0: retraining failed
-> > >     2.5828  01:00.0: [10de:25e0] ...
-> > >     2.5828  01:00.0: BAR 1 [mem 0x00000000-0xffffffff 64bit pref]
-> > >
-> > >   7.3.4:
-> > >     0.5341  00:01.0: removing 2.5GT/s downstream link speed restriction
-> > >     0.5641  01:00.0: [10de:25e0] ...
-> > >     0.5642  01:00.0: BAR 1 [mem 0x00000000-0x0fffffff 64bit pref]
-> > >
-> > > 00:1d.0 is an empty PCH root port that happens to be scanned between
-> > > the GPU's root port 00:01.0 and the GPU at 01:00.0. Its two 1 s
-> > > retrain timeouts gave the GPU about 2 s after its own link retrain
-> > > before the first config read. With the commit, the read comes ~30 ms
-> > > after the retrain. Across my journal, every kernel without the commit
-> > > (7.2.9..7.2.15, ~30 boots) was good; 7.3.4 was bad on 5 of 6 boots,
-> > > and 6.18.63 was bad once.
-> > >
-> > > The GPU changes its own ReBAR size during that window. With an
-> > > instrumented 7.3.4 (diagnostic reads only, no writes to the GPU's
-> > > ReBAR control):
-> > >
-> > > - The first readable ReBAR control for BAR 1 after the 2.5 GT/s
-> > >   retrain was 0x00000801 (256 MiB). On a failing boot it was still
-> > >   0x00000801 at BAR sizing, and the sizing mask agreed (low
-> > >   0xf000000c, high 0xffffffff).
-> > > - With only 6ef8cc5c3441 reverted, the first readable value was
-> > >   again 0x00000801, but it read 0x00000c01 (4 GiB) just before
-> > >   sizing, after the 00:1d.0 timeouts. Linux did not write it.
-> > >
-> > > So the endpoint (or its firmware) moves from the 256 MiB default to
-> > > the 4 GiB size some time after the link comes up, and 7.3.4 sizes
-> > > BAR 1 before that happens.
-> > 
-> 
-> > I don't have any ideas, but this doesn't sound right to me.  I don't
-> > think it's legit for a device to autonomously change its BAR size
-> > after it starts responding to config accesses.
-> > 
+Only the L2 length has to be found, by parsing the Ethernet header and,
+when present, the VLAN tag stack. skb_header_pointer() is used for that,
+so it works for frames whose data is not in the linear part of the skb.
 
+skb->protocol is set to the outer ethertype, as the rest of the stack does
+for in-band VLAN tags, so skb_vlan_tagged() and vlan_features_check()
+keep seeing the tags. can_checksum_protocol() and the drivers get the L3
+type through vlan_get_protocol(). The mac header is anchored by the
+previous commit ("net: reset the mac header in __dev_direct_xmit()").
 
+A frame whose L2 header cannot be parsed, whose L3 type is not IPv4 or
+IPv6, whose csum_start does not match the L3 header length, or whose L4
+protocol and csum_offset disagree is left untouched, so
+validate_xmit_skb() keeps deciding between hardware offload and software
+checksum as before.
+
+The patch is based on Maciej suggestion: 1) do not rely on mac header that
+probe in AF_PACKET uses, 2) use skb_header_pointer and walk vlan tags to
+inspect the accurate location of each field that existing drivers
+possibly use.
+
+[1]: https://lore.kernel.org/all/arKm5gCaERk6MaGA@boxer/
+
+Fixes: 48eb03dd2630 ("xsk: Add TX timestamp and TX checksum offload support")
+Cc: stable@vger.kernel.org # depends on "net: reset the mac header in __dev_direct_xmit()"
+Suggested-by: Maciej Fijalkowski <maciej.fijalkowski@intel.com>
+Signed-off-by: Jason Xing <kerneljasonxing@gmail.com>
+Reviewed-by: Björn Töpel <bjorn@kernel.org>
+Link: https://patch.msgid.link/20261201075731.36746-3-kerneljasonxing@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: applied the changes inline in __xsk_generic_xmit() because xsk_skb_sw_csum() is absent ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/xdp/xsk.c | 77 +++++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 75 insertions(+), 2 deletions(-)
+
+diff --git a/net/xdp/xsk.c b/net/xdp/xsk.c
+index 81211ed74a319..6c951b2286de5 100644
+--- a/net/xdp/xsk.c
++++ b/net/xdp/xsk.c
+@@ -11,8 +11,14 @@
+ 
+ #define pr_fmt(fmt) "AF_XDP: %s: " fmt, __func__
+ 
++#include <linux/if_arp.h>
++#include <linux/if_vlan.h>
+ #include <linux/if_xdp.h>
+ #include <linux/init.h>
++#include <linux/ip.h>
++#include <linux/ipv6.h>
++#include <linux/tcp.h>
++#include <linux/udp.h>
+ #include <linux/sched/mm.h>
+ #include <linux/sched/signal.h>
+ #include <linux/sched/task.h>
+@@ -990,6 +996,11 @@ static int __xsk_generic_xmit(struct sock *sk)
+ 		goto out;
+ 
+ 	while (xskq_cons_peek_desc(xs->tx, &desc, xs->pool)) {
++		struct ethhdr eth_buf, *eth;
++		int csum_start, l4_proto;
++		int nhoff = ETH_HLEN;
++		__be16 proto;
++
+ 		if (max_batch-- == 0) {
+ 			err = -EAGAIN;
+ 			goto out;
+@@ -1032,15 +1043,77 @@ static int __xsk_generic_xmit(struct sock *sk)
+ 			continue;
+ 		}
+ 
+-		if (unlikely(xs->pool->tx_sw_csum &&
+-			     skb->ip_summed == CHECKSUM_PARTIAL)) {
++		if (unlikely(skb->ip_summed != CHECKSUM_PARTIAL))
++			goto xmit;
++
++		if (unlikely(xs->pool->tx_sw_csum)) {
+ 			err = skb_checksum_help(skb);
+ 			if (unlikely(err)) {
+ 				xsk_drop_skb(skb);
+ 				goto out;
+ 			}
++			goto xmit;
++		}
++
++		if (unlikely(skb->dev->type != ARPHRD_ETHER))
++			goto xmit;
++
++		eth = skb_header_pointer(skb, 0, sizeof(*eth), &eth_buf);
++		if (unlikely(!eth))
++			goto xmit;
++
++		proto = eth->h_proto;
++		if (eth_type_vlan(proto)) {
++			proto = __vlan_get_protocol(skb, proto, &nhoff);
++			if (unlikely(!proto))
++				goto xmit;
+ 		}
+ 
++		csum_start = skb_checksum_start_offset(skb);
++
++		switch (proto) {
++		case htons(ETH_P_IP): {
++			struct iphdr ip_buf, *iph;
++
++			iph = skb_header_pointer(skb, nhoff, sizeof(*iph), &ip_buf);
++			if (!iph || iph->version != 4 || iph->ihl < 5 ||
++			    csum_start != nhoff + iph->ihl * 4)
++				goto xmit;
++			l4_proto = iph->protocol;
++			break;
++		}
++		case htons(ETH_P_IPV6): {
++			struct ipv6hdr ip6_buf, *ip6h;
++
++			ip6h = skb_header_pointer(skb, nhoff, sizeof(*ip6h), &ip6_buf);
++			if (!ip6h || ip6h->version != 6 ||
++			    csum_start != nhoff + (int)sizeof(*ip6h))
++				goto xmit;
++			l4_proto = ip6h->nexthdr;
++			break;
++		}
++		default:
++			goto xmit;
++		}
++
++		switch (l4_proto) {
++		case IPPROTO_TCP:
++			if (skb->csum_offset != offsetof(struct tcphdr, check))
++				goto xmit;
++			break;
++		case IPPROTO_UDP:
++			if (skb->csum_offset != offsetof(struct udphdr, check))
++				goto xmit;
++			break;
++		default:
++			goto xmit;
++		}
++
++		skb->protocol = eth->h_proto;
++		skb_set_network_header(skb, nhoff);
++		skb_set_transport_header(skb, csum_start);
++
++xmit:
+ 		err = __dev_direct_xmit(skb, xs->queue_id);
+ 		if  (err == NETDEV_TX_BUSY) {
+ 			/* Tell user-space to retry the send */
+-- 
+2.53.0
 
