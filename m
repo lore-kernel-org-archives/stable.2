@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447345;
-	b=Ut+B1FCEy6Sx8bjAop7jCFWsCYXqrR7Ru/K/1dJZX9I9ih/q9Ygr4RzPsuPcTOonIjj1
-	 72pJE4DFXG9SA0c3IlP63baN1crU6Hm669KyOrkJNZkKC1S5FuI5HqO/qv29MMK64Le4j
-	 oHXfX39pQxK2lLeEcAri98Vlc+m3znhA5JSAa5KShQJGciDb26wnEjHJgd5U/HZQzVpC9
-	 /Xi321h416MyNh2ZRU+DW/3j74OsYWhmuAOljQJWUIzHoNuQsZ8d55xQgWYf0CtF4qft6
-	 1+NxWIzysON5VVx9o7W28lKAmeWyC93XRtq0HqN6ovW/1dG5wgeIZJ+RZ0Wk6PNr6Lw==
+	t=1797447346;
+	b=JKG5WPzTXLTqPXBHndRfw8TQCcvSxSihNxMJqf7KbX4R7+WygmNUEouZhU/esLI11Vi+
+	 Zy4caodppxjTDRs7LBqiLQKy3l4YXGiumVw/RPM1DG1wzxaW36Sb2n4ztCyxan5E4fx9c
+	 I0vvBpDMOMmveaFcvlPyRvm7R4wR7VOGUF2xWQV7unRy7+I1rqBuU30CYAg+G6E8NHBUT
+	 4he88clc0R1sOvxoqyJdl4myHmqeok1mFinDGEC4pL2SBbf0nlL3nvjDMKNGmVxF1fkm7
+	 2Y4zwItM2XRWqGX1VIWhAfjdM0met/DJxDaSuvZjI+oXQU9U0mQ60UTgwbAnRffyoKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447346;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=IhgQ0RJD/sGk+kAyLhN5xqHe2qxQxAUu2K1VujY3oXk=;
-	b=lDWf0v8rTe9ZGsEB7sn5QgXlJ5a7Es6J6ThTeSUtAdLdpgVz2hv77EQ07FT3XtQ3y0xh
-	 LXFDWDHKsLxcLHRpLGuj/I1F7wRdtQoQ74GzJHrX3fQ2FfIQQEqGi3PzkJbdYWpWv7rD4
-	 RuzQe2Vfh3lt42RP47USQtB73XJhe/rSdzTC35hQSdsaJUdxkgMN9Oti7XimE/SqS2IMc
-	 O8+JlqF7ilqadQ8AUrVQl2B+IduYGN0wFOssbeT+cCHLRymx+1PC/FDMFpWR14vY2nNzM
-	 x4oknannEXiOaiofaRXsFvJHfegZhKbO54Y8nHSvSbJtpzO11qJ8xREExkingT1vCig==
+	bh=m6Q7JZpi4LaWTX96lRn/vhK47QhYZVN6oyXycidq/2Q=;
+	b=Xaj+DjcKD3lnjGoirMvkp6T+e705n73CWs8dAwtLbNJL3IPlUlwTeUgBKkSMgZuWLscE
+	 yJwBWn11ZWf/bpQ6cL+t0Jgj7iPFHONsk7jzMwj1N49YrXOcum6NzFDdcSuC3h9/K2BRk
+	 tOm9pGwvyT9INkctcDd6rEtewWLLnCnjk7MHkeIiyejhrtxxte70licKNHgaIiPWpaPYu
+	 6e81rRlRwf513yywdGVRcjggS4AVWNeVqtGdFuon67S2yXw6rNK+dyxkJjgVjdunotfpU
+	 v6Zf4/vD7nZm7gyJITG54i7/ndf3zWJJ8CuwCC1EZt464k/7r+Fme9T2NMWYkBh65rw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9GjkBqJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnVepNvB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FBA5606A324;
-	Wed, 16 Dec 2026 18:55:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73BD0606A321;
+	Wed, 16 Dec 2026 18:55:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9GjkBqJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A516C1F01562;
-	Wed, 16 Dec 2026 18:55:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HnVepNvB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E3D61F01566;
+	Wed, 16 Dec 2026 18:55:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447344;
-	bh=IhgQ0RJD/sGk+kAyLhN5xqHe2qxQxAUu2K1VujY3oXk=;
+	s=k20260515; t=1797447346;
+	bh=m6Q7JZpi4LaWTX96lRn/vhK47QhYZVN6oyXycidq/2Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E9GjkBqJSsQBJw5qrqDEMTTcw9GU8CbrFok5Jv66TDYROYXXb8SOVGPxj40J1veno
-	 xktkgxItJutNyx5qDrTDfcJun+0UsuEYuGuemNI0iueY57baDbA5fPl5FZV8NpQJP4
-	 EvOpozy4rUOrPCX2NprBQYBhgi2Tb53TXQajazjEzEZoziJJ7ECBeUpkm5JhTImhKo
-	 VNImKMvk0b59onnuByfjojnStbl2OywunbjygfD7sUEZakWXlDibQDk6I508mkDkWA
-	 LsScxfOORrQQru8/9ljbSGYQHLZ4BMJbR3wNpIe2otLh+YIVxVAsUzT6HKCu/tbacY
-	 P1HTpH7EMatiQ==
+	b=HnVepNvBfwEhBipNtIXgW/0362HCTYHu32HVJkGYsIT4hX68sp3fZ448NHs2xJuzX
+	 8EqeVpDhifSvLOQU7G8/WbJ+Rub7cqsessI+WgaMRmZe842FkPfBY/jZGK2hxmdH0G
+	 xHBX+2/xUoOZk2fhIb7WYky6ImkzvDn2NjZVfIbXwNPIG1SxOo6v+RYDOPBeJr7zoQ
+	 7y/5pUJyoAbCzAmcz6yfDnqLb9XLJUsgLnKSE3H2nV/2SEy8Lyo/Q6f3bxyhJ0dUSc
+	 t6RPt2q7pWNNVcg04gWN61gSiF3bEBUUbrTAYKQQR2n86zHB529OiYTAmSY5xIOOXN
+	 z6XmlLQjlmHQw==
 From: Oliver Upton <oupton@kernel.org>
 To: Marc Zyngier <maz@kernel.org>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
@@ -50,19 +50,24 @@ To: Marc Zyngier <maz@kernel.org>,
 	Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>,
-	Raghavendra Rao Ananta <rananta@google.com>,
-	Atish Patra <atish.patra@linux.dev>
+	Christoffer Dall <christoffer.dall@linaro.org>,
+	Jintack Lim <jintack.lim@linaro.org>,
+	Leonardo Bras <leo.bras@arm.com>,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Yanan Wang <wangyanan55@huawei.com>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>
 Cc: Oliver Upton <oupton@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	kvmarm@lists.linux.dev,
-	Atish Patra <atishp@meta.com>,
+	linux-kernel@vger.kernel.org,
+	Usama Arif <usama.arif@linux.dev>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v2] KVM: arm64: Skip deferred TLB invalidation for empty unmaps
-Date: Wed, 16 Dec 2026 10:55:32 -0800
-Message-ID: <179744729926.1095271.11925617373057608312.b4-ty@kernel.org>
+Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache on user fault
+Date: Wed, 16 Dec 2026 10:55:36 -0800
+Message-ID: <179744729921.1095271.10214711771392426474.b4-ty@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210-kvm-arm64-s2-empty-unmap-tlbi-v2-1-ff10d6b582f3@meta.com>
-References: <20261210-kvm-arm64-s2-empty-unmap-tlbi-v2-1-ff10d6b582f3@meta.com>
+In-Reply-To: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
+References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,20 +80,21 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 13:45:29 -0800, Atish Patra wrote:
-> Since commit 7657ea920c54 ("KVM: arm64: Use TLBI range-based instructions
-> for unmap"), kvm_pgtable_stage2_unmap() on CPUs with FEAT_TLBIRANGE and
-> stage-2 FWB defers the invalidation to one range TLBI after the walk.
-> But it gets issued even if the walk did not find a valid PTE.
-> Before that commit and CPUs without the above features doesn't issue
-> a TLBI if PTE is not cleared.
+On Thu, 03 Dec 2026 18:45:24 +0000, Lorenzo Stoakes (ARM) wrote:
+> The S2 user fault path tops up the MMU memcache (used for page table
+> pre-allocation as the point at which page tables are installed may not
+> allocate) except when:
+> 
+> * It's a permission fault AND
+> * dirty page logging is disabled AND
+> * pKVM is disabled
 > 
 > [...]
 
 Applied to next, thanks!
 
-[1/1] KVM: arm64: Skip deferred TLB invalidation for empty unmaps
-      https://git.kernel.org/kvmarm/kvmarm/c/33f28a6b28a7
+[1/1] KVM: arm64: Unconditionally top up the mmu memcache on user fault
+      https://git.kernel.org/kvmarm/kvmarm/c/26b03dc17fbf
 
 --
 Best,
