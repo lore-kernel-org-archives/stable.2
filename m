@@ -1,103 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.70
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797402734;
-	b=lNoC3J+nUI7TQjb7RHrzQFU7LuxwNs1kvnam+s+xWkf2km/PCJLvNy2DIHY92wwpC3TN
-	 1NepUWgm7Y/+diRisemCigWZgPGgr56mtDjoJPVQeIsxO+j1sndzddb4KbIFlm3u+Iiip
-	 E3c5avND8PAkzNgJt0+r1imhvuYvCzgsJuVJmgrzxF0+vUk4kH62WCS5yKfRmaEsSfmSO
-	 dPK636LdwmHyEgLAtvvs6DH+T+/QTeS87sz0Upu0XZyMBiJYgswfneq3/2jCt4duhxy6l
-	 A2rXk9cJbUK0riusT7xz75rZ3rYng3Dy+H2nTpikarb6bmj4llPDn8vpCCGYDlSlRJw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402734;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hzSCZAa9I7RQEKj70kuECCJa8q9GIRHjExh2hhM4JN0=;
-	b=hhhbJhJmbtxy/uGcha7lCnpuBi1KfH/OP6X6XvW12O6eP9omvAhFi9Ux5lGkCTbDPShT
-	 k668nLLv7ytAWFVQj0PSDyL5D9NnfNqoMr7uU+hb4YKAk5tvLYatNPW4RT388kVpCxk7F
-	 eN3QHjIDihN4OiR9kXjdpkiIB0SX6PRmi1K6nIj5xfGVR15M5hAUlvw8Lx6fCd6B+br0V
-	 OHb4Fj7VGoyzqtjqg4LuU54tE0+gKRos1+RymI3rCs67ttK4abzohSixCOJlEzSo6/bUq
-	 k8Hnw+waGIxygfYpC7b1gZ019kn63WjhL/dWvGhCgFvJNpahnbi9yaENeYCnsopAJcA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="g/X9O4WE";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.70
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010070.outbound.protection.outlook.com [52.101.201.70])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797402764;
+	b=0LPcCJFT1cns2zbGIIos+H50m5I0d0yCJvmavq7IYu+NKFPDLX3S7srykmdwR/VOcPei
+	 xQ+KNiUdBIfopA9rmyo8mZjxcWJLPjnSfuepsyS1iuyvGXLO6VWTs59uQUdzKJylW1gfU
+	 hcmNoMuDRIiRWtaAvQKfnuY1KWeJbDNV+8KtklPyzN+zBf8q1u0EV+DjCr8two5kU5Tsw
+	 5B+cXLjjNJaHyiKDm0MQv68cnVHdZ4e+rmhij3oToFfwXmcsa/EVNmetqNk6d5FIKINqB
+	 QjtyXUp9f8CXB9zM4ZubYFb5sYsUfCy+JYG6GtIi4H9jxoVW4f+pLvxI1u9pR4a2DLQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797402764;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=JrUntNEKgbAHzDKFhiUpQz8acx77mWHs+wwSmT6Ie4k=;
+	b=DMW4w+hzG6bk/Jyuf0glFT60QyKUaqTuand6mh4twDVq2UERaU3hEy6/r2fAFFRRL+F0
+	 uEy8MJ+3DXO3cShk2yDg9Q2jmt51stAyt+gF0jsFp/heL9cBlcxngJBGEORiIUJtt8avi
+	 ffXgK3AJtrM3iS+CFMYiazr4KpWMAJRQh1UVKBg81NloYem5ExgbmQM7Rt1ePPPB/Q4O8
+	 nTdEzRT9blNR+fhHvUyX5z3xuwFdDyxzEN+y7kEOgu4W2msZrg/ainrJEGspvqokWSUD2
+	 j5T0H9fZGBQyjvvZoITsuHtvO8eH0k/Uj0bagLovViYyJ5nYEgAE0vazJRb73JRDqlA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZnnCxdqT;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EEC4606A31D;
-	Wed, 16 Dec 2026 06:32:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EEC4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D89DB606A31D;
+	Wed, 16 Dec 2026 06:32:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D89DB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=g/X9O4WE
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=b6GqisxG4x4xF0CzNOnCULF6J25Vnvu0j2bcWUHo4ZyO67O/Gw9Z9xHcnpThKoRlQ8o8O5m8FN3EnxaHVgv8O2Ldc4IwB92iQFcfJHhe7OnFCF5AdTsbVfoy1lxC44CeOVLrti4DBAi9yvNtjpOEpTIY8J061pgiraHU/tw1FUa413D5XQyplYSP843Bf68atdFZrFRA1qPbeU2vlyYPJgr+O5heZ+nMdTpcgC5s22NiBWau17+H4CrFaakhfzIfYm/6dLmJ51uoNmljD6e2Y90vlaWfN87z6Ru6n7MdIm25mmPCo5N4312tOS6aV1R4GC3abChs7ykDBiitUp2FZg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hzSCZAa9I7RQEKj70kuECCJa8q9GIRHjExh2hhM4JN0=;
- b=kCkpDzlWsCH///ixWfKQisr7rm+KK0ENXX52C6n/FdV5GJ/SF11kYiHgC3D1nk3m8Oo/IE81CuuTGvf8YRtrKUqzIKBgsfpAi8NQlDAYL1Tc85yytLIxwcKF5fz9i4x3SQAZ4xQNesd1w1zCzB5gAqhcwd2wtMIT2kSZ5o4Mk977kSno2B9DAvK/5XcADeRcWTKDA0+/hkHUNx3iGngyw8kqBxM5ofjCNbST7nNqhsQoZVcA9bzHf3fOGqqeaDmG3T+txqlqGSEG+uPs4r1zQFfAxt84LzeB6pFg1c78G7TPxseb+jEVCq7FJdx2KuZ27Goi8JeSVkPjg3eIZyLJnw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hzSCZAa9I7RQEKj70kuECCJa8q9GIRHjExh2hhM4JN0=;
- b=g/X9O4WEuHs0zITCQojtCRx3NNNle/o4oY4RydJJrwJklTKTCfrfQNbjgD0erYuW4g5VWoK1ICvvNpRvY9LmMvZmSIlXYvWZX1EC2Y+HWyDRhyqGQ5fq2BEGRsFKXNDDoDaVt2nhfwI5YOSv/31cMuhHva7cTcLk3fqMa7Ibq8wgkzBrx3EZQyFEu4g1w9VzF9Yig0f3pnyi+d7qnRiYNJfACAeUvtWDIDD4w9U92pGRy1udLIAHvpeseQsIuvIONwJC2wchTcKilUB1pBWLgBwYEOrdCGz4S20sNaw02ZL70jzrOZaSDCOUrKzhS78nsrVgps8dikNgdcA0sfnm9A==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
- by DS6PR12MB613404.namprd12.prod.outlook.com (2603:10b6:8:4f6::24) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 06:32:09 +0000
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 06:32:09 +0000
-From: Mikko Perttunen <mperttunen@nvidia.com>
-To: Thierry Reding <thierry.reding@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Jonathan Hunter <jonathanh@nvidia.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Christian =?UTF-8?B?S8O2bmln?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, linux-media@vger.kernel.org
-Cc: Thierry Reding <treding@nvidia.com>,
- Simona Vetter <simona.vetter@ffwll.ch>, dri-devel@lists.freedesktop.org,
- linux-tegra@vger.kernel.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, stable@vger.kernel.org,
- Artur Kowalski <arturkow2000@gmail.com>,
- Artur Kowalski <arturkow2000@gmail.com>
-Subject: Re: [PATCH] drm/tegra: gem: Fix mmap of arbitrary physical memory
-Date: Wed, 16 Dec 2026 15:32:05 +0900
-Message-ID: <Eo7puitFSwGNra8ShXie0A@nvidia.com>
-In-Reply-To: <20261128-tegra-drm-sec-fix-v1-1-81b9ef6d3185@gmail.com>
-References: <20261128-tegra-drm-sec-fix-v1-1-81b9ef6d3185@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-ClientProxiedBy: TY6P286CA0014.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:3b8::12) To SJ2PR12MB9161.namprd12.prod.outlook.com
- (2603:10b6:a03:566::20)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=ZnnCxdqT
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20HnO2335126;
+	Wed, 16 Dec 2026 06:32:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=JrUntNEKgbAHzDKFhiUpQz8acx77mWHs+wwSmT6Ie
+	4k=; b=ZnnCxdqTl07mJhna18HWg0HommBbtCloRGFrdQxqnuowB+29Opd7JjEsp
+	U5IIeJNBTAVgibqYchPHDqKLetJBlE/0mPJ54By64cIUQlvcazsENyJyTSKYedzE
+	swdd+9JgkiseRnJWzp/j9ZudR6TkoIIND7RVYRX6Wwfn1hFpEoSnCC59H8AqVjbB
+	alms5GOeG95YkN3a54hf8QW2q6kKIv9vX9lqLr8hXUvnrEu4huO2L/EF7RgLe80Z
+	6V6hG2R+/AkD/Zm1b3Gulf0PuEc0rgBxWvVta0qDMzBt0Arsj4hXOOg6AxC7y5rM
+	0WVeffBQe4cG1mCqOILnS95qrgFMg==
+Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwceyb-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 06:32:41 +0000 (GMT)
+Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1nHXG3384170;
+	Wed, 16 Dec 2026 06:32:40 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk725ugsu-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 06:32:40 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG6WeOt1901374
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 06:32:40 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 162CE58062;
+	Wed, 16 Dec 2026 06:32:40 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id CAA785805C;
+	Wed, 16 Dec 2026 06:32:37 +0000 (GMT)
+Received: from mahanta-jambigi.bl1-in.ibm.com (unknown [9.123.8.4])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 06:32:37 +0000 (GMT)
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org, Mahanta Jambigi <mjambigi@linux.ibm.com>,
+        stable@vger.kernel.org
+Subject: [PATCH rdma-rc] RDMA/counter: fix a double unbind of a QP counter
+Date: Wed, 16 Dec 2026 12:02:37 +0530
+Message-ID: <20261216063236.83899-2-mjambigi@linux.ibm.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,182 +90,139 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|DS6PR12MB613404:EE_
-X-MS-Office365-Filtering-Correlation-Id: c3732bcc-4516-47f1-1a16-08df5b3e4fb1
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|1800799024|7416014|366016|376014|23010399003|56012099006|11063799006|6133799003|3023799007|921020|22082099003|18002099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261028144727099003|261009223027099003|261102123227099003|261102130727099003|10067099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	unRAx1EVQPZ5/BpvjAW/Ny3UDA34y0V76dXPCx8c/r9I912IUAdxYfmPODQctDMYbRq0iVICuUBiHd+QdOrGb/BOC2vewP0ryHnnfDMgzSfB/6MRAU5mZziKxdSs2YW8cC3RejXVpsvjL51Rg/FrKAP4o2I+J+bJUh6JFOniPWAzmaTk3ZO3R68DI2VnI7otIrH8KiMF813lP48S7D3jSmmdE8g4nKKfJeZVrOoidZrpctP5QKbkIeHT1leUByEW52VoHtnEhYqSD2S3F1+oBt6vYy8Ddtvvd2DlJRTaXbt74WowPz6Z8jb73Yh9tkNVggYE4XNls2U28Z/ds1xtkLPS/P6/ndWxe0WvW/Aw+/nrP/dwmbcBwYLYRTG20HHQoYrNe50C5shNB6B2d2tg6PTEvMzPHn8Ee4XnxWly+MdT/0gpF5TCPJZToL5CTe7OXuvatmmePByp59KrzKpZjsP/iD8BVr62RX3A06HjJgT+jUjVDc5zfcuamQbmoQvkjOcZoecA+ZJDQG4l86cs2Ei3Byy3nAmi+z8mG7H/BBszzizK3aPWWj0aTQaMxwwDBooApTVhGETpkjvlI+Jbj36czd9Jnq3/+8fJKY7CtGSTVqakrC/06WOH+Qm6hkUIVz+0t8WgPbUQuZlm27w9o6+sF7kA3zIUnghOMYm9merpKkaEL2XAbKVxWA8VOwEOYOj22fptzcWWO7y+c6omSw==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(7416014)(366016)(376014)(23010399003)(56012099006)(11063799006)(6133799003)(3023799007)(921020)(22082099003)(18002099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261028144727099003)(261009223027099003)(261102123227099003)(261102130727099003)(10067099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZjJ5K21xbFdNaFVNUVNFeG1peGJWM2duUW83V3ZXOUVJalZVaFhPZnB1Q0dw?=
- =?utf-8?B?dm1OaG91R2t6TWRPWCtmZno1MHBjZTVQTkI2U0ZBNFJLZm81OHpGaE9GL1hT?=
- =?utf-8?B?Q0hLT04wNUdSbVhlbFl4NXpERlduZVVSa1NOa1IzS3IyZmxSbFhFN2dlRndS?=
- =?utf-8?B?dVBSL1VBZTJUbzE2QjM3WjVKOTJHVGpoSmdZUXBQL1EzV25XZEh0MTVCU1E0?=
- =?utf-8?B?VktzcTAzNERUUDVEOFdTVWhKU2VqcFJmcms1bkRITWcrL3pyV01DdzNhaFhP?=
- =?utf-8?B?WkZsclVZUlpkMGtBemxtTWg2bFJFTDNEbEx6ZHprZk1hZzFTeTArdGdndlE1?=
- =?utf-8?B?RE5acEFja0dqTktBcENjcEtIcDBNRXI0elpHYjZjV1N6TDJlZkRISFlLd2t5?=
- =?utf-8?B?YVVwUExxb0tRNnR5eHlJR2lIbGJNWkdia3cwRHlqZklDZkJQYkJES1dmbkNC?=
- =?utf-8?B?RVpnN1hmQ2l0RW9HWisyTjlDY2lGQXlFQktwL1R4NlNtL0swTklXaldsNWVL?=
- =?utf-8?B?VGZQSFRQMWNXcm9EajhLRGxKUy9mL3FWc05sTFJBZ1pFc1JOUEVkSVE0K21s?=
- =?utf-8?B?ZTgrOWt2OGZsVThBVG01Nzd0cWl5SzdoUkY5WVNzNlFGcWdMajBTbmNTcFZO?=
- =?utf-8?B?WnNiMk1xRGJQRVREY2JPWHE4anFQemduUzlycnprUnlZRDc2VFhOL3BuQUJE?=
- =?utf-8?B?ZXZKc1NSNEpiVWY4ZEp1eDFzSEk4aHc5VlFsZlQ3bFpmL1J3eExZK1Q4djlP?=
- =?utf-8?B?NXJPenhPWmM0Um9RMnVvMGMxVWJZVFNjcG1KZURaRTE0aWY4a01pWFZteGxv?=
- =?utf-8?B?cjlXSi83MjJRUzBJSW1EU3JPTGJ0OHZjQXRtWGRNMFdwaUxSdHU4Z0xBaW9t?=
- =?utf-8?B?K1N0TmZsNUk1eDZndFpvUlpLdEdiZU5FTTRoZlNwWjhmKzI4Z05OdWtoQzI4?=
- =?utf-8?B?Y09SMExXZHNnWW9nWVcxdkRRM0c3QmNHUHg5Q0FFKzRDTmp5TU9UMlppVlFI?=
- =?utf-8?B?T1ZNMCtoTysvcWRVOXJBSnRhZkJvbGNSUFBjbU9adWVTRTEwZlBNZkkrWmpS?=
- =?utf-8?B?bytuT3ZkWnc4YnlRenhESWFFaHMveEVHWHdQUDZ1YXdpdjV6UlIxdVdZbVJo?=
- =?utf-8?B?T3lHd0NYbDVEN1ZHMkJKeWo0ZTdrMk1RMjV6WW1WWUp4OEplejJNWG5qV2JB?=
- =?utf-8?B?UTBxOFRWbnFnQmtpRWtiSU52TS9uN1RkTlQyR24zVlR1M1RQOHlxWmpkTEJ3?=
- =?utf-8?B?aFdLZFZFQXlxNVJLV2VZNDdoN3diTnVVR1RONGluTzArSlZiMElYVUd0bXAx?=
- =?utf-8?B?ZDQvNHBGS2FzWFhIdUJlWXFNMEJ1bXh3UWQ3akxva0pVTVdSL01LK3hoRUkx?=
- =?utf-8?B?Y0djYWNxMGsxdnU1TVFNZGFNNDRNZ2hidW53S3hJVjliVGRheDBJbHRoaVR1?=
- =?utf-8?B?VzZlNE5PM3VlaEYxMjRDeUFlSUpYNk1BL2l6T1MrejVpWTlzSFdqNVZJTFdW?=
- =?utf-8?B?TWZSdGpOTWtxcGQrODhuRmRhMkYwcTNEWVA0QnFzMWtabk5Zc0EyZjFTTk0v?=
- =?utf-8?B?ZkllS3lxRE1tYk12N3NGNTJDV2txcUQ0MDRFcFJ5aGl3K0hiOXZHc1RUMHp1?=
- =?utf-8?B?VkJFR2ZJTElHb1RaN2Q0Zi9VbWg1b2pabWRiUHNqU2JIRWRXd01VTjUxVFpF?=
- =?utf-8?B?a09DbDBNSkFheTZWL25keWFNcUNlb3Y3WFRHN2U0b0w1K1Z5ZS9jZTFlakxa?=
- =?utf-8?B?bDRNcTgzelc2akJOVHMxZlVZWUpsN2xud1F1RlhkNEhBWXhRa2pYVTRDWmVz?=
- =?utf-8?B?bGkxYnhRWTRFdDdYWks3SHhvWWhpSkd5UDhjVnlWQ3NmdlJpUHRxRW5JOHZx?=
- =?utf-8?B?ZzNmeFc2SitJWC9QL1FGMHlrMEc2UUMrM0FTQThlYm5jNkdwYTNJRktxRGdm?=
- =?utf-8?B?dDNnVG9Rd1RyelRzditQVlZLeTRWd1VJUWVzWXJnWW9sb2pTb3ZwbkVSa3RZ?=
- =?utf-8?B?NExnZElEQ2dDbk5IM25YUDJZb1FNbFplVDAyWE96TTVXRE1Oc1VqSHFqcXlh?=
- =?utf-8?B?Tjg0dDN0K2NwSXhhQUE4TU5mdDRUMVltU0xINmwreHFvMEk2blk2b3ZJWUxH?=
- =?utf-8?B?OTdnQ0x4bHRXU2hNVlJYWGhqa2M1TFRrN3lMQlZjZ3BKbjJTUGZJby9ZbVF6?=
- =?utf-8?B?SWQ5djBaMnU5WkgvZ1NuRHpGbjhRNEJQYTJWaVlZejk0WncyMWVTQnFFSTlk?=
- =?utf-8?B?akg5SDhIbnZmR3hXU29iRUZXSzVMYU85clgxMUNtaWdBRGc5SktISk4zZmND?=
- =?utf-8?B?dFZPSUxXZjdKc0FsYWphcktFTkRiSWtCb2RtYmFpZEZDbEFwY1U1eEY2YVha?=
- =?utf-8?Q?9vhEZIza14qMRF0tbwGOldI8Q0lIDvhIB5KKKpCjgGrTy?=
-X-MS-Exchange-AntiSpam-MessageData-1: +tBjJtTiS68+OQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c3732bcc-4516-47f1-1a16-08df5b3e4fb1
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 06:32:09.5518
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: kFe+7NEW/syaU9ECnmBzGk9m9Ke+AWQmLeN1KbMjFCr+pTLyXRIsOFs5iyAroM8p+W1J4Bd1FdRfJtUxElOC+w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB613404
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b223089 cx=c_pps
+ a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=rIaC9Y5bdmYudQhY2XYA:9
+X-Proofpoint-ORIG-GUID: 5OZNZ3ypjm1vwi12sMVemQdcfAyo_lVw
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyNSBTYWx0ZWRfX5qtRMPRW/PdC
+ 5vA6RVlOggIMno1LBtfTe84pI2NkTndNaXCuRR/OwyIK0mAJQkxGXE0qezFk3sfQ4vre5fAWMAw
+ hhsGNWyC4+wctqh11tk4B6tgxGLBSEs=
+X-Proofpoint-GUID: 5OZNZ3ypjm1vwi12sMVemQdcfAyo_lVw
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyNSBTYWx0ZWRfX64WYNDaE0a8w
+ 2A3uf8/Zst8hHLCsH5BKOgllHk/q6z2E2xnp+P3ouOsZyBTVYHURErcFTCD2wwqUKYEyEOx2C3s
+ yMzxyW9rJZaD8PP7UVciKXOeg0V1K/IBrFoHdSKK5XDchZrSBKtNYf0LOReEUjNeg10RlnhRDph
+ VRRpfEGFdkEk7Lw5f+SW/3Ii3QMeZDERatoUeOVXBMoNFAI78+DK/Y6FaaC5H47rNd7UaX7whuf
+ jp5NeKay0GUF75QijpLmnryPowDWjD9Zdkj6/ca+eSo/1EYSPI+XKhvzo6K8IlanIZj1XUh2qnl
+ StFCTks7jF06L3QggiqcYaBTOTq/wPALF7q4+h4WujFa1ooWCnwBgU64+EC4eeQLJunWCs1wjo0
+ INu3uevD4N3cTOOTLJ1nebKlQsWpZjVn3JuUu+l7vm6EcTr4q4QTAXhC9kmBd+qzIcYej9Ev9b8
+ cxlepsMpqfwKqKVaJyw==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160025
 
-On Sunday, November 29, 2026 5:48=E2=80=AFAM Artur Kowalski wrote:
-> __tegra_gem_mmap() has no handling for imported dma-bufs: this driver own=
-s
-> no pages array and no CPU mapping of it (bo->pages and bo->vaddr are
-> NULL), and on a platform where the Tegra DRM device is not behind a
-> driver-managed IOMMU domain, bo->iova is left at 0.
+Two STAT_DEL requests for the same QP can both pass the qp->counter
+check in rdma_counter_unbind_qpn() before either clears it. Both then
+run the driver unbind and drop the binding reference, so the first
+request frees the counter and the second put hits the freed memory. The
+loser can also re-read qp->counter as NULL in __rdma_counter_unbind_qp()
+and dereference it.
 
-Please first describe the concrete problem that we have and then how we=20
-fix it. Further exposition can be in subsequent paragraphs.=20
+Look the counter up by id, compare it to qp->counter instead of
+dereferencing qp->counter, and revalidate the binding under
+counter->lock before running the driver unbind. Only the request that
+still owns the binding drops the reference.
 
->=20
-> Such a buffer falls into the !bo->pages branch and is passed to
-> dma_mmap_wc() with a NULL CPU address and iova 0. On a no-IOMMU
-> configuration
+Found by code inspection; confirmed with two concurrent STAT_DEL
+requests on mlx5, which trigger a refcount_t underflow in
+rdma_counter_unbind_qp(). With the change the losing request gets
+-EINVAL and the counter is freed once.
 
-gem->dev->dev points to the DRM virtual device, so in fact this is=20
-unrelated to IOMMU.
+Fixes: 1bd8e0a9d0fd ("RDMA/counter: Allow manual mode configuration support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
+---
+ drivers/infiniband/core/counters.c | 34 ++++++++++++++++++++++++------
+ 1 file changed, 28 insertions(+), 6 deletions(-)
 
-> this maps physical address 0, and the following gem->size
-> bytes of unrelated physical memory, into the calling process. The
-> mapping is created writable, so a local user able to open the Tegra
-> render node and import a dma-buf (for example one exported from
-> /dev/video* by tegra-vde) can read and corrupt arbitrary physical
-> memory. On Tegra20 RAM starts at 0x0, so kernel memory is easily
-> accessible using moderately large buffers.
->=20
-> drm_gem_is_imported() must not be used to detect the import here: it
-
-I'd say "cannot be used" -- but maybe this isn't needed at all, see=20
-below.
-
-> tests gem->import_attach, which this driver only sets when the buffer is
-> mapped into a driver-managed IOMMU domain, so it is false for imports on
-> no-IOMMU platforms -- exactly the vulnerable case. Test the
-> driver-private bo->dma_buf instead, which is set for every import.
->=20
-> Cc: stable@vger.kernel.org
-> Fixes: 49f821919bb9 ("drm/tegra: gem: Remove premature import restriction=
-s")
-> Signed-off-by: Artur Kowalski <arturkow2000@gmail.com>
-> ---
-> I've seen drivers handling this case by forwarding mmap call to the
-> exporter, but its non-trivial so I'm leaving it out of security patch.
->=20
-> Patch has been made with help of AI, hence, per security-bugs.rst I send
-> it as public. I have working reproducers.
-> ---
->  drivers/gpu/drm/tegra/gem.c | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
->=20
-> diff --git a/drivers/gpu/drm/tegra/gem.c b/drivers/gpu/drm/tegra/gem.c
-> index f76af733ea79..3ed9e8918e57 100644
-> --- a/drivers/gpu/drm/tegra/gem.c
-> +++ b/drivers/gpu/drm/tegra/gem.c
-> @@ -581,6 +581,19 @@ int __tegra_gem_mmap(struct drm_gem_object *gem, str=
-uct vm_area_struct *vma)
->  {
->  	struct tegra_bo *bo =3D to_tegra_bo(gem);
-> =20
-> +	/*
-> +	 * Reject mmap of imported buffers. Don't use drm_gem_is_imported, it
-> +	 * always returns false on platforms without IOMMU (e.g. Tegra20).
-> +	 * Without this check such a request reaches dma_mmap_wc() below
-> +	 * with a NULL CPU address and bo->iova, which is 0 on platforms withou=
-t
-> +	 * a Tegra IOMMU domain, mapping unrelated physical memory into user
-> +	 * space.
-> +	 */
-
-The full story isn't needed here, a reader in doubt can check the git=20
-history.=20
-
-> +	if (bo->dma_buf) {
-> +		drm_gem_vm_close(vma);
-> +		return -EINVAL;
-> +	}
-
-I think a more robust way to fix this would be to change the if=20
-conditions to check for the data that is relevant to that path, like=20
-e.g. tegra_bo_free does:
-
-	if (bo->vaddr) {
-		// ...
-	} else if (bo->pages) {
-		// ...
-	} else {
-		return -EINVAL;
-	}
-
-We can then in the future extend that with the proper imported buffer=20
-mmap path.
-
-Thank you for the patch!
-Mikko
-
-> +
->  	if (!bo->pages) {
->  		unsigned long vm_pgoff =3D vma->vm_pgoff;
->  		int err;
->=20
-> ---
-> base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-> change-id: 20261128-tegra-drm-sec-fix-3598acf641bd
->=20
-> Best regards,
-> -- =20
-> Artur Kowalski <arturkow2000@gmail.com>
->=20
->=20
-
-
-
+diff --git a/drivers/infiniband/core/counters.c b/drivers/infiniband/core/counters.c
+index a2c85840c501..aa4a949a5a13 100644
+--- a/drivers/infiniband/core/counters.c
++++ b/drivers/infiniband/core/counters.c
+@@ -254,16 +254,27 @@ static bool auto_mode_match(struct ib_qp *qp, struct rdma_counter *counter,
+ 	return match;
+ }
+ 
+-static int __rdma_counter_unbind_qp(struct ib_qp *qp, u32 port)
++static int __rdma_counter_unbind_qp(struct ib_qp *qp,
++				    struct rdma_counter *counter, u32 port)
+ {
+-	struct rdma_counter *counter = qp->counter;
+ 	int ret;
+ 
+ 	if (!qp->device->ops.counter_unbind_qp)
+ 		return -EOPNOTSUPP;
+ 
+ 	mutex_lock(&counter->lock);
++	/*
++	 * Concurrent unbind requests can both observe the binding before
++	 * either clears it. Only the request that still owns it may run
++	 * the driver unbind and drop the reference.
++	 */
++	if (qp->counter != counter) {
++		ret = -EINVAL;
++		goto out;
++	}
++
+ 	ret = qp->device->ops.counter_unbind_qp(qp, port);
++out:
+ 	mutex_unlock(&counter->lock);
+ 
+ 	return ret;
+@@ -384,7 +395,7 @@ int rdma_counter_unbind_qp(struct ib_qp *qp, u32 port, bool force)
+ 	if (!counter)
+ 		return -EINVAL;
+ 
+-	ret = __rdma_counter_unbind_qp(qp, port);
++	ret = __rdma_counter_unbind_qp(qp, counter, port);
+ 	if (ret && !force)
+ 		return ret;
+ 
+@@ -601,6 +612,7 @@ int rdma_counter_unbind_qpn(struct ib_device *dev, u32 port,
+ 			    u32 qp_num, u32 counter_id)
+ {
+ 	struct rdma_port_counter *port_counter;
++	struct rdma_counter *counter;
+ 	struct ib_qp *qp;
+ 	int ret;
+ 
+@@ -616,15 +628,25 @@ int rdma_counter_unbind_qpn(struct ib_device *dev, u32 port,
+ 		goto out;
+ 	}
+ 
++	counter = rdma_get_counter_by_id(dev, counter_id);
++	if (!counter) {
++		ret = -EINVAL;
++		goto out;
++	}
++
+ 	port_counter = &dev->port_data[port].port_counter;
+-	if (!qp->counter || qp->counter->id != counter_id ||
++	if (qp->counter != counter ||
+ 	    port_counter->mode.mode != RDMA_COUNTER_MODE_MANUAL) {
+ 		ret = -EINVAL;
+-		goto out;
++		goto out_counter;
+ 	}
+ 
+-	ret = rdma_counter_unbind_qp(qp, port, false);
++	ret = __rdma_counter_unbind_qp(qp, counter, port);
++	if (!ret)
++		kref_put(&counter->kref, counter_release);
+ 
++out_counter:
++	kref_put(&counter->kref, counter_release);
+ out:
+ 	rdma_restrack_put(&qp->res);
+ 	return ret;
+-- 
+2.50.1 (Apple Git-155)
 
