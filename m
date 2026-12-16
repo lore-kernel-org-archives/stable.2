@@ -1,100 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399470;
-	b=Uu97ZxAryXHh9cm4FvBKdprpnkWZvhYrvjxrJq5jYh127nShOW5iFjcNBakr6wAWmUHp
-	 bNoGMpJzwt0mwOrTT1OmCw4kwXqC1zLEXoKDojl25vHA6a/rgGEflS5qQD+n7zrc/neKY
-	 AAmHzL5H6Giz6NBrWgk2iUCuGswYbxueypBlY3M2v7TUxMeVsdYO1D/UD3xVXReI1g41B
-	 AxiteKrzjMQ8dIWKPcc05LfVllVc1BWq5nUyZg1UMvc9qbLRruz9++eGYIJSh19nF/D8i
-	 2DwUybWxPffqpSX8UDKezqtL5HVuX3ic42O62YxDiOB73fthsE+3OB5ma9NJVqsZ7dw==
+	t=1797399883;
+	b=vj/pelLkpQI0+yFtYXcQT4FIO9prBpv6olt0Me6wmflCNz6bozj3HI8XC52jPFwAHdy0
+	 XDoOtfUislj0dHFlRZEA0Ed6Gwzk/vTDOM8N4sT0PbI9veKdOxOpUqHQMzJQKTBytEaIa
+	 5QlXXv1TWciyJ9AmRISypdTuKpX18wgarWct7zu82vzE1mPny5MRpiDu5wIpX0yf2BYvY
+	 heTXUI1PUKV0mg99dQUiRg/76jzw8La01gvWIBoj2zQ6KNrHpfBgVAdZZtAwRfYq2W4zs
+	 aeNTXzTN2dZUdJyufTM/DtoCYkvHW21qDMav4zzYpSgjanWU3YKDahx3PUd8g4d6w8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399470;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gbR+ujrKmWrm70X8Re3SnnS8S/tvRvAtur2j/qOvxNw=;
-	b=GMPUwTeCsUw5VblEaB2v21Ah1kNmVtrugdN6r4Vh+Q+3SfQFbXAS5YT4Un2omkaKE/9+
-	 SmTu2Bx3jGQWqs7VTl7/TQZiXgfPZxz4WI8IEy6SZa4uJDiRrVKpGNvLqo2takPvZHye5
-	 lA4H6tDT07AjbBrblVmB8h8Bn7eyZ3JycbFu5hqTCDf540nyWddrJOtTk4MPhYRZHFdTt
-	 6r29WUbU9+2Wzzz68Vw5AZCT9y62HkqMLhttAg2gJxAyIKsmRUfprdYR/sN0SloSEvkaE
-	 6HHPv4uMofBq4M+T6bJwhTgqoxCAiSZHem78mzN9SDFtF4bTCJNR93RqA72vZwaKR2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399883;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ccLY4OCRVxV29cllwJ5TczUakvX1DVhkvFT8gliFfb4=;
+	b=omxRyTIy8CeFF8TUMkx4Xn9pI5xp8SM341LQxu5Q/+/MoH1Tx0B6rl6tS+N7YOad0t7A
+	 hjVF+bdR7UT24wPgSdol9fOLeOnz40+rTUVBVa/Gkc3iTIlteHs5umiv9coQLGuMclP0C
+	 atpHByC75xIjWMSxihnehsEJVvsUqNQH1CmmxxMfbUYLarVppyZTwnqpjXAqIE3EgsjxY
+	 VfkpyqCQkbYZyAxRx/tsxQgla5wEqwwn51ybQUF1/mFhV7YJZEJP0pY81FtjQfPBRP1fO
+	 G8NIVVPi7PgE99L8Ml5tV90nHDg4xlwxovx1Nv4wb5xEBRHq0jJ0YsxbPHaXXYAG+zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PdkqARCx;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qj37G1ki;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDCF1606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 05:37:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDCF1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DA860A261F
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 05:44:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98DA860A261F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PdkqARCx
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1d4b727daso922175a12.1
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 21:37:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qj37G1ki
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797399469; x=1798004269; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gbR+ujrKmWrm70X8Re3SnnS8S/tvRvAtur2j/qOvxNw=;
-        b=PdkqARCxAbx9mfQicf58stMNGosTDchpMdi6LZUGCLqXEQVJgXPItIoKV9PSOnI/T1
-         BGtt1mJo9iclbNF9OfE3fX2HHBV+zufsCqW4E7HQYK1nvLgNcV+D4SzC82P2hh7jGkfk
-         LDjokBlnsSqXzXRxxARj97NWXljoOKble69Ln6YnxIlyo8cQSXPiBbCtgf5/X7evwRh1
-         ZciwsyzX0kUqgk4Uu02aX8V/EI6v36Y2WKk6gjdfBP77RKtxFAHcJmQnmyUOrbR8P6Dk
-         Qb6gNtAGi6YipNpAeqg9cAzFBtO+yGJuRaFVIFHcZwqmG9lxo47NhoELvOek/Q/RWt7J
-         NhSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797399469; x=1798004269;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=gbR+ujrKmWrm70X8Re3SnnS8S/tvRvAtur2j/qOvxNw=;
-        b=OAxWQZvD7V0sqHrofsnzoVBouFqH966Hku5XdEIZUhRkNopq+dtxT71Cq/hC0zv1CM
-         jio2MGHPXw75JAgKfyqGWpq04Wr5562ntRNxUHeeBiwBDfYDuvPn5SouBlKG1pzSMrVt
-         wcSyVr/j/2xK0m1y+nRxRvbgPGubrdIkYDEpi103qwj44CsHrRnNiYrLxg4XuxPcFK/8
-         7VpSfOpEMr3piq+BMN4b68xlPKX2VWIGJuAAIQTJOS378gc6s0XwfghEBBYtCPzOX3Bs
-         aPwO4lqSNNO9hNmyBTYBhuYZRJQHET03OPEv/LRk5Fqn1a5ENAXuPNPai+3V3E6I9Naz
-         NnNg==
-X-Forwarded-Encrypted: i=1; AL+hErFQRnVA6KVS/FHPyx4F0kHxRWGtfZ1p9GPLrLs/dVORDbnSdR4xpS/DN2NDnd5hKHqTlZUjlDE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGOJRqRb/dwh3OM8I3FQwEyoT+TOhoKXBU0JUFDRMZnvEy0Yf0a
-	+xaV+E7+Q13En6jn87csDWkQJKIEi4eE4ZhgM9xX4P/7Ld2Vzx14GrbX
-X-Gm-Gg: AZFdTZdqXRiVfXQA5tP27fmvJ8TEL9OLmwrGZEhrf5wq0mxS8d+HplkUYeiMEE2mZ38
-	7gRp71ls9TjPBVrrmQuBFghJeEOo2I3qsN8a15TPvdKROhIgj3OMYVoLcYWjy2omNlLJaI55YrR
-	YhqLzNibaxvHI4O44A7sXA86rAxtnwA9HsvNHATW/ezYWBhOd3ZuMRdkkw1z8cdRas8MO/Onsca
-	KTcbpsx0+Wia6BfRGAdY4DHDMiez5Yns2D6Ca+eFLhtR5vPLvrpcStpJB+xgYxQphoKNEyy+shy
-	eg5r68svL98LMh2s+e9SpLko3pssvFP76ZdN/CSX9vridecfBi/OOzwBKZUzfpG1czWo8YO4VRd
-	1jxPfLQbYtxs98WyqryGCwvX+OL9O5pJnWmtfDvBQ1ogVE1/VPRwRFxFsdgpTa3xgmrN6wbL2Cf
-	xF8LstuywIixQS7ln1yGUazARaG+SP15Gjv/cFuh8A/qypVV0A9TQmm56YK01bMDKD0nxbduDpd
-	ehypM0i94B5GzqU54rJ8EFNZUMZOP3MZUbBuhLmcY7FBXFq+WrbUodcyV6zlt/DcSN01teoCZdf
-	SC+KUBQqO6AWjX5StCIcRo1mmymWTXURe+2k4+xyqnN07n53nvXp6hRKwP83hr/+RfhUqYTbbaj
-	v
-X-Received: by 2002:a05:6300:48:b0:423:d4eb:e777 with SMTP id adf61e73a8af0-4285f3b6253mr797208637.19.1797399469039;
-        Tue, 15 Dec 2026 21:37:49 -0800 (PST)
-Received: from pve-server.rlab ([49.205.216.49])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8eb3dsm1225424a12.27.2026.12.15.21.37.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 21:37:48 -0800 (PST)
-From: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-To: linuxppc-dev@lists.ozlabs.org
-Cc: Muchun Song <muchun.song@linux.dev>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Christophe Leroy <chleroy@kernel.org>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Ritesh Harjani <ritesh.list@gmail.com>,
-	Donet Tom <donettom@linux.ibm.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Aneesh Kumar K . V" <aneesh.kumar@linux.ibm.com>,
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797399882; x=1828935882;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=ccLY4OCRVxV29cllwJ5TczUakvX1DVhkvFT8gliFfb4=;
+  b=Qj37G1ki+j6Humou52tTn6C/P8+p8d/OabbqZQSD0AuGcWRwMfq1Ky1w
+   8Ijm97mmSTRDm+nexQk3vHSJ8jnRMfg/0jpIGM5tYGhrYx02QrWdIdSbG
+   nfY58zAOCB7/15sc0aC4JOqISMZeQqv7MmOCyu5qlxbcuiCYgBArYfoph
+   eh8RgQ7p3/0919VF9VRSSNwfL9Zvam5Duvs0H/qRLgoT+EKH+dEo8/og3
+   6djCk7geg+mCJ4sL5mKtstNDwbAAhFpx62PuVbZJZBfJJJdOkpagWJmNv
+   1E6TMiiM8hSgE7634e5g6blksRP7fBNeuTjWQGpEnU430GO1xTLNQpnoB
+   A==;
+X-CSE-ConnectionGUID: ImMikjIETKyE37EA8a2dTQ==
+X-CSE-MsgGUID: IUuDjheaSCuPV1Hel0Z4ag==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6354599"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6354599"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 21:44:37 -0800
+X-CSE-ConnectionGUID: ocUQ02PMRg2fVlZi3uE4Og==
+X-CSE-MsgGUID: qLf0xxp5SDibm/In+NhWNw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="17339237"
+Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 21:44:37 -0800
+From: Matthew Brost <matthew.brost@intel.com>
+To: intel-xe@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Cc: =?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Matthew Auld <matthew.auld@intel.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2] powerpc/mm/radix: map only the requested vmemmap range with base pages
-Date: Wed, 16 Dec 2026 11:07:38 +0530
-Message-Id: <5d534d2b735518722e336f2129ba6b0b5412cb6c.1797398758.git.ritesh.list@gmail.com>
-X-Mailer: git-send-email 2.39.5
+Subject: [PATCH v9 20/29] drm/xe: Don't DMA map tt pages after device unplug
+Date: Tue, 15 Dec 2026 21:44:20 -0800
+Message-Id: <20261216054429.1443990-21-matthew.brost@intel.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261216054429.1443990-1-matthew.brost@intel.com>
+References: <20261216054429.1443990-1-matthew.brost@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,91 +82,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Andrew Morton <akpm@linux-foundation.org>
+xe_bo_pci_dev_remove_all() drops all DMA mappings on device removal:
+non-exported bos are purged and exported dma-bufs are moved out to
+system. However, nothing prevents an exported dma-buf from being moved
+back to TT afterwards, e.g. via DMA_BUF_IOCTL_SYNC ->
+xe_dma_buf_begin_cpu_access() -> xe_bo_migrate(bo, XE_PL_TT), which
+re-establishes a DMA mapping for a device that is going away. Once the
+pci device has been removed from its IOMMU group, unmapping that tt on
+dma-buf release dereferences a NULL iommu group.
 
-On powerpc64le (radix, 64K pages), a 1G-aligned device DAX namespace
-failed to probe after a neighbouring fsdax namespace had its PMD_SIZE
-vmemmap allocation fail, and kept failing after the fsdax namespace was
-destroyed:
+Refuse non-eviction moves to TT once the device is unplugged.
+drm_dev_unplug() completes before xe_bo_pci_dev_remove_all() evicts bos
+under their dma-resv lock and the move runs under the same lock, so a
+mapping created before the unplug is evicted, and any later move to TT
+sees the unplugged device. Evictions stay allowed:
+xe_bo_pci_dev_remove_all() itself moves exported dma-bufs VRAM -> TT ->
+SYSTEM, where the copy out of VRAM needs the TT mapping and the final
+TT -> SYSTEM pass drops it. begin_cpu_access() already ignores
+migration failures, leaving CPU access in the system placement.
 
-  WARNING: mm/sparse-vmemmap.c:268 at vmemmap_populate_basepages+0x42c/0x680, CPU#7: ndctl/470
+v6:
+ - Allow eviction moves to TT after unplug, xe_bo_pci_dev_remove_all()
+   needs them to move exported dma-bufs out of VRAM (Sashiko)
+v8:
+ - Don't reject the temporary TT hop of a VRAM -> SYSTEM eviction
+   (Sashiko)
 
-If the PMD_SIZE allocation for a vmemmap block fails,
-radix__vmemmap_populate() falls back to base pages, starting from the
-PMD-aligned address rather than start.  That maps vmemmap pages outside
-the requested range.  A later hotplug overlapping that PMD finds PTEs
-already present and hits the WARN.  The device DAX namespace then fails to
-probe.  Skip addresses below start in the base page loop.
-
-This can also be reproduced with the following sequences
-(with -m 2^N + 1G):
-  ndctl create-namespace -r region0 -m raw              -s 1280M
-  ndctl create-namespace -r region0 -m devdax -M dev -a 2M -s 256M
-  ndctl create-namespace -r region0 -m devdax -M mem -a 2M -s 256M
-  ndctl destroy-namespace -f namespace0.2
-  ndctl destroy-namespace -f namespace0.1
-  ndctl destroy-namespace -f namespace0.0
-  ndctl create-namespace -r region0 -m devdax -M mem -a 1G # this causes the warn
-
-The rounding came with f5164797284d, before "mm: Generalize HVO vmemmap
-population", which makes the left-over entries fatal.
-
-Fixes: f5164797284d ("book3s64/radix : Optimize vmemmap start alignment")
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Co-developed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Signed-off-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Cc: Donet Tom <donettom@linux.ibm.com>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Nicholas Piggin <npiggin@gmail.com>
-Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Muchun Song <muchun.song@linux.dev>
-Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
-Cc: <stable@vger.kernel.org>
+Fixes: 3cbb651117ff ("drm/xe/bo: Add a bo remove callback")
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Matthew Auld <matthew.auld@intel.com>
+Cc: stable@vger.kernel.org # v6.16+
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
 ---
+ drivers/gpu/drm/xe/xe_bo.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-Andrew originally reported and submitted the v1 fix. Since v2 addresses
-Sashiko's review comments with minor changes, I have retained Andrew as the
-original author and added a Co-developed-by tag to allow for further changes
-based on review feedback or test results.
-
-I have tested this on both v7.3 and the latest upstream kernel, with no issues
-observed so far.
-
-[v1]: https://lore.kernel.org/linuxppc-dev/cb2f9b2d852843179a1abcf644a6caa2.1@linux-foundation.org/
-
- arch/powerpc/mm/book3s64/radix_pgtable.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/arch/powerpc/mm/book3s64/radix_pgtable.c b/arch/powerpc/mm/book3s64/radix_pgtable.c
-index 4dc1e0940e7b..761f6c8a90e3 100644
---- a/arch/powerpc/mm/book3s64/radix_pgtable.c
-+++ b/arch/powerpc/mm/book3s64/radix_pgtable.c
-@@ -1069,6 +1069,7 @@ int __meminit radix__vmemmap_populate(unsigned long start, unsigned long end, in
- 	pmd_t *pmd;
- 	pte_t *pte;
- 	unsigned long pfn = page_to_pfn((struct page *)start);
-+	unsigned long base_start = ALIGN_DOWN(start, PAGE_SIZE);
-
- 	if (vmemmap_optimizable_order(pfn_to_section_compound_order(pfn)))
- 		return vmemmap_populate_hugepages(start, end, node, NULL);
-@@ -1148,6 +1149,14 @@ int __meminit radix__vmemmap_populate(unsigned long start, unsigned long end, in
- 			continue;
- 		}
- base_mapping:
-+		/*
-+		 * Base pages below the requested range would map the
-+		 * vmemmap of other sections and would never be freed,
-+		 * so start at the requested range.
-+		 */
-+		if (addr < base_start)
-+			addr = base_start;
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index 3602d33e24a8..892e995b0e54 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -1865,6 +1865,25 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+ 		return 0;
+ 	}
+ 
++	/*
++	 * Once the device is unplugged, xe_bo_pci_dev_remove_all() has dropped
++	 * (or is about to drop, under each bo's lock) all DMA mappings. Don't
++	 * create new ones, e.g. when an exported dma-buf moved out to system
++	 * is migrated back to TT by begin_cpu_access(): such a mapping would
++	 * outlive the device's IOMMU group and crash on unmap. Evictions are
++	 * exempt: xe_bo_pci_dev_remove_all() itself evicts exported dma-bufs
++	 * VRAM -> TT -> SYSTEM, the copy out of VRAM needs the TT mapping and
++	 * the final TT -> SYSTEM pass drops it again. So is the temporary hop
++	 * through TT when such an eviction goes VRAM -> SYSTEM because TT is
++	 * over its limit, which TTM does not flag as an eviction.
++	 */
++	if (ttm_bo->type != ttm_bo_type_sg && new_mem->mem_type == XE_PL_TT &&
++	    !evict &&
++	    !(mem_type_is_vram(old_mem_type) &&
++	      (new_mem->placement & TTM_PL_FLAG_TEMPORARY)) &&
++	    drm_dev_is_unplugged(&xe->drm))
++		return -ENODEV;
 +
- 		/*
- 		 * Not able allocate higher order memory to back memmap
- 		 * or we found a pointer to pte page. Allocate base page
---
-2.39.5
+ 	/* Bo creation path, moving to system or TT. */
+ 	if ((!old_mem && ttm) && !handle_system_ccs) {
+ 		if (new_mem->mem_type == XE_PL_TT)
+-- 
+2.34.1
 
