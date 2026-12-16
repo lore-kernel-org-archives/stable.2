@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419885;
-	b=EiNk+aCjiCT34GNMvJKpaa3xTwcwsDiUqn843S//fliqvrFRNPe4MRG+GSHOqhPbPIk9
-	 nLYkoC6aoE4EpUR5oz/Jplus7xhVDIF3jaVQ/GJVxwuumAr9ZrVWeKr48ZFGqBY+qXEWi
-	 pETYMy+9q4PvNdw2JO5tj1mw74ZkZHGz00uvp1siFvDpXgMrslk6HyRlpPHxi3+sbyCQB
-	 bRHhO6+wo8tNzbIWwLxNUsIjuLJWA3efMcBGe42AiWcAL9iKcwfzfLQAQU74ASqqWee6m
-	 wEj6rXET8iiy9croR1qku6annOinl3Up9T2/YNSZbRBNDJO5qIDu+/ObyyRv+d7tJEA==
+	t=1797419889;
+	b=HzT5X7zjF92/naQQy0SpYwLl0sbYuACAjKaHdju3KOCojexB4ETRNYf8YXPQ8BjWJjT4
+	 2XllDcEf9kZs3ovksrTOCdiH1pdAK2dzjfYrnus7x1qqnHjVUwX8NzT3hBlwbZG7JGb9M
+	 c93az6DH5mvA9n64rSsOCNVAZDduiApiUCfKdensStbKkETDGKRPlHNFvW24ewV6BvbuK
+	 2QbfWe/dvd9QAX+KbSbAS3RPwBIx7f7kQARPYt5rUQcdkev4IwlloZT3cmNRvgOFlixW6
+	 gU1Rh7aTx5TGu1L9fCx5XJEraqycJJbue539sRpiBmE4/vSJ+hkHmnn5YgM3ldEryvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419889;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RqGSXvhjFUUPbBosgj8LFGm3/kfVD6TnUpu1jlzI+xo=;
-	b=O/jNpr5a5I5lu5ixLR8+64T2OTf4YQf82SEf4oCI0bjkguZzjyQpglA+AZ0z9pF+MddT
-	 BCjkLPEnxkBWcNJaW0TYApEfjUoxZZam0XUFGnd07mw3V04EscV/QXKD3rqdvAgMIlOy8
-	 KQEBazAkKedeBnk+oaiVd4vEL8wH4kvsmBdOjSeiBgBWlmMu4Cw9Gi1ZDOowv+aqWMxpm
-	 dBM7Fb0t22VPvNi4pC+rGzSXqNaLzi873y6z9FsK5wSuD2a7k/zVrHmu6UT7Z1OO02lyP
-	 OuizEpMdNk5SfCC4NxAYsbFTHsf6aM1bwg+wnRToNNbopfg8Ld8K9OAqeItBPsw3q0g==
+	bh=tlaT68hAiuBHrylTDQjDkYUk4zXMHZQ4AkSEKLIm8Hk=;
+	b=gSlJyfcj86A8ID9CHlgMAstDKV6nTbr4qvB75K0r/tq7s+zUJeLtlHF9L4+a5Uh/a4Bm
+	 4SgZSTw08dhOZO7x2Y4nMilg0R4xjAOFZSLlluoc3n91HGYqH+MdOq/Bk8zCfTRB3W1bb
+	 RoLM43c2mYuHUHxtmYWHoZvyhOvDUrIKADV4EhUvY33F6hAkrLHLfA6D71DexhNg6bNJA
+	 KdDE0JVxfE7+Ew8XXj1YyIyvdCpcUsQYJsa7M/NU89pzGCAr3KdgRsuHmNXeyMqgawwLH
+	 s7WEviaTxOBsL/ks4gFmjpMszcFbgzGUxKrLRuaP5rKWpRDTCiBsyIQBuMaGPBrA2Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dn65paD+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kMuVA0K9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3FA606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:18:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D45606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:18:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Dn65paD+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92B9D1F00936;
-	Wed, 16 Dec 2026 11:18:04 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kMuVA0K9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DED511F01568;
+	Wed, 16 Dec 2026 11:18:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797419885;
-	bh=RqGSXvhjFUUPbBosgj8LFGm3/kfVD6TnUpu1jlzI+xo=;
+	s=korg; t=1797419888;
+	bh=tlaT68hAiuBHrylTDQjDkYUk4zXMHZQ4AkSEKLIm8Hk=;
 	h=Subject:To:Cc:From:Date;
-	b=Dn65paD+g4ccgztSMH757aRIXWqyqKXCCFWFO9CEh5/92+jje7pOu+2voZ8Vjeov5
-	 hOXhGhEfFze9hBaUGgE01vonb9VoyZ86cM1/oa7ga4sz8f3JymKJC8/9Wb+x87gNF2
-	 3eOUK1Qy7jnAvrDwAc/c68+VG3vg/dG2Ag2otE7k=
-Subject: FAILED: patch "[PATCH] mmc: bcm2835: restore scatterlist after DMA setup failure" failed to apply to 6.18-stable tree
+	b=kMuVA0K9Oo0l+7cb2SAzX0jIAhs24UYSAiQLji5Nf4gu2029pL51EojcoNj6+OUDb
+	 h2w0I0cGuj1KV2br68mb6g91VUd6TpDQ+tKtmWskYZOPIQk5vTkHRAVQjM8idzQmV0
+	 nYE7guyla00tKJKUTiFsBkxAQQboxa0I8upyLYIE=
+Subject: FAILED: patch "[PATCH] mmc: bcm2835: restore scatterlist after DMA setup failure" failed to apply to 6.6-stable tree
 To: artem122novak@gmail.com,ulfh@kernel.org,wahrenst@gmx.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:36:58 +0100
-Message-ID: <2026121658-t-shirt-slouchy-d50f@gregkh>
+Date: Wed, 16 Dec 2026 10:36:59 +0100
+Message-ID: <2026121659-whinny-evict-0e8a@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 428260df6b8740cfbcbd83c6279109c996366d08
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121658-t-shirt-slouchy-d50f@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121659-whinny-evict-0e8a@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
