@@ -1,108 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454247;
-	b=YZv96fDlFWuvt7JHgOKItLvBsIplUHQ7dIoK3TQMXZ3qtbfN9IqOX/66l8v1oD537qzZ
-	 4Knw2EXq45otxlyp84TFQRIjTy3xM+iGRHvEyHrgntuxKREZ/d+U1jqh6urwecMAfGgvW
-	 hrvn+e+vx5JGFqxVK+D6iejT0ZWyDmeMfETqZKJsWj4JjUQNOzQns8sCuZoL3KKir/sHH
-	 bp8a9T0RNBcA+87ciycamGjB8HmHMAYoB0oe1E6LpHANjD9IjNnHn5xFJUrz8GOsTKUFO
-	 iH6lpBZ7sIVyzNrUHFImz3bAK+X70SwQSyYTS0DZQNaU0GTt//BuuBVktFAUN2R2iqA==
+	t=1797454455;
+	b=I74iB4AYO9kbQPU2qLppJErQug0ZuYWuHNjbSnjI1Kd4ce18k+ujjaZdfEE5gLh44R7Q
+	 UrSbwNyDQb/rr6JQT0r5A3gvESMwO3bNZkjrVxfX4OEXL5dw59GyTlvcFhcEZnkve6fe6
+	 T0tprsoitXFCYOTDQ82ivJwkusS9jCAbexaMMqhEjy6wKZmEFpEc6Htvia7YT/q/OfK+c
+	 JhvWGJjmIF3wMAamexL9pX25DOklDGHmeRCLWTMfrRYdjXh21Bw8omPpHlWp9nMUAOPua
+	 RfDu1qoTeUy/qxIjgThDFw4qIGAfrjTBGc64HOEsvCk04rSYDGr1izpg75H7S8bvzCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454455;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XyUpl3FaoNMob4l5FuV07ihb0s9o6QdAJ/g9uLpE6Os=;
-	b=4E0jnS9cVOQQQUE/cPw5e8c09k5+QNAHqfmGPj/qEKfVpJBgBQTyxPkEfr76fj6e3QU6
-	 mHreqgOnrdB9U/OJQuia2rvu59xOwgrFytgv/fZLC2Ek3hheXVSJEH1zeszSjxY7H1akC
-	 P4UnziPNR05DmQhGRfyW9MI+bD5nR7vGjcIq6rCiCDlfPTSKeU5n2QjQpJcRBNPIbh4Ly
-	 vvN5qx3zledS5eTPRd7jccnC1thsEx+GF4LsIL8SZMgOBnrJRhOVhbtSEgEihPRTrWtBX
-	 cQRL2PC2mNKpBvY1z0RPHWNPrjgRPfOBgcg87WXByMnGO6a7kp802FROk81DJ5kk2wg==
+	bh=gqBe0d/0r+bdMH+qUZwCsfUNPVDnFcz3Ycvs2s7Zf8Q=;
+	b=mKTElXDCT+6nQKEHnepesDcrMnXgmzLDr/NaoC5XeVuC+vjODRBSKRcXscSjAY8B1Yq9
+	 wJMjPiJ/HFi/Zz04dmabVw0tx9ZaIoXw5BO7L6cwSfExh8LlB2auvwj3cNl/646wOgDxU
+	 Q1X2f0c0aCL96dc7Dp+juN++TbXDEGsrd01TndXPPiEcZxbf4h4lMWq2WNGVbnu6Y8wJh
+	 BfL1wcc3Pa8EjVgrbfhsQ6YV2YezLVigBk+YoJ5gO/qKSZCEzH16ppFkhXLTe26CVthfO
+	 WxUQYyfogFeVHRACm2iSkO67kDfJi4jfKWKKjckvRAW5y4iq5bIQMWJfLDlasXbfXxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhvNK8AR;
-	arc=none smtp.remote-ip=209.85.215.173
-Received: from mail-pg1-f173.google.com (mail-pg1-f173.google.com [209.85.215.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6EEvOzY;
+	arc=none smtp.remote-ip=209.85.222.182
+Received: from mail-qk1-f182.google.com (mail-qk1-f182.google.com [209.85.222.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A134606A33B
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:50:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A134606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73477606A6A4
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:54:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73477606A6A4
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LhvNK8AR
-Received: by mail-pg1-f173.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso26170a12.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:50:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=K6EEvOzY
+Received: by mail-qk1-f182.google.com with SMTP id af79cd13be357-94c9138f7edso9152885a.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:54:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797454244; x=1798059044; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797454450; x=1798059250; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XyUpl3FaoNMob4l5FuV07ihb0s9o6QdAJ/g9uLpE6Os=;
-        b=LhvNK8AR6cQOifk4k4pqimwfDz2PAmYcAzjcoyA2nF7adn5kcb/I+xFwsuB4Xd8yTj
-         7bIeSOcLHxwzcaH8PyPxMBviZ+1s1ozui0/MDPoVYauiEb8Vcf9uWJ0dJ1JOfqnBdVvJ
-         xY5hDZdmza1IWdhdKisxpU4G7vtiyCj1YgHYe3KlfskvOS5qkeQo3TqpVWrCP7Nn/pcR
-         uMezZX/uh7QbdWD/PIOCKBvpaY3i57O81EsYUVlb+W4qvVcPOwdj1eA/0hAmMm5PiQkB
-         4t9kzUqn6xs2kQ05/Ze2WjNQV8ASS/b4oZOaNoCC5UDvylUoTa9JWq9xZpD5vyPVpil3
-         BTiw==
+        bh=gqBe0d/0r+bdMH+qUZwCsfUNPVDnFcz3Ycvs2s7Zf8Q=;
+        b=K6EEvOzYcUlFI/jknUBeCQah4rB1c/A1iJuG3zjwFjxx4K8/Flcs3nqJqhC+S+XWL2
+         WWZvaA7Y40XDJ6VbaY2fbY3A1vo4yU0OJizuehK8m/bJAFD4cWhi+V+G6yVmcTxQt1PA
+         LfIKoqOsRwPJoVfj67k6uy6tCJl7i1OUYgxfYAIAgYWBC0hehLPeDLeCyHHl8G9Qygjn
+         M0rG8c/wkY8MASSdHq2/p/6ctT90hGQs2u4p2D1P7JxKzHlv+/QcLxIkzcj/DZaZdK42
+         n0UQ6iXI8wUGoVKSUldFJKLy4x9UcTh0se5wvWXlga2givWQ/b6+/mCwF20cK395Vecp
+         WJ6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797454244; x=1798059044;
+        d=1e100.net; s=20260707; t=1797454450; x=1798059250;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=XyUpl3FaoNMob4l5FuV07ihb0s9o6QdAJ/g9uLpE6Os=;
-        b=JNfoQM3EiUPCkAvi6M6+9naoatV3ZAgoQAYA82FIP+D+jlrueCZ745sFxT1l0w+25T
-         IBeZmh5pDk/rfWWIeM5IZK2qCFfjroQBkGL8QOzQyxYWuk6WCN/xxIpz1VhWj3xwPHp+
-         RPmhyJ5/b9Gp0AonxewHb29YedfnmMwxSnFLDZCRxc8Boe460wBdPFudubsaa/J1JVNy
-         jDJvLBJjNBthAYe91g9UH4yUr1tgkzJTWE1olX9eiQsG1S+SzsvIoAR5l8QbvQLpEk4m
-         PWG0BnDli8d8eTxOe22L9yqZlplXX3oxYiYth05o28vHxLhD9nwmkGyg//rggxH9Bc/N
-         SXPw==
-X-Forwarded-Encrypted: i=1; AL+hErE68nCT6vgjuFvEGvlILM+hHsOJBA/CSgiUW9SkFFmnMuTOOnUc6HyiGweX4EHxErE2NBVoaVU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNUfJ2oMt6YXTrO2oGtWaHRdBtRwFtKi9wcsSfjmiM8yoti1Xa
-	koedhlGV4LWtXPDrmxa9HfQyEtHWgHaThsI3C8yszGNQwblzr6mMFrk=
-X-Gm-Gg: AZFdTZf75SdqyoD3J/SwK1vDsDPvJi74d+wgvt7i49UzVkGcRKQYOkGHrwsXm/75pw0
-	+VuP4k7WpS669+dGfMwYXimtrs9rk6g1bk6cCCGrvLqFsOlrifR6CjkvagqYyyAdi0j8ayFy3rW
-	C4gK6SjtW/Xnix+mMbS5CTrR9wQtnd8o4vzuO4tVHcTzYb2ZWX1ly87q1987Oquxv7hq+0fFnqP
-	nETxxPyPlKxkpoFJQTmpg7gS17qw733nUfaI5hYEuE9s4kMv6sEoBfA+54twOoYp3zSUpy2R+IM
-	Os4OLa0oLFxPoSGQ9JtCuedmSmNDQXZDmunHEqkaTzyhCGOVM9/SauLFkZ0Sgx742TsNO2L/JRa
-	0WrnXxd591v4Y4wyizafdEgOYBYVsXGtWS/Lxc7GJN1a++I54krUPGqWoJRFiZL9uMFGJ7zVuYH
-	bqCcu726YLhObcIZv83RhnYbol9OWDtAXXa5WeJK58xKzTFspvEmasJZtOJ1lUJTEN5reVwWzCJ
-	zWny78PCt9ogGYz0+2ruGTJ3yvUIUxX9hk2aUYWnxQIxcl2BEYzI8XmFBZqzjdDD7EUt+KdA8t5
-	AZKa3o+ZAnXBUDv8A2ddsp9830LQ8gUYzo7dlXT8f7NQHZdHP4U4VaN8M4fHa2pMcHVgsY419lA
-	x1UMtLqW8hBnO/Q0nmcUD5IXrosnS9UsHrfEh
-X-Received: by 2002:a05:6a20:a109:b0:3d3:ae40:51e6 with SMTP id adf61e73a8af0-4285f899139mr3562121637.26.1797454244400;
-        Wed, 16 Dec 2026 12:50:44 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80d89dsm4092001a12.4.2026.12.16.12.50.39
+        bh=gqBe0d/0r+bdMH+qUZwCsfUNPVDnFcz3Ycvs2s7Zf8Q=;
+        b=y9vipDI1lCxN4B6vKXoMl0q0GNQXzZ9zJYNTzj717DMmn7ZoIyhocPoF7JJZz0mF7u
+         M09NJKTNdFvz74vO3C1rFRr8D/OwJd+Yv0mi2wckTc3cetNHFXZqidUHh7C8nacwyiZL
+         rJrzeRgLI9UrZ06bDoJxe/0CaHcNazL/ZKIByGNCmo6KTN7Ln8EDAporqEQs3c9SwJWB
+         /HDQfp1xk9cGtVOdq6cXtS8DRqt+WbHAaYmv2ubdoPbDioPv4GlL5Id9+4H57pTLceZn
+         pQ6tLirAkVWQe1p4oSt54n9F0+Bsftb5sTFPX8WDmYuVLmAseZEBCv3DvPLQFuD88urk
+         BvvA==
+X-Forwarded-Encrypted: i=1; AL+hErEjQx55Eo2FokD5QSzbD5gbtCw263IgVUjODQvDgdusstMfG2qQoYXueoF2ZVTSxsk57R39l0g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXGLhAL7oSApHUTP1ZOdNd9v7cspbqA8A6z0wiQf9NUz92vMvb
+	wbtN7OPcA+bbTDMHXx+ZdtmEkbqDrVGIz6BrcXdKStZlDcdtuTRzcRTDT+MJIIXY
+X-Gm-Gg: AZFdTZfyDDba4vuIQiyExmkcJlBEtbG0WWuyczHhuhuC6Ilm4plcxqapOR4upnAw4uG
+	vWxBsSTNuwwsA/UuUsHbNOM+ERUMHNVwKX+JrHtBNux18gii+oJI1fUNhjxU2ZNOnKAlM1/x8xF
+	5rlQRgqSL+0yd3GlIm/LA60gV3LiAaRtkUI5FcnpQYQH5DAfzAbsXiibq+qAacStmkCODXrfCru
+	bWMCKX1lPSmQm99w1FJ0lStRxTfFfdtuwkMagdCEehAzl+8McjFV8lwsoGE5a7zh+eznzLiOioq
+	v8oCWVKqnP0H3XTwRX8u2Ftr4WkOcZ6CrX3jK5BXvl0SiVszj1RwqrJ+ps7y413LaK2QYqZNHxV
+	utTQDKcnV6EvNk+SJURYphqTReznjtOOguUaAX+phBZrko/KwLOI+wUZMuTorc6k4W+TBgYcWRo
+	gFlYqGsa7X6dc48C0ibnhrPj+gm/DGPWcZlp6XyEPRowc65OyhZeofEgrI/Qcm4B5b1hoDOxfE2
+	FBBxVehqhGj5kJdMYVuwBVANUOyoWYEJcEKPGLWmFEYCOBImX/6SrcPg23OQL4CYye0bWO1sZzX
+	S7bnQ5JBc4f462ttvLSJE0zA8wA4U7P9Edj+/twzMi35g8YoF4q1S2PCVmZml3NO04XJP2bP+lW
+	1VHJU0R+kG+PbwH9K3otC3cFg5Da/u4BoKNfva2h1rtzHKAv8pCbiewd0
+X-Received: by 2002:a05:620a:414f:b0:94e:49e3:9ef0 with SMTP id af79cd13be357-94e4a034aaemr319054785a.63.1797454450342;
+        Wed, 16 Dec 2026 12:54:10 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([71.18.96.12])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e64f7bfsm264306085a.23.2026.12.16.12.54.08
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 12:50:44 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Chuck Lever <cel@kernel.org>,
-	Jeff Layton <jlayton@kernel.org>,
-	Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
-	Benjamin Coddington <bcodding@hammerspace.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-nfs@vger.kernel.org,
-	netdev@vger.kernel.org,
+        Wed, 16 Dec 2026 12:54:09 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	stable@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] sunrpc: Use rpc_release_client() in rpc_clnt sysfs show handlers
-Date: Thu, 17 Dec 2026 04:50:37 +0800
-Message-ID: <rc-900-20261210-vc-488-5dd97499df94@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH rdma-next v2] RDMA/core: Use the local IPv4 address for RoCE GIDs
+Date: Wed, 16 Dec 2026 12:54:05 -0800
+Message-Id: <20261216205405.60391-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -114,70 +100,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rpc_sysfs_clnt_version_show(), rpc_sysfs_clnt_program_show() and
-rpc_sysfs_clnt_max_connect_show() take a client reference with
-refcount_inc_not_zero() but drop it with a bare refcount_dec(). If the
-owner drops what would be the last reference with rpc_release_client(),
-e.g. from rpc_shutdown_client() on NFS unmount, while such a read holds
-its reference, the owner's put leaves the count at 1 and the reader's
-refcount_dec() takes it to 0, which only warns and saturates the
-counter. rpc_free_client() then never runs, so the client stays on the
-per-net client list and keeps its transport, parent client and sunrpc
-module references. The files are world-readable, so any local user can
-supply the racing read.
+roce_gid_mgmt takes the IPv4 address of a GID from ifa_address.  For
+an address with a peer address, ifa_address is the peer and ifa_local
+is the address of the interface:
 
-Drop the reference with rpc_release_client(), as the debugfs and
-rpc_pipefs readers of cl_count do. Removal of the client's sysfs
-directory is already deferred to rpc_free_client_work(), so a show
-handler that drops the last reference does not wait for its own file
-to be removed.
+  # ip addr add 10.9.0.1 peer 10.9.0.2 dev veth0
+  # cat /sys/class/infiniband/rxe0/ports/1/gids/1
+  0000:0000:0000:0000:0000:ffff:0a09:0002
 
-Fixes: 88efd79c3f1d ("sunrpc: Add a sysfs files for rpc_clnt information")
+The GID table then holds the address of the other host and not the
+local one.  rdma_bind_addr() to the local address fails with -ENODEV
+and rdma_resolve_addr() ends in RDMA_CM_EVENT_ADDR_ERROR.
+
+Use ifa_local, both when the addresses of a net device are listed and
+when an address is added or removed.  Without a peer address the two
+fields are equal.
+
+Several addresses of a net device can have the same local address:
+10.9.0.1/24 and 10.9.0.1/16, and now also 10.9.0.1/24 and 10.9.0.1
+peer 10.9.0.2.  They share one GID, and removing one of them deleted
+it.  Keep the GID until the last of them is removed.
+
+Fixes: 03db3a2d81e6 ("IB/core: Add RoCE GID table management")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 ---
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_SUNRPC=y, CONFIG_NFS_FS=y (object only, no new warnings).
-Not runtime-tested.
-Independent of "SUNRPC: set sysfs back-pointers before publishing the
-kobjects" (https://lore.kernel.org/r/17858404-B0C8-4FF0-B3D0-9320DB4DB8E4@stu.pku.edu.cn),
-which fixes the publish side of the same attributes; the two touch
-different hunks and apply in either order.
-Trigger: any local user reading /sys/kernel/sunrpc/rpc-clients/clnt-*/{rpc_version,program,max_connect} (0444) while the client's owner drops its last reference; the teardown itself comes from root (umount) or kernel-driven client shutdown, not from the reader.
-Found by our LLM-integrated static analysis tool under development.
+v2: keep the GID while another address of the net device has the same
+local address. With v1, deleting "10.9.0.1 peer 10.9.0.2" beside
+10.9.0.1/24 removed the GID of 10.9.0.1 (found by the Sashiko review).
+The same loss with 10.9.0.1/24 and 10.9.0.1/16 is older and is fixed
+too. Rebased on for-next (00beefb7c437).
+v1: https://lore.kernel.org/r/20261216035309.96056-1-evanfengff@gmail.com
 
- net/sunrpc/sysfs.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Tested in QEMU (arm64) with rxe on a veth pair. 57 steps add and delete
+addresses (with and without a peer, the same local address two and
+three times in every order of deleting, secondaries, VLAN, macvlan,
+bridge and bond above, MAC change, link down and up, scan at
+registration) and compare the IPv4 GIDs with the local addresses: the
+base is right in 19, v1 in 46, v2 in 57, and no step that is right on
+the base is wrong with v2. rping over a peer address fails on the base
+and works with v2. KASAN, lockdep and kmemleak: no report.
+irdma, cxgb4 and usnic read ifa_address in their own code: not touched,
+no hardware here.
+Found and written with the help of an AI coding assistant.
 
-diff --git a/net/sunrpc/sysfs.c b/net/sunrpc/sysfs.c
-index e638b92b7ad1..5d7dca043b77 100644
---- a/net/sunrpc/sysfs.c
-+++ b/net/sunrpc/sysfs.c
-@@ -108,7 +108,7 @@ static ssize_t rpc_sysfs_clnt_version_show(struct kobject *kobj,
- 		return sprintf(buf, "<closed>\n");
- 
- 	ret = sprintf(buf, "%u", clnt->cl_vers);
--	refcount_dec(&clnt->cl_count);
-+	rpc_release_client(clnt);
- 	return ret;
- }
- 
-@@ -123,7 +123,7 @@ static ssize_t rpc_sysfs_clnt_program_show(struct kobject *kobj,
- 		return sprintf(buf, "<closed>\n");
- 
- 	ret = sprintf(buf, "%s", clnt->cl_program->name);
--	refcount_dec(&clnt->cl_count);
-+	rpc_release_client(clnt);
- 	return ret;
- }
- 
-@@ -138,7 +138,7 @@ static ssize_t rpc_sysfs_clnt_max_connect_show(struct kobject *kobj,
- 		return sprintf(buf, "<closed>\n");
- 
- 	ret = sprintf(buf, "%u\n", clnt->cl_max_connect);
--	refcount_dec(&clnt->cl_count);
-+	rpc_release_client(clnt);
- 	return ret;
- }
- 
+ drivers/infiniband/core/roce_gid_mgmt.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
+diff --git a/drivers/infiniband/core/roce_gid_mgmt.c b/drivers/infiniband/core/roce_gid_mgmt.c
+index 59a504b648d5..b57337541b35 100644
+--- a/drivers/infiniband/core/roce_gid_mgmt.c
++++ b/drivers/infiniband/core/roce_gid_mgmt.c
+@@ -398,7 +398,7 @@ static void enum_netdev_ipv4_ips(struct ib_device *ib_dev,
+ 			continue;
+ 
+ 		entry->ip.sin_family = AF_INET;
+-		entry->ip.sin_addr.s_addr = ifa->ifa_address;
++		entry->ip.sin_addr.s_addr = ifa->ifa_local;
+ 		list_add_tail(&entry->list, &sin_list);
+ 	}
+ 
+@@ -921,9 +921,17 @@ static int inetaddr_event(struct notifier_block *this, unsigned long event,
+ 	struct sockaddr_in	in;
+ 	struct net_device	*ndev;
+ 	struct in_ifaddr	*ifa = ptr;
++	struct in_ifaddr	*other;
++
++	if (event == NETDEV_DOWN) {
++		in_dev_for_each_ifa_rtnl(other, ifa->ifa_dev) {
++			if (other->ifa_local == ifa->ifa_local)
++				return NOTIFY_DONE;
++		}
++	}
+ 
+ 	in.sin_family = AF_INET;
+-	in.sin_addr.s_addr = ifa->ifa_address;
++	in.sin_addr.s_addr = ifa->ifa_local;
+ 	ndev = ifa->ifa_dev->dev;
+ 
+ 	return addr_event(this, event, (struct sockaddr *)&in, ndev);
+
+base-commit: 00beefb7c43778cdada3dd1162fa31d86263ade0
+-- 
+2.39.3 (Apple Git-146)
+
