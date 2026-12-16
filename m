@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425581;
-	b=ZK7EfpoazL4G3/4BP3uSUobdH2ErU0HdhRKjwkrELLWcV73IvrHcm99rSQeIX8YZlBUc
-	 7ts7Ab562Xn0zCiunGGYjxYy8WjOTQHFh/AAtsKG8d5ik2ZDStLrP+3AEU1tbNnqDVd4O
-	 A7kySzXALkcda76+vAZEHbrXFb/njp3sjAmVnSoTwveBREu2YixvGb7NmZLauIJR5jvKu
-	 6vik4ZnItVvBVWfpKpJAORMLcXmv/bARRvbwZ/VC4sI5OLKkLxMRLZiwv1s3K2vH/pc2l
-	 czjbtlf4hacNJIMGhrTYOe9/jdm6crYFeC7iAV4pEsZip+uZ5mJIomsCfWqSdeFxsZQ==
+	t=1797425584;
+	b=goESgTVpaT3A7gJCZk8qfL7TfDcDAtvnuBvgob93QhQ3geFlD1e5tTw/ioCtc9Rfh1Qu
+	 CbnlwE7pF5LRB9f/VBcEfzZAv+sJA7raBY4NSGK3cIBSVO4FXspkueLCIp6HTHbv8A80M
+	 0kQmQdEq8f4Xy9pcr1rE//CCqkAhid+kEQHCwH8NybXbd9/KGOiz+/zH8lYKITwSF2n4S
+	 n3fxDspdpXO2F5QhihqmS8BhKmzZGoc4u+kHrHczxVeAqH7NupUfx6HrGm7QlDqHDEPhd
+	 EhO5e2z33BZ0oBYV6xEcTBosGWLyyhXr203G+pMwIVfVQu856Ry2eSJ+JlL094caAog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425584;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=CPZGcLKqDuqMyUc8qvttQzoO/JppeufME5C3Ejao6SM=;
-	b=eCr5NivQqQQMzcM9T8i0K+CeK72/tPjlwl9Crk5UKierrqlztU+H0uUFpsXn3y5gGofl
-	 apS6/5E+dA4LCso7gZxZ8gopSRqMdRmeKHhthvQ6uFQjPCu9QuhR/0CEGf9t4hmcqGG7W
-	 U3UgvRlDugVrGSFKlMUWkPvVJhE3gGevTW/uANQrCixPcWlbIZCETxvfhPw8OmQ2b1KSK
-	 dOhn+rgkqMuocxlIcKpCUrrLBnvUUNxlWxga9N7jtncC2cJk+lZTFK6OflhzpAWBzlzYb
-	 9cF4aUR9wwoSrlpB7npLRhqajNs4JCVHCfk+3HFqxbztNtQRLebdya9k1zl4CPgZzUw==
+	bh=wHPDGdih2oM6zqbsG8VQanz2vPO86OGDE++lps4kCyE=;
+	b=V16aNdd8fVZp9eMP6ZmlFc9smiBDT+m/wprC4/dqkgIklvx+I8lt9051yr9vL2qUqXlD
+	 zwE7o2NnwMk0pfhtxTGY0iKLY/ZKkxicffrll8r58BozotVZhsUyY0L7zt08b4aNeRKHf
+	 8E23yE/kdxbrxG59okHGnhIL4NQs7I3zsGN3V3WNZ/rLpQoxo2SaxUzOzedQ8R4NlJLzJ
+	 4DX+JeQY2p4fYMj+cXxN8sHx0baTfHHWbrqX5b9sS1lPp3ez6KZ28rRElNNKEk88LPz4d
+	 /LAIIIVgGxZsZXv+A1Q/nTYGejUyH1ECi8UUTT+obSyLLEs2e2/jMTEz0EMQwUHR87g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mkkMLOGa;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tm9I1xop;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6A1C606A321
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:53:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1134606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:53:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mkkMLOGa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 370101F00936;
-	Wed, 16 Dec 2026 12:53:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Tm9I1xop
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0035F1F00936;
+	Wed, 16 Dec 2026 12:53:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797425581;
-	bh=CPZGcLKqDuqMyUc8qvttQzoO/JppeufME5C3Ejao6SM=;
+	s=korg; t=1797425584;
+	bh=wHPDGdih2oM6zqbsG8VQanz2vPO86OGDE++lps4kCyE=;
 	h=Subject:To:Cc:From:Date;
-	b=mkkMLOGaKI6Dc+GdA/BeXv+9W4l6xNG/Km1umn8RVhZm8HrCIdSL+Q87BxE5LmgR4
-	 yT986IGl5Hce39zHCDiNvsMXznzJ9P4veN0SBfBopGvz/oGVNB+z2TZ7BvJsndno5j
-	 jvUy/grr9QKUIoiTc2ngRD7TSfF9vlMm/mvgG4P0=
-Subject: FAILED: patch "[PATCH] ksmbd: fix timestamp corruption on special values" failed to apply to 6.12-stable tree
+	b=Tm9I1xopWYwFT3Oju1eHr53+ZpLNS15zVrxrUdzSz/7Pxlyi5B10BJWfpOcbQARnc
+	 eaTkDfljnm4Jatf/0RZu5/tR3NovxAzMXFBq5WYx3cDsSK5tgMuZwyx5BDtdTy6L2x
+	 tXFN3IQdUlPbWwTRuUlD9he8wdDAgn4tEKFi2a1I=
+Subject: FAILED: patch "[PATCH] ksmbd: fix timestamp corruption on special values" failed to apply to 6.6-stable tree
 To: koray.fra@gmail.com,icb@fastmail.org,linkinjeon@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 11:06:52 +0100
-Message-ID: <2026121652-tapering-outward-7325@gregkh>
+Date: Wed, 16 Dec 2026 11:06:53 +0100
+Message-ID: <2026121653-unhinge-liable-0d73@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x e803eb371559d64f337d3078d5e7749716b39160
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121652-tapering-outward-7325@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121653-unhinge-liable-0d73@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
