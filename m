@@ -1,55 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423139;
-	b=G/6AL+Jw0rN4pyJFnS5jph2duld+I924iBRQNpewbUjcPWemDYcreDfieFfk5ZSiFpG0
-	 4CYzkRw4h7/mkRKu+v8mrjVby6MPGSTys26rpe6MGX5jdF9rjSVn0apL0t2Uurs5k6LD6
-	 TuJdy4zEX8gzacobYEMnofXH9OvN1Lmfbdhu2MuIoI2JQc1H7GZeRgL36GBsm8aFPH52z
-	 flVFUvN9tXcArMjnW70ju7YaEhd1ScJFqH03cZJYNaLZv2RHXpPBc+svopCwQ6aly3C7Y
-	 CMVMpd8iAtzGGYsmTn71Wm3nSCbtJKqydZurThgJgzft4nV56HB7xcCE4fgtySMs6zA==
+	t=1797423180;
+	b=Yg60wBQJiGXqva5OHS3aram9ukrVVuv20Zz4bylGiIX+N3TXbNtnyAielpgefGRuDp9l
+	 aZChDDvCCXU6I2ov+9VkCptnb+MOIGsHMnsXXU73mF0fE+gyapzR2fzipIXqLSnMt1VKa
+	 RS+2uk7moUhoNLw9wMQXNZaDn5vriIC3mePxGBFDcDfJs0v3xEt1gFaainpgbooCzy8Yf
+	 J/Mw5v7dt/hyCS99szYzZm7hrY+/TaCrMujOUSHO/gZNjVC/X6Cdq9ZWUQHgT1oye4c2t
+	 2Ps3GRuJFhZQg394ikPjPTuq/Z/ExlZgkS7lRD1KItWn5OuJBhILu8Sf1UIcNkNlkng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423139;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=be0Ft3+wLvuIK3DdgmFnM8FY6RAn1euFB1DQj0TM764=;
-	b=mKVP6R+qRxv1RtcZzKpOwZ3J+i1tKmiEXQ5Pn21d+owxaqNvpFXk4atvK0mCYF+kdP/N
-	 W9cuM3Url/Cpru5glmfMFEUhbs56YXtZNhMdFiQuXR+xTiSDksXxS4LupnyGpGy54ggn1
-	 ptLwLparsWRXkqwsJN7A3b/ynUOcSqYkwKGKUcPSudetIsAiXNN1Wm0qc8bi0scB1ZHMF
-	 7Kta24AKkdxduSLvOyaAI8guBRtrP7ezD0QhQvuyT9bQPLuk5FbroWLRAlARWcwUOWGcx
-	 kWETXgc3daJnlqgqwG+u7AggU1aR1s3OZnQG8Jqx/xZecYhSkA7+qxZvUZVwY11/3SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423180;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Rspamd-Action:
+	 X-Rspamd-Server:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:
+	 X-Spam-Flag;
+	bh=gMxD/BCo68ybe9PtHnRi/YzY2b7A1AmlxudUekiAAyA=;
+	b=ueqk6YGAEpd2QNkYyoR+fVm42XUPAR25/cOXuQYviFZcA1Q618+qJENtW0GE/jkNaPxp
+	 HzruTSpF532IB5dfosUIA1RvAQoLwRY4AGE6uMzcdCTIvDxsw6a5+0UxrMfcIqvUClyOA
+	 mnozSyPhvxle6OHL7/TVxj/B9LAHDbITr81G4fdPkThvwXp7XoA6r3CCCOTX9ufMR5SWU
+	 bzdO0fZfipxaKImCsyn2R8m3lVczNLOplxDFkJxfBIeFVkBbHyxcex7lvsyYe+vGSV3Dr
+	 QYJbVLF0wZ/s1kqhvkNlxlMWXnTbZc/FrVbVlORTY7+g8Gvwi2VuNTHOeVD0CWCLMSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="IH1BwCY/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Kpyy6eM4;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eea5cMRa;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Kpyy6eM4;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eea5cMRa;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34654606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:12:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF82606A338;
+	Wed, 16 Dec 2026 12:12:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF82606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IH1BwCY/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61F5D1F00936;
-	Wed, 16 Dec 2026 12:12:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423138;
-	bh=be0Ft3+wLvuIK3DdgmFnM8FY6RAn1euFB1DQj0TM764=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IH1BwCY/w9extnaRw4jWtnFLNRIy/bAq6VeY4v3Azx2dvLkHxi+xEBIiPsBM+7DEY
-	 xESFz2tdhoPUNZEo+oWrXqYK31f2GcieX9L3lSDV0Pl5J22P/BSrZuJJHiKQ80Yxu/
-	 aB5k1YChzpmc1APerk3ILj0NVFeJ/D1w8QB/XoHM0hnNuA/cTuUbnNqNaf8KP4XYwI
-	 JsE8SR01XqP3t9e98+sEqFay2QE7osEvWLHjhVEMkCA/OZfGtugXeK2Tzyg+C5jZPp
-	 fw4h2EuiAiMnSV8CQ73AGdp7Ngj7LAo9AmlRlu7MUm9MfHr/+y3mCvhUwRQiC6Zh/E
-	 2E/KY5fI/y9OQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 6/6] kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed
-Date: Wed, 16 Dec 2026 07:12:13 -0500
-Message-ID: <20261216030844.1741542-6-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216030844.1741542-1-sashal@kernel.org>
-References: <2026121521-faculty-culinary-5824@gregkh>
- <20261216030844.1741542-1-sashal@kernel.org>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Kpyy6eM4;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eea5cMRa;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Kpyy6eM4;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=eea5cMRa
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 08F17222B4;
+	Wed, 16 Dec 2026 12:12:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797423176; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gMxD/BCo68ybe9PtHnRi/YzY2b7A1AmlxudUekiAAyA=;
+	b=Kpyy6eM4dR9VqUDRLS4xDwJX2y/PQITQAoGuUDd88n+O8Ro7DRGcMqcFDq4QAS8bYiLzLb
+	wy8ilF5WxkV9oh76+EB5GpibiGrep5pFFR38IM/p6f5zDF7F+fCASizCq4j0NvfRxZYTNH
+	bpx74/g1rZvwweDoa16TD9bzuFeoqW8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797423176;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gMxD/BCo68ybe9PtHnRi/YzY2b7A1AmlxudUekiAAyA=;
+	b=eea5cMRabU6PiHygUYTSi9/yP9S/eKrJVL2lrZUSoCbKx1CZD5275TvOzYx/mJkAf/a2vu
+	sjUMZ/r4yeHE8YCw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=Kpyy6eM4;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=eea5cMRa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797423176; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gMxD/BCo68ybe9PtHnRi/YzY2b7A1AmlxudUekiAAyA=;
+	b=Kpyy6eM4dR9VqUDRLS4xDwJX2y/PQITQAoGuUDd88n+O8Ro7DRGcMqcFDq4QAS8bYiLzLb
+	wy8ilF5WxkV9oh76+EB5GpibiGrep5pFFR38IM/p6f5zDF7F+fCASizCq4j0NvfRxZYTNH
+	bpx74/g1rZvwweDoa16TD9bzuFeoqW8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797423176;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=gMxD/BCo68ybe9PtHnRi/YzY2b7A1AmlxudUekiAAyA=;
+	b=eea5cMRabU6PiHygUYTSi9/yP9S/eKrJVL2lrZUSoCbKx1CZD5275TvOzYx/mJkAf/a2vu
+	sjUMZ/r4yeHE8YCw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BBF3C13505;
+	Wed, 16 Dec 2026 12:12:55 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id OSxBLEeAImspGQAAD6G6ig
+	(envelope-from <hare@suse.de>); Wed, 16 Dec 2026 12:12:55 +0000
+Message-ID: <46c10160-58f3-4d14-9e4c-2edba4e86f86@suse.de>
+Date: Wed, 16 Dec 2026 13:12:55 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,256 +108,137 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] scsi: libfc: Stop subtracting sizeof(struct
+ fc_fdmi_attr_entry) from FDMI length
+To: Ian Rogers <irogers@google.com>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261214181323.531178-1-irogers@google.com>
+ <20261214181323.531178-2-irogers@google.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <20261214181323.531178-2-irogers@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Spamd-Result: default: False [-14.50 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	DWL_DNSWL_LOW(-1.00)[suse.de:dkim];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MX_GOOD(-0.01)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	MIME_TRACE(0.00)[0:+];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	ARC_NA(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	DKIM_TRACE(0.00)[suse.de:+];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCPT_COUNT_SEVEN(0.00)[7];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -14.50
+X-Spam-Level: 
+X-Rspamd-Queue-Id: 08F17222B4
+X-Spam-Flag: NO
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+On 12/14/26 7:13 PM, Ian Rogers wrote:
+> Commit c5b483d5c1a2 ("scsi: libfc: Replace one-element arrays with
+> flexible-array members") converted both `struct fc_fdmi_attr_entry::value`
+> (`value[1]` -> `value[]`, shrinking `sizeof(struct fc_fdmi_attr_entry)`
+> from 5 to 4 bytes) and `struct fs_fdmi_attrs::attr` (`attr[1]` ->
+> `attr[]`, removing the pre-commit 5-byte `fc_fdmi_attr_entry` from
+> `sizeof(struct fc_fdmi_rhba)` and `sizeof(struct fc_fdmi_rpa)`).
+> 
+> However, four `len -= sizeof(struct fc_fdmi_attr_entry);` subtractions
+> in fc_lport_enter_ms() (fc_lport.c) and fc_ct_ms_fill() (fc_encode.h)
+> were left behind, subtracting the post-commit 4-byte entry size from the
+> already-exact struct sizes. As a result, every FDMI RHBA and RPA frame
+> is under-allocated by 4 bytes, and fc_ct_ms_fill() writes 4 bytes past
+> the end of the allocated frame payload.
+> 
+> Remove the four obsolete subtractions.
+> 
+> Fixes: c5b483d5c1a2 ("scsi: libfc: Replace one-element arrays with flexible-array members")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ian Rogers <irogers@google.com>
+> ---
+> Found by GCC 15.2 (-Wstringop-overflow) on an x86_64 allyesconfig build;
+> Gemini helped audit the warning and draft the patch.
+> 
+> Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit harness
+> driving fc_lport_enter_ms() + fc_ct_ms_fill() across RHBA/RPA in FDMI v1
+> and v2 with 0xAA-poisoned skb tailroom: before the patch, all four cases
+> overwrote 4 bytes past skb->tail; after this series, zero bytes past
+> skb->tail are touched with zero KASAN/UBSAN errors.
+> 
+>   drivers/scsi/libfc/fc_encode.h | 2 --
+>   drivers/scsi/libfc/fc_lport.c  | 2 --
+>   2 files changed, 4 deletions(-)
+> 
+> diff --git a/drivers/scsi/libfc/fc_encode.h b/drivers/scsi/libfc/fc_encode.h
+> index e046091a549a..b87e15622b1e 100644
+> --- a/drivers/scsi/libfc/fc_encode.h
+> +++ b/drivers/scsi/libfc/fc_encode.h
+> @@ -200,7 +200,6 @@ static inline int fc_ct_ms_fill(struct fc_lport *lport,
+>   	case FC_FDMI_RHBA:
+>   		numattrs = 11;
+>   		len = sizeof(struct fc_fdmi_rhba);
+> -		len -= sizeof(struct fc_fdmi_attr_entry);
+>   		len += (numattrs * FC_FDMI_ATTR_ENTRY_HEADER_LEN);
+>   		len += FC_FDMI_HBA_ATTR_NODENAME_LEN;
+>   		len += FC_FDMI_HBA_ATTR_MANUFACTURER_LEN;
+> @@ -457,7 +456,6 @@ static inline int fc_ct_ms_fill(struct fc_lport *lport,
+>   	case FC_FDMI_RPA:
+>   		numattrs = 6;
+>   		len = sizeof(struct fc_fdmi_rpa);
+> -		len -= sizeof(struct fc_fdmi_attr_entry);
+>   		len += (numattrs * FC_FDMI_ATTR_ENTRY_HEADER_LEN);
+>   		len += FC_FDMI_PORT_ATTR_FC4TYPES_LEN;
+>   		len += FC_FDMI_PORT_ATTR_SUPPORTEDSPEED_LEN;
+> diff --git a/drivers/scsi/libfc/fc_lport.c b/drivers/scsi/libfc/fc_lport.c
+> index 32683ea6953c..9213105a050c 100644
+> --- a/drivers/scsi/libfc/fc_lport.c
+> +++ b/drivers/scsi/libfc/fc_lport.c
+> @@ -1463,7 +1463,6 @@ static void fc_lport_enter_ms(struct fc_lport *lport, enum fc_lport_state state)
+>   		/* Number of HBA Attributes */
+>   		numattrs = 11;
+>   		len = sizeof(struct fc_fdmi_rhba);
+> -		len -= sizeof(struct fc_fdmi_attr_entry);
+>   
+>   		len += FC_FDMI_HBA_ATTR_NODENAME_LEN;
+>   		len += FC_FDMI_HBA_ATTR_MANUFACTURER_LEN;
+> @@ -1498,7 +1497,6 @@ static void fc_lport_enter_ms(struct fc_lport *lport, enum fc_lport_state state)
+>   		/* Number of Port Attributes */
+>   		numattrs = 6;
+>   		len = sizeof(struct fc_fdmi_rpa);
+> -		len -= sizeof(struct fc_fdmi_attr_entry);
+>   		len += FC_FDMI_PORT_ATTR_FC4TYPES_LEN;
+>   		len += FC_FDMI_PORT_ATTR_SUPPORTEDSPEED_LEN;
+>   		len += FC_FDMI_PORT_ATTR_CURRENTPORTSPEED_LEN;
 
-[ Upstream commit 60d7b31ffca306d1f6b43daf09d83728a1553cff ]
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
 
-When an unused optprobe aggregator is queued on unoptimizing_list and a
-new kprobe is registered at the same address, reuse_unused_kprobe()
-unconditionally clears KPROBE_FLAG_DISABLED and calls optimize_kprobe().
-This causes several corner-case bugs:
+Cheers,
 
-1. If kprobes_all_disarmed is true, optimize_kprobe() returns early while
-   leaving the aggregator on unoptimizing_list with KPROBE_FLAG_DISABLED
-   cleared. do_unoptimize_kprobes() then checks only kprobe_disabled()
-   and leaves an armed breakpoint in kernel text that is never disarmed
-   on subsequent unregistration.
-2. If the new probe has KPROBE_FLAG_DISABLED set, the aggregator is
-   still enabled with a live jump.
-3. If kprobe_optready() is false, KPROBE_FLAG_DISABLED is cleared before
-   returning -EINVAL.
-4. If the new probe has a post_handler or optimize_kprobe() cannot
-   resume optimization, the aggregator remains on unoptimizing_list with
-   a live jump.
-
-Pass the new probe to reuse_unused_kprobe() so it respects
-kprobes_all_disarmed, KPROBE_FLAG_DISABLED, post_handler, and
-kprobe_optready(), falling back to a disarmed or normal breakpoint with
-cooling when optimization cannot be resumed. Also check
-kprobes_all_disarmed (excluding trampoline kprobes) when disarming in
-do_unoptimize_kprobes() and unoptimize_kprobe(), and avoid disarming the
-breakpoint twice in __disarm_kprobe().
-
-Link: https://lore.kernel.org/all/20261212110432.59937-3-mhiramat@kernel.org/
-
-Fixes: 6274de4984a6 ("kprobes: Support delayed unoptimizing")
-Fixes: 0490cd1f9d99 ("kprobes: Reuse unused kprobe")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- kernel/kprobes.c | 102 +++++++++++++++++++++++++++++++++++++----------
- 1 file changed, 82 insertions(+), 20 deletions(-)
-
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index d7d11cb59a21a..9a1790453c5f7 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -633,11 +633,13 @@ static void do_unoptimize_kprobes(struct list_head *unopt_list,
- 		/* Switching from detour code to origin */
- 		op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
- 		/*
--		 * Disarm probes if marked disabled and not gone. Unhashed probes
-+		 * Disarm probes if marked disabled (or globally disarmed,
-+		 * excluding trampoline kprobes) and not gone. Unhashed probes
- 		 * were disarmed before they were unhashed.
- 		 */
--		if (kprobe_disabled(&op->kp) && !kprobe_gone(&op->kp) &&
--		    !hlist_unhashed(&op->kp.hlist))
-+		if ((kprobe_disabled(&op->kp) ||
-+		     (kprobes_all_disarmed && !arch_trampoline_kprobe(&op->kp))) &&
-+		    !kprobe_gone(&op->kp) && !hlist_unhashed(&op->kp.hlist))
- 			arch_disarm_kprobe(&op->kp);
- 		if (kprobe_unused(&op->kp)) {
- 			/*
-@@ -985,14 +987,18 @@ static void force_unoptimize_kprobe(struct optimized_kprobe *op)
- 	op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
- }
- 
--/* Unoptimize a kprobe if p is optimized */
--static void unoptimize_kprobe(struct kprobe *p, bool force)
-+/*
-+ * Unoptimize a kprobe if p is optimized.
-+ * Returns true if this function already disarmed the breakpoint.
-+ */
-+static bool unoptimize_kprobe(struct kprobe *p, bool force)
- {
- 	struct optprobe_generation *cur;
- 	struct optimized_kprobe *op;
-+	bool disarmed = false;
- 
- 	if (!kprobe_aggrprobe(p) || kprobe_disarmed(p))
--		return; /* This is not an optprobe nor optimized */
-+		return false; /* This is not an optprobe nor optimized */
- 
- 	op = container_of(p, struct optimized_kprobe, kp);
- 	cur = &optprobe_gens[optprobe_cur_gen];
-@@ -1006,9 +1012,18 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
- 				 * for cooling down (or freeing if unused).
- 				 */
- 				force_unoptimize_kprobe(op);
--				/* Disarm probes if marked disabled and not gone */
--				if (kprobe_disabled(&op->kp) && !kprobe_gone(&op->kp))
-+				/*
-+				 * Disarm probes if marked disabled (or globally
-+				 * disarmed, excluding trampoline kprobes) and
-+				 * not gone.
-+				 */
-+				if ((kprobe_disabled(&op->kp) ||
-+				     (kprobes_all_disarmed &&
-+				      !arch_trampoline_kprobe(&op->kp))) &&
-+				    !kprobe_gone(&op->kp)) {
- 					arch_disarm_kprobe(&op->kp);
-+					disarmed = true;
-+				}
- 				if (kprobe_unused(&op->kp)) {
- 					hlist_del_init_rcu(&op->kp.hlist);
- 					list_move(&op->list, &cur->freeing_list);
-@@ -1023,8 +1038,10 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
- 				 * Already unoptimized, move to freeing list for
- 				 * release afterwards.
- 				 */
--				if (!kprobe_gone(&op->kp))
-+				if (!kprobe_gone(&op->kp)) {
- 					arch_disarm_kprobe(&op->kp);
-+					disarmed = true;
-+				}
- 				hlist_del_init_rcu(&op->kp.hlist);
- 				list_move(&op->list, &cur->freeing_list);
- 				kick_kprobe_optimizer();
-@@ -1034,11 +1051,11 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
- 			list_del_init(&op->list);
- 			op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
- 		}
--		return;
-+		return disarmed;
- 	}
- 
- 	if (!kprobe_optimized(p))
--		return;
-+		return false;
- 
- 	/* Optimized kprobe case */
- 	if (force) {
-@@ -1049,16 +1066,17 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
- 		list_add(&op->list, &cur->unoptimizing_list);
- 	}
- 	kick_kprobe_optimizer();
-+	return false;
- }
- 
- /* Cancel unoptimizing for reusing */
--static int reuse_unused_kprobe(struct kprobe *ap)
-+static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
- {
- 	struct optimized_kprobe *op;
- 
- 	/*
- 	 * Unused kprobe MUST be on the way of delayed unoptimizing (means
--	 * there is still a relative jump) and disabled.
-+	 * there is still a relative jump) or cooling down, and disabled.
- 	 */
- 	op = container_of(ap, struct optimized_kprobe, kp);
- 	WARN_ON_ONCE(list_empty(&op->list));
-@@ -1066,13 +1084,52 @@ static int reuse_unused_kprobe(struct kprobe *ap)
- 	if (optprobe_queued_cooling(op))
- 		return 0;
- 
--	/* Enable the probe again */
--	ap->flags &= ~KPROBE_FLAG_DISABLED;
-+	/*
-+	 * If all kprobes are disarmed, or the new disabled probe has a
-+	 * post_handler (which cannot reuse the jump on enable_kprobe()),
-+	 * forcibly unoptimize and disarm it now so it does not stay on
-+	 * unoptimizing_list with a live jump or leave a dangling breakpoint.
-+	 */
-+	if (kprobes_all_disarmed || (kprobe_disabled(p) && p->post_handler)) {
-+		force_unoptimize_kprobe(op);
-+		if (!kprobe_gone(ap))
-+			arch_disarm_kprobe(ap);
-+		list_move(&op->list,
-+			  &optprobe_gens[optprobe_cur_gen].cooling_list);
-+		kick_kprobe_optimizer();
-+		return 0;
-+	}
-+
-+	/*
-+	 * If only the new probe is disabled (and has no post_handler), leave
-+	 * ap disabled on unoptimizing_list so a subsequent enable_kprobe() can
-+	 * reuse the jump without synchronous IPIs, while
-+	 * do_unoptimize_kprobes() will disarm it if it remains disabled.
-+	 */
-+	if (kprobe_disabled(p))
-+		return 0;
-+
- 	/* Optimize it again. (remove from 'op->list') */
- 	if (!kprobe_optready(ap))
- 		return -EINVAL;
- 
--	optimize_kprobe(ap);
-+	/* Enable the probe again */
-+	ap->flags &= ~KPROBE_FLAG_DISABLED;
-+	if (!p->post_handler)
-+		optimize_kprobe(ap);
-+
-+	/*
-+	 * If optimization could not be resumed (e.g. post_handler is set,
-+	 * kprobes_allow_optimization is false, or arch_check_optimized_kprobe()
-+	 * rejected it), forcibly fall back to an armed normal breakpoint and
-+	 * cool down the detour buffer.
-+	 */
-+	if (!list_empty(&op->list) && optprobe_queued_unopt(op)) {
-+		force_unoptimize_kprobe(op);
-+		list_move(&op->list,
-+			  &optprobe_gens[optprobe_cur_gen].cooling_list);
-+		kick_kprobe_optimizer();
-+	}
- 	return 0;
- }
- 
-@@ -1301,7 +1358,8 @@ static void __disarm_kprobe(struct kprobe *p, bool reopt)
- 	lockdep_assert_held(&text_mutex);
- 
- 	/* Try to unoptimize */
--	unoptimize_kprobe(p, kprobes_all_disarmed);
-+	if (unoptimize_kprobe(p, kprobes_all_disarmed))
-+		return;
- 
- 	if (!kprobe_queued_unopt(p)) {
- 		arch_disarm_kprobe(p);
-@@ -1340,7 +1398,6 @@ static void __init init_optprobe(void)
- 
- #define init_optprobe()				do {} while (0)
- #define optimize_kprobe(p)			do {} while (0)
--#define unoptimize_kprobe(p, f)			do {} while (0)
- #define kill_optimized_kprobe(p)		do {} while (0)
- #define prepare_optimized_kprobe(p)		do {} while (0)
- #define try_to_optimize_kprobe(p)		do {} while (0)
-@@ -1350,7 +1407,12 @@ static void __init init_optprobe(void)
- #define wait_for_kprobe_optimizer_locked()			\
- 	lockdep_assert_held(&kprobe_mutex)
- 
--static int reuse_unused_kprobe(struct kprobe *ap)
-+static inline bool unoptimize_kprobe(struct kprobe *p, bool force)
-+{
-+	return false;
-+}
-+
-+static int reuse_unused_kprobe(struct kprobe *ap, struct kprobe *p)
- {
- 	/*
- 	 * If the optimized kprobe is NOT supported, the aggr kprobe is
-@@ -1636,7 +1698,7 @@ static int register_aggr_kprobe(struct kprobe *orig_p, struct kprobe *p)
- 			init_aggr_kprobe(ap, orig_p);
- 		} else if (kprobe_unused(ap)) {
- 			/* This probe is going to die. Rescue it */
--			ret = reuse_unused_kprobe(ap);
-+			ret = reuse_unused_kprobe(ap, p);
- 			if (ret)
- 				return ret;
- 		}
+Hannes
 -- 
-2.53.0
-
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
