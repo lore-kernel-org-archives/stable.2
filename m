@@ -1,60 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422117;
-	b=jEkIbyMO1iAC1rCpdCJ5fWFvW4rpdTlxY/yCfkaakJFZ5jxkDe7rZLxMe/+NgWhpjmDs
-	 vl721+sNdsPDIU41JMHhUpgxOOer1QYTxCntAL/Ux8xu2XaGTi7nb5FUq+TiHuBGAVr95
-	 bY9YS4L4vbJ/eNbQlz9ZeGA+XN4IPXGaz+J2xiAVWkotLq2MT+pO78XNeTsTtRvpgfWsa
-	 Iusj49uq/pItLwxjk/rnAL9fbpeU5YtiWXEDp3b5IPPIqhisJFXQ5xDzXjzkI5GOKLLFN
-	 WwI+c/aLWGvXCObhi5UY7MdUeI8mc9CM6AySc/m37dIUFJEYNApnpMECqSrK0NOWHqw==
+	t=1797422511;
+	b=uUZnhOI83YDp+tpH31HeMVJ6EC/OsHGHmw8G5ZDYxakp0LrBazT9DDmvHWWUXqCZqNcc
+	 w70c/0PYqeHXtph9j+eJofGQ/lT6ZmaW3SCmxXCjMJNbHserKh4QuoJvwbV7p+kn4W6kz
+	 oUT8xL//FUsvObK3Qp0jc4YWEd4p4ouSGzN2Kn+3Aa5sZB+i9qYueLdsweSVZr/XEnBWs
+	 XR3FxFIBUSfqhBhaz2bgCYE3RCXo2Zq1kuvKz82LjDUvxePWRRHvqmRXy32cyw66XyvTP
+	 Wecq+1t1bzlndVzPgnGW97Hz1kmEejreEdHqEKiouZbovAaZ7Jn/bktH6yRAy3EOU4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422117;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=a9UZkGyJLhck9CpzolVJKZBpW5Fz/8bztxXUDTGQI5c=;
-	b=L2wCN2KmKxuk7xN1zDhjjz/PHEtFy1+lXucEJMkT+hukdq3IhVbUuPhU+5dGHLqOfrTb
-	 zKcDCJ59EWmdGrINxLjyBrJ/osnLt0zm93Uf/ggzPLtAcXjhzQc0tciSQwzfchskolrH0
-	 aoIBLbTTEPX1Ayx6h3VqMcnBWbc+Q58uTEzf07rT9voge2a4Cw3/WjpMS8m0pNyAZGEyR
-	 8Gh5rV1XeXbyZVftrLjDbfW/pitfhqrv4STJP22zffcF4zKpjMUhBkss4G6IkCN2+CYBf
-	 UA8BObvS8L+WqmTtTkCU7D9lNRzjxlc2KfLltW46kRPxnb5CKhUnTpWPSc72l9XMrYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422511;
+	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:MIME-Version:
+	 Content-Type:Content-Disposition;
+	bh=B1/MiDbkGnxHH57Yy+ZUBXoVFal9sSAxKuJntoF9F9E=;
+	b=RGCVCfEVGUX46dVDqRTD+GjOf9W4BdN2uiK9ThviuIzCGNzg+Op6p/6GDS5dolZrWDoP
+	 wdz2lQBOs+bvXrOD4bHTsriAOHUwG/+KFlhQLYqZzXkZtslTyL5MsJcYAX/zpBnyl6OwB
+	 UYb3IiNF2dgP/jvpqNYyPMKErUPvuvGuHuGt6di17c0W70eDlzTHFCT22VGjsrSVnHfHI
+	 tMgaanceIgQSVj5qrvfmbDrc8nYDLPW4WsVYn1QSGH9996utvbVpVmoouq8JMDK3JVyio
+	 JaTy/lq0CLotHibIjFWvgeYhr6yjw1sWtb3GzVhIDZsbtjvwqYnyWj3mHPAi+Ar7Dog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kW4glrij;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=US6z2hZu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20874606A31D;
-	Wed, 16 Dec 2026 11:55:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 316A2606A322
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:01:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kW4glrij
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B5581F00936;
-	Wed, 16 Dec 2026 11:55:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=US6z2hZu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58E261F00936
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:01:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797422117;
-	bh=a9UZkGyJLhck9CpzolVJKZBpW5Fz/8bztxXUDTGQI5c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kW4glrijBid2LYpAzh53zzM3gogstpM6Ax46RVHlUK4nGIyvkHTWhVmW5AHbt6JM0
-	 gTA3ScFDSE7DjnPYXXqkGDIZ9MDUVXDyZpfTsANX+stSIUROru8b60bMKLUP/7JS/q
-	 ygeqq6WHAeYPY+ZSnXFAPE6f9Vma3Aehnz+f+mJiRG7YTNs9z/mGcpy8mmnpDtVZh5
-	 SXaApImFTDWrxLyKL3ap6PQOZZiZ21VX3sFmXQWjo6wY9GZZ6MeUVdUT5C2tJmoSaM
-	 u1E16qsqGoZOz9mCHmKhwdJAitpHESpFAbbRcNQ8wE4SvB3EWnoraYtpAuLyGjiYUZ
-	 LJ1Syr9eBx8wQ==
-Date: Wed, 16 Dec 2026 11:55:11 +0000
-From: Simon Horman <horms@kernel.org>
-To: netdev-bot+sashiko@kernel.org
-Cc: claudiu.beznea@kernel.org, niklas.soderlund@ragnatech.se,
-	paul@pbarker.dev, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com,
-	sergei.shtylyov@cogentembedded.com, mitsuhiro.kimura.kc@renesas.com,
-	claudiu.beznea@tuxon.dev, netdev@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	claudiu.beznea.uj@bp.renesas.com, stable@vger.kernel.org
-Subject: Re: [PATCH] net: ethernet: ravb: Stop TX queues synchronously before
- freeing the rings
-Message-ID: <20261216115511.GC192805@horms.kernel.org>
-References: <20261208105319.3734439-1-claudiu.beznea@kernel.org>
- <179707350332.3148.1459034174078311211@kernel.org>
+	s=k20260515; t=1797422510;
+	bh=B1/MiDbkGnxHH57Yy+ZUBXoVFal9sSAxKuJntoF9F9E=;
+	h=Date:From:To:Subject;
+	b=US6z2hZuI0hTHPBEaXQHcIzunO+eDyonrtoSn7w+kOSGgJCPKoxcBxcHkjv0oN3DM
+	 NlKgQr60Unbt/iSCIksgu22LV1MUALfBhh74CVd/7Gj6gcU+Ezk9xO8pqwr/6VaQKa
+	 i95TayznhG1CBH8SsUHUKMKdweTceZr0YP/h89GXNWG19C4Bt47sriLdjPlEb1RDn6
+	 p9h/gN5nzkU8nxfUFVNsYAZNwKG2GV939vEcLd3m4lzt+F/PLAp/SjXnkbD/8PiSuO
+	 xvUhuemfcPWgQhbqsJcGC+KoNyg3zIvADbr9Sxa1vWLthFYhrT+sd8Ow56/eIEXOMy
+	 rwKmTcCYg8VVw==
+Date: Wed, 16 Dec 2026 12:01:48 +0000
+From: Lee Jones <lee@kernel.org>
+To: stable@vger.kernel.org
+Subject: [STABLE] KVM: arm64: pKVM FF-A security fixes for 6.18.y, 6.12.y,
+ and 6.6.y
+Message-ID: <20261216120148.GA1826441@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,40 +54,30 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179707350332.3148.1459034174078311211@kernel.org>
 
-On Sat, Dec 12, 2026 at 11:05:03AM +0000, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 4 potential
-> issue(s) to consider.
-> 
-> Critical: 0 · High: 2 · Medium: 2 · Low: 0
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [High] The fix is incomplete: two other paths in the same driver can
->   still hit the NULL dereference this commit fixes.
-> - [High] In ravb_close(), the new netif_tx_disable() at line 2389 runs
->   after the PTP TX-timestamp list (priv->ts_skb_list) has been torn down…
-> - [Medium] On the suspend path, the TX-timeout work can be queued after
->   ravb_close() has cancelled it.
-> - [Medium] The new synchronous TX stop at line 2389 comes after
->   ravb_stop_dma() (line 2370).
+Stable folks,
 
-Hi Claudiu,
+Please consider the following upstream pKVM FF-A security fixes from v7.2
+for Stable inclusion.  They landed alongside the two arm_ffa driver fixes
+(b4d961351aa8 / CVE-2026-68400 and 3383ffb7ef93 / CVE-2026-68401) which
+are already in Stable, but lacked Cc: stable tags:
 
-Thanks for your patch.
+  8c6db30d7952 ("KVM: arm64: Fix bounds checking in do_ffa_mem_reclaim()")
+  a6b49d27c179 ("KVM: arm64: Validate the offset to the mem access descriptor")
+  6a7a181f6921 ("KVM: arm64: Ensure FFA ranges are page aligned")
+  2bd3c6c702f3 ("KVM: arm64: Zero out the stack initialized data in the FFA handler")
 
-Of the 4 issues above, the 1st, 2nd and last seem to warrant addressing
-in a v2 of this patch/patch-set. Although I think it could be argued that
-the 1st issue is follow-up material.
+In particular, v6.18.y (b39b08e6bee8) and v6.12.y (6e902bea625b) already
+picked up b4d961351aa8, which changed ffa_mem_desc_offset() to use
+buf->ep_mem_offset, so without a6b49d27c179 pKVM reads buf->ep_mem_offset
+without bounds validation.
 
-The 3rd issue looks like follow-up material to me.
+Applicability and clean-apply status:
 
-pw-bot: changes-requested
+  - v6.18.y: all 4 commits apply cleanly
+  - v6.12.y: 8c6db30d7952, a6b49d27c179, and 6a7a181f6921 apply cleanly
+    (I can follow up with a manual backport of 2bd3c6c702f3 for v6.12.y)
+  - v6.6.y:  8c6db30d7952 and 6a7a181f6921 apply cleanly (the other two
+    fix commits introduced in v6.11)
