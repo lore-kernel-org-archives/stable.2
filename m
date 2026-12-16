@@ -1,56 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381351;
-	b=PdMcon23hZ1unLHySahzsx49ftVtBKbnew0rcZT1oiF/RHhxLnvcmVXTw/WFf4K88zAX
-	 PBCT3F6UnPEybTZfju6SUuS8RGiK7GI82ixVYf3H7gBAmMLLof6AMcktMoK3BSkND6paV
-	 LpgAGDL8bAS0OLS3gzPB1t6/aBZ6KC9OEynHW5zmfgUnz+atLDwH/Jj/QqPkazN2WU2R9
-	 YvYHXlq6j07TarwnCADxiNI/gMUvMZmY1EwyUa2nWwWESWIIjOFH/PjkD1oMw9Fsx7RM8
-	 3DIiFmWDjdGBv30goSfaHyWTF5kjUe2igpiC+pljasfv6ThU3HDmzMS+ZA9JX4TyJsQ==
+	t=1797381433;
+	b=1/GzalHFgLtE/Uu6BEul8iKl8VIwWmjCDX3KiDssmXWv+PJd9hN7KDa/GA6fC8fJm17B
+	 hjNpeHn8af23Avw2N/IrHSpBWTGOnIfThV/fa3QXo6cEBl3AkB8MenaILOXgFXtTRZktg
+	 Z519vSQF9TapzDzSMUA7D00tov0Gt8KHzzSDkhXFTatm3n5TAdv1CHddsgkoOhkxl7/VC
+	 Co1LQeM+ZQgreqL6w2I4GzJv4ltea6vToElMgEDWz6DO811ojl9GPiLR42mSW53XlHxEJ
+	 D2BVgxZrEFXeYpzGOtknEoNMJtPBf9VLdRfvQO2Oko2Xu8UdmXsfsv0nTqvktM0UxMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381351;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uDNg1xphT6AbtyFmcwEjKXDfC631/yLkXo6gVMh6cRc=;
-	b=fZcsrO61dhR7RyDqGK+Rdw5vXdvMdevKDqhGVIVIXITPs2gTcnpEg9SgHDUu/ZgsH0p+
-	 qvd/FJ2U57IEvaXX+qEuTP28FETYtPEF0cAYZhNpr3ANY7T0Me9coZ3FZazElPaXjm/jd
-	 K6QDrEA7gcmKji3bC7cPuAvkBjtCLKRLQdZic2/IFR6OXN+fgG1RQzwYZuUT9zumD2FzX
-	 yxw1HI1naaZ01KTaG+ML4lvj7lp0FothI7/fr/fedTI+lQ/jJz3ePT+eGKIn0pGjV/PmE
-	 oe2gRwvLZhzykUUiaoS4sBEvuwuRSRqND6IB4j/GeahMCfHWTjEjAxw0sBHB/QALuUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381433;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=gEStpDTIQFiwOHqfB01koH4RLeFajTBjx2+u7nqLVvU=;
+	b=2BOtvCpptBQAnKjRqJhBo9PixDYmhtCZjbjODpoVFsrakBSGBlmcYVj7umQIfWoyxwWm
+	 0pJP2laQQqLZzViJbyUe/f4gFStO6EUGtMiAe5L+CHN4RfFfwfmvV/E+RrQV5OmizZ0xZ
+	 VfJR9EXx8TgBl0oRnfJFw75ZtMpjwF16Cd84y+7iDyzzLoc5/jvpYEBynwc6a10O8ecz/
+	 DZ6r0AQI30yS9WCfniYe7zwX7JbhmAJGDrP5yTrPJxC8HEo6uBUQ3V8jcnoNIIU8vWJxh
+	 WfQw1oyjkjSjyN4ua4draHwneY23MMZO9KPYYJuyisZ6XQ5EvIGbbkV02xvt+FRafKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAPOApR9;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="n/BfAfsX";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C37606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:35:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E09606A324;
+	Wed, 16 Dec 2026 00:37:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAPOApR9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A491B1F01562;
-	Wed, 16 Dec 2026 00:35:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797381351;
-	bh=uDNg1xphT6AbtyFmcwEjKXDfC631/yLkXo6gVMh6cRc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dAPOApR9c4vK7RykSKXu/Y2B/UOq2Sb8SOgby5bf3OR9ls4yv8xwbKVT8Z/xok8yb
-	 sFHOIXj3rUkI489+ghaN+R5ebK9ATbIyodiJflSQnKIAphAhJxY0ANdmYuLddesMw7
-	 WkWO3N2ZwHehkXMGrAqzz7wC7kcSbgdI7GxIL7cIw1ZE9oFK0JfHFrnNvQbhcPpRoh
-	 ZexWnexGGHMG6+JIPqRS8sNHmuGmkUtJv5EepEHI1FoDvIbIXb2Eo/7BkKLmj8JpQ0
-	 wIDq3JwgDBA5Xhwjzv4FHNB8Ygaay1mONQDrjkoaYsaArTAWqyXjd7H1KPyRmFHgNV
-	 +M2JcDR97K6Ag==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Priyanka Mani <priyankamani2100@gmail.com>,
-	stable <stable@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] usb: gadget: uvc: fix dwFrameInterval array leak on frame removal
-Date: Tue, 15 Dec 2026 19:35:49 -0500
-Message-ID: <20261216003514.1167395-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121532-defendant-palpitate-b9e4@gregkh>
-References: <2026121532-defendant-palpitate-b9e4@gregkh>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=n/BfAfsX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61F661F00936;
+	Wed, 16 Dec 2026 00:37:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797381433;
+	bh=gEStpDTIQFiwOHqfB01koH4RLeFajTBjx2+u7nqLVvU=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=n/BfAfsX8t6MxF2djKGgsuafHYDdQc+uc7OWAYd7XxsUHShvt+fouRclPIlyfL2gn
+	 pVVwV4BAI46pmMQ0IUIp0x6Kf1qcDwTeBJeK45Y1lG8AFtq0wrXQJpxlpWo+xtU1oZ
+	 uqEwgP29Ude0gb10SgfEI+pN68d6S+KrEXIJ/a7Y=
+Date: Tue, 15 Dec 2026 16:37:12 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
+	leon@kernel.org,jgg@nvidia.com,james.bottomley@hansenpartnership.com,
+	hagen@jauu.net,david@kernel.org,mason@kernel.org,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org>
+References: <20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org>
+Subject: [merged mm-stable] mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch removed from -mm tree
+Message-Id: <20261216003713.61F661F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,78 +53,87 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Priyanka Mani <priyankamani2100@gmail.com>
 
-[ Upstream commit 8709574b038995b47a473dd4073ee62baf02f87c ]
+The quilt patch titled
+     Subject: mm/hmm: refuse secretmem VMAs in hmm_range_fault()
+has been removed from the -mm tree.  Its filename was
+     mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault.patch
 
-uvcg_frame_dw_frame_interval_store() allocates the frame interval array
-and stores it in uvcg_frame::dw_frame_interval. The array is only freed
-when it is replaced by a later write to the dwFrameInterval attribute.
+This patch was dropped because it was merged into the mm-stable branch
+of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-Frame items use the generic uvcg_config_item_release(), which frees the
-frame itself but not the interval array, so the array is leaked every
-time a frame directory is removed after dwFrameInterval was written.
-This happens on every normal teardown of a configfs UVC gadget, and
-kmemleak reports it as:
+------------------------------------------------------
+From: Chris Mason <mason@kernel.org>
+Subject: mm/hmm: refuse secretmem VMAs in hmm_range_fault()
+Date: Sun, 29 Nov 2026 09:47:02 +0100
 
-  unreferenced object 0xffff8881027f5040 (size 8):
-    comm "uvc-frame-inter", pid 281, jiffies 4294827366
-    hex dump (first 8 bytes):
-      15 16 05 00 00 00 00 00                          ........
-    backtrace (crc 60980708):
-      __kmalloc_noprof+0x4ca/0x7a0
-      uvcg_frame_dw_frame_interval_store+0x299/0x440 [usb_f_uvc]
-      configfs_write_iter+0x2ac/0x490
-      vfs_write+0x60f/0x1100
-      ksys_write+0xf9/0x1d0
-      do_syscall_64+0xfa/0x5e0
+secretmem folios are removed from the directmap.  GUP refuses secretmem
+VMAs for that reason, but hmm_range_fault() hands out secretmem folios to
+drivers.
 
-Give frames their own release callback that frees the interval array
-together with the frame.
+Consequently, drivers that are not aware of this might access these folios
+through the direct map, resulting in a kernel page fault.  For example,
+the rxe ODP code accesses the folios through kmap_local_page() when
+copying data or performing atomic operations on a memory region.
 
-The leak was found with kmemleak while exercising configfs gadget
-functions in a VM.
+Let's fix it by refusing secretmem VMAs in hmm_range_fault(), just like
+GUP does.
 
-Fixes: 46919a23ee87 ("usb: gadget: uvc: configfs support in uvc function")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Priyanka Mani <priyankamani2100@gmail.com>
-Link: https://patch.msgid.link/7f7db2bcb2c5d248cf72a270bd18afc71cf01559.1793687064.git.priyankamani2100@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: adapted non-const uvcg_frame_item_ops to a single uvcg_frame_type instead of two frame types ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/usb/gadget/function/uvc_configfs.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+This has low urgency, as it requires registering secretmem with a driver
+that uses hmm_range_fault(), such as rxe ODP.
 
-diff --git a/drivers/usb/gadget/function/uvc_configfs.c b/drivers/usb/gadget/function/uvc_configfs.c
-index 015a7bbd9bbfe..da9dbcaab772f 100644
---- a/drivers/usb/gadget/function/uvc_configfs.c
-+++ b/drivers/usb/gadget/function/uvc_configfs.c
-@@ -1306,8 +1306,20 @@ static struct configfs_attribute *uvcg_frame_attrs[] = {
- 	NULL,
- };
+[akpm@linux-foundation.org: s/directmap/direct map/, per Mike]
+[david@kernel.org: adjust description and comment]
+Link: https://patch.msgid.link/20261129-hmm_secretmem-v1-1-113c4f5e18a1@kernel.org
+Fixes: 1507f51255c9 ("mm: introduce memfd_secret system call to create "secret" memory areas")
+Signed-off-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Leon Romanovsky <leon@kernel.org>
+Cc: James Bottomley <james.bottomley@hansenpartnership.com>
+Cc: Hagen Paul Pfeifer <hagen@jauu.net>
+Cc: <stable@vger.kernel.org>
+
+ mm/hmm.c |    6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+--- a/mm/hmm.c~mm-hmm-refuse-secretmem-vmas-in-hmm_range_fault
++++ a/mm/hmm.c
+@@ -28,6 +28,7 @@
+ #include <linux/pci-p2pdma.h>
+ #include <linux/mmu_notifier.h>
+ #include <linux/memory_hotplug.h>
++#include <linux/secretmem.h>
  
-+static void uvcg_frame_release(struct config_item *item)
-+{
-+	struct uvcg_frame *frm = to_uvcg_frame(item);
-+
-+	kfree(frm->dw_frame_interval);
-+	kfree(frm);
-+}
-+
-+static struct configfs_item_operations uvcg_frame_item_ops = {
-+	.release	= uvcg_frame_release,
-+};
-+
- static const struct config_item_type uvcg_frame_type = {
--	.ct_item_ops	= &uvcg_config_item_ops,
-+	.ct_item_ops	= &uvcg_frame_item_ops,
- 	.ct_attrs	= uvcg_frame_attrs,
- 	.ct_owner	= THIS_MODULE,
- };
--- 
-2.53.0
+ #include "internal.h"
+ 
+@@ -598,7 +599,7 @@ static int hmm_vma_walk_test(unsigned lo
+ 
+ 	if (!vma_test_any(vma, VMA_IO_BIT, VMA_PFNMAP_BIT) &&
+ 	    !vma_test_single_mask(vma, VMA_SHADOW_STACK) &&
+-	    vma_test(vma, VMA_READ_BIT))
++	    !vma_is_secretmem(vma) && vma_test(vma, VMA_READ_BIT))
+ 		return 0;
+ 
+ 	/*
+@@ -611,6 +612,9 @@ static int hmm_vma_walk_test(unsigned lo
+ 	 *
+ 	 * Devices must not gain ordinary write access to shadow stacks.
+ 	 *
++	 * secretmem folios have no direct map and drivers are not aware of
++	 * that; refuse such mappings, just like GUP does.
++	 *
+ 	 * If a fault is requested for an unsupported range then it is a hard
+ 	 * failure.
+ 	 */
+_
+
+Patches currently in -mm which might be from mason@kernel.org are
+
+mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
+mm-mlock-dont-mlock-zone_device-folios.patch
+mm-madvise-stop-madv_guard_install-on-a-fatal-signal.patch
 
