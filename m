@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420729;
-	b=uR5jTmixoop7LRVSxoVfgHRNN19SHegMeUULc6AVY3PAtcXcQHDByKfFnskZPVP4Ia+f
-	 jiRS9OtmfM88jdos8M7s8vMFJ7m3z8Rh2q909YYyjSNl7SfVqab5WsUYl/s3rCFQMoD66
-	 YG4A71BoopQg5om0jKZie6kPOVYeBYKqxkK/CIlLw54rECgWt/fG9ooi0YZ9FaefaPxeY
-	 10pC++JiwbkqaxOrknNQ/rbl9c3ClTWcVb1HVk0WlaJbN1zBBU0FBcPFfld8AYywKX8EK
-	 CJVZQT3XHCnpj7dmEZqYc6Sv4+Bh1hSpvjLDWzj94PzF7wV4PKt6S+ckLb5TDWOlNzA==
+	t=1797420732;
+	b=yRXC/oZZc2NvtIChoroCLDjzs5yURit8196QnDkxwasyMcgvr2HuwjuCmRoRre7OJCX7
+	 wc9StOlTl+qIa1hkPdxqKhmSeUwKC80G9ueAcmaHd4e575Fb+wHEB5FPd3mJEmlkwtsbp
+	 Hdct35VpGMBoF7ZnBvxWPMZcE8q6zZgqrGvXadI7C/LSqo8VF5wnGvzrswx3PdDt8KusI
+	 N1rP4QQ/zI07SK7uUM2akuOpuw+HpNwYV/y+2gnyX8yeY1Pap9rfP2wCo3iq1xdqk96tu
+	 W9ppwGDecsPz2ss1Z/KefPPpRczyGFjnbDbwyhJTCELVDNTrrMceosllekbKabC4+/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420732;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=UmNCMHu3/KivgLHaXQBU+rC6d000r4y1qFdhj28IXiQ=;
-	b=L93jmM0dZeHE6JE7WYplC/oNUF1kyTXm8MRqNg/iD/YL1BGlT4dscrC1CCbcWQeTaQ9h
-	 ayXGZ+fSXFQNjFx97DdoPixlOgtbG/RT+Cnc27N7fEJxwTn20XD53d0kbuBdzGP+x2Zfu
-	 Aet36eOaFSIZm2Z9uQUr8dqNrRIfi2f+CzQyh0EcFlO83QYK1PzAgXrtcTWjqEqj2dXvI
-	 5rOkbhWGxFDYHXbsv/PXSNlHqS8bdrLqqtUTz4950vy4gtdcD01FDACpnssZ9RtVocmUb
-	 CwWbIU2PrlCamUbaHK10qezVM9pUjbAP8VzJP4K8KrFTtnbCzzGSsilowNvj2pv6+Gw==
+	bh=iJTCHq1z5DoVbkC83h0NJCDh2ftf5XvDJKDf0jmh/mk=;
+	b=Efnr3z3CgoqPNzctw1Ls++dX8pgTRGkBnTWcsgppxQ2PJMr4Q6fdpxo6xrJ+sU40v0jD
+	 emQTpM9f6v9MZQIwYGKE4CpUv88QnWN/4u8miyE1rqHQ8D/K4zMmXzKt8VzTGc9IhjSOs
+	 PBk7kMUX+K5f2GsxWJZMi7GpqOSMqgQ78DvzxcXvg0UAkgnepNLcyOfTAa5iz8G5TRkeV
+	 3WA03VP9iMxwMoGzSJC54J+XDyHXxPZgcBDeNukMi6dGvOYy8duhWaVL5Z5tOyIHmD/x+
+	 E6TSZs/J7388XEPcxvz6K4wr7Hs8GFeXMObMElbbdpRsnpIW9qi6K0/GH8xOFdufg0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=npmZas5k;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RF4Zoj1P;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABD9606A326
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:32:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29E98606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:32:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=npmZas5k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EC5F1F00936;
-	Wed, 16 Dec 2026 11:32:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RF4Zoj1P
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 774FC1F01566;
+	Wed, 16 Dec 2026 11:32:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420729;
-	bh=UmNCMHu3/KivgLHaXQBU+rC6d000r4y1qFdhj28IXiQ=;
+	s=korg; t=1797420732;
+	bh=iJTCHq1z5DoVbkC83h0NJCDh2ftf5XvDJKDf0jmh/mk=;
 	h=Subject:To:Cc:From:Date;
-	b=npmZas5keNTXD8155JC6EN3IIpCjCeWIUag0LzdP+9sd7b2tfYcaGaBa7kufCRLqi
-	 5Y5Rjo97qA5QupsNGX7HQZDYC4FghJyTE5dAQj1ChnTNSAyziQLnR8m+eGVe4p6WmQ
-	 8dVX7ZYhP5VVKXG9PPpcwKatYn6ITmK4gSa8A8bs=
-Subject: FAILED: patch "[PATCH] pmdomain: renesas: rcar-sysc: Fix CPG/MSTP node reference" failed to apply to 6.1-stable tree
-To: oss.patchbox@gmail.com,ulfh@kernel.org
+	b=RF4Zoj1P47BMJ6Wux8JNS+SE6FNBfIHJeP78Ln8oeZ7iGfXjpa37w81W2yGLPwZuW
+	 GA98lSXCxAPfctGGoLm7BxZMmpMWG4q6uD0gi42DGD+edEcXSQDMdOOfZhU0ya4H3g
+	 EID/lGTADx1AcrQEQr9m6BfzldCVEPjKNe6Dc7Io=
+Subject: FAILED: patch "[PATCH] pmdomain: mediatek: Don't power cycle domains on probe" failed to apply to 6.18-stable tree
+To: ryanbrue.dev@gmail.com,ulfh@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:55:50 +0100
-Message-ID: <2026121650-patriarch-rival-06d5@gregkh>
+Date: Wed, 16 Dec 2026 10:56:06 +0100
+Message-ID: <2026121606-jovial-faculty-625b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 81b7efb1926f9a21cac85d906481830b9bb072db
+git cherry-pick -x ce02e68b40f92d86395a39d5f2a096295151e3d1
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121650-patriarch-rival-06d5@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121606-jovial-faculty-625b@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,49 +79,158 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 81b7efb1926f9a21cac85d906481830b9bb072db Mon Sep 17 00:00:00 2001
-From: Yuho Choi <oss.patchbox@gmail.com>
-Date: Tue, 24 Nov 2026 15:38:08 +0000
-Subject: [PATCH] pmdomain: renesas: rcar-sysc: Fix CPG/MSTP node reference
- leak
+From ce02e68b40f92d86395a39d5f2a096295151e3d1 Mon Sep 17 00:00:00 2001
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+Date: Tue, 10 Nov 2026 19:23:57 -0600
+Subject: [PATCH] pmdomain: mediatek: Don't power cycle domains on probe
+ deferral
 
-rcar_sysc_pd_init() checks whether the device tree has a
-"renesas,cpg-mstp-clocks" node by storing the result of
-of_find_compatible_node() in the bool has_cpg_mstp. The returned node
-has its reference count raised, and the reference is lost when the
-pointer is converted to a bool. rcar_sysc_pd_init() runs once as an
-early initcall, so this leaks a single reference at boot.
+scpsys_add_one_domain() powers each domain on as soon as it is added,
+before the probe has looked up the supplies and clocks of the domains
+after it. When one of those is not available yet the probe defers, and
+the cleanup powers off every domain added so far, whatever state it was
+found in. The retry then powers them all on again.
 
-Keep the node in a local variable and put it after the check.
+A bootloader that leaves the display scanning out does not survive
+that. On the Amazon Fire HD 10 (MT8173), mfg_async's domain-supply comes
+from the MT6397 PMIC, which registers after the power controller first
+probes, and power cycling the MM domain under the running display hangs
+the SoC on almost every boot.
 
-Fixes: 1c8c77f52d10 ("soc: renesas: rcar-sysc: Enable Clock Domain for I/O devices")
+Power the domains on only once all of them have been added, so that a
+deferral leaves the hardware as it was found, and on cleanup power off
+only the domains this probe has turned on.
+
+Fixes: 59b644b01cf4 ("soc: mediatek: Add MediaTek SCPSYS power domains")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 
-diff --git a/drivers/pmdomain/renesas/rcar-sysc.c b/drivers/pmdomain/renesas/rcar-sysc.c
-index 3c8a44c6d772..20acc9dece6b 100644
---- a/drivers/pmdomain/renesas/rcar-sysc.c
-+++ b/drivers/pmdomain/renesas/rcar-sysc.c
-@@ -353,7 +353,7 @@ static int __init rcar_sysc_pd_init(void)
- 	const struct rcar_sysc_info *info;
- 	const struct of_device_id *match;
- 	struct rcar_pm_domains *domains;
--	struct device_node *np;
-+	struct device_node *np, *cpg_np;
- 	void __iomem *base;
- 	unsigned int i;
- 	int error;
-@@ -370,8 +370,9 @@ static int __init rcar_sysc_pd_init(void)
- 			goto out_put;
+diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+index 1b5cc9eb920a..6ec77ed0dd66 100644
+--- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
++++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+@@ -984,12 +984,6 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
+ 		pd->genpd.flags |= GENPD_FLAG_IRQ_SAFE;
  	}
  
--	has_cpg_mstp = of_find_compatible_node(NULL, NULL,
--					       "renesas,cpg-mstp-clocks");
-+	cpg_np = of_find_compatible_node(NULL, NULL, "renesas,cpg-mstp-clocks");
-+	has_cpg_mstp = cpg_np;
-+	of_node_put(cpg_np);
+-	/*
+-	 * Initially turn on all domains to make the domains usable
+-	 * with !CONFIG_PM and to get the hardware in sync with the
+-	 * software.  The unused domains will be switched off during
+-	 * late_init time.
+-	 */
+ 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF)) {
+ 		bool domain_is_on;
  
- 	base = of_iomap(np, 0);
- 	if (!base) {
+@@ -1001,15 +995,8 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
+ 		if (domain_is_on)
+ 			dev_warn(scpsys->dev,
+ 				 "%pOF: A default off power domain has been ON\n", node);
+-	} else {
+-		ret = pd->genpd.power_on(&pd->genpd);
+-		if (ret < 0) {
+-			dev_err(scpsys->dev, "%pOF: failed to power on domain: %d\n", node, ret);
+-			goto err_put_subsys_clocks;
+-		}
+-
+-		if (MTK_SCPD_CAPS(pd, MTK_SCPD_ALWAYS_ON))
+-			pd->genpd.flags |= GENPD_FLAG_ALWAYS_ON;
++	} else if (MTK_SCPD_CAPS(pd, MTK_SCPD_ALWAYS_ON)) {
++		pd->genpd.flags |= GENPD_FLAG_ALWAYS_ON;
+ 	}
+ 
+ 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_ACTIVE_WAKEUP))
+@@ -1087,7 +1074,7 @@ static int scpsys_add_subdomain(struct scpsys *scpsys, struct device_node *paren
+ 	return ret;
+ }
+ 
+-static void scpsys_remove_one_domain(struct scpsys_domain *pd)
++static void scpsys_remove_one_domain(struct scpsys_domain *pd, bool powered_on)
+ {
+ 	struct scpsys *scpsys = pd->scpsys;
+ 	int ret;
+@@ -1112,11 +1099,10 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd)
+ 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF))
+ 		goto put_clocks;
+ 
+-	if (scpsys->soc_data->type == SCPSYS_MTCMOS_TYPE_HW_VOTER) {
+-		if (scpsys_hwv_domain_is_enable_done(pd))
++	if (powered_on) {
++		if (scpsys->soc_data->type == SCPSYS_MTCMOS_TYPE_HW_VOTER)
+ 			scpsys_hwv_power_off_internal(pd);
+-	} else {
+-		if (scpsys_domain_is_on(pd) || MTK_SCPD_CAPS(pd, MTK_SCPD_SIMPLE_PWRSEQ))
++		else
+ 			scpsys_power_off_internal(pd);
+ 	}
+ 
+@@ -1125,7 +1111,8 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd)
+ 	clk_bulk_put(pd->num_subsys_clks, pd->subsys_clks);
+ }
+ 
+-static void scpsys_domain_cleanup(struct scpsys *scpsys, u8 *domains_idx, u8 num_probed)
++static void scpsys_domain_cleanup(struct scpsys *scpsys, u8 *domains_idx,
++				  u8 num_probed, u8 num_powered)
+ {
+ 	struct generic_pm_domain *genpd;
+ 	struct scpsys_domain *pd;
+@@ -1137,7 +1124,7 @@ static void scpsys_domain_cleanup(struct scpsys *scpsys, u8 *domains_idx, u8 num
+ 		genpd = scpsys->pd_data.domains[pd_idx];
+ 		if (genpd) {
+ 			pd = to_scpsys_domain(genpd);
+-			scpsys_remove_one_domain(pd);
++			scpsys_remove_one_domain(pd, i < num_powered);
+ 		}
+ 	}
+ }
+@@ -1374,6 +1361,7 @@ static int scpsys_probe(struct platform_device *pdev)
+ 	struct scpsys *scpsys;
+ 	int num_domains, ret;
+ 	u8 num_added_pds = 0;
++	u8 num_powered_pds = 0;
+ 	u8 *added_pds_idx;
+ 
+ 	soc = of_device_get_match_data(&pdev->dev);
+@@ -1449,6 +1437,31 @@ static int scpsys_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
+ 
++	/*
++	 * Initially turn on all domains to make the domains usable
++	 * with !CONFIG_PM and to get the hardware in sync with the
++	 * software.  The unused domains will be switched off during
++	 * late_init time.
++	 *
++	 * Do this only once every domain has got its supply and clocks,
++	 * so that a probe deferral leaves the hardware as it was found:
++	 * the bootloader may still be using a domain that is already on.
++	 */
++	for (; num_powered_pds < num_added_pds; num_powered_pds++) {
++		struct scpsys_domain *pd;
++
++		pd = to_scpsys_domain(scpsys->domains[added_pds_idx[num_powered_pds]]);
++		if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF))
++			continue;
++
++		ret = pd->genpd.power_on(&pd->genpd);
++		if (ret < 0) {
++			dev_err(dev, "%s: failed to power on domain: %d\n",
++				pd->genpd.name, ret);
++			goto err_cleanup_domains;
++		}
++	}
++
+ 	ret = of_genpd_add_provider_onecell(np, &scpsys->pd_data);
+ 	if (ret) {
+ 		dev_err(dev, "failed to add provider: %d\n", ret);
+@@ -1459,7 +1472,7 @@ static int scpsys_probe(struct platform_device *pdev)
+ 	return 0;
+ 
+ err_cleanup_domains:
+-	scpsys_domain_cleanup(scpsys, added_pds_idx, num_added_pds);
++	scpsys_domain_cleanup(scpsys, added_pds_idx, num_added_pds, num_powered_pds);
+ 	return ret;
+ }
+ 
 
