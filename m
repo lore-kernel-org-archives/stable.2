@@ -1,54 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457428;
-	b=tc66+dYYOK/FYbh5/lckjKCsoiIJpxVE+VYi10bAl+9LZu9tOnkzyTgtzII0sJPfGeyw
-	 VsYK6mQKnYgz09jMU+riEUZL01IpiaG+THDKamWWYe8DTMJYGCGjmenQRDhZoIuTU6fJC
-	 fBsBvnkLdh/sX1DhpPT6849PnAEniP8yjShSGXNALrGPrdLuOk8o+wCCHCdLzcX4Kyzdk
-	 imPU4bsT9AQq5e4pNge5dpPnAFBywD4J42AjC7hnxurpdMKybX1+yDNWcNks/1+k0YSQz
-	 pRI0us4PUjSdHKqZYPlaEVZAoeFZJaKj4t8XbiAuyN00JPWEoIrdomfa4YNBPqL4GGg==
+	t=1797457474;
+	b=MU/uDhxs2uHONLNgkhV1ShZEE3XzEBgKT9qkF05qLve9E1KJD7qTBwK/jD0jzek4eNcj
+	 YYcvEsmC2rbOEtyNTDDt43b/Y4gle/ZlOvChc2d5Gd3GF8ytM+FyC/H1UPQT16cXUrsIH
+	 NEHW2rj/G5U4FsmHnKI/pociifsqJosqjnyoIHyL2MnhUvyELfHGShBpp7MYi0OxblOOe
+	 1Lyqww89PAVymqZhXC89n8kgKnRB1EHUEXMqXsJECTD7XAU0u+M8ThUJZxKzkU+wLVHXG
+	 33v1Irkli4zSukohB0cDTHYnxYfFmHGjS9y0DljRiu4CVh9RTAFulP/eBZ1gBIcxVsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457428;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=O6Hg20+mtEjQBL7nQOZGYpV9c+obeSBPH3RuL+qLGVU=;
-	b=wCCGIVyk1UTu8TQePwMhY148MHUTrWdkIVlj+8BzWW+SECM/9AnG6KcgK7L88ixXdqHN
-	 4iBA1r9Ft7yV4iL0DeSDg7eH7BMaFVox+UsdJhTWn2PiAIS9yx8VtE0rBVbhLoNHzO4cJ
-	 vWV3RxbbK0Xp2kydTvFVb/LV+ju4kXMI4jNizpa20nwx6JIWCOIQm2Iyzm/zOmFFO5YHj
-	 ruA3F2MTiBwIYxMKDx2sR6t8jcj1YYpPV1csd+3ANP692KVhJVaTvVtnfpcFpQWrYwsOs
-	 9LhgfLAoP3y1exHyfQKsySbv2n2m+zCLYkVsOi9FZoSPByim5OfjdCBehjfCQweWxHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457474;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=H2uzKwJvq8UK3W8q4L1eDcGpfv4ezsIOXUJNRKDUOvk=;
+	b=xf6lYE+RjhtYNSt2ONBMWzKkPWTTgD+YSrrJO/Ml6Se9KFh5bObRimM8QNbksImwhmHs
+	 OeMthzvtrHiJtIMEN1kr5UUobYNdV+Vvakv7MkDxtgBKYgf85J02ZkWfZyB56rPC0/brD
+	 o9jevcLSddsoF1jN9f3lJtxSteky9RUitjEUjpABfsQUj8IK+I9oDrtags7Q4rP/U0b4e
+	 vEaljSqmCgX2lqsyONF2pUYB01yYUCkDwnbJ07ij4pa4k/okQzGa7Ll/yHvJqUTufDhAP
+	 hDElPd4N+Z2DyhyWZiwUXRxw/pdbpBkFi9G2Bhc03UemCE1M7omFimCrMqnPp4PBA+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ldHeHM+9;
-	arc=none smtp.remote-ip=91.218.175.95
-Received: from mta0.migadu.com (out-95.mta0.migadu.com [91.218.175.95])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="s/P+p637";
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1B8606A680
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:43:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C1B8606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 626D3606A338
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:44:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 626D3606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ldHeHM+9
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/WojulPdjdoBIolshvC0PZDb9eLzZ+4yeBSbmd/5v7E=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797457414; v=1; x=1798062214;
- b=ldHeHM+9sn/tuNZcYfkN7PkUEpwACMibZ72bwbPa+z69IUTEyhdosaQPBBsH6qyEqmnQxSjp
- aZYY/OZ1DV435cF2iM9iM4oVyjFQKvFz81XN8Zj1wSOGow+ZfbbRWJY9Ap2Zmp2x0QLbKuDolJE
- 6ryn2nVcSD+UmTR2L2qv0oik=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 13b9c5dbc90e522b;
-	Wed, 16 Dec 2026 21:43:34 +0000
-X-Mizu-Trace-ID: 13b9c5dbc90e522b
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <0db52940-bf94-4f39-8876-6d0eb1943138@linux.dev>
-Date: Wed, 16 Dec 2026 22:43:33 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s/P+p637
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-170135e43c7so33453c88.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:44:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797457472; x=1798062272; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=H2uzKwJvq8UK3W8q4L1eDcGpfv4ezsIOXUJNRKDUOvk=;
+        b=s/P+p63717KsBYBf5OVnV0TVDtsu0PtTTai63G5jSpl22YyQqiCKt57SC2S+KbVJBC
+         wpXD8AQ6OovMaSi/6lvLgNKexDSaUqm3Wd+vFY5UXFCOn0eTbYG3R8w5lDL4ZnB7VFBB
+         LbhnBVNXoWvGup5+QCz0Md6j2sqsFPJKViLi85oqiSGSKxOfKmV2pZpJe4aElkMWRPRU
+         hjO11PInCke1yx2CjQxDJArqy9woyW0QRg3IaoZv2p0eGl004XFfd+DpcpRrEzoxhudF
+         CWv/2hsy6bw5APGjMlMUVotlUYsPAC4+SVgcacdG1+o4pzoqEA9TbV4eeIjSbZPkVodX
+         WXpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797457472; x=1798062272;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=H2uzKwJvq8UK3W8q4L1eDcGpfv4ezsIOXUJNRKDUOvk=;
+        b=vHwQl8FtK0qS4JNxb7kw1EdRWNpDiKzXJVwFqs0DOOyaHEHIbs7u9w1ymZN1Wes1XT
+         Zh+wLpfBtQv2cLPeEiFXTkRkMEAnIx4uFsHAAWbOu+FBfEdoAo/Nb6oi+SsZx1qEj2oO
+         fbAVg9/ORolGyiQ/WVctvDjG4DKoLBJ8+z4y8HngtrlBZQ3WSz69EHeI5s7tr2RyhZ8i
+         onCF3churYn8w+DsH2SdXloXf7reCtb1Kl0c/YRTiBSr86aAOuSyqp5ShfsgPcnW33YQ
+         QfkvJP3Fl/F1nommWlrHvLsHBn7cFf1uOEdG7J/+63y0OoeQF7STW6+/Rk6H1u+o4Lfn
+         L4Eg==
+X-Forwarded-Encrypted: i=1; AL+hErEvHKEMejvymYAZqEnQ0gok1x0cLAVidz8SKA82igcA8Zs4z/HR5U5slTDDvUnjWSh+1MthR90=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmePoRjPlWIgzHQlDHzf06zB0Jze6is46aJnbQ+fZ/VDWSdrh0
+	bQmWq2yIKtG1w+9ielaHV7tRQaB0+OrQnz1O//hAmReBTIMZBUs8n8MT
+X-Gm-Gg: AZFdTZdJISUSpg8YLLkGF8tpqLMK9zPFvhLpD58LWg+7Kk+BTTWLbKmz64YXOtOQzsk
+	rioRF8QRZXHmWA9sMUEVELFYRjtbt8ilp3TnBGiTZV8F7mNcbiafZSgM6TVqSYrc52cPpeHYioq
+	MmbgG3iNhAhj/+aBaiO9iufGxbcvxg1Hpry1vlZtrNmmG6E4+21TVyzisoMEWGdVh0zcYSnwTSg
+	NnvMFBlnr6vfLy5ZQbu/ei38ZnrJ1h7T3hzq3NmdYw0ANJ7H7K7NviOb6135zuUCvQw1vSmSDm5
+	x+RtDa+zp6Yv3CdpC0MmfuS5LmJSLlGhbEq8fC92l8iMHmEVQljoSUeLi7rOkuUHDEU1jlw5Lw2
+	KSuk92+bMcO50YMID9RlVrqd4zbjzuwRRTdN1T/R5G5CgYhHw8AXB1CMNJ/g2tVehhRpJVZ8xuC
+	JqIX6wOmCEtJBJIF9xSuuWZLnVny1szwmWfuqVZ+eyKQGADZuL0rDTaLiUlOARndAOYJRupfHPz
+	1/IO+ObsVBF/KJmEJ+FdSrt+7o6tkcica0M0ypPDvv/qE2IKlQwtTwuYlIKBwvxcKrv+W/A9eJj
+	ZxWAqa3X+fSlf4xyiDkFJFG2z1mQ2ZtOw/P5Os/tKFKSiQ==
+X-Received: by 2002:a05:7300:f691:b0:378:314:4042 with SMTP id 5a478bee46e88-38a57663874mr4782809eec.14.1797457472303;
+        Wed, 16 Dec 2026 13:44:32 -0800 (PST)
+Received: from Notebook35 ([201.37.177.8])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm14542441eec.11.2026.12.16.13.44.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 13:44:31 -0800 (PST)
+From: Diego Francio <dfrancio@gmail.com>
+To: linux-bluetooth@vger.kernel.org
+Cc: marcel@holtmann.org,
+	luiz.dentz@gmail.com,
+	Diego Francio <dfrancio@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 2/2] Bluetooth: btusb: Disable LL Privacy on Intel JfP (8087:0aaa)
+Date: Wed, 16 Dec 2026 18:44:20 -0300
+Message-ID: <20261216214420.339615-3-dfrancio@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216214420.339615-1-dfrancio@gmail.com>
+References: <20261216214420.339615-1-dfrancio@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,124 +99,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5] jffs2: skip inode cache deletion when xattr refs are
- present
-To: Tristan Madani <tristmd@gmail.com>, David Woodhouse
- <dwmw2@infradead.org>, Richard Weinberger <richard@nod.at>
-Cc: KaiGai Kohei <kaigai@ak.jp.nec.com>, linux-mtd@lists.infradead.org,
- stable@vger.kernel.org, syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com
-References: <20261206203746.3410073-1-tristmd@gmail.com>
-Content-Language: en-US
-From: Haris Iqbal <haris.iqbal@linux.dev>
-In-Reply-To: <20261206203746.3410073-1-tristmd@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+The Intel Jefferson Peak controller (Wireless-AC 9460/9462/9560,
+USB 8087:0aaa) reports LL Privacy support, but since commit
+e209e5ccc5ac ("Bluetooth: MGMT: Mark LL Privacy as stable") the kernel
+uses it whenever the controller claims it. With BLE HID devices paired
+(Logitech ERGO K860 and MX Vertical), the controller firmware then
+crashes every few minutes:
 
+  Bluetooth: hci0: Hardware error 0x0c
+  Bluetooth: hci0: Exception info ...
 
-On 12/6/26 21:37, Tristan Madani wrote:
-> From: Tristan Madani <tristan@talencesecurity.com>
-> 
-> jffs2_del_ino_cache() triggers BUG_ON(old->xref) when an inode cache
-> entry still has xattr references.  This can happen during unmount:
-> generic_shutdown_super() calls evict_inodes() before put_super(), but
-> jffs2_evict_inode -> jffs2_do_clear_inode -> jffs2_xattr_delete_inode
-> only clears xrefs when pino_nlink == 0.  For inodes with nlink > 0
-> at unmount time, xrefs survive past eviction, and the subsequent
-> jffs2_del_ino_cache() hits the BUG_ON.
+The reset drops every connection, so keyboard and mouse stall and
+reconnect over and over. Older firmware builds (2022.50 build 97 and a
+2022.22 build) behave the same, so this is not a firmware version
+regression.
 
-Nit: jffs2_do_clear_inode() only calls jffs2_del_ino_cache() when the
-inode cache has no nodes left, like the root inode of a freshly erased
-filesystem. Files with xattrs and their own nodes unmount fine, so it
-may be worth naming that condition here
+Tested on an Intel 9462 (CNVi, Alder Lake PCH) laptop running mainline
+builds: 6.1.190 and 6.12.70 are fine, while 6.17.12 and 7.0 crash every
+3-15 minutes. With LL Privacy forced off in hci_sync.c on top of
+Ubuntu 7.0.0-38, the same hardware and devices ran for 9 hours without
+a single Hardware Error. With this patch applied on the same kernel, the
+controller then ran for more than 4 hours with the keyboard and mouse
+connected and no Hardware Error. The exact HCI command that crashes the
+firmware was not identified.
 
-> 
-> Rather than freeing the xattr ref slabs at this point (which would leave
-> dangling raw_node_refs reachable by GC), skip the inode cache deletion
-> entirely when xrefs are still attached.  The inode cache and its xrefs
-> are then torn down together by jffs2_free_ino_caches() during
-> jffs2_put_super().
-> 
-> Add a jffs2_ic_has_xrefs() helper that checks ic->xref when
-> CONFIG_JFFS2_FS_XATTR is enabled, so the check compiles cleanly in
-> both xattr and non-xattr configurations.
-> 
-> Reported-by: syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=44664704c1494ad5f7a0
-> Suggested-by: Richard Weinberger <richard@nod.at>
-> Fixes: aa98d7cf59b5 ("[JFFS2][XATTR] XATTR support on JFFS2 (version. 5)")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+Set HCI_QUIRK_BROKEN_LL_PRIVACY for this USB ID so the resolving list is
+not used on it.
 
-Tested in a QEMU/KVM x86_64 guest, on the ubifs next branch (7.2.0-rc6) 
-with this patch applied, using the syzbot steps on 128 KiB / 4 KiB 
-mtdram (setxattr on the root of a freshly erased fs, then umount):
-the BUG_ON is gone. A remount and the mtd-utils fs-tests, with no KASAN 
-or lockdep reports.
+Fixes: e209e5ccc5ac ("Bluetooth: MGMT: Mark LL Privacy as stable")
+Cc: stable@vger.kernel.org # 6.14+
+Signed-off-by: Diego Francio <dfrancio@gmail.com>
+---
+ drivers/bluetooth/btusb_main.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Tested-by: Md Haris Iqbal <haris.iqbal@linux.dev>
-Reviewed-by: Md Haris Iqbal <haris.iqbal@linux.dev>
-
-> ---
-> Changes in v5:
-> - Instead of freeing xattr ref slabs (which leaves dangling raw_node_refs
->    for GC), skip the inode cache deletion when xrefs are still attached
->    and let jffs2_free_ino_caches() tear down both at unmount.  This avoids
->    both the stale raw_node_ref issue and the sleeping-after-state-change
->    race identified in v4 review (Richard Weinberger).
-> 
-> Changes in v4:
-> - Move jffs2_xattr_free_inode() call from jffs2_del_ino_cache() (which
->    can be called under spinlock) to jffs2_do_clear_inode() (which holds
->    only the inode mutex), avoiding sleeping-in-atomic (Richard Weinberger).
-> - Use Haris Iqbal approach of placing the call just before
->    jffs2_del_ino_cache() inside the nodes-exhausted check (Haris Iqbal).
-> - Dropped patches 1/3 and 3/3 from the original series; this v4 is a
->    standalone single patch replacing the entire series.
-> 
-> Changes in v3:
-> - Replace BUG_ON with jffs2_xattr_free_inode() call (v2 downgrade to
->    WARN still triggered syzbot).
-> 
-> Changes in v2:
-> - Downgrade BUG_ON to WARN_ON_ONCE (dropped in v3).
->   fs/jffs2/readinode.c | 17 ++++++++++++++++-
->   1 file changed, 16 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
-> index 1caabff9dc910..5516779270255 100644
-> --- a/fs/jffs2/readinode.c
-> +++ b/fs/jffs2/readinode.c
-> @@ -1410,6 +1410,20 @@ int jffs2_do_crccheck_inode(struct jffs2_sb_info *c, struct jffs2_inode_cache *i
->   	return ret;
->   }
->   
-> +/*
-> + * xrefs point to their inode cache and GC reaches them via the raw node
-> + * refs, so an inode cache with xrefs has to stay until
-> + * jffs2_free_ino_caches() tears down both.
-> + */
-> +static bool jffs2_ic_has_xrefs(struct jffs2_inode_cache *ic)
-> +{
-> +#ifdef CONFIG_JFFS2_FS_XATTR
-> +	return ic->xref;
-> +#else
-> +	return false;
-> +#endif
-> +}
-> +
->   void jffs2_do_clear_inode(struct jffs2_sb_info *c, struct jffs2_inode_info *f)
->   {
->   	struct jffs2_full_dirent *fd, *fds;
-> @@ -1439,7 +1453,8 @@ void jffs2_do_clear_inode(struct jffs2_sb_info *c, struct jffs2_inode_info *f)
->   
->   	if (f->inocache && f->inocache->state != INO_STATE_CHECKING) {
->   		jffs2_set_inocache_state(c, f->inocache, INO_STATE_CHECKEDABSENT);
-> -		if (f->inocache->nodes == (void *)f->inocache)
-> +		if (f->inocache->nodes == (void *)f->inocache &&
-> +		    !jffs2_ic_has_xrefs(f->inocache))
->   			jffs2_del_ino_cache(c, f->inocache);
->   	}
->   
+diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
+index 5655349d2..df20d2d96 100644
+--- a/drivers/bluetooth/btusb_main.c
++++ b/drivers/bluetooth/btusb_main.c
+@@ -72,6 +72,7 @@ static struct usb_driver btusb_driver;
+ #define BTUSB_BARROT			BIT(28)
+ #define BTUSB_BROKEN_HCI_TU_SIZE	BIT(29)
+ #define BTUSB_QUALCOMM			BIT(30)
++#define BTUSB_BROKEN_LL_PRIVACY		BIT(31)
+ 
+ static const struct usb_device_id btusb_table[] = {
+ 	/*
+@@ -535,7 +536,8 @@ static const struct usb_device_id quirks_table[] = {
+ 	{ USB_DEVICE(0x8087, 0x0aa7), .driver_info = BTUSB_INTEL_COMBINED |
+ 						     BTUSB_BROKEN_HCI_TU_SIZE |
+ 						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
+-	{ USB_DEVICE(0x8087, 0x0aaa), .driver_info = BTUSB_INTEL_COMBINED },
++	{ USB_DEVICE(0x8087, 0x0aaa), .driver_info = BTUSB_INTEL_COMBINED |
++						     BTUSB_BROKEN_LL_PRIVACY },
+ 
+ 	/* Other Intel Bluetooth devices */
+ 	{ USB_VENDOR_AND_INTERFACE_INFO(0x8087, 0xe0, 0x01, 0x01),
+@@ -4636,6 +4638,9 @@ static int btusb_probe(struct usb_interface *intf,
+ 			btintel_set_flag(hdev, INTEL_BROKEN_SHUTDOWN_LED);
+ 	}
+ 
++	if (id->driver_info & BTUSB_BROKEN_LL_PRIVACY)
++		hci_set_quirk(hdev, HCI_QUIRK_BROKEN_LL_PRIVACY);
++
+ 	if (id->driver_info & BTUSB_MARVELL)
+ 		hdev->set_bdaddr = btusb_set_bdaddr_marvell;
+ 
+-- 
+2.53.0
 
