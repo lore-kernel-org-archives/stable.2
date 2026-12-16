@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381952;
-	b=orMtfd4E+Hz8EW63MYdKOnLMIEiFkdic8sAoPQ0Gd5L0UgZcPnhhT6G6Sf6gPPCtERYt
-	 wxVYJ2AXjsC9bEnmuQHFSmOYB1MwuKi1/OaQz4I7X7cVdRn/etypfuSovQW02X+aWIM5l
-	 S/A0Rh0Q+yopJHtCTmzXs8ZSVN2uAJ16V2i85csr/Xa2PfSkm+I0sKSl44lqVltLiYV0q
-	 Gny5y4PIr1PmAWlpL+bF2mJFzZeoMdN/WFq81ag5nAUAHCZ5bt5YQEN728gp7Of16XhzD
-	 1WNowQ3woQFP2qYY5DuVhYXvQQpMmvUZ78hpbRRPuE1qZssng7c21AWNwYfCzMDirmw==
+	t=1797381980;
+	b=J66SGMJgI/a3Wl/857OIym8Jh4FDaBEyOWhzrIEkDUC7/X47Ng/hzD9N8mAyK9Bhxk72
+	 Oql6zkJ/A2NzKw0114egCPvwIt7qSg5nR/2pbqkNPIKwr8gq+MIU/iryqhlgy1SA3gs47
+	 mwj5MkXijvvnWPPL6No9Iu1KxMIrQywdd7qtJbaZSaqVaS/tSHmTJgkrkLNUtHWMV742d
+	 4hGigUgGgEKFB4jr4vV4U1nQ76mfOQXmtK35apchvWZjlUww8QWieZYoZ76nOZXML4FoP
+	 TCqhuBBai+kviZn1kzdhwVIbIlBpxgM7VIoaOC/aS1HwV8OFGvq5Lb0VAkm5kvf6obw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381952;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381980;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EDUF2aJ0868TAijlSO+0XTDmAZiwvxitAtahgvuNIa0=;
-	b=Xg9snNkbV0z3DLzXJL1GCRQhzj8mh7bHWeE+XxBu/3NssvGPO5d2p+FL1seqzofp50+Z
-	 /gmssrzXdXJxDDbNbfnEuPC7y6VRHRVaCPdooj3IrSADaOcrhMVkW50CArZrxOebMM7az
-	 dUigH2+gUUGuWmTM3qdWNtdNcwnuFhxn43OVyQoAihTPfyNUoS4x6kf1sAlsn4N47945V
-	 3gFe7l4xpfa7RCjInis+vqppF8n/ZrIg1L317XZAeHHfUuBKTwB5d1zX++lni3coNlHVY
-	 YWPtpt3uqC2IkxWrugyXxTwsp4srO9ELABdhHIGUVtuiIdVed+RHEPYNfbgOor9oeYg==
+	bh=SONK6ZaGsbrP21f0hCnzVFd4aQaVI8qgg8vo5xP72Dk=;
+	b=ldzRVsxCrri/R4MOBKH9aPFstISwQcyF+kfdmDLsRj6cdwvNFGxjIzhextEHqzBwgf6W
+	 X2m1pVFqPmd85nlpTWs5KbM9YmRrnP6eqzaaEWTBmX3Tt4XM/qwZshcPeZ4iC8Q1P5AV6
+	 h5clZALtGsrGWffWv+ZMh/CA9obqRtfY7+Lr2pPTVxhDnnuWTWgxOZN1D5LNcPEU0g2PB
+	 IFPDQf8qRwDuJ/dneMdCS2Th5n4oVHTk79Rck3TrXiP0glbcqT8bljA4UhM40d57fKLNk
+	 4OuAcANfYNin5arXlwZ1fRqxNGLwAF0caHDOxEfBq+1cNMGZ1DiTLtj2XGK0w31prtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JHkFpZTv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxTg+HnO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572C3606A31F
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:45:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E176606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:46:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JHkFpZTv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 584CA1F00936;
-	Wed, 16 Dec 2026 00:45:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lxTg+HnO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30D871F00936;
+	Wed, 16 Dec 2026 00:46:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797381951;
-	bh=EDUF2aJ0868TAijlSO+0XTDmAZiwvxitAtahgvuNIa0=;
+	s=k20260515; t=1797381979;
+	bh=SONK6ZaGsbrP21f0hCnzVFd4aQaVI8qgg8vo5xP72Dk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JHkFpZTvmCvCzpgD/iOn1A9Ya/06jBIVAOkP8Pa4O7dIiAM4lZ1sqQ/Iw6YxPcRUO
-	 biD1Js1rX9Mv/ASBOWqu+IpiaXQBmvHXwWsbCIM7NW7KTh6SCb++G73J4PfHbYViSD
-	 4lVPOPVPCc+5taMQpsc4F5PyjG2EEe1EjhLHxlartdf+6bzvF8zxUS+KQmX/CnNOlX
-	 C2tzTbauXV+uX9KOrMmRRzgMEFE5wM2NBcFh1/p6C3sf6GVgFAGmqMJRMAwmKDimTo
-	 ahoNsijBZXv3LgEnLLO+/SLxkR0RGa3SdycjPwyvHoQJXoK6P9SYkrT4DTVyaCplH4
-	 FRVMB2MaJUVXA==
+	b=lxTg+HnOROuA8QTCJ/2cwwH2+GEDCBwRhhVJbbhmAlTnv5sbtQbL0H78as+r2FX3u
+	 xFv1yKGVSCt/6YxdAZox+DQdfilWnFKyzVOEBr6p5tcOyBHGT1izYJYg+ChuaFYYY5
+	 xpwvrrJCmQjLP5MAonwS/+VTP7NdnZt3Z3Zk6TZ/Xg9/Cw8mES/8uy9teu3NAlG7NT
+	 oPs1Q12ntBIbmrpIeeDtJkWTQ1qal5+WTLMOVYL73mlJEQO3jZ7IZIji++oa0735zD
+	 5P4yFOMsz1hdZIR9eMAVsrsliSQgFJ3knQeXADxUoF28J1+As+2Rx6sDoDytlW1cXu
+	 fv+RqtzjUt7pg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Michal Pecio <michal.pecio@gmail.com>,
+Cc: Oliver Neukum <oneukum@suse.com>,
 	Mathias Nyman <mathias.nyman@linux.intel.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 2/2] usb: xhci: Fix ep0 maxpacket update on enabled slots
-Date: Tue, 15 Dec 2026 19:45:49 -0500
-Message-ID: <20261216004440.1182557-2-sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/8] xhci: use BIT macro
+Date: Tue, 15 Dec 2026 19:46:11 -0500
+Message-ID: <20261216004342.1174380-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216004440.1182557-1-sashal@kernel.org>
-References: <2026121507-brush-styling-394e@gregkh>
- <20261216004440.1182557-1-sashal@kernel.org>
+In-Reply-To: <2026121525-thermos-catalog-3a92@gregkh>
+References: <2026121525-thermos-catalog-3a92@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,76 +62,335 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Michal Pecio <michal.pecio@gmail.com>
+From: Oliver Neukum <oneukum@suse.com>
 
-[ Upstream commit e214556a001aa4c5b4e6597acb20a3007e6a763d ]
+[ Upstream commit abe93f27cdd7838007703ff02d0c5f7fc0e5d7f6 ]
 
-A slot in Enabled state has uninitialized output contexts;
-it doesn't need and cannot accept Evaluate Context command.
-Attempting the command only results in a (harmless) warning,
-observed when core uses "old scheme" on a full-speed device:
+We have the macro. Use it.
 
-  WARN: invalid context state for evaluate context command.
-
-This problem doesn't seem to have existed before ep0 update
-was moved from urb_enqueue() to endpoint_reset(). USB core
-doesn't use URBs before enable_device() or address_device(),
-but it may call endpoint_reset() on ep0.
-
-A more serious bug has been identified by Sashiko review bot.
-Transaction Error of Address Device may cause the slot to be
-reallocated and left in Enabled state, but the input context
-is (needlessly) regenerated before actually being needed by
-the next Address Device. xhci_check_ep0_maxpacket() corrupts
-this context by copying uninitialized ep0 output context.
-
-This matters when core resets a device and doesn't reallocate
-udev after address_device() errors. Some HCs reject the next
-Address Device with Parameter Error, some break. ASMedia HCs
-write a Setup Stage TRB to the event ring and stop working:
-
-  ERROR unknown event type 2
-  INFO: task usbreset:4071 blocked for more than 122 seconds.
-
-This exact case is a relatively recent regression, but even
-if xhci_setup_device() didn't regenerate the input context
-on Transaction Error, next iteration could regenerate it and
-keep it there when command timeout leaves the slot Enabled.
-
-We can kill both bugs with one stone by checking slot state.
-If it's Enabled, do nothing and let next xhci_setup_device()
-configure ep0 later. It will actually ignore the packet size
-requested by core, but its defaults match core expectations
-at the time of address_device() and enable_device() calls.
-
-Fixes: e34900f46cd6 ("xhci: Reconfigure endpoint 0 max packet size only during endpoint reset")
-Fixes: af8e119f52e9 ("xhci: Fix Panther point NULL pointer deref at full-speed re-enumeration")
-Cc: stable@vger.kernel.org
-Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
+Signed-off-by: Oliver Neukum <oneukum@suse.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261127121755.281420-2-mathias.nyman@linux.intel.com
+Link: https://patch.msgid.link/20260402131342.2628648-2-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Stable-dep-of: 3a8ea89f0189 ("xhci: fix NULL pointer dereference of rhub_port in xhci_urb_enqueue()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/host/xhci.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/usb/host/xhci.h | 121 ++++++++++++++++++++--------------------
+ 1 file changed, 61 insertions(+), 60 deletions(-)
 
-diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index e03212069d2a1..45dbf88864299 100644
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -1612,6 +1612,11 @@ static int xhci_check_ep0_maxpacket(struct xhci_hcd *xhci, struct xhci_virt_devi
- 	int hw_max_packet_size;
- 	int ret = 0;
+diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
+index 87d43bc95bf33..c92e8f73862e9 100644
+--- a/drivers/usb/host/xhci.h
++++ b/drivers/usb/host/xhci.h
+@@ -12,6 +12,7 @@
+ #ifndef __LINUX_XHCI_HCD_H
+ #define __LINUX_XHCI_HCD_H
  
-+	/* Only slots initialized by successful Address Device command need updating */
-+	if (GET_SLOT_STATE(le32_to_cpu(xhci_get_slot_ctx(xhci, vdev->out_ctx)->dev_state))
-+	    == SLOT_STATE_ENABLED)
-+		return 0;
-+
- 	ep_ctx = xhci_get_ep_ctx(xhci, vdev->out_ctx, 0);
- 	hw_max_packet_size = MAX_PACKET_DECODED(le32_to_cpu(ep_ctx->ep_info2));
- 	max_packet_size = usb_endpoint_maxp(&vdev->udev->ep0.desc);
++#include <linux/bits.h>
+ #include <linux/usb.h>
+ #include <linux/timer.h>
+ #include <linux/kernel.h>
+@@ -117,17 +118,17 @@ struct xhci_op_regs {
+  * PCI config regs).  HC does NOT drive a USB reset on the downstream ports.
+  * The xHCI driver must reinitialize the xHC after setting this bit.
+  */
+-#define CMD_RESET	(1 << 1)
++#define CMD_RESET	BIT(1)
+ /* Event Interrupt Enable - a '1' allows interrupts from the host controller */
+ #define CMD_EIE		XHCI_CMD_EIE
+ /* Host System Error Interrupt Enable - get out-of-band signal for HC errors */
+ #define CMD_HSEIE	XHCI_CMD_HSEIE
+ /* bits 4:6 are reserved (and should be preserved on writes). */
+ /* light reset (port status stays unchanged) - reset completed when this is 0 */
+-#define CMD_LRESET	(1 << 7)
++#define CMD_LRESET	BIT(7)
+ /* host controller save/restore state. */
+-#define CMD_CSS		(1 << 8)
+-#define CMD_CRS		(1 << 9)
++#define CMD_CSS		BIT(8)
++#define CMD_CRS		BIT(9)
+ /* Enable Wrap Event - '1' means xHC generates an event when MFINDEX wraps. */
+ #define CMD_EWE		XHCI_CMD_EWE
+ /* MFINDEX power management - '1' means xHC can stop MFINDEX counter if all root
+@@ -135,9 +136,9 @@ struct xhci_op_regs {
+  * '0' means the xHC can power it off if all ports are in the disconnect,
+  * disabled, or powered-off state.
+  */
+-#define CMD_PM_INDEX	(1 << 11)
++#define CMD_PM_INDEX	BIT(11)
+ /* bit 14 Extended TBC Enable, changes Isoc TRB fields to support larger TBC */
+-#define CMD_ETE		(1 << 14)
++#define CMD_ETE		BIT(14)
+ /* bits 15:31 are reserved (and should be preserved on writes). */
+ 
+ #define XHCI_RESET_LONG_USEC		(10 * 1000 * 1000)
+@@ -147,22 +148,22 @@ struct xhci_op_regs {
+ /* HC not running - set to 1 when run/stop bit is cleared. */
+ #define STS_HALT	XHCI_STS_HALT
+ /* serious error, e.g. PCI parity error.  The HC will clear the run/stop bit. */
+-#define STS_FATAL	(1 << 2)
++#define STS_FATAL	BIT(2)
+ /* event interrupt - clear this prior to clearing any IP flags in IR set*/
+-#define STS_EINT	(1 << 3)
++#define STS_EINT	BIT(3)
+ /* port change detect */
+-#define STS_PORT	(1 << 4)
++#define STS_PORT	BIT(4)
+ /* bits 5:7 reserved and zeroed */
+ /* save state status - '1' means xHC is saving state */
+-#define STS_SAVE	(1 << 8)
++#define STS_SAVE	BIT(8)
+ /* restore state status - '1' means xHC is restoring state */
+-#define STS_RESTORE	(1 << 9)
++#define STS_RESTORE	BIT(9)
+ /* true: save or restore error */
+-#define STS_SRE		(1 << 10)
++#define STS_SRE		BIT(10)
+ /* true: Controller Not Ready to accept doorbell or op reg writes after reset */
+ #define STS_CNR		XHCI_STS_CNR
+ /* true: internal Host Controller Error - SW needs to reset and reinitialize */
+-#define STS_HCE		(1 << 12)
++#define STS_HCE		BIT(12)
+ /* bits 13:31 reserved and should be preserved */
+ 
+ /*
+@@ -174,17 +175,17 @@ struct xhci_op_regs {
+ /* Most of the device notification types should only be used for debug.
+  * SW does need to pay attention to function wake notifications.
+  */
+-#define	DEV_NOTE_FWAKE		(1 << 1)
++#define	DEV_NOTE_FWAKE		BIT(1)
+ 
+ /* CRCR - Command Ring Control Register - cmd_ring bitmasks */
+ /* bit 0 - Cycle bit indicates the ownership of the command ring */
+-#define CMD_RING_CYCLE		(1 << 0)
++#define CMD_RING_CYCLE		BIT(0)
+ /* stop ring operation after completion of the currently executing command */
+-#define CMD_RING_PAUSE		(1 << 1)
++#define CMD_RING_PAUSE		BIT(1)
+ /* stop ring immediately - abort the currently executing command */
+-#define CMD_RING_ABORT		(1 << 2)
++#define CMD_RING_ABORT		BIT(2)
+ /* true: command ring is running */
+-#define CMD_RING_RUNNING	(1 << 3)
++#define CMD_RING_RUNNING	BIT(3)
+ /* bits 63:6 - Command Ring pointer */
+ #define CMD_RING_PTR_MASK	GENMASK_ULL(63, 6)
+ 
+@@ -192,9 +193,9 @@ struct xhci_op_regs {
+ /* bits 0:7 - maximum number of device slots enabled (NumSlotsEn) */
+ #define MAX_DEVS(p)	((p) & 0xff)
+ /* bit 8: U3 Entry Enabled, assert PLC when root port enters U3, xhci 1.1 */
+-#define CONFIG_U3E		(1 << 8)
++#define CONFIG_U3E		BIT(8)
+ /* bit 9: Configuration Information Enable, xhci 1.1 */
+-#define CONFIG_CIE		(1 << 9)
++#define CONFIG_CIE		BIT(9)
+ /* bits 10:31 - reserved and should be preserved */
+ 
+ /* bits 15:0 - HCD page shift bit */
+@@ -227,9 +228,9 @@ struct xhci_intr_reg {
+ 
+ /* iman bitmasks */
+ /* bit 0 - Interrupt Pending (IP), whether there is an interrupt pending. Write-1-to-clear. */
+-#define	IMAN_IP			(1 << 0)
++#define	IMAN_IP			BIT(0)
+ /* bit 1 - Interrupt Enable (IE), whether the interrupter is capable of generating an interrupt */
+-#define	IMAN_IE			(1 << 1)
++#define	IMAN_IE			BIT(1)
+ 
+ /* imod bitmasks */
+ /*
+@@ -259,7 +260,7 @@ struct xhci_intr_reg {
+  * bit 3 - Event Handler Busy (EHB), whether the event ring is scheduled to be serviced by
+  * a work queue (or delayed service routine)?
+  */
+-#define ERST_EHB		(1 << 3)
++#define ERST_EHB		BIT(3)
+ /* bits 63:4 - Event Ring Dequeue Pointer */
+ #define ERST_PTR_MASK		GENMASK_ULL(63, 4)
+ 
+@@ -348,15 +349,15 @@ struct xhci_slot_ctx {
+ #define GET_DEV_SPEED(n) (((n) & DEV_SPEED) >> 20)
+ /* bit 24 reserved */
+ /* Is this LS/FS device connected through a HS hub? - bit 25 */
+-#define DEV_MTT		(0x1 << 25)
++#define DEV_MTT		BIT(25)
+ /* Set if the device is a hub - bit 26 */
+-#define DEV_HUB		(0x1 << 26)
++#define DEV_HUB		BIT(26)
+ /* Index of the last valid endpoint context in this device context - 27:31 */
+ #define LAST_CTX_MASK	(0x1f << 27)
+ #define LAST_CTX(p)	((p) << 27)
+ #define LAST_CTX_TO_EP_NUM(p)	(((p) >> 27) - 1)
+-#define SLOT_FLAG	(1 << 0)
+-#define EP0_FLAG	(1 << 1)
++#define SLOT_FLAG	BIT(0)
++#define EP0_FLAG	BIT(1)
+ 
+ /* dev_info2 bitmasks */
+ /* Max Exit Latency (ms) - worst case time to wake up all links in dev path */
+@@ -455,7 +456,7 @@ struct xhci_ep_ctx {
+ #define EP_MAXPSTREAMS(p)		(((p) << 10) & EP_MAXPSTREAMS_MASK)
+ #define CTX_TO_EP_MAXPSTREAMS(p)	(((p) & EP_MAXPSTREAMS_MASK) >> 10)
+ /* Endpoint is set up with a Linear Stream Array (vs. Secondary Stream Array) */
+-#define	EP_HAS_LSA		(1 << 15)
++#define	EP_HAS_LSA		BIT(15)
+ /* hosts with LEC=1 use bits 31:24 as ESIT high bits. */
+ #define CTX_TO_MAX_ESIT_PAYLOAD_HI(p)	(((p) >> 24) & 0xff)
+ 
+@@ -490,7 +491,7 @@ struct xhci_ep_ctx {
+ #define CTX_TO_MAX_ESIT_PAYLOAD(p)	(((p) >> 16) & 0xffff)
+ 
+ /* deq bitmasks */
+-#define EP_CTX_CYCLE_MASK		(1 << 0)
++#define EP_CTX_CYCLE_MASK		BIT(0)
+ /* bits 63:4 - TR Dequeue Pointer */
+ #define TR_DEQ_PTR_MASK			GENMASK_ULL(63, 4)
+ 
+@@ -653,18 +654,18 @@ struct xhci_virt_ep {
+ 	struct xhci_ring		*new_ring;
+ 	unsigned int			err_count;
+ 	unsigned int			ep_state;
+-#define SET_DEQ_PENDING		(1 << 0)
+-#define EP_HALTED		(1 << 1)	/* For stall handling */
+-#define EP_STOP_CMD_PENDING	(1 << 2)	/* For URB cancellation */
++#define SET_DEQ_PENDING		BIT(0)
++#define EP_HALTED		BIT(1)	/* For stall handling */
++#define EP_STOP_CMD_PENDING	BIT(2)	/* For URB cancellation */
+ /* Transitioning the endpoint to using streams, don't enqueue URBs */
+-#define EP_GETTING_STREAMS	(1 << 3)
+-#define EP_HAS_STREAMS		(1 << 4)
++#define EP_GETTING_STREAMS	BIT(3)
++#define EP_HAS_STREAMS		BIT(4)
+ /* Transitioning the endpoint to not using streams, don't enqueue URBs */
+-#define EP_GETTING_NO_STREAMS	(1 << 5)
+-#define EP_HARD_CLEAR_TOGGLE	(1 << 6)
+-#define EP_SOFT_CLEAR_TOGGLE	(1 << 7)
++#define EP_GETTING_NO_STREAMS	BIT(5)
++#define EP_HARD_CLEAR_TOGGLE	BIT(6)
++#define EP_SOFT_CLEAR_TOGGLE	BIT(7)
+ /* usb_hub_clear_tt_buffer is in progress */
+-#define EP_CLEARING_TT		(1 << 8)
++#define EP_CLEARING_TT		BIT(8)
+ 	/* ----  Related to URB cancellation ---- */
+ 	struct list_head	cancelled_td_list;
+ 	struct xhci_hcd		*xhci;
+@@ -939,7 +940,7 @@ struct xhci_link_trb {
+ };
+ 
+ /* control bitfields */
+-#define LINK_TOGGLE	(0x1<<1)
++#define LINK_TOGGLE	BIT(1)
+ 
+ /* Command completion event TRB */
+ struct xhci_event_cmd {
+@@ -953,13 +954,13 @@ struct xhci_event_cmd {
+ #define COMP_PARAM(p)	((p) & 0xffffff) /* Command Completion Parameter */
+ 
+ /* Address device - disable SetAddress */
+-#define TRB_BSR		(1<<9)
++#define TRB_BSR		BIT(9)
+ 
+ /* Configure Endpoint - Deconfigure */
+-#define TRB_DC		(1<<9)
++#define TRB_DC		BIT(9)
+ 
+ /* Stop Ring - Transfer State Preserve */
+-#define TRB_TSP		(1<<9)
++#define TRB_TSP		BIT(9)
+ 
+ enum xhci_ep_reset_type {
+ 	EP_HARD_RESET,
+@@ -1002,13 +1003,13 @@ enum xhci_setup_dev {
+ #define SCT_FOR_TRB(p)			(((p) & 0x7) << 1)
+ 
+ /* Link TRB specific fields */
+-#define TRB_TC			(1<<1)
++#define TRB_TC			BIT(1)
+ 
+ /* Port Status Change Event TRB fields */
+ /* Port ID - bits 31:24 */
+ #define GET_PORT_ID(p)		(((p) & (0xff << 24)) >> 24)
+ 
+-#define EVENT_DATA		(1 << 2)
++#define EVENT_DATA		BIT(2)
+ 
+ /* Normal TRB fields */
+ /* transfer_len bitmasks - bits 0:16 */
+@@ -1023,36 +1024,36 @@ enum xhci_setup_dev {
+ #define GET_INTR_TARGET(p)	(((p) >> 22) & 0x3ff)
+ 
+ /* Cycle bit - indicates TRB ownership by HC or HCD */
+-#define TRB_CYCLE		(1<<0)
++#define TRB_CYCLE		BIT(0)
+ /*
+  * Force next event data TRB to be evaluated before task switch.
+  * Used to pass OS data back after a TD completes.
+  */
+-#define TRB_ENT			(1<<1)
++#define TRB_ENT			BIT(1)
+ /* Interrupt on short packet */
+-#define TRB_ISP			(1<<2)
++#define TRB_ISP			BIT(2)
+ /* Set PCIe no snoop attribute */
+-#define TRB_NO_SNOOP		(1<<3)
++#define TRB_NO_SNOOP		BIT(3)
+ /* Chain multiple TRBs into a TD */
+-#define TRB_CHAIN		(1<<4)
++#define TRB_CHAIN		BIT(4)
+ /* Interrupt on completion */
+-#define TRB_IOC			(1<<5)
++#define TRB_IOC			BIT(5)
+ /* The buffer pointer contains immediate data */
+-#define TRB_IDT			(1<<6)
++#define TRB_IDT			BIT(6)
+ /* TDs smaller than this might use IDT */
+ #define TRB_IDT_MAX_SIZE	8
+ 
+ /* Block Event Interrupt */
+-#define	TRB_BEI			(1<<9)
++#define	TRB_BEI			BIT(9)
+ 
+ /* Control transfer TRB specific fields */
+-#define TRB_DIR_IN		(1<<16)
++#define TRB_DIR_IN		BIT(16)
+ #define	TRB_TX_TYPE(p)		((p) << 16)
+ #define	TRB_DATA_OUT		2
+ #define	TRB_DATA_IN		3
+ 
+ /* Isochronous TRB specific fields */
+-#define TRB_SIA			(1<<31)
++#define TRB_SIA			BIT(31)
+ #define TRB_FRAME_ID(p)		(((p) & 0x7ff) << 20)
+ #define GET_FRAME_ID(p)		(((p) >> 20) & 0x7ff)
+ /* Total burst count field, Rsvdz on xhci 1.1 with Extended TBC enabled (ETE) */
+@@ -1521,9 +1522,9 @@ struct xhci_hcd {
+ 	struct xhci_interrupter **interrupters;
+ 	struct xhci_ring	*cmd_ring;
+ 	unsigned int            cmd_ring_state;
+-#define CMD_RING_STATE_RUNNING         (1 << 0)
+-#define CMD_RING_STATE_ABORTED         (1 << 1)
+-#define CMD_RING_STATE_STOPPED         (1 << 2)
++#define CMD_RING_STATE_RUNNING         BIT(0)
++#define CMD_RING_STATE_ABORTED         BIT(1)
++#define CMD_RING_STATE_STOPPED         BIT(2)
+ 	struct list_head        cmd_list;
+ 	unsigned int		cmd_ring_reserved_trbs;
+ 	struct delayed_work	cmd_timer;
+@@ -1564,9 +1565,9 @@ struct xhci_hcd {
+  *
+  * There are no reports of xHCI host controllers that display this issue.
+  */
+-#define XHCI_STATE_DYING	(1 << 0)
+-#define XHCI_STATE_HALTED	(1 << 1)
+-#define XHCI_STATE_REMOVING	(1 << 2)
++#define XHCI_STATE_DYING	BIT(0)
++#define XHCI_STATE_HALTED	BIT(1)
++#define XHCI_STATE_REMOVING	BIT(2)
+ 	unsigned long long	quirks;
+ #define	XHCI_LINK_TRB_QUIRK	BIT_ULL(0)
+ #define XHCI_RESET_EP_QUIRK	BIT_ULL(1) /* Deprecated */
 -- 
 2.53.0
 
