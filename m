@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436113;
-	b=oJkCJmS8Ny1ggvvga2uM9WDbb7obHu3lTz5DLbhWKSafgrZSVI63Or3q5oJR5wmEK147
-	 IcJBzM2x/NqD5YJtuzRrN1kRfL4sgtVCr9QcDhUhGYDc6wjoJhZa+wywyZw/AQajAgcm8
-	 DlOkihOohsXuhn4IqirEpbiPGnvBPAlpkCVmcEi2KPx/aKyEAUhlk4ltKnBCUlPlLsFkB
-	 xc4mrgzyy6WEz3pQRskpXq9099PcSmhappkBJGs1RixxUgpEpKJKT9SXyLxiwEXPoWYkd
-	 dJX740abIPzD54EEoKdfjSvn9pAM3rPDIOjPF6qUJK/DlSstBdpQxMgzet7vQFiaf8Q==
+	t=1797436114;
+	b=ylzGqMtPd+rxm2UfW3G1AOq3kAkY99AqTP3bPt2jDL2uoEIc9QEHTIdcWE9EdCpHZ3kO
+	 1Z6QND+DMWP9XyBKJPZ4+1+8eRaJwvtahT57T7wINULxpwMKb6k8eaUMlNRJQFQgU7td+
+	 mvwa9TgPobpBXs538qLjSACQShkBGRe6mUKAbIi0KJK4f7R7AHAb4dbsXZfDsSSdC1YWs
+	 c3C75def9me2W2A/BE5lJNMXv52tF8//SJgL3433gvrbomy1OgqdlRHQ+hz7Z0a6jRDTD
+	 Avmv6tcDbyZqypVUQj5WrjmOQLz6INOkcJj+r25Fvwy0iaC5965FPi45esRPNbD8tvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436113;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436114;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=oZsZmg8i8EOZqvWWXMPmIqYa2jckhhQgltSZ25NkUiU=;
-	b=w428qi1UaKFGK+50n9IdOO4Rq86xSIABheWyqLW6NEeP9PBxQ/sAWxnILotCu92ar1nJ
-	 jS3Je24DoU0gmRuyg5Nr9Gn5xYeuObPeGesdkgbfmUSFdH5vzLE8Pjl9tPnj31zDa1QIM
-	 D3q05dIMF5T+ebqVcHh0uv09n23l7XwYafXYvNlRigDsRqy1u6QLdk13HzCWjtsZo7KIl
-	 2trpK2IamnCip1bQdD7OvO1IcwpULf0bNkAbXDDdUfgmfsMjguDaRpNMBx9QOEhq9qgWQ
-	 V01d6F3uyNCln8isSEQXpC7wgbfDPwRurFIn4H4nM+9aRgpeeLy+kXnqO9nQ9zzGaAA==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=MSod9ENRqYDitDNVTQHtzC41J328UTysOdXq9kCdmH0=;
+	b=klfb39BzM3db0Ngrk6En2QrtXqOu97Bi6ISwJQVXvsrebQzomFvRH6pbD6YNE7FnAEPj
+	 lrE6U+Rgri8nal97tmQcefiN8GL/RvzJ2n3yH2XSe9av0+ZelGb1/uiTVhVYdt4h1O9pI
+	 7GIcZw2EW1BSiDDRmyX2eCI0HiQ2Ow8C7lPR38Rp7IG2FKVrHqDMYBe0QV6iTzs7kSls6
+	 gC6rs3YozDPPOlV4HcRo0InCYFz8BlrRZdW56rjHWlw2NaR0EsE2uw76ND5aK0ic85VX6
+	 2NI2INBJ4ElNquwHQtTz5FC3407aoYhAOqdJe2hY+BNhv2eD52ny6/KqhnfDtv7+/FQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3UOWFtb;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XllHNlYA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E93C5606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:48:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C89606A320;
+	Wed, 16 Dec 2026 15:48:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3UOWFtb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E34C1F01562;
-	Wed, 16 Dec 2026 15:48:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436112;
-	bh=oZsZmg8i8EOZqvWWXMPmIqYa2jckhhQgltSZ25NkUiU=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XllHNlYA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCF701F00936;
+	Wed, 16 Dec 2026 15:48:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797436114;
+	bh=MSod9ENRqYDitDNVTQHtzC41J328UTysOdXq9kCdmH0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E3UOWFtbwmavz3JRvyP9owDiqtXrbDvfwZizA2/+GmI2tMOhFzJnIzD1whcMnUqgv
-	 L8U1+u3fi+aSEeSE7aZ5wzy9I6olqRGmAxCkULo56VY+8LSmIz1HAC8sufhsdsVPnD
-	 PrkPTvWvVANJeXD9Wvj7Pw8L+VgOV1sYwg9L6RUWZ/wgDtf7n95djSd5AVgFcrrh8u
-	 AhmlnE/Mm0V6tz0sUGGttEAvyHlixtMxhMWCUX58hMPVR5J25YPs9KdKVAr3UwKdEC
-	 De6bgPYcqyH3SPuHh+4YjosvAIm4lUzk9u0seSD0OCNk3NGDD9d2i3GC+0ZOWZ10hV
-	 UAV2XYjz4nihg==
-From: Sasha Levin <sashal@kernel.org>
+	b=XllHNlYAbK0LHI38wSNz1D0qU+EJw0Tu/tFylrJ2X65ZvZh39K9SDztZDWKMI5W3U
+	 pL4i1jeUmMf8/+2S7sZJ5Y2oegMVc8SrzZ/eegKQBb6mwz+gz0Xk6KlWtCdXMGMmMr
+	 WAcbu2WfHG3OrpsB/qwcjtcvPU+sPW5qrKCkGCNo=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: Chris Bannister <kernel@cbannister.uk>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 5/5] rtnetlink: queue the rtnl_getlink() reply before releasing RTNL
-Date: Wed, 16 Dec 2026 10:48:27 -0500
-Message-ID: <20261216124620.2912924-5-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216124620.2912924-1-sashal@kernel.org>
-References: <2026121515-setback-expletive-9bfe@gregkh>
- <20261216124620.2912924-1-sashal@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Ho Jie Feng <hjf3108@gmail.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 7.3 0903/1124] memstick: mspro_block: wait for running dispatches in mspro_block_stop()
+Date: Wed, 16 Dec 2026 15:50:44 +0100
+Message-ID: <20261216145405.411957595@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,169 +63,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chris Bannister <kernel@cbannister.uk>
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-[ Upstream commit 7228acd588019fe7b5a00eba2dddb101cdc19614 ]
+------------------
 
-A socket that is subscribed to RTNLGRP_LINK and also sends RTM_GETLINK
-requests for a single link can be sent a reply built from older link
-state after a notification built from newer state. systemd-networkd
-uses RTM_GETLINK during link initialisation to catch up with pending
-RTM_NEWLINK messages (src/network/networkd-link.c) and applies the
-reply as the current state, so such a reply can leave it recording a
-link as having no carrier although the preceding notification reported
-carrier. That is consistent with the VM boots where this was found:
-the console showed the link gain carrier and then lose it, and DHCP
-did not start. That networkd acted on a stale reply is inferred from
-the networkd source, since no failing boot was traced. The
-reply-after-notification order itself is shown by the reproducer and
-the delayed-kernel comparison described below.
+From: Ho Jie Feng <hjf3108@gmail.com>
 
-rtmsg_ifinfo() and its callers build and send link notifications in
-one RTNL hold. Until the commit below, RTM_GETLINK was an RTNL-locked
-doit, so rtnl_getlink() built its reply and passed it to
-rtnl_unicast() inside the RTNL hold taken by rtnetlink_rcv_msg(). A
-reply and such notifications addressed to the same socket were
-therefore enqueued in the order in which they were built.
+commit b2500658fed1be1b79bee3a819164e5f05ae3e26 upstream.
 
-That commit made the handler RTNL_FLAG_DOIT_UNLOCKED so that
-RTEXT_FILTER_NAME_ONLY requests could skip RTNL. Requests which still
-need RTNL now take it inside rtnl_getlink(), but drop it between
-rtnl_fill_ifinfo() and rtnl_unicast():
+mspro_block_stop() only calls blk_mq_stop_hw_queues() once it sees that
+msb->block_req is NULL. That marks the queues stopped so that no new
+dispatch starts, but does not wait for dispatches that are already
+running. In this case, a request can start just after
+mspro_block_stop() has returned, causing a race condition.
 
-  CPU0 (RTM_GETLINK)                 CPU1 (linkwatch or RTM_SETLINK)
-  rtnl_lock()
-  rtnl_fill_ifinfo()  [carrier off]
-  rtnl_unlock()
-                                     rtnl_lock()
-                                     netif_state_change()
-                                       rtmsg_ifinfo()  [carrier on]
-                                     rtnl_unlock()
-  rtnl_unicast()      [carrier off]
+Stop the queues before checking msb->block_req, and use
+blk_mq_wait_quiesce_done() to wait for running ->queue_rq() calls to
+return. The existing loop then waits for the current request to finish
+before mspro_block_stop() returns.
 
-Send the reply before releasing RTNL, as the handler did before.
-nlmsg_unicast() passes MSG_DONTWAIT, so it does not wait for space in
-the receive buffer, and the reply skb is new and unshared. The send
-adds the netlink trim, socket filter, tap, enqueue and wakeup to the
-RTNL hold of a successful request. rtnl_stats_get() is an existing
-RTNL-locked doit that calls rtnl_unicast() in the same way.
-
-What this restores is the enqueue order, on one socket, between a
-single-link reply built under RTNL and notifications that are built and
-sent in one RTNL hold. It does not make the content of a message
-atomic: a driver changes the carrier bit without RTNL, also between the
-reads of ifi_flags and IFLA_CARRIER. Notifications sent without RTNL,
-such as the bridge port state changes sent from the STP timers and
-wireless extension events, were not ordered against replies before the
-commit below and are not now. Multipart dumps are not ordered either,
-since netlink_dump() queues each skb after the dump callback has
-released RTNL.
-
-RTEXT_FILTER_NAME_ONLY requests remain lockless and their replies
-remain unordered. Such a reply contains ifi_flags, so it can report a
-carrier state older than a notification already received. No mainline
-release has ordered these replies. A name-only request that falls back
-to RTNL after -EMSGSIZE is sent before unlocking like any other reply
-built under RTNL, and is still a name-only reply.
-
-This was triggered in CI testing: VM boots of a 7.3 kernel under
-systemd-networkd intermittently lost carrier just after gaining it and
-got no DHCP lease. Source analysis pointed at the unlocked window
-before rtnl_unicast(), and a reproducer confirmed it. On unmodified
-kernel.org builds in a VM, with no kernel change and no error
-injection, the reproducer bisects to e896e5c0734b: it shows the
-inversion there and not on its parent, 00888feb6014. The reproducer,
-nlrace.c [1], uses one socket subscribed to
-RTNLGRP_LINK that sends RTM_GETLINK for a dummy device whose carrier
-another thread toggles, and counts replies queued after a notification
-built from newer state.
-
-The effect on networkd was checked with modified kernels that widen
-the window. v7.3.6 with msleep(50) inserted between rtnl_unlock() and
-rtnl_unicast() lost DHCP on 17 of 100 boots of a stock Ubuntu 24.04
-guest (systemd-networkd 255.4). The same kernel with the v7.3 backport
-of this series and the same delay, which then follows the send, lost
-DHCP on none of 100 boots.
-
-Testing: on v7.4-rc4, nlrace.c saw 8 to 20 inversions in each of five
-60-second runs, and none in any of five runs with this series applied,
-with the same config, host and binary. A build of the series with
-lockdep, PROVE_RCU, KASAN and DEBUG_ATOMIC_SLEEP ran the same
-reproducers with no lockdep, KASAN, RCU or might-sleep report and
-stayed untainted. There is no deterministic selftest for this
-ordering; the selftest in 3/3 covers the netns case fixed by 1/3. No
-other kernel selftests were run.
-
-AI assistance: the investigation, the reproducers, the fix, the
-selftest and these commit messages were produced by AI tools directed
-by the submitter: Claude Opus 5.5, Claude Fable 5.2 and Claude Sonnet
-5.5 (Anthropic), and OpenAI gpt-6.2-sol and gpt-6.2-astra via Codex.
-Claude Fable 5.2 designed the fix and gpt-6.2-astra reviewed it.
-The submitter reproduced the inversion with nlrace.c on a bare-metal
-machine, reviewed nlrace.c, read rtnl_getlink() and reviewed this
-patch.
-
-Link: https://github.com/zariel/linux-rtnetlink-getlink-regressions/blob/main/nlrace/c/nlrace.c [1]
-Fixes: e896e5c0734b ("rtnetlink: do not acquire RTNL in rtnl_getlink() with RTEXT_FILTER_NAME_ONLY")
+Fixes: d0be12274dad ("mspro_block: convert to blk-mq")
 Cc: stable@vger.kernel.org
-Closes: https://lore.kernel.org/all/20261129214529.4059732-1-kernel@cbannister.uk/
-Signed-off-by: Chris Bannister <kernel@cbannister.uk>
-Link: https://patch.msgid.link/20261129223628.2167924-3-kernel@cbannister.uk
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/core/rtnetlink.c | 32 ++++++++++++++++++++------------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+ drivers/memstick/core/mspro_block.c |    7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
-index 9ce9f5c71a154..35a5398bbdb81 100644
---- a/net/core/rtnetlink.c
-+++ b/net/core/rtnetlink.c
-@@ -4369,24 +4369,32 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
- 				       0, NULL, 0, netnsid, GFP_KERNEL);
- 	if (!need_rtnl)
- 		netdev_put(dev, &dev_tracker);
-+	if (!err) {
-+		/* rtmsg_ifinfo() builds and queues link notifications in one
-+		 * RTNL hold. A reply built under RTNL is queued before the
-+		 * lock is released, so that it cannot reach a socket listening
-+		 * to RTNLGRP_LINK after such a notification that was built
-+		 * later.
-+		 */
-+		err = rtnl_unicast(nskb, net, NETLINK_CB(skb).portid);
-+		if (need_rtnl)
-+			rtnl_unlock();
-+		goto out;
-+	}
+--- a/drivers/memstick/core/mspro_block.c
++++ b/drivers/memstick/core/mspro_block.c
+@@ -727,12 +727,13 @@ static void mspro_block_stop(struct mems
+ 	int rc = 0;
+ 	unsigned long flags;
  
- unlock:
- 	if (need_rtnl)
- 		rtnl_unlock();
++	blk_mq_stop_hw_queues(msb->queue);
++	blk_mq_wait_quiesce_done(&msb->tag_set);
++
+ 	while (1) {
+ 		spin_lock_irqsave(&msb->q_lock, flags);
+-		if (!msb->block_req) {
+-			blk_mq_stop_hw_queues(msb->queue);
++		if (!msb->block_req)
+ 			rc = 1;
+-		}
+ 		spin_unlock_irqrestore(&msb->q_lock, flags);
  
--	if (err < 0) {
--		kfree_skb(nskb);
--		if (err == -EMSGSIZE) {
--			if (!need_rtnl) {
--				/* Some altnames were added, retry with RTNL. */
--				need_rtnl = true;
--				goto retry;
--			}
--			/* -EMSGSIZE implies BUG in if_nlmsg_size */
--			WARN_ON_ONCE(1);
-+	kfree_skb(nskb);
-+	if (err == -EMSGSIZE) {
-+		if (!need_rtnl) {
-+			/* Some altnames were added, retry with RTNL. */
-+			need_rtnl = true;
-+			goto retry;
- 		}
--	} else {
--		err = rtnl_unicast(nskb, net, NETLINK_CB(skb).portid);
-+		/* -EMSGSIZE implies BUG in if_nlmsg_size */
-+		WARN_ON_ONCE(1);
- 	}
- out:
- 	if (netnsid >= 0)
--- 
-2.53.0
+ 		if (rc)
+
 
