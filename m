@@ -1,86 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391695;
-	b=FehHM6bcq5/wyNrejFd80S6oAkR45MKHqs7U6qMycOQdnwz9UtWy/yv6bDR6juy4jRZ3
-	 j8+w8q2ymjybIcEvImHZAfdrOT21Ht+UVAJaAMb3RlPrinnQsJXwnnWLC6sx1OgTLekQ+
-	 Fg39wU4A9Ym2zZjpVFlDNcJtXyY8fMgyyhQ6b7gKpEHLPg3vO/6k89KMY7WZ84AzBWriY
-	 lvj/D/lM8KU9FzuwjRsbCVIOE9QOVxuIh8TwFpLch7mMMo/QoDvLBeggva1wRJ0JZsk+7
-	 KwAVqpRbOqT1lJ6hZoNGIPU+TwX4nychoJSnAeqhzNOFBE6YCw6ANtQqtvtv8jbSKNg==
+	t=1797391812;
+	b=t4CTTfm1U1guARDb/84HYTlMqX+8vXNdAQKfNTKg4KNGib8yZIsc2h5t40Jd6fFwbp3f
+	 vsIWbLn6DM0+0Ezk4uDBRoCr6himheokPu+eN+qF7JAu23n2xeDcOtCu1ZkhTfsFQV2CM
+	 FKc/Uo7tSMnWoLeCxgoh9bMJkI5t6umF1JDC7U74+w/ukjUizxUx0leSadmuG/upvaAL6
+	 YoTn83gOVWlbO4NbDCNOaNtqMk/sGgNukhGup5U/DjkWk9/N0A8rswaecbmQS7D2VQg8X
+	 EroCBj9CYqBASWwgNLPP0zSLgQMpq5JWhGYFsNDybWmsWPOmq6DaaM8nFOK9tHtyGJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391695;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=wlsOiawVMr+0iCiRrKR6nC3Za15iTXhzf9EV0LYcP/I=;
-	b=yEhL5qL1Hz93AX9iKv0giEUDGJDh21VzYQCTcnovHJNygsJKQqTghal0rjvGdVXvg2Hp
-	 0vdm3Amxi12NisKqjE7vLCXKp51Cbp63C9UM6NKxG9o26gTp7jCttj0uOXEioGdSn3Sqf
-	 2fSmEVx2GK2AS30v56ZE783cBWaEgI+OsPzDu74rDsx99iaJuICjk3CpAfbEUph9I1qRq
-	 j8+/Q4e2nVZZhHZAu4QqSMinTGeb9Gei/r0Cmo9/azSl7ueCUHTSDW8/Iot5RKYDc5I2R
-	 +pmAAS54AyL9CfhqlLqEAAiuhVZyzlkL+Xe8JjSS9V/aDxEGRwmlOMtqcYJ1shMSTjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391812;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=A1amBTqI0sHQ2IrfX4198jnFXT5V8bD6RwRmWBUqQpw=;
+	b=jFyA+Tx/ghL7ZoU+Gz9W3pEFBj0YkH1d1+FyI+ZbwdUt5iqXGfGW0q+Ft92G/UbvtYoD
+	 t791wAFUm2GWdhNa8Tdq+hdWclNG8r/DKfHKQ0hIIfvXJC0M0EwhoVJZg6kuyyQhFAUbV
+	 4ESaiKUhXjaysAlP26uKK8UwssW7GjGlK7kGgpPQGwWM004G/rdi/eT8OyBw0rt7DggGH
+	 CUDxN5qIdt8r2RvWOW0HEhBjhw0kVyQqoMqIVBzLdn95zXTqUI4Vll6PZJ4kdRbB3kch2
+	 HkkQTyKHutY/MOjhLDowMQAr68AUQliq+jOyHNewfwIQm30+YQYIKF1PKgIAofVSnNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PQOztQ7K;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjJQUT7V;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 220F0606A329;
-	Wed, 16 Dec 2026 03:28:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 220F0606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12C7606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:30:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PQOztQ7K
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797391694; x=1828927694;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=wlsOiawVMr+0iCiRrKR6nC3Za15iTXhzf9EV0LYcP/I=;
-  b=PQOztQ7KEimb+44X5WJfNJrNMcbcETGvRcIgUtvqdbSl0hlE7Mg6LXxl
-   DwNqvHqgoXClz4CegYcF06JuYPus2mf46faVapBt3QugwAf8/UA8/h+YN
-   c/h6ps07HjjAfPTEUScGraP6oP1wYGpuGqy/vBOxWxNqo3lIZ/WGvlDwk
-   NDakCjlwazpeUj+QtZ/PvxlEC3hBS0JRbNFpLCJQUCfaYUepZfWlL19vG
-   2EN9dbAqtujxHyoDKxru0oXOKgo0irc7+OlW5AQ0Qd95xiWIGsiEjXeT9
-   Ngd9p0zT/lwPA24NU2nv44p5+TV67b1LcP5l20gvz2ikGPAxfpOTIbhXN
-   Q==;
-X-CSE-ConnectionGUID: Fg/zKs9nSc+rT4Il3JEv3Q==
-X-CSE-MsgGUID: 1ojCO0zqT4qbfsFVoBLAKg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6490667"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6490667"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 19:28:13 -0800
-X-CSE-ConnectionGUID: gzVOUAstTdmrf9GX+6ubXw==
-X-CSE-MsgGUID: eSoMlm1JRvCTPYEV8UEzqA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17309460"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa007.jf.intel.com with ESMTP; 15 Dec 2026 19:28:11 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdfgW-00000000KIZ-1vJh;
-	Wed, 16 Dec 2026 03:28:08 +0000
-Date: Wed, 16 Dec 2026 11:27:52 +0800
-From: kernel test robot <lkp@intel.com>
-To: Harshal Dev <harshal.dev@oss.qualcomm.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Matt Fleming <matt@codeblueprint.co.uk>,
-	Sylvain Chouleur <sylvain.chouleur@intel.com>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	linux-efi@vger.kernel.org, stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Dmitry Baryshkov <lumag@kernel.org>,
-	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>,
-	Harshal Dev <harshal.dev@oss.qualcomm.com>
-Subject: Re: [PATCH] efi: efivars: Use uninterruptible down() in
- efivars_unregister()
-Message-ID: <20261216111559.OZyPW4xl-lkp@intel.com>
-References: <20261215-efi-null-and-lock-fix-v1-1-f53be10a348d@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjJQUT7V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3AE71F00936;
+	Wed, 16 Dec 2026 03:30:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797391812;
+	bh=A1amBTqI0sHQ2IrfX4198jnFXT5V8bD6RwRmWBUqQpw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jjJQUT7VRF8H2Dp+AyXxE8AA4Qqa+HTzkPYidPjhMcHNNiJ3zd4aHJUMhPz56epQh
+	 PQkBKJBpSvSqtY8yeXjzbIREyNf21jbs7nuQuNLwgTgcPRuGyNhFiNQGFDOYRITE0c
+	 yU5oSTJ64HDvVOq10rwyFlrdn8pLPSZSC9DsKW3lEayi6QwokEnmRwrMU+eOXzBAbj
+	 YXWyOLrlGjnWDvPU+2TidMaWL61dy19oiGc77eCP7Zf63AHJjutq6YXQyQLpE0MyXr
+	 3l6XbLxHCtpk3o/FJKaOroOiECpP6o6a+wI3th53YzCQn2P9Thkr0nXhqATvn82M5x
+	 tMLZlePYQbgzg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>,
+	syzbot+975ace299d6ba2eb1cea@syzkaller.appspotmail.com,
+	Paul Moore <paul@paul-moore.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] lsm: don't call d_path() when current->fs is NULL
+Date: Tue, 15 Dec 2026 22:30:10 -0500
+Message-ID: <20261216032931.1799386-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121540-landfill-bleep-d40b@gregkh>
+References: <2026121540-landfill-bleep-d40b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,76 +60,112 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215-efi-null-and-lock-fix-v1-1-f53be10a348d@oss.qualcomm.com>
+Content-Transfer-Encoding: 8bit
 
-Hi Harshal,
+From: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
 
-kernel test robot noticed the following build errors:
+[ Upstream commit cd045136b894113ca6e2a828738ba7c9a018723e ]
 
-[auto build test ERROR on b9e6e52465c9671bf006314041a9f8fd5277f9b1]
+When the last reference to a file is put from exit_task_work(), the task
+has already run exit_fs(), so current->fs is NULL.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Harshal-Dev/efi-efivars-Use-uninterruptible-down-in-efivars_unregister/20261215-153405
-base:   b9e6e52465c9671bf006314041a9f8fd5277f9b1
-patch link:    https://lore.kernel.org/r/20261215-efi-null-and-lock-fix-v1-1-f53be10a348d%40oss.qualcomm.com
-patch subject: [PATCH] efi: efivars: Use uninterruptible down() in efivars_unregister()
-config: loongarch-allnoconfig (https://download.01.org/0day-ci/archive/20261216/20261216111559.OZyPW4xl-lkp@intel.com/config)
-compiler: clang version 24.0.0git (https://github.com/llvm/llvm-project 432a0c601f9dbe23e4409593f687fb4d472f7c53)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216111559.OZyPW4xl-lkp@intel.com/reproduce)
+syzbot reported:
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216111559.OZyPW4xl-lkp@intel.com/
+Call trace:
+ get_fs_root_rcu fs/d_path.c:244 [inline]
+ d_path+0x224/0x4dc fs/d_path.c:287
+ audit_log_d_path+0xdc/0x19c kernel/audit.c:2221
+ audit_log_lsm_data+0xe0/0x12d0 security/lsm_audit.c:199
+ dump_common_audit_data security/lsm_audit.c:421 [inline]
+...
+ security_file_open+0xec/0x258 security/security.c:2739
+ do_dentry_open+0x2a8/0xfbc fs/open.c:973
+ vfs_open+0x44/0x2dc fs/open.c:1101
+ dentry_open+0x74/0xc0 fs/open.c:1124
+...
+ security_file_release+0x84/0x148 security/security.c:2424
+ __fput+0x2c4/0x74c fs/file_table.c:506
+ ____fput+0x20/0x30 fs/file_table.c:541
+ task_work_run+0x1cc/0x25c kernel/task_work.c:233
+ exit_task_work include/linux/task_work.h:40 [inline]
+ do_exit+0x58c/0x1a74 kernel/exit.c:986
 
-All errors (new ones prefixed by >>):
+d_path() renders a path relative to current->fs->root.  After exit_fs()
+there is no such root, and no substitute root is meaningful: the
+record's pid/comm describe a task that can no longer name the file, and
+the file may have been opened by a different task entirely.  Falling
+back to another root would produce a well-formed but misleading path,
+so report the field as path=?
 
->> drivers/firmware/efi/vars.c:108:2: error: statement requires expression of scalar type ('void' invalid)
-     108 |         if (down(&efivars_lock))
-         |         ^   ~~~~~~~~~~~~~~~~~~~
-   1 error generated.
+Handle this in audit_log_lsm_data(), where the meaning of the field is
+known, for LSM_AUDIT_DATA_PATH (Smack file_open), LSM_AUDIT_DATA_FILE
+(SELinux file_open), LSM_AUDIT_DATA_IOCTL_OP and the AF_UNIX path in
+LSM_AUDIT_DATA_NET.
 
+Cc: stable@vger.kernel.org
+Fixes: 4a9d4b024a31 ("switch fput to task_work_add")
+Reported-by: syzbot+975ace299d6ba2eb1cea@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=975ace299d6ba2eb1cea
+Signed-off-by: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
+[ sashal: Inlined the current->fs checks at all four call sites instead of adding two helper functions. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ security/lsm_audit.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-vim +108 drivers/firmware/efi/vars.c
-
-    96	
-    97	/**
-    98	 * efivars_unregister - unregister an efivars
-    99	 * @efivars: efivars to unregister
-   100	 *
-   101	 * The caller must have already removed every entry from the list,
-   102	 * failure to do so is an error.
-   103	 */
-   104	int efivars_unregister(struct efivars *efivars)
-   105	{
-   106		int rv;
-   107	
- > 108		if (down(&efivars_lock))
-   109			return -EINTR;
-   110	
-   111		if (!__efivars) {
-   112			pr_err("efivars not registered\n");
-   113			rv = -EINVAL;
-   114			goto out;
-   115		}
-   116	
-   117		if (__efivars != efivars) {
-   118			rv = -EINVAL;
-   119			goto out;
-   120		}
-   121	
-   122		pr_info("Unregistered efivars operations\n");
-   123		__efivars = NULL;
-   124	
-   125		rv = 0;
-   126	out:
-   127		up(&efivars_lock);
-   128		return rv;
-   129	}
-   130	EXPORT_SYMBOL_GPL(efivars_unregister);
-   131	
-
+diff --git a/security/lsm_audit.c b/security/lsm_audit.c
+index 7d623b00495c1..7742d90cda4f2 100644
+--- a/security/lsm_audit.c
++++ b/security/lsm_audit.c
+@@ -196,7 +196,10 @@ void audit_log_lsm_data(struct audit_buffer *ab,
+ 	case LSM_AUDIT_DATA_PATH: {
+ 		struct inode *inode;
+ 
+-		audit_log_d_path(ab, " path=", &a->u.path);
++		if (current->fs)
++			audit_log_d_path(ab, " path=", &a->u.path);
++		else
++			audit_log_format(ab, " path=?");
+ 
+ 		inode = d_backing_inode(a->u.path.dentry);
+ 		if (inode) {
+@@ -209,7 +212,10 @@ void audit_log_lsm_data(struct audit_buffer *ab,
+ 	case LSM_AUDIT_DATA_FILE: {
+ 		struct inode *inode;
+ 
+-		audit_log_d_path(ab, " path=", &a->u.file->f_path);
++		if (current->fs)
++			audit_log_d_path(ab, " path=", &a->u.file->f_path);
++		else
++			audit_log_format(ab, " path=?");
+ 
+ 		inode = file_inode(a->u.file);
+ 		if (inode) {
+@@ -222,7 +228,10 @@ void audit_log_lsm_data(struct audit_buffer *ab,
+ 	case LSM_AUDIT_DATA_IOCTL_OP: {
+ 		struct inode *inode;
+ 
+-		audit_log_d_path(ab, " path=", &a->u.op->path);
++		if (current->fs)
++			audit_log_d_path(ab, " path=", &a->u.op->path);
++		else
++			audit_log_format(ab, " path=?");
+ 
+ 		inode = a->u.op->path.dentry->d_inode;
+ 		if (inode) {
+@@ -321,7 +330,10 @@ void audit_log_lsm_data(struct audit_buffer *ab,
+ 				if (!addr)
+ 					break;
+ 				if (u->path.dentry) {
+-					audit_log_d_path(ab, " path=", &u->path);
++					if (current->fs)
++						audit_log_d_path(ab, " path=", &u->path);
++					else
++						audit_log_format(ab, " path=?");
+ 					break;
+ 				}
+ 				len = addr->len-sizeof(short);
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.53.0
+
