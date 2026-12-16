@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408006;
-	b=b7CInjMTH61KwTpCeeVdycyPUwJyPztY9SZwO560GNPbG41m5bD5ocFRtk4l3m1CBFI5
-	 KEUCrwiAdIk+K2yjpdQDdMaw3B9l+Y8pEp+3J5Rr8GGXHb7FVPfOsHyQs6zcxpGt3QR2m
-	 yB+yaf0rLgezQmyxbe4n+27B3w9YkbriQyikDyAlkH2xhyg6Y+dVq8BI0IH4MD37bHoDv
-	 ZWH8NKT7wXfWXzI0W3K56iML7BKqp9Ka+IdDydbTpg4Lr4sdlk3sft/1kS0CdTB2PC8jQ
-	 nRTZ8qly9TvLipcpp48ef/OY2CKmgfKeVTrAKk1bghqvvQfQD5FNDMyFqKhNi9kHwUQ==
+	t=1797408009;
+	b=mRuFdlCYDfbIY0MODuI1iqlMn7a7jpPN1k0NtyrwndXmn+NcPWWS5pX4wkKpF/VLrVJo
+	 DWXL5pA0DijTSX8XtSSjKVkF3aDQWYkJH/G3xN3VfTAUuSIcstxll2whpuiOZBm4dHt4q
+	 fVUe1eqHPxG1fpWCX27Q24+IQJvs8n4bKXCLOEn6Fq0cjvgvh/G1PvJXxdxot/jjpbDhQ
+	 60e13xv6uzcSKs704OSNL21LCf18b0aCxDeTWyNIBPbkV32X6snVoG5y1TZXtr2L+xFAG
+	 u1tfUmEQB8ogFQfv6QADi26vPRsggdi9qDgPu6WGUp+6ODEfMDzp6mgZ+E8RzcGMNbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408009;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JkVoYgWQ2rvyFN0TQvZ913vpV4s6EF5aB/UvfNh4naA=;
-	b=cOaDXmoKinMKrSwr96bh9AlIxcu0TzCCgdYf8+UBahlvo6ep2XiQLN1FyagOcqeZ8N1U
-	 GVdHS4rYTQxHhCEZ9YDbPq5pudSzqZqeHJJqVrvFFjqCc6fEf/5CjyYcniNeqyhXyvqw5
-	 QWqUsdaerYeCSFonESVi2ba+U4zHLl+8SCY+HwgOJZ9ZcTMZ6o2DmwqCcRrBLQpXsPzxO
-	 0kk7v5sGEVPCTfEyPbK6255rMBRdvtA18Jpt3mHPzfjEq8aFAgIMy7+55lMFfmkVdCsKC
-	 rSYwCL7L4DUhFPIsL/4M8RwKJ3+0FEwvawVIRwLvTBdZDeEkVyktXCIItNLszQLM4dw==
+	bh=V1nHq5VDzYVJbDruz+/e/eIdiE3DSBnq4PcOCu9QYc8=;
+	b=oA+xHIN/TTFsBCYvMjom6X1KNxsSm/ah9NzLTsINpZpvE36pf1FTKXJl0ckbRvmstJmu
+	 wwwliJgcZMshQZzumqxPg2hkJhxle+B9snGFIlvm8SUY6/2ZBIrQ/FAJTTkZkHhCXmoaC
+	 DuI61jzw9LD5i4ZVKrzovQ9reGsRVse2mjNf/BZFdm4xW1gNY1n3BW7942OiJh7Z+n2Am
+	 +ZP4O3kEYOF+izi1q3MDql688ciUiBKG8HS6RU+wZZ6yKgIQ20XkVxLQ3iziwg93QKaCV
+	 D4AcQXu2O5aEdFNSjDbNP57szmflMy8yVpFPqcZ8Facy8d7NxX1tDLM0UHCzb5rui3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nFnEgF4u;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IOMM6Rbd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52F9606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90EAC606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:00:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nFnEgF4u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8D261F00936;
-	Wed, 16 Dec 2026 08:00:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=IOMM6Rbd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B27431F01565;
+	Wed, 16 Dec 2026 08:00:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797408006;
-	bh=JkVoYgWQ2rvyFN0TQvZ913vpV4s6EF5aB/UvfNh4naA=;
+	s=korg; t=1797408009;
+	bh=V1nHq5VDzYVJbDruz+/e/eIdiE3DSBnq4PcOCu9QYc8=;
 	h=Subject:To:Cc:From:Date;
-	b=nFnEgF4ulLWOC7smGBQ2ZQ/TtWpFFRtymupxkBpa4Z3N+3jSX1kuoGqPMqwUd3y9a
-	 QZwOcqDWXaBIWF/SJfdOqi8Wg5EJRuA91kO+aWKiTDDTawcWNIy3LJUYIdAKOkXLSw
-	 y47v9UroF4D0b2rhRKJbetzjl+xHILV7lnvLIpLE=
-Subject: FAILED: patch "[PATCH] Input: sx8654 - check SX8650 status read errors" failed to apply to 6.6-stable tree
+	b=IOMM6Rbdeh5IIVvMDj4Fh6UY9HdY23tdpEmTXUld8T7p6YxnrSKX39qFtNqyBooZ/
+	 RhaZnEQuxfmtAPMLLsu0j+w9cD+91BG/77OO3sNWn/GH9gym45Ow4zP4EmkKw3Vjx6
+	 QzZanOaWLGGxjogRCvBG9+JW/pqCBqLQdr9ObbIg=
+Subject: FAILED: patch "[PATCH] Input: sx8654 - check SX8650 status read errors" failed to apply to 6.1-stable tree
 To: filipp.dunsky@gmail.com,dmitry.torokhov@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 16 Dec 2026 08:56:36 +0100
-Message-ID: <2026121636-yippee-void-b1ee@gregkh>
+Message-ID: <2026121636-untoasted-fringe-fc5d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 55909e337adf86980e616ee1f284751f50959663
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121636-yippee-void-b1ee@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121636-untoasted-fringe-fc5d@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
