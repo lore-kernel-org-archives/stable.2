@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407977;
-	b=atzTBz9GIjpGbejrYq7XxtRX3ZOdxN+zSeBALLiBKjR19Qxo++UndHgyQ83iaGmWnw2D
-	 +gLWLJnzZP9WK8y3VYZhl+JvB0algSADM/Emm8x2VjajRvwglrjUJ+S8nezEbFopj0iMo
-	 5k0gNU96mlEvpCuwTWw9AZL+sIfJ5nJ67bTBzkBO5v1cA1avUNjM31uRdNLZdFJXhlSkA
-	 661SB4UCRcCtFxlIG8B+qKSnPSTXYnZZM2/wKauD5vZInmQZRgLbnpZtoFSl6XvGb6qKi
-	 xoF5fNs1E2rl61I1XHWJpP0RcTtWtzwv+avWMvr3JRQkMfiQtp3ui8MPMQMqs1zFF+w==
+	t=1797407980;
+	b=exTTpUypu3xFSgde9woNRtYXOfHR8zaj5cZKenkTBQOYh3YnG8aajywnx21QrozXmLIw
+	 eJYBsUhz+mSyAm0q8WpeJnauC4V3aXOxcTIND9EcGVpxNjK3Pmb0M6hz04uDc3szY6ecH
+	 ahx8sYvPYN4tcq++5Zu6e6QjQXKZQhmVCpc1u9/Ng7TgvuGp1DWsbA3F+Mi5QEd4/sFDJ
+	 Zj2lwfEOZNFY62/YSWZ/m6NYU5cIOP5FwGhs4/bH4f31xeNeepkB4NtpEtHdIy1NKSAuF
+	 qw5zIaI6KtIEGN8BIbMbEcMRTjXE0sgZVSemmoMOVsX+wVjqxBI0jVHNQ7/dVUTv5cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407977;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407980;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=buSAbQq7P+4RnqLxFk49bhMiesfV95PRHCyKeSBf47c=;
-	b=c3Rf2hdev8fJKNWp2nqkXc6R8ts6gJ5zeIPgzts23grB+zzZcnXvjvYIQedYzRMNY0nZ
-	 LNdaTqcSf0AtLs0nPA5VtNsoAYcerv+gm18b6UkmQ4YFNchMKJjPzUEI/r9Yek4gF5c4U
-	 3lhRmJ7eRflBH3rSzgZclnknd6/5S8oksPoynWM19RIGTygJrJtNX52WfZ2RhZp1+q8un
-	 x3ae3dl1Lz3UqoZ/uuGpX8wpZq8FnIv9X8I3uRdUUQPcAcy6roQFaSiZDZn4nsDJntsaN
-	 f9IsHhRGsucSortXytx8zASEmZNQYVWaUNffXamgsFrKdgSps5mvJnhVqWEuWyVwhjg==
+	bh=A4FswY+3CdgbRxBWXGesqZnw40OE09lcssAlgy7gy/w=;
+	b=uUisnvHjooLAKUDbY0FkyGpmPI5O/WVhSG74c6GMfN9+BLDN9bPewUxX53k74GPNqd/L
+	 V6LzNQ7lyAd6frSLbxGpBWErec3Mbxo+qtf9Y5j3mstnH/XeN4qtA5wOKTKioviwViOGm
+	 8G2isHKb+NQrfM7RHXWLRsd9FI+zZ8cKMocf3vDqZpO6C7pk2TptNgvocFy5iXzo2ORC6
+	 ITRNmI8xuJpsRAmN7YPAUK0x7x+jslDZa0yLjvaaIWQfcOReAfOULZ2faNKBOJAROrUt+
+	 DMXd2DG/Dr7Il7jqlXNkKk3Py3EUUL1JoQAo38Ej879YojsJd4WWI3TMoymOSR6G6jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vgQLYlYA;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NsNiAwh+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FBE606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:59:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9365E606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:59:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vgQLYlYA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2D671F00936;
-	Wed, 16 Dec 2026 07:59:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NsNiAwh+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8861F00936;
+	Wed, 16 Dec 2026 07:59:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797407977;
-	bh=buSAbQq7P+4RnqLxFk49bhMiesfV95PRHCyKeSBf47c=;
+	s=korg; t=1797407980;
+	bh=A4FswY+3CdgbRxBWXGesqZnw40OE09lcssAlgy7gy/w=;
 	h=Subject:To:Cc:From:Date;
-	b=vgQLYlYAh6/t3SfbumIV4Qsy3V51SuwNXwtFr0HyQ27qTm1D7sRLRsyMQMDGncAlt
-	 M7Fs8HSrikA8Y1p40xBxevRzmbYdFXCW2Wenx/+XAy/tUxgWItAIAJRnT5D6JlAUGv
-	 wkWO/SCXA6+bevcaCvnuRCU49RQ7RIWiwXot423Q=
-Subject: FAILED: patch "[PATCH] Input: stinger - zero-initialise driver state in" failed to apply to 6.18-stable tree
+	b=NsNiAwh+1s8sFzuXn/ne329krVkVbhCeK/f0JdMnBwCq853JV+cy7AaVFXnFVDAXQ
+	 /lg+tkTkHqSaO/3RilHw7AHzY1Mi3rMu7pwrl0bycTgvckzAqVJw6eiaU6LJ06zhTY
+	 Rvc2OfXt5BM9/Ja8d6BVoeaBPSzGp4yD6YpbaT8o=
+Subject: FAILED: patch "[PATCH] Input: stinger - zero-initialise driver state in" failed to apply to 6.6-stable tree
 To: lee@kernel.org,dmitry.torokhov@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 08:56:17 +0100
-Message-ID: <2026121617-gravitate-geology-acba@gregkh>
+Date: Wed, 16 Dec 2026 08:56:18 +0100
+Message-ID: <2026121618-appeasing-drier-6338@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 5c49f10c44a50c6dca6ba28ca1141e85525ea1f9
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121617-gravitate-geology-acba@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121618-appeasing-drier-6338@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
