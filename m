@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423083;
-	b=e+zPXW54O5E7HiPhCkGLnwopg7z3hUxRITvQJL5qgg+/3j6/gs4u56hvmGCKFLbdvjnW
-	 rUARYkFuQhWw6/wFfTxq55dnCvgMDppMWmuwJR2xv7R8bJEjI0OJziQLF/kM4r4SIbf38
-	 ckshtybaOlFRAWTOxduP5NigQO7Dy476bYtpn5tywSMj6xnqRm3OARebQ8wJyddZCo/zv
-	 SXUdC9XRnAUVNUSjezEP11NJCUJK1B8O6WR3gir3E0u/KWhx6+WpkyDCR3HdjC1lgWRH4
-	 nr355Msr5V0c5F0Nq/fKPb9bSonfMuRiUf6ZcWPw1/in0WnEMcpKvETBmO+PFhGTlzA==
+	t=1797423119;
+	b=mLpC3Sn4ufajkz9PhUxKbyyp3bQf/z1kbUtSJEXs8RzNBLElIW4AVCz0wqVD7YjiR4Cz
+	 tzoSTwSCkyeqgyUv8O8HSFJb6mFG51c+w2TDH4u7WO7c2dn6kajfSyGk+ptIDaeruY04L
+	 qDEhu89+C9epmMm85he/lZv1ze2cipjFQKkL5PT04t7xiCoMHmYqEVUF58FlT2GAYOziC
+	 hS7du4F5A8bb8ASCtwMKgmh5tA0tmZgifzjA2U5VLc43t8SVot7JCsVV2dik9O80oz4nW
+	 lTn70vSO8/taETLXS5KK8OVEudhxbIAkmQ25fjPt3RqeCKGAZbqv19wGEXEN6GmeFfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423083;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=tDUceW2ezD56l+eGchnjS8zGbT5GoLO5ci60FGXcxaM=;
-	b=yCWRnyeZ8q588jF64zlCKv7nKQ5dmeGDCHcfdSOTHvbg7HXyPt75AjWCTRHTpjfrxZQU
-	 4twLRKuVCyewgKofJAJUep5tj9G+cY18dTsI8MVaELWV7PPNnOZc5VTG9gYVKV/JgViIM
-	 jnG395j8zQvi/8P7ZfLi2rSibbqwkMaCXs5WOkBz6nfrqgnPY55Vt3UIyA0+hwTT9F+Lg
-	 kCfzeOopgv+ZUdB5oFUlKayciyBXvz+EuLANDMjGi2R+NamV7UJ9fMyYfwBbOJEzph1eb
-	 xg+GPEmcveWUmXCM0rsRFEHa+/1e3Wlccx/Amk74JYBOQTk7XTE9qgQeDlD8vd6qC/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423119;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=E/l3OYSQcI79l2c65Dkzd/6px9NuI5hKwm+1kTQHbu8=;
+	b=lv2O7hSk9kW9Rx2D9hOXuXMHaXyU66jmsrAlqgiZuHRasUJgSQ68zYi8No8l7wMeEdIj
+	 ELIjknHsHdKZGihsLOH8bWtS12o5O/KzjH8ylwTqniWCt0vpbgXmH3VE3KXyqzBrnW/3z
+	 n0nDzew004yG1WE7P/zIjGG9fgTzFjj/ozVstG4SOta8Ba4dEURUxMtfVvRZmQnlbRQ3i
+	 g0UDik5TMQRSnbM6RYq1athE3X9rkB7E9h/cndrBk44nbzwiGScjnJ7Tys1MGQMVnRRRf
+	 DfR1k/fOlgHxZn7hEtYqgLSDl0AKgeML/IZfeuz4QcKAtasulzScfjah2ibTP1ZCdxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=PwEadGCZ;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B1969606A31D;
-	Wed, 16 Dec 2026 12:11:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1969606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XxqDptLr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3938E606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:11:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=PwEadGCZ
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BA0E2143D;
-	Wed, 16 Dec 2026 04:11:18 -0800 (PST)
-Received: from J2N7QTR9R3.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 37A8A3F628;
-	Wed, 16 Dec 2026 04:11:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797423081; bh=WwpX/FPSEQiCcS68Ig4bjFv07MNTEAiGsEVjM+2vhXM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=PwEadGCZX0EVoicTywm2W00xzdyES8OSQqxl5H+HvWELky+nb0+ka79Qant0fo++I
-	 DqnZ5mCAq2/kr6o2I9m08mrDpck/MBsOaMQCgxy/zL8CLcJRdMIZ0+OXcwxCFuZvpM
-	 PQYV7PHZiCk/8R3XGkFwtvC3j7DINOoIRMIBUO3o=
-Date: Wed, 16 Dec 2026 12:11:17 +0000
-From: Mark Rutland <mark.rutland@arm.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Bradley Morgan <bradley.morgan@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/2] arm64/fpsimd: signal: Require ZA context when
- restoring ZT context
-Message-ID: <ayJ_5Rllw2va3CUw@J2N7QTR9R3.cambridge.arm.com>
-References: <20261110221836.3265929-1-bradley.morgan@linux.dev>
- <20261110221836.3265929-2-bradley.morgan@linux.dev>
- <ee1998f2-69dc-419a-b388-dd4e08cc68d6@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XxqDptLr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904821F00936;
+	Wed, 16 Dec 2026 12:11:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797423119;
+	bh=E/l3OYSQcI79l2c65Dkzd/6px9NuI5hKwm+1kTQHbu8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=XxqDptLrHQUdafK2F5+s+o+ZcDV6YtCqM6HI6DNDzq/5Jn+QcgVBaf5IpVQqT3JLR
+	 5IJ9D9WMSiI4i7/Z8xtDltNyCA4Zzo1lwrfZWkyHHXwE6Jv2rQ+9F5gM6A5c6vsDxP
+	 Ig/FqcFUL1wCiWqOKF7I5uxY3425vwoqueuPrYsx8z05zK6zK5wsMxnxwd3915r98a
+	 A7xOYnXFAwF01S5BHB81sT0w/ipBCyuvFCPSjeuoo6e+XgYOgJNkzzV1dOzx/Y6hxt
+	 BhlUK69oOfQhagv9owmLCT2Si/syKFtN38yD+uOD/IojdQR4q9eySLqoUMqzncUrOL
+	 cZf0HikrZIVmA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Bradley Morgan <include@grrlz.net>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y 1/8] kprobes: use DEFINE_DEBUGFS_ATTRIBUTE for the enabled knob
+Date: Wed, 16 Dec 2026 07:11:50 -0500
+Message-ID: <20261216030904.1672893-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121509-shopper-crazed-3ea8@gregkh>
+References: <2026121509-shopper-crazed-3ea8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,70 +59,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ee1998f2-69dc-419a-b388-dd4e08cc68d6@sirena.org.uk>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 16, 2026 at 10:48:26PM +0000, Mark Brown wrote:
-> On Tue, Nov 10, 2026 at 10:18:35PM +0000, Bradley Morgan wrote:
-> > When restoring the signal frame, restore_zt_context() checks whether ZA
-> > is enabled via thread_za_enabled(&current->thread). However, if user.za
-> > is omitted from the signal frame, restore_za_context() is skipped entirely.
-> > If the signal handler touched SME prior to rt_sigreturn(), ZA remains
-> > enabled in current->thread.svcr from the handler context, causing
-> > thread_za_enabled() to succeed and restore_zt_context() to write userspace
-> > ZT data without restoring ZA state.
-> > 
-> > Require user->za to be present in the signal frame before restoring ZT.
-> 
-> I supposed there's an argument that the signal handler might've intended
-> this but still, this does feel more sensible:
-> 
-> Reviewed-by: Mark Brown <broonie@kernel.org>
-> 
-> though as the Sashiko report identifies we still leave ZA untouched if
-> both ZA and ZT are omitted from the signal frame. 
+From: Bradley Morgan <include@grrlz.net>
 
-For the benefit of others, I don't think there is any real problem here.
-Sashiko has correctly identified that the documentation is inconsistent
-with reality, and I think that's a documentation bug.
+[ Upstream commit 0d4cbc5e83baccd73ebcb0ac975980d66347d5a8 ]
 
-There are other issues with that documentation, and it really needs an
-audit+cleanup (ideally, merging the SVE and SME documentation). That's
-been on my TODO list since the last set of fixes...
+This enabled knob is a disgusting terrible hack. It has rolled its
+own read/write pair since 2007, writing '1' or '0' into a three byte
+buffer by hand just to print a single character, with an XXX comment
+begging debugfs for write callbacks on bool files.
+DEFINE_DEBUGFS_ATTRIBUTE showed up in 2016 and does exactly that, so
+the disgusting terrible hack has outlived its excuse for nine years.
+Kill it, and the stale comment with it.
 
-Sashiko points out that the SME documentation says for signal return:
+The behavior does not change, except the write only accepts 0/1 now
+instead of y/n/on/off, and nothing uses anything else.
 
-  If there is no za_context record in the signal frame, or if the
-  record is present but contains no register data as described in the
-  previous section, then ZA is disabled.
+Link: https://lore.kernel.org/all/20260818015318.24103-1-include@grrlz.net/
 
-The "no za_context record" case has never been handled this way
-upstream since the introduction of ZA context in commit:
+Signed-off-by: Bradley Morgan <include@grrlz.net>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Stable-dep-of: 4fa83c0b9e5f ("kprobes: Clear KPROBE_FLAG_DISABLED in enable_kprobe() when disarmed")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ kernel/kprobes.c | 43 +++++++++----------------------------------
+ 1 file changed, 9 insertions(+), 34 deletions(-)
 
-  39782210eb7e8763 ("arm64/sme: Implement ZA signal handling")
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index 0fd0d40a71ee2..20dd055a041e5 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -3076,47 +3076,22 @@ static int disarm_all_kprobes(void)
+ 	return ret;
+ }
+ 
+-/*
+- * XXX: The debugfs bool file interface doesn't allow for callbacks
+- * when the bool state is switched. We can reuse that facility when
+- * available
+- */
+-static ssize_t read_enabled_file_bool(struct file *file,
+-	       char __user *user_buf, size_t count, loff_t *ppos)
++static int kprobes_enabled_set(void *data, u64 val)
+ {
+-	char buf[3];
++	if (val)
++		return arm_all_kprobes();
+ 
+-	if (!kprobes_all_disarmed)
+-		buf[0] = '1';
+-	else
+-		buf[0] = '0';
+-	buf[1] = '\n';
+-	buf[2] = 0x00;
+-	return simple_read_from_buffer(user_buf, count, ppos, buf, 2);
++	return disarm_all_kprobes();
+ }
+ 
+-static ssize_t write_enabled_file_bool(struct file *file,
+-	       const char __user *user_buf, size_t count, loff_t *ppos)
++static int kprobes_enabled_get(void *data, u64 *val)
+ {
+-	bool enable;
+-	int ret;
+-
+-	ret = kstrtobool_from_user(user_buf, count, &enable);
+-	if (ret)
+-		return ret;
+-
+-	ret = enable ? arm_all_kprobes() : disarm_all_kprobes();
+-	if (ret)
+-		return ret;
+-
+-	return count;
++	*val = !kprobes_all_disarmed;
++	return 0;
+ }
+ 
+-static const struct file_operations fops_kp = {
+-	.read =         read_enabled_file_bool,
+-	.write =        write_enabled_file_bool,
+-	.llseek =	default_llseek,
+-};
++DEFINE_DEBUGFS_ATTRIBUTE(fops_kp, kprobes_enabled_get,
++			 kprobes_enabled_set, "%llu\n");
+ 
+ static int __init debugfs_kprobe_init(void)
+ {
+-- 
+2.53.0
 
-Upon signal delivery, where SME is present, we always create a ZA
-context. The value of PSTATE.ZA is implicitly encoded in
-za_context::head::size. Where PSTATE.ZA is 0, there is no payload data,
-and za_context::head::size only covers sizeof(za_context).
-
-Upon signal return:
-
-* If a ZA context exists without a payload, PSTATE.ZA will be set to 0.
-
-* If a ZA context exists with a payload, PSTATE.ZA will be set to 1, and
-  the payload will be restored into the ZA tile.
-
-* If no ZA context exists, the live A state will be inherited.
-
-As per my other reply, this is consistent with the way we handle the
-absence of any other context.
-
-Given all that, I don't think any code needs to change. The
-documentation is simply wrong.
-
-This only matters where someone is manipulating signal context, and if
-they get that wrong, they get to pick up the pieces.
-
-Mark.
