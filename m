@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380187;
-	b=ae/1tN01eskbMUocQQN+efCesg6AhF/tFw2JTQPN2+POHkLku0K8qJmXRuthvVUIHDDV
-	 oYRBF2e970dg/4nrG4Wx90iIEonntv7alZVGPLP2GY4/KdrrIAb241PXBKwYGo3hgUd17
-	 Swc1w0R4WAXpiTC+T0f3mWb8+7WSzp8T+GHlksR5WeqJgy7YYwlDYPXidx+TsvXa8RKr0
-	 NO9p09mullT6Oq2dRU7FYuUjjB93EuArP00u/5FRbyxgX2j/XQKj6jtQZcG93/KNjAPP2
-	 PZ29ijKIjpHhf39yg+D7zjabOGaCbpvNRLy7WUUKhANIz/o+x4zK+zQ6ubCPAQ6O0Ag==
+	t=1797380259;
+	b=f0r0GkGiJTjTQpE44QsVEI/RIzMMVqm2RwQmh7W7tAu32RvFrgCMJKsIAu/DY2/oUxcw
+	 XXnKiPoMZkGxtCoOi5xJxlBKuINw6XJ8Dj2kCT/Jmz/hAhuoSFq8DgySOCrEj/fnKHihB
+	 rsf+308xV412aDX1EB9cBSfkqLevppDlG99L1z47Z2tHNMbnS1K6q0qKszAx18Xc4v5GL
+	 BHLQD0vk3fdyumDAypKi/eU3RxMDUncM0GR/jRtfXPKjTArZ+Xsrh3pMKD1jY/hFKWocF
+	 PmPAerTAfuMMglDydRsu44aMtrLBznx5y3aRIX9zD9bceNpBh5zf194RHPbsDtpPEiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380187;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380259;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=L6UlGOXp14/rBRmuXCUmiCkBtPUIz5DnIBJlE0tX8B4=;
-	b=Clpvlwwdo1mS5KerCrwa719j1Y11OD9O9TXVh82DfrMd3o/UOd5nDBhRuNiapXHgZlLs
-	 AxHLN6JENrGopYzzgX6Nzh0e8ALfoRF+ACsNnH/qrM87BcHYCm7MZPglVXRVL0IFWXhRG
-	 Xb7BvzUYl7ShYKlbdle5bS1wBrcQNLKTbu5hp2QDGTPYx3CqH8mm2KRwZt+HckpscfMET
-	 1vRBXjZaj0GmQRc4G0IZ/xpdEIhfde5ih0s3H1+VPDRX9wQCGVvWRog/obnZslXNir3e7
-	 7mJZHuCR1hGjwKr5JI3Qnm4lAmWBpbTzCZKx/hpQg7OFTMe3HeD7qP0jvtavGz76BvQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7K2P4vS+CqZJOMJzYd77i/KFdBrqUg+fxoCY3tvU/2M=;
+	b=mWKJMKHF4FsDMVn2tsEjrv3totXUqU6+0CHwrCm+kVOrCLnAthQR/P9XVLdA2/xWPFHf
+	 Wjjbzq74zwu2zv6lT/vLnArywqOqBEJw00DxUGYyZhKF8igM1YqtfaEXr9J+28C34kGGX
+	 0pLYThk4qLasqijFCgzmuVgwyJXlCp2cZCWOlUcvs0RZEYuzVYSwHFQHK0F2R3pRss/1I
+	 cS1MjjMfxRpkjQrVy/Wn0/wmGD5a2ZSDMN4tfvLpaxuuA7RC7Zu4fdfuh80Rs8dVK8CtL
+	 pjSIsllTHyqBfYtqAStwEfSCkPsXbxEiNiam1zNm9qKL9xdE4h3b48rUbLNDABjMqig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2SOD1dE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B4L/1MDb";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8523606A31F
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:16:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 703C8606A31F
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:17:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X2SOD1dE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD8391F01562;
-	Wed, 16 Dec 2026 00:16:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4L/1MDb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 928C11F00936;
+	Wed, 16 Dec 2026 00:17:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797380187;
-	bh=L6UlGOXp14/rBRmuXCUmiCkBtPUIz5DnIBJlE0tX8B4=;
+	s=k20260515; t=1797380259;
+	bh=7K2P4vS+CqZJOMJzYd77i/KFdBrqUg+fxoCY3tvU/2M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X2SOD1dExp7guj7XwWCCssEM15JcM5NZmXuqYoNH828Wrq4c7wryLmoeepQkwUbNe
-	 nQ7lGKcPQXMs5w5RQdd0tynrEg5bnBnpdppGa/y8WGGoiSwsJFPP90fbAoIJdEXRXr
-	 MF2WFYLiRcR7DZ71qPFuD/Xlm1DW4i3VehA/CWl4UQw3+2+iW5RYQlRYrSMbuuC44w
-	 hd1GplZKOW7tDX2LczW+XdFEsVV4SWbVf/K9j41O3bmHWXLp14IgTrHzxznrolZS+O
-	 LQT8gsuN6/gqXQHCO5Ov2Feq85bEkyrP9FEvJbhLV379DeQXubcqtYNCmyNonkUgKU
-	 HyjLbhQKBjc5w==
+	b=B4L/1MDbwOpK6DjQAeYzgmq4zDvwt7CNy948nifQrsOslQvPAVpY8t0zeHoBZ6T1Z
+	 si9VsUP0qBMf6Evm1S5Xz1pJflK+XUJAuVKA3iCriP9vzfjSXCBSa0JEaUkF9XRvxB
+	 qAPvlz3DL38YrURw9RVU5Ux+uS7pgHxnj6RVGupA1H+nyk+Buny0Bn4FKF2iez6wEO
+	 g14XtMXTUIqg593piIcV7lp2QHAIlq/V+nGG5SxOnNDn1ioNVXCBK03U+0WYENFFip
+	 2pLRftTj+Gr+MPmR88qaaWWa02rXZAlwv+kBp9tXt8Js5vT2eztFENFfEK4mBBQXwa
+	 YaS5XsyJtQa9w==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Krzysztof Karas <krzysztof.karas@intel.com>,
-	Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>,
-	Sebastian Brzezinka <sebastian.brzezinka@intel.com>,
-	Andi Shyti <andi.shyti@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+Cc: Matthew Auld <matthew.auld@intel.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Matthew Brost <matthew.brost@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 2/2] drm/i915/gem: Count mapped pages in a folio
-Date: Tue, 15 Dec 2026 19:16:24 -0500
-Message-ID: <20261216001611.751812-2-sashal@kernel.org>
+Subject: [PATCH 6.12.y] drm/xe/sa: allow callers to specify interruptible suballocator waits
+Date: Tue, 15 Dec 2026 19:17:37 -0500
+Message-ID: <20261216001705.771814-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216001611.751812-1-sashal@kernel.org>
-References: <2026121517-charity-bobsled-3ebe@gregkh>
- <20261216001611.751812-1-sashal@kernel.org>
+In-Reply-To: <2026121557-lasso-skittle-c8c4@gregkh>
+References: <2026121557-lasso-skittle-c8c4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,195 +61,123 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Krzysztof Karas <krzysztof.karas@intel.com>
+From: Matthew Auld <matthew.auld@intel.com>
 
-[ Upstream commit 30a4416d49b0e0f37e92e05dad150d3b5d079f32 ]
+[ Upstream commit e825028ae19d6cf6af47ee2105c6a7611fc68bf9 ]
 
-Before addition of commit 029ae067431a
-("drm/i915: Fix potential overflow of shmem scatterlist length")
-and after folios were introduced complete folios were always
-allocated, possibly overloading the scatterlist capacity which
-was never truly limited to PAGE_SIZE when requested via
-max_segment. The above commit addressed scatterlist overloading,
-but unintentionally disabled PAGE_SIZE as a valid max_segment
-value and failed to take care of remaining pages from folios
-above max_segment boundary.
-This created a state, where multitude of scatterlists were used
-for the same folio, but never counting enough of its pages to
-jump to the next folio.
+__xe_sa_bo_new() currently hardcodes intr=true when calling
+drm_suballoc_new(), making every suballocator wait interruptible even
+when the caller cannot tolerate -ERESTARTSYS.
 
-Furthermore, current do-while loop goes over the same folio
-multiple times, increasing the refcount each time, and breaks
-get/put symmetry: many shmem_read_folio_gfp() gets and only one
-put in i915_gem_object_put_pages_shmem() per folio.
+Plumb a bool intr parameter through __xe_sa_bo_new(), xe_sa_bo_new(),
+and __xe_bb_new(), while defaulting xe_bb_new() to false for
+kernel-internal callers.
 
-Track how many pages have already been counted in a folio and
-use that number as an offset on consecutive allocations from the
-same folio to ensure it is fully covered before reading next
-folio.
+v2:
+  - Add Fixes/stable tags (Thomas)
 
-Fixes: 029ae067431a ("drm/i915: Fix potential overflow of shmem scatterlist length")
-Cc: stable@vger.kernel.org
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15816
-Signed-off-by: Krzysztof Karas <krzysztof.karas@intel.com>
-Reviewed-by: Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>
-Reviewed-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
-Reviewed-by: Andi Shyti <andi.shyti@linux.intel.com>
-Signed-off-by: Andi Shyti <andi.shyti@linux.intel.com>
-Link: https://patch.msgid.link/20261109113758.1491891-3-krzysztof.karas@intel.com
-(cherry picked from commit 6cf5245f39e72ec5ef7c494c448b66fb7fcf9ec1)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Fixes: dd08ebf6c352 ("drm/xe: Introduce a new DRM driver for Intel GPUs")
+Cc: stable@vger.kernel.org # v6.12+
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Link: https://patch.msgid.link/20261127-migrate-bb-optimise-v2-1-808d0d520ddb@intel.com
+Signed-off-by: Matthew Auld <matthew.auld@intel.com>
+(cherry picked from commit b4f12bf43927241e8e1fa406e8322c18009f8256)
+Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+[ sashal: Added intr directly to xe_sa_bo_new() because the helper for custom allocation flags is missing. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/gem/i915_gem_shmem.c | 101 +++++++++++++---------
- 1 file changed, 59 insertions(+), 42 deletions(-)
+ drivers/gpu/drm/xe/xe_bb.c | 4 ++--
+ drivers/gpu/drm/xe/xe_bb.h | 6 +++++-
+ drivers/gpu/drm/xe/xe_sa.c | 4 ++--
+ drivers/gpu/drm/xe/xe_sa.h | 2 +-
+ 4 files changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/gem/i915_gem_shmem.c b/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-index 159c8e092d81f..d8992efd10d8c 100644
---- a/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-+++ b/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-@@ -69,6 +69,7 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
- 	unsigned long i;
- 	struct scatterlist *sg;
- 	unsigned long next_pfn = 0;	/* suppress gcc warning */
-+	struct folio *folio = NULL;
- 	gfp_t noreclaim;
- 	int ret;
+diff --git a/drivers/gpu/drm/xe/xe_bb.c b/drivers/gpu/drm/xe/xe_bb.c
+index ef777dbdf4ecc..d1b75dcd56a7c 100644
+--- a/drivers/gpu/drm/xe/xe_bb.c
++++ b/drivers/gpu/drm/xe/xe_bb.c
+@@ -29,7 +29,7 @@ static int bb_prefetch(struct xe_gt *gt)
+ 		return SZ_512;
+ }
  
-@@ -99,7 +100,7 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
- 	sg = st->sgl;
- 	st->nents = 0;
- 	for (i = 0; i < page_count; i++) {
--		struct folio *folio;
-+		unsigned long folio_page_index;
- 		unsigned long nr_pages;
- 		const unsigned int shrink[] = {
- 			I915_SHRINK_BOUND | I915_SHRINK_UNBOUND,
-@@ -107,51 +108,61 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
- 		}, *s = shrink;
- 		gfp_t gfp = noreclaim;
+-struct xe_bb *xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm)
++struct xe_bb *__xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm, bool intr)
+ {
+ 	struct xe_tile *tile = gt_to_tile(gt);
+ 	struct xe_bb *bb = kmalloc(sizeof(*bb), GFP_KERNEL);
+@@ -45,7 +45,7 @@ struct xe_bb *xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm)
+ 	 * requirements.
+ 	 */
+ 	bb->bo = xe_sa_bo_new(!usm ? tile->mem.kernel_bb_pool : gt->usm.bb_pool,
+-			      4 * (dwords + 1) + bb_prefetch(gt));
++			      4 * (dwords + 1) + bb_prefetch(gt), intr);
+ 	if (IS_ERR(bb->bo)) {
+ 		err = PTR_ERR(bb->bo);
+ 		goto err;
+diff --git a/drivers/gpu/drm/xe/xe_bb.h b/drivers/gpu/drm/xe/xe_bb.h
+index fafacd73dcc38..867d0580cf21f 100644
+--- a/drivers/gpu/drm/xe/xe_bb.h
++++ b/drivers/gpu/drm/xe/xe_bb.h
+@@ -6,6 +6,8 @@
+ #ifndef _XE_BB_H_
+ #define _XE_BB_H_
  
--		do {
--			cond_resched();
--			folio = shmem_read_folio_gfp(mapping, i, gfp);
--			if (!IS_ERR(folio))
--				break;
-+		if (!i || (next_pfn >= folio_pfn(folio) + folio_nr_pages(folio))) {
-+			/* Grab the next folio if we exhausted the current one. */
-+			do {
-+				cond_resched();
-+				folio = shmem_read_folio_gfp(mapping, i, gfp);
-+				folio_page_index = 0;
-+				if (!IS_ERR(folio))
-+					break;
- 
--			if (!*s) {
--				ret = PTR_ERR(folio);
--				goto err_sg;
--			}
-+				if (!*s) {
-+					ret = PTR_ERR(folio);
-+					goto err_sg;
-+				}
- 
--			i915_gem_shrink(NULL, i915, 2 * page_count, NULL, *s++);
--
--			/*
--			 * We've tried hard to allocate the memory by reaping
--			 * our own buffer, now let the real VM do its job and
--			 * go down in flames if truly OOM.
--			 *
--			 * However, since graphics tend to be disposable,
--			 * defer the oom here by reporting the ENOMEM back
--			 * to userspace.
--			 */
--			if (!*s) {
--				/* reclaim and warn, but no oom */
--				gfp = mapping_gfp_mask(mapping);
-+				i915_gem_shrink(NULL, i915, 2 * page_count, NULL, *s++);
- 
- 				/*
--				 * Our bo are always dirty and so we require
--				 * kswapd to reclaim our pages (direct reclaim
--				 * does not effectively begin pageout of our
--				 * buffers on its own). However, direct reclaim
--				 * only waits for kswapd when under allocation
--				 * congestion. So as a result __GFP_RECLAIM is
--				 * unreliable and fails to actually reclaim our
--				 * dirty pages -- unless you try over and over
--				 * again with !__GFP_NORETRY. However, we still
--				 * want to fail this allocation rather than
--				 * trigger the out-of-memory killer and for
--				 * this we want __GFP_RETRY_MAYFAIL.
-+				 * We've tried hard to allocate the memory by reaping
-+				 * our own buffer, now let the real VM do its job and
-+				 * go down in flames if truly OOM.
-+				 *
-+				 * However, since graphics tend to be disposable,
-+				 * defer the oom here by reporting the ENOMEM back
-+				 * to userspace.
- 				 */
--				gfp |= __GFP_RETRY_MAYFAIL | __GFP_NOWARN;
--			}
--		} while (1);
-+				if (!*s) {
-+					/* reclaim and warn, but no oom */
-+					gfp = mapping_gfp_mask(mapping);
++#include <linux/types.h>
 +
-+					/*
-+					 * Our bo are always dirty and so we require
-+					 * kswapd to reclaim our pages (direct reclaim
-+					 * does not effectively begin pageout of our
-+					 * buffers on its own). However, direct reclaim
-+					 * only waits for kswapd when under allocation
-+					 * congestion. So as a result __GFP_RECLAIM is
-+					 * unreliable and fails to actually reclaim our
-+					 * dirty pages -- unless you try over and over
-+					 * again with !__GFP_NORETRY. However, we still
-+					 * want to fail this allocation rather than
-+					 * trigger the out-of-memory killer and for
-+					 * this we want __GFP_RETRY_MAYFAIL.
-+					 */
-+					gfp |= __GFP_RETRY_MAYFAIL | __GFP_NOWARN;
-+				}
-+			} while (1);
-+		} else {
-+			/*
-+			 * Otherwise, we are still inside the same folio,
-+			 * so just update its page index.
-+			 */
-+			folio_page_index = next_pfn - folio_pfn(folio);
-+		}
+ #include "xe_bb_types.h"
  
--		nr_pages = min3(folio_nr_pages(folio),
-+		nr_pages = min3(folio_nr_pages(folio) - folio_page_index,
- 				page_count - i, max_segment / PAGE_SIZE);
+ struct dma_fence;
+@@ -14,7 +16,9 @@ struct xe_gt;
+ struct xe_exec_queue;
+ struct xe_sched_job;
  
- 		if (!i ||
-@@ -161,13 +172,19 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
- 				sg = sg_next(sg);
- 
- 			st->nents++;
--			sg_set_folio(sg, folio, nr_pages * PAGE_SIZE, 0);
-+			sg_set_page(sg, folio_page(folio, folio_page_index),
-+				    nr_pages * PAGE_SIZE, 0);
- 		} else {
- 			nr_pages = min(nr_pages, (max_segment - sg->length) / PAGE_SIZE);
- 
- 			sg->length += nr_pages * PAGE_SIZE;
- 		}
--		next_pfn = folio_pfn(folio) + nr_pages;
+-struct xe_bb *xe_bb_new(struct xe_gt *gt, u32 size, bool usm);
++struct xe_bb *__xe_bb_new(struct xe_gt *gt, u32 dwords, bool usm, bool intr);
++#define xe_bb_new(gt, dwords, usm) __xe_bb_new((gt), (dwords), (usm), false)
 +
-+		/*
-+		 * Store the next PFN, so contiguous physical pages
-+		 * can be merged into the same SG entry.
-+		 */
-+		next_pfn = folio_pfn(folio) + folio_page_index + nr_pages;
- 		i += nr_pages - 1;
+ struct xe_sched_job *xe_bb_create_job(struct xe_exec_queue *q,
+ 				      struct xe_bb *bb);
+ struct xe_sched_job *xe_bb_create_migration_job(struct xe_exec_queue *q,
+diff --git a/drivers/gpu/drm/xe/xe_sa.c b/drivers/gpu/drm/xe/xe_sa.c
+index 1d42547590067..d31320182e597 100644
+--- a/drivers/gpu/drm/xe/xe_sa.c
++++ b/drivers/gpu/drm/xe/xe_sa.c
+@@ -80,7 +80,7 @@ struct xe_sa_manager *xe_sa_bo_manager_init(struct xe_tile *tile, u32 size, u32
+ }
  
- 		/* Check that the i965g/gm workaround works. */
+ struct drm_suballoc *xe_sa_bo_new(struct xe_sa_manager *sa_manager,
+-				  unsigned int size)
++				  unsigned int size, bool intr)
+ {
+ 	/*
+ 	 * BB to large, return -ENOBUFS indicating user should split
+@@ -89,7 +89,7 @@ struct drm_suballoc *xe_sa_bo_new(struct xe_sa_manager *sa_manager,
+ 	if (size > sa_manager->base.size)
+ 		return ERR_PTR(-ENOBUFS);
+ 
+-	return drm_suballoc_new(&sa_manager->base, size, GFP_KERNEL, true, 0);
++	return drm_suballoc_new(&sa_manager->base, size, GFP_KERNEL, intr, 0);
+ }
+ 
+ void xe_sa_bo_flush_write(struct drm_suballoc *sa_bo)
+diff --git a/drivers/gpu/drm/xe/xe_sa.h b/drivers/gpu/drm/xe/xe_sa.h
+index 4e96483057d70..3f71562102707 100644
+--- a/drivers/gpu/drm/xe/xe_sa.h
++++ b/drivers/gpu/drm/xe/xe_sa.h
+@@ -14,7 +14,7 @@ struct xe_tile;
+ struct xe_sa_manager *xe_sa_bo_manager_init(struct xe_tile *tile, u32 size, u32 align);
+ 
+ struct drm_suballoc *xe_sa_bo_new(struct xe_sa_manager *sa_manager,
+-				  u32 size);
++				  u32 size, bool intr);
+ void xe_sa_bo_flush_write(struct drm_suballoc *sa_bo);
+ void xe_sa_bo_free(struct drm_suballoc *sa_bo,
+ 		   struct dma_fence *fence);
 -- 
 2.53.0
 
