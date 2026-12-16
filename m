@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381258;
-	b=pHEaWl1BJJPAHiDKzAJFE8FGpR3NplBv1xzUn6Sj2JuAU1bj60X4k4nLoPQZ3+04m0LK
-	 tSNET2zM053jPdTQg8FNBxGH7dKFZ9t3wH2TwKHrYBMQVdDAI4djzsnQXO1KpJyv1vOXb
-	 m7im3DxpMvX5WJrU7rd/6XKvKaMo5nFjtiMyNdFCAmHGS3QKv0R5G4x2+dEEi4rllcEz+
-	 XCA7ACItJaJ3S5WpS9ipGtP6SqfgZbNrcmHBMAqk6kw9+unp8Ql1/YGrKT6fAuh7MvUJg
-	 8Mzi17Gpf+yh/awI79W7JpgP7CRSd1xL4ZLXejSJG7w48Ha/747sswRHr7CQyB0a2Aw==
+	t=1797381259;
+	b=A4WI7e+UvkMTR/yEdrEjEPm0hu1xM/ks4iW1CWIDcESxLUk1/xsaAKCJ1S2D4nw9PY6u
+	 1Pig//cWMjgSEicmWLpyyQ4LWuJGG4WmUE5LDzPfMRj+CvxWn9JDK3kAofhhxjzF4dh3U
+	 MoMMmVl89RKsumtwnSrdPy7esypMC3dg7dR2QL7u1Aga1IiU6PXedRx/goVF57DSXy2qE
+	 XfaWIdUT7KslMYvDLnYjifId7TFxu/SzYKrwfrDc/E+11bFEjE7FVG3xwFDbT53J5nX82
+	 LX0IXgaeCEt/KB5lt5N69LTI5pZ3yJYIbDlHgmLVZdKeoq6tWuLGSbTLLxLpgnCSNwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381258;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381259;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=SjMk9pS/TAVGnU6u2rQImtql20C8eEj2pbbdUJO493Q=;
-	b=wLyCpTC03hn16H2NSJWUvU/PgcoiH7nggwthwoLGJ0BbpmSa0cUk0cX4GBZXRCdutMTt
-	 3BHI2Hb/9hmDXSb2yXkMRaQgISzlP9771T2WFZ184lhAYUD2oZi/KLEIi9ATSG1EC0Xzp
-	 4Wh/Bb7S+KFOjabc7LSVyFIk+B5VyIMqpf6hEv+8FxVeJu1lgbAJGPf/YjPNkCsXQKZsa
-	 IYwt26PA3mo1xPIt+OQK37weZN8ANtkSoqrb1eN3i1SlbB1AIn4QeCSUdlusGxUwJhtGv
-	 nLQnE/bpE+sxSrFL8vv5rFWb14trYbm4MpuA/T+fhqkrV+djILwz51wIgaH9XXG9GNA==
+	bh=28QmhjcRfgS7D0iMDlut7FcYMYnLbgm1KoR11IKkQxo=;
+	b=XrCISd7X4XriABno3YSEMNRGhrfz5lsaqi0IqZ4Vms4Ya/jVkVQtQ2iMaasM9YmL/qXA
+	 O0l4ATHGW5C0hTCAqQh0PYS8sITm0SuUPNGZaNKH5STatYRq1HvmNKxrbaksTBCjLgR9A
+	 YyvFxkNTiTdXNNiaAIg23XyrIzLdyLd3OeT9doCBBwOHBkw9Ju0XjUVw+wFAeN4XJWQTC
+	 K/AC4V+M0zYo7LshWXbJzPTH8Zrf1NErFRdrbQ7GkiVXnrIW7L8SQiVMwaeSHWH1o28A0
+	 4sIL0Bdj+IeTxiXL5iZYj2ZH7ZCDPmsfKItgEOtMUs0R7gH2fkOen+2mzNFY5MrkDew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0aZdlLv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYVpfiJ7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD2D5606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:34:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0E36606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U0aZdlLv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABA4C1F00936;
-	Wed, 16 Dec 2026 00:34:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mYVpfiJ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD0851F01562;
+	Wed, 16 Dec 2026 00:34:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797381258;
-	bh=SjMk9pS/TAVGnU6u2rQImtql20C8eEj2pbbdUJO493Q=;
+	s=k20260515; t=1797381259;
+	bh=28QmhjcRfgS7D0iMDlut7FcYMYnLbgm1KoR11IKkQxo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U0aZdlLvOiy2hC+z4jYxb4TDQtoQpqaIjYctXoXCMbyPnSChstrP7hFBeCSk3SCFp
-	 tf6ZSyc9hVXeCKrcCcKVIAjM47a1JTIWhUKD7DXuYbkAYcZbg0QmugFomKWQIWFqPd
-	 FehhDzYSQx+IaI3bhnirdEmMeDSR5YvE9Sy4dYsE3DysGFbapvR7gy1go3bEcBuxKy
-	 u7YcUDn1VFgmMH/gzNg3LLus0f4v8qainhUpn5o3ccxPna1RURhxEAEoi/A/bVHSRl
-	 rACh/PBSxLa2znI/iRicJGp+25KS4pW2MOjDHVpYHl0woznYQOfvxGwUIuXM6KpJ8u
-	 0DkQlg9SOfwow==
+	b=mYVpfiJ7izkWn/yHVbYDxtZw+aFP0clGUq+kwNX1ofo8t5U8lf4jj5XC4FdBWmdls
+	 kPc6Mf0rh8Cf+s9bhZMGt3TYE4PeO7J166JyiKsDondffTnS6rAqaAuC72PiKrrx81
+	 tgzyyrYJ50Ncvga3W1K5UK2/jleP1RQHYBwgb0/KxXP3XW6XkwUSFH5L15HmqVPrLy
+	 rv9+usO2E9pQvBOz5SA8szgAwrF31PmBuAVvr6AV0BB7k821w4fCBXPbtYEDDWWYIN
+	 FM8SLcKwkS3SRH7KVO4Q9j8sz85RpQ6YlQ0nPVA0+grHjqxvssq3qu+as50pDEh+DE
+	 RmivKrBRcwESg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
 	Rob Clark <robin.clark@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 1/7] drm/msm/adreno: Common-ize PIPE definitions
-Date: Tue, 15 Dec 2026 19:34:10 -0500
-Message-ID: <20261216003405.882295-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y 2/7] drm/msm/adreno: Move adreno_gpu_func to catalogue
+Date: Tue, 15 Dec 2026 19:34:11 -0500
+Message-ID: <20261216003405.882295-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121526-rimmed-skeleton-5ea2@gregkh>
+In-Reply-To: <20261216003405.882295-1-sashal@kernel.org>
 References: <2026121526-rimmed-skeleton-5ea2@gregkh>
+ <20261216003405.882295-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,2296 +64,1172 @@ Content-Transfer-Encoding: 8bit
 
 From: Akhil P Oommen <akhilpo@oss.qualcomm.com>
 
-[ Upstream commit f5232d63ffa10a76d8b71929b75d7085ff99033b ]
+[ Upstream commit 491fadb2b818e1d900229a1f8243de6458381306 ]
 
-Newer gen's introduce pipe enums which do not exist on older gens, but
-the numeric values do not conflict. IOW, they are backward compatible.
-So move its definition to adreno_common.xml.
+In A6x family (which is a pretty big one), there are separate
+adreno_func definitions for each sub-generations. To streamline the
+identification of the correct struct for a gpu, move it to the
+catalogue and move the gpu_init routine to struct adreno_gpu_funcs.
 
-Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/689001/
-Message-ID: <20251118-kaana-gpu-support-v4-5-86eeb8e93fb6@oss.qualcomm.com>
+Patchwork: https://patchwork.freedesktop.org/patch/689003/
+Message-ID: <20251118-kaana-gpu-support-v4-6-86eeb8e93fb6@oss.qualcomm.com>
 Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
 Stable-dep-of: 0989920b0904 ("drm/msm/a6xx: Fix stale boot up BW vote")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/msm/adreno/a6xx_gpu_state.h   |  10 +-
- .../drm/msm/adreno/adreno_gen7_0_0_snapshot.h | 412 ++++++++--------
- .../drm/msm/adreno/adreno_gen7_2_0_snapshot.h | 324 ++++++------
- .../drm/msm/adreno/adreno_gen7_9_0_snapshot.h | 462 +++++++++---------
- drivers/gpu/drm/msm/registers/adreno/a6xx.xml |   4 +-
- .../drm/msm/registers/adreno/a7xx_enums.xml   |   7 -
- .../msm/registers/adreno/adreno_common.xml    |  11 +
- 7 files changed, 617 insertions(+), 613 deletions(-)
+ drivers/gpu/drm/msm/adreno/a2xx_catalog.c  |   7 +-
+ drivers/gpu/drm/msm/adreno/a2xx_gpu.c      |  50 ++---
+ drivers/gpu/drm/msm/adreno/a2xx_gpu.h      |   2 +
+ drivers/gpu/drm/msm/adreno/a3xx_catalog.c  |  13 +-
+ drivers/gpu/drm/msm/adreno/a3xx_gpu.c      |  52 +++---
+ drivers/gpu/drm/msm/adreno/a3xx_gpu.h      |   2 +
+ drivers/gpu/drm/msm/adreno/a4xx_catalog.c  |   7 +-
+ drivers/gpu/drm/msm/adreno/a4xx_gpu.c      |  54 +++---
+ drivers/gpu/drm/msm/adreno/a4xx_gpu.h      |   2 +
+ drivers/gpu/drm/msm/adreno/a5xx_catalog.c  |  17 +-
+ drivers/gpu/drm/msm/adreno/a5xx_gpu.c      |  61 ++++---
+ drivers/gpu/drm/msm/adreno/a5xx_gpu.h      |   1 +
+ drivers/gpu/drm/msm/adreno/a6xx_catalog.c  |  48 ++---
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.c      | 202 ++++++++++-----------
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.h      |   4 +
+ drivers/gpu/drm/msm/adreno/adreno_device.c |   2 +-
+ drivers/gpu/drm/msm/adreno/adreno_gpu.h    |  11 +-
+ 17 files changed, 275 insertions(+), 260 deletions(-)
 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu_state.h b/drivers/gpu/drm/msm/adreno/a6xx_gpu_state.h
-index e6fcae8d4bd34..ee979a0c38d42 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gpu_state.h
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu_state.h
-@@ -587,7 +587,7 @@ struct gen7_sptp_cluster_registers {
- 	/* statetype: SP block state type for the cluster */
- 	enum a7xx_statetype_id statetype;
- 	/* pipe_id: Pipe identifier */
--	enum a7xx_pipe pipe_id;
-+	enum adreno_pipe pipe_id;
- 	/* context_id: Context identifier */
- 	int context_id;
- 	/* location_id: Location identifier */
-@@ -813,10 +813,10 @@ static const char *a7xx_statetype_names[] = {
- };
- 
- static const char *a7xx_pipe_names[] = {
--	A7XX_NAME(A7XX_PIPE_NONE),
--	A7XX_NAME(A7XX_PIPE_BR),
--	A7XX_NAME(A7XX_PIPE_BV),
--	A7XX_NAME(A7XX_PIPE_LPAC),
-+	A7XX_NAME(PIPE_NONE),
-+	A7XX_NAME(PIPE_BR),
-+	A7XX_NAME(PIPE_BV),
-+	A7XX_NAME(PIPE_LPAC),
- };
- 
- static const char *a7xx_cluster_names[] = {
-diff --git a/drivers/gpu/drm/msm/adreno/adreno_gen7_0_0_snapshot.h b/drivers/gpu/drm/msm/adreno/adreno_gen7_0_0_snapshot.h
-index 04b49d385f9df..0874736798935 100644
---- a/drivers/gpu/drm/msm/adreno/adreno_gen7_0_0_snapshot.h
-+++ b/drivers/gpu/drm/msm/adreno/adreno_gen7_0_0_snapshot.h
-@@ -82,85 +82,85 @@ static const u32 gen7_0_0_debugbus_blocks[] = {
- };
- 
- static const struct gen7_shader_block gen7_0_0_shader_blocks[] = {
--	{A7XX_TP0_TMO_DATA,                 0x200, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_TP0_SMO_DATA,                  0x80, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_TP0_MIPMAP_BASE_DATA,         0x3c0, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_INST_DATA,                 0x800, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_INST_DATA_1,               0x800, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_0_DATA,                 0x800, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_1_DATA,                 0x800, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_2_DATA,                 0x800, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_3_DATA,                 0x800, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_4_DATA,                 0x800, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_5_DATA,                 0x800, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_6_DATA,                 0x800, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_7_DATA,                 0x800, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_CB_RAM,                    0x390, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_INST_TAG,                   0x90, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_INST_DATA_2,               0x200, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_TMO_TAG,                    0x80, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_SMO_TAG,                    0x80, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_STATE_DATA,                 0x40, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_HWAVE_RAM,                 0x100, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_L0_INST_BUF,                0x50, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_8_DATA,                 0x800, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_9_DATA,                 0x800, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_10_DATA,                0x800, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_11_DATA,                0x800, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_12_DATA,                0x200, 4, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_HLSQ_CVS_BE_CTXT_BUF_RAM_TAG,  0x10, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CVS_BE_CTXT_BUF_RAM_TAG,  0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CPS_BE_CTXT_BUF_RAM_TAG,  0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CVS_BE_CTXT_BUF_RAM, 0x300, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CVS_BE_CTXT_BUF_RAM, 0x300, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CPS_BE_CTXT_BUF_RAM, 0x300, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CVS_RAM,           0x1c0, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CVS_RAM,           0x1c0, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CPS_RAM,           0x300, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CPS_RAM,           0x300, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CVS_RAM_TAG,        0x40, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CVS_RAM_TAG,        0x40, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CPS_RAM_TAG,        0x40, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CPS_RAM_TAG,        0x40, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_ICB_CVS_CB_BASE_TAG,      0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_ICB_CVS_CB_BASE_TAG,      0x10, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_ICB_CPS_CB_BASE_TAG,      0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_ICB_CPS_CB_BASE_TAG,      0x10, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CVS_MISC_RAM,            0x280, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CVS_MISC_RAM,            0x280, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CPS_MISC_RAM,            0x800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CPS_MISC_RAM,            0x800, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CPS_MISC_RAM_1,          0x200, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INST_RAM,                0x800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INST_RAM,                0x800, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INST_RAM,                0x800, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CVS_CONST_RAM,       0x800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CVS_CONST_RAM,       0x800, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CPS_CONST_RAM,       0x800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CPS_CONST_RAM,       0x800, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CVS_MISC_RAM_TAG,         0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CVS_MISC_RAM_TAG,         0x10, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CPS_MISC_RAM_TAG,         0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CPS_MISC_RAM_TAG,         0x10, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INST_RAM_TAG,             0x80, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INST_RAM_TAG,             0x80, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INST_RAM_TAG,             0x80, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CVS_CONST_RAM_TAG,    0x64, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CVS_CONST_RAM_TAG,    0x64, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CPS_CONST_RAM_TAG,    0x64, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CPS_CONST_RAM_TAG,    0x64, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INST_RAM_1,              0x800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_STPROC_META,              0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_BV_BE_META,               0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_BV_BE_META,               0x10, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_DATAPATH_META,            0x20, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_FRONTEND_META,            0x40, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_FRONTEND_META,            0x40, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_FRONTEND_META,            0x40, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INDIRECT_META,            0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_BACKEND_META,             0x40, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_BACKEND_META,             0x40, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_BACKEND_META,             0x40, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_TP0_TMO_DATA,                 0x200, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_TP0_SMO_DATA,                  0x80, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_TP0_MIPMAP_BASE_DATA,         0x3c0, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_INST_DATA,                 0x800, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_INST_DATA_1,               0x800, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_0_DATA,                 0x800, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_1_DATA,                 0x800, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_2_DATA,                 0x800, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_3_DATA,                 0x800, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_4_DATA,                 0x800, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_5_DATA,                 0x800, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_6_DATA,                 0x800, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_7_DATA,                 0x800, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_CB_RAM,                    0x390, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_INST_TAG,                   0x90, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_INST_DATA_2,               0x200, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_TMO_TAG,                    0x80, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_SMO_TAG,                    0x80, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_STATE_DATA,                 0x40, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_HWAVE_RAM,                 0x100, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_L0_INST_BUF,                0x50, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_8_DATA,                 0x800, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_9_DATA,                 0x800, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_10_DATA,                0x800, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_11_DATA,                0x800, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_12_DATA,                0x200, 4, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_HLSQ_CVS_BE_CTXT_BUF_RAM_TAG,  0x10, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CVS_BE_CTXT_BUF_RAM_TAG,  0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CPS_BE_CTXT_BUF_RAM_TAG,  0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CVS_BE_CTXT_BUF_RAM, 0x300, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CVS_BE_CTXT_BUF_RAM, 0x300, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CPS_BE_CTXT_BUF_RAM, 0x300, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CVS_RAM,           0x1c0, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CVS_RAM,           0x1c0, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CPS_RAM,           0x300, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CPS_RAM,           0x300, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CVS_RAM_TAG,        0x40, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CVS_RAM_TAG,        0x40, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CPS_RAM_TAG,        0x40, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CPS_RAM_TAG,        0x40, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_ICB_CVS_CB_BASE_TAG,      0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_ICB_CVS_CB_BASE_TAG,      0x10, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_ICB_CPS_CB_BASE_TAG,      0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_ICB_CPS_CB_BASE_TAG,      0x10, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CVS_MISC_RAM,            0x280, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CVS_MISC_RAM,            0x280, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CPS_MISC_RAM,            0x800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CPS_MISC_RAM,            0x800, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CPS_MISC_RAM_1,          0x200, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INST_RAM,                0x800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INST_RAM,                0x800, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INST_RAM,                0x800, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CVS_CONST_RAM,       0x800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CVS_CONST_RAM,       0x800, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CPS_CONST_RAM,       0x800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CPS_CONST_RAM,       0x800, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CVS_MISC_RAM_TAG,         0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CVS_MISC_RAM_TAG,         0x10, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CPS_MISC_RAM_TAG,         0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CPS_MISC_RAM_TAG,         0x10, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INST_RAM_TAG,             0x80, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INST_RAM_TAG,             0x80, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INST_RAM_TAG,             0x80, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CVS_CONST_RAM_TAG,    0x64, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CVS_CONST_RAM_TAG,    0x64, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CPS_CONST_RAM_TAG,    0x64, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CPS_CONST_RAM_TAG,    0x64, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INST_RAM_1,              0x800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_STPROC_META,              0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_BV_BE_META,               0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_BV_BE_META,               0x10, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_DATAPATH_META,            0x20, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_FRONTEND_META,            0x40, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_FRONTEND_META,            0x40, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_FRONTEND_META,            0x40, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INDIRECT_META,            0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_BACKEND_META,             0x40, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_BACKEND_META,             0x40, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_BACKEND_META,             0x40, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
- };
- 
- static const u32 gen7_0_0_pre_crashdumper_gpu_registers[] = {
-@@ -303,7 +303,7 @@ static const u32 gen7_0_0_noncontext_rb_rbp_pipe_br_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_noncontext_rb_rbp_pipe_br_registers), 8));
- 
--/* Block: GRAS Cluster: A7XX_CLUSTER_GRAS Pipeline: A7XX_PIPE_BR */
-+/* Block: GRAS Cluster: A7XX_CLUSTER_GRAS Pipeline: PIPE_BR */
- static const u32 gen7_0_0_gras_cluster_gras_pipe_br_registers[] = {
- 	0x08000, 0x08008, 0x08010, 0x08092, 0x08094, 0x08099, 0x0809b, 0x0809d,
- 	0x080a0, 0x080a7, 0x080af, 0x080f1, 0x080f4, 0x080f6, 0x080f8, 0x080fa,
-@@ -313,7 +313,7 @@ static const u32 gen7_0_0_gras_cluster_gras_pipe_br_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_gras_cluster_gras_pipe_br_registers), 8));
- 
--/* Block: GRAS Cluster: A7XX_CLUSTER_GRAS Pipeline: A7XX_PIPE_BV */
-+/* Block: GRAS Cluster: A7XX_CLUSTER_GRAS Pipeline: PIPE_BV */
- static const u32 gen7_0_0_gras_cluster_gras_pipe_bv_registers[] = {
- 	0x08000, 0x08008, 0x08010, 0x08092, 0x08094, 0x08099, 0x0809b, 0x0809d,
- 	0x080a0, 0x080a7, 0x080af, 0x080f1, 0x080f4, 0x080f6, 0x080f8, 0x080fa,
-@@ -323,7 +323,7 @@ static const u32 gen7_0_0_gras_cluster_gras_pipe_bv_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_gras_cluster_gras_pipe_bv_registers), 8));
- 
--/* Block: PC Cluster: A7XX_CLUSTER_FE Pipeline: A7XX_PIPE_BR */
-+/* Block: PC Cluster: A7XX_CLUSTER_FE Pipeline: PIPE_BR */
- static const u32 gen7_0_0_pc_cluster_fe_pipe_br_registers[] = {
- 	0x09800, 0x09804, 0x09806, 0x0980a, 0x09810, 0x09811, 0x09884, 0x09886,
- 	0x09b00, 0x09b08,
-@@ -331,7 +331,7 @@ static const u32 gen7_0_0_pc_cluster_fe_pipe_br_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_pc_cluster_fe_pipe_br_registers), 8));
- 
--/* Block: PC Cluster: A7XX_CLUSTER_FE Pipeline: A7XX_PIPE_BV */
-+/* Block: PC Cluster: A7XX_CLUSTER_FE Pipeline: PIPE_BV */
- static const u32 gen7_0_0_pc_cluster_fe_pipe_bv_registers[] = {
- 	0x09800, 0x09804, 0x09806, 0x0980a, 0x09810, 0x09811, 0x09884, 0x09886,
- 	0x09b00, 0x09b08,
-@@ -339,7 +339,7 @@ static const u32 gen7_0_0_pc_cluster_fe_pipe_bv_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_pc_cluster_fe_pipe_bv_registers), 8));
- 
--/* Block: RB_RAC Cluster: A7XX_CLUSTER_PS Pipeline: A7XX_PIPE_BR */
-+/* Block: RB_RAC Cluster: A7XX_CLUSTER_PS Pipeline: PIPE_BR */
- static const u32 gen7_0_0_rb_rac_cluster_ps_pipe_br_registers[] = {
- 	0x08802, 0x08802, 0x08804, 0x08806, 0x08809, 0x0880a, 0x0880e, 0x08811,
- 	0x08818, 0x0881e, 0x08821, 0x08821, 0x08823, 0x08826, 0x08829, 0x08829,
-@@ -355,7 +355,7 @@ static const u32 gen7_0_0_rb_rac_cluster_ps_pipe_br_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_rb_rac_cluster_ps_pipe_br_registers), 8));
- 
--/* Block: RB_RBP Cluster: A7XX_CLUSTER_PS Pipeline: A7XX_PIPE_BR */
-+/* Block: RB_RBP Cluster: A7XX_CLUSTER_PS Pipeline: PIPE_BR */
- static const u32 gen7_0_0_rb_rbp_cluster_ps_pipe_br_registers[] = {
- 	0x08800, 0x08801, 0x08803, 0x08803, 0x0880b, 0x0880d, 0x08812, 0x08812,
- 	0x08820, 0x08820, 0x08822, 0x08822, 0x08827, 0x08828, 0x0882a, 0x0882a,
-@@ -370,7 +370,7 @@ static const u32 gen7_0_0_rb_rbp_cluster_ps_pipe_br_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_rb_rbp_cluster_ps_pipe_br_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: A7XX_PIPE_BR Location: HLSQ_STATE */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: PIPE_BR Location: HLSQ_STATE */
- static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_state_registers[] = {
- 	0x0a980, 0x0a980, 0x0a982, 0x0a984, 0x0a99e, 0x0a99e, 0x0a9a7, 0x0a9a7,
- 	0x0a9aa, 0x0a9aa, 0x0a9ae, 0x0a9b0, 0x0a9b3, 0x0a9b5, 0x0a9ba, 0x0a9ba,
-@@ -381,7 +381,7 @@ static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_state_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_state_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: A7XX_PIPE_LPAC Location: HLSQ_STATE */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: PIPE_LPAC Location: HLSQ_STATE */
- static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_lpac_hlsq_state_registers[] = {
- 	0x0a9b0, 0x0a9b0, 0x0a9b3, 0x0a9b5, 0x0a9ba, 0x0a9ba, 0x0a9bc, 0x0a9bc,
- 	0x0a9c4, 0x0a9c4, 0x0a9cd, 0x0a9cd, 0x0a9e2, 0x0a9e3, 0x0a9e6, 0x0a9fc,
-@@ -390,21 +390,21 @@ static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_lpac_hlsq_state_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_ps_pipe_lpac_hlsq_state_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: A7XX_PIPE_BR Location: HLSQ_DP */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: PIPE_BR Location: HLSQ_DP */
- static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_dp_registers[] = {
- 	0x0a9b1, 0x0a9b1, 0x0a9c6, 0x0a9cb, 0x0a9d4, 0x0a9df,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_dp_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: A7XX_PIPE_LPAC Location: HLSQ_DP */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: PIPE_LPAC Location: HLSQ_DP */
- static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_lpac_hlsq_dp_registers[] = {
- 	0x0a9b1, 0x0a9b1, 0x0a9d4, 0x0a9df,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_ps_pipe_lpac_hlsq_dp_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: A7XX_PIPE_BR Location: SP_TOP */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: PIPE_BR Location: SP_TOP */
- static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_br_sp_top_registers[] = {
- 	0x0a980, 0x0a980, 0x0a982, 0x0a984, 0x0a99e, 0x0a9a2, 0x0a9a7, 0x0a9a8,
- 	0x0a9aa, 0x0a9aa, 0x0a9ae, 0x0a9ae, 0x0a9b0, 0x0a9b1, 0x0a9b3, 0x0a9b5,
-@@ -414,7 +414,7 @@ static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_br_sp_top_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_ps_pipe_br_sp_top_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: A7XX_PIPE_LPAC Location: SP_TOP */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: PIPE_LPAC Location: SP_TOP */
- static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_lpac_sp_top_registers[] = {
- 	0x0a9b0, 0x0a9b1, 0x0a9b3, 0x0a9b5, 0x0a9ba, 0x0a9bc, 0x0a9e2, 0x0a9e3,
- 	0x0a9e6, 0x0a9f9, 0x0aa00, 0x0aa00, 0x0ab00, 0x0ab00,
-@@ -422,7 +422,7 @@ static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_lpac_sp_top_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_ps_pipe_lpac_sp_top_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: A7XX_PIPE_BR Location: uSPTP */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: PIPE_BR Location: uSPTP */
- static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_br_usptp_registers[] = {
- 	0x0a980, 0x0a982, 0x0a985, 0x0a9a6, 0x0a9a8, 0x0a9a9, 0x0a9ab, 0x0a9ae,
- 	0x0a9b0, 0x0a9b3, 0x0a9b6, 0x0a9b9, 0x0a9bb, 0x0a9bf, 0x0a9c2, 0x0a9c3,
-@@ -432,7 +432,7 @@ static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_br_usptp_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_ps_pipe_br_usptp_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: A7XX_PIPE_LPAC Location: uSPTP */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: PIPE_LPAC Location: uSPTP */
- static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_lpac_usptp_registers[] = {
- 	0x0a9b0, 0x0a9b3, 0x0a9b6, 0x0a9b9, 0x0a9bb, 0x0a9be, 0x0a9c2, 0x0a9c3,
- 	0x0a9cd, 0x0a9cd, 0x0a9d0, 0x0a9d3, 0x0aa31, 0x0aa31, 0x0ab00, 0x0ab01,
-@@ -440,7 +440,7 @@ static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_lpac_usptp_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_ps_pipe_lpac_usptp_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_VS Pipeline: A7XX_PIPE_BR Location: HLSQ_STATE */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_VS Pipeline: PIPE_BR Location: HLSQ_STATE */
- static const u32 gen7_0_0_sp_cluster_sp_vs_pipe_br_hlsq_state_registers[] = {
- 	0x0a800, 0x0a800, 0x0a81b, 0x0a81d, 0x0a822, 0x0a822, 0x0a824, 0x0a824,
- 	0x0a827, 0x0a82a, 0x0a830, 0x0a830, 0x0a833, 0x0a835, 0x0a83a, 0x0a83a,
-@@ -453,7 +453,7 @@ static const u32 gen7_0_0_sp_cluster_sp_vs_pipe_br_hlsq_state_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_vs_pipe_br_hlsq_state_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_VS Pipeline: A7XX_PIPE_BV Location: HLSQ_STATE */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_VS Pipeline: PIPE_BV Location: HLSQ_STATE */
- static const u32 gen7_0_0_sp_cluster_sp_vs_pipe_bv_hlsq_state_registers[] = {
- 	0x0a800, 0x0a800, 0x0a81b, 0x0a81d, 0x0a822, 0x0a822, 0x0a824, 0x0a824,
- 	0x0a827, 0x0a82a, 0x0a830, 0x0a830, 0x0a833, 0x0a835, 0x0a83a, 0x0a83a,
-@@ -466,7 +466,7 @@ static const u32 gen7_0_0_sp_cluster_sp_vs_pipe_bv_hlsq_state_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_vs_pipe_bv_hlsq_state_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_VS Pipeline: A7XX_PIPE_BR Location: SP_TOP */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_VS Pipeline: PIPE_BR Location: SP_TOP */
- static const u32 gen7_0_0_sp_cluster_sp_vs_pipe_br_sp_top_registers[] = {
- 	0x0a800, 0x0a800, 0x0a81c, 0x0a81d, 0x0a822, 0x0a824, 0x0a830, 0x0a831,
- 	0x0a834, 0x0a835, 0x0a83a, 0x0a83c, 0x0a840, 0x0a840, 0x0a85c, 0x0a85d,
-@@ -477,7 +477,7 @@ static const u32 gen7_0_0_sp_cluster_sp_vs_pipe_br_sp_top_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_vs_pipe_br_sp_top_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_VS Pipeline: A7XX_PIPE_BV Location: SP_TOP */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_VS Pipeline: PIPE_BV Location: SP_TOP */
- static const u32 gen7_0_0_sp_cluster_sp_vs_pipe_bv_sp_top_registers[] = {
- 	0x0a800, 0x0a800, 0x0a81c, 0x0a81d, 0x0a822, 0x0a824, 0x0a830, 0x0a831,
- 	0x0a834, 0x0a835, 0x0a83a, 0x0a83c, 0x0a840, 0x0a840, 0x0a85c, 0x0a85d,
-@@ -488,7 +488,7 @@ static const u32 gen7_0_0_sp_cluster_sp_vs_pipe_bv_sp_top_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_vs_pipe_bv_sp_top_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_VS Pipeline: A7XX_PIPE_BR Location: uSPTP */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_VS Pipeline: PIPE_BR Location: uSPTP */
- static const u32 gen7_0_0_sp_cluster_sp_vs_pipe_br_usptp_registers[] = {
- 	0x0a800, 0x0a81b, 0x0a81e, 0x0a821, 0x0a823, 0x0a827, 0x0a830, 0x0a833,
- 	0x0a836, 0x0a839, 0x0a83b, 0x0a85b, 0x0a85e, 0x0a861, 0x0a863, 0x0a867,
-@@ -498,7 +498,7 @@ static const u32 gen7_0_0_sp_cluster_sp_vs_pipe_br_usptp_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_vs_pipe_br_usptp_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_VS Pipeline: A7XX_PIPE_BV Location: uSPTP */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_VS Pipeline: PIPE_BV Location: uSPTP */
- static const u32 gen7_0_0_sp_cluster_sp_vs_pipe_bv_usptp_registers[] = {
- 	0x0a800, 0x0a81b, 0x0a81e, 0x0a821, 0x0a823, 0x0a827, 0x0a830, 0x0a833,
- 	0x0a836, 0x0a839, 0x0a83b, 0x0a85b, 0x0a85e, 0x0a861, 0x0a863, 0x0a867,
-@@ -508,7 +508,7 @@ static const u32 gen7_0_0_sp_cluster_sp_vs_pipe_bv_usptp_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_vs_pipe_bv_usptp_registers), 8));
- 
--/* Block: TPL1 Cluster: A7XX_CLUSTER_SP_PS Pipeline: A7XX_PIPE_BR */
-+/* Block: TPL1 Cluster: A7XX_CLUSTER_SP_PS Pipeline: PIPE_BR */
- static const u32 gen7_0_0_tpl1_cluster_sp_ps_pipe_br_registers[] = {
- 	0x0b180, 0x0b183, 0x0b190, 0x0b195, 0x0b2c0, 0x0b2d5, 0x0b300, 0x0b307,
- 	0x0b309, 0x0b309, 0x0b310, 0x0b310,
-@@ -516,35 +516,35 @@ static const u32 gen7_0_0_tpl1_cluster_sp_ps_pipe_br_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_tpl1_cluster_sp_ps_pipe_br_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: A7XX_PIPE_BV Location: HLSQ_STATE */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: PIPE_BV Location: HLSQ_STATE */
- static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_bv_hlsq_state_registers[] = {
- 	0x0ab00, 0x0ab02, 0x0ab0a, 0x0ab1b, 0x0ab20, 0x0ab20, 0x0ab40, 0x0abbf,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_ps_pipe_bv_hlsq_state_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: A7XX_PIPE_BV Location: SP_TOP */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: PIPE_BV Location: SP_TOP */
- static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_bv_sp_top_registers[] = {
- 	0x0ab00, 0x0ab00, 0x0ab02, 0x0ab02, 0x0ab0a, 0x0ab1b, 0x0ab20, 0x0ab20,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_ps_pipe_bv_sp_top_registers), 8));
- 
--/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: A7XX_PIPE_BV Location: uSPTP */
-+/* Block: SP Cluster: A7XX_CLUSTER_SP_PS Pipeline: PIPE_BV Location: uSPTP */
- static const u32 gen7_0_0_sp_cluster_sp_ps_pipe_bv_usptp_registers[] = {
- 	0x0ab00, 0x0ab02, 0x0ab21, 0x0ab22, 0x0ab40, 0x0abbf,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_cluster_sp_ps_pipe_bv_usptp_registers), 8));
- 
--/* Block: TPL1 Cluster: A7XX_CLUSTER_SP_PS Pipeline: A7XX_PIPE_BV */
-+/* Block: TPL1 Cluster: A7XX_CLUSTER_SP_PS Pipeline: PIPE_BV */
- static const u32 gen7_0_0_tpl1_cluster_sp_ps_pipe_bv_registers[] = {
- 	0x0b300, 0x0b307, 0x0b309, 0x0b309, 0x0b310, 0x0b310,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_tpl1_cluster_sp_ps_pipe_bv_registers), 8));
- 
--/* Block: TPL1 Cluster: A7XX_CLUSTER_SP_PS Pipeline: A7XX_PIPE_LPAC */
-+/* Block: TPL1 Cluster: A7XX_CLUSTER_SP_PS Pipeline: PIPE_LPAC */
- static const u32 gen7_0_0_tpl1_cluster_sp_ps_pipe_lpac_registers[] = {
- 	0x0b180, 0x0b181, 0x0b300, 0x0b301, 0x0b307, 0x0b307, 0x0b309, 0x0b309,
- 	0x0b310, 0x0b310,
-@@ -552,84 +552,84 @@ static const u32 gen7_0_0_tpl1_cluster_sp_ps_pipe_lpac_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_tpl1_cluster_sp_ps_pipe_lpac_registers), 8));
- 
--/* Block: TPL1 Cluster: A7XX_CLUSTER_SP_VS Pipeline: A7XX_PIPE_BR */
-+/* Block: TPL1 Cluster: A7XX_CLUSTER_SP_VS Pipeline: PIPE_BR */
- static const u32 gen7_0_0_tpl1_cluster_sp_vs_pipe_br_registers[] = {
- 	0x0b300, 0x0b307, 0x0b309, 0x0b309, 0x0b310, 0x0b310,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_tpl1_cluster_sp_vs_pipe_br_registers), 8));
- 
--/* Block: TPL1 Cluster: A7XX_CLUSTER_SP_VS Pipeline: A7XX_PIPE_BV */
-+/* Block: TPL1 Cluster: A7XX_CLUSTER_SP_VS Pipeline: PIPE_BV */
- static const u32 gen7_0_0_tpl1_cluster_sp_vs_pipe_bv_registers[] = {
- 	0x0b300, 0x0b307, 0x0b309, 0x0b309, 0x0b310, 0x0b310,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_tpl1_cluster_sp_vs_pipe_bv_registers), 8));
- 
--/* Block: VFD Cluster: A7XX_CLUSTER_FE Pipeline: A7XX_PIPE_BR */
-+/* Block: VFD Cluster: A7XX_CLUSTER_FE Pipeline: PIPE_BR */
- static const u32 gen7_0_0_vfd_cluster_fe_pipe_br_registers[] = {
- 	0x0a000, 0x0a009, 0x0a00e, 0x0a0ef,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_vfd_cluster_fe_pipe_br_registers), 8));
- 
--/* Block: VFD Cluster: A7XX_CLUSTER_FE Pipeline: A7XX_PIPE_BV */
-+/* Block: VFD Cluster: A7XX_CLUSTER_FE Pipeline: PIPE_BV */
- static const u32 gen7_0_0_vfd_cluster_fe_pipe_bv_registers[] = {
- 	0x0a000, 0x0a009, 0x0a00e, 0x0a0ef,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_vfd_cluster_fe_pipe_bv_registers), 8));
- 
--/* Block: VPC Cluster: A7XX_CLUSTER_FE Pipeline: A7XX_PIPE_BR */
-+/* Block: VPC Cluster: A7XX_CLUSTER_FE Pipeline: PIPE_BR */
- static const u32 gen7_0_0_vpc_cluster_fe_pipe_br_registers[] = {
- 	0x09300, 0x09307,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_vpc_cluster_fe_pipe_br_registers), 8));
- 
--/* Block: VPC Cluster: A7XX_CLUSTER_FE Pipeline: A7XX_PIPE_BV */
-+/* Block: VPC Cluster: A7XX_CLUSTER_FE Pipeline: PIPE_BV */
- static const u32 gen7_0_0_vpc_cluster_fe_pipe_bv_registers[] = {
- 	0x09300, 0x09307,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_vpc_cluster_fe_pipe_bv_registers), 8));
- 
--/* Block: VPC Cluster: A7XX_CLUSTER_PC_VS Pipeline: A7XX_PIPE_BR */
-+/* Block: VPC Cluster: A7XX_CLUSTER_PC_VS Pipeline: PIPE_BR */
- static const u32 gen7_0_0_vpc_cluster_pc_vs_pipe_br_registers[] = {
- 	0x09101, 0x0910c, 0x09300, 0x09307,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_vpc_cluster_pc_vs_pipe_br_registers), 8));
- 
--/* Block: VPC Cluster: A7XX_CLUSTER_PC_VS Pipeline: A7XX_PIPE_BV */
-+/* Block: VPC Cluster: A7XX_CLUSTER_PC_VS Pipeline: PIPE_BV */
- static const u32 gen7_0_0_vpc_cluster_pc_vs_pipe_bv_registers[] = {
- 	0x09101, 0x0910c, 0x09300, 0x09307,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_vpc_cluster_pc_vs_pipe_bv_registers), 8));
- 
--/* Block: VPC Cluster: A7XX_CLUSTER_VPC_PS Pipeline: A7XX_PIPE_BR */
-+/* Block: VPC Cluster: A7XX_CLUSTER_VPC_PS Pipeline: PIPE_BR */
- static const u32 gen7_0_0_vpc_cluster_vpc_ps_pipe_br_registers[] = {
- 	0x09200, 0x0920f, 0x09212, 0x09216, 0x09218, 0x09236, 0x09300, 0x09307,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_vpc_cluster_vpc_ps_pipe_br_registers), 8));
- 
--/* Block: VPC Cluster: A7XX_CLUSTER_VPC_PS Pipeline: A7XX_PIPE_BV */
-+/* Block: VPC Cluster: A7XX_CLUSTER_VPC_PS Pipeline: PIPE_BV */
- static const u32 gen7_0_0_vpc_cluster_vpc_ps_pipe_bv_registers[] = {
- 	0x09200, 0x0920f, 0x09212, 0x09216, 0x09218, 0x09236, 0x09300, 0x09307,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_vpc_cluster_vpc_ps_pipe_bv_registers), 8));
- 
--/* Block: SP Cluster: noncontext Pipeline: A7XX_PIPE_BR Location: HLSQ_STATE */
-+/* Block: SP Cluster: noncontext Pipeline: PIPE_BR Location: HLSQ_STATE */
- static const u32 gen7_0_0_sp_noncontext_pipe_br_hlsq_state_registers[] = {
- 	0x0ae52, 0x0ae52, 0x0ae60, 0x0ae67, 0x0ae69, 0x0ae73,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_noncontext_pipe_br_hlsq_state_registers), 8));
- 
--/* Block: SP Cluster: noncontext Pipeline: A7XX_PIPE_BR Location: SP_TOP */
-+/* Block: SP Cluster: noncontext Pipeline: PIPE_BR Location: SP_TOP */
- static const u32 gen7_0_0_sp_noncontext_pipe_br_sp_top_registers[] = {
- 	0x0ae00, 0x0ae00, 0x0ae02, 0x0ae04, 0x0ae06, 0x0ae09, 0x0ae0c, 0x0ae0c,
- 	0x0ae0f, 0x0ae0f, 0x0ae28, 0x0ae2b, 0x0ae35, 0x0ae35, 0x0ae3a, 0x0ae3f,
-@@ -638,7 +638,7 @@ static const u32 gen7_0_0_sp_noncontext_pipe_br_sp_top_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_noncontext_pipe_br_sp_top_registers), 8));
- 
--/* Block: SP Cluster: noncontext Pipeline: A7XX_PIPE_BR Location: uSPTP */
-+/* Block: SP Cluster: noncontext Pipeline: PIPE_BR Location: uSPTP */
- static const u32 gen7_0_0_sp_noncontext_pipe_br_usptp_registers[] = {
- 	0x0ae00, 0x0ae00, 0x0ae02, 0x0ae04, 0x0ae06, 0x0ae09, 0x0ae0c, 0x0ae0c,
- 	0x0ae0f, 0x0ae0f, 0x0ae30, 0x0ae32, 0x0ae35, 0x0ae35, 0x0ae3a, 0x0ae3b,
-@@ -647,28 +647,28 @@ static const u32 gen7_0_0_sp_noncontext_pipe_br_usptp_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_noncontext_pipe_br_usptp_registers), 8));
- 
--/* Block: SP Cluster: noncontext Pipeline: A7XX_PIPE_LPAC Location: HLSQ_STATE */
-+/* Block: SP Cluster: noncontext Pipeline: PIPE_LPAC Location: HLSQ_STATE */
- static const u32 gen7_0_0_sp_noncontext_pipe_lpac_hlsq_state_registers[] = {
- 	0x0af88, 0x0af8a,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_noncontext_pipe_lpac_hlsq_state_registers), 8));
- 
--/* Block: SP Cluster: noncontext Pipeline: A7XX_PIPE_LPAC Location: SP_TOP */
-+/* Block: SP Cluster: noncontext Pipeline: PIPE_LPAC Location: SP_TOP */
- static const u32 gen7_0_0_sp_noncontext_pipe_lpac_sp_top_registers[] = {
- 	0x0af80, 0x0af84,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_noncontext_pipe_lpac_sp_top_registers), 8));
- 
--/* Block: SP Cluster: noncontext Pipeline: A7XX_PIPE_LPAC Location: uSPTP */
-+/* Block: SP Cluster: noncontext Pipeline: PIPE_LPAC Location: uSPTP */
- static const u32 gen7_0_0_sp_noncontext_pipe_lpac_usptp_registers[] = {
- 	0x0af80, 0x0af84, 0x0af90, 0x0af92,
- 	UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_sp_noncontext_pipe_lpac_usptp_registers), 8));
- 
--/* Block: TPl1 Cluster: noncontext Pipeline: A7XX_PIPE_NONE */
-+/* Block: TPl1 Cluster: noncontext Pipeline: PIPE_NONE */
- static const u32 gen7_0_0_tpl1_noncontext_pipe_none_registers[] = {
- 	0x0b600, 0x0b600, 0x0b602, 0x0b602, 0x0b604, 0x0b604, 0x0b608, 0x0b60c,
- 	0x0b60f, 0x0b621, 0x0b630, 0x0b633,
-@@ -676,14 +676,14 @@ static const u32 gen7_0_0_tpl1_noncontext_pipe_none_registers[] = {
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_tpl1_noncontext_pipe_none_registers), 8));
- 
--/* Block: TPl1 Cluster: noncontext Pipeline: A7XX_PIPE_BR */
-+/* Block: TPl1 Cluster: noncontext Pipeline: PIPE_BR */
- static const u32 gen7_0_0_tpl1_noncontext_pipe_br_registers[] = {
- 	 0x0b600, 0x0b600,
- 	 UINT_MAX, UINT_MAX,
- };
- static_assert(IS_ALIGNED(sizeof(gen7_0_0_tpl1_noncontext_pipe_br_registers), 8));
- 
--/* Block: TPl1 Cluster: noncontext Pipeline: A7XX_PIPE_LPAC */
-+/* Block: TPl1 Cluster: noncontext Pipeline: PIPE_LPAC */
- static const u32 gen7_0_0_tpl1_noncontext_pipe_lpac_registers[] = {
- 	0x0b780, 0x0b780,
- 	UINT_MAX, UINT_MAX,
-@@ -703,172 +703,172 @@ static const struct gen7_sel_reg gen7_0_0_rb_rbp_sel = {
- };
- 
- static const struct gen7_cluster_registers gen7_0_0_clusters[] = {
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_BR, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_BR, STATE_NON_CONTEXT,
- 		gen7_0_0_noncontext_pipe_br_registers, },
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_BV, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_BV, STATE_NON_CONTEXT,
- 		gen7_0_0_noncontext_pipe_bv_registers, },
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_LPAC, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_LPAC, STATE_NON_CONTEXT,
- 		gen7_0_0_noncontext_pipe_lpac_registers, },
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_BR, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_BR, STATE_NON_CONTEXT,
- 		gen7_0_0_noncontext_rb_rac_pipe_br_registers, &gen7_0_0_rb_rac_sel, },
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_BR, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_BR, STATE_NON_CONTEXT,
- 		gen7_0_0_noncontext_rb_rbp_pipe_br_registers, &gen7_0_0_rb_rbp_sel, },
--	{ A7XX_CLUSTER_GRAS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_GRAS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_0_0_gras_cluster_gras_pipe_br_registers, },
--	{ A7XX_CLUSTER_GRAS, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_GRAS, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_0_0_gras_cluster_gras_pipe_bv_registers, },
--	{ A7XX_CLUSTER_GRAS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_GRAS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_0_0_gras_cluster_gras_pipe_br_registers, },
--	{ A7XX_CLUSTER_GRAS, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_GRAS, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_0_0_gras_cluster_gras_pipe_bv_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_0_0_pc_cluster_fe_pipe_br_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_0_0_pc_cluster_fe_pipe_bv_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_0_0_pc_cluster_fe_pipe_br_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_0_0_pc_cluster_fe_pipe_bv_registers, },
--	{ A7XX_CLUSTER_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_PS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_0_0_rb_rac_cluster_ps_pipe_br_registers, &gen7_0_0_rb_rac_sel, },
--	{ A7XX_CLUSTER_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_PS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_0_0_rb_rac_cluster_ps_pipe_br_registers, &gen7_0_0_rb_rac_sel, },
--	{ A7XX_CLUSTER_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_PS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_0_0_rb_rbp_cluster_ps_pipe_br_registers, &gen7_0_0_rb_rbp_sel, },
--	{ A7XX_CLUSTER_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_PS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_0_0_rb_rbp_cluster_ps_pipe_br_registers, &gen7_0_0_rb_rbp_sel, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vfd_cluster_fe_pipe_br_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vfd_cluster_fe_pipe_bv_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vfd_cluster_fe_pipe_br_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vfd_cluster_fe_pipe_bv_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vpc_cluster_fe_pipe_br_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vpc_cluster_fe_pipe_bv_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vpc_cluster_fe_pipe_br_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vpc_cluster_fe_pipe_bv_registers, },
--	{ A7XX_CLUSTER_PC_VS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_PC_VS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vpc_cluster_pc_vs_pipe_br_registers, },
--	{ A7XX_CLUSTER_PC_VS, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_PC_VS, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vpc_cluster_pc_vs_pipe_bv_registers, },
--	{ A7XX_CLUSTER_PC_VS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_PC_VS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vpc_cluster_pc_vs_pipe_br_registers, },
--	{ A7XX_CLUSTER_PC_VS, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_PC_VS, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vpc_cluster_pc_vs_pipe_bv_registers, },
--	{ A7XX_CLUSTER_VPC_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_VPC_PS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vpc_cluster_vpc_ps_pipe_br_registers, },
--	{ A7XX_CLUSTER_VPC_PS, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_VPC_PS, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vpc_cluster_vpc_ps_pipe_bv_registers, },
--	{ A7XX_CLUSTER_VPC_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_VPC_PS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vpc_cluster_vpc_ps_pipe_br_registers, },
--	{ A7XX_CLUSTER_VPC_PS, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_VPC_PS, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vpc_cluster_vpc_ps_pipe_bv_registers, },
- };
- 
- static const struct gen7_sptp_cluster_registers gen7_0_0_sptp_clusters[] = {
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_BR, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_BR, 0, A7XX_HLSQ_STATE,
- 		gen7_0_0_sp_noncontext_pipe_br_hlsq_state_registers, 0xae00 },
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_BR, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_BR, 0, A7XX_SP_TOP,
- 		gen7_0_0_sp_noncontext_pipe_br_sp_top_registers, 0xae00 },
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_0_0_sp_noncontext_pipe_br_usptp_registers, 0xae00 },
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_LPAC, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_LPAC, 0, A7XX_HLSQ_STATE,
- 		gen7_0_0_sp_noncontext_pipe_lpac_hlsq_state_registers, 0xaf80 },
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_LPAC, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_LPAC, 0, A7XX_SP_TOP,
- 		gen7_0_0_sp_noncontext_pipe_lpac_sp_top_registers, 0xaf80 },
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_LPAC, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_LPAC, 0, A7XX_USPTP,
- 		gen7_0_0_sp_noncontext_pipe_lpac_usptp_registers, 0xaf80 },
--	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_0_0_tpl1_noncontext_pipe_br_registers, 0xb600 },
--	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, A7XX_PIPE_LPAC, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, PIPE_LPAC, 0, A7XX_USPTP,
- 		gen7_0_0_tpl1_noncontext_pipe_lpac_registers, 0xb780 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_HLSQ_STATE,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_HLSQ_DP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_dp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_SP_TOP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_HLSQ_STATE,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_HLSQ_DP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_dp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_SP_TOP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_USPTP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, A7XX_PIPE_BR, 2, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, PIPE_BR, 2, A7XX_HLSQ_STATE,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, A7XX_PIPE_BR, 2, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, PIPE_BR, 2, A7XX_HLSQ_DP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_dp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, A7XX_PIPE_BR, 2, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, PIPE_BR, 2, A7XX_SP_TOP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, A7XX_PIPE_BR, 2, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, PIPE_BR, 2, A7XX_USPTP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, A7XX_PIPE_BR, 3, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, PIPE_BR, 3, A7XX_HLSQ_STATE,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, A7XX_PIPE_BR, 3, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, PIPE_BR, 3, A7XX_HLSQ_DP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_dp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, A7XX_PIPE_BR, 3, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, PIPE_BR, 3, A7XX_SP_TOP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, A7XX_PIPE_BR, 3, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, PIPE_BR, 3, A7XX_USPTP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_HLSQ_STATE,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_lpac_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_HLSQ_DP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_lpac_hlsq_dp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_SP_TOP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_lpac_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_USPTP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_lpac_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BR, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BR, 0, A7XX_HLSQ_STATE,
- 		gen7_0_0_sp_cluster_sp_vs_pipe_br_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BV, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BV, 0, A7XX_HLSQ_STATE,
- 		gen7_0_0_sp_cluster_sp_vs_pipe_bv_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BR, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BR, 0, A7XX_SP_TOP,
- 		gen7_0_0_sp_cluster_sp_vs_pipe_br_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BV, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BV, 0, A7XX_SP_TOP,
- 		gen7_0_0_sp_cluster_sp_vs_pipe_bv_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_0_0_sp_cluster_sp_vs_pipe_br_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BV, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BV, 0, A7XX_USPTP,
- 		gen7_0_0_sp_cluster_sp_vs_pipe_bv_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BR, 1, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BR, 1, A7XX_HLSQ_STATE,
- 		gen7_0_0_sp_cluster_sp_vs_pipe_br_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BV, 1, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BV, 1, A7XX_HLSQ_STATE,
- 		gen7_0_0_sp_cluster_sp_vs_pipe_bv_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BR, 1, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BR, 1, A7XX_SP_TOP,
- 		gen7_0_0_sp_cluster_sp_vs_pipe_br_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BV, 1, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BV, 1, A7XX_SP_TOP,
- 		gen7_0_0_sp_cluster_sp_vs_pipe_bv_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BR, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BR, 1, A7XX_USPTP,
- 		gen7_0_0_sp_cluster_sp_vs_pipe_br_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BV, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BV, 1, A7XX_USPTP,
- 		gen7_0_0_sp_cluster_sp_vs_pipe_bv_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_ps_pipe_br_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_ps_pipe_br_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX2_3D_CPS_REG, A7XX_PIPE_BR, 2, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX2_3D_CPS_REG, PIPE_BR, 2, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_ps_pipe_br_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX3_3D_CPS_REG, A7XX_PIPE_BR, 3, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX3_3D_CPS_REG, PIPE_BR, 3, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_ps_pipe_br_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_ps_pipe_lpac_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX0_3D_CVS_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX0_3D_CVS_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_vs_pipe_br_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX0_3D_CVS_REG, A7XX_PIPE_BV, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX0_3D_CVS_REG, PIPE_BV, 0, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_vs_pipe_bv_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX1_3D_CVS_REG, A7XX_PIPE_BR, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX1_3D_CVS_REG, PIPE_BR, 1, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_vs_pipe_br_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX1_3D_CVS_REG, A7XX_PIPE_BV, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX1_3D_CVS_REG, PIPE_BV, 1, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_vs_pipe_bv_registers, 0xb000 },
- };
- 
-diff --git a/drivers/gpu/drm/msm/adreno/adreno_gen7_2_0_snapshot.h b/drivers/gpu/drm/msm/adreno/adreno_gen7_2_0_snapshot.h
-index 772652eb61f33..9bec75e830a3c 100644
---- a/drivers/gpu/drm/msm/adreno/adreno_gen7_2_0_snapshot.h
-+++ b/drivers/gpu/drm/msm/adreno/adreno_gen7_2_0_snapshot.h
-@@ -96,87 +96,87 @@ static const u32 gen7_2_0_debugbus_blocks[] = {
- };
- 
- static const struct gen7_shader_block gen7_2_0_shader_blocks[] = {
--	{A7XX_TP0_TMO_DATA,                 0x200, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_TP0_SMO_DATA,                  0x80, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_TP0_MIPMAP_BASE_DATA,         0x3c0, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_INST_DATA,                 0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_INST_DATA_1,               0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_0_DATA,                 0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_1_DATA,                 0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_2_DATA,                 0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_3_DATA,                 0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_4_DATA,                 0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_5_DATA,                 0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_6_DATA,                 0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_7_DATA,                 0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_CB_RAM,                    0x390, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_13_DATA,                0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_14_DATA,                0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_INST_TAG,                   0xc0, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_INST_DATA_2,               0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_TMO_TAG,                    0x80, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_SMO_TAG,                    0x80, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_STATE_DATA,                 0x40, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_HWAVE_RAM,                 0x100, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_L0_INST_BUF,                0x50, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_8_DATA,                 0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_9_DATA,                 0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_10_DATA,                0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_11_DATA,                0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_SP_LB_12_DATA,                0x800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP},
--	{A7XX_HLSQ_CVS_BE_CTXT_BUF_RAM_TAG,  0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CVS_BE_CTXT_BUF_RAM_TAG,  0x10, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CPS_BE_CTXT_BUF_RAM_TAG,  0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CVS_BE_CTXT_BUF_RAM, 0x300, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CVS_BE_CTXT_BUF_RAM, 0x300, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CPS_BE_CTXT_BUF_RAM, 0x300, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CVS_RAM,           0x1c0, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CVS_RAM,           0x1c0, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CPS_RAM,           0x300, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CPS_RAM,           0x180, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CVS_RAM_TAG,        0x40, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CVS_RAM_TAG,        0x40, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CPS_RAM_TAG,        0x40, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CHUNK_CPS_RAM_TAG,        0x40, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_ICB_CVS_CB_BASE_TAG,      0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_ICB_CVS_CB_BASE_TAG,      0x10, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_ICB_CPS_CB_BASE_TAG,      0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_ICB_CPS_CB_BASE_TAG,      0x10, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CVS_MISC_RAM,            0x280, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CVS_MISC_RAM,            0x280, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CPS_MISC_RAM,            0x800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CPS_MISC_RAM,            0x200, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CPS_MISC_RAM_1,          0x1c0, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INST_RAM,                0x800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INST_RAM,                0x800, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INST_RAM,                0x200, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CVS_MISC_RAM_TAG,         0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CVS_MISC_RAM_TAG,         0x10, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CPS_MISC_RAM_TAG,         0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_CPS_MISC_RAM_TAG,         0x10, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INST_RAM_TAG,             0x80, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INST_RAM_TAG,             0x80, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INST_RAM_TAG,             0x80, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CVS_CONST_RAM_TAG,    0x64, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CVS_CONST_RAM_TAG,    0x38, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CPS_CONST_RAM_TAG,    0x64, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CPS_CONST_RAM_TAG,    0x10, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CVS_CONST_RAM,       0x800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CVS_CONST_RAM,       0x800, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CPS_CONST_RAM,       0x800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_GFX_CPS_CONST_RAM,       0x800, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INST_RAM_1,              0x800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_STPROC_META,              0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_BV_BE_META,               0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_BV_BE_META,               0x10, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_DATAPATH_META,            0x20, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_FRONTEND_META,            0x80, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_FRONTEND_META,            0x80, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_FRONTEND_META,            0x80, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_INDIRECT_META,            0x10, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_BACKEND_META,             0x40, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_BACKEND_META,             0x40, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE},
--	{A7XX_HLSQ_BACKEND_META,             0x40, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_TP0_TMO_DATA,                 0x200, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_TP0_SMO_DATA,                  0x80, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_TP0_MIPMAP_BASE_DATA,         0x3c0, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_INST_DATA,                 0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_INST_DATA_1,               0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_0_DATA,                 0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_1_DATA,                 0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_2_DATA,                 0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_3_DATA,                 0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_4_DATA,                 0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_5_DATA,                 0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_6_DATA,                 0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_7_DATA,                 0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_CB_RAM,                    0x390, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_13_DATA,                0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_14_DATA,                0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_INST_TAG,                   0xc0, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_INST_DATA_2,               0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_TMO_TAG,                    0x80, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_SMO_TAG,                    0x80, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_STATE_DATA,                 0x40, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_HWAVE_RAM,                 0x100, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_L0_INST_BUF,                0x50, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_8_DATA,                 0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_9_DATA,                 0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_10_DATA,                0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_11_DATA,                0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_SP_LB_12_DATA,                0x800, 6, 2, PIPE_BR, A7XX_USPTP},
-+	{A7XX_HLSQ_CVS_BE_CTXT_BUF_RAM_TAG,  0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CVS_BE_CTXT_BUF_RAM_TAG,  0x10, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CPS_BE_CTXT_BUF_RAM_TAG,  0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CVS_BE_CTXT_BUF_RAM, 0x300, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CVS_BE_CTXT_BUF_RAM, 0x300, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CPS_BE_CTXT_BUF_RAM, 0x300, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CVS_RAM,           0x1c0, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CVS_RAM,           0x1c0, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CPS_RAM,           0x300, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CPS_RAM,           0x180, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CVS_RAM_TAG,        0x40, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CVS_RAM_TAG,        0x40, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CPS_RAM_TAG,        0x40, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CHUNK_CPS_RAM_TAG,        0x40, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_ICB_CVS_CB_BASE_TAG,      0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_ICB_CVS_CB_BASE_TAG,      0x10, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_ICB_CPS_CB_BASE_TAG,      0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_ICB_CPS_CB_BASE_TAG,      0x10, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CVS_MISC_RAM,            0x280, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CVS_MISC_RAM,            0x280, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CPS_MISC_RAM,            0x800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CPS_MISC_RAM,            0x200, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CPS_MISC_RAM_1,          0x1c0, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INST_RAM,                0x800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INST_RAM,                0x800, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INST_RAM,                0x200, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CVS_MISC_RAM_TAG,         0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CVS_MISC_RAM_TAG,         0x10, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CPS_MISC_RAM_TAG,         0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_CPS_MISC_RAM_TAG,         0x10, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INST_RAM_TAG,             0x80, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INST_RAM_TAG,             0x80, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INST_RAM_TAG,             0x80, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CVS_CONST_RAM_TAG,    0x64, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CVS_CONST_RAM_TAG,    0x38, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CPS_CONST_RAM_TAG,    0x64, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CPS_CONST_RAM_TAG,    0x10, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CVS_CONST_RAM,       0x800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CVS_CONST_RAM,       0x800, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CPS_CONST_RAM,       0x800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_GFX_CPS_CONST_RAM,       0x800, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INST_RAM_1,              0x800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_STPROC_META,              0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_BV_BE_META,               0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_BV_BE_META,               0x10, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_DATAPATH_META,            0x20, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_FRONTEND_META,            0x80, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_FRONTEND_META,            0x80, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_FRONTEND_META,            0x80, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_INDIRECT_META,            0x10, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_BACKEND_META,             0x40, 1, 1, PIPE_BR, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_BACKEND_META,             0x40, 1, 1, PIPE_BV, A7XX_HLSQ_STATE},
-+	{A7XX_HLSQ_BACKEND_META,             0x40, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE},
- };
- 
- static const u32 gen7_2_0_gpu_registers[] = {
-@@ -490,170 +490,170 @@ static const struct gen7_sel_reg gen7_2_0_rb_rbp_sel = {
- };
- 
- static const struct gen7_cluster_registers gen7_2_0_clusters[] = {
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_BR, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_BR, STATE_NON_CONTEXT,
- 		gen7_2_0_noncontext_pipe_br_registers, },
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_BV, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_BV, STATE_NON_CONTEXT,
- 		gen7_2_0_noncontext_pipe_bv_registers, },
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_LPAC, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_LPAC, STATE_NON_CONTEXT,
- 		gen7_0_0_noncontext_pipe_lpac_registers, },
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_BR, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_BR, STATE_NON_CONTEXT,
- 		gen7_2_0_noncontext_rb_rac_pipe_br_registers, &gen7_2_0_rb_rac_sel, },
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_BR, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_BR, STATE_NON_CONTEXT,
- 		gen7_2_0_noncontext_rb_rbp_pipe_br_registers, &gen7_2_0_rb_rbp_sel, },
--	{ A7XX_CLUSTER_GRAS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_GRAS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_2_0_gras_cluster_gras_pipe_br_registers, },
--	{ A7XX_CLUSTER_GRAS, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_GRAS, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_2_0_gras_cluster_gras_pipe_bv_registers, },
--	{ A7XX_CLUSTER_GRAS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_GRAS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_2_0_gras_cluster_gras_pipe_br_registers, },
--	{ A7XX_CLUSTER_GRAS, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_GRAS, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_2_0_gras_cluster_gras_pipe_bv_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_0_0_pc_cluster_fe_pipe_br_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_0_0_pc_cluster_fe_pipe_bv_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_0_0_pc_cluster_fe_pipe_br_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_0_0_pc_cluster_fe_pipe_bv_registers, },
--	{ A7XX_CLUSTER_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_PS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_2_0_rb_rac_cluster_ps_pipe_br_registers, &gen7_2_0_rb_rac_sel, },
--	{ A7XX_CLUSTER_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_PS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_2_0_rb_rac_cluster_ps_pipe_br_registers, &gen7_2_0_rb_rac_sel, },
--	{ A7XX_CLUSTER_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_PS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_0_0_rb_rbp_cluster_ps_pipe_br_registers, &gen7_2_0_rb_rbp_sel, },
--	{ A7XX_CLUSTER_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_PS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_0_0_rb_rbp_cluster_ps_pipe_br_registers, &gen7_2_0_rb_rbp_sel, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vfd_cluster_fe_pipe_br_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vfd_cluster_fe_pipe_bv_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vfd_cluster_fe_pipe_br_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vfd_cluster_fe_pipe_bv_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vpc_cluster_fe_pipe_br_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vpc_cluster_fe_pipe_bv_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vpc_cluster_fe_pipe_br_registers, },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vpc_cluster_fe_pipe_bv_registers, },
--	{ A7XX_CLUSTER_PC_VS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_PC_VS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vpc_cluster_pc_vs_pipe_br_registers, },
--	{ A7XX_CLUSTER_PC_VS, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_PC_VS, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vpc_cluster_pc_vs_pipe_bv_registers, },
--	{ A7XX_CLUSTER_PC_VS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_PC_VS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vpc_cluster_pc_vs_pipe_br_registers, },
--	{ A7XX_CLUSTER_PC_VS, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_PC_VS, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vpc_cluster_pc_vs_pipe_bv_registers, },
--	{ A7XX_CLUSTER_VPC_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_VPC_PS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vpc_cluster_vpc_ps_pipe_br_registers, },
--	{ A7XX_CLUSTER_VPC_PS, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_VPC_PS, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_0_0_vpc_cluster_vpc_ps_pipe_bv_registers, },
--	{ A7XX_CLUSTER_VPC_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_VPC_PS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vpc_cluster_vpc_ps_pipe_br_registers, },
--	{ A7XX_CLUSTER_VPC_PS, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_VPC_PS, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_0_0_vpc_cluster_vpc_ps_pipe_bv_registers, },
- };
- 
- static const struct gen7_sptp_cluster_registers gen7_2_0_sptp_clusters[] = {
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_BR, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_BR, 0, A7XX_HLSQ_STATE,
- 		gen7_0_0_sp_noncontext_pipe_br_hlsq_state_registers, 0xae00 },
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_BR, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_BR, 0, A7XX_SP_TOP,
- 		gen7_0_0_sp_noncontext_pipe_br_sp_top_registers, 0xae00 },
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_0_0_sp_noncontext_pipe_br_usptp_registers, 0xae00 },
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_LPAC, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_LPAC, 0, A7XX_HLSQ_STATE,
- 		gen7_2_0_sp_noncontext_pipe_lpac_hlsq_state_registers, 0xaf80 },
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_LPAC, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_LPAC, 0, A7XX_SP_TOP,
- 		gen7_0_0_sp_noncontext_pipe_lpac_sp_top_registers, 0xaf80 },
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_LPAC, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_LPAC, 0, A7XX_USPTP,
- 		gen7_0_0_sp_noncontext_pipe_lpac_usptp_registers, 0xaf80 },
--	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_0_0_tpl1_noncontext_pipe_br_registers, 0xb600 },
--	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, A7XX_PIPE_NONE, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, PIPE_NONE, 0, A7XX_USPTP,
- 		gen7_0_0_tpl1_noncontext_pipe_none_registers, 0xb600 },
--	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, A7XX_PIPE_LPAC, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, PIPE_LPAC, 0, A7XX_USPTP,
- 		gen7_0_0_tpl1_noncontext_pipe_lpac_registers, 0xb780 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_HLSQ_STATE,
- 		gen7_2_0_sp_cluster_sp_ps_pipe_br_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_HLSQ_DP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_dp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_SP_TOP,
- 		gen7_2_0_sp_cluster_sp_ps_pipe_br_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_2_0_sp_cluster_sp_ps_pipe_br_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_HLSQ_STATE,
- 		gen7_2_0_sp_cluster_sp_ps_pipe_br_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_HLSQ_DP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_dp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_SP_TOP,
- 		gen7_2_0_sp_cluster_sp_ps_pipe_br_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_USPTP,
- 		gen7_2_0_sp_cluster_sp_ps_pipe_br_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, A7XX_PIPE_BR, 2, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, PIPE_BR, 2, A7XX_HLSQ_DP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_dp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, A7XX_PIPE_BR, 3, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, PIPE_BR, 3, A7XX_HLSQ_DP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_br_hlsq_dp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, A7XX_PIPE_BR, 2, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, PIPE_BR, 2, A7XX_SP_TOP,
- 		gen7_2_0_sp_cluster_sp_ps_pipe_br_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, A7XX_PIPE_BR, 2, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, PIPE_BR, 2, A7XX_USPTP,
- 		gen7_2_0_sp_cluster_sp_ps_pipe_br_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, A7XX_PIPE_BR, 3, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, PIPE_BR, 3, A7XX_SP_TOP,
- 		gen7_2_0_sp_cluster_sp_ps_pipe_br_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, A7XX_PIPE_BR, 3, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, PIPE_BR, 3, A7XX_USPTP,
- 		gen7_2_0_sp_cluster_sp_ps_pipe_br_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_HLSQ_STATE,
- 		gen7_2_0_sp_cluster_sp_ps_pipe_lpac_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_HLSQ_DP,
- 		gen7_0_0_sp_cluster_sp_ps_pipe_lpac_hlsq_dp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_SP_TOP,
- 		gen7_2_0_sp_cluster_sp_ps_pipe_lpac_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_USPTP,
- 		gen7_2_0_sp_cluster_sp_ps_pipe_lpac_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BR, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BR, 0, A7XX_HLSQ_STATE,
- 		gen7_2_0_sp_cluster_sp_vs_pipe_br_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BV, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BV, 0, A7XX_HLSQ_STATE,
- 		gen7_2_0_sp_cluster_sp_vs_pipe_bv_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BR, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BR, 0, A7XX_SP_TOP,
- 		gen7_2_0_sp_cluster_sp_vs_pipe_br_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BV, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BV, 0, A7XX_SP_TOP,
- 		gen7_2_0_sp_cluster_sp_vs_pipe_bv_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_2_0_sp_cluster_sp_vs_pipe_br_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BV, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BV, 0, A7XX_USPTP,
- 		gen7_2_0_sp_cluster_sp_vs_pipe_bv_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BR, 1, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BR, 1, A7XX_HLSQ_STATE,
- 		gen7_2_0_sp_cluster_sp_vs_pipe_br_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BV, 1, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BV, 1, A7XX_HLSQ_STATE,
- 		gen7_2_0_sp_cluster_sp_vs_pipe_bv_hlsq_state_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BR, 1, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BR, 1, A7XX_SP_TOP,
- 		gen7_2_0_sp_cluster_sp_vs_pipe_br_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BV, 1, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BV, 1, A7XX_SP_TOP,
- 		gen7_2_0_sp_cluster_sp_vs_pipe_bv_sp_top_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BR, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BR, 1, A7XX_USPTP,
- 		gen7_2_0_sp_cluster_sp_vs_pipe_br_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BV, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BV, 1, A7XX_USPTP,
- 		gen7_2_0_sp_cluster_sp_vs_pipe_bv_usptp_registers, 0xa800 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_ps_pipe_br_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_ps_pipe_br_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX2_3D_CPS_REG, A7XX_PIPE_BR, 2, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX2_3D_CPS_REG, PIPE_BR, 2, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_ps_pipe_br_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX3_3D_CPS_REG, A7XX_PIPE_BR, 3, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX3_3D_CPS_REG, PIPE_BR, 3, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_ps_pipe_br_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_TP0_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_ps_pipe_lpac_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX0_3D_CVS_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX0_3D_CVS_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_vs_pipe_br_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX0_3D_CVS_REG, A7XX_PIPE_BV, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX0_3D_CVS_REG, PIPE_BV, 0, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_vs_pipe_bv_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX1_3D_CVS_REG, A7XX_PIPE_BR, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX1_3D_CVS_REG, PIPE_BR, 1, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_vs_pipe_br_registers, 0xb000 },
--	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX1_3D_CVS_REG, A7XX_PIPE_BV, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_TP0_CTX1_3D_CVS_REG, PIPE_BV, 1, A7XX_USPTP,
- 		gen7_0_0_tpl1_cluster_sp_vs_pipe_bv_registers, 0xb000 },
- };
- 
-diff --git a/drivers/gpu/drm/msm/adreno/adreno_gen7_9_0_snapshot.h b/drivers/gpu/drm/msm/adreno/adreno_gen7_9_0_snapshot.h
-index 0956dfca1f057..70805a5121be1 100644
---- a/drivers/gpu/drm/msm/adreno/adreno_gen7_9_0_snapshot.h
-+++ b/drivers/gpu/drm/msm/adreno/adreno_gen7_9_0_snapshot.h
-@@ -118,97 +118,97 @@ static const u32 gen7_9_0_cx_debugbus_blocks[] = {
- };
- 
- static const struct gen7_shader_block gen7_9_0_shader_blocks[] = {
--	{ A7XX_TP0_TMO_DATA, 0x0200, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_TP0_SMO_DATA, 0x0080, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_TP0_MIPMAP_BASE_DATA, 0x03C0, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_INST_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_INST_DATA_1, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_0_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_1_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_2_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_3_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_4_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_5_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_6_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_7_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_CB_RAM, 0x0390, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_13_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_14_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_INST_TAG, 0x00C0, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_INST_DATA_2, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_TMO_TAG, 0x0080, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_SMO_TAG, 0x0080, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_STATE_DATA, 0x0040, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_HWAVE_RAM, 0x0100, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_L0_INST_BUF, 0x0050, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_8_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_9_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_10_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_11_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_SP_LB_12_DATA, 0x0800, 6, 2, A7XX_PIPE_BR, A7XX_USPTP },
--	{ A7XX_HLSQ_DATAPATH_DSTR_META, 0x0010, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_DATAPATH_DSTR_META, 0x0010, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_L2STC_TAG_RAM, 0x0200, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_L2STC_INFO_CMD, 0x0474, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CVS_BE_CTXT_BUF_RAM_TAG, 0x0080, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CVS_BE_CTXT_BUF_RAM_TAG, 0x0080, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CPS_BE_CTXT_BUF_RAM_TAG, 0x0080, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_CVS_BE_CTXT_BUF_RAM, 0x0400, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_CVS_BE_CTXT_BUF_RAM, 0x0400, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_CPS_BE_CTXT_BUF_RAM, 0x0400, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CHUNK_CVS_RAM, 0x01C0, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CHUNK_CVS_RAM, 0x01C0, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CHUNK_CPS_RAM, 0x0300, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CHUNK_CPS_RAM, 0x0180, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CHUNK_CVS_RAM_TAG, 0x0040, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CHUNK_CVS_RAM_TAG, 0x0040, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CHUNK_CPS_RAM_TAG, 0x0040, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CHUNK_CPS_RAM_TAG, 0x0040, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_ICB_CVS_CB_BASE_TAG, 0x0010, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_ICB_CVS_CB_BASE_TAG, 0x0010, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_ICB_CPS_CB_BASE_TAG, 0x0010, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_ICB_CPS_CB_BASE_TAG, 0x0010, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CVS_MISC_RAM, 0x0540, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CVS_MISC_RAM, 0x0540, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CPS_MISC_RAM, 0x0640, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CPS_MISC_RAM, 0x00B0, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CPS_MISC_RAM_1, 0x0800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_INST_RAM, 0x0800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_INST_RAM, 0x0800, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_INST_RAM, 0x0200, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_CVS_CONST_RAM, 0x0800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_CVS_CONST_RAM, 0x0800, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_CPS_CONST_RAM, 0x0800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_CPS_CONST_RAM, 0x0800, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CVS_MISC_RAM_TAG, 0x0050, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CVS_MISC_RAM_TAG, 0x0050, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CPS_MISC_RAM_TAG, 0x0050, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_CPS_MISC_RAM_TAG, 0x0008, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_INST_RAM_TAG, 0x0014, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_INST_RAM_TAG, 0x0010, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_INST_RAM_TAG, 0x0004, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_CVS_CONST_RAM_TAG, 0x0040, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_CVS_CONST_RAM_TAG, 0x0040, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_CPS_CONST_RAM_TAG, 0x0040, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_CPS_CONST_RAM_TAG, 0x0020, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_LOCAL_MISC_RAM, 0x03C0, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_LOCAL_MISC_RAM, 0x0280, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_LOCAL_MISC_RAM, 0x0050, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_LOCAL_MISC_RAM_TAG, 0x0010, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_GFX_LOCAL_MISC_RAM_TAG, 0x0008, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_INST_RAM_1, 0x0800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_STPROC_META, 0x0010, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_BV_BE_META, 0x0018, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_BV_BE_META, 0x0018, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_INST_RAM_2, 0x0800, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_DATAPATH_META, 0x0020, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_FRONTEND_META, 0x0080, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_FRONTEND_META, 0x0080, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_FRONTEND_META, 0x0080, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_INDIRECT_META, 0x0010, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_BACKEND_META, 0x0040, 1, 1, A7XX_PIPE_BR, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_BACKEND_META, 0x0040, 1, 1, A7XX_PIPE_BV, A7XX_HLSQ_STATE },
--	{ A7XX_HLSQ_BACKEND_META, 0x0040, 1, 1, A7XX_PIPE_LPAC, A7XX_HLSQ_STATE },
-+	{ A7XX_TP0_TMO_DATA, 0x0200, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_TP0_SMO_DATA, 0x0080, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_TP0_MIPMAP_BASE_DATA, 0x03C0, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_INST_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_INST_DATA_1, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_0_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_1_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_2_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_3_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_4_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_5_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_6_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_7_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_CB_RAM, 0x0390, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_13_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_14_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_INST_TAG, 0x00C0, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_INST_DATA_2, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_TMO_TAG, 0x0080, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_SMO_TAG, 0x0080, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_STATE_DATA, 0x0040, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_HWAVE_RAM, 0x0100, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_L0_INST_BUF, 0x0050, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_8_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_9_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_10_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_11_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_SP_LB_12_DATA, 0x0800, 6, 2, PIPE_BR, A7XX_USPTP },
-+	{ A7XX_HLSQ_DATAPATH_DSTR_META, 0x0010, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_DATAPATH_DSTR_META, 0x0010, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_L2STC_TAG_RAM, 0x0200, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_L2STC_INFO_CMD, 0x0474, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CVS_BE_CTXT_BUF_RAM_TAG, 0x0080, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CVS_BE_CTXT_BUF_RAM_TAG, 0x0080, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CPS_BE_CTXT_BUF_RAM_TAG, 0x0080, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_CVS_BE_CTXT_BUF_RAM, 0x0400, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_CVS_BE_CTXT_BUF_RAM, 0x0400, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_CPS_BE_CTXT_BUF_RAM, 0x0400, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CHUNK_CVS_RAM, 0x01C0, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CHUNK_CVS_RAM, 0x01C0, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CHUNK_CPS_RAM, 0x0300, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CHUNK_CPS_RAM, 0x0180, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CHUNK_CVS_RAM_TAG, 0x0040, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CHUNK_CVS_RAM_TAG, 0x0040, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CHUNK_CPS_RAM_TAG, 0x0040, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CHUNK_CPS_RAM_TAG, 0x0040, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_ICB_CVS_CB_BASE_TAG, 0x0010, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_ICB_CVS_CB_BASE_TAG, 0x0010, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_ICB_CPS_CB_BASE_TAG, 0x0010, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_ICB_CPS_CB_BASE_TAG, 0x0010, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CVS_MISC_RAM, 0x0540, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CVS_MISC_RAM, 0x0540, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CPS_MISC_RAM, 0x0640, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CPS_MISC_RAM, 0x00B0, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CPS_MISC_RAM_1, 0x0800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_INST_RAM, 0x0800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_INST_RAM, 0x0800, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_INST_RAM, 0x0200, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_CVS_CONST_RAM, 0x0800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_CVS_CONST_RAM, 0x0800, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_CPS_CONST_RAM, 0x0800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_CPS_CONST_RAM, 0x0800, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CVS_MISC_RAM_TAG, 0x0050, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CVS_MISC_RAM_TAG, 0x0050, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CPS_MISC_RAM_TAG, 0x0050, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_CPS_MISC_RAM_TAG, 0x0008, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_INST_RAM_TAG, 0x0014, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_INST_RAM_TAG, 0x0010, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_INST_RAM_TAG, 0x0004, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_CVS_CONST_RAM_TAG, 0x0040, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_CVS_CONST_RAM_TAG, 0x0040, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_CPS_CONST_RAM_TAG, 0x0040, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_CPS_CONST_RAM_TAG, 0x0020, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_LOCAL_MISC_RAM, 0x03C0, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_LOCAL_MISC_RAM, 0x0280, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_LOCAL_MISC_RAM, 0x0050, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_LOCAL_MISC_RAM_TAG, 0x0010, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_GFX_LOCAL_MISC_RAM_TAG, 0x0008, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_INST_RAM_1, 0x0800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_STPROC_META, 0x0010, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_BV_BE_META, 0x0018, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_BV_BE_META, 0x0018, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_INST_RAM_2, 0x0800, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_DATAPATH_META, 0x0020, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_FRONTEND_META, 0x0080, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_FRONTEND_META, 0x0080, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_FRONTEND_META, 0x0080, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_INDIRECT_META, 0x0010, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_BACKEND_META, 0x0040, 1, 1, PIPE_BR, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_BACKEND_META, 0x0040, 1, 1, PIPE_BV, A7XX_HLSQ_STATE },
-+	{ A7XX_HLSQ_BACKEND_META, 0x0040, 1, 1, PIPE_LPAC, A7XX_HLSQ_STATE },
- };
- 
- /*
-@@ -226,7 +226,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_pre_crashdumper_gpu_registers), 8));
-  * Block   : ['BROADCAST', 'CP', 'GRAS', 'GXCLKCTL']
-  * Block   : ['PC', 'RBBM', 'RDVM', 'UCHE']
-  * Block   : ['VFD', 'VPC', 'VSC']
-- * Pipeline: A7XX_PIPE_NONE
-+ * Pipeline: PIPE_NONE
-  * pairs   : 196 (Regs:1778)
+diff --git a/drivers/gpu/drm/msm/adreno/a2xx_catalog.c b/drivers/gpu/drm/msm/adreno/a2xx_catalog.c
+index 5ddd015f930d9..e9dbf3ddf89e4 100644
+--- a/drivers/gpu/drm/msm/adreno/a2xx_catalog.c
++++ b/drivers/gpu/drm/msm/adreno/a2xx_catalog.c
+@@ -7,6 +7,7 @@
   */
- static const u32 gen7_9_0_gpu_registers[] = {
-@@ -290,7 +290,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_gxclkctl_registers), 8));
  
- /*
-  * Block   : ['GMUAO', 'GMUCX', 'GMUCX_RAM']
-- * Pipeline: A7XX_PIPE_NONE
-+ * Pipeline: PIPE_NONE
-  * pairs   : 134 (Regs:429)
-  */
- static const u32 gen7_9_0_gmu_registers[] = {
-@@ -334,7 +334,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_gmu_registers), 8));
+ #include "adreno_gpu.h"
++#include "a2xx_gpu.h"
  
- /*
-  * Block   : ['GMUGX']
-- * Pipeline: A7XX_PIPE_NONE
-+ * Pipeline: PIPE_NONE
-  * pairs   : 44 (Regs:454)
-  */
- static const u32 gen7_9_0_gmugx_registers[] = {
-@@ -355,7 +355,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_gmugx_registers), 8));
- 
- /*
-  * Block   : ['CX_MISC']
-- * Pipeline: A7XX_PIPE_NONE
-+ * Pipeline: PIPE_NONE
-  * pairs   : 7 (Regs:56)
-  */
- static const u32 gen7_9_0_cx_misc_registers[] = {
-@@ -367,7 +367,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_cx_misc_registers), 8));
- 
- /*
-  * Block   : ['DBGC']
-- * Pipeline: A7XX_PIPE_NONE
-+ * Pipeline: PIPE_NONE
-  * pairs   : 19 (Regs:155)
-  */
- static const u32 gen7_9_0_dbgc_registers[] = {
-@@ -382,7 +382,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_dbgc_registers), 8));
- 
- /*
-  * Block   : ['CX_DBGC']
-- * Pipeline: A7XX_PIPE_NONE
-+ * Pipeline: PIPE_NONE
-  * pairs   : 7 (Regs:75)
-  */
- static const u32 gen7_9_0_cx_dbgc_registers[] = {
-@@ -396,7 +396,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_cx_dbgc_registers), 8));
-  * Block   : ['BROADCAST', 'CP', 'CX_DBGC', 'CX_MISC', 'DBGC', 'GBIF']
-  * Block   : ['GMUAO', 'GMUCX', 'GMUGX', 'GRAS', 'GXCLKCTL', 'PC']
-  * Block   : ['RBBM', 'RDVM', 'UCHE', 'VFD', 'VPC', 'VSC']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_NONE
-  * pairs   : 29 (Regs:573)
-  */
-@@ -417,7 +417,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_pipe_br_registers), 8));
-  * Block   : ['BROADCAST', 'CP', 'CX_DBGC', 'CX_MISC', 'DBGC', 'GBIF']
-  * Block   : ['GMUAO', 'GMUCX', 'GMUGX', 'GRAS', 'GXCLKCTL', 'PC']
-  * Block   : ['RBBM', 'RDVM', 'UCHE', 'VFD', 'VPC', 'VSC']
-- * Pipeline: A7XX_PIPE_BV
-+ * Pipeline: PIPE_BV
-  * Cluster : A7XX_CLUSTER_NONE
-  * pairs   : 29 (Regs:573)
-  */
-@@ -438,7 +438,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_pipe_bv_registers), 8));
-  * Block   : ['BROADCAST', 'CP', 'CX_DBGC', 'CX_MISC', 'DBGC', 'GBIF']
-  * Block   : ['GMUAO', 'GMUCX', 'GMUGX', 'GRAS', 'GXCLKCTL', 'PC']
-  * Block   : ['RBBM', 'RDVM', 'UCHE', 'VFD', 'VPC', 'VSC']
-- * Pipeline: A7XX_PIPE_LPAC
-+ * Pipeline: PIPE_LPAC
-  * Cluster : A7XX_CLUSTER_NONE
-  * pairs   : 2 (Regs:7)
-  */
-@@ -450,7 +450,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_pipe_lpac_registers), 8));
- 
- /*
-  * Block   : ['RB']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_NONE
-  * pairs   : 5 (Regs:37)
-  */
-@@ -463,7 +463,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_rb_pipe_br_rac_registers),
- 
- /*
-  * Block   : ['RB']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_NONE
-  * pairs   : 15 (Regs:66)
-  */
-@@ -478,7 +478,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_rb_pipe_br_rbp_registers),
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_NONE
-  * Location: A7XX_HLSQ_STATE
-  * pairs   : 4 (Regs:28)
-@@ -491,7 +491,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_sp_pipe_br_hlsq_state_regis
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_NONE
-  * Location: A7XX_SP_TOP
-  * pairs   : 10 (Regs:61)
-@@ -506,7 +506,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_sp_pipe_br_sp_top_registers
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_NONE
-  * Location: A7XX_USPTP
-  * pairs   : 12 (Regs:62)
-@@ -521,7 +521,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_sp_pipe_br_usptp_registers)
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_NONE
-  * Location: A7XX_HLSQ_DP_STR
-  * pairs   : 2 (Regs:5)
-@@ -534,7 +534,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_sp_pipe_br_hlsq_dp_str_regi
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_LPAC
-+ * Pipeline: PIPE_LPAC
-  * Cluster : A7XX_CLUSTER_NONE
-  * Location: A7XX_HLSQ_STATE
-  * pairs   : 1 (Regs:5)
-@@ -547,7 +547,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_sp_pipe_lpac_hlsq_state_reg
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_LPAC
-+ * Pipeline: PIPE_LPAC
-  * Cluster : A7XX_CLUSTER_NONE
-  * Location: A7XX_SP_TOP
-  * pairs   : 1 (Regs:6)
-@@ -560,7 +560,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_sp_pipe_lpac_sp_top_registe
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_LPAC
-+ * Pipeline: PIPE_LPAC
-  * Cluster : A7XX_CLUSTER_NONE
-  * Location: A7XX_USPTP
-  * pairs   : 2 (Regs:9)
-@@ -573,7 +573,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_sp_pipe_lpac_usptp_register
- 
- /*
-  * Block   : ['TPL1']
-- * Pipeline: A7XX_PIPE_NONE
-+ * Pipeline: PIPE_NONE
-  * Cluster : A7XX_CLUSTER_NONE
-  * Location: A7XX_USPTP
-  * pairs   : 5 (Regs:29)
-@@ -587,7 +587,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_tpl1_pipe_none_usptp_regist
- 
- /*
-  * Block   : ['TPL1']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_NONE
-  * Location: A7XX_USPTP
-  * pairs   : 1 (Regs:1)
-@@ -600,7 +600,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_tpl1_pipe_br_usptp_register
- 
- /*
-  * Block   : ['TPL1']
-- * Pipeline: A7XX_PIPE_LPAC
-+ * Pipeline: PIPE_LPAC
-  * Cluster : A7XX_CLUSTER_NONE
-  * Location: A7XX_USPTP
-  * pairs   : 1 (Regs:1)
-@@ -613,7 +613,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_non_context_tpl1_pipe_lpac_usptp_regist
- 
- /*
-  * Block   : ['GRAS']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_GRAS
-  * pairs   : 14 (Regs:293)
-  */
-@@ -628,7 +628,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_gras_pipe_br_cluster_gras_registers), 8
- 
- /*
-  * Block   : ['GRAS']
-- * Pipeline: A7XX_PIPE_BV
-+ * Pipeline: PIPE_BV
-  * Cluster : A7XX_CLUSTER_GRAS
-  * pairs   : 14 (Regs:293)
-  */
-@@ -643,7 +643,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_gras_pipe_bv_cluster_gras_registers), 8
- 
- /*
-  * Block   : ['PC']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_FE
-  * pairs   : 6 (Regs:31)
-  */
-@@ -656,7 +656,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_pc_pipe_br_cluster_fe_registers), 8));
- 
- /*
-  * Block   : ['PC']
-- * Pipeline: A7XX_PIPE_BV
-+ * Pipeline: PIPE_BV
-  * Cluster : A7XX_CLUSTER_FE
-  * pairs   : 6 (Regs:31)
-  */
-@@ -669,7 +669,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_pc_pipe_bv_cluster_fe_registers), 8));
- 
- /*
-  * Block   : ['VFD']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_FE
-  * pairs   : 2 (Regs:236)
-  */
-@@ -681,7 +681,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_vfd_pipe_br_cluster_fe_registers), 8));
- 
- /*
-  * Block   : ['VFD']
-- * Pipeline: A7XX_PIPE_BV
-+ * Pipeline: PIPE_BV
-  * Cluster : A7XX_CLUSTER_FE
-  * pairs   : 2 (Regs:236)
-  */
-@@ -693,7 +693,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_vfd_pipe_bv_cluster_fe_registers), 8));
- 
- /*
-  * Block   : ['VPC']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_FE
-  * pairs   : 2 (Regs:18)
-  */
-@@ -705,7 +705,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_vpc_pipe_br_cluster_fe_registers), 8));
- 
- /*
-  * Block   : ['VPC']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_PC_VS
-  * pairs   : 3 (Regs:30)
-  */
-@@ -717,7 +717,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_vpc_pipe_br_cluster_pc_vs_registers), 8
- 
- /*
-  * Block   : ['VPC']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_VPC_PS
-  * pairs   : 5 (Regs:76)
-  */
-@@ -730,7 +730,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_vpc_pipe_br_cluster_vpc_ps_registers),
- 
- /*
-  * Block   : ['VPC']
-- * Pipeline: A7XX_PIPE_BV
-+ * Pipeline: PIPE_BV
-  * Cluster : A7XX_CLUSTER_FE
-  * pairs   : 2 (Regs:18)
-  */
-@@ -742,7 +742,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_vpc_pipe_bv_cluster_fe_registers), 8));
- 
- /*
-  * Block   : ['VPC']
-- * Pipeline: A7XX_PIPE_BV
-+ * Pipeline: PIPE_BV
-  * Cluster : A7XX_CLUSTER_PC_VS
-  * pairs   : 3 (Regs:30)
-  */
-@@ -754,7 +754,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_vpc_pipe_bv_cluster_pc_vs_registers), 8
- 
- /*
-  * Block   : ['VPC']
-- * Pipeline: A7XX_PIPE_BV
-+ * Pipeline: PIPE_BV
-  * Cluster : A7XX_CLUSTER_VPC_PS
-  * pairs   : 5 (Regs:76)
-  */
-@@ -767,7 +767,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_vpc_pipe_bv_cluster_vpc_ps_registers),
- 
- /*
-  * Block   : ['RB']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_PS
-  * pairs   : 39 (Regs:133)
-  */
-@@ -788,7 +788,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_rb_pipe_br_cluster_ps_rac_registers), 8
- 
- /*
-  * Block   : ['RB']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_PS
-  * pairs   : 34 (Regs:100)
-  */
-@@ -808,7 +808,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_rb_pipe_br_cluster_ps_rbp_registers), 8
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_SP_VS
-  * Location: A7XX_HLSQ_STATE
-  * pairs   : 29 (Regs:215)
-@@ -828,7 +828,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_br_cluster_sp_vs_hlsq_state_reg
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_SP_VS
-  * Location: A7XX_SP_TOP
-  * pairs   : 22 (Regs:73)
-@@ -846,7 +846,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_br_cluster_sp_vs_sp_top_registe
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_SP_VS
-  * Location: A7XX_USPTP
-  * pairs   : 16 (Regs:269)
-@@ -862,7 +862,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_br_cluster_sp_vs_usptp_register
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_SP_PS
-  * Location: A7XX_HLSQ_STATE
-  * pairs   : 21 (Regs:334)
-@@ -880,7 +880,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_br_cluster_sp_ps_hlsq_state_reg
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_SP_PS
-  * Location: A7XX_HLSQ_DP
-  * pairs   : 3 (Regs:19)
-@@ -893,7 +893,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_br_cluster_sp_ps_hlsq_dp_regist
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_SP_PS
-  * Location: A7XX_SP_TOP
-  * pairs   : 18 (Regs:77)
-@@ -910,7 +910,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_br_cluster_sp_ps_sp_top_registe
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_SP_PS
-  * Location: A7XX_USPTP
-  * pairs   : 17 (Regs:333)
-@@ -927,7 +927,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_br_cluster_sp_ps_usptp_register
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_SP_PS
-  * Location: A7XX_HLSQ_DP_STR
-  * pairs   : 1 (Regs:6)
-@@ -940,7 +940,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_br_cluster_sp_ps_hlsq_dp_str_re
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BV
-+ * Pipeline: PIPE_BV
-  * Cluster : A7XX_CLUSTER_SP_VS
-  * Location: A7XX_HLSQ_STATE
-  * pairs   : 28 (Regs:213)
-@@ -959,7 +959,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_bv_cluster_sp_vs_hlsq_state_reg
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BV
-+ * Pipeline: PIPE_BV
-  * Cluster : A7XX_CLUSTER_SP_VS
-  * Location: A7XX_SP_TOP
-  * pairs   : 21 (Regs:71)
-@@ -977,7 +977,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_bv_cluster_sp_vs_sp_top_registe
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_BV
-+ * Pipeline: PIPE_BV
-  * Cluster : A7XX_CLUSTER_SP_VS
-  * Location: A7XX_USPTP
-  * pairs   : 16 (Regs:266)
-@@ -993,7 +993,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_bv_cluster_sp_vs_usptp_register
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_LPAC
-+ * Pipeline: PIPE_LPAC
-  * Cluster : A7XX_CLUSTER_SP_PS
-  * Location: A7XX_HLSQ_STATE
-  * pairs   : 14 (Regs:299)
-@@ -1009,7 +1009,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_lpac_cluster_sp_ps_hlsq_state_r
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_LPAC
-+ * Pipeline: PIPE_LPAC
-  * Cluster : A7XX_CLUSTER_SP_PS
-  * Location: A7XX_HLSQ_DP
-  * pairs   : 2 (Regs:13)
-@@ -1022,7 +1022,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_lpac_cluster_sp_ps_hlsq_dp_regi
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_LPAC
-+ * Pipeline: PIPE_LPAC
-  * Cluster : A7XX_CLUSTER_SP_PS
-  * Location: A7XX_SP_TOP
-  * pairs   : 9 (Regs:34)
-@@ -1037,7 +1037,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_lpac_cluster_sp_ps_sp_top_regis
- 
- /*
-  * Block   : ['SP']
-- * Pipeline: A7XX_PIPE_LPAC
-+ * Pipeline: PIPE_LPAC
-  * Cluster : A7XX_CLUSTER_SP_PS
-  * Location: A7XX_USPTP
-  * pairs   : 11 (Regs:279)
-@@ -1052,7 +1052,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_sp_pipe_lpac_cluster_sp_ps_usptp_regist
- 
- /*
-  * Block   : ['TPL1']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_SP_VS
-  * Location: A7XX_USPTP
-  * pairs   : 3 (Regs:10)
-@@ -1065,7 +1065,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_tpl1_pipe_br_cluster_sp_vs_usptp_regist
- 
- /*
-  * Block   : ['TPL1']
-- * Pipeline: A7XX_PIPE_BR
-+ * Pipeline: PIPE_BR
-  * Cluster : A7XX_CLUSTER_SP_PS
-  * Location: A7XX_USPTP
-  * pairs   : 6 (Regs:42)
-@@ -1079,7 +1079,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_tpl1_pipe_br_cluster_sp_ps_usptp_regist
- 
- /*
-  * Block   : ['TPL1']
-- * Pipeline: A7XX_PIPE_BV
-+ * Pipeline: PIPE_BV
-  * Cluster : A7XX_CLUSTER_SP_VS
-  * Location: A7XX_USPTP
-  * pairs   : 3 (Regs:10)
-@@ -1092,7 +1092,7 @@ static_assert(IS_ALIGNED(sizeof(gen7_9_0_tpl1_pipe_bv_cluster_sp_vs_usptp_regist
- 
- /*
-  * Block   : ['TPL1']
-- * Pipeline: A7XX_PIPE_LPAC
-+ * Pipeline: PIPE_LPAC
-  * Cluster : A7XX_CLUSTER_SP_PS
-  * Location: A7XX_USPTP
-  * pairs   : 5 (Regs:7)
-@@ -1117,180 +1117,180 @@ static const struct gen7_sel_reg gen7_9_0_rb_rbp_sel = {
+ static const struct adreno_info a2xx_gpus[] = {
+ 	{
+@@ -19,7 +20,7 @@ static const struct adreno_info a2xx_gpus[] = {
+ 		},
+ 		.gmem  = SZ_256K,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init  = a2xx_gpu_init,
++		.funcs = &a2xx_gpu_funcs,
+ 	}, { /* a200 on i.mx51 has only 128kib gmem */
+ 		.chip_ids = ADRENO_CHIP_IDS(0x02000001),
+ 		.family = ADRENO_2XX_GEN1,
+@@ -30,7 +31,7 @@ static const struct adreno_info a2xx_gpus[] = {
+ 		},
+ 		.gmem  = SZ_128K,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init  = a2xx_gpu_init,
++		.funcs = &a2xx_gpu_funcs,
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x02020000),
+ 		.family = ADRENO_2XX_GEN2,
+@@ -41,7 +42,7 @@ static const struct adreno_info a2xx_gpus[] = {
+ 		},
+ 		.gmem  = SZ_512K,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init  = a2xx_gpu_init,
++		.funcs = &a2xx_gpu_funcs,
+ 	}
  };
+ DECLARE_ADRENO_GPULIST(a2xx);
+diff --git a/drivers/gpu/drm/msm/adreno/a2xx_gpu.c b/drivers/gpu/drm/msm/adreno/a2xx_gpu.c
+index e67ed58aa3d8f..f6e48bb8cc69e 100644
+--- a/drivers/gpu/drm/msm/adreno/a2xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a2xx_gpu.c
+@@ -489,39 +489,18 @@ static u32 a2xx_get_rptr(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
+ 	return ring->memptrs->rptr;
+ }
  
- static const struct gen7_cluster_registers gen7_9_0_clusters[] = {
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_BR, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_BR, STATE_NON_CONTEXT,
- 		gen7_9_0_non_context_pipe_br_registers,  },
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_BV, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_BV, STATE_NON_CONTEXT,
- 		gen7_9_0_non_context_pipe_bv_registers,  },
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_LPAC, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_LPAC, STATE_NON_CONTEXT,
- 		gen7_9_0_non_context_pipe_lpac_registers,  },
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_BR, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_BR, STATE_NON_CONTEXT,
- 		gen7_9_0_non_context_rb_pipe_br_rac_registers, &gen7_9_0_rb_rac_sel, },
--	{ A7XX_CLUSTER_NONE, A7XX_PIPE_BR, STATE_NON_CONTEXT,
-+	{ A7XX_CLUSTER_NONE, PIPE_BR, STATE_NON_CONTEXT,
- 		gen7_9_0_non_context_rb_pipe_br_rbp_registers, &gen7_9_0_rb_rbp_sel, },
--	{ A7XX_CLUSTER_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_PS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_9_0_rb_pipe_br_cluster_ps_rac_registers, &gen7_9_0_rb_rac_sel, },
--	{ A7XX_CLUSTER_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_PS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_9_0_rb_pipe_br_cluster_ps_rac_registers, &gen7_9_0_rb_rac_sel, },
--	{ A7XX_CLUSTER_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_PS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_9_0_rb_pipe_br_cluster_ps_rbp_registers, &gen7_9_0_rb_rbp_sel, },
--	{ A7XX_CLUSTER_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_PS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_9_0_rb_pipe_br_cluster_ps_rbp_registers, &gen7_9_0_rb_rbp_sel, },
--	{ A7XX_CLUSTER_GRAS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_GRAS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_9_0_gras_pipe_br_cluster_gras_registers,  },
--	{ A7XX_CLUSTER_GRAS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_GRAS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_9_0_gras_pipe_br_cluster_gras_registers,  },
--	{ A7XX_CLUSTER_GRAS, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_GRAS, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_9_0_gras_pipe_bv_cluster_gras_registers,  },
--	{ A7XX_CLUSTER_GRAS, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_GRAS, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_9_0_gras_pipe_bv_cluster_gras_registers,  },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_9_0_pc_pipe_br_cluster_fe_registers,  },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_9_0_pc_pipe_br_cluster_fe_registers,  },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_9_0_pc_pipe_bv_cluster_fe_registers,  },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_9_0_pc_pipe_bv_cluster_fe_registers,  },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_9_0_vfd_pipe_br_cluster_fe_registers,  },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_9_0_vfd_pipe_br_cluster_fe_registers,  },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_9_0_vfd_pipe_bv_cluster_fe_registers,  },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_9_0_vfd_pipe_bv_cluster_fe_registers,  },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_9_0_vpc_pipe_br_cluster_fe_registers,  },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_9_0_vpc_pipe_br_cluster_fe_registers,  },
--	{ A7XX_CLUSTER_PC_VS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_PC_VS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_9_0_vpc_pipe_br_cluster_pc_vs_registers,  },
--	{ A7XX_CLUSTER_PC_VS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_PC_VS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_9_0_vpc_pipe_br_cluster_pc_vs_registers,  },
--	{ A7XX_CLUSTER_VPC_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_VPC_PS, PIPE_BR, STATE_FORCE_CTXT_0,
- 		gen7_9_0_vpc_pipe_br_cluster_vpc_ps_registers,  },
--	{ A7XX_CLUSTER_VPC_PS, A7XX_PIPE_BR, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_VPC_PS, PIPE_BR, STATE_FORCE_CTXT_1,
- 		gen7_9_0_vpc_pipe_br_cluster_vpc_ps_registers,  },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_9_0_vpc_pipe_bv_cluster_fe_registers,  },
--	{ A7XX_CLUSTER_FE, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_FE, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_9_0_vpc_pipe_bv_cluster_fe_registers,  },
--	{ A7XX_CLUSTER_PC_VS, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_PC_VS, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_9_0_vpc_pipe_bv_cluster_pc_vs_registers,  },
--	{ A7XX_CLUSTER_PC_VS, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_PC_VS, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_9_0_vpc_pipe_bv_cluster_pc_vs_registers,  },
--	{ A7XX_CLUSTER_VPC_PS, A7XX_PIPE_BV, STATE_FORCE_CTXT_0,
-+	{ A7XX_CLUSTER_VPC_PS, PIPE_BV, STATE_FORCE_CTXT_0,
- 		gen7_9_0_vpc_pipe_bv_cluster_vpc_ps_registers,  },
--	{ A7XX_CLUSTER_VPC_PS, A7XX_PIPE_BV, STATE_FORCE_CTXT_1,
-+	{ A7XX_CLUSTER_VPC_PS, PIPE_BV, STATE_FORCE_CTXT_1,
- 		gen7_9_0_vpc_pipe_bv_cluster_vpc_ps_registers,  },
- };
- 
- static const struct gen7_sptp_cluster_registers gen7_9_0_sptp_clusters[] = {
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_BR, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_BR, 0, A7XX_HLSQ_STATE,
- 		gen7_9_0_non_context_sp_pipe_br_hlsq_state_registers, 0xae00},
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_BR, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_BR, 0, A7XX_SP_TOP,
- 		gen7_9_0_non_context_sp_pipe_br_sp_top_registers, 0xae00},
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_9_0_non_context_sp_pipe_br_usptp_registers, 0xae00},
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_BR, 0, A7XX_HLSQ_DP_STR,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_BR, 0, A7XX_HLSQ_DP_STR,
- 		gen7_9_0_non_context_sp_pipe_br_hlsq_dp_str_registers, 0xae00},
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_LPAC, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_LPAC, 0, A7XX_HLSQ_STATE,
- 		gen7_9_0_non_context_sp_pipe_lpac_hlsq_state_registers, 0xaf80},
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_LPAC, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_LPAC, 0, A7XX_SP_TOP,
- 		gen7_9_0_non_context_sp_pipe_lpac_sp_top_registers, 0xaf80},
--	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, A7XX_PIPE_LPAC, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_NONE, A7XX_SP_NCTX_REG, PIPE_LPAC, 0, A7XX_USPTP,
- 		gen7_9_0_non_context_sp_pipe_lpac_usptp_registers, 0xaf80},
--	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, A7XX_PIPE_NONE, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, PIPE_NONE, 0, A7XX_USPTP,
- 		gen7_9_0_non_context_tpl1_pipe_none_usptp_registers, 0xb600},
--	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_9_0_non_context_tpl1_pipe_br_usptp_registers, 0xb600},
--	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, A7XX_PIPE_LPAC, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_NONE, A7XX_TP0_NCTX_REG, PIPE_LPAC, 0, A7XX_USPTP,
- 		gen7_9_0_non_context_tpl1_pipe_lpac_usptp_registers, 0xb780},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BR, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BR, 0, A7XX_HLSQ_STATE,
- 		gen7_9_0_sp_pipe_br_cluster_sp_vs_hlsq_state_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BR, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BR, 0, A7XX_SP_TOP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_vs_sp_top_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_vs_usptp_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BV, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BV, 0, A7XX_HLSQ_STATE,
- 		gen7_9_0_sp_pipe_bv_cluster_sp_vs_hlsq_state_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BV, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BV, 0, A7XX_SP_TOP,
- 		gen7_9_0_sp_pipe_bv_cluster_sp_vs_sp_top_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BV, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BV, 0, A7XX_USPTP,
- 		gen7_9_0_sp_pipe_bv_cluster_sp_vs_usptp_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BR, 1, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BR, 1, A7XX_HLSQ_STATE,
- 		gen7_9_0_sp_pipe_br_cluster_sp_vs_hlsq_state_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BR, 1, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BR, 1, A7XX_SP_TOP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_vs_sp_top_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BR, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BR, 1, A7XX_USPTP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_vs_usptp_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BV, 1, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BV, 1, A7XX_HLSQ_STATE,
- 		gen7_9_0_sp_pipe_bv_cluster_sp_vs_hlsq_state_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BV, 1, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BV, 1, A7XX_SP_TOP,
- 		gen7_9_0_sp_pipe_bv_cluster_sp_vs_sp_top_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BV, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BV, 1, A7XX_USPTP,
- 		gen7_9_0_sp_pipe_bv_cluster_sp_vs_usptp_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_HLSQ_STATE,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_hlsq_state_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_HLSQ_DP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_hlsq_dp_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_SP_TOP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_sp_top_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_usptp_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_HLSQ_DP_STR,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_HLSQ_DP_STR,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_hlsq_dp_str_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_HLSQ_STATE,
- 		gen7_9_0_sp_pipe_lpac_cluster_sp_ps_hlsq_state_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_HLSQ_DP,
- 		gen7_9_0_sp_pipe_lpac_cluster_sp_ps_hlsq_dp_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_SP_TOP,
- 		gen7_9_0_sp_pipe_lpac_cluster_sp_ps_sp_top_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_USPTP,
- 		gen7_9_0_sp_pipe_lpac_cluster_sp_ps_usptp_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_HLSQ_STATE,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_HLSQ_STATE,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_hlsq_state_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_HLSQ_DP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_hlsq_dp_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_SP_TOP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_sp_top_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_USPTP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_usptp_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_HLSQ_DP_STR,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_HLSQ_DP_STR,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_hlsq_dp_str_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, A7XX_PIPE_BR, 2, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, PIPE_BR, 2, A7XX_HLSQ_DP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_hlsq_dp_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, A7XX_PIPE_BR, 2, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, PIPE_BR, 2, A7XX_SP_TOP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_sp_top_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, A7XX_PIPE_BR, 2, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, PIPE_BR, 2, A7XX_USPTP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_usptp_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, A7XX_PIPE_BR, 2, A7XX_HLSQ_DP_STR,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, PIPE_BR, 2, A7XX_HLSQ_DP_STR,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_hlsq_dp_str_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, A7XX_PIPE_BR, 3, A7XX_HLSQ_DP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, PIPE_BR, 3, A7XX_HLSQ_DP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_hlsq_dp_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, A7XX_PIPE_BR, 3, A7XX_SP_TOP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, PIPE_BR, 3, A7XX_SP_TOP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_sp_top_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, A7XX_PIPE_BR, 3, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, PIPE_BR, 3, A7XX_USPTP,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_usptp_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, A7XX_PIPE_BR, 3, A7XX_HLSQ_DP_STR,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, PIPE_BR, 3, A7XX_HLSQ_DP_STR,
- 		gen7_9_0_sp_pipe_br_cluster_sp_ps_hlsq_dp_str_registers, 0xa800},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_9_0_tpl1_pipe_br_cluster_sp_vs_usptp_registers, 0xb000},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, A7XX_PIPE_BV, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX0_3D_CVS_REG, PIPE_BV, 0, A7XX_USPTP,
- 		gen7_9_0_tpl1_pipe_bv_cluster_sp_vs_usptp_registers, 0xb000},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BR, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BR, 1, A7XX_USPTP,
- 		gen7_9_0_tpl1_pipe_br_cluster_sp_vs_usptp_registers, 0xb000},
--	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, A7XX_PIPE_BV, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_VS, A7XX_SP_CTX1_3D_CVS_REG, PIPE_BV, 1, A7XX_USPTP,
- 		gen7_9_0_tpl1_pipe_bv_cluster_sp_vs_usptp_registers, 0xb000},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_BR, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_BR, 0, A7XX_USPTP,
- 		gen7_9_0_tpl1_pipe_br_cluster_sp_ps_usptp_registers, 0xb000},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, A7XX_PIPE_LPAC, 0, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX0_3D_CPS_REG, PIPE_LPAC, 0, A7XX_USPTP,
- 		gen7_9_0_tpl1_pipe_lpac_cluster_sp_ps_usptp_registers, 0xb000},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, A7XX_PIPE_BR, 1, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX1_3D_CPS_REG, PIPE_BR, 1, A7XX_USPTP,
- 		gen7_9_0_tpl1_pipe_br_cluster_sp_ps_usptp_registers, 0xb000},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, A7XX_PIPE_BR, 2, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX2_3D_CPS_REG, PIPE_BR, 2, A7XX_USPTP,
- 		gen7_9_0_tpl1_pipe_br_cluster_sp_ps_usptp_registers, 0xb000},
--	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, A7XX_PIPE_BR, 3, A7XX_USPTP,
-+	{ A7XX_CLUSTER_SP_PS, A7XX_SP_CTX3_3D_CPS_REG, PIPE_BR, 3, A7XX_USPTP,
- 		gen7_9_0_tpl1_pipe_br_cluster_sp_ps_usptp_registers, 0xb000},
- };
- 
-diff --git a/drivers/gpu/drm/msm/registers/adreno/a6xx.xml b/drivers/gpu/drm/msm/registers/adreno/a6xx.xml
-index 9459b60382171..369b96d7f7c9f 100644
---- a/drivers/gpu/drm/msm/registers/adreno/a6xx.xml
-+++ b/drivers/gpu/drm/msm/registers/adreno/a6xx.xml
-@@ -249,7 +249,7 @@ by a particular renderpass/blit.
- 	</reg32>
- 
- 	<bitset name="a7xx_aperture_cntl" inline="yes">
--		<bitfield name="PIPE" low="12" high="13" type="a7xx_pipe"/>
-+		<bitfield name="PIPE" low="12" high="13" type="adreno_pipe"/>
- 		<bitfield name="CLUSTER" low="8" high="10" type="a7xx_cluster"/>
- 		<bitfield name="CONTEXT" low="4" high="5"/>
- 	</bitset>
-@@ -3267,7 +3267,7 @@ by a particular renderpass/blit.
- 	<reg32 offset="0xae6c" name="SP_HLSQ_DBG_ECO_CNTL" variants="A7XX-" usage="cmd"/>
- 	<reg32 offset="0xae6d" name="SP_READ_SEL" variants="A7XX-">
- 		<bitfield name="LOCATION" low="18" high="20" type="a7xx_state_location"/>
--		<bitfield name="PIPE" low="16" high="17" type="a7xx_pipe"/>
-+		<bitfield name="PIPE" low="16" high="17" type="adreno_pipe"/>
- 		<bitfield name="STATETYPE" low="8" high="15" type="a7xx_statetype_id"/>
- 		<bitfield name="USPTP" low="4" high="7"/>
- 		<bitfield name="SPTP" low="0" high="3"/>
-diff --git a/drivers/gpu/drm/msm/registers/adreno/a7xx_enums.xml b/drivers/gpu/drm/msm/registers/adreno/a7xx_enums.xml
-index 661b0dd0f675b..8d195ee5d284f 100644
---- a/drivers/gpu/drm/msm/registers/adreno/a7xx_enums.xml
-+++ b/drivers/gpu/drm/msm/registers/adreno/a7xx_enums.xml
-@@ -93,13 +93,6 @@ xsi:schemaLocation="https://gitlab.freedesktop.org/freedreno/ rules-fd.xsd">
- 	<value value="4" name="A7XX_HLSQ_DP_STR"/>
- </enum>
- 
--<enum name="a7xx_pipe">
--	<value value="0" name="A7XX_PIPE_NONE"/>
--	<value value="1" name="A7XX_PIPE_BR"/>
--	<value value="2" name="A7XX_PIPE_BV"/>
--	<value value="3" name="A7XX_PIPE_LPAC"/>
--</enum>
+-static const struct adreno_gpu_funcs funcs = {
+-	.base = {
+-		.get_param = adreno_get_param,
+-		.set_param = adreno_set_param,
+-		.hw_init = a2xx_hw_init,
+-		.pm_suspend = msm_gpu_pm_suspend,
+-		.pm_resume = msm_gpu_pm_resume,
+-		.recover = a2xx_recover,
+-		.submit = a2xx_submit,
+-		.active_ring = adreno_active_ring,
+-		.irq = a2xx_irq,
+-		.destroy = a2xx_destroy,
+-#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
+-		.show = adreno_show,
+-#endif
+-		.gpu_state_get = a2xx_gpu_state_get,
+-		.gpu_state_put = adreno_gpu_state_put,
+-		.create_vm = a2xx_create_vm,
+-		.get_rptr = a2xx_get_rptr,
+-	},
+-};
 -
- <enum name="a7xx_cluster">
- 	<value value="0" name="A7XX_CLUSTER_NONE"/>
- 	<value value="1" name="A7XX_CLUSTER_FE"/>
-diff --git a/drivers/gpu/drm/msm/registers/adreno/adreno_common.xml b/drivers/gpu/drm/msm/registers/adreno/adreno_common.xml
-index 218ec8bb966e3..06020dc1df446 100644
---- a/drivers/gpu/drm/msm/registers/adreno/adreno_common.xml
-+++ b/drivers/gpu/drm/msm/registers/adreno/adreno_common.xml
-@@ -397,4 +397,15 @@ xsi:schemaLocation="https://gitlab.freedesktop.org/freedreno/ rules-fd.xsd">
- 	<value value="0x7" name="TEX_PREFETCH_UNK7"/>
- </enum>
+ static const struct msm_gpu_perfcntr perfcntrs[] = {
+ /* TODO */
+ };
  
-+<enum name="adreno_pipe">
-+	<value value="0" name="PIPE_NONE"/>
-+	<value value="1" name="PIPE_BR"/>
-+	<value value="2" name="PIPE_BV"/>
-+	<value value="3" name="PIPE_LPAC"/>
-+	<value value="4" name="PIPE_AQE0"/>
-+	<value value="5" name="PIPE_AQE1"/>
-+	<value value="6" name="PIPE_DDE_BR"/>
-+	<value value="7" name="PIPE_DDE_BV"/>
-+</enum>
+-struct msm_gpu *a2xx_gpu_init(struct drm_device *dev)
++static struct msm_gpu *a2xx_gpu_init(struct drm_device *dev)
+ {
+ 	struct a2xx_gpu *a2xx_gpu = NULL;
+ 	struct adreno_gpu *adreno_gpu;
+ 	struct msm_gpu *gpu;
+ 	struct msm_drm_private *priv = dev->dev_private;
+ 	struct platform_device *pdev = priv->gpu_pdev;
++	struct adreno_platform_config *config = pdev->dev.platform_data;
+ 	int ret;
+ 
+ 	if (!pdev) {
+@@ -542,7 +521,7 @@ struct msm_gpu *a2xx_gpu_init(struct drm_device *dev)
+ 	gpu->perfcntrs = perfcntrs;
+ 	gpu->num_perfcntrs = ARRAY_SIZE(perfcntrs);
+ 
+-	ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs, 1);
++	ret = adreno_gpu_init(dev, pdev, adreno_gpu, config->info->funcs, 1);
+ 	if (ret)
+ 		goto fail;
+ 
+@@ -561,3 +540,26 @@ struct msm_gpu *a2xx_gpu_init(struct drm_device *dev)
+ 
+ 	return ERR_PTR(ret);
+ }
 +
- </database>
++const struct adreno_gpu_funcs a2xx_gpu_funcs = {
++	.base = {
++		.get_param = adreno_get_param,
++		.set_param = adreno_set_param,
++		.hw_init = a2xx_hw_init,
++		.pm_suspend = msm_gpu_pm_suspend,
++		.pm_resume = msm_gpu_pm_resume,
++		.recover = a2xx_recover,
++		.submit = a2xx_submit,
++		.active_ring = adreno_active_ring,
++		.irq = a2xx_irq,
++		.destroy = a2xx_destroy,
++#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
++		.show = adreno_show,
++#endif
++		.gpu_state_get = a2xx_gpu_state_get,
++		.gpu_state_put = adreno_gpu_state_put,
++		.create_vm = a2xx_create_vm,
++		.get_rptr = a2xx_get_rptr,
++	},
++	.init = a2xx_gpu_init,
++};
+diff --git a/drivers/gpu/drm/msm/adreno/a2xx_gpu.h b/drivers/gpu/drm/msm/adreno/a2xx_gpu.h
+index 53702f19990f3..162ef98951f5f 100644
+--- a/drivers/gpu/drm/msm/adreno/a2xx_gpu.h
++++ b/drivers/gpu/drm/msm/adreno/a2xx_gpu.h
+@@ -19,6 +19,8 @@ struct a2xx_gpu {
+ };
+ #define to_a2xx_gpu(x) container_of(x, struct a2xx_gpu, base)
+ 
++extern const struct adreno_gpu_funcs a2xx_gpu_funcs;
++
+ struct msm_mmu *a2xx_gpummu_new(struct device *dev, struct msm_gpu *gpu);
+ void a2xx_gpummu_params(struct msm_mmu *mmu, dma_addr_t *pt_base,
+ 		dma_addr_t *tran_error);
+diff --git a/drivers/gpu/drm/msm/adreno/a3xx_catalog.c b/drivers/gpu/drm/msm/adreno/a3xx_catalog.c
+index 1498e6532f62c..6ae8716fc08a8 100644
+--- a/drivers/gpu/drm/msm/adreno/a3xx_catalog.c
++++ b/drivers/gpu/drm/msm/adreno/a3xx_catalog.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include "adreno_gpu.h"
++#include "a3xx_gpu.h"
+ 
+ static const struct adreno_info a3xx_gpus[] = {
+ 	{
+@@ -18,7 +19,7 @@ static const struct adreno_info a3xx_gpus[] = {
+ 		},
+ 		.gmem  = SZ_128K,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init  = a3xx_gpu_init,
++		.funcs = &a3xx_gpu_funcs,
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x03000520),
+ 		.family = ADRENO_3XX,
+@@ -29,7 +30,7 @@ static const struct adreno_info a3xx_gpus[] = {
+ 		},
+ 		.gmem  = SZ_256K,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init  = a3xx_gpu_init,
++		.funcs = &a3xx_gpu_funcs,
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x03000600),
+ 		.family = ADRENO_3XX,
+@@ -40,7 +41,7 @@ static const struct adreno_info a3xx_gpus[] = {
+ 		},
+ 		.gmem  = SZ_128K,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init  = a3xx_gpu_init,
++		.funcs = &a3xx_gpu_funcs,
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x03000620),
+ 		.family = ADRENO_3XX,
+@@ -51,7 +52,7 @@ static const struct adreno_info a3xx_gpus[] = {
+ 		},
+ 		.gmem = SZ_128K,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init = a3xx_gpu_init,
++		.funcs = &a3xx_gpu_funcs,
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(
+ 			0x03020000,
+@@ -66,7 +67,7 @@ static const struct adreno_info a3xx_gpus[] = {
+ 		},
+ 		.gmem  = SZ_512K,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init  = a3xx_gpu_init,
++		.funcs = &a3xx_gpu_funcs,
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(
+ 			0x03030000,
+@@ -81,7 +82,7 @@ static const struct adreno_info a3xx_gpus[] = {
+ 		},
+ 		.gmem  = SZ_1M,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init  = a3xx_gpu_init,
++		.funcs = &a3xx_gpu_funcs,
+ 	}
+ };
+ DECLARE_ADRENO_GPULIST(a3xx);
+diff --git a/drivers/gpu/drm/msm/adreno/a3xx_gpu.c b/drivers/gpu/drm/msm/adreno/a3xx_gpu.c
+index a956cd79195e0..f22d33e99e815 100644
+--- a/drivers/gpu/drm/msm/adreno/a3xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a3xx_gpu.c
+@@ -508,29 +508,6 @@ static u32 a3xx_get_rptr(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
+ 	return ring->memptrs->rptr;
+ }
+ 
+-static const struct adreno_gpu_funcs funcs = {
+-	.base = {
+-		.get_param = adreno_get_param,
+-		.set_param = adreno_set_param,
+-		.hw_init = a3xx_hw_init,
+-		.pm_suspend = msm_gpu_pm_suspend,
+-		.pm_resume = msm_gpu_pm_resume,
+-		.recover = a3xx_recover,
+-		.submit = a3xx_submit,
+-		.active_ring = adreno_active_ring,
+-		.irq = a3xx_irq,
+-		.destroy = a3xx_destroy,
+-#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
+-		.show = adreno_show,
+-#endif
+-		.gpu_busy = a3xx_gpu_busy,
+-		.gpu_state_get = a3xx_gpu_state_get,
+-		.gpu_state_put = adreno_gpu_state_put,
+-		.create_vm = adreno_create_vm,
+-		.get_rptr = a3xx_get_rptr,
+-	},
+-};
+-
+ static const struct msm_gpu_perfcntr perfcntrs[] = {
+ 	{ REG_A3XX_SP_PERFCOUNTER6_SELECT, REG_A3XX_RBBM_PERFCTR_SP_6_LO,
+ 			SP_ALU_ACTIVE_CYCLES, "ALUACTIVE" },
+@@ -538,13 +515,14 @@ static const struct msm_gpu_perfcntr perfcntrs[] = {
+ 			SP_FS_FULL_ALU_INSTRUCTIONS, "ALUFULL" },
+ };
+ 
+-struct msm_gpu *a3xx_gpu_init(struct drm_device *dev)
++static struct msm_gpu *a3xx_gpu_init(struct drm_device *dev)
+ {
+ 	struct a3xx_gpu *a3xx_gpu = NULL;
+ 	struct adreno_gpu *adreno_gpu;
+ 	struct msm_gpu *gpu;
+ 	struct msm_drm_private *priv = dev->dev_private;
+ 	struct platform_device *pdev = priv->gpu_pdev;
++	struct adreno_platform_config *config = pdev->dev.platform_data;
+ 	struct icc_path *ocmem_icc_path;
+ 	struct icc_path *icc_path;
+ 	int ret;
+@@ -569,7 +547,7 @@ struct msm_gpu *a3xx_gpu_init(struct drm_device *dev)
+ 
+ 	adreno_gpu->registers = a3xx_registers;
+ 
+-	ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs, 1);
++	ret = adreno_gpu_init(dev, pdev, adreno_gpu, config->info->funcs, 1);
+ 	if (ret)
+ 		goto fail;
+ 
+@@ -613,3 +591,27 @@ struct msm_gpu *a3xx_gpu_init(struct drm_device *dev)
+ 
+ 	return ERR_PTR(ret);
+ }
++
++const struct adreno_gpu_funcs a3xx_gpu_funcs = {
++	.base = {
++		.get_param = adreno_get_param,
++		.set_param = adreno_set_param,
++		.hw_init = a3xx_hw_init,
++		.pm_suspend = msm_gpu_pm_suspend,
++		.pm_resume = msm_gpu_pm_resume,
++		.recover = a3xx_recover,
++		.submit = a3xx_submit,
++		.active_ring = adreno_active_ring,
++		.irq = a3xx_irq,
++		.destroy = a3xx_destroy,
++#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
++		.show = adreno_show,
++#endif
++		.gpu_busy = a3xx_gpu_busy,
++		.gpu_state_get = a3xx_gpu_state_get,
++		.gpu_state_put = adreno_gpu_state_put,
++		.create_vm = adreno_create_vm,
++		.get_rptr = a3xx_get_rptr,
++	},
++	.init = a3xx_gpu_init,
++};
+diff --git a/drivers/gpu/drm/msm/adreno/a3xx_gpu.h b/drivers/gpu/drm/msm/adreno/a3xx_gpu.h
+index c555fb13e0d7e..3d4ec9dbd918e 100644
+--- a/drivers/gpu/drm/msm/adreno/a3xx_gpu.h
++++ b/drivers/gpu/drm/msm/adreno/a3xx_gpu.h
+@@ -23,4 +23,6 @@ struct a3xx_gpu {
+ };
+ #define to_a3xx_gpu(x) container_of(x, struct a3xx_gpu, base)
+ 
++extern const struct adreno_gpu_funcs a3xx_gpu_funcs;
++
+ #endif /* __A3XX_GPU_H__ */
+diff --git a/drivers/gpu/drm/msm/adreno/a4xx_catalog.c b/drivers/gpu/drm/msm/adreno/a4xx_catalog.c
+index 09f9f228b75e0..9192586f7ef0a 100644
+--- a/drivers/gpu/drm/msm/adreno/a4xx_catalog.c
++++ b/drivers/gpu/drm/msm/adreno/a4xx_catalog.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include "adreno_gpu.h"
++#include "a4xx_gpu.h"
+ 
+ static const struct adreno_info a4xx_gpus[] = {
+ 	{
+@@ -19,7 +20,7 @@ static const struct adreno_info a4xx_gpus[] = {
+ 		},
+ 		.gmem  = SZ_256K,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init  = a4xx_gpu_init,
++		.funcs = &a4xx_gpu_funcs,
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x04020000),
+ 		.family = ADRENO_4XX,
+@@ -30,7 +31,7 @@ static const struct adreno_info a4xx_gpus[] = {
+ 		},
+ 		.gmem  = (SZ_1M + SZ_512K),
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init  = a4xx_gpu_init,
++		.funcs = &a4xx_gpu_funcs,
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x04030002),
+ 		.family = ADRENO_4XX,
+@@ -41,7 +42,7 @@ static const struct adreno_info a4xx_gpus[] = {
+ 		},
+ 		.gmem  = (SZ_1M + SZ_512K),
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init  = a4xx_gpu_init,
++		.funcs = &a4xx_gpu_funcs,
+ 	}
+ };
+ DECLARE_ADRENO_GPULIST(a4xx);
+diff --git a/drivers/gpu/drm/msm/adreno/a4xx_gpu.c b/drivers/gpu/drm/msm/adreno/a4xx_gpu.c
+index 83f6329accbac..db06c06067aeb 100644
+--- a/drivers/gpu/drm/msm/adreno/a4xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a4xx_gpu.c
+@@ -627,37 +627,14 @@ static u32 a4xx_get_rptr(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
+ 	return ring->memptrs->rptr;
+ }
+ 
+-static const struct adreno_gpu_funcs funcs = {
+-	.base = {
+-		.get_param = adreno_get_param,
+-		.set_param = adreno_set_param,
+-		.hw_init = a4xx_hw_init,
+-		.pm_suspend = a4xx_pm_suspend,
+-		.pm_resume = a4xx_pm_resume,
+-		.recover = a4xx_recover,
+-		.submit = a4xx_submit,
+-		.active_ring = adreno_active_ring,
+-		.irq = a4xx_irq,
+-		.destroy = a4xx_destroy,
+-#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
+-		.show = adreno_show,
+-#endif
+-		.gpu_busy = a4xx_gpu_busy,
+-		.gpu_state_get = a4xx_gpu_state_get,
+-		.gpu_state_put = adreno_gpu_state_put,
+-		.create_vm = adreno_create_vm,
+-		.get_rptr = a4xx_get_rptr,
+-	},
+-	.get_timestamp = a4xx_get_timestamp,
+-};
+-
+-struct msm_gpu *a4xx_gpu_init(struct drm_device *dev)
++static struct msm_gpu *a4xx_gpu_init(struct drm_device *dev)
+ {
+ 	struct a4xx_gpu *a4xx_gpu = NULL;
+ 	struct adreno_gpu *adreno_gpu;
+ 	struct msm_gpu *gpu;
+ 	struct msm_drm_private *priv = dev->dev_private;
+ 	struct platform_device *pdev = priv->gpu_pdev;
++	struct adreno_platform_config *config = pdev->dev.platform_data;
+ 	struct icc_path *ocmem_icc_path;
+ 	struct icc_path *icc_path;
+ 	int ret;
+@@ -680,7 +657,7 @@ struct msm_gpu *a4xx_gpu_init(struct drm_device *dev)
+ 	gpu->perfcntrs = NULL;
+ 	gpu->num_perfcntrs = 0;
+ 
+-	ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs, 1);
++	ret = adreno_gpu_init(dev, pdev, adreno_gpu, config->info->funcs, 1);
+ 	if (ret)
+ 		goto fail;
+ 
+@@ -726,3 +703,28 @@ struct msm_gpu *a4xx_gpu_init(struct drm_device *dev)
+ 
+ 	return ERR_PTR(ret);
+ }
++
++const struct adreno_gpu_funcs a4xx_gpu_funcs = {
++	.base = {
++		.get_param = adreno_get_param,
++		.set_param = adreno_set_param,
++		.hw_init = a4xx_hw_init,
++		.pm_suspend = a4xx_pm_suspend,
++		.pm_resume = a4xx_pm_resume,
++		.recover = a4xx_recover,
++		.submit = a4xx_submit,
++		.active_ring = adreno_active_ring,
++		.irq = a4xx_irq,
++		.destroy = a4xx_destroy,
++#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
++		.show = adreno_show,
++#endif
++		.gpu_busy = a4xx_gpu_busy,
++		.gpu_state_get = a4xx_gpu_state_get,
++		.gpu_state_put = adreno_gpu_state_put,
++		.create_vm = adreno_create_vm,
++		.get_rptr = a4xx_get_rptr,
++	},
++	.init = a4xx_gpu_init,
++	.get_timestamp = a4xx_get_timestamp,
++};
+diff --git a/drivers/gpu/drm/msm/adreno/a4xx_gpu.h b/drivers/gpu/drm/msm/adreno/a4xx_gpu.h
+index a01448cba2eaf..71b164439f62e 100644
+--- a/drivers/gpu/drm/msm/adreno/a4xx_gpu.h
++++ b/drivers/gpu/drm/msm/adreno/a4xx_gpu.h
+@@ -20,4 +20,6 @@ struct a4xx_gpu {
+ };
+ #define to_a4xx_gpu(x) container_of(x, struct a4xx_gpu, base)
+ 
++extern const struct adreno_gpu_funcs a4xx_gpu_funcs;
++
+ #endif /* __A4XX_GPU_H__ */
+diff --git a/drivers/gpu/drm/msm/adreno/a5xx_catalog.c b/drivers/gpu/drm/msm/adreno/a5xx_catalog.c
+index b48a636d82370..babd320f3b736 100644
+--- a/drivers/gpu/drm/msm/adreno/a5xx_catalog.c
++++ b/drivers/gpu/drm/msm/adreno/a5xx_catalog.c
+@@ -7,6 +7,7 @@
+  */
+ 
+ #include "adreno_gpu.h"
++#include "a5xx_gpu.h"
+ 
+ static const struct adreno_info a5xx_gpus[] = {
+ 	{
+@@ -21,7 +22,7 @@ static const struct adreno_info a5xx_gpus[] = {
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+ 		.quirks = ADRENO_QUIRK_TWO_PASS_USE_WFI |
+ 			  ADRENO_QUIRK_LMLOADKILL_DISABLE,
+-		.init = a5xx_gpu_init,
++		.funcs = &a5xx_gpu_funcs,
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x05000600),
+ 		.family = ADRENO_5XX,
+@@ -38,7 +39,7 @@ static const struct adreno_info a5xx_gpus[] = {
+ 		.inactive_period = 250,
+ 		.quirks = ADRENO_QUIRK_TWO_PASS_USE_WFI |
+ 			  ADRENO_QUIRK_LMLOADKILL_DISABLE,
+-		.init = a5xx_gpu_init,
++		.funcs = &a5xx_gpu_funcs,
+ 		.zapfw = "a506_zap.mdt",
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x05000800),
+@@ -55,7 +56,7 @@ static const struct adreno_info a5xx_gpus[] = {
+ 		 */
+ 		.inactive_period = 250,
+ 		.quirks = ADRENO_QUIRK_LMLOADKILL_DISABLE,
+-		.init = a5xx_gpu_init,
++		.funcs = &a5xx_gpu_funcs,
+ 		.zapfw = "a508_zap.mdt",
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x05000900),
+@@ -72,7 +73,7 @@ static const struct adreno_info a5xx_gpus[] = {
+ 		 */
+ 		.inactive_period = 250,
+ 		.quirks = ADRENO_QUIRK_LMLOADKILL_DISABLE,
+-		.init = a5xx_gpu_init,
++		.funcs = &a5xx_gpu_funcs,
+ 		/* Adreno 509 uses the same ZAP as 512 */
+ 		.zapfw = "a512_zap.mdt",
+ 	}, {
+@@ -89,7 +90,7 @@ static const struct adreno_info a5xx_gpus[] = {
+ 		 * the GDSC which appears to make it grumpy
+ 		 */
+ 		.inactive_period = 250,
+-		.init = a5xx_gpu_init,
++		.funcs = &a5xx_gpu_funcs,
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x05010200),
+ 		.family = ADRENO_5XX,
+@@ -105,7 +106,7 @@ static const struct adreno_info a5xx_gpus[] = {
+ 		 */
+ 		.inactive_period = 250,
+ 		.quirks = ADRENO_QUIRK_LMLOADKILL_DISABLE,
+-		.init = a5xx_gpu_init,
++		.funcs = &a5xx_gpu_funcs,
+ 		.zapfw = "a512_zap.mdt",
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(
+@@ -127,7 +128,7 @@ static const struct adreno_info a5xx_gpus[] = {
+ 		.inactive_period = 250,
+ 		.quirks = ADRENO_QUIRK_TWO_PASS_USE_WFI |
+ 			ADRENO_QUIRK_FAULT_DETECT_MASK,
+-		.init = a5xx_gpu_init,
++		.funcs = &a5xx_gpu_funcs,
+ 		.zapfw = "a530_zap.mdt",
+ 	}, {
+ 		.chip_ids = ADRENO_CHIP_IDS(0x05040001),
+@@ -145,7 +146,7 @@ static const struct adreno_info a5xx_gpus[] = {
+ 		 */
+ 		.inactive_period = 250,
+ 		.quirks = ADRENO_QUIRK_LMLOADKILL_DISABLE,
+-		.init = a5xx_gpu_init,
++		.funcs = &a5xx_gpu_funcs,
+ 		.zapfw = "a540_zap.mdt",
+ 	}
+ };
+diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+index 3d123f6e51ab2..eb410da8beda7 100644
+--- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.c
+@@ -1734,34 +1734,6 @@ static uint32_t a5xx_get_rptr(struct msm_gpu *gpu, struct msm_ringbuffer *ring)
+ 	return ring->memptrs->rptr = gpu_read(gpu, REG_A5XX_CP_RB_RPTR);
+ }
+ 
+-static const struct adreno_gpu_funcs funcs = {
+-	.base = {
+-		.get_param = adreno_get_param,
+-		.set_param = adreno_set_param,
+-		.hw_init = a5xx_hw_init,
+-		.ucode_load = a5xx_ucode_load,
+-		.pm_suspend = a5xx_pm_suspend,
+-		.pm_resume = a5xx_pm_resume,
+-		.recover = a5xx_recover,
+-		.submit = a5xx_submit,
+-		.active_ring = a5xx_active_ring,
+-		.irq = a5xx_irq,
+-		.destroy = a5xx_destroy,
+-#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
+-		.show = a5xx_show,
+-#endif
+-#if defined(CONFIG_DEBUG_FS)
+-		.debugfs_init = a5xx_debugfs_init,
+-#endif
+-		.gpu_busy = a5xx_gpu_busy,
+-		.gpu_state_get = a5xx_gpu_state_get,
+-		.gpu_state_put = a5xx_gpu_state_put,
+-		.create_vm = adreno_create_vm,
+-		.get_rptr = a5xx_get_rptr,
+-	},
+-	.get_timestamp = a5xx_get_timestamp,
+-};
+-
+ static void check_speed_bin(struct device *dev)
+ {
+ 	struct nvmem_cell *cell;
+@@ -1794,7 +1766,7 @@ static void check_speed_bin(struct device *dev)
+ 	devm_pm_opp_set_supported_hw(dev, &val, 1);
+ }
+ 
+-struct msm_gpu *a5xx_gpu_init(struct drm_device *dev)
++static struct msm_gpu *a5xx_gpu_init(struct drm_device *dev)
+ {
+ 	struct msm_drm_private *priv = dev->dev_private;
+ 	struct platform_device *pdev = priv->gpu_pdev;
+@@ -1824,7 +1796,7 @@ struct msm_gpu *a5xx_gpu_init(struct drm_device *dev)
+ 	if (config->info->revn == 510)
+ 		nr_rings = 1;
+ 
+-	ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs, nr_rings);
++	ret = adreno_gpu_init(dev, pdev, adreno_gpu, config->info->funcs, nr_rings);
+ 	if (ret) {
+ 		a5xx_destroy(&(a5xx_gpu->base.base));
+ 		return ERR_PTR(ret);
+@@ -1849,3 +1821,32 @@ struct msm_gpu *a5xx_gpu_init(struct drm_device *dev)
+ 
+ 	return gpu;
+ }
++
++const struct adreno_gpu_funcs a5xx_gpu_funcs = {
++	.base = {
++		.get_param = adreno_get_param,
++		.set_param = adreno_set_param,
++		.hw_init = a5xx_hw_init,
++		.ucode_load = a5xx_ucode_load,
++		.pm_suspend = a5xx_pm_suspend,
++		.pm_resume = a5xx_pm_resume,
++		.recover = a5xx_recover,
++		.submit = a5xx_submit,
++		.active_ring = a5xx_active_ring,
++		.irq = a5xx_irq,
++		.destroy = a5xx_destroy,
++#if defined(CONFIG_DEBUG_FS) || defined(CONFIG_DEV_COREDUMP)
++		.show = a5xx_show,
++#endif
++#if defined(CONFIG_DEBUG_FS)
++		.debugfs_init = a5xx_debugfs_init,
++#endif
++		.gpu_busy = a5xx_gpu_busy,
++		.gpu_state_get = a5xx_gpu_state_get,
++		.gpu_state_put = a5xx_gpu_state_put,
++		.create_vm = adreno_create_vm,
++		.get_rptr = a5xx_get_rptr,
++	},
++	.init = a5xx_gpu_init,
++	.get_timestamp = a5xx_get_timestamp,
++};
+diff --git a/drivers/gpu/drm/msm/adreno/a5xx_gpu.h b/drivers/gpu/drm/msm/adreno/a5xx_gpu.h
+index 9c0d701fe4b85..407bb950d3502 100644
+--- a/drivers/gpu/drm/msm/adreno/a5xx_gpu.h
++++ b/drivers/gpu/drm/msm/adreno/a5xx_gpu.h
+@@ -133,6 +133,7 @@ struct a5xx_preempt_record {
+  */
+ #define A5XX_PREEMPT_COUNTER_SIZE (16 * 4)
+ 
++extern const struct adreno_gpu_funcs a5xx_gpu_funcs;
+ 
+ int a5xx_power_init(struct msm_gpu *gpu);
+ void a5xx_gpmu_ucode_init(struct msm_gpu *gpu);
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
+index b4f9fa45e372f..b9c7f8746c59c 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_catalog.c
+@@ -681,7 +681,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.gmem = (SZ_128K + SZ_4K),
+ 		.quirks = ADRENO_QUIRK_4GB_VA,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gmuwrapper_funcs,
+ 		.zapfw = "a610_zap.mdt",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a612_hwcg,
+@@ -712,7 +712,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		},
+ 		.gmem = (SZ_128K + SZ_4K),
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gmuwrapper_funcs,
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a612_hwcg,
+ 			.protect = &a630_protect,
+@@ -730,7 +730,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.gmem = SZ_512K,
+ 		.quirks = ADRENO_QUIRK_4GB_VA,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.zapfw = "a615_zap.mdt",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a615_hwcg,
+@@ -761,7 +761,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			  ADRENO_QUIRK_4GB_VA,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.zapfw = "a615_zap.mbn",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a615_hwcg,
+@@ -788,7 +788,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			  ADRENO_QUIRK_4GB_VA,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.protect = &a630_protect,
+ 			.gmu_cgc_mode = 0x00000222,
+@@ -811,7 +811,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.gmem = SZ_512K,
+ 		.quirks = ADRENO_QUIRK_4GB_VA,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.zapfw = "a615_zap.mdt",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a615_hwcg,
+@@ -836,7 +836,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.gmem = SZ_512K,
+ 		.quirks = ADRENO_QUIRK_4GB_VA,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.zapfw = "a615_zap.mdt",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a615_hwcg,
+@@ -861,7 +861,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			  ADRENO_QUIRK_4GB_VA,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.zapfw = "a615_zap.mdt",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a615_hwcg,
+@@ -887,7 +887,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			  ADRENO_QUIRK_HAS_HW_APRIV,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.zapfw = "a620_zap.mbn",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a620_hwcg,
+@@ -910,7 +910,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			ADRENO_QUIRK_HAS_HW_APRIV,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a690_hwcg,
+ 			.protect = &a650_protect,
+@@ -947,7 +947,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			  ADRENO_QUIRK_4GB_VA,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.zapfw = "a630_zap.mdt",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a630_hwcg,
+@@ -967,7 +967,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			  ADRENO_QUIRK_4GB_VA,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.zapfw = "a640_zap.mdt",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a640_hwcg,
+@@ -991,7 +991,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			ADRENO_QUIRK_HAS_HW_APRIV,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.zapfw = "a650_zap.mdt",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a650_hwcg,
+@@ -1017,7 +1017,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			ADRENO_QUIRK_HAS_HW_APRIV,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.zapfw = "a660_zap.mdt",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a660_hwcg,
+@@ -1036,7 +1036,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			ADRENO_QUIRK_HAS_HW_APRIV,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a690_hwcg,
+ 			.protect = &a660_protect,
+@@ -1059,7 +1059,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			ADRENO_QUIRK_HAS_HW_APRIV,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.zapfw = "a660_zap.mbn",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a660_hwcg,
+@@ -1086,7 +1086,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			  ADRENO_QUIRK_4GB_VA,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.zapfw = "a640_zap.mdt",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a640_hwcg,
+@@ -1105,7 +1105,7 @@ static const struct adreno_info a6xx_gpus[] = {
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			ADRENO_QUIRK_HAS_HW_APRIV,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gpu_funcs,
+ 		.zapfw = "a690_zap.mdt",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a690_hwcg,
+@@ -1441,7 +1441,7 @@ static const struct adreno_info a7xx_gpus[] = {
+ 		.gmem = SZ_128K,
+ 		.inactive_period = DRM_MSM_INACTIVE_PERIOD,
+ 		.quirks = ADRENO_QUIRK_HAS_HW_APRIV,
+-		.init = a6xx_gpu_init,
++		.funcs = &a6xx_gmuwrapper_funcs,
+ 		.zapfw = "a702_zap.mbn",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a702_hwcg,
+@@ -1467,7 +1467,7 @@ static const struct adreno_info a7xx_gpus[] = {
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			  ADRENO_QUIRK_HAS_HW_APRIV |
+ 			  ADRENO_QUIRK_PREEMPTION,
+-		.init = a6xx_gpu_init,
++		.funcs = &a7xx_gpu_funcs,
+ 		.zapfw = "a730_zap.mdt",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a730_hwcg,
+@@ -1488,7 +1488,7 @@ static const struct adreno_info a7xx_gpus[] = {
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			  ADRENO_QUIRK_HAS_HW_APRIV |
+ 			  ADRENO_QUIRK_PREEMPTION,
+-		.init = a6xx_gpu_init,
++		.funcs = &a7xx_gpu_funcs,
+ 		.zapfw = "a740_zap.mdt",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a740_hwcg,
+@@ -1522,7 +1522,7 @@ static const struct adreno_info a7xx_gpus[] = {
+ 			  ADRENO_QUIRK_HAS_HW_APRIV |
+ 			  ADRENO_QUIRK_PREEMPTION |
+ 			  ADRENO_QUIRK_IFPC,
+-		.init = a6xx_gpu_init,
++		.funcs = &a7xx_gpu_funcs,
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a740_hwcg,
+ 			.protect = &a730_protect,
+@@ -1563,7 +1563,7 @@ static const struct adreno_info a7xx_gpus[] = {
+ 			  ADRENO_QUIRK_HAS_HW_APRIV |
+ 			  ADRENO_QUIRK_PREEMPTION |
+ 			  ADRENO_QUIRK_IFPC,
+-		.init = a6xx_gpu_init,
++		.funcs = &a7xx_gpu_funcs,
+ 		.zapfw = "gen70900_zap.mbn",
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.protect = &a730_protect,
+@@ -1596,7 +1596,7 @@ static const struct adreno_info a7xx_gpus[] = {
+ 		.quirks = ADRENO_QUIRK_HAS_CACHED_COHERENT |
+ 			  ADRENO_QUIRK_HAS_HW_APRIV |
+ 			  ADRENO_QUIRK_PREEMPTION,
+-		.init = a6xx_gpu_init,
++		.funcs = &a7xx_gpu_funcs,
+ 		.a6xx = &(const struct a6xx_info) {
+ 			.hwcg = a740_hwcg,
+ 			.protect = &a730_protect,
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+index 94543360c982a..6e335907e4fcb 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+@@ -2565,100 +2565,7 @@ static int a6xx_set_supported_hw(struct device *dev, const struct adreno_info *i
+ 	return 0;
+ }
+ 
+-static const struct adreno_gpu_funcs funcs = {
+-	.base = {
+-		.get_param = adreno_get_param,
+-		.set_param = adreno_set_param,
+-		.hw_init = a6xx_hw_init,
+-		.ucode_load = a6xx_ucode_load,
+-		.pm_suspend = a6xx_gmu_pm_suspend,
+-		.pm_resume = a6xx_gmu_pm_resume,
+-		.recover = a6xx_recover,
+-		.submit = a6xx_submit,
+-		.active_ring = a6xx_active_ring,
+-		.irq = a6xx_irq,
+-		.destroy = a6xx_destroy,
+-#if defined(CONFIG_DRM_MSM_GPU_STATE)
+-		.show = a6xx_show,
+-#endif
+-		.gpu_busy = a6xx_gpu_busy,
+-		.gpu_get_freq = a6xx_gmu_get_freq,
+-		.gpu_set_freq = a6xx_gpu_set_freq,
+-#if defined(CONFIG_DRM_MSM_GPU_STATE)
+-		.gpu_state_get = a6xx_gpu_state_get,
+-		.gpu_state_put = a6xx_gpu_state_put,
+-#endif
+-		.create_vm = a6xx_create_vm,
+-		.create_private_vm = a6xx_create_private_vm,
+-		.get_rptr = a6xx_get_rptr,
+-		.progress = a6xx_progress,
+-		.sysprof_setup = a6xx_gmu_sysprof_setup,
+-	},
+-	.get_timestamp = a6xx_gmu_get_timestamp,
+-};
+-
+-static const struct adreno_gpu_funcs funcs_gmuwrapper = {
+-	.base = {
+-		.get_param = adreno_get_param,
+-		.set_param = adreno_set_param,
+-		.hw_init = a6xx_hw_init,
+-		.ucode_load = a6xx_ucode_load,
+-		.pm_suspend = a6xx_pm_suspend,
+-		.pm_resume = a6xx_pm_resume,
+-		.recover = a6xx_recover,
+-		.submit = a6xx_submit,
+-		.active_ring = a6xx_active_ring,
+-		.irq = a6xx_irq,
+-		.destroy = a6xx_destroy,
+-#if defined(CONFIG_DRM_MSM_GPU_STATE)
+-		.show = a6xx_show,
+-#endif
+-		.gpu_busy = a6xx_gpu_busy,
+-#if defined(CONFIG_DRM_MSM_GPU_STATE)
+-		.gpu_state_get = a6xx_gpu_state_get,
+-		.gpu_state_put = a6xx_gpu_state_put,
+-#endif
+-		.create_vm = a6xx_create_vm,
+-		.create_private_vm = a6xx_create_private_vm,
+-		.get_rptr = a6xx_get_rptr,
+-		.progress = a6xx_progress,
+-	},
+-	.get_timestamp = a6xx_get_timestamp,
+-};
+-
+-static const struct adreno_gpu_funcs funcs_a7xx = {
+-	.base = {
+-		.get_param = adreno_get_param,
+-		.set_param = adreno_set_param,
+-		.hw_init = a6xx_hw_init,
+-		.ucode_load = a6xx_ucode_load,
+-		.pm_suspend = a6xx_gmu_pm_suspend,
+-		.pm_resume = a6xx_gmu_pm_resume,
+-		.recover = a6xx_recover,
+-		.submit = a7xx_submit,
+-		.active_ring = a6xx_active_ring,
+-		.irq = a6xx_irq,
+-		.destroy = a6xx_destroy,
+-#if defined(CONFIG_DRM_MSM_GPU_STATE)
+-		.show = a6xx_show,
+-#endif
+-		.gpu_busy = a6xx_gpu_busy,
+-		.gpu_get_freq = a6xx_gmu_get_freq,
+-		.gpu_set_freq = a6xx_gpu_set_freq,
+-#if defined(CONFIG_DRM_MSM_GPU_STATE)
+-		.gpu_state_get = a6xx_gpu_state_get,
+-		.gpu_state_put = a6xx_gpu_state_put,
+-#endif
+-		.create_vm = a6xx_create_vm,
+-		.create_private_vm = a6xx_create_private_vm,
+-		.get_rptr = a6xx_get_rptr,
+-		.progress = a6xx_progress,
+-		.sysprof_setup = a6xx_gmu_sysprof_setup,
+-	},
+-	.get_timestamp = a6xx_gmu_get_timestamp,
+-};
+-
+-struct msm_gpu *a6xx_gpu_init(struct drm_device *dev)
++static struct msm_gpu *a6xx_gpu_init(struct drm_device *dev)
+ {
+ 	struct msm_drm_private *priv = dev->dev_private;
+ 	struct platform_device *pdev = priv->gpu_pdev;
+@@ -2668,7 +2575,7 @@ struct msm_gpu *a6xx_gpu_init(struct drm_device *dev)
+ 	struct msm_gpu *gpu;
+ 	extern int enable_preemption;
+ 	bool is_a7xx;
+-	int ret;
++	int ret, nr_rings = 1;
+ 
+ 	a6xx_gpu = kzalloc(sizeof(*a6xx_gpu), GFP_KERNEL);
+ 	if (!a6xx_gpu)
+@@ -2708,14 +2615,9 @@ struct msm_gpu *a6xx_gpu_init(struct drm_device *dev)
+ 
+ 	if ((enable_preemption == 1) || (enable_preemption == -1 &&
+ 	    (config->info->quirks & ADRENO_QUIRK_PREEMPTION)))
+-		ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs_a7xx, 4);
+-	else if (is_a7xx)
+-		ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs_a7xx, 1);
+-	else if (adreno_has_gmu_wrapper(adreno_gpu) ||
+-		 of_device_is_compatible(node, "qcom,adreno-rgmu"))
+-		ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs_gmuwrapper, 1);
+-	else
+-		ret = adreno_gpu_init(dev, pdev, adreno_gpu, &funcs, 1);
++		nr_rings = 4;
++
++	ret = adreno_gpu_init(dev, pdev, adreno_gpu, config->info->funcs, nr_rings);
+ 	if (ret) {
+ 		a6xx_destroy(&(a6xx_gpu->base.base));
+ 		return ERR_PTR(ret);
+@@ -2761,3 +2663,97 @@ struct msm_gpu *a6xx_gpu_init(struct drm_device *dev)
+ 
+ 	return gpu;
+ }
++
++const struct adreno_gpu_funcs a6xx_gpu_funcs = {
++	.base = {
++		.get_param = adreno_get_param,
++		.set_param = adreno_set_param,
++		.hw_init = a6xx_hw_init,
++		.ucode_load = a6xx_ucode_load,
++		.pm_suspend = a6xx_gmu_pm_suspend,
++		.pm_resume = a6xx_gmu_pm_resume,
++		.recover = a6xx_recover,
++		.submit = a6xx_submit,
++		.active_ring = a6xx_active_ring,
++		.irq = a6xx_irq,
++		.destroy = a6xx_destroy,
++#if defined(CONFIG_DRM_MSM_GPU_STATE)
++		.show = a6xx_show,
++#endif
++		.gpu_busy = a6xx_gpu_busy,
++		.gpu_get_freq = a6xx_gmu_get_freq,
++		.gpu_set_freq = a6xx_gpu_set_freq,
++#if defined(CONFIG_DRM_MSM_GPU_STATE)
++		.gpu_state_get = a6xx_gpu_state_get,
++		.gpu_state_put = a6xx_gpu_state_put,
++#endif
++		.create_vm = a6xx_create_vm,
++		.create_private_vm = a6xx_create_private_vm,
++		.get_rptr = a6xx_get_rptr,
++		.progress = a6xx_progress,
++	},
++	.init = a6xx_gpu_init,
++	.get_timestamp = a6xx_gmu_get_timestamp,
++};
++
++const struct adreno_gpu_funcs a6xx_gmuwrapper_funcs = {
++	.base = {
++		.get_param = adreno_get_param,
++		.set_param = adreno_set_param,
++		.hw_init = a6xx_hw_init,
++		.ucode_load = a6xx_ucode_load,
++		.pm_suspend = a6xx_pm_suspend,
++		.pm_resume = a6xx_pm_resume,
++		.recover = a6xx_recover,
++		.submit = a6xx_submit,
++		.active_ring = a6xx_active_ring,
++		.irq = a6xx_irq,
++		.destroy = a6xx_destroy,
++#if defined(CONFIG_DRM_MSM_GPU_STATE)
++		.show = a6xx_show,
++#endif
++		.gpu_busy = a6xx_gpu_busy,
++#if defined(CONFIG_DRM_MSM_GPU_STATE)
++		.gpu_state_get = a6xx_gpu_state_get,
++		.gpu_state_put = a6xx_gpu_state_put,
++#endif
++		.create_vm = a6xx_create_vm,
++		.create_private_vm = a6xx_create_private_vm,
++		.get_rptr = a6xx_get_rptr,
++		.progress = a6xx_progress,
++	},
++	.init = a6xx_gpu_init,
++	.get_timestamp = a6xx_get_timestamp,
++};
++
++const struct adreno_gpu_funcs a7xx_gpu_funcs = {
++	.base = {
++		.get_param = adreno_get_param,
++		.set_param = adreno_set_param,
++		.hw_init = a6xx_hw_init,
++		.ucode_load = a6xx_ucode_load,
++		.pm_suspend = a6xx_gmu_pm_suspend,
++		.pm_resume = a6xx_gmu_pm_resume,
++		.recover = a6xx_recover,
++		.submit = a7xx_submit,
++		.active_ring = a6xx_active_ring,
++		.irq = a6xx_irq,
++		.destroy = a6xx_destroy,
++#if defined(CONFIG_DRM_MSM_GPU_STATE)
++		.show = a6xx_show,
++#endif
++		.gpu_busy = a6xx_gpu_busy,
++		.gpu_get_freq = a6xx_gmu_get_freq,
++		.gpu_set_freq = a6xx_gpu_set_freq,
++#if defined(CONFIG_DRM_MSM_GPU_STATE)
++		.gpu_state_get = a6xx_gpu_state_get,
++		.gpu_state_put = a6xx_gpu_state_put,
++#endif
++		.create_vm = a6xx_create_vm,
++		.create_private_vm = a6xx_create_private_vm,
++		.get_rptr = a6xx_get_rptr,
++		.progress = a6xx_progress,
++	},
++	.init = a6xx_gpu_init,
++	.get_timestamp = a6xx_gmu_get_timestamp,
++};
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.h b/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
+index 0b17d36c36a95..ef66e1eb91528 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.h
+@@ -216,6 +216,10 @@ struct a7xx_cp_smmu_info {
+ #define A6XX_PROTECT_RDONLY(_reg, _len) \
+ 	((((_len) & 0x3FFF) << 18) | ((_reg) & 0x3FFFF))
+ 
++extern const struct adreno_gpu_funcs a6xx_gpu_funcs;
++extern const struct adreno_gpu_funcs a6xx_gmuwrapper_funcs;
++extern const struct adreno_gpu_funcs a7xx_gpu_funcs;
++
+ static inline bool a6xx_has_gbif(struct adreno_gpu *gpu)
+ {
+ 	if(adreno_is_a630(gpu))
+diff --git a/drivers/gpu/drm/msm/adreno/adreno_device.c b/drivers/gpu/drm/msm/adreno/adreno_device.c
+index 5d598815de45a..362feab965706 100644
+--- a/drivers/gpu/drm/msm/adreno/adreno_device.c
++++ b/drivers/gpu/drm/msm/adreno/adreno_device.c
+@@ -235,7 +235,7 @@ static int adreno_bind(struct device *dev, struct device *master, void *data)
+ 	priv->has_cached_coherent =
+ 		!!(info->quirks & ADRENO_QUIRK_HAS_CACHED_COHERENT);
+ 
+-	gpu = info->init(drm);
++	gpu = info->funcs->init(drm);
+ 	if (IS_ERR(gpu)) {
+ 		dev_warn(drm->dev, "failed to load adreno gpu\n");
+ 		return PTR_ERR(gpu);
+diff --git a/drivers/gpu/drm/msm/adreno/adreno_gpu.h b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
+index 25ee6b277fe2d..4417c916822b5 100644
+--- a/drivers/gpu/drm/msm/adreno/adreno_gpu.h
++++ b/drivers/gpu/drm/msm/adreno/adreno_gpu.h
+@@ -71,8 +71,11 @@ enum adreno_family {
+ 	(((_c) >> 8)  & 0xff), \
+ 	((_c) & 0xff)
+ 
++struct adreno_gpu;
++
+ struct adreno_gpu_funcs {
+ 	struct msm_gpu_funcs base;
++	struct msm_gpu *(*init)(struct drm_device *dev);
+ 	int (*get_timestamp)(struct msm_gpu *gpu, uint64_t *value);
+ };
+ 
+@@ -101,7 +104,7 @@ struct adreno_info {
+ 	const char *fw[ADRENO_FW_MAX];
+ 	uint32_t gmem;
+ 	u64 quirks;
+-	struct msm_gpu *(*init)(struct drm_device *dev);
++	const struct adreno_gpu_funcs *funcs;
+ 	const char *zapfw;
+ 	u32 inactive_period;
+ 	union {
+@@ -683,12 +686,6 @@ OUT_PKT7(struct msm_ringbuffer *ring, uint8_t opcode, uint16_t cnt)
+ 	OUT_RING(ring, PKT7(opcode, cnt));
+ }
+ 
+-struct msm_gpu *a2xx_gpu_init(struct drm_device *dev);
+-struct msm_gpu *a3xx_gpu_init(struct drm_device *dev);
+-struct msm_gpu *a4xx_gpu_init(struct drm_device *dev);
+-struct msm_gpu *a5xx_gpu_init(struct drm_device *dev);
+-struct msm_gpu *a6xx_gpu_init(struct drm_device *dev);
+-
+ static inline uint32_t get_wptr(struct msm_ringbuffer *ring)
+ {
+ 	return (ring->cur - ring->start) % (MSM_GPU_RINGBUFFER_SZ >> 2);
 -- 
 2.53.0
 
