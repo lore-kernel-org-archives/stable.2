@@ -1,45 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456440;
-	b=ai029HMAkBqmrm/92ijLXSgEx0Y3zBgHK4EQsdgYn/MVnna+u8zp1hCWBXbCKdargYAi
-	 RnycnNf0BiD2f7xw1+fZ3mKLoZU3nzgJ5ojUOLoX022X0E8OZ83lz5v6P0XgFLe3gRhwt
-	 BIxOF0VMGzZ0LLZanBiqFCQvL8PmYFbb8wO0/uJ9SVLu8CYDotxnjnOcuag0u5yVZ/b8K
-	 t1ODHAz+LfEriLRcwMRLeLVrWSpYz1GngIzKkE+2mX/T6ntPteblx9C9VogZBYsIIYc2p
-	 f6shg2NybcvK2AWv1lKUNCI9pLCIJ3Nt6tGhOh3OnfzP7bgTrRGcrDKG37iJOWYId+Q==
+	t=1797456447;
+	b=ucqwxBmVxMlXtNFXs238QTnkRqw0uBlDn+jVJKFHV0SdFAJKhY9qivPIcauRGuBQOGe4
+	 6Mo+nP15M4B9Sj1rj03BIUlvLRSEyOuwKhCOSkq6QVq1oS+lmI1uYLJU74jCVHb6vR1lX
+	 aPcVZcALjGKwlLEGyG1swVn462uL2+MOG3RdjG0+6p8XY/iI5Ybt8es/mXdw9oarOKeaD
+	 5SKIHlO51Mdiu1ql0kFNCEZrQk66bp2JNalOlY/QP3/LJxkMvGjITVD+VR0hAY6Yd0udG
+	 2pjd+f5G99QfbDp2zjwQrUaE/5XKI567W20gfqGj09n3Ze0cGhfkKQQvZI8BxCWqpUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456440;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
-	 In-Reply-To;
-	bh=TfmkS/hIxCM1AU6GWcnJHlXhLzw/+G1ISH2uE7JC9m4=;
-	b=G1UQh6rIeQY0QNagCsAJfJwjcBFKb0SlItWuZk+slM+fqQaRH1hx3a+ouh6cjssjDZDI
-	 pgzpmpQmEulmyKRZVM5Ie1BZKUaNRul0RmoNsLhWmPv+XpJ/EuwHSwq1XBegfUrQiiVn2
-	 i2sCjT9kY/5KgwjE2uiSuZdlUH9/YjfWHcwsFLRx7SGOKs6Z5pHaO4ZVA9/D+EVxehc1O
-	 dPWGYeC2pQJfHpDxnH4aSAc/7OSiEbWpphO6yZikydxkkYx143WH5sLZtPOunhQWo5QDG
-	 6oXvxjlm2Lq64334o6pQ/Z7a2YT9c+U26MKu6lhFgWlZsmUiAuR6LYOC97wVAzM0CzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456447;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=J2lhviGpSyb7pOS5uJeyOw8q0af0626dmmITCVh2v5c=;
+	b=DRvQTMHYOuLF+IQA0RcKrU4aevUGK+VRiCaxALjpaFQBtptjkDly8+WgA1/dyJRc41QE
+	 0J1CMw1jL+LS4T+C7CgBXPbhHEttpLM9byOX5uiqyrzkD13fgYk/Jv/FZPmfpAFRAEjQ7
+	 FvULq9E1uds/LixYsJuYWs51Ynv1T1zuwiin+yWEyTabZm5kE64RKP86lZNpHqNIwfosQ
+	 zGp9g7o2wSTnQhhI/e/pWfy7s/5XBMVWKQoRdstK9e9DAke9+VJ6qtp49he8gJOKGrfMX
+	 EOiKh48/Liz2kQ5thpAt3VueQQBuOdPahSvrOo8zEo5RC2w5dNOXuQcOnUCdAfIomAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dja8Zx5N;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jvbUCWXW;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6484606A327;
-	Wed, 16 Dec 2026 21:27:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A20D606A33A
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:27:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A20D606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dja8Zx5N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25D171F00936;
-	Wed, 16 Dec 2026 21:27:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797456440;
-	bh=TfmkS/hIxCM1AU6GWcnJHlXhLzw/+G1ISH2uE7JC9m4=;
-	h=Date:From:Subject:Cc:To:References:In-Reply-To;
-	b=Dja8Zx5N8fCLH0rd4y00OOSMRVatZwNNooik7sylMVSNJH6RmVHi0DWiQFsEixR8Z
-	 h0UwmCAReT8TzibExRFYZR3pc5/8VgzRysI6N7EzHc/9BqU7t4DI1Bn67HBG6X97c1
-	 YeSua0PTnTJmql7vEgI60Di32yb3lIBNlKybTVgUvY1mKT/5PGMiYgG2JcIE2lXkn8
-	 PyvMvvtvuxQFV5wAmUyzot6icGH/Z7ji/gOYqjWfLLzQ5P7TKU0Se/06eNdOF7yvD5
-	 COGcszTCiosevbweqaZNzDBpKcMjhBVMhfZWDvo4oR46rKBz39r194uzNG9Hk+dgvn
-	 1jOoGjtfYBGTg==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jvbUCWXW
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso975545e9.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:27:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797456445; x=1798061245; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:in-reply-to
+         :message-id:subject:cc:to:from:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=J2lhviGpSyb7pOS5uJeyOw8q0af0626dmmITCVh2v5c=;
+        b=jvbUCWXW+cVduRxCN0oPTQFNmd1vWcwTWA5lFV5GuDw5C0gplu9XcqOqZuGhGLZNGT
+         yDfzPHZg8NIGn4Jh+RY1GVRVEdL3SpYN4MvuFTPrcFOjrIjCnmGDblXA8uLkUCvw5yM3
+         Uem6ZCn74aFAYw4lKqHj40qyGawdsOVUGKQiPphWibWNUWMzTgyQXpozOG1sbj6t4Jcj
+         VsuaXupwpJdUo0nDKOpoJMTmGzr2JOlOJeIBNlPkFFMy/56YKKYpi/eQn2+kFXt15ezI
+         uL1rFQvZ3AOqC1d+NZ68SBkysUHFnuel03szclDAUf0C3sjqMEtdU0bwRVxb+8BgeuYp
+         HwRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797456445; x=1798061245;
+        h=content-transfer-encoding:content-type:mime-version:in-reply-to
+         :message-id:subject:cc:to:from:date:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=J2lhviGpSyb7pOS5uJeyOw8q0af0626dmmITCVh2v5c=;
+        b=idW4VTG/V4D6nHYDfWAqeNlmMYLZyxqHeU9tHYPHW7PxytxgbqEZ1ik5JAdfUDMaE3
+         wcVbAKDEICTQeGSND3AePSqUc9YvVSi6/65cemXg+rMDiS+U3EZJejfA9fyf/EBwa/Vd
+         aq591+Mr+Fpj0RKsp9SQ2GRPdNlZapVnyqeDx+rfQ2M46eCdIwhqmu5Kk5L2Pxlqai4U
+         TiRrFRTJeG+d9WTKS8/j1tBoFd6uDlzwP8VvKzPj+LlmYb44d8y7t2DkRxMWeJRmada4
+         ftalEIsMsFF6gPm+UHuC+WATXpfsXUdTsBOm4MmvE8WBM9KVwqPeu86Snoy467YTk0Xp
+         yBuQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKoDrgZ8Mtzu9t7osn4VaAbawKvnNj9RxQTYSl2SeXtxZ50jN7MkYcgJc55WcGgSacJbcpAC8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8zAsRaX2tStHj8j2tUhXlf0KUocm913ALUWF4d55tmUro3F1E
+	d9OlBWvjqACj0mCb2OTqWbXHP9A27eQUp4QMFS6YVy9uRPBrQky9nVUDsjvLF5OV
+X-Gm-Gg: AZFdTZeGaxvUxjEP0bZgTh2qwJdfXiigBwTmX0HV8d4fsrjslMMcNfVXtqV9MrGTeJA
+	p3HqDX5dMdszDfCmL7UqvNiozyjFgmsJ5O2BP7Ylbe0fCOmi0td4Yy+jkPHEceNbiOBDRY/u0a6
+	ZuAIqq7I5vNsdXJuYBS0NcXRmEx7pMIpaPucUS5Mya5FqVMbzaTUd1Q9Mss3XV7eNUrFF42+qGJ
+	MaDIm2xpxk3jLH0KhLIup3r1uZAT1daTQ/31D1JJXm90FGMd3SuDka8HjR7aMLGwYjt5QTDb3nO
+	8bwI9HDbyn9uBDu953djLG97DQB6fpbQI+4cj+64MzKycLD+xa58KTzTlErADKL1nBNnFyv7bli
+	IBreCGQCSvmuyZvvqHR42Fy0BpEQ7aUnLEcqL2VQpu/tg+IFciUx41kHYOC2fUf6yA1ZMKcuZB/
+	+px5W9jwUfUNXM0qN8S+ebtu3HayJns+JU+WIgPryP0MXm0HIdrHgzGx9PeK5K8d4zz2BVJHUYK
+	jgpeS6bFgbnDUtR6gUkR8k3nWXke1PRq+PGCAlnUTOKBwYSlDPP5cqa3UiSiuZrI5H6bgS2wW8z
+	SEgPydlClri1m2hVvyaz76wPh9iYyoD7/g2Fdr5gzXsi3Ygg129BbGey6SIvp3k=
+X-Received: by 2002:a05:600c:c166:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bd936b5204mr71988265e9.7.1797456444689;
+        Wed, 16 Dec 2026 13:27:24 -0800 (PST)
+Received: from foxbook (bfj121.neoplus.adsl.tpnet.pl. [83.28.47.121])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8970ee8bsm180008305e9.1.2026.12.16.13.27.23
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Wed, 16 Dec 2026 13:27:23 -0800 (PST)
+Date: Wed, 16 Dec 2026 22:27:32 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: sashal@kernel.org, stable@vger.kernel.org
+Cc: gregkh@linuxfoundation.org, mathias.nyman@linux.intel.com,
+ oneukum@suse.com
+Subject: Re: [PATCH 6.18.y 1/8] xhci: use BIT macro
+Message-ID: <20261216222732.642c5a68.michal.pecio@gmail.com>
+In-Reply-To: <20261216004342.1174380-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -48,58 +94,33 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 22:27:14 +0100
-Message-Id: <DNMH4MMTL3GP.3I8DRY2DIWP24@kernel.org>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH] rust: device: fix `dead_code` expectation for
- `parent()`
-Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
- <rafael@kernel.org>, "Johan Hovold" <johan@kernel.org>,
- <driver-core@lists.linux.dev>, "Michal Wilczynski"
- <m.wilczynski@samsung.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
- <ukleinek@kernel.org>, "Zhi Wang" <zhiw@nvidia.com>, "Jason Gunthorpe"
- <jgg@nvidia.com>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
- <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
- Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
- "Trevor Gross" <tmgross@umich.edu>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <patches@lists.linux.dev>,
- <stable@vger.kernel.org>
-To: "Miguel Ojeda" <ojeda@kernel.org>
-References: <20261216175714.22857-1-ojeda@kernel.org>
-In-Reply-To: <20261216175714.22857-1-ojeda@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Wed Dec 16, 2026 at 6:57 PM CET, Miguel Ojeda wrote:
-> The alternative is a plain `allow`, but I think Danilo wanted to catch
-> new users of this.
+> From: Oliver Neukum <oneukum@suse.com>
+> 
+> [ Upstream commit abe93f27cdd7838007703ff02d0c5f7fc0e5d7f6 ]
+> 
+> We have the macro. Use it.
+> 
+> Signed-off-by: Oliver Neukum <oneukum@suse.com>
+> Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+> Link: https://patch.msgid.link/20260402131342.2628648-2-mathias.nyman@linux.intel.com
+> Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+> Stable-dep-of: 3a8ea89f0189 ("xhci: fix NULL pointer dereference of rhub_port in xhci_urb_enqueue()")
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-Yeah, there should usually be an explicit generically typed relationship wh=
-en
-bus or class code needs.
+How does this meet stable rules?
 
-For instance, as currently implemented, PWM should use AsBusDevice. But
-eventually PWM should be converted to accept lifetime annotated device reso=
-urce
-types.
+And the rest of this series is the EP_DROP_PENDING stuff with
+(partial) bugfixes to it, which has just received yet another
+regression report last week.
 
-With this - and when a class exposes its device type separately from its
-registration type (like FWCTL) - we only need to compare the device passed =
-into
-the registration as a lifetime token with the parent of the registered clas=
-s.
+And I learned about the whole deal due to to an email about one
+further patch (for a bug in this exact commit) queued for 6.18.
 
-So for FWCTL (and other classes) I think we should introduce
+I think that's a bit excessive.
 
-	fn is_child_of(&self, parent: &Device) -> bool
-
-instead.
-
-I think PWM can be whitelisted for now, but the subsystem should be convert=
-ed as
-mentioned above.
+Regards,
+Michal
