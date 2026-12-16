@@ -1,58 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433240;
-	b=j7CtXbWYdlUclQpNLZjOh6lnM03JhajH3NcC/ygnRMqim+AlF2lqQ65EIrOhYjMavvXU
-	 2h7h/bSzQm6IX1ffFchq0nbROi/Ho0Br9kquKvJimEX4SEHpj1RcQNhu5VU4m/qZwXN9d
-	 NtaYdJBpUDKVqwSlChYMaj9h9QB36TmsRKt9uzgFNdMRVqu9OA622xIaJHwtrUcVGflJ+
-	 efNR6+XtMTPttG78iaxqKYzCydNs7NWMenEniLbOp9Yd0xITG0KDJ3SWErjV+m5Fm2rAM
-	 bB3XHuGKxLmlrTfiR36E140430kDe4QqdmdY16oTVwBUaZXuCoAiuiBySdjIkeZ0vtw==
+	t=1797433243;
+	b=bGbgyKJnTm3Xgsl1k/TIefWBXYY5n0l15ZzK9YDok1qQPf2nSHBOm9t+sDcUmnPkHpGz
+	 UOTFVkTZircRnnePGM4QWqoTqePA3VuDdEFW1VHrUJym+poh/b16OSejK/+VqYkaX/tnI
+	 Tfdz/yWekatEP8IuhEHv4WZq2V9QAj0+lfksmKKXQWlfJCuWE7KBSXmHuSfmtZ8AcfZ5t
+	 McuBsnK3TzhlfVUu3N92IOX+q8rMXj1iIfa1mbwUJkYz/nY0LHyILEMUmuYcIdM/oIq2N
+	 X8+6mIBBYoAXhtl99E+HlHde5/fxUJpnXnuF3j/z7Ht5VVb4/OIlvvcQuWZTvgvJxZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433240;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UQIK6FXjRGnGEsAmx+DfkcVtqRNxsuHYLTL+TWOmheM=;
-	b=szctFD6TIPYj778ZHjxv7dnoUHuHq6f6uubJ+Jkxc4QNnP3SM2f3gBHQmO5kO0JB5Q6R
-	 VTH+ibHk699Q2UlGxzLWBCq40ey5l2/B0mGiP4BzVsoPvoQ3S9B90faL6FXq0KNHdv1vi
-	 sGUtG2gnmGL+9uIlNrj+WvwjzeNgNLI29p6YFZakz6WADy9Zl25tLkNmSFbXcqZTazkaR
-	 90m86KXC4Cw5QgWfqr9sMZKt3QUO6pST5jDlmqeMbnlaXjOl8uWJhbVd0N07X0ZvTfoDH
-	 uJm2TRedrJN46bnAPArpxoEc6vOv68YPNNo2n7MO9Onm3DdIYXgSm6vMv+xn6EB+USQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433243;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=V6eYLVvNuVK1BJaJkJhd5w/tuQE4ZX3fmjp15QHr9g0=;
+	b=fZ0EBLuuhh1yMqrx9VG1rGWHbJ2g4EaYvYS+e0wY8pHGd6hIwyCev01Q+1svUs4l9cWO
+	 jwjOs5deY3qhMpFcZZIRnlpII2sgD8OxmOu8mtuvqSnA2zwzg2ZdmAqPPkvoKVMtg7SJ2
+	 ghXJwrx4mzVovYKeb3/qKwSL1UX4nLNeBAlKYLjOXKyvEgt67rwxoZXoLo6aHdoFeAG6F
+	 0Gmfn/DOvaoIiqxtVV84tzG1kybQU07NEX9ayU4DhDBGhFNeVIh+QA6GfO0QFUx89tUhP
+	 zNUcjpxhRGe14XU1f9rWCWaUrZxRd/aNeJ5WOIJzll+g9AfZ37jLcfp846ZNdid+BVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sCfMORny;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=pRU+TX3s;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=07H4Pz1Y;
+	arc=none smtp.remote-ip=103.168.172.148
+Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D669606A31D;
-	Wed, 16 Dec 2026 15:00:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6CB5606A324
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:00:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6CB5606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=sCfMORny
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1BD81F01562;
-	Wed, 16 Dec 2026 15:00:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433240;
-	bh=UQIK6FXjRGnGEsAmx+DfkcVtqRNxsuHYLTL+TWOmheM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=sCfMORnyfjQNrqnSL5FZJUZFC9BkekoE3ZTCUQzxD0lpWKjK+2lBHQE6jZrbv2a2A
-	 aRVfw2zx/+gaX/VRSkeP3WFF263DW2flK0G566ZICDhEWmpJ0EGtJvArHwXNCFuei2
-	 z95G3sy2nvMzbx0dz23/RNxxwYWvIqO+YtGqA3TI=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Sungwoo Kim <iam@sung-woo.kim>,
-	Takashi Iwai <tiwai@suse.de>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0134/1124] ALSA: hda/realtek: Fix incorrect fixup definitions in alc269
-Date: Wed, 16 Dec 2026 15:37:55 +0100
-Message-ID: <20261216145345.951205181@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=pRU+TX3s;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=07H4Pz1Y
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 0307BEC021C
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:00:41 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 10:00:42 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797433235;
+	 x=1797519635; bh=V6eYLVvNuVK1BJaJkJhd5w/tuQE4ZX3fmjp15QHr9g0=; b=
+	pRU+TX3sm2KMi+WKf9gGcZPn/hKIFHsc3heTHZOg2AJGseymRmz2rAlYOKvSY1bA
+	Xxkfbk4xbJ9PVRXDrFq2Yh82auZk1j0WyyghkRpmOlMTP74ZVrDwSqaeo0/k7CYd
+	fEDS5IBfdsnDo+MQFZD2PQUBh2P4AHre2jbq5iRt41iVh8UbqFrDSmXhfCPiI//S
+	VJtQfWGpztvdrEB6iBGHYwM9VjMdhdWAYMfaqai5DVev2ptItAJk6hVdAwp7CpHu
+	VF7ZRZK1Z3KQ/5RgPAnffPJ8UVtDTjcH7MHwPR5Sybs8vcbKwaJNPrgZHOATUYEJ
+	JIYLIYGIcg/tkLdduxYglg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797433235; x=
+	1797519635; bh=V6eYLVvNuVK1BJaJkJhd5w/tuQE4ZX3fmjp15QHr9g0=; b=0
+	7H4Pz1YOTwQc5bjKJ8WqCl5iG/Y+ExUyRmp7ss4guQJsOXyPewbcB6k/3TK1hNJk
+	HmYhvP9MVZxF5r0TnuQM3EQPR7WSPVP4f+7ctIY/nCGxHygPod3ASXLh9WlLbabp
+	DE95Kef5gHKhBZ1/B8EMhnKGs2mgT+csMt98yDEZr80dk34O8nrLGvtpwm2pS3N0
+	xmGGUzASVkPOuYNyn0j/bCdleSbUVcc+q8V84MEA7Cg4rWuOjgVtlt0O3BY0idhu
+	uegfoE3csU032gIbnha4wOzzVvhA79BLkJWzA+csU0OtaSItO28M5jUu/3kVvXMv
+	eQO02xH9rJYNLbLAGmGag==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797433235; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+; rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:EipnTixHH0DdsYrbJDFRYc2b32fLlHfS2LSVxtMn1kQFxRL
+	biCDj2SMSCCWBtnFzUYBKxSnv9FAWqHGDqMxL26WnFRJQwfQgyQ1tWPHUPp8lo7F
+	Usa6xt/KkRRn5ep1/DhBMcuVUsxG25ICio2Ogmv5bTqgWIgrtxFiC2Dz1cJuLjdJ
+	tfzt7aOjqVzHxM4lSyDRXrl9LPY6EgOVZkTxIBF1SI0h+fDw90uiqBwDkQ8TVACg
+	owNoXUrOM+KEiNTdWx84x7UlJP+15HjI5ohE6e8051UDtPJN/9MfEzs7gS9yzOP2
+	7ETrpjpJVyF3+6j3Z+nyec5ypyxsTXjQ4Ont25w==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:l7GznrKZB9PFitEnjR07kB6DBtHO/6Ltwz6WG3MSZrM=:DpION5mOXSSdQMLtbGFrkAwLHz9Jqtiytt1Itup3G6Y=;
+X-ME-Sender: <xms:jacia0vdVv22Ec5rAW8PPp1a0XVe__sNKKTkLh5RR5gQ6AGfloTIDQ>
+    <xme:jacia8RugM9QfqE4JbSMlVVLw1kJakKTFxSpTtfoGtlqmOhvArxLXNLCVB9Qe50Sl
+    BckVIwO94Xc6vYi5xctsFpRpfvROR4JWJWPIxjEOlLQE4Gsi2rIWvi8>
+X-ME-Proxy-Cause: dmFkZTGP6vN7qeiU0VmdEZnoEmiZJ1Vv7boBkznFXjm8hQp/R4EAf21xiTaX5ItZXFgYS8
+    SxDqT5WxcFt+2MjD4SUGuyJVAYmq4E0aEoRY3jZE22Yk4SDU5Avxu0jA46O4T7Yfo9WYoN
+    F2jihscebfkI+CeCxHWpeoVHAUTBVhwiAZKWWEgCk9vRedboEMNbT+OO2efV52BZo1WH1D
+    CuXeGi1j2kqHGOyt2ZP/0b8kwRK/lkv/8f6ZnN0EqheBELM9HgApQb+i4SvxjQdYWbQ1WG
+    p3gp82TE4Jx2+GxWbyVyWqM72IVrFTxYJiNsepm/axIZ+ywLzQdLnVr4zHPJ+AFqIvZYhe
+    OfocUwWlS94wx5OcrwdLZ7Dd4mDSgNrdHg7tilfz+2HDgM0+gNuBBz3vqlmjNvqc3AQlis
+    wISbzJSrtFKvL6Qs+VVpq+nIt9poR5GzoZFyjQbG+nvrNLqJ8G/NXhYEgMLvG2fWsmycjZ
+    v+uK3Ef55nwLB8kJ3+jBYkSZK7MzORLkfl2sN68qEdz1teQVUrhwJZfW3H9giB2lIG3hSn
+    rm22M6aHKuEbNRcmaw+G9cLC1/REHkP28VngoGw+OTGeUAQDRuBvEu7cSCP/eVLkaGJDpi
+    Bw9iEzoOsSZy1ybzxGD4G3/JHrohheKFeUCA8Z05elhJeI5eC7Vq1/LiaL/g
+X-ME-Proxy: <xmx:j6cia9mVWy6bzR1yu1hsBtwuvi9HEvIeDzBrAvwri219yprVLmfbFA>
+    <xmx:j6cia4YCyvUHuRsIqG4L6YvNmB3fv1ZuEdhU6xyADjYoL7MG9DwKjg>
+    <xmx:j6cia38KS4__Wu3cAOYSSZpqZSCMsCs-FKitxx3vDjoo5X3CcRgy6Q>
+    <xmx:j6ciawESVn4Vv1EYB3cpflhH6f3UJLQ4kM-g0WX86JDB7gUc2pr7YQ>
+    <xmx:k6cia0F7GAbnsdmJPNo7DrTmrcqPoyX3SnlL4Im17bbW9vtgvMNsRILD>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 78A7732A009C; Wed, 16 Dec 2026 10:00:29 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,64 +114,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AHaruv5fOK0o
+Date: Wed, 16 Dec 2026 16:00:09 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Bartosz Golaszewski" <brgl@kernel.org>
+Cc: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
+ "Linus Walleij" <linusw@kernel.org>, "Chen-Yu Tsai" <wenst@chromium.org>,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "James Clark" <jjc@jclark.com>,
+ "Will Deacon" <will@kernel.org>,
+ "Thorsten Leemhuis" <regressions@leemhuis.info>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ "open list:GPIO SUBSYSTEM" <linux-gpio@vger.kernel.org>,
+ stable@vger.kernel.org
+Message-Id: <cd2f519d-ad9b-4a50-8ac9-f8aefe384f9f@app.fastmail.com>
+In-Reply-To: 
+ <abb3foljdga6bdhhicsixgp6jj5mh2s5dytuprjgs76whimlgj@aazyg6weu7xw>
+References: 
+ <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
+ <35af0b6f-1c9e-4907-bc2f-717e44525490@app.fastmail.com>
+ <abb3foljdga6bdhhicsixgp6jj5mh2s5dytuprjgs76whimlgj@aazyg6weu7xw>
+Subject: Re: [PATCH] gpio: shared-proxy: make the module built-in if building the
+ onboard USB hub
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+On Wed, Dec 16, 2026, at 15:37, Bartosz Golaszewski wrote:
+> On Fri, Dec 11, 2026 at 02:34:28PM +0100, Arnd Bergmann wrote:
+>> On Fri, Dec 11, 2026, at 14:17, Bartosz Golaszewski wrote:
 
-------------------
+>>  config GPIO_SHARED_PROXY
+>> -	tristate "Proxy driver for non-exclusive GPIOs"
+>> +	tristate "Proxy driver for non-exclusive GPIOs" if !USB_ONBOARD_DEV
+>> +	default y if USB_ONBOARD_DEV=y
+>>  	default m
+>>  	depends on GPIO_SHARED || COMPILE_TEST
+>>  	select AUXILIARY_BUS
+>> 
+>>      Arnd
+>
+> Yes, this looks better. Do you want to send a patch since this is your
+> idea?
 
-From: Sungwoo Kim <iam@sung-woo.kim>
+I'd prefer if you can take care of it. You can add
+'Suggested-by: Arnd Bergmann <arnd@arndb.de>'.
 
-[ Upstream commit e93088bd28c79c86290ea1c6e8460cf67aa09001 ]
+If that makes it into 7.5, you can also send a revert of the
+revert of your original patch to soc@lists.linux.dev.
 
-Fix two incorrect fixup definitions in alc269_fixups[].
-
-The pin configuration table is missing a zero-initialized terminating
-entry, which can cause the pin fixup handler to read beyond the end
-of the array.
-
-Additionally, ALC236_FIXUP_DELL_DUAL_CODECS incorrectly specifies
-HDA_FIXUP_PINS instead of HDA_FIXUP_FUNC while providing a function
-pointer in v.func. This causes the fixup handler to interpret the
-function pointer as a pin configuration table.
-
-Add the missing terminating entry and correct the fixup type.
-
-Fixes: 35fdc6e1c160 ("ALSA: hda/realtek: Add subwoofer quirk for Acer Predator G9-593")
-Fixes: a4517c4f3423 ("ALSA: hda/realtek: Apply dual codec fixup for Dell Latitude laptops")
-Signed-off-by: Sungwoo Kim <iam@sung-woo.kim>
-Link: https://patch.msgid.link/20261208222448.2933219-1-iam@sung-woo.kim
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- sound/hda/codecs/realtek/alc269.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/sound/hda/codecs/realtek/alc269.c b/sound/hda/codecs/realtek/alc269.c
-index dccd6761b12a5..7bb33c90ba4c3 100644
---- a/sound/hda/codecs/realtek/alc269.c
-+++ b/sound/hda/codecs/realtek/alc269.c
-@@ -5892,7 +5892,8 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.type = HDA_FIXUP_PINS,
- 		.v.pins = (const struct hda_pintbl[]) {
- 			{ 0x17, 0x90170151 }, /* use as internal speaker (LFE) */
--			{ 0x1b, 0x90170152 } /* use as internal speaker (back) */
-+			{ 0x1b, 0x90170152 }, /* use as internal speaker (back) */
-+			{ }
- 		}
- 	},
- 	[ALC299_FIXUP_PREDATOR_SPK] = {
-@@ -6893,7 +6894,7 @@ static const struct hda_fixup alc269_fixups[] = {
- 		.chain_id = ALC269_FIXUP_DELL4_MIC_NO_PRESENCE,
- 	},
- 	[ALC236_FIXUP_DELL_DUAL_CODECS] = {
--		.type = HDA_FIXUP_PINS,
-+		.type = HDA_FIXUP_FUNC,
- 		.v.func = alc1220_fixup_gb_dual_codecs,
- 		.chained = true,
- 		.chain_id = ALC255_FIXUP_DELL1_MIC_NO_PRESENCE,
--- 
-2.53.0
-
-
-
+     Arnd
