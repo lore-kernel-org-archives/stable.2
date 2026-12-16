@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420698;
-	b=mA+c1yPE+ylaUpbOLzLyxyrMc1XDTVHWBiAFSgpnp3QHfJEx9kj5Ij82Wd1MmQJqzaru
-	 wRWQmrZyOU9a7+B5/GgugyDGGVlVi6U3X4yc+/iKqPyVBkvtsTCc8yMr2QiKqi2Iky04L
-	 AXVOWYM2Tp6Bvcq5mvHbh34SilNCtC1W6K+Y1jmatwYq0altYOzmHxotYxoPOMsKXKQCh
-	 0jalaLzB04Fce85KR7B3P1IPJzKNbDu6gfByTxYES+x803mb84qsbOPCzjP/l8Re5cDit
-	 v9kQIysSAic+iApxDGyfdFcfMoCt8h1NMBlijuM2eg8daxTttLFll5K0csoaFSNeNjQ==
+	t=1797420701;
+	b=iIGQIvGegx/rnNaE1Y2Y3VPgmQDlJMkq4VNf6icL/x5Y9Si40CUF6uL+lIBg87iMNFQy
+	 68nuUdPwnwt4WM60x6hML56oVZWw3PtUs0kutMuJ6jO1QJipcEN1+rNhovYDRZW1zUdWD
+	 NKMRCwY6CrcsSTEn2zoedV+fNU9e6+3tyFH2rGaSSU4wwKk7dnl3Ov6NAKMbjRMKRq73/
+	 Y4uX0mnXH4otXXrPcEB8mn7AKit26uJAybH0FGm+ojsUA13ndfIwq5TJrZPmZ0cTe3Cz/
+	 U4HiYmlzIPyK+eD7dhCqprpMPNlxTBBVuSw8slLoZ25P8vdhZvY/xUFRpQFaDQl/Tjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420698;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420701;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jgkTepVp8Eh7Sn7BhlKsrKdc4u2x3ZCdHoTXZCDG52g=;
-	b=toVcXAhMHBh9+9CHqwrZtadtFXcVslOLlPIz37xlJZ6tfuv6NZfykcTAwk58g8WIXyxv
-	 jPZc9xmgIrHcw9Wj26BSDfrVk4xFbKd61mOJWDbXm1YbFOFjKiwP17NpTXa00J353Z8uH
-	 1lVJGsCV+xPtJF/6MseWZsEK6wd4RCcDnjCz3h/inWsNeYfa8oOR/6jXR7qXsNZfZaFco
-	 kkag/fKoW4w1Om+ALzkl/hgdpmc2F1LPVTzU1naWyUUr7+mrXiYbAsvqsUmUTwBi47Jfn
-	 Wa7Piz0J/LWzZ1FYytyPzyR6c+FPPO/HDzLFLps+oN0jhmJYY2VNEZHN1QFLRJ1/GwA==
+	bh=D2gv6dz4xr9bDhx2tpb+Xp0kXwOpOscnYEWT3r4iSTI=;
+	b=VWxzms3m/h2jG4kRvN2/y0aQL0hi8bFzFmVxPXCdzHk+HA9Jgy/9GhONiOyUvu3eChHC
+	 l0ZemFIjldH2p8AaqIOaIR0OAyNWv5ZLRXiD+2FCgTqfwqoWgPoYsikjEeNksUROeXeWn
+	 dqdZH3Df1d/F/D84IWp6Sx92SzqsEhs737v9/hNQsFKrShdpGzK6Hzmsc0K3hrjlFS/Lp
+	 i4XkTw9AlzoRghFU2B13K5mhrkI4GUKMOeb88bqA2HzjjXdYdsI2ut/jsGd9KBe33CLM0
+	 mC+nyZzRO8peZcXWsrhXH+RqLNVi4vOzFyqTr9hT3SloQsg6GXn+PTrcM16T2Jc8qYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XpP2Y4w2;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fgm5ukMU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33437606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:31:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06D39606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:31:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XpP2Y4w2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 875241F01565;
-	Wed, 16 Dec 2026 11:31:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Fgm5ukMU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57BB71F00936;
+	Wed, 16 Dec 2026 11:31:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420698;
-	bh=jgkTepVp8Eh7Sn7BhlKsrKdc4u2x3ZCdHoTXZCDG52g=;
+	s=korg; t=1797420700;
+	bh=D2gv6dz4xr9bDhx2tpb+Xp0kXwOpOscnYEWT3r4iSTI=;
 	h=Subject:To:Cc:From:Date;
-	b=XpP2Y4w2oCOXwcsHHz3uoLcHC4ElCgeLXyXauA+JjA/Hy6B+rsA6Vy0uSE0EI5wFr
-	 StWwNO7aOC6DA+zBVKSqCU5rBskyBqnE2B7kRRlCqLwW61nLpUbRCcNNZy8yibNDK8
-	 6ewRmjllbpDpPlo/RLdLUsHaMw4mgbRHDdi/Bq94=
-Subject: FAILED: patch "[PATCH] perf/core: Cancel hrtimer on perf_pmu_unregister()" failed to apply to 6.1-stable tree
+	b=Fgm5ukMU6kAXudIYVrxHaXdjaWq5rD3eOmNUky1tym41O/nn+OGKZNgf3pXfd2I6t
+	 35dagfjc/P9THawRZQstGjETNTkKHu4RvevEqobrlaKZ+qcycp65C9Fkxd1t427K1N
+	 VA0/4GaJVpP3AG9BhTSDifkzEt16fx7qsDCne/MU=
+Subject: FAILED: patch "[PATCH] perf/core: Cancel hrtimer on perf_pmu_unregister()" failed to apply to 6.6-stable tree
 To: peterz@infradead.org,mingo@kernel.org,stable@vger.kernel.org,xuhx@hust.edu.cn
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 16 Dec 2026 10:53:30 +0100
-Message-ID: <2026121630-skewer-apple-5207@gregkh>
+Message-ID: <2026121630-trance-unpopular-531b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 35fbc5a85891b2550425c7365ee3e011b505760b
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121630-skewer-apple-5207@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121630-trance-unpopular-531b@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
