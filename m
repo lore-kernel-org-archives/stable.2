@@ -1,85 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797433155;
-	b=bMW9DNoyMF6GQ+hwogvQiB/8tOQCDAnerP2uLIcWhCmvM1G4qokolOdOQu3Qc5UvfRJG
-	 Et5gOjlploH/DENHX9HHzutbBmCuK8qlBSuxbRwjwZGqFbWRi+AcAZ49KB+j0OdT+EPMA
-	 wOblOPtcp+2h3gLn3vjIOr6cgnheSA0HpQAWP3trVvBnBib3l1mnHIM6ouneHvdGVKRmt
-	 LX4WFtfTbpwZc6YB8BhFRR7ayRyUipzMMuZSbdxK78Ml2VSYD/PGS7Xsrx2P28p72Ppbr
-	 3UAM7Ef+ZkLKtTA4VmEHpOcMbN6w79kaBFf36WDJmF3ltof7FdHqhRsop/K4GMgDxWw==
+	b=dV2Z3xTI9P5vmJqebOR+6B+NxL2QwAcM4MDNWyYfXgM1MlnisS0EobK4rFZEUJrNpqI8
+	 b3bxEs3C3cPWQzRhWwnhJpLiqHwc3HdpCALsLLShPK+HZGzt9YptHSp6S1cH9fdv5p7GF
+	 1CnJ/STbkwTncsX6aOwmQHjgriOFB7Ma4w54Pbueyv+ttZNR6uEQ6BZ/i0yjEgEnFmhKI
+	 h19mXffXzqz5vOh7NYNvgAMbkX8YnxDZqsGN4z9FX2947rRnA7CcctrwyqXSzrSZzBF4M
+	 ekEmbxuhK+M3pieSBtySDe8ZNIXzoS4Xr807O0y6Ornmw4/i3m+r+eqjwswtevOFD0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797433155;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
-	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
-	 Date:Message-ID;
-	bh=UYSyoQoOiueM+V1imK5GJPZBJHH8HTedLGw14pP9Dwc=;
-	b=V0AbeSRxpGlj2znJ31YlR5Oq8UBFz9VCpFgrUG/qeBVy2yl64M2us8XPuYFhipzYXG0W
-	 EqSydxWETADS+1uPE/sdmANVR0WX8399ZrvjvRU4aJ4H+HyNZKi/DM36/gOiHA7+znOWQ
-	 W0eIcERcGcCJOExSEigsLV6Xsd16LVw1SApd2hYHI3AG/qV7RVRaY5w3rctanA3XrYfS8
-	 qa5+tEVbWddP3Qj5hByiKZBU+rxlIlXGDYoaI3n6SUG2Us2eMaynTlSW7dDJw+dz0uwAh
-	 ErHR+V3bMhydQ1D27DAKwDthj2MWk2jJDNbUx88O1QogYyqRXM0iTy8IlTJonusQtvA==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bgv+TMOZyjnOna6LtJpOZfgOhMC2p/Kp58ohW8/k+ko=;
+	b=PBxCoKC2bMqCsJ6l88rVLjvCJSPJAnr03P4pgYJ2vvkeV+3VqeZN57FRAN2NUzZSjJiI
+	 n9ZyjZmipl7Xa1N3udR4poLGu53uQfPb9vL6UFCtrFx6gUs0zpIMu48jbLZJaP29hYz/v
+	 cswUGd9Pn4m0NQeAVXF437svQeTsXT2oI8xBCuiGZM7elVSTx7czcjq0N/uO7VJOUoXb0
+	 isivvn6YeSCpcZAaRAiaGyxtm6Q/5i52Jhj+vIv+YbvblxAc2p6KTkksHWuDkEH34kgkr
+	 MPjrIcT1VX/3x2T52y+wv1mC0K09EhQMJ1nv9FqrgEC2S65EhTmTklq5H6RsShIKjaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernelci.org;
-	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=Fe0QcILj;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HeBCM6a6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6881606A322
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 14:59:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6881606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF244606A322;
+	Wed, 16 Dec 2026 14:59:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=Fe0QcILj
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2151666c88.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 06:59:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1797433154; x=1798037954; darn=vger.kernel.org;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UYSyoQoOiueM+V1imK5GJPZBJHH8HTedLGw14pP9Dwc=;
-        b=Fe0QcILjGFbroreLzFtoSzaJZVXY1jCsZoLoRZqVpidPavNyCyiqt2CX+td2U4sMbv
-         hO4MaeAf4VDmTykIL2P5miuQuvDhhUC1M1r8ccbnnJ1wSei+liyyXLJySqqLAWwBbXNr
-         TQWsjbDJUAMlZlxC9na3tX2Hf7o2zVD0Y6wIfIpcyB8GWGCYLhHu0MFq28KhkOhzQZzS
-         fVrQTGeM63hH7BZfG+GXtYqOrq3OCaf+0NOvs6d3ueJgp+YPrIyj8jTABi1IGs2LDuw+
-         OJ5M5VkhMqzM+ZP22hU/1/1jiEAJ97m7goODhA27mpji9nHBawNgyfRlaCFmaUZyJ/op
-         N6Tw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797433154; x=1798037954;
-        h=message-id:date:reply-to:cc:to:from:subject
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UYSyoQoOiueM+V1imK5GJPZBJHH8HTedLGw14pP9Dwc=;
-        b=wwbjg6RKac0s6YDeGOHWRMYnaZahTeeqh97SAzVTmld4Tj37+w1IHCdHIEHSioXjcV
-         THGg6ckuQekknRjEOceeJQaM+pPrBV3QfYPo0ie2xoxtojQfKzcy42oNf6BJ0Nz42r5p
-         DBNNM8DCI4vSBNXZQvKqehcY6/Qk7+DQ1m2GVQO62CqThV0V9iilRQSGoSkMDBNyd2ka
-         eQs2qEY8+sbiCsm2qNH3Q4HwnvwSaqsIBcxPlauj/XJAYm0A27sBnBB8wBx9AdeKWwPG
-         TQavWniDY79j7/EbRMv7vCo4dlEJ8miqHF83dUTOrBJgk2JYDqt0CclESK1qfTDC2IEj
-         1wYA==
-X-Gm-Message-State: AB4q+uGOVoNQeleJoeodozC8YjeVfx0wHR5EE1Z0BYep8h7smKAm25aO
-	nUkJ27Gr5y1SKNKH7FPa3aII3Bm71G1NsxElx4EmKwbfUUjd+w8Rt5kU/2d/ut7NcDLzoISMpqY
-	ShZlT
-X-Gm-Gg: AZFdTZc/Q/xF/E1JD5G/CUxAxJlXgGX/+MNitAUxUxoMEPszExqCNAsbs2Z7RjJQXSZ
-	O6hjMH6Pt0bKXF/2q2N5bcULu6S0GIc/wHCcZfWIs4D6yRamRacYRaDNNHHK1TJ3yU1xSWD0OC3
-	asqObIyz+Ad77LtxE4/Tw7/2i0PJnxKTTap+fE6k1L5FOyFE6af7NojD2jAdgE+oyr+w0NgmyTC
-	91wWdthrFe/dWmihARkULRydMM3Hl9yMnpc9WBO8E37UFXz2ukTwJgngNbUO3pqpCtlYi1qn3Ul
-	WnpgoCFO4/zJxnrkiR92CGKWFoGk4R1fR+AUkGdRkaeKRNWn7v2UU+EuRZgrb+G+xpXcFi4AZGd
-	SJ7afnwHMYN6Fe5f7cnvg378sMweJ9jbZOYzdVdtLcfn61M9ZiPysgo18eKgkYNUiGLdxCeFnMn
-	ByE8VtCkw6kN1Appgbvcfu70p9Cqngw+QM71m1R8Noiw8/a5bnlbA3DhnNm9BQMYVsC5Vo1N9oc
-	5shl/chJcMni5IfuOrxFb/q0OtA7G0leNkkql7RrfvGgFGxXVQKDAjA+Al5CCt68GJhSWvAvOE+
-	P5T5iiXmc7FTONRfe5tquHYBGe3j+OFep2exTaE3FAruBGBRKmFzi6HfE1KYvdvP
-X-Received: by 2002:a05:7022:b183:20b0:1b7:7637:2517 with SMTP id a92af1059eb24-1b8eaf72decmr2430011c88.8.1797433153705;
-        Wed, 16 Dec 2026 06:59:13 -0800 (PST)
-Received: from 9d4d863af3b0 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841dd718sm11351898c88.14.2026.12.16.06.59.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:59:13 -0800 (PST)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HeBCM6a6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F16D1F00936;
+	Wed, 16 Dec 2026 14:59:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797433155;
+	bh=bgv+TMOZyjnOna6LtJpOZfgOhMC2p/Kp58ohW8/k+ko=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=HeBCM6a69prTpBm562vYWBwoIpTP527MV736U5VpgCxHnfIq/lODYmv0SVrv9R763
+	 c+UYw0KK0RXhhS79nTS0T3B7mrB2R0fVRysOtUhRZI+D/xPG7Yv0fTQbbXtsQ8+BFm
+	 eSsLN0eKYyeMZzxC3enBa3yOlyWlul44ZD6WPazE=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Mihail Mihov <mihovmihailp@gmail.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0103/1124] sched/core: Use root cfs_rq to track zero_vruntime_fi for core-wide pick
+Date: Wed, 16 Dec 2026 15:37:24 +0100
+Message-ID: <20261216145345.205184965@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,132 +65,131 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: 
- =?utf-8?q?=5BREGRESSION=5D_stable-rc/linux-6=2E6=2Ey=3A_=28build=29implicit_?=
- =?utf-8?q?declaration_of_function_=E2=80=98disable=5Fwork=5Fsync=E2=80=99?=
- =?utf-8?q?=3B_did_you_mean_=2E=2E=2E?=
-From: KernelCI bot <bot@kernelci.org>
-To: kernelci-results@groups.io
-Cc: stable@vger.kernel.org
-Reply-To: kernelci@lists.linux.dev
-Date: Wed, 16 Dec 2026 14:59:13 -0000
-Message-ID: <179743315255.312299.907164557814927071@kernelci.org>
 
-Cc from: regression/stable-rc.yaml
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-New build issue found on stable-rc/linux-6.6.y:
+------------------
 
+From: K Prateek Nayak <kprateek.nayak@amd.com>
+
+[ Upstream commit ff8007b7c4a1c44253b9768ad665192e34254a63 ]
+
+Prior to the introduction of flat cgroup pick, each cfs_rq with queued
+entity used to track the zero_vruntime at the force idle sequence. This
+information at common cgroup ancestor was used to select core-wide pick
+amongst the fair tasks.
+
+With flattened pick, all the vruntime tracking is done exclusively at
+the root cfs_rq which should be the only entity tracking the
+zero_vruntime_fi to drive preemption / core-wide pick.
+
+Rename se_fi_update() to cfs_rq_fi_update() which now updates the
+rq->cfs.zero_vruntime_fi. Rest of the core-wide pick already uses
+rq->cfs for all the decisions.
+
+During the conversion to flattened pick, the zero_vruntime_fi update in
+cfs_prio_less() was lost. Re-introduce it since cfs_prio_less() can be
+called during from task enqueue path when a new task is queued onto the
+rbtree via:
+
+  rb_sched_core_less()
+    __sched_core_less()
+      prio_less()
+        __prio_less()
+          cfs_prio_less()
+
+The first enqueue to an idle CPU must ensure the zero_vruntime_fi is
+reflected correctly in case the wakeup / migration doesn't preempt the
+core-wide pick readily.
+
+Following are tail latency results from cyclictest with these changes:
+
+o i7-1185G7 (4C/8T) (PREEMPT_LAZY, HZ=300) credits to Mihail:
+
+  kernel              no cookie  cookie
+  v7.4-rc3            53         3290
+  v7.4-rc3 + patch    53         54
+
+o 4th Generation AMD EPYC (PREEMPT_LAZY, HZ=250, HRTICK):
+
+  kernel              no cookie cookie
+  v7.4-rc6            63        3160
+  v7.4-rc6 + patch    63        64
+
+Fixes: 85570f10a4c6 ("sched/eevdf: Move to a single runqueue")
+Closes: https://lore.kernel.org/lkml/avt_mdiPQ5gwAisa@lima-fedora/
+Debugged-by: Mihail Mihov <mihovmihailp@gmail.com>
+Signed-off-by: K Prateek Nayak <kprateek.nayak@amd.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Tested-by: Mihail Mihov <mihovmihailp@gmail.com>
+Link: https://patch.msgid.link/62eceff0-a653-4511-b87a-6df547c78ef5@amd.com
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-implicit declaration of function ‘disable_work_sync’; did you mean ‘disable_irq_nosync’? [-Wimplicit-function-declaration] in drivers/mmc/host/dw_mmc.o (drivers/mmc/host/dw_mmc.c) [logspec:kbuild,kbuild.compiler.error]
----
+ kernel/sched/fair.c | 28 +++++++++++-----------------
+ 1 file changed, 11 insertions(+), 17 deletions(-)
 
-Log excerpt:
-=====================================================
-drivers/mmc/host/dw_mmc.c:3597:9: error: implicit declaration of function ‘disable_work_sync’; did you mean ‘disable_irq_nosync’? [-Wimplicit-function-declaration]
- 3597 |         disable_work_sync(&host->bh_work);
-      |         ^~~~~~~~~~~~~~~~~
-      |         disable_irq_nosync
-drivers/mmc/host/dw_mmc.c:3597:32: error: ‘struct dw_mci’ has no member named ‘bh_work’
- 3597 |         disable_work_sync(&host->bh_work);
-      |                                ^~
-  CC      drivers/usb/musb/musb_host.o
-  CC      drivers/usb/musb/musb_gadget_ep0.o
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index 178aeeaae6dc6..71877f750fa87 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -15288,32 +15288,23 @@ static inline void task_tick_core(struct rq *rq, struct task_struct *curr)
+  */
+ 
+ /*
+- * se_fi_update - Update the cfs_rq->zero_vruntime_fi in a CFS hierarchy if needed.
++ * cfs_rq_fi_update - Update the cfs_rq->zero_vruntime_fi in a CFS hierarchy if needed.
+  */
+-static void se_fi_update(const struct sched_entity *se, unsigned int fi_seq,
+-			 bool forceidle)
++static void cfs_rq_fi_update(struct cfs_rq *cfs_rq, unsigned int fi_seq, bool forceidle)
+ {
+-	for_each_sched_entity(se) {
+-		struct cfs_rq *cfs_rq = cfs_rq_of(se);
+-
+-		if (forceidle) {
+-			if (cfs_rq->forceidle_seq == fi_seq)
+-				break;
+-			cfs_rq->forceidle_seq = fi_seq;
+-		}
++	if (forceidle && cfs_rq->forceidle_seq == fi_seq)
++		return;
+ 
+-		cfs_rq->zero_vruntime_fi = cfs_rq->zero_vruntime;
+-	}
++	cfs_rq->forceidle_seq = fi_seq;
++	cfs_rq->zero_vruntime_fi = cfs_rq->zero_vruntime;
+ }
+ 
+ void task_vruntime_update(struct rq *rq, struct task_struct *p, bool in_fi)
+ {
+-	struct sched_entity *se = &p->se;
+-
+ 	if (p->sched_class != &fair_sched_class)
+ 		return;
+ 
+-	se_fi_update(se, rq->core->core_forceidle_seq, in_fi);
++	cfs_rq_fi_update(&rq->cfs, rq->core->core_forceidle_seq, in_fi);
+ }
+ 
+ bool cfs_prio_less(const struct task_struct *a, const struct task_struct *b,
+@@ -15331,10 +15322,13 @@ bool cfs_prio_less(const struct task_struct *a, const struct task_struct *b,
+ 	cfs_rqa = &task_rq(a)->cfs;
+ 	cfs_rqb = &task_rq(b)->cfs;
+ 
++	cfs_rq_fi_update(cfs_rqa, rq->core->core_forceidle_seq, in_fi);
++	cfs_rq_fi_update(cfs_rqb, rq->core->core_forceidle_seq, in_fi);
++
+ 	/*
+ 	 * Find delta after normalizing se's vruntime with its cfs_rq's
+ 	 * zero_vruntime_fi, which would have been updated in prior calls
+-	 * to se_fi_update().
++	 * to cfs_rq_fi_update().
+ 	 */
+ 	delta = vruntime_op(sea->vruntime, "-", seb->vruntime) +
+ 		vruntime_op(cfs_rqb->zero_vruntime_fi, "-", cfs_rqa->zero_vruntime_fi);
+-- 
+2.53.0
 
-=====================================================
 
-When fixing this issue, please attribute this report according to the
-patch submission rules:
 
-Reported-by: kernelci.org bot <bot@kernelci.org>
-
-For complete logs and details about the environment used, see the issue
-on the KernelCI dashboard:
-
-- dashboard: https://d.kernelci.org/i/maestro:1ee71a3e2da6680cef89b0606db33f232216aa6c
-- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
-- commit HEAD:  f3a897cfb19716e30b35b18e02d6da552c713242
-
-# Builds where the incident occurred:
-
-## 32r2el_defconfig on (mips):
-- compiler: gcc-14
-- config: https://files.kernelci.org/kbuild-gcc-14-mips-32r2el_defconfig-6b2299441849c4b872307c3c/.config
-- dashboard: https://d.kernelci.org/build/maestro:6b2299441849c4b872307c3c
-
-## defconfig+arm64-chromebook+CONFIG_CPU_BIG_ENDIAN=y+kselftest on (arm64):
-- compiler: gcc-14
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b2299231849c4b8723079b6
-
-## defconfig+arm64-chromebook+kcidebug+kcidebug-arm64+lab-setup on (arm64):
-- compiler: gcc-14
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b22991b1849c4b8723079a5
-
-## defconfig+arm64-chromebook+kselftest on (arm64):
-- compiler: gcc-14
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b22991f1849c4b8723079a8
-
-## defconfig+aws-ec2+aws-ec2-arch-arm64 on (arm64):
-- compiler: gcc-14
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b2299061849c4b872307980
-
-## defconfig+lab-setup on (arm64):
-- compiler: gcc-15
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b2299021849c4b872307973
-
-## defconfig+lab-setup+arm64-chromebook+CONFIG_MODULE_COMPRESS=n+CONFIG_MODULE_COMPRESS_NONE=y on (arm64):
-- compiler: gcc-14
-- config: https://files.kernelci.org/kbuild-gcc-14-arm64-chromebook-6b2298af1849c4b872307834/.config
-- dashboard: https://d.kernelci.org/build/maestro:6b2298af1849c4b872307834
-
-## defconfig+lab-setup+kselftest on (arm64):
-- compiler: gcc-14
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b2298fa1849c4b872307961
-
-## defconfig+lab-setup+kselftest on (arm64):
-- compiler: gcc-15
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b2298fe1849c4b872307965
-
-## defconfig+netdev+nfs-root-boot on (arm64):
-- compiler: gcc-14
-- config: https://files.kernelci.org/kbuild-gcc-14-arm64-nfsboot-6b22990f1849c4b87230798b/.config
-- dashboard: https://d.kernelci.org/build/maestro:6b22990f1849c4b87230798b
-
-## defconfig+netdev+nfs-root-boot+kselftest on (arm64):
-- compiler: gcc-15
-- config: https://files.kernelci.org/kbuild-gcc-15-arm64-nfsboot-6b2299131849c4b87230799a/.config
-- dashboard: https://d.kernelci.org/build/maestro:6b2299131849c4b87230799a
-
-## defconfig+netdev+nfs-root-boot+ltp+crypto+ima on (arm64):
-- compiler: gcc-15
-- config: https://files.kernelci.org/kbuild-gcc-15-arm64-nfsboot-ltp-6b2299171849c4b8723079a0/.config
-- dashboard: https://d.kernelci.org/build/maestro:6b2299171849c4b8723079a0
-
-## multi_v7_defconfig on (arm):
-- compiler: gcc-14
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b2298f21849c4b872307957
-
-## multi_v7_defconfig on (arm):
-- compiler: gcc-15
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b2298dd1849c4b872307936
-
-## multi_v7_defconfig+kselftest on (arm):
-- compiler: gcc-14
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b2298ea1849c4b87230794b
-
-#kernelci issue maestro:1ee71a3e2da6680cef89b0606db33f232216aa6c
-
---
-This is an experimental report format. Please send feedback in!
-Talk to us at kernelci@lists.linux.dev
-
-Made with love by the KernelCI team - https://kernelci.org
