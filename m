@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425621;
-	b=T/pqFDMueeDGUYi6k3fPU6wz+ZoLvSPTkps+CSqEwsLZSaAOTWbDVAHos0OBAHYBK9hT
-	 qy6tRC3v6ylNPXR9ISYWVBi02uTRPDm0oXcJXxtwSS1GJvlRb2AwKdaGyfRhDV6jcvOpt
-	 vH/qEsU4aJVy+9SVU5xeT3SyKOYVstg9osFGBJBJCw6ypDUL+MvNhalYi3EvyhnZb6Yfx
-	 AUzMiDnK2Wi9K6fAdKqu8qLvnxzU3KFwDKefubivOqQwlJRk+rSjfDDy9eRSCOPMxc3Y7
-	 FraSDepi2SmcIWOoVA68tbJeysYzedM+fc4cdci1H/0w1xJaZmteWJCghNCcqhNb9gQ==
+	t=1797425624;
+	b=RwpYNL20QwLFAswP+AtrjAx2nJxVTLU+Hg1OYBDQ1HZtaeeixZd/0WBgf8FjbJt1Ry6y
+	 io2IazX99SMa3fuVzlV9uC+K1gKb2zUwLz5KT0V/vozvE9MLfT58fhaJgSaPjaAK9VWiF
+	 kXrvoHHc/sNxUAQ6LHafjS4jatf6PNU/JkhIzv4dU0M8GCjmJqucnTv2v0xH2l3zLEs+q
+	 o0V14aTgvI3PRta3CKhBMg5NFFlA+88c05TRpDtECN+Nk5jyVJ/vpRvwGzA9DksE67uWo
+	 +5qbz0s73q0IsaO3ooOGZmce6elCBoM+4zjEGruxVCO2A3r6Qzk0X5FgB89wmBan5pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425621;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425624;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DoU4Qr6FxZkxsFLg4yaskuNppMwTZU/C7RBNCkTqgfo=;
-	b=Jq5waWXDhor9L+KuCWnH/JizyeHgUnHZFhmMdShY7JNM6weLOxU7DxvriiXh41aL30z9
-	 djXLmxcV0fgOiQ5HWGTwAKfYMOMH7o/1NZARsmUGtHgTOT+Rg/Y14UIRlNAXI0m0NPKzd
-	 8SnBR8K+eyulfDCJxG3K3vXoUwEdMKay3EsM1XuzWmM0lwuln9NaS5zEnAwDOv8HTHyy8
-	 LTxq6gA9JHToyphqju850KvZx3rzNp7VPsd6Ki8Mx9wEAVlEv+LeQtvNJICizbPOLYMZi
-	 2W72+Zz05rsUAp8xYGK/uXmzFKyQU24Slkyfa41i2siCDLU3ia3t9gPqf6bCDOBjFSQ==
+	bh=IUHXjY9GfwEmaNaX2DYbcTjrwbP46mSJGdJ/nmr3HbQ=;
+	b=x9UcpyG0lxCemtODXDg9uMESTRp47zFDa6QNYS9xuBMny3lJSUr4ajZ7pJvaf3Sz8ALf
+	 mMROzyDc3lLmdh9yN/AOOcgd/UUenL7w8ycu77WD2Bkwhchj/hPaNmK78iLK1biu4u1HH
+	 FHrgufYU4lMuf1mV/1akLBYlbO7zcS7z0UfZUvzX/j2a2WtyuxHCvIMiM7eSBvHEM2zXX
+	 N9Z2empRCRvwuMIFPW8eDx2pcBTuZ26IY6v6YA5DKhOwid7Z7hm14tPwObPTK50Jwc0LL
+	 adbE41H3TmdVUdpO9ldvr4Cwgn0Cf4usVBy7hz08QU1s/dr0yEkv79SJI7oX/kJjoGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=efUgDVNm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ru2wGHhY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B296606A321
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:53:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFCA1606A321
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:53:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=efUgDVNm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 595CD1F0156D;
-	Wed, 16 Dec 2026 12:53:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ru2wGHhY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 472C61F00936;
+	Wed, 16 Dec 2026 12:53:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797425620;
-	bh=DoU4Qr6FxZkxsFLg4yaskuNppMwTZU/C7RBNCkTqgfo=;
+	s=korg; t=1797425623;
+	bh=IUHXjY9GfwEmaNaX2DYbcTjrwbP46mSJGdJ/nmr3HbQ=;
 	h=Subject:To:Cc:From:Date;
-	b=efUgDVNmSVgXreMB11HUCTrBh/VdxiG18wAJDX9q1ging/HVKDNeywxBaTZRvb1VP
-	 P3NbnyitStMbeb+NAfIlTFa7W0tX4fQV93LMcw5qUPhwssHzfY2I4VqYd2CDC1q5JU
-	 882LP0V8RRkEfjSpNAnNZS2XIAahkhoTtxTHnxJQ=
-Subject: FAILED: patch "[PATCH] smb: client: return the real error from smbd_get_connection()" failed to apply to 6.1-stable tree
-To: metze@samba.org,bharathsm@microsoft.com,linkinjeon@kernel.org,longli@microsoft.com,pc@manguebit.org,ronniesahlberg@gmail.com,sprasad@microsoft.com,tom@talpey.com
+	b=ru2wGHhYNbX4mVOGaaRuG8AkNGhAKQr36O7hUPHsQC2RDmBkKnMJPMmoaeCqA8Ze1
+	 uQKNhuD4kDwKIYD0tUelqWcEZG8/WV6cIb9kdGjD/IRor+Vb47qMWEMRHtJQ2VYbGC
+	 NkJOwCEsTdTQrkdbXpuUhtLVp4sSt5CsZh71m/GE=
+Subject: FAILED: patch "[PATCH] smb: client: fix -EACCES when creating read-only file without" failed to apply to 6.12-stable tree
+To: ematsumiya@suse.de,michael.brunner@noel.gv.at,pc@manguebit.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 11:08:48 +0100
-Message-ID: <2026121648-striving-headrest-99ad@gregkh>
+Date: Wed, 16 Dec 2026 11:09:35 +0100
+Message-ID: <2026121635-rift-atrophy-b154@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 082c447bbf2b482e116c91af2883a606e91fadcc
+git cherry-pick -x d07b26fe7c1c253b04aa4df4f89f4f3fb416df9e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121648-striving-headrest-99ad@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121635-rift-atrophy-b154@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,160 +79,178 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 082c447bbf2b482e116c91af2883a606e91fadcc Mon Sep 17 00:00:00 2001
-From: Stefan Metzmacher <metze@samba.org>
-Date: Fri, 27 Nov 2026 13:41:35 +0100
-Subject: [PATCH] smb: client: return the real error from smbd_get_connection()
+From d07b26fe7c1c253b04aa4df4f89f4f3fb416df9e Mon Sep 17 00:00:00 2001
+From: Enzo Matsumiya <ematsumiya@suse.de>
+Date: Mon, 30 Nov 2026 14:23:27 -0300
+Subject: [PATCH] smb: client: fix -EACCES when creating read-only file without
+ O_EXCL
 
-smbd_get_connection() returned NULL on failure, so the callers had
-to make up an error: mount returned -ENOENT ("No such file or
-directory") and smbd_reconnect() as well, which hides the real
-reason, e.g. -ECONNREFUSED or -ENODEV if the route to the server
-uses a netdev without an RDMA device.
+Non-root users get -EACCES when trying to create a read-only file,
+without O_EXCL set.  An empty file still gets created on the server.
 
-Return an ERR_PTR() instead. If both ports fail, return the error of
-SMBD_PORT, unless it's -ENODEV, which is what the attempt with the
-wrong device type returns, as SMBD_PORT only allows iWarp devices and
-SMB_PORT doesn't allow them.
+Fix this by setting FMODE_CREATED based on server CreateAction response,
+not on open flags.
 
-Fixes: 2f8946464b11 ("CIFS: SMBD: Upper layer connects to SMBDirect session")
+Reproducer:
+  # mount.cifs -o ...,uid=1000 //srv/share /mnt
+
+As UID=1000:
+  $ (umask 0222; echo test > /mnt/file.txt)
+  -bash: /mnt/file.txt: Permission denied
+  $ ls -l /mnt
+  total 0
+  -r-xr-xr-x 1 enzo root 0 Nov 26 13:18 file.txt
+
+Fixes: f1e3268126a3 ("cifs: set FILE_CREATED")
 Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: Long Li <longli@microsoft.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Tested-by: Michael Brunner <michael.brunner@noel.gv.at>
+Signed-off-by: Enzo Matsumiya <ematsumiya@suse.de>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index 750b5bb72dc7..e79f9afe4128 100644
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -1890,12 +1890,13 @@ cifs_get_tcp_session(struct smb3_fs_context *ctx,
- #endif
- 		tcp_ses->smbd_conn = smbd_get_connection(
- 			tcp_ses, (struct sockaddr *)&ctx->dstaddr);
--		if (tcp_ses->smbd_conn) {
-+		if (!IS_ERR(tcp_ses->smbd_conn)) {
- 			cifs_dbg(VFS, "RDMA transport established\n");
- 			rc = 0;
- 			goto smbd_connected;
- 		} else {
--			rc = -ENOENT;
-+			rc = PTR_ERR(tcp_ses->smbd_conn);
-+			tcp_ses->smbd_conn = NULL;
- 			goto out_err_crypto_release;
+diff --git a/fs/smb/client/dir.c b/fs/smb/client/dir.c
+index 2f6d769a9c83..eff4575f2bb3 100644
+--- a/fs/smb/client/dir.c
++++ b/fs/smb/client/dir.c
+@@ -199,7 +199,7 @@ static int __cifs_do_create(struct inode *dir, struct dentry *direntry,
+ 			    struct tcon_link *tlink, unsigned int oflags,
+ 			    umode_t mode, __u32 *oplock, struct cifs_fid *fid,
+ 			    struct cifs_open_info_data *buf,
+-			    struct inode **inode, bool *opened)
++			    struct inode **inode, int *opened)
+ {
+ 	int rc = -ENOENT;
+ 	int create_options = CREATE_NOT_DIR;
+@@ -216,7 +216,7 @@ static int __cifs_do_create(struct inode *dir, struct dentry *direntry,
+ 	__le32 lease_flags = 0;
+ 
+ 	*inode = NULL;
+-	*opened = false;
++	*opened = 0;
+ 	*oplock = 0;
+ 	if (tcon->ses->server->oplocks)
+ 		*oplock = REQ_OPLOCK;
+@@ -233,7 +233,10 @@ static int __cifs_do_create(struct inode *dir, struct dentry *direntry,
+ 				     oflags, oplock, &fid->netfid, xid);
+ 		switch (rc) {
+ 		case 0:
+-			*opened = true;
++			*opened = FILE_OPEN;
++			if (*oplock & CIFS_CREATE_ACTION)
++				*opened = FILE_CREATE;
++
+ 			if (newinode == NULL) {
+ 				/* query inode info */
+ 				goto cifs_create_get_file_info;
+@@ -384,7 +387,12 @@ static int __cifs_do_create(struct inode *dir, struct dentry *direntry,
  		}
+ 		return rc;
  	}
-diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
-index 563ef488a225..d05d90482e74 100644
---- a/fs/smb/client/smbdirect.c
-+++ b/fs/smb/client/smbdirect.c
-@@ -220,6 +220,8 @@ void smbd_destroy(struct TCP_Server_Info *server)
-  */
- int smbd_reconnect(struct TCP_Server_Info *server)
+-	*opened = true;
++
++	*opened = FILE_OPEN;
++	if (oparms.disposition == FILE_CREATE ||
++	    (*oplock & CIFS_CREATE_ACTION)) /* SMB1 */
++		*opened = FILE_CREATE;
++
+ 	if (rdwr_for_fscache == 2)
+ 		cifs_invalidate_cache(dir, FSCACHE_INVAL_DIO_WRITE);
+ 
+@@ -487,7 +495,7 @@ static int cifs_do_create(struct inode *dir, struct dentry *direntry,
+ 			  unsigned int oflags, umode_t mode,
+ 			  __u32 *oplock, struct cifs_fid *fid,
+ 			  struct cifs_open_info_data *buf,
+-			  struct inode **inode, bool *opened)
++			  struct inode **inode, int *opened)
  {
-+	struct smbd_connection *conn;
-+
- 	log_rdma_event(INFO, "reconnecting rdma session\n");
+ 	void *page = alloc_dentry_path();
+ 	const char *full_path;
+@@ -496,7 +504,7 @@ static int cifs_do_create(struct inode *dir, struct dentry *direntry,
+ 	full_path = build_path_from_dentry(direntry, page);
+ 	if (IS_ERR(full_path)) {
+ 		rc = PTR_ERR(full_path);
+-		*opened = false;
++		*opened = 0;
+ 	} else {
+ 		rc = __cifs_do_create(dir, direntry, full_path, xid,
+ 				      tlink, oflags, mode, oplock,
+@@ -529,10 +537,9 @@ int cifs_atomic_open(struct inode *dir, struct dentry *direntry,
+ 	struct dentry *alias;
+ 	struct inode *inode;
+ 	unsigned int xid;
+-	__u32 oplock;
+ 	bool is_regular;
+-	bool opened;
+-	int rc;
++	int opened, rc;
++	u32 oplock;
  
- 	if (!server->smbd_conn) {
-@@ -236,16 +238,17 @@ int smbd_reconnect(struct TCP_Server_Info *server)
- 
- create_conn:
- 	log_rdma_event(INFO, "creating rdma session\n");
--	server->smbd_conn = smbd_get_connection(
--		server, (struct sockaddr *) &server->dstaddr);
--
--	if (server->smbd_conn) {
--		cifs_dbg(VFS, "RDMA transport re-established\n");
--		trace_smb3_smbd_connect_done(server->hostname, server->conn_id, &server->dstaddr);
--		return 0;
-+	conn = smbd_get_connection(server, (struct sockaddr *)&server->dstaddr);
-+	if (IS_ERR(conn)) {
-+		server->smbd_conn = NULL;
-+		trace_smb3_smbd_connect_err(server->hostname, server->conn_id, &server->dstaddr);
-+		return PTR_ERR(conn);
+ 	if (unlikely(cifs_forced_shutdown(cifs_sb)))
+ 		return smb_EIO(smb_eio_trace_forced_shutdown);
+@@ -612,8 +619,12 @@ int cifs_atomic_open(struct inode *dir, struct dentry *direntry,
+ 		d_instantiate(direntry, inode);
  	}
--	trace_smb3_smbd_connect_err(server->hostname, server->conn_id, &server->dstaddr);
--	return -ENOENT;
-+
-+	server->smbd_conn = conn;
-+	cifs_dbg(VFS, "RDMA transport re-established\n");
-+	trace_smb3_smbd_connect_done(server->hostname, server->conn_id, &server->dstaddr);
-+	return 0;
- }
  
- /* Create a SMBD connection, called by upper layer */
-@@ -302,7 +305,7 @@ static struct smbd_connection *_smbd_get_connection(
+-	if (is_regular && opened &&
+-	    (oflags & (O_CREAT | O_EXCL)) == (O_CREAT | O_EXCL))
++	/*
++	 * @oflags is only meaningful before cifs_do_create().  At this point,
++	 * only the server response can tell us whether the file was opened or
++	 * created.
++	 */
++	if (is_regular && opened == FILE_CREATE)
+ 		file->f_mode |= FMODE_CREATED;
  
- 	info = kzalloc_obj(*info);
- 	if (!info)
--		return NULL;
-+		return ERR_PTR(-ENOMEM);
- 	ret = smbdirect_socket_create_kern(net, &sc);
- 	if (ret)
- 		goto socket_init_failed;
-@@ -337,7 +340,7 @@ static struct smbd_connection *_smbd_get_connection(
- 	smbdirect_socket_release(sc);
- socket_init_failed:
- 	kfree(info);
--	return NULL;
-+	return ERR_PTR(ret);
- }
+ 	if (!is_regular || !opened) {
+@@ -683,7 +694,7 @@ int cifs_create(const struct mnt_idmap *idmap, struct inode *dir,
+ 	struct inode *inode;
+ 	struct cifs_fid fid;
+ 	__u32 oplock;
+-	bool opened;
++	int opened;
+ 	struct cifs_open_info_data buf = {};
  
- const struct smbdirect_socket_parameters *smbd_get_parameters(struct smbd_connection *conn)
-@@ -356,18 +359,25 @@ struct smbd_connection *smbd_get_connection(
- {
- 	struct smbd_connection *ret;
- 	const struct smbdirect_socket_parameters *sp;
--	int port = SMBD_PORT;
+ 	cifs_dbg(FYI, "cifs_create parent inode = 0x%p name is: %pd and dentry = 0x%p\n",
+@@ -1102,8 +1113,8 @@ int cifs_tmpfile(const struct mnt_idmap *idmap, struct inode *dir,
+ 	struct inode *inode;
+ 	unsigned int xid;
+ 	__u32 oplock;
+-	bool opened;
+ 	int namelen;
++	int opened;
+ 	int rc;
  
--try_again:
--	ret = _smbd_get_connection(server, dstaddr, port);
-+	ret = _smbd_get_connection(server, dstaddr, SMBD_PORT);
- 
- 	/* Try SMB_PORT if SMBD_PORT doesn't work */
--	if (!ret && port == SMBD_PORT) {
--		port = SMB_PORT;
--		goto try_again;
-+	if (IS_ERR(ret)) {
-+		struct smbd_connection *ret2;
-+
-+		ret2 = _smbd_get_connection(server, dstaddr, SMB_PORT);
-+		/*
-+		 * SMBD_PORT only allows iWarp devices and SMB_PORT
-+		 * doesn't allow them, the attempt with the wrong
-+		 * device type fails with -ENODEV, so we return
-+		 * the error of the other one.
-+		 */
-+		if (!IS_ERR(ret2) || PTR_ERR(ret) == -ENODEV)
-+			ret = ret2;
- 	}
--	if (!ret)
--		return NULL;
-+	if (IS_ERR(ret))
-+		return ret;
- 
- 	sp = smbd_get_parameters(ret);
- 
-diff --git a/fs/smb/client/smbdirect.h b/fs/smb/client/smbdirect.h
-index be205ec02077..52fef7354f2a 100644
---- a/fs/smb/client/smbdirect.h
-+++ b/fs/smb/client/smbdirect.h
-@@ -57,7 +57,7 @@ void smbd_debug_proc_show(struct TCP_Server_Info *server, struct seq_file *m);
- #define cifs_rdma_enabled(server)	0
- struct smbd_connection {};
- static inline void *smbd_get_connection(
--	struct TCP_Server_Info *server, struct sockaddr *dstaddr) {return NULL;}
-+	struct TCP_Server_Info *server, struct sockaddr *dstaddr) {return ERR_PTR(-EOPNOTSUPP); }
- static inline int smbd_reconnect(struct TCP_Server_Info *server) {return -1; }
- static inline void smbd_destroy(struct TCP_Server_Info *server) {}
- static inline int smbd_recv(struct smbd_connection *info, struct msghdr *msg) {return -1; }
+ 	if (unlikely(cifs_forced_shutdown(cifs_sb)))
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index 5e191848ef36..8d6c11099f6a 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -3374,6 +3374,7 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
+ 	struct kvec iov[SMB2_CREATE_IOV_SIZE];
+ 	struct kvec rsp_iov = {NULL, 0};
+ 	int resp_buftype = CIFS_NO_BUFFER;
++	int disp = oparms->disposition;
+ 	int rc = 0;
+ 	int flags = 0;
+ 	int retries = 0, cur_sleep = 0;
+@@ -3393,6 +3394,7 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
+ 	flags = 0;
+ 	server = cifs_pick_channel(ses);
+ 	/* reissue the same create: a durable reconnect clears ->reconnect */
++	oparms->disposition = disp;
+ 	oparms->reconnect = reconnect;
+ 	/* with no_replay the caller owns oparms->replay */
+ 	if (!oparms->no_replay)
+@@ -3456,6 +3458,12 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
+ 	oparms->fid->persistent_fid = rsp->PersistentFileId;
+ 	oparms->fid->volatile_fid = rsp->VolatileFileId;
+ 	oparms->fid->access = oparms->desired_access;
++	/*
++	 * Reuse oparms->disposition to let callers know whether the file was
++	 * opened or created.
++	 * Currently, this is only checked post-open by cifs_atomic_open().
++	 */
++	oparms->disposition = le32_to_cpu(rsp->CreateAction);
+ #ifdef CONFIG_CIFS_DEBUG2
+ 	oparms->fid->mid = le64_to_cpu(rsp->hdr.MessageId);
+ #endif /* CIFS_DEBUG2 */
 
