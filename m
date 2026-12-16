@@ -1,56 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797436382;
-	b=tIoCrRO5Pw1JLnPmq7XkihMpHyUxJyoClN6oHhbmONeN3eZqw36kHFRJmRTMAlFvD34q
-	 6X0CQLZTY/TtUtgy2qu/0NElgjMBBJXm/Xw5dVxPpuUuMrD4z+ke5TNxixoFYLE5/V9Fk
-	 oqmEsMsgnmnpiqQQNxOJQxgfdLBArW9FhWNTBUL5pXHa0mA/acuBO7rMNdSgVCZLbSGwW
-	 qwyrNiXsy5TLcUJzKTiPZBI+1d3lp32/z3JjtmPdz2Jm1I61f1sRlBwSCm3jBYUse5TGp
-	 LPubnamGff2SjYYMYLW60JB5bX+MiHkANZIAcOJvCnZsYsftd+8khIenCpaSqMjFL1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=xurqwZ92sXgS+QoB1c/MvEuc/j9PKW8EmGBqoQautkTgXtGnV7LWiHOBtPowmZA7N7Es
+	 7NUvatyXyo704RZpJOZtj4GwlQC+qGeZaBZjQYzW1dJPySSgL+iBWxZ/MpFqSmbyZ8QKb
+	 y3c6TEQb0ZiMCF6csIojShh9KTefcFObEKBZ79IRNd2oAmyK8FVLPCqrFvCXm+ppA2Le7
+	 eeA/IUP27FrL1V5Fe3iMriXFZiFwQJ+fMpEQAWBcjF/wu+xnqV2Qd0cUWN1/8KADANGHA
+	 /MejN6L/G3LJtSHqePKyPLmyMjvGaThwP8p+syV0poG4ylDrXkQ0Hu6AIr9JWsEFr/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797436382;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=RXM3S9mMWpjPRpy7ogc58U5lzFd3tOUSN870OPU9S94=;
-	b=rGQ/01pGR1K/d/bYLrMatfjeOr3uzfwhc5tQLggxNb/wt3DcWNuF2RqiQXEvFnJumBwL
-	 wyMBg7MnCN8rBJmfFXyLljUwffuMqEvPTyn4U5z9WabtJISYgphViSWpfzsOOUDSsv/P0
-	 c1ztABy0MV0W1HZUD9FLn1KVm7fmCae01IjS2zH0i9bRR7ZYOUjSRpP9X5nP/rzgeOUyX
-	 Ylr6fMP/iG/l2Un3fdwWNEDWuLmIdMGfYIH9VNQZP7T5vvbd0gmva/wAyaW/T+f5lt4bY
-	 Z9m1QvC+Yu0R7emoZftIoCMMDjyFovkI/33OFu7K7G+NNEnvBshc43NTlOpq+EULrmQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=gORKkgsr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=cIm6rx5lH7eSEyt0PZTLUS1IajCP+t2Mt+LjTEhY6LE=;
+	b=39/WiNrPvcrfaG6Emk9zhifuit93N20eAhMSUg0SzYlwmoiaPdqAdNlZ6nHMdEwqiXN3
+	 bccxsMKbClqFIqgM/Bg4QBtkmjYNp097eBQV8WKT6TuqyL8eGP8bEKELjpTi3BtW9p8bJ
+	 R21cMbrej3JVD92iMN7jV6ygAP62/Na+GIbj8Vi17eGcnSjJ+DO34c1hnLl+k5BoTxQS7
+	 1CD8bB6XaDE5sHj66/Ov0jsysnq9qieI4PyQfxBf9Jdm5S1k/vZripuRd96hoB51xN0V6
+	 A8CamJWuQTjhj79S4nonXD6oVEOIpdQux7KLM62AF7pK9LaInjqevZSN8h+LKDSu24A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x+xcnX2V;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 976B8606A320;
-	Wed, 16 Dec 2026 15:53:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 976B8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EC40606A327;
+	Wed, 16 Dec 2026 15:53:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=gORKkgsr
-ARC-Seal: i=1; a=rsa-sha256; t=1797436349; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Ew+WEX4u8sgbGcc/ZZdu9FAFGy1VANQ9i69zLI5JKivDkNyXSPEIkqFY0umP8NyVo1pXoCz88Y1OhvC+gYwyBLmGPS1p3N2AWWqxG4N/MPADayRchLzV/VrZ79svVmprMYnlR6nK8r7i0Rs2Se70cUZAnv7+IagsLMwnJhG2NOg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797436349; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=RXM3S9mMWpjPRpy7ogc58U5lzFd3tOUSN870OPU9S94=; 
-	b=Ws8w2dJcg822q+rVtptlBBzAV3uyBr+mLbJJANUNF41xKAuAghzsfBvYMH2ofAH/LXJ9Gi2NI6Xl9GAQw/sLwy5amG/6oBS2Vp3wV30FnSN0/N9NWnTofLi4JrQN1ctOhh4icMUNx4y+TiwxeIGGd1pzhe8Hn2ngTUHGLouKnmA=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=gORKkgsr05ctj6VBsbHdw9YT5wEXC9M9lrRkZeOeUz1YtSh57ZPWChF0bUBTnZ8TBbcmhInh0VXs/LCd7DKiseIHu1Nd/Kg/udbYHfMQ1B5PRrKQks0BogS3K9B46P0n4rnnxqY8vSMJjcUyUPZOLqjOIJycoo68IgKeNOF2GNU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=RXM3S9mMWpjPRpy7ogc58U5lzFd3tOUSN870OPU9S94=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797436348473745.8537368871908;
-	Wed, 16 Dec 2026 07:52:28 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Date: Wed, 16 Dec 2026 16:51:56 +0100
-Subject: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during
- teardown
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=x+xcnX2V
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9FC81F01568;
+	Wed, 16 Dec 2026 15:53:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797436382;
+	bh=cIm6rx5lH7eSEyt0PZTLUS1IajCP+t2Mt+LjTEhY6LE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=x+xcnX2V8kJJFz2N1LCoiqBSLgsXULmuH/BCDsgdazifXkXlIHZLIVCTkCPyDzxKu
+	 PBsu/BP+X4HleHLmABmNozGgEO7NCOTPm8JxkRaVyiWbkyIsrPnoGX/ofIgiNgCdSa
+	 OCKkKhzepeJwyW+NjL7A+Es4dBH6qWckdzzQQtmU=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Long Li <longli@microsoft.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	Stefan Metzmacher <metze@samba.org>
+Subject: [PATCH 7.3 1037/1124] smb: client: return the real error from smbd_get_connection()
+Date: Wed, 16 Dec 2026 15:52:58 +0100
+Message-ID: <20261216145408.741095641@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,255 +69,166 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
-References: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
-In-Reply-To: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
-To: Matthew Brost <matthew.brost@intel.com>, 
- Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Boris Brezillon <boris.brezillon@collabora.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- kernel@collabora.com, intel-xe@lists.freedesktop.org, 
- stable@vger.kernel.org
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-drm_sched_wqueue_stop attempts to use WRITE_ONCE/READ_ONCE to
-communicate the scheduler's paused state. Even if WRITE_ONCE and
-READ_ONCE were safe to use in this way on SMP systems, which they're
-not, a single atomic register does not a mutual exclusion primitive
-make.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-The effect of this is that work_run_job and work_free_job could re-queue
-each other. More pressingly, work_tdr could restart the wqueue entirely,
-as it might trigger a drm scheduler reset. This means that during
-drm_sched_fini, a late running timeout job could re-start the work
-queue, queue jobs, and cause a null pointer dereference on sched_rq in
-the work function.
+------------------
 
-To fix this, use SRCU as a handy way to define a critical section during
-wqueue_start which teardown can synchronise with. pause_submit is
-replaced with a "running" atomic, which can emulate both the old (but
-busted on SMP systems) unbalanced starts/stops behaviour, and serve as a
-teardown flag during drm_sched_fini.
+From: Stefan Metzmacher <metze@samba.org>
 
-To initialise the SRCU, the drm_sched_init function is lightly
-refactored. Doing a debug print during -ENOMEM is generally agreed to be
-not very useful as the print itself will also be unable to allocate, so
-it's removed altogether.
+commit 082c447bbf2b482e116c91af2883a606e91fadcc upstream.
 
-As a race-free way to ensure works don't get re-queued during
-stopping/starting even outside the teardown case, the work items are
-disabled instead of cancelled.
+smbd_get_connection() returned NULL on failure, so the callers had
+to make up an error: mount returned -ENOENT ("No such file or
+directory") and smbd_reconnect() as well, which hides the real
+reason, e.g. -ECONNREFUSED or -ENODEV if the route to the server
+uses a netdev without an RDMA device.
 
-Fixes: a6149f039369 ("drm/sched: Convert drm scheduler to use a work queue rather than kthread")
+Return an ERR_PTR() instead. If both ports fail, return the error of
+SMBD_PORT, unless it's -ENODEV, which is what the attempt with the
+wrong device type returns, as SMBD_PORT only allows iWarp devices and
+SMB_PORT doesn't allow them.
+
+Fixes: 2f8946464b11 ("CIFS: SMBD: Upper layer connects to SMBDirect session")
 Cc: stable@vger.kernel.org
-Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: Long Li <longli@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/gpu/drm/scheduler/sched_main.c | 58 +++++++++++++++++++++++-----------
- include/drm/gpu_scheduler.h            |  6 ++--
- 2 files changed, 44 insertions(+), 20 deletions(-)
+ fs/smb/client/connect.c   |    5 ++--
+ fs/smb/client/smbdirect.c |   48 +++++++++++++++++++++++++++-------------------
+ fs/smb/client/smbdirect.h |    2 -
+ 3 files changed, 33 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-index 1a40a3549d7a..60bdc687dccf 100644
---- a/drivers/gpu/drm/scheduler/sched_main.c
-+++ b/drivers/gpu/drm/scheduler/sched_main.c
-@@ -69,6 +69,7 @@
- #include <linux/export.h>
- #include <linux/wait.h>
- #include <linux/sched.h>
-+#include <linux/srcu.h>
- #include <linux/completion.h>
- #include <linux/dma-resv.h>
- #include <uapi/linux/sched/types.h>
-@@ -138,8 +139,7 @@ bool drm_sched_can_queue(struct drm_gpu_scheduler *sched,
-  */
- static void drm_sched_run_job_queue(struct drm_gpu_scheduler *sched)
- {
--	if (!drm_sched_is_stopped(sched))
--		queue_work(sched->submit_wq, &sched->work_run_job);
-+	queue_work(sched->submit_wq, &sched->work_run_job);
- }
- 
- /**
-@@ -148,8 +148,7 @@ static void drm_sched_run_job_queue(struct drm_gpu_scheduler *sched)
-  */
- static void drm_sched_run_free_queue(struct drm_gpu_scheduler *sched)
- {
--	if (!drm_sched_is_stopped(sched))
--		queue_work(sched->submit_wq, &sched->work_free_job);
-+	queue_work(sched->submit_wq, &sched->work_free_job);
- }
- 
- /**
-@@ -1110,7 +1109,7 @@ static struct workqueue_struct *drm_sched_alloc_wq(const char *name)
-  */
- int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_args *args)
- {
--	int i;
-+	int i, ret;
- 
- 	sched->ops = args->ops;
- 	sched->credit_limit = args->credit_limit;
-@@ -1151,26 +1150,34 @@ int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_
- 	sched->num_rqs = drm_sched_policy != DRM_SCHED_POLICY_FAIR ?
- 			 args->num_rqs : 1;
- 	sched->sched_rq = kzalloc_objs(*sched->sched_rq, args->num_rqs);
--	if (!sched->sched_rq)
-+	if (!sched->sched_rq) {
-+		ret = -ENOMEM;
- 		goto Out_check_own;
-+	}
- 
- 	for (i = DRM_SCHED_PRIORITY_KERNEL; i < sched->num_rqs; i++) {
- 		sched->sched_rq[i] = kzalloc_obj(*sched->sched_rq[i]);
--		if (!sched->sched_rq[i])
-+		if (!sched->sched_rq[i]) {
-+			ret = -ENOMEM;
- 			goto Out_unroll;
-+		}
- 		drm_sched_rq_init(sched, sched->sched_rq[i]);
+--- a/fs/smb/client/connect.c
++++ b/fs/smb/client/connect.c
+@@ -1868,12 +1868,13 @@ cifs_get_tcp_session(struct smb3_fs_cont
+ #endif
+ 		tcp_ses->smbd_conn = smbd_get_connection(
+ 			tcp_ses, (struct sockaddr *)&ctx->dstaddr);
+-		if (tcp_ses->smbd_conn) {
++		if (!IS_ERR(tcp_ses->smbd_conn)) {
+ 			cifs_dbg(VFS, "RDMA transport established\n");
+ 			rc = 0;
+ 			goto smbd_connected;
+ 		} else {
+-			rc = -ENOENT;
++			rc = PTR_ERR(tcp_ses->smbd_conn);
++			tcp_ses->smbd_conn = NULL;
+ 			goto out_err_crypto_release;
+ 		}
  	}
- 
-+	ret = init_srcu_struct(&sched->srcu);
-+	if (ret)
-+		goto Out_unroll;
-+
- 	init_waitqueue_head(&sched->job_scheduled);
- 	INIT_LIST_HEAD(&sched->pending_list);
- 	spin_lock_init(&sched->job_list_lock);
- 	atomic_set(&sched->credit_count, 0);
-+	atomic_set(&sched->running, 1);
- 	INIT_DELAYED_WORK(&sched->work_tdr, drm_sched_job_timedout);
- 	INIT_WORK(&sched->work_run_job, drm_sched_run_job_work);
- 	INIT_WORK(&sched->work_free_job, drm_sched_free_job_work);
- 	atomic_set(&sched->_score, 0);
- 	atomic64_set(&sched->job_id_count, 0);
--	sched->pause_submit = false;
- 	ewma_drm_sched_avgtime_init(&sched->avg_job_us);
- 
- 	sched->ready = true;
-@@ -1184,8 +1191,8 @@ int drm_sched_init(struct drm_gpu_scheduler *sched, const struct drm_sched_init_
- Out_check_own:
- 	if (sched->own_submit_wq)
- 		destroy_workqueue(sched->submit_wq);
--	dev_err(sched->dev, "%s: Failed to setup GPU scheduler--out of memory\n", __func__);
--	return -ENOMEM;
-+
-+	return ret;
- }
- EXPORT_SYMBOL(drm_sched_init);
- 
-@@ -1223,13 +1230,17 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
- {
- 	int i;
- 
-+	atomic_set(&sched->running, -1);
-+	/* Wait for all concurrent starts that haven't seen the teardown flag */
-+	synchronize_srcu(&sched->srcu);
-+
- 	drm_sched_wqueue_stop(sched);
- 
- 	/* Wakeup everyone stuck in drm_sched_entity_flush for this scheduler */
- 	wake_up_all(&sched->job_scheduled);
- 
- 	/* Confirm no work left behind accessing device structures */
--	cancel_delayed_work_sync(&sched->work_tdr);
-+	disable_delayed_work_sync(&sched->work_tdr);
- 
- 	/* Avoid memory leaks if supported by the driver. */
- 	if (sched->ops->cancel_job)
-@@ -1244,6 +1255,8 @@ void drm_sched_fini(struct drm_gpu_scheduler *sched)
- 	kfree(sched->sched_rq);
- 	sched->sched_rq = NULL;
- 
-+	cleanup_srcu_struct(&sched->srcu);
-+
- 	if (!list_empty(&sched->pending_list))
- 		dev_warn(sched->dev, "Tearing down scheduler while jobs are pending!\n");
- }
-@@ -1314,9 +1327,14 @@ EXPORT_SYMBOL(drm_sched_wqueue_ready);
+--- a/fs/smb/client/smbdirect.c
++++ b/fs/smb/client/smbdirect.c
+@@ -220,6 +220,8 @@ void smbd_destroy(struct TCP_Server_Info
   */
- void drm_sched_wqueue_stop(struct drm_gpu_scheduler *sched)
+ int smbd_reconnect(struct TCP_Server_Info *server)
  {
--	WRITE_ONCE(sched->pause_submit, true);
--	cancel_work_sync(&sched->work_run_job);
--	cancel_work_sync(&sched->work_free_job);
-+	int ret;
++	struct smbd_connection *conn;
 +
-+	ret = atomic_cmpxchg(&sched->running, 1, 0);
-+	if (!ret)
-+		return;
-+
-+	disable_work_sync(&sched->work_run_job);
-+	disable_work_sync(&sched->work_free_job);
- }
- EXPORT_SYMBOL(drm_sched_wqueue_stop);
+ 	log_rdma_event(INFO, "reconnecting rdma session\n");
  
-@@ -1331,9 +1349,13 @@ EXPORT_SYMBOL(drm_sched_wqueue_stop);
-  */
- void drm_sched_wqueue_start(struct drm_gpu_scheduler *sched)
+ 	if (!server->smbd_conn) {
+@@ -236,16 +238,17 @@ int smbd_reconnect(struct TCP_Server_Inf
+ 
+ create_conn:
+ 	log_rdma_event(INFO, "creating rdma session\n");
+-	server->smbd_conn = smbd_get_connection(
+-		server, (struct sockaddr *) &server->dstaddr);
+-
+-	if (server->smbd_conn) {
+-		cifs_dbg(VFS, "RDMA transport re-established\n");
+-		trace_smb3_smbd_connect_done(server->hostname, server->conn_id, &server->dstaddr);
+-		return 0;
++	conn = smbd_get_connection(server, (struct sockaddr *)&server->dstaddr);
++	if (IS_ERR(conn)) {
++		server->smbd_conn = NULL;
++		trace_smb3_smbd_connect_err(server->hostname, server->conn_id, &server->dstaddr);
++		return PTR_ERR(conn);
+ 	}
+-	trace_smb3_smbd_connect_err(server->hostname, server->conn_id, &server->dstaddr);
+-	return -ENOENT;
++
++	server->smbd_conn = conn;
++	cifs_dbg(VFS, "RDMA transport re-established\n");
++	trace_smb3_smbd_connect_done(server->hostname, server->conn_id, &server->dstaddr);
++	return 0;
+ }
+ 
+ /* Create a SMBD connection, called by upper layer */
+@@ -302,7 +305,7 @@ static struct smbd_connection *_smbd_get
+ 
+ 	info = kzalloc_obj(*info);
+ 	if (!info)
+-		return NULL;
++		return ERR_PTR(-ENOMEM);
+ 	ret = smbdirect_socket_create_kern(net, &sc);
+ 	if (ret)
+ 		goto socket_init_failed;
+@@ -337,7 +340,7 @@ set_params_failed:
+ 	smbdirect_socket_release(sc);
+ socket_init_failed:
+ 	kfree(info);
+-	return NULL;
++	return ERR_PTR(ret);
+ }
+ 
+ const struct smbdirect_socket_parameters *smbd_get_parameters(struct TCP_Server_Info *server)
+@@ -358,18 +361,25 @@ struct smbd_connection *smbd_get_connect
  {
--	WRITE_ONCE(sched->pause_submit, false);
--	queue_work(sched->submit_wq, &sched->work_run_job);
--	queue_work(sched->submit_wq, &sched->work_free_job);
-+	guard(srcu)(&sched->srcu);
+ 	struct smbd_connection *ret;
+ 	const struct smbdirect_socket_parameters *sp;
+-	int port = SMBD_PORT;
+ 
+-try_again:
+-	ret = _smbd_get_connection(server, dstaddr, port);
++	ret = _smbd_get_connection(server, dstaddr, SMBD_PORT);
+ 
+ 	/* Try SMB_PORT if SMBD_PORT doesn't work */
+-	if (!ret && port == SMBD_PORT) {
+-		port = SMB_PORT;
+-		goto try_again;
++	if (IS_ERR(ret)) {
++		struct smbd_connection *ret2;
 +
-+	if (atomic_cmpxchg(&sched->running, 0, 1))
-+		return;
-+
-+	enable_and_queue_work(sched->submit_wq, &sched->work_run_job);
-+	enable_and_queue_work(sched->submit_wq, &sched->work_free_job);
- }
- EXPORT_SYMBOL(drm_sched_wqueue_start);
++		ret2 = _smbd_get_connection(server, dstaddr, SMB_PORT);
++		/*
++		 * SMBD_PORT only allows iWarp devices and SMB_PORT
++		 * doesn't allow them, the attempt with the wrong
++		 * device type fails with -ENODEV, so we return
++		 * the error of the other one.
++		 */
++		if (!IS_ERR(ret2) || PTR_ERR(ret) == -ENODEV)
++			ret = ret2;
+ 	}
+-	if (!ret)
+-		return NULL;
++	if (IS_ERR(ret))
++		return ret;
  
-@@ -1345,7 +1367,7 @@ EXPORT_SYMBOL(drm_sched_wqueue_start);
-  */
- bool drm_sched_is_stopped(struct drm_gpu_scheduler *sched)
- {
--	return READ_ONCE(sched->pause_submit);
-+	return !atomic_read(&sched->running);
- }
- EXPORT_SYMBOL(drm_sched_is_stopped);
+ 	sp = smbdirect_socket_get_current_parameters(ret->socket);
  
-diff --git a/include/drm/gpu_scheduler.h b/include/drm/gpu_scheduler.h
-index 3b0978fa8cf0..4a20fd571551 100644
---- a/include/drm/gpu_scheduler.h
-+++ b/include/drm/gpu_scheduler.h
-@@ -593,10 +593,11 @@ struct drm_sched_backend_ops {
-  *              guilty and it will no longer be considered for scheduling.
-  * @score: score to help loadbalancer pick a idle sched
-  * @_score: score used when the driver doesn't provide one
-+ * @running: 1 if scheduler is running, 0 if paused, negative if tearing down
-  * @ready: marks if the underlying HW is ready to work
-  * @free_guilty: A hit to time out handler to free the guilty job.
-- * @pause_submit: pause queuing of @work_run_job on @submit_wq
-  * @own_submit_wq: scheduler owns allocation of @submit_wq
-+ * @srcu: SRCU for guaranteeing exclusion between teardown and wqueue_start
-  * @dev: system &struct device
-  *
-  * One scheduler is implemented for each hardware ring.
-@@ -623,10 +624,11 @@ struct drm_gpu_scheduler {
- 	int				hang_limit;
- 	atomic_t                        *score;
- 	atomic_t                        _score;
-+	atomic_t			running;
- 	bool				ready;
- 	bool				free_guilty;
--	bool				pause_submit;
- 	bool				own_submit_wq;
-+	struct srcu_struct		srcu;
- 	struct device			*dev;
- };
- 
+--- a/fs/smb/client/smbdirect.h
++++ b/fs/smb/client/smbdirect.h
+@@ -57,7 +57,7 @@ void smbd_debug_proc_show(struct TCP_Ser
+ #define cifs_rdma_enabled(server)	0
+ struct smbd_connection {};
+ static inline void *smbd_get_connection(
+-	struct TCP_Server_Info *server, struct sockaddr *dstaddr) {return NULL;}
++	struct TCP_Server_Info *server, struct sockaddr *dstaddr) {return ERR_PTR(-EOPNOTSUPP); }
+ static inline int smbd_reconnect(struct TCP_Server_Info *server) {return -1; }
+ static inline void smbd_destroy(struct TCP_Server_Info *server) {}
+ static inline int smbd_recv(struct smbd_connection *info, struct msghdr *msg) {return -1; }
 
--- 
-2.56.1
 
