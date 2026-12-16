@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797387108;
-	b=J/m07mKG/HUTsNQ7sYIeuFeLREguBuuTBmgvCLO7IrGo8kZNjRxz2YW4fOZDeDRF9/oi
-	 nCX0hawiRsRHvZ+MovN95rOFcw6hqULtcWZuyLjkTe3Yx3hfo5FKOxcoZ8GZf1tWZKUI/
-	 meOcv0bvxTuO6mDQGY2JYw5KHaljHFaLvNKMJa/3rj3SDYwF32D7jiWEZKjYC7Zgm41yf
-	 phQ94ps4SbUheTWmDesensEDBnomcnbViqro4PAVY74njD/P/X8jlcE323iW7vzg3H8tK
-	 L137JsQPOUPEWkJqVb7x9zVh0n0rPfrxltQbPe20rKiigVAdf6htVVnBRoHYom3HgYQ==
+	t=1797387109;
+	b=1s5quAS0mEM3orqdnBBNtDJsU2VkZIvvzuQlZU1lXSQcW39q/Zyw/X01CBS1nQ5ZStqF
+	 uGB22HxNJ6pkXMNJOvz+2GQ/SuWDS80KLIvY639ybPkppY7KPcE13TEeAry0+8E8WWRfD
+	 2ZdEdcnE1j6h7hn0D6SgqUkhZ21EBI5M5qJ3kCHGnJUFaGOExxFLrK3kHn1Q0+L7JGdh6
+	 p6CdWlOsLg6nuPpauWDGBAPC5dt5XyWbuKEtNoqppDxZYuyupaREDYURGGbMI+eXZG3K0
+	 9qlpH3wM8xC+gshufbasLyVl7Byr1y0XVmM2Ra1EZfPK6TbYp1ghoVGBPMkQIcY6sgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797387108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387109;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CGa0J8y9PNO8Y+f1adg3/5y8u+eTK5dVKhTdS6ogbTc=;
-	b=5EOwNqzNamjkaqFxUEfewTzayYlog5g3emLUuvT1JIRHwb+23m24a131eGt74ecJhgIw
-	 nnrKW1fl0O77RM49hbTxQwuCAoHneN8QKiWISXaEJXBtVolwETYJttk9TvNezeSz4k6UZ
-	 1tggJZ3BhsmzLqRj83vrNFvQGeuEx/HMgJDSpOvkj4r5jUUXD6cyq65sQY+CHIUV/vAgl
-	 ayoJLs84yBkTcW7PFd38d+82Zqb2UPIzKc1z3YoisDKbodgL+WVp1aS4rPlWqz3+IUSg6
-	 hNMPbly9jyZlWQGEIYOJ5vNW7u9sTOm4xFKKLn89QDUTZLhJ+wggY5rOF636CZPjNAA==
+	bh=1YiaFhbxWouRYKPI8zJhXV0XQIWrS+3lsCA/HrkFRv8=;
+	b=3jWoe3j80C+vvygfgQPOEu2LlmKZS4F1iAa3Nr9y/uOXe2ESbhwMGeqJWS69Hv3+5DIV
+	 z1UnmtUJ3Xjl0XWFlaW0T/hylIaGTft93WhYT1R5dgM3QbBP+AOKCh1S5ItpQ559UHCz2
+	 nvnD/85n9DBNxmhxYi0yeSr2bVBQQ2nU64ehYjTXaE32TZEjS2o8edKxJAWpuLLzkOs2Z
+	 FDYfL3JXOYBSpkY3UyWBUE/PEtncKC/BQsu7cZe2iK129vIYuHlIEuWkGzvvbhwPOw0zx
+	 xc681jO6SV1zG2T3gTSL7ffZezQkxesefMo84D1/jy0MeQnIwiHA55bEJdnl5xqrltg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6zwzjrj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ft3RyTTK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E19C606A31F
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:11:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 010EF606A31F
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:11:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S6zwzjrj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95BE51F00936;
-	Wed, 16 Dec 2026 02:11:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ft3RyTTK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BCBE1F01562;
+	Wed, 16 Dec 2026 02:11:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797387108;
-	bh=CGa0J8y9PNO8Y+f1adg3/5y8u+eTK5dVKhTdS6ogbTc=;
+	bh=1YiaFhbxWouRYKPI8zJhXV0XQIWrS+3lsCA/HrkFRv8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S6zwzjrj4UjkC2GThbtfVhdEwGAht76AA1670SHliSZmbw5TULkc3g8xaaHeH2cyd
-	 YnLQp5+kRM1NOXnuPyyCNVfqU75CzChBi09Fm0mt+sqbtOqGI23gy7exrzEGUh4Mxr
-	 JMLQ3gNEFEOYgiV0KwzcvaWfkGRvHvLbYaXDFoWfSHps65aV8cNgdPAMQzfEf4hBIy
-	 WXaurzOBjgOOaWUU9noEUo6pAG+1Hm0eU2pfTnnAvYlnp+vwJnN2DHo9sIrkXWGkkV
-	 gcOPJcbYYjVFs7xlJqH/qZOA4M07fGK6m0MFky2Cq8SxasHSRJ1xks/7GtLRA+vxHW
-	 MWX7HuLaLChgA==
+	b=ft3RyTTKtMHzzVMFG2Frhdl8IaZ4gHpY1NxJ/22Lj4EXa3pyUl6z/T9sTtI8/IYKz
+	 mBiflc+xtiMOfWl+hri66HGVtiMYXZc78VFxw9TFAtnDGmrIEJBI6uYf+Y9ctnKoWt
+	 aGU9wqp11r1y9ha2oMStRnvEKoBkDTHkaLRr6rfiWKjCZd4FnYljTEkhmXZfGzTWYG
+	 Ivl1h7zcateClgU1xdI7644Rabe852cdoVJV62xE7s1kC6T7nzmcfouNT6snp+vbBQ
+	 Fnbn9APuimy4G/ON9SzTjU7/S4dr448iLwSB9t4bPL0cjNPB985pAhBkWZ88ZHM7zS
+	 d3N71sCXETp6A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: yangyun <yangyun50@huawei.com>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+Cc: Miklos Szeredi <mszeredi@redhat.com>,
+	Sashiko <sashiko-bot@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 1/2] fuse: remove useless IOCB_DIRECT in fuse_direct_read/write_iter
-Date: Tue, 15 Dec 2026 21:11:45 -0500
-Message-ID: <20261216021124.1521963-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y 2/2] fuse: don't truncate under a shared inode lock in fuse_direct_IO()
+Date: Tue, 15 Dec 2026 21:11:46 -0500
+Message-ID: <20261216021124.1521963-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121516-dynasty-enduring-b605@gregkh>
+In-Reply-To: <20261216021124.1521963-1-sashal@kernel.org>
 References: <2026121516-dynasty-enduring-b605@gregkh>
+ <20261216021124.1521963-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,61 +62,133 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: yangyun <yangyun50@huawei.com>
+From: Miklos Szeredi <mszeredi@redhat.com>
 
-[ Upstream commit cc23d537e56153560bb2f88fd826675a5a8c6af6 ]
+[ Upstream commit 19a98978259e6b447d1eb2eaba35d897762b4ab5 ]
 
-Commit 23c94e1cdcbf ("fuse: Switch to using async direct IO
-for FOPEN_DIRECT_IO") gave the async direct IO code path in the
-fuse_direct_read_iter() and fuse_direct_write_iter(). But since
-these two functions are only called under FOPEN_DIRECT_IO is set,
-it seems that we can also use the async direct IO even the flag
-IOCB_DIRECT is not set to enjoy the async direct IO method. Also
-move the definition of fuse_io_priv to where it is used in fuse_
-direct_write_iter.
+On a failed write fuse_direct_IO() rolls back the i_size extension done
+by a partially completed extending write.
 
-Signed-off-by: yangyun <yangyun50@huawei.com>
+	/* For extending writes we already hold exclusive lock */
+	if (ret < 0 && offset + count > i_size)
+		fuse_do_truncate(file);
+
+The comment states the safety argument: if the write extends past EOF,
+then fuse_dio_lock() must have taken the inode lock exclusively, so
+fuse_do_truncate() -> fuse_do_setattr() -> fuse_set_nowrite() is
+serialized against other truncates.
+
+That argument does not hold, because the two sides test different
+snapshots of i_size.  fuse_dio_wr_exclusive_lock() decides on the lock
+mode using fuse_io_past_eof(), and fuse_direct_IO() re-reads
+i_size_read() afterwards.  i_size is not protected by the inode lock in
+fuse, only by fi->lock, so it can shrink in between.
+
+Fix this by only rolling back when the inode lock is held exclusively,
+which is what fuse_do_truncate() requires.  Pass that down from
+fuse_direct_write_iter(), which already knows; the ->direct_IO instance
+is only reached for writes through generic_file_direct_write() from
+fuse_cache_write_iter(), which always holds the lock exclusively.  It is
+also reached for reads from generic_file_read_iter() with no inode lock
+held at all, but the rollback is write-only, so the flag is ignored
+there.
+
+Skipping the rollback in the shared case is correct: the write was
+non-extending when the lock mode was decided, so there is nothing to roll
+back.  Should a concurrent shrink have left i_size larger than the
+server's size, fuse_invalidate_attr_mask(FUSE_STATX_MODSIZE) has already
+been called and the next getattr resyncs it.
+
+Fixes: 153524053bbb ("fuse: allow non-extending parallel direct writes on the same file")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-dd214614-11a0-4836-a4f8-d013da3d86b7
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
-Stable-dep-of: 19a98978259e ("fuse: don't truncate under a shared inode lock in fuse_direct_IO()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/fuse/file.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ fs/fuse/file.c | 35 +++++++++++++++++++++++++++++------
+ 1 file changed, 29 insertions(+), 6 deletions(-)
 
 diff --git a/fs/fuse/file.c b/fs/fuse/file.c
-index 6eaa85819531a..f6d6ab235917c 100644
+index f6d6ab235917c..65b1376698007 100644
 --- a/fs/fuse/file.c
 +++ b/fs/fuse/file.c
-@@ -1711,7 +1711,7 @@ static ssize_t fuse_direct_read_iter(struct kiocb *iocb, struct iov_iter *to)
+@@ -1705,14 +1705,15 @@ static ssize_t __fuse_direct_read(struct fuse_io_priv *io,
+ 	return res;
+ }
+ 
+-static ssize_t fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter);
++static ssize_t __fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter,
++				bool exclusive);
+ 
+ static ssize_t fuse_direct_read_iter(struct kiocb *iocb, struct iov_iter *to)
  {
  	ssize_t res;
  
--	if (!is_sync_kiocb(iocb) && iocb->ki_flags & IOCB_DIRECT) {
-+	if (!is_sync_kiocb(iocb)) {
- 		res = fuse_direct_IO(iocb, to);
+ 	if (!is_sync_kiocb(iocb)) {
+-		res = fuse_direct_IO(iocb, to);
++		res = __fuse_direct_IO(iocb, to, true);
  	} else {
  		struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
-@@ -1725,7 +1725,6 @@ static ssize_t fuse_direct_read_iter(struct kiocb *iocb, struct iov_iter *to)
- static ssize_t fuse_direct_write_iter(struct kiocb *iocb, struct iov_iter *from)
- {
- 	struct inode *inode = file_inode(iocb->ki_filp);
--	struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
- 	ssize_t res;
- 	bool exclusive;
  
-@@ -1733,9 +1732,11 @@ static ssize_t fuse_direct_write_iter(struct kiocb *iocb, struct iov_iter *from)
- 	res = generic_write_checks(iocb, from);
+@@ -1733,7 +1734,7 @@ static ssize_t fuse_direct_write_iter(struct kiocb *iocb, struct iov_iter *from)
  	if (res > 0) {
  		task_io_account_write(res);
--		if (!is_sync_kiocb(iocb) && iocb->ki_flags & IOCB_DIRECT) {
-+		if (!is_sync_kiocb(iocb)) {
- 			res = fuse_direct_IO(iocb, from);
+ 		if (!is_sync_kiocb(iocb)) {
+-			res = fuse_direct_IO(iocb, from);
++			res = __fuse_direct_IO(iocb, from, exclusive);
  		} else {
-+			struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
+ 			struct fuse_io_priv io = FUSE_IO_PRIV_SYNC(iocb);
+ 
+@@ -3061,8 +3062,13 @@ static inline loff_t fuse_round_up(struct fuse_conn *fc, loff_t off)
+ 	return round_up(off, fc->max_pages << PAGE_SHIFT);
+ }
+ 
++/*
++ * @exclusive tells whether the inode lock is held exclusively.  Only then is
++ * it allowed to truncate the file in the error path below.  It is only looked
++ * at for writes, so read callers may pass anything.
++ */
+ static ssize_t
+-fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
++__fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter, bool exclusive)
+ {
+ 	DECLARE_COMPLETION_ONSTACK(wait);
+ 	ssize_t ret = 0;
+@@ -3149,14 +3155,31 @@ fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
+ 
+ 	if (iov_iter_rw(iter) == WRITE) {
+ 		fuse_write_update_attr(inode, pos, ret);
+-		/* For extending writes we already hold exclusive lock */
+-		if (ret < 0 && offset + count > i_size)
++		/*
++		 * Rolling back a failed extending write needs the exclusive
++		 * inode lock.  The i_size read above may have raced with a
++		 * concurrent shrink by the server, in which case this is not
++		 * an extending write after all and there's nothing to roll
++		 * back; the attributes were invalidated above anyway.
++		 */
++		if (exclusive && ret < 0 && offset + count > i_size)
+ 			fuse_do_truncate(file);
+ 	}
+ 
+ 	return ret;
+ }
+ 
++/*
++ * Writes only get here through generic_file_direct_write(), which is always
++ * invoked with the inode lock held exclusively.  Reads also get here from
++ * generic_file_read_iter() without any inode lock, but @exclusive is not
++ * looked at in that case.
++ */
++static ssize_t fuse_direct_IO(struct kiocb *iocb, struct iov_iter *iter)
++{
++	return __fuse_direct_IO(iocb, iter, true);
++}
 +
- 			res = fuse_direct_io(&io, from, &iocb->ki_pos,
- 					     FUSE_DIO_WRITE);
- 			fuse_write_update_attr(inode, iocb->ki_pos, res);
+ static int fuse_writeback_range(struct inode *inode, loff_t start, loff_t end)
+ {
+ 	int err = filemap_write_and_wait_range(inode->i_mapping, start, LLONG_MAX);
 -- 
 2.53.0
 
