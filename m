@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441891;
-	b=htC4mOzjsrdttsUDijZZnc25J6VVXfxuyG9t3GsVc7ibzH/+2okv4Iu5VdIJxBun6w8P
-	 7c9LRNjifMwBBIoMsvFVzH6HrJozrswzCsYTB/7g+LW+fi6YMfDZLx7rEe3MjVlaDPlip
-	 guDPtSx/m500jCb/7d3ttILNhGTlYBy9iO/xx03x/NkwEY8JIUEUB30d+2loPkCZXTj+c
-	 P3hpu94m/ZcaGRD3022MHB7A+Uqrtg9vsMYENWWLFV7nb1xP/XWEf3doQiMKZCJWdMzGQ
-	 vsC6FarLOBvELqvt0fHOwZP/SnDDfSignul3cA31L1e/wDmNV7sT8PEQ1CtELzA1htw==
+	t=1797441897;
+	b=tXed8IeqF54y5Psu5Yba6wNyipZX3BWOGPajImD50y6oOCZ6AJFlVqFbC97w43OtQt0Z
+	 rKQIeXHECbXLL7dz7AGDmcpqlIyvM1z9n6exFgPcriiahhmeGPjoQuppJ2UM7DWFSo+ov
+	 HVEoEuMXkO1kYkGuHOH/SESNObnOzXI3nLSJ725uZCsLdlOQTY4cr8pE6MZv9HTfYr3V2
+	 hPf4+U8X1v1Ph6vgFQ8InE3PhMftB1qowYKr+zwDxkvpjVdAaBbQt/5VxELFODU7YSI0u
+	 aYqzZeIkSEHySjX9O6XBWdOUdJmXj9197pdGAe4k6Z1B9QF/MPvUVWKukFDL7K8Xwdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441897;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=tZrHrcgc5YDFDFLQOCq8xNHNtNugg/curDTegZT9aWg=;
-	b=I7NSDRYw/4V14Vpo8hUiLDjrtd6RnxMv3cztKJzUZ3qm22dkE4cEuRfACg+mwpE2JruA
-	 Fq1sVYpH9mjhRUcCQDq8P0dZ/HvRuEEFTcONEtq9YVcwHPgu8GAM+aEMtMzhMaty9kz2J
-	 ZYwOlvEVoFIuh/d2MOjxL2NCE6KCcg+ObaOfCRt4P9RPaIpD1+qW+3t8Ul0QaLOzSBeb/
-	 H43Twv3QpalXrz5peoU8V7deSKeTVRS9tkUKEwJKA4pfy5OYgxNfkO6XevrzlbNS3jsC9
-	 5L0/ZiBusuACj7Z37GLkuWH3O5G5tLpku2EZ84S3tt5VhHm/HitFFP7SJvQUPavZLeg==
+	bh=PlkosnJtOnKhGL2ecF70vK2YBSvudf6Js356Au1AshE=;
+	b=xSeVK119IyIHfM9mWWfmRQd3MYQc/jCwvt9lerK3IJiJnfcAhlzQ20ZOSTZL5vdKwY6w
+	 OHzJtNgUizxoExTsS37iDnhWf6IQn86viGNvOQzGhes47XIrnJ6M9iZ8/Ol9ODp5JIRG2
+	 xFiab+frQ/0rZ3lvwuMfRg6ucKdmDOzEstpMnabtcUa0x9rRZWJ7VdobAdMYdx99W0YIV
+	 PrLX7+lziZ8KLrOIJAeKO2NwBnFRd6g2V5wKHpnGc4s2S5zF5QF7KZrCsJZ8a5iKa8WkW
+	 dF6NWGONEw+MK+uw2Yy6jTW4PWS3cfQB2lHgHZ9mhDczjq5vSNWKwctyc9k1mW7SSpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YdcrjoDE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=INKdYxqk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EA75606A31D;
-	Wed, 16 Dec 2026 17:24:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2189606A336;
+	Wed, 16 Dec 2026 17:24:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YdcrjoDE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEED31F01562;
-	Wed, 16 Dec 2026 17:24:50 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=INKdYxqk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 52B871F01568;
+	Wed, 16 Dec 2026 17:24:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441891;
-	bh=tZrHrcgc5YDFDFLQOCq8xNHNtNugg/curDTegZT9aWg=;
+	s=korg; t=1797441896;
+	bh=PlkosnJtOnKhGL2ecF70vK2YBSvudf6Js356Au1AshE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YdcrjoDEoxpxL37ZYp34DZeY/6wvvMJ4SLpcE2UdmtxDEW0Gzcwn3W1vICeEpsf/8
-	 2u9IK5OLZ30I/K4T7ELpGYrtKhbJ6Es5/0huLlvvYrnVDTgh6EUQ/EzNJ084diM0wS
-	 EUoiPik4nQ81cVrwMQaWpF484XdaO53rLJMxuiPs=
+	b=INKdYxqk+0xvWJ/pcMe5LPepFShbOoNfKEFN1mqIZ5Uys//XmDoTXlxUb2llh9rGg
+	 vUvJ9f1TJiyBQ5Sc4eEGQSV+Y2kB5c7C5QnloXmVtqj0eba43sW3CbcvHXhEsVPiyR
+	 TASu+4jiyUWKCuK26Abo1vinB2vpe/Ov8pqlkqVk=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Stefan Schmidt <stefan@datenfreihafen.org>
-Subject: [PATCH 6.12 585/747] 6lowpan: fix netdev_priv() type confusion in lowpan_event()
-Date: Wed, 16 Dec 2026 15:50:55 +0100
-Message-ID: <20261216145321.434116996@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	syzbot+28cf08dec5895bd562e6@syzkaller.appspotmail.com,
+	Chaithanya Lagisetty <nagachaithanya9911@gmail.com>
+Subject: [PATCH 6.12 551/747] usb: gadget: f_loopback: fix descriptor leak on unbind
+Date: Wed, 16 Dec 2026 15:50:21 +0100
+Message-ID: <20261216145320.634664379@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,80 +68,86 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Roman Gushchin <roman.gushchin@linux.dev>
+From: Chaithanya Lagisetty <nagachaithanya9911@gmail.com>
 
-commit 092207b6f1b6da952d9fd71aa92a5215e20bc6c9 upstream.
+commit 3b6b2bb5170c0840fa0f68d6106aa79152b7ef56 upstream.
 
-lowpan_event() assumes any netdevice with dev->type == ARPHRD_6LOWPAN
-has a struct lowpan_dev in netdev_priv(dev). However, non-6LoWPAN
-devices can also have ARPHRD_6LOWPAN, e.g. a TUN device via TUNSETLINK
-or a bonding device inheriting dev->type from its lower device.
+loopback_bind() allocates descriptor copies through
+usb_assign_descriptors(), but f_loopback does not release them during
+the unbind path. On every bind/unbind cycle of the gadget (for example
+by repeatedly writing the UDC attribute through configfs) a new set of
+descriptors is allocated while the previous ones are leaked. syzbot
+reported this via kmemleak:
 
-Bringing such a device up or down causes lowpan_event() to read and
-overwrite unrelated netdev_priv() memory. Since unprivileged users can
-create TUN and bonding devices in a user and network namespace, they
-can corrupt struct bonding and trigger a slab use-after-free.
+  BUG: memory leak
+  unreferenced object 0xffff888016b8f180 (size 64):
+    comm "repro", pid 5613
+    backtrace:
+      __kmalloc_noprof+0x3bf/0x550
+      usb_copy_descriptors+0x6c/0x160
+      usb_assign_descriptors+0x48/0x180
+      loopback_bind+0xff/0x120
+      usb_add_function+0xca/0x270
+      configfs_composite_bind+0x667/0x9b0
+      gadget_bind_driver+0xed/0x390
 
-Also check dev->ndisc_ops == &lowpan_ndisc_ops, which is set only by
-lowpan_register_netdevice() on genuine 6LoWPAN devices.
+Move descriptor cleanup to a new loopback_unbind() callback that frees
+them with usb_free_all_descriptors(), matching the lifecycle used by
+other gadget functions such as f_acm. With descriptors released during
+unbind, the usb_free_all_descriptors() call in lb_free_func() becomes
+redundant and can be removed.
 
-Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
-Fixes: 5609c185f24d ("6lowpan: iphc: add support for stateful compression")
-Fixes: 2ad3ed59198c ("6lowpan: add 802.15.4 short addr slaac")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-97b284e0-576e-4373-b62f-eb132f482b91
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
-Link: https://lore.kernel.org/20261106225930.1379968-1-roman.gushchin@linux.dev
-Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+Tested with CONFIG_DEBUG_KMEMLEAK=y, CONFIG_USB_CONFIGFS_F_LB_SS=y and
+CONFIG_USBIP_VUDC=y by running the syzbot reproducer in QEMU with
+kmemleak=on. The patched and unpatched kernels were built from the same
+tree, config and compiler, so this patch is the only difference between
+them. Without it, five reproducer iterations produce three leak reports,
+every one of them through loopback_bind(). With it applied, 25
+iterations produce none and kmemleak stays silent.
+
+Fixes: 10287baec761 ("usb: gadget: always update HS/SS descriptors and create a copy of them")
+Cc: stable <stable@kernel.org>
+Reported-by: syzbot+28cf08dec5895bd562e6@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=28cf08dec5895bd562e6
+Tested-by: Chaithanya Lagisetty <nagachaithanya9911@gmail.com>
+Assisted-by: Cursor:claude-opus-5
+Signed-off-by: Chaithanya Lagisetty <nagachaithanya9911@gmail.com>
+Link: https://patch.msgid.link/20260915084417.131614-1-nagachaithanya9911@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/6lowpan/6lowpan_i.h |   13 ++++++++++---
- net/6lowpan/core.c      |    2 +-
- 2 files changed, 11 insertions(+), 4 deletions(-)
+ drivers/usb/gadget/function/f_loopback.c |    7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
---- a/net/6lowpan/6lowpan_i.h
-+++ b/net/6lowpan/6lowpan_i.h
-@@ -2,19 +2,26 @@
- #ifndef __6LOWPAN_I_H
- #define __6LOWPAN_I_H
- 
-+#include <linux/if_arp.h>
- #include <linux/netdevice.h>
- 
- #include <net/6lowpan.h>
- 
--/* caller need to be sure it's dev->type is ARPHRD_6LOWPAN */
-+extern const struct ndisc_ops lowpan_ndisc_ops;
-+
-+static inline bool lowpan_is_dev(const struct net_device *dev)
-+{
-+	return dev->type == ARPHRD_6LOWPAN &&
-+	       dev->ndisc_ops == &lowpan_ndisc_ops;
-+}
-+
-+/* caller must ensure lowpan_is_dev(dev) is true */
- static inline bool lowpan_is_ll(const struct net_device *dev,
- 				enum lowpan_lltypes lltype)
- {
- 	return lowpan_dev(dev)->lltype == lltype;
+--- a/drivers/usb/gadget/function/f_loopback.c
++++ b/drivers/usb/gadget/function/f_loopback.c
+@@ -216,6 +216,11 @@ autoconf_fail:
+ 	return 0;
  }
  
--extern const struct ndisc_ops lowpan_ndisc_ops;
--
- int addrconf_ifid_802154_6lowpan(u8 *eui, struct net_device *dev);
++static void loopback_unbind(struct usb_configuration *c, struct usb_function *f)
++{
++	usb_free_all_descriptors(f);
++}
++
+ static void lb_free_func(struct usb_function *f)
+ {
+ 	struct f_lb_opts *opts;
+@@ -226,7 +231,6 @@ static void lb_free_func(struct usb_func
+ 	opts->refcnt--;
+ 	mutex_unlock(&opts->lock);
  
- #ifdef CONFIG_6LOWPAN_DEBUGFS
---- a/net/6lowpan/core.c
-+++ b/net/6lowpan/core.c
-@@ -113,7 +113,7 @@ static int lowpan_event(struct notifier_
- 	struct in6_addr addr;
- 	int i;
+-	usb_free_all_descriptors(f);
+ 	kfree(func_to_loop(f));
+ }
  
--	if (dev->type != ARPHRD_6LOWPAN)
-+	if (!lowpan_is_dev(dev))
- 		return NOTIFY_DONE;
+@@ -442,6 +446,7 @@ static struct usb_function *loopback_all
  
- 	idev = __in6_dev_get(dev);
+ 	loop->function.name = "loopback";
+ 	loop->function.bind = loopback_bind;
++	loop->function.unbind = loopback_unbind;
+ 	loop->function.set_alt = loopback_set_alt;
+ 	loop->function.disable = loopback_disable;
+ 	loop->function.strings = loopback_strings;
 
 
