@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420567;
-	b=r8xY5jsC+cn50rPSa+5Z0M1b9i1pUfW2dUEgLehMtZstppKFhwRjUX7Ob+kIpjIIAq/K
-	 QOigUR6IssHF8gGrEzlSuNJp2Uhvf62SeKAaIaKm2ovUHmXFSZBsHRxwXRerg+B4GJk+a
-	 GB4Kq/Y3wbHMT7ysq+zyYa6VIcmL7CbFYVXKNaVDK3u+tR3Nb2ZaAOu7nf7kkHUJ6Esuz
-	 XfakhcTJy9NnMLNW/ReVD0jh+zgi5y/JcHk/6+ULtCBs0J5XqT9u7nrjYKEBHz14sIXhK
-	 TfAipkgHGoBzByQ0SOQAiiiWWIBy2pgh+7HxqyinzrK8zhl10zJTBkvg7ZqSgLs+rpA==
+	t=1797420569;
+	b=ywZ+8ifFE88HIKLRKotMy2LHj+01Qo01XIIiBNlt9s3VuraOdrhhd16q8bvdUnnux8h2
+	 HME6k9dhj2gBs2Uy8Oby/WvR1s5NqiW92ifTXWVKzRr9he1sZ03Adaa5Y0fkte0uI03jy
+	 Ej/JscEBmgfjNE9uHrMTZK8ATiExIg3kPNSB4JNhVeUM69SZ3RmpqokqQ7Nfnl/PAhJeh
+	 bXmMu50p04Rt6bB1uUusRTDtYVK6qQ4P6UOUZX9U64/3ejlYyTYOdJIUTYrukPZQkiZTN
+	 RNlU5cJF7FUSXn93ucZUAifAJHxQcyGzP3qGpkmmhL7x7RWpVd60M3z/HP+P/HJE9ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420569;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=alyLRsMOoOMvT/c+vt7zd7X0GAbaiOgQ4dgoV6GoDZE=;
-	b=UM61YXr0wl9CI9G2RGyZ+1jSUPRUEg+sdIUUWUtbYAQ5D06Tw6jcTL8p89GTqiFFCih1
-	 PxxwGcbn5Eo/gyDi7anhOtwk5gHCO3GH3VXUmNJZi2C8io49z1ha0jqnveGWMOL8jmQkM
-	 9Ap7NUGxX9A0zxlpAKCdSZ9nPXZVWwxp8+JwMU+bD2hOh81g9aXjnAy0fy+r7j+xszMwL
-	 doHqLKUEiQA5Blc3BtTfUR15lrKb8rUUBMyDpq6UzbD6GehukLH3ZtQ83L0QhHLOs6NS0
-	 lABqw/gfVKxZI5ZWhKtGy5QZ6OfaHO1Zgbe0S2E2L3Mth9vFJR+6oh+Qs2j1oUFTGrg==
+	bh=50/jbbjGERPZcSnMs32L3yW63LgOj/f/3nTjFi3H1Ek=;
+	b=BJTXgHjwsokqLASdWsnH+1+9rIvPisBPyZZXxdjKAxjPINdpCUOle3vDmZzPQ8GU18+0
+	 0wOYVj19UMcloqzzUuSw7wlIKXReYLcK75cCZmAWHe19rM6x9S55L9NZw3mPD63hM2TvY
+	 eppZSopLnI2Jh64ff75na5d8WuuRQV2cB8SPpQJoQPXmOpeWtpSkrdHvXHA1IQPtf7/hb
+	 yiei0volTUXOwUnudLQimH4DwGDERY2ttt9DbO+slxNPtOs6i/VHrEml0s3rIInWDKFgP
+	 t+JGRyHme7P2bzrq9EllXfxO405u3mScqdEhQnkNEsPb0KaJ+3rfXN58nZyBrAKbjUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEDm93gL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2ON9d4bj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F08B606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:29:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1224606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:29:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YEDm93gL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 744CA1F00936;
-	Wed, 16 Dec 2026 11:29:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2ON9d4bj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 313F31F00936;
+	Wed, 16 Dec 2026 11:29:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420567;
-	bh=alyLRsMOoOMvT/c+vt7zd7X0GAbaiOgQ4dgoV6GoDZE=;
+	s=korg; t=1797420569;
+	bh=50/jbbjGERPZcSnMs32L3yW63LgOj/f/3nTjFi3H1Ek=;
 	h=Subject:To:Cc:From:Date;
-	b=YEDm93gLao03TxI7RcKyGcfeSM2caj0HODMACjmi2pKH+fEOl4aor9VEYGcFuPCGL
-	 UPZC1Ep8/hhoZtampeN+sf+DhxQfsdYAGSQH4zMmMsZgbRdb8ZF9A64QYytzU6XAYG
-	 B9aBx3/IP1UVM9SG+4mjMIWjXEE64w3a02yAHm0g=
-Subject: FAILED: patch "[PATCH] virtiofs: fix DAX range leak on unmount" failed to apply to 6.1-stable tree
-To: mszeredi@redhat.com,gmaglione@redhat.com,liwang@kylinos.cn,sashiko-bot@kernel.org,stable@vger.kernel.org
+	b=2ON9d4bjiiHh43dGSH39I9vIw6wjuC/fpRkkp/5gAnnpp//2qZ/F80U5YQDr7n3Nb
+	 8Nb/3w1vG0i9xyD7elK/W5ZfPnuODYMDvhvyhVgo8Ky/4G3IhWm4qHdEqwJY9Rn15f
+	 Mad/0yC6sbSZL1B7GztJvE+0jMAHSEODZBJxN8Es=
+Subject: FAILED: patch "[PATCH] virtiofs: fix forget leak on submount unmount" failed to apply to 7.3-stable tree
+To: mszeredi@redhat.com,gmaglione@redhat.com,liwang@kylinos.cn,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:46:52 +0100
-Message-ID: <2026121652-unrelated-curtly-c9dd@gregkh>
+Date: Wed, 16 Dec 2026 10:46:57 +0100
+Message-ID: <2026121657-giddiness-swivel-baf1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x af26326fe13156b7352d6fb31300322703f7d276
+git cherry-pick -x 19b83abcff62ebe2e32d8c1ff512ceabf7fafbe7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121652-unrelated-curtly-c9dd@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121657-giddiness-swivel-baf1@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,61 +79,102 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From af26326fe13156b7352d6fb31300322703f7d276 Mon Sep 17 00:00:00 2001
+From 19b83abcff62ebe2e32d8c1ff512ceabf7fafbe7 Mon Sep 17 00:00:00 2001
 From: Miklos Szeredi <mszeredi@redhat.com>
-Date: Tue, 24 Nov 2026 17:03:31 +0100
-Subject: [PATCH] virtiofs: fix DAX range leak on unmount
+Date: Wed, 25 Nov 2026 16:22:32 +0100
+Subject: [PATCH] virtiofs: fix forget leak on submount unmount
 
 generic_shutdown_super() clears SB_ACTIVE before calling evict_inodes(),
-so at unmount time fuse_evict_inode() skipped fuse_vdax_inode_cleanup()
-for every remaining inode.  The DAX ranges owned by those inodes stay on
-fc->vdax->busy_ranges instead of being returned to the free pool, and
-fuse_vdax_conn_free() only frees free_ranges before kfree()ing the
-connection, so the busy fuse_dax_mapping objects are leaked.  Nothing
-warns about it: fuse_free_inode() kfree()s fi->vdax without checking
-that the interval tree is empty.
+so fuse_evict_inode() skipped both the FUSE_FORGET for fi->nlookup and
+fuse_cleanup_submount_lookup() for every remaining inode.
 
-Call fuse_vdax_inode_cleanup() regardless of SB_ACTIVE.  That is what
-virtio_fs_conn_destroy() has always assumed ("Soon evict_inodes() will
-be called which will free all memory ranges belonging to all inodes").
-Unlike the FORGET in the same block, which is pointless once DESTROY has
-been sent, the DAX cleanup is the only thing there that owns memory.
+For a full unmount that is mostly fine: FUSE_DESTROY has already told the
+server to drop everything.  But a submount unmount takes the same path
+with the connection still alive: fuse_mount_remove() returns false, so
+fuse_conn_destroy() is not called and no FUSE_DESTROY is sent.  The
+server then keeps the lookup count of every inode of the submount for the
+lifetime of the connection, which can be arbitrarily long if the parent
+mount stays around and submounts come and go.
 
-On a full unmount virtio_fs_conn_destroy() has already run by the time
-evict_inodes() is called, so the FUSE_REMOVEMAPPING requests sent by
-fuse_vdax_inode_cleanup() fail with -ENOTCONN, which
-inode_reclaim_dmap_range() ignores.  On a submount unmount the
-connection is still alive and those requests are both valid and needed.
+fuse_submount_lookup is worse, because it is freed nowhere else: the
+object and its embedded forget are leaked on any unmount, including a
+full one, for every inode that has one.
 
-Fixes: c2d0ad00d948 ("virtiofs: implement dax read/write operations")
+Queue both regardless of SB_ACTIVE.  On a full unmount, and on an aborted
+connection, fuse_conn_destroy() has disconnected the input queue before
+inodes are evicted, so both fuse_dev_queue_forget() and
+virtio_fs_send_forget() just free the link; fc->chan stays valid until
+fuse_free_conn(), well after evict_inodes().
+
+A failed mount is different: sb->s_root is NULL, so fuse_sb_destroy()
+never calls fuse_conn_destroy() and the input queue stays connected.
+Anything queued on it would be leaked, as the forget list is drained
+only by fuse_chan_abort().  Nothing is queued there, though: the only
+inode such a mount evicts is the root, which has no submount lookup and,
+since commit f40abd54ccdf ("fuse: don't take a lookup count on the root
+inode"), no lookup count either.  That commit is a prerequisite for this
+one.
+
+Fixes: c4d361f66ac9 ("fuse: share lookup state between submount and its parent")
+Cc: <stable@vger.kernel.org> # f40abd54ccdf: fuse: don't take a lookup count on the root inode
 Cc: <stable@vger.kernel.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-3b38f8c0-5e4a-4c21-87a6-4f96cc3cf147
 Reviewed-by: Li Wang <liwang@kylinos.cn>
 Reviewed-by: German Maglione <gmaglione@redhat.com>
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-index 20fbc99f3590..344fcb55a64b 100644
+index 7849cbbdcab6..a69d6a7701ac 100644
 --- a/fs/fuse/inode.c
 +++ b/fs/fuse/inode.c
-@@ -150,11 +150,16 @@ static void fuse_evict_inode(struct inode *inode)
+@@ -141,6 +141,7 @@ static void fuse_cleanup_submount_lookup(struct fuse_conn *fc,
+ static void fuse_evict_inode(struct inode *inode)
+ {
+ 	struct fuse_inode *fi = get_fuse_inode(inode);
++	struct fuse_conn *fc = get_fuse_conn(inode);
  
- 	truncate_inode_pages_final(&inode->i_data);
- 	clear_inode(inode);
+ 	/* Will write inode on close/munmap and in all other dirtiers */
+ 	WARN_ON(inode_state_read_once(inode) & I_DIRTY_INODE);
+@@ -157,19 +158,30 @@ static void fuse_evict_inode(struct inode *inode)
+ 	 */
+ 	if (FUSE_IS_VDAX(inode))
+ 		fuse_vdax_inode_cleanup(inode);
 +	/*
-+	 * Must be done unconditionally: the DAX ranges owned by this inode
-+	 * are freed nowhere else, so skipping this on an inactive
-+	 * superblock would leak them.
++	 * Must be done unconditionally as well: on a submount unmount the
++	 * connection stays alive and no FUSE_DESTROY is sent, so without
++	 * this the server keeps the lookup counts of every inode in the
++	 * submount for the lifetime of the connection.  The
++	 * fuse_submount_lookup object is freed nowhere else, so skipping it
++	 * leaks that too.  On a full unmount or an aborted connection the
++	 * input queue is already disconnected, so fuse_chan_queue_forget()
++	 * just frees the forget.  A failed mount does not disconnect the
++	 * queue, but the only inode it evicts is the root, which carries
++	 * neither a lookup count nor a submount lookup.
 +	 */
-+	if (FUSE_IS_VDAX(inode))
-+		fuse_vdax_inode_cleanup(inode);
++	if (fi->nlookup) {
++		fuse_chan_queue_forget(fc->chan, fi->forget, fi->nodeid,
++				       fi->nlookup);
++		fi->forget = NULL;
++	}
++
++	if (fi->submount_lookup) {
++		fuse_cleanup_submount_lookup(fc, fi->submount_lookup);
++		fi->submount_lookup = NULL;
++	}
++
  	if (inode->i_sb->s_flags & SB_ACTIVE) {
- 		struct fuse_conn *fc = get_fuse_conn(inode);
- 
--		if (FUSE_IS_VDAX(inode))
--			fuse_vdax_inode_cleanup(inode);
- 		if (fi->nlookup) {
- 			fuse_chan_queue_forget(fc->chan, fi->forget, fi->nodeid,
- 					       fi->nlookup);
+-		struct fuse_conn *fc = get_fuse_conn(inode);
+-
+-		if (fi->nlookup) {
+-			fuse_chan_queue_forget(fc->chan, fi->forget, fi->nodeid,
+-					       fi->nlookup);
+-			fi->forget = NULL;
+-		}
+-
+-		if (fi->submount_lookup) {
+-			fuse_cleanup_submount_lookup(fc, fi->submount_lookup);
+-			fi->submount_lookup = NULL;
+-		}
+ 		/*
+ 		 * Evict of non-deleted inode may race with outstanding
+ 		 * LOOKUP/READDIRPLUS requests and result in inconsistency when
 
