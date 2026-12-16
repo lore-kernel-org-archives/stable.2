@@ -1,92 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.159.246.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415595;
-	b=VJ2o9z1+85EhIQ3or1tJfRVEvOuSftUg3xwSF4BYDpbTnpsXu6e3DQoQVK2HwI0yccZe
-	 U5S4VzrfGhRp1kPhRwpRnAdy2YcCshdlHbFPE01KaafuqOsJJaLDQSbgpMLf94tmYeWif
-	 O68eTe1k+Nh+8WycOUKBb1MkMVgJN8szO0ue5s6SmLJ5BVBO6dwGub/1epL4m9vahOeaN
-	 lekh03WeE9GDRyzOQuJILW5gnPCJpjoQ30z4YPj/eKLsLr5f+63Uj6cUxnO4UAGiG+1ab
-	 6p1eOs5y35++aOfsoTDPBLTid39947cfHKf8Ov4iaZ0xaaf/Grfml8EHVokX3vd1fbQ==
+	t=1797415705;
+	b=l3A0s1yAUwPa29vaAXzlgcMsAeEOpCcgWPOsajMFdorBdnrwdp194ewukcVW8sCdaGbP
+	 VnVqW3d+0u6+ahuYR/QcFBM74kbPDe3qqFNGEaVa+uSXQsPnk/E+BBMMJRlkscgX37O3G
+	 Qd3BR1ANFkF1ms5gPEy1N+qrW7XVypMsLKxtWPhI0kohuK7n9d8lGpbZZxKulrOadpj1i
+	 sxwmDYAmkp8SLArHVdTlL862P4AFteiV2b0LypeQc2Ud0c8/hPjAvFNHSTArwZWr91pSg
+	 IE0rTIjo9xPPz3kIea91u6BMUD+7ownhnDiks+Bc4hbftK+Hqby20rYpSenfzl8RFPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415595;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
-	 To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
-	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
-	 X-MS-TNEF-Correlator:x-originating-ip:Content-Transfer-Encoding:
-	 MIME-Version:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 Content-Type;
-	bh=FNYYFpgEL1oK9dHnu8kGl9ITlLl7iUvcjdZ2I4TvBAk=;
-	b=edMEoBgZkkjZ34JdwlQzmxV5od48UaAQOTv2dbv43vIuLfJDvprzxTPbSmv+icDyG+KS
-	 dlu5v+nKe62kqknrl3AgM5RQI1cN4xHeK+yk6EDHOfnAyaVRlduMvYfb1hhMCSdGLAOqY
-	 jnkJjYFjuKLPqdWhBfxxZUbf6Amzi7ksCiAbpc3BwzNmbvD1xQxO4dmqsqSjKx9rKBGr2
-	 CU5v6vScmelTqJjSpNYHER6G57WJoJPfgcxd0cTjiXvW/YPdYhLofKlzABB/QxpChy6ih
-	 ZN6pDAsQm+QFdEvzBTGAOTjg4nzB+MgJBtQ1xT1M/32908FLjSD+5wqJnK61dFGmDuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415705;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=VAxclfN6robvWJL10osd52DlS1PkOt6ndPTNl+08gUk=;
+	b=kEb7TbfEPAbhfffvcgQhWL7Cu5a8M0p1D1pJeKQLJvUC+Wsu+3BpWm+NT8yKyGN/OubK
+	 LEYXCBqpkXx9NxqEtTAPjxCLbximmKHo52UIbDYCIc4D/FKbvwJoaXE9VTStNnO2nej8x
+	 asJAiSSnb5Ucg+UFmQ1w15Ia0o2UHEm17N4bLNeMTBxBX1xiAudcTg1tBty5D8+GyMz7L
+	 NHLdXM5p8VUrcnGOalYAg8vsq5a96OtMkiqJeo8HRuqwAjF3cO9Ada9GGloZ5vvSRUuVs
+	 EyDtlEmMo4I3C9CHmBpJ0PHijOzu8tnixMdn6KfBfgsM3h8v9CGWLLtg042BzVSQg+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=beckhoff.com;
-	spf=pass smtp.mailfrom=beckhoff.com;
-	dkim=pass header.d=beckhoff.com header.i=@beckhoff.com header.a=rsa-sha256 header.s=mail2022r header.b=SwhhTYA3;
-	arc=none smtp.remote-ip=66.159.246.175
-Received: from mx08-0090a401.pphosted.com (mx08-0090a401.pphosted.com [66.159.246.175])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ioVI3fde;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18503606A68C;
-	Wed, 16 Dec 2026 10:06:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18503606A68C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=beckhoff.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=beckhoff.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88B4A606A31F;
+	Wed, 16 Dec 2026 10:08:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88B4A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=beckhoff.com header.i=@beckhoff.com header.a=rsa-sha256 header.s=mail2022r header.b=SwhhTYA3
-Received: from pps.filterd (m0463075.ppops.net [127.0.0.1])
-	by mx08-0090a401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG74M6A1084228;
-	Wed, 16 Dec 2026 10:06:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=beckhoff.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=mail2022r; bh=
-	FNYYFpgEL1oK9dHnu8kGl9ITlLl7iUvcjdZ2I4TvBAk=; b=SwhhTYA3njBGNxh+
-	dlvXalyWDIMyZIL7sq+bjjfHdyeH7dkhkWbkdv1Qby37/y8787cT+daxBSlh5H7c
-	vp0YvfGmjiRycVz7WPXU+BzWoykfU5k/HWX/hBraMQ0bUq6IFe6YdipzRFY7sq94
-	6UTFs7ZvycYTD9ntZyU4p1/NjlUggnqoLoHExE5Bw9+2U8Xi0IhiLDm91tPEgTzM
-	iyc1RLOXuqBuo3dsC+MuqoM2f5MhCyQKCOwGeW9PihXGb5JQPW3Gq0EZ2AJb6c16
-	aFoPxLLBctGPVAgCyozCVVmhKTlgef264cSr0OE9e1kpVMD0jptSa65A9JloVpPS
-	d98B9Q==
-Received: from ex10.beckhoff.com ([62.159.14.12])
-	by mx08-0090a401.pphosted.com (PPS) with ESMTPS id 4jhhswua5u-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 10:06:16 +0000 (GMT)
-Received: from ex09.beckhoff.com (172.17.6.17) by ex10.beckhoff.com
- (172.17.2.111) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 16 Dec
- 2026 11:06:15 +0100
-Received: from ex09.beckhoff.com ([fe80::6f50:ad73:308d:1a24]) by
- ex09.beckhoff.com ([fe80::6f50:ad73:308d:1a24%9]) with mapi id
- 15.02.2562.058; Wed, 16 Dec 2026 11:06:15 +0100
-From: =?utf-8?B?WWFubmljayBWb8OfZW4=?= <Y.Vossen@beckhoff.com>
-To: Mario Limonciello <superm1@kernel.org>, Jean Delvare <jdelvare@suse.com>,
-        Andi Shyti <andi.shyti@kernel.org>
-CC: "linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
-        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-        "Shyam Sundar
- S K" <Shyam-sundar.S-k@amd.com>,
-        "stable@vger.kernel.org"
-	<stable@vger.kernel.org>
-Subject: RE: [PATCH] i2c: piix4: Reset AMD FCH SMBus controller when HOST_BUSY
- is stuck
-Thread-Topic: [PATCH] i2c: piix4: Reset AMD FCH SMBus controller when
- HOST_BUSY is stuck
-Thread-Index: AQHdgNQ4pQFqR90s8kS60kRJRxfWRLdGtqWAgAFdQrCAAH8tAIAViDBA
-Date: Wed, 16 Dec 2026 10:06:15 +0000
-Message-ID: <d59f4a525a964e3ebb278e03aaac0384@beckhoff.com>
-References: <20261130-piix4-fch-reset-v1-1-b19497ed5514@beckhoff.com>
- <7a7e8d26-6f3d-4b79-ade0-f68ab447fb17@kernel.org>
- <8db7978c30414489894930948e438a36@beckhoff.com>
- <bbf6a96c-eab8-4902-883c-08ce9eeda47c@kernel.org>
-In-Reply-To: <bbf6a96c-eab8-4902-883c-08ce9eeda47c@kernel.org>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ioVI3fde
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797415704; x=1828951704;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=Hnq+rNedGvEGhV6DIAdRlr6VR7s6cP6pFu5u9Ak6v54=;
+  b=ioVI3fde0J2+xBgWd4tkPcvijVikiEgmj0fFJfEw5DwixREBDKqARiYd
+   KY7GDXoljcztzky22/3forKI1f8ja+6QmNPHi2CBgeG5fDsF9g7I0Ibrx
+   +pNAA9eHgBsKsbKCXgiTNL5lDXlrhHWI+6swroF6/RFCCDNGYN0GRuaJh
+   oo4kwF9YUGGuuORZH2QaD8mClvAozG5sEY0jTdw4h4t9mox+chTS6tsj0
+   tL8NK4DRhJEKoYO1vg2fhh94eVHXDco99ikRUgCGKEvsrCbIEwXEv8n7V
+   ggjdVaCP0UGREhpyoyIMkCuhmA3iK66Il9ibelrP6GJdeDB+JCdv7LNjQ
+   A==;
+X-CSE-ConnectionGUID: kn6MObpITJOXo0U7PqMdqQ==
+X-CSE-MsgGUID: bVBl+0lbTxiw4Z8KrscuyA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="152243"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="152243"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 02:08:24 -0800
+X-CSE-ConnectionGUID: ZM9WpxUITMi9+FA8zLLTow==
+X-CSE-MsgGUID: S/29DktFT0ixXJa0ys8STg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="19029430"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa011.fm.intel.com with ESMTP; 16 Dec 2026 02:08:23 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id ECB2299; Wed, 16 Dec 2026 11:08:21 +0100 (CET)
+Date: Wed, 16 Dec 2026 11:08:21 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Biju Das <biju.das@bp.renesas.com>, linux-usb@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] usb: typec: hd3ss3220: Use the interrupt trigger
+ from firmware
+Message-ID: <ayJjFcP1ZcftM1nj@black.igk.intel.com>
+References: <20261214-hd3ss3220-irq-v1-0-47cf854dcb42@flipper.net>
+ <20261214-hd3ss3220-irq-v1-1-47cf854dcb42@flipper.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,98 +83,57 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Proofpoint-ORIG-GUID: bvMheTK8E1MYMCDa5tgUElbNn2lKqssd
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfXz9pU0nCOd7O1
- +2gcFQZdCp8iNrNJDEEtFNQV1E7TA+v8fyZwtvCUjwR01z4Q438IZDnqA6ZE2C1OIznGAGLDRdH
- 9XT5Yol7o6l8oWFtohNryK0KqELnZYrRf54kK0isKtgrlbXKqciXtdYnxmucCwdRQMbPVem0S7j
- 8mh9lmhnvQAB1Es5tTrDY4B4jyexbNaWyF3qblkA6b7Pox1muIWUnJ7NJL2Xxy8PiKPhSuQZEKC
- qAJ4Awwyu1NQw/JBxgD0XS80M03nTAdZbJmctV2e8m+eFDG3povQg17QwyaiPuMi18xMLN4VIsg
- E1TYK/S7qtK7sPE5ujj2yleW0IuLFVDLdZ/iCTtgnf6Cqh2z3AV8fELf7yPUqSLYO1TRmB9s29t
- y224FIY1M+zgPdk8sNxdj+FY1zrSGt8w/G5s+4Ht67j0qH8OQ4gZcbnn6VVQ1sPLYgqe+LpEGg2
- yaeEWqvuNC236Ni51pQ==
-X-Authority-Analysis: v=2.4 cv=a+2lZkSF c=1 sm=1 tr=0 ts=6b226298 cx=c_pps
- a=ZkhbYXbYXnnsONUOWLo3Bg==:117 a=ZkhbYXbYXnnsONUOWLo3Bg==:17
- a=xqWC_Br6kY4A:10 a=O1aAFaL1pwYA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=M51BFTxLslgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=a9bgyBvlNMQzFU9Z5g25:22
- a=pEnWR6l_7HET9bmtpPat:22 a=k-jolHMNAAAA:8 a=rC-4394R2_9Ol1ZZ-SgA:9
- a=QEXdDO2ut3YA:10 a=yeu0PtCsVa5VB5VCVbnF:22
-X-Proofpoint-GUID: bvMheTK8E1MYMCDa5tgUElbNn2lKqssd
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfXxYeWvYAmCqMu
- 7IJJMLrsYLCc4L/8Q6AATDDD8e47kvgb8Q8duucHHg/i/81DbnYvzeCLwlztp6xqkCQru6whiBe
- MoC3XEtGofroSQ1gZfVG9ObjfVdMuac=
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-hd3ss3220-irq-v1-1-47cf854dcb42@flipper.net>
 
-TWFyaW8gTGltb25jaWVsbG8gd3JvdGU6DQo+IElNTyAtDQo+IA0KPiBMZXQncyB3YWl0IHVudGls
-IHlvdSBoYXZlIHlvdXIgbWljcm9jb250cm9sbGVyIGZpcm13YXJlIGZ1bGx5IGNvbXBsaWFudA0K
-PiBhbmQgdGhlbiBkZWNpZGUgd2hldGhlciB0byBhZG9wdCB0ZWNoIGRlYnQgYW5kIHdoYXQgZm9y
-bSBpdCBsb29rcyBsaWtlLg0KDQpIaSBNYXJpbywNCg0KdGhhbmtzIGZvciB3YWl0aW5nLiBJIGZv
-bGxvd2VkIHVwIG9uIHRoZSBhcmJpdHJhdGlvbiBxdWVzdGlvbi4gVGhlIHNlY29uZA0KbWFzdGVy
-IG5vdyBmb2xsb3dzIHRoZSBhcmJpdHJhdGlvbiBydWxlcyBvZiBTTUJ1cyAyLjAgc2VjdGlvbiA0
-LjMuMiBbMV0uIFRoZQ0KRkNIIHN0aWxsIGhhbmdzLiBPYnNlcnZhdGlvbnMgYmVsb3cgYXJlIGZy
-b20gYSBsb2dpYyBhbmFseXplciBhbmQgYSBrZXJuZWwNCndpdGhvdXQgbXkgcGF0Y2guDQoNCjEu
-IFRoZSBGQ0ggZG9lcyBub3Qgc2VlbSB0byBmb2xsb3cgdGhlIGFyYml0cmF0aW9uIHJ1bGVzLiBJ
-biBhbGwgaGFuZ3MgSQ0KICAgY2FwdHVyZWQsIHRoZSBwcmVjZWRpbmcgdHJhbnNmZXIgc2hvd3Mg
-aG9zdCBiaXRzIG9yIHRoZSBob3N0J3MgY2xvY2sNCiAgIGluc2lkZSB0aGUgb3RoZXIgbWFzdGVy
-J3MgdHJhbnNmZXIuIEluIGFsbCBjb2xsaXNpb25zIEkgYW5hbHlzZWQsIHRoZQ0KICAgaG9zdCdz
-IGJ5dGVzIGFwcGVhciBpbiB0aGUgbWlkZGxlIG9mIHRoZSBvdGhlciBtYXN0ZXIncyB0cmFuc2Zl
-ciwgc2hpZnRlZA0KICAgYnkgYSBiaXQgb3IgdHdvLCBhbmQgdGhlIGNsb2NrIGNoYW5nZXMgZnJv
-bSB0aGUgb3RoZXIgbWFzdGVyJ3MgdG8gdGhlDQogICBob3N0J3MsIHdpdGhvdXQgYSBzZWNvbmQg
-U1RBUlQuIFRoZSBGQ0ggYXBwZWFycyB0byBzdGFydCBkcml2aW5nIHRoZSBidXMNCiAgIHdoaWxl
-IGl0IGlzIGJ1c3kgKDQuMy4yOiAiYSBtYXN0ZXIgbWF5IHN0YXJ0IGEgdHJhbnNmZXIgb25seSBp
-ZiB0aGUgYnVzDQogICBpcyBpZGxlIikuIEJVU19FUlIvREVWX0VSUiBpcyBzZXQgaW4gbW9zdCBj
-YXNlcywgYnV0IHRoZSBvdGhlciBtYXN0ZXIncw0KICAgZGF0YSBpcyBhbHJlYWR5IGNvcnJ1cHRl
-ZC4gT24gYW4gSW50ZWwgaG9zdCAoaTgwMSkgd2l0aCB0aGUgc2FtZQ0KICAgbWljcm9jb250cm9s
-bGVyIGFuZCBmaXJtd2FyZSB0aGlzIG5ldmVyIGhhcHBlbmVkLCBhbmQgdGhlIGhhbmcgZGlkIG5v
-dA0KICAgb2NjdXIgZWl0aGVyLg0KDQoyLiBUaGUgaGFuZy4gVGhlIGNvbnRyb2xsZXIgc3RheXMg
-YXQgU01CSFNUU1RTPTB4MDEgKEhPU1RfQlVTWSwgbm8gSU5UUiwgbm8NCiAgIGVycm9yIGJpdCks
-IFNUQVJUIGFuZCBLSUxMIGNsZWFyIGluIFNNQkhTVENOVC4gSW4gc29tZSBoYW5ncyB0aGUgYnVz
-IGlzDQogICBpZGxlIGFmdGVyd2FyZHMsIGluIG90aGVycyBpdCBpcyBsZWZ0IGF0IFNDTD0xL1NE
-QT0wLiBJbiBvbmUgb2YgdGhlDQogICBsYXR0ZXIsIFNEQSBzdGF5ZWQgbG93IGFmdGVyIHRoZSBy
-ZXNldCAoMHg4MCksIGFuZCB0aGUgYnVzIHdhcyBmcmVlIGFnYWluDQogICBhZnRlciB0aGUgbmV4
-dCB0cmFuc2FjdGlvbiBJIHN0YXJ0ZWQuIEkgY2Fubm90IHRlbGwgZnJvbSB0aGUgYnVzIHRyYWNl
-DQogICB3aGljaCBkZXZpY2UgaGVsZCB0aGUgbGluZS4NCg0KMy4gUmVjb3ZlcnkuIENsZWFyaW5n
-IHRoZSBzdGF0dXMgZG9lcyBub3QgaGVscCwgS0lMTCAoMHgwMikgb25seSBzZXRzIEZBSUxFRC4N
-CiAgIFdyaXRpbmcgMHg4MCB0byBTTUJIU1RDTlQgY2xlYXJzIEhPU1RfQlVTWSBpbW1lZGlhdGVs
-eSwgdGhlIGJpdCBjbGVhcnMNCiAgIGl0c2VsZiwgdGhlIG90aGVyIHJlZ2lzdGVycyBzdGF5IHVu
-Y2hhbmdlZCBhbmQgdHJhbnNmZXJzIHdvcmsgYWdhaW4gcmlnaHQNCiAgIGFmdGVyLiBXaXRoIHRo
-ZSBwYXRjaCwgYWxsIHJlc2V0cyBhZnRlciBhIGhhbmcgc3VjY2VlZGVkLiBUaGUgcGF0Y2ggb25s
-eQ0KICAgcmVjb3ZlcnMgdGhlIGNvbnRyb2xsZXIsIGl0IGRvZXMgbm90IHByZXZlbnQgdGhlIGNv
-bGxpc2lvbnMuDQoNCjQuIFNtYWxsZXIgcG9pbnRzOiBpbiBvbmUgY2FzZSB0aGUgRkNIIHN0YXJ0
-ZWQgd2VsbCBiZWxvdyB0aGUgNC43IHVzIGJ1cw0KICAgZnJlZSB0aW1lICg0LjEuMyksIGFuZCBh
-ZnRlciBhIE5BSyBvbiB0aGUgZmlyc3QgYnl0ZSBpdCBzdGlsbCBzZW5kcyB0aGUNCiAgIGNvbW1h
-bmQgYW5kIHRoZSByZXBlYXRlZCBTVEFSVC4gSSBhbSBub3Qgc3VyZSB0aGUgbGF0dGVyIHZpb2xh
-dGVzIHRoZQ0KICAgc3BlYyAoNC4yIG9ubHkgcmVxdWlyZXMgYSBTVE9QIGFmdGVyIGEgTkFLIG9u
-IGEgYnl0ZSBvdGhlciB0aGFuIHRoZQ0KICAgYWRkcmVzcykgYW5kIGNhbm5vdCBsaW5rIGVpdGhl
-ciB0byB0aGUgaGFuZ3MuDQoNCldoeSBJIHRoaW5rIHRoaXMgYmVsb25ncyBpbiB0aGUgZHJpdmVy
-OiB0aGUgcmVzZXQgb25seSBydW5zIGluIHRoZSBlcnJvcg0KcGF0aCwgYWZ0ZXIgdGhlIGRyaXZl
-cidzIG93biByZWNvdmVyeSBoYXMgZmFpbGVkLCBzbyB0aGUgY29udHJvbGxlciBpcw0KdW51c2Fi
-bGUgYXQgdGhhdCBwb2ludCBhbnl3YXkuIEl0IGlzIHJlc3RyaWN0ZWQgdG8gdGhlIEtFUk5DWiBt
-YWluDQpjb250cm9sbGVyLCB3aGVyZSBiaXQgNyBhY3RzIGFzIGEgY29udHJvbGxlciByZXNldCBp
-biBteSB0ZXN0cywgYW5kIGl0IGhvbGRzDQp0aGUgc2VtYXBob3JlIGZvciBhdCBtb3N0IDEwIG1z
-Lg0KDQpRdWVzdGlvbnMgb24gdGhlIEFNRCBzaWRlOg0KLSBJcyB0aGUgU01CdXMgY29udHJvbGxl
-ciBkZXNpZ25lZCBmb3IgbXVsdGktbWFzdGVyIG9wZXJhdGlvbj8gSWYgbm90LCBJDQogIHVuZGVy
-c3RhbmQgdGhhdCB0aGlzIHNldHVwIGlzIHVuc3VwcG9ydGVkIGFuZCBhIHF1aXJrIHdvdWxkIGJl
-IHRoZSByaWdodA0KICB3YXkuDQotIENhbiB5b3UgY29uZmlybSB0aGF0IFNNQkhTVENOVCBiaXQg
-NyBpcyBhIHN0YXRlIG1hY2hpbmUgcmVzZXQgb24gS0VSTkNaLA0KICBsZWF2ZXMgb3RoZXIgc3Rh
-dGUgYWxvbmUgYW5kIHJlbGVhc2VzIHRoZSBTTUJEQVQvU01CQ0xLIGRyaXZlcnM/DQotIEhvdyBk
-b2VzIHRoZSBGQ0ggZGVjaWRlIHRoYXQgdGhlIGJ1cyBpcyBmcmVlIGJlZm9yZSBpdCBzdGFydHMs
-IGFuZCBpcw0KICBjb250aW51aW5nIGFmdGVyIGEgTkFLIG9uIHRoZSBmaXJzdCBieXRlIGludGVu
-ZGVkPw0KDQpJIHdpbGwgd2FpdCBmb3IgeW91ciBmZWVkYmFjayBhbmQgcHJlcGFyZSB2MiBiYXNl
-ZCBvbiBpdC4NCg0KVGhhbmtzLA0KWWFubmljaw0KDQpbMV0gU01CdXMgU3BlY2lmaWNhdGlvbiAy
-LjAsIHNlY3Rpb25zIDQuMS4zLCA0LjIsIDQuMy4yOg0KICAgIGh0dHBzOi8vd3d3LnNtYnVzLm9y
-Zy9zcGVjcy9zbWJ1czIwLnBkZg0KCgoKVGhpcyBlbWFpbCBjb250YWlucyBjb25maWRlbnRpYWwg
-aW5mb3JtYXRpb24uIElmIHlvdSBoYXZlIHJlY2VpdmVkIGl0IGluIGVycm9yLCB5b3UgbXVzdCBu
-b3QgcmVhZCwgdXNlLCBjb3B5IG9yIHBhc3Mgb24gdGhpcyBlLW1haWwgb3IgaXRzIGF0dGFjaG1l
-bnRzLgpJZiB5b3UgaGF2ZSByZWNlaXZlZCB0aGUgZS1tYWlsIGluIGVycm9yLCBwbGVhc2UgaW5m
-b3JtIG1lIGltbWVkaWF0ZWx5IGJ5IHJlcGx5IGUtbWFpbCBhbmQgdGhlbiBkZWxldGUgdGhpcyBl
-LW1haWwgZnJvbSB5b3VyIHN5c3RlbS4gVGhhbmsgeW91CgpEaWVzZSBFLU1haWwgZW50aMOkbHQg
-dmVydHJhdWxpY2hlIEluZm9ybWF0aW9uZW4uIFNvbGx0ZW4gU2llIHNpZSBpcnJ0w7xtbGljaCBl
-cmhhbHRlbiBoYWJlbiwgZMO8cmZlbiBTaWUgZGllc2UgRS1NYWlsIG9kZXIgaWhyZSBBbmjDpG5n
-ZSBuaWNodCBsZXNlbiwgdmVyd2VuZGVuLCBrb3BpZXJlbiBvZGVyIHdlaXRlcmdlYmVuLgpTb2xs
-dGVuIFNpZSBkaWUgTWFpbCB2ZXJzZWhlbnRsaWNoIGVyaGFsdGVuIGhhYmVuLCB0ZWlsZW4gU2ll
-IG1pciBkaWVzIGJpdHRlIHVtZ2VoZW5kIHBlciBBbnR3b3J0LUUtTWFpbCBtaXQgdW5kIGzDtnNj
-aGVuIFNpZSBkaWVzZSBFLU1haWwgZGFubiBhdXMgSWhyZW0gU3lzdGVtLiBWaWVsZW4gRGFuawoK
-QmVja2hvZmYgQXV0b21hdGlvbiBHbWJIICYgQ28uIEtHIApNYW5hZ2luZyBEaXJlY3RvcjogRGlw
-bC4gUGh5cy4gSGFucyBCZWNraG9mZgpSZWdpc3RlcmVkIG9mZmljZTogVmVybCwgR2VybWFueSAK
-UmVnaXN0ZXIgY291cnQ6IEd1ZXRlcnNsb2ggSFJBIDcwNzUKCkRpc2NsYWltZXJJRDp4OWQ1dTE0
-MAoK
+On Mon, Dec 14, 2026 at 03:33:02PM +0400, Alexey Charkov wrote:
+> The HD3SS3220 holds INT_N low until software clears INTERRUPT_STATUS, and
+> seven of the eight device trees that wire up its interrupt describe it as
+> level-low, but the driver requests a falling edge regardless.
+> 
+> Behind a PCAL6416A I/O expander, an event that comes shortly after the
+> handler has cleared the previous one gets lost: INT_N rises at the clear
+> and falls again before the expander next reads its inputs, and the
+> expander reports both changes as one interrupt carrying the latched
+> rise. Nothing clears the new event, so INT_N stays low, and the port
+> misses that attach or detach, and every later one, until something else
+> makes the expander read its inputs again. On a Flipper One with a
+> partner switching its Rd on and off, this happened 9 times in 2800 attach
+> and detach cycles, and never with the trigger from the device tree.
+> 
+> Request the interrupt without a trigger type, so that the one from
+> firmware applies. lemans-evk, the one that asks for a falling edge,
+> keeps it.
+> 
+> Fixes: 1c48c759ef4b ("usb: typec: driver for TI HD3SS3220 USB Type-C DRP port controller")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
+
+Acked-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+
+> ---
+>  drivers/usb/typec/hd3ss3220.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+> 
+> diff --git a/drivers/usb/typec/hd3ss3220.c b/drivers/usb/typec/hd3ss3220.c
+> index bdd4eaeca753..f8204b4a9c0b 100644
+> --- a/drivers/usb/typec/hd3ss3220.c
+> +++ b/drivers/usb/typec/hd3ss3220.c
+> @@ -530,8 +530,7 @@ static int hd3ss3220_probe(struct i2c_client *client)
+>  
+>  	if (client->irq > 0) {
+>  		ret = devm_request_threaded_irq(&client->dev, client->irq, NULL,
+> -					hd3ss3220_irq_handler,
+> -					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
+> +					hd3ss3220_irq_handler, IRQF_ONESHOT,
+>  					"hd3ss3220", &client->dev);
+>  		if (ret)
+>  			goto err_unreg_port;
+> 
+> -- 
+> 2.56.1
+> 
+
+-- 
+heikki
