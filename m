@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425649;
-	b=fW1zclhXApN2n2sZui1nl87aOu610W5J4dKq2Y3BLZqaHcZug2cuvLsL0TKLZ9iAEvT5
-	 CL8VJgn0Yzr1zE3HAGpWALZvRTjY9s0I3tG8+DiSZDa4RvXGZew3bG2HjJC3MhdUzosvz
-	 ZpRFe3WX035M7n6xhBZb51GPOIf+T5Ku4AYHK8PT7vTwDaTayuWk2VX6/YDjS6nwx2gaN
-	 RTa6nQnfxOfJmDOIQ32VT/Ei5om0w7Nd8KApSQc1wWWcqvBCF4p9MJz6Tp8z2N8M/kILV
-	 HJnms0Tlecf7AjOny7ACikqVcaulLjwAkafkiU9pKdbpcmHRk/DhOXj8jYDcJqh5goA==
+	t=1797425652;
+	b=sBb2Agy2kYUCMgebfoBAcGaBMkULIbWqK/oLAWqIpV5M2nV5+hgjuh+vH8Pt2HU9ChSj
+	 B9qzk2RbmJlcjLXT7jdT+83WUx1EeGLmOcbQoBXeKSBoMRbCwwD25j00nuZ3o2oBv8K1i
+	 3/jNF0OrJA1SAwMjvGTYQuCpQwD4Uw6EL1h7lQdo1xBvZAwhdr6mz0o+CXjbNcbgz9Y0p
+	 qBG1dKWegyqW5BT1NdjFZjIl40/WKtEmK7aNpd6OfZwq+D6vT6Zi625c9eSqvJGBUFt2D
+	 b6rfmyBn0WBVINwFpQ09ygpW1ZdwTiufzhTjkplA/LvZ2UNxI4Rk8biA4dmKftgm/ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425652;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=KwLX3b4bVSnylH6V9GWOTxTCOa0NPcClisNbZH4mdLI=;
-	b=GeMZ9sMmlPnoqs4dYDSRVJHy+9xQhjSO9a5s/Va3e+/G7XtpgOYm0m7QdCqpqX3HLhCd
-	 WQultPdIC/UB93rIo5gqi9um+tzHmsQ67J2+qCVC1IlVAj2MY2gvNyNgZksh4st1XuaAL
-	 inGqCb/1UHM2x9mUcsXGFx0wqztow82ABUpAceY4wscGGE8J5F4M1md5OMxce2rViVcYZ
-	 0ZmBP0iBJx/bkEbfFXTsoYYdPIQ/VFmZLAsOH1OdbIHMCgQKtEURaU6NqiUeRb+6opdeK
-	 GD2z80QiEOhtjhWhumNMiXX3Y1WCJWtdk/zml1VMGfhZyezcttGfDYvQSlHk4/N5OMQ==
+	bh=quNV++8L8VDjGJdLE4KjZIoGUTN9TNj4+aBNIwr4xKI=;
+	b=W4GCX5jBekSpz51ah6vEqcxdy6AtRaaehgwgx2Yy4f85TmpY20EYkOSnG6K50XXAegNd
+	 ++R8mX8UMA9oCsyLpXFalV2gUE9Rd6uxvjTKKUr9FWnwVRs7I1e1X4geoHFmk8X7CTvG4
+	 W7rmFRkED1gRTKRxpuZx5Chper8sfGZ/MZIUEfvGn+oBZTa5+cKsoiOphc+dJKQMXF/Ji
+	 thm+HLCovitcnrR60pnKRYCW1Y2BiPZm1PGUyAmyHXDQfMyNJ1R/lA7JPNye/h/HO89eh
+	 RFU63YefV4PXxsqim4su0f8pd8yHrRr9Sqexy4RnsuVXQU4+YXB6W270BDLP0u5O0uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2XRn1j5D;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=opFKGZ08;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41970606A324
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:54:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 218BC606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:54:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2XRn1j5D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 963F81F00936;
-	Wed, 16 Dec 2026 12:54:08 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=opFKGZ08
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E7B01F00936;
+	Wed, 16 Dec 2026 12:54:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797425649;
-	bh=KwLX3b4bVSnylH6V9GWOTxTCOa0NPcClisNbZH4mdLI=;
+	s=korg; t=1797425652;
+	bh=quNV++8L8VDjGJdLE4KjZIoGUTN9TNj4+aBNIwr4xKI=;
 	h=Subject:To:Cc:From:Date;
-	b=2XRn1j5Dou2sEFHqPCMfoBr7iyX9sMZ1FvqgzvDUhNEZyycJ2X40kfpToL2NMeupT
-	 VdiQ5fA7lJ4ZrydTsBl2Kfq0tLLS4yn5xK4T1ahZP8+AZQClDfqM7QPql3KlQyrywE
-	 9gOeURuRvLS5cTSLLNqHc+4R3RuWM+ZqqwWRkyds=
-Subject: FAILED: patch "[PATCH] smb: smbdirect: introduce" failed to apply to 6.12-stable tree
+	b=opFKGZ08LpP/n0zJnL9lYioMathqp/ZoyVL8e1XF0ATrJQdGJW0ZkG/NGcgnZ54Vp
+	 /hTV6GMsdu74L0v3hvfRLZSbjxRmeh7J0p70EeKLsLCxNzDzKiYtMsjfru+PRp3UB5
+	 OIrswo0XOwncuRynMLkEC9bwgb47r020TOo9JApY=
+Subject: FAILED: patch "[PATCH] smb: smbdirect: introduce" failed to apply to 6.6-stable tree
 To: metze@samba.org,linkinjeon@kernel.org,pc@manguebit.org,tom@talpey.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 11:10:33 +0100
-Message-ID: <2026121633-foster-tidbit-613a@gregkh>
+Date: Wed, 16 Dec 2026 11:10:34 +0100
+Message-ID: <2026121634-unpaired-judiciary-c1f1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 3258f5edc0944c0e75950adcfc879959b47b760c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121633-foster-tidbit-613a@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121634-unpaired-judiciary-c1f1@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
