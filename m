@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797396616;
-	b=ayiqQcxvCkjy/UvYGUk1zHws/SD1cXVATnJbx6qsaNChjmfCCPf2dhd5Xx30CkePR+x/
-	 MWYNzaycMPsVpHIUj/ekRtjDvXOD1sWgE1L+UItLHMFPFRSu9gN3Zg8Tsllh9yX/DwztL
-	 lWLqQZ1TXFdDOfPswLGMnEZoTde8nOAfzqk6+cXEFZx8h2Em+rqM8r6hH4PNOKfS6PkgR
-	 scfEJ3qPdpVQ2lC/zRD4FBWujPa5rqsR+IMHPF6Eu+XUiaJ6CHJzmJWYhoG0d8Ds5CZQ1
-	 lcdvGJ1Oztu2QDIxBv/UtBMXNzLMNJdeALT/15YurT7PLXPyv4WaHTanSG1GozBR2Xg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797396616;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8LmOVTn0bH7zpiaAUJ6hcx7psu4g23zWY6F7L2ebQs8=;
-	b=pMyWt4VCHEcF8fIj5SLSx23A7IQJnqr+eWNLXetdLDa3FoVqkn/pAKtkq1uQUzUmJtXB
-	 H+eEIrjlIiZOfYjiRbHRK/SBByvNZEsdz1aVn8SIOw71OsLNpTtollwonG2Huv1m/AjqS
-	 9l6NBi8kPnJDgwGG00crKIp2WbBUXf4RqX1RjiVBpRhICRZgze5KXE/24qAOgALrSmDjb
-	 kfYNlRyh/nbdJ+U1KK50jLyoFx7C7FqxyL34OqAlj8TFuRU/VYlIADJCZYs1JkX+ZzJMc
-	 u5Ssv9P2pN59l1S5tSLlhg3myMGL9+Fr+j4cBvqhyVnpy+2+zzvjJJsXVJ1DYrVMxdA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J0OQhXxz;
-	arc=none smtp.remote-ip=209.85.210.177
-Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797397191;
+	b=qkO6UgpmuP3skXB7u9ioMCEcgT3ROwb3YmEiT117AlpgguovB1bKSFvZnTMDN5vWoma/
+	 A/QQbiRizEu764Xi+Q8iAUgLiPY657Ffgfi+LkWm/qhknhmgNC6MV4n9jjoNok21pYmfZ
+	 dQimeGSe+JZ5Zp+bTtwUe0DHDh/UEMAf5AqcLZD19+BvsQQBSP/PcPKbxwFDlOli7bCZv
+	 LZSqCpy1Srk/lgW+cmsXUpyzVvCpKEslWgY2rwQuzvPu2KeSsSnkqU5zkKBFnaixAhD2Y
+	 R74mITYOtjhf3+7pYi6yFkd55AFo0WNGO6PnXTla2+VZ5kJtPJxXgVIzPMFoaza3DqA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397191;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OJJJXJBNriCHTZXgk97Xi4Fk1ehv9JBtnVm2jBl8qEQ=;
+	b=xuhHL0stvAGs4abHXF5LhN+AnlVEYepRGvWDC7Y4uN3vZFn7TcfG/0QyGZvCC21VHpcb
+	 ekcMY9SAPDz+VodYRoFrE/KnW0SYPR3dKECZljirYsrjDOeDSthRgavi6x4x+CANMPXgG
+	 Ssu+BJw5qm+GOFDEPF5OP4raOw1VuldgF8OcXwvir2+REZSlZKVjsKV/G5Zp7y5VntQ+/
+	 lEPXu+C35We46qQJMiqplIrrDTVjJlHFmZYNmpvulWA7qYlJRG2Ti0mhpWYeETI2bCr61
+	 Ada//NfzcrnWJt73hVCQzJmNFMcg5/wcnIY/iUw9A8PpP3DD6/VaDFWo+OdPbA3EjNA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWQda5cn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 083A3606A31D;
+	Wed, 16 Dec 2026 04:59:51 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iWQda5cn
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797397190;
+	b=a7oEtQyNkBev1u37cJZg60jAbx5dp+HYqMtp0mmX67SxpKAOQeObDsjXCZsfWNGToySp
+	 eBeY1b0hrIVvSLsOl+uT+v9LlwPSahKM9P1y902GUsyG2N+zDWo3ZGQ9+rMV+c9xouUsE
+	 Ei7VaiIG+YaQpJFT49wAp7quUWmm2gBndJUtwu6h0Neo80eTonjj1Dh+QkfcHtOIYvlSm
+	 LpECBGxnFwuWRkxrtnQ04WeLDJStAAwsLrUcRJxpnYglEgkMDX30blYthhGbSoPCZ0Bx4
+	 pXDDNo0AKsKWvUvoZHxpc0N/bDpB2p/MljqWfeeLR05rlW7yUwOQCzZao9SkdH+IQVw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797397190;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=OJJJXJBNriCHTZXgk97Xi4Fk1ehv9JBtnVm2jBl8qEQ=;
+	b=LNzeq9qlpxeEaEQ83X4IXX9hBeDQ3KkJ9P7mir+P6VIL0FIhcOk4v+CoIZpfakUPR61Z
+	 xLgFl6SbjF6sB0t6+/tZTfnpDKDUa3Rai0+yfDgV/WmouoZ4gYEh6TQj6OR3qL/lqUulB
+	 11gp6aFS/uX6ppSRjJUXyV22ljMPqWfyvSQJKvhUNnZXG1Uk6YnzoAZlY9u3dzUuMVS8T
+	 yCC3rSBn7Ra/1ph8AWfDM3kzkGKuxCso7MJCmVJ0jwdhZ6GpkqPq2sDAiZCpTNgcR+/Tu
+	 PuhbNNZosDr1suvvRDqtcM+F7JORbgYg54CfezXv5tvbYlAbYpLfNGcPQqR/OUi/A6A==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BBE606A324
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 04:50:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01BBE606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=J0OQhXxz
-Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so706760b3a.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 20:50:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797396615; x=1798001415; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8LmOVTn0bH7zpiaAUJ6hcx7psu4g23zWY6F7L2ebQs8=;
-        b=J0OQhXxzD9ilWnPFSeaRiHbsDo3cnbiElJmZm10fwh/vHKhjwehA0T2MbZeb6O+csA
-         z7RvVwUMoMQjjl5VIIdJ4FEcjUi3ksWGYSFcv1WbnKS2/kHjwcyKsr8P5GyV4T+SzO2J
-         0k63k2OSBvpKVeCvtfJ76ODtUVd3DdgtvSr2g8mG4YAVGrGJvFChbZRYFoiTd1Ys23fZ
-         Wt8V8nk0l0pwrppsRPKAv2oQjY0NZFMADNOqPcKlVgSnz/SQwtW0oPFRKI1tHGP/Ujpx
-         cf/UVwt1hfgQChtzWGMOAb8zd034n+Fptj0AUXZT20gJNHOMaa1U07piMgSkg3lGYxJb
-         G9jw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797396615; x=1798001415;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8LmOVTn0bH7zpiaAUJ6hcx7psu4g23zWY6F7L2ebQs8=;
-        b=P4dl+QpgyY1aPtz/a/BgYDFCZnh2DGupaGIES0+GPkIHqpGO5zVKax9LgGzYrnTSzs
-         9R4B9Ix+HC9T91IzVZZboQeVVMOn4lsL8zIxGfjsLmglqM47CEhlrCB5LBKcWBfNYccw
-         +gNh+Qh+B9MXNgIGCOxPHdaPSeEEGvHWfcruq+gG9aeVG/k4iPRM8fSGKBOHk92vfLcw
-         5fWn8EdEhsexjB+XZGTblKbz6s9pqsb0HU9SzfxAvxrHFm5BOLsMklC5nZQ+/cuImy+8
-         6iCHlKqppIK8dV7NwmqmZNuyfzZUdEqOTpzdlZczIvR1NfKPsArzfNhBrsIwK95CGoxH
-         5Rzw==
-X-Forwarded-Encrypted: i=1; AL+hErHuuPRZjsCQicbA53vw/laXii/kd+gtEGYPXOYOtMEA9UONDOF1AJa0stBJHtr7DjmLxIG9LKw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEGYbrFkRoY6WqUOMQyq/L6Ipz74VCYCX1FtYrOHplTdACKjYvO
-	/YnoYgQfDsandLdFp3DEnthk49bTkfTg4V5DTRdSC2KLPmhLac4F60+r
-X-Gm-Gg: AZFdTZctPTIQMVxLw+WtX56MDUW5sRuNaQ6maRNaPOKCB0f1louCe33tLdPR1RTgm1I
-	HYdwSJ/wAQfFlAG7fTo2PNnF3nx0OJJt6CSPBDBarGfCl8JwiQgqf52jYcQa8RiXhhFfrqRvVOr
-	tgxSas6v7BhCTJMCpS8lme3lpqmCk6e97KN0RCUmddHPWB1RmBU8+BVnxYScKu2IcFbBNAh52mj
-	UR5GxiE9E9Zt3PNCcEi9CoadQC+VuumSIjeVzP3Cy1o7rRhE2Ct357bSr6GqgJAXACLMmXOIqDb
-	Ll/LehtgaCCXsIfH+qKlv5U7qk/jq54twA/Orq5xjOJernZRP4Dt9XPrj92QRWmr+zHMmE5dI+x
-	XsyoDsJwkCNSZm+gKKN45bExZhJI7RGiRGNWGElrLpD5sJRiPLis4sHWPAfSUAuu3LK+q1QAIEE
-	9f1v57yNTDX8ZIRhzuGswaRDPi3l3rH2WXNlOUpHrH6Awrcb7KRs6HhTEDCneqHhKDDh8QtAhFG
-	eayWphVLI85bjYCK0niIJKWs6e0mORbMPkR6XVU40H92WDFLIhcBG0fFviF1dhfUUnTF3olSks1
-	hSUu0s+dez1LmPo5V+mSqTXGQGe5pH+M
-X-Received: by 2002:a17:90b:3ecd:b0:3b8:a67d:914f with SMTP id 98e67ed59e1d1-3b94619f8cbmr1401280a91.43.1797396615196;
-        Tue, 15 Dec 2026 20:50:15 -0800 (PST)
-Received: from localhost ([2001:67c:1562:8007::aac:4468])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934dbbd9bsm7253856a91.17.2026.12.15.20.50.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 20:50:14 -0800 (PST)
-From: "Chia-Lin Kao (AceLan)" <acelan@gmail.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Andrei Kuchynski <akuchynski@chromium.org>
-Cc: Benson Leung <bleung@chromium.org>,
-	Hsin-Te Yuan <yuanhsinte@chromium.org>,
-	Jacob Riff <jacob@riff.dk>,
-	Johan Hovold <johan@kernel.org>,
-	linux-usb@vger.kernel.org,
-	"Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v4] usb: typec: ucsi: Fix deadlock between port unregistration and DP altmode work
-Date: Wed, 16 Dec 2026 12:50:06 +0800
-Message-ID: <20261216045006.2076332-1-acelan@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 501D51F00936;
+	Wed, 16 Dec 2026 04:59:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797397190;
+	bh=OJJJXJBNriCHTZXgk97Xi4Fk1ehv9JBtnVm2jBl8qEQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=iWQda5cn6oZQTqxmMGIieWJJHVtwWfc9+8+nGAWFbynp/xHkcHYOPV+yDVkWLMuHJ
+	 Na1wc1FRmvTHl147hSnPm07LivuOEksjHXPHgPLFS3QK2rxLvapWzBaftZFLW21v8X
+	 5fWFhBY8CZpRbnf4bQhlCC6JLihGtPyj4acgHtg8j6zuWI6wAlvyjcTRM2SlgF+f4l
+	 LoeK+7o5gR/PJ10Q85t6IU9gGZ06hnMQO7Hb1nbsO5R17CUBLqopWpam90/fNyM35e
+	 3zUPiWhs3udM+7cMilWw+GdMspq1PSQIZuGl2YUA4v3oHXffLB8abdjjoJwY/zEidg
+	 0443RX5AvVHjQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A388A544E9;
+	Wed, 16 Dec 2026 04:59:49 +0000 (UTC)
+From: Ted Vanderfeen via B4 Relay <devnull+ted.vanderfeen.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 14:59:49 +1000
+Subject: [PATCH] media: cec: core: enable monitor modes on an already
+ enabled adapter
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,90 +83,139 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-cec-monitor-all-fix-v1-1-5d41269e7a74@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QrCMAxFf2Xk2eC6wRB/RXxoY7ZFZippJ4Oxf
+ 7fVx3O49+yQ2IQTXJsdjD+SJGoBd2qAZq8TozwKQ9d2g+vcgMSEr6iSo6FfFhxlQ6KxD6Gni/M
+ tlOfbuOhf9Xb/c1rDkynXVF0EnxiDeaW5qmgyiZ6VtwzH8QWufBEYlQAAAA==
+X-Change-ID: 20261216-cec-monitor-all-fix-ccf3bb3c81a0
+To: Hans Verkuil <hverkuil@kernel.org>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, linux-media@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Ted Vanderfeen <ted.vanderfeen@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797397189; l=4245;
+ i=ted.vanderfeen@gmail.com; s=20261216; h=from:subject:message-id;
+ bh=Nc3CufqLLmucZPJTKQNGqhM/kAGxLw1RLCe1uXONk+Y=;
+ b=CKh8I1q3AEb+5T8DP1oB3jZ5nY38rEPwWledjbPSLqysHut3dbWdHUHxmrO2B6BP587IAuje7
+ 8eMwdYGSJgVBTT6i6iRMH0PyL5m79oSX1OS4Aq5ofucGixFBMCE96K9
+X-Developer-Key: i=ted.vanderfeen@gmail.com; a=ed25519;
+ pk=fvoGozrfo0a7B0aHSK0BaRLzkdOoHlmdukNjBMJugqQ=
+X-Endpoint-Received: by B4 Relay for ted.vanderfeen@gmail.com/20261216 with
+ auth_id=1895
+X-Original-From: Ted Vanderfeen <ted.vanderfeen@gmail.com>
+Reply-To: ted.vanderfeen@gmail.com
+Content-Transfer-Encoding: 7bit
 
-From: "Chia-Lin Kao (AceLan)" <acelan.kao@canonical.com>
+From: Ted Vanderfeen <ted.vanderfeen@gmail.com>
 
-Since commit 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and
-ordering in port unregistration"), ucsi_unregister_port() holds
-con->lock while it unregisters the partner and its alternate modes.
-Unregistering the DisplayPort partner altmode ends in dp_altmode_remove(),
-which does cancel_work_sync(&dp->work).
+Since commit f9222f8ca18b ("media: cec-adap.c: drop activate_cnt, use
+state info instead"), cec_monitor_all_cnt_inc() only calls
+cec_adap_enable(), which calls adap_monitor_all_enable(true) only when
+the adapter goes from disabled to enabled. So if the adapter is already
+enabled, e.g. because it has claimed a logical address, the first
+CEC_MODE_MONITOR_ALL filehandle never turns on monitor-all mode in the
+driver, and messages between other devices stay invisible until the
+adapter is disabled and enabled again, such as by an HPD toggle.
+cec_monitor_pin_cnt_inc() has the same problem.
 
-If dp->work is running at that point, it is waiting in
-ucsi_displayport_enter() -> ucsi_con_mutex_lock(). That helper only gives
-up when the connector reports disconnected. With a monitor still
-attached the connector stays connected, so the work spins on
-mutex_trylock()/msleep(20) forever and cancel_work_sync() never returns:
+Conversely, the decrement paths call adap_monitor_all/pin_enable(false)
+even when the adapter is disabled. In that state monitoring is either
+not active or was already disabled by cec_adap_enable(), and for
+CEC_CAP_NEEDS_HPD adapters the driver may touch unpowered hardware.
 
-  INFO: task kworker/u98:3:351 blocked for more than 368 seconds.
-  Workqueue: events_dfl_long ucsi_init_work [typec_ucsi]
-   cancel_work_sync
-   dp_altmode_remove
-   device_release_driver
-   device_del
-   typec_unregister_altmode
-   ucsi_unregister_altmodes
-   ucsi_unregister_partner
-   ucsi_unregister_port
-   ucsi_init
-   ucsi_init_work
+In-tree hardware drivers implementing adap_monitor_all_enable
+(drm_dp_cec, tegra_cec, tc358743) are affected.
 
-The altmode work itself does not show up in the hung task report
-because the trylock/msleep loop keeps scheduling.
+Fix this by calling the op directly when the adapter is already
+enabled, and by calling it with false only while the adapter is
+enabled.
 
-This is hit when ucsi_init() fails after the ports were registered (for
-example on a PPM command timeout) with a DP sink connected. The stuck
-worker also holds the device lock, so a later poweroff hangs in
-device_shutdown().
+Claude (an AI coding assistant) found the bug, wrote the fix and the
+QEMU tests, and drafted this changelog. I saw the bug on my own
+hardware and reviewed the patch and the test results.
 
-Clear the cached UCSI_CONSTAT_CONNECTED bit in ucsi_unregister_port()
-before tearing down the partner, so ucsi_con_mutex_lock() sees the
-connector as disconnected, the altmode work bails out and
-cancel_work_sync() can complete. ucsi_con_mutex_lock() reads the bit
-without holding con->lock, so use test_bit() there to pair with the
-atomic clear_bit().
-
-Fixes: 7aa7d4bf9d3f ("usb: typec: ucsi: Fix race condition and ordering in port unregistration")
-Suggested-by: Andrei Kuchynski <akuchynski@chromium.org>
+Fixes: f9222f8ca18b ("media: cec-adap.c: drop activate_cnt, use state info instead")
 Cc: stable@vger.kernel.org
-Reviewed-by: Andrei Kuchynski <akuchynski@chromium.org>
-Signed-off-by: Chia-Lin Kao (AceLan) <acelan.kao@canonical.com>
+Signed-off-by: Ted Vanderfeen <ted.vanderfeen@gmail.com>
 ---
-v4: Use test_bit() instead of UCSI_CONSTAT() in ucsi_con_mutex_lock()
-    to pair with the atomic clear_bit() and avoid a KCSAN data race,
-    as suggested by Heikki Krogerus.
-    Carried Andrei's Reviewed-by from v3; the change is limited to
-    the reader side of the same approach.
-v3: Removed the comment from the code, since the commit message is detailed enough.
-v2: Drop the new 'unregistering' flag; clear the cached
-    UCSI_CONSTAT_CONNECTED bit in ucsi_unregister_port() instead,
-    as suggested by Andrei Kuchynski.
----
- drivers/usb/typec/ucsi/ucsi.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Reproduce: cec-ctl --playback on a drm_dp_cec adapter (or tegra,
+tc358743), then cec-ctl -M. Without this patch DP_CEC_TUNNELING_CONTROL
+(0x3001) never gets DP_CEC_SNOOPING_ENABLE; with it, it does. Closing
+the monitor while HPD is low no longer reads 0x3001 from the absent
+sink.
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index e117bd7a1e61..a5532ea87922 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -2031,6 +2031,7 @@ static void ucsi_unregister_port(struct ucsi_connector *con)
+Originally observed on a CH7218 DP-to-HDMI adapter with an out-of-tree
+DP CEC tunneling driver on 7.2.15. Tested in QEMU on 6.12.117 and 7.3.7
+with the in-tree drm_dp_cec.c driven through an emulated DPCD, and with
+that driver (also on 7.3.7 with KASAN and lockdep); all fail without
+the patch and pass with it. Build-tested with W=1 on media next
+(7.4-rc1). Not tested with the patch on real hardware, tegra or
+tc358743; no in-tree driver implements adap_monitor_pin_enable, so that
+half is untested.
+---
+ drivers/media/cec/core/cec-adap.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/media/cec/core/cec-adap.c b/drivers/media/cec/core/cec-adap.c
+index fec7a58aff65..5d936c848033 100644
+--- a/drivers/media/cec/core/cec-adap.c
++++ b/drivers/media/cec/core/cec-adap.c
+@@ -2319,7 +2319,14 @@ int cec_monitor_all_cnt_inc(struct cec_adapter *adap)
+ 	if (adap->monitor_all_cnt++)
+ 		return 0;
  
- 	if (con->wq) {
- 		mutex_lock(&con->lock);
-+		clear_bit(UCSI_CONSTAT_CONNECTED.offset, con->status);
- 		ucsi_unregister_partner(con);
- 		/*
- 		 * queue delayed items immediately so they can execute
-@@ -2358,7 +2359,7 @@ bool ucsi_con_mutex_lock(struct ucsi_connector *con)
+-	ret = cec_adap_enable(adap);
++	/*
++	 * An enabled adapter is not enabled again, so cec_adap_enable()
++	 * would not turn on monitor-all mode: do it here.
++	 */
++	if (adap->is_enabled)
++		ret = call_op(adap, adap_monitor_all_enable, true);
++	else
++		ret = cec_adap_enable(adap);
+ 	if (ret)
+ 		adap->monitor_all_cnt--;
+ 	return ret;
+@@ -2331,7 +2338,8 @@ void cec_monitor_all_cnt_dec(struct cec_adapter *adap)
+ 		return;
+ 	if (--adap->monitor_all_cnt)
+ 		return;
+-	WARN_ON(call_op(adap, adap_monitor_all_enable, false));
++	if (adap->is_enabled)
++		WARN_ON(call_op(adap, adap_monitor_all_enable, false));
+ 	cec_adap_enable(adap);
+ }
  
- 	while (connected && !mutex_locked) {
- 		mutex_locked = mutex_trylock(&con->lock) != 0;
--		connected = UCSI_CONSTAT(con, CONNECTED);
-+		connected = test_bit(UCSI_CONSTAT_CONNECTED.offset, con->status);
- 		if (connected && !mutex_locked)
- 			msleep(20);
- 	}
--- 
-2.53.0
+@@ -2347,7 +2355,10 @@ int cec_monitor_pin_cnt_inc(struct cec_adapter *adap)
+ 	if (adap->monitor_pin_cnt++)
+ 		return 0;
+ 
+-	ret = cec_adap_enable(adap);
++	if (adap->is_enabled)
++		ret = call_op(adap, adap_monitor_pin_enable, true);
++	else
++		ret = cec_adap_enable(adap);
+ 	if (ret)
+ 		adap->monitor_pin_cnt--;
+ 	return ret;
+@@ -2359,7 +2370,8 @@ void cec_monitor_pin_cnt_dec(struct cec_adapter *adap)
+ 		return;
+ 	if (--adap->monitor_pin_cnt)
+ 		return;
+-	WARN_ON(call_op(adap, adap_monitor_pin_enable, false));
++	if (adap->is_enabled)
++		WARN_ON(call_op(adap, adap_monitor_pin_enable, false));
+ 	cec_adap_enable(adap);
+ }
+ 
+
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+change-id: 20261216-cec-monitor-all-fix-ccf3bb3c81a0
+
+Best regards,
+--  
+Ted Vanderfeen <ted.vanderfeen@gmail.com>
+
 
