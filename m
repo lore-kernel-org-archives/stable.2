@@ -1,47 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445725;
-	b=M/43wZm0Ndb5ATIX2RrKMazH/Kwv9YLdOs/9KxIX7q3xjQoGaAP9cmWHfP21Y7Q6mr+8
-	 7DPGGAkKVkg1bNbh0jAAEtlrMy+Qv+0fxYlROgurYfK5+qcns0eCRpdgHudlJp6ttBDo8
-	 PE9fOtJE6r6uGmvz8i7uVfsvm72UpZcSWFiYJI5YcUOrxiRaR8nHcVVmQFVpNlGEvyGNQ
-	 IST0rUvUO8EXeKdn8bNC8sdmLjK3QOTzSKlnroZjj3Ot2ZxaTieWolySTQ56w1Jq3XAJ0
-	 aXBvSJB47nAyHwfbOqpHLHFqvlQS1paxkTtavbZF+cHWKcg5RyUaiVRdtrkJ5wdWnow==
+	t=1797445727;
+	b=rhLXmIYOlM+XG4OhcCVD+31/qwWn+1tmX1bIebnvOv8xCEgSl0xdIVfghsqRxHcSZ4j+
+	 jjGBvsxRe2oeY10O6GVJRJbhP1Kuf+us2mVK0Hv+axxfvzjRMb24CVVR6d/UB4WlEVkHo
+	 Wpgx4w8Jky217JZ2MqUfM4cYWgkLILJO4KmG0/aSo5b12A6LX5+VtGdH15MdUxdwQ823B
+	 /CKBWHj99IM55juoOH4u7g1ZPzFh4MS10KPDr1pnlEKzSlI2meuk4gsgwAwl3007za10F
+	 iMa7Zvb9Zw23MI/LdnXbFerJGRrxGOR2qqT81fsg6Z1EcgOBhxffJMInDPqPOoreVUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445725;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qFVG/kXEF3B/D7jQBOJUu6aICcA24vG3eV4+OAJUxX8=;
-	b=lNxoNKqrzzsQRSWmrZik+PzMGCOxX8kDUvgDFjdmo45V9nc3lM7X4KoQ8ZZAu/uiO3mh
-	 TkaR5hap9iwdGnBIRyq2htC9GOUtfLir48t2P3CwJ5ifNf2/2Xh04r19A5Gk63nc78hML
-	 x2yRE1Ec7fJw/4i8ZQOkZqVFm4oj42KDBqaV7gP0elulVtxHB4T8juku9aBBNKh/FrZLP
-	 9r1zal+NKEOQHcH5E21X6sqvtm3MFgIJoTT6+TgZdckL1uKpZXZtI4HKpCKylzwLxAhFZ
-	 dJ/CGZsDIIx0CNBdahI2CMWs16yikMPvmGNq74cRKHvRmCA1lO4WdlpdgG+/J8zJyZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445727;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=U5l+w6eFGyMQMnUWwvrXq4uR0zuWZ13wOVA5X9YDiVY=;
+	b=hxTXTQFrn3opg9dxRo5affkm3l0F4+JrZK50HuuFU63S53mitI7VRr0nY7ESDvcu9uo4
+	 nuoo8YIEIHR5SFm/AiAXNvy+AirrE/PAxwy8b5Dlt+NYnH97IKQM0H0C+8HZAraMzZ/0d
+	 bUUOOnhfVLmAhQfk39InFDMGQKd+TjN89nrICI41QLf6x73OVi+rSLkioPUShxh6uuBw0
+	 906V+QDNPbZnvh8m50I4wkZ57O80zYV1XB/UTY4OF3IkJXPzNcko58AhDBXgXuHg1tMpg
+	 7cUr5++LglPZigUFFPlP9/i160VGmFzpBRr2rODoCP+LM7hkR9xI/WguWey/o8Fjx+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F9CNCc6W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RqJ7lmwo;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2298606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 18:28:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F51D606A327
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 18:28:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F51D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F9CNCc6W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 121B41F00936;
-	Wed, 16 Dec 2026 18:28:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445725;
-	bh=qFVG/kXEF3B/D7jQBOJUu6aICcA24vG3eV4+OAJUxX8=;
-	h=Subject:To:Cc:From:Date;
-	b=F9CNCc6WMwxYzKdi4D5L8osaIp3G+zDox1/rHgfCYbmys3rVLLBPIbB1BqvjCmF3F
-	 SRNEhR5L+yWp+OOv3RrYn7Mtq5OYmGLCsJIPT3HoVDCus0P9aAQgM620X5+tKdFwws
-	 o8OTGhOq1ZseIFC0fvPJrzKnCUfCrsXN3j4OI1FQ=
-Subject: FAILED: patch "[PATCH] net/mlx5e: XSK, Fix unintended ICOSQ change" failed to apply to 6.12-stable tree
-To: tariqt@nvidia.com,alice.kernel@fastmail.im,daniel@iogearbox.net,dtatulea@nvidia.com,kuba@kernel.org
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 16:44:37 +0100
-Message-ID: <2026121637-directory-pessimism-7a5e@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RqJ7lmwo
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so2980475c88.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:28:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797445726; x=1798050526; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=U5l+w6eFGyMQMnUWwvrXq4uR0zuWZ13wOVA5X9YDiVY=;
+        b=RqJ7lmwo5MGwGq79y6vqVA5W42UKhwLHkdB9R8bhN3MeRgxwypTQg42eCswq6zVLIn
+         2hVmI4fejqbsblWqKQXWLnV0LPxKAf0HuP5FLCNqC6af0COBzu+p98Tca8larqcIaQpJ
+         0lro/nln4S8UzOksYGXHKjhtnHGo44FzzsxfE7LXMkPslSbmmwhxM300DiOdveqvGrB4
+         mYFk7zoGmUffdQmrEABxqUULt2IpZFWqcnz1yTLKrm4wuWTikeFIbeugrLhX9G65WA2+
+         wV4YvYnF+bch7jJ9rqeddY7Q9EkxMqt83UU7QxR36PiZNYuwwFSywmX/JvKjalHtyAWw
+         dlCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797445726; x=1798050526;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U5l+w6eFGyMQMnUWwvrXq4uR0zuWZ13wOVA5X9YDiVY=;
+        b=VrD+pN24h/9urq+izJL7Cz9V0q0erChICMHUxcSpxw1r/zgNJ/uPeyyLk1wYIf/4QX
+         ENeQajZRgL4OYLgmoKx0h32hxj1OUxAqyLNMCuLFx675KNmmg2i+TwG1x5hLeS0AhgdG
+         wDZTapwcvqnUgpfQYc/qFRruvR1PfV3TCY5mj4TOrn+7Vcz/C7APkgQyjDe/AUwBEf7l
+         /02r3P9l9GLYVbcFDvB3FKIvtqJHqOwmghP/ZnTsNxTyYuTtxYCkJqgH6bK7WbMH/swV
+         YoIx/qr/2HSu12bgEzK/+PqM4fURfPcLAqyVfnB1L65Ll8fFCL6TuAM7+PsfEAprcnHl
+         HWGA==
+X-Forwarded-Encrypted: i=1; AL+hErEz6tvJ9ON/htymBANYhubAC9m1lG2HV0fRVHOMCRHK7IEvo9FYPem+ttFsMIyNA5Kd+nWPqy8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGceFcqw7xOAZdzoLvi03HdggtcRnEC/UhRLT4r7evst/jqVKY4
+	VxJp4DcipdFvjvM5DB61k14K4U5uvDjd0+Q5fZnA/DSXNtLDET9p6sJVkGJVUBX5
+X-Gm-Gg: AZFdTZd3UoEtKmfDWo3FYewG95LrpPiAMZZRwGNfgo1J+KAJ4LWPytkJ2rLFMC3KNbR
+	dlB/fLm8TcCsMh75nbKZ9MWhJEM+yeD+mmcOlpij1fyNpQ+QvSG+gvA0RE3ixoQFFOkp29VrDUg
+	hfOUUwaJ5Hi4xWILdjKuhf8s2gzUaEZKXaBlqKt3o9UN2XyV8pci4j4AA1/VYu/89kYUMZiGcH3
+	whcDLnNXjrYyAxLB/tjG9qRUtCEWQDuqMZ34wBZTfiJ2spgFlehUqUtxVouAznTVjOAq88jKoJR
+	oU570mddsUzjI3ptXdCJzLBH5PtNuCytu0Hu9RuAjXn7doJbf0qvKXGRFDjIavShMpQQYnEHldo
+	HnAIYoIOZErZ16LInx6Tvtsim6e6HVS06vXl8Ite4GuS7ysa5ckOr6GGBVpRsq8kVK/luLLGg+U
+	DcofmJpqwSXmUB9J6KTye6hkxjh0WvlvN4jdCs8Zb/yp3fbBsFxaq5oxP0FbchdsfwvMjwWMp2b
+	4JNbwAJUrG+RnaxYMlRqI8RtdvbSW6sT7aULs6mvLANVO+49waPh5PDri+g26SseKTFmqfJXmJz
+	HVuP6/JJVDJIwCcdnBd755MuQdxaOJuYUwDFJkLA9aUcQOwUjxk4gIBt2rJ8LJPhbUMcuiPYInX
+	R/2vKDK/p1Xu3mDgHsdq4SPG4CuA=
+X-Received: by 2002:a05:7023:e55:20b0:1bb:4ee3:95d2 with SMTP id a92af1059eb24-1bb4ee39974mr105856c88.21.1797445725569;
+        Wed, 16 Dec 2026 10:28:45 -0800 (PST)
+Received: from [10.1.10.3] ([181.103.2.51])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b93sm12286152c88.5.2026.12.16.10.28.41
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 10:28:45 -0800 (PST)
+Message-ID: <c21c9a72-0bbb-4957-89c7-68675cd56153@gmail.com>
+Date: Wed, 16 Dec 2026 15:28:35 -0300
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,173 +93,33 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261216145342.712504757@linuxfoundation.org>
+Content-Language: en-US
+From: Gabriel Almada <gabriel.lmd@gmail.com>
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+Hi Greg,
 
-The patch below does not apply to the 6.12-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+I booted 7.3.10-rc1 on a Lenovo IdeaPad Slim 3 15Q8X10 (Snapdragon X
+X1-26-100, arm64). The build carries one out-of-tree patch that only
+adds this laptop to the qcom_scm QSEECOM allowlist. It boots fine and
+the hid-over-i2c interrupt storm I had on 7.3.8 is gone.
 
-To reproduce the conflict and resubmit, you may use the following commands:
+Sorry for answering patch 1119/1124 earlier instead of this thread.
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
-git checkout FETCH_HEAD
-git cherry-pick -x 0da1dba72616b178a64a762a235a24e9899e495d
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121637-directory-pessimism-7a5e@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+Tested-by: Gabriel Almada <gabriel.lmd@gmail.com>
 
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 0da1dba72616b178a64a762a235a24e9899e495d Mon Sep 17 00:00:00 2001
-From: Tariq Toukan <tariqt@nvidia.com>
-Date: Tue, 17 Feb 2026 09:45:25 +0200
-Subject: [PATCH] net/mlx5e: XSK, Fix unintended ICOSQ change
-
-XSK wakeup must use the async ICOSQ (with proper locking), as it is not
-guaranteed to run on the same CPU as the channel.
-
-The commit that converted the NAPI trigger path to use the sync ICOSQ
-incorrectly applied the same change to XSK, causing XSK wakeups to use
-the sync ICOSQ as well. Revert XSK flows to use the async ICOSQ.
-
-XDP program attach/detach triggers channel reopen, while XSK pool
-enable/disable can happen on-the-fly via NDOs without reopening
-channels. As a result, xsk_pool state cannot be reliably used at
-mlx5e_open_channel() time to decide whether an async ICOSQ is needed.
-
-Update the async_icosq_needed logic to depend on the presence of an XDP
-program rather than the xsk_pool, ensuring the async ICOSQ is available
-when XSK wakeups are enabled.
-
-This fixes multiple issues:
-
-1. Illegal synchronize_rcu() in an RCU read- side critical section via
-   mlx5e_xsk_wakeup() -> mlx5e_trigger_napi_icosq() ->
-   synchronize_net(). The stack holds RCU read-lock in xsk_poll().
-
-2. Hitting a NULL pointer dereference in mlx5e_xsk_wakeup():
-
-[] BUG: kernel NULL pointer dereference, address: 0000000000000240
-[] #PF: supervisor read access in kernel mode
-[] #PF: error_code(0x0000) - not-present page
-[] PGD 0 P4D 0
-[] Oops: Oops: 0000 [#1] SMP
-[] CPU: 0 UID: 0 PID: 2255 Comm: qemu-system-x86 Not tainted 6.19.0-rc5+ #229 PREEMPT(none)
-[] Hardware name: [...]
-[] RIP: 0010:mlx5e_xsk_wakeup+0x53/0x90 [mlx5_core]
-
-Reported-by: Daniel Borkmann <daniel@iogearbox.net>
-Closes: https://lore.kernel.org/all/20260123223916.361295-1-daniel@iogearbox.net/
-Fixes: 56aca3e0f730 ("net/mlx5e: Use regular ICOSQ for triggering NAPI")
-Tested-by: Daniel Borkmann <daniel@iogearbox.net>
-Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Reviewed-by: Dragos Tatulea <dtatulea@nvidia.com>
-Acked-by: Alice Mikityanska <alice.kernel@fastmail.im>
-Link: https://patch.msgid.link/20260217074525.1761454-1-tariqt@nvidia.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
-
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en.h b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-index a7de3a3efc49..19fce51117c9 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-@@ -1103,6 +1103,7 @@ int mlx5e_open_locked(struct net_device *netdev);
- int mlx5e_close_locked(struct net_device *netdev);
- 
- void mlx5e_trigger_napi_icosq(struct mlx5e_channel *c);
-+void mlx5e_trigger_napi_async_icosq(struct mlx5e_channel *c);
- void mlx5e_trigger_napi_sched(struct napi_struct *napi);
- 
- int mlx5e_open_channels(struct mlx5e_priv *priv,
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/pool.c b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/pool.c
-index db776e515b6a..5c5360a25c64 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/pool.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/pool.c
-@@ -127,7 +127,7 @@ static int mlx5e_xsk_enable_locked(struct mlx5e_priv *priv,
- 		goto err_remove_pool;
- 
- 	mlx5e_activate_xsk(c);
--	mlx5e_trigger_napi_icosq(c);
-+	mlx5e_trigger_napi_async_icosq(c);
- 
- 	/* Don't wait for WQEs, because the newer xdpsock sample doesn't provide
- 	 * any Fill Ring entries at the setup stage.
-@@ -179,7 +179,7 @@ static int mlx5e_xsk_disable_locked(struct mlx5e_priv *priv, u16 ix)
- 	c = priv->channels.c[ix];
- 
- 	mlx5e_activate_rq(&c->rq);
--	mlx5e_trigger_napi_icosq(c);
-+	mlx5e_trigger_napi_async_icosq(c);
- 	mlx5e_wait_for_min_rx_wqes(&c->rq, MLX5E_RQ_WQES_TIMEOUT);
- 
- 	mlx5e_rx_res_xsk_update(priv->rx_res, &priv->channels, ix, false);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c
-index 9e33156fac8a..8aeab4b21035 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c
-@@ -34,7 +34,7 @@ int mlx5e_xsk_wakeup(struct net_device *dev, u32 qid, u32 flags)
- 				     &c->async_icosq->state))
- 			return 0;
- 
--		mlx5e_trigger_napi_icosq(c);
-+		mlx5e_trigger_napi_async_icosq(c);
- 	}
- 
- 	return 0;
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 4b8084420816..6a7ca4571c19 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -2744,16 +2744,26 @@ static int mlx5e_channel_stats_alloc(struct mlx5e_priv *priv, int ix, int cpu)
- 
- void mlx5e_trigger_napi_icosq(struct mlx5e_channel *c)
- {
-+	struct mlx5e_icosq *sq = &c->icosq;
- 	bool locked;
- 
--	if (!test_and_set_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &c->icosq.state))
--		synchronize_net();
-+	set_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &sq->state);
-+	synchronize_net();
- 
--	locked = mlx5e_icosq_sync_lock(&c->icosq);
--	mlx5e_trigger_irq(&c->icosq);
--	mlx5e_icosq_sync_unlock(&c->icosq, locked);
-+	locked = mlx5e_icosq_sync_lock(sq);
-+	mlx5e_trigger_irq(sq);
-+	mlx5e_icosq_sync_unlock(sq, locked);
- 
--	clear_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &c->icosq.state);
-+	clear_bit(MLX5E_SQ_STATE_LOCK_NEEDED, &sq->state);
-+}
-+
-+void mlx5e_trigger_napi_async_icosq(struct mlx5e_channel *c)
-+{
-+	struct mlx5e_icosq *sq = c->async_icosq;
-+
-+	spin_lock_bh(&sq->lock);
-+	mlx5e_trigger_irq(sq);
-+	spin_unlock_bh(&sq->lock);
- }
- 
- void mlx5e_trigger_napi_sched(struct napi_struct *napi)
-@@ -2836,7 +2846,7 @@ static int mlx5e_open_channel(struct mlx5e_priv *priv, int ix,
- 	netif_napi_add_config_locked(netdev, &c->napi, mlx5e_napi_poll, ix);
- 	netif_napi_set_irq_locked(&c->napi, irq);
- 
--	async_icosq_needed = !!xsk_pool || priv->ktls_rx_was_enabled;
-+	async_icosq_needed = !!params->xdp_prog || priv->ktls_rx_was_enabled;
- 	err = mlx5e_open_queues(c, params, cparam, async_icosq_needed);
- 	if (unlikely(err))
- 		goto err_napi_del;
+Thanks
 
