@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438313;
-	b=fyZzB5Zn+kRPIS2VzrkPIpbfL4IDgnUiNqsd0ChbbJkeAMnVKI1z8h3cMQN5oo25dURo
-	 2f1SS5PYVIA1lGYMKq1TAFJnioV/C93BRWbX6m1gMVIFLa43z6jZIZxCduTHo/bD7RANk
-	 s8NuM8JCkGb5T5lFc6Lim32WfN5URoRj8kVl2UIMUCVrBoK0i17yy2NEnGkHkrpVwc0J5
-	 RVUMIokNZHoyYE9Jy1rpezlXqFYicdzWHEv0/wNH2tzev9E8zWaU71PGB/4dcqujp9tW/
-	 NpXGKKezFVKoa1i4/zY8UvRmy13DVkrbHyWTL3ZIHMzizPW2eNGdFDPkarLY+nwsJtQ==
+	t=1797438319;
+	b=HSmfIWOtHNQIy6tGWf9COTn6UITV2dm7BIx5VeW/Yu7XNTFrqbbTzb/BI6om7Ekwhydi
+	 N8gN8d7J6PYYai0akK1wG6Fx5V+t3yyDhm535uxGNamWyCLTvyj3Ud5eyrlxC6aY3h/1b
+	 Cvv5C7tEb1xXMU21vsgijecZyfPHG6eXLzdvLK6R5YpXbzmxuwISF0qtmfUQ5kATvu0fp
+	 RI1nFx1ELk8pVDGXcfhLtPx3YC6ypJqCXaz9IKtS7GTRhyytQoDZHQRjxhrBMCSbCBS9p
+	 Zemj2xSeeTN7vutzrRb1JLvdGzhCRdARldx0nPi1dJHvKs8XiI3JbwgLvQtTaE18H3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438313;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438319;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Mtx+3zZfsmILTREwkdM1JD65nqFhjwV+bgCItbFGDIA=;
-	b=LaTygqLWGWgHaPeMYmuKuCxxP0ZZaNa+K2uKoPbMIK0M+E3D1jnicrgiluUczyYT+b3m
-	 1RFvrrMZy+NBpOgmOaryJpBTN0+mX80ekH/eiuu7ajLSRab7b1JEN6ZbvUzQjh6+bf6eu
-	 hAueZIIoI/G79/ISXqN9IEHK0aDceirWKcvyjrn9vdHEdG0mvE6TPgKWHKL+x1mdYICTz
-	 JasPGx0UvqfnBkQFKZetlhdnKqy84HshYej4DUAi6RgklvF5Y87eLzY93Iy6f/k8R+xzr
-	 k8fJCw0XMIWM6a5loOY10TGEsrEFefW7Ma7AAnpQNIFDJ5pCzSUYuXybbepEe9Ydcjw==
+	bh=gWJ+6YPl1WL1pngNaXBS2ZtHmCkp7eA6ZUzOi6yN7B4=;
+	b=5XQ6BEqZN2cpiqM5xGmcUW3fg2tLclHAhBvsVGUm/ojwYQpRHSnPppK7zkx8ijL8ROiH
+	 InQH1n1OdSdBzEI40JHcZFXz75otv4oqtg5dzBHN6vvAtqTLZgF4yDOzkL4roYpNnKrN4
+	 cF4JmRRadcJPcJoUbkRbnaw8nMzc+9MgG2WhVFmqY8WGg9GF+hSIeQlZd/rn/pHdEn6QE
+	 G95Kl38DcJO1QP9L7sfegSfVm4H7vGvOXk3M9LmI+JOS9htpXlk8PzCfFa9nSTcAnFZii
+	 UT8kV2tvMGf8bp+RvTl11gU3+4a4G+bEBMJjHXUR6KG5xDiPjMLAgSA19pwMXyikrhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DMgiquDo;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nqSSMzyQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDC9606A320;
-	Wed, 16 Dec 2026 16:25:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84989606A320;
+	Wed, 16 Dec 2026 16:25:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DMgiquDo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E15351F01562;
-	Wed, 16 Dec 2026 16:25:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nqSSMzyQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95E651F00936;
+	Wed, 16 Dec 2026 16:25:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438313;
-	bh=Mtx+3zZfsmILTREwkdM1JD65nqFhjwV+bgCItbFGDIA=;
+	s=korg; t=1797438319;
+	bh=gWJ+6YPl1WL1pngNaXBS2ZtHmCkp7eA6ZUzOi6yN7B4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DMgiquDoSZ4a+Be4P+a0Y7/qXw34hjnjYJGEeC5wkAG9NqzezgggrspEPqiOUnLnJ
-	 TZbYHQ8XNRpiQ3kIYJstpBXBxIqU5Nam6iBo5WFJ4Qnk6gxTfq8mNN8o1J/sh3mGmO
-	 35dhDjmRqixujQCGGWJyiyD0kc1CDKhGpDzBr5LY=
+	b=nqSSMzyQGQYkZc8Yo3GPYqpoOOHTFYgNUaBvCYTXa9Zzrv5wYvzjEvfrq11OLa7UL
+	 F5UoGgOUiKXb+o5qFmrCBL1SrTaNMzn5O3CpASB5aFbCTLL4aYtZPTZbVXdhv9STuA
+	 4JVWArc1DoXMIPv8b4iIlkga7agQnDJJigqRt1lE=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	syzbot+5897b3c764f5989ea942@syzkaller.appspotmail.com,
-	Jeremy Dean Clifton <deaner92@yahoo.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 297/986] Bluetooth: hci_sync: Disable connection works before draining
-Date: Wed, 16 Dec 2026 15:42:36 +0100
-Message-ID: <20261216145336.437988790@linuxfoundation.org>
+	Triet Hoang <triet.hoang.dev@gmail.com>,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Sasha Levin <sashal@kernel.org>,
+	Igor Paunovic <royalnet026@gmail.com>
+Subject: [PATCH 6.18 299/986] accel/rocket: Check allocations before use
+Date: Wed, 16 Dec 2026 15:42:38 +0100
+Message-ID: <20261216145336.484961013@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -69,68 +69,51 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Jeremy Dean Clifton <deaner92@yahoo.com>
+From: Triet Hoang <triet.hoang.dev@gmail.com>
 
-[ Upstream commit 1ea7a0946b9ea0a962640fc314bdef268e7c2791 ]
+[ Upstream commit d341ef030f3ceb8bf25e462b23c0b4addc5d7380 ]
 
-A connection delayed work whose timer was armed before
-hci_dev_close_sync() can expire while drain_workqueue() runs.
-delayed_work_timer_fn() then queues it on the draining workqueue and
-triggers the "cannot queue ... on wq" warning. hci_conn_drop() can also
-queue disc_work from another context during the drain.
+Check the result of kmalloc_objs() in rocket_job_open() before using
+the allocated buffer.
 
-Disable the per-connection delayed works under hdev->lock before
-draining. A disabled work is cancelled and any later attempt to queue
-it fails, so neither the timers nor hci_conn_drop() can queue it. The
-connections are deleted by hci_conn_hash_flush() below, so nothing
-needs to re-enable the works.
-
-Fixes: 76727c02c1e1 ("Bluetooth: Call drain_workqueue() before resetting state")
-Reported-by: syzbot+5897b3c764f5989ea942@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=5897b3c764f5989ea942
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Jeremy Dean Clifton <deaner92@yahoo.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Signed-off-by: Triet Hoang <triet.hoang.dev@gmail.com>
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # RK3588, functional, no fault injection
+Reviewed-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+[tomeu: Rebased and fixed commit message prefix]
+Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Link: https://patch.msgid.link/20260818041505.1579320-1-triet.hoang.dev@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/bluetooth/hci_sync.c | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ drivers/accel/rocket/rocket_job.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 9337aa6d9f036..e731e9f9d31b7 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -5829,6 +5829,7 @@ static int hci_dev_shutdown(struct hci_dev *hdev)
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index f0ea29586ea7f..31caec1a23a77 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -539,6 +539,9 @@ int rocket_job_open(struct rocket_file_priv *rocket_priv)
+ 	unsigned int core;
+ 	int ret;
  
- int hci_dev_close_sync(struct hci_dev *hdev)
- {
-+	struct hci_conn *conn;
- 	bool auto_off;
- 	int err = 0;
- 
-@@ -5898,6 +5899,22 @@ int hci_dev_close_sync(struct hci_dev *hdev)
- 		hci_dev_unlock(hdev);
- 	}
- 
-+	/* A delayed work whose timer was armed before close would queue
-+	 * itself while the workqueue is draining. Disable the connection
-+	 * works so that hci_conn_drop() and the timers can no longer queue
-+	 * them. The connections are deleted below, so nothing re-enables
-+	 * them. HCI_UP is clear, so no new connection can be added after
-+	 * this walk.
-+	 */
-+	hci_dev_lock(hdev);
-+	list_for_each_entry(conn, &hdev->conn_hash.list, list) {
-+		disable_delayed_work(&conn->disc_work);
-+		disable_delayed_work(&conn->auto_accept_work);
-+		disable_delayed_work(&conn->idle_work);
-+		disable_delayed_work(&conn->le_conn_timeout);
-+	}
-+	hci_dev_unlock(hdev);
++	if (!scheds)
++		return -ENOMEM;
 +
- 	/* Avoid potential lockdep warnings from the *_flush() calls by
- 	 * ensuring the workqueue is empty up front.
- 	 */
+ 	for (core = 0; core < rdev->num_cores; core++)
+ 		scheds[core] = &rdev->cores[core].sched;
+ 
+@@ -547,9 +550,9 @@ int rocket_job_open(struct rocket_file_priv *rocket_priv)
+ 				    scheds,
+ 				    rdev->num_cores, NULL);
+ 	if (WARN_ON(ret))
+-		return ret;
++		kfree(scheds);
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ void rocket_job_close(struct rocket_file_priv *rocket_priv)
 -- 
 2.53.0
 
