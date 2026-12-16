@@ -1,79 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797410477;
-	b=wZZS4DsI1LghX1CLYUWMsHHgNfKHiSLmxS1v34IEMnHWfMJBbtyWbNJmRgFeIudYPIeG
-	 fKPNrVfU5yQfijePh+Jxc/9dwmUKV7UUqjJI8B3iR9CSg5w2/Lcpt9f5yDXQM814nEP4n
-	 FJuw62+XPfZkt0/ndk5+ulfMHW/sbdzQ7aN3jQeF5n5tOOtyHDBhxBg+TXX6dli81NWb1
-	 W+0DFFtP0UBCj0MsiUAHojvnpnm42KM5Wy6guzl1oYHlJQdfp/Wz9cmM2iD9sytFe8pyt
-	 8l45t++ADVPySrTLGHk6VAEc+5XZ4d+id931qwi1qUgC0D7MjMqACkYoIK/3RO9B/RA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410477;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IZw+Hi4wSPchr/2HYm+GbuOiiptvZlaXwNxf/vcB50g=;
-	b=hNS//vwxZVD204ljEKInWET0AwKIO8J3Gw17c0B7P/6SnSuwOue0kUG11X3pQcyAO1O2
-	 tGkH9+KRdvoB9jgMtYwxsMphnM0tu2GFIRvCwoBtDY93FBgNtiTNsNdJWaEyKr/gxbviM
-	 UsChC1Vd+27/xLnfSW8BDHbS11vav8L38ar+Eil0je5nAF5RH6LKN0U4iqyekiNeIasEJ
-	 oAGtiEeOf+zRYfjMCwGxhjq/vRG2IOaz/Sq6OCWQaZT70GT9w8i5+9IPClEoi/hhBTmx+
-	 iYzWIzeRvpNlIBNo+RHGlu6nyYm0w4x/2iuBxvt5sW9KRBrJpN49l7Pk56y7VS/QCXg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RW97ZrVS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.139.117
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797410744;
+	b=Xgv97crktzbwdPB7epHFP4MJio+0Zi5s8iBmnZYNWIUUPw12EkqR+6BwRe7KfcijuH3C
+	 J9tvxfFr1v+7f2levxJwTLexlrmiIsYyzbUD+zdkDI8I7FnecYiyTx32yWqZTFhhLP/LQ
+	 d/wi/oAVSUTA3glBV8CwVxAOnk1iF+sswOvQSicsAfm/noPDREcZxbOxcdzcPH0pfqOlx
+	 YejsMpH44xySFTCVW3BZPbGOXCQG96erBiW/PwZ9XeU6//jGe8SSVQsQ+eq6q0zKMFR12
+	 tUOcJ+20X8BQO0dCOP9h6VEPT/KMksEJ6laDV9QZaBILUpAQgL4FOV+56gP5SmFdhjQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410744;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
+	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=pQDgujTcaEC0qWeOtMeQXSYxMNllqvTE0F9kHLz4Onk=;
+	b=NkeImVuNphEggyzuJ5mKvWvjzFebK0gmx7SDzG0Lt2w7ZAyCHFFJPuZ5VKvnoBtJRDv6
+	 drqCGQ4VG/dM5vqv66KmAlTPNBuH+gv2yHxSoJTOgoK5TgWECZZyzgGpYc45lltjXv3EZ
+	 e29T7riMFUIQVKt1AAjjmTNK3qlcEZM9tL3QqPftWf8kFsRwKr7E+3+qLu6WzijHAvLru
+	 fK8PM+stAfbioLvgmmfHy+KdDAeLzsed7g5JhxwmXQMl872ZW5jRlf57FLdd4K2+h8yoP
+	 Wcg0Bk/Y8bSfZLjN7Gzf1Hmot3er9Gpbl8tzC0eytf6VR6KnD6vN/uTbsiSVDSuugmQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fujitsu.com;
+	spf=pass smtp.mailfrom=fujitsu.com;
+	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=BsBIMIHS;
+	arc=none smtp.remote-ip=68.232.139.117
+Received: from esa4.hc1455-7.c3s2.iphmx.com (esa4.hc1455-7.c3s2.iphmx.com [68.232.139.117])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34652606A31F;
-	Wed, 16 Dec 2026 08:41:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 976BB606A31F;
+	Wed, 16 Dec 2026 08:45:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 976BB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RW97ZrVS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797410476;
-	b=zznQ7EmqLwRmCX46DHPZP9SG6YEzOx5cft/0ZfKOrqQ3RoGZ7jlxz7XyqVGCUubtIvHG
-	 Sr5ybfFQjhs8FpVmniToyQKHcLB7ZcjhQS2ujnGKRY+qDCwqlLnFZ7JHkfC8zwf4cAYEG
-	 Pr6RKn+RQEs308f2EdZwj2PV3xYzrhHXuBdQdfOpsml//sXIHMH6LsBunbgEzqq672kM4
-	 bifzgq6sn5u63LfoEqDzwxlpglUkpjXKHGLjeQ5TWP1czsEP7KPdPronsj61W4SGnMhsW
-	 w0Dqb7xtEy/rjFN0nle7Rhh1ZUrQduykefdHGA/2WAkXI6BE7fFJ8GAZL9rn40539Fw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797410476;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IZw+Hi4wSPchr/2HYm+GbuOiiptvZlaXwNxf/vcB50g=;
-	b=twFw7uDEw6mdtd+jYNBeFrjvljZFsRKiXZpRV5xglYeoGO6OhniLE4/Fdr0PcvhlN3/c
-	 k1UqItNK4sc7K/3Rh7GgP3+5hClul09HL/jWW/VWibl92ELLbI1v6sl2iFsoNNKOf1M9i
-	 YF6wl1YhmH1iOEJv8V0FlRqF98+oz5nF5yOyWGnXMcjjhlbNm4bwHdsTnaZCudiACdbYG
-	 1fSeFP5w4M+OKVxhk0xCDkCXzd1z+VDyvQR/5JJ49V5rcTqrTbiOb3cte+02Iorc1ro86
-	 T1rk3sCvPdzL0RfT6u97KM09Mz11Gn39fIGHYhtcT32rgmO/sgpFR+hNpyu45F3HLkg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=BsBIMIHS
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
+  t=1797410743; x=1828946743;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=GJJ/rmpnfJ6qK4DxQCAsCYHm6uLRcHl5PcAFYkglWmc=;
+  b=BsBIMIHSlkIWVc/BYtXxGXoAkkm606J5qYP7UNpB5EORIIukaIE6DC7c
+   3ClZYMwA9w2T/6MGTHGcK0aZeEMJHK3Y9/0gK9m/xklgGfGzxJy8aq+cQ
+   NVD9oc3JekN5vUNgXy1WqS4dXa2YjdB+a/8jVAPzvakEhIooeBpuvDDQd
+   qDd+qfBQyY5dCQ0Ei5PNxjSyD7z22nbAVfUfhdhdlTHyVetCqoPI46JXq
+   BC8hYuFFDDoMz13M71GTsTDE5O4on8F4MY1quRaDZN94PIJ55HOsYiVbn
+   aKck+iwombRuNMGTbHQQ27SIy4ALPUPu7GrlZqyHIcTTCTXquA4+4h4jY
+   Q==;
+X-CSE-ConnectionGUID: ADbOqAw7SNC9BkUmkMH9sw==
+X-CSE-MsgGUID: yiYoQdrcTHOa0iNuRCkL4g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="265188058"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794841200"; 
+   d="scan'208";a="265188058"
+Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
+  by esa4.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 17:45:42 +0900
+Received: from az2nlsmgm4.fujitsu.com (unknown [10.150.26.204])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 42ED51F00936;
-	Wed, 16 Dec 2026 08:41:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410476;
-	bh=IZw+Hi4wSPchr/2HYm+GbuOiiptvZlaXwNxf/vcB50g=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RW97ZrVSx10fH3nboVr8k4QxiZYnLAO6vr4BsQScsbPHg52KF6s+fTZbBvObFxwef
-	 D6X+ldZW/LGl85UrdsVBdTpOuAPZBLOE17XUEzhn7WAtU67pMq/N6iPY7FpTTLCjvQ
-	 S4rs1R8D4GbDLe+/8Y7q6WA4AZ12A2KRlBCsVOW777BuUEbxeRMd2TWrAPTBGRc2Ir
-	 4fy0sHnQKXKppaVYgP6WR89/0RJcXhSQ7E7H0HqlPss2v/XdkwE/Ut5Xlb6e9QJxPh
-	 9gd35gmF31PpF6kEpE21CzWY825SqTZJ5oWVP0HLT+779BfeVYJBXFTzEqPbt/AReS
-	 PsLmMep3BxZpQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C44165458D;
-	Wed, 16 Dec 2026 08:41:15 +0000 (UTC)
-From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 11:41:13 +0300
-Subject: [PATCH] drm/amd/display: Initialize DM IRQ lists before allocating
- workqueues
+	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 036BF10000D4;
+	Wed, 16 Dec 2026 08:45:42 +0000 (UTC)
+Received: from az2uksmom3.o.css.fujitsu.com (unknown [10.151.22.205])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by az2nlsmgm4.fujitsu.com (Postfix) with ESMTPS id B07051000393;
+	Wed, 16 Dec 2026 08:45:41 +0000 (UTC)
+Received: from FCCLS0092175.localdomain (unknown [10.9.238.150])
+	by az2uksmom3.o.css.fujitsu.com (Postfix) with SMTP id AEC3310005C6;
+	Wed, 16 Dec 2026 08:45:37 +0000 (UTC)
+Date: Wed, 16 Dec 2026 17:45:35 +0900
+From: Kohei Enju <enju.kohei@fujitsu.com>
+To: Catalin Marinas <catalin.marinas@arm.com>, 
+	Vladimir Murzin <vladimir.murzin@arm.com>
+Cc: Yu Zhao <yuzhao@google.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Ard Biesheuvel <ardb@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, liulhong617 <liulhong617@gmail.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] arm64: mm: Reserve unmapped sub-page gaps in map_mem()
+Message-ID: <ayJMRt_gwmNqAbVf@FCCLS0092175.localdomain>
+References: <20261211011419.3785272-1-yuzhao@google.com>
+ <7908eaf3-e0b9-465d-b0e0-7392c1c6acad@arm.com>
+ <ayFnLzHvpB8I-nyc@arm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,124 +90,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-dm-irq-init-lists-v1-1-1e12b2289278@protonmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3M0QqCQBAF0F8Z7rMD7kKr7q9ED6ZTXbCtdiQE8
- d+DzgecHW6V5siyo9qXzldBltAIpsdY7qackQWxjSnEkHR+KutHWbjqQl9dU3ca7RqHoe8mNIJ
- 3tRu3/3m+HMcPOaXn2WMAAAA=
-X-Change-ID: 20261216-dm-irq-init-lists-675aeb29987c
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Geoffrey McRae <geoffrey.mcrae@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410475; l=3584;
- i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=o20ckw2+rQnvxtuD+WuHzz+nAVwINJANfvPGlXmDXbU=;
- b=OLonKpNYiJIgrHvfO+y0uSfOqhxqG2opFuHqSYMNNSBKi/p81YerqexV9TxJnSoTmOHzYUv9d
- YhzPiJgX8htBSjpciWEHR17eYuQbb9Dyvo8CVlBoWYKIlCB4YpnFazx
-X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
- pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
-X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
- auth_id=1479
-X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Reply-To: erenozen@protonmail.com
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <ayFnLzHvpB8I-nyc@arm.com>
 
-From: Eren Özen <erenozen@protonmail.com>
+On 12/15 16:13, Catalin Marinas wrote:
+> On Mon, Dec 14, 2026 at 01:26:51PM +0000, Vladimir Murzin wrote:
+> > On 12/11/26 01:14, Yu Zhao wrote:
+> > > Commit 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map
+> > > reserved memory") rounds each memblock range inward to page boundaries
+> > > in map_mem(), so that a no-map reserved-memory region that isn't page
+> > > aligned doesn't end up in the linear map.
+> > > 
+> > > However, the sub-page fragments that this leaves unmapped at either end
+> > > of a range are still free in memblock. An early memblock allocation can
+> > > then return memory that isn't in the linear map, and the kernel faults
+> > > on the first access to it. For example, a 128-byte no-map region at
+> > > 0xffb87000 on a MediaTek MT8189 board leaves [0xffb87080, 0xffb88000)
+> > > unmapped but free, and the kernel crashed early in boot when it zeroed
+> > > memory that alloc_reserved_mem_array() got from there. The page
+> > > allocator isn't affected, as memblock_free_all() only frees whole pages.
+> > > 
+> > > Reserve the unmapped fragments in map_mem(), so that memblock doesn't
+> > > allocate from them.
+> > > 
+> > > Fixes: 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map reserved memory")
+> > > Cc: stable@vger.kernel.org # v7.3+
+> > > Signed-off-by: Yu Zhao <yuzhao@google.com>
+> > 
+> > There is another issue with sub-page NOMAP still remains [1] open.
+> > 
+> > Ard, Mike,
+> > 
+> > It seems that conversation on [1] ended up without any conclusion, or I've
+> > missed something?
+> > 
+> > [1] https://lore.kernel.org/linux-arm-kernel/20260908162033.74509-1-vladimir.murzin@arm.com/
+> 
+> I'd rather go with Ard's suggestion of rounding outwards in
+> memblock_mark_nomap(). IIUC it fixes both this crash and the
+> pfn_is_map_memory() problem. With the rounding in place, I think we
+> could also revert 7ace06a01efa.
 
-amdgpu_dm_irq_init() allocates two workqueues and returns -ENOMEM if
-either allocation fails. Both returns happen before the
-irq_handler_list_low_tab[] and irq_handler_list_high_tab[] list heads
-are initialized.
+Hi all,
 
-On that failure, amdgpu_dm_init() jumps to its error label, which calls
-amdgpu_dm_fini() and so amdgpu_dm_irq_fini(). That runs
-list_splice_init() on each list head. adev is zero-allocated, so the
-heads are still {NULL, NULL}. list_empty() returns false, and
-__list_splice() writes through the NULL list->next. The probe oopses in
-amdgpu_dm_irq_fini() with the IRQ table spinlock held instead of
-failing cleanly.
+I ran into the same underlying issue in arm64_rsi_setup_memory(). In my
+case, a sub-page no-map region caused
+rsi_set_memory_range_protected_safe() to fail, and the kernel panicked.
 
-This affects every ASIC that uses DC, since amdgpu_dm_irq_init() is the
-first thing in amdgpu_dm_init() that can fail. It needs a workqueue
-allocation failure during probe, e.g. from fault injection.
+This is another reason to round no-map ranges outwards to page
+boundaries in memblock_mark_nomap(), as Ard suggested, rather than
+handling these cases individually.
 
-Initialize the list heads before the first allocation so
-amdgpu_dm_irq_fini() sees empty lists on this path.
+Is anyone already working on a patch for this?
 
-Fixes: 4a209ac67491 ("drm/amd/display: Use unbound workqueues for deferred DM work")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eren Özen <erenozen@protonmail.com>
----
-I found this while going through the amdgpu_dm_init() error path with
-an AI coding assistant (Claude). It also helped me test the fix and
-draft the patch.
-
-Tested on amd-staging-drm-next e7b61e848adb. The W=1 build of
-amdgpu_dm_irq.o is clean, and the amdgpu_dm KUnit suite passes
-(1968/1968 on UML, with CONFIG_DEBUG_OBJECTS_WORK=y).
-
-To check the crash itself, I used a local hack (not part of this patch)
-that makes one of the two alloc_workqueue() calls return NULL and then
-calls amdgpu_dm_irq_fini(). Without the fix, both cases crash at
-amdgpu_dm_irq_fini+0xae on UML. With it, both pass. I haven't tried
-fault injection on real hardware.
-
-There's no KUnit test in the patch, since forcing alloc_workqueue() to
-fail needs a test-only hook in the driver. I can send one if you want
-it.
----
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-index 58470dd5a074..77067fd6ccf5 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-@@ -400,6 +400,15 @@ int amdgpu_dm_irq_init(struct amdgpu_device *adev)
- 	spin_lock_init(&adev->dm.irq_handler_list_table_lock);
- 	spin_lock_init(&adev->dm.irq_reg_lock);
- 
-+	/* amdgpu_dm_init() calls amdgpu_dm_irq_fini() even if this fails */
-+	for (src = 0; src < DAL_IRQ_SOURCES_NUMBER; src++) {
-+		/* low context handler list init */
-+		lh = &adev->dm.irq_handler_list_low_tab[src];
-+		INIT_LIST_HEAD(lh);
-+		/* high context handler init */
-+		INIT_LIST_HEAD(&adev->dm.irq_handler_list_high_tab[src]);
-+	}
-+
- 	adev->dm.irq_wq = alloc_workqueue("amdgpu_dm_irq",
- 		WQ_UNBOUND | WQ_HIGHPRI, 0);
- 
-@@ -415,14 +424,6 @@ int amdgpu_dm_irq_init(struct amdgpu_device *adev)
- 		return -ENOMEM;
- 	}
- 
--	for (src = 0; src < DAL_IRQ_SOURCES_NUMBER; src++) {
--		/* low context handler list init */
--		lh = &adev->dm.irq_handler_list_low_tab[src];
--		INIT_LIST_HEAD(lh);
--		/* high context handler init */
--		INIT_LIST_HEAD(&adev->dm.irq_handler_list_high_tab[src]);
--	}
--
- 	return 0;
- }
- EXPORT_IF_KUNIT(amdgpu_dm_irq_init);
-
----
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
-change-id: 20261216-dm-irq-init-lists-675aeb29987c
-
-Best regards,
--- 
-Eren Özen <erenozen@protonmail.com>
-
-
+Thanks,
+Kohei
