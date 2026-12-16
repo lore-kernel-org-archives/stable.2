@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427594;
-	b=QgLyhSMtvtDuycb8/SciI/MSvCDDiPKHNirKB3iVq2teU4HWO9+s3zwMMKeuZtzBFGSS
-	 LyxDlpyllJo+pDHKZLuDdyReLWODMI6T/kSE4KKm8qtASHBr6V7RusJ3GPtqiD+Mz2FcG
-	 vw+pNEztqIU0btIX8h+ZpBjaY9jaG6ZYA16oewf4KrK1zBHIkw0+qfSmHSVBECVoSPuZZ
-	 HsK3xxmFnLL0u0SsHtEcBcygsZKmkDb/h9LFcya0P6/SeggTOi0zSCY0xVQJV0nr/Vt/L
-	 1Kc6VioKqdZN939EX1tr17q+2OFltkjjSIQrriw6fZFHm56kn52ESICI6S1gmIdy5sg==
+	t=1797427597;
+	b=uakAlzhjUFZK8An29fe6DhUnwshoDy0Uyn+ERC3+p24Lxk2uHECnI2eKDi/vCRdShndu
+	 +Xhl4fOa6tPmYv6EsQgRJoTgBjFkXm24ZVPFac2eOtglos+5nIZiYRImrfQkl59mDvaNu
+	 L0uXfi5IVBN+vCeyr4ma7o6RYbSLMZ3DJ1WT4W9KSjsTHIjpWCbZbD8Hzdu8lOhSI1zCr
+	 alhU0wqgXl1gEAi3Ob4L+3S5EGHlp6LMWcVNmhzwCb+XtnyCKPoh1Yb0Td4g/iwUNsbth
+	 vZLHbkTBxMWnTGQWiCDdCON3fOetKJ8Fc03L1/+V8qcITfQNa91dEqA1Hfk+iQEGgtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427594;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427597;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qx+9E6CuSTUkr4V9B7N1VABMI2upm7lUnumgShESJ+k=;
-	b=SYfGfg/p3U5uNCEH9VoZaecAJiyIMmZmcOVwVOs5rKsQP9TY2d6idMmJndLjmgdTwl3x
-	 jp/vfsogThC98sQPmkfPKc2FVVUjhZ86mwzfynDDnySQ1FkAsSOYBGu0uCR6NRu/q2DEd
-	 fWW3K9lT33LdqOweT5xPYQZnDbG9UW9zJ4taSWiKgJCHvCpPnL7ctUw0d+CMC7cWqMJiY
-	 KM/1oLRI2NOt9pUuVrCUVVb0j0iOS8div/rDGKkNg1k+Zjn2pEQfbv2bG5l9Qje6OmWJm
-	 JOmE0aRyFeGCYYQNYm5R6giMGu/7kkZv1t0O6WiE9aeE7iGwMp+yhZmIrAIex9Fh4Pw==
+	bh=oBdmTfs5zImhZj0/0JEj5xGWpHN0hLVp2GdMGKdsWRw=;
+	b=hyUCJWJGi1XkEqOvRbqdyznEjuS9hSPPGAOMzImq0amy/WlQvJVnt60xVuxVcASaFzpb
+	 EfngGJSAEES1l07weaesLnbkP4l94QY3UoUGOxDHbhEGfAi2jhrct+fNsugU2PoRlOF1v
+	 C6KAb8SdG0DPOZc1g/lI1T7N6eHtee4Ff72aMoAZRjG60BUw5xy+4HjTZhshAQCYZmfPQ
+	 //+sQILlt7R29liWg8ksku/h34LGwPZhgxDJuNN8ZN6rQXfMRoxDY/yILcmQuLCCqVeOs
+	 NRAfDcr1zzMWIlzdn7SzRNSHSuXofjQRdxDexCaKO3eu5BkwmNvBpANnb+zr4habA9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XxljVKrO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="o/yUEKik";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D292606A321
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:26:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E9BF606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:26:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XxljVKrO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 697E01F00936;
-	Wed, 16 Dec 2026 13:26:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=o/yUEKik
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58B691F00936;
+	Wed, 16 Dec 2026 13:26:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797427594;
-	bh=qx+9E6CuSTUkr4V9B7N1VABMI2upm7lUnumgShESJ+k=;
+	s=korg; t=1797427596;
+	bh=oBdmTfs5zImhZj0/0JEj5xGWpHN0hLVp2GdMGKdsWRw=;
 	h=Subject:To:Cc:From:Date;
-	b=XxljVKrOD/afw/quvPPH2lx9AgF2fXQ4L9FTI46a/awpE7mHBElaQ9ke3Rv9IFcps
-	 WnBgOnb7jrcwkTojc6/XPhH4k4kRoZWOKCl+pluR6fkjxDyNhSJbmHspd622Npw9XR
-	 qgmSSsH7b0Vo8kPTe+w+TaUsuRkvKshS2HLbLw6I=
-Subject: FAILED: patch "[PATCH] mmc: sh_mmcif: rework sg_miter handling" failed to apply to 6.12-stable tree
-To: arnd@arndb.de,geert+renesas@glider.be,linusw@kernel.org,ulfh@kernel.org,wsa+renesas@sang-engineering.com
+	b=o/yUEKikVVz9UoGBckdz6XkFkP9ULIEpdKN49DI0K88O8/8km7SW2cxqjM2nB98ho
+	 KrA37Tbg1F1mKgqCsZ8PpuBjzdR9rwwFCqIj1Jbyn6XsXRKUJXaLhjEsiO5uxTXny8
+	 doemYmCtitLw8YNVDd41vMAVIk0SyzcIQe/CGjNk=
+Subject: FAILED: patch "[PATCH] smb: client: use a counter for the nonce of encrypted" failed to apply to 6.1-stable tree
+To: metze@samba.org,bharathsm@microsoft.com,linkinjeon@kernel.org,pc@manguebit.org,ronniesahlberg@gmail.com,sprasad@microsoft.com,tom@talpey.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 14:20:15 +0100
-Message-ID: <2026121615-junior-cringe-fa27@gregkh>
+Date: Wed, 16 Dec 2026 14:22:51 +0100
+Message-ID: <2026121651-gargle-moneyless-4220@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
-git cherry-pick -x d372d206e6e0eecbc8b0053617f686ba26d0b1b3
+git cherry-pick -x 00f21240b7d35885ecc74437232e56523e04ad3f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121615-junior-cringe-fa27@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121651-gargle-moneyless-4220@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,275 +79,168 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From d372d206e6e0eecbc8b0053617f686ba26d0b1b3 Mon Sep 17 00:00:00 2001
-From: Arnd Bergmann <arnd@arndb.de>
-Date: Thu, 19 Nov 2026 16:23:24 +0100
-Subject: [PATCH] mmc: sh_mmcif: rework sg_miter handling
+From 00f21240b7d35885ecc74437232e56523e04ad3f Mon Sep 17 00:00:00 2001
+From: Stefan Metzmacher <metze@samba.org>
+Date: Fri, 27 Nov 2026 13:41:41 +0100
+Subject: [PATCH] smb: client: use a counter for the nonce of encrypted
+ messages
 
-This driver is the only one that uses sg_miter_next() to get a persistent
-mapping across interrupts, which prevents us from converting the internal
-kmap() to a local mapping using SG_MITER_LOCAL flag.
+The nonce of an encrypted message must not be used for any other
+encrypted message within the session (MS-SMB2 3.1.4.3).
+fill_transform_hdr() filled it with random bytes, which only makes a
+collision unlikely: with 11 random bytes for AES-CCM and 12 for AES-GCM
+the probability of a collision after n messages is about n^2 / 2^89 or
+n^2 / 2^97. But with AES-CCM and AES-GCM a reused nonce reveals the XOR
+of the two plaintexts and, for AES-GCM, the authentication key, which
+allows forging messages.
 
-Linus previously attempted to use atomic mappings here, which failed
-for the same reason. I gave it another try, with a mapping that is only
-active during a single sh_mmcif_mread_block()/sh_mmcif_mwrite_block() call.
+Like Samba, use a 64-bit counter of the session for the first 8 bytes
+of the nonce, followed by random bits chosen when the session is
+allocated, 32 bits for AES-GCM and 24 bits for AES-CCM. This makes the
+nonce unique for the session, also
+when several channels encrypt in parallel, see smb3_new_enc_nonce().
 
-This is mainly a revert of the patch that fixed the command 18 timeout,
-but tries to solve the problem by updating and checking data->bytes_xfered
-to keep track of when the transfer is finished.
+fill_transform_hdr() now fails if the session isn't found, like
+crypt_message() does when it looks up the encryption key.
 
-Instead of calling sg_miter_stop() on error or completion, this now
-always stops the iterator after the data transfer and restarts it during
-the following interrupt.
-
-As sashiko-bot comments, there is an inconsistency with the size of
-each transfer: The mmc core expects a transfer of size data->blksz, but
-the actual transfer is host->blocksize, which is read from a hardware
-register. To keep the behavior as close as possible to what it was before,
-I still advance the data->bytes_xfered and sgm->consumed values by
-the requested transfer size for single-block read/write, but advance
-them by the actually copied number of bytes for the partial transfers
-in the multi-block requests.
-
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-Fixes: 4d4a2c71b862 ("mmc: sh_mmcif: Advance sg_miter before reading blocks")
+Fixes: 026e93dc0a3e ("CIFS: Encrypt SMB3 requests before sending")
 Cc: stable@vger.kernel.org
-Signed-off-by: Arnd Bergmann <arnd@arndb.de>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 
-diff --git a/drivers/mmc/host/sh_mmcif.c b/drivers/mmc/host/sh_mmcif.c
-index 7b33f832bdff..af7106e463f7 100644
---- a/drivers/mmc/host/sh_mmcif.c
-+++ b/drivers/mmc/host/sh_mmcif.c
-@@ -607,7 +607,7 @@ static void sh_mmcif_single_read(struct sh_mmcif_host *host,
- 			   BLOCK_SIZE_MASK) + 3;
+diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
+index 4e16347886ed..3bfa9b1bacf5 100644
+--- a/fs/smb/client/cifsglob.h
++++ b/fs/smb/client/cifsglob.h
+@@ -1100,6 +1100,9 @@ struct cifs_ses {
+ 	__u16 session_flags;
+ 	__u8 smb3signingkey[SMB3_SIGN_KEY_SIZE];
+ 	__u8 smb3encryptionkey[SMB3_ENC_DEC_KEY_SIZE];
++	/* see smb3_new_enc_nonce() */
++	atomic64_t enc_nonce_low;
++	u32 enc_nonce_high;
+ 	__u8 smb3decryptionkey[SMB3_ENC_DEC_KEY_SIZE];
+ 	__u8 preauth_sha_hash[SMB2_PREAUTH_HASH_SIZE];
  
- 	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
--		       SG_MITER_TO_SG);
-+		       SG_MITER_LOCAL | SG_MITER_TO_SG);
- 
- 	host->wait_for = MMCIF_WAIT_FOR_READ;
- 
-@@ -624,7 +624,6 @@ static bool sh_mmcif_read_block(struct sh_mmcif_host *host)
- 	int i;
- 
- 	if (host->sd_error) {
--		sg_miter_stop(sgm);
- 		data->error = sh_mmcif_error_manage(host);
- 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
- 		return false;
-@@ -632,7 +631,6 @@ static bool sh_mmcif_read_block(struct sh_mmcif_host *host)
- 
- 	if (!sg_miter_next(sgm)) {
- 		/* This should not happen on single blocks */
--		sg_miter_stop(sgm);
- 		return false;
+diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
+index a8f4c8644562..355b35f5fc63 100644
+--- a/fs/smb/client/misc.c
++++ b/fs/smb/client/misc.c
+@@ -84,6 +84,8 @@ sesInfoAlloc(void)
+ 		spin_lock_init(&ret_buf->iface_lock);
+ 		INIT_LIST_HEAD(&ret_buf->iface_list);
+ 		spin_lock_init(&ret_buf->chan_lock);
++		get_random_bytes(&ret_buf->enc_nonce_high,
++				 sizeof(ret_buf->enc_nonce_high));
  	}
- 
-@@ -641,6 +639,8 @@ static bool sh_mmcif_read_block(struct sh_mmcif_host *host)
- 	for (i = 0; i < host->blocksize / 4; i++)
- 		*p++ = sh_mmcif_readl(host->addr, MMCIF_CE_DATA);
- 
-+	data->bytes_xfered += data->blksz;
-+	sgm->consumed = data->blksz;
- 	sg_miter_stop(&host->sg_miter);
- 
- 	/* buffer read end */
-@@ -653,7 +653,6 @@ static bool sh_mmcif_read_block(struct sh_mmcif_host *host)
- static void sh_mmcif_multi_read(struct sh_mmcif_host *host,
- 				struct mmc_request *mrq)
- {
--	struct sg_mapping_iter *sgm = &host->sg_miter;
- 	struct mmc_data *data = mrq->data;
- 
- 	if (!data->sg_len || !data->sg->length)
-@@ -662,14 +661,8 @@ static void sh_mmcif_multi_read(struct sh_mmcif_host *host,
- 	host->blocksize = sh_mmcif_readl(host->addr, MMCIF_CE_BLOCK_SET) &
- 		BLOCK_SIZE_MASK;
- 
--	sg_miter_start(sgm, data->sg, data->sg_len,
--		       SG_MITER_TO_SG);
--
--	/* Advance to the first sglist entry */
--	if (!sg_miter_next(sgm)) {
--		sg_miter_stop(sgm);
--		return;
--	}
-+	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
-+		       SG_MITER_LOCAL | SG_MITER_TO_SG);
- 
- 	host->wait_for = MMCIF_WAIT_FOR_MREAD;
- 
-@@ -685,27 +678,26 @@ static bool sh_mmcif_mread_block(struct sh_mmcif_host *host)
- 	int i;
- 
- 	if (host->sd_error) {
--		sg_miter_stop(sgm);
- 		data->error = sh_mmcif_error_manage(host);
- 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
- 		return false;
- 	}
- 
-+	if (!sg_miter_next(sgm))
-+		return false;
-+
- 	p = sgm->addr;
- 
- 	for (i = 0; i < host->blocksize / 4; i++)
- 		*p++ = sh_mmcif_readl(host->addr, MMCIF_CE_DATA);
- 
-+	data->bytes_xfered += host->blocksize;
- 	sgm->consumed = host->blocksize;
-+	sg_miter_stop(sgm);
- 
- 	sh_mmcif_bitset(host, MMCIF_CE_INT_MASK, MASK_MBUFREN);
- 
--	if (!sg_miter_next(sgm)) {
--		sg_miter_stop(sgm);
--		return false;
--	}
--
--	return true;
-+	return data->bytes_xfered < data->blksz * data->blocks;
+ 	return ret_buf;
+ }
+diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
+index f7da5bcfdc4e..8783738a31ad 100644
+--- a/fs/smb/client/smb2ops.c
++++ b/fs/smb/client/smb2ops.c
+@@ -4721,9 +4721,64 @@ smb2_dir_needs_close(struct cifsFileInfo *cfile)
+ 	return !cfile->invalidHandle;
  }
  
- static void sh_mmcif_single_write(struct sh_mmcif_host *host,
-@@ -717,7 +709,7 @@ static void sh_mmcif_single_write(struct sh_mmcif_host *host,
- 			   BLOCK_SIZE_MASK) + 3;
- 
- 	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
--		       SG_MITER_FROM_SG);
-+		       SG_MITER_LOCAL | SG_MITER_FROM_SG);
- 
- 	host->wait_for = MMCIF_WAIT_FOR_WRITE;
- 
-@@ -734,7 +726,6 @@ static bool sh_mmcif_write_block(struct sh_mmcif_host *host)
- 	int i;
- 
- 	if (host->sd_error) {
--		sg_miter_stop(sgm);
- 		data->error = sh_mmcif_error_manage(host);
- 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
- 		return false;
-@@ -742,7 +733,6 @@ static bool sh_mmcif_write_block(struct sh_mmcif_host *host)
- 
- 	if (!sg_miter_next(sgm)) {
- 		/* This should not happen on single blocks */
--		sg_miter_stop(sgm);
- 		return false;
- 	}
- 
-@@ -751,6 +741,8 @@ static bool sh_mmcif_write_block(struct sh_mmcif_host *host)
- 	for (i = 0; i < host->blocksize / 4; i++)
- 		sh_mmcif_writel(host->addr, MMCIF_CE_DATA, *p++);
- 
-+	data->bytes_xfered += data->blksz;
-+	sgm->consumed = data->blksz;
- 	sg_miter_stop(&host->sg_miter);
- 
- 	/* buffer write end */
-@@ -763,7 +755,6 @@ static bool sh_mmcif_write_block(struct sh_mmcif_host *host)
- static void sh_mmcif_multi_write(struct sh_mmcif_host *host,
- 				struct mmc_request *mrq)
- {
--	struct sg_mapping_iter *sgm = &host->sg_miter;
- 	struct mmc_data *data = mrq->data;
- 
- 	if (!data->sg_len || !data->sg->length)
-@@ -772,14 +763,8 @@ static void sh_mmcif_multi_write(struct sh_mmcif_host *host,
- 	host->blocksize = sh_mmcif_readl(host->addr, MMCIF_CE_BLOCK_SET) &
- 		BLOCK_SIZE_MASK;
- 
--	sg_miter_start(sgm, data->sg, data->sg_len,
--		       SG_MITER_FROM_SG);
--
--	/* Advance to the first sglist entry */
--	if (!sg_miter_next(sgm)) {
--		sg_miter_stop(sgm);
--		return;
--	}
-+	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
-+		       SG_MITER_LOCAL | SG_MITER_FROM_SG);
- 
- 	host->wait_for = MMCIF_WAIT_FOR_MWRITE;
- 
-@@ -795,27 +780,26 @@ static bool sh_mmcif_mwrite_block(struct sh_mmcif_host *host)
- 	int i;
- 
- 	if (host->sd_error) {
--		sg_miter_stop(sgm);
- 		data->error = sh_mmcif_error_manage(host);
- 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
- 		return false;
- 	}
- 
-+	if (!sg_miter_next(sgm))
-+		return false;
+-static void
+-fill_transform_hdr(struct smb2_transform_hdr *tr_hdr, unsigned int orig_len,
+-		   struct smb_rqst *old_rq, __le16 cipher_type)
++/*
++ * The nonce of an encrypted message must not be used for any other encrypted
++ * message within the session (MS-SMB2 3.1.4.3), a random nonce only makes a
++ * collision unlikely, but with AES-GCM and AES-CCM a reused nonce reveals the
++ * XOR of the plaintexts and allows forgeries.
++ *
++ * So, like Samba, the nonce is a 64-bit counter of the session followed by
++ * random bits chosen when the session is allocated, 32 bits for AES-GCM and
++ * 24 bits for AES-CCM.
++ */
++static int smb3_new_enc_nonce(struct TCP_Server_Info *server,
++			      __u64 ses_id, __le16 cipher_type, u8 *nonce)
++{
++	struct cifs_ses *ses;
++	bool found = false;
++	u32 high = 0;
++	u64 low = 0;
 +
- 	p = sgm->addr;
- 
- 	for (i = 0; i < host->blocksize / 4; i++)
- 		sh_mmcif_writel(host->addr, MMCIF_CE_DATA, *p++);
- 
-+	data->bytes_xfered += host->blocksize;
- 	sgm->consumed = host->blocksize;
--
--	if (!sg_miter_next(sgm)) {
--		sg_miter_stop(sgm);
--		return false;
--	}
-+	sg_miter_stop(sgm);
- 
- 	sh_mmcif_bitset(host, MMCIF_CE_INT_MASK, MASK_MBUFWEN);
- 
--	return true;
-+	return data->bytes_xfered < data->blksz * data->blocks;
- }
- 
- static void sh_mmcif_get_response(struct sh_mmcif_host *host,
-@@ -1197,6 +1181,8 @@ static bool sh_mmcif_end_cmd(struct sh_mmcif_host *host)
- 			dmaengine_terminate_sync(host->chan_rx);
- 		else
- 			dmaengine_terminate_sync(host->chan_tx);
++	if (SERVER_IS_CHAN(server))
++		server = server->primary_server;
++
++	spin_lock(&cifs_tcp_ses_lock);
++	list_for_each_entry(ses, &server->smb_ses_list, smb_ses_list) {
++		if (ses->Suid == ses_id) {
++			low = atomic64_inc_return(&ses->enc_nonce_low);
++			high = ses->enc_nonce_high;
++			found = true;
++			break;
++		}
++	}
++	spin_unlock(&cifs_tcp_ses_lock);
++
++	if (!found) {
++		trace_smb3_ses_not_found(ses_id);
++		return -EAGAIN;
++	}
++
++	/* the counter can't wrap in practice, but never reuse a nonce */
++	if (WARN_ON_ONCE(low == 0))
++		return -EIO;
++
++	put_unaligned_le64(low, nonce);
++	if ((cipher_type == SMB2_ENCRYPTION_AES128_GCM) ||
++	    (cipher_type == SMB2_ENCRYPTION_AES256_GCM)) {
++		put_unaligned_le32(high, nonce + 8);
 +	} else {
-+		data->bytes_xfered = data->blksz * data->blocks;
++		nonce[8] = high;
++		nonce[9] = high >> 8;
++		nonce[10] = high >> 16;
++	}
++
++	return 0;
++}
++
++static int fill_transform_hdr(struct TCP_Server_Info *server,
++			      struct smb2_transform_hdr *tr_hdr,
++			      unsigned int orig_len,
++			      struct smb_rqst *old_rq)
+ {
+ 	struct smb2_hdr *shdr =
+ 			(struct smb2_hdr *)old_rq->rq_iov[0].iov_base;
+@@ -4732,12 +4787,10 @@ fill_transform_hdr(struct smb2_transform_hdr *tr_hdr, unsigned int orig_len,
+ 	tr_hdr->ProtocolId = SMB2_TRANSFORM_PROTO_NUM;
+ 	tr_hdr->OriginalMessageSize = cpu_to_le32(orig_len);
+ 	tr_hdr->Flags = cpu_to_le16(0x01);
+-	if ((cipher_type == SMB2_ENCRYPTION_AES128_GCM) ||
+-	    (cipher_type == SMB2_ENCRYPTION_AES256_GCM))
+-		get_random_bytes(&tr_hdr->Nonce, SMB3_AES_GCM_NONCE);
+-	else
+-		get_random_bytes(&tr_hdr->Nonce, SMB3_AES_CCM_NONCE);
+ 	memcpy(&tr_hdr->SessionId, &shdr->SessionId, 8);
++
++	return smb3_new_enc_nonce(server, le64_to_cpu(shdr->SessionId),
++				  server->cipher_type, tr_hdr->Nonce);
+ }
+ 
+ static void *smb2_aead_req_alloc(struct crypto_aead *tfm, const struct smb_rqst *rqst,
+@@ -5010,7 +5063,9 @@ smb3_init_transform_rq(struct TCP_Server_Info *server, int num_rqst,
  	}
  
- 	/*
-@@ -1272,6 +1258,7 @@ static irqreturn_t sh_mmcif_irqt(int irq, void *dev_id)
- 		break;
- 	case MMCIF_WAIT_FOR_STOP:
- 		if (host->sd_error) {
-+			mrq->data->bytes_xfered = 0;
- 			mrq->stop->error = sh_mmcif_error_manage(host);
- 			dev_dbg(dev, "%s(): %d\n", __func__, mrq->stop->error);
- 			break;
-@@ -1282,6 +1269,7 @@ static irqreturn_t sh_mmcif_irqt(int irq, void *dev_id)
- 	case MMCIF_WAIT_FOR_READ_END:
- 	case MMCIF_WAIT_FOR_WRITE_END:
- 		if (host->sd_error) {
-+			mrq->data->bytes_xfered = 0;
- 			mrq->data->error = sh_mmcif_error_manage(host);
- 			dev_dbg(dev, "%s(): %d\n", __func__, mrq->data->error);
- 		}
-@@ -1299,9 +1287,6 @@ static irqreturn_t sh_mmcif_irqt(int irq, void *dev_id)
+ 	/* fill the 1st iov with a transform header */
+-	fill_transform_hdr(tr_hdr, orig_len, old_rq, server->cipher_type);
++	rc = fill_transform_hdr(server, tr_hdr, orig_len, old_rq);
++	if (rc)
++		goto err_free;
  
- 	if (host->wait_for != MMCIF_WAIT_FOR_STOP) {
- 		struct mmc_data *data = mrq->data;
--		if (!mrq->cmd->error && data && !data->error)
--			data->bytes_xfered =
--				data->blocks * data->blksz;
- 
- 		if (mrq->stop && !mrq->cmd->error && (!data || !data->error)) {
- 			sh_mmcif_stop_cmd(host, mrq);
-@@ -1406,6 +1391,7 @@ static void sh_mmcif_timeout_work(struct work_struct *work)
- 		BUG();
- 	}
- 
-+	mrq->data->bytes_xfered = 0;
- 	host->state = STATE_IDLE;
- 	host->wait_for = MMCIF_WAIT_FOR_REQUEST;
- 	host->mrq = NULL;
+ 	rc = crypt_message(server, num_rqst, new_rq, 1, server->secmech.enc);
+ 	cifs_dbg(FYI, "Encrypt message returned %d\n", rc);
 
