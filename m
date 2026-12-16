@@ -1,58 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797436560;
-	b=4fzXC6D9jCTl6QFVSt+zS+HX+b1eCwy11j0vQXF29YXx8krmdcSf8+FoZNvGO5HgTaxS
-	 rFp9LIHbTfCUGxKQ1d+HHxyW4SKE2JoT1IpHz4+KFqbu9OnI0EPVSHIyGWUpiTA8aJvK+
-	 hWhq5H5QDvhKSRpSuRRcsJuhhFOZFAtKUTtg3U8U5OnGTKNrAgA0/DM8+s2Z5DNqGs27H
-	 gJLwXhf1Te1ohePv/yhdkLxyP7HGjSfa7xpiymvvmy31wpUHCoFjKIxVaX9Ut6U2OBxV6
-	 fM2di0FcQ8Pndti4EPkn1O3Lc9D7UUr+24avGZdAl9R3NXEYvrpyMkwjd6rnnAhBJNg==
+	b=ZU8TNIW8bMw2Sqk50yDuldj5ffNk5n7LOZvcNTMn1FoU6xnoq863vXexz91iZu+EszwL
+	 ovTHUJtIvcyzze7ERV/RJfaDskUL9Ho7B0m31a7GJ5jEy7p0fiblTIqhAJnoz/PlbMm23
+	 e0YWr4UEiO+kstK64x09TYX4lvtx3iviF/hKPVMlXmkJk8WgYleWDZ/Cmj/BcHKm7U/6q
+	 llIARVCxC8TIYAWLDK8iGJuuhmlFGQqJIt0q2RPsxX1FtoVyje887f1Nmn2LJBMd4vFUK
+	 VF9DY46i2U5VSP5dF+cstTTP6OFxmAjVdZBZYG9Qm7ADISpdtDjzJI3vzsE6Xk4m/7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797436560;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=+tiaCLuc+Dr55XqDn1bJMswsxQ7yZJOnMraTjOsj5I0=;
-	b=EglmctrFc5XmylOBq8ooBDboipbmg1FYn8g+HRmXN0X6J6NeLqLxhjp/sjYo2A5YdxQG
-	 ifcPRrLQR3+SfWMW5FGPcYv3DS9SwZqvhCJYyfR2BxQ3/u4pmURWRLU3fo2OiI//M1mcr
-	 OMRo63f1vokq4YjjzIiM61FVc0ckX6zfOuMFX+ZIHG91v/6vzKQl68NburuU5heak0JEA
-	 Y3GOhevkfuPDg7/TpGDezHMeAHfYpg3eN3jjXQzzLxzNSNfbxLFrFvX0eUooigpuh2egU
-	 wDJxn7UXCKrktdnD4CZRkd+mNArkYnsSICF1vllzQlmIm/CUXI/i56J/+c1RGSdwTBQ==
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=LLE4IMxGvR6Mk0qr8GD8TAgK5JkLaeBxmeCDS4PseTU=;
+	b=jQOqmqqByxvXoIbB+PjYBKosdXmbCeLmvLecZifJW3PAS9tPRwclU+zj8IqQdy5B5N2y
+	 pn9VDYc/tm4ejLuDYowpEyHdGhxOgSmXHyD94ySYIxIzNVM84rk3yicPikAwjwuUvxFYf
+	 ABrlplPSLWsqPyBQ5kQ1kdlMKlNflF+qO2wURzgGNUd4yDLrmdGVxkrE1hf6urMA4tpzS
+	 +70t6kvcM8YP9f+9D9RVoaiN23SFA+1TAuEpJq8DYRVbTQCFxrn2uiKhIO/K4EZf4WNmc
+	 iqpVAyLViPNj+zTjibJfKhCMDpxiEBvd36pm5FY9jR1teVO8VR9c7EGX42PRfxKGb/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c19hetv9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=shazbot.org;
+	spf=pass smtp.mailfrom=shazbot.org;
+	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=Kvz6pwSs;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=j3Ki1Ww3;
+	arc=none smtp.remote-ip=103.168.172.157
+Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A89606A32C;
-	Wed, 16 Dec 2026 15:55:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 290BC606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:55:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 290BC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=c19hetv9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AC871F00936;
-	Wed, 16 Dec 2026 15:55:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436559;
-	bh=+tiaCLuc+Dr55XqDn1bJMswsxQ7yZJOnMraTjOsj5I0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c19hetv959bBEg8cWD0zsm1aW19g5aSXDJM50Mkikto2ln6YSyozdVht0F5FO8xW+
-	 NnTcux9zP6gsU7njeWCNXhBK1tewo+8/kgAi740uKQQOI3laPQa3bQCWjI3SOZmphY
-	 HhT+aBnVmiag0KiImb20QLb71svuU6atThlnkaRc=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Neill Kapron <nkapron@google.com>,
-	Chengyu Liu <lui2012qwq@gmail.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 1098/1124] usb: gadget: r8a66597: free the IRQ before deleting the timer
-Date: Wed, 16 Dec 2026 15:53:59 +0100
-Message-ID: <20261216145410.348653490@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=Kvz6pwSs;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=j3Ki1Ww3
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 790B3140022B
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:55:58 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Wed, 16 Dec 2026 10:55:58 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797436558;
+	 x=1797522958; bh=LLE4IMxGvR6Mk0qr8GD8TAgK5JkLaeBxmeCDS4PseTU=; b=
+	Kvz6pwSsCfLZgCLHbVS4+ewiCeh0UZagdYo0JdU3NRe9Mkb7SSZZZXei7CwyYAQU
+	DDxLzqW9BDDcF0irs5wrwQ3ua9Z4bfvJZiHzoK580cb5+Sh2a0ZPbAB/IyJi82WI
+	YLba2fiJx/d3LmOCCX2uLYSU/zK4+9JvsYbOQqd7dZi5O5vcxlVaBEy7bvctJn9e
+	lZmMLRNpuU7iG1HYgjnKI3bKZPxOnQC6uxTwa3HZC3aKT6IkgyOLNjKPVgcJJUxS
+	XKZSirMp2T/s22FZXRviCnehQ6ffWIZ8KyVfraI2pY534e2lQd/PhHTaaQjKHb/a
+	FTCyAAbzNsVw5l+zZxL/yQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797436558; x=
+	1797522958; bh=LLE4IMxGvR6Mk0qr8GD8TAgK5JkLaeBxmeCDS4PseTU=; b=j
+	3Ki1Ww3nalR5rVvepDNgHURhy5WxQgvstPdes7pTkc5W3CUSxjneEvHNAfxhj9oU
+	zoUWD3db1cMFd1WJ/pUf27k7l7lErCx4gVwLtpcGkiIgvSNMuSw6poBsvWnk0kKU
+	MccQp4l7rmNAuT2UvpBNK8ZYPC0bCFryh7JA4ns89mbkxX33mhuP+S0To3JkuAfa
+	NkErCyonllIVk8wDWvNno6SNQZwDKmkQO1lNZ07BVbj+vyo4hIBQXTQfhxhin43Q
+	r92OwNlpE1W0yyNlPbpj7i8QbAjPLk9MXyQrhq1MwSDonSpF+MYuq/WG5Z3KWb3P
+	dE59IlFiSeKkm+SD++zYw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=shazbot.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797436558; d=shazbot.org;
+	mf=PGFsZXhAc2hhemJvdC5vcmc+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:iban1sHNakSdPPCOpbVUfKB641nM194z2w9n05F5FqW/z/V
+	GJ6N/OsvTRnthW8aoC8jxUB1BBi67Qj4xjAy5hA65GIBAnGsHDYYQ19b3U7ThlcL
+	tMAP7e47doypsxwPG/I1Rqa1GnMd7Mmu5SN4Lwr3CImuxk7F5tIkIXMtfFujTf0b
+	6RB/hn4hQdr/p9Wohkb0lPGSy9yVv5LO1dJNOMCZKZkfq1A/iBJr77tiJLmSWjmq
+	/y5Oh20XmtRv+MTmcwBKCojeIrAiyoyDBYK9GIIIG93RstirEaq2j2BSw4e5dXCQ
+	qnH4cknsdCTT+ybetOumHV937y7MfdLwW9eGkzg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:R+mJzscGm65odkjRivhhysaUgakJb3BGuG80lZsXuo8=:DSvrv/T/Tiu7ZUBLanp5hPb8xuaIkg5f9vF0OLh4WBE=;
+X-ME-Sender: <xms:jrQiayadgSjo_oSi34Yv76DN2mjrL_whC_Aygt6T_jS7XxxlHBS-RQ>
+    <xme:jrQiaxvX6TLgO6Ta-QfbxevdrTc2yAAyHF8Oil5ThmZguBiOPCff2G02WGyjm8wTP
+    1UD1SZ_SpElJ7goAgqf14b_xagDm-qFz1nCdpSt7JS-kxp09v9GwA>
+X-ME-Received: <xmr:jrQia-l6rDUPtskw7QBMNQPgSEV0IeDcToUsI-BcUf8pLZEFSobq_Dn8pjF5JQ>
+X-ME-Proxy-Cause: dmFkZTFtCXlFAMfbcif3zP0FqyMJUVR83mVJ9JeNY2DjuWVhIdL2XSMBCBMi9QJy9tLuUS
+    SLZzMXRxSl3mqTy+aWNA7pUZrfwur1OmYwf17t/V7sjrJIcTMxj0NzkgtetV5MfETmPoJH
+    g+moET8L6qgf2D1kbNmShCnUmLIOQzWv9faeOpP4pkmna4fmS8p08ajBk9LD1zCyFJf5Az
+    a2xGovWMccpvWMeCMdlUKwKGiCubC9uFfqpixf+II5WRTuhpaEPiyG9hNh+WLI0gV4Zenl
+    IJDnsii0eg225ZGDXv4LYqhjyCZ9UVDJCUoT/GhBU2OK6dBU4yJgprrR1ykluBuuh3sldB
+    mFP/WUbAlvl37mxZGLi9l9eUUYnrsWdIHCB3P/DsmEMeAIXFwjrqMqCLDd11lBZdM+sYR8
+    9wADyO2+pjl5PPYiFW5fO5xIpj2/XVhe8G6wszYZiIIsfkmqxjPPwOgfOPYp9TbmN73MSr
+    02YnQsDNyKuJJyZewOixjHuuQwcXpKE0inmeQPqwYvWySYFaChyu47oCCB+Hl1fDbYQn2I
+    f5G7QaVzyP+ntKg5mKT3BCi8w2XTzNgPFzq6oBTvb+AVFXZ7tdPjMVV55kaGCkiTsu7B3p
+    yMM3BV3U6atKP1QyTejnWmlNPg3llKczeWbqZ3ihlpwlBnwWM7X621TS4kAA
+X-ME-Proxy: <xmx:jrQiaxxq7nZ3VPq26VzW5CH8DJDpy16n8OuGf0AjwWPIHE10wY9aPQ>
+    <xmx:jrQiayzyibMasF1vAX7LrUVCZYvUxRUSTw94sOibvwbKm2lU_2VHjw>
+    <xmx:jrQia499hew7hqHWWc_uVjVR0G-2CCQG0Vct-HRez3XBG-6VRlmMbA>
+    <xmx:jrQia6-iOHKCVTjNI4wQbZQXLUPN-RGZLLXoTfdNooGdVx1CSPq71Q>
+    <xmx:jrQia1FwavIMmCCgSU3wydW_q-3A_8Bim3KFBcrNaLpPRk7j8pn_weSZ>
+Feedback-ID: i03f14258:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 10:55:56 -0500 (EST)
+Date: Wed, 16 Dec 2026 08:55:55 -0700
+From: Alex Williamson <alex@shazbot.org>
+To: Vipin Sharma <vipinsh@google.com>
+Cc: Mina Almasry <almasrymina@google.com>, Peter Xu <peterx@redhat.com>,
+ Andrew Morton <akpm@linux-foundation.org>, kvm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, David
+ Matlack <dmatlack@google.com>, Shuah Khan <shuah@kernel.org>, James
+ Houghton <jthoughton@google.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Raghavendra Rao Ananta <rananta@google.com>, Simon Song
+ <xinmengs@nvidia.com>, stable@vger.kernel.org, Ankit Agrawal
+ <ankita@nvidia.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ alex@shazbot.org
+Subject: Re: [PATCH v4 1/3] vfio/pci: pass FAULT_FLAG_WRITE to
+ vmf_insert_pfn_pmd/pud()
+Message-ID: <20261216085555.4c1a2125@shazbot.org>
+In-Reply-To: <20261214191255.GA3228929.vipinsh@google.com>
+References: <20261211190049.1029532-1-almasrymina@google.com>
+	<20261211190049.1029532-2-almasrymina@google.com>
+	<20261214103711.64a2227b@shazbot.org>
+	<20261214191255.GA3228929.vipinsh@google.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,74 +136,113 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+On Mon, 14 Dec 2026 11:18:44 -0800
+Vipin Sharma <vipinsh@google.com> wrote:
 
-------------------
+> On Mon, Dec 14, 2026 at 10:37:11AM -0700, Alex Williamson wrote:
+> > On Fri, 11 Dec 2026 19:00:47 +0000
+> > Mina Almasry <almasrymina@google.com> wrote:
+> >   
+> > > vfio_pci_vmf_insert_pfn() is the only caller of vmf_insert_pfn_pmd() and
+> > > vmf_insert_pfn_pud() in the kernel that hardcodes write=false instead of
+> > > passing vmf->flags & FAULT_FLAG_WRITE (unlike drm, panthor, and mshv).
+> > > 
+> > > On x86_64, normal MAP_SHARED | PROT_WRITE VFIO BAR mappings usually mask
+> > > this bug because vma->vm_page_prot already has _PAGE_RW set. However,
+> > > when vma->vm_page_prot starts read-only, insert_pmd() and insert_pud()
+> > > with write=false install a read-only huge entry without calling
+> > > pmd_mkdirty()/maybe_pmd_mkwrite() (and similarly for PUD). Subsequent
+> > > write-protection faults enter wp_huge_pmd() or wp_huge_pud(), which call
+> > > vma->vm_ops->huge_fault() to upgrade the entry in place. Because
+> > > vfio_pci_vmf_insert_pfn() passes write=false, insert_pmd() and
+> > > insert_pud() see !pmd_none(*pmd) with !write, do nothing, and return
+> > > VM_FAULT_NOPAGE, causing an unrecoverable infinite write page-fault loop
+> > > and host CPU soft lockup on the next userspace or KVM guest MMIO store.
+> > > 
+> > > In practice, this livelock is triggered with userspace soft-dirty
+> > > tracking (CONFIG_MEM_SOFT_DIRTY) when a process such as CRIU (during
+> > > pre-dump/checkpoint), a VMM live-migration loop, a memory profiler, or
+> > > an unprivileged process holding a VFIO device fd writes "4"
+> > > (CLEAR_REFS_SOFT_DIRTY) to /proc/<pid>/clear_refs. That clears
+> > > VM_SOFTDIRTY on all VMAs (including VM_PFNMAP) and calls
+> > > vma_set_page_prot(), stripping _PAGE_RW from vma->vm_page_prot for
+> > > subsequent huge faults. On architectures with software dirty tracking
+> > > such as arm64 without hardware DBM, passing write=true also avoids an
+> > > extra minor fault on initial write insertion (since pmd_mkdirty() clears
+> > > PTE_RDONLY immediately rather than waiting for a second fault through
+> > > huge_pmd_set_accessed()).
+> > > 
+> > > This bug was found by code inspection while auditing huge_fault handlers
+> > > and reproduced with a VFIO PCI selftest on a QEMU pci-testdev 2 MiB and
+> > > 1 GiB BAR mapping after writing "4" to /proc/self/clear_refs.
+> > > 
+> > > Pass vmf->flags & FAULT_FLAG_WRITE to vmf_insert_pfn_pmd() and
+> > > vmf_insert_pfn_pud() so write faults properly mark huge PFNMAP entries
+> > > dirty and writable.
+> > > 
+> > > Fixes: f9e54c3a2f5b ("vfio/pci: implement huge_fault support")
+> > > Cc: stable@vger.kernel.org
+> > > Cc: Ankit Agrawal <ankita@nvidia.com>
+> > > Cc: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
+> > > Cc: David Matlack <dmatlack@google.com>
+> > > Reviewed-by: James Houghton <jthoughton@google.com>
+> > > Signed-off-by: Mina Almasry <almasrymina@google.com>
+> > > ---
+> > > v3 -> v4:
+> > > - Rebased onto vfio/next (no code changes).
+> > > - Clarified commit message impact for arm64 without hardware DBM (avoids
+> > >   an extra minor fault rather than livelocking).
+> > > - Collected Reviewed-by from James Houghton.
+> > > 
+> > > ---
+> > >  drivers/vfio/pci/vfio_pci_core.c | 6 ++++--
+> > >  1 file changed, 4 insertions(+), 2 deletions(-)
+> > > 
+> > > diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
+> > > index 511dcb49d2f6..98b9d1f84536 100644
+> > > --- a/drivers/vfio/pci/vfio_pci_core.c
+> > > +++ b/drivers/vfio/pci/vfio_pci_core.c
+> > > @@ -1747,6 +1747,8 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
+> > >  				   unsigned long pfn,
+> > >  				   unsigned int order)
+> > >  {
+> > > +	bool write = vmf->flags & FAULT_FLAG_WRITE;
+> > > +
+> > >  	lockdep_assert_held_read(&vdev->memory_lock);
+> > >  
+> > >  	if (vdev->pm_runtime_engaged || !__vfio_pci_memory_enabled(vdev))
+> > > @@ -1756,10 +1758,10 @@ vm_fault_t vfio_pci_vmf_insert_pfn(struct vfio_pci_core_device *vdev,
+> > >  		return vmf_insert_pfn(vmf->vma, vmf->address, pfn);
+> > >  
+> > >  	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP) && order == PMD_ORDER)
+> > > -		return vmf_insert_pfn_pmd(vmf, pfn, false);
+> > > +		return vmf_insert_pfn_pmd(vmf, pfn, write);
+> > >  
+> > >  	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PUD_PFNMAP) && order == PUD_ORDER)
+> > > -		return vmf_insert_pfn_pud(vmf, pfn, false);
+> > > +		return vmf_insert_pfn_pud(vmf, pfn, write);
+> > >  
+> > >  	return VM_FAULT_FALLBACK;
+> > >  }  
+> > 
+> > Seems we're all happy with the actual fix, while the selftest still has
+> > some refinement.  Given we're at the end of the dev cycle, I'm inclined
+> > to split the fix here and apply it for v7.5.
+> > 
+> > Any objection?
+> > 
+> > Can I trust we won't abandon the selftest if the fix gets merged?  
+> 
+> My feedback in selftest patches was related to small nits and they can
+> come in a separate cleanup series also down the line, I will recommend
+> to have the selftests be merged with the change.
+> 
+> If needed, you can add my Reviewed-by in those two test patches. They
+> look good to me.
 
-From: Chengyu Liu <lui2012qwq@gmail.com>
+I don't have David's R-b for the selftests.  Thanks,
 
-[ Upstream commit e1af5eba00a4fd13a8e638eefaa00e00e3d7fa1c ]
-
-r8a66597_remove() deletes r8a66597->timer while the interrupt is
-still live: the IRQ is devm-managed and only freed at detach, and
-r8a66597_irq() re-arms the timer when sampling VBUS (VBINT).  An
-interrupt landing after timer_delete_sync() re-arms the timer, and
-r8a66597_timer() then runs on freed memory.
-
-Store the requested IRQ number at probe time and free it before
-deleting the timer; freeing also waits for any running handler, so
-nothing can re-arm the timer past the delete.
-
-Found by static analysis.
-
-Fixes: c41442474a26 ("usb: gadget: R8A66597 peripheral controller support.")
-Cc: stable@vger.kernel.org
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
-Link: https://patch.msgid.link/20261113063409.47485-4-lui2012qwq@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/usb/gadget/udc/r8a66597-udc.c |    8 ++++++++
- drivers/usb/gadget/udc/r8a66597-udc.h |    1 +
- 2 files changed, 9 insertions(+)
-
---- a/drivers/usb/gadget/udc/r8a66597-udc.c
-+++ b/drivers/usb/gadget/udc/r8a66597-udc.c
-@@ -1822,6 +1822,13 @@ static void r8a66597_remove(struct platf
- 	struct r8a66597		*r8a66597 = platform_get_drvdata(pdev);
- 
- 	usb_del_gadget_udc(&r8a66597->gadget);
-+
-+	/*
-+	 * The interrupt handler re-arms the timer on VBUS changes; the
-+	 * IRQ is devm-managed and freed only at detach, so free it
-+	 * before deleting the timer.
-+	 */
-+	devm_free_irq(&pdev->dev, r8a66597->irq, r8a66597);
- 	timer_delete_sync(&r8a66597->timer);
- 	r8a66597_free_request(&r8a66597->ep[0].ep, r8a66597->ep0_req);
- 
-@@ -1908,6 +1915,7 @@ static int r8a66597_probe(struct platfor
- 			       udc_name, r8a66597);
- 	if (ret < 0)
- 		goto clean_up2;
-+	r8a66597->irq = irq;
- 
- 	INIT_LIST_HEAD(&r8a66597->gadget.ep_list);
- 	r8a66597->gadget.ep0 = &r8a66597->ep[0].ep;
---- a/drivers/usb/gadget/udc/r8a66597-udc.h
-+++ b/drivers/usb/gadget/udc/r8a66597-udc.h
-@@ -110,6 +110,7 @@ struct r8a66597 {
- 	unsigned char interrupt;
- 	unsigned char isochronous;
- 	unsigned char num_dma;
-+	int irq;
- 
- 	unsigned irq_sense_low:1;
- };
-
-
+Alex
