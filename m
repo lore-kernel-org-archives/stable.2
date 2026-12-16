@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436482;
-	b=hP24gt7AvCsY1bdMhzt4mNMJKsnh9XCVJu4BpAvx5z5xr5cE7pH9mUsb20jL+aPQSbYe
-	 uvQYI2KLU1HWS03edXv9rCXbSp8jWEedYANMngcXbO8qUDoKviDtdkXkse3Mze79vu7gX
-	 EyIAqgR/gKYqd0e0znoWggsANsTNDmdY9uBdkjiQxcyr1KXGPc/I9tqQOYJlAdJ9uf7Yo
-	 hOOIhwa8B+MDqZ82eXFsiW4lyt/z6+1FJhPBzMNjHQD4P0MKX+CyzTbu0KIt8jzuLE7u5
-	 QVHWaFUIAECINmLDNunJBpHjL5QuVEbUal5JX/9F5smeJnQYV1sTjwyq7FN392O1xgw==
+	t=1797436487;
+	b=jEwJdCSv1mfoOKjXIUJcnvsEhoa2vWAyCJ/aOz4jUBmjjFeaPJtO2LgN1C9AhmS8aV5B
+	 4vSANFXFdpRn2HaLUmU5VU8KTdWdMOF5IcbIxrpld8h31L6i38ChrOfYY76aWKO52T66a
+	 lCAWnSS/2hnXP8y3eEsLeAVyUCrzrv9UPi3qMu+ZBVLi2oeIwtZV8e3OIPt92umFi5Q/Q
+	 OnDdmCg79rXx2dTgcdGvv6EKkQpcbHYgriuWevzsUiIrl3dYcIefPzHZiLe7tEMJqaFPi
+	 usKpwmT3GGpnhOcOcFQIzm/Ck6zq8HFyUmrfytPX+2+hjhCELC3/LAVrrK+C5xb3Rmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436482;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436487;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZKBsaXigzyuo4/NSK9PnHHy6Nq89QrXeNNu9Xg4/35M=;
-	b=cyusYMQSEEAKv6UDUO7ItaOzcYswEyiXDSovniyz5NhDRE8gSHjlXY2dm3GHsD+K1qI7
-	 4R/622w661t2jRdVTcpNdoMrOW7gjMcKci8EpLr1MBx2c5U33qWIjZlNDeGDh9dRkOPF+
-	 2EMagIRRLIeze3I16YamMAGdgZde4cIClgjUjgoytuma7KlDAVhb0t25bQemaxlkFfNQW
-	 zLPzPn8vbiZcLB+aB2ksJblm25VNdAJQ86qc9Jb/XXBjueMOpbnhgnbks1+6JCZ+H1+Tz
-	 xdLsc6cCDReRFR7ba9mAIXboHdPx1qneqPgzrh1X8YB4DEISEwq1UuBTV2v+BF17X6Q==
+	bh=YcrMY4VY/jB9QkSnulsT0RWZNTUk+FGc3w6hIg0tN+U=;
+	b=aRT3O2UU0ea+NRRt7NGQL65Yw8QnBN9M8Z77tsEkWmUYFJwZU9JRocMq/1k74ERjhqz8
+	 z8PakQMMovsHllvM4XTwF/vho3QzR2rD5+1VYcoKhjjm4P8woXpIAhuS6n4/qXNOkzzwQ
+	 0A/EIC09qRUBnDIrU4HmnklYv9A9G97EjL71+D58K7cX0MaAJWEYIsBt7hn0Ei9cEIWva
+	 HHZMsPZ8h1yda85Wwr4p3OveXjH/fsbNbv/xs8844vUXE0eUeNPIaCRYDwCR8N2mcNi37
+	 r7pRRgTWHxUNsInRSurmHiMdhQU1KDsaiAwrvbgCWAzgGMw2KWuXjQVEdnQNMeZqkQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=suq4lg1w;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HGOMQpER;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0184A606A324;
-	Wed, 16 Dec 2026 15:54:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67028606A320;
+	Wed, 16 Dec 2026 15:54:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=suq4lg1w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24D6E1F00936;
-	Wed, 16 Dec 2026 15:54:40 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=HGOMQpER
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5EF01F00936;
+	Wed, 16 Dec 2026 15:54:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436481;
-	bh=ZKBsaXigzyuo4/NSK9PnHHy6Nq89QrXeNNu9Xg4/35M=;
+	s=korg; t=1797436487;
+	bh=YcrMY4VY/jB9QkSnulsT0RWZNTUk+FGc3w6hIg0tN+U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=suq4lg1w8+93Kp/wEFZAgty6iH4s1Dj2B0vetbSHCeNIhDKdQP5LB7RDC15Pnm1Hj
-	 KzzXCtbTjYhWaF41Mk4dTrYB/f0pVlCc2V2jpGapBBvKx6xrAUkAG359uA8mcyzDl4
-	 BeGH2Vwjm4JELTnLsod62UJjIUGyUu0B/4LPawxA=
+	b=HGOMQpERDi2l90X2RCxEpDHLZ3/YJa6N+k2CTicZ84hESQly9XmSvC61H7ntzbxQM
+	 DEoRaZw4Gx5jnq6lsJbfqjvAlOTlq1fJ6OluUPwFsPiyrA2/d3V5Uon+XH9xWTApR1
+	 ewNEDfcKf04CS5zQwhit5JMh+mW/yiw4fy1YZCwY=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Tom Talpey <tom@talpey.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com,
-	Stefan Metzmacher <metze@samba.org>
-Subject: [PATCH 7.3 1064/1124] smb: smbdirect: dont warn about a status changed by a concurrent teardown
-Date: Wed, 16 Dec 2026 15:53:25 +0100
-Message-ID: <20261216145409.442613188@linuxfoundation.org>
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Sasha Levin <sashal@kernel.org>,
+	stable+noautosel@kernel.org
+Subject: [PATCH 7.3 1074/1124] udp: fix auto-selected port colliding with an existing SO_REUSEPORT socket
+Date: Wed, 16 Dec 2026 15:53:35 +0100
+Message-ID: <20261216145409.703382015@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -72,142 +69,97 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Stefan Metzmacher <metze@samba.org>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
 
-commit c6173c363f6cf1d61a2182593d7d02aeac5968bf upstream.
+[ Upstream commit 20d020a075366d201fc95001dc5b6cb92cb04195 ]
 
-syzbot reported this warning:
+Observed with two independent servers in the same process:
 
-  expected[RESOLVE_ADDR_RUNNING] != DISCONNECTED first_error=-ERESTARTSYS local=127.0.0.1:51036 remote=127.0.0.1:445
-  WARNING: fs/smb/smbdirect/connect.c:307 at smbdirect_connect_rdma_event_handler+0x1e02/0x2820 fs/smb/smbdirect/connect.c:307, CPU#1: kworker/u8:7/198
-  Workqueue: rdma_cm cma_work_handler
-  Call Trace:
-   cma_cm_event_handler+0xac/0x2c0 drivers/infiniband/core/cma.c:2181
-   cma_work_handler+0x265/0x520 drivers/infiniband/core/cma.c:3040
+  fd1 = socket(AF_INET, SOCK_DGRAM, 0);
+  setsockopt(fd1, SOL_SOCKET, SO_REUSEPORT, ...);
+  bind(fd1, port 0);          /* got 40000 */
 
-The waiter in smbdirect_connection_wait_for_connected() was interrupted
-by a signal, so it called smbdirect_socket_schedule_cleanup(), which
-sets first_error and changes the status, without the handler lock of
-the rdma cm id, while smbdirect_connect_rdma_event_handler() was
-running.
+  fd2 = socket(AF_INET, SOCK_DGRAM, 0);
+  setsockopt(fd2, SOL_SOCKET, SO_REUSEPORT, ...);
+  bind(fd2, port 0);          /* got 40000 as well */
 
-SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}() check first_error before
-the status, but there was nothing that made sure the first_error
-written before the status is also seen before it, the compiler could
-even reuse the value of the first_error check at the start of the
-event handler. So the handler saw first_error == 0 and the status
-changed by the teardown, which is not unexpected.
+Both sockets end up on the same port and join the same reuseport
+group, so each of them takes part of the other's datagrams. The same
+port sharing happens with SO_REUSEADDR, without the reuseport group.
 
-Now __smbdirect_socket_schedule_cleanup() and, if it sets first_error
-itself, smbdirect_socket_cleanup_work() write first_error with
-WRITE_ONCE() and order it before the status changes with smp_wmb() and
-__SMBDIRECT_CHECK_STATUS_FAILED() reads both with READ_ONCE() and
-checks first_error again, after smp_rmb(), if the status is not the
-expected one, so such a status change is handled like an error
-without a warning.
+udp_lib_lport_inuse() keeps the reuse rules when it scans for a free
+port: a socket with SO_REUSEADDR set, or one with SO_REUSEPORT and
+the same uid, is not a conflict, so its port is never marked in the
+bitmap and the scan can hand it out again. Those rules only make
+sense when the user asks for a specific port. bind(0) wants a free
+port and has no way to know whose port it lands on.
 
-Fixes: 1adb2dab9727 ("smb: smbdirect: introduce SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()")
-Fixes: d1f187656797 ("smb: smbdirect: introduce smbdirect_connect[_sync]()")
-Cc: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Reported-by: syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a989758ffc6f93223eb6
-Reviewed-by: Paulo Alcantara <pc@manguebit.org>
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+TCP already does this: inet_csk_find_open_port() passes relax=false
+and reuseport_ok=false, so the scan treats every port in use as a
+conflict whatever options the sockets have. Commit aacd9289af8b
+("tcp: bind() use stronger condition for bind_conflict") did it for
+SO_REUSEADDR and commit 0643ee4fd1b7 ("inet: Fix get port to handle
+zero port number with soreuseport set") for SO_REUSEPORT.
+
+Do the same for UDP: ignore both options during a scan, keep them
+for an explicit port.
+
+This changes bind(0) for SO_REUSEADDR sockets once the port range is
+full: it used to share a port and now fails with EADDRINUSE, like
+TCP. Sharing a port on purpose when the range is full is a feature,
+TCP has net.ipv4.ip_autobind_reuse for it, off by default. UDP can
+get the same knob later, this patch only fixes the scan.
+
+Fixes: ba418fa357a7 ("soreuseport: UDP/IPv4 implementation")
+Cc: stable+noautosel@kernel.org # bind() behaviour change
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20260928023145.301855-1-jiayuan.chen@linux.dev
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Stable-dep-of: d77700039d09 ("udp: only quit inuse scan early on identical SO_REUSEPORT sockets")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/smbdirect/socket.c |   21 ++++++++++++++++++---
- fs/smb/smbdirect/socket.h |   18 +++++++++++++++---
- 2 files changed, 33 insertions(+), 6 deletions(-)
+ net/ipv4/udp.c |   21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
---- a/fs/smb/smbdirect/socket.c
-+++ b/fs/smb/smbdirect/socket.c
-@@ -280,9 +280,9 @@ void __smbdirect_socket_schedule_cleanup
- 	spin_lock_irqsave(&sc->cleanup_lock, flags);
- 	if (!sc->first_error) {
- 		if (error)
--			sc->first_error = error;
-+			WRITE_ONCE(sc->first_error, error);
- 		else
--			sc->first_error = -ECONNABORTED;
-+			WRITE_ONCE(sc->first_error, -ECONNABORTED);
- 		was_first = true;
+--- a/net/ipv4/udp.c
++++ b/net/ipv4/udp.c
+@@ -139,25 +139,26 @@ static int udp_lib_lport_inuse(struct ne
+ 	kuid_t uid = sk_uid(sk);
+ 	struct sock *sk2;
  
- 		/*
-@@ -298,6 +298,14 @@ void __smbdirect_socket_schedule_cleanup
- 	}
- 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
- 
-+	/*
-+	 * Callers of SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()
-+	 * may run concurrently without our locks, they need
-+	 * to see first_error before the status changes below,
-+	 * see __SMBDIRECT_CHECK_STATUS_FAILED().
++	/* With @bitmap we are scanning for a free port: every port in use
++	 * is marked, whatever reuse options the sockets have. Without it
++	 * we are checking a specific port and honour the reuse options.
 +	 */
-+	smp_wmb();
-+
- 	if (was_first)
- 		___smbdirect_log_generic(sc, func, line,
- 			lvl,
-@@ -471,7 +479,7 @@ static void smbdirect_socket_cleanup_wor
- 	 */
- 	spin_lock_irqsave(&sc->cleanup_lock, flags);
- 	if (!sc->first_error) {
--		sc->first_error = -ECONNABORTED;
-+		WRITE_ONCE(sc->first_error, -ECONNABORTED);
- 		was_first = true;
- 
- 		disable_work(&sc->connect.work);
-@@ -482,6 +490,13 @@ static void smbdirect_socket_cleanup_wor
+ 	sk_for_each(sk2, &hslot->head) {
+ 		if (net_eq(sock_net(sk2), net) &&
+ 		    sk2 != sk &&
+ 		    (bitmap || udp_sk(sk2)->udp_port_hash == num) &&
+-		    (!sk2->sk_reuse || !sk->sk_reuse) &&
++		    (bitmap || !sk2->sk_reuse || !sk->sk_reuse) &&
+ 		    (!sk2->sk_bound_dev_if || !sk->sk_bound_dev_if ||
+ 		     sk2->sk_bound_dev_if == sk->sk_bound_dev_if) &&
+ 		    inet_rcv_saddr_equal(sk, sk2, true)) {
+-			if (sk2->sk_reuseport && sk->sk_reuseport &&
+-			    !rcu_access_pointer(sk->sk_reuseport_cb) &&
+-			    uid_eq(uid, sk_uid(sk2))) {
+-				if (!bitmap)
++			if (!bitmap) {
++				if (sk2->sk_reuseport && sk->sk_reuseport &&
++				    !rcu_access_pointer(sk->sk_reuseport_cb) &&
++				    uid_eq(uid, sk_uid(sk2)))
+ 					return 0;
+-			} else {
+-				if (!bitmap)
+-					return 1;
+-				__set_bit(udp_sk(sk2)->udp_port_hash >> log,
+-					  bitmap);
++				return 1;
+ 			}
++			__set_bit(udp_sk(sk2)->udp_port_hash >> log, bitmap);
+ 		}
  	}
- 	spin_unlock_irqrestore(&sc->cleanup_lock, flags);
- 
-+	/*
-+	 * Like in __smbdirect_socket_schedule_cleanup(),
-+	 * first_error needs to be seen before the status
-+	 * changes below.
-+	 */
-+	smp_wmb();
-+
- 	if (was_first)
- 		smbdirect_log_rdma_event(sc, SMBDIRECT_LOG_ERR,
- 			"%s called with first_error==0\n",
---- a/fs/smb/smbdirect/socket.h
-+++ b/fs/smb/smbdirect/socket.h
-@@ -692,14 +692,26 @@ static __always_inline void smbdirect_so
- 	sc->logging.vaprintf = __smbdirect_log_vaprintf;
- }
- 
-+/*
-+ * A concurrent __smbdirect_socket_schedule_cleanup() or
-+ * smbdirect_socket_cleanup_work() sets first_error before it changes
-+ * the status, so if the status is not the expected one, it may only
-+ * have changed because of that, which is not unexpected. That's why
-+ * first_error is checked again after smp_rmb().
-+ */
- #define __SMBDIRECT_CHECK_STATUS_FAILED(__sc, __expected_status, __error_cmd, __unexpected_cmd) ({ \
- 	bool __failed = false; \
--	if (unlikely((__sc)->first_error)) { \
-+	if (unlikely(READ_ONCE((__sc)->first_error))) { \
- 		__failed = true; \
- 		__error_cmd \
--	} else if (unlikely((__sc)->status != (__expected_status))) { \
-+	} else if (unlikely(READ_ONCE((__sc)->status) != (__expected_status))) { \
- 		__failed = true; \
--		__unexpected_cmd \
-+		smp_rmb(); /* pairs with smp_wmb() in the cleanup functions */ \
-+		if (READ_ONCE((__sc)->first_error)) { \
-+			__error_cmd \
-+		} else { \
-+			__unexpected_cmd \
-+		} \
- 	} \
- 	__failed; \
- })
+ 	return 0;
 
 
