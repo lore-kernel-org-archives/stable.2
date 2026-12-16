@@ -1,117 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426216;
-	b=4x/UD3B7MpANsv6aMwjBzGSeAM9ihB9vjz2oPZfNonFel7t45OFR5F/LV2kHcFkQ/n8O
-	 15/GnjSzw3N/IJx44khOb3g+kHm65I4BdwxWFGVtaKonoUl1tFCwiE3AzDFemeuXlpxie
-	 3qDeVKU7VlnEsPv0uAT4bGL5/kMedj6wgosVdpHrNICK/Kt61Bix/DgyuVJZMbkmLzUed
-	 vgTSC7IU8dZ2jV+tjuvJIYKDXYB4/yDDIxh9YymQCjY6Kf+qceedD6t4gOVAd5vMt2Awo
-	 gFJdN+bxZ39ORyleT4n4mrK/b+M2YHU5ho4F3lN6z95+rh7QUH3u3BevfII+kOOMX/A==
+	t=1797426218;
+	b=V9MWSOMVgOolbfAVXzypPK4ZljBOEVz53R4RegU9j3lS7src7yArJW7MtEvgvBhVp7pN
+	 h/b0q59PM5QsUS1hcC8tbCgieHpq4t+FQ7jgHr8YWVoKj5BkHWje+t8xXAIhiuiu6ZII1
+	 qWvaPSG07M2zUXnxzpKLIW2ssDQvwEBHi5pk7IeRP8HkAtrrRYeKYA2pldZEPdUZXLknx
+	 KCzyb3Twky0lMJM+qybSvVZaAcnV80WUqR0ClaScd1LZnxihiqLC+Wd9f/yiO5MWl/Hko
+	 ANk470741t1pclJr1U5vOZzEnlVR/+fOaWvUXbALOxGeUCPDAcr3qOaof0+nAGSnaBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426216;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=5A9yYxgUJQapqAmvZDDRQ3+aOmxPEhVfzNyBmADlUM0=;
-	b=WVYQDWASmQAb5+AcehhdLutfNNibCI4IsJi+cdQHn0lAIzOLdH9lXIdEGih6cNV82iWN
-	 mTLgAoFxIeylOAhANEWwlP7wkK8qgXSeAd5/eWfJU2I+xcssPGxqaMLg5GTnTXw99D2J6
-	 4EsyfepwFoJVcum0XdZJ+dwSIPAREpUK5tM0oxU/Rs+TftBrIJd4c0Cib8YisAkQDt4F8
-	 aci/yUeE5wBZY9/dvOxLf9EQfLWvmDgyZC2DiCNPqmznTT+IspyldubJmI+P8Qf+2beES
-	 vSjdpmO3At7Vrbuw14GB54vCPxm+N8isd1niopGYGQ36b5AdQ5s43/ICHSyMcA6eZ7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426218;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=+6qfWEw5csUCcemjbzCuKv4a5evDFWUAvgzFBUQ0yxY=;
+	b=5RVNwIYlgOGKrbbm+WrTOREivvsNovZn464GYpcZE3sWuZQBvm8I6GieXeoAS3svmPAa
+	 b/CY0gsMddKJPWEqtn07ZdiMQvXkZ7ZxJsbSg5zTxD5hRfwDy+84tE8rCfF7uUioOwLxk
+	 59bLAkSX3aIvrBhTVs7C45pzS5YwsyUhQ1LeKTZqQumnZ5uZNTtHMZlbk4tUGaQq8esdt
+	 0FtJNWBcpfeKOLLZStYMsEF6Nx2hsrmPClojCGPlq1MpZEMT0SVtEcd9jJqYtlNq534g6
+	 hSlFmekiFZ9c6xjV8HtEpKYPAIEuNL8A0oD/9FYbQGHKykul8irNQKTNiwpdc3s508A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=bHsSXspy;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zydCuNCl;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G1jtlX3a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49A33606A326
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49A33606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF2E606A320;
+	Wed, 16 Dec 2026 13:03:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=bHsSXspy;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=zydCuNCl
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailfout.stl.internal (Postfix) with ESMTP id CF41E1D00155
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:03:35 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-08.internal (MEProxy); Wed, 16 Dec 2026 08:03:35 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797426215; x=1797512615; bh=5A9yYxgUJQ
-	apqAmvZDDRQ3+aOmxPEhVfzNyBmADlUM0=; b=bHsSXspy2hmwQjjvizS3nxvcaX
-	G7y3GC+IYJ+LyiN6hSRvZjOWOdmIi9fdPFJWiXstvYiB5fvAjteduAgUblOHWKyq
-	E9f/7Cnxylf1GQVWMNgXHAd9hZc0YwNN7ViadY0LE9G+46bgk0cr/HUHTqGPGB5L
-	U7y3RSxo+coVexJB3LtlbGvkvKkHkJNUG/wBz8AmVFwB850aP6YFt4AkOUc1rpAQ
-	pPdbWylof+7GxWEZtLAQxHNo1A1Q39PLfpYnUts6kVe/MB3SH6g/p4+4Zd0wQxYI
-	MiVXJ2e2EH0TudYwaL/tDNgjVWaATJq33Qyx8ZDB8vh6zkhLpPssFftCgW9A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797426215; x=1797512615; bh=5A9yYxgUJQapqAmvZDDRQ3+aOmxPEhVfzNy
-	BmADlUM0=; b=zydCuNClxdbuSiKs1i6YX5LIJiWYAWup2HukhG+x/xXPxkYaF8i
-	2LV6fibYZbbf/HYOcYu7XMOT5HeN9PiCSKQkdQouG3DxAHg4CY3I585vHZhFqXYJ
-	f3RedCabJS/gNiahTdW5tQS44nJ0OdGaIopBUIzyvF1CcZ9kpTvqWv9exCDwRGWs
-	tCOBr84jwUJSAGDFwk4nn23Y3282m6XGmw5rowjecow8siwI67T69qtFcJlAWl/6
-	tCTmUMLQ6KnbRSWQ2ySELYTSHZcJAyuSahjdg5ZWkV9FPhSlCQnDF/DGnqEHugzq
-	NkZYtEau8ak/xp2RpGkikcP5Gj+EuwJGH+g==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797426215; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:OZLY3un0g8vnz/ChIrWUkXlQ8eq2MUh4xFka69qcsO37Z0N
-	Nq4WqzPFFpfgBXAf0nruTOPZ3iVk3jN7O1PTWDxmr2KM3Z4sl6OmlNBgSBqZ4EvP
-	Qqp0HqcVPyC+KrM9NQw3AODhKFrChTikEN41f9SUQ2Gw3NcSRcNdjQqVsQHIsS2K
-	VXYmzJUeWQkjH/4kKLQXMl2Ws8liWdezUq/C/zA3Q2yM152OC2vS7u4jX5oIGTRl
-	NZjrJhl2ZfHC2d/My0IXrIQna4200XiqT1gXHfvC75/+GHfqHUp6wt3N4dl2Shk+
-	RsUFliX4DByAK/NMzwZ47hYIC4BiSJJ1lS8Nz3w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:87hUdlnFT4C+sX1HvT+PBtG834bqiDgJP7ft9ew8gEA=:ChQ9VajM05NlwXu9QfK6aT1Ud/GGaX433UPNzRTQLDo=;
-X-ME-Sender: <xms:J4wia4SIlYUA2EQoUrmQFA9rYQnYZNsBAQFZv3-2Xhlk6kW_jfLJ2A>
-    <xme:J4wiaznGIWRrP7yFOnDNkSoiIFnUuUylvFeV1EKMKPzdAQbMiECkra-aWlKtJ0WrV
-    of6OeRmnejkgIMIz2MaINHy6x-Fgqh4w9mz8s6fvwIF0ThWy9s>
-X-ME-Received: <xmr:J4wiawTSRdI_tRRcAHvpFrsKCPvD8VQxLhCu85nQu4RwXwnxHdeq8rQ2le49SbW9qvIPHoLLppCdXH0rGkst1ZQ_>
-X-ME-Proxy-Cause: dmFkZTGycvA8sn/+YTQLn02re/ct6Jx3H9fkzRnOEAwxMdfO1Y/hkeou0lvoLF/TbDdp1R
-    D4IQcsCZrGg8kHAm5RNcrNd+lRGzaJyUXRDrOelEnzDCFoVS83zPFmapY9D0HxLNNdJhxb
-    VfntfQ4BDFgu/BwYp7bWC1BId7d8sxWCEZ8m/vfRy70YGKSVWkCH0/duPYKb1TUwW/KL/R
-    evABLZE0q7Sfpnf/UBvkj6C73D+4eIvCKrA9gQRiiTo7vHlSZ8KpOM7eWjHZl0yuxIbcB/
-    XNeWGmAs3zwecuE430GBlGWW2MN0jJMhMsuZiu21fwnZ5Ashmi/j8CsTrjUlcNgJyqN3ty
-    a7P/RlmL7B04xf5gPW7crAMXhvqAqXRx3rNtlMJhfKK38+82xsaIE5tLLH6838z/lqYgd5
-    GcPnkPpQ6b9zwyKhdhuTTq/furekAXQE6u5VnnJ404Z2zqjwtoPpCZ9D4H8kqbI5Lyy5OH
-    btBf5qFSowAl5e5wGK3A2kPRUvOtxDODg5jRttgZWFUMfrAEImttRQvloQrwLmPBk6mQ8H
-    Q07PMFOOMVVtdg7aSLooNlt5EJbnR1H2I5rrSSW46tZH/zqpngEuQ7zL5WQGQabBWw+8t5
-    N2QgdsWrtHjwdOICJffq6wyrGzAsJO6g7oOYQ1E3ZdaeIty+0atzqtCmWOFQ
-X-ME-Proxy: <xmx:J4wia5NRsKTumJyJC3tlmu8gHaOxLQAZjDeDWo64RUoA4CVRmwKo0w>
-    <xmx:J4wiaxXhy70Oi22oYdIBgVmPpaktqyWFfp6upeGs6Vd4ZL4wHqF_dA>
-    <xmx:J4wia4eakMzcxcQKIdCRrVbpR6Wkaq3QD0cVVDgyb5dwM3ntiAg_Cg>
-    <xmx:J4wia1uo7S1vX_vrC9nG6AKiwoWIYPfK55dgyEZ9BlrXRjNyqKTCHQ>
-    <xmx:J4wia1NJooqc4HOtir6HCxjL7w4Syjrw8oWjSFJUB4xDeXtuXgVKIJzU>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 08:03:34 -0500 (EST)
-Date: Wed, 16 Dec 2026 13:50:11 +0100
-From: Greg KH <greg@kroah.com>
-To: Lee Jones <lee@kernel.org>
-Cc: stable@vger.kernel.org
-Subject: Re: [STABLE] KVM: arm64: pKVM FF-A security fixes for 6.18.y,
- 6.12.y, and 6.6.y
-Message-ID: <2026121633-copilot-quack-1bc4@gregkh>
-References: <20261216120148.GA1826441@kernel.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=G1jtlX3a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F15981F01569;
+	Wed, 16 Dec 2026 13:03:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797426218;
+	bh=+6qfWEw5csUCcemjbzCuKv4a5evDFWUAvgzFBUQ0yxY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=G1jtlX3aBreGOGBSCKh4+dmkq09obBrihxDvKmxgVZ2S3AIHRGnzHDweENSmGGGJS
+	 uV7UASc4uaOUKgldyMGro98NKVbMl5xqIm7n0MnFfpL7st73xlLa9vL7LN3UTiKvg3
+	 UbD0rLg6WWrKkNAIiyzbZ6M8eFZJgMbjbfrVjzJk=
+Date: Wed, 16 Dec 2026 13:50:55 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Wijnand Modderman-Lenstra <maze@maze.io>
+Cc: stable@vger.kernel.org, bpf@vger.kernel.org,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Daniel Borkmann <daniel@iogearbox.net>
+Subject: Re: 6.1.y: ld_abs subprog exit backtracking fix (CVE-2026-98085)
+ missing
+Message-ID: <2026121643-uproot-bloomers-0124@gregkh>
+References: <c38806ca-f061-4315-955c-b42e101105e5@maze.io>
+ <2026121549-eclair-swear-0013@gregkh>
+ <3cb42c1d-b03d-4ee9-a7ad-d57fa97e8fc3@maze.io>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -121,41 +58,99 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261216120148.GA1826441@kernel.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <3cb42c1d-b03d-4ee9-a7ad-d57fa97e8fc3@maze.io>
 
-On Wed, Dec 16, 2026 at 12:01:48PM +0000, Lee Jones wrote:
-> Stable folks,
+On Wed, Dec 16, 2026 at 12:40:30PM +0100, Wijnand Modderman-Lenstra wrote:
 > 
-> Please consider the following upstream pKVM FF-A security fixes from v7.2
-> for Stable inclusion.  They landed alongside the two arm_ffa driver fixes
-> (b4d961351aa8 / CVE-2026-68400 and 3383ffb7ef93 / CVE-2026-68401) which
-> are already in Stable, but lacked Cc: stable tags:
+> On 15/12/2026 18:06, Greg KH wrote:
+> > On Tue, Dec 15, 2026 at 05:49:39PM +0100, Wijnand Modderman-Lenstra wrote:
+> > > Hi,
+> > > 
+> > > 6.1.y has carried commit ee861486e377 ("bpf: Fix ld_{abs,ind} failure
+> > > path analysis in subprogs") since 6.1.183, as de1055e7f9e6. It does
+> > > not have the follow-up 387b1baefbb7 ("bpf: backtrack_insn(): Handle
+> > > ld_{abs,ind} subprog exit edge", CVE-2026-98085), which went to 6.6.160,
+> > > 6.12.114, 6.18.57 and 7.2.7. I assume it was left out because it does
+> > > not apply: 6.1 has no backtrack.c, no bt_subprog_enter() and no
+> > > per-frame backtracking masks.
+> > That is correct, so what exactly is the problem?  Please send a fix for
+> > what you feel is needed.
 > 
->   8c6db30d7952 ("KVM: arm64: Fix bounds checking in do_ffa_mem_reclaim()")
->   a6b49d27c179 ("KVM: arm64: Validate the offset to the mem access descriptor")
->   6a7a181f6921 ("KVM: arm64: Ensure FFA ranges are page aligned")
->   2bd3c6c702f3 ("KVM: arm64: Zero out the stack initialized data in the FFA handler")
+> The 6.1.183 backport de1055e7f9e6 taught check_ld_abs() to model the
+> ld_abs/ld_ind subprog exit as an implicit return, but backtrack_insn() was
+> never taught to stop there, so when a register other than r0 is tracked, the
+> walk crosses that edge still in the caller frame and reads the callee’s
+> insns as the caller’s, so the caller’s register is never marked precise and
+> differing states can be pruned (the unsound-pruning half of CVE-2026-98085;
+> 6.1 can’t hit the oops, having no frame index to underflow).
 > 
-> In particular, v6.18.y (b39b08e6bee8) and v6.12.y (6e902bea625b) already
-> picked up b4d961351aa8, which changed ffa_mem_desc_offset() to use
-> buf->ep_mem_offset, so without a6b49d27c179 pKVM reads buf->ep_mem_offset
-> without bounds validation.
+> Upstream’s 387b1baefbb7 switches frames, which 6.1’s backtracker can’t do,
+> so the patch below falls back to mark_all_scalars_precise() for any
+> ld_abs/ld_ind that can reach the implicit exit. Built and tested on 6.1.195
+> (x86-64).
 > 
-> Applicability and clean-apply status:
+> Cheers,
 > 
->   - v6.18.y: all 4 commits apply cleanly
->   - v6.12.y: 8c6db30d7952, a6b49d27c179, and 6a7a181f6921 apply cleanly
->     (I can follow up with a manual backport of 2bd3c6c702f3 for v6.12.y)
->   - v6.6.y:  8c6db30d7952 and 6a7a181f6921 apply cleanly (the other two
->     fix commits introduced in v6.11)
+> ~maze
+> 
+> |
+> bpf: backtrack_insn(): fall back for ld_{abs,ind} subprog exit edge [6.1
+> only]
+> Since the 6.1.183 backport de1055e7f9e6, check_ld_abs() models the hidden
+> "r0 = 0; exit" of an ld_abs/ld_ind in a subprogram as an implicit return
+> to the caller, but backtrack_insn() never learned about that edge. For
+> ld_abs/ld_ind it returns -ENOTSUPP only when r0 is in the mask; otherwise
+> it returns 0 and keeps walking, so it crosses the implicit exit still in
+> the caller frame and reads the callee's instructions as the caller's. A
+> callee write to the tracked register is taken as the caller's definition,
+> backtracking stops early, and the caller's register is never marked
+> precise, so states that differ in it can be pruned. That is the
+> unsound-pruning half of CVE-2026-98085. 6.1 cannot hit the
+> __mark_chain_precision oops that upstream 387b1baefbb7 fixes, because it
+> has no frame index to underflow.
+> 6.1 has no bt_subprog_enter() to switch to, so fall back to the existing
+> mark_all_scalars_precise() path whenever backtracking crosses an
+> ld_abs/ld_ind that can reach the implicit exit, i.e. one in a subprogram.
+> subprog_info[1].start is the first instruction past the main program (and
+> the end sentinel when there are no subprograms), so the guard stays false
+> for the main program and for straight-line programs.
+> Reaching precision tracking needs CAP_BPF.
+> Tested on 6.1.195 (x86-64). With the v7.3
+> verifier_subprog_precision selftest ld_abs_backtrack_both_paths (callee
+> "r7 = r1" changed to "r7 = 0" so the mask empties on the callee
+> instruction), backtracking the implicit-exit path used to walk into the
+> callee and clear the caller's r7; it now stops at the ld_abs and falls
+> back, and the program still loads. On the v7.3 verifier selftest corpus,
+> the 1515 cases that completed on both patched 6.1.195 and stock 6.1.194
+> gave identical results: same verdict, load outcome and errno in every
+> case.
+> Fixes: de1055e7f9e6 ("bpf: Fix ld_{abs,ind} failure path analysis in
+> subprogs")
+> Signed-off-by: Wijnand Modderman-Lenstra <maze@maze.io>
+> ---
+> kernel/bpf/verifier.c | 9 +++++++++
+> 1 file changed, 9 insertions(+)
+> --- a/kernel/bpf/verifier.c
+> +++ b/kernel/bpf/verifier.c
+> @@ -2720,6 +2720,15 @@
+> */
+> }
+> } else if (class == BPF_LD) {
+> + /* An ld_abs/ld_ind in a subprogram has an implicit subprog-exit
+> + * edge (see check_ld_abs()) that this frame-less backtracker
+> + * cannot follow into the caller, so fall back to marking all
+> + * scalars precise. subprog_info[1].start is the first insn
+> + * after the main program, so the main program is unchanged.
+> + */
+> + if ((mode == BPF_ABS || mode == BPF_IND) &&
+> + idx >= env->subprog_info[1].start)
+> + return -ENOTSUPP;
+> if (!(*reg_mask & dreg))
+> return 0;
+> *reg_mask &= ~dreg;|
 > 
 
-For KVM patches, we require the KVM maintainers to add the cc: stable,
-and are not allowed to take patches without their explicit permission.
-So please get their signed-off-by and we will be glad to do so.
-
-thanks,
-
-greg k-h
+This obviously can not be applied :(
