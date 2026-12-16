@@ -1,95 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429320;
-	b=SCpfaJvsP0KhMzWXU2fQzG8cQ1K3f0TgRKTTbv/0VGX+k4+WFGqj9oxQREktYb1c+POR
-	 6+dzmwM3NjC+v3yKUaK0BLSPSOGD3uWJdp6H0Hi3v0m77BKXvR1XtWeWYv2ehYe0H83DY
-	 qTmOuSDqBw0fLdhrQpIdyYCWyFh73N0fAmaZJflpgF+jFrQRe4qNEhY5prUXcMrpKyvR0
-	 OOjgCpWC8Yqrl6K6grO5kDUSKQtaRzJA5SGbj8NA0GsJ8rtGAhCdWd9G/yUr848b0ZUQi
-	 eJlaMayZkc+E0MeXFF55p1O6OCGP7XTbngc4JRn9w+/+Gapy2KQZVosRr8X7zA/0TTA==
+	t=1797429361;
+	b=lYxTIMx9wAfvddMSA9qf/rSUCmiC0WwiwWFrJk4iHB3c2xBP+8ohjXeVwL0dVQlHQX/c
+	 Mqh3NCyNj4jGWTWFnNFB7kUWKCP6WFkZK7R4giLXr+WyrDtbol3CEZxzI8EaGYeqq+6m8
+	 TRO9j60NNAP69lfEqFsy0ct0BCBhSMLvx1AW1Vd7prfu3A1i9q4lrLGaJc3Uv8aWuJaLj
+	 1BL5DPMxwlJUrWWa0iqQlaNzq4VUIk3eLLHy+v7KoG8cGFXAu3BdPH55hvcJlkHxOGXS1
+	 56ytSyBkHD8siWU9MFmV2MgJdfBmrUupKPRVH4rP+//gopSv6REfIDiEgYKWDebKAfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429361;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uNDMhU4efcDJW2RMRGVd1BZnCrez2QX8oD6bRbYdcsw=;
-	b=1LrG4I0xM1/thZtLTR+JEIfaIhROkslIfCUTwTpxfihYTN/6131UY2luL00DOMiTYIaP
-	 IUUkkmdMbSkIw+7q5wZOwWDZsZOXqjhG2Af4PC0VX5IQfGP+FSWqVBWatHqc2B4VFdUgl
-	 lNPwW1pkytEetKx2umMNb3RpDLvVSWV1k8jpvZ8KZB2sSyWMz25KRYJ0Vbm8rAeSgAgOc
-	 Xqsz1DxgvaDMkn39j5OBkHuCunMDiVoUCowRAOZ7NsEHATlwLPMFsemyshachyMoVMAlj
-	 FyuS54sXbZT7xVj4yIWkWkbW9eRzELXqAtVXny9/n6l9t7o2uSuZCJcN4lB3A6rUqUQ==
+	bh=Did7M5YiEAJUUFUKSSvw0quD48Cy+pKEAL8+2iWKrVk=;
+	b=WKXX4GNVq3kbXjO0xdZPqXEv23Y4cNp07m6Q1euLbQWd+uqt0ZFOxt4MJThZEL1ayEfd
+	 dHLUL5+SxWuvZWNzBIZkC8KhdE2SqlkFKQxatgTws888i/xPh3utpAOLiljIrwX3UZM8x
+	 SmuJOWl/QuipgqiE1fSDMJH8gDl4rvN72Z7tc5xfMOnZlaEgHAcDOflW2xsMZUHTaPcUp
+	 iJSmUA9wNS9g61AVUegyVRItmCGAq8imyQ6uDi91NrVEviA9hMi7jUqX04RT+16NnFB/5
+	 sErvJEVXKqEf8FK/j4njZtznf5/MXfPRTvi6JSz5AnYAWhOG+HkJF5mGnWUv3lWz71g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sC0GIzUc;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zG/VX+Ym";
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C85606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:55:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04C85606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF77A606A321
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:56:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF77A606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sC0GIzUc
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b48847e58bso137787a91.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 05:55:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zG/VX+Ym
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f144da4383so1725455ad.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 05:56:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797429319; x=1798034119; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797429360; x=1798034160; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uNDMhU4efcDJW2RMRGVd1BZnCrez2QX8oD6bRbYdcsw=;
-        b=sC0GIzUciClDYYSaPCfBUMl1/xNGyPQz3JLwSGj+8FtldQFdE4+u1MrdeZW1W87LMA
-         YZE41T4WM8VNcdjycmfyYY2V8AKwfiHp7ZitWPkEdHhDa0YwtwIdaVhrPNIe6t8PfrBl
-         VodB+o2r54TgewHSU8vHKWrFzKFxtqGg/Febft83Ik6YpJJ8aPJ8rbyOIqX6Pxs1zwXU
-         p/BAXm/VuEzBUxGd93gE/2y03U0xNK10d7JTPkhrIT56v2Zyob3RoviTP4FnYwvO8x9B
-         sfUxXLuCeI6yTQ+16UFUTy38ETETQNKWMiQuh0yPLxdlf1JYMrSPyFremahpbhI9A+o1
-         Pl6Q==
+        bh=Did7M5YiEAJUUFUKSSvw0quD48Cy+pKEAL8+2iWKrVk=;
+        b=zG/VX+YmyzSfyNW77SnQMFI/DTq4QgVFGCATG6f4fmcX6Ld4KMeI9F+YbhojtOz88U
+         dOSXBAnX4rmLTlO4XRGJlwG7diqtxiuSuliNaI3ao6uqVjsVyc919ySI5yHj3KFvKX/C
+         +QvoLVr8Iv286nZ2wIx0HZRMdwT41jrQvhiw2ww3QC1NmsICGJR1zlriS6GAhJ9IJDSy
+         VQXRkdp/J7Asne3cLO4VVxcR/EZ/fDsxJutr1mKFpEQkmJ0uIuwisZW05bKnzHOads9M
+         9r2yEkFR47F1BjC0oRPgbqB+1FUAv3LV5E3EcJGHuMSQZQLDr/vS3L57jaSIrvjAdbnZ
+         u/RQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429319; x=1798034119;
+        d=1e100.net; s=20260707; t=1797429360; x=1798034160;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uNDMhU4efcDJW2RMRGVd1BZnCrez2QX8oD6bRbYdcsw=;
-        b=DWCGZidqC3xQhUw9/XEZe5RtIgZLRHpqbrnMQH6u8bc0plv9iYObnJbP7C87vfnuUg
-         fVcCjdnl7csmIBsCuER5WDTTxL/wXpJ7Gdyq8mi0zqH7EB0otRIJijBZJPXqmgqtQDfH
-         BWZ3iCLePFpKvU8pzqJZheUBaf39vLPNGxDaM44vRFCA5jSdynuKwN6HgQCB4vsVev9f
-         Zf6dd6DTKT8bE1Pq6kPtHrJekgT8iJQEwbDE/rqWYwIsuwx8KAlwu8Shgl7mJSfBnfVz
-         Ftr+1IxT9z58jsevKdv5rVyYviXh86Pcw1R7nqUZTI4gT2g2sqdmFO8cWCdOgRmzuiUV
-         tXwA==
-X-Forwarded-Encrypted: i=1; AL+hErEI6Jw2JWLPf6nM9BRPwpMIePr2Iq+5wUtgc41ShR5lGn/sRVyV0zvGRwy1q2Fwglr7qvUQ60s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEU9Bwg8RdSkd/D3IUpQiNTTUFxeUz63x5e5N7kZmspJ4oRBoBG
-	tbd5vYuXPx6yqq+liFOQvghyuyR6RvzAp/DTihF443MDVUA1NkXviV87
-X-Gm-Gg: AZFdTZcICDLRHvq7SfWZoEgbUe7eH6XcjprRCHBLTDaiEyglDE2OoHojvH80kEgXZoi
-	46sAhhikWfxNvMkfDcpQVAgb8ePsdmC1Cd8895Nc7tenwEIRvwygObEDpvDTVuYVNhP7rvJ/hey
-	0+lG92aGjAuIaOHfj3HE3JhOQiapeNH3nLggrsyYWtk9Y9x9WG7jjYK1rC85LF9L9extrM9bP40
-	yVjeVNps++yMuprBZyfbrZRDOBIP91JMCvJlTDbzDEEXVRuQhGUwPyQWpaxoDQOnO2KS4EN838n
-	hA5vPw7jIHHcCHz7OSgcwIQV5kU18D/gPcTe755B+m5bOs/4FVnZpGaSiVBhDckh7zHt4uwY4eB
-	zz/FAvQQ5w2OMQf0zblvk1A0ohjjIdBxqZOSzeQA4A2sy5w/WL6uFd7Uecytq7rEX2H5Q0+A4z9
-	EwZ/NxUZyhBAPKgNA2ybkQju4NPWBz0P4kPH2BJlq63kc5K0gCSZm4gbporMYulnAeSjUVHDoju
-	kQYH23og+k1Nxh8OqDcZ446F5TvA71kTLFnSGg/NlqJszc7xJ1uTZMks1h8FvhcXyKw1qCXO6Br
-	K2xAmwz3q3UgH9Fw5p3RupnZR0S/OJjaia64CSUv7i16OC8DAmHUxHXG3Wvqv6ffl+FtqGoaCZ9
-	djlel1A==
-X-Received: by 2002:a17:90b:398c:b0:3a7:a463:54bb with SMTP id 98e67ed59e1d1-3b9461dd9a6mr4629135a91.5.1797429319190;
-        Wed, 16 Dec 2026 05:55:19 -0800 (PST)
-Received: from lima-ssd.hitronhub.home ([104.28.223.57])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef797055f3sm5281404b3a.16.2026.12.16.05.55.16
+        bh=Did7M5YiEAJUUFUKSSvw0quD48Cy+pKEAL8+2iWKrVk=;
+        b=y8meGxhEkyd/L95S8S5y8yBFh3JfgVwj0oVElFmUwRtVJJgf7YOZe/y+iKzN+7FFsm
+         x5wvG8QdtEI3VYMPpeEbsNCT737dv+HhqsBuDOZ7Zaq/WIZzaGQ2vv0zdk1ZAkiZuvQp
+         AZe+m2qVT/KdKqdMaSIQvEDgmR/aJ6QYSlcPxOJSv6AHjypdf5GVNkVm9NvkyJLsTuJZ
+         rdm7nyKWurjmCyXjtcnQ/0PwezH5JesN3loHrKg4aSm6lN/1u2+TXSSI26UHE63tkW57
+         fKLSKQ6+dk33Rbsn/+7EstNCNHLieqFnEB8192MILtWjoOkTVWUUqtLqEDzhDpx9e4y3
+         i7Dw==
+X-Forwarded-Encrypted: i=1; AL+hErGvR5AKAM8lUxXYCDv1r2g/t/OUMTpWjyv3MX+JZioIj14Lo4dKGtA/E8tDRpSZrxkP5cBZvvM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFyvRjK+yekKnc2zqS2Pg9FOHN6C9ZBels3sngkIbFCtBu6bypL
+	2WmXLgmPYv+v02rvAYXCPPek9a5uso0GvFn55jrYnjEcZleNprNzXhSdycvrQ48G
+X-Gm-Gg: AZFdTZddM8utb2/5pcD3lu7eADWEIpUPtasV49ysGAY9uzd9V8rfgUy37G/YnHJAch2
+	RprncSAze169bxuTVz8/+PWyDzfFxg86XvGR+2mQR7mKU9O0sCdnNpYpAzo98+VUvBCvswq+E7F
+	t767OjMU0MQGY4HVnRhqyhf0i80c10VBrCFnv1Wtp8wSvunWz5eM/U8J+GMCW7b92AbKRlF1xhE
+	fdfWUXHukxhfLDYcXiJKVC37xHNHAVuAa8S4Xn/ZB/LSnqctXvr0mVE+AwYiKvhozjRmJJmWMU6
+	cH/LVDHYomyN5vBIi+qG62UIexU4Gp7dXyBTh8oHJamO15gygLKv02YuMobVyllz3gUfwYiIB56
+	gCJ5oo+h+XZPYnK7huPYzQWTxiMl6RKuuqlRKkZ9QJ2bCe6+8aEZOZ6GnTJTP6aZ3A3Ou9yc8qN
+	BluI6e4QdaLx8y1wCooUuhu4M0Kyx7446rQIAHDs6wVhRolp8jmRjapC2cfNg0FMdeXHG9r7L8E
+	hxIPjt6lUAXvyZcKlHk9fBdqPR8rfcYz6u9AZEpoHhDd4nX2KvRoslcaZe7zGA3BC2psQ9LdAT0
+	5cDsdNeOjhnddoOsnwA0eiOLRMZiIiHo4K3xcs72PoQtF1lHl4URnARNUqrkIkdKWhPGFpQh80i
+	khlQp9Q==
+X-Received: by 2002:a17:903:2cf:b0:2dd:b95a:e1db with SMTP id d9443c01a7336-2f51f245806mr40250575ad.3.1797429359774;
+        Wed, 16 Dec 2026 05:55:59 -0800 (PST)
+Received: from lima-ssd.hitronhub.home ([104.28.255.57])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28e50sm48601555ad.26.2026.12.16.05.55.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:55:18 -0800 (PST)
+        Wed, 16 Dec 2026 05:55:59 -0800 (PST)
 From: Chung-Wei Lan <zwwe1f@gmail.com>
-To: Christoph Hellwig <hch@lst.de>,
-	Sagi Grimberg <sagi@grimberg.me>,
-	Chaitanya Kulkarni <kch@nvidia.com>
-Cc: Keith Busch <kbusch@kernel.org>,
-	Miklos Szeredi <mszeredi@redhat.com>,
-	Al Viro <viro@zeniv.linux.org.uk>,
-	linux-nvme@lists.infradead.org,
+To: Minchan Kim <minchan@kernel.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Jens Axboe <axboe@kernel.dk>,
+	Keith Busch <kbusch@kernel.org>,
+	Mike Snitzer <snitzer@kernel.org>,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] nvmet: fix the LBA data size of file namespaces on overlayfs
-Date: Wed, 16 Dec 2026 21:54:51 +0800
-Message-ID: <20261216135451.226307-1-zwwe1f@gmail.com>
+Subject: [PATCH] zram: set dma alignment to page size without partial I/O
+Date: Wed, 16 Dec 2026 21:55:48 +0800
+Message-ID: <20261216135548.226368-1-zwwe1f@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -102,122 +103,94 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A file-backed namespace takes its LBA data size from the i_blkbits of
-the file's inode. overlayfs does not set the block size of its super
-block, so its inodes have an i_blkbits of 0, and a namespace backed by
-a file on overlayfs reports an LBADS of 0. An LBADS of 0 means that the
-LBA format is not currently available (NVM Command Set Specification
-1.3, Figure 125), and the Linux host skips the namespace:
+With 4K pages, zram has no partial I/O: it reads and writes each
+bio_vec as a whole page. A write stores all of bv_page, and a read
+fills all of it, whatever bv_offset and bv_len are. The queue limits
+don't say so. The DMA alignment is the default of 511, so direct I/O
+from a buffer that starts 512 bytes into a page passes the block layer
+checks and reaches zram as bio_vecs that start or end inside a page.
+The write then succeeds and stores the wrong data, and the read
+changes memory before and after the buffer.
 
-  nvme nvme0: invalid LBA data size 0, skipping namespace
+Set the DMA alignment to the page size when there is no partial I/O,
+so that the block layer rejects such buffers.
 
-Before commit a6518f73e60e ("vfs: don't open real"), opening a file on
-overlayfs opened the underlying file, so the namespace got the
-i_blkbits of the underlying file system.
-
-When i_blkbits is less than 9, take the block size from ->getattr.
-overlayfs reports the st_blksize of the underlying file system, which
-is the block size on most file systems, so a file on ext4 or tmpfs
-gets the same LBA data size with and without overlayfs. Clamp the
-result to at least 512 bytes, as it is already clamped to at most 4k.
-Files with an i_blkbits of 9 or more keep the LBA data size they have
-now.
-
-Fixes: a6518f73e60e ("vfs: don't open real")
+Fixes: bf8d08532bc1 ("iomap: add support for dma aligned direct-io")
+Fixes: b1a000d3b8ec ("block: relax direct io memory alignment")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
 ---
-Found while testing "nvmet-tcp: use an aligned buffer for the TLS
-record type" in a virtme-ng guest, whose /tmp is an overlayfs: the
-file namespace there never showed up on the host.
+Reproducer, on a kernel with 4K pages:
 
-FIGETBSZ hit the same zero block size in 2018. Commit 8f97d1e99149
-("vfs: fix FIGETBSZ ioctl on an overlayfs file") fixed it in the
-ioctl, not in overlayfs, which still sets no block size.
+  echo 64M > /sys/block/zram0/disksize
+  fio --name=zram --filename=/dev/zram0 --rw=write --bs=4k --size=1M \
+      --direct=1 --ioengine=psync --verify=crc32c --mem_align=512 \
+      --do_verify=0
+  fio --name=zram --filename=/dev/zram0 --rw=write --bs=4k --size=1M \
+      --direct=1 --ioengine=psync --verify=crc32c --verify_only
 
-Tested on arm64 in a virtme-ng guest, with nvme-loop and five file
-namespaces in one subsystem: a file on tmpfs, one on ext4 with 1k
-blocks, one on an overlayfs over tmpfs, one on an overlayfs over that
-ext4, and one on an overlayfs over tmpfs with buffered_io. For each,
-the LBADS that Identify Namespace reports, and 32 MiB written with
-O_DIRECT and read back.
+Before: the write succeeds, and the check fails on the first block:
+"verify: bad magic header 9f3c, wanted acca at file /dev/zram0
+offset 0, length 4096". After: the write fails with EINVAL.
 
-- Before: the three files on overlayfs report LBADS 0, and the host
-  hides their disks. The files on tmpfs and ext4 report 12 and 10 and
-  read back the same.
-- After: the files on overlayfs report 12 over tmpfs and 10 over ext4,
-  the same as the files below them, and all five read back the same.
+Tested on arm64 with 4K pages, in a virtme-ng guest, on Linus' master:
 
-st_blksize and not STATX_DIOALIGN: the dio alignment can be smaller
-than the block size (512 for ext4 with 4k blocks on a 512e disk), and
-then a file would get a different LBA data size through overlayfs.
-st_blksize differs from the block size in rarer setups: XFS reports at
-least PAGE_SIZE, so a file on XFS with 1k blocks gets 4k through
-overlayfs and 1k without it.
+- zram0 reports a dma_alignment of 511 before and 4095 after.
+- The fio test above with psync, libaio and io_uring: wrong data
+  before, EINVAL after.
+- O_DIRECT of 64 KiB from buffers 0, 4, 512 and 2048 bytes into a
+  page, written and read back. Before: 512 and 2048 write wrong data,
+  and a read into such a buffer also changes the bytes before the
+  buffer and right after it. After: 512 and 2048 get EINVAL. 0 works
+  and 4 gets EINVAL, before and after.
+- ext4 on zram: a 32 MiB buffered copy and 32 MiB of page-aligned
+  O_DIRECT read back the same, before and after.
 
-W=1 builds of drivers/nvme/target/io-cmd-file.o with gcc for arm64
-and with clang for x86_64 have no warnings.
+io_uring with registered buffers still gets through:
+__blkdev_direct_IO_async() sets a bvec iterator on the bio without
+the alignment check that bio_iov_iter_get_pages() does. That is a
+block layer issue and not part of this patch.
 
-Claude Code (Claude Opus 5.5, an AI coding assistant) found this,
-wrote this patch and this changelog, and ran the tests above, after I
-asked it to find bugs to fix in the NVMe drivers. I reviewed them.
+With 64K pages ZRAM_PARTIAL_IO is defined, and the new initializer
+is compiled out (checked in the preprocessed zram_drv.c).
 
- drivers/nvme/target/io-cmd-file.c | 33 +++++++++++++++++++++++++------
- 1 file changed, 27 insertions(+), 6 deletions(-)
+Mike Snitzer posted a patch that makes zram handle such bio_vecs
+itself [1]. This one only declares the limit zram has today, as
+commit 0d92a3eaa672 ("null_blk: set dma alignment to logical block
+size") did for null_blk.
 
-diff --git a/drivers/nvme/target/io-cmd-file.c b/drivers/nvme/target/io-cmd-file.c
-index 695963dd932e..14942b4d5567 100644
---- a/drivers/nvme/target/io-cmd-file.c
-+++ b/drivers/nvme/target/io-cmd-file.c
-@@ -18,6 +18,32 @@ void nvmet_file_ns_revalidate(struct nvmet_ns *ns)
- 	ns->size = i_size_read(ns->file->f_mapping->host);
- }
- 
-+/*
-+ * The LBA data size of the namespace: the block size of the file system the
-+ * file is stored on, from 512 bytes up to 4k.
-+ */
-+static unsigned int nvmet_file_blksize_shift(struct file *file)
-+{
-+	unsigned int blkbits = file_inode(file)->i_blkbits;
-+	struct kstat stat;
-+
-+	/*
-+	 * overlayfs does not set i_blkbits, but its ->getattr reports the
-+	 * st_blksize of the underlying file system, usually its block size.
-+	 */
-+	if (blkbits < SECTOR_SHIFT &&
-+	    !vfs_getattr(&file->f_path, &stat, STATX_BASIC_STATS,
-+			 AT_STATX_SYNC_AS_STAT) &&
-+	    stat.blksize)
-+		blkbits = ilog2(stat.blksize);
-+
-+	/*
-+	 * i_blkbits can be greater than the universally accepted upper bound,
-+	 * so make sure we export a sane namespace lba_shift.
-+	 */
-+	return clamp(blkbits, SECTOR_SHIFT, 12);
-+}
-+
- void nvmet_file_ns_disable(struct nvmet_ns *ns)
- {
- 	if (ns->file) {
-@@ -49,12 +75,7 @@ int nvmet_file_ns_enable(struct nvmet_ns *ns)
- 
- 	nvmet_file_ns_revalidate(ns);
- 
--	/*
--	 * i_blkbits can be greater than the universally accepted upper bound,
--	 * so make sure we export a sane namespace lba_shift.
--	 */
--	ns->blksize_shift = min_t(u8,
--			file_inode(ns->file)->i_blkbits, 12);
-+	ns->blksize_shift = nvmet_file_blksize_shift(ns->file);
- 
- 	ns->bvec_pool = mempool_create(NVMET_MIN_MPOOL_OBJ, mempool_alloc_slab,
- 			mempool_free_slab, nvmet_bvec_cache);
+[1] https://lore.kernel.org/r/20260908163448.30841-3-snitzer@kernel.org
 
-base-commit: c39d0347ad6ecd2c4047b5112f322fcf134f17be
+W=1 builds of drivers/block/zram/zram_drv.o with gcc for arm64 (4K
+and 64K pages) and with clang for x86_64 have no warnings.
+
+Claude Code (Claude Opus 5.5, an AI coding assistant) found this
+while looking into an nvmet bug for me, wrote this patch and this
+changelog, and ran the tests above. I reviewed them.
+
+ drivers/block/zram/zram_drv.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
+index ab064c84b092..d8ac7c1489d7 100644
+--- a/drivers/block/zram/zram_drv.c
++++ b/drivers/block/zram/zram_drv.c
+@@ -3069,6 +3069,13 @@ static int zram_add(void)
+ 		.physical_block_size		= PAGE_SIZE,
+ 		.io_min				= PAGE_SIZE,
+ 		.io_opt				= PAGE_SIZE,
++#ifndef ZRAM_PARTIAL_IO
++		/*
++		 * Without partial I/O, zram reads and writes each bio_vec as a
++		 * whole page, so its memory has to be page aligned.
++		 */
++		.dma_alignment			= PAGE_SIZE - 1,
++#endif
+ 		.max_hw_discard_sectors		= UINT_MAX,
+ 		/*
+ 		 * zram_bio_discard() will clear all logical blocks if logical
+
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
 -- 
 2.53.0
 
