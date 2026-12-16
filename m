@@ -1,89 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442644;
-	b=Vu1DT6GzKZWcF2aonkK8UtMWWjoEQriwB4cIpoSd6ZrmPdY3gVmL2OkuQhhUtB+C4E4g
-	 7JfckQhf3ZJfQReyKEN1dWkVkl8K4XMtVJ5yPXQM8wh+ga/zJ/Kpdd8j/isgJp62WDuHS
-	 VI9zRn0yY3er4gCsoG2qHpbJBmaBEsk3345PrNYLYsxu1YfwbmxPScgbCTDdxG/EGtkUI
-	 dMKDgvYxLBGvijn/J0Ac1xxYUBf9BmlYVRRe9LAH/u68hncaQSupzozXVCgJibFDRI6vd
-	 KHy5lDCFrZHCLC+gjg1uBCiKIUWG/lCnRGXtxNVMd9tqfJEbc83LHJ/LXth3CqNxsdg==
+	t=1797442646;
+	b=ancUJa83yZ3VyM/3j//m2Epv7eoq0a6A9TQ+B/9MMkbYOFpecRgwTs40Ww39SYEF4S6Y
+	 JOSJcw3xdlYJD0fmaj1r88DKq60L4IeS1dCh4ivpkSXtaFzGTJNvbTyy7gtvrFtf8twSG
+	 2AIuqbkn07lFNdLinoSNge25ZKMl/RUXV2F/i+AyUVMHqZg7TEVUBlNS4706eHpzmW5Rh
+	 GR6uoMwYEJlc8IhdP4SYrIP6F1umegcuLW5QIvyMY/MholUzwIoPc+w9e4kZyf6Gzk59N
+	 KUvwSpqUxCfakPhe8VjseNrTuQYk268bzf9ahePRsqIQb1crOMMIRQ3hgN3AvG/rO7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442644;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=wPVYiu6DHCBtJ0nibo7SES1OdsW7eekjcgFWcUIxe0U=;
-	b=LrK04NibbxQ3SpLuW2c6lC9OLtRRq23Wvj/WCu0l5GMKcZhbuj67vYrkQpBMfaEd168c
-	 ZMA0oSs9shvnr7f+FQpw58k+XC0WmcCzuONH8n0s0LRsnzI5c36XAVyDjyHot9ZZlimz/
-	 SzqO9SaISzo/uNCt4TsGu73PX/RKD65Nci540xwLIHR+jFrpvxovlzURBf0vOdulr7PAN
-	 T7t55dJc6xMaz821t8amztd/TjoLo4ifX4hvMB3WfWXgQJsx1OUrcEnVBawrGonIxzPtz
-	 nrVpn0Q8lYC7RHCFxLUD/cVd27OwirLBBkZQowt8PH/rA7FJsKiWbW0g7qL7X5lQPsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442646;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RWKOuYuIlcMIbljMR0PCzd0tDQcS3jM12Z83uYtCqS8=;
+	b=CFWqe6PIz5gNSZ+MG8VcfDOLAf4kveLlogySs5kNp4PUtX4jPszPetn7V5s9wQhe653I
+	 oXbtf79VYt1Us+92Ail82ztNrmZboILU6MuOuKr8kYW2+Oh4ot+qT4XrnHuExS1qXUvfc
+	 sJzDfMhjAHdPWe8M2IfjmL7rOAem1vMgNNv8uX9WKHOFU1ni1bKiI/KFO+uOYNa6cUqkx
+	 whZdiWEX6fCmO5KUAdpS6JzA11++2t8Q1+ByRfRJ9UIig50mjr6wvpKtZkwBLI+ymhuEp
+	 4xdYRr39cu4qO9CHGmjjNOBcj01lY18NhDAoFI2bIJY123L/T5VEdoSw9mgHAHtqkIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l33U7WSI;
-	arc=none smtp.remote-ip=74.125.82.52
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="jV/oqedu";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14EC9606A327
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:37:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14EC9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38661606A32E;
+	Wed, 16 Dec 2026 17:37:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l33U7WSI
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b546061d58so5233450c88.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:37:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797442643; x=1798047443; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=wPVYiu6DHCBtJ0nibo7SES1OdsW7eekjcgFWcUIxe0U=;
-        b=l33U7WSIewEeZ/fRYDwQiphuZIugCVncT5PrcPXLbBlOoabLbfrSxMuevsOxVWqTZY
-         uTx/xlWqzGZAKvbXgKrArEwYOAlW+/eiKlfnFjt83tKLmrfnSUmm5017U6Mf9l3OMyqU
-         FQ/3TMQ6M/c4YxVELSLNtcEmmAlRjJbt8boFlMc3pp/QU22UGRGAaljdZp+U28a4ySnF
-         o5fS0JVI+yw8YfaEi5Oe+6dU5Ws8amn7d/Reaj5cBF8B4NJVyfSB5NDaaGE1HH4Gvj/z
-         EMNzlB5k1Yz9BNLCJSmyhkLOTtY74buAgTcKF79TL4R6x80fgC00MJ34sDEtKE6TP70q
-         oezw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442643; x=1798047443;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wPVYiu6DHCBtJ0nibo7SES1OdsW7eekjcgFWcUIxe0U=;
-        b=hQceA4c5KJ51xXZ9O/iVK7V7cYbUkXiP7i3CEEwU0pze6dyNogoE5wW09DCNTw7UPi
-         W0MDRZhXpvVgk0tebICRNjvKFI+N8zpScbEAXDm3/NTf85PUxoibLlleniu78fYEs4BB
-         sq/a7SwZgNzZyCFqcuiOs+0R5F2BmuEGNCFzpW47Lr7J4EvBHsjYA9t783iWTuqFh7/F
-         WnwzYmsVuNp6zz/UenauRzNszegSs3+98YcIH5iQR2Fdc1nltmyaa97XXUfpSd4stmpB
-         x30omD+czsZPwMJUM225NmZevaUGouRM39I1iFOTXQX0UiWrT4g/7Lt25uCBUnnLzR0Z
-         4prA==
-X-Forwarded-Encrypted: i=1; AL+hErHv1qfq4ClVuwmy7EeEsNQIDz+bRAUUQQQ6W9TuREmfYN6ykGP9xGU24V8a5gezGIWmJvnveoI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHELGC1s7xSBYg7NOnZ2qGrHZem0Ds96kEr+6Qlr1ertn9MTIUH
-	yvDSseRj0AxpJdLH/458xLEjysr270hYG/j/3OjIv5vAK26SG64eOpxQ
-X-Gm-Gg: AZFdTZc4W5soKH7TU4uu/L36hfhdCaWtPI2763rmGPyXehsIhdCchn56R3+V8RckRYm
-	yo4z1BZTA6ydQB5V60uODOPHNrV5GDuhC0Q+yngy7U0pnsO9lhrr/PlvlIngu2Pi1S1kxtG2SVX
-	Q2CD0xLUdAKXTTlL4gNADuS7rgpCDKXv3tMd2wn+COrj8Jg51/ZRDr62UejAeQcHDnei3AOLH42
-	k4K+/wijuyNmvvWizRrRsVpndaxJF/PkJdFPueJ3o1pXcMC1b8ppzxC5gFg3RHYjwDpwD1R8vMA
-	I/v07XBOjeCv/C2T2PJvQiRuTM9TOq77pEcuzs3XggctxANaE8EhKz6FTpHpHqtgoJsYPmptpkT
-	ipcFOYhkFZEsPKpaL3vbsBXREo6v4gQW5BMIxi9rFldbxCxyH0b5ojc7TRsKMDBYOXXD+KIxfFy
-	1+reBx0CkR4QSafqOqTsx/F3Ec3mTO29WVJF7SMrzHkWsaNUKG04Aliu5mW29XaivJktPSa6jIp
-	KKnvYUlOKf9sky0DVGGRM8CGTLyenOCXq6seNOm8d9QV5e4kRQk2/rN64gQre/hGBdnNkpfrIFe
-	rpOyEmo7Qydjmj1T/0gCwI30XaW0EwNBXz9yKwbLdVdy0mWMrUCWu+5VDDItsMp9CzTKlMv7gXF
-	cBxttFVgzHuBnKrzGFWvIIgOzTNSxiw==
-X-Received: by 2002:a05:7023:d21c:10b0:1b7:71dc:8d7c with SMTP id a92af1059eb24-1b8e7ed6bcbmr3166324c88.1.1797442642914;
-        Wed, 16 Dec 2026 09:37:22 -0800 (PST)
-Received: from LAPTOP-7QFHI5BH.localdomain (p1188144-ipoe.ipoe.ocn.ne.jp. [122.26.33.143])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm12239515c88.1.2026.12.16.09.37.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:37:22 -0800 (PST)
-From: Minase Ray <nemu1.2500.o.o@gmail.com>
-Subject: [PATCH 0/3] pinctrl: mediatek: mt7981: Fix wm_aice group names
-Date: Thu, 17 Dec 2026 02:37:18 +0900
-Message-Id: <20261217-mt7981-wm-aice-v1-0-f98ec6b99943@gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=jV/oqedu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 892F71F0156E;
+	Wed, 16 Dec 2026 17:37:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797442646;
+	bh=RWKOuYuIlcMIbljMR0PCzd0tDQcS3jM12Z83uYtCqS8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jV/oqeduH7DewxM6Fcm+oFqQLU5r23JNaoL7scKJvuv0C9uV4XoEgaz1CZCBqKMZb
+	 bb+ZixdCN66SWEb32S7mT73KBrxtZsWayG+V2ie3k8F/ioWPVpAbGe34QYyntBqLfL
+	 fy2mCMyOBCT/LPkyxHHCdforAfvBXT+5lDTpPBjI=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Jingxuan Xie <jingxuanxie@deeproute.ai>,
+	Willem de Bruijn <willemb@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 109/631] af_packet: prepare the virtio header before reserving an RX frame
+Date: Wed, 16 Dec 2026 15:44:45 +0100
+Message-ID: <20261216145256.975452400@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
+References: <20261216145253.832805489@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,55 +62,118 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0Nz3dwSc0sLQ93yXN3EzORUXRPzpOS0FAsDy8TkZCWgpoKi1LTMCrC
- B0bEQfnFpUlZqcgnIFKXaWgBQZix1cgAAAA==
-X-Change-ID: 20261217-mt7981-wm-aice-47bcfd809acc
-To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Daniel Golle <daniel@makrotopia.org>, Sean Wang <sean.wang@kernel.org>
-Cc: linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Minase Ray <nemu1.2500.o.o@gmail.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797442639; l=1053;
- i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
- bh=5Ph5XaWLCIm6TYAILaoKBagnyyad6YrnZyYi8y8hoAY=;
- b=/88hVqp3EUEkEuqiVnklsE7VX63+FsZmRYpIw3ZXVw0mDaAtBUMVn8yLIRly3lTEyVHLi5+Fb
- nQsEopaV7bfA9osT5Vja6SakptMDyM2KYm0UG6y1MBiM9Ete+QQDEm4
-X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
- pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
+Content-Transfer-Encoding: 8bit
 
-The wm_aice1 and wm_aice2 pin groups of MT7981 cannot be used. The
-binding and the driver's function list both use names that do not exist.
-Fix both, and correct a typo in the pin table of the binding.
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-Patch 2/3 can be applied independently of the binding patches.
+------------------
 
-Tested with dt_binding_check and a compile test, not on hardware.
-Prepared with the help of Claude Code.
+From: Jingxuan Xie <jingxuanxie@deeproute.ai>
 
-Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
+[ Upstream commit 2a9607fbde2d780ea93f6b814fc8c809ca3f3cb0 ]
+
+tpacket_rcv() calls virtio_net_hdr_from_skb() after reserving a ring
+frame with packet_current_rx_frame(). On TPACKET_V3,
+__packet_lookup_frame_in_block() -> prb_fill_curr_block() has already
+incremented BLOCK_NUM_PKTS(pbd), advanced BLOCK_LEN(pbd) and
+pkc->nxt_offset, updated pkc->prev, written ppd->tp_next_offset, and
+executed prb_run_all_ft_ops() (setting tp_status, VLAN fields, and
+tp_rxhash). If virtio_net_hdr_from_skb() then fails (for example, on an
+unsupported GSO type such as SKB_GSO_UDP), tpacket_rcv() only calls
+prb_clear_blk_fill_status() to release blk_fill_in_prog_lock and jumps
+to drop_n_account.
+
+None of that TPACKET_V3 block state is reverted. When the block later
+retires, BLOCK_NUM_PKTS(pbd) still includes the dropped frame and exposes
+an incomplete record with unpopulated (zero or stale) tp_len,
+tp_snaplen, tp_mac, timestamps, and payload to userspace. Worse, if the
+failing packet was the last frame in the block, prb_close_block() uses
+pkc->prev to zero tp_next_offset and populates h1->ts_last_pkt from that
+incomplete header's unpopulated or stale timestamps.
+
+Found by code inspection while working on TPACKET_V3 block retirement.
+
+Move virtio_net_hdr_from_skb() before spin_lock(&sk->sk_receive_queue.lock)
+into a stack virtio_net_hdr (after the snaplen < 0 clamps that clear
+vnet_hdr_sz), and jump to a new drop_n_account_unlocked label right
+after spin_unlock(&sk->sk_receive_queue.lock) on error. This preserves
+tp_drops accounting, sk_data_ready(), copy_skb cleanup, drop reason, and
+skb_head/skb_len restoration without reserving a frame or dirtying ring
+memory. Copy the prepared header into the reserved frame with memcpy()
+after packet_current_rx_frame() and rx_owner_map checks succeed, keeping
+virtio_net_hdr_from_skb() outside the receive queue lock.
+
+The unpopulated TPACKET_V3 frame and ts_last_pkt corruption were
+reproduced on an unmodified kernel (without kernel instrumentation) in
+ARM64 QEMU (with KASAN and lockdep) by injecting a VIRTIO_NET_HDR_GSO_UDP
+packet via IFF_TAP | IFF_VNET_HDR, and confirmed resolved after applying
+this fix across TPACKET_V3 (failing-only and mixed blocks,
+PACKET_VNET_HDR and PACKET_VNET_HDR_SZ), TPACKET_V2 (normal and
+truncated copy_skb paths, unshared and shared skb), plus psock_tpacket
+and psock_fanout selftests.
+
+Fixes: 58d19b19cd99 ("packet: vnet_hdr support for tpacket_rcv")
+Signed-off-by: Jingxuan Xie <jingxuanxie@deeproute.ai>
+Link: https://patch.msgid.link/20261201080829.51019-1-jingxuanxie@deeproute.ai
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Minase Ray (3):
-      dt-bindings: pinctrl: mediatek,mt7981: Fix names of wm_aice groups
-      pinctrl: mediatek: mt7981: Fix names of wm_aice groups
-      dt-bindings: pinctrl: mediatek,mt7981: Fix pins of wa_aice3 group
+ net/packet/af_packet.c | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
- .../devicetree/bindings/pinctrl/mediatek,mt7981-pinctrl.yaml          | 4 ++--
- drivers/pinctrl/mediatek/pinctrl-mt7981.c                             | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261217-mt7981-wm-aice-47bcfd809acc
+diff --git a/net/packet/af_packet.c b/net/packet/af_packet.c
+index 7eec00f413c17..7ca1759f3ddb9 100644
+--- a/net/packet/af_packet.c
++++ b/net/packet/af_packet.c
+@@ -2325,6 +2325,7 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
+ 	unsigned short macoff, hdrlen;
+ 	unsigned int netoff;
+ 	struct sk_buff *copy_skb = NULL;
++	struct virtio_net_hdr vnet_hdr;
+ 	struct timespec64 ts;
+ 	__u32 ts_status;
+ 	unsigned int slot_id = 0;
+@@ -2431,6 +2432,10 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
+ 			vnet_hdr_sz = 0;
+ 		}
+ 	}
++	if (vnet_hdr_sz &&
++	    virtio_net_hdr_from_skb(skb, &vnet_hdr, vio_le(), true, 0))
++		goto drop_n_account_unlocked;
++
+ 	spin_lock(&sk->sk_receive_queue.lock);
+ 	h.raw = packet_current_rx_frame(po, skb,
+ 					TP_STATUS_KERNEL, (macoff+snaplen));
+@@ -2444,16 +2449,9 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
+ 		__set_bit(slot_id, po->rx_ring.rx_owner_map);
+ 	}
+ 
+-	if (vnet_hdr_sz &&
+-	    virtio_net_hdr_from_skb(skb, h.raw + macoff -
+-				    sizeof(struct virtio_net_hdr),
+-				    vio_le(), true, 0)) {
+-		if (po->tp_version <= TPACKET_V2)
+-			__clear_bit(slot_id, po->rx_ring.rx_owner_map);
+-		else
+-			prb_clear_blk_fill_status(&po->rx_ring);
+-		goto drop_n_account;
+-	}
++	if (vnet_hdr_sz)
++		memcpy(h.raw + macoff - sizeof(vnet_hdr), &vnet_hdr,
++		       sizeof(vnet_hdr));
+ 
+ 	if (po->tp_version <= TPACKET_V2) {
+ 		packet_increment_rx_head(po, &po->rx_ring);
+@@ -2586,6 +2584,7 @@ static int tpacket_rcv(struct sk_buff *skb, struct net_device *dev,
+ 
+ drop_n_account:
+ 	spin_unlock(&sk->sk_receive_queue.lock);
++drop_n_account_unlocked:
+ 	atomic_inc(&po->tp_drops);
+ 	drop_reason = SKB_DROP_REASON_PACKET_SOCK_ERROR;
+ 
+-- 
+2.53.0
 
-Best regards,
---  
-Minase Ray <nemu1.2500.o.o@gmail.com>
+
 
