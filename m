@@ -1,66 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438505;
-	b=LhWL8GkEGGMQCiF4m6Kn75QOIC33vIZVnf4AveeWXAmqUglHFlMisUZvFVT3jpdXHChL
-	 irMkur79A3ZbeDu+DUQS6FsQn+NVATg/jpiwCeRI3cPp8kxlBCd08qebsX8jFZpA5U8Y+
-	 ufaoJZIAlPIfpT9MAQI4ZWoEsnbTu+M4OPwQD8Pcliuk4EdabDoubx4dbxelFfrPc2c4P
-	 +hRn0W1CWC9SGVUGaSn4BMUOxETFx3kIL3GDr+9x/pi/1n+kbbtWLaXqes0YIZjU5gin5
-	 O3w7jFQLrP1ZRRuoBCaX8SHNUOz3b1n/0rppg6u2pFiPADuSl2H3ZVQTw/U3Gy7xELg==
+	t=1797438508;
+	b=op+cXCgYaqOHSNALDNRhTKChPqeevdHMd24B2WKL9eJcEE8sDNTSNT7HpBBk/fvpUPTz
+	 rkW2mIHg8r/Zd4SFGT6oB0gaItLjb2iZwRNAU/JTlFpC/ixEBGK4Hzj8VqxSEjp+PE7fj
+	 dAzDU6VsE6NwU38xTdjmLYrFjmhkg3zX3gdzlKePs/abZYhgAnV+h4BMdcrZUqjE+oi4w
+	 aPHsmxBO7xPvrWod+gjR82TsSdxnQpgdSS8xvFQcxmwqdfWDmBgjbuAXN/X+ZhbSqRXdE
+	 EtnaLXL83rhzmFjZ5mhO08AXbLCUC167rvxo2AePrMvc2yDOo69otUPpHkcAEkvUpNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438505;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+L85WfzDheSuGn38/Ob31FMjPmG9HWNZJ6h5Wh3XM4s=;
-	b=t9BpoYAEbt05lgsfhbK8mEX/DGUzylZXBnvATLLBNn82nbKOenqS3o8wEBsumS0hUF0i
-	 85K69bGypyPCv6IhNj3v06FSHyHQTUVDZ6OpA3Vf5oKFngrNw/lbenQBWxt1KwT028QOC
-	 krcMoUmkK3PKrjYzEg+KtbFrKs+pIAJAv8WEml9Top6E5sT6W6bmIgR1msmnvG1FlRjtR
-	 PMPLVQoRQGW+ww4J78ltgxvK/nv4NaOhNnE2mAI9k0NOrCmVI0ubNtETUdRZko8t2C505
-	 6eKDmwnG2KlfsydmQnxhM720nE+NWYom4s16hOHZ+9Ugf3dBp3s0w9JJRq3QaphUX3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438508;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=h1KjpSe1wWj1OWNFLHIMgaLzoFOT2qmMxwAd4tTgzBA=;
+	b=aaMT/NZn5Nh+IXpSB77fLd982nWtr7j1pTTiJL3yJRmw4+MJqyEd9RcPagZgmsaK3eMD
+	 lWGnTc24UnGGV8S23JIktLHn1oiSv93N4Abx0PdvOq+xWMnEHLOZYEtSiDLEk9z0dBVwj
+	 r33NQfrUR+l3TGiSogNRsk3nvd7DOfGoS/OVMlzDKVVks1vWtxWwDxOayZpVovSy/I4dN
+	 3X82bVht6QObLMLgvFlsl9F4yBb68vAxLEi37QdU1N9eX732cwFoNshFYsW3Y3BopB3in
+	 0LxD2n/giTj8kR3wwynlPQa6t2F8mqD0wjkCHMcxObWbc0qwkoRnSRyp24JFTonJikA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHVrsqcW;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cz2eO+cr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7777606A322;
-	Wed, 16 Dec 2026 16:28:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A39D606A336;
+	Wed, 16 Dec 2026 16:28:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHVrsqcW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44F91F01562;
-	Wed, 16 Dec 2026 16:28:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438505;
-	bh=+L85WfzDheSuGn38/Ob31FMjPmG9HWNZJ6h5Wh3XM4s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YHVrsqcWXyTVH6CTRR1U01tQ8Q80HFziSeaj5SQEuh2OssnSeRUsSfNdjB8Qa5dLN
-	 RxjXbNDwbU27Yop6fvyo2uRAJB4IpCVAM8iAMcNMiMowLZJ4qt/uE4JK9K2cORX/+j
-	 zn30fm1fgwV0HkgeLOkpshlIdXzpIEAPPNMgvRb6ro4vSplcgM4+wQcju6AlxIIFAq
-	 hwWKP7Pb9yvUpn439wdjfkE3RyznPMKTdSa5Qs6aAY9oPDt6Kzr5+U0frQwVXfgYBm
-	 qcCGZaFRGhMZ+84udIsJEXi85eH5RvU27El+tOZ5qxrf1SZeyuHfVWSv0gHuSn2AfG
-	 tYT46De9BoRfQ==
-Date: Wed, 16 Dec 2026 16:28:17 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh Dickins <hughd@google.com>, 
-	=?utf-8?B?SsOpcsO0bWU=?= Glisse <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-mm@kvack.org, 
-	linux-doc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 0/4] mm: yet further AI fixes
-Message-ID: <ayK77pNp1yj5vukG@gremlin>
-References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
- <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
- <ayJwZ_lXFziZ-a6L@gremlin>
- <91598e01-5d09-4a5b-b279-2146d49c4a50@kernel.org>
- <ayKqwb6grRyYb9O2@gremlin>
- <0faaeae9-8d48-4953-9807-5c38a51f909f@kernel.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cz2eO+cr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E3EE11F01567;
+	Wed, 16 Dec 2026 16:28:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797438508;
+	bh=h1KjpSe1wWj1OWNFLHIMgaLzoFOT2qmMxwAd4tTgzBA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=cz2eO+creMNvQp5fP8+EcGosC/1MvIP0I2kMejJxC7xSC6WvOMkVSooitPEUkixRt
+	 XLS0P1eWqumkbKn6IMgE7CnTM6acEcf8+nmF0p7fPnmpBQeky3nxm8a4KvkNluDhGT
+	 /XhrBAnPpN8CgNZnVJOkUV8ApbnX2iE69WVv7lOI=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Jan Kara <jack@suse.cz>,
+	Baokun Li <libaokun@linux.alibaba.com>,
+	Zhang Yi <yi.zhang@huawei.com>,
+	Theodore Tso <tytso@mit.edu>
+Subject: [PATCH 6.18 368/986] ext4: Fix maximum orphan file size check
+Date: Wed, 16 Dec 2026 15:43:47 +0100
+Message-ID: <20261216145338.054528468@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
+References: <20261216145329.350441726@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,28 +64,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0faaeae9-8d48-4953-9807-5c38a51f909f@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 05:22:25PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/16/26 16:14, Lorenzo Stoakes (ARM) wrote:
-> > On Wed, Dec 16, 2026 at 12:53:39PM +0100, David Hildenbrand (Arm) wrote:
-> >> On 12/16/26 12:22, Lorenzo Stoakes (ARM) wrote:
-> >>> Ack, though fixes sent this week would ideally go in the PR for 7.5, OTOH if we
-> >>> want some more time in -next, can send as hotfixes in 7.5-rc1!
-> >>
-> >> No need to rush, this all has time for 7.5-rc1.
-> >
-> > Ack, no problem!
->
-> Essentially: not trying to make Linus angry by sneaking stuff with unstable
-> commit ids in before the PR on Sunday :)
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-The only Linus I care about has fur! :P
+------------------
 
-In fact, I seem to remember you asking human-Linus to pay his respects to
-furry-Linus yourself?
+From: Jan Kara <jack@suse.cz>
 
---
-Cheers, Lorenzo
+commit daa099ec5ce3fa863886588fbc8a9af1e351e368 upstream.
+
+Mikulas reported that e2fsprogs 1.47.4 with 1k fs blocksize by default
+creates orphan file of the size the kernel rejects. This is because that
+version of e2fsprogs creates 2MB file by default regardless of the block
+size and with 1k blocks that's more than the limit of 512 fs blocks.
+Fix the check to make kernel accept any file upto those 2MB regardless
+of the number of blocks.
+
+Fixes: 7c11c56eb32e ("ext4: align max orphan file size with e2fsprogs limit")
+CC: stable@vger.kernel.org
+Reported-by: Mikulas Patocka <mpatocka@redhat.com>
+Link: https://lore.kernel.org/all/e65cdbfe-3ff9-4638-fbd3-4d8f8880966f@redhat.com
+Signed-off-by: Jan Kara <jack@suse.cz>
+Tested-by: Mikulas Patocka <mpatocka@redhat.com>
+Reviewed-by: Mikulas Patocka <mpatocka@redhat.com>
+Reviewed-by: Baokun Li <libaokun@linux.alibaba.com>
+Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
+Link: https://patch.msgid.link/20261002115040.2783654-2-jack@suse.cz
+Signed-off-by: Theodore Ts'o <tytso@mit.edu>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ fs/ext4/orphan.c |    8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+--- a/fs/ext4/orphan.c
++++ b/fs/ext4/orphan.c
+@@ -577,6 +577,7 @@ int ext4_init_orphan_info(struct super_b
+ 	int inodes_per_ob = ext4_inodes_per_orphan_block(sb);
+ 	struct ext4_orphan_block_tail *ot;
+ 	ino_t orphan_ino = le32_to_cpu(EXT4_SB(sb)->s_es->s_orphan_file_inum);
++	loff_t max_size;
+ 
+ 	if (!ext4_has_feature_orphan_file(sb))
+ 		return 0;
+@@ -590,8 +591,13 @@ int ext4_init_orphan_info(struct super_b
+ 	 * This is just an artificial limit to prevent corrupted fs from
+ 	 * consuming absurd amounts of memory when pinning blocks of orphan
+ 	 * file in memory.
++	 *
++	 * e2fsprogs 1.47.4 produces 2MB orphan files by default regardless
++	 * of the number of blocks so that's where the second limit comes from.
+ 	 */
+-	if (inode->i_size > (EXT4_MAX_ORPHAN_FILE_BLOCKS << inode->i_blkbits)) {
++	max_size = max(EXT4_MAX_ORPHAN_FILE_BLOCKS << inode->i_blkbits,
++		       2 << 20);
++	if (inode->i_size > max_size) {
+ 		ext4_msg(sb, KERN_ERR, "orphan file too big: %llu",
+ 			 (unsigned long long)inode->i_size);
+ 		ret = -EFSCORRUPTED;
+
+
