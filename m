@@ -1,61 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425505;
-	b=jEsrrophyDPa+Akr7aMVv6lLSavu/8gK22evovmJc0P+/NjKX2B+X5kn+Mw5SAUXNYmA
-	 IMj4rpGB836NOAdAz+/D9MZCI4qIWmzSIjWFV4GpT8Cum17u+jQYIAU74CKfJhAWR3zeK
-	 H/rVsAt242TEpT0a7mKA6GDBRq5uduMIPypWW1S+yEOhYuFleLIFvgzDDFn7kTys914pI
-	 GWPXim68xAZzhcDamRwbfiHdE2lHrl6Q/mpPvsMcZlqIqrypIKtu1/7rlDH99n3IXiJQ0
-	 6d6pi9iHDtlhNsABtbb+Sz8fJLkl4+1Inr1mv7Sm6NxbE/UkdjDWoqOFKosUaHAkcrw==
+	t=1797425562;
+	b=grtHSRP75vJ4VYKjSkrAis+zbbhPaKzOFXXcz6eaHWTlwnuTuyoEQWcJgYsywCnTVMLv
+	 calKktsekflTG2pEstEnNiqXbqskAMZrU7iUjXqCFX+W7BNTnz9KS8vwiuvCV3UHqxjZ6
+	 wbtHrXzl0saNtgcXOrbbnCyzKV6WdnP+vH/3B8ZIMvE1ZK7mQJuveDra9hwpKKj1JCdMX
+	 8Qf6/OPe+78tVzlwlwNlm3cdNdjmBto5eVGw/JrAJEWuDGVO4ypY84ZG6WXEx61APXwS5
+	 Ty9G4+1LdtVMTfyovOWjiZxLarOybekhF1TboiMqO4bjViRGF/dsu+4VqfGt3/3IOzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425505;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OVE4mCqvNMWIa4M23AGNCjVjD9CN46XeIjaykFclECU=;
-	b=vzPtbB7a2EnjRMUKq6lkGJ/dZrI9vKh1VkvvXNRFedzvU0Jcrh69b6fjfTEOxdvsbv7W
-	 nngcrznb3rsCyfvLOLeEfFf2rnckcI0UPW3qIFYq4at4gTYq4YQDsCO17WDkvEr+40JuU
-	 SH3N1EECYmKridegXPp/nehPOnCHcp0LK5b/g2L86xyy78eO0mYVJBem0bWWd5fH0fEhI
-	 8gEUk7MJQKVLwfunQlrz/fq+hQSbl1fVxzWD3AAkjLSQigHaloOCwIdC6KqhS3Yyyp+Yo
-	 ykEdWZ8t7T+nuMglIIC8cvotLU1N83pL0NIE4Cl241QYB5I5oNvLpFRvldvjW1jDbvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425562;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=xkFNfqgjdiJ4OAUAa3TvSk7USYYYdYgeP1OjKiCKzFY=;
+	b=fYIV0TgdSbAkRkNM9igYna283tT5LcYnvGKtvFdShjFJ4lpjavCEOl/VwAuSTGI7fa6f
+	 kKAmLVT1F3CGUrqk2yzOAodDrOXyHNBzBZ4vN32/nQ1vEEAFua0oW1BaG7VF2yKkzuEjH
+	 TFQ9dBHKEYMHZLMMNCZIJbJwtIj3/HNXgl2mbihJxuPyI440Jh3yf3p/eFHKcqiExvFki
+	 yIxhnUBQTP6hvPsnYYpgz4ResSTpaElyjRHjw84NtlUO0MsUnz3+FbqjHkDqjlmSTE0UJ
+	 FShuc38vu7v21KbkJ8YDll7iJLBvxWJ/87GtR5TsrF8VIuUgY4WXaM1WR0PEC4jvQuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCst1mF7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="nDLGNR/r";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA3A606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:51:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D43606A321;
+	Wed, 16 Dec 2026 12:52:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lCst1mF7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 715DB1F01562;
-	Wed, 16 Dec 2026 12:51:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797425505;
-	bh=OVE4mCqvNMWIa4M23AGNCjVjD9CN46XeIjaykFclECU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lCst1mF7mP1f8x6ZrBhcL86nPOH5QjocKXz25m4VVoPyNgGLiYN4wQ3SSjHEKdRSl
-	 ik4UcDDs7QpE0lC5DlpLUr9KDT+/cFkcrtKVa3MqzJ0Y/slvYxO2XHY+m79uxSTV2w
-	 HYRQ1OLe05EDfiknJiXnjhWfxWSws6YcqgnHX2lyK9Umm0tpoNGXTJoa+XMT2CZqZj
-	 fF3GnKInUoeKmIhgAQzhpS6UFv0zy0e9g7p3/GUlpr8xIem15kXXJL8qn2GMxwlHzt
-	 eRdjdZ9RE6DgW5NbLZ4jH8cCpaN1WzEAx0K/GKkzgYDYTXmaZl6Oi7hnI0SyqVEvB5
-	 NJNFy1lgmnckA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Selvarasu Ganesan <selvarasu.g@samsung.com>,
-	=?UTF-8?q?=C5=81ukasz=20Lebiedzi=C5=84ski?= <kernel@lvkasz.us>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nDLGNR/r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80C1A1F00936;
+	Wed, 16 Dec 2026 12:52:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797425562;
+	bh=xkFNfqgjdiJ4OAUAa3TvSk7USYYYdYgeP1OjKiCKzFY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nDLGNR/rRxUY6ew9rKDOPmrFKXkgYscZbjJiNw+XOWxYa733X15C1VjCElXP8wmqw
+	 TwcMHNoPwe7ZTlRp9LGsJf2iYcMw2ozS0PAsrykbkAlltv4MjT+Cliu3Lh976eD+YB
+	 2T6vA7VKtbTCXtj/htHfS8lYBAwRJvHJRUPjAYdc=
+Date: Wed, 16 Dec 2026 11:03:54 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: James Hilliard <james.hilliard1@gmail.com>,
+	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>,
+	Raul E Rangel <rrangel@chromium.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
+	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
 	Vinod Koul <vkoul@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] phy: exynos5-usbdrd: Use dynamic phy_cfg size to prevent OOB access
-Date: Wed, 16 Dec 2026 07:51:43 -0500
-Message-ID: <20261216125121.2975400-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121509-machinist-hatbox-20a1@gregkh>
-References: <2026121509-machinist-hatbox-20a1@gregkh>
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Ferry Toth <ftoth@exalondelft.nl>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	Tony Lindgren <tony@atomide.com>,
+	"Matwey V. Kornilov" <matwey@sai.msu.ru>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	John Keeping <jkeeping@inmusicbrands.com>
+Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and
+ DMA handling
+Message-ID: <2026121609-stinging-audio-9594@gregkh>
+References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
+ <ayJPtwzHK0gRStfQ@ashevche-desk.local>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,149 +73,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayJPtwzHK0gRStfQ@ashevche-desk.local>
 
-From: Selvarasu Ganesan <selvarasu.g@samsung.com>
+On Wed, Dec 16, 2026 at 10:45:43AM +0200, Andy Shevchenko wrote:
+> On Tue, Dec 15, 2026 at 07:26:37PM -0700, James Hilliard wrote:
+> > This series combines eight previously posted 8250 submissions and
+> > applies directly to tty-next.
+> > 
+> > Patches 1-5 prevent a reused port from calling the previous driver's
+> > divisor or RX trigger handlers and fix baud rate changes on busy
+> > DesignWare UARTs.
+> > 
+> > Patches 6-8 serialize Intel MID receive timeouts with DMA completion,
+> > account for dropped input and fall back to PIO if DMA setup fails.
+> > 
+> > Patches 9-10 program the Renesas RZ/N1 UART with the length of the
+> > current DMA block, including when the transmit buffer wraps.
+> > 
+> > Patch 11 accounts for completed transfers and stops DMA callbacks
+> > from restarting a closing port. Patch 12 lets serial core shut down
+> > OMAP ports on removal so shutdown cannot race the first open.
+> > 
+> > Patches 13-15 keep software RS-485 direction changes in sync with
+> > the transmitter across timer expiry, DMA flushes and live changes
+> > to the port configuration.
+> > 
+> > Patch 16 blocks late TX starts during shutdown, honors the RS-485
+> > post-send delay and releases the transmit runtime PM reference.
+> 
+> It's already like 20 versions of this series and still counting...
+> You need to do something on your side to make sure one of them is
+> kinda stable. Before doing that there is no sense even look into
+> them.
+> 
+> FWIW, last 5+ version of the series I just dropped from my mailbox
+> without even looking into them (and yes, I was right to expect more
+> to come).
 
-[ Upstream commit ba6618a1e7c02f384069f7817133ff8cb5c793b8 ]
+Yeah, frankly I'm just ignoring these as it seems like nothing is being
+tested locally and they are using us for a CI service for some reason.
+Perhaps a LLM gone rogue?
 
-The probe loop currently iterates using EXYNOS5_DRDPHYS_NUM (2),
-creating both UTMI and PIPE3 PHY instances regardless of the SoC
-capability. Several SoCs (Exynos2200, Exynos7870, Exynos850, Exynos990,
-and ExynosAutoV920) provide phy_cfg arrays containing only a single
-element.
+{sigh}
 
-On these SoCs, when the loop reaches index 1, the driver reads past the
-end of the rodata array, populating the second PHY instance with garbage
-data. Since the configuration structure contains critical function
-pointers (phy_isol, phy_init, set_refclk), any subsequent access to this
-PHY instance via exynos5_usbdrd_phy_xlate could result in a kernel oops.
-
-Fix this by adding 'n_phy_cfg' to struct exynos5_usbdrd_phy_drvdata to
-store the actual size of the phy_cfg array for each SoC. Update the
-probe loop and the xlate function to bound their access against this
-value instead of the hardcoded EXYNOS5_DRDPHYS_NUM.
-
-Fixes: 59025887fb08 ("phy: Add new Exynos5 USB 3.0 PHY driver")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Selvarasu Ganesan <selvarasu.g@samsung.com>
-Tested-by: Łukasz Lebiedziński <kernel@lvkasz.us>
-Reviewed-by: Alim Akhtar <alim.akhtar@samsung.com>
-Reviewed-by: André Draszik <andre.draszik@linaro.org>
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20261020063559.3530901-1-selvarasu.g@samsung.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
-[ sashal: Omitted the three n_phy_cfg initializers for the missing ExynosAutoV920 PHY configurations. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/phy/samsung/phy-exynos5-usbdrd.c | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-index 966a894d91b76..560b31599e34e 100644
---- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
-+++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
-@@ -424,6 +424,7 @@ struct exynos5_usbdrd_phy_config {
- 
- struct exynos5_usbdrd_phy_drvdata {
- 	const struct exynos5_usbdrd_phy_config *phy_cfg;
-+	int n_phy_cfg;
- 	const struct exynos5_usbdrd_phy_tuning **phy_tunes;
- 	const struct phy_ops *phy_ops;
- 	const char * const *clk_names;
-@@ -1120,7 +1121,7 @@ static struct phy *exynos5_usbdrd_phy_xlate(struct device *dev,
- {
- 	struct exynos5_usbdrd_phy *phy_drd = dev_get_drvdata(dev);
- 
--	if (WARN_ON(args->args[0] >= EXYNOS5_DRDPHYS_NUM))
-+	if (WARN_ON(args->args[0] >= phy_drd->drv_data->n_phy_cfg))
- 		return ERR_PTR(-ENODEV);
- 
- 	return phy_drd->phys[args->args[0]].phy;
-@@ -1968,6 +1969,7 @@ static const char * const exynos5_regulator_names[] = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos2200_usb32drd_phy = {
- 	.phy_cfg		= phy_cfg_exynos2200,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos2200),
- 	.phy_ops		= &exynos2200_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS2200_PHY_CTRL_USB20,
- 	.clk_names		= exynos5_clk_names,
-@@ -1981,6 +1983,7 @@ static const struct exynos5_usbdrd_phy_drvdata exynos2200_usb32drd_phy = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos5420_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos5,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
- 	.phy_ops		= &exynos5_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.pmu_offset_usbdrd1_phy	= EXYNOS5420_USBDRD1_PHY_CONTROL,
-@@ -1994,6 +1997,7 @@ static const struct exynos5_usbdrd_phy_drvdata exynos5420_usbdrd_phy = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos5250_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos5,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
- 	.phy_ops		= &exynos5_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.clk_names		= exynos5_clk_names,
-@@ -2006,6 +2010,7 @@ static const struct exynos5_usbdrd_phy_drvdata exynos5250_usbdrd_phy = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos5433_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos5,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
- 	.phy_ops		= &exynos5_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.pmu_offset_usbdrd1_phy	= EXYNOS5433_USBHOST30_PHY_CONTROL,
-@@ -2019,6 +2024,7 @@ static const struct exynos5_usbdrd_phy_drvdata exynos5433_usbdrd_phy = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos7_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos5,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
- 	.phy_ops		= &exynos5_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.clk_names		= exynos5_clk_names,
-@@ -2031,6 +2037,7 @@ static const struct exynos5_usbdrd_phy_drvdata exynos7_usbdrd_phy = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos7870_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos7870,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos7870),
- 	.phy_tunes		= exynos7870_tunes,
- 	.phy_ops		= &exynos7870_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
-@@ -2044,6 +2051,7 @@ static const struct exynos5_usbdrd_phy_drvdata exynos7870_usbdrd_phy = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos850_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos850,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos850),
- 	.phy_ops		= &exynos850_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
- 	.clk_names		= exynos5_clk_names,
-@@ -2072,6 +2080,7 @@ static const struct exynos5_usbdrd_phy_tuning *exynos990_tunes[PTS_MAX] = {
- 
- static const struct exynos5_usbdrd_phy_drvdata exynos990_usbdrd_phy = {
- 	.phy_cfg		= phy_cfg_exynos850,
-+	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos850),
- 	.phy_ops		= &exynos850_usbdrd_phy_ops,
- 	.phy_tunes		= exynos990_tunes,
- 	.pmu_offset_usbdrd0_phy	= EXYNOS990_PHY_CTRL_USB20,
-@@ -2249,6 +2258,7 @@ static const char * const gs101_regulator_names[] = {
- 
- static const struct exynos5_usbdrd_phy_drvdata gs101_usbd31rd_phy = {
- 	.phy_cfg			= phy_cfg_gs101,
-+	.n_phy_cfg			= ARRAY_SIZE(phy_cfg_gs101),
- 	.phy_tunes			= gs101_tunes,
- 	.phy_ops			= &gs101_usbdrd_phy_ops,
- 	.pmu_offset_usbdrd0_phy		= GS101_PHY_CTRL_USB20,
-@@ -2397,7 +2407,7 @@ static int exynos5_usbdrd_phy_probe(struct platform_device *pdev)
- 
- 	dev_vdbg(dev, "Creating usbdrd_phy phy\n");
- 
--	for (i = 0; i < EXYNOS5_DRDPHYS_NUM; i++) {
-+	for (i = 0; i < drv_data->n_phy_cfg; i++) {
- 		struct phy *phy = devm_phy_create(dev, NULL, drv_data->phy_ops);
- 
- 		if (IS_ERR(phy))
--- 
-2.53.0
-
+greg k-h
