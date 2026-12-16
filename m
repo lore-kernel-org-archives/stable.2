@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440577;
-	b=tb7qMJZAvrhqsU5BQTcchSAjIs1fflf4vjeKJld2QXY8sbXOFw39WSeagsFM/v6WEsfO
-	 8+FcTzCjX+371zm3zuit1hsSvM4Rs8CjtCiLmwLslv+VQ2roCE74gUnMsiRuwnd2/F+P6
-	 OJj+HkfSHdIM5mH1gH94LYaHSUcMHUq/dtcjde6FLPJUBUTkqZt5SXFGz7cv53DvJ7TVR
-	 vWhPBE/3QdFQ7SigrVkydJmnlgBrb3n38LSVDQLGZ7it6tJ4AOV6DYyLKdw/weOTQ30PQ
-	 iewVaY+bqAU9TBH83KT2foQsuVvVF1GL7GnWvERWAKFS+a09e/BRfrYfzsirlOnhdyA==
+	t=1797440580;
+	b=FAu1jOQSwgHr6O+5NE50qfoO6CKBSj9kAoJu8IgOMcUj21DlRcI9k5/xWWyBCcziTvHT
+	 ITHyF9ZW7zOpRV2XHvfRkjAs6ikkQW1pqZEjiqsxjvALLg7SUnSlTwPSDY1sfw064SXW9
+	 ynYTCm5UVYMCo9RM8nm9XxMuiUqbeHEJTaccpYC2XJrY1y7IvVz8hkG79FHC+4xRVgfh/
+	 zN7s1DgeQTtbyIm3CQHolfiYJTiRxf7JPbInpXnXOJeTP5daJscHNHC2hj8l+VCZHvT9a
+	 QdmDimw450rzZrXb6VH0vUC5ifecR/JvJd45GPuZp+ZYwsDBXGv07IUjePhlcGIEavg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440580;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=J7RvANT/lsiAuiWXDfx9lFRHkSOXkWsZ6FFb0ut4pJE=;
-	b=yrerlgZE8mlOygDI0WoM/lOoAK8nrKlHBLwWAAhGw/FruQGsiFsU29ZvlypqgjV9pfJE
-	 NggRozZYOE6z7u6EqYUDypd8/r6ZoDb9/AQpPGomSm+tuEm7XkYD02VwYDRKi2EafYd6j
-	 efUTfPx3YBp3iUzoAeMac+PR2C9VdiRYTZv06EB6F2U+arARum7ZsJx43ak9HumWrGKYY
-	 jAxUPkxX44fUF1Y/3NzVdbAVA64cRRMcvwh1UEZMyJbDXggd0Pqlkz87wLDOAoEOP+Mz3
-	 jtn26wgW91Cen5WANfKXo/hMC+dnp1kV+3H83yn7+mLnk5jPhdajbQ+Ae8ZkD0yoA0A==
+	bh=r//fTIVGTI1XSC0VQs5DMTYFqs3aJVM59NEMJ8g2H1k=;
+	b=kw68LMudJgwPZuBCb62n24beunHOpakKd0+d9oDfPeCYgUtzRuvTH17R1rZAhtWCB6Zm
+	 kJP5itlHJh0A7igh3FgpuTUSPkUDKCXq5QXYoxYe3XwWoIafmJvU2wA+bJoUjoQsoWajb
+	 PIrQ6Vur8KsbU0z7Zn6BZMaXmHqMw5vGXoJCIUDml484/6F3N+s2G3XCpAhQiqgawdjGC
+	 2cA8OC7RpXwhpYjpSpcsESzvZt6mYGVAQx1nz1Epi+oKSrmmWKaY1Xu4UshYAWG7/PURQ
+	 25lhhkoNbnsogyLFgSYDhAp51Rr+YXLiiLK3DQMX5+mICvORaGG85VlebrbN6jZfabw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FDYOwQ3P;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XPzLCftJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52A08606A321;
-	Wed, 16 Dec 2026 17:02:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20699606A31D;
+	Wed, 16 Dec 2026 17:03:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FDYOwQ3P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C4FA1F00936;
-	Wed, 16 Dec 2026 17:02:56 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XPzLCftJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F3831F00936;
+	Wed, 16 Dec 2026 17:02:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440577;
-	bh=J7RvANT/lsiAuiWXDfx9lFRHkSOXkWsZ6FFb0ut4pJE=;
+	s=korg; t=1797440580;
+	bh=r//fTIVGTI1XSC0VQs5DMTYFqs3aJVM59NEMJ8g2H1k=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FDYOwQ3Pamabq6pVrDM0Uztd3xiR43R1nPPPdsCI45tPGN+UGJPRmn7fXu3Y9WmFs
-	 mWHgD+lC7hX1x6w/S7jTxiZS73Ytj/f0jGgfgbgDL4IO5yS9OSdD0Npx6703aR7Dvs
-	 lehJnZUlXrSa4XM/d1y9BqI5cwTqm/vJdCcW9Q6k=
+	b=XPzLCftJDMf3gF0lpRBIoMDbQMns2vEA3+4liEpNvgy3C/kuyAMjfvjfM1P10L93C
+	 HL18JUeO4/s/96E02Qt0NPtH/+GYHE81SryZ2sxEJAAThv7V8jR2J8tdOVJ3BdCCv8
+	 aFjS3l0SPLav0MT6cMPA+VGGrJX9cDx188sKWuH4=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Ping Li <leeonion.muyu@gmail.com>,
-	Yifan Feng <evanfengff@gmail.com>,
-	Gao Xiang <xiang@kernel.org>,
+	David Westen <davidlwesten@gmail.com>,
+	Willem de Bruijn <willemb@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 118/747] erofs: keep the current mount options on remount
-Date: Wed, 16 Dec 2026 15:43:08 +0100
-Message-ID: <20261216145308.844059408@linuxfoundation.org>
+Subject: [PATCH 6.12 119/747] net: wwan: iosm: return the callback result of synchronous tasks
+Date: Wed, 16 Dec 2026 15:43:09 +0100
+Message-ID: <20261216145308.869594696@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,55 +68,53 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Yifan Feng <evanfengff@gmail.com>
+From: David Westen <davidlwesten@gmail.com>
 
-[ Upstream commit 6a23c95c701cb51f2a0d31636ba0751aa05e4b70 ]
+[ Upstream commit 0bb7528278b631f6aecc80eb526d862ffa89cf87 ]
 
-erofs_init_fs_context() fills every new context with the default
-options, and erofs_fc_reconfigure() installs them as they are.  So a
-remount that does not repeat nouser_xattr, noacl, cache_strategy= and
-the other options kept in struct erofs_mount_opts resets them, and the
-user xattrs that nouser_xattr hid can be read again:
+ipc_task_queue_send_task() is documented to return the callback's
+result, but returns 0 whenever the callback succeeds.
+ipc_protocol_msg_send() uses that result as the message ring slot that
+points to its on-stack response, so a timeout clears slot 0 and leaves
+the real slot pointing to the returned stack frame. A late reply then
+calls complete() on it:
 
-  # mount -t erofs -o nouser_xattr,cache_strategy=disabled /dev/vda /mnt
-  # findmnt -no OPTIONS /mnt
-  ro,relatime,nouser_xattr,acl,cache_strategy=disabled
-  # mount -o remount,noatime /dev/vda /mnt
-  # findmnt -no OPTIONS /mnt
-  ro,noatime,user_xattr,acl,cache_strategy=readaround
+  BUG: unable to handle page fault for address: fffffffffffffff8
+  RIP: 0010:complete+0x9c/0x2b0
+  Call Trace:
+   <IRQ>
+   ipc_protocol_msg_process
+   ipc_imem_tq_irq_cb
+   ipc_task_queue_handler
 
-mount(8) hides this when it is given the mount point only, because it
-then passes the current options again.  Before the conversion to the
-mount API a remount changed only the options that it named.
+Return the callback result. The other callers see the same values as
+before.
 
-For a remount, start from the options in use.
+Reproduced on an XMM7360 by forcing pipe open and close timeouts.
 
-Fixes: f57a3fe44995 ("erofs: convert to use the new mount fs_context api")
-Reported-by: Ping Li <leeonion.muyu@gmail.com>
-Closes: https://lore.kernel.org/r/20261118112523.3824782-1-leeonion.muyu@gmail.com
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
-Reviewed-by: Gao Xiang <xiang@kernel.org>
-Signed-off-by: Gao Xiang (Docker) <xiang@kernel.org>
+Fixes: 3b575260cb86 ("net: iosm: bottom half")
+Signed-off-by: David Westen <davidlwesten@gmail.com>
+Link: https://patch.msgid.link/20261127034849.11770-1-davidlwesten@gmail.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/erofs/super.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/net/wwan/iosm/iosm_ipc_task_queue.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/fs/erofs/super.c b/fs/erofs/super.c
-index e34bdaa48666d..a8212839b32cc 100644
---- a/fs/erofs/super.c
-+++ b/fs/erofs/super.c
-@@ -883,7 +883,10 @@ static int erofs_init_fs_context(struct fs_context *fc)
+diff --git a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+index 852a99166144f..bf894f32d2373 100644
+--- a/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
++++ b/drivers/net/wwan/iosm/iosm_ipc_task_queue.c
+@@ -162,10 +162,8 @@ int ipc_task_queue_send_task(struct iosm_imem *imem,
+ 			copy, size, is_copy);
+ 		if (is_copy)
+ 			kfree(copy);
+-		goto out;
+ 	}
  
- 	idr_init(&sbi->devs->tree);
- 	init_rwsem(&sbi->devs->rwsem);
--	erofs_default_options(sbi);
-+	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)
-+		sbi->opt = EROFS_SB(fc->root->d_sb)->opt;
-+	else
-+		erofs_default_options(sbi);
- 	fc->ops = &erofs_context_ops;
- 	return 0;
+-	ret = 0;
+ out:
+ 	return ret;
  }
 -- 
 2.53.0
