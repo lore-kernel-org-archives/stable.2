@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797388493;
-	b=zJPH80SYJxl4XCriSMzAfjACzU1p/uvQ4IabLTjLnPb7YHaFirqlRul4uLj5LBXhfVHA
-	 oRr8NwQifca3zCX4HeXeQvGPVMxuIVD/gETwA2PDTYEr++v1j6suGsZGoBNGb/DrEAzs1
-	 fnr+oFpypCvNjUw4gBIcFkBukxTn4Vtk82fIUogf5B9e+JexhTqosc6shBZrGp1sIJP/S
-	 eE0tvU8Xkd2/wGm7Y0VAoaGFtPne5qK8zMzCXO07mTu62/qHgpd9/h567eHjm2O/q6XI8
-	 bYOV0oWVHopzSJR2IVGzhFPIV+hCR/DZWptckNi6rHTwaBGAfCMY9rzf0foWxVNHxzw==
+	t=1797388590;
+	b=26TMdIjtchaetsrwCCUabNhTrByugaVAFD2VWaFyThw/bEsuHH8gz7RhMg0k/iCPZBUp
+	 x2UJf8O/0oV4hGmCkvQp6biRGHyGwtgEXIJfZzDgKBr3QCwXnNednBpK4aKFg3sS3BoCp
+	 E41JYPmk+MmCCdk89G7/73G98q1nZcZAlaaKf7ULRYPs0+un67yPTfT6zkwS+4vqu6s+E
+	 NU9wDc6+uEioL3eMVAO5JX7RIeGD6yp1TTfN0kqNEadksp8z33Z/KWwRD5IQE8qTkpLIt
+	 u14lH5PGu7BcuukE9zdCxi+qXkUSUp7mwkP20TPB9lxeMkq30k3Edu5ELZxtUOh4VDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797388493;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=F8TnhvByE56brWPcRvpW2Pdx1kfwUqf7ZR66Ao7pa8E=;
-	b=HwYMm5bdxZgsqJmoSzxda/KW/fMbysEO/SButGJsGfGCIVABdvI9ReZYyrGJxVSgwmBt
-	 Iek9fHJ2SH1pUQCVFODPRqpCcfL8lAqFHtTeCogijMF6uCQ+gkJS007EsKDDBXjPMxr/0
-	 pCmSatZIGEsiCCkMHRaJQMsfAS6b2FkRx78AYbfJdEYV7M089Ct7fUvP2R4vbVptyaO3B
-	 ZGY3Qo5VgZfy8jt0GexQjUrqUolTZ7y4BuHM5bgOcrq0dpM8BRfCuOz9g8tqe7bh1bCiX
-	 NOve4A9HqFsEkiNSiUGOtJL45g3NJNTXeNLZXfGJuepqnK9BSSGp1OzU6ai0sLxqMTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797388590;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=tbw3+olPv0NLGHbt9kOitCRNOk3sorMf+QnVXSUpPyM=;
+	b=m12vo238MkaYnCXqKO4eC1T/rqP1MTC9wOvHKDdz6VwM/GzpbyIEFq65uyHQMyjo7xZ9
+	 eFujUSAfwV8MH+Dpz/13C+/tWfD1QupODXeYfawkfP8NXBce4fCi4ALSWTaScGQCxt2zE
+	 YDc9wQ8zLK1ANqS1iuuOY7bFKVyuTNMO9fDMSqGkM7qrC40kcymfp0clxIaEjW5GuYJBx
+	 vOHv9e3Bb/mYsi8pGTWgPX5YlHFSSVU/bPP6ovrVWTVYAksSOTeKVPNQV92xr5ij5ohjp
+	 JI+HOsIgtHpkBmU2WS5Alc6gc+dOEB5V0Kim6oJE2fWPdNUx1YcY3gxmGbDy+rMVThg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=upIkNUxn;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuGnewKY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7F2606A337
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:34:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C7F2606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E773606A321
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:36:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=upIkNUxn
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797388489; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=F8TnhvByE56brWPcRvpW2Pdx1kfwUqf7ZR66Ao7pa8E=;
-	b=upIkNUxnsxtV3ZjnfhcWMH3ioB0cTEOIyyK4emZXIJwxiogp6skrq+FZ0fw7NdMQtkVAbQUsV6yPUW7Mc/y0hrXbbfELhkyufob8V2MwP6pkUqp+DMko3UTK9a6tjXcVK2Hsybhw4JNDn6KuQWtCKhHS+tTsK+ewMz44BfAs6K8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHW16le_1797388486;
-Received: from 30.74.144.139(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XHW16le_1797388486 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 10:34:47 +0800
-Message-ID: <32098079-8c15-4a07-973a-f5fc52d50409@linux.alibaba.com>
-Date: Wed, 16 Dec 2026 10:34:46 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BuGnewKY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED7081F00936;
+	Wed, 16 Dec 2026 02:36:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797388589;
+	bh=tbw3+olPv0NLGHbt9kOitCRNOk3sorMf+QnVXSUpPyM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=BuGnewKY+ydg84W8vP/Aty3u07uFtjGB0RFGOVtr8Ecjd3/jxOwBLa501USaMKugq
+	 6saFKNU//wG+N6xJQG3XpEVz89aFi5r6IMrHl4sqfv7fljbghICPBWPpQXEIrSw2RD
+	 hEX97nq8wXkrV6vx/SwAc2WhlVZZ/eUcHr0VpaSeai8LoH9aabkTrvfQnl2zDT42LR
+	 nDZRjPJRX0VswcfDyg4/54LpwNtZprgDnEoGgmuIF413dnHq5J765L0rQndmjHFRXd
+	 Mg2bJGtc95J4R8sq8VrwG5kFkiE3nabrG/TbwxETb9bSTygOZ1oVSRhhgOSmJnQT3a
+	 KqHXPod5VAJRg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Joanne Koong <joannelkoong@gmail.com>,
+	"Darrick J. Wong" <djwong@kernel.org>,
+	Horst Birthelmer <hbirthelmer@ddn.com>,
+	Jingbo Xu <jefflexu@linux.alibaba.com>,
+	Miklos Szeredi <mszeredi@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y 1/3] fuse: use offset_in_page() for page offset calculations
+Date: Tue, 15 Dec 2026 21:36:25 -0500
+Message-ID: <20261216023620.1599904-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121546-submerge-astound-52b4@gregkh>
+References: <2026121546-submerge-astound-52b4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,124 +62,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/mincore: use correct swap entry for large swapped
- out shmem folios
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Hugh Dickins
- <hughd@google.com>, David Hildenbrand <david@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>,
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, Hang Zhengyang <hang.zhengyang1010@gmail.com>,
- stable@vger.kernel.org, Rik van Riel <riel@surriel.com>
-References: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
-From: Baolin Wang <baolin.wang@linux.alibaba.com>
-In-Reply-To: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+From: Joanne Koong <joannelkoong@gmail.com>
 
+[ Upstream commit 8d306cbffc2ee0f3251c81d574aa3451ef21cd5a ]
 
-On 12/16/26 12:46 AM, Lorenzo Stoakes (ARM) wrote:
-> A swapped out large shmem folio is stored in the page cache as a single
-> multi-index entry, which however contains the swap entry of its first page
-> only.
-> 
-> mincore_page() as a result incorrectly looks up this entry for every page
-> in the folio's range and checks the swap cache for the first entry only,
-> thus misreporting residency.
-> 
-> This is an issue as the swap cache may contain only some of the folio's
-> pages if it is partially swapped in.
-> 
-> For instance, madvise(..., MADV_WILLNEED) could read in only the first page
-> of a folio, after which mincore() reports the entire range as resident.
-> 
-> Fix this by introducing shmem_swap_entry() and using it in mincore_page().
-> 
-> This function looks up the entry and its order under the i_pages lock and
-> offsets the swap entry to that of the page at the specified index.
-> 
-> While here, de-duplicate shmem swap sub-entry lookup with
-> shmem_swapin_folio() in shmem_swap_sub_entry().
-> 
-> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
-> Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-> Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Rik van Riel <riel@surriel.com>
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> ---
+Replace open-coded (x & ~PAGE_MASK) with offset_in_page().
 
-LGTM.
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+Reviewed-by: Darrick J. Wong <djwong@kernel.org>
+Reviewed-by: Horst Birthelmer <hbirthelmer@ddn.com>
+Signed-off-by: Joanne Koong <joannelkoong@gmail.com>
+Reviewed-by: Jingbo Xu <jefflexu@linux.alibaba.com>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+Stable-dep-of: 0c3202996b79 ("fuse: fix readdir cache size overflow on 32-bit")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/fuse/readdir.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-> v2:
-> * Factored out a helper for offsetting into a large swap entry and used it in
->    shmem_swapin_folio(), as per Baolin.
-> * Collected Rik's Reviewed-by, thanks.
-> 
-> v1:
-> https://lore.kernel.org/r/20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org
-> ---
->   include/linux/shmem_fs.h |  1 +
->   mm/mincore.c             |  5 +++-
->   mm/shmem.c               | 66 ++++++++++++++++++++++++++++++++++++++++++++----
->   3 files changed, 66 insertions(+), 6 deletions(-)
-> 
-> diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
-> index f89b4b151133..fecdc466a614 100644
-> --- a/include/linux/shmem_fs.h
-> +++ b/include/linux/shmem_fs.h
-> @@ -171,6 +171,7 @@ static inline void shmem_uncharge(struct inode *inode, long pages)
->   #endif
->   extern unsigned long shmem_partial_swap_usage(struct address_space *mapping,
->   						pgoff_t start, pgoff_t end);
-> +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index);
->   
->   /* Flag allocation requirements to shmem_get_folio */
->   enum sgp_type {
-> diff --git a/mm/mincore.c b/mm/mincore.c
-> index 0fe50f8a7e62..1e4e8ab3bc57 100644
-> --- a/mm/mincore.c
-> +++ b/mm/mincore.c
-> @@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
->   		return 0;
->   
->   	if (xa_is_value(folio)) {
-> +		softleaf_t entry;
-> +
->   		if (!shmem_mapping(mapping))
->   			return 0;
-> -		return mincore_swap(radix_to_swp_entry(folio), true);
-> +		entry = shmem_swap_entry(mapping, index);
-> +		return mincore_swap(entry, true);
->   	}
->   	present = folio_test_uptodate(folio);
->   	folio_put(folio);
-> diff --git a/mm/shmem.c b/mm/shmem.c
-> index a5713109c843..783e4ac07471 100644
-> --- a/mm/shmem.c
-> +++ b/mm/shmem.c
-> @@ -1238,6 +1238,66 @@ static bool shmem_free_swap(struct address_space *mapping,
->   	return nr_pages;
->   }
->   
-> +/*
-> + * A large swap entry is that of the first page in its range, so if index points
-> + * to the middle of it, offset it to get the sub entry.
-> + */
-> +static softleaf_t shmem_swap_sub_entry(softleaf_t swap, pgoff_t index,
-> +		int order)
-> +{
-> +	pgoff_t offset;
-> +
-> +	if (!order)
-> +		return swap;
-> +
-> +	offset = index - round_down(index, 1 << order);
-> +	return swp_entry(swp_type(swap), swp_offset(swap) + offset);
-> +}
+diff --git a/fs/fuse/readdir.c b/fs/fuse/readdir.c
+index c936aff4d8eab..902f8fd97e8f3 100644
+--- a/fs/fuse/readdir.c
++++ b/fs/fuse/readdir.c
+@@ -56,7 +56,7 @@ static void fuse_add_dirent_to_cache(struct file *file,
+ 	}
+ 	version = fi->rdc.version;
+ 	size = fi->rdc.size;
+-	offset = size & ~PAGE_MASK;
++	offset = offset_in_page(size);
+ 	index = size >> PAGE_SHIFT;
+ 	/* Dirent doesn't fit in current page?  Jump to next page. */
+ 	if (offset + reclen > PAGE_SIZE) {
+@@ -405,7 +405,7 @@ static enum fuse_parse_result fuse_parse_cache(struct fuse_file *ff,
+ 					       void *addr, unsigned int size,
+ 					       struct dir_context *ctx)
+ {
+-	unsigned int offset = ff->readdir.cache_off & ~PAGE_MASK;
++	unsigned int offset = offset_in_page(ff->readdir.cache_off);
+ 	enum fuse_parse_result res = FOUND_NONE;
+ 
+ 	WARN_ON(offset >= size);
+@@ -531,13 +531,13 @@ static int fuse_readdir_cached(struct file *file, struct dir_context *ctx)
+ 	index = ff->readdir.cache_off >> PAGE_SHIFT;
+ 
+ 	if (index == (fi->rdc.size >> PAGE_SHIFT))
+-		size = fi->rdc.size & ~PAGE_MASK;
++		size = offset_in_page(fi->rdc.size);
+ 	else
+ 		size = PAGE_SIZE;
+ 	spin_unlock(&fi->rdc.lock);
+ 
+ 	/* EOF? */
+-	if ((ff->readdir.cache_off & ~PAGE_MASK) == size)
++	if (offset_in_page(ff->readdir.cache_off) == size)
+ 		return 0;
+ 
+ 	page = find_get_page_flags(file->f_mapping, index,
+-- 
+2.53.0
 
-Thanks. I like this. :)
