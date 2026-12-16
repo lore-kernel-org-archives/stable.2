@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419918;
-	b=sdm19Yz2E47RA+e7ia2hR+kjZm/okD3NshvoYumX1QxxuEGWPg8dI+gqv41lfTDmZTkp
-	 c88vIO/jnE+zMl/Z8My+B7sKYMkI1eW8Ng1oj5sjvNfn9wFOmz3Ut4IzZkXXIGyltwcbU
-	 7QHKB7ucKCUIkPnJoGpYdv2MELiX5Gz1YEMFsFAu+Dn9h6gmXyJqm0uiLd9loBm97IhY1
-	 H4lCYy269Ze2uLVxZVkgE86f0d0EnSgDX+WFT1o1/NB8dsRX7Eyaq7fP6d89VYGBzRihx
-	 /uXOVoQyhaw+5C4AyAmr06yT7QWrL/OWrQVOHWnUQdhipngxN2XbdWVGqH5TeGgr7Vw==
+	t=1797419921;
+	b=CMWnV5iQfOOR5Lm0AAL3c0TGNgO/Krvp3JHQKdF3Cv7ELaXSTfJfCUO05yFBB41x8ijZ
+	 kYklenO/1Ur0uDWAeMsExGQthDHvj5kdheo9Zo/TWkcj3upmPjEq0QCiy7IFu7awqCd5w
+	 dF+hikSgCQcQGmbTWOsuijXLDrELupJEzxlXEvkOQ9UKzuF9fyQrFAWVEBVjWZfTmyRt2
+	 fxjHRrUc5DfZO1+kBcHt1wfeSk8Fl9xHznk8LIDP8kI+MIkBqBPsTefFMYUKxgxq5+c8S
+	 PANoxzCqXiiOFj1G/PthOrY13gdAoJeFPHWPOR0MSMLHfnK0bfxM8N73k1GKFxyG0Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419921;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=l4+3cJusPKtedwH61bsYafvta014NpO9uO35g+WitFo=;
-	b=n9JkMRZ1XAbnlvlkJt+Lmz3iVvTwqfgj3Up17M4iQzdNrmH0ywhnE/8uMD8jeXtxbwUz
-	 W4cKqQIlweR/spmQhT9TpZO2naJdW+ssw4ftSx4IscpNoI/TwO+uG6oOh5gti6szv75Ds
-	 A3578ST4nwsMHS9km0mAg8fptOfiexkrb2I9CxXIMXiHeHq5E0oHxczTGhfwIi7G1AS+k
-	 4CM93rOpl6o9SHEYcM5dMZCoupppkCQYyuyUhE9SuIBTlmObsC5qnRt++KpCy/UIzyrt7
-	 bXBL+A8ovGGYLjZv8GRBEED+YvsVNZu9gfp3wTcgZvTTcla3lELcRO+K7iSH9pAhjjQ==
+	bh=tyjYx41tcFQMlnW7M0J8eULNpuMo5IJic4RnCipV6yc=;
+	b=onFxNOt4mStyL3L2cDK6OkoStany9WXK0UP2LdK0/4IsQVlIT78HeTUfYw1qjaWDbYdF
+	 Tyj9U1QYOsp2S2FQTJrklqUDbyqVSwGaDnGILOvD/WWhYKsrGeM+TMrzMcO8Z/0yzzJLI
+	 MkkQkj8o8lFYc7ygWu2YM5QVncmtcxVM59BbK/IjE81obbpv9pyS0WIp4dc7w3B01XGw5
+	 rveIFUmuNWg4xSaEGQNz3BMOtbiaTZj/THu05pMqQEke9PwDmAfT5HbMZgpDqJecMzq+c
+	 mywhEId9cpn3/Mx6PpdBO27XlUvtTcKtZ+6VYyB+zRCO1zEqgiYA7QyyPXAFYbB9Pxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KEuNZCob;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f08YbKNc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC85606A31F
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:18:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5CE4606A31F
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:18:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KEuNZCob
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94F751F00936;
-	Wed, 16 Dec 2026 11:18:37 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f08YbKNc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB2681F00936;
+	Wed, 16 Dec 2026 11:18:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797419918;
-	bh=l4+3cJusPKtedwH61bsYafvta014NpO9uO35g+WitFo=;
+	s=korg; t=1797419921;
+	bh=tyjYx41tcFQMlnW7M0J8eULNpuMo5IJic4RnCipV6yc=;
 	h=Subject:To:Cc:From:Date;
-	b=KEuNZCobALXZioQR43OvCBXHh5R5d9lgCyQkDWRC9BXTVji0NPbwVrhHzxgmEUYhx
-	 astVyZGqeumMJv6LyQIMCQwOId6ciq9i7V9Wl+4Yfu95Lav5lazAK6LNzcFgPsV/Lf
-	 r8AB7TtOQeHDlAXOx54XrGBLdE9HDSZUT5MWP7+g=
-Subject: FAILED: patch "[PATCH] nvme-fcloop: initialize port structures before publishing" failed to apply to 6.12-stable tree
+	b=f08YbKNc1NMGo3rOx7EahnIpb8cG/AJmqe0GU6HgbBGb0/Mo40yxwwetSORfu/rEp
+	 y0EAjCXc3H/dYyExoVLI+E0rdlBEsFXlm5APoT1pGimw+6GR6xziKccn+NZTf1PhiQ
+	 K+9k23RXCu3o4TUMklAaLS2u0qut3UOC4BXzbZd4=
+Subject: FAILED: patch "[PATCH] nvme-fcloop: initialize port structures before publishing" failed to apply to 6.1-stable tree
 To: kanie@linux.alibaba.com,hch@lst.de,kbusch@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:40:39 +0100
-Message-ID: <2026121639-uptown-copied-2639@gregkh>
+Date: Wed, 16 Dec 2026 10:40:40 +0100
+Message-ID: <2026121640-steep-phobia-7b02@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x d2590da0412eef1b0d625651303bfbc117d06a3c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121639-uptown-copied-2639@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121640-steep-phobia-7b02@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
