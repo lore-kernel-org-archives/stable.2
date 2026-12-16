@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420550;
-	b=1k3CRR8OVUkQn1Oq+rEc8QrecW4I1uMkuIv2YPI9wuxnFRKPbk20JAxBCbvYHdap+/xw
-	 zU3n6dKapqNJSUpTYJ0Dj3iDQU0TPNf2ebtUwAhv/X0+GjEQcWx980+VXsgWB0w++fF4K
-	 ijXJhoVQ8If4hFVkKl+QhUPC+YnHPhxVCIFbLEQfneBsWQS/vzJx1nGOUw8CT9y7/Z32h
-	 Zpd8KBwAMaHBffwhqZKQJ6E9eFXB3Jc9JkwzCidpcivEqnMYlIlBlsoMpz8JSZjmjnLcq
-	 wv6WrlaEM1Ugxu8QAZKY43DGg7EpKXTpT5PWqWXx9SDESKqlc35oY3YMwMfUaKnCmNQ==
+	t=1797420553;
+	b=Mg12kmM4aAPrMk2dpp9YEr4C2n+qS5YSJ6QzVG1sSzUjUYgkENM2/4Qiiw6j65iwNNXI
+	 da5CvKddkGxf6m8P1TIrMOCKQkUPxVrABhT3Va+K4VSpCI2tvtPCQrJebFSjgctNVIAQG
+	 5dDzc3JNPttnfOjfDW86NMoLLA/EfnyRF1xrD0x3eVnJ83SfDDRr9setfVonGCENThFGA
+	 1X6CLx8pJO0FIpWpbGEmontQRZcReAA9bqktNjnn+IhiqiUpggp2PQtiKztFUUwb0l8hi
+	 6D1Z9eFZX8UYCrrdvQLEGg+FmiYtUhe4uPujWCaYkUvH24BltzDhK8jn1sqys370xEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420553;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YzMTgOUJF1Rkko9z0E958VNMdqswcsuT3VFLBvHu2e0=;
-	b=dBD7fKwVrDWulf/QRc0zZlKXKMNNvOYT2H4TPaO6Z5mI/qCzi6zcZGW0R1Cm1VowUPhx
-	 5z54ooidOXEwWfd6jtZs8CwHcXzGImmdMB++9xoGXd8li9Kq2WmZYpleLtWCuI5/PmgKs
-	 FhJn0RQKTPCiRZ75Q/7FjFtPaHmdAZ8EEDJeWzMTL49EN8BKqwrHqV2m5x+lh12QtvB+a
-	 NgHx+sDNolsYvxXeknampqwxZmaBNFpQMH6g1vWFoei+a/ORDj5GK0zshGeyhy8SZjtIo
-	 9b9kO3MCgU4jqcktm51efsW1n7pKNX+JOJhR1V3CH5ubIFSmw1Zt5U8DQNrPQoeX4FQ==
+	bh=I7gsGEzu0wWS4NejhQTD1HTQeXFwJS/KaOsJ/vQiyHk=;
+	b=NTlGNYe4QN5mGVRy2gU8Hlul46nEwVVwCSP97h+4D0N4rorVp4Vi+30OLq5b9LPdT4WK
+	 I/WJRUKeVL946Oi2InN/fhGI6EdyeJOvZ/v/f2cSg5hsK+ormDUmRHJAMIuT7Gfe6JRHZ
+	 ygWtXlicDUI6Tx9Tqi1vAvbhj5UORJ4iMjcpqNvmwUhEW/IuewazcOSHjF7XTl1WjWTcE
+	 WOeVN+fARSQMX5JwAyb8JV0dXhCM2IaW0BJcPCVrQZwDy9g4NOp/5eIBJF5jjEpfXx82U
+	 f6Uvp2enYNCzBmwZL1xN8OrV0hQB1IDuFbGaNg03nYtUmoduv1ABdfMy4WZxOT+33OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tYftNlZL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mQmsS3XT;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CBED606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:29:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05236606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:29:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=tYftNlZL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 891F01F00936;
-	Wed, 16 Dec 2026 11:29:09 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mQmsS3XT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 583121F00936;
+	Wed, 16 Dec 2026 11:29:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420550;
-	bh=YzMTgOUJF1Rkko9z0E958VNMdqswcsuT3VFLBvHu2e0=;
+	s=korg; t=1797420552;
+	bh=I7gsGEzu0wWS4NejhQTD1HTQeXFwJS/KaOsJ/vQiyHk=;
 	h=Subject:To:Cc:From:Date;
-	b=tYftNlZLqMbgKaOzD2RocPyTN/vEwxovg5GrwmGNbDzGR8JHn2OIl0HE17gNk3+8/
-	 TgNv3ILM8bdqDnq0/+8R3xhNV9Fe6P3te6KK9kz59Bt6Z91vPzYyzaLplXVMZLIPE3
-	 ZaKg/uPnZn/es29MmHu3wUjnVxAtIJsv+LfV+SUE=
-Subject: FAILED: patch "[PATCH] virtiofs: fix lost wakeup on a full virtqueue" failed to apply to 6.18-stable tree
+	b=mQmsS3XTfjPqqdFgaXTzV4R9RAjoNWjx3TEttzIsJoA1T4AaARwfm/SJdkXSxaAEt
+	 sqJYEDTi2vAg3VClpBt6n+Svwq2lXEP8Tym1YzJS4YvE58G3wGaDaPqZAeRc9zDX+m
+	 6vzLJyG1c/ql4APJCakX03DY9ukAQsKGG+ngkBZw=
+Subject: FAILED: patch "[PATCH] virtiofs: fix lost wakeup on a full virtqueue" failed to apply to 6.12-stable tree
 To: q.h.hack.winter@gmail.com,mszeredi@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:46:19 +0100
-Message-ID: <2026121619-geranium-blooming-12c9@gregkh>
+Date: Wed, 16 Dec 2026 10:46:20 +0100
+Message-ID: <2026121620-capably-appeasing-5c73@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x fc4ad17583311d0d2ff2941790724813a83e75c6
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121619-geranium-blooming-12c9@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121620-capably-appeasing-5c73@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
