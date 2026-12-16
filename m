@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443668;
-	b=Gq+S3DQ4jtQUKlvx4Cicrainw2ZxPHJJiXoLqMCr6hUdUohyj76ndLXzxXqSnhlnnqsj
-	 EknEAYy17sVt7dFeXHK9wfrZzpp4xFAcK+qbI/qTrWEkpcM4mcAlFF694Xwj2KWIcSTAs
-	 PV1Cr+UzAtu0tNphc8TXBOJJwXOpUT+nytEpwBoQpXRm4fGN/QESntZaTvuZ/OxdqKw63
-	 mC1U9onqvX6Jeep0XbJ7mB7bzTyEAt8IO5mb8yzu01tuRIu107ZVKeqWut03vbvpBawTC
-	 WtVjeAg5sJ1quiN7Rss6z9wHCgDfn9lzBh/Is0LYhHxaL23/YH8vmnRER4q3JleI84g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443668;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jkDK1TMe6Cmp8BmlEdA2EXsCkiqFnFOVmZrEC+I8YRg=;
-	b=1j6t17ScwOauoX0Dm4LWfGuBd5TOI4HVd4wpz6M80VsIoxW63ongJfdNNNuwQMVMEXoN
-	 +moxdFxzsmaFIEwfjmxobbqP0dFlh8xfqGbOQTxW3sbupWETrt63HU1LgQqOfwiZPz1Gu
-	 +3r9d/Z41X7eRqe6xZaVz/DfQA7X4ek4PRrdz8h3+s34avAPcJYKKZjbQKGGPjIfjUrK3
-	 c5Tpx9Jb3E4eh8592hayupRn9hdF3lA4cz3ib+V95WBTPl00R2MH5bv3rasw+uVxXOO6Q
-	 Sd+esCl5IadyDICzjryWoLdxa9TrqIJptODLqbkCK44n3uKvvN8l0SKmx6xlOqhY7Hg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CmuR12iP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797443666;
+	b=eobjp7gIq9M0jocXmwlIq7nqsFTyq9zTdqPXGP08fjRRYopdsQkF8mW8O0qFLQS7TWO3
+	 ZJC2eteSuoR8zaxfWxLw51QeDEtT0AEA61nciWTx6FVbKDDqSWAWJQ3gcONHMORZFzbmF
+	 qYujRtSa6QXpAMLZBMHumLWYB4mkf4qeLZNz03Wwh+/TUqfr5ul0+RF3ASSGpUvwzdwCs
+	 eF7XUCkOICKcjZofv1Jz/79D/jnuFTj9kN8m9f7BWG/XSxwItjZ11VkIe8Wh2ZOs4M4CH
+	 WoQu3qwUu0afhoN1HAd3nw+pwTH8yEWc5XJESOSA3OZoVdUz6uFK6fB/xYt/q7e1n7g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443666;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=NqYkxvsVV5oLA79+FNUPCTLya083iNTUVXaPZRtF/II=;
+	b=emnvEB8o8KEQkqOuEIXO8+7A//SiNwJhbjZZ6z/hrCaKqCxPZvpeARhPyz+Igkxx37F0
+	 9w1fB0a22A4MKaXqUj8yhyHRDiBNVsv9DJg0VcNFZFfe2sYGmMbHj+Q8ab09FqJq+c/Sp
+	 Dwv0xw16kUuz2YnUXEtfPUe1Cd/Vg5csH4GJplPoUiKPDpLUF3MXiSE7pRTiXcdk/72pZ
+	 zYmKnSn5japxaltgJKe+2w+Ssqm9YwkSPwvu74iU9vtOoo9pqi1znZGPuLtDVT1r2CU8F
+	 punHMb8T4RQQpwlWKwiC9+BzAyAXH74KzP5Z4IHdaF/tX8f1pU1IeNYFnv7990eE+6A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PABENhSz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A44EA606A338;
-	Wed, 16 Dec 2026 17:54:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B411F606A31D;
+	Wed, 16 Dec 2026 17:54:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B411F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CmuR12iP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 068FA1F00936;
-	Wed, 16 Dec 2026 17:54:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443668;
-	bh=jkDK1TMe6Cmp8BmlEdA2EXsCkiqFnFOVmZrEC+I8YRg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CmuR12iPK61U10xMrQbaj/7bW9PL0IEAvOI8mD06xrsOSyLhQslcA+DphBaBerbvB
-	 E5xQlSafpq70DCZ2XXjRYVRN8heU5vUSZaXnD9aigWmTZ+X1Yt4MdOeXSxRqx6g2lO
-	 DJw3kbWIyEH9eZ8lBiECFlsGmRM+sgE9uSLevnfM=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	stable@kernel.org,
-	Weihong Guan <weihong.guan@gmail.com>,
-	Oliver Neukum <oneukum@suse.com>
-Subject: [PATCH 6.6 468/631] USB: cdc-acm: Add MISSING_CAP_BRK quirk for the CH347F
-Date: Wed, 16 Dec 2026 15:50:44 +0100
-Message-ID: <20261216145306.494004379@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
-References: <20261216145253.832805489@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PABENhSz
+ARC-Seal: i=1; a=rsa-sha256; t=1797443653; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=GuT+Xe940zmBZLKM+Chz/pWjaxYnuyu0qGGehusLBUZ6jxgqzmEd+52efBdoT2vapqYAuA7LQ4gzToMcIdrzS882bF1jR11B0xgk6mzhO+t9NXLuL+phPuGTd0ko7CePf1GSV5q7iUPLWDAxkD2yEhDV4iv9U5yqhhMc0JCzULA=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797443653; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=NqYkxvsVV5oLA79+FNUPCTLya083iNTUVXaPZRtF/II=; 
+	b=E9YUa5oViUrdl2RwdTBhU7bWIVHv/4CYY6DreyFrR1jB9zqtdD57Cd1EsoSxU/B+lzQz+VoblO10CLkmVMhs8G66IYE6VXdLSMXdybeRJ3IAqfat9iikkw9BcGSLoXVpG8PTu6mWQnmybHgu9BuirlGul15XRIMdrx65056hInE=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=PABENhSzW/Ow1nWE3Q9OHbSY5+T6PekcBB7irxfD2SzRdPXTuWhbLaoNTh3n+6T1hTFEVRMhCGUeUHzqdctGvbc9WPtnzPM8vZ8Y9N56qInfPdMMXD0ban+DMRWz75yq4b7PGsU5yu0wDNu2Qind+yNM9AgyfWoDUetuKgdzhIPiNSqPc8jOJlcYc8cCJQRJ45Cf6q47bvQ1qszgdTUH79q9mki2c+KjlWhu3CJ+HtJ2e1UOqGbsIykv/v949FhV1bX0lFX/kKiY+qW/Fd/KTTbKXHwznHRVCaoRH7W3yD4naidbhSEN5CJ5wimVZQ8Z3CrsuYgddqaRgXFbwhttdg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=NqYkxvsVV5oLA79+FNUPCTLya083iNTUVXaPZRtF/II=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797443652038224.4805206623871;
+	Wed, 16 Dec 2026 09:54:12 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Subject: [PATCH v2 0/6] platform/x86: ideapad-laptop: Report battery
+ temperature and manufacture date
+Date: Thu, 17 Dec 2026 01:53:40 +0800
+Message-Id: <20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,60 +61,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22PQQ7CIBREr2JYiwGUal15D9PFB34txhYE2tg0v
+ bu0denyJTPzMhOJGCxGct1NJOBgo3VdBrHfEd1A90BqTWZS1kZBKS8ZETwYqiAlDCNN2HrKQIo
+ TniVozUmu+oC1/ayz92rj2Ksn6rRsLYnGxuTCuHoHvuSIYKLggh//KwZOGYW6EKXhKJmCmw8uu
+ a4F+zpo15Jq3kQB332+kX72ef4CFNmQ2OQAAAA=
+X-Change-ID: 9fdba958-ideapad-battery-temp-0a524e75acc1
+To: Ike Panhc <ikepanhc@gmail.com>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Sourajyoti Basak <wiz28@protonmail.com>, 
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Rong Zhang <i@rong.moe>, stable@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.17-dev-a1972
+X-ZohoMailClient: External
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+The GSBI ACPI method on some IdeaPads reports battery details which the
+ACPI battery driver does not show. This series exposes the temperature
+and the manufacture date through a power supply extension.
 
-------------------
+The leading patches build the battery power supply extension per battery
+from pre-defined feature descriptors and merge property lists only for
+supported features.
 
-From: Weihong Guan <weihong.guan@gmail.com>
+With them, call GSBI with the battery number parsed from the ACPI
+battery object name "BATx" to probe and expose temperature and
+manufacture date per battery.
 
-commit 5bd1507e726887d82629fb7653c63d61bf7405a6 upstream.
-
-The WCH CH347F (1a86:55de) presents its two UARTs as CDC ACM
-interfaces whose descriptors advertise only line coding
-(bmCapabilities 0x02), yet it carries out SEND_BREAK: on (0xffff)
-then off (0) drives a BREAK on the UART. Since 66aad7d8d3ec ("usb:
-cdc-acm: return correct error code on unsupported break"), cdc-acm
-refuses TIOCSBRK on such a device with -EOPNOTSUPP, so
-tcsendbreak() fails.
-
-The CH343 had the same trouble and got MISSING_CAP_BRK in
-14ae24cba291 ("usb: cdc-acm: Restore CAP_BRK functionnality to
-CH343"). Give the CH347F the same quirk. Match its control
-interfaces by class: its interface 4 is vendor-specific (SPI, I2C,
-JTAG), and a plain USB_DEVICE() entry has cdc-acm probe it and fail.
-
-Tested on a CH347F EVT board, each UART wired to a CH583 whose
-serial bootloader is entered by a BREAK: without the quirk
-tcsendbreak() fails with -EOPNOTSUPP on both ttyACMs; with it the
-BREAK reaches the CH583 every time on either UART, and the
-bootloader's test suite passes on each, 61 of 61.
-
-Fixes: 66aad7d8d3ec ("usb: cdc-acm: return correct error code on unsupported break")
-Cc: stable@kernel.org
-Assisted-by: Claude:claude-opus-5.5
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
-Acked-by: Oliver Neukum <oneukum@suse.com>
-Link: https://patch.msgid.link/20261130044249.178335-1-weihong.guan@gmail.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
+Signed-off-by: Rong Zhang <i@rong.moe>
 ---
- drivers/usb/class/cdc-acm.c |    3 +++
- 1 file changed, 3 insertions(+)
+Changes in v2:
+- Take over the patch.
+- Add new patches to build per-battery power supply extensions
+  dynamically from feature descriptors and track registered extensions
+  per battery.
+- Parse battery indexes and pass them to GSBI.
+- Probe GSBI per battery, instead of only extending BAT0.
+- Reject zero GSBI words as stubbed.
+- Probe and expose GSBI temperature and manufacture date independently.
+- Validate dates with rtc_valid_tm() instead of open-coded checks.
+- Reject years before 2016.
+- Link to v1: https://patch.msgid.link/20261213-ideapad-battery-temp-v1-0-af629d1e50ba@protonmail.com
 
---- a/drivers/usb/class/cdc-acm.c
-+++ b/drivers/usb/class/cdc-acm.c
-@@ -2080,6 +2080,9 @@ static const struct usb_device_id acm_id
- 
- 	/* CH343 supports CAP_BRK, but doesn't advertise it */
- 	{ USB_DEVICE(0x1a86, 0x55d3), .driver_info = MISSING_CAP_BRK, },
-+	/* CH347F likewise; not its vendor interface */
-+	{ USB_DEVICE_INTERFACE_CLASS(0x1a86, 0x55de, USB_CLASS_COMM),
-+	  .driver_info = MISSING_CAP_BRK, },
- 
- 	/*
- 	 * Lenovo Yoga Book 9 14IAH10 (83KJ) — INGENIC 17EF:6161 touchscreen
+---
+Rong Zhang (4):
+      platform/x86: ideapad-laptop: Register battery hook after checking features
+      platform/x86: ideapad-laptop: Initialize ACPI method arguments during declaration
+      platform/x86: ideapad-laptop: Use switch statements for battery extension properties
+      platform/x86: ideapad-laptop: Allow choosing battery extension properties
 
+Sourajyoti Basak (2):
+      platform/x86: ideapad-laptop: Report battery temperature
+      platform/x86: ideapad-laptop: Report battery manufacture date
+
+ drivers/platform/x86/lenovo/ideapad-laptop.c | 393 ++++++++++++++++++++++-----
+ 1 file changed, 331 insertions(+), 62 deletions(-)
+---
+base-commit: e3a6a03b2eae1417a60aaf995e16191c47390ac5
+change-id: 9fdba958-ideapad-battery-temp-0a524e75acc1
+
+Thanks,
+Rong
 
