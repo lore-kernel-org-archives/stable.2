@@ -1,85 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797403519;
-	b=gUg96kZPup4tgglDty0g/5IW5uaVpD/kzTu9Z+IFBDY2Z9L91euzakRM+6Dy/emu0cdG
-	 xo1y6i7zvOzahxjhLYQyp1ZsgsUU69o5jCduLrBze5XlXXYN5IxZXLCIastnrA6oUMlQC
-	 S+6BA+BERTZOAWVAIBi8LHS491FPcNnnrl7KwNgP6bUBFEtxUibZxcqAvZVfHr7iBIXCm
-	 S3xZkQqv32A/9agZWxz8CD6IZHcoL/54ahO7QZvlw/VzyJRVbEZFkPTfTlh+Rzc4aIc/b
-	 OmYzxmTjsqmUCbafGr9heV39XuAZXdp+CjG3wFJaeqcdpd+yRIaDhUwOBJsFrNJhgGQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403519;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=bP8uVFL6MmXYIJ6GWAmvH/+yEiO7UznhYRUojIy0iZQ=;
-	b=xoY8q167mR8A2wW2DVpWXWZfkh2ldWLCqzqI1yMQa0podfCYT0qGRJaBSxjsYDIURbqm
-	 Y1WYNpHQ61gA835p+Oc9BDpngFaGh4nI2MLLuModE2tC+X956/H3Lj3jIgpEAsuH1CKPQ
-	 oogqLjb2K5OGnB0fiyCjIvN1DOKmUlQUo07eo6NpbqTItVr3YnjDzM/aBe6FFDORh/tgi
-	 hDltohMnKAWRY4HdMWO+ImGi39cFB+lJskKzYGZuUBgv+m79+B7CJxmkBZMczxpaWZXsD
-	 1dcDWmNXMjs1xwbclaxVqpaZLotvTR4LfKJ+7zVGroQf5HA4KCq4imnIbWNaarBsrmg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f99PLHba;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C9E3606A326;
-	Wed, 16 Dec 2026 06:45:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f99PLHba
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797403519;
-	b=XtO2x4IBLBLXelzAICgmhJJB2tRVSIowEFj3ZAszGqTrfs60AG7rvx2LHb6eJS35XotD
-	 N4QY6Da6NdUWB3BheV739/Q8x3T3J6w8o/pidqmAbenrK8pOS8kWlFiuxEpRXWyMxcAtM
-	 fuQHU93Y7EtgMIv9pRVQVJA++IX1BNmHfA59rKvBaVseQEHEGUA0/0xMgLWLG2O00bqTf
-	 JXUeXVTybSRrzdkKKCDF5OgRfYedYOZAfQI3s5AVngaqCJXgEqBacbV0B2K5JApPeSZ+o
-	 Gf81tAYl8ywEtdsWwGaCDONvqLttc+2WTLN5xGOSrcJf7RsblWyT0z3E5Xlp8RVqceg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797403519;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=bP8uVFL6MmXYIJ6GWAmvH/+yEiO7UznhYRUojIy0iZQ=;
-	b=Rl3AJ6xsHZYRmJgRCxsPoLy65wGZc05C8QwAN2ya2x+P6GhbKDquhHOBOa6kErfibuPQ
-	 3hqlhW+hjQ1onl2LVyReKAoergP9CVqxteL3av6rOxxnubN1ReV11+sELFXahsNgAiuoB
-	 VuWc1UYYyb1RO0y0A72E6m+q3JzWTJFAglDUvb4LSWDbSNJgA++6y+lnJr4SlippBa0CM
-	 uqE8dTBwsNjTZM0JEhURuLhY52glzkJ1ZeOJfolzaBfNp2AMLkbPPB/4s+PAyFWzcI3lq
-	 WHQ5/wv0rfJ7+nt+hQ6eUSXZA6PR25dYZbZjC5DUdMnB2aDQoH1krqmTBzrgSqz7UAg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797403635;
+	b=XKfcPvwnn1ZXPwEDzVsKozpqY0/yMEQg821aPtNsaHbNoC/Z7PFAVzUAieI0GG3h2ka8
+	 55qd+3vJIGpkP+o9SsdY0q2W45jsLY0+DmHp9ht9kmDCQunuus31B59sP1sIGaXrBcfcg
+	 dVUv/ss0ACled8TgDDvfGow68RmmYasWoPoO23RSw2qGrYg7vmYn5yB0GacNMLiW1p50P
+	 xt6mzGqhg9U8e4Q6iNkeTUl0ZqSh9prFKDNmCUogg4cFI284u2nUDIZ3Y0l5jcqaSAoj8
+	 Pyo/aUzxan0CSlnVTd8B335PzS4p3wzFnmGGEJHLhB9ycjvPLyLcTuhCWUm/AkSnhzQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403635;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=KL+X9Gn37z+u42bSqHf5IXuu1vOfXorwAQEFAPGVOJo=;
+	b=FZGcBmu96PohkqoE4Eciap/6CS5Iv2oh4n1CbT3CzzHtD+b6wYmVh2EMkQ9mnNe0L9Ie
+	 bSBBOgjsRiAtGEHNeT6ViOMZs2dG6TKM58F0S0zKL2icdybTZsutS7cTbaaDnLsdjW5iG
+	 MWBQwZo/ncn584rpmOxgqT3r8ufcoShzJlfJm4tirvQrCxsuC7JJ1y/GyWpDFkrG0Y1ow
+	 uZtSyCKDHOUhkdHDKN7ImCzZ5xili3G3V9IXTyX3ApJLzz3qGo6tUV1ntYE6JODJvWU4c
+	 3bRsgrrCW2xkOcuR0bIRGlH3yrMO6EIfiXxZFtnIsVA5QjNyewD5aWYX70JQT92rI9Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 414C81F01567;
-	Wed, 16 Dec 2026 06:45:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797403519;
-	bh=bP8uVFL6MmXYIJ6GWAmvH/+yEiO7UznhYRUojIy0iZQ=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=f99PLHbalg50iiZIc11rp1+3HFpoHq3pbjNshmodaRPa43oN6Z24DsjIamCoRXWkL
-	 4kZbn7+23lHAuOybmWtuURIy5nlSAlSgNkNPhqY4Q+7oRkCNv8p5vzosUMGmp1v47N
-	 Te/mUXRJnitc993ZGWCplOThLXsjENvWFEe1iZ1GK+Bmnnu+7hrLTjrdmQxCi/J4J1
-	 S2Ps2HoDycC+CUDz0yzKQcFDCODPz/BJz7eASqjF0iPWPV6pIyROIzzFJ+f7YjxCAt
-	 FfCw1/lKl/aVWdneDtXgJhBqYS07B7t+OdEDy2hCjgFawNf0KXDJvrMNMQbZP6mARy
-	 jXR3ZjRZPOneg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9584A5452D;
-	Wed, 16 Dec 2026 06:45:17 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: Douglas Gilbert <dgilbert@interlog.com>, linux-scsi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] scsi: scsi_debug: Fix UAF in target fail_reset debugfs
-Date: Wed, 16 Dec 2026 14:45:15 +0800
-Message-ID: <20261216064515.380-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89EEA606A31D;
+	Wed, 16 Dec 2026 06:47:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89EEA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 7ea6f48cf91c11f19a56ed5b684f684d-20261216
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:1358910a-a00e-492f-b127-93073485c253,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-25
+X-CID-META: VersionHash:7db8b62,CLOUDID:7aeee04fb6705798170062f738fa2785,BulkI
+	D:nil,BulkQuantity:0,SF:102|136|850|865|898,TC:nil,Content:0|15|50|99,EDM:
+	-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,O
+	SA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 7ea6f48cf91c11f19a56ed5b684f684d-20261216
+X-User: yanglinlin@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <yanglinlin@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 832216796; Wed, 16 Dec 2026 14:47:00 +0800
+From: Linlin Yang <yanglinlin@kylinos.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
+	Prahlad Valluru <vvalluru@qti.qualcomm.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Linlin Yang <yanglinlin@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/bridge: lontium-lt8713sx: fix firmware update error handling
+Date: Wed, 16 Dec 2026 14:46:45 +0800
+Message-Id: <20261216064645.412657-1-yanglinlin@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,131 +81,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797403515; l=4300;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=i4G2vMh5E2AFozzBcIm/46a/6OkuoglKwN76nCoTG0g=;
- b=n06Fr3UtIcJkVZ+dIztKx73VCmZ/B+UP5jwmYdn6p2s+ReaGROzcOeXs+EAl7fBkaLNdGpm9E
- HGieguPloB3AMBgD+fYvrOhjTBWgr3pr4wXSyLrvRrfVO/PdrbVKGxi
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+The size of the firmware file is only checked against the 256K upper
+limit. A file smaller than 64K wraps fw->size - SZ_64K around in the
+second memcpy() of lt8713sx_prepare_firmware_data(), which copies a
+huge amount of data and crashes the kernel. The first memcpy() also
+reads out of bounds.
 
-sdebug_target_alloc() creates the per-target debugfs file "fail_reset"
-with starget stored in inode->i_private, and both
-sdebug_target_reset_fail_show() and sdebug_target_reset_fail_write()
-dereference starget->hostdata to locate targetip.
+The error paths of lt8713sx_prepare_firmware_data() release the
+firmware without clearing lt8713sx->fw, so the error path of
+lt8713sx_firmware_update() calls release_firmware() on the dangling
+pointer, a use-after-free.
 
-When a SCSI target is torn down, scsi_target_destroy() calls
-sdebug_target_destroy() under shost->host_lock.  Because debugfs_remove()
-may sleep, sdebug_target_destroy() schedules sdebug_tartget_cleanup_async()
-on sdebug_async_domain and returns immediately.  scsi_target_destroy() then
-releases host_lock and calls put_device(&starget->dev), freeing starget in
-scsi_target_dev_release() before sdebug_tartget_cleanup_async() removes the
-debugfs entry.
+Reject firmware files smaller than 64K and clear lt8713sx->fw when
+releasing it on the error path.
 
-Concurrent reads or writes on
-/sys/kernel/debug/scsi_debug/target*/fail_reset in that window pass
-debugfs_file_get() and dereference the freed starget:
-
-  BUG: KASAN: slab-use-after-free in sdebug_target_reset_fail_write+0xb1/0xd0
-  Read of size 8 at addr ffff88800f073508 by task scsi_debug_uaf_/95
-   sdebug_target_reset_fail_write+0xb1/0xd0
-   full_proxy_write+0x107/0x170
-   vfs_write+0x212/0x1040
-  Allocated by task 94:
-   scsi_alloc_target+0x110/0xa40
-  Freed by task 94:
-   scsi_target_dev_release+0x31/0x50
-   scsi_forget_host+0x3d/0x170
-   scsi_remove_host+0xcc/0x2a0
-
-Pass targetip directly as inode->i_private instead of starget, and use
-READ_ONCE()/WRITE_ONCE() for targetip->reset_fail.  Because
-sdebug_tartget_cleanup_async() removes targetip->debugfs_entry via
-debugfs_remove() before kfree(targetip), debugfs waits for all active
-fail_reset readers and writers to finish before targetip is freed, and
-the debugfs handlers no longer dereference starget.
-
-Fixes: f084fe52c640 ("scsi: scsi_debug: Add debugfs interface to fail target reset")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
+Fixes: 4037c6adc1f9 ("drm/bridge: add support for lontium lt8713sx bridge driver")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Linlin Yang <yanglinlin@kylinos.cn>
 ---
- drivers/scsi/scsi_debug.c | 30 +++++++++++++-----------------
- 1 file changed, 13 insertions(+), 17 deletions(-)
+ drivers/gpu/drm/bridge/lontium-lt8713sx.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-index c5c4312..1a65cee 100644
---- a/drivers/scsi/scsi_debug.c
-+++ b/drivers/scsi/scsi_debug.c
-@@ -1257,12 +1257,9 @@ static const struct file_operations sdebug_corrupt_fops = {
+diff --git a/drivers/gpu/drm/bridge/lontium-lt8713sx.c b/drivers/gpu/drm/bridge/lontium-lt8713sx.c
+index 18696b75bec1..6037bb4b34fe 100644
+--- a/drivers/gpu/drm/bridge/lontium-lt8713sx.c
++++ b/drivers/gpu/drm/bridge/lontium-lt8713sx.c
+@@ -110,16 +110,22 @@ static int lt8713sx_prepare_firmware_data(struct lt8713sx *lt8713sx)
  
- static int sdebug_target_reset_fail_show(struct seq_file *m, void *p)
- {
--	struct scsi_target *starget = (struct scsi_target *)m->private;
--	struct sdebug_target_info *targetip =
--		(struct sdebug_target_info *)starget->hostdata;
-+	struct sdebug_target_info *targetip = m->private;
+ 	dev_dbg(lt8713sx->dev, "Firmware size: %zu bytes\n", lt8713sx->fw->size);
  
--	if (targetip)
--		seq_printf(m, "%c\n", targetip->reset_fail ? 'Y' : 'N');
-+	seq_printf(m, "%c\n", READ_ONCE(targetip->reset_fail) ? 'Y' : 'N');
- 
- 	return 0;
- }
-@@ -1275,17 +1272,16 @@ static int sdebug_target_reset_fail_open(struct inode *inode, struct file *file)
- static ssize_t sdebug_target_reset_fail_write(struct file *file,
- 		const char __user *ubuf, size_t count, loff_t *ppos)
- {
-+	struct sdebug_target_info *targetip = file->f_inode->i_private;
-+	bool val;
- 	int ret;
--	struct scsi_target *starget =
--		(struct scsi_target *)file->f_inode->i_private;
--	struct sdebug_target_info *targetip =
--		(struct sdebug_target_info *)starget->hostdata;
- 
--	if (targetip) {
--		ret = kstrtobool_from_user(ubuf, count, &targetip->reset_fail);
--		return ret < 0 ? ret : count;
--	}
--	return -ENODEV;
-+	ret = kstrtobool_from_user(ubuf, count, &val);
-+	if (ret < 0)
-+		return ret;
++	if (lt8713sx->fw->size < SZ_64K) {
++		dev_err(lt8713sx->dev, "Firmware size too small\n");
++		ret = -EINVAL;
++		goto err_release;
++	}
 +
-+	WRITE_ONCE(targetip->reset_fail, val);
-+	return count;
- }
+ 	if (lt8713sx->fw->size > SZ_256K - 1) {
+ 		dev_err(lt8713sx->dev, "Firmware size exceeds 256KB limit\n");
+-		release_firmware(lt8713sx->fw);
+-		return -EINVAL;
++		ret = -EINVAL;
++		goto err_release;
+ 	}
  
- static const struct file_operations sdebug_target_reset_fail_fops = {
-@@ -1308,8 +1304,8 @@ static int sdebug_target_alloc(struct scsi_target *starget)
- 	targetip->debugfs_entry = debugfs_create_dir(dev_name(&starget->dev),
- 				sdebug_debugfs_root);
+ 	lt8713sx->fw_buffer = kvmalloc(SZ_256K, GFP_KERNEL);
+ 	if (!lt8713sx->fw_buffer) {
+-		release_firmware(lt8713sx->fw);
+-		return -ENOMEM;
++		ret = -ENOMEM;
++		goto err_release;
+ 	}
  
--	debugfs_create_file("fail_reset", 0600, targetip->debugfs_entry, starget,
--				&sdebug_target_reset_fail_fops);
-+	debugfs_create_file("fail_reset", 0600, targetip->debugfs_entry,
-+			    targetip, &sdebug_target_reset_fail_fops);
- 
- 	starget->hostdata = targetip;
- 
-@@ -7295,7 +7291,7 @@ static int sdebug_fail_target_reset(struct scsi_cmnd *cmnd)
- 		(struct sdebug_target_info *)starget->hostdata;
- 
- 	if (targetip)
--		return targetip->reset_fail;
-+		return READ_ONCE(targetip->reset_fail);
- 
+ 	memset(lt8713sx->fw_buffer, 0xff, SZ_256K);
+@@ -149,6 +155,11 @@ static int lt8713sx_prepare_firmware_data(struct lt8713sx *lt8713sx)
+ 			i, lt8713sx->bank_crc_value[i]);
+ 	}
  	return 0;
++
++err_release:
++	release_firmware(lt8713sx->fw);
++	lt8713sx->fw = NULL;
++	return ret;
  }
+ 
+ static void lt8713sx_config_parameters(struct lt8713sx *lt8713sx)
 -- 
-2.43.0
-
-
+2.25.1
 
