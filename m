@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420718;
-	b=NbIbq0tccNs70PaW74llWlJfye8Hrf9YsbvNoQzPtjBm8AOB6OQGXpv6Ymg1FXH8Zvl+
-	 8Z05fSCDCjB0Z78jbe216ojjHkzye7jLSFj2po28l9ZlCH7hktTHUFkGZChOuDTPPFAGr
-	 l1R1TEtGKxT36RGbexi+g568ZkJD59VS0zF90SCWOSCWDXv4qd7oceiFOr42/tJsitDxU
-	 oU8wi4olD4pG8Bbnv6QQno2+RZ4ehMXwuTWf4jzuVb8GWQ8Vh5/YPWjdxylqFDHBNxJid
-	 lu0rvOYb2cRcKd4prh1z55touF6rlYMtSs25IaDSDIphTdnivpXo2YN0O3gtq81h1Iw==
+	t=1797420720;
+	b=ityOUyUk648HEfiQqTwVgSId6s8Kj5YH0/3en4G9LE6zThXnZntNf7SNMhNzcr/GnyrL
+	 f10JLjk5akgFdUQpk5nexavgQCN4AVfAx5q6omqqhn62QIy3cOoVcNGyyO+IdwKj3jm6C
+	 N53qYOXoF1y6wimaTj2GGexHUkaqFupihC/bvVT+XhDXd31HB2YMAgiOt2n5dEZIxjiE6
+	 Pzu2N+2IzpEqlvl4iFLUqOZFv2aPPVA5AOIDQbGgc9PTCpBF9rkwDRxE2RBXeqCWuyVRa
+	 NQULzfy7g/SxYtRfDRu4l7dXku7GII6W5ktQfUysBuLJMWQ9s15MtB2xkOOuTiaSZBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420718;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420720;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=wA0EM23vGBtSMUJUjKGrpgpEkeMOEbYiidqXCLbw2GU=;
-	b=YZXL6cnrTON3YjblesKeR4LwmgfUg6qERK3X5L2n5ja1iHdIgZOyiABiNcrx76TagR2C
-	 RGJb9t4b4bgNWn1z26+kSm9phNRLmZfvKY8742iRIIUQyodYIdu/hMAJGtZaZ998paKHm
-	 6H+2PXh1eLEmE5aZCYhJs/ARxzaigZOCb7HMcLUawxmwRmMRfFYVTa7n1URb8t41MdnZT
-	 6uhta5VNDaLd4si8vKmC8CzkKidrxbJ0Gtd6Rhh1ZRFPeqM0SIhrexOaSa6qxJplwMRCt
-	 n3xHITsCQTVAJwq7G4NHNvmHzbSBadm9yJRKM5ERfUsX0TYCG745IzAKPs36bGDxeEA==
+	bh=34oJU3nNPG6LGTWP0N/0N7bujW6GhiReRDqM2oeIodI=;
+	b=yr5s5yrFlYS0eyI1g2CeVWDUPgEws1a+VXVuO6BrIc93tpvU7Z13JTVbth1Je0eIPPmp
+	 CPynJotV/INgf6EtdeM3p2koGMEosmBra5ceLGhWJTnZFQPM52m8j0rF4PjZkHKqqD9oJ
+	 UDMBIzqchR2f7uQte103C5iafDq8rPBVgHttlV2QUiBu0yEYL+JRWZPgLkPETCOsjOKGr
+	 Fc9GhYpF8xok7l46V46JNdQliPN4QU+Dt2Xg8sTTebp5FnB8HC+TVgqKncmbtTwYO+blP
+	 7n9UbKXqa1OvX27DNNJZzbpz74uuJDkHRBlHfcaH1mhd62rUuXp/BtSnboGsFhrW7pQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="CW/CPP+t";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rragi0cO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E36C4606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:31:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4FE606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:32:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CW/CPP+t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 440D21F01562;
-	Wed, 16 Dec 2026 11:31:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rragi0cO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02C021F00936;
+	Wed, 16 Dec 2026 11:31:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420717;
-	bh=wA0EM23vGBtSMUJUjKGrpgpEkeMOEbYiidqXCLbw2GU=;
+	s=korg; t=1797420720;
+	bh=34oJU3nNPG6LGTWP0N/0N7bujW6GhiReRDqM2oeIodI=;
 	h=Subject:To:Cc:From:Date;
-	b=CW/CPP+tqm/zCgYkLFKsXYM1fKq4PuRBSEqE/DmVn+rwehRQ14Ap8fLwETeMkPgIB
-	 LYsppypZVjW3sC+vprgDYigbxSbJtvjKQ8yi3l2s4ICC/TYpCDaR5sMzkDhCuJ/L17
-	 6JESeuwjTbO54/qNYNuqFSuYZyKqKVEsL/ELZjk4=
-Subject: FAILED: patch "[PATCH] pmdomain: core: clear states after freeing them" failed to apply to 6.6-stable tree
+	b=rragi0cOf/s9AOvsnmy8bd5d3zmbMBR2r2vV0RWJOp0Fc9KWtBiKo3zX/jutkkFIS
+	 jwxrPL/qSgOblIf4UlL4IhjYYUrrftW0Nt25U3MwZ9mf/FaGYy+65hKjlxuvnwrUUi
+	 dF+QbdYQtpYGR4qBbSsTiKnVA556DlW7zm79Hzc4=
+Subject: FAILED: patch "[PATCH] pmdomain: core: clear states after freeing them" failed to apply to 6.1-stable tree
 To: anferneemelokc5@gmail.com,ulfh@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:55:00 +0100
-Message-ID: <2026121600-parabola-zoom-0818@gregkh>
+Date: Wed, 16 Dec 2026 10:55:01 +0100
+Message-ID: <2026121601-surfer-closure-5d54@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 831f98ccaebdb71649519eea75094f16a633fc89
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121600-parabola-zoom-0818@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121601-surfer-closure-5d54@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
