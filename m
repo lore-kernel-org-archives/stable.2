@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451584;
-	b=wSUKoktSw3Uy+964ny0Fj50CGHwEn7Oo+98UhIjo/83j4ilu6VzwcaLu6JZ5XpU/5JN5
-	 q6L8Epz/v6lRvLjMptKAqYOb2TGZyUFrL8qMOj8zSh7LtqPP1dk+T22G3VQPPtyi3c2w8
-	 nqd9zU0vP500dV/nS1Z/WUjwmUdNX1V/ZlewsXyZ2mTLzioLo/9VomJjOCjRmSNRDsk+A
-	 2hSDJP2eihJ8N/iLgNmf+WpnYwc+2upO99Eg+hwwsI6nG4z4fMDgiQVCzZJXiGc18HVhZ
-	 5g+UEU4wT0ARJdxsn30ZzZpJJ/aoCHq+cQcvvVsPoTD8LbBS37t+XITZ7e8PgG/Qm6w==
+	t=1797451629;
+	b=PacP11X3rvZQ/MNQH0JzX3g/YQeUOGDPnKriKzTx0Vobg9Hq/utCWlAR63xybLearspz
+	 eIc7BmZLIXkXBDwfaKSZcemvmYXgvB1w2BOcSLEPVOL6GlYBlgTAnXXG2JOsJEAfaaT6X
+	 M9Z9zuTU0zscgLaQNsD2a+X2iNPkxn67eH+wmh7lJLOXSO4N2f3P4cmGJXOn/+F9KLgBh
+	 r7nNoMi4/BlL/EKJh4J+XCiuQ1Xt8mO1EbN5+WVDxS+43k/LwGn/oTmdxI6YCBj3Wocae
+	 r8mO7O8Z6W52bXJ+9Is+lY5ojL3nH9LtNkDjgJvI4weR8iBkbeadtV8UDN5Tq3vHRTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451584;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451629;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=zYH2e84hgSqTkM8HxXkBAMMyMagDnMpEhoSg6gzeCK0=;
-	b=sbWfYv1hWpYoUlOAxVLbhDBsXSo6FkB6ArtZpEYXz7YkEQtPmdy2Z8ld82oeclpyQYRW
-	 g8ZbgVIYfIuhuBa9Km1yrOy8lLvCfBENipeQIDUtSLA68iWEBSOraxtMFGKlpbV2nZdlJ
-	 tiJxsgX2OBIYCBVno0WHNAB7kLiuhrLnM9jc3YfXOEQ3WmrCZ1gVLWLYvFAmuw7UqNgk4
-	 iDBqkz0nSG1rgPw7vTUAoALyBgv4fdCXVpkw9wVmjN9zgXa0rnHX8WygdQIgise6Slj6d
-	 LRYp4Rlb2DrTKPHbBvqoUTrjZuSHy7xqeIT0fz9d3zCt34OaEbmWb2E9oULZLA4amzg==
+	bh=zV6tUj1i0pN6t688UdlyuKs4yaz7xQJ9VQVTltKnoGo=;
+	b=MMWP+cLmIubbPkfAgFukRIHs1K/yBHRjqcO2iBZo5n2LNll5PsdFuWdsLLgcUhYNhClm
+	 fbCq6Xh9wgTjkzwhl56YMXskXXo+Z/XQ/4pAvRIbSALg/FcmzUJ6B1j3Xx2So2FXrfYrv
+	 JH93ha91/XM6Fb4kyyXUyK8rTOup32gdIEVZgKgo/g0mAOUCL25Unbf0jeQR9RxtILbSG
+	 kBUEt+OUl98nf7b4V9Prk179XNi1BCSM3t+I0UHqDtVbMKEicRuLb5Alt1Nd24vGGSTLf
+	 yzlRKmVoTaJMl/kefltBROrN+CLyFFJAs6DvN9ZB2PR6TUt2IPzA7eRy6ZY7HJm7qTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kG+SqHLg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkO3oHq+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B84F606A6AD;
-	Wed, 16 Dec 2026 20:06:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7371D606B55B;
+	Wed, 16 Dec 2026 20:07:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kG+SqHLg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6FC71F01562;
-	Wed, 16 Dec 2026 20:06:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EkO3oHq+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 84E871F01576;
+	Wed, 16 Dec 2026 20:06:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451584;
-	bh=zYH2e84hgSqTkM8HxXkBAMMyMagDnMpEhoSg6gzeCK0=;
+	s=k20260515; t=1797451629;
+	bh=zV6tUj1i0pN6t688UdlyuKs4yaz7xQJ9VQVTltKnoGo=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=kG+SqHLgG8CRDI4KMjD3IiaWTaUlAi/iaXRQ3iVqbZQkHW1UNZYpSNiLzNo50D2+Q
-	 AMlEzDdUCbd2NR1HQ9hJbMEPWqH7gysETynrFFba+I5TDJ8RdWVp5pfHi1golH6bNc
-	 Hi8fN9yggkFT61tTOs0J6FqAqyHhOElL3/o1YiJVH3TR4QLK4M65HxQdAzwaqLAad4
-	 EfdUIbWc+vnqqg2Sm/4LdCe1BYw/T9oGRHJvjS8n56A3vvxdyDx+bPVjTgIIja/nRW
-	 OaZopNhEVe2ObulBmjXhiUgV/AnWekCCiwgxcNr/9nO1valBYklSQKGio6oH+wdlBE
-	 aFxKfAzXAKnsw==
+	b=EkO3oHq+HAo9joCZuQKidFqYxS0imLTJXkjktFYEmf1XMuWhfWZKRmig/CLGWTW/i
+	 MINbzj8q7uYtoCsswIiDREgLufyb43qpTNRoF+4CSh1GnJ78gzCRBat36K2ROt2s2T
+	 P0EcVp3T5nsmT7X0GZ6rrRaYc26/3LhjdIhR7KPCIhDi4Dv0X7GV3tfxEFNJVifiYM
+	 r9stZdrc7WhTtZgxz/hDaVqGIox1QbpgzrFsGomThJWpcsA54cV0Um+JB1tdIUod2o
+	 SL2P0J2FqEVapsJMYNn1UyunV41MLobnu+aKpXlxBNNDFNkpVzh/Wr44QKYma67y5D
+	 vx1+QNDjBw+/Q==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:12 +0100
-Subject: [PATCH 12/28] mm/gup: fail memfd_pin_folios() if folios overlap
+Date: Wed, 16 Dec 2026 21:03:15 +0100
+Subject: [PATCH 15/28] mm/huge_memory: deposit page table before mapping
+ the PMD in UFFDIO_MOVE
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-12-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-15-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -94,66 +95,59 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
  linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1834; i=david@kernel.org;
- h=from:subject:message-id; bh=GUDXMx7u41F2W2/0jzv4guRMc7UirGlJSqnm5y4XJDA=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jXI1j8xzIqqFTqzfs/6GwLXP7eImnHnXpmU0xGuU
- 1LBmKLUUcrCIMbBICumyBIUfN/g5ct1tdVufMwwc1iZQIYwcHEKwET43Bn+aWXudW15vYap4tXi
- +ef/ub0zrzfpPXFxg2P/xO4rxaG2IYwM69zvTxGfMFtkidjVD435n/sVL6k+1lt+647Zlu1q0YL
- 8jAA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1639; i=david@kernel.org;
+ h=from:subject:message-id; bh=MffHPtN2h8jH2+Rr8uyP0yYF7MjxrfKcCsIm3Pb2F0k=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jUonVSawXfJ7eGPQ3tFlFmuTWrY7lV2uHSrhlOqf
+ VTpjaVVHaUsDGIcDLJiiixBwfcNXr5cV1vtxscMM4eVCWQIAxenAEzkpynD/+qP7Vv6PeeFZjod
+ kLZqC9JesLjga7fwxCVzq+NvSApIKjEytGy1KfP8ZZykx2V7aqFrpurDL7x34kVSA8Wjlz9Tnru
+ aBQA=
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-memfd_pin_folios() returns contiguous folios: each folio starts where
-the previous one ended. Existing callers (udmabuf and iommufd) require
-that we neither return holes nor overlaps.
+When mapping a THP through a PMD, we must deposit the page table before
+setting the PMD. On ppc64 with the hash MMU, the lockless hash fault
+handler relies on that, as it will use the deposited page table once it
+walks the PMD. Note that ppc64 has proper memory barriers in place to
+make this work correctly.
 
-However, a racing truncation (e.g., hole punching) can remove folios we
-already pinned from the page cache, and a large folio can fill these
-holes. If we then also pin that large folio, we return overlapping
-folios.
+However, move_pages_huge_pmd() sets the destination PMD before
+depositing the page table. Consequently, a concurrent hash fault can
+dereference a NULL page table. An unprivileged user can trigger this
+through UFFDIO_MOVE.
 
-Consequently, udmabuf maps the wrong pages, and iommufd leaks pins.
+Let's fix it by depositing the page table before setting the destination
+PMD, like move_huge_pmd() does.
 
-Let's fix it by failing with -EBUSY if a folio does not start where the
-previous one ended. Users that truncate the range while pinning it would
-already run into this bug today, and there is no reasonable use case.
+This has medium urgency: it can crash the kernel, but only on ppc64 with
+the hash MMU and 64K pages.
 
-The alternative would be restarting, but that can just keep us
-restarting an unbounded number of times ... all to handle something that
-isn't relevant in practice.
-
-This has medium urgency, as iommufd users can leak unaccounted pins.
-It requires shmem large folios for memfds, though.
-
-Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
-Reported-by: Chris Mason <mason@kernel.org>
+Fixes: adef440691ba ("userfaultfd: UFFDIO_MOVE uABI")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/gup.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ mm/huge_memory.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/mm/gup.c b/mm/gup.c
-index b3a914ff041f0..c7fa85a4e71df 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -3692,6 +3692,14 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
- 					break;
- 				}
+diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+index 5cc21030aa6c1..49660d86b7df2 100644
+--- a/mm/huge_memory.c
++++ b/mm/huge_memory.c
+@@ -3076,10 +3076,10 @@ int move_pages_huge_pmd(struct mm_struct *mm, pmd_t *dst_pmd, pmd_t *src_pmd, pm
+ 		_dst_pmd = pmd_mkuffd(_dst_pmd);
+ 	}
  
-+				/* Never return overlapping folios. */
-+				if (unlikely(nr_folios && folio->index != retry_idx)) {
-+					folio_unlock(folio);
-+					folio_batch_release(&fbatch);
-+					ret = -EBUSY;
-+					goto err;
-+				}
+-	set_pmd_at(mm, dst_addr, dst_pmd, _dst_pmd);
+-
+ 	src_pgtable = pgtable_trans_huge_withdraw(mm, src_pmd);
+ 	pgtable_trans_huge_deposit(mm, dst_pmd, src_pgtable);
 +
- 				ret = try_grab_folio(folio, 1, FOLL_PIN);
- 				if (ret) {
- 					folio_unlock(folio);
++	set_pmd_at(mm, dst_addr, dst_pmd, _dst_pmd);
+ unlock_ptls:
+ 	double_pt_unlock(src_ptl, dst_ptl);
+ 	/* unblock rmap walks */
 
 -- 
 2.56.1
