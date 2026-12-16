@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420553;
-	b=Mg12kmM4aAPrMk2dpp9YEr4C2n+qS5YSJ6QzVG1sSzUjUYgkENM2/4Qiiw6j65iwNNXI
-	 da5CvKddkGxf6m8P1TIrMOCKQkUPxVrABhT3Va+K4VSpCI2tvtPCQrJebFSjgctNVIAQG
-	 5dDzc3JNPttnfOjfDW86NMoLLA/EfnyRF1xrD0x3eVnJ83SfDDRr9setfVonGCENThFGA
-	 1X6CLx8pJO0FIpWpbGEmontQRZcReAA9bqktNjnn+IhiqiUpggp2PQtiKztFUUwb0l8hi
-	 6D1Z9eFZX8UYCrrdvQLEGg+FmiYtUhe4uPujWCaYkUvH24BltzDhK8jn1sqys370xEw==
+	t=1797420556;
+	b=T33hPF28NT5/PbUIQrzmIFjQUF3RYhkvSYRzWcvHK2js2Yx1oNwlIv/u8NbklqcSOYQL
+	 k8416HEupkRmy2IKhVF97eZmwXgxBMIp7kR/FkhzDHjQkGOcCTQrSVTSVuOQngpeZQb1+
+	 OmrkWSW9n/pp1Tmr67k1Uw1OQBov1F1EMhvZAoCfRN6XCdQZUanZULpUwU8RaYon/PM/T
+	 lHQUivW+PNBwurxjgL9JgMKdqddEuNI9b8Qjy2uFBrBNbTjACqVFoo18TejJok3ZOkNi8
+	 hXL6D/Yerv+4UE9meEylskH3SqpLoCxoa+rMr1pZ3ppTCVWArlRLEDGh1GkMP5Y9v4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420553;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420556;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=I7gsGEzu0wWS4NejhQTD1HTQeXFwJS/KaOsJ/vQiyHk=;
-	b=NTlGNYe4QN5mGVRy2gU8Hlul46nEwVVwCSP97h+4D0N4rorVp4Vi+30OLq5b9LPdT4WK
-	 I/WJRUKeVL946Oi2InN/fhGI6EdyeJOvZ/v/f2cSg5hsK+ormDUmRHJAMIuT7Gfe6JRHZ
-	 ygWtXlicDUI6Tx9Tqi1vAvbhj5UORJ4iMjcpqNvmwUhEW/IuewazcOSHjF7XTl1WjWTcE
-	 WOeVN+fARSQMX5JwAyb8JV0dXhCM2IaW0BJcPCVrQZwDy9g4NOp/5eIBJF5jjEpfXx82U
-	 f6Uvp2enYNCzBmwZL1xN8OrV0hQB1IDuFbGaNg03nYtUmoduv1ABdfMy4WZxOT+33OA==
+	bh=DPoepRva601n5a1ob9c1qQJt/lzK4miyeIlhLgYfRFk=;
+	b=TQS6JHPMIBxQuypTSUz14gGVm12ES4Xk9SSzHbbOqO1RSxhPi7Pf0l4O8jnjohxHMqCP
+	 j3B3IEmZ3T1EsyZ7OGduH+j0bJO38OI3O3X2mAyao2kI3x7EGQYUGekgBG1WWo1EqH8f5
+	 4B/F4PFJ5n9Clf4leWlbHeiJOUKXpW3AgICM+B9L74kPwMcAZ63oBMHB0Us7C89BeOFPR
+	 d1EH6Bi8+8WNP0qv5VfIS8xbla3V50lQGqI/M38SEdyXTKFx/J5BgZMGrwhSG2Er20LHk
+	 1If0rbDk3kdu47b76rbmfvSanl13AJ4qlRWf1btFkYgWLEQeZcqjVS3U3gmUR+f8lmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mQmsS3XT;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wn1IMmH+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05236606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064E6606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:29:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mQmsS3XT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 583121F00936;
-	Wed, 16 Dec 2026 11:29:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wn1IMmH+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50F3C1F00936;
+	Wed, 16 Dec 2026 11:29:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420552;
-	bh=I7gsGEzu0wWS4NejhQTD1HTQeXFwJS/KaOsJ/vQiyHk=;
+	s=korg; t=1797420555;
+	bh=DPoepRva601n5a1ob9c1qQJt/lzK4miyeIlhLgYfRFk=;
 	h=Subject:To:Cc:From:Date;
-	b=mQmsS3XTfjPqqdFgaXTzV4R9RAjoNWjx3TEttzIsJoA1T4AaARwfm/SJdkXSxaAEt
-	 sqJYEDTi2vAg3VClpBt6n+Svwq2lXEP8Tym1YzJS4YvE58G3wGaDaPqZAeRc9zDX+m
-	 6vzLJyG1c/ql4APJCakX03DY9ukAQsKGG+ngkBZw=
-Subject: FAILED: patch "[PATCH] virtiofs: fix lost wakeup on a full virtqueue" failed to apply to 6.12-stable tree
-To: q.h.hack.winter@gmail.com,mszeredi@redhat.com
+	b=Wn1IMmH+n8xXl6m+nYKONmR3IeczdhlFqeZugMUZ4y1T2yEFy3/eZwez3M7fK5GaA
+	 pwdDgDk0BSW2j74Jm8E9DWBYMtAx2Sa3Qq3et2irKTI4yDBQr1s8piY0kH6wRwOmRU
+	 05omkaQfXjWasVjmcS+cdPLVKp5aiqNVkxlkBOwM=
+Subject: FAILED: patch "[PATCH] virtiofs: fix DAX range leak on unmount" failed to apply to 7.3-stable tree
+To: mszeredi@redhat.com,gmaglione@redhat.com,liwang@kylinos.cn,sashiko-bot@kernel.org,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:46:20 +0100
-Message-ID: <2026121620-capably-appeasing-5c73@gregkh>
+Date: Wed, 16 Dec 2026 10:46:49 +0100
+Message-ID: <2026121649-onyx-negligee-0ab9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x fc4ad17583311d0d2ff2941790724813a83e75c6
+git cherry-pick -x af26326fe13156b7352d6fb31300322703f7d276
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121620-capably-appeasing-5c73@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121649-onyx-negligee-0ab9@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,114 +79,61 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From fc4ad17583311d0d2ff2941790724813a83e75c6 Mon Sep 17 00:00:00 2001
-From: Qihang <q.h.hack.winter@gmail.com>
-Date: Mon, 23 Nov 2026 14:36:09 +0800
-Subject: [PATCH] virtiofs: fix lost wakeup on a full virtqueue
+From af26326fe13156b7352d6fb31300322703f7d276 Mon Sep 17 00:00:00 2001
+From: Miklos Szeredi <mszeredi@redhat.com>
+Date: Tue, 24 Nov 2026 17:03:31 +0100
+Subject: [PATCH] virtiofs: fix DAX range leak on unmount
 
-virtio_fs_enqueue_req() drops fsvq->lock when virtqueue_add_sgs() fails
-with -ENOSPC, and the caller requeues the request in a second critical
-section.  Completion processing can run in between: it reaps a
-completion, finds queued_reqs empty, and does not schedule dispatch.  If
-the queue then goes idle, the request can remain on queued_reqs and keep
-in_flight above zero.  A subsequent virtio_fs_drain_queue() can wait
-indefinitely.
+generic_shutdown_super() clears SB_ACTIVE before calling evict_inodes(),
+so at unmount time fuse_evict_inode() skipped fuse_vdax_inode_cleanup()
+for every remaining inode.  The DAX ranges owned by those inodes stay on
+fc->vdax->busy_ranges instead of being returned to the free pool, and
+fuse_vdax_conn_free() only frees free_ranges before kfree()ing the
+connection, so the busy fuse_dax_mapping objects are leaked.  Nothing
+warns about it: fuse_free_inode() kfree()s fi->vdax without checking
+that the interval tree is empty.
 
-On -ENOSPC, add the request to queued_reqs before releasing fsvq->lock,
-as send_forget_request() does.  This prevents
-virtio_fs_requests_done_work() from checking queued_reqs between the
-failed submission and the insertion.  Both callers can then return
-immediately on -ENOSPC.
+Call fuse_vdax_inode_cleanup() regardless of SB_ACTIVE.  That is what
+virtio_fs_conn_destroy() has always assumed ("Soon evict_inodes() will
+be called which will free all memory ranges belonging to all inodes").
+Unlike the FORGET in the same block, which is pointless once DESTROY has
+been sent, the DAX cleanup is the only thing there that owns memory.
 
-Free req->argbuf before adding the request to queued_reqs.  Once
-fsvq->lock is released, the dispatch worker may already have taken the
-request, so the -ENOSPC return path must skip any further access to req.
+On a full unmount virtio_fs_conn_destroy() has already run by the time
+evict_inodes() is called, so the FUSE_REMOVEMAPPING requests sent by
+fuse_vdax_inode_cleanup() fail with -ENOTCONN, which
+inode_reclaim_dmap_range() ignores.  On a submount unmount the
+connection is still alive and those requests are both valid and needed.
 
-Count the request in in_flight on its first submission.  A retry keeps
-the existing count.
-
-Fixes: 106e4df1206b ("virtio-fs: improved request latencies when Virtio queue is full")
-Cc: stable@vger.kernel.org # 6.11+
-Link: https://lore.kernel.org/all/sashiko-outbox-204365@kernel.org/
-Signed-off-by: Qihang <q.h.hack.winter@gmail.com>
+Fixes: c2d0ad00d948 ("virtiofs: implement dax read/write operations")
+Cc: <stable@vger.kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-3b38f8c0-5e4a-4c21-87a6-4f96cc3cf147
+Reviewed-by: Li Wang <liwang@kylinos.cn>
+Reviewed-by: German Maglione <gmaglione@redhat.com>
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
 
-diff --git a/fs/fuse/virtio_fs.c b/fs/fuse/virtio_fs.c
-index d247a02cdca9..4d4f2e311364 100644
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -596,12 +596,8 @@ static void virtio_fs_request_dispatch_work(struct work_struct *work)
- 		ret = virtio_fs_enqueue_req(fsvq, req, true, GFP_KERNEL);
- 		memalloc_nofs_restore(flags);
- 		if (ret < 0) {
--			if (ret == -ENOSPC) {
--				spin_lock(&fsvq->lock);
--				list_add_tail(&req->list, &fsvq->queued_reqs);
--				spin_unlock(&fsvq->lock);
-+			if (ret == -ENOSPC)
- 				return;
--			}
- 			req->out.h.error = ret;
- 			spin_lock(&fsvq->lock);
- 			dec_in_flight_req(fsvq);
-@@ -1433,7 +1429,11 @@ static unsigned int sg_init_fuse_args(struct scatterlist *sg,
- 	return total_sgs;
- }
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+index 20fbc99f3590..344fcb55a64b 100644
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -150,11 +150,16 @@ static void fuse_evict_inode(struct inode *inode)
  
--/* Add a request to a virtqueue and kick the device */
-+/*
-+ * Add a request to a virtqueue and kick the device.  If the virtqueue is
-+ * full, queue the request on fsvq->queued_reqs for the dispatch worker and
-+ * return -ENOSPC; the caller must not queue it a second time.
-+ */
- static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
- 				 struct fuse_req *req, bool in_flight,
- 				 gfp_t gfp)
-@@ -1503,6 +1503,20 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
- 	vq = fsvq->vq;
- 	ret = virtqueue_add_sgs(vq, sgs, out_sgs, in_sgs, req, GFP_ATOMIC);
- 	if (ret < 0) {
-+		if (ret == -ENOSPC) {
-+			/*
-+			 * Queue the request before dropping fsvq->lock, so
-+			 * virtio_fs_requests_done_work() cannot check
-+			 * queued_reqs between the failed add and the
-+			 * insertion.  Release argbuf first, as dispatch may
-+			 * retry the request as soon as the lock is dropped.
-+			 */
-+			kfree(req->argbuf);
-+			req->argbuf = NULL;
-+			list_add_tail(&req->list, &fsvq->queued_reqs);
-+			if (!in_flight)
-+				inc_in_flight_req(fsvq);
-+		}
- 		spin_unlock(&fsvq->lock);
- 		goto out;
- 	}
-@@ -1527,7 +1541,8 @@ static int virtio_fs_enqueue_req(struct virtio_fs_vq *fsvq,
- 		virtqueue_notify(vq);
+ 	truncate_inode_pages_final(&inode->i_data);
+ 	clear_inode(inode);
++	/*
++	 * Must be done unconditionally: the DAX ranges owned by this inode
++	 * are freed nowhere else, so skipping this on an inactive
++	 * superblock would leak them.
++	 */
++	if (FUSE_IS_VDAX(inode))
++		fuse_vdax_inode_cleanup(inode);
+ 	if (inode->i_sb->s_flags & SB_ACTIVE) {
+ 		struct fuse_conn *fc = get_fuse_conn(inode);
  
- out:
--	if (ret < 0 && req->argbuf) {
-+	/* On -ENOSPC, dispatch may already have taken req. */
-+	if (ret < 0 && ret != -ENOSPC && req->argbuf) {
- 		kfree(req->argbuf);
- 		req->argbuf = NULL;
- 	}
-@@ -1564,13 +1579,9 @@ static void virtio_fs_send_req(struct fuse_iqueue *fiq, struct fuse_req *req)
- 	if (ret < 0) {
- 		if (ret == -ENOSPC) {
- 			/*
--			 * Virtqueue full. Retry submission from worker
--			 * context as we might be holding fc->chan->bg_lock.
-+			 * Retry from worker context: we might be holding
-+			 * fc->chan->bg_lock here.
- 			 */
--			spin_lock(&fsvq->lock);
--			list_add_tail(&req->list, &fsvq->queued_reqs);
--			inc_in_flight_req(fsvq);
--			spin_unlock(&fsvq->lock);
- 			return;
- 		}
- 		req->out.h.error = ret;
+-		if (FUSE_IS_VDAX(inode))
+-			fuse_vdax_inode_cleanup(inode);
+ 		if (fi->nlookup) {
+ 			fuse_chan_queue_forget(fc->chan, fi->forget, fi->nodeid,
+ 					       fi->nlookup);
 
