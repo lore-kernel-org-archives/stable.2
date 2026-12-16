@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407722;
-	b=UQH46gr3gHSD893pRtZ60wAajgZx4D56Z35pYsNyoJa0phOvBI05EBemp6wsx7Mdg3MQ
-	 TL1zg1m1kD71uT6sbhRNWzSnwDoF6twlQ6slIMMLYCnOcer9eChRHGvkiaL1qpCPPl/TZ
-	 sApHNcp7h/9ajCB51iFgCd4D2rrPxoQCPLYA930GG/zNjedb05VnyFMSPROVb0fXK9jR3
-	 +qKHULyOpS3x3bb4RrHS82A32aw39V3N989B9WDcq6ufMXA20bcuN50tySb0t+ENDqJLJ
-	 VZPOF5ctBw1yMVD5CUZubS/y5GnRnq3PqX9CheQuvopGz5yRjI2fpO0bjdlilOswpMw==
+	t=1797407719;
+	b=E/UgLX2SBNSIlHRXlF+s3olplZ4rQy+Bffpvbgca1wrH3KsqhKwm6eUNvb5bFSoqxgsR
+	 ipToh/KRH3qGuKlGtVLkYtnthtZmbBqXAz7AYn3OZdc0/ThzKlJac8na5PsNh3b4CRHYg
+	 659DlCH1iY+Bp8ixUbMU1sL67ADcAynZ5lCBU+4Wx4GZ4GzDcO4cIcHVz2c6A5CWD1DZe
+	 ixZu5oG7NdgWcfRgAa3tOO3xVXekdMmMmXHGHjDJEvnxQF4sKwQEBg1uNzYWLjKJ1HuVm
+	 BL5COQCn7LgvngW+wGDfqcV7gfvbfQ71wNrT5NH6VM9Gk4SL5ypVMUd0qB/UUZpfxuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407719;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qS7D8+qrx42DNlXyELr0LO+aSE54ve/MhYOuDAiv4B8=;
-	b=g/L7fgu+fJo5PWdW7z3xnmstsGz4Ws0Ullu6BhD05D9Q8z0q5IRJpUuRRIkVi/9RVdN7
-	 2esOqzpvzTfugnQPnFr1EwY+xEmimWNH0eEyf2UbukzZlGJPrlUt/0JX0S63Y5+VBTgO9
-	 AaKMmZKOgpnHPMx/Z0RV4/vQJWXv/6+Hj0YX4fWv1WX/8voQa9MCNaW1FRF8uqV8dsoff
-	 vW6qDLtymVekj+AxWSEdSUDlok9BN5eXBeeq441OlV0ROlXdaFV2PlQBT0ztaAbm0U5fZ
-	 GmA2y4OgOKi3LXP836DRM/4jUBL5Ghvu3FmtceO3i/LCDPqU4qoyWKCxOndAIAl3CiQ==
+	bh=fsj5oXqcNUS8c1mdqEFppO7MzW15qF6W2Oz2HKzRVMk=;
+	b=f/65qKAYBCkdHirIu21S6g5YqK3cR78fTkS/azmEG6yJMnwV1e5FuyESs9Y8C6xWn2yU
+	 +01Q6FcSxI5sYwjgFpsquatovOVkoRh0BLl0ZB28Bo2lCu4YJiilhkxRRwZzpXv4rU7yB
+	 e2Gwrn/N3rnbO9xMif29Cd/hAIF9wMxsUMaJeysWbydalAk0iELQzlEN/wziS/XzKAvsb
+	 hbXN6jqaCNHKhjNa8DumBMz7SjFnIuBBIn1QbUaALif1BWs0jv3y0HeklbxmtVut0g0Yk
+	 nQSit6c86NJv/jkYppfQBQE//5S8m5Uefh7Y4/COJ7QxXYo4tN1cwthdQv44BFDTRKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UATtTXhL;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v30V5oTs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28425606A32D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:55:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 298F2606A31F
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:55:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UATtTXhL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433EC1F00936;
-	Wed, 16 Dec 2026 07:55:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=v30V5oTs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D2561F00936;
+	Wed, 16 Dec 2026 07:55:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797407721;
-	bh=qS7D8+qrx42DNlXyELr0LO+aSE54ve/MhYOuDAiv4B8=;
+	s=korg; t=1797407719;
+	bh=fsj5oXqcNUS8c1mdqEFppO7MzW15qF6W2Oz2HKzRVMk=;
 	h=Subject:To:Cc:From:Date;
-	b=UATtTXhLxaU6jjft0st8U+xPqxZ3eU2DZulZ29e6aZTns8d2rz+yvUUsZJlj8KIiL
-	 eWsqcOuDQSU6kRoLsVCwt+fQZN/H5yrD/M4MpShyeB4aokIGGishkbfDiwfpdkUTkE
-	 KRTAt50NFhezQnUg8jiZmdxYPK+6QaDjgoo3ggjA=
-Subject: FAILED: patch "[PATCH] Input: applespi - disable touchpad registration work on" failed to apply to 6.6-stable tree
+	b=v30V5oTsPYF3xUySYthscRbgRMXMnCAI3oK0uBD4h32U4b9eWxnQYmTaXRNYsQ4q+
+	 ETcIAsI36ppOe6ZIUdHmm9HIDSKe3ceDRzzBAn8JEeVbcpU43YZHALDANq04u92tlX
+	 gFBxL0pu5RggOOXlEXAt+NEJ5XcALd3P0TQnJJno=
+Subject: FAILED: patch "[PATCH] Input: applespi - disable touchpad registration work on" failed to apply to 6.1-stable tree
 To: lee@kernel.org,dmitry.torokhov@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 16 Dec 2026 08:51:30 +0100
-Message-ID: <2026121630-survivor-polygraph-3a2c@gregkh>
+Message-ID: <2026121630-oyster-pouch-9dc8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 22b19cf2f74af7e7135d2421b85c63b69bca3d3b
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121630-survivor-polygraph-3a2c@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121630-oyster-pouch-9dc8@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
