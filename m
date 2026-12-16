@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420620;
-	b=KDM6zPbHNQukKIZYw/MAWHsbnSfZaQAe8g4n/JltbouRxYwf6QZzQq1isQ4K2wMoJcpl
-	 qSSS6pJ2CGHqMLBp7lbto7oT+8V4xtz0jStpBZt0+Pv/11SlI61mIXZ7QDNSEsizAY6G7
-	 sEEw1qNul64TlRnSpo/NbGSSF6i447F2Y8M5tz4M1XLNU1/WkbNWdelhBe4tMUtlHycG6
-	 sIkff2u6jL7dAyVnErnefh3YqDfcp1DjHtfh+GWoUgS8M2t51QWyz2c3Oyr3Qgid1/2gY
-	 fJnap0XD8NeeAsO2KBPEg7TnvBWb2W9TUpsRJN6Ne7AGnQnROXoRMq25p/lC6YDKz7g==
+	t=1797420623;
+	b=kwCIKdOTXW8x6kWlnRedXmldoYvh6528SixpHJHi7U0HXfCIm/1e36ipckkdXl6UH1Zq
+	 0IkoDYB2vpo+AxoiszDNlH1u7JZpd1vvQPi0GqxPcOR+d6BF0FoQYByzFcX480EtUf/2p
+	 WRqPYeKfLRQq7IRLCtqhL32P4ngF7W2jBdV8vNsfPP4d0QoKThLeF9goh/UYlRgMLL/XY
+	 wxjBfeskswWRU1+IeOtPuN4nxJVoKbU0m6a8f7GFo+09H2n1VcFj+kTwg5qch78oYNbxE
+	 JYVyb+NJqiAV+/4STh2IwBOJrkBU0cNugIuxeiHKf/9PhC3jfdQFOeq45W2esjXc0JA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420620;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420623;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=8uiMSEndX1d5qdol18bG24RYIHuppt32ylE7BsvxKO4=;
-	b=NpaMGN2WSxC4+H7mDT8UkOSzGbZCZo8OlDS3T+bUJRh7gpEEGCPH13IlMDH9YSa85wdj
-	 D1kLw6RleRzwba0LtQ2SCB1B7lM+iIkZtBUl0+INpRSwHLfFA3WVsD+ONu564yvGqrmx4
-	 PefQNneNFxpgMvParnL8P5Bl84Y062tsDDpiJyxxXtVj4vzXhV94nuQtUAV7wHU3Ub8t0
-	 2fY+J6vBuUgF+prZ99dSrtJvS+nAR0Ko+OhyNOVC4iKNcADbAVZVhiXXluo6ufmLerfRH
-	 osxYN3KblBMOq2y9Wqw/AhGas4LjuQZV+yKdTfpn1rejgHViPuhE6Jxtso1RpiuhUxg==
+	bh=tYW/KJX3mc70p8iex7p54v5SGnwxxJ3wGgsDsrTnZ6Q=;
+	b=FTzzy0jPd8dYxxTcvWMAR+RuTTdlGtDvOSLYd/jSjBdE//pgkxh8PqmUVxNcBPs+9nKu
+	 YNBpTRQWdUdGlgOWypq0ZET9Ftb5OARBu4ee9lZOzSdWOkWORaFoN53rXz++0hmq1IblV
+	 EFOhhstZm/mvk0lqvoXyXFDBRDEFRFcIHxDYgbsc2Bz+mnjZW1uj49O0AbRlY6DgBkijJ
+	 QDJ2GG/flD0uhsHQETiQJTzjRL3mqEZqokAATq/lYr5O92k4uW5MeeTZHzjf6bgKEMy+t
+	 CY6fNIHJtg/qa125yNXOtEgdNR6M5EcrGezietFe2ZHr24vFVdCcRjHo11xkeMNKgVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e7N96wFB;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ybrh61U7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C2DD606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:30:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E13E8606A321
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:30:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=e7N96wFB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 815991F01562;
-	Wed, 16 Dec 2026 11:30:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Ybrh61U7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42DFE1F01562;
+	Wed, 16 Dec 2026 11:30:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420620;
-	bh=8uiMSEndX1d5qdol18bG24RYIHuppt32ylE7BsvxKO4=;
+	s=korg; t=1797420622;
+	bh=tYW/KJX3mc70p8iex7p54v5SGnwxxJ3wGgsDsrTnZ6Q=;
 	h=Subject:To:Cc:From:Date;
-	b=e7N96wFBajjaqnXnm0Cytb4pUJtQZWDPu0WeF+r1Q9ugEmoaBFsF/HUD8d7rAtAZM
-	 51vjmdvrfU+2MjBqj7T2/BKFdrhWAIgMMj0mEZAZwDdSma6uCzW0bNIYh5F+MUqQno
-	 LBoNDzyZv/di/vynKGbGXYgzzDTv3LaPlBnv2uv0=
-Subject: FAILED: patch "[PATCH] misc: fastrpc: avoid duplicate DMA mappings in" failed to apply to 6.18-stable tree
+	b=Ybrh61U7bD6528IFOBZPwnrSfc/s5Eizu1rB4G5fJxjCIhmRGpHpzNBWFgBhCPeVd
+	 xfG9hH42zGb2AyArkPUWypMije4pPxu+NXH8q/gSKhvxdQGBT/lj/5/FLz8wcdTgoj
+	 pxVVVpjBPl+AwF6HKjUV/MF2g2rYSoqk/S9RCHqc=
+Subject: FAILED: patch "[PATCH] misc: fastrpc: avoid duplicate DMA mappings in" failed to apply to 6.6-stable tree
 To: jianping.li@oss.qualcomm.com,gregkh@linuxfoundation.org,srini@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:51:11 +0100
-Message-ID: <2026121611-confront-docile-5919@gregkh>
+Date: Wed, 16 Dec 2026 10:51:12 +0100
+Message-ID: <2026121612-rockstar-landside-42bb@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x f116b7202308edfe857ce95e9de5f806fbb6448e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121611-confront-docile-5919@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121612-rockstar-landside-42bb@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
