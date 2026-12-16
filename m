@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433076;
-	b=q3/uAebccI27a2EMykfwNLa6EcI7JPxLmtJqbdU6VncaLTfRJn2JXbXa8prbYr9rou73
-	 7l8AlvH090I3+RRVsj3jShb84BI2hAX5hFljCG1XO+aTj4ABk5CDVjCqAyszPRFMFKXgA
-	 //ZGnJeE3KNSlR7eWcviCGn+9OlK3Xfj5zKFCqkjNd9AS3JtjomxS9uyJxe0B7vYBzSX+
-	 silXEGgUctgyWBPkZVbiS9phEh1NUVbnyOX7L9YS1GbooDHHDzM+N0oqvV7OUWQknhY4l
-	 x4HzgDeN8raEdzsDFt/jZg++NTNj/ahij2M/ZiWSn89lryJThXSqxsIKKJHiLkS23IA==
+	t=1797433077;
+	b=WiVi/j6y06DZH1rOLO31oDa7Uf32I+lD9KoV7Ttl7GImeUFXPO/ssjKDHvdXQC9NWzWC
+	 nihlqaCy1B4Cko8r04UXcDGWP49Bjq0JesQUKPSFEv6ILWEu0D9lQn4Ri/Sod1Ipk/cMU
+	 RKuZCop3tLiy7S4jEWv+D7OD4IHF/keDpyUbbf9R5qDNRht6syo/qQPeJjjqr1wYxsOvc
+	 rd5a4h92eLifPthLdf8Unw6nRD5ItQNhdRrohYp6EzajTM5bZC60HktES7uQZEVaBg61h
+	 Ry2ZwloDw0FoSYx6pgTqxLn+Ej0GRG6kIT5/6v1TpHaklyX/2KFnbweXOYJfjteEWvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433076;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433077;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/z8BvgSzYaeU3Ax9tpduaAyfEYKadWtJbUqffORNdQw=;
-	b=PbQMmPfZh83WWPirWE6aphN5/C/ni9qWj5mCs44wzzR/TI6NUijWi5J3LRSao41naBC9
-	 I4/U28sXCSL9Htnj6lKAIkf+TcgMvYq2sB0BD/EIRHAxMrURW1nwruGI22wQByZXq2MOF
-	 667cwhaS8J5i0OoMgZkUXnuMGLZq0Nn/Ni23PUaPg6homK9sTIEZaHpcoIIeF3tikC9hG
-	 ajI+8nHnMSMP9TCz/5CNjdrYBBrWMMuAC5woKmbIH5Hl4aQS3LD0O6CWZ8dH4KHRAnhBK
-	 eDpSXTY57iZbf1AsPGh3iDIP/k+HzvVBmjJLMtrE0ZgZZsHUUqq7FfDNhHA6+b2rA3g==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=WpTz0d5sz3BKn52kgbVXAUCwnOX2Q/HVl3nXPq9OlIM=;
+	b=bmtyHkBIUVssEZi2HysbYyzjlqlnl1WUCHHGuK5iUQJ35jDgoJ/bs7Gr9eY00SjJingp
+	 j3yLefFw/JSfzwNR64JD7Nlzoz1sutuClABCEtI4cYtYHLw2fJ/TKNj2d9hqZ7jMwV7F+
+	 Ohi/YB7s3Qo6+BmnwY6y9Z9N/ojNlcReAt7nzR8KLyJYSnMiUMLyL0xEXQWAhcdgHnAuu
+	 diO1+trHKPyQFvcbQ718uo7LXa4znXrlNrWzKu+UnjBSUEdGyxxif7A7DGrlRi+8dSBhD
+	 jmY+Pz26SxEjqe1K6QLmzKPOxMqUtKoONNneGs8vVK0NsiQTWw0g4b0rInixcTLpRLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFzFNrxG;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W3vqNXmq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA2E0606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF9A2606A326;
 	Wed, 16 Dec 2026 14:57:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cFzFNrxG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFAB91F01568;
-	Wed, 16 Dec 2026 14:57:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433076;
-	bh=/z8BvgSzYaeU3Ax9tpduaAyfEYKadWtJbUqffORNdQw=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=W3vqNXmq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46FCD1F01567;
+	Wed, 16 Dec 2026 14:57:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797433076;
+	bh=WpTz0d5sz3BKn52kgbVXAUCwnOX2Q/HVl3nXPq9OlIM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cFzFNrxGtn57YIDUkOR/H6p9RwxXA8mA+5Q9cZYrz2jBw03uW33Y48bGCKYVLeE5y
-	 saVYDyPmcDB9k56Kq7tkinrBGJGs2cSk6x0nYTQEdQeH2lPzIkHxArtMqqhMMOhQbD
-	 nhmWcin9dIkJ562CDic9e16d7YiZMrHK1hp9+9Ov5V0hxECFMsllcufoqrS7+M4lkW
-	 793GXyUsqiM4UUMRusBcZsBcy6AXTBv+N3PqXlK2bY/FjCHzYEj0nw0khe0s15evdu
-	 RzwnPB57zEW+Hc6MSa2iENv1Khlk8OURUV+POKfUYuY0ixvlllxVCKQJrkwb19azLd
-	 jtI2aDFX4Ch/A==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jorge Lopez <jorge.lopez2@hp.com>,
-	Muhammad Bilal <meatuni001@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
-	platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 06/10] platform/x86: hp-bioscfg: Account for alignment padding in hp_get_integer_from_buffer()
-Date: Wed, 16 Dec 2026 14:55:48 +0000
-Message-ID: <20261216145656.2305738-7-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216145656.2305738-1-lee@kernel.org>
-References: <20261216145656.2305738-1-lee@kernel.org>
+	b=W3vqNXmq7uSeDojLzBN6hv8X7mOx95017reajxF7i1t2tXYetrhRWwgzkt6ZN3pXv
+	 RRqsydAtPOuIu4xUOxiFrG/Jw5dsT1XGlbeZmIFmE4hBo4U4kS+JPfiax+EQhHnLvy
+	 auweAGmV+YrRUtzMzokWh0+u7NQGmkjpvSxt4qRg=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Kyuwon Cho <kyuwoncho18@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0037/1124] wifi: cfg80211: unlink hidden SSID members of the merged BSS on CSA
+Date: Wed, 16 Dec 2026 15:36:18 +0100
+Message-ID: <20261216145343.624345916@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,58 +64,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-hp_get_integer_from_buffer() aligns *buffer up to 4 bytes with
-PTR_ALIGN(), but checks and subtracts only sizeof(int) from
-*buffer_size.  When *buffer is not 4-byte aligned, the skipped padding
-bytes are not accounted for, allowing out-of-bounds reads past the end
-of the ACPI buffer.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-Include the alignment padding in both the remaining-size check and the
-*buffer_size subtraction, and express the alignment and read width in
-terms of *integer (u32).
+------------------
 
-Fixes: a34fc329b189 ("platform/x86: hp-bioscfg: bioscfg")
-Closes: https://sashiko.dev/#/bug/linux-b411fc99-dc9e-4a5e-a19f-b8833f861cca
-Cc: stable@vger.kernel.org
-Suggested-by: Muhammad Bilal <meatuni001@gmail.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
+From: Kyuwon Cho <kyuwoncho18@gmail.com>
+
+[ Upstream commit a0f515842cdc5fd690b6251ac3a7adf5f79f335a ]
+
+When the associated BSS moves to a new channel,
+cfg80211_update_assoc_bss_entry() gives the IEs of a matching entry on
+that channel (new) to the associated BSS and unlinks new. If new is the
+beacon entry of a hidden SSID group, __cfg80211_unlink_bss() refuses
+while the group has probe response entries, so the WARN_ON() fires and
+new stays on the list. The probe response entries keep sharing the
+beacon IEs that now belong to the associated BSS, and read them after
+that BSS is freed:
+
+  BUG: KASAN: slab-use-after-free in nl80211_send_bss.constprop.0 (net/wireless/nl80211.c:12959)
+  Read of size 1 at addr ff1100001428e61c by task test/115
+  Call Trace:
+   nl80211_send_bss.constprop.0 (net/wireless/nl80211.c:12959)
+   nl80211_dump_scan (net/wireless/nl80211.c:13105)
+   genl_dumpit (net/netlink/genetlink.c:1026)
+   netlink_dump (net/netlink/af_netlink.c:2360)
+
+Unlink the probe response entries of new before new itself, and clear
+their beacon IEs, which they no longer share with any entry.
+
+Fixes: 0afd425b1b64 ("cfg80211: fix duplicated scan entries after channel switch")
+Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
+Link: https://patch.msgid.link/179538424838.2896923.3237950934209281172@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ net/wireless/scan.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-v2 => v3:
- - Express alignment and read width in terms of sizeof(*integer) and a u32 pointer per Muhammad Bilal
- - Drop prior v1/v2 Reviewed-by tags (Mario Limonciello, Rong Zhang, Muhammad Bilal) following rework and add Suggested-by from Muhammad Bilal
-
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
-
- drivers/platform/x86/hp/hp-bioscfg/bioscfg.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-index e6b5489aa5ed..b945e14683b0 100644
---- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-+++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.c
-@@ -38,15 +38,17 @@ struct kobj_attribute common_display_langcode =
+diff --git a/net/wireless/scan.c b/net/wireless/scan.c
+index 5f3dbf191fd1a..71119020ba4fc 100644
+--- a/net/wireless/scan.c
++++ b/net/wireless/scan.c
+@@ -3485,7 +3485,7 @@ void cfg80211_update_assoc_bss_entry(struct wireless_dev *wdev,
+ 	struct cfg80211_registered_device *rdev = wiphy_to_rdev(wiphy);
+ 	struct cfg80211_internal_bss *cbss = wdev->links[link_id].client.current_bss;
+ 	struct cfg80211_internal_bss *new = NULL;
+-	struct cfg80211_internal_bss *bss;
++	struct cfg80211_internal_bss *bss, *next;
+ 	struct cfg80211_bss *nontrans_bss;
+ 	struct cfg80211_bss *tmp;
  
- int hp_get_integer_from_buffer(u8 **buffer, u32 *buffer_size, u32 *integer)
- {
--	int *ptr = PTR_ALIGN((int *)*buffer, sizeof(int));
-+	u8 *aligned = PTR_ALIGN(*buffer, sizeof(*integer));
-+	size_t pad = aligned - *buffer;
-+	u32 *ptr = (u32 *)aligned;
+@@ -3528,6 +3528,15 @@ void cfg80211_update_assoc_bss_entry(struct wireless_dev *wdev,
+ 				rdev->bss_generation++;
+ 		}
  
- 	/* Ensure there is enough space remaining to read the integer */
--	if (*buffer_size < sizeof(int))
-+	if (*buffer_size < pad + sizeof(*integer))
- 		return -EINVAL;
- 
- 	*integer = *(ptr++);
- 	*buffer = (u8 *)ptr;
--	*buffer_size -= sizeof(int);
-+	*buffer_size -= pad + sizeof(*integer);
- 
- 	return 0;
- }
++		if (!new->pub.hidden_beacon_bss) {
++			list_for_each_entry_safe(bss, next, &new->hidden_list,
++						 hidden_list) {
++				RCU_INIT_POINTER(bss->pub.beacon_ies, NULL);
++				if (__cfg80211_unlink_bss(rdev, bss))
++					rdev->bss_generation++;
++			}
++		}
++
+ 		WARN_ON(atomic_read(&new->hold));
+ 		if (!WARN_ON(!__cfg80211_unlink_bss(rdev, new)))
+ 			rdev->bss_generation++;
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.53.0
+
+
 
