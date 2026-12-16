@@ -1,54 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417609;
-	b=w/WVufg7+8BYauRZfzIXxDOPVLZXH9xFWA+5VFLbQ3fIXqR3eoxjbKO0rfEaCOxfhV70
-	 DUizE+465dUGiyZU4WOiY5mW24A2ZsL9m7snJNQ0afMIvRHJgoqusv80ABo5M6ajs0T8T
-	 Mq8cUw8rxqz66RAHRax0YrhqA7mVvuiXJ40mPC1J9iZht5G0vr7QCMgFjK8U+T1xOlVnZ
-	 Fw/tLj+3EPulfMYR7ugXHWzH4lSX7ly2lsBRceM4C3lEYVpQ85g6+SG8eQq49UcUmr++u
-	 SAvi780jghjgo29ct/qXEm6hW9LYkdVciOfmgtqyIk9ECBtqetlpMuIA7RilO4byzZg==
+	t=1797417647;
+	b=f95rb1YC0zJIrVT87Nv/8vzTtKzk7hrIXcI11kBva+k457P3oK+QqurqQ5PzSYGIkpVJ
+	 qJxVQDnQ9+YgMXgbB6a30on/etLIKMr4TFBvT8N8ZpckzfSR3bPrvXQlGC+xRdibl8q1i
+	 59B4oAicDDzljOmO/g00FUgZeu5Vryv19rI9ZRrA+KnN4ksQdIl3A8hYzr9/wfcYg/X6u
+	 iGNt5htNmm7mZo9A+JY0dvlmqrsXZUKXuXglisYMp4jycT0tTBuHI7W0+NeNEecdsNVwx
+	 44U4h0xkcB/9sgP4YDyJJOILs5w5T7WUvCL3M6LMQb/IC/X+/5o4yEgs4P0+HlwQkeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417609;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=p2Wv1glkBtSqhlSwLYJCP3szQmkJDoth5jMypPHHrmw=;
-	b=ulK2fM2JF3WtAjbACFpSEJ1p2z88m9UL9K2u+J6mDy+FzkB1dH4NOtXaWSNKmDQQigPK
-	 FeWB6uNSFPDP4GjUAutbJLQMskJvpIYHoMlLOplKGhb1bCJ9/YXZLFab9BuBPf1zyslZX
-	 PauDDIw4McNkVj6XOpDL8xc/qAytmnbX9HVElFrTsnIy6Qsmx7J9z1ZDDSONzGRXn7uSJ
-	 Cb8Wi2APzC757ROgdeF9oAfiT3htZVlPHWnXWmjhAkHfR4ae+dRjOUT15ZPKzEp2lFdaw
-	 UZheuZat0aDDSBROGHpSFFaePKzwPi6SOhTFCnbNcVG8bpC5p6K2TLw5FeS8lZ8QVxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417647;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=h4Myi4a5Lb69zbrEKTenxohTxBaJNsp/sRlCPR8yRS0=;
+	b=xm+MVolrb3QOU2WGgeC3/7ivolANBsRI2Oq7wrvyRlo7Jdqp5N1MqP7YEjNe2K9k9QbZ
+	 O7zsugmNZUhOBiPz9vZqFm1dA3eppPFvnmFDLINwNN0/HneLO6yWLqS7OwElf4/wLIgkQ
+	 fKhh6Q86fm+QJxIbjFDnyhBHt5PtFll63Zu/9I0reXMcUrUfiCoPwweG5Aegd654V2kDD
+	 tcw2K7fNGEzTXnjIKMOaZRp4OnWuQPmuxxwsmRDZkURqowma8UfMLVu7T1sndz6aAjNxx
+	 JZiJKeP2ssa5RAF/zoN9Np/QI9fEmd5culpTyU+rSEBMKmpKmz8A4GbuJKQM1auhP6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lc0DkkMJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hteEBqHJ;
+	arc=none smtp.remote-ip=209.85.219.46
+Received: from mail-qv1-f46.google.com (mail-qv1-f46.google.com [209.85.219.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FBD60A2638;
-	Wed, 16 Dec 2026 10:40:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60693606A322
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:40:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60693606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lc0DkkMJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29FCA1F0157F;
-	Wed, 16 Dec 2026 10:40:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797417608;
-	bh=p2Wv1glkBtSqhlSwLYJCP3szQmkJDoth5jMypPHHrmw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Lc0DkkMJ7+a9hBptLQ/38V006/1CuI4D9K4v6wdEtABoD7yklyrws4cK/4b67L+Gf
-	 1KvSX/tVS8j/LMj1DPfBJifTSJVtgb04HQG+iFCOizpwdvG9DHeJ3tY0ZrW/4kzoi0
-	 V/7yUOfWTnCYUN2kEqVusDygK6zpNMvv9eEmX5aJLvKAJOGYUKIKB+i19syLbvW1TL
-	 qgWOPYrXu19AWIPcP6uKsFBaKjfhcbnAOz4KyH70/PO3Uzat9GLBZzJ5Oh0Sd53n0I
-	 DkrvgUckHmSxL4ECliOrM7i0sHvY2NL9wbIT0Jb4tMAOw5g0I6RIqJKEBHLurgHsgO
-	 Us7vWUIi+1ROg==
-Date: Wed, 16 Dec 2026 11:40:06 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: Jingyi Sun <1045704958@qq.com>
-Cc: Ray Jui <ray.jui@broadcom.com>, 
-	Scott Branden <scott.branden@broadcom.com>, bcm-kernel-feedback-list@broadcom.com, linux-pwm@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] pwm: bcm-iproc: avoid 32-bit overflow when computing
- prescale factor
-Message-ID: <ayJnL5jN0VIiFWaM@monoceros>
-References: <tencent_A72D97A733EE3ABA0715EB4214F007681B08@qq.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hteEBqHJ
+Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-923e8a3a857so17823626d6.3
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:40:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797417646; x=1798022446; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=h4Myi4a5Lb69zbrEKTenxohTxBaJNsp/sRlCPR8yRS0=;
+        b=hteEBqHJxTIkTaX45SP+gkIJDRNhmRaqd05vIzPGIfKJL7swbdSX2JZQTloQHB71Eu
+         yt4LvUqMTgJ12csdCemUBA4g/99TxZvAFIsk54LlJDIvAShcuXfRb0Gv4SiUdUdxVC4P
+         8P4N4QpVYklqZeKx27SCfNMsXEfDVhjSEx2QLmNyNSBzKFvdO+ELK8t2WtKZEuRqb4mf
+         +SaNe0Ikhvgvic5OVWLQphYBU6AZkkEochAxaRuiTPppItyHqLvxThWvMmSb9kIpiabo
+         evfribneaYeecDhl4R2LBoBRu2EkQSyT+rimC5Tvea7mWzU8pMK2vBGC8gOYnnsyBKXQ
+         9ojQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797417646; x=1798022446;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=h4Myi4a5Lb69zbrEKTenxohTxBaJNsp/sRlCPR8yRS0=;
+        b=mimb2f8SyaR/RungCW1fdGfLTWLK9FI7GB4JU8bJoaGbcd+z+S6OvlGjEvU6DretSm
+         Rj8f3d9OTriXKqr9TEzgYRl01z1aF8RwQr4z/CAsUgtYJUDDhUcLVUy+zsuLG+0Rn98T
+         Y1o3RrtEGowdRii1zpFWvSyMpEqLjbHfmUEsvA0UtHf0KDTpeWmUL4QK+nUKUtSl1Yu3
+         YJG8+l9d7Qzy4yQNB3ggwcKw4BoLSYw953n3a1jOiadGnUjchqc0Pm+ifDsaaw6j5BdX
+         ZykQmTrLvv6aL+9t0R+7znKFXfXKjPeoOH7dxxNFsVmqSTbYaFB/BnwcAYBfdJHnuDyQ
+         0daw==
+X-Forwarded-Encrypted: i=1; AL+hErFopk7X6QLsqyg8WYIEFMRcr/kjhSKACXV45MNheU2hewbg85TfBY91FHg+Gb3XrcfoKPcmFH8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFjo/o0x8BBXxkErdbzDVCQRiPjg2MyoOb7SnHyOsD40Csb5g7C
+	K7DL5guHWKPti5HvtsQs4tiAZ9QME5Adj4q54sa9TvxAyRRW1tuSIFaqoT4k/D3H
+X-Gm-Gg: AZFdTZfSFSPiz3SIyFTlJfLVJsWmMHefuBIQPh9KQCXOWzBVbnBAOggzsQQ5BEp5w5T
+	L09cps+hG410ZYWOmaXgBf/zpHlZzSkkuMgDlnKq6dRsbm/trCmMMTJhjxCSCL5ho0QomhI6g8/
+	Un4wmMzn4ZjBgaUeQp3bnFHiAIQTbKGQoYnaYbTWoiZUplrEzAxtxDIvuDLlKZQ0o8Ojp5vrSSK
+	GVLIChTGdWs5RNDpBTj86GMetEZ4qc6iHxwjjbkXtVgqlhrtSYnp82ahPwCpOya9qp+FAJIOtlc
+	j2ogB+M/oenwijH6ClPUUZO85Mr28gI4kYR/KG75Ytvl1k2j4dLxfipVemfLkw4Tx4S/GsNt4Vr
+	mN4sHEMYItfcTwruXYl3XJhJNJR0JZ4w613rHps3cPdLZfBUSccdWfnvk5/89nmfmyMFYJBtywd
+	kNYqfuOKbhjbh/orhaygAA/J2iwanCxq3lYsjbpbYbKVEEkwz2Bq6NsrIZME0ANohMmqK5tkZfA
+	koZRaqImEFnJm9pAPKuHcndMlXi8O2eqSREh9UYuNQVM7Sds8jQivHlpiYr1AofF02VyCQplgku
+	zYATerL4OxkCBLQeCIJjtEdSiavXUd8XO2CSsE1yX7WyxBQZImeuXqjOp9bcAaEBFpd9vzuCI3c
+	I/hgOxA==
+X-Received: by 2002:a05:6214:5d8e:b0:924:3054:ed3e with SMTP id 6a1803df08f44-924364cb9b0mr34970426d6.1.1797417646220;
+        Wed, 16 Dec 2026 02:40:46 -0800 (PST)
+Received: from houminxi ([61.170.224.199])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d38e0sm15988926d6.15.2026.12.16.02.40.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 02:40:45 -0800 (PST)
+From: Minxi Hou <houminxi@gmail.com>
+To: netdev@vger.kernel.org
+Cc: aconole@ovn.org,
+	davem@davemloft.net,
+	dev@openvswitch.org,
+	echaudron@ovn.org,
+	edumazet@kernel.org,
+	horms@kernel.org,
+	i.maximets@ovn.org,
+	i.maximets@redhat.com,
+	jesse@nicira.com,
+	jhs@mojatatu.com,
+	kuba@kernel.org,
+	linux-kselftest@vger.kernel.org,
+	matttbe@kernel.org,
+	pabeni@redhat.com,
+	paulb@nvidia.com,
+	shuah@kernel.org,
+	stable@vger.kernel.org,
+	tgraf@suug.ch,
+	willemb@google.com,
+	zoltan.kiss@citrix.com
+Subject: [PATCH net v8 0/3] net: openvswitch: fix a feature leak on a failed change
+Date: Wed, 16 Dec 2026 05:40:10 -0500
+Message-ID: <20261216104013.2701388-1-houminxi@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,110 +113,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="flrmm732x4lwqhjf"
-Content-Disposition: inline
-In-Reply-To: <tencent_A72D97A733EE3ABA0715EB4214F007681B08@qq.com>
+Content-Transfer-Encoding: 8bit
+
+A failed OVS_DP_CMD_SET can change the datapath features even though
+it returns an error. Update the features only after the per-CPU port
+IDs have been set. The first patch fixes a separate issue: an upcall
+must use the same features for zerocopy and padding.
+
+LLM-assisted code inspection identified both issues. The failed SET
+was reproduced on the unfixed kernel. The upcall race was not
+triggered. The OVS selftests passed on the patched kernel, including
+dp_features and dp_features_recirc.
+
+Signed-off-by: Minxi Hou <houminxi@gmail.com>
+---
+v8: https://lore.kernel.org/netdev/20261127173039.ovs-features-v7-1-houminxi@gmail.com/
+- Shorten the comments and commit messages following Aaron Conole's
+  review. Use ovs_fail() for test diagnostics and fold the feature
+  lookup into the check.
+
+v7: https://lore.kernel.org/netdev/20261124145033.627044-1-houminxi@gmail.com/
+- Clarify the upcall and reference counting comments. Propagate the
+  add-dp exit status in ovs_add_dp().
+
+v6: https://lore.kernel.org/netdev/20261118065435.2367014-1-houminxi@gmail.com/
+- Split the upcall fix into a separate patch with its own Fixes tag.
+
+v5: https://lore.kernel.org/netdev/20261115163134.3202677-1-houminxi@gmail.com/
+- Use an empty per-cpu-pids attribute to test a rejected SET.
+
+v4: https://lore.kernel.org/netdev/20261110174651.972936-1-houminxi@gmail.com/
+- Report test failures outside the sandbox log.
+
+v3: https://lore.kernel.org/netdev/20261108123424.2825403-1-houminxi@gmail.com/
+- Use one setter for the feature bits and split out the recirc test.
+
+v2: https://lore.kernel.org/netdev/20261107113403.797779-1-houminxi@gmail.com/
+- Skip the recirc check only on EOPNOTSUPP and update the test config.
+
+Minxi Hou (3):
+  net: openvswitch: read the datapath features once when sending an
+    upcall
+  net: openvswitch: do not record user features when the change fails
+  selftests/net/openvswitch: check that a failed set keeps the features
+
+ net/openvswitch/datapath.c                    |  63 +++++--
+ net/openvswitch/datapath.h                    |   4 +-
+ .../testing/selftests/net/openvswitch/config  |   3 +
+ .../selftests/net/openvswitch/openvswitch.sh  | 157 ++++++++++++++++++
+ .../selftests/net/openvswitch/ovs-dpctl.py    |  67 ++++++++
+ 5 files changed, 276 insertions(+), 18 deletions(-)
 
 
---flrmm732x4lwqhjf
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH] pwm: bcm-iproc: avoid 32-bit overflow when computing
- prescale factor
-MIME-Version: 1.0
+base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
+-- 
+2.56.1
 
-Hello,
-
-On Sun, Dec 13, 2026 at 12:11:23PM +0800, Jingyi Sun wrote:
-> In iproc_pwmc_get_state() and iproc_pwmc_apply(), prescale is an
-> unsigned long bounded by IPROC_PWM_PRESCALE_MAX (0x3f =3D 63), and
-> NSEC_PER_SEC is 1000000000L.  On 32-bit ARM SoCs, multiplying
-> NSEC_PER_SEC by (prescale + 1) is evaluated in 32-bit arithmetic before
-> being stored in the u64 variables multi and div.
->=20
-> For any prescale >=3D 4 (60 out of 64 valid hardware prescaler settings),
-> the product exceeds UINT_MAX and wraps modulo 2^32 (e.g. prescale =3D 5
-> computes 1,705,032,704 instead of 6,000,000,000), producing wrong period
-> and duty cycle values in both get_state() and apply().
->=20
-> Cast NSEC_PER_SEC to u64 before multiplying by (prescale + 1).
->=20
-> Fixes: daa5abc41c80 ("pwm: Add support for Broadcom iProc PWM controller")
-> Cc: stable@vger.kernel.org
->=20
-> Signed-off-by: Jingyi Sun <1045704958@qq.com>
-
-Did you hit that issue on such a hardware in real life, or are you just
-fixing an issue found by an static checker or an AI?
-
-> ---
->  drivers/pwm/pwm-bcm-iproc.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->=20
-> diff --git a/drivers/pwm/pwm-bcm-iproc.c b/drivers/pwm/pwm-bcm-iproc.c
-> index dc1e792b1e08..873e577afa84 100644
-> --- a/drivers/pwm/pwm-bcm-iproc.c
-> +++ b/drivers/pwm/pwm-bcm-iproc.c
-> @@ -97,7 +97,7 @@ static int iproc_pwmc_get_state(struct pwm_chip *chip, =
-struct pwm_device *pwm,
->  	prescale =3D value >> IPROC_PWM_PRESCALE_SHIFT(pwm->hwpwm);
->  	prescale &=3D IPROC_PWM_PRESCALE_MAX;
-> =20
-> -	multi =3D NSEC_PER_SEC * (prescale + 1);
-> +	multi =3D (u64)NSEC_PER_SEC * (prescale + 1);
-> =20
->  	value =3D readl(ip->base + IPROC_PWM_PERIOD_OFFSET(pwm->hwpwm));
->  	tmp =3D (value & IPROC_PWM_PERIOD_MAX) * multi;
-> @@ -133,7 +133,7 @@ static int iproc_pwmc_apply(struct pwm_chip *chip, st=
-ruct pwm_device *pwm,
->  	while (1) {
->  		u64 value, div;
-> =20
-> -		div =3D NSEC_PER_SEC * (prescale + 1);
-> +		div =3D (u64)NSEC_PER_SEC * (prescale + 1);
->  		value =3D rate * state->period;
->  		period =3D div64_u64(value, div);
->  		value =3D rate * state->duty_cycle;
-
-The patch looks good, however looking into iproc_pwmc_apply() there are
-a few more overflow issues:
-
- - `value =3D rate * state->period` might overflow
- - `div64_u64(value, div);` might return a value bigger than U32_MAX
-   that is then discarded when assigned to period (which has type u32).
-
-The same two issues happen identical on the two following lines for the
-duty cycle calculation.
-
-Then orthogonal to the overflow issues there is more opportunity for
-improvement:
-
- - calculate prescale without a loop
- - convert the driver to waveform
-
-Not sure addressing those is sensible without the hardware to test.
-
-If you want to address all overflow issues, I'd wait. Otherwise I apply
-your patch and add fixing the remaining issues on my todo list.
-
-Best regards
-Uwe
-
---flrmm732x4lwqhjf
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsiaoMACgkQj4D7WH0S
-/k7SyAf9GnJ1oN7ssUynLr5oMjPoWxj+PufrHWUIpnTnBCYI/kqqLx/QQr3HeYp0
-4Gh3w5C7z9GC0Xrs6oo6CjLtfwlx33FwRbdPZNpMsnBpztcN/1KQi0yqcRbaRrwe
-U2Wp41XTAWuT6W6tTG/HVdfZm2nEyGvBtblQc4AUV+u96BxmOAtz1lwP78akd05I
-/Ly7PG/uUPZu5OQcdWncxdNbQVbehdizSvlAvi1rSoD5MjQ5/PNOgxCUmY6D3ZR3
-+Caz6Dyj+LjPcV340lco/TUrf8lciWly/r4YvHtGbvg7+s3NsVs9Pb6b59lUKsem
-3NPCizFOERN/vGqSWLGefQ8ft3aIrg==
-=W8eD
------END PGP SIGNATURE-----
-
---flrmm732x4lwqhjf--
