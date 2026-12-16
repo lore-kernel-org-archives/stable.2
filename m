@@ -1,59 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438352;
-	b=c3gwHhNPZhIm0ySmSkj/HOyanq2riocU9iN/GzEmheSQcJSaNzpSynb9g6NbGZ0Qd1gM
-	 FxzJUT0vAz0cYlqYToCRNvHQy7OTPdKVOV0SwoG1PWF5tP1pBiAG5FpxLLI3t5hU8TWB0
-	 nPprff8QPKSZBvj6gMjrDJOc74SDDa/JOGsmAVtPKkX+4N9NlrX0oszJGxWDX9EHx4bb0
-	 1h51hGGH2sIx5u6wSprFchHze+qIz0TyFc8rrnAFDK5rw9V+lopERsaDZ5Mqo57vDd9ld
-	 EO8SNnfQsvO0LGYhK5Eut6jmoCQj4HSj8crvZLB0ItB3CMbp7KX/hVoUwu0mmO0netQ==
+	t=1797438354;
+	b=HYGnp1SieC7SclVgl/QMnbOHLYuy/KOWYLp/F4H/1xThS64/2VMdHS9KBmd6VADpuWOB
+	 V5geWIlfc3Kq2z1zYDJSbte7yQrKx57iUZ+wJnIIvPnxClfUT0GZjdoEpCXQiiDxNI9td
+	 IelwSi2+ioe2V8xGsNkg/fofZsVm1D6B3kSW9Gb9h08x0qcDufetL3xS5Cj3LxhnOEBUv
+	 T7dy8/2gfmjZvH4mN9wYH7+vMsS4bdEl/uRfjY1/lIB9QCBw4NeZX2aFhRu1lLCjvkmDl
+	 /7Cd3F/vUheHOoca/4r1H9QpC4+5xHXYT9PjKHLpx7YMGcvkufUXaP/5H4WKkpL42Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438352;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QHhWKIw97h/BhvIqayVW0PeSPoApYcJvBDPkuqZ4Soc=;
-	b=qWtwD714fXs2eSKP2GaxOdGeL0uFf87pKINia9jsf3U8FtaKI0QE5drN3z3ZyBmTlIDs
-	 FfH7GXC6r7L7mVhwr6fyhrgfg4+8P2xj9Y2jeOBSvytDBmn7YdZsgPfbewL473TCP0TNG
-	 y6CMQQ3tLAIZQ2k8phVSuOWPZf0zXzS44tJZ+YDyol2W/sAFWy6Upd9yQn23a7jkipajQ
-	 A7xs/JUKHQJswchbnSyDQCniH2q31Ft4jdo94NrZ5QooUoov5fF4nFlODH2GYSekPXwmc
-	 epFJJRE6jB6OyfOtAZwBjTLlQHuGnnSCGlMEZCOVCYuxkSVoxrc9/z2ZyQwWmSOdaFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438354;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
+	b=XoinqkKpqQpjcaEL0KpwEO/VufMPmeej7jtw7tuN5KGXw2xtyApRT9E0rAvS12CsDw9K
+	 GYOHJLbMm8ZGtpI06YCqAvTO0Li6dsCoXidMItxzEXJt2Z4/U2yGxVFz1wQUQb/EOTuZL
+	 dezSzck1Q1UUGc3lOyG6zTYMfTK4XIJSyBxluQMbLEVoA/OdkRa09HoFklpxkgJ8VYHFo
+	 ztWNbhtLdMg3qB5JDsWE02NcgaiG3r956JzkPfYbqp+Q5ABebn3mgYTQSebLJpLtt7wJJ
+	 GkIQGhkNTxEad7l5ZN0J4t5i1BMIELZc2svt9OQts2hzkMd2QUYQXTeTYNeUPopYUfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lxzcGSg3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Z/RSTEXt";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="Z/RSTEXt";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 856CB606A327;
-	Wed, 16 Dec 2026 16:25:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FD04606A31D;
+	Wed, 16 Dec 2026 16:25:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8FD04606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lxzcGSg3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6F951F00936;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Z/RSTEXt;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ExPSPgp8;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Z/RSTEXt
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id AB1EF1F822;
 	Wed, 16 Dec 2026 16:25:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438352;
-	bh=QHhWKIw97h/BhvIqayVW0PeSPoApYcJvBDPkuqZ4Soc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lxzcGSg3cst7IDdLtKI45KsBW+3Wxh6f7SxLrn+Jv6EpegwHtJRgAsQpX+NKScTyU
-	 hFN7g0a1Tx+fjrvWH5EVpgLZ/59g/LBrUOlpQcpWgF+CG9DRFu7LmpZqlFt7T5Ak0Q
-	 YrTXDo0FctUh/8+2bIjtPfiyNYJslCsMamlUuKWk=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Valerio Setti <vsetti@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Mark Brown <broonie@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 274/986] ASoC: meson: aiu-fifo: prevent sleeping when spinlock is held
-Date: Wed, 16 Dec 2026 15:42:13 +0100
-Message-ID: <20261216145335.927627182@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-References: <20261216145329.350441726@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797438351; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
+	b=ExPSPgp87Zfia79Ecftvs+HmR73Ii5dvazhq/3ulUYK2YVXPdjWy8Vd0Njv2o73ORFpbL2
+	r332Nd/iXx92hsc2zM+Du2T9rtoOl/xlWcYbW9Vhenmo0ZfGKn/q79EYXlUrKSrmQPpYz7
+	Qg0/pIiWkgSnfoonDx2GpuoxbS3C1MM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797438351;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
+	b=Z/RSTEXtf+f6zBKwBFDvQLqofBIa2KrNiLED5BFL70hdRYz6xI3v3ViBqDqUdAZZgzcGZx
+	QIP8cFaZCbN3hMAA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797438351; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
+	b=ExPSPgp87Zfia79Ecftvs+HmR73Ii5dvazhq/3ulUYK2YVXPdjWy8Vd0Njv2o73ORFpbL2
+	r332Nd/iXx92hsc2zM+Du2T9rtoOl/xlWcYbW9Vhenmo0ZfGKn/q79EYXlUrKSrmQPpYz7
+	Qg0/pIiWkgSnfoonDx2GpuoxbS3C1MM=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797438351;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=j4sBzd55HOAf1gGI4+0HW1tPh4v3Hkn8fl+IDE1e0CQ=;
+	b=Z/RSTEXtf+f6zBKwBFDvQLqofBIa2KrNiLED5BFL70hdRYz6xI3v3ViBqDqUdAZZgzcGZx
+	QIP8cFaZCbN3hMAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 9181113505;
+	Wed, 16 Dec 2026 16:25:51 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id Af0CIY+7ImslHgAAD6G6ig
+	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 16:25:51 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 3772A13D9F0; Wed, 16 Dec 2026 17:25:51 +0100 (CET)
+Date: Wed, 16 Dec 2026 17:25:51 +0100
+From: Jan Kara <jack@suse.cz>
+To: Theodore Tso <tytso@mit.edu>
+Cc: Jan Kara <jack@suse.cz>, Lingxing Guo <lingxing.guo@linux.dev>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+	Harshad Shirwadkar <harshadshirwadkar@gmail.com>, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
+Message-ID: <kc56qvbeywk3o36co6yvggfk4337ivhzhckxrccc7ekgoivwlq@5hcekv3qzvac>
+References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
+ <20261210085302.1836366-1-lingxing.guo@linux.dev>
+ <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
+ <ayIt9YfJQh8igazl@mit.edu>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,189 +117,95 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayIt9YfJQh8igazl@mit.edu>
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_TLS_LAST(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCPT_COUNT_TWELVE(0.00)[16];
+	RCVD_COUNT_THREE(0.00)[3];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[suse.cz,linux.dev,dilger.ca,linux.alibaba.com,linux.ibm.com,gmail.com,huawei.com,goodmis.org,kernel.org,efficios.com,vger.kernel.org];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.com:email]
+X-Spam-Score: -11.30
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+On Wed 16-12-26 01:45:40, Theodore Tso wrote:
+> On Tue, Dec 15, 2026 at 03:00:52PM -0500, Jan Kara wrote:
+> > > Add the NON_EXTENT reason and report the missing counters in the fast
+> > > commit statistics tracepoint. Extend KUnit coverage for directory
+> > > formats, create-only updates, whiteouts and ineligible TID tracking.
+> > 
+> > Adding tests is good but:
+> > 1) The functionality that's easy to test from shell / with xfs_io etc.
+> > should go to fstests.
+> > 
+> > 2) Tests should be a separate commit not to clutter this patch with kernel
+> > functional changes.
+> 
+> So there are tradeoffs here.  KUnit tests are much faster to run that
+> xfstests --- it's one of the reasons why for things which can be
+> tested easily using unit tests.  Even if your LLM (with the
+> appropriate agentic skills / instructions) can automatically build
+> S390 kernels and run them under qemu to catch big-endian bugs, or run
+> kvm-xfstests[1], it's *slow* compared to KUnit tests.  (And the AI
+> Slop patches coming from security labs don't seem to care about
+> correctness or verification.  Sigh...)
+> 
+> [1] https://github.com/tytso/teds-kernel-skills/blob/main/skills/kvm-xfstests/SKILL.md
 
-------------------
+Yeah, I understand your reasons, they are valid, but it's not only that
+fstests are easier to review but also they are easier to generalize for
+other filesystems / other filesystem configurations. As you say it's a
+tradeoff...
 
-From: Valerio Setti <vsetti@baylibre.com>
+> It is true that the KUnit tests are are much harder to review.  The
+> way I've been dealing with it is a do first pass I filter out the test
+> code, using a script like mbox_filterdiff.py (see attached).  One of
+> the reasons why I've been keeping the fix+test in the same patch is
+> makes it easier to cherry pick or reorder patches, and it also reduces
+> the sheer *number* of commits.
+> 
+> For example, in the course of generating KUnit tests for jbd2, the
+> incidental bugs found while the LLM wrote the KUnit tests, resulted 30
+> bug fix commits, and then when I ran that 30 patch series against
+> Sashiko, it found another 11 pre-existing issues which I also fixed
+> up, for a total of 41 bug fix commits to jbd2.  So the bug fixes found
+> in the course of agentically creating the KUnit test was nearly 3
+> times as many as the commits for the needed to implment the KUnit
+> tests.
+> 
+> I'm still in the process of validating those bug fixes commits and
+> deduping them against the patches that have come in recently, and I'll
+> look at trying to split up the bug fixes themes which can go in
+> separate a few patch series.  But doubling the number of patches (and
+> hence e-mails to linux-ext4) isn't necessarily a feature...
 
-[ Upstream commit 0d40a91ca56e727851fddf3567982e14bcdbde5b ]
+I'm not convinced doubling the number of patches is really a problem (at
+least it's less annoying for me than having to filter patches through a
+complex script ;) and the separation of tests also has the advantage that
+one can just quickly skim through test patches whereas I pay much more
+attention to kernel code changes. But I guess preferences can differ.
 
-dai_links in the gx-card are atomic which means that the DAI trigger
-callback is called with the spinlock held. This means that usage of
-potentially sleeping functions (e.g. mutexes) is not allowed here.
-
-'snd_soc_component_write'/'snd_soc_component_read' take the component's
-io_mutex on entry.
-
-Replace usage of these functions in:
-- 'aiu_fifo_i2s_trigger'
-- 'fifo_spdif_trigger'
-- 'aiu_fifo_pointer'
-
-This is meant to resolve the following runtime bug found while starting I2S
-playback on an OdroidC2 device where the kernel was built enabling
-CONFIG_DEBUG_ATOMIC_SLEEP and CONFIG_PROVE_LOCKING:
-
-  Playback device is hw:0,0
-  Stream parameters are 44100Hz, S16_LE, 2 channels
-  Sine wave rate is 1000.0000Hz
-  Rate set to 44100Hz (requested 44100Hz)
-  Buffer size range from 128 to 262144
-  Period size range from 64 [   21.012074] BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
-  [   21.018009] in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 267, name: speaker-test
-  [   21.026184] preempt_count: 1, expected: 0
-  [   21.030151] RCU nest depth: 0, expected: 0
-  [   21.034205] locks held by speaker-test/267: 1, last CPU#3:
-  [   21.039638]  #0: ffff000003dbd910 (&group->lock#2){....}-{3:3}, at: snd_pcm_stream_lock_irq+0x40/0x60
-  [   21.048782] irq event stamp: 5274
-  [   21.052059] hardirqs last  enabled at (5273): [<ffff800081494240>] _raw_spin_unlock_irq+0x38/0x80
-  [   21.060856] hardirqs last disabled at (5274): [<ffff8000814935c8>] _raw_spin_lock_irq+0x80/0x90
-  [   21.069481] softirqs last  enabled at (5238): [<ffff8000800f9aec>] handle_softirqs+0x584/0x5e0
-  [   21.078020] softirqs last disabled at (5231): [<ffff800080010324>] __do_softirq+0x1c/0x28
-  [   21.086133] CPU: 3 UID: 0 PID: 267 Comm: speaker-test Not tainted 7.3.0 #2 PREEMPT
-  [   21.086141] Hardware name: Hardkernel ODROID-C2 (DT)
-  [   21.086145] Call trace:
-  [   21.086149]  show_stack+0x20/0x40 (C)
-  [   21.086160]  dump_stack_lvl+0x6c/0x98
-  [   21.086171]  dump_stack+0x18/0x24
-  [   21.086179]  __might_resched+0x160/0x230
-  [   21.086189]  __might_sleep+0x50/0x90
-  [   21.086197]  __mutex_lock+0x64/0x8a0
-  [   21.086206]  mutex_lock_nested+0x2c/0x40
-  [   21.086215]  snd_soc_component_write+0x38/0x80
-  [   21.086227]  aiu_fifo_i2s_trigger+0x74/0x90
-  [   21.086237]  soc_dai_trigger.part.0+0x44/0x90
-  [   21.086246]  snd_soc_pcm_dai_trigger+0x174/0x280
-  [   21.086255]  soc_pcm_trigger+0xe4/0x1f0
-  [   21.086265]  dpcm_dai_trigger_fe_be+0x30/0xb0
-  [   21.086276]  dpcm_fe_dai_do_trigger+0x11c/0x1a0
-  [   21.086287]  dpcm_fe_dai_trigger+0x40/0x60
-  [   21.086296]  snd_pcm_do_start+0x4c/0x80
-  [   21.086307]  snd_pcm_action_single+0x50/0xc0
-  [   21.086316]  snd_pcm_action+0x88/0xb0
-  [   21.086325]  snd_pcm_start+0x2c/0x40
-  [   21.086335]  __snd_pcm_lib_xfer+0x660/0x810
-  [   21.086345]  snd_pcm_common_ioctl+0xa20/0x17e0
-  [   21.086356]  snd_pcm_ioctl+0x3c/0x60
-  [   21.086366]  __arm64_sys_ioctl+0xac/0x110
-  [   21.086376]  invoke_syscall+0x5c/0x120
-  [   21.086386]  el0_svc_common.constprop.0+0x48/0xf0
-  [   21.086395]  do_el0_svc+0x24/0x40
-  [   21.086404]  el0_svc+0x54/0x3b0
-  [   21.086414]  el0t_64_sync_handler+0xa0/0xf0
-  [   21.086424]  el0t_64_sync+0x198/0x1a0
-
-Note: the return value of 'regmap_read' in 'aiu_fifo_pointer' is
-intentionally ignored. Regmap is MMIO here and read failures shouldn't
-happen. Also 'axg-fifo.c' is doing the same in its 'axg_fifo_pcm_pointer'.
-
-Fixes: e8712315c44d ("ASoC: soc-component: use io_mutex correctly")
-Fixes: 6b59c53c8adc ("ASoC: meson: aiu: fifo-spdif: soft reset the S/PDIF datapath on start/stop")
-Signed-off-by: Valerio Setti <vsetti@baylibre.com>
-Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
-Link: https://patch.msgid.link/20261113-aiu-fifo-fix-sleep-on-spinlock-v2-1-f72015c933bf@baylibre.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- sound/soc/meson/aiu-fifo-i2s.c   | 15 ++++++++++++---
- sound/soc/meson/aiu-fifo-spdif.c | 14 ++++++++++----
- sound/soc/meson/aiu-fifo.c       |  3 ++-
- 3 files changed, 24 insertions(+), 8 deletions(-)
-
-diff --git a/sound/soc/meson/aiu-fifo-i2s.c b/sound/soc/meson/aiu-fifo-i2s.c
-index eccbc16b293ad..8f785241585df 100644
---- a/sound/soc/meson/aiu-fifo-i2s.c
-+++ b/sound/soc/meson/aiu-fifo-i2s.c
-@@ -5,6 +5,7 @@
- 
- #include <linux/bitfield.h>
- #include <linux/clk.h>
-+#include <linux/regmap.h>
- #include <sound/pcm_params.h>
- #include <sound/soc.h>
- #include <sound/soc-dai.h>
-@@ -48,14 +49,22 @@ static int aiu_fifo_i2s_trigger(struct snd_pcm_substream *substream, int cmd,
- 				struct snd_soc_dai *dai)
- {
- 	struct snd_soc_component *component = dai->component;
-+	unsigned int val;
-+	int ret;
- 
- 	switch (cmd) {
- 	case SNDRV_PCM_TRIGGER_START:
- 	case SNDRV_PCM_TRIGGER_RESUME:
- 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
--		snd_soc_component_write(component, AIU_RST_SOFT,
--					AIU_RST_SOFT_I2S_FAST);
--		snd_soc_component_read(component, AIU_I2S_SYNC);
-+		ret = regmap_write(component->regmap, AIU_RST_SOFT, AIU_RST_SOFT_I2S_FAST);
-+		if (ret < 0)
-+			return snd_soc_ret(component->dev, ret,
-+					   "Failed to write register on trigger");
-+
-+		ret = regmap_read(component->regmap, AIU_I2S_SYNC, &val);
-+		if (ret < 0)
-+			return snd_soc_ret(component->dev, ret,
-+					   "Failed to read register on trigger");
- 		break;
- 	}
- 
-diff --git a/sound/soc/meson/aiu-fifo-spdif.c b/sound/soc/meson/aiu-fifo-spdif.c
-index a9861c5d66374..297834bce1c7a 100644
---- a/sound/soc/meson/aiu-fifo-spdif.c
-+++ b/sound/soc/meson/aiu-fifo-spdif.c
-@@ -69,15 +69,21 @@ static int fifo_spdif_trigger(struct snd_pcm_substream *substream, int cmd,
- 	case SNDRV_PCM_TRIGGER_START:
- 	case SNDRV_PCM_TRIGGER_RESUME:
- 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
--		snd_soc_component_write(component, AIU_RST_SOFT,
--					AIU_RST_SOFT_958_FAST);
-+		ret = regmap_write(component->regmap, AIU_RST_SOFT, AIU_RST_SOFT_958_FAST);
-+		if (ret < 0)
-+			return snd_soc_ret(component->dev, ret,
-+					   "Failed to write register on trigger");
-+
- 		fifo_spdif_dcu_enable(component, true);
- 		break;
- 	case SNDRV_PCM_TRIGGER_SUSPEND:
- 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
- 	case SNDRV_PCM_TRIGGER_STOP:
--		snd_soc_component_write(component, AIU_RST_SOFT,
--					AIU_RST_SOFT_958_FAST);
-+		ret = regmap_write(component->regmap, AIU_RST_SOFT, AIU_RST_SOFT_958_FAST);
-+		if (ret < 0)
-+			return snd_soc_ret(component->dev, ret,
-+					   "Failed to write register on trigger");
-+
- 		fifo_spdif_dcu_enable(component, false);
- 		break;
- 	default:
-diff --git a/sound/soc/meson/aiu-fifo.c b/sound/soc/meson/aiu-fifo.c
-index b222bde1f61bb..1b4f4c30301be 100644
---- a/sound/soc/meson/aiu-fifo.c
-+++ b/sound/soc/meson/aiu-fifo.c
-@@ -5,6 +5,7 @@
- 
- #include <linux/bitfield.h>
- #include <linux/clk.h>
-+#include <linux/regmap.h>
- #include <linux/dma-mapping.h>
- #include <sound/pcm_params.h>
- #include <sound/soc.h>
-@@ -38,7 +39,7 @@ snd_pcm_uframes_t aiu_fifo_pointer(struct snd_soc_component *component,
- 	struct snd_pcm_runtime *runtime = substream->runtime;
- 	unsigned int addr;
- 
--	addr = snd_soc_component_read(component, fifo->mem_offset + AIU_MEM_RD);
-+	regmap_read(component->regmap, fifo->mem_offset + AIU_MEM_RD, &addr);
- 
- 	return bytes_to_frames(runtime, addr - (unsigned int)runtime->dma_addr);
- }
+								Honza
 -- 
-2.53.0
-
-
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
