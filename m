@@ -1,52 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436110;
-	b=T0Bz68p8LiXx2UZ61fh9tUkZAI7pi8rms/JxF9fZlsfCKQmQlL0E1BFSM2QgTTf6hhA8
-	 LY3Abw/8nYiB1EMXawVHn9rZ1A7GgVZCqpE/lRx5G8fd3pd7WMTqOzp6+53i+RGqAFUw5
-	 tnHqpxdIrWOcgkqn+lAovXuDj8tX/0NkJCJ9zECQ56fS2sibuyLeITaQG4ZqYIBWEBmq/
-	 S/YommFjNmQnDl3QUnYjkj/7oLmJzB+h9tCKhyYF1nzwPq3mcCZ4LJEGiN7Uamm9JddJG
-	 1RmqF8JfNFlhZsDDujnb1LAPa6ULDlvNzmQJYy//4qHnJEagOwsOze2z1MGpvHDgKuA==
+	t=1797436111;
+	b=P3ukG0dOpeJ/z2KrrHIkLzON1JZG7aXEngqwG/9U1IjgiLpoB0qE2TibtWG54QS9KxND
+	 mWuezygT3At0yE26WUP9halFqUqF+XbOTILUOXUXJNvCsgVtAGN9x778SlnG5uY+xNbWw
+	 Y15B1+IMbDBHL5QrnipVnf1+vTO06imMti2GmJyS+81FF2XO+ycB1Wy8khCUZU6sp3VMM
+	 aLjG5QEj5kwlOZYbU+b9sRwXtu/ox2+jDQKeqanhHClKc5FkozT+MYZDPIcGjer2YOzia
+	 rAb+jVdIF1zaGFZYkTZ8GHFA+NwugIumrFJbqrRdaXmlOL7EfnrzFS1yL3qVIG68OKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436111;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Cel4Kjz7f9NjgDFXKz/GR6psNfckl60oGmvFD7hge54=;
-	b=COMuInEpplZMg5dUaq4HlO4xiiQ27czd6YTXGCo8J2jIN5jpKowI5V0IR5/stKtLShzh
-	 Est2OFzjuknVB2pkKfEsAXV6CkPTjewzp3fEvLoEToHPg2T2YpTo8ObxPkvDwxPZquK+K
-	 ZvrXIF0SF0/tWCUHrwD8kMIDBxivk/p+ci1X0ArZdfFGUlW1PfQomG+RfU7PAK9KpiZDm
-	 HLN/TTr4PQgR/8GFMaAbfMA1Drs8kGCEIXOiIsM7XI8l7Cnr1txncijvscgbJdoc4DorD
-	 wleITeGJwe4WxVQ0y53nr9BfrqZl6H4UTiCnC+rMwscrblZTuQzmRjDh3Ud0Y0Xc2gQ==
+	bh=Ou+enrxjo8CQoPpeDmrftG0TxTIB+3Ass3FzRrZxh3g=;
+	b=aqa86GkdHFqt1tnzIkOMCwOichJmA3zf20gALc6LehvMS3fQzDsIPiNuViiwCMXZKQmI
+	 QvXICjyOyiqE8DVaTsQ8QzUO4nsDDuR55BVckxxQx+/9Y0yJqSmZz9kSrv/9Bwl0yFTDC
+	 P9hQSNaOZDKbdMG/chGdtPAlV2UipzMJqi6PZTz4e2GHY4J2+bT1O/JtpAzhBlY6PJOWU
+	 rO6hnQ/lO5AgIYY8Y3Ed6/s5ESO6/2bH1BpjC6pPgVL5BH5y9HfqLYDQm+5xDvqZR2vyc
+	 80RLuUYg8sPxRizfj8iyCuwC1Ph0CIQF4Eg//eXUfHXfnZIc43vc/VbY+FCaMSW8bNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aYHOsKOA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjS6kOBd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD49606A326
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:48:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36EF0606A326
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:48:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aYHOsKOA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 930691F01565;
-	Wed, 16 Dec 2026 15:48:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjS6kOBd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DDA21F01566;
+	Wed, 16 Dec 2026 15:48:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797436110;
-	bh=Cel4Kjz7f9NjgDFXKz/GR6psNfckl60oGmvFD7hge54=;
+	s=k20260515; t=1797436111;
+	bh=Ou+enrxjo8CQoPpeDmrftG0TxTIB+3Ass3FzRrZxh3g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aYHOsKOA3uNUCu72I7AU+YCVHcuJtnFZMy7h//M0VnRPpTnBtpCecZLPA7cc69nLC
-	 L8KfKbeOEfn6Z/Tfop6TCjc9TIqvu4P15V41M0WJW5daslRPisekuR3/WhMz1/zNRD
-	 ptUzWMV6HvulMv/hui86/3P/qXIBjnW1o2McElsRiSVEzbcwmf6mKDjysvwMmj5ibJ
-	 JsCmhvYFC38nvNeFbaytv77qGvjLReT9Y5lgSp5d2M3B5JTTAT4Ce1taA6ura3rDQh
-	 ppQpbL8HNp3S46sn55sO0NGR9oBROR7Y3pvqq/NAtffsjsL+Ujq+oLEcg1/iEF+zqK
-	 hWntbZ1nv7vqw==
+	b=WjS6kOBdefeg+XuJ1D5UPCvYY3IC4JOXOm7TRwhcwl5bizW0LakXv/e7toY6pmyvz
+	 twa1sLnqnVQpim1sJsiDAleu91Hf3C4SFyB6ftWJ4TkXPTfyuRFZEaP4LUdgtNWljg
+	 Bt1acL1AckkX5VMsVi3/g6EvtZa2y4zAJiZf753nkTrXD+FZKVOoeHDPs3cg/BXsgu
+	 UehjQOzes4/6oyTI0F+asMacU3nRrux402fQ2dVpTh0Hs3LmX+7Ftl/AVxlxfnHkWk
+	 RwawBGBjrFYyLll8crrMjCtHMg4Elp51hJ97nqiXDiZZdjs0X8Yvw/I2/rz/PgvMrB
+	 AZ20nv3dPTBFg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Wang Zhan <wang.zhan@smartx.com>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Kuniyuki Iwashima <kuniyu@google.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Chris J Arges <carges@cloudflare.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 2/5] net: sysfs: use ops lock for speed and duplex
-Date: Wed, 16 Dec 2026 10:48:24 -0500
-Message-ID: <20261216124620.2912924-2-sashal@kernel.org>
+Subject: [PATCH 7.3.y 3/5] net: Rename dev_isalive() to netif_is_alive().
+Date: Wed, 16 Dec 2026 10:48:25 -0500
+Message-ID: <20261216124620.2912924-3-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216124620.2912924-1-sashal@kernel.org>
 References: <2026121515-setback-expletive-9bfe@gregkh>
@@ -62,88 +64,176 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Wang Zhan <wang.zhan@smartx.com>
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-[ Upstream commit 5d074ded6714fe44edd10b5f20cc43d74612579f ]
+[ Upstream commit 2e65372a2b64a1d6d1e27dff0579b3a609b2e405 ]
 
-Reading /sys/class/net/<dev>/{speed,duplex} takes rtnl_lock() even for
-ops-locked devices whose get_link_ksettings callback does not require it.
-This unnecessarily serializes monitoring reads with unrelated rtnetlink
-operations.
+The next patch needs to use dev_isalive() in xfrm.
 
-On CPU-throttled hosts, a periodic reader such as node-exporter can hold
-RTNL for hundreds of milliseconds while an mlx5 callback runs, delaying
-unrelated rtnetlink operations.
+We should try to avoid using the dev_ prefix on APIs
+we export via include/linux/.
 
-Use the netdev instance lock for these devices. Retain sysfs_rtnl_lock()
-for legacy devices and callbacks that request
-ETHTOOL_OP_NEEDS_RTNL_LINKSETTINGS.
+Let's move it to include/linux/netdevice.h and rename
+to netif_is_alive().
 
-Preserve the existing speed and duplex sysfs ABI, including -EINVAL for
-devices that are down or callbacks that fail.
-
-Assisted-by: LLM
-Signed-off-by: Wang Zhan <wang.zhan@smartx.com>
-Link: https://patch.msgid.link/20260903133314.3703381-3-wang.zhan@smartx.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Reviewed-by: Ido Schimmel <idosch@nvidia.com>
+Tested-by: Chris J Arges <carges@cloudflare.com>
+Link: https://patch.msgid.link/20261001204752.2572265-4-kuniyu@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Stable-dep-of: 7228acd58801 ("rtnetlink: queue the rtnl_getlink() reply before releasing RTNL")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/core/net-sysfs.c | 27 +++++++++++++++++++++------
- 1 file changed, 21 insertions(+), 6 deletions(-)
+ include/linux/netdevice.h |  6 ++++++
+ net/core/dev.h            |  6 ------
+ net/core/net-sysfs.c      | 16 ++++++++--------
+ net/core/netdev_work.c    |  4 ++--
+ net/core/rtnetlink.c      |  2 +-
+ 5 files changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
-index 9590f254cc28b..061d69d6050ac 100644
---- a/net/core/net-sysfs.c
-+++ b/net/core/net-sysfs.c
-@@ -123,26 +123,41 @@ static int sysfs_get_link_ksettings(struct device *dev,
- 				    struct ethtool_link_ksettings *cmd)
- {
- 	struct net_device *netdev = to_net_dev(dev);
-+	bool need_rtnl;
- 	int ret;
- 
- 	/*
--	 * The check is also done in __ethtool_get_link_ksettings; this helps
-+	 * The check is also done in netif_get_link_ksettings; this helps
- 	 * returning early without hitting the locking section below.
- 	 */
- 	if (!netdev->ethtool_ops->get_link_ksettings)
- 		return -EINVAL;
- 
--	ret = sysfs_rtnl_lock(&dev->kobj, &attr->attr, netdev);
--	if (ret)
--		return ret;
-+	need_rtnl = !netdev_need_ops_lock(netdev) ||
-+		    (netdev->ethtool_ops->op_needs_rtnl &
-+		     ETHTOOL_OP_NEEDS_RTNL_LINKSETTINGS);
-+	if (need_rtnl) {
-+		ret = sysfs_rtnl_lock(&dev->kobj, &attr->attr, netdev);
-+		if (ret)
-+			return ret;
-+	}
-+	netdev_lock_ops(netdev);
-+
-+	if (!dev_isalive(netdev)) {
-+		ret = -ENODEV;
-+		goto unlock;
-+	}
- 
- 	ret = -EINVAL;
- 	if (netif_running(netdev)) {
--		if (!__ethtool_get_link_ksettings(netdev, cmd))
-+		if (!netif_get_link_ksettings(netdev, cmd))
- 			ret = 0;
- 	}
- 
--	rtnl_unlock();
-+unlock:
-+	netdev_unlock_ops(netdev);
-+	if (need_rtnl)
-+		rtnl_unlock();
- 	return ret;
+diff --git a/include/linux/netdevice.h b/include/linux/netdevice.h
+index e1b6831542080..98522648b86ef 100644
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -5742,6 +5742,12 @@ static inline const char *netdev_name(const struct net_device *dev)
+ 	return dev->name;
  }
  
++/* Caller holds RTNL, netdev->lock or RCU */
++static inline bool netif_is_alive(const struct net_device *dev)
++{
++	return READ_ONCE(dev->reg_state) <= NETREG_REGISTERED;
++}
++
+ static inline const char *netdev_reg_state(const struct net_device *dev)
+ {
+ 	u8 reg_state = READ_ONCE(dev->reg_state);
+diff --git a/net/core/dev.h b/net/core/dev.h
+index f159a7c7beaa5..471bf63607d04 100644
+--- a/net/core/dev.h
++++ b/net/core/dev.h
+@@ -411,10 +411,4 @@ int dev_get_hwtstamp_phylib(struct net_device *dev,
+ 			    struct kernel_hwtstamp_config *cfg);
+ int net_hwtstamp_validate(const struct kernel_hwtstamp_config *cfg);
+ 
+-/* Caller holds RTNL, netdev->lock or RCU */
+-static inline bool dev_isalive(const struct net_device *dev)
+-{
+-	return READ_ONCE(dev->reg_state) <= NETREG_REGISTERED;
+-}
+-
+ #endif
+diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
+index 061d69d6050ac..c06bc1010ebf1 100644
+--- a/net/core/net-sysfs.c
++++ b/net/core/net-sysfs.c
+@@ -100,7 +100,7 @@ static int sysfs_rtnl_lock(struct kobject *kobj, struct attribute *attr,
+ 	/* Check dismantle on the device hasn't started, otherwise deny the
+ 	 * operation.
+ 	 */
+-	if (!dev_isalive(ndev)) {
++	if (!netif_is_alive(ndev)) {
+ 		rtnl_unlock();
+ 		ret = -ENODEV;
+ 		goto unbreak;
+@@ -143,7 +143,7 @@ static int sysfs_get_link_ksettings(struct device *dev,
+ 	}
+ 	netdev_lock_ops(netdev);
+ 
+-	if (!dev_isalive(netdev)) {
++	if (!netif_is_alive(netdev)) {
+ 		ret = -ENODEV;
+ 		goto unlock;
+ 	}
+@@ -170,7 +170,7 @@ static ssize_t netdev_show(const struct device *dev,
+ 	ssize_t ret = -EINVAL;
+ 
+ 	rcu_read_lock();
+-	if (dev_isalive(ndev))
++	if (netif_is_alive(ndev))
+ 		ret = (*format)(ndev, buf);
+ 	rcu_read_unlock();
+ 
+@@ -247,7 +247,7 @@ netdev_lock_store(struct device *dev, struct device_attribute *attr,
+ 
+ 	netdev_lock(netdev);
+ 
+-	if (dev_isalive(netdev)) {
++	if (netif_is_alive(netdev)) {
+ 		ret = (*set)(netdev, new);
+ 		if (ret == 0)
+ 			ret = len;
+@@ -303,7 +303,7 @@ static ssize_t address_show(struct device *dev, struct device_attribute *attr,
+ 	down_read(&dev_addr_sem);
+ 
+ 	rcu_read_lock();
+-	if (dev_isalive(ndev))
++	if (netif_is_alive(ndev))
+ 		ret = sysfs_format_mac(buf, ndev->dev_addr, ndev->addr_len);
+ 	rcu_read_unlock();
+ 
+@@ -319,7 +319,7 @@ static ssize_t broadcast_show(struct device *dev,
+ 	int ret = -EINVAL;
+ 
+ 	rcu_read_lock();
+-	if (dev_isalive(ndev))
++	if (netif_is_alive(ndev))
+ 		ret = sysfs_format_mac(buf, ndev->broadcast, ndev->addr_len);
+ 	rcu_read_unlock();
+ 	return ret;
+@@ -747,7 +747,7 @@ static ssize_t threaded_show(struct device *dev,
+ 
+ 	rcu_read_lock();
+ 
+-	if (dev_isalive(netdev))
++	if (netif_is_alive(netdev))
+ 		ret = sysfs_emit(buf, fmt_dec, READ_ONCE(netdev->threaded));
+ 
+ 	rcu_read_unlock();
+@@ -824,7 +824,7 @@ static ssize_t netstat_show(const struct device *d,
+ 		offset % sizeof(u64) != 0);
+ 
+ 	rcu_read_lock();
+-	if (dev_isalive(dev)) {
++	if (netif_is_alive(dev)) {
+ 		struct rtnl_link_stats64 temp;
+ 		const struct rtnl_link_stats64 *stats = dev_get_stats(dev, &temp);
+ 
+diff --git a/net/core/netdev_work.c b/net/core/netdev_work.c
+index e721a06d58df1..955eb1dc8c888 100644
+--- a/net/core/netdev_work.c
++++ b/net/core/netdev_work.c
+@@ -31,7 +31,7 @@ static void netdev_work_enqueue(struct net_device *dev, unsigned long events,
+ 		return;
+ 
+ 	spin_lock_bh(&netdev_work_lock);
+-	if (!dev_isalive(dev)) {
++	if (!netif_is_alive(dev)) {
+ 		spin_unlock_bh(&netdev_work_lock);
+ 		return;
+ 	}
+@@ -163,7 +163,7 @@ static void netdev_work_proc(struct work_struct *work)
+ 			/* We took another ref above */
+ 			netdev_put(dev, &dev->work_tracker);
+ 
+-			if (!dev_isalive(dev))
++			if (!netif_is_alive(dev))
+ 				core = events = 0;
+ 		}
+ 		spin_unlock_bh(&netdev_work_lock);
+diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
+index 580101b5ab585..cbdfe553005ec 100644
+--- a/net/core/rtnetlink.c
++++ b/net/core/rtnetlink.c
+@@ -4338,7 +4338,7 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ retry:
+ 	if (need_rtnl) {
+ 		rtnl_lock();
+-		if (!dev_isalive(dev)) {
++		if (!netif_is_alive(dev)) {
+ 			err = -ENODEV;
+ 			nskb = NULL;
+ 			goto unlock;
 -- 
 2.53.0
 
