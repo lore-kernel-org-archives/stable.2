@@ -1,57 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438846;
-	b=f2inzfqiTXD+cPlnDGxd4Qe5ZyIQVkRxcJzRPBxRKaZYIu196eof7fvlaeckoBD4ysmR
-	 lxIRuvSuajqRHbfKB2KvPbi83SN6DxvsjecOKXNRtU1ad52Ci9xK2CiqO9qkQSbzOzd33
-	 SEh0ZHF+429zGnUFYEcDVB7YaLcmWv1DsrJ41mpRyk7Or+aIXh4As2UAEQDoJfhqwz8hl
-	 AN66rf7Pz8fa+x+OF//PUzYQpE0Mj76n4n09DsvZ8vWKTmmSFGJV7ztcH/YmuKAU3Edjg
-	 CcD8+fCxZe7pAADQtXynSicCQpzTF/9R0XPRiCvh6KuwzvvgxswG0WxzbmQ8HzlIDig==
+	t=1797438843;
+	b=aYwnTAGDVsAlfncdnI2LohbKXBJM3sFxPT16vpX1tEVJ29YMo3WMU/b2ohLVUyZ9z2rR
+	 8R9dUG7u1WRsPbbdMxFVKuZxpKvXQSmnEWfpWan0gJEKdNf9Apd1nfefgYvEQu0RO/ZjQ
+	 pyy6gwO9jyStcp0bhU2W+1kV6jTVueiH4/PdnZwGVR48w4/eevqH0dnMRds/yP5WnBF4T
+	 ZpnkTJCUqRySaUsP+I+l//arjF46SQ4ECy5zyB/tP7hYxiFGG72OB5OW73oQ4K7aQaOVD
+	 N1+HlA9Nq/5qf7qfeFzDdESlMLRS9msaSocwfwSEejYO9e+pKXc+gGubObeYy7oVnEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438846;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xdzWIPbullNWUtWy0l28zmaj7O1GScO/eev7InY0uvs=;
-	b=MqxtSZmTa3iMv9QTSdNez79XtQPztf9QokRtPlXATR4Rpscvvc7BOtSD4SScFB6W/9za
-	 8ft7XyR+IgWKimNMnpT/2+NFwuL9iTtLu2FLOsfbtHuFqyZM9cfO2YUowt5mvh8TY5mPd
-	 bBcRyg6PIQoqmukt2Cm4nBzbpRQWtreDLgnNoEhcFdk8LuZtFSJ/XVMoyBYvBxK/wPZNq
-	 VIOzLI0CdpDIRsLNJsZIeADQ4IgzowYcYJugwPD6OiweLdL3uou5O2CMWYGdGueB3hQuz
-	 wLiRt8d3aFaPp7x9/xkWvHS9OtpLbQBrRMahrdGDz4p4hl12J4/nYRSlqyq/PHHZBbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438843;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oKyuMdZteLz5V5+uq29xyjjDDT6b3OnISwWigGVEsKs=;
+	b=kt7bbRRc2yVIfnUU6lzYjW0eRaDDJ0g9r2hSkcefjRm74l6mfVV4qz0XWtzC5VFW+fmL
+	 La4NwEGzbQ8Z1OvIetOoo/7qb//EZZ5GL3oULSI8An725Xc8D9deOdJTl9HfhbwUdKsd3
+	 c77Wph1HioKQ3EiJ3oCRnoj77GXHi5aG9sWNk/dclmeZwrUpCZbYzSQotblDYWthjfwfS
+	 RBBgpghHv8Fu4ZsOWd+mDhRtg52YeEFaxsoMyWgp9fjAnqOd1v186u5v8Xd2PGLpHc+t2
+	 FfT+j4h1B2/fVwf5ypoZbenHW11gu5fQcmw1IHIzAzoX6pP6Xwzo7ygmcewP67XmBzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ski08TnW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ocecZAyp;
+	arc=none smtp.remote-ip=199.89.1.16
+Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E153606A334;
-	Wed, 16 Dec 2026 16:34:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED70E606A31D;
+	Wed, 16 Dec 2026 16:34:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED70E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ski08TnW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73491F01568;
-	Wed, 16 Dec 2026 16:34:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438846;
-	bh=xdzWIPbullNWUtWy0l28zmaj7O1GScO/eev7InY0uvs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ski08TnWw8ygLiB6GqIOm3eVMgURHcdVVeY//+LUht+w0CDThQ3foIU4mv/7whKv7
-	 wuVanCbbzMAkMYWzaOXotRoWxi98FAJlcWjMgSKkBvQYtb7Ey32hCkRMltpdWU58ZR
-	 v3jggovhSo2GOtHHKZ/Exc+x3TwlzUYr9a323aok=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Dean Sellers <dean@sellers.id.au>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 6.18 489/986] gpio: pca953x: restore output registers before direction on resume
-Date: Wed, 16 Dec 2026 15:45:48 +0100
-Message-ID: <20261216145340.755165321@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-References: <20261216145329.350441726@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ocecZAyp
+Received: from localhost (localhost [127.0.0.1])
+	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jqKHZ3J2tzlfh91;
+	Wed, 16 Dec 2026 16:34:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797438839; x=1800030840; bh=oKyuMdZteLz5V5+uq29xyjjD
+	DT6b3OnISwWigGVEsKs=; b=ocecZAypfI1K4xE6xmtWAxl/BbQAMOPGlmo8cK3f
+	rBqGZNA9yYg/1gqnWmXqLYEqbjQaKighuP24Nn0eCjMQvByNQ6ZLV32DYTtaNxjf
+	Af5yvFPPs4ncj9Jn9nnh3YjcLlGZq+xFLai3mz2zT3NuO9czkqD9q5g7OGxVHBlk
+	9Qeau0I0UM+CCcgZO6FamrhweqMKQhwo76nU2bbvlID3sElhaa3rliYtD6g2h+H8
+	Z8mw5yMJt2h3Np9aBMk3ZfDzelPFpifWV2Nnsn5I7I52Pjhtg9ynj4RdnUq8e5/r
+	hTLF5lPLJoioqpnaLdG01P79BtvdNhpW+U5wRMeVECvh0g==
+X-Virus-Scanned: by MailRoute
+Received: from 013.lax.mailroute.net ([127.0.0.1])
+ by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id s3dZmNWfLhqr; Wed, 16 Dec 2026 16:33:59 +0000 (UTC)
+Received: from [100.71.29.13] (unknown [104.133.198.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jqKHV6h8lzlgy4t;
+	Wed, 16 Dec 2026 16:33:58 +0000 (UTC)
+Message-ID: <58f87014-321d-4f3c-b611-20f8e4355165@acm.org>
+Date: Wed, 16 Dec 2026 08:33:58 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,71 +70,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] scsi: scsi_debug: Reject FORMAT MEDIUM on non-tape
+ devices
+To: Zhao Gongyi <zhaogongyi@bytedance.com>, mkp@kernel.org
+Cc: James.Bottomley@HansenPartnership.com, Kai.Makisara@kolumbus.fi,
+ linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261216035824.85032-1-zhaogongyi@bytedance.com>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261216035824.85032-1-zhaogongyi@bytedance.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+On 12/16/26 11:58 AM, Zhao Gongyi wrote:
+ > diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
+ > index c5c4312e23aac..fa2dbbd48dfbe 100644
+ > --- a/drivers/scsi/scsi_debug.c
+ > +++ b/drivers/scsi/scsi_debug.c
+ > @@ -3719,6 +3719,10 @@ static int resp_format_medium(struct scsi_cmnd 
+*scp,
+ >  	int res = 0;
+ >  	unsigned char *cmd = scp->cmnd;
+ >
+ > +	if (scp->device->type != TYPE_TAPE) {
+ > +		mk_sense_invalid_opcode(scp);
+ > +		return check_condition_result;
+ > +	}
+ >  	if (cmd[2] > 2) {
+ >  		mk_sense_invalid_fld(scp, SDEB_IN_DATA, 2, -1);
+ >  		return check_condition_result;
 
-------------------
+Limiting this check to resp_format_medium() leaves the root cause in
+scsi_debug_queuecommand() unfixed: when oip->num_attached == 0,
+scsi_debug_queuecommand() still skips checking (devsel & oip->devsel).
 
-From: Dean Sellers <dean@sellers.id.au>
+As a result, the other DS_SSC leaf entries in opcode_info_arr[] are
+still dispatched on non-tape devices (where devip->tape_blocks[0] is
+NULL and devip->tape_eop[0] is 0), and three of them still hit NULL
+pointer dereferences:
 
-commit 354e4d6f907ad7a60377bf817c700a674f063044 upstream.
+- WRITE FILEMARKS(6) (0x10) in resp_write_filemarks(): tape_eop[0] - 1
+   underflows to UINT_MAX, so (devip->tape_blocks[partition] + pos)->fl_size
+   dereferences NULL (both when count > 0 and when count == 0).
+- SPACE(6) (0x11) in resp_space(): blp = devip->tape_blocks[partition] + pos
+   is NULL and blp->fl_size is dereferenced for code 0 (count > 0),
+   code 1 (count > 0), and code 3 (EOD).
+- ERASE(6) (0x19) in resp_erase(): blp = devip->tape_blocks[partition] + pos
+   is NULL and blp->fl_size = TAPE_BLOCK_EOD_FLAG dereferences NULL.
 
-pca953x_regcache_sync() restores the direction registers before the
-output registers. If the chip lost power across suspend, it comes back
-with every line an input and its output registers at their power-on
-value, which is all-high on most of these parts. Restoring direction
-first turns the configured lines back into outputs while the output
-registers still hold that value. Every line programmed low is then
-driven high for the duration of the direction write and the output write
-that follows. Where those lines drive a load, there is potential for a
-spurious output.
+In addition, READ BLOCK LIMITS(6) (0x05), LOCATE(10) (0x2b), and
+REWIND (0x01) are still accepted on non-tape devices, and DS_NO_SSC leaf
+commands (e.g. READ CAPACITY(10), UNMAP, COMPARE AND WRITE, ATOMIC
+WRITE(16), and WRITE SCATTERED(16)) are still accepted on tapes, even
+though resp_rsup_opcodes() already filters leaf entries via oip->devsel.
 
-Restore output first, while the lines are still inputs, and direction
-second. This matches device_pca95xx_init(), which already writes
-output before direction when bringing the chip up at probe.
+Your v1 patch hit a LOG SENSE failure on tape drives only because
+SDEB_I_LOG_SENSE (0x4d) in opcode_info_arr[] was given DS_NO_SSC by
+commit eaa326f5a8e8 ("scsi: scsi_debug: Enable different command
+definitions for different device types"), even though LOG SENSE is also
+valid for tape devices (which currently causes REPORT SUPPORTED
+OPERATION CODES to omit 0x4d on tapes as well).
 
-Fixes: b76574300504 ("gpio: pca953x: Restore registers after suspend/resume cycle")
-Cc: stable@vger.kernel.org
-Signed-off-by: Dean Sellers <dean@sellers.id.au>
-Link: https://patch.msgid.link/20261118070321.2557621-1-dean@sellers.id.au
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/gpio/gpio-pca953x.c |   15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+For v3, could you please:
+1. Restore the (devsel & oip->devsel) == 0 check for leaf entries in
+    scsi_debug_queuecommand().
+2. Change SDEB_I_LOG_SENSE in opcode_info_arr[] from DS_NO_SSC to DS_ALL
+    (and check whether SDEB_I_WRITE_BUFFER should also be DS_ALL).
+3. Point the Fixes tag to commit eaa326f5a8e8 ("scsi: scsi_debug:
+    Enable different command definitions for different device types").
 
---- a/drivers/gpio/gpio-pca953x.c
-+++ b/drivers/gpio/gpio-pca953x.c
-@@ -1337,20 +1337,23 @@ static int pca953x_regcache_sync(struct
- 	u8 regaddr;
- 
- 	/*
--	 * The ordering between direction and output is important,
--	 * sync these registers first and only then sync the rest.
-+	 * The ordering between output and direction is important: restore
-+	 * the output levels while the lines are still inputs, and only then
-+	 * turn them into outputs. Restoring direction first would drive
-+	 * every output at the power-on output value until the output
-+	 * registers are written. Sync these first, then the rest.
- 	 */
--	regaddr = chip->recalc_addr(chip, chip->regs->direction, 0);
-+	regaddr = chip->recalc_addr(chip, chip->regs->output, 0);
- 	ret = regcache_sync_region(chip->regmap, regaddr, regaddr + NBANK(chip) - 1);
- 	if (ret) {
--		dev_err(dev, "Failed to sync GPIO dir registers: %d\n", ret);
-+		dev_err(dev, "Failed to sync GPIO out registers: %d\n", ret);
- 		return ret;
- 	}
- 
--	regaddr = chip->recalc_addr(chip, chip->regs->output, 0);
-+	regaddr = chip->recalc_addr(chip, chip->regs->direction, 0);
- 	ret = regcache_sync_region(chip->regmap, regaddr, regaddr + NBANK(chip) - 1);
- 	if (ret) {
--		dev_err(dev, "Failed to sync GPIO out registers: %d\n", ret);
-+		dev_err(dev, "Failed to sync GPIO dir registers: %d\n", ret);
- 		return ret;
- 	}
- 
+Thanks,
 
-
+Bart.
