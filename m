@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445550;
-	b=lSY22cYJ/T7etUfb1KfRysm1cNjUbdHlKy1oj4IZ4E+eElbK4Km5127DzjE8d9Fj7H3U
-	 63mS/d1VJmYkx+dMtgV+bjwhsJnATGa6jWoqRf4SC/w9ULpLODR/qjIq2ePyssmJaA6Kq
-	 4kHg33a5YZap6RODeJdVJe2J8W4/CaxG/TmxuPJMXzbxS0MeL8XpH5i/ZWz86+TWuY72C
-	 wlpmYRXjNlPYcpuY1d8Q1BVPH/WRQswFTy/L/RPV/oKUoVSJFFWKugsGS2ymG8saRB1Y4
-	 jxWXzest0njXe+8OGE2KpQrU82vgFk2Vgv6nI9/J1Co+WTVBHetoil49SqeuRWGCgLA==
+	t=1797445552;
+	b=gbhNQB2VD8AYZJBmd+OwuEprw/7XTlgL67nSPSFJGDwZ03ZWylQCbu/QYN+VGOlnk4ns
+	 SEspDw1P2OUCFTMhUbzYq0Y+uj2k6La17sITcZJFRhxG86lwplj5zBJSnx/cs95Q99YTc
+	 slkOZ60iNLnEMcrTdBjoz+b+HsQ/D+Kyf2Y/8Mdo2Lhu5iG1vllwbxD5utXFrr6gH44Jp
+	 FkEliZS2n/p9MJ/YpMUrC9fSUQLoA30LB54uBKJkjMVRKYDm2gPecbnpMYGSLBGCn3stV
+	 Ch/VOC8DEmMib9+C1vbW6s5BPV2jnMds00+arwZvMBp4+n7fQxvNPfNF67IfynVbCIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445550;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hsqYwmsLE4e10SnLpoZD+hvnCjeGr9uIcKOT5zdj3dU=;
-	b=SUPshr+8dLuaGRlZyRUrf9IVmxwG6oTCgfnVS99WciUKSj/z5I8a9ofnXz09p7o5LBO/
-	 juhV8nD3HM3KXDoUlahASNUBLrJFlGvI/79Tj8OHot6q1oYLwxq4EfUu8p02q2dmjZxe7
-	 fysX5LfBVQO/egrJEDMLq7dYLb3QsrosKwZMI3jcqfXrMtqqdSxPhIoFPbahQ0w3cnzWJ
-	 dDBKl4eFDvVpMxGFDlamgSl6mGHCkHN4InjN+xeIbE9Nifg7rbGNWb0YnGMCC4EYsBBso
-	 SyToeI8w7Qp9TgTnKxH41PcOjzPt+eGWCvgd3UMqXli7WYNQSxodx1eZa2sN+En3LyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445552;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tSdXlzQvYOANSlQoyMWXkL1OKCL+xboWaGxxyfT73UY=;
+	b=HSoCbK/7I7n2sqYOH2l6slVcUDDiMK03p9WfqAb4Pyuy4dAylgWZ4rQYAvzqTFED1CXT
+	 UkrVC4bOTlvjfKurrIzeBCpABrd+OpGeayzbNia+/tvkr/MwjUkRj3eH4PfgzFTvuLgSA
+	 WY/OyD0UUly9EK444mLDxMami+uG14LEVgwarvdR7idyE3AEfNTeKJ02Isn9Oi+IE5f66
+	 kqWT8rlKXvFEzMgaRcWs6UHneqoy9pzwGtdUR7hahiehHUj56Z1aLUEIk/ySLBseH0bs3
+	 OMUtdD4+jwkIWxDl7ComrhC39YCX1rQT/SWxo/80QNbDRQOLAcasFYe0NZgWDIcPpvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=wunner.de;
-	spf=pass smtp.mailfrom=wunner.de;
-	arc=none smtp.remote-ip=83.223.95.204
-Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UE0RevHY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 533A6606A321;
-	Wed, 16 Dec 2026 18:25:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 533A6606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
-Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
-	 client-signature ECDSA (secp384r1) client-digest SHA384)
-	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
-	by mailout1.hostsharing.net (Postfix) with ESMTPS id 13C401819;
-	Wed, 16 Dec 2026 19:25:47 +0100 (CET)
-Received: by h08.hostsharing.net (Postfix, from userid 100393)
-	id F1413603E03F; Wed, 16 Dec 2026 19:25:46 +0100 (CET)
-Date: Wed, 16 Dec 2026 19:25:46 +0100
-From: Lukas Wunner <lukas@wunner.de>
-To: Aviv Bakal <avivb@amazon.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	Bjoern Doebel <doebel@amazon.de>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Zeev Zilberman <zeev@amazon.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] PCI/PM: Keep hotplug ports out of D3 if they
- can't signal PME from D3hot
-Message-ID: <ayLXqjD6qCCPVuUr@wunner.de>
-References: <20261216120436.3025160-1-avivb@amazon.com>
- <20261216120436.3025160-2-avivb@amazon.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114AF606A31D;
+	Wed, 16 Dec 2026 18:25:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UE0RevHY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64B781F00936;
+	Wed, 16 Dec 2026 18:25:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797445551;
+	bh=tSdXlzQvYOANSlQoyMWXkL1OKCL+xboWaGxxyfT73UY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UE0RevHYfq+/8E8Y5UfRMjui31qvw8OUUZhC/irJHVULtef9qktoJ1BhdWbKsnJbr
+	 napoib+X1ISszFNm+BRGqzbnjwqfCQhr2HvZkYUFeBSpXDJ9PyTm3Dxp95vajngU6a
+	 zSbiKbpbizp3u8ho+aoO9HQU++5bVdUoGxO2sSyo=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Luka Gejak <luka.gejak@linux.dev>,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Subject: [PATCH 6.1 502/540] mmc: sdio: Set acpi_device.power.flags.ignore_parent flag on sdio_func companion
+Date: Wed, 16 Dec 2026 15:52:39 +0100
+Message-ID: <20261216145300.076900610@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
+References: <20261216145245.998752809@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,40 +62,102 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216120436.3025160-2-avivb@amazon.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 02:04:34PM +0200, Aviv Bakal wrote:
-> +++ b/drivers/pci/pci.c
-> @@ -3077,6 +3077,14 @@ bool pci_bridge_d3_possible(struct pci_dev *bridge)
->  		if (platform_pci_bridge_d3(bridge))
->  			return true;
->  
-> +		/*
-> +		 * pciehp masks the hotplug interrupt on runtime suspend and
-> +		 * relies on PME to resume the port on a slot event. A port
-> +		 * that cannot signal PME from D3hot is not resumed.
-> +		 */
-> +		if (bridge->is_pciehp && !pci_pme_capable(bridge, PCI_D3hot))
-> +			return false;
-> +
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-Is this really pciehp-specific?  If a bridge can't signal PME from
-D3hot, it probably shouldn't be put into that state irrespective
-whether it's hotplug-capable.  It might want to signal wakeup
-for other reasons than a hotplug event.
+------------------
 
-> @@ -3279,6 +3286,9 @@ void pci_pm_init(struct pci_dev *dev)
->  		pci_pme_active(dev, false);
->  	}
->  
-> +	/* pci_bridge_d3_possible() looks at pme_support */
-> +	dev->bridge_d3 = pci_bridge_d3_possible(dev);
-> +
+From: Hans de Goede <johannes.goede@oss.qualcomm.com>
 
-I'd drop the code comment.
+commit dfbdcb06fcece552909e9f24e1827ddefad627fe upstream.
 
-Thanks,
+Many MMC host drivers call pm_suspend_ignore_children() which allows
+to keep MMC cards and SDIO-functions on while the host is suspended.
 
-Lukas
+For SDIO functions which are in the ACPI power-domain this causes a race
+where the host may end up runtime-suspended before the driver for a SDIO
+function loads and probes it. When the probe() loses this race this causes
+the pm_runtime_get_sync() in sdio_bus_probe() to fail in the ACPI pm-domain
+code with e.g. the following error:
+
+ ACPI: \_SB_.SDHB.WLAN: Cannot transition to D0 for parent in D3hot
+
+Busses using pm_suspend_ignore_children() for their children should set
+acpi_device.power.flags.ignore_parent on the ACPI companion device of
+their children to avoid this.
+
+This is safe to do because drivers for sdio_func devices should always
+call sdio_claim_host() before doing any IO and that runtime-resumes
+the host.
+
+Add the missing setting of the acpi_device.power.flags.ignore_parent flag
+to fix probing of SDIO functions sometimes failing on ACPI systems with
+the error mentioned above.
+
+This brings the SDIO func handling in line with the SPI and I2C handling
+of ACPI fwnodes which both also call pm_suspend_ignore_children().
+
+Also add a sdio_acpi_clear_handle() function to undo this, since the ACPI
+companion device will stay around after removing the sdio_func device.
+This re-does the ACPI handle lookup because acpi_device_notify_remove()
+runs on some device_add() errors and from device_del() clearing func->dev's
+fwnode pointer.
+
+Fixes: eed222aca8d0 ("mmc: sdio: bind acpi with sdio function device")
+Cc: stable@vger.kernel.org
+Closes: https://github.com/MocLG/rtw/issues/2/
+Reviewed-by: Luka Gejak <luka.gejak@linux.dev>
+Signed-off-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ drivers/mmc/core/sdio_bus.c |   24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+--- a/drivers/mmc/core/sdio_bus.c
++++ b/drivers/mmc/core/sdio_bus.c
+@@ -348,11 +348,32 @@ static void sdio_acpi_set_handle(struct
+ {
+ 	struct mmc_host *host = func->card->host;
+ 	u64 addr = ((u64)host->slotno << 16) | func->num;
++	struct acpi_device *adev;
+ 
+-	acpi_preset_companion(&func->dev, ACPI_COMPANION(host->parent), addr);
++	adev = acpi_find_child_device(ACPI_COMPANION(host->parent), addr, false);
++	if (adev) {
++		adev->power.flags.ignore_parent = true;
++		ACPI_COMPANION_SET(&func->dev, adev);
++	}
++}
++
++static void sdio_acpi_clear_handle(struct sdio_func *func)
++{
++	struct mmc_host *host = func->card->host;
++	u64 addr = ((u64)host->slotno << 16) | func->num;
++	struct acpi_device *adev;
++
++	/*
++	 * Re-lookup adev because acpi_device_notify_remove() runs first and
++	 * clears the fwnode pointer of func->dev.
++	 */
++	adev = acpi_find_child_device(ACPI_COMPANION(host->parent), addr, false);
++	if (adev)
++		adev->power.flags.ignore_parent = false;
+ }
+ #else
+ static inline void sdio_acpi_set_handle(struct sdio_func *func) {}
++static inline void sdio_acpi_clear_handle(struct sdio_func *func) {}
+ #endif
+ 
+ static void sdio_set_of_node(struct sdio_func *func)
+@@ -392,6 +413,7 @@ void sdio_remove_func(struct sdio_func *
+ 	if (sdio_func_present(func))
+ 		device_del(&func->dev);
+ 
++	sdio_acpi_clear_handle(func);
+ 	of_node_put(func->dev.of_node);
+ 	put_device(&func->dev);
+ }
+
+
