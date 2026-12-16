@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423377;
-	b=R2qzngkzV5G6z2sFU2nA8tmtrwwaPY6eDiJF3JifHnuHF5BSTKSwVMTVdM5qd/9scbRW
-	 SUvL+ql4SefHEeNH1ji9aZX5T9hkCYk3wLhvcbd7cWpabZTQ6WH28d6+g6QKq9TvVnM6x
-	 iQksZMf7NB/6IYMcXjVHY9kTJI3+53j0E/Kw6XFzvo/M4gVH2eaMrzlidC9xrOjQIDc2c
-	 slJZ+F4J7CanL5IsyEJ8Hf/VSVDjmJzjFwsIIBlI8k/pDZFBpASZV9fR6Pq6Pe6x2CYsX
-	 Ad/6VNCjT9GCE3ErGTjhiBTPXb2jCzplX9Gp2advoH0S/Vto+5UnppBiIfUfOubD3LA==
+	t=1797423516;
+	b=kkCCNESbzCbp+GDsvfcmsafVr6NGmwK13EZTkbFu277BCmnh9JZY6ddbua6FmF8Me7yp
+	 3rzanghaiV3iQePswFiWSVbY5fJ9sNW+QFrbs9iSCA19l6NajeLwwbo/UWvDqaIVyFH1Z
+	 Vk6jGLgIKigOlvdc46/08TllLF/BM5RovGHmM8q1csVsY+irNRHSytOncPCdAXnp8pXSV
+	 GdmZmx4woN/NnUMLKxZPxl84w1cVUfJiMy0o4StuD0JQCvmMCgSY1DupXgwAY3Z46vsGB
+	 5EfQOuF4oDp3dTZOo3FCcNBufDQPJsbUsN5eW9JJygNMeoU2ucMHPTc5ejZy6h/L3dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423377;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=U9/UxluPrsJyVd1wSKT5FqbRrjV5D1kV/sKOI5mC5Ak=;
-	b=F+uB+5micdzmJ9m8l30ky8rmjtKyCLCFRJ1S4mRVXFZ3sTi8QciX8jbsr86lTcnDEOaw
-	 ylx0j//05ZD+jHXYe/RzGZfJVHrGAlG8Luts7XyModGY6r9dVYWPwC3mP1qfupg/5PNxl
-	 fM8WxxeifuyIAFDF34HvRMkRzKaAXoIvmt/Nr24umG55njkwpg8SLUR9iUQv1ctv4Nz/D
-	 gSvrUpxZVO+0lONwq0bmo4/SuEcOajLlwMCy4niYruBizSxL6qRrO9J6Ad2ZSKJ2n/Vbi
-	 jx8m3zidM24SeWH9WBxELLkYdBaZEdP3o7rqT5FboZPbG0lJDsNZhS0LTxm0mRohsgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423516;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=sjB/7Rc7mx+qmonMNQPQm4AMJsUupJ/5OkJSx7j/w3s=;
+	b=UF9i1rL+TMWy2qTyZqM0OMWOGMN7JS/upvWN+jhW7GP88hNOUgSpslzMmzzvy/KBKBB+
+	 ZPS/Z2NZzKjP9n6ezpRXk1ypeVRdWRtYFXLEm/BqgXpwsAckv709+x8q5jjYxSzt9E//l
+	 9+fsL2P6lIbzOJycWI2hPMd8slE8krJ5YGXeaJ0jMzWMAGpFHq7fLPn5MZ2X84E0AyBvC
+	 TyMQi/zJk5WdwSeYy5zuoCpqE7uP+o0RoeNSfTS2YuM0mW1fuFzn58JakM6fYmOPiB8XJ
+	 JjNPO/YI2fP0UIodtzg92T5o8BTOGRN19GSDeNOwk8lY6iBtN4xpce+4VJ0ddfbAkTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etreVZ6+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8l++OEi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08070606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:16:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8989606A322;
+	Wed, 16 Dec 2026 12:18:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etreVZ6+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 964AE1F01566
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:16:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8l++OEi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBCFE1F01562;
+	Wed, 16 Dec 2026 12:18:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423376;
-	bh=U9/UxluPrsJyVd1wSKT5FqbRrjV5D1kV/sKOI5mC5Ak=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=etreVZ6+0IperdSj/WfQIfMrdsHzK7z3b4rFDYkuhJMuLJ3UP9zeWcOv6wND7oA5V
-	 bYriJrNSOGH2Lcg/rIHoOP8mtm0wzd2d3hjCDbLkexRRx21HAo6OcTtn1TKSYU6GpX
-	 fUZLPzuZnJzoS5cCmKcsL4BP3R0r5TY16VwHP86r/9DiUkMa2nu0ekOXD3JJkLUS+e
-	 qCOaWJXpf+cSAJOWmmUnvZrnCNpM5jeW37tPESLYK4H+2tjFBUHyNheyJNBgV5rtwJ
-	 UHIXWXxqB8iATK6Q0MWbBw4/50CetJ6Bkp4YQE+367/uRgkjsNfSt7qM1jnWa9ql34
-	 YjRXjKsjwQAtA==
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c566eb60272so165595566b.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 04:16:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHy/04GSwxBQtnz/DexNSutjjzgZOd3g0HX7kCbuE9pfsEUJiULDaWj9/t1Ib2iAa+r7YJPLTg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJdQ9U3PVHHPc6TqUQqLBL90pUIZKF/AxZtlcNf0cUTy8ylnDP
-	Lj6wDlKl4RftdZ3aU8hXt2X4gXP1rBzTsrhtBEQVZ2q5Acezy9ncSexuZRyZwJL0L6XYFRIsJ34
-	ia2KPdmkn9AYWM8QignqD4qVx2dOf9mA=
-X-Received: by 2002:a17:907:3e10:b0:c50:f0fe:438a with SMTP id
- a640c23a62f3a-c5675032604mr158043866b.8.1797423375224; Wed, 16 Dec 2026
- 04:16:15 -0800 (PST)
+	s=k20260515; t=1797423516;
+	bh=sjB/7Rc7mx+qmonMNQPQm4AMJsUupJ/5OkJSx7j/w3s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=L8l++OEiLy3JZtW/fqAMT0nXyclirPImgK0mnrXj6r8J2zmazAhkycJXpMZh+zAzU
+	 AN8Vm0Nx8KlZw7E0PaFNml/B43i4yGXY4cNiC/sc3lZLGg4FCSZ9uKUCsk9vXKdYEW
+	 hbztdXzvGrnwlvKIUOCEY/MhnHWjmaKhKk1SFujkYmFh9G4XwLctKot3A8P5DgIocR
+	 yy/XltPFxWXLsB2224eFIazmX2hhvNMqkY7nwnzTI0NlzEzISP81RUfmsUdrVqNs0+
+	 MlKL2Wq0tiXYpevzTQ3qNiGOW3EU1DAc7bIhni/ZuxNcElPmHlt4LkpsHd/meaYWC8
+	 yYkFqPRAZVzlQ==
+Date: Wed, 16 Dec 2026 12:18:32 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Mark Rutland <mark.rutland@arm.com>
+Cc: Bradley Morgan <bradley.morgan@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] arm64/fpsimd: signal: Require ZA context when
+ restoring ZT context
+Message-ID: <7b414def-2b30-422d-9e22-8bbd9de3fabd@sirena.org.uk>
+References: <20261110221836.3265929-1-bradley.morgan@linux.dev>
+ <20261110221836.3265929-2-bradley.morgan@linux.dev>
+ <ee1998f2-69dc-419a-b388-dd4e08cc68d6@sirena.org.uk>
+ <ayJ_5Rllw2va3CUw@J2N7QTR9R3.cambridge.arm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,50 +63,49 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215162040.4109321-1-foresthhys@163.com>
-In-Reply-To: <20261215162040.4109321-1-foresthhys@163.com>
-From: Namjae Jeon <linkinjeon@kernel.org>
-Date: Wed, 16 Dec 2026 21:16:01 +0900
-X-Gmail-Original-Message-ID: <CAKYAXd9AfycHfk0dunCXxiDguHgTpUq00HJF_D7qnh3o_MyqEg@mail.gmail.com>
-X-Gm-Features: Aa3M54pW31kDjN7V1Cc8voc-IfNU6lriOFluI0N5hwwIZot0eL6pwS0EN6fKelY
-Message-ID: <CAKYAXd9AfycHfk0dunCXxiDguHgTpUq00HJF_D7qnh3o_MyqEg@mail.gmail.com>
-Subject: Re: [PATCH] ntfs: require ownership for system xattr changes
-To: Forest Huang <foresthhys@163.com>
-Cc: Hyunchul Lee <hyc.lee@gmail.com>, Hongling Zeng <zenghongling@kylinos.cn>, ntfs@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="PwviX1nrYW7vrvJD"
+Content-Disposition: inline
+In-Reply-To: <ayJ_5Rllw2va3CUw@J2N7QTR9R3.cambridge.arm.com>
+X-Cookie: Auction:
+
+
+--PwviX1nrYW7vrvJD
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 1:20=E2=80=AFAM Forest Huang <foresthhys@163.com> w=
-rote:
->
-> ntfs: require ownership for system xattr changes
->
-> The VFS delegates permission checks for system.* xattrs to the
-> filesystem.  The in-tree NTFS catch-all xattr handler accepts
-> system.* attributes without checking ownership or capability, and
-> clearing the NTFS read-only flag also sets POSIX write bits in the
-> inode mode.  An unrelated user can therefore change a 0444 file to
-> 0666 and modify it.
->
-> An earlier submission proposed the same ownership check for
-> system.dos_attrib and system.ntfs_attrib*.  Those three attributes
-> update the NTFS file attributes directly, but other system.* names
-> still pass through the same unauthenticated handler. These names
-> represent filesystem metadata and cannot be handled as unprivileged
-> attribute writes.
->
-> Apply the authorization check in ntfs_setxattr() before interpreting
-> any system.* name.  Reject the update with -EPERM unless
-> inode_owner_or_capable(idmap, inode) succeeds, which permits the
-> metadata owner or a caller with CAP_FOWNER.  The normal setattr path
-> already performs this authorization.
->
-> Fixes: fc053f05ca282 ("ntfs: add reparse and ea operations")
-> Link: https://lore.kernel.org/all/20260820073902.136352-1-zenghongling@ky=
-linos.cn/
-> Cc: stable@vger.kernel.org
->
-> Signed-off-by: Forest Huang <foresthhys@163.com>
-Applied it to #ntfs-next.
-Thanks!
+On Wed, Dec 16, 2026 at 12:11:17PM +0000, Mark Rutland wrote:
+> On Mon, Nov 16, 2026 at 10:48:26PM +0000, Mark Brown wrote:
+
+> > I supposed there's an argument that the signal handler might've intended
+> > this but still, this does feel more sensible:
+
+> > though as the Sashiko report identifies we still leave ZA untouched if
+> > both ZA and ZT are omitted from the signal frame.=20
+
+> For the benefit of others, I don't think there is any real problem here.
+
+Yeah, I don't think it's a particular issue either way.
+
+> Given all that, I don't think any code needs to change. The
+> documentation is simply wrong.
+
+I agree that documenting the current behaviour works just well.
+
+--PwviX1nrYW7vrvJD
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsigZcACgkQJNaLcl1U
+h9D2wwf+O5Z7oxSKcNYU5KJEvJWktab26kyE9+9xRh1PX5Nd7Od6V0seqk6bkdmt
+5B0WeyF5EhG8tljPIpBoddlvbxcN1nSaemtoqePrcZaL/laiN/8EVU79lPV6phVe
+EVXTijMit8jQroD4Zw3mQE9mAeeAJUWWhQVX/NliGRb3LvQHCbfjs/zphvfDBsPf
+kxLaRwxKfoWAI4VTaUPbM6u7f3BOXQhqMmG5Oo2PyT8OM09JMolJ3KeKp+UDO5a0
+lYtVvRCQWSNYOu9q3ibGhpnphvqMphr7clMLTFE8/vetn7mOoUstGm5SZVrTkAJ2
+8MAiHtyRStp5e4wE1bDKY/RTdQ2Huw==
+=bOF7
+-----END PGP SIGNATURE-----
+
+--PwviX1nrYW7vrvJD--
