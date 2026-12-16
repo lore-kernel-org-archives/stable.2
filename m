@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435575;
-	b=M/pXo1Xv3QT4hChrB6owDUneGF5EvYNCBu0moGpxpxD9s5jWkXmR45HCk43wS9mINB9T
-	 gMTn4IaW7+mVIL1JxDq3Piaiqx8eKyaJoH1VbJGzRhq5HQ+wbrYpIs9ks787sUkvNaDNU
-	 tzNpk/k2CwcqJ2E2EoDWydmL4I0WZCo27Pbog3Kd/GbBv0t2YufijEw2+89XIP+nQx8e+
-	 MctcCAVr1f/NvvR0Bq5GuL1mrvnq+TKpkjZm3k0dgHfRp67FrkX+8HDvHLUVPiau2dzur
-	 VWJPmXva6y/1rM6R0E+5Dk90KD8uvB6UVV++c9jNVeEwL1Tpv3RFBpjtOpFZ358QIdA==
+	t=1797435576;
+	b=E06MrQlA3wyjP9GhlLhbvCPQMWLZGnre9U9gDOKvfWSkfyKPkvguOdUmPhJMXmMXZNUT
+	 UKIE54RPsaUAW1+pHdLeh2TgIItv7tGfpIQ3ga1AbRamHqM9FgtQZVT8XCdcMxgGcA340
+	 zEEI7Zalhm6K5QFUM9Iw9XRFA7W2dVlJHmfSKJLEUU0mt0TufXZEERShcAToCa9yzsoHb
+	 Xq5iopAgxVCtEAIU6d9DJhDO7BUmgHUSA1IoSvI1g7BFGE/X7bp1H9n+uzCYEe8Ec4voN
+	 hb0EYC4v9TpTjxM8VOGO8ZiiqvasLoRzbkowFeeNMUZK8YO7qNI7h9n0ZvtW/rgNwjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435575;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=1YtpOE93FEIgktxrGJhaioSvAm3gPy2gmcINurisskQ=;
-	b=LJ7g73VSW7DYTJXSPMPpWHvUYIjR9nhcHioqJH/oYOUCV4nG+xDfzLcAfmFi5UfL+oqP
-	 MiYZ+50BDPcgeaT1dbinY7Tkq3PC/Dx5Gwl91Rt1U48gANOXW2PAmrBe0dfvujVCA4Qds
-	 JzsYxYgI8idLigNErJ07BDcTsOryOSwYxTVm0KUYJ/QKtWRPJF1KqdHBfXHXFI+t1IoQu
-	 dEOaYl2sDspOLHf+s4Mf7UFE33eFbw8h0WH/otRdBKwqQoxD/sXAiX0LydB7uTfb50OvO
-	 IvaVw1PeGO1rnNP1sUdKb9smZvTX4h340hqBb8fKTtCHOl4bdeg1HduWE39DhTRwLPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435576;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fNgW3grdsVIhiMXipdR5HK4dTLLviuUR05RMPZTZAiA=;
+	b=0c6GXKVk1vhEifBrWVIfuoD8oIMePt97qs+kg0aPjDnN3MHRIgRV8yMjD35FaV0f2wZv
+	 jJzXBrt16a0Ciyo0piNBG1Qza/6lSsa6iXq1Qtbq5Fys+zAeOJrPoYWrvjEnXeVu2Mhqb
+	 m5nH4A6UREu7j1ZVIXFLwxOkQnAloUyB/G7ZNezpJLpw4p6wFSOy52Gy533KsRDcHVfKX
+	 N+C7V5J8MEmOcjCYRdJPy1XePChkxvdF7ow+nnsZ7nI5igvo+1eNjPjXzGd3mGT34dqky
+	 VIozYXfr6jj9hEEeBrqQEYK9FDQXHMo+tqFWEtjzpketEi0T5KWUJhQG9agI0+cFRyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=E1RTiNud;
-	arc=none smtp.remote-ip=79.135.106.30
-Received: from mail-10630.protonmail.ch (mail-10630.protonmail.ch [79.135.106.30])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QY2wPrTb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FA8606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:39:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4FA8606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 987BD606A32C;
+	Wed, 16 Dec 2026 15:39:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=E1RTiNud
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797435561; x=1797694761;
-	bh=1YtpOE93FEIgktxrGJhaioSvAm3gPy2gmcINurisskQ=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=E1RTiNudnqtvIZTC1Fj4ixhipFcbCeB5fujMZCLnZ5kQRNKR3lZjUh9Qxfet6E74U
-	 5egDYSipYgbyZTULzHHZ4k17sudmbhbWX8mtC3Ulp7NAjl+/Z8uwUlTgorAayabtkb
-	 W5mOrLHwMBZJ9dQ7IGHsXnd0BRVVO3xx3PYQNNCrRx54wCsmAmVC+5LeLjnxIg8HzM
-	 3QT1QQVWO8MbP79I1m5ydzQy/kjDaCu7z6aQa5thW+FL4kIBswepKVQ27ZXbsoVlz6
-	 V27O5TZnf7AWn1h30+r1dF1ylSgRpnhHMGVCziBUGEkCxRm8MdmHmCFiYxP9wfufBh
-	 /lWjSKc5JpixQ==
-Date: Wed, 16 Dec 2026 15:39:17 +0000
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, Alex Deucher <alexander.deucher@amd.com>, =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Zaeem Mohamed <zaeem.mohamed@amd.com>, Ovidiu Bunea <ovidiu.bunea@amd.com>, Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>, Duncan Ma <duncan.ma@amd.com>, Alex Hung <alex.hung@amd.com>, Charlene Liu <charlene.liu@amd.com>, Roman Li <Roman.Li@amd.com>
-From: Ali Burak Sert <lckt0@protonmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Ali Burak Sert <lckt0@protonmail.com>, stable@vger.kernel.org
-Subject: [PATCH v2 0/3] drm/amd/display: Bound the waits that disable_timeout makes infinite
-Message-ID: <20261216-dmub-bound-waits-v2-0-2dbea3e09f00@protonmail.com>
-Feedback-ID: 43716506:user:proton
-X-Pm-Message-ID: b7f1822be5aa2359874e7ae6486fd19066e0c25a
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QY2wPrTb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE23E1F00936;
+	Wed, 16 Dec 2026 15:39:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797435576;
+	bh=fNgW3grdsVIhiMXipdR5HK4dTLLviuUR05RMPZTZAiA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=QY2wPrTbeqvB4kfDEQGq8+AOwlsEq1d1rjpKJp5YIRKh/DLZmuYYREtSSvX47Z2Hr
+	 UfRGL8pbitihzAbsVSycKs1j4kffqsQxRfK/C4wp2Y8tbpCg4eeGdO9bIV2OmCs1Am
+	 afQaEqzTX1es40q+LHyXUkWf7/pFdSy96ugk3HqM=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	stable <stable@kernel.org>,
+	Massimo Toscanelli <massimo.toscanelli@leica-geosystems.com>,
+	Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Subject: [PATCH 7.3 0750/1124] usb: gadget: f_ncm: do not notify from ncm_set_alt()
+Date: Wed, 16 Dec 2026 15:48:11 +0100
+Message-ID: <20261216145401.578873967@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,95 +62,64 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On DCN 3.5, 3.6, 4.2 and 4.2b, debug.disable_timeout is set by default.
-With that flag set, the DMUB waits in dc_dmub_srv.c and the SMU response
-waits in dcn35_smu.c and dcn42_smu.c retry with no upper limit. If the
-firmware never answers, the driver spins forever, often with dmub_lock
-held and interrupts disabled. The timeout and error handling written for
-that case are never reached.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-I hit this on an ASUS ROG Zephyrus G14 (Radeon 880M, DCN 3.5): the
-machine froze completely four times in ten days. One trace shows
-dc_dmub_srv_wait_for_idle() spinning for over 20 minutes while holding
-the DC lock. Another shows the same wait triggering the NMI hard lockup
-detector, followed by soft lockups on every CPU. Details are in patch 2.
+------------------
 
-The series keeps the intent of 7c70e60fbf4b ("drm/amd/display: Disable
-DMCUB timeout for DCN35"): a slow DMCUB is still waited for instead of
-the driver carrying on while IPS may be active. It only adds an upper
-bound, so that firmware that has stopped responding is logged and handled
-instead of taking the whole system down.
+From: Massimo Toscanelli <massimo.toscanelli@leica-geosystems.com>
 
- - Patch 1 makes the IPS exit path stop treating a failed power-up wait
-   as success. On its own this changes nothing, because the wait cannot
-   fail yet.
- - Patch 2 bounds the DMUB waits with a 2 second budget per submission.
- - Patch 3 bounds the dcn35/dcn42 SMU waits the same way as dcn31 and
-   its derivatives.
+commit 597d3babb58720a2fe231138f33808e3aae6597f upstream.
 
-Changes in v2:
- - Patch 2: the budget is now shared across a whole submission
-   (queueing and completion in dc_dmub_srv_cmd_run_list(), and all
-   commands in a list) instead of starting again for every wait. Each
-   attempt is clamped to the time left. After a budget has run out,
-   waits make a single attempt until DMCUB responds again, so CPUs
-   queued on dmub_lock do not each spend another full budget with
-   interrupts disabled.
- - Patch 2: corrected the commit message. The default per-call timeout
-   is 500 ms, not 100 ms, so 2 seconds is four times the default.
- - New patch 1: dc_dmub_srv_is_hw_pwr_up() can now fail, and the IPS
-   exit path previously ignored that and cleared idle_allowed anyway.
- - Patch 3: v1 only removed the counter cancellation, which would still
-   have left a 20 second udelay() loop per wait. The waits now use the
-   same 200000-retry (about 2 second) bound as dcn31, dcn314, dcn315 and
-   dcn316. Corrected the commit message, which wrongly said these
-   already used the same bound. Added the missing Fixes: tag for dcn42.
- - Thanks to the Sashiko review for pointing these out.
+ncm_set_alt() calls ncm_notify() for both altsettings of the data
+interface. So a notification is already queued at SET_CONFIGURATION,
+when altsetting 0 is selected, and it waits until the host reads the
+interrupt endpoint.
 
-Not addressed here: Sashiko also found that IS_SMU_TIMEOUT() in
-dcn42_smu.c checks for 0x0 while the dcn42 wait returns 0xFC on timeout,
-and that the send_msg functions return the stale argument register after
-a post-send timeout. Those bugs are not caused by disable_timeout. I can
-send separate fixes if wanted.
+The USB 2.0 LPM ECN (section 2.2.2) lets a device answer NYET to an LPM
+request when it has data pending for the host, and DWC3 does so. So
+when the host loads no class driver, like the USB-IF test tool, the
+device never enters L1 and the LPM L1 test fails.
 
-Testing:
- - Each patch builds on its own against amd-staging-drm-next
-   (e7b61e848) with clang and W=3D1, with no new warnings.
-   checkpatch --strict reports only four alignment checks on function
-   signatures that follow the existing style of dc_dmub_srv.c.
- - An earlier version of this approach, backported to 7.2, has been in
-   daily use on the affected laptop since September 2026, with no
-   freezes since.
- - The DMUB hang itself has not recurred since then, so the new error
-   paths have not yet run on real hardware. When DMCUB responds, each
-   wait exits on its first attempt as before.
+The CDC NCM spec (version 1.1, section 9.2) [1] asks for the
+notifications only when the host selects altsetting 1. There the call
+is not needed: gether_connect() already calls ncm_open() or
+ncm_close(), and both notify. The extra call only restarts the
+sequence while the first notification is in flight, so the host gets
+two connection notifications before the speed one.
 
-v1: https://lore.kernel.org/all/20261216-dmub-bound-waits-v1-0-535d96192bb2=
-@protonmail.com/
+The old ether.c also notified only for altsetting 1, until commit
+da741b8c56d6 ("usb ethernet gadget: split CDC Ethernet function")
+moved the call out of that branch in f_ecm. f_ncm copied that
+pattern.
 
-Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
+Remove the call.
+
+Fixes: 9f6ce4240a2b ("usb: gadget: f_ncm.c added")
+Cc: stable <stable@kernel.org>
+Link: https://www.usb.org/sites/default/files/NCM11.pdf # [1]
+Signed-off-by: Massimo Toscanelli <massimo.toscanelli@leica-geosystems.com>
+Reviewed-by: Aldo Ariel Panzardo <qwe.aldo@gmail.com>
+Link: https://patch.msgid.link/20261023-ncm-ecm-lpm-v1-1-d01e81fbf460@leica-geosystems.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
-Ali Burak Sert (3):
-      drm/amd/display: Don't treat a failed IPS exit as complete
-      drm/amd/display: Bound DMUB waits when disable_timeout is set
-      drm/amd/display: Bound the DCN 3.5 and 4.2 SMU response waits
+ drivers/usb/gadget/function/f_ncm.c |    4 ----
+ 1 file changed, 4 deletions(-)
 
- .../drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c   |   9 +-
- .../drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c   |   9 +-
- drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c       | 195 +++++++++++++++++=
-----
- drivers/gpu/drm/amd/display/dc/dc_dmub_srv.h       |   1 +
- 4 files changed, 168 insertions(+), 46 deletions(-)
----
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
-change-id: 20261216-dmub-bound-waits-b0ca7be5270b
-
-Best regards,
--- =20
-Ali Burak Sert <lckt0@protonmail.com>
-
+--- a/drivers/usb/gadget/function/f_ncm.c
++++ b/drivers/usb/gadget/function/f_ncm.c
+@@ -921,10 +921,6 @@ static int ncm_set_alt(struct usb_functi
+ 				return PTR_ERR(net);
+ 			ncm->netdev = net;
+ 		}
+-
+-		spin_lock(&ncm->lock);
+-		ncm_notify(ncm);
+-		spin_unlock(&ncm->lock);
+ 	} else
+ 		goto fail;
+ 
 
 
