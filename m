@@ -1,52 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797423781;
-	b=d+fFSO/ZXAQgSbo+T7EaZ7XMJowNdwzKJ9AwYjtp1wp16DIV8ZHowCK7y3T2ED/tCNv8
-	 plHtKgG2oTv+uZLouP/fSR/1Tt5s7mLgNJ48tDPqmApUfFZZafFs48fxZ8h7RU1k2zxN0
-	 vEX8daXser9BrmPh2/0tRyShBmHbQ2oulIMLglDxgeF7/VLExJ/O67q2thQhND1M5D3ek
-	 iuC4utgHQxbNcg3X4UUJ6qLB14obHn3dPwuhTzi/aueUwALvcakvyQwIFSRS36OD3Wtps
-	 jEyCskuhAOehMHTi05Xh1/+5uuvCPCySnAJBJYFPQ4p0YLu8Bpw+R2X4BZ9iN0+zUUw==
+	b=FjjHbZgVrIdPDItlYMcCxssPR6UQJiyY7dAzBnWqkr1XksVNhoFO0cChDzdFfCpvebW8
+	 MO4p5863Jk0aSF2SLrxSslTxchpth/xfYqY/VpMNacSO1TOFtCs/+zH0wN5Ie9JIurTw+
+	 ZslJEb/rsTNDlAF3tC4/kwiy/NEMnqICV085n45Uoc1Wacopog6G1exPZfx+iygvFzxgF
+	 3nVSy00Hewh86WP0B0x9RFuqG+T3X//wzTR7wO2gyg4oAfOpsxW+wLHSPSThtKZwwQgGy
+	 dUC7xDw1srJIPAkqpBAh/0J+wG6XH6wHvlHQylTNc0/asFiTcHLFy3XtDPjdspxKUfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797423781;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HU+H6hcDlT1mVS/DxsaySPuikU4eO9QmBIfCgdcqsec=;
-	b=V48azaTbJafhsZA6ByJQnwElruSlJPDuJjNIg24U23FZsMl/pLTLIG+6hT3HkBpVXQuk
-	 PfKQLD9BXC0xwQCatNOuGIcz57J4GwatiS6UhqDhK6FJ2YntzHNRXxjJh4uRL+OE/BUzH
-	 6o873Agyx2cBNvZ3PPiYY38Nh5SyJUBFe2WNbqbBYJi8VPoHcn5Kowf7xeN+W9IwANMJk
-	 0SjMc3HmWR97h1Fvog1gAFpwMu7Zs6D6LUfshpQ8GhBT+CsmetdCeTtMCN2OE5v5VkHV7
-	 IBjLhBiGbuYIi8stKkz+4YmacSh5y8jTFZN4VMv7aducdYTFVLGczwEbKpev7pMGL+g==
+	bh=yM46I2ocplg9GpZvsX7WDbCJnysSIoq2GLUuUfZT+Ac=;
+	b=v4SUD3/DVvLpDzft1X9+br2IHmNqCBbEgnk9anLDiDYKqPYr+Oq/x0oIteI9YQt1FdmY
+	 I1XqzGnVj6/cjfwRavGqM4Mo0Ouu0mQCy8fSo1YqIwfka+walCpSq9Rob/gb12GObhXku
+	 fPA6nutau63KGYlHE5i279C3V1v47Su13yZrzOTjntFxaJ88Fae4wRKRXzNbzRdFif6K/
+	 1l0xObpqgYVq2KCzgT1BfsyabRomLSmG/8+04pMU7Ue5me+BqdhQXOaHIWqqygprvzbFq
+	 c4NGc+vKCJ+8G3dnRQ7GiVPdVrvZJQCd80ypTz3b9XD8yJ7xP+PtbtSWIvrGGhVOyZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+VFYUex;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPXLZv8K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A79A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DACBB606A329
 	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:23:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+VFYUex
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D6FD1F00936;
-	Wed, 16 Dec 2026 12:23:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cPXLZv8K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B6771F01562;
+	Wed, 16 Dec 2026 12:23:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797423781;
-	bh=HU+H6hcDlT1mVS/DxsaySPuikU4eO9QmBIfCgdcqsec=;
+	bh=yM46I2ocplg9GpZvsX7WDbCJnysSIoq2GLUuUfZT+Ac=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=k+VFYUexUhOoxIMK1Zw/gZIVjNQiEAXUQtuBgC9aoVVMb5AuGKGTTC6Pf6FL43ivt
-	 ehIQ7Yd4jg/4O5hpzU9SrJ/VbO3zJ9Gi2RqZyigN3PQBoA4H2ATdQmDQTpWQCiUHA1
-	 grqSmEmb+dcmcV78e2L0/C0BYOOlbTWvsMuh5jYWTV1itVQjcQ8BHUw5oA+ylQZr8z
-	 fjG5W65+Tm2bXbF8IrTm+7SoKlWL8K+zLnM/YFWE63F/7ogSITjOC02KOTQU6m/Z4r
-	 BblmHwmJNxpMBNwLa7oanLfLmczmlMMQhOzAPxVi8vwXQYlebI3juQpyhJjSgS/rEI
-	 8gFHW7Z17jgHQ==
+	b=cPXLZv8KupSl1lAD78QEdZ+T5aM8+uCFmWp8WtzHLvQgfFJ9MNP61ub2Uwgx1B/rm
+	 bFnoCEC8ngM5blViUn5OJbOlw74+w3GahoUul0KevcgOJCdBNUUmvFj6KDFru5F87j
+	 Ij/BUkd0Y0ga32p3DXP8cf0KWqNjcAcxhPJkY7QeDQ8EnxWrML3BbgTauIWjNxund+
+	 dk4deoyS8YM6ygDEXDN3TPCyjvqvnBvGQd4gDWSDze1VEdAslsk3A8Rkb5GikiSPpK
+	 1BdQb+mqJ3QnXrrIXw0fr36MpjoiuJNQVE2gEggURoz+Osr6M3doEbVc+ayXzJgsHl
+	 jPFziex2qZS6Q==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Mani Tofigh <mt4022@columbia.edu>,
-	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 3/5] kprobes: Arm reused optprobe on cooling list
-Date: Wed, 16 Dec 2026 07:22:56 -0500
-Message-ID: <20261216122135.2802764-3-sashal@kernel.org>
+Subject: [PATCH 6.18.y 4/5] kprobes: Fix UAF and queue cooling probes on forced unoptimization
+Date: Wed, 16 Dec 2026 07:22:57 -0500
+Message-ID: <20261216122135.2802764-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216122135.2802764-1-sashal@kernel.org>
 References: <2026121522-defame-fancied-f824@gregkh>
@@ -62,59 +61,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Mani Tofigh <mt4022@columbia.edu>
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-[ Upstream commit 1ffd6efb1b58e596ed70f660182803264a4c84d9 ]
+[ Upstream commit c8c1e4096830e3f2deda00661bdecfe06d113460 ]
 
-A new probe that reuses an unused probe still on a cooling list doesn't
-fire.  reuse_unused_kprobe() clears DISABLED, so register_aggr_kprobe()
-doesn't arm it and the probe has no int3 until it's optimized again, or
-ever if it can't be (e.g., it has a post_handler).
+When unoptimize_kprobe() is called with force = true on an actively
+optimized probe (whose op->list is empty), force_unoptimize_kprobe()
+replaces the relative jump with a breakpoint, but leaves op->list empty
+without queueing op to cur->cooling_list.
 
-Keep a reused cooling probe disabled instead, so register_aggr_kprobe()
-arms it if the new probe is enabled, or enable_kprobe() does it later.
-The probe is then still unused when add_new_kprobe() force-unoptimizes
-it for a new probe with a post_handler, which would unhash it and queue
-it for freeing.  Skip that since a cooling probe is already unoptimized.
-With the fix, the new probe fires.
+Because op->list remains empty, kprobe_disarmed() returns true
+prematurely as soon as the probe is disabled. When unregister_kprobes()
+runs, __unregister_kprobe_top() unhashes the probe immediately, and
+unregister_kprobes() frees op and the optinsn slot after synchronize_rcu()
+without waiting for Tasks RCU. Any task preempted inside the optinsn slot
+then encounters a use-after-free when resuming execution.
 
-Link: https://lore.kernel.org/all/20261105-kprobes-optprobe-state-v2-3-7a2f5290baa0@columbia.edu/
+Queue forcibly unoptimized probes onto cur->cooling_list and include
+gen->cooling_list in optprobe_has_queued_probes() so that the generation
+is dispatched and flushed properly. In do_unoptimize_kprobes(), collect
+newly unoptimized probes into a separate local list so that probes
+already placed on freeing_list are not processed a second time.
+
+Link: https://lore.kernel.org/all/179440642050.328088.13914468408589377897.stgit@devnote2/
 
 Fixes: 06e0d3b89da1 ("kprobes: Make optprobe optimizer multi-generational and asynchronous")
-Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Stable-dep-of: 60d7b31ffca3 ("kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/kprobes.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ kernel/kprobes.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
 diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index 34a81dd409b69..50622ac002b64 100644
+index 50622ac002b64..cf8075e0eb00c 100644
 --- a/kernel/kprobes.c
 +++ b/kernel/kprobes.c
-@@ -1083,6 +1083,10 @@ static int reuse_unused_kprobe(struct kprobe *ap)
- 	 */
- 	op = container_of(ap, struct optimized_kprobe, kp);
- 	WARN_ON_ONCE(list_empty(&op->list));
-+	/* Already disarmed, the caller arms it only for an enabled probe */
-+	if (optprobe_queued_cooling(op))
-+		return 0;
-+
- 	/* Enable the probe again */
- 	ap->flags &= ~KPROBE_FLAG_DISABLED;
- 	/* Optimize it again. (remove from 'op->list') */
-@@ -1600,7 +1604,8 @@ void kprobe_busy_end(void)
- /* Add the new probe to 'ap->list'. */
- static void add_new_kprobe(struct kprobe *ap, struct kprobe *p)
- {
--	if (p->post_handler)
-+	/* A reused cooling probe is already unoptimized */
-+	if (p->post_handler && !kprobe_unused(ap))
- 		unoptimize_kprobe(ap, true);	/* Fall back to normal kprobe */
+@@ -552,17 +552,13 @@ static unsigned long optimizer_passes;
  
- 	list_add_rcu(&p->list, &ap->list);
+ #define OPTIMIZE_DELAY 5
+ 
+-/*
+- * Note: gen->cooling_list is not checked here because it is strictly
+- * an in-flight holding list for dispatched generations, so it is always
+- * empty in optprobe_cur_gen.
+- */
+ static bool optprobe_has_queued_probes(void)
+ {
+ 	struct optprobe_generation *gen = &optprobe_gens[optprobe_cur_gen];
+ 
+ 	return !list_empty(&gen->optimizing_list) ||
+ 	       !list_empty(&gen->unoptimizing_list) ||
++	       !list_empty(&gen->cooling_list) ||
+ 	       !list_empty(&gen->freeing_list);
+ }
+ 
+@@ -612,6 +608,7 @@ static void do_unoptimize_kprobes(struct list_head *unopt_list,
+ 				  struct list_head *cooling_list)
+ {
+ 	struct optimized_kprobe *op, *tmp;
++	LIST_HEAD(unoptimized);
+ 
+ 	lockdep_assert_held(&text_mutex);
+ 	/*
+@@ -626,11 +623,13 @@ static void do_unoptimize_kprobes(struct list_head *unopt_list,
+ 	 */
+ 	lockdep_assert_cpus_held();
+ 
+-	if (!list_empty(unopt_list))
+-		arch_unoptimize_kprobes(unopt_list, free_list);
++	if (list_empty(unopt_list))
++		return;
+ 
+-	/* Loop on 'free_list' for disarming and removing from kprobe hash list */
+-	list_for_each_entry_safe(op, tmp, free_list, list) {
++	arch_unoptimize_kprobes(unopt_list, &unoptimized);
++
++	/* Loop on newly unoptimized probes for disarming and hash list removal */
++	list_for_each_entry_safe(op, tmp, &unoptimized, list) {
+ 		/* Switching from detour code to origin */
+ 		op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
+ 		/*
+@@ -647,6 +646,7 @@ static void do_unoptimize_kprobes(struct list_head *unopt_list,
+ 			 * (reclaiming is done by do_free_cleaned_kprobes().)
+ 			 */
+ 			hlist_del_init_rcu(&op->kp.hlist);
++			list_move(&op->list, free_list);
+ 		} else {
+ 			/*
+ 			 * Keep on cooling_list until the quiescence period
+@@ -1066,10 +1066,11 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
+ 	if (force) {
+ 		/* Forcibly update the code: this is a special case */
+ 		force_unoptimize_kprobe(op);
++		list_add(&op->list, &cur->cooling_list);
+ 	} else {
+ 		list_add(&op->list, &cur->unoptimizing_list);
+-		kick_kprobe_optimizer();
+ 	}
++	kick_kprobe_optimizer();
+ }
+ 
+ /* Cancel unoptimizing for reusing */
 -- 
 2.53.0
 
