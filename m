@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420675;
-	b=wor32bfS/KC9xOHmrQZm84UivLDdw6HUGEVmkK7JcEWcW3xFlJcJaxre7+NLUDOa1H4b
-	 6bF7JQofy0WVuI6alrfyzsOl2ktxC1zm+IpDFGUHwkNQ8iSktIlW+xR6RpAcT5hzqFCPy
-	 dcko0CfstRH0fwylPezVbGm8cmQsBWPQfDJuT6mOJNbw6/P9pGQElwIp6W0zAYZHrwPuL
-	 CzT2837cCxemPoE0hh54vG0hWN4+R3RA3Se/iImkC2AcMCatTEsJr5ye9gh3ILqW9AkB+
-	 Kf6/HnxE5iKAgJ4zWjbvc59RwlErciABDbIdUdO3AzMrh2kqw1tS0e3LuvG7QL+mRnw==
+	t=1797420678;
+	b=JPl1Eh0vD3kbX8Ov9jZ6VUEo+FWO4CnOtklLARV9uLbHVdfDAogLOpmd+To73ud/Hc++
+	 vtTc3xCkR0vvVFuimiqqJaB2FikgVTVB2G6xdc9VVWbdybCFEyIh1oxTj872p7AfHhDXO
+	 YTI8Ae+GawTAyEtOSXTdnDz6q45mcXB2gIizJ6OHlODqe0H9cpiADTHJDU/kTH0zUZHps
+	 liK33HqkSCH6gwsRlaaeE6+R3q0DRttUmFrFiE2mX05fbpg7teiERWEVBC8Ln+fadg/Us
+	 YVuQ2/dv55p8nZWbkgp4GKPXqORHFmwwtH7WD259IEncI6G5PKCtVU634/i841HzbaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420678;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=OQtXrf/7HdsYrEolDYJYAtWPOnS/nzDP0+vRBtjFueE=;
-	b=aed6vsr2bUmyQsrZTNZm9QRP4D4Vs6qE7gPflyTU4nkO451HeS4aEdtef+170YjLTwnj
-	 oR6d8ZBGXoK5MIHvo7U3XRFwJMbhZGx1MGLa2rpPYQBqUzH6q1yaA9z0OJTwYOstrNQmh
-	 wXqy9uU9SlfRM+/W2i/bTWUjEJD0ExNAEVAHuQz1bLBPrM/NNve0kM4K79qru/4jMWx0L
-	 OSQsNrmpnIckEZu0sag0EKVc+K3nbCKnFb19ZejyIKAadcbmWvdHaQ5WMDRdzbhz8xitk
-	 7hp4IqCWERFAmmd19m4z7qxPny7RgEIbAFKx67H0zfIS16NLb/fVt7F62UmQ8ciQtag==
+	bh=DgnuLSxFVxR8IgXT4PGvzUfbFEvZtHSOKOfMiJWwRBI=;
+	b=anwqylnG/qrHMwIgdOPDVlqof7eMb7k0SEz4eu7MisYp7x2WBIZrLqRGri+OlXyjn+2I
+	 SqR8lau1wfXvRTDEnMSJrLjXM4lRApqrQ4hNTHAcJH5MwJEnioC9jWBHSg2TIaUF6Alcg
+	 yKl9ns0btCb02O9OK6Ma+GNrciLe87svtt0RJ6yYASmwx2tHmxOxe1lbtkvGPlMpLg3Wz
+	 XLv+MRUQdQTBN3JccJa251q1i+/1+dRAnc79hCUE5ZgvIWeVm5SNDREG+dzVcWZaV16Zi
+	 639nyXXJKRQ0y7hfGOVO/OLeCzlmL+Qi8fW/rEFUp1DemIV/NWsnVsWNxFRQDXABQ+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lrdWIu2s;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMDLVGgp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE01D606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:31:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C237606A322
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:31:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=lrdWIu2s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 200E31F00936;
-	Wed, 16 Dec 2026 11:31:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PMDLVGgp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0CF41F00936;
+	Wed, 16 Dec 2026 11:31:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420675;
-	bh=OQtXrf/7HdsYrEolDYJYAtWPOnS/nzDP0+vRBtjFueE=;
+	s=korg; t=1797420678;
+	bh=DgnuLSxFVxR8IgXT4PGvzUfbFEvZtHSOKOfMiJWwRBI=;
 	h=Subject:To:Cc:From:Date;
-	b=lrdWIu2sXZFfU7LJqOr/25IxTmLzS4eELgpKqdjl8v+SMcJ69cV+a4zt2BtrT+d1X
-	 TRkqaWowpqQmg1cKrAwBApKTHjtxGvEs0LQbFJpTUBlnxptANHjWXXPxeBJM7WYP3z
-	 VcxXJHOfgTi584BdosxHq0s/soAvLppBtOaqhei8=
-Subject: FAILED: patch "[PATCH] misc: fastrpc: fix init ordering race in rpmsg probe" failed to apply to 6.18-stable tree
+	b=PMDLVGgpLJaJSGOxFhh4QDJi/8wwUX4aRUvHjXvES4Hb7wWqAXXMSJGUD39qONPho
+	 w4CrKygjiLJLoMG52kF7/leRIht036xCxusk4LVfzv4yzzs7sTkPtQaUNhF0nrmr3f
+	 AARwNVSgt9bZWGWPQjwWeFZvd4Aqs3AW9t1O6kSs=
+Subject: FAILED: patch "[PATCH] misc: fastrpc: fix init ordering race in rpmsg probe" failed to apply to 6.12-stable tree
 To: vinayak.katoch@oss.qualcomm.com,gregkh@linuxfoundation.org,srini@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:52:41 +0100
-Message-ID: <2026121641-scant-capsize-797a@gregkh>
+Date: Wed, 16 Dec 2026 10:52:42 +0100
+Message-ID: <2026121642-footnote-manliness-70ba@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 3679721130657e2efd060b459e939cb070c375d3
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121641-scant-capsize-797a@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121642-footnote-manliness-70ba@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
