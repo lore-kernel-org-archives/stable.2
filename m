@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425601;
-	b=14+ANXWCwlCPOb9/WHgVRcbP75ez7CfjqLtFyu6l4LBnbtSX3UCelCosBIsZGkX7zJAH
-	 lfseFHlDs+7LhrKZZes4rpNETxXFSXcx+QwT6mmFnPxUnkQb4x0x9/qU9s/Qt8L6UmMaw
-	 1IppXp9vOD2mRkkNeT157jEfDAZNXzhx6amTnbNXKx7KI6Jio6IEJfl2AhWhMvb3yCvwc
-	 WsbRWRkIiRJbhfVPd/5dQ5AyVbtuwNIEujf7dPm6nqwN/ibBKCfbsV0NvtkUH4bCBkgtw
-	 HQt9l8ZnUTSgx41MjDkcXfB/WPpcVkwQFVEfeWNZewh82Nh8U9bNkcNURMa8FumU0vA==
+	t=1797425604;
+	b=MY7yHCxc4dj1eNibX7A9sYNsC7Rvs86Y9OID2KITfvrOHFKqdHPbE/CoZKJ9kld+4Vn7
+	 ++dhgnDfwwQnPx9IPoU86dfTCKrW5IQ7MwrfcxVudvLze4QpYL3a8jbVXM5kMNUXNiP6+
+	 XQPvvtHeq4kt2bDp+aGmzK47taqJV0ypLd+T2/CJYYMLEtfiIclhouci4e1IpmIRl7lwe
+	 bOy2FwXCnM/2yoUv304kiDa9Smhejr55voqlIL43ijvtHbt50QhKfKq6a2HksBtzMJlp0
+	 slfy0FfkTjmpN2fkAXkDKQKnQ0strM+uG+g4iEVU3Kl+xdEgCxXxn2XSmmAG1wvEhng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425604;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Tt/e7YhHLY+1AR0YPpm9cFhC4f4Zaqi8Fz1CgSermo0=;
-	b=pnX9j3QdJXkB6Ewy/nGYQEvc2JahtxDQ4kYJNJkWKQGidZDMI+NdH+IOVYRwXcjAFaBJ
-	 4SO+z1iSbiZZkpkFgV0nxQn1LCHfULwGSvuIGN+9LEjSGY06h6PEoX6SFTWUo+f2IFuXw
-	 SGgM1ScfyFUmnQKej78oLLlRfbtqnpxGnnuWF/rKXTztGNIZpZulhYTE+4yDY14PAvK3H
-	 Z3oWPEMLVk8rLwWZzH8zOQbih2ju9jjnXhmRzJFozDfCMy/XMiaQDa2IRHhfLef2mgf6M
-	 xrUIzUGrB2YCER50TMcCrEGPt7JkFL+ohlFG7qf9BcXg0iMxCjZwkCeheFbe9QM78LA==
+	bh=e+udjNjmodiPpV0tLAf7+QbzeTna2iuOUpQmWOCSOJU=;
+	b=u43knZZqzfwznZ7W6PKZkq6vyl/OlwU3TGMZC7Ja1FmERjqy4Kox0kTLK3dx9dW+NGZM
+	 vDYDAF4hIcJq4oDOIKIhcKLfh3CiHNcmi6bTHBts6taGWFISkVHFuFFfsCAOwhl8cGNly
+	 ARmTriPMLbOxev2R3t7zAKQtwYIYcRjtAtgJqEJiFdyInBsunZMnjG9z/pPYkba0aGA6y
+	 VBSgL2p3hNcjpf48PNL7NVxoyWSrKdV5JBS9tHhcE/b0wwC0gIsmP1tAK1+Nn4heEe+el
+	 8fkr+aZwHkrYekuZKOZUEaZXBbzgrHf/fxccvI3VcfySJR48zi7YL0epEi1qV3yFUEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BSlzhfNY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="C/zmKOOl";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DE0606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:53:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18058606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:53:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BSlzhfNY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC5EA1F00936;
-	Wed, 16 Dec 2026 12:53:20 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=C/zmKOOl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C2371F00936;
+	Wed, 16 Dec 2026 12:53:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797425601;
-	bh=Tt/e7YhHLY+1AR0YPpm9cFhC4f4Zaqi8Fz1CgSermo0=;
+	s=korg; t=1797425603;
+	bh=e+udjNjmodiPpV0tLAf7+QbzeTna2iuOUpQmWOCSOJU=;
 	h=Subject:To:Cc:From:Date;
-	b=BSlzhfNYS5jsrUS1COY1RUDyGmwwfG8syGaNX+ZKFEsh69KBb+zOSfGEdlxV5PGO0
-	 Y9q3t+spwrCoy/shvxdQZhuPNZRu8GTrJQh1Va/gaE1sBmsze6mCJ/HKEIwVtf9lWY
-	 DZMnV28AIWok4dELXVeuV7am4+QxBJ/sLNCKXQY4=
-Subject: FAILED: patch "[PATCH] smb: client: convert DFS prefix from cache charset on" failed to apply to 6.6-stable tree
+	b=C/zmKOOloT+dwdFLHkX7otNn2hv+duoLoURBECIddTqzCYoE7gv5pdnqoHqWjJfS4
+	 6P5QBGUHPJRN/JCBzIbUiXUXUZSxd3OYWkRYf5gIpIaSOvXeimOaqNLB7Iwx7prxvk
+	 8Xb/pjVCJf9rokFpjM7l17SzJtTeqwMLeCm5hktI=
+Subject: FAILED: patch "[PATCH] smb: client: convert DFS prefix from cache charset on" failed to apply to 6.12-stable tree
 To: fredric.cover.lkernel@gmail.com,pc@manguebit.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 16 Dec 2026 11:07:43 +0100
-Message-ID: <2026121643-virus-snowbird-20cf@gregkh>
+Message-ID: <2026121643-bleach-matcher-af8d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x eaf10afc0cb3103bf0601e7e227dceea526363eb
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121643-virus-snowbird-20cf@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121643-bleach-matcher-af8d@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
