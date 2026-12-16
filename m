@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435734;
-	b=KFIvmp7nSDL8RG7lokr4BKr9U4HK7VMobB9QvHXrY8ps9Oqjujh1WaNEryNrJ9EsV7/M
-	 KTrCt/DfWqAAVshL2AjVEAJ8TMu5hSbIxYDGK0k7uIufGvNDHjDzMZlLhZmlVoS9ZQZ+h
-	 zwpiu6Kd3c8r+bu9bP+wUyBKrd7eawXwEYW5YVOwpjyi3iBBvfB0RNYTzBEXH6Vxjmmwg
-	 vQBzbp8Rh4iiTi7X2Q1YKo0cqsv+SNO9LYdtJtQ7ssIHFhdhG1iUszXIpqcvHUCR4Fs8I
-	 OcnqxJVvXdDzrxTKFHvSJACw8El1GIxC3METxW8b7fFj7Z3s/rEPsNKrii0JfZhttbA==
+	t=1797435740;
+	b=QGbiAyG4Y2uH0EduE3vTuyg3tC3js4gD6iQMw++CXeWW8T3IdAV3s5EeeApruoMO7zTU
+	 p+VhhuDezWzWdESrv73fNdgr5ID7byhOHWDuqcVF1wxZvWhMHVou5z6cA3xvDEp+lRw/q
+	 Kyr2E25KsHTPJqvtRzJGvqaWeuy7GBXJfhHo4EwtcKwd8/oQVsGAp5h7N/LBhGXWc4szK
+	 WRitpwTlNC4Y2nsuDseJO6MBnOUU0mPt0ro59TukCE2Lrfmc+TYgJwGlveCh3oB9ahhgx
+	 GZL3FstC4A2Ir3hda6ixAvaFXx5IDkwS3o6m9JkeTBPBAI6ZKeEShzPDyxu5l8NgIFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435734;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435740;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6T2SXupQPtOaQ4ZmtiHflkF4+LzVUulJxWj1edpMD0g=;
-	b=B1Twe2JvFKQLpkpKSrIOi7q2YfQRjmWLblOHe9tNSMdajD4ovP5zywyEnRgu2ZB8+N5z
-	 mFFLvcwPcwI7nvbr8kVAWPKaqDpjvLRycN14+KoR8CTNM6FfUVxWfjTLkbsqKGCtUoCDw
-	 uqWKS2KOIt2ExUSw7d373cIDtfB0bqROHwJdkTMve1HVOix6Th1kDRiXGAhLT+zPrOF9B
-	 hu6lE3i5jracqqtqKiMp/TP5pDFGNrLtQQxdOS8LWXON3FtQnRK9ApoQRAY/gmcv/SZEt
-	 G7jl3SIGwOmLvTcPpYzosc+VNfiGeFgKcdZSpzzPOrzCXbNVY+pNbwIHQctqv+Xrudw==
+	bh=esrHGDkZ9pRdurdPj8xzgIcMzFjtLvHP7nxOvXqLSKg=;
+	b=15BOaH4R3SxqE/trWwZ01H7vaeN7xG9ztRYZb4n4bNQDBzJuRB1GlpNW4u5bA4jI9K9Q
+	 NmdWSqcGKTly3ff9mIfDkO36BKvmulNpRxXNJHWYWIE+s//qhhkwj0WarQ4TIG9j2jqNQ
+	 l13mN6T5NYV4S3WbxTXlhd2uxlcygNtrkOsGhdeMq7TUfR8WD9msNp9bDTJhncxwBK8kp
+	 zQmn9KI3kzZwplSp9ixMAJRa3m0iPvyk7uZlUbTdKNBeq5VUUEA/e1a2JJToe/ZUoijg8
+	 W1SHSJEHYLSTSEwUKjRjK+KDDL0cNnwKO5pGBEXjI2nguJbdrEdmM+oKD66tlTJhGpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="JISCkO/o";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XdOhZ1VU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7349606A333;
-	Wed, 16 Dec 2026 15:42:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C2D7606A320;
+	Wed, 16 Dec 2026 15:42:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=JISCkO/o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0863B1F0156D;
-	Wed, 16 Dec 2026 15:42:13 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=XdOhZ1VU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A75751F01565;
+	Wed, 16 Dec 2026 15:42:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435734;
-	bh=6T2SXupQPtOaQ4ZmtiHflkF4+LzVUulJxWj1edpMD0g=;
+	s=korg; t=1797435740;
+	bh=esrHGDkZ9pRdurdPj8xzgIcMzFjtLvHP7nxOvXqLSKg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JISCkO/or0Fgm0mbPZYxdfXikWR4IxxCH35YWF7pXyKDNwyZMOlhwfw8tVIuGmpJ2
-	 KvFnH36DF2enhhXrAvVlokdMs+CDKo0AhZ6RHeLFV9VbcyNP1YC/br4dubfxLCN6tR
-	 JeXaDkA+FcnS3pWvzNRJxZFIuKyvi/NyzSvYz40M=
+	b=XdOhZ1VUJaMJtN94+wWzI2q3gimJt27ilMqDEqt0IJbWzODmSz51sdk22eI1cxedl
+	 QR4Ipzu+DQc83rhPY/uS0Hi13gpniK/ioCfa+ngQewfHTc3mD1lSnk/rc9U7xjPBoO
+	 rHVUseWsNkDs2jV4xDRWUUy8RlzP+nzuX3uL54U8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 7.3 0805/1124] tap: clear the socket file pointer on release to fix a struct file UAF
-Date: Wed, 16 Dec 2026 15:49:06 +0100
-Message-ID: <20261216145402.989955230@linuxfoundation.org>
+	"William A. Kennington III" <william@wkennington.com>,
+	Johan Hovold <johan@kernel.org>
+Subject: [PATCH 7.3 0780/1124] tty: reset ldisc to N_TTY on reopen after hangup
+Date: Wed, 16 Dec 2026 15:48:41 +0100
+Message-ID: <20261216145402.349140341@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,56 +67,59 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+From: Johan Hovold <johan@kernel.org>
 
-commit 602cf8a57e5b474e23240e5c86c800691cff07cd upstream.
+commit 699fe2b4c55beea9c9a1e98cd429212eeee1fc36 upstream.
 
-tap_open() stores the file in the socket embedded in the tap_queue,
-and nothing has ever cleared it when the file is released. As in tun,
-a frame written to the fd keeps the socket alive after close(), and
-sk->sk_socket->file then points to a freed struct file.
+Line disciplines should not call into a TTY driver for a device that has
+been hung up as the underlying hardware may have been powered down or
+resources may have been freed.
 
-A frame written to a macvtap device on top of a bridge reaches
-nfnetlink_queue with the tap socket attached, and NFQA_CFG_F_UID_GID
-makes it read file->f_cred through that pointer, a use-after-free:
+Since commit 638b9648ab51 ("tty: Fix the ldisc hangup race") the line
+discipline is however reinitialised on hangup which means that ldiscs
+that register class devices on initialisation (e.g. N_SLIP) can call
+back into a TTY driver after hangup.
 
-  BUG: KASAN: slab-use-after-free in __nfqnl_enqueue_packet+0x33d0/0x38c0
-  Read of size 8 at addr ff1100000ff59a30 by task tap_nfqueue_uaf/272
+Commit 892d1fa7eaae ("tty: Destroy ldisc instance on hangup") later
+moved reinitialisation to open() but that still leaves a small window
+where an ldisc could call into the TTY driver before the device has been
+opened.
 
-nfnetlink_queue reports the fsuid and fsgid it finds through f_cred, so
-once the freed memory has been reused for data the user controls, f_cred
-is an address of the user's choosing and the eight bytes stored there
-are returned: an arbitrary kernel memory read. This takes CAP_NET_ADMIN
-in the network namespace of the device and access to its /dev/tapN
-node, which is not world-accessible the way /dev/net/tun usually is.
+For hotpluggable devices, open() can also race with disconnect,
+reinitialise the ldisc and leave a class device registered indefinitely
+after the underlying device and its resources are gone.
 
-Fix this by clearing the pointer in tap_release(), as __sock_release()
-does for other sockets. vhost-net also uses the pointer, but only
-while it holds a reference to the file.
+Fix this by restoring the pre-2004 behaviour of always resetting the
+ldisc to N_TTY when a tty is reopened after hangup.
 
-Trees before v7.1 need the clear to be done under sk_callback_lock,
-which the netfilter readers still take there.
+Note that console ldiscs are still reinitialised on hangup but consoles
+are special in that they are not shut down on hangup.
 
-Fixes: 501c774cb13c ("net/macvtap: add vhost support")
-Cc: stable@vger.kernel.org # needs adjustments for <= 7.0
-Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Link: https://patch.msgid.link/20261128174844.53113-3-juanagusnicco@gmail.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Also note the line disciplines currently affected by this require
+CAP_NET_ADMIN.
+
+Fixes: 638b9648ab51 ("tty: Fix the ldisc hangup race")
+Reported-by: William A. Kennington III <william@wkennington.com>
+Link: https://lore.kernel.org/20261118145636.3534234-1-william@wkennington.com
+Cc: stable@vger.kernel.org
+Signed-off-by: Johan Hovold <johan@kernel.org>
+Link: https://patch.msgid.link/20261120112455.1353962-1-johan@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/tap.c |    2 ++
- 1 file changed, 2 insertions(+)
+ drivers/tty/tty_io.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/net/tap.c
-+++ b/drivers/net/tap.c
-@@ -517,6 +517,8 @@ err:
- static int tap_release(struct inode *inode, struct file *file)
- {
- 	struct tap_queue *q = file->private_data;
-+
-+	WRITE_ONCE(q->sock.file, NULL);
- 	tap_put_queue(q);
- 	return 0;
- }
+--- a/drivers/tty/tty_io.c
++++ b/drivers/tty/tty_io.c
+@@ -1323,7 +1323,7 @@ static int tty_reopen(struct tty_struct
+ 			return retval;
+ 
+ 		if (!tty->ldisc)
+-			retval = tty_ldisc_reinit(tty, tty->termios.c_line);
++			retval = tty_ldisc_reinit(tty, N_TTY);
+ 		tty_ldisc_unlock(tty);
+ 	}
+ 
 
 
