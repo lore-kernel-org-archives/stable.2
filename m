@@ -1,101 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797446486;
-	b=MBwymrHcuDRcUiFkHBXNFHLk5GHjRNU/2uI1IXuMohnu2IGJ81vlK2nWAWLzvCnH8/fg
-	 pqSCHOe3QQCkcioETw15AJqiCIygxChrggZybLvHDCBMDjRz8ZijDdeImGlhYTTyr0Rtt
-	 7h8YcxKwr+ueeQDzSQzwSYBDxG0sAuAZ3a9oRkT06+eZi6ZszWHnknM0HX35Wldjq/4Tj
-	 Jk50fMKNuLW80DHInXVrFBw8NqXLuobUpjeJoSkE9yAlGiKcyFO+TPoSvmSjNdchO+T6b
-	 if5AtSW3J1txx+z2Ipp8yo/7vqPnR8eoALiOkxSlaMLTLjmpw4DiapMMQeaHNm7B9bA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446486;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797446557;
+	b=NcyLmmuzW4hhqmcNTjD+rXXYoUmqq+3dcgJnBtv4aOT0EdW3cAQnGD4pRDQK/tjoRmQi
+	 s/gtaXcdI634VUW3vqb11/X13IsmQyrJmKDLEpJOdmDAgVMgGABKYZpdNSL/2F+dQIMs7
+	 EdQSjh5VZfkSjTpgB6AEPyKqwitArFHxRD2ZDHr1NM1IwUVFs8OhYtp7CvVpq+7FepXVm
+	 OCn9dkncnFTGMnrGPhdwbnVg7biMn03/6FlmGgWc0duu26ebVHsVnH2XFTWfFElVWHB62
+	 lV1d5pRQ+dgQbOMG8PkWzFMIL4DG0XdYGIxDJji/do+BEHbOHwJHzlxsbqw5VCIUKSA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446557;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qJ9lTRM30g9iisSi5upzIHH/vxw6UvlEPowfW9xZArw=;
-	b=vU01sFqfY3KmWGNoCIcmR9SboWLXuLPu4zP0lRXP8ysjUIu7uk1HGodL+ab8GBb1h/yH
-	 l1Eiq4PhJjFVovL+bwoiVM5AbvImnZO/xEonp6QtgC5YDa/aHUw9EU+Tf41ziF/H7C6g/
-	 Joza/5rgdb0R9sV7EOHnjmCd53y8nffE7y4W5pYLo+94iq5I1zwHuv5XmWf+zUu1kLZ/3
-	 MnawIs2MFNj0a8PqyKxbsZxzg8oCl5p/k8wF3xhAo6zWCKtJaZgnuT3tDVFYA2QI9+XDJ
-	 aYzaTAU9/rI3Vjk95t2ZRfavhvE5zDnlNHug7ZgHEGoiUn7DQwqciIaLOACOkk9ECIg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cVj+C0wK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=K0jts8bxoZ9Q6FwiV+UWMAJvE5FJs08o61wnZ3dMKqg=;
+	b=1HVxRPv2e1ofN1yC/JwSmovKjOLg2kiANnQrpNWj1t10FVvMjLmqpQN+TSgtyFCYABrQ
+	 uMsoDF3uzNeE8b4QqfQaDPptqqvKcZBsipQTETEaO8faO2vaNhdn1nq2CJLFMLHwKS/jn
+	 hIhbZltpVAt8WIc0ffKfTspnWoEoHoX1nM/2fGnpo+XzqL7VJ8Q/gjj34oH+bDWVANjef
+	 4Q0iuMQU+n8YLr1+m4rdp0fu9XVkJZguE8PnRHMaoZJlCGWwT3yb7zstVYVqFCWjnWzg0
+	 NzAEDgqGKqmoO/4lFRZKRKaBQpnrBBtbtvtsjElaVfrB712snuy8GYhp1r5dXesAoQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c2a5Fu53;
+	arc=none smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7AB1606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 18:41:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7AB1606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 661D9606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 18:42:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 661D9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cVj+C0wK
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1b7839816d1so2937262c88.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:41:25 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797446485; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hzDzK2lJQx76nN7KdpAdHRJ4Pqhu/JHxuSYHOyaSioSPuzQrlGiJ5I49g69C/d5hRT
-         A5onZyJgR76bGm9f8cko+7AJW8t4U0KZFVa0E/akpzs5g+Me+UyG0cFH3WEVQbJv3giy
-         0qpzxBkA6NfYKG1zY8j4tMdHCjbxe8o9EPKM9YTGMLKxTHR4SprS3odUmpW8Lc3yFGSN
-         jaGNv5KHgzoYBNEtIWPu5qwo+pE2A9RPgPiGiNy46YCVnHiZwxCZCElb1KTpRJAOTPFq
-         DMa8vT70bNLKqwKIgn93O555iMNhWLmeEjtwY6ziHc6VDSZrSub4+n/TnsHRSopSssU9
-         yWHQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=qJ9lTRM30g9iisSi5upzIHH/vxw6UvlEPowfW9xZArw=;
-        fh=4ULdYcZSWSEmb5SdzGO5p5e/FCy3Ke6n1gAGDtQc+gM=;
-        b=PbZM3bQJDwX58WC2YdkqwGPrJjURUDqiRhl9DFI9llHkJUGbPia5VQaMlYy6POcWyu
-         yWd2fsLc8U9r0pUlbZVKHKt+Py6lVaP3ABEaCnewoF+D0odIsiDU2YvWXO4olkMicpl8
-         a86WBLxZnu3prjwObp+sgO7/ECdW99Oe5khdCWJ+4FMSVzqGmdxDnldFnqY04YLbE+o1
-         JVU4N+vDVFAKwrvyb3AjJw4MzVx6nUklAiVlakUxt7chUblbT+mWGJFzXUE4VGBExSHt
-         qMmHzcFy5HJGjlMus3WXt2Y+c7yfsicNPLZDhx1WUTsM7NB3p/hd592h5WqccOyU46cj
-         HDNw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c2a5Fu53
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f429e7f22eso3635ad.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:42:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797446485; x=1798051285; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+        d=google.com; s=20260707; t=1797446557; x=1798051357; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qJ9lTRM30g9iisSi5upzIHH/vxw6UvlEPowfW9xZArw=;
-        b=cVj+C0wKt0NASVbFzJT8pHyt+qugqppnryEpoPqBO84JBd+tCDd5JDsojd2fgL3+Mg
-         OZ8mJllCgfBE80P4iF0Yhxe7MLreznfjjVDo4uVbAsj0YNRShY6WNtO2RZKhJuQkFbHn
-         T0YdqRCrMU4oh3ormyEgMnPoHqeL4kVtsNGOiAr71qLoXDRtvd/+C0taSZ7BsdE9K+ZZ
-         MeVbtmHod9xEPVSx1TxafaarEeLnTGwr2Z9cOrN53+6qS/7BDgY6N035jgZHdFsDZIxf
-         S5hmE0ziPGYPmh+wSTKSh0S/hR6vjnAbjuTa6upxOzbyF7n8IP/nr1ePrUAl7wyoSqVX
-         96GQ==
+        bh=K0jts8bxoZ9Q6FwiV+UWMAJvE5FJs08o61wnZ3dMKqg=;
+        b=c2a5Fu53SdydhpQBwlHsWCxktpfvTYcDL6DI3KvQdsK7V4iPmJe6OmNFUNTly7Czjq
+         Cks5QuXOsHoZvItD9egDhnxh7iM1Z51DhEb1s1za2Azl9hBRm1nxWrACu3NVMCVSXZwH
+         Jo7YVbQhKj7F6oHsEe+4bnsu3q9Lm50afF/1W9LbtQNrU6eqEvrLrUHH/dACCdrlirf0
+         eHXJ3+Td5vbi6d0bqTU5BNaPTQ2G2yJwR/PWdAzgl+ayM0QBmlUMPoKOlOCrBcEiVJMa
+         AN/xvHvlZG+g/an2lNG0PDZdhfNJSQcUrt7sZdDOlpisAuzFNAtTsLUdY8YUDtVnAhaY
+         fXaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797446485; x=1798051285;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797446557; x=1798051357;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qJ9lTRM30g9iisSi5upzIHH/vxw6UvlEPowfW9xZArw=;
-        b=QMEtmsPgb4844p1To8yqCGAYYNdou6ydeQ0JoaKEWGjVApfGsAJmxZ6KOYNg7A5Uhu
-         613nNEOmG2V2xlPjMKEw0U2NpXgoao95ejHuaQd9C0vMQ8pOD8YDvK7jLR6YtFTkogH8
-         vM+dfB0M2+hSsb33Q0rDH/m7lSw38/NMDSOdjx6npWS45HQwVxv1XTnzp13bnUgUYI6i
-         OdPOJuCoXudgAsguf1vdr89i3/yRXevgrqdMHDGQK3ulVKSTaBSPBtgfpMTN3CCKXRtj
-         GJ99z2MSi+CDJ8Gww4M02sIZsYo7jCDoTtPdIoqJCmel2xwND3/ezFhPTTc68qSrEcuA
-         7n6g==
-X-Forwarded-Encrypted: i=1; AL+hErHW6QzcKJVQBurXOQta9xHzxXLHh3gkBO0oGm+vh8LSY6z2m0mM7nd/mdqB3PPCjB+dHrz+FP8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE0rHWTrk70v0D4N8rhXuYtU1LK3tirJIZXox8+BLqN9eU60Bqc
-	P1CKtixCyS+XJh2PBAigTQ3/1YDuTP+Yzwsw4EELPR8fgRmpK70QYXXmW4YqTVvr9mfMW3tXufK
-	SEEpxRi4pKaNLcatc4/UAqf4v1hlgfuc=
-X-Gm-Gg: AZFdTZd60zwTz71UXHYNeMzcXTRRfgwafgyof7qNncga6fTXV9k4uQXnLrJYQIgjcDk
-	WUKbbVLAbTRRah7ba73FA3tHGkyFBfWGlVUR/JqVN3cjmMJss4R5MXXZjQ0s1iUxA4P8JMbW606
-	apuKBaaiTsMAkjig6vsLmfg1Loy642JcqnJBepMbDE3kAb8mGq6jFhA+v7NS3GXGi9TRClmheAF
-	R84ivBrvgure1rrmvz/GSlZ8+D2ccKB4eTefLgZDSgLz1xvsCPCoVm7sVnIsDmM7PnI2B20376v
-	FariLtD4jeSx5Vi9lnno6lxCzwnf4l4CG3rpnZIbP4Rm/igXil0IcdNtvQ4MharVGGF9CxPwvs9
-	tk2w+bfhhUz2VHcPFTl1dEVAZYm0CA9jyzKQFN1BsqolReNmc+kEUPtackIS9Wiv+FC9mB+qEpb
-	gkuGdBtQTlVUrIdsM=
-X-Received: by 2002:a05:7022:282:10b0:1b6:2f95:597c with SMTP id
- a92af1059eb24-1b8ec2c5beemr3032670c88.21.1797446484597; Wed, 16 Dec 2026
- 10:41:24 -0800 (PST)
+        bh=K0jts8bxoZ9Q6FwiV+UWMAJvE5FJs08o61wnZ3dMKqg=;
+        b=VRNO8OMFX+GVEGoNuOT9SD9D7TO5OWttT0BJ/3nEz4RWLUjAQZK0mvIgoDOesOGK/Z
+         wFJDyju76x9gQMbWzIu70U7YJXskuP3636zUJOALdu1AmnOs7nnMH28r4+glSHl/CBkd
+         a2oHFYjWkrbDWihYaKj4gHuYLGrG4VPnOnSpEeshtAdyWK4ANB4X1DYJZ+ThU8g0+WVu
+         i7v1LviaV/s+k+S3Hh06PUA9ILjXFWGjFEI+2C8cm54CDqqggUocCogs6+PnRWGgSM6j
+         SX8ARUSJUaO3bzleTDuE8U98VEaxx7ED5yo4EjZ3qZ0C4rDgjJWSP6Yj/t+EghdWLMzl
+         UUfQ==
+X-Forwarded-Encrypted: i=1; AL+hErFz4qJsq1Vy1jLWyVyVbBlrKNdZxdXXSjfkBp0mOstIazlHWkt2++nfXZDvwLF496SIR6p0cm8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHHB008qMHAEGvc7WUBRFkfrnQ1nGXpizDxLc9VqlboT1j6flS
+	O/8s/BabJe9JMco149R+fYwlM65048uuSb9T6OJ26x7ozvf15xdxeNh/VcCiFDTpNQ==
+X-Gm-Gg: AZFdTZeR/nUlzP4hrax3vXhnCnJJdP9h3wDljKpwn3VLY5Q33LC3o/Sftf44wT642pt
+	DGMPnosu1QYJ3Q9HbZY/DZnOCZPVy6c7mDpwzYR8hTVF72JgCB6wTp6Oh4jENgrOw/BgDtyYjP1
+	dpg3fKU0G2zaBSaM9jOoZC9Ur1ImzKifPMjjDPNSSZ43LgEHYr53FRTh+egxof0ghz8rOuTRaKe
+	+4DguUvU4FhK5l2uN1QbwlbWvnRgLKs6gsb0QHfJKkyJp0vL3gDnQd0F9gAHgz0OoKbfhMKEulF
+	foSbIiYXpfDP1X1wd6JANUImRJV9HbJHcvTCoyaf33YpeUukq2cy9tvzi3a1I7NmmOyzYMK0Y6N
+	4BNkPJxuav+4oznr8qG2ubQh4kjZjwT01XEydN/+Evb28gf/tkqtumuAg68BHmJipU9fEgYCprf
+	8dbsK6DXi2i5NaTMEhTCey1hOnHTqH8oCfYaD7p0PIPpKvgV5hGmrXaLTOGSnfuUtFe0u8cCJCU
+	Q83must2fIv/Zjpngh3HwXVbWKxrXXZ5eI/A7rry1qzB/aB4dNfUzQY6O/0wf0R8L/O2OZayh72
+	mnV07Tr1b6F78ajLtlBMN0diAwg43BovV5MlijEt3smcwOa8mIYTVa49w9ugG/LdNu8lMJufs0q
+	nr9w1bIHsGEcFz0sM8g+kStBEthIAVFzxR0Pd57gcLzdH9/DiptKcgQ403aqApIj/ZiTIuDJXAu
+	KWPk/PUs77m+A6Zn0X1OMVghByB8KCoEgkQ7Ol9fTeMM6J1hu6kGRZsdmnK30lFvIaEU1iJdDYm
+	awxfk5GvE2Qoi/Lce8=
+X-Received: by 2002:a17:902:e848:b0:2e9:7ba2:a8bb with SMTP id d9443c01a7336-2f53da1e0c7mr456215ad.3.1797446556164;
+        Wed, 16 Dec 2026 10:42:36 -0800 (PST)
+Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934dbbd9bsm11396786a91.17.2026.12.16.10.42.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 10:42:35 -0800 (PST)
+Date: Wed, 16 Dec 2026 18:42:31 +0000
+From: Carlos Llamas <cmllamas@google.com>
+To: Shengqiang Zeng <poilandgginchi@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Wedson Almeida Filho <wedsonaf@gmail.com>,
+	Matt Gilbride <mattgilbride@google.com>,
+	Paul Moore <paul@paul-moore.com>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 3/3] rust_binder: report BR_FAILED_REPLY when reply fd
+ fixups fail
+Message-ID: <ayLblx133u5xb8b8@google.com>
+References: <20261212-binder-batch3-1-functional-v1-20261212-v1-0-4b0c320f9aec@gmail.com>
+ <20261212-binder-batch3-1-functional-v1-20261212-v1-3-4b0c320f9aec@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,94 +108,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAC0=j05ND84d_Fe_FoFcKGVSK=oE07rBr7nQPnLSQWpb0bPmKQ@mail.gmail.com>
- <CAJZ5v0jjfPcZX18rU=kqQZFAHqa7GFQBJpjn6w3T5UOyBYY4Ew@mail.gmail.com>
- <CAC0=j07nyMQudxDCwgZMMNrwaOUHsx+DMbPqSprACTY8zcTK+g@mail.gmail.com> <CAJZ5v0iZKeRPogmZZs=JHEF1kzneDmp25Wd92Q-30ML+aGSnFQ@mail.gmail.com>
-In-Reply-To: <CAJZ5v0iZKeRPogmZZs=JHEF1kzneDmp25Wd92Q-30ML+aGSnFQ@mail.gmail.com>
-From: R H <rhaag71@gmail.com>
-Date: Wed, 16 Dec 2026 13:41:13 -0500
-X-Gm-Features: Aa3M54pn-AGwj7oR4BaMveWSG116KGELR4I4YMMlCHNjuhbqlBSF7bn2vwaohDg
-Message-ID: <CAC0=j0663XA=giCNK96icZsK82G4g+xKN50qfWKZSOs-FuQMow@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.f12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: christian.poetzsch@kernkonzept.com, linux-acpi@vger.kernel.org, 
-	linux-usb@vger.kernel.org, regressions@lists.linux.dev, 
-	stable@vger.kernel.org, Sasha Levin <sashal@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212-binder-batch3-1-functional-v1-20261212-v1-3-4b0c320f9aec@gmail.com>
 
- Hi Rafael,
+On Sat, Dec 12, 2026 at 10:42:47PM +0800, Shengqiang Zeng wrote:
+> If prepare_file_list() fails while delivering a reply, Transaction's
+> scope guard cannot notify the waiting thread because reply transactions
+> have no target node. The reply is discarded and the thread can remain
+> blocked waiting for a response that will never arrive.
+> 
+> Write BR_FAILED_REPLY to the recipient's read buffer and end the read
+> when the failed transaction is a reply, matching C Binder. Retain the
+> existing scope guard handling for incoming synchronous transactions and
+> the existing cleanup for oneway transactions.
+> 
+> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+> 
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+> ---
+>  drivers/android/binder/transaction.rs | 6 ++++++
+>  1 file changed, 6 insertions(+)
+> 
+> diff --git a/drivers/android/binder/transaction.rs b/drivers/android/binder/transaction.rs
+> index 48ac942bb75a..bd93a1393c60 100644
+> --- a/drivers/android/binder/transaction.rs
+> +++ b/drivers/android/binder/transaction.rs
+> @@ -670,6 +670,12 @@ fn do_work(
+>                  self.data_size,
+>                  self.offsets_size
+>              );
+> +            // Reply transactions have no target node, so the scope guard cannot report
+> +            // this failure to the waiting thread.
+> +            if self.target_node.is_none() {
+> +                writer.write_code(BR_FAILED_REPLY)?;
+> +                return Ok(false);
+> +            }
+>              return Ok(true);
+>          };
+>  
+> 
+> -- 
+> 2.43.0
+> 
 
-I can confirm that the USB power regression is resolved on my ThinkPad
-T470p with the Debian 6.12.122-1 kernel (6.12.122+deb13-amd64).
+Similar to the others, drop the empty line between tags. The change
+itself LGTM, feel free to add for v2:
 
-Physical acceptance testing included:
-
-Booting on AC and battery power.
-USB flash drive and external hard drive enumeration.
-USB hot-plug following AC disconnection and reconnection.
-Suspend and resume on both AC and battery power.
-Lid-open wakeup.
-Hibernation and restoration on both AC and battery power.
-
-All passed. External USB power and enumeration are functioning normal
-now, and no related kernel errors were observed.
-
-Thanks to all of you for resolving the issue. I appreciate the time
-and the hard work that goes into it.
-
-Rob
-DIM8 Labs
-
-On Tue, Dec 8, 2026 at 2:25=E2=80=AFPM Rafael J. Wysocki (Intel)
-<rafael@kernel.org> wrote:
->
-> On Tue, Dec 8, 2026 at 6:23=E2=80=AFPM R H <rhaag71@gmail.com> wrote:
-> >
-> > Hi Rafael,
-> >
-> > I collected the requested diagnostic log on the ThinkPad T470p running
-> > 6.12.121+deb13-amd64 with the following kernel parameters:
-> >
-> > dyndbg=3D"file device_pm.c +p; file glue.c +p" log_buf_len=3D16M
-> >
-> > I verified that dynamic debugging was enabled for both source files
-> > through /proc/dynamic_debug/control.
-> >
-> > Additional testing produced the following results:
-> >
-> > - Boot on AC power: external USB nonfunctional.
-> > - Disconnect AC power: no change.
-> > - Warm reboot on battery power: external USB nonfunctional.
-> > - Connect AC adapter with USB flash drive inserted: no change.
-> > - Disconnect AC adapter again: no change.
-> >
-> > Both USB root hubs and the internal USB devices remain visible
-> > throughout testing. External devices fail to enumerate, and an
-> > external LaCie drive shows no indication of receiving power.
-> >
-> > Unlike the reported T480 behavior, the failure is present immediately
-> > following a battery-powered warm reboot on this T470p. I have not yet
-> > tested a completely cold boot on battery power.
-> >
-> > The attached compressed dmesg log contains the complete boot log with
-> > the requested debugging enabled, along with test markers identifying
-> > the AC power transitions and USB tests.
-> >
-> > External USB functionality is restored when booting kernel 6.12.118.
-> >
-> > Please let me know if additional diagnostics or patch testing would be =
-helpful.
->
-> Thanks for the information!
->
-> I think I understand the problem, please see:
->
-> https://lore.kernel.org/linux-acpi/CAJZ5v0jWJev99c7XEZfJ9owsLdaPAfKGsqfCa=
-Rw7ptF=3De1zyFQ@mail.gmail.com/
->
-> and my recommendation is to drop the problematic commits from 6.12.y
-> because they turn out to depend on other changes not present there.
->
-> Thanks!
+Acked-by: Carlos Llamas <cmllamas@google.com>
