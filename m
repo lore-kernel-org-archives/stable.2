@@ -1,93 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410753;
-	b=XpeUBrIXWGtcCcLP0WFWQq5QFWrHmDsiCAPV5D08y0QD+gChQ9Vkq30K1VuTW1CrqDV+
-	 fQie+xZWPh81UHZ4gy7m3zJk8P1+DqK61zdr7Qp7Cu8lt2jT3AcqXvqHx+qcHvg0oQaWQ
-	 p+b7aj8rlZZYy8n7peohawF5Em1AhiVcCUJ9lNd5fj+rtdaaczVAU5FTc3fV23SjMLXx0
-	 3C9PG2rFk5pncSZTQS2zqLAb1ejMbyoj8Gv/k2oK9r+Gsh/aj+Bt+lYDW8U6wFJjbMjKQ
-	 YAoJgtwMCI7UC5RCcNiHR8QDbokZ42lOB9bLdkgHglTyLBs/4urEA+ga94vA4IB3Vyg==
+	t=1797410790;
+	b=WKyt3oMT0NGBgwI+fHRjV58YBifDneKmFWqZg/VHUouktaGm/S25DrVee7Zv3wevbC1B
+	 +9iOBPdZuuv42ISG8wsr/zI3VC3svx1iK585DsdDTJVPccn6bY0qZ3Npat2NjhMeCa7a5
+	 8wrijOMkjLViY7roY4wDXngMP6jC4ZRrVO/k8HC366YPThiuUcs37Go7vxqawoFyN+wm6
+	 uoU8eBnZH5eGjH2BJRWYYH3FRl0XKDl/z1+8n8SFIKND9dWev4rDW3Wo9XSXG7GxeJ2C0
+	 lon6n0P1Dz95Yy02noISfHCgeQKFuoWNFLoy5cpT/bSquPRTTe2Rz++wvpNz/KY/BMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410753;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=yXx/Z/ErIwfOfOiA7WzX6Bu6Hppk7ALX3KfhO4o6rnk=;
-	b=vNCzjhaKCUJZrMFki7182IpSnbis5kFQopqN6K2wFQIC0WFMDMZiKW3q9aoNeIzLJ3vd
-	 kyYgvlzOYuJ1VPbGsBr6QbPFatjc3yQ8jMEUmyQWXk5xCOretsI2a+Z7X1348nwU2qx3a
-	 lGUTL4t3+cGMSeznHe4V/3r752XyQdiVU3kAv93NVIvdF2JpxQm9KagisSMe6qOR71V2w
-	 Wdhe3E1Ci9czDJvSk13hlfy3B8KygM9VrsKNfOFv9/S4U0eKuRpMYLYlpQHANb8n7SpGK
-	 JS1pfI93jtXLP5r5FHRdO/qrrOoL5z+tYH39kP+0z2rZkCJb9KERPxTyRli0ExbdT/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410790;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=4yrUPmpYR1ruNYi/UVe826I07THMIPz0bBpwLNSPL4s=;
+	b=DLGk6iP3O57XoO9vL4kwFb7IWlFQ55i6lCIqP0dIayYbdQ5D/GFtkayZ8CIe+25QcOlt
+	 /GiYa+/KUdKuq3xD9I2RTFNNAAhoQjA0Ijfp/WAznrathUasrFfFxHXwvj5D8FIx4tLRn
+	 GiMOV7ncNRdQvXBFIJLhKkpwaSXuqsPDkSF4YtubDa1MUhBv1ClvPypn3Ekjntcs9z5uM
+	 7qSgwJqQRbZQFYaQTs1Yp9fGL3/oyA9pK1rIj85PHN97w831WlytOJmzanAwYcV9JfQ6+
+	 fGsMATW0U/pISm54B0VUV8BCwjbJCIf/M52WvdpUcSu2lZI6R1od9sltsYu8DXfp8Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YqJhYH21;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=jnLMm6tk;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87581606A31F;
-	Wed, 16 Dec 2026 08:45:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87581606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2C5606A32D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:46:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB2C5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YqJhYH21
+	dkim=pass (2048-bit key, unprotected) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=jnLMm6tk
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so13579065e9.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:46:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797410753; x=1828946753;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=yXx/Z/ErIwfOfOiA7WzX6Bu6Hppk7ALX3KfhO4o6rnk=;
-  b=YqJhYH21SC31TNu2BUWk9BxRQujcloJKZVsrwVneKiPQdvD846jd4L7D
-   MDgbNP+DUFxKw7bCQwulC+SyYHVEPkoHbB6Ss7psMZwcFKbfPklkev7HR
-   9UCyNm7s54QpDWlsoGc5qMlSjcfQiP6SlrsqYiUtAYggSl7evIPzCKkNB
-   VyksAvOa6i0Om1qg3itqw4FHS/ARY1pHT9A2hYzGpSHsRuV5XaW5HX2d6
-   TbAT3giFexLPzOm6r9YikByev/PL5UTNFTTrYXjxQpMCk5f7F5rawzjqe
-   rZWf/7eeuiBM6qfzQb1ZS69sE8MjIRyh8nZpsbD9Xm4ksdTow4afUl4o4
-   g==;
-X-CSE-ConnectionGUID: z1qTDvyOS/qlOgoewqRO4w==
-X-CSE-MsgGUID: DdwsYLJoTo+sN2ILV2gSmw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6351993"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6351993"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:45:52 -0800
-X-CSE-ConnectionGUID: ZzPiPMYpTbekznmR6Zj9hA==
-X-CSE-MsgGUID: v3whdB+wTfWsssEjMdJS1A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17234634"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 00:45:46 -0800
-Date: Wed, 16 Dec 2026 10:45:43 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>,
-	Raul E Rangel <rrangel@chromium.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
-	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Ferry Toth <ftoth@exalondelft.nl>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Tony Lindgren <tony@atomide.com>,
-	"Matwey V. Kornilov" <matwey@sai.msu.ru>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	John Keeping <jkeeping@inmusicbrands.com>
-Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and
- DMA handling
-Message-ID: <ayJPtwzHK0gRStfQ@ashevche-desk.local>
-References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
+        d=clyso.com; s=google; t=1797410788; x=1798015588; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4yrUPmpYR1ruNYi/UVe826I07THMIPz0bBpwLNSPL4s=;
+        b=jnLMm6tkxP3KAFYr+fFv90sHr1Jyg9ihSX4BxemNix8r417VooK/iXaWF+cU7tK33o
+         H51dJ/YpHHrTOqlIQ6tYj80B3ytaaJwt8SoZExnNXL0J515de9DtVvUQUmaxKR9Ww7IV
+         ZCRHZp7bTQ1lAZG5j2FKOMnucoGlRbB02HTF/mpT/W8+6VXkkdnEQnDxMQV+y+RuNzoY
+         QjtgqNK9EC5K+B0EfHU3u1W6xmwuGmj16hnKuf6uKgNWAGBfCEJwWqLJ84ms4bBgqNOX
+         eVZBTN1hQtIlN5dRj9JYIBI3kp6R/calRLkahWHLP8qNAff56fSJRlqPW31nfDF80qaP
+         mxaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797410788; x=1798015588;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4yrUPmpYR1ruNYi/UVe826I07THMIPz0bBpwLNSPL4s=;
+        b=VDWBuVT8WqTHqbfjVBiXBy9hneRvI7RXbXhpNtsdfcSl97IqFNeNgQKYVwnIPFtRWk
+         2jOqzi6BTOLklExwXy3sDF+0PBuxJFQ7zw6CK/YQZjakg78KjexaIXp4RmX/bK7AceQ3
+         mCbVGy4Je4Gp/WKPB1DKyAEf3mc3jq8CrtdhtLGkddb06jUlqeSXq5nEKfWv/Trn3v9g
+         wn//Cmtw3srJ0xT/rUOP0xthNDrQvQzNn7jPRq8mxLen/f6WUWlL5tzIw+vOBVnRi0Hk
+         qYsrnXrmSpXZBE+x6mwoqBwvSCi86L8SA9VjDm59JKSYyaQmLAgmt58pUr16mIFxjIBW
+         mAKA==
+X-Forwarded-Encrypted: i=1; AL+hErGSziU9jnSvgqT3v/G1Mk/iBXmx58opfnRo+RwE0y/cHVfcIqtuh3zkcZ2i8XgWN8MU4NfyzHM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEwmYO60VKkRJ8taYDHhY1+gKszfb3nwbPSCquiD3iyWnEIHUk+
+	YxyA5YyAc97PkiJ5lEWnzBpMWGHsz6ONmj+OGZZVVryFhxhw4AbuAKvVcEqC0eOAxpY=
+X-Gm-Gg: AZFdTZf1U3zAVhlDHUr/VvrLg4yDy7M2CoYepY+2rt86fuSsG1ysMrFdJk7nuGvQYex
+	j7H2gn7amfH3qeWOawnF5DREcmONzurzSZmhQn6StqsssnUbPuY0Tt+5xNcpejOYjhQgOiGDLbr
+	wVh0tFRtgU1yH/AdAszPVZnx3mUK/zgxZ2At6o6f/DQpQY/jcc2W7hAInM1pUF8fJRVTxgOyOxL
+	RK3Jvc1CYhQntv6+9j7s/hGi5xtaZRt23AHMUiewHI9R/P/f7cbt6AxzrGqebdWP33sNm/pEDMp
+	ZxyfAc0fLE3zVl/XBglNhiM0s8T/G+DLJyu4XF4xnD3/hyTeUDUXB2+Dcxe2hz+3b/gW0xdXhDy
+	cMdNIgMZ5/O63l5je1mUtqiuvqYJpzfKvdmVgzU8xUl5do36tdcu61tMC71LpIAxj+KEp78EiBM
+	lM6gUoTgNpwE0VtXVQnvSaDlK4jATN/YceNlPVTV4eFGcc5XwuQwwhOwYLE5gmFE57ggYUAvBBC
+	DucV9+bRRFuuUSkvabiD9wSLduzZSvAQpK/Ra6YOCPsKXltCmHU1PUXi/3PYXLsxNNM2UnbknFw
+	XbCKIjSFJttM0lqE0HicHCiOeJF1Id8rGUBY9gnHYlKI5Bqy/7tfEPNEhlC4dr51nyhutEXpIQ+
+	dbtR8tscbQHM/eoEVxxzyHf7soGWH/IKxWY+2vFQisyQieZ59QJsk1Go/X0dc9xZOLvqwRKzfN/
+	CFRzL7Hbc=
+X-Received: by 2002:a05:600c:468f:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bd934885e2mr30633265e9.1.1797410787944;
+        Wed, 16 Dec 2026 00:46:27 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8c3e9sm1905337a12.24.2026.12.16.00.46.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 00:46:27 -0800 (PST)
+Message-ID: <1358c6f7-f1af-415a-9570-92fcc9f276ee@clyso.com>
+Date: Wed, 16 Dec 2026 09:46:21 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,48 +94,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/4] ceph: don't block the monitor dispatch on s_mutex
+ in check_new_map()
+To: Alex Markuze <amarkuze@redhat.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>, Viacheslav Dubeyko
+ <slava@dubeyko.com>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261211-ceph-mdsmap-dispatch-stall-v2-0-34a0793914af@clyso.com>
+ <20261215134443.3658249-1-amarkuze@redhat.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261215134443.3658249-1-amarkuze@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 07:26:37PM -0700, James Hilliard wrote:
-> This series combines eight previously posted 8250 submissions and
-> applies directly to tty-next.
-> 
-> Patches 1-5 prevent a reused port from calling the previous driver's
-> divisor or RX trigger handlers and fix baud rate changes on busy
-> DesignWare UARTs.
-> 
-> Patches 6-8 serialize Intel MID receive timeouts with DMA completion,
-> account for dropped input and fall back to PIO if DMA setup fails.
-> 
-> Patches 9-10 program the Renesas RZ/N1 UART with the length of the
-> current DMA block, including when the transmit buffer wraps.
-> 
-> Patch 11 accounts for completed transfers and stops DMA callbacks
-> from restarting a closing port. Patch 12 lets serial core shut down
-> OMAP ports on removal so shutdown cannot race the first open.
-> 
-> Patches 13-15 keep software RS-485 direction changes in sync with
-> the transmitter across timer expiry, DMA flushes and live changes
-> to the port configuration.
-> 
-> Patch 16 blocks late TX starts during shutdown, honors the RS-485
-> post-send delay and releases the transmit runtime PM reference.
+On Tue, 15 Dec 2026 13:44:43 +0000, Alex Markuze wrote:
+ > Please address the reply ordering and export target retry in the next
+ > spin of the series.
 
-It's already like 20 versions of this series and still counting...
-You need to do something on your side to make sure one of them is
-kinda stable. Before doing that there is no sense even look into
-them.
+Hi Alex,
 
-FWIW, last 5+ version of the series I just dropped from my mailbox
-without even looking into them (and yes, I was right to expect more
-to come).
+Thanks, I reproduced both.  They are also there on the tree before
+this series (the reply race gives the same cap_id WARN in
+ceph_add_cap(), a failed target reconnect gets the client evicted),
+but the fixes build on it, so I've posted them as a separate series
+[1] on top of v3 [2].
 
--- 
-With Best Regards,
-Andy Shevchenko
+ > Please mark a reply in flight under mdsc->mutex before changing the
+ > request state and clear it after trace processing and result handling,
+ > including error exits. Have reconnect defer to an accepted reply,
+ > dropping both locks before waiting and rechecking the session and map
+ > on retry. If reconnect wins, close the old connection before dropping
+ > mdsc->mutex after the in-flight check so an old reply can't pass the
+ > generation check.
 
+Done that way in patch 2/2, except that the count is taken in
+mds_dispatch() for every session message: snap, lease and quota have
+the same gap, and it covers every exit of every handler.  With an
+OPEN reply held across a failover, the reply is now applied before
+the reconnect and the WARN is gone.
 
+ > Please track the outstanding target reconnect separately from the
+ > queued work bit. Set it when scheduling the target, retain it across
+ > build failures and have delayed_work() retry while the rank is in
+ > up:reconnect regardless of s_nr_caps. Clear it on success or when
+ > the target reconnect no longer applies, preserving the open fallback
+ > once the rank moves past up:reconnect.
+
+Done in patch 1/2 (NEED_TARGET_RECONNECT); a deferred export's target
+that couldn't be opened stays on pending_targets, which delayed_work()
+retries too.  With the build failing after EImportStart, the client is
+no longer evicted and reconnects within the timeout.
+
+[1] 
+https://lore.kernel.org/ceph-devel/20261216-wip-mdsmap-reconnect-fixes-v1-0-5b3f8291a6af@clyso.com/
+[2] 
+https://lore.kernel.org/ceph-devel/20261216-ceph-mdsmap-dispatch-stall-v3-0-d0769f2d0cb1@clyso.com/
+
+Thanks,
+Xiubo
