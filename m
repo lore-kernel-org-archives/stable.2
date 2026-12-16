@@ -1,53 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797462257;
-	b=M20NmCSGOcqhuUFmDhmW3Ft8K2D5p/YfBASYOe7lp8ucO8BLWnsn3OkoQ6rXzkfbWey8
-	 +g1DGuMU+4X5AbLODcqwMy/lTKv2beJzHMNxX6yFpnntRwU8du0MvliW3LLW7LD/b/CKl
-	 yc06IlhK2uaZghum6PSv5+onoBxeqMkG5r01UDq3hIeiG23QqwW1GWmeWLuidegHku8sL
-	 lFD7cRu1wkQdQ7mAtaKF5OtnedQWNZZgnYw+B2zvM9icB18PhQ1pHVxv1BzpibGJh7NUp
-	 z1MA/6pgJekXUkEwR2XxpzWyEIjNGMbqV/0slY1U8wmX18MKs3blPVA/pik1xhaA1aQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797462257;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=s9ni2ZZ80TcxPrRtMeF4u4tG3aNkFPZKxuVqP2vXG98=;
-	b=SXqqYwQ90PzKszP3OGykoEW/p8Qy47ukV7OpT8t5kuyCnubJfHdaBE6Nj9bNvUC33e4w
-	 v7AmvgGp4EKQhdOYHSUwxrdV5KX5Ub5txK7bBztBHppjJlo1JaX/0/Y2A3FMAWeC+mucS
-	 9sU+g1/euw958lzdIZLEZpS4OPaULniRXUUfBRg9SYEVXoYvPTpETzsxM82qA8XU6cHe7
-	 jIZ+iJhBNXh26GzR9L4Ithm2eSnve75yIqzLw0DhhQxM6CcGG/RLTHtfWsaT8HMDTQe6o
-	 x0MDpLF1hLuNDNBv2/VzXAhzmFAN3eoewsprJ1XTNjBTMVPEq8GOJtbzINfU0F6il4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9tuTavz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797462496;
+	b=yk+jcnLXbfLAoHUuZRsZ7TfmCnoKxwn9UMMjgJPH/tPgFXOzTd/K5hJBp0CeYVa6V6nT
+	 hy65mzQLOtSAe8NB2ytS3n69fepaiF5WzVtbje1UyV0tHP+kCBT+9q1MvMoZd+War+CZF
+	 v2NHsdiNY7Hl8K/zVCJt8Rd+BBM8LOWuoLP7SOwwM9aPheJyHnVVQgvFGVHaYCCiHKIfU
+	 P5yOODizYyq0WzTKVmMXjW/8iFHYn3DAUkSNh0uEgeXt9eXKp06fZ/mNKR5OLzTMA7iqm
+	 /9aeN5qi7OKfZ8/35P4QSD3sz9VrcSEmk7ihbeoPEFt9RMD0T4IPPbr7xan9RREaV4g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462496;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8JbgJF8B48BvzteuXi8KkwfIyaY6ynzIdLgQStI9pU8=;
+	b=Lr6dOSNFejD0Cjij9Uyy4EvGI1k3mud79JIYN+P71AJRZX0+o5CZcxtEo1CR7/uZdKsC
+	 t2hNvNbLFSSD3pn29E50HoWhuDT+v3+BkORmv2uYPis7SEuPiLoqaZWplCVu9XbwAumdk
+	 79Wh7j1jKE+PHCGMxmaeivgfd29wwD5+8HIgdyA6z/UcBhyK5JetCxOKrCUx9Tt9SAURs
+	 dEiU6W1R2EkhJydQIK2X60aE9qxLVmDA4aLRdbGm5yJ//hBpHCw1efidsnIc3mtRKoW3I
+	 CEn+R9BRLUxbtko/5XzVFzYk7zxnpbAgp96VSM5Kur01EGlR+2uk2R66t1G5X8ESL9g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=Tm2U4yGa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2065D606A31D;
-	Wed, 16 Dec 2026 23:04:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F835606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:08:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F835606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9tuTavz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 730BA1F01566;
-	Wed, 16 Dec 2026 23:04:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797462256;
-	bh=s9ni2ZZ80TcxPrRtMeF4u4tG3aNkFPZKxuVqP2vXG98=;
-	h=From:To:Cc:Subject:Date;
-	b=c9tuTavza2+WorVFHnvHnYjSs6WVwmrN5JBS7lscXsT5loig64MV7LfgTcGsA3tk+
-	 pO6BoO01/nHLaiKq6CnYAg0kJSDZk31XllKJMbqFmwcZ43utMoOM8D0X/q0ppchHgB
-	 T2tLUh2Rm7QaUgmupF4G9KNbp8Ig557LxR3FSIJVv5x2m9wc50RDbfgRaKCZvoKL6R
-	 1Jto7pAB6CuqJZSfTVQcm7ZLnWNKZALoMC1AHyT214Fg9gdDishUb+4rV8+LdpiruJ
-	 xglp0KtdWATA0/DAtrYKiA3gLiw8AeHwd8/qxkoVGMZI6xeYB0//LzRikP3oVqI2EK
-	 Tv8IfmRQvKRNA==
-From: Eric Biggers <ebiggers@kernel.org>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	linux-crypto@vger.kernel.org
-Cc: Eric Biggers <ebiggers@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH] crypto: af_alg - Register af_alg_restrict at boot even if af_alg is modular
-Date: Wed, 16 Dec 2026 15:04:01 -0800
-Message-ID: <20261216230401.82707-1-ebiggers@kernel.org>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=Tm2U4yGa
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8dfd285e3b9so53141b3a.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:08:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797462495; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SfVo8RdeqyqzWIld1iM4fUA/XXwazEwUgTahFNzAUcWzn5D2sMHQJClmNIEfbrqCQR
+         pvSjpbPEXjqs2H6PhpM3bucQpSJ5iQTGoy5fWO/RynR98K2m9TMFgxv7xbPizwk690Yo
+         V9AZPNotb/jhdwKU436UQB6Qk9cUo66rxlWajv9Rr6akMeoLARmyMEUwhxG7a2dhgwy+
+         tah6uRcbpNbiR9THwmI5qyMPMZIuv9qHO/dsTAY/09Q/uaD0HrIOvSt2cXt1F3Era0Tj
+         uzthY/E/bGDB0y09Aq2tQ6mmrK01vrYwSujGBIvNTNUnmOVz4EEXsgdYIsZs0G2fz05P
+         AjpQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=8JbgJF8B48BvzteuXi8KkwfIyaY6ynzIdLgQStI9pU8=;
+        fh=s9+agBPsIJvht/wGnJV5asJd/xuYJtGMhIYUSh4mScI=;
+        b=aZyQYlkIuiZfwrX8AXk21CwrcI4mIAq8RrD8VgDjTsD+8jBo899rfIzntSdRGfPoHY
+         uUUWnghyyhdwYomBdCwRLpiXRGnkPbFs1V3IAhLaVfM3o9gfTIk0cLFbE+rRpjF4zx1T
+         YkV1qUGi+mADmO5dp+A57LbfBdf+xIWYn6/5FIS3T5/H3cBNdUDIlqosOgrvcGL/3jhb
+         GhEwPAosmkZzfx2mJ5vl6qcX1FVpWwwDQnlOlBO/3h/geN1K+g9LESGLKLgvLclgYpZ5
+         6c3dBObS9LkGft5Z2+4yWh8oMoMzJIsdonxSjoYIV8nCw7T0/SysiyGjRViSgE7M1pYm
+         qDxQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1797462495; x=1798067295; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8JbgJF8B48BvzteuXi8KkwfIyaY6ynzIdLgQStI9pU8=;
+        b=Tm2U4yGaSXul6SvoNsiE6hKaL0Xh0B0nz1LqIWUjR9dh2ReiTBJGLCE6pVt/upEA7m
+         gSD2eb1vFn5h6QnC68UHBtNqIDu51bAEiWK/r/gSiybYxT46T/64ezMFD6MpFcJY+lkw
+         mTBNtiXiZBC6c3NiJ0ewm5rN/SdEJuXqBAkRU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797462495; x=1798067295;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8JbgJF8B48BvzteuXi8KkwfIyaY6ynzIdLgQStI9pU8=;
+        b=N7SWP8adbmOOOB+npbSrcTFpSqzpmyQ/ytH5LBg5DQqnAwtsOiKWXwXAaMYpfna30W
+         sQQ/JRSnMsAHwRmTL/FCi1h5E3o4EIxGgeTAG1h++q5Ruz3sqB9S1JS0fk6D+qZYgHpJ
+         jvjsDLSNyOQUoquicpqg/3oKI6Km3penLzsNfrVLOFMY7VK+KfnWnX8s8AlJ0NeNl8YS
+         goEMRdlh8V7V798kF7fJmlzDHCAojoOH5e4cHTnXgzN2MWJYllrqi6gezi9g0f+9CK5B
+         Lxqsd6lir1fTW1cpFpxINkrhWH86N8VHkp+NBy2R8dkfUPuDh4gCxJMbFmtEbh39NIoS
+         Y74w==
+X-Forwarded-Encrypted: i=1; AL+hErFVs7wNthyJ5Mc8ZOXj0mtpfdVtz2Ioh7kSCEv64sismaUJr68WouEI7idrlDtQUmzDFCzaC6I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEjiqPIjZBo3ei8ead7IVMB4iOEGk/TtK8NV+Z9UZjb0A2PpksF
+	7eTi4+UFMATD1gnfMUfv2CEQijR2BA/N9eJVz8W77uNLbVDvBMUqFJVN1ppW+DBgznKK8A8FxP0
+	0bes3d4INDMUgajev0F3IxkUuXmjMLqRUmlUH5bnC
+X-Gm-Gg: AZFdTZd2qjdMXoU6PyO9gBCKL/0L6Uz2gQwe/+iDDkmm7NK6zBgMzjKguodtvcGVkej
+	tuL9J3j0689jUn2fV8l816WXNN19QngkbEPEda5gx3dloyvguylazIWuXWHRc81Yv4mkYsOhxJl
+	fTIvFAmTBVDEAFWJyIh53hMHeDPrw5iaEAxCuaNA7TFHTCuMtjGlxraGiothAU9zaQ6ERFG7Ft9
+	RLOd7iCn2ncxhaowW7EW2HGweP689r5+L5LSyv+whkGe4iDovNt6ppqLycNLsGoMOAiJ8ASOPJo
+	V6WJY7r7wMphqoLingyeJxlEcPlmBEnRzAY32Bx3JCLuRTYRAx1RBg49MzS82advu+M2vb9evtr
+	TjmCKn9wL7IXP6B5romfKnivYXakBTSuG+TKyMag69lpcdh6tTpdsfr+tJSXq8MU3JqJj0/CgXi
+	mHjlKAiFB+tVEs+0EnsrqqRI41FdUuz3qZ//B2HOoOEPUJ/uQGivkv0fpiBw7yww7Nn5jcNI+I1
+	E6uczGFQfde2XAwSYpN2RM2oZjDTfSrysXh1pXnj+JWj8WZew==
+X-Received: by 2002:a05:6a00:6ca5:b0:8e0:d02a:bba6 with SMTP id
+ d2e1a72fcca58-8f08cb1bf2amr3230729b3a.41.1797462495504; Wed, 16 Dec 2026
+ 15:08:15 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,201 +103,123 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com> <179746008358.3136.6539067553102843364@kernel.org>
+In-Reply-To: <179746008358.3136.6539067553102843364@kernel.org>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+Date: Wed, 16 Dec 2026 18:08:01 -0500
+X-Gm-Features: Aa3M54p17jdcQJaXBNAOHMvRh6z_tksjWkLT0JqT1uGq0xQqFiLZQFjH-_d5r3A
+Message-ID: <CAM0EoM=990_6jf=C7_w-TUxoz1LU4gb1nMtAgjL9Cu3BXyrRdQ@mail.gmail.com>
+Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
+ the per-CPU lock
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com, 
+	horms@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org, 
+	rostedt@goodmis.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org, 
+	victor@mojatatu.com, sashiko-bot@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Currently, the /proc/sys/crypto/af_alg_restrict sysctl is registered by
-the af_alg module.
+On Wed, Dec 16, 2026 at 5:28=E2=80=AFPM <netdev-bot+sashiko@kernel.org> wro=
+te:
+>
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] The patch's Fixes: tag is too narrow for one of the three bugs
+>   its own commit message lists.
 
-When CONFIG_CRYPTO_USER_API=m, this means that the sysctl doesn't exist
-until af_alg.ko is loaded.  In this case, if the system administrator
-chooses to completely disable AF_ALG by setting
-'crypto.af_alg_restrict = 2' in /etc/sysctl.d/, it has no effect if
-af_alg.ko isn't loaded yet.  Userspace programs using AF_ALG later (e.g.
-to exploit a security vulnerability) then cause af_alg.ko to be loaded
-with the default crypto.af_alg_restrict = 1.
+I disagree. The older tree (pre-20d677d389e7) carry per-CPU slot, but
+not the lock regression (RT deadlock, recursive-lockdep  lock splat,
+bh_lock/root_lock inversion do not exist there).
+So i dont see how two Fixes tag help backporting at all.. to backport
+to the older tree would require a much different patch.
 
-That can be worked around by blacklisting af_alg.ko instead, which of
-course works only when it's actually a module, not built-in.  Needing
-two different solutions depending on the value of the tristate isn't
-ideal and is an unnecessary source of error.
 
-Instead, move the af_alg_restrict variable and its sysctl registration
-into a new built-in file crypto/af_alg_sysctl.c, compiled whenever
-CONFIG_CRYPTO_USER_API is y or m and CONFIG_SYSCTL=y.
+cheers,
+jamal
 
-Fixes: 2f204fe718f5 ("crypto: af_alg - Add af_alg_restrict sysctl, defaulting to 1")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Biggers <ebiggers@kernel.org>
----
- crypto/Makefile         |  3 +++
- crypto/af_alg.c         | 28 +++-------------------------
- crypto/af_alg_sysctl.c  | 34 ++++++++++++++++++++++++++++++++++
- include/crypto/if_alg.h | 15 +++++++++++++++
- 4 files changed, 55 insertions(+), 25 deletions(-)
- create mode 100644 crypto/af_alg_sysctl.c
 
-diff --git a/crypto/Makefile b/crypto/Makefile
-index 968d862c65ae5..5db935ea2e9df 100644
---- a/crypto/Makefile
-+++ b/crypto/Makefile
-@@ -160,6 +160,9 @@ jitterentropy_rng-y := jitterentropy.o jitterentropy-kcapi.o
- obj-$(CONFIG_CRYPTO_JITTERENTROPY_TESTINTERFACE) += jitterentropy-testing.o
- obj-$(CONFIG_CRYPTO_BENCHMARK) += tcrypt.o
- obj-$(CONFIG_CRYPTO_USER_API) += af_alg.o
-+ifdef CONFIG_CRYPTO_USER_API
-+obj-$(CONFIG_SYSCTL) += af_alg_sysctl.o
-+endif
- obj-$(CONFIG_CRYPTO_USER_API_HASH) += algif_hash.o
- obj-$(CONFIG_CRYPTO_USER_API_SKCIPHER) += algif_skcipher.o
- obj-$(CONFIG_CRYPTO_USER_API_RNG) += algif_rng.o
-diff --git a/crypto/af_alg.c b/crypto/af_alg.c
-index 097e20abc9871..2f3fdc70df35a 100644
---- a/crypto/af_alg.c
-+++ b/crypto/af_alg.c
-@@ -23,28 +23,11 @@
- #include <linux/sched/signal.h>
- #include <linux/security.h>
- #include <linux/string.h>
--#include <linux/sysctl.h>
- #include <linux/user_namespace.h>
- #include <keys/user-type.h>
- #include <keys/trusted-type.h>
- #include <keys/encrypted-type.h>
- 
--static int af_alg_restrict = 1;
--
--static const struct ctl_table af_alg_table[] = {
--	{
--		.procname       = "af_alg_restrict",
--		.data           = &af_alg_restrict,
--		.maxlen         = sizeof(int),
--		.mode           = 0644,
--		.proc_handler   = proc_dointvec_minmax,
--		.extra1		= SYSCTL_ZERO,
--		.extra2		= SYSCTL_TWO,
--	},
--};
--
--static struct ctl_table_header *af_alg_header;
--
- struct alg_type_list {
- 	const struct af_alg_type *type;
- 	struct list_head list;
-@@ -138,7 +121,7 @@ static bool af_alg_capable(void)
- int af_alg_check_restriction(const char *name,
- 			     const struct af_alg_allowlist_entry allowlist[])
- {
--	int level = READ_ONCE(af_alg_restrict);
-+	int level = af_alg_get_restrict();
- 
- 	if (level == 0)
- 		return 0;
-@@ -562,7 +545,7 @@ static int alg_create(struct net *net, struct socket *sock, int protocol,
- 	struct sock *sk;
- 	int err;
- 
--	if (READ_ONCE(af_alg_restrict) == 2)
-+	if (af_alg_get_restrict() == 2)
- 		return -EAFNOSUPPORT;
- 
- 	if (sock->type != SOCK_SEQPACKET)
-@@ -1284,11 +1267,9 @@ static int __init af_alg_init(void)
- {
- 	int err;
- 
--	af_alg_header = register_sysctl("crypto", af_alg_table);
--
- 	err = proto_register(&alg_proto, 0);
- 	if (err)
--		goto out_unregister_sysctl;
-+		return err;
- 
- 	err = sock_register(&alg_family);
- 	if (err)
-@@ -1298,8 +1279,6 @@ static int __init af_alg_init(void)
- 
- out_unregister_proto:
- 	proto_unregister(&alg_proto);
--out_unregister_sysctl:
--	unregister_sysctl_table(af_alg_header);
- 	return err;
- }
- 
-@@ -1307,7 +1286,6 @@ static void __exit af_alg_exit(void)
- {
- 	sock_unregister(PF_ALG);
- 	proto_unregister(&alg_proto);
--	unregister_sysctl_table(af_alg_header);
- }
- 
- module_init(af_alg_init);
-diff --git a/crypto/af_alg_sysctl.c b/crypto/af_alg_sysctl.c
-new file mode 100644
-index 0000000000000..8289958af9e1a
---- /dev/null
-+++ b/crypto/af_alg_sysctl.c
-@@ -0,0 +1,34 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * Sysctl for AF_ALG restriction level.  This is built-in rather than part of
-+ * af_alg.ko so that it can be set before af_alg.ko is loaded.
-+ *
-+ * Copyright 2026 Google LLC
-+ */
-+
-+#include <crypto/if_alg.h>
-+#include <linux/export.h>
-+#include <linux/init.h>
-+#include <linux/sysctl.h>
-+
-+int af_alg_restrict = AF_ALG_RESTRICT_DEFAULT;
-+EXPORT_SYMBOL_FOR_MODULES(af_alg_restrict, "af_alg");
-+
-+static const struct ctl_table af_alg_table[] = {
-+	{
-+		.procname	= "af_alg_restrict",
-+		.data		= &af_alg_restrict,
-+		.maxlen		= sizeof(int),
-+		.mode		= 0644,
-+		.proc_handler	= proc_dointvec_minmax,
-+		.extra1		= SYSCTL_ZERO,
-+		.extra2		= SYSCTL_TWO,
-+	},
-+};
-+
-+static int __init af_alg_sysctl_init(void)
-+{
-+	register_sysctl_init("crypto", af_alg_table);
-+	return 0;
-+}
-+subsys_initcall(af_alg_sysctl_init);
-diff --git a/include/crypto/if_alg.h b/include/crypto/if_alg.h
-index ac2e3365f2e2d..3b8ca574006b7 100644
---- a/include/crypto/if_alg.h
-+++ b/include/crypto/if_alg.h
-@@ -283,5 +283,20 @@ int af_alg_get_rsgl(struct sock *sk, struct msghdr *msg, int flags,
- 	(CRYPTO_ALG_ASYNC | CRYPTO_ALG_ALLOCATES_MEMORY | \
- 	 CRYPTO_ALG_KERN_DRIVER_ONLY)
- 
-+#define AF_ALG_RESTRICT_DEFAULT 1
-+
-+#ifdef CONFIG_SYSCTL
-+extern int af_alg_restrict;
-+
-+static inline int af_alg_get_restrict(void)
-+{
-+	return READ_ONCE(af_alg_restrict);
-+}
-+#else
-+static inline int af_alg_get_restrict(void)
-+{
-+	return AF_ALG_RESTRICT_DEFAULT;
-+}
-+#endif
- 
- #endif	/* _CRYPTO_IF_ALG_H */
-
-base-commit: 33ef9b450225bf0e6d6578849a4491476db4c232
--- 
-2.56.1
-
+> --
+>
+> net/sched: sch_frag: keep the fragment state off the per-CPU lock
+>
+> This patch drops the per-CPU sch_frag_data scratch and its nested-BH
+> local_lock. The fragment state now lives in an on-stack sch_frag_state
+> that embeds the fake dst, and sch_frag_xmit() gets it back from
+> skb_dst() with container_of(). Re-entry through dev_queue_xmit() then no
+> longer recurses on the lock or overwrites shared state.
+>
+> Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezhang=
+@tencent.com/
+> Link: https://lore.kernel.org/netdev/179724002276.3136.131362760413530522=
+47@kernel.org/
+>
+> > - on non-RT the nested call overwrites the shared state, so the outer
+> >   fragment loop resumes with the inner call's dst, cb and L2 header.
+>
+> [ ... ]
+>
+> > The fake dst has always been per call; only the bookkeeping attached to=
+ it
+> > was per CPU.  The scratch and the re-entry path came with the fragment
+> > support, so they predate the anchor; the nested-BH locking change turns=
+ the
+> > re-entry into the recursive-lock report and the RT deadlock, and is whe=
+re
+> > the root_lock inversion enters.
+>
+> [ ... ]
+>
+> > Fixes: 20d677d389e7 ("net/sched: Use nested-BH locking for sch_frag_dat=
+a_storage")
+>
+> [ ... ]
+>
+> > Cc: stable@vger.kernel.org
+>
+> [Severity: Medium]
+> Should there be a second Fixes: tag for the non-RT overwrite listed as
+> the third issue above?
+>
+> The per-CPU struct sch_frag_data and the this_cpu_ptr(&sch_frag_data_stor=
+age)
+> scratch in sch_frag_prepare_frag() and sch_frag_xmit() come from
+> c129412f74e9 ("net/sched: sch_frag: add generic packet fragment
+> support."). So does the data->xmit() re-entry path.
+>
+> 20d677d389e7 only added the local_lock_t bh_lock, the
+> local_lock_nested_bh() calls in sch_fragment() and the
+> lockdep_assert_held() in sch_frag_xmit(). Its message also says it does
+> not change behaviour for !PREEMPT_RT.
+>
+> The commit message here already says the scratch and the re-entry path
+> predate the anchor. Because stable selection works from Fixes:, trees
+> that have sch_frag but not 20d677d389e7 (for example 5.15, 6.1, 6.6 and
+> 6.12) may not be flagged.
+>
+> Those trees would keep the case where a nested call through
+> tcf_mirred_forward()->sch_frag_xmit_hook()->sch_fragment() overwrites the
+> outer loop's saved dst, cb, l2_data and xmit.
+>
+> Could this add:
+>
+> Fixes: c129412f74e9 ("net/sched: sch_frag: add generic packet fragment su=
+pport.")
+>
+> or else explain why the older trees do not need the non-RT part of the
+> fix?
+>
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/QDISC-R0QC.v3.r0.20261214121019-1%40mojatatu.com
