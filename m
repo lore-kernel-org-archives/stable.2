@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385480;
-	b=S1Oeyma3nPBo+A9FoOx3ajS+WTpIOxPZdksaSbYR/IL45alQpxDZldKAgMv2uE3vgk2+
-	 VVHq1L43NCXD+wlMGBTEKoLAz/bMZ41LrVEfuy/O2H9X8kMxHaHzmujWB4iXmFCrgUTRn
-	 AInQPfrU0/XhdzPO8JLJ0YRBPkoSQfwAjGuP0Kb/frnlBtkhsAldmaJ3zkCa9wR9eZL3z
-	 511kCEGdWCwNWvUpM8jt5FrLjpgS0bi06qjKUPuEtcDN8nz/UxNpuiFDmNy5LPZhpkME2
-	 MjZq74adrzcCyeAih0WszSEW36a6QqF8XiC5JEn4nuSbaS8Ki/oJmvYPTJjrjJ3ydJw==
+	t=1797385481;
+	b=NXCjtDAACNvT/BJF0b8b6plCemQfbaLh6qefqLOlB15JTNvs7uJNlMbOMxIgz5UWboKO
+	 yy6uM5NUsjmFkhn0A3tN2Yuzg1bMoYqBqSSAia203RI1atqmaqLSlnvNenFhSq9oV5HXM
+	 qxqlhrTs+derwm9Ur1xs/niJFvHh11Ahv9it/XQsqr8jzLvpnSEsH9rYyjIpNqqJknJf+
+	 tnHCbE5IuVkAlxr7Hb8xBvVAFOuijiEO/EACM+P3/vnqyXDi4KmYC7XWdflPgdnwrZYUk
+	 7X3beJjVyRghhHlscdgqm5B0Jej9/byN58kQtqZdxldZmG/8YK7gxGMEu7ISw1QXhvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385480;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385481;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IPIQRUFSmksQEqw7ksWKYOB7JueiFPZCi2hJBsueD7U=;
-	b=2qZIoIE1Qp9+zJMOa7FtPPYz29ynvXXt62zTpftsUNUstr1OvATA+8zoHtmQy6FaBdQg
-	 T3SDyr/dO5qND1uWtEJfnZhwEpp5K42Msbi95JPQDXlCojYbVYh9OK3F6N1coRX24cznv
-	 dzvhdzqr5tLOqphfKY4qUnN+Se5iJsIqQwAJScIL1PmbPMG1sqxEkauqBNQ5a52S0X37R
-	 7OP2TiG7rT/BPWZqkjWJlsvEMgzGoiGNoVQrTdPiCTC1XvjnX4Azic5+fSxXTLWGhz0Xh
-	 oYfDLS7cmaYEdHfV8eUyBMRwh8GUoB0RBgEh2dpSTWMQ4BxoJF17zdpW0ZEnur3lcew==
+	bh=xqF+Mzwep23ZFBLBw83P5Uzr0MgdPGvyaU0AytDpsOw=;
+	b=NApuHsULxjFdWDsZLVHZrFKDEMSS5IammVJvqXF58o6Hv6TAXIDUwIMM1iVnuWHfAnTH
+	 5DcZYhV7LjmBLCezQBgd6BjOYJXs4df+cFITp/dOsGJ/bgSephL4hVBvLIupkSeY8ndCW
+	 NO6Z6yfpGH1jnaoZIgPT09zD9Hg87q1OMVj7V0LhLyNR+htQKVGLDOOPnoalZI2kLQWsH
+	 UwBm1vfeZHKz0FNxs9WiZDnS9gCaOX5oBwQV30ISFDfeIE8/SaGBPyw+i7M+tR1e2uzx+
+	 Ro/acKV0/kKYwzKNHAQACd6nhv439l/aMDmF+zxqn9x5iuoIn9Ss6jtKJ6pns1rDRXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaEJe+ba;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXlSr+gW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4040B606A33B
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:44:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68308606A33C
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:44:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KaEJe+ba
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85BAE1F00936;
-	Wed, 16 Dec 2026 01:44:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXlSr+gW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CC051F01562;
+	Wed, 16 Dec 2026 01:44:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797385480;
-	bh=IPIQRUFSmksQEqw7ksWKYOB7JueiFPZCi2hJBsueD7U=;
+	bh=xqF+Mzwep23ZFBLBw83P5Uzr0MgdPGvyaU0AytDpsOw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KaEJe+banXtu6+gqI6lX6Oc426g0zjZ13qhWf+PjWIDZNEzpYocWKgyv0HQ2k9xWl
-	 alHcenHw7Lhz0+4iJ4VogNgIh+0t0dvtvz7P7P3d/T8F04cOh8+Ac9+1bkGGg5QUzn
-	 +N7WY7t8GBKzNfntzBYBpY61eG2yzFN+Wg+nw9zbyViqdDf3MAEwGrjaUMdK4XASaF
-	 Wd2S0vII9rFR7dMsvWmQI2/VUxrKm5RSnXoKW6JXa13PdQ4rSnZbg5HQJXvH1QxMe1
-	 kEMLhD3GKJCGwYySKhrdy7afRWcDzqX4W7MT5qpD4ZM26Z+zOo2oQxvv/xhyqvfkhm
-	 O8gcoAxfJBYYw==
+	b=cXlSr+gWBu1oosoUnPjTBipKHwwlU1RAHUWUE9mH1zhQJ/IVxUvZBZIJh0ZSWLAKK
+	 Aw4qVhduDOY5BeL7j5n7JLeeZbir46Uo3S7hfE/RlnXBsQFoPyzQ0KwEaDgyyrxbzz
+	 FnGbjHF2fqN8uvAlQri1iIi9j4SIIxbhcVTSkJkLnWgLrUOJ5gH7Gquh+f2Xy1Xh91
+	 rmfw4hcq+Juzc2Qk53RJ0xfN2IdgRcoiOuBS0VdnbfHq3bGEHoZkzT05lhMcCi3By4
+	 hdP3pH1o/du1tgrs2pa+38c8T1ucHGeuLdXaJX/a/eDeR96v/cLStpqpwYyiiTmKbP
+	 xWuEvOL9VLiKg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Biju Das <biju.das.jz@bp.renesas.com>,
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>,
+Cc: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>,
+	Diogo Ivo <diogo.ivo.sx@renesas.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 4/5] serial: sh-sci: Rename port SCI_PORT_RSCI->RSCI_PORT_SCIF16
-Date: Tue, 15 Dec 2026 20:44:34 -0500
-Message-ID: <20261216014428.1438628-4-sashal@kernel.org>
+Subject: [PATCH 6.18.y 5/5] tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on T2H
+Date: Tue, 15 Dec 2026 20:44:35 -0500
+Message-ID: <20261216014428.1438628-5-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216014428.1438628-1-sashal@kernel.org>
 References: <2026121516-construct-subfloor-250b@gregkh>
@@ -63,91 +63,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Biju Das <biju.das.jz@bp.renesas.com>
+From: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
 
-[ Upstream commit d53f4aa9edaafda28e426d8e5eda7dc50f7ca94e ]
+[ Upstream commit 36a24da143782e640e9ab17f2919a9ba29df809d ]
 
-Rename port SCI_PORT_RSCI->RSCI_PORT_SCIF16 to differentiate it from
-RZ/G3E port that has 32-stage FIFO.
+The RSCI port types ask for a RX FIFO trigger equal to their FIFO size,
+which rsci_scif_set_rtrg() clamps to fifosize - 1. RDRF is raised once
+the FIFO holds at least RTRG bytes, so the receive interrupt arrives
+with a single byte of space left, causing overruns at 1152000 baud on
+RZ/T2H.
 
-Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
-Tested-by: Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>
-Link: https://patch.msgid.link/20251129164325.209213-12-biju.das.jz@bp.renesas.com
+Every other port with a FIFO triggers at half of it, SCIF at 8 of 16 and
+HSCIF at 64 of 128. The only exceptions are SCIFA and SCIFB which set it
+to 1 because they have no hardware FIFO timeout and a higher trigger
+would leave bytes in the FIFO.
+
+Trigger at half the FIFO (8 of 16) for RSCI_PORT_SCIF16.
+
+Cc: stable@vger.kernel.org # needs adjustments for 6.18 (rx_trigger = 15)
+Fixes: 0666e3fe95ab ("serial: sh-sci: Add support for RZ/T2H SCI")
+Signed-off-by: Cosmin Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>
+Co-developed-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Link: https://patch.msgid.link/20261127-divo-ssgrlpcsrc-2996-rsci-rx-fixes-v1-1-cad6ce9f83bc@renesas.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Stable-dep-of: 36a24da14378 ("tty: serial: sh-sci: set the RSCI RX FIFO trigger to half the FIFO on T2H")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/tty/serial/rsci.c          | 2 +-
- drivers/tty/serial/sh-sci-common.h | 2 +-
- drivers/tty/serial/sh-sci.c        | 8 ++++----
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ drivers/tty/serial/sh-sci.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/tty/serial/rsci.c b/drivers/tty/serial/rsci.c
-index b3c48dc1e07db..3aee141525806 100644
---- a/drivers/tty/serial/rsci.c
-+++ b/drivers/tty/serial/rsci.c
-@@ -458,7 +458,7 @@ static const struct sci_port_ops rsci_port_ops = {
- };
- 
- struct sci_of_data of_sci_rsci_data = {
--	.type = SCI_PORT_RSCI,
-+	.type = RSCI_PORT_SCIF16,
- 	.ops = &rsci_port_ops,
- 	.uart_ops = &rsci_uart_ops,
- 	.params = &rsci_port_params,
-diff --git a/drivers/tty/serial/sh-sci-common.h b/drivers/tty/serial/sh-sci-common.h
-index e3c028df14f1a..1b9480c7f4cb1 100644
---- a/drivers/tty/serial/sh-sci-common.h
-+++ b/drivers/tty/serial/sh-sci-common.h
-@@ -7,7 +7,7 @@
- 
- /* Private port IDs */
- enum SCI_PORT_TYPE {
--	SCI_PORT_RSCI = BIT(7) | 0,
-+	RSCI_PORT_SCIF16 = BIT(7) | 0,
- };
- 
- enum SCI_CLKS {
 diff --git a/drivers/tty/serial/sh-sci.c b/drivers/tty/serial/sh-sci.c
-index a0bd6fca410e9..1dbc984b96485 100644
+index 1dbc984b96485..43716b16502ac 100644
 --- a/drivers/tty/serial/sh-sci.c
 +++ b/drivers/tty/serial/sh-sci.c
-@@ -1010,7 +1010,7 @@ static int sci_handle_errors(struct uart_port *port)
- 
- static bool sci_is_rsci_type(u8 type)
- {
--	return (type == SCI_PORT_RSCI);
-+	return (type == RSCI_PORT_SCIF16);
- }
- 
- static int sci_handle_fifo_overrun(struct uart_port *port)
-@@ -3004,7 +3004,7 @@ static int sci_init_clocks(struct sci_port *sci_port, struct device *dev)
- 
- 	if (sci_port->type == PORT_HSCIF) {
- 		clk_names[SCI_SCK] = "hsck";
--	} else if (sci_port->type == SCI_PORT_RSCI) {
-+	} else if (sci_port->type == RSCI_PORT_SCIF16) {
- 		clk_names[SCI_FCK] = "operation";
- 		clk_names[SCI_BRG_INT] = "bus";
- 	}
-@@ -3016,7 +3016,7 @@ static int sci_init_clocks(struct sci_port *sci_port, struct device *dev)
- 		if (IS_ERR(clk))
- 			return PTR_ERR(clk);
- 
--		if (!clk && sci_port->type == SCI_PORT_RSCI &&
-+		if (!clk && sci_port->type == RSCI_PORT_SCIF16 &&
- 		    (i == SCI_FCK || i == SCI_BRG_INT))
- 			return dev_err_probe(dev, -ENODEV, "failed to get %s\n", name);
- 
-@@ -3154,7 +3154,7 @@ static int sci_init_single(struct platform_device *dev,
- 		else
+@@ -3155,7 +3155,7 @@ static int sci_init_single(struct platform_device *dev,
  			sci_port->rx_trigger = 8;
  		break;
--	case SCI_PORT_RSCI:
-+	case RSCI_PORT_SCIF16:
- 		sci_port->rx_trigger = 16;
+ 	case RSCI_PORT_SCIF16:
+-		sci_port->rx_trigger = 16;
++		sci_port->rx_trigger = 8;
  		break;
  	default:
+ 		sci_port->rx_trigger = 1;
 -- 
 2.53.0
 
