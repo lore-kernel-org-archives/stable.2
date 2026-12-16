@@ -1,57 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381625;
-	b=ELRjMXSP7bodGqZ3yzAajGvd//vWXlRgoDMF3NnyeqYGJezbIeOJf9pG1MBi6GcFYr54
-	 rvFV5K8+YyG4zyh2QGvOofi1byWc1QXJoqs5WeNgNr6li7FysTj9qEUFHC3BKUsMc+FGY
-	 /wJLc64jk3sqCttH68I4UbP2e3gtlWttw/vAY8OhVHsF0+0agcVV6jCOTW6TiOtpcRtA2
-	 FTTJqRY0fMHPfOcbxLrenM36ysnKfGmTtdvFge45Sq8N6xQLsBcqwDE/dntNKfTmz7OAs
-	 9Ix3X4/KKeuBowwNwENXgc2YUngFvscg6JpUi2o44mCc1020ByvePeNgMsijhacKRkA==
+	t=1797381671;
+	b=Je7HPg3ESTRyIca/Gh11iSSIwFxXOnPRRhJL9wZ1qDBauODwtGdCAyJ5YGadpA1qSWmg
+	 nZtcY9Qxnz7g1xzL2qbp9yHqstN2kD/P17VNV1FdartiKs2ZquekmScb6nb+fDq/qNkt2
+	 YrAZebpGkUi6HXfeKd0ZdhmJOb+46+w6OfpCJ+K2Qmipi1KIhIiLkJHEr8uvfkqQI57Ed
+	 xf4J6O6EHYaDOe0czgJPC+2Skb/nGdW5kmyauB6XgThE3ZFvORbGxIvLHfrvxuE8PHqH5
+	 vazPikHkNSSnecvjSgSKL8VtYMz5qT03b/cleeVit9KDKm17IWUrZruYrHJFREd8hZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381625;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=k9yA/XAe3czDFYOHqHK5AGu7sDjhPzGXAwOxDxc7JqI=;
-	b=ExybujcpNrOCc0r8bG8Pi/OK2VORJ6KONZJKZJ6r3pjUUl5Uy6rx4OddaIgtUJuH5iqB
-	 DXoZOQzrI8X7zqNS8/3LbcMusrtmHLw/Ac9+Ys6Kik3ITli2yJYO35pgFCjTXmPIZqtqP
-	 wf7yuR/l3EzRJagGR7/vyVKpitBLTyDpS+/JUF7yxd1M4ZNsQn15sQKHssXfwnKmP/ZSs
-	 Va5qxKvD2eXOBpCKwexW29PU3mq4HyL9QrrG7koc/UXVjZf/umDxul0j+bJJnb2CgGwt2
-	 wQ8wD9ZWLgzxGtz0lmFhNjaxHhlicIHWewpZkJ+3iaKyDWjXnhdtNhLX0qHOU0J1XvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381671;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=6Ccr5xj36dkpQXMecmLDwvjs88vfWX7QS0u7/8jfT50=;
+	b=gtBQJ/2g7qyQkYcj9kDu8W+i4SI23sAjavimrivPMKRWNJ09kkSie8DGyuzpZp7Qn10O
+	 xlEyIkhZ3yOI6TPdyMEN0Z3FKlHAIel+3M9wnW3P8mpoyahiVc+owNrJ6ibeJmYTs0f/m
+	 5JSUVVRGdxYcezBqx8uSRtYXScE0oYIxdNFqjrgXHhZ4Jmy6Ybzdh1JX8AhCKqDAv6GHF
+	 DNDpyd55zwuvmSaXWxoizY+/pHkqUCdYaahfjAlOddvo3j3hursonM9RDtkzxOdbpa7Le
+	 pA664pGRRVytZJpvDkPX+Dn+kagKbIz8WwvpovEcMJ1jR3aKhEaIK6Gx2we+HjV8Pmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPDVyMLp;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LRZ1ernY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4B99606A326
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:40:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30E16606A31D;
+	Wed, 16 Dec 2026 00:41:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPDVyMLp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7E9F1F00936;
-	Wed, 16 Dec 2026 00:40:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797381625;
-	bh=k9yA/XAe3czDFYOHqHK5AGu7sDjhPzGXAwOxDxc7JqI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aPDVyMLpx4OzJ9HHdf4x2okwOt7gakzesklMAjRPR+mwrpOLPWfFJVC2WJwePPfgy
-	 QWfu7D+bwOimksgByX9VPLp93CFtF3qvTJaNi1D+Hht5GjWtOy5yysLcJsC6LPzon8
-	 KGTT7WCghXM8p+DPzyCIKYn2+ByeUbKkHjmnu8yqUzP75Rs0U0uR4XkaKI1jxENS/r
-	 Xn+eQUe3J8eOLHTlBuUYyq83gMmU9CL7yNoCdan6uclPe8irZrG/7OCkcT7vKwx5y1
-	 21LLALHnN0G1WLqHhPdqPDfHNUM+OtrPhtU2xs6ERj/3EoBVZBis9qh72vh1Q7OP5K
-	 OnfN8A83lpB0w==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Michal Pecio <michal.pecio@gmail.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 2/2] usb: xhci: Fix ep0 maxpacket update on enabled slots
-Date: Tue, 15 Dec 2026 19:40:23 -0500
-Message-ID: <20261216003936.1171340-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216003936.1171340-1-sashal@kernel.org>
-References: <2026121507-distinct-dedicate-e36f@gregkh>
- <20261216003936.1171340-1-sashal@kernel.org>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=LRZ1ernY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7C871F00936;
+	Wed, 16 Dec 2026 00:41:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797381670;
+	bh=6Ccr5xj36dkpQXMecmLDwvjs88vfWX7QS0u7/8jfT50=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=LRZ1ernYPVaPANMFoJQuf7l7MPznVoojQ87ZDNRLf0ziRddnMrLcMucLna/yl9V9W
+	 UK5b1OVNtjSCmxfERE9MZxTkPE8X2r+mIh4sjytmvgK6AMLrS6XFMNwLkiXv/cSP5z
+	 1jOEQME9MAxUkUcFLZShJ0SaJV9tjqnFRvuwQ7CY=
+Date: Tue, 15 Dec 2026 16:41:10 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,nphamcs@gmail.com,
+	mason@kernel.org,hannes@cmpxchg.org,david@kernel.org,alexghiti@meta.com,
+	alex@ghiti.fr,yosry@kernel.org,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261209194716.661271-1-yosry@kernel.org>
+References: <20261209194716.661271-1-yosry@kernel.org>
+Subject: [merged mm-stable] mm-zswap-avoid-oom-kills-during-zswap-writeback.patch removed from -mm tree
+Message-Id: <20261216004110.A7C871F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,79 +53,118 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Michal Pecio <michal.pecio@gmail.com>
 
-[ Upstream commit e214556a001aa4c5b4e6597acb20a3007e6a763d ]
+The quilt patch titled
+     Subject: mm: zswap: avoid OOM kills during zswap writeback
+has been removed from the -mm tree.  Its filename was
+     mm-zswap-avoid-oom-kills-during-zswap-writeback.patch
 
-A slot in Enabled state has uninitialized output contexts;
-it doesn't need and cannot accept Evaluate Context command.
-Attempting the command only results in a (harmless) warning,
-observed when core uses "old scheme" on a full-speed device:
+This patch was dropped because it was merged into the mm-stable branch
+of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-  WARN: invalid context state for evaluate context command.
+------------------------------------------------------
+From: Yosry Ahmed <yosry@kernel.org>
+Subject: mm: zswap: avoid OOM kills during zswap writeback
+Date: Wed, 09 Dec 2026 19:47:16 +0000
 
-This problem doesn't seem to have existed before ep0 update
-was moved from urb_enqueue() to endpoint_reset(). USB core
-doesn't use URBs before enable_device() or address_device(),
-but it may call endpoint_reset() on ep0.
+Zswap writeback allocates a folio in the swap cache, decompresses the
+previously stored page into it, and then writes it out to the backing swap
+device.  The allocated folio is charged to the memory cgroup that the page
+was originally swapped out from.
 
-A more serious bug has been identified by Sashiko review bot.
-Transaction Error of Address Device may cause the slot to be
-reallocated and left in Enabled state, but the input context
-is (needlessly) regenerated before actually being needed by
-the next Address Device. xhci_check_ep0_maxpacket() corrupts
-this context by copying uninitialized ep0 output context.
+As the folio allocation uses GFP_KERNEL, the allocation can trigger the
+OOM killer if reclaim fails.  This could lead to an idle cgroup getting an
+OOM kill somewhat randomly due to a task in a different cgroup invoking
+zswap writeback.  This is possible in the limit-based writeback worker as
+well as non-reclaim shrinker paths like drop_caches, which unlike normal
+reclaim do not run with PF_MEMALLOC and therefore do not force the cgroup
+charge.
 
-This matters when core resets a device and doesn't reallocate
-udev after address_device() errors. Some HCs reject the next
-Address Device with Parameter Error, some break. ASMedia HCs
-write a Setup Stage TRB to the event ring and stop working:
+Use __GFP_NORETRY | __GFP_NOWARN when allocating a folio in the writeback
+path, similar to readahead_gfp_mask(), to avoid invoking the OOM killer. 
+To avoid the LRU walk hammering on memory cgroups that hit their limits,
+return LRU_STOP from shrink_memcg_cb() to stop the walk on -ENOMEM.
 
-  ERROR unknown event type 2
-  INFO: task usbreset:4071 blocked for more than 122 seconds.
+zswap_writeback_entry() currently mistakenly returns -ENOMEM if a zswap
+entry was already invalidated, which would unnecessarily halt the LRU
+walk.  Return -ENOENT instead.
 
-This exact case is a relatively recent regression, but even
-if xhci_setup_device() didn't regenerate the input context
-on Transaction Error, next iteration could regenerate it and
-keep it there when command timeout leaves the slot Enabled.
+Link: https://patch.msgid.link/20261209194716.661271-1-yosry@kernel.org
+Fixes: 4c6355b25e8b ("mm: memcontrol: charge swapin pages on instantiation")
+Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Chris Mason <mason@kernel.org>
+Suggested-by: Nhat Pham <nphamcs@gmail.com>
+Reviewed-by: Alexandre Ghiti <alex@ghiti.fr>
+Acked-by: Nhat Pham <nphamcs@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: David Hildenbrand <david@kernel.org>
+Cc: Alexandre Ghiti <alexghiti@meta.com>
+Cc: <stable@vger.kernel.org>
 
-We can kill both bugs with one stone by checking slot state.
-If it's Enabled, do nothing and let next xhci_setup_device()
-configure ep0 later. It will actually ignore the packet size
-requested by core, but its defaults match core expectations
-at the time of address_device() and enable_device() calls.
+ mm/zswap.c |   23 +++++++++++++++++------
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-Fixes: e34900f46cd6 ("xhci: Reconfigure endpoint 0 max packet size only during endpoint reset")
-Fixes: af8e119f52e9 ("xhci: Fix Panther point NULL pointer deref at full-speed re-enumeration")
-Cc: stable@vger.kernel.org
-Signed-off-by: Michal Pecio <michal.pecio@gmail.com>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261127121755.281420-2-mathias.nyman@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/usb/host/xhci.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index 2b0d3a989fcf3..ee66b47491910 100644
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -1485,6 +1485,11 @@ static int xhci_check_ep0_maxpacket(struct xhci_hcd *xhci, struct xhci_virt_devi
- 	int hw_max_packet_size;
- 	int ret = 0;
+--- a/mm/zswap.c~mm-zswap-avoid-oom-kills-during-zswap-writeback
++++ a/mm/zswap.c
+@@ -1091,8 +1091,14 @@ static int zswap_writeback_entry(struct
+ 		return -ENOENT;
  
-+	/* Only slots initialized by successful Address Device command need updating */
-+	if (GET_SLOT_STATE(le32_to_cpu(xhci_get_slot_ctx(xhci, vdev->out_ctx)->dev_state))
-+	    == SLOT_STATE_ENABLED)
-+		return 0;
+ 	mpol = get_task_policy(current);
+-	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL, BIT(0), NULL, mpol,
+-					 NO_INTERLEAVE_INDEX);
 +
- 	ep_ctx = xhci_get_ep_ctx(xhci, vdev->out_ctx, 0);
- 	hw_max_packet_size = MAX_PACKET_DECODED(le32_to_cpu(ep_ctx->ep_info2));
- 	max_packet_size = usb_endpoint_maxp(&vdev->udev->ep0.desc);
--- 
-2.53.0
++	/*
++	 * Avoid OOM kills, reclaim will fall back to other memcgs or using disk
++	 * swap if possible. Otherwise, an idle cgroup at its limit can be
++	 * randomly OOM killed from writeback.
++	 */
++	folio = __swap_cache_alloc_folio(swpentry, GFP_KERNEL | __GFP_NORETRY | __GFP_NOWARN,
++					 BIT(0), NULL, mpol, NO_INTERLEAVE_INDEX);
+ 	put_swap_device(si);
+ 
+ 	/*
+@@ -1118,7 +1124,7 @@ static int zswap_writeback_entry(struct
+ 	 */
+ 	tree = swap_zswap_tree(swpentry);
+ 	if (entry != xa_load(tree, offset)) {
+-		ret = -ENOMEM;
++		ret = -ENOENT;
+ 		goto err;
+ 	}
+ 
+@@ -1230,9 +1236,9 @@ static enum lru_status shrink_memcg_cb(s
+ 	 *
+ 	 *    Temporary failures, where the same entry should be tried
+ 	 *    again immediately, almost never happen for this shrinker.
+-	 *    We don't do any trylocking; -ENOMEM comes closest,
+-	 *    but that's extremely rare and doesn't happen spuriously
+-	 *    either. Don't bother distinguishing this case.
++	 *    We don't do any trylocking; -ENOMEM comes closest (e.g. when a
++	 *    memcg is at its limit), in which case retrying immediately is
++	 *    unlikely to help and the walk is stopped.
+ 	 */
+ 	list_move_tail(item, &l->list);
+ 
+@@ -1259,10 +1265,15 @@ static enum lru_status shrink_memcg_cb(s
+ 		 * Encountering a page already in swap cache is a sign that we are shrinking
+ 		 * into the warmer region. We should terminate shrinking (if we're in the dynamic
+ 		 * shrinker context).
++		 *
++		 * Also stop hammering if the allocation is failing (e.g. hit
++		 * memcg limit).
+ 		 */
+ 		if (writeback_result == -EEXIST && ctl->encountered_page_in_swapcache) {
+ 			ret = LRU_STOP;
+ 			*ctl->encountered_page_in_swapcache = true;
++		} else if (writeback_result == -ENOMEM) {
++			ret = LRU_STOP;
+ 		}
+ 	} else {
+ 		zswap_written_back_pages++;
+_
+
+Patches currently in -mm which might be from yosry@kernel.org are
+
 
