@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433505;
-	b=b89OcGAd5Z/tntni/co/W3m1Upbdc+i3shegV2IeF2C4hgTm2ctICJvEs2HVwMNw++KH
-	 BAbztWjw9jOwvcja4niLHZbgtKRhK6H81pW5veUEnQFXOr5f9fUGE9xiixC18A/w+E7Ig
-	 2CYzEmOhiVQ2KGMA9qGk3Hr9Lk4Oly9TY3I2D0DUgezb7q12qOEA8N9VFwTIf8g7Szv2/
-	 bA6IaLjcDOp8Kh6f+4u83tY6S1iammfqWbx1b9tfBRGGCL5R0+KKmGqKUOOxz3WpeKl9B
-	 tIaLFP17bjqTZrPugPPA+GRrCMplxrJzPIdx4jeH53hGzHSvdI9rSYUyFi7TdY3FUkw==
+	t=1797433507;
+	b=SREVISE9rfRZLnSa5K+ryomUJCqjV3P49FxJYROom5LPlcrpnybo6tIHa+pBNaRB61JG
+	 Md8+qhuLh7CrnQs62lvpz9vlLUx84JnC9Gd4J5PyNSL5fGWrqptOmbCuKuspX+Vxsqnh9
+	 JtPJYsLAuI83jp+eFJ1xytlP4+4jnZz+3YjBDPcagw4KiPJqzQPymnanZpHV6Z0VXq6AM
+	 8tAwhzS/9vWOXehyzA8JlFuUiwtHu/O2fzSp2tT7TGWMTEFOp4nxc+UXhU/Hg2ccVKEJW
+	 c8pTURedSq7A3WUa/Tp/j1sT6cHdSMwdVKKpl9gv4lK2DcJhU5EWY2JEtNti7eSxBVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433507;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Bbujr8iHM/BxTNUfZ+v2O52cLrnocLZqigEb1F23tDw=;
-	b=RIdXbkEghYq2qB36O501+yBI/AyrylOUuIM2LtDOUKQjurBYLjj4/qRBN+HxhD5m9dvh
-	 se3Myjkfey6BqsrPA0olyX3LrCgVD6FIXX5bEp0uncjcYhzdT+zqx/y52RbrFa0RS5g9C
-	 37iqADVHxYeNDmIzPUSjx0o8jEcJTDqumosG4Plp8wGG4gkAiDkKmQgS8YndmS9Yhou5/
-	 YJs8YqzpISwaaj/PTrWPTjRqq6dxFhFB2HQg5cquBVn0lT/9jgqlMLmKs0bdIbZkTb3KV
-	 DHXalaoYvtkAB05tY0rr1DSCW24Dniq6NL/0vqLnAWQQIUJCgZDJwczMDTFEzylO+Cw==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=EJVQGRyGd4PN8U22hjrRvz54dp+SOqDKgwCHcA6tExA=;
+	b=V4xZ9/gZTDiCB8cVtlnaZdZd/KOkkfgQUWcW+NU+F04/XieBNDFaXr6/EAlRa8fp1dJS
+	 lbt1Qa0kuQif9WQPYwetztQyFG72+MTdNdHWPn9hGPSp9d03mZ30CIHAlP+qkt5aYg1UX
+	 BscbLD0loSCiWF5jQjAdxyugOam3lbPlBjJesM3Yj34u1oJ/xiE/+IT3vg+yhMBpCkNcf
+	 FNXDTrbiHwwAKA0iPftK9K/NDZhCa+2oWj55iy9vh6JA1ivaF0koPNl63FDAMxzMJBjy6
+	 VNa2AdFrTcW09G0jnuFhyC9S+D0foALKS6QeLPj/iRXq5nHjbr/GWcl6ilWrxBVcrdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lpm8zrpg;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UrkrJGLU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7F75606A320;
-	Wed, 16 Dec 2026 15:05:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6494B606A336;
+	Wed, 16 Dec 2026 15:05:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lpm8zrpg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A1251F01562;
-	Wed, 16 Dec 2026 15:05:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433505;
-	bh=Bbujr8iHM/BxTNUfZ+v2O52cLrnocLZqigEb1F23tDw=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UrkrJGLU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2DC31F01566;
+	Wed, 16 Dec 2026 15:05:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797433507;
+	bh=EJVQGRyGd4PN8U22hjrRvz54dp+SOqDKgwCHcA6tExA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lpm8zrpgBV10bzCnXKme8V6qjBEfi8zJYfgLNtVXGXHGUaBh61/QRb9JOfAFDYkQl
-	 DTuotLzE9U24o+X7zeIfHdTmnwUkTRHX9YgbVBipozHjow3DqRYB2LgT6ZU09Gq/+H
-	 wzTypC3QBrKS0wt2O10myKF3fS30dFsZzz577+GiiDG88/Ht40qD2MJpnxYlRgWfdp
-	 bSR7CQxJHwSVLXo5mNTiCs8gn127TPK7tgxwUqw5wIZd4UKfs0hI9rklsqpZ+iMjPK
-	 YqjQK120wRi8W4z+GKQjOPDGkncNEG4EE/I9xMYFVPisd9jqNCXJ8cfiCWcigUcew0
-	 um+g8WtdrMH2g==
-From: SJ Park <sj@kernel.org>
+	b=UrkrJGLUZhmgTPn7N7dQ4QEuTKYLkXel2snoF0jowks8QP/qthvx4f+OuboEMCECr
+	 I8OSn5FnGEI0NU2eE38fy7A36FJnAoBKN1JziFBQXBNQt9uYAd7JwLWqxphkDZ4Vdh
+	 MjKcucBUv1goac6QAK1JY9mP3fRdSNqd6+/bVNl4=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [PATCH 6.18.y] mm/damon/core: do not update stat for core filter rejecting region
-Date: Wed, 16 Dec 2026 07:04:56 -0800
-Message-ID: <20261216150457.96628-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <2026121610-untoasted-duh-f658@gregkh>
-References: <2026121610-untoasted-duh-f658@gregkh>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	James Clark <james.clark@linaro.org>,
+	Gu Bin <gubin@cmss.chinamobile.com>,
+	Andi Kleen <ak@linux.intel.com>,
+	Arnaldo Carvalho de Melo <acme@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0228/1124] perf hist: Fix branch_info index for sample weight
+Date: Wed, 16 Dec 2026 15:39:29 +0100
+Message-ID: <20261216145348.216424510@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,57 +66,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-damos_apply_scheme() update stats for regions that were unable to apply
-the scheme due to the quota.  Those are counted as tried and failed.  It
-doesn't update stats for regions that were rejected by DAMOS core filters.
-Those are counted as not tried at all.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-However, the DAMOS quota-driven failure is handled before DAMOS core
-filters.  Regions that would be rejected by the core filter can, hence, be
-accounted as tried and failed.  As a result, users could show confusing
-stat changes.
+------------------
 
-Fix by handling core filters before quotas.
+From: Gu Bin <gubin@cmss.chinamobile.com>
 
-The user impact is not critical.  No crash or leak happens.  Only the
-DAMOS stat could occasionally move in an unexpected way.
+[ Upstream commit 0e263803702d7cdc182f3f9f81f721cdf7569664 ]
 
-Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
-Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
-Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
-(cherry picked from commit 3bf51e1c8407258d5560bd0be4d480f26697a6d9)
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Signed-off-by: SJ Park <sj@kernel.org>
-Cc: <stable@vger.kernel.org> # 6.6.x
+iter_add_next_branch_entry() is called once per branch and uses &bi[i]
+for the hist entry, but reads the weight from bi->flags.cycles (i.e.
+bi[0]) for every branch, so every entry is weighted with the first
+branch's cycle count.  This is incorrect when the branch stack contains
+more than one entry with different cycle counts, as the weight of each
+hist entry fails to reflect the cycles of its own branch.
+
+Use bi[i].flags.cycles, as the surrounding code already does.
+
+Fixes: 0e332f033a8216fa ("perf tools: Add support for cycles, weight branch_info field")
+Reviewed-by: James Clark <james.clark@linaro.org>
+Signed-off-by: Gu Bin <gubin@cmss.chinamobile.com>
+Cc: Andi Kleen <ak@linux.intel.com>
+Signed-off-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/damon/core.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ tools/perf/util/hist.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 369a58ad9c27d..a929ea7111f69 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -2015,6 +2015,9 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
- 	}
+diff --git a/tools/perf/util/hist.c b/tools/perf/util/hist.c
+index 443694926f1a6..555e99e78a162 100644
+--- a/tools/perf/util/hist.c
++++ b/tools/perf/util/hist.c
+@@ -1053,7 +1053,7 @@ iter_add_next_branch_entry(struct hist_entry_iter *iter, struct addr_location *a
+ 	 * and not events sampled. Thus we use a pseudo period of 1.
+ 	 */
+ 	sample->period = 1;
+-	sample->weight = bi->flags.cycles ? bi->flags.cycles : 1;
++	sample->weight = bi[i].flags.cycles ? bi[i].flags.cycles : 1;
  
- 	if (c->ops.apply_scheme) {
-+		if (damos_filter_out(c, t, r, s))
-+			return;
-+		sz = damon_sz_region(r);
- 		if (quota->esz && quota->charged_sz + sz > quota->esz) {
- 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
- 					c->min_sz_region);
-@@ -2023,8 +2026,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
- 			if (damon_split_region_at(t, r, sz))
- 				goto update_stat;
- 		}
--		if (damos_filter_out(c, t, r, s))
--			return;
- 		sz = damon_sz_region(r);
- 		ktime_get_coarse_ts64(&begin);
- 		trace_damos_before_apply(cidx, sidx, tidx, r,
-
-base-commit: 0f1c9c6d203c875ebbdcaef9b14ee154a6f9bdf0
+ 	he = hists__add_entry(hists, al, iter->parent, &bi[i], NULL, NULL,
+ 			      sample, true);
 -- 
-2.47.3
+2.53.0
+
+
+
