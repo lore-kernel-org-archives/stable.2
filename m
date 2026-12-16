@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391006;
-	b=mWVXhUlBhxldLIeqcXo6/a2rUH9WYhgolFRQfPzzKqdc3DiWwx76Fmf4AtpCX75tyZhJ
-	 qbRUFnlfxnD1KKBjLLY2QuXRxdxSCtVzkbdic40SZZFYSTGF6e8KajQkXr8c8AAR4V2rh
-	 R+IOkyXyD9h0CqOa3rV3djnW3rE4gmsX1EO/dz8ya0ODqP5tp+1rky4U8PgnZLZpOArnK
-	 ISIjOos9ISzcAGRdcS6vPD62w9WiC2IkD4klvp6NyzhTX2+BFC/N/mtuRZ+4tYY0d5Edl
-	 K0b8jnvSPSz4ibydNwQR/6DB/6yA8pHlRAdtMaLUStoFdo3ONewJPzZHF1SaLkTiFxQ==
+	t=1797391105;
+	b=tBBH3653PU1bjJVzefYtvuDRffmiunMNy+64ryGYRMDpfqZj/S7NFo3oDAL+C5/X8eqx
+	 jTOewsuJquTBRiMwGjV0elLALVVulfAYvoPgi58JyT352dl8lO9hDOZQjn78Lo2PrYAzg
+	 +uWaq23wcF72Vw9dfIc1sgRgnZ++rpbO01iwWU3xXmCD6aIDBcwp4GtAoScdrFi2ppsyQ
+	 SDoKKmhxxPmpizI7vUHorGxlLt3EWGNbJ26BWHjcoerCecLjDqImeIBg0QJhEdZLLV0TS
+	 s1vBsvrFmKJAxhw4CagncyiAgu+mbsgtCNmVyiX7E8Cf6052+DQ/sraO1aLnckQIn1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391006;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8v+DI9o4a/J9zikgpIe5tl76OT5yVECTGj7Swirptok=;
-	b=g6JAY7l2kCk72C95kzQG7OW3EviQcoWLeKyTlo35vFjenwI7a6nZpypnZjKmwH4JCWb6
-	 SogQYKwIHErN10WhQjoyF/rO63PLi7fUTj8VbdTJYdqrX2AJ1aIQYOwnjmEeCvFMGRKgy
-	 +x+XUK8vunosqoBX6tqhn6LSWXtiXEl9cu62OSniX3M8mBBh1KfL5U+8MqmCiTyfPqCy1
-	 SV72+tx1pYjEY8wuJr7kAf92lYDX/wnjjlFL1OS9xZhl68CbtP19es0IGKC8k/sEYiDFy
-	 K/M40iQxSSpootGqry+HeXHc/Teoq5/Ri2CAQUETu2ytRgHLl9K7Uoxjwq1+j3sW2yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797391105;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=LINYlMLVqYZ78g3UU9cQp0MdIRe8EGhet/YHOjlOJNk=;
+	b=0tMPDzPAEzx/4LbagkFSH5i63WlzP+PTvSZ4vYXHf+2J+UkNpEgBdBG5strgFh4/nkJC
+	 bxPY2B0YLejuDqA5WB62A5qWIfQKfZrqN8kmRjwKKev4OSU935IAqv4gMVHQxd0GlxRoR
+	 ve9WgOAW/kBOhG5TdRaYIMWGz39S0sGvNyS9wN99AmhwdECFebdvxXe9NzemgckWCgpMi
+	 0KDjJ2jR06OBAhGab+f0nq82Il00kr2mcgRF0OHtWrAKID3BF/r18FLOpo+ooB72ACfcZ
+	 RxmDu1lloCJgQALb/sliIrPkfelB4BtkdkC5BOYxH+ubgvp0/n41hERpTEYIH9NXh5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yrq5LQa3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K1zNIgIc;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33D2606A329
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:16:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B385606A31F;
+	Wed, 16 Dec 2026 03:18:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B385606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yrq5LQa3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 500981F01566;
-	Wed, 16 Dec 2026 03:16:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797391005;
-	bh=8v+DI9o4a/J9zikgpIe5tl76OT5yVECTGj7Swirptok=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Yrq5LQa3LZZ1TC8b5FGxN0eaR5+UMNJjdCpWf8pyKHxO6qaDiGqkbMLe19QgAAQml
-	 eKKt8k/bjsbYcU9L9EGMPNouOxToSDrX4aS0ZAe4jNBFCl/1i8YjMuBTjZHi9QxlQs
-	 kzcRXyhEWO+J9vE52Wvx+kf8BbBOyL8emjXQCsYRNIjZ1lkgavFHYGO2teS3PjkstL
-	 U6oiq+osz/G1MtU5r4oXOST2e49uh/pRjdXMnbiGVDawBN2lJ8fYdnoUERMComyb84
-	 +AgUpbbkPyzpBCUZS+xIzr2VKoMPhd+wXdgYigcJQvtw7kTDo+ifgALjeoUahNht68
-	 yurblVpSS6WSw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 5/5] kprobes: Cool optprobe when dequeuing from optimizing_list
-Date: Tue, 15 Dec 2026 22:16:41 -0500
-Message-ID: <20261216031402.1749891-5-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216031402.1749891-1-sashal@kernel.org>
-References: <2026121515-passing-swimmer-7b9e@gregkh>
- <20261216031402.1749891-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=K1zNIgIc
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG20OU82395871;
+	Wed, 16 Dec 2026 03:18:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=LINYlM
+	LVqYZ78g3UU9cQp0MdIRe8EGhet/YHOjlOJNk=; b=K1zNIgIcS5cS4jgkFK36/8
+	B7wRZVjZczHpU5HDyF6m6Y/eLFRMUGBmsyhDiDuY0D9mF4vVGFEPfyzT5OYgw9TI
+	O27oXWK/mpg3oYg8h6f8NfLCTwz+9/gXZCy18mGHTMNlnY95NYjT4Q2y5QjUbsFx
+	cOc9dWglJ1XKru+bNjqPBju4h6yqBihygoe4YsJ8y9uDt3oS8T4jaFvR4vFhh2ib
+	byBV3FOYAPysb9EjUS8ZDNklVR8XHF9wxXeaJvl2Z2t3GDQ8iNK1vUDNuKr7RUMa
+	9CPjmRadx2Fq2TXuOhxRB625MzyByKrBasFUCZ5kdeh01ZBfeHW8MAUinxw1jCYA
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmkb5a-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 03:18:10 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1ndRn2257645;
+	Wed, 16 Dec 2026 03:18:09 GMT
+Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jkdcb927n-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 03:18:09 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG3I8ne18875062
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 03:18:08 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 2CCEC5806F;
+	Wed, 16 Dec 2026 03:18:08 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7C64758068;
+	Wed, 16 Dec 2026 03:18:01 +0000 (GMT)
+Received: from Linuxdev.damusercontent.com (unknown [9.43.48.174])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 03:18:01 +0000 (GMT)
+From: Madhavan Srinivasan <maddy@linux.ibm.com>
+To: Michael Ellerman <mpe@ellerman.id.au>,
+        Josef Schlehofer <pepe.schlehofer@gmail.com>
+Cc: Nicholas Piggin <npiggin@gmail.com>, Christophe Leroy <chleroy@kernel.org>,
+        Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        =?UTF-8?q?Pali=20Roh=C3=A1r?= <pali@kernel.org>,
+        =?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
+        Andrew Lunn <andrew@lunn.ch>, devicetree@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+        stable@vger.kernel.org
+Subject: Re: [PATCH] powerpc: dts: turris1x.dts: Describe switch PHYs on the MDIO bus
+Date: Wed, 16 Dec 2026 08:47:59 +0530
+Message-ID: <179739038674.235156.10176914810459128574.b4-ty@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261018015311.4822-1-pepe.schlehofer@gmail.com>
+References: <20261018015311.4822-1-pepe.schlehofer@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,94 +102,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b2202f2 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=jLwNSzrLI3J3wEE-Nw4A:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: 8xeAY2lol68GIUV2eCboRJj6_Gxq3tV_
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXzXLJPgfEIu6z
+ F8gt9ZULRM5koiENZPIxpyU8OY7E+qypWi+GNb7rw7XEX9US5Vb5OgrNsromcv0t0xmbSWpUBsq
+ Hrv5EuHxWS8e8nGENhqBdE+XVkd/e4U=
+X-Proofpoint-GUID: xolzgdHxoJgMznbr1Me-bMoW57DZ7ftL
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAxMSBTYWx0ZWRfXxeZOtMv1Wc1+
+ zcmHrbh5WY8QjoLinVOV1bW11uiRSetn4zb47bSYisa9UZAEQQ4yI/UQdWQ1BUhDoTnbSYy2hiq
+ PQvhy2F0b0isQ/JFaSZwX2L3bhWXpjQ7ZKfO5D7Ms0WRI5ZWgxoU+oCEoTs/++Npzuhvs81oZjZ
+ 4LQ6o8hYSqE1WnXIgQwXOusuPrdNOpzSteLOa73APNRnTgAcCyVWHgA4TVeV/zjg93peQ7XCsoV
+ 2iAaS4t1QAWkMTbitbYWFRVbYKcJAbGmxS6sBcRE/10m2a3TeG1gZu6jn3CnIiHxdzV0cVmLJtJ
+ F0Xr74ngq3GevXSjNvb6eyuk2Sr2Dbv5WjxYPAijSQch1HVEduvHgDijhVCnjjFXbEz02N9xChz
+ pgEAIb3DUvNt3nwsEiOl1YYVDGIo6iR5/A413n1Vssb8i08EqlN2yS5VlmScO27aYUoGERWDT6R
+ clf6TWstC4q046afsAg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160011
 
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+On Sun, 18 Oct 2026 03:53:11 +0200, Josef Schlehofer wrote:
+> The QCA8337's integrated PHYs are visible on the same MDIO bus as the
+> KSZ9031, at addresses 0–4. Since they are not described in the device
+> tree, qca8k accesses them through the switch's MDIO master.
+> 
+> Describe the PHYs and reference them from the switch ports so phylib
+> accesses them directly through the MDIO bus. This fixes intermittent
+> WAN link recovery failures on Turris 1.x.
+> 
+> [...]
 
-[ Upstream commit 49bb2f84fec026377a55b3df19b992082ab541a8 ]
+Applied to powerpc/next.
 
-On x86, setup_detour_execution() redirects INT3 hits to op->optinsn.insn
-as soon as KPROBE_FLAG_OPTIMIZED is set in optimize_kprobe(), before
-arch_optimize_kprobes() patches the jump. A task can therefore be
-preempted inside op->optinsn.insn while the probe is still on
-optimizing_list.
+[1/1] powerpc: dts: turris1x.dts: Describe switch PHYs on the MDIO bus
+      https://git.kernel.org/powerpc/c/4db0ccf57cab7e34694d26a346c5793a7586a1b1
 
-However, unoptimize_kprobe() dequeues an optprobe from optimizing_list
-directly with list_del_init(&op->list). If the last child kprobe is then
-unregistered, kprobe_disarmed() becomes true and
-__unregister_kprobe_bottom() can free op->optinsn.insn after only
-synchronize_rcu(), causing a use-after-free when the preempted task
-resumes.
-
-Move the probe to cur->cooling_list instead so it waits for a Tasks RCU
-grace period, and promote already-unused cooling_list entries to
-freeing_list in optprobe_dispatch_generation() to reclaim them in a
-single grace period.
-
-Link: https://lore.kernel.org/all/20261212110432.59937-2-mhiramat@kernel.org/
-
-Fixes: a30b85df7d59 ("kprobes: Use synchronize_rcu_tasks() for optprobe with CONFIG_PREEMPT=y")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- kernel/kprobes.c | 28 +++++++++++++++++++++++++---
- 1 file changed, 25 insertions(+), 3 deletions(-)
-
-diff --git a/kernel/kprobes.c b/kernel/kprobes.c
-index 601f4dd495509..3bb23001b729a 100644
---- a/kernel/kprobes.c
-+++ b/kernel/kprobes.c
-@@ -739,6 +739,7 @@ static void optprobe_finalize_generation(struct optprobe_generation *gen)
- static bool optprobe_dispatch_generation(void)
- {
- 	struct optprobe_generation *gen;
-+	struct optimized_kprobe *op, *tmp;
- 
- 	lockdep_assert_held(&kprobe_mutex);
- 
-@@ -758,6 +759,19 @@ static bool optprobe_dispatch_generation(void)
- 				      &gen->cooling_list);
- 	}
- 
-+	/*
-+	 * Any probe on cooling_list that is already unused (e.g. unregistered
-+	 * right after moving off optimizing_list) is already disarmed. Unhash
-+	 * and move it to freeing_list now so it is reclaimed in one Tasks RCU
-+	 * grace period instead of two.
-+	 */
-+	list_for_each_entry_safe(op, tmp, &gen->cooling_list, list) {
-+		if (kprobe_unused(&op->kp)) {
-+			hlist_del_init_rcu(&op->kp.hlist);
-+			list_move(&op->list, &gen->freeing_list);
-+		}
-+	}
-+
- 	/* Advance cur_gen to the next generation slot */
- 	optprobe_cur_gen = (optprobe_cur_gen + 1) % OPTPROBE_GEN_MAX;
- 
-@@ -1024,10 +1038,18 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
- 				list_move(&op->list, &cur->freeing_list);
- 				kick_kprobe_optimizer();
- 			}
--		} else {
--			/* Dequeue from the optimizing queue */
--			list_del_init(&op->list);
-+		} else if (!optprobe_queued_freeing(op)) {
-+			/*
-+			 * Dequeue from the optimizing queue. Because
-+			 * KPROBE_FLAG_OPTIMIZED was already set, tasks may
-+			 * have been redirected to the detour buffer via
-+			 * setup_detour_execution(). Move to cooling_list so
-+			 * the detour buffer is not freed before a Tasks RCU
-+			 * grace period completes.
-+			 */
- 			op->kp.flags &= ~KPROBE_FLAG_OPTIMIZED;
-+			list_move(&op->list, &cur->cooling_list);
-+			kick_kprobe_optimizer();
- 		}
- 		return;
- 	}
--- 
-2.53.0
-
+cheers
