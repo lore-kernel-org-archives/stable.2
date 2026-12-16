@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797448819;
-	b=27DU+ys9t2Yb9Rqx3IF+SAV7zEs/zcbilCSp78ykAkRUmxTcXiKawNqGKYMx4Ju0LBOP
-	 tiXzfPpPTAbxWgfYQHNeXaw2Wf0nM131FFGd+S7iQ1oZLdncUDnZyBflgazTNd0Koeq++
-	 Uw79jiZ3X24WBHP4DDGAQEhaasph+oRPImYH219Zf5101KQn4Sen9R/LPzsJc1YRP2RBS
-	 HSuMf0b0PWnB5k28gBxD5TnWX8rnVNoL2lV30SlWf42MwfDvFGXjbi2YzMrzhkkJfQtpz
-	 r9B45UV7lZ6ZqjSJkQzr8mcS9Ib313o6DfX8uz1Ou3ECzFtujF8w17UD++vJempBaXA==
+	t=1797449321;
+	b=rUI7DHLY/WWUe0seiAEhvQBb85kwSeQGQpvNDV0mPazLbiNlbQ8oQ9QyfPIoyMv/VpF+
+	 0xgxvYFi1OlsDKz96GORp6QaHu5HfXr1E6spkBX4VVh4vl/N8b6N8p2pD5gErHW1JpE9x
+	 lDTloAhORRZvI1d563p2lZklvgNG15Jf5lOQHqoD0Ov66Rrf4UlxklCyu7xDwkh0Wn4CR
+	 sDSFKrEJDz1WMPYb695l5ECkfwBWExzvvi+1KWTneF03qqX8Kld8zA1e37KHh6xDrsmGg
+	 4DCWdEWE2EY62NqBecRb1Fc3mTax3NZ2QblzjadFDMMwqCnLpzJDuf8JEL0EgsMfYqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448819;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5nwFnqvbzlzuT3oCgjovj41sZwSK5r9ESbxLq88RYJE=;
-	b=SXw82gtShUklUNWHuKEEdLLdpx0yt6arE4bddDC7lv2PDhhvWarYKTIlyK3crNPWmS7y
-	 BXeBZDbIO7TOGGDlJJMTAWPh094IJa1DJ+n+pVa49dZ8hIiuPrA4Wsqb8X1jhzIP97/4d
-	 zli086+oxSTLQ38yuMkGE1mnNEXKipeYbFw8QQvfOubiL7L4TgDvZirffCBPQ99rbw1Dw
-	 KYxQ+T79OSv9IaZh7g8nsydJtDyCnJAYZ5647bm7vd9aS8fjI+GPqD9qEF4VPf7hEmWdm
-	 vIEs11Us2au2FKXQFszSJ2MplizOJW06VQu2k3097zabOfRonP03qI8drKwZVJ/aV+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449321;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=5nHvhkkbE4NiSgjpbsAqDtOZaQSo0/NBVSrz6xGRGDc=;
+	b=zb82+pZw1cjc8yGkHJ51Q2x83DNeNu56osnS+CH7yvhZlNkbeawFncguvO7MePctfXMb
+	 Uk38Vt0kWlp8jMrDyGskkDCMD8vrDiQEdzh+6ylMlIsyHy0JO8idGx4jvRL8b2eYWuYx4
+	 K3PpnGGpDUwK8Z84Lbz/SJx/0pSVNcCl44jmYHnPr6ubEvVLwd8w4j7oG2aOeICft0MjB
+	 Z58Y6SqUpx/Hg9GS3O/psIfa0CJWwG669FdU/t3S5DY8ejca0PIVFu17SoYz4aaDgM/rT
+	 p8ANsXiQtSnseCjQqDzTnA9m+rhjYtw+LebfHDDfPPvmvpTJ9ael8bpWZ7XimUiOEhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGMaA8xh;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STaJw4lY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27BB4606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 19:20:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27BB4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6811D606A326;
+	Wed, 16 Dec 2026 19:28:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JGMaA8xh
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc28257948so22982755e9.3
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:20:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797448817; x=1798053617; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5nwFnqvbzlzuT3oCgjovj41sZwSK5r9ESbxLq88RYJE=;
-        b=JGMaA8xh84GftluSe8vI0W6GwLp7AOiUbmTJtSrwCAnTi/0JOIGiYrGOSaAqHUrxPG
-         y41vhyx1WEbOEV9i3s3W5HuX/SO1okABerbXfPYXsYpuAqgVnqrTE4EuMKlkOXcXgNe3
-         1YPaVkXmff98UbY+59VrS/zl+QHBDKuXI5ssTZ9cwKKbYEED5IXNMoo/E3sI3C3XKP/f
-         D1Rs7jFMK+5sG1zagpfIJMaaIpnlkwu8MGTiexJf9mkcPMo6RToDraCUC4MhdA1GcDNv
-         7eVDDkQUq37phYUsqPIJCmbucwTVyuWQ5hv2sFi2L70t9ppisJb2FEWrUNXYhqpf15im
-         Gzww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797448817; x=1798053617;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5nwFnqvbzlzuT3oCgjovj41sZwSK5r9ESbxLq88RYJE=;
-        b=rodZApn3AXW+IhbhtFnCTfr+OnBkDZ4YV5Or0DlPTXmh1f8UJ8bcvgRmhEMTLtOW49
-         mL6YiyFniF08ZAVMXIutgQZvLPiPzqnNeTpUGXrrLwzA68QCT27sJNi6Ymn0dVWaId7/
-         uyLZgMkBLidokNSKStB4snb6eS2GzGtz2JVLyp1n4ZmzIEy5HSXlFZOcFs8R4M9P51Ka
-         uHW0ISQ19gKdkugku8dSY8p0xeU9JHJQzVoTp20tFrNG7jVWRD7xunTZfTq90/ZZgaA+
-         2hcEQb2QvZiVCKjSBzrN1Ae2pWFE7cjgy3vSBfGiFQTlvpjR9gtrmiH9uVeY7LTxM8IB
-         xlvA==
-X-Forwarded-Encrypted: i=1; AL+hErGP+Fz59VLFexemolp/hvDlXBYE2Vf2mWfasPk7JVRtcXB7QGuZ8UpWIqZhP08IivdrbhXOgCw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjv7jBonBoKKzRlKsM9gu9f4hdMp8aTz4wvXSXWyevM57rYTXS
-	3B4BVHtySe3oikotMd3XE7RfW+QT8jJxoX6IkPOXleaa1chjmPaNuGfb
-X-Gm-Gg: AZFdTZe0KDDdYQISx2+6CG5OoZ5oqPctAM2NJT26ZqaIxx45iy7eCXWcigO2Rc9eD7h
-	+alYTVoR6OTGCW5pJe3qAYTonu6+OCbsM5NLx/5T68HriT1OfMITyKl2uq2EJQkpfLWSutUwYdL
-	0jON8U7xEphtuqXxGVdO20MuiExeTUzCV+yU9H/r1da8TksIX+8JqKPz91jrOcYjc6jgw/0N9dh
-	Qqccs9QFL44kZKKCa2qkoO0NykB96eU+2JE4fJ8rToqFMJ3cErfFCqjPkzYNfdo9sv/C/sDolIt
-	KJQuCsTvf9DdadlW9ShiJCph4NaoIfZBuPQaTZwkndvTWLGKTcFkcxz5nDezInFPrXB8asiO8jK
-	brJVGxM5STqf4tRH9nH4mpkIITed7erGL5oUJ+j+3wT0sOWZ8e+pe82Ce/iFgh+W9+VBOD2qpiw
-	X42Wjq4TtU+uSm3lRNC0U5XqTs1r3rEEat3IQvJ0qAhrnqlvA5KiyBmUUy3gh9+Viw4MXfXPgV4
-	pB2JGvDicDSq1dLECmrWrD48JU3HyALSEHipwCtfRI48nvHqRYkVVnxZDe3/aOI/iR7EE3rTqVu
-	wyeXPqkAihCs3LGcu0qJHhIg2swHu/vQ0Pjc1Mb/P+CROQ==
-X-Received: by 2002:a05:600c:4f48:b0:4bd:92b9:7743 with SMTP id 5b1f17b1804b1-4bd92d2a937mr73574795e9.5.1797448817446;
-        Wed, 16 Dec 2026 11:20:17 -0800 (PST)
-Received: from xes-pc ([94.31.78.122])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm181582895e9.8.2026.12.16.11.20.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 11:20:17 -0800 (PST)
-From: =?UTF-8?q?Andr=C3=A9=20Wild?= <wild.andre.ae@gmail.com>
-To: Lyude Paul <lyude@redhat.com>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	nouveau@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Andr=C3=A9=20Wild?= <wild.andre.ae@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/nouveau: zero new dumb buffers
-Date: Wed, 16 Dec 2026 20:18:51 +0100
-Message-ID: <20261216191851.22355-1-wild.andre.ae@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STaJw4lY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 466641F00936;
+	Wed, 16 Dec 2026 19:28:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797449321;
+	bh=5nHvhkkbE4NiSgjpbsAqDtOZaQSo0/NBVSrz6xGRGDc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=STaJw4lYzyOe7rflTrjw3DomU4XHBBkqBF0SSSiZzjHUoiMC8TQxsQVVSXLic4Z9x
+	 nLxtDBEkOQ3rF+MBZeDPCgDnHp/T8kKTlDZXlE0Q/EXGqanKer1eIL32pAe/QiWQW7
+	 6uL5w6gNGdgs6zInTtysY30OU7xNHpudbz7h1K0Jth/AWWPxqbBeh3iI2PjuPhW6QB
+	 7SdZt/9NRYePHgjMjCpZkfnLJTvT1TXh3UyXCNtQdTnYaAxr9eE1tdSeuxPDfcPf9V
+	 a1Hg38AZodTJdd2D5y+p8qJQyE4WNiUlvSOgODYGU3OtiwQT3ni041/e3SR1Nf0pr9
+	 q9eCI//t9NJcA==
+Subject: Re: [PATCH can 1/4] can: j1939: transport: do not complete a receive
+ session before the data
+From: netdev-bot+sashiko@kernel.org
+To: o.rempel@pengutronix.de
+Cc: mkl@pengutronix.de, robin@protonic.nl, socketcan@hartkopp.net,
+ bst@pengutronix.de, ecathinds@gmail.com, dev.kurt@vandijck-laurijssen.be,
+ maxime.jayat@mobile-devices.fr, lkp@intel.com, linux-can@vger.kernel.org,
+ kernel@pengutronix.de, stable@vger.kernel.org, kuba@kernel.org
+Date: Wed, 16 Dec 2026 19:28:39 +0000
+Message-ID: <179744931977.3133.1698117839102190971@kernel.org>
+In-Reply-To: <20261215-ore-j1939-rx-fixes-2026-12-13-v1-1-aff464566204@pengutronix.de>
+References: <20261215-ore-j1939-rx-fixes-2026-12-13-v1-1-aff464566204@pengutronix.de>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,98 +64,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-nouveau does not clear the memory behind a new buffer object, so a dumb
-buffer in VRAM starts out with whatever was stored there before.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-The fbdev emulation's buffer is such a dumb buffer. Since the switch to
-the generic fbdev helpers nothing clears it when it is created, and it
-is only written when fbcon or an fbdev user draws. With
-CONFIG_FRAMEBUFFER_CONSOLE_DEFERRED_TAKEOVER and a quiet boot that never
-happens. Whenever the kernel restores the fbdev mode, for example
-between a compositor exiting at logout and the display manager's greeter
-starting, all outputs show stale VRAM contents, usually fragments of
-earlier frames, until the next client sets a mode.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-Dumb buffers created by userspace come from the same function and get
-the same uninitialized memory.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Clear dumb buffers when they are created. Before the switch,
-nouveau_fbcon_zfill() did this for the fbdev buffer.
+- [High] The new EOMA guard in j1939_xtp_rx_eoma_one()
+  (net/can/j1939/transport.c:1434), `if (!session->transmission &&…
 
-Seen on a GP104 (GeForce GTX 1070) with three displays, GNOME on
-Wayland, v7.3.9. With this change on v7.3.9 the screens stay black at
-logout. On drm-misc-next it is compile-tested only.
+--
 
-The problem was analysed and the change written with an AI coding
-assistant (Claude). The submitter reviewed it and tested it on the
-hardware above.
+can: j1939: transport: do not complete a receive session before the data
 
-Fixes: 4a16dd9d18a0 ("drm/nouveau/kms: switch to drm fbdev helpers")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude <noreply@anthropic.com>
-Signed-off-by: André Wild <wild.andre.ae@gmail.com>
----
- drivers/gpu/drm/nouveau/nouveau_display.c | 35 +++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+This commit makes j1939_xtp_rx_eoma_one() ignore an EOMA on a receiving
+session while pkt.rx is below pkt.total. The goal is to stop a peer from
+completing a receive session with a spoofed local-source EOMA, which
+would hand a zero-filled message of the announced size to sockets.
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_display.c b/drivers/gpu/drm/nouveau/nouveau_display.c
-index da07acea6..137aaa706 100644
---- a/drivers/gpu/drm/nouveau/nouveau_display.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_display.c
-@@ -801,6 +801,35 @@ nouveau_display_resume(struct drm_device *dev, bool runtime)
- 	drm_client_dev_resume(dev);
- }
- 
-+/*
-+ * Memory behind a new buffer object is not cleared, in VRAM it holds whatever
-+ * was there before. A dumb buffer may be scanned out before anything is drawn
-+ * into it, as with the fbdev emulation's buffer while fbcon defers its
-+ * takeover, and it must not hand another client's old contents to userspace.
-+ */
-+static int
-+nouveau_display_dumb_clear(struct nouveau_bo *nvbo)
-+{
-+	struct ttm_buffer_object *bo = &nvbo->bo;
-+	struct iosys_map map;
-+	int ret;
-+
-+	/* The buffer is not pinned: keep it reserved so that it cannot move. */
-+	ret = ttm_bo_reserve(bo, false, false, NULL);
-+	if (ret)
-+		return ret;
-+
-+	ret = ttm_bo_vmap(bo, &map);
-+	if (!ret) {
-+		iosys_map_memset(&map, 0, 0, bo->base.size);
-+		ttm_bo_vunmap(bo, &map);
-+	}
-+
-+	ttm_bo_unreserve(bo);
-+
-+	return ret;
-+}
-+
- int
- nouveau_display_dumb_create(struct drm_file *file_priv, struct drm_device *dev,
- 			    struct drm_mode_create_dumb *args)
-@@ -824,6 +853,12 @@ nouveau_display_dumb_create(struct drm_file *file_priv, struct drm_device *dev,
- 	if (ret)
- 		return ret;
- 
-+	ret = nouveau_display_dumb_clear(bo);
-+	if (ret) {
-+		drm_gem_object_put(&bo->bo.base);
-+		return ret;
-+	}
-+
- 	ret = drm_gem_handle_create(file_priv, &bo->bo.base, &args->handle);
- 	drm_gem_object_put(&bo->bo.base);
- 	return ret;
+> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
+> index fa30273df3263..fc9316a16f98c 100644
+> --- a/net/can/j1939/transport.c
+> +++ b/net/can/j1939/transport.c
+> @@ -1426,6 +1426,18 @@ j1939_xtp_rx_eoma_one(struct j1939_session *session, struct sk_buff *skb)
+>  
+>  	netdev_dbg(session->priv->ndev, "%s: 0x%p\n", __func__, session);
+>  
+> +	/* The kernel sends its own EOMA only after every packet has
+> +	 * arrived (j1939_xtp_txnext_receiver()). A receiving session
+> +	 * completes on the loopback copy of it, but a bus frame with a
+> +	 * local source address also reaches this code.
+> +	 */
+> +	if (!session->transmission && session->pkt.rx < session->pkt.total) {
 
-base-commit: 3e35b724b6b352cc8c251014306ed73a968f38f4
+[Severity: High]
+Does this check still let a TP (non-ETP) receive session complete before
+its data arrives?
+
+For TP, pkt.total comes from the peer, not from the announced size.
+j1939_xtp_rx_rts_session_new() computes it from len and then replaces it
+with the packet-count byte from the RTS. A mismatch only logs an alert:
+
+net/can/j1939/transport.c:j1939_xtp_rx_rts_session_new() {
+    ...
+	session->pkt.total = (len + 6) / 7;
+	session->pkt.block = 0xff;
+	if (skcb.addr.type != J1939_ETP) {
+		if (dat[3] != session->pkt.total)
+			netdev_alert(priv->ndev, "%s: 0x%p: strange total, %u != %u\n",
+				     __func__, session, session->pkt.total,
+				     dat[3]);
+		session->pkt.total = dat[3];
+		session->pkt.block = min(dat[3], dat[4]);
+	}
+    ...
+}
+
+So a node on the bus could do this:
+
+  TP.CM_RTS with size N and dat[3] = 0
+    -> receive session with pkt.total = 0, pkt.block = 0
+  TP.CM_EOMA for the same PGN with the local ECU address as SA
+    -> j1939_can_recv() sets J1939_ECU_LOCAL_SRC
+    -> j1939_tp_cmd_recv()->j1939_xtp_rx_eoma()->j1939_xtp_rx_eoma_one()
+    -> the size mismatch only warns, and the new check is 0 < 0, so false
+    -> j1939_session_completed()->j1939_sk_recv()
+
+The socket then gets an N-byte zero-filled message. This looks like the
+same outcome the commit message describes for ETP.CM_RTS, reached through
+TP.CM_RTS.
+
+There is also a variant that needs no spoofing. If dat[3] = k and k is
+less than (N + 6) / 7, the peer sends k data frames and pkt.rx reaches
+pkt.total. j1939_xtp_txnext_receiver() then sends the kernel's own EOMA:
+
+	if (session->pkt.rx >= session->pkt.total) {
+		ret = j1939_session_tx_eoma(session);
+
+Its loopback copy completes the session. The socket gets N bytes, but
+only 7 * k of them came from the bus. Doesn't that contradict the new
+comment saying the kernel sends its EOMA only after every packet has
+arrived?
+
+The later patches in this series don't seem to touch the dat[3] handling
+in j1939_xtp_rx_rts_session_new() or this check, so the gap appears to
+remain at the end of the series.
+
+Would it work to compare against the count implied by the announced
+size? For example:
+
+	session->pkt.rx < DIV_ROUND_UP(session->total_message_size, 7)
+
+Another option is to abort a TP.CM_RTS whose dat[3] differs from
+(len + 6) / 7, or at least one where dat[3] is smaller.
+
+> +		netdev_warn_once(session->priv->ndev, "%s: 0x%p: EOMA after %u of %u packets, ignored\n",
+> +				 __func__, session, session->pkt.rx,
+> +				 session->pkt.total);
+> +		return;
+> +	}
+> +
+>  	session->pkt.tx_acked = session->pkt.total;
+>  	j1939_session_timers_cancel(session);
+>  	/* transmitted without problems */
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-ore-j1939-rx-fixes-2026-12-13-v1-0-aff464566204%40pengutronix.de
