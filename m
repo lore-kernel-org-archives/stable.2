@@ -1,57 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439211;
-	b=FHm6tOtSRvTg5rl9r+xAhZEU1tidUz4XJ4HUz/qJPyyT5ZKujekIkIkgFIuKBC1o3zhL
-	 BveVqnPc0iywHIro/g61XpzWolkYUhLvQKDG09PLSDI7QZcjP77xg8Ydj+Cem9Pd3RMDr
-	 1xvsJ6P68KgssAZiXp3gLJhS5ajzSjxZXa9yn/yl+DX3SMW3Bh7ziIrwwooUxX+Q62rmm
-	 4AZaBAfvrzKL/Ur+4DWrmbxw+vN6g7KjvkCsP13qKDyedzmHICKDba1JbRXPDVmtwgktj
-	 UMHlHNt7+2dUfszmB8Euuf6LO4OV+SoxI2tENMw/T0IBrRM0b6AehhG8nI047E0sBpA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439211;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=bYcVmZM5JJKMDNfgdMifvugADd67vSrAA688UIi5O+U=;
-	b=4h8uJlnj2kwMAujpgheHB4U56X1e0i8Y3rk6pkzPleLTD56QGRzJcioxXOAfcsnbRB4c
-	 itA6rsHHTSWkxyi/OW8xgsf/hUM/OD3zS/p22NQXh13YraH0AMEs4Ty1jQsYMUzSKHZJe
-	 nizkBYpgJEUpPV9z8D9Kso5t9r0LcOxk0kdWHDHu3Mwmgu8A6QKAohjD3jKpCkqKKDolu
-	 ZvhMbi1PF9EPq3UdPT7C5rtM/5Clvxw/ZW0vTCIB1knou5AwBikdWR4H2e1Icpbqs2od3
-	 eJR1hTKYpZImd5V7wmCZjLnno8ILbLAv6zUWAZ3wsd3eujpv64Ow4CFIqZ3Woi/xplA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ca4TG88V;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797439207;
+	b=O9qzPU1y4lYfDY6p80qhIWx49rm1BuLnwiQsDfGuPfkvzNMUlhxtTtSdlVvbgF5ef72Z
+	 FZRswhQZDHfaj4f4uFPZy1f9Tb/tH1LOzrYLasVF/qyEt9lNxCMj538Y62mNx7EIDGpuU
+	 gpU/XJuv5CryRj9Bv3yas/x1DL/Bha9Uq96NdIToKoARam67pflNGR7F448wb4k+WAlVt
+	 SOgSgzZ6d94u1z6WUZiO72oKAE5D0MOP9uRNxTbMsDm1eHVmzVEYO16fk6sdLTt2GBYU9
+	 oxuPHzdWRSqYAOJXyurvS3uAUwQZtVMCeOI4uOcaWU81NX43L+Bog+bE3TNHuhJLRCA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439207;
+	h=DMARC-Filter:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-ZohoMailClient;
+	bh=byQQXMxqMvBMCArQK+WnIclpXDQLRMDbbQ7P8BdRaP8=;
+	b=tlG1oPpZTH9s8l7zMtvwgXnL2dNBnJjxZy71eMm+zmitifQ9BnOSWHP18wR/4bpCkOie
+	 zZjl9rZga2UrGVMWtP2ZNlunFiJG0YKjr5+gqgtNOxTMtnN6tW/QgcEA9/Zcwt0IpggC5
+	 py9xNvl4Yjmue9IT7kltIizRhWx+804aWWSoTHhqM0deapGwWsY2L0jZlsXh4wacgjsV2
+	 6qXt+HBVqwou2Cs1eE40SAumcEavbFFQvplRIbwzkdAFCqqAj2fFtfBHQwRpKEybzL383
+	 KBKcvL9hFWPZJvnW4r78POEl6UYXT9NjpzogOkwg1aHW9oB0v9oiqmaRPZTaoNrICwA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PGXHLYU4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DEA606A321;
-	Wed, 16 Dec 2026 16:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB41606A31D;
+	Wed, 16 Dec 2026 16:40:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB41606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ca4TG88V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8270A1F01568;
-	Wed, 16 Dec 2026 16:40:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439211;
-	bh=bYcVmZM5JJKMDNfgdMifvugADd67vSrAA688UIi5O+U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ca4TG88VbuoV8TIRkVB/5kRKzbJbzPzKr3jU6NV1DKaRcbFsPHapWKfhzysT4mrdU
-	 e/oPTAEDvEzt/d0Mqj5TxO+NOLwU2SiUXODrJuLtWzzWL5tMIAFOMsFfRk0Etmuu2g
-	 t+D6guZqhxKwpWmrqiLBUR/QLSnVC9NFl32YVOqA=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	stable@kernel.org,
-	Lennard Kittner <lennard@kittner.dev>
-Subject: [PATCH 6.18 616/986] usb: core: Add quirk for HyperX Cloud III S Wireless dongle
-Date: Wed, 16 Dec 2026 15:47:55 +0100
-Message-ID: <20261216145343.672758546@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-References: <20261216145329.350441726@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=PGXHLYU4
+ARC-Seal: i=1; a=rsa-sha256; t=1797439180; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=jsfI9BTFu5DPw+B6BBCDnFtSUyR7yVIIzxXZj1y/XmjUHpxLeTnVjcTl00nl87fsASI8YWzw90G0tfotati2Wlqp9BjjworXcJwNRk5NihlHxW0iGpPGW7gd/bM7ulfyc2LVpOHTcNjhUfgJ9pSNsnkwsaMLoqaGuBnKDCXC6co=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797439180; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=byQQXMxqMvBMCArQK+WnIclpXDQLRMDbbQ7P8BdRaP8=; 
+	b=XiQYZLWOjGbLIFpTpZJSpvIepEg9XMR5uap86AhkPTFclmZQ8rzMU048f9dClsbg5feNqVh+HXRhv/A1PdmM0fgiLr6byHCPiyvJOCQg8APNIjJeSexcWXGfvX9KC2QFq33mpYsjMuHMLOq/I+xx+PQZnhbCW12sWwKVJ4ahDkI=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=PGXHLYU47R4XJZNGV7zU+WrV2MmxswgVDEa1N7+uG37Cei2YLh+vC6EdcGc/DhnGIcHKfDpGObZLvMOFUTNZu9Plx84EtNvvTtKJ5ZuoXWlMbyrb4opqirPcjT7y1logM6Ioz6WGIikdpPJGkJ5WP5aVOtOGXL1iPp2UCU88Ff/669yLjQlPeoTvA8uJVOb4fgm+OwhpaptY3wEHKIf9mKfguS64HNgXRAcysYhEyzA0FGBm2A1Y+GcnkKn7NAoLa7cGSbX5o8NDabDudou3Eeuhkg8Pcb7F1k13pyHlad/yOzFmONCthq5C+iqJAR0HrWjK+HZDDDgQSJiarOSnPg==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=byQQXMxqMvBMCArQK+WnIclpXDQLRMDbbQ7P8BdRaP8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797439176779808.1755888796471;
+	Wed, 16 Dec 2026 08:39:36 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,69 +56,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 2/5] leds: trigger: Do not attach a trigger to an
+ LED being unregistered
+From: Rong Zhang <i@rong.moe>
+To: Adrian Ambrozewicz <aambrozewicz@nvidia.com>
+Cc: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Griffin Kroah-Hartman <griffin@kroah.com>, Hans de Goede <hansg@kernel.org>, 
+ Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
+ Corentin Chary <corentin.chary@gmail.com>, 
+ "Luke D. Jones" <luke@ljones.dev>, Denis Benato <denis.benato@linux.dev>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ David Lee <david.lee@trailofbits.com>, Rong Zhang <i@rong.moe>, 
+ James Ye <jye836@gmail.com>, Armin Wolf <W_Armin@gmx.de>, 
+ Dominik 'Disconnect3d' Czarnota <dominik.czarnota@trailofbits.com>, 
+ linux-input@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+ linux-leds@vger.kernel.org, sashiko-reviews@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261215-leds-unregister-v3-2-aambrozewicz@nvidia.com>
+References: <20261215-leds-unregister-v3-0-aambrozewicz@nvidia.com>
+ <20261215-leds-unregister-v3-2-aambrozewicz@nvidia.com>
+Date: Thu, 17 Dec 2026 00:39:24 +0800
+Message-Id: <179743916473.769291.4173192690376603419.b4-review@b4>
+X-Mailer: b4 0.17-dev-a1972
+X-ZohoMailClient: External
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+Hi Adrian,
 
-------------------
+Thanks for working on this.
 
-From: Lennard Kittner <lennard@kittner.dev>
+On Tue, 15 Dec 2026 10:56:36 +0100, Adrian Ambrozewicz <aambrozewicz@nvidia.com> wrote:
+> Registering a trigger can attach it to an LED on leds_list with a
+> matching default. led_classdev_unregister() removes the LED's trigger
+> before taking it off leds_list, so a trigger registered in between stays
+> attached to the freed LED.
+> 
+> Refuse a non-NULL trigger in __led_trigger_set() with -ENODEV once
+> LED_UNREGISTERING is set. Callers hold trigger_lock, under which
+> led_classdev_unregister() sets the flag before removing the trigger, so
+> an earlier attach is removed there and a later one refused. Skip an LED
+> being unregistered in led_match_default_trigger() too, so
+> led_trigger_register() does not write its flags while
+> led_classdev_unregister() reads them unlocked.
+> 
+> [...]
 
-commit bccbcbf4de77fc35b4aed0ff2740d1be24b5d79a upstream.
+Reviewed-by: Rong Zhang <i@rong.moe>
 
-Add USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE for the HyperX Cloud III S
-Wireless dongle (03f0:02cc, 03f0:06be). The quirk was introduced in
-commit 152f174a1361 ("usb: core: Add quirk for 255-bytes initial
-config read"). It makes the dongle see the same initial request as
-on Windows.
-
-The dongle changes its firmware mode depending on the wLength of
-the first GET_DESCRIPTOR(CONFIGURATION) request after power-up.
-Windows requests 255 bytes, while Linux requests 9 bytes.
-
-With 9 bytes, everything coming from the headset (replies to state
-queries and state change notifications) is dropped until the next
-power cycle. Audio and commands to the headset still work, but
-userspace tools are unable to query information such as the battery
-level.
-
-A Windows ETW/xHCI trace shows the 255-byte request. USBPcap starts
-recording too late to see it.
-
-Tested with 03f0:02cc on 7.2.9, using a kernel built with this
-patch: after power-cycling the dongle (unplug, wait 5 s, replug),
-and when the dongle is already plugged in at boot, the headset
-reports battery state and link notifications.
-
-Tested with 03f0:06be by a user on 7.3 using the equivalent
-usbcore.quirks=03f0:06be:r parameter: without it the headset did
-not respond to queries, with it the headset responds. A second user
-with 03f0:06be confirmed that it works with the quirk on 7.3.
-
-Cc: stable@kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Lennard Kittner <lennard@kittner.dev>
-Link: https://patch.msgid.link/20261129132659.1193398-1-lennard@kittner.dev
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/usb/core/quirks.c |    6 ++++++
- 1 file changed, 6 insertions(+)
-
---- a/drivers/usb/core/quirks.c
-+++ b/drivers/usb/core/quirks.c
-@@ -207,6 +207,12 @@ static const struct usb_device_id usb_qu
- 	{ USB_DEVICE(0x0218, 0x0401), .driver_info =
- 			USB_QUIRK_CONFIG_INTF_STRINGS },
- 
-+	/* HyperX Cloud III S Wireless dongle */
-+	{ USB_DEVICE(0x03f0, 0x02cc), .driver_info =
-+			USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
-+	{ USB_DEVICE(0x03f0, 0x06be), .driver_info =
-+			USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE },
-+
- 	/* HP 5300/5370C scanner */
- 	{ USB_DEVICE(0x03f0, 0x0701), .driver_info =
- 			USB_QUIRK_STRING_FETCH_255 },
-
+-- 
+Thanks,
+Rong
 
