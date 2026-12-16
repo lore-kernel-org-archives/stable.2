@@ -1,55 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456368;
-	b=NAVRMPPAPM/1I7xtZXOcuHAmyQQjzNjgyiRIJHvWG/fHv8WHzSoa7zE5D4F43iBUzXD8
-	 kmtjO5jj7ip6mOp2GfskQILwy0Fpvbl2wH39CW+Z9lvC2PcRwSiH/aZDU2pLPgmXU3+VN
-	 wE7YOx5v/y7y2TjbUQqupcgdWaMdNtHaShQRJdjIO0JXU/gSIOE6Hxw4Y2x9CrPdceXQ3
-	 PzkwCCJ5Ie2rpYAxMaUC4dzV2FkQTJYGGYhFMSA1CuMKnEYF5BCz0qXDS8gB/fAYdMlPw
-	 x1h1P6B4G+D6IxkBQeZ4Rmi1gx1ujyw3UDN3Uc9Ce+WSWJqdXU/3WKhoxAwfhY0MXMQ==
+	t=1797456440;
+	b=ai029HMAkBqmrm/92ijLXSgEx0Y3zBgHK4EQsdgYn/MVnna+u8zp1hCWBXbCKdargYAi
+	 RnycnNf0BiD2f7xw1+fZ3mKLoZU3nzgJ5ojUOLoX022X0E8OZ83lz5v6P0XgFLe3gRhwt
+	 BIxOF0VMGzZ0LLZanBiqFCQvL8PmYFbb8wO0/uJ9SVLu8CYDotxnjnOcuag0u5yVZ/b8K
+	 t1ODHAz+LfEriLRcwMRLeLVrWSpYz1GngIzKkE+2mX/T6ntPteblx9C9VogZBYsIIYc2p
+	 f6shg2NybcvK2AWv1lKUNCI9pLCIJ3Nt6tGhOh3OnfzP7bgTrRGcrDKG37iJOWYId+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456368;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ml0du0GvmskfWsokHgKkkZl1LV84Ha13zf4RnuTaoBA=;
-	b=JZyHDt0ZU7sMwEC3wdem6NleGqRTzC+5hgcKQK7ZNOOBYCQ+RSLrPUqJiCWvsv0kiI2m
-	 j8aVnlDD0+H6Mj7XhdCBFh4O6GTbOVi2n5PUzBU+msWIPG7mDSF+dEovc51HNrRrjwEFN
-	 XBTrTCLdq2afxh8V37Bl9nSJQOTGisx8ZnqMVA6v+DEt30ZZYbyZMIcAxBQN0CTvvWkX8
-	 cQX5EEqA2un3Pu1cvr26c7vZ+5Jbjpie78lNXgiPGW9NEkFsJmH/cO07JtQ/mq8GixRvK
-	 kvvj+Bo/D2qzz9ghPheejQF6lDPufgA8vZCMYHxDn/vG66Jm66rO8i86t09XKoxra6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456440;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:Subject:Cc:To:References:
+	 In-Reply-To;
+	bh=TfmkS/hIxCM1AU6GWcnJHlXhLzw/+G1ISH2uE7JC9m4=;
+	b=G1UQh6rIeQY0QNagCsAJfJwjcBFKb0SlItWuZk+slM+fqQaRH1hx3a+ouh6cjssjDZDI
+	 pgzpmpQmEulmyKRZVM5Ie1BZKUaNRul0RmoNsLhWmPv+XpJ/EuwHSwq1XBegfUrQiiVn2
+	 i2sCjT9kY/5KgwjE2uiSuZdlUH9/YjfWHcwsFLRx7SGOKs6Z5pHaO4ZVA9/D+EVxehc1O
+	 dPWGYeC2pQJfHpDxnH4aSAc/7OSiEbWpphO6yZikydxkkYx143WH5sLZtPOunhQWo5QDG
+	 6oXvxjlm2Lq64334o6pQ/Z7a2YT9c+U26MKu6lhFgWlZsmUiAuR6LYOC97wVAzM0CzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRImatob;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dja8Zx5N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8A1A606A32E
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:26:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6484606A327;
+	Wed, 16 Dec 2026 21:27:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRImatob
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CDF01F01562
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:26:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dja8Zx5N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 25D171F00936;
+	Wed, 16 Dec 2026 21:27:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797456368;
-	bh=ml0du0GvmskfWsokHgKkkZl1LV84Ha13zf4RnuTaoBA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=TRImatobV3ao0VvooLiLVeHccR1349OOb5gfNRDVP3pYJrcuZu8itLsp7M4FWmv8t
-	 B3AC9z84uh+Ptz060cQQXx3kRMxbM6OPXCXajeobfZcQgCj61IJ25HAk2GUwTAtLrh
-	 mOGwzYrv41GOODREjTSVrrCvoQQhdF5S53YffW8d9YkXx7kNWvW7gFrb86vifaRwEd
-	 U9dlDFrm9evpr4/Nprw3w1QLFi6LiNwqAo4vrZg5T9ySboCpzZoY55awZZ95+4Ps2m
-	 Gtm/aAHOhWzI2NFMyW3aQz5UWB9/bv5VDPxpl46zVuG7Uk4mH5up/jXu+diW4WZ3a8
-	 3yczw4utXLcMQ==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b02ef6d3fbso769541fa.3
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:26:08 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEoUgMo4epPkfxTnSw0Inr8GE/sOCZgW+uoSkSWEKx9+u4qeeO3QHN59OwNrRVC0DQLOumlVVc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGvmmmVxVdIYBYUjiORlbJeMFutMPbIB7bXxCZLhYoYdlITSh6W
-	79gbSFFpvmT6gweeqKUHMQRLUGP/3XCy3+tZaDsYShXx/bocHu0+l0gnAxgR7zBSgFiImgvohwH
-	L2+Qgf5psacIpHki+NX9ozGweVA3xU1g=
-X-Received: by 2002:a05:651c:b10:b0:3b0:40af:b701 with SMTP id
- 38308e7fff4ca-3ba052847demr10684501fa.1.1797456366752; Wed, 16 Dec 2026
- 13:26:06 -0800 (PST)
+	s=k20260515; t=1797456440;
+	bh=TfmkS/hIxCM1AU6GWcnJHlXhLzw/+G1ISH2uE7JC9m4=;
+	h=Date:From:Subject:Cc:To:References:In-Reply-To;
+	b=Dja8Zx5N8fCLH0rd4y00OOSMRVatZwNNooik7sylMVSNJH6RmVHi0DWiQFsEixR8Z
+	 h0UwmCAReT8TzibExRFYZR3pc5/8VgzRysI6N7EzHc/9BqU7t4DI1Bn67HBG6X97c1
+	 YeSua0PTnTJmql7vEgI60Di32yb3lIBNlKybTVgUvY1mKT/5PGMiYgG2JcIE2lXkn8
+	 PyvMvvtvuxQFV5wAmUyzot6icGH/Z7ji/gOYqjWfLLzQ5P7TKU0Se/06eNdOF7yvD5
+	 COGcszTCiosevbweqaZNzDBpKcMjhBVMhfZWDvo4oR46rKBz39r194uzNG9Hk+dgvn
+	 1jOoGjtfYBGTg==
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,131 +48,58 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261216141343.1552280-1-usama.arif@linux.dev> <8857bf29-0d34-4e87-9b63-53f4941a1700@suse.com>
-In-Reply-To: <8857bf29-0d34-4e87-9b63-53f4941a1700@suse.com>
-From: Filipe Manana <fdmanana@kernel.org>
-Date: Wed, 16 Dec 2026 21:25:30 +0000
-X-Gmail-Original-Message-ID: <CAL3q7H4_ACeiWNVP5n8egJKSXjdowB+ZzdH4JQep7gmuvKkVSA@mail.gmail.com>
-X-Gm-Features: Aa3M54ov5DikYgYmQqyV5JkqMRxiF9HJMgFQTjL5ZLppbAmZXy-9DfYCotndJEc
-Message-ID: <CAL3q7H4_ACeiWNVP5n8egJKSXjdowB+ZzdH4JQep7gmuvKkVSA@mail.gmail.com>
-Subject: Re: [PATCH] btrfs: keep the blkcg association of mirrored write clones
-To: Qu Wenruo <wqu@suse.com>
-Cc: Usama Arif <usama.arif@linux.dev>, dsterba@suse.com, linux-btrfs@vger.kernel.org, 
-	mason@kernel.org, johannes.thumshirn@wdc.com, boris@bur.io, 
-	josef@toxicpanda.com, tj@kernel.org, loemra.dev@gmail.com, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 22:27:14 +0100
+Message-Id: <DNMH4MMTL3GP.3I8DRY2DIWP24@kernel.org>
+From: "Danilo Krummrich" <dakr@kernel.org>
+Subject: Re: [PATCH] rust: device: fix `dead_code` expectation for
+ `parent()`
+Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, "Johan Hovold" <johan@kernel.org>,
+ <driver-core@lists.linux.dev>, "Michal Wilczynski"
+ <m.wilczynski@samsung.com>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
+ <ukleinek@kernel.org>, "Zhi Wang" <zhiw@nvidia.com>, "Jason Gunthorpe"
+ <jgg@nvidia.com>, "Boqun Feng" <boqun@kernel.org>, "Gary Guo"
+ <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
+ <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Andreas
+ Hindborg" <a.hindborg@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
+ "Trevor Gross" <tmgross@umich.edu>, "Daniel Almeida"
+ <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
+ <work@onurozkan.dev>, <rust-for-linux@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <patches@lists.linux.dev>,
+ <stable@vger.kernel.org>
+To: "Miguel Ojeda" <ojeda@kernel.org>
+References: <20261216175714.22857-1-ojeda@kernel.org>
+In-Reply-To: <20261216175714.22857-1-ojeda@kernel.org>
 
-On Wed, Dec 16, 2026 at 9:21=E2=80=AFPM Qu Wenruo <wqu@suse.com> wrote:
->
->
->
-> =E5=9C=A8 2026/12/17 00:43, Usama Arif =E5=86=99=E9=81=93:
-> > btrfs_submit_mirrored_bio() writes the last mirror with the original bi=
-o
-> > and every other mirror with a clone from bio_alloc_clone(NULL, ...).
-> > __bio_clone() copies the blkcg association only to a clone that has a
-> > bdev, so bio_set_dev() later associates these clones with the blkcg of
-> > the submitting task instead of the one wbc_init_bio() gave the original=
-.
-> >
-> > The copies of one write are thus charged to different cgroups whenever
-> > the data is written back from outside the cgroup that owns it.  When th=
-e
-> > flusher writes back a cgroup's data on DUP, RAID1* or RAID10, only the
-> > last copy is charged to that cgroup and the others go to the root
-> > cgroup.  On DUP the cgroup pays for half of its writes, and io.max,
-> > io.latency and iocost on a device holding one of the other copies of a
-> > RAID1* or RAID10 chunk do not see them at all.  Data submitted by the
-> > async compression workers is not affected, as they attach themselves to
-> > the owner's blkcg.
-> >
-> > Tree blocks are split the other way round: they belong to the root
-> > cgroup, but when a task writes them from fsync or a transaction commit,
-> > the copies other than the last are charged to that task.
-> >
-> > Pass the bdev of the target device, as was done before the clone lost
-> > it, so that every copy inherits the association of the original bio.
-> > stripes[].dev is never NULL, and btrfs_submit_dev_bio() still fails the
-> > clone when the device is missing.  All copies of a tree block now go to
-> > the root cgroup, as with single-copy metadata: 2000 4 KiB fsyncs from
-> > one cgroup on -m dup were charged 151 MiB before and 16 MiB after.
-> >
-> > In a VM with mkfs.btrfs -d dup and io.max wbps=3D32MiB/s on the writer'=
-s
-> > cgroup, syncing 64 MiB of its dirty data from the root cgroup (128 MiB
-> > on the device) took 2.0 s before and 4.0 s after.
-> >
-> > Fixes: c3a62baf21ad ("btrfs: use chained bios when cloning")
-> > CC: stable@vger.kernel.org
-> > Signed-off-by: Usama Arif <usama.arif@linux.dev>
-> > ---
-> >   fs/btrfs/bio.c | 9 ++++++---
-> >   1 file changed, 6 insertions(+), 3 deletions(-)
-> >
-> > diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
-> > index afff5811c8fc58..9928d203772f68 100644
-> > --- a/fs/btrfs/bio.c
-> > +++ b/fs/btrfs/bio.c
-> > @@ -507,6 +507,7 @@ static void btrfs_submit_mirrored_bio(struct btrfs_=
-io_context *bioc, int dev_nr)
-> >   {
-> >       struct bio *orig_bio =3D bioc->orig_bio, *bio;
-> >       struct btrfs_bio *orig_bbio =3D btrfs_bio(orig_bio);
-> > +     struct btrfs_device *dev =3D bioc->stripes[dev_nr].dev;
-> >
-> >       ASSERT(bio_op(orig_bio) !=3D REQ_OP_READ);
-> >
-> > @@ -515,11 +516,13 @@ static void btrfs_submit_mirrored_bio(struct btrf=
-s_io_context *bioc, int dev_nr)
-> >               bio =3D orig_bio;
-> >               bio->bi_end_io =3D btrfs_orig_write_end_io;
-> >       } else {
-> > -             /* We need to use endio_work to run end_io in task contex=
-t. */
-> > -             bio =3D bio_alloc_clone(NULL, orig_bio, GFP_NOFS, &btrfs_=
-bioset);
-> > +             /* Only a clone with a bdev inherits the blkcg of orig_bi=
-o. */
-> > +             bio =3D bio_alloc_clone(dev->bdev, orig_bio, GFP_NOFS,
-> > +                                   &btrfs_bioset);
-> >               bio_inc_remaining(orig_bio);
-> >               btrfs_bio_init(btrfs_bio(bio), orig_bbio->inode,
-> >                              orig_bbio->file_offset, NULL, NULL);
-> > +             /* We need to use endio_work to run end_io in task contex=
-t. */
->
-> Is this new comment related?
+On Wed Dec 16, 2026 at 6:57 PM CET, Miguel Ojeda wrote:
+> The alternative is a plain `allow`, but I think Danilo wanted to catch
+> new users of this.
 
-The comment was just moved to a better place. It was right above
-bio_alloc_clone(), but it's related to where the patch is placing it.
+Yeah, there should usually be an explicit generically typed relationship wh=
+en
+bus or class code needs.
 
->
-> Otherwise looks good to me.
->
-> Reviewed-by: Qu Wenruo <wqu@suse.com>
->
-> I can remove the unrelated comment during merge.
->
-> Thanks,
-> Qu
->
-> >               bio->bi_end_io =3D btrfs_clone_write_end_io;
-> >       }
-> >
-> > @@ -527,7 +530,7 @@ static void btrfs_submit_mirrored_bio(struct btrfs_=
-io_context *bioc, int dev_nr)
-> >       bio->bi_iter.bi_sector =3D bioc->stripes[dev_nr].physical >> SECT=
-OR_SHIFT;
-> >       bioc->stripes[dev_nr].bioc =3D bioc;
-> >       bioc->size =3D bio->bi_iter.bi_size;
-> > -     btrfs_submit_dev_bio(bioc->stripes[dev_nr].dev, bio);
-> > +     btrfs_submit_dev_bio(dev, bio);
-> >   }
-> >
-> >   static void btrfs_submit_bio(struct bio *bio, struct btrfs_io_context=
- *bioc,
->
->
+For instance, as currently implemented, PWM should use AsBusDevice. But
+eventually PWM should be converted to accept lifetime annotated device reso=
+urce
+types.
+
+With this - and when a class exposes its device type separately from its
+registration type (like FWCTL) - we only need to compare the device passed =
+into
+the registration as a lifetime token with the parent of the registered clas=
+s.
+
+So for FWCTL (and other classes) I think we should introduce
+
+	fn is_child_of(&self, parent: &Device) -> bool
+
+instead.
+
+I think PWM can be whitelisted for now, but the subsystem should be convert=
+ed as
+mentioned above.
