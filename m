@@ -1,65 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.82
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414824;
-	b=VcJ67Q7v/lMlTy4j3XklBOHCC9q4KOWLSEkGauaO0lMrtL26YiWPL2VxR1+JZjb94XH3
-	 gZnl+Aor2NlQfTo1duEnOnKUAzGcnX1NxjyBBkkZuoNNf8MTlBX/AIVLVnjnNXywH7l4S
-	 8iOUhIFvgn/eIlGKgr3nPeqt5aOKKDI7NzgNQAznQ/SrLzZffybzBlH4xS2U2opFtZ1bY
-	 WttuCtyl/TWO2cgSrPVHFPkEgN2ID8vjCGd3jfC3Xq71YkE7viiwi2TapGGssmoXH65b9
-	 Ae9PYJbbQlpPWMNXsNzigIlulsIZCeYVmOKIPckVgI1Wjg1pTsgWDL8z74RA5YMgZJA==
+	t=1797415003;
+	b=qnHIrT03CqcU4PZjMV5FcXDyzU//edRMJnQnjOCgMwVHxXIDyp3GyMXD4BrPGEjzfr5k
+	 euYMhLnfXyeUKKMdkaj4DjjbSR8/oSLbrE74ldxuUN8LEimdHGVkTI4lSOOW4mAcvcWL6
+	 nhGp1KUB2LR1DTiojcM3dE54kA3R98C9Sx9L38CPSpszZzjz6e0fdkoQ3pQwwggjziL6c
+	 W/aWL9bVjE8RAFqm0qFUkJqkugKmTJo+5G38meil6g6YrOXFbTVjBW6Hbf5SCPfGKxcap
+	 +i3dBknUbtah6qVRW1wCpBU6XXjtmKBsAY3Kap4OBqGexrjPzvZ3IftexcH6VdyvdhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414824;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=LXkGJQM20O8z3w6xPs6LGgWvpu30dVxNmD5Yx4uyR0Q=;
-	b=R9UsXnAVz8CRZ8uYiD7qGXnqtbpq0bQaPtVQHAvfcNfFI6T6CC28WThfsWqNdlgW9AHd
-	 E1+6JvNvB65bEiwhtS3m5sqcmITNiOSB47aCrC9qwab2bLe4k+CmrbbT6x5Lm0H6BvXMI
-	 Ah2MGyoqsRAwaKJaeOmztf7CRJKf5oqcOQ7TXJ288wWXjh5B3cnort2lk1eCviRwq5iB5
-	 W0ov5Umva684vu5tdhA0K5vW3Broj9kzlODDYmB2cyWmp5r4ce+eMzpbBAif6ON8fwCv8
-	 3xWrjBWV8hQiC98XbkVGUWtRE0wtZB/M9MGYuB7wCFx9VsKAeaoiGb/GsVCJ0bYgv5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415003;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:From:In-Reply-To:Date:Cc:Message-Id:References:
+	 To:X-Mailer;
+	bh=eqzSf/nXBY15okTqDJGug5FQI7ToXVyRO4i85Xc4QjM=;
+	b=rXEXaLHrtoD6FCg5Wj3Mh0daM8uOK5k5AUyI4gHCfXInn7sOMDycfXY523U7fK2joc1z
+	 H6RgpuHm86ymb1r/W1i9gD7sRIpy3VTPYlWsYm596i9AMShjRk7xQQbf+XjDit3fgUUGZ
+	 IPNjxNhu24Ut4zrx0iO7CmMHLjm3C8hm+5uqlK8OjVSaID9SndWrV8vrnYfnUbeu93GhV
+	 Ae58aK96jzOOBvc+C2TP/XD8/Z1xn/qM+IaleVPuSZg8lXzqt1g095ny0bbJBw+GivzzH
+	 wzkalDyD1uHmIYpdaZF2KSAQCgXZWCq/q1a+J3DcdNr8xXYgRRdU32k0OoKUDr1Waaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=W2jw77dh;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QzSvzdxQ;
+	arc=none smtp.remote-ip=91.218.175.82
+Received: from mta0.migadu.com (out-82.mta0.migadu.com [91.218.175.82])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B300606A31F
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:53:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B300606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5498606A327
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:56:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5498606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=W2jw77dh
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
-	Subject:Cc:To:From:Date:From:Reply-To;
-	bh=LXkGJQM20O8z3w6xPs6LGgWvpu30dVxNmD5Yx4uyR0Q=; t=1797414822; x=2112774822; 
-	b=W2jw77dhbrWFtr+H9a/I/oiPCar3Z55/gGHafsTrL7SOh8sn5oVx0fHEnLRA6vp42lbHfBf+XVS
-	7X+wZa2jgHWisf590qr3ns0mFEzDHjTfuQxRlD9HCi5vEiyug2iuywLW5/vupDiaYb4oe6a0GZlsN
-	O7cjPrEz2fan2VSxkoPBFa/kE9c6YeQoF0zf5Vo4MlFvVRTvYMYCqf5zY0G5hj8EYePXCpCzP6ONI
-	ReyNAFMPlepilxYRCra0/NuzhBx1+op4uzQoBT1QLZ4wwLP7h6IPFz8YD9b46eoqzWZi+J37A2dM+
-	4zDw+P6dER87BND7fZI6UGtVabyW8Jm0ebdw==;
-Received: from 179-125-72-1-dinamico.pombonet.net.br ([179.125.72.1] helo=quatroqueijos.cascardo.eti.br)
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <cascardo@igalia.com>)
-	id 1xdlhV-00000006llD-1kzS;
-	Wed, 16 Dec 2026 10:53:34 +0100
-Date: Wed, 16 Dec 2026 06:53:27 -0300
-From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-To: Sasha Levin <sashal@kernel.org>, g@quatroqueijos.cascardo.eti.br
-Cc: stable@vger.kernel.org, Zihao Mu <zmu@amd.com>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Alex Deucher <alexander.deucher@amd.com>
-Subject: Re: [PATCH 7.3.y 2/2] drm/amdgpu: pass job id as part of
- amdgpu_vm_update_params
-Message-ID: <ayJflwtpqylZ4HX2@quatroqueijos.cascardo.eti.br>
-References: <2026121550-frequency-chug-7199@gregkh>
- <20261215233833.221042-1-sashal@kernel.org>
- <20261215233833.221042-2-sashal@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QzSvzdxQ
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Ldwqjgg2eg4DF7M2mmOFJVWJx1L/dRrTx4IBVC+ecs8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797414999; v=1; x=1798019799;
+ b=QzSvzdxQUoqPSrRfLsQnUxf9HKO0qDIGv33NUoaJa4SKRIVdrwEqR2tBoyNbKLcyRzMkU6sa
+ sJY/JLrh3p8bs0Vm58GX8MHaoW8Ln/MZepjw9eeLGC5QE9PrsLX95u/T9q5DccJD2En+Tl1tCpc
+ 9x3026Oa9VoDvOJ8I1gMZ2Bk=
+X-Envelope-To: stable@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 341c96a315608f81;
+	Wed, 16 Dec 2026 09:56:39 +0000
+X-Mizu-Trace-ID: 341c96a315608f81
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,207 +57,100 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215233833.221042-2-sashal@kernel.org>
+Mime-Version: 1.0 (1.0)
+Subject: Re: [PATCH] mm/hugetlb: keep max_huge_pages when dissolving surplus folios
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <20261216083436.3532978-2-love_goo@163.com>
+Date: Wed, 16 Dec 2026 17:56:04 +0800
+Cc: mawupeng1@huawei.com, sunnanyong@huawei.com, wangkefeng.wang@huawei.com,
+ Longlong Xia <xialonglong@kylinos.cn>,
+ David Hildenbrand <david@kernel.org>, Jinjiang Tu <tujinjiang@huawei.com>,
+ Oscar Salvador <osalvador@suse.de>, stable@vger.kernel.org,
+ Andrew Morton <akpm@linux-foundation.org>
+Message-Id: <71614A1B-6D3D-484A-BE34-EBE4800B63E5@linux.dev>
+References: <20261216083436.3532978-2-love_goo@163.com>
+To: john <love_goo@163.com>
+X-Mailer: iPhone Mail (24C69)
 
-On Tue, Dec 15, 2026 at 09:56:40PM -0500, Sasha Levin wrote:
-> From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-> 
-> [ Upstream commit 1dbcc74d522dbd1aaf1b57dbf3b8d95cd4f96e77 ]
-> 
-> Keep the original identifier in the update context so replacement jobs
-> and phases restarted around allocation use the same tracing identity.
-> 
-> Initialize the ID for range, PDE and table-clear contexts. Use it in
-> SDMA's initial and rollover allocations, and remove prepare's separate
-> job-ID argument from both backends and the callback type.
-> 
-> v2:
-> Setting params.k_job_id is group with setting other params fields.
-> 
-> [zmu: Complete the SDMA prepare/alloc_job/rollover changes omitted from
-> the inline proposal, and adapt to the current context layout.]
-> Link: https://lore.kernel.org/amd-gfx/avRl4ajLaCSa8AeG@quatroqueijos.cascardo.eti.br/
-> Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
-> Signed-off-by: Zihao Mu <zmu@amd.com>
-> Reviewed-by: Christian König <christian.koenig@amd.com>
-> Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
-> (cherry picked from commit a345ca0a8ab5f962e5758d82e0ea28616d1da724)
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-Hi, Sasha.
 
-This commit was originally prepared as a part of a series that fixes a bug
-that would be important to get fixed in stable trees. However, the complete
-series has not been merged yet, and only this prep commit.
+> On Dec 16, 2026, at 16:35, john <love_goo@163.com> wrote:
+>=20
+> =EF=BB=BFFrom: Longlong Xia <xialonglong@kylinos.cn>
+>=20
+> mainline inclusion
+> from mainline-v7.3-rc2
+> commit 267bede12d3b108ca29997ce280e927a570ec97f
+> category: bugfix
+> bugzilla: https://atomgit.com/src-openeuler/kernel/issues/TBD
+>=20
+> Reference: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.=
+git/commit/?id=3D267bede12d3b108ca29997ce280e927a570ec97f
 
-So, though this patch by itself is not important for stable (sorry about
-the Cc to stable there), it might be a prereq in the future.
+I don=E2=80=99t know what you are doing here?
 
-You can drop it from stable queue for now.
+>=20
+> --------------------------------
+>=20
+> dissolve_free_hugetlb_folio() can remove a free folio as surplus when its
+> node has surplus pages.  In that case remove_hugetlb_folio() decrements
+> both nr_huge_pages and surplus_huge_pages, leaving the persistent pool
+> size unchanged.
+>=20
+> Updating max_huge_pages as if a persistent folio had been removed can
+> therefore corrupt the persistent pool target and underflow it when
+> max_huge_pages is zero.  Keep max_huge_pages unchanged for surplus folios,=
 
-Thanks.
-Cascardo.
-
+> including the vmemmap restoration rollback path.
+>=20
+> Link: https://lore.kernel.org/20260814083027.1419487-1-xialonglong2025@163=
+.com
+> Fixes: cb402bbdabca ("mm/hugetlb: fix surplus pages in dissolve_free_huge_=
+page()")
+> Assisted-by: Codex:gpt-5.6-sol
+> Signed-off-by: Longlong Xia <xialonglong@kylinos.cn>
+> Reviewed-by: Muchun Song <muchun.song@linux.dev>
+> Cc: David Hildenbrand <david@kernel.org>
+> Cc: Jinjiang Tu <tujinjiang@huawei.com>
+> Cc: Longlong Xia <xialonglong@kylinos.cn>
+> Cc: Oscar Salvador <osalvador@suse.de>
+> Cc: <stable@vger.kernel.org>
+> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+>=20
+> Conflicts:
+>    mm/hugetlb.c
+> [ OLK-6.6 still has dissolve_free_huge_page(struct page *page)
+>  instead of mainline dissolve_free_hugetlb_folio(struct folio *folio);
+>  the same adjust_surplus guards are applied to the 6.6 function. ]
+> Signed-off-by: Wupeng Ma <mawupeng1@huawei.com>
 > ---
->  drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c          |  8 ++++----
->  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c      |  4 +---
->  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h |  7 ++++++-
->  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c       |  4 ++--
->  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c     | 12 +++++-------
->  5 files changed, 18 insertions(+), 17 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> index c9beafa8e7686..f3afd1702cfbb 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
-> @@ -1029,9 +1029,9 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *adev,
->  	params.adev = adev;
->  	params.vm = vm;
->  	params.immediate = immediate;
-> +	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES;
->  
-> -	r = vm->update_funcs->prepare(&params, NULL,
-> -				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES);
-> +	r = vm->update_funcs->prepare(&params, NULL);
->  	if (r)
->  		goto error;
->  
-> @@ -1181,6 +1181,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
->  	params.unlocked = unlocked;
->  	params.needs_flush = flush_tlb;
->  	params.override_pte = allow_override && adev->gmc.override_pte;
-> +	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_UPDATE_RANGE;
->  	INIT_LIST_HEAD(&params.tlb_flush_waitlist);
->  
->  	amdgpu_vm_eviction_lock(vm);
-> @@ -1197,8 +1198,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
->  		dma_fence_put(tmp);
->  	}
->  
-> -	r = vm->update_funcs->prepare(&params, sync,
-> -				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_RANGE);
-> +	r = vm->update_funcs->prepare(&params, sync);
->  	if (r)
->  		goto error_free;
->  
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-> index d03b9bbe20c7c..dd62fef0ca164 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
-> @@ -43,14 +43,12 @@ static int amdgpu_vm_cpu_map_table(struct amdgpu_bo_vm *table)
->   *
->   * @p: see amdgpu_vm_update_params definition
->   * @sync: sync obj with fences to wait on
-> - * @k_job_id: the id for tracing/debug purposes
->   *
->   * Returns:
->   * Negativ errno, 0 for success.
->   */
->  static int amdgpu_vm_cpu_prepare(struct amdgpu_vm_update_params *p,
-> -				 struct amdgpu_sync *sync,
-> -				 u64 k_job_id)
-> +				 struct amdgpu_sync *sync)
->  {
->  	if (!sync)
->  		return 0;
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-> index 447195cc45932..e92a865ed1f0e 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
-> @@ -77,6 +77,11 @@ struct amdgpu_vm_update_params {
->  	 */
->  	struct amdgpu_job *job;
->  
-> +	/**
-> +	 * @k_job_id: original job identifier for every submission in this context
-> +	 */
-> +	u64 k_job_id;
-> +
->  	/**
->  	 * @num_dw_left: number of dw left for the IB
->  	 */
-> @@ -102,7 +107,7 @@ struct amdgpu_vm_update_params {
->  struct amdgpu_vm_update_funcs {
->  	int (*map_table)(struct amdgpu_bo_vm *bo);
->  	int (*prepare)(struct amdgpu_vm_update_params *p,
-> -		       struct amdgpu_sync *sync, u64 k_job_id);
-> +		       struct amdgpu_sync *sync);
->  	int (*update)(struct amdgpu_vm_update_params *p,
->  		      struct amdgpu_bo_vm *bo, uint64_t pe, uint64_t addr,
->  		      unsigned count, uint32_t incr, uint64_t flags);
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-> index 974e3f5809198..e47b41c49ff70 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
-> @@ -398,9 +398,9 @@ int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *vm,
->  	params.adev = adev;
->  	params.vm = vm;
->  	params.immediate = immediate;
-> +	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_PT_CLEAR;
->  
-> -	r = vm->update_funcs->prepare(&params, NULL,
-> -				      AMDGPU_KERNEL_JOB_ID_VM_PT_CLEAR);
-> +	r = vm->update_funcs->prepare(&params, NULL);
->  	if (r)
->  		goto exit;
->  
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-> index d3a5e8487419e..398e7a1157ade 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
-> @@ -41,7 +41,7 @@ static int amdgpu_vm_sdma_map_table(struct amdgpu_bo_vm *table)
->  
->  /* Allocate a new job for @count PTE updates */
->  static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
-> -				    unsigned int count, u64 k_job_id)
-> +				    unsigned int count)
->  {
->  	enum amdgpu_ib_pool_type pool = p->immediate ? AMDGPU_IB_POOL_IMMEDIATE
->  		: AMDGPU_IB_POOL_DELAYED;
-> @@ -57,7 +57,7 @@ static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
->  	ndw = min(ndw, AMDGPU_VM_SDMA_MAX_NUM_DW);
->  
->  	r = amdgpu_job_alloc_with_ib(p->adev, entity, AMDGPU_FENCE_OWNER_VM,
-> -				     ndw * 4, pool, k_job_id, &p->job);
-> +				     ndw * 4, pool, p->k_job_id, &p->job);
->  	if (r)
->  		return r;
->  
-> @@ -70,17 +70,16 @@ static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
->   *
->   * @p: see amdgpu_vm_update_params definition
->   * @sync: amdgpu_sync object with fences to wait for
-> - * @k_job_id: identifier of the job, for tracing purpose
->   *
->   * Returns:
->   * Negativ errno, 0 for success.
->   */
->  static int amdgpu_vm_sdma_prepare(struct amdgpu_vm_update_params *p,
-> -				  struct amdgpu_sync *sync, u64 k_job_id)
-> +				  struct amdgpu_sync *sync)
->  {
->  	int r;
->  
-> -	r = amdgpu_vm_sdma_alloc_job(p, 0, k_job_id);
-> +	r = amdgpu_vm_sdma_alloc_job(p, 0);
->  	if (r)
->  		return r;
->  
-> @@ -250,8 +249,7 @@ static int amdgpu_vm_sdma_update(struct amdgpu_vm_update_params *p,
->  			if (r)
->  				return r;
->  
-> -			r = amdgpu_vm_sdma_alloc_job(p, count,
-> -						     AMDGPU_KERNEL_JOB_ID_VM_UPDATE);
-> +			r = amdgpu_vm_sdma_alloc_job(p, count);
->  			if (r)
->  				return r;
->  
-> -- 
+> mm/hugetlb.c | 6 ++++--
+> 1 file changed, 4 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+> index 16e828e1c792..5e98980d7fb9 100644
+> --- a/mm/hugetlb.c
+> +++ b/mm/hugetlb.c
+> @@ -2448,7 +2448,8 @@ int dissolve_free_huge_page(struct page *page)
+>        if (h->surplus_huge_pages_node[folio_nid(folio)])
+>            adjust_surplus =3D true;
+>        remove_hugetlb_folio(h, folio, adjust_surplus);
+> -        h->max_huge_pages--;
+> +        if (!adjust_surplus)
+> +            h->max_huge_pages--;
+>        spin_unlock_irq(&hugetlb_lock);
+>=20
+>        /*
+> @@ -2468,7 +2469,8 @@ int dissolve_free_huge_page(struct page *page)
+>            if (rc) {
+>                spin_lock_irq(&hugetlb_lock);
+>                add_hugetlb_folio(h, folio, adjust_surplus);
+> -                h->max_huge_pages++;
+> +                if (!adjust_surplus)
+> +                    h->max_huge_pages++;
+>                goto out;
+>            }
+>        } else
+> --
 > 2.53.0
-> 
+>=20
