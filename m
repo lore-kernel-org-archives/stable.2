@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379572;
-	b=zw4UHR+KOFl5A5Hg3qb9Cjuyf7fRZ7jrnzZIlGFqhREgZgGaNiJvUSdFqGvmsf0Hwez4
-	 prnXas6jM9PXC7Ka+4BI04ATS4wQA59WGipzmXZJOhhlRN6J8sviA3RpxYAQd8xx3cwIk
-	 abLMVkJN0xTDwCKGZh/MzmTYOOhRXezuZBDyzH5aKCrme1MBX8x/YFIq+kr++gq8A/lH7
-	 CIc4oi9LsNLFlZs3FxL2euDfMWKs68t/swmxhbiVnvh4y3XLQQCiFwY/Zp49IxqIGL1q5
-	 9e/AsWlLRgpc5udC0kDhScZuZBDlBKQQ8gLYFwE0rq6Oc8Nbx0xRTSutn5+i6AbxIGg==
+	t=1797379638;
+	b=4sIOh5uj19ZSzsYh9X2UAMFMHRmOlAtOHXErwomb6IfMgRqwWQWSLA+RTSMMJXE2w/sT
+	 0bVQdleM2GwE96Jp5sTLA05QuCy8dydIpnXBsWtvmungJy5CncSb2mGrQ73kVfJsGiVyQ
+	 +/k2+YOOAfHL/bO9HLW6sGd3k9T0LiqwF27vr0xrS4Iea/GtQTHQz69/lPapH6/GoHleR
+	 GqTzx4re6MLGo8TX7EAA09xAV2U7+F9Ns7wN/NY5XRwxaBBBYNq0yPhbb+hUeD5V2Nr8b
+	 8zt7SRPzVjBPK+mbSAP+6Sl27Zp38bKnSLhV31O8Yqh44l/ewpEnmFWy89clpCbmNQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379572;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379638;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6JCzkfXs2vB+wL3QMuDa502R1R3A+6ep7kxnGN1NfN8=;
-	b=o+Kql5oQns9k60mC4g0Q3AnWx0NXSvaBTT+PMfuYN9YZvwgO+TWuqK0ILBQG63Sh5Cqq
-	 oSKl0N4SyyYayradYRERgCI3vK/p/vZ5pB+D/i6FxQPhMpB/gqWrgo+1wdCJBJNN+O2jI
-	 6Mwg59cbqgXVFA7d8yIwzG4QJk+EZ5eyUs51vE2TzgIDAxUGWUEAiXd2BjSL37fEyUGKK
-	 +dykO8u1GPhAQGwTN8taaXH9lREEHt0zptkfwA6Diwxx9pcMMSv4q+aAte7G2rHcHIchb
-	 SFL5JWJ2oCGL3FDtMhMfd6DH7eBoNLLW+VKOevgSaFutLGi3MqtDxpRcRgrjwesC79Q==
+	bh=Nqk8K8R5QGjkoPdkIPgVrvsuW0ShE/0ZAQTl7UUhMHw=;
+	b=3SUmpRi65AWMDeP3FEYBEKO23PFGvlP4FbBrMb4V6Vgd6Q/VLI0jcyFTHSg5TiLeuMTB
+	 P0k2LBVBD+SN0lOLyoGwIdHIblyIEkqyi1O6sKQpDiUMioMC9Z3cFBjAedXjM+Hh9jAga
+	 fxbNffLRRXpSfFXW4lzis6uewIO4r8ozwct7GT72YTwYlZaZYgSLkkazzdzNlrxPNCwZ3
+	 MQjgqXXM0Tot5Oqgzgl5JJV0SDjXYokURy6TJkAbYSQqKMj4v9T2NshvyQd5T8UhUvkE6
+	 4FoXEJ9Y/u+/mmgblSnvt6HCmwcMkQwZ4KtVsVw/dYm8EHGW/UwehBv7s0UKrbjHLPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk63XJS5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1F6fRFa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29951606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:06:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B78606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:07:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bk63XJS5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CFB61F01565;
-	Wed, 16 Dec 2026 00:06:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1F6fRFa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 771141F00936;
+	Wed, 16 Dec 2026 00:07:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797379571;
-	bh=6JCzkfXs2vB+wL3QMuDa502R1R3A+6ep7kxnGN1NfN8=;
+	s=k20260515; t=1797379638;
+	bh=Nqk8K8R5QGjkoPdkIPgVrvsuW0ShE/0ZAQTl7UUhMHw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bk63XJS5MeYRgoScRgJYg3nq2+Vb0Rqn4oKwnkHL8YxN0RS5YrIpnZvZdR0BBx86f
-	 REnXwF0PuZcqdWjszn6egRyvHZVhYTYoQXK8VAJOTbtQRcLiDW0KncEdi0hjgMOPz5
-	 cfgmdJkEXTTqPjsUwAHat9aLfbkxnFQ9lpbJQ9sGBIQA7uzrFOQIKhzPpt2RPfn65w
-	 XIQfg7+RNpqVlSnbwH+H7cCAjc3Av3lovd/GqNzkSOo3h6YoKylGb2nkuB/ue3XIpj
-	 Qr5ao4kw7nqmGVTT2HRGpZWdi9wpBVLUQjAzlQxEup8txIdHCuWVsaT8IhpG5N1yLJ
-	 T+hkrjQqcXCUg==
+	b=n1F6fRFau0uhnZvllJPdS64qz+wrBxT7tZxw1bWkpQAbMaBQtnsKmABQhu/exQ/O2
+	 vQivyIVbTwYzpvMQ5vDQSgqyEZ49HimSPOo3jZ0IhmoJsbYGNMGwFnF/187sNdQ9LE
+	 dLlpUQL8VwL6FkW/F5MLHn2UH3dYDJypIbueLBsu54/7jcV0II8vA7hkSf8tdAzE02
+	 Bu5paF9jcF5V8IDaor7ACOekfhfZsPpKmY5J5Q3eWQjp1YZsLrjOldDzdeLc7u+han
+	 1pNrF/cskJojX2osli3GelpF9cH7gcYla+kjxMGEIBjxgNGNsajDbbB6Dl+mjmrShq
+	 Nhj8dsZwc8EHA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Krzysztof Karas <krzysztof.karas@intel.com>,
-	Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>,
-	Sebastian Brzezinka <sebastian.brzezinka@intel.com>,
-	Andi Shyti <andi.shyti@linux.intel.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+Cc: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
+	Connor Abbott <cwabbott0@gmail.com>,
+	Rob Clark <robin.clark@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/2] drm/i915/gem: Count mapped pages in a folio
-Date: Tue, 15 Dec 2026 19:06:09 -0500
-Message-ID: <20261216000553.537094-2-sashal@kernel.org>
+Subject: [PATCH 6.18.y] drm/msm/a6xx: Reset preemption records across suspend
+Date: Tue, 15 Dec 2026 19:07:16 -0500
+Message-ID: <20261216000623.537251-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216000553.537094-1-sashal@kernel.org>
-References: <2026121516-haphazard-playmate-4849@gregkh>
- <20261216000553.537094-1-sashal@kernel.org>
+In-Reply-To: <2026121547-plow-rosy-3ade@gregkh>
+References: <2026121547-plow-rosy-3ade@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,193 +62,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Krzysztof Karas <krzysztof.karas@intel.com>
+From: Akhil P Oommen <akhilpo@oss.qualcomm.com>
 
-[ Upstream commit 30a4416d49b0e0f37e92e05dad150d3b5d079f32 ]
+[ Upstream commit 034b2e10481fa8900668eacea00bdb2efe2bc125 ]
 
-Before addition of commit 029ae067431a
-("drm/i915: Fix potential overflow of shmem scatterlist length")
-and after folios were introduced complete folios were always
-allocated, possibly overloading the scatterlist capacity which
-was never truly limited to PAGE_SIZE when requested via
-max_segment. The above commit addressed scatterlist overloading,
-but unintentionally disabled PAGE_SIZE as a valid max_segment
-value and failed to take care of remaining pages from folios
-above max_segment boundary.
-This created a state, where multitude of scatterlists were used
-for the same folio, but never counting enough of its pages to
-jump to the next folio.
+The preemption records are initialised only once at probe time. On every
+resume, a6xx_preempt_hw_init() and a8xx_preempt_hw_init() refresh only a
+subset of the fields (rptr, wptr, rptr_addr, info, data, rbase). Whatever
+else the CP wrote into the record before the GPU was power-collapsed
+is left in place and gets consumed again by the CP on the next preemption,
+now carrying stale context state.
 
-Furthermore, current do-while loop goes over the same folio
-multiple times, increasing the refcount each time, and breaks
-get/put symmetry: many shmem_read_folio_gfp() gets and only one
-put in i915_gem_object_put_pages_shmem() per folio.
+To fix this, zero the whole preemption record on suspend and fully
+initialise every field in the hw_init path.
 
-Track how many pages have already been counted in a folio and
-use that number as an offset on consecutive allocations from the
-same folio to ensure it is fully covered before reading next
-folio.
-
-Fixes: 029ae067431a ("drm/i915: Fix potential overflow of shmem scatterlist length")
+Fixes: e7ae83da4a28 ("drm/msm/a6xx: Implement preemption for a7xx targets")
 Cc: stable@vger.kernel.org
-Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/15816
-Signed-off-by: Krzysztof Karas <krzysztof.karas@intel.com>
-Reviewed-by: Janusz Krzysztofik <janusz.krzysztofik@linux.intel.com>
-Reviewed-by: Sebastian Brzezinka <sebastian.brzezinka@intel.com>
-Reviewed-by: Andi Shyti <andi.shyti@linux.intel.com>
-Signed-off-by: Andi Shyti <andi.shyti@linux.intel.com>
-Link: https://patch.msgid.link/20261109113758.1491891-3-krzysztof.karas@intel.com
-(cherry picked from commit 6cf5245f39e72ec5ef7c494c448b66fb7fcf9ec1)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
+Tested-by: Connor Abbott <cwabbott0@gmail.com>
+Patchwork: https://patchwork.freedesktop.org/patch/762801/
+Message-ID: <20261024-assorted-fixes-oct-v1-6-2977f974ddb7@oss.qualcomm.com>
+Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+[ sashal: Inlined the upstream reset loop in both existing suspend callbacks. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/i915/gem/i915_gem_shmem.c | 101 +++++++++++++---------
- 1 file changed, 59 insertions(+), 42 deletions(-)
+ drivers/gpu/drm/msm/adreno/a6xx_gpu.c     |  8 ++++++++
+ drivers/gpu/drm/msm/adreno/a6xx_preempt.c | 24 ++++++++---------------
+ 2 files changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/drivers/gpu/drm/i915/gem/i915_gem_shmem.c b/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-index 530bd0c248474..61b084b8ac876 100644
---- a/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-+++ b/drivers/gpu/drm/i915/gem/i915_gem_shmem.c
-@@ -69,6 +69,7 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
- 	unsigned long i;
- 	struct scatterlist *sg;
- 	unsigned long next_pfn = 0;	/* suppress gcc warning */
-+	struct folio *folio = NULL;
- 	gfp_t noreclaim;
- 	int ret;
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+index 94543360c982a..aa0e573ee35ca 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_gpu.c
+@@ -2305,6 +2305,10 @@ static int a6xx_gmu_pm_suspend(struct msm_gpu *gpu)
+ 		for (i = 0; i < gpu->nr_rings; i++)
+ 			a6xx_gpu->shadow[i] = 0;
  
-@@ -99,7 +100,7 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
- 	sg = st->sgl;
- 	st->nents = 0;
- 	for (i = 0; i < page_count; i++) {
--		struct folio *folio;
-+		unsigned long folio_page_index;
- 		unsigned long nr_pages;
- 		const unsigned int shrink[] = {
- 			I915_SHRINK_BOUND | I915_SHRINK_UNBOUND,
-@@ -107,51 +108,61 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
- 		}, *s = shrink;
- 		gfp_t gfp = noreclaim;
++	if (gpu->nr_rings > 1)
++		for (i = 0; i < gpu->nr_rings; i++)
++			memset(a6xx_gpu->preempt[i], 0, a6xx_gpu->preempt_bo[i]->size);
++
+ 	gpu->suspend_count++;
  
--		do {
--			cond_resched();
--			folio = shmem_read_folio_gfp(mapping, i, gfp);
--			if (!IS_ERR(folio))
--				break;
+ 	return 0;
+@@ -2344,6 +2348,10 @@ static int a6xx_pm_suspend(struct msm_gpu *gpu)
+ 		for (i = 0; i < gpu->nr_rings; i++)
+ 			a6xx_gpu->shadow[i] = 0;
+ 
++	if (gpu->nr_rings > 1)
++		for (i = 0; i < gpu->nr_rings; i++)
++			memset(a6xx_gpu->preempt[i], 0, a6xx_gpu->preempt_bo[i]->size);
++
+ 	gpu->suspend_count++;
+ 
+ 	return 0;
+diff --git a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c b/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
+index 747a22afad9f6..18e6680b04510 100644
+--- a/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
++++ b/drivers/gpu/drm/msm/adreno/a6xx_preempt.c
+@@ -215,12 +215,17 @@ void a6xx_preempt_hw_init(struct msm_gpu *gpu)
+ 	for (i = 0; i < gpu->nr_rings; i++) {
+ 		struct a6xx_preempt_record *record_ptr = a6xx_gpu->preempt[i];
+ 
+-		record_ptr->wptr = 0;
+-		record_ptr->rptr = 0;
+-		record_ptr->rptr_addr = shadowptr(a6xx_gpu, gpu->rb[i]);
++		record_ptr->magic = A6XX_PREEMPT_RECORD_MAGIC;
+ 		record_ptr->info = 0;
++		record_ptr->errno = 0;
+ 		record_ptr->data = 0;
++		record_ptr->cntl = MSM_GPU_RB_CNTL_DEFAULT;
++		record_ptr->rptr = 0;
++		record_ptr->wptr = 0;
++		record_ptr->rptr_addr = shadowptr(a6xx_gpu, gpu->rb[i]);
+ 		record_ptr->rbase = gpu->rb[i]->iova;
++		record_ptr->counter = 0;
++		record_ptr->bv_rptr_addr = rbmemptr(gpu->rb[i], bv_rptr);
+ 	}
+ 
+ 	/* Write a 0 to signal that we aren't switching pagetables */
+@@ -377,8 +382,6 @@ static int preempt_init_ring(struct a6xx_gpu *a6xx_gpu,
+ 	a6xx_gpu->preempt_iova[ring->id] = iova;
+ 	a6xx_gpu->preempt[ring->id] = ptr;
+ 
+-	struct a6xx_preempt_record *record_ptr = ptr;
 -
--			if (!*s) {
--				ret = PTR_ERR(folio);
--				goto err_sg;
--			}
-+		if (!i || (next_pfn >= folio_pfn(folio) + folio_nr_pages(folio))) {
-+			/* Grab the next folio if we exhausted the current one. */
-+			do {
-+				cond_resched();
-+				folio = shmem_read_folio_gfp(mapping, i, gfp);
-+				folio_page_index = 0;
-+				if (!IS_ERR(folio))
-+					break;
+ 	ptr = msm_gem_kernel_new(gpu->dev,
+ 		PREEMPT_SMMU_INFO_SIZE,
+ 		MSM_BO_WC | MSM_BO_MAP_PRIV | MSM_BO_GPU_READONLY,
+@@ -404,17 +407,6 @@ static int preempt_init_ring(struct a6xx_gpu *a6xx_gpu,
+ 	smmu_info_ptr->asid = 0xdecafbad;
+ 	smmu_info_ptr->context_idr = 0;
  
--			i915_gem_shrink(NULL, i915, 2 * page_count, NULL, *s++);
-+				if (!*s) {
-+					ret = PTR_ERR(folio);
-+					goto err_sg;
-+				}
+-	/* Set up the defaults on the preemption record */
+-	record_ptr->magic = A6XX_PREEMPT_RECORD_MAGIC;
+-	record_ptr->info = 0;
+-	record_ptr->data = 0;
+-	record_ptr->rptr = 0;
+-	record_ptr->wptr = 0;
+-	record_ptr->cntl = MSM_GPU_RB_CNTL_DEFAULT;
+-	record_ptr->rbase = ring->iova;
+-	record_ptr->counter = 0;
+-	record_ptr->bv_rptr_addr = rbmemptr(ring, bv_rptr);
+-
+ 	return 0;
+ }
  
--			/*
--			 * We've tried hard to allocate the memory by reaping
--			 * our own buffer, now let the real VM do its job and
--			 * go down in flames if truly OOM.
--			 *
--			 * However, since graphics tend to be disposable,
--			 * defer the oom here by reporting the ENOMEM back
--			 * to userspace.
--			 */
--			if (!*s) {
--				/* reclaim and warn, but no oom */
--				gfp = mapping_gfp_mask(mapping);
-+				i915_gem_shrink(NULL, i915, 2 * page_count, NULL, *s++);
- 
- 				/*
--				 * Our bo are always dirty and so we require
--				 * kswapd to reclaim our pages (direct reclaim
--				 * does not effectively begin pageout of our
--				 * buffers on its own). However, direct reclaim
--				 * only waits for kswapd when under allocation
--				 * congestion. So as a result __GFP_RECLAIM is
--				 * unreliable and fails to actually reclaim our
--				 * dirty pages -- unless you try over and over
--				 * again with !__GFP_NORETRY. However, we still
--				 * want to fail this allocation rather than
--				 * trigger the out-of-memory killer and for
--				 * this we want __GFP_RETRY_MAYFAIL.
-+				 * We've tried hard to allocate the memory by reaping
-+				 * our own buffer, now let the real VM do its job and
-+				 * go down in flames if truly OOM.
-+				 *
-+				 * However, since graphics tend to be disposable,
-+				 * defer the oom here by reporting the ENOMEM back
-+				 * to userspace.
- 				 */
--				gfp |= __GFP_RETRY_MAYFAIL | __GFP_NOWARN;
--			}
--		} while (1);
-+				if (!*s) {
-+					/* reclaim and warn, but no oom */
-+					gfp = mapping_gfp_mask(mapping);
-+
-+					/*
-+					 * Our bo are always dirty and so we require
-+					 * kswapd to reclaim our pages (direct reclaim
-+					 * does not effectively begin pageout of our
-+					 * buffers on its own). However, direct reclaim
-+					 * only waits for kswapd when under allocation
-+					 * congestion. So as a result __GFP_RECLAIM is
-+					 * unreliable and fails to actually reclaim our
-+					 * dirty pages -- unless you try over and over
-+					 * again with !__GFP_NORETRY. However, we still
-+					 * want to fail this allocation rather than
-+					 * trigger the out-of-memory killer and for
-+					 * this we want __GFP_RETRY_MAYFAIL.
-+					 */
-+					gfp |= __GFP_RETRY_MAYFAIL | __GFP_NOWARN;
-+				}
-+			} while (1);
-+		} else {
-+			/*
-+			 * Otherwise, we are still inside the same folio,
-+			 * so just update its page index.
-+			 */
-+			folio_page_index = next_pfn - folio_pfn(folio);
-+		}
- 
--		nr_pages = min3(folio_nr_pages(folio),
-+		nr_pages = min3(folio_nr_pages(folio) - folio_page_index,
- 				page_count - i, max_segment / PAGE_SIZE);
- 
- 		if (!i ||
-@@ -161,13 +172,19 @@ int shmem_sg_alloc_table(struct drm_i915_private *i915, struct sg_table *st,
- 				sg = sg_next(sg);
- 
- 			st->nents++;
--			sg_set_folio(sg, folio, nr_pages * PAGE_SIZE, 0);
-+			sg_set_page(sg, folio_page(folio, folio_page_index),
-+				    nr_pages * PAGE_SIZE, 0);
- 		} else {
- 			nr_pages = min(nr_pages, (max_segment - sg->length) / PAGE_SIZE);
- 
- 			sg->length += nr_pages * PAGE_SIZE;
- 		}
--		next_pfn = folio_pfn(folio) + nr_pages;
-+
-+		/*
-+		 * Store the next PFN, so contiguous physical pages
-+		 * can be merged into the same SG entry.
-+		 */
-+		next_pfn = folio_pfn(folio) + folio_page_index + nr_pages;
- 		i += nr_pages - 1;
- 
- 		/* Check that the i965g/gm workaround works. */
 -- 
 2.53.0
 
