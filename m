@@ -1,50 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393529;
-	b=VE/2vcMSI2Pct2W+JFcOiBJ9JpYyP646uTEiDzyZI7rVr92y4Ggdm14d4goMwmp4lcwz
-	 +bFL8QrtdqHDGD0Y191a3RgFPsv4vxMQwDCecPhKNVvLFBkETvGRUJmGWvHhrrj1gzfhw
-	 ZxadQtWtbCG6hkm3n+h3tcy+Cm2Df992Stui+7SffxQiU5OpSwtp0DPz7Cy4yH3NwjdpB
-	 V3RRcK1NLQVHwOQRwdPUgXzFgaxP8k0n/0+fWGT0FKdyIi+DOrk8Duz6On9hp1TCNpx0q
-	 dETPTugupLDQQKrOK5/RtWo3HcR2obaWeFoVfeipW6QmP9RsSRWFRscH0pjTdgfeWQg==
+	t=1797393610;
+	b=IXg6KiV9WzzLZoQo7wKoaRYX3KXxyo7W8CDqhLLrJstClPELsOQNr3OMdKTqOj2Pa7tx
+	 O90moPwDQHs0PC0XSx1qJI4Ew9aKTL+qLYjude1Dr9UcAS2cph8f5BHz6iSOQa80iEuOg
+	 uhGwg1hEGjZbDh977bnS6XKpV5P4PhgCW1Df1BgxxBrHdfCW/E1OmQsO7zRXw2B+9UKwW
+	 /u/cCQOKXbhjZthXKWlxFrtochgr/sjxtW3NQ1skMTa/yXusKvy+pHXSvXbmNSrATmfVu
+	 +RKgXV4UZa5u/hDuxxpwwok3DSQ3W6sYKBoacU8OXZ0L3X4RsP5sFK26A9DJmTMwDww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393529;
-	h=DMARC-Filter:DKIM-Signature:To:From:Mime-Version:Message-Id:
-	 X-Original-From:X-Lms-Return-Path:Cc:X-Mailer:Content-Type:Subject:
-	 Date:Content-Transfer-Encoding;
-	bh=igSXBuGHzQM3HZp0cUsDC9/YSDKgm3VR8MBs23wUJE4=;
-	b=ngjQhxVB3ODoXSgdYcuVPsfB5Q6Hc2Xd3iWps2Uq4gtirrbFlYBkisK6itUCTjG/tqDN
-	 wzjGyUx0cYfVqeIPWmt4LWRr/MYH397E3PR3dK7pCfgAAZF1j6btCM5dU2v8rziCwMDxs
-	 wgyMfZCmExL8boKaTe8hjQNC0Li//y2DDzy82mFEkgeBqb+mSC9j6yX1yysf1Oqje57pl
-	 wt0lSOIkMR2E+gMt+F7bsVW5gRBUbtcl7N3O3Zn/NIQNzVYITR3Q9uSP7s4C63aE0g6mM
-	 wGENOfx2r7NtqntgHa4lK9spqZ/V+YUVxenaes8LScqhyBcMD13iCSRpg4h2chGXRXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393610;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=6zmg8wHRt0lRfPIXitco810wDf9lC7x2k00odhB5ymk=;
+	b=3mN3pQ9L5PqvT/ZJk9Gneyf4Egf91mTaBwpVpyXOj2szAdoVyCcZWmwtZDHZMBz8Q/Q/
+	 6e1kpBHKDT7Fz60ZbOrvIaXvvpma0GA/o6OXve8PNxI/TJzkvJ+PROK+1nB1QYvKjtTbT
+	 vVcNHqJ9CzOGowCwlBHiEE/2bLZHgwoC6PzRcN2PFSNOR5+PwKJcvUgS/nvr7H2jc4+u9
+	 8gNtxUJKjXmJAIHbRf/wpnPZmRB57GuIDDGQC1Dp9xOIwMhvS81WGkoF55ZmWJfNeXbGu
+	 YnVbfDGZmDMHjkMsw/TR9vPCGGKT4GXWb/woKOq6W28j3IBZU8tQn4Aidg0/jjv6yCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="Oo/vqPeB";
-	arc=none smtp.remote-ip=209.127.230.111
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gH+dQpMa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDD42606A321
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:58:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDD42606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48DF5606A32F;
+	Wed, 16 Dec 2026 04:00:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=Oo/vqPeB
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797393521; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=igSXBuGHzQM3HZp0cUsDC9/YSDKgm3VR8MBs23wUJE4=;
- b=Oo/vqPeBAqipsvgCW/S4PNqMnEOqDOcMOyZG7hFx2/F8m6L0r1JyjfIj2mG8yNrLPlgIdh
- qXtXqCIY2Nv44+cDtwzgGPGEOnNguwQr50VGBCJx+PSEIuMj5rbpnQEoTgjIN4LVm4/7Ut
- erTxRXmF91LFmCNIshXh3/aHc4KKIn6pwFo16O9wtfgFr33W/trDFv6bEYcwX4iOQXt0hv
- BvyWJt+qvVXTYWPbeBgBD/wk9A7Tu/qB94Zp7xUCxzEWjMurCSMHmJQ5CwthMJuvMATPUe
- stoIBUB4SiAyPvmVHTxJkW0luWrP7Hi7PTEOP3fhktxnzPwF2ya4eQg0odkojg==
-To: <mkp@kernel.org>
-From: "Zhao Gongyi" <zhaogongyi@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gH+dQpMa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEA41F00936;
+	Wed, 16 Dec 2026 04:00:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797393609;
+	bh=6zmg8wHRt0lRfPIXitco810wDf9lC7x2k00odhB5ymk=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=gH+dQpMajxXd7DXw4tQLsPyddzAkLXh/Ni52LPz5AZs1Hlw78VjWLsgyhAqxHWnFr
+	 PU3I2QRgDFG3yrlCxnx8/lTt5jfWal4oSGevROJi4EiDR9Hav/lQVnE+wWORB5EZo0
+	 m6L0HSF3wnj5HrJSb0077vJZixsHC7t5BntRoj2w6ztFYbRLrR7lOSItmjyliIkems
+	 6Sa4bvRDKzyTTl4Um3Fbxb+Fh+PvnF6+kZOfTIc4x8Rqyy86I2890KZuG0NqXOCDcw
+	 eSPZ6kxBw0jhJ1dWn0ogddPEEtBdbBqGzux4o/3m98AAnJN4S4su52bppWWDkqG3d4
+	 kQohZ9EfIFHzA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3AE4392ED48;
+	Wed, 16 Dec 2026 04:00:09 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,66 +52,49 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Message-Id: <20261216035824.85032-1-zhaogongyi@bytedance.com>
-X-Original-From: Zhao Gongyi <zhaogongyi@bytedance.com>
-X-Lms-Return-Path: <lba+26b220c70+74fb6d+vger.kernel.org+zhaogongyi@bytedance.com>
-Cc: <James.Bottomley@HansenPartnership.com>, <Kai.Makisara@kolumbus.fi>, 
-	<linux-scsi@vger.kernel.org>, <linux-kernel@vger.kernel.org>, 
-	<stable@vger.kernel.org>, "Zhao Gongyi" <zhaogongyi@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Type: text/plain; charset=UTF-8
-Subject: [PATCH v2] scsi: scsi_debug: Reject FORMAT MEDIUM on non-tape devices
-Date: Wed, 16 Dec 2026 11:58:24 +0800
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v3] tun: reject iterators that are not user backed in
+ NAPI
+ frags mode
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179739360839.846116.13291834463775488334.git-patchwork-notify@kernel.org>
+Date: Wed, 16 Dec 2026 04:00:08 +0000
+References: <20261209164314.12382-1-janislacis06@gmail.com>
+In-Reply-To: <20261209164314.12382-1-janislacis06@gmail.com>
+To: Janis Edvarts Lacis <janislacis06@gmail.com>
+Cc: netdev@vger.kernel.org, willemdebruijn.kernel@gmail.com,
+ jasowangio@gmail.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, maheshb@google.com,
+ peterpenkov96@gmail.com, stable@vger.kernel.org
 
-FORMAT MEDIUM is defined only for tape devices. Its opcode table entry
-has no attached definitions, so scsi_debug_queuecommand() dispatches
-it without checking the device type. On a disk, resp_format_medium()
-can then call partition_tape() with a NULL tape_blocks[0] pointer.
+Hello:
 
-Restore the device type check in resp_format_medium(). Use the device
-type of the command's target and return INVALID COMMAND OPERATION
-CODE for non-tape devices.
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Fixes: 5b0cb8c984bf ("scsi: scsi_debug: Move some tape-specific commands to separate definitions")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
----
-Changes in v2:
-- Limit the device type check to FORMAT MEDIUM so tape LOG SENSE
-  continues to reach its handler (Martin).
-- Point the Fixes tag to the commit that removed the FORMAT MEDIUM
-  device type check.
+On Wed,  9 Dec 2026 18:43:14 +0200 you wrote:
+> The fragment allocation loop in tun_napi_alloc_frags() assumes that
+> the underlying iterator is of type ITER_IOVEC. However, an io_uring
+> fixed-buffer write to /dev/net/tun uses an ITER_BVEC iterator, causing
+> the loop to interpret bio_vec entries as iovec entries.
+> 
+> This can result in an SKB where the sum of the fragment sizes does
+> not match skb->data_len. Consumers relying on skb_frag_size() may
+> access uninitialized fragment data, potentially leading to kernel
+> memory disclosure. The length mismatch was reproduced using an io_uring
+> fixed-buffer write to a TAP device, see the reproducer code below.
+> 
+> [...]
 
-Tested in arm64 QEMU on 7.4-rc6 (07aa4b02beee) with the same config
-and QEMU command line for both builds. Disk FORMAT MEDIUM caused a
-KASAN NULL pointer dereference on the baseline. With v2 it returned
-CHECK CONDITION (sense 05/20/00), and a subsequent INQUIRY succeeded.
-On tape, FORMAT MEDIUM returned GOOD and LOG SENSE page 0 reported
-pages 00, 0d, and 2f with both builds.
+Here is the summary with links:
+  - [net,v3] tun: reject iterators that are not user backed in NAPI frags mode
+    https://git.kernel.org/netdev/net/c/892a4baa8285
 
-v1: https://lore.kernel.org/r/20261210112830.87485-1-zhaogongyi@bytedance.com
-
- drivers/scsi/scsi_debug.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-index c5c4312e23aac..fa2dbbd48dfbe 100644
---- a/drivers/scsi/scsi_debug.c
-+++ b/drivers/scsi/scsi_debug.c
-@@ -3719,6 +3719,10 @@ static int resp_format_medium(struct scsi_cmnd *scp,
- 	int res = 0;
- 	unsigned char *cmd = scp->cmnd;
- 
-+	if (scp->device->type != TYPE_TAPE) {
-+		mk_sense_invalid_opcode(scp);
-+		return check_condition_result;
-+	}
- 	if (cmd[2] > 2) {
- 		mk_sense_invalid_fld(scp, SDEB_IN_DATA, 2, -1);
- 		return check_condition_result;
-
-base-commit: aa4c3f7f1c683cbe2da332774e439376d651faa0
+You are awesome, thank you!
 -- 
-2.39.5 (Apple Git-154)
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
