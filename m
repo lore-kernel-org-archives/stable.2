@@ -1,89 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797409853;
-	b=OkZTF6YbvPHL0QbiCEIfPlM9hR1JTQS8AeUzbaQDV1BKXB5QNeFYmTfrY1HHevq+7NU9
-	 4Vtay9UQHD6pdPkmJPfTT3dG60iIVk4chsr3nnuxRTjdevAKkCrE2wSPCymA8TgFbK8p4
-	 A/PIaBpiqitdGJvqRFKhCpPWcPf/SIRT0xroSqmx/5J6FaS89HiDhZSvP5SZ6DXSLGSVB
-	 c9/k257RLuOZURVnl/sZRgUXgunbljhiHIsnv0aWcm0JxbLzSMbrZVLKvrZipHVO5mAME
-	 wWCsWVe/gbLgvzmSRqLEHoAviRI5jEBiCbA5zr+xSdfPTIlpbCzHrJmRMv4wHOr4iDA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409853;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=DEtJBY2MAUBPpYEZIhQpJSeDFj8W2YKRBLFVxViHK68=;
-	b=QNbCHiIskaSi38KhoDznRDZvWiKkAZID1NiNeiNHXA1cfIsk6ZKhN7clQIjhKXds5DYA
-	 H07L+96QKeq2DZGGGGb8OGALPk4Q6NkEqJwyf4oa7yByuMUYa24xss5C6AblgDdj16VNK
-	 4sXxTYLVah2uLZrvcXvmeLUoinquqfBd9Fk9co4odWAviggae2KCW98oR5m3PbClAlDsv
-	 kuE/DKabimsL4I3POqtZslSR6/jV+9ma/mRNkuVdKk7mLCwvvjzRr0DQ0offWMG4j7zgH
-	 RrNFUYD6YTlP9OClQSDWUFeUiENXBM/m5dCyER3YnM1VNBdtxUBu3sA7jTTzEmSaD9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIg3lXga;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B760C606A32F;
-	Wed, 16 Dec 2026 08:30:53 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIg3lXga
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797409853;
-	b=MSWauF6hghSZLkg4PDysED0u3CRFjOCo1i20r/ovV3EFO0S3oQmEZKpzzvWIxHwpzuw/
-	 OLW8V2s0lnxNcciADylT3G2Cf7OE/o244mEsplL/kBdDA+ve2198aIUgfHsGZM8miPaoc
-	 SUfmd6Lrn2bG1AhY4AsYBN0m3uaZwP/ALH8qUfxQMWa2LVBRIuIDGVVO8x9JUZGqvGBMl
-	 Zyy8B+HaRcbH/aHnZDqw5qApfXG4YZXgJ+4xjCD23NFqxSZuwi7j0rdSWmLUHdJxtft53
-	 /8u9IKEQLZUzYzcOMXrXvlYwEIOr0ok/nx2PE3HcrRyknIPXS9ykR+/rnkvP3OkLKhg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797409853;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=DEtJBY2MAUBPpYEZIhQpJSeDFj8W2YKRBLFVxViHK68=;
-	b=G+RiHKK3vkScaO3W6/6Cvc+E2u5lprdh46CTxqTE/RF46LVIxFnA+iWcI93U75lo01a7
-	 w4APzRBEM+qz+0Przl4L2lZ40fU+uZ+B56mZnFjqzfUsysGuuNMMFXysZNUVYBzII2AZW
-	 b3Gd2yk6zg1Ai4GbTOXA7Z/6T04OcXX8q+3oaiDl6xn8e93qZCvh+sWl8j73ZYgVnVZLL
-	 mKGPpCW+PSFEBMMyn+l2IQL+aLh9DKTGIkHktMJJa/3yrdiSYl4KefhnDR8z2LtabRZ0/
-	 OFbg5O2UMK291xbnfs3NiQCs/TQU2ItTlWw9Z1xV30IBuG2NYnYeI66S0Jbpq/hTjxA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797410066;
+	b=PPDk8ZoNi/47893kA2Tth2V0UgRNOM0dfCJ/H6CIhor/zOguCkcA8BWhpU0B5E+WdHWN
+	 cfuduoSB3UKz3YnIQwvRI1sq/GIxMAZRHRuDuNnkC2ulHZ3t2bnUwfMyMSBHp5JNMm9qj
+	 VB97Fo4BGpR1fi+t07C1u/j3AL+qEPSxwc5aFVZ9YkuHcoFfd332cLE9mHei8Kcr8gI6G
+	 rf8fDqyTHBSKqNyPkON88nXYNceez9bNKj6vwd5QXnMmirmYVl3+uI1gADG4UliUmwM5f
+	 QWZE00ub+wBO0sAPCYp//qkOL6qofTVnJuxnuQEpjIA5iTmA2OeNUKGsWI8sjvneq5w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410066;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Ztdnld67e1dcBh93BUvdXF68127hk0OntJ0VEN8LhIA=;
+	b=dCA6QsRppHMW8i6QxWHCHGWBDhnXe7s21SGPoe1cY0TsEYZTgIUR9RmL+fOkfa1KHYNK
+	 ZYJijOkM0hdsbtluJFL9+6Y/stDPLDfOPp5IFQi0H5Px0Z0TC/3elYFEt7TyHGULGdbMl
+	 kaEhJ1x70SqH1bVPvdfQ65UROVjTDvq/HD/2rCY7QJ8RO/hwTjAA/cFTTEOliW2Qz4S1d
+	 JbbLBWlULqNtfx6B/vi4QUwhg2YPFtXh7Dud78Jl4b+LHnBMFd9XQrdsQTnebicbs4cqY
+	 +RgQ8EMd7bsex8VRFy95ka0FTtgOtN144KHnM4aXmkqhI4zlqWkn1YXqNjReuq2WAFg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="F+AXHRX/";
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 005B21F01565;
-	Wed, 16 Dec 2026 08:30:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797409853;
-	bh=DEtJBY2MAUBPpYEZIhQpJSeDFj8W2YKRBLFVxViHK68=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=cIg3lXgad9frcjkHdNjYUWCqYxUZ97w7LYrfbMKC3uYoywAzDaqotC8Bjroj9SKgr
-	 xx/BGTsbiROzdubfnxxyrK2hC7RsdubdBxNdziigCjVBMckJxXIBp8HlfHtg/oE6E4
-	 d+E+HZLvxdxBC8BEaFq2B+b8Z+FTN6SjWfaebpaHzv8CwX0o/hrnAKv6vrodUPLRHd
-	 qoLBN4H28+lX1x2EKUbG/8mU66L2PiJx/6hU5+r1MyZcGufuL8PMWD1DQv40JMvzey
-	 aEh7biijLbOq2MrN6py3GCNeIuxCwbaBX6C0+86wTqitT4AnQUs2Xn/SreksJFnxhC
-	 lH4oUPd+trLQA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5348E5457D;
-	Wed, 16 Dec 2026 08:30:52 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>
-Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] dma-buf/udmabuf: serialize CPU sync and map sg_table
- bidirectionally
-Date: Wed, 16 Dec 2026 16:30:51 +0800
-Message-ID: <20261216083051.377-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE05606A31F
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:34:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE05606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F+AXHRX/
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b8dbae55dcso114673a91.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:34:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797410065; x=1798014865; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ztdnld67e1dcBh93BUvdXF68127hk0OntJ0VEN8LhIA=;
+        b=F+AXHRX/DGIHv6M1iHTeRwO9D8uY9ZJYfzWYZK88k9qMzBV7bQcOtOMS+vfrvH0a+/
+         3DPr6MiGIG5wP1aDImXjRzIcn+rh7ceWxC43TmQsupjKEX7cA3JAZed5xl2xC0dLVM67
+         b1uwL6U/Bctu1MCKudum279siZMTXX3h56vufxbUHJDA94IlOP4aDVNeaLh4u8jtDu/V
+         Jy1EnTKuYg03GLa6NxspOnEBEs5+9D4Kj3wKarL9FiK3NkrWxjc4KstA6QbWpbL1LgMr
+         Zxb4Lvb4ossdT2QbgE4CB7/VtqB+P+cUM+L5lCAvFqRDdU67VuttRe+6sN6irMwsJGZL
+         IUGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797410065; x=1798014865;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ztdnld67e1dcBh93BUvdXF68127hk0OntJ0VEN8LhIA=;
+        b=K2RKNS3/RDl1ZMrpBL3ZBoaWEsaaJsyxyQ8Mgmj+WvGoyAiR0Yw9vr9XnTw9aX5qFL
+         27Nk2V9W6qLmKkUP0eHdYlubx80/dKghTAXuSIaIAvH+TRjajL3ZAe4rIuxTCHtGbVVN
+         9C9/90A8mPCzparfMK7ScK56fAQANodmQBH0+LxjG9y2QSUZHxaCcfH1uStQkVRo2pr3
+         5DT8UbQBF7OZ5AdVLpkJ6JjdAbLNZ9/ow4IIjulX2Y++13A46/hw71SHzoe4d9PpWIQd
+         D0t18TJ72baxy2EKvQC7oqqlG9Vqw0F2YaxWkB76kGGddl0L1HZTgn04gO/Fp/DBya7O
+         4zmg==
+X-Forwarded-Encrypted: i=1; AL+hErE4ubLfeUVFKT47+iAk7TAktmQ2hcIBih6vzyab+6jVHkvYazDuLEGMtM6CkQ6VYz5srXe4wpQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHsLwdiosuvbmg/vVq7lavh5P4UN5qT47+EqtIQscF3HW21Dk37
+	0a3YDJN+YBobRwiIGFlQ2yplbvyrhJZK+AsZY8KPYzulnkqQf4Ax5GHc
+X-Gm-Gg: AZFdTZcE1Zf4O7m5lz/KKsmUAD7jcJyLaEq+mRTKOVvHXTX9h+mFliAELp53Xns/eQT
+	CZlxJPhdw/Eo5FR+DC1/rMvA8yu5Wio+x5+xEE99iFBWBMqjGT+5dIxndiu7dsSEwHugrFCF631
+	YTlRNaWNfBntOeYXFVJ2RWGOXDlwtJgY6wuKeO2JHkcwOx+4pMtDyKqDl6GGe9kI9cRXvYgGONc
+	CY7VL5TWn2nwa0VHqT+JvFd5/bLHj4CZP4M4DDlIZLW0aqj6w7Mcb3a27AuJCqvkwyGrLTsqXzX
+	ZBHbcVcClppXZmYlfM9FKFW/FARBzK+7kknTWO66k7Pc3iUxXaVd59m4R0k5v0Q3AY2BvtsrzvH
+	jmEdo9m47PMFjBUYQ6ifIpbbBhGkwdCq02sNjigISYTEWngnhV3WNGTgQFc6hidEUEaFgmKgm3B
+	oiumyb+KJhQrXcTIdXkY7AnFaU7DCkostQEDK9zLpNRJE683JIPtiAe0S8+aujz1q0VD5NNVhEW
+	sNh14/+5QSy9f1ZG8zqPrw0lwBRRUeIgnjlvL8lHNj5pn5ooc7N1xfgorqYcztk1kHK5J6g0hMy
+	b4erGQ18lD0wCacgOIF6B1UorJXZXdbkwG7Op8TVM9vfv44=
+X-Received: by 2002:a17:90b:394b:b0:3b8:b407:300 with SMTP id 98e67ed59e1d1-3b946057994mr3402845a91.4.1797410065078;
+        Wed, 16 Dec 2026 00:34:25 -0800 (PST)
+Received: from WirsDesktop ([159.226.94.124])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9352ef9b5sm8922277a91.11.2026.12.16.00.34.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 00:34:24 -0800 (PST)
+From: Li Sheng <wirsbf@gmail.com>
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Oded Gabbay <ogabbay@kernel.org>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Sidong Yang <sidong.yang@furiosa.ai>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Li Sheng <wirsbf@gmail.com>
+Subject: Re: [PATCH] accel/rocket: Fix iommu_map_sgtable() return value handling
+Date: Wed, 16 Dec 2026 16:34:20 +0800
+Message-ID: <20261216083420.2924920-1-wirsbf@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216081908.2909797-1-wirsbf@gmail.com>
+References: <20261216081908.2909797-1-wirsbf@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,170 +102,14 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797409851; l=4865;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=+qKWuak7H0SxkQo6OzrqCjP6Mcf50f39dXIdSxX0MDk=;
- b=2fSGTSFNd98nNnVDRHsbbn51FnVpJUa+Qhz6DwB9LC+Dzprm7C1l2mgOzGAePgeHBpJHbDCX/
- bf/pBxhxBGDDfsA0Ud6mgda1l9XbjL+oIN1q8m8efBMdDKTTk2ydo82
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+Please disregard/drop this patch -- I just noticed Sidong Yang already
+posted a fix for the same issue on Dec 4:
 
-dma_buf_begin_cpu_access() and dma_buf_end_cpu_access() invoke the
-exporter's .begin_cpu_access() and .end_cpu_access() callbacks without
-holding any lock.  In udmabuf, begin_cpu_udmabuf() lazily allocates and
-DMA-maps ubuf->sg without synchronization, causing three issues:
+  https://lore.kernel.org/all/20261204174009.274509-2-sidong.yang@furiosa.ai/
 
-1. Concurrent DMA_BUF_IOCTL_SYNC (DMA_BUF_SYNC_START) calls on a fresh
-   udmabuf race on `if (!ubuf->sg)` and concurrently call get_sg_table().
-   The overlapping writes to ubuf->sg leak both the displaced sg_table
-   allocations and their active DMA mappings, and trigger overlapping
-   cacheline warnings under CONFIG_DMA_API_DEBUG=y:
+Sorry for the noise!
 
-   DMA-API: exceeded 7 overlapping mappings of cacheline 0x000000000028a0c0
-   WARNING: kernel/dma/debug.c:465 at add_dma_entry+0x312/0x3d0
-    debug_dma_map_sg+0x51b/0xcb0
-    dma_map_sgtable+0x6a/0xe0
-    get_sg_table.isra.0+0xcc/0x150
-    begin_cpu_udmabuf+0x161/0x230
-
-2. Assigning `ubuf->sg = get_sg_table(...)` before checking IS_ERR()
-   transiently exposes an ERR_PTR() in ubuf->sg to concurrent
-   begin_cpu_udmabuf() and end_cpu_udmabuf() callers.
-
-3. Mapping the cached buffer-wide ubuf->sg with the first caller's
-   unidirectional direction (e.g., DMA_FROM_DEVICE) triggers a DMA-API
-   direction-mismatch warning as soon as a subsequent sync uses a
-   different direction (e.g., DMA_TO_DEVICE or DMA_BIDIRECTIONAL):
-
-   DMA-API: misc udmabuf: device driver syncs DMA memory with different
-   direction [mapped with DMA_FROM_DEVICE] [synced with DMA_BIDIRECTIONAL]
-   WARNING: kernel/dma/debug.c:1183 at check_sync+0xd7b/0x1bd0
-    end_cpu_udmabuf+0x13e/0x1a0
-
-Protect ubuf->sg initialization and sync operations in begin_cpu_udmabuf()
-and end_cpu_udmabuf() with a per-buffer mutex, assign ubuf->sg only after
-get_sg_table() succeeds, and map/unmap the cached ubuf->sg with
-DMA_BIDIRECTIONAL (keeping DMA_ATTR_SKIP_CPU_SYNC in get_sg_table() so
-each sync still performs only the caller-requested direction).
-
-Fixes: 284562e1f348 ("udmabuf: implement begin_cpu_access/end_cpu_access hooks")
-Fixes: fb7b1a0ab25a ("udmabuf: fix DMA direction mismatch in release_udmabuf()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/dma-buf/udmabuf.c | 45 ++++++++++++++++++++++++++-------------
- 1 file changed, 30 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
-index df6dd00..09897ac 100644
---- a/drivers/dma-buf/udmabuf.c
-+++ b/drivers/dma-buf/udmabuf.c
-@@ -9,6 +9,7 @@
- #include <linux/memfd.h>
- #include <linux/miscdevice.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/shmem_fs.h>
- #include <linux/hugetlb.h>
- #include <linux/slab.h>
-@@ -39,8 +40,8 @@ struct udmabuf {
- 	pgoff_t nr_pinned;
- 	struct folio **pinned_folios;
- 
-+	struct mutex lock; /* protects sg allocation and CPU sync */
- 	struct sg_table *sg;
--	enum dma_data_direction sg_dir;
- 	struct miscdevice *device;
- };
- 
-@@ -213,7 +214,7 @@ static void release_udmabuf(struct dma_buf *buf)
- 	struct device *dev = ubuf->device->this_device;
- 
- 	if (ubuf->sg)
--		put_sg_table(dev, ubuf->sg, ubuf->sg_dir);
-+		put_sg_table(dev, ubuf->sg, DMA_BIDIRECTIONAL);
- 
- 	deinit_udmabuf(ubuf);
- 	kfree(ubuf);
-@@ -224,22 +225,26 @@ static int begin_cpu_udmabuf(struct dma_buf *buf,
- {
- 	struct udmabuf *ubuf = buf->priv;
- 	struct device *dev = ubuf->device->this_device;
-+	int ret = 0;
-+
-+	mutex_lock(&ubuf->lock);
- 
- 	if (!ubuf->sg) {
--		ubuf->sg = get_sg_table(dev, buf, direction);
--		if (IS_ERR(ubuf->sg)) {
--			int ret;
--
--			ret = PTR_ERR(ubuf->sg);
--			ubuf->sg = NULL;
--			return ret;
--		} else {
--			ubuf->sg_dir = direction;
-+		struct sg_table *sg;
-+
-+		sg = get_sg_table(dev, buf, DMA_BIDIRECTIONAL);
-+		if (IS_ERR(sg)) {
-+			ret = PTR_ERR(sg);
-+			goto out_unlock;
- 		}
-+		ubuf->sg = sg;
- 	}
- 
- 	dma_sync_sgtable_for_cpu(dev, ubuf->sg, direction);
--	return 0;
-+
-+out_unlock:
-+	mutex_unlock(&ubuf->lock);
-+	return ret;
- }
- 
- static int end_cpu_udmabuf(struct dma_buf *buf,
-@@ -247,12 +252,20 @@ static int end_cpu_udmabuf(struct dma_buf *buf,
- {
- 	struct udmabuf *ubuf = buf->priv;
- 	struct device *dev = ubuf->device->this_device;
-+	int ret = 0;
- 
--	if (!ubuf->sg)
--		return -EINVAL;
-+	mutex_lock(&ubuf->lock);
-+
-+	if (!ubuf->sg) {
-+		ret = -EINVAL;
-+		goto out_unlock;
-+	}
- 
- 	dma_sync_sgtable_for_device(dev, ubuf->sg, direction);
--	return 0;
-+
-+out_unlock:
-+	mutex_unlock(&ubuf->lock);
-+	return ret;
- }
- 
- static const struct dma_buf_ops udmabuf_ops = {
-@@ -363,6 +376,8 @@ static long udmabuf_create(struct miscdevice *device,
- 	if (!ubuf)
- 		return -ENOMEM;
- 
-+	mutex_init(&ubuf->lock);
-+
- 	pglimit = ((u64)size_limit_mb * 1024 * 1024) >> PAGE_SHIFT;
- 	for (i = 0; i < head->count; i++) {
- 		pgoff_t subpgcnt;
--- 
-2.43.0
-
-
-
+Best regards,
+Li Sheng
