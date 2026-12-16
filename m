@@ -1,40 +1,41 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398655;
-	b=AufNA7WhGwsV/d95YXRiEbn1ByordwbOUWGF6/DszRro76miiBZhz2sqQqU6tUQ8E2W8
-	 FWTx+EY+ZtzRCkvG6TmNWXWaawu/dN0ICatTJbdWnS4EdfqSYLbz2Y7n1ovncoUhCQ50u
-	 07q1CHdUTdpVzupPHRVwlKpYbWCwQu3SAUOWTJJwdv8IUeNDrw5hCRy7xg1CCJ/6HTHlW
-	 bxa8y777yQ/B1nBqU2TObqbo9DxL55NxIY2usCNdahhJKgQ1UsrP5Sc5GIp4e3WLJSBjO
-	 30JF7dS5RKVOJxp5QZS7CZXnKmP4Luz3NeeggJ4XcNs06Y/GhReil95lg1Rd4dLQkfA==
+	t=1797398660;
+	b=OjZLy1kGcXyozneXhHWh4Yb/BYIua5lpF8gTU7vr+4uyEMXd7Ck1+qt8G+GC0zzjN/Bz
+	 3gl0ot3s+Dwr8aRqckGZWY/2tv4AG/tFvQ7NtW0MWM02G4yUQcNiLJwrWx26hMHKsWStz
+	 r5TOcoka2Jm4sxzPigRdHiVCQ5v9sKvI+d/7CZ1f7YshW/rWX0djGlHgoYqYXuB3FuFE+
+	 oj0/J4oyjXh7klgylrbAhNIWPzSHSfCcflKPv9B/jRbiXj0EWIM4rrHRzhC47UfewaqEC
+	 tid3KlSRjpYP/mnIpF5ew8De5ESVZasHaCsWEwZm7MJ2Jq+Yi9bQBuRjuaXA20e8hbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398660;
 	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=X+fTKd2R/l2VN7PZZyLIfKcRPEX32ayX7vi+BeZmU9A=;
-	b=ECfaXIZsUX6Gc7GWac10EeW92lmhrmbk5bWXRv9gv7DSCQD19GHeS7fzRJumBFPal670
-	 J5Aqx/Xd2IMyUrIDZ98LqQa+jn4oAZzMHCa7yrorOuXLJDA56W+2ORR01oNaBW2x5dQW9
-	 Dfiqaw1QIk6PBhGsDsWV156O4y2p9B+KZ7XL6zcrmzo/4YvSq7wgghbbRU51Wd0SZR2XY
-	 UqjAb/Jkdlsilit/eBKuZ9QKNTilreZ2ABMDegYp0z2gRKm7IeiTmpsJ3h9fFqS0WWyMF
-	 d3txhxPOO45+qLwFL4pGlehN8j9d+lgMVRVlgEtAmiaoL6onRDa5IxNk5iAxVAiVD3w==
+	bh=hP+1spNgwp7zN0kljKPTsfkkWdMjTRr6bTocbG24Kgw=;
+	b=on3HWpHcYD+M3vV84PPfEnlKwzl7C7lmtJCo+VaTX0vGzxzdL+OQlvZSFpD2ZE5gi4uB
+	 o+bS3967NK/KnylA7r/69dNXyvomqqs4vMlvp7Cd1JeDHkWb3MWL4kO1cxc4kIdNUlqO7
+	 qEGFDvdQqB8CvV3GRn0EMuM2eDA7cSYsr6xML0FuRKoMIOF0G82gZgUNEj9B3zsENR+Q+
+	 BWuRLEQF7SKADzISqD0xI1GWfuZ4wKS99fJVdU0JpRKh3Bo7P3x13QL+WDPccfFE0llik
+	 EQ11FFLM5uxnbMK3UNpWcu/nR633hRuKeNFZmefWLF/Z8XG80UTSdZ35vLXRTvgZj2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115D7606A31D;
-	Wed, 16 Dec 2026 05:24:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C4491F01565;
-	Wed, 16 Dec 2026 05:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 452AB606A321;
+	Wed, 16 Dec 2026 05:24:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6115C1F01562;
+	Wed, 16 Dec 2026 05:24:18 +0000 (UTC)
 From: colyli@fygo.io
 To: axboe@kernel.dk
 Cc: linux-bcache@vger.kernel.org,
 	linux-block@vger.kernel.org,
-	Coly Li <colyli@fygo.io>,
-	stable@vger.kernel.org
-Subject: [PATCH 3/9] bcache: fix use-after-free when waiting for btree check threads
-Date: Wed, 16 Dec 2026 13:23:31 +0800
-Message-ID: <20261216052337.72729-4-colyli@fygo.io>
+	Praneeth Balasubramanian <praneethb2002@gmail.com>,
+	stable@vger.kernel.org,
+	Coly Li <colyli@fygo.io>
+Subject: [PATCH 6/9] bcache: hold invalidate_lock while reading the superblock folio
+Date: Wed, 16 Dec 2026 13:23:34 +0800
+Message-ID: <20261216052337.72729-7-colyli@fygo.io>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216052337.72729-1-colyli@fygo.io>
 References: <20261216052337.72729-1-colyli@fygo.io>
@@ -49,232 +50,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Coly Li <colyli@fygo.io>
+From: Praneeth Balasubramanian <praneethb2002@gmail.com>
 
-bch_btree_check() puts local variable check_state on the stack and waits
-with:
-  wait_event(check_state.wait, atomic_read(&check_state.started) == 0);
+read_super() reads the superblock folio with mapping_read_folio_gfp()
+without holding the mapping's invalidate_lock. That function documents
+the lock as a caller requirement. The read path allocates the folio using
+the mapping's minimum folio order and the block layer then fills it with
+buffers sized from the device block size. Both values must stay stable
+while the folio is allocated, inserted into the page cache and read.
 
-Each worker finishes with:
-  if (atomic_dec_and_test(&check_state->started))
-          wake_up(&check_state->wait);
+A concurrent BLKBSZSET on the same block device reaches set_blocksize(),
+which under filemap_invalidate_lock() discards the page cache and installs
+a larger block size together with a larger mapping minimum folio order.
+If that runs between the folio allocation and the read on the bcache side,
+the reader keeps an order-0 folio while the block size has grown, buffer
+allocation for the folio fails, and create_empty_buffers() dereferences
+the missing buffer head. Both racing paths require CAP_SYS_ADMIN, so the
+impact is a local privileged kernel crash.
 
-wait_event() can take the unlocked fast path when the condition is
-already true. Then a use-after-free window on the stack waitqueue may
-happen:
+Take the shared variant of filemap_invalidate_lock() around the superblock
+folio read in read_super(). The page-cache read paths
+(filemap_create_folio, readahead) take it shared as well, so this matches
+them. The lock is dropped right after the read and the folio contents are
+parsed without it. Nothing else is locked on this path, and the lock is
+released long before register_bcache() takes any bcache lock.
 
-  bch_btree_check                     bch_btree_check_thread (last)
-  -----------------                   -----------------------------
-  wait_event(... started == 0)
-      /* not ready, may sleep */
-                                      atomic_dec_and_test(started)
-                                      /* started becomes 0 */
-      /* fast path: sees started==0,
-         returns without waiting */
-  /* check_state leaves scope */
-                                      wake_up(&check_state->wait)
-                                      /* UAF on freed stack waitqueue */
+This was found by an LLM-based audit that checks code against the rules
+stated in kernel comments.
 
-The same lifetime hole exists even when counting is correct: after the
-last dec_and_test(), the parent can leave before wake_up(). This path
-also still increments started after kthread_run(), which is the ordering
-bug previously fixed for dirty-init by Chen Fan.
-
-Fix it by joining with a completion instead. Each launched worker calls
-kthread_complete_and_exit(&check_state.done), and the parent waits once
-per launched thread before reading results or unlocking the root.
-
-This patch also moves data structures btree_check_state/btree_check_info
-into btree.c so the completion stays out of the widely included btree.h.
-
-Fixes: 8e7102273f59 ("bcache: make bch_btree_check() to be multithreaded")
-Cc: <stable@vger.kernel.org> # 5.7+
+Fixes: 39107ccbc696 ("bcache: switch from pages to folios in read_super()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
 Signed-off-by: Coly Li <colyli@fygo.io>
 ---
- drivers/md/bcache/btree.c | 65 +++++++++++++++++++++++----------------
- drivers/md/bcache/btree.h | 19 ------------
- 2 files changed, 38 insertions(+), 46 deletions(-)
+ drivers/md/bcache/super.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/md/bcache/btree.c b/drivers/md/bcache/btree.c
-index 27a129d47d0a..51d1b9ef2190 100644
---- a/drivers/md/bcache/btree.c
-+++ b/drivers/md/bcache/btree.c
-@@ -28,10 +28,11 @@
+diff --git a/drivers/md/bcache/super.c b/drivers/md/bcache/super.c
+index 97d9adb0bf96..50b36067d639 100644
+--- a/drivers/md/bcache/super.c
++++ b/drivers/md/bcache/super.c
+@@ -169,12 +169,14 @@ static const char *read_super(struct cache_sb *sb, struct block_device *bdev,
+ 	const char *err;
+ 	struct cache_sb_disk *s;
+ 	struct folio *folio;
+ 	unsigned int i;
  
- #include <linux/slab.h>
- #include <linux/bitops.h>
- #include <linux/hash.h>
- #include <linux/kthread.h>
-+#include <linux/completion.h>
- #include <linux/prefetch.h>
- #include <linux/random.h>
- #include <linux/rcupdate.h>
- #include <linux/sched/clock.h>
- #include <linux/rculist.h>
-@@ -1945,10 +1946,28 @@ static int bch_btree_check_recurse(struct btree *b, struct btree_op *op)
++	filemap_invalidate_lock_shared(bdev->bd_mapping);
+ 	folio = mapping_read_folio_gfp(bdev->bd_mapping,
+ 			SB_OFFSET >> PAGE_SHIFT, GFP_KERNEL);
++	filemap_invalidate_unlock_shared(bdev->bd_mapping);
+ 	if (IS_ERR(folio))
+ 		return "IO error";
+ 	s = folio_address(folio) + offset_in_folio(folio, SB_OFFSET);
  
- 	return ret;
- }
- 
- 
-+#define BCH_BTR_CHKTHREAD_MAX	12
-+
-+struct btree_check_state;
-+struct btree_check_info {
-+	struct btree_check_state	*state;
-+	int				result;
-+};
-+
-+struct btree_check_state {
-+	struct cache_set		*c;
-+	int				total_threads;
-+	int				key_idx;
-+	spinlock_t			idx_lock;
-+	atomic_t			enough;
-+	struct completion		done;
-+	struct btree_check_info		infos[BCH_BTR_CHKTHREAD_MAX];
-+};
-+
- static int bch_btree_check_thread(void *arg)
- {
- 	int ret;
- 	struct btree_check_info *info = arg;
- 	struct btree_check_state *check_state = info->state;
-@@ -2025,16 +2044,11 @@ static int bch_btree_check_thread(void *arg)
- 		cond_resched();
- 	}
- 
- out:
- 	info->result = ret;
--	/* update check_state->started among all CPUs */
--	smp_mb__before_atomic();
--	if (atomic_dec_and_test(&check_state->started))
--		wake_up(&check_state->wait);
--
--	return ret;
-+	kthread_complete_and_exit(&check_state->done, 0);
- }
- 
- 
- 
- static int bch_btree_chkthread_nr(void)
-@@ -2050,12 +2064,13 @@ static int bch_btree_chkthread_nr(void)
- }
- 
- int bch_btree_check(struct cache_set *c)
- {
- 	int ret = 0;
--	int i;
-+	int i, launched = 0;
- 	struct bkey *k = NULL;
-+	struct task_struct *thread;
- 	struct btree_iter_stack iter;
- 	struct btree_check_state check_state;
- 
- 	/* check and mark root node keys */
- 	for_each_key_filter(&c->root->keys, k, &iter, bch_ptr_invalid)
-@@ -2069,13 +2084,12 @@ int bch_btree_check(struct cache_set *c)
- 	memset(&check_state, 0, sizeof(struct btree_check_state));
- 	check_state.c = c;
- 	check_state.total_threads = bch_btree_chkthread_nr();
- 	check_state.key_idx = 0;
- 	spin_lock_init(&check_state.idx_lock);
--	atomic_set(&check_state.started, 0);
- 	atomic_set(&check_state.enough, 0);
--	init_waitqueue_head(&check_state.wait);
-+	init_completion(&check_state.done);
- 
- 	rw_lock(0, c->root, c->root->level);
- 	/*
- 	 * Run multiple threads to check btree nodes in parallel,
- 	 * if check_state.enough is non-zero, it means current
-@@ -2089,37 +2103,34 @@ int bch_btree_check(struct cache_set *c)
- 			break;
- 
- 		check_state.infos[i].result = 0;
- 		check_state.infos[i].state = &check_state;
- 
--		check_state.infos[i].thread =
--			kthread_run(bch_btree_check_thread,
--				    &check_state.infos[i],
--				    "bch_btrchk[%d]", i);
--		if (IS_ERR(check_state.infos[i].thread)) {
-+		thread = kthread_run(bch_btree_check_thread,
-+				     &check_state.infos[i],
-+				     "bch_btrchk[%d]", i);
-+		if (IS_ERR(thread)) {
- 			pr_err("fails to run thread bch_btrchk[%d]\n", i);
--			for (--i; i >= 0; i--)
--				kthread_stop(check_state.infos[i].thread);
- 			ret = -ENOMEM;
--			goto out;
-+			break;
- 		}
--		atomic_inc(&check_state.started);
-+		launched++;
- 	}
- 
--	/*
--	 * Must wait for all threads to stop.
--	 */
--	wait_event(check_state.wait, atomic_read(&check_state.started) == 0);
-+	/* Wait for all threads to finish accessing check_state. */
-+	for (i = 0; i < launched; i++)
-+		wait_for_completion(&check_state.done);
- 
--	for (i = 0; i < check_state.total_threads; i++) {
--		if (check_state.infos[i].result) {
--			ret = check_state.infos[i].result;
--			goto out;
-+	if (!ret) {
-+		for (i = 0; i < launched; i++) {
-+			if (check_state.infos[i].result) {
-+				ret = check_state.infos[i].result;
-+				break;
-+			}
- 		}
- 	}
- 
--out:
- 	rw_unlock(0, c->root);
- 	return ret;
- }
- 
- void bch_initial_gc_finish(struct cache_set *c)
-diff --git a/drivers/md/bcache/btree.h b/drivers/md/bcache/btree.h
-index 45d64b54115a..65c96610c4ef 100644
---- a/drivers/md/bcache/btree.h
-+++ b/drivers/md/bcache/btree.h
-@@ -217,29 +217,10 @@ struct btree_op {
- 	short			lock;
- 
- 	unsigned int		insert_collision:1;
- };
- 
--struct btree_check_state;
--struct btree_check_info {
--	struct btree_check_state	*state;
--	struct task_struct		*thread;
--	int				result;
--};
--
--#define BCH_BTR_CHKTHREAD_MAX	12
--struct btree_check_state {
--	struct cache_set		*c;
--	int				total_threads;
--	int				key_idx;
--	spinlock_t			idx_lock;
--	atomic_t			started;
--	atomic_t			enough;
--	wait_queue_head_t		wait;
--	struct btree_check_info		infos[BCH_BTR_CHKTHREAD_MAX];
--};
--
- static inline void bch_btree_op_init(struct btree_op *op, int write_lock_level)
- {
- 	memset(op, 0, sizeof(struct btree_op));
- 	init_wait(&op->wait);
- 	op->lock = write_lock_level;
+ 	sb->offset		= le64_to_cpu(s->offset);
 -- 
 2.47.3
 
