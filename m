@@ -1,64 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442554;
-	b=ZhC34b3FSV17x2LxGPwB5M+9svH1Tw9DTvnJvM/soAUx2S/4lrEe541saFjlVJatfzQ6
-	 RwKC9O79Z4bdDZgh35XyUkLmaugtjY9IpDn5a2eidOlVJ0vU9Emzesj6KNYe3vVkxb2JH
-	 jFJ4Bw4o/P9+aACKDzKmKeO/04xWQ2hJI7oS/bJxenHVNDLp71y6i3G8cgGNK1xPBkUvb
-	 d0TZDpInAOkpTiM4yjnP8BsaTxYPK47yxiaMwOUvxn+LLyvHnHg8eMz6mW7cYFwidHRew
-	 kjEe0OlkieaH03tCiAzbS1804ukuZ7qWxm8whLtKQnxpaXcJN7/Ke28XS9YsrNscPnw==
+	t=1797442555;
+	b=eKOYsVDBaF2146iD9Nwca3UxP6HPNKHO2hzpdUhbMtA039DS2a6a+gSfJligv6m9xYM+
+	 EoiMImZO4PSUh5p8RIdmoPKd+kZdGjJnjAnmsKSo+HM0ysOqeKzeiRa6FczPUj+Z7jgfh
+	 FMzt4K89Mna8WApb9aEBBgAAjsvKDYFWIjxj+iJNWlF2TTsl7yn6mMwIrY7L25mTEXuYI
+	 McWBiLMUYUl5Pkd/qjLAXKZyJaOWKMVWrANgWKocyZyRexO0MZRAsUVegRUaKEsNKpVJf
+	 Sgtc7C0nXex3wLcPpJk+zTP9ztpA001beSt6fuADhc1UVw2sk5RYbeZGXmIapFsOxxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442554;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7IJlue3EBd00q4pxYcHsKxUukpOZy8p7tMaOSZnyCoc=;
-	b=Gp/HWejyBKQoecI6yaI8/4OjN9uJH7nE4pF50e1gKibCX/nWlZgfXMc4xqAM472MbEU/
-	 uyjyLdy4mJHCfLHVM4hnWW5akmwpJB3k/qN0tzMhn2R2Kkzin1FAejgm50TxCDw7XI1D/
-	 Pmdcl6RFCi4dwBrI3/HfEdAqlDJYbTeWoeHWTEw9AnH/xrioWaYQ/xmTmAeS7zVntxZrI
-	 9mOqMAE1tf0pxlpdRvSZl0ed6SLRHFNV1BS2cQk5LEauKBfGKpl1MKDxyO5nrzWnOerKb
-	 VDLkBeo+1+4suWuNfKzDlWesFTyEAqjglyLTJZCKk31zu36rPjD292NzMV+GNXD6sEw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442555;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ULLoLX4qPh/1U5mfWpf1w2pmVePI/kn2ce6vNrJZ5XI=;
+	b=fndZlr6ESEPUADAHiLq5H4JWmB8/MUlc08NSZnxMPbc1kaLH9FodYjzZAWqxt6Xt7mR+
+	 PllEr/qxzDbOOeT0oT4ow89JTvaMd449jTSH7CsogHCfAbWc/kzwW3iC+yUORUgMDYoId
+	 pRP6D82JEOfatjWy/3/OLDnFtVvIvnIgFwUP2VYpct4Ln7cigaXkst+D/xk9ihe958tA3
+	 /wpMK6s8sAYGy/1qAaSoVA8Bs5tm3lEpe9EpRyvIcvO4c46w7O3N1w860JFRDjTXi0w9v
+	 1C2+PA64VXJqoKadzO359jjjQqLNz0DeIXiX72S/xxT9OQ+H6y8mduY1304ZgswNvXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DzrpOGC2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rwHimi2P;
+	arc=none smtp.remote-ip=209.85.218.52
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D736606A31D;
-	Wed, 16 Dec 2026 17:35:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640A9606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 640A9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DzrpOGC2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E339E1F00936;
-	Wed, 16 Dec 2026 17:35:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797442554;
-	bh=7IJlue3EBd00q4pxYcHsKxUukpOZy8p7tMaOSZnyCoc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DzrpOGC2C5snvzHLS/kDQ/q0D3ZdvkTxW8EP3MXUxBCsckc9W3nRpQUvWbaCmQsgH
-	 Avr5sABdm/A0Kg7w3j43OWJpKiUFjSatrBk0Kbq5Mz8tU+PW7RTAlA/85j7hSiCgmN
-	 zYZBhWMw3y6MuzsC/ckpRwZO3bOsfQ32tkt8fljQ=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rwHimi2P
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c567956a12fso155691066b.2
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:35:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797442554; x=1798047354; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ULLoLX4qPh/1U5mfWpf1w2pmVePI/kn2ce6vNrJZ5XI=;
+        b=rwHimi2PZRf1hmfZD2bGlqHSQtUFkN+SLe82zdVeAfedn1DAYIqYypvbJvI1HLGxbm
+         ZYtAgAahU0QoEKMVx2EnIIHrTPs9T5wt4C+XT21EWz+JNwlPTEXb5U6euRH5tt47QExG
+         3rozYR1WjTYvSV/LX+9Je17wdAAGZLYd4avGzoRbISuwQuCCc+cp3q12DArxWZL+Tw0v
+         LIrBiUlNhDSq79+XLOq9K0QHvDJ9OiBQ8X4RsgjSYVCRRpaBDXpmeiiCHXQT3xqekJfT
+         uvFw8NBUbQhVBtaKNSz/zHprOQfyt/Ld0zjaoS2f9dj4nJxG8OT4qYxHQvWDOl+HSN0Q
+         yFzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797442554; x=1798047354;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ULLoLX4qPh/1U5mfWpf1w2pmVePI/kn2ce6vNrJZ5XI=;
+        b=bhQi6z3SliFEPQUhbzWNE5S3kwvUQ6T/eh5axjXPA5WY5vGYg2Tmd8HCHKesStzpUS
+         6kQfpgfPiDZxpPrYSw3pxerQB4hTV3BUxNzMP22S0h96+DOFxpv1v7ksIaSWBaiHtjWQ
+         PeCyFZZ1sQTBSQRhAfdmkp6d/sRo/EP3MsNXv9JP1k8JUAirOMMjF25iSrqfHg384JnK
+         Y/ull3NaQhaWjBMgh1DaDp5F6QrfLjebpGigKzs53uJ1sG1AgCcaGtwL0uF0wSIJHUet
+         nbXBWSmAenHQH2qipBKGgzLCcz2yLqZmFe5q+rstyaTG3F1j4W7cEy8vvRb83Xs8hmey
+         S/qw==
+X-Gm-Message-State: AB4q+uG9FID0ctFDcXH9oTpMeOKIHoY6hqzNiKr52ccOcIAgxyOGc7xn
+	maHM6Xn1mdNbeAuqpVH47H1OZHtsJzu0qZqleoRZ25fVjvRHfUHpXAh06Lw1yIcEWpc=
+X-Gm-Gg: AZFdTZd0K4uL4cMWtYX2TuvCV0HL/JyfwuU376f8LGkf4t9JRk1MlSF5c34QhCI3Tcw
+	LK5dT0jWvoCai03FIDqluxFo0aQTC45mUYAtFDMq+3x/GrVKJ51bQ5YyWMD9KSRDsU5QUn0C1nu
+	a81IyXag3dSViEiwZoJugBIbT+FOG4fZxqn6ocyk7aVKiKF52Z3bt8rnPpkFMbv4TObRX5BfvJJ
+	43BRPSfCkQv9V3TJfM90b10j7CmQkSLsXqwLUb/2W4x+w69kYWWJlv7kU1CKIv15VJ+HbVUhAVg
+	7qY6jEAxSizEop6zzlLv586uEAjAc1QDnd2yn75LnG4/BvMq0V7fNSZb1YT+cH0BSihnb1WEvSW
+	08OzTX1VqS8R3rL6yg5lb6LWm93yEMqlOYOtX/6ms6qbRgayYZd43PtMXln8GWwbCC4vIbVNICJ
+	xNtBy11beSQgnOGHl7yJSuGUr9Oupo8hOBTFGq9BDaTuKMYeCta+dHD3uS/n6ETYlTDBoxeKr0+
+	fooACsYsloTUlKrEmyIfMGSCEnfGK9gX3cQ3SSFDcrAjHXfFh+cbM03y0MbFY8lL11gwx6IZ2W/
+	PRM1U1A7IvO51Z7gGAqUIg9ubteKITUPzboOKkMBDShoHbx/4TTXtIlDpsRf+i2iI9MhvOD1bM2
+	TUWzNLJSR/FcpifknLKkRfFvCCFQ8TqFuhon8wQXLdE8TOs+RBu2eIomAFTSGajcaQQ==
+X-Received: by 2002:a17:907:3e1f:b0:c56:6a18:1f40 with SMTP id a640c23a62f3a-c5675000d44mr237605966b.17.1797442553344;
+        Wed, 16 Dec 2026 09:35:53 -0800 (PST)
+Received: from pooyan (78-82-127-150.customers.ownit.se. [78.82.127.150])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecefe1sm99824766b.54.2026.12.16.09.35.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 09:35:53 -0800 (PST)
+From: Pooyan Azad <pooyan.azadparvar@gmail.com>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	syzbot+586af68eb819833c2d91@syzkaller.appspotmail.com,
-	Xuanqiang Luo <xuanqiang.luo@linux.dev>,
-	Allison Henderson <achender@kernel.org>,
-	rds-devel@oss.oracle.com,
-	Eric Dumazet <edumazet@google.com>,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Dickson Wu <dickson.wu@certik.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 039/631] net: skbuff: do not leave stale header offsets after pskb_carve()
-Date: Wed, 16 Dec 2026 15:43:35 +0100
-Message-ID: <20261216145254.984240358@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
-References: <20261216145253.832805489@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Cc: gregkh@linuxfoundation.org,
+	dmitry.torokhov@gmail.com,
+	meatuni001@gmail.com
+Subject: [PATCH 6.1.y] Input: raydium_i2c_ts - validate report parameters
+Date: Wed, 16 Dec 2026 18:35:28 +0100
+Message-ID: <20261216173528.29900-1-pooyan.azadparvar@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121609-robin-squid-9403@gregkh>
+References: <2026121609-robin-squid-9403@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,145 +100,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+[ Upstream commit 47d15cbc6b0d602f237108e415f15e57640fb7c7 ]
 
-------------------
+The controller supplies packet and per-contact sizes used to allocate and
+parse touch reports. The driver trusts these values without validation.
 
-From: Eric Dumazet <edumazet@google.com>
+A packet size smaller than the two-byte checksum makes report_size wrap,
+allowing the IRQ handler to read beyond the report buffer. A zero or
+undersized contact size can cause a divide by zero or make the contact
+parser read beyond a record.
 
-commit a5117e1eccac6ee3bd4aed7cacf8ebcb6b3eb309 upstream.
+Validate both sizes before publishing them, and reject reports that
+describe more contacts than the input device has slots. Return main
+firmware query errors from initialization as well; otherwise rejecting
+invalid parameters would not stop probe or firmware update.
 
-pskb_carve_inside_header() and pskb_carve_inside_nonlinear() remove
-the first bytes of a packet and reallocate skb->head.
-
-All the headers that were present before the operation are gone,
-but both functions call skb_headers_offset_update(skb, 0), which
-is a no-op : skb->mac_header, skb->network_header,
-skb->transport_header and skb->csum_start keep their old values and
-now describe bytes which are no longer there.
-
-Both helpers size the new head from the old skb_end_offset(), so the
-stale offsets still land inside the new allocation. They point past
-skb_tail_pointer() though, to bytes that were never initialized.
-
-pskb_carve_inside_nonlinear() is the worst case, because it leaves a
-zombie skb with an empty linear part (skb->data ==
-skb_tail_pointer(skb), skb_headlen(skb) == 0), while
-skb_mac_header_was_set() is still true and skb->mac_header is way
-ahead of skb->data.
-
-The only user of pskb_extract() is rds_tcp_data_recv(), and the
-carved skb is queued on tinc->ti_skb_list. When the RDS incoming
-message is released, rds_tcp_inc_free() calls skb_queue_purge(),
-which frees the skbs with SKB_DROP_REASON_QUEUE_PURGE. This is
-visible from drop_monitor, which then tries to pull back to the
-(bogus) mac header :
-
-skbuff: __skb_pull(len=234)
-skb len=6968 data_len=6968 headroom=0 headlen=0 tailroom=0
-end-tail=384 mac=(234,14) mac_len=14 net=(248,40) trans=288
-shinfo(txflags=0 nr_frags=1 gso(size=1428 type=16 segs=5))
-csum(0x100120 start=288 offset=16 ip_summed=3 complete_sw=0 valid=1 level=0)
-hash(0x7b446c6c sw=0 l4=1) proto=0x86dd pkttype=0 iif=60
-kernel BUG at ./include/linux/skbuff.h:2847!
-
-Add skb_carve_reset_headers() to mark the mac and transport headers
-as not set, reset the network header, clear skb->mac_len, and drop
-a now meaningless CHECKSUM_PARTIAL (csum_start no longer describes
-anything).
-
-Invalidate the inner offsets as well. Unlike mac_header and
-transport_header they have no "unset" sentinel, so a leftover
-non-zero value still looks like a real header. Zero
-skb->inner_mac_header, skb->inner_network_header,
-skb->inner_transport_header, skb->inner_protocol and
-skb->encapsulation, so that all the header state is invalidated in
-one place.
-
-v2: fixed an inaccurate changelog. The stale offsets stay inside the
-    new skb->head, which is never smaller than the old one, they
-    simply point past skb_tail_pointer() to bytes that are gone.
-    Thanks to Xuanqiang Luo for insisting on this.
-    Also invalidate the inner header state, as suggested by the
-    netdev AI review :
-    https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260911114922.621937-1-edumazet%40google.com
-
-Fixes: 6fa01ccd8830 ("skbuff: Add pskb_extract() helper function")
-Reported-by: syzbot+586af68eb819833c2d91@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/netdev/6aa3e9d3.f2639fcc.29487d.0028.GAE@google.com/
-Cc: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-Cc: Allison Henderson <achender@kernel.org>
-Cc: rds-devel@oss.oracle.com
-Signed-off-by: Eric Dumazet <edumazet@google.com>
-Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Link: https://patch.msgid.link/20260915130423.3956471-1-edumazet@google.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ adapted to 6.6.y: use the branch's transport-header sentinel ]
-Signed-off-by: Dickson Wu <dickson.wu@certik.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 48a2b783483b ("Input: add Raydium I2C touchscreen driver")
+Cc: stable@vger.kernel.org
+Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
+Signed-off-by: Pooyan Azad <pooyan.azadparvar@gmail.com>
+Link: https://patch.msgid.link/26ac42dd18a98c4928cbe7f6b6adb4b396be4c8e.1790612085.git.pooyan.azadparvar@gmail.com
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+[ Adjust the include context for 6.1.y, where the driver lacks
+  <linux/pm_wakeirq.h>. ]
+Signed-off-by: Pooyan Azad <pooyan.azadparvar@gmail.com>
 ---
- net/core/skbuff.c | 32 ++++++++++++++++++++++++++++++--
- 1 file changed, 30 insertions(+), 2 deletions(-)
+ drivers/input/touchscreen/raydium_i2c_ts.c | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 1fa8d56210d93..7ec61b674d617 100644
---- a/net/core/skbuff.c
-+++ b/net/core/skbuff.c
-@@ -6456,6 +6456,34 @@ struct sk_buff *alloc_skb_with_frags(unsigned long header_len,
- }
- EXPORT_SYMBOL(alloc_skb_with_frags);
+diff --git a/drivers/input/touchscreen/raydium_i2c_ts.c b/drivers/input/touchscreen/raydium_i2c_ts.c
+index 3d9c5758d8a4..686e265af43f 100644
+--- a/drivers/input/touchscreen/raydium_i2c_ts.c
++++ b/drivers/input/touchscreen/raydium_i2c_ts.c
+@@ -21,6 +21,7 @@
+ #include <linux/interrupt.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
++#include <linux/overflow.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/slab.h>
+ #include <asm/unaligned.h>
+@@ -63,6 +64,7 @@
+ #define RM_CONTACT_PRESSURE_POS	5
+ #define RM_CONTACT_WIDTH_X_POS	6
+ #define RM_CONTACT_WIDTH_Y_POS	7
++#define RM_MIN_CONTACT_SIZE	(RM_CONTACT_WIDTH_Y_POS + 1)
  
-+/* pskb_carve_inside_header() and pskb_carve_inside_nonlinear()
-+ * remove the first bytes of a packet and reallocate skb->head.
-+ *
-+ * Whatever headers were present before the operation are gone,
-+ * we must not leave stale offsets, otherwise users of this skb
-+ * (skb_dump(), drop_monitor, taps, ...) would read or pull garbage.
-+ */
-+static void skb_carve_reset_headers(struct sk_buff *skb)
-+{
-+	skb_unset_mac_header(skb);
-+	skb->transport_header = (typeof(skb->transport_header))~0U;
-+	skb_reset_network_header(skb);
-+	skb->mac_len = 0;
+ /* Bootloader relative info */
+ #define RM_BL_WRT_CMD_SIZE	3	/* bl flash wrt cmd size */
+@@ -336,6 +338,7 @@ static int raydium_i2c_query_ts_info(struct raydium_data *ts)
+ 	struct i2c_client *client = ts->client;
+ 	struct raydium_data_info data_info;
+ 	__le32 query_bank_addr;
++	u8 report_size;
+ 
+ 	int error, retry_cnt;
+ 
+@@ -345,6 +348,17 @@ static int raydium_i2c_query_ts_info(struct raydium_data *ts)
+ 		if (error)
+ 			continue;
+ 
++		if (check_sub_overflow(data_info.pkg_size, RM_PACKET_CRC_SIZE,
++				       &report_size) ||
++		    data_info.tp_info_size < RM_MIN_CONTACT_SIZE ||
++		    data_info.tp_info_size > report_size ||
++		    report_size / data_info.tp_info_size > RM_MAX_TOUCH_NUM) {
++			dev_err(&client->dev,
++				"invalid report sizes: packet=%u contact=%u\n",
++				data_info.pkg_size, data_info.tp_info_size);
++			return -EINVAL;
++		}
 +
-+	/* Inner offsets have no "unset" marker, zero them so that
-+	 * skb_inner_network_header_was_set() becomes false and no
-+	 * consumer mistakes them for a real (and long gone) header.
-+	 */
-+	skb->inner_mac_header = 0;
-+	skb->inner_network_header = 0;
-+	skb->inner_transport_header = 0;
-+	skb->inner_protocol = 0;
-+	skb->encapsulation = 0;
-+
-+	if (skb->ip_summed == CHECKSUM_PARTIAL)
-+		skb->ip_summed = CHECKSUM_NONE;
-+}
-+
- /* carve out the first off bytes from skb when off < headlen */
- static int pskb_carve_inside_header(struct sk_buff *skb, const u32 off,
- 				    const int headlen, gfp_t gfp_mask)
-@@ -6511,7 +6539,7 @@ static int pskb_carve_inside_header(struct sk_buff *skb, const u32 off,
- 	skb->head_frag = 0;
- 	skb_set_end_offset(skb, size);
- 	skb_set_tail_pointer(skb, skb_headlen(skb));
--	skb_headers_offset_update(skb, 0);
-+	skb_carve_reset_headers(skb);
- 	skb->cloned = 0;
- 	skb->hdr_len = 0;
- 	skb->nohdr = 0;
-@@ -6652,7 +6680,7 @@ static int pskb_carve_inside_nonlinear(struct sk_buff *skb, const u32 off,
- 	skb->data = data;
- 	skb_set_end_offset(skb, size);
- 	skb_reset_tail_pointer(skb);
--	skb_headers_offset_update(skb, 0);
-+	skb_carve_reset_headers(skb);
- 	skb->cloned   = 0;
- 	skb->hdr_len  = 0;
- 	skb->nohdr    = 0;
+ 		/*
+ 		 * Warn user if we already allocated memory for reports and
+ 		 * then the size changed (due to firmware update?) and keep
+@@ -356,7 +370,7 @@ static int raydium_i2c_query_ts_info(struct raydium_data *ts)
+ 				 ts->pkg_size, data_info.pkg_size);
+ 		} else {
+ 			ts->pkg_size = data_info.pkg_size;
+-			ts->report_size = ts->pkg_size - RM_PACKET_CRC_SIZE;
++			ts->report_size = report_size;
+ 		}
+ 
+ 		ts->contact_size = data_info.tp_info_size;
+@@ -432,7 +446,7 @@ static int raydium_i2c_initialize(struct raydium_data *ts)
+ 	if (ts->boot_mode == RAYDIUM_TS_BLDR)
+ 		raydium_i2c_query_ts_bootloader_info(ts);
+ 	else
+-		raydium_i2c_query_ts_info(ts);
++		error = raydium_i2c_query_ts_info(ts);
+ 
+ 	return error;
+ }
+
+base-commit: 69b5e7ce35d05db6f1ce2d86e6aa3251eef12e96
 -- 
 2.53.0
-
-
 
