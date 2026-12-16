@@ -1,50 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426221;
-	b=FUV2wokWqRA7ADd7q56Qi4qh1oP3T9jb2Q+/dJaBHWAg1vQ0O1Y2qwYUs01SgzNdxrSt
-	 r+1sU7nZJhMAux7R0q92OWTe6JZi0W5Zb5XKk2AfWEauYUT33iQsLr3Au23obnHHbFINk
-	 oCl1Aa5vKuKVcfraKkXV++T3zK1iLOFDWntEuR54FMxvT3HgvEBsxhii2aUVm4dp6Fhb8
-	 2i7RnlTJu2j9EDPPJkkW9qV+EajxRsIkQMGNI10jN0MK7KfFbM1yzM9qtHdSE2jQcLGnU
-	 2viUoNykM6EyirXl5Gu8SxsYk5HR0MmBKKJa2tyLnkidCF/5BqcO0XepO7oueJPQBuw==
+	t=1797426270;
+	b=gwlakR5VPzBUCGy4TGAsgoQjaYXLFx7pxMaKIlifOAG3We7bmZ5DAMd/Likp3nVNqyOj
+	 F0LLeH1Nh9KuelyPQKwsABWngm0W9KkdV9RQSpXaAy1Lv6tid6l1IQILFHy2t6AoSgFDn
+	 x39A4LyKiflmLikjgLv2jNVsGCwyqh797KdlHfGC952XWjVpR7lroqoJXtJTp4zfaRulf
+	 qmJKanHNg6oPaN/gIuMnHWiLfGhzn5hGBC5pdkoNy2KtuHLYITS/uiFTkIOeJJT0+eQrV
+	 sXlVKULcp5Q8N+LqPL2hSOhyD3BMAfbT+63HXlO+b1xlBDxeYuCALj0Q21KBFWeOLHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426221;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pVFOWhmc71SvXT9ftemLfvDYeypLPnhSskjErhVeQQI=;
-	b=NdOtx5w9s1wic2H+rwcI8QrCtAr871EJdGe2OHscp7zxanExT9bFHHFIdzoIc54ZBXSR
-	 byvuhd4xnXWuqinKVJ0RX2rAeIC1U46ReSfe40/153zvfb8XJupyU23GPLxId1yT5q8OP
-	 Z5m4Hw7/rbakEiSbvtcSlHkNrYl5h/h01JqNfml+Cn9nXubgsFepzzdvfSEYKG1JMM1BG
-	 6eNd4LgTi7YrZAIl3Qr+glGL9pSW3zWMxLPkNCFfPxMB1rneli6TiqpYjgOvUJHcIX1LK
-	 7GUhKrBEdfTn2Z+28taUSMu6Pa4+NMl2RMMYgQEGH9k52zbyiN8rhQrP0TKaHoTdzww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426270;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=25h7M7f79WLUUvhS4DorZHyXxa58z5haoR1FHA4vyD8=;
+	b=PEoE77g0gExdb1V7RtjNp6YVc1/5S75dNAxZ40hsh/gQ2JjC9Ro7TMCOHHVjkMj4xJ5N
+	 gr4Vt38JQiqxmnOe5oNulO+LVgHwfCJWa5aZWO+qPwPmqOh8ZNf2uSPpFe+IG2Cy5uRqk
+	 Wu++BnJR/XOARPMgTeKyjdktJjOjqyi/2io/vpUVRxPr9rS7OZHu+vBoNOpi9YyuwOniV
+	 ZW5hC7h9R5UIuiLHqCSXQUIeZA0J2l5JLjE82YvDHPZINHcjop4jSHXz8ucYvYWoOf4nW
+	 C3LFMP3MZCfY3SH7yUjrR2OcYWZDw18wfeKqHvHCzc3mbR4lC2AQyp8PUhWc+jY/Ssg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=esDYuokF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZ1UFMTy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B13606A320;
-	Wed, 16 Dec 2026 13:03:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FDDF606A31D;
+	Wed, 16 Dec 2026 13:04:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=esDYuokF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAA831F01566;
-	Wed, 16 Dec 2026 13:03:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797426221;
-	bh=pVFOWhmc71SvXT9ftemLfvDYeypLPnhSskjErhVeQQI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=esDYuokFHCZz4Px701VqFQBH1PNz/BaVjmrWxdEfpkOLceXzm3LqYmdDWm7JR33EK
-	 jOGR07AxI4eXLQu0w7F+UK36bUjrc/8PGewoPrpyr7gxtSkKhnX28k2NU4ooJQi9z3
-	 98rP8F+uo+z5nQbrUNsFcFXL83SmgwevYvF86r7I=
-Date: Wed, 16 Dec 2026 14:01:10 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Gabriel Almada <gabriel.lmd@gmail.com>
-Cc: stable@vger.kernel.org, maulik.shah@oss.qualcomm.com, tglx@kernel.org,
-	konrad.dybcio@oss.qualcomm.com, linux-arm-msm@vger.kernel.org
-Subject: Re: Backport request for 7.3.y: irqchip/qcom-pdc: Add purwa
- compatible for PDC secondary mode
-Message-ID: <2026121658-absurd-worsening-15fd@gregkh>
-References: <CAOusNrNLQxxgqWK96_ckiu0VYmAogPWtVo9cYQZqvLT6an=zkQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cZ1UFMTy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CA721F01566;
+	Wed, 16 Dec 2026 13:04:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797426269;
+	bh=25h7M7f79WLUUvhS4DorZHyXxa58z5haoR1FHA4vyD8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=cZ1UFMTy7XLUpPqXFUaMqM3lfFPszY+tkug0Jmqsjn37tKKOpdBkUO1mTCgr802rD
+	 +v4GkF9bjcEfIEQhWpiPhKiBH73jDsCjCANWLF/HQzSIwdt0n/MYDJeUgGXa7dSTZh
+	 NQqbXAmDsG0spI1KS/Wl1NgfieQLGBSpjR+4rg8XQfkIZMvL/vL3FA964RVvRcplLQ
+	 o79Bj2voAlkOqdJhbnW42FswPwVxoBUUn5ktI9bYSiJLCosUEzVCRu4lNTntTewM1k
+	 220HOaisd5b0+yG/NcASuiWr7IByl8mCFnj2+YlfpmqaTkuSzw0MFt/BtCpXdXiteG
+	 cqjdMckrfeuWw==
+Subject:
+ Re: [PATCH] can: virtio: clear vqs[] on error in virtio_can_find_vqs()
+From: netdev-bot+sashiko@kernel.org
+To: elkin@google.com
+Cc: harald.mommer@oss.qualcomm.com, mvaralar@redhat.com, mkl@pengutronix.de,
+ mailhol@kernel.org, virtualization@lists.linux.dev, linux-can@vger.kernel.org,
+ mst@redhat.com, llvm@lists.linux.dev, irogers@google.com,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, kuba@kernel.org
+Date: Wed, 16 Dec 2026 13:04:28 +0000
+Message-ID: <179742626857.3133.14554490153873412559@kernel.org>
+In-Reply-To: <20261214224801.2508494-1-elkin@google.com>
+References: <20261214224801.2508494-1-elkin@google.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -54,42 +64,127 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAOusNrNLQxxgqWK96_ckiu0VYmAogPWtVo9cYQZqvLT6an=zkQ@mail.gmail.com>
 
-On Wed, Dec 16, 2026 at 09:30:25AM -0300, Gabriel Almada wrote:
-> Hi,
-> 
-> I would like to ask whether this commit could be considered for 7.3.y:
-> 
-> 086eac130a94 ("irqchip/qcom-pdc: Add purwa compatible for PDC secondary mode")
-> 
-> It is the driver half of Maulik Shah's series "purwa: Drop the Hamoa
-> PDC workaround from purwa". The devicetree half of that series went
-> into 7.3.6 because it carries a Fixes tag:
-> 
-> 13ca1c0b7d8a ("arm64: dts: qcom: purwa: Drop the Hamoa workaround for PDC")
-> 
-> With only that half applied, purwa.dtsi declares "qcom,x1p42100-pdc",
-> but qcom-pdc.c in 7.3.y only switches the PDC to pass through mode
-> when the compatible is "qcom,x1e80100-pdc". On X1P42100 the PDC stays
-> in the secondary mode that the Windows firmware sets, and level
-> interrupts routed through it never clear.
-> 
-> I see this on a Lenovo IdeaPad Slim 3 15Q8X10 (83N3, X1-26-100) with
-> 7.3.8. The three hid-over-i2c interrupts (TLMM 19, 51 and 67 for
-> touchpad, touchscreen and keyboard) fire about 480 times per second
-> each. The touchpad is erratic, the log fills with "i2c_hid_get_input:
-> incomplete report" and suspend is aborted by those interrupts. Before
-> 7.3.6 purwa.dtsi used the X1E80100 compatible, so the driver did run
-> that code.
-> 
-> With 086eac130a94 applied on top of 7.3.8 the three counters stay at 1
-> after boot and do not increase. I checked that over 11 boots and have
-> used that kernel daily since 10 December. The commit applies cleanly
-> to 7.3.8 and 7.3.9.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Now queued up, thanks.
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-greg k-h
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] This patch stops the crash but leaves the device un-reset on
+  unbind after a failed resume.
+
+--
+
+can: virtio: clear vqs[] on error in virtio_can_find_vqs()
+
+This patch clears priv->vqs[] when virtio_find_vqs() fails in
+virtio_can_find_vqs(). Transports can leave ERR_PTR() or freed virtqueue
+pointers in the array when they fail. Without the clearing, a later
+virtio_can_remove() or virtio_can_freeze() after a failed restore passes
+those pointers to virtqueue_detach_unused_buf().
+
+> diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
+> index f67d0bf09681f..bcfa53ef0c02b 100644
+> --- a/drivers/net/can/virtio_can.c
+> +++ b/drivers/net/can/virtio_can.c
+> @@ -778,10 +778,15 @@ static int virtio_can_find_vqs(struct virtio_can_priv *priv)
+>  		{ "can-rx", virtio_can_rx_intr },
+>  		{ "can-state-ctrl", virtio_can_control_intr },
+>  	};
+> +	int err;
+>  
+>  	/* Find the queues. */
+> -	return virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
+> -			       vqs_info, NULL);
+> +	err = virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
+> +			      vqs_info, NULL);
+> +	if (err)
+> +		memset(priv->vqs, 0, sizeof(priv->vqs));
+
+[Severity: Medium]
+If the driver is unbound after a failed restore, is the device left
+without a reset?
+
+Suppose virtio_can_find_vqs() fails when called from virtio_can_restore().
+By then, virtio_device_restore_priv() has already set ACKNOWLEDGE, DRIVER
+and FEATURES_OK. It then adds FAILED:
+
+drivers/virtio/virtio.c:virtio_device_restore_priv() {
+    ...
+	if (restore) {
+		if (drv->restore) {
+			ret = drv->restore(dev);
+			if (ret)
+				goto err;
+		}
+    ...
+err:
+	virtio_add_status(dev, VIRTIO_CONFIG_S_FAILED);
+	return ret;
+}
+
+The device stays bound to virtio_can with that status. Now that vqs[] is
+all NULL, a later unbind goes through
+virtio_dev_remove()->virtio_can_remove()->virtio_can_del_vq(). That
+function returns before it reaches the only device reset on the remove
+path:
+
+drivers/net/can/virtio_can.c:virtio_can_del_vq() {
+    ...
+	if (!vq)
+		return;
+
+	/* Reset the device */
+	virtio_reset_device(vdev);
+    ...
+}
+
+The core expects the driver to have reset the device by this point:
+
+drivers/virtio/virtio.c:virtio_dev_remove() {
+    ...
+	drv->remove(dev);
+
+	/* Driver should have reset device. */
+	WARN_ON_ONCE(dev->config->get_status(dev));
+
+	/* Acknowledge the device's existence again. */
+	virtio_add_status(dev, VIRTIO_CONFIG_S_ACKNOWLEDGE);
+}
+
+Would this WARN_ON_ONCE() fire on the stale ACK|DRIVER|FEATURES_OK|FAILED
+status?
+
+After the WARN, ACKNOWLEDGE is ORed into the stale status. On a rebind,
+virtio_dev_probe() adds DRIVER and negotiates features without resetting
+first. At that point the device still reports FEATURES_OK|FAILED from the
+earlier session.
+
+Before this patch, vqs[VIRTIO_CAN_QUEUE_TX] was non-NULL, so the reset did
+run, but the bad pointer was used afterwards.
+
+Could virtio_reset_device() be moved ahead of the if (!vq) check in
+virtio_can_del_vq()? Another option is to reset unconditionally in
+virtio_can_remove(). Either way the new NULL guard stays and the reset
+that virtio_dev_remove() expects still happens.
+
+A similar WARN can already happen after other restore failures, such as
+devm_krealloc() or virtio_can_open() failing in virtio_can_restore(). In
+those cases virtio_can_del_vq() resets the device and clears vqs[], and
+then the core adds FAILED. Remove then skips the reset again. Moving the
+reset in the same way would fix both cases.
+
+> +
+> +	return err;
+>  }
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214224801.2508494-1-elkin%40google.com
