@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386836;
-	b=wehZHW0RDLPv5b6PF6TZeKF2cxIP2vWPd928EPeYqg9ZS9UmGVurAPKqtiqarHTI0R76
-	 6zSpt1WzoLMxRv3LrUbQyoA9X0A87rcNH+imjj+e3ghsXRebguZHR7m5evgzNDR5Zlu7B
-	 ws/eKwMVs1DuHrvG0ERgNQovXfvoTuVD025qvV42axgqPcdZnCsFgbbeO4wN1OUo0AVfk
-	 JoC4UvCvfAp9UU9BSU/IcaBcliOxxZCxFYMZInC4HIh36Ea8i2TfEWOqpL3gPLkWT/NDH
-	 evpzrPFRKkCVY8oVZjwc1CwNLf1m56axh9F+5yb4s0JxK7Ygx8qxyA3ulBTbT0J1vSw==
+	t=1797386837;
+	b=X40wzoLMfuh0mCoUD6VS2amKXcmF64d0VW4Im7Fg1j63Eep2m8p+QK8a9ruzPI1JFAGG
+	 5OK3+ui5f77lTqKKV5qDDmUBpRG3oql9n8a0EpLBRyl9BcFY5DG5UxPeBlhkpau0irMc1
+	 k6TP2fD4LooQoT/DAipNCDn4szClb0QafGWTSuIeyOK4Z3Mq3gym/J7bvTT17ZiYiMHKR
+	 z8v+TovARUaoVueaTUXOKDqLC/Epjwr52giala8YtlKKyQqrfx4/EPhEzTwUY1+Sk4p3H
+	 s+nThm/3AWVQnchQO8GcoBAwms2cjHZQ1l/VyHJO6L2tGv4Ky6Z+rg6U6OsJ3z1j3bQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386837;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CZHbphYuNwBqcEUJBuOLmbFv7TiIMGN4ev4AGEsmH2c=;
-	b=JNOjV0VxQLmZ09YaXKr7bjG2aSpbhR75k+BOj83EtJaGcN0NOQ6+kiOqNL39v5p0W790
-	 dGZfOI/ujqh5v+DSk4n6AHNpvmQzo0FEJN+kYjZdBGOzmxjULAdWJBRDB0LXmlvMjo2C2
-	 lJGnq2CBsyMPdOyAKOfpr3Awsa7i627W99Gh+L/mAR2o6KrSxgMSLM9xSkUTXEqCirKyw
-	 V6IAm9uQm1rR1aA4n4QrSqCctzfTg1YSTOHe2iBFEtUJ4gXTkJ2HBHi9CxZV9yPSw+8Kn
-	 sw25L1UanswQr1rxNPdL23p3p7j55d5+qyktoxw9cyMzed65NamflWn9dPUg4Cgf5gw==
+	bh=leEoW07iLH27NqhPnIKXob+jB3fMhT7ElXP2Jc/aypI=;
+	b=JvZbtYoBFk0D7SL2taxjCCLrzAIiMwA8CTPF/hw9hdcyrX88q56/lXpFC6aHvaapPW9j
+	 oz53TTf69dKfS6zLp6qLQEosVl4zFQprucPFe/1CY4WGxh8tEQL8LUZ2QfpyfppYOHqW2
+	 egRdw98TdTf98bgXI+1DGOsiWst3qKj+7sYNc02jQVN3K/fmv92uXV5UWenTLdBLP0I35
+	 7UhqIevnmf+YCBshRQWjhyUy3CBMikDCVbh+EdFJGvV19YiY/cICgbsktMdCUXDsY+jRs
+	 rFqLBQPuuqlf57kQjYnTPf/W+3+aF7Eebndh7BtL7ov14hFn3aqcD0C601zhajLi3vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWyRJa+m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsXlKk0m;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96AFE606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:07:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F4C3606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:07:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWyRJa+m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECB471F00936;
-	Wed, 16 Dec 2026 02:07:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsXlKk0m
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B483D1F01565;
+	Wed, 16 Dec 2026 02:07:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797386836;
-	bh=CZHbphYuNwBqcEUJBuOLmbFv7TiIMGN4ev4AGEsmH2c=;
+	s=k20260515; t=1797386837;
+	bh=leEoW07iLH27NqhPnIKXob+jB3fMhT7ElXP2Jc/aypI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RWyRJa+m72YM0INdFXwvoq2kY2lpqXOUujUyX4MiodPjUfS7MtaeKA2fxwsSU5/o5
-	 tA3sbGVIjJWPQey9tAjWZpALUUCroLwN4zwEHMMtVJwQKQY529MC8BgK9AlrnSYTfw
-	 xOGUx4GoQnmkZCDtZucVVvgdr/AG6Da7O3HpmwAjRi1tHtKUrgJkqOPQ+3cImGRVqn
-	 BKfxEACccQzWkmXInZfNgR4o1ilDhgGkyxRG5pjAA4JYVhaYufY3G+2YCvHlr9lZwr
-	 UQ3lDIhCXTumrirR7wYTo7Q4MDqMzHnHYeYL3Flla5U7E/Dreb8tpJflCxUVRBVjhY
-	 wHS8eq330wQtg==
+	b=EsXlKk0mjsIXHe8TMPnnlWIM5fAtwvHozmaSC+VBKfWSSerZFBC91rD3EcQ4zijkx
+	 hMTt0mrCmt7UdwgdfhaBSC1MKF5jgYF31afsiIG4KiiWpxUaX892IaIBFV6W8J6AvZ
+	 RVM4MB7HWImA2J0ZUaxvs0V+jxsrBgv2GTIUAedfl8JQ+OBRtcMfbQjCm4vyuACnm6
+	 PHSz+5PNNVyBP5KMU13KvVXI7/LRPUI9HGUPwIvT4GR6XWqP+GKTOlhnGDy2XpZXEg
+	 o05tbxnT2ZNa5IoTadCxtwRq2rqTECljWb4HBUW1y7Omt5oxxdnesiYOGCXpgDFrDM
+	 6D9Tn1LZLZ1dg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: "Markus Schneider-Pargmann (The Capable Hub)" <msp@baylibre.com>,
+Cc: David Carlier <devnexen@gmail.com>,
 	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 1/3] tracing: fprobe: Remove __packed from generic __fprobe_header
-Date: Tue, 15 Dec 2026 21:07:12 -0500
-Message-ID: <20261216020659.1505835-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y 2/3] fprobe: Terminate the fgraph_data list when the reservation is not filled
+Date: Tue, 15 Dec 2026 21:07:13 -0500
+Message-ID: <20261216020659.1505835-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121504-punctual-crock-95a5@gregkh>
+In-Reply-To: <20261216020659.1505835-1-sashal@kernel.org>
 References: <2026121504-punctual-crock-95a5@gregkh>
+ <20261216020659.1505835-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,45 +62,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "Markus Schneider-Pargmann (The Capable Hub)" <msp@baylibre.com>
+From: David Carlier <devnexen@gmail.com>
 
-[ Upstream commit b20c8177092f3ff4804e0271e3fd338d34e09097 ]
+[ Upstream commit 1d653a183973f5283a3db5a38cd5e195eb152244 ]
 
-fp pointer and unsigned long have the same size on all relevant
-architectures that build Linux. Furthermore this struct is only used in
-architectures that do not set ARCH_DEFINE_ENCODE_FPROBE_HEADER which is
-set only for 64bit architectures (apart from LoongArch).
+fprobe_fgraph_entry() reserves shadow stack space for every fprobe with
+an exit handler, but only fills it for those whose entry handler returns
+0. fgraph_reserve_data() does not clear the area, so fprobe_return()
+parses the unused tail as headers left over from an earlier call, and an
+exit handler can run twice or despite its entry handler asking to skip
+it.
 
-Both fields are aligned on these architectures so the struct with
-__packed and without it are the same.
+Write a zero word after the last entry to terminate the walk. A zeroed
+slot does not decode to a NULL fprobe on the arches that encode the
+header into one unsigned long, since arch_decode_fprobe_header_fp() ORs
+in FPROBE_HEADER_MSB_PATTERN, so make read_fprobe_header() return NULL
+for a zeroed slot.
 
-Remove the __packed as it is unnecessary.
+Link: https://lore.kernel.org/all/20260917212407.384468-1-devnexen@gmail.com/
 
-[Masami: Removed Fixes tag because this is not fixing any problem.]
-
-Link: https://lore.kernel.org/all/20260428-topic-fprobe-packed-v7-1-v1-1-9abc9b866b4c@baylibre.com/
-
-Signed-off-by: Markus Schneider-Pargmann (The Capable Hub) <msp@baylibre.com>
+Fixes: e0a384434ae1 ("tracing: fprobe: do not zero out unused fgraph_data")
+Cc: stable@vger.kernel.org
+Suggested-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: David Carlier <devnexen@gmail.com>
 Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 Stable-dep-of: 9b053c350a4a ("fprobe: Use unique IDs to tell fprobes apart")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/fprobe.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ kernel/trace/fprobe.c | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
-index a236baed157a4..6b1b832e488ef 100644
+index 6b1b832e488ef..5262a67f2aeff 100644
 --- a/kernel/trace/fprobe.c
 +++ b/kernel/trace/fprobe.c
-@@ -185,7 +185,7 @@ static inline void read_fprobe_header(unsigned long *stack,
- struct __fprobe_header {
- 	struct fprobe *fp;
- 	unsigned long size_words;
--} __packed;
-+};
+@@ -175,6 +175,11 @@ static inline bool write_fprobe_header(unsigned long *stack,
+ static inline void read_fprobe_header(unsigned long *stack,
+ 					struct fprobe **fp, unsigned int *size_words)
+ {
++	if (!*stack) {
++		*fp = NULL;
++		*size_words = 0;
++		return;
++	}
+ 	*fp = arch_decode_fprobe_header_fp(*stack);
+ 	*size_words = arch_decode_fprobe_header_size(*stack);
+ }
+@@ -207,6 +212,12 @@ static inline void read_fprobe_header(unsigned long *stack,
+ {
+ 	struct __fprobe_header *fph = (struct __fprobe_header *)stack;
  
- #define FPROBE_HEADER_SIZE_IN_LONG	SIZE_IN_LONG(sizeof(struct __fprobe_header))
++	if (!*stack) {
++		*fp = NULL;
++		*size_words = 0;
++		return;
++	}
++
+ 	*fp = fph->fp;
+ 	*size_words = fph->size_words;
+ }
+@@ -510,6 +521,10 @@ static int fprobe_fgraph_entry(struct ftrace_graph_ent *trace, struct fgraph_ops
+ 	if (used < reserved_words)
+ 		memset(fgraph_data + used, 0, reserved_words - used);
  
++	/* Terminate the list, fgraph_reserve_data() does not clear it. */
++	if (used && used < reserved_words)
++		fgraph_data[used] = 0;
++
+ 	/* If any exit_handler is set, data must be used. */
+ 	return used != 0;
+ }
 -- 
 2.53.0
 
