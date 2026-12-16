@@ -1,60 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436065;
-	b=qgoyw86Et9+CGcK4zK4oJxNWv7Gj3k2beWlevKxpiZMYTV2K1qe8VJ6oehdThAaI4K3J
-	 Aasc8N01pR8QfqozsWPOOVRmNkcXYl/wMNHGd4he+26f1aQgA7dFgYruVhJ1YDmCctasm
-	 pPrDEX/Rv+7Oyhr8gM+b0jhK1jN6SAi7AQLpn+rLWQ3WR1EmayC/HTDTFR5gOH734spfG
-	 3NvQS7RinSO31Xd1JWaRyHVt4+c9+XvM36MpJaU7KITJ0uUs/KPVs3cepqowHKcWfW9AN
-	 hDb8jPfAedEKnWHrPqOUVXK5IgxZKWJxA5diej8CYYjScx0gnceEZW8DcHcJRsA0nBA==
+	t=1797436063;
+	b=i/m0gi4xX1Ep5EO/qBUkuhYheLpHC3chhw39mos4lBFINUkrMOrjpcTQfLca5DwhPpJi
+	 w+Bwn2iJgrRp0sjBpAaEXgDi4HMeb7en535B1PUPOHT/OBT7rPU/HyfAiH/A8KgysLHrj
+	 Z12HJ24p3Ta43mskOWnPbOmKBUCZZRAcSccRTNm2kUGq2kpt1UuX7Arr1Ye5b/mu8bwVR
+	 AK7gZwdVw/OJHK/cJKoQQnnkkeEd6lEF/9wZ2xiM9Mmk2Pl2CyjOinc1VXr/xFCGklLwi
+	 nPnMZXcKlL+ql2tOk8XX33jisW6wznOPbcMjjKVZPIzLriIXmBEX7S0zeqoQjBFOoXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436065;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UsP3DFR+8OkRlS57UOITpH+N9+eeCsdst+kC2hltL/4=;
-	b=HHuu6x/MRnBZvfFs6fcxBQn7oPcijDYg6EkL9ySmlhBdPB3/EW6h9PdzBr9BX2LOkFHC
-	 HhsnIjqxs+J0QRlUd5+g3G+XYJO4HzJXbxrhd2VLpOfHhv+QKO78HzRbFJX9K+7NgysRo
-	 iQvOFgFe3AAjYow0HEs8IlS7Bguy0Zx1GXIGB7Hu7dQSTUmLhTDDPFKI+CQr8o8dELbJk
-	 zEbIy7Typ+xaX/yRrgyGPCrobtsmbTEV9dElyXAN0U0klCMG0rUdOjXWD+6vxydeE1dB0
-	 nabNz5VEEhBsMXOdCjKtY0r5SDKfMySqEW0WTv0CRomY4gS4LNtlxDHG2nvB1EFxECg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436063;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=RoqsyC9bskjY9igfLkQeTGxb8lGqp4OSrNJTvg96UgE=;
+	b=RYZPHSZOkyRhp4FZ+6pm5t+o6n6HXzCXTofpcS+9wfLQlseBrc5AxDzqXw5OqvZIEflk
+	 9Drs+Mg9lbEYLXHAihUrw05dofdLjuqu0TRQ3L+DiCv5lB4vt4bkRMEF4GPjNmKQJcSbi
+	 L5TC0IhZC6hPcu0IyXta9bEKTIQYa/ugMT8ZafOZYgt1oT7izWOAloak+v2eUOfa/9fQf
+	 bPuBie4U10RbYijx00ATuMCK07VK8y8S3msQRfUjS8kvUo+qHOjNKLgy6cF+oVy7Hwt3N
+	 QlbgL3B6Btfnw9J3GTU6gF/laZXUmwbcPv+65sqAuJ90ULap+vJT9jmOjV7qxQPxcCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qQFyfQVU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.de;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=nIHZose2;
+	arc=none smtp.remote-ip=44.246.68.102
+Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FB61606A338;
-	Wed, 16 Dec 2026 15:47:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8F4B606A31D;
+	Wed, 16 Dec 2026 15:47:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8F4B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qQFyfQVU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94BD81F01568;
-	Wed, 16 Dec 2026 15:47:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436065;
-	bh=UsP3DFR+8OkRlS57UOITpH+N9+eeCsdst+kC2hltL/4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=qQFyfQVUKt9fXrG9w9+QZdTChYwla8weKs3EOQKgQlogNnf6BUCJp46j6Q+qI0zwf
-	 XMNRKsIMmnojYUjmF+5A+XxrlUxG+U0Kf9Tfb9rXTQmNqZ2xUKnTmsWyKhTJgRNgLa
-	 n+iJsuqtOOZj7fKKYL2Zjk0FHVWFaDNdqAVpJ2cs=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Linus Walleij <linusw@kernel.org>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 7.3 0923/1124] mmc: sh_mmcif: rework sg_miter handling
-Date: Wed, 16 Dec 2026 15:51:04 +0100
-Message-ID: <20261216145405.915911634@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=nIHZose2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1797436062; x=1828972062;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=RoqsyC9bskjY9igfLkQeTGxb8lGqp4OSrNJTvg96UgE=;
+  b=nIHZose2Cr2jKA+qBPUkE/cEFUz63gE1Q2sh95UV6uG+9vOMlrfGar0Z
+   pLQC2XDQLboHYpJ5ZS8WkuCCdM4fLJC2ovmpioZsWVCzlEQN7hVYf4MrF
+   bTgnJ1psU8yZC1RppSQvv11zp3kWchWV7AGUwjf4lu+Fku/i1kemke7bZ
+   mUBReXYGf9A+TAGEZaROMXZhZgNVpIEqKIAFJQoPgYUmxNqiNdb+wEI8u
+   tz6pUKROQbtfKJ9RLCVv3B1zMRLPoZy/6pkC9cHk6Y5xfa1vxaFZP+CWH
+   o/nK0h6DfYkOwYRDdt7cT/fwCWeLINtcBrZNySqIof/ZY8gg1aUwCv+OR
+   w==;
+X-CSE-ConnectionGUID: ULZAXa/DRq6At/XWKFw9BA==
+X-CSE-MsgGUID: xxV7+C5DThuWXjzVsiXCfg==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37077051"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 15:47:40 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:9794]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
+ id 6fa7818f-e3e8-458c-9f57-c6e849940aa4; Wed, 16 Dec 2026 15:47:40 +0000 (UTC)
+X-Farcaster-Flow-ID: 6fa7818f-e3e8-458c-9f57-c6e849940aa4
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 15:47:39 +0000
+Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 15:47:38 +0000
+From: Bjoern Doebel <doebel@amazon.de>
+To: <stable@vger.kernel.org>
+CC: "David Hildenbrand (Arm)" <david@kernel.org>, <netdev@vger.kernel.org>,
+	Willem de Bruijn <willemb@google.com>, <gregkh@linuxfoundation.org>, "Bjoern
+ Doebel" <doebel@amazon.de>
+Subject: [PATCH 6.12 3/3] net: skbuff: limit folio refcount when splicing from sockets
+Date: Wed, 16 Dec 2026 15:47:29 +0000
+Message-ID: <20261216154731.936918-1-doebel@amazon.de>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <2026120755-uniquely-gauging-a0ef@gregkh>
+References: <2026120755-uniquely-gauging-a0ef@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,283 +85,176 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-------------------
+commit ee511454c59ba upstream.
 
-From: Arnd Bergmann <arnd@arndb.de>
+Various networking features support splicing data from sockets into
+pipes (TCP, AF_UNIX, KCM, kTLS), whereby spd_fill_page() takes an
+additional page reference for each fragment, while the skb keeps its own
+reference until it was fully consumed. This allows for exceeding folio
+refcount limits.
 
-commit d372d206e6e0eecbc8b0053617f686ba26d0b1b3 upstream.
+This is not specific to large pagecache folios, but with them it is a
+lot easier to reach the refcount limit, as page table mappings can cheaply
+create many references.
 
-This driver is the only one that uses sg_miter_next() to get a persistent
-mapping across interrupts, which prevents us from converting the internal
-kmap() to a local mapping using SG_MITER_LOCAL flag.
+Let's use try_get_page() in spd_fill_page() and stop splicing with
+-EFAULT if that fails. To propagate the error, add an "err" output
+parameter to spd_fill_page(), __splice_segment() and __skb_splice_bits().
 
-Linus previously attempted to use atomic mappings here, which failed
-for the same reason. I gave it another try, with a mapping that is only
-active during a single sh_mmcif_mread_block()/sh_mmcif_mwrite_block() call.
+If we could not splice anything, return the error from skb_splice_bits():
+returning 0 would make the callers (TCP, AF_UNIX, KCM, kTLS) report EOF,
+although data is still queued. The callers already handle errors.
 
-This is mainly a revert of the patch that fixed the command 18 timeout,
-but tries to solve the problem by updating and checking data->bytes_xfered
-to keep track of when the transfer is finished.
+Use -EFAULT, consistent with splice_folio_into_pipe().
 
-Instead of calling sg_miter_stop() on error or completion, this now
-always stops the iterator after the data transfer and restarts it during
-the following interrupt.
-
-As sashiko-bot comments, there is an inconsistency with the size of
-each transfer: The mmc core expects a transfer of size data->blksz, but
-the actual transfer is host->blocksize, which is read from a hardware
-register. To keep the behavior as close as possible to what it was before,
-I still advance the data->bytes_xfered and sgm->consumed values by
-the requested transfer size for single-block read/write, but advance
-them by the actually copied number of bytes for the partial transfers
-in the multi-block requests.
-
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-Fixes: 4d4a2c71b862 ("mmc: sh_mmcif: Advance sg_miter before reading blocks")
+Fixes: 800d8c63b2e9 ("shmem: add huge pages support")
+Fixes: 99cb0dbd47a1 ("mm,thp: add read-only THP support for (non-shmem) FS")
+Fixes: 793917d997df ("mm/readahead: Add large folio readahead")
 Cc: stable@vger.kernel.org
-Signed-off-by: Arnd Bergmann <arnd@arndb.de>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Tested-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-4-a6f600a5634a@kernel.org
+Reviewed-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ Backport to 6.12: only adjusted for context — the helper functions here
+  still take an extra pipe parameter that upstream has since dropped, so
+  the new error parameter is passed alongside it. ]
+Signed-off-by: Bjoern Doebel <doebel@amazon.de>
 ---
- drivers/mmc/host/sh_mmcif.c |   68 +++++++++++++++++---------------------------
- 1 file changed, 27 insertions(+), 41 deletions(-)
+ net/core/skbuff.c | 38 +++++++++++++++++++++++---------------
+ 1 file changed, 23 insertions(+), 15 deletions(-)
 
---- a/drivers/mmc/host/sh_mmcif.c
-+++ b/drivers/mmc/host/sh_mmcif.c
-@@ -607,7 +607,7 @@ static void sh_mmcif_single_read(struct
- 			   BLOCK_SIZE_MASK) + 3;
- 
- 	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
--		       SG_MITER_TO_SG);
-+		       SG_MITER_LOCAL | SG_MITER_TO_SG);
- 
- 	host->wait_for = MMCIF_WAIT_FOR_READ;
- 
-@@ -624,7 +624,6 @@ static bool sh_mmcif_read_block(struct s
- 	int i;
- 
- 	if (host->sd_error) {
--		sg_miter_stop(sgm);
- 		data->error = sh_mmcif_error_manage(host);
- 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
- 		return false;
-@@ -632,7 +631,6 @@ static bool sh_mmcif_read_block(struct s
- 
- 	if (!sg_miter_next(sgm)) {
- 		/* This should not happen on single blocks */
--		sg_miter_stop(sgm);
- 		return false;
- 	}
- 
-@@ -641,6 +639,8 @@ static bool sh_mmcif_read_block(struct s
- 	for (i = 0; i < host->blocksize / 4; i++)
- 		*p++ = sh_mmcif_readl(host->addr, MMCIF_CE_DATA);
- 
-+	data->bytes_xfered += data->blksz;
-+	sgm->consumed = data->blksz;
- 	sg_miter_stop(&host->sg_miter);
- 
- 	/* buffer read end */
-@@ -653,7 +653,6 @@ static bool sh_mmcif_read_block(struct s
- static void sh_mmcif_multi_read(struct sh_mmcif_host *host,
- 				struct mmc_request *mrq)
- {
--	struct sg_mapping_iter *sgm = &host->sg_miter;
- 	struct mmc_data *data = mrq->data;
- 
- 	if (!data->sg_len || !data->sg->length)
-@@ -662,14 +661,8 @@ static void sh_mmcif_multi_read(struct s
- 	host->blocksize = sh_mmcif_readl(host->addr, MMCIF_CE_BLOCK_SET) &
- 		BLOCK_SIZE_MASK;
- 
--	sg_miter_start(sgm, data->sg, data->sg_len,
--		       SG_MITER_TO_SG);
--
--	/* Advance to the first sglist entry */
--	if (!sg_miter_next(sgm)) {
--		sg_miter_stop(sgm);
--		return;
--	}
-+	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
-+		       SG_MITER_LOCAL | SG_MITER_TO_SG);
- 
- 	host->wait_for = MMCIF_WAIT_FOR_MREAD;
- 
-@@ -685,27 +678,26 @@ static bool sh_mmcif_mread_block(struct
- 	int i;
- 
- 	if (host->sd_error) {
--		sg_miter_stop(sgm);
- 		data->error = sh_mmcif_error_manage(host);
- 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
- 		return false;
- 	}
- 
-+	if (!sg_miter_next(sgm))
-+		return false;
-+
- 	p = sgm->addr;
- 
- 	for (i = 0; i < host->blocksize / 4; i++)
- 		*p++ = sh_mmcif_readl(host->addr, MMCIF_CE_DATA);
- 
-+	data->bytes_xfered += host->blocksize;
- 	sgm->consumed = host->blocksize;
-+	sg_miter_stop(sgm);
- 
- 	sh_mmcif_bitset(host, MMCIF_CE_INT_MASK, MASK_MBUFREN);
- 
--	if (!sg_miter_next(sgm)) {
--		sg_miter_stop(sgm);
--		return false;
--	}
--
--	return true;
-+	return data->bytes_xfered < data->blksz * data->blocks;
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index a81a2f66f6fbe..7bf493fc57d87 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -3129,13 +3129,14 @@ static bool spd_can_coalesce(const struct splice_pipe_desc *spd,
  }
  
- static void sh_mmcif_single_write(struct sh_mmcif_host *host,
-@@ -717,7 +709,7 @@ static void sh_mmcif_single_write(struct
- 			   BLOCK_SIZE_MASK) + 3;
- 
- 	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
--		       SG_MITER_FROM_SG);
-+		       SG_MITER_LOCAL | SG_MITER_FROM_SG);
- 
- 	host->wait_for = MMCIF_WAIT_FOR_WRITE;
- 
-@@ -734,7 +726,6 @@ static bool sh_mmcif_write_block(struct
- 	int i;
- 
- 	if (host->sd_error) {
--		sg_miter_stop(sgm);
- 		data->error = sh_mmcif_error_manage(host);
- 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
- 		return false;
-@@ -742,7 +733,6 @@ static bool sh_mmcif_write_block(struct
- 
- 	if (!sg_miter_next(sgm)) {
- 		/* This should not happen on single blocks */
--		sg_miter_stop(sgm);
- 		return false;
- 	}
- 
-@@ -751,6 +741,8 @@ static bool sh_mmcif_write_block(struct
- 	for (i = 0; i < host->blocksize / 4; i++)
- 		sh_mmcif_writel(host->addr, MMCIF_CE_DATA, *p++);
- 
-+	data->bytes_xfered += data->blksz;
-+	sgm->consumed = data->blksz;
- 	sg_miter_stop(&host->sg_miter);
- 
- 	/* buffer write end */
-@@ -763,7 +755,6 @@ static bool sh_mmcif_write_block(struct
- static void sh_mmcif_multi_write(struct sh_mmcif_host *host,
- 				struct mmc_request *mrq)
+ /*
+- * Fill page/offset/length into spd, if it can hold more pages.
++ * Fill page/offset/length into spd, if it can hold more pages and we can
++ * take a page reference.
+  */
+ static bool spd_fill_page(struct splice_pipe_desc *spd,
+ 			  struct pipe_inode_info *pipe, struct page *page,
+ 			  unsigned int *len, unsigned int offset,
+ 			  bool linear,
+-			  struct sock *sk)
++			  struct sock *sk, int *err)
  {
--	struct sg_mapping_iter *sgm = &host->sg_miter;
- 	struct mmc_data *data = mrq->data;
- 
- 	if (!data->sg_len || !data->sg->length)
-@@ -772,14 +763,8 @@ static void sh_mmcif_multi_write(struct
- 	host->blocksize = sh_mmcif_readl(host->addr, MMCIF_CE_BLOCK_SET) &
- 		BLOCK_SIZE_MASK;
- 
--	sg_miter_start(sgm, data->sg, data->sg_len,
--		       SG_MITER_FROM_SG);
--
--	/* Advance to the first sglist entry */
--	if (!sg_miter_next(sgm)) {
--		sg_miter_stop(sgm);
--		return;
--	}
-+	sg_miter_start(&host->sg_miter, data->sg, data->sg_len,
-+		       SG_MITER_LOCAL | SG_MITER_FROM_SG);
- 
- 	host->wait_for = MMCIF_WAIT_FOR_MWRITE;
- 
-@@ -795,27 +780,26 @@ static bool sh_mmcif_mwrite_block(struct
- 	int i;
- 
- 	if (host->sd_error) {
--		sg_miter_stop(sgm);
- 		data->error = sh_mmcif_error_manage(host);
- 		dev_dbg(dev, "%s(): %d\n", __func__, data->error);
+ 	if (unlikely(spd->nr_pages == MAX_SKB_FRAGS))
+ 		return true;
+@@ -3149,7 +3150,10 @@ static bool spd_fill_page(struct splice_pipe_desc *spd,
+ 		spd->partial[spd->nr_pages - 1].len += *len;
  		return false;
  	}
+-	get_page(page);
++	if (!try_get_page(page)) {
++		*err = -EFAULT;
++		return true;
++	}
+ 	spd->pages[spd->nr_pages] = page;
+ 	spd->partial[spd->nr_pages].len = *len;
+ 	spd->partial[spd->nr_pages].offset = offset;
+@@ -3163,7 +3167,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
+ 			     unsigned int *len,
+ 			     struct splice_pipe_desc *spd, bool linear,
+ 			     struct sock *sk,
+-			     struct pipe_inode_info *pipe)
++			     struct pipe_inode_info *pipe, int *err)
+ {
+ 	if (!*len)
+ 		return true;
+@@ -3183,7 +3187,7 @@ static bool __splice_segment(struct page *page, unsigned int poff,
+ 		unsigned int flen = min(*len, plen);
  
-+	if (!sg_miter_next(sgm))
-+		return false;
-+
- 	p = sgm->addr;
+ 		if (spd_fill_page(spd, pipe, page, &flen, poff,
+-				  linear, sk))
++				  linear, sk, err))
+ 			return true;
+ 		poff += flen;
+ 		plen -= flen;
+@@ -3195,11 +3199,12 @@ static bool __splice_segment(struct page *page, unsigned int poff,
  
- 	for (i = 0; i < host->blocksize / 4; i++)
- 		sh_mmcif_writel(host->addr, MMCIF_CE_DATA, *p++);
+ /*
+  * Map linear and fragment data from the skb to spd. It reports true if the
+- * pipe is full or if we already spliced the requested length.
++ * pipe is full, if we already spliced the requested length, or on error.
+  */
+ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
+ 			      unsigned int *offset, unsigned int *len,
+-			      struct splice_pipe_desc *spd, struct sock *sk)
++			      struct splice_pipe_desc *spd, struct sock *sk,
++			      int *err)
+ {
+ 	int seg;
+ 	struct sk_buff *iter;
+@@ -3214,7 +3219,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
+ 			     skb_headlen(skb),
+ 			     offset, len, spd,
+ 			     skb_head_is_locked(skb),
+-			     sk, pipe))
++			     sk, pipe, err))
+ 		return true;
  
-+	data->bytes_xfered += host->blocksize;
- 	sgm->consumed = host->blocksize;
--
--	if (!sg_miter_next(sgm)) {
--		sg_miter_stop(sgm);
--		return false;
--	}
-+	sg_miter_stop(sgm);
+ 	/*
+@@ -3231,7 +3236,7 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
  
- 	sh_mmcif_bitset(host, MMCIF_CE_INT_MASK, MASK_MBUFWEN);
- 
--	return true;
-+	return data->bytes_xfered < data->blksz * data->blocks;
- }
- 
- static void sh_mmcif_get_response(struct sh_mmcif_host *host,
-@@ -1206,6 +1190,8 @@ static bool sh_mmcif_end_cmd(struct sh_m
- 			dmaengine_terminate_sync(host->chan_rx);
- 		else
- 			dmaengine_terminate_sync(host->chan_tx);
-+	} else {
-+		data->bytes_xfered = data->blksz * data->blocks;
+ 		if (__splice_segment(skb_frag_page(f),
+ 				     skb_frag_off(f), skb_frag_size(f),
+-				     offset, len, spd, false, sk, pipe))
++				     offset, len, spd, false, sk, pipe, err))
+ 			return true;
  	}
  
- 	return false;
-@@ -1267,6 +1253,7 @@ static irqreturn_t sh_mmcif_irqt(int irq
- 		break;
- 	case MMCIF_WAIT_FOR_STOP:
- 		if (host->sd_error) {
-+			mrq->data->bytes_xfered = 0;
- 			mrq->stop->error = sh_mmcif_error_manage(host);
- 			dev_dbg(dev, "%s(): %d\n", __func__, mrq->stop->error);
- 			break;
-@@ -1277,6 +1264,7 @@ static irqreturn_t sh_mmcif_irqt(int irq
- 	case MMCIF_WAIT_FOR_READ_END:
- 	case MMCIF_WAIT_FOR_WRITE_END:
- 		if (host->sd_error) {
-+			mrq->data->bytes_xfered = 0;
- 			mrq->data->error = sh_mmcif_error_manage(host);
- 			dev_dbg(dev, "%s(): %d\n", __func__, mrq->data->error);
+@@ -3241,10 +3246,10 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
+ 			continue;
  		}
-@@ -1294,9 +1282,6 @@ static irqreturn_t sh_mmcif_irqt(int irq
- 
- 	if (host->wait_for != MMCIF_WAIT_FOR_STOP) {
- 		struct mmc_data *data = mrq->data;
--		if (!mrq->cmd->error && data && !data->error)
--			data->bytes_xfered =
--				data->blocks * data->blksz;
- 
- 		if (mrq->stop && !mrq->cmd->error && (!data || !data->error)) {
- 			sh_mmcif_stop_cmd(host, mrq);
-@@ -1401,6 +1386,7 @@ static void sh_mmcif_timeout_work(struct
- 		BUG();
+ 		/* __skb_splice_bits() only fails if the output has no room
+-		 * left, so no point in going over the frag_list for the error
+-		 * case.
++		 * left or on error, so no point in going over the frag_list
++		 * for the error case.
+ 		 */
+-		if (__skb_splice_bits(iter, pipe, offset, len, spd, sk))
++		if (__skb_splice_bits(iter, pipe, offset, len, spd, sk, err))
+ 			return true;
  	}
  
-+	mrq->data->bytes_xfered = 0;
- 	host->state = STATE_IDLE;
- 	host->wait_for = MMCIF_WAIT_FOR_REQUEST;
- 	host->mrq = NULL;
-
+@@ -3253,7 +3258,8 @@ static bool __skb_splice_bits(struct sk_buff *skb, struct pipe_inode_info *pipe,
+ 
+ /*
+  * Map data from the skb to a pipe. Should handle both the linear part,
+- * the fragments, and the frag list.
++ * the fragments, and the frag list. Returns the number of bytes spliced,
++ * or an error if splicing failed.
+  */
+ int skb_splice_bits(struct sk_buff *skb, struct sock *sk, unsigned int offset,
+ 		    struct pipe_inode_info *pipe, unsigned int tlen,
+@@ -3268,12 +3274,14 @@ int skb_splice_bits(struct sk_buff *skb, struct sock *sk, unsigned int offset,
+ 		.ops = &nosteal_pipe_buf_ops,
+ 		.spd_release = sock_spd_release,
+ 	};
+-	int ret = 0;
++	int ret = 0, err = 0;
+ 
+-	__skb_splice_bits(skb, pipe, &offset, &tlen, &spd, sk);
++	__skb_splice_bits(skb, pipe, &offset, &tlen, &spd, sk, &err);
+ 
+ 	if (spd.nr_pages)
+ 		ret = splice_to_pipe(pipe, &spd);
++	else if (err)
++		ret = err;
+ 
+ 	return ret;
+ }
+-- 
+2.50.1
 
