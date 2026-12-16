@@ -1,95 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439692;
-	b=UPSXzhVzUizxzHJe6iHsphwz/Qk78Fc1JrGDNtJ+rGw1++jQ1qo0aQpyxACJbsXwJiAi
-	 5ejQ7rHi0iLAHIzocJBcO9uVkWJgTR4DGLx2AYwlvdad678DB/AZh64BREU09OJUOAEGq
-	 5Vw88bDk2Rk+cdnMe2cnyraZJf5CJBUpXIpUhba4jsclyTaDLJSsdqvGvcOn43116KB1S
-	 J7h/s7fE/aOFwcTK0YFUgT/OnI96sxW8b+eYnwFcdIyTtBiYH8Hco06aSxKGntj1O0T+o
-	 naWdWHHDPCfnmKYwRbuNHZLvMh6lhw43fpgJW6n+Sz1E69V4R8nXo0/0+L/e53JtZaw==
+	t=1797439694;
+	b=RSykg7K0AkAS2BfvOl0rw8+1N4pWBB//qehWsAVJVoitiEmN9U3XVEJKlSjnOjWqblTo
+	 DExTdvRYW/Xi6OdbnRP2NoYRzVLQ6vqYJTw+WTPz6avbJVIbeVThXqTwh5um7cYpxbHY1
+	 uSzm0eGp2hpOVc52zpSyWzvTqpFcutxAZKJ2nqgSXG2+dfNiBsiraG+gw8/ebfczmiKz8
+	 soFt8TRIJAJE2v+8Z3X/Aud8CK4zxfyqt9gnuBmruh0HPzSo5lOQBMkMTP4bngE/NIIxK
+	 1fcFyTn8muebzaM3WD5K5cyzj0S+M9cwqPtbiUc2oVn52bTSE6+c+uhJqUCSzt987xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439692;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fYgnpk76SbhaHgRK66bne9AMEJNw2GsCM3yKmPLfQ30=;
-	b=H6f3nKXEK1SqrOaXkjOJTXythPkGJ9UqX75XjH61TT303rd5SqNUXIcHc0v2UaXEILjA
-	 ERZjwK1GFsykgj+XAU15D7YBJ5RCXU4TA4LzsFC4aPyWHkBzhoPBX7xpYs/Vww9sY4/n5
-	 VSLyJWRJHZTG44oE4F6UaMSe5OFJ1grLa1trHDJOnUaDizL8CDxAwoFEqBaEirI9HfTYX
-	 TAarEkUTj1vl3NYD9Sgwo4ka8aTGjER2OQmMQARDfZPgetOzmZIyoyS/TH9rQTBG/rJLP
-	 j5x0XRAmwd2s9pmHo1bzdVmdefqkovIb4tf0MaATkjICuMDljhkgvMre6OOw1NaBrMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439694;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SVomnGzG8SHdYaEqdH6z4Hkr3XUtZ9R30WhIXlPjjBI=;
+	b=Qy8UQ2emp49o8tS+Vo/Y2E15dzO15NMWpYe8KXRv5H2F1Bq2I9ekANaCNQN8adbFUw1S
+	 q8zhfprK9JNrmzYHKleMPfFT3X5VRSNpWw3uBfEnDM+nyTrKg6mx7KXc2JhHAYE4E+tHH
+	 G6y8cx3wnllEYJbX1SoVlk7NYWg79rVBWMUc3uKVMMIhT3+9lmopJHaBEuX8B6xeaCkr3
+	 3B2t/zT8txznx9PLWy3X/9q+XmdCAlW3ZvSVwyFGH3/AvpwAolqfRnwqt0Ulfl4RiOP3o
+	 VFtdAipBrL2XkKjbtxub5ljO66GJhwWRDTwJeHVHGcl/bYJ0kA5mmkpYmV6DY7DZytQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bd9pQXoo;
-	arc=none smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UtG74SYd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A49A1606A32D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 16:48:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A49A1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1B59606A32F;
+	Wed, 16 Dec 2026 16:48:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bd9pQXoo
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38692f62b22so4178078eec.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:48:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797439691; x=1798044491; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fYgnpk76SbhaHgRK66bne9AMEJNw2GsCM3yKmPLfQ30=;
-        b=Bd9pQXoo8WV3K4ACq7xugbme8eX4mr5jSPbYxF7vdyuQj+dgf1ooKMZobxmdaJKl+v
-         ysGRs0DC4lZq07oVdl9xwAplpSjVgEbQ6S/EIL+hyV1Pmj4kSyI5IaoTJrfkzypjayH1
-         5gBlFZM5kzZx1BIJTepLR/D5x+0b+pJJNDsXo415i8j2vwu6ira/WXwO+OzHs7qo6XAA
-         KXrFiLxrCyn2Kt0uEEzBmRgpf3TJ30ahSG+duuKzUvZjxylRqK+bZ+56l690ujsQOWKg
-         xYzI7yu5Cj2/nXW5lRX3gMqt0PtslXwR/LwSRThLaqYo9hWneFXaEKOwa/oyH2pEMgCz
-         kYvw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797439691; x=1798044491;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=fYgnpk76SbhaHgRK66bne9AMEJNw2GsCM3yKmPLfQ30=;
-        b=1PIKXJ4N9tb1dTrl3xf3h+4/V3tuEiade1oYz6gPE1Xq2mTpmsw1RGKHvusDeVDLv3
-         KqjqverFixQHFmJn5dyCuUrErg1exNjKTeS9jO5Bus2Ci+6eIaHXBIgDaxWs3P9mTSx6
-         wh1eWPEbmG5HMWg6o3Gpy07FkcyeSDH2aLGdc44k+/6VkRWVg5vU2fARehe+gzfISEVI
-         +mTfhihpjJcpV0fOUQSTtbaGqEGDCfM+yGOLbI5FsDoLsNyFu4+WMxgWvm9sO+1Ga5Y4
-         iO7bEWWq7AW8kUUBnG7Q2nrqilfBpiWqMNi9vvVRS9Xv6pWKQfIGnK32MQfjLPgD8GoA
-         maJw==
-X-Forwarded-Encrypted: i=1; AL+hErFEtpfur8e0kOdm6HDvYBE9r5ZtB06bT0LNC62VQZVVleMvu0TN0lW+nIO3rH3QD3pkCjP4gTs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGpJw3EmFi0ZDOP1ip7FG2MZA9tKwcncVuNzytUaH6ucQEqTZWz
-	k6aqca2ly6gbgJpWH06hOS30rTn3mKUKeLqxqaWf41sG8M1j8TLfdO4=
-X-Gm-Gg: AZFdTZeQYt11XDrVwhH6TtpnwlHg6oCoBpLtmxKTCHoWDokZal1CYhyYiEalucNc91c
-	d0xW35GdC/S/3Z0iJWppUXjoYq8mVmQy7y9wkcW65EuP8u/tWsxfe5sTNCgKg7l61KCs3Dxn9xw
-	Sw0tt3uJ5P/WBk9RT8YYvtLrHeLtHqLlIzhhwNSo6a6vPHbtSgsUQVPcW7Qa7DheBvdW0Q7Omxi
-	Zrvazhil20oRMXWNo6Qw4Zzob+RAUwKgk5gPf7QFb+yQOBPwcvMQdQBAGXT64vJ8cBQCvqy5QxK
-	/uyDpLuF1wnNB2S855BnKM8YzpUr+RGzYtYJbeZgD8tTR1BzhhNQSVgL05RAg/c+NTOpw0M9Lrp
-	gTbnRLXZjhbBQM8XpBXk6Liq0AbdYtrQwjtiFeHZ5wslThiV9YO4xUsed3DNaUl6FuRsviIj+XW
-	Jx/Pej4nzSI6SjNOHduubAXyw6pLh9Kxs7KtuI/DPP/k51VJNLWh+YyzhR/1qU8X+jIx320sJ84
-	Mk/fH1UyFpXxDE282N7yxu/QpjcqBgo29y1hIG8XIYgGSGpdO857GapzJQFfkCriDiY5y8T1npr
-	A0U2vQnx6w4BD38XUNz2gpuZG//P9mWi4PUF9ZvZJ+0c2EdMzOvvwpt4SkF9PN6FidHxjU0E6Hr
-	CmAwUtbO1z6vZxeMozrn7qn4cmpLcPjKuxLU=
-X-Received: by 2002:a05:693c:65d9:b0:38a:5951:97b7 with SMTP id 5a478bee46e88-38a595198e8mr2487011eec.2.1797439690357;
-        Wed, 16 Dec 2026 08:48:10 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:f436:49d7:b03e:eb57])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a003basm12705915eec.14.2026.12.16.08.48.08
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 16 Dec 2026 08:48:10 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Vadim Pasternak <vadimp@nvidia.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] platform/mellanox: mlxreg-hotplug: Clear hpdev.pdev after unregistering it
-Date: Thu, 17 Dec 2026 00:48:05 +0800
-Message-ID: <rc-300c-20261202-vc-208-a44952eafb34@gmail.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UtG74SYd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DC4A1F00936;
+	Wed, 16 Dec 2026 16:48:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797439693;
+	bh=SVomnGzG8SHdYaEqdH6z4Hkr3XUtZ9R30WhIXlPjjBI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UtG74SYdcJkMWLbJoXpV+mmuYqZnhwMzIh5h+xXnVuexZV/qzYfghywDI9As/rlni
+	 O4omUF/KqKa4ccMKcBH1VoDTdH5nMat2035hGHTzupjop8sIZnTRWOFqB625PkCQ5+
+	 3fhJnef8uIccbvv5Pvkw/r6BQj3SRzFeRk7u3KKI=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Guixin Liu <kanie@linux.alibaba.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>
+Subject: [PATCH 6.18 787/986] nvme-fc: fix use-after-free in nvme_fc_match_disconn_ls()
+Date: Wed, 16 Dec 2026 15:50:46 +0100
+Message-ID: <20261216145347.787053103@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
+References: <20261216145329.350441726@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,52 +64,85 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mlxreg_hotplug_device_destroy() unregisters data->hpdev.pdev for
-MLXREG_HOTPLUG_DEVICE_PLATFORM_ACTION items (the line cards of the
-modular systems) but, unlike the I2C branch, leaves the pointer set.
-The data lives in static tables in mlx-platform, and
-mlxreg_hotplug_unset_irq() destroys every slot on remove. So once a line
-card has been extracted, a root unbind or unload of mlxreg-hotplug
-unregisters the freed platform device again, running device_del() and
-put_device() on freed memory. The same happens on the second unbind
-after an unbind/bind cycle with a line card present.
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-Clear data->hpdev.pdev after unregistering it, as the
-MLXREG_HOTPLUG_DEVICE_DEFAULT_ACTION branch does for its client and
-adapter.
+------------------
 
-Fixes: bb1023b6da37 ("platform/mellanox: mlxreg-hotplug: Extend logic for hotplug devices operations")
+From: Guixin Liu <kanie@linux.alibaba.com>
+
+commit 02b9aa085f50f0a97d3e52a45a2eea86fbb79be2 upstream.
+
+Commit b71cbcf7d170e ("nvme-fc: don't hold rport lock when putting ctrl")
+dropped the rport lock inside the loop to put the reference of a
+non-matching controller, because nvme_fc_ctrl_free() takes the rport
+lock to unlink the controller. But no iterator is sound across that
+drop: with list_for_each_entry_safe() the prefetched next entry can be
+freed in the window, and with a plain iterator the loop's own
+nvme_fc_ctrl_put() can be the final reference, freeing the current
+entry before the iterator reads its ->next pointer.
+
+The reference dance is unnecessary in the first place. An entry cannot
+leave ctrl_list while rport->lock is held, as the final put unlinks it
+under that very lock, so association_id can be inspected under
+ctrl->lock without holding a reference. Take a reference only for the
+matching controller, still under the rport lock, and hand it to the
+caller as before. The loop then no longer needs to drop the lock at
+all, which also removes the reason the lock was dropped for in the
+first place.
+
+Fixes: b71cbcf7d170e ("nvme-fc: don't hold rport lock when putting ctrl")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
-Yuanfu Xie's patch [1] changes work initialization in probe.
-This patch covers the hotplug device teardown path.
+ drivers/nvme/host/fc.c |   22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-[1] https://lore.kernel.org/r/20261212044200.2936825-1-yuanfuxie@stu.pku.edu.cn
-
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y CONFIG_MELLANOX_PLATFORM=y CONFIG_MLXREG_HOTPLUG=m (object only, no new warnings).
-Not runtime-tested.
-Trigger: root unbinding or unloading mlxreg-hotplug (or mlx-platform) after a line card was extracted, or a second unbind after an unbind/bind cycle with a line card present; NVIDIA modular switches (DMI board VMOD0011) only, and only root controls the unbind.
-Found by our LLM-integrated static analysis tool under development.
-
- drivers/platform/mellanox/mlxreg-hotplug.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/platform/mellanox/mlxreg-hotplug.c b/drivers/platform/mellanox/mlxreg-hotplug.c
-index 79a9d38440a4..ca10649b3ffb 100644
---- a/drivers/platform/mellanox/mlxreg-hotplug.c
-+++ b/drivers/platform/mellanox/mlxreg-hotplug.c
-@@ -193,8 +193,10 @@ mlxreg_hotplug_device_destroy(struct mlxreg_hotplug_priv_data *priv,
+--- a/drivers/nvme/host/fc.c
++++ b/drivers/nvme/host/fc.c
+@@ -1468,29 +1468,31 @@ nvme_fc_match_disconn_ls(struct nvme_fc_
+ {
+ 	struct fcnvme_ls_disconnect_assoc_rqst *rqst =
+ 					&lsop->rqstbuf->rq_dis_assoc;
+-	struct nvme_fc_ctrl *ctrl, *tmp, *ret = NULL;
++	struct nvme_fc_ctrl *ctrl, *ret = NULL;
+ 	struct nvmefc_ls_rcv_op *oldls = NULL;
+ 	u64 association_id = be64_to_cpu(rqst->associd.association_id);
+ 	unsigned long flags;
+ 
+ 	spin_lock_irqsave(&rport->lock, flags);
+ 
+-	list_for_each_entry_safe(ctrl, tmp, &rport->ctrl_list, ctrl_list) {
+-		if (!nvme_fc_ctrl_get(ctrl))
+-			continue;
++	list_for_each_entry(ctrl, &rport->ctrl_list, ctrl_list) {
+ 		spin_lock(&ctrl->lock);
+ 		if (association_id == ctrl->association_id) {
+-			oldls = ctrl->rcv_disconn;
+-			ctrl->rcv_disconn = lsop;
+-			ret = ctrl;
++			/*
++			 * Entries cannot leave the list while rport->lock is
++			 * held, so they can be inspected without a reference.
++			 * Only the match needs one, for the caller.
++			 */
++			if (nvme_fc_ctrl_get(ctrl)) {
++				oldls = ctrl->rcv_disconn;
++				ctrl->rcv_disconn = lsop;
++				ret = ctrl;
++			}
  		}
- 		break;
- 	case MLXREG_HOTPLUG_DEVICE_PLATFORM_ACTION:
--		if (data->hpdev.pdev)
-+		if (data->hpdev.pdev) {
- 			platform_device_unregister(data->hpdev.pdev);
-+			data->hpdev.pdev = NULL;
-+		}
- 		break;
- 	default:
- 		break;
+ 		spin_unlock(&ctrl->lock);
+ 		if (ret)
+ 			/* leave the ctrl get reference */
+ 			break;
+-		spin_unlock_irqrestore(&rport->lock, flags);
+-		nvme_fc_ctrl_put(ctrl);
+-		spin_lock_irqsave(&rport->lock, flags);
+ 	}
+ 
+ 	spin_unlock_irqrestore(&rport->lock, flags);
 
-base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+
