@@ -1,58 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444150;
-	b=h4kGZRsRlFXQavIpH0ECKDYe6UzHtEBJOFX5C16p/1JInz2tG11dWrql6pLAjNiKgNdq
-	 0pRi1vlW8cDSa33NvW7KytxWWqn7k9dzpMlblK1QYSaPz/sYkRnU+RC4RBPidARGrQJw5
-	 B+dHJvvRpryQS7QEMDdSdbDwDWqJrdCXrlkjeaPWSWQfjZuALHdvr88zseYBioNPoJTcZ
-	 duBOTjxNntqHjfgMTeTpGm7QWNhIj4yUE+m3hzCpqrvlwnhaTPM7Rbo2G9FuKq5/0+PVo
-	 U2LFCNm3FtnrBVstuMpovzD5mSDO6NXR/BsDT504yoyN4GroW4FXUGJVvbx4ZbtzSnQ==
+	t=1797444151;
+	b=CfJJomsipSge3E0/Fm3faXrBn2DZ3T+jhd0h43z3C7cOrWgxvhAfkDjgY0AYlu/mf825
+	 fFCDicsF9z8SflRBdujAA8fUlVpcb4ADay8v35/cp1RfxbtkDZKQDx/r5zmV0Mh7p2Q7f
+	 QSbSiYKtWEfsJrAGLwIJEWzAOtJ8wZPj8TIxoCndHG6bWYgj9g6TDTklXS5HcEEwaFd3K
+	 yJJV2/7ZPeisKW7b2VhykNx7bdyavjg24egpthSLrlF/EvzgEAacF3SoL0AnbpFXclepY
+	 wjEEmgZWqPbGWSrfBRfIbGjZibv0IZSzh6N6CWT123vvIoUPr8pnQDwmdSZxUSZCy6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444150;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FdIr3Grzo18yKHXQ4ono+r/lE2lI1x9fE9CDFrA9JIw=;
-	b=Jaxm6GPsxKqTxG0fm66Ln2UcDnVjL6Th9qCd3k/MkklNYZUo4GrmaxdCymw7VMcbBHQi
-	 RJUZVGTQRFAYLRwCEDKE23uds2KlKYWpwaGsBmFgW4fXUAovjktKNXnrlHkG/Fmd30UOj
-	 4nFhYzg1dhYk0+eUTZd44t+k3P9PNorrG8Dl2mFBaMORYdT7wMELEsGAwzZ2MHOhIuRUu
-	 HkWKhuI/AdroxJY17Zbnnco2YzJHNQV2L68sDYb3LGhbPqHy/Nn80oV3Qs/6Wxq5tPfJd
-	 Ft2DPYW/7m/Hre+AbsePLf/FOhSdvfwyi/fgAOG9uENXXmVt+XeVMFRXT40cDB1JMbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444151;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=l29NRayuKZebn92XHgD3SnfG3m03tiKhKbSQ3njNG3E=;
+	b=hx81vKGP883xl+8FLzSJlhHvWUt+C0yhx7oxc2j53DTqToB20E2K5l98bhWKMANn86yX
+	 yMZ+EmpZzvVdgwvwp5qIFMYIqxY8xdV1uYXf7ougnqmhOkx9t+0BgMH8P33dr9yej6lYV
+	 xz0Lsd+Mv/9VisB1ONApi8Wr/Q4tsYQzWnI4TauFjKps6DD5WMo/x4VGLg0QpX1IuBpRs
+	 LSgWeBtWGUoCzCnOICnNQVjFBsWlPqu6mspU4kQwBCkVqhXOuWOagDcRFgzHICAG6mEqP
+	 lBMvVc2snvI7koxvE+SUVQ7V5jfYNifb6Ad4KWodcLJM2HV2Jjq75F85nLUJWYBw/gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bSG4Ttmi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=upKti0OE;
+	arc=none smtp.remote-ip=195.10.208.55
+Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9C2A606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9D8606A31D;
 	Wed, 16 Dec 2026 18:02:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE9D8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bSG4Ttmi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22AE41F00936;
-	Wed, 16 Dec 2026 18:02:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797444150;
-	bh=FdIr3Grzo18yKHXQ4ono+r/lE2lI1x9fE9CDFrA9JIw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bSG4Ttmi18Xk+gMzmWXocKI+oIji1xmURyn/Zaz31KYTiY6kn9AHGeGC6uuJuhJ9w
-	 mA8is8RwdLUHmUdbZHDG2588jtxOL5oL9rQXYVKPL9OU+44Kaq3dJKx2zuQHHWlUQo
-	 2bemLRR5399CD/R6Xfd9e6nhy+jKOdNkBarIxD9Q=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Usama Arif <usama.arif@linux.dev>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Ingo Molnar <mingo@kernel.org>
-Subject: [PATCH 6.6 608/631] perf/core: Dont let BPF programs read an uninitialized sample address
-Date: Wed, 16 Dec 2026 15:53:04 +0100
-Message-ID: <20261216145310.408782079@linuxfoundation.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=upKti0OE
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jqMFZ6FbczNkN3;
+	Wed, 16 Dec 2026 19:02:26 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797444146;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=l29NRayuKZebn92XHgD3SnfG3m03tiKhKbSQ3njNG3E=;
+	b=upKti0OETEy+C7Zif8jKgN0J0RKGXZsZJ5u4x9HMeyA4Rd2+1/rei6GUCJZhTpTdtKRSHo
+	ROVUdZdetebOIIRu8x8JVxP/lSGh8zzbL4L5Q08BgtN6or/eneYLmwdLaSOlSBp7LhHEYp
+	ZYfkrJLwobbBxekhJKGN3WP/+8KcPhkzNkrcK606AdV+Vd3l6euqyKMIXvnjL9a03hPTFf
+	2/r5RWF374I1ANvsWza2+6CzFELk5PPgjiNSHo16MpRZeVwCaxMynQ1voxBLzM1Rq0Udib
+	syhpp3XoIeU9TL4z9PPI836N41H85vInIPP3ZNmz0e50kTVSRbyYVIAubrZqoA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: lvjunyu <lvjunyu@cmss.chinamobile.com>
+Cc: pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	netfilter-devel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	coreteam@netfilter.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v5 2/2] netfilter: nf_flow_table: Fix stale outer UDP checksum in the fastpath
+Date: Wed, 16 Dec 2026 19:02:16 +0100
+Message-ID: <20261216180216.937044-1-ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
-References: <20261216145253.832805489@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+In-Reply-To: <20261214110255.103097-3-lvjunyu@cmss.chinamobile.com>
+References: <20261214110255.103097-1-lvjunyu@cmss.chinamobile.com> <20261214110255.103097-3-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,60 +79,70 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jqMFZ6FbczNkN3
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+On Mon, 14 Dec 2026 19:02:55 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
+> diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+> index 19cafae748ab..6468bfcd4fe3 100644
+> --- a/net/netfilter/nf_flow_table_ip.c
+> +++ b/net/netfilter/nf_flow_table_ip.c
+> @@ -59,8 +59,31 @@ static void nf_flow_nat_ip_udp(struct sk_buff *skb, unsigned int thoff,
+>  
+>  	udph = (void *)(skb_network_header(skb) + thoff);
+>  	if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) {
+> +		/* Same LCO state as __udp_manip_pkt() in the conntrack
+> +		 * NAT path: for encapsulated CHECKSUM_PARTIAL,
+> +		 * non-GSO packets, udp_set_csum() writes a complete
+> +		 * checksum into uh->check while csum_start points at
+> +		 * the inner transport header.  inet_proto_csum_replace4()
+> +		 * would take the pseudohdr seed branch and apply the
+> +		 * address delta with the wrong sign.  Temporarily flip
+> +		 * ip_summed so the complete-checksum path is used.
+> +		 */
+> +		bool lco = nf_flow_skb_lco(skb, &udph->check);
+> +
+> +		/* nocheck tunnels keep a zero outer checksum, mirror
+> +		 * the !!hdr->check gate in udp_manip_pkt().
+> +		 */
+> +		if (lco && !udph->check)
+> +			return;
+> +
+> +		if (lco)
+> +			skb->ip_summed = CHECKSUM_NONE;
+> +
+>  		inet_proto_csum_replace4(&udph->check, skb, addr,
+>  					 new_addr, true);
+> +
+> +		if (lco)
+> +			skb->ip_summed = CHECKSUM_PARTIAL;
+>  		if (!udph->check)
+>  			udph->check = CSUM_MANGLED_0;
+>  	}
 
-------------------
+If the LCO handling is moved into inet_proto_csum_replace* (see 1/2),
+nf_flow_skb_lco and the temporary ip_summed flips in all three
+nf_flow_nat_*_udp helpers can be dropped.
 
-From: Usama Arif <usama.arif@linux.dev>
+That said, this patch fixes the non-GSO lco case but gating the
+zero-checksum check on lco only still leaves GSO nocheck packets broken
+(which is a pre-existing issue in nf_flow_table): for a GSO packet over
+a nocheck tunnel (e.g. default IPv4 VXLAN with noudpcsum, or Geneve
+carrying inner TCP TSO), udp_set_csum sets uh->check = 0 while
+skb->ip_summed stays CHECKSUM_PARTIAL and skb_is_gso(skb) is true.
+inet_proto_csum_replace4 then ends up overwriting udph->check from 0
+with the IP address delta and, and the receiver drops them.
 
-commit c9ef606bc68a7bbbaa5fc9cef968a5226c12a283 upstream.
+Rather than checking if (lco && !udph->check), couldn't we simply
+change if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) to just
+if (udph->check) in nf_flow_nat_{ip,ipv6,port}_udp, mirroring the
+!!hdr->check gate in udp_manip_pkt? For a valid CHECKSUM_PARTIAL UDP
+packet, the uncomplemented pseudo-header seed can never be 0 anyway
+(proto=17 and len >= 8 guarantee a non-zero 1's-complement sum), so
+if (udph->check) should fix both non-GSO and GSO nocheck tunnels
+cleanly.
 
-A BPF program attached to a perf event gets a struct
-bpf_perf_event_data, and reading its addr field turns into a load from
-the perf_sample_data the sample is being assembled in. The verifier
-allows that load no matter which fields the event samples.
+Regards,
 
-perf_sample_data_init() used to store the address unconditionally, so
-the program read 0 when there was none. To touch fewer cachelines, it
-now stores the address only when it is non-zero, and
-perf_prepare_sample() fills it in only when the event samples it
-(PERF_SAMPLE_ADDR, PHYS_ADDR or DATA_PAGE_SIZE). For all other events,
-including context switches, cpu-clock and hardware counters like
-cycles, the program reads whatever was left in that stack slot, often a
-kernel pointer.
-
-Kernels built with CONFIG_INIT_STACK_ALL_ZERO, the default when the
-compiler supports it, mostly hide this by clearing the struct on
-function entry. With INIT_STACK_ALL_PATTERN the program reads the fill
-pattern instead.
-
-Clear the address before running the program if nobody filled it in,
-the same way the SIGTRAP path already checks PERF_SAMPLE_ADDR before
-using it. Events without a BPF program are not affected.
-
-Fixes: 7b0846301531 ("perf: Use sample_flags for addr")
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261119211235.99805-3-usama.arif@linux.dev
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- kernel/events/core.c |    3 +++
- 1 file changed, 3 insertions(+)
-
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -9641,6 +9641,9 @@ static int bpf_overflow_handler(struct p
- 	prog = READ_ONCE(event->prog);
- 	if (prog) {
- 		perf_prepare_sample(data, event, regs);
-+		/* bpf_perf_event_data::addr is readable without PERF_SAMPLE_ADDR */
-+		if (!(data->sample_flags & PERF_SAMPLE_ADDR))
-+			data->addr = 0;
- 		ret = bpf_prog_run(prog, &ctx);
- 	}
- 	rcu_read_unlock();
-
-
+-- 
+Ralf Lici
+Mandelbit Srl
