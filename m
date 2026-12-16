@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420569;
-	b=ywZ+8ifFE88HIKLRKotMy2LHj+01Qo01XIIiBNlt9s3VuraOdrhhd16q8bvdUnnux8h2
-	 HME6k9dhj2gBs2Uy8Oby/WvR1s5NqiW92ifTXWVKzRr9he1sZ03Adaa5Y0fkte0uI03jy
-	 Ej/JscEBmgfjNE9uHrMTZK8ATiExIg3kPNSB4JNhVeUM69SZ3RmpqokqQ7Nfnl/PAhJeh
-	 bXmMu50p04Rt6bB1uUusRTDtYVK6qQ4P6UOUZX9U64/3ejlYyTYOdJIUTYrukPZQkiZTN
-	 RNlU5cJF7FUSXn93ucZUAifAJHxQcyGzP3qGpkmmhL7x7RWpVd60M3z/HP+P/HJE9ww==
+	t=1797420572;
+	b=Gdn8j1+fiK3UwQBytRwdAtzNLX5367A2ZlaSU9i/7E5bSJsEivCmHUgdQt5BWv2C6yUr
+	 yJ14z0UIZwc7AYWGRH+peKLn3nk2EaZeMXIzSPJ1+p8/MkdZI9mzQRLMsislEi7vfgzI7
+	 Pe12XKYTtGstgS+3BG4R2+H+mUGiV6v8TfUV70SFVU37jiqKwITAXuqgPHkkmNAGHeZ4z
+	 2usXeUeQ6ulnw84e0ev0yp4slKMlDg20Befv9+bxdDEnhVQSfEHxNwxiyKAfcyNewPqjE
+	 +Vd7EndzycBtEzZ2/9x//fXT4chl05XdxLNg3u5Pc07fUb8BMPP4BeVlH7mHZhiUxWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420572;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=50/jbbjGERPZcSnMs32L3yW63LgOj/f/3nTjFi3H1Ek=;
-	b=BJTXgHjwsokqLASdWsnH+1+9rIvPisBPyZZXxdjKAxjPINdpCUOle3vDmZzPQ8GU18+0
-	 0wOYVj19UMcloqzzUuSw7wlIKXReYLcK75cCZmAWHe19rM6x9S55L9NZw3mPD63hM2TvY
-	 eppZSopLnI2Jh64ff75na5d8WuuRQV2cB8SPpQJoQPXmOpeWtpSkrdHvXHA1IQPtf7/hb
-	 yiei0volTUXOwUnudLQimH4DwGDERY2ttt9DbO+slxNPtOs6i/VHrEml0s3rIInWDKFgP
-	 t+JGRyHme7P2bzrq9EllXfxO405u3mScqdEhQnkNEsPb0KaJ+3rfXN58nZyBrAKbjUQ==
+	bh=yBzaV2K0II2H13+sjyfEtxImj4kmeojtu5fljRqPHzM=;
+	b=BXn7X81ZSPsXUoHybEcrO/CcVsjoCUsJ+WwtKYMyzT029nDvMlr0Yd8zIABfGSREZdQw
+	 r5CdT/NBEejyoqKWRIlRCSHVyOzsIAtHCs8TMCGaDm/cleQ9QHjUcWeD5ZnvMJwiqAeHK
+	 qdQxeemiwves0Wxi2+q0/z0BcecIWy9Iz9B85va0CqZYlIpEhEsUyGTmhz7B94Smn7xqW
+	 EOhyYQrkEa6QU7+fb8/tBhFT8av7nkrBCw52yexI3kOlXUQEDqVSGP4rIpmWjnlEa5IEv
+	 MCuj8KnMXvs6bGx7bmKQA0B7bS15zKSFjljGOUoz/64igNt3dLBBvET+7M0X0MCXGBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2ON9d4bj;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="PdW/YQgo";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1224606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:29:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA644606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:29:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2ON9d4bj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 313F31F00936;
-	Wed, 16 Dec 2026 11:29:29 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PdW/YQgo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05DB01F00936;
+	Wed, 16 Dec 2026 11:29:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420569;
-	bh=50/jbbjGERPZcSnMs32L3yW63LgOj/f/3nTjFi3H1Ek=;
+	s=korg; t=1797420572;
+	bh=yBzaV2K0II2H13+sjyfEtxImj4kmeojtu5fljRqPHzM=;
 	h=Subject:To:Cc:From:Date;
-	b=2ON9d4bjiiHh43dGSH39I9vIw6wjuC/fpRkkp/5gAnnpp//2qZ/F80U5YQDr7n3Nb
-	 8Nb/3w1vG0i9xyD7elK/W5ZfPnuODYMDvhvyhVgo8Ky/4G3IhWm4qHdEqwJY9Rn15f
-	 Mad/0yC6sbSZL1B7GztJvE+0jMAHSEODZBJxN8Es=
-Subject: FAILED: patch "[PATCH] virtiofs: fix forget leak on submount unmount" failed to apply to 7.3-stable tree
+	b=PdW/YQgo/L1kgVS3o1VrHWND3DJdG33hJG721tNb7oRdz4L6PuHDeUL6+NXAGT6/m
+	 DeomXf3RcIayy1JvzRvKZUwFJrEkK5olJ0ha+pheUEuOZrTvQZBGYlpXiZbthUPqVv
+	 uO9oXrZRgHHTXPMD8zX7GZkAy7VLYt49a4XUHd0M=
+Subject: FAILED: patch "[PATCH] virtiofs: fix forget leak on submount unmount" failed to apply to 6.18-stable tree
 To: mszeredi@redhat.com,gmaglione@redhat.com,liwang@kylinos.cn,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:46:57 +0100
-Message-ID: <2026121657-giddiness-swivel-baf1@gregkh>
+Date: Wed, 16 Dec 2026 10:46:58 +0100
+Message-ID: <2026121658-survey-anyhow-21f1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 19b83abcff62ebe2e32d8c1ff512ceabf7fafbe7
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121657-giddiness-swivel-baf1@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121658-survey-anyhow-21f1@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
