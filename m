@@ -1,66 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.248
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435942;
-	b=uqwXcj+yKmimbA/jj/j46yJE4RfRJjcDGDF/Y9j4IxlSiL7ZTX/n7d0DJqb1ZTOFScxq
-	 iZie/kf5YilkUD0QudUafnS3cmoo9u3YzqU6M3lIZdW2OW6JExdo7iGvzHmQqL/PVXPtn
-	 MqnzVC6QprFOTpYsFaq4E7RWeO8xkuvLo+quICdqZUHYvmTaGefmnZxHBaAksnkzK5+Vt
-	 Jda/1bpzEzO+W7tAddHWpp6TgZOURKz6TgnrV+rTGvV+1Z5E1PXqBPCNZm91F/gU5XELn
-	 HgmhyJrnJZE0RYKS3mDmpBwde7aGrL8BbeUtMK/r6mKuuYR7fpS95c7H8v61COLUGxg==
+	t=1797435943;
+	b=cbkkYDgrDiLUSF1CGMJ8EuERd06N9KRzs/Vx4grsZJsgNT5MUBxsE4k2Oo+RYu8Rddov
+	 Q2+TRsITv3lpJy7eoZjqq5692xbrBXPjpdeOnG2HAGRr/nJOXpjjiNk53DG1fdornTz+g
+	 6Y2E+RTcpk7NHVAl3Ky0D/bVH2TmPLTgdWXYotUtXUeBqys0vBzVZolN6q8eHotnCYSW1
+	 OojbXZu+6iWcxkeCGDR9JMTRlwIyD1iL557HuWDveh82reQ6tAWlf5XpxB+tLaZcBKkXs
+	 g3go5BlPxTF78UR79OhaXGpkyn1Ry1NVNj//rIEHrUs3ElNO4KgM6k10gjUq6DTmDUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435942;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cRA/M16YEylDz2FdB2MylIeCrhQZB2SZROY3844316c=;
-	b=tKfLjQuJxmhU9SX10euc4l9Wy1h7FRleKoGAjNSHMlzFoHVWmTbCC9VaJuEIBn2+WOch
-	 Eg1wnqGEoC51DmZYDwlTeqr50adyzwWKNvNyFC23Qy+gHJmg1cxteR5ygaXNXUlfvzWwa
-	 nAdtImwDYtR3AMRLK4vbHxn5UtedkOz5dGqg5pdErgFWILVjuxfykd1G4bKRz9gdXSIDL
-	 LK0N3r1YNE4ePubtaoYmxr0NUlfxJ4Qu0n8hoKq/ALbS187V+PmbfkboXjHSnE+K0FNB6
-	 fVyHT7PS5I0oFa5gW0E6FCMK6d8zAWE6CPtS8BGRH+Z0LgRtF6C49FGAMRksGibdsaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435943;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=JRmDZRV67Yf7KxF8kSW2XKZtF11vrVBgJEZL/yO8MNs=;
+	b=f2Glz3xQzbhjgq8Y8e12Uf5JSO5p7VD30wmDy6PqDWAYQUpiJbOUZSfndRZ1lQO0qfiy
+	 Mw+zXlrXJgenZvTR2KLrL7cokvuEq2BVrrhszhmfRleQmDusFm/mf6YA1FuEPEUFG/N+t
+	 A599l0KHzctGCCZdiW2Yqj52aIgA2am1BbWhEofJOjFucCoxpVaOoQJKALyVbZoYqS9iO
+	 jHZwV3N55ZCt9ffvcQxf2/05HO75L49N10AznMF+qBZqADAGibS31dTuzK7/2tu0R+Vlt
+	 0OPUObZxnpVqr6Te+/BwjnzmUo8GBDkqb1qMUrDnpfmneUyb6MnYYUc6K6uyRgmmx6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iJvmJD0z;
-	arc=none smtp.remote-ip=95.215.58.248
-Received: from mta1.migadu.com (out-248.mta1.migadu.com [95.215.58.248])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uFo4wM1M;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E22A606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E22A606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 103F7606A320;
+	Wed, 16 Dec 2026 15:45:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iJvmJD0z
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=z6eInDikCoE+YVHsIUsObsm45cJaG4vCPPespaZKUVQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797435939; v=1; x=1798040739;
- b=iJvmJD0zuR7fgKpGtf57xcYrj6yekOdmx3S8IXiT9+Vld3muL+jN9Ya2n4Fh/79y4cSCCplG
- JD9LWVAjTjVhHV4TjMg4zz5Lza2V/FkeYaT0266pqQ67NWUzY0iI6jQSHbAMICfvtk/jsX5OWX/
- Fp13HJWN04abgqmDyN+hJr7Y=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 374bfa03b43a2368;
-	Wed, 16 Dec 2026 15:45:39 +0000
-X-Mizu-Trace-ID: 374bfa03b43a2368
-X-Migadu-Flow: FLOW_OUT
-From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-To: gregkh@linuxfoundation.org
-Cc: hang.zhengyang1010@gmail.com,
-	stable@vger.kernel.org,
-	tj@kernel.org,
-	jserv@ccns.ncku.edu.tw,
-	chia7712@gmail.com,
-	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
-Subject: [PATCH 7.3.y] sched_ext: Don't enable a task twice when it migrates during fork
-Date: Wed, 16 Dec 2026 23:45:14 +0800
-Message-ID: <20261216154525.20828-1-cheng-yang.chou@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <2026121519-unabashed-victory-1d77@gregkh>
-References: <2026121519-unabashed-victory-1d77@gregkh>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uFo4wM1M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6713E1F00936;
+	Wed, 16 Dec 2026 15:45:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797435942;
+	bh=JRmDZRV67Yf7KxF8kSW2XKZtF11vrVBgJEZL/yO8MNs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=uFo4wM1MuSG26C63GY4skgjkuYqveMRDdwEK1NYyRpnHTlSVc0wbDnndO8b1dfqGd
+	 ikLl+WXBdCas3v7wC6xT572RZKSzy5zNQkOOannQ2rF+kcgnyHa5ED3QvU4XF7zu1p
+	 NOiSWE3qPT50bBi+yuEB7gPLgh9LJYf+pNtQ0sQY=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Lee Jones <lee@kernel.org>,
+	David Heidelberg <david@ixit.cz>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Subject: [PATCH 7.3 0879/1124] Input: stmfts - fix i2c_smbus_read_i2c_block_data() check in status sysfs
+Date: Wed, 16 Dec 2026 15:50:20 +0100
+Message-ID: <20261216145404.831259081@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,104 +64,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-commit c65f28c86c4b80643df67e5835c2f6fc3e9dbefa upstream.
+------------------
 
-A cgroup.procs write can migrate a new task between cgroup_post_fork()
-and scx_post_fork(), while it is still in SCX_TASK_INIT. If the new
-cgroup belongs to another scheduler, scx_rehome_task() sets the task
-READY there and, on the ext class, enables it. scx_post_fork() then does
-the same again, so ops.enable() runs twice, or the state check warns
-about READY -> READY.
+From: Lee Jones <lee@kernel.org>
 
-Leave such a task at INIT in scx_rehome_task() and let scx_post_fork()
-finish it under the rq lock, as the previous patch made it do.
+commit 82ebdcc2716d4d21acdc61fbe76bd3368f645148 upstream.
 
-Fixes: bf9dee58ab56 ("sched_ext: Re-home tasks on cgroup migration")
-Cc: stable@vger.kernel.org # v7.3+
-Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-[ chengyang: context only, 7.3's scx_rehome_task() takes the
-  sched_change guard without scx_prepare_task_sched_change() ]
-Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+i2c_smbus_read_i2c_block_data() returns the positive byte count on
+success or a negative error code on failure.  stmfts_sysfs_read_status()
+checks if (err) and returns err directly, so a normal 4-byte read
+returns 4 without formatting buf (exposing unpopulated sysfs buffer
+bytes), while a 0-byte read formats uninitialised stack memory.
+
+Return negative errors immediately and require sizeof(status) bytes to
+be read, matching stmfts_read_system_info().
+
+Fixes: 78bcac7b2ae1 ("Input: add support for the STMicroelectronics FingerTip touchscreen")
+Closes: https://sashiko.dev/#/bug/linux-bd87edf0-6f79-4318-8780-d69205787e7d
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+Reviewed-by: David Heidelberg <david@ixit.cz>
+Link: https://patch.msgid.link/20261127201050.3532488-6-lee@kernel.org
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
+ drivers/input/touchscreen/stmfts.c |    5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Built on v7.3.9 plus Sasha's three 7.3.y sched_ext backports from
-2026-12-15 with CONFIG_SCHED_CLASS_EXT=y.
-
- kernel/sched/ext/ext.c |  8 ++++----
- kernel/sched/ext/sub.c | 27 ++++++++++++++++++++-------
- 2 files changed, 24 insertions(+), 11 deletions(-)
-
-diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
-index 14436b2d8e37..eab78e5fbe75 100644
---- a/kernel/sched/ext/ext.c
-+++ b/kernel/sched/ext/ext.c
-@@ -4422,10 +4422,10 @@ void scx_post_fork(struct task_struct *p)
- 		 * Enable @p now if it is on the ext class. Otherwise,
- 		 * switching_to_scx() enables it if it ever switches over.
- 		 *
--		 * A class switch before this point leaves enabling @p to us.
--		 * Set %READY and test the class under the rq lock it holds, so
--		 * that it can't run between the two and enable @p twice or not
--		 * at all.
-+		 * Only we move @p from %INIT to %READY. Until then, a class
-+		 * switch or a re-home leaves enabling @p to us. Set %READY and
-+		 * test the class under the rq lock they hold, so that neither
-+		 * can run between the two and enable @p twice or not at all.
- 		 */
- 		rq = task_rq_lock(p, &rf);
- 		scx_set_task_state(p, SCX_TASK_READY);
-diff --git a/kernel/sched/ext/sub.c b/kernel/sched/ext/sub.c
-index c06017429890..9613f81bca69 100644
---- a/kernel/sched/ext/sub.c
-+++ b/kernel/sched/ext/sub.c
-@@ -1467,24 +1467,37 @@ void drain_descendants(struct scx_sched *sch)
-  * @to: sched taking over @p, @p's init on it already complete
-  * @p: task to re-home
-  *
-- * Exit @p from its current sched and switch it over to @to, overriding the
-- * state to %SCX_TASK_READY to account for the already completed init. A task
-- * on a non-ext class, possible under an %SCX_OPS_SWITCH_PARTIAL root, stays
-- * %READY and is enabled by switching_to_scx() if it switches over.
-+ * Exit @p from its current sched and switch it over to @to, normally overriding
-+ * the state to %SCX_TASK_READY to account for the already completed init. A
-+ * task on a non-ext class, possible under an %SCX_OPS_SWITCH_PARTIAL root,
-+ * stays %READY and is enabled by switching_to_scx() if it switches over.
-+ *
-+ * The exception is a task still being forked, which a cgroup migration can
-+ * reach between cgroup_post_fork() and scx_post_fork(), at %SCX_TASK_INIT.
-+ * scx_post_fork() makes @p %READY on @to and enables it if it is on the ext
-+ * class, so leave @p at %INIT. Making @p %READY here too would enable it twice
-+ * or trigger a READY -> READY validation failure.
-  */
- static void scx_rehome_task(struct scx_sched *to, struct task_struct *p)
- {
-+	u32 state;
-+
- 	lockdep_assert_held(&p->pi_lock);
- 	lockdep_assert_rq_held(task_rq(p));
+--- a/drivers/input/touchscreen/stmfts.c
++++ b/drivers/input/touchscreen/stmfts.c
+@@ -455,9 +455,12 @@ static ssize_t stmfts_sysfs_read_status(
  
-+	/* the exit and re-init below overwrite it, read it first */
-+	state = scx_get_task_state(p);
+ 	err = i2c_smbus_read_i2c_block_data(sdata->client, STMFTS_READ_STATUS,
+ 					    sizeof(status), status);
+-	if (err)
++	if (err < 0)
+ 		return err;
+ 
++	if (err != sizeof(status))
++		return -EIO;
 +
- 	scoped_guard (sched_change, p, DEQUEUE_SAVE | DEQUEUE_MOVE) {
- 		scx_disable_and_exit_task(scx_task_sched(p), p);
- 		scx_set_task_state(p, SCX_TASK_INIT_BEGIN);
- 		scx_set_task_state(p, SCX_TASK_INIT);
- 		scx_set_task_sched(p, to);
--		scx_set_task_state(p, SCX_TASK_READY);
--		if (p->sched_class == &ext_sched_class)
--			scx_enable_task(to, p);
-+		if (state != SCX_TASK_INIT) {
-+			scx_set_task_state(p, SCX_TASK_READY);
-+			if (p->sched_class == &ext_sched_class)
-+				scx_enable_task(to, p);
-+		}
- 	}
+ 	return sysfs_emit(buf, "%#02x\n", status[0]);
  }
  
--- 
-2.56.0
+
 
