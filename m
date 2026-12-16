@@ -1,110 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797433243;
-	b=bGbgyKJnTm3Xgsl1k/TIefWBXYY5n0l15ZzK9YDok1qQPf2nSHBOm9t+sDcUmnPkHpGz
-	 UOTFVkTZircRnnePGM4QWqoTqePA3VuDdEFW1VHrUJym+poh/b16OSejK/+VqYkaX/tnI
-	 Tfdz/yWekatEP8IuhEHv4WZq2V9QAj0+lfksmKKXQWlfJCuWE7KBSXmHuSfmtZ8AcfZ5t
-	 McuBsnK3TzhlfVUu3N92IOX+q8rMXj1iIfa1mbwUJkYz/nY0LHyILEMUmuYcIdM/oIq2N
-	 X8+6mIBBYoAXhtl99E+HlHde5/fxUJpnXnuF3j/z7Ht5VVb4/OIlvvcQuWZTvgvJxZQ==
+	b=kR39A0v8IILbiI0b4V7415CJ5P+4C+2HqH+HDqZbA/76Rg0I4upNngKMmAIx/nsLjNgP
+	 kjVat5qUAr0/JElSIYe96KkqdEX5GUNI1UhUefPZBa+SZadD/WwToU5CdCSxOCoDHQNZk
+	 OygbenCmaNlKJVbfoMP9ZaR4QZULO03kLsXXx2AwvQ1HC+ZbzE4Sv0fVFBUyuvBZABtNZ
+	 sZtB4PkNBd9m147/3bdkeKTmGzbsDI99IDKYF04CXaPV4lE1UA4lD2riCsaVROZj03ywk
+	 jvbdMgb/Oym1t6WLspodCI5KoBdN2IeDjnKAXvb6rfue52SP+lRSGCMYV2FpaIjcb2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797433243;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=V6eYLVvNuVK1BJaJkJhd5w/tuQE4ZX3fmjp15QHr9g0=;
-	b=fZ0EBLuuhh1yMqrx9VG1rGWHbJ2g4EaYvYS+e0wY8pHGd6hIwyCev01Q+1svUs4l9cWO
-	 jwjOs5deY3qhMpFcZZIRnlpII2sgD8OxmOu8mtuvqSnA2zwzg2ZdmAqPPkvoKVMtg7SJ2
-	 ghXJwrx4mzVovYKeb3/qKwSL1UX4nLNeBAlKYLjOXKyvEgt67rwxoZXoLo6aHdoFeAG6F
-	 0Gmfn/DOvaoIiqxtVV84tzG1kybQU07NEX9ayU4DhDBGhFNeVIh+QA6GfO0QFUx89tUhP
-	 zNUcjpxhRGe14XU1f9rWCWaUrZxRd/aNeJ5WOIJzll+g9AfZ37jLcfp846ZNdid+BVA==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=q3nX00CW9ih0J1IpzbjqhnPZDiBWvwNw0N1YCn/JeEw=;
+	b=Yzv5OKezjeg6jC/J2DtxaMOpbqFsrmAcObSPJIwo68Eih1eB7i+CYM4x7xO0BlpIaqwo
+	 EkOZnNk7yTkXxzYNY8YTS/USovYrZPQPFxItLhjc8NrnUH7XeX2c0HqFwMhBKZWb61Op9
+	 Fb+TbAwWq37y9buHvCevVDU8rEGM3+v3OGeV62J5Mus7juulAAjSYbhuvfJ035PPVcJA8
+	 bYnPrDXzKsEkFA3qOmXIEOgp6oCf/kdOtBRN3a0M5DJlUFjdKaGHqX3ToJlc8O0/ArQPu
+	 5/yOkWD5QMxrW3FWjdqRFJYHnlGtpVQMUrlY08SBgU5zoprdfOy/jyC31ZElnJ2ogZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=pRU+TX3s;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=07H4Pz1Y;
-	arc=none smtp.remote-ip=103.168.172.148
-Received: from fout-a5-smtp.messagingengine.com (fout-a5-smtp.messagingengine.com [103.168.172.148])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=miCXvIeS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6CB5606A324
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:00:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6CB5606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 542C5606A32C;
+	Wed, 16 Dec 2026 15:00:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=pRU+TX3s;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=07H4Pz1Y
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.phl.internal (Postfix) with ESMTP id 0307BEC021C
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:00:41 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Wed, 16 Dec 2026 10:00:42 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797433235;
-	 x=1797519635; bh=V6eYLVvNuVK1BJaJkJhd5w/tuQE4ZX3fmjp15QHr9g0=; b=
-	pRU+TX3sm2KMi+WKf9gGcZPn/hKIFHsc3heTHZOg2AJGseymRmz2rAlYOKvSY1bA
-	Xxkfbk4xbJ9PVRXDrFq2Yh82auZk1j0WyyghkRpmOlMTP74ZVrDwSqaeo0/k7CYd
-	fEDS5IBfdsnDo+MQFZD2PQUBh2P4AHre2jbq5iRt41iVh8UbqFrDSmXhfCPiI//S
-	VJtQfWGpztvdrEB6iBGHYwM9VjMdhdWAYMfaqai5DVev2ptItAJk6hVdAwp7CpHu
-	VF7ZRZK1Z3KQ/5RgPAnffPJ8UVtDTjcH7MHwPR5Sybs8vcbKwaJNPrgZHOATUYEJ
-	JIYLIYGIcg/tkLdduxYglg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797433235; x=
-	1797519635; bh=V6eYLVvNuVK1BJaJkJhd5w/tuQE4ZX3fmjp15QHr9g0=; b=0
-	7H4Pz1YOTwQc5bjKJ8WqCl5iG/Y+ExUyRmp7ss4guQJsOXyPewbcB6k/3TK1hNJk
-	HmYhvP9MVZxF5r0TnuQM3EQPR7WSPVP4f+7ctIY/nCGxHygPod3ASXLh9WlLbabp
-	DE95Kef5gHKhBZ1/B8EMhnKGs2mgT+csMt98yDEZr80dk34O8nrLGvtpwm2pS3N0
-	xmGGUzASVkPOuYNyn0j/bCdleSbUVcc+q8V84MEA7Cg4rWuOjgVtlt0O3BY0idhu
-	uegfoE3csU032gIbnha4wOzzVvhA79BLkJWzA+csU0OtaSItO28M5jUu/3kVvXMv
-	eQO02xH9rJYNLbLAGmGag==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797433235; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+; rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:EipnTixHH0DdsYrbJDFRYc2b32fLlHfS2LSVxtMn1kQFxRL
-	biCDj2SMSCCWBtnFzUYBKxSnv9FAWqHGDqMxL26WnFRJQwfQgyQ1tWPHUPp8lo7F
-	Usa6xt/KkRRn5ep1/DhBMcuVUsxG25ICio2Ogmv5bTqgWIgrtxFiC2Dz1cJuLjdJ
-	tfzt7aOjqVzHxM4lSyDRXrl9LPY6EgOVZkTxIBF1SI0h+fDw90uiqBwDkQ8TVACg
-	owNoXUrOM+KEiNTdWx84x7UlJP+15HjI5ohE6e8051UDtPJN/9MfEzs7gS9yzOP2
-	7ETrpjpJVyF3+6j3Z+nyec5ypyxsTXjQ4Ont25w==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:l7GznrKZB9PFitEnjR07kB6DBtHO/6Ltwz6WG3MSZrM=:DpION5mOXSSdQMLtbGFrkAwLHz9Jqtiytt1Itup3G6Y=;
-X-ME-Sender: <xms:jacia0vdVv22Ec5rAW8PPp1a0XVe__sNKKTkLh5RR5gQ6AGfloTIDQ>
-    <xme:jacia8RugM9QfqE4JbSMlVVLw1kJakKTFxSpTtfoGtlqmOhvArxLXNLCVB9Qe50Sl
-    BckVIwO94Xc6vYi5xctsFpRpfvROR4JWJWPIxjEOlLQE4Gsi2rIWvi8>
-X-ME-Proxy-Cause: dmFkZTGP6vN7qeiU0VmdEZnoEmiZJ1Vv7boBkznFXjm8hQp/R4EAf21xiTaX5ItZXFgYS8
-    SxDqT5WxcFt+2MjD4SUGuyJVAYmq4E0aEoRY3jZE22Yk4SDU5Avxu0jA46O4T7Yfo9WYoN
-    F2jihscebfkI+CeCxHWpeoVHAUTBVhwiAZKWWEgCk9vRedboEMNbT+OO2efV52BZo1WH1D
-    CuXeGi1j2kqHGOyt2ZP/0b8kwRK/lkv/8f6ZnN0EqheBELM9HgApQb+i4SvxjQdYWbQ1WG
-    p3gp82TE4Jx2+GxWbyVyWqM72IVrFTxYJiNsepm/axIZ+ywLzQdLnVr4zHPJ+AFqIvZYhe
-    OfocUwWlS94wx5OcrwdLZ7Dd4mDSgNrdHg7tilfz+2HDgM0+gNuBBz3vqlmjNvqc3AQlis
-    wISbzJSrtFKvL6Qs+VVpq+nIt9poR5GzoZFyjQbG+nvrNLqJ8G/NXhYEgMLvG2fWsmycjZ
-    v+uK3Ef55nwLB8kJ3+jBYkSZK7MzORLkfl2sN68qEdz1teQVUrhwJZfW3H9giB2lIG3hSn
-    rm22M6aHKuEbNRcmaw+G9cLC1/REHkP28VngoGw+OTGeUAQDRuBvEu7cSCP/eVLkaGJDpi
-    Bw9iEzoOsSZy1ybzxGD4G3/JHrohheKFeUCA8Z05elhJeI5eC7Vq1/LiaL/g
-X-ME-Proxy: <xmx:j6cia9mVWy6bzR1yu1hsBtwuvi9HEvIeDzBrAvwri219yprVLmfbFA>
-    <xmx:j6cia4YCyvUHuRsIqG4L6YvNmB3fv1ZuEdhU6xyADjYoL7MG9DwKjg>
-    <xmx:j6cia38KS4__Wu3cAOYSSZpqZSCMsCs-FKitxx3vDjoo5X3CcRgy6Q>
-    <xmx:j6ciawESVn4Vv1EYB3cpflhH6f3UJLQ4kM-g0WX86JDB7gUc2pr7YQ>
-    <xmx:k6cia0F7GAbnsdmJPNo7DrTmrcqPoyX3SnlL4Im17bbW9vtgvMNsRILD>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 78A7732A009C; Wed, 16 Dec 2026 10:00:29 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=miCXvIeS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A98E91F01565;
+	Wed, 16 Dec 2026 15:00:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797433243;
+	bh=q3nX00CW9ih0J1IpzbjqhnPZDiBWvwNw0N1YCn/JeEw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=miCXvIeS3ZuZdUz/fxP++PtBXIRuuKl2Uydt68hOYqnosBeaUy1M3cKerrqLNXahQ
+	 82QKARCdilyePM1OS01yj669iltZQjnpUGZklMV5/XOL7gCApW5McUMZ8sK1kAuir+
+	 qrKh2xvEKkWc3O3frdJgamm5NnuIUueOAsn3uB0Y=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Pengpeng Hou <hppiscas@163.com>,
+	Yannick Fertre <yannick.fertre@foss.st.com>,
+	=?UTF-8?q?Rapha=C3=ABl=20Gallais-Pou?= <raphael.gallais-pou@foss.st.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0135/1124] drm/stm: select REGMAP_MMIO
+Date: Wed, 16 Dec 2026 15:37:56 +0100
+Message-ID: <20261216145345.974516269@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -114,52 +63,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AHaruv5fOK0o
-Date: Wed, 16 Dec 2026 16:00:09 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Bartosz Golaszewski" <brgl@kernel.org>
-Cc: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>,
- "Linus Walleij" <linusw@kernel.org>, "Chen-Yu Tsai" <wenst@chromium.org>,
- "Catalin Marinas" <catalin.marinas@arm.com>, "James Clark" <jjc@jclark.com>,
- "Will Deacon" <will@kernel.org>,
- "Thorsten Leemhuis" <regressions@leemhuis.info>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- "open list:GPIO SUBSYSTEM" <linux-gpio@vger.kernel.org>,
- stable@vger.kernel.org
-Message-Id: <cd2f519d-ad9b-4a50-8ac9-f8aefe384f9f@app.fastmail.com>
-In-Reply-To: 
- <abb3foljdga6bdhhicsixgp6jj5mh2s5dytuprjgs76whimlgj@aazyg6weu7xw>
-References: 
- <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
- <35af0b6f-1c9e-4907-bc2f-717e44525490@app.fastmail.com>
- <abb3foljdga6bdhhicsixgp6jj5mh2s5dytuprjgs76whimlgj@aazyg6weu7xw>
-Subject: Re: [PATCH] gpio: shared-proxy: make the module built-in if building the
- onboard USB hub
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026, at 15:37, Bartosz Golaszewski wrote:
-> On Fri, Dec 11, 2026 at 02:34:28PM +0100, Arnd Bergmann wrote:
->> On Fri, Dec 11, 2026, at 14:17, Bartosz Golaszewski wrote:
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
->>  config GPIO_SHARED_PROXY
->> -	tristate "Proxy driver for non-exclusive GPIOs"
->> +	tristate "Proxy driver for non-exclusive GPIOs" if !USB_ONBOARD_DEV
->> +	default y if USB_ONBOARD_DEV=y
->>  	default m
->>  	depends on GPIO_SHARED || COMPILE_TEST
->>  	select AUXILIARY_BUS
->> 
->>      Arnd
->
-> Yes, this looks better. Do you want to send a patch since this is your
-> idea?
+------------------
 
-I'd prefer if you can take care of it. You can add
-'Suggested-by: Arnd Bergmann <arnd@arndb.de>'.
+From: Pengpeng Hou <hppiscas@163.com>
 
-If that makes it into 7.5, you can also send a revert of the
-revert of your original patch to soc@lists.linux.dev.
+[ Upstream commit 35501a67cc2390291ecff8f0e5cfbbd9010720a8 ]
 
-     Arnd
+ltdc.c initializes an MMIO regmap using devm_regmap_init_mmio(), but
+DRM_STM does not select REGMAP_MMIO. The driver can therefore be
+enabled without the required register-transport implementation and
+fail to build.
+
+Select REGMAP_MMIO so the backend is enabled at the linkage level
+required by this consumer, rather than relying on another driver to
+pull it in.
+
+The issue was found by our static-analysis tool and manually reviewed.
+
+Fixes: 734c26450aef ("drm/stm: ltdc: switch to regmap")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Acked-by: Yannick Fertre <yannick.fertre@foss.st.com>
+Tested-by: Yannick Fertre <yannick.fertre@foss.st.com>
+Link: https://patch.msgid.link/20261130130601.79220-1-hppiscas@163.com
+Signed-off-by: Raphaël Gallais-Pou <raphael.gallais-pou@foss.st.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/gpu/drm/stm/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/gpu/drm/stm/Kconfig b/drivers/gpu/drm/stm/Kconfig
+index 635be0ac00afa..25afa6a96046d 100644
+--- a/drivers/gpu/drm/stm/Kconfig
++++ b/drivers/gpu/drm/stm/Kconfig
+@@ -9,6 +9,7 @@ config DRM_STM
+ 	select DRM_PANEL_BRIDGE
+ 	select VIDEOMODE_HELPERS
+ 	select FB_PROVIDE_GET_FB_UNMAPPED_AREA if FB
++	select REGMAP_MMIO
+ 
+ 	help
+ 	  Enable support for the on-chip display controller on
+-- 
+2.53.0
+
+
+
