@@ -1,56 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392508;
-	b=KQsqWpwC8X1nTVZo/T6Dz76RwxGUQsexntidteOihsPELP/53NcojJs4xNBeebAO6k/o
-	 R4D0m05gKpjLDKuW78TqqV84z5iXrU0DvMkaLstex0AcapwZ3xrw+AT0UXJGq6PoTWPFp
-	 OT8qPky8UHPnSDwLuolCZplTMhD5jy+bCHLPU0L3D6k5LZU2mxO55VD811xj1uClO1TtQ
-	 4ZsdDdGNxP/4ZBot7MSk9zdlE/rxhSAAiqH1C0OczL0L47SzOgL6L6vMEtlEL/Qcij9ax
-	 lyIuLO4TZMgI8iHN78azVpw9mmV+Wvd2mwvfMucslCldVXDjt/i+OMmLfqDIZFDJIsA==
+	t=1797393196;
+	b=htapvg8vuTUhmSCrqjZ02ryvrrbG2zxek9etifo23VDg9Iy9hDQ1Vyvgb1f8TPB6YiZR
+	 gw0hRB/TDSmxOsnIL6LzDNzPlGqy6kn6FD7bSQZk2LENWDlVBu7XYpQcdwuvDxN0XbSwl
+	 bKGqE3nYexQQduOgWXm9uHrIhhWNN5d8FNU5lbiBbnTo50NXuxbfSdmopIq1YY81map9y
+	 wuZAnhJo1m+8Kn0SyAnU1F4n+XY3lknMt4p4+xaYPT/lNGP2ldtWSC4awcNaF54cjfz3K
+	 yleXn6tnt6aDWX6nEKM8ZL9OYIduNhpbOLtLuH732XHNY3V41zN7nJv2Nt2GmdZ2HPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392508;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rMXnfD4pOHadOfcIKHzGhcxPHpqNKOYY8YvVytq+ero=;
-	b=fB9WypXytaFCqDfclQIZpbMuOujddjHxEpLF1wXEJsYINFfvh2PXot/MciMqsOJ87gzj
-	 p1rQKzIwWwwEvq8EnCPRdxUHXhi5NBEcTD/c4iuj/MEXlFMkMQFi+UJ+li8ptEXmkc8mh
-	 2Yvr/d+5rzupp/oEBNhuZGKIPlTSi7pU3MUSfc19INubLLhgHAp/sVjDM63ioekw+4bdw
-	 e7n8LsmfXZIUtIgsR7YVTIvHwHPaqGfzho+0mXhPBSnIGPCMPksrhB9SXLr3P//WEViGC
-	 73oc0DETbGmsUnKB179wVioRKpVJbYH9rc6yjkygVcsd9gFfVG+Xd6XfnI1I0v9Unfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393196;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=85PMpy+JdklOlxXs9j0Z7JXVf799S+nrTf/5xYX0pBU=;
+	b=UTPVZ3KpFIsv/0IZ+3cxmRBC8juy5mw9TN0ArVliD+NUZy0+M9FUqn95zEy3DTiw1lsv
+	 vnDLslyOLoeiPEL0csFXVz6w1vxpjUtRaMQ8GMaEuGApUS8h78udj2Jmn2lLuZ2Br/sn0
+	 hRb2stLeYJ/6DfuQGinw8Yili4+5PV+cnussrq66ddQyu7ojYtPtZuthiZl1yHIO9oWzm
+	 PNP+EcJn2YsvrTHnGGtvx+9KwhjyIiybjUrEclIls5ySsohKKTBKnbRuJkzUbV16hyqLt
+	 J5uzpH4jD0yoDE87i5+/zuEkl5zMDj7WPc3LbPEFKNCZXHtEY6UlIhMS5BRzqzAXXSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThuK5g1z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SV0TaYOT;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68EBF606A324
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:41:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A6D606A31F
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:53:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43A6D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ThuK5g1z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61B0D1F00936;
-	Wed, 16 Dec 2026 03:41:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797392508;
-	bh=rMXnfD4pOHadOfcIKHzGhcxPHpqNKOYY8YvVytq+ero=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ThuK5g1zO4SznBEDItEck6A2CUCY092xwBMofjAQugFIpJty0p8FGvPWttoQqMrvQ
-	 17DQJ8xJONDcLfQz93HhvhW//nYInUPbCxm2I6+c+OSqrXWmZB118gmEvtm87Q80is
-	 zyq8W0F/bEdqDHo3Y17dqFX3EynXIa5rCUIqHFI5bJAzLToe9wubMNrJK9w/zClWhE
-	 8nXSE7F4o3xkN//AfS7yUrjRPc1vwhpdZK/2AkwsenbJazbJuJkvnku9yDSSw/CH1T
-	 4Ao0p7IT+PDS/uX5ahEKxfQ5cPyZE9B9fQqgfzm3a9vjT1LA1vCi8gQc8M9yIweONa
-	 mJSu6qUPIXvXQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>,
-	syzbot+975ace299d6ba2eb1cea@syzkaller.appspotmail.com,
-	Paul Moore <paul@paul-moore.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] lsm: don't call d_path() when current->fs is NULL
-Date: Tue, 15 Dec 2026 22:41:46 -0500
-Message-ID: <20261216034102.1857297-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121541-overdrive-modify-2322@gregkh>
-References: <2026121541-overdrive-modify-2322@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SV0TaYOT
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-923e8083cc7so12170626d6.0
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 19:53:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797393194; x=1797997994; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=85PMpy+JdklOlxXs9j0Z7JXVf799S+nrTf/5xYX0pBU=;
+        b=SV0TaYOTHCMZEQUfGRWXZzisRf6kBQ7QTvk6PBfektSC4uPMg7Yfk+Xy2XnNkYqcmA
+         P74oZZgG8zGCBOVS0HzCH6Pxn5F8PTlxaEoqPFY/zrPEk1UeXjxsXnXai9xhaXE+p/sX
+         haRHM/7Apl1vOT4RZsa9xrhpoBrjADSQpHOLqRi8gvqYh12IGdYNdJMtMunV7tNHaQiA
+         F0VuJNzU/ZfDOdFt9Icl3nN2+s7sX/ZQXt344UusZzhteUv1kKB3p7d3rCziCuW2gRsA
+         mroph7H3mi5rDiVxBkqeYMapzgM3D4wrNof4SlydbOlK69L11XXo0JC4LT4f3lWaOYiU
+         xt0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797393194; x=1797997994;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=85PMpy+JdklOlxXs9j0Z7JXVf799S+nrTf/5xYX0pBU=;
+        b=Rl9WknLwUt7vDeolE5mhEBvVmDgZs6nxYDOoiBX9ZgcAeMPQKpdDeoQ2V1Aj1IiGgR
+         EmQlchLeAKzZadVzMqwBKRdJTM1wI2hZgRfP5F0GQ7qbvVyZaKJmy1SyijTEm+EVmVz8
+         encwQL0JKOAT5yTigIwWjqvZDKD7H9NzXxvsmskW6myJw6BJtJ02TSYP6aDwgx3RT9Y6
+         2i48M1idpeuEaMvXKRH0qnpg5ZwsgErk7YJSigCLSx/C+xJe7ncJgf2pYyCRFi+aFAFA
+         x25QKPIpjW246o5H/y6khxTNb7LkWwlQIUM+qTdJmeDRE4fJRmoLxy3f5WQzMdqE9xUg
+         TlLw==
+X-Forwarded-Encrypted: i=1; AL+hErFOKsh/B0YZqiYNgbCOMY6vBvpJclWJG0/cGXgvTInKekDnigwcGDaK476FtqX36A6pGwEeK+s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFEx/QdN8Js91SF8cb/qM4ST1DN6QGVz4Koz+qKxZ8UHXmYHIk9
+	yVfz11QxDwYB8Ph6mbyaKhcpd0nJJkRhirpEELd9uGPaIEl/PmoGu37o
+X-Gm-Gg: AZFdTZfMsakyGAqY6J0IFmHzToBHCm1P2oVx+krjTeaS35OkG3/krMUiOKDVcGAc/vO
+	lPx1XzJbxnEMZ+enfgC0io29WGOxW7MRBxTry2dgkH8W7jC4PUTaq1xAoVkeqmvkRXS11NPR3rw
+	6WCbQTOGfVT6H8Zg3cajAsWnPIrTBWPbHjitwO6jnojR15AcVF/oxDc/yyNcutq7fTUsKrxVPzM
+	HYIN7AxzoeEPrvfGj+RW2rqXrSlTkQwr+5BN7nN2LdHws4Jy+nHdb02ler+uJX3hzOIFCAEXo7R
+	TKEhK1fbGTsxJBXzz9Lr8Pw6BlCnOvNiTWOGiGTK7UAq3F3qAzI7ioO4hk5JJ1eqNZg90/gjMhE
+	Jq35spBvxyshPyfe9B0bKZiTY9U7K3pCtEzWqA4kmsogWQe98fF8xajM/qf9Yoh0DfZfuiS1KCg
+	aKhcJhhdgpywCYNvyI3o8BvrcrD71E7f4YxnM1eVo8Nfz9DmPaS1vfjuIkIzhayE6QSk/MkWAT1
+	h6OfCZKdEph+bg1k532sgXKMeIvVpYvd70jInjguXVn939fUu3hLpn+NtNYV82fz4UNLSFA5kzt
+	w4B3GNStldPObnq0N36uDNN9mQ50Slmqia+71+u3jpiexE8O4cyniqPVi++UK65LTeU05VteaQ/
+	mkDkNqMMKzH5IssPa1DyhWhKIcdJwdFL2jAfiehasa7EKbb8v1qdCIJRiZj8SuhUWmQaQ+x7W+6
+	+joqHZZNGTkowyGISG4A==
+X-Received: by 2002:a05:6214:3bc5:b0:924:32ae:5ea with SMTP id 6a1803df08f44-924358f3000mr25981346d6.56.1797393194210;
+        Tue, 15 Dec 2026 19:53:14 -0800 (PST)
+Received: from localhost.localdomain (c-107-3-155-154.hsd1.ca.comcast.net. [107.3.155.154])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243587327esm9769096d6.45.2026.12.15.19.53.12
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 19:53:13 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH rdma-next] RDMA/core: Use the local IPv4 address for RoCE GIDs
+Date: Tue, 15 Dec 2026 19:53:09 -0800
+Message-Id: <20261216035309.96056-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,110 +101,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
+roce_gid_mgmt takes the IPv4 address of a GID from ifa_address.  For
+an address with a peer address, ifa_address is the peer and ifa_local
+is the address of the interface:
 
-[ Upstream commit cd045136b894113ca6e2a828738ba7c9a018723e ]
+  # ip addr add 10.9.0.1 peer 10.9.0.2 dev veth0
+  # cat /sys/class/infiniband/rxe0/ports/1/gids/1
+  0000:0000:0000:0000:0000:ffff:0a09:0002
 
-When the last reference to a file is put from exit_task_work(), the task
-has already run exit_fs(), so current->fs is NULL.
+The GID table then holds the address of the other host and not the
+local one.  rdma_bind_addr() to the local address fails with -ENODEV
+and rdma_resolve_addr() ends in RDMA_CM_EVENT_ADDR_ERROR.
 
-syzbot reported:
+Use ifa_local, both when the addresses of a net device are listed and
+when an address is added or removed.  Without a peer address the two
+fields are equal.
 
-Call trace:
- get_fs_root_rcu fs/d_path.c:244 [inline]
- d_path+0x224/0x4dc fs/d_path.c:287
- audit_log_d_path+0xdc/0x19c kernel/audit.c:2221
- audit_log_lsm_data+0xe0/0x12d0 security/lsm_audit.c:199
- dump_common_audit_data security/lsm_audit.c:421 [inline]
-...
- security_file_open+0xec/0x258 security/security.c:2739
- do_dentry_open+0x2a8/0xfbc fs/open.c:973
- vfs_open+0x44/0x2dc fs/open.c:1101
- dentry_open+0x74/0xc0 fs/open.c:1124
-...
- security_file_release+0x84/0x148 security/security.c:2424
- __fput+0x2c4/0x74c fs/file_table.c:506
- ____fput+0x20/0x30 fs/file_table.c:541
- task_work_run+0x1cc/0x25c kernel/task_work.c:233
- exit_task_work include/linux/task_work.h:40 [inline]
- do_exit+0x58c/0x1a74 kernel/exit.c:986
-
-d_path() renders a path relative to current->fs->root.  After exit_fs()
-there is no such root, and no substitute root is meaningful: the
-record's pid/comm describe a task that can no longer name the file, and
-the file may have been opened by a different task entirely.  Falling
-back to another root would produce a well-formed but misleading path,
-so report the field as path=?
-
-Handle this in audit_log_lsm_data(), where the meaning of the field is
-known, for LSM_AUDIT_DATA_PATH (Smack file_open), LSM_AUDIT_DATA_FILE
-(SELinux file_open), LSM_AUDIT_DATA_IOCTL_OP and the AF_UNIX path in
-LSM_AUDIT_DATA_NET.
-
+Fixes: 03db3a2d81e6 ("IB/core: Add RoCE GID table management")
 Cc: stable@vger.kernel.org
-Fixes: 4a9d4b024a31 ("switch fput to task_work_add")
-Reported-by: syzbot+975ace299d6ba2eb1cea@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=975ace299d6ba2eb1cea
-Signed-off-by: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
-[ sashal: Inlined the current->fs check from audit_log_lsm_path() at all four call sites in dump_common_audit_data(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 ---
- security/lsm_audit.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+On rdma for-next (54d968ac9ab7). Tested in QEMU (arm64) with rxe on a
+veth pair: with a peer address rping and ibv_rc_pingpong fail without
+the patch and work with it. The IPv4 GIDs equal the local addresses in
+25 steps (addresses with and without a peer on the device and on a
+VLAN, macvlan, bridge and bond above it; MAC change; link down and up;
+scan at registration). KASAN, lockdep and kmemleak: no report.
+Not changed here: if one local address is on a device twice
+(10.30.0.1/24 and 10.30.0.1/16), removing one of them removes the GID.
+irdma, cxgb4 and usnic read ifa_address in their own code: not touched,
+no hardware here.
+Found and written with the help of an AI coding assistant.
 
-diff --git a/security/lsm_audit.c b/security/lsm_audit.c
-index 75cc3f8d2a424..76510310ddb48 100644
---- a/security/lsm_audit.c
-+++ b/security/lsm_audit.c
-@@ -220,7 +220,10 @@ static void dump_common_audit_data(struct audit_buffer *ab,
- 	case LSM_AUDIT_DATA_PATH: {
- 		struct inode *inode;
+ drivers/infiniband/core/roce_gid_mgmt.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/infiniband/core/roce_gid_mgmt.c b/drivers/infiniband/core/roce_gid_mgmt.c
+index 4a2a4638b476..a652879b7b26 100644
+--- a/drivers/infiniband/core/roce_gid_mgmt.c
++++ b/drivers/infiniband/core/roce_gid_mgmt.c
+@@ -358,7 +358,7 @@ static void enum_netdev_ipv4_ips(struct ib_device *ib_dev,
+ 			continue;
  
--		audit_log_d_path(ab, " path=", &a->u.path);
-+		if (current->fs)
-+			audit_log_d_path(ab, " path=", &a->u.path);
-+		else
-+			audit_log_format(ab, " path=?");
+ 		entry->ip.sin_family = AF_INET;
+-		entry->ip.sin_addr.s_addr = ifa->ifa_address;
++		entry->ip.sin_addr.s_addr = ifa->ifa_local;
+ 		list_add_tail(&entry->list, &sin_list);
+ 	}
  
- 		inode = d_backing_inode(a->u.path.dentry);
- 		if (inode) {
-@@ -233,7 +236,10 @@ static void dump_common_audit_data(struct audit_buffer *ab,
- 	case LSM_AUDIT_DATA_FILE: {
- 		struct inode *inode;
+@@ -883,7 +883,7 @@ static int inetaddr_event(struct notifier_block *this, unsigned long event,
+ 	struct in_ifaddr	*ifa = ptr;
  
--		audit_log_d_path(ab, " path=", &a->u.file->f_path);
-+		if (current->fs)
-+			audit_log_d_path(ab, " path=", &a->u.file->f_path);
-+		else
-+			audit_log_format(ab, " path=?");
+ 	in.sin_family = AF_INET;
+-	in.sin_addr.s_addr = ifa->ifa_address;
++	in.sin_addr.s_addr = ifa->ifa_local;
+ 	ndev = ifa->ifa_dev->dev;
  
- 		inode = file_inode(a->u.file);
- 		if (inode) {
-@@ -246,7 +252,10 @@ static void dump_common_audit_data(struct audit_buffer *ab,
- 	case LSM_AUDIT_DATA_IOCTL_OP: {
- 		struct inode *inode;
- 
--		audit_log_d_path(ab, " path=", &a->u.op->path);
-+		if (current->fs)
-+			audit_log_d_path(ab, " path=", &a->u.op->path);
-+		else
-+			audit_log_format(ab, " path=?");
- 
- 		inode = a->u.op->path.dentry->d_inode;
- 		if (inode) {
-@@ -345,7 +354,10 @@ static void dump_common_audit_data(struct audit_buffer *ab,
- 				if (!addr)
- 					break;
- 				if (u->path.dentry) {
--					audit_log_d_path(ab, " path=", &u->path);
-+					if (current->fs)
-+						audit_log_d_path(ab, " path=", &u->path);
-+					else
-+						audit_log_format(ab, " path=?");
- 					break;
- 				}
- 				len = addr->len-sizeof(short);
+ 	return addr_event(this, event, (struct sockaddr *)&in, ndev);
+
+base-commit: 54d968ac9ab784aa537ba93b7732b1010904700e
 -- 
-2.53.0
+2.39.3 (Apple Git-146)
 
