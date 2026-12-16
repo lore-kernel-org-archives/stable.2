@@ -1,78 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439346;
-	b=1LsSIbDrvUw0ivL4MKzJEXmEOD3hTXUR7cJxrcgV6YPjLou1Wl7mcAhD4aXOtnloH16c
-	 0ehVDqfWVCrmiTNPgCBn3PwHJkjLQhHitQTTPDcRg3rpDok1Cd/FOi6B/R5ZRksDzGYwZ
-	 OvVhy0wQF8nsD3bS/priKylS1xPOg+puC9+clsrItJ51E/4IHp50LteN7kv+lOj6FxPMT
-	 BxCJ/Mqb+VFDuHmX7y+p98DUq9s9Lwf8h97NvRSX6ePYmFPT7MuChTzoFuFOFikH+p+K5
-	 XwepGT1rrsptMS+RB1n7ocvMp1EEpXIPaeAcpRyyQ/bxRxdsDA3m86RbcJDgvJsTVJg==
+	t=1797439348;
+	b=VDjorsdkZfuW4DY33bivSB2X0Hzl64EZ4BiSASDhlisjhhFzyj0eLs2uOsxLTv5jycOn
+	 Ze7Gu/6z6i2HhY/Etgysq/y9vu6bvvBaIU6uHdUgoWPU1bE5JUXR0ajGcTWfihajqAph7
+	 jehduHfGvYhL/xPZKZczksUnQ53YZ6bG0Cf4uChd6dxqFRY//TL0abBjxv7w/kBS/OG0F
+	 1TPVk/fFnkTWxdZG2CxwbgUB7CAr8DLF+522KsMJqjjFJbO3C2LyIUBa3/hHSdM3gHTvq
+	 pNMxujMYraN9FE3hWsSIsYJTCB7pm8Vg5qGtpDI9uOAnVLjQHLmq3gkEWvQH4yqppVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439346;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=osywjmhWbyIcu6FDZE0iEc9DkoKRcG7Hj+ORxQoWKEk=;
-	b=NwUaKjRZBhrNDphOq4VpIsWyjPERLL7b/KmKyCciZVB9cUUk7duK3V8W9fOs2/m1coZk
-	 BNKAPRFdIiPGTb/xPv3sNQ9tF3RWnfaXeYESCgdm9SIind4pzEmhE2Fj/DcrqWk7PNyHk
-	 tT3GJug33QFsLl+LOlo+f2oXx8ivYvLzV3jW3ynU39IBx+x1GRcJxepSI6vZneepGYwhE
-	 5EL3prxpYCyyrJ+O8+lyxUzw/YbSUYYEoPi9UYRemlI46xLLOUSrENt4BQ5+M4PX5/S+h
-	 0N/RVGcZb7NVwBWx0H2Hx1wLzaTluKUkp9F0Su0SKu7ROYaqSBJzB6hM/FsOc1w5/MA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439348;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ZHBPH3Kv1B1BH3MPCmNZxcT6n8PIdISZRY0YAFAa/jg=;
+	b=tTTYAcVQYJNJTuLds0S3LmOUE8QOhOgMul1sj6xJYEsL6LjmhbPwfTaTazBhbqhsHKBg
+	 zVIp3oSAhHLMZ8PZlOJbxRxinFKooZ64oL3K13tBa8hMw/MvBTkVcYidTG7FnTGeCFdim
+	 PuG9RfSihXXVNNK6ggl++BUre1JR5d6zPdIkZoVZ77igIx110McqVkc4WhBlz4WQkSvwq
+	 9s0aB5MSJZ8l7edsdASIIsrC9gQvsO9604xC+ioOqihFe2bhi0vnlPPLNfSUqT1+aDxr3
+	 J0sgAt5y91B3tWD7tFlhJVlqkrrFjrHAX6dq9B5xEJ5osTLSLDGXCtLlw6m9uXQQHWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EDjACwB3;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wTZPmcUv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70918606A320;
-	Wed, 16 Dec 2026 16:42:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70918606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EE4606A33A;
+	Wed, 16 Dec 2026 16:42:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=EDjACwB3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797439346; x=1828975346;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=M8jT7Pfbft4u+Bb5OB1CL4ILFM/Fb/x+6y7h59xgZnc=;
-  b=EDjACwB39v565mG1qtuDOI/lE+3CggaDOjLJfppi98H9wGmck30RCL6X
-   P+duChCg//8VDWK6jBbmACkytscVb99lup/DwPXq1/jFLLBjqOdV0m60l
-   ieUeHCndjlwf470BS7Pu5BuQavWtl0BtN9HeIxSuUY0f4cFiw5tDfcifo
-   8TMnYRb81lSz5T4E4hoJ2r2FbYJknjtMgg/j/zxyiT3cv0Bb7siNVU0KC
-   hzmXnt0+wSi1NIM3Gh8YH7LUD+k1Bl6HBmtgGIkYA/dAUFi4c9P01DfVx
-   VzXn91ambqvjCDKj6AwZLC17xCS0R0zF6TXF5ABot7PMC5ob5gzqZM21v
-   w==;
-X-CSE-ConnectionGUID: MaRcv1ImQsaRTy/FjO3Giw==
-X-CSE-MsgGUID: cAudX0GyQmunKl1YIR/agA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="1298724"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="1298724"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:42:25 -0800
-X-CSE-ConnectionGUID: iPIKL+kAQ6qFsMIylXEI/A==
-X-CSE-MsgGUID: uZs1NImfSSWorIe7nLfXCQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17161714"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:42:23 -0800
-Date: Wed, 16 Dec 2026 18:42:20 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wTZPmcUv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A18B41F01562;
+	Wed, 16 Dec 2026 16:42:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797439348;
+	bh=ZHBPH3Kv1B1BH3MPCmNZxcT6n8PIdISZRY0YAFAa/jg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=wTZPmcUvkGCjyzxuuaaqZGl1Y+DQT0DPGmMAIeVjwsEHeyy6pjYnvAarZv2u46dRG
+	 Gx3/TNTeg+gkqp7ZUTz96klg4Y4P73/eW3TgprMBeCxRCTBuRit4j3VJPUYWRemw12
+	 Ra9l5qDoMEJ9Zy/1wci/xqLE0aQJBDS1/+zh7HSk=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] serial: 8250: keep driver capabilities in autoconfig
-Message-ID: <ayK_bDnXynK8dUNv@ashevche-desk.local>
-References: <20261216153555.3036905-1-angelo.compagnucci@gmail.com>
- <ayK5Ol0vfYbNjlWq@ashevche-desk.local>
- <20261216162316.3209205-1-angelo.compagnucci@gmail.com>
+	patches@lists.linux.dev,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Stefan Schmidt <stefan@datenfreihafen.org>
+Subject: [PATCH 6.18 664/986] 6lowpan: fix netdev_priv() type confusion in lowpan_event()
+Date: Wed, 16 Dec 2026 15:48:43 +0100
+Message-ID: <20261216145344.815995251@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
+References: <20261216145329.350441726@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,44 +63,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216162316.3209205-1-angelo.compagnucci@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 05:23:16PM +0100, Angelo Compagnucci wrote:
-> On Wed, Dec 16, 2026 at 06:15:54PM +0200, Andy Shevchenko wrote:
-> > On Wed, Dec 16, 2026 at 04:35:55PM +0100, Angelo Compagnucci wrote:
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-...
+------------------
 
-> > > +/* Set by the driver: autoconfig() keeps them */
-> > > +#define UART_CAP_DRIVER_MASK	(UART_CAP_RPM | UART_CAP_IRDA | \
-> > > +				 UART_CAP_MINI | UART_CAP_NOTEMT)
-> >
-> > Doesn't this meant those should be split from UART_CAP_* completely and be
-> > driver specific ones? In such a case we wouldn't need to mask/unmask/handle
-> > the mixture of the two.
-> 
-> Do you mean moving RPM, IRDA, MINI and NOTEMT to a new field of struct
-> uart_8250_port, with their own prefix, that autoconfig() never touches?
-> Would that be the right approach?
+From: Roman Gushchin <roman.gushchin@linux.dev>
 
-New or old but used for driver characteristics. I don't remember by heart
-what's there, the struct is quite a big.
+commit 092207b6f1b6da952d9fd71aa92a5215e20bc6c9 upstream.
 
-> One bit is mixed: PORT_16550A_FSL64 has UART_CAP_NOTEMT in uart_config[],
-> and autoconfig() can detect this type. Should NOTEMT stay in the table for
-> FSL64, with the em485 code testing both fields, or do you see a better
-> way for it?
+lowpan_event() assumes any netdevice with dev->type == ARPHRD_6LOWPAN
+has a struct lowpan_dev in netdev_priv(dev). However, non-6LoWPAN
+devices can also have ARPHRD_6LOWPAN, e.g. a TUN device via TUNSETLINK
+or a bonding device inheriting dev->type from its lower device.
 
-I don't know why they put it there, perhaps to workaround the same issue
-you are trying to fix? Better to Cc authors of that code and stakeholders
-to see what they think about it.
+Bringing such a device up or down causes lowpan_event() to read and
+overwrite unrelated netdev_priv() memory. Since unprivileged users can
+create TUN and bonding devices in a user and network namespace, they
+can corrupt struct bonding and trigger a slab use-after-free.
 
--- 
-With Best Regards,
-Andy Shevchenko
+Also check dev->ndisc_ops == &lowpan_ndisc_ops, which is set only by
+lowpan_register_netdevice() on genuine 6LoWPAN devices.
+
+Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
+Fixes: 5609c185f24d ("6lowpan: iphc: add support for stateful compression")
+Fixes: 2ad3ed59198c ("6lowpan: add 802.15.4 short addr slaac")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-97b284e0-576e-4373-b62f-eb132f482b91
+Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Link: https://lore.kernel.org/20261106225930.1379968-1-roman.gushchin@linux.dev
+Signed-off-by: Stefan Schmidt <stefan@datenfreihafen.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ net/6lowpan/6lowpan_i.h |   13 ++++++++++---
+ net/6lowpan/core.c      |    2 +-
+ 2 files changed, 11 insertions(+), 4 deletions(-)
+
+--- a/net/6lowpan/6lowpan_i.h
++++ b/net/6lowpan/6lowpan_i.h
+@@ -2,19 +2,26 @@
+ #ifndef __6LOWPAN_I_H
+ #define __6LOWPAN_I_H
+ 
++#include <linux/if_arp.h>
+ #include <linux/netdevice.h>
+ 
+ #include <net/6lowpan.h>
+ 
+-/* caller need to be sure it's dev->type is ARPHRD_6LOWPAN */
++extern const struct ndisc_ops lowpan_ndisc_ops;
++
++static inline bool lowpan_is_dev(const struct net_device *dev)
++{
++	return dev->type == ARPHRD_6LOWPAN &&
++	       dev->ndisc_ops == &lowpan_ndisc_ops;
++}
++
++/* caller must ensure lowpan_is_dev(dev) is true */
+ static inline bool lowpan_is_ll(const struct net_device *dev,
+ 				enum lowpan_lltypes lltype)
+ {
+ 	return lowpan_dev(dev)->lltype == lltype;
+ }
+ 
+-extern const struct ndisc_ops lowpan_ndisc_ops;
+-
+ int addrconf_ifid_802154_6lowpan(u8 *eui, struct net_device *dev);
+ 
+ #ifdef CONFIG_6LOWPAN_DEBUGFS
+--- a/net/6lowpan/core.c
++++ b/net/6lowpan/core.c
+@@ -113,7 +113,7 @@ static int lowpan_event(struct notifier_
+ 	struct in6_addr addr;
+ 	int i;
+ 
+-	if (dev->type != ARPHRD_6LOWPAN)
++	if (!lowpan_is_dev(dev))
+ 		return NOTIFY_DONE;
+ 
+ 	idev = __in6_dev_get(dev);
 
 
