@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380327;
-	b=XfwRPqZthIysKvoja9PmHFlqM1XF6U4/3C/h/ZuimQfG6HkDMoi7mPa+YaqKH7nl6RSH
-	 lT/c2LRlB+ruFxk7HmwXBFiGP2OiLAqpgs4EkVcu0bvqPd1UEG2cZYEOpDOMpNmtxlEcM
-	 Y0s04336rKTdh7hFSwo2MgbYUWLI+fvavyoO82HQUWwJHKeo3BIKAwwW3Z9sEhPOsoCLI
-	 mr27RapCpCJFIgtmg0SFPhYNv5uqh8fW2iDY5UZJAu6U/YEaGILOC6a/WUZzKmp0GmAV5
-	 GMiyirVy7LCLvwn6nhu/OSl6W+n3rxYI/HJLSAITPUYB3Q4WmLaD2HKpjOJG/mbsEKw==
+	t=1797380443;
+	b=zAy1dGsEo3yh2Nn/jhWdW5ifxi1sjj3QJBVAlnEFtKlb0YIk8AtkL3p+fCfX/ctolUbk
+	 YaGQHaABg+Y9RkecXbNEgedj26Ljwg159XXyKvJA/MMx5GEZW2vBCxcX/moQ2tzqs7Now
+	 tZfg5rlvchTWNivpX95n1T5vfrvxZKGoDEz0P5e5C7dXjLIGniYx1jLQQ4gfcEBM9yEDu
+	 SJzUFAr77gZ0ijsOdXtxbhj3muUhaWZvTmZellMMpv0Y1Otf+wKvCMmoGjP8Q4lzgAeEJ
+	 30TldZX8gT2nC0GgHFr7epapUs8A3S1yYTHaWRlyBc0uZd2B/sYItPg538tGh/iJzzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380327;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+W+zzKLpd1LeiiYTnqRXmjVs1KSowpTxgZpzeHxpFRc=;
-	b=Q26mxX1Aa7tPvagFxXUY7/+6p8nK3oHOs/JkQpnFe7mU24OxEVg31Hqxhh9mW8+J923N
-	 sHOF2ASwbtIAsAO4TEKIVIUTD6nDAYFfCjRhFy1ZFej+fIe5kR2cOcXEq6fevUn3UrJbI
-	 41TyzDFvPT6RDmoB5qtNGNlXkkD9XtI/a92oZTTNBvawvfLTw+YS3unf8rXd5px39Z5e5
-	 woMl6B5zs1b/54QMMJSn1VoSZF26L4Q24/M5GGWfwCoS0HWjnE3lHEKCTCuMP2DXXKh1V
-	 zRv2yqN/DXVA67L3YT3dhNcUI8VK3BevbkaWR660Jx/4t2N3j7NFE8MLn9LQ6Gk+1oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380443;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=D50+Rmuz2AyVd9DO0PaUxoFqV/2AGQn2fwQDLTiFO0s=;
+	b=C07WibOiTY8SDbIAyzV1VKWP52GGw0gUu1wV3ZAAVkdknthfF1etdCCJZNcujlQ0ObRO
+	 iwDCz2QXYnxhoFRtwwVl7UBJt30gFs2c7YNvUJkZmu4fLvr1iqH7IHErWNzCMqL/KGfb2
+	 rv9NeT6MIEcMq//C9IxOynl9QAhwCAl1Avvet8N5WLB9Ftonk8cLeEwxWh7HoOKmOQKN4
+	 w41sUmYLK2pKQrMyog0pODOFPXWkl6riboOMRTYTHqAQXDeDVxg5uQhIKtJcZWWnLC0wz
+	 UI9cDxhqLLMWBQEQJ5+b3SEexrW0i9F0d05JR34+HkUp8fGd+g+d15bGldHUUMyIqag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkHMNfHk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NllqqYE4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE1A3606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:18:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D16D606A31D;
+	Wed, 16 Dec 2026 00:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WkHMNfHk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F6161F00936;
-	Wed, 16 Dec 2026 00:18:46 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NllqqYE4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216B21F00936;
+	Wed, 16 Dec 2026 00:20:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797380327;
-	bh=+W+zzKLpd1LeiiYTnqRXmjVs1KSowpTxgZpzeHxpFRc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WkHMNfHkYPT5owT0ToRUeOJYduhaCsdPVD4PhFrHc5fOWWIMzWaDJ0ZMrZRl0Qe7D
-	 Wpr6/aBN0yn5haR/9YqCnh6e3ZziT/kwqixUuOKFpo5FPs9tFV40ztYA6FnEnEZssv
-	 J0u1Mve7v5vNVsn3qNa2ox0+5abzWpdpLANdo9goQJx2ofaZbvqH1PjsTVqRz16uoT
-	 305RhRfjT2uPywcyhMAm7juCqd74zghmBik4hbJaotoz8Fv20H9NhGFlpB/h+2E+om
-	 RzmEH9SAktn4oDm4dHg/ok4fR2AgAmVRUkDyf5xGG7ADG66S9g7tMeJug7LEtVXEKH
-	 EbpmKFA1dV5vg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Matthew Auld <matthew.auld@intel.com>,
-	Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] drm/xe/vm: restore userptr invalidations on VMA op unwind
-Date: Tue, 15 Dec 2026 19:18:45 -0500
-Message-ID: <20261216001659.752152-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121509-sitter-apply-28c6@gregkh>
-References: <2026121509-sitter-apply-28c6@gregkh>
+	s=k20260515; t=1797380442;
+	bh=D50+Rmuz2AyVd9DO0PaUxoFqV/2AGQn2fwQDLTiFO0s=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NllqqYE47Iynhu7ExmeWC0uYaR+yfMdlMZMqsF9+3Y1bcYWdNXOjwEj979LScLUVw
+	 QLdXzPcyTxFfxQ4NKOYD6VRSx70I7XegrG2m4N3cbEveWgd5XUymW77kgscxbFilBf
+	 /v4deqNiRXvm+zJ3WsSqsQh2/BIljIFk+aVkoZbg+iNvB4Y389cr8HxBTb4bo4oeI5
+	 R0+g9edaxV5uTViyOF3zK73qqnebnm2j+v5cwyZfVGenu9CiHPSyJyq1UxR+33psrk
+	 +KWgxlj9t8cB+UPmYiRqJKbdehPywJ7GUe7gYW/XdF0zpTuvUBU8TqT7PhqoOtTISJ
+	 SKid5TG9acXzg==
+Subject: Re: [PATCH net] sctp: auth: discard packet after delayed AUTH failure
+From: netdev-bot+sashiko@kernel.org
+To: Jeremy.Jean@oss.cyber.gouv.fr
+Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, linux-sctp@vger.kernel.org, netdev@vger.kernel.org,
+ stable@vger.kernel.org
+Date: Wed, 16 Dec 2026 00:20:41 +0000
+Message-ID: <179738044167.3136.17815725644617485927@kernel.org>
+In-Reply-To: <20261213141916.3880967-2-Jeremy.Jean@oss.cyber.gouv.fr>
+References: <20261213141916.3880967-2-Jeremy.Jean@oss.cyber.gouv.fr>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,141 +63,192 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-From: Matthew Auld <matthew.auld@intel.com>
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-[ Upstream commit 9f2f8677e35a3542cb35270fefffc4742a65f056 ]
+Critical: 0 · High: 0 · Medium: 2 · Low: 2
 
-When xe_vma_op_commit() commits DRM_GPUVA_OP_UNMAP or
-DRM_GPUVA_OP_REMAP, prep_vma_destroy() sets XE_VMA_DESTROYED while the
-old VMA's GPU page tables remain live. If a subsequent step fails and
-unwinds (for example splitting a userptr VMA where new_vma() fails, or a
-later op in an array of binds failing), a concurrent MMU notifier
-invalidation is lost on non-fault-mode VMs:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-  CPU0 (VM_BIND / MADVISE)            CPU1 (MMU notifier)
-  ------------------------            -------------------
-  down_write(&vm->lock)
-  xe_vma_op_commit()
-    prep_vma_destroy(vma)
-      flags |= XE_VMA_DESTROYED
-  ...
-  /* later step fails */
-                                      xe_vma_userptr_invalidate_start()
-                                        down_write(&notifier_lock)
-                                        mmu_interval_set_seq()
-                                        /* XE_VMA_DESTROYED set: skips
-                                         * vm->userptr.invalidated
-                                         */
-                                        drm_gpusvm_unmap_pages()
-                                        up_write(&notifier_lock)
-  xe_vma_op_unwind()
-    flags &= ~XE_VMA_DESTROYED
-    xe_vm_insert_vma(vm, vma)
-  up_write(&vm->lock)
+- [Medium] The fix leaves collision case 'C' unprotected.
+- [Medium] sctp: sctp_auth_chunk_verify() checks ep->auth_enable instead
+  of auth_capable
+- [Low] The first hunk switches the AUTH-capability test in
+  sctp_auth_chunk_verify() from net->sctp.auth_enable to…
+- [Low] After this patch, sctp_auth_chunk_verify()
+  (net/sctp/sm_statefuns.c:640) no longer reads its `struct net *net`…
 
-Once vm->lock is dropped, the VMA remains in the VM with live GPU PTEs
-pointing at unmapped pages, while neither exec nor the rebind worker
-knows to repin and rebind it.
+--
 
-Add unprep_vma_destroy() to check xe_vma_userptr_check_repin() while
-clearing XE_VMA_DESTROYED under the notifier lock and queue invalidated
-non-fault-mode userptr VMAs onto vm->userptr.invalidated.
+sctp: auth: discard packet after delayed AUTH failure
 
-Fixes: b06d47be7c83 ("drm/xe: Port Xe to GPUVA")
-Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: stable@vger.kernel.org # v6.12+
-Reviewed-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
-Reviewed-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Signed-off-by: Matthew Auld <matthew.auld@intel.com>
-Link: https://patch.msgid.link/20261120-userptr-repin-v2-1-65e1f6e582ef@intel.com
-(cherry picked from commit a26465d2077e8a92e1bda9823e2957d8bf10a9d9)
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-[ sashal: Adjusted context for the missing xe_vm_madvise.h include and existing lockdep_assert_held_write() call. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/gpu/drm/xe/xe_vm.c | 35 ++++++++++++++++++++++++-----------
- 1 file changed, 24 insertions(+), 11 deletions(-)
+With this patch, the duplicate COOKIE ECHO handlers for actions A, B and
+D call sctp_sf_pdiscard() when the delayed AUTH check fails, so the rest
+of the packet is dropped. sctp_auth_chunk_verify() now checks
+asoc->ep->auth_enable instead of net->sctp.auth_enable.
 
-diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
-index b6d6608758797..70cee27ab0ff3 100644
---- a/drivers/gpu/drm/xe/xe_vm.c
-+++ b/drivers/gpu/drm/xe/xe_vm.c
-@@ -40,6 +40,7 @@
- #include "xe_tile.h"
- #include "xe_tlb_inval.h"
- #include "xe_trace_bo.h"
-+#include "xe_userptr.h"
- #include "xe_wa.h"
- 
- static struct drm_gem_object *xe_vm_obj(struct xe_vm *vm)
-@@ -2161,6 +2162,26 @@ static void prep_vma_destroy(struct xe_vm *vm, struct xe_vma *vma,
- 		xe_vm_remove_vma(vm, vma);
- }
- 
-+static void unprep_vma_destroy(struct xe_vm *vm, struct xe_vma *vma,
-+			       bool post_commit)
-+{
-+	xe_svm_notifier_lock(vm);
-+	vma->gpuva.flags &= ~XE_VMA_DESTROYED;
-+	if (IS_ENABLED(CONFIG_DRM_GPUSVM) && !xe_vm_in_fault_mode(vm) &&
-+	    xe_vma_is_userptr(vma) &&
-+	    xe_vma_userptr_check_repin(to_userptr_vma(vma))) {
-+		struct xe_userptr_vma *uvma = to_userptr_vma(vma);
-+
-+		spin_lock(&vm->userptr.invalidated_lock);
-+		list_move_tail(&uvma->userptr.invalidate_link,
-+			       &vm->userptr.invalidated);
-+		spin_unlock(&vm->userptr.invalidated_lock);
-+	}
-+	xe_svm_notifier_unlock(vm);
-+	if (post_commit)
-+		xe_vm_insert_vma(vm, vma);
-+}
-+
- #undef ULL
- #define ULL	unsigned long long
- 
-@@ -2805,13 +2826,8 @@ static void xe_vma_op_unwind(struct xe_vm *vm, struct xe_vma_op *op,
- 	{
- 		struct xe_vma *vma = gpuva_to_vma(op->base.unmap.va);
- 
--		if (vma) {
--			xe_svm_notifier_lock(vm);
--			vma->gpuva.flags &= ~XE_VMA_DESTROYED;
--			xe_svm_notifier_unlock(vm);
--			if (post_commit)
--				xe_vm_insert_vma(vm, vma);
--		}
-+		if (vma)
-+			unprep_vma_destroy(vm, vma, post_commit);
- 		break;
- 	}
- 	case DRM_GPUVA_OP_REMAP:
-@@ -2827,9 +2843,6 @@ static void xe_vma_op_unwind(struct xe_vm *vm, struct xe_vma_op *op,
- 			xe_vma_destroy_unlocked(op->remap.next);
- 		}
- 		if (vma) {
--			xe_svm_notifier_lock(vm);
--			vma->gpuva.flags &= ~XE_VMA_DESTROYED;
--			xe_svm_notifier_unlock(vm);
- 			if (post_commit) {
- 				/*
- 				 * Restore the old va range, in case of the
-@@ -2841,8 +2854,8 @@ static void xe_vma_op_unwind(struct xe_vm *vm, struct xe_vma_op *op,
- 					op->remap.old_start;
- 				op->base.remap.unmap->va->va.range =
- 					op->remap.old_range;
--				xe_vm_insert_vma(vm, vma);
- 			}
-+			unprep_vma_destroy(vm, vma, post_commit);
- 		}
- 		break;
- 	}
+> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
+> index 6a4205de0aa69..1d992be397550 100644
+> --- a/net/sctp/sm_statefuns.c
+> +++ b/net/sctp/sm_statefuns.c
+> @@ -653,7 +653,7 @@ static bool sctp_auth_chunk_verify(struct net *net, struct sctp_chunk *chunk,
+>  	 */
+>  
+>  	/* Make sure that we and the peer are AUTH capable */
+> -	if (!net->sctp.auth_enable || !asoc->peer.auth_capable)
+> +	if (!asoc->ep->auth_enable || !asoc->peer.auth_capable)
+>  		return false;
+
+[Severity: Medium]
+Can asoc->ep->auth_enable disagree with what was negotiated for an
+association that already exists?
+
+asoc->peer.auth_capable is only set in sctp_process_ext_param() when
+asoc->ep->auth_enable was set while the INIT or INIT ACK was processed.
+sctp_process_init() clears it again if the peer did not send RANDOM and
+HMAC-ALGO. So the endpoint test does not seem to add anything over the
+auth_capable test. There are, however, at least two ways for the
+endpoint bit to change after the association is up.
+
+On accept() and peeloff, sctp_clone_sock() gets a fresh endpoint from
+sctp_endpoint_new(), and sctp_endpoint_init() takes auth_enable from
+net->sctp.auth_enable. As far as I can see, neither sctp_clone_sock()
+nor sctp_sock_migrate() copies oldsp->ep->auth_enable. Then
+sctp_assoc_migrate() points asoc->ep at the new endpoint. A socket that
+enabled AUTH with SCTP_AUTH_SUPPORTED while the sysctl was 0 ends up
+with peer.auth_capable set but asoc->ep->auth_enable clear.
+
+On a one-to-many socket, setsockopt(SCTP_AUTH_SUPPORTED) with
+SCTP_FUTURE_ASSOC and a value of 0 clears ep->auth_enable in
+sctp_setsockopt_auth_supported(). Associations that already negotiated
+AUTH keep using it.
+
+In both cases, a correctly authenticated duplicate COOKIE ECHO handled
+by sctp_sf_do_dupcook_d() fails sctp_auth_chunk_verify(), because that
+path checks the existing asoc. With the new sctp_sf_pdiscard() call,
+any DATA or control chunks bundled after it are dropped as well. The
+second case worked before this patch, because net->sctp.auth_enable
+stayed at 1.
+
+sctp_sf_eat_auth() only checks asoc->peer.auth_capable for ordinary
+AUTH chunks. Would it be enough to do the same here and drop the
+auth_enable test, rather than switching it to the endpoint bit?
+
+[Severity: Low]
+The commit message says "Use the endpoint AUTH setting for the delayed
+check". However, sctp_auth_chunk_verify() is also called from the
+first-time COOKIE ECHO path:
+
+net/sctp/sm_statefuns.c:sctp_sf_do_5_1D_ce() {
+    ...
+	if (!sctp_auth_chunk_verify(net, chunk, new_asoc)) {
+		sctp_association_free(new_asoc);
+		return sctp_sf_pdiscard(net, ep, asoc, type, arg, commands);
+	}
+    ...
+}
+
+Before this patch, this check always failed for a socket that turned on
+AUTH with SCTP_AUTH_SUPPORTED while the sysctl was 0, or whose sysctl
+was cleared later. The packet was then dropped. Now the HMAC is actually
+verified, both in the initial handshake and for duplicate cookies.
+
+The change itself looks correct. Could the commit message explain why it
+is needed? Is the reason that, without it, the new whole-packet discard
+would drop legitimate restart or collision packets in that setup?
+
+Since this is going to stable, could the message also say that
+sctp_sf_do_5_1D_ce() behaves differently now?
+
+[Severity: Low]
+This isn't a bug, but after this change sctp_auth_chunk_verify() no
+longer uses its net argument. Its four callers still pass it:
+sctp_sf_do_5_1D_ce(), sctp_sf_do_dupcook_a(), sctp_sf_do_dupcook_b() and
+sctp_sf_do_dupcook_d().
+
+Could the parameter be dropped, maybe in a follow-up cleanup so that the
+stable fix stays small?
+
+[ ... ]
+
+> @@ -2130,7 +2134,9 @@ static enum sctp_disposition sctp_sf_do_dupcook_d(
+>  	 */
+>  
+>  	if (!sctp_auth_chunk_verify(net, chunk, asoc))
+> -		return SCTP_DISPOSITION_DISCARD;
+> +		return sctp_sf_pdiscard(net, ep, asoc,
+> +					SCTP_ST_CHUNK(SCTP_CID_COOKIE_ECHO),
+> +					chunk, commands);
+
+[Severity: Medium]
+With A, B and D fixed, does collision case C still leave the packet
+marked as authenticated?
+
+When AUTH is followed by COOKIE ECHO, sctp_assoc_bh_rcv() sets
+chunk->auth before the HMAC is checked:
+
+net/sctp/associola.c:sctp_assoc_bh_rcv() {
+    ...
+			if (next_hdr->type == SCTP_CID_COOKIE_ECHO) {
+				chunk->auth_chunk = skb_clone(chunk->skb,
+							      GFP_ATOMIC);
+				...
+				chunk->auth = 1;
+				continue;
+			}
+    ...
+}
+
+sctp_inq_pop() clears chunk->auth only when a new packet starts. The flag
+therefore stays set for the rest of the packet unless pdiscard is set.
+
+sctp_sf_do_dupcook_c() never calls sctp_auth_chunk_verify() and never
+queues SCTP_CMD_DISCARD_PACKET:
+
+net/sctp/sm_statefuns.c:sctp_sf_do_dupcook_c() {
+	/* The cookie should be silently discarded.
+	 * The endpoint SHOULD NOT change states and should leave
+	 * any timers running.
+	 */
+	return SCTP_DISPOSITION_DISCARD;
+}
+
+Deleting the temporary new_asoc at the end of sctp_sf_do_5_2_4_dupcook()
+doesn't set pdiscard either. At that point the interpreter's asoc is
+new_asoc, not chunk->asoc:
+
+net/sctp/sm_sideeffect.c:sctp_cmd_interpreter() {
+    ...
+		case SCTP_CMD_DELETE_TCB:
+			...
+			if (event_type == SCTP_EVENT_T_CHUNK &&
+			    chunk->asoc == asoc)
+				chunk->pdiscard = 1;
+    ...
+}
+
+So chunks bundled after a case C COOKIE ECHO would get past this check
+in sctp_assoc_bh_rcv() without a verified HMAC:
+
+		if (sctp_auth_recv_cid(subtype.chunk, asoc) && !chunk->auth)
+			continue;
+
+sctp_unpack_cookie() requires the packet vtag to match the cookie's
+my_vtag, and case C requires that value to differ from asoc->c.my_vtag.
+Because of this, the per-chunk sctp_vtag_verify() checks in the handlers
+for protected chunks seem to drop these chunks today.
+
+That vtag check would be the only protection left, though, and the
+commit message says this kind of hole is closed.
+
+Could the delayed check be done once in sctp_sf_do_5_2_4_dupcook()
+before the switch on action? Alternatively, sctp_sf_do_dupcook_c() could
+call sctp_sf_pdiscard() when chunk->auth_chunk is set.
+
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213141916.3880967-2-Jeremy.Jean%40oss.cyber.gouv.fr
