@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420516;
-	b=WHujxDMq1O8JCVd4ZtewuVnVR3KZR6svK/q32BFE8BpEp9Rzo2maZXj9bE0PV36+U/u5
-	 ixlLNmKSKatNIOj2aQB89pJvBaUi5L9eIWsM43oZ1mhH1D7waNFkg125sKOOT1e+INEkn
-	 2bzf/9uuP7KgIPRfCzye7BFEuIJS1rFxDV7CzyEAuYnxM7vc06XsRmbJkTs8Z6G3HJufg
-	 /pRH/977DDSLHxouJzZovFTvR0OGPJz4fiLs68YQSb+u9Q+dx9HJBoORG5Vdh5CbsRvg6
-	 srh90sH5QxpYgfp6r7kgH+6USq73cPNb01fWdI0Lj0eYV3ntCpAnk+SO2ZMOjlghBjQ==
+	t=1797420519;
+	b=LdEzZmfwv6IuFm5o2vLxi2LItDbEFr5sETW+ULgn9w0yG8Nhhj4Bi9b/fzO88yQPVvY5
+	 I+/J9Pnwv2RmOu7JEsv9aam5dTKl6oGkYUrcHixJ0bF7MmXvtyMALvXqapOxsC2FkWiyB
+	 nrSy6xaww6fXOmq2SZh1/auZs7wPXZ6OcajPkSG2dNL9EedSa+Aj9TwH9rfGBlhq0Ja2p
+	 uR76bwqih5V1aM3LZw1dyYcdSdkBGR7Vhp1j3vxlCERlJXexLgb3D+jyLrqqmTq6oooi2
+	 hCwL6u6/cY178NMF+HELsh8/GVME1Dz9SD0OsvRObV/A7XfnX/WmJ1lszi5uDRvroAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420519;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FHM/90C/p8vK60Wvon3qqXkQIs/IiMaPczfB11t04ys=;
-	b=2hJK3BNOU2cmOBJsoNk2xn8bAhUlkkhjqeRGwYNwAE6n3ZHbti625aDlwvzvpobqqQe+
-	 3DduhhnSG+9IjrQY5Xes07l6RE4fJ+DY8fg1wvxmrrFaLqZnemyXNcyUPmEHTBtYFQdrv
-	 9WkJMFZwt2nlyS/wbH728tyh0TVpurHF+SN3xKWF6VKBQOn+jqHhllcpT5lKz5vf11phz
-	 /EAPg3jW6qBU9UWDBdUElaF8BLx2kQlvJAE88iRIGotOEBhI8M13CRtVnSqYiNZN2rmQ+
-	 BBYZOJrDpv2oFh03A3UsxbfXWNDaEaHbaaPdvJwBBmUQezs8Sjx2THdZTYdJpVG10fA==
+	bh=XFJTL5bU+gB+skXRyl7k+HWf5oR4DTUhgoN07hew6qY=;
+	b=xlo1M54JuiIXStZvrOLtBiiMoVuUp8N+3SoIM2irRJ9x9HdoqMWCC6hiqM5/Il5Pe9vF
+	 J55Y/fJ61oM3aGuiJ612dzfOOhA6NY9Msyhv2qEarQar3LeGmE8OJTlRAc0MhDD899kXZ
+	 OEZ7z2gfO4H09v/MpNsp2eMkqpj9yftdwUdCwNnBskDtfFjolSOPMO9kA68Raq6Wjon9v
+	 qD5RPKH7jhbHBtTcF0OdnuDH8J6T6HbkYVMUyAOMBXAb4Ka9j0LpNqDh3qSvIFOoIkUk+
+	 6LVZsR90TmYNWAE7XQltK6hWNQHOoiBMcaH+XqbcjYqTwvwrTqPELD4HSPt64JzpPjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B5vewoG7;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="xUFE/tGW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3227606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:28:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9783E606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:28:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B5vewoG7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 336421F00936;
-	Wed, 16 Dec 2026 11:28:36 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xUFE/tGW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBC5A1F00936;
+	Wed, 16 Dec 2026 11:28:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420516;
-	bh=FHM/90C/p8vK60Wvon3qqXkQIs/IiMaPczfB11t04ys=;
+	s=korg; t=1797420519;
+	bh=XFJTL5bU+gB+skXRyl7k+HWf5oR4DTUhgoN07hew6qY=;
 	h=Subject:To:Cc:From:Date;
-	b=B5vewoG7XteA/Lmk3Su1ucj00m+7qyVeLF6UaELQ8fJfeXdajdPm/57LKFCA5VkQw
-	 mRlb4hzwwsBx27+2x9ZdnAI3RIMBVu6omWMgvYUbMs6W/pUhZcqeCDuh9L8XKXW0Yb
-	 tzaX01Jt4adT4Jf8ndh4S4AxJDKpk0POUUdbYbCs=
-Subject: FAILED: patch "[PATCH] nvmem: retain the provider node until device release" failed to apply to 7.3-stable tree
+	b=xUFE/tGWFlZyBUKtxvit838EOaF5qf4/ukdlxFa7L87O3hvLymVir/Kswqvq5yqNn
+	 eC51jOQK03AME4WVvUX7XpateOGc1nHeN83hVP6VttaQnNwFzk8ocmM8xTg6GQtACI
+	 WM/4SrN5OdlVdd8RRwSsfD4GjfSCl8R/m+uQvSgI=
+Subject: FAILED: patch "[PATCH] nvmem: retain the provider node until device release" failed to apply to 6.6-stable tree
 To: james.hilliard1@gmail.com,gregkh@linuxfoundation.org,srini@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:44:56 +0100
-Message-ID: <2026121656-parish-knee-39c6@gregkh>
+Date: Wed, 16 Dec 2026 10:44:57 +0100
+Message-ID: <2026121657-curse-parasitic-3663@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 9ac1ad9f9554c88ddfddb29f268387a4314575f9
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121656-parish-knee-39c6@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121657-curse-parasitic-3663@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
