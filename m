@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441297;
-	b=1Ptw4VEdA3nKHwy98YRHqo4drWi7FwwD6VbsgxmQ0sxuVq00Uaow5bu9yumnsyYKBO8r
-	 9lHi08wk8bbiV7APxJUlqKdQpkq+535A7QPxejrv4cQjDs0gy71OJeJ5GhjnanxGZMOrV
-	 80zWOkPylBf85id9vpKh4onpQpfOqTJERiSeNkXpL1RHlxhcoMoRgm+jLLXMr1i+5zaPe
-	 eEyLAgRtRkrTe5zPDqkGFbuqfuzYCLYUza9SKMrIHOgU3cz5f2cwNOz/djB4Lq3irT3Zd
-	 APyWkqWB3P7N3ywt04si2uiLJvlaBfoNHxnqzDgjTAzhC55m0zu/4lS7vdkaelsVxGw==
+	t=1797441288;
+	b=f2JzLIXd/FgFnYPoRavm9ypsRwAzuW46njkxqLGh0Rus/78YfZfBnJE9QIKyKXgFg0O8
+	 usR6+RNt2BQTNcrwJATLSI2GHYcv8fjPsxAxb+HADEZf75aT7aXUq4w2V9WDYTSAQQtPo
+	 CugQHdQx+ibgXYGXVAEnW+mCEm9myQIR3MrkUsYW6poe3exfX0omATBmK4IfIwOocHi1u
+	 tMebuivUtANt1icQMUZGYllIP0NqaqaX9FLuaBazBrPFLQpvBrYBsHKaauHkC+/wrUg/O
+	 Z7lITHsJOlyWpM/KaXJzA+igQQI7YpUWw8O60vUFNfxR474e93RUJmxeOybHnYE2VPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441297;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=AdnecpKB7mMNobpkcb95+pe9FZwF7bGCKuzbBMnN2RQ=;
-	b=4dqjBHC75pHuaa7hPKTD0MzIeXBBoS70DE7d+4DkutOkyUKxOX3E+a11cMe6iw85wWuW
-	 rESQt9pf0MQi6i/q9t2yHEgB9oxE91Q4PqA+oBE2ap9WghZtRHYd1XM0WKu76W4Fb7kKX
-	 XAMxfl9Hd6/aSzaNLzv7GldYjQqgGsxehsJ3NExoTOVgUhYTq0XETpyU4CH791sqEv0vX
-	 JqgLEIx33PXnZRta4XuBJBZ5vO3wPhhDBllrHgsQ3VCq1sPbNF+cQJrGNXjZYs9pFDg72
-	 6605dOXVg2dQKKK49aGYat4D78pHaqmyEtKH5ARM1f+BlKJ61YoUKPLTrvqq1318bZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441288;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Jy5wsybMPWNJrmniwPlfo8azSRwV87lQ1Yd+E2H3Xb8=;
+	b=S9Jvqx3s06eMqYAV90DuPSuZrcTnYILNXJO7kcSoZx9zpwyZZC+OWujfH7KZM+Kl2EkN
+	 0LZCmhIXyeu+YUxAz2J5zxgtvU8oWpAGGGqyffUezkb69PwolHMNO4FkaUs2Z800hiWXQ
+	 gm2KIRuSljrA1ceXeTcpbdelfgNfVwMkh4nu2ifM6XXVFsy9p5Dx7/5HPBEeyYFu2/Lyr
+	 oKA8P9E0elfgtB76Xo5PFLAb29TWfX/U4KyT3cs2WamEp4SIyI2kQxOo8448Dkp+7NTkr
+	 Smho9GqVW6mk/XdmTKhpEDj8hZIzj8UlFMKaOpUkp1LTFQLssTEVRr1yAtT2xALqrSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FtfAX0hU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dd3etHNx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F347D606A321;
-	Wed, 16 Dec 2026 17:14:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74D1606A329;
+	Wed, 16 Dec 2026 17:14:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=FtfAX0hU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 518D81F01562;
-	Wed, 16 Dec 2026 17:14:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441296;
-	bh=AdnecpKB7mMNobpkcb95+pe9FZwF7bGCKuzbBMnN2RQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FtfAX0hUGlBJO3PE7F4Cm8fgj0Z6BLWjmyZ9TspUjaFOft1WSBZ3GWxT6zxv93P+H
-	 0uqAN4bcXIG22qRU+ey01X+qe4Mp90NuhxlW6pN4hxl0Zjvyk2gvcMFjv9usOKjoaZ
-	 uyAY8z5HI29nDLTCAvob9jLDh8ryu+vaWYbziwSk=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Vega <vega@nebusec.ai>,
-	Ruide Cao <caoruide123@gmail.com>,
-	Ren Wei <weir@nebusec.ai>,
-	Willem de Bruijn <willemb@google.com>
-Subject: [PATCH 6.12 373/747] ipv6: raw: revalidate flowlabel after ancillary data
-Date: Wed, 16 Dec 2026 15:47:23 +0100
-Message-ID: <20261216145316.076704941@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
-References: <20261216145305.510565757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dd3etHNx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D85F1F01562;
+	Wed, 16 Dec 2026 17:14:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797441288;
+	bh=Jy5wsybMPWNJrmniwPlfo8azSRwV87lQ1Yd+E2H3Xb8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Dd3etHNxsOpJ9iFpTXqh+O9/JCmqSTh84sKsJe3+jLkv1mv/iwneIjPW1Pm0qYZY1
+	 q0vKjbEBIc62aUh5cLJcTNoG7+a+D+Q305N1rRrFGrfhfNRfOAE2WxzHGAoGajhaUr
+	 +9H1iml7h8sYln4ORO+hMvT61+p9YD9CwQ44f6gal1G6VfedfaVWM3LZaXxQJdAViD
+	 tl39Oi6EVxINhH108HFppjQ7oeiB2G/O17cYB+ogUcWPBtuKo7SlGpqg63BaPLBtbj
+	 X+xINBCcWP7ezczvgbTBdcCmHS8U+edwrfW4GTBkSxYEvkYZ2MAI6lfon23/++9UJx
+	 z2CSDMi/oYQUw==
+Subject: Re: [PATCH net 4/9] mptcp: set SEND_SHUTDOWN on close by an sf error
+From: netdev-bot+sashiko@kernel.org
+To: matttbe@kernel.org
+Cc: martineau@kernel.org, geliang@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, dcaratti@redhat.com, cpaasch@openai.com, fw@strlen.de,
+ dmytro@shytyi.net, netdev@vger.kernel.org, mptcp@lists.linux.dev,
+ mason@kernel.org, stable@vger.kernel.org
+Date: Wed, 16 Dec 2026 17:14:46 +0000
+Message-ID: <179744128693.3136.14689473162064846215@kernel.org>
+In-Reply-To: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-4-39063154cdfb@kernel.org>
+References: <20261215-net-mptcp-misc-fixes-7-5-rc0-v1-4-39063154cdfb@kernel.org>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,54 +64,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-------------------
+Low priority / nit picks for your consideration:
 
-From: Ruide Cao <caoruide123@gmail.com>
+- [Low] The barrier-pairing comments in net/mptcp/protocol.c now disagree
+  with each other and with the code, which makes the ordering this patch…
 
-commit 0240cf9464ce6afaa5dcf661e17c113bd05b4860 upstream.
+--
 
-rawv6_sendmsg() looks up the flowlabel named by sin6_flowinfo before
-parsing ancillary data. An IPV6_FLOWINFO cmsg can then replace
-fl6.flowlabel, but the ownership lookup after ip6_datagram_send_ctl()
-is skipped when a flowlabel reference is already held. A raw socket can
-therefore name a label it owns in sin6_flowinfo, override it with
-another socket's exclusive label in the cmsg, and transmit the
-exclusive label, while fl6_merge_options() still uses the options of
-the stale label. Creating the raw socket requires CAP_NET_RAW, which an
-unprivileged user can obtain in its own user and network namespace.
+mptcp: set SEND_SHUTDOWN on close by an sf error
 
-Release the old reference when the final label differs from the one
-already held, and look up the final label before transmission.
+After a fallback to TCP, or during the MPC connection, a subflow error
+can move the MPTCP socket to TCP_CLOSE. This patch also sets
+SEND_SHUTDOWN in that case, so a thread blocked in send() is woken up
+even if another thread consumed the error first. A new smp_wmb() orders
+the sk_err store before the sk_shutdown and sk_state stores, as
+tcp_done_with_error() does.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Signed-off-by: Ruide Cao <caoruide123@gmail.com>
-Signed-off-by: Ren Wei <weir@nebusec.ai>
-Link: https://patch.msgid.link/c91c0e8850d0befbd088e68165e52c83b39eb715.1795693858.git.caoruide123@gmail.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- net/ipv6/raw.c |    5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+> index 2e74d4adb9234..2507e865e0f5a 100644
+> --- a/net/mptcp/protocol.c
+> +++ b/net/mptcp/protocol.c
+> @@ -941,9 +941,13 @@ static bool __mptcp_subflow_error_report(struct sock *sk, struct sock *ssk)
+>  	/* a FIN received before still leads to EOF, as with TCP */
+>  	if (sock_flag(ssk, SOCK_DONE) && mptcp_pending_data_fin(sk, NULL))
+>  		sock_set_flag(sk, SOCK_DONE);
+> -	if (ssk_state == TCP_CLOSE && !sock_flag(sk, SOCK_DEAD))
+> -		mptcp_set_state(sk, ssk_state);
+>  	WRITE_ONCE(sk->sk_err, -err);
+> +	if (ssk_state == TCP_CLOSE && !sock_flag(sk, SOCK_DEAD)) {
+> +		/* This barrier is coupled with smp_rmb() in mptcp_poll() */
+> +		smp_wmb();
+> +		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | SEND_SHUTDOWN);
+> +		mptcp_set_state(sk, ssk_state);
+> +	}
+>  
+>  	/* This barrier is coupled with smp_rmb() in mptcp_poll() */
+>  	smp_wmb();
 
---- a/net/ipv6/raw.c
-+++ b/net/ipv6/raw.c
-@@ -849,6 +849,11 @@ static int rawv6_sendmsg(struct sock *sk
- 			fl6_sock_release(flowlabel);
- 			return err;
- 		}
-+		if (flowlabel &&
-+		    flowlabel->label != (fl6.flowlabel & IPV6_FLOWLABEL_MASK)) {
-+			fl6_sock_release(flowlabel);
-+			flowlabel = NULL;
-+		}
- 		if ((fl6.flowlabel&IPV6_FLOWLABEL_MASK) && !flowlabel) {
- 			flowlabel = fl6_sock_lookup(sk, fl6.flowlabel);
- 			if (IS_ERR(flowlabel))
+[Severity: Low]
+This isn't a bug, but the comments on the barrier pairing now disagree
+with each other. The ordering itself looks correct. mptcp_poll() loads
+sk_state and sk_shutdown, then calls smp_rmb(), then reads sk_err. The new
+smp_wmb() pairs with that.
 
+The problem is that __mptcp_subflow_error_report() now has two smp_wmb()
+calls, and both comments say they pair with the smp_rmb() in
+mptcp_poll(). Is only the new one actually paired?
 
+After this patch, every store that mptcp_poll() checks before its smp_rmb()
+happens before the older barrier. That barrier now only orders the
+sk_error_report() wakeup.
+
+The comment on the reader side in mptcp_poll() still says:
+
+	/* This barrier is coupled with smp_wmb() in __mptcp_error_report() */
+	smp_rmb();
+	if (READ_ONCE(sk->sk_err))
+		mask |= EPOLLERR;
+
+However, __mptcp_error_report() has no barrier. It only loops over the
+subflows and calls __mptcp_subflow_error_report().
+
+The notes below the commit message mention the mptcp_poll() wording and
+leave it for net-next. The duplicated pairing claim on the older barrier
+is new, though: it comes from this patch moving the stores ahead of that
+barrier.
+
+Could this use a single barrier, or reword the older comment, and fix the
+mptcp_poll() comment at the same time?
+
+The same mismatch is still there at the end of the series, at "mptcp:
+continue the last mapping after a fallback".
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-net-mptcp-misc-fixes-7-5-rc0-v1-0-39063154cdfb%40kernel.org
