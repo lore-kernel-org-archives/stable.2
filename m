@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379117;
-	b=uiPqxNvtqY8vv0PFCjDHmN34hbTN2KsNlu5JxTAtm3zmGkEhgoT/i+597Q0m4zwqHjPk
-	 ROncx4YtE3rftfdtfvqlZyvDx8JIjbVnp3sEg+xTFr+MKz+P0jlD4zXTi1Juip1rAAc70
-	 ZZAh8xWCLXKoc9wT996uMagcQJJnxn14EZRN3LaU8B2uzB5xiQwwn3MTrxmTJ/42vAxwX
-	 LEo3za3uU1x7q7ICHCziSunsD6v2U5D43WMSoW0f5Gj2r1GJjIZPuvcNAUrzNqM4yzs9g
-	 BeeTH5FpTyWM+tOT3My1vBc/W5ttpMSXg8K/B53soQtkuV4oylOb8jy108juS7rDJGA==
+	t=1797379227;
+	b=x7rm9yLA/sEULtuIemDAMTq5FpvZc1HafNXbehcbRw37JPAfZ4P7Hw4NuDsK917u8xLc
+	 B0Mb5eBdnEgFTdS5A7JunOw4IHi3kr5FBJ9Ypj4LjnbDcIXsjN9myPpNVIy8qPh8FAFQ7
+	 m7zeDc892ixIYp7pvONMD9eOIiy3rxmIWlUhfu++LKAtUGpBzOjrKMLSD0GqqBresrTiN
+	 CW4YbjoD6Mv5KU20Dbxi/KttdBGKhBkUAh9a6oZ2AFSm0Oj4Q1Zd2vuQGed+WAykyvUjj
+	 35fqNPm4p+25gRCyb9YIOfcj9W6w9hEc3yXG7I9ZYJuCxtRaIUeBEZAWHOEdqhW/JFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379117;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1M2q0sL9LUm7v8sK0fC/IW0M0vCBUTFHAyCN4X1rbV8=;
-	b=iAW2rAYYBlsq8Zx28q/pMgQs6xhgSbmLMAnloZzSsDRghit0PVImaxPFNPoCjy3xouWu
-	 monslWlFyjZWt26sFgjPFTUZX8BTtYlaZg1uu4l+zAiXxEXqD+7FZc87me5wyDO62KHT1
-	 zyLDpCfUS/RjGId/gz9qHAgMGkuj0xwjiVSs5yJFG0+tdTLlwfdC4150fVqW1M2trEN5g
-	 Qi3up/Y3WPUxfVywDgO2iru07T2oLloAp+hcxMtZ/50g/EgFXb4xrIDe9f+S3lS2OQr+P
-	 xdyJFKheSYc1FobsI7dfRnlZpJ/BsQ4jwoJGYXDyXz7IUVD+zKdS2fb5npmCK4Mz8Rg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379227;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=D60dgGwEQ+oVKpQpLzYN2wygrESKMg/fuaud3bysY2k=;
+	b=Yum/x8ReCNiHbYbldSwm/23PUnJzsO2O5R92J9gt5iwsziq34GZB43/mfzgWyx0jF8Ed
+	 zj89NKATU+PLsQSqJKuNRz78qotXUW4HyfQ/PqKJh55gBDmoBmoi2ekXvEIbj5vJnGE4h
+	 dI4qcLdA4jz4+aGZqHd7dUgID7tEYA6lmt6puJrwqs/L/x3azaJRcFXLeoBkd8QF9KdFH
+	 JYQiNt5+YMa3FnYRXp+HYiaC5yy5a3tFJrklrjbEkmwYxjj70aGlsGnNdi6v9d93EDX0L
+	 nIi1d2ZcgqvF9+dMYMO24AgiUM3v9b1wmssDjB4FIie7cmkrGuapSH1JNbVf3qx65wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=everpuredata.com;
-	spf=pass smtp.mailfrom=purestorage.com;
-	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=HFvnVrG3;
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tp1AchiZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4387606A321
-	for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:58:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4387606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D51606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:00:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=HFvnVrG3
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1a2761c69fbso2442507c88.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 15:58:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=everpuredata.com; s=google; t=1797379116; x=1797983916; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1M2q0sL9LUm7v8sK0fC/IW0M0vCBUTFHAyCN4X1rbV8=;
-        b=HFvnVrG3H064zBlzVFQn/1uWBBYl4vx4lpE2j3RsTEi9wdZ2VUFh7M1Hroy+zTfWot
-         ayUopRTbU5NkHrUMvYue09x1bCD5uRP69/+nnLo+tAgndH/TtADxEcVwa5f6EFiNtF/B
-         CYrgXgHkUoggrB4nuytuXuq2/iCBjWd7snxpslqv7jt0nHn27ck+mE77jNw7rWAxSvr1
-         YPjBGlf+Hl7LaH5jBCnhewaqe07QOQ56JIguLBMAgSl3QMmyko1tl6kL5ltZbvr3/sVx
-         3g68xjyxmbwXtZY3XV1CedI2BTe7n6HXHB8FT0E34Lq0v1VxXo9DEupTJRjpT4iKrNDI
-         0oQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797379116; x=1797983916;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1M2q0sL9LUm7v8sK0fC/IW0M0vCBUTFHAyCN4X1rbV8=;
-        b=nA1k65B3ZYe5C8877NUN3iuialTMGOnQKV1kMTRqXJuvXJJ2AhDRkqPHXuWS9kCO/Q
-         lQPcFOaMUnF+g8L1A0iOqv8DFeBtD08MEkSVu1LK42blVm7/Rrc86mwnEw7JmGKlz1ik
-         rQ6BVP33s03AsQk92OhkFMyu+kvVotQw9V1sVPMNy/DT9PoDh+FFnzbx8RHY2nf0Zn0o
-         +o+kN2OOLDVpn3WicAIepEDLX2I0BIPDwkcR63fw5jI9ctMgd6OKX+jOHqn2zGf/Fmu4
-         GBFaj1LQOWcIz65eWePUvLb3kTy93ajiBz7efO9BMtvELL86GUlhiUROilZ2SgxMEZLC
-         eyaw==
-X-Forwarded-Encrypted: i=1; AL+hErFOsaRGXl80Zl+eilLit1/XJmcL5iSk9DInZJ9SozA3IVgqxEIJf6Xpf57ctr6E4a50nZOS33o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFABILpSC3k2KnCZTSdfCX8WujX3QjY24CinB0GbAasjynsKU3I
-	eOPWKBmCLtAdYZig0bGPvuKEYtRhO3QDsWUFGpUmjnbTocl482wIn6QwtnvX4TLlKEPxNuDjV56
-	Txo4C0ww=
-X-Gm-Gg: AZFdTZe7YfgzZlMRI0B+qSPUtO/1vt5TleJh3cwKpu9TZwid+SavwBYx28sdiBezjOa
-	kxbhSFyo/CCLO9aYL7M2UU+rUeUbu1bKlY7tAPxfoocxRxZKQsfle67F/cWqkpt5SgJ0kFnQdfG
-	lKkNKpE5uoguKAv+GP/AHY6emUI0C3Hl1EPd1uVsy1cvScWsazSAcxMqi+qzjju+pAsYbXFHaai
-	yQJzf9kqJqjtUY5Fg/9GOSuc/HPtOnSiZu5wc8nmiTq0LRxuShx0zG5mLpq9KAjKjp2qFyD0/aT
-	YjZ0rSguyY6NWnmsS7UpxNWauLhPKnRM3VLQSFaiJCZGQkEcpZIS5ZDyxCzIwvvJ7cj/iUEg4fT
-	e0KLNKpynNtXsRQlh7BgWcC9Zu04mE7QJEC8pbGu6ul6jC+ILT1FTQXzs3r4ZdXfRZa+WMgRYqb
-	Lgf756l0o6fO9LOXy7tiZtdttbi4icgWEbxwFfpT5y63EbxMwACFuerjzH7v4ciVFBXS2Df2YPK
-	XJhj6SvBDtzMeZKc63SuaUAKOhKyetycX8PXiO0wt3yESGd9FK0MoqH3QF5dp6/Sfv2aOckDs5A
-	onECZKb/p8dR8lQ4elq+Qa33CDctav+2M+FsWZQ3RYJuKmm/ZPo/CdXOSm56NuiSptLpf36ATA/
-	7tAw=
-X-Received: by 2002:a05:7300:4352:b0:389:c26b:7cd2 with SMTP id 5a478bee46e88-38a546f0b49mr1268262eec.28.1797379113984;
-        Tue, 15 Dec 2026 15:58:33 -0800 (PST)
-Received: from irdv-lubao.dev.purestorage.com ([208.88.158.128])
-        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm8262640eec.1.2026.12.15.15.58.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:58:33 -0800 (PST)
-From: Lucheng Bao <lubao@everpuredata.com>
-To: linux-nfs@vger.kernel.org,
-	Trond Myklebust <trondmy@kernel.org>,
-	Anna Schumaker <anna@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	tmenninger@everpuredata.com,
-	jcurley@everpuredata.com,
-	Lucheng Bao <lubao@everpuredata.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 3/3] NFSv4/pNFS: defer LAYOUTRETURN after an unsuccessful OLD_STATEID refresh
-Date: Tue, 15 Dec 2026 23:58:17 +0000
-Message-Id: <20261215235817.1045228-4-lubao@everpuredata.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261215235817.1045228-1-lubao@everpuredata.com>
-References: <20261215235817.1045228-1-lubao@everpuredata.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tp1AchiZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 133681F00936;
+	Wed, 16 Dec 2026 00:00:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797379227;
+	bh=D60dgGwEQ+oVKpQpLzYN2wygrESKMg/fuaud3bysY2k=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Tp1AchiZ9DicGpuYdz+mPTGPkUgs2Vq8W2JV5DpzPPUp6zdYuQEhoVVWU8T+9YUbh
+	 /WDI58MADAc31Lv7jHRPPv6pm+SiEbXbu66e3YvVxFnN4xnfUeApzRauIDAPngtgjv
+	 Km2tXGEGhRYgyw+LJrvDOZDXvyz/sE0hWc83sRBJNFYXXwCpwOwmGkIPox4BMMdwfi
+	 sFS75nMji91MzMQF1ezpQgUqVISyDu33avQXoIe1/CF5hbUfPi2OiqgSPY08QcWBwz
+	 offoMi1S5SCfLKFieidEPoeUmlKjSVyAMsCoS11VzObyUOlJclHyl8Q/TU0OxxieTM
+	 trR7nlkWbQCGw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Egor Vorontsov <sdoregor@sdore.me>,
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Jani Nikula <jani.nikula@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y 1/2] drm/edid: Refactor DisplayID timing block structs
+Date: Tue, 15 Dec 2026 19:00:24 -0500
+Message-ID: <20261216000003.464109-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121507-unexposed-embellish-11fb@gregkh>
+References: <2026121507-unexposed-embellish-11fb@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,43 +62,100 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit c16467dc03db ("pnfs: Fix handling of NFS4ERR_OLD_STATEID replies
-to layoutreturn") made stateid refresh fail while newer layout segments
-remain busy. The standalone LAYOUTRETURN handler still treats this as a
-completed return, potentially discarding a pending LAYOUTCOMMIT.
+From: Egor Vorontsov <sdoregor@sdore.me>
 
-Set rpc_status to -EAGAIN before the existing completion handling so the
-release callback defers the return for a live inode. Leave successful
-refreshes and inode-teardown behavior unchanged.
+[ Upstream commit d2310f047d70fcf7f7602dbb49d2eca345d31932 ]
 
-On 6.8.0, this change applies without commit bbbff6d5edd1 ("NFSv4/pNFS:
-Retry the layout return later in case of a timeout or reboot"), but that
-commit and its prerequisites are required for the deferred-release
-behavior.
+Using le16 instead of u8[2].
 
-Fixes: c16467dc03db ("pnfs: Fix handling of NFS4ERR_OLD_STATEID replies to layoutreturn")
-Cc: stable@vger.kernel.org # See commit message for prerequisites
-Signed-off-by: Lucheng Bao <lubao@everpuredata.com>
+Suggested-by: Jani Nikula <jani.nikula@linux.intel.com>
+Signed-off-by: Egor Vorontsov <sdoregor@sdore.me>
+Reviewed-by: Jani Nikula <jani.nikula@intel.com>
+Link: https://lore.kernel.org/r/a7967d7884d48b15ca08ae78d687e73124f0ba04.1744708239.git.jani.nikula@intel.com
+Signed-off-by: Jani Nikula <jani.nikula@intel.com>
+Stable-dep-of: 8de994c733c0 ("drm/edid: Don't mark DisplayID Type VII YCbCr 4:2:0 timings preferred")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ drivers/gpu/drm/drm_edid.c  | 28 ++++++++++++++--------------
+ include/drm/drm_displayid.h | 18 +++++++++---------
+ 2 files changed, 23 insertions(+), 23 deletions(-)
 
-Notes:
-    v2: no changes.
-
- fs/nfs/nfs4proc.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/fs/nfs/nfs4proc.c b/fs/nfs/nfs4proc.c
-index bd2f43b6d772..8af2a56282ca 100644
---- a/fs/nfs/nfs4proc.c
-+++ b/fs/nfs/nfs4proc.c
-@@ -9898,6 +9898,7 @@ static void nfs4_layoutreturn_done(struct rpc_task *task, void *calldata)
- 					&lrp->args.range,
- 					lrp->args.inode))
- 			goto out_restart;
-+		lrp->rpc_status = -EAGAIN;
- 		fallthrough;
- 	default:
- 		task->tk_status = 0;
+diff --git a/drivers/gpu/drm/drm_edid.c b/drivers/gpu/drm/drm_edid.c
+index 52bf6755f36ea..8240de5a0889b 100644
+--- a/drivers/gpu/drm/drm_edid.c
++++ b/drivers/gpu/drm/drm_edid.c
+@@ -6311,23 +6311,23 @@ static u32 update_display_info(struct drm_connector *connector,
+ }
+ 
+ static struct drm_display_mode *drm_mode_displayid_detailed(struct drm_device *dev,
+-							    struct displayid_detailed_timings_1 *timings,
++							    const struct displayid_detailed_timings_1 *timings,
+ 							    bool type_7)
+ {
+ 	struct drm_display_mode *mode;
+-	unsigned pixel_clock = (timings->pixel_clock[0] |
+-				(timings->pixel_clock[1] << 8) |
+-				(timings->pixel_clock[2] << 16)) + 1;
+-	unsigned hactive = (timings->hactive[0] | timings->hactive[1] << 8) + 1;
+-	unsigned hblank = (timings->hblank[0] | timings->hblank[1] << 8) + 1;
+-	unsigned hsync = (timings->hsync[0] | (timings->hsync[1] & 0x7f) << 8) + 1;
+-	unsigned hsync_width = (timings->hsw[0] | timings->hsw[1] << 8) + 1;
+-	unsigned vactive = (timings->vactive[0] | timings->vactive[1] << 8) + 1;
+-	unsigned vblank = (timings->vblank[0] | timings->vblank[1] << 8) + 1;
+-	unsigned vsync = (timings->vsync[0] | (timings->vsync[1] & 0x7f) << 8) + 1;
+-	unsigned vsync_width = (timings->vsw[0] | timings->vsw[1] << 8) + 1;
+-	bool hsync_positive = (timings->hsync[1] >> 7) & 0x1;
+-	bool vsync_positive = (timings->vsync[1] >> 7) & 0x1;
++	unsigned int pixel_clock = (timings->pixel_clock[0] |
++				    (timings->pixel_clock[1] << 8) |
++				    (timings->pixel_clock[2] << 16)) + 1;
++	unsigned int hactive = le16_to_cpu(timings->hactive) + 1;
++	unsigned int hblank = le16_to_cpu(timings->hblank) + 1;
++	unsigned int hsync = (le16_to_cpu(timings->hsync) & 0x7fff) + 1;
++	unsigned int hsync_width = le16_to_cpu(timings->hsw) + 1;
++	unsigned int vactive = le16_to_cpu(timings->vactive) + 1;
++	unsigned int vblank = le16_to_cpu(timings->vblank) + 1;
++	unsigned int vsync = (le16_to_cpu(timings->vsync) & 0x7fff) + 1;
++	unsigned int vsync_width = le16_to_cpu(timings->vsw) + 1;
++	bool hsync_positive = le16_to_cpu(timings->hsync) & (1 << 15);
++	bool vsync_positive = le16_to_cpu(timings->vsync) & (1 << 15);
+ 
+ 	mode = drm_mode_create(dev);
+ 	if (!mode)
+diff --git a/include/drm/drm_displayid.h b/include/drm/drm_displayid.h
+index 8f4d4da3b246f..b4f13be302556 100644
+--- a/include/drm/drm_displayid.h
++++ b/include/drm/drm_displayid.h
+@@ -114,20 +114,20 @@ struct displayid_tiled_block {
+ struct displayid_detailed_timings_1 {
+ 	u8 pixel_clock[3];
+ 	u8 flags;
+-	u8 hactive[2];
+-	u8 hblank[2];
+-	u8 hsync[2];
+-	u8 hsw[2];
+-	u8 vactive[2];
+-	u8 vblank[2];
+-	u8 vsync[2];
+-	u8 vsw[2];
++	__le16 hactive;
++	__le16 hblank;
++	__le16 hsync;
++	__le16 hsw;
++	__le16 vactive;
++	__le16 vblank;
++	__le16 vsync;
++	__le16 vsw;
+ } __packed;
+ 
+ struct displayid_detailed_timing_block {
+ 	struct displayid_block base;
+ 	struct displayid_detailed_timings_1 timings[];
+-};
++} __packed;
+ 
+ #define DISPLAYID_VESA_MSO_OVERLAP	GENMASK(3, 0)
+ #define DISPLAYID_VESA_MSO_MODE		GENMASK(6, 5)
 -- 
-2.34.1
+2.53.0
 
