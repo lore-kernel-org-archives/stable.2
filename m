@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425565;
-	b=hgADpqPjuqSsI0iFgqeaZndOFhxOBDeo0Zq0Cg7lV/9ZmCmL7xUYfFAzx+x0qVbOpeEh
-	 s+N2XjI6VQY8R5TVXOh3Opww+XF+qX93hd6BOkHBnE3VG+vu8wZ/qPjLUkUiwru+VdPIC
-	 F4xyccF1571oYJn8Nr9iKQL4Euhf+sglvNm3mdg24h262r9NXw2LwRX1k5ewd99221Pz+
-	 sHignDVDlvwjmvb7SZUFRntt9pPALPrJG7oJsPVtwAKRzbretmy+zH8t0uMIya3LbQ8FL
-	 6Kr1cQXPmVA9OVaM14NwPnTjTAqgA/OxLworG22g0Q8iappgmVmO2x1JEBex9y7kqzQ==
+	t=1797425567;
+	b=sCsrEFuv6wmU+/Z3va+iAoRPEoxYzaQp5AV9fLMd4fSKwAV6prR1JQ4HtXM+Vkiy+qCr
+	 uc0dVw9nHMJI2g4OmObhpeg7W/DgPKzM0kWEDdxD1TmK6Y7EIprZQg3FFEJaCsf0cSYel
+	 5raysxCsnCBs/YWJ36NbaXBFH7eazPvX1WNFlmLbpvQ2D07dVHcNj+UuMh3FOXNpWywBc
+	 k4vYvEs9aQ333DRmFPOTcZUfXCOJsChlE2lIpVSUWfm0WrhRilLkfRD3gqeoJxEBCmgnL
+	 FOUOah5DbXWJ8Z0QP24wGGdTynfRXHZhgfs4YV74H2dBiF809ztKsXzSAj8xqhO4SxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425565;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425567;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DV+NhO0xWBodCUFCRLTh1p9k3RkZWkaYvlHPrYiQVXc=;
-	b=JujdadCA/ocm6t5ygmBnkgPnkkWcRAT8HC+J/qVwFql95rbhDJrszugbSvcG7rAz80Ei
-	 iJ3C9ls3WLjYCUOyTwB6i+MIuOhsm361ilgfzxgrr1Vu/7zHgP69pklsdVnUfHmciT7Hq
-	 khmAGJxz7Wd8xw42TmMgpsjnSsWh7OrfD0qzxZJhKLNqA6EqnGNVWFCci183otvbnhjpS
-	 tS6dDb2H8GarFKcNYfko4XwVqCQspJs2rLdVgQ4WwQtsVcwhR8C1//QyH0OCKfFseZ5BL
-	 DZxzKlF6q2SNjbSb9alhGtlPRCEVdugcgTbDZP9bdIa7XfxAoT1KywG3O/Q8J+mkIbA==
+	bh=VQcW5fRCvKm+ONsGMBmUyQvYzQFetPbAyF8QzCDlmCI=;
+	b=ssfl9ymBtBiL/5Fzhe9kPci9RAGInzeHlyPTXYnqjFLAvf76ChfbFyvh9Be+meiok0w5
+	 4xr+Dee77kKUoZvhMYTBdnPOvT46kVgz7XDuwBxmfRrM0O/VXggLpZ6HuVbg5u+6x1ZKg
+	 y56Ir9OD1bsBwEKCg96Fi/0ys/TEGGMHDkA2YqJiuW4ZYcE0MRhCKKq8IlaJAI8qffzGS
+	 pn/ulAjLQwBu73fvDLDFPztAotw6BZoQ+wlJPTPo2hf8Pe0Nc2LPQOv7z4qU5Of4G9GO1
+	 WGZl+L0kTLVz8jgLak/8VVLuVjOmb59iNh8SszIMj4oiIROxzpCyo5A3obZnKAufPGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nlEQHMQO;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AZcfgt0Z;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 219F9606A33F
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:52:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE25D606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:52:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nlEQHMQO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74C671F01568;
-	Wed, 16 Dec 2026 12:52:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AZcfgt0Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EBF51F00936;
+	Wed, 16 Dec 2026 12:52:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797425565;
-	bh=DV+NhO0xWBodCUFCRLTh1p9k3RkZWkaYvlHPrYiQVXc=;
+	s=korg; t=1797425567;
+	bh=VQcW5fRCvKm+ONsGMBmUyQvYzQFetPbAyF8QzCDlmCI=;
 	h=Subject:To:Cc:From:Date;
-	b=nlEQHMQOhSQIbWYhaO9zochSJLBZlFfoVUr0m4gDjr9shG6iyqw7JdUm0YqX1ceM4
-	 j0v1JMht7hoiPKxGbJy0NnIVZEyFwaSeuq5WIcsnFZ3TYGBze8hBO9uW8SDFXWixI5
-	 5rkoGWmxOU12UPlC+gTpF7kzJktvQhpDTOdAvBZc=
-Subject: FAILED: patch "[PATCH] selinux: prevent stale AVC insertions after policy changes" failed to apply to 6.1-stable tree
+	b=AZcfgt0ZZuMuA+ehgjI14e/vTghpsqwOcaLhvHk7zr1c0+BlhQ9RkrKWByQnJXSIf
+	 8bzMFWbieyQ8xsQBJZvh2+1ROED8lg9U2mS3N3+gqMbey/nwvEBbPG+MQsxYkKsigw
+	 T43LMIBMsunnV0N32+lmqKhsCs+lAbe3u25OODB8=
+Subject: FAILED: patch "[PATCH] selinux: zero-initialize permission name array in masked av" failed to apply to 6.6-stable tree
 To: cgzones@googlemail.com,paul@paul-moore.com,stephen.smalley.work@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 11:04:53 +0100
-Message-ID: <2026121653-body-morbidity-f745@gregkh>
+Date: Wed, 16 Dec 2026 11:05:31 +0100
+Message-ID: <2026121631-reverend-dumping-0099@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x de870d5d7396362b521d790cf4c0c70ba4c43d08
+git cherry-pick -x 6a471ad2f7da23c42dce84b44bf104ff9d1d2ecf
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121653-body-morbidity-f745@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121631-reverend-dumping-0099@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,82 +79,51 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From de870d5d7396362b521d790cf4c0c70ba4c43d08 Mon Sep 17 00:00:00 2001
+From 6a471ad2f7da23c42dce84b44bf104ff9d1d2ecf Mon Sep 17 00:00:00 2001
 From: =?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>
-Date: Mon, 9 Nov 2026 16:37:59 +0100
-Subject: [PATCH] selinux: prevent stale AVC insertions after policy changes
+Date: Mon, 9 Nov 2026 16:38:02 +0100
+Subject: [PATCH] selinux: zero-initialize permission name array in masked av
+ dump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A cache miss can compute a decision under the old policy and pass the
-latest_notif check in avc_insert(), then be delayed until after a policy
-change has flushed the AVC and updated latest_notif.  Inserting the old
-decision at that point allows subsequent cache hits to keep using the
-old permissions, including permissions revoked by the new policy.
+security_dump_masked_av() declares an on-stack array
 
-Keep security_compute_av() and avc_insert() in one RCU read-side
-critical section.  Both selinux_policy_commit() and security_set_bools()
-publish the new policy and wait for an RCU grace period before flushing
-the AVC.  This ensures that insertions based on the old policy finish
-before the flush.  The sequence-number check alone cannot provide that
-guarantee, even when it takes the notification lock.
+	char *permission_names[SEL_VEC_MAX];
 
-The insertion path uses nonblocking allocations and already runs under
-RCU when called from avc_has_extended_perms(), where the new read-side
-critical section simply nests within the existing one.
+and only fills the entries that correspond to permissions actually
+defined for the target class (and its common) via hashtab_map() and
+dump_masked_av_helper().  It then walks the set bits of the masked
+access vector and logs, for each bit, permission_names[index] or the
+"????" fallback when the slot is NULL.
+
+The array is never initialized, so any set bit whose index has no
+defined permission for the class reads an uninitialized stack pointer,
+which is then passed to audit_log_format("%s").
+
+Zero-initialize the array so undefined slots are NULL and are reported
+as "????", exactly as the existing fallback intends.  Rejecting such AV
+rules at load time is deliberately not done here: it would break
+policies that older toolchains legitimately produced.
 
 Cc: stable@vger.kernel.org
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 44c2d9bdd702 ("Add audit messages on type boundary violations")
 Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
 Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
 
-diff --git a/security/selinux/avc.c b/security/selinux/avc.c
-index 2a9d4888384b..6dcb4b354d7c 100644
---- a/security/selinux/avc.c
-+++ b/security/selinux/avc.c
-@@ -993,8 +993,15 @@ static noinline void avc_compute_av(u32 ssid, u32 tsid, u16 tclass,
- 				    struct avc_xperms_node *xp_node)
- {
- 	INIT_LIST_HEAD(&xp_node->xpd_head);
-+	/*
-+	 * Compute and insert under one RCU read lock: policy changes wait
-+	 * for a grace period before flushing the AVC, so a decision based
-+	 * on the old policy cannot be inserted after the flush.
-+	 */
-+	rcu_read_lock();
- 	security_compute_av(ssid, tsid, tclass, avd, &xp_node->xp);
- 	avc_insert(ssid, tsid, tclass, avd, xp_node);
-+	rcu_read_unlock();
- }
- 
- static noinline int avc_denied(u32 ssid, u32 tsid, u16 tclass, u32 requested,
 diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
-index 1a7043d52b17..6bc120ce23a7 100644
+index 0a08e57288e2..3301cde5abd8 100644
 --- a/security/selinux/ss/services.c
 +++ b/security/selinux/ss/services.c
-@@ -2288,7 +2288,10 @@ void selinux_policy_commit(struct selinux_load_state *load_state)
- 		selinux_complete_init();
- 	}
- 
--	/* Free the old policy */
-+	/*
-+	 * Free the old policy.  The grace period must also precede the AVC
-+	 * flush (see avc_compute_av()); do not convert to call_rcu().
-+	 */
- 	synchronize_rcu();
- 	selinux_policy_free(oldpolicy);
- 	kfree(load_state->convert_data);
-@@ -3037,7 +3040,9 @@ int security_set_bools(u32 len, const int *values)
- 	/*
- 	 * Free the conditional portions of the old policydb
- 	 * that were copied for the new policy, and the oldpolicy
--	 * structure itself but not what it references.
-+	 * structure itself but not what it references.  The grace
-+	 * period must also precede the AVC flush (see avc_compute_av());
-+	 * do not convert to call_rcu().
- 	 */
- 	synchronize_rcu();
- 	selinux_policy_cond_free(oldpolicy);
+@@ -464,7 +464,7 @@ static void security_dump_masked_av(struct policydb *policydb,
+ 	const char *tclass_name;
+ 	char *scontext_name = NULL;
+ 	char *tcontext_name = NULL;
+-	char *permission_names[SEL_VEC_MAX];
++	char *permission_names[SEL_VEC_MAX] = {};
+ 	int index;
+ 	u32 length;
+ 	bool need_comma = false;
 
