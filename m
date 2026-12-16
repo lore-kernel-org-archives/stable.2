@@ -1,104 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410802;
-	b=d8bmyc1TkBrgKROBh4TNxeHMz03crYacdtuDVcYrUrYZQxm1L6TtsL0qVPWjty4DWqTL
-	 oXCMu611eJ6a+Xwpp/L6FtJYY1qKnEQFIYLysedouUSLK1e8VC54GfzKVPEXU9tH+DFBF
-	 7DA2bkoMSCrbAjN8LElTlQ5KVe4fo5AS1TPPOlAI+C2/ff1P+VWbaQsLiVtPbRS7LctBt
-	 q8hlXzLlcQ7OiM6e/xjTCGnreSdSDqbzUjlu48lS+ee9Uf1Bqf10IKuuue+lfD0xiXXMO
-	 u3bHcGv6Ge7xMm/g9g1oNNnO1xrnl4kTcjIS02WOVJ7awTbpcBxdCplvwem0wH+Ltqw==
+	t=1797410827;
+	b=AKk4no9Ed8L+e56K8vakbAJvkQXU1UFkZBfonKAwlFOwLVH211L67VEjRp6uMoRWTsIs
+	 GZ+ZqGmsVikvH/QT6QsbuzUWjVZ3xbAcF6mrWMNPWZ7/Ska/F2Vm7YJMbPKiIfzfYUsNE
+	 HXAlYx/clW3o37qylDVGeFHdimuoI4EnLzFNhXo4KT3WzpnSgj4a4/NRvMvPMwuUC7z3H
+	 ED6/tFC6E9/tcsFhDF/qYe9I98F3OLjBQ20WwHo/KzBa/RQc0V++SgNtS5WRAgx07mDGL
+	 uAkq5TCsQTeV5lnBw1raJW/TnGtY2bgMVrWWF15kerTYoWKHxSWqh2fy5/KYOoSqkiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410802;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kOykqP9kr9O5ZeL7DKQq3NtqYRCMzfsXak0l0cmzVSA=;
-	b=yhyiPN+DtMC4whUTQJiC2Max6BpHq8GFvsB+fXI1BzrFM0CAw2V68Q3WVm2GEh24rfjn
-	 ARxIyd33fIVSfpbgvbfwql0WsAgYs0S54TnqxTCb5CCPsrrS2m0WFcTYkeAyk9Da3Wzuf
-	 EoDIlil6hutBIhx42nJ8rPAddn9ehw/SJZkRCA0YGhA3Acyssm2xM40ubzLQyX8kRK0f9
-	 Wgb6o2hEAQLcnhYk84EjGbdd1XLvWdYaHo7eN6/WYWnr7XxyGC9w2fTlqfeqHuqCQK36C
-	 gV/H+x4omSPdC5f+fJBGm9e5lTaTqH/UgNEqUn7VpBZ6wNGLCkxYgCVplx1UoJ7iVOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410827;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=7JGmyhVTg2x8f/FMa8bMEJ30TIQU68tEUGo6BJ6/L7s=;
+	b=csgKXK3sYYu5xsTR3G0WEVQl15dI0Mo59ManyWTH5ItF8VfL3JwVfu9iCNbhhts5gZLI
+	 ZQyAJp/EoGda+4XMR198vc5m6BVh4NiwkBkXYDMWSVdqw0UtZQCY17nHibwmFIpjMw0+u
+	 NGmFnHiQ3WbcnVD0RHqd36A9YnKBKWEy63FuAUEqIHMnDDFukFycj/vpG2mPiZgI3tYiw
+	 qkDhWaW3++xSbVGBqgpPSHvO7ZNw1g6mmyUyNzmOUd3U7mjlskky3HrdZmYFpCVGn1KFU
+	 MGYtSloXIRjuui2n8vfn2TaSRN2DEkWwbw6ZdBaXmH/bqzVJhUbz8K90k8I92YQdHlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bv7ooR8c;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=krnALOXi;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F191606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:46:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F191606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84DDD606A31F;
+	Wed, 16 Dec 2026 08:47:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84DDD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bv7ooR8c
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0621eec70so15431695ad.2
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:46:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797410801; x=1798015601; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kOykqP9kr9O5ZeL7DKQq3NtqYRCMzfsXak0l0cmzVSA=;
-        b=bv7ooR8cSv7OHq9ynEyw4iqHGWHNdGhFeviyUZsvQjJ4P7Bogb5XVhHQ5LVZ3okdSG
-         9Z2kAJuCUNJRpWxTH/+jUuRw9ex2/SUnzkZ9KnI0cpTmtHmPC6hjc+5DGH+Xkqe5TqPl
-         eOTWF24YoYnawkzn/8vjUT7tmxh9pdRdPZ0Jg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797410801; x=1798015601;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kOykqP9kr9O5ZeL7DKQq3NtqYRCMzfsXak0l0cmzVSA=;
-        b=I3hwTpI77NmKv7zNYKVkbLCBrIaHCih6OVCxiuKZ1ZUm1nGm77lK1WOFjQnbvWGCo2
-         EQhftGCAoCQcndDdkJ86NlJTOA10jSdVfzsv76rg7Gik6+adaSRvsacAKFnSPZQ17oqk
-         0uvEeFfRQoQSAqS67m+f8pi44+oqUJ5x3UlkaCad+RLrS5Izrp29viyCXR7Vf3mGb7R9
-         IZkUT6DRFcgrrQOe7anxkLGaEZ8+ARyRNrg3c7gM7y/6ooCMAzE5hfBXIJ4/rNffgJI1
-         qJP8EDmfgMhbsMkmYoFf7QTQReyLyY1pybIVUoDs8blO0tIIpsQR7xhmlhPqlEX8DthU
-         t7CA==
-X-Forwarded-Encrypted: i=1; AL+hErGwzU0WavuBiCsSk2uFeVQFayX1JF/Sce4fh5kwTgs4nRXs4cFaNi7wKqt6aCe5k+o6YRJWF7M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/6kk5RNVj1KWaWpXUnx8yaYpbJCLuvIr7SwSH/9rkb5y9Gl51
-	OZpyCGrEixAFJ7mvKumxSDY2t+qtB3htWNtzWn7TFyw+rU5ErDd0MT7njmoIeUE6+g==
-X-Gm-Gg: AZFdTZdiTOg/KkAaoZChZqMejkGRLiTjqwc4aOK5HqSMwuEhSqktkxxGnFRJrZ/c+a2
-	CIJZIsW/yb32pVPfaOcW81rF3ViQcqLROweuMEfrME7ldK6Z/PxR6SoLfw5VCuWf92WsycQYbut
-	Ydp7ic4lk6z9AIYEdpA8biTsAjKzl/lXTih0zfROfQkZTkloGoK1JwbTdoBlX4+a8tezVLUpQf1
-	7Ess2EQGMTpoMvzml07dgCHd4Ijy36iDYMIYYOdpPMt2pte/lKJShgtddKKIdkcnm/KWyRi5bDe
-	QIScRDuVZI4IgGvgAB0t38ggCTLNsQcJnF57sF0sT4TrxoSEIvVMYNaaWe+DgNdtPPQpzA5Meyr
-	0jpkLLB7XwbXKw46F+FrVVwppEwkwtweBDHqZagwDIJT5FcmzqEn1bKjoIfiElmWgXQb03EWkoZ
-	roU0lthpY1P+P9HSED6hvBnWGguOE0XXBk8xidWRB609hfRkVtxxq9PTGqPGZGn4OqvMD0yc3Vd
-	VkGk22reouUn20fmLlBOIUJ/VO5zTDfvOwDljpr363SPS6Gz9u68Ui7FDS4jaPy2JKqjkEdZ+IO
-	m3EKAjD5zXChsyUuxPtoBcDB8mX3NGeBOo/222V+TUkjbEwY6vo6HQpoJzjKqzB8L2T/RYDIvvk
-	FeFrdwA==
-X-Received: by 2002:a17:90b:2704:b0:3ad:aa1a:312e with SMTP id 98e67ed59e1d1-3b945e67672mr1963705a91.3.1797410801335;
-        Wed, 16 Dec 2026 00:46:41 -0800 (PST)
-Received: from localhost ([2a00:79e0:203d:7:c7f7:bb47:1ee2:f28c])
-        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b94580ca11sm2192807a91.0.2026.12.16.00.46.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 00:46:40 -0800 (PST)
-From: Chen-Yu Tsai <wenst@chromium.org>
-To: Inki Dae <inki.dae@samsung.com>,
-	Seung-Woo Kim <sw0312.kim@samsung.com>,
-	Kyungmin Park <kyungmin.park@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Chen-Yu Tsai <wenst@chromium.org>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=krnALOXi
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=7J
+	GmyhVTg2x8f/FMa8bMEJ30TIQU68tEUGo6BJ6/L7s=; b=krnALOXi3Ji+LFjtSf
+	XblbI1wAeOV0He9IHpLFNbMGLKXD/4UdUivtRD5fX1LTufubQm7um4Jw2CN2vP3D
+	tZt7OM0ww46UF2/w6/+D+uxspDhibDGsrK6UUVTgJOg54nQhzNbaqwTJWsS9BGo1
+	D7Ma2D0vooayIqJjhXDcTaiQg=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp2 (Coremail) with SMTP id PSgvCgCH7BvsTyJrX9q3LQ--.7114S3;
+	Wed, 16 Dec 2026 16:46:39 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Ulf Hansson <ulfh@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: linux-mmc@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Sashiko <sashiko-bot@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 3/3] drm/exynos: mixer: Validate VP framebuffer height in interlaced mode
-Date: Wed, 16 Dec 2026 16:46:20 +0800
-Message-ID: <20261216084621.861491-4-wenst@chromium.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216084621.861491-1-wenst@chromium.org>
-References: <20261216084621.861491-1-wenst@chromium.org>
+Subject: [PATCH v3 2/2] mmc: sdhci-dove: check return value of devm_clk_get_enabled()
+Date: Wed, 16 Dec 2026 16:46:36 +0800
+Message-ID: <20261216084636.416904-2-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216084636.416904-1-zihengw03@163.com>
+References: <20261216084636.416904-1-zihengw03@163.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,110 +69,56 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PSgvCgCH7BvsTyJrX9q3LQ--.7114S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AF47trWkAr1UXrW5KFWfKrg_yoW8CF4rpa
+	n5trW5Kr18XrW0krZrWw1xuF1Fyr4jgFW5Wr1rGw1Svay3GFWYyrZ3CFWFvF4FvrWkGr1r
+	W3W7XF1DJa4Duw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j2v38UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7Q9ywmsiT++S-QAA3U
 
-In interlaced mode, vp_video_buffer() enables VP_MODE_LINE_SKIP (a
-stride of two scanlines per field row) and programs VP_BOT_Y_PTR and
-VP_BOT_C_PTR one pitch past the top-field addresses (luma_addr[0] +
-fb->pitches[0] and chroma_addr[0] + fb->pitches[1]) for linear NV12/NV21
-framebuffers.
+sdhci_dove_probe() assigns the return value of devm_clk_get_enabled()
+to pltfm_host->clk without checking IS_ERR(). If acquiring the clock
+fails, an ERR_PTR is stored in pltfm_host->clk while probe still
+returns 0.
 
-However, nothing validates that the framebuffer height is a non-zero
-multiple of 2 * fb->format->vsub (4 lines for 4:2:0 formats NV12/NV21).
-When fb->height <= 2, the chroma plane has only one scanline so
-VP_BOT_C_PTR points past the chroma buffer (and fb->height < 4 leaves
-VP_IMG_SIZE_C with fb->height / 2 < 2). Similarly, when fb->height is
-4k + 2 (such as 6 or 10), the chroma plane has an odd number of lines
-(2k + 1, rows 0..2k), and with VP_BOT_C_PTR at row 1 and line-skip
-stride 2 the bottom field reads chroma row 2k + 1 past the end of the
-chroma buffer, causing out-of-bounds DMA reads or SysMMU page faults.
+Because sdhci_dove_driver uses sdhci_pltfm_pmops, sdhci_pltfm_resume()
+later passes pltfm_host->clk directly to clk_prepare_enable(). Unlike
+clk_disable_unprepare(), clk_prepare() and clk_enable() only guard
+against NULL and dereference clk->core on an ERR_PTR.
 
-Add mixer_atomic_check() to reject interlaced modes when the VP plane is
-enabled with a framebuffer whose height is smaller than, or not a
-multiple of, 2 * fb->format->vsub. Requiring an even number of scanlines
-per plane ensures both fields read an equal number of lines and stay
-within the validated GEM buffer bounds.
+Since the clock is required by the marvell,dove-sdhci binding, propagate
+PTR_ERR(pltfm_host->clk) when IS_ERR() is true.
 
-This fix and commit message were drafted with an AI coding assistant
-(Antigravity / Gemini 4 Neon) in response to the Sashiko AI review
-report. Compile-tested for arm64 with LLVM=1 W=1; not runtime-tested on
-Exynos hardware.
+Found by LLM-assisted static analysis.
+Compile-tested on x86_64 with CONFIG_COMPILE_TEST=y.
 
-Fixes: d84083268bd7 ("drm/exynos: added hdmi display support")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/all/sashiko-outbox-258431@kernel.org/
+Fixes: 1ab0d2d79b9a ("mmc: sdhci: enable/disable the clock in sdhci_pltfm_suspend/resume")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
 ---
- drivers/gpu/drm/exynos/exynos_mixer.c | 42 +++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+v2 -> v3:
+- Keep devm_clk_get_enabled() instead of devm_clk_get_optional_enabled()
+  and propagate PTR_ERR(pltfm_host->clk) on IS_ERR(), matching the
+  required clocks binding (Ulf Hansson).
 
-diff --git a/drivers/gpu/drm/exynos/exynos_mixer.c b/drivers/gpu/drm/exynos/exynos_mixer.c
-index 840d6911043c..4086bf0bec0d 100644
---- a/drivers/gpu/drm/exynos/exynos_mixer.c
-+++ b/drivers/gpu/drm/exynos/exynos_mixer.c
-@@ -24,6 +24,7 @@
- #include <linux/spinlock.h>
- #include <linux/wait.h>
+v2: https://lore.kernel.org/r/20261204093013.1769384-1-zihengw03@163.com
+v1: https://lore.kernel.org/r/20261204091221.1768503-1-zihengw03@163.com
+ drivers/mmc/host/sdhci-dove.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/mmc/host/sdhci-dove.c b/drivers/mmc/host/sdhci-dove.c
+index dbfaee4a5..39258abde 100644
+--- a/drivers/mmc/host/sdhci-dove.c
++++ b/drivers/mmc/host/sdhci-dove.c
+@@ -76,6 +76,8 @@ static int sdhci_dove_probe(struct platform_device *pdev)
  
-+#include <drm/drm_atomic.h>
- #include <drm/drm_blend.h>
- #include <drm/drm_edid.h>
- #include <drm/drm_fourcc.h>
-@@ -946,6 +947,46 @@ static void mixer_disable_vblank(struct exynos_drm_crtc *crtc)
- 	mixer_reg_writemask(mixer_ctx, MXR_INT_EN, 0, MXR_INT_EN_VSYNC);
- }
+ 	pltfm_host = sdhci_priv(host);
+ 	pltfm_host->clk = devm_clk_get_enabled(&pdev->dev, NULL);
++	if (IS_ERR(pltfm_host->clk))
++		return PTR_ERR(pltfm_host->clk);
  
-+static int mixer_atomic_check(struct exynos_drm_crtc *crtc,
-+			      struct drm_crtc_state *state)
-+{
-+	struct mixer_context *ctx = crtc->ctx;
-+	struct drm_plane *vp_plane;
-+	struct drm_plane_state *plane_state;
-+	struct drm_framebuffer *fb;
-+	unsigned int v_align;
-+
-+	if (!test_bit(MXR_BIT_VP_ENABLED, &ctx->flags))
-+		return 0;
-+
-+	if (!(state->adjusted_mode.flags & DRM_MODE_FLAG_INTERLACE))
-+		return 0;
-+
-+	vp_plane = &ctx->planes[VP_DEFAULT_WIN].base;
-+	plane_state = drm_atomic_get_new_plane_state(state->state, vp_plane);
-+	if (!plane_state || !plane_state->fb)
-+		return 0;
-+
-+	fb = plane_state->fb;
-+	v_align = 2 * fb->format->vsub;
-+
-+	/*
-+	 * Interlaced VP scanout sets VP_MODE_LINE_SKIP and programs
-+	 * VP_BOT_Y_PTR and VP_BOT_C_PTR one pitch past the top field.
-+	 * Require the framebuffer height to be a non-zero multiple of
-+	 * 2 * vsub so both fields read an equal number of scanlines and
-+	 * never read past the luma or chroma buffers.
-+	 */
-+	if (fb->height < v_align || fb->height % v_align) {
-+		DRM_DEV_DEBUG_KMS(ctx->dev,
-+				  "fb height %u not aligned to %u for interlaced VP\n",
-+				  fb->height, v_align);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
- static void mixer_atomic_begin(struct exynos_drm_crtc *crtc)
- {
- 	struct mixer_context *ctx = crtc->ctx;
-@@ -1128,6 +1169,7 @@ static const struct exynos_drm_crtc_ops mixer_crtc_ops = {
- 	.atomic_disable		= mixer_atomic_disable,
- 	.enable_vblank		= mixer_enable_vblank,
- 	.disable_vblank		= mixer_disable_vblank,
-+	.atomic_check		= mixer_atomic_check,
- 	.atomic_begin		= mixer_atomic_begin,
- 	.update_plane		= mixer_update_plane,
- 	.disable_plane		= mixer_disable_plane,
+ 	ret = mmc_of_parse(host->mmc);
+ 	if (ret)
 -- 
-2.56.1.987.g2ec0ab4260-goog
+2.43.0
 
