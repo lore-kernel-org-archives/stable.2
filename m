@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797391812;
-	b=t4CTTfm1U1guARDb/84HYTlMqX+8vXNdAQKfNTKg4KNGib8yZIsc2h5t40Jd6fFwbp3f
-	 vsIWbLn6DM0+0Ezk4uDBRoCr6himheokPu+eN+qF7JAu23n2xeDcOtCu1ZkhTfsFQV2CM
-	 FKc/Uo7tSMnWoLeCxgoh9bMJkI5t6umF1JDC7U74+w/ukjUizxUx0leSadmuG/upvaAL6
-	 YoTn83gOVWlbO4NbDCNOaNtqMk/sGgNukhGup5U/DjkWk9/N0A8rswaecbmQS7D2VQg8X
-	 EroCBj9CYqBASWwgNLPP0zSLgQMpq5JWhGYFsNDybWmsWPOmq6DaaM8nFOK9tHtyGJQ==
+	t=1797392042;
+	b=EtJeKKnGMWFNG7b0hQ4U4kXe63QC8FwkBFZNIpKem/t/jl3SDpbwtmgbmociN1M8QxYe
+	 uBU2vfhmXY9mpP+PCgUIwrif9M40ECm6bUaAmPsWDSuwEal6R89B3Y+cTJeh9DFclJLNv
+	 hVGz0Mvqaxy+yjkkolBA4PuaZWfBVd8YXa6+WUa39Qki2Vnjf3w6TYW4cFSC337Sh3Rl4
+	 5dSxcs2+qytnV2OrLlMLTH6wB+WMu0u9HDnl7Mt7mKAmc8c6ZqsbF37FIiUWSbP4hn25t
+	 Kmpdp6wrZRszbLbpBCdE9qhZePMvt0RKgPKQtIKKvb15GR1EkuJ8Sgp0XEnYWE4tKtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797391812;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392042;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=A1amBTqI0sHQ2IrfX4198jnFXT5V8bD6RwRmWBUqQpw=;
-	b=jFyA+Tx/ghL7ZoU+Gz9W3pEFBj0YkH1d1+FyI+ZbwdUt5iqXGfGW0q+Ft92G/UbvtYoD
-	 t791wAFUm2GWdhNa8Tdq+hdWclNG8r/DKfHKQ0hIIfvXJC0M0EwhoVJZg6kuyyQhFAUbV
-	 4ESaiKUhXjaysAlP26uKK8UwssW7GjGlK7kGgpPQGwWM004G/rdi/eT8OyBw0rt7DggGH
-	 CUDxN5qIdt8r2RvWOW0HEhBjhw0kVyQqoMqIVBzLdn95zXTqUI4Vll6PZJ4kdRbB3kch2
-	 HkkQTyKHutY/MOjhLDowMQAr68AUQliq+jOyHNewfwIQm30+YQYIKF1PKgIAofVSnNw==
+	bh=JqbXxY4gfEEIOtdJhhGa9lci6dNKIWM/aNYBhQzNXzI=;
+	b=4uwdlESc4kHFuF7Em8P9k9xKs3eN+uJIP7aCThsltW34bkHhsrumpDFDeyFF6A/YttOO
+	 rHfz0phIUOBc1+JcQbyLMFDSkV77PH3uTawDIOj6hBItY5SIuzsvoB2CpisvmXIdQyiD1
+	 zra91uadKgkdIou1jnUzb9wjiwNnpZDNFMEoS9vyN/hmVsa0dK0rjsO+vK+tNbIbc4Akc
+	 9UK4+r3lMSIwHdf3og+dm/DHMmyuF2qTF/Ihpw7Lgg2u3KXxgg6jjSYYVZk4loPc9/0EL
+	 MLN77vs80TeYak0D+RQemL5GCBVyoDBNRKmMBlez99CMeQeymB9lNQyfk6zj3qwg/fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjJQUT7V;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ec3dwB/r";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D12C7606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:30:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86522606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:34:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjJQUT7V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3AE71F00936;
-	Wed, 16 Dec 2026 03:30:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ec3dwB/r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8CC1F00936;
+	Wed, 16 Dec 2026 03:34:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797391812;
-	bh=A1amBTqI0sHQ2IrfX4198jnFXT5V8bD6RwRmWBUqQpw=;
+	s=k20260515; t=1797392042;
+	bh=JqbXxY4gfEEIOtdJhhGa9lci6dNKIWM/aNYBhQzNXzI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jjJQUT7VRF8H2Dp+AyXxE8AA4Qqa+HTzkPYidPjhMcHNNiJ3zd4aHJUMhPz56epQh
-	 PQkBKJBpSvSqtY8yeXjzbIREyNf21jbs7nuQuNLwgTgcPRuGyNhFiNQGFDOYRITE0c
-	 yU5oSTJ64HDvVOq10rwyFlrdn8pLPSZSC9DsKW3lEayi6QwokEnmRwrMU+eOXzBAbj
-	 YXWyOLrlGjnWDvPU+2TidMaWL61dy19oiGc77eCP7Zf63AHJjutq6YXQyQLpE0MyXr
-	 3l6XbLxHCtpk3o/FJKaOroOiECpP6o6a+wI3th53YzCQn2P9Thkr0nXhqATvn82M5x
-	 tMLZlePYQbgzg==
+	b=Ec3dwB/rHdnDR5JXdnRapJI/AVy2ksz5yYlffyUzf2bzutJg5t9vhLlmPg8LV8i2S
+	 t7ic9gD9vjIZ9KQQtOXD4WjIo8XscqnGaqXohL0kM4ssIOqTfpTA+XsxaxZUlaXf4d
+	 hJ/mYcIgf2JTWGtHGd5i4bEw/XD18hYZ6xlUJ+bHRG3aFz8taas/tUWbKFDNOLDvW9
+	 ZRcmx96ybRGhD5BKszG+qUMQFz0r7x5Eqh3GsR9NEIKxgixBfG0WoO81vHPIEgTZdZ
+	 L2zWeOHtJUkxb7W2lG5T5feBWGm8FNyl+UzYKGmt+TFbhG8Sp4+cPwR4s1GSUryOFl
+	 9l6Uh4OT7/mag==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>,
 	syzbot+975ace299d6ba2eb1cea@syzkaller.appspotmail.com,
 	Paul Moore <paul@paul-moore.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] lsm: don't call d_path() when current->fs is NULL
-Date: Tue, 15 Dec 2026 22:30:10 -0500
-Message-ID: <20261216032931.1799386-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] lsm: don't call d_path() when current->fs is NULL
+Date: Tue, 15 Dec 2026 22:34:00 -0500
+Message-ID: <20261216033316.1827944-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121540-landfill-bleep-d40b@gregkh>
-References: <2026121540-landfill-bleep-d40b@gregkh>
+In-Reply-To: <2026121540-protegee-avert-e2e8@gregkh>
+References: <2026121540-protegee-avert-e2e8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,17 +108,17 @@ Reported-by: syzbot+975ace299d6ba2eb1cea@syzkaller.appspotmail.com
 Closes: https://syzkaller.appspot.com/bug?extid=975ace299d6ba2eb1cea
 Signed-off-by: Drif Abdelmalek Mohamed Said <drifabdelmalekmohamedsaid@gmail.com>
 Signed-off-by: Paul Moore <paul@paul-moore.com>
-[ sashal: Inlined the current->fs checks at all four call sites instead of adding two helper functions. ]
+[ sashal: Inlined the current->fs checks in dump_common_audit_data() instead of introducing the upstream audit helpers. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
  security/lsm_audit.c | 20 ++++++++++++++++----
  1 file changed, 16 insertions(+), 4 deletions(-)
 
 diff --git a/security/lsm_audit.c b/security/lsm_audit.c
-index 7d623b00495c1..7742d90cda4f2 100644
+index 849e832719e21..984546b3a2b98 100644
 --- a/security/lsm_audit.c
 +++ b/security/lsm_audit.c
-@@ -196,7 +196,10 @@ void audit_log_lsm_data(struct audit_buffer *ab,
+@@ -221,7 +221,10 @@ static void dump_common_audit_data(struct audit_buffer *ab,
  	case LSM_AUDIT_DATA_PATH: {
  		struct inode *inode;
  
@@ -130,7 +130,7 @@ index 7d623b00495c1..7742d90cda4f2 100644
  
  		inode = d_backing_inode(a->u.path.dentry);
  		if (inode) {
-@@ -209,7 +212,10 @@ void audit_log_lsm_data(struct audit_buffer *ab,
+@@ -234,7 +237,10 @@ static void dump_common_audit_data(struct audit_buffer *ab,
  	case LSM_AUDIT_DATA_FILE: {
  		struct inode *inode;
  
@@ -142,7 +142,7 @@ index 7d623b00495c1..7742d90cda4f2 100644
  
  		inode = file_inode(a->u.file);
  		if (inode) {
-@@ -222,7 +228,10 @@ void audit_log_lsm_data(struct audit_buffer *ab,
+@@ -247,7 +253,10 @@ static void dump_common_audit_data(struct audit_buffer *ab,
  	case LSM_AUDIT_DATA_IOCTL_OP: {
  		struct inode *inode;
  
@@ -154,7 +154,7 @@ index 7d623b00495c1..7742d90cda4f2 100644
  
  		inode = a->u.op->path.dentry->d_inode;
  		if (inode) {
-@@ -321,7 +330,10 @@ void audit_log_lsm_data(struct audit_buffer *ab,
+@@ -346,7 +355,10 @@ static void dump_common_audit_data(struct audit_buffer *ab,
  				if (!addr)
  					break;
  				if (u->path.dentry) {
