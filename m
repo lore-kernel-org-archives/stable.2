@@ -1,111 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797441415;
-	b=aKUGyQfYtkFjoZX5cc9GYhAVzXaBxEy+zceLkq9SMyrk47XK7CLXvtjo36KDrj4gTyO/
-	 Oh7+2UZi0pn6tv3PUGHarhAeNcnfoqR2pfVa33REbJ/fE1i1DSILxQ49XdJqr1drPfiRw
-	 jb4aa6TFb6WNlrGDCx/4kjsWN0xajbFAi0mDrXVVidxH3u+6EXlUczTt8Ux/EXGtodKnC
-	 6kadMY224FK0oh9hp+EkuDlndveczopEtgqsqO/NX0kb0vQiCYqyel4TjGo6cTYZsCRG3
-	 OQ0SS3pgqrfTJ550ISqc4A45rMDwuNCR8Mqp247XNs91n62o9qBBl3OeVGNL20vYuTA==
+	b=LnCfFBTPprRMAZnruD0MFGvkBIKrpGfd64qR1v2efg3D7jFJvam8uuhgleT20eYRdfF/
+	 b/Afd62yGj9JE3iGtHzLX58XYCZlMbiuz1Tg/vLpXyK3dFU7o7Ynm+udPdNVaL5Js6LBU
+	 7SH9gRD9nvqGbWGfg4B2ueFislQt//yvnKUeHMwES/Ovo5C6pjct3GojFA/Nz5seewAVF
+	 4nhvUH1RX2zMxT+EtiwR8p0fZAhlbe9lE4XqoEz6Lf0HuPyUL1M2Hb7ne1Jw9qP6QKZzJ
+	 SjCFwkvgT27DUP3PPfvhxtGV24F/UcCY+iDvRnkrpt55P/BrwWkFLBPefoG8juNHIBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797441415;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=aVqbXmvoy//zBMWo4McETxlceHd8QVKDSorzAFttWcc=;
-	b=G5+szipv28ZZrrHNTZSsw+d7zFeXVd9CNDtnnZaPgfps1mmIcYpS0pbEV8jTkTY/6kub
-	 Ycg/u49IQpGhBrpEHVUVccUN1nCAxiDlwibdHi1gWAqsLHU2iQyS947v1Yd4bY255v3E/
-	 OVdsHBTdXgCbL3m9eVmoKgdjTMoFee8ZffNosdvpQwchHYfXtJeTRq30TzLWeTidxj6OY
-	 KncDwut3nd72GLLbwsRehD+eBwBy9GmO7Og4mr7gjarxxhsVBMA+alXYKBsf7drc3GhI2
-	 XKBxzy+7S+NMEqHp41f6yU8i/CJaRSXSKqmXV9bR1jTBd3KTgsJEHBAVjc+i0AL2DLg==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=TAPtJJG84gx89KFspYT1xLNUm5Z66516utPLSp1S+qQ=;
+	b=XICDVV/Th141UIv484/rXjkpelWkYerTQOsL+B68eTmQYm6/mWqDt+SCRswKQU3ESwvB
+	 +xrzRKVi0hz4xs3gsCRwG3sGZsjz82bBROzhB3eGhVTUSn15JnUURNKXXQW6de0YwJBvG
+	 pjfdF6LVzM33Umx9QuMiufXKA7lJozBk4tsz7H6rV014zvarEDQi1o2dag70mffHE91dl
+	 GUuTHznCHN67grDciv2sFwKdlUTr2D5+kWaETd5ONwQwN1XgJBy0FVqx9KHsKB1MRhphY
+	 JElkqg/7/DirIHcm000ixU8JwbCPibM3WJC1KEr1Vq2AhNXHYYtLIV6LEApBLH9pEoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="o/PBRkAz";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="cSf7Ti/G";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mAdAojWT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C51606A32F
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:16:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6C51606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA32B606A321;
+	Wed, 16 Dec 2026 17:16:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=o/PBRkAz;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cSf7Ti/G
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFpL46831871
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:16:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	aVqbXmvoy//zBMWo4McETxlceHd8QVKDSorzAFttWcc=; b=o/PBRkAzmKD072cG
-	XY8C9k9tl2npKtWAv5rLrLULM31og4qR8NQi9BZ5ECzy2E0KBNVklQ+llLG2CuDI
-	JGd+7nCo15kDIftpkCejZxfbcOXUxSFpU55o2YgFY1Gh3pIUZ+R5Qs/dppFFCKwb
-	C3FxBndhYHpuAmf9BLcE+178RGineG6/Y0oe/Q5ZVCpJmmKmk1SPTUwlOoN8k+MJ
-	kONlTh8m0caRgvpCP4b2plk1T5KC9Jw3OXSYBlJ+4EM4aXo/Wqejc4kKxrXE58+6
-	1Hy7TsKiGfvpGeKEZx5arFQHIZhilIQifM5NUhz7L58UknTr76JnD1moWgmNxVkm
-	6nNdRg==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0hxa8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:16:53 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b42ebf632cso1924265a91.2
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:16:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797441412; x=1798046212; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aVqbXmvoy//zBMWo4McETxlceHd8QVKDSorzAFttWcc=;
-        b=cSf7Ti/GaV9cPK6aztmeWXPrOkmHYMxrBSxoXEeexqy8t9+R5WwJeDgcHT82/9+MCH
-         JlOORjxgq9sdKelo68Bk5le0K/pC+ZwrSWRqFEFtClJtOBZxmTg/lr2BztQCd+F6lNMk
-         MdvjiTTLdN/DyKlCXxagpXsef8Vv7ky43wjUz91OIteNvBSKqfhzguBY1vGeqewYipjS
-         bWrw9SZB73cSRH/7uw/hg2nxB68eUaWxlOjagzdFlhRVdDpkhLXYZS8s0kmoyw2YR71e
-         7Kkzb7aI0C+c0fmJAu25BMH5ayxXFOsZ8B187GsIFFe1W9DRRo0tq0uXkoyANmrmbR4K
-         iPgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797441412; x=1798046212;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aVqbXmvoy//zBMWo4McETxlceHd8QVKDSorzAFttWcc=;
-        b=XQpam9aaiu0Fy+C50QYmBiGpK3+egPJ/Knv9W+e8TCtUBgj0Mip1l0NTWrXcLdfMaS
-         Y5gmpsUoPhHJ59bYXfHRzQPNzRbuxAk0iSQhupG8OLDZnDlj+KBZydXl0PRqz1ixNoSB
-         xnnfwYI0wOVJiuLUVN9ZDxtWS/e8VbXPvDXc2V8S81UtosyHsk6NMQ54umeAWBjBvZYO
-         zdH1ZhSXopGOZRh3rXLKsG0odTL1YIc9vWoFTnc9vfEh0S1fsRdu/WWf3MJn3JjQ01un
-         dyq0OONT6sIgOBEMajLlRvT9CbvIehwp4y+CjMvb0u/YZXyv/3ciu5nZWSqxcy7wr1l8
-         z77Q==
-X-Forwarded-Encrypted: i=1; AL+hErHeB+WaQHjrZb0rDPJNpiJ30z1u6BReLkbT45WzZMT0tz39XNcCJ5VAvZ3GuBw9upQgTsG2/ok=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGTQIJYHooCaOoZoUawb5l0lfRrt8IDrO2su8ITOIbp7t9W/Oyu
-	ahGfuHB8cDq2wd5YYkUFD254rHm2Jeuef2exqGUxSLD2GRaraNXUncY/9DbAZy0eJ9ROKRuxU+2
-	nfqO/ev5unNOakT/NTQTPBGiZhQyN+vjA+9+/4ZyR6RyEu6c+8WolG/9n9b8=
-X-Gm-Gg: AZFdTZc7Zb7wJtRFmwDXvsnJMI0Xqi8AxtkzGqMr/Xo9SPAQjM/WDX54+b7gtFdDCg/
-	KRMTuol2azk1rltIvvkKFqQo8abPugm0A2c1JkF854/z4r8982pV4l9EFunlaxRCofxebYtbDUZ
-	/QQwahetUnmbYRAq9r6szC8/DvWVfnAmGbE6Tgv83XD5fs9GSEB6nEc/pzMfTYS5yrwgo0s4Uwr
-	vUimb/Su7f6GWTdApICY82DF631W0wFQieJCtopaXsUQ4n2JwEr5xiSyx72DlxFbXX2WzLpnZud
-	uZBR/UguVePQWqOxnX8QN0wDuzeySbxpU2bJBCSJuWJUwVmQ1xm6uynYXGgpwskb8u4+WUQZLeJ
-	bwXx8J6zEDRCgaICCijgx0ljvxCpaZ4KfWbKr9jtlE12Fo0CnFmr2mRMAGjIsII2E0uuW535PH7
-	r2/XTyPBQ+xCMvJGwBoQ==
-X-Received: by 2002:a17:90b:39cf:b0:3b8:6d65:d43b with SMTP id 98e67ed59e1d1-3b94604b302mr2688925a91.50.1797441412138;
-        Wed, 16 Dec 2026 09:16:52 -0800 (PST)
-X-Received: by 2002:a17:90b:39cf:b0:3b8:6d65:d43b with SMTP id 98e67ed59e1d1-3b94604b302mr2688895a91.50.1797441411627;
-        Wed, 16 Dec 2026 09:16:51 -0800 (PST)
-Received: from hu-kuldsing-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351ee680sm11806311a91.9.2026.12.16.09.16.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:16:51 -0800 (PST)
-From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 22:46:10 +0530
-Subject: [PATCH v4 2/7] soc: qcom: ice: Wait for HWKM BIST to complete
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mAdAojWT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 349EF1F0156A;
+	Wed, 16 Dec 2026 17:16:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797441415;
+	bh=TAPtJJG84gx89KFspYT1xLNUm5Z66516utPLSp1S+qQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mAdAojWT7MgW+vRI5sUtChB94778Km52o+KvbL4BzDDkZrJNXnVmJCGvbCpzaemZK
+	 Q7Ji34KywIsm0c39T5QrgcKPFMrHEZXYs1uUy3zdAItLxh0bKXkU40UbMm40VFtywm
+	 RbAsXpSzIENil23NW3PIY5ZPjfDJ3C9OjE3lXa2M=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Weidong Wang <weidongw@illinois.edu>,
+	Hannes Reinecke <hare@kernel.org>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>
+Subject: [PATCH 6.12 415/747] scsi: libfc: Fix rport kref leak in fc_rport_enter_ready()
+Date: Wed, 16 Dec 2026 15:48:05 +0100
+Message-ID: <20261216145317.229396356@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
+References: <20261216145305.510565757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,121 +62,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-qcom_ice_pm_enable-v4-2-2c5ffbbcb1a0@oss.qualcomm.com>
-References: <20261216-qcom_ice_pm_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com>
-In-Reply-To: <20261216-qcom_ice_pm_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com>
-To: Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Harshal Dev <harshal.dev@oss.qualcomm.com>,
-        Eric Biggers <ebiggers@google.com>,
-        "Martin K. Petersen" <mkp@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-        Adrian Hunter <adrian.hunter@intel.com>,
-        Satya Tangirala <satyat@google.com>,
-        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-        Avri Altman <avri.altman@sandisk.com>,
-        Anjana Hari <anjana.hari@oss.qualcomm.com>,
-        Shazad Hussain <shazad.hussain@oss.qualcomm.com>,
-        Ram Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>
-Cc: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
-        linux-mmc@vger.kernel.org, linux-scsi@vger.kernel.org,
-        stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Proofpoint-ORIG-GUID: cKXWHKDvIskGNgooq84gKunhu34dsFQc
-X-Proofpoint-GUID: cKXWHKDvIskGNgooq84gKunhu34dsFQc
-X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b22c785 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=JtEK2LMLIELB5vQj_oIA:9
- a=+jEqtf1s3R9VXZ0wqowq2kgwd+I=:19 a=QEXdDO2ut3YA:10 a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2OCBTYWx0ZWRfX5XziwM5Op1qf
- rzxFy2Yv/Zl0mFxyatdQ3KnRKCUuJyWIdXxTjtk9nyAmM+rHydOibxdmwTSB+sdYcJflwd2Y2Vw
- ynwcTdCYNQjvdPdZuHL+VwKxY+3KYuE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2OCBTYWx0ZWRfX9PKdL6vdjQ9g
- a6Stg773AO/KeVAVqIdRbkLOszxd7z/JQpjvW+FA1m0e5OiQznSyCzJyiJlNa5H8OaheF/3h/WQ
- VE+Tn/JyU1I1Rd0+KIGv8U6wSa2hi+CkBtN2liZrsB4ZhtinK8h5r31q73jFQjwwo6Wp8IMqATU
- 3gFkSX+Z/KNECQEdeQdB1s4F90cSKU2FraRAvOjMhHIuHY46/3ZgFa/E2XGgAunPhSiFhj/kS/D
- aIQ0xVfAc2HvIxIBJFEoHkHM8ebk03V7i2V8Ya40i4jMsjOuT2+N2VhwRozhVrgtHP3e6EW36YK
- 1oDu3ZppvhpdQIhhwSJou2sNx6HWsjN4yhW7isXOOLF3Pgr4JsHxyGaQl4XinR57rfWJ+Am/EJJ
- xDO3Kf8DSxKTYeJ8xHH2X8xS5i8GGv6hngQJ01JONVUStWROxQyRUd2XBezG8pRbecsuj4dLd7U
- 2DuKoHL/pUcDzEa7S6w==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
- malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160068
+Content-Transfer-Encoding: 8bit
 
-qcom_ice_wait_bist_status() waits for the ICE BIST to complete, but
-checks the HWKM BIST status only once. The HWKM BIST may still be in
-progress at that point, causing a spurious "HWKM self-test error"
-message.
+6.12-stable review patch.  If anyone has any objections, please let me know.
 
-Use readl_poll_timeout() to wait for the expected HWKM completion status
-before reporting a self-test error.
+------------------
 
-Fixes: 7cc6e0c34b21 ("scsi: soc: qcom: ice: Add HWKM support to the ICE driver")
+From: Weidong Wang <weidongw@illinois.edu>
+
+commit cbd9818ebed38fd8ddd6af7335d60908aceb93f4 upstream.
+
+fc_rport_enter_ready() takes a reference on the rport unconditionally, but
+only queues event_work, whose handler drops that reference, when no event
+is pending. If rdata->event is already set, the && short-circuits past both
+queue_work() and the compensating kref_put(), so the reference is leaked
+and the fc_rport_priv is never freed.
+
+This is reachable from the wire: a PLOGI from a well-known address goes
+straight to fc_rport_enter_ready(), and a second PLOGI for the same S_ID
+while RPORT_EV_READY is still pending enters it again. After the rport is
+logged out, kmemleak reports:
+
+  unreferenced object 0xffff888... (size 512):
+  backtrace:
+    __kmalloc_noprof
+    fc_rport_create
+    fc_rport_recv_req
+    fc_lport_recv_els_req
+    fc_lport_recv
+    fcoe_receive_work
+
+Commit 823a65409c89 ("scsi: libfc: Skip additional kref updating work
+event") fixed the same pattern in fc_rport_enter_delete(). Do the same
+here: only take the reference when no event is pending, i.e. when the work
+is actually going to be queued.
+
+The issue was found with an LLM-based bug-finding tool; the reproducer, fix
+and changelog were drafted with AI assistance (Claude), then reviewed and
+tested by the submitter.
+
+Fixes: 4d2095cc42a2 ("scsi: libfc: Revisit kref handling")
 Cc: stable@vger.kernel.org
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
+Link: https://patch.msgid.link/20261108-h123-send-v1-1-b7672ff849f0@illinois.edu
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/soc/qcom/ice.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ drivers/scsi/libfc/fc_rport.c |    9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/soc/qcom/ice.c b/drivers/soc/qcom/ice.c
-index 65114fd76f77..50211e428a0b 100644
---- a/drivers/soc/qcom/ice.c
-+++ b/drivers/soc/qcom/ice.c
-@@ -229,6 +229,7 @@ static void qcom_ice_optimization_enable(struct qcom_ice *ice)
-  */
- static int qcom_ice_wait_bist_status(struct qcom_ice *ice)
- {
-+	u32 hwkm_status;
- 	u32 regval;
- 	int err;
+--- a/drivers/scsi/libfc/fc_rport.c
++++ b/drivers/scsi/libfc/fc_rport.c
+@@ -550,10 +550,11 @@ static void fc_rport_enter_ready(struct
  
-@@ -240,19 +241,24 @@ static int qcom_ice_wait_bist_status(struct qcom_ice *ice)
- 		return err;
- 	}
+ 	FC_RPORT_DBG(rdata, "Port is Ready\n");
  
--	if (ice->use_hwkm &&
--	    qcom_ice_readl(ice, QCOM_ICE_REG_HWKM_TZ_KM_STATUS) !=
--	    (QCOM_ICE_HWKM_KT_CLEAR_DONE |
--	     QCOM_ICE_HWKM_BOOT_CMD_LIST0_DONE |
--	     QCOM_ICE_HWKM_BOOT_CMD_LIST1_DONE |
--	     QCOM_ICE_HWKM_CRYPTO_BIST_DONE(ice->hwkm_version) |
--	     QCOM_ICE_HWKM_BIST_DONE(ice->hwkm_version))) {
--		dev_err(ice->dev, "HWKM self-test error!\n");
-+	if (!ice->use_hwkm)
-+		return 0;
-+
-+	hwkm_status = QCOM_ICE_HWKM_KT_CLEAR_DONE |
-+		      QCOM_ICE_HWKM_BOOT_CMD_LIST0_DONE |
-+		      QCOM_ICE_HWKM_BOOT_CMD_LIST1_DONE |
-+		      QCOM_ICE_HWKM_CRYPTO_BIST_DONE(ice->hwkm_version) |
-+		      QCOM_ICE_HWKM_BIST_DONE(ice->hwkm_version);
-+	err = readl_poll_timeout(ice->base + QCOM_ICE_REG_HWKM_TZ_KM_STATUS,
-+				 regval, regval == hwkm_status, 50, 5000);
-+	if (err) {
-+		dev_err(ice->dev, "HWKM self-test error, status=0x%x\n", regval);
- 		/*
- 		 * Too late to revoke use_hwkm here, as it was already
- 		 * propagated up the stack into the crypto capabilities.
- 		 */
- 	}
-+
- 	return 0;
+-	kref_get(&rdata->kref);
+-	if (rdata->event == RPORT_EV_NONE &&
+-	    !queue_work(rport_event_queue, &rdata->event_work))
+-		kref_put(&rdata->kref, fc_rport_destroy);
++	if (rdata->event == RPORT_EV_NONE) {
++		kref_get(&rdata->kref);
++		if (!queue_work(rport_event_queue, &rdata->event_work))
++			kref_put(&rdata->kref, fc_rport_destroy);
++	}
+ 
+ 	rdata->event = RPORT_EV_READY;
  }
- 
 
--- 
-2.34.1
 
