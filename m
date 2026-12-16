@@ -1,51 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436373;
-	b=QSwkvB0DgzZBwnKjfP4nzfi3pNBD3LmX3zpYQX/OQbq0m1fWJsfd4gW1fUgCxLUyNfUG
-	 9YY4y0vcfxaypWXapYS1UVUrT29OBCmygTKLeazmAomoTO9K3DSHvwOIotmrOf7yzsYB2
-	 wGN3uLw38CE/6loshf0Sv8sirJsQ20xn4DnJoQWWVcinu1UsVcEVbt9YsQxGPS6c9toY1
-	 Qb6SD6DjIpLIVJID/Fo2ZJYnC7EASlvv8aWmvd5T0b61FJS1wNCt0DBLxOTy4OepWg7m6
-	 9MdK8xasTRiMlSytJiYUSNRuxCGiTh70w3D98y9AKbm28wmZQyDb8tr5ffLkRJ7Me4w==
+	t=1797436379;
+	b=eC5bo16cfcZSjXt/8Z7E0AKdrFU5pKaBfTt8EMyBBgH1HZ/EtPthz4mKDCQg2QJbfEI3
+	 gP53m5QMgvvWPw52WHtB6581Z2Wg6QItPcvWpGjjSnuWLatK7PBiLOMQYwztfcD1rXVma
+	 5JohhNUhknZOzqwYlvVbDebUt1znGWnPoOq1hcSaIkaUqRCc2rTDaNEcEHE5wSB5og3Ac
+	 eC+uBTGdgYo3Q0q/5M+U0rJVim9j0UIquVuehmuEf2vschUxLZldCP2SS/QejGJIWw7ZH
+	 uTqdjB8+tH5OTWk5N0nx0dHMXh5eyZ2LseQyo29P8xZouzH+hf2JfG62f2+NM43AfdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436379;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=y+JLB6eKE4N7nm4CunR6KPABuuw/pYXwy9Mw+uGCego=;
-	b=dL8hTjgnYyV8gOkB9WR4z4ANQIPHfbv4zcV8IaPZdoIc4gf5NhagFATo968RakHboFx8
-	 K0CnrpFofqeXnHQsK/56HiBcio6KbkW8RPHWrqpRoyCEXzwuxcX5oCtHmVXfnwMSb5K8a
-	 7MT0R7MHa/Q4Y/t2AvwIVxs72dWestUKPHSnjA+tpmyasD0PeU23T4ANpBcT/E/NxpUdM
-	 BX9fWZea6leHBwCC8ZfP1+TGWkIVT9ZRK8VFOyqG7wv/UJlNQOxrPB5O07XCmiaj77MVV
-	 CSSoe8O6cfxeDt4WZRQ3maTraSjt57mMF57t7NmTQRi5wsAtH5GvzE2NLC3yyDnkk5Q==
+	bh=mRJFg5uWW3Q7HWBuCzRIhIbP4EJZWUJskemhXMVw6iM=;
+	b=n+5VXX2ZwDfdIyZRl+7lvo/Np210dPY5D8CU7qMtdobzoD9CnZty423weDBnDyapo/uC
+	 h/YcByjQXUf+wfqMzCCP6CCloA3RgUW3x8/mnINYRTg77d1mqExSOeB5dYwDqoldWsF1e
+	 oTk5OwaYp+nxj1f045kNOCQ/4btz1QigNwdEi8SRaU920nCSFL5RIMshiikct0EDzZ6QU
+	 1dEMRH83O02ekvn+vQD9CaJkul0VBhabrrW1Uk0Cyl8ssuW+aWeus3Qf/0qPqMFuCMP4K
+	 GUq7+pjvKIsvnpFp8HfLAJU9whK5AN2+9BXr98h9sGoIEeSSt+lSqq5wBi/MqEmjD1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaWRYFFz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qQOUKzZ7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9BD0606A320;
-	Wed, 16 Dec 2026 15:52:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A73D1606A320;
+	Wed, 16 Dec 2026 15:52:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SaWRYFFz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3171A1F01562;
-	Wed, 16 Dec 2026 15:52:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qQOUKzZ7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 06FFA1F00936;
+	Wed, 16 Dec 2026 15:52:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436373;
-	bh=y+JLB6eKE4N7nm4CunR6KPABuuw/pYXwy9Mw+uGCego=;
+	s=korg; t=1797436379;
+	bh=mRJFg5uWW3Q7HWBuCzRIhIbP4EJZWUJskemhXMVw6iM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SaWRYFFzVvwmBPJyVzZR8OdMeTKdcuPOTtDwI6phTVJTKmNi9kc2kkvsjm4C9pLvW
-	 JVS86k5zJxDCS7Ftc5t7El5V1m+mBI+idcP1tfhpk/VOt/sJmyFGKkUDY+woao2g6T
-	 P2k5zgFmKRjt+yVIGySs7QYzCsBwHjAPqElKgVsY=
+	b=qQOUKzZ708gH6tchNWInlUmQlN5jjuWhw7Oxrn9XhEod96naYDYRB3c0iLUL3hxCO
+	 3iPS5rsoszjd1dwSn21oXaxAgwdm02R70q3iNKIU/5Xd8EmG1kf+fIjflmO18yVpKA
+	 0X6t5wVcuoPzNFFnRN+Ss/bJAoXOpMAZ8JBDHmvo=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Mark Bundschuh <mkbund@amazon.com>,
-	Paulo Alcantara <pc@manguebit.org>
-Subject: [PATCH 7.3 1034/1124] smb: client: handle zero DataOffset in CIFSSMBRead()
-Date: Wed, 16 Dec 2026 15:52:55 +0100
-Message-ID: <20261216145408.662788110@linuxfoundation.org>
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Tom Talpey <tom@talpey.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	Stefan Metzmacher <metze@samba.org>
+Subject: [PATCH 7.3 1036/1124] smb: client: pass server to smbd_register_mr()
+Date: Wed, 16 Dec 2026 15:52:57 +0100
+Message-ID: <20261216145408.714427845@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -67,51 +74,81 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Mark Bundschuh <mkbund@amazon.com>
+From: Stefan Metzmacher <metze@samba.org>
 
-commit 5449fa133d3aa0e0fe497b1fe793496b5c8f499f upstream.
+commit c9a9e9f1684dfc5ee7a5d68fe58b4bf638d06995 upstream.
 
-commit 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in
-CIFSSMBRead()") rejects any reply whose DataOffset points inside the
-READ_ANDX header, including a DataOffset of 0. Windows sends a DataOffset
-of 0 for a read at or beyond EOF, which cifs_readv_receive() and
-SMB2_read() both accept by treating the data as starting right after the
-header.
+This is a mechanical change of the prototype of smbd_register_mr()
+to take a struct TCP_Server_Info *server instead of a
+struct smbd_connection *, deriving server->smbd_conn inside the
+function, with no change in behaviour. A following change uses this to
+take a reference on server->smbd_conn's socket under server->srv_lock.
 
-Handle it the same way in CIFSSMBRead() rather than rejecting it, and
-keep the check that DataOffset + DataLength lies within the received
-response.
-
-Fixes: 5be5bdda5863 ("smb: client: reject out-of-bounds DataOffset in CIFSSMBRead()")
-Cc: stable@vger.kernel.org # 6.19.x
-Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
+Fixes: b8aef8c8808c ("smb: client: make use of smbdirect_socket_create_kern()/smbdirect_socket_release()")
+Cc: stable@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
 Signed-off-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- fs/smb/client/cifssmb.c |    6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ fs/smb/client/smb2pdu.c   |    4 ++--
+ fs/smb/client/smbdirect.c |    3 ++-
+ fs/smb/client/smbdirect.h |    2 +-
+ 3 files changed, 5 insertions(+), 4 deletions(-)
 
---- a/fs/smb/client/cifssmb.c
-+++ b/fs/smb/client/cifssmb.c
-@@ -1737,6 +1737,9 @@ CIFSSMBRead(const unsigned int xid, stru
- 		data_length += le16_to_cpu(pSMBr->DataLength);
- 		*nbytes = data_length;
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -4703,7 +4703,7 @@ smb2_new_read_req(void **buf, unsigned i
+ 		struct smbdirect_buffer_descriptor_v1 *v1;
+ 		bool need_invalidate = server->dialect == SMB30_PROT_ID;
  
-+		if (data_offset < sizeof(*pSMBr))
-+			data_offset = sizeof(*pSMBr);
-+
- 		/*check that DataLength would not go beyond end of SMB */
- 		if ((data_length > CIFSMaxBufSize)
- 				|| (data_length > count)) {
-@@ -1745,8 +1748,7 @@ CIFSSMBRead(const unsigned int xid, stru
- 			rc = smb_EIO2(smb_eio_trace_read_overlarge,
- 				      data_length, count);
- 			*nbytes = 0;
--		} else if (data_offset < sizeof(*pSMBr) ||
--			   (size_t)data_offset + data_length > rsp_iov.iov_len) {
-+		} else if ((size_t)data_offset + data_length > rsp_iov.iov_len) {
- 			/* check that the data lies within the received response */
- 			cifs_dbg(FYI, "%s: bad data offset %u length %u for response of %zu\n",
- 				 __func__, data_offset, data_length, rsp_iov.iov_len);
+-		rdata->mr = smbd_register_mr(server->smbd_conn, &rdata->subreq.io_iter,
++		rdata->mr = smbd_register_mr(server, &rdata->subreq.io_iter,
+ 					     true, need_invalidate);
+ 		if (!rdata->mr) {
+ 			rc = -EAGAIN;
+@@ -5338,7 +5338,7 @@ smb2_async_writev(struct cifs_io_subrequ
+ 		struct smbdirect_buffer_descriptor_v1 *v1;
+ 		bool need_invalidate = server->dialect == SMB30_PROT_ID;
+ 
+-		wdata->mr = smbd_register_mr(server->smbd_conn, &wdata->subreq.io_iter,
++		wdata->mr = smbd_register_mr(server, &wdata->subreq.io_iter,
+ 					     false, need_invalidate);
+ 		if (!wdata->mr) {
+ 			rc = -EAGAIN;
+--- a/fs/smb/client/smbdirect.c
++++ b/fs/smb/client/smbdirect.c
+@@ -516,10 +516,11 @@ int smbd_send(struct TCP_Server_Info *se
+  * need_invalidate: true if this MR needs to be locally invalidated after I/O
+  * return value: the MR registered, NULL if failed.
+  */
+-struct smbdirect_mr_io *smbd_register_mr(struct smbd_connection *info,
++struct smbdirect_mr_io *smbd_register_mr(struct TCP_Server_Info *server,
+ 				 struct iov_iter *iter,
+ 				 bool writing, bool need_invalidate)
+ {
++	struct smbd_connection *info = server->smbd_conn;
+ 	struct smbdirect_socket *sc = info->socket;
+ 
+ 	if (!smbdirect_connection_is_connected(sc))
+--- a/fs/smb/client/smbdirect.h
++++ b/fs/smb/client/smbdirect.h
+@@ -45,7 +45,7 @@ int smbd_send(struct TCP_Server_Info *se
+ 
+ /* Interfaces to register and deregister MR for RDMA read/write */
+ struct smbdirect_mr_io *smbd_register_mr(
+-	struct smbd_connection *info, struct iov_iter *iter,
++	struct TCP_Server_Info *server, struct iov_iter *iter,
+ 	bool writing, bool need_invalidate);
+ void smbd_mr_fill_buffer_descriptor(struct smbdirect_mr_io *mr,
+ 				    struct smbdirect_buffer_descriptor_v1 *v1);
 
 
