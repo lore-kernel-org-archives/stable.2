@@ -1,100 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797435964;
-	b=N3BJnQi83taUCdZYq+HIos+7KZyONNOzq+n1BaKNQU+4CkH5kMBN4dF7MrWYdIwbl3ds
-	 iFNsSH1pcYlyoU2XaxftWMNzZKH/ZLzSDKMbNYhlOxKv//fwTQlAGPfMgRCT3FC/ybqEW
-	 +bZzl9AmCB9QNRJyLutQoR7Bfdf+N+fGFTt5U6gYAmYjqSIyIbOgWo6jGR8w5zcUUwBbX
-	 7x5jiEnfSLA9uT/8NchSzV6ZkGdIdVmG/TppN5N5J8kpe8wvPI0KH3+7oG8ePC/GBMijF
-	 Fy24MsS9pw1OeWKmq+GN8P16G7x8LGQBPmNezOsVuoRFgwfieG2scTs4Zc6Esn2qNbA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435964;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=L0Z+ZUBhEetxexSNwj7CTsEQ2IMtYMiXqm5m9w88D4Y=;
-	b=jibHVi+wdZ3UswYt2qHwsHAnPdpa3tpkGm6LY5vEY1s/EOuxYxOnZ6t6SXhLKrXRg3YK
-	 VXwQiBROY9vLRfmV1H775go27lgrv48uQPvExuJumvSVbdAZ1RS9Q9GwlavfYDTvTV9Bs
-	 9IWcCLhX4dc/rKfPg3Dc/EmYohC3sa9iJWb2hT4e6lMuL4IJvtiyjw2EEtuP6pr6QecJT
-	 wKfnzTOkvPgg9TOObeDupaQ10cSi4F4g18Wdzu4GP5U7JId29bSQiD/4uXhuAD7JKTV4c
-	 5UsUsvmNtQJHAUuw5EEB5zYZzdrkAFSKB7F5TdEKrlngvFHK2cObD3ad7F63N4mmk6A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=n024lmZF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797435965;
+	b=hi/STNpMrhkQ7kDb+5dq4XHmxifDQDVArNFNmOb4k0aUCB+OG3O3TjuRNPpGPOukhygP
+	 9JVmsTOQQg4qE6ICVqSjPtNK+J3uvLo+BtiyBDpq/eRcnwfsD7BAbvQel6uLvyAMirWvs
+	 4UU1VeRpEH4CpaD1qmy5/z77mn1FhvZ2OIuUMu6tAoYTIB2A8gb+bSuycvye2Zi/KEtcP
+	 hMMoUiAy1VCPgO7DavFKkMuiTNhx0pBR8mLx5phPGli5Hx8uhfIciLizDPDsdhQNFM8QI
+	 JfF6jVYIhn4jpMrYppdFAZsRKQjS9jVPB4LxvvNHoUPrv8fO2Krvkueo0VCuENqL9Jg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435965;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=yqyXTdqg/8IFGiF9TJEnnV4QJPngfA77ToRR0Pp5d6w=;
+	b=jxBLb+j3W2iv08CSo+fMDHJ63qvmwPfH2z+njUoVlBYvh7+jFj3d8KiIq6kU0KFT9NvM
+	 a/lHn6Bx42fXKOSgKXUpkfk1LZRqYCS7InMvXOUPu2oYC0m2CXPwjU/j5jiGg22oeF6sC
+	 9ulCTqHhQNexa3LQNY4ot+EBOnTDvJezF3JXoyzrpjTpoYF1iud/9YXBMGQAq+PPIHsUc
+	 Hba9Ab+7VI6T3L3VAi7vjwHo2z/HAWL0AUk5gUmm5rjrikV1mqXT/PKf20B/gtytqYKYL
+	 iHRj600fYI4zcFm3IiDgSjHJ79HybOS9yxhY0Tm6MHlq1n1mgcInuujo6aiSmF/aagA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=inFxUIIh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3531606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:46:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3531606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24ED2606A336;
+	Wed, 16 Dec 2026 15:46:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=n024lmZF
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6c93c3accdaso254043a12.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:46:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797435962; cv=none;
-        d=google.com; s=arc-20260327;
-        b=MvY8BBVkgR4cpwPTc2u/PcDC0GlaKqXX44JCkq5qZ12zk/NbXiNGJg2TW5trPjjYge
-         525V5DOvurwR4pW2t/lJLpPyS9zsaIDBVkFdJyrEyx1Q3sie8EgNTSIGvW/HLzEFThS6
-         n5e4yRYEuebG6fuo/Ru0+ioNYupgLaN48tNyRQ3sw53LAO/rjuPwNdDYFfa3ipiI5e0e
-         Gh7EuOl3WSi3d1LcJ4svcQ6A6bqXIe2BaVnU1G7I+EY6YE5j/MHmhgvMy+pd8kvp9M/U
-         3GQDvREppoNgH98V7DC/ttPl5T83PI44AtArYB0fg18MnPLZtUWr/vWwm/CpZcu1PhzA
-         q0XA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=L0Z+ZUBhEetxexSNwj7CTsEQ2IMtYMiXqm5m9w88D4Y=;
-        fh=Cnui3WLobU4k/R+oEvPs1H7N9zq0Z3LxskJV3B9x3ww=;
-        b=ox5LFQOhc/+V9FOTdsHBhh53Jhw1hRtBWRlnebFtRIsKVf+nAU5do8p3TUKEk8rEP/
-         COIw//6EqDIou/BT2SB7q5MnBh4HYmMP5Luu+Wjs5UzMIO0whOIyEPdSKjK0vLzdlIIM
-         L0m8z8PLwd8yUqSeBNSs3fnfxLSKzY8uR8pFYUjHMViMu8FB4N1ePfX1Xund7Ntx1k2Z
-         8zL7Nf6aHeGPPwfRB2VDzqV/x/L5dp/sgtp8mYLQdo5D+iZaLgtIlmmJufj1ZrpD1eKi
-         Y805Vk7V6gTfMOpF6S4uRyKSn41r2oHWX6O8e2H9DY2SJyXz0yNuLiyt/TkdIUF/NpSL
-         Q25Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797435962; x=1798040762; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L0Z+ZUBhEetxexSNwj7CTsEQ2IMtYMiXqm5m9w88D4Y=;
-        b=n024lmZFDUlll9c3tUaIaHOKV7a/a0Nq7K8Ny6j9rGmgOPhOnu72uJbm+2uonP4TTP
-         7EgIQFQbCoTx48rrFR0CyhWX3urqkIPNlk7fRqA+KXh4PoyK7OYI4RK+34pVdleLJ7rT
-         fXytd46oHDEZ7eZEhO58TjVifdRa28M3N9U2yCQJPJPb8mQHG84xcZyd/xln2Hh9PqQ1
-         CN2Ns9PqVJtNQiLdEJtCZVqQqygDBlW9HI4a+Kw7ZvrHsbb0TUu1L07USvVo4RntHVWo
-         F8R+BQhaIKhIn0IWRUoTlR126tS4lK7XXHxWwCvlWhtbLTrRWUjpRJ7nQOltliSjCT/j
-         jGWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797435962; x=1798040762;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=L0Z+ZUBhEetxexSNwj7CTsEQ2IMtYMiXqm5m9w88D4Y=;
-        b=FhxzNJg+gadJQYV0+vb75TA7asQoIccwAAYsH2ib0lcFOeNF8+P0/1Eyus/yB62NHG
-         tI1qROoSzZtXY/8wKW7L2G5r0ssxO3ur4SQT+VUxM7fITS4enxvJQwxenkNKLHpceaNV
-         2A2VLBOUirGgSAjntLJrwOOguseJjS7TZ2reRSYDeaZ3/O6FmoAMmIlmc9wQbZ5obNOh
-         Wf+ecf3Wng2R1su5ety9IyJxaZNIVfZsxRLlMeBh+by0oSyq5fhOyvCxcQGgWRlCN/nN
-         6HqV/X6+KOGWMtfJ0X1CmVkPd7dM7iS6Ik7/AXWSmQqeyTEK7FRERECJAZABoAWE9G1W
-         bIKw==
-X-Forwarded-Encrypted: i=1; AL+hErH63VHNBe9mnFzARUkJP23XBuPs6kAdsMUIG2yvdtyqqjjzqkqF1beJ2MdLRLD9HNEW/1VVpIo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEW7j6nTxTkYhuWafnw4ufOyqkfkpZt6sNqQzZt2wQ9LUSWdC5S
-	oQVDYWt452gAejLazzUe7MkKpi7hKi6R/5Y97VOP5P1gDfYtJ2MNePgDoAR+7dlYyNKxggP6hN3
-	vet9ScGXf22bM50odFQZF3HKLM05l6FR8BYd66smCHQ==
-X-Gm-Gg: AZFdTZe6xRDv5XSJxtZC4ZAqrIQD0jZeVR70M9ini39jen49Up+/d3bVG1PIr6C37rl
-	wySsVYtuBEZdHQb+xwrtBQLg9hp1KshS82GN8wM3WV8zNxhhQ+d7qt5EMyy46E0Vcwc4b+q+IIU
-	bocz/0jZbYwQ6GXV8S8zzVr7Ge1IgNvGFCRf/1mEqbCvD+V3YfQnzgm9/ShwCmqdHrIHANNt9gA
-	2/f+sM9j6BlIhGNbk5FEpaQaJAbpunwkh+0tmSAZfRMLaVlhVoF3q/fLC+Bn7r+JeRBTNakUZJ5
-	FQdqKfKMVMOzFPhFqPedqInBHnqNVG+LL2Dp53SpJW08ZAP8D/IsGehdrDDLXSihmnN7rz+FiUZ
-	+hIbplm7Qat786bVuAWC6bAmQHwhoBWIW5HASOFLJr/7QuHAFAgtjUJHZBQ/+HRtzBv+ThC5SO6
-	TVmjEPmy/R+PsNeg==
-X-Received: by 2002:a05:6402:438b:b0:6c8:2c89:5c1a with SMTP id
- 4fb4d7f45d1cf-6ca905b89f9mr255025a12.5.1797435961980; Wed, 16 Dec 2026
- 07:46:01 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=inFxUIIh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 788E81F00936;
+	Wed, 16 Dec 2026 15:46:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797435965;
+	bh=yqyXTdqg/8IFGiF9TJEnnV4QJPngfA77ToRR0Pp5d6w=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=inFxUIIhFSjdtUDZ1QY5ikierey/yuVlb/o3LrB4dK5ZIUUgfNZF/nVw8gHVjNqk2
+	 +mWbPQ88PfTF6SVpygs5g/k5mCgPoOO3/h9f7xp7QIq2XrHwFVyN7P8G+Xl8gsjDoo
+	 DSS2gaUrdG78snG+m+YU64HoNdEhgM2TAyIhYoac=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Guicai Ma <maguicai@kylinos.cn>,
+	Jarkko Sakkinen <jarkko@kernel.org>
+Subject: [PATCH 7.3 0887/1124] KEYS: Protect key instantiation and rejection against type removal
+Date: Wed, 16 Dec 2026 15:50:28 +0100
+Message-ID: <20261216145405.017186290@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,204 +61,349 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215150529.304774-1-lukasz.luba@arm.com> <20261215150529.304774-2-lukasz.luba@arm.com>
-In-Reply-To: <20261215150529.304774-2-lukasz.luba@arm.com>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Wed, 16 Dec 2026 16:45:50 +0100
-X-Gm-Features: Aa3M54px-bMkjebt2tudzwHROEjEQ0elR5ttRW0rsXeA2f0otfH8JPJTuhp9pC0
-Message-ID: <CAKfTPtBA8fnmdHQyo6Um2uWDDJ_aM95Se8O3cLGB+chuZpFHgw@mail.gmail.com>
-Subject: Re: [PATCH 1/2] sched/fair: Use one EM table per performance domain
- in EAS
-To: Lukasz Luba <lukasz.luba@arm.com>
-Cc: rafael@kernel.org, mingo@redhat.com, peterz@infradead.org, 
-	juri.lelli@redhat.com, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
-	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
-	kprateek.nayak@amd.com, linux-pm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Tue, 15 Dec 2026 at 16:05, Lukasz Luba <lukasz.luba@arm.com> wrote:
->
-> Energy Aware Scheduling (EAS) estimates the energy cost of placing a
-> waking task on a CPU by comparing the energy of the performance domain
-> (PD) with and without the task.
->
-> Each call to em_cpu_energy() looks up the Energy Model (EM) table
-> independently. RCU keeps the table alive, but a concurrent EM update
-> can replace it between the baseline and candidate estimates.
->
-> If the update lowers the cost of a performance state, the estimated
-> energy with the task can fall below the baseline without the task.
-> find_energy_efficient_cpu() interprets this as a change in CPU
-> utilization and stops evaluating candidates.
->
-> Use em_perf_state_from_pd_all() in find_energy_efficient_cpu() to
-> look up the EM table once per PD. Pass the same table through
-> compute_energy() to em_cpu_energy() for the baseline and all candidate
-> placements in that PD. The existing RCU read-side critical section in
-> the wakeup path keeps the table valid throughout the comparison.
->
-> Fixes: 977230d5d503 ("PM: EM: Introduce em_dev_update_perf_domain() for EM updates")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-Looks good to me
-Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
+------------------
 
-> ---
->  include/linux/energy_model.h | 43 +++++++++++++++++++++++++++++++-----
->  kernel/sched/fair.c          | 20 +++++++++++------
->  2 files changed, 50 insertions(+), 13 deletions(-)
->
-> diff --git a/include/linux/energy_model.h b/include/linux/energy_model.h
-> index c909a8ba22e8..e7117b617dac 100644
-> --- a/include/linux/energy_model.h
-> +++ b/include/linux/energy_model.h
-> @@ -224,10 +224,38 @@ em_pd_get_efficient_state(struct em_perf_state *table,
->         return max_ps;
->  }
->
-> +/**
-> + * em_perf_state_from_pd_all() - Get the performance states of a PD
-> + * @pd: Performance domain for which the states are requested
-> + *
-> + * Similar to em_perf_state_from_pd(), but accepts any RCU read-side
-> + * critical section. An explicit rcu_read_lock() is not required when
-> + * preemption or interrupts are already disabled, as in the scheduler
-> + * wakeup path.
-> + * This function must be used only for CPU devices. There is no validation.
-> + * It is called from the scheduler code quite frequently.
-> + *
-> + * The caller must remain in the RCU read-side critical section for
-> + * the entire duration of the performance states table access.
-> + *
-> + * Return: A pointer to the array of performance states of @pd.
-> + */
-> +static inline struct em_perf_state *
-> +em_perf_state_from_pd_all(struct em_perf_domain *pd)
-> +{
-> +       struct em_perf_table *table;
-> +
-> +       lockdep_assert(rcu_read_lock_any_held());
-> +
-> +       table = rcu_dereference_all(pd->em_table);
-> +       return table->state;
-> +}
-> +
->  /**
->   * em_cpu_energy() - Estimates the energy consumed by the CPUs of a
->   *             performance domain
->   * @pd         : performance domain for which energy has to be estimated
-> + * @table      : pointer to the performance states table
->   * @max_util   : highest utilization among CPUs of the domain
->   * @sum_util   : sum of the utilization of all CPUs in the domain
->   * @allowed_cpu_cap    : maximum allowed CPU capacity for the @pd, which
-> @@ -241,15 +269,13 @@ em_pd_get_efficient_state(struct em_perf_state *table,
->   * a capacity state satisfying the max utilization of the domain.
->   */
->  static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
-> +                               struct em_perf_state *table,
->                                 unsigned long max_util, unsigned long sum_util,
->                                 unsigned long allowed_cpu_cap)
->  {
-> -       struct em_perf_table *em_table;
->         struct em_perf_state *ps;
->         int i;
->
-> -       lockdep_assert(rcu_read_lock_any_held());
-> -
->         if (!sum_util)
->                 return 0;
->
-> @@ -267,9 +293,8 @@ static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
->          * Find the lowest performance state of the Energy Model above the
->          * requested performance.
->          */
-> -       em_table = rcu_dereference_all(pd->em_table);
-> -       i = em_pd_get_efficient_state(em_table->state, pd, max_util);
-> -       ps = &em_table->state[i];
-> +       i = em_pd_get_efficient_state(table, pd, max_util);
-> +       ps = &table[i];
->
->         /*
->          * The performance (capacity) of a CPU in the domain at the performance
-> @@ -375,7 +400,13 @@ static inline struct em_perf_domain *em_pd_get(struct device *dev)
->  {
->         return NULL;
->  }
-> +static inline struct em_perf_state *
-> +em_perf_state_from_pd_all(struct em_perf_domain *pd)
-> +{
-> +       return NULL;
-> +}
->  static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
-> +                       struct em_perf_state *table,
->                         unsigned long max_util, unsigned long sum_util,
->                         unsigned long allowed_cpu_cap)
->  {
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index ea90e0c3d0ce..40e0629e9075 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -9755,7 +9755,8 @@ eenv_pd_max_util(struct energy_env *eenv, struct cpumask *pd_cpus,
->   */
->  static inline unsigned long
->  compute_energy(struct energy_env *eenv, struct perf_domain *pd,
-> -              struct cpumask *pd_cpus, struct task_struct *p, int dst_cpu)
-> +              struct em_perf_state *table, struct cpumask *pd_cpus,
-> +              struct task_struct *p, int dst_cpu)
->  {
->         unsigned long max_util = eenv_pd_max_util(eenv, pd_cpus, p, dst_cpu);
->         unsigned long busy_time = eenv->pd_busy_time;
-> @@ -9764,7 +9765,8 @@ compute_energy(struct energy_env *eenv, struct perf_domain *pd,
->         if (dst_cpu >= 0)
->                 busy_time = min(eenv->pd_cap, busy_time + eenv->task_busy_time);
->
-> -       energy = em_cpu_energy(pd->em_pd, max_util, busy_time, eenv->cpu_cap);
-> +       energy = em_cpu_energy(pd->em_pd, table, max_util, busy_time,
-> +                              eenv->cpu_cap);
->
->         trace_sched_compute_energy_tp(p, dst_cpu, energy, max_util, busy_time);
->
-> @@ -9853,6 +9855,7 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
->                 long prev_spare_cap = -1, max_spare_cap = -1;
->                 unsigned long rq_util_min, rq_util_max;
->                 unsigned long cur_delta, base_energy;
-> +               struct em_perf_state *em_table;
->                 int max_spare_cap_cpu = -1;
->                 int fits, max_fits = -1;
->
-> @@ -9929,13 +9932,16 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
->                         continue;
->
->                 eenv_pd_busy_time(&eenv, cpus, p);
-> +
-> +               /* Get snapshot of EM table data for computing energy */
-> +               em_table = em_perf_state_from_pd_all(pd->em_pd);
->                 /* Compute the 'base' energy of the pd, without @p */
-> -               base_energy = compute_energy(&eenv, pd, cpus, p, -1);
-> +               base_energy = compute_energy(&eenv, pd, em_table, cpus, p, -1);
->
->                 /* Evaluate the energy impact of using prev_cpu. */
->                 if (prev_spare_cap > -1) {
-> -                       prev_delta = compute_energy(&eenv, pd, cpus, p,
-> -                                                   prev_cpu);
-> +                       prev_delta = compute_energy(&eenv, pd, em_table, cpus,
-> +                                                   p, prev_cpu);
->                         /* CPU utilization has changed */
->                         if (prev_delta < base_energy)
->                                 return target;
-> @@ -9958,8 +9964,8 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
->                             (cpu_actual_cap <= best_actual_cap))
->                                 continue;
->
-> -                       cur_delta = compute_energy(&eenv, pd, cpus, p,
-> -                                                  max_spare_cap_cpu);
-> +                       cur_delta = compute_energy(&eenv, pd, em_table, cpus,
-> +                                                  p, max_spare_cap_cpu);
->                         /* CPU utilization has changed */
->                         if (cur_delta < base_energy)
->                                 return target;
-> --
-> 2.34.1
->
+From: Guicai Ma <maguicai@kylinos.cn>
+
+commit 3ffdba7de62c7493b7ea33982bf316092301cabd upstream.
+
+key_instantiate_and_link() and key_reject_and_link() access key->type
+and link keys without synchronizing against unregister_key_type(). If
+the type is removed during construction, key_instantiate_and_link() can
+call key_type_dead.instantiate, which is NULL, and either function can
+link a dead key into the keyring before GC pass 3 retypes it.
+
+key->sem cannot be used here because it inverts lock order with
+encrypted_instantiate() and uses a freed lockdep class after a modular
+type unloads, while key_types_sem may be held and methods may sleep.
+Guard both paths with key_type_srcu and a KEY_FLAG_DEAD check, waiting
+with synchronize_srcu(&key_type_srcu) after GC pass 1; for a dead key in
+key_reject_and_link(), just wake waiters and invalidate @authkey under
+key_construction_mutex, leaving the key uninstantiated.
+
+Fixes: 0c061b5707ab ("KEYS: Correctly destroy key payloads when their keytype is removed")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
+Reviewed-by: Jarkko Sakkinen <jarkko@kernel.org>
+Link: https://lore.kernel.org/r/20261126023920.1981107-1-maguicai@kylinos.cn
+Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ security/keys/gc.c       |   13 +++
+ security/keys/internal.h |    2 
+ security/keys/key.c      |  168 +++++++++++++++++++++++++++++++++--------------
+ 3 files changed, 133 insertions(+), 50 deletions(-)
+
+--- a/security/keys/gc.c
++++ b/security/keys/gc.c
+@@ -35,6 +35,8 @@ static unsigned long key_gc_flags;
+ #define KEY_GC_REAP_KEYTYPE	1	/* A keytype is being unregistered */
+ #define KEY_GC_REAPING_KEYTYPE	2	/* Cleared when keytype reaped */
+ 
++DEFINE_SRCU(key_type_srcu);
++
+ 
+ /*
+  * Any key whose type gets unregistered will be re-typed to this if it can't be
+@@ -286,6 +288,17 @@ maybe_resched:
+ 		key_schedule_gc(new_timer);
+ 	}
+ 
++	if (unlikely((gc_state & KEY_GC_REAPING_DEAD_1) &&
++		     (gc_state & KEY_GC_FOUND_DEAD_KEY))) {
++		/* Wait for any in-flight key_instantiate_and_link() or
++		 * key_reject_and_link() calls that did not observe
++		 * KEY_FLAG_DEAD before pass 2 unlinks dead keys from keyrings
++		 * and pass 3 retypes them to key_type_dead.
++		 */
++		kdebug("gc dead type sync");
++		synchronize_srcu(&key_type_srcu);
++	}
++
+ 	if (unlikely(gc_state & KEY_GC_REAPING_DEAD_2) ||
+ 	    !list_empty(&graveyard)) {
+ 		/* Make sure that all pending keyring payload destructions are
+--- a/security/keys/internal.h
++++ b/security/keys/internal.h
+@@ -19,6 +19,7 @@
+ #include <linux/compat.h>
+ #include <linux/mm.h>
+ #include <linux/vmalloc.h>
++#include <linux/srcu.h>
+ 
+ struct iovec;
+ 
+@@ -86,6 +87,7 @@ extern struct kmem_cache *key_jar;
+ extern struct rb_root key_serial_tree;
+ extern spinlock_t key_serial_lock;
+ extern struct mutex key_construction_mutex;
++extern struct srcu_struct key_type_srcu;
+ extern wait_queue_head_t request_key_conswq;
+ 
+ extern void key_set_index_key(struct keyring_index_key *index_key);
+--- a/security/keys/key.c
++++ b/security/keys/key.c
+@@ -422,9 +422,10 @@ static void mark_key_instantiated(struct
+ 
+ /*
+  * Instantiate a key and link it into the target keyring atomically.  Must be
+- * called with the target keyring's semaphore writelocked.  The target key's
+- * semaphore need not be locked as instantiation is serialised by
+- * key_construction_mutex.
++ * called with the target keyring's semaphore writelocked.  The caller must
++ * hold key_type_srcu (after checking !KEY_FLAG_DEAD) or key_types_sem for
++ * reading via key_type_lookup(), so the type cannot be retyped to
++ * key_type_dead or its module unloaded while its methods run.
+  */
+ static int __key_instantiate_and_link(struct key *key,
+ 				      struct key_preparsed_payload *prep,
+@@ -498,7 +499,9 @@ static int __key_instantiate_and_link(st
+  *
+  * If successful, 0 is returned, the authorisation token is revoked and anyone
+  * waiting for the key is woken up.  If the key was already instantiated,
+- * -EBUSY will be returned.
++ * -EBUSY will be returned.  If the key's type has been removed, -EKEYREVOKED
++ * will be returned.  If the key type does not provide an instantiate method,
++ * -EOPNOTSUPP will be returned.
+  */
+ int key_instantiate_and_link(struct key *key,
+ 			     const void *data,
+@@ -508,7 +511,25 @@ int key_instantiate_and_link(struct key
+ {
+ 	struct key_preparsed_payload prep;
+ 	struct assoc_array_edit *edit = NULL;
+-	int ret;
++	int ret, srcu_idx;
++
++	/*
++	 * Hold key_type_srcu across key->type accesses and linking into
++	 * @keyring.  Pass 1 of key_garbage_collector() sets KEY_FLAG_DEAD
++	 * and runs synchronize_srcu(&key_type_srcu) before pass 2 unlinks
++	 * dead keys and pass 3 retypes them to key_type_dead.
++	 */
++	srcu_idx = srcu_read_lock(&key_type_srcu);
++
++	if (test_bit(KEY_FLAG_DEAD, &key->flags)) {
++		ret = -EKEYREVOKED;
++		goto out;
++	}
++
++	if (!key->type->instantiate) {
++		ret = -EOPNOTSUPP;
++		goto out;
++	}
+ 
+ 	memset(&prep, 0, sizeof(prep));
+ 	prep.orig_description = key->description;
+@@ -519,17 +540,17 @@ int key_instantiate_and_link(struct key
+ 	if (key->type->preparse) {
+ 		ret = key->type->preparse(&prep);
+ 		if (ret < 0)
+-			goto error;
++			goto out_free_preparse;
+ 	}
+ 
+ 	if (keyring) {
+ 		ret = __key_link_lock(keyring, &key->index_key);
+ 		if (ret < 0)
+-			goto error;
++			goto out_free_preparse;
+ 
+ 		ret = __key_link_begin(keyring, &key->index_key, &edit);
+ 		if (ret < 0)
+-			goto error_link_end;
++			goto out_link_end;
+ 
+ 		if (keyring->restrict_link && keyring->restrict_link->check) {
+ 			struct key_restriction *keyres = keyring->restrict_link;
+@@ -537,19 +558,22 @@ int key_instantiate_and_link(struct key
+ 			ret = keyres->check(keyring, key->type, &prep.payload,
+ 					    keyres->key);
+ 			if (ret < 0)
+-				goto error_link_end;
++				goto out_link_end;
+ 		}
+ 	}
+ 
+ 	ret = __key_instantiate_and_link(key, &prep, keyring, authkey, &edit);
+ 
+-error_link_end:
++out_link_end:
+ 	if (keyring)
+ 		__key_link_end(keyring, &key->index_key, edit);
+ 
+-error:
++out_free_preparse:
+ 	if (key->type->preparse)
+ 		key->type->free_preparse(&prep);
++
++out:
++	srcu_read_unlock(&key_type_srcu, srcu_idx);
+ 	return ret;
+ }
+ 
+@@ -574,7 +598,10 @@ EXPORT_SYMBOL(key_instantiate_and_link);
+  *
+  * If successful, 0 is returned, the authorisation token is revoked and anyone
+  * waiting for the key is woken up.  If the key was already instantiated,
+- * -EBUSY will be returned.
++ * -EBUSY will be returned.  If the key's type has been removed, the key is
++ * left uninstantiated, the authorisation token is revoked, anyone waiting
++ * for the key is woken up, and -EKEYREVOKED is returned if @keyring was
++ * given.
+  */
+ int key_reject_and_link(struct key *key,
+ 			unsigned timeout,
+@@ -583,7 +610,8 @@ int key_reject_and_link(struct key *key,
+ 			struct key *authkey)
+ {
+ 	struct assoc_array_edit *edit = NULL;
+-	int ret, awaken, link_ret = 0;
++	int ret, awaken, link_ret = 0, srcu_idx;
++	bool dead;
+ 
+ 	key_check(key);
+ 	key_check(keyring);
+@@ -591,51 +619,88 @@ int key_reject_and_link(struct key *key,
+ 	awaken = 0;
+ 	ret = -EBUSY;
+ 
++	/*
++	 * Hold key_type_srcu across linking into @keyring and
++	 * key_set_expiry() (which reads key->type->flags).  If the key is
++	 * already marked dead, skip linking, key->sem, and negative
++	 * instantiation so wait_for_key_construction() wakes up and returns
++	 * -EKEYREVOKED via key_validate().
++	 */
++	srcu_idx = srcu_read_lock(&key_type_srcu);
++	dead = test_bit(KEY_FLAG_DEAD, &key->flags);
++
+ 	if (keyring) {
+-		link_ret = __key_link_lock(keyring, &key->index_key);
+-		if (link_ret == 0) {
+-			/*
+-			 * Check the restriction under the keyring semaphore.
+-			 * keyring_restrict() installs it while holding the
+-			 * semaphore, so testing it beforehand races with a
+-			 * concurrent restriction install.
+-			 */
+-			if (keyring->restrict_link) {
+-				__key_link_end(keyring, &key->index_key, edit);
+-				return -EPERM;
++		if (dead) {
++			link_ret = -EKEYREVOKED;
++		} else {
++			link_ret = __key_link_lock(keyring, &key->index_key);
++			if (link_ret == 0) {
++				/*
++				 * Check the restriction under the keyring
++				 * semaphore. keyring_restrict() installs it
++				 * while holding the semaphore, so testing it
++				 * beforehand races with a concurrent
++				 * restriction install.
++				 */
++				if (keyring->restrict_link) {
++					__key_link_end(keyring, &key->index_key,
++						       edit);
++					ret = -EPERM;
++					goto out;
++				}
++				link_ret = __key_link_begin(keyring,
++							    &key->index_key,
++							    &edit);
++				if (link_ret < 0)
++					__key_link_end(keyring, &key->index_key,
++						       edit);
+ 			}
+-			link_ret = __key_link_begin(keyring, &key->index_key, &edit);
+-			if (link_ret < 0)
+-				__key_link_end(keyring, &key->index_key, edit);
+ 		}
+ 	}
+ 
+ 	mutex_lock(&key_construction_mutex);
+-	down_write_nested(&key->sem, 2);
+ 
+-	/* can't instantiate twice */
+-	if (key->state == KEY_IS_UNINSTANTIATED) {
+-		/* mark the key as being negatively instantiated */
+-		atomic_inc(&key->user->nikeys);
+-		mark_key_instantiated(key, -error);
+-		notify_key(key, NOTIFY_KEY_INSTANTIATED, -error);
+-		key_set_expiry(key, ktime_get_real_seconds() + timeout);
+-
+-		if (test_and_clear_bit(KEY_FLAG_USER_CONSTRUCT, &key->flags))
+-			awaken = 1;
+-
+-		ret = 0;
+-
+-		/* and link it into the destination keyring */
+-		if (keyring && link_ret == 0)
+-			__key_link(keyring, key, &edit);
+-
+-		/* disable the authorisation key */
+-		if (authkey)
+-			key_invalidate(authkey);
++	if (dead) {
++		if (key->state == KEY_IS_UNINSTANTIATED) {
++			if (test_and_clear_bit(KEY_FLAG_USER_CONSTRUCT,
++					       &key->flags))
++				awaken = 1;
++
++			ret = 0;
++
++			/* disable the authorisation key */
++			if (authkey)
++				key_invalidate(authkey);
++		}
++	} else {
++		down_write_nested(&key->sem, 2);
++
++		/* can't instantiate twice */
++		if (key->state == KEY_IS_UNINSTANTIATED) {
++			/* mark the key as being negatively instantiated */
++			atomic_inc(&key->user->nikeys);
++			mark_key_instantiated(key, -error);
++			notify_key(key, NOTIFY_KEY_INSTANTIATED, -error);
++			key_set_expiry(key, ktime_get_real_seconds() + timeout);
++
++			if (test_and_clear_bit(KEY_FLAG_USER_CONSTRUCT,
++					       &key->flags))
++				awaken = 1;
++
++			ret = 0;
++
++			/* and link it into the destination keyring */
++			if (keyring && link_ret == 0)
++				__key_link(keyring, key, &edit);
++
++			/* disable the authorisation key */
++			if (authkey)
++				key_invalidate(authkey);
++		}
++
++		up_write(&key->sem);
+ 	}
+ 
+-	up_write(&key->sem);
+ 	mutex_unlock(&key_construction_mutex);
+ 
+ 	if (keyring && link_ret == 0)
+@@ -645,7 +710,10 @@ int key_reject_and_link(struct key *key,
+ 	if (awaken)
+ 		wake_up_bit(&key->flags, KEY_FLAG_USER_CONSTRUCT);
+ 
+-	return ret == 0 ? link_ret : ret;
++	ret = ret == 0 ? link_ret : ret;
++out:
++	srcu_read_unlock(&key_type_srcu, srcu_idx);
++	return ret;
+ }
+ EXPORT_SYMBOL(key_reject_and_link);
+ 
+
+
