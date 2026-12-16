@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405154;
-	b=3LV2ukUVhFvP4mWdiu1njZ4pVYOrFC63k0H4ivnzYm+XsajwWTHq5TxwW90l848vsCYW
-	 vrZieMa/xZSTVTxZCBRbpRBJUcPW3aNYshxOF51MOha22Wtoa0VTJjP1KOhwJug/bkFFp
-	 UEcHBiA/NsGZmPyYyIAu47CO/U9E/B13mipTShSEeBEfKO3eH6TLj4FY2e+I3xNKDRG6O
-	 7yiPJm8yN1nT3i1S034WKYnrEfR9HFa7iXZfxe/47RiWHpHmun5fwKXvP7b1mhw8gKiWs
-	 L9zcXcz79t5lIsLBztOqiwAmu9y7GthwEBMkAvLdAyNk8S/yIsn/82a/zXAPM48k2Ow==
+	t=1797405166;
+	b=n3wOrUF9BYO/mfqxadcv9c81pFDl8i/PZR8E4O3paJGldLcXAng6DrcBKq2MzrnSetek
+	 03hY/t/WE8e7PYH7RnJw8CDZUkMWdheYj3hGxJNNWQvJbf8YV6r0t2fs5LfXl85yRCfZ7
+	 CaXi7cboOV2QzTyoAu3kia/nGXo7/IidImQ6+2KL768ltMMOiEntG6qzOxL+6pMB8nIZi
+	 Sk5kqYBsZGaFz565ufAl3E6UxM6izHHuC1CQteG55zReorelHrFtNe5SUDEkVwTmeQ1Jt
+	 t16V/K5qeVwrsYNfFM1zfCv76AUYx6Ht8My9YuSS/JIPiA4mcOMy3LqjhJRWulC7uLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405154;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405166;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=lu4KorPP6XeUgTfbljf7WvcZ6GYahGgnl9hGIqu1AfY=;
-	b=4Zw1Pd8ECNtfAVxTB/X2AhEEcVI4x4heOZrBI9LZPdK4Vwj2lQ1k03mh/IZ201+Gr+Yk
-	 o4UjV4N3uAq0Jy6Jg0kvLYDCjiNwoN5sf/5uqxqD6uNQzBT6VHfE7RmerXNON76ZMkTed
-	 oPOTCMpT+MnZWDUDU2EpFI1bGslX3hupfOlT8h8yfWkzc8IyhvdbgfzdhgaJSCQ3qnuEy
-	 FQhBwfjyLtPQV++6m1tg3dmOK9Tfqrak+NMk44705Zm/rQeGbrBZ0RF0NnthIqKTJJIgD
-	 eucSO+sVNYVDY3QtaxJ5JxTFoktJI21nnZfwbk/UsA8ujWyGWwiZEJ5UB6D4822R78A==
+	bh=ZreFAEaSXgRMUtHGjvlbeCOh3GJGkgtzAEQJtT8OLZs=;
+	b=0uDmjK1A+rQIezud3XNygWjOIMLWFq2us2QtgGBCHJ6RVz3kdgwCuc3JLJXEg8h+QvQA
+	 z2NNxu7nbsNU+0XLoMfnBrk0Azyz9oH0BXGJbNNijSCtWDsl7XrsMpPLzW8aEBHm+PbCR
+	 sk40cCSarVmdfA3bOWiiaya7YNR86B/1DoT03vqmBjGL2LQEbT5MpfMN3j3KVYjGewr94
+	 7saRYV44v7hWcS98wZkfUykXcdxo/lM8iMVPTFxM0LtzfVZN2cUiH88lCQ2gPlHPXlUTU
+	 CAwr1NTHWp1/ROpRYhXLbWUuXYquQOkgQhdjrbvXYVmoQKkAgC36HlhyOAnvidaRJrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="VhAj+KT/";
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hd6mNFN7;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37F52606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:12:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37F52606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25DF0606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:12:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25DF0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VhAj+KT/
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38692f62b22so3142628eec.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:12:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hd6mNFN7
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b589050416so2130750c88.0
+        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 23:12:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797405153; x=1798009953; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797405165; x=1798009965; darn=vger.kernel.org;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=lu4KorPP6XeUgTfbljf7WvcZ6GYahGgnl9hGIqu1AfY=;
-        b=VhAj+KT/fST/KLgqUDVeqdONkgZvbmRt+bNt8402mw/i5k20xmOFj0mXoIB6hVUR11
-         Fir59znoHpnP0HMF9tY+9h9CX5gpq3/XaHWw2lSZ8agzDQXZWWyJXbPnTpluJhmu4+dF
-         0FsBlld6s+IXJogrV78dtVwQTpuZN2rVXv8nCwJbe9KVz1e5ad2IFyFjmWBZMdmgylk5
-         fkzU8G5iGQwEw0Vp1TZ6pDXponc2BixXdGUVWcX2pW5Z4MdJxex1T9xElOQdI0NN8hgk
-         rFW0lS9TOj2Q1JzGqh7rhHIAX9h8BCY38qGVAQSYag1ZibeB2RArMMl/YuKcvGSq/lSG
-         pnCw==
+        bh=ZreFAEaSXgRMUtHGjvlbeCOh3GJGkgtzAEQJtT8OLZs=;
+        b=Hd6mNFN7TRwCijMsNSjo70UIUPo5kh/wj0RqvkIjNNulSGBBu/cv77+RpuEmELvuWv
+         r8C4hSAgDHHzqmoh6+Rq2B047XDmprRsklX87kY5JfpEdI9+DSoC5uplRXhhxBJgJ/53
+         Yph4qxYNa7Tu6VfCa8cpju23CGWvbwyIMjRAsfFwneGV6rfFErfjSBwNuZOO2aAwVJFZ
+         ZZp/TmiPdz3BWM1AkJw60Y3VbIwJEaazF4Hc7cFCkRSPPc9XbGe4zD18Bk/XIg4Vq3yx
+         7FX3Efq8nrKrXMVgh8odOC2sBgvlb/IWcvyKNQ0BAHJr7DLD4/cLaEqtWv7JcyrAS1dd
+         bEww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797405153; x=1798009953;
+        d=1e100.net; s=20260707; t=1797405165; x=1798009965;
         h=cc:to:message-id:content-transfer-encoding:content-type
          :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=lu4KorPP6XeUgTfbljf7WvcZ6GYahGgnl9hGIqu1AfY=;
-        b=PfkUFLQiDPsy5tx3rxNvlKutmzNIolXPLkOgZBrPTJ3y3hQbB5l+knSDDTA2TtTltQ
-         sBWpBbvpZqwpIPghxfgdZm+EqUUI7JLYXfxkfJ8FWuHfFOdvZj13Akj7FJ6eh8cc8sMD
-         VqKoUngxayUVHAQwFL7hBJpN9NepIwXEIiafbyoOipfulHLcMSXEQUkQ1EqQXTKXUvts
-         MaB+w6IUQpkGOUAG6g0KPGN29S0QdMwHvOsyCd3nEufSefVDIDlkDxlH6sFo1T3nsDC4
-         OZidakqBDHaGzFEI6nskldxGN5+9aRKXZdCixX705G679jlzlHDVkHr54oJ4T/a9A2FX
-         5Lmg==
-X-Forwarded-Encrypted: i=1; AL+hErFEhMKA8Qdna279bsCfQCd/bORd2Sbxi6MdWTWZl08S8mdm/O4eLblYTBG3Jr58QVk4mcQJrhk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbVknDblCSHLkc+BQtFrFqQITmytgjB0ezKLiBQvtnoUgxaY2X
-	Gih9o6W1TC/aYSCy0dEVO2gpHRyEzCY0US6wR0cn1Ek1jXWzd0Pz2ldW
-X-Gm-Gg: AZFdTZc8cZ9xyyu2dcUEc45FDVuOnltVkRDI1Q9xYw9191dw99IJooTjGpwFfTSSU2o
-	lZvrw4+gGhkSn466eHaljBILgCuSc9rnJJMp0nnLpqk9Jel1xZ6mUyRugrXnN9qKUYoECZwRWZ2
-	7GMTtOQErtDUAEwiA8KZoQqGIjnD0oVQZpOUVhDSZk4Wsb/5cRML42Yj7j4259Hrlp1/oGmquTv
-	hT/trN3aHbESICzUxzjT4yv1uA2ICCBdNWxB/PeizeAC/8QN7bg4eO14j/ygB/bICwsu54IIjRF
-	Q8jiODfqh9c3+duPeefUrXPETHQoxOPE47oU4OqitCKM7YJFVmEaaRUn84dbshoWKL0E+jx4H93
-	NR5Y+BNd1z0AaMvPcJHz9XZ0dbvi9uXwfDJmKQbc7fW4oNprNI9BtXte3uYQoMQzsIvZvXZNWnA
-	bOt7WrEYjh9Gx9cNE3t5O9yF/oIp5jLlYTbiZNm17arBKoC6YNhShJFXlZXPWxzuIJgaEIp2k6L
-	+IVyFXU4M3H7x0jwsv9G9YGf8g/fJALXJZ61Ncr/9TknJkvioPN1CMK4j6uv4Ih5N5a8n21axqh
-	A/0Nw4iW6no5JsyJfIumYudOu/8nEPhO6m966hdRISbYNQwoBmIYkqW7oJDm3Dz0gFQ=
-X-Received: by 2002:a05:7301:7c0b:b0:387:51d9:4b39 with SMTP id 5a478bee46e88-38a543b5e8fmr2911540eec.3.1797405153305;
-        Tue, 15 Dec 2026 23:12:33 -0800 (PST)
+        bh=ZreFAEaSXgRMUtHGjvlbeCOh3GJGkgtzAEQJtT8OLZs=;
+        b=p87uS4VbxArAty0OsgdiatLz8AbC6Oi60X9MlQsADdfqHIjelO2i2rF/1GHI+hFDKU
+         umX905JzOiKVy3hlpfcIXTSjc7Ya4+6XO3gbZvsrzSt+0+DyUa31sy7syNdZRA26LCe4
+         Q8bOBnCVmyGXWd/mvRRIOEdXnJ/Vt8j5RpLkzLo2wWxhsKz5RSILiYs2tqdNYZ+JgoZG
+         8NNePvOkFXoBDyteWHO67+S5MaUXE3e5NT5UxiFq9MikgY4Soxlbv4TPAhn38CBaSPn3
+         A4B+Xfff7fRdiaLmV4deLrBewwAKAtyRXyESxGnc3w+lcnhfbBseQ9uqELvEA+FfDIWP
+         khGw==
+X-Forwarded-Encrypted: i=1; AL+hErGHKN+eiVloCbPk+QCwfoitZPlQJh6RoWXV9gnqGB4eiTW9NffhCGgnU2Yfh1AvcrWV0u4fQgM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqh5pgphjUk9jAPyBd6P17fqoysCJ+IUkM773+KELOSy4NBjoi
+	cw7ebcXquVp9eESd/dB1HlEM3WmxNYxztU3Rja1rOFo7R9xWRZM6q4rh
+X-Gm-Gg: AZFdTZczSbsHUKIH1j6MSGpBnqpZskk/b0gnz+DyFwSkW0Pw4abxVmVBHwQEx7KH1+9
+	pgF0IQkPIe0g6yyetsmNoHuEYp66cINoO8R3lUxClhqpFjSO+ThlM9l3TXljSDT3BBgDjeclukR
+	mlpriTnZ0N+XxhOAWvZdMYDXNhZH14dKkyI27ILym9rFekYI7R3QhMYtPtt2hXtkhHK63+Mkct3
+	sw4M6cdE4q6W5lSbZuBwZZoy2uYzbtPYtDUhqAtCV3tl0dzCfBbSZiVWVqaAlrLrtUkQlTxr0oK
+	Jy+O47Ixy8W/GpRYeJdcl+6DZNHaMKzqYrKt10o0EXEIpRhQGZmmxImQAv5MjuWpam4bksTI2yn
+	WVgGaT3QgmmMoJAp2RQqiZUlZQrvbMkixhyuMZvrblb4+glCCNGMBT1iVV4sShxb4DzM0KAx/fc
+	CcGOcreFnb+RS96+Xvp+YXXhYV7HbIR8+J42OpuldVJdqARo+i1jGv9zrpoXBKsqpDk6aL4vKcy
+	aCYpwmAPhM4g03ZG5RSdjqpxIbNDKFIldvzSByUpgW71X8OxDcmVqc4hxgbvyIOsmHLKXZHHDUc
+	uxh5aZzNjKsAj+DYbXadzxK1ZeN40tlhy3UrNa1RVBz31U9h6d9XkKWPqg44IivsSQ==
+X-Received: by 2002:a05:7023:d21c:10b0:1b7:7fa4:6976 with SMTP id a92af1059eb24-1b8e1d60a40mr1435322c88.0.1797405165187;
+        Tue, 15 Dec 2026 23:12:45 -0800 (PST)
 Received: from guoguo-lecoo.lan ([2a09:bac5:55f0:1d0f::2e5:65])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm11476785eec.9.2026.12.15.23.12.28
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841c23f6sm9304470c88.11.2026.12.15.23.12.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 23:12:33 -0800 (PST)
+        Tue, 15 Dec 2026 23:12:44 -0800 (PST)
 From: Chuanhong Guo <gch981213@gmail.com>
-Date: Wed, 16 Dec 2026 15:12:26 +0800
-Subject: [PATCH] clk: sophgo: cv1800: fix gate bit for clk_sdma_aud2 and
- clk_sdma_aud3
+Date: Wed, 16 Dec 2026 15:12:36 +0800
+Subject: [PATCH] riscv: dts: sophgo: cv18xx: fix swapped core and bus
+ clocks on mmc nodes
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,58 +93,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-sophgo-clk-sdma-aud-gates-v1-1-a369e481aed5@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqDMAwA0KuEfBtoO1HoVcSPaGMNblaabQzEu
- w98B3gnmlQVwwgnVvmqadkxgm8A55X3LKQJI2BwofPBd2TlWHOh+bmRpRcTfxJlfouRTLy4kFw
- /PVpsAI8qi/7uexiv6w8U+ZtzawAAAA==
-X-Change-ID: 20261216-sophgo-clk-sdma-aud-gates-ebaf02d07b34
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Chen Wang <chen.wang@linux.dev>, 
+Message-Id: <20261216-sophgo-dts-cv18xx-mmc-clocks-v1-1-61a82cafb181@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MSwqEMAwA0KuErA1Mu3CcXmWYRU2jBj+VRqQg3
+ l2Yd4B3oUlRMQxwYZFTTfOGAVwDyFPcRiFNGAD9y7fOu5Ys79OYKR1GfLquVlpXJl4yz0YSY+I
+ 0+P796bAB3IsMWv/993ffD+TZgSZuAAAA
+X-Change-ID: 20261216-sophgo-dts-cv18xx-mmc-clocks-eaadcdf2b798
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+ Alexandre Ghiti <alex@ghiti.fr>, Chen Wang <chen.wang@linux.dev>, 
  Inochi Amaoto <inochiama@gmail.com>
-Cc: linux-clk@vger.kernel.org, sophgo@lists.linux.dev, 
- stable@vger.kernel.org, Chuanhong Guo <gch981213@gmail.com>
+Cc: devicetree@vger.kernel.org, sophgo@lists.linux.dev, 
+ linux-riscv@lists.infradead.org, stable@vger.kernel.org, 
+ Chuanhong Guo <gch981213@gmail.com>
 X-Mailer: b4 0.14.3
 
-In REG_CLK_EN_1, the clock gate bits for clk_sdma_aud0..3 are bits 2, 3,
-4, and 5 respectively. Due to a copy-paste error, clk_sdma_aud2 and
-clk_sdma_aud3 both used bit 3 (the gate bit of clk_sdma_aud1), leaving
-the audio clocks for I2S2 and I2S3 unclocked while toggling I2S1's gate
-instead.
+In drivers/mmc/host/sdhci-of-dwcmshc.c, the "core" clock is used as the
+SDHCI card base clock (pltfm_host->clk) to compute clock dividers, while
+the "bus" clock is the AXI/AHB bus interface clock (priv->bus_clk), as
+already done in sg2042.dtsi and sg2044.dtsi.
 
-Fix the gate bit indices for clk_sdma_aud2 (bit 4) and clk_sdma_aud3
-(bit 5).
+The sdhci0, sdhci1, and emmc nodes in cv180x.dtsi and cv181x.dtsi had
+their "core" and "bus" clocks swapped, passing the 300 MHz AXI4 bus
+clock as "core" and the actual card clock (CLK_SD0/CLK_SD1/CLK_EMMC,
+which defaults to 100 MHz) as "bus". As a result, sdhci_set_clock()
+calculated dividers against 300 MHz instead of 100 MHz, causing the real
+card clock to run at one third of the requested frequency (e.g. 8.33 MHz
+instead of 25 MHz).
 
-Fixes: 80fd61ec4612 ("clk: sophgo: Add clock support for CV1800 SoC")
+Swap the clocks on sdhci0, sdhci1, and emmc so that "core" refers to
+the card clock and "bus" refers to the AXI4 bus clock.
+
+Fixes: 886776ca23f2 ("riscv: dts: sophgo: use real clock for sdhci")
+Fixes: 06133f48a871 ("riscv: dts: sophgo: Add sdio configuration for Huashan Pi")
+Fixes: b5cf65cc0fd0 ("riscv: dts: sophgo: Add emmc support for Huashan Pi")
 Cc: stable@vger.kernel.org
 Signed-off-by: Chuanhong Guo <gch981213@gmail.com>
 ---
- drivers/clk/sophgo/clk-cv1800.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/riscv/boot/dts/sophgo/cv180x.dtsi | 8 ++++----
+ arch/riscv/boot/dts/sophgo/cv181x.dtsi | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/clk/sophgo/clk-cv1800.c b/drivers/clk/sophgo/clk-cv1800.c
-index c1cf9e042d22..966b3ef6cb5c 100644
---- a/drivers/clk/sophgo/clk-cv1800.c
-+++ b/drivers/clk/sophgo/clk-cv1800.c
-@@ -484,13 +484,13 @@ static CV1800_BYPASS_MUX(clk_sdma_aud1, clk_aud_parents,
- 			 REG_CLK_BYP_0, 12,
- 			 0);
- static CV1800_BYPASS_MUX(clk_sdma_aud2, clk_aud_parents,
--			 REG_CLK_EN_1, 3,
-+			 REG_CLK_EN_1, 4,
- 			 REG_DIV_CLK_SDMA_AUD2, 16, 8, 18, CV1800_DIV_FLAG,
- 			 REG_DIV_CLK_SDMA_AUD2, 8, 2,
- 			 REG_CLK_BYP_0, 13,
- 			 0);
- static CV1800_BYPASS_MUX(clk_sdma_aud3, clk_aud_parents,
--			 REG_CLK_EN_1, 3,
-+			 REG_CLK_EN_1, 5,
- 			 REG_DIV_CLK_SDMA_AUD3, 16, 8, 18, CV1800_DIV_FLAG,
- 			 REG_DIV_CLK_SDMA_AUD3, 8, 2,
- 			 REG_CLK_BYP_0, 14,
+diff --git a/arch/riscv/boot/dts/sophgo/cv180x.dtsi b/arch/riscv/boot/dts/sophgo/cv180x.dtsi
+index d2ec70fd515e..538bbacdf9a1 100644
+--- a/arch/riscv/boot/dts/sophgo/cv180x.dtsi
++++ b/arch/riscv/boot/dts/sophgo/cv180x.dtsi
+@@ -400,8 +400,8 @@ sdhci0: mmc@4310000 {
+ 			compatible = "sophgo,cv1800b-dwcmshc";
+ 			reg = <0x4310000 0x1000>;
+ 			interrupts = <SOC_PERIPHERAL_IRQ(20) IRQ_TYPE_LEVEL_HIGH>;
+-			clocks = <&clk CLK_AXI4_SD0>,
+-				 <&clk CLK_SD0>;
++			clocks = <&clk CLK_SD0>,
++				 <&clk CLK_AXI4_SD0>;
+ 			clock-names = "core", "bus";
+ 			status = "disabled";
+ 		};
+@@ -410,8 +410,8 @@ sdhci1: mmc@4320000 {
+ 			compatible = "sophgo,cv1800b-dwcmshc";
+ 			reg = <0x4320000 0x1000>;
+ 			interrupts = <SOC_PERIPHERAL_IRQ(22) IRQ_TYPE_LEVEL_HIGH>;
+-			clocks = <&clk CLK_AXI4_SD1>,
+-				 <&clk CLK_SD1>;
++			clocks = <&clk CLK_SD1>,
++				 <&clk CLK_AXI4_SD1>;
+ 			clock-names = "core", "bus";
+ 			status = "disabled";
+ 		};
+diff --git a/arch/riscv/boot/dts/sophgo/cv181x.dtsi b/arch/riscv/boot/dts/sophgo/cv181x.dtsi
+index bbdb30653e9a..f19e1fd08b19 100644
+--- a/arch/riscv/boot/dts/sophgo/cv181x.dtsi
++++ b/arch/riscv/boot/dts/sophgo/cv181x.dtsi
+@@ -12,8 +12,8 @@ emmc: mmc@4300000 {
+ 			compatible = "sophgo,cv1800b-dwcmshc";
+ 			reg = <0x4300000 0x1000>;
+ 			interrupts = <SOC_PERIPHERAL_IRQ(18) IRQ_TYPE_LEVEL_HIGH>;
+-			clocks = <&clk CLK_AXI4_EMMC>,
+-				 <&clk CLK_EMMC>;
++			clocks = <&clk CLK_EMMC>,
++				 <&clk CLK_AXI4_EMMC>;
+ 			clock-names = "core", "bus";
+ 			status = "disabled";
+ 		};
 
 ---
 base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-change-id: 20261216-sophgo-clk-sdma-aud-gates-ebaf02d07b34
+change-id: 20261216-sophgo-dts-cv18xx-mmc-clocks-eaadcdf2b798
 
 Best regards,
 -- 
