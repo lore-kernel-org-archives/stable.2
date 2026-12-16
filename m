@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433680;
-	b=dnF0qmOl4sFYhHlHaPQ5PMoxeC6y2nUOycdWsWv9Ymoe81eA7V8jBloNDiR7NFbIivSc
-	 aEAT/uES0K7EKczjLb7wSyDyXU/YyuBqsrp0tm7ot6nOG5C23NTjYue0VL9Nq41poaq8V
-	 P14KlVC0KMZpKKUW1VxIQWEICDl0I7HTwcpxnHrVLZp80WzcQRKRo61QIwlORohPtyCAW
-	 Hu3Uw90bUnpgZT2+GZAFbvT4H1msEgg1FPMKCsMWAkw/q8lVw4evWvNqxMiBTNaoqDyrb
-	 f184WMVYe4pGVN8DCyV8vn6ONmgB2I2plfIcURSKci2pQjz+RTyngB8OQJsgibjMapg==
+	t=1797433681;
+	b=mRHKislVrCtDSTcfk39pSj0PR1GxJjCGhntDwrZjX9Ihx4Gm6cnZ4/gCMCnF0cA/gMhR
+	 oeXq6hKNpqcuSZN/7Ws9iccHNNmNrzlJNfnXLgbJw84/tfRffR4yI+xdSSd9gaabjyO2u
+	 ejM8tUEa1kAuB2HRhDHzdsLbOTZJ2vD7V5YTW2D5zCPAOY8UH9W9h9fMJDQSdwjf7WtuN
+	 bFSDLHdDqvTTcMovnqGbHJDt65LdhgNvPV0DhfD2Tlo/As4UXcj44kDLLe5yL7Tw1CdUj
+	 MGLrlWreMmI/zz8O4UNoIHNj2BQoEqNHvFdfZ/Xjk9VBuwu5bTIjx1tecYmKRgVkGWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433680;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433681;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wgpii0j8iMsHiYREXxTMFHLiWJcU4qdaHGGwDHchYmQ=;
-	b=weEcONYHCX2AUyaTDS0fcBirKNBd0b63IANmaymleeioEfn0lzCc1RLSEx/ELNK3VFMG
-	 OCW873rOQd0MqYwFeTaZaYUWZPHj6pEEk+uYdR4nE0uzLSSoE2HBrAsJLiNLiux60RPsz
-	 /hNBBWLxPgotwT7q0MX1oYEsYfkVr8zEWTh7AmTZeJaH92dTmGv+vqeWBR30xp4Ch/GyO
-	 6J4AYds9EsWAH8PipImBzdvNCTKVOCDsGHgta5E8AzkOCtbmT2jxksLW89QcBSZN1UhRM
-	 VfsM355Q6ZOxbbkRpPDd1ox3ACYKmw1omW0aF8vAwHGGLpkcYSe94Usz3IeeS+gJI8w==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Phri42h8fV/sCipXF48HIDnyqXMmKZri2f39L22JP8M=;
+	b=3+ZEbS1EB4obtARwTbe0bUkG7tBPyoSYdBThaOVB7HNnJ6N3CkVmMLYy0tB6SrrON7YF
+	 sPNw3TiTiWcxAVRd25tsx5rHKPQ9XPtm8/4i3J4Mmolw8XJ9SRbLrMs0w1Xln6cGAhgYt
+	 VOU29F7N+lguDDZBAJ2DUpSVQvPLN3v5fkm1xLyI0gstqiHtkiUU9iZbrXz+/pwDLpcn3
+	 hYaFTYy0ZdLjotyi/0j+SaxzIpP18akTdKD9571bV/lXfbfVX4tB9UF2HzF2KjxhXzzQH
+	 gmvlzyzxBYkuvErk3H1inzU2LUUX5tVz4SlSjRtPyQ+oMl1q41a4jRwnjw5W3HwZWSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bofMOfc1;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="SK/RMExr";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7622C606A324;
-	Wed, 16 Dec 2026 15:08:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC75660A262B;
+	Wed, 16 Dec 2026 15:08:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bofMOfc1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA89B1F00936;
-	Wed, 16 Dec 2026 15:07:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433680;
-	bh=wgpii0j8iMsHiYREXxTMFHLiWJcU4qdaHGGwDHchYmQ=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SK/RMExr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08E3F1F01565;
+	Wed, 16 Dec 2026 15:08:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797433681;
+	bh=Phri42h8fV/sCipXF48HIDnyqXMmKZri2f39L22JP8M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bofMOfc1brnmmF8b1xnXHelnH6ERwVtXcyRgjCLxyuFB92qGSucn1KMcqGp3L55TX
-	 zfqWILIraAZo9Ol3zg9sKto0uvb+PiLVTxBKTDmUy2ezz+BYfVbBVu+PjajYcuwf7d
-	 /88no271Nh6dcFvTsPBm+WFjd4P70Vx7HFh3yma8+yPMvMQ+ytRziwVg7Ef0D9e7HC
-	 m+nvliL2zLEZiB642OR4R61cmuHVM3ROH/SATiX90JGNJPoP1K20qPcv1x3hLVoKAJ
-	 uQUL2A5oV9s3/xBId/2Ko5k7Gzzyyhe48hH26fUy/MsZh5HE2pmanJ148RsbaGOLz6
-	 BMxPHqrYrrGgw==
-From: SJ Park <sj@kernel.org>
+	b=SK/RMExrdZaOEccjmSbf44jOizRn/Z3Jgv5q0mBWUN1GkOzeOKGv0nLezpX8feHIY
+	 UJfSxSUtfNQjVOYQxdoww13Q2Cay3kHHsPhH7OVrCMMdmUNoomZTlAxdpu3EibAQjR
+	 c00moKCbvDn5LYoRBPmFNHJed5n2Zx+hwMyCnjB4=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [PATCH 6.12.y] mm/damon/core: do not update stat for core filter rejecting region
-Date: Wed, 16 Dec 2026 07:07:45 -0800
-Message-ID: <20261216150746.108099-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <2026121610-chance-fifth-37e6@gregkh>
-References: <2026121610-chance-fifth-37e6@gregkh>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Sinan Turunc <enscrpt@pm.me>,
+	Takashi Iwai <tiwai@suse.de>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0284/1124] ALSA: usx2y: Account for every period a URB completes
+Date: Wed, 16 Dec 2026 15:40:25 +0100
+Message-ID: <20261216145349.561128448@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,57 +64,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-damos_apply_scheme() update stats for regions that were unable to apply
-the scheme due to the quota.  Those are counted as tried and failed.  It
-doesn't update stats for regions that were rejected by DAMOS core filters.
-Those are counted as not tried at all.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-However, the DAMOS quota-driven failure is handled before DAMOS core
-filters.  Regions that would be rejected by the core filter can, hence, be
-accounted as tried and failed.  As a result, users could show confusing
-stat changes.
+------------------
 
-Fix by handling core filters before quotas.
+From: Sinan Turunc <enscrpt@pm.me>
 
-The user impact is not critical.  No crash or leak happens.  Only the
-DAMOS stat could occasionally move in an unexpected way.
+[ Upstream commit ae78fd83cc14f2a3cefd56bd6553e0c6d81031e4 ]
 
-Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
-Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
-Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
-(cherry picked from commit 3bf51e1c8407258d5560bd0be4d480f26697a6d9)
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Signed-off-by: SJ Park <sj@kernel.org>
-Cc: <stable@vger.kernel.org> # 6.6.x
+usx2y_urb_capt_retire() and usx2y_urb_play_retire() add the frames of a
+whole URB to transfer_done and subtract one period_size when it is
+reached. With a period of 1 ms, which snd_usx2y_pcm_open() allows, a
+URB of nr_of_packs() packets covers several periods, so transfer_done
+grows by the difference on every URB. snd_pcm_period_elapsed() is
+called once per URB instead of once per period, and transfer_done
+overflows after about 16 hours, after which period wake-ups stop.
+
+Keep only the remainder modulo period_size. ALSA's position comes from
+the pointer callback, so one call per URB that crosses a period is
+enough.
+
+Measured on 7.3-rc7 with an emulated US-122 over USB/IP and a debug
+print of transfer_done every 1024 capture URBs, 45-frame periods and
+48-frame packets: before, transfer_done is 150573 after 1024 URBs and
+8580141 after 58368; after, it never exceeds a period plus one URB and
+the stream runs for 30 s as before.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Sinan Turunc <enscrpt@pm.me>
+Link: https://patch.msgid.link/20261115121638.168-1-enscrpt@pm.me
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- mm/damon/core.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ sound/usb/usx2y/usbusx2yaudio.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 2dc7f2a1cbf0d..8063e9cf8e505 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -1485,6 +1485,9 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
+diff --git a/sound/usb/usx2y/usbusx2yaudio.c b/sound/usb/usx2y/usbusx2yaudio.c
+index 31e2313cb5026..ef24c3ec690f5 100644
+--- a/sound/usb/usx2y/usbusx2yaudio.c
++++ b/sound/usb/usx2y/usbusx2yaudio.c
+@@ -84,7 +84,7 @@ static int usx2y_urb_capt_retire(struct snd_usx2y_substream *subs)
+ 	subs->transfer_done += lens;
+ 	/* update the pointer, call callback if necessary */
+ 	if (subs->transfer_done >= runtime->period_size) {
+-		subs->transfer_done -= runtime->period_size;
++		subs->transfer_done %= runtime->period_size;
+ 		snd_pcm_period_elapsed(subs->pcm_substream);
  	}
- 
- 	if (c->ops.apply_scheme) {
-+		if (damos_filter_out(c, t, r, s))
-+			return;
-+		sz = damon_sz_region(r);
- 		if (quota->esz && quota->charged_sz + sz > quota->esz) {
- 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
- 					DAMON_MIN_REGION);
-@@ -1493,8 +1496,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
- 			if (damon_split_region_at(t, r, sz))
- 				goto update_stat;
- 		}
--		if (damos_filter_out(c, t, r, s))
--			return;
- 		sz = damon_sz_region(r);
- 		ktime_get_coarse_ts64(&begin);
- 		if (c->callback.before_damos_apply)
-
-base-commit: 2955ca0a423d1c2c65dba2900f15a775425a3637
+ 	return 0;
+@@ -184,7 +184,7 @@ static void usx2y_urb_play_retire(struct snd_usx2y_substream *subs, struct urb *
+ 	if (subs->hwptr_done >= runtime->buffer_size)
+ 		subs->hwptr_done -= runtime->buffer_size;
+ 	if (subs->transfer_done >= runtime->period_size) {
+-		subs->transfer_done -= runtime->period_size;
++		subs->transfer_done %= runtime->period_size;
+ 		snd_pcm_period_elapsed(subs->pcm_substream);
+ 	}
+ }
 -- 
-2.47.3
+2.53.0
+
+
+
