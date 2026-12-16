@@ -1,62 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797464340;
-	b=OBrhz6ieP29/Z8QkxNxIsPT7JhpslPlFkLa4OJuizSP/bqP8a2IQ5Rb1sYK/M7X+BVLp
-	 Gct+VXPVyUPW6RmHRQ2P1TqRk5HYXKKEJL8MT20vIQJtDI0ZyLBfnf4NVyLqrg6EJ9K3F
-	 awqcF/Fx7KG346dFtRHGll1SzDZ1dnOV0Nmu3qfEZNO3l44jBAXWQGfeteEm579mqncX3
-	 gH7SEPRoACWVYF6yRV7yt6z8mhcL8mbBmTp/vCiE976/dgVjyEstXWiLB69WR0O2F5r8s
-	 /wNGN/e2w6whNek7VHfOvD5fvGUiPqt/NX9lKX+eI2rxKUDvRVOKtu0YIdU9ID6AOcg==
+	t=1797464676;
+	b=tIWyZGghS7d0s7D+XnojtJ7T/OuKB9no6pVxUZH5GZ6lNI50OI7nl5tV0gJu4JkNJ00Z
+	 1IjzdBj05iU4U5tRkfPmNi9R+MKGZ7sQLKVmm9KfU6v9Hv3+FC1l2Zj8vukeDNEUt5f+o
+	 qrIkFOz1AX+lD8VGgSkSmzmWdPdhvSkvzS25KtP9/2k1Fq0AYQAGUefnYlXlfS7zyKzPA
+	 hKz2Jy6vnCiiw2dB/5mE85N4TZQI4Jur64z3kPGIsnym4raGBfzw5bwJAHNzN6cRu8o60
+	 LVXDNEPh3RUAdqZyRq2cVAxck5of/s6YGyGLGoBIQ5iJGQEuGGrcNYoCPbq8MfDkT8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464340;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=WwnPNqMnxMTMgZzHWJ8jbwgdVry3q/L37a1S9deDKs4=;
-	b=TAYPuyhCSSj3ZzdgOdUHkOGXLK28hExvBYVBaUf0dwuBLBuyxdxA/iV7p8HNiS042mVT
-	 wKBztaSla7YvyTl+k2veAGo+10lpDPD0E1Q7LpoYdUCFtC9EQFqBBulbw82MnklhLjBNI
-	 vJ5V2qw7f07AlAFH1/akKCVpLUKYspZMfno+NJqXgBVQyKTlH9Le47F1rnODWksQLXNF4
-	 IQkpCIfHvAGeoTDE/T6k3lSYXANdShl3StMd346UcqO9nE9Cn1tOgXIPRHOtZgjJ8i7LH
-	 g7cqwopZhF95XqY0rdqvrKIkm+3ZKSM7irbRd3AQaIqRm+SrEl5uapPbVcsMe90vLWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464676;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hxP+MAw1HZ1c1FZ0lZKQv/hKtj0LAeKwXPoG1WMes1E=;
+	b=AjxaSt0ZW3SCOoAxU8ZTBoQEzeRHXnRDntkMNzGRuZX4+1J2E5LdFV2BB5ZTwETQNdGV
+	 Tt03rc+4Z46xy7gTMby3oGa4qteSBQLKZ6P8yM7D6whY2AL5XkrXcdeGJw39INWhpaQBc
+	 mSBWnlup7mzLKMVsKjYM5P/cS99z0LuL+0t4lVa36oI5EcFnCMluKzVfHREFAqMY4P/cD
+	 kagDF3yBxrGFdzAyT/fPNpbqAxMpAfFXqZpZ9/iIBD/JKExyk2lPBGTJAWO1xHbyotGay
+	 fG5wd6FfJ9GURb2W2wQMVkqkQ3+WG5dCSLfYJBeowdit3qUbGSp+POJINfHt6uIE6NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3usArrZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJP4cWju;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BC2606A31D;
-	Wed, 16 Dec 2026 23:39:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C107606A320;
+	Wed, 16 Dec 2026 23:44:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3usArrZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A7A1F01562;
-	Wed, 16 Dec 2026 23:38:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJP4cWju
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EEC91F00936;
+	Wed, 16 Dec 2026 23:44:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797464340;
-	bh=WwnPNqMnxMTMgZzHWJ8jbwgdVry3q/L37a1S9deDKs4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E3usArrZb/eCF3YC6SELHe6gXQHyJMzP1Ux/q3KMtC+sD6+EHN8EUwCThjA8v3/XR
-	 YuOaAQl+JIjTbBHQdq0+5qMFWYpZEAPQyhlOmYsnbv8oLAk2LxBzKrmCBbz1MOMOpg
-	 Zq8ZyAClkqsuZVINXETUf7QBbILxSOspPibIRGafGGw6F0Ds0u7Sh592i7RCidyCwk
-	 X1f02Ih8gbhxT3ivFy8H2D6x82H5vNR+ineigBd4/VjRu+QmQrxLNmcQus+9X3jDm8
-	 Sv2jLHg/u55N0t32Cabmz+RrQ7BNSj2mzVJjV3si9LgNZ7eM+EZ87fMc6VfTYDFoZ9
-	 8iv5QoxgEjH3A==
-From: Danilo Krummrich <dakr@kernel.org>
-To: Wenwen Fu <wenwfu@qti.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Johan Hovold <johan@kernel.org>,
-	Peter Ujfalusi <peter.ujfalusi@ti.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] driver core: Don't advance the trigger count on deferred probe retries
-Date: Thu, 17 Dec 2026 00:38:51 +0100
-Message-ID: <20261216233851.3863908-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211021123.476483-1-wenwfu@qti.qualcomm.com>
-References: <20261211021123.476483-1-wenwfu@qti.qualcomm.com>
-X-Patch-Reply: applied
+	s=k20260515; t=1797464675;
+	bh=hxP+MAw1HZ1c1FZ0lZKQv/hKtj0LAeKwXPoG1WMes1E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KJP4cWju0XQLOnfIS83+dtFXXKhh1en5Fd7F6adzRPNpoS9NjtEZ8IoI4G8IBSPqr
+	 /LjDmxZ6g67vN2MXOjSrw2UkDTS7skcCQ5FsiGdHWNoGNtAHth8KfN9AgYjgfYpike
+	 NF5f8OnUA52+my7ErtkkCCSL/IhyeuczU7deprBaMpq8bj2GKKHYq1sI21+Xmixu9I
+	 5g1aFLxzlrEgh5EeiZMgliJzZANjBY7F6o2td5o2JltbDS/xdIDYjvn6lfo8Ohz6TX
+	 zcESIMEmBAH2vJfBD8nvMm90E8EJNukq/9NDcN7MTIHkQiqbQBSG83nLZrThZb9z2S
+	 3aYtBQG2HowwQ==
+Date: Wed, 16 Dec 2026 15:44:34 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: stable@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, Herbert Xu <herbert@gondor.apana.org.au>
+Subject: Re: Apply "crypto: algif_hash - Allow hmac(sha512) for unpriviledged
+ users" to 7.3
+Message-ID: <20261216234434.GA2092@sol>
+References: <20261029230724.GB1254086@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,22 +56,15 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261029230724.GB1254086@google.com>
 
-On Fri, 11 Dec 2026 10:07:39 +0800, Wenwen Fu wrote:
-> [PATCH v2] driver core: Don't advance the trigger count on deferred probe retries
+On Thu, Oct 29, 2026 at 11:07:24PM +0000, Eric Biggers wrote:
+> Please apply commit 80fb9a85807177d3ca64746d59a68b1c6e8f20a6 to
+> stable/linux-7.3.y, as it fixes a regression in being able to build the
+> Fedora kernel RPM.
+> 
+> - Eric
 
-Applied, thanks!
-
-  Branch: driver-core-testing
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
-
-[1/1] driver core: Don't advance the trigger count on deferred probe retries
-      commit: e5e68000caf7
-
-The patch will appear in the next linux-next integration (typically within 24
-hours on weekdays).
-
-The patch is in the driver-core-testing branch and will be promoted to
-driver-core-next after validation.
+Ping.
