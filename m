@@ -1,54 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412110;
-	b=4c387H90hphKhxyPOwvsU2uG/MOR8yl7Wwe/9z6Xv/bIFCLn/YvBBz2G4UTipxXGpa20
-	 q0AFj9dznWI91J/thmQdeqB+XgmjHh9UFyLG55/eneqlSEmGuF/Z23WA0BBQe1H5VHmS5
-	 2FvlCMHCMvD3jGawnqzrybAet90eAef4qP7eAoOVezuWgFNn3oJyuhnJ0ICaV4Z15nTx4
-	 VcWG5+iNAWQCBm1pmyqg1RBW6kHieJ7+z79/QrxhGwEZMWg7bgonzE2uBYTNZD+HgKlGd
-	 OEyNWi0JmjmdR4NBFc4idiQKPUebD/bS4/IKGEfHmN0VWF1LVO/v5jmOlvk9Hn8JIkg==
+	t=1797412256;
+	b=Xlz44GSfn+iNpbvGMqrxM9mDIu3gG1AIw5EajdYBHn9rwXIE8uuuWeNa9ox6mGaSaa98
+	 DMBAKCV9YHSTbkwc53rjsr0lb00toa3CCaSUDtwrJ5cd6gcPPjtEoOqwDktbCR0yrGUec
+	 EPdohxDnKkJke2D4elTQ3PHUpb8XXPxXqHkh23euC2tgTRN0Drd7mpKTdeVQtJYewY31j
+	 KxDFggr9ChRHgCNfRhChDzkOyv6pIEALWiy8NrSEZhkeP7Bfd2riDA3LclqLaoyvJpaLe
+	 +m9Ou98iPq6MJKZyXxM/2Ptdux9SUs7Ljfcdx61wayK+qhudWwN7VF+S7xDgpR9oSjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412110;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=gJKezX9C1uuG612VZGV+cUmdrcWJuZFs4mpuqU7FQM4=;
-	b=O6IHot9szvutIBnp0zd9iZMrQog3zZkEAMRh53bgBuz2VuZF28gcSQ6U7kQfFd8kx+5Z
-	 DIAGPhGMdrmELnzOWenJkJTUSE4MTaFnOZGKXSHLOCeXhWypisVoSKztTaLrntM1pICyJ
-	 Yr8mXKmbnFY+A7QHIaMCWH/6axzt/otpyBsfx8o1f1vwBmqaWJnD3JJxPPP/p/1NYmx2j
-	 a3ncp3wu9hno/6ixTGhaMdnH85vkeOu4MMGkWOHCAmFfY15KdJsF87wjr7yCKtjAbf3ch
-	 0aif+tfZy3siOHz+iKvZdXlNXm8dWK0EFju1mJPfczWzpf9PFIEs5gCNd4nl0JYe50A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412256;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=X+bBmo16BkjIAGab6jQNba4gg8OWgo2vz4LSOVqGXDE=;
+	b=iJ7VL8QOpcflNSUNozIAqyb5m1V4tr+UsF9hURC5N8S0q7trYhspHqAaTJeqfUHmeA5m
+	 PL1PEA7e9XKa8tQbf+xTeoDxa4KmgEgx4E1Z59s0FL+4bETk+es44oko6U/EZYSeTFQtP
+	 PKVPRNaDHj5CVX10pViqoAal6mHq/qjoHy+uZhFaAIzmifwpnEOvik8XUQ1c5kTbjeX4T
+	 C8YWzVN2jfUUFmaorg6+qeLx/6J5XSeF/50UHBfPTMCqiKpTNqFxsSJH0cUdVPDLEvbX6
+	 x8vU3PtPdTrXciLOdog0hoi5fY0pYF40Zklk0EjUxDA32vQtssdYDw0+UmpxjlgcFeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRiYRbW8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=inria.fr;
+	spf=pass smtp.mailfrom=inria.fr;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=EclflOlV;
+	arc=none smtp.remote-ip=192.134.164.83
+Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7449606A31F
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:08:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7242D606A31F
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:10:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7242D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRiYRbW8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904171F00936;
-	Wed, 16 Dec 2026 09:08:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412110;
-	bh=gJKezX9C1uuG612VZGV+cUmdrcWJuZFs4mpuqU7FQM4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HRiYRbW8lSvZvsD7xiKjWYsY5hA2BnRlXH2DcW6EIhYjTWNh5nL0UK97HxOj3Kfsx
-	 BK9VE3vBY1sEPIiVFet6/4v3Ugizz5n9PBWfWA/ca3Un5Ju7GPY2e7clIiGf34Ybh6
-	 /6PKUFI1UivZ8VoSHAC8gzdE0GCDpYnrVHEPhCHUuvpofF978aMGS2BfIGmWSrCFDd
-	 M/hpyU6UXjvzAwSmtSD5eqdEOICTnGGg/Xm7+bYLp5PLTy9gWXv+LiCx6ZObGIRTer
-	 n996qDEuWEfREq0/Sy8jUDbSh0XjCmSfkK1ezEHNF8020vOiLbijFPRM6Amzd3soRJ
-	 KcBfEbt+BIogw==
-Date: Wed, 16 Dec 2026 09:08:26 +0000
-From: Lee Jones <lee@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: stable@vger.kernel.org,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
-Subject: Re: [PATCH 6.1.y] thermal: intel: hfi: Guard against uninitialised
- hfi_instance on allocation failure
-Message-ID: <20261216090826.GG87716@kernel.org>
-References: <2026121502-elephant-greedy-fe6c@gregkh>
- <20261216010149.1252511-1-sashal@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=EclflOlV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=inria.fr; s=dc;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=X+bBmo16BkjIAGab6jQNba4gg8OWgo2vz4LSOVqGXDE=;
+  b=EclflOlVHBvKMdbl7xb+FLYa3xwd6WP3DVSSrCjE3Z1bom/wgw+BVUOM
+   qKLqFKGSO/xdd0Wd3FIt8yg+KVC8+X1snZ22cK8A/UWvHfHmcEXkHApun
+   EFmw915e8qzsu6OeMeAiHWeQPdol9iart/XttSzwCZWY0zC7MWy98yKm0
+   A=;
+X-CSE-ConnectionGUID: 3yKcptmuSD2KxT8KP67McQ==
+X-CSE-MsgGUID: Ixwj6HILTCurYktS17Vv0A==
+Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=zakaria.belkadi@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
+X-IronPort-AV: E=Sophos;i="6.29,106,1794870000"; 
+   d="scan'208";a="310759578"
+Received: from unknown (HELO Dellisimo.rennes.centralesupelec.fr) ([192.70.40.1])
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:10:30 +0100
+From: Zakaria <zakaria.belkadi@inria.fr>
+To: stable@vger.kernel.org
+Cc: Zakaria Belkadi <zakaria.belkadi@inria.fr>,
+	Mike Christie <michael.christie@oracle.com>,
+	"Martin K . Petersen" <mkp@kernel.org>
+Subject: [PATCH 6.1.y] scsi: target: core: Reject emulated data-in commands with a data-out buffer
+Date: Wed, 16 Dec 2026 10:10:27 +0100
+Message-Id: <20261216091027.247824-1-zakaria.belkadi@inria.fr>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <2026121502-debtless-unimpeded-de44@gregkh>
+References: <2026121502-debtless-unimpeded-de44@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,120 +68,189 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216010149.1252511-1-sashal@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Tue, 15 Dec 2026, Sasha Levin wrote:
+From: Zakaria Belkadi <zakaria.belkadi@inria.fr>
 
-> From: Lee Jones <lee@kernel.org>
-> 
-> [ Upstream commit 8a578fc474fc74d3934a67ecbaaf81e22b2554f4 ]
-> 
-> intel_hfi_online() links per-CPU hfi_cpu_info to the package's
-> hfi_instance before allocating hw_table and local_table, and fails to
-> clear hfi_instance->hw_table after free_pages_exact() when local_table
-> allocation fails.  Because the thermal LVT is still unmasked,
-> intel_hfi_process_event() and hfi_syscore_resume() can then dereference
-> NULL or freed pointers or operate on uninitialised locks.
-> 
-> Keep info->hfi_instance linked so a DPTI handler CPU can still service
-> events if a sibling CPU later succeeds in initialising the package
-> instance, initialise the work item and spinlocks before publishing
-> hfi_instance->hdr with smp_store_release(), clear hfi_instance->hw_table
-> after freeing it on error, and check hfi_instance->hdr in
-> intel_hfi_process_event() and hfi_syscore_resume().
-> 
-> Fixes: 2d74e6319abe ("thermal: intel: hfi: Handle CPU hotplug events")
-> Closes: https://sashiko.dev/#/bug/linux-02550489-11c2-419c-9a5f-9dfad590b556
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> Link: https://patch.msgid.link/20261208134006.225299-2-lee@kernel.org
-> Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-> [ sashal: Adapted the guard in hfi_syscore_resume() to cover separate hfi_set_hw_table() and hfi_enable() calls in hfi_do_enable(). ]
+commit 5024fac61bb1733f07a930ccfda9526be45fc849 upstream.
 
-Maybe teach your helper-dude about line wraps? =;-D
+Some SCSI commands are answered by the target core itself, for example
+INQUIRY, MODE SENSE and READ CAPACITY. Their handlers copy the reply into
+the command's data buffer. They do not check whether that buffer was
+submitted as data-in or data-out.
 
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
->  drivers/thermal/intel/intel_hfi.c | 26 +++++++++++++++++---------
->  1 file changed, 17 insertions(+), 9 deletions(-)
-> 
-> diff --git a/drivers/thermal/intel/intel_hfi.c b/drivers/thermal/intel/intel_hfi.c
-> index bc09d0bb1e5d8..3f15dba02ddc8 100644
-> --- a/drivers/thermal/intel/intel_hfi.c
-> +++ b/drivers/thermal/intel/intel_hfi.c
-> @@ -270,8 +270,9 @@ void intel_hfi_process_event(__u64 pkg_therm_status_msr_val)
->  	 * when receiving an HFI event.
->  	 */
->  	hfi_instance = info->hfi_instance;
-> -	if (unlikely(!hfi_instance)) {
-> -		pr_debug("Received event on CPU %d but instance was null", cpu);
-> +	/* Pairs with smp_store_release() in init_hfi_instance(). */
-> +	if (unlikely(!hfi_instance || !smp_load_acquire(&hfi_instance->hdr))) {
-> +		pr_debug("Received event on CPU %d but instance was not ready", cpu);
->  		return;
->  	}
->  
-> @@ -333,12 +334,16 @@ static void init_hfi_cpu_index(struct hfi_cpu_info *info)
->   */
->  static void init_hfi_instance(struct hfi_instance *hfi_instance)
->  {
-> +	void *hdr;
-> +
->  	/* The HFI header is below the time-stamp. */
-> -	hfi_instance->hdr = hfi_instance->local_table +
-> -			    sizeof(*hfi_instance->timestamp);
-> +	hdr = hfi_instance->local_table + sizeof(*hfi_instance->timestamp);
->  
->  	/* The HFI data starts below the header. */
-> -	hfi_instance->data = hfi_instance->hdr + hfi_features.hdr_size;
-> +	hfi_instance->data = hdr + hfi_features.hdr_size;
-> +
-> +	/* Publish hdr last; pairs with smp_load_acquire() in intel_hfi_process_event(). */
-> +	smp_store_release(&hfi_instance->hdr, hdr);
->  }
->  
->  /* Caller must hold hfi_instance_lock. */
-> @@ -460,12 +465,12 @@ void intel_hfi_online(unsigned int cpu)
->  	if (!hfi_instance->local_table)
->  		goto free_hw_table;
->  
-> -	init_hfi_instance(hfi_instance);
-> -
->  	INIT_DELAYED_WORK(&hfi_instance->update_work, hfi_update_work_fn);
->  	raw_spin_lock_init(&hfi_instance->table_lock);
->  	raw_spin_lock_init(&hfi_instance->event_lock);
->  
-> +	init_hfi_instance(hfi_instance);
-> +
->  	cpumask_set_cpu(cpu, hfi_instance->cpus);
->  
->  	hfi_set_hw_table(hfi_instance);
-> @@ -478,6 +483,7 @@ void intel_hfi_online(unsigned int cpu)
->  free_hw_table:
->  	free_pages_exact(hfi_instance->hw_table,
->  			 hfi_features.nr_table_pages << PAGE_SHIFT);
-> +	hfi_instance->hw_table = NULL;
->  	goto unlock;
->  }
->  
-> @@ -569,8 +575,10 @@ static void hfi_do_enable(void)
->  	struct hfi_instance *hfi_instance = info->hfi_instance;
->  
->  	/* No locking needed. There is no concurrency with CPU online. */
-> -	hfi_set_hw_table(hfi_instance);
-> -	hfi_enable();
-> +	if (hfi_instance && hfi_instance->hdr) {
-> +		hfi_set_hw_table(hfi_instance);
-> +		hfi_enable();
-> +	}
->  }
->  
->  static int hfi_do_disable(void)
-> -- 
-> 2.53.0
-> 
+With vhost-scsi, the guest chooses the direction, and the host takes the
+pages of a data-out buffer for reading only (no FOLL_WRITE). A guest can
+therefore send INQUIRY with a data-out buffer, and the host writes the
+reply into pages it was only allowed to read.
 
--- 
-Lee Jones
+Fail such a command before the handler touches the buffer. The check is
+added to every handler that writes a reply. pscsi_complete_cmd() cannot
+return an error, so it skips its MODE SENSE fix-up instead. Handlers that
+only read the buffer (MODE SELECT, UNMAP, ...) are not changed.
+
+This is analogous to CVE-2026-99587, which was fixed for libata by commit
+a4845f077415 ("ata: libata-scsi: reject data-in commands with a data-out
+buffer").
+
+Tested on v7.4-rc3 with a vhost-scsi LUN. Before the patch, the INQUIRY
+succeeds and the buffer is overwritten. After the patch, it fails with
+CHECK CONDITION and the buffer is unchanged. Normal use of the LUN still
+works.
+
+Cc: stable@vger.kernel.org
+Fixes: 05d1c7c0d0db ("target: Make all control CDBs scatter-gather")
+Signed-off-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
+Reviewed-by: Mike Christie <michael.christie@oracle.com>
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+[ Dropped the checks in spc_emulate_report_supp_op_codes() and
+  spc_emulate_report_id_info(), which do not exist in 6.1. ]
+Signed-off-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
+---
+diff --git a/drivers/target/target_core_alua.c b/drivers/target/target_core_alua.c
+index 704f6ba..512c1ce 100644
+--- a/drivers/target/target_core_alua.c
++++ b/drivers/target/target_core_alua.c
+@@ -61,6 +61,10 @@ target_emulate_report_referrals(struct se_cmd *cmd)
+ 	unsigned char *buf;
+ 	u32 rd_len = 0, off;
+ 
++	/* A data-out buffer may contain pages taken without write access. */
++	if (cmd->data_direction == DMA_TO_DEVICE)
++		return TCM_INVALID_FIELD_IN_COMMAND_IU;
++
+ 	if (cmd->data_length < 4) {
+ 		pr_warn("REPORT REFERRALS allocation length %u too"
+ 			" small\n", cmd->data_length);
+@@ -142,6 +146,10 @@ target_emulate_report_target_port_groups(struct se_cmd *cmd)
+ 	u32 rd_len = 0, off;
+ 	int ext_hdr = (cmd->t_task_cdb[1] & 0x20);
+ 
++	/* A data-out buffer may contain pages taken without write access. */
++	if (cmd->data_direction == DMA_TO_DEVICE)
++		return TCM_INVALID_FIELD_IN_COMMAND_IU;
++
+ 	/*
+ 	 * Skip over RESERVED area to first Target port group descriptor
+ 	 * depending on the PARAMETER DATA FORMAT type..
+diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
+index 2a20184..fb6b3e9 100644
+--- a/drivers/target/target_core_pr.c
++++ b/drivers/target/target_core_pr.c
+@@ -4051,6 +4051,10 @@ target_scsi3_emulate_pr_in(struct se_cmd *cmd)
+ {
+ 	sense_reason_t ret;
+ 
++	/* A data-out buffer may contain pages taken without write access. */
++	if (cmd->data_direction == DMA_TO_DEVICE)
++		return TCM_INVALID_FIELD_IN_COMMAND_IU;
++
+ 	/*
+ 	 * Following spc2r20 5.5.1 Reservations overview:
+ 	 *
+diff --git a/drivers/target/target_core_pscsi.c b/drivers/target/target_core_pscsi.c
+index 7aec34c..b504c24 100644
+--- a/drivers/target/target_core_pscsi.c
++++ b/drivers/target/target_core_pscsi.c
+@@ -602,9 +602,10 @@ static void pscsi_complete_cmd(struct se_cmd *cmd, u8 scsi_status,
+ 
+ 	/*
+ 	 * Hack to make sure that Write-Protect modepage is set if R/O mode is
+-	 * forced.
++	 * forced. A data-out buffer may contain pages taken without write
++	 * access: leave it alone.
+ 	 */
+-	if (!cmd->data_length)
++	if (!cmd->data_length || cmd->data_direction == DMA_TO_DEVICE)
+ 		goto after_mode_sense;
+ 
+ 	if (((cdb[0] == MODE_SENSE) || (cdb[0] == MODE_SENSE_10)) &&
+diff --git a/drivers/target/target_core_sbc.c b/drivers/target/target_core_sbc.c
+index 1e7e4aa..c8654b5 100644
+--- a/drivers/target/target_core_sbc.c
++++ b/drivers/target/target_core_sbc.c
+@@ -38,6 +38,10 @@ sbc_emulate_readcapacity(struct se_cmd *cmd)
+ 	unsigned char buf[8];
+ 	u32 blocks;
+ 
++	/* A data-out buffer may contain pages taken without write access. */
++	if (cmd->data_direction == DMA_TO_DEVICE)
++		return TCM_INVALID_FIELD_IN_COMMAND_IU;
++
+ 	/*
+ 	 * SBC-2 says:
+ 	 *   If the PMI bit is set to zero and the LOGICAL BLOCK
+@@ -82,6 +86,10 @@ sbc_emulate_readcapacity_16(struct se_cmd *cmd)
+ 	unsigned char buf[32];
+ 	unsigned long long blocks = dev->transport->get_blocks(dev);
+ 
++	/* A data-out buffer may contain pages taken without write access. */
++	if (cmd->data_direction == DMA_TO_DEVICE)
++		return TCM_INVALID_FIELD_IN_COMMAND_IU;
++
+ 	memset(buf, 0, sizeof(buf));
+ 	put_unaligned_be64(blocks, &buf[0]);
+ 	put_unaligned_be32(dev->dev_attrib.block_size, &buf[8]);
+diff --git a/drivers/target/target_core_spc.c b/drivers/target/target_core_spc.c
+index 7cca3b1..38010e3 100644
+--- a/drivers/target/target_core_spc.c
++++ b/drivers/target/target_core_spc.c
+@@ -745,6 +745,10 @@ spc_emulate_inquiry(struct se_cmd *cmd)
+ 	int p;
+ 	int len = 0;
+ 
++	/* A data-out buffer may contain pages taken without write access. */
++	if (cmd->data_direction == DMA_TO_DEVICE)
++		return TCM_INVALID_FIELD_IN_COMMAND_IU;
++
+ 	buf = kzalloc(SE_INQUIRY_BUF, GFP_KERNEL);
+ 	if (!buf) {
+ 		pr_err("Unable to allocate response buffer for INQUIRY\n");
+@@ -1036,6 +1040,10 @@ static sense_reason_t spc_emulate_modesense(struct se_cmd *cmd)
+ 	int ret;
+ 	int i;
+ 
++	/* A data-out buffer may contain pages taken without write access. */
++	if (cmd->data_direction == DMA_TO_DEVICE)
++		return TCM_INVALID_FIELD_IN_COMMAND_IU;
++
+ 	memset(buf, 0, SE_MODE_PAGE_BUF);
+ 
+ 	/*
+@@ -1214,6 +1222,10 @@ static sense_reason_t spc_emulate_request_sense(struct se_cmd *cmd)
+ 	unsigned char buf[SE_SENSE_BUF];
+ 	bool desc_format = target_sense_desc_format(cmd->se_dev);
+ 
++	/* A data-out buffer may contain pages taken without write access. */
++	if (cmd->data_direction == DMA_TO_DEVICE)
++		return TCM_INVALID_FIELD_IN_COMMAND_IU;
++
+ 	memset(buf, 0, SE_SENSE_BUF);
+ 
+ 	if (cdb[1] & 0x01) {
+@@ -1249,6 +1261,10 @@ sense_reason_t spc_emulate_report_luns(struct se_cmd *cmd)
+ 	u32 lun_count = 0, offset = 8;
+ 	__be32 len;
+ 
++	/* A data-out buffer may contain pages taken without write access. */
++	if (cmd->data_direction == DMA_TO_DEVICE)
++		return TCM_INVALID_FIELD_IN_COMMAND_IU;
++
+ 	buf = transport_kmap_data_sg(cmd);
+ 	if (cmd->data_length && !buf)
+ 		return TCM_LOGICAL_UNIT_COMMUNICATION_FAILURE;
+diff --git a/drivers/target/target_core_xcopy.c b/drivers/target/target_core_xcopy.c
+index d2900d3..92ba0bb 100644
+--- a/drivers/target/target_core_xcopy.c
++++ b/drivers/target/target_core_xcopy.c
+@@ -1009,6 +1009,10 @@ sense_reason_t target_do_receive_copy_results(struct se_cmd *se_cmd)
+ 	int sa = (cdb[1] & 0x1f), list_id = cdb[2];
+ 	sense_reason_t rc = TCM_NO_SENSE;
+ 
++	/* A data-out buffer may contain pages taken without write access. */
++	if (se_cmd->data_direction == DMA_TO_DEVICE)
++		return TCM_INVALID_FIELD_IN_COMMAND_IU;
++
+ 	pr_debug("Entering target_do_receive_copy_results: SA: 0x%02x, List ID:"
+ 		" 0x%02x, AL: %u\n", sa, list_id, se_cmd->data_length);
+ 
