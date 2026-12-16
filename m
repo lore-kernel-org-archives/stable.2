@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.162.73.231
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434158;
-	b=b0B/8bpm1Fouy9IqFs6eNqUgMEak2UcW34533YTc2L89R11YqlPK8MsIYVGogyMH1wN2
-	 Ry7VfFUcezUq9Sw8Xuo1AO4FB3HPm5jk6QgL8SQYXc9a5IHtWAYEJEflHLBX/M51slqaT
-	 k6SISBit99SdAYdel4iIcX9+GjiKXrq3awHGlcM2aHqOnaDfuLJy6nH1NuLDpxNYBQKgC
-	 ryHBzNRFJryt6VLNlSBz8abIEnaT3LqtL+hfl+9Mg0dTUIFF5rEua9RS6uMFH2pOiaDDv
-	 DX/ZdUUZ3HU6/ceTAz5Yp/zmGG7kxix6rVC4xiZzSjW/7sTv58iWnnGG9pbcKvcpH+A==
+	t=1797434192;
+	b=OnLFrJlpUbTttMELoff3tfsgnDbnaBKbz7V+yQSt+oNreqxP9OEalsmjjKEhSh18dQnS
+	 tQt/dEckglk6W0QUXFpwOEa67fFqOc2a1eY7k/18bsK/ZO0xLIrHouCNnYrDxzaCf1TFh
+	 HReZ3C0pZSctuvy8FUhwnmcaur+7quz4R93jAJWiJRqiwF5M7of1/Qqb3lMFUZo89wo72
+	 ltFVw9Y2DFWLHazsTDXb/EtoSgDXWAFJzyo1X6cHCtGvFSVIl8vzzzWNmGWSCvF7Txy8u
+	 xXW2U2VBTluzoC6MyQFUf4B1l+fBJumy1yk5x1dtiCRw8ckMFFNpO8yhP/ih5RgiyiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434192;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=BhKkKWVExEVTNJemlh7Wt9SQGmL9r2GLCQAkRPMdt0s=;
-	b=OMiGyh+bG+PX6Yk62VuYaEYwC4bkN90Tgc8v+qmcmd0iAPV1lwQwvrXM+jnaYXSl6j4F
-	 ra6/SCda3rjzRqeYUS2MITG+nW1iNuwB3OsCFr16bXNMsSHjys9aZ3u7Bb+oUIQkk/9fu
-	 Uz+G9NoFFps5nqbFcrS/xhbg1dfcI4dt8zuyaaGBo7ubeerERHHjaIPSph8CKtiBp14Zp
-	 QQ6rSoPSptUT4clQnqEc4CaYs4RHY6f7pQnUTSkyj1sxjc0JGcQf+OUgbWMTGZtoe7ohF
-	 tvppW1UN9E3go+GmE3MsXYCTMnHyIHpTWchSlYWz80Fi5DOLiBC5J1wdFe+VjIbFyBA==
+	bh=UKp7w0dPUi+T03UmOUJb4sROnSrl83XUnUE6Kl4rZDY=;
+	b=M4pSLTBKdnUd8IuWnrUEBjJlUzM+4NVClfY9cV4hWq9hxdtlLTypVI86D47wHBgVTlqP
+	 jUQAZE2MIH3aahBXdURYDosR5ljF+v7qx3SmAThKLZnj9UZEe22CfWuNtQc+qF2/nKwk3
+	 AH9qh5DaLhhVrFr1HNmcOYLqADx/yAskTAGX9W/nMnLZekFSZlCobBXiGqwEMEEa0zVFi
+	 tOeCfD2tmCx9yt88i9kBrXLjL/gaub6F+babvWap36uWrAqmTYzoHW4LhMH7zMdePPj+n
+	 zUtMMb5/nx1ymjd22GeHkWUMLXUFuWc+VSTpz4CcXz7DShEEgfquX6jM05NwTFWomhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.de;
 	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b="YRP3Rw/U";
-	arc=none smtp.remote-ip=44.246.77.92
-Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
+	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=tm1jGSi9;
+	arc=none smtp.remote-ip=35.162.73.231
+Received: from pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.162.73.231])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B67A6606A327;
-	Wed, 16 Dec 2026 15:15:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B67A6606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F053606A31D;
+	Wed, 16 Dec 2026 15:16:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F053606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=YRP3Rw/U
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=tm1jGSi9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797434157; x=1828970157;
+  t=1797434192; x=1828970192;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=BhKkKWVExEVTNJemlh7Wt9SQGmL9r2GLCQAkRPMdt0s=;
-  b=YRP3Rw/Uo7ireIBIUEZ1o1ai4Yam5DGTvpYHWZGbdXS+LU09WrYexgWM
-   IH0+gBS00KihTxPfm6TjMOzm+nS5lWBYCxhqk55Vr0u0labfcIIdKtdFR
-   uQtEbPPSDDPO0OuMDToMcQ8IqxdZ9wj3VaQTcurC9wcJrbMh+bXMIMrrs
-   hDbNPDljuvCvlwprtOoJBGZ5hMm54xKflN+x6O/xYkeYdIi0KrK9MlvYf
-   +fHrCaABuSLdqpfnt+KKPmXqeZL0I5Sa4wBw0joOlVKt0IL78M1ch4YMG
-   3vKjfTZO1Loa6/mHj+P8oHMAzC2QNSKUoo11olaqHLGDOdcFpIxF6ntaR
-   g==;
-X-CSE-ConnectionGUID: DwI0EBxwQb6pH2ZlyjeW7A==
-X-CSE-MsgGUID: DQP8CuDTSeyFwBMr/6B1ZQ==
+  bh=UKp7w0dPUi+T03UmOUJb4sROnSrl83XUnUE6Kl4rZDY=;
+  b=tm1jGSi9EMnNWMcMtgJaQuMd3Hx91VkT9wnk9Ppmm2W26kmDpWhEvZDA
+   s0vs/s1P5d3rNLI2R0RkO46DKabp5LHjRmoXoBENf0QuKZ+Q5Q6Dra75K
+   m+v+O6dF2cuttjlsQtuxvHrvEMmSuBbCH5VpeyyTK3pqlq/wDuul9Gpy/
+   3RWYotZWo2nWYpWEmg+NPX3wUQ+WYiSJBoqYrLK1TTl3/FTSwBz4osXx1
+   qdpHRv5BOjuemOOmnWdlLKqE+7OT197HEKFhmDNrzFnuKj4VX1isuUFXe
+   DlIwIb+YuYj8zb1VDkr8NjcjlJ8ytiIwyaMs4R0Z8ns5DYYpfPykHV5vm
+   Q==;
+X-CSE-ConnectionGUID: 8Hg/XefJQwyrKiD5hNUSCQ==
+X-CSE-MsgGUID: kGh1AcN2Ttyb5FN3OTK0CA==
 X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="37121569"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 15:15:54 +0000
-Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:4192]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.249:2525] with esmtp (Farcaster)
- id 5cbf9e51-41fa-40ca-9982-8186cb6f2837; Wed, 16 Dec 2026 15:15:54 +0000 (UTC)
-X-Farcaster-Flow-ID: 5cbf9e51-41fa-40ca-9982-8186cb6f2837
+   d="scan'208";a="37000014"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-012.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 15:16:29 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:31571]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.70:2525] with esmtp (Farcaster)
+ id 4b026ab1-6c31-4107-80f7-6c6a81e89ba5; Wed, 16 Dec 2026 15:16:28 +0000 (UTC)
+X-Farcaster-Flow-ID: 4b026ab1-6c31-4107-80f7-6c6a81e89ba5
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA001.ant.amazon.com (10.250.64.217) with Microsoft SMTP Server
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 15:15:54 +0000
+ Wed, 16 Dec 2026 15:16:28 +0000
 Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
  by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 15:15:53 +0000
+ Wed, 16 Dec 2026 15:16:27 +0000
 From: Bjoern Doebel <doebel@amazon.de>
 To: <stable@vger.kernel.org>
 CC: "David Hildenbrand (Arm)" <david@kernel.org>, <netdev@vger.kernel.org>,
 	Willem de Bruijn <willemb@google.com>, <gregkh@linuxfoundation.org>, "Pedro
  Falcato" <pfalcato@suse.de>, Bjoern Doebel <doebel@amazon.de>
-Subject: [PATCH 6.18] net: skbuff: limit folio refcount when rearranging skb frags
-Date: Wed, 16 Dec 2026 15:15:38 +0000
-Message-ID: <20261216151539.809418-1-doebel@amazon.de>
+Subject: [PATCH 7.3] net: skbuff: limit folio refcount when rearranging skb frags
+Date: Wed, 16 Dec 2026 15:16:16 +0000
+Message-ID: <20261216151620.811621-1-doebel@amazon.de>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <2026120737-dentist-unplanned-d72c@gregkh>
-References: <2026120737-dentist-unplanned-d72c@gregkh>
+In-Reply-To: <2026120736-unlinked-sulfur-7276@gregkh>
+References: <2026120736-unlinked-sulfur-7276@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,7 +87,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+X-ClientProxiedBy: EX19D031UWA004.ant.amazon.com (10.13.139.19) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
 From: "David Hildenbrand (Arm)" <david@kernel.org>
@@ -124,7 +124,7 @@ Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Link: https://patch.msgid.link/20261126-skb_refcount_overflow-v2-2-a6f600a5634a@kernel.org
 Reviewed-by: Willem de Bruijn <willemb@google.com>
 Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ Backport to 6.18: adjusted to this older code base. In skb_shift(), the
+[ Backport to 7.3: adjusted to this older code base. In skb_shift(), the
   reference is taken before the frag is copied to the target (upstream
   takes it after), so the check sits before the copy. In skb_try_coalesce(),
   frags backed by page_pool are still reference-counted through a separate
@@ -138,10 +138,10 @@ Signed-off-by: Bjoern Doebel <doebel@amazon.de>
  2 files changed, 35 insertions(+), 15 deletions(-)
 
 diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-index 6b9b11f8d067a..e6284c7727346 100644
+index 8c5d9cb0b1827..8aea541338452 100644
 --- a/net/core/skbuff.c
 +++ b/net/core/skbuff.c
-@@ -4259,7 +4259,8 @@ static int skb_prepare_for_shift(struct sk_buff *skb)
+@@ -4321,7 +4321,8 @@ static int skb_prepare_for_shift(struct sk_buff *skb)
   * the length of the skb, from skb to tgt. Returns number bytes shifted.
   * It's up to caller to free skb if everything was shifted.
   *
@@ -151,7 +151,7 @@ index 6b9b11f8d067a..e6284c7727346 100644
   *
   * Skb cannot include anything else but paged data while tgt is allowed
   * to have non-paged data as well.
-@@ -4338,7 +4339,9 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
+@@ -4400,7 +4401,9 @@ int skb_shift(struct sk_buff *tgt, struct sk_buff *skb, int shiftlen)
  			to++;
  
  		} else {
@@ -162,7 +162,7 @@ index 6b9b11f8d067a..e6284c7727346 100644
  			skb_frag_page_copy(fragto, fragfrom);
  			skb_frag_off_copy(fragto, fragfrom);
  			skb_frag_size_set(fragto, todo);
-@@ -5042,7 +5045,10 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
+@@ -5105,7 +5108,10 @@ struct sk_buff *skb_segment(struct sk_buff *head_skb,
  			}
  
  			*nskb_frag = (i < 0) ? skb_head_frag_to_page_desc(frag_skb) : *frag;
@@ -174,7 +174,7 @@ index 6b9b11f8d067a..e6284c7727346 100644
  			size = skb_frag_size(nskb_frag);
  
  			if (pos < offset) {
-@@ -6178,6 +6184,7 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
+@@ -6244,6 +6250,7 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
  {
  	struct skb_shared_info *to_shinfo, *from_shinfo;
  	int i, delta, len = from->len;
@@ -182,7 +182,7 @@ index 6b9b11f8d067a..e6284c7727346 100644
  
  	*fragstolen = false;
  
-@@ -6239,6 +6246,25 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
+@@ -6305,6 +6312,25 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
  
  	WARN_ON_ONCE(delta < len);
  
@@ -208,7 +208,7 @@ index 6b9b11f8d067a..e6284c7727346 100644
  	memcpy(to_shinfo->frags + to_shinfo->nr_frags,
  	       from_shinfo->frags,
  	       from_shinfo->nr_frags * sizeof(skb_frag_t));
-@@ -6246,17 +6272,9 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
+@@ -6312,17 +6338,9 @@ bool skb_try_coalesce(struct sk_buff *to, struct sk_buff *from,
  	if (from_shinfo->nr_frags)
  		to_shinfo->flags |= from_shinfo->flags & SKBFL_SHARED_FRAG;
  
@@ -228,10 +228,10 @@ index 6b9b11f8d067a..e6284c7727346 100644
  	to->len += len;
  	to->data_len += len;
 diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index b39ab081e3a66..c0feef6bac295 100644
+index 9f47b6644ed4d..9464ee2b06eda 100644
 --- a/net/ipv4/tcp_output.c
 +++ b/net/ipv4/tcp_output.c
-@@ -2565,10 +2565,12 @@ static int tcp_clone_payload(struct sock *sk, struct sk_buff *to,
+@@ -2646,10 +2646,12 @@ static int tcp_clone_payload(struct sock *sk, struct sk_buff *to,
  	}
  commit:
  	WARN_ON_ONCE(len != probe_size);
