@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419898;
-	b=M8XFjS8/Xb/dFzSCSXBkr3a0i/EKqymxPIEB28XWe8QE0t6vIcU7gIcXnc2NZOXp0teZ
-	 VPF/OMPHJ8Ik3TvkIl2FqxmUGhPDmlXsYYIkpKwCMIFKu0/aURaBx2f2feUAl1NcJBgBd
-	 wJ/q4TPBrMHdTeUzUeQwfRPV+fz7BsPIURWbgm1UnCzLWvD/RYs4w+L/uXJgw79X6VbX3
-	 aKdY3jqbtnaGqIDBmrBURhdesmKHC/hV3AnyKok4RkV+pGaIfHEJNPLfPlhW9JjD/oQ7K
-	 WfnXqytoL1klfCp+KoEKy5ekycaG5tjuSV/jVbj8O1eFn4AjYWBuq1TNnQrw50dqZ5Q==
+	t=1797419902;
+	b=cfeRbq2s/2dDjicRbf+/t/6VU3wXzpSaoHH0g+lWZ9N3zSLndW20QZWFpEIl4G3pqAa5
+	 27w91J7ptYhIHkxh7UsU7bxrwES5ly6qGCJeSCIAXkKgkOTRXzVrEOyYk6xpG4U+NOmXC
+	 x8qS2dHRzjoA7pk5MUHnM1aa0Sx8adJQJBKDUmTX7NRoDsq8I5fPQ1dYeLkGVYCAwluuF
+	 lH2jHx3yEsB2b5VkNaHToMYbxM/Hm1EWbfidVx1n4Piel7h57m2N93/Z6+sTmFZD3fcTt
+	 mV1wa8IHS07DHw77q37uO6Ze73D5fEqiB7eFiof7mlapMVMFnMMjTU6xqVwRnGKGmJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419902;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=osTGpy1dRk3Lsdkaw6MF15H10VQYPiIGsfs3hbfpXu0=;
-	b=s64o4YOKq0GTqpl6wroK2Ahzyz9aMVcyNZOgoL/w0/OPHND3wqBSTQvKNR8jGJtNz6D3
-	 fCGwH21fQfi3QuIeGc/+FxN0RxpPSAvz8w5SRjKhJDokQEWUBVNybunwZsly6uXdp6uyr
-	 VoGkGe5PEegBgFuWraj1twBMUsVoylvrS9W069tsCTGnjZdqzFo/YxKbrxDu/WJvQQ3H1
-	 Qv6ArZmx/LX2/WXpKmashae5cVPW9M+WeYqLF0e1Wa9Nqq7+lyTK3kXv/fgErVQ+hWEzV
-	 danXtXMuQfEMepsgAwAcZwEVeroialf6rB650XsurmDDVXOB/SJjQrw/oukJnc5zyQg==
+	bh=GEckeMbaEW/lFgeaOBbI/C/YHQL/wkoqCQkJvuwPvLw=;
+	b=4j+UCw/MgM6m0S/6ZxgpXIg8f7D+mQqUCBki+DxDILX51a0UodDvnGB6RjFnLZ3bxuFB
+	 xLNhMpB5WcwiM8R0aCO3UKwQwzwGHKC0QZAIcN+LloLCRbn+IgdA428tDgxzpqslSF0Qn
+	 q98j/ZP15amURt9kSb0Gn9DMsOwn509hDx4+jyjh8YbN+SApzmL0HvQWKZieI4QAdvUtB
+	 lF/4zwtj55uxpAzEWU7sl84g8XsJsUz7z4ywjlHM8t+JaXiRrMV4IJi2N9jhnFqCR8gWZ
+	 RSK7Q19JmBRt/SE0QAjQUyK6SXdA1+ttrMMX0R0+NOw/VRPs7Qb1SEOWsOdgYKs/AAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EUUvb3sE;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="1zJY/hSP";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8932B606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:18:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B3F6606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:18:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EUUvb3sE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2B2C1F00936;
-	Wed, 16 Dec 2026 11:18:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1zJY/hSP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17A9E1F00936;
+	Wed, 16 Dec 2026 11:18:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797419898;
-	bh=osTGpy1dRk3Lsdkaw6MF15H10VQYPiIGsfs3hbfpXu0=;
+	s=korg; t=1797419901;
+	bh=GEckeMbaEW/lFgeaOBbI/C/YHQL/wkoqCQkJvuwPvLw=;
 	h=Subject:To:Cc:From:Date;
-	b=EUUvb3sE5feVw7HkyTQEyDsiA7WZWGdqGpknVqAUO5mczlnvNiCOByG+wDAedDzsT
-	 gVqBJ/FFspxqV0N977y98yj/6w6LrmYGBqxYKJdyAjrLaQRAu0jh4YQTKKr3nQmh0J
-	 tgNUXVB6Dbmm3Fg0MgCFPtINbitLi5Z0CUVApK+w=
-Subject: FAILED: patch "[PATCH] mmc: mmci: stm32: reset and restore SDMMC state on system" failed to apply to 6.6-stable tree
+	b=1zJY/hSPJfcpUoACKvFiP4T4YLwAWXVhY4ptFzZomp8DKDEt8RCMO9ltc3y2KXz1E
+	 ApyK0x3+hDFNTnVTLwIhqQN/gFe3HEGNztNS7adZJKqzQk0DT+PM9nXahCG5xmqHGA
+	 6cHGlfV8W8e5tVlY4UEVoEU/ZUpBNAJzey33Mz24=
+Subject: FAILED: patch "[PATCH] mmc: mmci: stm32: reset and restore SDMMC state on system" failed to apply to 6.1-stable tree
 To: christophe.kerello@foss.st.com,marex@nabladev.com,ulfh@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:38:23 +0100
-Message-ID: <2026121623-cricket-wifi-9655@gregkh>
+Date: Wed, 16 Dec 2026 10:38:24 +0100
+Message-ID: <2026121624-browbeat-reemerge-9036@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x f552cd223c3f097cd88e25c0c4339d821f8f62be
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121623-cricket-wifi-9655@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121624-browbeat-reemerge-9036@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
