@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436111;
-	b=K6GzvZbLEmmMS/B5YxIv9fXE1Dfwb+OMmbbudVc5ZRZ1CY5t/jKwLGGmgpdd0AcJv4oI
-	 ClIPYAzn+PdPzwot27Rf6j8WibedgifXauuFBtPitOj1J6LvAwGGwFI5iMyuvYHatxdRH
-	 5qGVxM7EYXffO9TpRQpUc3SeZh7ppjyVJDuz85aYWYZafOV3MDYfS7ZA4xuEKmt6ITfRd
-	 VyCllV0bStM9LkoFXH42sDEaoJbtCZ7M0RN0vB1QJQvEYXBzE7nd7P/j+StaQzn2FqucG
-	 h01uCRH7oi+EFDVdJpSPPVWgXAFpRtcWcRW5hHiLZjHrXyQ6+N8gwOY8aqy1T69MUEQ==
+	t=1797436112;
+	b=jF1FV1TQUra1sdIvTnEHfMGhXfULRiWUcgRz6gYGgIlf9l2HICpwYBIDwuDFs7Pm5UaG
+	 Y3WUA34Gm7x99WPndDFDuADnuDP2hr7qAaw1n2wIvnfGB5sUIMQYjEM6JUncwO3pHjNFQ
+	 RvqGzCJxh+6JADLSIvHOaJYin+PsCbtUiWDj7bZ1RQoh4g6IuR4qo1dJ8yolPczVn49g/
+	 rSyUBu2jCDmF/lFLZ3XyX91akN94WWGP+/wYcRXyipzsgjypO3lwUMrU+O1jX6iu/8TsE
+	 kBZ40GIUgwQDwMNugUWjZdtrJ19VIEkI2DdA7o3YrvsI8C1limf6evE/kY4TkG/lUeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436111;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436112;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5MRACsVdn2zzVPntTmenHPEA1y1jf+KGTvQdiOkHRzg=;
-	b=pEtuUxvTOAbMlMChfSgjhOfxohUZ2UaZhinrL1b/+EWUXpUJ0cby2kvcMOwpCXNh0Caa
-	 Zx97eeMwHdDpqc4DzOl3uXo9wN2mMHCf59NeDrZ4u8H646+RR+atS9CMBWufCaFEpziXG
-	 umWItTDs3UA+Rex3MixfSufoIy8G+tAu3o9eCv3iOn5LCpdWogt1b6ksuaFBQGHyWUq2b
-	 ZXitdkdOhQn4FD1xdaDf7CtYOpO13k1azI0EmjfC56dFVBfGDfhiIsVAzXl5d8EXvbW2C
-	 Gvuy7S+aQyOMG7KY3GrgjOrWPVawY0nVpkg5wGO78YmKer15WKYNX4PrA7FArUjuIBw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=EL8t/oMewWXfnu+qQanHwJXkbPfB0X3JM2ymEmbKSao=;
+	b=J5YZawin4iuehsfDKAcO9y/uo3GCVwGN5UbLt8lJMZTdcuxoXopF8Ift94WpSKsml/LG
+	 feuAmAxYZsEZ2zySnmSokUmtKHzaGGXTBVeoAWwqQ3a0rlt15Td30FjcBdCaQuTGi/8OT
+	 EmirtphPiAF+jmT32SHMUmNFe7ah2y4cI1VH9OTtXv3lUHxa4nUzHeT7/PbI0dRU2gc/y
+	 Q1mpRDRCN0f7/qvVFNeYaW8TuWVVDUlyk1sYIM2b7T0EU4U5gsAIQ2yVrzOWykV3b61Sh
+	 +J4fDPtwkfiQcCvRaLdat6tiIAhB7XGE7RHlwacchbZhBLkPSP4qfkX9t0GwxLP+8bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mCVEkwAM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjxPo+pf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A327F606A326;
-	Wed, 16 Dec 2026 15:48:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D1CD606A322
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:48:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=mCVEkwAM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0089C1F00936;
-	Wed, 16 Dec 2026 15:48:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436111;
-	bh=5MRACsVdn2zzVPntTmenHPEA1y1jf+KGTvQdiOkHRzg=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kjxPo+pf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 540251F01565;
+	Wed, 16 Dec 2026 15:48:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797436111;
+	bh=EL8t/oMewWXfnu+qQanHwJXkbPfB0X3JM2ymEmbKSao=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mCVEkwAMXN46ZaDFly4llvbc1XGfhZ33Y3wCqRNt5j53mSV+NMWA9XiyciRoxAdEs
-	 dTiCI6ZVsEnYa+hhTcwR5drt0gqyzfuPTMwA5pucreuf+x4/DlfXV8rEquPT0lOJmR
-	 Y5GtPnKNq94YVdcU9IleX5blg1iQ6Vr9+hsCMmSQ=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=kjxPo+pfJNSB9dSj1JpMNe8g+2zSaaE9lxuWE+k2daS0O7wTTdlSmp0tXYAU1VqqQ
+	 TWf6z0/Hd5ZZzNoH0f7UHxolr+fnC77WFMfRc/auTZ677dyhdQYvKABYKXUrSLcEzk
+	 gseok3Bwp1bAM8oF3gn6/Or8NqSADWhttgYTtPFA21NuDvE84qCBcNWC0LuNblxOgt
+	 YT/D5TXBPFm38nEkGuMPww+1bN9T+IQZkHTT1EERKEi7rlQqbt5+0d9zWigImCpV6g
+	 0FXKl0rLNFy3pCegt1M8nlIvnnWC/NPyY0Q/MIyIYGIbEyYiD47IaFI9oG68Se11Vx
+	 9IvWXhS6Fu/sQ==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Ankit Gupta <ankit6791@gmail.com>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 7.3 0938/1124] nvme: limit Write Zeroes to 65536 logical blocks
-Date: Wed, 16 Dec 2026 15:51:19 +0100
-Message-ID: <20261216145406.297306872@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Cc: Chris Bannister <kernel@cbannister.uk>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y 4/5] rtnetlink: look the device up under RTNL in full rtnl_getlink() requests
+Date: Wed, 16 Dec 2026 10:48:26 -0500
+Message-ID: <20261216124620.2912924-4-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216124620.2912924-1-sashal@kernel.org>
+References: <2026121515-setback-expletive-9bfe@gregkh>
+ <20261216124620.2912924-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,68 +62,189 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+From: Chris Bannister <kernel@cbannister.uk>
 
-------------------
+[ Upstream commit 6bdcf4b4e99daa87108245eaf5b37b80497ac037 ]
 
-From: Ankit Gupta <ankit6791@gmail.com>
+Until commit e896e5c0734b ("rtnetlink: do not acquire RTNL in
+rtnl_getlink() with RTEXT_FILTER_NAME_ONLY"), rtnetlink_rcv_msg()
+held RTNL around the whole of rtnl_getlink(), so the device lookup
+in the target netns and rtnl_fill_ifinfo() shared one RTNL critical
+section. Unregistering a device, renaming it and moving it to another
+netns all require RTNL, so a successful reply always described the
+device that the requested ifindex or name resolved to in the target
+netns at the time the reply was built.
 
-commit 49a768272ae1445714efc6ab2b23f9de1398d61e upstream.
+That commit made the handler run without RTNL and moved the
+lookup, for every request, into an RCU section that ends before
+rtnl_lock(). A request without RTEXT_FILTER_NAME_ONLY now sleeps on
+RTNL holding only a reference to the device. That commit checked
+nothing once it owned the lock. Commit f3c496105472 ("rtnetlink:
+use dev_isalive() in rtnl_getlink()") then added dev_isalive()
+there, since renamed netif_is_alive(), which tests reg_state alone.
+__dev_change_net_namespace() leaves reg_state at NETREG_REGISTERED,
+so when the device was moved to another netns in the meantime, the
+reply is built for a device that is no longer in the target netns. It
+carries the ifindex and name the device has in its new netns, along
+with its addresses, statistics and remaining attributes, and the link
+netnsids are computed against the requester's netns. In the same way,
+a request by name can be answered with a device that was renamed while
+the request waited and no longer has that name. The rename case was
+found by reading the code and has not been reproduced.
 
-With nvme-tcp connected to nvmet-tcp at default settings, the target
-reports MDTS 0 and WZSL 0. A 33 MiB Write Zeroes request on a
-512-byte-LBA namespace then completes successfully after zeroing only
-the first 1 MiB.
+Do the lookup under RTNL again whenever the reply is built under RTNL,
+which restores the previous guarantee for every reply built under RTNL
+without enumerating what may have changed across the lock. The RCU
+lookup and the device reference remain for RTEXT_FILTER_NAME_ONLY
+requests, which are the ones that avoid RTNL, and the reference is
+dropped as soon as the reply is filled.
 
-The native Write Zeroes command encodes the number of logical blocks
-in a zero-based 16-bit field. The namespace queue can advertise a
-larger limit, either through the MDTS fallback or through WZSL. In
-that case the host truncates the count when building the command and
-reports success after zeroing only part of the requested range.
+This makes the netif_is_alive() check unnecessary: a device found in
+the netns tables under RTNL is registered, since
+unregister_netdevice_many_notify() unlists a device before it marks
+it NETREG_UNREGISTERING, without releasing RTNL in between.
 
-Cap the native Write Zeroes limit at the number of logical blocks the
-command can encode. Convert that limit to sectors for each namespace
-and retain any smaller controller limit. The DSM deallocation quirk
-continues to use its own limit.
+A RTEXT_FILTER_NAME_ONLY reply that is built without RTNL still comes
+from a device that can be moved or renamed after the lookup, and this
+patch does not change that. It does change a name-only request that
+falls back to RTNL after -EMSGSIZE: the retry looks the device up again
+like any other locked request, so it describes the device that the
+ifindex or name resolves to at that point, or returns -ENODEV.
 
-Fixes: b94e8cd2e6a9 ("nvme: fix Write Zeroes limitations")
+The netns case was discovered by an AI code review agent reading the
+series that contains e896e5c0734b, and was then reproduced on
+unmodified kernel.org builds in a VM, with no kernel change and no
+error injection. The reproducer sends RTM_GETLINK by name in one
+netns while a dummy device moves between that netns and another, and
+counts successful replies that carry the ifindex the device has in the
+other netns. It counted 6 such replies in 5,000 iterations on
+the regressing commit and none in 5,000 on its parent. The
+reproducer is at [1].
+
+Testing: on v7.4-rc4 the reproducer counted 47 such replies in 20,000
+iterations, and none in 20,000 with this series applied, with the same
+config, host and binary. A build of the series with lockdep,
+PROVE_RCU, KASAN and DEBUG_ATOMIC_SLEEP ran the same reproducers with
+no lockdep, KASAN, RCU or might-sleep report and stayed untainted. The
+selftest added in 3/3 failed in each of 20 runs on the regressing
+commit and on v7.4-rc4, and passed in each of 20 runs with this series
+applied. No other kernel selftests were run.
+
+AI assistance: the investigation, the reproducers, the fix, the
+selftest and these commit messages were produced by AI tools directed
+by the submitter: Claude Opus 5.5, Claude Fable 5.2 and Claude Sonnet
+5.5 (Anthropic), and OpenAI gpt-6.2-sol and gpt-6.2-astra via Codex.
+Claude Fable 5.2 found this bug in its review of the series and
+designed the fix, and gpt-6.2-astra reviewed it.
+
+I read rtnl_getlink() and __dev_change_net_namespace(), reproduced the
+regression on a bare-metal machine with a separate C reproducer, and
+reviewed this patch.
+
+Link: https://github.com/zariel/linux-rtnetlink-getlink-regressions/tree/main/nlrace/go-netns [1]
+Fixes: e896e5c0734b ("rtnetlink: do not acquire RTNL in rtnl_getlink() with RTEXT_FILTER_NAME_ONLY")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ankit Gupta <ankit6791@gmail.com>
-Reviewed-by: Chaitanya Kulkarni <kch@nvidia.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Closes: https://lore.kernel.org/all/20261129215752.251291-1-kernel@cbannister.uk/
+Signed-off-by: Chris Bannister <kernel@cbannister.uk>
+Link: https://patch.msgid.link/20261129223628.2167924-2-kernel@cbannister.uk
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Stable-dep-of: 7228acd58801 ("rtnetlink: queue the rtnl_getlink() reply before releasing RTNL")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/core.c |   13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ net/core/rtnetlink.c | 41 +++++++++++++++++++++++++----------------
+ 1 file changed, 25 insertions(+), 16 deletions(-)
 
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -2093,6 +2093,16 @@ static void nvme_set_ctrl_limits(struct
- 		lim->dma_alignment = 3;
- }
+diff --git a/net/core/rtnetlink.c b/net/core/rtnetlink.c
+index cbdfe553005ec..9ce9f5c71a154 100644
+--- a/net/core/rtnetlink.c
++++ b/net/core/rtnetlink.c
+@@ -4288,9 +4288,9 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 	struct net *net = sock_net(skb->sk);
+ 	struct nlattr *tb[IFLA_MAX + 1];
+ 	netdevice_tracker dev_tracker;
+-	struct net_device *dev = NULL;
+ 	struct net *tgt_net = net;
+ 	u32 ext_filter_mask = 0;
++	struct net_device *dev;
+ 	struct ifinfomsg *ifm;
+ 	struct sk_buff *nskb;
+ 	int netnsid = -1;
+@@ -4316,29 +4316,25 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		ext_filter_mask = nla_get_u32(tb[IFLA_EXT_MASK]);
  
-+static sector_t nvme_max_write_zeroes_sectors(struct nvme_ns *ns)
-+{
-+	const size_t nlb_bytes =
-+		sizeof_field(struct nvme_write_zeroes_cmd, length);
-+	const u64 max_lbas = BIT_ULL(BYTES_TO_BITS(nlb_bytes));
-+
-+	return min_t(sector_t, ns->ctrl->max_zeroes_sectors,
-+		     nvme_lba_to_sect(ns->head, max_lbas));
-+}
-+
- static bool nvme_update_disk_info(struct nvme_ns *ns, struct nvme_id_ns *id,
- 		struct nvme_id_ns_nvm *nvm, struct queue_limits *lim)
- {
-@@ -2143,7 +2153,8 @@ static bool nvme_update_disk_info(struct
- 	    (ctrl->oncs & NVME_CTRL_ONCS_DSM))
- 		lim->max_write_zeroes_sectors = UINT_MAX;
- 	else
--		lim->max_write_zeroes_sectors = ctrl->max_zeroes_sectors;
-+		lim->max_write_zeroes_sectors =
-+			nvme_max_write_zeroes_sectors(ns);
+ 	ifm = nlmsg_data(nlh);
+-	rcu_read_lock();
+-	if (ifm->ifi_index > 0) {
+-		dev = dev_get_by_index_rcu(tgt_net, ifm->ifi_index);
+-	} else if (tb[IFLA_IFNAME] || tb[IFLA_ALT_IFNAME]) {
+-		dev = rtnl_dev_get_rcu(tgt_net, tb);
+-	} else {
+-		rcu_read_unlock();
++	if (ifm->ifi_index <= 0 && !tb[IFLA_IFNAME] && !tb[IFLA_ALT_IFNAME]) {
+ 		err = -EINVAL;
+ 		goto out;
+ 	}
+-	netdev_hold(dev, &dev_tracker, GFP_ATOMIC);
+-	rcu_read_unlock();
+-
+-	err = -ENODEV;
+-	if (dev == NULL)
+-		goto out;
  
- 	if (ctrl->dmrsl && ctrl->dmrsl <= nvme_sect_to_lba(ns->head, UINT_MAX))
- 		lim->max_hw_discard_sectors =
-
+ 	need_rtnl = !(ext_filter_mask & RTEXT_FILTER_NAME_ONLY);
+ 
+ retry:
+ 	if (need_rtnl) {
++		/* Look the device up under the lock the reply is built under:
++		 * RTNL keeps it registered in tgt_net, with the requested
++		 * ifindex or name, until the reply is complete.
++		 */
+ 		rtnl_lock();
+-		if (!netif_is_alive(dev)) {
++		if (ifm->ifi_index > 0)
++			dev = __dev_get_by_index(tgt_net, ifm->ifi_index);
++		else
++			dev = rtnl_dev_get(tgt_net, tb);
++		if (!dev) {
+ 			err = -ENODEV;
+ 			nskb = NULL;
+ 			goto unlock;
+@@ -4350,6 +4346,18 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		 * already report carrier on, even if it doesn't work yet.
+ 		 */
+ 		linkwatch_sync_dev(dev);
++	} else {
++		rcu_read_lock();
++		if (ifm->ifi_index > 0)
++			dev = dev_get_by_index_rcu(tgt_net, ifm->ifi_index);
++		else
++			dev = rtnl_dev_get_rcu(tgt_net, tb);
++		netdev_hold(dev, &dev_tracker, GFP_ATOMIC);
++		rcu_read_unlock();
++		if (!dev) {
++			err = -ENODEV;
++			goto out;
++		}
+ 	}
+ 
+ 	err = -ENOBUFS;
+@@ -4359,6 +4367,8 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 				       RTM_NEWLINK, NETLINK_CB(skb).portid,
+ 				       nlh->nlmsg_seq, 0, 0, ext_filter_mask,
+ 				       0, NULL, 0, netnsid, GFP_KERNEL);
++	if (!need_rtnl)
++		netdev_put(dev, &dev_tracker);
+ 
+ unlock:
+ 	if (need_rtnl)
+@@ -4379,7 +4389,6 @@ static int rtnl_getlink(struct sk_buff *skb, struct nlmsghdr *nlh,
+ 		err = rtnl_unicast(nskb, net, NETLINK_CB(skb).portid);
+ 	}
+ out:
+-	netdev_put(dev, &dev_tracker);
+ 	if (netnsid >= 0)
+ 		put_net(tgt_net);
+ 
+-- 
+2.53.0
 
