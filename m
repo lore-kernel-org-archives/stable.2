@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381325;
-	b=0rGcdYk2do7SR+A7wDw5HCgnGMo5cRnTN9X5JuDqyFJwfxLYwqHR9wTpVzVuJ5jl608a
-	 MpyowXwUhmkq0aMNvcsi83cGs6SKJP9KASYHabecpx4n8PW/m0Wvs7wFSqGoas2pXuZf3
-	 0rlwF2H/eiRCQRKG2dr4ybxiliR+6sMb3eFxI5yoFb5KOuOM9XpPiMSy9vRpWgiddJlmc
-	 jQpPTl6UK9QuGMam6TdX8+bclNmG7sy3rL8bCp1HIXpZm/EEYXtKxQlfaZbQq+irw3cdg
-	 grIrXRZCzx5LO5+iYmrtZNNVepz8U7UI2OV3XvkVTj7fUHFW/sh07bwSK4Srt7eYqgQ==
+	t=1797381351;
+	b=PdMcon23hZ1unLHySahzsx49ftVtBKbnew0rcZT1oiF/RHhxLnvcmVXTw/WFf4K88zAX
+	 PBCT3F6UnPEybTZfju6SUuS8RGiK7GI82ixVYf3H7gBAmMLLof6AMcktMoK3BSkND6paV
+	 LpgAGDL8bAS0OLS3gzPB1t6/aBZ6KC9OEynHW5zmfgUnz+atLDwH/Jj/QqPkazN2WU2R9
+	 YvYHXlq6j07TarwnCADxiNI/gMUvMZmY1EwyUa2nWwWESWIIjOFH/PjkD1oMw9Fsx7RM8
+	 3DIiFmWDjdGBv30goSfaHyWTF5kjUe2igpiC+pljasfv6ThU3HDmzMS+ZA9JX4TyJsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381325;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=R4Q572PHg17eXQiuNLaX0SflFmEHjQukIqxJ5yGWmN4=;
-	b=cAWVlVhhR+HcAGxCX/KyHWJKKQ7JtbsMJfMlvIERDLOcrKPfxYhX+aV+D5w4DprvAjxy
-	 w9MQ7as3r/3BcFhz4s0fMHVZsU0FjNyMp9wpKzrpTEv51xPWMUgE30hgfBlw/R0k/zUVl
-	 5tIpIZ8chs9AzNJlAF0ES2/gJpImTf2plvjylviCTmnJD/JLHKdW7luizEfYGEZKRtYL4
-	 gQvDjBhPnm+UZudneHU08MGaOzaZfFSgQvDuMolIqwSuA2xU9jAixYxm7o8OdWcda82Cb
-	 5KH1c/IDlnupbr+w9gvlhXk98HWAeS1IhGw5B2bhHxntm5ip/u2lDiwzi8QO7H3lYjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381351;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=uDNg1xphT6AbtyFmcwEjKXDfC631/yLkXo6gVMh6cRc=;
+	b=fZcsrO61dhR7RyDqGK+Rdw5vXdvMdevKDqhGVIVIXITPs2gTcnpEg9SgHDUu/ZgsH0p+
+	 qvd/FJ2U57IEvaXX+qEuTP28FETYtPEF0cAYZhNpr3ANY7T0Me9coZ3FZazElPaXjm/jd
+	 K6QDrEA7gcmKji3bC7cPuAvkBjtCLKRLQdZic2/IFR6OXN+fgG1RQzwYZuUT9zumD2FzX
+	 yxw1HI1naaZ01KTaG+ML4lvj7lp0FothI7/fr/fedTI+lQ/jJz3ePT+eGKIn0pGjV/PmE
+	 oe2gRwvLZhzykUUiaoS4sBEvuwuRSRqND6IB4j/GeahMCfHWTjEjAxw0sBHB/QALuUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ipE6wYPU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAPOApR9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5414B606A322;
-	Wed, 16 Dec 2026 00:35:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C37606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:35:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ipE6wYPU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0641F01566;
-	Wed, 16 Dec 2026 00:35:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381325;
-	bh=R4Q572PHg17eXQiuNLaX0SflFmEHjQukIqxJ5yGWmN4=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=ipE6wYPU9ehyHp9a1gtZ+7MXh1xab3ePLhH0ckYZ8B16sBc0zGzrvpxfNwyBy5SZR
-	 Y70ZF9SiNtomHTmNfXDjUIEGykYb/YrbPreeE+hqYHCXV8vHtNEsCqkpdEdwFlM+QU
-	 JCvpNaQrcnf/V+jZpGIxNia9UpwiFpSNeXkPyXfk=
-Date: Tue, 15 Dec 2026 16:35:24 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,yu-cheng.yu@intel.com,
-	ying.huang@linux.alibaba.com,willy@infradead.org,vbabka@kernel.org,
-	usama.arif@linux.dev,tj@kernel.org,surenb@google.com,stable@vger.kernel.org,
-	shakeel.butt@linux.dev,rppt@kernel.org,rientjes@google.com,
-	rick.p.edgecombe@intel.com,pfalcato@suse.de,peng.fan@nxp.com,
-	nphamcs@gmail.com,mhocko@suse.com,matthew.brost@intel.com,mason@kernel.org,
-	liam@infradead.org,kasong@tencent.com,kas@kernel.org,joshua.hahnjy@gmail.com,
-	jglisse@redhat.com,jbacik@fb.com,jannh@google.com,jack@suse.cz,
-	hannes@cmpxchg.org,gourry@gourry.net,dennis@kernel.org,david@kernel.org,
-	dave.hansen@linux.intel.com,cl@gentwo.org,chris@chrisdown.name,
-	byungchul@sk.com,broonie@kernel.org,bp@alien8.de,balbirs@nvidia.com,
-	apopple@nvidia.com,ljs@kernel.org,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261113-mason-migrate-et-al-fixes-v2-12-50a2ed382b61@kernel.org>
-References: <20261113-mason-migrate-et-al-fixes-v2-12-50a2ed382b61@kernel.org>
-Subject: [merged mm-stable] percpu-search-the-whole-reserved-chunk.patch removed from -mm tree
-Message-Id: <20261216003525.0B0641F01566@smtp.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAPOApR9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A491B1F01562;
+	Wed, 16 Dec 2026 00:35:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797381351;
+	bh=uDNg1xphT6AbtyFmcwEjKXDfC631/yLkXo6gVMh6cRc=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=dAPOApR9c4vK7RykSKXu/Y2B/UOq2Sb8SOgby5bf3OR9ls4yv8xwbKVT8Z/xok8yb
+	 sFHOIXj3rUkI489+ghaN+R5ebK9ATbIyodiJflSQnKIAphAhJxY0ANdmYuLddesMw7
+	 WkWO3N2ZwHehkXMGrAqzz7wC7kcSbgdI7GxIL7cIw1ZE9oFK0JfHFrnNvQbhcPpRoh
+	 ZexWnexGGHMG6+JIPqRS8sNHmuGmkUtJv5EepEHI1FoDvIbIXb2Eo/7BkKLmj8JpQ0
+	 wIDq3JwgDBA5Xhwjzv4FHNB8Ygaay1mONQDrjkoaYsaArTAWqyXjd7H1KPyRmFHgNV
+	 +M2JcDR97K6Ag==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Priyanka Mani <priyankamani2100@gmail.com>,
+	stable <stable@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] usb: gadget: uvc: fix dwFrameInterval array leak on frame removal
+Date: Tue, 15 Dec 2026 19:35:49 -0500
+Message-ID: <20261216003514.1167395-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121532-defendant-palpitate-b9e4@gregkh>
+References: <2026121532-defendant-palpitate-b9e4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,113 +59,78 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+From: Priyanka Mani <priyankamani2100@gmail.com>
 
-The quilt patch titled
-     Subject: percpu: search the whole reserved chunk
-has been removed from the -mm tree.  Its filename was
-     percpu-search-the-whole-reserved-chunk.patch
+[ Upstream commit 8709574b038995b47a473dd4073ee62baf02f87c ]
 
-This patch was dropped because it was merged into the mm-stable branch
-of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+uvcg_frame_dw_frame_interval_store() allocates the frame interval array
+and stores it in uvcg_frame::dw_frame_interval. The array is only freed
+when it is replaced by a later write to the dwFrameInterval attribute.
 
-------------------------------------------------------
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Subject: percpu: search the whole reserved chunk
-Date: Fri, 13 Nov 2026 21:45:30 +0000
+Frame items use the generic uvcg_config_item_release(), which frees the
+frame itself but not the interval array, so the array is leaked every
+time a frame directory is removed after dwFrameInterval was written.
+This happens on every normal teardown of a configfs UVC gadget, and
+kmemleak reports it as:
 
-Loading a module with static percpu data can fail with -ENOMEM even
-though the reserved chunk has a free area that fits the data.
+  unreferenced object 0xffff8881027f5040 (size 8):
+    comm "uvc-frame-inter", pid 281, jiffies 4294827366
+    hex dump (first 8 bytes):
+      15 16 05 00 00 00 00 00                          ........
+    backtrace (crc 60980708):
+      __kmalloc_noprof+0x4ca/0x7a0
+      uvcg_frame_dw_frame_interval_store+0x299/0x440 [usb_f_uvc]
+      configfs_write_iter+0x2ac/0x490
+      vfs_write+0x60f/0x1100
+      ksys_write+0xf9/0x1d0
+      do_syscall_64+0xfa/0x5e0
 
-pcpu_find_block_fit() does not scan the allocation bitmap, rather it
-tests the request against hints, starting with the contig_hint of the
-chunk, which describes its largest free area. If that area is too small
-once aligned, the search gives up even if a smaller free area fits.
+Give frames their own release callback that frees the interval array
+together with the frame.
 
-Consider:
+The leak was found with kmemleak while exercising configfs gadget
+functions in a VM.
 
-    request:      256 bytes, aligned to 256 bytes
-    contig_hint:  260 bytes, starts 4 bytes after a 256-byte boundary,
-                  so 8 bytes remain after alignment
-    also free:    256 bytes, starts on a 256-byte boundary
+Fixes: 46919a23ee87 ("usb: gadget: uvc: configfs support in uvc function")
+Cc: stable <stable@kernel.org>
+Signed-off-by: Priyanka Mani <priyankamani2100@gmail.com>
+Link: https://patch.msgid.link/7f7db2bcb2c5d248cf72a270bd18afc71cf01559.1793687064.git.priyankamani2100@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: adapted non-const uvcg_frame_item_ops to a single uvcg_frame_type instead of two frame types ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/usb/gadget/function/uvc_configfs.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-Ordinarily this is fine as the allocator moves on to the next chunk or
-creates a new one, but the static percpu data of modules can only come
-from the reserved chunk.
-
-Fix this by searching the allocation bitmap of the reserved chunk
-directly rather than using hints.
-
-Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-12-50a2ed382b61@kernel.org
-Fixes: 13f966373f92 ("percpu: skip chunks if the alloc does not fit in the contig hint")
-Fixes: b4c2116cfae6 ("percpu: update pcpu_find_block_fit to use an iterator")
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Chris Mason <mason@kernel.org>
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Michal Hocko <mhocko@suse.com>
-Cc: David Rientjes <rientjes@google.com>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
-Cc: Jan Kara <jack@suse.cz>
-Cc: Nhat Pham <nphamcs@gmail.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Matthew Brost <matthew.brost@intel.com>
-Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: Byungchul Park <byungchul@sk.com>
-Cc: Ying Huang <ying.huang@linux.alibaba.com>
-Cc: Alistair Popple <apopple@nvidia.com>
-Cc: Usama Arif <usama.arif@linux.dev>
-Cc: Kairui Song <kasong@tencent.com>
-Cc: Balbir Singh <balbirs@nvidia.com>
-Cc: Jérôme Glisse <jglisse@redhat.com>
-Cc: Kiryl Shutsemau <kas@kernel.org>
-Cc: Yu, Yu-cheng <yu-cheng.yu@intel.com>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: Dennis Zhou <dennis@kernel.org>
-Cc: Tejun Heo <tj@kernel.org>
-Cc: Christoph Lameter <cl@gentwo.org>
-Cc: Peng Fan <peng.fan@nxp.com>
-Cc: Josef Bacik <jbacik@fb.com>
-Cc: Borislav Petkov <bp@alien8.de>
-Cc: Mark Brown <broonie@kernel.org>
-Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Cc: <stable@vger.kernel.org>
-
- mm/percpu.c |    7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
---- a/mm/percpu.c~percpu-search-the-whole-reserved-chunk
-+++ a/mm/percpu.c
-@@ -1775,8 +1775,11 @@ void __percpu *pcpu_alloc_noprof(size_t
- 	if (reserved && pcpu_reserved_chunk) {
- 		chunk = pcpu_reserved_chunk;
+diff --git a/drivers/usb/gadget/function/uvc_configfs.c b/drivers/usb/gadget/function/uvc_configfs.c
+index 015a7bbd9bbfe..da9dbcaab772f 100644
+--- a/drivers/usb/gadget/function/uvc_configfs.c
++++ b/drivers/usb/gadget/function/uvc_configfs.c
+@@ -1306,8 +1306,20 @@ static struct configfs_attribute *uvcg_frame_attrs[] = {
+ 	NULL,
+ };
  
--		off = pcpu_find_block_fit(chunk, bits, bit_align, is_atomic);
--		if (off < 0) {
-+		/* No other chunk to fall back on, so don't rely on hints. */
-+		off = bitmap_find_next_zero_area(chunk->alloc_map,
-+						 pcpu_chunk_map_bits(chunk), 0,
-+						 bits, bit_align - 1);
-+		if (off >= pcpu_chunk_map_bits(chunk)) {
- 			err = "alloc from reserved chunk failed";
- 			goto fail_unlock;
- 		}
-_
-
-Patches currently in -mm which might be from ljs@kernel.org are
-
-mm-mlock-cap-mlock_count-at-1-for-batched-mlocks.patch
-mm-madvise-dont-hold-zapped-pages-over-a-uffd-wait.patch
-mm-mincore-use-correct-swap-entry-for-large-swapped-out-shmem-folios.patch
++static void uvcg_frame_release(struct config_item *item)
++{
++	struct uvcg_frame *frm = to_uvcg_frame(item);
++
++	kfree(frm->dw_frame_interval);
++	kfree(frm);
++}
++
++static struct configfs_item_operations uvcg_frame_item_ops = {
++	.release	= uvcg_frame_release,
++};
++
+ static const struct config_item_type uvcg_frame_type = {
+-	.ct_item_ops	= &uvcg_config_item_ops,
++	.ct_item_ops	= &uvcg_frame_item_ops,
+ 	.ct_attrs	= uvcg_frame_attrs,
+ 	.ct_owner	= THIS_MODULE,
+ };
+-- 
+2.53.0
 
