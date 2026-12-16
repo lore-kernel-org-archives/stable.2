@@ -1,63 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407090;
-	b=3/oFw4RkUDhvE4AV5YfRUalQTIt48fq5HgWX3xKd5Fp3kMpxLhs7r8kJApGam+CBjx24
-	 86wYwDKkzsC9ipGGqVnO6tCuFjhBEQ2WUed0c08cCaUc3hNaQy0jxKhGaU0t/YNn/gSaf
-	 NMie4b6UfsB9iBpidN2kaSUI5WfbUlLJrOTrLA+eStHZB4k3U1UMx0ATx9MI45DZZnFwo
-	 YPpMhfUF5E5/VT3pbATEjXyXWx6PKh2Geq7rW4KNqffyCRSDpLzLtWwoKYgXT6DlWQ1RC
-	 thUTU+Jdjq09MEUFhvnpTZvjjiLPaQEmOVXvw+ZV8S4p0XPKo1/AN/+X0eNxg817OfQ==
+	t=1797407502;
+	b=aYMtTkWM+wUpzgTFDKLrkxOz8nQrZom1c7MeEFPb/Go7jW/IrfryUezFajnb41VldZBG
+	 PnX9gdlGamZ6srAgfbhc80Kj+CAXfo3HpsOx9tc0CrrG5VeAfWgOTOKdO6hMDFwGbNK8a
+	 Kn73GcWVNxa0VRAL1FmklKKz2CSUPek8G0Rpc7t3qwmiua0hMmkPwQ7Qj5/+Ap5u1+HAW
+	 z5+bnvUml3MRmkNr97Ce2gS0c8HL21sHYJVaAnrazF75OR7L1youro4HXAxWmFe2HCbLJ
+	 l5zZOIVkOMt9+XBduhRhArB53+CQFZh4KDViBnC4Za+xW9CjXQSb3RQnyR2pl9zvGYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407090;
-	h=DMARC-Filter:DKIM-Signature:Message-Id:Subject:Date:X-Original-From:
-	 X-Mailer:Content-Transfer-Encoding:From:X-Lms-Return-Path:
-	 Content-Type:To:Cc:Mime-Version;
-	bh=cc7rXbXLs7cb+riRirmbODD7CRWARKlY1nj7F7FEod8=;
-	b=c8u5H0nZTSBaCTmdVm5ap9djCcngvSb7xewo+RgoXte1FUztHy7x4HN5RcFtNUQ+6R/6
-	 T1fJiES5IRau/DY7Qe9n2f6s5ApZU4SiWV4o/iffdivI6AjRyyrDZ07kXLxAdAY2WvRTQ
-	 UI19JkpTThBvhh3RChTLxfvHo78LOPCMZajWrWFtCCCbFf1xoe0JaSNvxBjCcjd3lFper
-	 D2rW2a60LMNxIDu6bkjA/Au1jswxLmVjad6r+TLogWYQaJsQz2aI3uNawZECqcHrN+/Td
-	 CDtYJh40yP5Bi1fwi51KAbLWGTCsEq6AEz3fZUxjIFMzp03znavtq9bxpajeiEnTLCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407502;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=4YWeJDWEwb+C64zNxGmyICWgCt03ZVdnIVS1W/SblKg=;
+	b=n1CEiD8+a2o/D+yhB9pXfjXrzaDIU6HiLVhJSYeWyJMhq5smXaKfTWHoYqGKyCz59f9F
+	 0c4jL5CwVWZFdulN2MTLh2tKmfzsqzDoEgVSo4L/XTvVJf2fBxP7Hi4nqLKnegB2n+ONF
+	 aSsKTBP0VqGxfbn9/yH9Z21LKn5u4apRlBsv0jdiq2UjwbTP3Q8S8dLhD74nId8RrnvOn
+	 81I5mC0pO9Nfisz10sHgd/QZYtK6qGFo4eo8UeCAQeLRSmxdZQeqmJDAWLhD7xv+mGmtk
+	 KnOxLP7yIw/57KYglcSi6lQVYSzT8q2Qq4V0LGTTrMn/d3Ml7L6hose79t1FDTWixoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=omGLe+TN;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VSnnDF5v;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83394606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:44:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83394606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD3A606A320;
+	Wed, 16 Dec 2026 07:51:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD3A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=omGLe+TN
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797407083; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=cc7rXbXLs7cb+riRirmbODD7CRWARKlY1nj7F7FEod8=;
- b=omGLe+TNRhQ+U9rMKjRCEY3KQ66gOhnQ2BN3cHi9VWE6BQS/QXSpUpv7r90hL0uq8tNypz
- GUPot6DDnsedxzfRra4rk0CEzrqeg9vu/L5+LenD7NHWJWULqWtdcd/qYXQAdk4+9Gg0te
- E17Zr8aS7mLFTNPNg5Q7Ct/029EFXnz9GdYHyJCtYalbeCKoQSwzoHVUVsQYnW9bHvXZbf
- E9ZVUvvKU2MAbUS7hlhFnNA7v/QLaYp8MTBiHDPSX0fLWy6VSFkfx+bTCumyGr+7M5bCGV
- vP75MDFTxXucyoHgkQzINJfAqo02CYy77qlGQ3JxnX32bHAex55erYYhfmYyhA==
-Message-Id: <20261216074427.62608-1-jiacheng.98@bytedance.com>
-Subject: [PATCH] mm/truncate: fix EOF truncation at the maximum page index
-Date: Wed, 16 Dec 2026 15:44:27 +0800
-X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Transfer-Encoding: 7bit
-From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
-X-Lms-Return-Path: <lba+26b224169+44876c+vger.kernel.org+jiacheng.98@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-To: <linux-mm@kvack.org>
-Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, 
-	"Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, 
-	"Andrew Morton" <akpm@linux-foundation.org>, 
-	"Bart Van Assche linux-fsdevel @ vger . kernel . org" <bvanassche@acm.org>, 
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VSnnDF5v
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797407502; x=1828943502;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=4YWeJDWEwb+C64zNxGmyICWgCt03ZVdnIVS1W/SblKg=;
+  b=VSnnDF5vmsRbPaKB2zGC60htSrzzOrniaF2KO+bZvRF1cQS8sTBrC+ZX
+   CIBZOgOuoVyS7cPYcS27paVv6l/+O9hBfEIwhRIQGrJtK7y5ugK4jgCGc
+   qSYb9tyRZEwVYvryWWOuTNLjG0/Vh5ZreQQKwpDWMaors71g13KGDq9Gv
+   5piHZoy0xS3kA//3S0uog4IEh2JwGa7QVntLVaAwBKLj59Akj414gqIV/
+   wUaDg13HvC/FiSp4vsi0zX5DwIxg5Ih0WH/5CcsieIkat/8FTnV0gFqBv
+   eFzudDER0CqwhNwebwwKS8LkMJ3h3e8xUlaXj4zFWICNVKUG9YQ8dj5EG
+   w==;
+X-CSE-ConnectionGUID: RqqrbGV9Sba7ZQAfyeEqBA==
+X-CSE-MsgGUID: buFJz4s4TdGZO8TGr06eZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6488357"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6488357"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:51:41 -0800
+X-CSE-ConnectionGUID: L9QG0/z4RZGmBoR1aNPHqg==
+X-CSE-MsgGUID: 9cyE/secQzy85lRvwHM+RA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="19257971"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:51:37 -0800
+Message-ID: <675a799b-f205-4716-a9ab-b7a4e1f8efbb@linux.intel.com>
+Date: Wed, 16 Dec 2026 15:51:35 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,126 +71,80 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, robin.murphy@arm.com, kevin.tian@intel.com,
+ nirmal.patel@linux.intel.com, jonathan.derrick@linux.dev,
+ iommu@lists.linux.dev, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mlombard@redhat.com, stable@vger.kernel.org
+Subject: Re: [PATCH] iommu/vt-d: Don't unassign cache tags for real DMA
+ subdevices
+To: Laurence Oberman <loberman@redhat.com>, dwmw2@infradead.org,
+ joro@8bytes.org, will@kernel.org
+References: <20261211141132.635286-1-loberman@redhat.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261211141132.635286-1-loberman@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-truncate_inode_pages_range() fails to remove a folio at index
-ULONG_MAX when truncating a mapping to EOF.  This can leave a stale
-folio in the mapping after truncate_inode_pages_final() has returned.
+On 12/11/2026 10:11 PM, Laurence Oberman wrote:
+> Devices behind Intel VMD are real DMA subdevices: their DMA carries the
+> requester ID of the VMD endpoint, so they share the VMD endpoint's
+> context entry and domain ID. dmar_domain_attach_device() returns early
+> for them, before context and PASID setup. Since commit 041be2717b19
+> ("iommu/vt-d: Fix missed device TLB cache tag") moved
+> cache_tag_assign_domain() after ATS enabling, the assignment also sits
+> after that early return, so a subdevice never holds a cache tag
+> reference of its own.
+> 
+> device_block_translation() however calls cache_tag_unassign_domain()
+> for every device, subdevices included. IOTLB cache tags are matched on
+> domain ID, IOMMU and PASID only, not on the device. When a VMD subdevice
+> is detached, for example on hot-remove where the blocking release domain
+> is attached, the unassign matches the IOTLB tag taken by the VMD endpoint
+> and drops its only reference. The tag is freed, and from then on
+> cache_tag_flush_range() finds no tag for the domain: no IOTLB or
+> paging-structure cache invalidation is issued for any unmap in the
+> domain shared by every device behind the VMD. Re-adding the device does
+> not restore the tag, since attach again returns before assigning one.
+> 
+> The devices behind the VMD then DMA through stale translations. Reads
+> silently return wrong data, and DMA writes land in pages that have been
+> unmapped and reused, corrupting host memory. When a stale
+> paging-structure entry is hit instead, the result is a remapping fault
+> and a failed controller probe:
+> 
+>    DMAR: [DMA Read NO_PASID] Request device [20:05.5] fault addr 0xee7a6000 [fault reason 0x06] PTE Read access is not set
+>    nvme nvme1: I/O tag 28 (001c) QID 0 timeout, disable controller
+>    nvme nvme1: Identify Controller failed (-4)
+> 
+> iommu.strict=1 does not help, as there is no tag left to flush.
+> iommu=pt avoids the problem.
+> 
+> Reproduced on an HP Z6 G4 (Xeon Gold 6154, VT-d legacy mode) with four
+> NVMe drives behind VMD 0000:20:05.5, using a software remove and rescan
+> of one drive. After a single cycle, reads from all four drives returned
+> wrong data, including the three that were never removed. With the
+> intel_iommu tracepoints enabled, the remove shows:
+> 
+>    cache_tag_unassign: dmar1/dmar1 type iotlb did 2 pasid 0 ref 1
+> 
+> with no cache_tag_assign at rescan, and cache_tag_flush_range events for
+> did 2 drop from 20005 before the unassign to 0 after it.
+> 
+> Skip the unassign for real DMA subdevices, mirroring the attach path.
+> With this change the same test passes repeated remove/rescan cycles on
+> all four drives, no cache_tag_unassign is traced, and flushes for the
+> shared domain continue (44136 over three cycles).
+> 
+> An LLM was used to assist with troubeshooting and patch validation.
+> 
+> Fixes: 041be2717b19 ("iommu/vt-d: Fix missed device TLB cache tag")
+> Cc:stable@vger.kernel.org # v6.10+
+> Signed-off-by: Laurence Oberman<loberman@redhat.com>
+> ---
+>   drivers/iommu/intel/iommu.c | 7 ++++++-
+>   1 file changed, 6 insertions(+), 1 deletion(-)
 
-For an EOF range, the function represents the end of the range as
-(pgoff_t)-1.  Both XArray lookups nevertheless pass end - 1 as their
-inclusive upper bound, excluding the maximum page index.
-
-For example, on 64-bit systems with a GFS2 block size equal to
-PAGE_SIZE, a corrupt metadata block number of U64_MAX can create a
-folio at index ULONG_MAX before the read fails.  EOF truncation
-leaves that folio in the glock mapping and can trigger GLOCK_BUG_ON()
-on the final glock put.
-
-Use an inclusive upper bound for EOF while keeping finite ranges
-exclusive.  Recompute the bound after partial-folio handling, which
-may shorten the range.  Stop the first pass when the lookup index
-wraps, and restart the second pass at the requested range start so a
-folio replacement racing with truncation is not skipped.
-
-Fixes: 5a7203947a1d ("mm: teach truncate_inode_pages_range() to handle non page aligned ranges")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
----
-For background on this issue, see the link below:
-https://lore.kernel.org/all/e1bce40f-b8bf-4791-a906-a7f2cbfceb9a@acm.org/
-And thanks for Bart Van Assche's analysis.
-
- mm/truncate.c | 30 +++++++++++++++++++++---------
- 1 file changed, 21 insertions(+), 9 deletions(-)
-
-diff --git a/mm/truncate.c b/mm/truncate.c
-index b58ba940be474000b657cd9f3a48d911b01b34c1..78d23bf0a6e4a6664cf7f34208c103a59addd9f5 100644
---- a/mm/truncate.c
-+++ b/mm/truncate.c
-@@ -367,10 +367,12 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 				loff_t lstart, uoff_t lend)
- {
- 	pgoff_t		start;		/* inclusive */
--	pgoff_t		end;		/* exclusive */
-+	pgoff_t		end;		/* exclusive, unless end_is_last */
-+	pgoff_t		last;		/* inclusive */
- 	struct folio_batch fbatch;
- 	pgoff_t		indices[FOLIO_BATCH_SIZE];
- 	pgoff_t		index;
-+	bool		end_is_last = lend == (uoff_t)-1;
- 	int		i;
- 	struct folio	*folio;
- 	bool		same_folio;
-@@ -382,23 +384,25 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 	 * 'start' and 'end' always covers the range of pages to be fully
- 	 * truncated. Partial pages are covered with 'partial_start' at the
- 	 * start of the range and 'partial_end' at the end of the range.
--	 * Note that 'end' is exclusive while 'lend' is inclusive.
-+	 * Note that 'end' is exclusive, except for EOF where it is the last
-+	 * possible pgoff_t.
- 	 */
- 	start = (lstart + PAGE_SIZE - 1) >> PAGE_SHIFT;
--	if (lend == -1)
-+	if (end_is_last)
- 		/*
- 		 * lend == -1 indicates end-of-file so we have to set 'end'
- 		 * to the highest possible pgoff_t and since the type is
- 		 * unsigned we're using -1.
- 		 */
--		end = -1;
-+		end = (pgoff_t)-1;
- 	else
- 		end = (lend + 1) >> PAGE_SHIFT;
- 
-+	last = end_is_last ? end : end - 1;
- 	folio_batch_init(&fbatch);
- 	index = start;
--	while (index < end && find_lock_entries(mapping, &index, end - 1,
--			&fbatch, indices)) {
-+	while ((index < end || end_is_last) &&
-+	       find_lock_entries(mapping, &index, last, &fbatch, indices)) {
- 		truncate_folio_batch_exceptionals(mapping, &fbatch, indices);
- 		for (i = 0; i < folio_batch_count(&fbatch); i++)
- 			truncate_cleanup_folio(fbatch.folios[i]);
-@@ -407,6 +411,8 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 			folio_unlock(fbatch.folios[i]);
- 		folio_batch_release(&fbatch);
- 		cond_resched();
-+		if (end_is_last && index == 0)
-+			break;
- 	}
- 
- 	same_folio = (lstart >> PAGE_SHIFT) == (lend >> PAGE_SHIFT);
-@@ -434,11 +440,13 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 		}
- 	}
- 
-+	/* Partial-folio handling may have changed end back to exclusive. */
-+	end_is_last = end_is_last && end == (pgoff_t)-1;
-+	last = end_is_last ? end : end - 1;
- 	index = start;
--	while (index < end) {
-+	while (index < end || end_is_last) {
- 		cond_resched();
--		if (!find_get_entries(mapping, &index, end - 1, &fbatch,
--				indices)) {
-+		if (!find_get_entries(mapping, &index, last, &fbatch, indices)) {
- 			/* If all gone from start onwards, we're done */
- 			if (index == start)
- 				break;
-@@ -463,6 +471,10 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 		}
- 		truncate_folio_batch_exceptionals(mapping, &fbatch, indices);
- 		folio_batch_release(&fbatch);
-+		if (end_is_last && index == 0) {
-+			/* Restart after wrapping past the maximum page index. */
-+			index = start;
-+		}
- 	}
- }
- EXPORT_SYMBOL(truncate_inode_pages_range);
-
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
--- 
-2.39.5 (Apple Git-154)
+Queued for iommu/next. Thanks!
