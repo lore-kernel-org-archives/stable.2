@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433098;
-	b=K4h6AafT26uC5WQQIiCeB0VLZs1bxMLKSZG6ZHNjI8F137hNzxee9KTDbGqaTPJXob7o
-	 UR6jOMuDF0MLG18SD8y5BAwpVcj8ywcc0BWhGh2M0QDzn7+3cYX20NmapQV9U21ht7+1l
-	 RKtjdtvIKoFqJKT9Rh9T4/tLsz3faO+TiK0WNvtQs4CijMLH3/VCTZ7xMe9CM2h1Rc85h
-	 DKqojtR6D2zmSBkferEIa4PqI9VqC/3ZTQdiKULBxC7P4ygo+7qrgsfYxwV3X/bnX4eSb
-	 S8RioAD/WCWYJofMJAxOHWYcmDpfG9YbW9bKAiLjtfT7+TqajR/jTua+xwClMxWSTtQ==
+	t=1797433100;
+	b=bU89yHF9qS8TasmjMmcOWLVlQmB5CN0KFi0s5oEcuShJK2ciAONlTkMzA12MSv9o8oss
+	 SALwI87ws9NyRDA4ry+27ez6VVI6RUlXFM4h3bj/0xLvw/knqiAhKRkI+8RJ5S85yHpzM
+	 /wHs566nVgg4h3oGqCJvWP8SHpzI7/TQKiFutomJ8qlu6sF92FGTfGwA9kYiDCmqt4PO7
+	 GL+qAtbgiA6z0w7FOqXMPE1INXgunLSSUk3Rlk6ZiogmB5P4g0SBYUGDx5NagIYESjFOa
+	 PoPeernB3WNX+2ux+tRz+D+O0zRo9iVtfj7DlOSe62dI7fCgHP3gRP/Hm1wxLYDcXwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433100;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=TEhT7ZQqRNH/wrZkip0lJ2QtjnBNeMexZ08yZ2YX24g=;
-	b=BMmC6sazN5aR0oSat70MCZAKO/8xbhznbDU7rhnVbeTwWSG745xjFOu74wyzd0GZxFI3
-	 patlhQ2uxNL4ZZ0pHlCfAGmtdhsVFSHXY9z2HRlCcQZN/yk3cxrk0u44hnuJ2M2Skk4U/
-	 InMyCdyaNy1XtnTslonecrZtPZiuQo27VwHKa+MrQXRot+tMPvY6fuOQT13bkfqjTjvKP
-	 NcKo8eBsZPsr4HlEOMR0nngq+JGyWhNkKn3d0/wxNhuDajvN+ydnRlS4jN1rtIywDiCt3
-	 yry30sy9FixP0VoNH+z5jsfypnLaM/RqzsIEz1ldus/Fcs+RNhrM7BKhKLJclfB5vcw==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=58GYThVRGQSZ6MheWq18iwhJW0ZHjxgc6OPLr8ifeEE=;
+	b=4mevavhWYA1U6KSDIaVDg3hJxjbtJsSxMducT7mSzV+98kqc1p4dg6k5BUXP5z4SfBKu
+	 kf1kcWGrflWVJ7xaQY+Zo2XQTACPhxGGFg54UQe9Y4NDgdGUBxy0f/RRi/lzPQH85Dsu2
+	 u6Vp8mrlURM0JPsG6sd64Ulbvk8XL0aCT63VF6K39uWCrguKaKjtxXwnRsNOWFeICzrH1
+	 gSqGg9WvLL7lwsrdqVZEa2uQL/GasI/rj1ZBTXf+kCZKzd9ycoNkuHK1gQqXdysMYSzzQ
+	 AhPaHahOI+HLVDCaZ04QODvCBNGuFf0affgglf8GIQRyBXDembpm/zHURBcLCBG4Npw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1hVSyi5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uGZiCjEf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18CB606A326;
-	Wed, 16 Dec 2026 14:58:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAB0C606A336;
+	Wed, 16 Dec 2026 14:58:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E1hVSyi5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EADC11F00936;
-	Wed, 16 Dec 2026 14:58:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433098;
-	bh=TEhT7ZQqRNH/wrZkip0lJ2QtjnBNeMexZ08yZ2YX24g=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uGZiCjEf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 032621F00936;
+	Wed, 16 Dec 2026 14:58:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797433099;
+	bh=58GYThVRGQSZ6MheWq18iwhJW0ZHjxgc6OPLr8ifeEE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E1hVSyi5Eh2J+hItGEem5YlYjS4kD7EUqHKD3iqIVCmO4Bx9XV/fgc1pz90dL3O9t
-	 C0c/4ADMTbxpZ88N5SRBLfIHBafv7FINWhvSokbbpRWEYYacM5XBH+ZG1B6nRrmgD+
-	 gNLjyaac9f91t6m4TiMFTTfum84x3vq/VnuSIMii6WWI2qJR4GhROOucHm37h9YKhS
-	 /He4EGcLjnmDl/S9/QLeq6+1Qkxtb/BM2BHJ6pnRA9hwpa+FcDylHlJw/huqlOKtHV
-	 EKPLH0sdrqaRTLc9sleUShou+GavcQfAMd1wOcB+z0GgviJbPVwmRmLAgirCNoi16V
-	 iKEM6AZ5cZklw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Muhammad Bilal <meatuni001@gmail.com>,
-	Rong Zhang <i@rong.moe>
-Subject: [PATCH v3 09/10] platform/x86: x86-android-tablets: Avoid use-after-free of adap->dev on error
-Date: Wed, 16 Dec 2026 14:55:51 +0000
-Message-ID: <20261216145656.2305738-10-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216145656.2305738-1-lee@kernel.org>
-References: <20261216145656.2305738-1-lee@kernel.org>
+	b=uGZiCjEf2TUlrFzmq+4fkZZkwXEJXLZ2UODYVGXdN/HwPuw+xZSKmdMg9LLK8mF5C
+	 OgWWqiHjhsyH2UlGvaWrY9NTFlPi2iGbPgZNjPTcl/EyzIASOkAlNGGKMdUW15I9aX
+	 wIGKeyqOdQM9KWbemutUdQ4pwISlntQwayhK2N8Q=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Martin Hodo <martin.hodo@intel.com>,
+	Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Alan Previn Teres Alexis <alan.previn.teres.alexis@intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0085/1124] drm/i915/pxp: access the component data under lock when sending IO messages
+Date: Wed, 16 Dec 2026 15:37:06 +0100
+Message-ID: <20261216145344.767638886@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,57 +67,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-x86_instantiate_i2c_client() calls put_device(&adap->dev) before
-passing &adap->dev to dev_err_probe() when i2c_new_client_device()
-fails.  Dropping the reference first allows the adapter device to be
-freed before dev_err_probe() dereferences it.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-Release the reference on &adap->dev only after dev_err_probe() returns.
+------------------
 
-Fixes: 55fa3c9665bf ("platform/x86: x86-android-tablets: New driver for x86 Android tablets")
-Closes: https://sashiko.dev/#/bug/linux-8607e323-594a-4510-b7a4-286d861948ea
-Cc: stable@vger.kernel.org
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
-Reviewed-by: Rong Zhang <i@rong.moe>
-Signed-off-by: Lee Jones <lee@kernel.org>
+From: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
+
+[ Upstream commit 7e0b3d43fd0ae839bcc8370efdf9780247df9dd0 ]
+
+When the mei_pxp component is removed, the pxp_component pointer is
+cleared (under lock) and the pointed memory released by the
+i915_pxp_tee_component_unbind function. The component is not normally
+removed during active driver usage, but a privileged user can explicitly
+remove it with rmmod, so we need to make sure we only access the pointer
+under lock.
+
+Discovered using AI-assisted static analysis confirmed by Intel Product
+Security.
+
+Reported-by: Martin Hodo <martin.hodo@intel.com>
+Fixes: cbbd3764b239 ("drm/i915/pxp: Create the arbitrary session after boot")
+Signed-off-by: Daniele Ceraolo Spurio <daniele.ceraolospurio@intel.com>
+Cc: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: Alan Previn Teres Alexis <alan.previn.teres.alexis@intel.com>
+Reviewed-by: Rodrigo Vivi <rodrigo.vivi@intel.com>
+Link: https://patch.msgid.link/20261202215920.420788-5-daniele.ceraolospurio@intel.com
+(cherry picked from commit e7c482727f7e2141e0a68aa1c78eb94b8da8684f)
+Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ drivers/gpu/drm/i915/pxp/intel_pxp_tee.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-v2 => v3:
- - Fold Reviewed-by tags from Hans de Goede, Mario Limonciello, Muhammad Bilal, and Rong Zhang
- - Rebase onto latest linux-next
-
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
-
- drivers/platform/x86/x86-android-tablets/core.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/platform/x86/x86-android-tablets/core.c b/drivers/platform/x86/x86-android-tablets/core.c
-index 9b9acb9c6356..f25ed4d25122 100644
---- a/drivers/platform/x86/x86-android-tablets/core.c
-+++ b/drivers/platform/x86/x86-android-tablets/core.c
-@@ -224,11 +224,15 @@ static __init int x86_instantiate_i2c_client(const struct x86_dev_info *dev_info
- 	}
+diff --git a/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c b/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
+index 1784153f0cf85..a42b786b56126 100644
+--- a/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
++++ b/drivers/gpu/drm/i915/pxp/intel_pxp_tee.c
+@@ -61,11 +61,13 @@ static int intel_pxp_tee_io_message(struct intel_pxp *pxp,
+ 				    u32 *msg_out_rcv_size)
+ {
+ 	struct drm_i915_private *i915 = pxp->ctrl_gt->i915;
+-	struct i915_pxp_component *pxp_component = pxp->pxp_component;
++	struct i915_pxp_component *pxp_component;
+ 	int ret = 0;
  
- 	i2c_clients[idx] = i2c_new_client_device(adap, &board_info);
-+	if (IS_ERR(i2c_clients[idx])) {
-+		int ret = dev_err_probe(&adap->dev, PTR_ERR(i2c_clients[idx]),
-+					"creating I2C-client %d\n", idx);
-+
-+		put_device(&adap->dev);
-+		return ret;
-+	}
-+
- 	put_device(&adap->dev);
--	if (IS_ERR(i2c_clients[idx]))
--		return dev_err_probe(&adap->dev, PTR_ERR(i2c_clients[idx]),
--				      "creating I2C-client %d\n", idx);
--
- 	return 0;
- }
+ 	mutex_lock(&pxp->tee_mutex);
  
++	pxp_component = pxp->pxp_component;
++
+ 	/*
+ 	 * The binding of the component is asynchronous from i915 probe, so we
+ 	 * can't be sure it has happened.
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.53.0
+
+
 
