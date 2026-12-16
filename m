@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425587;
-	b=RqK3yvzZQHfGo/jnABu4zO59A5FS7E4E/y0cS9AOOtk9XMhIo9pWZf/yhtJ4F8g31M8w
-	 qGHuV/aF3n2TETzectUJqwEBGu9MaAiDklN4ZXv0geas5llgAd5uJ61DErY3+h7+t5y4p
-	 /uSkEgzHHoXuCKl0LK8b/Elet9KEjJFqh0pcftRs1yLdLMYZybaewEWaUoGV13O45ZKAt
-	 CrNkIxMwbzBptSq3HqtUoKnvcDqU2vzj9kvAd5hA0xj7eMAdzkHuErYIzGE22Be1ZCV9j
-	 bcCkJuNROJD+voe4pypob5cnCAP2saB99OLotMdZNk+4bP3lbalmISC6Om9yJGUN1NA==
+	t=1797425590;
+	b=zM4OLJmuhWml7gl/KT7Gl30sdEgklyBDCVYjIYi0S+Py5ULzyWUK6TB/uGyJpPHJqwCw
+	 blbtJZumCHraza/uZBKAQr3ZRnqUvJiwkwYFmm2+Qwi+lJajI/AIKJFRS/1QAZXPlMHcX
+	 AD4ys2mK13XWIdHHJ8GBh/lRvMcrlUON5xuOKs+Zwns7+TY9J1oqBuUD8BgSXVtQ8/WYA
+	 pP1ENJKfKkF2viSZa2qoImOq/9PqrUmGNvoS+/Y56WFuj057IxiiwBgX33FuALbAr1jwr
+	 9hlQpkswgHmyI0RwjcpFgSH5IxHD3nSyVId35PYtlyVLHK32SqDW2qq5Fu3dms5klcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425587;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425590;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=GElPAsEvsfbdwPNLg2D12WuK4FIyp4YKrvSw7J0ESLs=;
-	b=A0oqY97+iMfbH0TBFocbdUUrIi5WwChvlG1SVrwpjmBGk8jpNvY0yR2Z+2KHh9PQqbK3
-	 TsZpnzQMD2m3EjMWNhdDxsLZwGhnURtaXQRgUoOZ8/6BM3Hkoei7mipBMQ4pmzz6A+VaL
-	 JGSheY0iLse6OviTY6pj6x42RwhwfHHU5QBW6vWpqrHhnYL0t7xIvc55mRG1gnIFE186A
-	 0eCjBI+rGnMDurS6HHD4bJEYNhvarY8ns5+EWYhtbnncHS2CVcHMKtGL1Cb7KqMKUjr3M
-	 jmC3XSoAISaISsl7GirvErmCmm0deWKVQszP+z44dcOZwmhDX2dY4ZH9R2dRnCTCNEg==
+	bh=HFDNZW5e0SgezNXnLWNW3cLgKkIipjTyY8nw2rmraWs=;
+	b=vYgL4YGObil0TJiZAzyls1KnSe5b8/DzAJORs67rbYu999wGLy4HBUe11s9rvYHWV9op
+	 V7jMvnLJgqIIfixHonxjJcxx9ReN2NG+TicRWe/pSGuZFFg/H5TiGSI1LShc3SPk2jamr
+	 ry1YxeVRiNbZBsBCBbhCmKGWzYIrmYHP7ku/v9Du0z90IyqhSjUzfSKU7WH+A5i5UsfS9
+	 7jTp4S2C2vIM3WgzhbhynXxfj2/XKnACnKsd1UDCDJu8I7M9pFqqDKJ2N1ENN+GzuYbs0
+	 fnna+O4YoAa+FsXBjgSqQ0lcXIl/lcEWvCQL3X/tPOOvBpuu/XWN72ZmZ+2FGMG/exw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yQR4uwbr;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KUWy1Xd0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A6D606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:53:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38274606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:53:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yQR4uwbr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD6181F00936;
-	Wed, 16 Dec 2026 12:53:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KUWy1Xd0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8BA561F00936;
+	Wed, 16 Dec 2026 12:53:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797425587;
-	bh=GElPAsEvsfbdwPNLg2D12WuK4FIyp4YKrvSw7J0ESLs=;
+	s=korg; t=1797425590;
+	bh=HFDNZW5e0SgezNXnLWNW3cLgKkIipjTyY8nw2rmraWs=;
 	h=Subject:To:Cc:From:Date;
-	b=yQR4uwbrMGxhfCcTQf8sEfg821ZhoxC+Ka1wFc3EYPtCSg135q/a1qYRHTNdf3x4t
-	 IyLb+ccKiZEfXh/quuR/3cK+XuCXNLA+7cZTtwxeNYnsxhL+bGC3YTYTGY0cfHIGl0
-	 MHO2UALWfw1g5PZso8jqwWDNDKPyfTxftfwq/ToU=
-Subject: FAILED: patch "[PATCH] ksmbd: fix timestamp corruption on special values" failed to apply to 6.1-stable tree
-To: koray.fra@gmail.com,icb@fastmail.org,linkinjeon@kernel.org
+	b=KUWy1Xd0kVHkJrzqUZJO3xHRby3CiLSv28AGA2kgc/RNj6i2KnWKnt8spfbtMA6ct
+	 6o7jrUloaYeT7Nr26XMdUVMYRpIImuv46IXm7w2H+awY9w9dbkUmCeTzDKIn2rF8kp
+	 Rp2JXbcL/xhdhEYl3buXgXET5X0k8uYYKdoWD+xQ=
+Subject: FAILED: patch "[PATCH] ksmbd: ignore the allocation size create context on a" failed to apply to 6.6-stable tree
+To: icb@fastmail.org,linkinjeon@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 11:06:54 +0100
-Message-ID: <2026121654-gazing-rosy-6bd6@gregkh>
+Date: Wed, 16 Dec 2026 11:07:04 +0100
+Message-ID: <2026121604-spinner-vaseline-126e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x e803eb371559d64f337d3078d5e7749716b39160
+git cherry-pick -x fecd3599f21255553989b4a4303de77ec05ac556
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121654-gazing-rosy-6bd6@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121604-spinner-vaseline-126e@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,111 +79,43 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From e803eb371559d64f337d3078d5e7749716b39160 Mon Sep 17 00:00:00 2001
-From: koraynilay <koray.fra@gmail.com>
-Date: Wed, 11 Nov 2026 23:25:34 +0100
-Subject: [PATCH] ksmbd: fix timestamp corruption on special values
+From fecd3599f21255553989b4a4303de77ec05ac556 Mon Sep 17 00:00:00 2001
+From: Ian Bridges <icb@fastmail.org>
+Date: Thu, 12 Nov 2026 12:36:07 -0600
+Subject: [PATCH] ksmbd: ignore the allocation size create context on a
+ read-only share
 
-When a timestamp is being sent with "-1" or "-2" as its value because it
-should be ignored, as specified in MS-FSCC 2.4.7 FileBasicInformation,
-ksmbd would clobber it in both the xattr and on-disk value by setting it
-to -1.
+On a read-only share, ksmbd refuses writes over SMB, even from a user
+whose account could write the files in the underlying filesystem. Such
+a user can still open an existing file for write on the share, but the
+WRITE requests that follow are refused.
 
-simple reproducer:
+If the open carries an SMB2_CREATE_ALLOCATION_SIZE create context,
+smb2_open() still calls vfs_fallocate() on the file, and the filesystem
+allows it because of the user's write permission. The user can thereby
+reserve any amount of disk space through the read-only share, up to
+filling the filesystem. The file's size and data do not change.
 
-echo test > file.txt
-smbclient //127.0.0.1/test -U user%pass -c "put file.txt repro.txt"
-smbclient //127.0.0.1/test -U user%pass -c "allinfo repro.txt"
-smbclient //127.0.0.1/test -U user%pass -c "setmode repro.txt +h"
-stat repro.txt # the actual file on disk behind smb
-smbclient //127.0.0.1/test -U user%pass -c "allinfo repro.txt"
+Ignore the context on read-only shares. It requests space for a file
+being created or overwritten, and such a share permits neither.
 
-which would show, respectively:
-
-altname: REPRO~MQ.TXT
-create_time:    Wed Nov 11 21:23:16 2026 UTC
-access_time:    Wed Nov 11 21:23:16 2026 UTC
-write_time:     Wed Nov 11 21:23:16 2026 UTC
-change_time:    Wed Nov 11 21:23:16 2026 UTC
-attributes: A (20)
-
-  File: /tmp/repro.txt
-[...]
-Access: 1601-01-01 00:00:00.000000000 +0000
-Modify: 2026-11-11 21:58:10.145349236 +0000
-Change: 2026-11-11 21:58:10.206350216 +0000
- Birth: 2026-11-11 21:58:10.144349220 +0000
-
-altname: REPRO~MQ.TXT
-create_time:    Wed Dec 31 23:59:59 1969 UTC
-access_time:    Mon Jan  1 00:00:04 1601 UTC
-write_time:     Wed Nov 11 21:23:16 2026 UTC
-change_time:    Wed Nov 11 21:23:16 2026 UTC
-attributes: HA (22)
-
-This patch also makes the smb2.timestamps.freeze-thaw test from
-smbtorture pass.
-
-Cc: stable@vger.kernel.org
 Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
-Link: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/16023025-8a78-492f-8b96-c873b042ac50
-Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.3
-Signed-off-by: koraynilay <koray.fra@gmail.com>
-Reviewed-by: Ian Bridges <icb@fastmail.org>
-Tested-by: Ian Bridges <icb@fastmail.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: Ian Bridges <icb@fastmail.org>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 
 diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index fe17d4061237..2950ea590754 100644
+index 2a87975fb208..a5601d170d23 100644
 --- a/fs/smb/server/smb2pdu.c
 +++ b/fs/smb/server/smb2pdu.c
-@@ -8866,6 +8866,7 @@ static int set_file_basic_info(struct ksmbd_file *fp,
- 	const struct mnt_idmap *idmap;
- 	__le32 attrs_mask = FILE_ATTRIBUTE_DIRECTORY_LE |
- 		FILE_ATTRIBUTE_COMPRESSED_LE;
-+	s64 crtime, time;
- 	int rc = 0;
+@@ -5277,7 +5277,8 @@ int smb2_open(struct ksmbd_work *work)
+ 		if (IS_ERR(az_req)) {
+ 			rc = PTR_ERR(az_req);
+ 			goto err_out1;
+-		} else if (az_req) {
++		} else if (az_req &&
++			   test_tree_conn_flag(tcon, KSMBD_TREE_CONN_FLAG_WRITABLE)) {
+ 			int err;
  
- 	if (!(fp->daccess & FILE_WRITE_ATTRIBUTES_LE))
-@@ -8881,21 +8882,25 @@ static int set_file_basic_info(struct ksmbd_file *fp,
- 	    (file_info->Attributes & FILE_ATTRIBUTE_TEMPORARY_LE))
- 		return -EINVAL;
- 
--	if (file_info->CreationTime)
--		fp->create_time = le64_to_cpu(file_info->CreationTime);
-+	crtime = (s64)le64_to_cpu(file_info->CreationTime);
-+	if (crtime > 0)
-+		fp->create_time = crtime;
- 
--	if (file_info->LastAccessTime) {
-+	time = (s64)le64_to_cpu(file_info->LastAccessTime);
-+	if (time > 0) {
- 		attrs.ia_atime = ksmbd_NTtimeToUnix(file_info->LastAccessTime);
- 		attrs.ia_valid |= (ATTR_ATIME | ATTR_ATIME_SET);
- 	}
- 
--	if (file_info->ChangeTime) {
--		fp->change_time = le64_to_cpu(file_info->ChangeTime);
-+	time = (s64)le64_to_cpu(file_info->ChangeTime);
-+	if (time > 0) {
-+		fp->change_time = time;
- 		inode_set_ctime_to_ts(inode,
- 				ksmbd_NTtimeToUnix(file_info->ChangeTime));
- 	}
- 
--	if (file_info->LastWriteTime) {
-+	time = (s64)le64_to_cpu(file_info->LastWriteTime);
-+	if (time > 0) {
- 		attrs.ia_mtime = ksmbd_NTtimeToUnix(file_info->LastWriteTime);
- 		attrs.ia_valid |= (ATTR_MTIME | ATTR_MTIME_SET | ATTR_CTIME);
- 	}
-@@ -8914,7 +8919,7 @@ static int set_file_basic_info(struct ksmbd_file *fp,
- 	}
- 
- 	if (test_share_config_flag(share, KSMBD_SHARE_FLAG_STORE_DOS_ATTRS) &&
--	    (file_info->CreationTime || file_info->Attributes)) {
-+	    (crtime > 0 || file_info->Attributes)) {
- 		struct xattr_dos_attrib da = {0};
- 
- 		da.version = 4;
+ 			if (le16_to_cpu(az_req->ccontext.DataOffset) +
 
