@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797438073;
-	b=QIFKdaL9xVfQOlqCjo1KiyxB9bFXBHHvKgxGhA4D8e8AHi1YwDZ4B1VtRBbZaNfPhgmI
-	 hWcbab5sxZzWFAPSDBLN9efF3Smjh2mNpgciJeHAYvDnlIYoDEiIdO/3CH/k924cclv0p
-	 MkTkg6yBjINK0bKtJkoUk+WkG+hFii3Yiw0fs/NrQuB+Yf3G7p0Gp8tg5IOF0qfJa9ODw
-	 cKzLQzqxs4cBB3uz2DFv28IkYeO853MiB+PKMlJ2qKX/guHYkw8b0CMPASpbk9BaS7Kfk
-	 ZOsFdTTKoG7nOOyZU6aRwvzcsLfUCYpRw4/5mmx8kEQihj4QOoQvwmXvs9vHx+euF8w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438073;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IOZ6Kf90xZliisGiHiDl8102GDPQn/E+frMZE6VjxCk=;
-	b=e+iKU6Fd5o0CPYx0KEOrz8nGXqPTPXFKSJnguor3ttjARge3UPidbggaGBHba88QsDjc
-	 dpqlt6ARNN6n5tZ0bjRxIIqPAawlNNC23caOMSDQptGs7IQXBto+zj6oFpIjE95Y77oeG
-	 mhPSbJuIUk1y6ABhIil/eY75eKZ1wgjYsj2CMCeSL9gW8JrriFmjOrvgKn9pncpcSvGgX
-	 wvreuB9oAddDHvESyED7/NRgqLDEWJyzA4q91Zfa9HmebRHVZqOFbimHX0gsscrWlZvut
-	 snVw46YFp+bKQMbBfLInWy6tHLHt8faKJtH0io097tm6So/xTLsh4Ye5lEoP/TmcbBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="ivB4Z3b/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
-Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797438076;
+	b=dgAzqyE3LzaCiweNqn+lRHWUlfYH7eEienI2kl3Dr2hM0L6KKz9aWyaznvH5lDx9kRsV
+	 /yvtvGAVtJQZSa5lRAVkHiHpHl4/639rBVhykjblsbiDAUc6F+wj8Hk2czyx6/AKerh92
+	 +JAkPXaI5f4HiW2uLArifGVkxvAiFReKpAH82qlc7P2GnYIO5UZ2G1JP7yvonpfssoT1m
+	 j8Awv4SaOEULkZ7qNPv8uS9Gz/lQHAPy7XaRFcaD8PW9+RLUTmX4Q9cQi42yaW0aVFpDj
+	 nbhhyY3/ZQYLbMYSKU2+c92dsY8rd0XcolSKd2Fm11cLyzD8HlbKVjMOre51Bz4moTg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438076;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+JPDkmHfB/VsG5uK8MxOe3sPC6Uq8L2IhbMuQgr77IY=;
+	b=X2J+h9QOBBlIuXKGfec7XK7HL9diUT74hEbkGhNfeUznn9YgVzSPpX7sLW5IZLCaQRGs
+	 gNnYafl0lLPpzKcw22XMhR46qSxt3f2h6kPR9iVrEpBLGGlT9YBv0PssWNbR6WXJelbcn
+	 7/yEhgF6PJrcnx/e2u45WiKwy1bSMEI2hyt2+6NIVdjxbyCamPhFyLIt4sVeewH+9RFB3
+	 W2noon/UYi9XsKEKdv+nrmSnr3VLSs6qI0O+9YneXmzfj0yBnPuQ/DcojjYEvN4MUZP2O
+	 KbxhqVEnH2VUnuTEHt/PogKawGhd8WWEqghxQPeJBK4Bxdz9GchZl8G7UU+6LAZmBUg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bakahgqk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E26B606A322
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 16:21:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E26B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1820E606A324;
+	Wed, 16 Dec 2026 16:21:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ivB4Z3b/
-Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso341655a12.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:21:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797438071; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EcLJhz4ES02H/j47RAtoJ76PO1LIWEhP4LVh7f0KMTskH7WGBtNBOM/+5khe96HZXr
-         D+AdhIhB2pM595z0XITZ0L1Vj4GvE7NGmzPqA09jImTCWpl2xjHx0L0H4VnkmtDxaTGv
-         4aNUPyatDA4oWmSeJxueT7mc37aFd+VK0jylSiRMsoOrVWo2tv7MiIOTQD5CcXE0gBaZ
-         Kc+aod2hZYRST/FJkghjmcC+De480OiTb0ljQWSt9VTNyF1DRVBJrMfsQtx8CqThkbOz
-         zfAmOaSMO0QAIfAs9DU91BhRLNtMNVOsOJ2RB0KVpDSafW9pCvy7+6qIeGnTPosvmtW4
-         JeJw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=IOZ6Kf90xZliisGiHiDl8102GDPQn/E+frMZE6VjxCk=;
-        fh=kPUYIoOHIA1CIS2cAVeaMg6abG1ydAo14N+w9J7rGyI=;
-        b=QJ7CJwTZ3X6stJ6+QfdiSfDBTdz3QPvEMoDPFKtSElA3WNbFsImTqdMFPugA5SIM0j
-         XKu1kHtFYDPIwdZk9zQqdVEJYhIJ145R2Aid53oD4i33Qmu91mtqOAmZSJ8X/c3n31NM
-         mhLkH230f4MZ17QL9gMGu1ja+wZiGfMEff5PEL5PkbSg58w5l3MEdOTyaMQk0CUejD8x
-         ghaj4GsGvDO8eW5geOG2w7ZvfrbCFiX6Y9hiBgR2yD6wbZ48FhQ5D/07Cb6/oJklI3xX
-         r/gN4BX4y2+U3LWPHvblKo5TLtXW5cYpstRe5jVtqXD9p8N9QKhScgsBWUYoAWWSF4aH
-         KjFw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797438071; x=1798042871; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IOZ6Kf90xZliisGiHiDl8102GDPQn/E+frMZE6VjxCk=;
-        b=ivB4Z3b/lgmJCuQ6GEiKC2Xtc2/KfyriwnI6zb7KkM9UsndoAGcdSh5sYD3aNTXaLq
-         uOilyYZVW1jfUJeFb1AOS7Q0/rVxywrExw++7rJfV/FPTU1aB2LpVXOHwiFcJf1c3U9K
-         SEZIOoe5pASlnXt18BBM5M+e9LJl+13WvJxVQinlugDcc/9Vx/nOa+ndnoN0FoL3KfAz
-         BMBb6d4pMDs/erhUaOUYov1VnR6ORWLBIfipXq5TC1jBtgjGbEYtdm6xilXX9xJMUxzv
-         sOUBvSrXBGpWcQoNZN1yRAx7F4+nhXAy8rveqR5U5h/j+mU5/n5cfmH0JHE4fdNHWu86
-         qrIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797438071; x=1798042871;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IOZ6Kf90xZliisGiHiDl8102GDPQn/E+frMZE6VjxCk=;
-        b=EKgC6azUM+8MfdlkT+R9v8ct53KCFxKQ5jce8op432JeIOBWDj2ke83jkW//tyH74y
-         J+7geTgmrz1+R9rv1ISqMpue6KUGtgHcrAdzY2M4aqhGmh7Qubb7rm1uhmok1JO/iBKr
-         1Y84gI/KYYZ6d12bQgBkEHMj1NaKFv1ssyzXnv9SlxR3SvCy1gLd+b/7dBx6alWhmmpQ
-         Rpz2AYUapnaOqaCow7ztSw4xir4yQMjc6bK+v59wx1CnNWvJphg6bGUooPbjvJZ0CkC5
-         B7OgBHAef9c13HrNIu+6wefTsPhE5oP/T6dF9kzPm2+Pl2WK62dmBxgjaViTZFWDTGU1
-         e/XA==
-X-Forwarded-Encrypted: i=1; AL+hErH62uAtBk12kR7k+B1p5Ab+a3vUIcJmHaZAD5G7UaUUVGi+00PSrBv800g3E/hUqqVu+gGmQKA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGAZGfRk/WiB6qNbBsaZQ/vZHM8JBNUXqC1DbFYrU5fm2FFn8yu
-	p0jtQTQdOKgVS+k43rL5Fm4LESsnnvYnxKIzMguazgMoGS7okE+XwFtBOFHGgq0u1bGX+8MhaI1
-	uIxVtHgmGUDyZXu5zCpSV5HaBnpFUQgBBgQK5Xd+BRw==
-X-Gm-Gg: AZFdTZcEU201DF2QGzbS6QvvvvrrWRIUMPWdPyldzT60RgaVN4vkKWfy3L+Sx8hx1VA
-	VPVFnt0DuBAHHIetC/tVr5BpcD2bYfC5GmG65q4bSrmeEuTaQUGR76I3VcyU6+R1/BZ3yDakbjl
-	UXNdPc+8PGYCr0uygWU+exhmcg/dSUnQcri5L0ELkgUDZuwXnpbARO1mV7PlUIvb0VTjmWh5gOx
-	sNbxlTPdLHTDQxiSJiR3mWrQ9K1hgYe4Hun79ySzchmgUrvK8DWhI698H0a/e3AmLTBlVBApDbe
-	Eo8qAvTdh3vEfgMuTggbmezt652G8bfBfiWueyTumiJfNLFaHeQ0yXD5CyFSgKBt6Bw7v7pNaXC
-	KTkQ7P2M6wp4d/3ntr2w0pm9wrpPMz7u5JfqUOBF6fec9GQvwEfsEXTxoqpE5KpNeUEDJ6X8PxY
-	vgWlNcr6o7LM829ba5KdwniSo0aR39e5YAvfzhLA==
-X-Received: by 2002:a05:6402:438b:b0:6c8:2c89:5c1a with SMTP id
- 4fb4d7f45d1cf-6ca905b89f9mr329126a12.5.1797438071274; Wed, 16 Dec 2026
- 08:21:11 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bakahgqk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6763D1F00936;
+	Wed, 16 Dec 2026 16:21:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797438076;
+	bh=+JPDkmHfB/VsG5uK8MxOe3sPC6Uq8L2IhbMuQgr77IY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bakahgqk7jeeBQ1PBXaleNd/sc/4o1R5MB2ovLPwvo8D3Osanqntg4RcxXT3leOyn
+	 g2pj03dDmE/hVvr2HI1b1r643jm2cNM8uN+ueNb95BZCxiGDv9d62Q4BTtabQSA4BY
+	 FoOExerr5iUeveCG1VuUdJKRi4SudDf9XiFzC0hQ=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Serhat Kumral <serhatkumral1@gmail.com>,
+	Chenguang Zhao <zhaochenguang@kylinos.cn>,
+	Leon Romanovsky <leon@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 186/986] RDMA/mthca: Fix off-by-one in mthca_map_user_db()
+Date: Wed, 16 Dec 2026 15:40:45 +0100
+Message-ID: <20261216145333.964507487@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
+References: <20261216145329.350441726@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,136 +63,46 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-sec-acpm-fixes-v2-0-6f20d64def7a@linaro.org> <20261216-sec-acpm-fixes-v2-2-6f20d64def7a@linaro.org>
-In-Reply-To: <20261216-sec-acpm-fixes-v2-2-6f20d64def7a@linaro.org>
-From: Peter Griffin <peter.griffin@linaro.org>
-Date: Wed, 16 Dec 2026 16:20:58 +0000
-X-Gm-Features: Aa3M54otGvCyfw6MJrINRuEwIXfkpyqPlV20bgp6XhSQ44vS4zva9Om88SXKtSs
-Message-ID: <CADrjBPoKcYCFZBodi=cf-MM+6YeZOpDONJKXXKgc=0m2PCOUnA@mail.gmail.com>
-Subject: Re: [PATCH v2 2/2] mfd: sec: Use REGCACHE_FLAT_S for s2mpg1x regmaps
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
-	Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
-	linux-samsung-soc@vger.kernel.org, mfd@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 at 14:17, Andr=C3=A9 Draszik <andre.draszik@linaro.org>=
- wrote:
->
-> All S2MPG10 and S2MPG11 regmaps in sec-acpm use REGCACHE_FLAT with
-> .num_reg_defaults_raw. This causes two problems:
->
->   * REGCACHE_FLAT does not implement .drop, so when an ACPM write to a
->     non-volatile register fails, regmap cannot invalidate the cached
->     entry and subsequent reads return the failed write's value instead
->     of hardware state.
->   * The common and meter regmaps on both PMICs, as well as the S2MPG11
->     PMIC regmap, have unreadable register gaps left invalid in the cache
->     bitmap by regcache_hw_init(). When debugfs inspects those gaps,
->     regcache_flat_read() warns about a zero-initialized flat cache and
->     returns 0.
->
-> Switch all seven s2mpg1x regmap configs to REGCACHE_FLAT_S so failed
-> writes drop their cache entry and unpopulated entries return -ENOENT.
-> Also drop .num_reg_defaults_raw so cacheable registers are populated
-> from hardware on demand instead of triggering eager probe-time ACPM
-> reads.
->
-> Fixes: 5338709089b7 ("mfd: sec: Add support for S2MPG10 PMIC")
-> Fixes: 3a17ba6557e2 ("mfd: sec: Add support for S2MPG11 PMIC via ACPM")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-> ---
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+------------------
 
->  drivers/mfd/sec-acpm.c | 21 +++++++--------------
->  1 file changed, 7 insertions(+), 14 deletions(-)
->
-> diff --git a/drivers/mfd/sec-acpm.c b/drivers/mfd/sec-acpm.c
-> index b62372235a88..dbf0fa7bd2df 100644
-> --- a/drivers/mfd/sec-acpm.c
-> +++ b/drivers/mfd/sec-acpm.c
-> @@ -89,8 +89,7 @@ static const struct regmap_config s2mpg10_regmap_config=
-_common =3D {
->         .rd_table =3D &s2mpg10_common_rd_table,
->         .volatile_table =3D &s2mpg10_common_volatile_table,
->         .precious_table =3D &s2mpg10_common_precious_table,
-> -       .num_reg_defaults_raw =3D S2MPG10_COMMON_SPD_DEBUG4 + 1,
-> -       .cache_type =3D REGCACHE_FLAT,
-> +       .cache_type =3D REGCACHE_FLAT_S,
->  };
->
->  static const struct regmap_range s2mpg10_pmic_registers[] =3D {
-> @@ -142,8 +141,7 @@ static const struct regmap_config s2mpg10_regmap_conf=
-ig_pmic =3D {
->         .rd_table =3D &s2mpg10_pmic_rd_table,
->         .volatile_table =3D &s2mpg10_pmic_volatile_table,
->         .precious_table =3D &s2mpg10_pmic_precious_table,
-> -       .num_reg_defaults_raw =3D S2MPG10_PMIC_LDO_SENSE4 + 1,
-> -       .cache_type =3D REGCACHE_FLAT,
-> +       .cache_type =3D REGCACHE_FLAT_S,
->  };
->
->  static const struct regmap_range s2mpg10_rtc_registers[] =3D {
-> @@ -172,8 +170,7 @@ static const struct regmap_config s2mpg10_regmap_conf=
-ig_rtc =3D {
->         .max_register =3D S2MPG10_RTC_OSC_CTRL,
->         .rd_table =3D &s2mpg10_rtc_rd_table,
->         .volatile_table =3D &s2mpg10_rtc_volatile_table,
-> -       .num_reg_defaults_raw =3D S2MPG10_RTC_OSC_CTRL + 1,
-> -       .cache_type =3D REGCACHE_FLAT,
-> +       .cache_type =3D REGCACHE_FLAT_S,
->  };
->
->  static const struct regmap_range s2mpg10_meter_registers[] =3D {
-> @@ -217,8 +214,7 @@ static const struct regmap_config s2mpg10_regmap_conf=
-ig_meter =3D {
->         .wr_table =3D &s2mpg10_meter_wr_table,
->         .rd_table =3D &s2mpg10_meter_rd_table,
->         .volatile_table =3D &s2mpg10_meter_volatile_table,
-> -       .num_reg_defaults_raw =3D S2MPG10_METER_BUCK_METER_TRIM3 + 1,
-> -       .cache_type =3D REGCACHE_FLAT,
-> +       .cache_type =3D REGCACHE_FLAT_S,
->  };
->
->  static const struct regmap_range s2mpg11_common_registers[] =3D {
-> @@ -273,8 +269,7 @@ static const struct regmap_config s2mpg11_regmap_conf=
-ig_common =3D {
->         .rd_table =3D &s2mpg11_common_rd_table,
->         .volatile_table =3D &s2mpg11_common_volatile_table,
->         .precious_table =3D &s2mpg11_common_precious_table,
-> -       .num_reg_defaults_raw =3D S2MPG11_COMMON_SPD_DEBUG4 + 1,
-> -       .cache_type =3D REGCACHE_FLAT,
-> +       .cache_type =3D REGCACHE_FLAT_S,
->  };
->
->  static const struct regmap_range s2mpg11_pmic_registers[] =3D {
-> @@ -327,8 +322,7 @@ static const struct regmap_config s2mpg11_regmap_conf=
-ig_pmic =3D {
->         .rd_table =3D &s2mpg11_pmic_rd_table,
->         .volatile_table =3D &s2mpg11_pmic_volatile_table,
->         .precious_table =3D &s2mpg11_pmic_precious_table,
-> -       .num_reg_defaults_raw =3D S2MPG11_PMIC_LDO_SENSE2 + 1,
-> -       .cache_type =3D REGCACHE_FLAT,
-> +       .cache_type =3D REGCACHE_FLAT_S,
->  };
->
->  static const struct regmap_range s2mpg11_meter_registers[] =3D {
-> @@ -371,8 +365,7 @@ static const struct regmap_config s2mpg11_regmap_conf=
-ig_meter =3D {
->         .wr_table =3D &s2mpg11_meter_wr_table,
->         .rd_table =3D &s2mpg11_meter_rd_table,
->         .volatile_table =3D &s2mpg11_meter_volatile_table,
-> -       .num_reg_defaults_raw =3D S2MPG11_METER_LPF_DATA_NTC7_2 + 1,
-> -       .cache_type =3D REGCACHE_FLAT,
-> +       .cache_type =3D REGCACHE_FLAT_S,
->  };
->
->  struct sec_pmic_acpm_shared_bus_context {
->
-> --
-> 2.98.0.rc1.278.g4ba0cf19fe-goog
->
+From: Serhat Kumral <serhatkumral1@gmail.com>
+
+[ Upstream commit 0246639e79a4132b68cb41ba28e41333d7c742d0 ]
+
+db_tab->page[] has uarc_size / MTHCA_ICM_PAGE_SIZE elements, so valid
+doorbell indices are in the range [0, uarc_size / 8 - 1]. Allowing
+index == uarc_size / 8 results in an out-of-bounds access at
+db_tab->page[npages]. Use '>=' instead of '>' in the bounds check.
+
+Fixes: 56483ec1b702 ("[PATCH] IB uverbs: add mthca user doorbell record support")
+Signed-off-by: Serhat Kumral <serhatkumral1@gmail.com>
+Link: https://patch.msgid.link/20261023192348.11070-1-serhatkumral1@gmail.com
+Reviewed-by: Chenguang Zhao <zhaochenguang@kylinos.cn>
+Signed-off-by: Leon Romanovsky <leon@kernel.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/infiniband/hw/mthca/mthca_memfree.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/infiniband/hw/mthca/mthca_memfree.c b/drivers/infiniband/hw/mthca/mthca_memfree.c
+index f2734a5c5f26f..7ce36ed1c5fef 100644
+--- a/drivers/infiniband/hw/mthca/mthca_memfree.c
++++ b/drivers/infiniband/hw/mthca/mthca_memfree.c
+@@ -453,7 +453,7 @@ int mthca_map_user_db(struct mthca_dev *dev, struct mthca_uar *uar,
+ 	if (!mthca_is_memfree(dev))
+ 		return 0;
+ 
+-	if (index < 0 || index > dev->uar_table.uarc_size / 8)
++	if (index < 0 || index >= dev->uar_table.uarc_size / 8)
+ 		return -EINVAL;
+ 
+ 	mutex_lock(&db_tab->mutex);
+-- 
+2.53.0
+
+
+
