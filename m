@@ -1,53 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381436;
-	b=LTGAzGIEUNytF6SkItVoOWasw4PTOycGk1U2cvRB3U64uAsq2tBcu+MIsswdUXZc34TL
-	 YXvwgx+IRwtwY5I5rzG7p2SS67kLZXjJyJM0Gr0t69k1gyu+36uAsRkmOoQMN0KhnIjFx
-	 1UMjaem+GXFhVsURqfZWC1VJWcZ2HtgZMlIUcSpFU1DZVvWvqMeGFpDg2txEdr4+kkKon
-	 UVmyM1/YV4Nof3R83mmcFdQkhapxFwVECy0qVzIO+IVfum5qgGIAPTGJdiZCdyU0GJwFi
-	 2F9vzLhEGSL68RW3liuHaNQRh76iP8/6moQsdSeISEo9remGV7EXWkTmHWiMpK8z0EA==
+	t=1797381445;
+	b=vuWl4sUii/Ym5bcnnUP/S8A4MZw9Xzm4vcd0eUIJNbguSSzD53wqiMrZhh+Riqu9ZY9z
+	 daRBTZsgduefukbzU6h/Y71aI23S5NUJWPto9BGF3OdFwmBiRsKX/o9BbZQs16VH7H4O6
+	 0mTJ9N9J/wQ6T+41eYxZZd6dpGaiK95CvSoHD5kdQjZWNoajNYQ7AD4Gjq/AdK3EtC0lF
+	 rXGobgZihJKIlV4jIfSYUAiQGji3qPfsQEE3YgyStDeufEESGGQ9WU6k33afW1Ux5GsR8
+	 +3mUlcNtLnQ5GuiBMQYB2NzOw2lM6KRKp2jSnfOl+vvAep22qNofstpad/ABkSt59fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381436;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381445;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=mb3H8H/bGRR2+EKZehI8yKl+3tUkXWkTXAZ5Jaxb3yg=;
-	b=n/BwmJn5+QArujO8E7LkoKuanPzzBUi2DbBoBulRokE5beEtzSFPJPtOe9Q8ZmQnRItZ
-	 TXA2Z+uZq//DKrVKhtJjN89YMu6rVPEn51BP0cDs0r9s8JBRbiTiNR7SuUIn4xPJV7L2V
-	 eYv0hiE8ph8I9S9XVcs1XkTpsl4yEZsg2lS1NyyPHGTzSz5ntrMwQaHyJuVQ3uhnmoIkj
-	 pt8EtAWmqhyR8jt6jKSW93t8kOEnZjgByAGrRvljgeufe3wMGPbk9hKUvD5U9ZXUx1oQj
-	 sDcTIQ0OEm5kiLgpIRW+Za8aA43TafX2aYMSIEhX7tAqE5DhJbaclOk6IOshAw79xvw==
+	bh=d77NVBxBOFEsoBmklEE4HrwHwmjptrO4DBnQ8LiAMJ0=;
+	b=HszLxrFkyJStj1PUvbTVXZRTtiiYuvbpvYrzcfCb4MEMJHd4ZHD76VDFhJRmCIX6OTUB
+	 7TdFKH9luz9YD58mqVpui0ZdgobFYN2t0X3Zyl5yuN6q5WLE8u6UsXNH2fwsyVLbAeVVv
+	 s0mn6ZlH9nKD2krAmO4EsoZskFIuCPShNLyWIt+5vmffJTpf3PqfOf8fiBYrPsKi6mbsV
+	 i0OMTz7T1lPhpM5fyVMhYlcTZhKjsg1AsiUH5bqVwF6vMinnqSJvNH1bZkTDYB0VHBTFN
+	 DLxj0Hlx92BHKWAwojnLWzfJyPU9+9zbwSvBXlO9xRJLqDMpQfRTLo9veY3cZ+IZ+GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=04L4G7we;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uCFGZKqA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0ABE606A31D;
-	Wed, 16 Dec 2026 00:37:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB08606A31D;
+	Wed, 16 Dec 2026 00:37:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=04L4G7we
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD58B1F00936;
-	Wed, 16 Dec 2026 00:37:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=uCFGZKqA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA34F1F00936;
+	Wed, 16 Dec 2026 00:37:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381435;
-	bh=mb3H8H/bGRR2+EKZehI8yKl+3tUkXWkTXAZ5Jaxb3yg=;
+	d=linux-foundation.org; s=korg; t=1797381445;
+	bh=d77NVBxBOFEsoBmklEE4HrwHwmjptrO4DBnQ8LiAMJ0=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=04L4G7we0bd/uevTWpYTnC5XrHlC2h3n7dMuOyb4LUPYavO/qezEpVbOtLZVACHMm
-	 ijYeWtJe2MM2Owx2u4hJkIFc8CweIuIeEtBPUGnsuXS71ZzKNlI9TBpSUcm0yangHP
-	 bHdH5cZPVJEUcL4Evmt0DSovJNaGYbl4Un9ObHPk=
-Date: Tue, 15 Dec 2026 16:37:15 -0800
-To: mm-commits@vger.kernel.org,yuzhao@google.com,yuanchu@google.com,
-	weixugc@google.com,stable@vger.kernel.org,shakeel.butt@linux.dev,
-	ridong.chen@linux.dev,qi.zheng@linux.dev,mhocko@kernel.org,
-	kasong@tencent.com,hannes@cmpxchg.org,david@kernel.org,baoquan.he@linux.dev,
-	baolin.wang@linux.alibaba.com,baohua@kernel.org,axelrasmussen@google.com,
-	mason@kernel.org,akpm@linux-foundation.org
+	b=uCFGZKqAzpUgeCj0fbBrsuAyNSLMv2gj2ci9ZOb6+s2HsoHlNWSHWZqgp193D0i/g
+	 1phTZzP6PQlUEh/DXTVgVZWkd/FqNuj2/gwQcH5A4nppqHoMQuyp/CnFirtjbAgOfl
+	 oKiNjcYFw9HCWkvc64Q2mTuv28yN464XOeEOVurA=
+Date: Tue, 15 Dec 2026 16:37:24 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
+	vivek.kasireddy@intel.com,vbabka@kernel.org,surenb@google.com,
+	stable@vger.kernel.org,skhan@linuxfoundation.org,shy828301@gmail.com,
+	shakeel.butt@linux.dev,sashal@kernel.org,rppt@kernel.org,rostedt@goodmis.org,
+	roman.gushchin@linux.dev,ritesh.list@gmail.com,rientjes@google.com,
+	riel@surriel.com,rdunlap@infradead.org,rakie.kim@sk.com,pfalcato@suse.de,
+	peterx@redhat.com,osalvador@kernel.org,nao.horiguchi@gmail.com,
+	muchun.song@linux.dev,mhocko@suse.com,mgorman@suse.de,
+	matthew.brost@intel.com,mason@kernel.org,ljs@kernel.org,lihongfu@kylinos.cn,
+	lihongbo22@huawei.com,liam@infradead.org,lance.yang@linux.dev,
+	kraxel@redhat.com,kas@kernel.org,jthoughton@google.com,
+	joshua.hahnjy@gmail.com,joern@lazybastard.org,jinmengzhou22@gmail.com,
+	jiaqiyan@google.com,jgg@ziepe.ca,jannh@google.com,hughd@google.com,
+	harry@kernel.org,hannes@cmpxchg.org,guillaume@morinfr.org,gourry@gourry.net,
+	dave@stgolabs.net,corbet@lwn.net,byungchul@sk.com,brauner@kernel.org,
+	baolin.wang@linux.alibaba.com,baohua@kernel.org,azpijr@gmail.com,
+	axelrasmussen@google.com,apw@canonical.com,apopple@nvidia.com,
+	aneesh.kumar@kernel.org,almasrymina@google.com,ak@linux.intel.com,
+	airlied@redhat.com,aarcange@redhat.com,david@kernel.org,
+	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261129143759.96221-3-baohua@kernel.org>
-References: <20261129143759.96221-3-baohua@kernel.org>
-Subject: [merged mm-stable] mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch removed from -mm tree
-Message-Id: <20261216003715.BD58B1F00936@smtp.kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-2-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-2-c58829b0625c@kernel.org>
+Subject: [merged mm-stable] mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch removed from -mm tree
+Message-Id: <20261216003724.EA34F1F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,97 +73,199 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/mglru: test PG_lru before taking a folio reference
+     Subject: mm/hugetlb: restore the reservation if vma_needs_reservation() fails
 has been removed from the -mm tree.  Its filename was
-     mm-mglru-test-pg_lru-before-taking-a-folio-reference.patch
+     mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm/mglru: test PG_lru before taking a folio reference
-Date: Sun, 29 Nov 2026 22:37:58 +0800
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Subject: mm/hugetlb: restore the reservation if vma_needs_reservation() fails
+Date: Tue, 08 Dec 2026 15:49:54 +0100
 
-With MGLRU, reclaim that races with compaction for a folio can deadlock on
-the lruvec->lru_lock that it already holds.
+Patch series "mm/hugetlb: various fixes (2)", v3.
 
-isolate_folio() runs under the lru_lock.  It takes a reference, and drops
-it again if another isolator has already cleared PG_lru.  That folio_put()
-must not be the last one, since the free path takes the lru_lock if PG_lru
-is set.  But compaction can release the lru_lock while the folio is still
-on the list with PG_lru clear.  If the folio is truncated or unmapped
-meanwhile, the two isolators hold the only references:
+This is a bunch of hugetlb fixes, which I didn't want to send separately
+to not cause a mess on the list.  Most of them are from Sashiko reports,
+and some found while working on them.  Chris reported quite some as well.
 
-    isolate_migratepages_block()  evict_folios()
-    ============================  ==============
-    folio_get_nontail_page()
-    folio_test_clear_lru()
-    goto isolate_abort
-    lruvec_unlock_irqrestore()
-                                  lruvec_lock_irq()
-                                  isolate_folio()
-                                    folio_try_get()
-                                    folio_test_clear_lru() fails
-    folio_set_lru()
-    folio_put()
-                                    folio_put()
-                                      __page_cache_release()
-                                        folio_lruvec_lock_irqsave()
+I was able to reproduce and test most of them.
 
-The fix used here is to leave a folio alone if PG_lru is already clear,
-before a reference is taken, as isolate_lru_folios() does.  An isolator
-that clears PG_lru after that test has to take the lru_lock before it
-drops its own reference.
 
-[kasong@tencent.com: Improved the comment]
-Link: https://patch.msgid.link/20261129143759.96221-3-baohua@kernel.org
-Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
-Signed-off-by: Chris Mason <mason@kernel.org>
-Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
+This patch (of 32):
+
+When we fault in a folio in a shared hugetlb mapping at an index that is
+not reserved yet, for example because the mapping was created with
+MAP_NORESERVE, alloc_hugetlb_folio() is responsible for performing the
+hugetlb reservation for the folio's index in the reserve map.
+
+If something goes wrong before adding the folio to the page cache,
+restore_reserve_on_error() will call vma_needs_reservation(), which can
+fail to allocate a file_region in corner cases.
+
+In that case, we will leave the reserve map unchanged and free the folio
+without HPG_restore_reserve. Consequently, nothing backs the reservation.
+The same happens on a min_size= mount if alloc_hugetlb_folio() took the
+reservation from the subpool minimum: the folio then has
+HPG_restore_reserve, but we clear it when vma_needs_reservation() fails.
+
+When we later try again to allocate+populate the page cache, we will
+consume the reservation for that index in the reserve map, although we
+never accounted for a reservation. This will underflow resv_huge_pages
+and the subpool usage.
+
+Reproduced both cases with fault-injection, failing the file_region
+allocation in restore_reserve_on_error() when the first UFFDIO_COPY
+attempt into a MAP_SHARED|MAP_NORESERVE mapping fails:
+
+(1) memfd, after the retry:
+
+	HugePages_Rsvd: 0 -> 18446744073709551615
+
+(2) hugetlbfs mount with min_size=, after unmounting:
+
+	HugePages_Rsvd: 0 -> 18446744073709551615
+
+Let's fix it by setting or keeping HPG_restore_reserve for folios in
+shared mappings in this unlikely error case, such that free_huge_folio()
+will restore the reservation.
+
+Restructure the code to make it at least a little bit easier to
+understand.
+
+This has low urgency, as the file_region allocation is very unlikely to
+fail.
+
+Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-2-c58829b0625c@kernel.org
+Fixes: 846be08578ed ("mm/hugetlb: expand restore_reserve_on_error functionality")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-Signed-off-by: Kairui Song <kasong@tencent.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Acked-by: Kairui Song <kasong@tencent.com>
-Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Michal Hocko <mhocko@kernel.org>
-Cc: Qi Zheng <qi.zheng@linux.dev>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Cc: Muchun Song <muchun.song@linux.dev>
+Cc: Oscar Salvador <osalvador@kernel.org>
+Cc: Hongfu Li <lihongfu@kylinos.cn>
+Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
+Cc: Mina Almasry <almasrymina@google.com>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Naoya Horiguchi <nao.horiguchi@gmail.com>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Michal Hocko <mhocko@suse.com>
+Cc: Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <skhan@linuxfoundation.org>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Hugh Dickins <hughd@google.com>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Dave Airlie <airlied@redhat.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Andy Whitcroft <apw@canonical.com>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: Barry Song <baohua@kernel.org>
+Cc: Andrea Arcangeli <aarcange@redhat.com>
+Cc: Lorenzo Stoakes <ljs@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Jann Horn <jannh@google.com>
+Cc: Guillaume Morin <guillaume@morinfr.org>
+Cc: Yang Shi <shy828301@gmail.com>
+Cc: James Houghton <jthoughton@google.com>
+Cc: Rik van Riel <riel@surriel.com>
+Cc: Harry Yoo <harry@kernel.org>
+Cc: Lance Yang <lance.yang@linux.dev>
 Cc: Axel Rasmussen <axelrasmussen@google.com>
-Cc: Yuanchu Xie <yuanchu@google.com>
-Cc: Wei Xu <weixugc@google.com>
-Cc: Baoquan He <baoquan.he@linux.dev>
-Cc: Ridong Chen <ridong.chen@linux.dev>
-Cc: Yu Zhao <yuzhao@google.com>
+Cc: Peter Xu <peterx@redhat.com>
+Cc: Sasha Levin <sashal@kernel.org>
+Cc: Kiryl Shutsemau <kas@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Hongbo Li <lihongbo22@huawei.com>
+Cc: Gregory Price <gourry@gourry.net>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
+Cc: Rakie Kim <rakie.kim@sk.com>
+Cc: Ying Huang <ying.huang@linux.alibaba.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: Byungchul Park <byungchul@sk.com>
+Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Andi Kleen <ak@linux.intel.com>
+Cc: David Rientjes <rientjes@google.com>
+Cc: Joern Engel <joern@lazybastard.org>
+Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+Cc: Gerd Hoffmann <kraxel@redhat.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Chris Mason <mason@kernel.org>
+Cc: Jiaqi Yan <jiaqiyan@google.com>
+Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- mm/vmscan.c |    9 +++++++++
- 1 file changed, 9 insertions(+)
+ mm/hugetlb.c |   39 ++++++++++++++++++++-------------------
+ 1 file changed, 20 insertions(+), 19 deletions(-)
 
---- a/mm/vmscan.c~mm-mglru-test-pg_lru-before-taking-a-folio-reference
-+++ a/mm/vmscan.c
-@@ -4792,6 +4792,15 @@ static bool isolate_folio(struct lruvec
+--- a/mm/hugetlb.c~mm-hugetlb-restore-the-reservation-if-vma_needs_reservation-fails
++++ a/mm/hugetlb.c
+@@ -2731,21 +2731,27 @@ void restore_reserve_on_error(struct hst
  {
- 	bool success;
+ 	long rc = vma_needs_reservation(h, vma, address);
  
-+	/*
-+	 * If PG_lru is set, the folio_put() below can't be the last one and
-+	 * free the folio: whoever clears the flag keeps its reference until
-+	 * it sets the flag again or takes the folio off the list, and it has
-+	 * to take the lru_lock we hold before it can do either.
-+	 */
-+	if (!folio_test_lru(folio))
-+		return false;
+-	if (folio_test_hugetlb_restore_reserve(folio)) {
+-		if (unlikely(rc < 0))
+-			/*
+-			 * Rare out of memory condition in reserve map
+-			 * manipulation.  Clear hugetlb_restore_reserve so
+-			 * that global reserve count will not be incremented
+-			 * by free_huge_folio.  This will make it appear
+-			 * as though the reservation for this folio was
+-			 * consumed.  This may prevent the task from
+-			 * faulting in the folio at a later time.  This
+-			 * is better than inconsistent global huge page
+-			 * accounting of reserve counts.
+-			 */
++	if (unlikely(rc < 0)) {
++		/*
++		 * Rare out of memory condition in reserve map manipulation.
++		 *
++		 * In shared mappings, the reserve map has the reservation for
++		 * this index, so let folio freeing code restore it.
++		 *
++		 * Otherwise, don't restore the reservation, making it appear
++		 * as though it was consumed. This may prevent the task from
++		 * faulting in the folio at a later time, but is better than
++		 * inconsistent global huge page accounting of reserve counts.
++		 */
++		if (vma->vm_flags & VM_MAYSHARE)
++			folio_set_hugetlb_restore_reserve(folio);
++		else
+ 			folio_clear_hugetlb_restore_reserve(folio);
+-		else if (rc)
++		return;
++	}
 +
- 	/* raced with release_pages() */
- 	if (!folio_try_get(folio))
- 		return false;
++	if (folio_test_hugetlb_restore_reserve(folio)) {
++		if (rc)
+ 			(void)vma_add_reservation(h, vma, address);
+ 		else
+ 			vma_end_reservation(h, vma, address);
+@@ -2770,11 +2776,6 @@ void restore_reserve_on_error(struct hst
+ 				 * on a subsequent allocation.
+ 				 */
+ 				folio_set_hugetlb_restore_reserve(folio);
+-		} else if (rc < 0) {
+-			/*
+-			 * Region cache allocation can fail even if an entry exists.
+-			 * Leave the flag and reserve map unchanged.
+-			 */
+ 		} else {
+ 			/*
+ 			 * No reservation present, do nothing
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from david@kernel.org are
 
-mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
-mm-mlock-dont-mlock-zone_device-folios.patch
-mm-madvise-stop-madv_guard_install-on-a-fatal-signal.patch
 
