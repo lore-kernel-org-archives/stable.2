@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456335;
-	b=AYvdaI3REvqfSB1b8GvQWw7xZAdwFsha1tn1qnAOaxbIdMnfYOSWWFT0ZBYT/plXfs8g
-	 StN8CiCnCLJknCQVO74gpeGdhJzMEGsptY0Jq0vIWDNVobGfiBjaw5upLUv8Sd0RfGE95
-	 mWwzurMMJaesLylEH3Wo4VunayGu0GW0grlPDJZoAG+3XNb7Kp3y8nhXOJTciUbEb8M94
-	 wT7tvxqI8qb+ahTciq8qPhxb9vyLB9e2n5tG/luCQy5M9ZEds/a2LGORnFSFUljMZAJ4m
-	 SvK2TU+P4CgOILDFVMGkwWbD6LCCaXBaiq3/JPL2bzUuGexw/jJqAuzMwzaoEj5V2Aw==
+	t=1797456368;
+	b=NAVRMPPAPM/1I7xtZXOcuHAmyQQjzNjgyiRIJHvWG/fHv8WHzSoa7zE5D4F43iBUzXD8
+	 kmtjO5jj7ip6mOp2GfskQILwy0Fpvbl2wH39CW+Z9lvC2PcRwSiH/aZDU2pLPgmXU3+VN
+	 wE7YOx5v/y7y2TjbUQqupcgdWaMdNtHaShQRJdjIO0JXU/gSIOE6Hxw4Y2x9CrPdceXQ3
+	 PzkwCCJ5Ie2rpYAxMaUC4dzV2FkQTJYGGYhFMSA1CuMKnEYF5BCz0qXDS8gB/fAYdMlPw
+	 x1h1P6B4G+D6IxkBQeZ4Rmi1gx1ujyw3UDN3Uc9Ce+WSWJqdXU/3WKhoxAwfhY0MXMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456335;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=GwgTyOeDwFEds4zMdDGm2a9D6xOWQExrYaoQFByj03U=;
-	b=kUHntc+St+f6iZUD5vAz0qoSSBnabfNoU72eB5I+35B1CnKB2rj231YhAtyhOrt4a/5Q
-	 1xd/gmIKooh6rxLaXrPEeYNPrUv9HETGTpDCPh97MxoCpQ/O2nB/6HChstMUdUJEtWJ7J
-	 NXim8n62vJ5ZseGz+9NoX4pIyudPVtRZWVfIf+n/ghviSn0F8vEQiNN4CSrM2CZU+rx8e
-	 I57PLVhUvI0O3gPxfPOmf9Q2BgxSG3AynKn6S7Yo14yR1UWNGY5exg/M5goLkmjT2K21o
-	 Rdi6v1KlnDQ9rwmY9bg4UEbBuZLVmeN2J4MNJRmxkAkCZIKzzF0M43m0x9xqCGIM6ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456368;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ml0du0GvmskfWsokHgKkkZl1LV84Ha13zf4RnuTaoBA=;
+	b=JZyHDt0ZU7sMwEC3wdem6NleGqRTzC+5hgcKQK7ZNOOBYCQ+RSLrPUqJiCWvsv0kiI2m
+	 j8aVnlDD0+H6Mj7XhdCBFh4O6GTbOVi2n5PUzBU+msWIPG7mDSF+dEovc51HNrRrjwEFN
+	 XBTrTCLdq2afxh8V37Bl9nSJQOTGisx8ZnqMVA6v+DEt30ZZYbyZMIcAxBQN0CTvvWkX8
+	 cQX5EEqA2un3Pu1cvr26c7vZ+5Jbjpie78lNXgiPGW9NEkFsJmH/cO07JtQ/mq8GixRvK
+	 kvvj+Bo/D2qzz9ghPheejQF6lDPufgA8vZCMYHxDn/vG66Jm66rO8i86t09XKoxra6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0gxkJRi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRImatob;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E6A6606A332
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:25:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8A1A606A32E
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:26:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X0gxkJRi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DD871F00936;
-	Wed, 16 Dec 2026 21:25:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TRImatob
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CDF01F01562
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:26:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797456334;
-	bh=GwgTyOeDwFEds4zMdDGm2a9D6xOWQExrYaoQFByj03U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X0gxkJRiONu5BE9v22gcUf8SluYOlKTWC0uMz90g8P3TWrEjezTH52Oyr/1VCYoTe
-	 B7p69ApvWk04+ZxTtyilBq9FfIeQf61XxjIqQYhlF2gXPejjdj5dKV+kSpT0N1P1K8
-	 eAkr3UMZOcTav7K6Wbjjv60kPucugAOVEOjZ8Itb5WcGsl+mz44m1y+2lC7cBYjORq
-	 +8pg93BxILRIro1nCPw7RxoKaiui7Sf9FpQbRac/FwdmtH22YPY4j96ZjY+8qgK1ql
-	 TYLg9tPeGsd1AiQyPi86BK0SanF3Rrj2pvkaQ9nzrqowuJQiU7+CUdKyZpssCwUr9o
-	 gbLbv6rC+4j3A==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Zhan Xusheng <zhanxusheng@xiaomi.com>,
-	"Uladzislau Rezki (Sony)" <urezki@gmail.com>,
-	"Harry Yoo (Meta)" <harry@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] mm/slab: don't queue the page cache work under krcp->lock
-Date: Wed, 16 Dec 2026 16:25:32 -0500
-Message-ID: <20261216212506.1917445-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121522-book-why-53ce@gregkh>
-References: <2026121522-book-why-53ce@gregkh>
+	s=k20260515; t=1797456368;
+	bh=ml0du0GvmskfWsokHgKkkZl1LV84Ha13zf4RnuTaoBA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=TRImatobV3ao0VvooLiLVeHccR1349OOb5gfNRDVP3pYJrcuZu8itLsp7M4FWmv8t
+	 B3AC9z84uh+Ptz060cQQXx3kRMxbM6OPXCXajeobfZcQgCj61IJ25HAk2GUwTAtLrh
+	 mOGwzYrv41GOODREjTSVrrCvoQQhdF5S53YffW8d9YkXx7kNWvW7gFrb86vifaRwEd
+	 U9dlDFrm9evpr4/Nprw3w1QLFi6LiNwqAo4vrZg5T9ySboCpzZoY55awZZ95+4Ps2m
+	 Gtm/aAHOhWzI2NFMyW3aQz5UWB9/bv5VDPxpl46zVuG7Uk4mH5up/jXu+diW4WZ3a8
+	 3yczw4utXLcMQ==
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3b02ef6d3fbso769541fa.3
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:26:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEoUgMo4epPkfxTnSw0Inr8GE/sOCZgW+uoSkSWEKx9+u4qeeO3QHN59OwNrRVC0DQLOumlVVc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGvmmmVxVdIYBYUjiORlbJeMFutMPbIB7bXxCZLhYoYdlITSh6W
+	79gbSFFpvmT6gweeqKUHMQRLUGP/3XCy3+tZaDsYShXx/bocHu0+l0gnAxgR7zBSgFiImgvohwH
+	L2+Qgf5psacIpHki+NX9ozGweVA3xU1g=
+X-Received: by 2002:a05:651c:b10:b0:3b0:40af:b701 with SMTP id
+ 38308e7fff4ca-3ba052847demr10684501fa.1.1797456366752; Wed, 16 Dec 2026
+ 13:26:06 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,87 +59,130 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261216141343.1552280-1-usama.arif@linux.dev> <8857bf29-0d34-4e87-9b63-53f4941a1700@suse.com>
+In-Reply-To: <8857bf29-0d34-4e87-9b63-53f4941a1700@suse.com>
+From: Filipe Manana <fdmanana@kernel.org>
+Date: Wed, 16 Dec 2026 21:25:30 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H4_ACeiWNVP5n8egJKSXjdowB+ZzdH4JQep7gmuvKkVSA@mail.gmail.com>
+X-Gm-Features: Aa3M54ov5DikYgYmQqyV5JkqMRxiF9HJMgFQTjL5ZLppbAmZXy-9DfYCotndJEc
+Message-ID: <CAL3q7H4_ACeiWNVP5n8egJKSXjdowB+ZzdH4JQep7gmuvKkVSA@mail.gmail.com>
+Subject: Re: [PATCH] btrfs: keep the blkcg association of mirrored write clones
+To: Qu Wenruo <wqu@suse.com>
+Cc: Usama Arif <usama.arif@linux.dev>, dsterba@suse.com, linux-btrfs@vger.kernel.org, 
+	mason@kernel.org, johannes.thumshirn@wdc.com, boris@bur.io, 
+	josef@toxicpanda.com, tj@kernel.org, loemra.dev@gmail.com, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+On Wed, Dec 16, 2026 at 9:21=E2=80=AFPM Qu Wenruo <wqu@suse.com> wrote:
+>
+>
+>
+> =E5=9C=A8 2026/12/17 00:43, Usama Arif =E5=86=99=E9=81=93:
+> > btrfs_submit_mirrored_bio() writes the last mirror with the original bi=
+o
+> > and every other mirror with a clone from bio_alloc_clone(NULL, ...).
+> > __bio_clone() copies the blkcg association only to a clone that has a
+> > bdev, so bio_set_dev() later associates these clones with the blkcg of
+> > the submitting task instead of the one wbc_init_bio() gave the original=
+.
+> >
+> > The copies of one write are thus charged to different cgroups whenever
+> > the data is written back from outside the cgroup that owns it.  When th=
+e
+> > flusher writes back a cgroup's data on DUP, RAID1* or RAID10, only the
+> > last copy is charged to that cgroup and the others go to the root
+> > cgroup.  On DUP the cgroup pays for half of its writes, and io.max,
+> > io.latency and iocost on a device holding one of the other copies of a
+> > RAID1* or RAID10 chunk do not see them at all.  Data submitted by the
+> > async compression workers is not affected, as they attach themselves to
+> > the owner's blkcg.
+> >
+> > Tree blocks are split the other way round: they belong to the root
+> > cgroup, but when a task writes them from fsync or a transaction commit,
+> > the copies other than the last are charged to that task.
+> >
+> > Pass the bdev of the target device, as was done before the clone lost
+> > it, so that every copy inherits the association of the original bio.
+> > stripes[].dev is never NULL, and btrfs_submit_dev_bio() still fails the
+> > clone when the device is missing.  All copies of a tree block now go to
+> > the root cgroup, as with single-copy metadata: 2000 4 KiB fsyncs from
+> > one cgroup on -m dup were charged 151 MiB before and 16 MiB after.
+> >
+> > In a VM with mkfs.btrfs -d dup and io.max wbps=3D32MiB/s on the writer'=
+s
+> > cgroup, syncing 64 MiB of its dirty data from the root cgroup (128 MiB
+> > on the device) took 2.0 s before and 4.0 s after.
+> >
+> > Fixes: c3a62baf21ad ("btrfs: use chained bios when cloning")
+> > CC: stable@vger.kernel.org
+> > Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> > ---
+> >   fs/btrfs/bio.c | 9 ++++++---
+> >   1 file changed, 6 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
+> > index afff5811c8fc58..9928d203772f68 100644
+> > --- a/fs/btrfs/bio.c
+> > +++ b/fs/btrfs/bio.c
+> > @@ -507,6 +507,7 @@ static void btrfs_submit_mirrored_bio(struct btrfs_=
+io_context *bioc, int dev_nr)
+> >   {
+> >       struct bio *orig_bio =3D bioc->orig_bio, *bio;
+> >       struct btrfs_bio *orig_bbio =3D btrfs_bio(orig_bio);
+> > +     struct btrfs_device *dev =3D bioc->stripes[dev_nr].dev;
+> >
+> >       ASSERT(bio_op(orig_bio) !=3D REQ_OP_READ);
+> >
+> > @@ -515,11 +516,13 @@ static void btrfs_submit_mirrored_bio(struct btrf=
+s_io_context *bioc, int dev_nr)
+> >               bio =3D orig_bio;
+> >               bio->bi_end_io =3D btrfs_orig_write_end_io;
+> >       } else {
+> > -             /* We need to use endio_work to run end_io in task contex=
+t. */
+> > -             bio =3D bio_alloc_clone(NULL, orig_bio, GFP_NOFS, &btrfs_=
+bioset);
+> > +             /* Only a clone with a bdev inherits the blkcg of orig_bi=
+o. */
+> > +             bio =3D bio_alloc_clone(dev->bdev, orig_bio, GFP_NOFS,
+> > +                                   &btrfs_bioset);
+> >               bio_inc_remaining(orig_bio);
+> >               btrfs_bio_init(btrfs_bio(bio), orig_bbio->inode,
+> >                              orig_bbio->file_offset, NULL, NULL);
+> > +             /* We need to use endio_work to run end_io in task contex=
+t. */
+>
+> Is this new comment related?
 
-[ Upstream commit 0983f88e2d6d734dc35cd9ba4f4c3b4082555024 ]
+The comment was just moved to a better place. It was right above
+bio_alloc_clone(), but it's related to where the patch is placing it.
 
-Commit 56292e8609e3 ("rcu/tree: Defer kvfree_rcu() allocation to a
-clean context") deferred page allocations to a workqueue. To avoid
-deadlocks with the scheduler, it used hrtimer to queue the work instead
-of queueing it directly.
-
-Commit d0bfa8b3c411 ("kvfree_rcu: Release a page cache under memory
-pressure") later added a backoff mechanism under memory pressure, but
-did not consider that queue_delayed_work() with delay = 0 immediately
-queues the work and introduced the deadlock commit 56292e8609e3 tried to
-avoid.
-
-run_page_cache_worker() runs under krcp->lock, from kvfree_call_rcu()
-callers that may hold more, such as set_cpus_allowed_force() under
-pi_lock, so it kicks the refill work from an hrtimer. Under memory
-pressure it instead queues the work with a delay of
-rcutree.rcu_delay_page_cache_fill_msec, which may be 0, and a zero delay
-queues it at once, taking pool->lock under krcp->lock.
-
-With the delay set to 0, calling kvfree_rcu() on vmalloc memory under
-pi_lock after a drop_caches makes lockdep report:
-
-  Chain exists of:
-    &pool->lock --> &p->pi_lock --> krc.lock
-
-A zero delay also defeats the backoff, which is there to defer the
-refill under memory pressure.  Clamp the delay to [1:100000] ms, so that
-queue_delayed_work() always arms a timer, and update the documented
-range.
-
-Fixes: d0bfa8b3c411 ("kvfree_rcu: Release a page cache under memory pressure")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
-Link: https://patch.msgid.link/20261120083707.296481-2-zhanxusheng1024@gmail.com
-Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-[ sashal: adapted the kvfree_rcu_init() changes to kfree_rcu_batch_init() ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- Documentation/admin-guide/kernel-parameters.txt | 2 +-
- kernel/rcu/tree.c                               | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 50e988c8995fc..a244dffc19922 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -4908,7 +4908,7 @@
- 	rcutree.rcu_delay_page_cache_fill_msec= [KNL]
- 			Set the page-cache refill delay (in milliseconds)
- 			in response to low-memory conditions.  The range
--			of permitted values is in the range 0:100000.
-+			of permitted values is in the range 1:100000.
- 
- 	rcutree.rcu_divisor= [KNL]
- 			Set the shift-right count to use to compute
-diff --git a/kernel/rcu/tree.c b/kernel/rcu/tree.c
-index 8ec6958b5d817..2eba1d435e3c7 100644
---- a/kernel/rcu/tree.c
-+++ b/kernel/rcu/tree.c
-@@ -5005,12 +5005,12 @@ static void __init kfree_rcu_batch_init(void)
- 	int cpu;
- 	int i, j;
- 
--	/* Clamp it to [0:100] seconds interval. */
--	if (rcu_delay_page_cache_fill_msec < 0 ||
-+	/* Clamp it to [1:100000] milliseconds interval. */
-+	if (rcu_delay_page_cache_fill_msec < 1 ||
- 		rcu_delay_page_cache_fill_msec > 100 * MSEC_PER_SEC) {
- 
- 		rcu_delay_page_cache_fill_msec =
--			clamp(rcu_delay_page_cache_fill_msec, 0,
-+			clamp(rcu_delay_page_cache_fill_msec, 1,
- 				(int) (100 * MSEC_PER_SEC));
- 
- 		pr_info("Adjusting rcutree.rcu_delay_page_cache_fill_msec to %d ms.\n",
--- 
-2.53.0
-
+>
+> Otherwise looks good to me.
+>
+> Reviewed-by: Qu Wenruo <wqu@suse.com>
+>
+> I can remove the unrelated comment during merge.
+>
+> Thanks,
+> Qu
+>
+> >               bio->bi_end_io =3D btrfs_clone_write_end_io;
+> >       }
+> >
+> > @@ -527,7 +530,7 @@ static void btrfs_submit_mirrored_bio(struct btrfs_=
+io_context *bioc, int dev_nr)
+> >       bio->bi_iter.bi_sector =3D bioc->stripes[dev_nr].physical >> SECT=
+OR_SHIFT;
+> >       bioc->stripes[dev_nr].bioc =3D bioc;
+> >       bioc->size =3D bio->bi_iter.bi_size;
+> > -     btrfs_submit_dev_bio(bioc->stripes[dev_nr].dev, bio);
+> > +     btrfs_submit_dev_bio(dev, bio);
+> >   }
+> >
+> >   static void btrfs_submit_bio(struct bio *bio, struct btrfs_io_context=
+ *bioc,
+>
+>
