@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445488;
-	b=1LYwaXKKDpWPpzZL1qL4zs/jDPTY0icoU0GSXuiWn6GsahneDe8Yf/OLZmSI1tb80E0g
-	 Bg4x2wTlZL+J8TPTA2RNRMGnjue7qvxKFee1ndnp84ylBXuGnQdqWXspHpDNC5T3U/TsO
-	 VL/StLdl3f1RI7S/yi128os/mdbQGSunh5G1cbBXodjICzXfzy+FfHW2sxZ4CW0YWgxWw
-	 JoeL8L0x+ubT1ElwFYE+wXpnxbWlXMKI4+CBI/hwbvbdIvY71iiFMCYUtdgb3UzmVp0Bc
-	 qPQtYK/cnmAh+eA6A7s1XFCGIocaL8mIDrgtl1Ys9X9vUPDJvilfwrEC4Dm29JKW55w==
+	t=1797445490;
+	b=ZIjJkADRFt03F3caUe8K3jxD7xHLHqMLa6JCE4YEILWC84+MF/Ixh2LNDmT7VIWxTwvf
+	 dOuwMLvegRtIpABeeCdedwq9l5kEHAx1wQm85A4mEgpYTPjbdobuG2MToyfZNS1KQukvz
+	 rhNfKFttF9M/EI6c1ZZQkL1HI4hMxCA9E739JWG4H50ZaV1+bwC11BenJ8ya1m23Isp3Y
+	 F5gBHkUV8FgqugAUBmccayCFINKW5dwMvlmLqddPs/m6vAC7rFVknjGFIWNJmh7Wt6oT1
+	 vQDkTNYYeULOzLrpPzozK4vblE8jqxCXIO1GaGiYr5p8e0cEaMIelWAKTDbPc43EU2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445490;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Estnm6At0dES6DANtmFcWTYcyrVcwPj82S/MB5swEqw=;
-	b=papkRgbk1Q1sE7NvT8JiChVK0eq6cU7FM4TznUkxCkT+JTMZCdCgTrNs4jFa3Dg9Ul6Y
-	 GHCn9wmZ+hlO69vKG9XGIt7sANe7Z0SLnoSsTU+5aRtH+Ygow1z42tb8vLL6S2Tp+Ethz
-	 F3JSaShT/LO2mFIKPMK2zMs02/uF2kipNxz/uz/W3gtajDNRcrtHcqWJtcne4h8g7JlHQ
-	 uWyaYLxf2A8cpmD/ZYHR14lkb/j8XoxYAkd43fAl7JlR1Slq30QQxfSYuQDSTnItNT0LG
-	 AbgPfCWvdQzXPQPFsLwmwkxuKzLfPi4av93PaB6SDRW6mlNwisXDB2UvnIXKpHakKsg==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=b1NHLI110CoHYCNQ46jdjSMK0UEoWDbYLym4qIi8FxA=;
+	b=069XIY7DmNy2C+dKy7BQoDRcVHSOSoJhiQjPvkyN0UBZt2t09gQjWMh3MuIfpWft7sMa
+	 g/0bVrvEgj5Go1XT/cybE2f0LvhTrI3y/wq5OjS58RhjffPRBpGLWj0iohVbD5YvP5DE4
+	 9pKwsD5kUcIdLHfA+onck2PvV8XN/vj1lsDYoI8JfYYyGxfrXQzZba3j7jVTdhsbNRyp6
+	 9uIVB4KB0kVfe4cPmv8Un8uyHGm8u+5E3FIyWs/9qgvtGWJ0b0gdztM1teb3q6sWc/TCM
+	 2Z2Pj3ltBxiyA+WiQ4BD2ySelFnvqI1oCafxzzJ8AdaSLzxjlTrjdSKgQNah5WB1Shw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdG9oYCk;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s83qzD9K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A7AC606A320;
-	Wed, 16 Dec 2026 18:24:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26CC2606A32C;
+	Wed, 16 Dec 2026 18:24:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdG9oYCk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFC5D1F01565;
-	Wed, 16 Dec 2026 18:24:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797445487;
-	bh=Estnm6At0dES6DANtmFcWTYcyrVcwPj82S/MB5swEqw=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=s83qzD9K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BBC21F00936;
+	Wed, 16 Dec 2026 18:24:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797445490;
+	bh=b1NHLI110CoHYCNQ46jdjSMK0UEoWDbYLym4qIi8FxA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cdG9oYCkt1X62ee9sWRvg6KNurstnU5adQoFK6Rdxs7QfnUq6ck4xR0sTD5t9Yf4t
-	 PjKx4baq2HuyRf0nTOKKXrjiVeNXEcv1gtaEb8/YtoHmDKc6dCjET5UNvyolqLzgNE
-	 grHEjjwovn5O4MXkc0aL+TKUpTZsJA0ZcaWDdd3lyVNzQyZs/6TF7VAASHdr7251ca
-	 bmaR7YXCbro2vFIGPVwwGkX1bpYJSLqpg94VpnDB9NQbgiPFdUMRfHOdvu1uSc+ScE
-	 sZiYZ2yHL14wjrJ6Ai6sEbdpnGkAM99S3ccw6RzKvZ1WPUvcQyQdlIdCwTdWRI/Bse
-	 l4fxRGJL9lzyw==
-From: Eric Dumazet <edumazet@kernel.org>
-To: "David S . Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>
-Cc: David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	Eric Dumazet <edumazet@kernel.org>,
-	stable@vger.kernel.org
-Subject: [PATCH net 2/2] ipmr: do not keep skb->dev in queued netlink route queries
-Date: Wed, 16 Dec 2026 19:24:36 +0100
-Message-ID: <20261216182437.466120-3-edumazet@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216182437.466120-1-edumazet@kernel.org>
-References: <20261216182437.466120-1-edumazet@kernel.org>
+	b=s83qzD9KUTWQBNb1uSPAdO3xLC00I80HnneE0DnEbs4F/PHmv2y28hmxB53EiHu8h
+	 //Ht6JfEqql9IshLf+DctT5cbU+c6wZ3mfN9x2xhSHn8NKe+Uje7egGmR/zuxjgVWt
+	 nN4uUoLmn7FqYCzlNh25N7BKiaWGB8M87ZlTrykE=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Juan Agustin Niccolini <juanagusnicco@gmail.com>,
+	Paolo Abeni <pabeni@redhat.com>
+Subject: [PATCH 6.1 452/540] tun: clear the socket file pointer on release to fix a struct file UAF
+Date: Wed, 16 Dec 2026 15:51:49 +0100
+Message-ID: <20261216145258.779997156@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
+References: <20261216145245.998752809@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,74 +63,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When an RTM_GETROUTE request with RTA_IIF targets a multicast
-destination that has no MFC entry, ipmr_get_route() copies the request
-skb and queues the copy on the nl_queries list of an unresolved cache
-entry, until the route is resolved or the entry expires, ten seconds
-later.
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-The copy inherits skb->dev from the request, and ipmr_cache_unresolved()
-sets it again. This device was found with dev_get_by_index_rcu() in
-inet_rtm_getroute() and no reference is held on it. ipmr_device_event()
-only removes the vif when the device is unregistered, the queued skbs
-are left alone.
+------------------
 
-ipmr_cache_resolve() and ipmr_destroy_unres() later send these skbs
-with rtnl_unicast(). netlink_unicast() runs the socket filter of the
-receiver, and filters can dereference skb->dev (SKF_AD_IFINDEX and
-SKF_AD_HATYPE for classic BPF, __sk_buff->ifindex for eBPF). If the
-device was unregistered and freed while the query was queued, this is a
-use-after-free read.
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 
-Nothing needs skb->dev once a netlink query is queued:
-ipmr_cache_report() runs before that point, and the resolve and expiry
-paths only fill and send the netlink message. Clear the pointer for
-netlink queries.
+commit 14eed1b19c6680dd9c8f6d8db5092a5fdeacb123 upstream.
 
-Regular packets waiting on the unresolved list are not changed by this
-patch.
+tun_chr_open() stores the file in the socket embedded in the tun_file,
+and nothing clears it when the file is released. A packet written to
+the fd is charged to that socket and keeps it alive, so the socket can
+outlive the file. For a packet that is still in the stack after
+close(), sk->sk_socket->file points to a freed struct file.
 
-IPv6 is not affected: inet6_rtm_getroute() does not set skb->dev on the
-skb passed to ip6mr_get_route(), which then returns -ENODEV before
-queueing anything.
+xt_owner, nft_meta, nfnetlink_log, nfnetlink_queue, nf_log_syslog and
+cls_flow follow that pointer to read file->f_cred, a use-after-free:
 
-This was discovered by an AI coding assistant during code review, while
-analysing a similar issue in inet_rtm_getroute() reported by Manas. The
-issue was not triggered, there is no reproducer.
+  BUG: KASAN: slab-use-after-free in __nfqnl_enqueue_packet+0x33d0/0x38c0
+  Read of size 8 at addr ff11000010d09930 by task tun_nfqueue_uaf/270
 
-The ipmr and fib selftests (forwarding/ipmr,
-forwarding/router_multicast.sh, fib_tests.sh, fib_rule_tests.sh,
-fib-onlink-tests.sh, fib_nexthops.sh, fib_nexthop_multiprefix.sh and
-fib_nexthop_nongw.sh) pass on a KASAN kernel with this patch applied,
-with no new warnings; they do not exercise the device removal needed to
-hit this bug.
+An unprivileged user can trigger this from a user and network
+namespace, by queueing the frames of a bridged tun device (IFF_TAP) to
+nfnetlink_queue with NFQA_CFG_F_UID_GID, closing the fd and requeueing
+a frame with NF_REPEAT. nfnetlink_queue reports the fsuid and fsgid it
+finds through f_cred, so once the freed memory has been reused for data
+the user controls, f_cred is an address of the user's choosing and the
+eight bytes stored there are returned: an arbitrary kernel memory read.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+__tun_detach() used to clear the pointer. Commit 66d1b9263a37 ("tun:
+don't zeroize sock->file on detach") removed that in favour of
+sock_release(), which already skipped the tun socket by then and which
+tun no longer calls.
+
+Fix this by clearing the pointer in tun_chr_close(), as
+__sock_release() does for other sockets. vhost-net also uses the
+pointer, but only while it holds a reference to the file.
+
+Trees before v7.1 need the clear to be done under sk_callback_lock,
+which the netfilter readers still take there.
+
+Fixes: 66d1b9263a37 ("tun: don't zeroize sock->file on detach")
+Cc: stable@vger.kernel.org # needs adjustments for <= 7.0
+Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Link: https://patch.msgid.link/20261128174844.53113-2-juanagusnicco@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/ipv4/ipmr.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/net/tun.c |    1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/net/ipv4/ipmr.c b/net/ipv4/ipmr.c
-index 9c7c8a74c988815593119d94161e23a228e67fdc..4fb9d156b93abd0436f58362cf22aba0c7934400 100644
---- a/net/ipv4/ipmr.c
-+++ b/net/ipv4/ipmr.c
-@@ -1230,7 +1230,13 @@ static int ipmr_cache_unresolved(struct mr_table *mrt, vifi_t vifi,
- 		goto err;
- 	}
+--- a/drivers/net/tun.c
++++ b/drivers/net/tun.c
+@@ -3577,6 +3577,7 @@ static int tun_chr_close(struct inode *i
+ {
+ 	struct tun_file *tfile = file->private_data;
  
--	if (dev) {
-+	if (nl_query) {
-+		/* Netlink queries can sit in the queue long after
-+		 * the RCU section ends, and no reference is held on
-+		 * the device: do not keep a pointer to it.
-+		 */
-+		skb->dev = NULL;
-+	} else if (dev) {
- 		skb->dev = dev;
- 		skb->skb_iif = dev->ifindex;
- 	}
--- 
-2.53.0
++	WRITE_ONCE(tfile->socket.file, NULL);
+ 	tun_detach(tfile, true);
+ 
+ 	return 0;
+
 
