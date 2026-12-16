@@ -1,104 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446557;
-	b=NcyLmmuzW4hhqmcNTjD+rXXYoUmqq+3dcgJnBtv4aOT0EdW3cAQnGD4pRDQK/tjoRmQi
-	 s/gtaXcdI634VUW3vqb11/X13IsmQyrJmKDLEpJOdmDAgVMgGABKYZpdNSL/2F+dQIMs7
-	 EdQSjh5VZfkSjTpgB6AEPyKqwitArFHxRD2ZDHr1NM1IwUVFs8OhYtp7CvVpq+7FepXVm
-	 OCn9dkncnFTGMnrGPhdwbnVg7biMn03/6FlmGgWc0duu26ebVHsVnH2XFTWfFElVWHB62
-	 lV1d5pRQ+dgQbOMG8PkWzFMIL4DG0XdYGIxDJji/do+BEHbOHwJHzlxsbqw5VCIUKSA==
+	t=1797446601;
+	b=1ak6AYuRyiyQzTbNqaEIHdQaqTEYx/7wy42cM77quspwqX5NjFUQUonk+srpi1wz7I/h
+	 W3BJqhjpOY5nDONHuNagplSzjS6wJAuecWXmXdvBO5wmJZG6UZsPE9qFyOuYYEPUc9GL2
+	 2wTjP0H39q9UXScuxk1pixZtOQ4vMe2gP4tSQLGDNjezggUEijSyCsxMlly2rbWXQPBho
+	 EX/jAF9lG6TsuJLT0guSZHZouRAE4OUx5kZPgvtzQBEvJrQAbxGUobkM0aQJwM4HXbqDQ
+	 /ZaaiNJ20ifrhYIXvLHV7VpvjArZdnZRTUxuuPayXIXzrUqTVMA3CqUI77w7V2MpPbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446601;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=K0jts8bxoZ9Q6FwiV+UWMAJvE5FJs08o61wnZ3dMKqg=;
-	b=1HVxRPv2e1ofN1yC/JwSmovKjOLg2kiANnQrpNWj1t10FVvMjLmqpQN+TSgtyFCYABrQ
-	 uMsoDF3uzNeE8b4QqfQaDPptqqvKcZBsipQTETEaO8faO2vaNhdn1nq2CJLFMLHwKS/jn
-	 hIhbZltpVAt8WIc0ffKfTspnWoEoHoX1nM/2fGnpo+XzqL7VJ8Q/gjj34oH+bDWVANjef
-	 4Q0iuMQU+n8YLr1+m4rdp0fu9XVkJZguE8PnRHMaoZJlCGWwT3yb7zstVYVqFCWjnWzg0
-	 NzAEDgqGKqmoO/4lFRZKRKaBQpnrBBtbtvtsjElaVfrB712snuy8GYhp1r5dXesAoQA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=p1HGrSIXVAuEe2ohmfzBczmbq6lXcn/neNnPKBjPm7g=;
+	b=E6a9ILfWnI3jdBeWpvImtvzkTs3Yzvsj1IssjLiTKv69jFFtnjyYj9uJAUiqISzAIxp+
+	 DB0DOA1ns/cWlb/t5e7qC3thG7fFm1uT1Fonh6sINyjplojHUgLIN/fNOnAsJIZmfqahq
+	 OPzxI2J8Ak72lgKqr7G7TlpcwE9r12Rs+jQOQjbxYqnYQBqooDGrNNKYMkXArHUSHj+i4
+	 wCnL/KaBUZoj4YovG/vs9+AVE1iyb4Rq4MICIjCsTuPIaiVazTxaqwkLQjz39CRebxOg8
+	 RGKvpnaUBCTcJ3Em51+HcdaNjyJuVmMicKGJwTpZ93649Rsy+f+/eO6IxWqZlwM6/vg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c2a5Fu53;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lePFy9QZ;
+	arc=none smtp.remote-ip=209.85.216.72
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 661D9606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 18:42:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 661D9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4C9606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 18:43:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B4C9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c2a5Fu53
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f429e7f22eso3635ad.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:42:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lePFy9QZ
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b9136bc02fso256650a91.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:43:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797446557; x=1798051357; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=K0jts8bxoZ9Q6FwiV+UWMAJvE5FJs08o61wnZ3dMKqg=;
-        b=c2a5Fu53SdydhpQBwlHsWCxktpfvTYcDL6DI3KvQdsK7V4iPmJe6OmNFUNTly7Czjq
-         Cks5QuXOsHoZvItD9egDhnxh7iM1Z51DhEb1s1za2Azl9hBRm1nxWrACu3NVMCVSXZwH
-         Jo7YVbQhKj7F6oHsEe+4bnsu3q9Lm50afF/1W9LbtQNrU6eqEvrLrUHH/dACCdrlirf0
-         eHXJ3+Td5vbi6d0bqTU5BNaPTQ2G2yJwR/PWdAzgl+ayM0QBmlUMPoKOlOCrBcEiVJMa
-         AN/xvHvlZG+g/an2lNG0PDZdhfNJSQcUrt7sZdDOlpisAuzFNAtTsLUdY8YUDtVnAhaY
-         fXaw==
+        d=google.com; s=20260707; t=1797446600; x=1798051400; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p1HGrSIXVAuEe2ohmfzBczmbq6lXcn/neNnPKBjPm7g=;
+        b=lePFy9QZFzx0tC3TN2pca8OTyqo4bWOkqBmnJWXv9YXT9luDuwh+8+wbZkFVtFQc9u
+         Hm6lISAcsJJ7yqWJnH5fcJwIDcEAdtnghBj9sCVxN0c1VTdT8eB8oRU64KrB5IWm84BE
+         jLu14mrBbpaPPWuICIBA+CDru43PNMjweBEI44UnOoYY73JynZYSAo3PwxC6REUswVW3
+         CGl0rsaD1X25LTKQY7Mjj/YXuAYOXcIymAnfhsTZguRxJdRrhDo4uzih/9Cg+7PphypU
+         bcYkuxbYwnjSxnWasnBW3t5A7aAIxWq+b3fllUsSwMvPAgRLoAms6EBt3e03KnEd78q+
+         eByw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797446557; x=1798051357;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797446600; x=1798051400;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=K0jts8bxoZ9Q6FwiV+UWMAJvE5FJs08o61wnZ3dMKqg=;
-        b=VRNO8OMFX+GVEGoNuOT9SD9D7TO5OWttT0BJ/3nEz4RWLUjAQZK0mvIgoDOesOGK/Z
-         wFJDyju76x9gQMbWzIu70U7YJXskuP3636zUJOALdu1AmnOs7nnMH28r4+glSHl/CBkd
-         a2oHFYjWkrbDWihYaKj4gHuYLGrG4VPnOnSpEeshtAdyWK4ANB4X1DYJZ+ThU8g0+WVu
-         i7v1LviaV/s+k+S3Hh06PUA9ILjXFWGjFEI+2C8cm54CDqqggUocCogs6+PnRWGgSM6j
-         SX8ARUSJUaO3bzleTDuE8U98VEaxx7ED5yo4EjZ3qZ0C4rDgjJWSP6Yj/t+EghdWLMzl
-         UUfQ==
-X-Forwarded-Encrypted: i=1; AL+hErFz4qJsq1Vy1jLWyVyVbBlrKNdZxdXXSjfkBp0mOstIazlHWkt2++nfXZDvwLF496SIR6p0cm8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHHB008qMHAEGvc7WUBRFkfrnQ1nGXpizDxLc9VqlboT1j6flS
-	O/8s/BabJe9JMco149R+fYwlM65048uuSb9T6OJ26x7ozvf15xdxeNh/VcCiFDTpNQ==
-X-Gm-Gg: AZFdTZeR/nUlzP4hrax3vXhnCnJJdP9h3wDljKpwn3VLY5Q33LC3o/Sftf44wT642pt
-	DGMPnosu1QYJ3Q9HbZY/DZnOCZPVy6c7mDpwzYR8hTVF72JgCB6wTp6Oh4jENgrOw/BgDtyYjP1
-	dpg3fKU0G2zaBSaM9jOoZC9Ur1ImzKifPMjjDPNSSZ43LgEHYr53FRTh+egxof0ghz8rOuTRaKe
-	+4DguUvU4FhK5l2uN1QbwlbWvnRgLKs6gsb0QHfJKkyJp0vL3gDnQd0F9gAHgz0OoKbfhMKEulF
-	foSbIiYXpfDP1X1wd6JANUImRJV9HbJHcvTCoyaf33YpeUukq2cy9tvzi3a1I7NmmOyzYMK0Y6N
-	4BNkPJxuav+4oznr8qG2ubQh4kjZjwT01XEydN/+Evb28gf/tkqtumuAg68BHmJipU9fEgYCprf
-	8dbsK6DXi2i5NaTMEhTCey1hOnHTqH8oCfYaD7p0PIPpKvgV5hGmrXaLTOGSnfuUtFe0u8cCJCU
-	Q83must2fIv/Zjpngh3HwXVbWKxrXXZ5eI/A7rry1qzB/aB4dNfUzQY6O/0wf0R8L/O2OZayh72
-	mnV07Tr1b6F78ajLtlBMN0diAwg43BovV5MlijEt3smcwOa8mIYTVa49w9ugG/LdNu8lMJufs0q
-	nr9w1bIHsGEcFz0sM8g+kStBEthIAVFzxR0Pd57gcLzdH9/DiptKcgQ403aqApIj/ZiTIuDJXAu
-	KWPk/PUs77m+A6Zn0X1OMVghByB8KCoEgkQ7Ol9fTeMM6J1hu6kGRZsdmnK30lFvIaEU1iJdDYm
-	awxfk5GvE2Qoi/Lce8=
-X-Received: by 2002:a17:902:e848:b0:2e9:7ba2:a8bb with SMTP id d9443c01a7336-2f53da1e0c7mr456215ad.3.1797446556164;
-        Wed, 16 Dec 2026 10:42:36 -0800 (PST)
-Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934dbbd9bsm11396786a91.17.2026.12.16.10.42.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:42:35 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:42:31 +0000
-From: Carlos Llamas <cmllamas@google.com>
-To: Shengqiang Zeng <poilandgginchi@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Wedson Almeida Filho <wedsonaf@gmail.com>,
-	Matt Gilbride <mattgilbride@google.com>,
-	Paul Moore <paul@paul-moore.com>, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 3/3] rust_binder: report BR_FAILED_REPLY when reply fd
- fixups fail
-Message-ID: <ayLblx133u5xb8b8@google.com>
-References: <20261212-binder-batch3-1-functional-v1-20261212-v1-0-4b0c320f9aec@gmail.com>
- <20261212-binder-batch3-1-functional-v1-20261212-v1-3-4b0c320f9aec@gmail.com>
+        bh=p1HGrSIXVAuEe2ohmfzBczmbq6lXcn/neNnPKBjPm7g=;
+        b=FYo4dZ9h3xDuAUO5E2HPvIUs7k0TRswegRerjruK7WU5vaC0i8mIhkM7vUQ5mAextT
+         zjbCrymHtjqhlQ/UJro6IvhzpSCLojdpYAGZvzBAefgRVCBMMUOILVfiQE9exj8K86Ug
+         n8VAMlk1oWewscFk4nPFhfU97ZHFZDWrDVseLsoWKzky2VO/KXhLsTZcOErIx9OZRG+6
+         cy9yuNrrsGWrQFV+RElEI1asEC7njZRsSxPv3CysuOd+H10ZMWUbgPLXBbD4JbSWnCa1
+         yAJJ5dpaYOuTFR78lAm3JfdR7fp6qf1c+OZ7vf+WzWkk0Kdvd/1iJIC3Kl7a2/rXVbDI
+         TFRQ==
+X-Forwarded-Encrypted: i=1; AL+hErFb5V5rO/CTzj67P78GO/eGBa/kvMfAYB+NvNy5JfG6jLxwXAPzaUCY1Nrgn9PGui5OjJNENEc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEkwCNNT8u4qkxPEDnwvCUG/qIgR5ewdChvM0yKyfRM9J5ryeGL
+	FQKQtrmlsy1ianXmtPC6tSaNNA+0lJIX7eN/n55rj5CGkLa23yG7FrEGBaF0szZ2qYQaktUd2Gk
+	t+BhILZBnyf5P/qSBfvaGMg==
+X-Received: from pfbkx28.prod.google.com ([2002:a05:6a00:6f1c:b0:8db:11e4:b73])
+ (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:3809:b0:3a7:d9bc:d204 with SMTP id 98e67ed59e1d1-3b95e47f000mr629239a91.17.1797446600051;
+ Wed, 16 Dec 2026 10:43:20 -0800 (PST)
+Date: Wed, 16 Dec 2026 18:43:18 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,53 +75,113 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212-binder-batch3-1-functional-v1-20261212-v1-3-4b0c320f9aec@gmail.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261216184318.704174-1-ericchancf@google.com>
+Subject: [PATCH] coresight: catu: Avoid calling tmc_etr_get_buffer() under raw_spinlock
+From: Eric Chan <ericchancf@google.com>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, Mike Leach <mike.leach@arm.com>, 
+	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>, Yabin Cui <yabinc@google.com>, 
+	coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, Eric Chan <ericchancf@google.com>, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sat, Dec 12, 2026 at 10:42:47PM +0800, Shengqiang Zeng wrote:
-> If prepare_file_list() fails while delivering a reply, Transaction's
-> scope guard cannot notify the waiting thread because reply transactions
-> have no target node. The reply is discarded and the thread can remain
-> blocked waiting for a response that will never arrive.
-> 
-> Write BR_FAILED_REPLY to the recipient's read buffer and end the read
-> when the failed transaction is a reply, matching C Binder. Retain the
-> existing scope guard handling for incoming synchronous transactions and
-> the existing cleanup for oneway transactions.
-> 
-> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-> 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
-> ---
->  drivers/android/binder/transaction.rs | 6 ++++++
->  1 file changed, 6 insertions(+)
-> 
-> diff --git a/drivers/android/binder/transaction.rs b/drivers/android/binder/transaction.rs
-> index 48ac942bb75a..bd93a1393c60 100644
-> --- a/drivers/android/binder/transaction.rs
-> +++ b/drivers/android/binder/transaction.rs
-> @@ -670,6 +670,12 @@ fn do_work(
->                  self.data_size,
->                  self.offsets_size
->              );
-> +            // Reply transactions have no target node, so the scope guard cannot report
-> +            // this failure to the waiting thread.
-> +            if self.target_node.is_none() {
-> +                writer.write_code(BR_FAILED_REPLY)?;
-> +                return Ok(false);
-> +            }
->              return Ok(true);
->          };
->  
-> 
-> -- 
-> 2.43.0
-> 
+Commit a03a0a08c6fe ("coresight: catu: Introduce refcount and spinlock
+for enabling/disabling") wrapped catu_enable_hw() in
+guard(raw_spinlock_irqsave)(&catu_drvdata->spinlock). However, since
+commit 6148652807ba ("coresight: Enable and disable helper devices
+adjacent to the path"), catu_enable_hw() calls tmc_etr_get_buffer().
 
-Similar to the others, drop the empty line between tags. The change
-itself LGTM, feel free to add for v2:
+In CS_MODE_SYSFS, tmc_etr_get_sysfs_buffer() allocates and frees ETR
+buffers with GFP_KERNEL (which may sleep, e.g. via cma_alloc() in flat
+mode) and takes the ETR spinlock. Calling it under
+catu_drvdata->spinlock triggers "BUG: scheduling while atomic" and nests
+the two spinlocks.
 
-Acked-by: Carlos Llamas <cmllamas@google.com>
+Move coresight_find_input_type() and tmc_etr_get_buffer() into
+catu_enable() before acquiring catu_drvdata->spinlock and pass etr_buf
+to catu_enable_hw(), matching how tmc_enable_etr_sink_sysfs() prepares
+its buffer before entering the spinlock critical section. In
+CS_MODE_PERF, tmc_etr_get_buffer() only does an atomic pointer lookup on
+the pre-allocated perf buffer. This also avoids leaking the claim tag
+when tmc_etr_get_buffer() fails, as the error path now returns before
+coresight_claim_device_unlocked().
+
+Fixes: a03a0a08c6fe ("coresight: catu: Introduce refcount and spinlock for enabling/disabling")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Chan <ericchancf@google.com>
+---
+ drivers/hwtracing/coresight/coresight-catu.c | 31 ++++++++++----------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/hwtracing/coresight/coresight-catu.c b/drivers/hwtracing/coresight/coresight-catu.c
+index d1f9c89dfeee..15934913a64d 100644
+--- a/drivers/hwtracing/coresight/coresight-catu.c
++++ b/drivers/hwtracing/coresight/coresight-catu.c
+@@ -394,18 +394,12 @@ static int catu_wait_for_ready(struct catu_drvdata *drvdata)
+ 	return coresight_timeout(csa, CATU_STATUS, CATU_STATUS_READY, 1);
+ }
+ 
+-static int catu_enable_hw(struct catu_drvdata *drvdata, enum cs_mode cs_mode,
+-			  struct coresight_path *path)
++static int catu_enable_hw(struct catu_drvdata *drvdata, struct etr_buf *etr_buf)
+ {
+ 	int rc;
+ 	u32 control, mode;
+-	struct etr_buf *etr_buf = NULL;
+ 	struct device *dev = &drvdata->csdev->dev;
+ 	struct coresight_device *csdev = drvdata->csdev;
+-	struct coresight_device *etrdev;
+-	union coresight_dev_subtype etr_subtype = {
+-		.sink_subtype = CORESIGHT_DEV_SUBTYPE_SINK_SYSMEM
+-	};
+ 
+ 	if (catu_wait_for_ready(drvdata))
+ 		dev_warn(dev, "Timeout while waiting for READY\n");
+@@ -420,13 +414,6 @@ static int catu_enable_hw(struct catu_drvdata *drvdata, enum cs_mode cs_mode,
+ 	if (rc)
+ 		return rc;
+ 
+-	etrdev = coresight_find_input_type(
+-		csdev->pdata, CORESIGHT_DEV_TYPE_SINK, etr_subtype);
+-	if (etrdev) {
+-		etr_buf = tmc_etr_get_buffer(etrdev, cs_mode, path);
+-		if (IS_ERR(etr_buf))
+-			return PTR_ERR(etr_buf);
+-	}
+ 	control |= BIT(CATU_CONTROL_ENABLE);
+ 
+ 	if (etr_buf && etr_buf->mode == ETR_MODE_CATU) {
+@@ -456,12 +443,26 @@ static int catu_enable(struct coresight_device *csdev, enum cs_mode mode,
+ 		       struct coresight_path *path)
+ {
+ 	int rc = 0;
++	struct etr_buf *etr_buf = NULL;
++	struct coresight_device *etrdev;
+ 	struct catu_drvdata *catu_drvdata = csdev_to_catu_drvdata(csdev);
++	union coresight_dev_subtype etr_subtype = {
++		.sink_subtype = CORESIGHT_DEV_SUBTYPE_SINK_SYSMEM
++	};
++
++	etrdev = coresight_find_input_type(csdev->pdata,
++					   CORESIGHT_DEV_TYPE_SINK,
++					   etr_subtype);
++	if (etrdev) {
++		etr_buf = tmc_etr_get_buffer(etrdev, mode, path);
++		if (IS_ERR(etr_buf))
++			return PTR_ERR(etr_buf);
++	}
+ 
+ 	guard(raw_spinlock_irqsave)(&catu_drvdata->spinlock);
+ 	if (csdev->refcnt == 0) {
+ 		CS_UNLOCK(catu_drvdata->base);
+-		rc = catu_enable_hw(catu_drvdata, mode, path);
++		rc = catu_enable_hw(catu_drvdata, etr_buf);
+ 		CS_LOCK(catu_drvdata->base);
+ 	}
+ 	if (!rc)
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
