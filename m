@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.24
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797413025;
-	b=capSvUNJfFtNQbCuczSjCj3RL0qdx8V1kSljaLUZoWYmzxxImS0qsCaggB+JgwCud4z4
-	 fG9FKghyyrDejG7I8C/kRSpnDLHAckHqqfpSwIdaFb6JcopUDpVN/uAH3lr9Yiyc5TVEo
-	 UT1gvoz6EHkQG7R/oxnHZT8xt/dr/6haJ76nIe+LQgKaLfk8Kwf3dCnBec9rO3kZ3XUro
-	 suCdvyBae25GUp6NbEdD+FIkqOCcgQpi3e7FD4EJFguZWcIbvuynC2wESbzbQ8jbpQkpc
-	 Xy4+J6XVh4fllJx6QJvy5VT6unUFR4uKhNl1/3l3qs9cnzqqhXeqC2UGOpIvZ8fZ7dw==
+	t=1797413028;
+	b=sdCDBiscqNAEJbCKH4MUTodtJOE/QqnZAl8DCmkUO2ndm9OqQ/zIunzMiP22jpwBw7pM
+	 58DcMgJpOdKzaSA9uelwhXYdN+qgez4+J1aTJ4BuY9O5HdtuEXlsAj1pGPmT8mZCWJhQX
+	 ErYfRHeadwMGDoqO3+UOZt/AuDZKDuICOhnEfAx98Zxh0FtfFwKafd/h4cdIJ0j/rngAH
+	 LCaVklPY6oJKcsj11PiMrCFmxvJpIGlUEIY7XtjAY2fMvteYbGFb5l9PxPI0sYTNd2VFF
+	 gwnUOvvq/+Zb9xjqIbtTGN9n+Ac+I1RHAadI4S/bQpQVdfuhef+bQO5COIF4Dkxw3ZQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413028;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
 	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -27,52 +27,52 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mChSJWEi3T3cN3xEka1o5az7+aadvGAbMWIGeEpGwVA=;
-	b=rVxGBgVfR5LDgZQKa+j+Tw8Rkz+g4w5ku3QScnke8be0MRiMKfYM15l15M8a+XcljRPt
-	 PfetJ0I5WrYTSsTgOmS1hPUzL47RkAlwy1z2PMi+e2C2GuM68NcQFdgHHFwuCV0GdKps6
-	 rK6AB/B1gpOQVaauaSvOvwHFxI61nd5md4kXmOriVHhCvx0VawRJcwJUXy4ji3atV2v7Q
-	 vNyDfevgllHQI+yhKDWdXOln0WNnhSRxwnK7XH+T3X2wSBb+dVtevPQ6L3cgsCYchIBR4
-	 8b187ld1aI/8fkyKu6KAoip73yfgHLlRe/mQqHT3hU/N+XA12K42u/EW245TRjQGfEQ==
+	bh=9MMNrGHDiSs605F6K44jwtE6Nn0QvMHSgH7lTDKWxhs=;
+	b=kO+3Bz4IO59gebdP9MWtUwyq8vgXi9CqaGZHy/XNiGqrPmta4Zwbc2fWf+R64Log++kC
+	 w+KBNTceiXIHWXotie5F1WXIcJDCymEU3FTiGL6Fe7V6t6pE/dh2jDfsmmWr1UidC3vbs
+	 DCKUcI77TdZhOXP+s5Zypgyl2s35pxg+sWzdl1Xy2Aj2KhNX/ci6StsbeWgdjQ8biodoE
+	 eDlB03ymkiDo0gjxt14Ml10hMvwp8iTsjnwD4cKyS6K8Ne+6VH4Tsl4xHI4H9M7lP5qmO
+	 Ti8vVgdCuxj+129pz1YQI6ScJe1p6bOrstRKStGvAIueK1L7+EpkeMpthMwCBg0fvzw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=l7fmUUFV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.24
-Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013024.outbound.protection.outlook.com [52.101.83.24])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=eg9hCEhG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.12
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011012.outbound.protection.outlook.com [52.101.65.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5314A606A320;
-	Wed, 16 Dec 2026 09:23:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5314A606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F014F606A321;
+	Wed, 16 Dec 2026 09:23:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F014F606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=l7fmUUFV
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=eg9hCEhG
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YGmTJdtHEUA97EfPpRLsABe0ILQwc1KIPCyqzAEm/gPq2R3nKakeHx2ICD9joKzZDSwAcLX+8RL6NbTCky4ZXLLbt4qoWoVxRr9hRE7pHYWYHSUe0djXSTpu9DsTOO03K5F3bolNQYVQ6F0sfRrhQBQYjD3oHJwVxBttpKz1olHqORQqakupH6R2Z7nkWcHrYU0GC00s4E8qqLnTRdHYEGxObokwD+8Q5wINFF0Vc5oqhWUeS6XvDgjzIKiHuQnux0TvID5/0ZVAEaydmTVDVLwQHPeOLVxo/wxU4Mt1sWAChugxNc1D7ISQcnoOKSOtJ633sCzWVPsHuPtfijKGyw==
+ b=b3x4CMKc/1C1LvFgFehhjwQuHlPOzgTUPOwqyO2Suj2gwsGH5vOov25P3TO8awjk/17K4d1vdW4VF7WHpq6HAw6SvTy+el0VIgiVkWlCk4hBHbq1Kl/YYu4dfJrpSfKmoML23yWD9pQbDovaPjzZiXMAi/qedQcQQP7HropZ09+c92IAvoh9kBj3hMd7es7UbYl+RUXJK/oYHxB1uyeDYwLOkER5QlrsPgrETVgutJH++NjQA8kYXJWCgqTvcODzhUyWH/bdl++Zq6SlV9vEUIq/gRgre7dca0J69x5c3GNg/7H1LZ7U08C16/wWH/8hSSi6DyDAgtQRUhUUQbKhdA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mChSJWEi3T3cN3xEka1o5az7+aadvGAbMWIGeEpGwVA=;
- b=nYaAEbGhBaBeldJjvjfINb5IyC3gbstPb2hIjtvU6rKdDrcfA53/oX99g5IRmOR7TdoubJqZNYEsTcuG5i+VBlDcuxmcdS2okR4vJY6yrFo4RCUsPtOCB3VOmc07iMQhRoSGmA0yDuWSMMd3NahGeWnZcI44fEILz0NM7UHIKn91s0AtM1H8Yd4fIv6BWR/m1o93yRiSb/WOItdHzhvKu+M5rQXWyg0xbJtEQFvY8TTQ9pLfhrC3YdwWAmq2xhf6tgk1cpKOePvQJGDNtruun55Z2oPSa8sbmTkh3HqQHxmk3xXIHPj2xlsflohpsxqLvAKNizIFAxFMlqNkdUtCqA==
+ bh=9MMNrGHDiSs605F6K44jwtE6Nn0QvMHSgH7lTDKWxhs=;
+ b=JOCKd26QoqUGj3h9H4cxUicy/68dFwQ9YWIw2rUWDLcegUn757GVkfXPI/kpkyOseD8gd+Pl35RsA1P9ZEJOshz8Z2LxfI5eeLGXORuDUdHIVePQ5YVV/KQQyJb91+m4Qw4jaKGvIsk2ehmtz6MUPFFJLg740S3X01O+2Vr6aG3tSz/GmK1sIQBlfuzUTgPM75ESu7RNpSv6I36f3Aw2STNwg5chvXPYgpTTltMDnBloCfc+N2NgSWFG2qDTlDB4SyDOPwkVVgwGxFQP33xzgYqaoZkSar44qYYPSf9GQjyTv6adttx+YiCSoYS957WQawB63vSM5V3xQJoyMkIPPw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mChSJWEi3T3cN3xEka1o5az7+aadvGAbMWIGeEpGwVA=;
- b=l7fmUUFVFkmqDcnQcVA8gAzDfDaBi6Zg2VXXSHhKdgIE/QjWucPw+Kces41TgYBne1CpPaDiodN1yJ6b+veuyr6pstXRdVl4oJoXusC72ATmyV/FSulxcMxcSoK3TR9+VAtqKpZov6Js0UzYmb/Xx+6g/tWsEoXQJUtGimReUOQKjxA7+EGv1owNExBx0wjW6S66kO92zdkgQG0c4/HO0tFM8EuauHiBVxmFX1sfAqYZ1xxBufuwfNDWRnNRpc2QGlIKHvNdC6cHn7fWRW9aUN3ACzSwcTPDpcUFZ8VWRc3iGB2RtfP7ClADmVBfCtaFFqIMKJCy7tuqg+6sV8RMOQ==
+ bh=9MMNrGHDiSs605F6K44jwtE6Nn0QvMHSgH7lTDKWxhs=;
+ b=eg9hCEhGglrM9TovhUXw9c8O/44k6P4b/qGJK1Zew1KG0nNHjcimQMgN9lFy3AJzPzQQ0snY45D1WJ9Ywxnu6uaYDmyMxLM7ZM7sV1KebcJyHWQgY0HTpINgqsCevcSY9jc6kZ84CeiIpO+elp9B+5lxw+uV75RNmDwrGkV1THfjSUf6ByvjTZZ9Pn6fFekDhfQNv6xcwUS4UgQE2yuPB68WLwVJKJxmeoaEu6K+5Qkgvez90FziP8y1UWk7tG/2H76pivoIOfRyYIGtmEX8h5tB7pwrItmC/ukYUmIr5SmWzXvS3vNoez9cazs0CpVXJj3jrGKv3ZDnwVSIlhYstA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from GV2PR04MB12318.eurprd04.prod.outlook.com
- (2603:10a6:150:32b::19) by PAXPR04MB8208.eurprd04.prod.outlook.com with HTTP
- via P2P; Wed, 16 Dec 2026 09:23:40 +0000
+ (2603:10a6:150:32b::19) by PAXPR04MB9325.eurprd04.prod.outlook.com with HTTP
+ via P2P; Wed, 16 Dec 2026 09:23:43 +0000
 Received: from GV2PR04MB12318.eurprd04.prod.outlook.com
  ([fe80::a498:2b5a:cbdb:d6fa]) by GV2PR04MB12318.eurprd04.prod.outlook.com
  ([fe80::a498:2b5a:cbdb:d6fa%3]) with mapi id 15.21.0688.013; Wed, 16 Dec 2026
- 09:23:40 +0000
+ 09:23:43 +0000
 From: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
 To: Abel Vesa <abelvesa@kernel.org>,
 	Peng Fan <peng.fan@nxp.com>,
@@ -89,16 +89,16 @@ Cc: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>,
 	linux-clk@vger.kernel.org,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2 1/3] clk: imx95-blk-ctl: Fix runtime PM and APB clock handling on probe errors
-Date: Wed, 16 Dec 2026 09:23:27 +0000
-Message-ID: <20261216-imx95-blk-ctl-fixes-v2-1-18223aefa39f@oss.nxp.com>
+Subject: [PATCH v2 2/3] clk: imx95-blk-ctl: Don't take prepare_lock in runtime PM callbacks
+Date: Wed, 16 Dec 2026 09:23:28 +0000
+Message-ID: <20261216-imx95-blk-ctl-fixes-v2-2-18223aefa39f@oss.nxp.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216-imx95-blk-ctl-fixes-v2-0-18223aefa39f@oss.nxp.com>
 References: <20261216-imx95-blk-ctl-fixes-v2-0-18223aefa39f@oss.nxp.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: AM9P195CA0027.EURP195.PROD.OUTLOOK.COM
- (2603:10a6:20b:21f::32) To GV2PR04MB12318.eurprd04.prod.outlook.com
+X-ClientProxiedBy: AS4PR09CA0025.eurprd09.prod.outlook.com
+ (2603:10a6:20b:5d4::15) To GV2PR04MB12318.eurprd04.prod.outlook.com
  (2603:10a6:150:32b::19)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -110,184 +110,274 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: GV2PR04MB12318:EE_|PAXPR04MB8208:EE_
+X-MS-TrafficTypeDiagnostic: GV2PR04MB12318:EE_|PAXPR04MB9325:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 60cbe88b-3dc7-4263-9b39-f206cc08cca2
-request-id: 39e3ba5b-fcd7-4c8f-8ab9-08df5b56459a
-X-MS-Office365-Filtering-Correlation-Id: 39e3ba5b-fcd7-4c8f-8ab9-08df5b56459a
+client-request-id: 261411a2-847e-483c-9e88-790b895cdc7d
+request-id: 960bf268-acfa-4a7c-3a33-08df5b564759
+X-MS-Office365-Filtering-Correlation-Id: 960bf268-acfa-4a7c-3a33-08df5b564759
 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|366016|1800799024|7416014|23010399003|376014|11063799006|56012099006|261009223327099003|261009221727099003|261009223027099003|261009220027099003|6133799003|261009221227099003|18002099003|22082099003|261102123227099003|261028144727099003|261026121527099003|261021121427099003|261022105027099003|261026140227099003|261021123027099003|10067099003;
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|376014|7416014|18002099003|22082099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|6133799003|56012099006|5023799004|11063799006|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	F4hGwSPJIGyMmhBujY9ppcocZ7kQwcXW/3iJqOzCyRM01VkKEJoLvqFLRc+h5pupBSjyFZ5F59g+FQLhnIntbyzmAVnL6Vh4p1k6DQhXzUNoo0XtpjcF0O+2v9Djdl1cmu4g7yNop76FMzbautUdpFk8zd2UkfL/sXAzWNzHiPqrgym0ovwrw7XnEwsPGb1J+Jd2jfG9llZ9CkQCV/rswbWNuOw0qYf9xk3hZYm6NbmqSbzcj90VvozhY2pjEtG/GfCA74wL/JWUB6+EFI2/m6OowsKWYkPZr43mBtpjLGnKgwntCo9RloUqdjP/fQIMRpLaG4nZEsLSpR7WhANSDP66UQLYlxziiZxvv1iTAWyPIYeI0gCSj3nT7bChjvj/6oG7VALx5kpvD1ZeEaEOO+WlG00r2WcvHfvIF5j2xhE4drSIeVGrozrjBtjrRLnt3XfmL6he7PG+lMnV5KmxJEa3O1UyJTxWoXRHPmM06bMzLJkF+26K6QkXTBNSe4FHIZb81afDcGZ+69wRWJgHbSbFhS8yAeUlPrg2Bv2cBre95TAP7jcd63G/xHOPzuKy0fq+YuE9wFFaGt6MG9HnHVOmz7koO80ArScy5hoSLGP/53W5eL26JPkZ+N+w4EOj74hX7AeBHFKV45F9zkW/7VCEVyDVybsN6djYLJdmXOk=
+	1VoeyGlCnRb1hxPiHW+bmNvL6/NbK1LCjRA/JSsD+xnhhAjwx89Rwt2VIkw2ZU6ZPV8y7DV/Qn5FL717ymiieEcGkt0qr0Itqm5xxjY2/j2O20582Op0OAsQWWlOtP1+ZTVQMNA6Dkw8xP1HOrL3Ooz9vyOLKzjCR62PjrW/15Ep2MPvhEmUTuoGqjlGD/OwxTTmNeL6LfQR6fzMz4PYRFBWylU07shZmxrB/2B3XWS5Y5g62s4z1ioRp+pVg+RnRBSRxQ4STsgH06ad0VgYCGHS6Rr0PS30rwvFxS6F0YAwkFxrQakMfV9ekwMlT2ZxR9g31L8/42RPFHLT74IkkQUGLKNFtswh71BzX6U7tgdqb4EfB1NUgC+vM4a8PlcHyqP5jvOH/H0r2dIyE0V5LB2qaHvBY20sc0lGEswrat+1WBSmW19TDnPFumgTyUJ2RwiQTbThfnh5OgKHHil47Z9ZByQGL/KlOqYtzcidnLNTCKkawhIbuHabJxDmSnCIe1/3tlN6o5uRFq1fFiCCe9ec6PkGl6XiPAEiIJn8GSRcdOWVcAN8nzTw3KSOh5gyg0VpITrZquRsB1VPZM+86p6JaiToIYjnTj4150JZtIJu840K8bh4pPMGq4LA5Zn5
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(1800799024)(7416014)(23010399003)(376014)(11063799006)(56012099006)(261009223327099003)(261009221727099003)(261009223027099003)(261009220027099003)(6133799003)(261009221227099003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261022105027099003)(261026140227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(6133799003)(56012099006)(5023799004)(11063799006)(3023799007);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TFQ3ZCtZYXhpTmhpNWxuNlkwOTE0SnNjaVlhUUpEYWNFNHAwSmdvWXlVUmx6?=
- =?utf-8?B?Ky9PRWlzU1J6WDJyOXNmRGdBQnNnR3I2QlExY0pMeVI3QVJPV0NwY2VwMzEv?=
- =?utf-8?B?bUZBbEZLQXYwa0FWTzlUTGR0TUlyRkdPdThxL2pDMktRREFVWk0yYlVuRWUr?=
- =?utf-8?B?N3haR21JUkFzdU1YSDhtbnI3aVVvZG9nRVR5NDZLbXU2MjNpL1FaNUhuczRq?=
- =?utf-8?B?aGtOeWFTQ1RDcWszeThBYndjUmg0dmdPWUUxQVZKeTBBT0JRcEFTRVNpcjRB?=
- =?utf-8?B?OElCZ2hueitXYkpFTGh2dVhDZFprbHFTeVBLZ1Z6YmlyaXBnTkw2NTd1QzUw?=
- =?utf-8?B?YTR0c0N3RjBJeDRsNC94ZDhPa2V0UCtOS2ZBUlcrcmZDRHZNMmxlMm92QUN2?=
- =?utf-8?B?UnpZRlVnRkJQUkpma3A1STd0NGUzc3k5SmVUQ1Q2VWQ2aW9kajBRdjljVk1j?=
- =?utf-8?B?d1JNQXB5NG1ZQ2lTVVoza0ZobDVKcWF6a0NZdFFDejBSMUxQR2FId1o5Rmww?=
- =?utf-8?B?N2p4MXppMUh3eTBPdGlObXNiUEtpNGRkbHVlQWtQc3NqODdFNEVPNVB1eTVo?=
- =?utf-8?B?cjhYTStKVk4yU2xlTUdVeWxBNTFiRjFHV2tBaVZWeHRIY3FiazdhQkZjamtB?=
- =?utf-8?B?MVYrc2Y4UmN6WEpnUXRMS3huRVVieHo5Ly9namw2bkFOMVF2R0VxUjlteDBv?=
- =?utf-8?B?Y0ZBNG5SNE12bFlRNnhoQUdGOGNjc0ZoUW16ZU9xWGwvN2plYXdER3ljM0hK?=
- =?utf-8?B?YUVtL21VYVJPdnZmY1ZSMEJ4eTJYTm9Rem9YYnZaeHY0cnc2a3Mxb2xrTkNH?=
- =?utf-8?B?NVNlUWxDY1AvK1IxSWl3V0tGbjdwS0hnSzlhSFpjNEFyQWR1Wm8xU0ZSN2M2?=
- =?utf-8?B?bCs1Nzl2YVFoN1N5RDBacGlTdEY3RTlVR0FtTG92TzdOcTI1UjFvU1VKSjh2?=
- =?utf-8?B?N2tJVXIwQisrU0ZUUENXWFNSNFYwNk94cld6a2dHRDlkM1M2blkyQjU1ZGZF?=
- =?utf-8?B?bFF2cDB2UnBYNU54R2djUkZKMDdBSzFqV2pWL3k2RU43NnVKRTNENmxHWFU4?=
- =?utf-8?B?N3BpR2M4cm5FeUF3WFM4eW1tRnRuVG5yT3IyeWVaU20vbUtKMFFVWldQQUN5?=
- =?utf-8?B?VW5sV2ZKR1ZwalBSY1pyeUxEWEUwSFpPb2p3QVprdGtPZG5peFc3eVcxeEJi?=
- =?utf-8?B?cHg1c013UFlMcis0US9GaVlzc0tRYk82YW1mb2pwbW83OWdYaGE5d0NUeCtR?=
- =?utf-8?B?MjVoaXB5aW80UHg2OVgva21lVzl4emhuekI2eWhJQThad0tqNTFmczYvSTdK?=
- =?utf-8?B?cDZwSlFyZDN6SUwxZkVOZHVobUxIanNNSjJsbWY4QTNGZ2VsdXB1UlYzVFZI?=
- =?utf-8?B?TkR0TlZhUnR1RGJKTlBlRklOYjFlZDRRc093ZHVZZEZIR3RrV1g0ZzdWYWlk?=
- =?utf-8?B?MTZiOXVtVDJFbzh4NC9oQWpsVS9TazdUbi81dmZxRlN6N0J4eHorbEhITlpZ?=
- =?utf-8?B?Nm1wR3Bod2lnWEIvbXFPQnB4dGl6dEc5S0QvQklZbXBqQzIwZjBobGpNMHp5?=
- =?utf-8?B?eG1XMzZJMjFpeUZ6S05DV1Q1VTFwMWx4MytlcnJuUGR6MDhrM2R1MmVuWGRk?=
- =?utf-8?B?dExBb3cxT1NwYkpvUkJ6S0xiL3UvdnVSVU85WElzd0JRQjBRa3BjcFZVZEZu?=
- =?utf-8?B?M2cydzAzOUJYSzVRanJKd1dHOTR0aktxc3pDRVF4cGRTR3pGMnRRRU9BbW9y?=
- =?utf-8?B?NFBBSjRJRUp0RENUUGNnZFRycFhTMXJHZlhnOHFJU1kwSVVvaUJNYU1Qb0lt?=
- =?utf-8?B?YW53TTNNUHNrM0NBaS9nYno5a00rM1JTUm01TnNDQzVQT2tLVVQrTFQ4Um9r?=
- =?utf-8?B?WFNPdFJiRm5pN3V0dE1yRDhFTStXeERnTm0vTFVSd2tlOUlzL2krYWF6anFk?=
- =?utf-8?B?U29tZnMzanNwV1VyRGd3QjZPclVsL3hmdVg3SGh1Q0ZtYjBKcmFNOEE3a1JP?=
- =?utf-8?B?bW9KdGxpRUNXM0JrVFREbm5VSEZhYytXMnIvSVdZSjIwOVdkcDdJWGN5NGlv?=
- =?utf-8?B?c01iV2c0WDRzNXZJZGNoNmNvK3Z1RVMrNDh6RGtLWXo1S0RobEJMdUJRWkI4?=
- =?utf-8?B?Qzl0ckNoN1lZNGM4SGJwVnhsWXFJb1U1VDJ1enhFVGRuMkRlL3dNVlJuL1gv?=
- =?utf-8?B?VmFpUm56WmV6L2IvcEtLWE9lcjRha3RBTENNNWk4d3ExTGw4NWllME84K2N2?=
- =?utf-8?B?Z1hUQ2p1SlZXQ2pEZDFhODZJYnBnQUZpanRZNktzRXQ4RTN2U3IyYWhQSlB2?=
- =?utf-8?B?cjZiSlRKUjNlVCt0cDNIQmdlbFBMRFFZcnVyM2dYY0NYNTM4V2UxZDhKeGZT?=
- =?utf-8?Q?yyS3+sIga93p0cC4=3D?=
+	=?utf-8?B?TlBsRnpHT0hncjNGZ0UxWFdmTHBrdFUwK2RuME1RUjZYd0NQbmtpNGd1cEV1?=
+ =?utf-8?B?UTQ4R0xXakM0RStWM2Q3NUMzQU1pT0pwS09VZFFNcUlOb2VZNWpJMXp3aEJn?=
+ =?utf-8?B?ZFIycVRMcXZkZldNMjdLSCtTWUtpZUp3dWtlZEN2TzI5NHhldmtQQVMvaGht?=
+ =?utf-8?B?NlQ5WDE1VC9uRml5aFZwdTRpaUNmSHNndHBqekF5eTduUHdLVUdadHB1RlpM?=
+ =?utf-8?B?NWgzUExZUmVhbHVmRWhhTlA3V05aMXVTbURCWGV0OXdvb3B6VVVGUXBQcy9n?=
+ =?utf-8?B?OHdJNUxVSUpZVWVRMGdXVUU3OVRrUjliMXlFQXNwdjlXNmlWbHJaS1kvZ3p6?=
+ =?utf-8?B?ODExS1NBTnh3R1E5S3ppamhWK0xOdnFiVlpUVTlEUXd3ejNaQkk1S0lvbW5T?=
+ =?utf-8?B?U2lyRHB1WW9BS1dBTWFaUjVmN3hsSnBrcW1HWVUzKzVWRGRGaUpmdzVHUHZ1?=
+ =?utf-8?B?VjJFeDVJRzhqdXRBRFozWUpQSERvK2Y4SzVja1JjUkhLQThRWVBHV1BSTUk2?=
+ =?utf-8?B?Y2xhdzlBZmhDOC9XYW83QWNXWTVaRWRZc0VzK2kwSm1tT0pZRk9sL0Z1LytD?=
+ =?utf-8?B?c1NDQmx2OEo1VHMyMitpUm1lUWMxSk8yNnRhSk9qbU85aXQxNkRlbVBpU0Rt?=
+ =?utf-8?B?TCtYNy9uYmFrdkQzNldsWEpzK0dUYkhYQWY2OXplZzI5U1NMNUtkVSsyb2Ew?=
+ =?utf-8?B?WGtXSFdDU21XQnFZL2JLbkdxa2lTMVZxaExIeW5zblZqRm9rVWU4M3B4Y3lL?=
+ =?utf-8?B?MVBaZEVlSU9oVHJmaEhIdGpIUllmc3QrSm9XZkZYdWJKYlBJRllWWU0yRVh1?=
+ =?utf-8?B?bVQzMVZQeDRyVWdlMTJIVmNXZ2drNVVNZ1poV1MzcXVFSE5GNzBNbXBGMVRP?=
+ =?utf-8?B?STgwWHF1amZIOU8wL2xvSGZoZnRmWHVHdjdtUk51MVNwOE1Lb20xTlh5ZHU1?=
+ =?utf-8?B?RmRvQnVqTDdyVi9hQmd3cWtOSDl1YW1TZUpYVFZSWW51WDN6ZHE5Snl4bURs?=
+ =?utf-8?B?MG1UaEVMMTRldzlSN05MdW5JN0NDWm9jZ3UyQ0pHVEFiTjNUSllXbTVpMVFG?=
+ =?utf-8?B?Ti9CK2VXRm1UcEZLUUh1bG5MeSt5TUdzbWxjc0k0NjFERkhiSnJ0VDMxeXpx?=
+ =?utf-8?B?dEZJZ2F4N0IvQ0xaeFdKWlZEMFFpTHdjYlFJbXJxZkJSNmF4WEFXeWlVaUt0?=
+ =?utf-8?B?eWs0QjhpaEo0SE50R1dkZkNhRUxtYkNwb0d1em5qY3lFWVVVbVVjenZPR3pq?=
+ =?utf-8?B?RHd6Qy8zNHZ4dVhqQlVMdnlUdnJ0Q054bGNEV3FReVVLb1Z6NTNkK1RpaDZZ?=
+ =?utf-8?B?RndhVXMvRm5zVU1xazhkQ29XdXZoT3k1bVMwcFNCQ05ySmM3NEJpejN4Lzl3?=
+ =?utf-8?B?b2tSVkdNUjdsSzc4cFZ0SkpwakpXV1h4UHhLWGRZSy84bnh3TEVGR1VKSlhr?=
+ =?utf-8?B?K2E2bzZTend4TFVIMDhrN0JqaHA3MVQ4MllMTEtpZXV5a1J5QmNQSjlzOU1O?=
+ =?utf-8?B?b0VvUTBnek9VeDVwVHlhMEwxWEM2Nzg0M2Z0azU1ZTkrSTJWZnpyZGF4NXdW?=
+ =?utf-8?B?eDdaUzVUSGRacHd6VCtJRjhhakNGRkN2eDJ6a01TSEdWakMzZUFOSXNJbXFn?=
+ =?utf-8?B?YWY4d2ppMUpyandvbTdvSUFyeEFMdEZXSFdQQ0xZNGI4ckhHemRuUVh6V01I?=
+ =?utf-8?B?UU5TVGZFUnJJYklURzQrL2VlOTQ0cWYrL2VnWlhvZytDazl5b2Y4M0tSSjlp?=
+ =?utf-8?B?a2N6am1iNzU3WXNlOENEZmg1bFo0VWhIL1FEMWFHNlRjY0VLYjVWcUxUUnRE?=
+ =?utf-8?B?dGYrODZjQ3ZQM1IzcmM5Wng2cnhXU25EYm1MZDliVVhTdUgvSzJZcmdtTnl4?=
+ =?utf-8?B?OUxSTW12czZrNjk4Z2xlcTJscmNmUC8yS0xFeC9xVmJDSXBmQm51dFlVOGtI?=
+ =?utf-8?B?TGJYSUlTcVhvT2F5b3QvUXJqSkJ1bVJhWDN6cCtjYXhxc09QU3JvS2JyTExl?=
+ =?utf-8?B?cVhMSkoxUC8rZG1mRC8rTzVyVEt5VEh2b2srdmRNenduSEZRbHpRVFI0NVVq?=
+ =?utf-8?B?MUZsUDdXUzhvM1FUZEtkZG9kMkhEMFNNWTQvNmZyMWpObG5LcXB5bFhCTUs4?=
+ =?utf-8?B?dmMramI3c1BmUFdPTlh2dEtFQkJhWlNobGdqNFR4RHRSdWQ2YUUyeHhEZW1L?=
+ =?utf-8?B?VXZnaDFaV2RheGtaYmh0RU1EZmxMcFhvdE9Ca1QxTE50VzYyeU9oQUtRdVpP?=
+ =?utf-8?B?T00rRmp1cmFqbTcyR3FNT1huMTgybWxucEJVTFl2WllhUDBOQ1JoTEw0WEpT?=
+ =?utf-8?B?eHNDWGVWcysxZWFuYXMwZ280citWWHVvSkVPZHBpMERmeXE3d3dDZWdPcFFT?=
+ =?utf-8?Q?Y7p9NPOtaj7DO9ds=3D?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 39e3ba5b-fcd7-4c8f-8ab9-08df5b56459a
+X-MS-Exchange-CrossTenant-Network-Message-Id: 960bf268-acfa-4a7c-3a33-08df5b564759
 X-MS-Exchange-CrossTenant-AuthSource: GV2PR04MB12318.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:23:40.4785
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:23:43.3850
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: X1Cip5ea0XrUQVN3J7aRSX+fMBVwe1L0kyPu/u6VJxRruUtYDAE2JnBGds1llBJbGQT038tdudQodB7p/ldZFA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8208
+X-MS-Exchange-CrossTenant-UserPrincipalName: cAbt9zillHMb3yDA14VQloBCqs01KWgLSO8U6wRzBx9LuELb7mN11DrF9Zrz6szBV1TBhDcxbdKn9evG5TALCQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB9325
 
-imx95_bc_probe() prepares and enables the APB clock first, but none of
-its error paths release it: a failed devm_kzalloc_flex(), a failed
-devm_of_platform_populate() for instances without match data, and every
-path to the cleanup label return with the clock still prepared and
-enabled. The cleanup path also leaks the runtime PM usage count taken by
-pm_runtime_resume_and_get().
+The clk core runtime resumes clock provider devices with the global
+prepare_lock held (clk_core_prepare(), clk_core_set_rate_nolock(),
+clk_change_rate(), ...), and rpm_resume() waits for a transition of the
+device that is already in progress. The runtime PM callbacks of this
+driver call clk_prepare_enable() and clk_disable_unprepare() on the APB
+clock, so they need prepare_lock too. When such a transition runs in
+another task than the one holding prepare_lock, the two tasks deadlock.
+Any path that changes the runtime PM state of the CSR without holding
+prepare_lock can be that other task: clk_disable_unused() and the
+clk_summary and clk_dump debugfs files (clk_pm_runtime_get_all() and
+clk_pm_runtime_put_all()), or the power/control sysfs file.
 
-The return value of pm_runtime_resume_and_get() is ignored as well. If
-it fails, it has already dropped the usage count, so the
-pm_runtime_put_sync() at the end of probe triggers a "Runtime PM usage
-count underflow!" warning.
+On i.MX94 the LDB is a child of the LVDS CSR, so no device link resumes
+the CSR before fsl_ldb_atomic_enable() prepares the LDB clock. Unblanking
+fbcon while reading clk_summary hangs on i.MX943 EVK:
 
-Dropping the usage count in the cleanup path is not enough: the runtime
-resume in probe takes a second APB clock enable, which is only released
-if the device runtime suspends again. It doesn't if runtime PM was
-forbidden through power/control before the driver bound, or if a child
-is still active, and after the failed probe the device is marked
-suspended without the runtime suspend callback running.
+  cat clk_summary                       echo 0 > fb0/blank
+  clk_summary_show()                    drm_fb_helper_blank()
+    clk_pm_runtime_get_all()              ...
+      rpm_resume(LVDS CSR)                fsl_ldb_atomic_enable()
+        imx95_bc_runtime_resume()           clk_prepare(ldb)
+          clk_prepare(clk_apb)                clk_core_prepare()
+            clk_prepare_lock()                  clk_pm_runtime_get()
+                                                  rpm_resume(LVDS CSR)
+                                                    waits for RPM_RESUMING
 
-Mark the device active with pm_runtime_set_active() before enabling
-runtime PM instead, so that the APB clock enable taken by probe is the
-one of the active state and the runtime resume callback doesn't run in
-probe. The PM domain is powered on when it is attached, and genpd sees
-the device as active, so it stays on while the clocks are registered, as
-required by commit b08217a25721 ("clk: imx95-blk-ctl: Fix synchronous
-abort"). On errors, disable runtime PM before marking the device
-suspended and releasing the clock, so that no runtime PM callback can
-run in between. As runtime PM is disabled explicitly, enable it with
-pm_runtime_enable() instead of devm_pm_runtime_enable(), which would
-disable it a second time. The driver has no .remove callback and can't be
-unbound cleanly anyway, as it never unregisters its clocks. Release the
-APB clock on all other error paths as well.
+clk_disable_unused() takes the same path at boot. Toggling power/control
+of the LVDS CSR instead hangs the suspend side, with pm_wq blocked on
+prepare_lock in imx95_bc_runtime_suspend().
+
+The clk core can't avoid calling into runtime PM with prepare_lock held as
+long as the lock is global, see [1]. Prepare the APB clock once at probe
+and only enable/disable it in the runtime PM callbacks, as done in
+commit 048bbbdbf85e ("i2c: stm32f7: Do not prepare/unprepare clock
+during runtime suspend/resume").
+
+With the SCMI mailbox transport, clk-scmi implements gating in
+.prepare/.unprepare only. To still release the clock during system sleep,
+instances using runtime PM now unprepare it in .suspend_late and prepare it
+again in .resume_early, around pm_runtime_force_suspend() and
+pm_runtime_force_resume(). Runtime PM is disabled in these phases, so the
+runtime PM callbacks can't run on an unprepared clock. If the clock can't
+be prepared in .resume_early, still call pm_runtime_force_resume() to
+enable runtime PM again, and fail runtime resume until a later system
+resume prepares the clock. Instances without runtime PM keep the existing
+.suspend/.resume handling. The sleep callbacks tell the two apart by
+pdata->rpm_enabled, which relies on probe failing if it can't set up
+runtime PM for these instances, as done by "clk: imx95-blk-ctl: Fix
+runtime PM and APB clock handling on probe errors".
+
+At runtime the APB clock now stays prepared while the CSR is runtime
+suspended; its power domain is still turned off. With the current System
+Manager firmware this changes nothing on i.MX94 and i.MX95: the agent is
+not granted state control of the APB bus clocks (DISPAPB, VPUAPB, ...), so
+clk-scmi has no .prepare/.unprepare for them and the firmware keeps them
+on. With a firmware that grants control, the clock is still released
+during system sleep.
+
+[1] https://lore.kernel.org/all/20240325184204.745706-1-sboyd@kernel.org/
 
 Fixes: 5224b189462f ("clk: imx: add i.MX95 BLK CTL clk driver")
-Fixes: b08217a25721 ("clk: imx95-blk-ctl: Fix synchronous abort")
+Fixes: 9678bc7661cb ("clk: imx95-blk-ctl: Add clock for i.MX94 LVDS/Display CSR")
 Cc: stable@vger.kernel.org
 Signed-off-by: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
 ---
- drivers/clk/imx/clk-imx95-blk-ctl.c | 39 +++++++++++++++++++++++++++----------
- 1 file changed, 29 insertions(+), 10 deletions(-)
+ drivers/clk/imx/clk-imx95-blk-ctl.c | 65 ++++++++++++++++++++++++++++++++++---
+ 1 file changed, 61 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/clk/imx/clk-imx95-blk-ctl.c b/drivers/clk/imx/clk-imx95-blk-ctl.c
-index 84b6609343b15..c81a3cc0bde3b 100644
+index c81a3cc0bde3b..fec65ca86576d 100644
 --- a/drivers/clk/imx/clk-imx95-blk-ctl.c
 +++ b/drivers/clk/imx/clk-imx95-blk-ctl.c
-@@ -394,17 +394,29 @@ static int imx95_bc_probe(struct platform_device *pdev)
+@@ -32,6 +32,7 @@ struct imx95_blk_ctl {
+ 	struct device *dev;
+ 	spinlock_t lock;
+ 	struct clk *clk_apb;
++	bool apb_prepared;
+ 
+ 	void __iomem *base;
+ 	/* clock gate register */
+@@ -392,6 +393,7 @@ static int imx95_bc_probe(struct platform_device *pdev)
+ 		dev_err(dev, "failed to enable apb clock: %d\n", ret);
+ 		return ret;
  	}
++	bc->apb_prepared = true;
  
  	bc->pdata = of_device_get_match_data(dev);
--	if (!bc->pdata)
--		return devm_of_platform_populate(dev);
-+	if (!bc->pdata) {
-+		ret = devm_of_platform_populate(dev);
-+		if (ret)
-+			goto disable_apb;
-+
-+		return 0;
-+	}
- 
- 	clk_hw_data = devm_kzalloc_flex(dev, *clk_hw_data, hws,
- 					bc->pdata->num_clks);
--	if (!clk_hw_data)
--		return -ENOMEM;
-+	if (!clk_hw_data) {
-+		ret = -ENOMEM;
-+		goto disable_apb;
-+	}
- 
- 	if (bc->pdata->rpm_enabled) {
--		devm_pm_runtime_enable(&pdev->dev);
--		pm_runtime_resume_and_get(&pdev->dev);
-+		/* The APB clock enabled above belongs to the active state */
-+		ret = pm_runtime_set_active(dev);
-+		if (ret)
-+			goto disable_apb;
-+
-+		pm_runtime_get_noresume(dev);
-+		pm_runtime_enable(dev);
- 	}
- 
- 	clk_hw_data->num = bc->pdata->num_clks;
-@@ -448,10 +460,8 @@ static int imx95_bc_probe(struct platform_device *pdev)
- 		goto cleanup;
- 	}
- 
--	if (pm_runtime_enabled(bc->dev)) {
--		pm_runtime_put_sync(&pdev->dev);
--		clk_disable_unprepare(bc->clk_apb);
--	}
-+	if (bc->pdata->rpm_enabled)
-+		pm_runtime_put_sync(dev);
- 
- 	return 0;
- 
-@@ -462,6 +472,15 @@ static int imx95_bc_probe(struct platform_device *pdev)
- 		clk_hw_unregister(hws[i]);
- 	}
- 
-+	if (bc->pdata->rpm_enabled) {
-+		pm_runtime_disable(dev);
-+		pm_runtime_set_suspended(dev);
-+		pm_runtime_put_noidle(dev);
-+	}
-+
-+disable_apb:
-+	clk_disable_unprepare(bc->clk_apb);
-+
- 	return ret;
+ 	if (!bc->pdata) {
+@@ -485,12 +487,17 @@ static int imx95_bc_probe(struct platform_device *pdev)
  }
  
+ #ifdef CONFIG_PM
++/*
++ * Don't take prepare_lock here: the clk core waits for runtime PM transitions
++ * of this device with prepare_lock held. The APB clock is prepared at probe and
++ * only unprepared during system sleep.
++ */
+ static int imx95_bc_runtime_suspend(struct device *dev)
+ {
+ 	struct imx95_blk_ctl *bc = dev_get_drvdata(dev);
+ 
+ 	bc->clk_reg_restore = readl(bc->base + bc->pdata->clk_reg_offset);
+-	clk_disable_unprepare(bc->clk_apb);
++	clk_disable(bc->clk_apb);
+ 
+ 	return 0;
+ }
+@@ -500,7 +507,10 @@ static int imx95_bc_runtime_resume(struct device *dev)
+ 	struct imx95_blk_ctl *bc = dev_get_drvdata(dev);
+ 	int ret;
+ 
+-	ret = clk_prepare_enable(bc->clk_apb);
++	if (!bc->apb_prepared)
++		return -EAGAIN;
++
++	ret = clk_enable(bc->clk_apb);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -511,11 +521,16 @@ static int imx95_bc_runtime_resume(struct device *dev)
+ #endif
+ 
+ #ifdef CONFIG_PM_SLEEP
++static bool imx95_bc_rpm_enabled(struct imx95_blk_ctl *bc)
++{
++	return bc->pdata && bc->pdata->rpm_enabled;
++}
++
+ static int imx95_bc_suspend(struct device *dev)
+ {
+ 	struct imx95_blk_ctl *bc = dev_get_drvdata(dev);
+ 
+-	if (pm_runtime_suspended(dev))
++	if (imx95_bc_rpm_enabled(bc))
+ 		return 0;
+ 
+ 	bc->clk_reg_restore = readl(bc->base + bc->pdata->clk_reg_offset);
+@@ -529,7 +544,7 @@ static int imx95_bc_resume(struct device *dev)
+ 	struct imx95_blk_ctl *bc = dev_get_drvdata(dev);
+ 	int ret;
+ 
+-	if (pm_runtime_suspended(dev))
++	if (imx95_bc_rpm_enabled(bc))
+ 		return 0;
+ 
+ 	ret = clk_prepare_enable(bc->clk_apb);
+@@ -540,11 +555,53 @@ static int imx95_bc_resume(struct device *dev)
+ 
+ 	return 0;
+ }
++
++/*
++ * Unprepare the APB clock only here, where runtime PM is disabled and the
++ * runtime PM callbacks can't run on the unprepared clock.
++ */
++static int imx95_bc_suspend_late(struct device *dev)
++{
++	struct imx95_blk_ctl *bc = dev_get_drvdata(dev);
++	int ret;
++
++	if (!imx95_bc_rpm_enabled(bc))
++		return 0;
++
++	ret = pm_runtime_force_suspend(dev);
++	if (ret)
++		return ret;
++
++	if (bc->apb_prepared) {
++		clk_unprepare(bc->clk_apb);
++		bc->apb_prepared = false;
++	}
++
++	return 0;
++}
++
++static int imx95_bc_resume_early(struct device *dev)
++{
++	struct imx95_blk_ctl *bc = dev_get_drvdata(dev);
++	int ret, rpm_ret;
++
++	if (!imx95_bc_rpm_enabled(bc))
++		return 0;
++
++	ret = clk_prepare(bc->clk_apb);
++	bc->apb_prepared = !ret;
++
++	/* Only this re-enables runtime PM after pm_runtime_force_suspend() */
++	rpm_ret = pm_runtime_force_resume(dev);
++
++	return ret ? ret : rpm_ret;
++}
+ #endif
+ 
+ static const struct dev_pm_ops imx95_bc_pm_ops = {
+ 	SET_RUNTIME_PM_OPS(imx95_bc_runtime_suspend, imx95_bc_runtime_resume, NULL)
+ 	SET_SYSTEM_SLEEP_PM_OPS(imx95_bc_suspend, imx95_bc_resume)
++	SET_LATE_SYSTEM_SLEEP_PM_OPS(imx95_bc_suspend_late, imx95_bc_resume_early)
+ };
+ 
+ static const struct of_device_id imx95_bc_of_match[] = {
 
 -- 
 2.53.0
