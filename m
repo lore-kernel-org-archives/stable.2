@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426198;
-	b=dWX9ajt4I0qx/HoQ3wBiXTfe9r3fr8bPpGt63iEgdRCb2qaKZVTDZ+xJ4SGkG/4bI5kp
-	 zntDvYI10WRcme8iwIun4uVT5Sef/CpDsJpBXla6yvHBl6eKVRw1ol+nXNl16W6q+OHzu
-	 HF1e2Q64vNWwAa5UiMfMmgoN6czAu4a0lwnu6iTTxKQ7qpntNSFTmgthZSSGAYIR9T1NT
-	 t3CpS9iBr1KfDBrwY/eEpHewGM4xFruXOCf2b/gXDFIQStq1cWFPrHGRpFrj791WclOpc
-	 btvYeLAXflYsLzAjBbdb7gpWBi5H2E5NRXEXB/kFmU8TbvrmMUD+I7ojPy910CGRCkw==
+	t=1797426201;
+	b=2ORXML9jomiXsygwJXemYmpwfcsrVPf/gIktS3+PSbcQ1bLWXyPQr/ennu5wjuYkxLXt
+	 1kZ6RzTksW4RM4iyu4q0ddluqfxzPKpHpd4FTYMGjMdfbdYR6xfOxgrLk+7G7bag/LzTE
+	 ts4fyc4erfl7UJMB3elFwc44JE6y+XNcesXQSc1gscKWdt/hFjB8I6xmJHd/vmJ6+g8JD
+	 IKeD+6dKpG2OG8lS6hVX1b57LIjJ7KFys9Dzl4Kfu+Z4heQgffnevEloItAlEwKdVzIPk
+	 JMXq8cfVHwSZgv9+s1i3wHlrRqxSJDG0zy1eThlpIOD7u5kLrDTspKPy15mLVvG2vsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426198;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426201;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3IV9x/hKIcsZ2w82o18CWPDCa71VXuD0J/N1WoPm59s=;
-	b=u3iu4o3CQVtIfXTt6ueqCttP2d+FLlNe0wZPoZQyZrBKDKGRDz/SBRPirXoc3GE1RyaR
-	 CsVNCZQ2p4zZOKtOfkVowlES8Kv4QzgP9AqPCUqHxdk9s4YWMLSFQ6jR/xWE+2DPB/rpL
-	 DXRgskYirxtLGr3PKoRFdOrEg8N7W1ultI0bKewdpzW4KQXMzudZ/ExUUyC2qHiSJIrTY
-	 YbSfZI8UMKRJqavJKSios6u45+a02QzRXxC4U10K5JeoKq6+ZV8g6FD/StC/1tuioZ1JO
-	 tdiorB3wUlnuJmOp/Mbj+8/9UG1lz76gNtBRLMGsE0vsI3AJBZLlsv3DNTy7dlY8BGA==
+	bh=gp9uBkJL6oOGT9e/V4X5MUqe4qRGnDUciMsNSGkMA90=;
+	b=hm+L6LAQriPdJEMcLpeGNs2VEew1jc+shijooZnz2sgcusmM8rfd3r3rMpAnaqJWg+6W
+	 dq32DdYjfgkbM6W9n1z0qlOfowYByahGJVkOAhjxKmTlLKYidNtHYNOZJu/Us8wURDf8K
+	 OCrDgBjDUs7Hw3i8fwUOo3htBibI5XLoM1GM73q7+5NLUN7Owf9B8nrz91y2Hp/ENx6vS
+	 zzNAH68iyOLE03RzRJtRqMvAb7TkjIs25K5YXovJI1tZzUqzFbeG9v1hmOAfb3rmBNZkk
+	 sNARsgZbp/Mx41oCztQFhrMCMRnYKY6XamIdl+ozmp4CCehrGsc2sBoQ8rkg9dpXJyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NfXSqFte;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eWSnx5Aj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78832606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:03:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D374606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:03:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NfXSqFte
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC9611F00936;
-	Wed, 16 Dec 2026 13:03:17 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eWSnx5Aj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FD3B1F00936;
+	Wed, 16 Dec 2026 13:03:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797426198;
-	bh=3IV9x/hKIcsZ2w82o18CWPDCa71VXuD0J/N1WoPm59s=;
+	s=korg; t=1797426201;
+	bh=gp9uBkJL6oOGT9e/V4X5MUqe4qRGnDUciMsNSGkMA90=;
 	h=Subject:To:Cc:From:Date;
-	b=NfXSqFteh6EzGnrV0DRjVgDICw4zbVU1rz37y5kgDlvLCHXgauB5dqAg6Xh3U16Wd
-	 a03JRQSvRF/D0Q5ToNOpCxDZx9jtGcjq7fji7dzHoRV7D9M2yHcxgmYwATUm7zVGUl
-	 LhlmF9U8ZhzQWbAoNMv6zhTRXKUnQ1oNNx+EzXsI=
-Subject: FAILED: patch "[PATCH] selinux: keep pending boolean values across policy loads" failed to apply to 6.1-stable tree
+	b=eWSnx5AjjUOQN6AqggIy1r0C+8DEpCp/VrkG9DSTghcwSH+1utNVcJrI8zJxhRDPu
+	 BhYRKkeqVJOo0m6vH3Nlq5leSVkzPAV1+smt37M+CDMluw9IFM2mxjWquhbxKENp0K
+	 edhU7lWvs0ow+0w4fFHrJjr1fCEp3xNKYIQGWErE=
+Subject: FAILED: patch "[PATCH] selinux: keep pending boolean values across policy loads" failed to apply to 6.6-stable tree
 To: cgzones@googlemail.com,paul@paul-moore.com,stephen.smalley.work@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 16 Dec 2026 13:03:45 +0100
-Message-ID: <2026121645-antennae-support-63b5@gregkh>
+Message-ID: <2026121645-ruby-blob-3c7d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 6c86abb463d23a25683aba4b884a85de697638ed
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121645-antennae-support-63b5@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121645-ruby-blob-3c7d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
