@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420735;
-	b=p4V89YIBa763Tn3ddfRb+ZO5kukPdf7PNtsoV6U/h83TIXMsgn2N/VWiOpMFx9Q0r0cd
-	 66d4fP3N4U7PyY+jfsNkYA0vZvV8kBiY22V+eDAOfyK1l5aZB+NFdM4KmADGlc1yGA9DY
-	 bKybIzMIdB67nl3EScYv+clflA7J5KN8SsDUGK7IVp+lumKUmAt5i8sp8oH9t0fMi2kHQ
-	 wA/v3X0/jK8JAAVgTR3WFvv1ZPsd+ez22V9iiVX/pcSxaa56QUGIjlqnzFO6+dhzKEyW9
-	 aMcJ7ewS19yd5Jjy8KVp6SGPrWBB6+5mp2jKZ0wJ/WdyHe8vYgs1XH06O6P1hvFUK8A==
+	t=1797420737;
+	b=JCPlR7OS1w3NS6jIlCVBaMup+gkzblUw0Qal1Fkbgyy7cjp5XIDDe7Vo+vOjyac4Yskn
+	 BCmTSfVwTW+RZRDFTB3ulPWF1uWGdN/lHnYWkH737n/CdJzGUd0b2cUGW+l6VFTsLliq4
+	 7T+tWc46XbVFsGXgNCgVFuby6vmJTwVoIIsiPG2k8IFDKoSZi+o/GRRS5XZB0EagzrA+h
+	 brO0yIbF86XoRD2TPVuQTVQbtMIEdXmRfnLyZWiaANcaoUmAqmlQSNv8QZKtaZ8u+vpus
+	 07lk6/EMWXdEmo4Ye4NGm0EA8GyNdwpw2WQVJvJt/907AstTUxOyEU1k1ToZcHAwfnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420735;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420737;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=RLRDp/qGoYSB9eV2J5SRHQwWD6J2b50NsxYFPtMQf5o=;
-	b=uzLa936K42tFAEheey98EeVd6D9satEtNm2JqjOREl9URKgPPodE3MgEmU+nnhYA5g3Q
-	 KzLxkG+2HtxudZ7kEdPoP+EVtW5/TaQd+iwC8FxqJvN2W/BAUOwTXDAqfCmYEpV024PYI
-	 10KXh6jMDLchLvgDpw9BBaYLONur6NfZYdfjTXygUJNK9jnVN/qH7aQ+nBuYYBRyMrB0v
-	 CxK2OB2ZW+ufogev05FYK5Yp2KV91B7QrgapU/rIApJKBi17uYNNBsmEZlbQ4FoCauZw+
-	 tOpP6s0UXVccEYofx9A+eL+v9oqT/P+4VMjK0pP4/2yCxCGPxp9L7DQoxsuWAUYic4w==
+	bh=+rvbPcduWEZToIJMraa8eti73NCZOVT0wJu8XEWyO4c=;
+	b=xIyxLrqKZeIPorsrv+fZ3VBEZtceD7qkXBzF7RfZY9jnyZG2xU4aBpunta7mnMY2L4Lw
+	 3r3d5O+KanRbyT3yQUSVF0BoEtemW1d9aUx2CcJik0WOaTqh2WR33wT/JpXn65omJ5Eic
+	 aU80lE8P7mfm2nJblgJA7S86aCB2LQkhqNR4ismk45N9jpaQSaei4CRtKQttSj9TqkfmG
+	 BLfyOEs7XuQBkhaT0I2XiEkItlC2eFVsyo5eKejkRQoG9EcqxZXYZtxxWEzrI/Dc5ODqA
+	 X57sfQ8muJUhnV+RSoztgjdcjm15s4O0qw8mdmguHoQL+jTMN7FbuXqQGC2T6a63fhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="H/PfdeZx";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2mDvOZTN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E6E606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:32:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A926F606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:32:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=H/PfdeZx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 484601F01565;
-	Wed, 16 Dec 2026 11:32:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2mDvOZTN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A3341F01562;
+	Wed, 16 Dec 2026 11:32:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420734;
-	bh=RLRDp/qGoYSB9eV2J5SRHQwWD6J2b50NsxYFPtMQf5o=;
+	s=korg; t=1797420737;
+	bh=+rvbPcduWEZToIJMraa8eti73NCZOVT0wJu8XEWyO4c=;
 	h=Subject:To:Cc:From:Date;
-	b=H/PfdeZxERHvwaU89zBNAfImlHn2WHOW0t8Quo0TzbjKYx+sK3ovltjtbP80vGykG
-	 R4pY8U69rwN9S2VOCtxno+fW3M0PHgv+8ohNMTuHSrdgIm9eFv7JuXfkd1ZyHqa03l
-	 KtOAMFoBGI5t5hgOBM/9HXAaaeswK4bWhhAxu2fM=
-Subject: FAILED: patch "[PATCH] pmdomain: mediatek: Don't power cycle domains on probe" failed to apply to 6.12-stable tree
+	b=2mDvOZTNezUPJVFBaCaY0q+rDKoFoHX6X/dQxsIYYTKaxRJ5rMGZCrquT8/kbNkMx
+	 NXZTCCohKzuIZ8mjL59xCUbd+wUvj2Tu7k84C9TvAeiJWShTS9G5ivM7fGQbTAmulM
+	 JyUS3NeDehaGlWWki2WM4HVoMa9B4julWolHNRMo=
+Subject: FAILED: patch "[PATCH] pmdomain: mediatek: Don't power cycle domains on probe" failed to apply to 6.1-stable tree
 To: ryanbrue.dev@gmail.com,ulfh@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:56:07 +0100
-Message-ID: <2026121607-unfilled-panama-5398@gregkh>
+Date: Wed, 16 Dec 2026 10:56:08 +0100
+Message-ID: <2026121608-lather-resurface-a66b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x ce02e68b40f92d86395a39d5f2a096295151e3d1
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121607-unfilled-panama-5398@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121608-lather-resurface-a66b@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
