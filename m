@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425567;
-	b=sCsrEFuv6wmU+/Z3va+iAoRPEoxYzaQp5AV9fLMd4fSKwAV6prR1JQ4HtXM+Vkiy+qCr
-	 uc0dVw9nHMJI2g4OmObhpeg7W/DgPKzM0kWEDdxD1TmK6Y7EIprZQg3FFEJaCsf0cSYel
-	 5raysxCsnCBs/YWJ36NbaXBFH7eazPvX1WNFlmLbpvQ2D07dVHcNj+UuMh3FOXNpWywBc
-	 k4vYvEs9aQ333DRmFPOTcZUfXCOJsChlE2lIpVSUWfm0WrhRilLkfRD3gqeoJxEBCmgnL
-	 FOUOah5DbXWJ8Z0QP24wGGdTynfRXHZhgfs4YV74H2dBiF809ztKsXzSAj8xqhO4SxQ==
+	t=1797425570;
+	b=I3GD4AlkwEin3+IExwpelhgyT0FEUNrqs3LuRQ4cYeB9x0fiyH6XMU6xzxwyPK8t+S8I
+	 Z0kKs/Az+Ydjwkf2Tl5Ny/GQ0pLUR8KPuuVIauQNuXX+dWq493T2uf2z43ZRu/ZbmeRc/
+	 HfBtraVjhGo28z+GaGXN9PQ6SWhy5bVQ/3Bm5lxNLNL6uhOtUGqo7TCTKt3upz0XhAZgs
+	 BYHf81TUoXmLHI7BhGwpWLldo5UVsSwltynY7qelbKP5OnDzwRUrFfvuhPLMT16HyONF6
+	 3BL6ViRxuvIjDL0zbNiJocpau/i50HDIdxLgJoTx9i5/f9dTnrOItNe2tUsnTmmZhng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425570;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=VQcW5fRCvKm+ONsGMBmUyQvYzQFetPbAyF8QzCDlmCI=;
-	b=ssfl9ymBtBiL/5Fzhe9kPci9RAGInzeHlyPTXYnqjFLAvf76ChfbFyvh9Be+meiok0w5
-	 4xr+Dee77kKUoZvhMYTBdnPOvT46kVgz7XDuwBxmfRrM0O/VXggLpZ6HuVbg5u+6x1ZKg
-	 y56Ir9OD1bsBwEKCg96Fi/0ys/TEGGMHDkA2YqJiuW4ZYcE0MRhCKKq8IlaJAI8qffzGS
-	 pn/ulAjLQwBu73fvDLDFPztAotw6BZoQ+wlJPTPo2hf8Pe0Nc2LPQOv7z4qU5Of4G9GO1
-	 WGZl+L0kTLVz8jgLak/8VVLuVjOmb59iNh8SszIMj4oiIROxzpCyo5A3obZnKAufPGQ==
+	bh=DhQi46pyKVEOHWUkN7bjU0KSt8/tnVciQNkvfJgravQ=;
+	b=3Gi7GiAQuErZcmfioZyzIbd1TKzro0Ud47TO3QKLAaEgb7KNJC2/NTBe9tbMK+JOawqL
+	 ND10SuKBB9SkbuUJSCESMr1YEZ4NNctOdF4igu79nvJ2N223erS7/XcM6oPsn/pwsxLQJ
+	 00XsHtLlzp+q03LWi/SYSY7496P5Voh0SJl5pz7ZybmOCGGjYQRCJ0ukrgqWH4BPS6+to
+	 nHe6anNH3ub2SshVDkneTkqH0v2FVw64urXH3Vj5++GVS1OtiSSNlhe/AiYIrYnZsKbxX
+	 TSjIdC+MFJQ1ksdr8X1X3/anAM/iPjgJf4XpdVjfOWysWK50TKdJUCRLaCnV6YMPIAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AZcfgt0Z;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1GgEV4hC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE25D606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:52:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3FF9606A329
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:52:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AZcfgt0Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EBF51F00936;
-	Wed, 16 Dec 2026 12:52:47 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1GgEV4hC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03B4F1F01565;
+	Wed, 16 Dec 2026 12:52:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797425567;
-	bh=VQcW5fRCvKm+ONsGMBmUyQvYzQFetPbAyF8QzCDlmCI=;
+	s=korg; t=1797425570;
+	bh=DhQi46pyKVEOHWUkN7bjU0KSt8/tnVciQNkvfJgravQ=;
 	h=Subject:To:Cc:From:Date;
-	b=AZcfgt0ZZuMuA+ehgjI14e/vTghpsqwOcaLhvHk7zr1c0+BlhQ9RkrKWByQnJXSIf
-	 8bzMFWbieyQ8xsQBJZvh2+1ROED8lg9U2mS3N3+gqMbey/nwvEBbPG+MQsxYkKsigw
-	 T43LMIBMsunnV0N32+lmqKhsCs+lAbe3u25OODB8=
-Subject: FAILED: patch "[PATCH] selinux: zero-initialize permission name array in masked av" failed to apply to 6.6-stable tree
+	b=1GgEV4hCo+mRt96o+awRqiSMTBslJ+q8RgYfbHPZtKSTerzOL1xWnZMJUGdwarVKF
+	 S+8X+76iWeaUqAOK13wafgoy5u7gR4/oO54VvcagLYmBr4sYJYzx55ca+yazTVqHc3
+	 FI624yjHv9JVG1/zsSWVz64pFNdQ5nwd/ensBae8=
+Subject: FAILED: patch "[PATCH] selinux: zero-initialize permission name array in masked av" failed to apply to 6.1-stable tree
 To: cgzones@googlemail.com,paul@paul-moore.com,stephen.smalley.work@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 11:05:31 +0100
-Message-ID: <2026121631-reverend-dumping-0099@gregkh>
+Date: Wed, 16 Dec 2026 11:05:32 +0100
+Message-ID: <2026121632-passenger-corner-d6a2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 6a471ad2f7da23c42dce84b44bf104ff9d1d2ecf
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121631-reverend-dumping-0099@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121632-passenger-corner-d6a2@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
