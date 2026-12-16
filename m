@@ -1,50 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434882;
-	b=A9JR1xJv6xTVAFq6zc0DQt8+3ohjrFtSqm2n2uk36fF3LGuJcLiSOpduih3No2evK2UL
-	 5geDvWx4+PLZP/KVWqasID5Ga2kq7LwZs5ZaKXK40nU48DIrs7NUdcg49+ndrsVt5eqBK
-	 +o3L+tlsSNaMnfsPnZVQv6B6oltAXS+DTDUnfuzuQ2iUM130eDoA57w5EH8HwmEH6b1iH
-	 FIWl7eyjzxYl9UyxIMFt9ga2dS+JcAJoshs4O9OZv0DUXBjTvyDn5d2AoTPRpDze0Z/en
-	 WudGo3czPVrTD3gm+/VpFA36/Co8V6EVCCx0P1r/CtQzcpmzTxgka3ziKHfR2e/IOow==
+	t=1797434887;
+	b=y0OyY1o/C86Ed77dbjl8PA0IQ3fpcJ4gRt6J2stEDD1UT4ajvSmcghxWImngTtWFobLs
+	 oNhLSa+aJ9NY/Sl57mx06enkwQ9UYCFQ4xnQuaTXFR64C87kbsWcFxHJejd6hh3r3TRun
+	 HjecI1reDs1zVkqVCHNC0ebMcR0uGThgjf2FXTiJmrSk8hNjo6wsXTTJbVeuDUdzJcaaB
+	 H6Pnor1tRcxcTBPuGyE2OKaZEaMSxG1ZpLFflhz39Qq0suAmLIPvFP5ydi8sKfXh0k3Gz
+	 KGzgs/I3hHQl1zvxVqH2VNDsyoBCyMeAsEePgO2Dn8mcZQ1dxXg2mOrsCAAHAbIUdUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434887;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PNBedjpDIKjanfaHm7hZY8EuFQiOKO2TNQvlQK27rBM=;
-	b=grS2HVCQwPwEhDmDz2AFegerRZI/2eL4UFCVrQDeD0LgAW/Y5LgqvSUdZbFB1AoRluQT
-	 64NAW/+0ByexDK9OfQGskkMIcHITZUT1m0zOWYR7TpfbMPbqGKhO3xxKpO20YqLeIIBQ4
-	 Nn91kDUet+Sz36DJUhZjcJWe3Dk0xwLkjuctH79VDwLSi+EZN4xpwjixL2qqbq3csDDlh
-	 TCxw/BwLFYLLTzo7n9ZYMnfzi5hcCAF0J61A1pXNglDEC+eBu2MWCYJcJRoscPo1nYX71
-	 kQNxdr9TPhAnGPA28oDDgGrnG5WwwfPzFbh1e9fMAtEsZHuq1jcJoz6gWpywF+VEl9g==
+	bh=tXy3+oOeq+no0C/INNX/x6jNOwCTf2GAfgbsZCpL2Fk=;
+	b=D32efMydO+07hPaIw3iDY3YCP5bTPghQh0x08OgtQxo6Mr0lJJXuFfWLvkimhAGELz2D
+	 i+ZianYFEGieF3mfGYGD+XxQ7dB4uX3C139/DchgAzAEFT+F9ElDtheOrWScdtSx/iY1C
+	 1gOegGvbfBhBPybemMnZmsiUgFM44mt2vFfoPdec21+TfCj52lcZshqhVkKkr4lNNLrJA
+	 OkDJZK1EW1OWQuBxk9zWHnYcE0JRCR4GLR0gC9wPREGAw6Lb2KMswVmUMxwBX6LN2am+F
+	 1nrZjsKM8yrf4urZCA8sI0+zJg7RJ2Ydz7HUONUqCcBXHFg4bCCG9Yj6GU+8ItoQ83w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UuFOnoMf;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wHX1PuWF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D5D606A31D;
-	Wed, 16 Dec 2026 15:28:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DEF0606A32E;
+	Wed, 16 Dec 2026 15:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=UuFOnoMf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 578681F00936;
-	Wed, 16 Dec 2026 15:28:01 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=wHX1PuWF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2B021F00936;
+	Wed, 16 Dec 2026 15:28:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434881;
-	bh=PNBedjpDIKjanfaHm7hZY8EuFQiOKO2TNQvlQK27rBM=;
+	s=korg; t=1797434887;
+	bh=tXy3+oOeq+no0C/INNX/x6jNOwCTf2GAfgbsZCpL2Fk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UuFOnoMfIqKSpNJdBIXOnvHAov647Vk5UwlfqHjYWjhxlf7retXHjcI0BtGb26eA8
-	 gqkQ2RKLvkn2bR06KNXgUimwgYRXqll2xw4RCLm33+1/kNwpHHBCjpgp1Go4r2D1Dx
-	 JV0QDahpD80Pn3hRzNdYxMOZCECw9DlV7eQMZixQ=
+	b=wHX1PuWFlEKIGELrSkr8wyuWMD5qT1yDvws1cQmPKKyWcLwH7/n5zQzmkiQiLh8WH
+	 BXxaj9MrbQmoHpZCa5QMyWEQWHUVmCcIRK92bd36ctrY9wmlqXwjqczPxRufzvqkDX
+	 YEJ8lh83TUJk6HUKvKnW/BMLHIR3I72YRRafPbgs=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
+	Zhu Ling <zhuling0805@qq.com>,
+	Sashiko <sashiko-bot@kernel.org>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH 7.3 0503/1124] can: gs_usb: gs_can_start_xmit(): dont leak uninitialized memory over USB
-Date: Wed, 16 Dec 2026 15:44:04 +0100
-Message-ID: <20261216145355.079795612@linuxfoundation.org>
+Subject: [PATCH 7.3 0505/1124] can: netlink: fix CAN XL PWM attribute sizing
+Date: Wed, 16 Dec 2026 15:44:06 +0100
+Message-ID: <20261216145355.127450409@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -66,36 +68,57 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Marc Kleine-Budde <mkl@pengutronix.de>
+From: Zhu Ling <zhuling0805@qq.com>
 
-commit 4dfaa1160683505334c7c1ea5959099679d7dc42 upstream.
+commit 3949d692d64642d8921e4ad0d0e91ba73a668a4c upstream.
 
-The driver allocates the transmission buffer using kmalloc(), which means
-the memory remains uninitialized. Then various headers are filled and, but
-only the actual CAN frame data payload (of length cfd->len or cf->len) is
-copied into the buffer, leaving the remaining buffer uninitialized.
+can_pwm_fill_info() emits the PWM capability limits whenever pwm_const is
+present, regardless of whether TMS is enabled. In contrast,
+can_pwm_get_size() currently returns 0 when TMS is disabled. It
+therefore underestimates the required netlink message size by the nested
+attribute header and 6 u32 attributes.
 
-Fix this information leak, allocate the buffer with kzalloc().
+Always account for the PWM capability attributes when pwm_const is present,
+and account for the 3 runtime PWM values only when TMS is enabled.
 
-Closes: https://sashiko.dev/#/bug/linux-0a8c0e8a-c623-426a-8db3-f55111f6cd84
-Fixes: d08e973a77d1 ("can: gs_usb: Added support for the GS_USB CAN devices")
+Fixes: 46552323fa67 ("can: netlink: add PWM netlink interface")
 Cc: stable@vger.kernel.org
+Signed-off-by: Zhu Ling <zhuling0805@qq.com>
+Link: https://patch.msgid.link/tencent_9A525E0656A4F7D4CA9CFA1AB1A4BFC6D706@qq.com
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-3924d490-baed-49dc-880a-6fd1163cf08d
+Reviewed-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/can/usb/gs_usb.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/can/dev/netlink.c |   10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
---- a/drivers/net/can/usb/gs_usb.c
-+++ b/drivers/net/can/usb/gs_usb.c
-@@ -861,7 +861,7 @@ static netdev_tx_t gs_can_start_xmit(str
- 	if (!urb)
- 		goto nomem_urb;
+--- a/drivers/net/can/dev/netlink.c
++++ b/drivers/net/can/dev/netlink.c
+@@ -783,7 +783,7 @@ static size_t can_pwm_get_size(const str
+ {
+ 	size_t size;
  
--	hf = kmalloc(dev->hf_size_tx, GFP_ATOMIC);
-+	hf = kzalloc(dev->hf_size_tx, GFP_ATOMIC);
- 	if (!hf)
- 		goto nomem_hf;
+-	if (!pwm_const || !pwm_on)
++	if (!pwm_const)
+ 		return 0;
  
+ 	size = nla_total_size(0);			/* nest IFLA_CAN_PWM */
+@@ -795,9 +795,11 @@ static size_t can_pwm_get_size(const str
+ 	size += nla_total_size(sizeof(u32));		/* IFLA_CAN_PWM_PWMO_MIN */
+ 	size += nla_total_size(sizeof(u32));		/* IFLA_CAN_PWM_PWMO_MAX */
+ 
+-	size += nla_total_size(sizeof(u32));		/* IFLA_CAN_PWM_PWMS */
+-	size += nla_total_size(sizeof(u32));		/* IFLA_CAN_PWM_PWML */
+-	size += nla_total_size(sizeof(u32));		/* IFLA_CAN_PWM_PWMO */
++	if (pwm_on) {
++		size += nla_total_size(sizeof(u32));	/* IFLA_CAN_PWM_PWMS */
++		size += nla_total_size(sizeof(u32));	/* IFLA_CAN_PWM_PWML */
++		size += nla_total_size(sizeof(u32));	/* IFLA_CAN_PWM_PWMO */
++	}
+ 
+ 	return size;
+ }
 
 
