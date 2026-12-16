@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420075;
-	b=c7gnAcwxbz2NDfKMEieIvXjoTbduNKypSpdPFxm04R/ASj0K/6FOzXm5ObnCGpueepEX
-	 YssVmgim7fCE+5x3cfjVNS0yYCAMaz3172do59GdkxLoaDLEF/BO0Psp0rs9QXe0bJb+p
-	 4eQIQCDbBATxxIiFNWagwtbAcZHgLGbuMIe1UDIb9qd5vm6O29Lsg4dXv4BTacKd8Ne7C
-	 TpQnSr2R7ecQixvIGRN4TTklLUYoai84xlFKq02OwIa4E+KcL2knt5+hMqjHmkhFnz5kd
-	 Wzqx/3pMEn/s/ll3oh/naSldrO4EWj7iUqvDmIKWwmIzSqeqkCyjsvtnneY9278oIiw==
+	t=1797420166;
+	b=BVvyKSaq9GXnOBrNTjY40Sn+qzR0spy+rPcL91yq6G960OKXuZPbD7WvRmVN+X710WC7
+	 DZJfnFw2SUlLktqfI2ysBJth9etsmpiW21HxombUpT4pV7dliwv2GR/s7gKCLgz1yUMdj
+	 nSlO94FLvHb+CsjaYeXZSRWwFOgJPw1vS3botRbDJSfQeOG0TeTlKdG3SkBNp2atY1uKW
+	 ISCcDetEbmbnatMh4EBjmj+Ix9iz9SHafSZs4Twv5eJ4i3oH/hN1Yu446Qv44gpoe5JL9
+	 KdPdWZVjrO6wR85c4d0mZL9ANSVTUfaM4yuPK198aq2h7VVbnGYFlWi69sfkSk9m8VA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420075;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Rspamd-Queue-Id;
-	bh=bxrjebzGlZxpS8p2igaf4BPx2blHCHzfXBdOOzMKjFg=;
-	b=c51RxAu5kORvWJsEArimTVK5pQ33y4vvz86JfXiyCq9DnbkfzvlSnXr9CJKpoK6Y2JXG
-	 ShDKPJck63WmlEsM5N38zG96aEWhbYqC6tq3BtiClSrCXaTEVIxlxmW4QZuat+f0YnUrL
-	 HubK5UZJy0zh9T9jpkJIibgh9tE2zY9W1GOultUdoXL5P01LgfnWMDM12vMqZi8mwV9Pn
-	 T2iY/jjFYc0SDPc+sGNLpUazXtC8NNv19Y/NZGIoy9Tsr1C/eF50FH0bn03LQ7y52CUbY
-	 YzuCZc5NcpTkXJCaHIbHTp/f/7xObImQWk0lg3pvst7kv9QDqILv6zgwcBfrwvew3aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420166;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZTO+bn/CeFl9j1ZjzZ5N+ieWKSOqbHDGZXXxwtUOQHQ=;
+	b=EySPxApHD7dUDILVZNYkcUx27tF7oOoTzVKoaSlk2bOXJQMUtn1yUQT3G6cQvCh1JDDa
+	 cvHlAGoM9+16OATVx6WwliHBRKx+XrnNTEDSCZH5ahHWy8Goae4FCX+2Dj3jmVjP8+9jh
+	 tE0RJy67sIC3D1zBjZXTYSqycRS+QeMXWVJUDJ3GZO7YHxxanGbBF6Mj4405Tr2+BVhit
+	 k6vFpewhBgd6KWjumCsQWzozG3iJj5D14IcnB9ZtLuasFJYPkVNBDi6d3HRZAkgFYl3AW
+	 bcZ2oNcj6tteeGd9eB1hQxupsUompyo4Bx/StrVGVY8qQXaKDkROUOdDrwHwjhWBDYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V9Ik4KKl;
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUxRK00D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC112606A31D;
-	Wed, 16 Dec 2026 11:21:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC112606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A3C2606A33F;
+	Wed, 16 Dec 2026 11:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V9Ik4KKl
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jqBLZ4BjCzH6;
-	Wed, 16 Dec 2026 12:21:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797420070;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=bxrjebzGlZxpS8p2igaf4BPx2blHCHzfXBdOOzMKjFg=;
-	b=V9Ik4KKlrpM0PFeJCNAvRyDXN7c4KNasT8dQ1X9CHqgVA49ogqnZj5h56OtMI6cs2jCvL9
-	f25BZw5Dy672aP1oZTzV5W2YsaHZKG0kcPJfH2vxBGdtvy5K/f/26ti6eUR/uufYLwr5Gb
-	C06+Ggh4y1LaXWRVbeta9KFvIh/7ifqR2/exifDZLs2DU0xcMRmdgludM1vijl8bbFvOP5
-	sSyP9VkpqswCF+Rs1WN49fSLBD4eHEbeeV82oU1rr133zOtZl1AFE2WcTL0J6d1nfY5NnN
-	0AIUVX4N/4ZQV+dBovtzxJR7BpoX4xY53K9wLqYWBqCGnwPElM0mRC2jPwFwkQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-Message-ID: <2dcc0168-eb2c-4815-b826-659a8ab81064@mandelbit.com>
-Date: Wed, 16 Dec 2026 12:21:05 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUxRK00D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21A3E1F00936;
+	Wed, 16 Dec 2026 11:22:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797420166;
+	bh=ZTO+bn/CeFl9j1ZjzZ5N+ieWKSOqbHDGZXXxwtUOQHQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OUxRK00DaZiVsIroJFAkY0lZMOMX4ngv38kbm9rEMyX2zVBJ/TQ0WFJG7HLr3kRoK
+	 RC59NsW4fyaFYTvbJpHFZHqfpKC2aThXHZFm+D2IWdGV6xeHAvUbPD8irl9FbJftWu
+	 87rT8WKI2bUDoKLuM9NFcpAxseMdBr+bLZ4FhxjG6HN/+2W6ysF7Ns9JzYE1JSx5KF
+	 oljBgTfc4+Eo0+4nYHwKBjkpgcPYtOtS3F+o17CDFC5nTQ+vwJVWvFkjVLREIgJdkt
+	 Apfuciq2Q1Ya1yT+VNS6PNZFqJ9VMcYkC0Ww+jlKrpFa3jLwRHlZi4hpufB5xomH40
+	 t3ptChWlCabPg==
+Date: Wed, 16 Dec 2026 11:22:35 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh Dickins <hughd@google.com>, 
+	=?utf-8?B?SsOpcsO0bWU=?= Glisse <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-mm@kvack.org, 
+	linux-doc@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 0/4] mm: yet further AI fixes
+Message-ID: <ayJwZ_lXFziZ-a6L@gremlin>
+References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
+ <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,204 +66,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v9 1/6] igb: don't wait for RTNL when runtime
- suspending
-To: "Jagielski, Jedrzej" <jedrzej.jagielski@intel.com>,
- "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>
-Cc: "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
- "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Janis Edvarts Lacis <janislacis06@gmail.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Jesper Dangaard Brouer <hawk@kernel.org>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>,
- Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
- Kurt Kanzenbach <kurt@linutronix.de>,
- "Fijalkowski, Maciej" <maciej.fijalkowski@intel.com>,
- Heiner Kallweit <hkallweit1@gmail.com>, Joe Damato <joe@dama.to>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Sven Auhagen <sven.auhagen@voleatech.de>,
- "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
- "linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- "bpf@vger.kernel.org" <bpf@vger.kernel.org>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261216102346.2580138-1-antonio@mandelbit.com>
- <20261216102346.2580138-2-antonio@mandelbit.com>
- <PH0PR11MB590273FE4A427DFF43378C63F05E2@PH0PR11MB5902.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Antonio Quartulli <antonio@mandelbit.com>
-Organization: Mandelbit SRL
-In-Reply-To: <PH0PR11MB590273FE4A427DFF43378C63F05E2@PH0PR11MB5902.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 4jqBLZ4BjCzH6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
 
-Hi,
+On Tue, Dec 15, 2026 at 11:40:20AM -0800, Andrew Morton wrote:
+> On Tue, 15 Dec 2026 15:47:34 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+>
+> > The usual deal - some more fixes found by our algorithmic overlords,
+> > filtered and beat into shape for your viewing pleasure.
+> >
+> > I filtered 11 patches down to 4 (!), and we're left with:
+> >
+> > * mlock (~medium priority) - per-CPU mlock batching could race in such
+> >   a way that folios are left mlock()'d even after being munlock()'d.
+> >
+> > * mlock (low priority) - don't mlock ZONE_DEVICE folios, which nothing
+> >   ever munlocks, leaving the Mlocked count too high.
+> >
+> > * madvise (low priority) - don't hold zapped pages while waiting for
+> >   uffd.
+> >
+> > * madvise (low priority) - stop MADV_GUARD_INSTALL on a fatal signal.
+> >
+> > None really need to be prioritised for 7.4, can send all for the 7.5 merge
+> > window.
+>
+> Sure.  I'll scoop these into mm-new - I'm accumulating a little pile in
+> there for the next cycle.  I expect I'll be retransmitting many of
+> these to others once various trees are set up, we'll see.
 
-On 16/12/2026 12:07, Jagielski, Jedrzej wrote:
-> From: Antonio Quartulli <antonio@mandelbit.com>
-> Sent: Wednesday, December 16, 2026 11:24 AM
-> 
->> The PM core marks the device as suspending before calling
->> igb_runtime_suspend(), which takes RTNL. An RTNL holder that resumes the
->> device meanwhile, e.g. ethtool, igb_open() or igb_close(), waits for the
->> suspend to end, and the suspend waits for RTNL: both hang, with RTNL
->> taken.
->>
->> The suspend still needs RTNL, as it closes the interface and frees the
->> queues. When runtime suspending, only try to take it, and return -EBUSY
->> if it's taken, which keeps the device active. Retry from a work item:
->> once the failed suspend is over, an idle check schedules a new suspend
->> if the link is still down.
->>
->> Fixes: 9474933caf21 ("igb: close/suspend race in netif_device_detach")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
->> ---
->> v9: the retry work waits for the failed suspend and asks for an idle
->> check, instead of resuming the device, which could wake a device
->> suspended meanwhile (Sashiko)
->> v8: move the new work item to the bottom of struct igb_adapter (Sashiko)
->> v7: no changes
->> v6: new patch (Sashiko)
->>
->> drivers/net/ethernet/intel/igb/igb.h      |  2 ++
->> drivers/net/ethernet/intel/igb/igb_main.c | 28 ++++++++++++++++++++++-
->> 2 files changed, 29 insertions(+), 1 deletion(-)
->>
->> diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
->> index 8c9b020..55c542f 100644
->> --- a/drivers/net/ethernet/intel/igb/igb.h
->> +++ b/drivers/net/ethernet/intel/igb/igb.h
->> @@ -676,6 +676,8 @@ struct igb_adapter {
->> 	struct vf_mac_filter *vf_mac_list;
->> 	/* lock for VF resources */
->> 	spinlock_t vfs_lock;
->> +
->> +	struct work_struct rpm_retry_task;
->> };
->>
->> /* flags controlling PTP/1588 function */
->> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
->> index d4a897a..40affe4 100644
->> --- a/drivers/net/ethernet/intel/igb/igb_main.c
->> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
->> @@ -119,6 +119,7 @@ static void igb_set_rx_mode(struct net_device *);
->> static void igb_update_phy_info(struct timer_list *);
->> static void igb_watchdog(struct timer_list *);
->> static void igb_watchdog_task(struct work_struct *);
->> +static void igb_rpm_retry_task(struct work_struct *);
->> static netdev_tx_t igb_xmit_frame(struct sk_buff *skb, struct net_device *);
->> static void igb_get_stats64(struct net_device *dev,
->> 			    struct rtnl_link_stats64 *stats);
->> @@ -3426,6 +3427,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
->>
->> 	INIT_WORK(&adapter->reset_task, igb_reset_task);
->> 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
->> +	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
-> 
-> Looks like some kind of w/a, not a proper fix. We are covering the
-> deadlock, not eliminating the cause of it. Probably would be better
-> to have proper refactor of runtime_suspend implementation.
-> 
-> Adding dedicated workque for each possible deadlock case is not
-> a direction we want to go i believe
+Ack, though fixes sent this week would ideally go in the PR for 7.5, OTOH if we
+want some more time in -next, can send as hotfixes in 7.5-rc1!
 
-I agree it can be overkill indeed.
-I was still trying to keep the footprint low for a fix, but I am with 
-you that this would require a proper larger refactoring..
+>
+> This makes things (much) more convenient for me and for others when
+> preparing new material, poking at things, testing, trying fixups, etc.
 
-> 
-> Whats the motivation behind this patch? It was added to the series
-> because Sashiko fired with a warning for this as a preexisting one.
+Ack yeah, we will need to figure out what tree means what at some point
+though. I guess 'rough cut of everything' is still useful in general.
 
-Correct. Sashiko flagged it as preexisting (I think it's there since the 
-10 yo commit 9474933caf21), but since patch 2/6 is adding yet another 
-RTNL holder, I thought it would make sense to attempt fixing it, before 
-risking to make it worse.
+>
+>
+>
+> Claude isn't very happy with [1/4], so I did a quick runtime test:
+>
+> : 1) The direct path takes the lruvec lock once per folio where the batch
+> : took it once per 31 folios, and that hurts when several processes mlock
+> : the same file.
+> :
+> : Test: a 64 CPU KVM guest with one NUMA node.  One process keeps a 64MB
+> : memfd mlocked.  N more processes map the same memfd and loop, either
+> : mlock() + munlock() of pages which are already mapped, or mmap() +
+> : mlock() + munmap() so that mlock() faults the pages in.  Millions of
+> : pages mlocked per second, median of three 10 second runs:
+> :
+> :                              before    after
+> :     mapped,    1 process      11.56    10.85     94%
+> :     mapped,   16 processes    25.53     5.68     22%
+> :     mapped,   64 processes    22.48     3.32     15%
+> :     faulting,  1 process       7.07     7.04    100%
+> :     faulting, 64 processes    15.15     2.67     18%
+> :
+> : With 64 processes the time spent in mlock() goes from 1.5us to 18.6us
+> : per page.  I don't have a profile, but the lruvec lock is the obvious
+> : suspect.
+>
+> A 6x slowdown is a lot.  Many processes mlocking the same file is the
+> case which Hugh's mlock rework was written for (ebcbc6ea7d8a
+> "mm/munlock: delete page_mlock() and all its works").  He said "We have
+> recommended some applications to mlock their userspace" so presumably
+> real-world workloads care about this.
 
-Also, I could reproduce this with ethtool running during a runtime 
-suspend event, therefore it's not so theoretical (although we have lived 
-with it for 10y).
+Ack I'll take a look at it.
 
-What do you suggest? Should we drop this patch from the series and 
-attempt fixing this specific issue separately later on in net-next with 
-a proper refactoring?
+>
+> : 2) A batched mlock cannot tell "my munlock has already run" from "this
+> : is a second mapping".  If two mlocks of one small folio are both queued
+> : before either batch is drained, mlock_count now ends up as 1.  That
+> : needs no race and no second CPU:
+> :
+> : - map 8 pages of a memfd twice, mlock2(MLOCK_ONFAULT) both mappings
+> : - touch the pages through the first mapping, then through the second
+> : - munmap() the first mapping
+> :
+> : nr_mlock then drops by 8 pages although the second mapping is still
+> : VM_LOCKED.  Without the patch it stays where it was.  Reclaim will mlock
+> : the folios again when it finds them, and mm/mlock.c already allows
+> : mlock_count to undercount, but until now that needed the folio to be off
+> : the LRU at the wrong moment.
+>
+> I haven't got my head around this at all yet, but it seems minor.
+> Shall poke at it between eggnogs.
 
-Alternatively, I could rework patch 1 to make igb_runtime_suspend() 
-return -EBUSY when RTNL is taken and let the core auto-reschedule 
-another attempt.
-We'd not be fixing the core issue yet, but at least the workaround is 
-less invasive and we'd avoid the deadlock.
+OK let me investigate, wonder if it's similar to what Gregory mentioned?
 
-[and thanks for the review! ;)]
-
-Regards,
-
-> 
->>
->> 	/* Initialize link properties that are user-changeable */
->> 	adapter->fc_autoneg = true;
->> @@ -3889,6 +3891,7 @@ static void igb_remove(struct pci_dev *pdev)
->>
->> 	cancel_work_sync(&adapter->reset_task);
->> 	cancel_work_sync(&adapter->watchdog_task);
->> +	cancel_work_sync(&adapter->rpm_retry_task);
->>
->> #ifdef CONFIG_IGB_DCA
->> 	if (adapter->flags & IGB_FLAG_DCA_ENABLED) {
->> @@ -9501,7 +9504,18 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
->> 	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
->> 	bool wake;
->>
->> -	rtnl_lock();
->> +	/* The PM core marks the device as suspending before a runtime
->> +	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
->> +	 * waits for the suspend to end: waiting for RTNL here would deadlock.
->> +	 * Only try to take it: -EBUSY keeps the device active, and
->> +	 * igb_rpm_retry_task() retries through igb_runtime_idle().
->> +	 */
->> +	if (!runtime) {
->> +		rtnl_lock();
->> +	} else if (!rtnl_trylock()) {
->> +		schedule_work(&adapter->rpm_retry_task);
->> +		return -EBUSY;
->> +	}
->> 	netif_device_detach(netdev);
->>
->> 	if (netif_running(netdev))
->> @@ -9666,6 +9680,18 @@ static int igb_runtime_idle(struct device *dev)
->> 	return -EBUSY;
->> }
->>
->> +/* Once the failed suspend is over, igb_runtime_idle() schedules a new one if
->> + * the link is still down. A device suspended meanwhile is left alone.
->> + */
->> +static void igb_rpm_retry_task(struct work_struct *work)
->> +{
->> +	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
->> +						   rpm_retry_task);
->> +
->> +	pm_runtime_barrier(&adapter->pdev->dev);
->> +	pm_request_idle(&adapter->pdev->dev);
->> +}
->> +
->> static int igb_runtime_suspend(struct device *dev)
->> {
->> 	return __igb_shutdown(to_pci_dev(dev), NULL, 1);
->> -- 
->> 2.56.1
-> 
-
--- 
-Antonio Quartulli
-
-CEO and Co-Founder
-Mandelbit Srl
-https://www.mandelbit.com
-
+--
+Cheers, Lorenzo
