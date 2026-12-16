@@ -1,105 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.122
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797403353;
-	b=besBpJmTM/onkC7K+A/nWvM+8SNn8l+VvGDFqPCpa0izN+Y2PtPmVZ7yeQXyhkJmhfJd
-	 W85p9Jz0A6k/szjJ5CRar4zIFGLIBM2q9Bd2QNt9vlC/V18c+yJDIqkEyGR8gYltTtvCR
-	 Mwws7DXLqywCHdoVlcZrTZnMkubSJL1eVItxpiBzeqbgR2lEGfEhtDm/jN5rHWWONlUUs
-	 NQAOu2J3UGx6fu4YMMPs8JKIekP5i4S9q7/vMEPwEqc5+pNaFftIT0qxWOXf27GK7upBo
-	 RsGuMafi8TKdltBO2dV+XsaXeRR8rqVGNCcjvsg9dSK00lgboBmdwrtaNhBg8e+hzLg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797403353;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=UI0dxVWZJsWG4Jqx+U/A2bnCJCKAIt9TFtGAzyoYJiQ=;
-	b=JjQdA8Fr1PSRvS1O65w2hldxuNgvyycVLx6BC38jFpCHNB8V9hv7SEnHkc4SrReK4wgD
-	 17M0WCFz+j0DzNI+4H40TuwNBPROtZeiRQDwzrPK/BVlV2wL2E1nd/SPLUujNuEj4+8fh
-	 /JlrkhtyeOlKjyTCp5taKeVayXfxs30AUC5MFlia6AZyyM+iLAlS8w0AKqSLl9QhBuqK4
-	 c30bkE67+6rjld34a51ogkbZFltHekqJbhFu631wwNabwd/eMGR9mYiOIa42RLLLtA+UP
-	 h9YBN7xMzKNgBhK38nuyDqXYdrtfh2zNfADVZPLLzLQqa7puujjxFRkeizDtoELVUeg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=UaxSBl1f;
-	arc=none smtp.remote-ip=185.125.188.122
-Received: from smtp-relay-internal-0.canonical.com (smtp-relay-internal-0.canonical.com [185.125.188.122])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797403519;
+	b=gUg96kZPup4tgglDty0g/5IW5uaVpD/kzTu9Z+IFBDY2Z9L91euzakRM+6Dy/emu0cdG
+	 xo1y6i7zvOzahxjhLYQyp1ZsgsUU69o5jCduLrBze5XlXXYN5IxZXLCIastnrA6oUMlQC
+	 S+6BA+BERTZOAWVAIBi8LHS491FPcNnnrl7KwNgP6bUBFEtxUibZxcqAvZVfHr7iBIXCm
+	 S3xZkQqv32A/9agZWxz8CD6IZHcoL/54ahO7QZvlw/VzyJRVbEZFkPTfTlh+Rzc4aIc/b
+	 OmYzxmTjsqmUCbafGr9heV39XuAZXdp+CjG3wFJaeqcdpd+yRIaDhUwOBJsFrNJhgGQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797403519;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=bP8uVFL6MmXYIJ6GWAmvH/+yEiO7UznhYRUojIy0iZQ=;
+	b=xoY8q167mR8A2wW2DVpWXWZfkh2ldWLCqzqI1yMQa0podfCYT0qGRJaBSxjsYDIURbqm
+	 Y1WYNpHQ61gA835p+Oc9BDpngFaGh4nI2MLLuModE2tC+X956/H3Lj3jIgpEAsuH1CKPQ
+	 oogqLjb2K5OGnB0fiyCjIvN1DOKmUlQUo07eo6NpbqTItVr3YnjDzM/aBe6FFDORh/tgi
+	 hDltohMnKAWRY4HdMWO+ImGi39cFB+lJskKzYGZuUBgv+m79+B7CJxmkBZMczxpaWZXsD
+	 1dcDWmNXMjs1xwbclaxVqpaZLotvTR4LfKJ+7zVGroQf5HA4KCq4imnIbWNaarBsrmg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f99PLHba;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 506F4606A324
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 06:42:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 506F4606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C9E3606A326;
+	Wed, 16 Dec 2026 06:45:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=UaxSBl1f
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f99PLHba
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797403519;
+	b=XtO2x4IBLBLXelzAICgmhJJB2tRVSIowEFj3ZAszGqTrfs60AG7rvx2LHb6eJS35XotD
+	 N4QY6Da6NdUWB3BheV739/Q8x3T3J6w8o/pidqmAbenrK8pOS8kWlFiuxEpRXWyMxcAtM
+	 fuQHU93Y7EtgMIv9pRVQVJA++IX1BNmHfA59rKvBaVseQEHEGUA0/0xMgLWLG2O00bqTf
+	 JXUeXVTybSRrzdkKKCDF5OgRfYedYOZAfQI3s5AVngaqCJXgEqBacbV0B2K5JApPeSZ+o
+	 Gf81tAYl8ywEtdsWwGaCDONvqLttc+2WTLN5xGOSrcJf7RsblWyT0z3E5Xlp8RVqceg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797403519;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=bP8uVFL6MmXYIJ6GWAmvH/+yEiO7UznhYRUojIy0iZQ=;
+	b=Rl3AJ6xsHZYRmJgRCxsPoLy65wGZc05C8QwAN2ya2x+P6GhbKDquhHOBOa6kErfibuPQ
+	 3hqlhW+hjQ1onl2LVyReKAoergP9CVqxteL3av6rOxxnubN1ReV11+sELFXahsNgAiuoB
+	 VuWc1UYYyb1RO0y0A72E6m+q3JzWTJFAglDUvb4LSWDbSNJgA++6y+lnJr4SlippBa0CM
+	 uqE8dTBwsNjTZM0JEhURuLhY52glzkJ1ZeOJfolzaBfNp2AMLkbPPB/4s+PAyFWzcI3lq
+	 WHQ5/wv0rfJ7+nt+hQ6eUSXZA6PR25dYZbZjC5DUdMnB2aDQoH1krqmTBzrgSqz7UAg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 8E7F83F85C
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 06:42:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1797403350;
-	bh=UI0dxVWZJsWG4Jqx+U/A2bnCJCKAIt9TFtGAzyoYJiQ=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
-	b=UaxSBl1f8cOF/Johc2RnMi4DHF/jfvIuFGAnjXe3Nysr98vu7L+7+NcMVRBd6gpIF
-	 fJVw7QE9mdg7gRsyNOHHezAt7VSvWfWjU7EmHxdG7a6yp64wQHgv/y41sUyfe96vjo
-	 geMQL5La+DJRldKx7wxKi5lh171NXreZnOVHWr86hTvBJGToMm9mvcuRLQ/b2Rd603
-	 7YzkAkFeqXQWqJC6wZQRTsXTEizVvRMcNO1/HaafpRMkE2tL4brfXqE1uDPezkiYE6
-	 aqTE+VbdIiBWQxlwq6IV0CsVGNaA2XEpodMPqKKv5MSiHk16mwt3/8t/gg2a1Z0xsS
-	 qkit5AOawiHawMjJrtw2dkE1xYsphcGrXWJFudadts2xOi9xN9wgABnz0BiuHN/yH7
-	 /RZLfb5HRu2Ebx0NSvc594vtXYSNxUAaRL4C1Bf04UPc/SvhaT/5x22vchue/XubB5
-	 8InZBWuJfDfbKZNCRgqb7JIoHzFVr5zTnoKvp++2SaihDQf14Q++HV/JCP7uisiYbv
-	 u5lTGlbRFPR+rKLpLAS/K822FtSuyE+HkGmaD64djwTQxoY6nv9VeTtfUhf5ztvFBP
-	 TPLBJI6Sh7P6gTWqu4MVKMcIyVEsUzpHNeYz7LYJithovfWfYNAyWy0HHX1NKtP6ZN
-	 Qs9Khnkuo2NxHkTqhnVJSuo4=
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdd9fa2a558so1401777a12.0
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 22:42:30 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797403349; x=1798008149;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UI0dxVWZJsWG4Jqx+U/A2bnCJCKAIt9TFtGAzyoYJiQ=;
-        b=eMZ0kfQvtau59LfpD1skVaNLaoxVycdsWuMB8e1Da3XNlpIBhoitoxmKk4+POlySSG
-         vHw13sgMS+E0vs5df504PbN2UCNcF9ioaxdYWkogqg+uH4OUmW9bmGXHl6oWcMbNRqIo
-         3pRkyDLdE9oBRlwTRKvZsJ7e/wJfQ6fwvfU0IB6XEKDbcvsJl4DedD4YcSLJ50ZWiEOK
-         qLgL4amVTolSFm0GI7ObPp4DhSQrcZmtUwziMhky0c2EkC6vErzWMA6C6ZcrLAJUK8YW
-         7LGwKYt9R3Ia6EP2zxMlyb6twmTwyTLKHf3JCqLRfRGBlM9s+06BWpMw9d/FfK0SyQpx
-         bmwg==
-X-Forwarded-Encrypted: i=1; AL+hErEBvfYdSrkwBox8sT/HDNUj8E0L560SMK2JWBmRavJdwBnsaNmyhv9nMHT+0d9w2kK8LmKAN9M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+3/wzcKsCt+LYTYJZoYQ28ingCUmctWJP22R16jo/aLBCkQCR
-	kSH6AWCOpkQU19GG1sBEGgjpoIHzKuwMCs8Gkf1OZ3ricDlPIG3yCTJFwy+GkmjVa9OpdYsSDAW
-	kNNB9azwD1lxYmhr7KY6erCgcMXN0kRcF1wjTvREgJC4T3SMoHdmkfMdocmAZnSX7lSYyQYp7/Q
-	==
-X-Gm-Gg: AZFdTZc7z6Cg32j1Da/dU/aICEp9RF3073qCYa9AHRFE0KsTUxVOc0mXT2wVZ49rbWw
-	jm+n0noPf6dYL+4yldTI4HZJGp7OhvlzUVl+MtdSc02IhBTU/bXFrIoPp9Ig0ne8MnPTCGXr4Oq
-	n2FAe9FlSvOl1kWmOBpcJ5RHzrcCvWX8tAqJu0pUMFZ+5TEpWVRgu7pl5V7CQht3JG0my4fr8m3
-	7T5jQ+JsEmQv3drogpL9pfSJk7qMFbbOWho2dXSDTlwUHkY71ozm/RwnKIuDKXBWmjPgrtWq/qr
-	WNSJTWDv0R48Pj+HWGRPBO6zpszrB9OeqCRtFuPmDEfR4U9VYqALSC3boukHrd+XtIH/c/qr86w
-	wyg4XQCggrYEx5qwkQILDsgeEbWqGHt1OCEMAtKYSgvr4FATpQFTvRTin9ZXpJMG8mMRONQ==
-X-Received: by 2002:a05:6a20:e212:b0:41d:6ec4:cfc8 with SMTP id adf61e73a8af0-42860194c21mr1345951637.60.1797403348953;
-        Tue, 15 Dec 2026 22:42:28 -0800 (PST)
-X-Received: by 2002:a05:6a20:e212:b0:41d:6ec4:cfc8 with SMTP id adf61e73a8af0-42860194c21mr1345931637.60.1797403348488;
-        Tue, 15 Dec 2026 22:42:28 -0800 (PST)
-Received: from ZBook.gateway ([123.208.39.53])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8fdd5sm1404372a12.26.2026.12.15.22.42.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 22:42:28 -0800 (PST)
-From: Changwei Zou <changwei.zou@canonical.com>
-To: alexandre.belloni@bootlin.com,
-	cminyard@mvista.com
-Cc: linux-rtc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	nmydeen@mvista.com,
-	changwei.zou@canonical.com,
-	stable@vger.kernel.org
-Subject: [PATCH v2] rtc: m41t80: Write the time after kickstarting the oscillator
-Date: Wed, 16 Dec 2026 17:42:20 +1100
-Message-ID: <20261216064220.1777049-1-changwei.zou@canonical.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 414C81F01567;
+	Wed, 16 Dec 2026 06:45:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797403519;
+	bh=bP8uVFL6MmXYIJ6GWAmvH/+yEiO7UznhYRUojIy0iZQ=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=f99PLHbalg50iiZIc11rp1+3HFpoHq3pbjNshmodaRPa43oN6Z24DsjIamCoRXWkL
+	 4kZbn7+23lHAuOybmWtuURIy5nlSAlSgNkNPhqY4Q+7oRkCNv8p5vzosUMGmp1v47N
+	 Te/mUXRJnitc993ZGWCplOThLXsjENvWFEe1iZ1GK+Bmnnu+7hrLTjrdmQxCi/J4J1
+	 S2Ps2HoDycC+CUDz0yzKQcFDCODPz/BJz7eASqjF0iPWPV6pIyROIzzFJ+f7YjxCAt
+	 FfCw1/lKl/aVWdneDtXgJhBqYS07B7t+OdEDy2hCjgFawNf0KXDJvrMNMQbZP6mARy
+	 jXR3ZjRZPOneg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9584A5452D;
+	Wed, 16 Dec 2026 06:45:17 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: Douglas Gilbert <dgilbert@interlog.com>, linux-scsi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] scsi: scsi_debug: Fix UAF in target fail_reset debugfs
+Date: Wed, 16 Dec 2026 14:45:15 +0800
+Message-ID: <20261216064515.380-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,110 +89,131 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797403515; l=4300;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=i4G2vMh5E2AFozzBcIm/46a/6OkuoglKwN76nCoTG0g=;
+ b=n06Fr3UtIcJkVZ+dIztKx73VCmZ/B+UP5jwmYdn6p2s+ReaGROzcOeXs+EAl7fBkaLNdGpm9E
+ HGieguPloB3AMBgD+fYvrOhjTBWgr3pr4wXSyLrvRrfVO/PdrbVKGxi
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-When the OF (oscillator failure) flag is set, setting the time on an
-M41T8x gives a wrong result on some chips. To reproduce, on an M41T83
-with no backup battery (here rtc1), remove power long enough for the
-oscillator to stop, then boot. At boot, the driver reports
-"Oscillator failure", which means OF is set. Then set the time, check
-that the driver took the OF path, and read the time back:
+From: Bin Luo <luob87709@gmail.com>
 
-  $ hwclock --set --date '2026-12-14 12:00:30' -f /dev/rtc1
-  $ dmesg | grep -o 'OF bit.*'
-  OF bit is still set, kickstarting clock.
-  $ hwclock -r -f /dev/rtc1
-  2026-12-14 12:00:18.237742+00:00
+sdebug_target_alloc() creates the per-target debugfs file "fail_reset"
+with starget stored in inode->i_private, and both
+sdebug_target_reset_fail_show() and sdebug_target_reset_fail_write()
+dereference starget->hostdata to locate targetip.
 
-Why 12:00:18:
+When a SCSI target is torn down, scsi_target_destroy() calls
+sdebug_target_destroy() under shost->host_lock.  Because debugfs_remove()
+may sleep, sdebug_target_destroy() schedules sdebug_tartget_cleanup_async()
+on sdebug_async_domain and returns immediately.  scsi_target_destroy() then
+releases host_lock and calls put_device(&starget->dev), freeing starget in
+scsi_target_dev_release() before sdebug_tartget_cleanup_async() removes the
+debugfs entry.
 
-On the M41T8x, the seconds register (0x01) holds two things:
+Concurrent reads or writes on
+/sys/kernel/debug/scsi_debug/target*/fail_reset in that window pass
+debugfs_file_get() and dereference the freed starget:
 
-  - bit 7:    ST (Stop). 1 stops the oscillator, 0 lets it run.
-  - bits 0-6: the seconds, in BCD: each hex digit is one decimal
-              digit, e.g. 0x30 = 30 seconds, 0x14 = 14 seconds.
+  BUG: KASAN: slab-use-after-free in sdebug_target_reset_fail_write+0xb1/0xd0
+  Read of size 8 at addr ffff88800f073508 by task scsi_debug_uaf_/95
+   sdebug_target_reset_fail_write+0xb1/0xd0
+   full_proxy_write+0x107/0x170
+   vfs_write+0x212/0x1040
+  Allocated by task 94:
+   scsi_alloc_target+0x110/0xa40
+  Freed by task 94:
+   scsi_target_dev_release+0x31/0x50
+   scsi_forget_host+0x3d/0x170
+   scsi_remove_host+0xcc/0x2a0
 
-Because they share one register, every write that changes ST also
-writes the seconds.
+Pass targetip directly as inode->i_private instead of starget, and use
+READ_ONCE()/WRITE_ONCE() for targetip->reset_fail.  Because
+sdebug_tartget_cleanup_async() removes targetip->debugfs_entry via
+debugfs_remove() before kfree(targetip), debugfs waits for all active
+fail_reset readers and writers to finish before targetip is freed, and
+the debugfs handlers no longer dereference starget.
 
-When OF is set, m41t80_rtc_set_time() does:
-
-  time += 4;                   /* add 4 s to the given time     */
-  write time registers;        /* RTC = given time + 4 s        */
-  write(SEC, 0x80);            /* ST=1, oscillator stopped      */
-  write(SEC, flags & ~0x80);   /* ST=0, seconds = flags         */
-  msleep(4000);                /* let the oscillator settle     */
-  write(FLAGS, flags & ~OF);   /* clear OF                      */
-
-The write that clears ST uses flags, the value of the Flags register
-(0x0f), not the seconds. With no backup battery, the Flags register
-holds OF (0x04) and BL (battery low, 0x10). Reading it after boot,
-before the time is set, confirms this:
-
-  $ i2cget -f -y 2 0x68 0x0f
-  0x14
-
-So the seconds register gets 0x14, which in BCD is 14 seconds, and
-the seconds that were just written are lost. By the time the RTC is
-read back, 12:00:14 has become 12:00:18.
-
-However, there is no guarantee that the oscillator is running until
-OF has been cleared, and how it behaves before then can differ between
-chips and situations.
-
-Fix this by writing the time registers only after the oscillator has
-been restarted and OF has been cleared. The ST writes then no longer
-affect the seconds, because the time registers are written after
-them, and the 4 s added to the time accounts for the 4 s sleep before
-the time is written.
-
-Fixes: 1a7ed2fffbe3 ("rtc: m41t80: kickstart ocillator upon failure")
+Fixes: f084fe52c640 ("scsi: scsi_debug: Add debugfs interface to fail target reset")
 Cc: stable@vger.kernel.org
-Suggested-by: Corey Minyard <cminyard@mvista.com>
-Signed-off-by: Changwei Zou <changwei.zou@canonical.com>
+Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
-Changes in v2:
-- Write the time after the oscillator has been restarted and OF has
-  been cleared, instead of before (suggested by Corey Minyard). The
-  rest of the code is unchanged, apart from dropping a redundant
-  return.
-- Reword the subject and description.
+ drivers/scsi/scsi_debug.c | 30 +++++++++++++-----------------
+ 1 file changed, 13 insertions(+), 17 deletions(-)
 
-Link to v1:
-https://lore.kernel.org/all/20261215123342.120479-1-changwei.zou@canonical.com/
-
- drivers/rtc/rtc-m41t80.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/rtc/rtc-m41t80.c b/drivers/rtc/rtc-m41t80.c
-index cfab27aaa518..ba023fdfb0d6 100644
---- a/drivers/rtc/rtc-m41t80.c
-+++ b/drivers/rtc/rtc-m41t80.c
-@@ -259,12 +259,6 @@ static int m41t80_rtc_set_time(struct device *dev, struct rtc_time *in_tm)
- 		buf[M41T80_REG_WDAY] |= (val & 0xf0);
- 	}
+diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
+index c5c4312..1a65cee 100644
+--- a/drivers/scsi/scsi_debug.c
++++ b/drivers/scsi/scsi_debug.c
+@@ -1257,12 +1257,9 @@ static const struct file_operations sdebug_corrupt_fops = {
  
--	err = i2c_smbus_write_i2c_block_data(client, M41T80_REG_SSEC,
--					     sizeof(buf), buf);
--	if (err < 0) {
--		dev_dbg(&client->dev, "Unable to write to date registers\n");
--		return err;
+ static int sdebug_target_reset_fail_show(struct seq_file *m, void *p)
+ {
+-	struct scsi_target *starget = (struct scsi_target *)m->private;
+-	struct sdebug_target_info *targetip =
+-		(struct sdebug_target_info *)starget->hostdata;
++	struct sdebug_target_info *targetip = m->private;
+ 
+-	if (targetip)
+-		seq_printf(m, "%c\n", targetip->reset_fail ? 'Y' : 'N');
++	seq_printf(m, "%c\n", READ_ONCE(targetip->reset_fail) ? 'Y' : 'N');
+ 
+ 	return 0;
+ }
+@@ -1275,17 +1272,16 @@ static int sdebug_target_reset_fail_open(struct inode *inode, struct file *file)
+ static ssize_t sdebug_target_reset_fail_write(struct file *file,
+ 		const char __user *ubuf, size_t count, loff_t *ppos)
+ {
++	struct sdebug_target_info *targetip = file->f_inode->i_private;
++	bool val;
+ 	int ret;
+-	struct scsi_target *starget =
+-		(struct scsi_target *)file->f_inode->i_private;
+-	struct sdebug_target_info *targetip =
+-		(struct sdebug_target_info *)starget->hostdata;
+ 
+-	if (targetip) {
+-		ret = kstrtobool_from_user(ubuf, count, &targetip->reset_fail);
+-		return ret < 0 ? ret : count;
 -	}
- 	if (flags & M41T80_FLAGS_OF) {
- 		/* OF cannot be immediately reset: oscillator has to be restarted. */
- 		dev_warn(&client->dev, "OF bit is still set, kickstarting clock.\n");
-@@ -295,6 +289,11 @@ static int m41t80_rtc_set_time(struct device *dev, struct rtc_time *in_tm)
- 		}
- 	}
- 
-+	err = i2c_smbus_write_i2c_block_data(client, M41T80_REG_SSEC,
-+					     sizeof(buf), buf);
-+	if (err < 0)
-+		dev_dbg(&client->dev, "Unable to write to date registers\n");
+-	return -ENODEV;
++	ret = kstrtobool_from_user(ubuf, count, &val);
++	if (ret < 0)
++		return ret;
 +
- 	return err;
++	WRITE_ONCE(targetip->reset_fail, val);
++	return count;
  }
  
+ static const struct file_operations sdebug_target_reset_fail_fops = {
+@@ -1308,8 +1304,8 @@ static int sdebug_target_alloc(struct scsi_target *starget)
+ 	targetip->debugfs_entry = debugfs_create_dir(dev_name(&starget->dev),
+ 				sdebug_debugfs_root);
+ 
+-	debugfs_create_file("fail_reset", 0600, targetip->debugfs_entry, starget,
+-				&sdebug_target_reset_fail_fops);
++	debugfs_create_file("fail_reset", 0600, targetip->debugfs_entry,
++			    targetip, &sdebug_target_reset_fail_fops);
+ 
+ 	starget->hostdata = targetip;
+ 
+@@ -7295,7 +7291,7 @@ static int sdebug_fail_target_reset(struct scsi_cmnd *cmnd)
+ 		(struct sdebug_target_info *)starget->hostdata;
+ 
+ 	if (targetip)
+-		return targetip->reset_fail;
++		return READ_ONCE(targetip->reset_fail);
+ 
+ 	return 0;
+ }
 -- 
-2.53.0
+2.43.0
+
+
 
