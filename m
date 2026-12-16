@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426207;
-	b=kKJszyaSGpBnKmLVnuq1kCmW/KQ3cY7ZUDBi/7KOEzvt1tJjuUe/NYZSjhHKGgVL6o6e
-	 qG0NwmcqXEvDq4KRKykLpEY/QphupVMO8hLtZ/YxrqRnBaSEy1woAq7FQooHD8r25jiWr
-	 DFv9vAaeWSZtV60jXWJj+Hp1h6FYL9lajc0TAUTgfOS5GK5wEyQycud1+7J+Txi/D8N9c
-	 AvEtRJo/770xXKZAZeVaFR7Qbq4he8Nxo8X7ZirsyG/tCXOpTVyerCYP1H/PC8Pic5P8l
-	 j+CF6e9pBdno4Wbc13XZkb9XuXrWTdJpUPWRwsWbwF6yPaZ6A7cNz/FoQRT5NuXL0cg==
+	t=1797426210;
+	b=EjKfF+y8ddr6HJj6aXPa4QDNjE7kMcLIuWeC4z+DgPEdsSIhHh27AT70tTryITjdbvoz
+	 AzA4p4SgMv2HMnrVFjM09tU8KxcRWTzhJFmzeP+ki3hb/K6er8DiPBLFxjo3L+SfbrcKg
+	 ASJTtAwnW2Id1AhA5poa+Dj2XGY7dYxMw5C6DOfJCePEtzxDFMMWbYS8EHoHnljYQMT9Q
+	 1g6n32fYoNSV4LMJUFH7V772uFg8acYfy922VcDwd2+TBk0C6r1pC+HpomV2n06/OI4TT
+	 7YkIC6FeKiJRgewtG8Y4Twfbw8tPExAg0jDrMKN9ReTDL3BKOhaJ06iqFHcMUQ3dulA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426210;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=SGwKYu3Cyfc7bzoVXxHDXGXu8pdNz58soLCVPVh5Qsg=;
-	b=s1JBgYVGAN8tzIVN+e/qKMWLfpM/1qE6XymYbASQKBFhd9jIgi2G5B8oQWCWwAK4ndNx
-	 1LBdj0S2djfLV3mLYEEXrFC1o96fAB6ebAB/S27t2muJXvKCRjKwa2Lc3eDohwoIXaQat
-	 8jPY2e2dYSmkj+OBuU2INWZX0RXtRNhNfx4UCY/fiC1iU2W54tby0EyQtqyYZHAabIlKp
-	 UzI3mjec+InBHajlOIvhHqN1aMB2RUMv6hAM8CmVPNqySooGe26F0yWBxzRhEYIDburUL
-	 1IeZg3xSsEGF7I3K++lkcnXRhnyfjv0GRoS48PKaesHaas1LoRrnKNrNvA+aeAq8/Dg==
+	bh=pxz6kpmrkXOB2XR9iGpbKqMTKSQ1Je4g+kRIIWaDcLk=;
+	b=qTxWbWO0Rz+VSsicV5861NSjrvZ263bfQH7Txf8L4fztG09aCCwNJlmutYeITS8X6b9U
+	 WqS/OG2uTwoQfseuHQrS7bYZoKQBslDuaL9wgWZyJvXqhZdCFMydQliESe+D1+/TIcyWP
+	 CbdgXpxQE7OZYk8R75mNrRkK7o9X95EEb/shO+PBVOFYVCGKLmwjRV1/3Gp4lD9fwYzJ7
+	 4szKr/IVeslP/ga2J46gVluoGlFUQi5V9tyW+gpnD+n1Yegh8h6IZnPmgTHUjALovQXYR
+	 MYo7UZkxt6CMEA+4bzW21WlXXkDAAYdhjqUO7r0SgoPNGrZQgBbONTsDfL/lHTN5Gwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rd9JPu5j;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T3vwoGp5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE03606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:03:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE25606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:03:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rd9JPu5j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AEB51F00936;
-	Wed, 16 Dec 2026 13:03:26 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=T3vwoGp5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4ADE31F00936;
+	Wed, 16 Dec 2026 13:03:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797426207;
-	bh=SGwKYu3Cyfc7bzoVXxHDXGXu8pdNz58soLCVPVh5Qsg=;
+	s=korg; t=1797426209;
+	bh=pxz6kpmrkXOB2XR9iGpbKqMTKSQ1Je4g+kRIIWaDcLk=;
 	h=Subject:To:Cc:From:Date;
-	b=Rd9JPu5jQnCHQodj6InZC+/H/OGL4A1LZM0aiMkatP8NAamG6axQMQF6B8oXRO6Vc
-	 QvnJLmE+mLDF1pt59sceLWHPqsRtzv1Y3PCLiEaxBiXlw9t/HLzVC5mIKVuIQnFbj2
-	 5AwnPtsvnmac+tfvKMW5VsWE4TiSUd5CNK9YCR2s=
-Subject: FAILED: patch "[PATCH] perf/core: Check perf_allow_kernel() in" failed to apply to 6.1-stable tree
+	b=T3vwoGp5wpROsm869AkaIf1GMr1i6+PlntKsi3G+yIXSg8N99u4WaAVQWp4VNuAzC
+	 4mgUSQShAHlT07t6PrqiJ/3t5GIbMhFd2zfYuaRdcrlfdqlB2rg1xFwxwAoG5uPdEy
+	 nk1Gx1gwSARRTQf2Rf4jSrSIxwAhKTFHj9qJhUdQ=
+Subject: FAILED: patch "[PATCH] perf/core: Check perf_allow_kernel() in" failed to apply to 6.6-stable tree
 To: dmnk@google.com,mingo@kernel.org,peterz@infradead.org,rostedt@goodmis.org,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 16 Dec 2026 13:05:40 +0100
-Message-ID: <2026121640-tighten-dreadlock-aaf8@gregkh>
+Message-ID: <2026121640-renegade-fantasy-9ba2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 037a68742191108e996c6138051032c0182a10b4
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121640-tighten-dreadlock-aaf8@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121640-renegade-fantasy-9ba2@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
