@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797439068;
-	b=IX1Z9w/A9QEx1ZkDWclWmKHM62fqMqqFD5qNy6teFszaOynmUv51qsBOM3sSTLrsyl1P
-	 N5s3AmeF++jXAttEGfwxNLmKW+N8QoptDsW5avwvEedOXxu28Bg29OhrxQyZjySUj19h3
-	 jApd7lllA8mORBu3B80IIIyoQXaWkLArbDkc6t0hhxPWFHvvG64LRz+zx0LShvgsrnGhO
-	 2S+rFTP00CmVoq4fEyIUKvgpOIcSLnRdJBWXCwCD6u86vJUwisk6D6T9WFdkIQbl59mRf
-	 HQpxXTECg3IFtgVUTVPwfyqr3Prud8JJUfgMW8IHmHlG+yl18iXdH6CypL5ofHWv4GA==
+	b=qw6Jlm6ZPfJdn3ME5ELhA4KUl9P+aTVh0BRhlPaVF7lAm3o/yQ0lSh+ZFC8/HI+CtHLX
+	 Puxh33rvAlQY7Y8k7sX+TVp2RQ3wsSCNlZFfiyHc6eighvh2hP4jmIEN17ibCGKlTdFnG
+	 kS/1YdRrQmiZeI0EZAKZyl5xVvcksJtxXCOh7Buhlmxjrnum+wYW5ws7bz02EJ/m2R8/X
+	 XBHP2c+qWRjJ9h0TJC+H5I9Y8gQwyVbTaFEjUTVfQy0d/+TS3K1OQTF8yQDJlxtiGUojI
+	 272hFbMd0tS4ltGANC/l88QmgLg2IT9svwZBuQUcxWOzqRUcqY8O1/ABTIXuJJoelUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797439068;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=5wdtK1tkQdCvmOtD25aloF6xLUaItOX81ETRNfbvb6Y=;
-	b=HeCEOkraJy2167H+aBSbqQVZPHKM81QDwrkP/SLGeyLAD/dHxRnP5+CuZmTQvPSPmYON
-	 rzcS1cSJXQAmVDGSYaMVggeK6aZtFsejk/aQJpRumQ1wFT6OvyL0sPCD740QWnpd64MnQ
-	 KuI23WCc3/iTpnGcKEWy/xiFdEq/qgWPBUoflV+nOI8Vq0MQhEbhKMVdSpl9wAM21VSXK
-	 EaVdTt6rtoanKVHYWGrawGLBSXzHUDKhViHmuY1LQl+knhZpXL2f8MSu7x4OisZdaUj2F
-	 97rmjHXrPFi9rkYFKN6cmG5WfqkB3TTiq2NVyGcM7+onQkFI8C/Y2cCV/IKhJ4PHIXg==
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8PQkI34rxjkFGa8mp6gw9aw9HsAYiR94Ejy0szCBh2w=;
+	b=xjl2gQSrAy49fGo2zUwryUDVOwyhP6bCxnWCJw+gLdb+9sF2kQ5+yKaWGq0Z/eUAsARc
+	 iObWS+rTR/DzskntYzJQSgwa1wsqTXY6aOoGB2c4sTTpylkLJ8791zh5FHkMSSWgAbTkN
+	 O+HpalROo+hz2/r8GKboH3u9wyiSu3pdnrGnoYH1j3Yf/P1MTl7uZgm0jAyjzUe+GObeR
+	 AFjTiwv0ATNAKDf6fjzgJiyyugFPIUKqPXerTXlYrRj3vYIo2I0wvGDnW7LquxIy3rl2L
+	 2Mjw5BhEjK4/5Lyp1fXolB6d/zbOMo+Nr/8goM4FlURcB9WBd9MeLHXwDSbA2E7DM5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pwr0SaSx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCXisiCn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DC5606A333;
-	Wed, 16 Dec 2026 16:37:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53DA8606A326
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 16:37:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pwr0SaSx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DBD31F00936;
-	Wed, 16 Dec 2026 16:37:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439067;
-	bh=5wdtK1tkQdCvmOtD25aloF6xLUaItOX81ETRNfbvb6Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pwr0SaSxM4nT9zQ2NnBz79GcHONlsOU69Ln3WS7kFw4EPBaEPcwKvoe+E2wkg8mV5
-	 ORiwmQ1WS9zGvimiPdyoDdpe6sORxXcjTlSc4Q7hfSS0O7NM5Z9fwz1PG6iYe59Rk8
-	 5CwBWiDv64narsLGiOExBqOYejd9NiGYSSLoINzo=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Ankit Nautiyal <ankit.k.nautiyal@intel.com>,
-	Suraj Kandpal <suraj.kandpal@intel.com>,
-	Krzysztof Karas <krzysztof.karas@intel.com>,
-	Ivan Aslamov <ivan.aslamov@gmail.com>,
-	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Subject: [PATCH 6.18 567/986] drm/i915/dsc: Fix the helper range_bpg_offset()
-Date: Wed, 16 Dec 2026 15:47:06 +0100
-Message-ID: <20261216145342.508557104@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-References: <20261216145329.350441726@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gCXisiCn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1CB11F01562
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 16:37:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797439067;
+	bh=8PQkI34rxjkFGa8mp6gw9aw9HsAYiR94Ejy0szCBh2w=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=gCXisiCnDl+k/zAS0d0KahzFd4fiT1mpoXoamG893XVTz1Z7DGKXgnaXoVqs6HbVL
+	 FDfE02yQkkXvQqZT1V8a7tqsjtr6hzJgvT2JYFKOfMb+qaRPW1yaJnct+ytXCBrSXb
+	 INMjVgl5KjPViBxbRkeSVHV9X8jXxAIjytpQ5MOXXH/jCfwTgxMX+vCg2XBGbjQg8w
+	 ORWWoL8FZAaMZBoiI5fCFSyUYRMiF2yMx7k1S4FnPOZvT6aqc17tDE2EVXA363PlXZ
+	 Sh/Z1oKufUWhmTS924xbad0CaIq9X4j729h/y4JL/hjqnkCFPV722StQKn189bkdsk
+	 CS5pdP5so5lpg==
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c50aaad19fbso267039666b.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:37:47 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGlUqH3H+JYmpaZV2Bgq1zLb56FPHeHTBP5FFwR8lACG5CimBvFIbwHbF8XyKm7RtQfa3bCEIw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEQTepS23j+Za27wCSbJzAv+Mtf8W2qEQpHdeV9IOCfShY39y2K
+	H008/AehEQ6CHgkRSgS8RaWIUWQ1Eiw0RwTrz3XzQ2FSeFKuAbxpN1Q6Y/e5DKczqeelOt82hd1
+	q4eOnR7/tYwyKhsc6/GHedgUIxUobZ+E=
+X-Received: by 2002:a17:907:2d9e:b0:c56:9055:25d7 with SMTP id
+ a640c23a62f3a-c56905527b4mr74736166b.15.1797439066775; Wed, 16 Dec 2026
+ 08:37:46 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,50 +59,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261216154455.2928575-1-shakeel.butt@linux.dev>
+In-Reply-To: <20261216154455.2928575-1-shakeel.butt@linux.dev>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 16 Dec 2026 08:37:33 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zM2iA0x8yHbpW+3=6bO0=E0QQ_Ka2n+uDUU-w68db1hhw@mail.gmail.com>
+X-Gm-Features: Aa3M54q6ozjYwSb4dQpgVkC4w1Z27lq5VAQG9wex1u1oTI_sWi9KSeZGnPZLTwc
+Message-ID: <CAO9r8zM2iA0x8yHbpW+3=6bO0=E0QQ_Ka2n+uDUU-w68db1hhw@mail.gmail.com>
+Subject: Re: [PATCH] mm: don't disable IRQs for swap cache removal in __remove_mapping()
+To: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+	Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>, 
+	cgroups@vger.kernel.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Meta kernel team <kernel-team@meta.com>, 
+	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, 
+	Masaharu Noguchi <nogunix@gmail.com>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+On Wed, Dec 16, 2026 at 7:45=E2=80=AFAM Shakeel Butt <shakeel.butt@linux.de=
+v> wrote:
+>
+> syzbot reported a lockdep warning in __zswap_pool_empty(). With IRQs
+> disabled, __remove_mapping() can free swap entries through
+> __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
+> zswap_invalidate(). When that drops the last reference to an old zswap
+> pool, __zswap_pool_empty() calls xa_erase_bh(), and spin_unlock_bh()
+> warns because IRQs are disabled.
+>
+> __remove_mapping() takes the swap cluster lock with IRQs disabled when
+> it removes a swap cache folio. The lock itself doesn't need this, as it
+> is never taken from IRQ context. The only reason is __memcg1_swapout(),
+> which requires its caller to disable IRQs.
+>
+> Only one part of __memcg1_swapout() needs IRQs disabled: the update of
+> the cgroup v1 per-CPU event counters in memcg1_charge_statistics() and
+> memcg1_check_events(). They use non-atomic __this_cpu_*() operations,
+> and the uncharge path can update the same counters from IRQ context.
+> The rest of the function is safe with IRQs enabled.
+>
+> So disable IRQs around these updates inside __memcg1_swapout(), as
+> memcg1_commit_charge() and memcg1_uncharge_batch() already do. This
+> replaces preempt_disable_nested(), which was needed only on PREEMPT_RT
+> where spin_lock_irq() does not disable IRQs, and
+> VM_WARN_ON_IRQS_ENABLED(), which checked the caller.
+>
+> Then take the swap cluster lock in __remove_mapping() without disabling
+> IRQs, and drop the IRQ requirement from the comments of
+> __memcg1_swapout() and __swap_cache_del_folio(). Nothing else under the
+> lock needs IRQs disabled. workingset_eviction() only does atomic
+> updates, the swap cache stats use the IRQ-safe helpers, and
+> swap_cache_del_folio() already calls __swap_cache_del_folio() with IRQs
+> enabled. Reclaim now removes a swap cache folio with IRQs enabled,
+> apart from the cgroup v1 event counter update.
+>
+> VM_WARN_ON_IRQS_ENABLED() has no users left. Remove it, together with
+> CONFIG_DEBUG_VM_IRQSOFF, which only existed to enable it.
+>
+> Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in synchronize=
+ layer")
+> Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3D8c0d16449ca24f4c9d82
+> Suggested-by: Yosry Ahmed <yosry@kernel.org>
+> Tested-by: Masaharu Noguchi <nogunix@gmail.com>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 
-------------------
+LGTM, thanks:
 
-From: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
+Reviewed-by: Yosry Ahmed <yosry@kernel.org>
 
-commit c84770eb363544f58caba7350e5790134c5cff1e upstream.
-
-The helper used to compute range_bpg_offset() uses an incorrect divisor,
-causing the interpolation to occur in the reverse direction. This can
-result in incorrect DSC parameters and visual corruption on some panels.
-
-Correct the divisor used by the helper.
-
-Closes: https://gitlab.freedesktop.org/drm/xe/kernel/-/work_items/9247
-Fixes: 3abe2824e1af ("drm/i915/dsc: Use helper to calculate range_bpg_offset")
-Cc: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Cc: Suraj Kandpal <suraj.kandpal@intel.com>
-Cc: Krzysztof Karas <krzysztof.karas@intel.com>
-Cc: <stable@vger.kernel.org> # v6.15+
-Suggested-by: Ivan Aslamov <ivan.aslamov@gmail.com>
-Signed-off-by: Ankit Nautiyal <ankit.k.nautiyal@intel.com>
-Reviewed-by: Suraj Kandpal <suraj.kandpal@intel.com>
-Reviewed-by: Krzysztof Karas <krzysztof.karas@intel.com>
-Link: https://patch.msgid.link/20261114070114.3308451-1-ankit.k.nautiyal@intel.com
-(cherry picked from commit 12b7a4c7d991071a086ec5ae2ec019ab9459b2d9)
-Signed-off-by: Joonas Lahtinen <joonas.lahtinen@linux.intel.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/gpu/drm/i915/display/intel_vdsc.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
---- a/drivers/gpu/drm/i915/display/intel_vdsc.c
-+++ b/drivers/gpu/drm/i915/display/intel_vdsc.c
-@@ -70,7 +70,7 @@ static int
- get_range_bpg_offset(int bpp_low, int offset_low, int bpp_high, int offset_high, int bpp)
- {
- 	return offset_low + DIV_ROUND_UP((offset_high - offset_low) * (bpp - bpp_low),
--					 (bpp_low - bpp_high));
-+					 (bpp_high - bpp_low));
- }
- 
- /*
-
-
+Aside: I also wonder if shmem_replace_folio() should be disabling IRQs
+while locking the swap cluster.
