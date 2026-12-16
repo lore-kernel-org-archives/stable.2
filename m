@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420692;
-	b=k0ntll0y3q+6VAYAJPVL+qfcn7130KPEe+STVjgZK0zaxj7cs34vv7n7U+I8AfiUFtFy
-	 FEr9b+SRNH3bYqQajVzhx5ajheXuaZcSUAbpHialPg+jfksrM0eKaiC9vqCI5UGQO7uS0
-	 ETnTUT2h/2aqjQtRtIzRYU027LNyAjFI2VGVf1fw0ZPKOS8MtAq9xnPw5+eqD8d4IN87A
-	 4INUafdEpQQilJBH6Dx/5/+y0mTrNKbEb/k+Emc4Hn1zlN0Pz8/tsH0Xy/kTE2fwf7vgz
-	 Sl4xGT9lsKsYvoCxm8A4MpUgFFu2C9ohsCvSW+inTcbRz/l6nQAqZg/0ubMiPvmumaQ==
+	t=1797420695;
+	b=sZEkYpm6pn05ErTLeYGFXPx1zwanJBw6lWSOzmPku9A+tyPV7zGBcEZvPqC6fwG3sYd0
+	 KrSuzV29f2WNmcX80tHazgrAQSP5aYFZ7QnRt+NgCXikDRGwrzKp0MrcmcW1xgWhaARYx
+	 3pFxyh57EGAfcWJltbRpguK2cxqViKBWZnFy2FiSfG+M9t/ArwjWR2tnBi70xU9U4lTGv
+	 ys/azo0v94UCQ0cdXwarK8rXjbFDWQZkv+Qs0Mk0hh3TAyVFBVQs/oSZjeCSZ0u8pSnGb
+	 n3untL4RA+p6XJixLj23SNy896XTbAJMimNoVkM/P79yEuopibp+u98OHtA8Ghp7Q+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420692;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420695;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=lUsTh4pye4KysRgi9pjSYMS5V8+mcdotjTCO0G5nZjs=;
-	b=3DtkB8jdJ0iKmSlioVv4XaMT2Z29o2W9Di+IMCrent23xjHnDkz0fPjJyxU3Jq/m+3jD
-	 03vDLMX8sFNO+J5266kOTzRMxnEACLEydER8UJAaO93SoJTt1vbxmKpP3ylvmrurqYJ/U
-	 zNQFm5cLPX/74evZNJWu3QyvWlzmjfQq7NkWTv0b8wTlHGa6o3ChmK3I3UPTXQQ8nhkWT
-	 iG2xrMBKoduiQh4VrJOBMFuvdjeeusSyZ58TUj9LhV6IIozIS/5FY84R3peqOyb0b2v7t
-	 gsnNFJ8fPZtyo//0UDiWxdJMIAwoDtFu4FylB3z3s0l74lMww2/kd4pmd9VjGxx/H5Q==
+	bh=PM5diNOOEuT9oV0RCVOHf/zYemLfhqTDREvDP/FPQOY=;
+	b=OEic8YkkqE5rNm84JUmnuJ14BoCmfG94uIMOh8KkVelQzsaQGRFUBSPpoZTdwaYgssLJ
+	 Id3GCLShjliiqAWLeOmVOYFyve88sb55Bq9nHouRxu8aV3peTYmvo2vTjQu/L3mBvVxSk
+	 UDMY6AA8+ebwCekCtzJLyt/wflyljHe8LVAD3WNVG15gEW3S6q+kwgMuKffEUBR4GaaDY
+	 hAY8Wvyfwxn28BG1aUZ7Ln7JmeKZaoIT1yC5L5X6sa9DJZDieSOV/11zjvgVLJ4nm6W2K
+	 qbLkMoD2E9Ut8fWqAPNxNeq8K1jzD72wQo25cyeS6ICltRJsEfz6Asu9142BkXkf+xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CetgHus8;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DqJ7d7Lh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A91C7606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:31:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5E4606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:31:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=CetgHus8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1E831F01562;
-	Wed, 16 Dec 2026 11:31:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DqJ7d7Lh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2A901F01562;
+	Wed, 16 Dec 2026 11:31:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420692;
-	bh=lUsTh4pye4KysRgi9pjSYMS5V8+mcdotjTCO0G5nZjs=;
+	s=korg; t=1797420695;
+	bh=PM5diNOOEuT9oV0RCVOHf/zYemLfhqTDREvDP/FPQOY=;
 	h=Subject:To:Cc:From:Date;
-	b=CetgHus8hU5+vHA8skbmHvq9odld1+063OZg1VYyrunI7ijGS6YanmFikdpYRP4sE
-	 8lSnrCGSMbCkST02SlDwhyfkLYKe3yPh3b8F+s76i/FvCG2BmjWOnzLDUWSPX+b2td
-	 +mqHaott7Jn+CvWFYharvkfWT0OYPo+mxsquYc3M=
-Subject: FAILED: patch "[PATCH] perf: Avoid 32-bit truncation of pgoff_start in" failed to apply to 6.1-stable tree
+	b=DqJ7d7Lhkz3TXi8UJX5I9FF8QZaTm32fJ/DEbStBKJ/dc1M66oBWkqfn0W7hWeaOD
+	 OJi+WbqJXYTu3CXBrBuX756a43I2QO9vvSxR7iCiotrNwGMqWWLgTNzdsJ/+5aQ7IX
+	 TmxTlGnPmh0Wrz1ORkYYpArc5rCbcPWrGbst2JU0=
+Subject: FAILED: patch "[PATCH] perf: Avoid 32-bit truncation of pgoff_start in" failed to apply to 6.6-stable tree
 To: 1045704958@qq.com,peterz@infradead.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 16 Dec 2026 10:53:13 +0100
-Message-ID: <2026121613-timing-jujitsu-5c60@gregkh>
+Message-ID: <2026121612-progress-amused-167b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x c9ff120c9d6f2f38b029552bb24bd9d8158766bf
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121613-timing-jujitsu-5c60@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121612-progress-amused-167b@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
