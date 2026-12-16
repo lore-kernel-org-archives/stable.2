@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420536;
-	b=LBCkXTr/5QHHxyFBSrtGJtgHrqUW02umf9HXW8nlbuZLFejHuREVSozZDrdHRZDfD6wa
-	 mOzoER8DnLweK3KmyDLE63FLkTOwwyu7D96575+rmY51c8cTo3c8YyQ8X9CLHG/vwwtPh
-	 Mbxo7YfBW9rfPprOcznM7HUyZ1IOWu5wcHiwR2T63xCR5KlUARZ8fppqXR6+Ykbvi9aDQ
-	 Oq6CsDiH7PVeKwVzDzFLn2/Kd/fk7t7D1RSdiBL9MeJ8evAMttZuND9tEPkSFoHVhBIIu
-	 qzcCOz39wRNFHQ7GGErmwe8uhsD/99AvKADD5A83MOof+AJVKL93xnq8sSxuIqj3pPA==
+	t=1797420539;
+	b=YZkohD3kYooi1kK2c1l3N7ttQYHIirLNasrAKnt94pFPLA9UZFY9dSsEXMh9Wih+A2aY
+	 uRaH0a+ALvEsinlNJnzox4JdAFQbbh467AWX9oOuVONhv75xcD4JP5Zn1XTxxmRR07gfY
+	 2R7LYunpnwtJO8lOnd6zQqGSWMV58uzDtDc9525XOIWrNp2r21Eg/LQHRKOR6TdOzW8OK
+	 J/VaX6MuWXH2RiDzZ2ch1LpXL4dnRIeXSw4prUDT4rGP5Pnt2y7/uLdjnRIm1vZL/cPI0
+	 5f1Qt6KMJstUflDrd/NuZO6WSkxg9P9MHcJQKZibZWOY34eucNlc+oR5bYgGMf5riWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420539;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=pcl/tpmJPLEXez5Z+MR749xnAq6OVOjp+Ig4j94Zs04=;
-	b=GgP2Buak3YG2gtwRArYF3+ixuiUi8TzrQG4Wmf5GO9TJ77BKdvoJSNwnSb95APcU0z4m
-	 X8C9jo6BDZgRezKDYoG7wpbuW51OVSGMpMPJxUE3R2/q0P7rdCCeu4xqvLP/J7AGBzqVS
-	 CzJpm58iswnebsEuyZoRK2D44tGJtxYPjvbSvuwBocA6+bIkFhQXYKvp2QPnhdWNKHBA/
-	 3Ky/5zwtF4Qsq3M03x3lsib4teNycnXbCOJWf/ewZ3oFeDtvzE0blnjJinIXbyDjjob3V
-	 tlndASb54CRw0HAsUjA429Hg+dBaeIOv4KOSPYbobgx6mJ4m5f7/h/I9/fBq8oRD9Iw==
+	bh=2juRwTukpIJSmVmSKRDKVYCWBYcZ3NeKoVAMEWsgEHg=;
+	b=g7a4EYvunTqfUsAI4tp48YRnqS7x7HJyMcJ8FZ5j/YfNmWTzqM6hy1/35Qca6JLGhCoL
+	 4G7jWm0GWIakONavETsNvtbYCAP9swzEK0CmL7L9lDKhOw7kshmxO6jrdj9FaqOtue+ij
+	 ncRjYWI1iP+bvkQn86cW6+uPgJaz/D83tZZuBByjlzEc0Y7el/JO1oacg9C/8W1fTvMey
+	 6n/AK9fkAESQgyNZXHcF20wpxtLVwCNHV+pI5E0j2hbXPs5GOqPNbNGC5NOQCnLmYtkqc
+	 6hFw3G4xa+YkmMS1DFhZu/NeUxEtwuUVrhQLsw45uSp2EBdRHTtinmqRKO2fjSl2Igg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dGbeXmNc;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J4gZOyPj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34077606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:28:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A3B0606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:28:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=dGbeXmNc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 86D5C1F0156B;
-	Wed, 16 Dec 2026 11:28:55 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=J4gZOyPj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A9FB1F0156B;
+	Wed, 16 Dec 2026 11:28:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420536;
-	bh=pcl/tpmJPLEXez5Z+MR749xnAq6OVOjp+Ig4j94Zs04=;
+	s=korg; t=1797420538;
+	bh=2juRwTukpIJSmVmSKRDKVYCWBYcZ3NeKoVAMEWsgEHg=;
 	h=Subject:To:Cc:From:Date;
-	b=dGbeXmNc3ZLpalNjfg3Z/EWLLvAXavGiHldWC/c/x/5Vdz9tMooQ6VaFlfRzym81i
-	 JYy3xPgYBfuC3SJUgCJadMk/QLMiF5D7Tettyx+NmsGSI5r4Iaaij35T20e8OgTbXN
-	 nijPz8TUxG866WqDqvpLctA3Rl4kTXOiU+fOgdbA=
-Subject: FAILED: patch "[PATCH] nvmem: core: reject reads and writes beyond the device size" failed to apply to 6.1-stable tree
+	b=J4gZOyPjz/vOzR0Ap344jH8J5TLG5pjyo0OUtswDua3/PoCh6j8asDbSumq7yOHXg
+	 W1cV1nG1DWKQ/Nr3zL3LYD6P2Xxyta05GJxlw3F3334i+CFBfrsv6ll/svrO8EQaXr
+	 HcqehE8pZRbSPw+cRNt+/sbg56jFHTFgT/O3vgzQ=
+Subject: FAILED: patch "[PATCH] nvmem: core: reject reads and writes beyond the device size" failed to apply to 6.6-stable tree
 To: psanman@juniper.net,gregkh@linuxfoundation.org,srini@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 16 Dec 2026 10:45:05 +0100
-Message-ID: <2026121605-vindicate-approve-2c08@gregkh>
+Message-ID: <2026121605-dugout-radiance-8085@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x ae35ac13e1a527e9daae791598cbb1c11e0026f9
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121605-vindicate-approve-2c08@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121605-dugout-radiance-8085@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
