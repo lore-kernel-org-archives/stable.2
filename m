@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419938;
-	b=p18gXFjhAfc4/uEFNnfv9voR+i9luX9ujJ8HL4r24KlRogF6EYd3p50PA+dJduicAOwq
-	 g1A8PISp9Q+hGoORKVvltpjeRCskRExzVNPpqDIZpXcWbi3EWS7yaOQUf5PRMaEu97YC/
-	 eh162dRoKOi+9lJGMIIDZOy9ROknoyy3KvUT3mZOHBh3uJN+0qTmhSGNtBjAFufJrotHP
-	 hGZISFZ9or6Dm3Uu0G414ttTHPBjX/57c+/U6JJE1+3ABo1h5kN7jUAG6tCAw0JHJmtiF
-	 peOON8rJKI+5ymOEi3mGQnQfCdZQ1BsXyH4tVwFEOHLWkaFt1yGhFBhtkRiZafHnbyg==
+	t=1797419941;
+	b=IzLVDhYvsUPiTpULUtzPTEdMpvgZnC3f9m8WV3w2yM5biTrkf5RGNum1AmyVMmTCOQAO
+	 2grNIq7906hijh+SquGldI73HF0ZVG/c+SpA0ncmlsbxEiHNR+HkdlS1oLQrvMO1gcUVB
+	 rtG/NU70evBCqPuUDRI810g5GsIDZWiirM3ln2eUexIL6wjnzP7MJukPRdL9BgMYIIUnv
+	 YI+YqfKaJIMiQqmBw2Wqe3DICghV8hTOoRK7HAI4i1RMdumBilqtuxK7GNVAxwqhehkKD
+	 eEcBl7jKFaALuvxe7Ua22LLMZuaFvb+GtdDnWuprArOxpXEDP6R6GchZTh+XchvZRhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419941;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=0IDYxKx21Kska9liVFRmZI5v7u9ufkOpMMkltrjfi2o=;
-	b=Bnne8btb1L1e/TKQ8uE0hUJNrjPEpIIppSSrT4ZtFx8hOAHUd89ZrL3stdgN4MitQjNa
-	 T4MyeHhOv8KlIjzmnsMw+gaz2xuchfO1CXswqNntQNEMMfFZuPl8bnUuP7iYpJ/ZBSmo+
-	 KC0EHliL90FlxvN8ImkMfmEobr3TkbQqTYqKCCswnwuVRqqK+BIXj28YBvQrsunXKmFC9
-	 PX9CEPzVvFuXj4ZJUyAiRE8nl3D5SI29FboVFFMPfp/KzRGdK4KHgrqj1YaktygJPfaV2
-	 1aa/fFaxBdRH9YjUhzFDY/5SC31xF7JW4jNQtS0Mn5WukfYdc1D0tG7Ezg8QLw/dXFQ==
+	bh=2bdUJm9gqcirgMK3RI6RXBaHj/ff1wQXH36H62IQgL8=;
+	b=w+el0YJUcZdQcQ0m0eXoOQML4FBQMoJFuUbkrZ18bZJ2azj/6+5PzL8RoDTosfr1XFhw
+	 HNgH/1U1Ww5NLeuks2PKtmkDoskGMhRria1fD+y+5YKskOJhfSVcTrBWcirhELXgFI/HI
+	 F7PeG/yabxuqVIwoG1THn3hJJJICrB3nLQ1Frb4wFb3rg/YC5brddyKp48NK0wjcGQv/j
+	 +RIc7A4yFsuouz8gX3sINeMXUMpwGmGWxE4YfisOBXnMUjpmu4eMMFDbWJXjB3CVePrmJ
+	 4FNnC/adO8/PWSpKF71nrwZDep3lIB1QZP9sOvNXIdu/C5OIFGqLC/JIewNeiVl1Fbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pmXZH84N;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="Wzmw/lI3";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28342606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:18:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 722FE606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:19:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pmXZH84N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6255F1F00936;
-	Wed, 16 Dec 2026 11:18:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wzmw/lI3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD7131F00936;
+	Wed, 16 Dec 2026 11:19:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797419938;
-	bh=0IDYxKx21Kska9liVFRmZI5v7u9ufkOpMMkltrjfi2o=;
+	s=korg; t=1797419941;
+	bh=2bdUJm9gqcirgMK3RI6RXBaHj/ff1wQXH36H62IQgL8=;
 	h=Subject:To:Cc:From:Date;
-	b=pmXZH84Nl+LV+BE91EEXB5AJs/EHvzjpXsFPO50Ob7Ajd7abk3YrffJM2KzeUJuYx
-	 CdBL3TBWsJdow6/cjeEL/FyU6M8S2JGVKd5dcL3SJJj0k4JX5OLoiz+SYk22l7dXFc
-	 l323JQBj3521cNso8Up2neZfOndHjanAJorKGb3U=
-Subject: FAILED: patch "[PATCH] nvme: limit Write Zeroes to 65536 logical blocks" failed to apply to 6.12-stable tree
+	b=Wzmw/lI38bFwcyA2qgtS/EjrTy7cnJ0/dEKrbpCcBVGAU3L12ErI8fQCpoi9HTegK
+	 s5wPLT2WHcF4CwG9dEDIQ1Js+nVS6LqjyMm/c2eLF5i0pK6pRbflglbLE5k1ML4WzK
+	 qyX6QnO1EFhjRQtDbPCndLGb1TeJ0dp6OHtBfAGE=
+Subject: FAILED: patch "[PATCH] nvme: limit Write Zeroes to 65536 logical blocks" failed to apply to 6.1-stable tree
 To: ankit6791@gmail.com,kbusch@kernel.org,kch@nvidia.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:41:57 +0100
-Message-ID: <2026121656-wieldable-monopoly-0334@gregkh>
+Date: Wed, 16 Dec 2026 10:41:58 +0100
+Message-ID: <2026121658-anemia-smite-1a7b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 49a768272ae1445714efc6ab2b23f9de1398d61e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121656-wieldable-monopoly-0334@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121658-anemia-smite-1a7b@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
