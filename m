@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797382928;
-	b=i3IkTz93Yg0tfFc3cErwpepYKYqSvlRgdvMycFXeUkKrk5TSRPK53hbk2U7q+7LrbCjM
-	 ovkJmhPpbbEt/myZKe3k3nQP90BSOXhXIEuUTw/d2P7L0Ne08HjPPZsYhKGZupZ429gvt
-	 3TcyzNdoowP4mgGUtG+/Z3Lp2GlBh7IEYEYkGSImpdsh9t27q9D1VjIj6Lhplge7EBCW4
-	 bmy7WB/PBTeF9K1un8A2PAuHvVeaBYGcMWFFkdEUBG+QRr0cnKM7C1A1bZhMga3G7X29C
-	 RXXXXztebgbMfhHN3hZcAIpoVvdWpchjbhev1jJTU5/xdRfoDraysozNrV3zAR+QQow==
+	t=1797383004;
+	b=tT5zjTvVkUY1TrN3DWlZ5n9Ts0x8KMh5i2ITYZCLkeGeGsLrkPnssFUN8BTIGakGuaQe
+	 WxGlWhE0jeSb5/RrUGsXqxY5xgpiG6TEeGMSKuBUJo5WVpcocv5UVlQcWMbOvFDPbj8dE
+	 WE/7NPxkf/1X56sRl1U5oPJRz4ryYguI5w3juadQjmscAdZpUATtR3uNodlo6pnmzLwEy
+	 KUT5lLk1d62V3BU5Gz6WZjak3u9ZDgI32tCTWWTazViX6p1wMPZHUuOzU879rWdVtOgjW
+	 hjFJRQ2hBQTXMyZey6lY+CBqkKp41CNWyonFzhJMREGCyDcJFnqtuyhIXZjPUmLpHbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382928;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383004;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xrawW1PbYAk6eKuz8kYa4fpJOBuY0vMcH9n3Vac7Ggs=;
-	b=LKSEy4UUpFEgFlGPpiR/v1oR1Hs75i4t3HM6Rhh3Y0hFriP4L5N5HxNPSH5lj0clk/U5
-	 S7HgB4V2f99Ykkdo2crLYbiK/XQV4o/hG2NljCGMfZ+WN1CL9vRV4hlVQ/eN6H6TqFLHk
-	 0vMHXbr0qTb0Rm4LtvXvo2Utiuuts4nozQl083iOkk+NMyduYnAaYWZsBVCNt6aGh9ZlN
-	 DTkeNWodHyX1JWU00jpNCtgTmn0oCZcFV3k885g9aqHiBhW6lV5vClj46SXfzoQr3sky2
-	 fKJtzNGdQ+m6zijDxnnUH7vi0c/P78lxCsdFIRHBpOVfz2cVbkNm9k0T2RSLtglgV8Q==
+	bh=m204YB5kGlCeeYIGF7thO6EIqud+yto13R/gob36xio=;
+	b=ROh1trEApbKtD47I6w5ZTneGf7ekNxZSC+tw6LjgmaF7SIToxt2WA8pwXpBempKXzI1p
+	 Xn6syMq7ViV4sxJwsO0THAeKRdYE1fehhaNVsKGlG71si8kv2EW3wadh4h2jLpnjz7+1E
+	 /1VIBZpZFI9F5Cirsi78wNYKvELFVYKTe5Y2X9kD33eRZ7BpgjefHewivd8vO9xnjwbqe
+	 QzHqCVAS93+GPFWSNkO+9GVFQKqmdeYarYL2/qgZFoKoWtBMkRaLhWE+wBUAMr6ccJrq4
+	 UGx6pKL/Wm9eNsJg7oHArwpJQbtPaKrLI+R2BpHE7x0wF0KxmB/uMSS9LmwoEEI7Hjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=koqgXZG6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvdJhsvm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D3FD606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:02:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 292DA606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:03:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=koqgXZG6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 973CA1F01565;
-	Wed, 16 Dec 2026 01:02:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvdJhsvm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8564E1F00936;
+	Wed, 16 Dec 2026 01:03:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797382928;
-	bh=xrawW1PbYAk6eKuz8kYa4fpJOBuY0vMcH9n3Vac7Ggs=;
+	s=k20260515; t=1797383004;
+	bh=m204YB5kGlCeeYIGF7thO6EIqud+yto13R/gob36xio=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=koqgXZG6zEeXEjY2z7iN18PIbOIWg3Y5mxop6xcxYu7ewfaYX3IY8uzYUc9axeMxs
-	 mlcgiaYldOZVLFoDxrSOF/p14TS9AXyfnJ6ElOgfeuk+z/gbaOTtt/EFK39PXcWUNu
-	 SaAkqBe1w7GblRMW3IcnYk+x2ePtXbBnCpcPNUEQcnwjlokILHRxNjwnDMSsvsftAs
-	 Qg8LrxJrGm/v5XBokSPQjDXn8TBDmjwCBJnILI0BqKmtw9B6guImxIizi75KSgCpjh
-	 WrM/Uszns5uZZMnGKWTDlFBfK318L6roDRsRr82UtnJ94YwIcJrNapUp/ngU/4ZwYf
-	 X6XbQ66HhAz0w==
+	b=DvdJhsvmd4BIPSkDvUfYrha/K93fg1b/3NU3TtJqMzhq48anUes7Tf7En/FN+Hpi4
+	 54Gyw3hAk52dX4ooH6GctJgIjyoifTEgrKICxh2t8FiAL6KUdN9dvCjcHUeK0w1JZD
+	 uKEtS1jJ6ktF4S1dklH3TuxcLekA2NMswFm1SY1i8fJ+EuF4GNUp4Nc51/tnx8lv3h
+	 DpRUNJgC6C7UOlmoU1aJ1oSppSzZMKMKBkBGgKjcICYM+0AB+DZoCw3ILY30VzFCjf
+	 elNy3KfRPfK+iB1R65jYmhmmyGb26KFP0sHoXpPgkT8e+kzQIeq6liRw6boN48CsTd
+	 6oc3xFb3rLppQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Lee Jones <lee@kernel.org>,
+Cc: Yu Zhang <yuz08559@gmail.com>,
 	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] thermal: intel: hfi: Guard against uninitialised hfi_instance on allocation failure
-Date: Tue, 15 Dec 2026 20:02:06 -0500
-Message-ID: <20261216010149.1252511-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] thermal: sysfs: take the zone lock in the tzp attribute handlers
+Date: Tue, 15 Dec 2026 20:03:22 -0500
+Message-ID: <20261216010300.1252539-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121502-elephant-greedy-fe6c@gregkh>
-References: <2026121502-elephant-greedy-fe6c@gregkh>
+In-Reply-To: <2026121528-quarterly-outshine-89a5@gregkh>
+References: <2026121528-quarterly-outshine-89a5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,108 +61,119 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Lee Jones <lee@kernel.org>
+From: Yu Zhang <yuz08559@gmail.com>
 
-[ Upstream commit 8a578fc474fc74d3934a67ecbaaf81e22b2554f4 ]
+[ Upstream commit 52424a7805a05286743a5e9cb2dfe6548480b4af ]
 
-intel_hfi_online() links per-CPU hfi_cpu_info to the package's
-hfi_instance before allocating hw_table and local_table, and fails to
-clear hfi_instance->hw_table after free_pages_exact() when local_table
-allocation fails.  Because the thermal LVT is still unmasked,
-intel_hfi_process_event() and hfi_syscore_resume() can then dereference
-NULL or freed pointers or operate on uninitialised locks.
+The thermal zone parameter (tz->tzp) sysfs attributes - sustainable_power,
+k_po, k_pu, k_i, k_d, integral_cutoff, slope and offset - dereference
+tz->tzp without holding the zone lock:
 
-Keep info->hfi_instance linked so a DPTI handler CPU can still service
-events if a sibling CPU later succeeds in initialising the package
-instance, initialise the work item and spinlocks before publishing
-hfi_instance->hdr with smp_store_release(), clear hfi_instance->hw_table
-after freeing it on error, and check hfi_instance->hdr in
-intel_hfi_process_event() and hfi_syscore_resume().
+	if (!tz->tzp)
+		return -EIO;
+	...
+	tz->tzp->name = value;
 
-Fixes: 2d74e6319abe ("thermal: intel: hfi: Handle CPU hotplug events")
-Closes: https://sashiko.dev/#/bug/linux-02550489-11c2-419c-9a5f-9dfad590b556
+For a zone registered without thermal zone parameters (tzp == NULL at
+registration - the thermal testing zones, ACPI thermal and every driver
+using thermal_zone_device_register_with_trips(..., NULL, ...)),
+power_allocator_bind() allocates tz->tzp and power_allocator_unbind()
+frees it and sets it back to NULL, both under the zone lock:
+
+	tz->tzp = kzalloc(sizeof(*tz->tzp), GFP_KERNEL);
+	...
+	params->allocated_tzp = true;
+	/* unbind */
+	if (params->allocated_tzp) {
+		kfree(tz->tzp);
+		tz->tzp = NULL;
+	}
+
+bind/unbind run from policy_store() -> thermal_zone_device_set_policy()
+under the zone lock when the governor is switched to or away from
+power_allocator.  The tzp attribute handlers take no lock, so a read or
+write of one of these files racing a governor switch dereferences a
+freed tz->tzp or a NULL pointer.  The read side (0644) is reachable by
+an unprivileged user.
+
+KASAN, one test thermal zone, one loop switching the policy between
+power_allocator and step_wise and one loop writing k_pu, panics in
+seconds:
+
+  BUG: KASAN: slab-use-after-free in k_pu_store+0xd7/0x130
+  Write of size 4 at addr ffff8880064e5c94 by task init
+   k_pu_store+0xd7/0x130
+   dev_attr_store+0x46/0x70
+   sysfs_kf_write+0xed/0x110
+   kernfs_fop_write_iter+0x29f/0x380
+   vfs_write+0x5df/0x950
+   ksys_write+0xfd/0x1e0
+  Allocated by task:
+   power_allocator_bind+0x51a/0x600
+   thermal_set_governor+0x86/0x170
+   thermal_zone_device_set_policy+0x58/0xb0
+  Freed by task:
+   power_allocator_unbind+0xad/0xd0
+   thermal_set_governor+0x57/0x170
+   thermal_zone_device_set_policy+0x58/0xb0
+
+Take the zone lock in the tzp attribute handlers, as mode_show() and
+weight_store() already do ("Don't race with governors using the
+'weight' value").  The governor already reads these fields under the
+zone lock, so this also serialises the PID constant updates against a
+running power_allocator.
+
+Fixes: f5cbb182586e ("thermal: power_allocator: don't require tzp to be present for the thermal zone")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261208134006.225299-2-lee@kernel.org
+Signed-off-by: Yu Zhang <yuz08559@gmail.com>
+Link: https://patch.msgid.link/20261113045502.68053-1-yuz08559@gmail.com
 Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
-[ sashal: Adapted the guard in hfi_syscore_resume() to cover separate hfi_set_hw_table() and hfi_enable() calls in hfi_do_enable(). ]
+[ sashal: Replaced guard(thermal_zone)(tz) with guard(mutex)(&tz->lock) at all four insertion sites. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/thermal/intel/intel_hfi.c | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
+ drivers/thermal/thermal_sysfs.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/thermal/intel/intel_hfi.c b/drivers/thermal/intel/intel_hfi.c
-index bc09d0bb1e5d8..3f15dba02ddc8 100644
---- a/drivers/thermal/intel/intel_hfi.c
-+++ b/drivers/thermal/intel/intel_hfi.c
-@@ -270,8 +270,9 @@ void intel_hfi_process_event(__u64 pkg_therm_status_msr_val)
- 	 * when receiving an HFI event.
- 	 */
- 	hfi_instance = info->hfi_instance;
--	if (unlikely(!hfi_instance)) {
--		pr_debug("Received event on CPU %d but instance was null", cpu);
-+	/* Pairs with smp_store_release() in init_hfi_instance(). */
-+	if (unlikely(!hfi_instance || !smp_load_acquire(&hfi_instance->hdr))) {
-+		pr_debug("Received event on CPU %d but instance was not ready", cpu);
- 		return;
- 	}
- 
-@@ -333,12 +334,16 @@ static void init_hfi_cpu_index(struct hfi_cpu_info *info)
-  */
- static void init_hfi_instance(struct hfi_instance *hfi_instance)
+diff --git a/drivers/thermal/thermal_sysfs.c b/drivers/thermal/thermal_sysfs.c
+index 95e4f28189487..5082b9227e624 100644
+--- a/drivers/thermal/thermal_sysfs.c
++++ b/drivers/thermal/thermal_sysfs.c
+@@ -268,6 +268,8 @@ sustainable_power_show(struct device *dev, struct device_attribute *devattr,
  {
-+	void *hdr;
+ 	struct thermal_zone_device *tz = to_thermal_zone(dev);
+ 
++	guard(mutex)(&tz->lock);
 +
- 	/* The HFI header is below the time-stamp. */
--	hfi_instance->hdr = hfi_instance->local_table +
--			    sizeof(*hfi_instance->timestamp);
-+	hdr = hfi_instance->local_table + sizeof(*hfi_instance->timestamp);
+ 	if (tz->tzp)
+ 		return sprintf(buf, "%u\n", tz->tzp->sustainable_power);
+ 	else
+@@ -281,6 +283,8 @@ sustainable_power_store(struct device *dev, struct device_attribute *devattr,
+ 	struct thermal_zone_device *tz = to_thermal_zone(dev);
+ 	u32 sustainable_power;
  
- 	/* The HFI data starts below the header. */
--	hfi_instance->data = hfi_instance->hdr + hfi_features.hdr_size;
-+	hfi_instance->data = hdr + hfi_features.hdr_size;
++	guard(mutex)(&tz->lock);
 +
-+	/* Publish hdr last; pairs with smp_load_acquire() in intel_hfi_process_event(). */
-+	smp_store_release(&hfi_instance->hdr, hdr);
- }
+ 	if (!tz->tzp)
+ 		return -EIO;
  
- /* Caller must hold hfi_instance_lock. */
-@@ -460,12 +465,12 @@ void intel_hfi_online(unsigned int cpu)
- 	if (!hfi_instance->local_table)
- 		goto free_hw_table;
- 
--	init_hfi_instance(hfi_instance);
--
- 	INIT_DELAYED_WORK(&hfi_instance->update_work, hfi_update_work_fn);
- 	raw_spin_lock_init(&hfi_instance->table_lock);
- 	raw_spin_lock_init(&hfi_instance->event_lock);
- 
-+	init_hfi_instance(hfi_instance);
-+
- 	cpumask_set_cpu(cpu, hfi_instance->cpus);
- 
- 	hfi_set_hw_table(hfi_instance);
-@@ -478,6 +483,7 @@ void intel_hfi_online(unsigned int cpu)
- free_hw_table:
- 	free_pages_exact(hfi_instance->hw_table,
- 			 hfi_features.nr_table_pages << PAGE_SHIFT);
-+	hfi_instance->hw_table = NULL;
- 	goto unlock;
- }
- 
-@@ -569,8 +575,10 @@ static void hfi_do_enable(void)
- 	struct hfi_instance *hfi_instance = info->hfi_instance;
- 
- 	/* No locking needed. There is no concurrency with CPU online. */
--	hfi_set_hw_table(hfi_instance);
--	hfi_enable();
-+	if (hfi_instance && hfi_instance->hdr) {
-+		hfi_set_hw_table(hfi_instance);
-+		hfi_enable();
-+	}
- }
- 
- static int hfi_do_disable(void)
+@@ -299,6 +303,8 @@ sustainable_power_store(struct device *dev, struct device_attribute *devattr,
+ 	{								\
+ 	struct thermal_zone_device *tz = to_thermal_zone(dev);		\
+ 									\
++	guard(mutex)(&tz->lock);					\
++									\
+ 	if (tz->tzp)							\
+ 		return sprintf(buf, "%d\n", tz->tzp->name);		\
+ 	else								\
+@@ -312,6 +318,8 @@ sustainable_power_store(struct device *dev, struct device_attribute *devattr,
+ 		struct thermal_zone_device *tz = to_thermal_zone(dev);	\
+ 		s32 value;						\
+ 									\
++		guard(mutex)(&tz->lock);				\
++									\
+ 		if (!tz->tzp)						\
+ 			return -EIO;					\
+ 									\
 -- 
 2.53.0
 
