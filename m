@@ -1,52 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381585;
-	b=QX54DGWrdfTY8n0fjhOFaxcJF4DlXnDjSKFKvqB6WdPYqaf/7/wASp3xT3OYoRGL25n7
-	 +dwa4XxTM2SJAJPsC34kfvl19l4bcWgM2yLVT7dHmae9FoDP86AejVj4lsmwoCIHcDN7I
-	 qzfsajiQEIj8rTvoapoo1U2IH9jIYCFpu2ovCG/WYi1pb4kRUmRhES1txUNOnnZxB61SD
-	 k3uPAtduH89lCne0Wb6BJ1VE3j8cblzg3Knej5rk62MjuKBitCQZU8RlcJCSRDNbYM4f6
-	 4N5e+HeWR34Mh6OQpvm2IyVFyYmW0R4dtfMbv5tV6UzGt4za0cKBG2yMSMSgplx6J7A==
+	t=1797381586;
+	b=ZRNN7yReUyONFB1Pcm5c3l3NhbQlaWKPdyXlFbEB7jQrwZL0jCJOUzGqDuxN0Y1nkPP1
+	 IGgzdQzx+ktr0598F7/tUb4XuW5vSs3iJfIH3dQVC2YenIg3KUqkPYGI8d1r4Bj7OzjYM
+	 wMcoyhY6u+jOwB6Eg0DSJyfEIM7/edfCbpzh0iEmBraKBy5LX2QQuohtXovktRpP0Fwqd
+	 bQWtuW3oES6hOy0f8NtpQd6BN7q96tE4eyO11SN3Sq9DD6YvWRprmi2JQpU1nffcfaPYr
+	 6NybjjUXxqxA+I3iGBm9k3cxgT/bdRstDg9EXZJO/KvHDNlVz1TxGUjWwZZzd94tWwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381585;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381586;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=72ZBM/HI92NkGNhNOMAyt4C9RiMyL9os5Jz4j1yVUGY=;
-	b=4sArmZxbXBOaYlYweYGwvMXywQVi21Jz3FyNRh1lURdM2zdm4BZ0qjBH4A/bXsMWCfoX
-	 zp6w16wwoNMpZ2elly4ZxAGnYUQey0nBIqETHoNNeCibjoGflVNJdZ107t2qfB4ZEb+xS
-	 GJal5VX6h1YVuKLgTdPTlqoq1awsuplmkWu1SpyaKHwKw3WiL77vp8d2u9FOauH9DZHrs
-	 FZaoUtdRVsNF/DaEClv9IPMWEonJJtYMZh+0PT/AYhtNf2j3v7MFYGw7zZDpCfVzxg8wx
-	 rFxALZaodY6nA3G3PEN9C1ZegvDrnZsr9IDRq5hfNlsJeIliYhtocoH9AFkomWS7CvQ==
+	bh=GIMdelNAWS3R+JkOXsYiuIpfO3KBo9kTADw/vSU3vEw=;
+	b=YWhMlpE6N9dz2Eag3E7SnojEisBGnZHScmq6ruUjaMLPS9an8kdlt6QUmnad8RKL3b36
+	 0PkwLp5y4fbYfGFLHS3zXOOeSFGMSE5OzZ+DWQyyJNiJUDLof9IU1jHQNXhEWuCezFusa
+	 hnJXfM0oyafqF0fYu5wU5VOOyF0QRX/D4mQ5nd6zAUvufGubkoNeRfXjdaE7VqMXaFK7w
+	 McG9RypaeCE3Tv+WS5NH5W02zv2yMESSQQOPWpNR9nxtYJM2YoQuClgBvQacnXT89B8Lo
+	 DmH40zg7K3/j0yl929busNF3ntTIeTV1pNdstPJVwp52FCidAPrae4GouEKhb5kp3Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dHct2qMR;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=j8WMau7S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E54606A321;
-	Wed, 16 Dec 2026 00:39:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9EAF606A32D;
+	Wed, 16 Dec 2026 00:39:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=dHct2qMR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 328701F01562;
-	Wed, 16 Dec 2026 00:39:44 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=j8WMau7S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ECEC1F00936;
+	Wed, 16 Dec 2026 00:39:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381584;
-	bh=72ZBM/HI92NkGNhNOMAyt4C9RiMyL9os5Jz4j1yVUGY=;
+	d=linux-foundation.org; s=korg; t=1797381586;
+	bh=GIMdelNAWS3R+JkOXsYiuIpfO3KBo9kTADw/vSU3vEw=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=dHct2qMRcRMUVw0RHQkWtYT4JGhX/Ju0eiaHWN6LqHuPiT+Wfdr6hRrBwIjk9Gh10
-	 9dpjGvV7brnZ/XrkRFXrRuBEpEJtJzFnvpKdQWZs4oecVpEUq/sHplvR2yIqnueLrH
-	 5ZWMmjdPmuqbLss4dJkjemjha+gNTETzHFjbX8kc=
-Date: Tue, 15 Dec 2026 16:39:43 -0800
-To: mm-commits@vger.kernel.org,stable@vger.kernel.org,rppt@kernel.org,
-	ritesh.list@gmail.com,qi.zheng@linux.dev,pavrampu@linux.ibm.com,
-	mpe@ellerman.id.au,maddy@linux.ibm.com,lance.yang@linux.dev,david@kernel.org,
-	chris@chrisdown.name,aneesh.kumar@linux.ibm.com,songmuchun@bytedance.com,
+	b=j8WMau7SpKdqmGzH9F9BtLBm7bsqpSoxMUSG9sshx5GgvO2JNyUBHi9GuadfCQccn
+	 M9q4LlD9Sd/YPQjPNseGI7K9PdyHQ12vRWvMokezgFU4CvCUJ3EQltE7l5F4SidP7H
+	 6V7akppmJz7wPkcUhnLFG5z5z+PMELvFPJTiETiU=
+Date: Tue, 15 Dec 2026 16:39:46 -0800
+To: mm-commits@vger.kernel.org,vschneid@redhat.com,vincent.guittot@linaro.org,
+	vbabka@kernel.org,tglx@kernel.org,surenb@google.com,stable@vger.kernel.org,
+	shakeel.butt@linux.dev,rppt@kernel.org,rostedt@goodmis.org,pfalcato@suse.de,
+	peterz@infradead.org,oleg@redhat.com,ning.sun@intel.com,mingo@redhat.com,
+	mhocko@suse.com,mgorman@suse.de,ljs@kernel.org,liam@infradead.org,
+	kprateek.nayak@amd.com,kees@kernel.org,juri.lelli@redhat.com,
+	jannh@google.com,ilias.apalodimas@linaro.org,hpa@zytor.com,
+	dietmar.eggemann@arm.com,david@kernel.org,dave.hansen@linux.intel.com,
+	bsegall@google.com,bp@alien8.de,ardb@kernel.org,mason@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261205032627.4745-7-songmuchun@bytedance.com>
-References: <20261205032627.4745-7-songmuchun@bytedance.com>
-Subject: [merged mm-stable] powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch removed from -mm tree
-Message-Id: <20261216003944.328701F01562@smtp.kernel.org>
+In-Reply-To: <20261209214808.21440-1-mason@kernel.org>
+References: <20261209214808.21440-1-mason@kernel.org>
+Subject: [merged mm-stable] mm-make-mm_count-an-atomic_long_t.patch removed from -mm tree
+Message-Id: <20261216003946.7ECEC1F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,99 +63,250 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
+     Subject: mm: make mm_count an atomic_long_t
 has been removed from the -mm tree.  Its filename was
-     powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds.patch
+     mm-make-mm_count-an-atomic_long_t.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Muchun Song <songmuchun@bytedance.com>
-Subject: powerpc/mm: fix uninitialized ZONE_DEVICE struct pages with PMDs
-Date: Sat, 05 Dec 2026 11:26:26 +0800
+From: Chris Mason <mason@kernel.org>
+Subject: mm: make mm_count an atomic_long_t
+Date: Wed, 09 Dec 2026 17:00:14 -0500
 
-PowerPC radix vmemmap population can reuse an existing PMD mapping for
-a device DAX range marked HVO-enabled. The reused mapping is ordinary:
-its tail struct pages are not remapped to the shared tail page.
+Once an mm_struct has more than 2^32 references, mmdrop() frees it while
+it's still in use.
 
-Leaving the section marked HVO-enabled makes memmap_init_zone_device()
-treat the range as optimized and skip initializing real tail struct pages
-that remain in use. This first triggers a zone mismatch warning, then
-faults while initializing the pageblock flags:
+mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow. 
+Files like /proc/<pid>/mem hold a reference to the mm while open:
 
-  WARNING: mm/mm_init.c:600 at __init_single_page+0xd0/0xf4
-  Call Trace:
-    memmap_init_zone_device+0x164/0x430
-    memremap_pages+0x43c/0x93c
-    devm_memremap_pages+0x3c/0xa4
-    dev_dax_probe+0x264/0x3d0
-    dax_bus_probe+0x140/0x1c8
+    open 2^32 such files
+      proc_mem_open()
+        mmgrab()               /* mm_count wraps back to 1 */
+    close one of them
+      mem_release()
+        mmdrop()               /* mm_count drops to 0 */
+          __mmdrop()           /* frees the mm while it's in use */
 
-  BUG: Kernel NULL pointer dereference on read at 0x00001400
-    __set_pfnblock_flags_mask.constprop.0+0x34/0x160
-    memmap_init_zone_device+0x358/0x430
+The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
 
-Without these diagnostics, the uninitialized metadata remains latent until
-userspace accesses the device DAX range and triggers a later panic.
-
-Mark the section non-HVO when reusing a PMD mapping so its state matches
-the actual vmemmap layout and core ZONE_DEVICE code initializes all real
-struct pages.
-
-The Fixes target predates the section-based vmemmap optimization
-infrastructure, so this patch cannot be applied directly to some older
-kernels. Older kernels instead need to pass the vmemmap bounds to a
-range-aware vmemmap_can_optimize() and reject optimization on PowerPC if
-a PMD leaf overlaps the range. This reuses the existing mapping normally
-and makes core ZONE_DEVICE code initialize all real tail entries.
-
-Link: https://patch.msgid.link/20261205032627.4745-7-songmuchun@bytedance.com
-Fixes: f2b79c0d7968 ("powerpc/book3s64/radix: add support for vmemmap optimization for radix")
-Signed-off-by: Muchun Song <songmuchun@bytedance.com>
+Link: https://patch.msgid.link/20261209214808.21440-1-mason@kernel.org
+Fixes: 6d08f2c71397 ("proc: make sure mem_open() doesn't pin the target's memory")
+Signed-off-by: Chris Mason <mason@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Pavithra <pavrampu@linux.ibm.com>
-Closes: https://lore.kernel.org/r/97f85592bb78a273be8519e6897e7f9b9bd31469.1793070429.git.ritesh.list@gmail.com
-Reviewed-by: Ritesh Harjani (IBM) <ritesh.list@gmail.com>
-Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
-Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-Reviewed-by: Chris Down <chris@chrisdown.name>
-Reviewed-by: Lance Yang <lance.yang@linux.dev>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Michael Ellerman <mpe@ellerman.id.au>
-Cc: Aneesh Kumar K.V <aneesh.kumar@linux.ibm.com>
-Cc: Qi Zheng <qi.zheng@linux.dev>
-Cc: <stable@vger.kernel.org> # see patch description, needs a different fix for <= 7.3
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Acked-by: Michal Hocko <mhocko@suse.com>
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>
+Cc: Mike Rapoport <rppt@kernel.org>
+Cc: Suren Baghdasaryan <surenb@google.com>
+Cc: Jann Horn <jannh@google.com>
+Cc: Pedro Falcato <pfalcato@suse.de>
+Cc: Shakeel Butt <shakeel.butt@linux.dev>
+Cc: Oleg Nesterov <oleg@redhat.com>
+Cc: Kees Cook <kees@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
+Cc: Steven Rostedt <rostedt@goodmis.org>
+Cc: Benjamin Segall <bsegall@google.com>
+Cc: Mel Gorman <mgorman@suse.de>
+Cc: Valentin Schneider <vschneid@redhat.com>
+Cc: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>
+Cc: H. Peter Anvin <hpa@zytor.com>
+Cc: Ning Sun <ning.sun@intel.com>
+Cc: Ard Biesheuvel <ardb@kernel.org>
+Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Cc: <stable@vger.kernel.org>
 
- arch/powerpc/mm/book3s64/radix_pgtable.c |   11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ arch/x86/kernel/tboot.c    |    2 +-
+ drivers/firmware/efi/efi.c |    2 +-
+ fs/proc/task_nommu.c       |    4 ++--
+ include/linux/mm_types.h   |    5 ++++-
+ include/linux/sched/mm.h   |    8 ++++----
+ kernel/fork.c              |    2 +-
+ mm/debug.c                 |    4 ++--
+ mm/init-mm.c               |    2 +-
+ mm/mmap_lock.c             |    2 +-
+ mm/mmu_notifier.c          |    4 ++--
+ 10 files changed, 19 insertions(+), 16 deletions(-)
 
---- a/arch/powerpc/mm/book3s64/radix_pgtable.c~powerpc-mm-fix-uninitialized-zone_device-struct-pages-with-pmds
-+++ a/arch/powerpc/mm/book3s64/radix_pgtable.c
-@@ -1229,7 +1229,16 @@ static int __meminit vmemmap_populate_co
- 			return -ENOMEM;
- 
- 		if (pmd_leaf(READ_ONCE(*pmd))) {
--			/* existing huge mapping. Skip the range */
-+			unsigned long addr_pfn = page_to_pfn((struct page *)addr);
-+			struct mem_section *ms = __pfn_to_section(addr_pfn);
-+
-+			/*
-+			 * Existing PMD mappings can cover the edges of a valid
-+			 * HVO populate range. They are ordinary vmemmap mappings,
-+			 * so the current section must not be treated as HVO-backed
-+			 * when its struct pages are initialized later.
-+			 */
-+			section_set_compound_order(ms, 0);
- 			next = pmd_addr_end(addr, end);
- 			continue;
+--- a/arch/x86/kernel/tboot.c~mm-make-mm_count-an-atomic_long_t
++++ a/arch/x86/kernel/tboot.c
+@@ -98,7 +98,7 @@ static struct mm_struct tboot_mm = {
+ 	.mm_mt          = MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, tboot_mm.mmap_lock),
+ 	.pgd            = swapper_pg_dir,
+ 	.mm_users       = ATOMIC_INIT(2),
+-	.mm_count       = ATOMIC_INIT(1),
++	.mm_count       = ATOMIC_LONG_INIT(1),
+ 	.write_protect_seq = SEQCNT_ZERO(tboot_mm.write_protect_seq),
+ 	MMAP_LOCK_INITIALIZER(init_mm)
+ 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
+--- a/drivers/firmware/efi/efi.c~mm-make-mm_count-an-atomic_long_t
++++ a/drivers/firmware/efi/efi.c
+@@ -62,7 +62,7 @@ extern unsigned long primary_display_tab
+ struct mm_struct efi_mm = {
+ 	.mm_mt			= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, efi_mm.mmap_lock),
+ 	.mm_users		= ATOMIC_INIT(2),
+-	.mm_count		= ATOMIC_INIT(1),
++	.mm_count		= ATOMIC_LONG_INIT(1),
+ 	.write_protect_seq      = SEQCNT_ZERO(efi_mm.write_protect_seq),
+ 	MMAP_LOCK_INITIALIZER(efi_mm)
+ 	.page_table_lock	= __SPIN_LOCK_UNLOCKED(efi_mm.page_table_lock),
+--- a/fs/proc/task_nommu.c~mm-make-mm_count-an-atomic_long_t
++++ a/fs/proc/task_nommu.c
+@@ -37,7 +37,7 @@ void task_mem(struct seq_file *m, struct
+ 			size = vma->vm_end - vma->vm_start;
  		}
+ 
+-		if (atomic_read(&mm->mm_count) > 1 ||
++		if (atomic_long_read(&mm->mm_count) > 1 ||
+ 		    is_nommu_shared_mapping(vma->vm_flags)) {
+ 			sbytes += size;
+ 		} else {
+@@ -47,7 +47,7 @@ void task_mem(struct seq_file *m, struct
+ 		}
+ 	}
+ 
+-	if (atomic_read(&mm->mm_count) > 1)
++	if (atomic_long_read(&mm->mm_count) > 1)
+ 		sbytes += kobjsize(mm);
+ 	else
+ 		bytes += kobjsize(mm);
+--- a/include/linux/mm_types.h~mm-make-mm_count-an-atomic_long_t
++++ a/include/linux/mm_types.h
+@@ -1223,8 +1223,11 @@ struct mm_struct {
+ 			 *
+ 			 * Use mmgrab()/mmdrop() to modify. When this drops to
+ 			 * 0, the &struct mm_struct is freed.
++			 *
++			 * User space can take more references than fit in an
++			 * int, for example by opening files in /proc/<pid>/.
+ 			 */
+-			atomic_t mm_count;
++			atomic_long_t mm_count;
+ 		} ____cacheline_aligned_in_smp;
+ 
+ 		struct maple_tree mm_mt;
+--- a/include/linux/sched/mm.h~mm-make-mm_count-an-atomic_long_t
++++ a/include/linux/sched/mm.h
+@@ -34,7 +34,7 @@ extern struct mm_struct *mm_alloc(void);
+  */
+ static inline void mmgrab(struct mm_struct *mm)
+ {
+-	atomic_inc(&mm->mm_count);
++	atomic_long_inc(&mm->mm_count);
+ }
+ 
+ static inline void smp_mb__after_mmgrab(void)
+@@ -47,11 +47,11 @@ extern void __mmdrop(struct mm_struct *m
+ static inline void mmdrop(struct mm_struct *mm)
+ {
+ 	/*
+-	 * The implicit full barrier implied by atomic_dec_and_test() is
++	 * The implicit full barrier implied by atomic_long_dec_and_test() is
+ 	 * required by the membarrier system call before returning to
+ 	 * user-space, after storing to rq->curr.
+ 	 */
+-	if (unlikely(atomic_dec_and_test(&mm->mm_count)))
++	if (unlikely(atomic_long_dec_and_test(&mm->mm_count)))
+ 		__mmdrop(mm);
+ }
+ 
+@@ -74,7 +74,7 @@ static inline void __mmdrop_delayed(stru
+ static inline void mmdrop_sched(struct mm_struct *mm)
+ {
+ 	/* Provides a full memory barrier. See mmdrop() */
+-	if (atomic_dec_and_test(&mm->mm_count))
++	if (atomic_long_dec_and_test(&mm->mm_count))
+ 		call_rcu(&mm->delayed_drop, __mmdrop_delayed);
+ }
+ #else
+--- a/kernel/fork.c~mm-make-mm_count-an-atomic_long_t
++++ a/kernel/fork.c
+@@ -1076,7 +1076,7 @@ static struct mm_struct *mm_init(struct
+ 	mt_init_flags(&mm->mm_mt, MM_MT_FLAGS);
+ 	mt_set_external_lock(&mm->mm_mt, &mm->mmap_lock);
+ 	atomic_set(&mm->mm_users, 1);
+-	atomic_set(&mm->mm_count, 1);
++	atomic_long_set(&mm->mm_count, 1);
+ 	seqcount_init(&mm->write_protect_seq);
+ 	mmap_init_lock(mm);
+ 	INIT_LIST_HEAD(&mm->mmlist);
+--- a/mm/debug.c~mm-make-mm_count-an-atomic_long_t
++++ a/mm/debug.c
+@@ -172,7 +172,7 @@ void dump_mm(const struct mm_struct *mm)
+ {
+ 	pr_emerg("mm %px task_size %lu\n"
+ 		"mmap_base %lu mmap_legacy_base %lu\n"
+-		"pgd %px mm_users %d mm_count %d pgtables_bytes %lu map_count %d\n"
++		"pgd %px mm_users %d mm_count %ld pgtables_bytes %lu map_count %d\n"
+ 		"hiwater_rss %lx hiwater_vm %lx total_vm %lx locked_vm %lx\n"
+ 		"pinned_vm %llx data_vm %lx exec_vm %lx stack_vm %lx\n"
+ 		"start_code %lx end_code %lx start_data %lx end_data %lx\n"
+@@ -198,7 +198,7 @@ void dump_mm(const struct mm_struct *mm)
+ 		mm, mm->task_size,
+ 		mm->mmap_base, mm->mmap_legacy_base,
+ 		mm->pgd, atomic_read(&mm->mm_users),
+-		atomic_read(&mm->mm_count),
++		atomic_long_read(&mm->mm_count),
+ 		mm_pgtables_bytes(mm),
+ 		mm->map_count,
+ 		mm->hiwater_rss, mm->hiwater_vm, mm->total_vm, mm->locked_vm,
+--- a/mm/init-mm.c~mm-make-mm_count-an-atomic_long_t
++++ a/mm/init-mm.c
+@@ -33,7 +33,7 @@ struct mm_struct init_mm = {
+ 	.mm_mt		= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, init_mm.mmap_lock),
+ 	.pgd		= swapper_pg_dir,
+ 	.mm_users	= ATOMIC_INIT(2),
+-	.mm_count	= ATOMIC_INIT(1),
++	.mm_count	= ATOMIC_LONG_INIT(1),
+ 	.write_protect_seq = SEQCNT_ZERO(init_mm.write_protect_seq),
+ 	MMAP_LOCK_INITIALIZER(init_mm)
+ 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
+--- a/mm/mmap_lock.c~mm-make-mm_count-an-atomic_long_t
++++ a/mm/mmap_lock.c
+@@ -569,7 +569,7 @@ static void mmdrop_async_fn(struct work_
+ 
+ void mmdrop_async(struct mm_struct *mm)
+ {
+-	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
++	if (unlikely(atomic_long_dec_and_test(&mm->mm_count))) {
+ 		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
+ 		schedule_work(&mm->async_put_work);
+ 	}
+--- a/mm/mmu_notifier.c~mm-make-mm_count-an-atomic_long_t
++++ a/mm/mmu_notifier.c
+@@ -852,7 +852,7 @@ void __mmu_notifier_subscriptions_destro
+ void mmu_notifier_unregister(struct mmu_notifier *subscription,
+ 			     struct mm_struct *mm)
+ {
+-	BUG_ON(atomic_read(&mm->mm_count) <= 0);
++	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
+ 
+ 	if (!hlist_unhashed(&subscription->hlist)) {
+ 		/*
+@@ -885,7 +885,7 @@ void mmu_notifier_unregister(struct mmu_
+ 	 */
+ 	synchronize_srcu(&srcu);
+ 
+-	BUG_ON(atomic_read(&mm->mm_count) <= 0);
++	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
+ 
+ 	mmdrop(mm);
+ }
 _
 
-Patches currently in -mm which might be from songmuchun@bytedance.com are
+Patches currently in -mm which might be from mason@kernel.org are
 
-mm-vmemmap-optimization-redefine-hvo-as-hugepage-vmemmap-optimization.patch
-documentation-arch-powerpc-drop-the-vmemmap_deduprst-document.patch
-documentation-mm-generalize-vmemmap-optimization-documentation.patch
+mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
+mm-mlock-dont-mlock-zone_device-folios.patch
+mm-madvise-stop-madv_guard_install-on-a-fatal-signal.patch
 
