@@ -1,91 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797382211;
-	b=GOCd+9ob/cSG7y0WUpIne4/Nyr0NNwUiW9bA5WURIpU901j+HvM3JwPTK4qhI9uv3wPH
-	 t5JQUpqVDfD6KOSMUSlChlCD/I+3V15/3rXZti2uk9VI7fTSZWIC8yLIof6UdrAr9pBlQ
-	 PprfwftUnFLmzv6zdwtNtCtHvS0UJn9zS9fx7HtToLn2xljpYAqIBrgYj0aKyOOpe6r/6
-	 3Bp/EqT6Z4gV9o4dJfpQVDZ8bKIkYo53yykbErAkgS1mVS9gfhK6Jj5AifQRr27rUkiBn
-	 5cUlQxTdD6kQ8Boqt2B81f2dTGotP4G8rNRQcyItMWhj9Tw/qZ3cGICIW3ItwU31o3g==
+	t=1797382397;
+	b=jBgF1WbaFiWRpIVWCz1T5Tg6TMp4Aq0xUyMujTZqJ3FxGOAUopyqOuNWX4DqF4N4+7fK
+	 pqYn60GN+PAiwDK03+gDx86iPFRKiswG4EZ3qwP8Hig34tvm109w5DK4ugpopH/sGOq9L
+	 LTaC2nDbMnEQHtnoXL0ZZ7ZwO/Dm1rGkJGKGXJRocoo7Sq884VwbwuQuNcdqq61ciExBe
+	 Q6zP5riV9xtDRS6lkLASG0tcSUCO2rauwrm417e0Scf9/y1Pm7Px042JjilWw6LUNTjei
+	 Rdw7Ava4jzUyjyuKmFN9Gg1aC7wsoaYWasfY52waroZGArighdWtog8lz6Dzud/U/lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382211;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=4x8HLdPfdPXEtxqLWRdgng3u74MfcmROOQqCJhV5u6A=;
-	b=claHMpseR7LV+Iw3VVAuLLtZCMXhK4uuvumB6kyvg4s1dnsHXdCaIsQvbyLm0FOLdFQW
-	 a/eRBuRA2hEkjGubWdU6amUGTOFeMLt/spqm1+KMiCITNncESftefZifJan6CA/BrCRJp
-	 a67Udos/RghUL99Pn1kYvUH2Qo+WO09fMsCBTP0iO8BGxcAaSUVh+zccJFB5NYohw8mBm
-	 DwFCIY4ezaKQgV8c8tugmdDQR2fvJMkIzfuK4eat+4YfOE+Y0t4Nc3CAkA4H8k18A+faP
-	 2Yab11+OFuCs87AVlZDrViSK97Wbu0QCgusC82FYZDjtWnyyfDBFHMeID+1vDlh4Abw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797382397;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=uyHzMUQ2AhwWSH1lZbdnZw+Qi+kpmfTyTSPLe8o7LlY=;
+	b=k30k1251gwVUQjLpNgvqLtQ4NvfFSYa0FpZjl9RMz5BOG+AJK48FHyZ7nFgC8HG4hpkQ
+	 g3L+ugUXZ02y6bxcRSHu9yF7/ip1bz8JS8cLprEUixyMnVjT6kyYGnmqLBpuXNyM/U3ta
+	 z48ZgNC14T2on7e/8Erin3MGyt+FgtdZsjhdngD5qBjHMk+7QqZ8FX4pri0ybpcryC3iH
+	 kgsrP3wzHA4V+8RNNYUE9MZA9fKhJjjg7DdslNDaZY0IFZdtonXLyPdtkSvqaBga96fjS
+	 57HG6PBs1861giupHnQ82zc+6ZFDepS+FIbl2sk+LjB9Ey9XBs1P+4B1yX+QobMvBzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzw6zmep;
-	arc=none smtp.remote-ip=209.85.160.41
-Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ri6Q/G6l";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8966A606A332
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:50:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8966A606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4722E606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:53:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mzw6zmep
-Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-4911df1e196so783811fac.1
-        for <stable@vger.kernel.org>; Tue, 15 Dec 2026 16:50:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797382210; x=1797987010; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4x8HLdPfdPXEtxqLWRdgng3u74MfcmROOQqCJhV5u6A=;
-        b=mzw6zmepR9fZ01eGVThzgJbhztTz92hcDz/enuJiTRKcwT1iJVE7jljMw8F5pIrnWE
-         TTs5wlc4MHhaPXMLKYLSI6FR0eEdOtg0mvknyms7pe7ZKF4/FilD8pVeRE8cBM6OR9ky
-         csk63gZavC1C2q4ZmZUtg6x7rEqcOI/klMaS58mxGwXndkn9YnsB8qENEfklhxRuPKxd
-         kiz+jVLggKSm+j1CycvByeEndGQS9pHTTfuqNohCExous6QVt+GMXBselxK/dDuj6pua
-         eDbyQYjacDEaqwh77yPnfqrUgj1IfR95bR03Q/dIZOFktTz/MCrStGvhZjZFbyy5oNfp
-         C/bw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797382210; x=1797987010;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4x8HLdPfdPXEtxqLWRdgng3u74MfcmROOQqCJhV5u6A=;
-        b=ulq8iBkERQtipoDF3Rs/KN+HtCl3DDowkyRFYq0qxo+uT0J0qb+SY/fX1/aaVpYmcu
-         fadR/s0NGTJhP6wBvhQxzQ8phjnfsRq5vYUZIeojZrJgL/oYT0///aBCoonbXTZRetqC
-         RZGuGc18daEBW3THmHA3alJsphs6G4W8C3sHNgNC0O/GeccNq/rCGCNaYb1GFg7oxnl5
-         QK9y1n2lgq8kcjkYCidifa1N+ieIJxcdoWoQ5voglSX0xeg28vNvwUgi7zKZZ77UzV2S
-         GgFdgOsZsdgtqyqbd5razAJcB+2TTLkyrCNr7+wOU3a6oRgzwcyRScsCoD/4hyBsYbma
-         KmoA==
-X-Forwarded-Encrypted: i=1; AL+hErEsBX/4NUsEQD+kJqDKIOd9D2YPNJjoG4BCdKPWyRaw/ZFKbVFhs3KWLZtF4v4O/uWif7B6B5k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcurO5nxKGdS7kIMwBL/vao3bfkyLFSFOOBp6XoCqchfElFwGW
-	CeBLGX+2V0p6A7sHMUbWHY2N9ZHUCKD/e84ZTQfvK2MzRyLfEV7plEad
-X-Gm-Gg: AZFdTZeeDUwXn30Ewjw1088rVD8ydJLtiVTjGvV5sLxE/6HteK9hQzH3jsd9GnEeIxv
-	m0DhbYcvrdVAXcXZ+4P02iRTUZQa38NksGejCYA6/tIEcLEO7lkJTqGi+RkchgBvq4zX6urQSZx
-	VTNiwAcGbTnlNbzPeXUy5OqSebaL/F3wG0lLtS8Zi2Ig2iW2CBRIfGxqZuUDPrG+zPB0uf3Zyte
-	ndW7XY1sIHnPNlVTHz7rQG/Q8qsowEVF5swmYL8rDFgxeFvDnrDJ+DUjQeSnbc30itFA9IlxLOF
-	E38P4ehQD1Aqo+c/zGJ0uI7FDubF06PwhNdCgxLbeUy5hze/d93O02t5Z7z7xxCyh6ZUyNcTmTe
-	g0PwxAtIcxAoET3fPTZaqUzs3EIc69oadWkLwP5PQ07osHoobmghY7CsqJ5caMsyOM2gOCARr+9
-	NfdlwZhQysQWGsfPZXbvWOZGq2Om6/GNOoqsc9te8XO6OaYzagf6Q7n8hoVmC3mKQ1qbby9JYoj
-	C+4Nt42+f/kt2jZPeTxCMj4r29hGQ93hzSJIaoIXwuY+XXzbichVJj12gUOVhTSYkPmiGHkIoFK
-	m/TkuLmTJkBS6KC7WoBGV5DBK0qr3ssgVNKAxRlrq31wThcDJNR+UPcIDbfkIU9mleI1Rm1mOhY
-	OTmQ0jImHHROMxsQTs96QwcnkZt1VY0iUWtSov1g6rUIrnI0v/EiQ9yLThccsDmXBO7gRUd6Vwp
-	c+H4SFPfHxg7xiBsIcr0bhY1w+ub/qf3DSfG2r9Am2Ab7vS9/0a13CbRdMv6VGCmCVlun/dJGFt
-	5yx
-X-Received: by 2002:a05:6870:288f:b0:4d3:723b:72e4 with SMTP id 586e51a60fabf-50925e83181mr783627fac.62.1797382210472;
-        Tue, 15 Dec 2026 16:50:10 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506bc013686sm3045723fac.11.2026.12.15.16.50.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 16:50:09 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 17:50:02 -0700
-Subject: [PATCH v7 1/6] nvmem: disconnect published devices before
- registration rollback
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ri6Q/G6l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56AD51F00936;
+	Wed, 16 Dec 2026 00:53:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797382396;
+	bh=uyHzMUQ2AhwWSH1lZbdnZw+Qi+kpmfTyTSPLe8o7LlY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ri6Q/G6lSUh9TtvYi8JoInW/rS05diHljEuyozlgtmSkdI1LXxlYxgEhkrWhoBCgo
+	 7r2PCAkXWXhkcYvOxjtg+4HcD6bF3EGO+3r1I56QLTcmEkga5WpTTYsWhfpqqma8TW
+	 zDr3tizIn7blOP079ZXKXbkOjcq7Q7N/ZNQsFMGOaqB8QI/IUzJpr/tpwXlezpjFFL
+	 kNfbANPW7zkc/Jl9TSiz9/nnrRV9IS6jEBTBh0Q/CVHUwtNEgQ2C2b5XGMIN1XW0u/
+	 Wp8WT4rK8HH2amH+QJCIbrCR5VH1UM3+1CLsJgLDtIsPkH/e1cfISVGw3NLgCkqrhr
+	 QDQxOQq+Bjqjw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Chengyu Liu <lui2012qwq@gmail.com>,
+	Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] usb: gadget: r8a66597: free the IRQ before deleting the timer
+Date: Tue, 15 Dec 2026 19:53:14 -0500
+Message-ID: <20261216005249.1224012-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121556-finless-dance-6835@gregkh>
+References: <2026121556-finless-dance-6835@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,140 +60,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-nvmem-provider-lifetime-v1-v7-1-091482ce6831@gmail.com>
-References: <20261215-submit-nvmem-provider-lifetime-v1-v7-0-091482ce6831@gmail.com>
-In-Reply-To: <20261215-submit-nvmem-provider-lifetime-v1-v7-0-091482ce6831@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
- Michael Walle <mwalle@kernel.org>, 
- =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
- Michael Walle <michael@walle.cc>, Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Miquel Raynal <miquel.raynal@bootlin.com>, 
- Paul Cercueil <paul@crapouillou.net>, linux-kernel@vger.kernel.org, 
- linux-mtd@lists.infradead.org, James Hilliard <james.hilliard1@gmail.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-A consumer can acquire an NVMEM device as soon as device_add()
-succeeds. If sysfs setup then fails, registration can tear down the
-layout while a cell read is still running its post-processing callback.
-Normal unregister disconnects the provider and drains I/O first.
+From: Chengyu Liu <lui2012qwq@gmail.com>
 
-Use the unregister path if layout or sysfs setup fails after the device
-has been published. Clear the layout pointer if adding the layout
-device failed, and send a removal notification only if registration
-sent the matching add event.
+[ Upstream commit e1af5eba00a4fd13a8e638eefaa00e00e3d7fa1c ]
 
-Draining I/O protects callbacks in progress. It does not pin the layout
-device for a consumer that releases a retained cell after unbind.
+r8a66597_remove() deletes r8a66597->timer while the interrupt is
+still live: the IRQ is devm-managed and only freed at detach, and
+r8a66597_irq() re-arms the timer when sampling VBUS (VBINT).  An
+interrupt landing after timer_delete_sync() re-arms the timer, and
+r8a66597_timer() then runs on freed memory.
 
-Fixes: fc29fd821d9a ("nvmem: core: Rework layouts to become regular devices")
+Store the requested IRQ number at probe time and free it before
+deleting the timer; freeing also waits for any running handler, so
+nothing can re-arm the timer past the delete.
+
+Found by static analysis.
+
+Fixes: c41442474a26 ("usb: gadget: R8A66597 peripheral controller support.")
 Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Reviewed-by: Neill Kapron <nkapron@google.com>
+Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
+Link: https://patch.msgid.link/20261113063409.47485-4-lui2012qwq@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: Adjusted context for del_timer_sync() and the existing IRQ request error handling. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvmem/core.c           | 21 ++++++++++++---------
- drivers/nvmem/layouts.c        |  1 +
- include/linux/nvmem-provider.h |  3 +++
- 3 files changed, 16 insertions(+), 9 deletions(-)
+ drivers/usb/gadget/udc/r8a66597-udc.c | 8 ++++++++
+ drivers/usb/gadget/udc/r8a66597-udc.h | 1 +
+ 2 files changed, 9 insertions(+)
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 0da4c509ad40..a6b558f22231 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -26,6 +26,7 @@
- #define to_nvmem_device(d) container_of(d, struct nvmem_device, dev)
+diff --git a/drivers/usb/gadget/udc/r8a66597-udc.c b/drivers/usb/gadget/udc/r8a66597-udc.c
+index beff7a29ab60c..eba7132c2d81c 100644
+--- a/drivers/usb/gadget/udc/r8a66597-udc.c
++++ b/drivers/usb/gadget/udc/r8a66597-udc.c
+@@ -1822,6 +1822,13 @@ static void r8a66597_remove(struct platform_device *pdev)
+ 	struct r8a66597		*r8a66597 = platform_get_drvdata(pdev);
  
- #define FLAG_COMPAT		BIT(0)
-+#define FLAG_REGISTERED		BIT(1)
- struct nvmem_cell_entry {
- 	const char		*name;
- 	int			offset;
-@@ -1100,7 +1101,7 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
+ 	usb_del_gadget_udc(&r8a66597->gadget);
++
++	/*
++	 * The interrupt handler re-arms the timer on VBUS changes; the
++	 * IRQ is devm-managed and freed only at detach, so free it
++	 * before deleting the timer.
++	 */
++	devm_free_irq(&pdev->dev, r8a66597->irq, r8a66597);
+ 	del_timer_sync(&r8a66597->timer);
+ 	r8a66597_free_request(&r8a66597->ep[0].ep, r8a66597->ep0_req);
  
- 	rval = nvmem_populate_layout(nvmem);
- 	if (rval)
--		goto err_remove_dev;
-+		goto err_unregister;
- 
- 	/* If the device has WP GPIO, default to read-only */
- 	if (nvmem->wp_gpio)
-@@ -1109,19 +1110,17 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
- #ifdef CONFIG_NVMEM_SYSFS
- 	rval = nvmem_populate_sysfs_cells(nvmem);
- 	if (rval)
--		goto err_destroy_layout;
-+		goto err_unregister;
- #endif
- 
-+	nvmem->flags |= FLAG_REGISTERED;
- 	srcu_notifier_call_chain(&nvmem_notifier, NVMEM_ADD, nvmem);
- 
- 	return nvmem;
- 
--#ifdef CONFIG_NVMEM_SYSFS
--err_destroy_layout:
--	nvmem_destroy_layout(nvmem);
--#endif
--err_remove_dev:
--	device_del(&nvmem->dev);
-+err_unregister:
-+	nvmem_unregister(nvmem);
-+	return ERR_PTR(rval);
- err_remove_compat:
- 	nvmem_sysfs_remove_compat(nvmem);
- err_put_device:
-@@ -1136,6 +1135,9 @@ EXPORT_SYMBOL_GPL(nvmem_register);
-  * nvmem_unregister() - Unregister previously registered nvmem device
-  *
-  * @nvmem: Pointer to previously registered nvmem device.
-+ *
-+ * Disconnect the provider and wait for in-flight I/O, including cell
-+ * post-processing, to finish before tearing down the layout.
-  */
- void nvmem_unregister(struct nvmem_device *nvmem)
- {
-@@ -1143,7 +1145,8 @@ void nvmem_unregister(struct nvmem_device *nvmem)
- 		return;
- 
- 	nvmem_disconnect(nvmem);
--	srcu_notifier_call_chain(&nvmem_notifier, NVMEM_REMOVE, nvmem);
-+	if (nvmem->flags & FLAG_REGISTERED)
-+		srcu_notifier_call_chain(&nvmem_notifier, NVMEM_REMOVE, nvmem);
- 
- 	nvmem_sysfs_remove_compat(nvmem);
- 	nvmem_destroy_layout(nvmem);
-diff --git a/drivers/nvmem/layouts.c b/drivers/nvmem/layouts.c
-index 409909e3244f..74cb4e59760d 100644
---- a/drivers/nvmem/layouts.c
-+++ b/drivers/nvmem/layouts.c
-@@ -118,6 +118,7 @@ static int nvmem_layout_create_device(struct nvmem_device *nvmem,
- 
- 	ret = device_add(dev);
- 	if (ret) {
-+		nvmem->layout = NULL;
- 		put_device(dev);
- 		return ret;
+@@ -1910,6 +1917,7 @@ static int r8a66597_probe(struct platform_device *pdev)
+ 		dev_err(dev, "request_irq error (%d)\n", ret);
+ 		goto clean_up2;
  	}
-diff --git a/include/linux/nvmem-provider.h b/include/linux/nvmem-provider.h
-index 6063fe5b7784..dcf4c52b62c6 100644
---- a/include/linux/nvmem-provider.h
-+++ b/include/linux/nvmem-provider.h
-@@ -107,6 +107,9 @@ struct nvmem_cell_info {
-  *
-  * Note: Specifying name and setting id to -1 implies a unique device
-  * whose name is provided as-is (kept unaltered).
-+ *
-+ * Provider callbacks and @priv must remain valid until nvmem_unregister()
-+ * returns, or until a failed nvmem_register() returns.
-  */
- struct nvmem_config {
- 	struct device		*dev;
-
++	r8a66597->irq = irq;
+ 
+ 	INIT_LIST_HEAD(&r8a66597->gadget.ep_list);
+ 	r8a66597->gadget.ep0 = &r8a66597->ep[0].ep;
+diff --git a/drivers/usb/gadget/udc/r8a66597-udc.h b/drivers/usb/gadget/udc/r8a66597-udc.h
+index 9a115caba6610..08acabe02421d 100644
+--- a/drivers/usb/gadget/udc/r8a66597-udc.h
++++ b/drivers/usb/gadget/udc/r8a66597-udc.h
+@@ -110,6 +110,7 @@ struct r8a66597 {
+ 	unsigned char interrupt;
+ 	unsigned char isochronous;
+ 	unsigned char num_dma;
++	int irq;
+ 
+ 	unsigned irq_sense_low:1;
+ };
 -- 
 2.53.0
 
