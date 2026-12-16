@@ -1,58 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443718;
-	b=oheebf24ZzhtgNf9C1E+dWCaDuYtAebU7V9yNUAQR+ZpQZsF9GQaw62p/df0k5cp0+gc
-	 dTQoRkZi710f2xX82ac0/l6l6u8AoqAqE2cwwL26suMKdxlhlOpFULELvcetBaOo5wu2d
-	 E1L5tqCjw0+Z+2nFwN52aHIQmvVyLOFjdBX3jFBUQnKAtF05kqSO/LpJ57QnckddCdTkY
-	 YgY7U/XVpdPbxWgsZMv9zsx3KKwpCvFbu5V0CgIp+6imcSJNp9ug3NJHjJ5xQC2zj/GH2
-	 Z22Rn4+DJ9wRbo8DpyMS4sbLISfdn7HDSn+z8yUSU0VzKu9z0cThIobx3RPHgjVkIrw==
+	t=1797443715;
+	b=w1X9WiG480W7wQSNbcSyYbxHJY5oxX2W7ZGUUo1NoszyltNClfgFgp3ha69zrzaeUrEv
+	 2JiytminPRTLSCKXCyfFi83iMUkTSrjtDYVJl2cTgmCquyjTIq2PutGzPrvzTf4u53lEh
+	 w/DZD3hDGjcVhEWD7NGHzS1hlbK/P51iTWjiRRepISnzSfVmq+Y93XYbOI7/Af8dPJqxu
+	 qiCOGBB4CADcccedMipZ4tRC5SePbtia1N/veTcbN+37SW5aAsySIHYpHNOG4f39zf8EY
+	 E4d7TnVRYMoyjxcjcif4+2YmP0ntSjhXmEsWpnxvkEB+bImLca1ZCzrFWbFt8FkkRVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443718;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=BkC3rYptXG23p84OaFcJxIceMRANZQT1l5qsGl5KyQ4=;
-	b=nu9h/AX2ISLFPoMCFhv8ZyFe0bTGtCTx9hAdz9H5rSHHRNtdomnuJvAuxYkOkLiJ8plj
-	 MXotw+WBK3nYvjhyYDYly7P+WFGNuDVyS9nS79mvyxqlrl6YPQqSxgjLLU6ljfoJikRp1
-	 +sgCjv0KX6XnnEr7aY41mU6ad7EKU5lJehdrAcQx59Rf0nIibIwollnXFyKFYHYCHcVIJ
-	 iLe44Ibzve0HWuCMmyo9/OzdkuFwKCezLSyv2xJ4eD/3tu667zdf0CAHyIAVDILS0LTva
-	 qKd8mpBJGg7RC0b68K0HYg2nuV0pgMRR4WujW1I3Zen1J+6VWgViOhmYGwDDyomvLaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443715;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=wH4HxGo4yemG57rqDwEr2R4XkO50+PrKTh6xi0WcW4o=;
+	b=ci2ioitdAVqa8HJ90lcVWpMoBq5BNLzJOjvdJBcSPPS7nph6de+jkSs5FbS1ld+TYnwb
+	 Zw6O39yUT166tSwXbZSQpTdFIhV2p0iizVCX9+5ayq5MuTofx8SJ2Gl9bSaOBkXWSn1Y8
+	 vwqnwiHN8MZNkU4jhBNUNp0UegP8V0iyCL+CwimpZr/yRxAM8TsXMCd568ieg1n9ox0vd
+	 XTNIxEOSCapKxrZDB1FDZQU1rjK/Fbt9j49T+CTm3P9G1Rcj1QmCT85KccJpVPuv2ECOD
+	 5pXvez0WyP7UUpquSMCvfifUpGNFG/lae+b/w8d/NWZqZPbFnjMtOi9Zl8fuD920o+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OzA56fhE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FEKbQaiT;
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D42FD606A33F;
-	Wed, 16 Dec 2026 17:55:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F222606A324
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:55:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F222606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OzA56fhE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31B501F0156B;
-	Wed, 16 Dec 2026 17:55:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797443718;
-	bh=BkC3rYptXG23p84OaFcJxIceMRANZQT1l5qsGl5KyQ4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OzA56fhEmsX8VUkYZetvt55r7XXP9irOz21xZda1/sGkTdnhxenh2TFYPXB2M8XOl
-	 wS8yOTy47Dphol6RL3bBkKJkth8qGB0oIITMDBS6nf0ZdMo7mg8G+kwe2Wipk5ALQ2
-	 JXM6pKathmkgBT0EHUxPo0bb26RFfG4S07fjSkwA=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	stable <stable@kernel.org>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Haowen Bai <calvin.bai@ugreen.com>
-Subject: [PATCH 6.6 448/631] usb: pci-quirks: abort xHCI handoff if MMIO is inaccessible
-Date: Wed, 16 Dec 2026 15:50:24 +0100
-Message-ID: <20261216145305.951345018@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
-References: <20261216145253.832805489@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FEKbQaiT
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e0d2faaa4fso1728625b3a.2
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:55:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797443714; x=1798048514; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wH4HxGo4yemG57rqDwEr2R4XkO50+PrKTh6xi0WcW4o=;
+        b=FEKbQaiTzdhp8JDN0CXg9nnnTIu/QGmdkUG2CjfxK7VZN53V7dWwVY5XH1cLfcEd66
+         I3ZcIH03WMRFDBEYHnYyhh+rMDzlWl4geU+AW2yZf1avBcRsdpESEyertIIrQuWaZXLD
+         14JZcV+kivZakgVmYt8YKxc7ZR9z2FbfpI+/u6+5KSOmFkDeFMn3Ucj6aYixszf5ZCNp
+         LCzVwEjhiW6J3SIEQvFHEymxEWJu6KbAypuGfBuL+edjmx3LrXt4VHB7ceOPxlsLsEtV
+         7xRutndFU2VTd3Abt3p0vZqhzSYRzN3c+rM757WkZZJOEn0uueZJquxrvSPVJCypQdpm
+         9Abg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797443714; x=1798048514;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wH4HxGo4yemG57rqDwEr2R4XkO50+PrKTh6xi0WcW4o=;
+        b=H/jNNC5ae6COga4HuxKRr7NqlK60ArXOKAL6Hbt9i4HIyw7P7zO2rJyrvGj2XysMEo
+         kI5fm9Q+3k45ZkrUNtDMT8ZPf9KFDH9vMLvux047nKgIA/XFAa3leR/LaKklIpqgwPaE
+         saCt/Ps1e0OvaJFex6JwCIhJ6yyN/mayGyQ1BRwncU2/P59vo5ytupcw5omYkW17/jI0
+         8Ll4M1Zi9ABcwBGEySugqrTNYXvnL1s8i0P55EJ3CFOjl3WpeSAk99dbCV/WvHAGLTdt
+         xpEpr+ILX1waOrH2M1HyIgI+lIYFSZUwJVQ0nGTetcJbP13zqWORJ2Fsmc8o8NXIGTJw
+         7Smg==
+X-Forwarded-Encrypted: i=1; AL+hErFiLL8qHDCITv79otVMSyoT7Ar9EHc3furBZbodBJnH9pw3+GyCKIhGaA62Vx1VQadAP/WVLHk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlWvZT/dMn6LDM8+X/FX8CC8a3vArGEUIFJJ29Bn3W7MNPKxgS
+	HJRJgXliESD8oLKwSgECAn6lcJiRSLKXGQd1npStTLCXCTwCk/d41pT4PAHbsuz9YQwB2lHUabR
+	OVg==
+X-Received: from pgam10.prod.google.com ([2002:a05:6a02:2b4a:b0:cda:d173:c131])
+ (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a21:a46:b0:41d:a2ac:2773
+ with SMTP id adf61e73a8af0-428310d4efdmr3596316637.66.1797443714412; Wed, 16
+ Dec 2026 09:55:14 -0800 (PST)
+Date: Wed, 16 Dec 2026 17:55:10 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,134 +75,104 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261216175511.99239-1-elkin@google.com>
+Subject: [PATCH v2] can: virtio: clear vqs[] on error and reset device in del_vq()
+From: Elkin Cruz <elkin@google.com>
+To: Harald Mommer <harald.mommer@oss.qualcomm.com>, 
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>, Marc Kleine-Budde <mkl@pengutronix.de>, 
+	Vincent Mailhol <mailhol@kernel.org>
+Cc: virtualization@lists.linux.dev, linux-can@vger.kernel.org, 
+	"Michael S. Tsirkin" <mst@redhat.com>, llvm@lists.linux.dev, irogers@google.com, 
+	linux-kernel@vger.kernel.org, kuba@kernel.org, Elkin Cruz <elkin@google.com>, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+virtio_find_vqs() makes no guarantees about the contents of the vqs[]
+array when it fails: transports such as virtio_pci can leave an
+ERR_PTR() or freed virtqueue pointer in priv->vqs[] on partial setup
+failure.
 
-------------------
+If virtio_can_find_vqs() fails during virtio_can_restore(), the device
+remains bound while priv->vqs[VIRTIO_CAN_QUEUE_TX] is non-NULL. A
+subsequent virtio_can_remove() or virtio_can_freeze() calls
+virtio_can_del_vq(), bypasses its `if (!vq)` guard, and passes the
+ERR_PTR() or dangling virtqueue pointer to virtqueue_detach_unused_buf().
 
-From: Haowen Bai <calvin.bai@ugreen.com>
+Clear priv->vqs[] when virtio_find_vqs() fails, matching the cleanup in
+virtio_can_del_vq(). Also move virtio_reset_device(vdev) ahead of the
+`if (!vq)` return in virtio_can_del_vq() so a subsequent unbind after
+any failed restore (whether in virtio_can_find_vqs(), devm_krealloc(),
+or virtio_can_open(), after virtio_device_restore_priv() sets
+VIRTIO_CONFIG_S_FAILED) still resets the device before
+virtio_dev_remove() checks WARN_ON_ONCE(dev->config->get_status(dev)).
 
-commit 187b32cd9db4d514b3062ac6647c105ef6a12d15 upstream.
-
-The xHCI early handoff quirk polls the BIOS ownership, CNR, and HALT bits
-with readl_poll_timeout_atomic(). Unlike xhci_handshake(), handshake()
-does not treat an all-ones read as an inaccessible controller.
-
-If the controller becomes inaccessible, readl() can return U32_MAX. The CNR
-bit then never clears, and the atomic poll keeps retrying. The atomic poll
-budget is decremented using the requested delay and loop iterations, but
-not the time spent in readl(). Slow failed MMIO reads can therefore keep
-the PCI hotplug thread spinning far beyond the nominal timeout and trigger
-a soft lockup. The 26-second value in the first warning is the watchdog
-threshold, not the handshake timeout; repeated warnings showed the thread
-still stuck up to 260 seconds before a controlled reboot, leaving the
-system unavailable to normal management. Comparing the watchdog timestamps
-with the RBP loop counter in the dumps (about 1,372 iterations in 26 s and
-15,638 in 260 s) implies roughly 16-19 ms per polling iteration, despite
-configured 10 us delay; these values are inferred, not direct measurements
-of an individual readl().
-
-Return -ENODEV when the polled register reads U32_MAX and stop the handoff
-before issuing further accesses. This prevents an inaccessible xHCI from
-keeping the PCI hotplug thread busy and making the system unavailable. An
-eGPU may still fail to enumerate, but that failure must remain controlled
-rather than causing a kernel Soft Lockup and taking down SSH or desktop
-management. The existing timeout behavior for non-all-ones reads is
-preserved, matching xhci_handshake().
-
-A Thunderbolt-attached AMD Radeon Pro W5700 in a Razer Core X enclosure
-reproduced this on an x86_64 UGREEN DXP8800 Plus with an Intel Core
-i5-1235U. The GPU's xHCI function 0000:06:00.2 (1002:7316) triggered
-the soft lockup in irq/123-pciehp; the register dump contained
-RAX=U32_MAX:
-
-  watchdog: BUG: soft lockup - CPU#6 stuck for 26s! [irq/123-pciehp:139]
-  RIP: 0010:quirk_usb_early_handoff+0x552/0x7e0
-  register state: RAX=00000000ffffffff
-
-The call trace was:
-
-  pci_do_fixups
-  pci_bus_add_device
-  pci_bus_add_devices
-  pciehp_configure_device
-  pciehp_handle_presence_or_link_change
-  pciehp_ist
-  irq_thread_fn
-
-The failure reproduced on two hot-plug attempts and did not occur when the
-enclosure was connected before boot.
-
-Fixes: 66d4eadd8d06 ("USB: xhci: BIOS handoff and HW initialization.")
-Cc: stable <stable@kernel.org>
-Acked-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Signed-off-by: Haowen Bai <calvin.bai@ugreen.com>
-Link: https://patch.msgid.link/02C44DCEA968C75D+20260914022743.30852-1-calvin.bai@ugreen.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Fixes: 083082a4e6d8 ("can: virtio: Add virtio CAN driver")
+Cc: stable@vger.kernel.org
+Suggested-by: Michael S. Tsirkin <mst@redhat.com>
+Signed-off-by: Elkin Cruz <elkin@google.com>
 ---
- drivers/usb/host/pci-quirks.c |   22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
 
---- a/drivers/usb/host/pci-quirks.c
-+++ b/drivers/usb/host/pci-quirks.c
-@@ -1014,15 +1014,22 @@ static void quirk_usb_disable_ehci(struc
-  * Returns 0 when the mask bits have the value done.
-  * Returns -ETIMEDOUT if this condition is not true after
-  * wait_usec microseconds have passed.
-+ * Returns -ENODEV if the register reads as all-ones (hardware removed).
-  */
- static int handshake(void __iomem *ptr, u32 mask, u32 done,
- 		int wait_usec, int delay_usec)
- {
- 	u32	result;
-+	int	ret;
+Changes in v2:
+- Move virtio_reset_device(vdev) ahead of the `if (!vq)` check in
+  virtio_can_del_vq() so unbinding after a failed restore (find_vqs,
+  devm_krealloc, or virtio_can_open) resets the device before
+  virtio_dev_remove() checks WARN_ON_ONCE(dev->config->get_status(dev)),
+  per netdev Sashiko+Claude review.
+- Rebase onto next-20261215.
+
+v1: https://lore.kernel.org/r/20261214224801.2508494-1-elkin@google.com
+
+I am trying out new Clang static analysis checks for kernel bug
+classes, and they flagged this code as possibly buggy. The findings
+were triaged/fixed and commit descriptions were drafted with help of AI,
+then checked against linux-next (not runtime-tested on hardware).
+
+Thanks,
+Elkin
+
+ drivers/net/can/virtio_can.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/net/can/virtio_can.c b/drivers/net/can/virtio_can.c
+index f67d0bf09681..2326b9bf4813 100644
+--- a/drivers/net/can/virtio_can.c
++++ b/drivers/net/can/virtio_can.c
+@@ -778,10 +778,15 @@ static int virtio_can_find_vqs(struct virtio_can_priv *priv)
+ 		{ "can-rx", virtio_can_rx_intr },
+ 		{ "can-state-ctrl", virtio_can_control_intr },
+ 	};
++	int err;
  
--	return readl_poll_timeout_atomic(ptr, result,
--					 ((result & mask) == done),
--					 delay_usec, wait_usec);
-+	ret = readl_poll_timeout_atomic(ptr, result,
-+					(result & mask) == done ||
-+					PCI_POSSIBLE_ERROR(result),
-+					delay_usec, wait_usec);
-+	if (PCI_POSSIBLE_ERROR(result))
-+		return -ENODEV;
+ 	/* Find the queues. */
+-	return virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
+-			       vqs_info, NULL);
++	err = virtio_find_vqs(priv->vdev, VIRTIO_CAN_QUEUE_COUNT, priv->vqs,
++			      vqs_info, NULL);
++	if (err)
++		memset(priv->vqs, 0, sizeof(priv->vqs));
 +
-+	return ret;
++	return err;
  }
  
- /*
-@@ -1193,6 +1200,9 @@ static void quirk_usb_handoff_xhci(struc
- 		timeout = handshake(base + ext_cap_offset, XHCI_HC_BIOS_OWNED,
- 				0, 1000000, 10);
+ /* Function must not be called before virtio_can_find_vqs() has been run */
+@@ -792,12 +797,12 @@ static void virtio_can_del_vq(struct virtio_device *vdev)
+ 	struct virtio_can_tx *can_tx_msg;
+ 	int q;
  
-+		if (timeout == -ENODEV)
-+			goto iounmap;
+-	if (!vq)
+-		return;
+-
+ 	/* Reset the device */
+ 	virtio_reset_device(vdev);
+ 
++	if (!vq)
++		return;
 +
- 		/* Assume a buggy BIOS and take HC ownership anyway */
- 		if (timeout) {
- 			dev_warn(&pdev->dev,
-@@ -1223,6 +1233,9 @@ hc_init:
+ 	/* From here we have dead silence from the device side so no locks
+ 	 * are needed to protect against device side events.
  	 */
- 	timeout = handshake(op_reg_base + XHCI_STS_OFFSET, XHCI_STS_CNR, 0,
- 			5000000, 10);
-+	if (timeout == -ENODEV)
-+		goto iounmap;
-+
- 	/* Assume a buggy HC and start HC initialization anyway */
- 	if (timeout) {
- 		val = readl(op_reg_base + XHCI_STS_OFFSET);
-@@ -1239,6 +1252,9 @@ hc_init:
- 	/* Wait for the HC to halt - poll every 125 usec (one microframe). */
- 	timeout = handshake(op_reg_base + XHCI_STS_OFFSET, XHCI_STS_HALT, 1,
- 			XHCI_MAX_HALT_USEC, 125);
-+	if (timeout == -ENODEV)
-+		goto iounmap;
-+
- 	if (timeout) {
- 		val = readl(op_reg_base + XHCI_STS_OFFSET);
- 		dev_warn(&pdev->dev,
-
+-- 
+2.98.0.rc1.299.g237ac43ce3-goog
 
