@@ -1,57 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381586;
-	b=ZRNN7yReUyONFB1Pcm5c3l3NhbQlaWKPdyXlFbEB7jQrwZL0jCJOUzGqDuxN0Y1nkPP1
-	 IGgzdQzx+ktr0598F7/tUb4XuW5vSs3iJfIH3dQVC2YenIg3KUqkPYGI8d1r4Bj7OzjYM
-	 wMcoyhY6u+jOwB6Eg0DSJyfEIM7/edfCbpzh0iEmBraKBy5LX2QQuohtXovktRpP0Fwqd
-	 bQWtuW3oES6hOy0f8NtpQd6BN7q96tE4eyO11SN3Sq9DD6YvWRprmi2JQpU1nffcfaPYr
-	 6NybjjUXxqxA+I3iGBm9k3cxgT/bdRstDg9EXZJO/KvHDNlVz1TxGUjWwZZzd94tWwQ==
+	t=1797381592;
+	b=OBBaJReT3v/P9DlnfkAaTnGBwRK7jzLAUYetlEUqdXf3PWgtTBNiLN6l9zE4bx9miG6e
+	 CDSVfnQ3t4tsfQuD8YiLVxWuuT5sf5/AqJidWuh2lCSjqqxPMDA2nohMYR/0pk35ULVyP
+	 Ifkagr8VJOeEkw4ih/9+X31iv9S3BOqhQxNcXu7OP3Rt6hN0oIeKKG6choreMSNfjEzFQ
+	 Cj1WT3EXgdVJevs+zyuyWYd4JaYqqt5jlXl53HHWRRzK9aykfFhsDY77Tc5u2uIuNb41j
+	 uEGK9/ESqki4fHihMJ4KL9RvQEReqipoBoTkaUqF1ETKIp5yZon/yj/4Dku5tZxrJzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381586;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381592;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=GIMdelNAWS3R+JkOXsYiuIpfO3KBo9kTADw/vSU3vEw=;
-	b=YWhMlpE6N9dz2Eag3E7SnojEisBGnZHScmq6ruUjaMLPS9an8kdlt6QUmnad8RKL3b36
-	 0PkwLp5y4fbYfGFLHS3zXOOeSFGMSE5OzZ+DWQyyJNiJUDLof9IU1jHQNXhEWuCezFusa
-	 hnJXfM0oyafqF0fYu5wU5VOOyF0QRX/D4mQ5nd6zAUvufGubkoNeRfXjdaE7VqMXaFK7w
-	 McG9RypaeCE3Tv+WS5NH5W02zv2yMESSQQOPWpNR9nxtYJM2YoQuClgBvQacnXT89B8Lo
-	 DmH40zg7K3/j0yl929busNF3ntTIeTV1pNdstPJVwp52FCidAPrae4GouEKhb5kp3Ig==
+	bh=FRvjJwsCQ9gSkte11UuuKPZv8SieuEf8odYr24B5DrQ=;
+	b=f3zZMi1ftXkAnzrGPcuRySprsJ17+4QMFHOtUlftEmpRlFagEVil2DLUI/RSqaDXIN5B
+	 eJra96ISDkDHWtobOx5TpUV3SKrKzPFPmluxoBvVwtVULtn+ImFOs5peflEwQTn1aRN01
+	 ycgklEZqh2+bD7SLikpt+vjpJy+dP+6fgMddGynCjtxjF9bDNqTY5j0Rvwlx97HWX+aRL
+	 Wr47TtcXGcL1NKnDlsO4GgDgk1clmFyp0AcG12V0hrBo/cgPPDe2Us2VEZN4hogzY6xx1
+	 BZZ4MMORCzQfIjc5mAdhG+Kv68NrBCkyqnrjCpnzCBVlwGm5LP4nbx4+9/+rGqfLf/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=j8WMau7S;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iJpxGxJL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9EAF606A32D;
-	Wed, 16 Dec 2026 00:39:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D553606A31D;
+	Wed, 16 Dec 2026 00:39:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=j8WMau7S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ECEC1F00936;
-	Wed, 16 Dec 2026 00:39:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=iJpxGxJL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56FBA1F01565;
+	Wed, 16 Dec 2026 00:39:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381586;
-	bh=GIMdelNAWS3R+JkOXsYiuIpfO3KBo9kTADw/vSU3vEw=;
+	d=linux-foundation.org; s=korg; t=1797381592;
+	bh=FRvjJwsCQ9gSkte11UuuKPZv8SieuEf8odYr24B5DrQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=j8WMau7SpKdqmGzH9F9BtLBm7bsqpSoxMUSG9sshx5GgvO2JNyUBHi9GuadfCQccn
-	 M9q4LlD9Sd/YPQjPNseGI7K9PdyHQ12vRWvMokezgFU4CvCUJ3EQltE7l5F4SidP7H
-	 6V7akppmJz7wPkcUhnLFG5z5z+PMELvFPJTiETiU=
-Date: Tue, 15 Dec 2026 16:39:46 -0800
-To: mm-commits@vger.kernel.org,vschneid@redhat.com,vincent.guittot@linaro.org,
-	vbabka@kernel.org,tglx@kernel.org,surenb@google.com,stable@vger.kernel.org,
-	shakeel.butt@linux.dev,rppt@kernel.org,rostedt@goodmis.org,pfalcato@suse.de,
-	peterz@infradead.org,oleg@redhat.com,ning.sun@intel.com,mingo@redhat.com,
-	mhocko@suse.com,mgorman@suse.de,ljs@kernel.org,liam@infradead.org,
-	kprateek.nayak@amd.com,kees@kernel.org,juri.lelli@redhat.com,
-	jannh@google.com,ilias.apalodimas@linaro.org,hpa@zytor.com,
-	dietmar.eggemann@arm.com,david@kernel.org,dave.hansen@linux.intel.com,
-	bsegall@google.com,bp@alien8.de,ardb@kernel.org,mason@kernel.org,
+	b=iJpxGxJL37+3dXXZ0nyqTNRrUZLLiARXlMTMm58l8JReA3Kf96UczI2svyUogrsLo
+	 DH5gBIgZ1jXLTsfiFQjt6AFQ+uCcZAKdg47NJ4KzxHg3M8NZ0ZhTbTb4XkKKCaj95P
+	 dXvp+54FrhTw281g4eYINiiN2j1QS/CPwORoZdRw=
+Date: Tue, 15 Dec 2026 16:39:51 -0800
+To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
+	usamaarif642@gmail.com,stable@vger.kernel.org,rostedt@goodmis.org,
+	pyyjason@gmail.com,pasha.tatashin@soleen.com,liam@infradead.org,
+	hao.ge@linux.dev,hannes@cmpxchg.org,david@kernel.org,clrkwllms@kernel.org,
+	brendan.jackman@linux.dev,bigeasy@linutronix.de,surenb@google.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261209214808.21440-1-mason@kernel.org>
-References: <20261209214808.21440-1-mason@kernel.org>
-Subject: [merged mm-stable] mm-make-mm_count-an-atomic_long_t.patch removed from -mm tree
-Message-Id: <20261216003946.7ECEC1F00936@smtp.kernel.org>
+In-Reply-To: <20261211030041.2301648-2-surenb@google.com>
+References: <20261211030041.2301648-2-surenb@google.com>
+Subject: [merged mm-stable] alloc_tag-preserve-the-error-when-reserving-a-module-tag-area-fails.patch removed from -mm tree
+Message-Id: <20261216003952.56FBA1F01565@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,250 +59,85 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: make mm_count an atomic_long_t
+     Subject: alloc_tag: preserve the error when reserving a module tag area fails
 has been removed from the -mm tree.  Its filename was
-     mm-make-mm_count-an-atomic_long_t.patch
+     alloc_tag-preserve-the-error-when-reserving-a-module-tag-area-fails.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm: make mm_count an atomic_long_t
-Date: Wed, 09 Dec 2026 17:00:14 -0500
+From: Suren Baghdasaryan <surenb@google.com>
+Subject: alloc_tag: preserve the error when reserving a module tag area fails
+Date: Thu, 10 Dec 2026 19:00:39 -0800
 
-Once an mm_struct has more than 2^32 references, mmdrop() frees it while
-it's still in use.
+Patch series "alloc_tag: fixes for module tag area handling and the
+show_mem() report", v3.
 
-mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow. 
-Files like /proc/<pid>/mem hold a reference to the mm while open:
+This series fixes three issues in memory allocation profiling which were
+reported by Sashiko.
 
-    open 2^32 such files
-      proc_mem_open()
-        mmgrab()               /* mm_count wraps back to 1 */
-    close one of them
-      mem_release()
-        mmdrop()               /* mm_count drops to 0 */
-          __mmdrop()           /* frees the mm while it's in use */
+Patches 1 and 2 fix the error handling while operating on the maple tree
+which tracks the areas reserved for module allocation tags.  Patch 3 fixes
+the locking used by the "Memory allocations" report in __show_mem(), which
+can be called from any context, including hardirq or NMI as well as on
+PREEMPT_RT.  It also moves top allocation reporting code from __show_mem()
+into separate alloc_tag_show_top_users() function.
 
-The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
 
-Link: https://patch.msgid.link/20261209214808.21440-1-mason@kernel.org
-Fixes: 6d08f2c71397 ("proc: make sure mem_open() doesn't pin the target's memory")
-Signed-off-by: Chris Mason <mason@kernel.org>
+This patch (of 3):
+
+When storing the module area fails after the padding in front of it was
+stored, reserve_module_tags() removes the padding with mas_erase() and
+only then reads the error from the maple state. mas_erase() walks the
+tree and overrides the error stored in mas.node, therefore the correct
+error code gets cleared and later treated as area reservation success.
+This leaves the same memory area available for allocation to subsequent
+modules, causing silent memory corruption of allocation tags.
+
+Store the error before removing the padding.
+
+Link: https://lore.kernel.org/20261211030041.2301648-1-surenb@google.com
+Link: https://patch.msgid.link/20261211030041.2301648-2-surenb@google.com
+Link: https://lore.kernel.org/all/20261209020219.509452-1-surenb@google.com/ [1]
+Fixes: 0db6f8d7820a ("alloc_tag: load module tags into separate contiguous memory")
+Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
-Acked-by: Michal Hocko <mhocko@suse.com>
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
+Closes: https://sashiko.dev/#/bug/linux-64e7eab3-9791-43b6-a55e-fc05f931983c
+Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+Reviewed-by: Hao Ge <hao.ge@linux.dev>
+Cc: David Hildenbrand <david@kernel.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>
-Cc: Suren Baghdasaryan <surenb@google.com>
-Cc: Jann Horn <jannh@google.com>
-Cc: Pedro Falcato <pfalcato@suse.de>
-Cc: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Oleg Nesterov <oleg@redhat.com>
-Cc: Kees Cook <kees@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>
-Cc: Juri Lelli <juri.lelli@redhat.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Brendan Jackman <brendan.jackman@linux.dev>
+Cc: Zi Yan <ziy@nvidia.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: <clrkwllms@kernel.org>
 Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Benjamin Segall <bsegall@google.com>
-Cc: Mel Gorman <mgorman@suse.de>
-Cc: Valentin Schneider <vschneid@redhat.com>
-Cc: K Prateek Nayak <kprateek.nayak@amd.com>
-Cc: Thomas Gleixner <tglx@kernel.org>
-Cc: Borislav Petkov <bp@alien8.de>
-Cc: Dave Hansen <dave.hansen@linux.intel.com>
-Cc: H. Peter Anvin <hpa@zytor.com>
-Cc: Ning Sun <ning.sun@intel.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>
-Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Cc: Pasha Tatashin <pasha.tatashin@soleen.com>
+Cc: Yueyang Pan <pyyjason@gmail.com>
+Cc: Usama Arif <usamaarif642@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- arch/x86/kernel/tboot.c    |    2 +-
- drivers/firmware/efi/efi.c |    2 +-
- fs/proc/task_nommu.c       |    4 ++--
- include/linux/mm_types.h   |    5 ++++-
- include/linux/sched/mm.h   |    8 ++++----
- kernel/fork.c              |    2 +-
- mm/debug.c                 |    4 ++--
- mm/init-mm.c               |    2 +-
- mm/mmap_lock.c             |    2 +-
- mm/mmu_notifier.c          |    4 ++--
- 10 files changed, 19 insertions(+), 16 deletions(-)
+ mm/alloc_tag.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/arch/x86/kernel/tboot.c~mm-make-mm_count-an-atomic_long_t
-+++ a/arch/x86/kernel/tboot.c
-@@ -98,7 +98,7 @@ static struct mm_struct tboot_mm = {
- 	.mm_mt          = MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, tboot_mm.mmap_lock),
- 	.pgd            = swapper_pg_dir,
- 	.mm_users       = ATOMIC_INIT(2),
--	.mm_count       = ATOMIC_INIT(1),
-+	.mm_count       = ATOMIC_LONG_INIT(1),
- 	.write_protect_seq = SEQCNT_ZERO(tboot_mm.write_protect_seq),
- 	MMAP_LOCK_INITIALIZER(init_mm)
- 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
---- a/drivers/firmware/efi/efi.c~mm-make-mm_count-an-atomic_long_t
-+++ a/drivers/firmware/efi/efi.c
-@@ -62,7 +62,7 @@ extern unsigned long primary_display_tab
- struct mm_struct efi_mm = {
- 	.mm_mt			= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, efi_mm.mmap_lock),
- 	.mm_users		= ATOMIC_INIT(2),
--	.mm_count		= ATOMIC_INIT(1),
-+	.mm_count		= ATOMIC_LONG_INIT(1),
- 	.write_protect_seq      = SEQCNT_ZERO(efi_mm.write_protect_seq),
- 	MMAP_LOCK_INITIALIZER(efi_mm)
- 	.page_table_lock	= __SPIN_LOCK_UNLOCKED(efi_mm.page_table_lock),
---- a/fs/proc/task_nommu.c~mm-make-mm_count-an-atomic_long_t
-+++ a/fs/proc/task_nommu.c
-@@ -37,7 +37,7 @@ void task_mem(struct seq_file *m, struct
- 			size = vma->vm_end - vma->vm_start;
+--- a/mm/alloc_tag.c~alloc_tag-preserve-the-error-when-reserving-a-module-tag-area-fails
++++ a/mm/alloc_tag.c
+@@ -1010,9 +1010,10 @@ static void *reserve_module_tags(struct
+ 		mas.last = offset + size - 1;
+ 		mas_store(&mas, mod);
+ 		if (mas_is_err(&mas)) {
++			/* mas_erase() resets the error in the maple state */
++			ret = ERR_PTR(xa_err(mas.node));
+ 			mas.index = pad_start;
+ 			mas_erase(&mas);
+-			ret = ERR_PTR(xa_err(mas.node));
  		}
- 
--		if (atomic_read(&mm->mm_count) > 1 ||
-+		if (atomic_long_read(&mm->mm_count) > 1 ||
- 		    is_nommu_shared_mapping(vma->vm_flags)) {
- 			sbytes += size;
- 		} else {
-@@ -47,7 +47,7 @@ void task_mem(struct seq_file *m, struct
- 		}
- 	}
- 
--	if (atomic_read(&mm->mm_count) > 1)
-+	if (atomic_long_read(&mm->mm_count) > 1)
- 		sbytes += kobjsize(mm);
- 	else
- 		bytes += kobjsize(mm);
---- a/include/linux/mm_types.h~mm-make-mm_count-an-atomic_long_t
-+++ a/include/linux/mm_types.h
-@@ -1223,8 +1223,11 @@ struct mm_struct {
- 			 *
- 			 * Use mmgrab()/mmdrop() to modify. When this drops to
- 			 * 0, the &struct mm_struct is freed.
-+			 *
-+			 * User space can take more references than fit in an
-+			 * int, for example by opening files in /proc/<pid>/.
- 			 */
--			atomic_t mm_count;
-+			atomic_long_t mm_count;
- 		} ____cacheline_aligned_in_smp;
- 
- 		struct maple_tree mm_mt;
---- a/include/linux/sched/mm.h~mm-make-mm_count-an-atomic_long_t
-+++ a/include/linux/sched/mm.h
-@@ -34,7 +34,7 @@ extern struct mm_struct *mm_alloc(void);
-  */
- static inline void mmgrab(struct mm_struct *mm)
- {
--	atomic_inc(&mm->mm_count);
-+	atomic_long_inc(&mm->mm_count);
- }
- 
- static inline void smp_mb__after_mmgrab(void)
-@@ -47,11 +47,11 @@ extern void __mmdrop(struct mm_struct *m
- static inline void mmdrop(struct mm_struct *mm)
- {
- 	/*
--	 * The implicit full barrier implied by atomic_dec_and_test() is
-+	 * The implicit full barrier implied by atomic_long_dec_and_test() is
- 	 * required by the membarrier system call before returning to
- 	 * user-space, after storing to rq->curr.
- 	 */
--	if (unlikely(atomic_dec_and_test(&mm->mm_count)))
-+	if (unlikely(atomic_long_dec_and_test(&mm->mm_count)))
- 		__mmdrop(mm);
- }
- 
-@@ -74,7 +74,7 @@ static inline void __mmdrop_delayed(stru
- static inline void mmdrop_sched(struct mm_struct *mm)
- {
- 	/* Provides a full memory barrier. See mmdrop() */
--	if (atomic_dec_and_test(&mm->mm_count))
-+	if (atomic_long_dec_and_test(&mm->mm_count))
- 		call_rcu(&mm->delayed_drop, __mmdrop_delayed);
- }
- #else
---- a/kernel/fork.c~mm-make-mm_count-an-atomic_long_t
-+++ a/kernel/fork.c
-@@ -1076,7 +1076,7 @@ static struct mm_struct *mm_init(struct
- 	mt_init_flags(&mm->mm_mt, MM_MT_FLAGS);
- 	mt_set_external_lock(&mm->mm_mt, &mm->mmap_lock);
- 	atomic_set(&mm->mm_users, 1);
--	atomic_set(&mm->mm_count, 1);
-+	atomic_long_set(&mm->mm_count, 1);
- 	seqcount_init(&mm->write_protect_seq);
- 	mmap_init_lock(mm);
- 	INIT_LIST_HEAD(&mm->mmlist);
---- a/mm/debug.c~mm-make-mm_count-an-atomic_long_t
-+++ a/mm/debug.c
-@@ -172,7 +172,7 @@ void dump_mm(const struct mm_struct *mm)
- {
- 	pr_emerg("mm %px task_size %lu\n"
- 		"mmap_base %lu mmap_legacy_base %lu\n"
--		"pgd %px mm_users %d mm_count %d pgtables_bytes %lu map_count %d\n"
-+		"pgd %px mm_users %d mm_count %ld pgtables_bytes %lu map_count %d\n"
- 		"hiwater_rss %lx hiwater_vm %lx total_vm %lx locked_vm %lx\n"
- 		"pinned_vm %llx data_vm %lx exec_vm %lx stack_vm %lx\n"
- 		"start_code %lx end_code %lx start_data %lx end_data %lx\n"
-@@ -198,7 +198,7 @@ void dump_mm(const struct mm_struct *mm)
- 		mm, mm->task_size,
- 		mm->mmap_base, mm->mmap_legacy_base,
- 		mm->pgd, atomic_read(&mm->mm_users),
--		atomic_read(&mm->mm_count),
-+		atomic_long_read(&mm->mm_count),
- 		mm_pgtables_bytes(mm),
- 		mm->map_count,
- 		mm->hiwater_rss, mm->hiwater_vm, mm->total_vm, mm->locked_vm,
---- a/mm/init-mm.c~mm-make-mm_count-an-atomic_long_t
-+++ a/mm/init-mm.c
-@@ -33,7 +33,7 @@ struct mm_struct init_mm = {
- 	.mm_mt		= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, init_mm.mmap_lock),
- 	.pgd		= swapper_pg_dir,
- 	.mm_users	= ATOMIC_INIT(2),
--	.mm_count	= ATOMIC_INIT(1),
-+	.mm_count	= ATOMIC_LONG_INIT(1),
- 	.write_protect_seq = SEQCNT_ZERO(init_mm.write_protect_seq),
- 	MMAP_LOCK_INITIALIZER(init_mm)
- 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
---- a/mm/mmap_lock.c~mm-make-mm_count-an-atomic_long_t
-+++ a/mm/mmap_lock.c
-@@ -569,7 +569,7 @@ static void mmdrop_async_fn(struct work_
- 
- void mmdrop_async(struct mm_struct *mm)
- {
--	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
-+	if (unlikely(atomic_long_dec_and_test(&mm->mm_count))) {
- 		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
- 		schedule_work(&mm->async_put_work);
- 	}
---- a/mm/mmu_notifier.c~mm-make-mm_count-an-atomic_long_t
-+++ a/mm/mmu_notifier.c
-@@ -852,7 +852,7 @@ void __mmu_notifier_subscriptions_destro
- void mmu_notifier_unregister(struct mmu_notifier *subscription,
- 			     struct mm_struct *mm)
- {
--	BUG_ON(atomic_read(&mm->mm_count) <= 0);
-+	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
- 
- 	if (!hlist_unhashed(&subscription->hlist)) {
- 		/*
-@@ -885,7 +885,7 @@ void mmu_notifier_unregister(struct mmu_
- 	 */
- 	synchronize_srcu(&srcu);
- 
--	BUG_ON(atomic_read(&mm->mm_count) <= 0);
-+	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
- 
- 	mmdrop(mm);
- }
+ 	} else {
+ 		mas.last = offset + size - 1;
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from surenb@google.com are
 
-mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
-mm-mlock-dont-mlock-zone_device-folios.patch
-mm-madvise-stop-madv_guard_install-on-a-fatal-signal.patch
 
