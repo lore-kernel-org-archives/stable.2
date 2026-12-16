@@ -1,57 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435446;
-	b=BxwtaJ5Hh23F0DPLIFExhFucd3nhhbq51haFRpPJcbzungqJKFxh34ithrOL7HUka4ZM
-	 4fBoU+S8bSq3VL2R2EJirepjULlXFsTzzYxPlNQi480CNkJx6cWD6b/ObV5r9iEANVZhV
-	 FiazjkTZCcVWX2Q0WUrd9CGC0AZdoeAx8xcrcKAguIDRAhhCzC9hAo7qzNS4yknY6rTN3
-	 6fRQmkPKefovi6xONI5w+pe2QWPJgIlWWCfGzlzGauDdG694dhNOphd8ancztvWlARn43
-	 /GKOcmHDz1N73fqIGZnaBXfX9A483KOkG+GBzZvLcfs4GrdmGaaErQWyqRdhsKR/9TA==
+	t=1797435448;
+	b=g34CalEu/sDmVIXl7eenhwPEs5s6W4a1GEbJ1dx9j0P0qNYOJjOzlFbQWolJ3i+WqTDF
+	 v2a94hi9VAO9HGgLZqVCAjPQhbJqe3gcT5G2Xhsq4bzX+xCrJQz0YjCAAaPsfXcKmdM9o
+	 9wi/dIcubkSnqqiyY3ZGwzCcoRunD5zgM8JHq3rJHENgUVj7o0vOM06l7V1UFS2TK+i6N
+	 fBQF/yuc1RPOOGsU2QONaYHJHlgsEXkV1UsROMExnKUGc3YSeP/FU81xAO9kMNVW2pa2c
+	 y95JNQil1TZ5GLzQ+1OKAASq7+s72eLLNESg7qLbewHjXlp3EI2cCsSQWCgH0BWP9RA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435446;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wWSl0yFwJpt8/F/92narghZe0qtXCLIGXJflrfeSIig=;
-	b=w7HAK+JYOFBISfQQUh1NTBbmetTsJfvV+P3Hl6gLiqXS7vp1qWaA4RR/o2PZqPn/UeMH
-	 03o9l3Jhnw0TKBIE3oleCfe5GGZxC97c5RXncNw2wiGyKCSLh3vPWjCXEoubbuIfk1j3U
-	 vx4UWM5pJ8RujBi/GefMxw7c6um6ahPEbR2afaBI1QRIYbblklaqqd1agSdeWQn54Fw7z
-	 lJH3Hcvw1jheINzwm2HX75xmwVbpwJYoaKlCCIUL5Qz164Q9h2FVal0W2fd7rO/DYnpsN
-	 eI8qw+U5vM1qtbJw0j3lBL3HVteeU9I8DiILAXOuGdsAotzkxJgb0bdf9bg3DTZHfPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435448;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Qf56dqSYZnRaB24cbBiLZWQFsScWPuKLzhFjFTncpDI=;
+	b=KknNUB8uIoyIRdoEH0xDTbDZGoKf8WSNvKOD4JdNqXdTtn4oRRhsTfXDzfTCq8E+5uoA
+	 wbBhzrNC0tCCTsTLpD+XrLyHBU17EpvV6nhbjV91+q/wKP0Vvhz1C9PM9pq+EW4/4bICO
+	 ggzwlrxgOW76C6/OTJPSymx0aHxEyoFQKR6kqMLxe9ZO+7GEFU7dPrAsdVBg0XyLzGmWe
+	 wg2PJApG/OJ8xgcCcWU9TGgM9adK7Ky7IHpg+YOcrSl1BnNX7J4H4zlfocY5Evtu/idf5
+	 jxY0f1o1OSVKbTTD8TYKc2/+sBvTduFp/IGBaBxl79iZjuVSM9GrUdbrUc1YETIUBrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bkpd820h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b="BZAI/nVG";
+	arc=none smtp.remote-ip=203.205.221.236
+Received: from out203-205-221-236.mail.qq.com (out203-205-221-236.mail.qq.com [203.205.221.236])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F986606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C0EE606A31D;
 	Wed, 16 Dec 2026 15:37:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C0EE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Bkpd820h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854401F00936;
-	Wed, 16 Dec 2026 15:37:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797435446;
-	bh=wWSl0yFwJpt8/F/92narghZe0qtXCLIGXJflrfeSIig=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Bkpd820hFlyVxJGr+SFoZz0OISQznu1Rja8JB6SycmmeWQ2tRRu6XTPYjpYiSyzxB
-	 MXm3ek8NNlHk/8Jr7DP5lYxrGvPJtMjJN0Ep8jwb8fgocd6rPT4jGsgdIV2ukqXHXt
-	 Zbk3qs5kJFXBrKx7FAXMw1gCcWExwfxndrmcQ8ZQ=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Pengfei Zhang <zhangfeionline@gmail.com>,
-	Tejun Heo <tj@kernel.org>
-Subject: [PATCH 7.3 0696/1124] workqueue: Fix stall on pending pwq with no inactive work items
-Date: Wed, 16 Dec 2026 15:47:17 +0100
-Message-ID: <20261216145400.189052658@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=BZAI/nVG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797435444;
+	bh=Qf56dqSYZnRaB24cbBiLZWQFsScWPuKLzhFjFTncpDI=;
+	h=From:To:Cc:Subject:Date;
+	b=BZAI/nVGFyC2/rgVoI16os0TeGd9lSiTk/wdtl00eF0iCT4xcztZyBLpvS1cENNOt
+	 xFn/Q6QbcJm2hYad6bH1xQ45nWmCo7ru75rU7oz2dpWVqkcSNIyJ3JpkaQT5HJz0+K
+	 Ijm6Yg5pStPjmnOVS3Z2OHrP+BBit47y0wUVhIGA=
+Received: from localhost.localdomain ([240e:3bb:3015:5831:14db:2b02:6751:383d])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 9562C8C8; Wed, 16 Dec 2026 23:37:22 +0800
+X-QQ-mid: xmsmtpt1797435442taxqvja87
+Message-ID: <tencent_DB8BADA6E57E06450A05209CE92D25EE7507@qq.com>
+X-QQ-XMAILINFO: OVFdYp27KdlJlBbNNBChw8pUg3VF7laoqUPaK0QV881eut3zCxq+Y2c1kdqugw
+	 0ElDie35fmhHK8vPOrALyGEYhMm1LZPARDdO7wkc4krW2VhY0nTIaLWzhuLfzaL9bLMVfiHnKEuO
+	 atRqDAn7METYry8fqk2PrHWCWNpA1zIqXUQp4Wezb2zGxCLX3cqbGfwbP9XFKKPMk22MnTVfh7TA
+	 MA61pHQde+h7LPLRCUlbIaISWuBC4oJj5dkDRX8NFEinJYxLYW5/mkqSGaHlStg2PQeY1NwgIdse
+	 VHElvs9lTz/g/vbftHOdTa54t33s4rjAj+Pr1n36X8UFRXqBuSQFMwAmZg1EVGc+307SLF0x6zbt
+	 x92RoPeddb7LRP0r93R6QtNEiE0ilmYTH4wHLaocZuJg4nAcxFmfwXGBES06SgOK9D/iZFn5EOtD
+	 wVTNk10nrNzOows5chDIxXAQxJN5C3gPzRjMbv+8HPdUxlc/5SGDfSE09GG7INmhsSQJtc0iJiMS
+	 DNjzLcb0LekJOuE8216HIUh4GUmIBk4vZZ67tpKAPHCnGq6Um+Jfp1ua966nkVzVI/3/hdENUG7Z
+	 a/FXm8dUwUtabUarvp2yiEG6/LawGnL1faxfoMinrUFfigD1/0MehclNmzWEriKtvIFkasPAIy51
+	 R2DMAosDcagciubKkQHpYZeisWGVtMqgjSK5Q79cZ5vnzX9QeNMDdktRsHM3Rmoze5fhRimzIh8t
+	 VYn3djwE/O8L7I3+Iz3kdHeOwvThe/jcHsPpmM0futxa/aypeEQfTRFGE2SK3GUJUDPRGQ87t8KB
+	 AL4Tjo8ToytmC7IXbxVsw3TvwmZnDxkB9iA7IgPWJzUuNES3/WJZRyj5LiyCN490Oiznru415/Qq
+	 ZfNq0E9vbMMVvlx8phUxnpFOwIuXc4aQokW7E1f6f4UEjfaeAqwwGhLh71pXzjdGYKMuuqUYbTMG
+	 Jhkb5rbRrSzbk2st8KoLyHXWVnkyE2eTKoyN7ag+NE9cu3Z1FyACnnrXK1LRzqMrXGqPj5mQomdR
+	 1eaZrMIX155R8lOS2jtDoq7QObJGDk1WkL7Ty3T4OWjniCq9Fl8xnAF21QwQM=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Zhang Hewei <memoriaru@foxmail.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: linux-usb@vger.kernel.org,
+	badhri@google.com,
+	gregkh@linuxfoundation.org,
+	stable@vger.kernel.org
+Subject: [RESEND PATCH usb v5 0/2] tcpm: make responder Soft Reset channel-aware and fix SOP' MessageID handling
+Date: Wed, 16 Dec 2026 23:37:21 +0800
+X-OQ-MSGID: <20261216153721.44395-1-memoriaru@foxmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,65 +79,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+Hi Heikki,
 
-------------------
+This is a resend of the v5 series. The Dec 6 submission was broken by
+my mail provider (foxmail): every mail went out twice, and the relay
+rewrote the Message-ID headers, so the two patches ended up with
+In-Reply-To references to Message-IDs that never existed and the
+series did not show up as a thread. Resending it in a new thread as
+you suggested. The patches themselves are unchanged.
 
-From: Pengfei Zhang <zhangfeionline@gmail.com>
+The series is the complete solution you asked for on Nov 30:
 
-commit 587aacc3f2b9c29cd9ded3f20b223f4357f50789 upstream.
+> It sounds like this patch needs more work. Please take your time,
+> and prepare a complete solution.
 
-pwq_tryinc_nr_active() doesn't try to obtain nr_active for a pwq on
-nna->pending_pwqs. It leaves the activation to pwq_dec_nr_active().
+It comes as two patches.
 
-A pwq can be on the list with no inactive work items. Thawing activates
-the inactive work items but leaves the pwq there. Cancelling the last
-inactive work item leaves it there too. pwq_dec_nr_active() drops such a
-pwq when a work item finishes. It doesn't while the workqueue is frozen,
-as nna->max is 0.
+While preparing it I found that the responder side of Soft Reset is
+mis-handled beyond the duplicate check my v4 targeted: a Soft Reset
+received on SOP' resets the SOP MessageID counters, sends
+PD_CTRL_ACCEPT on TCPC_TX_SOP, and tears down the explicit contract
+with the port partner -- none of which targets the cable plug.
 
-If the pwq is still on the list after the thaw, the next work item
-queued on it becomes inactive. It stalls until a work item queued on
-another pwq finishes. That may never happen.
+Patch 1/2 fixes that by tracking the receive channel (mirroring the
+existing tx_sop_type field) and handling the two channels separately
+in the SOFT_RESET state, so the responder now mirrors the per-channel
+handling that SOFT_RESET_SEND already has.
 
-Skip the pending test if the pwq has no inactive work items, and try to
-obtain nr_active.
+Patch 2/2 is the v4 duplicate-check exemption, unchanged in content,
+rebased on top of 1/2.
 
-Hit on a physical arm64 machine while cycling suspend/resume. Reproduced
-and verified under QEMU with a freezable unbound workqueue and
-pm_test=freezer: a work item activated by a thaw and finishing after the
-next freeze, and one queued and cancelled while frozen.
+Both are needed for a cable-initiated Soft Reset over SOP' to work end
+to end. Each patch lists its changes below the scissors line. Both are
+build-tested with CONFIG_TYPEC_TCPM=y.
 
-Fixes: 5797b1c18919 ("workqueue: Implement system-wide nr_active enforcement for unbound workqueues")
-Cc: stable@vger.kernel.org # v6.9+
-Signed-off-by: Pengfei Zhang <zhangfeionline@gmail.com>
-Signed-off-by: Tejun Heo <tj@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- kernel/workqueue.c |    7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
---- a/kernel/workqueue.c
-+++ b/kernel/workqueue.c
-@@ -1806,11 +1806,16 @@ static bool pwq_tryinc_nr_active(struct
- 	 * already waiting on $nna, pwq_dec_nr_active() will maintain the
- 	 * concurrency level. Don't jump the line.
- 	 *
-+	 * @pwq can be pending with no inactive work items, e.g. after @fill or
-+	 * cancel. pwq_dec_nr_active() doesn't drop it while frozen, so it can
-+	 * stay pending with nothing active. Skip the pending test then.
-+	 *
- 	 * We need to ignore the pending test after max_active has increased as
- 	 * pwq_dec_nr_active() can only maintain the concurrency level but not
- 	 * increase it. This is indicated by @fill.
- 	 */
--	if (!list_empty(&pwq->pending_node) && likely(!fill))
-+	if (!list_empty(&pwq->pending_node) &&
-+	    !list_empty(&pwq->inactive_works) && likely(!fill))
- 		goto out;
- 
- 	obtained = tryinc_node_nr_active(nna);
-
+Best regards,
+memoriaru
 
