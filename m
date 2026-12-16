@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436479;
-	b=W/fH5vpRX8U+kG2xezAGMuUDK3E3DCLFbkcadf8aVNmzTABM8rk9VJaeVf2b5ZR6iM50
-	 TcnWrflbZ+Fk34LP1PZrNDZ+mqIbmWc3r4svgVG9OdUnqCsL6wuLUD2LmlMudFDp4Vq1T
-	 BVrtfwWKmQqrpCbwT5+7WI2KjNg1+AItDgiqVo1egpUcb9ljipMDpf3O1uUyWsz0W9yr6
-	 +2VbmEJpnrn4blCHLbOjyZ16KdL0AC450WxskqwbV4A7yCf4EE34JNQArMhhUOxQmJhXL
-	 b21iREwOpP+puvOsjGww1uCFbjG1Nt8BufYg1JglmfhcTcmYRwpmWnD59do4UJNKM6g==
+	t=1797436484;
+	b=BEN6OKNmT0LSLuKEBYM66+Di5dyERScrGoHInyapyK3+llC3bFUVQLJJgGqefTEnjhQc
+	 Hk4vlLCzb6UC4nRRgCfh/eZkXZ3/V8vutaeajZF+2JoqNUWCnXPyYRTp7JCGPF0kzUnRl
+	 QypyZSyVlTX2Lmm1zLIwpU7xXg4lkWnU5U554rGGPwAny4mqkP6C97P4Zr7U42L6LVmqp
+	 UBP4uvHWrJU3OK4vp4jeBbpGlyqhhAyPHzpy+rYa9ZSX9vKTdnF3LNIfXdkM6uuXkItf/
+	 ecd0tn0QT3Uiuc/mC8DkxT8F6+f6PdNFAhKWVj0sk5f9KtvdsWmEs+oay1DZ+MZs+lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436479;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436484;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=R/05ch1dToDB9K38iSZMF1BXkMVd3WZ7B+42l2vlAZw=;
-	b=xJtfnlfs9F/8Ucsnl0tZvhByw2P6mO5nuedJYyUjmGRSeaPmDXhnXKHh2oZUCg1q9s4r
-	 BD8Gf6k8iWuvPtq5W3D4VjIusQUzTONGmaZ8LkW49X/DzmZU1sQ5esIvYlkwfZYRYQajV
-	 NzOITuBASp37jjVsXDBoKNPJXYc4YLZFMJyJgc0Ppa0qfAVpjDA1/tJAZNPEjSw0iQTYE
-	 AH5K8qmorp3/zcMMRkSoqhkDOdUfsoyxPwT4ZYwarkbjC2on24OiU/kETjRbgo1HFuAaA
-	 dWztfKAQ4Davd6kb3K4Ly71Ih8jLct4siAQMgGzMMOES1Qo4qSV35MZWUJjXt2+K2oQ==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Yx3kmPZBVQE1EKfO15isN+kgSc9Yzra/Huk0zVOcyzY=;
+	b=wAzF17cuEzn0KQt4IQHw/L2IZ9siTOzaIyULrBnxfFQDNJweHOtjj222hGPFgzvevyL+
+	 jFx1gppy7Ahhbjj42n2lD52OJYIw4NT1D9uEyJhJ7owSab867jW0ZltxwdDwNsl9h2lN9
+	 ouAmykLvwVsWeNUcRYgzoM3TFjg1rQkww0ur238ByAse7/4Gk0ImMa61qAG6nmXdux6kI
+	 9S5l4KUR9D552T3WG8Z1d5nsgJcR52yH4o8RHJHqDdwJcCKgNDkxzWxbZSYOyLXizku40
+	 mieDU14xCJceYmwOf4mTPdFyYtrQll3QRYOBNLReUFLw4EiwTVqabmHzWeLo7KJ8A5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OLi72y46;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="qb9/iP+D";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D3E9606A31D;
-	Wed, 16 Dec 2026 15:54:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF1C606A322;
+	Wed, 16 Dec 2026 15:54:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=OLi72y46
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3D11F00936;
-	Wed, 16 Dec 2026 15:54:38 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qb9/iP+D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6B7F1F00936;
+	Wed, 16 Dec 2026 15:54:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436478;
-	bh=R/05ch1dToDB9K38iSZMF1BXkMVd3WZ7B+42l2vlAZw=;
+	s=korg; t=1797436484;
+	bh=Yx3kmPZBVQE1EKfO15isN+kgSc9Yzra/Huk0zVOcyzY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OLi72y46nqxD9lwsLmcde42sEEmn6RKuIjesFKerTK7YQoUUZZQUyOP6iWaNejvou
-	 0ET0RZiAzMqyTPEdQJbiqmxOS/WIpQKZtmNVKhzGWLJ53YHC16HtvIEOByuNV/yGH7
-	 YEIZLLNeCxYF6bHXW1KlimQHANp2XYgTc9A2nzs8=
+	b=qb9/iP+D//hgDctfoyrRk+xshCT4XwNYZK3O3uxp7+jvMdnevDzf9KTCR9zxABIny
+	 4Sx7rMHneq8vR3eonJBQLgINdz33rb2N3zsduvECVlaz/4rbyeIPwMtZx5R9Wgfvzm
+	 ksWXWYRDit1z9Ww938HFiHdE8j6nBVLB/I7XCGtM=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Petr Vaganov <petrvaganoff@gmail.com>,
-	Paul Moore <paul@paul-moore.com>
-Subject: [PATCH 7.3 1022/1124] selinux: fix uninit-value in selinux_socket_connect_helper()
-Date: Wed, 16 Dec 2026 15:52:43 +0100
-Message-ID: <20261216145408.359782688@linuxfoundation.org>
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 1073/1124] x86/rust: avoid duplication of RETPOLINE_RUSTFLAGS in recursive kbuild
+Date: Wed, 16 Dec 2026 15:53:34 +0100
+Message-ID: <20261216145409.676780023@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -61,95 +62,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Petr Vaganov <petrvaganoff@gmail.com>
+From: Thomas Weißschuh <linux@weissschuh.net>
 
-commit 1b1cc7056350690d9408bdd7c097777b29774282 upstream.
+[ Upstream commit b21a7b379e7c9cfc9b8683f35f146ef52d580611 ]
 
-During fuzz testing, the following issue was discovered:
+Currently the initial modification of RETPOLINE_RUSTFLAGS is an append.
+There is no initial (re)set of the value.
 
-BUG: KMSAN: uninit-value in netlbl_conn_setattr+0x3cc/0x5d0
- net/netlabel/netlabel_kapi.c:1144
- netlbl_conn_setattr+0x3cc/0x5d0 net/netlabel/netlabel_kapi.c:1144
- selinux_netlbl_socket_connect_helper security/selinux/netlabel.c:569
- selinux_netlbl_socket_connect_locked security/selinux/netlabel.c:597
- selinux_netlbl_socket_connect+0x23b/0x320 security/selinux/netlabel.c:615
- selinux_socket_connect+0xe8/0x140 security/selinux/hooks.c:5052
- security_socket_connect+0x83/0x130 security/security.c:4708
- __sys_connect_file net/socket.c:2049 [inline]
- __sys_connect+0x19f/0x270 net/socket.c:2066
- __x64_sys_connect+0x3e/0x50 net/socket.c:2072
+When kbuild is invoked recursively, for example through a top-level
+`make pacman-pkg` invocation, then the inner instance of kbuild will
+inherit the value from the outer one and append the same values again.
 
-Local variable address created at:
- __sys_connect+0x94/0x270 net/socket.c:2061
+Switching between recursive and non-recursive invocations of kbuild in
+the same build tree changes the Rust compilation command line and Rust
+code is rebuilt. While this is harmless, it is slow and unnecessary.
 
-selinux_socket_connect_helper() does not validate addrlen against
-sizeof(struct sockaddr_in) for UDP and RAW sockets, unlike TCP/SCTP.
-A short connect(2) with addrlen=2 causes netlbl_conn_setattr() to read
-uninitialized sin_addr from the kernel stack.
+[ Since commit 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix`
+  for RETPOLINE builds"), this is not harmless anymore: for Rust < 1.91.0,
+  the duplicated flag is `-Zllvm_module_flag`, which breaks recursive
+  builds with `CONFIG_RUST_INLINE_HELPERS=y`.
 
-Add addrlen validation for AF_INET and AF_INET6 before the TCP/SCTP
-block, folding in the existing AF_UNSPEC early return. Drop the
-now-redundant checks from inside the TCP/SCTP block.
+  For reference, the error looks like:
 
-Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
+    module flag identifiers must be unique (or of 'require' type)
+    !"indirect_branch_cs_prefix"
+    llvm-link: error: linked module is broken!
+    make[2]: *** [rust/Makefile:806: rust/kernel.o] Error 1
 
+      - Miguel ]
+
+Replace the initial append operation with a regular assignment. This
+avoids the duplicated values in a recursive kbuild invocation and
+therefore also the spurious rebuilds.
+
+RETPOLINE_CFLAGS is not affected as it is always reset to a fixed value
+further up in the Makefile.
+
+Fixes: d7868550d573 ("x86/rust: support MITIGATION_RETHUNK")
+Fixes: 1eaa31fa4112 ("x86/rust: use `-Zindirect-branch-cs-prefix` for RETPOLINE builds")
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
 Cc: stable@vger.kernel.org
-Signed-off-by: Petr Vaganov <petrvaganoff@gmail.com>
-[PM: backtrace trim due to line length, drop bogus 'Fixes:' tag]
-Signed-off-by: Paul Moore <paul@paul-moore.com>
+Link: https://patch.msgid.link/20261201-rust-x86-rethunk-rebuilds-v2-1-ea701ba5400f@weissschuh.net
+[ Reworded for typos. - Miguel ]
+Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+[ sashal: Adjusted context to preserve the existing cc-option probe for -mindirect-branch-cs-prefix. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- security/selinux/hooks.c |   22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ arch/x86/Makefile |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/security/selinux/hooks.c
-+++ b/security/selinux/hooks.c
-@@ -5316,11 +5316,21 @@ static int selinux_socket_connect_helper
- 	if (addrlen < offsetofend(struct sockaddr, sa_family))
- 		return -EINVAL;
+--- a/arch/x86/Makefile
++++ b/arch/x86/Makefile
+@@ -21,7 +21,7 @@ RETPOLINE_CFLAGS	:= -mretpoline-external
+ RETPOLINE_VDSO_CFLAGS	:= -mretpoline
+ endif
+ RETPOLINE_CFLAGS	+= $(call cc-option,-mindirect-branch-cs-prefix)
+-RETPOLINE_RUSTFLAGS	+= $(if $(call rustc-min-version,109100),-Zindirect-branch-cs-prefix,-Zllvm_module_flag=indirect_branch_cs_prefix:u32:1:override)
++RETPOLINE_RUSTFLAGS	:= $(if $(call rustc-min-version,109100),-Zindirect-branch-cs-prefix,-Zllvm_module_flag=indirect_branch_cs_prefix:u32:1:override)
  
--	/* connect(AF_UNSPEC) has special handling, as it is a documented
--	 * way to disconnect the socket
--	 */
--	if (address->sa_family == AF_UNSPEC)
-+	switch (address->sa_family) {
-+	case AF_UNSPEC:
-+		/* connect(AF_UNSPEC) has special handling, as it is a documented
-+		 * way to disconnect the socket
-+		 */
- 		return 0;
-+	case AF_INET:
-+		if (addrlen < sizeof(struct sockaddr_in))
-+			return -EINVAL;
-+		break;
-+	case AF_INET6:
-+		if (addrlen < SIN6_LEN_RFC2133)
-+			return -EINVAL;
-+		break;
-+	}
- 
- 	/*
- 	 * If a TCP or SCTP socket, check name_connect permission
-@@ -5343,14 +5353,10 @@ static int selinux_socket_connect_helper
- 		switch (address->sa_family) {
- 		case AF_INET:
- 			addr4 = (struct sockaddr_in *)address;
--			if (addrlen < sizeof(struct sockaddr_in))
--				return -EINVAL;
- 			snum = ntohs(addr4->sin_port);
- 			break;
- 		case AF_INET6:
- 			addr6 = (struct sockaddr_in6 *)address;
--			if (addrlen < SIN6_LEN_RFC2133)
--				return -EINVAL;
- 			snum = ntohs(addr6->sin6_port);
- 			break;
- 		default:
+ ifdef CONFIG_MITIGATION_RETHUNK
+ RETHUNK_CFLAGS		:= -mfunction-return=thunk-extern
 
 
