@@ -1,59 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797438505;
-	b=ol+kE0fNOpOzh2SHXgt4fY2oLfo++LSDG+34hxBN5B8ouc4zT9FelcHtiMtXrZUZ/sdI
-	 2gzHOqLopSI940QX9LRD2uDIp2HLyHdBYhgMjoIj6DWVkeUEPctBXmEBxqI+yl6AIfknf
-	 5Bpm9JqnW2FU9H/s4v7e2QFmWa41jxS8GXvzDQWIDzqG0gqeFoXrBYdTXgBeVND1Sirly
-	 s3S6MD2DSqoddT9+p7lXP0yoGKMo8Bs7ZTM3Btqw7j/Qj0ovIxvCKCsufi/zFNF5X9zM/
-	 7yxSl08LDSBoobqSEQ9M+2BnP5Hiu4kRbN2vGuqEkVzi9HCC9936NdiuVcLdhIB8A+A==
+	b=LhWL8GkEGGMQCiF4m6Kn75QOIC33vIZVnf4AveeWXAmqUglHFlMisUZvFVT3jpdXHChL
+	 irMkur79A3ZbeDu+DUQS6FsQn+NVATg/jpiwCeRI3cPp8kxlBCd08qebsX8jFZpA5U8Y+
+	 ufaoJZIAlPIfpT9MAQI4ZWoEsnbTu+M4OPwQD8Pcliuk4EdabDoubx4dbxelFfrPc2c4P
+	 +hRn0W1CWC9SGVUGaSn4BMUOxETFx3kIL3GDr+9x/pi/1n+kbbtWLaXqes0YIZjU5gin5
+	 O3w7jFQLrP1ZRRuoBCaX8SHNUOz3b1n/0rppg6u2pFiPADuSl2H3ZVQTw/U3Gy7xELg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797438505;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jpYDyT3KoatMhO7+JKHA4gsAzGJlbk4FFtZXS6dOGqo=;
-	b=Hnh6Bk2wWCMB0E8HJhST10Y/UqNLlOwoBlueUy/rS6j1U0iwmgNBZssGfeZc2wgt2y8C
-	 BKrsS8nzA+xv2+P/Z3EjeNJD1kHL4+M+wBeUmNRDWo6gQZD3Cvbm72kT4JMv+VEapnQ9I
-	 axXrtUtD8ByjZW8fxb8kW7FBSpTDVtt16MzvIeWKuDRAUf+sXQh+qbwmnBcVgL5IV3gYk
-	 z6d1oXksB0JeJZQ1XWkP+AnoPwqkdaB4cV+PkHtL+ZvTbpZkWsj30L5jlEG1EVGW3FV9L
-	 aSwVS32zPTq33hzVLeJ/hXslNoD5rZ0tLY3meGtamFJPFFrbNsdn+fhh06yVZ3IowRQ==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+L85WfzDheSuGn38/Ob31FMjPmG9HWNZJ6h5Wh3XM4s=;
+	b=t9BpoYAEbt05lgsfhbK8mEX/DGUzylZXBnvATLLBNn82nbKOenqS3o8wEBsumS0hUF0i
+	 85K69bGypyPCv6IhNj3v06FSHyHQTUVDZ6OpA3Vf5oKFngrNw/lbenQBWxt1KwT028QOC
+	 krcMoUmkK3PKrjYzEg+KtbFrKs+pIAJAv8WEml9Top6E5sT6W6bmIgR1msmnvG1FlRjtR
+	 PMPLVQoRQGW+ww4J78ltgxvK/nv4NaOhNnE2mAI9k0NOrCmVI0ubNtETUdRZko8t2C505
+	 6eKDmwnG2KlfsydmQnxhM720nE+NWYom4s16hOHZ+9Ugf3dBp3s0w9JJRq3QaphUX3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cNZt7SU7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHVrsqcW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A63F6606A31D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7777606A322;
 	Wed, 16 Dec 2026 16:28:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cNZt7SU7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF6AE1F00936;
-	Wed, 16 Dec 2026 16:28:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438505;
-	bh=jpYDyT3KoatMhO7+JKHA4gsAzGJlbk4FFtZXS6dOGqo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cNZt7SU7e/YoL1No5jNgMwFilYqcbaHvKDRw07oZ3xp8u7lpg49xS/meqTx4e9+Z6
-	 y4dNMfKUyTj/iWAUpFioQN7RhrLRGQK+KBw9O+b037lv1fc0l/zj+r3e2aCO+PfIQT
-	 SoPmrIBiiu0Y5hh/+OZHMQP5hhT0j2ZxVLR10VzY=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Daejun Park <daejun7.park@samsung.com>,
-	Jan Kara <jack@suse.cz>,
-	Zhang Yi <yi.zhang@huawei.com>,
-	Theodore Tso <tytso@mit.edu>
-Subject: [PATCH 6.18 350/986] jbd2: dont start a fast commit while the journal is marked empty
-Date: Wed, 16 Dec 2026 15:43:29 +0100
-Message-ID: <20261216145337.665103212@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-References: <20261216145329.350441726@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YHVrsqcW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44F91F01562;
+	Wed, 16 Dec 2026 16:28:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797438505;
+	bh=+L85WfzDheSuGn38/Ob31FMjPmG9HWNZJ6h5Wh3XM4s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YHVrsqcWXyTVH6CTRR1U01tQ8Q80HFziSeaj5SQEuh2OssnSeRUsSfNdjB8Qa5dLN
+	 RxjXbNDwbU27Yop6fvyo2uRAJB4IpCVAM8iAMcNMiMowLZJ4qt/uE4JK9K2cORX/+j
+	 zn30fm1fgwV0HkgeLOkpshlIdXzpIEAPPNMgvRb6ro4vSplcgM4+wQcju6AlxIIFAq
+	 hwWKP7Pb9yvUpn439wdjfkE3RyznPMKTdSa5Qs6aAY9oPDt6Kzr5+U0frQwVXfgYBm
+	 qcCGZaFRGhMZ+84udIsJEXi85eH5RvU27El+tOZ5qxrf1SZeyuHfVWSv0gHuSn2AfG
+	 tYT46De9BoRfQ==
+Date: Wed, 16 Dec 2026 16:28:17 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh Dickins <hughd@google.com>, 
+	=?utf-8?B?SsOpcsO0bWU=?= Glisse <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
+	Alex Sierra <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-mm@kvack.org, 
+	linux-doc@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 0/4] mm: yet further AI fixes
+Message-ID: <ayK77pNp1yj5vukG@gremlin>
+References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
+ <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
+ <ayJwZ_lXFziZ-a6L@gremlin>
+ <91598e01-5d09-4a5b-b279-2146d49c4a50@kernel.org>
+ <ayKqwb6grRyYb9O2@gremlin>
+ <0faaeae9-8d48-4953-9807-5c38a51f909f@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,86 +70,28 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0faaeae9-8d48-4953-9807-5c38a51f909f@kernel.org>
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+On Wed, Dec 16, 2026 at 05:22:25PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/16/26 16:14, Lorenzo Stoakes (ARM) wrote:
+> > On Wed, Dec 16, 2026 at 12:53:39PM +0100, David Hildenbrand (Arm) wrote:
+> >> On 12/16/26 12:22, Lorenzo Stoakes (ARM) wrote:
+> >>> Ack, though fixes sent this week would ideally go in the PR for 7.5, OTOH if we
+> >>> want some more time in -next, can send as hotfixes in 7.5-rc1!
+> >>
+> >> No need to rush, this all has time for 7.5-rc1.
+> >
+> > Ack, no problem!
+>
+> Essentially: not trying to make Linus angry by sneaking stuff with unstable
+> commit ids in before the PR on Sunday :)
 
-------------------
+The only Linus I care about has fur! :P
 
-From: Daejun Park <daejun7.park@samsung.com>
+In fact, I seem to remember you asking human-Linus to pay his respects to
+furry-Linus yourself?
 
-commit 543341eba8f4f2c6de0aa7b74b3c50dd2c5825b4 upstream.
-
-jbd2_journal_flush() checkpoints everything, and
-jbd2_mark_journal_empty() then writes the journal superblock with
-s_start == 0 and the fast commit feature cleared. It sets JBD2_FLUSHED
-so that the next commit writes the log tail and the feature back, but
-only jbd2_journal_commit_transaction() looks at that flag. A fast commit
-started before the next full commit writes its blocks while the
-superblock on disk still says the log is empty: jbd2_journal_recover()
-returns at once and the fast commit is never replayed.
-
-On ext4 with -O fast_commit this happens after ext4_freeze(), and after
-a remount to read-only, which flushes the journal in
-ext4_mark_recovery_complete(), once the file system is read-write again.
-EXT4_IOC_CHECKPOINT and online resize flush it as well. An fsync that a
-fast commit handles after one of them is lost if the system crashes
-before the next full commit, which can be up to the commit interval
-later:
-
-  mount -o commit=60 (-O fast_commit file system)
-  echo first > a; sync
-  fsfreeze -f; fsfreeze -u      # or: remount ro, then rw
-  write b; fsync b              # one fast commit, s_start still 0
-  crash (kill the VM), mount
-  b is missing
-
-Refuse to start a fast commit while JBD2_FLUSHED is set, as is already
-done before the first full commit. ext4 then falls back to a full
-commit, which writes the log tail, and the fast commits after it are
-recovered again. fc_info counts the refused fast commit as ineligible,
-as it does for the existing check.
-
-Fixes: ff780b91efe9 ("jbd2: add fast commit machinery")
-Cc: stable@vger.kernel.org
-Signed-off-by: Daejun Park <daejun7.park@samsung.com>
-Reviewed-by: Jan Kara <jack@suse.cz>
-Reviewed-by: Zhang Yi <yi.zhang@huawei.com>
-Link: https://patch.msgid.link/20261007-jbd2-fc-after-flush-v1-1-548bd91cd959@samsung.com
-Signed-off-by: Theodore Ts'o <tytso@mit.edu>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- fs/jbd2/journal.c |   13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
---- a/fs/jbd2/journal.c
-+++ b/fs/jbd2/journal.c
-@@ -697,7 +697,8 @@ int jbd2_log_wait_commit(journal_t *jour
-  * it to complete. Returns 0 if a new fast commit was started. Returns -EALREADY
-  * if a fast commit is not needed, either because there's an already a commit
-  * going on or this tid has already been committed. Returns -EINVAL if no jbd2
-- * commit has yet been performed.
-+ * commit has yet been performed, or none since the journal was last marked
-+ * empty.
-  */
- int jbd2_fc_begin_commit(journal_t *journal, tid_t tid)
- {
-@@ -716,6 +717,16 @@ int jbd2_fc_begin_commit(journal_t *jour
- 		return -EALREADY;
- 	}
- 
-+	/*
-+	 * The log was emptied and the superblock on disk says so, which makes
-+	 * recovery skip the fast commit area as well. Only a full commit
-+	 * records the log tail again.
-+	 */
-+	if (journal->j_flags & JBD2_FLUSHED) {
-+		write_unlock(&journal->j_state_lock);
-+		return -EINVAL;
-+	}
-+
- 	if (journal->j_flags & JBD2_FULL_COMMIT_ONGOING ||
- 	    (journal->j_flags & JBD2_FAST_COMMIT_ONGOING)) {
- 		DEFINE_WAIT(wait);
-
-
+--
+Cheers, Lorenzo
