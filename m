@@ -1,61 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797433049;
-	b=JFs3y2YDEeuq0iqQ2BIJEPNj7De4PoBPWCsfBuFxx5IJJLv/ugomBlZHMBu8TNHSynEq
-	 pX4WhhrfJw+Vdq95uemDIg4LD4rNx1ORt/eMs1qc6a/iDp42zBrE6ipnGtk6ZTF8T6uOr
-	 SLTvoyFUgAK/79TR32Uqqb1wZIbLy036fUZY85KR9qSGh6kRIsfMPQIYxS8FBI6yqtmXY
-	 EgOZkMmW25cRNH0womWkRI7EPIA1vPoNFP8Gpi2p8Sscx9xv+piRt+StUrUigHI2npPqM
-	 PhsH2dmM1aX2suEoD78uFEYxqn/7xIPvoYRcVPcvyTwrQZqj9Jid1fuSnG3flc1EjbQ==
+	b=C6YaeYp42C25rar8yNlKrc0cloXa51IgOqxmJNwPaV1QHI5TRO3mFRSpBMXRdye1HFMU
+	 pE9eOJDhSfcxw95x2OcIkYld6IuV+PhF0rNCW+BkouvM5WfbPLl0QoU5mjUP1OZzF8d2J
+	 8A30/l0+v/h+8AgXwlvqkRtrNx+o5YFohhSxV860C2NcrIHS6Gu0q9GMgY5bR4ploJlbq
+	 UGkd50sr4o2Hmp0Eh1sTvsgwgSEx6o2p7JkAcRVJoMnfGBjThNh2A9aEqSaBKAk3zCKB4
+	 Nt60cp3TBpZEqCCI7TZ5XkWOQZoQyRvZtgT6AZeJSKylaBBG/XJOsZy6IV/Z8s8j1GQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797433049;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=u7WyEujg3HOhpKdGtwoWur8LcHW3cFpSdHnSpG0h8Go=;
-	b=w+TOiVnqvSVJzg++xsoBsB7QWz8PCU8xUkFIXlo8dKMln9VQQdm//qFqbv6yQv/4OOl3
-	 x/YwC7IzbFIup9+3eTo7h/G55YPiJKmz9inhJ0w0LQkvjm4I6scQS7E89OsfMQlFxjzXf
-	 rQXbXSr1vi5JA2LD+z/jZd4V5sEJH+kTH/EVK2mYRSaqq/0rVIt9PJtYJZqeJGbYe69Gq
-	 FW94BkxbWeeCDMH4PU3KKW1OhuxcBfdSFJw4i6fwieo70jAU5kfyCwxpWRMB0WI+hRfP7
-	 pg948fz8aiFKgS957zb1E42GEpchH+3oG01eOzGBP8eWWoz6xiZmkgXuL4F15AwaD4g==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=EWjG5jCXsfVWXtbCJlhoMCnIRWp9W5tHbNAW6lM/K5o=;
+	b=Ww00dMon5MlVN416tQhlotl7OPVK37IwWsEnDuJ9Kn0TwEX993EDcasrKuAVme+SG8kb
+	 0Pfx3phE0qw1N938gCToGyhSFzfSOKRschTQ9/s3JgCUUwz9QKD8Kr7obU2Q5KkhBtD7m
+	 bunXCR4rlilFKirXYtgeOAev7bZraD3XzqkZPGqiHC+ThW+rvaXQbVMsilpISmDG74LeK
+	 GzOnwiUgy5BpAAIM3k843sblMS8VpXJVA5Xc/SSAuhFb1lJzIlgi7l9l8x1X8VmeSGzlE
+	 Y9Lve9KxO5taixMrrp25OJG7b40H7n+f+ETK6PhAxSroilw9fV9W76GAAUxlhoJWSLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xc6oRa+g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C89Jy3Af;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3873E606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EA37606A32D;
 	Wed, 16 Dec 2026 14:57:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xc6oRa+g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90B101F00936;
-	Wed, 16 Dec 2026 14:57:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433049;
-	bh=u7WyEujg3HOhpKdGtwoWur8LcHW3cFpSdHnSpG0h8Go=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C89Jy3Af
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FD0B1F01562;
+	Wed, 16 Dec 2026 14:57:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797433049;
+	bh=EWjG5jCXsfVWXtbCJlhoMCnIRWp9W5tHbNAW6lM/K5o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=xc6oRa+gZrVIeK+jZmIc4pWxYjffTgdLf6l/6WqOWettPwPRpt+OzJ1K7Jnc6kOTk
-	 3HRaY0x5CIqk1/sSRLuBTxog0JTgArZ8eqYxON+oDDAb5lJMZ2RwpZEy15rwNNt3IV
-	 G3J8NVYzHLPVeRz2z32h+AZbajkK7POBhouYxYv4=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Kyle Zeng <kylebot@openai.com>,
-	Michal Luczaj <mhal@rbox.co>,
-	Bobby Eshleman <bobbyeshleman@meta.com>,
-	Stefano Garzarella <sgarzare@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0065/1124] vsock: only undo SS_CONNECTING when connect() fails
-Date: Wed, 16 Dec 2026 15:36:46 +0100
-Message-ID: <20261216145344.285234917@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=C89Jy3Af/AYI08c5TgZLDcDuTXruDT/tk+xx0aXOCUgnQHap7/eSspPjaLAdtmT4L
+	 teQRHXw36v1ngpSE/auHSA3dhEmnwvVlfK1SZ2rdRl51eo2XTAOj5blvq7SK7f3ws9
+	 XQhytgzsvN3SuUF5RMlMY1mR9hRgn0cy2rl6Cv+BYIbSyIgmP73b7yEIjjONVkKaup
+	 ePsaQT83AI2J1FHFaq0YMEDPHkhG5yuW4Nn9ezlPnAJYh8xJRx7N0CxKFVR2QlNAa5
+	 VSWw93c18cmFPh5oNZvGMEO8Qg6kgd/IUgofwGWpGrd22AgqMCpt9lavLdtL/u7pg9
+	 7NkKGiQqEb0/w==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jorge Lopez <jorge.lopez2@hp.com>,
+	Muhammad Bilal <meatuni001@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	platform-driver-x86@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Rong Zhang <i@rong.moe>
+Subject: [PATCH v3 03/10] platform/x86: hp-bioscfg: Propagate negative instance ID on attribute store
+Date: Wed, 16 Dec 2026 14:55:45 +0000
+Message-ID: <20261216145656.2305738-4-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <20261216145656.2305738-1-lee@kernel.org>
+References: <20261216145656.2305738-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -67,98 +68,157 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+Both ATTRIBUTE_PROPERTY_STORE() and store_password_instance() call
+get_*_instance_id(kobj) and skip validation when the returned index is
+negative while leaving ret == 0.  Subsequent code then indexes
+bioscfg_drv.<type>_data[i] or bioscfg_drv.password_data[id] with a
+negative error code, causing an out-of-bounds memory access.
 
-------------------
+Refactor both helpers to use __free(kfree) and explicit error-path
+exits so negative instance IDs are propagated immediately instead of
+falling through with ret == 0 (preserving hp_clear_all_credentials()
+on all post-allocation exits in ATTRIBUTE_PROPERTY_STORE()).
 
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-
-[ Upstream commit a2966c7be52ff8f9833cb28ca82af908bef3cb92 ]
-
-vsock_connect() sleeps with the socket unlocked. Meanwhile the transport
-can complete the handshake, setting sock->state to SS_CONNECTED, and then
-reset the connection, e.g. in vhost_vsock_reset_orphans(),
-virtio_vsock_reset_sock() or vmci_transport_handle_detach(). When
-connect() gets the lock back, it finds sk_err set and moves the socket
-back to SS_UNCONNECTED. Userspace can then connect() the socket again,
-and a connect() to a CID on another transport makes
-vsock_assign_transport() release the transport the socket was connected
-on.
-
-Only move the socket back to SS_UNCONNECTED if it is still
-SS_CONNECTING. A socket that got connected stays SS_CONNECTED, and
-another connect() fails with -EISCONN.
-
-Likewise, only move sk_state to TCP_CLOSE if it is still TCP_SYN_SENT.
-Otherwise a second thread blocked in connect() on the same socket can
-time out after the first one failed and called listen(), and overwrite
-TCP_LISTEN.
-
-Fixes: d021c344051a ("VSOCK: Introduce VM Sockets")
-Reported-by: Kyle Zeng <kylebot@openai.com>
-Link: https://lore.kernel.org/netdev/20260909-vsock-connect-reset-closing-v1-1-50298b9ccfbf@rbox.co/
-Suggested-by: Michal Luczaj <mhal@rbox.co>
-Reviewed-by: Michal Luczaj <mhal@rbox.co>
-Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
-Link: https://patch.msgid.link/20261130-vsock-connect-close-v3-1-7a9abc4e3474@meta.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 5f94f181ca25 ("platform/x86: hp-bioscfg: bioscfg-h")
+Fixes: 8646a3b5ee3a ("platform/x86: hp-bioscfg: passwdobj-attributes")
+Closes: https://sashiko.dev/#/bug/linux-a0630072-c3ab-4ff3-990c-00e48d8d73e2
+Cc: stable@vger.kernel.org
+Reviewed-by: Rong Zhang <i@rong.moe>
+Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- net/vmw_vsock/af_vsock.c | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-index 9f9b02d1e0508..a343b069a60f4 100644
---- a/net/vmw_vsock/af_vsock.c
-+++ b/net/vmw_vsock/af_vsock.c
-@@ -1703,6 +1703,21 @@ static void vsock_connect_timeout(struct work_struct *work)
- 	sock_put(sk);
- }
+v2 => v3:
+ - Fold Reviewed-by tags from Rong Zhang and Muhammad Bilal (reaffirmed/given on v2)
+ - Keep Mario Limonciello's v1 Reviewed-by dropped following the v2 rework
+ - Rebase onto latest linux-next
+
+v1 => v2:
+ - Refactor both ATTRIBUTE_PROPERTY_STORE() and store_password_instance()
+   to use __free(kfree) and explicit error exits, as suggested by Ilpo
+   Jarvinen
+
+ drivers/platform/x86/hp/hp-bioscfg/bioscfg.h  | 41 +++++++++++--------
+ .../x86/hp/hp-bioscfg/passwdobj-attributes.c  | 32 +++++++--------
+ 2 files changed, 40 insertions(+), 33 deletions(-)
+
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
+index 94619c034187..8a3e21c7d483 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
++++ b/drivers/platform/x86/hp/hp-bioscfg/bioscfg.h
+@@ -8,6 +8,7 @@
+ #ifndef _HP_BIOSCFG_H_
+ #define _HP_BIOSCFG_H_
  
-+/* Undo only the state this connect() attempt set. While we slept, the
-+ * transport may have connected and then reset the socket (it is still in
-+ * vsock_connected_table, so it must not go back to SS_UNCONNECTED), or
-+ * another thread may have turned it into a listener.
-+ */
-+static void vsock_connect_close(struct socket *sock)
-+{
-+	struct sock *sk = sock->sk;
-+
-+	if (sk->sk_state == TCP_SYN_SENT)
-+		sk->sk_state = TCP_CLOSE;
-+	if (sock->state == SS_CONNECTING)
-+		sock->state = SS_UNCONNECTED;
-+}
-+
- static int vsock_connect(struct socket *sock, struct sockaddr_unsized *addr,
- 			 int addr_len, int flags)
- {
-@@ -1861,8 +1876,7 @@ static int vsock_connect(struct socket *sock, struct sockaddr_unsized *addr,
- 			 * sk_state == TCP_SYN_SENT, which hereby we break.
- 			 * In such case VIRTIO_VSOCK_OP_RST will follow.
- 			 */
--			sk->sk_state = TCP_CLOSE;
--			sock->state = SS_UNCONNECTED;
-+			vsock_connect_close(sock);
- 
- 			/* Try to cancel VIRTIO_VSOCK_OP_REQUEST skb sent out by
- 			 * transport->connect().
-@@ -1876,10 +1890,8 @@ static int vsock_connect(struct socket *sock, struct sockaddr_unsized *addr,
++#include <linux/cleanup.h>
+ #include <linux/wmi.h>
+ #include <linux/types.h>
+ #include <linux/string.h>
+@@ -322,30 +323,36 @@ enum hp_wmi_data_elements {
+ 					struct kobj_attribute *attr,	\
+ 					const char *buf, size_t count)	\
+ 	{								\
+-		char *attr_value = NULL;				\
+-		int i;							\
+-		int ret = -EIO;						\
++		char *attr_value __free(kfree) = kstrdup(buf, GFP_KERNEL); \
++		int i, ret;						\
+ 									\
+-		attr_value = kstrdup(buf, GFP_KERNEL);			\
+ 		if (!attr_value)					\
+ 			return -ENOMEM;					\
+ 									\
+ 		ret = hp_enforce_single_line_input(attr_value, count);	\
+-		if (!ret) {						\
+-			i = get_##type##_instance_id(kobj);		\
+-			if (i >= 0)					\
+-				ret = validate_##type##_input(i, attr_value); \
+-		}							\
+-		if (!ret)						\
+-			ret = hp_set_attribute(kobj->name, attr_value);	\
+-		if (!ret) {						\
+-			update_##type##_value(i, attr_value);		\
+-			if (bioscfg_drv.type##_data[i].common.requires_physical_presence)	\
+-				hp_set_reboot_and_signal_event();	\
++		if (ret)						\
++			goto out_clear;					\
++									\
++		i = get_##type##_instance_id(kobj);			\
++		if (i < 0) {						\
++			ret = i;					\
++			goto out_clear;					\
+ 		}							\
++									\
++		ret = validate_##type##_input(i, attr_value);		\
++		if (ret)						\
++			goto out_clear;					\
++									\
++		ret = hp_set_attribute(kobj->name, attr_value);		\
++		if (ret)						\
++			goto out_clear;					\
++									\
++		update_##type##_value(i, attr_value);			\
++		if (bioscfg_drv.type##_data[i].common.requires_physical_presence) \
++			hp_set_reboot_and_signal_event();		\
++									\
++out_clear:								\
+ 		hp_clear_all_credentials();				\
+-		kfree(attr_value);					\
+-									\
+ 		return ret ? ret : count;				\
  	}
  
- 	err = sock_error(sk);
--	if (err) {
--		sk->sk_state = TCP_CLOSE;
--		sock->state = SS_UNCONNECTED;
--	}
-+	if (err)
-+		vsock_connect_close(sock);
+diff --git a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
+index e7921d9295e0..42fc1a8246cd 100644
+--- a/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
++++ b/drivers/platform/x86/hp/hp-bioscfg/passwdobj-attributes.c
+@@ -90,30 +90,30 @@ static struct kobj_attribute password_is_password_set = __ATTR_RO(is_enabled);
+ static int store_password_instance(struct kobject *kobj, const char *buf,
+ 				   size_t count, bool is_current)
+ {
+-	char *buf_cp;
+-	int id, ret = 0;
++	char *buf_cp __free(kfree) = kstrdup(buf, GFP_KERNEL);
++	int id, ret;
  
- out_wait:
- 	finish_wait(sk_sleep(sk), &wait);
+-	buf_cp = kstrdup(buf, GFP_KERNEL);
+ 	if (!buf_cp)
+ 		return -ENOMEM;
+ 
+ 	ret = hp_enforce_single_line_input(buf_cp, count);
+-	if (!ret) {
+-		id = get_password_instance_id(kobj);
++	if (ret)
++		return ret;
+ 
+-		if (id >= 0)
+-			ret = validate_password_input(id, buf_cp, is_current);
+-	}
++	id = get_password_instance_id(kobj);
++	if (id < 0)
++		return id;
+ 
+-	if (!ret) {
+-		if (is_current)
+-			strscpy(bioscfg_drv.password_data[id].current_password, buf_cp);
+-		else
+-			strscpy(bioscfg_drv.password_data[id].new_password, buf_cp);
+-	}
++	ret = validate_password_input(id, buf_cp, is_current);
++	if (ret)
++		return ret;
+ 
+-	kfree(buf_cp);
+-	return ret < 0 ? ret : count;
++	if (is_current)
++		strscpy(bioscfg_drv.password_data[id].current_password, buf_cp);
++	else
++		strscpy(bioscfg_drv.password_data[id].new_password, buf_cp);
++
++	return count;
+ }
+ 
+ static ssize_t current_password_store(struct kobject *kobj,
 -- 
-2.53.0
-
-
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
