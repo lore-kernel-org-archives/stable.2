@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797424238;
-	b=CzD3yDrJN5OCCVQntsR/75SkTjlmHS9DXI+1WVUa2WXRFs1b053T8ox0lifyyczizuVo
-	 TXcZ+48rabRhQcxidd+LjgpHcshWrDOFZl84TCOBe6/qn8iNeU3Np4+ywXJP3tYMERwje
-	 9uugieKYxDwE3exgaAGCWzJTzH1zT7zw/fjIchBmorLr9Ht7obMN7pzl1vMJ3uKUz7xrc
-	 EkS3j1jFQVCkc3jBwebCa5jEw/G7MC4u7FLDbvqPilbOCtRyukkxfq1mmLmczWwTwrnr2
-	 okjxp+28eITCyHaosGCelGF5mwZdf+YY+//fAahAoY0Qz2cE/jeolPLoNsWuQ3Fx6pA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424238;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=YuAh2zZbE1wtsLmWayjrmYPF6EkZbJMvhLJX61MhddY=;
-	b=22uTnJu0cFh2v63cGqTckRu8pPQ/F5I/3LUQ8QMSyeNwYKMsvjGpooBnO4czmySG8B8A
-	 qPhEnOIatvpcODWf6OVzTLtWSNnn/+zhiCoccmHPB0XJDr2pjLRxHzekVzn03P7SH5woH
-	 qtUujxarwb6uu+N1LN8DXCQRNxl5OWm4ro/vgmiJSr/Mq3nz5dRD/udStEDg+uPBcoD/z
-	 R6mtrzWWrYqj0Bw/z4sMsBduCtgn3u7cydRky3MXYCjLwhNaMIwuIonR6gWXYhMwWHV5m
-	 dq8Brd0dbN/LiwHfgIHPWrr+YzFfpoaEAlWUPv0Q9T5NxqqYWe1hlSsL/tCikgvyDwg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NW80rsRY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797424247;
+	b=lJEZpZS6G4v1mtqtgBequ1ZHOE+smZe2sfn/kiPv/1mDrOAni3hv2HE6jSZH1ZqsmNX9
+	 dV/jCH4Fw/bwqLfLa/t3VFx+j0/sNlhjjw+Hex56GRzjEnAfXjtAF2xBNBsXqyg3XCOnC
+	 zhgvDklzPWM9D9IM378sWbrs79cZZJJDxw3XRN9NfhqkRTt/F7zWzqbFZpI4YNBl/N531
+	 B/yoySzuNuYxACZoD88rDoIw1qffNZt7RbSSv6JVInGPkXyAxTpLCjyxynY344SO3dE7/
+	 dSwk9tlFYQHL/Rdr8SrP87RARQVnKN8IHLZyX9hynGcYLx1Y5muHILk8TU9aBfOdQBg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424247;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=LgtmfmAoupYY8VDKhbneRRWJIjqCKWUsUHYX/oS86k4=;
+	b=ggRzEhJucoMhIFm4iY88U9zRkkh8ugTk1qS02NDhl6USga1wsiQZgB55KpTuImOYez6y
+	 qjrXhy+Mj1yhj7qHwYv7g4TJPClcPBoSMY1cf4nMRCAXD5nMbXkgh0Wx6V1kP8M72o74h
+	 JNV+IQw60IfXoy/n8dvNSWGNk04mkfNeiNS56BnDImudNv49IdY/FRXNG3L8iLcvcJRIf
+	 xPwdLtDvBMugQRSGNqx++/C1tXgts/QesXuXL50A1xOdSS5585LQipwKMeUJWVTi5Qx+e
+	 MCETuBwZvtljDw5IBn6oSOr6aXM5xNvTObh/HlFUcGiANZ4CxYoIH9Xy8n+ELNzngcA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khJzXJ9W;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF72606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:30:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DF72606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76799606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:30:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NW80rsRY
-Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-68081eb31cfso1896148d50.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 04:30:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797424237; cv=none;
-        d=google.com; s=arc-20260327;
-        b=e3dYMr+WoB0iS3w+g39DPOWiiHOKhvWGxJ5G3oN45T6tGzwHb+r2EN1Ad8kmokgVdI
-         YKxOc9rp6R4xVBvo3IDDZjXqOw6Bafs2YcqfHRegDG4pZWfR6p4K4Zf0QCyBYN98GxYn
-         fz6Qvg3TEU46C4ntOKK/JY1HQFhFugWw9scJDDifkpuhdmO23+a/QjbpLXUfqGwTZ3tf
-         MiL34Lhzl06oaCEBFjF9xZfmS8L44hj2NKES6SnJ6jt9s/xNrit89bGALfIrlC9pnI1f
-         ktdgLHOU3dvVahuumVZ4v3JdE8IBjhHzrumtQzOsMcjnSZIwmxsQwenVu+roa11eki4p
-         qW8g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=YuAh2zZbE1wtsLmWayjrmYPF6EkZbJMvhLJX61MhddY=;
-        fh=gODOVQ56tuYjEzc3xNp6xC9Cf+9vrjxZrRYfbOcEUzo=;
-        b=rT4v/dWO/L7msdE18y0xrL92WfD7M2eHBOKDW/u8e0mcBzeB10er1k4RY3p7oKZV/1
-         mLpESu6BhskdF1aNMA8tejWDxYuyIPrRmX2SPlzDBIoRWpU/+NV9O4oWvJca6oreYVX5
-         wTi/pkRLgDHfzCwUUsXh4y+3GVjCSFb3LtfXB18ZOX0kaWo3iGGLdADQL72ImNNpMk3U
-         hznV2xgWbkneYzDftFDU4YQBEFCdwjAuAd6dZYYUSxGHKCDq69OcxDUziS01ja4fsB0c
-         bP//oCYjJpg3A/ketSw06+5tmUH7KS95ZfcmhKxqjYO0BFXSgmaXZC+vN8YY+2s7kiV9
-         e/8g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797424237; x=1798029037; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YuAh2zZbE1wtsLmWayjrmYPF6EkZbJMvhLJX61MhddY=;
-        b=NW80rsRYToC8aMebevGi+EcI/4gWeGMdy2M3GjlaTY4hezXOUkbq1QVTclvJ+RSwcK
-         Ec5RWtGcnAweI+lsS+Rsl1If54xjpreOHDVeOSB93XlbbsQmN1Oz3dqu07rMdJmS1yH5
-         zx6WhcSTOdZhqauz+PHt81j8pI28kWMM7giOIXyEjALMGc+upTh0oYAq6lM91pneca8P
-         7smN8Nr6KY1pP3K8pp9PZaDAHetrkj09+/1t8125iL33yUNazmHXQu30bpjoqEHjKikR
-         SfphszUbNN5kmP3aQW9Fj0CF0CZQYz7y1tGexXl+eY0S7KA0slx7eb9I/TBuUAidACKP
-         2VYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797424237; x=1798029037;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=YuAh2zZbE1wtsLmWayjrmYPF6EkZbJMvhLJX61MhddY=;
-        b=1/av6xgtOUdvCNXVmJokCV0/a7zhSWt8O5SZjZGrP0AUxgwAM0qZ7CRu31CKCWr2KK
-         M6vw3s2jGyKpNezbkRxohTmwUrs36eJvuMVPcEh0C2m+ywGbG9c/dZj7faslXYEkpJ5b
-         mg71YPNBBDoArcU7w0UaMqFCleHo9StwEtqbICnA8WqnjJ07K0sDWmFNfk+PhYNYtmae
-         6EP1ht/pmxvhanXBGK8pmv6nyRUqjaoX6lvaIaJJMMmEH/Ovm2AC7vi/Cea3aV41M7sA
-         Bfl/EhD3y3vyfq7EytRSq+j+pQLeeeuOfyoGcfZ4nRGSqQCAaLEuUMNBNsyE8tOhAVVA
-         YxBw==
-X-Gm-Message-State: AB4q+uEh6YJ07oWpx3if6XjrdmyFN6nvkk43Ec7XRI6YoSyx6oHMPA0F
-	x3xR/XdIyGmUe4uPDLcKoxJ874sdgTO4jVhLHETHnaTdEMN2n0YXgjCYuOigr2VTcu4BmwQok0N
-	EvC/hGRXBHSn/qJgrZ1LY6DMs4KU+19kYTV4z
-X-Gm-Gg: AZFdTZebBs+XxmbW9HPERG6yIZaeKarDRQzGdI7M90NE2VZwKzpm6CUdG/dGhhulUmD
-	7kRz28yXYDCUdeogO9GsRt2xW+PDRRCfwGmeCZMtMfdjSu1HvmIle2qKetBXhNYpYFoZNdkCdDS
-	756PYSE07okdDcvGz2iSp0QFXuG7UwiPH9eT5QT0wCfiXWVzGojGBYgMWO3KmnjdZ3uDnIPr1Q4
-	6mpDmFfoERIMBH0QuEFJAqk2nUV+MeZl/dY9nFpkiCqhMHbSWZgFrFP8OAt45q7YjZkr1Dr6Drv
-	rR4WSy7Sa6BVTsJ4vaFfK7Jrr7Qxe7h0AyvOUaMg9f1gF0a0q+JbwIAr5Dnm3+ugsDl+BAx9xGa
-	aB+j9QKe+TPI2USl7i8mMhVsB4kDJVc/F2I/Jf3A/JtYMNulwyZuirfZI5z8Mvugx8jVvyJoLF0
-	GY3WB++xsYmXbL
-X-Received: by 2002:a05:690e:128c:b0:67e:dd17:2d3e with SMTP id
- 956f58d0204a3-680a5a5bbc9mr680833d50.46.1797424236783; Wed, 16 Dec 2026
- 04:30:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=khJzXJ9W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9ECFC1F00936;
+	Wed, 16 Dec 2026 12:30:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797424247;
+	bh=LgtmfmAoupYY8VDKhbneRRWJIjqCKWUsUHYX/oS86k4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=khJzXJ9WVjprnAB2JhQisCCWlu1yLxXNQ1lPtZRZyvD8xk54GzMod18Qm5CbhgEW9
+	 kQEYeuh+jC5LfAU26wWSw8aZ6vF0YP4ZXyH/selateuCLsOw8mamXx516yBsPj/kyg
+	 noFoCcqcibBQY9Gx5FjFjAzPJcgXG1dz18IjaawVwbwULAhC/cmXQqydbcSvbbfUXr
+	 BzUoXQxvWRjUImTMZlqjGULOF5xDOwyiRJg9d+pkX653ypZdCdOVuVcsWKTk2bzATP
+	 4yCmglJXiSphSmVMqc9dXDrkYvsQZJen+l7IJ3Tv5bDCa9qfDKfc0y4glB/xrq/OOi
+	 6w59muk00WD8g==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
+	Sashiko <sashiko-bot@kernel.org>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] uprobes: Skip remove_breakpoint() if UPROBE_COPY_INSN is not set
+Date: Wed, 16 Dec 2026 07:30:45 -0500
+Message-ID: <20261216123032.2886334-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121545-maturely-concur-15e0@gregkh>
+References: <2026121545-maturely-concur-15e0@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,54 +61,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Gabriel Almada <gabriel.lmd@gmail.com>
-Date: Wed, 16 Dec 2026 09:30:25 -0300
-X-Gm-Features: Aa3M54rKaCeHBkYVCILqOx1_WkcgBOCYtlGG8F75gWK5Ns6aUYN8KF73ZHkK0lM
-Message-ID: <CAOusNrNLQxxgqWK96_ckiu0VYmAogPWtVo9cYQZqvLT6an=zkQ@mail.gmail.com>
-Subject: Backport request for 7.3.y: irqchip/qcom-pdc: Add purwa compatible
- for PDC secondary mode
-To: stable@vger.kernel.org
-Cc: maulik.shah@oss.qualcomm.com, tglx@kernel.org, 
-	konrad.dybcio@oss.qualcomm.com, linux-arm-msm@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi,
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
 
-I would like to ask whether this commit could be considered for 7.3.y:
+[ Upstream commit 26ad5e531d98f084752eca22494ebcd320b9ba04 ]
 
-086eac130a94 ("irqchip/qcom-pdc: Add purwa compatible for PDC secondary mode")
+install_breakpoint() only inserts a breakpoint via set_swbp() after
+prepare_uprobe() populates uprobe->arch and sets UPROBE_COPY_INSN in
+uprobe->flags.
 
-It is the driver half of Maulik Shah's series "purwa: Drop the Hamoa
-PDC workaround from purwa". The devicetree half of that series went
-into 7.3.6 because it carries a Fixes tag:
+If prepare_uprobe() fails (for example in copy_insn() or
+arch_uprobe_analyze_insn()) or was never called (for example when no
+matching VMA was present at registration time or consumers were filtered
+out), UPROBE_COPY_INSN stays unset and uprobe->arch.insn remains
+zero-initialized or unvalidated. During uprobe_register() error cleanup,
+unregistration, or uprobe_apply(..., false), register_for_each_vma()
+still calls remove_breakpoint() for any mm with MMF_HAS_UPROBES set
+(such as when other uprobes are active in the same process).
 
-13ca1c0b7d8a ("arm64: dts: qcom: purwa: Drop the Hamoa workaround for PDC")
+Because remove_breakpoint() calls set_orig_insn() without checking
+UPROBE_COPY_INSN, if a third-party software breakpoint (such as GDB) is
+present in an anonymous COW page at that address, verify_opcode() allows
+the write and overwrites the process text with zeroes from
+uprobe->arch.insn (and decrements ref_ctr if configured).
 
-With only that half applied, purwa.dtsi declares "qcom,x1p42100-pdc",
-but qcom-pdc.c in 7.3.y only switches the PDC to pass through mode
-when the compatible is "qcom,x1e80100-pdc". On X1P42100 the PDC stays
-in the secondary mode that the Windows firmware sets, and level
-interrupts routed through it never clear.
+Check UPROBE_COPY_INSN with test_bit_acquire() in remove_breakpoint()
+and return 0 early if it is not set, so stores to uprobe->arch from
+prepare_uprobe() are visible before set_orig_insn() reads them. Keep
+mm_flags_set(MMF_RECALC_UPROBES, mm) before the early return because a
+filtered-out uprobe in uprobes_tree can keep MMF_HAS_UPROBES set across
+an earlier mmf_recalc_uprobes(), and still needs to trigger
+recalculation when unregistered. Keep the check in remove_breakpoint()
+under mmap_write_lock(mm) so it serializes against concurrent
+uprobe_mmap() and covers uprobe_apply(..., false).
 
-I see this on a Lenovo IdeaPad Slim 3 15Q8X10 (83N3, X1-26-100) with
-7.3.8. The three hid-over-i2c interrupts (TLMM 19, 51 and 67 for
-touchpad, touchscreen and keyboard) fire about 480 times per second
-each. The touchpad is erratic, the log fills with "i2c_hid_get_input:
-incomplete report" and suspend is aborted by those interrupts. Before
-7.3.6 purwa.dtsi used the X1E80100 compatible, so the driver did run
-that code.
+Closes: https://sashiko.dev/#/bug/linux-fd7eba34-a37f-4278-b0b4-f3d7e399dfbe
+Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Acked-by: Oleg Nesterov <oleg@redhat.com>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/179636412203.1272823.12091423498924657399.stgit@mhiramat.c.googlers.com
+[ sashal: Adjusted context for remove_breakpoint() taking mm instead of vma. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ kernel/events/uprobes.c | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-With 086eac130a94 applied on top of 7.3.8 the three counters stay at 1
-after boot and do not increase. I checked that over 11 boots and have
-used that kernel daily since 10 December. The commit applies cleanly
-to 7.3.8 and 7.3.9.
+diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
+index b5102a8b886ac..669cd5ef65cfb 100644
+--- a/kernel/events/uprobes.c
++++ b/kernel/events/uprobes.c
+@@ -876,7 +876,7 @@ static int prepare_uprobe(struct uprobe *uprobe, struct file *file,
+ 
+ 	/*
+ 	 * Pairs with test_bit_acquire(UPROBE_COPY_INSN, ...) in
+-	 * prepare_uprobe() and handle_swbp().
++	 * prepare_uprobe(), remove_breakpoint(), and handle_swbp().
+ 	 */
+ 	smp_mb__before_atomic();
+ 	set_bit(UPROBE_COPY_INSN, &uprobe->flags);
+@@ -942,6 +942,16 @@ static int
+ remove_breakpoint(struct uprobe *uprobe, struct mm_struct *mm, unsigned long vaddr)
+ {
+ 	set_bit(MMF_RECALC_UPROBES, &mm->flags);
++
++	/*
++	 * No breakpoint was ever installed if prepare_uprobe() never succeeded.
++	 * Pairs with smp_mb__before_atomic() + set_bit(UPROBE_COPY_INSN, ...)
++	 * in prepare_uprobe() so stores to &uprobe->arch are visible before
++	 * set_orig_insn() reads them.
++	 */
++	if (!test_bit_acquire(UPROBE_COPY_INSN, &uprobe->flags))
++		return 0;
++
+ 	return set_orig_insn(&uprobe->arch, mm, vaddr);
+ }
+ 
+-- 
+2.53.0
 
-One more thing I noticed but did not test. The same devicetree commit
-was also taken for 6.18.65, and the PDC driver in 6.18.y does not have
-the pass through code at all, so I cannot tell what the right fix is
-there.
-
-I can test a queued patch or provide more data if that helps. If this
-is not the right place for the request, please let me know.
-
-Thanks for your time, Gabriel Almada
