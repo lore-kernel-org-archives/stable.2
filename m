@@ -1,81 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429919;
-	b=QFBM/TzHFjRlRyryT/9cE7H4f1X4l+avA8zlEaDXtzgj/hQixgZpG7e3+YOm+wGMkgd7
-	 7pwQQj9VwGxSFSqCmzRWDnAmRbbf+6e56FUXRXHC97rxZVLQIRAnoNDKJl/+o66IQDCRM
-	 Yubk33tOaK4Tij1MRvYtmexrrc5p8j4J8VgjNR/AUR8aF4HiYqKprQfT1TjwbS3vJtyVx
-	 +gWJLw509ZHphaKdj3JjSWe56Najl0WSF0VWozD9D2Ny4dyGlHT3+nK63LPcAzDpFqzmc
-	 lc1R/CtqSNg0I/Cm0hk6QhBZOZd/mmwuXzLW/RoABHQIbXlCVFIItstJMaTv6mQ7MWA==
+	t=1797430434;
+	b=MNopTlHVkW8oNlxfdn+Dl+Dv5fh+KcaJV1AQHws+yX/tb2md1ria9EufOPy5CxTl5w/Z
+	 vZHRd41ArKfyLQUrFTfdh1XsZe/ulzgbknpe7IX+CHaSDnksjydSdivDFwr3laZMMesXe
+	 WhFiU8ziYSKvMlQhCJ1YifDPqfrNpnk8uOZ/4FIowo+FGZRLVfVGJlnbAWRlOSAeIcV4S
+	 wdpxBTnxO9gqMNi5baPVV+ZjTdDociiig+XLSXJkZ8T0ZGadOMrWwKNhDOQeyAqtxfBIF
+	 4cU4wDVy4xb/T9EqDzvPiUfL4gkPbiueT2m97q10QwIpo2Gyjc/n1R4KDJnz98AYIFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429919;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 In-Reply-To:Organization:References:Date:Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fLtgZxLZHdhcW3Vf/aaGfKsFVsTSlEp91efR1I+fSek=;
-	b=AN3CUGS/UuOJZBd27ZAlr+xSsBrtUjHrr/c053iuPKGKUHNnZ6QC71y6ZNzi6RKfo/RU
-	 k4Cr/A59Zgb4r5nilOPewVU+Ng3hAlXnFfv393fsn6xkBJAqAHdvZhbjqRxwkRR46qc8L
-	 1Ns1iNxSt2LMUEwRYC1AndaojZQQuMJk4V+401HTGp++q9HQIo3D3uxQT+O8L3U0LEKX4
-	 DdaA9tb+p8Xz47jnixrjMPVcsP2yrB0h+rr724cgn1pIag39Ni4VE1lUHgLBpqGxorOWL
-	 8jL93O9q2cX3fdTZ58GxTvKvsDB0mb+ppczA0+gaUKrhU/t4FpCxq6NLHwxDoJjAxmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430434;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=xTLIFFHSVkrA5mPDU1n2DaaYeUM16m/R3Zri/r7Y2ug=;
+	b=g8JvZxEdr5o9K5Urv5cFq4v/Lpif3WplVhjBV0pU/uhuSRwtbvVi/xWEUKCkVn3Jqurw
+	 1tnLsc+xV/lSf7+m813FkrcFuEokT0ZycSUYi2kGLDjvYldA40gX5+lojPb28VNIUbqHF
+	 mfhp+ZsHWv6EMES3tgrhi0A1WDuPw1riDbgsO1vlMLOBlbibjtsdL//8PFsjXRh64pLoM
+	 bJFHBheAdSrwGNMjjXPZsvrJKLAfKedY95p8gpUxZ2OemvxBjcDCfP3ysabUULVodlj5K
+	 zWvqMK8hTdZU9Bxj9T6BAugvcQgXzs+7e/0rR5B2jqLv1Xo9uiQXG53C+QzxSbSrDMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=McOkYm2+;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CP3LfhkX;
+	arc=none smtp.remote-ip=91.218.175.17
+Received: from mta0.migadu.com (out-17.mta0.migadu.com [91.218.175.17])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5983606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 14:05:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5983606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33716606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 14:13:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33716606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=McOkYm2+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797429918; x=1828965918;
-  h=from:to:cc:subject:in-reply-to:references:date:
-   message-id:mime-version:content-transfer-encoding;
-  bh=fLtgZxLZHdhcW3Vf/aaGfKsFVsTSlEp91efR1I+fSek=;
-  b=McOkYm2+NMe3N3g5CYSix/y6NWsFhlB5S4zuzbYM2ulpoQ/rD1IsEHM1
-   X5EMFnLrqu+oHgVuaQttFFQC7dbqgN4xYwnPvIhzf8FQ9M5X260i8MK6F
-   Vt0s/y0xOOd0fRtPK1+YjCk6z9HQJp3Enz4vWkd/2F7nsmmXOWAqxuP3o
-   2OuuN+JTcBaK1j3CLQgFXPBS7/gGBU4/JhaCnAqC9jCcmRU5flpGjZK97
-   lseM1hpiMf8BaiXj8nW6Al1ft7oXx4GyPnFpTm4DvAXnspyCxp1v6zaHH
-   0E3raeo1lN0s4/ZqA8vS4MjzcIAYSa2rj2ryo7GEZzWH4JnveLTA8iV3p
-   A==;
-X-CSE-ConnectionGUID: dr9XN7kgQvOIxEZVkjqGNQ==
-X-CSE-MsgGUID: 0XYA8WnTRQ2QH/wPDh8WJQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6647959"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6647959"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:05:17 -0800
-X-CSE-ConnectionGUID: fmq9FGhxThuEX+EK3yq1MA==
-X-CSE-MsgGUID: HxP5ZdxtRhy9kjlyjlRfzA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17573898"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.20])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:05:16 -0800
-From: Jani Nikula <jani.nikula@linux.intel.com>
-To: Ville Syrjala <ville.syrjala@linux.intel.com>,
- intel-gfx@lists.freedesktop.org
-Cc: stable@vger.kernel.org, Mateusz =?utf-8?Q?Jo=C5=84czyk?=
- <mat.jonczyk@o2.pl>, "Barry K.
- Nathan" <barryn@pobox.com>, Holger Raschke <hraschke@freenet.de>
-Subject: Re: [PATCH v2] drm/i915/cdclk: Don't WARN for a missing DPLL0
- override bit on SKL/derivatives
-In-Reply-To: <20261207192937.23703-1-ville.syrjala@linux.intel.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park,
- 6 krs Bertel Jungin Aukio 5, 02600 Espoo, Finland
-References: <20261204231720.922-1-ville.syrjala@linux.intel.com>
- <20261207192937.23703-1-ville.syrjala@linux.intel.com>
-Date: Wed, 16 Dec 2026 16:05:13 +0200
-Message-ID: <d5a051ce65e11e1f993e2870719bdefeae212591@intel.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CP3LfhkX
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=gbQ2H5onWgVhwzJbqQQT331F/78M9o8rJNhETXAOWR4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797430431; v=1; x=1798035231;
+ b=CP3LfhkXptIITezj6spk3jYUxk+vQ1E/cPHOna+sPk1deqQPrlgrSKAr6UrgyLJGrD7Us248
+ p9ssI0DqfMsxzkAYpd1RxlTXa1WFdvTLADRUU7YmFtOV105WJ//g7q3uHDcsjGGZ8QgtT+1KFqy
+ Ck4xejulLgcvRNtDlybAG0fs=
+X-Envelope-To: stable@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 9f3856a82d0b0b2a;
+	Wed, 16 Dec 2026 14:13:51 +0000
+X-Mizu-Trace-ID: 9f3856a82d0b0b2a
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: dsterba@suse.com,
+	linux-btrfs@vger.kernel.org
+Cc: mason@kernel.org,
+	wqu@suse.com,
+	johannes.thumshirn@wdc.com,
+	boris@bur.io,
+	josef@toxicpanda.com,
+	tj@kernel.org,
+	loemra.dev@gmail.com,
+	Usama Arif <usama.arif@linux.dev>,
+	stable@vger.kernel.org
+Subject: [PATCH] btrfs: keep the blkcg association of mirrored write clones
+Date: Wed, 16 Dec 2026 06:13:43 -0800
+Message-ID: <20261216141343.1552280-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,82 +71,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, 07 Dec 2026, Ville Syrjala <ville.syrjala@linux.intel.com> wrote:
-> From: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
->
-> Apparently most (all?) SKL/derivative systems come back from
-> S3 with DPLL0 enabled and locked but without the override bit
-> being set.
->
-> Suppress the WARN for the missing override bit but proceed to
-> sanitize DPLL0 to make sure it's in a state we want. During
-> boot the GOP does set the override bit correctly, so the
-> sanitization doesn't kick in there.
->
-> So far this behavior has been observed on HP 17-by0001nw,
-> Dell Latitude 7480/7490, Lenovo ThinkPad T14 Gen 1, and
-> NUC7i5BNH.
->
-> v2: Only suppress the WARN, not the sanitization
->
-> Cc: stable@vger.kernel.org
-> Reported-by: Mateusz Jo=C5=84czyk <mat.jonczyk@o2.pl>
-> Reported-by: Barry K. Nathan <barryn@pobox.com>
-> Reported-by: Holger Raschke <hraschke@freenet.de>
-> Closes: https://gitlab.freedesktop.org/drm/i915/kernel/-/work_items/17997
-> Fixes: a6e9767ca2e3 ("drm/i915/cdclk: Ignore SWF18 in SKL CDCLK sanitizat=
-ion")
-> Signed-off-by: Ville Syrj=C3=A4l=C3=A4 <ville.syrjala@linux.intel.com>
+btrfs_submit_mirrored_bio() writes the last mirror with the original bio
+and every other mirror with a clone from bio_alloc_clone(NULL, ...).
+__bio_clone() copies the blkcg association only to a clone that has a
+bdev, so bio_set_dev() later associates these clones with the blkcg of
+the submitting task instead of the one wbc_init_bio() gave the original.
 
-Acked-by: Jani Nikula <jani.nikula@intel.com>
+The copies of one write are thus charged to different cgroups whenever
+the data is written back from outside the cgroup that owns it.  When the
+flusher writes back a cgroup's data on DUP, RAID1* or RAID10, only the
+last copy is charged to that cgroup and the others go to the root
+cgroup.  On DUP the cgroup pays for half of its writes, and io.max,
+io.latency and iocost on a device holding one of the other copies of a
+RAID1* or RAID10 chunk do not see them at all.  Data submitted by the
+async compression workers is not affected, as they attach themselves to
+the owner's blkcg.
 
-> ---
-> I decided that since this only happens during S3 resume that it's
-> probably better to keep the sanitization and just skip the WARN.
->
-> It also looks like this might be how it works on all SKL/derivative
-> systems. In addition to the already reported machines I dug up a
-> few KBLs locally and also saw the problem there. Sadly someone has
-> removed all suspend tests from the CI BAT runs so we're not
-> catching any of this in CI :(
->
->  drivers/gpu/drm/i915/display/intel_cdclk.c | 16 ++++++++++++----
->  1 file changed, 12 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/gpu/drm/i915/display/intel_cdclk.c b/drivers/gpu/drm=
-/i915/display/intel_cdclk.c
-> index 5d50f0e3b0df..9e969ac9c7fc 100644
-> --- a/drivers/gpu/drm/i915/display/intel_cdclk.c
-> +++ b/drivers/gpu/drm/i915/display/intel_cdclk.c
-> @@ -1020,12 +1020,20 @@ static void skl_dpll0_update(struct intel_display=
- *display,
->  	val =3D intel_de_read(display, DPLL_CTRL1);
->=20=20
->  	if (drm_WARN_ON(display->drm,
-> -			(val & (DPLL_CTRL1_HDMI_MODE(SKL_DPLL0) |
-> -				DPLL_CTRL1_SSC(SKL_DPLL0) |
-> -				DPLL_CTRL1_OVERRIDE(SKL_DPLL0))) !=3D
-> -			DPLL_CTRL1_OVERRIDE(SKL_DPLL0)))
-> +			val & (DPLL_CTRL1_HDMI_MODE(SKL_DPLL0) |
-> +			       DPLL_CTRL1_SSC(SKL_DPLL0))))
->  		return;
->=20=20
-> +	/*
-> +	 * On most (all?) systems DPLL0 gets enabled without
-> +	 * DPLL_CTRL1_OVERRIDE being set during S3 resume.
-> +	 * Don't WARN about a DPLL_CTRL1_OVERRIDE mismatch.
-> +	 */
-> +	if ((val & DPLL_CTRL1_OVERRIDE(SKL_DPLL0)) =3D=3D 0) {
-> +		drm_dbg_kms(display->drm, "DPLL0 override bit not set\n");
-> +		return;
-> +	}
-> +
->  	switch (val & DPLL_CTRL1_LINK_RATE_MASK(SKL_DPLL0)) {
->  	case DPLL_CTRL1_LINK_RATE(DPLL_CTRL1_LINK_RATE_810, SKL_DPLL0):
->  	case DPLL_CTRL1_LINK_RATE(DPLL_CTRL1_LINK_RATE_1350, SKL_DPLL0):
+Tree blocks are split the other way round: they belong to the root
+cgroup, but when a task writes them from fsync or a transaction commit,
+the copies other than the last are charged to that task.
 
---=20
-Jani Nikula, Intel
+Pass the bdev of the target device, as was done before the clone lost
+it, so that every copy inherits the association of the original bio.
+stripes[].dev is never NULL, and btrfs_submit_dev_bio() still fails the
+clone when the device is missing.  All copies of a tree block now go to
+the root cgroup, as with single-copy metadata: 2000 4 KiB fsyncs from
+one cgroup on -m dup were charged 151 MiB before and 16 MiB after.
+
+In a VM with mkfs.btrfs -d dup and io.max wbps=32MiB/s on the writer's
+cgroup, syncing 64 MiB of its dirty data from the root cgroup (128 MiB
+on the device) took 2.0 s before and 4.0 s after.
+
+Fixes: c3a62baf21ad ("btrfs: use chained bios when cloning")
+CC: stable@vger.kernel.org
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
+---
+ fs/btrfs/bio.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/fs/btrfs/bio.c b/fs/btrfs/bio.c
+index afff5811c8fc58..9928d203772f68 100644
+--- a/fs/btrfs/bio.c
++++ b/fs/btrfs/bio.c
+@@ -507,6 +507,7 @@ static void btrfs_submit_mirrored_bio(struct btrfs_io_context *bioc, int dev_nr)
+ {
+ 	struct bio *orig_bio = bioc->orig_bio, *bio;
+ 	struct btrfs_bio *orig_bbio = btrfs_bio(orig_bio);
++	struct btrfs_device *dev = bioc->stripes[dev_nr].dev;
+ 
+ 	ASSERT(bio_op(orig_bio) != REQ_OP_READ);
+ 
+@@ -515,11 +516,13 @@ static void btrfs_submit_mirrored_bio(struct btrfs_io_context *bioc, int dev_nr)
+ 		bio = orig_bio;
+ 		bio->bi_end_io = btrfs_orig_write_end_io;
+ 	} else {
+-		/* We need to use endio_work to run end_io in task context. */
+-		bio = bio_alloc_clone(NULL, orig_bio, GFP_NOFS, &btrfs_bioset);
++		/* Only a clone with a bdev inherits the blkcg of orig_bio. */
++		bio = bio_alloc_clone(dev->bdev, orig_bio, GFP_NOFS,
++				      &btrfs_bioset);
+ 		bio_inc_remaining(orig_bio);
+ 		btrfs_bio_init(btrfs_bio(bio), orig_bbio->inode,
+ 			       orig_bbio->file_offset, NULL, NULL);
++		/* We need to use endio_work to run end_io in task context. */
+ 		bio->bi_end_io = btrfs_clone_write_end_io;
+ 	}
+ 
+@@ -527,7 +530,7 @@ static void btrfs_submit_mirrored_bio(struct btrfs_io_context *bioc, int dev_nr)
+ 	bio->bi_iter.bi_sector = bioc->stripes[dev_nr].physical >> SECTOR_SHIFT;
+ 	bioc->stripes[dev_nr].bioc = bioc;
+ 	bioc->size = bio->bi_iter.bi_size;
+-	btrfs_submit_dev_bio(bioc->stripes[dev_nr].dev, bio);
++	btrfs_submit_dev_bio(dev, bio);
+ }
+ 
+ static void btrfs_submit_bio(struct bio *bio, struct btrfs_io_context *bioc,
+-- 
+2.53.1-Meta
+
