@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381950;
-	b=KwvHUkCZv8iE1F76VrN19FZYWvuc2k7Y9GIRpzGEUgf2S/Jrr2ad1VN0zUZ5idlWYjyk
-	 mHB/6xmsEmk1HSmTf+w3YCKSSCBT22OrfZJIc7LypYUrYcpXIacPHeaIrQ3QXmtVq8NQu
-	 N4R6xNq5W4izd4LmgLWfp+o2jpLZ2qhzjGDghg4aiXlGdzDk31tEKo6/iiNW3bTJqs92u
-	 8+XNT8jwZwzVlM000pCO/s11hRHu/0SgXMdP1lrio5klCxqilrqy4swvosSi1wqBnrtVR
-	 9SRELhDzlTlONFJxtf0KHIhXQ9BlGxu5aJRyg6bendD0BWF1BZBKtfEXmOsKkI33H2A==
+	t=1797381951;
+	b=vBipS/JbQSyMHG+UqrgMSJbUEwQVPwtUbieShJh/rdPQWeX2jVIP7Ryva4hJ3vNtzY3U
+	 wCII80v/i+t6FLF49piE3JECNYTtxBCF1DMEmoffAjjES8ttzfzhzwd/CRKEeJ3X2+KwC
+	 jO76R2tiuBgvr3g/lAle1iCgDoXgli+hL8UYhGDfvB6zuQVxXaqQcIbuhmc1vXGjgc/Bu
+	 GtxmQK9dDvUqkc6j4R6HgYnlnQcesyTd30Aup7IGiYNEwZQPgetkXSW73XDPiQMMt6A5f
+	 JkSjkUP3TokGnMlhM3RYdv7zo9Z7d8e+2tiC+9KoHrXrD+cZd8+/KekNadgSsQxpXqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381950;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381951;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UFxB1UJKZathRiJAY8Inr/oQVBRaaQWTi4lT6XLMr0g=;
-	b=3dDaTsqioZF7Z174W+Ss+g7X02Dm3Ahs4QrWEHAlLnuBJoY+haAl7w6AOndvblt1Ddiw
-	 ESTj+zQqIjRMjai6y8oewLxnyPQgDSGLO2QUukIS6BP20gP42EerzHKpaSb+lDngs/Thy
-	 zWpw913ZnfIntBvnPR9yEhJJAJo3+Lu63tlZsVE5dvZC5qnOzZjR2X10FW0BnVj1gVQJh
-	 1lzBdNYl2cK234iDMaj4KYgVJ/r7jv1DtfnT/U7dKXiS9PU5EyZOyd6OztGBRn90xt+Mk
-	 GRvJoLfFUWB6QeL4Sl2OUe9ymGPFqcMgkO/sm7ahRTgpvb4bxmvNHU6rwkeZ4uCBxgA==
+	bh=ePyTR33b4akychN373EURiWL9w+chPSsYoojMA+mcqU=;
+	b=hHmKyG3LDsU+dnQAxfs0Zg5c4iO9M1pUoRIahmUAZ7n53TuayD2xciRuTYGsLXEqMKOh
+	 JsmG62Z3zov2Vp79d/uTlDtCwdQshUFj/fb322lgDORyPbHVXpdbDCe4E5GcrH1NvY2rR
+	 b1yksrNPq6qBTVL2h80hNOiYoV7TQ0aZrPSFzIaT245d85Si0tysQwsNoIEma0XS9cIZf
+	 PCaTafL1X2vqxXt93LsXB6uZ6+kwDjTQ1V8Dr0GcvFUYbSH6aCwoDFQ5QrPRf6oPiSl0+
+	 tnyvFIcAngzwO74PmpibYnZxRzv2x9kiKTW1LhPOfYm6DpwEvq3sEydb3PohOlWA3eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYfFaCJw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F+A0Ng/Q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB2A4606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:45:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3EC606A326
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:45:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eYfFaCJw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03F2D1F01562;
-	Wed, 16 Dec 2026 00:45:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F+A0Ng/Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 904B61F01565;
+	Wed, 16 Dec 2026 00:45:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797381950;
-	bh=UFxB1UJKZathRiJAY8Inr/oQVBRaaQWTi4lT6XLMr0g=;
+	s=k20260515; t=1797381951;
+	bh=ePyTR33b4akychN373EURiWL9w+chPSsYoojMA+mcqU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eYfFaCJwde4JJYvj1Y1hTM20SgPdz3AzvizYXfpHsQuVpb95ihQEHbq8E0Tvgw3WL
-	 XJbUAlddwrNOHGPl2+oN5uzEhwXjXhN5J+ZojdCTQgGZW3Q0u6OT3HGgZz2a5WjQu5
-	 DbivjIAtMI8Iz8NxViXbI/B0CQQqM/MbvoBwF1OVq8raLMsqEd1I116j/1tvrxujub
-	 lEobnEaZV6lTYu7B/3Ishp2Dq5rq4tMKLojxwxdBil7dP1R94bNZyA5IZFADNe38iL
-	 x8ekC8kZfgVdQQ86AuLHUzhhOvsxLO8n41b6mdKw+NdiHJUTbKfDesamQB8ceR2h9X
-	 PtwCe4nxx2MMQ==
+	b=F+A0Ng/QUfR/EmMPtkmJlCiyRG7Sfc2scufp8uO87/+rvQhylhYxKCW8T0nMa4bwF
+	 v9EZJpvWI2eKaDZgZsPJgQB9cUNpM7AYcFu1XExOi9WKq9VfRIe6pDRBAI3rkdgvcz
+	 FHBNRDNcHcLgEvFxO3iiuMLmybdg3u8m9M98twBZrkQBHoAGT48scP86qPYAfmnkm2
+	 0ImtI5vBVVfRFby8YoRqwehM04r/ZcmXdI8NcKeDun7dJTEMbWDMngV8R3ZCFIAuc4
+	 HSG3JMc14XgGSSBYyvSUgFBvGABR0V3ocnZZFVnTnDrycWVXTwhMuRob4w7u2gFQcK
+	 +Ad2EXBsmwMew==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Chengyu Liu <lui2012qwq@gmail.com>,
-	Neill Kapron <nkapron@google.com>,
+Cc: Mathias Nyman <mathias.nyman@linux.intel.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/2] usb: gadget: r8a66597: free the IRQ before deleting the timer
+Subject: [PATCH 6.1.y 1/2] xhci: Reconfigure endpoint 0 max packet size only during endpoint reset
 Date: Tue, 15 Dec 2026 19:45:48 -0500
-Message-ID: <20261216004452.1182411-2-sashal@kernel.org>
+Message-ID: <20261216004440.1182557-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216004452.1182411-1-sashal@kernel.org>
-References: <2026121555-purifier-atonable-9ef9@gregkh>
- <20261216004452.1182411-1-sashal@kernel.org>
+In-Reply-To: <2026121507-brush-styling-394e@gregkh>
+References: <2026121507-brush-styling-394e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,72 +61,194 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chengyu Liu <lui2012qwq@gmail.com>
+From: Mathias Nyman <mathias.nyman@linux.intel.com>
 
-[ Upstream commit e1af5eba00a4fd13a8e638eefaa00e00e3d7fa1c ]
+[ Upstream commit e34900f46cd69b2859b9894275415134a0988d9d ]
 
-r8a66597_remove() deletes r8a66597->timer while the interrupt is
-still live: the IRQ is devm-managed and only freed at detach, and
-r8a66597_irq() re-arms the timer when sampling VBUS (VBINT).  An
-interrupt landing after timer_delete_sync() re-arms the timer, and
-r8a66597_timer() then runs on freed memory.
+The max packet size for full speed control endpoint 0 may vary. It is
+defined in the device descriptor, which is read using the same endpoint.
+Usb core sets a temporary max packet size value until the real value is
+read.
 
-Store the requested IRQ number at probe time and free it before
-deleting the timer; freeing also waits for any running handler, so
-nothing can re-arm the timer past the delete.
+xhci driver needs to reconfigure the endpoint context seen by the
+controller if the max packet size changes.
+It makes more sense to do this reconfiguration in xhci_endpoint_reset()
+instead of urb enqueue as usb core will call endpoint reset during
+enumeration if the max packet values differ.
+Max packet size adjustment for endpoint 0 can only happen once per
+device enumeration.
 
-Found by static analysis.
+Previously the max packet size was checked during every urb enqueue.
+This is an additional check for every enqueued urb, and also turned out
+to have locking issues as urbs may be queued in any context while xhci
+max packet size reconfiguration requires memory allocation, locking, and
+sleeping.
 
-Fixes: c41442474a26 ("usb: gadget: R8A66597 peripheral controller support.")
-Cc: stable@vger.kernel.org
-Reviewed-by: Neill Kapron <nkapron@google.com>
-Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
-Link: https://patch.msgid.link/20261113063409.47485-4-lui2012qwq@gmail.com
+Tested with a full speed device using both old and new scheme enumeration
+and an intentionally incorrect preliminary max packet size value.
+
+Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
+Link: https://lore.kernel.org/r/20231201150647.1307406-19-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Stable-dep-of: e214556a001a ("usb: xhci: Fix ep0 maxpacket update on enabled slots")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/gadget/udc/r8a66597-udc.c | 8 ++++++++
- drivers/usb/gadget/udc/r8a66597-udc.h | 1 +
- 2 files changed, 9 insertions(+)
+ drivers/usb/host/xhci.c | 85 ++++++++++++++++++++---------------------
+ 1 file changed, 42 insertions(+), 43 deletions(-)
 
-diff --git a/drivers/usb/gadget/udc/r8a66597-udc.c b/drivers/usb/gadget/udc/r8a66597-udc.c
-index c4b45607eb905..7d958f4923c89 100644
---- a/drivers/usb/gadget/udc/r8a66597-udc.c
-+++ b/drivers/usb/gadget/udc/r8a66597-udc.c
-@@ -1822,6 +1822,13 @@ static void r8a66597_remove(struct platform_device *pdev)
- 	struct r8a66597		*r8a66597 = platform_get_drvdata(pdev);
+diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
+index 2d239401f0158..e03212069d2a1 100644
+--- a/drivers/usb/host/xhci.c
++++ b/drivers/usb/host/xhci.c
+@@ -1603,10 +1603,8 @@ static int xhci_configure_endpoint(struct xhci_hcd *xhci,
+  * descriptor.  If the usb_device's max packet size changes after that point,
+  * we need to issue an evaluate context command and wait on it.
+  */
+-static int xhci_check_maxpacket(struct xhci_hcd *xhci, unsigned int slot_id,
+-		unsigned int ep_index, struct urb *urb, gfp_t mem_flags)
++static int xhci_check_ep0_maxpacket(struct xhci_hcd *xhci, struct xhci_virt_device *vdev)
+ {
+-	struct xhci_container_ctx *out_ctx;
+ 	struct xhci_input_control_ctx *ctrl_ctx;
+ 	struct xhci_ep_ctx *ep_ctx;
+ 	struct xhci_command *command;
+@@ -1614,11 +1612,15 @@ static int xhci_check_maxpacket(struct xhci_hcd *xhci, unsigned int slot_id,
+ 	int hw_max_packet_size;
+ 	int ret = 0;
  
- 	usb_del_gadget_udc(&r8a66597->gadget);
+-	out_ctx = xhci->devs[slot_id]->out_ctx;
+-	ep_ctx = xhci_get_ep_ctx(xhci, out_ctx, ep_index);
++	ep_ctx = xhci_get_ep_ctx(xhci, vdev->out_ctx, 0);
+ 	hw_max_packet_size = MAX_PACKET_DECODED(le32_to_cpu(ep_ctx->ep_info2));
+-	max_packet_size = usb_endpoint_maxp(&urb->dev->ep0.desc);
+-	if (hw_max_packet_size != max_packet_size) {
++	max_packet_size = usb_endpoint_maxp(&vdev->udev->ep0.desc);
++
++	if (hw_max_packet_size == max_packet_size)
++		return 0;
++
++	switch (max_packet_size) {
++	case 8: case 16: case 32: case 64: case 9:
+ 		xhci_dbg_trace(xhci,  trace_xhci_dbg_context_change,
+ 				"Max Packet Size for ep 0 changed.");
+ 		xhci_dbg_trace(xhci,  trace_xhci_dbg_context_change,
+@@ -1630,28 +1632,22 @@ static int xhci_check_maxpacket(struct xhci_hcd *xhci, unsigned int slot_id,
+ 		xhci_dbg_trace(xhci,  trace_xhci_dbg_context_change,
+ 				"Issuing evaluate context command.");
+ 
+-		/* Set up the input context flags for the command */
+-		/* FIXME: This won't work if a non-default control endpoint
+-		 * changes max packet sizes.
+-		 */
+-
+-		command = xhci_alloc_command(xhci, true, mem_flags);
++		command = xhci_alloc_command(xhci, true, GFP_KERNEL);
+ 		if (!command)
+ 			return -ENOMEM;
+ 
+-		command->in_ctx = xhci->devs[slot_id]->in_ctx;
++		command->in_ctx = vdev->in_ctx;
+ 		ctrl_ctx = xhci_get_input_control_ctx(command->in_ctx);
+ 		if (!ctrl_ctx) {
+ 			xhci_warn(xhci, "%s: Could not get input context, bad type.\n",
+ 					__func__);
+ 			ret = -ENOMEM;
+-			goto command_cleanup;
++			break;
+ 		}
+ 		/* Set up the modified control endpoint 0 */
+-		xhci_endpoint_copy(xhci, xhci->devs[slot_id]->in_ctx,
+-				xhci->devs[slot_id]->out_ctx, ep_index);
++		xhci_endpoint_copy(xhci, vdev->in_ctx, vdev->out_ctx, 0);
+ 
+-		ep_ctx = xhci_get_ep_ctx(xhci, command->in_ctx, ep_index);
++		ep_ctx = xhci_get_ep_ctx(xhci, command->in_ctx, 0);
+ 		ep_ctx->ep_info &= cpu_to_le32(~EP_STATE_MASK);/* must clear */
+ 		ep_ctx->ep_info2 &= cpu_to_le32(~MAX_PACKET_MASK);
+ 		ep_ctx->ep_info2 |= cpu_to_le32(MAX_PACKET(max_packet_size));
+@@ -1659,17 +1655,20 @@ static int xhci_check_maxpacket(struct xhci_hcd *xhci, unsigned int slot_id,
+ 		ctrl_ctx->add_flags = cpu_to_le32(EP0_FLAG);
+ 		ctrl_ctx->drop_flags = 0;
+ 
+-		ret = xhci_configure_endpoint(xhci, urb->dev, command,
+-				true, false);
+-
+-		/* Clean up the input context for later use by bandwidth
+-		 * functions.
+-		 */
++		ret = xhci_configure_endpoint(xhci, vdev->udev, command,
++					      true, false);
++		/* Clean up the input context for later use by bandwidth functions */
+ 		ctrl_ctx->add_flags = cpu_to_le32(SLOT_FLAG);
+-command_cleanup:
+-		kfree(command->completion);
+-		kfree(command);
++		break;
++	default:
++		dev_dbg(&vdev->udev->dev, "incorrect max packet size %d for ep0\n",
++			max_packet_size);
++		return -EINVAL;
+ 	}
++
++	kfree(command->completion);
++	kfree(command);
++
+ 	return ret;
+ }
+ 
+@@ -1726,21 +1725,6 @@ static int xhci_urb_enqueue(struct usb_hcd *hcd, struct urb *urb, gfp_t mem_flag
+ 
+ 	trace_xhci_urb_enqueue(urb);
+ 
+-	if (usb_endpoint_xfer_control(&urb->ep->desc)) {
+-		/* Check to see if the max packet size for the default control
+-		 * endpoint changed during FS device enumeration
+-		 */
+-		if (urb->dev->speed == USB_SPEED_FULL) {
+-			ret = xhci_check_maxpacket(xhci, slot_id,
+-					ep_index, urb, mem_flags);
+-			if (ret < 0) {
+-				xhci_urb_free_priv(urb_priv);
+-				urb->hcpriv = NULL;
+-				return ret;
+-			}
+-		}
+-	}
+-
+ 	spin_lock_irqsave(&xhci->lock, flags);
+ 
+ 	if (xhci->xhc_state & XHCI_STATE_DYING) {
+@@ -3287,6 +3271,21 @@ static void xhci_endpoint_reset(struct usb_hcd *hcd,
+ 	int err;
+ 
+ 	xhci = hcd_to_xhci(hcd);
++	ep_index = xhci_get_endpoint_index(&host_ep->desc);
 +
 +	/*
-+	 * The interrupt handler re-arms the timer on VBUS changes; the
-+	 * IRQ is devm-managed and freed only at detach, so free it
-+	 * before deleting the timer.
++	 * Usb core assumes a max packet value for ep0 on FS devices until the
++	 * real value is read from the descriptor. Core resets Ep0 if values
++	 * mismatch. Reconfigure the xhci ep0 endpoint context here in that case
 +	 */
-+	devm_free_irq(&pdev->dev, r8a66597->irq, r8a66597);
- 	timer_delete_sync(&r8a66597->timer);
- 	r8a66597_free_request(&r8a66597->ep[0].ep, r8a66597->ep0_req);
++	if (usb_endpoint_xfer_control(&host_ep->desc) && ep_index == 0) {
++		udev = container_of(host_ep, struct usb_device, ep0);
++		if (udev->speed == USB_SPEED_FULL)
++			xhci_check_ep0_maxpacket(xhci, xhci->devs[udev->slot_id]);
++		/* Nothing else should be done here for ep0 during ep reset */
++		return;
++	}
++
+ 	if (!host_ep->hcpriv)
+ 		return;
+ 	udev = (struct usb_device *) host_ep->hcpriv;
+@@ -3299,7 +3298,7 @@ static void xhci_endpoint_reset(struct usb_hcd *hcd,
+ 	 */
+ 	if (!udev->slot_id || !vdev)
+ 		return;
+-	ep_index = xhci_get_endpoint_index(&host_ep->desc);
++
+ 	ep = &vdev->eps[ep_index];
  
-@@ -1908,6 +1915,7 @@ static int r8a66597_probe(struct platform_device *pdev)
- 			       udc_name, r8a66597);
- 	if (ret < 0)
- 		goto clean_up2;
-+	r8a66597->irq = irq;
- 
- 	INIT_LIST_HEAD(&r8a66597->gadget.ep_list);
- 	r8a66597->gadget.ep0 = &r8a66597->ep[0].ep;
-diff --git a/drivers/usb/gadget/udc/r8a66597-udc.h b/drivers/usb/gadget/udc/r8a66597-udc.h
-index 9a115caba6610..08acabe02421d 100644
---- a/drivers/usb/gadget/udc/r8a66597-udc.h
-+++ b/drivers/usb/gadget/udc/r8a66597-udc.h
-@@ -110,6 +110,7 @@ struct r8a66597 {
- 	unsigned char interrupt;
- 	unsigned char isochronous;
- 	unsigned char num_dma;
-+	int irq;
- 
- 	unsigned irq_sense_low:1;
- };
+ 	/* Bail out if toggle is already being cleared by a endpoint reset */
 -- 
 2.53.0
 
