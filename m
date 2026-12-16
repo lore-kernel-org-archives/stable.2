@@ -1,72 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.159.246.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415489;
-	b=IISKXF7K+Ov6xXW/5AusPEZgaepAhuydfSarUFQv0fBKTNFOQhelQfyJRv7g0aGlANGc
-	 +vRTHAHZOk4NK7jXs/4WMJmhXjiTfoH0prD7ywAyWgz0HFnr5Vbweteh3p/sMwEZZF6te
-	 sCRQxGMNNS1jotRhRwzJIvN5vyMLNoaECvQn45PDxYNRaG8XVJ7f6sk05gTV5Kl+a9BQo
-	 QoiT0iG1F5jX0833SCCd59PurzRK97VhM/WL65ylIMSxtde3KcTHzgXDBDEKdpNu2Nf2c
-	 RzZUjAzcgctoEKLxkaKEtDKMSltzSvxewPGh7pom+BaHZGUgQg+LCqGz1ixM+AprETw==
+	t=1797415595;
+	b=VJ2o9z1+85EhIQ3or1tJfRVEvOuSftUg3xwSF4BYDpbTnpsXu6e3DQoQVK2HwI0yccZe
+	 U5S4VzrfGhRp1kPhRwpRnAdy2YcCshdlHbFPE01KaafuqOsJJaLDQSbgpMLf94tmYeWif
+	 O68eTe1k+Nh+8WycOUKBb1MkMVgJN8szO0ue5s6SmLJ5BVBO6dwGub/1epL4m9vahOeaN
+	 lekh03WeE9GDRyzOQuJILW5gnPCJpjoQ30z4YPj/eKLsLr5f+63Uj6cUxnO4UAGiG+1ab
+	 6p1eOs5y35++aOfsoTDPBLTid39947cfHKf8Ov4iaZ0xaaf/Grfml8EHVokX3vd1fbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415489;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZxzzXqOLjQwNUc3thWtrKukyOhT8rKzmNTaeKLO2W5c=;
-	b=zwApqQyh7MIbn0VZ7zeRJOanywq2pkXP22de8QZXcol0eHFi4Xq8tG01kjxF95GgnG4P
-	 q+eO0mbXZViIShuw1vsvIly+F6OhtlG0Xo99AY5VBvQuVvPIoUHMjNDD9jQkjQqMb7zzj
-	 Z4av74juc6gmT1zvCrJMTWUS/12mrT4wdDSxOckT4I8pz9Ac40HFhwvKTDd65gppXmh8h
-	 9MqSEP6rOmsS01cxUfBeIymRNH8Jv1ux0Q2Sn8zucParVBs+mpb529+juYuj2/9V1ruFp
-	 E2G3LnYQOEtXke9MebJCWx44hXiYCrlgPkQ1lwBBIp87NzugwlaNHWKzs84QDlgEj/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415595;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
+	 To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:References:
+	 In-Reply-To:Accept-Language:Content-Language:X-MS-Has-Attach:
+	 X-MS-TNEF-Correlator:x-originating-ip:Content-Transfer-Encoding:
+	 MIME-Version:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 Content-Type;
+	bh=FNYYFpgEL1oK9dHnu8kGl9ITlLl7iUvcjdZ2I4TvBAk=;
+	b=edMEoBgZkkjZ34JdwlQzmxV5od48UaAQOTv2dbv43vIuLfJDvprzxTPbSmv+icDyG+KS
+	 dlu5v+nKe62kqknrl3AgM5RQI1cN4xHeK+yk6EDHOfnAyaVRlduMvYfb1hhMCSdGLAOqY
+	 jnkJjYFjuKLPqdWhBfxxZUbf6Amzi7ksCiAbpc3BwzNmbvD1xQxO4dmqsqSjKx9rKBGr2
+	 CU5v6vScmelTqJjSpNYHER6G57WJoJPfgcxd0cTjiXvW/YPdYhLofKlzABB/QxpChy6ih
+	 ZN6pDAsQm+QFdEvzBTGAOTjg4nzB+MgJBtQ1xT1M/32908FLjSD+5wqJnK61dFGmDuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="jCwBmZ2/";
-	arc=none smtp.remote-ip=115.124.30.110
-Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
+	dmarc=pass header.from=beckhoff.com;
+	spf=pass smtp.mailfrom=beckhoff.com;
+	dkim=pass header.d=beckhoff.com header.i=@beckhoff.com header.a=rsa-sha256 header.s=mail2022r header.b=SwhhTYA3;
+	arc=none smtp.remote-ip=66.159.246.175
+Received: from mx08-0090a401.pphosted.com (mx08-0090a401.pphosted.com [66.159.246.175])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6FD260A260A;
-	Wed, 16 Dec 2026 10:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6FD260A260A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18503606A68C;
+	Wed, 16 Dec 2026 10:06:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18503606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=beckhoff.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=beckhoff.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jCwBmZ2/
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797415486; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=ZxzzXqOLjQwNUc3thWtrKukyOhT8rKzmNTaeKLO2W5c=;
-	b=jCwBmZ2/ujry9oLVQzDA3/TrQpD81Sf9R3Gg3SEJzIbjo0WnvnX4VtMjwmUQ9QYV0MBU5YHwNJw+15hi0+KRUOiYBfbyRuBF8/OO/toL12qKB217lCQjUbUllHkaBSvVJhv0zsndk6neVnTSmYKosMTvLKpSVdAtcT/ZYnDnyrk=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R391e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=18;SR=0;TI=SMTPD_---0XHXz2L6_1797415483;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2L6_1797415483 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 18:04:44 +0800
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-To: stable@vger.kernel.org,
-	linux-raid@vger.kernel.org
-Cc: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	Yu Kuai <yukuai@fnnas.com>,
-	Xiao Ni <xiao@kernel.org>,
-	Li Nan <magiclinan@didiglobal.com>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Alasdair Kergon <agk@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	joseph.qi@linux.alibaba.com,
-	Sasha Levin <sashal@kernel.org>,
-	Greg KH <gregkh@linuxfoundation.org>,
-	yunye.zhao@linux.alibaba.com,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yu Kuai <yukuai3@huawei.com>
-Subject: [PATCH 6.6.y v2 14/19] dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io concurrent with reshape
-Date: Wed, 16 Dec 2026 18:04:29 +0800
-Message-Id: <fe7eb74256abc242797b6a15fc701506af2f2a7c.1797408898.git.yunye.zhao@linux.alibaba.com>
-X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
-References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
+	dkim=pass (2048-bit key, unprotected) header.d=beckhoff.com header.i=@beckhoff.com header.a=rsa-sha256 header.s=mail2022r header.b=SwhhTYA3
+Received: from pps.filterd (m0463075.ppops.net [127.0.0.1])
+	by mx08-0090a401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG74M6A1084228;
+	Wed, 16 Dec 2026 10:06:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=beckhoff.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=mail2022r; bh=
+	FNYYFpgEL1oK9dHnu8kGl9ITlLl7iUvcjdZ2I4TvBAk=; b=SwhhTYA3njBGNxh+
+	dlvXalyWDIMyZIL7sq+bjjfHdyeH7dkhkWbkdv1Qby37/y8787cT+daxBSlh5H7c
+	vp0YvfGmjiRycVz7WPXU+BzWoykfU5k/HWX/hBraMQ0bUq6IFe6YdipzRFY7sq94
+	6UTFs7ZvycYTD9ntZyU4p1/NjlUggnqoLoHExE5Bw9+2U8Xi0IhiLDm91tPEgTzM
+	iyc1RLOXuqBuo3dsC+MuqoM2f5MhCyQKCOwGeW9PihXGb5JQPW3Gq0EZ2AJb6c16
+	aFoPxLLBctGPVAgCyozCVVmhKTlgef264cSr0OE9e1kpVMD0jptSa65A9JloVpPS
+	d98B9Q==
+Received: from ex10.beckhoff.com ([62.159.14.12])
+	by mx08-0090a401.pphosted.com (PPS) with ESMTPS id 4jhhswua5u-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 10:06:16 +0000 (GMT)
+Received: from ex09.beckhoff.com (172.17.6.17) by ex10.beckhoff.com
+ (172.17.2.111) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 16 Dec
+ 2026 11:06:15 +0100
+Received: from ex09.beckhoff.com ([fe80::6f50:ad73:308d:1a24]) by
+ ex09.beckhoff.com ([fe80::6f50:ad73:308d:1a24%9]) with mapi id
+ 15.02.2562.058; Wed, 16 Dec 2026 11:06:15 +0100
+From: =?utf-8?B?WWFubmljayBWb8OfZW4=?= <Y.Vossen@beckhoff.com>
+To: Mario Limonciello <superm1@kernel.org>, Jean Delvare <jdelvare@suse.com>,
+        Andi Shyti <andi.shyti@kernel.org>
+CC: "linux-i2c@vger.kernel.org" <linux-i2c@vger.kernel.org>,
+        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+        "Shyam Sundar
+ S K" <Shyam-sundar.S-k@amd.com>,
+        "stable@vger.kernel.org"
+	<stable@vger.kernel.org>
+Subject: RE: [PATCH] i2c: piix4: Reset AMD FCH SMBus controller when HOST_BUSY
+ is stuck
+Thread-Topic: [PATCH] i2c: piix4: Reset AMD FCH SMBus controller when
+ HOST_BUSY is stuck
+Thread-Index: AQHdgNQ4pQFqR90s8kS60kRJRxfWRLdGtqWAgAFdQrCAAH8tAIAViDBA
+Date: Wed, 16 Dec 2026 10:06:15 +0000
+Message-ID: <d59f4a525a964e3ebb278e03aaac0384@beckhoff.com>
+References: <20261130-piix4-fch-reset-v1-1-b19497ed5514@beckhoff.com>
+ <7a7e8d26-6f3d-4b79-ade0-f68ab447fb17@kernel.org>
+ <8db7978c30414489894930948e438a36@beckhoff.com>
+ <bbf6a96c-eab8-4902-883c-08ce9eeda47c@kernel.org>
+In-Reply-To: <bbf6a96c-eab8-4902-883c-08ce9eeda47c@kernel.org>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+Content-Transfer-Encoding: base64
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,348 +96,98 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: bvMheTK8E1MYMCDa5tgUElbNn2lKqssd
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfXz9pU0nCOd7O1
+ +2gcFQZdCp8iNrNJDEEtFNQV1E7TA+v8fyZwtvCUjwR01z4Q438IZDnqA6ZE2C1OIznGAGLDRdH
+ 9XT5Yol7o6l8oWFtohNryK0KqELnZYrRf54kK0isKtgrlbXKqciXtdYnxmucCwdRQMbPVem0S7j
+ 8mh9lmhnvQAB1Es5tTrDY4B4jyexbNaWyF3qblkA6b7Pox1muIWUnJ7NJL2Xxy8PiKPhSuQZEKC
+ qAJ4Awwyu1NQw/JBxgD0XS80M03nTAdZbJmctV2e8m+eFDG3povQg17QwyaiPuMi18xMLN4VIsg
+ E1TYK/S7qtK7sPE5ujj2yleW0IuLFVDLdZ/iCTtgnf6Cqh2z3AV8fELf7yPUqSLYO1TRmB9s29t
+ y224FIY1M+zgPdk8sNxdj+FY1zrSGt8w/G5s+4Ht67j0qH8OQ4gZcbnn6VVQ1sPLYgqe+LpEGg2
+ yaeEWqvuNC236Ni51pQ==
+X-Authority-Analysis: v=2.4 cv=a+2lZkSF c=1 sm=1 tr=0 ts=6b226298 cx=c_pps
+ a=ZkhbYXbYXnnsONUOWLo3Bg==:117 a=ZkhbYXbYXnnsONUOWLo3Bg==:17
+ a=xqWC_Br6kY4A:10 a=O1aAFaL1pwYA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=M51BFTxLslgA:10 a=VkNPw1HP01LnGYTKEx00:22 a=a9bgyBvlNMQzFU9Z5g25:22
+ a=pEnWR6l_7HET9bmtpPat:22 a=k-jolHMNAAAA:8 a=rC-4394R2_9Ol1ZZ-SgA:9
+ a=QEXdDO2ut3YA:10 a=yeu0PtCsVa5VB5VCVbnF:22
+X-Proofpoint-GUID: bvMheTK8E1MYMCDa5tgUElbNn2lKqssd
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzOSBTYWx0ZWRfXxYeWvYAmCqMu
+ 7IJJMLrsYLCc4L/8Q6AATDDD8e47kvgb8Q8duucHHg/i/81DbnYvzeCLwlztp6xqkCQru6whiBe
+ MoC3XEtGofroSQ1gZfVG9ObjfVdMuac=
+Content-Type: text/plain; charset="utf-8"
 
-From: Yu Kuai <yukuai3@huawei.com>
-
-[ Upstream commit 41425f96d7aa59bc865f60f5dda3d7697b555677 ]
-
-For raid456, if reshape is still in progress, then IO across reshape
-position will wait for reshape to make progress. However, for dm-raid,
-in following cases reshape will never make progress hence IO will hang:
-
-1) the array is read-only;
-2) MD_RECOVERY_WAIT is set;
-3) MD_RECOVERY_FROZEN is set;
-
-After commit c467e97f079f ("md/raid6: use valid sector values to determine
-if an I/O should wait on the reshape") fix the problem that IO across
-reshape position doesn't wait for reshape, the dm-raid test
-shell/lvconvert-raid-reshape.sh start to hang:
-
-[root@fedora ~]# cat /proc/979/stack
-[<0>] wait_woken+0x7d/0x90
-[<0>] raid5_make_request+0x929/0x1d70 [raid456]
-[<0>] md_handle_request+0xc2/0x3b0 [md_mod]
-[<0>] raid_map+0x2c/0x50 [dm_raid]
-[<0>] __map_bio+0x251/0x380 [dm_mod]
-[<0>] dm_submit_bio+0x1f0/0x760 [dm_mod]
-[<0>] __submit_bio+0xc2/0x1c0
-[<0>] submit_bio_noacct_nocheck+0x17f/0x450
-[<0>] submit_bio_noacct+0x2bc/0x780
-[<0>] submit_bio+0x70/0xc0
-[<0>] mpage_readahead+0x169/0x1f0
-[<0>] blkdev_readahead+0x18/0x30
-[<0>] read_pages+0x7c/0x3b0
-[<0>] page_cache_ra_unbounded+0x1ab/0x280
-[<0>] force_page_cache_ra+0x9e/0x130
-[<0>] page_cache_sync_ra+0x3b/0x110
-[<0>] filemap_get_pages+0x143/0xa30
-[<0>] filemap_read+0xdc/0x4b0
-[<0>] blkdev_read_iter+0x75/0x200
-[<0>] vfs_read+0x272/0x460
-[<0>] ksys_read+0x7a/0x170
-[<0>] __x64_sys_read+0x1c/0x30
-[<0>] do_syscall_64+0xc6/0x230
-[<0>] entry_SYSCALL_64_after_hwframe+0x6c/0x74
-
-This is because reshape can't make progress.
-
-For md/raid, the problem doesn't exist because register new sync_thread
-doesn't rely on the IO to be done any more:
-
-1) If array is read-only, it can switch to read-write by ioctl/sysfs;
-2) md/raid never set MD_RECOVERY_WAIT;
-3) If MD_RECOVERY_FROZEN is set, mddev_suspend() doesn't hold
-   'reconfig_mutex', hence it can be cleared and reshape can continue by
-   sysfs api 'sync_action'.
-
-However, I'm not sure yet how to avoid the problem in dm-raid yet. This
-patch on the one hand make sure raid_message() can't change
-sync_thread() through raid_message() after presuspend(), on the other
-hand detect the above 3 cases before wait for IO do be done in
-dm_suspend(), and let dm-raid requeue those IO.
-
-Cc: stable@vger.kernel.org # v6.7+
-Signed-off-by: Yu Kuai <yukuai3@huawei.com>
-Signed-off-by: Xiao Ni <xni@redhat.com>
-Acked-by: Mike Snitzer <snitzer@kernel.org>
-Signed-off-by: Song Liu <song@kernel.org>
-Link: https://lore.kernel.org/r/20240305072306.2562024-9-yukuai1@huaweicloud.com
-
-[yunye: kept the 6.6 md_cloned_bio() branch in md_handle_request() and the
- get_reshape_loc() structure in make_stripe_request(); md_free_cloned_bio()
- calls md_bitmap_end() to pair the md_bitmap_start() done by the 6.6
- md_clone_bio().]
-Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
----
- drivers/md/dm-raid.c | 22 ++++++++++++++++++++--
- drivers/md/md.c      | 27 +++++++++++++++++++++++++--
- drivers/md/md.h      |  3 ++-
- drivers/md/raid5.c   | 35 ++++++++++++++++++++++++++++++++---
- 4 files changed, 79 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
-index 9ae33c920338..b569ed48293a 100644
---- a/drivers/md/dm-raid.c
-+++ b/drivers/md/dm-raid.c
-@@ -213,6 +213,7 @@ struct raid_dev {
- #define RT_FLAG_RS_IN_SYNC		6
- #define RT_FLAG_RS_RESYNCING		7
- #define RT_FLAG_RS_GROW			8
-+#define RT_FLAG_RS_FROZEN		9
- 
- /* Array elements of 64 bit needed for rebuild/failed disk bits */
- #define DISKS_ARRAY_ELEMS ((MAX_RAID_DEVICES + (sizeof(uint64_t) * 8 - 1)) / sizeof(uint64_t) / 8)
-@@ -3341,7 +3342,8 @@ static int raid_map(struct dm_target *ti, struct bio *bio)
- 	if (unlikely(bio_has_data(bio) && bio_end_sector(bio) > mddev->array_sectors))
- 		return DM_MAPIO_REQUEUE;
- 
--	md_handle_request(mddev, bio);
-+	if (unlikely(!md_handle_request(mddev, bio)))
-+		return DM_MAPIO_REQUEUE;
- 
- 	return DM_MAPIO_SUBMITTED;
- }
-@@ -3725,7 +3727,8 @@ static int raid_message(struct dm_target *ti, unsigned int argc, char **argv,
- 	if (!mddev->pers || !mddev->pers->sync_request)
- 		return -EINVAL;
- 
--	if (test_bit(RT_FLAG_RS_SUSPENDED, &rs->runtime_flags))
-+	if (test_bit(RT_FLAG_RS_SUSPENDED, &rs->runtime_flags) ||
-+	    test_bit(RT_FLAG_RS_FROZEN, &rs->runtime_flags))
- 		return -EBUSY;
- 
- 	if (!strcasecmp(argv[0], "frozen")) {
-@@ -3809,6 +3812,12 @@ static void raid_presuspend(struct dm_target *ti)
- 	struct raid_set *rs = ti->private;
- 	struct mddev *mddev = &rs->md;
- 
-+	/*
-+	 * From now on, disallow raid_message() to change sync_thread until
-+	 * resume, raid_postsuspend() is too late.
-+	 */
-+	set_bit(RT_FLAG_RS_FROZEN, &rs->runtime_flags);
-+
- 	if (!reshape_interrupted(mddev))
- 		return;
- 
-@@ -3821,6 +3830,13 @@ static void raid_presuspend(struct dm_target *ti)
- 		mddev->pers->prepare_suspend(mddev);
- }
- 
-+static void raid_presuspend_undo(struct dm_target *ti)
-+{
-+	struct raid_set *rs = ti->private;
-+
-+	clear_bit(RT_FLAG_RS_FROZEN, &rs->runtime_flags);
-+}
-+
- static void raid_postsuspend(struct dm_target *ti)
- {
- 	struct raid_set *rs = ti->private;
-@@ -4090,6 +4106,7 @@ static void raid_resume(struct dm_target *ti)
- 
- 		WARN_ON_ONCE(!test_bit(MD_RECOVERY_FROZEN, &mddev->recovery));
- 		WARN_ON_ONCE(test_bit(MD_RECOVERY_RUNNING, &mddev->recovery));
-+		clear_bit(RT_FLAG_RS_FROZEN, &rs->runtime_flags);
- 		mddev_lock_nointr(mddev);
- 		mddev->ro = 0;
- 		mddev->in_sync = 0;
-@@ -4111,6 +4128,7 @@ static struct target_type raid_target = {
- 	.iterate_devices = raid_iterate_devices,
- 	.io_hints = raid_io_hints,
- 	.presuspend = raid_presuspend,
-+	.presuspend_undo = raid_presuspend_undo,
- 	.postsuspend = raid_postsuspend,
- 	.preresume = raid_preresume,
- 	.resume = raid_resume,
-diff --git a/drivers/md/md.c b/drivers/md/md.c
-index 69e46e5449a9..086686baf1a6 100644
---- a/drivers/md/md.c
-+++ b/drivers/md/md.c
-@@ -369,7 +369,7 @@ static bool is_suspended(struct mddev *mddev, struct bio *bio)
- 	return true;
- }
- 
--void md_handle_request(struct mddev *mddev, struct bio *bio)
-+bool md_handle_request(struct mddev *mddev, struct bio *bio)
- {
- check_suspended:
- 	if (unlikely(md_cloned_bio(mddev, bio))) {
-@@ -384,7 +384,7 @@ void md_handle_request(struct mddev *mddev, struct bio *bio)
- 			/* Bail out if REQ_NOWAIT is set for the bio */
- 			if (bio->bi_opf & REQ_NOWAIT) {
- 				bio_wouldblock_error(bio);
--				return;
-+				return true;
- 			}
- 			for (;;) {
- 				prepare_to_wait(&mddev->sb_wait, &__wait,
-@@ -400,10 +400,13 @@ void md_handle_request(struct mddev *mddev, struct bio *bio)
- 	}
- 	if (!mddev->pers->make_request(mddev, bio)) {
- 		percpu_ref_put(&mddev->active_io);
-+		if (!mddev->gendisk && mddev->pers->prepare_suspend)
-+			return false;
- 		goto check_suspended;
- 	}
- 
- 	percpu_ref_put(&mddev->active_io);
-+	return true;
- }
- EXPORT_SYMBOL(md_handle_request);
- 
-@@ -8940,6 +8943,26 @@ void md_account_bio(struct mddev *mddev, struct bio **bio)
- }
- EXPORT_SYMBOL_GPL(md_account_bio);
- 
-+void md_free_cloned_bio(struct bio *bio)
-+{
-+	struct md_io_clone *md_io_clone = bio->bi_private;
-+	struct bio *orig_bio = md_io_clone->orig_bio;
-+	struct mddev *mddev = md_io_clone->mddev;
-+
-+	if (bio_data_dir(orig_bio) == WRITE && mddev->bitmap)
-+		md_bitmap_end(mddev, md_io_clone);
-+
-+	if (bio->bi_status && !orig_bio->bi_status)
-+		orig_bio->bi_status = bio->bi_status;
-+
-+	if (md_io_clone->start_time)
-+		bio_end_io_acct(orig_bio, md_io_clone->start_time);
-+
-+	bio_put(bio);
-+	percpu_ref_put(&mddev->active_io);
-+}
-+EXPORT_SYMBOL_GPL(md_free_cloned_bio);
-+
- /* md_allow_write(mddev)
-  * Calling this ensures that the array is marked 'active' so that writes
-  * may proceed without blocking.  It is important to call this before
-diff --git a/drivers/md/md.h b/drivers/md/md.h
-index 15de8aa07368..231502e039f3 100644
---- a/drivers/md/md.h
-+++ b/drivers/md/md.h
-@@ -812,6 +812,7 @@ extern void md_finish_reshape(struct mddev *mddev);
- void md_submit_discard_bio(struct mddev *mddev, struct md_rdev *rdev,
- 			struct bio *bio, sector_t start, sector_t size);
- void md_account_bio(struct mddev *mddev, struct bio **bio);
-+void md_free_cloned_bio(struct bio *bio);
- 
- extern bool __must_check md_flush_request(struct mddev *mddev, struct bio *bio);
- extern void md_super_write(struct mddev *mddev, struct md_rdev *rdev,
-@@ -840,7 +841,7 @@ extern void md_stop_writes(struct mddev *mddev);
- extern int md_rdev_init(struct md_rdev *rdev);
- extern void md_rdev_clear(struct md_rdev *rdev);
- 
--extern void md_handle_request(struct mddev *mddev, struct bio *bio);
-+extern bool md_handle_request(struct mddev *mddev, struct bio *bio);
- extern void mddev_suspend(struct mddev *mddev);
- extern void mddev_resume(struct mddev *mddev);
- extern int __mddev_suspend(struct mddev *mddev, bool interruptible);
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index effc5d831b6c..ff01c868be41 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -760,6 +760,7 @@ enum stripe_result {
- 	STRIPE_RETRY,
- 	STRIPE_SCHEDULE_AND_RETRY,
- 	STRIPE_FAIL,
-+	STRIPE_WAIT_RESHAPE,
- };
- 
- struct stripe_request_ctx {
-@@ -6058,8 +6059,10 @@ static enum stripe_result make_stripe_request(struct mddev *mddev,
- 	if (unlikely(conf->reshape_progress != MaxSector)) {
- 		enum reshape_loc loc = get_reshape_loc(mddev, conf,
- 						       logical_sector);
--		if (loc == LOC_INSIDE_RESHAPE)
--			return STRIPE_SCHEDULE_AND_RETRY;
-+		if (loc == LOC_INSIDE_RESHAPE) {
-+			ret = STRIPE_SCHEDULE_AND_RETRY;
-+			goto out;
-+		}
- 		if (loc == LOC_AHEAD_OF_RESHAPE)
- 			previous = 1;
- 	}
-@@ -6137,6 +6140,12 @@ static enum stripe_result make_stripe_request(struct mddev *mddev,
- 
- out_release:
- 	raid5_release_stripe(sh);
-+out:
-+	if (ret == STRIPE_SCHEDULE_AND_RETRY && reshape_interrupted(mddev)) {
-+		bi->bi_status = BLK_STS_RESOURCE;
-+		ret = STRIPE_WAIT_RESHAPE;
-+		pr_err_ratelimited("dm-raid456: io across reshape position while reshape can't make progress");
-+	}
- 	return ret;
- }
- 
-@@ -6257,7 +6266,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
- 	while (1) {
- 		res = make_stripe_request(mddev, conf, &ctx, logical_sector,
- 					  bi);
--		if (res == STRIPE_FAIL)
-+		if (res == STRIPE_FAIL || res == STRIPE_WAIT_RESHAPE)
- 			break;
- 
- 		if (res == STRIPE_RETRY)
-@@ -6295,6 +6304,11 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
- 
- 	if (rw == WRITE)
- 		md_write_end(mddev);
-+	if (res == STRIPE_WAIT_RESHAPE) {
-+		md_free_cloned_bio(bi);
-+		return false;
-+	}
-+
- 	bio_endio(bi);
- 	return true;
- }
-@@ -9097,6 +9111,18 @@ static int raid5_start(struct mddev *mddev)
- 	return r5l_start(conf->log);
- }
- 
-+/*
-+ * This is only used for dm-raid456, caller already frozen sync_thread, hence
-+ * if rehsape is still in progress, io that is waiting for reshape can never be
-+ * done now, hence wake up and handle those IO.
-+ */
-+static void raid5_prepare_suspend(struct mddev *mddev)
-+{
-+	struct r5conf *conf = mddev->private;
-+
-+	wake_up(&conf->wait_for_overlap);
-+}
-+
- static struct md_personality raid6_personality =
- {
- 	.name		= "raid6",
-@@ -9121,6 +9147,7 @@ static struct md_personality raid6_personality =
- 	.takeover	= raid6_takeover,
- 	.change_consistency_policy = raid5_change_consistency_policy,
- 	.bitmap_sector  = raid5_bitmap_sector,
-+	.prepare_suspend = raid5_prepare_suspend,
- };
- static struct md_personality raid5_personality =
- {
-@@ -9146,6 +9173,7 @@ static struct md_personality raid5_personality =
- 	.takeover	= raid5_takeover,
- 	.change_consistency_policy = raid5_change_consistency_policy,
- 	.bitmap_sector  = raid5_bitmap_sector,
-+	.prepare_suspend = raid5_prepare_suspend,
- };
- 
- static struct md_personality raid4_personality =
-@@ -9172,6 +9200,7 @@ static struct md_personality raid4_personality =
- 	.takeover	= raid4_takeover,
- 	.change_consistency_policy = raid5_change_consistency_policy,
- 	.bitmap_sector  = raid5_bitmap_sector,
-+	.prepare_suspend = raid5_prepare_suspend,
- };
- 
- static int __init raid5_init(void)
--- 
-2.19.1.6.gb485710b
-
+TWFyaW8gTGltb25jaWVsbG8gd3JvdGU6DQo+IElNTyAtDQo+IA0KPiBMZXQncyB3YWl0IHVudGls
+IHlvdSBoYXZlIHlvdXIgbWljcm9jb250cm9sbGVyIGZpcm13YXJlIGZ1bGx5IGNvbXBsaWFudA0K
+PiBhbmQgdGhlbiBkZWNpZGUgd2hldGhlciB0byBhZG9wdCB0ZWNoIGRlYnQgYW5kIHdoYXQgZm9y
+bSBpdCBsb29rcyBsaWtlLg0KDQpIaSBNYXJpbywNCg0KdGhhbmtzIGZvciB3YWl0aW5nLiBJIGZv
+bGxvd2VkIHVwIG9uIHRoZSBhcmJpdHJhdGlvbiBxdWVzdGlvbi4gVGhlIHNlY29uZA0KbWFzdGVy
+IG5vdyBmb2xsb3dzIHRoZSBhcmJpdHJhdGlvbiBydWxlcyBvZiBTTUJ1cyAyLjAgc2VjdGlvbiA0
+LjMuMiBbMV0uIFRoZQ0KRkNIIHN0aWxsIGhhbmdzLiBPYnNlcnZhdGlvbnMgYmVsb3cgYXJlIGZy
+b20gYSBsb2dpYyBhbmFseXplciBhbmQgYSBrZXJuZWwNCndpdGhvdXQgbXkgcGF0Y2guDQoNCjEu
+IFRoZSBGQ0ggZG9lcyBub3Qgc2VlbSB0byBmb2xsb3cgdGhlIGFyYml0cmF0aW9uIHJ1bGVzLiBJ
+biBhbGwgaGFuZ3MgSQ0KICAgY2FwdHVyZWQsIHRoZSBwcmVjZWRpbmcgdHJhbnNmZXIgc2hvd3Mg
+aG9zdCBiaXRzIG9yIHRoZSBob3N0J3MgY2xvY2sNCiAgIGluc2lkZSB0aGUgb3RoZXIgbWFzdGVy
+J3MgdHJhbnNmZXIuIEluIGFsbCBjb2xsaXNpb25zIEkgYW5hbHlzZWQsIHRoZQ0KICAgaG9zdCdz
+IGJ5dGVzIGFwcGVhciBpbiB0aGUgbWlkZGxlIG9mIHRoZSBvdGhlciBtYXN0ZXIncyB0cmFuc2Zl
+ciwgc2hpZnRlZA0KICAgYnkgYSBiaXQgb3IgdHdvLCBhbmQgdGhlIGNsb2NrIGNoYW5nZXMgZnJv
+bSB0aGUgb3RoZXIgbWFzdGVyJ3MgdG8gdGhlDQogICBob3N0J3MsIHdpdGhvdXQgYSBzZWNvbmQg
+U1RBUlQuIFRoZSBGQ0ggYXBwZWFycyB0byBzdGFydCBkcml2aW5nIHRoZSBidXMNCiAgIHdoaWxl
+IGl0IGlzIGJ1c3kgKDQuMy4yOiAiYSBtYXN0ZXIgbWF5IHN0YXJ0IGEgdHJhbnNmZXIgb25seSBp
+ZiB0aGUgYnVzDQogICBpcyBpZGxlIikuIEJVU19FUlIvREVWX0VSUiBpcyBzZXQgaW4gbW9zdCBj
+YXNlcywgYnV0IHRoZSBvdGhlciBtYXN0ZXIncw0KICAgZGF0YSBpcyBhbHJlYWR5IGNvcnJ1cHRl
+ZC4gT24gYW4gSW50ZWwgaG9zdCAoaTgwMSkgd2l0aCB0aGUgc2FtZQ0KICAgbWljcm9jb250cm9s
+bGVyIGFuZCBmaXJtd2FyZSB0aGlzIG5ldmVyIGhhcHBlbmVkLCBhbmQgdGhlIGhhbmcgZGlkIG5v
+dA0KICAgb2NjdXIgZWl0aGVyLg0KDQoyLiBUaGUgaGFuZy4gVGhlIGNvbnRyb2xsZXIgc3RheXMg
+YXQgU01CSFNUU1RTPTB4MDEgKEhPU1RfQlVTWSwgbm8gSU5UUiwgbm8NCiAgIGVycm9yIGJpdCks
+IFNUQVJUIGFuZCBLSUxMIGNsZWFyIGluIFNNQkhTVENOVC4gSW4gc29tZSBoYW5ncyB0aGUgYnVz
+IGlzDQogICBpZGxlIGFmdGVyd2FyZHMsIGluIG90aGVycyBpdCBpcyBsZWZ0IGF0IFNDTD0xL1NE
+QT0wLiBJbiBvbmUgb2YgdGhlDQogICBsYXR0ZXIsIFNEQSBzdGF5ZWQgbG93IGFmdGVyIHRoZSBy
+ZXNldCAoMHg4MCksIGFuZCB0aGUgYnVzIHdhcyBmcmVlIGFnYWluDQogICBhZnRlciB0aGUgbmV4
+dCB0cmFuc2FjdGlvbiBJIHN0YXJ0ZWQuIEkgY2Fubm90IHRlbGwgZnJvbSB0aGUgYnVzIHRyYWNl
+DQogICB3aGljaCBkZXZpY2UgaGVsZCB0aGUgbGluZS4NCg0KMy4gUmVjb3ZlcnkuIENsZWFyaW5n
+IHRoZSBzdGF0dXMgZG9lcyBub3QgaGVscCwgS0lMTCAoMHgwMikgb25seSBzZXRzIEZBSUxFRC4N
+CiAgIFdyaXRpbmcgMHg4MCB0byBTTUJIU1RDTlQgY2xlYXJzIEhPU1RfQlVTWSBpbW1lZGlhdGVs
+eSwgdGhlIGJpdCBjbGVhcnMNCiAgIGl0c2VsZiwgdGhlIG90aGVyIHJlZ2lzdGVycyBzdGF5IHVu
+Y2hhbmdlZCBhbmQgdHJhbnNmZXJzIHdvcmsgYWdhaW4gcmlnaHQNCiAgIGFmdGVyLiBXaXRoIHRo
+ZSBwYXRjaCwgYWxsIHJlc2V0cyBhZnRlciBhIGhhbmcgc3VjY2VlZGVkLiBUaGUgcGF0Y2ggb25s
+eQ0KICAgcmVjb3ZlcnMgdGhlIGNvbnRyb2xsZXIsIGl0IGRvZXMgbm90IHByZXZlbnQgdGhlIGNv
+bGxpc2lvbnMuDQoNCjQuIFNtYWxsZXIgcG9pbnRzOiBpbiBvbmUgY2FzZSB0aGUgRkNIIHN0YXJ0
+ZWQgd2VsbCBiZWxvdyB0aGUgNC43IHVzIGJ1cw0KICAgZnJlZSB0aW1lICg0LjEuMyksIGFuZCBh
+ZnRlciBhIE5BSyBvbiB0aGUgZmlyc3QgYnl0ZSBpdCBzdGlsbCBzZW5kcyB0aGUNCiAgIGNvbW1h
+bmQgYW5kIHRoZSByZXBlYXRlZCBTVEFSVC4gSSBhbSBub3Qgc3VyZSB0aGUgbGF0dGVyIHZpb2xh
+dGVzIHRoZQ0KICAgc3BlYyAoNC4yIG9ubHkgcmVxdWlyZXMgYSBTVE9QIGFmdGVyIGEgTkFLIG9u
+IGEgYnl0ZSBvdGhlciB0aGFuIHRoZQ0KICAgYWRkcmVzcykgYW5kIGNhbm5vdCBsaW5rIGVpdGhl
+ciB0byB0aGUgaGFuZ3MuDQoNCldoeSBJIHRoaW5rIHRoaXMgYmVsb25ncyBpbiB0aGUgZHJpdmVy
+OiB0aGUgcmVzZXQgb25seSBydW5zIGluIHRoZSBlcnJvcg0KcGF0aCwgYWZ0ZXIgdGhlIGRyaXZl
+cidzIG93biByZWNvdmVyeSBoYXMgZmFpbGVkLCBzbyB0aGUgY29udHJvbGxlciBpcw0KdW51c2Fi
+bGUgYXQgdGhhdCBwb2ludCBhbnl3YXkuIEl0IGlzIHJlc3RyaWN0ZWQgdG8gdGhlIEtFUk5DWiBt
+YWluDQpjb250cm9sbGVyLCB3aGVyZSBiaXQgNyBhY3RzIGFzIGEgY29udHJvbGxlciByZXNldCBp
+biBteSB0ZXN0cywgYW5kIGl0IGhvbGRzDQp0aGUgc2VtYXBob3JlIGZvciBhdCBtb3N0IDEwIG1z
+Lg0KDQpRdWVzdGlvbnMgb24gdGhlIEFNRCBzaWRlOg0KLSBJcyB0aGUgU01CdXMgY29udHJvbGxl
+ciBkZXNpZ25lZCBmb3IgbXVsdGktbWFzdGVyIG9wZXJhdGlvbj8gSWYgbm90LCBJDQogIHVuZGVy
+c3RhbmQgdGhhdCB0aGlzIHNldHVwIGlzIHVuc3VwcG9ydGVkIGFuZCBhIHF1aXJrIHdvdWxkIGJl
+IHRoZSByaWdodA0KICB3YXkuDQotIENhbiB5b3UgY29uZmlybSB0aGF0IFNNQkhTVENOVCBiaXQg
+NyBpcyBhIHN0YXRlIG1hY2hpbmUgcmVzZXQgb24gS0VSTkNaLA0KICBsZWF2ZXMgb3RoZXIgc3Rh
+dGUgYWxvbmUgYW5kIHJlbGVhc2VzIHRoZSBTTUJEQVQvU01CQ0xLIGRyaXZlcnM/DQotIEhvdyBk
+b2VzIHRoZSBGQ0ggZGVjaWRlIHRoYXQgdGhlIGJ1cyBpcyBmcmVlIGJlZm9yZSBpdCBzdGFydHMs
+IGFuZCBpcw0KICBjb250aW51aW5nIGFmdGVyIGEgTkFLIG9uIHRoZSBmaXJzdCBieXRlIGludGVu
+ZGVkPw0KDQpJIHdpbGwgd2FpdCBmb3IgeW91ciBmZWVkYmFjayBhbmQgcHJlcGFyZSB2MiBiYXNl
+ZCBvbiBpdC4NCg0KVGhhbmtzLA0KWWFubmljaw0KDQpbMV0gU01CdXMgU3BlY2lmaWNhdGlvbiAy
+LjAsIHNlY3Rpb25zIDQuMS4zLCA0LjIsIDQuMy4yOg0KICAgIGh0dHBzOi8vd3d3LnNtYnVzLm9y
+Zy9zcGVjcy9zbWJ1czIwLnBkZg0KCgoKVGhpcyBlbWFpbCBjb250YWlucyBjb25maWRlbnRpYWwg
+aW5mb3JtYXRpb24uIElmIHlvdSBoYXZlIHJlY2VpdmVkIGl0IGluIGVycm9yLCB5b3UgbXVzdCBu
+b3QgcmVhZCwgdXNlLCBjb3B5IG9yIHBhc3Mgb24gdGhpcyBlLW1haWwgb3IgaXRzIGF0dGFjaG1l
+bnRzLgpJZiB5b3UgaGF2ZSByZWNlaXZlZCB0aGUgZS1tYWlsIGluIGVycm9yLCBwbGVhc2UgaW5m
+b3JtIG1lIGltbWVkaWF0ZWx5IGJ5IHJlcGx5IGUtbWFpbCBhbmQgdGhlbiBkZWxldGUgdGhpcyBl
+LW1haWwgZnJvbSB5b3VyIHN5c3RlbS4gVGhhbmsgeW91CgpEaWVzZSBFLU1haWwgZW50aMOkbHQg
+dmVydHJhdWxpY2hlIEluZm9ybWF0aW9uZW4uIFNvbGx0ZW4gU2llIHNpZSBpcnJ0w7xtbGljaCBl
+cmhhbHRlbiBoYWJlbiwgZMO8cmZlbiBTaWUgZGllc2UgRS1NYWlsIG9kZXIgaWhyZSBBbmjDpG5n
+ZSBuaWNodCBsZXNlbiwgdmVyd2VuZGVuLCBrb3BpZXJlbiBvZGVyIHdlaXRlcmdlYmVuLgpTb2xs
+dGVuIFNpZSBkaWUgTWFpbCB2ZXJzZWhlbnRsaWNoIGVyaGFsdGVuIGhhYmVuLCB0ZWlsZW4gU2ll
+IG1pciBkaWVzIGJpdHRlIHVtZ2VoZW5kIHBlciBBbnR3b3J0LUUtTWFpbCBtaXQgdW5kIGzDtnNj
+aGVuIFNpZSBkaWVzZSBFLU1haWwgZGFubiBhdXMgSWhyZW0gU3lzdGVtLiBWaWVsZW4gRGFuawoK
+QmVja2hvZmYgQXV0b21hdGlvbiBHbWJIICYgQ28uIEtHIApNYW5hZ2luZyBEaXJlY3RvcjogRGlw
+bC4gUGh5cy4gSGFucyBCZWNraG9mZgpSZWdpc3RlcmVkIG9mZmljZTogVmVybCwgR2VybWFueSAK
+UmVnaXN0ZXIgY291cnQ6IEd1ZXRlcnNsb2ggSFJBIDcwNzUKCkRpc2NsYWltZXJJRDp4OWQ1dTE0
+MAoK
