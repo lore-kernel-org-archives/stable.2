@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427629;
-	b=cJxBr2Lq2vNaPdURvOxJMmr2fJQEXQOY6Ymgg7Bl6uKYrWRyvOQ+Fv8hpsb8OD8yfCit
-	 M+/3+zeaqXe/EMr+KWJUl5e8w0wxvTSeVmJboxhp87UScotHgLjHq6ifg1RgyFoGs2x+L
-	 tjbtnK2UKF+sWLfJims9YHZkE7L34Hwew8apj9x/kKwz0NvEYRnCXHjYCVYMW47+mZzhx
-	 3zma629Z2WsFPI0P39EZcs5f4OhpS+cpSrusmhMJjjsZNHrZPUeeHIXPdmcXY3+c/5JQA
-	 GbhCp/QAeXouDfFtosbfXiPl3yQw8Vt2KdGxM0xYOoBSE+HA4tO3NtcqR5vFXwP9Kjg==
+	t=1797427632;
+	b=do+y4DGn6Gvzo6W4isbG9krpqB2VX6lPyGQjlfb4XIpg90DGPV/1T/G3e3j40V9Kv/7f
+	 YOld04L2gu2urGvNN90VTryFfOawIqwgy8hU35MJEZbkwKuDgbNGbf5vMviZwVU6/8bUh
+	 zldWyG+/wSpUJwXxHvOTuePx09OHbthl7NxGN5Pz63cwSrfFP/+Rf5dvRcEPlxkNVbmLL
+	 yRc6+F5CWYBVQQLpcIRm3mzb5EjrbMZtYZwHpUJ5EPzxJUEDToJ+BsMxajpEQfYlvtLV5
+	 L0QkmFL3JQ4pcmoRnk4uLgfLXb2OsUA9qC7r/5E5pGALyX5UhEwIY9X4oVNJmW8OrKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427629;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=v876psnyWWeu1OKD5RSbtgUkJ6EbKhPpZ3muNnSQbiI=;
-	b=nlvQf+FmvHQBIlzfONCuTXDgYNWxINkzc0IdyK9def7hiEL7eVLGXXXJbUwKLZsRoqLf
-	 c/JjoG8n7ZU4W6atkbFo2YOt3xmM74p3mpRhR6smUEweN2ML07fNgpnN94gTwjShT1myU
-	 7CajuU7tuRGWFRwAKAa+eWs7vP9VueZhRmCISafNRoRfzDjTjLqXXWfP/QbGuad7RqnGp
-	 rD+xsI/7Itqf9+osJebUaqed4ahRJDsqmFaA4IaTNPNQzRHmbe9IunsHG32gmaM9YkEqg
-	 ori4yZ9kX40D/ytLuFpZgbOjiH+NLjqU4PtkYvME+QTQahPL+sVpY93T2INWyd9p4UQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427632;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=0hMKo/2TTr0iM2gjO8W+jAhHJNTVu1t0o8RVtwoUpZg=;
+	b=Jh1OPnfisuIyibHAU3xwsfyvoIqE4E9InxbF2nLuQKf2tmKCIjIYYalkE3ZcliBZj5EL
+	 7wXNA+KF1PMsEpWf0JpbK8LYIj0rPF1jcGBueBxgSF7jV5p+FWm3l2YVulX+I9EWJ3sz4
+	 kS/XXyyH48i9qgAQ5v1dGbJ2lkHo8EAfu2RCdG2CBh+5ioQ21mrM8N+78VpD+J5cHARCx
+	 y98OovnenFVs3Po9OgMlQgIeWv9/P0TcBVkF0besqEOmoZn8yZFxjxTa2+P0uyl2+Tux/
+	 GpeoRZSYLO9pujf5dtIoFCoryyFetVoc1bS83B2Nyklgbc/s1S0JDtu+5MEQ4GrA2aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsJfvn1t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HFKz6jt3;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC24606A320;
-	Wed, 16 Dec 2026 13:27:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C0CB606A339
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:27:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C0CB606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsJfvn1t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC01A1F00936;
-	Wed, 16 Dec 2026 13:27:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797427628;
-	bh=v876psnyWWeu1OKD5RSbtgUkJ6EbKhPpZ3muNnSQbiI=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=EsJfvn1t/AK2Ad1iY8w76Z4ud1kwC1pCXsR66lMArqYdW6X5MWnBrhuMsMkphGTj8
-	 AZ6yhS0zrzxYZLDjs/zQ15pjAltxfdhOc6ZkqPtqaVnngZWpQcgDKS/x8nGN11n2fV
-	 JUPeoZu3Xn/7NfVZsPvTVz8EGutSL0qPYG/LEz11nz4zYtkL6RkMn2bvIW+7pTuJt3
-	 Mn9Nw0FJDjpLxM/BEM+hhv2QwHGWV9wgY30AlKBMJcO5Dor80cQ9XYuLQ9iAQEdJab
-	 QKYT7khSaK3JRjV5FJuIdpY8JkibS+B/Q8QYdy/AKHw4g+cKHYpW6nADvxX5J5g45r
-	 kyIWaWWrO21+w==
-From: Lee Jones <lee@kernel.org>
-To: Lee Jones <lee@kernel.org>, Runyu Xiao <runyu.xiao@seu.edu.cn>
-Cc: mfd@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Samuel Ortiz <sameo@linux.intel.com>, Milo Kim <Milo.Kim@ti.com>, 
- jianhao.xu@seu.edu.cn, stable@vger.kernel.org, 
- Siying Cheng <chengsiying@seu.edu.cn>, Xiaohan Li <xiaohan-li@foxmail.com>
-In-Reply-To: <20261210032111.360429-1-runyu.xiao@seu.edu.cn>
-References: <20261210032111.360429-1-runyu.xiao@seu.edu.cn>
-Subject: Re: (subset) [PATCH] mfd: lp8788: Free IRQ with the registered
- dev_id
-Message-Id: <179742762497.66793.12425435893777735241.b4-ty@b4>
-Date: Wed, 16 Dec 2026 13:27:04 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HFKz6jt3
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797427630;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0hMKo/2TTr0iM2gjO8W+jAhHJNTVu1t0o8RVtwoUpZg=;
+	b=HFKz6jt3q2oDOrRvq3RMc7efzQxRjPMzR2N3I099sZQeUBhEAbKMy0Cqaw1BMif219vfxy
+	GDKILePam+vrDiXvoIRJKUBagftO9KO8wxY/riCySyNTU1CGjJ/qhxqUtwQlsI5hSK3gTx
+	petk5jj+fxGOBthflIW5QcGbpcmM1v4=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-226-yS8I-SlCOPCAJFYrFt8tOw-1; Wed,
+ 16 Dec 2026 13:27:06 +0000
+X-MC-Unique: yS8I-SlCOPCAJFYrFt8tOw-1
+X-Mimecast-MFC-AGG-ID: yS8I-SlCOPCAJFYrFt8tOw_1797427624
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 9219E19560A7;
+	Wed, 16 Dec 2026 13:27:03 +0000 (UTC)
+Received: from jbenc-thinkpadp1gen4i.rmtcz.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id CDCBC1956086;
+	Wed, 16 Dec 2026 13:26:59 +0000 (UTC)
+Date: Wed, 16 Dec 2026 14:26:57 +0100
+From: Jiri Benc <jbenc@redhat.com>
+To: Wentao Luo <luowentao077@gmail.com>
+Cc: netdev@vger.kernel.org, Fernando Fernandez Mancera <fmancera@suse.de>,
+ Wen Gu <guwen@linux.alibaba.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Kuniyuki Iwashima <kuniyu@google.com>, Antonio
+ Quartulli <antonio@openvpn.net>, ecree.xilinx@gmail.com,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2] vxlan: fix NULL deref when joining a group
+ without a socket
+Message-ID: <20261216142657.633b9f5d@jbenc-thinkpadp1gen4i.rmtcz.csb>
+In-Reply-To: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
+References: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,30 +84,14 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-On Thu, 10 Dec 2026 12:21:11 +0900, Runyu Xiao wrote:
-> lp8788_irq_init() passes the struct lp8788_irq_data pointer (irqd) as
-> the dev_id cookie to request_threaded_irq() and stores it as host_data
-> on the IRQ domain. However, lp8788_irq_exit() calls free_irq(lp->irq,
-> lp->irqdm), passing the struct irq_domain pointer instead of irqd.
-> 
-> Because the dev_id cookie does not match, free_irq() warns about freeing
-> an already-free IRQ and leaves the threaded IRQ handler active while
-> lp8788_remove() or the mfd_add_devices() error path in lp8788_probe()
-> destroys the IRQ domain and devres frees irqd, regmap, and lp. A
-> subsequent interrupt can then cause a use-after-free in
-> lp8788_irq_handler().
-> 
-> [...]
+On Wed, 16 Dec 2026 21:23:21 +0900, Wentao Luo wrote:
+> Fixes: d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wentao Luo <luowentao077@gmail.com>
 
-Applied, thanks!
-
-[1/1] mfd: lp8788: Free IRQ with the registered dev_id
-      https://git.kernel.org/lee/mfd/c/c2ac68a5914e
-
---
-Lee Jones [李琼斯]
+Acked-by: Jiri Benc <jbenc@redhat.com>
 
