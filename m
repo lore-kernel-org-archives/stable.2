@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420556;
-	b=T33hPF28NT5/PbUIQrzmIFjQUF3RYhkvSYRzWcvHK2js2Yx1oNwlIv/u8NbklqcSOYQL
-	 k8416HEupkRmy2IKhVF97eZmwXgxBMIp7kR/FkhzDHjQkGOcCTQrSVTSVuOQngpeZQb1+
-	 OmrkWSW9n/pp1Tmr67k1Uw1OQBov1F1EMhvZAoCfRN6XCdQZUanZULpUwU8RaYon/PM/T
-	 lHQUivW+PNBwurxjgL9JgMKdqddEuNI9b8Qjy2uFBrBNbTjACqVFoo18TejJok3ZOkNi8
-	 hXL6D/Yerv+4UE9meEylskH3SqpLoCxoa+rMr1pZ3ppTCVWArlRLEDGh1GkMP5Y9v4Q==
+	t=1797420558;
+	b=jJdJm529Eh0Muq7TbNLZGOyNJ9tP5k/wDNGFHPpAVxdR5l3pgYnrQspeA2gHc1/gONwU
+	 Ry8g7yWRCs52kiKR4YyOF2o+GpNaeeyTBg9CIQ0sJ+0NRFoPhu2u0mk+/fDR1sx//xTJ2
+	 t8jo2mdTTTwkkzZPa4itu9fjm3hCpB62o+h8fuxF6R86GwC7s6l10vVjYj21JgSiNZUCp
+	 xuu+pqCbH3HIMfs7zKjZlGCYwbDUWPcWMBs+02jeL5lZcxp88XMzeL34dtT5ud6oE6GpB
+	 8jJjRMwkyqmICiR2LneU8A6+CHSTQn8K/GkHf4YnSCkh1PxEpF3z5UFgKIsD/03vgiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420556;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420558;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DPoepRva601n5a1ob9c1qQJt/lzK4miyeIlhLgYfRFk=;
-	b=TQS6JHPMIBxQuypTSUz14gGVm12ES4Xk9SSzHbbOqO1RSxhPi7Pf0l4O8jnjohxHMqCP
-	 j3B3IEmZ3T1EsyZ7OGduH+j0bJO38OI3O3X2mAyao2kI3x7EGQYUGekgBG1WWo1EqH8f5
-	 4B/F4PFJ5n9Clf4leWlbHeiJOUKXpW3AgICM+B9L74kPwMcAZ63oBMHB0Us7C89BeOFPR
-	 d1EH6Bi8+8WNP0qv5VfIS8xbla3V50lQGqI/M38SEdyXTKFx/J5BgZMGrwhSG2Er20LHk
-	 1If0rbDk3kdu47b76rbmfvSanl13AJ4qlRWf1btFkYgWLEQeZcqjVS3U3gmUR+f8lmQ==
+	bh=2cK4nxaguX67sN1/uTtMXyeGWIvy60SzHOGb9Wifh/w=;
+	b=Vxpwiz1infrcyEpjIC2gQd8ySwChqa/kD8nUF50BvQ348ahVkhtBJhozTT/d0JVzJacY
+	 mAL5YNTeVykp1uRfuEFRH8Or4CbcVYaO3gAxwPBypmPS76PZAVlFX9XyAxt5U/6t8KHog
+	 Hoey8l5lEoE95ezcRdJOOG2XrtC/Rpu00jkLQV+bbMxLqxH/JNu+nFzE8xoi4j18SosNu
+	 dgJn0vbZ8B/omcmQxn+14Bdz0m4QGTREMWTTIYJ4kxeh1UvzMz3m9gspEfOTYVoL5DVir
+	 QE8JiV34wmU6uFFTak27Nn9Euu3W59NGSNnXP4CHxiNKdV8SUjCb6bQjegrpSC2h+yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wn1IMmH+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hioyg1RF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 064E6606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:29:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE6BD606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:29:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Wn1IMmH+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50F3C1F00936;
-	Wed, 16 Dec 2026 11:29:15 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hioyg1RF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AD041F00936;
+	Wed, 16 Dec 2026 11:29:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420555;
-	bh=DPoepRva601n5a1ob9c1qQJt/lzK4miyeIlhLgYfRFk=;
+	s=korg; t=1797420558;
+	bh=2cK4nxaguX67sN1/uTtMXyeGWIvy60SzHOGb9Wifh/w=;
 	h=Subject:To:Cc:From:Date;
-	b=Wn1IMmH+n8xXl6m+nYKONmR3IeczdhlFqeZugMUZ4y1T2yEFy3/eZwez3M7fK5GaA
-	 pwdDgDk0BSW2j74Jm8E9DWBYMtAx2Sa3Qq3et2irKTI4yDBQr1s8piY0kH6wRwOmRU
-	 05omkaQfXjWasVjmcS+cdPLVKp5aiqNVkxlkBOwM=
-Subject: FAILED: patch "[PATCH] virtiofs: fix DAX range leak on unmount" failed to apply to 7.3-stable tree
+	b=hioyg1RF+Xq5hpR6abc60GTPN9Oqo0wkQfDiQxA9otRNMZOoTgjGSoyBF63u975oK
+	 MBFV99xoN5JT3OOJH4hpvsEsFg77659KWOG/9rbAKm028zDHF5JXRLca8+NNR8UST+
+	 ZVllmXEH0PoXIP1o1dVe6zgTMqTwQkG9yiUHJ2g4=
+Subject: FAILED: patch "[PATCH] virtiofs: fix DAX range leak on unmount" failed to apply to 6.18-stable tree
 To: mszeredi@redhat.com,gmaglione@redhat.com,liwang@kylinos.cn,sashiko-bot@kernel.org,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:46:49 +0100
-Message-ID: <2026121649-onyx-negligee-0ab9@gregkh>
+Date: Wed, 16 Dec 2026 10:46:50 +0100
+Message-ID: <2026121650-saddling-evident-48ba@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x af26326fe13156b7352d6fb31300322703f7d276
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121649-onyx-negligee-0ab9@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121650-saddling-evident-48ba@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
