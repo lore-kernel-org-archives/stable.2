@@ -1,66 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.19.206
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446601;
-	b=ai4ywfCJGGtssumg8PxJL3t1sumc78Ct7rvgbDqIVD1NSWA9SZF/bFy4s0jj/9Wbphd8
-	 tE4+naVRynR5RsJjtXQn5yZCQSvITh9NkUXwlp0DuCBEBmGKO17TY5DZ8RHinKHqcmkC5
-	 VlVJbWbtktvvF/F3JT4gvYrCRYQfWJASASX7ifeHcYHACB2mIsBifcghsVjUVwSJVNe4b
-	 d7LQ00aVo8B1AbTj+UuiLts8noKgZxP6wk9WT6GeH5YKtMJUhkGbjcacNaO7AgvkEvsow
-	 Lly/CqHMEE2g9buI48KnaeGyR+XF4+rZsFubeV0aVmAenzxK/s1A/qonIz7fx7StZbA==
+	t=1797447038;
+	b=3ycPBJPNSqTE0P+B/ueA1QCgi2uig0AikscbDsbCbYn3wTNmEt+HnfU67OhvIGNJwj3Z
+	 5E8qZlFmhJQRZGHrOxqDqX+npDJRm//PAnKOIkxB10jR+NU/RUxDI9f91hBcDoMbtXISt
+	 BAg4rz/7ngMrl4TAboh4/y4yTn+yiNzQ7Jt0rR1JvJWZ/8uYevC2EM4fVQbBMx5VoWfrv
+	 bkQzV5QO50hYQxe01ZjhZjY2rO0gUUr70jQQg5h6fAKGALGN1+UADfpqRDomLFJEirIgc
+	 NpiochXFjEDq1TsQLd+0uR2XVBDLpigtcBxEXeu6cQm4a3RbdxxEsj8F3lyeF1Ae7Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446601;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=8eGz71QmfBHVn2GOD2FEUhslhh74coOxaJwwtwFmim8=;
-	b=ErtpCDVSHQKMnHgjWHz6CRtt5gdAVznfKSeULLEHA2RRaRhBmMLyeQGcTci/0lX3lQHy
-	 ta9geMg2IXhvBpCQVzBSUWdG4RtBvpSPZ86sFGAMd52KzVSDdM8RbCcNvkBbTi/yulBmK
-	 jWdmb1yfPQ62U6PiJcb4cc+YMDSC4fCy8y/8yaEM0DpwQwjafn+KIrlfxq4i/xa0mbNLt
-	 cJpTPkl72PaIC+UeHtU58CB5Eo9K+aKTox02iZCTEbkrdHqQeuMXaZjWipyR2lXWu+iAh
-	 FyOpqQ9La95PQ2ZF7+3QMq3t9Z3Yt14L8x1DKJiBK3nfpaZBFh8sVcyMtvc5sQcmMdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447038;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=SSebE+ST6hsckt7BsoZWaCrfWED87E2Ve65oZGO3YSg=;
+	b=D9On+P0zIQwUuChTcK3KtyE/4B42wxfR9ZAEKq94ImBcNu8ndUxB0dCDVqNnkfEJ/ICx
+	 TyXDc9lOuO3YMuU1ai5zbrjUpcuqmjfDaJkQKR7pcwL9cNB1Y0zfOImbdZwMhVFFEsK1R
+	 d1L5LxqIGIYqbBLoaZMsxmOqZpLKJi1Ok9zpwRKXiWESQmhgSVf7xPUarErvwG8+5rgbj
+	 D5RnDqfi7/1cHI2JyfwHc42IvNBj6HxIvF6fCVMHORWBIwFp5LnXAB/0EmBzG7wOULjqp
+	 hq/Sub5U7mIDqV99fHGpTmPZ4voNoHGz4wRGsHOGPiEsR8Lz2KDLiyC7Z3WAj5r8/dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=smail.nju.edu.cn;
-	spf=pass smtp.mailfrom=smail.nju.edu.cn;
-	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=I7nt0oj+;
-	arc=none smtp.remote-ip=54.207.19.206
-Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmx.de;
+	spf=pass smtp.mailfrom=gmx.de;
+	dkim=pass header.d=gmx.de header.i=rwarsow@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b="L/q1czmk";
+	arc=none smtp.remote-ip=212.227.15.19
+Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B4A606A321;
-	Wed, 16 Dec 2026 18:43:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B4A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3891E606A322
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 18:50:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3891E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=I7nt0oj+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
-	s=iohv2404; t=1797446566;
-	bh=8eGz71QmfBHVn2GOD2FEUhslhh74coOxaJwwtwFmim8=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=I7nt0oj+gFa6fk1n+gNh4XwCtBm3yClyaFpUWoikfnmCLNYV6GNbSDVA0YdMY9Dkn
-	 LG4MnAU7JaJg+GGF1V7p82kLbqLhm/nb8TgJoDgXRtewDFSHBKos0La+ZXiqFvu8dT
-	 KrcIpmIK99osZNFuGKmUorFE1221NQcj5YgOG6p0=
-X-QQ-mid: zesmtpsz1t1797446562t21b0bfe4
-X-QQ-Originating-IP: P0loBrqdMcLPf/RY781/TU9XdAet992+ZWRKeHObvcA=
-Received: from hepeiyang-vm.wu.lxd ( [114.212.83.113])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 17 Dec 2026 02:42:40 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 6156464467388334884
-EX-QQ-RecipientCnt: 6
-From: Peiyang He <peiyang_he@smail.nju.edu.cn>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Peiyang He <peiyang_he@smail.nju.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH rdma-rc] RDMA/iwcm: Prevent re-entry in iw_cm_accept and iw_cm_reject
-Date: Thu, 17 Dec 2026 02:42:38 +0800
-Message-ID: <15D94B22E270AD79+20261216184238.867556-1-peiyang_he@smail.nju.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=rwarsow@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=L/q1czmk
+DKIM2-Signature:  i=1; m=1; t=1797447035;
+ mf=PHJ3YXJzb3dAZ214LmRlPg==;
+ rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+ d=gmx.de;
+ s=s31663417:rsa-sha256:T8mzVqWteINshxqzJEYKFCDce5JI
+   t+3j9ybV4JABc7Dt+cGetuGU3qoJ17YFGbFVzoVFHHIm91jpz/9rdJb9GQpY1ftQpgT74IxQ+FD
+   8pdkml6L3sIMCKjawAlXpJCWh0IboRuLY7p5CcxEinto+q9TupQg70XBWpqJIVr9iyeB6sWe06T
+   7K9MPHp10Uz5xlZAP+v5lz7VRFEeoUoD6kotbAd2GOEzlcYI6+6rh2MegjA5OCHjIGdFI/GVkkb
+   1Rhy4HYU1qCRb1v6cQK/N9f4hi8nSA8ekvlQf4jIG+pUl87rFUNlQ6Ut+JEkx7w1npdoS1eDb3C
+   yzuH+bROwCIJAQ==;
+Message-Instance:  m=1;
+ h=sha256:
+   AIxcRkyLqjJk0StG05xvA1ub2vDK2RI1Bff8RPdbDdQ=:
+   SSebE+ST6hsckt7BsoZWaCrfWED87E2Ve65oZGO3YSg=,
+  sha512:
+   VOTzrl/RTu5l32qcxeo0M4CEGDZGlBD1GqxIgghjmUJeoBPYGzYiDkH//RKUAd3O84McF5xAXu6jDfnwVGm3sQ==:
+   2YrOd1GYvt7+qDNxT9rOtjMhT8UwUkOGaWX6YqIHrGD/2kzn7ayaDsVYdwseAafAO2j2jUkaM3NAZ3khe4EZsw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
+	s=s31663417; t=1797447006; x=1798051806; i=rwarsow@gmx.de;
+	bh=SSebE+ST6hsckt7BsoZWaCrfWED87E2Ve65oZGO3YSg=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=L/q1czmkiI9gJhh1JKYDnbtKuuLwtFduDGwytpUW4n7i6iyfYHW6SGTav8lHQ0Ec
+	 vJEZH1L3lcmOaVoqUG3LXziHjpgjRozx8ej1mO2+5zpu+kXTsngkERy6oGd4B+iXX
+	 uUQD+XWOlEBrUljyReiTkV73KLeTbJJC4Rm++h7uum4bs2ObgBKkwxyzhnwWEFoKg
+	 FEa6DK0U50j4I7CVthypAQN/sxPZmprX4OsIIzqMJpc8O6QluiwIKVMsS+2B+cDAB
+	 FJg66dPtmuIcAHdRFzrSFLm60QOyQMAVYQud0Vp5Uw9QKLYyW+n8hGccF6Nj+MN8O
+	 5kI9uEGVT96YFXhL5w==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1N17Ye-1yNNA734va-00zvPu; Wed, 16
+ Dec 2026 19:50:05 +0100
+Message-ID: <54a079ca-eee5-4380-aca3-861d594470de@gmx.de>
+Date: Wed, 16 Dec 2026 19:50:03 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,227 +81,135 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: N2puXaFwQSOsw9Gul7xHIvR925CNzTAaLx20qUW4tgm/sc9mcxNERWy0
-	zMpbGJM/GvpSxTYrBI6iLdsuB1rkJMcsQlJRAXqhUBc2PuESV6XPvlaNlco86iKH/T/vtK3
-	5SHfuVWlHiZRwVSAxRc1rVrYr8lT5OvU73VEyIpNNBhhjVzGsllpanvziwvVCvaoLXNdaL7
-	3I9Ecf4ENaF6CaEtiSE83sv9FB0JpoPGFz/vsQpK4DP4egNp166RGIAeQCzFe+9K4TyP+cf
-	NyKVGb9c9rRxzW015vugwqupP2wfqmT1Pv94qgDu4Wtfnpzke+StILjLEBAbP2XrHpa/ElV
-	Gt7eAkW3zuxXvLNgkvUPzoVqel6uUaNALXcqoUq4snXloCSR82BIN6PXBBGgrURefgse+Ai
-	4n70mcWzzeW8F7Vzn4CtfzAVHW499qqffJxKE2tN3natMEKTuudOxX8vo1jy377It59ALyJ
-	UTOdFR6qVBeeV6jgYQ7cc/aRsgJkH5IbSJkA90i1rFHiCphi92dm3Tsz8BHAYsLRS6n6bYY
-	EpKgwC3hJS0uGNda/CJSSf6FWlKk5sw9gbTcALnJ+Z7uwypRztLBzSJcPEpPLT2/z4SARVv
-	2MlI10xuRBBaOUBAon9hMOPjvv3X9ypTjXxlOOAS+3tiG+fzaU+LC7YUMYmaFiS7hCxWg7n
-	OkSywB3h4E5YV6cvzOdcmO2q/j6+EJPdu8gFk3fsOcQgaiPCgJnQ+Ej99bzkpWhe09NUS7y
-	p20eiobe+FEbNvhdSfS6YvDu/EPz17lL0qB7suvDKEKUKaxaV7RRtJyatXZ6Re5UDObSPfx
-	d8dda6Ttl3BiQCMc10m8QtG1jR7SEyigs5OMdpparzv4Fi2q7vPsFxjNsB2tXhZB8NTag8I
-	GGIa6u1xtEMZjd5kJRoh1v0S7GQOdAS8B89lXXY3fX9pBxL1a5FKmB9W19Mfq34t/qeEIDK
-	LxzUAQgzlR+dVpTHakGoInHD6bKzDxKhJ7CJz1hVvn1YqOY8MTeRA8Xb7U0wl7Oyib1V2H1
-	FIt3XCR6pnSYZyNkSx
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, conor@kernel.org,
+ hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+ sr@sladewatkins.com
+References: <20261216145342.712504757@linuxfoundation.org>
+From: Ronald Warsow <rwarsow@gmx.de>
+Content-Language: de-DE, en-US
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V03:K1:NnJjnTYIPA0pFxi1CjTQvt2rm15+cD3TTogzaL6pR/fQIlz3v+x
+ 5yurhL2GnkTH9aphlKqJbhf1RbuslehQt6XS7mOm5adXHMfRq4QFZ8kyt6u9UD2aNe0f8zA
+ yFaUFRqxXR5FYEbOLFQ9bV5TA8/uOjnyYCX0NffB/w/0Qvu/SWsmySN+Kc/FBytQ+jrR81C
+ KUs5G2QCAoAdYnqEXWd6Q==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:J8EZAON8qzo=;CLrAqyemDxmp24cYPxgMSNuOJJ9
+ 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
+ Dhb5el64xF7Zuw01SWKMA=
 
-iw_cm_accept() leaves cm_id_priv->state in IW_CM_STATE_CONN_RECV until
-cm_conn_est_handler() asynchronously processes IW_CM_EVENT_ESTABLISHED,
-and both iw_cm_accept() and iw_cm_reject() set IWCM_F_CONNECT_WAIT
-before taking cm_id_priv->lock without checking whether an accept is
-already in flight. A second iw_cm_accept() or a subsequent
-iw_cm_reject() triggered from userspace (via ucma) before ESTABLISHED is
-handled passes the state check and invokes the provider's iw_accept() or
-iw_reject() on the already accepted connection. In siw, re-entering
-siw_accept() or calling siw_reject() after the CEP has moved out of
-SIW_EPSTATE_RECVD_MPAREQ drops two extra CEP references, causing
-siw_qp_cm_drop() to free the CEP and then write cep->state, resulting in
-a slab-use-after-free
-(found by our research tool built on top of Syzkaller):
+Hi
 
-  BUG: KASAN: slab-use-after-free in siw_qp_cm_drop+0x589/0x630
-  Write of size 4 at addr ffff88805a173cb8 by task siw-qp-cm-drop-/8235
-  CPU: 1 UID: 0 PID: 8235 Comm: siw-qp-cm-drop- Not tainted 7.4.0-rc6-g292ac9b693fa #27 PREEMPT(full)
-  Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x10e/0x1f0
-   print_report+0xf7/0x610
-   ? __virt_addr_valid+0x231/0x420
-   ? siw_qp_cm_drop+0x589/0x630
-   kasan_report+0xe4/0x120
-   ? siw_qp_cm_drop+0x589/0x630
-   siw_qp_cm_drop+0x589/0x630
-   siw_qp_modify+0x181/0x1500
-   siw_destroy_qp+0x1ec/0x4f0
-   ? __pfx_siw_destroy_qp+0x10/0x10
-   ? mark_held_locks+0x40/0x70
-   ? _raw_spin_unlock_irqrestore+0x40/0x80
-   ? rdma_counter_unbind_qp+0x190/0x220
-   ib_destroy_qp_user+0x39e/0x620
-   ? __pfx_ib_destroy_qp_user+0x10/0x10
-   ? rcu_is_watching+0x13/0xc0
-   ? ib_uverbs_detach_umcast+0x2a/0x240
-   uverbs_free_qp+0x97/0x190
-   destroy_hw_idr_uobject+0x90/0x150
-   uverbs_destroy_uobject+0x1ac/0x8d0
-   __uverbs_cleanup_ufile+0x1b7/0x430
-   ? __pfx___uverbs_cleanup_ufile+0x10/0x10
-   ? __pfx_down_write+0x10/0x10
-   ? __pfx___fsnotify_parent+0x10/0x10
-   uverbs_destroy_ufile_hw+0x90/0x2e0
-   ? __pfx_ib_uverbs_close+0x10/0x10
-   ib_uverbs_close+0x4f/0x290
-   ? __pfx_ib_uverbs_close+0x10/0x10
-   __fput+0x403/0xb80
-   fput_close_sync+0x11d/0x250
-   ? __pfx_fput_close_sync+0x10/0x10
-   __x64_sys_close+0x90/0x120
-   do_syscall_64+0x119/0x760
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  RIP: 0033:0x41cf54
-  Code: d0 0f 05 48 3d 00 f0 ff ff 76 f3 f7 d8 64 89 06 eb ec 0f 1f 40 00 f3 0f 1e fa 80 3d 0d 71 09 00 00 74 13 b8 03 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 3c c3 0f 1f 00 55 48 89 e5 48 83 ec 10 89 7d
-  RSP: 002b:00007fffbc712338 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
-  RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 000000000041cf54
-  RDX: 0000000000000000 RSI: 00007fffbc7121f0 RDI: 0000000000000007
-  RBP: 00007fffbc712530 R08: 00007fffbc7121f0 R09: 0000000000000003
-  R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000000
-  R13: 0000000000000002 R14: 0000000000000101 R15: 0000000000000002
-   </TASK>
-  Allocated by task 13:
-   kasan_save_stack+0x33/0x60
-   kasan_save_track+0x14/0x40
-   __kasan_kmalloc+0xaa/0xb0
-   __kmalloc_cache_noprof+0x317/0x700
-   siw_cep_alloc+0x50/0x4c0
-   siw_cm_work_handler+0x104e/0x3500
-   process_one_work+0xae7/0x1df0
-   worker_thread+0x64a/0xe80
-   kthread+0x36f/0x490
-   ret_from_fork+0x735/0xd60
-   ret_from_fork_asm+0x1a/0x30
-  Freed by task 8235:
-   kasan_save_stack+0x33/0x60
-   kasan_save_track+0x14/0x40
-   kasan_save_free_info+0x3b/0x60
-   __kasan_slab_free+0x73/0x90
-   kfree+0x301/0x6e0
-   siw_cep_put+0x2d6/0x430
-   siw_qp_cm_drop+0x222/0x630
-   siw_qp_modify+0x181/0x1500
-   siw_destroy_qp+0x1ec/0x4f0
-   ib_destroy_qp_user+0x39e/0x620
-   uverbs_free_qp+0x97/0x190
-   destroy_hw_idr_uobject+0x90/0x150
-   uverbs_destroy_uobject+0x1ac/0x8d0
-   __uverbs_cleanup_ufile+0x1b7/0x430
-   uverbs_destroy_ufile_hw+0x90/0x2e0
-   ib_uverbs_close+0x4f/0x290
-   __fput+0x403/0xb80
-   fput_close_sync+0x11d/0x250
-   __x64_sys_close+0x90/0x120
-   do_syscall_64+0x119/0x760
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  The buggy address belongs to the object at ffff88805a173c00
-   which belongs to the cache kmalloc-512 of size 512
-  The buggy address is located 184 bytes inside of
-   freed 512-byte region [ffff88805a173c00, ffff88805a173e00)
-  The buggy address belongs to the physical page:
-  page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x5a170
-  head: order:2 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-  flags: 0x4fff00000000040(head|node=1|zone=1|lastcpupid=0x7ff)
-  page_type: f5(slab)
-  raw: 04fff00000000040 ffff888016441c80 dead000000000100 dead000000000122
-  raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
-  head: 04fff00000000040 ffff888016441c80 dead000000000100 dead000000000122
-  head: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
-  head: 04fff00000000002 ffffffffffffff01 00000000ffffffff 00000000ffffffff
-  head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000004
-  page dumped because: kasan: bad access detected
-  page_owner tracks the page as allocated
-  page last allocated via order 2, migratetype Unmovable, gfp_mask 0xd20c0(__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 8235, tgid 8235 (siw-qp-cm-drop-), ts 150761255013
-   post_alloc_hook+0xfc/0x120
-   get_page_from_freelist+0x104e/0x2fb0
-   __alloc_frozen_pages_noprof+0x2ad/0x31a0
-   new_slab+0xbb/0x690
-   refill_objects+0xe8/0x410
-   __pcs_replace_empty_main+0x2da/0x650
-   __kmalloc_noprof+0x699/0x860
-   alloc_uobj+0xb6/0x320
-   alloc_begin_fd_uobject+0x29/0x320
-   rdma_alloc_begin_uobject+0xd5/0x140
-   ib_uverbs_get_context+0x19d/0x3e0
-   ib_uverbs_write+0xb90/0x1040
-   vfs_write+0x2af/0x1040
-   ksys_write+0x1fd/0x250
-   do_syscall_64+0x119/0x760
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  page last free pid 1043 tgid 1043 ts 129785985836 stack trace:
-   __free_frozen_pages+0x6fb/0x1060
-   tlb_remove_table_rcu+0x325/0x590
-   rcu_core+0x5e3/0x1220
-   handle_softirqs+0x222/0xa30
-   __irq_exit_rcu+0x178/0x220
-   irq_exit_rcu+0xe/0x30
-   sysvec_apic_timer_interrupt+0xa3/0xc0
-   asm_sysvec_apic_timer_interrupt+0x1a/0x20
-  Memory state around the buggy address:
-   ffff88805a173b80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-   ffff88805a173c00: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-  >ffff88805a173c80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                                          ^
-   ffff88805a173d00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-   ffff88805a173d80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+kernel build / boot test on x86_64 (Intel).
 
-Although reproduced with siw, this bug resides in shared IWCM core code
-and affects hardware iWARP drivers as well: cxgb4, erdma, irdma, and
-qedr all rely on IWCM to ensure each inbound CONNECT_REQUEST is accepted
-or rejected at most once (e.g. cxgb4 and erdma similarly over-put
-endpoint references, qedr leaks a cm_id reference while over-putting the
-endpoint, and irdma replaces cm_id->provider_data from struct
-irdma_cm_node * to struct irdma_qp * on the first accept, causing type
-confusion on re-entry). In addition, a duplicate iw_cm_accept() corrupts
-IWCM core state before calling any provider by overwriting
-cm_id_priv->qp (leaking the first QP reference) and resetting state to
-IDLE on error.
+No regressions here.
 
-Use test_and_set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags) in
-iw_cm_accept() and iw_cm_reject(), returning -EINVAL immediately without
-clearing the flag if another connect/accept/reject operation is already
-in progress. Since rdma_accept() falls back to rdma_reject() on error,
-guarding both functions prevents a rejected duplicate accept from
-calling the provider's iw_reject().
+Thanks
 
-Fixes: 922a8e9fb2e0 ("RDMA: iWARP Connection Manager.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
----
- drivers/infiniband/core/iwcm.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/infiniband/core/iwcm.c b/drivers/infiniband/core/iwcm.c
-index 4b05867dad89..aa3b58e12720 100644
---- a/drivers/infiniband/core/iwcm.c
-+++ b/drivers/infiniband/core/iwcm.c
-@@ -608,7 +608,8 @@ int iw_cm_reject(struct iw_cm_id *cm_id,
- 	int ret;
- 
- 	cm_id_priv = container_of(cm_id, struct iwcm_id_private, id);
--	set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags);
-+	if (test_and_set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags))
-+		return -EINVAL;
- 
- 	spin_lock_irqsave(&cm_id_priv->lock, flags);
- 	if (cm_id_priv->state != IW_CM_STATE_CONN_RECV) {
-@@ -646,7 +647,8 @@ int iw_cm_accept(struct iw_cm_id *cm_id,
- 	int ret;
- 
- 	cm_id_priv = container_of(cm_id, struct iwcm_id_private, id);
--	set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags);
-+	if (test_and_set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags))
-+		return -EINVAL;
- 
- 	spin_lock_irqsave(&cm_id_priv->lock, flags);
- 	if (cm_id_priv->state != IW_CM_STATE_CONN_RECV) {
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.43.0
+Tested-by: Ronald Warsow <rwarsow@gmx.de>
