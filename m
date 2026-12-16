@@ -1,81 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410797;
-	b=eKuEG2RxScWF9rCuOXWYozou6SS4IhXuvYteTn1s8dKzishd9z2VOTcas84Yy4srBWkq
-	 nMEO33fT5FOEhZEKzCVqg9q7P79T2HnISk7UP8vf/+WYllqgbdYN5ztA4pOzadYhaWqxd
-	 K63qTL79ZLYg/N6lTXHrnDFkEnzVUD6Q4Zgu5xNRDfvcU+Q3pl5LYLFpTdSYlY2WFdEX5
-	 H3I7VIyL/kDpwdIFJtD8RlLoyUduE/tNE3v5vKX6POrb6tDVGoBG+mHG6tMIvoJtCXUHX
-	 0ZRC8+xu7C8H2aafXqqA2YLeujnfogwieI/ExN0ZLwdVLSFNKXB9cEiaHBurX2V4NzA==
+	t=1797410802;
+	b=d8bmyc1TkBrgKROBh4TNxeHMz03crYacdtuDVcYrUrYZQxm1L6TtsL0qVPWjty4DWqTL
+	 oXCMu611eJ6a+Xwpp/L6FtJYY1qKnEQFIYLysedouUSLK1e8VC54GfzKVPEXU9tH+DFBF
+	 7DA2bkoMSCrbAjN8LElTlQ5KVe4fo5AS1TPPOlAI+C2/ff1P+VWbaQsLiVtPbRS7LctBt
+	 q8hlXzLlcQ7OiM6e/xjTCGnreSdSDqbzUjlu48lS+ee9Uf1Bqf10IKuuue+lfD0xiXXMO
+	 u3bHcGv6Ge7xMm/g9g1oNNnO1xrnl4kTcjIS02WOVJ7awTbpcBxdCplvwem0wH+Ltqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410802;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=e/58SAXSiq9xDKD+xNVw/Qm6D8fUqLTsm/NoIfzuPfQ=;
-	b=qjxFxbfYwgYTe/fFKdLmJVFTja9StAFFJ7KZ/pZmFOssQaeqKn5Rz3UNKZ+HK/V72Tqk
-	 SK5lfG13YGFI+ET0PSJISDlTgf7ad9fg4qKvNljJduqWL60VP/7XcbUGUBezBX4gTSOjb
-	 prFJnFzUTudQ+mps/xuOpl3LZJ1DCW6N4e7S6JtA374cXzuogWZoxwMTQgBgmtqd1G6W7
-	 ypgbfEp3IF+7BwGnhjWqESkMw09bNbJJY/zRBfwSFzE/afQaYPczo7FYwHdpJjraYJAU8
-	 Wb0EJoHfQEI/pMcB8EIkkvNs/98RF8gPqOVM/AkaEyiY3T3mjvMDytBIUELQFAKp67A==
+	bh=kOykqP9kr9O5ZeL7DKQq3NtqYRCMzfsXak0l0cmzVSA=;
+	b=yhyiPN+DtMC4whUTQJiC2Max6BpHq8GFvsB+fXI1BzrFM0CAw2V68Q3WVm2GEh24rfjn
+	 ARxIyd33fIVSfpbgvbfwql0WsAgYs0S54TnqxTCb5CCPsrrS2m0WFcTYkeAyk9Da3Wzuf
+	 EoDIlil6hutBIhx42nJ8rPAddn9ehw/SJZkRCA0YGhA3Acyssm2xM40ubzLQyX8kRK0f9
+	 Wgb6o2hEAQLcnhYk84EjGbdd1XLvWdYaHo7eN6/WYWnr7XxyGC9w2fTlqfeqHuqCQK36C
+	 gV/H+x4omSPdC5f+fJBGm9e5lTaTqH/UgNEqUn7VpBZ6wNGLCkxYgCVplx1UoJ7iVOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chromium.org;
 	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Z3php5u1;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bv7ooR8c;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7639F606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:46:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7639F606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F191606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:46:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F191606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Z3php5u1
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f1a4443407so9177565ad.3
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:46:37 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bv7ooR8c
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f0621eec70so15431695ad.2
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:46:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797410797; x=1798015597; darn=vger.kernel.org;
+        d=chromium.org; s=google; t=1797410801; x=1798015601; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=e/58SAXSiq9xDKD+xNVw/Qm6D8fUqLTsm/NoIfzuPfQ=;
-        b=Z3php5u17LKQ0X7BH85wzJojVTWVaXposdsV8ORy3iHiNcpNFKTCnD69N+G50e29RP
-         Rm0+vj7oXV/yJ77HpmfVgKotbjff40gMh1oNuraz7GSoCDCbA9SZIKYfMvBVG6tO7+Gz
-         Vk0psKTH+HzgbUaDwqSgAN+7FDA2vO/Pi5LP4=
+        bh=kOykqP9kr9O5ZeL7DKQq3NtqYRCMzfsXak0l0cmzVSA=;
+        b=bv7ooR8cSv7OHq9ynEyw4iqHGWHNdGhFeviyUZsvQjJ4P7Bogb5XVhHQ5LVZ3okdSG
+         9Z2kAJuCUNJRpWxTH/+jUuRw9ex2/SUnzkZ9KnI0cpTmtHmPC6hjc+5DGH+Xkqe5TqPl
+         eOTWF24YoYnawkzn/8vjUT7tmxh9pdRdPZ0Jg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797410797; x=1798015597;
+        d=1e100.net; s=20260707; t=1797410801; x=1798015601;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=e/58SAXSiq9xDKD+xNVw/Qm6D8fUqLTsm/NoIfzuPfQ=;
-        b=p53+iWnESG1HZcuu3qP+7tvZ+rzosegwOrsX2bPR2WrYIbHR8IX/XkbSwSj7N3z7nB
-         RbGbH0aAvmJalv8nUv54LmW+ZGBv4DaNHjnMII3CZ8F2UprGKC3OZ9kj8ggtNWo1Ro9c
-         W5H/M7ZFgT0zy/MBDS5845dPHgEEsHX92hpGz/eT+BqB5ZzCuzI9jKJ4zknHKbk8YrWt
-         dsVzDBTg5yoPFQNCd61nKKemzzFikOC6+Fkz5DttB4fRaYPha1tcYYB3PrPcybTTgJGu
-         geT/I/0OlclNbow6+FLzeV69PVKdLBGuUNhD9ONO97t1x6OfkMgkGckg0pc66h/rfsRF
-         xMEw==
-X-Forwarded-Encrypted: i=1; AL+hErG/Le8F8DZNsqpCCyRX/KNfTlIZSBKc1gDxbYMUnAi8UWPyO9YrQF5+kArVd3l/Ioxw5ne44J4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCwSeFnYhF9ludAVqGl5918ncrmh9C+SOx+UpCSdaePo/QqjW3
-	rs956SeehPF5lH8gKxWU8h4LjBSGqUtg0yTeGYEQvG6yoTtWq0M8r3LKilQTsLu3FA==
-X-Gm-Gg: AZFdTZeJd+1lxSttze+8QMdl+mazKWtTlEEKndvca3BnWIPz9c1VWrKo4Tupdulxmdx
-	zI7i+NAcALVmUzIiLo2HbqtFHMnJ7x8/ggzjFjZKbLOEyLnRc0MRtv9UwwBvTdERgb+NngfZH5o
-	5aH4jHawbhmPRTA3VnKsjeN1AUsQG27IInqDH2zSOukgfTANYied1Q+LlRE011Jeda1gA08wQ5s
-	z8ku8JvxHcdeWhSK5Lij2j+iB//ywAjK/2fK5o7n9gOd6tzNBkCaUalHp4qVAK8t8aFTANmLW0r
-	ifp5qo+jYIDliB7pk4C22sGbkYSaG/IN1pcGlSwaBHl0LSQh5BnYpYyeTKMGiAQXXfE4H/ynnza
-	cbOVQmWWUY4CC8XeoojFQLeO2K9r0qBOdlnqEEd3vUFAyplCXqi8M1CxSC1Roq/ELdrirVZ04F+
-	4YzindyBzSK82mM+mqX+G+VQf1TINH0CdOtMpDan4LtjCZzKyRDr5fWzH7ZZVHQ0ASBYzURHYh9
-	ZyUablVisMDVXDN1Nk00ofpDZnlnFfPcvplrmPQRL17cY/qLmkuZKHqQmnA7Pb8lcrxDQPpkd5a
-	LX1DF0OJtP6d9QCvzR/T1JRPgyHgHZYkaekAL53X1mLElg2UFtXLO1oV506C4cuAZAN36aLcsal
-	zQLSjY/U=
-X-Received: by 2002:a17:90b:1dcb:b0:3ab:36c4:b4ff with SMTP id 98e67ed59e1d1-3b94c9896a4mr1157502a91.24.1797410796646;
-        Wed, 16 Dec 2026 00:46:36 -0800 (PST)
+        bh=kOykqP9kr9O5ZeL7DKQq3NtqYRCMzfsXak0l0cmzVSA=;
+        b=I3hwTpI77NmKv7zNYKVkbLCBrIaHCih6OVCxiuKZ1ZUm1nGm77lK1WOFjQnbvWGCo2
+         EQhftGCAoCQcndDdkJ86NlJTOA10jSdVfzsv76rg7Gik6+adaSRvsacAKFnSPZQ17oqk
+         0uvEeFfRQoQSAqS67m+f8pi44+oqUJ5x3UlkaCad+RLrS5Izrp29viyCXR7Vf3mGb7R9
+         IZkUT6DRFcgrrQOe7anxkLGaEZ8+ARyRNrg3c7gM7y/6ooCMAzE5hfBXIJ4/rNffgJI1
+         qJP8EDmfgMhbsMkmYoFf7QTQReyLyY1pybIVUoDs8blO0tIIpsQR7xhmlhPqlEX8DthU
+         t7CA==
+X-Forwarded-Encrypted: i=1; AL+hErGwzU0WavuBiCsSk2uFeVQFayX1JF/Sce4fh5kwTgs4nRXs4cFaNi7wKqt6aCe5k+o6YRJWF7M=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/6kk5RNVj1KWaWpXUnx8yaYpbJCLuvIr7SwSH/9rkb5y9Gl51
+	OZpyCGrEixAFJ7mvKumxSDY2t+qtB3htWNtzWn7TFyw+rU5ErDd0MT7njmoIeUE6+g==
+X-Gm-Gg: AZFdTZdiTOg/KkAaoZChZqMejkGRLiTjqwc4aOK5HqSMwuEhSqktkxxGnFRJrZ/c+a2
+	CIJZIsW/yb32pVPfaOcW81rF3ViQcqLROweuMEfrME7ldK6Z/PxR6SoLfw5VCuWf92WsycQYbut
+	Ydp7ic4lk6z9AIYEdpA8biTsAjKzl/lXTih0zfROfQkZTkloGoK1JwbTdoBlX4+a8tezVLUpQf1
+	7Ess2EQGMTpoMvzml07dgCHd4Ijy36iDYMIYYOdpPMt2pte/lKJShgtddKKIdkcnm/KWyRi5bDe
+	QIScRDuVZI4IgGvgAB0t38ggCTLNsQcJnF57sF0sT4TrxoSEIvVMYNaaWe+DgNdtPPQpzA5Meyr
+	0jpkLLB7XwbXKw46F+FrVVwppEwkwtweBDHqZagwDIJT5FcmzqEn1bKjoIfiElmWgXQb03EWkoZ
+	roU0lthpY1P+P9HSED6hvBnWGguOE0XXBk8xidWRB609hfRkVtxxq9PTGqPGZGn4OqvMD0yc3Vd
+	VkGk22reouUn20fmLlBOIUJ/VO5zTDfvOwDljpr363SPS6Gz9u68Ui7FDS4jaPy2JKqjkEdZ+IO
+	m3EKAjD5zXChsyUuxPtoBcDB8mX3NGeBOo/222V+TUkjbEwY6vo6HQpoJzjKqzB8L2T/RYDIvvk
+	FeFrdwA==
+X-Received: by 2002:a17:90b:2704:b0:3ad:aa1a:312e with SMTP id 98e67ed59e1d1-3b945e67672mr1963705a91.3.1797410801335;
+        Wed, 16 Dec 2026 00:46:41 -0800 (PST)
 Received: from localhost ([2a00:79e0:203d:7:c7f7:bb47:1ee2:f28c])
-        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b94aefd74asm1710125a91.4.2026.12.16.00.46.33
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b94580ca11sm2192807a91.0.2026.12.16.00.46.38
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 00:46:36 -0800 (PST)
+        Wed, 16 Dec 2026 00:46:40 -0800 (PST)
 From: Chen-Yu Tsai <wenst@chromium.org>
 To: Inki Dae <inki.dae@samsung.com>,
 	Seung-Woo Kim <sw0312.kim@samsung.com>,
@@ -91,10 +91,11 @@ Cc: Chen-Yu Tsai <wenst@chromium.org>,
 	linux-samsung-soc@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
+	Sashiko <sashiko-bot@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 2/3] drm/exynos: mixer: Update MXR_BIT_INTERLACE in mixer_commit()
-Date: Wed, 16 Dec 2026 16:46:19 +0800
-Message-ID: <20261216084621.861491-3-wenst@chromium.org>
+Subject: [PATCH v2 3/3] drm/exynos: mixer: Validate VP framebuffer height in interlaced mode
+Date: Wed, 16 Dec 2026 16:46:20 +0800
+Message-ID: <20261216084621.861491-4-wenst@chromium.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 In-Reply-To: <20261216084621.861491-1-wenst@chromium.org>
 References: <20261216084621.861491-1-wenst@chromium.org>
@@ -109,88 +110,109 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-mixer_mode_fixup() currently updates ctx->flags (MXR_BIT_INTERLACE)
-using non-atomic __set_bit()/__clear_bit() based on the unadjusted
-mode->flags.
+In interlaced mode, vp_video_buffer() enables VP_MODE_LINE_SKIP (a
+stride of two scanlines per field row) and programs VP_BOT_Y_PTR and
+VP_BOT_C_PTR one pitch past the top-field addresses (luma_addr[0] +
+fb->pitches[0] and chroma_addr[0] + fb->pitches[1]) for linear NV12/NV21
+framebuffers.
 
-This violates atomic check semantics and causes several issues:
-- Atomic check callbacks must not mutate live device state. A failed
-  modeset or DRM_MODE_ATOMIC_TEST_ONLY check requesting an interlaced
-  mode leaves MXR_BIT_INTERLACE set on an active progressive CRTC (and
-  vice versa), corrupting subsequent vp_video_buffer() programming and
-  mixer_irq_handler() VSYNC handling.
-- Inspecting the unadjusted mode->flags instead of adjusted_mode->flags
-  leaves MXR_BIT_INTERLACE out of sync with adjusted_mode whenever an
-  encoder or bridge modifies the mode.
-- Non-atomic __set_bit()/__clear_bit() on ctx->flags in
-  mixer_mode_fixup(), mixer_enable_vblank(), and mixer_disable_vblank()
-  can race with each other on an active CRTC, since atomic check and
-  vblank enable/disable do not share a lock.
+However, nothing validates that the framebuffer height is a non-zero
+multiple of 2 * fb->format->vsub (4 lines for 4:2:0 formats NV12/NV21).
+When fb->height <= 2, the chroma plane has only one scanline so
+VP_BOT_C_PTR points past the chroma buffer (and fb->height < 4 leaves
+VP_IMG_SIZE_C with fb->height / 2 < 2). Similarly, when fb->height is
+4k + 2 (such as 6 or 10), the chroma plane has an odd number of lines
+(2k + 1, rows 0..2k), and with VP_BOT_C_PTR at row 1 and line-skip
+stride 2 the bottom field reads chroma row 2k + 1 past the end of the
+chroma buffer, causing out-of-bounds DMA reads or SysMMU page faults.
 
-Move the MXR_BIT_INTERLACE update back to mixer_commit(), deriving it
-from adjusted_mode->flags with atomic set_bit()/clear_bit(), and switch
-mixer_enable_vblank()/mixer_disable_vblank() to atomic
-set_bit()/clear_bit() as well so all runtime updates to ctx->flags are
-atomic.
+Add mixer_atomic_check() to reject interlaced modes when the VP plane is
+enabled with a framebuffer whose height is smaller than, or not a
+multiple of, 2 * fb->format->vsub. Requiring an even number of scanlines
+per plane ensures both fields read an equal number of lines and stay
+within the validated GEM buffer bounds.
 
-This bug was identified and the fix and commit message were drafted with
-an AI coding assistant (Antigravity / Gemini 4 Neon). Compile-tested for
-arm64 with LLVM=1 W=1; not runtime-tested on Exynos hardware.
+This fix and commit message were drafted with an AI coding assistant
+(Antigravity / Gemini 4 Neon) in response to the Sashiko AI review
+report. Compile-tested for arm64 with LLVM=1 W=1; not runtime-tested on
+Exynos hardware.
 
-Fixes: 0df5e4acf584 ("drm/exynos/mixer: replace MXR_INT_EN register cache with flag")
-Fixes: acc8bf040c39 ("drm/exynos/mixer: pass actual mode on MIXER to encoder")
+Fixes: d84083268bd7 ("drm/exynos: added hdmi display support")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/sashiko-outbox-258431@kernel.org/
 Cc: stable@vger.kernel.org
 Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
 ---
- drivers/gpu/drm/exynos/exynos_mixer.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/exynos/exynos_mixer.c | 42 +++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
 diff --git a/drivers/gpu/drm/exynos/exynos_mixer.c b/drivers/gpu/drm/exynos/exynos_mixer.c
-index 5da871e5ac9c..840d6911043c 100644
+index 840d6911043c..4086bf0bec0d 100644
 --- a/drivers/gpu/drm/exynos/exynos_mixer.c
 +++ b/drivers/gpu/drm/exynos/exynos_mixer.c
-@@ -512,6 +512,11 @@ static void mixer_commit(struct mixer_context *ctx)
- {
- 	struct drm_display_mode *mode = &ctx->crtc->base.state->adjusted_mode;
+@@ -24,6 +24,7 @@
+ #include <linux/spinlock.h>
+ #include <linux/wait.h>
  
-+	if (mode->flags & DRM_MODE_FLAG_INTERLACE)
-+		set_bit(MXR_BIT_INTERLACE, &ctx->flags);
-+	else
-+		clear_bit(MXR_BIT_INTERLACE, &ctx->flags);
++#include <drm/drm_atomic.h>
+ #include <drm/drm_blend.h>
+ #include <drm/drm_edid.h>
+ #include <drm/drm_fourcc.h>
+@@ -946,6 +947,46 @@ static void mixer_disable_vblank(struct exynos_drm_crtc *crtc)
+ 	mixer_reg_writemask(mixer_ctx, MXR_INT_EN, 0, MXR_INT_EN_VSYNC);
+ }
+ 
++static int mixer_atomic_check(struct exynos_drm_crtc *crtc,
++			      struct drm_crtc_state *state)
++{
++	struct mixer_context *ctx = crtc->ctx;
++	struct drm_plane *vp_plane;
++	struct drm_plane_state *plane_state;
++	struct drm_framebuffer *fb;
++	unsigned int v_align;
 +
- 	mixer_cfg_scan(ctx, mode->hdisplay, mode->vdisplay);
- 	mixer_cfg_rgb_fmt(ctx, mode);
- 	mixer_run(ctx);
-@@ -916,7 +921,7 @@ static int mixer_enable_vblank(struct exynos_drm_crtc *crtc)
++	if (!test_bit(MXR_BIT_VP_ENABLED, &ctx->flags))
++		return 0;
++
++	if (!(state->adjusted_mode.flags & DRM_MODE_FLAG_INTERLACE))
++		return 0;
++
++	vp_plane = &ctx->planes[VP_DEFAULT_WIN].base;
++	plane_state = drm_atomic_get_new_plane_state(state->state, vp_plane);
++	if (!plane_state || !plane_state->fb)
++		return 0;
++
++	fb = plane_state->fb;
++	v_align = 2 * fb->format->vsub;
++
++	/*
++	 * Interlaced VP scanout sets VP_MODE_LINE_SKIP and programs
++	 * VP_BOT_Y_PTR and VP_BOT_C_PTR one pitch past the top field.
++	 * Require the framebuffer height to be a non-zero multiple of
++	 * 2 * vsub so both fields read an equal number of scanlines and
++	 * never read past the luma or chroma buffers.
++	 */
++	if (fb->height < v_align || fb->height % v_align) {
++		DRM_DEV_DEBUG_KMS(ctx->dev,
++				  "fb height %u not aligned to %u for interlaced VP\n",
++				  fb->height, v_align);
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
+ static void mixer_atomic_begin(struct exynos_drm_crtc *crtc)
  {
- 	struct mixer_context *mixer_ctx = crtc->ctx;
- 
--	__set_bit(MXR_BIT_VSYNC, &mixer_ctx->flags);
-+	set_bit(MXR_BIT_VSYNC, &mixer_ctx->flags);
- 	if (!test_bit(MXR_BIT_POWERED, &mixer_ctx->flags))
- 		return 0;
- 
-@@ -931,7 +936,7 @@ static void mixer_disable_vblank(struct exynos_drm_crtc *crtc)
- {
- 	struct mixer_context *mixer_ctx = crtc->ctx;
- 
--	__clear_bit(MXR_BIT_VSYNC, &mixer_ctx->flags);
-+	clear_bit(MXR_BIT_VSYNC, &mixer_ctx->flags);
- 
- 	if (!test_bit(MXR_BIT_POWERED, &mixer_ctx->flags))
- 		return;
-@@ -1094,11 +1099,6 @@ static bool mixer_mode_fixup(struct exynos_drm_crtc *crtc,
- 						MXR_CFG_SCAN_HD }
- 	};
- 
--	if (mode->flags & DRM_MODE_FLAG_INTERLACE)
--		__set_bit(MXR_BIT_INTERLACE, &ctx->flags);
--	else
--		__clear_bit(MXR_BIT_INTERLACE, &ctx->flags);
--
- 	if (ctx->mxr_ver == MXR_VER_128_0_0_184)
- 		return true;
- 
+ 	struct mixer_context *ctx = crtc->ctx;
+@@ -1128,6 +1169,7 @@ static const struct exynos_drm_crtc_ops mixer_crtc_ops = {
+ 	.atomic_disable		= mixer_atomic_disable,
+ 	.enable_vblank		= mixer_enable_vblank,
+ 	.disable_vblank		= mixer_disable_vblank,
++	.atomic_check		= mixer_atomic_check,
+ 	.atomic_begin		= mixer_atomic_begin,
+ 	.update_plane		= mixer_update_plane,
+ 	.disable_plane		= mixer_disable_plane,
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
