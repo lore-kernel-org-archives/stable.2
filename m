@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433324;
-	b=4xSKTgiwzP7ZW2o1sHfbaxrXIiJR/Cvc/srAsb68dPZVfxB5L/P2PlIn3aLuCq1208DI
-	 vo2gOrIEe6eilhi+ULAb5zaZCh3VpsF4T9NE6bAcfxFq0gQ4c9TJhL01sfg9DxcA62t/6
-	 olHYxW13Wpgfds2ATi4Iw4QC++d1U1UArMby9fDOHSImdavMTdGwxtXUmtfJr0tH0ekOa
-	 R0OSBI2kyZ9IVEokcTiuRW6nGTrd1TpcKkdUqQbqczq28xu7UqNjShj4m2oxmuwhJLjvC
-	 aEBM08yiEVO0XH7xEPwn9lUUc/pGrHRXaEYwmvb8cFIUVjAmXxfuO7AkmmW2MzT+DRA==
+	t=1797433334;
+	b=Q4Z0Bhp6a6dZ15LEx5GiME+jinRedpTxLoZEFPrcGENT1aM90c4lAZK1Yau15JkOLRGP
+	 5dH/nqUjJ0KyPwH9dUMrujdjGyHlY9d54v5RA+PuRXBKtKJkq4kpgIOqZvN8jpZZFVdpL
+	 KS7/+WioLEA5rlm0RLNa1BRfsxYdpkKoHBV0Ooke42JT99RBsKD6mYOwECktCcboAyC9x
+	 q/UNGK7y1on1KDFnmCrLKCPE9vSkk/aKeXPWpKDhCIqzHw5GxKXweUawAun6m95QA0Nfp
+	 Xe9Rbs5Lt/E4MDyncGVdQ2LW4nBbu18O4FO4ioJ3FJPgVMtbtCIx00hHctf1nq53W/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433324;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=EdSPRty9H3RsJfNd5F/GmOHi6tX2KIJbAQEjzlHuxIs=;
-	b=sgkD/jAjiSer6rj0F4I0uvv47VEpIljYyN2lpx4Drk2q+TcmNeUj2xENqKR0ht5+JEEN
-	 7fiyHGpy88TGg5JTvHk8y+uURGliPkC0pxmVVnv9TmUEQ7tL2YxdW2O42NZXak6uhqG8L
-	 dHz4cii2em9NkMy6MT7owzemZf4CrGLNhBuLReZ+lBBWw2pGUN/GYfDdRgIl6WavB0cAy
-	 PHztqQWvhr9/YnmFkrb+0qWtgrn8KdZaMEF/x3qnkX2EMbM0vSAkg3/1kCrJGy4tEOKYz
-	 8wqq8Fu2U8gp8GBfIgrLN2oDeUvpxYavdr3VLqvUHUC607gtVjgZ9Sx4uPf7SRlvsww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433334;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=eRSyGdlTWI8NkLFyzUH8LqYTsnZ0e7qh1qXkp4+Ersk=;
+	b=RM1E3LgpmqkFDwCuS+wjLOSOpr9oAaS0Mlydvl2gvZSczri29OcEUMhZbhdaKxG2aAkW
+	 vgZJT9IMo6KKKIuA0+X+H+7g32sMbSNAGURlB67oscl+DnPw/RL7PXWbZO2p9Gie1BwFB
+	 w2bOwqfb0IT80Ctxr90wM5oFiyERvnWvA4WyClyrGVQzbHbMRqVT9gJDJRN3MuwCLMhpu
+	 hb0hpSvjdX8Ov1zlYvi70zkVuhc37ETtwVjD+NTFxbiWytFE348Z2bFxUCdfVT/utkKlN
+	 tPuphylXcDPyrK9q4IyWcQl9RR+OL8YwfOaj2L4oZNjB1NV+C/FxpvDd0LrxiojI7VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=XlJeP5kT;
-	arc=none smtp.remote-ip=79.135.106.31
-Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KoZDwJk9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 700BA606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:02:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 700BA606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97759606A32D;
+	Wed, 16 Dec 2026 15:02:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=XlJeP5kT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797433310; x=1797692510;
-	bh=EdSPRty9H3RsJfNd5F/GmOHi6tX2KIJbAQEjzlHuxIs=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=XlJeP5kTAfAknYdMbaL7AyJP06//GAtvpl37qNGSigWQm6biZuRQnGf2yK7uloFCT
-	 WlAFHxbXhZDV9RAeeicQYXi/K6996MI/j+ngUTHN0gOaR1cWqEfppNN2jZVQ3jv9cb
-	 Yh+pJ3VZUkPc0TAqlrKN6gmlepXV6Ow5WkWNbT7j99aWbsfMRe0hu1f6Mv18v4AOfA
-	 Y2PfBwz3luO3mX4gIdflTp64r4V+Na3EybflxXeIPzUG92S5FLks2+3uNIv2pF/BwY
-	 o2Cmrfmgt3puFXq0rrUtMujSGExQFbQe5/mHnVIQH+gljB0YDCqIxfofQLA2xexjPU
-	 Rx7C9mOkSR0/Q==
-Date: Wed, 16 Dec 2026 15:01:38 +0000
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, Alex Deucher <alexander.deucher@amd.com>, =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-From: Ali Burak Sert <lckt0@protonmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Ali Burak Sert <lckt0@protonmail.com>, stable@vger.kernel.org, Nicholas Kazlauskas <nicholas.kazlauskas@amd.com>
-Subject: [PATCH 0/2] drm/amd/display: Bound the waits that disable_timeout makes infinite
-Message-ID: <20261216-dmub-bound-waits-v1-0-535d96192bb2@protonmail.com>
-Feedback-ID: 43716506:user:proton
-X-Pm-Message-ID: a10246f09a803ca5dc96c1672a1117c65920ab6a
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KoZDwJk9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91F881F01565;
+	Wed, 16 Dec 2026 15:02:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797433334;
+	bh=eRSyGdlTWI8NkLFyzUH8LqYTsnZ0e7qh1qXkp4+Ersk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KoZDwJk9GAVTo4JYgzonbmOqHn+KCyGjfdEnU7N9oLMBAZ70NTCFE/j1rSjE0gPWC
+	 01oSYgouCes6OlLOjjyYzXLZeqm82HZ4NwDbGQfKyKTON1LlaIee1y2/QY+9Fe5Twg
+	 ZdqpyL8RY22Mw0e3uFFHg6UF5uCS3uP7cPKA1U4I=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Sashiko <sashiko-bot@kernel.org>,
+	Damien Le Moal <dlemoal@kernel.org>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	David Sterba <dsterba@suse.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0168/1124] btrfs: zoned: fix possible race for reserved_active_zones
+Date: Wed, 16 Dec 2026 15:38:29 +0100
+Message-ID: <20261216145346.771018836@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,71 +64,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On DCN 3.5, 3.6, 4.2 and 4.2b, debug.disable_timeout is set by default.
-With that flag set, seven waits in the display driver retry with no upper
-limit: five DMUB waits in dc_dmub_srv.c and the SMU response waits in
-dcn35_smu.c and dcn42_smu.c. If the firmware never answers, the driver
-spins forever. The timeout and the error handling written for that case
-are never reached.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-I hit this on an ASUS ROG Zephyrus G14 (Ryzen AI 9 465 / Radeon 880M,
-DCN 3.5). The machine froze completely four times in ten days. One trace
-shows dc_dmub_srv_wait_for_idle() spinning for over 20 minutes while
-holding the DC lock. Another shows the same wait, entered with
-interrupts disabled from the vblank control worker, triggering the NMI
-hard lockup detector and then a cascade of soft lockups on every CPU.
-Details are in patch 1.
+------------------
 
-The series keeps the intent of 7c70e60fbf4b ("drm/amd/display: Disable
-DMCUB timeout for DCN35"): the driver still waits out a slow DMCUB
-instead of continuing while IPS may still be active. It only adds an
-upper bound, so that firmware that has stopped responding is logged and
-handled instead of taking the whole system down.
+From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
 
- - Patch 1 bounds the five DMUB waits with a 2 second time budget, which
-   is 20 times the default per-call timeout.
- - Patch 2 stops the flag from cancelling the SMU retry counter. This
-   restores the bound that every other DCN SMU wait already has.
+[ Upstream commit e595d77ef1be9562b2aab7f8aeccf03df91fbe26 ]
 
-The two patches are independent and can be applied separately.
+In call_zone_finish() the counter for reserved active zones is
+incremented without holding the per filesystem zone_active_bgs_lock
+potentially leading to a race for the active zone count.
 
-Testing:
- - Built against amd-staging-drm-next (e7b61e848) with clang and W=3D1, no
-   new warnings. checkpatch --strict is clean apart from "unknown commit
-   id" notes, which come from a shallow clone. Both Fixes: ids were
-   checked against mainline.
- - An equivalent change, backported to 7.2, has been in daily use on
-   the affected laptop since September 2026, with no freezes since.
- - The DMUB hang itself has not recurred in that period, so the new
-   error path has not yet been exercised on real hardware. With a
-   responsive DMCUB, behaviour is unchanged: each loop exits on its first
-   iteration.
-
-I can provide the full hard lockup and hung task logs, or test further
-patches on this machine, if that helps.
-
-Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Fixes: a7e1ac7bdc5a ("btrfs: zoned: reserve zones for an active metadata/system block group")
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Signed-off-by: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+Signed-off-by: David Sterba <dsterba@suse.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Ali Burak Sert (2):
-      drm/amd/display: Bound DMUB waits when disable_timeout is set
-      drm/amd/display: Stop disable_timeout from cancelling the SMU retry c=
-ount
+ fs/btrfs/zoned.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
- .../drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c   |  3 --
- .../drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c   |  3 --
- drivers/gpu/drm/amd/display/dc/dc_dmub_srv.c       | 59 +++++++++++++++++-=
-----
- 3 files changed, 45 insertions(+), 20 deletions(-)
----
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
-change-id: 20261216-dmub-bound-waits-b0ca7be5270b
-
-Best regards,
--- =20
-Ali Burak Sert <lckt0@protonmail.com>
+diff --git a/fs/btrfs/zoned.c b/fs/btrfs/zoned.c
+index de4096befe0ae..4ee887ee89461 100644
+--- a/fs/btrfs/zoned.c
++++ b/fs/btrfs/zoned.c
+@@ -2535,6 +2535,7 @@ static void wait_eb_writebacks(struct btrfs_block_group *block_group)
+ static int call_zone_finish(struct btrfs_block_group *block_group,
+ 			    struct btrfs_io_stripe *stripe)
+ {
++	struct btrfs_fs_info *fs_info = block_group->fs_info;
+ 	struct btrfs_device *device = stripe->dev;
+ 	const u64 physical = stripe->physical;
+ 	struct btrfs_zoned_device_info *zinfo = device->zone_info;
+@@ -2560,9 +2561,11 @@ static int call_zone_finish(struct btrfs_block_group *block_group,
+ 			return ret;
+ 	}
+ 
++	spin_lock(&fs_info->zone_active_bgs_lock);
+ 	cleared = btrfs_dev_clear_active_zone(device, physical);
+ 	if (!(block_group->flags & BTRFS_BLOCK_GROUP_DATA) && cleared)
+ 		zinfo->reserved_active_zones++;
++	spin_unlock(&fs_info->zone_active_bgs_lock);
+ 
+ 	return 0;
+ }
+-- 
+2.53.0
 
 
 
