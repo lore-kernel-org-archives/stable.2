@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439747;
-	b=VBrN0zzzuHf6V6pOa9na1wpVd7WHrCrBmB6JCN1yKN5yiLz/5navlq3AHz9uYddxpDZT
-	 MEimyf8uptblM6dSdK4qIPIKtx4m5BD/VGAX069u0+tHAP25QpPl+JSA9IRIicm7x5AC9
-	 ID0M92OeR3QxoYpimNLFkBAPPwqKuE1KmKW/sDpzPRu5adOEUvGhX/I2nZOuvZ4+11y0C
-	 iDD9bLad5MGNiyARXn5P+JhhjmTraXsVOB7BrM2+Q+ABcBqEQtDeJord5pSufOlD6HF1l
-	 tn4Os785vN3uVYsHSkXfQGDP31rSgXSuxj2+fvKrLSLrgTW8wddWFF7ejLN0Gaw2SKw==
+	t=1797439748;
+	b=wIGffDJFUENlX0CKxpqunmkqoO6o/WTprXErV+pLrRjxmEWzNvrjgqo0+Cgkto+Fzp4G
+	 HcVqE5QAlBG2kkarDtDZ8G7fDipERH7507svVOTBYi44bh3Y8ouL9XnlNJEP5KItSM/kC
+	 wCW9zZl7GcWL03wACil3gGHfueo1oqZj55h10nbG/WzB646ickMNDikpGCWI430qHb6av
+	 YD4S0aQP2LXY7ugJsZ+/MTIwdf3Biyduqgtur2bx19/QJhkdlPP4XmP3tS3NzyGNADEA4
+	 7r5hrEkAQ/+YGRoGng1FwjKUTBXwVWYdPML6Kdlhz6OhQbwsjze4wGKgg8yHa4PrAGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439747;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nvAAT2vchFfcoWlyI7Hkh5lgJqqZ9CfokrEpWfEYm84=;
-	b=o6cxzzfqVlnE7CQzffczKdpiJUYhGJmmJb+G8kgQEvDPIlSdJE5s4OqVFkNFoNkH2meI
-	 Pihfo6DyzXDvV21b22qLS6vKotOg124lWGxx74ctsiyn8daaonwMXn1j9trQJC5AeQsQK
-	 xUtSi/DmccDU/q7BsIfFBllFuc24J9PKjM9wxEPB4+l7I3UInOMtd2L7xl/bcap6eN7ju
-	 EslBJMyFLDvxQaGiekwcDLFXIPfV5KQGIx6AY3ZFfIRzAh4Lk7yVNVoX5u/X6FulATyoX
-	 37HUUDwP+gttKJgQyzDlunHE/uUdIO7hG7deZopD6HBfWxDSXi5kv4PU5XJMcb0mnFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439748;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=a/PWw4RBa6DDY8gWb63ryS3YJ6EdnWZT7fZ9lYO0JI0=;
+	b=Mn9Fsd32GVuFGvURa9nwQ64EfD582EfQSP6HgITAQSVzC2j3xudBUjKCzteaAlxK2XHQ
+	 S/vfMtmw6DJvVhb+7uudPSzeKmsFF2tvcSx2wQXrLjPGA+3KzZcQmY1WOEAMy9+AjPuNl
+	 JmSDIPPfi3UwGjj7TUKsqAc6mJffKFsQe4zccKyUD7oyFM4F9HsuG4LqlLfXA+L9Ta0cz
+	 j6A9CEWOd4hv/byOE99VMJkuzoXvIx2qw++sQHiVoH2kT3gD6UereGwzYD6+KnS2VXROF
+	 CMVvk1fCGAChiQjQhIhVHXkQV8ytBZ3mzfCn2//BMWxGAVcqdSlk9hLRFliMGdo325w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NG6h9KDN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URiH28MH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A25E1606A31D;
-	Wed, 16 Dec 2026 16:49:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 773B9606A329
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 16:49:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=NG6h9KDN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC72F1F00936;
-	Wed, 16 Dec 2026 16:49:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797439747;
-	bh=nvAAT2vchFfcoWlyI7Hkh5lgJqqZ9CfokrEpWfEYm84=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NG6h9KDNZ2/1V0weJvjga0Pu/SZ5UP4nFbGxeTKjlgGJuewdKVYautjFm9BMtKp7f
-	 vDlxN3hkRFctoIQbN0tIMx7HJTAiNV1u2o8Xbj+QG3sP8LNl2YoBa/1uTVu3iymgfe
-	 oRBx9M/lVbh1SqtKYFd25YxCFh4++WftMCjQmbyA=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Li Wang <liwang@kylinos.cn>,
-	Miklos Szeredi <mszeredi@redhat.com>
-Subject: [PATCH 6.18 808/986] virtiofs: fix potential unmount or device removal hang due to stuck FORGETs
-Date: Wed, 16 Dec 2026 15:51:07 +0100
-Message-ID: <20261216145348.290008574@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-References: <20261216145329.350441726@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URiH28MH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 536CF1F00936
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 16:49:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797439748;
+	bh=a/PWw4RBa6DDY8gWb63ryS3YJ6EdnWZT7fZ9lYO0JI0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=URiH28MHPNVsOmlpXeeuGnCaC+/qSPy+RJFvu3ajAPgNNu57ltgiEc4UzhXaTCd6W
+	 v/xPx2dH7oXlaFW7/DXYtMeNbpW8y7ZGjXv6NN8unwTCDqFsKOHy42qYhc1DQIzMuc
+	 MzB0T7w6XyrdI+PoQUEmkHD3Ib8/RpJMawObrfdePvO0iLmx4RHQHCC3oGxDSqpnun
+	 rYP6GIDcIuJqWmue5WAL9PzNHNUhJyeAXcPDOvMmb2u0vhOK10F8qIT92AQtcIJf3F
+	 LwkDIHs2UW4r8okdDIUvHbZ8eGtrifKJFC/fFNt22Y7628gWA5x9w7yHUJ29cNVAW3
+	 rNAtw1m/Bkeew==
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c39fd557d5so1951247e87.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:49:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE49eCorqHnkaa/Tl9otFCwdpV816mkTp9fo1wUn098THXnPjVqU/QNdPnQ9nodoAqj5tWpqu0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsA5gQgqDAE1QPI9RWQ7LoS3gtNBycFszADtt9KtwDptAO038z
+	5rRFqdVBMODrZXMSNDrl80l0SgKpaut1uSVy4eL7Vtaaz9EEApmxjss9+FPt1Nq6mqTs7cddcNm
+	XEuBoN4IcbUh5THmOpzSbUWZPk6l2E08=
+X-Received: by 2002:a05:6512:31d5:b0:5bf:fd1e:1677 with SMTP id
+ 2adb3069b0e04-5c54bff6ed4mr947851e87.63.1797439746806; Wed, 16 Dec 2026
+ 08:49:06 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,65 +59,66 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+In-Reply-To: <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Wed, 16 Dec 2026 17:48:54 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+X-Gm-Features: Aa3M54oBpclhVGRjF9OhVUpm-kTqj6AfhbMiV6lH5FxRV3iCA8_9742XyHRQJv8
+Message-ID: <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: Augusto Caringi <acaringi@redhat.com>
+Cc: linux-acpi@vger.kernel.org, christian.poetzsch@kernkonzept.com, 
+	mika.westerberg@linux.intel.com, sashal@kernel.org, linux-pm@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, stable@vger.kernel.org, 
+	regressions@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+On Mon, Dec 14, 2026 at 1:56=E2=80=AFPM Rafael J. Wysocki (Intel)
+<rafael@kernel.org> wrote:
+>
+> On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi@redhat.=
+com> wrote:
+> >
+> > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
+> > > Can you please ask the reporter to simply revert 29f3bb41bb31 and ret=
+est?
+> >
+> > Following up on the SYNA3602 touchpad regression (BZ#2592640):
+> >
+> > The revert of 29f3bb41bb31 did not fix the issue as you expected.
+> > Further testing identified the actual culprit:
+> >
+> >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for active=
+ devices
+> >                [ Upstream commit 55b2b8af704f ]
+> >
+> > A revert of this commit on 7.3.8 was tested by the reporter across
+> > 4 consecutive boots, with the touchpad working correctly every time and
+> > no "irq 27: nobody cared" events in any of the logs.
+> >
+> > Our analysis suggests the i2c_designware controller (LPSS I2C0) goes
+> > through a D3cold transition during initialization after this commit,
+> > at a point where i2c_dw_isr is already registered.
+>
+> So have you figured out why it did not happen before commit 55b2b8af704f?
+>
+> It is unclear to me why updating last_busy would cause an unwanted
+> suspend to occur.
+>
+> > The D3cold=E2=86=92D0 resume appears to generate a spurious interrupt t=
+hat the driver cannot
+> > handle,
+>
+> Which indicates a driver problem.
+>
+> > resulting in IRQ 27 being permanently disabled and the
+> > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
+> > autosuspend delay set by the driver and the ~1 second gap observed
+> > between LPSS initialization and the "nobody cared" event in the boot
+> > logs are consistent with this theory.
 
-------------------
-
-From: Li Wang <liwang@kylinos.cn>
-
-commit 74dc246d03885123395dd253c27841b5be10d09d upstream.
-
-virtqueue_add_outbuf() returns -ENOSPC when the virtqueue is full.  On
-this path it can also return -ENOMEM, when a split-ring DMA mapping
-fails, or -EIO, when the virtqueue is broken or a packed-ring mapping
-fails.  send_forget_request() turns only -ENOSPC into 1, so
-virtio_fs_hiprio_dispatch_work() stops and waits for a completion.  Any
-other error frees that FORGET and drops its in_flight count, then
-returns the negative errno.  The worker treats every non-zero return as
-a reason to stop, so the rest of queued_reqs is left unexamined.
-
-hiprio dispatch_work is scheduled only from
-virtio_fs_hiprio_done_work(), which runs from that virtqueue interrupt.
-Once no descriptor is outstanding, the device raises no interrupt and
-nothing walks the list.  virtio_fs_send_forget() submits a new FORGET
-directly and does not schedule the worker.  The queued entries are
-reached again only if that new FORGET is placed on the virtqueue and
-the device completes it.  A new FORGET that itself gets -ENOSPC,
--ENOMEM or -EIO does not schedule dispatch_work.
-
--EIO stays -EIO for every later add.  New FORGETs never enter the ring,
-so they never produce the completion that would run the worker.
-Entries already queued still hold in_flight.  virtio_fs_drain_queue()
-waits for in_flight to reach zero before it flushes dispatch_work, and
-unmount or device removal hangs.  -ENOMEM can succeed on a later
-attempt, but with an empty ring the same entries wait until some later
-FORGET both enters the ring and completes.  Each such completion
-retries only the head of the list and stops again when that head fails.
-
-After the FORGET is dropped, return 0 so this same worker invocation
-continues with the rest of queued_reqs.  A full queue still returns 1.
-
-Fixes: a62a8ef9d97d ("virtio-fs: add virtiofs filesystem")
-Cc: stable@vger.kernel.org
-Signed-off-by: Li Wang <liwang@kylinos.cn>
-Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- fs/fuse/virtio_fs.c |    2 ++
- 1 file changed, 2 insertions(+)
-
---- a/fs/fuse/virtio_fs.c
-+++ b/fs/fuse/virtio_fs.c
-@@ -654,6 +654,8 @@ static int send_forget_request(struct vi
- 			kfree(forget);
- 			if (in_flight)
- 				dec_in_flight_req(fsvq);
-+			/* Dropped.  Let the worker keep going. */
-+			ret = 0;
- 		}
- 		goto out;
- 	}
-
-
+Is the i2c_designware controller a platform device or a PCI device?
