@@ -1,62 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420166;
-	b=BVvyKSaq9GXnOBrNTjY40Sn+qzR0spy+rPcL91yq6G960OKXuZPbD7WvRmVN+X710WC7
-	 DZJfnFw2SUlLktqfI2ysBJth9etsmpiW21HxombUpT4pV7dliwv2GR/s7gKCLgz1yUMdj
-	 nSlO94FLvHb+CsjaYeXZSRWwFOgJPw1vS3botRbDJSfQeOG0TeTlKdG3SkBNp2atY1uKW
-	 ISCcDetEbmbnatMh4EBjmj+Ix9iz9SHafSZs4Twv5eJ4i3oH/hN1Yu446Qv44gpoe5JL9
-	 KdPdWZVjrO6wR85c4d0mZL9ANSVTUfaM4yuPK198aq2h7VVbnGYFlWi69sfkSk9m8VA==
+	t=1797420234;
+	b=CBF9atolD8vFbh8/bgD2mOwwsOBqH3OG95/NoWEs18THITQxBB0WzF3XGEv1O4qno5Ig
+	 KHwjJ748E81U96FeMWha4zMS2GnZFSSYRDe4ft/iZwTl0OSY+80F/icDZLIlAcm2/qXfF
+	 s7/frpfj24izMHNrfJFxwZ2oJJ+SXQFHXPcYOzXH+qOACAZjdc4EHTgWTlBWaytW4OpwO
+	 MQTrENx2PE6KKStBFDrFmbsjXFl6uWsISGiyuGwPwb+dF5inGEcbQX0P46Grfbd2Ghzhn
+	 yg7BIOvStfOdpAUiTQraK7+cxDvekitwKeZAZosnLwqXNh7iGlKFX8D4vTilf6F7mRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420166;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZTO+bn/CeFl9j1ZjzZ5N+ieWKSOqbHDGZXXxwtUOQHQ=;
-	b=EySPxApHD7dUDILVZNYkcUx27tF7oOoTzVKoaSlk2bOXJQMUtn1yUQT3G6cQvCh1JDDa
-	 cvHlAGoM9+16OATVx6WwliHBRKx+XrnNTEDSCZH5ahHWy8Goae4FCX+2Dj3jmVjP8+9jh
-	 tE0RJy67sIC3D1zBjZXTYSqycRS+QeMXWVJUDJ3GZO7YHxxanGbBF6Mj4405Tr2+BVhit
-	 k6vFpewhBgd6KWjumCsQWzozG3iJj5D14IcnB9ZtLuasFJYPkVNBDi6d3HRZAkgFYl3AW
-	 bcZ2oNcj6tteeGd9eB1hQxupsUompyo4Bx/StrVGVY8qQXaKDkROUOdDrwHwjhWBDYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420234;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=Sir25CRZOuwAyrzy+jRABua4EVtoz0uc2FBfGN1vlhM=;
+	b=4eV9hEWTkiMlrITZkzM7tkhjGHIc/I5FFx+jIkmeel0fTAMEDROkgq2vXIkBj4mqibnA
+	 Du2Z63lpiUr8GEpA4gkNv2pHrog2umGcP64BAUx2lQ3pNDoV7eSpHYkhNrfnMtdP8PjpD
+	 d+bWA6PpzOT/Kn0APcO9ZxCnN4bhFo/oXd4Tq+j4oD+Dyx+w7jGcfviQWAP48AUgZhmx0
+	 HcuXi9oExloTUEV/uztmsRvE0m925+ffoPBn6HKmE4ktfQKJ9B3W3/Q8h8/R83bIgEZku
+	 IMews7YbkmQ4NrUlpvwz8H9MBCwdIhniwaZa8sWaemLX/6b/U891xIkbsNYyBTUC96Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUxRK00D;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=E4Ug4KBe;
+	arc=none smtp.remote-ip=209.85.222.98
+Received: from mail-ua1-f98.google.com (mail-ua1-f98.google.com [209.85.222.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A3C2606A33F;
-	Wed, 16 Dec 2026 11:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C244F606A324
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:23:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C244F606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUxRK00D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 21A3E1F00936;
-	Wed, 16 Dec 2026 11:22:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797420166;
-	bh=ZTO+bn/CeFl9j1ZjzZ5N+ieWKSOqbHDGZXXxwtUOQHQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OUxRK00DaZiVsIroJFAkY0lZMOMX4ngv38kbm9rEMyX2zVBJ/TQ0WFJG7HLr3kRoK
-	 RC59NsW4fyaFYTvbJpHFZHqfpKC2aThXHZFm+D2IWdGV6xeHAvUbPD8irl9FbJftWu
-	 87rT8WKI2bUDoKLuM9NFcpAxseMdBr+bLZ4FhxjG6HN/+2W6ysF7Ns9JzYE1JSx5KF
-	 oljBgTfc4+Eo0+4nYHwKBjkpgcPYtOtS3F+o17CDFC5nTQ+vwJVWvFkjVLREIgJdkt
-	 Apfuciq2Q1Ya1yT+VNS6PNZFqJ9VMcYkC0Ww+jlKrpFa3jLwRHlZi4hpufB5xomH40
-	 t3ptChWlCabPg==
-Date: Wed, 16 Dec 2026 11:22:35 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Hugh Dickins <hughd@google.com>, 
-	=?utf-8?B?SsOpcsO0bWU=?= Glisse <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>, 
-	Alex Sierra <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, linux-mm@kvack.org, 
-	linux-doc@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 0/4] mm: yet further AI fixes
-Message-ID: <ayJwZ_lXFziZ-a6L@gremlin>
-References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
- <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=E4Ug4KBe
+Received: by mail-ua1-f98.google.com with SMTP id a1e0cc1a2514c-99e740a7131so692272241.2
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:23:53 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797420233; x=1798025033;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Sir25CRZOuwAyrzy+jRABua4EVtoz0uc2FBfGN1vlhM=;
+        b=g2zFQdYg/4NRARN/x9qKYMlBqDFOoTGcfYmujXskeQgdmVxBrJ/cloo65kQeFcGRlm
+         mpyaDmyAycXI7CiCAr6cF/m6Jtz7S5eyaMFL4synAfJNuuxqj3JMLZqwKcJNux8QEJti
+         qJhBlkHMmTvu0OuL//G1DNLCvxUO/P2mlRoNxovXyPHdB03WzFZX+XcrfRvnw2rP4WUJ
+         fQAZM8KNzIgPVD/7+DfBUPF4nW3u5Kw9uMISqNF6bgIy0/HnoMlb0qy/rSx5wG/1dHhH
+         YH9tsOX0pfBjSJG1rAxUND386aTPClWP0Dug4PkR8lUnBakQcTJFdMcKAoTakN8tX0MA
+         gBcw==
+X-Forwarded-Encrypted: i=1; AL+hErEw1hZod/BYehMVYxBo5vvGFlCTJiSIIvEnljs3d/VliDgVeUu0esUBBF2plPEaC/v2/19ppuw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHJHSYfYFLdpIhFcZ4UT/dvUlbew1+P70ysKppr39aVmS0qzOhw
+	qkJsxMh6nSVruYaWwP6QUvWHGKIPtQMzBl0G9mtDCYA7HCULu1p7v0Ar1kcCvlNuucBF2hJN8Fv
+	KJOcNInKURxFwS1QT+aOqQ/vUUuMHyU0lABfakmA6HbU8OofOyAkmSqZrzRKUJu59KPxZf9jH6q
+	ARw3IyhtTk0Ilwwrcp/4fSV76arMUUS5ocGzXe2FKjL9EOKCpYAFbls60z1i8o60gMfOgws/Hsy
+	yVNmqzzyT4YbM8W5g==
+X-Gm-Gg: AZFdTZdKGf7kuF6/VY3Yimof8TANEgDA77NQmKMZCicrvru7DIX7hqnVkDUF3tlCJ83
+	IZ3T0Y0Hf2nqEkBlslv7CPthLupAIU28tU9vNued0CYgs+k78QuPEugCN19tSHUmPZwFCAYgmGd
+	qNpfN54M6cNoMCIq5yfpxebXchFqhVi6V/ApClSW6jB0roXD5btS5IYZR0vS05Bzb/jPo1TBLol
+	g3Sr9bxHb5OS6A2fV5+i2v4rRlEkkFX7wagDbFcdI6WUFaLV8y2BeaoS9Zv+TF58W82LuPoGjnX
+	75R2ODQujfoc1zvGXtAmgURbCPCIN8aMnIlZaJXa8qyrhvs4QN1V775byPcGo8FNye3Ro5Ggvd1
+	D4XSC7sUhfxtB9hxQPKYy+tyPGmT7hCmXWPrsEs9PLzT0nECU2gUC71KCxqo+o8xGzoqqghBLQi
+	KQdm9m9Q2c1Y66JwvwVQDSrrm6cpv8LjWEXLME/tVQ8gFzI/C4yA==
+X-Received: by 2002:a05:6102:54a1:b0:7da:c675:10cc with SMTP id ada2fe7eead31-7dbd25a24f6mr736872137.21.1797420232729;
+        Wed, 16 Dec 2026 03:23:52 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
+        by smtp-relay.gmail.com with ESMTPS id a1e0cc1a2514c-9a16ffdb0e3sm287411241.4.2026.12.16.03.23.51
+        for <stable@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 16 Dec 2026 03:23:52 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-389fc8cd3c2so2235736eec.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:23:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797420231; x=1798025031; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Sir25CRZOuwAyrzy+jRABua4EVtoz0uc2FBfGN1vlhM=;
+        b=E4Ug4KBewOaO0OIqArfXh7gb98MBmx1xGSL45pJiCAOWBXJU2tUlNKTmbrr0qLkVxu
+         eEjXylzx2N8gN23KJTb4EmC44Kob4j1T4IRYnJ24e84YOB6tD2HDNYnIMbNEawGJ53+c
+         X1lsRk5K+/LsDTamqGSaDC+qTXehbhtyo2ebI=
+X-Forwarded-Encrypted: i=1; AL+hErHWI/gVP8zXo0bVPcuohorez/uPxK6DTESToq2loWISlgp6AR19wzptnZfCy7745culsUqvaAc=@vger.kernel.org
+X-Received: by 2002:a05:693c:228a:b0:36f:4981:da16 with SMTP id 5a478bee46e88-38a577dc502mr2142354eec.25.1797420230515;
+        Wed, 16 Dec 2026 03:23:50 -0800 (PST)
+X-Received: by 2002:a05:693c:228a:b0:36f:4981:da16 with SMTP id 5a478bee46e88-38a577dc502mr2142316eec.25.1797420229805;
+        Wed, 16 Dec 2026 03:23:49 -0800 (PST)
+Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a619ea61esm858890eec.2.2026.12.16.03.23.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 03:23:49 -0800 (PST)
+From: Arend van Spriel <arend.vanspriel@broadcom.com>
+To: Tanuj Sharma <ertanuj96@gmail.com>
+Cc: kvalo@kernel.org,
+	linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	stable@vger.kernel.org,
+	Arend van Spriel <arend.vanspriel@broadcom.com>
+Subject: Re: [PATCH] wifi: brcmfmac: clamp SSID_len to IEEE80211_MAX_SSID_LEN in BSS comparison
+Date: Wed, 16 Dec 2026 12:23:44 +0100
+Message-ID: <20261216112344.1996677-1-arend.vanspriel@broadcom.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130212446.85622-1-ertanuj96@gmail.com>
+References: <20261130212446.85622-1-ertanuj96@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,100 +115,21 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Tue, Dec 15, 2026 at 11:40:20AM -0800, Andrew Morton wrote:
-> On Tue, 15 Dec 2026 15:47:34 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+On Tue, 01 Dec 2026 02:54:46 +0530, Tanuj Sharma wrote:
+> Add a check rejecting BSS entries where either SSID_len exceeds
+> IEEE80211_MAX_SSID_LEN.
 >
-> > The usual deal - some more fixes found by our algorithmic overlords,
-> > filtered and beat into shape for your viewing pleasure.
-> >
-> > I filtered 11 patches down to 4 (!), and we're left with:
-> >
-> > * mlock (~medium priority) - per-CPU mlock batching could race in such
-> >   a way that folios are left mlock()'d even after being munlock()'d.
-> >
-> > * mlock (low priority) - don't mlock ZONE_DEVICE folios, which nothing
-> >   ever munlocks, leaving the Mlocked count too high.
-> >
-> > * madvise (low priority) - don't hold zapped pages while waiting for
-> >   uffd.
-> >
-> > * madvise (low priority) - stop MADV_GUARD_INSTALL on a fatal signal.
-> >
-> > None really need to be prioritised for 7.4, can send all for the 7.5 merge
-> > window.
->
-> Sure.  I'll scoop these into mm-new - I'm accumulating a little pile in
-> there for the next cycle.  I expect I'll be retransmitting many of
-> these to others once various trees are set up, we'll see.
+> Fixes: 89286dc94520 ("brcmfmac: Update connect setup/handling routines for multiple bss.")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Tanuj Sharma <ertanuj96@gmail.com>
+> ---
+>  drivers/net/wireless/broadcom/brcm80211/brcmfmac/cfg80211.c | 4 ++++
+>  1 file changed, 4 insertions(+)
 
-Ack, though fixes sent this week would ideally go in the PR for 7.5, OTOH if we
-want some more time in -next, can send as hotfixes in 7.5-rc1!
+Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
 
->
-> This makes things (much) more convenient for me and for others when
-> preparing new material, poking at things, testing, trying fixups, etc.
-
-Ack yeah, we will need to figure out what tree means what at some point
-though. I guess 'rough cut of everything' is still useful in general.
-
->
->
->
-> Claude isn't very happy with [1/4], so I did a quick runtime test:
->
-> : 1) The direct path takes the lruvec lock once per folio where the batch
-> : took it once per 31 folios, and that hurts when several processes mlock
-> : the same file.
-> :
-> : Test: a 64 CPU KVM guest with one NUMA node.  One process keeps a 64MB
-> : memfd mlocked.  N more processes map the same memfd and loop, either
-> : mlock() + munlock() of pages which are already mapped, or mmap() +
-> : mlock() + munmap() so that mlock() faults the pages in.  Millions of
-> : pages mlocked per second, median of three 10 second runs:
-> :
-> :                              before    after
-> :     mapped,    1 process      11.56    10.85     94%
-> :     mapped,   16 processes    25.53     5.68     22%
-> :     mapped,   64 processes    22.48     3.32     15%
-> :     faulting,  1 process       7.07     7.04    100%
-> :     faulting, 64 processes    15.15     2.67     18%
-> :
-> : With 64 processes the time spent in mlock() goes from 1.5us to 18.6us
-> : per page.  I don't have a profile, but the lruvec lock is the obvious
-> : suspect.
->
-> A 6x slowdown is a lot.  Many processes mlocking the same file is the
-> case which Hugh's mlock rework was written for (ebcbc6ea7d8a
-> "mm/munlock: delete page_mlock() and all its works").  He said "We have
-> recommended some applications to mlock their userspace" so presumably
-> real-world workloads care about this.
-
-Ack I'll take a look at it.
-
->
-> : 2) A batched mlock cannot tell "my munlock has already run" from "this
-> : is a second mapping".  If two mlocks of one small folio are both queued
-> : before either batch is drained, mlock_count now ends up as 1.  That
-> : needs no race and no second CPU:
-> :
-> : - map 8 pages of a memfd twice, mlock2(MLOCK_ONFAULT) both mappings
-> : - touch the pages through the first mapping, then through the second
-> : - munmap() the first mapping
-> :
-> : nr_mlock then drops by 8 pages although the second mapping is still
-> : VM_LOCKED.  Without the patch it stays where it was.  Reclaim will mlock
-> : the folios again when it finds them, and mm/mlock.c already allows
-> : mlock_count to undercount, but until now that needed the folio to be off
-> : the LRU at the wrong moment.
->
-> I haven't got my head around this at all yet, but it seems minor.
-> Shall poke at it between eggnogs.
-
-OK let me investigate, wonder if it's similar to what Gregory mentioned?
-
---
-Cheers, Lorenzo
+Regards,
+Arend
