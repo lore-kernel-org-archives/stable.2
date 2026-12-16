@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797390644;
-	b=WXQ7nj4qhSE6762C2ZuVBUU2cSnCo9H0sgJovmnhdozSzCW+iVAJhtEsntNPfxDz/SEn
-	 bn2I0zVHlJR4uOZupeV51gJwYOeA/GL4IkPXQyjAXcn4WoZq1zgdJ5fQeO27KD9dntk12
-	 YUuD+F0ylCofoV59fbCAKB805QxHaMMt4TCu9SaydYDS4coI4A0+lOwny144ygdfZyv75
-	 nzWRlpEJgusje3hcSTAKhN3NcMeL71vz+Hv6h7HNIVYrcY4b082ssi7oD8WBL1z9xozq6
-	 Byza0ICHn8cA+oAOW8IJ2LiKj2+WrWcad2NJF7Yd/F4vl4I7KEy01T0NGUCxZjVXiCg==
+	b=CGNHS/kHtiyBZiCkfkWzzlI2OhFXDRjJqW4FCClBfnxNES5TrFkf3lm6524x9YmSKWRa
+	 oVTTAcW71/a/JQWGWPNdhPGpZZLKo5e7oA5RJdAwTPP9U4arxMK2Yj9bUfryUB3dI4Tab
+	 jrZhytoV2cMYZ/ZLIhWVP5m3i6mpYALYIOeEiEcOh77AjhEMr8MTNJ3Yh3cIEA0XiVotk
+	 5TQlyKGlYlzYYgWH763KphWrDWzzIjjFStAvk7hc3BsZfFOwuWkAmhAM4YS6YdtaQcPyi
+	 HaM+YZNv+g4tWyqDmKJU3xCnAvkbm0VL1v1DT8aGtIU/PSeTfac2/cd6JCflYl8oMag==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797390644;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=IjKf93onQJvHB5kfai1DP9DoGXHpnOu7wCDql91s3wA=;
-	b=bra4Injmg9LaD/jk6inrAWKvunD7gtWbbeXHkEff+P1hpgWqOLna0pqOrXeqO9MfXc54
-	 bKI1jbLEkHlGooseMqIvc8nNaQMKYGRDL4aDNhqUytyJLZ3QEcTmvDloZPNJ1EeHybc0E
-	 0eOAHbiz5gDJzhzNmmR7nBSOp4T531go4ESnCiGwSkhjdKP3l9iaqorfabRg1crkO4SBu
-	 ol/2dsxNa+niqxD1B9PfZgEVdURPO6Dd8d77WK3lG3246i5ad6M/6v1kuaE5buykE7ujm
-	 bb84iY9EVy/+ZBOU3HZiOr9UYAXYsHtgnt4Vy3qnYqEcxpfnwoOOvH25wJ+FRxMARkA==
+	bh=2MUUQciFUU3CYcArqOecEvSToaxSdbMbL7Y/KRNG8rs=;
+	b=v0rqasCxMsjmTOz+KoZe4ENqsiRW4Gdda5taipYxfsf1nNXxGrk2dRTkKOLni5gIhfsp
+	 JO43ULsUHDjaTKLZzKTnNzcYSkyDYdc1uWNpt7ye8J87bk6UCJ94iLVxkibfEuVlDEpLa
+	 9av2jfAvSXcjRDXokZGh9XKxJyScngb8hgRPUPYjILdo9110ob2YjkyjtE3h4t2PFCdCY
+	 E/hooJkxTzQvj7/RxrukbITGgdRAbzA2UOJ+jnEo8FNvYj8HeQgsGKXwbI/LN0LLa4fs5
+	 pzjA66aR8DzVbNEoJSrBM0W/iH/r4bUSbfeOKjZ/FcoVIeu89uP3a6KnNQtXDhub/+w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+1XBS7m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P2ZQ7x/m";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41BD1606A33C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E83606A687;
 	Wed, 16 Dec 2026 03:10:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+1XBS7m
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2ZQ7x/m
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797390644;
-	b=mhdw47BoVdFLV7i6gbpEXyEkmdznElxegaAsh6n+mKsM+yyzbqc/0wEr65xOPwItsiKt
-	 blY6KTeDupxoNMu8x3w4nm9zU8gAbSB5cgGTFZtkbLGbscI8VJfJfImYtqVzkMTSPlmzF
-	 Xm8uhFPob81bLSx38e6E4Aw2jR7nrBAcPdz8CulXDOgaK8aeAnNs695v/cx0VzfwqOGRX
-	 fDXSPZTI8fQ9aZ2DhkMt3GYfALuuXVen53J/WyIed/zGlAC0/RSe0qEgeEgDj0UZj0F69
-	 KKIgSreFVgYk4BrqyBwoKTyxDu7lFicIV8dnjaP19Ld6ttQXbtTbIPmQMmVqqvLxgDw==
+	b=yTpHVdtGzdeFlVlqdavYo0sbvXge+vCbTz6sOy7MtB1f1VTnhrNG51E2AT13FcsTDNg4
+	 1nSJymR8L4n2u0hEBKLUEb+n96QJdZaHgfRfnaA2y+IfDUq3o8IQOGsJquP8BpUFwk7wC
+	 a3tP+MKx6IRj4HbUrtE/uhDD5EZsnF6Jv8oe9BSAraE1rw/aRRmBDTOYcpJDrJbBajBki
+	 49z54VEKtJGY8jjKH6wf/A/cXkaAkk2rcV+OXibjGXRBHzwW6exqXB1U9F+cJNqcLvmHR
+	 7isVxxam8UhK8+ahO2Lb2S8Hhnb3JmEcurnVvFpq/OxJDxPPA1X66NeFsXTVKpkT8ZQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797390644;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=IjKf93onQJvHB5kfai1DP9DoGXHpnOu7wCDql91s3wA=;
-	b=sejXHni/snax6pg0v43IYNOXPi4bVLd6e9zvsL6NW51ViWvsyq1bOEC/TC0nZ7nBq2i2
-	 b6r0hIonmhfaRdVGSi5XTSHEM2oFiVQ3i94kowGWml+Lp9ki9GKXpwb0fTtSyHU1Gteym
-	 hFq562JsP6UJ8gYX9ddx4PZ5Do0JjByszay0dYSLdeHNreJaSJvinOFxGbMSWHfpR+Iqm
-	 gXA++tO6AOrJetYqaelWYXnAcxUoTr3lGc1E10XDbfEylZr66QQI4U4BcPzDn9YQh60QE
-	 M+nEyv6V22S9HBk1z/9i4t+TI589No8dm60dRmDw/EHzaXHg558wUrz4jCtRoMv5z1g==
+	bh=2MUUQciFUU3CYcArqOecEvSToaxSdbMbL7Y/KRNG8rs=;
+	b=Bp070gKuJnPg9wbpYlCev2EAoGblb/G1akDICGfQeBTIoib9j0DLTj+TOvrWdUdNEHBY
+	 xoeWSY2nzct+p3XMxXAFzj1jHtA3eVC0CDCnrE6IGvdBYpUFCWwSbqX/3g0DujrOGLK8d
+	 atx6/oGdUkBdXWY+NCcAh05YqsqFHaGa5h429MH6JKQlTdZho1ebq+gAnEnma594i8VnQ
+	 FxsWwRSmQO/Y2EHlYqgmaD8E/pW2rsmZLfng9L/chK7DMC/QUpwmV0ULZC9lmRiU9pgnW
+	 XEP3diuyCWW4kZiozpT8+pv0V6jWAYzBZUJTH4Xl1IBZ2kYzeQBJDDSr31UyE0pT2cg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4CED51F01569;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7D4101F0156E;
 	Wed, 16 Dec 2026 03:10:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797390644;
-	bh=IjKf93onQJvHB5kfai1DP9DoGXHpnOu7wCDql91s3wA=;
+	bh=2MUUQciFUU3CYcArqOecEvSToaxSdbMbL7Y/KRNG8rs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=k+1XBS7mgxlKkJAxSdXM4ERc/pSBRQkTEicrLCL9xnWzm0KzAuX3RKWMXvLIpps4E
-	 4Qx+qXUmM4VR7+AxY7gBfmWq7QsS+b/eRAbyDdOVB1QVVaTXAjzmFb5RNiPG7HjEwZ
-	 1ttNnNn8aOo4N2HofOr+2Lns3CYCHsuzW9TSiZ0Qc+qApxMG483eMLuWxH1BVKGHM9
-	 OSu/HL/PXzIzneUEIFdAhBsM58kdfku6Snoxnc/mKKCH0h2OFQlI9DgX5FyixQYHJG
-	 c0PaXwNFMfCuWbuLcVi4K+YAtaem6H+k0DoSeiQZvJ4Ul6f+sdCsnxiC2jeCU0vFfG
-	 7HxN7U0kJ4m2g==
+	b=P2ZQ7x/mrYbyE+TpBnhT2o1VISSKNBOAjcbqEBJ7jw5GdtctSd3hdsRupdglARvCz
+	 jnQPgU1LggTx75hzOd3e9DiUVvPrE2GpsB3JxUuebLULfp554euvVkGfiRLdBKIp8Z
+	 jJCDkcx7xwMlHZ8VKryAAQUxOPpqw0ZbavBh+wkPlfarGBRLRzqWuWVie3wvp0F6wC
+	 XksIGn/0g+QnRP4lpD+B9O9mY8LFGNBxKKV3KQvq0NNF8YFNYnyx3U1hSQqCv5uegm
+	 5ZONrVQwawRcwZ0Cl0dvlK55ern0Fhku4rN5dXCDz9Wa7dewo6YHK29oazCx2EgenY
+	 /O+o+xgsZjnyg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D210F54497;
-	Wed, 16 Dec 2026 03:10:42 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0E22C54493;
+	Wed, 16 Dec 2026 03:10:43 +0000 (UTC)
 From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
 To: David Heidelberg <david@ixit.cz>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -77,10 +77,10 @@ To: David Heidelberg <david@ixit.cz>,
  Simon Horman <horms@kernel.org>
 Cc: oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org, 
  linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH net v5 1/2] nfc: rawsock: serialize SEND_SHUTDOWN and write
- queue teardown
-Date: Wed, 16 Dec 2026 11:10:40 +0800
-Message-ID: <20261216031039.478-2-luob87709@gmail.com>
+Subject: [PATCH net v5 2/2] nfc: rawsock: avoid synchronous target
+ deactivation in rawsock_destruct()
+Date: Wed, 16 Dec 2026 11:10:41 +0800
+Message-ID: <20261216031039.478-3-luob87709@gmail.com>
 In-Reply-To: <20261216031039.478-1-luob87709@gmail.com>
 References: <20261216031039.478-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
@@ -95,11 +95,11 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390639; l=6675;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797390639; l=8623;
  i=luob87709@gmail.com; h=from:subject:message-id;
- bh=M2urvC5U1IPYhidfrassTujHfuvyDUypIhKhMAJHld0=;
- b=plEKs0DxVXHmNhHgwRMu6uMrq2pQFR8rJmw2+lcYSjW3AvcQ26l0cR73jmCtNZYNwnglrehef
- dcvRYh9qc0DA4zEklj5GTLQ/HEKYmrzLgp2IwkOAP0LskhfMKNefiIb
+ bh=NLciO0LRX6Cc+7pL2LnT3KUs44EUQRzFs/XywbIpMwM=;
+ b=6MYj0Oy4oUquTIXnkFpVblPZP6X2hpbEgz9gS5rWGZWhWCFcMSSAupJ+eXApLnxNmS+/XZv+7
+ OskpnjFDPfqCd2M/X0/ZcYRcDeK3zQzPZv66FGSeF4UEvBslxW+Hj43
 X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
  pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
 X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
@@ -109,177 +109,254 @@ Reply-To: luob87709@gmail.com
 
 From: Bin Luo <luob87709@gmail.com>
 
-Commit d793458c45df ("nfc: rawsock: cancel tx_work before socket
-teardown") set SEND_SHUTDOWN and called cancel_work_sync(&tx_work)
-before rawsock_write_queue_purge() in rawsock_release().
+rawsock_destruct() currently calls nfc_deactivate_target(), which
+acquires device_lock(&dev->dev) and, for NCI devices, invokes
+nci_request(ndev, nci_rf_deactivate_req, ..., NCI_RF_DEACTIVATE_TIMEOUT)
+to synchronously wait up to 30 seconds for an RF_DEACTIVATE_RSP/NTF
+exchange processed on ndev->rx_wq.
 
-However, a teardown race remains on tx_work and sk_write_queue:
+When rawsock_release() drops its reference while an nfc_data_exchange()
+is still in flight, rawsock_data_exchange_complete() drops the final
+socket reference directly from ndev->rx_wq (inside nci_rx_work()).
+That invokes rawsock_destruct() -> nfc_deactivate_target() ->
+nci_request() on ndev->rx_wq itself, causing ndev->rx_wq to block for
+the full 30-second NCI_RF_DEACTIVATE_TIMEOUT waiting on a response that
+only ndev->rx_wq can process:
 
-rawsock_release() sets SEND_SHUTDOWN without holding sk_write_queue.lock
-and purges sk_write_queue only after cancel_work_sync().  Meanwhile,
-rawsock_data_exchange_complete() checks whether sk_write_queue is
-non-empty without checking SEND_SHUTDOWN and schedules tx_work without
-holding a socket reference.  If an in-flight completion runs between
-cancel_work_sync() and rawsock_write_queue_purge(), it reschedules
-tx_work while rawsock_release() proceeds to drop the final socket
-reference, leaving tx_work queued on a freed sock.
+  nci: __nci_request: wait_for_completion_interruptible_timeout failed 0
 
-In addition, as defensive hardening, rawsock_tx_work() currently checks
-SEND_SHUTDOWN outside sk_write_queue.lock and passes skb =
-skb_dequeue(&sk->sk_write_queue) directly to skb_get_kcov_handle(skb)
-and nfc_data_exchange() without checking for NULL.
+Deactivating immediately in rawsock_release() without waiting for an
+in-flight nfc_data_exchange() would race with driver completion paths
+such as pn533_data_exchange_complete() operating on dev->resp_q.
 
-Serialize SEND_SHUTDOWN updates/checks, write-queue purging, and
-tx_work scheduling under sk->sk_write_queue.lock:
+Track whether a data exchange is currently in flight under
+sk->sk_write_queue.lock:
 
-- In rawsock_release(), set SEND_SHUTDOWN and purge sk_write_queue
-  under sk_write_queue.lock before calling cancel_work_sync().
-- In rawsock_data_exchange_complete() and rawsock_sendmsg(), refuse to
-  enqueue or schedule tx_work once SEND_SHUTDOWN is set, returning any
-  pending sock_error(sk) (or -EPIPE) in rawsock_sendmsg().
-- In rawsock_tx_work(), check SEND_SHUTDOWN and dequeue skb under
-  sk_write_queue.lock, returning cleanly if the queue is empty.
-- In rawsock_report_error(), record sk->sk_err with WRITE_ONCE() before
-  acquiring sk_write_queue.lock so any waiters woken by sock_wfree()
-  during queue purging observe the NFC error rather than -EPIPE, then
-  call sk_error_report() after unlocking.
+- In rawsock_release(), after cancelling tx_work, deactivate the target
+  synchronously if no data exchange is in flight; otherwise mark
+  deact_pending so deactivation waits for the in-flight completion.
+- In rawsock_data_exchange_complete() (on both success and error
+  paths), clear tx_in_flight; if deact_pending is set, transfer the
+  in-flight socket reference to a dedicated unbound rawsock_wq work
+  item (rawsock_deact_work) that calls nfc_deactivate_target() outside
+  ndev->rx_wq and then drops the socket reference.
+- Keep nfc_put_device() in rawsock_destruct() so the nfc_dev reference
+  remains valid until deactivation finishes, and destroy rawsock_wq in
+  rawsock_exit() before unregistering the protocol.
 
-Fixes: d793458c45df ("nfc: rawsock: cancel tx_work before socket teardown")
+Tested in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS) with:
+- tools/testing/selftests/nci/nci_dev (8/8 passed)
+- deferred deactivation invariant tests (10/10 in-flight close deferred
+  until after completion, 20/20 idle close synchronous, 5/5 error path)
+- 300 single-frame + 300 multi-frame virtual_ncidev teardown race loops
+  (600/600 deactivations, 0 timeouts, 0 KASAN/LOCKDEP/WARNING reports)
+
 Fixes: 23b7869c0fd0 ("NFC: add the NFC socket raw protocol")
 Cc: stable@vger.kernel.org
 Signed-off-by: Bin Luo <luob87709@gmail.com>
 ---
 Changes in v5:
-- In rawsock_sendmsg(), return sock_error(sk) ? : -EPIPE when
-  SEND_SHUTDOWN is set so pending NFC driver errors are not masked.
-- Clarify in the commit message that the locked __skb_dequeue() and NULL
-  check in rawsock_tx_work() are defensive hardening.
+- No code changes from v4.
 
 Changes in v4:
 - Resend with 8bit transfer encoding; v3 failed to apply because
   quoted-printable mangled '==' into '='. No code changes from v3.
 
 Changes in v3:
-- In rawsock_report_error(), write sk->sk_err with WRITE_ONCE() before
-  acquiring sk_write_queue.lock so waiters woken by sock_wfree() during
-  write-queue purging see the NFC error instead of -EPIPE.
-- Drop the inaccurate rawsock_release() mention from the race 2
-  description and fix the second Fixes tag to 23b7869c0fd0.
+- Fix race with in-flight driver completions (such as pn533 resp_q
+  handling) by tracking tx_in_flight under sk_write_queue.lock and
+  deferring nfc_deactivate_target() to a dedicated unbound rawsock_wq
+  work item when close() occurs while an exchange is still in flight.
 - Normalize From:/Signed-off-by: author metadata.
 
 Changes in v2:
 - Resend cleanly via b4 web relay and include both dependent rawsock
   patches as a threaded series.
- net/nfc/rawsock.c | 46 +++++++++++++++++++++++++++++++---------------
- 1 file changed, 31 insertions(+), 15 deletions(-)
+ net/nfc/nfc.h     |  3 ++
+ net/nfc/rawsock.c | 73 ++++++++++++++++++++++++++++++++++++++++-------
+ 2 files changed, 66 insertions(+), 10 deletions(-)
 
+diff --git a/net/nfc/nfc.h b/net/nfc/nfc.h
+index 82c5dfd..2819ccd 100644
+--- a/net/nfc/nfc.h
++++ b/net/nfc/nfc.h
+@@ -29,7 +29,10 @@ struct nfc_rawsock {
+ 	struct nfc_dev *dev;
+ 	u32 target_idx;
+ 	struct work_struct tx_work;
++	struct work_struct deact_work;
+ 	bool tx_work_scheduled;
++	bool tx_in_flight;
++	bool deact_pending;
+ };
+ 
+ struct nfc_sock_list {
 diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
-index f7d7a59..cd855e0 100644
+index cd855e0..f00a01d 100644
 --- a/net/nfc/rawsock.c
 +++ b/net/nfc/rawsock.c
-@@ -34,25 +34,25 @@ static void nfc_sock_unlink(struct nfc_sock_list *l, struct sock *sk)
- 	write_unlock(&l->lock);
- }
+@@ -20,6 +20,18 @@ static struct nfc_sock_list raw_sk_list = {
+ 	.lock = __RW_LOCK_UNLOCKED(raw_sk_list.lock)
+ };
  
--static void rawsock_write_queue_purge(struct sock *sk)
-+static void __rawsock_write_queue_purge(struct sock *sk)
++static struct workqueue_struct *rawsock_wq;
++
++static void rawsock_deact_work(struct work_struct *work)
++{
++	struct nfc_rawsock *rsk = container_of(work, struct nfc_rawsock,
++					       deact_work);
++	struct sock *sk = &rsk->sk;
++
++	nfc_deactivate_target(rsk->dev, rsk->target_idx, NFC_TARGET_MODE_IDLE);
++	sock_put(sk);
++}
++
+ static void nfc_sock_link(struct nfc_sock_list *l, struct sock *sk)
  {
- 	pr_debug("sk=%p\n", sk);
+ 	write_lock(&l->lock);
+@@ -68,6 +80,8 @@ static int rawsock_release(struct socket *sock)
+ 		nfc_sock_unlink(&raw_sk_list, sk);
  
--	spin_lock_bh(&sk->sk_write_queue.lock);
- 	__skb_queue_purge(&sk->sk_write_queue);
- 	nfc_rawsock(sk)->tx_work_scheduled = false;
--	spin_unlock_bh(&sk->sk_write_queue.lock);
- }
- 
- static void rawsock_report_error(struct sock *sk, int err)
- {
- 	pr_debug("sk=%p err=%d\n", sk, err);
- 
-+	WRITE_ONCE(sk->sk_err, -err);
-+	spin_lock_bh(&sk->sk_write_queue.lock);
- 	sk->sk_shutdown = SHUTDOWN_MASK;
--	sk->sk_err = -err;
--	sk_error_report(sk);
-+	__rawsock_write_queue_purge(sk);
-+	spin_unlock_bh(&sk->sk_write_queue.lock);
- 
--	rawsock_write_queue_purge(sk);
-+	sk_error_report(sk);
- }
- 
- static int rawsock_release(struct socket *sock)
-@@ -73,9 +73,11 @@ static int rawsock_release(struct socket *sock)
+ 	if (sk->sk_state == TCP_ESTABLISHED) {
++		bool do_deact = false;
++
+ 		/* Prevent rawsock_tx_work from starting new transmits and
+ 		 * wait for any in-progress work to finish.  This must happen
  		 * before the socket is orphaned to avoid a race where
- 		 * rawsock_tx_work runs after the NCI device has been freed.
- 		 */
-+		spin_lock_bh(&sk->sk_write_queue.lock);
- 		sk->sk_shutdown |= SEND_SHUTDOWN;
-+		__rawsock_write_queue_purge(sk);
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
+@@ -78,6 +92,18 @@ static int rawsock_release(struct socket *sock)
+ 		__rawsock_write_queue_purge(sk);
+ 		spin_unlock_bh(&sk->sk_write_queue.lock);
  		cancel_work_sync(&nfc_rawsock(sk)->tx_work);
--		rawsock_write_queue_purge(sk);
++
++		spin_lock_bh(&sk->sk_write_queue.lock);
++		if (nfc_rawsock(sk)->tx_in_flight)
++			nfc_rawsock(sk)->deact_pending = true;
++		else
++			do_deact = true;
++		spin_unlock_bh(&sk->sk_write_queue.lock);
++
++		if (do_deact)
++			nfc_deactivate_target(nfc_rawsock(sk)->dev,
++					      nfc_rawsock(sk)->target_idx,
++					      NFC_TARGET_MODE_IDLE);
  	}
  
  	sock_orphan(sk);
-@@ -168,7 +170,8 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
+@@ -153,6 +179,7 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
+ 					   int err)
+ {
+ 	struct sock *sk = (struct sock *) context;
++	bool defer_deact = false;
+ 
+ 	BUG_ON(in_hardirq());
+ 
+@@ -170,14 +197,22 @@ static void rawsock_data_exchange_complete(void *context, struct sk_buff *skb,
  		goto error_skb;
  
  	spin_lock_bh(&sk->sk_write_queue.lock);
--	if (!skb_queue_empty(&sk->sk_write_queue))
-+	if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
-+	    !skb_queue_empty(&sk->sk_write_queue))
- 		schedule_work(&nfc_rawsock(sk)->tx_work);
- 	else
- 		nfc_rawsock(sk)->tx_work_scheduled = false;
-@@ -195,12 +198,20 @@ static void rawsock_tx_work(struct work_struct *work)
- 
- 	pr_debug("sk=%p target_idx=%u\n", sk, target_idx);
- 
-+	spin_lock_bh(&sk->sk_write_queue.lock);
- 	if (sk->sk_shutdown & SEND_SHUTDOWN) {
--		rawsock_write_queue_purge(sk);
-+		__rawsock_write_queue_purge(sk);
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
- 		return;
- 	}
- 
--	skb = skb_dequeue(&sk->sk_write_queue);
-+	skb = __skb_dequeue(&sk->sk_write_queue);
-+	if (!skb) {
+-	if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
+-	    !skb_queue_empty(&sk->sk_write_queue))
++	nfc_rawsock(sk)->tx_in_flight = false;
++	if (nfc_rawsock(sk)->deact_pending) {
 +		nfc_rawsock(sk)->tx_work_scheduled = false;
-+		spin_unlock_bh(&sk->sk_write_queue.lock);
-+		return;
-+	}
-+	spin_unlock_bh(&sk->sk_write_queue.lock);
- 	kcov_remote_start_common(skb_get_kcov_handle(skb));
- 
- 	sock_hold(sk);
-@@ -239,14 +250,19 @@ static int rawsock_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
- 	}
- 
- 	spin_lock_bh(&sk->sk_write_queue.lock);
--	__skb_queue_tail(&sk->sk_write_queue, skb);
--	if (!nfc_rawsock(sk)->tx_work_scheduled) {
--		schedule_work(&nfc_rawsock(sk)->tx_work);
--		nfc_rawsock(sk)->tx_work_scheduled = true;
-+	if (sk->sk_shutdown & SEND_SHUTDOWN) {
-+		rc = sock_error(sk) ? : -EPIPE;
-+		kfree_skb(skb);
++		defer_deact = true;
++	} else if (!(sk->sk_shutdown & SEND_SHUTDOWN) &&
++		   !skb_queue_empty(&sk->sk_write_queue)) {
+ 		schedule_work(&nfc_rawsock(sk)->tx_work);
+-	else
 +	} else {
-+		__skb_queue_tail(&sk->sk_write_queue, skb);
-+		if (!nfc_rawsock(sk)->tx_work_scheduled) {
-+			schedule_work(&nfc_rawsock(sk)->tx_work);
-+			nfc_rawsock(sk)->tx_work_scheduled = true;
-+		}
- 	}
+ 		nfc_rawsock(sk)->tx_work_scheduled = false;
++	}
  	spin_unlock_bh(&sk->sk_write_queue.lock);
  
--	return len;
-+	return rc ? : len;
+-	sock_put(sk);
++	if (defer_deact)
++		queue_work(rawsock_wq, &nfc_rawsock(sk)->deact_work);
++	else
++		sock_put(sk);
+ 	return;
+ 
+ error_skb:
+@@ -185,7 +220,15 @@ error_skb:
+ 
+ error:
+ 	rawsock_report_error(sk, err);
+-	sock_put(sk);
++	spin_lock_bh(&sk->sk_write_queue.lock);
++	nfc_rawsock(sk)->tx_in_flight = false;
++	defer_deact = nfc_rawsock(sk)->deact_pending;
++	spin_unlock_bh(&sk->sk_write_queue.lock);
++
++	if (defer_deact)
++		queue_work(rawsock_wq, &nfc_rawsock(sk)->deact_work);
++	else
++		sock_put(sk);
  }
  
- static int rawsock_recvmsg(struct socket *sock, struct msghdr *msg, size_t len,
+ static void rawsock_tx_work(struct work_struct *work)
+@@ -211,6 +254,7 @@ static void rawsock_tx_work(struct work_struct *work)
+ 		spin_unlock_bh(&sk->sk_write_queue.lock);
+ 		return;
+ 	}
++	nfc_rawsock(sk)->tx_in_flight = true;
+ 	spin_unlock_bh(&sk->sk_write_queue.lock);
+ 	kcov_remote_start_common(skb_get_kcov_handle(skb));
+ 
+@@ -219,6 +263,9 @@ static void rawsock_tx_work(struct work_struct *work)
+ 			       rawsock_data_exchange_complete, sk);
+ 	if (rc) {
+ 		rawsock_report_error(sk, rc);
++		spin_lock_bh(&sk->sk_write_queue.lock);
++		nfc_rawsock(sk)->tx_in_flight = false;
++		spin_unlock_bh(&sk->sk_write_queue.lock);
+ 		sock_put(sk);
+ 	}
+ 	kcov_remote_stop();
+@@ -332,12 +379,8 @@ static void rawsock_destruct(struct sock *sk)
+ {
+ 	pr_debug("sk=%p\n", sk);
+ 
+-	if (sk->sk_state == TCP_ESTABLISHED) {
+-		nfc_deactivate_target(nfc_rawsock(sk)->dev,
+-				      nfc_rawsock(sk)->target_idx,
+-				      NFC_TARGET_MODE_IDLE);
++	if (sk->sk_state == TCP_ESTABLISHED)
+ 		nfc_put_device(nfc_rawsock(sk)->dev);
+-	}
+ 
+ 	skb_queue_purge(&sk->sk_receive_queue);
+ 
+@@ -377,7 +420,10 @@ static int rawsock_create(struct net *net, struct socket *sock,
+ 		nfc_sock_link(&raw_sk_list, sk);
+ 	else {
+ 		INIT_WORK(&nfc_rawsock(sk)->tx_work, rawsock_tx_work);
++		INIT_WORK(&nfc_rawsock(sk)->deact_work, rawsock_deact_work);
+ 		nfc_rawsock(sk)->tx_work_scheduled = false;
++		nfc_rawsock(sk)->tx_in_flight = false;
++		nfc_rawsock(sk)->deact_pending = false;
+ 	}
+ 
+ 	return 0;
+@@ -437,12 +483,19 @@ int __init rawsock_init(void)
+ {
+ 	int rc;
+ 
++	rawsock_wq = alloc_workqueue("nfc_rawsock", WQ_UNBOUND, 0);
++	if (!rawsock_wq)
++		return -ENOMEM;
++
+ 	rc = nfc_proto_register(&rawsock_nfc_proto);
++	if (rc)
++		destroy_workqueue(rawsock_wq);
+ 
+ 	return rc;
+ }
+ 
+ void rawsock_exit(void)
+ {
++	destroy_workqueue(rawsock_wq);
+ 	nfc_proto_unregister(&rawsock_nfc_proto);
+ }
 -- 
 2.43.0
 
