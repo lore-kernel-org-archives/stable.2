@@ -1,48 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451767;
-	b=AiVFkob7GKiJpF2TotY48lz+xWrhqKp7cxbs9pzrdgO+7TEz5ZBzysxfk1vItRu1n4Li
-	 Au6YQKBk5Ih+R2mB6h214Qam+AeNoaP8BkDzRU3SXmn84k4qDx5pNY6GWLbzduAXOK7+s
-	 siN1mIdCHNS7itNgLkMiNFVPg4D2lN3v/NEo4R0RIeQ7rzt9j1U1nOdwBiuxs77dY7poi
-	 2BybZThDypyrKbU7l0AJq9wc/RbSDSnYfJB8QnzlRl6sEXUSKxnWSNMgIwiQQBIg3cFim
-	 ojCzNbX1rG9O6W+/CQnI13jQOgUsjkgohqYUtAyp7gbp8YkJLj+F/3n/epBOiWMUubA==
+	t=1797451776;
+	b=wmOHHr1jXzVys6kOXVFv4g+Zlwb50ahTGNeNYtfvSaP+HpeErxSFPhe/El4z/YPVHjyh
+	 XHR1pzgaFjds16ccQ4kImPk+ByB2Fb1Ug4o/RynnBjsTVozoSiUl3CYS0wH+cya6zOn6s
+	 nvrTs1nsFs+xbSbRcVZuNCKeTay4EoDs3h6ZbTrTSL8GqZdyO2MrIJCzH47nQYD8HKPzX
+	 ZIYt8TfwiUFY3bLuYQYCkMUFUCDE41uLQd+oglUf/hiMY0QSSUuUvwmRrkt91znoaj8Ra
+	 0nZQirCU6WFsDr9i15ui1OP0A5eGSfCSnpYPU9+TnLZwrvxqDA+koJkoQIMYTIFxk0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451767;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=6rUJd6bJOC3I5zSbdaLc1O24YKQLUXp/WJfCS9NTqLc=;
-	b=KOrAoLpzvji9NlIJQUrrIN+asc8D+Tjh5z15X8G7qCwTC4Rfgv3K8qZNGV9BIyMBX2fX
-	 271uPgr3jPqTb0FNVIfs6m2mp/FLerCFTrdC4LxmyhDthuLZoT+1nhe8aF5ikRm6yhkZX
-	 tpLUW3Ed0Wu9y6eKm8YMCdjBZ9kjPVyPpDOVpPBEAL4KZjrSBu6QgnltcR1Vx8H1BSkT4
-	 BqawgQ6ai9YaustVAbYCrJSTrhQUiWtxUOQ97m3inX1fB5RH6CANV4KZGKIJNwVQ9vO/C
-	 RObfwFmgZkxRjIO3ttSP55fItsKKRvV3Kf/34laDvRruhIlkYFM73RKSi4elZ8PLFaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451776;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4fbnlzcqpMtj1YNxW5hZse6ACxwvKedDOvzETyHXVGA=;
+	b=GcN2WZ3Y+iXw4Z08y+14dAM5w1xiEZoQQiNfCvGyrl8/NaAZCde9kvG38pfguu7BfH0w
+	 SIVltE2Kmj8Ndt9z8RZPbXvS9v/JTJxZiZaci3oFvxm/wgA6TDDKHq/DH0sfCLznVxxBY
+	 deJEYeOO5VWoTXjs7MVb8BL9KTrU8GLiei5IjEl6ZIY1ETgGz+ch6O/OJvRowvUzvWvaJ
+	 yLAFVhz2SRLwzZlAdRKr+v0pmUkuP2+7DvTuzrQNFWmAhc6pXcsdvAMrIUgejbzH+33p8
+	 7EFrpSuNx5acZzfjEVU4qBx9eEXDFWC6PxcXjYZRRyTQJ4SVcuKZWNdZY3B7SLG5ijQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ianO/MyC";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7ZCuU0p;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD17606A68C;
-	Wed, 16 Dec 2026 20:09:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC7F7606A695
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:09:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC7F7606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ianO/MyC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 58D381F00936;
-	Wed, 16 Dec 2026 20:09:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451766;
-	bh=6rUJd6bJOC3I5zSbdaLc1O24YKQLUXp/WJfCS9NTqLc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=ianO/MyCaNQCB3mqnyLs6X9/i5VIayWPz4Fy1dkbpP3bI3EHkVSHTaJE48gC70rTk
-	 PaCYS4HfUb8k61r15GYstP0/2b+f8pT+rFtuzHcNTxrN41ynKdnBIW+5yfHdfj7ZFR
-	 eM1fOSLlj4k0cirNjjiM/hmiI7q3xUIIlF+HIQWfXHbaW9ETaVAkSRzolYXnd8wxYl
-	 clIdQjByWh6XQS1/RsXF0YzJBT0bfA6b51zoCXnZ+geK+tu7ACsP+0o605NeunM6vz
-	 L6vsUHEsMK+JcGocsFtOGoGBguI7MMRi9mF54T9ahUswJMtLYyYdkvCaiQNo4xhc81
-	 k7cfSwKvp2AwQ==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:24 +0100
-Subject: [PATCH 24/28] mm/memory: compute vmf.pmd after checking the PUD
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7ZCuU0p
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so618135e9.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:09:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797451770; x=1798056570; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4fbnlzcqpMtj1YNxW5hZse6ACxwvKedDOvzETyHXVGA=;
+        b=Q7ZCuU0pAvMfYF7yy2eAle0H8GNUb0QpfkpeMXQDGzBkt4nemzC8BZ2EVoyTmaV3+i
+         k9blFUuliNc5ROLGoGlsr+eQpW9nxO31D4Wh0gm3U5cDuT+P/d3yOWd3Q70nVShF53QI
+         o8d6hgYuVPYnENDG4na91/gEIq+1QE8FhdWlG1HxE3GedgbItbyl+N9Ce+BrCQdWgrw7
+         Fm3Ee/y8SHzv0a1B/auc42KSmNptPryk3weT1L05E/fqrTHX3tpJus5ZLsXjG7F3tuYD
+         b+yF27S1FVBCKk+uXKCNkpYiiLuW5ajW1pJHx+5nicnKBHD/zyXrxzJ/IrjkFQ8eHWmI
+         7f6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797451770; x=1798056570;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4fbnlzcqpMtj1YNxW5hZse6ACxwvKedDOvzETyHXVGA=;
+        b=r6NIP8OZIc0PlqP0jThatv9Bx2mMhfLKlR0RiWMD9uCzzOCxOR2lJy4iv+Nnp0ce53
+         c6RYoilTOCOclz1GGLyQxaXxyiD5luR2tX6PBVEoyuj2tD0q4+4p6UqV/DSMRxra7njQ
+         VPD4f20epWamKk/cN2RTM2xU3GGBv1ZDra2YhGOs0c+5wqLenNN5p+mHhzNn1NuVBzSH
+         y6/Sjz9ZnlpV3At604W0CKtxSKXVmAIDby6yhnD1aEFrNrdkBZvGtXFhRDqFvMJJIbZH
+         bBjkUpPwdB9KnW7797syX1gjsoVMcWDwfVRLjiVULDC2YPlcbEVL6fQ0xJwhQtQ+SH/K
+         O24Q==
+X-Forwarded-Encrypted: i=1; AL+hErF1ysmZT5EuB+2k88V3IQGpR6Ap4oZ8p3SsbG0qApnUjJV12Mbe4kmWZAPSSqpDsRsnGBGz5jY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHQyWZISv9GWBZAWX95Or1IO7LWQ+Kk2EIv6Xv1IVutzcX7vcx3
+	7chYyFTD+DeZnAtjmxrBcpDOn0wjzLw/Bcc27TI1cRiwDrHAGn8NCsqM
+X-Gm-Gg: AZFdTZeS1l/S2wvCv56T82D75Q7GD9eCMdAjIVuScstHhxqolmhV2Q4mJNXYwWD/isI
+	OucESUiis1EJYBlknWU9QgpESwhkW7sNtNUq5/Jpz8xyTjoEzIYpx8hbWNvuRL+A7SGEpsPc5BB
+	W3EezknrRbdBwOq3IxL6aiawmdU2uMGQLxCLijsO5e3kh8IOZ86Q2gLYagGT+UrfXkG1RCgjTkQ
+	M47odhJLg0xOQPvY4wd3cZeQ4y2nH4fC1eDQGmZSO/Klw+8aG82IzfcpxsRukvMiGUpemN8zhYl
+	wTkNuVDf4h2ASfpOhKlEGCkwagnEDa2MjgKLju9PYb2DqK+MoE4vcYUHiPN+DhAmp+f5F7oPqJ0
+	nF7nO1vgFJ7ZmgBVePaNC9sXzBHEM5/sks/Pj0Asig41GF/PQ10RC4kYPMFCDsQcCtVWG28L29K
+	S3xcGonCjgjutrYTHdO4xQ5YHVw5kg9ZlKBVTpntvXl8QFKbrNlAfcN4a+pDXJDc6oc3OOEoNo4
+	CqY4IVg4sr3rKwwmvcyMEBDO5uvSaUk858iaMh5+tzHPwaExB0NK0CHV/wGJjqWLvAUley/53Kd
+	reAgY13CElkkpPPtw1Jk4XeKDVjAV58dTCismUxVnHKqX4dPAzy8CVTd5a24VpG+aSI+p1vx4aE
+	TOP3hwMinm8Le1Med7A==
+X-Received: by 2002:a05:600c:a44:b0:4bc:549a:d61 with SMTP id 5b1f17b1804b1-4bd936b2679mr67101245e9.12.1797451770244;
+        Wed, 16 Dec 2026 12:09:30 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8a50d642sm151299855e9.5.2026.12.16.12.09.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 12:09:29 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	linux-serial@vger.kernel.org
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] serial: 8250: Keep driver capabilities in autoconfig()
+Date: Wed, 16 Dec 2026 21:09:27 +0100
+Message-ID: <20261216200927.3603489-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,113 +100,110 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-24-294d43c772ab@kernel.org>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
-In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
-To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
- Naman Jain <namjain@linux.microsoft.com>, 
- Michael Kelley <mhklinux@outlook.com>, 
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
- Gerd Hoffmann <kraxel@redhat.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
- Kemeng Shi <shikemeng@huaweicloud.com>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- "David Hildenbrand (Arm)" <david@kernel.org>, 
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1976; i=david@kernel.org;
- h=from:subject:message-id; bh=CuAF2MbMCLQo5dmBT+wXec18SpUsRdfCKzjx/aWGhd0=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3jXuYP5S+lJB3VHDwPxGhUD/hpA+a0NWpqndq/95h
- LS+4z3bUcrCIMbBICumyBIUfN/g5ct1tdVufMwwc1iZQIYwcHEKwET+f2NkmHOzaK7GPp3tYopP
- Tn9SDOmPc5LrOFfxVuSqyO81vC3F5xj+R+X99lqw6+IRgTZpDvuJuw7+DZcMMO0oLHM10di+Xiy
- aBwA=
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+Content-Transfer-Encoding: 8bit
 
-From: Chris Mason <mason@kernel.org>
+autoconfig() clears up->capabilities and sets only the bits of the
+detected port type. This drops the bits that drivers set and that are
+never probed: UART_CAP_RPM, UART_CAP_IRDA, UART_CAP_MINI and
+UART_CAP_NOTEMT.
 
-In __handle_mm_fault(), pmd_alloc() computes vmf.pmd from the PUD entry,
-and we only afterwards check through pud_trans_unstable() whether the PUD
-entry actually points to a PMD table. Commit 625110b5e9da ("mm/memory.c:
-fix a huge pud insertion race during faulting") added the check, but only
-after computing vmf.pmd.
+autoconfig() runs at registration when the port type is not fixed, and
+on TIOCSERCONFIG for every port. For example, a DesignWare UART whose
+CPR reads 0 loses UART_CAP_NOTEMT at registration. The em485 code then
+waits for a TEMT interrupt that never comes and RTS stays asserted. On
+the Allwinner T113-S3 the RS485 transceiver keeps driving the bus.
 
-However, as page faults and some other operations (e.g., MADV_DONTNEED)
-only hold the VMA or mmap lock in read mode, a PUD leaf (e.g.,
-device-dax) observed by pmd_alloc() can get zapped and replaced by a PMD
-table, for example, through a racing page fault, before we call
-pud_trans_unstable(). Consequently, we would treat memory mapped by the
-PUD leaf as a PMD table.
+Clear only the probed bits in autoconfig(). In serial8250_do_startup()
+and serial8250_set_defaults(), set the bits of the port type also when
+only driver bits are set, as after an early return of autoconfig().
 
-Let's fix it by computing vmf.pmd only after pud_trans_unstable()
-observed a PMD table, which cannot go away while we hold the VMA or mmap
-lock.
-
-This has low urgency, as it is very hard to trigger and requires PUD
-leaves. Still CC stable, as the fix is simple.
-
-Fixes: a00cc7d9dd93 ("mm, x86: add support for PUD-sized transparent hugepages")
+Fixes: 5ff33917faca7 ("serial: 8250_dwlib: Implement SW half duplex support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Chris Mason <mason@kernel.org>
-[ david: simplify code and description ]
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
- mm/memory.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Changes in v2:
+- Keep the driver bits in up->capabilities instead of saving and
+  restoring them: no write outside the port lock, no time with
+  UART_CAP_RPM cleared, and the bits stay on the early returns and on
+  PORT_UNKNOWN. (Sashiko review)
+- serial8250_do_startup() and serial8250_set_defaults(): set the bits
+  of the port type also when only driver bits are set.
+- Not changed, on purpose:
+  - UART_CAP_AFE, EFR, UUE and RTOIE stay out of the mask. autoconfig()
+    and uart_config[] also set them, so keeping them would carry the
+    bits of one probe over to the next.
+  - TIOCSERCONFIG on UPF_FIXED_TYPE ports still resets the type,
+    fifosize and tx_loadsz. That is an older, separate issue.
+  - UART_CAP_NOTEMT of PORT_16550A_FSL64 can stay after the port is
+    moved with TIOCSSERIAL and probed again. The only effect is an
+    RS485 stop on the timer, which works on every UART.
+- Capitalize the subject and add () to the function name.
+- Link to v1: https://lore.kernel.org/r/20261216153555.3036905-1-angelo.compagnucci@gmail.com
 
-diff --git a/mm/memory.c b/mm/memory.c
-index 94d9ef5135690..917dfcd041132 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -6886,14 +6886,15 @@ static vm_fault_t __handle_mm_fault(struct vm_area_struct *vma,
- 		}
+ drivers/tty/serial/8250/8250.h      |  4 ++++
+ drivers/tty/serial/8250/8250_port.c | 13 +++++++------
+ 2 files changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
+index 6225027ed7b43..899f901de6d36 100644
+--- a/drivers/tty/serial/8250/8250.h
++++ b/drivers/tty/serial/8250/8250.h
+@@ -93,6 +93,10 @@ enum uart_port_type {
+ 					 */
+ #define UART_CAP_NOTEMT	BIT(18)	/* UART without interrupt on TEMT available */
+ 
++/* Set by drivers, never probed: autoconfig() keeps them */
++#define UART_CAP_DRIVER_MASK	(UART_CAP_RPM | UART_CAP_IRDA | \
++				 UART_CAP_MINI | UART_CAP_NOTEMT)
++
+ #define UART_BUG_QUOT	BIT(0)	/* UART has buggy quot LSB */
+ #define UART_BUG_TXEN	BIT(1)	/* UART has buggy TX IIR status */
+ #define UART_BUG_NOMSR	BIT(2)	/* UART has buggy MSR status bits (Au1x00) */
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 462441237a90b..6b384778a4496 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -1092,7 +1092,7 @@ static void autoconfig(struct uart_8250_port *up)
+ 	 */
+ 	uart_port_lock_irqsave(port, &flags);
+ 
+-	up->capabilities = 0;
++	up->capabilities &= UART_CAP_DRIVER_MASK;
+ 	up->bugs = 0;
+ 
+ 	if (!(port->flags & UPF_BUGGY_UART)) {
+@@ -1190,7 +1190,8 @@ static void autoconfig(struct uart_8250_port *up)
+ 
+ 	port->fifosize = uart_config[up->port.type].fifo_size;
+ 	old_capabilities = up->capabilities;
+-	up->capabilities = uart_config[port->type].flags;
++	up->capabilities = uart_config[port->type].flags |
++			   (up->capabilities & UART_CAP_DRIVER_MASK);
+ 	up->tx_loadsz = uart_config[port->type].tx_loadsz;
+ 
+ 	if (port->type != PORT_UNKNOWN) {
+@@ -2306,8 +2307,8 @@ int serial8250_do_startup(struct uart_port *port)
+ 		port->fifosize = uart_config[port->type].fifo_size;
+ 	if (!up->tx_loadsz)
+ 		up->tx_loadsz = uart_config[port->type].tx_loadsz;
+-	if (!up->capabilities)
+-		up->capabilities = uart_config[port->type].flags;
++	if (!(up->capabilities & ~UART_CAP_DRIVER_MASK))
++		up->capabilities |= uart_config[port->type].flags;
+ 	up->mcr = 0;
+ 
+ 	if (port->iotype != up->cur_iotype)
+@@ -3225,8 +3226,8 @@ void serial8250_set_defaults(struct uart_8250_port *up)
+ 			up->port.fifosize = uart_config[type].fifo_size;
+ 		if (!up->tx_loadsz)
+ 			up->tx_loadsz = uart_config[type].tx_loadsz;
+-		if (!up->capabilities)
+-			up->capabilities = uart_config[type].flags;
++		if (!(up->capabilities & ~UART_CAP_DRIVER_MASK))
++			up->capabilities |= uart_config[type].flags;
  	}
  
--	vmf.pmd = pmd_alloc(mm, vmf.pud, address);
--	if (!vmf.pmd)
-+	if (!pmd_alloc(mm, vmf.pud, address))
- 		return VM_FAULT_OOM;
- 
- 	/* Huge pud page fault raced with pmd_alloc? */
- 	if (pud_trans_unstable(vmf.pud))
- 		goto retry_pud;
- 
-+	vmf.pmd = pmd_offset(vmf.pud, address);
-+
- 	if (pmd_none(*vmf.pmd) &&
- 	    thp_vma_allowable_order(vma, vm_flags, TVA_PAGEFAULT, PMD_ORDER)) {
- 		ret = create_huge_pmd(&vmf);
-
+ 	set_io_from_upio(port);
 -- 
-2.56.1
+2.53.0
 
