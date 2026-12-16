@@ -1,58 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440145;
-	b=I0NUvoQj6L2rPwZ3kCGGeqxNsDj5o67/FJe8pihPneGDhjooedzlXkHZF7Gr4bBDPC+T
-	 e9ASSPTUCMJ5ucoFnMkq4jUgLpNomtOm+X5Stfk65j+B5cnGf4iXqiG8WtQdmifLPNZTY
-	 x1CTK3D69beXWBNKOzjt61dsMdj1Oj1IheLkUP+Tq4R/mupdl6s9Te7BnBWxG7YU0vdWU
-	 JBWAJZazXuVJNE58y2Pk/LFHckyMUMjVmLxCIbNQagY5TcFZc1g/gyLLgPkHK3H04jXSe
-	 NgVZk5P4FP8HCYR0zBa07L6IRNxSCU6DeaXp3IvUaObtui8ZUSP2VmG4NdmRbJTMpUg==
+	t=1797440146;
+	b=NzJbR/zaKhMpchqPjn5d3qqVrOAL/quOQFOh59BxzHAB/YrpfY8VCf/vLGBkpj4DzLTr
+	 5CA8LVWwkWXsMNNgzzka5lkZ5sft3IwkByqr9ctA18o2rfdEB10L0jUUIsVSsMVtHGhLz
+	 Eb0FyV7iSwQH8yyx8323Vc0YiuMeEYp+PosIRH37/QBxTanx7AyHYpzMaOGwzRuMP4Cfa
+	 EP5noAUxd0vfk2of+//E71+ytA3eLIRypWw28xDGd24Z66rPuPg57kW3L2rQspe3LD/P1
+	 A96DlYHzx4Pv0CLpmXlTz6jV6nV0fnLQf5FvurIGVlQHiklhMSB68y11bhI8YoKJi7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440145;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TGWWZtdpueabL3ThLNqyF2+J3fqAv5WujXLjneby1lY=;
-	b=l2/keCiFG+vEMNm7RHvnk05ZRekc//dN8a0MW5wPnoxT3ZfMGqQoxs4hF3iicxVk8qH4
-	 M4G6aohLBypW4MQUa63CzFBVtHFqPdstHDUIYxXTZ9Vi98rig/r9/MpkucbchYi3idY9q
-	 clpTNC6c54NLz5Rnjmfz1v0wDMrvC3EoOqcmWvYUMgFdY+13o/og6pWckdBoQ94E8QmyZ
-	 u04fiPqZDZ0t1DkretFEq7Bx/d1aUp1yeXLYbkeI4l9KdpZn8bFKo0nK2M0N8AapEySDG
-	 AgxbDrTiuN5MySh8mmKeY1WAmW9ftB6LG/R4xg887oAtO53GyhbdMiRTTfg3Tagfyhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440146;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=+5J7k8tSPCF+yi7Kj8t3pIFWT7Tup+G7quanoWCuCQM=;
+	b=1H3OZN8gGyAEiZKuULuDN+cbptW5XWArsXk5QnpuANEUEq0Iig6p8Tm8cK8YuUMLKmu+
+	 wDdmIsu0Tz50tZ3cLL+Dm8AFBgwWDOTeHFWRAnMNx84VqKWMN8jLoxfvUIcdUQBE2+kVq
+	 1uWIGRx1hlQ5Gt3hIQGQIVvzwRV3xH5lC3bxBFXdlybeQk4gKNdges8q94Sv1uG2FsX2X
+	 gttpB9UkvtCgPMm9YReZ4JnPhZcxd2KmYTmrCl5PBV3LdBvzWYAYZ6NH0VYQnEh3fu3Pw
+	 dsk4OiXn6o6gXPe45+wm1HX9i+lwri2MsLHINfbIPQ9Y/elzV/vO/ygq5Go4Y4+1mow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PtA9bmTI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0WaOs67;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A08A0606A31D;
-	Wed, 16 Dec 2026 16:55:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B2DD606A326;
+	Wed, 16 Dec 2026 16:55:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PtA9bmTI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2B6D1F01566;
-	Wed, 16 Dec 2026 16:55:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440145;
-	bh=TGWWZtdpueabL3ThLNqyF2+J3fqAv5WujXLjneby1lY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PtA9bmTIL8fYZ5Fbb3OUmhvQ62q6SUSitEOtcX6Nyfeq/T5tgJxQd6FBz6sNXyco/
-	 vrgfm0Yc73d17a+Uih60zh+Qok5qW8JuSqeReZZjLHKL06cq1yCrV82wQcYbimlIKF
-	 /LK34MWN2FRUo+/lZK9SjQA9LlqnShp9ePhJwKbg=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Niklas Neronin <niklas.neronin@linux.intel.com>,
-	Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 948/986] usb: xhci: remove redundant xhci pointer from endpoint struct
-Date: Wed, 16 Dec 2026 15:53:27 +0100
-Message-ID: <20261216145351.708271830@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-References: <20261216145329.350441726@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z0WaOs67
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 511CD1F01565;
+	Wed, 16 Dec 2026 16:55:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797440145;
+	bh=+5J7k8tSPCF+yi7Kj8t3pIFWT7Tup+G7quanoWCuCQM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Z0WaOs67I7peIvv5wHhStXI3/QPFGw05W786e3ICbM41gSDCAESLRMe4rQkmM/qSI
+	 pX6xzN0C+yh4F6ZFSnqi05EtKKcxLLBHbOz9WsZ0m1HcvjXGoD2asUSc7U0fNaDLGB
+	 oiQp//Eg+RWsPvTf2k9PKnfPIEDOrAyw0DNp7GHDXxNy7u0mEByKsYUHebErKpdwQL
+	 GuCqLWGVm5gJ56fjzFW8sbiXaremtCbAbCjJdVbbfVLG9eXTiAVOF1d24s8lYSYXvf
+	 oWOxhZ/DTBZXgYCwRH6g4KexrtbhCU6O2Q1WGwFet4C1FE7Dqx8+THv1InAJ8i/P8k
+	 iw6eEBlzNZquw==
+Message-ID: <5eea7de9-9765-415b-b0c1-27476aa85b9b@kernel.org>
+Date: Wed, 16 Dec 2026 17:55:36 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,247 +51,95 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] mm: yet further AI fixes
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Suren Baghdasaryan
+ <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>,
+ Hugh Dickins <hughd@google.com>, =?UTF-8?B?SsOpcsO0bWUgR2xpc3Nl?=
+ <jglisse@redhat.com>, Felix Kuehling <Felix.Kuehling@amd.com>,
+ Alex Sierra <alex.sierra@amd.com>, Alistair Popple <apopple@nvidia.com>,
+ SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>,
+ Josef Bacik <josef@toxicpanda.com>, linux-mm@kvack.org,
+ linux-doc@vger.kernel.org, stable@vger.kernel.org
+References: <20261215-some-more-ai-fixes-v1-0-e6449ef993cc@kernel.org>
+ <20261215114020.d1859b9c19f54898e40f0e14@linux-foundation.org>
+ <ayJwZ_lXFziZ-a6L@gremlin> <91598e01-5d09-4a5b-b279-2146d49c4a50@kernel.org>
+ <ayKqwb6grRyYb9O2@gremlin> <0faaeae9-8d48-4953-9807-5c38a51f909f@kernel.org>
+ <ayK77pNp1yj5vukG@gremlin>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <ayK77pNp1yj5vukG@gremlin>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+On 12/16/26 17:28, Lorenzo Stoakes (ARM) wrote:
+> On Wed, Dec 16, 2026 at 05:22:25PM +0100, David Hildenbrand (Arm) wrote:
+>> On 12/16/26 16:14, Lorenzo Stoakes (ARM) wrote:
+>>>
+>>> Ack, no problem!
+>>
+>> Essentially: not trying to make Linus angry by sneaking stuff with unstable
+>> commit ids in before the PR on Sunday :)
+> 
+> The only Linus I care about has fur! :P
+> 
+> In fact, I seem to remember you asking human-Linus to pay his respects to
+> furry-Linus yourself?
 
-------------------
+You mean we should let furry-Linus send the PR ? :D
 
-From: Niklas Neronin <niklas.neronin@linux.intel.com>
+-- 
+Cheers,
 
-[ Upstream commit bf9acb77c88f22c984ae1b78473deb5430265782 ]
-
-The 'xhci_virt_ep' struct currently contains a pointer to its parent
-'xhci_hcd' struct. Since all endpoint-related structs are contained
-within 'xhci_hcd', this pointer is redundant.
-
-Remove the 'xhci' pointer from 'xhci_virt_ep' and instead pass it
-explicitly to functions that require it, as some already do it.
-This change reduces unnecessary complexity and aligns the code with
-the rest of the xhci driver.
-
-Memory impact:
-For each device connected a struct 'xhci_virt_device' is allocated,
-this struct conatains a 31 slot array of struct 'xhci_virt_ep'.
-A USB hub consumes 1 slot, but every downstream device consumes
-another slot.
-This means that the total memory saved buy this patch is:
-  Devices * 31 * 8 bytes
-
-Signed-off-by: Niklas Neronin <niklas.neronin@linux.intel.com>
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20260806142113.2436238-15-mathias.nyman@linux.intel.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Stable-dep-of: 3a8ea89f0189 ("xhci: fix NULL pointer dereference of rhub_port in xhci_urb_enqueue()")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/usb/host/xhci-mem.c  |    1 
- drivers/usb/host/xhci-ring.c |   53 ++++++++++++++++++++-----------------------
- drivers/usb/host/xhci.c      |    2 -
- drivers/usb/host/xhci.h      |    3 --
- 4 files changed, 27 insertions(+), 32 deletions(-)
-
---- a/drivers/usb/host/xhci-mem.c
-+++ b/drivers/usb/host/xhci-mem.c
-@@ -995,7 +995,6 @@ int xhci_alloc_virt_device(struct xhci_h
- 	for (i = 0; i < 31; i++) {
- 		dev->eps[i].ep_index = i;
- 		dev->eps[i].vdev = dev;
--		dev->eps[i].xhci = xhci;
- 		INIT_LIST_HEAD(&dev->eps[i].cancelled_td_list);
- 		INIT_LIST_HEAD(&dev->eps[i].bw_endpoint_list);
- 	}
---- a/drivers/usb/host/xhci-ring.c
-+++ b/drivers/usb/host/xhci-ring.c
-@@ -941,7 +941,7 @@ static void xhci_dequeue_td(struct xhci_
- }
- 
- /* Complete the cancelled URBs we unlinked from td_list. */
--static void xhci_giveback_invalidated_tds(struct xhci_virt_ep *ep)
-+static void xhci_giveback_invalidated_tds(struct xhci_hcd *xhci, struct xhci_virt_ep *ep)
- {
- 	struct xhci_ring *ring;
- 	struct xhci_td *td, *tmp_td;
-@@ -949,17 +949,17 @@ static void xhci_giveback_invalidated_td
- 	list_for_each_entry_safe(td, tmp_td, &ep->cancelled_td_list,
- 				 cancelled_td_list) {
- 
--		ring = xhci_urb_to_transfer_ring(ep->xhci, td->urb);
-+		ring = xhci_urb_to_transfer_ring(xhci, td->urb);
- 
- 		if (td->cancel_status == TD_CLEARED) {
--			xhci_dbg(ep->xhci, "%s: Giveback cancelled URB %p TD\n",
-+			xhci_dbg(xhci, "%s: Giveback cancelled URB %p TD\n",
- 				 __func__, td->urb);
--			xhci_td_cleanup(ep->xhci, td, ring, td->status);
-+			xhci_td_cleanup(xhci, td, ring, td->status);
- 		} else {
--			xhci_dbg(ep->xhci, "%s: Keep cancelled URB %p TD as cancel_status is %d\n",
-+			xhci_dbg(xhci, "%s: Keep cancelled URB %p TD as cancel_status is %d\n",
- 				 __func__, td->urb, td->cancel_status);
- 		}
--		if (ep->xhci->xhc_state & XHCI_STATE_DYING)
-+		if (xhci->xhc_state & XHCI_STATE_DYING)
- 			return;
- 	}
- }
-@@ -1042,9 +1042,8 @@ static int xhci_handle_halted_endpoint(s
-  * only call this when ring is not in a running state
-  */
- 
--static int xhci_invalidate_cancelled_tds(struct xhci_virt_ep *ep)
-+static int xhci_invalidate_cancelled_tds(struct xhci_hcd *xhci, struct xhci_virt_ep *ep)
- {
--	struct xhci_hcd		*xhci;
- 	struct xhci_td		*td = NULL;
- 	struct xhci_td		*tmp_td = NULL;
- 	struct xhci_td		*cached_td = NULL;
-@@ -1060,8 +1059,6 @@ static int xhci_invalidate_cancelled_tds
- 	if (ep->ep_state & SET_DEQ_PENDING)
- 		return 0;
- 
--	xhci = ep->xhci;
--
- 	list_for_each_entry_safe(td, tmp_td, &ep->cancelled_td_list, cancelled_td_list) {
- 		xhci_dbg_trace(xhci, trace_xhci_dbg_cancel_urb,
- 			       "Removing canceled TD starting at 0x%llx (dma) in stream %u URB %p",
-@@ -1163,23 +1160,23 @@ static int xhci_invalidate_cancelled_tds
-  *
-  * Call under xhci->lock on a stopped endpoint.
-  */
--void xhci_process_cancelled_tds(struct xhci_virt_ep *ep)
-+void xhci_process_cancelled_tds(struct xhci_hcd *xhci, struct xhci_virt_ep *ep)
- {
--	xhci_invalidate_cancelled_tds(ep);
--	xhci_giveback_invalidated_tds(ep);
-+	xhci_invalidate_cancelled_tds(xhci, ep);
-+	xhci_giveback_invalidated_tds(xhci, ep);
- }
- 
- /*
-  * Returns the TD the endpoint ring halted on.
-  * Only call for non-running rings without streams.
-  */
--static struct xhci_td *find_halted_td(struct xhci_virt_ep *ep)
-+static struct xhci_td *find_halted_td(struct xhci_hcd *xhci, struct xhci_virt_ep *ep)
- {
- 	struct xhci_td	*td;
- 	u64		hw_deq;
- 
- 	if (!list_empty(&ep->ring->td_list)) { /* Not streams compatible */
--		hw_deq = xhci_get_hw_deq(ep->xhci, ep->vdev, ep->ep_index, 0);
-+		hw_deq = xhci_get_hw_deq(xhci, ep->vdev, ep->ep_index, 0);
- 		hw_deq &= TR_DEQ_PTR_MASK;
- 		td = list_first_entry(&ep->ring->td_list, struct xhci_td, td_list);
- 		if (trb_in_td(td, hw_deq))
-@@ -1254,7 +1251,7 @@ static void xhci_handle_cmd_stop_ep(stru
- 				reset_type = EP_SOFT_RESET;
- 			} else {
- 				reset_type = EP_HARD_RESET;
--				td = find_halted_td(ep);
-+				td = find_halted_td(xhci, ep);
- 				if (td)
- 					td->status = -EPROTO;
- 			}
-@@ -1317,11 +1314,11 @@ reset_done:
- 		ep->ep_state |= EP_DROP_PENDING;
- 
- 	/* will queue a set TR deq if stopped on a cancelled, uncleared TD */
--	xhci_invalidate_cancelled_tds(ep);
-+	xhci_invalidate_cancelled_tds(xhci, ep);
- 	ep->ep_state &= ~EP_STOP_CMD_PENDING;
- 
- 	/* Otherwise ring the doorbell(s) to restart queued transfers */
--	xhci_giveback_invalidated_tds(ep);
-+	xhci_giveback_invalidated_tds(xhci, ep);
- 	xhci_ring_doorbell_for_active_rings(xhci, slot_id, ep_index);
- }
- 
-@@ -1543,14 +1540,14 @@ static void xhci_handle_cmd_set_deq(stru
- 	/* HW cached TDs cleared from cache, give them back */
- 	list_for_each_entry_safe(td, tmp_td, &ep->cancelled_td_list,
- 				 cancelled_td_list) {
--		ep_ring = xhci_urb_to_transfer_ring(ep->xhci, td->urb);
-+		ep_ring = xhci_urb_to_transfer_ring(xhci, td->urb);
- 		if (td->cancel_status == TD_CLEARING_CACHE) {
- 			td->cancel_status = TD_CLEARED;
--			xhci_dbg(ep->xhci, "%s: Giveback cancelled URB %p TD\n",
-+			xhci_dbg(xhci, "%s: Giveback cancelled URB %p TD\n",
- 				 __func__, td->urb);
--			xhci_td_cleanup(ep->xhci, td, ep_ring, td->status);
-+			xhci_td_cleanup(xhci, td, ep_ring, td->status);
- 		} else {
--			xhci_dbg(ep->xhci, "%s: Keep cancelled URB %p TD as cancel_status is %d\n",
-+			xhci_dbg(xhci, "%s: Keep cancelled URB %p TD as cancel_status is %d\n",
- 				 __func__, td->urb, td->cancel_status);
- 		}
- 	}
-@@ -1561,16 +1558,16 @@ cleanup:
- 
- 	/* Check for deferred or newly cancelled TDs */
- 	if (!list_empty(&ep->cancelled_td_list)) {
--		xhci_dbg(ep->xhci, "%s: Pending TDs to clear, continuing with invalidation\n",
-+		xhci_dbg(xhci, "%s: Pending TDs to clear, continuing with invalidation\n",
- 			 __func__);
--		xhci_invalidate_cancelled_tds(ep);
-+		xhci_invalidate_cancelled_tds(xhci, ep);
- 		/* Try to restart the endpoint if all is done */
- 		xhci_ring_doorbell_for_active_rings(xhci, slot_id, ep_index);
- 		/* Start giving back any TDs invalidated above */
--		xhci_giveback_invalidated_tds(ep);
-+		xhci_giveback_invalidated_tds(xhci, ep);
- 	} else {
- 		/* Restart any rings with pending URBs */
--		xhci_dbg(ep->xhci, "%s: All TDs cleared, ring doorbell\n", __func__);
-+		xhci_dbg(xhci, "%s: All TDs cleared, ring doorbell\n", __func__);
- 		xhci_ring_doorbell_for_active_rings(xhci, slot_id, ep_index);
- 	}
- }
-@@ -1597,12 +1594,12 @@ static void xhci_handle_cmd_reset_ep(str
- 		"Ignoring reset ep completion code of %u", cmd_comp_code);
- 
- 	/* Cleanup cancelled TDs as ep is stopped. May queue a Set TR Deq cmd */
--	xhci_invalidate_cancelled_tds(ep);
-+	xhci_invalidate_cancelled_tds(xhci, ep);
- 
- 	/* Clear our internal halted state */
- 	ep->ep_state &= ~EP_HALTED;
- 
--	xhci_giveback_invalidated_tds(ep);
-+	xhci_giveback_invalidated_tds(xhci, ep);
- 
- 	/* if this was a soft reset, then restart */
- 	if ((le32_to_cpu(trb->generic.field[3])) & TRB_TSP)
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -1876,7 +1876,7 @@ static int xhci_urb_dequeue(struct usb_h
- 		/* and cancelled TDs can be given back right away */
- 		xhci_dbg(xhci, "Invalidating TDs instantly on slot %d ep %d in state 0x%x\n",
- 				urb->dev->slot_id, ep_index, ep->ep_state);
--		xhci_process_cancelled_tds(ep);
-+		xhci_process_cancelled_tds(xhci, ep);
- 	} else {
- 		/* Otherwise, queue a new Stop Endpoint command */
- 		command = xhci_alloc_command(xhci, false, GFP_ATOMIC);
---- a/drivers/usb/host/xhci.h
-+++ b/drivers/usb/host/xhci.h
-@@ -669,7 +669,6 @@ struct xhci_virt_ep {
- #define EP_DROP_PENDING		BIT(9) /* port disconnect or link error, don't restart */
- 	/* ----  Related to URB cancellation ---- */
- 	struct list_head	cancelled_td_list;
--	struct xhci_hcd		*xhci;
- 	/* Dequeue pointer and dequeue segment for a submitted Set TR Dequeue
- 	 * command.  We'll need to update the ring's dequeue segment and dequeue
- 	 * pointer after the command completes.
-@@ -1943,7 +1942,7 @@ unsigned int count_trbs(u64 addr, u64 le
- unsigned int xhci_num_trbs_free(struct xhci_ring *ring);
- int xhci_stop_endpoint_sync(struct xhci_hcd *xhci, struct xhci_virt_ep *ep,
- 			    int suspend, gfp_t gfp_flags);
--void xhci_process_cancelled_tds(struct xhci_virt_ep *ep);
-+void xhci_process_cancelled_tds(struct xhci_hcd *xhci, struct xhci_virt_ep *ep);
- void xhci_update_erst_dequeue(struct xhci_hcd *xhci,
- 			      struct xhci_interrupter *ir,
- 			      bool clear_ehb);
-
-
+David
