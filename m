@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420606;
-	b=qt5gl42Mtz/1dG8OLcetAu3F3ThXadN4/3joAukv9jVuuqYYMC4tmXzGGu7nG2Yn0Eur
-	 0C5ykzflY80KiIO2LG8cKaRm5b4Lil3yIaPM8XK5iB5R/Iyf+7kNnW7UiLs7A1zgHr90F
-	 oSs7Vlvd+AJ1mTKnVqutRyf80Utuy56S+gbJnhLR3RwoGCsGXAoWFwxxfyJkWIIXnf+1V
-	 knLZfuxBht8pwd5j6nuMw/ewz0e1zQDsOLv+u+x06pFSHRjvUv5EkufvN7UaTepXHtLRd
-	 91uKZMQ5Zi4SQBKKITG7ZvhxgI2kND5k37nNKyZ3WPmtoGTg8vfgUZ3qTHw0f6Z2m2w==
+	t=1797420609;
+	b=XriVHuAXKs2FKPVEP06igvCr7ZCmvRBB75tbNyc/Fp32v6fD86IbLpPPgrVxjnHMXgkK
+	 Rm7qDrlXrYQi4/ErGaNAM8/6HKykhrjPs2GGvmxlJUBW0FBXL1n7fc6YjGTeIvdEyCj5x
+	 57enwLlfUSCG5K6BxkZZXNuPwjPL+GS8U8vIcVpWuQewvRhKrojDUoa2li1jT/HYKjCXg
+	 1SiF37LM1XLQYTnR0zeOJpMAPTUgx50+tO38tdF+VRwqOCHRyDg7K6u3tKYaNS8SFxj+V
+	 kfujqnAS5AZwDgPEG/Mc48rzXvav/BGlv4akhesaBarsEYlOfb8pZryBF0ipM0wMpeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420606;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420609;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sVbvl5LLC9079cFSIBMWnNGcBYhLtTkLQLWrLhjp+tY=;
-	b=CzsHjMZx4GRJjaArnJnOFJ+NrjvzYXuo1ZTniKu8xcfVUQ7sN86Dw0BbidZ/iUQkwv0s
-	 dvHmoxZigAknldULIAvtizPC6ONMtAoz0rkXHV9kSNZqJxYRrtu3hhmNj/dqreE9UzxMl
-	 yrti4V6j95vs+F5O+qoaLw7KCesD3MZv8wd1piJbPT8ClVpkDPPXoKAhT8RkdxeheE/xQ
-	 n7dBNUBYuUCbyAHpZ1Pf8z8k214VQeyqQEWPgS4cpxoFx5eaekmz80cXKtDM/diIosbfO
-	 JYUqzeYVVlJoNkYMNym3VPFgDwXt+Zt22kD2ZnYC1sXwgswhSl7Ep2B5sNHzQH7Vh/Q==
+	bh=wiB8si9fbBNPoNVCkyeGkDagnS2MlAmVEw+OK0gMCHg=;
+	b=L0M3csqvFmJfnop0gEYrhgA0dFUwBPzhS2EfWnYIXS2G0P3/KYblj0s3TzkZM6v9pppF
+	 7Tavjc1BjLc94n8VO3SUd560wLYX206xgxAaTxM7ZU8FgaBvPACWQR6Fel2kghCQFSfd1
+	 LfNTSyYz0u/LtCdscyVkOoAE+On2Ta+bUxAfnuUmNPnxnvcZ6CFR4SkWSZqc+LBkSM6xW
+	 Pn+PvZa8gTkwSyCBnKCwXx8bk1eZQSWS8o7WCoLAmpByHswN2Ia+hGDWq7QimNudkkAEV
+	 TpAcTHyFLa3UCJ1kZx3icWIH47zHMlDbiWHF8eYXtjXmOUa1lmjscql2cxhTfPr8b3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2JSN2jwv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TWh6Z7yK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 475AE606A32C
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 272F7606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:30:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2JSN2jwv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B22E1F00936;
-	Wed, 16 Dec 2026 11:30:05 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=TWh6Z7yK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 616581F00936;
+	Wed, 16 Dec 2026 11:30:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420606;
-	bh=sVbvl5LLC9079cFSIBMWnNGcBYhLtTkLQLWrLhjp+tY=;
+	s=korg; t=1797420608;
+	bh=wiB8si9fbBNPoNVCkyeGkDagnS2MlAmVEw+OK0gMCHg=;
 	h=Subject:To:Cc:From:Date;
-	b=2JSN2jwvsGuBidjpZR2twVk+IrvKit2Y/GJKtsR86+lPiDa2/uxvg0cRONijN3kpC
-	 z85AVO3J5CTf9px4XWQPBf96cnJLQ8tbWzouxNxbP/yruQXng5xJHrO7lJhzZaNF5J
-	 SDqeuG0lD6L90nxX9EM2k0d3ZG7sTKW5NQBpEsmU=
-Subject: FAILED: patch "[PATCH] watchdog: octeon-wdt: Serialise countdown and IRQ state with" failed to apply to 7.3-stable tree
+	b=TWh6Z7yKup8qVNE9oMwKQwBK9Tv4LmJ8X5I1KfYzgesKhqigQVqTULQMryiau1Cqa
+	 MEwwsScTfDfPrhAyv6ikk4ChXu01nBVQCR5PoZacrjP0qJ86ozUvWdqLKj6AufE2eP
+	 WduhJrnlWKitRAZYsUE52XgFJ82+spDtil7G/ZjA=
+Subject: FAILED: patch "[PATCH] watchdog: octeon-wdt: Serialise countdown and IRQ state with" failed to apply to 6.12-stable tree
 To: lee@kernel.org,linux@roeck-us.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:48:29 +0100
-Message-ID: <2026121629-rejoicing-probing-7fb0@gregkh>
+Date: Wed, 16 Dec 2026 10:48:30 +0100
+Message-ID: <2026121630-maternity-flock-d59e@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 7.3-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x eea65827b92bef91daa37fa434ccc5b97652cc4e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121629-rejoicing-probing-7fb0@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121630-maternity-flock-d59e@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
