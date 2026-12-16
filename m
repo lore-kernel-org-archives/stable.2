@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380443;
-	b=zAy1dGsEo3yh2Nn/jhWdW5ifxi1sjj3QJBVAlnEFtKlb0YIk8AtkL3p+fCfX/ctolUbk
-	 YaGQHaABg+Y9RkecXbNEgedj26Ljwg159XXyKvJA/MMx5GEZW2vBCxcX/moQ2tzqs7Now
-	 tZfg5rlvchTWNivpX95n1T5vfrvxZKGoDEz0P5e5C7dXjLIGniYx1jLQQ4gfcEBM9yEDu
-	 SJzUFAr77gZ0ijsOdXtxbhj3muUhaWZvTmZellMMpv0Y1Otf+wKvCMmoGjP8Q4lzgAeEJ
-	 30TldZX8gT2nC0GgHFr7epapUs8A3S1yYTHaWRlyBc0uZd2B/sYItPg538tGh/iJzzA==
+	t=1797380445;
+	b=ozga5hc/88WRL7Dle85iR7Rq1CvHIAIp3grpLBMPmi6fAesSUWv9c0U25TliRetMFSUc
+	 I3MtNtktm1KvSDEma8qOqrML3ddDdRXKM8XIWvkrcd0OYsmP9KKplB7JWYB8eXoWkaTyf
+	 9sLwHSE8rx72PgmeuIHrJxSys18aqsF/g3CG6vNgOZTUJqrmGDm08/vPOdwAKTjuikvu0
+	 5moBwi7CR1BcY/jZv1DmXJsBbnsc/MNUZtFJPOru5e6xdkpMib4MH/mmjW/YLpJ82oXn8
+	 vyxFk1+Qhj7oUXHEgdZ//kztisSR0BmoM8dNnx5jG86SVq6M3QUgIrqSBtsag0kKI9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380443;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380445;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=D50+Rmuz2AyVd9DO0PaUxoFqV/2AGQn2fwQDLTiFO0s=;
-	b=C07WibOiTY8SDbIAyzV1VKWP52GGw0gUu1wV3ZAAVkdknthfF1etdCCJZNcujlQ0ObRO
-	 iwDCz2QXYnxhoFRtwwVl7UBJt30gFs2c7YNvUJkZmu4fLvr1iqH7IHErWNzCMqL/KGfb2
-	 rv9NeT6MIEcMq//C9IxOynl9QAhwCAl1Avvet8N5WLB9Ftonk8cLeEwxWh7HoOKmOQKN4
-	 w41sUmYLK2pKQrMyog0pODOFPXWkl6riboOMRTYTHqAQXDeDVxg5uQhIKtJcZWWnLC0wz
-	 UI9cDxhqLLMWBQEQJ5+b3SEexrW0i9F0d05JR34+HkUp8fGd+g+d15bGldHUUMyIqag==
+	bh=yntAAsoaj/PCgz15/LZt/tGnkrIGvMlSWCnCrPRvZ7Y=;
+	b=mST0T/LEKG+TcTwfsahoFEvMhX5j2nLm9CkEMPLkhcct4QpqHMKfSTkmcSn025+I6wG+
+	 wtJB+598buc4PaWbGhfDOUiB1HHPOtmFeJYOqmIu/IUXAnu9BrSZbr+wQDT2Gfw2HtIsa
+	 Y1hj62CaIoasb3RUgmEBHQP9cMqaYLVg9POnXqoWud2VMOSCoFoiJv6Sv8i5QdJ2LBapM
+	 PHYsLPMVN9URFm/1B8BN0j5tTvsqsCCHLzO4IhN5ViI8h1P+y0KcEWznIQlhlbHFQ+9NO
+	 ljuV3eQAqgwAeyAQeSnptPj9TVXnHT78rfhnmgSC5If1wB1JXezIK98ECUS70jkuklQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NllqqYE4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZi6DLzi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D16D606A31D;
-	Wed, 16 Dec 2026 00:20:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0326606A31D;
+	Wed, 16 Dec 2026 00:20:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NllqqYE4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216B21F00936;
-	Wed, 16 Dec 2026 00:20:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iZi6DLzi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABD871F01562;
+	Wed, 16 Dec 2026 00:20:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797380442;
-	bh=D50+Rmuz2AyVd9DO0PaUxoFqV/2AGQn2fwQDLTiFO0s=;
+	s=k20260515; t=1797380444;
+	bh=yntAAsoaj/PCgz15/LZt/tGnkrIGvMlSWCnCrPRvZ7Y=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NllqqYE47Iynhu7ExmeWC0uYaR+yfMdlMZMqsF9+3Y1bcYWdNXOjwEj979LScLUVw
-	 QLdXzPcyTxFfxQ4NKOYD6VRSx70I7XegrG2m4N3cbEveWgd5XUymW77kgscxbFilBf
-	 /v4deqNiRXvm+zJ3WsSqsQh2/BIljIFk+aVkoZbg+iNvB4Y389cr8HxBTb4bo4oeI5
-	 R0+g9edaxV5uTViyOF3zK73qqnebnm2j+v5cwyZfVGenu9CiHPSyJyq1UxR+33psrk
-	 +KWgxlj9t8cB+UPmYiRqJKbdehPywJ7GUe7gYW/XdF0zpTuvUBU8TqT7PhqoOtTISJ
-	 SKid5TG9acXzg==
-Subject: Re: [PATCH net] sctp: auth: discard packet after delayed AUTH failure
+	b=iZi6DLziyvOUVmu1lvBamzpcRtPKlRYy35dFebbjGixRkr1a1avda1Evke5JCZCBa
+	 9DAIkrWzU0s0vIV7DGtEU57bxVLLdVcVdNAUovZRtxICBKHUjBbf81B+MCwmz6Gxws
+	 oEek4d+gpQESRzoNzeHoZWyCsVtkIMHagRfCT+2OhNSxNyr4Lcs9YDP3VXTbLM5OEM
+	 io/bO3FHY09g2uwNqp/32pwSBo97oEAipVuirm08FBxGX+oGOguvmyL0JbDyTOo4ED
+	 Bk2jIScnxL9OGVmyqaXmNDi+5QPMtBsO9+VWv7TXIh0PeiAAXAh+XdMXqDabAX4NvH
+	 N81+wO2Ht/2fg==
+Subject: Re: [PATCH net] tipc: reject plaintext packets while crypto is active
 From: netdev-bot+sashiko@kernel.org
 To: Jeremy.Jean@oss.cyber.gouv.fr
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
+Cc: jmaloy@redhat.com, tung.quang.nguyen@est.tech, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, linux-sctp@vger.kernel.org, netdev@vger.kernel.org,
- stable@vger.kernel.org
-Date: Wed, 16 Dec 2026 00:20:41 +0000
-Message-ID: <179738044167.3136.17815725644617485927@kernel.org>
-In-Reply-To: <20261213141916.3880967-2-Jeremy.Jean@oss.cyber.gouv.fr>
-References: <20261213141916.3880967-2-Jeremy.Jean@oss.cyber.gouv.fr>
+ horms@kernel.org, netdev@vger.kernel.org,
+ tipc-discussion@lists.sourceforge.net, stable@vger.kernel.org
+Date: Wed, 16 Dec 2026 00:20:43 +0000
+Message-ID: <179738044327.3136.5532939687727800999@kernel.org>
+In-Reply-To: <20261213211923.160233-2-Jeremy.Jean@oss.cyber.gouv.fr>
+References: <20261213211923.160233-2-Jeremy.Jean@oss.cyber.gouv.fr>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -64,10 +64,10 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,180 +75,122 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The fix leaves collision case 'C' unprotected.
-- [Medium] sctp: sctp_auth_chunk_verify() checks ep->auth_enable instead
-  of auth_capable
-- [Low] The first hunk switches the AUTH-capability test in
-  sctp_auth_chunk_verify() from net->sctp.auth_enable to…
-- [Low] After this patch, sctp_auth_chunk_verify()
-  (net/sctp/sm_statefuns.c:640) no longer reads its `struct net *net`…
+- [Medium] The new plaintext gate only looks at the namespace-wide TX
+  crypto state.
 
 --
 
-sctp: auth: discard packet after delayed AUTH failure
+tipc: reject plaintext packets while crypto is active
 
-With this patch, the duplicate COOKIE ECHO handlers for actions A, B and
-D call sctp_sf_pdiscard() when the delayed AUTH check fails, so the rest
-of the packet is dropped. sctp_auth_chunk_verify() now checks
-asoc->ep->auth_enable instead of net->sctp.auth_enable.
+With this patch, tipc_ehdr_validate() rejects packets that lack the
+encryption envelope once the namespace TX crypto is marked working. The
+working flag moves out of the shared flags bitfield into its own bool. A
+synchronize_net() is added after key installation to drain plaintext
+packets that were admitted earlier.
 
-> diff --git a/net/sctp/sm_statefuns.c b/net/sctp/sm_statefuns.c
-> index 6a4205de0aa69..1d992be397550 100644
-> --- a/net/sctp/sm_statefuns.c
-> +++ b/net/sctp/sm_statefuns.c
-> @@ -653,7 +653,7 @@ static bool sctp_auth_chunk_verify(struct net *net, struct sctp_chunk *chunk,
->  	 */
->  
->  	/* Make sure that we and the peer are AUTH capable */
-> -	if (!net->sctp.auth_enable || !asoc->peer.auth_capable)
-> +	if (!asoc->ep->auth_enable || !asoc->peer.auth_capable)
->  		return false;
-
-[Severity: Medium]
-Can asoc->ep->auth_enable disagree with what was negotiated for an
-association that already exists?
-
-asoc->peer.auth_capable is only set in sctp_process_ext_param() when
-asoc->ep->auth_enable was set while the INIT or INIT ACK was processed.
-sctp_process_init() clears it again if the peer did not send RANDOM and
-HMAC-ALGO. So the endpoint test does not seem to add anything over the
-auth_capable test. There are, however, at least two ways for the
-endpoint bit to change after the association is up.
-
-On accept() and peeloff, sctp_clone_sock() gets a fresh endpoint from
-sctp_endpoint_new(), and sctp_endpoint_init() takes auth_enable from
-net->sctp.auth_enable. As far as I can see, neither sctp_clone_sock()
-nor sctp_sock_migrate() copies oldsp->ep->auth_enable. Then
-sctp_assoc_migrate() points asoc->ep at the new endpoint. A socket that
-enabled AUTH with SCTP_AUTH_SUPPORTED while the sysctl was 0 ends up
-with peer.auth_capable set but asoc->ep->auth_enable clear.
-
-On a one-to-many socket, setsockopt(SCTP_AUTH_SUPPORTED) with
-SCTP_FUTURE_ASSOC and a value of 0 clears ep->auth_enable in
-sctp_setsockopt_auth_supported(). Associations that already negotiated
-AUTH keep using it.
-
-In both cases, a correctly authenticated duplicate COOKIE ECHO handled
-by sctp_sf_do_dupcook_d() fails sctp_auth_chunk_verify(), because that
-path checks the existing asoc. With the new sctp_sf_pdiscard() call,
-any DATA or control chunks bundled after it are dropped as well. The
-second case worked before this patch, because net->sctp.auth_enable
-stayed at 1.
-
-sctp_sf_eat_auth() only checks asoc->peer.auth_capable for ordinary
-AUTH chunks. Would it be enough to do the same here and drop the
-auth_enable test, rather than switching it to the endpoint bit?
-
-[Severity: Low]
-The commit message says "Use the endpoint AUTH setting for the delayed
-check". However, sctp_auth_chunk_verify() is also called from the
-first-time COOKIE ECHO path:
-
-net/sctp/sm_statefuns.c:sctp_sf_do_5_1D_ce() {
-    ...
-	if (!sctp_auth_chunk_verify(net, chunk, new_asoc)) {
-		sctp_association_free(new_asoc);
-		return sctp_sf_pdiscard(net, ep, asoc, type, arg, commands);
-	}
-    ...
-}
-
-Before this patch, this check always failed for a socket that turned on
-AUTH with SCTP_AUTH_SUPPORTED while the sysctl was 0, or whose sysctl
-was cleared later. The packet was then dropped. Now the HMAC is actually
-verified, both in the initial handshake and for duplicate cookies.
-
-The change itself looks correct. Could the commit message explain why it
-is needed? Is the reason that, without it, the new whole-packet discard
-would drop legitimate restart or collision packets in that setup?
-
-Since this is going to stable, could the message also say that
-sctp_sf_do_5_1D_ce() behaves differently now?
-
-[Severity: Low]
-This isn't a bug, but after this change sctp_auth_chunk_verify() no
-longer uses its net argument. Its four callers still pass it:
-sctp_sf_do_5_1D_ce(), sctp_sf_do_dupcook_a(), sctp_sf_do_dupcook_b() and
-sctp_sf_do_dupcook_d().
-
-Could the parameter be dropped, maybe in a follow-up cleanup so that the
-stable fix stays small?
+> diff --git a/net/tipc/crypto.c b/net/tipc/crypto.c
+> index ef08524ce2ca4..52f20183ed244 100644
+> --- a/net/tipc/crypto.c
+> +++ b/net/tipc/crypto.c
 
 [ ... ]
 
-> @@ -2130,7 +2134,9 @@ static enum sctp_disposition sctp_sf_do_dupcook_d(
->  	 */
+> @@ -999,29 +999,35 @@ static inline int tipc_ehdr_size(struct tipc_ehdr *ehdr)
+>  }
 >  
->  	if (!sctp_auth_chunk_verify(net, chunk, asoc))
-> -		return SCTP_DISPOSITION_DISCARD;
-> +		return sctp_sf_pdiscard(net, ep, asoc,
-> +					SCTP_ST_CHUNK(SCTP_CID_COOKIE_ECHO),
-> +					chunk, commands);
+>  /**
+> - * tipc_ehdr_validate - Validate an encryption message
+> + * tipc_ehdr_validate - Check whether an incoming message needs decryption
+> + * @net: receiving network namespace
+>   * @skb: the message buffer
+>   *
+> - * Return: "true" if this is a valid encryption message, otherwise "false"
+> + * Return: The encryption header size, zero for permitted plaintext, or
+> + * a negative error code if the packet must be dropped.
+>   */
+> -bool tipc_ehdr_validate(struct sk_buff *skb)
+> +int tipc_ehdr_validate(struct net *net, struct sk_buff *skb)
+>  {
+>  	struct tipc_ehdr *ehdr;
+>  	int ehsz;
+>  
+>  	if (unlikely(!pskb_may_pull(skb, EHDR_MIN_SIZE)))
+> -		return false;
+> +		return -EINVAL;
+>  
+>  	ehdr = (struct tipc_ehdr *)skb->data;
+> -	if (unlikely(ehdr->version != TIPC_EVERSION))
+> -		return false;
+> +	if (unlikely(ehdr->version != TIPC_EVERSION)) {
+> +		if (READ_ONCE(tipc_net(net)->crypto_tx->working))
+> +			return -EACCES;
+> +		return 0;
+> +	}
 
 [Severity: Medium]
-With A, B and D fixed, does collision case C still leave the packet
-marked as authenticated?
+Should this check also look at the per-peer RX crypto state?
 
-When AUTH is followed by COOKIE ECHO, sctp_assoc_bh_rcv() sets
-chunk->auth before the HMAC is checked:
+It only checks crypto_tx->working. When a per-node key is installed for a
+peer, __tipc_nl_node_set_key() attaches the key to that peer's RX crypto
+and not to TX:
 
-net/sctp/associola.c:sctp_assoc_bh_rcv() {
+net/tipc/node.c:__tipc_nl_node_set_key() {
     ...
-			if (next_hdr->type == SCTP_CID_COOKIE_ECHO) {
-				chunk->auth_chunk = skb_clone(chunk->skb,
-							      GFP_ATOMIC);
-				...
-				chunk->auth = 1;
-				continue;
-			}
-    ...
-}
-
-sctp_inq_pop() clears chunk->auth only when a new packet starts. The flag
-therefore stays set for the rest of the packet unless pdiscard is set.
-
-sctp_sf_do_dupcook_c() never calls sctp_auth_chunk_verify() and never
-queues SCTP_CMD_DISCARD_PACKET:
-
-net/sctp/sm_statefuns.c:sctp_sf_do_dupcook_c() {
-	/* The cookie should be silently discarded.
-	 * The endpoint SHOULD NOT change states and should leave
-	 * any timers running.
-	 */
-	return SCTP_DISPOSITION_DISCARD;
-}
-
-Deleting the temporary new_asoc at the end of sctp_sf_do_5_2_4_dupcook()
-doesn't set pdiscard either. At that point the interpreter's asoc is
-new_asoc, not chunk->asoc:
-
-net/sctp/sm_sideeffect.c:sctp_cmd_interpreter() {
-    ...
-		case SCTP_CMD_DELETE_TCB:
+	case 0:
+		mode = PER_NODE_KEY;
+		if (memcmp(id, own_id, NODE_ID_LEN)) {
+			n = tipc_node_find_by_id(net, id) ?:
+				tipc_node_create(net, 0, id, 0xffffu, 0, true);
 			...
-			if (event_type == SCTP_EVENT_T_CHUNK &&
-			    chunk->asoc == asoc)
-				chunk->pdiscard = 1;
+			c = n->crypto_rx;
+		}
     ...
 }
 
-So chunks bundled after a case C COOKIE ECHO would get past this check
-in sctp_assoc_bh_rcv() without a verified HMAC:
+tipc_crypto_key_attach() then does WRITE_ONCE(c->working, true) on that
+RX object. However, net/tipc/ only reads ->working in two places: this
+check and the one in tipc_crypto_xmit(). Both read the TX object.
 
-		if (sctp_auth_recv_cid(subtype.chunk, asoc) && !chunk->auth)
-			continue;
+Suppose an RX key for peer A is installed but the node's own TX key is
+not. That can be an RX-only per-node setup, or the window before the own
+TX key is added. Could a remote sender then send plaintext TIPC frames
+that claim to come from A, either through msg_prevnode() or through the
+LINK_CONFIG node id?
 
-sctp_unpack_cookie() requires the packet vtag to match the cookie's
-my_vtag, and case C requires that value to differ from asoc->c.my_vtag.
-Because of this, the per-chunk sctp_vtag_verify() checks in the handlers
-for protected chunks seem to drop these chunks today.
+tipc_rcv()
+  tipc_ehdr_validate()   <- crypto_tx->working is false, returns 0
+  goto rcv
+  tipc_msg_validate()
+  ...
+  tipc_node_find(net, msg_prevnode(hdr))
 
-That vtag check would be the only protection left, though, and the
-commit message says this kind of hole is closed.
+In that case the packet is processed without authentication.
 
-Could the delayed check be done once in sctp_sf_do_5_2_4_dupcook()
-before the switch on action? Alternatively, sctp_sf_do_dupcook_c() could
-call sctp_sf_pdiscard() when chunk->auth_chunk is set.
+The synchronize_net() drain is skipped here as well. The c != tx path in
+__tipc_nl_node_set_key() still returns 0 rather than the new
+rc != -ENODATA, so tipc_nl_node_set_key() never sees err > 0:
+
+	} else if (c == tx) {
+		...
+		return rc != -ENODATA;
+	}
+
+	return 0;
+
+The commit message says:
+
+  "Once a key activates TIPC crypto, reject every packet that did not
+  successfully enter the authenticated-decryption path."
+
+Installing an RX key does set rx->working for that peer, but plaintext
+that claims to come from that peer is still accepted. The cluster and
+master key cases go through crypto_tx and are covered by this check. Once
+the node's own TX key is installed, this path is closed too.
+
+Would it make sense to also check crypto_rx->working for the node
+resolved from the packet, and to run the drain after RX key installs?
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213141916.3880967-2-Jeremy.Jean%40oss.cyber.gouv.fr
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213211923.160233-2-Jeremy.Jean%40oss.cyber.gouv.fr
