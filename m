@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407714;
-	b=e/SIhml9jiXZCsoEcRHaLQSs1gvhSuqrvj8ZbkApV6fjIlVtBTNkF320UrAsxihpQKoB
-	 MYKRPv8j+HKPbn8FTCi6aAISWDf0T1HZhJn18E9rO2Hz8mZMDZGmnb7Rlx5vWusc0Yua1
-	 kZALxMVCZJ1kGCLOHHCcy9bXsaKDjepB218LTXEgZVz+dZbh3II4rqzr9VsSSiVo4rgAt
-	 QrOvpzbbCaMwhyCtr5tgP7i2THORVLJENKH0n82KOqrb8EY9nJZPz8zvkHBqNahCmn1tA
-	 g9Nuoe8GSpJs5lUJ7LULdRK3p/ZliyEWD4g8UWAbLBISRrL0d/oQAlTEuQDTk3rbvGw==
+	t=1797407716;
+	b=dtXmFJf5bk173A1eJpegxpzwM915za0Qg+k5P3X/l6RHjS4lpO/47waBMgaw+UM49Dun
+	 6Yrs+C+4nBUlVAgPI8uWa5RpSdX0gGKA+0ewdX/3MHjd3h8onL8Cciqr4UnE/vh79Q1VU
+	 IZG4mY8EG1xTUJS+R5u1EM7tXXnxxArrGV/x8J0mBXuFl1B+G674XjC6u5qr2H0g5pMhf
+	 YZIeUs2hfz8fzWUcTwRtt9emLSPwUAIGaUO/m2aYPHwUVavxLNkYsMggllKk8iIOS3PK+
+	 NUWOipAtC5jkj6JPfpu3AwT7bsNz15wcrWjfwR62tvaAPcTZJ0NxT6WelucwgUy5Rbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407714;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407716;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Sg5H7yUIi1zKMy6/DI/leeiZwEWU/EdEtPzyQY2oZtk=;
-	b=l/fYxQFcvPsYTu0miLFbOxScMR+tAEgurhOAoISpJGCj6YIh69qtLOJrtTqZDhpuadze
-	 YW3RTacejBlgJT5XfcfkO/YZ6vMDRnfgWdDcahGeWW5TYSt55DFnjDyyXqzPLcnz2KEwP
-	 7cVusLOYnZJRncAm13FO4tyks7erCevCNc4w6z1usBptOF79o0cr6wQhGjW9C4BQvzO6K
-	 NhuTdYIXqGjJGyBNg236/HqTFiG+q2oisiAi7as6TKC5hmUOhjvoxtq3Kj6jkjYrwMHgg
-	 VG21aLyDERs80zluvccn5+K/nCxRGKlFWEPzRjLZCVprnpT5HUFc14fw+fnPgO5ipCQ==
+	bh=2TqdRT3TWNvYKKFt7Zyb6qqmrmD0b7GVGmCzhIFVNDs=;
+	b=VTgfZL1PCsFxg/vd0uCs9w84bnR+xUnhDVOj5ZwQd05UDJLS9HqTPL/MQLfAlAb2sF5J
+	 dQY1z0Hv7OstVcr+QzCV9wFUeu740tD2CimC7NISoqa6EhumzVCqM9+HKpirWXQxt9DA5
+	 y8CRWWMNgP+k8nqgX/hCISgY5hwTv6DVMYsScHz4XB56/c7RG53+98jWrj1CuX++JJWWq
+	 9jsk9pAz55kjjkv62X21UvyDK9Rp31fq+quzfOFcQBNEqBr1UA3f3X1P3W1KCK4LPlaEA
+	 WRODg5hogUCDDd75cBhm30IFBa8SVwC3XPNoYYOcMOiluDaN2m6RDLoUZKS8eFO5/0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rPtugwc3;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cLSxhwNm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E006A606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:55:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B362606A327
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:55:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=rPtugwc3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F15EA1F01562;
-	Wed, 16 Dec 2026 07:55:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cLSxhwNm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B84F41F00936;
+	Wed, 16 Dec 2026 07:55:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797407713;
-	bh=Sg5H7yUIi1zKMy6/DI/leeiZwEWU/EdEtPzyQY2oZtk=;
+	s=korg; t=1797407716;
+	bh=2TqdRT3TWNvYKKFt7Zyb6qqmrmD0b7GVGmCzhIFVNDs=;
 	h=Subject:To:Cc:From:Date;
-	b=rPtugwc3psr8owtF/xeSJgwliuegtfL6sHzZO9+eRsWNpPybueolEPt9004QzLUBm
-	 8A2E1yGnnEDQ7GLfZpbWKeO8duCR/x7fHYGG2xuKIru/uYVbON+ms4UIHT2bsySmGz
-	 02hPIzR8nnjysTNSIzzfoi7r5VQm63j+uTMLBwe4=
-Subject: FAILED: patch "[PATCH] Input: goodix - sync the irq controller while starting" failed to apply to 6.18-stable tree
+	b=cLSxhwNmIESGkIH9rIurBtpv43flatte4MIhGU8KA34JxtIMEZ1yxP/U2jO/0Q4bj
+	 QP7+Y14NJMZroxTphCZne6BHWk3R8ZGpC4HFd2Pu4hrdTDebCc6BPIMYOuXfSVnAzh
+	 VR9LdvKf0IytjY59PlW6esQuTMtvJmAc4uJwXvSg=
+Subject: FAILED: patch "[PATCH] Input: goodix - sync the irq controller while starting" failed to apply to 6.1-stable tree
 To: l.scorcia@gmail.com,angelogioacchino.delregno@collabora.com,dmitry.torokhov@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 08:48:58 +0100
-Message-ID: <2026121658-cope-quill-9179@gregkh>
+Date: Wed, 16 Dec 2026 08:48:59 +0100
+Message-ID: <2026121659-cabbage-fedora-0dce@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x a74c1c7406d06839d0eb15b69bca344e62e729fc
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121658-cope-quill-9179@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121659-cabbage-fedora-0dce@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
