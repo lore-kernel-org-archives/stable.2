@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797383893;
-	b=PHl/322yJYtO43J2jait6wHIYEb7A9HWxpZIASfdDhg2nwyPDzHdSM3SvTJWkPCu51sa
-	 2uhFhJ86zasR3bRfCC1awHPKzjGSTZ+kg3iwpyTox/WpVavHuP0qdbm/6KWQKmCSi+SJb
-	 xd/zM2T/1cCwihQsIJ6yoKDwAmfuAXRK5YCmvrL5VM3tYmnxkuSyOMhFJHDRwWvc5drXX
-	 4QVK7d8euOOnWphbrcww+oMldVS6UXnNs1wYKc67tGzESGf/4dwpuOtHjzsGIs8Mv7bNr
-	 B8zQ1/4SVFgXMsjd5l5SepjGXBR8GVo43qFU5/2EjrRPJ1mBsKysAO14fisSlgJYNRQ==
+	t=1797383894;
+	b=vMITbqf/Z2OxtgU/Ul5iXlG7YCASHf0GQ3PquEGtv2mtuH4Lp40SHCFUkjQBvFk8ZG21
+	 pGzgiSsteAfuJniU8Dj13PQXSbQ6coBtWXBUPIIs1F0n5UU66HhCCSlMLoiVpLh7vw+PU
+	 3nyXNUkC2fEc24M3lSFQ9D/GEUUQg3e7sc+Lls5zd8vX/FDjkEFvNhiw+scP4Zy71Aj+Y
+	 AeDGI/2u6fPDcFDmHPqVECYnFk/c+LflwKamA4y70/3RO/PTpL3A2XjLrOexq01Htpgs7
+	 pT0OSXwtaclRdZ20J7CbGDOOgCNEC8K1hHmSiwHYLwwksx0uSuJjAaTTIiIM//OuIMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797383893;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383894;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+D2XSNIxOxDQAX1obCE+Gdtx7fm0QH8c4WT6B9Zapxw=;
-	b=EVezY6jWiH3Aiz4cXA86niqQYlV3ziXNMN3b68LFXmc9Ajg5ch16Wo5ygQx94aGgePx6
-	 dTb1yBOinPe7qxJm/9tIkTObzYwlI0uCzw+nmyWVJVbkMv64PhIsiNcXaezw6WeCZQy3o
-	 nyfZnlIGb/guKniAEzoyQ3M5qzhM1Fkn1g65EYS4EDpfb9kCW9LfdfaYCVtf6WBYG99ua
-	 dx0zWVN+mw+GZ/Vfi7YlNXzfSSlLMTGYkmBtAsAfJAJPzXU1pQJ7op63kifW5HJ5+T14Z
-	 AEE9ParNTjII+HAt9SeGNxua9htEWDrglYmJxGXp8iOXV6mPVlIvxRat/qO3II/6lVg==
+	bh=KLw1ulxOxSRN2XPW+3UUKNVdBoLYQiC2NEyrXuXTPWc=;
+	b=oBwH9LGvLnAcdfTSCKs0WGFSfFgjhIMa2zJ0yui1wDNDYqDLOPZjblAYEmuUK6SSXmIl
+	 O02hIhBpnLijqAy8sGZ5PTNGitDOFvrQG3p/KExUmxmdOy8TaVKdcKTCVkcsQhgV17d4p
+	 QvjH58mCtxF06iORpDcrpSjzlynp2J3EqHrZIZpzmjQSS2iVpmnnHyf2eWsh/oWsWbqfO
+	 4W5a6rzU98CE3ZLclhFwj1k7srHhM9e9mIxwJEnpfDIW+WCk3VF3cFI2Gak7u/leRZsKi
+	 qHTG7oUMYO0KcIMqTcgq0IqT6nNTWmX45Ww5soykWiMdo2IQp9+2JQdDYuVwCGekTog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMZnqoKF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KfZKSS13;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CE70606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:18:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88C0E606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:18:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMZnqoKF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D75AA1F00936;
-	Wed, 16 Dec 2026 01:18:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KfZKSS13
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0A411F01565;
+	Wed, 16 Dec 2026 01:18:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797383893;
-	bh=+D2XSNIxOxDQAX1obCE+Gdtx7fm0QH8c4WT6B9Zapxw=;
+	s=k20260515; t=1797383894;
+	bh=KLw1ulxOxSRN2XPW+3UUKNVdBoLYQiC2NEyrXuXTPWc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DMZnqoKFpU+ToDrkIKfO/3JZBw9G4E7aD2fVcfJR2nKBXVzbR6Dlu5XoWpgBKOXkI
-	 Z2a7NWsMRCZFgDW5M88qdfyngXh2kW73FbIqu55uX0wmi3fXy8QBawN7y92bD6omwF
-	 Bo/e0W4RQaNwtQwvBAqn+A7i8ZXPpPFMmfpVZfbtJJuk6FvJvacd/1Os29W0XS58We
-	 uCRV61JpuvdZQSILOgS3rbKaTXiB/qi3WK0+OnlWYitWeO8SwlRbE+wtfAvg//2u3a
-	 Kkzy3Pv/xd+fWQzmI5Btc1dyrsIBALbcA30/ZNaxwhBvhMrO6aKGHN4HcXsLMFJqpR
-	 RRPdZ23CSs/4w==
+	b=KfZKSS13ei7mUYRq7uRW5bAsMzaUm7R1CWSgUfs0Ibl/L6CW+QYwJLVgykFxlHc9a
+	 E14NGHTQTezPiDQV14vjnqmFvZgiRA03L+TRVEy8UfqAj+cPHC62bFQHZJiKk5RnI9
+	 Yhvxo02qHKPRRJRoMkXjk1Nwj88WrJmcAUruvWyqYpg7S+kTfKLKVeV0tcBQgeeHjl
+	 G0NCJv2aGcDsxG9aoJ/myEuREmK2t7/MMZH4I39bNj9QlLQFeM3FHrZY5LlC46PZeB
+	 dfxAHWmgFEqqwXedgL37hh322AGNzx3C44JkH2maVGvm8XOtWbvJ3adJAgoPsLUbQN
+	 8DrHk9ibVKTtg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+Cc: Suyuan Wang <stevewong@hust.edu.cn>,
+	Alok Tiwari <alok.a.tiwari@oracle.com>,
 	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Kaixuan Li <kaixuan.li@ntu.edu.sg>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 1/2] thunderbolt: Expose usb4_port_index() to other modules
-Date: Tue, 15 Dec 2026 20:18:10 -0500
-Message-ID: <20261216011753.1311918-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y 2/2] thunderbolt: Keep the USB4 port when component_add() fails
+Date: Tue, 15 Dec 2026 20:18:11 -0500
+Message-ID: <20261216011753.1311918-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121543-unblessed-ramp-6828@gregkh>
+In-Reply-To: <20261216011753.1311918-1-sashal@kernel.org>
 References: <2026121543-unblessed-ramp-6828@gregkh>
+ <20261216011753.1311918-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,74 +64,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-[ Upstream commit f93b5e24640cdb375d9dc282a244b488ce0d5a07 ]
+[ Upstream commit 65f634533c8eacd6e6e8acb38cd905ce11e765ef ]
 
-Make usb4_port_index() available to other files in the driver, rename
-and add function documentation.
+When component_add() fails, usb4_port_device_add() unregisters the
+device but doesn't return:
 
-Signed-off-by: Alan Borzeszkowski <alan.borzeszkowski@linux.intel.com>
-Reviewed-by: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+    ret = component_add(&usb4->dev, &connector_ops);
+    if (ret) {
+            dev_err(&usb4->dev, "failed to add component\n");
+            device_unregister(&usb4->dev);
+    }
+
+The port was registered just before, so device_unregister() normally
+drops the last reference and usb4_port_device_release() frees usb4.
+The function still goes on to set up runtime PM on usb4->dev and
+returns usb4 to usb4_switch_add_ports(), which stores the stale pointer
+in port->usb4. When the router is removed later,
+usb4_switch_remove_ports() calls component_del() and
+device_unregister() on that pointer again.
+
+component_add() can fail on allocation, or when binding the aggregate
+driver fails. It isn't common, but when it happens the result is a
+use-after-free and a double unregister.
+
+The USB4 port can keep working without the component link. Keep the
+port registered when component_add() fails, and track whether the
+component was added, so that usb4_port_device_remove() only calls
+component_del() for a registered component. Otherwise component_del()
+would hit its WARN_ON().
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: 5dddb4169284 ("thunderbolt: Link USB4 ports to their USB Type-C connectors")
+Reported-by: Alok Tiwari <alok.a.tiwari@oracle.com>
+Closes: https://lore.kernel.org/all/20250622140455.2884518-1-alok.a.tiwari@oracle.com/
+Suggested-by: Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: stable@vger.kernel.org
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 Signed-off-by: Mika Westerberg <mika.westerberg@linux.intel.com>
-Stable-dep-of: 65f634533c8e ("thunderbolt: Keep the USB4 port when component_add() fails")
+[ sashal: Retained the existing dev_fwnode() check around component_add() in usb4_port_device_add(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/thunderbolt/tb.h   |  1 +
- drivers/thunderbolt/usb4.c | 14 +++++++++++---
- 2 files changed, 12 insertions(+), 3 deletions(-)
+ drivers/thunderbolt/tb.h        |  2 ++
+ drivers/thunderbolt/usb4_port.c | 11 ++++++-----
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/thunderbolt/tb.h b/drivers/thunderbolt/tb.h
-index 2a701f94af129..f2d82d4eb4815 100644
+index f2d82d4eb4815..9908a23cc9e09 100644
 --- a/drivers/thunderbolt/tb.h
 +++ b/drivers/thunderbolt/tb.h
-@@ -1455,6 +1455,7 @@ static inline struct usb4_port *tb_to_usb4_port_device(struct device *dev)
- struct usb4_port *usb4_port_device_add(struct tb_port *port);
- void usb4_port_device_remove(struct usb4_port *usb4);
- int usb4_port_device_resume(struct usb4_port *usb4);
-+int usb4_port_index(const struct tb_switch *sw, const struct tb_port *port);
+@@ -306,6 +306,7 @@ struct tb_port {
+  * @can_offline: Does the port have necessary platform support to moved
+  *		 it into offline mode and back
+  * @offline: The port is currently in offline mode
++ * @component_added: The port was added to the component framework
+  * @margining: Pointer to margining structure if enabled
+  */
+ struct usb4_port {
+@@ -313,6 +314,7 @@ struct usb4_port {
+ 	struct tb_port *port;
+ 	bool can_offline;
+ 	bool offline;
++	bool component_added;
+ #ifdef CONFIG_USB4_DEBUGFS_MARGINING
+ 	struct tb_margining *margining;
+ #endif
+diff --git a/drivers/thunderbolt/usb4_port.c b/drivers/thunderbolt/usb4_port.c
+index 5150879888cac..1fa41fd353540 100644
+--- a/drivers/thunderbolt/usb4_port.c
++++ b/drivers/thunderbolt/usb4_port.c
+@@ -277,11 +277,12 @@ struct usb4_port *usb4_port_device_add(struct tb_port *port)
+ 	}
  
- static inline bool usb4_port_device_is_offline(const struct usb4_port *usb4)
+ 	if (dev_fwnode(&usb4->dev)) {
++		/* The port works fine without the component, so don't fail here */
+ 		ret = component_add(&usb4->dev, &connector_ops);
+-		if (ret) {
+-			dev_err(&usb4->dev, "failed to add component\n");
+-			device_unregister(&usb4->dev);
+-		}
++		if (ret)
++			dev_err(&usb4->dev, "failed to add component: %d\n", ret);
++		else
++			usb4->component_added = true;
+ 	}
+ 
+ 	if (!tb_is_upstream_port(port))
+@@ -306,7 +307,7 @@ struct usb4_port *usb4_port_device_add(struct tb_port *port)
+  */
+ void usb4_port_device_remove(struct usb4_port *usb4)
  {
-diff --git a/drivers/thunderbolt/usb4.c b/drivers/thunderbolt/usb4.c
-index 4fc0731078487..94e5190fc3654 100644
---- a/drivers/thunderbolt/usb4.c
-+++ b/drivers/thunderbolt/usb4.c
-@@ -938,7 +938,15 @@ int usb4_switch_dealloc_dp_resource(struct tb_switch *sw, struct tb_port *in)
- 	return status ? -EIO : 0;
+-	if (dev_fwnode(&usb4->dev))
++	if (usb4->component_added)
+ 		component_del(&usb4->dev, &connector_ops);
+ 	device_unregister(&usb4->dev);
  }
- 
--static int usb4_port_idx(const struct tb_switch *sw, const struct tb_port *port)
-+/**
-+ * usb4_port_index() - Finds matching USB4 port index
-+ * @sw: USB4 router
-+ * @port: USB4 protocol or lane adapter
-+ *
-+ * Finds matching USB4 port index (starting from %0) that given @port goes
-+ * through.
-+ */
-+int usb4_port_index(const struct tb_switch *sw, const struct tb_port *port)
- {
- 	struct tb_port *p;
- 	int usb4_idx = 0;
-@@ -972,7 +980,7 @@ static int usb4_port_idx(const struct tb_switch *sw, const struct tb_port *port)
- struct tb_port *usb4_switch_map_pcie_down(struct tb_switch *sw,
- 					  const struct tb_port *port)
- {
--	int usb4_idx = usb4_port_idx(sw, port);
-+	int usb4_idx = usb4_port_index(sw, port);
- 	struct tb_port *p;
- 	int pcie_idx = 0;
- 
-@@ -1003,7 +1011,7 @@ struct tb_port *usb4_switch_map_pcie_down(struct tb_switch *sw,
- struct tb_port *usb4_switch_map_usb3_down(struct tb_switch *sw,
- 					  const struct tb_port *port)
- {
--	int usb4_idx = usb4_port_idx(sw, port);
-+	int usb4_idx = usb4_port_index(sw, port);
- 	struct tb_port *p;
- 	int usb_idx = 0;
- 
 -- 
 2.53.0
 
