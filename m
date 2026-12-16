@@ -1,66 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438980;
-	b=ZL6591+bfjEBmcwbdJtHtOtu2QQIUOjgB8j5Noz5hAQSlVv6iJR/6gXzN2wzhzuj6tl1
-	 aimqEM80SCh/5ZcaQ7b+5yrUiavr0vUIFJ2GCN1pe9WfPoP/r1DWLv6+GSrvzx2qvViVg
-	 cKS/xjMfdt8ITLsmpyiozisxCRkeERnazU4svjCaGy4ebuQvulDf8mJv6VMd+MAVFoO/n
-	 FjnZkVKgQucJ2DSpTkZnmdNaOY7XwxLpY1LN+PyXRntGAn9Z3AVV2qplewWGrbtsKqC64
-	 mEA8JfbimPNWowBOGhkShyy06KO9fvfTszDDsmWHkH8bGTUW2tWhFhyeb2nMIiUQeRQ==
+	t=1797438983;
+	b=WU1uP+WlC49Fx8uGfVmut4SNOGk3CNdH5Ed2lS3UeaLC/STky3ivX1cG9Hyg9Ji48TGo
+	 LdjcvtnR8r7qY/8/cBz0Wte9NhrwmWu8Q6ro594qK5MQQRmmancY45nQHygUhj3p/j4CZ
+	 Z3nuZXI1ebS9JaXK3MlRUCBxf7zQZ5Qpp8x0enJrFWe9gRdtmc0dET0wzfEXsbVP8Pjq7
+	 pCoLVisYLlSkd598fY6mQ5+CHJBCHqgFWaa3nrdofS3DheNI6ZoADTf6GL+tZa5Pn8ilg
+	 gvaHzJNdqJJ/1m7UDCmlYxtaO1VS8yGVtPeRRtpQihdiRxFBbsEElGFYuBEp8R0HWMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438980;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BGyjDDFpXYFp4h9GA5VDZYzdsHbObCETXafle4/8puU=;
-	b=uhHdtogt6mdcMa8psz7PHCpTV+zccWLqpDKONnpwvqjU4bVv6/TuJHmQUu8H08ohs0L/
-	 15hem42iBqlnv1eP0gg/ase29aqiXE/dlwXftGTjYFnL43fM0P+ZOsIdXnTYue8zWPfhd
-	 ObUYzqXcm7WYxibmjWc46e/JCCWrPwnSsgSB7hhAX1x/pgwYBQtrm0Oz82t3UFmaYh5It
-	 gOL4IfQKuB1uSrX5mbg8BIVVmYiY5R+dloeZT4daBbXh8jZIDhmxDrHYT8T23qfJvJqU1
-	 +FxftKAuJg4I/WrxwkI5nLTxLGYSEEf8iDpCSeHUncDqNZD3qaPWbShsnMpMGQy8acQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438983;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=F/iQtAddM8b3Jcc65ODb+4MXZ1jIAVLzxHb2jk1oQGQ=;
+	b=Gpi9bYBtvpISz4aemMryp2ydnCaERgwC5dRNRlsv3Vg5/MAVbMDJ/KF2CK85RXT+f4BZ
+	 8u6Cs8HpXC9804Fuw+9bbBBFG3qzSWo//Q95CBHi0V9xi+X1AUAV50cgr90R3eoq3L8BO
+	 WYWRuW6FE19qRjKAtD0DUlV6fIbkvFNbYHioL/eStU4atGrdu+WAhOhz1pqE0cKWidY/N
+	 LIndJ4WE9H30dKDi7zcXdFTAs79Li/3UI1Y5p/nkQvHtPWuXcYjVUKcqbwVuT1aymHq1j
+	 ftAaebpWp38yj+gKM5TbvbKTpXPssroqkWSmEKpsXguBHh4wIXWqIksEMv2yWQVZ9UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=T4a1C3Bz;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PBMGt6pX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E396606A31D;
-	Wed, 16 Dec 2026 16:36:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E396606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7530A606A322;
+	Wed, 16 Dec 2026 16:36:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=T4a1C3Bz
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jqKLC73hTzlfhPm;
-	Wed, 16 Dec 2026 16:36:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797438977; x=1800030978; bh=BGyjDDFpXYFp4h9GA5VDZYzd
-	sHbObCETXafle4/8puU=; b=T4a1C3BzNdEKBIxYzmHTMCrZdr898SLh13AIWvMe
-	s6/tCMatkCBQL2LuykkKdQvE3AXJbx7VjpHV92hPfH1Z7idXsJHslLD/yapDB/yN
-	cVW/nwnjVfdqRCAjabAAwsEQgs0w0U1w1D8EvjhsYqhPft56iYV9FFXuuNmntzbr
-	Iq7+d2YzsA2ONCIOelHNqHUPL88TZ/jmLlDMea4cwzLrga0Xm/m/V9ULUvIMhKA2
-	7mYipab2V22vjpYkCkFEZQzAEt/mwTJJ9Qb0p5Xk0yCVyDl2sAjjZvHtp2UcW4Ec
-	MhHgXcPXddFC0PE/7/dDnLUt5EzFeu4CHTDrdLmknIEFtw==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id PCl9AIBqIl9A; Wed, 16 Dec 2026 16:36:17 +0000 (UTC)
-Received: from [100.71.29.13] (unknown [104.133.198.41])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jqKL93Gdpzlfvq0;
-	Wed, 16 Dec 2026 16:36:17 +0000 (UTC)
-Message-ID: <70fb71cb-1822-46eb-92bb-e84375702e87@acm.org>
-Date: Wed, 16 Dec 2026 08:36:16 -0800
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=PBMGt6pX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B76FB1F00936;
+	Wed, 16 Dec 2026 16:36:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797438983;
+	bh=F/iQtAddM8b3Jcc65ODb+4MXZ1jIAVLzxHb2jk1oQGQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=PBMGt6pX+eCdZwXt2YAclaCOkec3ABRulhRrStKBQkMuds98nBV6PDHpvTptJTDD7
+	 uWKeMEUkNggxz90oJRsPfdkXd2+vlzjXpOHqSB5+5pricUpQPk0QulSz3NtemMAdVJ
+	 HiX6wpAIx77I6K5bu1cKGBrQNhDU7rWAHxhAvgTk=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Pengpeng Hou <hppiscas@163.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 536/986] hwmon: (pmbus/ltc4286) support building the sensor as a module
+Date: Wed, 16 Dec 2026 15:46:35 +0100
+Message-ID: <20261216145341.809651118@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
+References: <20261216145329.350441726@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,43 +62,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] scsi: scsi_debug: Fix UAF in target fail_reset debugfs
-To: luob87709@gmail.com,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: Douglas Gilbert <dgilbert@interlog.com>, linux-scsi@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261216064515.380-1-luob87709@gmail.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261216064515.380-1-luob87709@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 06:45:15AM +0000, Bin Luo wrote:
- > Pass targetip directly as inode->i_private instead of starget, and use
- > READ_ONCE()/WRITE_ONCE() for targetip->reset_fail.  Because
- > sdebug_tartget_cleanup_async() removes targetip->debugfs_entry via
- > debugfs_remove() before kfree(targetip), debugfs waits for all active
- > fail_reset readers and writers to finish before targetip is freed, and
- > the debugfs handlers no longer dereference starget.
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-This fix looks good to me: passing targetip directly avoids any
-use-after-free on starget after scsi_target_destroy() drops host_lock
-and frees starget, debugfs_remove() drains active fail_reset readers
-and writers before targetip is freed, and READ_ONCE()/WRITE_ONCE()
-closes the concurrent access race on targetip->reset_fail.
+------------------
 
- > @@ -1275,17 +1272,16 @@ static int 
-sdebug_target_reset_fail_open(struct inode *inode, struct file *file)
-[...]
- >  static const struct file_operations sdebug_target_reset_fail_fops = {
+From: Pengpeng Hou <hppiscas@163.com>
 
-sdebug_target_reset_fail_fops does not set .owner = THIS_MODULE, nor do
-sdebug_error_fops or sdebug_corrupt_fops. How about converting this
-patch into a two-patch series and including a fix for that issue too?
+[ Upstream commit fe9810da12806b2903d9a0f72c6ee21e3106b045 ]
 
-Thanks,
+With PMBUS=m, Kbuild descends into pmbus/ for modules. An ltc4286 object
+placed in obj-y by the boolean sensor option is not part of that build.
 
-Bart.
+Make the sensor option tristate. Export its existing OF match table as
+well: an I2C client instantiated from a device tree can produce an OF
+modalias rather than an i2c modalias. Keep the existing I2C IDs for
+other clients.
+
+The issue was found by our static-analysis tool and manually reviewed.
+
+Fixes: 0c459759ca97 ("hwmon: (pmbus) Add ltc4286 driver")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+Link: https://patch.msgid.link/179634903882.74470.12607115542458648726@163.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+[ sashal: Adjusted Kconfig context to use SENSORS_MAX15301 in place of the missing SENSORS_LX1308. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/hwmon/pmbus/Kconfig   | 5 ++++-
+ drivers/hwmon/pmbus/ltc4286.c | 1 +
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/hwmon/pmbus/Kconfig b/drivers/hwmon/pmbus/Kconfig
+index da04ff6df28bd..a22967ffb0bac 100644
+--- a/drivers/hwmon/pmbus/Kconfig
++++ b/drivers/hwmon/pmbus/Kconfig
+@@ -284,7 +284,7 @@ config SENSORS_LTC3815
+ 	  be called ltc3815.
+ 
+ config SENSORS_LTC4286
+-	bool "Analog Devices LTC4286"
++	tristate "Analog Devices LTC4286"
+ 	help
+ 	  LTC4286 is an integrated solution for hot swap applications that
+ 	  allows a board to be safely inserted and removed from a live
+@@ -293,6 +293,9 @@ config SENSORS_LTC4286
+ 	  If you say yes here you get hardware monitoring support for Analog
+ 	  Devices LTC4286.
+ 
++	  This driver can also be built as a module. If so, the module will
++	  be called ltc4286.
++
+ config SENSORS_MAX15301
+ 	tristate "Maxim MAX15301"
+ 	help
+diff --git a/drivers/hwmon/pmbus/ltc4286.c b/drivers/hwmon/pmbus/ltc4286.c
+index 8715d380784a0..9d62f6d975a63 100644
+--- a/drivers/hwmon/pmbus/ltc4286.c
++++ b/drivers/hwmon/pmbus/ltc4286.c
+@@ -158,6 +158,7 @@ static const struct of_device_id ltc4286_of_match[] = {
+ 	{ .compatible = "lltc,ltc4287" },
+ 	{}
+ };
++MODULE_DEVICE_TABLE(of, ltc4286_of_match);
+ 
+ static struct i2c_driver ltc4286_driver = {
+ 	.driver = {
+-- 
+2.53.0
+
+
+
