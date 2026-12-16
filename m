@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416545;
-	b=gV7JYL07d9Xubs6O5NqHBfKULuIF56Jz9NdH8KJAmkGbteDVf3r8Ln5ILNgVoi0ISOT/
-	 2L94bLbRatPPz6IrqsEUY7fbL1iDA67L0QaTz3ak79qTQZqm+B5ji117UhgPMIoJluX5P
-	 lVOdhicu2PZbmmPxNWXewl20yJpQHHZjKkhp3Onar0YT74acijrDqfdM392UNIfgYldyB
-	 kay39LgCYbDRnrMmlm1eDEe2ljnAplUHxIMuUKZwB4U1Rk2PbyVgdShlOog6G0U8X+rcx
-	 l5efFaRDqatBKyP2jjn+NdNCUv5QvCmMeVES3ZQi6626PWnDQjKDIUiACOa2v+7U/Ow==
+	t=1797416540;
+	b=qtEbviMTlYQk97VuyjMny3DY4Lwc/C5iGhiYBgnTlHmfNCM9O9CSIcC5Vn311uvskK8C
+	 /r82Wn/nS+aFG+YIzNhBx1Hyf/HAzINpknDm6xsoui3FSx8muThOs43eTagRzS4q9GBbR
+	 kj3GFuRPnSqIxz+cNQJ6v1jHOGiRAScFbNnkpCie/QaQsPE2/mn33hDD1w8bfj34zjtmZ
+	 9oV3eJsloKX3Lf+X9d5S/omfBo6CTdLwdWN0Ebwp19Gkpx9DCQrJDqSIUkE1kgPRDQwr+
+	 ws7DAFsxNxQDdy2vtVnsc7/8o+BxPzd8zSKshaLCW6UZF4SpR8WTbGKDKaBVSvr/zzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416540;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=TOBc851KouRXP+5CNXXZPHrfAzKSoBqXffA7GFK1aDY=;
-	b=miq85EdiqXaBFZ5bKMdIyzqsf7JIueo22OJQ9mQVp0biIA77hglKKW+yKB5cgoUuSy/H
-	 D1f+repArZiV2NAqhhAKVg19gCLBVgk2VbCVLmR9KpyNVfuvydYrqpmbeMTTEsD9ZgxXX
-	 vOira/Sh26P7o/gX6yQs3767QPIK/SCMkkyKGDOE5X72MGleZYgVre4R3coGN80QX2cgW
-	 d7elldKcy5JUjaCyyvqHYnB1zqLqCMrRsEUWQdlVY3bEkDDX2fpSAMlDxu8ue+dZjHBHN
-	 SsWoeroHlxiB7Y88F3S/MSZ2fWYlAFdwlt8vPf9cVR/kixQdLT2VcjchHvj37Fg/Xuw==
+	bh=OKSiNpnA0isEdkpbQEuCivsWD/t3HESW+XRrkQ1rh68=;
+	b=z0DsfpqiDrcgCGUcQoGMzX5s/dg4EYxZWr3DC+ixqJ0AFPrZUTC6pUPbar6Ctj7BDIHH
+	 CzjyoOZFL/nBkzSdpr/FI2s3oJwT0bHcCwaxS6YcYHMe8CECdVBHLRyWZxjXOt1/dDIoG
+	 w1hGDsc6MSrfsmtJW9hfra4BHbzseSEeDnJ3XrXvfef6t5pao2ouXBJMuBBFvyuNlUT0o
+	 sVIzAknFYpJB3xAotdKHfalZxjczCd+EwX5yIcgptkUGhKuyj50zYzQF3o7OHxWaY1jml
+	 FICH99LAp8TMZ2vAXlRSMHhazbpoItfq1EtSUKmjMcFxiA0JFujjAdYDPlGuGY9YjtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Dx+lqvxw;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=WLWtkDuS;
+	arc=none smtp.remote-ip=195.10.208.55
+Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFD17606A68A;
-	Wed, 16 Dec 2026 10:22:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFD17606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E858F606A32F;
+	Wed, 16 Dec 2026 10:22:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E858F606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Dx+lqvxw
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=WLWtkDuS
 Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jq92j5H6RzKn31;
-	Wed, 16 Dec 2026 11:22:21 +0100 (CET)
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jq92b2rhGzNlfr;
+	Wed, 16 Dec 2026 11:22:15 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797416541;
+	s=MBO0001; t=1797416535;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=TOBc851KouRXP+5CNXXZPHrfAzKSoBqXffA7GFK1aDY=;
-	b=Dx+lqvxwaIj84bXofeujnetcTTpxE50VdEu+inJd58gWBqcAcqLaT/hnQjUOMEc0QPDYR6
-	9p7rMJ05RnkH1mshDO+UQQMjZgCxeB3aPFGwKNXZfUP/CV1h8txX0FwRk7Sqa7ksJl+Yk+
-	8+ZvEIaBEgTIZdhChO8FDszNxNa6/Z/j8ubrn8tbkJNlKYTz8sAJWlhVdw/EM6QTyJPVkE
-	rT2fduY9X4//UC9UkIb2C8f1W0ppDzFYaRwwOFK+Wa1/SPoSYGYnEq14O3492MBxvcKLSd
-	evQd25FfvNywbhekM9t1vk7x02OSMYmzO3Mc1gkqrW5dweON2YTrf67wN3mUPg==
+	bh=OKSiNpnA0isEdkpbQEuCivsWD/t3HESW+XRrkQ1rh68=;
+	b=WLWtkDuSRoJHLKRtKwAhDlwLiTgLjgzCDQTRSzhrUQZQ3smKB0o/aMcMdbCNufi/5Qwd1K
+	a0/wSU0yFD/5Y1aOA/GwwDhTR7U5reYigcWJOm4mSrW8uOE5Tvu1VXYwQKrO6W6KiK46Xk
+	XqYI4l+duZDqepVNzxwXANqQFQa/wxVbRx3N4ZW4jBYHTknVJd1fisDVUTxeyo5aU8UHUz
+	cTrADGVm4suI/fMU1/xyEvewMZZl5E40vHJPae2K2EohSKEKlwcyeMKqQyH1mNqoJAk92q
+	+Ws4dVHy+0axhJPNE4KVyis8EacSPbwc5qtnGbfDhhZ5PLdySpTLQ8ygB8znlg==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -82,12 +82,12 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH net v8 4/6] igb: keep the stack's Rx queues that still have an XSK pool
-Date: Wed, 16 Dec 2026 11:21:56 +0100
-Message-ID: <20261216102200.2576340-6-antonio@mandelbit.com>
+Subject: Re: [PATCH net v8 2/6] igb: don't touch rings that don't exist when disabling an XSK pool
+Date: Wed, 16 Dec 2026 11:21:53 +0100
+Message-ID: <20261216102200.2576340-3-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179726492077.3136.16885153671533017453@kernel.org>
-References: <20261210153450.1913294-5-antonio@mandelbit.com> <179726492077.3136.16885153671533017453@kernel.org>
+In-Reply-To: <179726491677.3136.10547350945920181271@kernel.org>
+References: <20261210153450.1913294-3-antonio@mandelbit.com> <179726491677.3136.10547350945920181271@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,23 +98,20 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jq92j5H6RzKn31
+X-Rspamd-Queue-Id: 4jq92b2rhGzNlfr
 
-> This isn't a bug, but igb_set_real_num_queues() tells zero-copy pools
-> apart from copy-mode ones by reading pool->umem->zc. struct xdp_umem is
-> defined in include/net/xdp_sock.h with the AF_XDP internals. As far as
-> I can see, no other driver under drivers/net/ dereferences umem->zc
-> directly.
+> While the device is runtime suspended, num_rx_queues is 0. This path then
+> skips the ring teardown and goes straight to xsk_pool_dma_unmap(). Can a
+> concurrent runtime resume pick up the pool while it is being unmapped?
 
-Changed to pool->dev in v9.
+In v9 the resume patch comes before this one, which now only handles the
+missing Tx ring with VFs. A backport of it then doesn't add that window.
 
-> This isn't a bug in the series as posted, but should the commit message
-> name its prerequisite?
+> Can this load of rx_ring race with a runtime resume?
 
-The v9 message names the patches it needs.
+Same answer: closed by the resume patch, which comes first in v9.
 
-> This isn't a bug, but this comment says Rx queues that still have any
-> XSK pool are kept. igb_set_real_num_queues() only keeps a queue when the
-> pool is zero-copy:
+> This isn't a bug introduced by this patch, but does this gate cover a
+> runtime resume that fails?
 
-Fixed in v9.
+Handled by the resume patch, which comes first in v9.
