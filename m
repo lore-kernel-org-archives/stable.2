@@ -1,56 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453264;
-	b=Bh5h6/Gvz6Pqusu3wcBV4/joW1etdOQZnpdytkxq2kSxOqxWhVlUJpVkqAH2mEWnnLbQ
-	 BhbMzD3w5rqtqxamu7i08XbrqlJg9CESAx47TKJ7n6QJyAqCL9qS0cDBpA5ePWNBlOQbR
-	 afIiQEPbdmTiaHMYNLv84b7R+lJLbgn8NYdhN4lKbQ23yyMG5BboQOm0Iat5Bpy+ZEdQE
-	 gdzkPqGUpAYuFfhhXqh7joPnFuthgsN8eagudqn6niIf5i8TLJ6lDrICrQN8rTq6P/UQj
-	 NkScXq9yTPX4QRnJn9LaXkoYnu69irAfr3qgXFLMnl5I3mRAVSNVwNfkNA/Dwme+96A==
+	t=1797453479;
+	b=qJOV12KZTSduakD4Nx47BJhhIhsKI7f4Uoe1FErDt/tHIMfZJP/BNkNYUNZCWLbgq3ZS
+	 Aw39Sahw1pHviwFH01tYqJTYqUZetX8i27W92gHbFtst74ZG2UIupiBxTTh44i7wqKwKa
+	 G0eYNzLE+YT1zXx8R5BckE4hxe909kGG01wVXfsEv16OLCxdMqGOOuOSHoDGw87pZK92c
+	 tdPJ1SaOCViJ+FBMpSuNaou9gR3ZOHwW9pT79+PLqxee2pPRrrbIjJ+uMzxJUDCucjJiB
+	 /nPVPggxNS6PwfD9nM0hu9ETdiiS0E7iejvzcI2hqJ2mcH7RgbEObAA+QFnxzbkryGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453479;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0r2vFyJB2cPh0FNNAT3Fn5xZNsc3TwubieDoMnVAta8=;
-	b=gFXxGxtC4TC4NgfFncu4hI7sM/P4ECSYQkphpYzNCTWQ+xoEn7wpwyjM7ena7Utdg+Kp
-	 I464p9g/AsCmsnqJRy80E8LTYMPiD7KQsAAV3LEUpPETb2kKDRB9ygnqpQkii6cgQcQ+X
-	 KAqi0QIoEmaQtMFlVsWeAORo+o7N4fUXppDJr7DMUWMzPylnHallk69/GRm2iAHkvh1HM
-	 TjstSsmcz0l64IeAMkCIFProFmtB9na7p0BiTPsQsxtfq8VWPdDUqxzijjM1vp61l7tRv
-	 xVqrHD9RYPncrXI9P6KoT3JKG6ilpwFu3+vac0dtpKSzLjmL9th0hAjC19q72gfvZ2A==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=mqjX+L+/TGeMFW5iyhf3NP2x6/Ll1r0HByagZuNEqsc=;
+	b=ym2ESnJGvc6mAim43rGmnyr2W3XIhYItdJbd7j1jEOGF9Y5FCZw4XgoLJQyUlShzPI0H
+	 CI6j8r7BLMH6WGBOK+IllaVzlLVPFMxxxUfDQzhQMVsCytiKLQc53cyhv3dvgO0dt+f+d
+	 pTNcqEcuJrN/NtoyYgnUWjYy2J2JIMK+a4Niuum9w4J0d2oiwUyb8Fk770Mbohs0cAYpY
+	 H7MzXcVfznFcj7DegBPG9Oi5XKBkNhqiTXApA/nWhWneqd3wOBtyvzmYoKffRjgXtrAtQ
+	 b1foV3LUaBLVuLJFBNQi5iHiSUnTrQjm1w+eliscjOhtyV8m227CZ9xO0wvKWlAKnKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSXImwKV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niZ4b3JJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB46F606A695
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:34:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A722D606A692
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:37:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSXImwKV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A981F01562;
-	Wed, 16 Dec 2026 20:34:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=niZ4b3JJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B3F91F00936;
+	Wed, 16 Dec 2026 20:37:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453264;
-	bh=0r2vFyJB2cPh0FNNAT3Fn5xZNsc3TwubieDoMnVAta8=;
+	s=k20260515; t=1797453479;
+	bh=mqjX+L+/TGeMFW5iyhf3NP2x6/Ll1r0HByagZuNEqsc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QSXImwKVzaNYJGCJwLP24Dlo/Vy26/sSjpqIAuAPQF0Q5OOCAgwedL9g++/KJLsL9
-	 nri5sbRNcrNwDxYSYh6d+JlonFzUIIXHsC3uZ3uYnAMjirEb36jXIDmdnMfVxA7p3R
-	 irCjbfbHR2iTmw4cM2Ld2123lF4iKxnFkWmxGYK+3AC2t0dJkWEJD/Zbm47UEr6mUi
-	 SwqocjXi2nUsuJlAkuBBK+4DLgAR2/dZ+50WG+rrQ0twzO+Bkd35QNKU5WgjnxOLNP
-	 VsDQGbyPbaxXvyCEqGfWKm9UjbCX1bpBJMKhN3uWA7CHdMu5Afo1U4X9XWYnU8qiUh
-	 bbnMY9+zboQxg==
+	b=niZ4b3JJRJPFjM76wkN2EHT0LUZKbwLO1aoPVX7M91dVrXlLYjMy+9623DHg8WlMl
+	 y8lpMjVb7RJXBbmu+NXqyM+8uD5vHFG7CBVD3mpFK68PdcE6rDCXiub4b6XigABAz5
+	 9RnLFYfARerhj5SIxUc7tPmFK/Ts4z+d9gl2xkGGyYnPUBUTfmQjkp9y0vzRph6zA3
+	 Tx+CGeMwmKi+ThFZUzxEq2EDowl4gKMiSW1bk6EG5GtbiWyy6nTPPMUYadWlsCdveC
+	 FfJyIEeJsX45XviKy5JNRmuMUub6/1yYwC0oHdiN3NpymZVH0Lhon5gRMCNc0+eBOw
+	 IQlgFeAUy+a8Q==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Sandeep Haemoon <sandeeph@loljews.com>,
-	Eugene Markus <eugene@fiftyone-percent.net>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Selvarasu Ganesan <selvarasu.g@samsung.com>,
+	=?UTF-8?q?=C5=81ukasz=20Lebiedzi=C5=84ski?= <kernel@lvkasz.us>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] net: ethernet: mtk_eth_soc: reset dma_addr for every RX
-Date: Wed, 16 Dec 2026 15:34:22 -0500
-Message-ID: <20261216203359.1716025-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y] phy: exynos5-usbdrd: Use dynamic phy_cfg size to prevent OOB access
+Date: Wed, 16 Dec 2026 15:37:57 -0500
+Message-ID: <20261216203611.1718879-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121501-boasting-program-8917@gregkh>
-References: <2026121501-boasting-program-8917@gregkh>
+In-Reply-To: <2026121511-wing-scarce-cb54@gregkh>
+References: <2026121511-wing-scarce-cb54@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,89 +65,108 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Sandeep Haemoon <sandeeph@loljews.com>
+From: Selvarasu Ganesan <selvarasu.g@samsung.com>
 
-[ Upstream commit 62a62abea3150f4ada4bda942e5b520a3c54dad1 ]
+[ Upstream commit ba6618a1e7c02f384069f7817133ff8cb5c793b8 ]
 
-mtk_poll_rx() keeps one dma_addr_t across the whole poll loop and only
-refreshes it when a replacement buffer was mapped for the descriptor
-being processed.  The paths that jump straight to release_desc (no
-netdev for the source port, MTK_RESETTING set, or a refill allocation
-failure) re-arm the descriptor with the buffer it still holds.  The
-address written back must therefore come from the descriptor's own
-rxd2, and the release path relies on dma_addr being DMA_MAPPING_ERROR
-to select those bits.
+The probe loop currently iterates using EXYNOS5_DRDPHYS_NUM (2),
+creating both UTMI and PIPE3 PHY instances regardless of the SoC
+capability. Several SoCs (Exynos2200, Exynos7870, Exynos850, Exynos990,
+and ExynosAutoV920) provide phy_cfg arrays containing only a single
+element.
 
-The declaration was moved to function scope and initialised to
-DMA_MAPPING_ERROR by commit e10a35abb3da ("net: ethernet: mtk_eth_soc:
-fix uninitialized variable"), which also added the first check for
-that sentinel on the release path.  The check was later replaced with
-the FIELD_GET(rxd2) fallback below by commit 6e0490fc36cd ("net:
-ethernet: mtk_eth_soc: fix SER panic with 4GB+ RAM").  Because the
-sentinel is
-only still true before the first successful mapping in a poll, that
-fallback has only ever been taken before that point.  From the
-second iteration on, the previous descriptor's high address bits are
-combined with the current descriptor's low bits in rxd1.  With
-MTK_36BIT_DMA and DRAM above 4 GiB the hardware then DMAs the next
-frame into kernel memory the driver does not own, silently corrupting
-it, and the driver passes the stale contents of the untouched buffer up
-the stack.  mtk_rx_clean() unmaps the same mismatched address during a
-SER, which is the panic that commit was fixing.
+On these SoCs, when the loop reaches index 1, the driver reads past the
+end of the rodata array, populating the second PHY instance with garbage
+data. Since the configuration structure contains critical function
+pointers (phy_isol, phy_init, set_refclk), any subsequent access to this
+PHY instance via exynos5_usbdrd_phy_xlate could result in a kernel oops.
 
-Eugene Markus reports that on an MT7988 board with 8 GiB of RAM,
-misdirected frames corrupted page-cache and page-table pages.
+Fix this by adding 'n_phy_cfg' to struct exynos5_usbdrd_phy_drvdata to
+store the actual size of the phy_cfg array for each SoC. Update the
+probe loop and the xlate function to bound their access against this
+value instead of the hardcoded EXYNOS5_DRDPHYS_NUM.
 
-Reset dma_addr to DMA_MAPPING_ERROR at the start of every iteration,
-so a descriptor that is released without a new mapping keeps its own
-address bits.
-
-This change depends on the FIELD_GET(rxd2) fallback, so that commit or
-its stable backport has to be present: on a tree without it the
-release path would clear the high bits instead of preserving them.
-
-Fixes: 2d75891ebc09 ("net: ethernet: mtk_eth_soc: support 36-bit DMA addressing on MT7988")
+Fixes: 59025887fb08 ("phy: Add new Exynos5 USB 3.0 PHY driver")
 Cc: stable@vger.kernel.org
-Reported-by: Eugene Markus <eugene@fiftyone-percent.net>
-Link: https://lore.kernel.org/all/17e86b6f-25af-43fc-b0ca-a0eb982e6cf4@fiftyone-percent.net/
-Tested-by: Eugene Markus <eugene@fiftyone-percent.net>
-Signed-off-by: Sandeep Haemoon <sandeeph@loljews.com>
-Link: https://patch.msgid.link/patch-d7f0fb2678768cc97f1e9fb7ff0a27b5@loljews.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Adjusted the context around the dma_addr declaration because mtk_poll_rx() lacks the adjacent ppe_idx declaration. ]
+Assisted-by: LLM
+Signed-off-by: Selvarasu Ganesan <selvarasu.g@samsung.com>
+Tested-by: Łukasz Lebiedziński <kernel@lvkasz.us>
+Reviewed-by: Alim Akhtar <alim.akhtar@samsung.com>
+Reviewed-by: André Draszik <andre.draszik@linaro.org>
+Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20261020063559.3530901-1-selvarasu.g@samsung.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
+[ sashal: Omitted n_phy_cfg initializers for eight missing SoC configurations. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mediatek/mtk_eth_soc.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/phy/samsung/phy-exynos5-usbdrd.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-index 379fc508549d9..78bdfd632689e 100644
---- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-+++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
-@@ -2012,7 +2012,7 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
- 	u8 *data, *new_data;
- 	struct mtk_rx_dma_v2 *rxd, trxd;
- 	int done = 0, bytes = 0;
--	dma_addr_t dma_addr = DMA_MAPPING_ERROR;
-+	dma_addr_t dma_addr;
+diff --git a/drivers/phy/samsung/phy-exynos5-usbdrd.c b/drivers/phy/samsung/phy-exynos5-usbdrd.c
+index ca6101ef60762..f9ec5cbb95d74 100644
+--- a/drivers/phy/samsung/phy-exynos5-usbdrd.c
++++ b/drivers/phy/samsung/phy-exynos5-usbdrd.c
+@@ -167,6 +167,7 @@ struct exynos5_usbdrd_phy_config {
  
- 	while (done < budget) {
- 		unsigned int pktlen, *rxdcsum;
-@@ -2020,6 +2020,12 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
- 		u32 hash, reason;
- 		int mac = 0;
+ struct exynos5_usbdrd_phy_drvdata {
+ 	const struct exynos5_usbdrd_phy_config *phy_cfg;
++	int n_phy_cfg;
+ 	u32 pmu_offset_usbdrd0_phy;
+ 	u32 pmu_offset_usbdrd1_phy;
+ 	bool has_common_clk_gate;
+@@ -688,7 +689,7 @@ static struct phy *exynos5_usbdrd_phy_xlate(struct device *dev,
+ {
+ 	struct exynos5_usbdrd_phy *phy_drd = dev_get_drvdata(dev);
  
-+		/* The release paths below hand the descriptor back with the
-+		 * buffer it still holds, so only overwrite its address when
-+		 * a new buffer was actually mapped for it.
-+		 */
-+		dma_addr = DMA_MAPPING_ERROR;
-+
- 		ring = mtk_get_rx_ring(eth);
- 		if (unlikely(!ring))
- 			goto rx_done;
+-	if (WARN_ON(args->args[0] >= EXYNOS5_DRDPHYS_NUM))
++	if (WARN_ON(args->args[0] >= phy_drd->drv_data->n_phy_cfg))
+ 		return ERR_PTR(-ENODEV);
+ 
+ 	return phy_drd->phys[args->args[0]].phy;
+@@ -781,6 +782,7 @@ static const struct exynos5_usbdrd_phy_config phy_cfg_exynos5[] = {
+ 
+ static const struct exynos5_usbdrd_phy_drvdata exynos5420_usbdrd_phy = {
+ 	.phy_cfg		= phy_cfg_exynos5,
++	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
+ 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
+ 	.pmu_offset_usbdrd1_phy	= EXYNOS5420_USBDRD1_PHY_CONTROL,
+ 	.has_common_clk_gate	= true,
+@@ -788,12 +790,14 @@ static const struct exynos5_usbdrd_phy_drvdata exynos5420_usbdrd_phy = {
+ 
+ static const struct exynos5_usbdrd_phy_drvdata exynos5250_usbdrd_phy = {
+ 	.phy_cfg		= phy_cfg_exynos5,
++	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
+ 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
+ 	.has_common_clk_gate	= true,
+ };
+ 
+ static const struct exynos5_usbdrd_phy_drvdata exynos5433_usbdrd_phy = {
+ 	.phy_cfg		= phy_cfg_exynos5,
++	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
+ 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
+ 	.pmu_offset_usbdrd1_phy	= EXYNOS5433_USBHOST30_PHY_CONTROL,
+ 	.has_common_clk_gate	= false,
+@@ -801,6 +805,7 @@ static const struct exynos5_usbdrd_phy_drvdata exynos5433_usbdrd_phy = {
+ 
+ static const struct exynos5_usbdrd_phy_drvdata exynos7_usbdrd_phy = {
+ 	.phy_cfg		= phy_cfg_exynos5,
++	.n_phy_cfg		= ARRAY_SIZE(phy_cfg_exynos5),
+ 	.pmu_offset_usbdrd0_phy	= EXYNOS5_USBDRD_PHY_CONTROL,
+ 	.has_common_clk_gate	= false,
+ };
+@@ -907,7 +912,7 @@ static int exynos5_usbdrd_phy_probe(struct platform_device *pdev)
+ 
+ 	dev_vdbg(dev, "Creating usbdrd_phy phy\n");
+ 
+-	for (i = 0; i < EXYNOS5_DRDPHYS_NUM; i++) {
++	for (i = 0; i < drv_data->n_phy_cfg; i++) {
+ 		struct phy *phy = devm_phy_create(dev, NULL,
+ 						  &exynos5_usbdrd_phy_ops);
+ 		if (IS_ERR(phy)) {
 -- 
 2.53.0
 
