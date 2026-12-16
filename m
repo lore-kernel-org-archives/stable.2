@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420592;
-	b=0YYtOquBMcUPQB7lY9zl1TBJuRPfbAPBI798hs5TNBbqnwdRI2jdsbmM9rLTJQKHMUuo
-	 ID+En2sVHgl4zxvVBz1crnHOJ2lso7DUqHjxcc8UjXzkJ6Do6ZkqooUWTW4wOJQfedOqZ
-	 U1o48F9HsKO3HuDmirt1UDubBVp0p0Ac5f5a8eArpsCE+XvWKGOQ9CcLwSGy9YQZhiS5J
-	 82cKsyhaeSxA4ZKCx4LD68dKDCKZKvRb1Vb46vjYE8cOZ1FrVZNp/QMs5BuN0zVoOi+t3
-	 Umdb1VK8tvFFEZ3KNvNNM8mi6dJmcxOw2f51wWntlwx14TdOuiPunyyXzbsN7xza7NA==
+	t=1797420595;
+	b=PPK4qNaTEjt/4+gt4xPEmbgcQGDLsA8FPqXFncOGzkOR9R+cWwgkLs6RjQy6bClTA9Ma
+	 y9sAOwdYpz4lBu431UIQLhmZf9j8XWPxkxy2AwC03rIu9oqgXHlQ7DizhTs7Zc7Mzj6/n
+	 7pSGnosvUZImuJMh156vW6FogDAAEYLq/I/pF6TdlD7lh1PH2S1Sd8c1uJ01sIZjYY6WD
+	 cWyMSqVM1Vlvnp1B4LbcM0Zpy0ojBMEkDDZl7AYhXhlmSobkzXhhZm4wVqs2waYLge0iH
+	 mOvFjLYrCRQgdh/qvXeuQ4c4itVrdYskiK7ak+9fIJuz9xqEmXliHDa22IZWfG//hFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420595;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Ogiyj8qOpRJLMkL6fZ42N37Jy5BABhaU/7qCoML2tug=;
-	b=AxyKb2FMBZ4KRcXgLozFFgMRD0rTli/F2+RNqTr/U3g+XEvSW6VRzyPEFoBwkv/lfHbO
-	 9JEoW/IgpbI1fivXHMbXs9I9on4orlk4Yn2v81vSLeARobBYAbk/EtFHq0DDhXbACqQ+c
-	 pwVBwz65XreWlLhMXU9FW+09TzJWNXmrv7rnhl28jhm32L/d35o71KrhACbbiIpAkMByw
-	 c90/bR5HbFeGqzOAE1m7sluXIfD4W4Uw7pxRSwVh7a28aSjVHx/EeiA2LUclgix97Q+46
-	 /SpunRGFTSRek3LMoR5W3pJR7vywFXBo09w2iKFfiPyyaLkBjmD+QItTCEbtRiUXVAw==
+	bh=hkUe3ICDcEn3S3hE2810AIvbfG5Fvo0hNRZktGhHEyU=;
+	b=46kovlQ3MBh0zA49ekKbMA7mms/U6HzNOXsASCWRWVi9dd2Qf0MVKHRLA1lAQq/35/sW
+	 nv1zCedMA0RMIUZmYMN5fr9rYGYwD6XGWp/N5En3EBm2egQTJixf/iZKv3RYvv2i5E7gi
+	 7xgkOUWKx8QHFW6L9X1cpfiOFRw+0ZvHa+4dhWqc8bXHFKAUkBCE34E40Hw+QGBLGXdTQ
+	 1zAm2ttRYzD7ojkYEJca6Kq7Ski0BIKdqIXF2b77C10L7590i1H5RawAPnr6X1MtfyHvG
+	 qhmpm4rHm7G4sXoxyI7AXnnpcsqhxqDY8twY7X78uc+pKEZZOakuJe7TJHxdy5mjE9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2Eg+ibBH;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WbMb3CaF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67BAE606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:29:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 288C6606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:29:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2Eg+ibBH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B42FF1F00936;
-	Wed, 16 Dec 2026 11:29:51 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WbMb3CaF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DA371F01562;
+	Wed, 16 Dec 2026 11:29:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420592;
-	bh=Ogiyj8qOpRJLMkL6fZ42N37Jy5BABhaU/7qCoML2tug=;
+	s=korg; t=1797420595;
+	bh=hkUe3ICDcEn3S3hE2810AIvbfG5Fvo0hNRZktGhHEyU=;
 	h=Subject:To:Cc:From:Date;
-	b=2Eg+ibBHGpnybSRq4YjDPzSCvVSzDwz8YHD+XOp4Qou0bYzEDQ1B3HOd7w/fQIi3o
-	 wStIa9mAZT5I46rmhKh6y97feY4xa1TcTPsCp36AG080t9tAhyjZYqynji7w1vaE3w
-	 uIgaQK4nJXsnbhYucF30l/IcJZgLo8O2UdV7z4qc=
-Subject: FAILED: patch "[PATCH] watchdog: dw_wdt: Guard shared IRQ handler during system" failed to apply to 6.18-stable tree
+	b=WbMb3CaFqyToV93by+BEzJ5uToLr7OeJ7+eIpB/jOy5zRYrpyOA1bgaGeti4xe63b
+	 n1KluzXENfetxCF0bHUb9yVrCsJssBqHnxA10+qv6DQXfr43LTBFlKLULiJXOb2zoQ
+	 9Zp6fUuLYZzuEjS1uHqaquNZDjHMUzBBMPQM2P4Y=
+Subject: FAILED: patch "[PATCH] watchdog: dw_wdt: Guard shared IRQ handler during system" failed to apply to 6.6-stable tree
 To: lee@kernel.org,linux@roeck-us.net
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:47:50 +0100
-Message-ID: <2026121650-engaged-impure-2dd5@gregkh>
+Date: Wed, 16 Dec 2026 10:47:51 +0100
+Message-ID: <2026121651-ninetieth-attractor-fb86@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x dbece9ccb781cf8414d41c04046ff3cf367ad5d5
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121650-engaged-impure-2dd5@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121651-ninetieth-attractor-fb86@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
