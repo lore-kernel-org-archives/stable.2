@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380527;
-	b=mbQtGr6hUNu1VN31/0YvQkp9AzWqSjByKvuuhxvAd9fBVAyh9bJy0KUDDe5z/p2uPdqp
-	 1NDGMdIbmzBmhe8NWvlslvBBAtcgTzA/xN/Yz87iq4J+sndDP7jhSQbERYyta7lSNMWVd
-	 GzBQXwVUQAlJzmAwNy2giMkbc8K+Nul1M4v9yKsB3V7//AEUBgpSEObneQEe1/DivbB9A
-	 pd40Igj1p5z9zPpq71Pj37ngcGpFkjLuQ/MwdBQHB3Aw3flNXRyAzi2WKd/PSiQdQnvj+
-	 nn5UQy4GjiDg4zqZyCw4tdhdO780Eseqa+8cXuy+E0O/zpWurtFzxOt9Pvmqn/edszQ==
+	t=1797380602;
+	b=5TGFBTO2g7jzlQ6Hi8pb1KKGCi5WhffxtXXQUkBeecon36hCyOcr7CJV38Xq1qLR1FZv
+	 bXoVEKZSmw5yc7S3zfjyma37ztxRU5Vr/jE3Exf+XJMa87NqutEMjhl5b9AMhyrEKSdTb
+	 kSV4hvy30QqU55fMGoRrIpUQ70iZf1bHsj55u7oTBKXTw6n56TP0jdP8Xa7Bjk1XMzkEu
+	 A9YwBF6Jq/Y7+oIA+Lm0dzYVAVc8HL+vKQaRGLf6B51i3ekygpN8esfYVUbFS7c/wAhWd
+	 ZaCYd6kGsvaY30juBIcb05jckaLJLpXRkvl2wTVbAqbLrk0WcjHwXbY5NcC++d213Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380602;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5Vb+Zm66iqejWtla0CUYUuueRC827hRhPOH9aTOXVT8=;
-	b=SnCGKmB2YQ4bhl3NZW0dOWc+LyIeQTAib1amUJH0yxuq/rZB09AY17pfb1IObCup/iDf
-	 5+0ikZ8aYzxRot4SVapNjkfI4l3djrY5IPeWvJaedIbM2Kalhf7/+rcktvf253XUYgsFI
-	 suBDQkCXQqh/ZabGOCiRW6CDFwiZMZFn4dvCTNOqEs/IolT64hpoCvsJZr85Qd5iHrb+Z
-	 gVKEIferdcfuqBs5+jQwq47YFeiQJ0Jeb7h5jo+dTYB1TeBKwzOE5susriWNxEwQpYEq1
-	 0K89eVGLk6MRJlN4arN2ChtE8+KtUZyjlj/n57e1hLKqGdKiPy2tQF+j0e3mxQ5XRiQ==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=B7Lx6pzN4pg3Qh7aeQbMPg7bo2p6j/fcC7IqWErOpb0=;
+	b=lI5sh+PNy9W38htsMJ8DAGXFWckIbPjlMrKiIFiLvaqD8OQlCdU7wh83uxhjLfbevf9G
+	 +8dFqxdBn/wu7pLUndI5Px073waWUSSLILT42c/r8fBAiZQmapVT9RLpw89amlEP10cV4
+	 TjCRQSSTQi2SqnYjw07GNOOPLpi1fe5WitkDdPNFjzBX0bAH1uBgUunDAlly1yB6Q61H6
+	 yxATTB5V1b7C1VSH7555JQsD1J0LJRu+9IpHcn4x87EhOUQP7jTX2H/Ho23UHu5/Evxwa
+	 qc+q3GOXlCa7mra+4yx4gN3U3qGrwHh6DFIzBG33GhhZFRnSdCyiOVK7OHXQP8Af/3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esYSrpnA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en1dX8j5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A457606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:22:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74D5A606A329
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:23:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=esYSrpnA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26A11F01562;
-	Wed, 16 Dec 2026 00:22:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=en1dX8j5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C96A1F01567;
+	Wed, 16 Dec 2026 00:23:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797380527;
-	bh=5Vb+Zm66iqejWtla0CUYUuueRC827hRhPOH9aTOXVT8=;
+	s=k20260515; t=1797380602;
+	bh=B7Lx6pzN4pg3Qh7aeQbMPg7bo2p6j/fcC7IqWErOpb0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=esYSrpnAUls4aiLAOkF3kvQHLD2KGo5v0jqVA+vSwJNoZT9JrJCEKkCxkqMPfRewz
-	 NXLtz5dbkjWj1nVkQV/CZ/+bKGRdXRu0YKKIEOB9NrQqyRhcohi+n5GrtDKuBDuiVx
-	 NSWz4c7oV0WZh6LwjhHqJvrKNKrhkirmdtnX7VoQs4Gb778gybDF/k0o9GL32T5kyE
-	 IRpVUZ4T3+laXWTzLZYqCV57fx7L3pu7HqGj3UizLuqvt60Cgmm3zaph82DIUzelbp
-	 Gq4DSitZuj3A5SVaEPSuN2UQo41pSzYgi0sF9XpcnyKchSj/XyBDfswmS+AGHCkL+y
-	 jE6g+nSqjRE0g==
+	b=en1dX8j5yRalifkcK3pW+UNqUGtmV8OMrgH1QDzVeK4zcg8xCaGVLVOoK/NHna//+
+	 oBPMBUzOWEU82Jv4i6JuLTXpijiB5+74+JPUThOyIbL6fuTaMMOK1sXUTxLAxnmuZU
+	 qgoMMMYcvcuz4TydL+bPB3vQ8hDB092lCpPhjBdBrBuaOO1U12vHMeDFyRk1pwAm9T
+	 NshZ1SrDjXr4y6VeTBhroKpZw04oSKJjk1shSeyW/2QarTuO05gnvcudnH3w9Hu3FF
+	 RZjlFCi3Whl/h68sAE3g/2dcLBT9p6F5bhIubY/iu2mRf9GrGtQqv6mTrX8FLJnuBj
+	 BCgr1C6w9OZLw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>,
+Cc: Matthew Auld <matthew.auld@intel.com>,
+	Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
 	Matthew Brost <matthew.brost@intel.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/2] drm/xe: Reject vm_ops->access on BO mappings of an unplugged device
-Date: Tue, 15 Dec 2026 19:22:05 -0500
-Message-ID: <20261216002129.847106-2-sashal@kernel.org>
+Subject: [PATCH 6.12.y] drm/xe/vm: restore userptr invalidations on VMA op unwind
+Date: Tue, 15 Dec 2026 19:23:20 -0500
+Message-ID: <20261216002258.907166-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216002129.847106-1-sashal@kernel.org>
-References: <2026121531-frenzy-stardust-b5ae@gregkh>
- <20261216002129.847106-1-sashal@kernel.org>
+In-Reply-To: <2026121510-crisply-polka-6851@gregkh>
+References: <2026121510-crisply-polka-6851@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,66 +62,165 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
+From: Matthew Auld <matthew.auld@intel.com>
 
-[ Upstream commit 62279a76302ad4a16b277037b09be12eb6a1f867 ]
+[ Upstream commit 9f2f8677e35a3542cb35270fefffc4742a65f056 ]
 
-A userspace mapping of a BO can outlive the device, e.g. across unbind
-or a PCI slot reset. After drm_dev_unplug() the fault handler only
-installs a dummy page, but ptrace, /proc/<pid>/mem and
-process_vm_readv() can't use get_user_pages() on these VM_PFNMAP vmas
-and fall back to vm_ops->access(), i.e. xe_bo_vm_access().
+When xe_vma_op_commit() commits DRM_GPUVA_OP_UNMAP or
+DRM_GPUVA_OP_REMAP, prep_vma_destroy() sets XE_VMA_DESTROYED while the
+old VMA's GPU page tables remain live. If a subsequent step fails and
+unwinds (for example splitting a userptr VMA where new_vma() fails, or a
+later op in an array of binds failing), a concurrent MMU notifier
+invalidation is lost on non-fault-mode VMs:
 
-xe_bo_vm_access() doesn't check whether the device is still there. For
-a BO in VRAM, xe_ttm_access_memory() then either goes through the VRAM
-iomap, which is unmapped on remove, or submits a migrate job after the
-GT has been torn down. This applies to GEM mmaps and to the OA buffer
-mmap of an OA stream that outlives the device.
+  CPU0 (VM_BIND / MADVISE)            CPU1 (MMU notifier)
+  ------------------------            -------------------
+  down_write(&vm->lock)
+  xe_vma_op_commit()
+    prep_vma_destroy(vma)
+      flags |= XE_VMA_DESTROYED
+  ...
+  /* later step fails */
+                                      xe_vma_userptr_invalidate_start()
+                                        down_write(&notifier_lock)
+                                        mmu_interval_set_seq()
+                                        /* XE_VMA_DESTROYED set: skips
+                                         * vm->userptr.invalidated
+                                         */
+                                        drm_gpusvm_unmap_pages()
+                                        up_write(&notifier_lock)
+  xe_vma_op_unwind()
+    flags &= ~XE_VMA_DESTROYED
+    xe_vm_insert_vma(vm, vma)
+  up_write(&vm->lock)
 
-Enter a drm_dev_enter() section in xe_bo_vm_access() and fail with
--ENODEV once the device is unplugged, like xe_bo_cpu_fault() does.
+Once vm->lock is dropped, the VMA remains in the VM with live GPU PTEs
+pointing at unmapped pages, while neither exec nor the rebind worker
+knows to repin and rebind it.
 
-Fixes: f85dc3c5abdd ("drm/xe: Add xe_bo_vm_access")
-Cc: stable@vger.kernel.org
-Signed-off-by: Umesh Nerlige Ramappa <umesh.nerlige.ramappa@intel.com>
-Reviewed-by: Matthew Brost <matthew.brost@intel.com>
-Link: https://patch.msgid.link/20261124201150.405479-12-umesh.nerlige.ramappa@intel.com
-(cherry picked from commit d9723dafc5897ccfbc8a91aafded34c06d151792)
+Add unprep_vma_destroy() to check xe_vma_userptr_check_repin() while
+clearing XE_VMA_DESTROYED under the notifier lock and queue invalidated
+non-fault-mode userptr VMAs onto vm->userptr.invalidated.
+
+Fixes: b06d47be7c83 ("drm/xe: Port Xe to GPUVA")
+Cc: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Cc: Matthew Brost <matthew.brost@intel.com>
+Cc: stable@vger.kernel.org # v6.12+
+Reviewed-by: Himal Prasad Ghimiray <himal.prasad.ghimiray@intel.com>
+Reviewed-by: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+Signed-off-by: Matthew Auld <matthew.auld@intel.com>
+Link: https://patch.msgid.link/20261120-userptr-repin-v2-1-65e1f6e582ef@intel.com
+(cherry picked from commit a26465d2077e8a92e1bda9823e2957d8bf10a9d9)
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+[ sashal: inlined the upstream recovery helper in xe_vma_op_unwind() using the existing userptr infrastructure. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/xe/xe_bo.c | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/xe/xe_vm.c | 64 ++++++++++++++++++++------------------
+ 1 file changed, 33 insertions(+), 31 deletions(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 5e687ce6e5ee3..11c1caf9e93cc 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -2102,9 +2102,20 @@ static int xe_bo_vm_access(struct vm_area_struct *vma, unsigned long addr,
- 	struct ttm_buffer_object *ttm_bo = vma->vm_private_data;
- 	struct xe_bo *bo = ttm_to_xe_bo(ttm_bo);
- 	struct xe_device *xe = xe_bo_device(bo);
-+	int idx, ret;
+diff --git a/drivers/gpu/drm/xe/xe_vm.c b/drivers/gpu/drm/xe/xe_vm.c
+index 7fb407d9e9caf..24ac4120fd1b4 100644
+--- a/drivers/gpu/drm/xe/xe_vm.c
++++ b/drivers/gpu/drm/xe/xe_vm.c
+@@ -2430,6 +2430,8 @@ static void xe_vma_op_unwind(struct xe_vm *vm, struct xe_vma_op *op,
+ 			     bool post_commit, bool prev_post_commit,
+ 			     bool next_post_commit)
+ {
++	struct xe_vma *vma = NULL;
++
+ 	lockdep_assert_held_write(&vm->lock);
  
--	guard(xe_pm_runtime)(xe);
--	return ttm_bo_vm_access(vma, addr, buf, len, write);
-+	/*
-+	 * A mapping can outlive the device. Once it's unplugged, VRAM is unmapped and the
-+	 * migrate engines are gone, so refuse access, like the fault handler does.
-+	 */
-+	if (!drm_dev_enter(&xe->drm, &idx))
-+		return -ENODEV;
+ 	switch (op->base.op) {
+@@ -2440,21 +2442,10 @@ static void xe_vma_op_unwind(struct xe_vm *vm, struct xe_vma_op *op,
+ 		}
+ 		break;
+ 	case DRM_GPUVA_OP_UNMAP:
+-	{
+-		struct xe_vma *vma = gpuva_to_vma(op->base.unmap.va);
+-
+-		if (vma) {
+-			down_read(&vm->userptr.notifier_lock);
+-			vma->gpuva.flags &= ~XE_VMA_DESTROYED;
+-			up_read(&vm->userptr.notifier_lock);
+-			if (post_commit)
+-				xe_vm_insert_vma(vm, vma);
+-		}
++		vma = gpuva_to_vma(op->base.unmap.va);
+ 		break;
+-	}
+ 	case DRM_GPUVA_OP_REMAP:
+-	{
+-		struct xe_vma *vma = gpuva_to_vma(op->base.remap.unmap->va);
++		vma = gpuva_to_vma(op->base.remap.unmap->va);
+ 
+ 		if (op->remap.prev) {
+ 			prep_vma_destroy(vm, op->remap.prev, prev_post_commit);
+@@ -2464,32 +2455,43 @@ static void xe_vma_op_unwind(struct xe_vm *vm, struct xe_vma_op *op,
+ 			prep_vma_destroy(vm, op->remap.next, next_post_commit);
+ 			xe_vma_destroy_unlocked(op->remap.next);
+ 		}
+-		if (vma) {
+-			down_read(&vm->userptr.notifier_lock);
+-			vma->gpuva.flags &= ~XE_VMA_DESTROYED;
+-			up_read(&vm->userptr.notifier_lock);
+-			if (post_commit) {
+-				/*
+-				 * Restore the old va range, in case of the
+-				 * prev/next skip optimisation. Otherwise what
+-				 * we re-insert here could be smaller than the
+-				 * original range.
+-				 */
+-				op->base.remap.unmap->va->va.addr =
+-					op->remap.old_start;
+-				op->base.remap.unmap->va->va.range =
+-					op->remap.old_range;
+-				xe_vm_insert_vma(vm, vma);
+-			}
++		if (vma && post_commit) {
++			/*
++			 * Restore the old va range, in case of the
++			 * prev/next skip optimisation. Otherwise what
++			 * we re-insert here could be smaller than the
++			 * original range.
++			 */
++			op->base.remap.unmap->va->va.addr =
++				op->remap.old_start;
++			op->base.remap.unmap->va->va.range =
++				op->remap.old_range;
+ 		}
+ 		break;
+-	}
+ 	case DRM_GPUVA_OP_PREFETCH:
+ 		/* Nothing to do */
+ 		break;
+ 	default:
+ 		drm_warn(&vm->xe->drm, "NOT POSSIBLE");
+ 	}
 +
-+	scoped_guard(xe_pm_runtime, xe)
-+		ret = ttm_bo_vm_access(vma, addr, buf, len, write);
++	if (!vma)
++		return;
 +
-+	drm_dev_exit(idx);
-+	return ret;
++	down_read(&vm->userptr.notifier_lock);
++	vma->gpuva.flags &= ~XE_VMA_DESTROYED;
++	if (!xe_vm_in_fault_mode(vm) && xe_vma_is_userptr(vma) &&
++	    xe_vma_userptr_check_repin(to_userptr_vma(vma))) {
++		struct xe_userptr_vma *uvma = to_userptr_vma(vma);
++
++		spin_lock(&vm->userptr.invalidated_lock);
++		list_move_tail(&uvma->userptr.invalidate_link,
++			       &vm->userptr.invalidated);
++		spin_unlock(&vm->userptr.invalidated_lock);
++	}
++	up_read(&vm->userptr.notifier_lock);
++	if (post_commit)
++		xe_vm_insert_vma(vm, vma);
  }
  
- /**
+ static void vm_bind_ioctl_ops_unwind(struct xe_vm *vm,
 -- 
 2.53.0
 
