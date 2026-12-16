@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407995;
-	b=ky30SYisfTCrXwOlXp2Z2AXwC0tYtdcS6uyWi+8vWvdY+2Zw5uG4WFU+RDklZ4pO6Dxq
-	 qsFhIJFx5oWk4Qufc8Lr6vvrmUsmrr/bZspb/FMyXOup/sjxOaoWIjy0lr8n8M12xKhKZ
-	 ukqDUj3NfXJfuEFxSwDAkbWpKMDB2aKie1VWgO4Jcc/46VakE5YnwfVLjd2OiAZr1MnCC
-	 UMLSfvwjcm8Ea9LKSxmm8ReDTWTxa7xTK/1CJIUBnw+DA+PX500t2v08wVeb8vmJDesbU
-	 eW7n3iHZdHP0AsGQJOXorbtCq2MuodpB3+Oqhkz9Mg0Tl9aRFwyLT7WaOnmHozGKLpg==
+	t=1797407998;
+	b=vk8ei0wLw4PO2Lajd1uUT0ctX2NUtFMTg6JSHPak1pPeBwFVuk1/ESAugE9TK3qr1sT+
+	 LLCdV1CXn5G3nE5PUgpvis5FWNtf6DxlT5hdhJQ+qY37ZIL+6oiRqbHbusKgvyPI6yM4x
+	 sNlVhATiJq70gRtYRYWeYeDJCG609Bba360cDfvORTC6la6uJwCtL65qeVXI+K79BtZVp
+	 WpcIHGqwOUMT+rI7hbHAMN4wO1zHwxyA3KWa+YPWMkaL6g5RtQbG06kGW1b8gL1f4W0G2
+	 qME0y/kbXsPbNX/giw97qJL/shH7NKaFogEA3DMzyI+c7vFaQm3qmresf7WfuEoUZ0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407998;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YSbkc7lmzc8MeL5xoPG8DV7AwTihxsVB46+3QNVAICE=;
-	b=jucDbG5pXqJ6JgibxZ7mkzfu64B/VHzwJEH+0QYamHM2HCPnofQ5XSW4+uIM7xEUlN0w
-	 5k4QQIEPM2C8U4fZOc2w3ckI4wQEubfMBrKk9qfBDz4WKwO4Xm/QfcpVeTBRvcI3XMYnm
-	 jwn81WsKZtNYAgLRA3U8OE6+keZSoKErBZfC+c9KTsv90IWuRY7map4KGyxUwts8EdKft
-	 rxch2o3JZsxScVWfeq8N+UnaetKjJXtPN0iagZ6gifcSUEPP3Fg5QRXXrtSaKWicMgRdv
-	 Ok6x8D7bJ8C+rEOoPpLHXnp3MOuy4xmaIO2gaFy81cOgp7rDuHUgokPQDMaQ5PGUgAQ==
+	bh=75YUA2+sCalPaN6gucleI9PZ11h+mqLmUcHB8P65pO4=;
+	b=Vs6jqs5Uc3PtnA47DLc4Sc8Lhx/RJxGQ/582SMC3pobm+pOL8MpW6eQ+DybPPxK8DwxQ
+	 axevLj7RoX40PrPNX50HodcgttVEKCVUdSkr63RzkwKPyUX42E3CWdTVPZavUAuhpLf0L
+	 mkk+A+TMkPqDZiJA5Q6DeAcsRxe+CSJhBArOr4Z14alJ8sIC1uihdM7eh6j+7xx6N8ZI9
+	 jgoKeZl/V/lNme14y83zgMzkbjMc1jAP1yQ6cyyQ3s15J6e7g+y/kRt7RPYg6eI24zat3
+	 2b8ajXsakWImN/88Pg0HyGMcBqidN5mt6LhQwtL21/QvqyqRBvwg97CsFeAmvpn9XHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2inPyT7H;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QjDaltK9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95F4B606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:59:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B126606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:59:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=2inPyT7H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A00A51F01562;
-	Wed, 16 Dec 2026 07:59:54 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QjDaltK9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F15C1F01569;
+	Wed, 16 Dec 2026 07:59:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797407995;
-	bh=YSbkc7lmzc8MeL5xoPG8DV7AwTihxsVB46+3QNVAICE=;
+	s=korg; t=1797407998;
+	bh=75YUA2+sCalPaN6gucleI9PZ11h+mqLmUcHB8P65pO4=;
 	h=Subject:To:Cc:From:Date;
-	b=2inPyT7HjUlLtLLQUX5ij3Y24LIzm11j9GRwhaDBZdGRRPh9To1zXH0PkLUHmMZqd
-	 DCXygYDnMDVWOpBMrIpQyUyblMBJQCCNGbEHfeEF30vICSEtTNkVR3HQ8ySswZzRfq
-	 aUACCYt08FHhWjrVWfWM5u4K4NwlflMADsYGrR7k=
-Subject: FAILED: patch "[PATCH] Input: stmfts - fix i2c_smbus_read_i2c_block_data() check in" failed to apply to 6.18-stable tree
+	b=QjDaltK9/LBnrdevrC0eOQVFqIN3ywiFNQdohTQDyRYM9hZuSQPqcs1Sd/tVExwtw
+	 FXZCD46HF3Tvc9700nj4bT5NfzIoosG5R8769sVxO7lbqNjCsShBCRRzV+7IB1TVXc
+	 GEE4EaDQp6ZhyWkkdoEsZl4KCJnTbftCODK4ZM+8=
+Subject: FAILED: patch "[PATCH] Input: stmfts - fix i2c_smbus_read_i2c_block_data() check in" failed to apply to 6.1-stable tree
 To: lee@kernel.org,david@ixit.cz,dmitry.torokhov@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 08:56:27 +0100
-Message-ID: <2026121626-viper-debrief-05cb@gregkh>
+Date: Wed, 16 Dec 2026 08:56:28 +0100
+Message-ID: <2026121628-refining-evade-a5ff@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x 82ebdcc2716d4d21acdc61fbe76bd3368f645148
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121626-viper-debrief-05cb@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121628-refining-evade-a5ff@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
