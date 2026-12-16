@@ -1,94 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442555;
-	b=eKOYsVDBaF2146iD9Nwca3UxP6HPNKHO2hzpdUhbMtA039DS2a6a+gSfJligv6m9xYM+
-	 EoiMImZO4PSUh5p8RIdmoPKd+kZdGjJnjAnmsKSo+HM0ysOqeKzeiRa6FczPUj+Z7jgfh
-	 FMzt4K89Mna8WApb9aEBBgAAjsvKDYFWIjxj+iJNWlF2TTsl7yn6mMwIrY7L25mTEXuYI
-	 McWBiLMUYUl5Pkd/qjLAXKZyJaOWKMVWrANgWKocyZyRexO0MZRAsUVegRUaKEsNKpVJf
-	 Sgtc7C0nXex3wLcPpJk+zTP9ztpA001beSt6fuADhc1UVw2sk5RYbeZGXmIapFsOxxQ==
+	t=1797442557;
+	b=voJ5M2hGPSQUZ7u28cu+0Kabim2w040EyH4icfq6AJSN9/5x1pjAetemOw4Jw33sVT9R
+	 sdB/hixnZgTE2dCcNzduBbtza3fvFTiLRM0dA2FIMFCUvHmMRQuQZrOI9ULHhT9coETJb
+	 5u8kW/TDM+iUWjukE0NMLlRkv5HvHB3aylOx6FwaReqbP+bGadRvrx63by0PiMOFYkRgu
+	 per8lsKScQEwo0NXygQw3/64aqg+awdSD1RYFowaJIeBXtjABEImsHYVdXHDY1UAhaC2S
+	 g5GzEmc2Yi61Gbnugy+0aRU6EvaG7qvCgcA0WWgDMYugL7w7dviD9NulUUfngtJizVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442555;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ULLoLX4qPh/1U5mfWpf1w2pmVePI/kn2ce6vNrJZ5XI=;
-	b=fndZlr6ESEPUADAHiLq5H4JWmB8/MUlc08NSZnxMPbc1kaLH9FodYjzZAWqxt6Xt7mR+
-	 PllEr/qxzDbOOeT0oT4ow89JTvaMd449jTSH7CsogHCfAbWc/kzwW3iC+yUORUgMDYoId
-	 pRP6D82JEOfatjWy/3/OLDnFtVvIvnIgFwUP2VYpct4Ln7cigaXkst+D/xk9ihe958tA3
-	 /wpMK6s8sAYGy/1qAaSoVA8Bs5tm3lEpe9EpRyvIcvO4c46w7O3N1w860JFRDjTXi0w9v
-	 1C2+PA64VXJqoKadzO359jjjQqLNz0DeIXiX72S/xxT9OQ+H6y8mduY1304ZgswNvXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442557;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=PFU728bOmvwW08LwjMjWtUUwc/ejhrc1/Y6f9WKpCAY=;
+	b=L9trKxXE/DSaDc3W6mS58fwQzUlBCDBBgPO5S+3HX7L8G00nWeYalUUmCbRfZg/Xdu//
+	 NQuVDcOiX3M05OSyVyVNTXZQxbL8Ge4Ay0tk+B9O4kRXhvwTO0LsI4HPPlbYbChW8mVby
+	 w8JqTp4bVRV0nN5jEGPU5JBdN3xCAQb7JNzCLuUZY0VITAPnnS3gjWC6O5ph4SBB1mViD
+	 QRsH3U3GOjxLjjebWfKCFskLmu1D6nx56tz+yiirqD0UJs27r568AbGZpME2iE3jTzUD/
+	 0XN44NRMRMsus3yqxzMRFClAiw5oEMtsFZH5HAodevZk/+JEfiOJif286Da0C+zyAfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rwHimi2P;
-	arc=none smtp.remote-ip=209.85.218.52
-Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com [209.85.218.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qgEhnoPh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640A9606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 640A9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 506D8606A320;
+	Wed, 16 Dec 2026 17:35:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rwHimi2P
-Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c567956a12fso155691066b.2
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:35:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797442554; x=1798047354; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ULLoLX4qPh/1U5mfWpf1w2pmVePI/kn2ce6vNrJZ5XI=;
-        b=rwHimi2PZRf1hmfZD2bGlqHSQtUFkN+SLe82zdVeAfedn1DAYIqYypvbJvI1HLGxbm
-         ZYtAgAahU0QoEKMVx2EnIIHrTPs9T5wt4C+XT21EWz+JNwlPTEXb5U6euRH5tt47QExG
-         3rozYR1WjTYvSV/LX+9Je17wdAAGZLYd4avGzoRbISuwQuCCc+cp3q12DArxWZL+Tw0v
-         LIrBiUlNhDSq79+XLOq9K0QHvDJ9OiBQ8X4RsgjSYVCRRpaBDXpmeiiCHXQT3xqekJfT
-         uvFw8NBUbQhVBtaKNSz/zHprOQfyt/Ld0zjaoS2f9dj4nJxG8OT4qYxHQvWDOl+HSN0Q
-         yFzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797442554; x=1798047354;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ULLoLX4qPh/1U5mfWpf1w2pmVePI/kn2ce6vNrJZ5XI=;
-        b=bhQi6z3SliFEPQUhbzWNE5S3kwvUQ6T/eh5axjXPA5WY5vGYg2Tmd8HCHKesStzpUS
-         6kQfpgfPiDZxpPrYSw3pxerQB4hTV3BUxNzMP22S0h96+DOFxpv1v7ksIaSWBaiHtjWQ
-         PeCyFZZ1sQTBSQRhAfdmkp6d/sRo/EP3MsNXv9JP1k8JUAirOMMjF25iSrqfHg384JnK
-         Y/ull3NaQhaWjBMgh1DaDp5F6QrfLjebpGigKzs53uJ1sG1AgCcaGtwL0uF0wSIJHUet
-         nbXBWSmAenHQH2qipBKGgzLCcz2yLqZmFe5q+rstyaTG3F1j4W7cEy8vvRb83Xs8hmey
-         S/qw==
-X-Gm-Message-State: AB4q+uG9FID0ctFDcXH9oTpMeOKIHoY6hqzNiKr52ccOcIAgxyOGc7xn
-	maHM6Xn1mdNbeAuqpVH47H1OZHtsJzu0qZqleoRZ25fVjvRHfUHpXAh06Lw1yIcEWpc=
-X-Gm-Gg: AZFdTZd0K4uL4cMWtYX2TuvCV0HL/JyfwuU376f8LGkf4t9JRk1MlSF5c34QhCI3Tcw
-	LK5dT0jWvoCai03FIDqluxFo0aQTC45mUYAtFDMq+3x/GrVKJ51bQ5YyWMD9KSRDsU5QUn0C1nu
-	a81IyXag3dSViEiwZoJugBIbT+FOG4fZxqn6ocyk7aVKiKF52Z3bt8rnPpkFMbv4TObRX5BfvJJ
-	43BRPSfCkQv9V3TJfM90b10j7CmQkSLsXqwLUb/2W4x+w69kYWWJlv7kU1CKIv15VJ+HbVUhAVg
-	7qY6jEAxSizEop6zzlLv586uEAjAc1QDnd2yn75LnG4/BvMq0V7fNSZb1YT+cH0BSihnb1WEvSW
-	08OzTX1VqS8R3rL6yg5lb6LWm93yEMqlOYOtX/6ms6qbRgayYZd43PtMXln8GWwbCC4vIbVNICJ
-	xNtBy11beSQgnOGHl7yJSuGUr9Oupo8hOBTFGq9BDaTuKMYeCta+dHD3uS/n6ETYlTDBoxeKr0+
-	fooACsYsloTUlKrEmyIfMGSCEnfGK9gX3cQ3SSFDcrAjHXfFh+cbM03y0MbFY8lL11gwx6IZ2W/
-	PRM1U1A7IvO51Z7gGAqUIg9ubteKITUPzboOKkMBDShoHbx/4TTXtIlDpsRf+i2iI9MhvOD1bM2
-	TUWzNLJSR/FcpifknLKkRfFvCCFQ8TqFuhon8wQXLdE8TOs+RBu2eIomAFTSGajcaQQ==
-X-Received: by 2002:a17:907:3e1f:b0:c56:6a18:1f40 with SMTP id a640c23a62f3a-c5675000d44mr237605966b.17.1797442553344;
-        Wed, 16 Dec 2026 09:35:53 -0800 (PST)
-Received: from pooyan (78-82-127-150.customers.ownit.se. [78.82.127.150])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecefe1sm99824766b.54.2026.12.16.09.35.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:35:53 -0800 (PST)
-From: Pooyan Azad <pooyan.azadparvar@gmail.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=qgEhnoPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A40B01F00936;
+	Wed, 16 Dec 2026 17:35:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797442557;
+	bh=PFU728bOmvwW08LwjMjWtUUwc/ejhrc1/Y6f9WKpCAY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=qgEhnoPhS6bmXMe3iPi11SKjM94ib7ptxLTR0e8LEX0TVnv9vYeede5EjvX3FrN2N
+	 ft6tURPfZyLP0T9Xls9ucPWEarSMqQaMBrbbz9V/HaKqttQdFYvCWRcNm8lMm+y3MY
+	 l2K8vVGc5evD+H3yiplEtyvmYhZShwVxQnoMRMto=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
-Cc: gregkh@linuxfoundation.org,
-	dmitry.torokhov@gmail.com,
-	meatuni001@gmail.com
-Subject: [PATCH 6.1.y] Input: raydium_i2c_ts - validate report parameters
-Date: Wed, 16 Dec 2026 18:35:28 +0100
-Message-ID: <20261216173528.29900-1-pooyan.azadparvar@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121609-robin-squid-9403@gregkh>
-References: <2026121609-robin-squid-9403@gregkh>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Fahad Alharbi <fahad@codepure.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Dickson Wu <dickson.wu@certik.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 040/631] af_unix: Return immediately when manage_oob() returns NULL for 0-length buffer.
+Date: Wed, 16 Dec 2026 15:43:36 +0100
+Message-ID: <20261216145255.013121292@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
+References: <20261216145253.832805489@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,100 +66,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-[ Upstream commit 47d15cbc6b0d602f237108e415f15e57640fb7c7 ]
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-The controller supplies packet and per-contact sizes used to allocate and
-parse touch reports. The driver trusts these values without validation.
+------------------
 
-A packet size smaller than the two-byte checksum makes report_size wrap,
-allowing the IRQ handler to read beyond the report buffer. A zero or
-undersized contact size can cause a divide by zero or make the contact
-parser read beyond a record.
+From: Kuniyuki Iwashima <kuniyu@google.com>
 
-Validate both sizes before publishing them, and reject reports that
-describe more contacts than the input device has slots. Return main
-firmware query errors from initialization as well; otherwise rejecting
-invalid parameters would not stop probe or firmware update.
+commit 6e5ee08eb5858d175da6768d75d163817b6a9d4a upstream.
 
-Fixes: 48a2b783483b ("Input: add Raydium I2C touchscreen driver")
-Cc: stable@vger.kernel.org
-Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
-Signed-off-by: Pooyan Azad <pooyan.azadparvar@gmail.com>
-Link: https://patch.msgid.link/26ac42dd18a98c4928cbe7f6b6adb4b396be4c8e.1790612085.git.pooyan.azadparvar@gmail.com
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-[ Adjust the include context for 6.1.y, where the driver lacks
-  <linux/pm_wakeirq.h>. ]
-Signed-off-by: Pooyan Azad <pooyan.azadparvar@gmail.com>
+Fahad Alharbi reported that recv(0, MSG_PEEK) triggers busy-wait
+in unix_stream_read_generic() if recv() is blocking and the last
+skb in the queue is MSG_OOB skb.
+
+In such a situation, TCP returns 0 immediately regardless of
+blocking or non-blocking.
+
+Let's follow the behaviour.
+
+Fixes: 314001f0bf92 ("af_unix: Add OOB support")
+Reported-by: Fahad Alharbi <fahad@codepure.com>
+Signed-off-by: Kuniyuki Iwashima <kuniyu@google.com>
+Link: https://patch.msgid.link/20260902202202.892676-3-kuniyu@google.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Dickson Wu <dickson.wu@certik.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/input/touchscreen/raydium_i2c_ts.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ net/unix/af_unix.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/input/touchscreen/raydium_i2c_ts.c b/drivers/input/touchscreen/raydium_i2c_ts.c
-index 3d9c5758d8a4..686e265af43f 100644
---- a/drivers/input/touchscreen/raydium_i2c_ts.c
-+++ b/drivers/input/touchscreen/raydium_i2c_ts.c
-@@ -21,6 +21,7 @@
- #include <linux/interrupt.h>
- #include <linux/module.h>
- #include <linux/of.h>
-+#include <linux/overflow.h>
- #include <linux/regulator/consumer.h>
- #include <linux/slab.h>
- #include <asm/unaligned.h>
-@@ -63,6 +64,7 @@
- #define RM_CONTACT_PRESSURE_POS	5
- #define RM_CONTACT_WIDTH_X_POS	6
- #define RM_CONTACT_WIDTH_Y_POS	7
-+#define RM_MIN_CONTACT_SIZE	(RM_CONTACT_WIDTH_Y_POS + 1)
- 
- /* Bootloader relative info */
- #define RM_BL_WRT_CMD_SIZE	3	/* bl flash wrt cmd size */
-@@ -336,6 +338,7 @@ static int raydium_i2c_query_ts_info(struct raydium_data *ts)
- 	struct i2c_client *client = ts->client;
- 	struct raydium_data_info data_info;
- 	__le32 query_bank_addr;
-+	u8 report_size;
- 
- 	int error, retry_cnt;
- 
-@@ -345,6 +348,17 @@ static int raydium_i2c_query_ts_info(struct raydium_data *ts)
- 		if (error)
- 			continue;
- 
-+		if (check_sub_overflow(data_info.pkg_size, RM_PACKET_CRC_SIZE,
-+				       &report_size) ||
-+		    data_info.tp_info_size < RM_MIN_CONTACT_SIZE ||
-+		    data_info.tp_info_size > report_size ||
-+		    report_size / data_info.tp_info_size > RM_MAX_TOUCH_NUM) {
-+			dev_err(&client->dev,
-+				"invalid report sizes: packet=%u contact=%u\n",
-+				data_info.pkg_size, data_info.tp_info_size);
-+			return -EINVAL;
-+		}
-+
- 		/*
- 		 * Warn user if we already allocated memory for reports and
- 		 * then the size changed (due to firmware update?) and keep
-@@ -356,7 +370,7 @@ static int raydium_i2c_query_ts_info(struct raydium_data *ts)
- 				 ts->pkg_size, data_info.pkg_size);
- 		} else {
- 			ts->pkg_size = data_info.pkg_size;
--			ts->report_size = ts->pkg_size - RM_PACKET_CRC_SIZE;
-+			ts->report_size = report_size;
- 		}
- 
- 		ts->contact_size = data_info.tp_info_size;
-@@ -432,7 +446,7 @@ static int raydium_i2c_initialize(struct raydium_data *ts)
- 	if (ts->boot_mode == RAYDIUM_TS_BLDR)
- 		raydium_i2c_query_ts_bootloader_info(ts);
- 	else
--		raydium_i2c_query_ts_info(ts);
-+		error = raydium_i2c_query_ts_info(ts);
- 
- 	return error;
- }
-
-base-commit: 69b5e7ce35d05db6f1ce2d86e6aa3251eef12e96
+diff --git a/net/unix/af_unix.c b/net/unix/af_unix.c
+index 8aa73ccdf67ae..dad46d994bcf0 100644
+--- a/net/unix/af_unix.c
++++ b/net/unix/af_unix.c
+@@ -2795,7 +2795,7 @@ static int unix_stream_read_generic(struct unix_stream_read_state *state,
+ #if IS_ENABLED(CONFIG_AF_UNIX_OOB)
+ 		if (skb) {
+ 			skb = manage_oob(skb, &last, sk, flags, copied);
+-			if (!skb && copied) {
++			if (!skb && (copied || !state->size)) {
+ 				unix_state_unlock(sk);
+ 				break;
+ 			}
 -- 
 2.53.0
+
+
 
