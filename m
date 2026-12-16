@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433153;
-	b=d/9DIJHqooR3/8+w+kkaWc+hJam7+k+hJ2QjRq91jKospihbHuBSN1tCdYABJBJ+myd8
-	 DReXAJuOyCGQNmxiCZX2O9wHZvnXfbshchaoEEBrBiRX69YZ1Wg1m51p5vCvpm+A+kq9r
-	 J03WicWdPG8672RzJNWmOqVe7g1rocWQqQi/CaNKhJKq+ern9PNtICPfkugfG5IBDO6Oj
-	 3jtvc94shCAvvBA8JqMQ4YFZOUr+mxOHvm2ZugUc9AQ+AdGuHZvAmAELM4EUHAPo2uvhu
-	 YkbBOjQZegtT//91LdGpk2EMKFAKuXb25p8DQDYlKEruvfMkJL6rqUJtkYJ+nN83k9Q==
+	t=1797433155;
+	b=bMW9DNoyMF6GQ+hwogvQiB/8tOQCDAnerP2uLIcWhCmvM1G4qokolOdOQu3Qc5UvfRJG
+	 Et5gOjlploH/DENHX9HHzutbBmCuK8qlBSuxbRwjwZGqFbWRi+AcAZ49KB+j0OdT+EPMA
+	 wOblOPtcp+2h3gLn3vjIOr6cgnheSA0HpQAWP3trVvBnBib3l1mnHIM6ouneHvdGVKRmt
+	 LX4WFtfTbpwZc6YB8BhFRR7ayRyUipzMMuZSbdxK78Ml2VSYD/PGS7Xsrx2P28p72Ppbr
+	 3UAM7Ef+ZkLKtTA4VmEHpOcMbN6w79kaBFf36WDJmF3ltof7FdHqhRsop/K4GMgDxWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433153;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433155;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
 	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
 	 Date:Message-ID;
-	bh=M1pCcdsZ7MR6K3tTYsTWXbe07zjIgJ2Ro0gTUH3eA1E=;
-	b=EZ8keV4jUciU0PMd7xHDdGCrNbFNGtGVjkbf8TE1b3u8UMtG+h4MYBpMc6LwAyj3l9BA
-	 XX6N7KqXhz1WB+QYmISDBcpitsh4FRjSoznsegFy/QNmF8wkzUejvVX1YfWeuKpIySbZC
-	 A380pK+yNaS3BCcdKh6VPNcYUObsiAR6ds5Lwm8XZ86UjYqw+0BRKUK9Vw6COBDEwak6T
-	 C89H2KFgE9Rf1mKl4x/ZYW+CgHF4ewozgk75/l/Yu/yjgfMFPXjzm3vSvHhYra5JQ/5rF
-	 K68QG7qe8duo89LKihN84VmNA01IkxmsLo0MdruUdEcTqyRYVrc2rroFZ27bZY9UpWw==
+	bh=UYSyoQoOiueM+V1imK5GJPZBJHH8HTedLGw14pP9Dwc=;
+	b=V0AbeSRxpGlj2znJ31YlR5Oq8UBFz9VCpFgrUG/qeBVy2yl64M2us8XPuYFhipzYXG0W
+	 EqSydxWETADS+1uPE/sdmANVR0WX8399ZrvjvRU4aJ4H+HyNZKi/DM36/gOiHA7+znOWQ
+	 W0eIcERcGcCJOExSEigsLV6Xsd16LVw1SApd2hYHI3AG/qV7RVRaY5w3rctanA3XrYfS8
+	 qa5+tEVbWddP3Qj5hByiKZBU+rxlIlXGDYoaI3n6SUG2Us2eMaynTlSW7dDJw+dz0uwAh
+	 ErHR+V3bMhydQ1D27DAKwDthj2MWk2jJDNbUx88O1QogYyqRXM0iTy8IlTJonusQtvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernelci.org;
 	spf=pass smtp.mailfrom=kernelci.org;
-	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=N0ygGiMc;
-	arc=none smtp.remote-ip=209.85.167.179
-Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=Fe0QcILj;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6743C606A687
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 14:59:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6743C606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6881606A322
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 14:59:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6881606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=N0ygGiMc
-Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-57ed36fe5eeso1238628b6e.3
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 06:59:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=Fe0QcILj
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2151666c88.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 06:59:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernelci.org; s=google; t=1797433152; x=1798037952; darn=vger.kernel.org;
+        d=kernelci.org; s=google; t=1797433154; x=1798037954; darn=vger.kernel.org;
         h=message-id:date:reply-to:cc:to:from:subject
          :content-transfer-encoding:mime-version:content-type:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=M1pCcdsZ7MR6K3tTYsTWXbe07zjIgJ2Ro0gTUH3eA1E=;
-        b=N0ygGiMc4mjUwkpGqCS/xWy8qdf6fPORMDXLGrFdXqX1DjPWhXPagr378OBKdLeE0F
-         JTpltMlqUiWFHvy8mPTjNg0aGxo5zJ11lyB+TGYHr/boSsPSYzc1r9xeHNIQVaqXinFX
-         s7LF9TWhKeEj09bfF7KO9ErW7I5dFHFfqcYoci9al+0lhz3HbAS/ZUysGTcRJlgUXLeY
-         B2BV2nApIx8DeZ50AKAuCWNvqbw4/glapRHitAuwcUQmeeSF0PDtQmpamRWji1LwWLVP
-         Ba7r7q0FzQU1edg/iLKl0h07xTP17zXB+KX0X/y8wHMjmlxjGTw+9vxAbARIqtaN7mfc
-         4yEw==
+        bh=UYSyoQoOiueM+V1imK5GJPZBJHH8HTedLGw14pP9Dwc=;
+        b=Fe0QcILjGFbroreLzFtoSzaJZVXY1jCsZoLoRZqVpidPavNyCyiqt2CX+td2U4sMbv
+         hO4MaeAf4VDmTykIL2P5miuQuvDhhUC1M1r8ccbnnJ1wSei+liyyXLJySqqLAWwBbXNr
+         TQWsjbDJUAMlZlxC9na3tX2Hf7o2zVD0Y6wIfIpcyB8GWGCYLhHu0MFq28KhkOhzQZzS
+         fVrQTGeM63hH7BZfG+GXtYqOrq3OCaf+0NOvs6d3ueJgp+YPrIyj8jTABi1IGs2LDuw+
+         OJ5M5VkhMqzM+ZP22hU/1/1jiEAJ97m7goODhA27mpji9nHBawNgyfRlaCFmaUZyJ/op
+         N6Tw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797433152; x=1798037952;
+        d=1e100.net; s=20260707; t=1797433154; x=1798037954;
         h=message-id:date:reply-to:cc:to:from:subject
          :content-transfer-encoding:mime-version:content-type:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=M1pCcdsZ7MR6K3tTYsTWXbe07zjIgJ2Ro0gTUH3eA1E=;
-        b=Sa2+Fpyr4D80GdSq1IQWNXsTi2WnWgsgN2zS+lTHBtVRXpuf2iF35Sq0Xq3Y/iZ/hq
-         I0VR82Qbyvsulk9owhsTwZJ1fbO7rXcALoH9dFqwXFWmW1g0jsEHanpjSlVCTUG7HSMX
-         erPsQxza9G8nNpOLGdXEiG0e/MuqAR5jeyjKSd512IFlKqWGd2SmweS5DYmvg7q+Agvf
-         C7VvkfX6w1gn25wXhQkK1cTJgYmV8YD9nQfIDRn3SGhkgDmJnENrknmEW8BXREGnuSXI
-         1QZHbg+VM9yIK0RDw0FSX/4KIdfcZP+HvRBLqmHfvLUEX8QRlgKlkXqeEPlecQ+tcLA/
-         AAng==
-X-Gm-Message-State: AB4q+uGSMaexp2K6LFhywyVFRxANn9Dy2WnwpCVShxAdeDxuuDDJ//ys
-	VMtXnEo7bI4y5hQ3ZrdN6KUdCnpmVePidfE1US0i5k8hwkSyX4n7jJJqIKisPR9Ayt2orJJMqF0
-	6rgu0
-X-Gm-Gg: AZFdTZe892U8RTzddaCvsOFyHqxasHZR+yyQaQ4uOsp+pVudnO113UqSHPld0ArapiK
-	5kxwiAauo0q3V1r3pMdcPWZpSsgGO9xp3mmVD7ilo8bIB8bye3+XsgcIbdUnh4BGhiotbXpxoz3
-	Y9wCsFbgMeTu0jxk/EOjJfJB7Iw+rL0WGVcF8bmZOmKWI3Zui9xoTEjDRaoLSoA3ChgUsWmhDA0
-	LBRZjTOTlbOLyuYBFkkzPXaWDhR+n1q5z1MUtOjJCSok/ObyQQvHb6J+13PpfIbMHa11K9w0ZEh
-	Ziv0RmXbuTH7oBYybyrzmSyKVG5OgHDxVObruV6NA+KpV+dD9+KeZFvevfzSTom5yuC8bELXU9U
-	fpXu5LZo8eDRAHQOlw/KKx+n9aAOQjIgpDIroaDEsAbpbmb3vWPQ38BD+WGV/kX9tUTdp5o1GiD
-	65B+h5mz+R02wmKTcZHjdruoww+kSzKTFv2PobvjTyr6WHAw3mX21RnfBhi2AcbIxVt9D1R8+cd
-	jbkAd7ziF5ROJoZJhfLd9JfupM0MZj/92z3kE0Ws0NxYFomkIR8HxEaLrLgi+y0N9CSU1lfqbOb
-	t+ydzONYPK6XVDYODJCdnNAFBnHibJZfiBAiI69jYzY=
-X-Received: by 2002:a05:6808:6417:b0:580:313b:1e33 with SMTP id 5614622812f47-582425d6de4mr2487276b6e.24.1797433152368;
-        Wed, 16 Dec 2026 06:59:12 -0800 (PST)
+        bh=UYSyoQoOiueM+V1imK5GJPZBJHH8HTedLGw14pP9Dwc=;
+        b=wwbjg6RKac0s6YDeGOHWRMYnaZahTeeqh97SAzVTmld4Tj37+w1IHCdHIEHSioXjcV
+         THGg6ckuQekknRjEOceeJQaM+pPrBV3QfYPo0ie2xoxtojQfKzcy42oNf6BJ0Nz42r5p
+         DBNNM8DCI4vSBNXZQvKqehcY6/Qk7+DQ1m2GVQO62CqThV0V9iilRQSGoSkMDBNyd2ka
+         eQs2qEY8+sbiCsm2qNH3Q4HwnvwSaqsIBcxPlauj/XJAYm0A27sBnBB8wBx9AdeKWwPG
+         TQavWniDY79j7/EbRMv7vCo4dlEJ8miqHF83dUTOrBJgk2JYDqt0CclESK1qfTDC2IEj
+         1wYA==
+X-Gm-Message-State: AB4q+uGOVoNQeleJoeodozC8YjeVfx0wHR5EE1Z0BYep8h7smKAm25aO
+	nUkJ27Gr5y1SKNKH7FPa3aII3Bm71G1NsxElx4EmKwbfUUjd+w8Rt5kU/2d/ut7NcDLzoISMpqY
+	ShZlT
+X-Gm-Gg: AZFdTZc/Q/xF/E1JD5G/CUxAxJlXgGX/+MNitAUxUxoMEPszExqCNAsbs2Z7RjJQXSZ
+	O6hjMH6Pt0bKXF/2q2N5bcULu6S0GIc/wHCcZfWIs4D6yRamRacYRaDNNHHK1TJ3yU1xSWD0OC3
+	asqObIyz+Ad77LtxE4/Tw7/2i0PJnxKTTap+fE6k1L5FOyFE6af7NojD2jAdgE+oyr+w0NgmyTC
+	91wWdthrFe/dWmihARkULRydMM3Hl9yMnpc9WBO8E37UFXz2ukTwJgngNbUO3pqpCtlYi1qn3Ul
+	WnpgoCFO4/zJxnrkiR92CGKWFoGk4R1fR+AUkGdRkaeKRNWn7v2UU+EuRZgrb+G+xpXcFi4AZGd
+	SJ7afnwHMYN6Fe5f7cnvg378sMweJ9jbZOYzdVdtLcfn61M9ZiPysgo18eKgkYNUiGLdxCeFnMn
+	ByE8VtCkw6kN1Appgbvcfu70p9Cqngw+QM71m1R8Noiw8/a5bnlbA3DhnNm9BQMYVsC5Vo1N9oc
+	5shl/chJcMni5IfuOrxFb/q0OtA7G0leNkkql7RrfvGgFGxXVQKDAjA+Al5CCt68GJhSWvAvOE+
+	P5T5iiXmc7FTONRfe5tquHYBGe3j+OFep2exTaE3FAruBGBRKmFzi6HfE1KYvdvP
+X-Received: by 2002:a05:7022:b183:20b0:1b7:7637:2517 with SMTP id a92af1059eb24-1b8eaf72decmr2430011c88.8.1797433153705;
+        Wed, 16 Dec 2026 06:59:13 -0800 (PST)
 Received: from 9d4d863af3b0 ([20.38.40.137])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043ecd41dsm4360257b6e.17.2026.12.16.06.59.11
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841dd718sm11351898c88.14.2026.12.16.06.59.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 06:59:11 -0800 (PST)
+        Wed, 16 Dec 2026 06:59:13 -0800 (PST)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -91,34 +91,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Subject: 
- =?utf-8?b?W1JFR1JFU1NJT05dIHN0YWJsZS1yYy9saW51eC02LjEueTogKGJ1aWxkKWltcGxp?=
- =?utf-8?b?Y2l0IGRlY2xhcmF0aW9uIG9mIGZ1bmN0aW9uIOKAmFNFUlZFUl9JU19DSEFO4oCZ?=
- =?utf-8?b?OyBkaWQgeW91IG1lYW4g4oCYQ0kuLi4=?=
+ =?utf-8?q?=5BREGRESSION=5D_stable-rc/linux-6=2E6=2Ey=3A_=28build=29implicit_?=
+ =?utf-8?q?declaration_of_function_=E2=80=98disable=5Fwork=5Fsync=E2=80=99?=
+ =?utf-8?q?=3B_did_you_mean_=2E=2E=2E?=
 From: KernelCI bot <bot@kernelci.org>
 To: kernelci-results@groups.io
 Cc: stable@vger.kernel.org
 Reply-To: kernelci@lists.linux.dev
-Date: Wed, 16 Dec 2026 14:59:11 -0000
-Message-ID: <179743315044.312299.12557480195129543345@kernelci.org>
+Date: Wed, 16 Dec 2026 14:59:13 -0000
+Message-ID: <179743315255.312299.907164557814927071@kernelci.org>
 
 Cc from: regression/stable-rc.yaml
 
-New build issue found on stable-rc/linux-6.1.y:
+New build issue found on stable-rc/linux-6.6.y:
 
 ---
-implicit declaration of function ‘SERVER_IS_CHAN’; did you mean ‘CIFS_SERVER_IS_CHAN’? [-Wimplicit-function-declaration] in fs/smb/client/smb2ops.o (fs/smb/client/smb2ops.c) [logspec:kbuild,kbuild.compiler.error]
+implicit declaration of function ‘disable_work_sync’; did you mean ‘disable_irq_nosync’? [-Wimplicit-function-declaration] in drivers/mmc/host/dw_mmc.o (drivers/mmc/host/dw_mmc.c) [logspec:kbuild,kbuild.compiler.error]
 ---
 
 Log excerpt:
 =====================================================
-/tmp/kci/linux/fs/smb/client/smb2ops.c:4531:13: error: implicit declaration of function ‘SERVER_IS_CHAN’; did you mean ‘CIFS_SERVER_IS_CHAN’? [-Wimplicit-function-declaration]
- 4531 |         if (SERVER_IS_CHAN(server))
-      |             ^~~~~~~~~~~~~~
-      |             CIFS_SERVER_IS_CHAN
-/tmp/kci/linux/fs/smb/client/smb2ops.c:4546:17: error: implicit declaration of function ‘trace_smb3_ses_not_found’; did you mean ‘trace_smb3_lease_not_found’? [-Wimplicit-function-declaration]
- 4546 |                 trace_smb3_ses_not_found(ses_id);
-      |                 ^~~~~~~~~~~~~~~~~~~~~~~~
-      |                 trace_smb3_lease_not_found
+drivers/mmc/host/dw_mmc.c:3597:9: error: implicit declaration of function ‘disable_work_sync’; did you mean ‘disable_irq_nosync’? [-Wimplicit-function-declaration]
+ 3597 |         disable_work_sync(&host->bh_work);
+      |         ^~~~~~~~~~~~~~~~~
+      |         disable_irq_nosync
+drivers/mmc/host/dw_mmc.c:3597:32: error: ‘struct dw_mci’ has no member named ‘bh_work’
+ 3597 |         disable_work_sync(&host->bh_work);
+      |                                ^~
+  CC      drivers/usb/musb/musb_host.o
+  CC      drivers/usb/musb/musb_gadget_ep0.o
 
 =====================================================
 
@@ -130,33 +131,88 @@ Reported-by: kernelci.org bot <bot@kernelci.org>
 For complete logs and details about the environment used, see the issue
 on the KernelCI dashboard:
 
-- dashboard: https://d.kernelci.org/i/maestro:70cad939b5c4a17cda2f924f7497c8f2d2829e8e
+- dashboard: https://d.kernelci.org/i/maestro:1ee71a3e2da6680cef89b0606db33f232216aa6c
 - giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
-- commit HEAD:  b864fa88a6c5397e2eb4bd565dc9f0f98385a57f
+- commit HEAD:  f3a897cfb19716e30b35b18e02d6da552c713242
 
 # Builds where the incident occurred:
 
-## defconfig on (s390):
+## 32r2el_defconfig on (mips):
+- compiler: gcc-14
+- config: https://files.kernelci.org/kbuild-gcc-14-mips-32r2el_defconfig-6b2299441849c4b872307c3c/.config
+- dashboard: https://d.kernelci.org/build/maestro:6b2299441849c4b872307c3c
+
+## defconfig+arm64-chromebook+CONFIG_CPU_BIG_ENDIAN=y+kselftest on (arm64):
 - compiler: gcc-14
 - config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b22988f1849c4b8723076eb
+- dashboard: https://d.kernelci.org/build/maestro:6b2299231849c4b8723079b6
 
-## defconfig on (s390):
-- compiler: gcc-15
-- config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b2298931849c4b8723076f1
-
-## ppc64le_defconfig on (powerpc):
+## defconfig+arm64-chromebook+kcidebug+kcidebug-arm64+lab-setup on (arm64):
 - compiler: gcc-14
 - config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b22987c1849c4b8723076c6
+- dashboard: https://d.kernelci.org/build/maestro:6b22991b1849c4b8723079a5
 
-## ppc64le_defconfig on (powerpc):
+## defconfig+arm64-chromebook+kselftest on (arm64):
+- compiler: gcc-14
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b22991f1849c4b8723079a8
+
+## defconfig+aws-ec2+aws-ec2-arch-arm64 on (arm64):
+- compiler: gcc-14
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b2299061849c4b872307980
+
+## defconfig+lab-setup on (arm64):
 - compiler: gcc-15
 - config: None
-- dashboard: https://d.kernelci.org/build/maestro:6b22987f1849c4b8723076cf
+- dashboard: https://d.kernelci.org/build/maestro:6b2299021849c4b872307973
 
-#kernelci issue maestro:70cad939b5c4a17cda2f924f7497c8f2d2829e8e
+## defconfig+lab-setup+arm64-chromebook+CONFIG_MODULE_COMPRESS=n+CONFIG_MODULE_COMPRESS_NONE=y on (arm64):
+- compiler: gcc-14
+- config: https://files.kernelci.org/kbuild-gcc-14-arm64-chromebook-6b2298af1849c4b872307834/.config
+- dashboard: https://d.kernelci.org/build/maestro:6b2298af1849c4b872307834
+
+## defconfig+lab-setup+kselftest on (arm64):
+- compiler: gcc-14
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b2298fa1849c4b872307961
+
+## defconfig+lab-setup+kselftest on (arm64):
+- compiler: gcc-15
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b2298fe1849c4b872307965
+
+## defconfig+netdev+nfs-root-boot on (arm64):
+- compiler: gcc-14
+- config: https://files.kernelci.org/kbuild-gcc-14-arm64-nfsboot-6b22990f1849c4b87230798b/.config
+- dashboard: https://d.kernelci.org/build/maestro:6b22990f1849c4b87230798b
+
+## defconfig+netdev+nfs-root-boot+kselftest on (arm64):
+- compiler: gcc-15
+- config: https://files.kernelci.org/kbuild-gcc-15-arm64-nfsboot-6b2299131849c4b87230799a/.config
+- dashboard: https://d.kernelci.org/build/maestro:6b2299131849c4b87230799a
+
+## defconfig+netdev+nfs-root-boot+ltp+crypto+ima on (arm64):
+- compiler: gcc-15
+- config: https://files.kernelci.org/kbuild-gcc-15-arm64-nfsboot-ltp-6b2299171849c4b8723079a0/.config
+- dashboard: https://d.kernelci.org/build/maestro:6b2299171849c4b8723079a0
+
+## multi_v7_defconfig on (arm):
+- compiler: gcc-14
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b2298f21849c4b872307957
+
+## multi_v7_defconfig on (arm):
+- compiler: gcc-15
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b2298dd1849c4b872307936
+
+## multi_v7_defconfig+kselftest on (arm):
+- compiler: gcc-14
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b2298ea1849c4b87230794b
+
+#kernelci issue maestro:1ee71a3e2da6680cef89b0606db33f232216aa6c
 
 --
 This is an experimental report format. Please send feedback in!
