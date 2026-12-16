@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425612;
-	b=KPeLbfbnAycDfHJY1/PF4oEuD6FsjAmSjTG1vOU+ehGJVESoee3NAwwsQ9BtEuKZsce3
-	 v8L/O35R2oSiBK5jz2XBPRhE9AbX+7nohkSiJQtV2II2mYY/rHadrVjJUiWcLMv0s67Y3
-	 j3kWV+yg4qjcObERyonAiQAJAWkZSNyDJ4h5x059sirS2kmF8bWAt4LSlT7lzqCX24sRF
-	 DGEK+pubgvlx4RB6tp4FQHIWPlNty9J58ZHGOUylc5jv38kkjSS6g1pB+if0eUZs/xXUE
-	 KO9vd45VAknXDV9aa0JnTdONrKuP9xHtGHDSTh+RfKKKkL0ghp+O3dCkrIpVj0l2iWg==
+	t=1797425615;
+	b=Tb/tWjxWYsvljiRCqEOQgSIfxaEvzAh1Git+79JOZRa/hXQRL3EjIpT1x2O2RQT3N1NF
+	 /CIsw6TStBgdHlZnwFdXrKVCeXP1g49oORJwL9QEQBiBD6Jqx5OBU9meIORmzov8Srezl
+	 18s37X2KOyT7eFU7DqTleVLJbQ5PmcclvVWnlGTraipDUgQPrSRoC/zfUDGGd6RlIkDXs
+	 tghxqpKBjRbSTeRvcVH4deW+EAf1IDZ9NRyhQA2NePAhOvNWhRpA03Vh9/ktSos3ItL0G
+	 Dkb1XtcsSnYxfokkXhvfcwzaMDMt2Zz4nkxvZVlbQ7+qyEkQ9ZXrNfk+fyryQN1V9FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425615;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=1bXgErIN8eCCGKWk0aXGgrcgHvsZ7Ui5z99KcC5C7fw=;
-	b=20N7fOhjfGTxn7bPY8w+6aGEAyM7YaGrpW/8y7ThJHWOYV9QajzbPagHhovcHeiqXNUt
-	 N1gDA8KkgcliCY6UXzTZbIfJliiEdtwiRb1SV6YSW6KLNWiYiRqMxRUQUSoRNIr42ytHD
-	 tdCN+zjBHOXSYoBBaum6l2pUMRdkrdf9MfwwXjU8wOjtV2MBZkFUjJcYKGyIjCFlslhNJ
-	 t477FRzMUt3aZhhgSdkQWmXiLGV7lu+AedcWKQKw2QY+IoUZdw9QG1+4GTkxFjMcK4Tr+
-	 to8eYzw+9P3qHXnG8RsbXwKOp58OrS8x8EAHVMNALYmqRZnMnQ/cDOIUAKtNUO+q/RQ==
+	bh=ykSh5R9AycQawxtdcyOZl+oa6ZGEBLyG/1zTnFNsy+k=;
+	b=izScrOcoORZXK0r1T548pBM9yjlpvKQls1Rmtfzn7ZbBlvhjnzOw3cfZCgmOw5FT9pZz
+	 t09i+VxqRhg3UltZSc0rIUYVVtNNhtgyQSMEvDFCullxs2zYX9ypeSlhyGoVMu5HWWOwL
+	 PW4OT0rFyXQE+PoI5p5mS4g38P+B0sDNEZOPTI9SYmQDGLsiLO8Oa+Lq3lbt5chUlu8Tc
+	 owI2HbGtc6UvGOrz1WtY7iaE9Vi7Fva+ds55Ky5KL61dJoOPJKc7qBeSK9qBwjImsHGMl
+	 dOBrrAOP2vp3T9gZCmb946FZpD9u1QRy/9LDLZPRbhaoyC8Xh0GEww+HoqSijLy3mNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZiKuKj7B;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kT+g0RZf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8954B606A321
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5537D606A334
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:53:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZiKuKj7B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D59371F00936;
-	Wed, 16 Dec 2026 12:53:31 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kT+g0RZf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A85461F01562;
+	Wed, 16 Dec 2026 12:53:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797425612;
-	bh=1bXgErIN8eCCGKWk0aXGgrcgHvsZ7Ui5z99KcC5C7fw=;
+	s=korg; t=1797425615;
+	bh=ykSh5R9AycQawxtdcyOZl+oa6ZGEBLyG/1zTnFNsy+k=;
 	h=Subject:To:Cc:From:Date;
-	b=ZiKuKj7B1J9BjWv53XYx5dtkKgKGKwN3lF+2wPFX/Bj6BAy9VIH0ClLmdqlVcaaM/
-	 2RhQY0lye4Ux/URyphtfNVixuNmSmneoCipoRzibZxwtITmodOLriikecWLI9ZBaxm
-	 R7d2jS2Yfpk8elpdh0WFCfjElOHbiatE5oU//RNQ=
-Subject: FAILED: patch "[PATCH] smb: client: return the real error from smbd_get_connection()" failed to apply to 6.18-stable tree
+	b=kT+g0RZffAEB3etkp3VUDdP8pbQa8onGk5/b9co0DvDlOqd5kZvfrugKl4tOle3B1
+	 BVQf2lg7cLKFs4RRZ9rrN7kmkCgxex/YxU/zRLPuGb1uoXhE1P7gB4Ci71ZlI2p2ci
+	 xKiqNkKHP5m+28IcSLVZID8ThUR7ZFqptfzuOT/o=
+Subject: FAILED: patch "[PATCH] smb: client: return the real error from smbd_get_connection()" failed to apply to 6.6-stable tree
 To: metze@samba.org,bharathsm@microsoft.com,linkinjeon@kernel.org,longli@microsoft.com,pc@manguebit.org,ronniesahlberg@gmail.com,sprasad@microsoft.com,tom@talpey.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 11:08:46 +0100
-Message-ID: <2026121646-droop-unlikable-5a3e@gregkh>
+Date: Wed, 16 Dec 2026 11:08:47 +0100
+Message-ID: <2026121647-lavish-quickly-0eac@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x 082c447bbf2b482e116c91af2883a606e91fadcc
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121646-droop-unlikable-5a3e@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121647-lavish-quickly-0eac@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
