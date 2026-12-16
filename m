@@ -1,71 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437821;
-	b=MsKc0tnWGJYWNsyhPvhidsmxbROd9PMLNGDpW8gNxb2IiaFGYwPGiI2FmdBpalpGAwsW
-	 CftT1kqsyEF97yqbQUsCYxZmA8UOET8fal1crhnypAjAwOrjTw2jyRtkxJ+mAlYK5QSen
-	 03NCmX+GcUJdmQX+uIhQbf0I70d/dyh0j6opirFzm0veZwvNx7VySGNuwmekMfTo/ME9c
-	 xv/Mm0A3yn9NOrlsvBQQKUu2uEfUhm6zI6bFr627EVqHPxKjN9rGN7/NLr/yWCJzTWt4R
-	 UL2rSbNt7zqmicT0gtkyoalCZ6fb87hyTVYi0b3FhgJjjh2SwyImF4rml66viYDfheg==
+	t=1797437824;
+	b=2eHIUbFAZ94SdX5IraMnfx89buwZankmUI4Z6Wk4Y6NSY93cDKtb2e/C0oeSOFWs9mn+
+	 +1hmpEMw7qopwmIiMkoyvcBhTMz5BykNzx3nW4Cwa2GcBSO+Ixa0RVHxClmHVVCaa4lqE
+	 WGCJgFnGP8yq73JwqQKWL4acTjkqAQ9LLlwI64jz1qxT2g/hPZTt6Y9Yfk9dsPLPon7uU
+	 pVva4jrwhOAeS5S42hNS4r2kM1XxcKltou9KABvXDl3J+74mvwI31rthFgRlFk9KdjjbX
+	 WbUQEfb/RnIdQp8JmCOmZTgnFLgomPxBH/JsBVK1Tgpagtku0+G5cwdWIH5ibFOLNMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437824;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+oNaePpEi9khDSCh5JbbsCBPfHWE4zIPuJGU2dzwijg=;
-	b=MmBFlJ+hqOt6SGnOGRwO0UuYdyaBpVlFK5rq/bpOBKK8+w3svrW5QdG7wpJnZxk0Lflm
-	 q3Yn6g9BoEFNR3Xr/fYRdk5a6hhkQJi5DVdiBeAAI0wg7NAF2a3RYSH//Hiu7dyBgh/eh
-	 zG/qVnQCHdqQu0OhC85OjcF1k+7F41DCJhs93IpFOUmByZpfmhEYD5uHipXcpTspTZeik
-	 yIbSMT31EuloY3Wngu39VcCFLzKqBBWrJk53SiPZ09UOydf1si29c8PabK2XOZhVtybnn
-	 0hDZKdniBh0ZVzEc+XTDJQvRSKTSTJNqgs31u8BDmVbY2HIcqJg9LV3TE8vlut7XQQQ==
+	bh=7mo9+N1gb9Pcr60PWWgc6NZmDYlqgfED77J6knHWfUU=;
+	b=H+FDmmsk69x0zuarTs/twoh4bXHfEDKE31ffj4kqs3EWvNHf0GM5IG9zssLP0LOQaCqL
+	 n5cYZpd/gHNUdTonUewsQjZA5BrzuRT7/brQM3jyzRO/6sRK5dGcW40pIMCHWy4rcamKE
+	 U8yfjwDEB3u0mKOSosu7DkBVtZPyoxzqUGGG13UiIQJzhVkWo9xrmcnI16p0NNK5M0GEQ
+	 i2zynapvJJe5Rgm5yrmAjw4mtPBwvqJCd477dwgLyz4s7aEELQq8MsdnisIDiZnjOpE3S
+	 Wf7Cmy0ptTYHL+FMsEfQB6nHzWw94uoOivmVAytq3pbuUybfjsE3WvyuzENTQ2NUswg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WDHZaxlz;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h4eCpnQY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6131606A31D;
-	Wed, 16 Dec 2026 16:17:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75FFD606A331;
+	Wed, 16 Dec 2026 16:17:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WDHZaxlz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D09EE1F00936;
-	Wed, 16 Dec 2026 16:17:00 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=h4eCpnQY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAF941F01562;
+	Wed, 16 Dec 2026 16:17:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437821;
-	bh=+oNaePpEi9khDSCh5JbbsCBPfHWE4zIPuJGU2dzwijg=;
+	s=korg; t=1797437824;
+	bh=7mo9+N1gb9Pcr60PWWgc6NZmDYlqgfED77J6knHWfUU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WDHZaxlzZxA+7UhgcJGeQ/f2KDkYZXSo4eM36Nu1WgI41vlpfmbQve4fKyhXChOo1
-	 oaodQh00NEXav4jqQ1Dr1CCTK2nIO+DXw9uQ8kHppotmaU0MLFpR6Zv/d2Nai4KoZ3
-	 v4+e6dvfR4M0wLtw+/rKayLZSzDw8uWz2oWgoPoI=
-Date: Wed, 16 Dec 2026 17:09:15 +0100
+	b=h4eCpnQYTke1PHIhy9nes3Qje5hwjzxTBR28I577JzpDxVauWtTK0EQIC7T1xUm2n
+	 PxZvKzFQBFhA+mMpH8xftGIn/QT+KT0iMS1ewxagIWkWA54HToVkWfW4N5k8pdLo77
+	 ucfACFMhg1akSYKaZV5H4FwYMswsqzvTYqrstuJ4=
+Date: Wed, 16 Dec 2026 17:13:03 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>,
-	Raul E Rangel <rrangel@chromium.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
-	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Ferry Toth <ftoth@exalondelft.nl>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Tony Lindgren <tony@atomide.com>,
-	"Matwey V. Kornilov" <matwey@sai.msu.ru>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	John Keeping <jkeeping@inmusicbrands.com>
-Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and
- DMA handling
-Message-ID: <2026121630-duct-subduing-f71a@gregkh>
-References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
- <ayJPtwzHK0gRStfQ@ashevche-desk.local>
- <2026121609-stinging-audio-9594@gregkh>
- <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com>
+To: Gabriel Almada <gabriel.lmd@gmail.com>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	Maulik Shah <maulik.shah@oss.qualcomm.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH 7.3 1119/1124] irqchip/qcom-pdc: Add purwa compatible for
+ PDC secondary mode
+Message-ID: <2026121631-snide-bartender-3603@gregkh>
+References: <20261216145342.712504757@linuxfoundation.org>
+ <20261216145410.906987165@linuxfoundation.org>
+ <CAOusNrNAzdkhDSwbVib+4J5wQYr2dFoohpUADjkR0w3_bqHuzA@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,33 +62,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com>
+In-Reply-To: <CAOusNrNAzdkhDSwbVib+4J5wQYr2dFoohpUADjkR0w3_bqHuzA@mail.gmail.com>
 
-On Wed, Dec 16, 2026 at 09:01:33AM -0700, James Hilliard wrote:
-> > Yeah, frankly I'm just ignoring these as it seems like nothing is being
-> > tested locally and they are using us for a CI service for some reason.
+On Wed, Dec 16, 2026 at 01:07:37PM -0300, Gabriel Almada wrote:
+> Hi Greg,
 > 
-> I have been testing with local sashiko runs as well, but it doesn't
-> seem to always match up well with the public version running on the
-> list, that could be due to different model configurations though.
-
-Perhaps, also due to not good enough testing?
-
-> > Perhaps a LLM gone rogue?
+> I built 7.3.10-rc1 for arm64 and booted it on a Lenovo IdeaPad Slim 3
+> 15Q8X10 (83N3, Snapdragon X X1-26-100).
 > 
-> You asked me to combine many of the patches into a single series which
-> seems to have made the sashiko bot more prone to picking up additional
-> pre-existing issues in surrounding code. I had kept patches split up before
-> to narrow the scope of the issues sashiko picks up.
+> It boots fine, and the hid-over-i2c interrupt storm that 7.3.6 to
+> 7.3.9 have on X1P42100 is gone with "irqchip/qcom-pdc: Add purwa
+> compatible for PDC secondary mode". The three interrupt counters
+> (touchpad, touchscreen and keyboard) only move when the devices are
+> used, there are no "incomplete report" messages after an hour of
+> uptime, and the touchpad and keyboard work normally.
+> 
+> Tested-by: Gabriel Almada gabriel.lmd@gmail.com
 
-Putting things in a series shouldn't have messed with sashiko, as the
-underlying issue is still there.
-
-The point is you are "churning" out patches faster than we can review
-them, which implies that you are not actually testing them and they are
-being created by a llm, not a person :(
-
-Take some time off, relax, there's no rush here.
+This is an odd commit to respond to.  If you do it against the -rc
+email, then the tools will pick it up and add it to the commit when it
+is made (if you put the proper <> in your email address.
 
 thanks,
 
