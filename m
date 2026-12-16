@@ -1,108 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.34
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797409513;
-	b=UcLXUKnQpplfVstUo5wWHgTNFlpXqJLtTBELxMBnGgg5z4LmgPTW8bZZICrB1UXwSlNe
-	 66l9CpdMGL+ID3xUobjONL0JMvXtqYBHLfBQ1DhZyT5+wkAuNXF//ZY+qTR50OhQMMDls
-	 bEAOrvCXwjQpzvEBVuxd05uJ8rBU21uVICvqVgy2FYxpRYtmljKLCJberxbNkvynUdLsp
-	 KqITI5xlYrFONaVxrlTwDGF7TIzEIydudA5C4sfnshxGqTceorVkgnkhq4alPssRVk+dH
-	 XL4yY4awGZiEHAuspvA2Q+F3JtotrGKpVG+3dvRaErc+PPlqo9KrfnPwd38s/3SEZ3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409513;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VCSTmBjsRRn6sZN8akheAblGaRPtd+RdcnkFiX8pbxs=;
-	b=yirdPcS+rFWyOjkPIAryreUvz9SMWPKXZ7nd7AgqoW6zxy8G0XQb5S/rc/SiW/xTfsKM
-	 C0SFFfLCCo/ChxWCvb9bij4vWz4jGZzmXlkNyhtTVK6stu6T9oclqjOczapWmMjzMeEi1
-	 g2RpNab+1PJ9JrPVRXjntJRQyS6GOg7UgEjfT+Ulj8kny1CVv8kotSkfrPXpuKRF6vsZ5
-	 9uJKCRBs6DIAcTox1HVQAuSqbTW/QI5EbvD6CYbFRQNSGPhrSMEpJFHSDRffyvQl9hira
-	 YpUZGAmfoSNsvDHT1t/zDInIE8z76R3P0JRJ3Qu/UsJ07nBKmoC9ZaSdu6Ec7dIQEqA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NzUKScJb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.34
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013034.outbound.protection.outlook.com [40.107.201.34])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.23
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797409611;
+	b=PqnHt/0D1LqNpXmWef/Qto8pQOLyGw4MXq7miYRW+rit7u2ffX00sKwH4LI/88R/77wk
+	 yQuipWGHRcTr/e5Q0nC2vAV7P+IeRXYhntk7qmzpXqDmJVUv4+NliVLnyUB7+nuNjQ86R
+	 S/mbCtC+fwIHu0VoYsAozjeC9jey/L5gpq/t7Xe2T8YzKDGmFT2ndAL1RJorsNMtknZjY
+	 Q1eDOxiIF6LLAf+bdA/KorFSepw24owQuQgVSs7Mm+wbHfGSUQsJRbeWxABZHISGpIU8h
+	 DNroEzg0az7j37aFY13l8gnH/k3bTRMfBvZ4DU4zgkOuuVpedpuCTJfzfVbw8LfOZKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409611;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Subject:From:To:
+	 Cc:Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=FdOgtzz+r5HbnyE1W6EgJOUKvxpXDtvMhC0b5zDALM4=;
+	b=qis5HSzSVl/8KmYrjewKNlphDaFJinI1LejTEM4USBy39dYm+03PXazH2Akw3yf+Dakh
+	 4tUWJ/rzDLfiDIGt/4FYLV0WaVF88FDQN835DnAEb6JQhJo6lO73k7bNu/pTzt7nMgRJj
+	 1qYI3DMiFOqP/hnLGgAFrbL+Pdhz6yZ5N5xQ5wQA1LoKuRhe2wZHrcZ5jO9tFbQMTCgn9
+	 D73hIzWEiF+AhG0WHq6N+P42GLN8yjq/J2LXhP/sFVWwj8MFXzwMqxXfmAPRcfVp8PdWR
+	 Ob13wya2R7umiM5JzMdevO/cJj7A0cLNEibeN/1+aGykJtOMmMoMw2vLcPpcVSQ7RxQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=14.137.139.23
+Received: from frasgout11.his.huawei.com (frasgout11.his.huawei.com [14.137.139.23])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F86C606A31F;
-	Wed, 16 Dec 2026 08:25:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F86C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=NzUKScJb
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IZDiCja050+5OmgmILSpgkqeyUuPLBJT5R45psxcvqymRUBMYg6duvG31/JsL+yCbYBg2wf3KqtIrtMK6Fxf2rE1FBVwq9UZaYnPPUDg8Cpe95aUOQ938AQCRhH5rKoAVMQHAuKBjqsX/bhHWHxdwwr+0Nte3VCxX3fOFenCkYIc0/cKliv0v7SeQ+SeCxbQ7j06akz3wyDfIxshyqOh7ibmidAmVR0u+91KsaNAhV3Pv97vB6soPp3Cr723psbAOE3asCi4DruGj6yhu9fWxd5zGAykTOkTS83YBLbGGebkpwvBIDvGt1AHxr1ECOtao4Clpkzn8ILmY3xZf1Z0sA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VCSTmBjsRRn6sZN8akheAblGaRPtd+RdcnkFiX8pbxs=;
- b=hS9jRyioOqY5ySwUXrFWDbpTBHit9kXEXeud8frrxjmfiPThu3+4DQznGLyeUrHE6AzjKOsrtsefUNZ3OmKcjEMC8YP/BXfOP6PCdoK9P0TmdDIiZd8PBUUf9PwQj6W/Iu4X6Tj/XiQN1G1EVn0OHbgFsTNHXjjN0FAbM22MYN/tNH28T0iB0uUIFyxyL50BmBmh58Uj6488pqEcvPKv3Kxa/9Mg1cgfW12rjGG3g/tEEqwfKIDCpHq5RNAvKihGBo6OBti1/IFa7DH+YOuPt8KlrXjYw9ONdB4osl2nwgVvqivVtrUSWvOg1FHyCBDNbDRCWBd4QrHzRvNaXItMXw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=ziepe.ca smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VCSTmBjsRRn6sZN8akheAblGaRPtd+RdcnkFiX8pbxs=;
- b=NzUKScJbTP6aBq0p86HDfv36ueEMjkS/EMfJLTjm8oI9DUruoMtqkm4P5Cspok1gxYaNGLJOXj3M8ImYk6yCVZ6A+Suzg+i9e+Jx0b4epLXHSp6T1egxARIlTKhqaHtBCYD1o41jcbAydgIdGsOn0RNSoFzwOLVMgyA33CT5/kk=
-Received: from CH2PR14CA0036.namprd14.prod.outlook.com (2603:10b6:610:56::16)
- by CYYPR12MB8871.namprd12.prod.outlook.com (2603:10b6:930:c2::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 08:25:05 +0000
-Received: from CH3PEPF0002457B.namprd04.prod.outlook.com
- (2603:10b6:610:56:cafe::42) by CH2PR14CA0036.outlook.office365.com
- (2603:10b6:610:56::16) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Wed,
- 16 Dec 2026 08:25:05 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- CH3PEPF0002457B.mail.protection.outlook.com (10.167.252.21) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 08:25:04 +0000
-Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 02:25:04 -0600
-Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
- (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.17; Wed, 16 Dec
- 2026 00:25:04 -0800
-Received: from xhdipdslab46.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 16 Dec 2026 02:25:02 -0600
-From: Abhijit Gangurde <abhijit.gangurde@amd.com>
-To: <jgg@ziepe.ca>, <leon@kernel.org>
-CC: <nikhil.agarwal@amd.com>, <linux-rdma@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, Abhijit Gangurde <abhijit.gangurde@amd.com>,
-	<stable@vger.kernel.org>
-Subject: [for-next v1 1/1] RDMA/umem: Fix pinned_vm accounting when the IOVA page offset differs
-Date: Wed, 16 Dec 2026 13:54:53 +0530
-Message-ID: <20261216082453.1212095-1-abhijit.gangurde@amd.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 487D0606A31F;
+	Wed, 16 Dec 2026 08:26:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 487D0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.18.224.196])
+	by frasgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jq6Rr19Szz1HCd0;
+	Wed, 16 Dec 2026 16:25:28 +0800 (CST)
+Received: from mail02.huawei.com (unknown [7.182.16.218])
+	by mail.maildlp.com (Postfix) with ESMTP id EFA0340491;
+	Wed, 16 Dec 2026 16:26:40 +0800 (CST)
+Received: from [10.204.63.22] (unknown [10.204.63.22])
+	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0DWdWU2SyJrvn8XAA--.17457S2;
+	Wed, 16 Dec 2026 09:26:40 +0100 (CET)
+Message-ID: <e0ab027b12c629607328df142de0ce64e58a4081.camel@huaweicloud.com>
+Subject: Re: [PATCH v4] ima: fix races when deleting measurement list records
+From: Roberto Sassu <roberto.sassu@huaweicloud.com>
+To: Mimi Zohar <zohar@linux.ibm.com>, Weibin Liu <liuwb@xiaopeng.com>, 
+	linux-integrity@vger.kernel.org
+Cc: linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin
+ <dmitry.kasatkin@gmail.com>, Eric Snowberg <eric.snowberg@oracle.com>, Paul
+ Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E.
+ Hallyn" <serge@hallyn.com>, Steven Chen <chenste@linux.microsoft.com>,
+ stable@vger.kernel.org, Zhu Guanglei <zhugl3@xiaopeng.com>, Lin Qiaojie
+ <linqj@xiaopeng.com>
+Date: Wed, 16 Dec 2026 09:26:27 +0100
+In-Reply-To: <124f6dc00d17882aaeecbd85cf068e159d371286.camel@linux.ibm.com>
+References: <20261113145610.1826692-1-liuwb@xiaopeng.com>
+	 <7d0ec1b06038d1a6f3279e28447602342835c1e3.camel@huaweicloud.com>
+	 <09e4d8ab77804ed42709f0c59778f988e450656a.camel@linux.ibm.com>
+	 <c1c13dec-5234-4df9-ab88-3317f5483485@huaweicloud.com>
+	 <124f6dc00d17882aaeecbd85cf068e159d371286.camel@linux.ibm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.52.3-0ubuntu1 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -112,120 +71,189 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PEPF0002457B:EE_|CYYPR12MB8871:EE_
-X-MS-Office365-Filtering-Correlation-Id: 78834d37-a454-4b52-1aa1-08df5b4e1655
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|5023799004|11063799006|261022105027099003|6133799003|261021121427099003|261026121527099003|261026140227099003|261021123027099003|18002099003|56012099006|261009223027099003|261102123227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	5yBf0FcSjQMbZslmB0RCSwFtPkQTyywWlFmztxrDoloh3LmVpo+VzWHafArEX/5/m53vJwpn68odajFSOrq1ua+sj/1EMQ7u4aT2t5RRLvSZANyNO9i7IQFyWKBOSTt66hTpX+cih3VMocsr62ugR1ZYmAbrOKvrjFhLTeLQo/QPuxSTxUArS6s3WfQ9qoFdM7sasdAp6Hmecr+ZmLegM4BOFu1KA29irkszQI9ry33/AGq0NTFOCNAD4BvyA9B8jxqJdMQkgjDOINkGq/ugenhYjvsKLRrSt9EI/iueYZEQt6WAFCvx2fStNBY5L45lYKYsDU6E3cFXOKGy+e6yMyDAfORgtNHb69JYRZtKuJkVsZFWT/BC0L0ivRfxIAGa1UF8oC+z4Ypa/HVsCRPFCng9yqteLWv9LexnCzqLwdbaIKNzpvQK+1BHfXlIuT12cPkJxrhxSKE0qeWPgKNnhkf8cUs2nIyif0/25s/3RbdPcxWXKD6Dl1ELSvZ2QT6j2O4rjo9UDHvxoAHazaTxaIECvXFfw7pOlRFAMVULsUt+g1rnOar+wDqicJfVOnK3oZql88Uo7l0sEjdSqCxTDua81141msJXWjpVvOZRK/2FwTxlFcbmGkU+YdpnHhlYewreeYvqRJCIebLWb8J2ZjLYRteMdU3N+YW2gDtQsS1V3p6yfWG6pZgyVNzMkLTGtPAsZGEw06dTUDj5kM/4mw==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(5023799004)(11063799006)(261022105027099003)(6133799003)(261021121427099003)(261026121527099003)(261026140227099003)(261021123027099003)(18002099003)(56012099006)(261009223027099003)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	0hBuW+D04YaFrCh3pdjrCn2LnjYrPbR6cUBPnjXvAbhlHSXDWM/P0USw+BdML8N/o7qmgUPT50amaNQru1vIdSRjrG2Icl7t+TXe1AACvio60ItWYXLr5zfl/5oSqEZIX5T4VsBVAx4ixPT/4sLM4EhK9ItCINch0CYqeyUQub9diP2g+CldiAgizQmw7LdUPrX0IcKQLFcYVRLsh1f+SnAaMG+6+R3W7q0c0OFB8RjKPHBTsqSNJkd+hrEhF0w7PBDqC5SleQM4Zqjwe5c0Y0xcixIgEXB1FTjb718DQQqZ22jqIAaR9d98XgG/lgwIF+Prdi/g3D6T7vhNud5gAqLN8FxL3w+xcIHERD+xjEgtcAkXjv7BnCJdC36UNnG5+uqxx+qGLeLnhvnu29ArNABZv2GDMqJzow3kfuCu5nwH1c0G7rhWwdF9dWZzB6wd
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 08:25:04.9882
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 78834d37-a454-4b52-1aa1-08df5b4e1655
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH3PEPF0002457B.namprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8871
+X-CM-TRANSID:2hC2B0DWdWU2SyJrvn8XAA--.17457S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxtr1kuw48Kw4rJrW8CFy5XFb_yoWxAF4Upa
+	yrK3Wjkr4kt3yayr48Kan5ZryF9ws7JayUXr1DGry5Xr90gr1Y9FWfJw1j9F9Fkrn7Jr1j
+	qF4jq3sxZ3yqyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvjb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
+	AFwI0_Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
+	wI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
+	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43
+	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
+	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
+	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUF1
+	v3UUUUU
+X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAPDWsiB30orwABs2
 
-__ib_umem_get_va() adds the number of pages it pins to mm->pinned_vm and
-ib_umem_release() subtracts it again. Both take the number from
-ib_umem_num_pages(), which is computed from umem->iova.
+On Tue, 2026-12-15 at 11:45 -0500, Mimi Zohar wrote:
+> Hi Weibin, Roberto,
+>=20
+> The patch description is really long and could be cleaned up a bit.  It
+> definitely shouldn't start "Without this patch".  I could just remove tha=
+t
+> phrase, or we could replace it with Claude's cleanup below.  I'm fine eit=
+her
+> way.  What do you think?  No need to repost the patch.
+>=20
+> ima_queue_delete_partial() looks up the queue entry at which the
+> measurement list is cut without holding ima_extend_list_mutex, relying
+> on ima_fs.c's "single-writer exclusion".  That exclusion is only
+> enforced at open()/release() time, and the same task may open the file
+> several times.  Each open() creates its own struct file, so f_pos_lock
+> serializes neither those writers nor their readers.
+>=20
+> Two racing writers can resolve the same or overlapping trim position;
+> the second then dereferences an entry the first has already detached.
+> Depending on timing this corrupts the list, reads freed memory in
+> __list_cut_position(), or double-frees the entry.  A concurrent reader
+> thread can also race with deletion, since seq_read()/seq_lseek() walk
+> the list without ima_extend_list_mutex.
+>=20
+> Reproducer: generate tens of thousands of records, open the
+> measurement list for writing several times from one task, and write
+> "20000\n" from as many threads.  KASAN reports a stack-out-of-bounds
+> access in ima_queue_delete(); adding a reader thread triggers a GPF in
+> ima_measurements_show().
+>=20
+> Add ima_measure_rwsem at the file-operation layer: writers take it with
+> down_write_killable() around _ima_measurements_write(), readers with
+> down_read_killable() around seq_read() and seq_lseek().  A fatal signal
+> while waiting returns -EINTR.  This covers the binary/ASCII and
+> current/staged file operations.  The existing open-time exclusion is
+> unchanged.
 
-umem->iova starts out as the user address, but ib_umem_find_best_pgsz()
-replaces it with the IOVA the driver asks for, and does so before it can
-fail. When that IOVA has a different offset into the page than the user
-address, the range spans a different number of pages, and the number
-subtracted at release is not the number that was added.
+Sure, no problem also from my side.
 
-Drivers that need a user buffer to start on a page boundary ask for an
-IOVA of 0, for example mana_ib_create_queue() and bnxt_re_setup_sginfo().
-With 4K pages, a buffer of 0x1000 bytes at an address ending in 0x800
-pins two pages. ib_umem_find_best_pgsz() sets the IOVA to 0 and returns
-0, the driver releases the umem, and one page is subtracted. Every such
-call leaves one page in pinned_vm until the mm is destroyed, so a process
-can reach RLIMIT_MEMLOCK with nothing pinned. The count can also change
-when the call succeeds, if the device page size is smaller than
-PAGE_SIZE, because only the offset into the device page has to match.
+Thanks
 
-ib_umem_num_pages() is for callers that work on CPU pages, and the pages
-that are pinned are those of the user address range, whichever IOVA the
-driver picks later. Compute it from umem->address and umem->length
-again, as it was before ib_umem_num_dma_blocks() was split out of it.
+Roberto
 
-ib_umem_dmabuf_get_with_dma_device() used ib_umem_num_pages() to reject
-a zero size. That only worked because umem->iova is still 0 there;
-counted from the offset, a zero size at an unaligned offset is one page.
-Check the size directly.
-
-The remaining callers have an IOVA with the same page offset as the
-address, for which the result does not change.
-
-Fixes: a665aca89a41 ("RDMA/umem: Split ib_umem_num_pages() into ib_umem_num_dma_blocks()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
----
- drivers/infiniband/core/umem_dmabuf.c | 5 +----
- include/rdma/ib_umem.h                | 8 +++++++-
- 2 files changed, 8 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/infiniband/core/umem_dmabuf.c b/drivers/infiniband/core/umem_dmabuf.c
-index 39b5564a4c35..8dd4ecf2dac0 100644
---- a/drivers/infiniband/core/umem_dmabuf.c
-+++ b/drivers/infiniband/core/umem_dmabuf.c
-@@ -126,7 +126,7 @@ ib_umem_dmabuf_get_with_dma_device(struct ib_device *device,
- 	unsigned long end;
- 	struct ib_umem_dmabuf *ret = ERR_PTR(-EINVAL);
- 
--	if (check_add_overflow(offset, (unsigned long)size, &end))
-+	if (!size || check_add_overflow(offset, (unsigned long)size, &end))
- 		return ret;
- 
- 	dmabuf = dma_buf_get(fd);
-@@ -149,9 +149,6 @@ ib_umem_dmabuf_get_with_dma_device(struct ib_device *device,
- 	umem->writable = ib_access_writable(access);
- 	umem->is_dmabuf = 1;
- 
--	if (!ib_umem_num_pages(umem))
--		goto out_free_umem;
--
- 	umem_dmabuf->attach = dma_buf_dynamic_attach(
- 					dmabuf,
- 					dma_device,
-diff --git a/include/rdma/ib_umem.h b/include/rdma/ib_umem.h
-index dcb645419692..added17a6e3b 100644
---- a/include/rdma/ib_umem.h
-+++ b/include/rdma/ib_umem.h
-@@ -71,9 +71,15 @@ static inline size_t ib_umem_num_dma_blocks(struct ib_umem *umem,
- 	       pgsz;
- }
- 
-+/*
-+ * Number of CPU pages the umem spans. This must stay a function of the user
-+ * range, umem->iova is replaced by ib_umem_find_best_pgsz().
-+ */
- static inline size_t ib_umem_num_pages(struct ib_umem *umem)
- {
--	return ib_umem_num_dma_blocks(umem, PAGE_SIZE);
-+	return (ALIGN(umem->address + umem->length, PAGE_SIZE) -
-+		ALIGN_DOWN(umem->address, PAGE_SIZE)) >>
-+	       PAGE_SHIFT;
- }
- 
- struct ib_udata;
--- 
-2.43.0
+> thanks,
+>=20
+> Mimi
+>=20
+> On Thu, 2026-12-10 at 08:43 +0100, Roberto Sassu wrote:
+> >=20
+> > On 12/9/2026 9:02 PM, Mimi Zohar wrote:
+> > > On Wed, 2026-11-18 at 10:21 +0100, Roberto Sassu wrote:
+> > > > On Fri, 2026-11-13 at 22:56 +0800, Weibin Liu wrote:
+> > > > > Without this patch, ima_queue_delete_partial() looks up the queue=
+ entry
+> > > > > at which the measurement list has to be cut without holding
+> > > > > ima_extend_list_mutex, and only takes the mutex afterwards for
+> > > > > __list_cut_position().  The comment above the cut justifies this =
+with
+> > > > > "ima_fs.c enforces single-writer exclusion".
+> > > > >=20
+> > > > > That exclusion only covers cross-process opens and is only enforc=
+ed at
+> > > > > open() and release() time.  ima_measure_lock() registers measure_=
+writer
+> > > > > at open() time and even lets the same task open the file again by
+> > > > > incrementing measure_writer_extra_writes, while
+> > > > > _ima_measurements_write() never checks the caller's identity.  A
+> > > > > privileged task can therefore open several descriptors for the
+> > > > > measurement list and use them concurrently from its own threads. =
+ Each
+> > > > > open() creates a separate struct file, so the f_pos_lock taken by
+> > > > > fdget_pos() serializes neither these writers nor their readers.
+> > > > >=20
+> > > > > Two racing writers can then resolve the same, or an overlapping, =
+trim
+> > > > > position, and the second one dereferences a queue entry that the =
+first
+> > > > > one has already detached and handed to ima_queue_delete().  Depen=
+ding
+> > > > > on the interleaving this corrupts the measurement list, reads fre=
+ed
+> > > > > memory in __list_cut_position(), or frees the same entry twice.
+> > > > >=20
+> > > > > Reproducer: generate some tens of thousands of measurement record=
+s,
+> > > > > open() the measurement list for writing several times from one ta=
+sk,
+> > > > > then write "20000\n" from that many threads using one descriptor =
+each.
+> > > > > KASAN reports a stack-out-of-bounds access in ima_queue_delete(),
+> > > > > called from ima_queue_delete_partial().
+> > > > >=20
+> > > > > The extend mutex alone cannot protect readers: the binary and ASC=
+II
+> > > > > file operations call seq_read()/seq_lseek(), which traverse the l=
+ist
+> > > > > without taking ima_extend_list_mutex.  Readers from other process=
+es
+> > > > > are already excluded at open time, but an independent O_RDWR desc=
+riptor
+> > > > > lets a reader thread of the writer process race with deletion fro=
+m
+> > > > > another thread.  Adding a concurrent reader to the writer reprodu=
+cer
+> > > > > triggers a general protection fault in ima_measurements_show(), r=
+eached
+> > > > > from seq_read().
+> > > > >=20
+> > > > > Introduce ima_measure_rwsem at the file-operation layer.  Writers=
+ use
+> > > > > down_write_killable() around _ima_measurements_write(); readers u=
+se
+> > > > > down_read_killable() around seq_read() and seq_lseek().  If a fat=
+al
+> > > > > signal interrupts lock acquisition, return -EINTR without enterin=
+g the
+> > > > > protected operation.  Cover the binary/ASCII and current/staged f=
+ile
+> > > > > operations, since they all expose the same list traversal and del=
+etion
+> > > > > commands.  The resulting lock order is rwsem followed by seq_file=
+'s
+> > > > > lock on the read side, or ima_extend_list_mutex on the write side=
+.
+> > > > > Freeing the private trimmed list remains outside the extend mutex=
+ but
+> > > > > inside the rwsem write-side critical section.  The existing open-=
+time
+> > > > > exclusion remains unchanged, so one task cannot delete a staged l=
+ist
+> > > > > belonging to another.
+> > > > >=20
+> > > > > Keep the existing list_for_each_entry_rcu() traversal outside
+> > > > > ima_extend_list_mutex.  The rwsem serializes staging/delete write=
+rs, so
+> > > > > only ima_add_template_entry() can race with the traversal by appe=
+nding
+> > > > > an entry.  The selected entry stays valid until the cut.  Take th=
+e
+> > > > > extend mutex only for the suspended check, the cut and the accoun=
+ting
+> > > > > updates.  Preserve the error precedence: a short list returns -EN=
+OENT
+> > > > > before the suspended check.
+> > > > >=20
+> > > > > Suggested-by: Roberto Sassu <roberto.sassu@huawei.com>
+> > > > > Fixes: e9b491e27bf6 ("ima: Add support for staging measurements w=
+ith prompt")
+> > > > > Fixes: fcb0318a2969 ("ima: Support staging and deleting N measure=
+ments records")
+> > > > > Cc: stable@vger.kernel.org # v7.2+
+> > > > > Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+> > > > > Signed-off-by: Weibin Liu <liuwb@xiaopeng.com>
+> > > >=20
+> > > > Reviewed-by: Roberto Sassu <roberto.sassu@huawei.com>
+> > >=20
+> > > Can your Reviewed-by tag be converted to either a Reviewed-and-tested=
+-by or
+> > > Acked-by tag?
+> >=20
+> > Sure:
+> >=20
+> > Acked-by: Roberto Sassu <roberto.sassu@huawei.com>
+> >=20
+> > Roberto
+> >=20
 
