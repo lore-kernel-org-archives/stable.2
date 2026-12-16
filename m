@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425624;
-	b=RwpYNL20QwLFAswP+AtrjAx2nJxVTLU+Hg1OYBDQ1HZtaeeixZd/0WBgf8FjbJt1Ry6y
-	 io2IazX99SMa3fuVzlV9uC+K1gKb2zUwLz5KT0V/vozvE9MLfT58fhaJgSaPjaAK9VWiF
-	 kXrvoHHc/sNxUAQ6LHafjS4jatf6PNU/JkhIzv4dU0M8GCjmJqucnTv2v0xH2l3zLEs+q
-	 o0V14aTgvI3PRta3CKhBMg5NFFlA+88c05TRpDtECN+Nk5jyVJ/vpRvwGzA9DksE67uWo
-	 +5qbz0s73q0IsaO3ooOGZmce6elCBoM+4zjEGruxVCO2A3r6Qzk0X5FgB89wmBan5pg==
+	t=1797425626;
+	b=0fpM8ZU9Xc9GahM6j2mT4ykjT2gM8ceyyr+i4uD6f7jik8N3nUs/xrQ+ENAw1/I6SuZb
+	 073/5CAXFhElA6dVJYEPFACb+C1hbnnGtOg5PJpbBg/Yunv6akj1jvj5fCoxgACDKgbJy
+	 yBJzDfxi2t1m/30mzA9dXK2MEF4v/B9a94APHO3n6kkovwOIBBzNuu3526ELE2LPdporN
+	 sP+8cPIYSES9pm/U6wyN72uAJ5w2pKNx0t5RzOFj0fo61xiJUnae5zZaV4P3k++vL+eLW
+	 4VhyhbleHOgDBKdW+Y6v0FqR+S0M6uy/ZAoQQl4/HZpg2z+3YavEYXNOV4hXkIkW+1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425626;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=IUHXjY9GfwEmaNaX2DYbcTjrwbP46mSJGdJ/nmr3HbQ=;
-	b=x9UcpyG0lxCemtODXDg9uMESTRp47zFDa6QNYS9xuBMny3lJSUr4ajZ7pJvaf3Sz8ALf
-	 mMROzyDc3lLmdh9yN/AOOcgd/UUenL7w8ycu77WD2Bkwhchj/hPaNmK78iLK1biu4u1HH
-	 FHrgufYU4lMuf1mV/1akLBYlbO7zcS7z0UfZUvzX/j2a2WtyuxHCvIMiM7eSBvHEM2zXX
-	 N9Z2empRCRvwuMIFPW8eDx2pcBTuZ26IY6v6YA5DKhOwid7Z7hm14tPwObPTK50Jwc0LL
-	 adbE41H3TmdVUdpO9ldvr4Cwgn0Cf4usVBy7hz08QU1s/dr0yEkv79SJI7oX/kJjoGw==
+	bh=8ZndkWpdfa1i8sapm3Tks8xANcDSsUekhFqw2jbdeKk=;
+	b=rqsUc/OS+tpWsuRYiRtdbMFSkP9T1A/S0R3qjNXXr5I2NtlFBSG9XIhc2rw9/zQLXS8L
+	 yvYwEcfHscmTtJKqFkoYGuFqTOv0E+h15DiPHfuOOA1fN3pQ0GRLn5Vdsarl2L8w5mH+j
+	 x0/Oj4Liqs92YqL33eVNZCge63xe0gBHFzq3ezOQNMCC6N8WdCatCJdWfagTk8SwxtV8q
+	 MzwUNWnB/k6G9ilHiJe765d3mVxAzfTN3OwUPxpHD8AYcNcCvNXqms0EX1nVNggUwqzib
+	 pd/C8PxXcRV+HtHJwin24uOCvdLwcyDbJWOhKvZl1IRqWICjyFdV5ygfy4d63kOkoSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ru2wGHhY;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L0q3mV3O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFCA1606A321
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:53:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C95B1606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:53:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ru2wGHhY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 472C61F00936;
-	Wed, 16 Dec 2026 12:53:43 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=L0q3mV3O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1704A1F01567;
+	Wed, 16 Dec 2026 12:53:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797425623;
-	bh=IUHXjY9GfwEmaNaX2DYbcTjrwbP46mSJGdJ/nmr3HbQ=;
+	s=korg; t=1797425626;
+	bh=8ZndkWpdfa1i8sapm3Tks8xANcDSsUekhFqw2jbdeKk=;
 	h=Subject:To:Cc:From:Date;
-	b=ru2wGHhYNbX4mVOGaaRuG8AkNGhAKQr36O7hUPHsQC2RDmBkKnMJPMmoaeCqA8Ze1
-	 uQKNhuD4kDwKIYD0tUelqWcEZG8/WV6cIb9kdGjD/IRor+Vb47qMWEMRHtJQ2VYbGC
-	 NkJOwCEsTdTQrkdbXpuUhtLVp4sSt5CsZh71m/GE=
-Subject: FAILED: patch "[PATCH] smb: client: fix -EACCES when creating read-only file without" failed to apply to 6.12-stable tree
+	b=L0q3mV3OQ3OycP+E1bMmG+F2fcBu0oci9rp62sOZiD8JS0NLk+ANIrXZI5Us6ljRX
+	 aIdWLGBOgjMdSrrnyRhdGc1p6lhuKQzmpzcN2o5dKeV7fIMZCAUJJl+aoThHUOqJTe
+	 oDrqGLJRYGeJ+KDQQEJdFEZBIdMML/3Jx9nBxBSI=
+Subject: FAILED: patch "[PATCH] smb: client: fix -EACCES when creating read-only file without" failed to apply to 6.18-stable tree
 To: ematsumiya@suse.de,michael.brunner@noel.gv.at,pc@manguebit.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 16 Dec 2026 11:09:35 +0100
-Message-ID: <2026121635-rift-atrophy-b154@gregkh>
+Message-ID: <2026121635-favorable-fantastic-fa29@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x d07b26fe7c1c253b04aa4df4f89f4f3fb416df9e
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121635-rift-atrophy-b154@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121635-favorable-fantastic-fa29@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
