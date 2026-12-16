@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797388354;
-	b=qVOWqZSGBVw0AH2Yb9/88HdTrBTml+szopGOcUoyw6hkd1mcF7mvH5/2Zj7ZLVTqFAV/
-	 kAMKbisIHZOUHUxzkg+gc1aW5PYf+ok88Pb0ycsZkuiRMBL2q/q2CBstEapFD2n0C6+Xs
-	 Yvi8sOEbauvu2AasL6Sp2d7bd+G1GCzSUyLKiaHRtDEZaBJ/MsFpYLo4RYCUteR/CGBXF
-	 JTn0BnG1U1D9JU3hnP7+sdsiScNMP95cX2z34/H5SmwuzPPo9+pOiFDpQBIXZfhyXF3lp
-	 Id497WXIB9L7RwzHYSM+BjS0FBbmvyj0xP/VYF5bNBXFZv2PfGzVloJh/VIOR/w8/Yg==
+	t=1797388355;
+	b=jylFG2PFCoF28MzrVXP9h1yq58BZvckb5RVtvXVJbi14pAtSOCQCjtC+UZOq5gqrxIQ3
+	 Xf7wY20j0kjnigEA3p5iWFTrzCgUXB5PoAQbfXXYLqv1MJyTnmzxEk+ol5frssxIPfShI
+	 MG3GyOxrwBqYEjNonxJ4REhvcstQhOkQlNeHPO0NBQJGOtbo0aL7BenUR7bpldnkbvXRj
+	 HhxUV+IB4naGjXWTRfPkiK6w32naK1GOEKH7h/i8XoVJ36jDQz3JyuMxIQrWgc6lBeSHf
+	 NzVV2kGuSRESZJy+ZdPzrpknwmc0OqkIAk2r16MuIxQNcY4BcjFx8wAXGGIdnMriXAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797388354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797388355;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FuLhJ2edxTAOY1Jz7cq9JcqdYugPa2tRo5/LP2yqw7Y=;
-	b=PMIs9/xC3cCLP6znDGXcHfcWkg2UOorfkGyuh7FHHkRK6h/D/XJs2IznBHFQab6QCADN
-	 lb61o7/C4nORsINk2Gg2xGTvwxiQDVlsTPM1Rl5vWuVbha4AvHja7lucYh/Zy4gNV4k3u
-	 wPcMEUe+S5nQbMq2llOMy3YRPYuHy4iQpFCXECwkrs3bl855gIswMncvOE/JSOvZO/5qf
-	 m1vSAkI9KU3htLZ1shEt7IjShEelOL8M4WLI6hdyRdoh9oiwm/yEWgVbwRM4xMLg2mmTx
-	 mf8A1ttp3UAZe/kpxKSOcypUtqC1Pw2Hh4Pm0guRMcMxC5UH2Mj0qKLHUMmWwbIXjdQ==
+	bh=0S1dFcmW0z/FVBkgtUhrLj2g97nIiEjHHDjok+8s+Bc=;
+	b=k+J+engAbnCfNkovtjf1cdlLcn8eNvmC22Dz4JKAihhEkbgCfSu7EcJmVzR626baiPEo
+	 sGqOD4PXN+ma94tDO1SR4lyYaUf9zF2UQD2cyGNTNmP2w3uuyJ9CW2qspE4hUnd0oSOK2
+	 CEkuSBKSs9bzHgWD/GxEwLfz7Ir1J6vFsY8avv0EfIlfBwv0edSKW4Smtsd2ZlAZKsx6G
+	 TIhe+a6kD4UrY/C7iaN9nLwXMPZzPE+rieaL1OBzW710y2ETYgqs316khwOEDnFgmCtER
+	 Cv0W47uio0K3TgcDOF5pvyQO2y8V4j+6UleqplUhT9M4DUnW5Uh6DpULBsLsXVdkeyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wv9wbgqU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuWpdNN+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE4C5606A33F
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:32:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91215606A685
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:32:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wv9wbgqU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 378501F01562;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EuWpdNN+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECF6D1F00936;
 	Wed, 16 Dec 2026 02:32:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797388354;
-	bh=FuLhJ2edxTAOY1Jz7cq9JcqdYugPa2tRo5/LP2yqw7Y=;
+	s=k20260515; t=1797388355;
+	bh=0S1dFcmW0z/FVBkgtUhrLj2g97nIiEjHHDjok+8s+Bc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wv9wbgqU92DrarxdkXSw/+gj00DfguT9iH44XcdKiTSbWTf7GwEUonUv+EPW1sUIr
-	 vVr0GQma52MZUVg9ivwgDQ9WA/r3613oP0bjSTSJ+48S8FOWBjlOfPkOAYsQAXgdqL
-	 Zy57Ds1PfINg8Brp11EJKF2wCcLlXW3MmWR7nKBij5bjmWTeXUhQ4wH5W0NdZ7EtQP
-	 XIEhgDcUDrkDLVjRICUB0dYN7DhqonU1lzfay8KDVR5azbAg77OjlvzQforz+n2iM/
-	 nnpQjTP3cZrrMA7EO2XhA39ucwO5YU4Uobu+/vIwcQNihb/w+CHHsdKp1aiDTxuKU7
-	 6uNKbWrxMIrsw==
+	b=EuWpdNN+EggzOaoWM3bnk23TJQg0JmUIxBDk6rj1d6NfZ8pxXqroCzki+jV2CqAc0
+	 wp6hVhyjS0wuH0okVs9M3iwNIIZhEPPmXxWlP1VnTuzguU7VO0Be4FnPeBpEgOFRNz
+	 HxXygz/wywKgJWMDrOaqnqVfWphvTklD7KbbDNwI1qcJ/jkDnQNaICVJ+ymfKRGVUo
+	 CyA7fguo8XOMezYHLnFQdYoGoipkLeEisr1sL5etk/dYgNDsjXmnt4hVfUGD+ZOUqP
+	 oYg6zbimC28vRTLK0XmNG/g7YxI5L/nBjnS7xGrnxI7Q2DjANUzejmyshPEjO149KM
+	 JCH2UWYds49aw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Tal Zussman <tz2294@columbia.edu>,
-	Miklos Szeredi <mszeredi@redhat.com>,
+Cc: Miklos Szeredi <mszeredi@redhat.com>,
+	Sashiko <sashiko-bot@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/3] fuse: convert fuse_add_dirent_to_cache() to use folios
-Date: Tue, 15 Dec 2026 21:32:31 -0500
-Message-ID: <20261216023219.1563453-2-sashal@kernel.org>
+Subject: [PATCH 6.18.y 3/3] fuse: fix readdir cache size overflow on 32-bit
+Date: Tue, 15 Dec 2026 21:32:32 -0500
+Message-ID: <20261216023219.1563453-3-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216023219.1563453-1-sashal@kernel.org>
 References: <2026121546-nutshell-bagginess-f09f@gregkh>
@@ -62,97 +62,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Tal Zussman <tz2294@columbia.edu>
+From: Miklos Szeredi <mszeredi@redhat.com>
 
-[ Upstream commit b8ada80b9d6909c2fdb43f05cdd0ac3133ea776d ]
+[ Upstream commit 0c3202996b79d2c9fa55e95cc821cee1b37df3df ]
 
-Replace find_lock_page() and find_or_create_page() with
-filemap_lock_folio() and filemap_grab_folio(), and switch the remaining
-page helpers to their folio equivalents.
+fuse_add_dirent_to_cache() computed the new size of the readdir cache as
 
-Each index of the readdir cache holds one page of dirents. fuse does not
-enable large folios, so these folios are always a single page.
+	fi->rdc.size = (index << PAGE_SHIFT) + offset + reclen;
 
-Also write the dirent with folio_fill_tail() and memcpy_to_folio()
-instead of open-coding it.
+where index is a pgoff_t.  On 32-bit architectures the shift is
+evaluated in 32-bit arithmetic, so it wraps once the cache grows beyond
+4GiB (page index 1048576), and the truncated result is then stored into
+the 64-bit fi->rdc.size.
 
-This removes two hidden calls to compound_head() and one of the last
-callers of find_lock_page().
+Instead of fixing up the shift, keep the position of the new entry in a
+loff_t from the start and derive the page index from that.  The same
+value is used both for the offset within the folio and for the new cache
+size, so no 32-bit intermediate remains.
 
-Signed-off-by: Tal Zussman <tz2294@columbia.edu>
+Fixes: 69e34551152a ("fuse: allow caching readdir")
+Cc: stable@vger.kernel.org
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-4b4222e6-7496-43b6-a0cd-fbd47bdeddb0
 Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
-Stable-dep-of: 0c3202996b79 ("fuse: fix readdir cache size overflow on 32-bit")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/fuse/readdir.c | 32 ++++++++++++++++----------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ fs/fuse/readdir.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/fs/fuse/readdir.c b/fs/fuse/readdir.c
-index 3629f288a1f42..bf456378d11bc 100644
+index bf456378d11bc..0068ec05df2d1 100644
 --- a/fs/fuse/readdir.c
 +++ b/fs/fuse/readdir.c
-@@ -36,11 +36,11 @@ static void fuse_add_dirent_to_cache(struct file *file,
- 	struct fuse_inode *fi = get_fuse_inode(file_inode(file));
+@@ -37,7 +37,7 @@ static void fuse_add_dirent_to_cache(struct file *file,
  	size_t reclen = FUSE_DIRENT_SIZE(dirent);
  	pgoff_t index;
--	struct page *page;
-+	struct folio *folio;
- 	loff_t size;
+ 	struct folio *folio;
+-	loff_t size;
++	loff_t size, cache_pos;
  	u64 version;
  	unsigned int offset;
--	void *addr;
-+	size_t folio_offset;
- 
- 	/* Dirent doesn't fit in readdir cache page?  Skip caching. */
- 	if (reclen > PAGE_SIZE)
-@@ -66,13 +66,11 @@ static void fuse_add_dirent_to_cache(struct file *file,
+ 	size_t folio_offset;
+@@ -58,12 +58,14 @@ static void fuse_add_dirent_to_cache(struct file *file,
+ 	version = fi->rdc.version;
+ 	size = fi->rdc.size;
+ 	offset = offset_in_page(size);
+-	index = size >> PAGE_SHIFT;
+ 	/* Dirent doesn't fit in current page?  Jump to next page. */
+ 	if (offset + reclen > PAGE_SIZE) {
+-		index++;
++		cache_pos = PAGE_ALIGN(size);
+ 		offset = 0;
++	} else {
++		cache_pos = size;
  	}
++	index = cache_pos >> PAGE_SHIFT;
  	spin_unlock(&fi->rdc.lock);
  
--	if (offset) {
--		page = find_lock_page(file->f_mapping, index);
--	} else {
--		page = find_or_create_page(file->f_mapping, index,
--					   mapping_gfp_mask(file->f_mapping));
--	}
--	if (!page)
-+	if (offset)
-+		folio = filemap_lock_folio(file->f_mapping, index);
-+	else
-+		folio = filemap_grab_folio(file->f_mapping, index);
-+	if (IS_ERR(folio))
- 		return;
- 
- 	spin_lock(&fi->rdc.lock);
-@@ -81,19 +79,21 @@ static void fuse_add_dirent_to_cache(struct file *file,
+ 	if (offset)
+@@ -79,7 +81,7 @@ static void fuse_add_dirent_to_cache(struct file *file,
  	    WARN_ON(fi->rdc.pos != pos))
  		goto unlock;
  
--	addr = kmap_local_page(page);
-+	folio_offset = offset_in_folio(folio, (index << PAGE_SHIFT) + offset);
+-	folio_offset = offset_in_folio(folio, (index << PAGE_SHIFT) + offset);
++	folio_offset = offset_in_folio(folio, cache_pos);
  	if (!offset) {
--		clear_page(addr);
--		SetPageUptodate(page);
-+		folio_fill_tail(folio, folio_offset, (const char *)dirent,
-+				reclen);
-+		folio_mark_uptodate(folio);
-+	} else {
-+		memcpy_to_folio(folio, folio_offset, (const char *)dirent,
-+				reclen);
+ 		folio_fill_tail(folio, folio_offset, (const char *)dirent,
+ 				reclen);
+@@ -88,7 +90,7 @@ static void fuse_add_dirent_to_cache(struct file *file,
+ 		memcpy_to_folio(folio, folio_offset, (const char *)dirent,
+ 				reclen);
  	}
--	memcpy(addr + offset, dirent, reclen);
--	kunmap_local(addr);
- 	fi->rdc.size = (index << PAGE_SHIFT) + offset + reclen;
+-	fi->rdc.size = (index << PAGE_SHIFT) + offset + reclen;
++	fi->rdc.size = cache_pos + reclen;
  	fi->rdc.pos = dirent->off;
  unlock:
  	spin_unlock(&fi->rdc.lock);
--	unlock_page(page);
--	put_page(page);
-+	folio_unlock(folio);
-+	folio_put(folio);
- }
- 
- static void fuse_readdir_cache_end(struct file *file, loff_t pos)
 -- 
 2.53.0
 
