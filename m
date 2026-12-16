@@ -1,76 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457612;
-	b=sUkpvOC8yTAeM23KTs4Orq3A6Qt+QdUvPjPJWmoBUfdMgXC3wSPo5u3PsfhhfRytq4eq
-	 PHgLL8WxBWukti/qO92TekLGLZ1pyRf6e/UWxY5pbGuznjuuK08kCoU18kbKlfxPXumJ1
-	 0yA5EUg+oePVcHuNqEgOhoxxZnTNvthBzg7jMvCppMNj63T6IZWVZUPNBeiFa6sVupPMN
-	 ntOI/TP/ZRv046OTHjyUqJraHaYp1URyUAbVnEbhtBX9emRRC2munAYQIdXjy2IPHs7ik
-	 HXgHthCasown2RbtoOobMDDc2Qvm+1SCXN7JLVTgK6HgHDO6bgly8pEoKq8Zt8tcy4g==
+	t=1797457651;
+	b=vJqNeiwpCbAfpc34gt4nYUgpe7hEqSdpCOX3HdVnM6weDOXK96n3E6QcKI09WB1POoKu
+	 NyLYATr7GcKll0buF9Nil+kfgiBvpHE79bjDv0brXtNteJqMevs/zhpwNmHyhrS6fnUcb
+	 0QplcSJwO/r0yVUm8CC3mfbkVdaivVTn1h8lKG62jJ48/XLn5SuNIle8BdRwx+io74Jmt
+	 88KSZTKwJvsVVuKK12dbntPCtjTqRoTFTVFolJdKxodD8mJLwn2fNmuSR2phhlTSHw7aJ
+	 9qflh2oo7/ml8vFan4WcYXyHDY4FV04y2X7bvD5Yg9yTvwRHMK+w/WrYVF1CFhQKb8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457612;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=K9+XvaLanTld9JEo9w5JRxFvLX2MeVZwRzRg4JAJ+kE=;
-	b=LfInNv7By+/62TT7a9vuHIvAhUHrc0ewY0ti4TYQuNkN+D0gxPquWp3D/UdOUplE0+VA
-	 Abi/+yUXEq1l0ZwATCW9jtPV8WxtAFPCIYfXyLrpvvrXUH9EpJsnSGKb6Huh4jWuNKTNU
-	 s4VEkFgjQwW4+dXT5yDOAFf+VRDA/pOCRkuyWt1/pTYWd/P6ukYM6ZldR5/jyB56QWYD3
-	 6MbAYnuSMyQJO+r40ByVM5EbW6yYjCoxJdLdmJvfofhWvH19E7RTU4Vgeyzeld61mUlGv
-	 S+mCk6YEUhAA97OHsDQWm+LvAMh6T3TRWxBp9QePdvc+XP2Qkx/gyI4abTuMqRoTqAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457651;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=bCkjYOcHkaFTUFHJh1YAdWcKJeIoqksDc+veqV17qqo=;
+	b=X/TtFxdNPxWcW+CEwVpaKPjFmwLboLICzLcYmieShN1+q7MsC3JaIUXfgJ1lYtHfG3A2
+	 Q4KT+mpfvFKujx/kQIpvYHYmOChYql3xPsogeQV890hB6TMIg5A+1sHx8BXJGOHx1mNjk
+	 rT5xIJFw4H6TYGORzwp6Sby55338jJTMk1zwfLCygD0LWP438GvaIEOQjSsu/qEnGsS6W
+	 Q2AoePPqrlrW3nWNJJlsfuUTmJi72IHgViG8oeVRNTx12XloCn1omCfYxxVqWsVsa6rG4
+	 LN2nPLBdJWPm45ILtg/7p2HZkCpMuwhfnBV13ka/k3mbaAvZ6z9utaj2bbdhWgzM3Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KluUrc5M;
-	arc=none smtp.remote-ip=209.85.214.198
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCJnIzAx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC931606A321
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:46:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC931606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEBE6606A329
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:47:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KluUrc5M
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f4dfa4b9d6so570455ad.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:46:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797457611; x=1798062411; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=K9+XvaLanTld9JEo9w5JRxFvLX2MeVZwRzRg4JAJ+kE=;
-        b=KluUrc5Mo2ciBHP7zIydMTlj2vpuCo7wOwOnuQcPnyjXYaEa7spvrq5vY5PHU2KxGt
-         l29dfgz01P6HHqiaOEoBlydvGNpn49ph1vbgZlANnijguzAC4CeiZ3LpLiOfxV9T5ksc
-         OcKMssAxxCcRndSYgWCQtz/mhazBuHksq6x2Ww0c+3sAsDvsxbExocR1QtvakqaMDwm1
-         RCkpK6SmhhQ0pDFSoCth+VOSH0JYsptxeF/pUcLATu/l02tL/W3l/6J8Zwlnrl2SZ+/0
-         ISjGSueBXidAlREA8+mZTeYfEzTVACVFQZ85eBHbynReL1h7A182e+55z+XDBPDoBtyp
-         rHng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797457611; x=1798062411;
-        h=content-transfer-encoding:content-type:cc:to:from:subject
-         :message-id:references:mime-version:in-reply-to:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K9+XvaLanTld9JEo9w5JRxFvLX2MeVZwRzRg4JAJ+kE=;
-        b=JHCZ2wHfjhiEQPzp2sF3W2LcMMnxcpTgk2sEJSSbY0btWYflVP7pT1wh0vFy/vHQgN
-         FCy01YH2kphKAMiHe8aTTQoaAtfjyHg2+i4YeFNQf1Mb42YQWVUJFOG2ZeQOi6/6Tm6f
-         1ZguQsBP7ThcEuAiazLX0OXW715GeCtk3zrtPbVHOpiT5gftdojPOn9jc7fBdR2d5B5i
-         xV0THfKr5OlqrCtkfORA0CdMw7YLDTbmxW0tqZPUIh3IWwI5/feXM/QrsrQ2gsBxLoBB
-         LGathguY2JnE/IHb/mLctG6UzyWKJO/0LKrXhQ+YOJo76w/96OCemYAbOcYNCwTNjlUc
-         Dd5A==
-X-Forwarded-Encrypted: i=1; AL+hErFmgnj9ZdzFg4ZNSRJ5anDQwOh0r6p5dsiFHQcl2VKQPbV0A1x486G2hc1nqh1bjkKxkNPcSvE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFwbeKPsq6obPgpb8ZXaOWBskiw55aUtwpGwoKYmaYkH7O0pa+
-	g9+GwK0PWoXTb3CTOseOU5NGXAhrnmc2feosy7kBd8xQ33GIhkS2qgt9ZSI8IFMDTW6Oio6O+jK
-	O3SFPyw==
-X-Received: from pga14.prod.google.com ([2002:a05:6a02:4f8e:b0:ce1:5921:fc59])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6372:45a4:b0:41e:2dc:26b8
- with SMTP id adf61e73a8af0-428303f7218mr4362756637.40.1797457610839; Wed, 16
- Dec 2026 13:46:50 -0800 (PST)
-Date: Wed, 16 Dec 2026 13:46:49 -0800
-In-Reply-To: <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MCJnIzAx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDCCA1F01562;
+	Wed, 16 Dec 2026 21:47:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797457651;
+	bh=bCkjYOcHkaFTUFHJh1YAdWcKJeIoqksDc+veqV17qqo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MCJnIzAxOmyqQ5Wh10uAFBLNLPP+S66Nh7ZB193c/3USVPz+KlsiPlauy6zT+AEIS
+	 VI4MKkvmJTHSQg6PuB2+uzOB8I4qMpCbQMOnlbic2K3svMew27JpPylJXK8xu6jKVj
+	 IuZ3P5O+qC/nY58ewFrF+UtnmNwcbwVDTYSlaVhrMZ+uS/5k2yPn3lnEj+O82aCjuO
+	 EvgUEtevNP2jRCPRdnUr+hke1VJZDOyH8vhuW3ulAQCR+3IzCCcHhdsR9cJ9rQg/7q
+	 IHFRt8oSzJ7mgQyW0YV4uIVnbQUg/UaQNNF2hqxePrQDD5bYuf+zzaYXh4lGSXG67t
+	 VC/fk4JGStsFA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
+	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] EDAC/versalnet: Fix device_register() error handling in init_one_mc()
+Date: Wed, 16 Dec 2026 16:47:29 -0500
+Message-ID: <20261216214654.2070619-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121502-dodgy-ducky-ab0f@gregkh>
+References: <2026121502-dodgy-ducky-ab0f@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,77 +60,116 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
- <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal> <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
-Message-ID: <ayMGyaESW6l0qNkc@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
- leaving nested
-From: Sean Christopherson <seanjc@google.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
-	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026, Yosry Ahmed wrote:
-> On Wed, Dec 16, 2026 at 1:23=E2=80=AFPM Sean Christopherson <seanjc@googl=
-e.com> wrote:
-> >
-> > On Wed, Dec 09, 2026, Yosry Ahmed wrote:
-> > > KVM flushes the TLB on nested VM-Enter and nested VM-Exit, but not wh=
-en
-> > > forcefully leaving nested. In this case, L2 TLB entries can leak into
-> > > L1. Flush the TLB after forcefully exiting L2, similar to nested
-> > > VM-Exits.
-> > >
-> > > Note that vmx_leave_nested() handles this correctly, as it reuses
-> > > nested_vmx_vmexit(), which handles the necessary TLB flushes on an L2=
- ->
-> > > L1 transition.
-> >
-> > I would very strongly prefer to have svm_leave_nested() synthesize a ne=
-sted #VMEXIT,
-> > and yes, send that to stable@.  As Sashiko pointed out[*] (and I'm pret=
-ty sure I've
-> > pointed out the same TSC issues), there are more flaws lurking, probabl=
-y far more
-> > than we realize.
-> >
-> > AFAICT, this doesn't have a hard dependency until the nSVM portion of t=
-he series,
-> > so I'm thinking I'll grab these shortly after the 7.5 merge window:
-> >
-> >   KVM: nSVM: Drop svm->nested.initialized
-> >   KVM: SVM: Only flush the fallback ASID when used by a different vCPU
-> >   KVM: SVM: Use a static ASID per vCPU
-> >   KVM: SEV: Explicitly initialize the per vCPU ASID on SEV VM migration
-> >   KVM: SEV: Expose sev_get_asid() outside of sev.c
-> >   KVM: SEV: Do ASID initialization at VMCB initialization
-> >   KVM: SVM: Fallback to flush everything if FLUSHBYASID is not availabl=
-e
-> >   KVM: SVM: Add helpers to set/clear ASID flush in VMCB
-> >   KVM: x86/mmu: Support specifying reserved TLB tags
-> >   KVM: VMX: Generalize VPID allocation to be vendor-neutral
-> >   KVM: SVM: Document number of ASIDs CPUID setting
-> >
-> > and then let you iterate on the nSVM side of things.  Or I may post a n=
-ew version
-> > of just the above patches in order to pre-resolve conflicts with "Alway=
-s target L1
-> > when handling steal-time PV TLB flushes" (which is what got me looking =
-at this).
->=20
-> IIUC, you want svm_leave_nested() to be reworked to synthesize a
-> nested #VMEXIT as the stable backported fix *and* a prerequisite to
-> the rest of the series (the nSVM) portion, and you'll grap patches
-> 2-12 in the meantime. Did I get that right?
+From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 
-Ya.  Unless you don't think it needs to be a prereq for the nSVM part of th=
-is
-series?  Honest question.  I haven't spent any meaningful time trying to un=
-derstand
-the implications, I just assumed that it's a hard prereq since it's patch 1=
-.
+[ Upstream commit d34d54bb9bbe57c648f68819dd520995618eb196 ]
+
+When device_register() fails, it must be followed by put_device() rather than
+kfree(), because device_register() calls device_initialize() which sets up the
+device refcount. The matching release function versal_edac_release() handles
+the actual kfree().
+
+To simplify error handling and avoid complex unwinding, split device_register()
+into device_initialize() and device_add().  Initialize the device early so
+put_device() can be used in all error paths.
+
+Fixes: d5fe2fec6c40 ("EDAC: Add a driver for the AMD Versal NET DDR controller")
+Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Co-developed-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+Signed-off-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261118142213.100581-2-shubhrajyoti.datta@amd.com
+[ sashal: Applied the changes to the existing loop in init_versalnet() because init_one_mc() is absent. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/edac/versalnet_edac.c | 47 ++++++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/edac/versalnet_edac.c b/drivers/edac/versalnet_edac.c
+index 9c886bf06a098..6013a2d276a65 100644
+--- a/drivers/edac/versalnet_edac.c
++++ b/drivers/edac/versalnet_edac.c
+@@ -767,7 +767,6 @@ static int init_versalnet(struct mc_priv *priv, struct platform_device *pdev)
+ 	u32 num_chans, rank, dwidth, config;
+ 	struct edac_mc_layer layers[2];
+ 	struct mem_ctl_info *mci;
+-	char name[32];
+ 	struct device *dev;
+ 	enum dev_type dt;
+ 	int rc, i;
+@@ -804,37 +803,51 @@ static int init_versalnet(struct mc_priv *priv, struct platform_device *pdev)
+ 		layers[1].is_virt_csrow = false;
+ 
+ 		rc = -ENOMEM;
+-		mci = edac_mc_alloc(i, ARRAY_SIZE(layers), layers,
+-				    sizeof(struct mc_priv));
+-		if (!mci) {
+-			edac_printk(KERN_ERR, EDAC_MC, "Failed memory allocation for MC%d\n", i);
++		dev = kzalloc(sizeof(*dev), GFP_KERNEL);
++		if (!dev)
+ 			goto err_alloc;
+-		}
+-
+-		priv->mci[i] = mci;
+-		priv->dwidth = dt;
+ 
+-		dev = kzalloc(sizeof(*dev), GFP_KERNEL);
+ 		dev->release = versal_edac_release;
+-		sprintf(name, "versal-net-ddrmc5-edac-%d", i);
+-		dev->init_name = name;
+-		rc = device_register(dev);
++		device_initialize(dev);
++
++		rc = dev_set_name(dev, "versal-net-ddrmc5-edac-%d", i);
+ 		if (rc)
+-			goto err_alloc;
++			goto err_put_dev;
+ 
+-		mci->pdev = dev;
++		rc = device_add(dev);
++		if (rc)
++			goto err_put_dev;
+ 
+-		platform_set_drvdata(pdev, priv);
++		mci = edac_mc_alloc(i, ARRAY_SIZE(layers), layers,
++				    sizeof(struct mc_priv));
++		if (!mci) {
++			edac_printk(KERN_ERR, EDAC_MC, "Failed memory allocation for MC%d\n", i);
++			rc = -ENOMEM;
++			goto err_dev_del;
++		}
+ 
++		mci->pdev = dev;
+ 		mc_init(mci, dev);
++
+ 		rc = edac_mc_add_mc(mci);
+ 		if (rc) {
+ 			edac_printk(KERN_ERR, EDAC_MC, "Failed to register MC%d with EDAC core\n", i);
+-			goto err_alloc;
++			goto err_mc_free;
+ 		}
++
++		priv->mci[i] = mci;
++		priv->dwidth = dt;
++
++		platform_set_drvdata(pdev, priv);
+ 	}
+ 	return 0;
+ 
++err_mc_free:
++	edac_mc_free(mci);
++err_dev_del:
++	device_del(dev);
++err_put_dev:
++	put_device(dev);
+ err_alloc:
+ 	while (i--) {
+ 		mci = priv->mci[i];
+-- 
+2.53.0
+
