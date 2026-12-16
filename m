@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381593;
-	b=HMWT9fxEkLv8viKF4LUUPQeSC1KjkKY2nuox0BSvxbKkxew3n6+N54Zs3Bqdyt3Y+hC9
-	 BNiNs15BF1XrhU/29xQxwOj4YY0qLztV7Yejvo58I9X1Wd6k85DR193HBWMaWPutf5m8h
-	 3IoPY7hRgktbdzmGJ55sisTw58ga/dTEHYY6kAboxc0maT6CIxAn29I+Sh0yItZyUbgQd
-	 we33XCFLCWW92pBki34ca2rJGcz+804dUecdWKSSzzEJO7heGJI+sIW+sNb6v8AFQSZgm
-	 J+koCM2K9m1vxpuqEHfNiPIcII6ZjQYeM/BRKoR2OfwgcTwmAo1wqmMZU6LZZy/kgqg==
+	t=1797381595;
+	b=bC+QykpKgnUm1R9FRXmy20bhYDSHeJm0SzBpD9S5JcUTWYsyjgda0UnYDTQlWXhWfY5K
+	 14HU4YpV/sp+s6+hu20slpFItl/PvgnPuuQrq7PXoCw+LofqUGV/om1RRzSF5G8U4zkzn
+	 iUZTRG5WOPXbWVdl12Ldvq4XLCzueDe8CHk1urssrydsMm1rYZUVX+fWx/kPM3dRVeFD1
+	 0Q5dzzJhCvCsRKuIQCKLs5Nxc7c/BJTmIbM5eKVkOHXBEaPuQ/y6iMyjahnYT1A97+VCk
+	 O6In7CAg9xJWFrWmDexgTvsx0wSUfhiwLgfRukmi0HVbPw3NF5BkDRB6mWENugDRxXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381595;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=2hcLlFLZoJGHWfgwiIt6dWiug2etJpvlBa5Gt+LuO5A=;
-	b=QJhRuSCO0FnJ5DBvhCpuj4IU41xO+nkaoNkMmq2mTKpphePGR6/O9Oa6ZKr7y8JukRfF
-	 +A5W4g/geZ7NWrdJEgmtpNNExNDuAgJGYJ5n1hIGoIpBR4kJvqSofuIbEVIwYjRyCJTUK
-	 rTEb/Fp+dtTXsVhpf4Byt1OMcdNdMGULLdz2med5pGok+N4XS4ZFNktlSGmzA7m1O2BxX
-	 NfhKqiH+GzY1R8LTu9Dgld+g+Bjs+gHrG1r5rGgHY9EdtqL4bpsZkuYejiF0Uscjfe3iP
-	 A67w1SOkNR28XuxGybkWsRil6naQXJaKkS+DkjGJVdeY3L3A4P0ygm8VL0GUg5YlhEg==
+	bh=oauhh7lm9AcnfNjOOdpv0KMWu/QAboXcZRkHFyhaMIQ=;
+	b=ziBGNgfkVk4CfSp8RseHrvp5lUMuH3CeyCwcGzxO4Oyk6hZDbBsJeu9wHUY8+ItUlNKM
+	 7F4XKnl9mJuJ6KD/TyE0/YkIgXUXWai2btGlCGGpexbqyaTbkT/UbgFAFsCkz7vIf8mpJ
+	 C6VR2CDXYNgaA/A9TAMGjfjdCIpnmDa5tCoo+5uiBo0GKrVeIFSl4nUMxfaUgvjTo0OQB
+	 +YQ4Oo9wcKlpj1SvbUjh+i+ScmuQjgc1FLoLiMUQB3vpSzmc/cKVhGXJSD/8tn0DT+5vL
+	 Lh4Z0ALaHur9OLaOkHPTqhAOSst0WTJ0MZ1JGq2C/kafvpzV7xzpKPIMMXR1zeR8BWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="lZ4tjg/c";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bRCXCHbX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B13AA606A31D;
-	Wed, 16 Dec 2026 00:39:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1084606A31D;
+	Wed, 16 Dec 2026 00:39:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lZ4tjg/c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C40B1F01565;
-	Wed, 16 Dec 2026 00:39:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bRCXCHbX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A866E1F00936;
+	Wed, 16 Dec 2026 00:39:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381593;
-	bh=2hcLlFLZoJGHWfgwiIt6dWiug2etJpvlBa5Gt+LuO5A=;
+	d=linux-foundation.org; s=korg; t=1797381594;
+	bh=oauhh7lm9AcnfNjOOdpv0KMWu/QAboXcZRkHFyhaMIQ=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=lZ4tjg/cFkXunXQeZS/jScJf3XWR/zcYPLxXWkZgDXch2b7gvWgkF/gNghWctVkpx
-	 +r2owJ2Vjcr4aCqV7E7c97/7TZhFotVnZUPA6FyITMQEF0JILqfgtt25HpIRPl7VMi
-	 Ilr1UMbQnQXIbFugdL1HLrAyfPDYctJvqSCfvmrk=
-Date: Tue, 15 Dec 2026 16:39:53 -0800
+	b=bRCXCHbXexEYCeesy39VyrjA3fQH1cuxrftEqiu1SgT9mDxY+RhN3BSyvJI/+q3ql
+	 MTJmvglqcpRLGOj/Enbv7xIGNFwDyONIgWrmM3lOnaraFo+Agod9l+Jx2JFP3RWlgE
+	 QVajL8o4np93HL7ky2eXMcZ+oeDhHfLPQeu5kxZ0=
+Date: Tue, 15 Dec 2026 16:39:54 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
 	usamaarif642@gmail.com,stable@vger.kernel.org,rostedt@goodmis.org,
 	pyyjason@gmail.com,pasha.tatashin@soleen.com,liam@infradead.org,
@@ -44,10 +44,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
 	brendan.jackman@linux.dev,bigeasy@linutronix.de,surenb@google.com,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261211030041.2301648-3-surenb@google.com>
-References: <20261211030041.2301648-3-surenb@google.com>
-Subject: [merged mm-stable] alloc_tag-do-not-leak-module-tag-areas-when-removing-them-fails.patch removed from -mm tree
-Message-Id: <20261216003953.7C40B1F01565@smtp.kernel.org>
+In-Reply-To: <20261211030041.2301648-4-surenb@google.com>
+References: <20261211030041.2301648-4-surenb@google.com>
+Subject: [merged mm-stable] mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling.patch removed from -mm tree
+Message-Id: <20261216003954.A866E1F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,42 +59,70 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: alloc_tag: do not leak module tag areas when removing them fails
+     Subject: mm/show_mem: avoid unsafe locking when reporting allocation profiling
 has been removed from the -mm tree.  Its filename was
-     alloc_tag-do-not-leak-module-tag-areas-when-removing-them-fails.patch
+     mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: Suren Baghdasaryan <surenb@google.com>
-Subject: alloc_tag: do not leak module tag areas when removing them fails
-Date: Thu, 10 Dec 2026 19:00:40 -0800
+Subject: mm/show_mem: avoid unsafe locking when reporting allocation profiling
+Date: Thu, 10 Dec 2026 19:00:41 -0800
 
-release_module_tags() removes the area of a module, and the padding in
-front of it, from mod_area_mt with mas_store(&mas, NULL).  Storing NULL
-can merge the range with its neighbours and rebalance the tree, which
-needs new maple tree node allocations (with GFP_NOWAIT) and therefore can
-fail.  If the allocation fails, the area stays in the tree and still
-points to the module that is going away.  The maple state is left in the
-error state, so mas_prev_range() returns NULL and the padding is not
-removed either.  If the allocation fails when the padding is removed, the
-padding is leaked.
+With CONFIG_MEM_ALLOC_PROFILING=y, __show_mem() reports the top memory
+allocation tags.  __show_mem() can be reached from any context, including
+hardirq, NMI and panic, and the locking used for the report is not safe in
+all of them:
 
-Use mas_erase() to remove the entries.  It retries the allocation with the
-tree lock dropped and cannot fail.  Dropping the lock is fine because all
-the changes to mod_area_mt are serialized by codetag_lock.  Marking the
-area with unloaded_mod replaces the entry in place using mas_store() which
-does not allocate and therefore can't fail.
+1. __show_mem() takes mem_alloc_profiling_spinlock with spin_trylock().
+   On PREEMPT_RT spinlock_t is based on rtmutex and must not be acquired,
+   even with a trylock, from hardirq or NMI context.
 
-Link: https://patch.msgid.link/20261211030041.2301648-3-surenb@google.com
-Fixes: 0db6f8d7820a ("alloc_tag: load module tags into separate contiguous memory")
+2. alloc_tag_top_users() takes alloc_tag_cttype->mod_lock with
+   down_read_trylock() and drops it with up_read(). The trylock never
+   blocks, but if a writer (module load/unload) queues up in the
+   meantime, up_read() has to take the rwsem's wait_lock and wake the
+   writer, which takes scheduler locks. From NMI this can deadlock if
+   the NMI interrupted a holder of one of those locks, and during panic
+   such a holder might have been stopped on another CPU. On PREEMPT_RT,
+   __rwbase_read_unlock() additionally uses raw_spin_lock_irq() and
+   raw_spin_unlock_irq(), enabling interrupts for a caller which had
+   them disabled.
+
+3. alloc_tag_top_users() drops alloc_tag_cttype->mod_lock before
+   returning raw struct codetag pointers to __show_mem(). Once the lock
+   is dropped, a concurrent module unload can free and NULL tag->counters
+   (and reuse the vm_module_tags slot) before __show_mem() calls
+   alloc_tag_read().
+
+Replace alloc_tag_top_users() and the printing loop in __show_mem() with
+alloc_tag_show_top_users(), keeping alloc_tag_cttype->mod_lock held across
+both tag collection and printing.  This prevents concurrent module unloads
+until reporting completes.
+
+Replace mem_alloc_profiling_spinlock with an atomic flag, which is safe in
+every context.
+
+Skip the report instead of trylocking the alloc_tag_cttype->mod_lock when
+dropping the lock would not be safe: in NMI, during panic, and on
+PREEMPT_RT in hardirq context or with interrupts disabled.
+
+As a result the "Memory allocations" section is no longer printed by
+__show_mem() calls made from those contexts.  Reports printed on OOM are
+not affected, including with panic_on_oom, since dump_header() runs before
+panic().
+
+Link: https://patch.msgid.link/20261211030041.2301648-4-surenb@google.com
+Fixes: 8147bc15b409 ("mm/show_mem: add trylock while printing alloc info")
+Fixes: 1438d349d16b ("lib: add memory allocations report in show_mem()")
 Signed-off-by: Suren Baghdasaryan <surenb@google.com>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-55c2bd22-02fc-49f6-9ee7-e43117224340
-Reviewed-by: Liam R. Howlett (Google) <liam@infradead.org>
+Closes: https://sashiko.dev/#/bug/linux-852c758c-0935-4ef7-b76a-6a9c8cd55b2a
 Reviewed-by: Hao Ge <hao.ge@linux.dev>
 Cc: David Hildenbrand <david@kernel.org>
+Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Brendan Jackman <brendan.jackman@linux.dev>
@@ -107,33 +135,226 @@ Cc: Yueyang Pan <pyyjason@gmail.com>
 Cc: Usama Arif <usamaarif642@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- mm/alloc_tag.c |   14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ include/linux/alloc_tag.h |    8 --
+ mm/alloc_tag.c            |   98 +++++++++++++++++++++++++++++++-----
+ mm/show_mem.c             |   35 ------------
+ 3 files changed, 91 insertions(+), 50 deletions(-)
 
---- a/mm/alloc_tag.c~alloc_tag-do-not-leak-module-tag-areas-when-removing-them-fails
+--- a/include/linux/alloc_tag.h~mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling
++++ a/include/linux/alloc_tag.h
+@@ -77,12 +77,7 @@ static inline void set_codetag_empty(uni
+ 
+ #ifdef CONFIG_MEM_ALLOC_PROFILING
+ 
+-struct codetag_bytes {
+-	struct codetag *ct;
+-	s64 bytes;
+-};
+-
+-size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep);
++void alloc_tag_show_top_users(void);
+ 
+ static inline struct alloc_tag *ct_to_alloc_tag(struct codetag *ct)
+ {
+@@ -289,6 +284,7 @@ static inline void alloc_tag_sub(union c
+ #else /* CONFIG_MEM_ALLOC_PROFILING */
+ 
+ #define DEFINE_ALLOC_TAG(_alloc_tag)
++static inline void alloc_tag_show_top_users(void) {}
+ static inline bool mem_alloc_profiling_enabled(void) { return false; }
+ static inline bool mem_alloc_profiling_permanently_disabled(void) { return true; }
+ static inline void alloc_tag_add(union codetag_ref *ref, struct alloc_tag *tag,
+--- a/mm/alloc_tag.c~mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling
 +++ a/mm/alloc_tag.c
-@@ -1087,10 +1087,20 @@ static void release_module_tags(struct m
- 		used = false;
- 	}
- release_area:
--	mas_store(&mas, used ? &unloaded_mod : NULL);
+@@ -6,6 +6,8 @@
+ #include <linux/kallsyms.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
++#include <linux/panic.h>
++#include <linux/preempt.h>
+ #include <linux/compat.h>
+ #include <linux/page_ext.h>
+ #include <linux/pgalloc_tag.h>
+@@ -14,6 +16,7 @@
+ #include <linux/seq_buf.h>
+ #include <linux/seq_file.h>
+ #include <linux/string_choices.h>
++#include <linux/string_helpers.h>
+ #include <linux/vmalloc.h>
+ #include <linux/kmemleak.h>
+ #include <uapi/linux/alloc_tag.h>
+@@ -610,27 +613,51 @@ void alloc_tag_trace_mem_free(const void
+ }
+ EXPORT_SYMBOL(alloc_tag_trace_mem_free);
+ 
+-size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep)
++/*
++ * Trylocking the module list never blocks, but unlocking it can: if a writer
++ * queued up after a successful trylock, up_read() has to take the rwsem's
++ * wait_lock to wake the writer.
++ */
++static bool alloc_tag_can_trylock_module_list(void)
++{
 +	/*
-+	 * Replacing the entry in place does not need new maple tree nodes and
-+	 * cannot fail. Removing it might, and mas_store() allocates them with
-+	 * GFP_NOWAIT. A failure would leave the area reserved forever, with a
-+	 * stale module pointer in it. Use mas_erase(), which does not fail.
++	 * Not safe from NMI (might have interrupted the lock holder).
++	 * Not safe during panic (the lock holder might have been stopped
++	 * on another CPU).
 +	 */
-+	if (used)
-+		mas_store(&mas, &unloaded_mod);
-+	else
-+		mas_erase(&mas);
++	if (in_nmi() || panic_in_progress())
++		return false;
 +
- 	val = mas_prev_range(&mas, 0);
- 	if (val == &prepend_mod)
--		mas_store(&mas, NULL);
-+		mas_erase(&mas);
- out:
- 	mas_unlock(&mas);
++	/*
++	 * On PREEMPT_RT the unlock slow path uses raw_spin_lock_irq() and
++	 * raw_spin_unlock_irq() which would enable interrupts unconditionally.
++	 */
++	if (IS_ENABLED(CONFIG_PREEMPT_RT) && (in_hardirq() || irqs_disabled()))
++		return false;
++
++	return true;
++}
++
++struct codetag_bytes {
++	struct codetag *ct;
++	s64 bytes;
++	u64 calls;
++};
++
++static size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count)
+ {
+ 	struct codetag_iterator iter;
+ 	struct codetag *ct;
+ 	struct codetag_bytes n;
+ 	unsigned int i, nr = 0;
+ 
+-	if (IS_ERR_OR_NULL(alloc_tag_cttype))
+-		return 0;
+-
+-	if (can_sleep)
+-		codetag_lock_module_list(alloc_tag_cttype);
+-	else if (!codetag_trylock_module_list(alloc_tag_cttype))
+-		return 0;
+-
+ 	iter = codetag_get_ct_iter(alloc_tag_cttype);
+ 	while ((ct = codetag_next_ct(&iter))) {
+ 		struct alloc_tag_counters counter = alloc_tag_read(ct_to_alloc_tag(ct));
+ 
+ 		n.ct	= ct;
+ 		n.bytes = counter.bytes;
++		n.calls = counter.calls;
+ 
+ 		for (i = 0; i < nr; i++)
+ 			if (n.bytes > tags[i].bytes)
+@@ -646,11 +673,60 @@ size_t alloc_tag_top_users(struct codeta
+ 		}
+ 	}
+ 
+-	codetag_unlock_module_list(alloc_tag_cttype);
+-
+ 	return nr;
+ }
+ 
++void alloc_tag_show_top_users(void)
++{
++	/*
++	 * Prevents concurrent reports from interleaving. Use an atomic instead
++	 * of a lock to keep it valid in any context, including hardirq, NMI,
++	 * and on PREEMPT_RT.
++	 */
++	static atomic_t mem_alloc_profiling_busy;
++	struct codetag_bytes tags[10];
++	size_t i, nr;
++
++	if (IS_ERR_OR_NULL(alloc_tag_cttype))
++		return;
++
++	if (!alloc_tag_can_trylock_module_list())
++		return;
++
++	if (atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1))
++		return;
++
++	if (!codetag_trylock_module_list(alloc_tag_cttype))
++		goto out;
++
++	nr = alloc_tag_top_users(tags, ARRAY_SIZE(tags));
++	if (nr) {
++		pr_notice("Memory allocations (profiling is currently turned %s):\n",
++			  mem_alloc_profiling_enabled() ? "on" : "off");
++		for (i = 0; i < nr; i++) {
++			struct codetag *ct = tags[i].ct;
++			char bytes[10];
++
++			string_get_size(tags[i].bytes, 1, STRING_UNITS_2,
++					bytes, sizeof(bytes));
++
++			/* Same as alloc_tag_to_text() but w/o intermediate buffer */
++			if (ct->modname)
++				pr_notice("%12s %8llu %s:%u [%s] func:%s\n",
++					  bytes, tags[i].calls, ct->filename,
++					  ct->lineno, ct->modname, ct->function);
++			else
++				pr_notice("%12s %8llu %s:%u func:%s\n",
++					  bytes, tags[i].calls, ct->filename,
++					  ct->lineno, ct->function);
++		}
++	}
++
++	codetag_unlock_module_list(alloc_tag_cttype);
++out:
++	atomic_set_release(&mem_alloc_profiling_busy, 0);
++}
++
+ void pgalloc_tag_split(struct folio *folio, int old_order, int new_order)
+ {
+ 	int i;
+--- a/mm/show_mem.c~mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling
++++ a/mm/show_mem.c
+@@ -5,6 +5,7 @@
+  * Copyright (C) 2008 Johannes Weiner <hannes@saeurebad.de>
+  */
+ 
++#include <linux/alloc_tag.h>
+ #include <linux/blkdev.h>
+ #include <linux/cma.h>
+ #include <linux/cpuset.h>
+@@ -432,37 +433,5 @@ void __show_mem(unsigned int filter, con
+ #ifdef CONFIG_MEMORY_FAILURE
+ 	printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned_pages));
+ #endif
+-#ifdef CONFIG_MEM_ALLOC_PROFILING
+-	static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
+-
+-	if (spin_trylock(&mem_alloc_profiling_spinlock)) {
+-		struct codetag_bytes tags[10];
+-		size_t i, nr;
+-
+-		nr = alloc_tag_top_users(tags, ARRAY_SIZE(tags), false);
+-		if (nr) {
+-			pr_notice("Memory allocations (profiling is currently turned %s):\n",
+-				mem_alloc_profiling_enabled() ? "on" : "off");
+-			for (i = 0; i < nr; i++) {
+-				struct codetag *ct = tags[i].ct;
+-				struct alloc_tag *tag = ct_to_alloc_tag(ct);
+-				struct alloc_tag_counters counter = alloc_tag_read(tag);
+-				char bytes[10];
+-
+-				string_get_size(counter.bytes, 1, STRING_UNITS_2, bytes, sizeof(bytes));
+-
+-				/* Same as alloc_tag_to_text() but w/o intermediate buffer */
+-				if (ct->modname)
+-					pr_notice("%12s %8llu %s:%u [%s] func:%s\n",
+-						  bytes, counter.calls, ct->filename,
+-						  ct->lineno, ct->modname, ct->function);
+-				else
+-					pr_notice("%12s %8llu %s:%u func:%s\n",
+-						  bytes, counter.calls, ct->filename,
+-						  ct->lineno, ct->function);
+-			}
+-		}
+-		spin_unlock(&mem_alloc_profiling_spinlock);
+-	}
+-#endif
++	alloc_tag_show_top_users();
  }
 _
 
