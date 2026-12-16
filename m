@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434885;
-	b=RU8g4sZLvums5jyiI8efdyb2gdAg0C8/5XzxFyWXE7U1om9nigfqpJzTwdkaNOsGCUai
-	 KhtzKUG5idyAq1WdFp8UJNRs28kOooMy608ChZJv2XGtQSUodBnTitbcm48RSaqNQad8p
-	 VXrXDKiWoKoSvgfg6i/CXqMSrwipi3WXAn6eN5k8t6AnCUPWB2sIp/cnE/FQtghTvbTEf
-	 ebHXc1N37leHDycOaeVmRyRkeGfiEubZEyL2koXqwyO6F8hrHM9v9iw49K1579TWnVx0C
-	 XIyYp3+dbo+hPw4MkY6cCBpsC5hhpq1m2XmlVloUHT9Ct8FLVfjT32jJJkqjNOFLneg==
+	t=1797434890;
+	b=ifg6gwvbzD0ra79EFNyJuoh2LFHts8uYyuqDEQuB/P6PWXdhRqJmJmcoZmwIL6UnZ0zg
+	 ca/rJUgmbT4KBGtVCLggfqqLhOkRFO+FrhsHYBYGPjFavAnUYYRnfjG2SazcgpB8onomZ
+	 i5xEWrghlXbl4vG2KlUy50M9NHDBx42HfkWBV8OGNC19Db0ikBxi7fViRI77sAg2i/aQ+
+	 FZP6moSKLyfepC96uinKz1yduSEeLmk9eiSw3VC5/mp8wa+6SU+nuiNmMvT3IG8/nBfwC
+	 GfzksnPAB3a3tPw0Vu7ROBawzoWOd3mNMRKvIDw4aAPMb2mM/3ExxW9vLL1xqKMJqnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434885;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434890;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=iA7rV+qvuquzfbSttPKfu2PmA/X6ojwVejKgj6HsKfw=;
-	b=EZDnGhMXcog06XmmyJXryaDvb/TNuRGIaxKEpht/WAPtTynZkeQxLdlaKdHGR8h5dZ6O
-	 Gk7R7AraHjpXs4vIjhN/kmuJwUPH6SdKTwGZV9+EZtIlLqdf1/SsbtvLmxdrVs2NmtKIo
-	 oBZhRFgNaCbcQ8y93AxnzfBAW5O5btg8rx957NCKkTZSBnM4z7SyFCTNWgcBwLSpTx6Bk
-	 /mohzSBIDJYRWKZhqljp+nALH1MH11KpqqFtXov1IS+LaW8WmpskKcf9cuLSU/mCir96S
-	 9EyYfpbj1eSxK7bxm8BlKUyw6rNfyLlsq/pQzAeNPv24gQHhtVn1/PmL/uwyWrDA/EA==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5P86q0B3/rOuBd/gA/qdPjB4oef/qElEmB/OH5fILrA=;
+	b=zMMxfIGIQ0KheKVyDdQsRfyT/XfJINkAa2zvCnm6JkLnsfZgrVdlx+WDOykJ2vLb1P2q
+	 33s7igGimlkmIAAPFFJtd+YjAMrtUFxBfh2dBzdosRzWlIzKHbzrj2pUL8YmUeM63qQW+
+	 gSRtSTe78wBzULTiTaayaPg+YHa/7w9Yv1vjlgMxWro7xiALOWIV0GiGDbqKg66Z/rqHp
+	 1rdvdaYF2b0iamwxph41f8Sl8JrWGs4+jW/6khypg/StW26DlU07KEDu46fw3wVvwwv0G
+	 DO2ChkGMRBGON2kGplZT8PKKz94t8+BjE0hS0iiDwTr32fThMWVhUdCTg14+zc/SRig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbHhCCUm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eLwjjuPU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA48606A31D;
-	Wed, 16 Dec 2026 15:28:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69DAC606A324;
+	Wed, 16 Dec 2026 15:28:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=nbHhCCUm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EC0B1F00936;
-	Wed, 16 Dec 2026 15:28:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=eLwjjuPU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5E301F00936;
+	Wed, 16 Dec 2026 15:28:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797434884;
-	bh=iA7rV+qvuquzfbSttPKfu2PmA/X6ojwVejKgj6HsKfw=;
+	s=korg; t=1797434890;
+	bh=5P86q0B3/rOuBd/gA/qdPjB4oef/qElEmB/OH5fILrA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nbHhCCUmNdjFIPxS2xmhE0i3zG6eCUYQj0dvnYWdaGRvGVoRpH+ku8vnt4iCpeuGD
-	 SvLryaa8TrucoUxG/vp+ydH7vvqnn0fimsQcF9ANfzaAIi1tSMD+KrV8MmCUly+js7
-	 9Vplp+/s/8w+vQc+6SPxvFfnNgqn+7GrRCwGkw4I=
+	b=eLwjjuPUDSjDG91xxtaJmuitC2Cg0cy4Eicebi+ntfBFynUatCz08/ds7Ff874Bky
+	 FLxvd2Fs9KCD35FpyU8N0LX/yQhb/q4h5c9pcy7pSDXepqyA0ph6ViQuNLZMdbGrSY
+	 PUrrd/wcw/HoJRv/fy3q5P2dB6Tb+JWqhbNxQxow=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20 ?= <u.kleine-koenig@baylibre.com>,
-	Vincent Mailhol <mailhol@kernel.org>,
-	Rob Herring <robh@kernel.org>,
+	Zhu Ling <zhuling0805@qq.com>,
 	Marc Kleine-Budde <mkl@pengutronix.de>,
-	linux-can@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
-Subject: [PATCH 7.3 0504/1124] can: flexcan: Fix probing for m68k/coldfire
-Date: Wed, 16 Dec 2026 15:44:05 +0100
-Message-ID: <20261216145355.102909550@linuxfoundation.org>
+	Sashiko <sashiko-bot@kernel.org>
+Subject: [PATCH 7.3 0506/1124] can: netlink: fix IFLA_CAN_BITRATE_MAX attribute sizing
+Date: Wed, 16 Dec 2026 15:44:07 +0100
+Message-ID: <20261216145355.152954658@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
 References: <20261216145342.712504757@linuxfoundation.org>
@@ -66,75 +62,47 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 7.3-stable review patch.  If anyone has any objections, please let me know.
 
 ------------------
 
-From: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
+From: Zhu Ling <zhuling0805@qq.com>
 
-commit 8691992932377570ec79cbeb2ce5f24748bfe698 upstream.
+commit 0bfb76b7c9274566cbcfe264e376dc18ad405059 upstream.
 
-When determining the device details was reworked in commit 5e6c3454b405
-("net: can: Use device_get_match_data()") there was no replacement for
-the previous handling of non-of instantiated devices via the device's
-id_entry which then results in a NULL pointer exception. The only
-in-tree provider of such a device is arch/m68k/coldfire/device.c.
+can_fill_info() emits IFLA_CAN_BITRATE_MAX with nla_put(), which consumes
+space for both the attribute header and its aligned payload. However,
+can_get_size() accounts for the payload only. The resulting underestimate
+can make filling the netlink response fail with -EMSGSIZE when the skb has
+no remaining slack.
 
-Given the id_table only contains a single entry just hardcode the result
-of `platform_get_device_id(pdev)->driver_data` and drop the unused
-assignment to .driver_data from the table.
+Use nla_total_size() to account for the complete attribute.
 
-While touching the id table, drop the unusual comma after the terminator
-entry.
-
-Fixes: 5e6c3454b405 ("net: can: Use device_get_match_data()")
+Fixes: 2290aefa2e90 ("can: dev: Add support for limiting configured bitrate")
 Cc: stable@vger.kernel.org
-Signed-off-by: Uwe Kleine-König (The Capable Hub) <u.kleine-koenig@baylibre.com>
-Link: https://patch.msgid.link/20260618140147.142489-2-u.kleine-koenig@baylibre.com
-Cc: Vincent Mailhol <mailhol@kernel.org>
-Cc: Rob Herring <robh@kernel.org>
-Cc: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: linux-can@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
+Signed-off-by: Zhu Ling <zhuling0805@qq.com>
+Reviewed-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Link: https://patch.msgid.link/tencent_D1C873B86B0E92011A264B0E196B911D5308@qq.com
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-3924d490-baed-49dc-880a-6fd1163cf08d
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- drivers/net/can/flexcan/flexcan-core.c |   12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/net/can/dev/netlink.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
---- a/drivers/net/can/flexcan/flexcan-core.c
-+++ b/drivers/net/can/flexcan/flexcan-core.c
-@@ -2077,10 +2077,9 @@ MODULE_DEVICE_TABLE(of, flexcan_of_match
- static const struct platform_device_id flexcan_id_table[] = {
- 	{
- 		.name = "flexcan-mcf5441x",
--		.driver_data = (kernel_ulong_t)&fsl_mcf5441x_devtype_data,
- 	}, {
- 		/* sentinel */
--	},
-+	}
- };
- MODULE_DEVICE_TABLE(platform, flexcan_id_table);
+--- a/drivers/net/can/dev/netlink.c
++++ b/drivers/net/can/dev/netlink.c
+@@ -827,7 +827,7 @@ static size_t can_get_size(const struct
+ 	if (priv->bitrate_const)				/* IFLA_CAN_BITRATE_CONST */
+ 		size += nla_total_size(sizeof(*priv->bitrate_const) *
+ 				       priv->bitrate_const_cnt);
+-	size += sizeof(priv->bitrate_max);			/* IFLA_CAN_BITRATE_MAX */
++	size += nla_total_size(sizeof(priv->bitrate_max));	/* IFLA_CAN_BITRATE_MAX */
+ 	size += can_ctrlmode_ext_get_size();			/* IFLA_CAN_CTRLMODE_EXT */
  
-@@ -2148,6 +2147,15 @@ static int flexcan_probe(struct platform
- 		return PTR_ERR(regs);
- 
- 	devtype_data = device_get_match_data(&pdev->dev);
-+	if (!devtype_data)
-+		/*
-+		 * If the device was instantiated via the traditional platform
-+		 * mechanisms (i.e. not by device tree), device_get_match_data()
-+		 * returns NULL. The only remaining such device is mcf_flexcan0
-+		 * (defined in arch/m68k/coldfire/device.c). Pick the right
-+		 * device type for that.
-+		 */
-+		devtype_data = &fsl_mcf5441x_devtype_data;
- 
- 	if ((devtype_data->quirks & FLEXCAN_QUIRK_SUPPORT_FD) &&
- 	    !((devtype_data->quirks &
+ 	size += can_data_bittiming_get_size(dev, &priv->fd,
 
 
