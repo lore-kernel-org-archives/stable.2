@@ -1,56 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797383414;
-	b=F1Pt68GNbPgjYwbL8RuP1yKIHiIpuVzRMcpWJ5OQOjzxQm4hSv9RpYzaSwL/rDkgIU5p
-	 ++ZFXBIhMT7StOOldyPEqE6p4MCY5ZbmLFemt1DsRDWk3a7NnKmi6wqXxZVyBmU9PnPe2
-	 n9XIUfeY5OoSbaI4AjNF9DNdAlLh9ywzok69rYTIJ/N43GRTNJ/9FyjiQMoUl2CpjKNXS
-	 VphRpQjA/vWV6spJtfWTyfzx2uJTmvd4PUMY169eupqP45Cf3d7d2C9fIUH2pFVPecVsN
-	 eSwtL58x9Sehu7ppd7NkByLz+h5VRgJn7TDPkMFmFpG73rRrdW0Otq3iGLW+JkUZt9A==
+	t=1797383447;
+	b=hAkZLu+4vRwDpqz8Vn3JucvkoznlNXjcBPWIrX4xFUeBiF9qrR1Rq2Y4JRGQmmhKFSl/
+	 JYdSQIrx/tz5fEGPbSWc9CmRAKkrXsyrGf1pt8j+nHMq5cVJprfoxQqy+XrNU302XpHht
+	 5njqRgiTRawzO6Ctty/u0qz5kS8cNtyThc4IMgGFu+gz2rdqX3EQbwwAnimJJlujrJ8mX
+	 RqkwEokB3wP+yAcjcWv90fIIq0bxhi2LJi0oiPsp3E/IAMNsNB6u32MGGWBHEsLwfHtu4
+	 0pm0J7B3gg7kVy+bXR4lcKhw+VK+d3dLgC0wRyrxRCKFEqbMa0RlPblNad+6Q9KMHYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797383414;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/82E+Bohpp0aD9PMKX9oaszh2bO4FtSA/Ak2+PmcBZo=;
-	b=wcAexEYWkHRMoQ177XSGm8OIEW3aa/N1cNhZid/rGsh77mei0CwUzYNCKGbvD1w+vgw1
-	 rcKw3wpr2kURsRUW1Edto+kUV9IE4yLt8tQb32wLDt4SeVm2Go6eYrlxNdPmzQt/RNyRG
-	 eq1GDXmT/8uUkESNjfWaP+jbSKPxIZZcsik+SVBQgeda1Djym9BVE/JBHJD+NGnvIpKlh
-	 kNIlpCXioclO4jCra4TQ7l2Vsv/+IyG+SHKcehF/hyyffKQvVCO4VRehM71EA6ZlcvU2M
-	 1kivmsOurAAGIX1/+zfdMdUV4mhl5YqUfYTi8DD1fIp8iIOcDXiMeLz9FgYIeJak34w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383447;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=e4FEFIo86gFkGIJ/Rt++Sy77+WWMcvoWm+Qt284jbqw=;
+	b=BZDOxpy8TXvxQrKtoSDmZJq0LSCo+gDqE7z6BkcyRAja/n7mSpXQshPG67rcBN4HjzUW
+	 pZ3d63XeBA71oEmpD95pq5lCZTQPmlhPm0rQ/NXsU+tjEDA2jptRAEZnjO8N3uqgf73Ht
+	 B5AXKk1nhJFm16XajNPfTEHCxE1RU61d9ZyRpD6KCIq6ico03w1lA8GTEYT4QqqvQ6MGO
+	 ldgUCfmDDazJt5mtbQHtPJ3oMG/ttmPDxWXo9MPaRzwJt8U+0Hb8IyiPZKLJGv9y8YTqz
+	 sMUgw2h6fsYRfptHtXzvKcP7Me6p2cpMBSN6VC/T/WzvVD7+7hJvSXm+MsmLULI2TSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SC338al2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lTvwWNXR;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0DFC606A329
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:10:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E34B2606A31D;
+	Wed, 16 Dec 2026 01:10:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E34B2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SC338al2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E63171F01562;
-	Wed, 16 Dec 2026 01:10:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797383413;
-	bh=/82E+Bohpp0aD9PMKX9oaszh2bO4FtSA/Ak2+PmcBZo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SC338al2Dowoz7mAYsmRtGrn6qVX37gNiD5iBCK1R80q/UwRTHSkG1cqHmKUIskfT
-	 02ZOx12SknK+0xSDrYzew+D673xZQdR7tHK+ZVmbT8zogAwzm6pIc/8lfoVp2eiYVB
-	 1WpupFk7liR76UNDVBVgrqGIyQymAwyqzNPCGjbDdvR9+GQpE1azcZ/8LgLuWKkxxH
-	 X/LIu8o+UHn1f+okRwmqod1sEXjLPKNKom3aJGTEYKcfrnGO9DK67pe8lj9jt946/I
-	 pusIYktDB6aTnQvBjh7Wu4GaKn06xM294eMqVY6HwE5NcUv7NqoBc9cxWfenJEiXoJ
-	 jOaacBkE7xXqA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Vinod Koul <vkoul@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] phy: rockchip: inno-hdmi: Fix potential stale clock provider
-Date: Tue, 15 Dec 2026 20:10:11 -0500
-Message-ID: <20261216010946.1277602-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121521-colonist-skiing-da9d@gregkh>
-References: <2026121521-colonist-skiing-da9d@gregkh>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lTvwWNXR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=e4FEFIo86gFkGIJ/Rt++Sy77+WWMcvoWm+Qt284jbqw=;
+	b=lTvwWNXRkqtfDSkN4+lmWV0cYlYLI4T9QC35SkN1nBclrQAN2bob3TXOPmxxPe
+	eSHIrwlxS43JVBKP303o1YJkZ5FMLd+g9PVZzkvSvgXiA812j0nlNkrvfZGbMKBt
+	pngj6z0YtBrWp/muF7CuH2eePKXM9va0zSEzGOkIlp98E=
+Received: from [IPV6:2409:8900:1e87:de41:1d6b:232f:3a97:dae5] (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgCHtaQA5SFr9gQgMA--.6003S2;
+	Wed, 16 Dec 2026 09:10:26 +0800 (CST)
+Message-ID: <13a81f99-d284-4b49-9b03-e0d1c7325ba4@163.com>
+Date: Wed, 16 Dec 2026 09:10:23 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,66 +54,99 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ntfs: require ownership for system xattr changes
+To: Forest Huang <foresthhys@163.com>, Namjae Jeon <linkinjeon@kernel.org>
+Cc: Hyunchul Lee <hyc.lee@gmail.com>, Hongling Zeng
+ <zenghongling@kylinos.cn>, ntfs@lists.linux.dev,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261215162040.4109321-1-foresthhys@163.com>
+Content-Language: en-US
+From: liubaolin <liubaolin12138@163.com>
+In-Reply-To: <20261215162040.4109321-1-foresthhys@163.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgCHtaQA5SFr9gQgMA--.6003S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1DCrW5XFWxAr45KFy8Xwb_yoW5AF4rpF
+	ZYyFn8Kw4UKr4Ik3Z29F4jvay09r1kC3yUGF98X34vy3WDX34fKr9agryjvwnrJryfWan8
+	XF4UX3y7W3yYvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UTKZAUUUUU=
+X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QKcZ2sh5QIDkwAA3t
 
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
 
-[ Upstream commit e7d2f93a4426ea6b33dbca1ce585a9876e3a7344 ]
 
-The clock provider remains registered if PHY provider registration fails.
-Device-managed cleanup then frees the clock hardware and PHY private
-data still referenced by the provider.
+在 2026/12/16 00:20, Forest Huang 写道:
+> ntfs: require ownership for system xattr changes
+> 
+> The VFS delegates permission checks for system.* xattrs to the
+> filesystem.  The in-tree NTFS catch-all xattr handler accepts
+> system.* attributes without checking ownership or capability, and
+> clearing the NTFS read-only flag also sets POSIX write bits in the
+> inode mode.  An unrelated user can therefore change a 0444 file to
+> 0666 and modify it.
+> 
+> An earlier submission proposed the same ownership check for
+> system.dos_attrib and system.ntfs_attrib*.  Those three attributes
+> update the NTFS file attributes directly, but other system.* names
+> still pass through the same unauthenticated handler. These names
+> represent filesystem metadata and cannot be handled as unprivileged
+> attribute writes.
+> 
+> Apply the authorization check in ntfs_setxattr() before interpreting
+> any system.* name.  Reject the update with -EPERM unless
+> inode_owner_or_capable(idmap, inode) succeeds, which permits the
+> metadata owner or a caller with CAP_FOWNER.  The normal setattr path
+> already performs this authorization.
+> 
+> Fixes: fc053f05ca282 ("ntfs: add reparse and ea operations")
+> Link: https://lore.kernel.org/all/20260820073902.136352-1-zenghongling@kylinos.cn/
+> Cc: stable@vger.kernel.org
+> 
+> Signed-off-by: Forest Huang <foresthhys@163.com>
+> 
+> ---
+> Environment:
+> - Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> - Kernel: Linux 7.4.0-rc7, x86-64.
+> - Compiler: GCC 14.2.0.
+> 
+> Testing:
+> - Unpatched: uid 1000 changed a root-owned 0444 file to mode 0666.
+> - Patched: the xattr write was rejected and the file stayed 0444.
+> 
+> Reproducer and logs:
+> https://gist.github.com/ForestHYS/1bff3471e024ed20dcebd66dd2c40d55
+> 
+> The patch was prepared with assistance from DeepSeek.
+> 
+> diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
+> index 68397b2a4..ec4b4ae57 100644
+> --- a/fs/ntfs/ea.c
+> +++ b/fs/ntfs/ea.c
+> @@ -922,6 +922,15 @@ static int ntfs_setxattr(const struct xattr_handler *handler,
+>   	if (ntfs_is_reserved_lxattr(name) && !capable(CAP_SYS_ADMIN))
+>   		return -EPERM;
+>   
+> +	/*
+> +	 * VFS leaves authorization of system.* attributes to the filesystem.
+> +	 * Changing system attributes can alter file flags and POSIX write
+> +	 * permissions, so require metadata ownership or CAP_FOWNER.
+> +	 */
+> +	if (!strncmp(name, XATTR_SYSTEM_PREFIX, XATTR_SYSTEM_PREFIX_LEN) &&
+> +	    !inode_owner_or_capable(idmap, inode))
+> +		return -EPERM;
+> +
+>   	if (!strcmp(name, SYSTEM_DOS_ATTRIB)) {
+>   		if (sizeof(u8) != size) {
+>   			err = -EINVAL;
 
-Use a device-managed clock provider so both probe failure and removal
-unregister it before the clock hardware is released.
+Looks good to me, thanks.
+Tested on ntfs-next and with the patch:
+as uid 1000 I could set and clear the read-only flag on a root-owned
+file and then write into it.
+With the patch both setxattr() calls fail with EPERM,and the owner and
+root are not affected.
 
-This issue was found by our static analysis tool under development.
-
-Fixes: 53706a116863 ("phy: add Rockchip Innosilicon hdmi phy")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Reviewed-by: Heiko Stuebner <heiko@sntech.de>
-Link: https://patch.msgid.link/20261110-9f141e6bc8-phy-rockchip@mail.sdu.edu.cn
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
-[ sashal: Removed the .remove_new entry instead of .remove from the platform driver initializer. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/phy/rockchip/phy-rockchip-inno-hdmi.c | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
-
-diff --git a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
-index 053bd62e31ba7..2d27f46a46ac1 100644
---- a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
-+++ b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
-@@ -1021,7 +1021,7 @@ static int inno_hdmi_phy_clk_register(struct inno_hdmi_phy *inno)
- 		return ret;
- 	}
- 
--	ret = of_clk_add_provider(np, of_clk_src_simple_get, inno->phyclk);
-+	ret = devm_of_clk_add_hw_provider(dev, of_clk_hw_simple_get, &inno->hw);
- 	if (ret) {
- 		dev_err(dev, "failed to register clock provider: %d\n", ret);
- 		return ret;
-@@ -1407,11 +1407,6 @@ static int inno_hdmi_phy_probe(struct platform_device *pdev)
- 	return PTR_ERR_OR_ZERO(phy_provider);
- }
- 
--static void inno_hdmi_phy_remove(struct platform_device *pdev)
--{
--	of_clk_del_provider(pdev->dev.of_node);
--}
--
- static const struct of_device_id inno_hdmi_phy_of_match[] = {
- 	{
- 		.compatible = "rockchip,rk3228-hdmi-phy",
-@@ -1425,7 +1420,6 @@ MODULE_DEVICE_TABLE(of, inno_hdmi_phy_of_match);
- 
- static struct platform_driver inno_hdmi_phy_driver = {
- 	.probe  = inno_hdmi_phy_probe,
--	.remove_new = inno_hdmi_phy_remove,
- 	.driver = {
- 		.name = "inno-hdmi-phy",
- 		.of_match_table = inno_hdmi_phy_of_match,
--- 
-2.53.0
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Tested-by: Baolin Liu <liubaolin@kylinos.cn>
 
