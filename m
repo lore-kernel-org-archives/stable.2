@@ -1,108 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444226;
-	b=u3jhca0kpOXzOeIMT6Gnw/FhEyjggvtXm+rE+lPMoLUztl8Zfweaq4O6G/met6zzT0rm
-	 AB4YAvVGOcW2O+UNxNtlB1Wfq56QVWu6GJiGFn7B1srEJYSYR7SEZubYYvkShk2OAcBN8
-	 l8e9PQhks+VxbBeBoVC7PQnLMtDdzLfU2QHHWpCTUyty007ShnVuo9gUNDGdS0vq35bc+
-	 ZYLIET3j2+u/gNRS0blo7hlkyvuhjvG7t5OvHv6v7XYA43/4XXL9EXWDSqg96UGF+XLYM
-	 D9ZuwWdLkljT+OjQl/ZWoPlXpPSsXw5qluwAvifesmKzQvwx5gG9uhC4a28GLncZZnw==
+	t=1797444228;
+	b=GJnsfyxNMotTvd1uq2In+RImEWpNSjjay3yrTwmkY7s/xbip3gxX+s48fUflvWIVxbog
+	 gqtC+XOSMAvvU7WWBpZEnRbQ08Usyh9wnQOctuyAF8lLie9ENtlu0mmPx8FdD6huOW9e6
+	 dOa3S5Z1Df7m7pDfWQJiaehN0y1+6PKEvpybeWOB7rymnQFSnLJLT36LSRLdpiPgEGJla
+	 UfMY0KMO86OIOBQfG0/FT4N4k8nuvMEhT/KH3iR369QXdNFBkZwGTe9EIKYIsxTlyMR46
+	 2uaB0ZmCvIY7Bc/IOj1urMubwS0pg91/8u48yXvp3MvAsxp8w+41yEtFXrk5pN2lg3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444226;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=DI3B3gIJV0MP8j5n/8GiNtfvmUPhTJANi1BfKIsfC54=;
-	b=g9P2ujgGAMU99bX8y7HLef/N64/UeA9aYn880F4NQl+18IP4pMMUFnamZZT/HSOC5TBa
-	 lf/9fQ2lyW2WwIXtyZkOGxtTeU6ZaZ4Rk97nY6rDeVOvj9I2S2LB5Lyp+c6e14+IzxaaT
-	 F0aap9HthT7vdvM+YfXmtkqecWuQK+5Yw4N+zqReHKCpAOff0NkdY8Vk6MWuftGDFYJ1U
-	 MNeV3sQp0mO7UEVqGDXkYfV88N5ZjcLB11SKDQW0kAw6g3luFzNGjBa9hhZduDVKvXGFa
-	 EYNwSXRiFxsHO5MEne3qKfyhGLFLHYB0uU/H3Hgj9K0RlFXmWecpsCwdPvRw5gB++8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444228;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=uIM39is/gRaoRAbgeWeX/0B4oX1AcUbwPq+vsDy2CO0=;
+	b=mFkWnZ4U1Rdpt4xD7iCiM6H27rdmOysdveVlkmV4msAj5RljkEU6ZcKe3ZTeps8VLYhm
+	 HRt/eKDgPu+wiyjS1lPbBROU5S6KRrUKaXcg5xAG/XdIGGiuzagH07/G3jzmD6/UIChHK
+	 439UQd056GQdi5M55/793cJnWYqjWPGT2UeP2QxuT/pZGtZBXRc+SEZCkBN6jx/NpssYr
+	 54yyu0LxsgGRZJpS7K1lELWh4kmiEoHBU4dTupMBi9OSf28efWx8RRDaLGIQyquiVm2pL
+	 Zkf5xq4fli2BNMu/B8TfshBb1ECl+amCksagr7GAvzzqEhV5tc24XhYoDPgOz6sv3hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n8rTerMV;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SMniI7ci;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3505C60A3813
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 18:03:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3505C60A3813
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A2160A380D;
+	Wed, 16 Dec 2026 18:03:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=n8rTerMV
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f146d5607aso11775ad.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:03:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797444225; x=1798049025; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DI3B3gIJV0MP8j5n/8GiNtfvmUPhTJANi1BfKIsfC54=;
-        b=n8rTerMVKpBfiXmW8Gnt6EfVFAk2ow+nO89re3nu05Yu7oElQoaJWPITeY3lYRK53g
-         bSbN5nY9MIICBzYnBjKnYak6dX/EE5gtdf67fbSNeoZhBkTzEVW6vZZtGeVhdzmANHGe
-         ZZgotQiyvTq/QcZMWGndchwU/dn5U0ugEOR6xi96xAdzsrWc6PE3nPAqVCUIPQuPUMBV
-         h1bfEoKvFJ9lhQDi1g3xMWYahnnVRzc2T3eL/fs1801B/Kf60Dh/4kAzZHU0CWV3Aip4
-         Mmqr4mT58/x0z5txKi5qN0Wak/l0h/JiTQJV2mItsitTaYfkIOJSeOlEqhsVtxGE7c1S
-         jr3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797444225; x=1798049025;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DI3B3gIJV0MP8j5n/8GiNtfvmUPhTJANi1BfKIsfC54=;
-        b=KvqE2kv8UkQ9GW9Rv4m89khFOXUcwqMf6TPWit6LIMcIotrEJHHGQyRJlwVFz4KVc9
-         5gJsB8u17EXKw4nTcIHDrcoDTsipIBLXuCtwU3eiew9HKdMk+rGAOW1MH45bqaYEOXkl
-         Nn3d7tGnkYq7Kutssxwlb1JIuVymkIfmuMido5ybZTDmGWugEyk6kgpOsYseR1h4IegD
-         U3iypylcwB+MjZlKL/rI506xMfnMJ1xivoWKvQvdSRg+jE6cnMJC+YwoojqE4FLdZPbC
-         RfW8u5yTJ9u1RLCg3t4RrV2KLydH5CNYslQxsRT0dHopx/1F5Zu/D8npdxYEY+YvWUo2
-         OxXg==
-X-Forwarded-Encrypted: i=1; AL+hErEehpiwcxSvb70BKTZBIVnrPvuoHFFnt2LtoLoi99HzeyEIbMLRl4zk2MyitHe4rWbrpeDtEH0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJd2VwzrHdaVBG3xNd9OrfE7U0m0BkXPpqeySzVPfjvXf5L8JJ
-	drUNKIiJTZOLPcap7Jp4Svqfpe71/3DR8/7ZkxgPD5zwJ1h6oNYSoMBN3H/jAQ9U/A==
-X-Gm-Gg: AZFdTZd/+ad2SyAQZUsgPQIRapyuRpEtxpN0v99dZmol5x92taAY1i5OXZVkCd9afK+
-	z9fa1dsVSW5Oemw7yS+z+tfqbiGuAC4IxkmoVSWBgI2wbZgfywqfuvyMyASH3ocsWoFl9k4jrnK
-	+P156fWJo/4XK1RatmNNL5pN9In2afyBtIaTeQQCDdO2ArCx4JeUEE0PgZ71me664Ah2ej2rSc2
-	bWcnNgqnWW4nbQepgxg8k4BYA+0Pml5qSp/jMwty2KFke52FAM7r3xqhppvkTqtSbaKfCD4Bxpm
-	jgqbmW0sdMvvM+yPlb9KxRLS8Qjojtyebk1AzSc3MilRkZ/Yhh0smWNf1Ul8uidoOc+Y0kEozXr
-	tmrt1+DfwqAGwL1x6tmLm05CMxQXKlyK/Akmdk0P6NT/OY5Rg5XWP3M2klzJQDOj2XmZdQuy2sw
-	KJE8uqeYEFgyNESuDYnz3Y1LOzQeeGJxxya4vEdkAESCVndaEH6swjBWZKnA3bg6SB3zLfL7WTW
-	EnXwoTKJLP59RgeeQwcxKAirCuBtuLepSfNkgOKpehFQozTFBDzqmxORCyk6aPfXVl8uatsccDM
-	iobSYZtGKGN8H1nudaubQqIT/V4QPL3xrpMFCfyPuVRT8+im6pDCWy38wMe+xDri4wlF6CG0Mad
-	lp4HypB5IeEzxVfQ1QujbzFSwMhWatDv9juZd+ShC3cNtWldRkEQXEZRTLJ/cmTcv4zARqIGavE
-	cpal3zpNQtswENuRVdUtz1oNiHVP2uKIoJrQGCfeguWsWtVrK/DbTOFRc/7bRnKfnn/floJwxJX
-	tcUufTfgHPpft1BOHs=
-X-Received: by 2002:a17:902:f549:b0:2d0:1aaf:daec with SMTP id d9443c01a7336-2f53decb28cmr308665ad.9.1797444225028;
-        Wed, 16 Dec 2026 10:03:45 -0800 (PST)
-Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b957a58032sm3285318a91.14.2026.12.16.10.03.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:03:44 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:03:40 +0000
-From: Carlos Llamas <cmllamas@google.com>
-To: Alice Ryhl <aliceryhl@google.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=SMniI7ci
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4F41F0156A;
+	Wed, 16 Dec 2026 18:03:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797444228;
+	bh=uIM39is/gRaoRAbgeWeX/0B4oX1AcUbwPq+vsDy2CO0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=SMniI7ci9hRkkgofl0xWN8OuKp21O63sIPKL4L6VEWwRyEedgVAEsGvwwqa9CNbII
+	 EVG908OPWcPjdEWkira5UhaDe9hP9E+AaFkpATxbzElR83YEomRcEToYAKoakMBG60
+	 +9Ykja4eFWVDjHtRTmUr/bnRQw3z7cTH01XXPdw0=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 3/3] rust_binder: use KVVec for procs in ioctl_freeze()
-Message-ID: <ayLSfC5BV-9iKOVk@google.com>
-References: <20261215-binder-kvvec-v1-0-ff0fc90293bc@google.com>
- <20261215-binder-kvvec-v1-3-ff0fc90293bc@google.com>
+	patches@lists.linux.dev,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Zi Yan <ziy@nvidia.com>,
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1 008/540] mm/vmscan: flush deferred writable TLB entries before unlocking the folio
+Date: Wed, 16 Dec 2026 15:44:25 +0100
+Message-ID: <20261216145246.444679663@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
+References: <20261216145245.998752809@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -112,28 +65,84 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215-binder-kvvec-v1-3-ff0fc90293bc@google.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 02:32:26PM +0000, Alice Ryhl wrote:
-> `ioctl_freeze()` currently collects all matching `Process` objects for
-> the target PID into a `KVec`, but a process can open binder arbitrarily
-> many times (up to `RLIMIT_NOFILE` / `fs.file-max`), allowing `procs` to
-> exceed `KMALLOC_MAX_SIZE` (4 MiB) and trigger `WARN_ON_ONCE` in
-> `___kmalloc_large_node()`. Thus, switch to kvmalloc().
-> 
-> Even with `KVVec`, a machine with sufficient RAM and fd limits could
-> technically allow a process to hold over 268M open binder fds and grow
-> `procs` past `kvmalloc()`'s `INT_MAX` (2 GiB) limit. Thus, switch
-> `procs` to `KVVec` with `__GFP_NOWARN` so both warnings are avoided and
-> the allocation fails cleanly with `ENOMEM`.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-> ---
+6.1-stable review patch.  If anyone has any objections, please let me know.
 
-LGTM,
+------------------
 
-Acked-by: Carlos Llamas <cmllamas@google.com>
+From: David Hildenbrand (Arm) <david@kernel.org>
+
+[ Upstream commit ca13678be3c2a07a903210d92c1ad8f4a9bf1c66 ]
+
+try_to_unmap() with TTU_BATCH_FLUSH transfers the PTE dirty bit to the
+folio and defers the TLB flush.
+
+Reclaim must flush the TLB before unlocking the folio, otherwise stale
+writable TLB entries might be left behind temporarily: writeback started
+by other mechanisms (e.g., fsync) will not find any mappings in
+folio_mkclean(), so it will neither write-protect nor flush anything.
+
+A write through a stale TLB entry after the folio was cleaned gets lost
+once the folio is reclaimed.
+
+However, reclaim currently does not flush the TLB if the now-dirty folio
+does not get written back (e.g., gets activated or kept instead). Fix it
+by flushing right after try_to_unmap() if the folio is dirty, which makes
+the existing flush before pageout() unnecessary.
+
+For dirty page-cache folios that reclaim activates, we will now flush the
+TLB immediately after unmapping them instead of batching the flush, which
+is the right thing to do. Performance-wise, it shouldn't really matter
+much, because folios with dirty PTEs are usually young and reclaim won't
+even try to unmap them.
+
+Fixes: d950c9477d51 ("mm: defer flush of writable TLB entries")
+Cc: stable@vger.kernel.org
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
+Acked-by: Zi Yan <ziy@nvidia.com>
+Link: https://patch.msgid.link/20261118-file_folio_flush-v1-2-e9e739ed14e0@kernel.org
+Acked-by: Vlastimil Babka (SUSE) <vbabka@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Adjusted shrink_folio_list() context to match TTU_SPLIT_HUGE_PMD and the older pageout(folio, mapping, &plug) call. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ mm/vmscan.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index da105247467e2..8ca81ccd08823 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -1885,6 +1885,12 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 				flags |= TTU_SPLIT_HUGE_PMD;
+ 
+ 			try_to_unmap(folio, flags);
++			/*
++			 * Flush deferred writable TLB entries before we could
++			 * drop the folio lock and others could start writeback.
++			 */
++			if (folio_test_dirty(folio))
++				try_to_unmap_flush_dirty();
+ 			if (folio_mapped(folio)) {
+ 				stat->nr_unmap_fail += nr_pages;
+ 				if (!was_swapbacked &&
+@@ -1941,12 +1947,6 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
+ 			if (!sc->may_writepage)
+ 				goto keep_locked;
+ 
+-			/*
+-			 * Folio is dirty. Flush the TLB if a writable entry
+-			 * potentially exists to avoid CPU writes after I/O
+-			 * starts and then write it out here.
+-			 */
+-			try_to_unmap_flush_dirty();
+ 			switch (pageout(folio, mapping, &plug)) {
+ 			case PAGE_KEEP:
+ 				goto keep_locked;
+-- 
+2.53.0
+
+
+
