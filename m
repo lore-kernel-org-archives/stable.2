@@ -1,68 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424522;
-	b=NpBcrxomkt9BuyR5ENCzFRvZ+mnaQGeTbs1js1+Wf9clJSAkkozItu75vLti3Ali9Cfi
-	 e1SHJZ3AV8Y/Np0WgKpNsYpubG1Wn+NXouLB8EEb/1eSRnNZOEZ4IflSC8wLcbZvSp0as
-	 6YwqjoQZkNS+l1k+IioPEL07wtPTzUSh/0OoGUKLOAAeD5o17RjLMDM1gbbnzP3LGiCU8
-	 PoPVMSjIucCz4Bfel1c4eFx4+PqXOM7pXPEMchPo3CL/4nf5oAqWs3rVuIqfiBThb/GPG
-	 F4OX0G3eTPyJ29GkET1w/cAQDx71kefaJqBDUKXU9IHVp2Wm+Gh2gH4ssygm8gYtc6Q==
+	t=1797424650;
+	b=GATp50b/zdcttklB9LWgjAY+VqS0NvZ05Je8xg8FllPkpQ2xj1Rl+6+ig52zMhijM8UL
+	 IN/K9eaZbZ0OHWS14LQyBrIUIdiIADUiVrC4s6QAaHY/lHs7uLjIL7ECATshQBH8Ie0FJ
+	 lGv6Y79PIqNbYaLJPIMUuEbgGsyqUWOjTnLdh3JspQ3ffqa1WTxz0VZi65E7BpEflyGs1
+	 1UemCC0RITeMtp1RvwdCO9/xTch6sHNk9zrepEMGdaEmC8T65qJgus5V4gmngtxvFdei2
+	 T1C2eC0Ah7Oo2/3hwcqOAQdhScxF/KRphXsRr3IDanadgXKDsUphAtsYaCa5suArcIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424522;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=Ysr7THJKzC+tD/su6OnaA5ibJyKu+pHH0w45vDWVkAY=;
-	b=kiGkQUYUUM/KHJkDeQRCHbGmJgp2odXvNXtoWgcIzGpZYucVSd7KaGZ6vb9lBO4HKqt3
-	 GcLDtSYiq3T0zuZ843TPlmTuKQbAsnUD/uCo0Rjme6ujBIsLsRSDMXt5Ryv1oMR9JsZlT
-	 XkGcbBi5uY3MIhhNo0FtyFRDsEojoNz1NwT5K1HhImV6ycvi1L10Gt1mqZ/0K2BZ4FMfO
-	 cJ5e0ZHPwv/CP0/iX7LqgGUm3sRURf9HXwGouSrJf1/lgTpK2yPliDAFzlLNEp/MilDBc
-	 7h5UV7JjwmRl6C0jFD2afwgGxzXbl2FcWIU/z5FKT5XGx+h9EfYdAR0l2JOuk/5je6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424650;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	b=BuSD2/3dMVy3uQgxzLrPxLQ/oQL+AKl5bCcp26xVZqGM9f55rfWRdQei3uAZYP9IK0/O
+	 QdvdRMXdIQUZR8IFn/i3rknNdX9SdiCYMU6x7MJhREjL7xqEPeE4joHziH8TWgMlP7dLu
+	 vX/wozQ3ZtxhLXQT3fIl05chTFw4jO9Sfnw76RZgm8yGUWdnf+OQQ406q/x1pbOKyJ4+g
+	 taxhdzSQqFe520IR5v3mJjsZ7ruh20Z1HS9XMe1QpHP9pF+52xPJ8L3Od4VIQRUW9Yg4Q
+	 TV+lH5YcM1o9SVWz+sDHjYDwj0WkJTGrhNuVinhJvS1P7m487i/mTz9R03kLurnZmBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ryFR6eJM;
-	arc=none smtp.remote-ip=91.218.175.211
-Received: from mta0.migadu.com (out-211.mta0.migadu.com [91.218.175.211])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieMs5J8S;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3615606A321
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:35:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3615606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01BA0606A31D;
+	Wed, 16 Dec 2026 12:37:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ryFR6eJM
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=x5UAORuAgJ03bHeeEjmem+57t8sDWecI8j1E0KQuUog=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797424519; v=1; x=1798029319;
- b=ryFR6eJMetSWEKU9cghmcg6F7ISOKvQdcvdQ65o0b0v0pNUqr0E/kBeeBRE5A1hfytLXO5Ca
- mlQt+3RDf2zyMoFDkifFz83IMYv/BFUTTkwv9eur0jP7kKJdvYnwxbXeW11MfZjGVOvi6TL3voA
- YXRKDDyq72tu5yCCiVVicsFw=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b6f3c1a6ede71b8d;
-	Wed, 16 Dec 2026 12:35:17 +0000
-X-Mizu-Trace-ID: b6f3c1a6ede71b8d
-X-Migadu-Flow: FLOW_OUT
-From: Chenguang Zhao <chenguang.zhao@linux.dev>
-To: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org
-Cc: hmohsin@meta.com,
-	p@1g4.org,
-	jiri@resnulli.us,
-	netdev@vger.kernel.org,
-	Chenguang Zhao <zhaochenguang@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: shaper: reset the node leaves count when deleting a node shaper
-Date: Wed, 16 Dec 2026 20:35:16 +0800
-Message-Id: <20261216123516.2392578-1-chenguang.zhao@linux.dev>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ieMs5J8S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA6BC1F01562;
+	Wed, 16 Dec 2026 12:37:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797424649;
+	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ieMs5J8SIYb89MTniRJnML+8PY/OhVYK0p1fVwNN+Nsdyz0TnColcOf/tOFMzr5cp
+	 yCL4udkPJ8xp0qDjHp5PQpjfwt2iwH7sdktkCTWMNa5o3lysMbzFIOeFO3Bn65fjhX
+	 HxlkW0/Q8ZslgmC/tIOjfOZTZZ+RXotOre/2pKSY+/IzRv8E6kvBwg0MtPe8UgY/tw
+	 qVrmxluqouKNI5h9CDpV32nrkfGaIHUtRmfNUAJr1sICaM3RGwvpvw65p4O+R0vQiB
+	 PGJ1ttVMh0+3854bFcw9x63ro8rX47Y8WQ2Y3Z3g++d1hRFbw/2XVvUqFzEbh9SIuI
+	 yi4LwZVN4Ax7A==
+From: netdev-bot+sinfo@kernel.org
+To: Chenguang Zhao <chenguang.zhao@linux.dev>
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, hmohsin@meta.com,
+ p@1g4.org, jiri@resnulli.us, netdev@vger.kernel.org,
+ Chenguang Zhao <zhaochenguang@kylinos.cn>, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: shaper: reset the node leaves count when
+ deleting a node shaper
+Date: Wed, 16 Dec 2026 12:37:28 +0000
+Message-ID: <179742464837.3294.9813793553610459445@kernel.org>
+In-Reply-To: <20261216123516.2392578-1-chenguang.zhao@linux.dev>
+References: <20261216123516.2392578-1-chenguang.zhao@linux.dev>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,51 +64,22 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Chenguang Zhao <zhaochenguang@kylinos.cn>
+Hi!
 
-Deleting a node shaper re-parents its children before calling the
-driver's delete op, but nothing on that path updates the node's
-leaves count. If the delete then fails, the node is left behind
-childless with a stale count. Later set and group operations start
-from the stored shaper and keep the stale count alive, so the usual
-leaves cleanup never reclaims the node, and deleting it again sends
-the driver a group() call with no leaves.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Zero the count once the children have been re-parented, so the
-leftover node stays consistent with its empty children list, as the
-recursive parent cleanup in __net_shaper_delete() already does.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-Fixes: bf230c497d31 ("net-shapers: implement delete support for NODE scope shaper")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chenguang Zhao <zhaochenguang@kylinos.cn>
----
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-This issue was caught by the Sashiko AI review while it was looking
-at my netdevsim patch. That patch still needs another spin to address
-a few remaining comments, so I'm sending this core fix to net first,
-on its own.
-
-  https://lore.kernel.org/all/20261207082349.1017115-1-chenguang.zhao@linux.dev/
-  https://lore.kernel.org/all/179686951767.3148.9460371893455684572@kernel.org/
-
- net/shaper/shaper.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/net/shaper/shaper.c b/net/shaper/shaper.c
-index b65b356da16b..2da838d4a4b9 100644
---- a/net/shaper/shaper.c
-+++ b/net/shaper/shaper.c
-@@ -1229,6 +1229,8 @@ int net_shaper_nl_delete_doit(struct sk_buff *skb, struct genl_info *info)
- 		ret = net_shaper_pre_del_node(binding, shaper, info->extack);
- 		if (ret)
- 			return ret;
-+
-+		shaper->leaves = 0;
- 	}
- 
- 	return __net_shaper_delete(binding, shaper, info->extack);
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.25.1
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
