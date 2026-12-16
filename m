@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797460085;
-	b=tcEokUhiRJBvxpJd4EEWzBVNBO+zxtfE+kFxSy4sRhN3YA/OebK+mULxutcGEyplNJyV
-	 S9vJ6IShy4ApyUSGczOcMfe0y290m7SwypIMuztWWGdMUY/ZHM3tDMN2LgCIrFxbj852q
-	 L8muEthEhYa8lfpS6kf05aWmsuJEVwhsJT7b0vXQLSfB4n4y6XvBGYeQdXkdSizrzz8Z4
-	 9v+owgN5o1W/yRBwuis+hPOVGigCC1rQ3/CdHSFc2DabTFpyXXZI+fSz9UQY5AhZbetrI
-	 jf17lRQ895yITRgK+923U6X3xqgTntxS4+C9Ay9/zzWBU+T09w6fukD33OgR6xkHszg==
+	t=1797460882;
+	b=qGMiKQTbhBpaBCkFvmF01We8tchRS/A+9U8hJW7sl302AG/civzslVDKS7sTIEs8K7/5
+	 0YvuPhU++EsH2g+ShHXd1A/ypp5e9LZ4EM0A2ssJm+au3NlOZz1FVGs7+Qm49mTsezLSv
+	 da9CYEm8ZLV9rCbOJECWt6PK+uliK14P7RDAYmpO9A5Qat7Sm3amuBJNhl4q7UzRKtMZD
+	 W5u5t3bUOAkQ8jfkYfvsdk30R2M3C45u9Axsa/iTF05h/X2BOsVZ+LlYFknaD4ffWNh8J
+	 m5UlTQL1OqBotBAc8INVetKZZmaJWw/ZgJ2oREwSZpHyvgZFW8ue0O8gDBPWx09Evww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797460085;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Qmf2mUV/+nZlWuwsFDcViz9S/4I0kdbWQR9BTEbU49E=;
-	b=Tn3K9IGV0mOp2d+FkcjSl8qA1SlSOGw4FZShcp+v3PDckz9yxtqkPJHXzdDTEHhCt1+3
-	 ipi4TA0zbmnawCgEvd1mKC/JZHcylRe4Cb4Drjd2tqYWpGXnfp69icmGOkYh9kNH+JQ3H
-	 rJ9oner2IMA1TwCaLEU6fsCHSdTucUVMTFqSxMkyWXh/jufmSGhKsiw9p2/eXwC+tNJyN
-	 SnuXuH3rDZk8bNxeuNNFP0PZDUjbjlYF8VdM2RhUDVNkBIwsjWEF/5drpEeNOUsqH60Ow
-	 KY75tw97bjric2JWb5js4aq0OX4oZrVELcWMS8xZRQBTag4R/aQS4WVEBTTUO5ZCSRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460882;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TzYF5fLATObnP5A4jSRpeGBjkmNDfRXdd6dt73v2BiE=;
+	b=Si5DIGcVQ00EGmYtgLOOLjOPceCX4J4DzQWgQ2wWsefJ65MipKS5ZBXFCXFszBtu840F
+	 oiNmWF7esp0Jj30xnlKeqe5f+o+7vmlyJvd2ETZJRj305mmXx+2tEVEuzuFOTH3UX5J0P
+	 pSZ3zegOzWs0YeT+RaRoQosmVfoc3r3XkinrJSp0w/wJKV0DPDVkXOsWw1gL1gby+317M
+	 iawOBI0Vzj2w9EQBzFlylXnrj35GvOV++eZCKGe3xxnADo186EdSEO57E2cf86E0Zf3lM
+	 JSztgFIXyqk7sTH4DrG1SywteHWx7Xw4ffbQJ5joH83Cj7Fy7qkXe/QbQk1R52bk8yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXzGSlfB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nbwNSNz1;
+	arc=none smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18182606A321;
-	Wed, 16 Dec 2026 22:28:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6018606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 22:41:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6018606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXzGSlfB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00D8A1F01567;
-	Wed, 16 Dec 2026 22:28:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797460084;
-	bh=Qmf2mUV/+nZlWuwsFDcViz9S/4I0kdbWQR9BTEbU49E=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=GXzGSlfBiWvWK4FcDeA7I2vrG5EDvfcvx3JkWeUZwt2PBpnmkK7boa2zneuaEej5n
-	 1vsPm2L9fp7Xyxffx/cog0BzhJzBYAZEKrbRv+0hiGmkBowkeUR/AKf4Dk/qXR/UrB
-	 MjgRY11nJ2K81tJmP7VQbNagh9Fe9DxFlJjEofKGwG7MrjUHyOwrddJ8Hy5CKQucg8
-	 1710UJap9xUOwdWSQyfXA30QNzEv9yeDMHsJvPxZWb8nBeKbEbGMmWYk4bftz7Um3P
-	 tlnaeZ33UCFWRJthBxisIkyZIa4wL+30CShkMP5zykNCq68frl8r79x66ylnqC4urM
-	 OqSyn+RG8q17g==
-Subject: Re: [PATCH net v3] net/sched: sch_frag: keep the fragment state off
- the per-CPU lock
-From: netdev-bot+sashiko@kernel.org
-To: jhs@mojatatu.com
-Cc: netdev@vger.kernel.org, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, bigeasy@linutronix.de, clrkwllms@kernel.org,
- rostedt@goodmis.org, linux-rt-devel@lists.linux.dev, stable@vger.kernel.org,
- victor@mojatatu.com, sashiko-bot@kernel.org
-Date: Wed, 16 Dec 2026 22:28:03 +0000
-Message-ID: <179746008358.3136.6539067553102843364@kernel.org>
-In-Reply-To: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
-References: <QDISC-R0QC.v3.r0.20261214121019-1@mojatatu.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nbwNSNz1
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-56031b4d70eso1463891cf.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 14:41:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797460881; x=1798065681; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TzYF5fLATObnP5A4jSRpeGBjkmNDfRXdd6dt73v2BiE=;
+        b=nbwNSNz1/AAanzIJxHdEAKkcF0x379Hryw7t85YdCbWzkjV5e24AoAybj5RJA8VwsR
+         aM2IwHZrXCKLg8Hc4srbq+11x8KOlPHX0UsvGpnAPriMfGZZ5j+X+pynVJtxJ+tJDHux
+         Kkw7lnYeGRqVaY0kDuh4mLX+wbnLFKcXINg8I85gSXWpdphA8EYXKkKNRzCV08mnzZZ9
+         duiel+z2ItWOnpTuOX4zHdUv3Ekq9D5XPkyGrQ9FFxTZ89ja5yIuxDR4FMXqJjdyhcqw
+         aMrSiLxngFeaQ91oCiv9M9iBoUG0cetczRg4aqzpq4NvUnSdhNxwUoYYIKfxAH4WDG+d
+         O/YA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797460881; x=1798065681;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TzYF5fLATObnP5A4jSRpeGBjkmNDfRXdd6dt73v2BiE=;
+        b=EN/O5M5YWXajGSj8dNiki2wasUs1hNyt6El9mRo/pt8fI8N56ljUE7XFxL0UIvf6CU
+         Z5wtuzbtxDMzetCkETl6/gkNbgmJdl18XG+XtIjoUz/pwbkCtwrJmzia8jPa+W6jJwxT
+         8FT/aep5Ihi9L+avD1+ApnFj/Gu57/2cynI1GX81H9Nqnm6WAkr/IK0gDyOWoxQ8YlbT
+         Z8cHlz6x9pt8RfE7WyPazvHyhjpp/QtFARKUF0sl95iMoGhdW86k+e7LaTM1p3rUmtfI
+         XCVr00SvmryKkmaiygkfEAuJ/kQC1XmdY2UBJiRlgS+YlHf2C5Kr25XHKgChnfdVEcPb
+         SEKw==
+X-Forwarded-Encrypted: i=1; AL+hErEHklk/ALAAfjudnXNt01h6ttoHcPIaeNBP6f6+YIs7Edaz2BF3IwaRjlasSv8/goe9kh5zx/Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKnBS/3gL2cQmiUPqlXgnqsGiasBjvZ8GpKgRIVWaodcyzw90C
+	pGR9nsMPlq8Hu2Vfe95GVt/fkTj034H1bGrgfWXPRk1TsQTlPnRV2G/p
+X-Gm-Gg: AZFdTZf4btyt8fuZ9oD0LMewwE/8elbZQrTnMio2sdxDXmnUCiPlnPKEN3XZNPhbHPI
+	Gaqpv1yv5B19KblilARcFEY5XahhGPeaKqbcVVYl+ar+voeo7nrCFfrjX8bZLNNa3Nh64SxaxTR
+	tGMsz4jo0+dZ6gA+EWUHhW2LLZiGFJuwXjCG5x7Mo4Ll1nPy8Bhb0hgHDDrhy2eeuSHq/wA6QW5
+	MRNmjel6IbIAgvBOJK45vM6+0XMQdiCmRO/5lNFjVYBIAWbJkmxSIWCTsktRmDJbr3ewu8hl4tY
+	XoYBJNIELA298vRQlyFSoOsgzXCbaVjVsoaN1okn0JHxpPg3h71RoULOhtGsoNb++Qqf8KKksh1
+	hqoOm6oR8GnBarMcdHjuUoU99MZ6TcEKCgjwRc/9Ym3qii4qYP2HJtT1gINwf8xdd8MY2XHXT/n
+	tBHB+88VepyjUEktE9HO+y9jY6IU0eUAJDnZRL/7z1uc0PSkJCh28kthwqSB7qtqUhECavWiSof
+	BmwA0uKFbxht6YnY2n4jaxNFAcWk8X6dja+Lq9puCo9PFMyakm0YeuT6ESuski89+BzjZ45jFaL
+	WymrIIpBXbAqdh/bSGYfVMAqyrxcfDxbGIPjxKsUg1h95tpdrTsxWKDkx0FcOKpT3GFDyfdE0Vn
+	9lA==
+X-Received: by 2002:ac8:5a42:0:b0:55e:afd7:a73b with SMTP id d75a77b69052e-5603fe1f92fmr59066611cf.21.1797460880433;
+        Wed, 16 Dec 2026 14:41:20 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0ccc85sm30181921cf.24.2026.12.16.14.41.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 14:41:19 -0800 (PST)
+Message-ID: <7cd4b300-8302-4a41-97f4-b05afa9f8e35@gmail.com>
+Date: Wed, 16 Dec 2026 14:41:15 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,82 +93,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.1 000/540] 6.1.196-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+ hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+ sr@sladewatkins.com
+References: <20261216145245.998752809@linuxfoundation.org>
+Content-Language: en-US, fr-FR
+From: Florian Fainelli <f.fainelli@gmail.com>
+In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On 12/16/26 06:44, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.1.196 release.
+> There are 540 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Fri, 18 Dec 2026 14:51:49 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.1.196-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.1.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+On ARCH_BRCMSTB using 32-bit and 64-bit ARM kernels, build tested on 
+BMIPS_GENERIC:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch's Fixes: tag is too narrow for one of the three bugs
-  its own commit message lists.
-
---
-
-net/sched: sch_frag: keep the fragment state off the per-CPU lock
-
-This patch drops the per-CPU sch_frag_data scratch and its nested-BH
-local_lock. The fragment state now lives in an on-stack sch_frag_state
-that embeds the fake dst, and sch_frag_xmit() gets it back from
-skb_dst() with container_of(). Re-entry through dev_queue_xmit() then no
-longer recurses on the lock or overwrites shared state.
-
-Link: https://lore.kernel.org/netdev/20260827092345.2301937-1-fouriezhang@tencent.com/
-Link: https://lore.kernel.org/netdev/179724002276.3136.13136276041353052247@kernel.org/
-
-> - on non-RT the nested call overwrites the shared state, so the outer
->   fragment loop resumes with the inner call's dst, cb and L2 header.
-
-[ ... ]
-
-> The fake dst has always been per call; only the bookkeeping attached to it
-> was per CPU.  The scratch and the re-entry path came with the fragment
-> support, so they predate the anchor; the nested-BH locking change turns the
-> re-entry into the recursive-lock report and the RT deadlock, and is where
-> the root_lock inversion enters.
-
-[ ... ]
-
-> Fixes: 20d677d389e7 ("net/sched: Use nested-BH locking for sch_frag_data_storage")
-
-[ ... ]
-
-> Cc: stable@vger.kernel.org
-
-[Severity: Medium]
-Should there be a second Fixes: tag for the non-RT overwrite listed as
-the third issue above?
-
-The per-CPU struct sch_frag_data and the this_cpu_ptr(&sch_frag_data_storage)
-scratch in sch_frag_prepare_frag() and sch_frag_xmit() come from
-c129412f74e9 ("net/sched: sch_frag: add generic packet fragment
-support."). So does the data->xmit() re-entry path.
-
-20d677d389e7 only added the local_lock_t bh_lock, the
-local_lock_nested_bh() calls in sch_fragment() and the
-lockdep_assert_held() in sch_frag_xmit(). Its message also says it does
-not change behaviour for !PREEMPT_RT.
-
-The commit message here already says the scratch and the re-entry path
-predate the anchor. Because stable selection works from Fixes:, trees
-that have sch_frag but not 20d677d389e7 (for example 5.15, 6.1, 6.6 and
-6.12) may not be flagged.
-
-Those trees would keep the case where a nested call through
-tcf_mirred_forward()->sch_frag_xmit_hook()->sch_fragment() overwrites the
-outer loop's saved dst, cb, l2_data and xmit.
-
-Could this add:
-
-Fixes: c129412f74e9 ("net/sched: sch_frag: add generic packet fragment support.")
-
-or else explain why the older trees do not need the non-RT part of the
-fix?
-
+Tested-by: Florian Fainelli <florian.fainelli@broadcom.com>
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/QDISC-R0QC.v3.r0.20261214121019-1%40mojatatu.com
+Florian
