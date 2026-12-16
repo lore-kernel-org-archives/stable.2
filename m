@@ -1,88 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418540;
-	b=hNZiHHVuoWGDWBwieB7AH/l4B6x8ec1fPAqrYKXUKPL/WvBDx/zT6WClqatzgvYw7zUU
-	 fCeapMdBP+hAcwZlE2X6IFT/WTLIALut9CtZxAh5Vfv6IyPMFSGzo8jy6S1+tUhcLY+Wx
-	 TjI3jJnC/AtVc70W4bEdqzIxi2g4VU1x66E+ihBMa/Cy+4KLc4TFDezvQv/4Xi0FYgbG9
-	 iih0Zsoz6+9VikfQV8IqC9KAfdciZGIzfoEWdENlbM6JxeN2AYVW8VjEkoBF8W1l8csf9
-	 D9OnVG4rEMGQVtK0pxIyAbL4mYCtgT1nd6CUHO5XPFNJnmz2H37j6LtqTz1KpunCsaQ==
+	t=1797418682;
+	b=d3BJTqW+cxstUZ4O6o4U2WpjHh4ncyLK1q2epyxl9+BeyiAxNYEjht74xmEJhRgTO5Uh
+	 fyGgqGinBYh7Rq2j+JXk32gYbE4GXgSrl0mbY7YK5c3WD4/VhqWGKU9BUuU4hlwApD1Vw
+	 OhjLQ7LBwRvPPxfK2+X+/1ljHZRDosmMwpUfasBN/Fpu7dMTmBG4pxBovnPHkjqvwebZc
+	 laBYayXotI+rwacZ8ia+LPSumGe8R4YlTj9nR99EdUWxBxF49UmR6vr7aOjoKPNUpR8xv
+	 wQAK8TaNUeI0aByQsTAgD472LLbmTQdfBdoNRuKC6/og/Ay3xaOe4YO7vvFlHPHrOgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418540;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=n652uLzhBOvX8HwZx6HW6e902B0MBxU62UhPv6iBe2o=;
-	b=4akeAQeQlPT89+DitguGksHPLq6EGT0VhKSLdIhyYzD1ASjcYPZJYa7P5ITntfUgbAZl
-	 v5xVh7G6AL07QuSHY+7vktiLdNvEcozLh7i7x1OadLrNvw7eIb5jdzxsMeWN//CsxXBXU
-	 JBXyer2RLs7ZOE+w1iEDcLZBenjyNTc35Mm3yloRrYNL3SME0YAd6fHOX7wuUmoUhqSFc
-	 i4pwMwYYY1TolAssOCABiQc4iKl8HD2oAoFMQWYH9O71y2oxITPxIqu7EAHV6Kd1CG9OO
-	 /6Me4xl8slxo5uLk9cRg8+tk5a+QWRPceGIZSu987YKZDEV+t2AJXVilAszyqpXyX8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418682;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=S5hON4vL4dPGMs+sk6BeSyOHXUm2dqbjZfIzsBD0coQ=;
+	b=vR5IUqsDEUcU+R7Tiz23+H0Wp/lFIWOh4CI7zOoGGhiYqa3ax8+QvK1VCS/FFLYZq7nX
+	 rKMiismr3h9H9nJSsEreRCdxQFm+Ie7EstoAQe9DatOFJt2pBxWQYaLycPnmndV24FDXB
+	 62b8TTbzQI8d+MTYkjGvuqrXyOA2Szyjc9RhenZulClililH8V/A46iL93AfvrrLOWjQv
+	 RSUmwe9+93iMWM7hF24SAA3v9+aNwK8g6lveA/9vSpMvsfVnHP7bcEZRHa5WJtJ0Llww4
+	 RviEzoYD6g+a5SS5Iql5CiJAUL010BpZgGNDVyVRK7/zgQgJVkjGHL7vzShirsUzVFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BkgYl2wj;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnMRGotZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6EA5606A31F;
-	Wed, 16 Dec 2026 10:55:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6EA5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19296606A31F
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:58:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BkgYl2wj
-Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8UMHI3191047;
-	Wed, 16 Dec 2026 10:55:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=pp1; bh=n652uLzhBOvX8HwZx6HW6e902B0MBxU62UhPv6iBe
-	2o=; b=BkgYl2wj1BfJauLf+55n+GJojudSGNiScTE2+3QmNBNM5mQ9hAgl2ieLS
-	d3eeJLuBUzIeHxlnQikrzchHlVEzo6/aD5GM6TRCvbaEla23vYHOWWIXfMosx0TE
-	hOKbbDmNxZjnLszYappT2JGY3A4YmKOTclOSmCreYZANpqq2ibTlUkmSnzluPa4j
-	hwFp+O7mNEn8nmL2jZ9K+qjiGz5k3RiRojtqELQB85fzbUWJ7/Bw6A994TtrlvN3
-	nyVIxuXlNooPPOR5VqI7CZu5XFfdLbFNZr0Jf4Xd8fqiPizOcmvynYAbhtJ8iJ/F
-	o1esdkBqcvMs00Z+eJe8RNf83B2JQ==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwdbet-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 10:55:29 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8JNSb3073955;
-	Wed, 16 Dec 2026 10:55:29 GMT
-Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvf8r16-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 10:55:29 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGAtSCP38601352
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 10:55:28 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id ADEEA5805F;
-	Wed, 16 Dec 2026 10:55:28 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 5BED058059;
-	Wed, 16 Dec 2026 10:55:24 +0000 (GMT)
-Received: from mahanta-jambigi.bl1-in.ibm.com (unknown [9.123.8.4])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 10:55:23 +0000 (GMT)
-From: Mahanta Jambigi <mjambigi@linux.ibm.com>
-To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: Jiri Pirko <jiri@resnulli.us>, Etienne AUJAMES <eaujames@ddn.com>,
-        Parav Pandit <parav@nvidia.com>, zhenwei pi <zhenwei.pi@linux.dev>,
-        Rosen Penev <rosenp@gmail.com>, linux-rdma@vger.kernel.org,
-        Mahanta Jambigi <mjambigi@linux.ibm.com>, stable@vger.kernel.org
-Subject: [PATCH rdma-rc] RDMA/core: keep the GID table alive for GID entry references
-Date: Wed, 16 Dec 2026 16:25:23 +0530
-Message-ID: <20261216105522.79998-2-mjambigi@linux.ibm.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cnMRGotZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 247CF1F00936;
+	Wed, 16 Dec 2026 10:57:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797418681;
+	bh=S5hON4vL4dPGMs+sk6BeSyOHXUm2dqbjZfIzsBD0coQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cnMRGotZg2iyZdT2q21WQKDTNWWAAL0gti5oh5SA5THngIYFEQoYSCygauQ0q7ZgL
+	 HgVmHnwBnTx5q5NlVUEOLi2KHHTCaF4Ria2wbENxyFS/VqAJhLhZ/BhME+NoKlDvJG
+	 oh8GdkYuc14EhDvXyk+EYk8/Y24SdXE+2htSELA9ID4SvMuTs6IBSrb1AJgLaVRLUK
+	 AjQyf7zjbYP14U2r8EtJjV8RE5pl3bFgW9XvCuAP4u88dHPpXnZ5e0ijSEYfChBG3f
+	 p4Q1oDBW0E/dfUwBRnlr4Yahn+o4XQq1FuTYx55SkzDb1p5ei97nqswfNFMNCPXwq+
+	 cA+bXWzDJll5Q==
+Date: Wed, 16 Dec 2026 10:57:55 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Hugh Dickins <hughd@google.com>, David Hildenbrand <david@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	Hang Zhengyang <hang.zhengyang1010@gmail.com>, stable@vger.kernel.org, Rik van Riel <riel@surriel.com>
+Subject: Re: [PATCH v2] mm/mincore: use correct swap entry for large swapped
+ out shmem folios
+Message-ID: <ayJuigGTMPARjoVd@gremlin>
+References: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
+ <32098079-8c15-4a07-973a-f5fc52d50409@linux.alibaba.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,193 +62,121 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b226e22 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=K7jB8_BtS57gnBk5RlMA:9
-X-Proofpoint-ORIG-GUID: QIuKk4yVGjkFPYJ2l0oST-jd5A2GxV-K
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX8tunVzwj8rzb
- kBUw8uJ+w5zilj28laqGeTshm1rmRzHTcoeOWDJ3qJp2J4rTtD4jNk8j1e8pIkXbvrB8eQhy3uy
- rzEvV6OndzPTvLmIlODi/FYQuVe+lGA=
-X-Proofpoint-GUID: fjqdIKWszgNe2FH1D_fYQY5J5lt0Ml7r
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX04ZxPBloQdTn
- dW2DuF14X4xWnrB83/FtF1jtKv7hE2XIXX4NLhcYyLrJJHAMBi4Mf96wUYNJJlJ2Ct0uLu5thlS
- /AugMHgVrXYJ3zNrDFmPSnz7sYuDZakm2hSI++NDI8PxGJX9GN4RKrAWIKSvDw1LI1B3pKLJEjc
- 4GYwuhDoEWfNjT7wq8+eQl9FnqN1NVQAhRk+k9GoIintUstOrEvjiogFSWjP3mqzmqYFZqHZpk9
- e93uugl3vwvxrk03tFQkxqf3ZwnJWPNsnPGCS30PQOOVuzPSFcI9zcahtZY/vM5t2EGI8hDiype
- RHaCFEWdqaPno5TUAhGyLHXlraSxH/xxQ6phxHoFTIPkKdoidl5jxNXGK+Is6s3REosRFy1OG2V
- WhyD38592dMVnpL8Xg4tzF+ngmQOuVkxTjhvuJbD5AZCqp+AaqQbAJi/BtLk6udTjWLtuiNolV5
- jwknbWKOtwW5EaOOVlQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1011
- priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160041
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <32098079-8c15-4a07-973a-f5fc52d50409@linux.alibaba.com>
 
-free_gid_work() re-derives the GID table from
-device->port_data[port].cache.gid. A client can hold a GID attribute
-reference (rdma_get_gid_attr()/rdma_hold_gid_attr()) past device
-unregistration; release_gid_table() warns about the entry and frees the
-table, and gid_table_release_one() then clears cache.gid. When the
-client later drops its reference, the delayed free_gid_work() runs
-without a table and dereferences NULL in mutex_lock(), panicking the
-kernel.
+On Wed, Dec 16, 2026 at 10:34:46AM +0800, Baolin Wang wrote:
+>
+>
+> On 12/16/26 12:46 AM, Lorenzo Stoakes (ARM) wrote:
+> > A swapped out large shmem folio is stored in the page cache as a single
+> > multi-index entry, which however contains the swap entry of its first page
+> > only.
+> >
+> > mincore_page() as a result incorrectly looks up this entry for every page
+> > in the folio's range and checks the swap cache for the first entry only,
+> > thus misreporting residency.
+> >
+> > This is an issue as the swap cache may contain only some of the folio's
+> > pages if it is partially swapped in.
+> >
+> > For instance, madvise(..., MADV_WILLNEED) could read in only the first page
+> > of a folio, after which mincore() reports the entire range as resident.
+> >
+> > Fix this by introducing shmem_swap_entry() and using it in mincore_page().
+> >
+> > This function looks up the entry and its order under the i_pages lock and
+> > offsets the swap entry to that of the page at the specified index.
+> >
+> > While here, de-duplicate shmem swap sub-entry lookup with
+> > shmem_swapin_folio() in shmem_swap_sub_entry().
+> >
+> > Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> > Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+> > Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
+> > Cc: stable@vger.kernel.org
+> > Reviewed-by: Rik van Riel <riel@surriel.com>
+> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> > ---
+>
+> LGTM.
+> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
 
-Give the table a reference count, store it in the GID entry and take a
-reference for every entry. release_gid_table() drops the owner reference
-and the table is freed when the last entry is freed, after the table
-lock is dropped in the work path. The release-time leak scan runs under
-table->lock so it cannot race a concurrent entry free, and the work uses
-entry->table instead of looking it up through port_data. The dev_dbg()
-in the free path is dropped: it dereferences the device, which may
-already be freed when the delayed free runs.
+Cheers!
 
-Found by code inspection; reproduced by holding a GID attribute
-reference across device removal: the release reports the GID entry ref
-leak and the delayed free oopses in mutex_lock().
+>
+> > v2:
+> > * Factored out a helper for offsetting into a large swap entry and used it in
+> >    shmem_swapin_folio(), as per Baolin.
+> > * Collected Rik's Reviewed-by, thanks.
+> >
+> > v1:
+> > https://lore.kernel.org/r/20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org
+> > ---
+> >   include/linux/shmem_fs.h |  1 +
+> >   mm/mincore.c             |  5 +++-
+> >   mm/shmem.c               | 66 ++++++++++++++++++++++++++++++++++++++++++++----
+> >   3 files changed, 66 insertions(+), 6 deletions(-)
+> >
+> > diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
+> > index f89b4b151133..fecdc466a614 100644
+> > --- a/include/linux/shmem_fs.h
+> > +++ b/include/linux/shmem_fs.h
+> > @@ -171,6 +171,7 @@ static inline void shmem_uncharge(struct inode *inode, long pages)
+> >   #endif
+> >   extern unsigned long shmem_partial_swap_usage(struct address_space *mapping,
+> >   						pgoff_t start, pgoff_t end);
+> > +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index);
+> >   /* Flag allocation requirements to shmem_get_folio */
+> >   enum sgp_type {
+> > diff --git a/mm/mincore.c b/mm/mincore.c
+> > index 0fe50f8a7e62..1e4e8ab3bc57 100644
+> > --- a/mm/mincore.c
+> > +++ b/mm/mincore.c
+> > @@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
+> >   		return 0;
+> >   	if (xa_is_value(folio)) {
+> > +		softleaf_t entry;
+> > +
+> >   		if (!shmem_mapping(mapping))
+> >   			return 0;
+> > -		return mincore_swap(radix_to_swp_entry(folio), true);
+> > +		entry = shmem_swap_entry(mapping, index);
+> > +		return mincore_swap(entry, true);
+> >   	}
+> >   	present = folio_test_uptodate(folio);
+> >   	folio_put(folio);
+> > diff --git a/mm/shmem.c b/mm/shmem.c
+> > index a5713109c843..783e4ac07471 100644
+> > --- a/mm/shmem.c
+> > +++ b/mm/shmem.c
+> > @@ -1238,6 +1238,66 @@ static bool shmem_free_swap(struct address_space *mapping,
+> >   	return nr_pages;
+> >   }
+> > +/*
+> > + * A large swap entry is that of the first page in its range, so if index points
+> > + * to the middle of it, offset it to get the sub entry.
+> > + */
+> > +static softleaf_t shmem_swap_sub_entry(softleaf_t swap, pgoff_t index,
+> > +		int order)
+> > +{
+> > +	pgoff_t offset;
+> > +
+> > +	if (!order)
+> > +		return swap;
+> > +
+> > +	offset = index - round_down(index, 1 << order);
+> > +	return swp_entry(swp_type(swap), swp_offset(swap) + offset);
+> > +}
+>
+> Thanks. I like this. :)
 
-Fixes: b150c3862d21 ("IB/core: Introduce GID entry reference counts")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
----
- drivers/infiniband/core/cache.c | 42 +++++++++++++++++++++++----------
- 1 file changed, 29 insertions(+), 13 deletions(-)
+Great :)) you are a man after my own heart, then! :P It's always (genuinely)
+pleasurable to see an abstraction make the code a little clearer/less
+duplication.
 
-diff --git a/drivers/infiniband/core/cache.c b/drivers/infiniband/core/cache.c
-index 647a547e2d7f..3c65e989bd4a 100644
---- a/drivers/infiniband/core/cache.c
-+++ b/drivers/infiniband/core/cache.c
-@@ -84,6 +84,7 @@ struct roce_gid_ndev_storage {
- 
- struct ib_gid_table_entry {
- 	struct kref			kref;
-+	struct ib_gid_table		*table;
- 	struct work_struct		del_work;
- 	struct ib_gid_attr		attr;
- 	void				*context;
-@@ -97,6 +98,7 @@ struct ib_gid_table_entry {
- };
- 
- struct ib_gid_table {
-+	struct kref			kref;
- 	int				sz;
- 	/* In RoCE, adding a GID to the table requires:
- 	 * (a) Find if this GID is already exists.
-@@ -234,14 +236,18 @@ static void put_gid_ndev(struct rcu_head *head)
- 	kfree(storage);
- }
- 
--static void free_gid_entry_locked(struct ib_gid_table_entry *entry)
-+static void free_gid_table(struct kref *kref)
- {
--	struct ib_device *device = entry->attr.device;
--	u32 port_num = entry->attr.port_num;
--	struct ib_gid_table *table = rdma_gid_table(device, port_num);
-+	struct ib_gid_table *table =
-+			container_of(kref, struct ib_gid_table, kref);
- 
--	dev_dbg(&device->dev, "%s port=%u index=%u gid %pI6\n", __func__,
--		port_num, entry->attr.index, entry->attr.gid.raw);
-+	mutex_destroy(&table->lock);
-+	kfree(table);
-+}
-+
-+static void free_gid_entry_locked(struct ib_gid_table_entry *entry)
-+{
-+	struct ib_gid_table *table = entry->table;
- 
- 	write_lock_irq(&table->rwlock);
- 
-@@ -265,8 +271,14 @@ static void free_gid_entry(struct kref *kref)
- {
- 	struct ib_gid_table_entry *entry =
- 			container_of(kref, struct ib_gid_table_entry, kref);
-+	struct ib_gid_table *table = entry->table;
- 
- 	free_gid_entry_locked(entry);
-+	/*
-+	 * del_gid() only runs while the device owns the table, so dropping
-+	 * the entry reference here cannot be the last table reference.
-+	 */
-+	kref_put(&table->kref, free_gid_table);
- }
- 
- /**
-@@ -281,17 +293,17 @@ static void free_gid_work(struct work_struct *work)
- {
- 	struct ib_gid_table_entry *entry =
- 		container_of(work, struct ib_gid_table_entry, del_work);
--	struct ib_device *device = entry->attr.device;
--	u32 port_num = entry->attr.port_num;
--	struct ib_gid_table *table = rdma_gid_table(device, port_num);
-+	struct ib_gid_table *table = entry->table;
- 
- 	mutex_lock(&table->lock);
- 	free_gid_entry_locked(entry);
- 	mutex_unlock(&table->lock);
-+	/* the table may be freed here, after its lock is released */
-+	kref_put(&table->kref, free_gid_table);
- }
- 
- static struct ib_gid_table_entry *
--alloc_gid_entry(const struct ib_gid_attr *attr)
-+alloc_gid_entry(struct ib_gid_table *table, const struct ib_gid_attr *attr)
- {
- 	struct ib_gid_table_entry *entry;
- 	struct net_device *ndev;
-@@ -312,6 +324,8 @@ alloc_gid_entry(const struct ib_gid_attr *attr)
- 	}
- 	kref_init(&entry->kref);
- 	memcpy(&entry->attr, attr, sizeof(*attr));
-+	entry->table = table;
-+	kref_get(&table->kref);
- 	INIT_WORK(&entry->del_work, free_gid_work);
- 	entry->state = GID_TABLE_ENTRY_INVALID;
- 	return entry;
-@@ -443,7 +457,7 @@ static int add_modify_gid(struct ib_gid_table *table,
- 	if (rdma_is_zero_gid(&attr->gid))
- 		return 0;
- 
--	entry = alloc_gid_entry(attr);
-+	entry = alloc_gid_entry(table, attr);
- 	if (!entry)
- 		return -ENOMEM;
- 
-@@ -776,6 +790,7 @@ static struct ib_gid_table *alloc_gid_table(int sz)
- 		return NULL;
- 
- 	table->sz = sz;
-+	kref_init(&table->kref);
- 
- 	mutex_init(&table->lock);
- 	rwlock_init(&table->rwlock);
-@@ -790,6 +805,7 @@ static void release_gid_table(struct ib_device *device,
- 	if (!table)
- 		return;
- 
-+	mutex_lock(&table->lock);
- 	for (i = 0; i < table->sz; i++) {
- 		if (is_gid_entry_free(table->data_vec[i]))
- 			continue;
-@@ -799,9 +815,9 @@ static void release_gid_table(struct ib_device *device,
- 			  dev_name(&device->dev), i,
- 			  kref_read(&table->data_vec[i]->kref));
- 	}
-+	mutex_unlock(&table->lock);
- 
--	mutex_destroy(&table->lock);
--	kfree(table);
-+	kref_put(&table->kref, free_gid_table);
- }
- 
- static void cleanup_gid_table_port(struct ib_device *ib_dev, u32 port,
--- 
-2.50.1 (Apple Git-155)
+Thanks for the suggestion!
 
+--
+Cheers, Lorenzo
