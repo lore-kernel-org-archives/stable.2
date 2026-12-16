@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441167;
-	b=i/zLH3Y1PmBjJiux7qXeZwQsaYRSJltyg4Yq6LY/Z4gwbXP/tPd9gsQOWJF/8XltT3XF
-	 lXkoxJ3d/QcRMKxeEeVoubGbPxmI3ISCraNsBFoepzO4+bhvLa0ltdOT+kz6X/NuTNJUq
-	 NsApJxpX5P2xsZI01MAIXEEbf3n1sNb/87Q0THalzfzXcoZI0YwB3mcavgeG+JTiyjI+5
-	 mCVc3Azw1tNX8slO9j4nh8uJEUWjTvhaX2+6M3EXbbR4Wl4T7KsGOvsnbbPXY+5n1JdzB
-	 VhnU2Ca6qhwrq8cHYxmOvUjO8fTSGPhAz3z8U4iiDxdYOjDoR9WrZxSgw0+9UZU2SGQ==
+	t=1797441168;
+	b=cMi8YXPHuTbD8LkQPyEPAJ/JNT7m/NECfCv91zbndeukNvVwZEXLsktwfzB6j+T96UWO
+	 BBhJTvspiTMVcwjLds3xdGjULvGq/6/OatgPgAkLynhxcQkqPGJA2nCgLmtMG50gG8Q1+
+	 k9YbLyvybxT1Uca9LioqTkuULlhmrF04X/pU03cfOIgAWshFojAEiDIt8/pW/eXLgPjVG
+	 Y0LvRxzSGlR+cGbkOmDqwL1YxwEM/ywK7oA2Dcw3Dm76Q9Z8z9qo5PGGKK7hGC4Y7t7Eq
+	 duuGKA4Z+h7qmkbAdAa63x99Pei7djJKb0eMdw8cJ4rK/XKT+MxTmE1volcR8gEXdzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441168;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=IsXEV6UnaZSsQi45/UMLk64Bq5NCeVXB9pOcJ4ejGdY=;
-	b=fQ/o6WgnZGElwzvjf/BmAeC3rR6kb2RH9v3jWtr9jt7w2RU7qxFfCxLSQfQa6lbAAN77
-	 HDyhdwzH1+e10uPyJ9Bjp5mQf8wRbhqwnEqqLgoJ3jHkVkyRIgRGKE9OMnXpNavjjlZR8
-	 P0XBKRnu52OP2oe2dLC2z4Aht4rzvMLW0O2JcWR9Fsu3XfRM6qwP/BMgnlCLsN8xDC3QT
-	 yKOJdatEdwm7a31oiqvmDUr7xMqR2Nr1OK6Nm9ilu9vLuo0MiEula83918LZH/NSJoGPn
-	 2FR2Kum1ufWdTktkRZUBUW2JBabB2tllM3zilKW76v+dSDF8oN59jFrcxahtM54r3sw==
+	bh=n0ez/WxSgueC6tgyMMO+Mz1x8TiGTRzlGt/u7bU4T78=;
+	b=Exd1FVR/GxQlspswPVigjLXsa0Gk1Gszs6sR3m+LZxGEwphJJXHy6iAr+Wjlwi7wQ+1m
+	 3rGgigTLSYKbxS0FeQvqVBflAi28Uy80+GyWyYBm6X9OfF4YiXUMKIXbWthaqYU5eRKkM
+	 rmWcLhSyFA/DqphuViqUnSfjpaJ+c9R0Px8HYQ7alhIKRjhfVxz724GrOwlPYyTPGwsGE
+	 XYoIPi4HJmkunJEZ5TTkVYq0D0fE1CNrSNrdfW+GM7pBKU63b+tJNy0hIug/N9beGmwUs
+	 vmdU5hyxZb3H5Q0JLIHZMYdeMK1dPNHb2ydQHjJbxlWMwD2D8KZMOl6XPHfhREG7qew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ionos.com;
 	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=ijIP+Oaq;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=RqVlos+B;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C15606B75A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11A29606B77E
 	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:12:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30C15606B75A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11A29606B77E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=ijIP+Oaq
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so18857075e9.3
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=RqVlos+B
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so1680076f8f.3
         for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:12:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797441165; x=1798045965; darn=vger.kernel.org;
+        d=ionos.com; s=google; t=1797441166; x=1798045966; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IsXEV6UnaZSsQi45/UMLk64Bq5NCeVXB9pOcJ4ejGdY=;
-        b=ijIP+OaqnBBFYNm4+VAYWePwqA3QAF8qrgiqKi46I7neHr+HOGdHHansUcrNUGE8CI
-         OHzsdfgmzBRheEVvBZnS7BkHwCfPwmFtIyOJPxpn4NbkapWM/J5GBLEA1Ggr4GKMXCVW
-         6TR42cNY5kDRtgusu+xKoOZSZBMUtSNwL/JqEK/RWkVr+r9DaHXfMbUI6BaWVILGOaX1
-         v9H/KRNf6gRLQDU+/+OfCS5sC4u/nf0PfqwFX354QRMeFze5zk4L/s9QYB9WKPXExoXM
-         hWXuUhutlj+nHlKYMlcq+bsXTSwMe60qpToZHm82SNGg78nzi5LOCien1VHrM+6XkA8J
-         hM8A==
+        bh=n0ez/WxSgueC6tgyMMO+Mz1x8TiGTRzlGt/u7bU4T78=;
+        b=RqVlos+BWu39p0C/mmvGZLJ2dPvxaJxubxdXxXN54r5XNA9O+dMiU3yvDCSooA3Lya
+         xct6i/7Zpgiwd5gm0ByUC/QCspYW0hViuoiM3eQHVVzsNM3+sO9K7WurhsjnL30IsR40
+         ilYcemb6zEbvDSXwKAxPgaIbGbjqYVhcJ8KmNH4ZumjN8iS7W4QmEix+ejpePVWM6cS+
+         Sj0SgrKqU/GLVyiAwn+U/JagUbcmfyKB+hXpoomBVzVQNh2Secgw2DDZqWx923fhE2YP
+         NPfPmzZLvyMKkGsTxx+grZdnel2wD+PT0cCZzrFMOHchfTWuQ/PdzteQFXltnUYMeaiS
+         NJOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797441165; x=1798045965;
+        d=1e100.net; s=20260707; t=1797441166; x=1798045966;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IsXEV6UnaZSsQi45/UMLk64Bq5NCeVXB9pOcJ4ejGdY=;
-        b=dfznG1HETkEHP4Bf02ZFYATVObbdYUrhlYOWd0wyryidBWnO5feWen8wGMZY2Z2CJm
-         dV9jUhFueHBfyHLO2w0cKNnOKsw2iKIlw7PFgZrnpGqdf1Pd+YIH9BBhtfCszRfI183E
-         vLltdt7Dc7HKRcacN8z+/aCiMRhIG+mLBbYsLObGHmpgI2xOEBWdPYiK66baKGCDR+o9
-         2h+rEbUwMtiEgs/CJB/W2k7GraNzocpo5EX3ol/9SdZ0SC7cc7n1xWXlRcJJHcx0WWH6
-         HCMtZcxltfG7HZqVixMEDteGDfGCo/vP9XA3IW/Kn86/mIysD9+TchyfaISGRTIKVi4f
-         50Zw==
-X-Forwarded-Encrypted: i=1; AL+hErEcFZPAxJxQbw2E8UmcIsCDOLgn5ssdliBh1ALBYy4zonjgm8zh1kBc5S4FBWDi27VwAcSZEc0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG70olR05M2qV3jsGzfHXoF0mutnSIPXZdW45/wo4Fyiq8SphuL
-	xVGpBOIG/qyt6ZNm3yhfMI1TwahKnxG/QT4Ks9uk0pJi+UDOF1VMFogXGhyHriJovfE=
-X-Gm-Gg: AZFdTZdOdQSDxBdqeQxJuuSEc6xBCflLLNN4pNC3Tszpp+TBxRSiRHWtduQJ/Wy8WEr
-	AlbwHWVOqp6bpXbKxl5UIyI9E/G6mcuVLlrcGPebffiXx2y2tnBiZWIKT6FCyAF4ceo6XQUOSHc
-	WC2K9b3xlBrD+kzHCLDR+kbo5to+Zvw2WuYs1EBFOTkwLvzsY0f6nosRvpD4RheNpFrchFUwCyT
-	6FGn7mQ4w/OgnhyHP6igg77xzo56sGMM6iEIHMnbm5muOEhnVNqcg7Y+GjsynvVd+TYocIhECiN
-	SdrB31qsNW/fWZaf2tJ8OjMBC96758eIQfqpeVEYfCy3vJRd5wg7pUwdtGXmJoy/cRvv8iTXOgD
-	FxESD2VcVVM661meWCsgl8MzukioPzUuBT1V2aPEyBTzxwhji5a6nelh3uVd8AbBV+pKGFHJTOf
-	cu2LXJ9xXx4kz4tqmr6ODGm2N8QwFBANTDK/uiuGPERiyImtALjre+RQFN4HZQBhr0al0cheZPa
-	i5qMGMdR7SpgMaDGvbHhqyBXmktAkq60XZ/m5Ym8uIBPInGc1h2azyEovytPIdqEN7bskh6kYtw
-	aKLnp3hCgjP5kEV2rnaxt/9GZJm+b+dajyJGSveW2cLdgTYE8oXk6o/2imyBlS24tSv0NWDXvy9
-	lnu4Lp7Scfl9CWpxftsr+p0WEb4nmv3pwHT+ykj/6d1TSkXzp1ZpNecvqnacKle8GWs7v9B4=
-X-Received: by 2002:a05:600c:8584:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bd936c5d62mr49194035e9.24.1797441165616;
-        Wed, 16 Dec 2026 09:12:45 -0800 (PST)
+        bh=n0ez/WxSgueC6tgyMMO+Mz1x8TiGTRzlGt/u7bU4T78=;
+        b=d5MbNrtrbqYLPzsQCE8ch2vF6C6f0RFwmowUr761oWEnFdQRsm0/CHhAhNJHQY1Bft
+         vi7ewrdRVs21y2xvv/15hpPhzVztAvaPA9Z9Iy/YBqD5/kInF66mxvOTv0gkQEHNnVnQ
+         DWWEijB+kQF83WFC4yIo5zBxmMDekHokPlOhfwb2lrtshMBM2q7xkPAJiicM81fuc7Tt
+         wxr1ElS7DeCYODLWVIg9Nfm7Pvm74OZziG9JUiBLAFsi1A8y6TrMYbNDor7oWLTS8tsH
+         JabZpzMF2QkEMSgAPPtA05kS/UYVUVMj1u6RpzHLDe2yLkd611sx7UBfZiCWwxcdEHf2
+         2/GA==
+X-Forwarded-Encrypted: i=1; AL+hErGHX0BWfs+tCfK15+RrE6jnja8TRXFgk9mWcFYYE1j6M1zhufNyMB37Mw24BqSfRF24/SSnnW4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHh6U1aEgb8kRz8aecBkE13KWOXo7x3GY5zjv5A/g6IFGOWzJRh
+	P+QFR/zCQzc7ubfCyx4bzipIFU2GmFsaeRcH9VW5SWjitPkO3Xea1Cnm1yx2yEdVecI=
+X-Gm-Gg: AZFdTZczNaSfRY3OuvMKgnAnxtmbaP9ICIdb4HD4hq3bUyu4jSt4OZ4dxylnLWRd2Ho
+	UGV4ZGlgPdLpZrlAm3gsGpmoHMMYJcIGSMR35eo7rcr+OTkbPm2NecFnNLudUdDmqAZ2wv2GaWO
+	XR/JLEHDRHwq1SN4GQatjrvXwjMJSTLSYHVJMx+ZtgTRlChcNDnVpg68ONc1vUBtL09jsSIwwSV
+	Be4S3W/Cg8jZyCPWKxy5b/avgMeICEvqIlDg0MxGFnDA/9elB96yxZjHOzIqBxf8A20hST15DV7
+	0WJoAS9gKfH3PvqfDWpE1MGcMzlhFD2vV/ktue46a5Z8PaFYDE8O2tOc13ciShGylqCNxDN6Tsf
+	UHqnSCcGV8KdGZJ6Rm81nPl9jrIHrjohHjJ6L9B1vfWyh0lIeU069eJh5wCedkyVfYqopgdueAD
+	hVH/hH3jXl43o4TdOLdVjuZo5XJDRBTUZCzQmvsRmFhos8/6inaunKozBjAVu1J42SxBUlQfqHh
+	xMu22AFSlEzXiTpyscbYfuFUBGmEapkrjAdBBRzzFYqkP4biazgl9ygL6xen2e5H2A6uzYXp5/W
+	vU5TqXhObUwGHwxlY9J7FF3cCjsvG7qPqXYStwmZlOOeuVk/A46pF5iAu6YWr582cD4nCRtfbyS
+	CkRMnPyOYv9O+BisE2r8L/T9kpuw3T7dtAUDdoVMhK44yU0nRqnW+DmPsc6yHjbuN7ZC/A5A=
+X-Received: by 2002:a05:600c:8284:b0:4bd:7f96:5f0d with SMTP id 5b1f17b1804b1-4bd92d3c0e5mr62198535e9.24.1797441166391;
+        Wed, 16 Dec 2026 09:12:46 -0800 (PST)
 Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
         by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfc1e6csm115803335e9.6.2026.12.16.09.12.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 09:12:45 -0800 (PST)
+        Wed, 16 Dec 2026 09:12:46 -0800 (PST)
 From: Max Kellermann <max.kellermann@ionos.com>
 To: idryomov@gmail.com,
 	amarkuze@redhat.com,
@@ -87,9 +87,9 @@ To: idryomov@gmail.com,
 	linux-kernel@vger.kernel.org
 Cc: Max Kellermann <max.kellermann@ionos.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 15/16] ceph: put the split realm if the snap trace is bad
-Date: Wed, 16 Dec 2026 18:12:23 +0100
-Message-ID: <20261216171224.1546604-16-max.kellermann@ionos.com>
+Subject: [PATCH v3 16/16] ceph: look up split inodes before taking snap_rwsem
+Date: Wed, 16 Dec 2026 18:12:24 +0100
+Message-ID: <20261216171224.1546604-17-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216171224.1546604-1-max.kellermann@ionos.com>
 References: <20261216171224.1546604-1-max.kellermann@ionos.com>
@@ -104,32 +104,236 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For a SPLIT, ceph_handle_snap() holds a reference on the new realm
-until the snap trace has been applied.  If ceph_update_snap_trace()
-fails, it jumps to "bad" and leaks that reference.
+Since commit bca9fc14c70f ("ceph: when filling trace, call
+ceph_get_inode outside of mutexes"), handle_reply() instantiates the
+target inode before taking s_mutex and snap_rwsem, and the inode stays
+I_NEW until ceph_fill_trace() runs under snap_rwsem.  Likewise, since
+commit 27171ae6a0fd ("ceph: must hold snap_rwsem when filling inode
+for async create"), ceph_finish_async_create() holds I_NEW across
+down_read(&snap_rwsem).
 
-Put it on that path, too.
+ceph_handle_snap() looks up the inodes listed in a realm split while
+holding snap_rwsem for writing, and ceph_find_inode() waits for I_NEW
+to clear.  If a split from one MDS names an inode that a reply from
+another MDS is instantiating, both workers deadlock:
 
-Fixes: a68e564adcaa ("ceph: blocklist the kclient when receiving corrupted snap trace")
+  ceph_handle_snap()  holds snap_rwsem (W), waits for I_NEW in ilookup5()
+  handle_reply()      owns I_NEW, waits for snap_rwsem
+
+Other MDS workers that need snap_rwsem then block until the MDS evicts
+the client.
+
+The deadlock (and the eviction) look like this on a downstream kernel,
+where handle_reply() takes snap_rwsem in ceph_handle_snap_trace():
+
+ INFO: task kworker/15:0:5852 is blocked on a mutex likely owned by task kworker/10:1:200.
+ Showing all locks held in the system:
+ 1 lock held by khungtaskd/164:
+  #0: ffffffff8fe5ee60 (rcu_read_lock){....}-{1:2}, at: debug_show_all_locks+0x2c/0xeb
+ 4 locks held by kworker/10:1/200:
+  #0: ffff88811eae6958 ((wq_completion)ceph-msgr){....}-{0:0}, at: process_one_work+0xdd5/0x1390
+  #1: ffff88810e6b7cc0 ((work_completion)(&(&con->work)->work)){....}-{0:0}, at: process_one_work+0x745/0x1390
+  #2: ffff8884156bc098 (&s->s_mutex){....}-{3:3}, at: mds_dispatch+0x1c61/0x6c20
+  #3: ffff888192a613d0 (&mdsc->snap_rwsem){....}-{3:3}, at: ceph_handle_snap_trace+0x93/0x6d0
+ 3 locks held by kworker/11:1/201:
+  #0: ffff88811eae6958 ((wq_completion)ceph-msgr){....}-{0:0}, at: process_one_work+0xdd5/0x1390
+  #1: ffff88810e6bfcc0 ((work_completion)(&(&con->work)->work)){....}-{0:0}, at: process_one_work+0x745/0x1390
+  #2: ffff888192a613d0 (&mdsc->snap_rwsem){....}-{3:3}, at: ceph_handle_snap+0x388/0xff0
+ 3 locks held by kworker/15:2/4552:
+  #0: ffff8881001db358 ((wq_completion)events){....}-{0:0}, at: process_one_work+0xdd5/0x1390
+  #1: ffff888269857cc0 ((work_completion)(&(&mdsc->delayed_work)->work)){....}-{0:0}, at: process_one_work+0x745/0x1390
+  #2: ffff8884156bc098 (&s->s_mutex){....}-{3:3}, at: delayed_work+0x37a/0x640
+ 3 locks held by kworker/15:0/5852:
+  #0: ffff888192ac2d58 ((wq_completion)ceph-cap){....}-{0:0}, at: process_one_work+0xdd5/0x1390
+  #1: ffff888310fafcc0 ((work_completion)(&s->s_cap_release_work)){....}-{0:0}, at: process_one_work+0x745/0x1390
+  #2: ffff8884156bc098 (&s->s_mutex){....}-{3:3}, at: ceph_cap_release_work+0x24/0xb0
+ 1 lock held by stat/7173:
+  #0: ffff888362e9b1d8 (&type->i_mutex_dir_key#7){....}-{3:3}, at: walk_component+0x2a5/0x500
+ 2 locks held by less/7760:
+  #0: ffff8881d092a0a8 (&tty->ldisc_sem){....}-{0:0}, at: tty_ldisc_ref_wait+0x24/0x80
+  #1: ffffc900068502f8 (&ldata->atomic_read_lock){....}-{3:3}, at: n_tty_read+0x37c/0x1230
+ 1 lock held by spawn/7761:
+  #0: ffff888193a0f268 (&type->i_mutex_dir_key#9){....}-{3:3}, at: walk_component+0x2a5/0x500
+ ceph: [85157a41-0d37-4e41-934e-bf96345b7ef6 74974529]: mds0 hung
+
+Look up and pin the split inodes before taking snap_rwsem and drop
+them after releasing it.  The realm changes are still applied in one
+write-locked section; skipping I_NEW inodes instead would lose their
+split update.  Inodes instantiated after the lookup are looked up
+again under snap_rwsem; if one is still I_NEW, release snap_rwsem,
+wait for it and retry, so it cannot be filled with the old realm after
+the split.  If its instantiation failed, it is looked up again.
+
+Fixes: bca9fc14c70f ("ceph: when filling trace, call ceph_get_inode outside of mutexes")
+Fixes: 27171ae6a0fd ("ceph: must hold snap_rwsem when filling inode for async create")
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
- fs/ceph/snap.c | 2 ++
- 1 file changed, 2 insertions(+)
+v2:
+- look up missing inodes again under snap_rwsem without waiting for
+  I_NEW, so inodes instantiated during the lookup are still moved
+- allocate the inode array with __GFP_NOFAIL instead of dropping the
+  SPLIT silently on failure
+v3:
+- wait for inodes that are still I_NEW after looking them up again,
+  with snap_rwsem released, and retry instead of skipping them; look
+  up again inodes whose instantiation failed meanwhile
+- check the realm info before allocating and looking up inodes
+---
+ fs/ceph/snap.c | 83 ++++++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 71 insertions(+), 12 deletions(-)
 
 diff --git a/fs/ceph/snap.c b/fs/ceph/snap.c
-index a3d44b8f38ef..d1fcc06284ac 100644
+index d1fcc06284ac..5187e9646f4c 100644
 --- a/fs/ceph/snap.c
 +++ b/fs/ceph/snap.c
-@@ -1175,6 +1175,8 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
- 	if (ceph_update_snap_trace(mdsc, p, e,
- 				   op == CEPH_SNAP_OP_DESTROY,
- 				   NULL)) {
-+		if (op == CEPH_SNAP_OP_SPLIT)
-+			ceph_put_snap_realm(mdsc, realm);
- 		close_sessions = true;
- 		goto bad;
- 	}
+@@ -1045,6 +1045,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 	struct ceph_mds_snap_head *h;
+ 	u32 num_split_inos, num_split_realms;
+ 	__le64 *split_inos = NULL, *split_realms = NULL;
++	struct inode **inodes = NULL;
+ 	u32 i;
+ 	int locked_rwsem = 0;
+ 	bool close_sessions = false;
+@@ -1084,11 +1085,35 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 	if (trace_len != e - p)
+ 		goto bad_lists;
+ 
++	if (op == CEPH_SNAP_OP_SPLIT) {
++		/* the realm info is peeked at below */
++		ceph_decode_need(&p, e, sizeof(struct ceph_mds_snap_realm),
++				 bad_lists);
++
++		inodes = kvzalloc_objs(*inodes, num_split_inos,
++				       GFP_NOFS | __GFP_NOFAIL);
++
++		/*
++		 * ceph_find_inode() waits for I_NEW, which may only clear
++		 * after its owner got snap_rwsem: look up before locking.
++		 */
++		for (i = 0; i < num_split_inos; i++) {
++			struct ceph_vino vino = {
++				.ino = le64_to_cpu(split_inos[i]),
++				.snap = CEPH_NOSNAP,
++			};
++
++			inodes[i] = ceph_find_inode(sb, vino);
++		}
++	}
++
++retry:
+ 	down_write(&mdsc->snap_rwsem);
+ 	locked_rwsem = 1;
+ 
+ 	if (op == CEPH_SNAP_OP_SPLIT) {
+ 		struct ceph_mds_snap_realm *ri;
++		bool wait = false;
+ 
+ 		/*
+ 		 * A "split" breaks part of an existing realm off into
+@@ -1096,12 +1121,49 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 		 * (with caps) and child realms that belong to the new
+ 		 * child.
+ 		 */
+-		ceph_decode_need(&p, e, sizeof(*ri), bad_lists);
+ 		/* we will peek at realm info here, but will _not_
+ 		 * advance p, as the realm update will occur below in
+ 		 * ceph_update_snap_trace. */
+ 		ri = p;
+ 
++		/* look up inodes instantiated since the lookup above */
++		for (i = 0; i < num_split_inos; i++) {
++			struct ceph_vino vino = {
++				.ino = le64_to_cpu(split_inos[i]),
++				.snap = CEPH_NOSNAP,
++			};
++			bool isnew;
++
++			if (inodes[i])
++				continue;
++			inodes[i] = ilookup5_nowait(sb, (unsigned long)vino.ino,
++						    ceph_ino_compare, &vino,
++						    &isnew);
++			if (inodes[i] && isnew)
++				wait = true;
++		}
++
++		if (wait) {
++			/*
++			 * Not filled yet, and its owner may need
++			 * snap_rwsem: wait unlocked and retry, or it
++			 * might get the old realm after the split.
++			 */
++			up_write(&mdsc->snap_rwsem);
++			locked_rwsem = 0;
++			for (i = 0; i < num_split_inos; i++) {
++				if (!inodes[i])
++					continue;
++				wait_on_new_inode(inodes[i]);
++				/* instantiation failed: look it up again */
++				if (inode_unhashed(inodes[i])) {
++					iput(inodes[i]);
++					inodes[i] = NULL;
++				}
++			}
++			goto retry;
++		}
++
+ 		realm = ceph_lookup_snap_realm(mdsc, split);
+ 		if (!realm) {
+ 			realm = ceph_create_snap_realm(mdsc, split);
+@@ -1115,11 +1177,7 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 
+ 		doutc(cl, "splitting snap_realm %llx %p\n", realm->ino, realm);
+ 		for (i = 0; i < num_split_inos; i++) {
+-			struct ceph_vino vino = {
+-				.ino = le64_to_cpu(split_inos[i]),
+-				.snap = CEPH_NOSNAP,
+-			};
+-			struct inode *inode = ceph_find_inode(sb, vino);
++			struct inode *inode = inodes[i];
+ 			struct ceph_inode_info *ci;
+ 
+ 			if (!inode)
+@@ -1148,13 +1206,9 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 
+ 			ceph_get_snap_realm(mdsc, realm);
+ 			ceph_change_snap_realm(inode, realm);
+-			spin_unlock(&ci->i_ceph_lock);
+-			iput(inode);
+-			continue;
+ 
+ skip_inode:
+ 			spin_unlock(&ci->i_ceph_lock);
+-			iput(inode);
+ 		}
+ 
+ 		/* we may have taken some of the old realm's children. */
+@@ -1188,10 +1242,10 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ 	__cleanup_empty_realms(mdsc);
+ 
+ 	up_write(&mdsc->snap_rwsem);
++	locked_rwsem = 0;
+ 
+ 	flush_snaps(mdsc);
+-	ceph_dec_mds_stopping_blocker(mdsc);
+-	return;
++	goto out;
+ 
+ bad_lists:
+ 	fence_client(mdsc, -EIO);
+@@ -1202,6 +1256,11 @@ void ceph_handle_snap(struct ceph_mds_client *mdsc,
+ out:
+ 	if (locked_rwsem)
+ 		up_write(&mdsc->snap_rwsem);
++	if (inodes) {
++		for (i = 0; i < num_split_inos; i++)
++			iput(inodes[i]);
++		kvfree(inodes);
++	}
+ 
+ 	ceph_dec_mds_stopping_blocker(mdsc);
+ 
 -- 
 2.53.0
 
