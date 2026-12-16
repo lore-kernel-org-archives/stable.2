@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.134.164.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412577;
-	b=dUEncERTcIDQZfGatDyg0rx57yKUWBJTtR+krOc04xxPRK1u20ltAV8XZeXvmaolcOA3
-	 qEqxa0qMfFGHd2PpXNXdpTQXt373K0kIYm4r8gnATz7U6Ajb4VRLIwx2AVurdMlLdjdOZ
-	 vHmsxoRecuPhTN5VhOOCegeFMkQSUO6orcJMK6nug6njckRcUXw5UQM1kVNU/cQbwBoC5
-	 vYZcjO9uM4Og8RkiKsyPRuYAKwbSpQfFMP8FtWhZ4mUVIzxJaBPVeJvD3KEwFwY5+eX+9
-	 79MhKJ1jKlPlR3zUJUH5+8kwi/IplbDpCVzLBPs7bcFGAt6i+7nI8scOcnv4GGQUuxA==
+	t=1797412776;
+	b=t5qzmLsYj5ks4PafB13COzr7/ct30633XzduZfF38KRSvpgf9h/d9Sg+qsAu3WN1JzSX
+	 Kpds4sasXt/aypSuzpf+kp9wj8FNLFlya5GwJgE6cHW3jxJU85I3EjY/F3z3UzJV6xquX
+	 m8MGC4Mae+A9xm9520a8UOKgMsg/LvSs3pplTXHaLHnu4RgmGj1HiAgA1tSvMMYFkTnwL
+	 olw+YgFHCRm/deS9OdKcG0871hOFWk0mYRdBvt4XVRSiYpu7z3TJ8zLFA7EOXYGATlmSl
+	 zlGGLSOIUXqXCFHcpCrJ3WDBOSJxR4hMHtSe2hKFfWy8X+uL2Sip/mAKBD5KOkE/1xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412577;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412776;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=C31x1Ubp74CKJzKheG0cmenY0Rc6SatF55EAQT7MZeE=;
-	b=1CtcaRXbEj6nL+KoKujppPFVhNlJ334ky1WswUgNnankoecNAUSlzBAiGAiWXCRDSLlZ
-	 DJmWi74bf5QgGPrX1HILLXcCN/8qCHCYJ6hG7tR26WHGqSixfgq5NJy4cbcS3tqgJiy0H
-	 Ln95f+4NoAwpLqmr6oylHjXY4TipYyLFznEboEE7B1zJM5VLTwPTr4on21gO3iIOZeJpY
-	 t9RywnQkYjnykSe79ENcKyM6GrIX8qwkgyGvqjdZFcLQapzB89p/RY6v6SblArtmS6FxI
-	 XKtmc8R3JFVaKATSePx4OLgi3AQE4wLAETM9M55LZ3EH5XACP5GJNzIF7b2H3l+61uA==
+	bh=R6y0NAUZiJgEil2U+733KJvGHPWlTT81twgLLzOpKy4=;
+	b=PzpU2vG+14fsDrjIdP+Pne01z0yzWAC9j2WAlKkHZ9lGK7MUZL04uWdmjCev0PQkNm2M
+	 6CWoE01F+vMXCJU5kQPNOMEyeMev/mZ/MRWclkFncWasbgOktmju47GFK0OEBQreQvZbK
+	 37b9vV/vY8f6TtNUdWoPMptecn+CyGsjat8FPrzd7V2UZHbVpWsDphZZFO+v8n+AixEDQ
+	 N8W/5UlKRBcED/cue3AsfOkgWQGtf+bqN4gODf4nT6OrC+YpQD+AGwoaeRTJW45jrns+a
+	 iFAn+O5U8mr2H1j0ttKq7S8umEer1YZ0cMtSHvSuAGKsknqmPFRXle/chJSlkXO31Uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=inria.fr;
 	spf=pass smtp.mailfrom=inria.fr;
-	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=jtzJo4Dw;
+	dkim=pass header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=gHlsYcnF;
 	arc=none smtp.remote-ip=192.134.164.83
 Received: from mail2-relais-roc.national.inria.fr (mail2-relais-roc.national.inria.fr [192.134.164.83])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BC5E606A31F
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:16:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BC5E606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 677C0606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:19:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 677C0606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=inria.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inria.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=jtzJo4Dw
+	dkim=pass (1024-bit key) header.d=inria.fr header.i=@inria.fr header.a=rsa-sha256 header.s=dc header.b=gHlsYcnF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=inria.fr; s=dc;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=C31x1Ubp74CKJzKheG0cmenY0Rc6SatF55EAQT7MZeE=;
-  b=jtzJo4DwBR8CfJOJynjiELUzxluuUyrAl8D11aPT4Je8uZf7Hv8ucJvv
-   38t0r7c3bVJYmsuIB1rB+o5xSLRnM/Lt0Aija1fYyNyaKQ+vkl8Z7zVQb
-   jWRI1rurMQnkxi+uz31c/B4ayJqW9ZkyMdjrT5XK7O5dxCQomi5J05Mrw
-   s=;
-X-CSE-ConnectionGUID: 4TiOJfK5QqGMUJaUltiA0Q==
-X-CSE-MsgGUID: eLDHTCmbTEeyP4mHNifVmg==
+  bh=R6y0NAUZiJgEil2U+733KJvGHPWlTT81twgLLzOpKy4=;
+  b=gHlsYcnFFhmYiCU2ThYaUv5akJyKNOR8gPa3So3IFZ5ZETvgABe3rnOu
+   ecEAuJzBb8ZfZ7lbhtk8tXfHYBPaTIKz1AfiIQF5PcIux7UzIeSQ0cUz+
+   BIvPuNdMwKborD5KMrfzIn40gZiui8uN216zpVDl6XtBybiFBhDm4fOoU
+   k=;
+X-CSE-ConnectionGUID: e/H+mBtFSWyHoAnZZBVdSA==
+X-CSE-MsgGUID: lznfj379RI+NJ9tmcyyZfQ==
 Authentication-Results: mail2-relais-roc.national.inria.fr; dkim=none (message not signed) header.i=none; spf=SoftFail smtp.mailfrom=zakaria.belkadi@inria.fr; dmarc=fail (p=none dis=none) d=inria.fr
 X-IronPort-AV: E=Sophos;i="6.29,106,1794870000"; 
-   d="scan'208";a="310761498"
+   d="scan'208";a="310762206"
 Received: from unknown (HELO Dellisimo.rennes.centralesupelec.fr) ([192.70.40.1])
-  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:16:14 +0100
+  by mail2-relais-roc.national.inria.fr with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:19:33 +0100
 From: Zakaria <zakaria.belkadi@inria.fr>
 To: stable@vger.kernel.org
 Cc: Zakaria Belkadi <zakaria.belkadi@inria.fr>,
 	Mike Christie <michael.christie@oracle.com>,
 	"Martin K . Petersen" <mkp@kernel.org>
-Subject: [PATCH 6.6.y] scsi: target: core: Reject emulated data-in commands with a data-out buffer
-Date: Wed, 16 Dec 2026 10:15:42 +0100
-Message-Id: <20261216091542.248813-1-zakaria.belkadi@inria.fr>
+Subject: [PATCH 6.12.y] scsi: target: core: Reject emulated data-in commands with a data-out buffer
+Date: Wed, 16 Dec 2026 10:19:31 +0100
+Message-Id: <20261216091931.249387-1-zakaria.belkadi@inria.fr>
 X-Mailer: git-send-email 2.39.5
-In-Reply-To: <2026121502-glacier-entomb-5b23@gregkh>
-References: <2026121502-glacier-entomb-5b23@gregkh>
+In-Reply-To: <2026121502-semester-fastness-c63c@gregkh>
+References: <2026121502-semester-fastness-c63c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,11 +104,11 @@ Signed-off-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
 Reviewed-by: Mike Christie <michael.christie@oracle.com>
 Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 [ Dropped the check in spc_emulate_report_id_info(), which does
-  not exist in 6.6. ]
+  not exist in 6.12. ]
 Signed-off-by: Zakaria Belkadi <zakaria.belkadi@inria.fr>
 ---
 diff --git a/drivers/target/target_core_alua.c b/drivers/target/target_core_alua.c
-index 69f4d67..15dce3a 100644
+index 60e5e35..4f7e157 100644
 --- a/drivers/target/target_core_alua.c
 +++ b/drivers/target/target_core_alua.c
 @@ -61,6 +61,10 @@ target_emulate_report_referrals(struct se_cmd *cmd)
@@ -134,10 +134,10 @@ index 69f4d67..15dce3a 100644
  	 * Skip over RESERVED area to first Target port group descriptor
  	 * depending on the PARAMETER DATA FORMAT type..
 diff --git a/drivers/target/target_core_pr.c b/drivers/target/target_core_pr.c
-index 4402b65..6b2b658 100644
+index 25df74b..4066db1 100644
 --- a/drivers/target/target_core_pr.c
 +++ b/drivers/target/target_core_pr.c
-@@ -4122,6 +4122,10 @@ target_scsi3_emulate_pr_in(struct se_cmd *cmd)
+@@ -4123,6 +4123,10 @@ target_scsi3_emulate_pr_in(struct se_cmd *cmd)
  	u8 sa = cmd->t_task_cdb[1] & 0x1f;
  	sense_reason_t ret;
  
@@ -149,7 +149,7 @@ index 4402b65..6b2b658 100644
  	 * Following spc2r20 5.5.1 Reservations overview:
  	 *
 diff --git a/drivers/target/target_core_pscsi.c b/drivers/target/target_core_pscsi.c
-index da59c1a..d5cb12e 100644
+index 287ac5b..3e90a47 100644
 --- a/drivers/target/target_core_pscsi.c
 +++ b/drivers/target/target_core_pscsi.c
 @@ -599,9 +599,10 @@ static void pscsi_complete_cmd(struct se_cmd *cmd, u8 scsi_status,
@@ -166,7 +166,7 @@ index da59c1a..d5cb12e 100644
  
  	if (((cdb[0] == MODE_SENSE) || (cdb[0] == MODE_SENSE_10)) &&
 diff --git a/drivers/target/target_core_sbc.c b/drivers/target/target_core_sbc.c
-index d2932db..9cd309d 100644
+index 167e4e7..d88ea2a 100644
 --- a/drivers/target/target_core_sbc.c
 +++ b/drivers/target/target_core_sbc.c
 @@ -38,6 +38,10 @@ sbc_emulate_readcapacity(struct se_cmd *cmd)
@@ -192,7 +192,7 @@ index d2932db..9cd309d 100644
  	put_unaligned_be64(blocks, &buf[0]);
  	put_unaligned_be32(dev->dev_attrib.block_size, &buf[8]);
 diff --git a/drivers/target/target_core_spc.c b/drivers/target/target_core_spc.c
-index 675f774..aba7c29 100644
+index 701dcbd..640fb45 100644
 --- a/drivers/target/target_core_spc.c
 +++ b/drivers/target/target_core_spc.c
 @@ -740,6 +740,10 @@ spc_emulate_inquiry(struct se_cmd *cmd)
@@ -251,10 +251,10 @@ index 675f774..aba7c29 100644
  	if (cmd->data_length && !rbuf) {
  		ret = TCM_LOGICAL_UNIT_COMMUNICATION_FAILURE;
 diff --git a/drivers/target/target_core_xcopy.c b/drivers/target/target_core_xcopy.c
-index 91ed015..897d8cc 100644
+index 877ce58..b86fc35 100644
 --- a/drivers/target/target_core_xcopy.c
 +++ b/drivers/target/target_core_xcopy.c
-@@ -1015,6 +1015,10 @@ sense_reason_t target_do_receive_copy_results(struct se_cmd *se_cmd)
+@@ -1016,6 +1016,10 @@ sense_reason_t target_do_receive_copy_results(struct se_cmd *se_cmd)
  		return TCM_UNSUPPORTED_SCSI_OPCODE;
  	}
  
