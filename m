@@ -1,80 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421505;
-	b=GLJtU3u89tiiPZnWHEU658GoxJs5QahYryJui7QbzwhAeInmgACZbWBWHRU7TA8U3Ux7
-	 gvs2eXQmamA+x9oAkPU3N4upEqBda2rt018Zh9zlei+IeMnxCMxrgaFa+KcmgDfwzZZ42
-	 Jcl1BbUfEZKyGgzIBCn4IML/m1fg+u6EDqbdLKnYYx9wsrqTBmf4qldsbcLdWeffOsgu4
-	 NH4u89G3ZmmToU9ph9SlsbAJ0E2DzVlfUM2O645DlGOAsa9vU+d0aNUOGroZ0vC6oylt6
-	 PvMAlfDJ5vkOZqGm935NUFfkmPpZCSfTMV8yU9bead6sb7fXYyCSwey5yhtD6MnA+5A==
+	t=1797421542;
+	b=eI3mI8CHdjDq3S3Ki2FBd2xAKYHQ/bk+/vReEKcfWpakQPxsdQ47g4LwvCRF1ciAY/vK
+	 76o7cPc8RUFEcU4HW8CrGcX/qBBPbLXO+alUaR7wlqPETXMdcJn99ushTBDHu9x8qlQ1g
+	 GAFUy0JF0cJFCLwuvo/GTg4StQIwy1k0xJkujYd9JIXHcXS3BrK1Gtm0sSE0zG8U8xd7y
+	 hFRIjofEoz9RV8x/zMvzfNL+tYfWUkTU+mp5SNT5sD6s2y8cvOKivlBwxmMgqtp/5IJnF
+	 Ua9jaDzoGj8x8p09uta8IFq7jGiSSiSRt2euw5JMPCioTmFsgvr+xa+akbk6aN8KntQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421505;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=QMwQTNLdzUShHr4UYCApW+R8RR71pN/heXIQphaN36k=;
-	b=1Mqs/0X4ZFMyn4f3qmYwgBp8oQxayCXUv5Wjd0DN6QxarLgtE02QrKpAIB+i4mDDqx7h
-	 KKu0DVIzGLUhcxcjs6gK3+kGh5ps8tQJ2HpiW14L3ucR/hRJs5PXfNwQQfFeMur5aPndk
-	 WBkPKD9QFLHpcbsvp/eHhLutFi3RZwkhsyhX/G68scpZsoHuLo+82gcg/d27PWnfTIyYr
-	 lA+oPrZl4SlfvQsg8vCxPZB9S6MXXl6FbfDCjNPYqBl54hkt6wk5U0BwI9IHTj+XONBvF
-	 /dUAoumwvDqrqJ3dcdzVmcVNkPtu/+iUnBm24jdvl0Wc5UTzu4+WAVwDN5tr0iDSqWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421542;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=6hAy/VuHvMar5yonYCfkQXYYmrvrPeEgfNgL60R4ZFY=;
+	b=JrsxRlIorAjtBlIYbwGEcYO4VKZR8nA2DWPL8xX1MqRWzxAHvKtTiFuHdVEDTif8mZPZ
+	 GyGI/AH3rNwuazoAlF2BZ8jExdhyKI6K1IgJ5k89v8IJX7L/c7xZB8qXJt0+nFrcy88+L
+	 dtBbN2ddOX8YJB67Qir0RR2mAlOyP4PE/FOeG0pUAXFlyFb3FnFXdgmCpW2Vby8ViSgG0
+	 Z4RC7vXuLZWPaIIMRO+M39+YmATuTMox1why1ys+sr07hVmOiquYbNz/x5lUM5NDUqTdV
+	 Z0T8bXuo8COy0gwIhxB/7wRczZMKgo//rEVQwqf0hF/eotwvoY24HTDxpiXZfo4QufQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XjRx7+7p;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TjlFQhC+;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B147606A31D;
-	Wed, 16 Dec 2026 11:45:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B147606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE4B9606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:45:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE4B9606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XjRx7+7p
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797421505; x=1828957505;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=V/sw17+GCtxYb58mDu6Fm4jjd9Ee2OCzrhOWRwgPRAw=;
-  b=XjRx7+7prqlq/ob5Q9UngvSKgB0FXjtbHn2/WQRaQ8m+1RWUWhbMo0oS
-   GNiXTLVqlblw5RwWWcYBFumgwFvqRIzkSauj+DOM12xV8NL+XpO2eoHaL
-   ZoDUIJYjuRerRzrcEJZZsxNxGH4qO/ROngWbXXcGtwtthcqoLaMPL11Cd
-   wnpa9+2qfW4ZuApTebmAOj3xi3ziSYj8slHj68wbIIYPKTlq6PY03u6QP
-   h2EchLBogLxNrSfvf7vGhBNadYHm1QCALMI4K58mwVjbBRGBzAB7+L2/v
-   d80BldJtqkkED4HN5QaB7cyDmFLpr44F1qDP6l/EfeXdGUQSkPwYp0m/5
-   g==;
-X-CSE-ConnectionGUID: XY0FTkbkRHWUzVe8SQ9fBA==
-X-CSE-MsgGUID: OAtSLptxRhu0qixSPriAnA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1268182"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="1268182"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:45:04 -0800
-X-CSE-ConnectionGUID: KfW1JFVLTaOCfkspxVnq2g==
-X-CSE-MsgGUID: b9JYnOJ8RhOEBpKKLR0iLg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17118509"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:45:00 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 16 Dec 2026 13:44:56 +0200 (EET)
-To: Thorsten Leemhuis <regressions@leemhuis.info>, 
-    Mario Limonciello <mario.limonciello@amd.com>
-cc: =?ISO-8859-2?Q?Tomasz_J=F3=BCwik?= <tj@tjozwik.eu>, 
-    Hans de Goede <hansg@kernel.org>, 
-    Shyam Sundar S K <Shyam-sundar.S-k@amd.com>, 
-    Daniel Gibson <daniel@gibson.sh>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-    platform-driver-x86@vger.kernel.org, linux-pm@vger.kernel.org, 
-    regressions@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH] platform/x86/amd/pmc: Don't delay again after an aborted
- s2idle entry
-In-Reply-To: <19158dbd-ad05-4d25-8b64-790f16654b16@leemhuis.info>
-Message-ID: <02befa6b-0137-8027-615f-b40ebe33e13d@linux.intel.com>
-References: <20261206230214.67295-1-tj@tjozwik.eu> <19158dbd-ad05-4d25-8b64-790f16654b16@leemhuis.info>
+	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TjlFQhC+
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48e47347279so1340746f8f.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:45:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797421540; x=1798026340; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=6hAy/VuHvMar5yonYCfkQXYYmrvrPeEgfNgL60R4ZFY=;
+        b=TjlFQhC+Ifshf5jYX4RYHsxnfnaC15YKlD9OXEZ4QULEALd/TFEYGZu/hvIMS+VO7v
+         6Xk9KowVk5Y6QJuJq7m74PqI852/7HLARQ8VFYL7XLbbCwkREpCl9ahHCgud3H91V0Sa
+         S0qN27DckOZSgW55uQYc4Y+Fqx3xATpsWHou5LWPrMwleYFevGVen/ZX+1PFXTozw799
+         e07SoAaaXTWqtSJttIKfquWhw0vDqD9PJQJXF2j3iRYBBm8U+IT1uW0+IeyWAYxzaLiL
+         flFJtbsHtTYaenR5LfiMLTK2tZxX1hNGTC5JnG75PNxDYKmUSas7Y91aEf4IVg3uvcG6
+         FF6Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797421540; x=1798026340;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6hAy/VuHvMar5yonYCfkQXYYmrvrPeEgfNgL60R4ZFY=;
+        b=GRSfNQC5K8LHbiBRRqVzIIRZcJ1LlK31fWFmNf6c/eYwlHNcAwaeOchG3pBd8fXNW+
+         bQ5UgP5Gdf6fP64mod+jTPoOZuvlGVNUEtW7OvZbHbK0a721dbM8O1jXt0W2D8aSAou6
+         maAq3z4s11Wk/oL0JeKfjmkWMOznDFou9xEmHy5AuZ56Xr6gM5qPBrdTc3VG5FKEKUF8
+         3drELcgBTDRS3kryYVkhu1HFAVO5uYjsiO9GM5FR9JQpsXDBlfUJevVtM1HGiAXCe1tk
+         5eMUFq23QGoDzLWUuQmfDsAiIirXKtm0jnL3Ia+6XI7YOZnxAFr9tpDc9Xh1ag0zrhM0
+         sNlg==
+X-Forwarded-Encrypted: i=1; AL+hErHbiJGnDD2oQ+Et+VXf7Z5qyY3IUbPjcAkgP+0Lj2xOQnPrvaePv7XI/9Bkxzh6VkUAG6uzLhw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHuW7QNWrS3T9NMpc+ShyuRFEXxozZa+bCCsBiamP9xSNL9//Yv
+	S7MvAqBY46SMrhZ5CCgP3Dvtl4mAtTueTrxvwNZx5dUq5eUIXGQwstntDNyKsDRGfLv8
+X-Gm-Gg: AZFdTZesBk3s3sEoYIvxHQqDumaA+9AEdcD/eW0GzsUHAnAr4qgOfbIB1zf9Cy/O80c
+	3NEJkXXyzqPP+5gTrOmZZo/KiJ1M3hIL9ntGl7wZYcIE1lGaQdWJBjDFMpDsB0oLCzhN+yyISGC
+	q+3TRiUe+jm599Vf/PmSu9laRK0ghrf7oQ2ou2cbE52a6njAkLb9AdmMe0eFMg31Um3v4Ofl/Aq
+	F144uPvhdlU9O0f+86IzxDvVNxrleVPvOlCSdq761TCIGfAZCX9GS32MR4uWCpyRCq8b0wCwW+i
+	M+z2kMHnGH1FnKm1CMCB8wnJQo+vlC/P1AGbqg0qnI2f5KOLjRXJxsT7XZVXfXzEiMlpyZRnx7c
+	OWhKkCVWddEZ4TA41Lmq5XlL+rV9zg+GxR46qJqVIJfqRoLV0xE1VVh7k3b9xBLG8T/dAZwB+/A
+	eLIxyy26oDhtalS2z2adJ0cHAlkYTv7QuhkiYOSijtc7k5f2PCBItmpVSdAR4RUq1Rky/sH2AIG
+	AQ1hSZGJouSCsXCsLJKtp/nbk76Lx1NMTcjThx8ZbxZ+VrmYJ1sB6NZEigxxeGMQN7y2+ENVh0I
+	Dhl9Ef4vaikPqoVM0/MVLzapb4HNtuk1cBDJAprTZW5xp7HKeTnR2oVcmOk2ws31V4rjHwP7YjJ
+	0o8hKofSy
+X-Received: by 2002:a05:6000:38f:b0:4ea:ee80:7fb1 with SMTP id ffacd0b85a97d-4eaee808109mr2529301f8f.44.1797421537122;
+        Wed, 16 Dec 2026 03:45:37 -0800 (PST)
+Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccc00b5sm5375998f8f.59.2026.12.16.03.45.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 03:45:36 -0800 (PST)
+Message-ID: <32bdbc6d0c4b199359326124160dab8fe310d320.camel@amutable.com>
+Subject: Re: [PATCH RFC v5 1/9] xattr: retry inserting simple xattrs while
+ the hashtable is resized
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
+ Jann Horn <jannh@google.com>
+Cc: Alexander Mikhalitsyn <alexander@mihalicyn.com>, Alexander Viro
+	 <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	linux-kernel@vger.kernel.org, Lennart Poettering <lennart@poettering.net>, 
+	stable@vger.kernel.org
+Date: Wed, 16 Dec 2026 12:45:34 +0100
+In-Reply-To: <20261207-work-pidfs-inode-owner-v5-1-0ed934e3fd23@kernel.org>
+References: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
+	 <20261207-work-pidfs-inode-owner-v5-1-0ed934e3fd23@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,210 +106,104 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-1757540787-1797421496=:1179"
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
-
---8323328-1757540787-1797421496=:1179
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-
-On Wed, 16 Dec 2026, Thorsten Leemhuis wrote:
-
-> On 07.12.26 00:00, Tomasz J=C3=B3=C5=BAwik wrote:
-> > Since commit 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediat=
-e
-> > cycles with metrics table"), amd_pmc_s2idle_check() sleeps for 2.5s on
-> > every intermediate wakeup.
-> >=20
-> > A wakeup event that arrives during that delay, such as an EC SCI, makes
-> > s2idle_enter() bail out without entering a HW sleep cycle. After the EC
-> > event has been handled, s2idle_loop() calls amd_pmc_s2idle_check() agai=
-n,
-> > which delays again. If the EC raises SCIs more often than every 2.5s
-> > while the system is awake, this repeats until the next real wakeup, and
-> > the system never gets back into HW sleep.
-> >=20
-> > This happens on an Acer Aspire A14-61M (Krackan), whose EC keeps sendin=
-g
-> > UCSI notifications about every 0.6s. Since the above commit, suspend
-> > there no longer reaches HW sleep after the first intermediate wakeup,
-> > the fans keep spinning, and amd_pmc reports "Last suspend didn't reach
-> > deepest state" on resume.
-> >=20
-> > No HW sleep cycle happens between a check that returns with a wakeup
-> > already pending and the next check, so the time since the last HW sleep
-> > cycle has already been covered by the previous check. Record whether a
-> > wakeup is pending at the end of amd_pmc_s2idle_check() and skip the
-> > delay in the next check in that case. Every intermediate wakeup that ca=
-n
-> > follow a HW sleep cycle is still delayed.
-> >=20
-> > Fixes: 0c2c928ea7d3 ("platform/x86/amd: Stop counting intermediate cycl=
-es with metrics table")
+On Mon, 2026-12-07 at 15:36 +0100, Christian Brauner wrote:
+> Setting user.* xattrs on sockets fails with EBUSY when enough
+> processes
+> do it at the same time. With 16 processes each setting and removing
+> an
+> xattr on its own socket for 10 seconds fsetxattr() failed in 11 of
+> them:
 >=20
-> Wondering if this fix for a 7.4-rc1 regression feel through the cracks.
-> Merging it now might be too dangerous for the problem it solves, but I
-> guess it would likely be good to ensure it gets in for 7.5-rc1.
+> =C2=A0 task 14 iteration 101445: fsetxattr: Device or resource busy
+> =C2=A0 task 5 iteration 463913: fsetxattr: Device or resource busy
 >=20
-> Or were there reasons why nobody looked into this? Is this maybe fixed
-> already in mainline and/or next?
-
-Not fixed.
-
-I've waited for some comment on this (mainly from Mario who did take part=
-=20
-in the earlier change discussions) because this area has been tweaked=20
-again and again so I don't want to act hastily to add to that pile with=20
-something we have to change in the next turn again.
-
---=20
- i.
-
-> @Tomasz: was slightly unwise to submit
-> this like you did with the focus on a stable series: it's best (or kinda
-> required) to focus on mainline and next in a case like this, as some
-> other change might fix something like this accidentally or deliberately.
->
-> Ciao, Thorsten
+> Since commit 1e7cd8a53b72 ("simpe_xattr: use per-sb cache") all
+> simple
+> xattrs of a superblock live in a single hashtable. For sockfs that's
+> one
+> table for all sockets on the system. rhashtable_insert_fast() fails
+> with
+> -EBUSY if it races with a resize of the table. When the table it
+> inserts
+> into is above 100% load it wants to grow it. But if a concurrent
+> removal
+> has brought the table back below 75% by then and another resize is
+> still in progress it gives up. Before the switch to a shared table
+> writers to a table were serialized so the number of elements couldn't
+> change underneath an insertion. Now any user can make other users'
+> setxattr() calls fail. Automatic shrinking makes it a lot more likely
+> as
+> constant insertions and removals keep the table resizing.
 >=20
+> The failure is transient. Retry the insertion just like
+> lib/test_rhashtable.c does. All callers can sleep as they allocate
+> the
+> xattr with GFP_KERNEL.
 >=20
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Tomasz J=C3=B3=C5=BAwik <tj@tjozwik.eu>
-> > ---
-> > Notes:
-> > - Tested on v7.3.7 (Fedora 7.3.7-300.fc45) on the Acer above, while the
-> >   EC was sending SCIs every ~0.6s. Three suspends of 399s, 1108s and 69=
-s
-> >   spent 398.6s, 1106.9s and 68.5s in HW sleep, with no "didn't reach
-> >   deepest state" warning. The first two ran an earlier version of this
-> >   patch without the reset in amd_pmc_s2idle_prepare().
-> > - With pm_debug_messages, they had 1, 5 and 1 intermediate wakeups from
-> >   EC SCIs right after entry. In 5 of them, the SCI was already pending
-> >   when the previous check returned, so there was no delay. Twice the SC=
-I
-> >   came in only after the previous check had returned, and the next chec=
-k
-> >   delayed by 2.5s. Another SCI arrived during each of these delays, so
-> >   the check after it didn't delay, and the system got back into HW
-> >   sleep. Without this patch, that check delays again, and with SCIs
-> >   every ~0.6s so does every following one.
-> > - Ubuntu lists 0c2c928ea7d3 as the fix for resume hangs with a
-> >   Thunderbolt dock plugged in during s2idle (LP: #2168944). I couldn't
-> >   test that case. This patch keeps the delay for every intermediate
-> >   wakeup that can follow a HW sleep cycle.
-> > - pm_wakeup_pending() has a side effect while userspace uses
-> >   /sys/power/wakeup_count: the first call that sees a new wakeup event
-> >   clears events_check_enabled. If such an event arrives during the
-> >   delay, the call added here consumes it instead of s2idle_enter().
-> >   Such an event doesn't resume the system without this patch either:
-> >   s2idle_enter() bails out once, and acpi_s2idle_wake() doesn't see it
-> >   anymore. With this patch, the HW sleep cycle is entered right away
-> >   instead, and the next intermediate wakeup isn't delayed. Checking onl=
-y
-> >   pm_abort_suspend would avoid that, but needs a new helper in the PM
-> >   core. I can add one if preferred.
-> >=20
-> >  drivers/platform/x86/amd/pmc/pmc.c | 32 ++++++++++++++++++++++++++++--
-> >  drivers/platform/x86/amd/pmc/pmc.h |  1 +
-> >  2 files changed, 31 insertions(+), 2 deletions(-)
-> >=20
-> > diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/=
-amd/pmc/pmc.c
-> > index 67731cd7c02b..7a6a9539030c 100644
-> > --- a/drivers/platform/x86/amd/pmc/pmc.c
-> > +++ b/drivers/platform/x86/amd/pmc/pmc.c
-> > @@ -703,6 +703,26 @@ static int amd_pmc_verify_czn_rtc(struct amd_pmc_d=
-ev *pdev, u32 *arg)
-> >  =09return rc;
-> >  }
-> > =20
-> > +static bool amd_pmc_intermediate_wakeup_need_delay(struct amd_pmc_dev =
-*pdev)
-> > +{
-> > +=09/*
-> > +=09 * Starting a new HW sleep cycle right after waking from one
-> > +=09 * can cause electrical problems triggering the over voltage protec=
-tion.
-> > +=09 * That is avoided by delaying the next suspend a bit, see also
-> > +=09 * https://lore.kernel.org/all/20250414162446.3853194-1-superm1@ker=
-nel.org/
-> > +=09 *
-> > +=09 * The first check of a suspend doesn't follow a HW sleep cycle. Ne=
-ither
-> > +=09 * does a check after a wakeup that was already pending when the
-> > +=09 * previous check returned: s2idle_enter() bailed out without enter=
-ing a
-> > +=09 * HW sleep cycle then, and the previous check already covered the =
-time
-> > +=09 * since the last one. Delaying again in that case would keep the s=
-ystem
-> > +=09 * out of HW sleep entirely if wakeup events (e.g. EC SCIs) arrive =
-more
-> > +=09 * often than the delay.
-> > +=09 */
-> > +=09return !pdev->is_first_check_after_suspend &&
-> > +=09       !pdev->wakeup_pending_after_check;
-> > +}
-> > +
-> >  static bool amd_pmc_want_suspend_delay(struct amd_pmc_dev *pdev)
-> >  {
-> >  =09/*
-> > @@ -762,8 +782,9 @@ static void amd_pmc_s2idle_prepare(void)
-> >  =09int rc;
-> >  =09u32 arg =3D 1;
-> > =20
-> > -=09/* Reset this variable because this is a fresh suspend */
-> > +=09/* Reset these variables because this is a fresh suspend */
-> >  =09pdev->is_first_check_after_suspend =3D true;
-> > +=09pdev->wakeup_pending_after_check =3D false;
-> > =20
-> >  =09/* Reset and Start SMU logging - to monitor the s0i3 stats */
-> >  =09amd_pmc_setup_smu_logging(pdev);
-> > @@ -793,7 +814,7 @@ static void amd_pmc_s2idle_check(void)
-> >  =09struct amd_pmc_dev *pdev =3D &pmc;
-> >  =09int rc;
-> > =20
-> > -=09if (!pdev->is_first_check_after_suspend ||
-> > +=09if (amd_pmc_intermediate_wakeup_need_delay(pdev) ||
-> >  =09    amd_pmc_want_suspend_delay(pdev))
-> >  =09=09msleep(2500);
-> > =20
-> > @@ -806,6 +827,13 @@ static void amd_pmc_s2idle_check(void)
-> > =20
-> >  =09/* remember that first check after suspend is done (until next prep=
-are) */
-> >  =09pdev->is_first_check_after_suspend =3D false;
-> > +
-> > +=09/*
-> > +=09 * A wakeup event that is already pending here (e.g. one that arriv=
-ed
-> > +=09 * during the delay above) makes s2idle_enter() bail out without
-> > +=09 * entering a HW sleep cycle.
-> > +=09 */
-> > +=09pdev->wakeup_pending_after_check =3D pm_wakeup_pending();
-> >  }
-> > =20
-> >  static int amd_pmc_dump_data(struct amd_pmc_dev *pdev)
-> > diff --git a/drivers/platform/x86/amd/pmc/pmc.h b/drivers/platform/x86/=
-amd/pmc/pmc.h
-> > index 4633abf2cca1..f18d78b19c12 100644
-> > --- a/drivers/platform/x86/amd/pmc/pmc.h
-> > +++ b/drivers/platform/x86/amd/pmc/pmc.h
-> > @@ -137,6 +137,7 @@ struct amd_pmc_dev {
-> >  =09struct quirk_entry *quirks;
-> >  =09bool disable_8042_wakeup;
-> >  =09bool is_first_check_after_suspend;
-> > +=09bool wakeup_pending_after_check;
-> >  =09struct amd_mp2_dev *mp2;
-> >  =09struct stb_arg stb_arg;
-> >  =09const struct amd_pmc_cpu_info *cpu_info;
-> >=20
-> > base-commit: 55b53566aca7ffffa2b0447ffc02e6b1dabca634
+> Fixes: 1e7cd8a53b72 ("simpe_xattr: use per-sb cache")
+> Cc: stable@vger.kernel.org=C2=A0# v7.2+
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+
+> ---
+> =C2=A0fs/xattr.c | 22 ++++++++++++++++++----
+> =C2=A01 file changed, 18 insertions(+), 4 deletions(-)
 >=20
-
---=20
- i.
-
---8323328-1757540787-1797421496=:1179--
+> diff --git a/fs/xattr.c b/fs/xattr.c
+> index 0705801a62cc..9e55a1a0bc8b 100644
+> --- a/fs/xattr.c
+> +++ b/fs/xattr.c
+> @@ -1313,6 +1313,22 @@ static const struct rhashtable_params
+> simple_xattr_params =3D {
+> =C2=A0	.automatic_shrinking =3D true,
+> =C2=A0};
+> =C2=A0
+> +/*
+> + * rhashtable_insert_fast() fails with -EBUSY if it races with a
+> resize of
+> + * the table. That's transient so just try again.
+> + */
+> +static int simple_xattr_insert(struct rhashtable *ht, struct
+> simple_xattr *xattr)
+> +{
+> +	int err;
+> +
+> +	for (;;) {
+> +		err =3D rhashtable_insert_fast(ht, &xattr->hash_node,
+> simple_xattr_params);
+> +		if (err !=3D -EBUSY)
+> +			return err;
+> +		cond_resched();
+> +	}
+> +}
+> +
+> =C2=A0/**
+> =C2=A0 * simple_xattr_get - get an xattr object
+> =C2=A0 * @cache: anchor for the hash table
+> @@ -1485,9 +1501,7 @@ struct simple_xattr *simple_xattr_set(struct
+> simple_xattr_cache *cache, struct l
+> =C2=A0		 * new value simply insert it.
+> =C2=A0		 */
+> =C2=A0		if (new_xattr) {
+> -			err =3D rhashtable_insert_fast(ht,
+> -						=C2=A0=C2=A0=C2=A0=C2=A0 &new_xattr-
+> >hash_node,
+> -						=C2=A0=C2=A0=C2=A0=C2=A0
+> simple_xattr_params);
+> +			err =3D simple_xattr_insert(ht, new_xattr);
+> =C2=A0			if (err)
+> =C2=A0				return ERR_PTR(err);
+> =C2=A0
+> @@ -1673,7 +1687,7 @@ int simple_xattr_add(struct simple_xattr_cache
+> *cache, struct list_head *xattrs,
+> =C2=A0		return PTR_ERR(ht);
+> =C2=A0
+> =C2=A0	new_xattr->parent =3D xattrs;
+> -	err =3D rhashtable_insert_fast(ht, &new_xattr->hash_node,
+> simple_xattr_params);
+> +	err =3D simple_xattr_insert(ht, new_xattr);
+> =C2=A0	if (err)
+> =C2=A0		return err;
+> =C2=A0
