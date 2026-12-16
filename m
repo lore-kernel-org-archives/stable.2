@@ -1,146 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.93
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797415730;
-	b=CmEOkqlrPuxCABQR+b0kyj19ksNU5aX5RQYTWfeV+iLnyzqAHVBHU1U8dYhoM0Edklfw
-	 pZYcGMhPQzFS4u5IdTIScrOvxv98qxU2wnPbk732k2PXk9JFymaQmGUfz/mZMJsP7P0MQ
-	 4n6LkjSvHt8Q/z6uIedTGM5mbhAoJe6Bww/GzgnzeofHEpJEZFiD5F4+TH8MjprmIFXv9
-	 DhyqHKfV952NqAC9KKGCbRm7cT8vO77bhtUEpkmoyAaG2QDIwj+F7Qxabx30UsPefJ1e+
-	 0t/WFsabS5kMUz56FvwflK1q6JT+rxIIOT91JKsTuGVhQ+XDBsIOqYwhiNke6O/8cRg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415730;
-	h=DMARC-Filter:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:
-	 x-ms-exchange-antispam-messagedata-1:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mgREUi1aA3bjHOd4OXHHUHe20SxVdxCjSIcpuTzywlE=;
-	b=EHYFFYVELOBIS5+MO6+gI2/Yyl9mm+74QNRe54xGsPwUr16ZS17R4GqLyr/yAJZ5K5eA
-	 EVgVTOJC5qEVV768hZChBXqIaMOK/oJ1RPQsURQkACGvN7uJ3aRddrlpxCWo6Gje5pJOl
-	 skXwG5Ms6DbU8KuWfgSjkUvrsi79pCXboDDNFVXQXP97xNzYplJ8+/Js4mUTsWU36fLPY
-	 wFpcXz608dJs2sPkNYj5RtaGEGvvZBKitQwAhby1m6H/Sam6V8Di4nUNABpf3nTGM9bKN
-	 1sE56knsjJLvy0XopcjTaDdeBJSzZoa0KwAV8V0KauCXd13drLmIK708nVP2SIgxVFA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=atlr-engineering.com;
-	spf=pass smtp.mailfrom=atlr-engineering.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.93
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11021093.outbound.protection.outlook.com [52.101.70.93])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797415991;
+	b=vUeQBf97To3F50I2a4seu6A7TIhRcEdtlTe5wGzXY7bPD8WhbjsSEez63BX4NqO3szl4
+	 5PWuDpUh4bgkkjOV03lC0V+PDEhcOVYzQ4OkDqyeoh4N/J5jdbKsb2ardf/qCQBhgOPrn
+	 Rmp+2T4HKuy51qVpoprVsqdlpcL0x9B58Sj1D84M4m8lDXJFuaFbdElrLngKvdhzeORKS
+	 NB+y0EIhJ94sp8ox6tchPwZuK3d8lGOTkEGhC2aRj/BZl0xXq/P2JxtjZE/hcRqCrvwM2
+	 bl4bP7lqKXlkaikl/5mX6rL6bY1YXm/zwXGbJs8gouv9SZmHyzhOmQWuS9S9ws8ozxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415991;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=pMpPh/VcOTx8RCGWCA3ZQBvtWaFYcFevBai3O2ZGUuE=;
+	b=lUTbqpPA4qqrOC6TrJkyeiSJAqY/2UVTZZHUej1EWmOjOXpYip04cumpYRCDU3GlwSpa
+	 +CIltxFwf+1i1bpQ6JOuTGtMwJpzV1VHMRlxel+A4TPDMmTzj5WX9kzXgpKsD3dsn6viX
+	 dO3w+EjzTN9sSwGMRfjJYocm+NQOhpUfUSDmjUkMFCcGCxqOwchtJuZZ1mjf/3kYlDnW5
+	 A2TuRjDMGLISFMJHxAmK0U2am/e93/O6gHfb5/HTn3lPp5o1L8jl+NcFj8TZu24oXURaT
+	 +cJhlXxD4t//dxHU2OgA/F4Rah6+NZzCJjmmOuzuOXlbt3wNmo1//INy8uKZXkNO2Cw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=caK6mDsu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DYIHX5ch;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B144D606A31F;
-	Wed, 16 Dec 2026 10:08:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B144D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=atlr-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=atlr-engineering.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QM1C2qYB4qNebY+0pDI2XiepTHZ6XCkAjGOpL6/uhc20PXFSyCABthsS09Zw80iWBS8IvRjGDW4WVc1bvOu1v7w/+Soc3+vwrTjQGsw9rue1NCcQsrf/8hJnmVPbLEbS8f3ZXFRbmvsUAM+/pa4ugiJdGDhjATXktj0RMttCcgp9cCU2Kliu1Rr4nHPo+fcyQ45XOSV5dp1HfGrcKUOIQmBXr2QdbfKKaIkej+1uqzMmxC0YmGwN0YPtTL6QVbm9YCX1yaFIPaB79R2MLYm477kyEwMWigJ3njHLkVcoaddJIn69Eb3t0jWSJhgu2nQhecxqM9gUWgQSHfqmuwkeUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mgREUi1aA3bjHOd4OXHHUHe20SxVdxCjSIcpuTzywlE=;
- b=uvOTaknbeFKfpev09cNM2aFCU/ngg2CIu8HD4/0WOssQsSt/I/sUymtOUD+jilnTJ2VHADyhVwz9kaorZF1yeTzbGV1YD5d0hZeZ1hIf+6GnWcF9B4UBmfLpYaU14kOYxan28NcfgXV7UrB0q0cL3s6wdZ59EtpRUGjMoqeZB4yt31EBSN/wvERbd/Zim3kg7/2RVMr69K2pssxnv7GhtDJx2YD1KL9x64bBF5KUHVGG01A8DeaXU3uxnEV0osF9AkydGivhbShI/MdAiLUuTXge3/y6kgqvDlSHlkkPzGvphB8687SUOI2VtL/kJvlTF03PeIVCLvvLZ4oDkUlEGA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=atlr-engineering.com; dmarc=pass action=none
- header.from=atlr-engineering.com; dkim=pass header.d=atlr-engineering.com;
- arc=none
-Received: from VE1PR06MB7086.eurprd06.prod.outlook.com (2603:10a6:800:1b1::24)
- by VI0PR06MB9509.eurprd06.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 10:08:45 +0000
-Received: from VE1PR06MB7086.eurprd06.prod.outlook.com
- ([fe80::a84:ce4c:fbd1:4704]) by VE1PR06MB7086.eurprd06.prod.outlook.com
- ([fe80::a84:ce4c:fbd1:4704%5]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 10:08:44 +0000
-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Adrian Hunter
-	<adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
-CC: Pramod Gurav <pramod.gurav@linaro.org>, Georgi Djakov <djakov@kernel.org>,
-	"linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>,
-	"linux-arm-msm@vger.kernel.org" <linux-arm-msm@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH] mmc: sdhci-msm: resume the controller before removing the
- host
-Thread-Topic: [PATCH] mmc: sdhci-msm: resume the controller before removing
- the host
-Thread-Index: AQHdjSf6XUARltMO5kSz89bGHjjTvLdfbkSAgAABeZI=
-Date: Wed, 16 Dec 2026 10:08:44 +0000
-Message-ID:
- <VE1PR06MB708617975F5A580A78118D77855E2@VE1PR06MB7086.eurprd06.prod.outlook.com>
-References:
- <20261216-sdhci-msm-remove-rpm-v1-1-57d8069574a4@atlr-engineering.com>
- <74775cd2-27b7-4b3b-9dd8-29fc68911522@oss.qualcomm.com>
-In-Reply-To: <74775cd2-27b7-4b3b-9dd8-29fc68911522@oss.qualcomm.com>
-Accept-Language: fr-FR, en-US
-Content-Language: fr-FR
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=atlr-engineering.com;
-x-ms-traffictypediagnostic: VE1PR06MB7086:EE_|VI0PR06MB9509:EE_
-x-ms-publictraffictype: Email
-client-request-id: 1fa6c9f1-9ad7-4232-8b48-b99962093abe
-request-id: 95ff0c9c-1794-4e65-98d8-08df5b5c91ab
-x-ms-office365-filtering-correlation-id: 95ff0c9c-1794-4e65-98d8-08df5b5c91ab
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|10070799003|376014|23010399003|1800799024|366016|56012099006|4143699003|38070700021|22082099003|18002099003|261022105027099003|261026121527099003|261026140227099003|261028144727099003|10067099003;
-x-microsoft-antispam-message-info:
- Nm37wg4x0OWwPnbxNlTcQJlkRj5uTVUbKxOoadfyBSmvE5wD5QV3tAADMkHvKasPqkGbkgHpqzasm4iX1fzbws+b8fMXKnJgyakdGjf1HaRb4I7QGzILlyWkwn9yujGf8HK2giuStLawx3/ja80DFcdd986TQldqe4BvR+JQzA6qzkfmk2iaHJLbmuP96NkSvEp7+k6CW7hUrdBunNfLxHmRcaxtf+da4l6OvCg7umSLrdKXks+K9H8v20xEnfgnSyXESyR7zdBmVePxHUP7vP1nxjlYvSxzZNl5qEhjNoE8hhPffcMK2RC1HcU90Nrwc69ohUexKPL70Q99RNrlA3Z8/wxyuOknhDEI4AfZHRNTumYy//cBlIOpCInhEY2aSG3jJd2eBWzIDFSNFKWywigAmV5mvHHLQQZtPjWoEiJvLpj/SRy2ZIIJ3S5XiNsvtGQFYppQj9CiXNHSreOrVx8WNbHHjA1XNatCEWMTIWKW+jzwAVzwszTSLl4jDiJ/JU09JdDJar4ugZ0T8C505h7U1wUWybV/6W5jhEV2xrcqhGAoSaeqc3zwn/XNB3rTnd82R9vc67/gNf/K9jacCwwdXnn0ttEAmC+0e0ciyLrn8JYymHuhYxJA0PJkgapgF7YvbjGZO1kXEZYJH1SfgOarINge0em39lRXDJoIRo/QW32zGV2JPvGrGHsBadn4YB1VV9LAvN/D0jZ5r1xCE/m5SqKkERwGRAPhkc0QUNE=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(23010399003)(1800799024)(366016)(56012099006)(4143699003)(38070700021)(22082099003)(18002099003)(261022105027099003)(261026121527099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?VHa5wXLc75d+m2bks69s+X2wOcR9t+JmsVX+Ljvg3Dm3EK+g6Yc67Ws/cg?=
- =?iso-8859-1?Q?BDJ4fGvcdF1fxjmQAPKFEBONHSBVtVqvvGg9ReTbQcO/qgMKHNSXFPy6pE?=
- =?iso-8859-1?Q?QkE2rj1M7RClZLa2hbKAoN0r6ALBMC5mtAWuB+PHwN2dOI35U1oCyaEZoW?=
- =?iso-8859-1?Q?JTQg6QbBODfdWpLPk5sHR+OjM122Jc0VJafGuvY/xAROGQqRoO8arZiFwy?=
- =?iso-8859-1?Q?qOhD3SN6pIdM5ZPCHy81vs2FsMhglodK4lXPpqlolAgVFj0So0aBN0MMGo?=
- =?iso-8859-1?Q?o/bN5myJK4qtfioPWjR/U8oWjQVQAbouWJjfl1Cb4CuUgEvqT+ybPLzlB/?=
- =?iso-8859-1?Q?IgcgbpRXmYdr0SKjIt3KJjeFP/uwU/f7ovpE5/yliFhVf3WLLuG/sYVnqx?=
- =?iso-8859-1?Q?j/jkP00YCw/tcOweK2ng1ZHbAWpy+rM9xxzQIAGdnA+TrgLXQzUkNeSJLH?=
- =?iso-8859-1?Q?EtBLCg1CtZXT6uT6JzY4vvh4K0fo5Ok/jNvjbyaYzX6RCf+70MJwz1dqZc?=
- =?iso-8859-1?Q?KoQQAFArrx23/YMoCIYGCBBsDM5GIDGE262Gs6ETwladbV7ftPB/KXWdS0?=
- =?iso-8859-1?Q?5fraeGxLcLzPqTzu3LcSMIAxP3c7u7fc4+2fSgWiJ5OdMe8RipUbteX/Ck?=
- =?iso-8859-1?Q?drC4dx9PJU7kFohSlmyFkDKUWpMueakQkr/hmQh4AQILCFUjOjfeKN5J5w?=
- =?iso-8859-1?Q?McKHnf8B33BzxUcTxMq7JFD8EW5tF9IHjlH/qu58ZU/qyrSZJXtV2K6Ucj?=
- =?iso-8859-1?Q?lvvM2/4jlEA8eQMfkKVrj5VNygZsGJd1+4uHao5tACAUVGpn1VHhXUPL8C?=
- =?iso-8859-1?Q?xISv+zq/WkRN1ab0K+pIhCGXl6OLEmkAOM5u8DjpRUPXpq7N3Q1eUs5gd4?=
- =?iso-8859-1?Q?hBCI2sClhq0xse15AliNLosahUhxjhH2U76S67C5eMzT73hZu8DW7qs+SW?=
- =?iso-8859-1?Q?2q/hujslnzgNTb6ez5jyr8PB+qUefq6GtY8ZBqDTtUghyWfad2jgKaeu5V?=
- =?iso-8859-1?Q?pEt56vESYfQptkVmiCe1WMsNdjPKM+QQyEJVjcvKwWC4BxBxibhMe2YVpU?=
- =?iso-8859-1?Q?jrRjRuew9J2fL/ZKMQWJWE6a8UhPAUPuu54bLRglH1sxclQ5AcD9iJjidq?=
- =?iso-8859-1?Q?xVPJL6vdFiqYbkfSQtooCsV4R9M5sHH34miofcj56jWtDa67l0doTb+OQs?=
- =?iso-8859-1?Q?UkzeKNPysmXViqI3Bufgd2lUehZ8Fcqoyf/NbopTyfJ5YSNa1fRDW6CIUn?=
- =?iso-8859-1?Q?VTD4r5AQQsQ6M5VHjOkuLzldnCUd7Kz5syCihMcOV72CG8rThNel25gTW4?=
- =?iso-8859-1?Q?ytVLtrRTBaT6PQXrgVR8qX3ufNH04jSNhDpBrt46lUvmKzA7fssv7B7/2F?=
- =?iso-8859-1?Q?0AHM5GFGXizH6wdLP04CqYDF8FyrJFWsRziRolM/OD1nIL1p+FuXYC80sx?=
- =?iso-8859-1?Q?343VWI9Exq/oDECZamwLJY5O7x9WpYWCG9CfSGukhObcxoh3UgKbtYJEpP?=
- =?iso-8859-1?Q?p9MqqMYe4O8+0160Re28L7L/7zHXPd37K+fDM7i6GjxTnZdZbzL2cxuupF?=
- =?iso-8859-1?Q?PLCTp4GtZkus9GayDEbSPVJKivoPOmWEgSLP/QvrN9s3gsXIGgy9NZVj3C?=
- =?iso-8859-1?Q?Vjaxi/jf+vuV7V6hifrwuzhd265tF1Xxz2WZDJHrqGunjXgmWWudUk64Sx?=
- =?iso-8859-1?Q?jx4fOSoGhvQlT9J7+T86ybbOy/CKqkggPVOUUxj5rKZ+dbMRIgPyP8d2Ue?=
- =?iso-8859-1?Q?YLv8GBgsfBLvqYcqwplIbczzLOPbaTlBpQC3CBCOPLRvFfcFi9X355Yu1y?=
- =?iso-8859-1?Q?QlweepEfhzdfIgyCRUS723um+sHOhQUKShr3rxfhv+YDS0YvY5MiqZFxLM?=
- =?iso-8859-1?Q?Z+?=
-x-ms-exchange-antispam-messagedata-1:
- khfUT3fMm7DUTVWx/bEl+exnR6zSLo0SRiRA2G1Bn0qyk00ipanPQlBd
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B06B6606A329;
+	Wed, 16 Dec 2026 10:13:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B06B6606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=caK6mDsu;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DYIHX5ch
+Date: Wed, 16 Dec 2026 10:13:07 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797415988;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pMpPh/VcOTx8RCGWCA3ZQBvtWaFYcFevBai3O2ZGUuE=;
+	b=caK6mDsunjN1MuXm6BlDEGMuxeuunO3WcO1f2VeJCGxuQMEe7oZmYhEvKDMkDWesmSGJTH
+	Qtjxf0WcUxAoKgwPBhL1vgj0qbUPS8Pd1afp6tdFEFF0wANVcHtZYnueH4xmE2URbL/HcT
+	GPX1t4avmun9wJLnRIT6vWBGMPXb3+rXqE/Hk2WbyBNVIINr/Eh5kN89G+MOzfSXOsr8SA
+	ES3wJY/HiekqA1WVC9GXEkwf3778KKnTrvNdcudA09+njgSsYh8T6XMl9dio3KSVz8F7BD
+	F/dKL1a7M9w2wBOTx0OpA+/OgWQX33lytmzHak0mf2NJ1ogL4pyJAUrR3Zt02w==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797415988;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pMpPh/VcOTx8RCGWCA3ZQBvtWaFYcFevBai3O2ZGUuE=;
+	b=DYIHX5chxqghsSvjcgmh7axVHaCO3XLeaGnXh0hdBDmtH13XO8oZri5yYiUj3ikbK0JfDG
+	HPT/7zisKRflTtBQ==
+From: "tip-bot2 for Zide Chen" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject:
+ [tip: perf/core] perf/x86/intel/uncore: Add Granite Rapids CMS PMU support
+Cc: Zide Chen <zide.chen@intel.com>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>,
+ Dapeng Mi <dapeng1.mi@linux.intel.com>, Ian Rogers <irogers@google.com>,
+ stable@vger.kernel.org, x86@kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261215193523.985078-2-zide.chen@intel.com>
+References: <20261215193523.985078-2-zide.chen@intel.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -150,27 +80,196 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: atlr-engineering.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: VE1PR06MB7086.eurprd06.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 95ff0c9c-1794-4e65-98d8-08df5b5c91ab
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 10:08:44.8794
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: ba695f87-644d-4185-a9a0-94d2dfd2f6c9
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: OVfKLwpwfB0HgTNcqISPzhpN9oJ6i+0HhbkRcsnNuAVhZtzGvA5bY5u0/O7uyP/gBsDHeC7I2uJ42f3bPIV/Cfrv5/2Gd9uIVkHPjXDjJbw=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR06MB9509
+Message-ID: <179741598793.3929465.16414101201246972547.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-> This can fail, but if it does we're sort of dead in the water..=0A=
-> we should at least skip the read if it does=0A=
-=0A=
-True,  in v2 a failed resume will count as a dead controller:=0A=
-          ret =3D pm_runtime_get_sync(&pdev->dev);=0A=
-          dead =3D ret < 0 ||=0A=
-                 readl_relaxed(host->ioaddr + SDHCI_INT_STATUS) =3D=3D 0xff=
-ffffff;=0A=
-=0A=
-That skips the read and the reset in sdhci_remove_host(). The final=0A=
-pm_runtime_put_noidle() stays balanced, because get_sync() takes the=0A=
-reference even when it fails.=
+The following commit has been merged into the perf/core branch of tip:
+
+Commit-ID:     ac354a8107dc97a7712df4f564a29e8ba4ceb8fa
+Gitweb:        https://git.kernel.org/tip/ac354a8107dc97a7712df4f564a29e8ba4c=
+eb8fa
+Author:        Zide Chen <zide.chen@intel.com>
+AuthorDate:    Tue, 15 Dec 2026 12:35:10 -07:00
+Committer:     Peter Zijlstra <peterz@infradead.org>
+CommitterDate: Wed, 16 Dec 2026 09:55:34 +01:00
+
+perf/x86/intel/uncore: Add Granite Rapids CMS PMU support
+
+Add support for the CMS (Common Mesh Stop) uncore PMON unit, shared by
+GNR, SRF, GRR, and CWF. One CMS box exists per CHA box, at a fixed MSR
+address: 0x3400 + 0x10 * unit_no + <reg offset>.
+
+CMS is not enumerated in the discovery table, so it is added as an
+extra MSR uncore type instead of going through the normal gnr_uncores[]
+array. Since the CMS unit numbering matches the CHA unit numbering,
+build the CMS box rb-tree by mirroring the discovered CHA (die, id)
+pairs, ensuring CMS boxes only appear where a corresponding CHA exists.
+
+Make generic_uncore_msr_ops global so the CMS type can reuse it.
+Opportunistically add the intel_ prefix to match the naming convention.
+
+Signed-off-by: Zide Chen <zide.chen@intel.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Reviewed-by: Ian Rogers <irogers@google.com>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261215193523.985078-2-zide.chen@intel.com
+---
+ arch/x86/events/intel/uncore_discovery.c |  4 +-
+ arch/x86/events/intel/uncore_discovery.h |  1 +-
+ arch/x86/events/intel/uncore_snbep.c     | 81 ++++++++++++++++++++++-
+ 3 files changed, 82 insertions(+), 4 deletions(-)
+
+diff --git a/arch/x86/events/intel/uncore_discovery.c b/arch/x86/events/intel=
+/uncore_discovery.c
+index 99a1b97..94012d8 100644
+--- a/arch/x86/events/intel/uncore_discovery.c
++++ b/arch/x86/events/intel/uncore_discovery.c
+@@ -531,7 +531,7 @@ static void intel_generic_uncore_msr_disable_event(struct=
+ intel_uncore_box *box,
+ 	wrmsrq(hwc->config_base, 0);
+ }
+=20
+-static struct intel_uncore_ops generic_uncore_msr_ops =3D {
++struct intel_uncore_ops intel_generic_uncore_msr_ops =3D {
+ 	.init_box		=3D intel_generic_uncore_msr_init_box,
+ 	.disable_box		=3D intel_generic_uncore_msr_disable_box,
+ 	.enable_box		=3D intel_generic_uncore_msr_enable_box,
+@@ -742,7 +742,7 @@ static bool uncore_update_uncore_type(enum uncore_access_=
+type type_id,
+=20
+ 	switch (type_id) {
+ 	case UNCORE_ACCESS_MSR:
+-		uncore->ops =3D &generic_uncore_msr_ops;
++		uncore->ops =3D &intel_generic_uncore_msr_ops;
+ 		break;
+ 	case UNCORE_ACCESS_PCI:
+ 		uncore->ops =3D &generic_uncore_pci_ops;
+diff --git a/arch/x86/events/intel/uncore_discovery.h b/arch/x86/events/intel=
+/uncore_discovery.h
+index 142e1b5..cececf6 100644
+--- a/arch/x86/events/intel/uncore_discovery.h
++++ b/arch/x86/events/intel/uncore_discovery.h
+@@ -151,6 +151,7 @@ void intel_uncore_generic_uncore_mmio_init(void);
+ int intel_generic_uncore_msr_init_box(struct intel_uncore_box *box);
+ void intel_generic_uncore_msr_disable_box(struct intel_uncore_box *box);
+ void intel_generic_uncore_msr_enable_box(struct intel_uncore_box *box);
++extern struct intel_uncore_ops intel_generic_uncore_msr_ops;
+=20
+ int intel_generic_uncore_mmio_init_box(struct intel_uncore_box *box);
+ void intel_generic_uncore_mmio_disable_box(struct intel_uncore_box *box);
+diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/unc=
+ore_snbep.c
+index 1b460cf..a921b54 100644
+--- a/arch/x86/events/intel/uncore_snbep.c
++++ b/arch/x86/events/intel/uncore_snbep.c
+@@ -6495,6 +6495,32 @@ int gnr_uncore_units_ignore[] =3D {
+ 	UNCORE_IGNORE_END
+ };
+=20
++/*
++ * One CMS box exists per CHA box, at a fixed MSR address:
++ * 0x3400 + 0x10 * unit_no + <reg offset>.
++ */
++#define GNR_CMS_MSR_PMON_BOX_CTL	0x3400
++#define GNR_CMS_MSR_PMON_CTL0		0x02
++#define GNR_CMS_MSR_PMON_CTR0		0x08
++#define GNR_CMS_MSR_OFFSET		0x10
++/* Type ID for CMS */
++#define UNCORE_GNR_CMS			50
++
++static struct intel_uncore_type gnr_uncore_cms =3D {
++	/* Keep the PMU name aligned with the published CHACMS event list. */
++	.name			=3D "chacms",
++	.type_id		=3D UNCORE_GNR_CMS,
++	.event_mask		=3D SNBEP_PMON_RAW_EVENT_MASK,
++	.num_counters		=3D 4,
++	.perf_ctr_bits		=3D 48,
++	.event_ctl		=3D GNR_CMS_MSR_PMON_CTL0,
++	.perf_ctr		=3D GNR_CMS_MSR_PMON_CTR0,
++	.ops			=3D &intel_generic_uncore_msr_ops,
++	.format_group		=3D &snbep_uncore_format_group,
++	.attr_update		=3D uncore_alias_groups,
++	.cleanup_extra_boxes	=3D spr_extra_boxes_cleanup,
++};
++
+ static struct intel_uncore_type gnr_uncore_ubox =3D {
+ 	.name			=3D "ubox",
+ 	.attr_update		=3D uncore_alias_groups,
+@@ -6598,15 +6624,66 @@ static struct freerunning_counters gnr_iio_freerunnin=
+g[] =3D {
+ 	[SPR_IIO_MSR_BW_OUT]	=3D { 0x2e0e, 0x10, 0x80, 8, 48 },
+ };
+=20
++/*
++ * Neither the free-running IIO counters nor CMS are covered by the
++ * discovery table, so both are added as "extra" MSR uncore types, in
++ * addition to the ones enumerated in gnr_uncores[].
++ */
++#define UNCORE_GNR_MSR_EXTRA_UNCORES	2
++
++static struct intel_uncore_type *gnr_msr_uncores[UNCORE_GNR_MSR_EXTRA_UNCORE=
+S] =3D {
++	&spr_uncore_iio_free_running,
++	&gnr_uncore_cms,
++};
++
++/* Build the CMS boxes rb-tree by mirroring CHA's discovered boxes. */
++static void gnr_uncore_cms_init_boxes(struct intel_uncore_type **uncores)
++{
++	struct intel_uncore_discovery_unit *cha_unit, *cms_unit;
++	struct intel_uncore_type *cha;
++	struct rb_root *root;
++	struct rb_node *node;
++	u16 num_units =3D 0;
++
++	cha =3D uncore_find_type_by_id(uncores, UNCORE_SPR_CHA);
++	if (!cha || !cha->boxes)
++		return;
++
++	root =3D kzalloc_obj(*root);
++	if (!root)
++		return;
++	*root =3D RB_ROOT;
++
++	for (node =3D rb_first(cha->boxes); node; node =3D rb_next(node)) {
++		cha_unit =3D rb_entry(node, struct intel_uncore_discovery_unit, node);
++
++		cms_unit =3D kzalloc_obj(*cms_unit);
++		if (!cms_unit)
++			break;
++
++		cms_unit->id   =3D cha_unit->id;
++		cms_unit->die  =3D cha_unit->die;
++		cms_unit->addr =3D GNR_CMS_MSR_PMON_BOX_CTL +
++				 cha_unit->id * GNR_CMS_MSR_OFFSET;
++
++		uncore_find_add_unit(cms_unit, root, &num_units);
++	}
++
++	gnr_uncore_cms.boxes =3D root;
++	gnr_uncore_cms.num_boxes =3D num_units;
++}
++
+ void gnr_uncore_cpu_init(void)
+ {
+ 	uncore_msr_uncores =3D uncore_get_uncores(UNCORE_ACCESS_MSR,
+-						UNCORE_SPR_MSR_EXTRA_UNCORES,
+-						spr_msr_uncores,
++						UNCORE_GNR_MSR_EXTRA_UNCORES,
++						gnr_msr_uncores,
+ 						UNCORE_GNR_NUM_UNCORE_TYPES,
+ 						gnr_uncores);
+ 	spr_uncore_iio_free_running.num_boxes =3D uncore_type_max_boxes(uncore_msr_=
+uncores, UNCORE_SPR_IIO);
+ 	spr_uncore_iio_free_running.freerunning =3D gnr_iio_freerunning;
++
++	gnr_uncore_cms_init_boxes(uncore_msr_uncores);
+ }
+=20
+ int gnr_uncore_pci_init(void)
