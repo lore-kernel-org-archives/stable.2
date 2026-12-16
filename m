@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381453;
-	b=vzyjcUwNjOZF1I9olgfqtJyf2ensuoD4Bc8Lkf701kaWLuvtegzsGvItdbGNtHQCf5lD
-	 NIQpJry8EmrAOuPIfdDukHHDlv5kbfrUnMLUed87EJ3Hr2vCA4bzU8ECmfcuFCg5ovp54
-	 3WMH+Ebp7Z0l5AOYbLF0s30VhyYO2Nxh9dWRk2B50p5hTWxxL1S5BdAba7CEPSeH3CTCC
-	 aD60ZTdzdjuRrEHcKktM6wexShRGgOorXebsV5s5EXijkllZAS8Hzwj5GfGWqwq51uTC6
-	 IL7qdmhU/MiPJiNPOXn/bg+H9DrrOWOy6f9kCm5TWJ+wic+wfizphgLbn96REWKsdIA==
+	t=1797381459;
+	b=maMYFwHkbD21JbM5JlxBeltnFEAxSukvRhXC04Wf5iCYTANizgW35sw9y6yFg7HX869T
+	 Z2JxdhZ63+o18PMetpzrosurATg+90hD9GVso6pcEqnxUgmQwpQeOOEJVkhqOCmlUJxQU
+	 cFMDt4szTDCKyTJwwj5DVXt1AyK/jVjbBoPMsWmKIsiS2zVPapzm/QXMiLSNSCHJ+aFbw
+	 rM3jhH2jjtEEG2UlWExRYzlwGgUmN0O+g9s03jKYw8f+M+AvsVUmBQepBcCqI/ydk0tTD
+	 XvAbW+Ey/wi/+AWo37FmKlLrS+Jxj216QAeQY1iG8NR2W8VJvCJyZ+uqh22/uDNmfpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381453;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381459;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Kxi9SfIwsxyng5BIt/TdIeUh/dglIYvmRSf+JBfzQLs=;
-	b=ijjTZEffHWeL+1jxMh2F599GcHX4+0ZC5o6uk3t4PDgkJELEhgMf6t/K/SgoCthcemA9
-	 +9nRLztKmfzevirKjG/N6bEhDmj8VQBsGlQwSleraFvJfwsXUD83LtZ0VULhEoERrSsbK
-	 JSJD8CmdX4FFFj4asEznePC7e6ZGHRBrwL2qfRlSoAX/ZFNzN8apMph2uW7Q03/zfxgGN
-	 FROuUdS+eAzjw+tc13DsAUIRI6IdDCWr0buewtLKmG8eIshQwmn91p0DlO/zxzu6Ys5+D
-	 FxXDbsFrJDWkWJb15Oks4mgTZq2r9dk4w1moUc4K7CQSg9LauzfZ6EGDZsx7Cc1V+HQ==
+	bh=LREGxDLkBIXbuoRxMB2LhMHoiw4dkGBRFuQvNyMbG3Y=;
+	b=SbZ5/sAfODKgIC8tvgdxpWTr9HpIkMpknV/iiGe6CfGtGJDOxvKOmWifjtZBvTIA12If
+	 fmSpgDDzqHlarIaBweQ04byRasQcJjSvsjr19I/FHqlw2W0L5a2MK+PH+e2z1Es9Hvyrs
+	 a2GlceRZmP9ZPrBaz6K1BbBVrvbiauoxW9Lv6vsFrWa1+J5ZGO6aecU0HQpYX0YrfJfks
+	 fDn9qRff+xUp7hc3FRP0KVqJQHuXf+B+sGlzNkiPm3/BGDp3iyCwBc8XhWqAs5YynHQXd
+	 mZOh8ZLpIag0r0K5Mtiu1WoIdn132E0fluVAerpgmRWhyDYa6O8AvAGE4W2jzhKXIGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="Sbwcm/UD";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="SE/SaDvq";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27F2606A31D;
-	Wed, 16 Dec 2026 00:37:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 087FB606A31F;
+	Wed, 16 Dec 2026 00:37:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Sbwcm/UD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FDC71F00936;
-	Wed, 16 Dec 2026 00:37:33 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=SE/SaDvq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0921F00936;
+	Wed, 16 Dec 2026 00:37:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381453;
-	bh=Kxi9SfIwsxyng5BIt/TdIeUh/dglIYvmRSf+JBfzQLs=;
+	d=linux-foundation.org; s=korg; t=1797381458;
+	bh=LREGxDLkBIXbuoRxMB2LhMHoiw4dkGBRFuQvNyMbG3Y=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=Sbwcm/UD6C1iLLIdS/sxBw6o3IS+7pMTxw6BHYjaVeOlGqRZpupijKAgM/OBl8m+g
-	 99FMjKkOg6suoXcDc7QROkwlCAuKoCp91Kc9S9WloLd09lOzvht6kTZk7Mp4G96Fc/
-	 IBNW0572tsxwQSB3yeoT8LUTJbs67vrTu9cynwAY=
-Date: Tue, 15 Dec 2026 16:37:33 -0800
+	b=SE/SaDvqqDcxf+jij/ttaMWiq5YqMMaKgdiPL7IsfadPEvG3DqOp9w5nb5mqHPasI
+	 w6Z49w+oJ2g2KEZQdDHdkkmItDKPZYRwKBnxfVgRywAdqxiqeQBmyAzucvfXxFRy5v
+	 aRI6xHDH00Bt0VDHHiVcxIeUwiGJh8kmYCKba8ZU=
+Date: Tue, 15 Dec 2026 16:37:38 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	vivek.kasireddy@intel.com,vbabka@kernel.org,surenb@google.com,
 	stable@vger.kernel.org,skhan@linuxfoundation.org,shy828301@gmail.com,
@@ -58,10 +58,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	airlied@redhat.com,aarcange@redhat.com,david@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-5-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-5-c58829b0625c@kernel.org>
-Subject: [merged mm-stable] mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch removed from -mm tree
-Message-Id: <20261216003733.8FDC71F00936@smtp.kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-8-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-8-c58829b0625c@kernel.org>
+Subject: [merged mm-stable] mm-memfd-mark-new-hugetlb-folios-migratable.patch removed from -mm tree
+Message-Id: <20261216003738.BA0921F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,58 +73,41 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm/hugetlb: report reservations that we actually added from hugetlb_reserve_pages()
+     Subject: mm/memfd: mark new hugetlb folios migratable
 has been removed from the -mm tree.  Its filename was
-     mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages.patch
+     mm-memfd-mark-new-hugetlb-folios-migratable.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: mm/hugetlb: report reservations that we actually added from hugetlb_reserve_pages()
-Date: Tue, 08 Dec 2026 15:49:57 +0100
+Subject: mm/memfd: mark new hugetlb folios migratable
+Date: Tue, 08 Dec 2026 15:50:00 +0100
 
-memfd_alloc_folio() uses hugetlb_reserve_pages() to reserve the index
-of the folio it is about to allocate. If allocating the folio or adding
-it to the page cache fails, it undoes that reservation, but only if
-hugetlb_reserve_pages() reported that it actually performed the
-reservation.
+memfd_alloc_folio() adds a new hugetlb folio to the page cache, but
+never sets it migratable, unlike hugetlb_no_page() and
+hugetlbfs_fallocate().
 
-If the index was already reserved, for example through an mmap() of the
-same file, memfd_alloc_folio() must not undo that reservation.
+Later faults will find it as an existing folio and never set the
+migratable flag.
 
-However, if hugetlb_reserve_pages() races with another reservation for
-the same index, region_add_limited() can reserve fewer pages than
-region_chg() counted. hugetlb_reserve_pages() will then hand back the
-surplus charges, but still report the number of pages that region_chg()
-counted.
+Such a folio can never be isolated for migration, even once it is no
+longer pinned, which breaks memory offlining, alloc_contig_range() and
+memory failure handling.
 
-Consequently, after racing with hugetlbfs_file_mmap() reserving the same
-index, memfd_alloc_folio() will undo the reservation of the mmap() caller
-on error, and a later fault at that index can fail with SIGBUS.
+Let's fix it by setting the new folio migratable after adding it to the
+page cache, like hugetlbfs_fallocate() already does.
 
-Reproduced by artificially delaying hugetlb_reserve_pages() after
-region_chg() during IOMMU_IOAS_MAP_FILE of a hugetlb memfd, while another
-process mmap()s the memfd, and failing the page cache insertion with
-fault injection. Once all unreserved huge pages are in use, the mmap()
-caller gets SIGBUS on fault.
+This has low urgency.
 
-Let's fix it by only reporting the reservations that we actually added.
-Other callers are not affected, as they only care about error vs.
-success, not the actual number of reserved pages.
-
-This has low urgency, as it requires an allocation failure after racing
-with an mmap() of the same file.
-
-Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-5-c58829b0625c@kernel.org
-Fixes: 717cf9357325 ("mm/memfd: reserve hugetlb folios before allocation")
+Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-8-c58829b0625c@kernel.org
+Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Cc: Oscar Salvador <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
 Cc: Mina Almasry <almasrymina@google.com>
@@ -184,36 +167,19 @@ Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- mm/hugetlb.c |   11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ mm/memfd.c |    1 +
+ 1 file changed, 1 insertion(+)
 
---- a/mm/hugetlb.c~mm-hugetlb-report-reservations-that-we-actually-added-from-hugetlb_reserve_pages
-+++ a/mm/hugetlb.c
-@@ -6868,9 +6868,9 @@ next:
- /*
-  * Update the reservation map for the range [from, to].
-  *
-- * Returns the number of entries that would be added to the reservation map
-- * associated with the range [from, to].  This number is greater or equal to
-- * zero. -EINVAL or -ENOMEM is returned in case of any errors.
-+ * Returns the number of huge pages that we reserved in the range [from, to],
-+ * or a negative error code.  On a later error, callers must only undo
-+ * these reservations, not reservations that already existed in the range.
-  */
+--- a/mm/memfd.c~mm-memfd-mark-new-hugetlb-folios-migratable
++++ a/mm/memfd.c
+@@ -152,6 +152,7 @@ struct folio *memfd_alloc_folio(struct f
+ 			}
  
- long hugetlb_reserve_pages(struct inode *inode,
-@@ -7013,6 +7013,11 @@ retry:
- 			rsv_adjust = hugepage_subpool_put_pages(spool,
- 								chg - add);
- 			hugetlb_acct_memory(h, -rsv_adjust);
-+			/*
-+			 * Only report the reservations that we added, such that
-+			 * callers will not undo the racing reservations.
-+			 */
-+			chg = add;
- 		} else if (h_cg) {
- 			/*
- 			 * The file_regions will hold their own reference to
+ 			hugetlb_set_folio_subpool(folio, subpool_inode(inode));
++			folio_set_hugetlb_migratable(folio);
+ 			folio_unlock(folio);
+ 			filemap_invalidate_unlock_shared(memfd->f_mapping);
+ 			mutex_unlock(&hugetlb_fault_mutex_table[hash]);
 _
 
 Patches currently in -mm which might be from david@kernel.org are
