@@ -1,73 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454645;
-	b=Xx1TCSiH2QjFFtvV1nIQZ2LPDXRQ7T+Fd5gO7xAGIsACzmgcsyaWivOO1Y0dV+1S26jY
-	 3jbVSTgnLuG3wUqHzGp1aukUI+U2Tt2AOeFX2lHfWqlHpLVJ5ypNIANIZ3kSUwpBi3Q4Z
-	 +JHQa4pjrLm9CYBRUMYAMmMkWU/L83MC+sa3JSE5V2QYUkiGyXItaGwq3leZGjot88Wbk
-	 AMmNj6H9VnAFMd6bmfZtPCPzT2kk9qluiemnr6ALysNqutKdw0qG3s46aKI4K0H9f3AaO
-	 XKtIPiHbOLH9RAaP6MZp1/P5yvmJL6Zc7La0s1sLB85K6Xgw+5/5kZbV9P2WQQZ8AIw==
+	t=1797454684;
+	b=pX1clY3MpW7+PVW4END6J0QQQS+FvRFtZjeO9WnaRkhbvfq+4hSMlJJmp2nGtgCCNANC
+	 MpqC9Z/3nGQQUZjp21hR5a4u16Yv1J6M+zpjFxsWfblTK+UJexnbNMEDMg4l9DOhLKQ+6
+	 +pAo0DBr5Oio2I2P5z+czqfXQMkuFWxXztRt8zC2FErhJlQq7MUjuX2wjb6Jc1NK6QMfN
+	 jkuTH392qD5NQbW41vM511yoqbiDSzxajfn7KCvSuUWTieWVZ88rMKhbYwHK9LgUJOEN+
+	 Wb1tTRP7hjtea8R4jHOizuvGYqSHt1U8WoFoFAG/5qRl2fg9CdWgDlL6JLjhWZnEapQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454645;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/RhnlRStp48v0XXd9OefYzjAkJYM8qNXZM2WwwoPVwU=;
-	b=PHBCqFQthk3h90lE018OFeJGOscqZge1Uf5gNOEp2VP1Q1M6DbYoKiLFAs/m0hh25oiE
-	 q94SVBHOPKYvDF5q8uYrhITqFXkiTMS+Y9XEYLxUQkFV9Eya/e4o2KKo7SUcGdjh2EXmR
-	 sKfVI3zgXPvrtx7PJ6Xc9C1BH/K8FzPfGl906bnCCXAPp87ekeIvuPd0wmh9JbyEP1si5
-	 V8JWvXgQs6h4/C7FJB/xN4BMgU0R+l8sM1nABz/mVPw1HJej7E4II2AakCsMb4ZIkw2ox
-	 4K6Vn/Gtq8bzJOXFP0KfP2CgJ6qCnf6iSrq0LF9UnlsJQFdPhWBIjAzr1dgpGASLaUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454684;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=//fG0n5QnI6jVjfnvZiordBYYZcR8Ndnv4VbPSgxiJk=;
+	b=kLL1pq0cnhOi20Cfz71PrgWLM2tj9sh2LNuRbGNmC9q7P3ov25+ff0MTNYPz7DpAHNgF
+	 M9TR5itSc5Y4dSPgS0S0Fd/tbuhrEaolzX5pp+r2Sd0xhVoV0QoOFJJZTzMnKO72wSKxF
+	 t6rMsrw7A9adrJXabG5mChZAU+swTDk1ZdiXqqjVB4/HjAtjUGrorWHqDB9xNCLce99Kq
+	 LJGjc8lh7JAEwei16s01t1jsrRKHp84g113ElPBOYKkdHl9oIYqs9aLLdYQd/si/50/wo
+	 sc5gYCCdz+90qocmC3MQdDRoPbSDrAguh3/i65EN7Gf8Qj/7m0lozLSgNxo5DPicItA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="3DAX/17b";
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsYYI0XP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A75606A6A9;
-	Wed, 16 Dec 2026 20:57:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38A75606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1034606A326
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:58:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=3DAX/17b
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=/RhnlRStp48v0XXd9OefYzjAkJYM8qNXZM2WwwoPVwU=; b=3DAX/17bfAB1J+5lqYs1npdsEw
-	xqTk8+vs6mQW9D+hd+fhTYqJmodKA7KBqM9OQi/R00nv3L6EGtrRKEGTSH8dQcVbryB9VWYESa2xK
-	0YxZZrtNgIxyVlm4mYfPK23OLQGHF9+9JcaijxMt7DMqGuBEyDZ2rQCNd2hq8275nw1z480NVeQLF
-	5Tj11mmYVfw8/QY8fUJUBG7kNHMWCsDSoyhNJthtAc4olOayP0QLKY1U+J7IPyatdA13oz04yu+Mc
-	YSAoQPIMECTIUuQizhjTbukI8TlBxzgFRveIHyd1ezMvasUIc2U6VFa3CbhyqrMAua6fyYBXnzVdX
-	+CcDokBMOnv8pkxPfUyUZcOzPe7qoMDPLOdszOmzzUfnSmzY6qu5TzIoG0Wv3NC4ycpdtqgUbeaKH
-	XeA5y4m/GcQmliCkKl7kXvktz+q0jsgc1IpZ6A8xiXJtdqAbalHE3y1f17XpbqtuLvWdZnH1a9JP9
-	qFBDaGn9lrCsqC0HBt6B0h3C;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xdw3q-00000003pRI-0Oik;
-	Wed, 16 Dec 2026 20:57:18 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	Wang Zhaolong <wangzhaolong3@outlook.com>,
-	Enzo Matsumiya <ematsumiya@suse.de>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v9 23/24] smb: client: don't share a byte between the mid flags
-Date: Wed, 16 Dec 2026 21:54:15 +0100
-Message-ID: <684cf4e0f48bd9de5478224023b2017fd12eca84.1797453368.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797453367.git.metze@samba.org>
-References: <cover.1797453367.git.metze@samba.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsYYI0XP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 577621F00936;
+	Wed, 16 Dec 2026 20:58:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797454684;
+	bh=//fG0n5QnI6jVjfnvZiordBYYZcR8Ndnv4VbPSgxiJk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=QsYYI0XPD3uJ5L0uiNwUE0oW/oYTWK1NqXH+vAsz1/R/N0vvhlCjetK5BZPnfI0+U
+	 njL+ZeYDlkkLdr/y3KjwFgEqAm0CEW15TWfVne9TEaBMQLcEPfhRxncOFhEBCFYlSX
+	 0vNJDw9WUlglDtsKQPTWUqs3l+JuQDu8r5LQZMvybtCFvFc4KXC7jWSTUVrgulbmRZ
+	 Nb/EUIHfeDhYZK64Ef2IEul6GdVrADiY3O5UDp7xwTp62nzA1NMZmW7R6CIkBw1qjx
+	 HTvk4GxeRFfjJqMGv0uaXP3o5x9WtOYKvuKb2sMmmmbPiISZCAkfpIj9ZuwmP3AFiU
+	 tFNTbtvd9U75w==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
+	Kirk Swidowski <swidowski@google.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Huang Ying <ying.huang@linux.alibaba.com>,
+	"Harry Yoo (Meta)" <harry@kernel.org>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] mm/rmap: avoid reusing batched TLB flush generations
+Date: Wed, 16 Dec 2026 15:58:02 -0500
+Message-ID: <20261216205705.1767672-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121509-condense-amplify-fc75@gregkh>
+References: <2026121509-condense-amplify-fc75@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,83 +65,240 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The flags of struct mid_q_entry are bitfields, which share one byte,
-but they are written under different locks: wait_cancelled under
-mid_lock, deleted_from_q under mid_queue_lock, large_buf, multiRsp,
-multiEnd and decrypted by the demultiplex thread or the decrypt offload
-work without a lock. Each write is a read-modify-write of the whole
-byte, so a concurrent write of another flag can be lost, e.g. when a
-request is interrupted while the connection is reconnected:
+From: "David Hildenbrand (Arm)" <david@kernel.org>
 
-CPU0                              cifsd
-__compound_send_recv()
-  wait_for_response() interrupted
-  spin_lock(&mid->mid_lock)
-  load byte (deleted_from_q=0)
-                                  cifs_abort_connection()
-                                    spin_lock(&server->mid_queue_lock)
-                                    list_move(&mid->qhead, &retry_list)
-                                    mid->deleted_from_q = true
-  store byte (wait_cancelled=1,
-              deleted_from_q=0)
-  spin_unlock(&mid->mid_lock)
-  delete_mid()
-    list_del_init(&mid->qhead)    <-- removes it from retry_list,
-                                      which cifsd walks without a lock
+[ Upstream commit 40e0fcedf9c39c3a4a0100323c101506b4206394 ]
 
-Or a lost large_buf lets __release_mid() free a large response buffer
-as a small one, a lost wait_cancelled skips handle_cancelled_mid(),
-which leaks the handle of a cancelled open on the server.
+mm->tlb_flush_batched packs a 15-bit pending and a 15-bit flushed
+counter into one atomic_t, and resets both once pending gets large.
+flush_tlb_batched_pending() updates flushed with a cmpxchg() against the
+value it read before flushing.
 
-Use plain bools, which are written separately.
+If the counters get reset and reach that same value again while
+flush_tlb_mm() is running, the cmpxchg() succeeds and unmaps that
+happened in the meantime are considered flushed. A later zap can then
+skip the flush and leave stale writable TLB entries behind.
 
-Fixes: 3fd8ec2fc93b ("smb: client: smb: client: eliminate mid_flags field")
-Fixes: e3835731e169 ("smb: client: fix mid_q_entry memleak leak with per-mid locking")
+Use two separate counters, never reset pending, and let the flusher
+simply store the pending value it read before flushing. To keep pending
+from wrapping around to flushed, pull flushed to pending - 1 once
+pending is more than INT_MAX ahead.
+
+Preventing the wrapping is primarily required because
+try_to_unmap_flush() as called from migration and reclaim code does
+*not* go through flush_tlb_batched_pending(), as it does not iterate
+MMs. So if nothing in the MM triggers flush_tlb_batched_pending(), there
+would be a problem.
+
+As the separate counters are no longer read atomically together, we must
+read "flushed" before "pending" (acquire/release), so a reader can never
+pair a just moved-forward "flushed" value with an older "pending" value.
+
+We'll leave the barrier() between clearing the PTE and incrementing
+"pending" alone for now: it should be a smp_mb__before_atomic(), but
+existing arch code (x86: inc_mm_tlb_gen(), arm64: dsb(ishst) before the
+TLBI, riscv: fully-ordered xchg() in ptep_get_and_clear()) implies a
+barrier. This should be cleaned up or documented separately.
+
+As dup_mm() copies the counters using memcpy() while they can get
+updated concurrently, a newly forked child could end up with "flushed"
+being "pending + 1" and we could skip a later flush in the child. In
+theory, this might have been possible before (load tearing), but two
+separate counters make that easier to trigger. So let's just reset them to
+0 during fork(). Put it into the existing init_tlb_flush_pending() and
+rename the function to make the name better match the wider scope.
+
+Note: if a flusher stalls between reading "pending" and storing it,
+while "pending" advances by an exact multiple of 2^32, the counters
+could compare equal and we could miss a flush. The same applies to a
+writer that stalls while moving "flushed" forward.
+
+That is irrelevant in practice: both hold the PTL, so without PREEMPT_RT
+they cannot get preempted, and wrapping within the ~20s soft lockup and
+RCU stall timeouts would require more than 200 million batched unmaps
+per second on a single mm, which is impossible in practice. Even with
+PREEMPT_RT or long vCPU preemption, we would need minutes of unmap and
+refault churn while the stalled task stays off the CPU, which is highly
+unlikely and not a realistic attack vector.
+
+This effectively adds 4 bytes to mm_struct. However, on common 64-bit
+configs it fits into the existing padding, leaving the size unchanged.
+
+[ david: use atomic_t instead of atomic64_t, reset counters during fork(),
+         adjust description ]
+
+Fixes: 5ee2fa2f0636 ("mm/rmap: fix potential batched TLB flush race")
 Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: Wang Zhaolong <wangzhaolong3@outlook.com>
-Cc: Enzo Matsumiya <ematsumiya@suse.de>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Reported-by: Kirk Swidowski <swidowski@google.com>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Huang Ying <ying.huang@linux.alibaba.com>
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Link: https://patch.msgid.link/20261125-rmap-v2-1-0ba817662eac@kernel.org
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+[ sashal: Retained arch_flush_tlb_batched_pending() instead of calling flush_tlb_mm() directly. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/client/cifsglob.h | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ include/linux/mm_inline.h |  6 +++-
+ include/linux/mm_types.h  |  3 +-
+ kernel/fork.c             |  2 +-
+ mm/rmap.c                 | 70 +++++++++++++++++----------------------
+ 4 files changed, 39 insertions(+), 42 deletions(-)
 
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index 7a51e1277cea..78bcd3526590 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -1779,12 +1779,17 @@ struct mid_q_entry {
- 	spinlock_t mid_lock;
- 	/* got an interim response, under mid_queue_lock */
- 	bool interim_received;
--	bool wait_cancelled:1;  /* Cancelled while waiting for response */
--	bool deleted_from_q:1;  /* Whether Mid has been dequeued frem pending_mid_q */
--	bool large_buf:1;	/* if valid response, is pointer to large buf */
--	bool multiRsp:1;	/* multiple trans2 responses for one request  */
--	bool multiEnd:1;	/* both received */
--	bool decrypted:1;	/* decrypted entry */
-+	/*
-+	 * No bitfields, they are written under different locks or
-+	 * none, a read-modify-write of a shared byte could lose the
-+	 * update of another one.
-+	 */
-+	bool wait_cancelled;	/* Cancelled while waiting for response */
-+	bool deleted_from_q;	/* Whether Mid has been dequeued from pending_mid_q */
-+	bool large_buf;		/* if valid response, is pointer to large buf */
-+	bool multiRsp;		/* multiple trans2 responses for one request  */
-+	bool multiEnd;		/* both received */
-+	bool decrypted;		/* decrypted entry */
- };
+diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+index 622dfe2545d79..5febad185ea29 100644
+--- a/include/linux/mm_inline.h
++++ b/include/linux/mm_inline.h
+@@ -439,9 +439,13 @@ static inline bool anon_vma_name_eq(struct anon_vma_name *anon_name1,
  
- struct close_cancelled_open {
+ #endif  /* CONFIG_ANON_VMA_NAME */
+ 
+-static inline void init_tlb_flush_pending(struct mm_struct *mm)
++static inline void mm_init_tlb_flush(struct mm_struct *mm)
+ {
+ 	atomic_set(&mm->tlb_flush_pending, 0);
++#ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
++	atomic_set(&mm->tlb_flush_batch_pending, 0);
++	atomic_set(&mm->tlb_flush_batch_flushed, 0);
++#endif
+ }
+ 
+ static inline void inc_tlb_flush_pending(struct mm_struct *mm)
+diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
+index 6a45cb93092d9..df6d691be00fd 100644
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ -1039,7 +1039,8 @@ struct mm_struct {
+ 		atomic_t tlb_flush_pending;
+ #ifdef CONFIG_ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
+ 		/* See flush_tlb_batched_pending() */
+-		atomic_t tlb_flush_batched;
++		atomic_t tlb_flush_batch_pending;
++		atomic_t tlb_flush_batch_flushed;
+ #endif
+ 		struct uprobes_state uprobes_state;
+ #ifdef CONFIG_PREEMPT_RT
+diff --git a/kernel/fork.c b/kernel/fork.c
+index c46e7fbf18dd2..92f557d04c0b5 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -1292,7 +1292,7 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p,
+ 	mm_pasid_init(mm);
+ 	RCU_INIT_POINTER(mm->exe_file, NULL);
+ 	mmu_notifier_subscriptions_init(mm);
+-	init_tlb_flush_pending(mm);
++	mm_init_tlb_flush(mm);
+ #if defined(CONFIG_TRANSPARENT_HUGEPAGE) && !defined(CONFIG_SPLIT_PMD_PTLOCKS)
+ 	mm->pmd_huge_pte = NULL;
+ #endif
+diff --git a/mm/rmap.c b/mm/rmap.c
+index ad0c6b1eebfec..412e0769280ec 100644
+--- a/mm/rmap.c
++++ b/mm/rmap.c
+@@ -669,22 +669,12 @@ void try_to_unmap_flush_dirty(void)
+ 		try_to_unmap_flush();
+ }
+ 
+-/*
+- * Bits 0-14 of mm->tlb_flush_batched record pending generations.
+- * Bits 16-30 of mm->tlb_flush_batched bit record flushed generations.
+- */
+-#define TLB_FLUSH_BATCH_FLUSHED_SHIFT	16
+-#define TLB_FLUSH_BATCH_PENDING_MASK			\
+-	((1 << (TLB_FLUSH_BATCH_FLUSHED_SHIFT - 1)) - 1)
+-#define TLB_FLUSH_BATCH_PENDING_LARGE			\
+-	(TLB_FLUSH_BATCH_PENDING_MASK / 2)
+-
+ static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
+ 				      unsigned long uaddr)
+ {
+ 	struct tlbflush_unmap_batch *tlb_ubc = &current->tlb_ubc;
+-	int batch;
+ 	bool writable = pte_dirty(pteval);
++	unsigned int pending, flushed;
+ 
+ 	if (!pte_accessible(mm, pteval))
+ 		return;
+@@ -693,23 +683,21 @@ static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
+ 	tlb_ubc->flush_required = true;
+ 
+ 	/*
+-	 * Ensure compiler does not re-order the setting of tlb_flush_batched
++	 * Ensure compiler does not re-order the pending count update
+ 	 * before the PTE is cleared.
+ 	 */
+ 	barrier();
+-	batch = atomic_read(&mm->tlb_flush_batched);
+-retry:
+-	if ((batch & TLB_FLUSH_BATCH_PENDING_MASK) > TLB_FLUSH_BATCH_PENDING_LARGE) {
+-		/*
+-		 * Prevent `pending' from catching up with `flushed' because of
+-		 * overflow.  Reset `pending' and `flushed' to be 1 and 0 if
+-		 * `pending' becomes large.
+-		 */
+-		if (!atomic_try_cmpxchg(&mm->tlb_flush_batched, &batch, 1))
+-			goto retry;
+-	} else {
+-		atomic_inc(&mm->tlb_flush_batched);
+-	}
++	atomic_inc(&mm->tlb_flush_batch_pending);
++
++	/*
++	 * If no flusher ran for a long time, "pending" could wrap around and
++	 * catch up with "flushed". Move "flushed" forward to prevent that.
++	 */
++	pending = atomic_read(&mm->tlb_flush_batch_pending);
++	flushed = atomic_read(&mm->tlb_flush_batch_flushed);
++	if (unlikely(pending - flushed > INT_MAX))
++		/* Pairs with atomic_read_acquire() in flush_tlb_batched_pending() */
++		atomic_set_release(&mm->tlb_flush_batch_flushed, pending - 1);
+ 
+ 	/*
+ 	 * If the PTE was dirty then it's best to assume it's writable. The
+@@ -743,25 +731,29 @@ static bool should_defer_flush(struct mm_struct *mm, enum ttu_flags flags)
+  * if required. This will cost one additional flush per reclaim cycle paid
+  * by the first operation at risk such as mprotect and mumap.
+  *
+- * This must be called under the PTL so that an access to tlb_flush_batched
+- * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronise
++ * This must be called under the PTL so that an access to the batch counters
++ * that is potentially a "reclaim vs mprotect/munmap/etc" race will synchronize
+  * via the PTL.
+  */
+ void flush_tlb_batched_pending(struct mm_struct *mm)
+ {
+-	int batch = atomic_read(&mm->tlb_flush_batched);
+-	int pending = batch & TLB_FLUSH_BATCH_PENDING_MASK;
+-	int flushed = batch >> TLB_FLUSH_BATCH_FLUSHED_SHIFT;
++	/*
++	 * Read flushed before pending. Pairs with atomic_set_release() in
++	 * set_tlb_ubc_flush_pending(), which updates flushed without a flush.
++	 */
++	const int flushed = atomic_read_acquire(&mm->tlb_flush_batch_flushed);
++	const int pending = atomic_read(&mm->tlb_flush_batch_pending);
+ 
+-	if (pending != flushed) {
+-		arch_flush_tlb_batched_pending(mm);
+-		/*
+-		 * If the new TLB flushing is pending during flushing, leave
+-		 * mm->tlb_flush_batched as is, to avoid losing flushing.
+-		 */
+-		atomic_cmpxchg(&mm->tlb_flush_batched, batch,
+-			       pending | (pending << TLB_FLUSH_BATCH_FLUSHED_SHIFT));
+-	}
++	if (pending == flushed)
++		return;
++
++	arch_flush_tlb_batched_pending(mm);
++	/*
++	 * Only set "flushed" equal to "pending" after flushing the TLB.
++	 * Racing flushers that store an older value can only cause an extra
++	 * flush.
++	 */
++	atomic_set(&mm->tlb_flush_batch_flushed, pending);
+ }
+ #else
+ static void set_tlb_ubc_flush_pending(struct mm_struct *mm, pte_t pteval,
 -- 
-2.43.0
+2.53.0
 
