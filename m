@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420667;
-	b=p8vwWuODRqLLF24nxx6FOYzo06rmUt3oeCU/y1rbLJ+4OygzWgaNjdfk0skNHnKY4Qg1
-	 tX9/M6M/0QQsxcHGSdqbERYnTdgMrQy9ZrHggrgA6/En066AKMSA1H9voJnQpRcdLJhpb
-	 xu/zxEjWmQL/GLjzpECVevcssccEhRKDm0A9BVPN4wAN6vnZSVXHqDkIVF1MC7onRY4ye
-	 SFClCUXUp05WbzVDuzam2tw/jRm4Rgl1N9dmoGfFjm329nMHLV7o7/av7q05ZMe8YIb5f
-	 P4cLrRA7ndaHd0hJdBT1w/CTFO6vtfatYyDVD2Sep1YmRedb0yugzwUEY3s5daF6pUg==
+	t=1797420670;
+	b=oNKxlHEQdOOuNIy6BgAiCpJlsVKbXvvcXIC85SyUWx9HQlFYZvKHOtJ4PuHjVeb249U7
+	 2U3g363AQMra/fDlLkP4UmUrA0s9ZwMNSaU/dBhZQAwvWKGsU0jjWfIRj/7JY/fLz+12Q
+	 YwC+4sOLoTUYuyvchcQJPrZA7yrxx59S2SlA1XncqH0P7AR03KupFz9pa6qaLMLi4SOpR
+	 gJ7yG/fbwp7tDs4teB23d8jqhbF445a2RvzFPFV7VYAVfXzEE9sF5Wvkg2Va1V70zuzH4
+	 bysDq0v8HykUSqf/S86TekgjiYcPACagO6SWCX4wutqBH2omBz86kDnC+kTNzyqPr/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420670;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Gnn8Of3IKnmfSqe//3okgQ5oPezQmsOeulLf82lR7c8=;
-	b=n63gstGiVF1o7ZZNgrBY8oREm0WpVyHj5kyOXpa7khCu9hpBo4Tcv7Rv93l9W2BuClRq
-	 ULbqfjb3IeTGKefC6wRnL6EiyZl8XApAYU7AFKBOVS9TjZUQ6Awb15kirHYGgY3Ky/sYa
-	 qz/OX7Y4dm0YQAbMNKWOP3abiqEN3bwbRR7QEOpZY/6oKQwKvmRWxHllCK6ME8MexbjsZ
-	 Ro0xHScdVWZb6mRes+fl3Rp/spIXyuEoa2sz2/5J/67hMLC7ENwQukxr0DI9vpcGJrt4z
-	 TEILRqK4uAdtYrFeeO3uu0XFnnVBJ+M1jfhAROmqFAppCzCn6ptsob4xhEQ6x32uUbA==
+	bh=FmD1Hs2J7r1yM6v3uUHmYlHJC1RvcOdzIb0CaQFDlMs=;
+	b=mZkwFSUUDlapfhRJTtdVNffk/GUFD+OqLVibLWfydnhA14BJVRPmqcruItAKaxAMn/EA
+	 9WUD8XyYM/BDgQx002TbZ0tI7kpe4BCUVfMdVADFu9u0QD0kl7hvvYPzM+EebFFWzBWyQ
+	 BPyP59Oz3tJg6PDgq2Y1Z4XoHMTwLcMpOha2itvpVXwUJmpH7kRGf7J7hTdJ2iR/0QyOW
+	 /d+HMVJd4i3GGZfvi0FwYGfHdxitrFv36An6xb2v4oG5NTvTnxyU5NXHlfnZJRsRMiQBv
+	 ++iQJOy2sH7Sdwk/Qpn+Qwc5Fz2lQdvBJQm7uz4HwWONAHtskNN4CTdcTPmAbI2HD8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="0/aSIeaf";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fM35kQIB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C9CA606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:31:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F195606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:31:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0/aSIeaf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AE471F00936;
-	Wed, 16 Dec 2026 11:31:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=fM35kQIB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 707591F00936;
+	Wed, 16 Dec 2026 11:31:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420667;
-	bh=Gnn8Of3IKnmfSqe//3okgQ5oPezQmsOeulLf82lR7c8=;
+	s=korg; t=1797420670;
+	bh=FmD1Hs2J7r1yM6v3uUHmYlHJC1RvcOdzIb0CaQFDlMs=;
 	h=Subject:To:Cc:From:Date;
-	b=0/aSIeaf5lnY0BtBH021kM4T7Or7BWi6IrCCLjlrUoX3L8st/szLLZwCezNUgNMTj
-	 brwxy8WEAkLHyZcialwOwUhOBDDZs2w/DZWzFYXOORGPz9EPT+qBvcsYhY0M9w4O4i
-	 SHbmnjGgLRbcOq6svNplXNNu3JQtjy25A35NDuos=
-Subject: FAILED: patch "[PATCH] misc: fastrpc: make put_work scheduling lock-free" failed to apply to 6.6-stable tree
+	b=fM35kQIBKe/8RgeYLnRHC4uNE417mOLpLBgF+S5qvJcxVAhiewAKRIfAKueYIm1MC
+	 fJK4avlGTNttRsNT8Xs2cq2CJ2Sc0jV7ffNy+CGCc59uelf5UrP8T2ouc3DGWN48ix
+	 p3eSqGoWh85Mn2+7UZmLmcM28PsZaIKifI3imwnA=
+Subject: FAILED: patch "[PATCH] misc: fastrpc: make put_work scheduling lock-free" failed to apply to 6.1-stable tree
 To: vinayak.katoch@oss.qualcomm.com,ekansh.gupta@oss.qualcomm.com,gregkh@linuxfoundation.org,shengchao.guo@oss.qualcomm.com,srini@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:52:35 +0100
-Message-ID: <2026121635-tackle-retorted-7ff3@gregkh>
+Date: Wed, 16 Dec 2026 10:52:36 +0100
+Message-ID: <2026121636-decade-prideful-0048@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 6.1-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
 git checkout FETCH_HEAD
 git cherry-pick -x d2aa638ce2187b0bf32a7027316b3c1701885d53
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121635-tackle-retorted-7ff3@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121636-decade-prideful-0048@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
 
 Possible dependencies:
 
