@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797382201;
-	b=4SQv6W5AISbTUYz0ZZPKhPxF0GHrucj0KoL+cOhKreER2lHAReOhct22Pwg4Nv4g6CFT
-	 IVbJq7lKKUargqTFb/VTpf5uLv5c8jyrc23HxiN9s7WUfH366Qtds0SmoEs1wcKmIj93P
-	 1p+KS3wSzRe69yN1m2xKnhDvqcCk8WSUzDbi78NUz88gitp5cruD5tJZP5q5oNQfENtaW
-	 h4pW/O61UNh9KToBMKnfCiCd6g5CRDfpuvOWs9RkL2QmAivWKLyzln5Mj2EGpL0w7dMzk
-	 HIQSRqGNrx0KnRXiZL724M5P/E3QQ/7XNi6GxVf3yRc+ZD+I/Z6x56Q9xkVoek9Q02w==
+	t=1797382209;
+	b=fhu7LkqM3HECXGGzoMP4s90mlLo/MbCMK75IO35LhGOUUStLNdhPTsIYSnVFBsne+dGJ
+	 BupOHn6aTUKftDlqf8ZrgN32Jg80qL6vSQuYdxqW/qA2WxkvgYyOk5CTjYyxtQZ80G4wp
+	 r7DTD98YRzhHx5kRz2J/G138Bq7tKK6v7sX0BzolxYoV6WodgCxVmG07iCpR3jongAiq6
+	 wpbaW8+KMGSEB8RBJJM+mLmkMTt5hf/sRoXvWmGROQG8r1PTrSgolMtrSMvDh5z3SfSRS
+	 7eRevHP7dYxvGP0l5IHk8gRPSZPwJY3ntYHfUOXJqwD+MDqAAh2IOBK+zL5gYMJrCoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797382209;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=r+sAuGhtr+YDSRsp5l2sZABJpojEXXNlp9vva2sNvyE=;
-	b=emNFyAwjmiwNYYdryDeNNAPmXTgalZz5RDEOkXFjH/BUOeD3tFbOFll8eQEiSO221l0U
-	 Wn9XrTvG5706CjueSw6GYYZuOkjOg4BbCsbl0cRW2gsVCVyUU13imPFjX8ADFZNOUfIl4
-	 a8y24ZjXdAZXm57IZF++w9D5Rqh5GnDD8ymZam/N+X1UmmGx4Xer4hjdGX59a3anYJiPo
-	 HM0bKX7ArmLXwBS3Ft+ADqpEhe8FuK7Fe+5VQagVl5eV5USSj9hk9NxFbG0SJn9gsH2zE
-	 FY5nDuN/xOxFFlS0bQi2J8pOakaHryXhf/H6620z0DiOJ+u2X0+JwtqRJXNS0inUIQw==
+	bh=0eRS1cdiHELo4Cc/AfPE+Bt/it2sqnoYgX6OVGXhmlM=;
+	b=XJ4H1TT8MzudmmMZmjb0NpOMSx0p4xb8Y+tvJU3jafSH4zu8NNd2AuX2fE30L0Kqbbz2
+	 ONsJ0EGRFRidE+MQJ1ccy2X2KF1z5yoPIoTnHz63meB4KA0EpBfB2LssoHRkg0Ef4fQ3r
+	 /8s4ro+iztqFCKF1e1ODWMBuVJGxP8HxIOr1e1TkwhbM2vtOV284qG76ksJBkujPSrSuV
+	 w4eMaPSbOQ8zLEiAo5bhTobxnjGMh5uYH39hkMieDD5arZPgQfApHRFyfqY7DtoGLSvZz
+	 X84l1PX00HAGyqTbiNn5+NKrWmb/ooZNSDNhEipBmVG3oiBemcZ1K/Of4E7N5pfewKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PS6xmofS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8xrl38j;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83B40606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:50:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F643606A321
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:50:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PS6xmofS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83E581F01562;
-	Wed, 16 Dec 2026 00:50:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n8xrl38j
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250051F00936;
+	Wed, 16 Dec 2026 00:50:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797382201;
-	bh=r+sAuGhtr+YDSRsp5l2sZABJpojEXXNlp9vva2sNvyE=;
+	s=k20260515; t=1797382208;
+	bh=0eRS1cdiHELo4Cc/AfPE+Bt/it2sqnoYgX6OVGXhmlM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PS6xmofSsNwHKc3M/c8l0NUTf1IXzwkx4Q9BtZUGH/rKi7r3U/rwyMKIEJPZ4f8K+
-	 36Lx2X0LZM9utgb0eIejMiAnlpwLWXLFCt1qw66Hn9Df0Zp6j+ohzShxG7hRImsJsn
-	 0aOh+8y95PZVkq1Ynutce1nP3N/PeiFLT6XwVRtFhrBeOncUTo6LpmhYlmZZbV1sfQ
-	 PzCE7ssDmWXmEH0pkedglBiW3xLYCSZ4YZdLWI95iBz+CIPHiL+bnSWft/YAgc/M1i
-	 z6G3RoEDXgWR2p1jDTDAeAXgkxcEtTgdtgXf69avi5EXR02ThWbNU11MaUoTBQLSZi
-	 VzqKNGvBe53kA==
+	b=n8xrl38j2j8u4gLuXLUyUCxEVuoQVxU2uvD/YFTxSu08QefAWUS77CI1QrTkZZD2+
+	 Ioh1MJsP3+VDhZ0SLV8XH0e1wEp6/Cj4pbhfqSvL8PjD64yGyn/EoHxvCsQ1h2SH8k
+	 czw2HonKwguK2MTNbzbmLGcAqtwyhqKDrWrK7Nc6HTZZ3GsF6eXMkGiLRSZS7WoqTN
+	 6KkMzKhHxVYXXfUz4enO1lwp/IeG9M16rk1STTDjTZLkamejC3kBqALNkdeJLZv4DE
+	 OXw70rw5Yw1UPYCs2L//zA9gk90xhdtyJ0x016FgR/pHOsbJbOeD8QbpIJdaow7j8v
+	 fyG4GpHVVmv6Q==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Sashiko <sashiko-bot@kernel.org>,
+Cc: Chengyu Liu <lui2012qwq@gmail.com>,
+	Neill Kapron <nkapron@google.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] xhci: fix use-after-free for errors mid TD on empty halted rings
-Date: Tue, 15 Dec 2026 19:49:59 -0500
-Message-ID: <20261216004940.1188817-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] usb: gadget: r8a66597: free the IRQ before deleting the timer
+Date: Tue, 15 Dec 2026 19:50:07 -0500
+Message-ID: <20261216004933.1188418-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121533-pleading-covenant-5c35@gregkh>
-References: <2026121533-pleading-covenant-5c35@gregkh>
+In-Reply-To: <2026121555-uncanny-hurray-ca1d@gregkh>
+References: <2026121555-uncanny-hurray-ca1d@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,49 +62,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
+From: Chengyu Liu <lui2012qwq@gmail.com>
 
-[ Upstream commit a8e5706313d8bb3bce0aadd7ccf675cf16f8c34d ]
+[ Upstream commit e1af5eba00a4fd13a8e638eefaa00e00e3d7fa1c ]
 
-If a TD with an error mid TD is followed by an event that doesn't point
-to that TD, handle_tx_event() gives back the TD with xhci_dequeue_td().
-If this was the last TD of the URB, the URB is given back and the TD,
-part of the freed urb_priv, is freed with it.
+r8a66597_remove() deletes r8a66597->timer while the interrupt is
+still live: the IRQ is devm-managed and only freed at detach, and
+r8a66597_irq() re-arms the timer when sampling VBUS (VBINT).  An
+interrupt landing after timer_delete_sync() re-arms the timer, and
+r8a66597_timer() then runs on freed memory.
 
-If the TD list is then empty and the endpoint is halted, handle_tx_event()
-jumps to check_endpoint_halted and passes the now dangling td pointer to
-xhci_handle_halted_endpoint(), which adds it to the endpoint's cancelled
-TD list. This causes a use-after-free and corrupts the cancelled TD list.
+Store the requested IRQ number at probe time and free it before
+deleting the timer; freeing also waits for any running handler, so
+nothing can re-arm the timer past the delete.
 
-Set td to NULL after giving it back. xhci_handle_halted_endpoint()
-handles a NULL td, and td is reassigned if there are more TDs on the
-ring.
+Found by static analysis.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-2b321b4d-f99f-4acd-9590-8dd98a82ebb5
-Fixes: f42a36bae064 ("usb: xhci: Fix handling errors mid TD followed by other errors")
-Cc: stable@vger.kernel.org # 6.12+
-Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20261127121755.281420-10-mathias.nyman@linux.intel.com
+Fixes: c41442474a26 ("usb: gadget: R8A66597 peripheral controller support.")
+Cc: stable@vger.kernel.org
+Reviewed-by: Neill Kapron <nkapron@google.com>
+Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
+Link: https://patch.msgid.link/20261113063409.47485-4-lui2012qwq@gmail.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Applied the change after the existing inline dequeue sequence instead of after xhci_dequeue_td(). ]
+[ sashal: Retained del_timer_sync() instead of timer_delete_sync(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/host/xhci-ring.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/usb/gadget/udc/r8a66597-udc.c | 8 ++++++++
+ drivers/usb/gadget/udc/r8a66597-udc.h | 1 +
+ 2 files changed, 9 insertions(+)
 
-diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index 732d77f4c633f..1f437f0eac5d2 100644
---- a/drivers/usb/host/xhci-ring.c
-+++ b/drivers/usb/host/xhci-ring.c
-@@ -2888,6 +2888,7 @@ static int handle_tx_event(struct xhci_hcd *xhci,
- 		ep_ring->deq_seg = td->last_trb_seg;
- 		inc_deq(xhci, ep_ring);
- 		xhci_td_cleanup(xhci, td, ep_ring, td->status);
-+		td = NULL;
- 	}
+diff --git a/drivers/usb/gadget/udc/r8a66597-udc.c b/drivers/usb/gadget/udc/r8a66597-udc.c
+index 4ac0f5751d7ed..07ce4ca95572c 100644
+--- a/drivers/usb/gadget/udc/r8a66597-udc.c
++++ b/drivers/usb/gadget/udc/r8a66597-udc.c
+@@ -1822,6 +1822,13 @@ static void r8a66597_remove(struct platform_device *pdev)
+ 	struct r8a66597		*r8a66597 = platform_get_drvdata(pdev);
  
- 	/* Missed TDs will be skipped on the next event */
+ 	usb_del_gadget_udc(&r8a66597->gadget);
++
++	/*
++	 * The interrupt handler re-arms the timer on VBUS changes; the
++	 * IRQ is devm-managed and freed only at detach, so free it
++	 * before deleting the timer.
++	 */
++	devm_free_irq(&pdev->dev, r8a66597->irq, r8a66597);
+ 	del_timer_sync(&r8a66597->timer);
+ 	r8a66597_free_request(&r8a66597->ep[0].ep, r8a66597->ep0_req);
+ 
+@@ -1910,6 +1917,7 @@ static int r8a66597_probe(struct platform_device *pdev)
+ 		dev_err(dev, "request_irq error (%d)\n", ret);
+ 		goto clean_up2;
+ 	}
++	r8a66597->irq = irq;
+ 
+ 	INIT_LIST_HEAD(&r8a66597->gadget.ep_list);
+ 	r8a66597->gadget.ep0 = &r8a66597->ep[0].ep;
+diff --git a/drivers/usb/gadget/udc/r8a66597-udc.h b/drivers/usb/gadget/udc/r8a66597-udc.h
+index 9a115caba6610..08acabe02421d 100644
+--- a/drivers/usb/gadget/udc/r8a66597-udc.h
++++ b/drivers/usb/gadget/udc/r8a66597-udc.h
+@@ -110,6 +110,7 @@ struct r8a66597 {
+ 	unsigned char interrupt;
+ 	unsigned char isochronous;
+ 	unsigned char num_dma;
++	int irq;
+ 
+ 	unsigned irq_sense_low:1;
+ };
 -- 
 2.53.0
 
