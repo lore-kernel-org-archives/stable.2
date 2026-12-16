@@ -1,65 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.217
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797382700;
-	b=aeLhbFZ9RDEnws3XSY1uk09ESQXgUwCo7Zi++d8HKFLYUM7/nav7mbf6HqAB0u1svUEd
-	 llI/szETWi+Q9US10Z/WOBuUOfuHVYX/Kdobappg9xn+GfA3MqqsSz6rnFHGk38i6X9Nl
-	 A7o6NXjktC75gK7NlJT8Z7wDNPg0GrVizgaAQwzHgC/T2qj5EiP4oBgY5IhtibsP4GwHN
-	 A1icPsXWUTq0CrY8nNZmNDvtVHU5F+B3gB8B8xBL2vd6Fb61qpvJhrnnUyoQV+4JGkwjT
-	 5OZIykUk7LUuFTVd/F86K4tmy+VNx0kSGRi91n/ONK3Ku0d2zJEscF+k9IAmtmhQ1KQ==
+	t=1797382789;
+	b=nouXbj3GqN1IyGGDmCsKodlYaL+DoxUGSmqEYWNxQBqbr/kn+aONwUnpdQWRYA+Vie1d
+	 Ao4sDw46XFSKON/3ZqxmaIF3IkDkR257pIgjhAG1TklO33YbJIBC+u1V6zuxCTbeAj8oE
+	 UHyRzNNd8xFtpikAvTWB00BP2xV4v+5By1BI0meAJOAk1hanjOg5duBIpF/8u/9NkPQn6
+	 WsqC3z4JVODdNHeiXZsZSniHGo64fet0cBR16yJA9Cpe279Ek3EhsB3C4Jh1gFSZFq8yh
+	 0LMmqOQNUEgi+jR5KdRghHnVmCWx2FPh8sg9NAEGnCD3T8y6iaE/2dob0kYs7uzhyWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382700;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:CC:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=RxF43vj1PgfcWnchwAy4iOq0B696y8HAFOSBwegaxRU=;
-	b=08fwlFqrK/fjtlV9vjYB4KgjPykqPT69GhLkhzRUNyotYYdFNlKHq6bcoTR2l6cSE6We
-	 nr+07DyKCFAMUv6jkm/Fnse54lr7i/nXIOAikkB2O1Ppj2dFUah6XO6GfSLYHBMV9HyGH
-	 t0TksEU/r2KorBeOMoJk2g9xY6rIRe/z69pfX+CHJ0e0Z5NSYFvXzGKJMaZsnMXnbyeaL
-	 qisa5lYjB5MgN4Dr70Jn5zYzZq4w51mYcIOEnFwjt5Ii1OJQBRl3AaewWNYI3hL2KnYbc
-	 Y7lT47d2CDSTst6NUSRzefcpjeRBKyb8SONazv69tK0Kz5nFb+gm3QhdoggqW2sHTig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797382789;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ipMX8m4Y8clzGRwolTfRC9YivUDsAEQ+xnZgHFlieN4=;
+	b=yAvkspvL8isVsoj1bM1tQPcdNG6z5sQdZ0ef7YI+2wYMPalIX/lpPghZ2n3PESyQhmMr
+	 MAoTwUgKk6WLLK0kIxSYvhQy1gGU4NuKd4V4j+W8xfEmLNj3PRrvx42ujgqqn3IWOXkRb
+	 pCR7bj00n349fzfIWFDbuIVKwx58OoRJt4yP6hkTsF3iMwFCHYOKYMvYY4njPwSzu8+bo
+	 +jFQS/qyPYStCQ2N+0Jo1FwXHm4pDLcRv3T0wApnr+mD90ZSGU6t536wbfHqABBjT9GtO
+	 QVNt/s4YQPAxIk+VogV1dec2+86yabRGg4jInKObvs4QyQSjjfQmBjdsXz5f4qjKoYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="AZOksL/g";
-	arc=none smtp.remote-ip=113.46.200.217
-Received: from canpmsgout02.his.huawei.com (canpmsgout02.his.huawei.com [113.46.200.217])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZM/1XKG+";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71E6606A31D;
-	Wed, 16 Dec 2026 00:58:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B71E6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0882E606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:59:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=AZOksL/g
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=RxF43vj1PgfcWnchwAy4iOq0B696y8HAFOSBwegaxRU=;
-	b=AZOksL/g6h/mLsOWk6d2/x1vJj1oAhA4l2bF93Kzcvp32RkZq91ShkQKqsJYoN1wMHe7Ugk6T
-	ql9TF2VorSr4TgIOej1Z3w83216WqXUnJi2f128hPNd8jZ7Ui+T7jpOvkAQQ7VFDmJbfZixfYK3
-	0rzDr5j+Hfz8HEw/2YweNkk=
-Received: from mail.maildlp.com (unknown [172.19.163.0])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jpwTp4VVQzcb4S;
-	Wed, 16 Dec 2026 08:56:30 +0800 (CST)
-Received: from whupemo500017.china.huawei.com (unknown [7.152.184.243])
-	by mail.maildlp.com (Postfix) with ESMTPS id 34F3240588;
-	Wed, 16 Dec 2026 08:58:14 +0800 (CST)
-Received: from huawei.com (10.67.174.49) by whupemo500017.china.huawei.com
- (7.152.184.243) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
- 2026 08:58:13 +0800
-From: Ye Weihua <yeweihua4@huawei.com>
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>,
-	<linux-sound@vger.kernel.org>
-CC: <stable@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Ye Weihua
-	<yeweihua4@huawei.com>
-Subject: [PATCH 6.6.y] ALSA: vmaster: Fix controls_rwsem deadlock in snd_ctl_add_followers()
-Date: Wed, 16 Dec 2026 00:28:03 +0000
-Message-ID: <20261216002803.2850257-1-yeweihua4@huawei.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZM/1XKG+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B7C01F00936;
+	Wed, 16 Dec 2026 00:59:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797382788;
+	bh=ipMX8m4Y8clzGRwolTfRC9YivUDsAEQ+xnZgHFlieN4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZM/1XKG+5IYDP5Tw8xxjTverifqNc9/F+AJ4Qub3nV558Kk8tWZOhSnDrxb+ybme+
+	 dAzwTKbdSm9dWeHG4aY1ssJO+blqZ4txknxtZfzBFSlaq021raDNSYNYh5miukoV+F
+	 jlPp1L1QeHxr1T+jHBKftCmUhsC7G5gLLjZLS13ZRYPzR/CzhR/JUWqClBgk6XSBRK
+	 /FE1oYATaILj/dRzyT8ETdYeORDZmO/ZDU3rrDKPf63RBM11HQzptCTp4HntFKRhYh
+	 2+u9pAjJxDxTS8ZH3c9+X0xyd4bZioPAux3C2cBH+mVjEyDstye9zCsLOlsUJa/bBY
+	 Szi53kKYLgdWA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sumeet Pawnikar <sumeet4linux@gmail.com>,
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/3] thermal: Replace sprintf() with sysfs_emit() for sysfs show functions
+Date: Tue, 15 Dec 2026 19:59:45 -0500
+Message-ID: <20261216005939.1235785-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121527-gathering-cultural-9256@gregkh>
+References: <2026121527-gathering-cultural-9256@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,62 +60,203 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100002.china.huawei.com (7.221.188.206) To
- whupemo500017.china.huawei.com (7.152.184.243)
 
-The 6.6.y backport of upstream commit db2db2dec96e ("ALSA: vmaster:
-Protect follower lookup and setup") added guard(rwsem_write)() on
-card->controls_rwsem around the follower lookup in
-snd_ctl_add_followers().
+From: Sumeet Pawnikar <sumeet4linux@gmail.com>
 
-In this tree snd_ctl_find_id(), called through snd_ctl_find_id_mixer(),
-takes the same controls_rwsem for reading:
+[ Upstream commit 7cb776b74c666c04c9fa10482b0e4d9f049d4fc2 ]
 
-	snd_ctl_add_followers()
-	  guard(rwsem_write)(&card->controls_rwsem)
-	  snd_ctl_find_id_mixer()
-	    snd_ctl_find_id()
-	      guard(rwsem_read)(&card->controls_rwsem)
+Replace all sprintf() calls with sysfs_emit() and sysfs_emit_at() in
+sysfs show functions.
 
-A task cannot recursively acquire card->controls_rwsem, so the first
-lookup blocks on itself and the write lock is never released.  Mainline
-is not affected because its snd_ctl_find_id() uses a lockless fast
-lookup and a different lock for the fallback; that locking change was
-not part of this backport.  Other stable branches do not take
-controls_rwsem in snd_ctl_find_id() either, so this is 6.6.y-specific.
+sysfs_emit() and sysfs_emit_at() are preferred over sprintf() for
+formatting sysfs output as they provide better bounds checking and
+prevent potential buffer overflows.
 
-Use snd_ctl_find_id_locked() while already holding the write lock,
-matching the rest of this tree's control core.
-
-Fixes: 2b045d1563e1 ("ALSA: vmaster: Protect follower lookup and setup")
-Signed-off-by: Ye Weihua <yeweihua4@huawei.com>
+Signed-off-by: Sumeet Pawnikar <sumeet4linux@gmail.com>
+Link: https://patch.msgid.link/20260110092851.9078-1-sumeet4linux@gmail.com
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Stable-dep-of: 52424a7805a0 ("thermal: sysfs: take the zone lock in the tzp attribute handlers")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- sound/core/vmaster.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ drivers/thermal/thermal_hwmon.c |  4 ++--
+ drivers/thermal/thermal_sysfs.c | 36 ++++++++++++++++-----------------
+ 2 files changed, 20 insertions(+), 20 deletions(-)
 
-diff --git a/sound/core/vmaster.c b/sound/core/vmaster.c
-index 584ad528c86e..a9dc23f4d81d 100644
---- a/sound/core/vmaster.c
-+++ b/sound/core/vmaster.c
-@@ -297,11 +297,16 @@ int snd_ctl_add_followers(struct snd_card *card, struct snd_kcontrol *master,
- 	struct snd_kcontrol *follower;
- 	int err;
+diff --git a/drivers/thermal/thermal_hwmon.c b/drivers/thermal/thermal_hwmon.c
+index a136501bca261..7dda7e91b5e1a 100644
+--- a/drivers/thermal/thermal_hwmon.c
++++ b/drivers/thermal/thermal_hwmon.c
+@@ -64,7 +64,7 @@ temp_input_show(struct device *dev, struct device_attribute *attr, char *buf)
+ 	if (ret)
+ 		return ret;
  
- 	guard(rwsem_write)(&card->controls_rwsem);
- 	for (; *list; list++) {
--		follower = snd_ctl_find_id_mixer(card, *list);
-+		struct snd_ctl_elem_id id = {
-+			.iface = SNDRV_CTL_ELEM_IFACE_MIXER,
-+		};
-+
-+		strscpy(id.name, *list, sizeof(id.name));
-+		follower = snd_ctl_find_id_locked(card, &id);
- 		if (follower) {
- 			err = snd_ctl_add_follower(master, follower);
- 			if (err < 0)
- 				return err;
- 		}
+-	return sprintf(buf, "%d\n", temperature);
++	return sysfs_emit(buf, "%d\n", temperature);
+ }
+ 
+ static ssize_t
+@@ -85,7 +85,7 @@ temp_crit_show(struct device *dev, struct device_attribute *attr, char *buf)
+ 	if (ret)
+ 		return ret;
+ 
+-	return sprintf(buf, "%d\n", temperature);
++	return sysfs_emit(buf, "%d\n", temperature);
+ }
+ 
+ 
+diff --git a/drivers/thermal/thermal_sysfs.c b/drivers/thermal/thermal_sysfs.c
+index e7fb5a5865db5..07ada68d4bf9d 100644
+--- a/drivers/thermal/thermal_sysfs.c
++++ b/drivers/thermal/thermal_sysfs.c
+@@ -29,7 +29,7 @@ type_show(struct device *dev, struct device_attribute *attr, char *buf)
+ {
+ 	struct thermal_zone_device *tz = to_thermal_zone(dev);
+ 
+-	return sprintf(buf, "%s\n", tz->type);
++	return sysfs_emit(buf, "%s\n", tz->type);
+ }
+ 
+ static ssize_t
+@@ -41,7 +41,7 @@ temp_show(struct device *dev, struct device_attribute *attr, char *buf)
+ 	ret = thermal_zone_get_temp(tz, &temperature);
+ 
+ 	if (!ret)
+-		return sprintf(buf, "%d\n", temperature);
++		return sysfs_emit(buf, "%d\n", temperature);
+ 
+ 	if (ret == -EAGAIN)
+ 		return -ENODATA;
+@@ -57,9 +57,9 @@ mode_show(struct device *dev, struct device_attribute *attr, char *buf)
+ 	guard(thermal_zone)(tz);
+ 
+ 	if (tz->mode == THERMAL_DEVICE_ENABLED)
+-		return sprintf(buf, "enabled\n");
++		return sysfs_emit(buf, "enabled\n");
+ 
+-	return sprintf(buf, "disabled\n");
++	return sysfs_emit(buf, "disabled\n");
+ }
+ 
+ static ssize_t
+@@ -97,7 +97,7 @@ trip_point_type_show(struct device *dev, struct device_attribute *attr,
+ {
+ 	struct thermal_trip *trip = thermal_trip_of_attr(attr, type);
+ 
+-	return sprintf(buf, "%s\n", thermal_trip_type_name(trip->type));
++	return sysfs_emit(buf, "%s\n", thermal_trip_type_name(trip->type));
+ }
+ 
+ static ssize_t
+@@ -142,7 +142,7 @@ trip_point_temp_show(struct device *dev, struct device_attribute *attr,
+ {
+ 	struct thermal_trip *trip = thermal_trip_of_attr(attr, temp);
+ 
+-	return sprintf(buf, "%d\n", READ_ONCE(trip->temperature));
++	return sysfs_emit(buf, "%d\n", READ_ONCE(trip->temperature));
+ }
+ 
+ static ssize_t
+@@ -188,7 +188,7 @@ trip_point_hyst_show(struct device *dev, struct device_attribute *attr,
+ {
+ 	struct thermal_trip *trip = thermal_trip_of_attr(attr, hyst);
+ 
+-	return sprintf(buf, "%d\n", READ_ONCE(trip->hysteresis));
++	return sysfs_emit(buf, "%d\n", READ_ONCE(trip->hysteresis));
+ }
+ 
+ static ssize_t
+@@ -213,7 +213,7 @@ policy_show(struct device *dev, struct device_attribute *devattr, char *buf)
+ {
+ 	struct thermal_zone_device *tz = to_thermal_zone(dev);
+ 
+-	return sprintf(buf, "%s\n", tz->governor->name);
++	return sysfs_emit(buf, "%s\n", tz->governor->name);
+ }
+ 
+ static ssize_t
+@@ -260,7 +260,7 @@ sustainable_power_show(struct device *dev, struct device_attribute *devattr,
+ 	struct thermal_zone_device *tz = to_thermal_zone(dev);
+ 
+ 	if (tz->tzp)
+-		return sprintf(buf, "%u\n", tz->tzp->sustainable_power);
++		return sysfs_emit(buf, "%u\n", tz->tzp->sustainable_power);
+ 	else
+ 		return -EIO;
+ }
+@@ -291,7 +291,7 @@ sustainable_power_store(struct device *dev, struct device_attribute *devattr,
+ 	struct thermal_zone_device *tz = to_thermal_zone(dev);		\
+ 									\
+ 	if (tz->tzp)							\
+-		return sprintf(buf, "%d\n", tz->tzp->name);		\
++		return sysfs_emit(buf, "%d\n", tz->tzp->name);		\
+ 	else								\
+ 		return -EIO;						\
+ 	}								\
+@@ -505,7 +505,7 @@ cdev_type_show(struct device *dev, struct device_attribute *attr, char *buf)
+ {
+ 	struct thermal_cooling_device *cdev = to_cooling_device(dev);
+ 
+-	return sprintf(buf, "%s\n", cdev->type);
++	return sysfs_emit(buf, "%s\n", cdev->type);
+ }
+ 
+ static ssize_t max_state_show(struct device *dev, struct device_attribute *attr,
+@@ -513,7 +513,7 @@ static ssize_t max_state_show(struct device *dev, struct device_attribute *attr,
+ {
+ 	struct thermal_cooling_device *cdev = to_cooling_device(dev);
+ 
+-	return sprintf(buf, "%ld\n", cdev->max_state);
++	return sysfs_emit(buf, "%ld\n", cdev->max_state);
+ }
+ 
+ static ssize_t cur_state_show(struct device *dev, struct device_attribute *attr,
+@@ -526,7 +526,7 @@ static ssize_t cur_state_show(struct device *dev, struct device_attribute *attr,
+ 	ret = cdev->ops->get_cur_state(cdev, &state);
+ 	if (ret)
+ 		return ret;
+-	return sprintf(buf, "%ld\n", state);
++	return sysfs_emit(buf, "%ld\n", state);
+ }
+ 
+ static ssize_t
+@@ -638,7 +638,7 @@ static ssize_t total_trans_show(struct device *dev,
+ 		return 0;
+ 
+ 	spin_lock(&stats->lock);
+-	ret = sprintf(buf, "%u\n", stats->total_trans);
++	ret = sysfs_emit(buf, "%u\n", stats->total_trans);
+ 	spin_unlock(&stats->lock);
+ 
+ 	return ret;
+@@ -664,8 +664,8 @@ time_in_state_ms_show(struct device *dev, struct device_attribute *attr,
+ 	update_time_in_state(stats);
+ 
+ 	for (i = 0; i <= cdev->max_state; i++) {
+-		len += sprintf(buf + len, "state%u\t%llu\n", i,
+-			       ktime_to_ms(stats->time_in_state[i]));
++		len += sysfs_emit_at(buf, len, "state%u\t%llu\n", i,
++				     ktime_to_ms(stats->time_in_state[i]));
+ 	}
+ 	spin_unlock(&stats->lock);
+ 
+@@ -846,7 +846,7 @@ trip_point_show(struct device *dev, struct device_attribute *attr, char *buf)
+ 
+ 	instance = container_of(attr, struct thermal_instance, attr);
+ 
+-	return sprintf(buf, "%d\n", thermal_zone_trip_id(tz, instance->trip));
++	return sysfs_emit(buf, "%d\n", thermal_zone_trip_id(tz, instance->trip));
+ }
+ 
+ ssize_t
+@@ -856,7 +856,7 @@ weight_show(struct device *dev, struct device_attribute *attr, char *buf)
+ 
+ 	instance = container_of(attr, struct thermal_instance, weight_attr);
+ 
+-	return sprintf(buf, "%d\n", instance->weight);
++	return sysfs_emit(buf, "%d\n", instance->weight);
+ }
+ 
+ ssize_t weight_store(struct device *dev, struct device_attribute *attr,
 -- 
-2.34.1
+2.53.0
 
