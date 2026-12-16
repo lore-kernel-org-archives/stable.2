@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381981;
-	b=EsHp5TpWdmTYS5rH3p1UFGk4H+bOhLEDOxcIex6c5AC8ep7QpHzXRQPI/g033rajF8Eq
-	 lXhmDslzW7KB3J/YF2SGfI3bU35qO4PhX4nTtU3Hqvcf3HCiyZ9fsvHdVZ7ImXsa/mZPF
-	 KFhDnkdB4W1YIuxf27YAd8leTZ28UqaTJQwWqiPHrDhRejGs/BEuId6vQBP5j9bs9/X+4
-	 87t164/VErsgdOnwYy7+5pIFHMCt9vmlAWztcuiEYL6TsXFZ5GrQuiJVqUWm4Ie4ZeLBf
-	 vOyWBRKaiUhSohRYcy7FzlFTsofdhnCEsEdy1OZNETMmVm0Fr8pTlTHCdRHaSnBHoww==
+	t=1797381982;
+	b=SZWhLIQ20Ad5QkPczKR6fbO0AktbUSJxZTQMK8TWJs3kHw4PUk726AG2eZAbbnYy0Chb
+	 aKoiX/7KxVNFEXpej3AIV92JCTeWlcVWC3B630C8LCG14aOCsjZ7bkgzu6KfAxls+iZr5
+	 HaREE2G8cq8Udx2KHuWRfwtO3u+3r0lziS4CNs63vZglddCiT9rzY14bN/lzKFt0MLRGt
+	 VVyjKCm+N9q29PBqTQhVkJgz8r8/bj3/Cc4Gg+L4hSENBCoaGX0PUBVaDOqIWbxwhXNnu
+	 t4G4ldzlHcSsSyvvB/M6141yI4f+jCaJRyB7TPqvUuEPOvcS7oivJz5mNfYXQ9je1qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381982;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=N7ISgJYIZe+zyG3hU/iI/XD/Gd2v/xny3XXscgJoX5I=;
-	b=X/8Sk0H+OV0XH/Gzqk6nY/a77T7xEFYyKZMdMTa2HnmTpvmA4pXhy87L/Y/yGSeyssR1
-	 KEu7meqiZze7vJ8Qhs5+P3XeI/ivj/zBvW4mOJggEKxZUSSLPNC+2LOb18MAg68+Q4XUk
-	 APwvPNKtVPCY2WvGiXtXDFQjkxHAnkxH18AfMdgVcVNsonJMoxzTe/F0ozlvRgDXs3Pg2
-	 9w8DeNx1pyEeECnFEfukEfQeuX7VRxZePj4PjW5HHaIDdNWM0IZIv2cEP20jja4lu32/b
-	 6jYY3KLYddR1TTiDxD/9w6DFaIefdP/yAM5ldOYHzBZN63pCxBWr+skGaNMv6IvPOsQ==
+	bh=Fja/2BIIpWXvRU8fITSrj2o6LOo1Jf3eEpJvpKRILB4=;
+	b=boc42bjzE9UuwV/we7dKUelm5cr8zr7uQmaY1Mm6D2NLU8XUte15JvcsrvfPMS2axWgZ
+	 Lluh9cmjlu07ZflwCkikM8pxPYt1kAm/C7wgmhiVv4f/+mkwHVkCwFV7K351q3/6EeJG4
+	 QXxyyJ6L1gvCziMEUcjam0qNGMGaBYTCiYFWmd2tYzFetTc150cOlWAMi0H0iTV686xJ9
+	 e3plfjyDLsQyP08ni6S7Ih6D6yp3+9Q7w1aOknFc8err59hHHspyxaNMGfMRQkkfhStKC
+	 FdniqW6LF5HTEfMhMUm2eAvGJwGTr/xWoq8N4LsXk5Ur2d/3qS7xXMdWgAHa7wI27+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPhjFpoi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sg00kHp9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE4BE606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:46:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C517F606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:46:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MPhjFpoi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7FCB1F00936;
-	Wed, 16 Dec 2026 00:46:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sg00kHp9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C89B01F01565;
+	Wed, 16 Dec 2026 00:46:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797381981;
-	bh=N7ISgJYIZe+zyG3hU/iI/XD/Gd2v/xny3XXscgJoX5I=;
+	s=k20260515; t=1797381982;
+	bh=Fja/2BIIpWXvRU8fITSrj2o6LOo1Jf3eEpJvpKRILB4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MPhjFpoivkrAng0pv8biIF98UQeyGpATeKg1dw0eQtI9olRSiRvm0mZ2QyiHTgR49
-	 yzwTL1BhiYIrZMaBeudG6hLH34AEw6IX3NHuzW16FDAyQWb2mwIdm2kTEID3GVQwm4
-	 0YoA5M/lCpyJP0MDji9OYdbjfhDcomyyBxq3PABteHGYZtLNfZgGuyBrRt0GYprge2
-	 QEhnPNyzwwYiKB8IQY8KelsXcJJvo9gO5K2L+4tB5b6g/ORLLXZw7UgnwEKuhX0feg
-	 qGO1knKAwLLZKwLN3YdP/Jw2Fu/SJMKnoAF9pjSqz850fDCH6p9Wyg0Z17h/gFM7bi
-	 Zf/xQNlCYxtuw==
+	b=Sg00kHp9WHQzDQTjv4GgbdrV4eY4o3ib1f6i2WdQ+yozDLgudXvXC1YdKTB2iM8x4
+	 p24KHqZf0sy/S4P+fE8a4Yk3HxUV4Q979JMJ/i4IHQ0siAMDncpk8XXDEhw4hCbNaj
+	 gkJGt+n/1spMfbiv5IjOtOCmMdThIpyGpR50ua/Yt8KjnF3vSfeaSjY7AIZDITtgmr
+	 2Wv6fAeVY6PzIC3GlpbSqgYHaNAYybfFBNzb8orTE7B5U2/P1sCgBYIx4Bck2E1xG1
+	 9v0+odEZXioRNCtelxo48uaBcKOT2aiR6IBHaGEGYNeIyNY2mFi3UBRgGwWmVAgBI+
+	 nzpoiW8NLa4fQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Mathias Nyman <mathias.nyman@linux.intel.com>,
-	Xu Rao <raoxu@uniontech.com>,
+Cc: Niklas Neronin <niklas.neronin@linux.intel.com>,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 3/8] xhci: avoid xHC endpoint changes after disconnect or link error.
-Date: Tue, 15 Dec 2026 19:46:13 -0500
-Message-ID: <20261216004342.1174380-3-sashal@kernel.org>
+Subject: [PATCH 6.18.y 4/8] usb: xhci: remove redundant function wrapper
+Date: Tue, 15 Dec 2026 19:46:14 -0500
+Message-ID: <20261216004342.1174380-4-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216004342.1174380-1-sashal@kernel.org>
 References: <2026121525-thermos-catalog-3a92@gregkh>
@@ -63,131 +63,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
+From: Niklas Neronin <niklas.neronin@linux.intel.com>
 
-[ Upstream commit 7e0ef4332ed9b70309fa1f22ec26a8c3c63686ea ]
+[ Upstream commit 77f60a6e8e83526fe8c17167349b87d6291fc1d2 ]
 
-Avoid all extra endpoint state changes after the roothub link
-is lost due to disconnect or link error, and endpoint is known
-to be in a non-running state.
+The function ring_doorbell_for_active_rings() rings the doorbell
+for any rings with pending URBs. It has a trivial wrapper,
+xhci_ring_doorbell_for_active_rings(), which takes the same
+arguments and simply calls the former.
 
-Rapid endpoint state changes involving endpoint reset, restart, and
-stopping the endpoint have caused xHC failures to complete stop
-endpoint command. xhci driver sees this as a fatal flaw and tears
-down xhci.
+Since the wrapper adds no functionality, remove it and rename
+ring_doorbell_for_active_rings() to xhci_ring_doorbell_for_active_rings().
 
-These endpoint state changes are normally part of recovery from
-transaction errors or URB cancel.
-In this case recovery is not needed.
-
-Add an endpoint state called EP_DROP_PENDING.
-Set ep->ep_state |= EP_DROP_PENDING when an endpoint is found in a
-halted or stopped non-running state, and the roothub link is
-lost. Prevent endpoint from restarting.
-
-URB cancel doesn't need to stop the endpoint if EP_DROP_PENDONG is set.
-URBs can be given back directly.
-Endpoint is, and will remain stopped until it's dropped.
-
-Tested-by: Xu Rao <raoxu@uniontech.com>
+Signed-off-by: Niklas Neronin <niklas.neronin@linux.intel.com>
 Signed-off-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-Link: https://patch.msgid.link/20260806142113.2436238-6-mathias.nyman@linux.intel.com
+Link: https://patch.msgid.link/20260806142113.2436238-14-mathias.nyman@linux.intel.com
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Stable-dep-of: 3a8ea89f0189 ("xhci: fix NULL pointer dereference of rhub_port in xhci_urb_enqueue()")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/host/xhci-ring.c | 19 ++++++++++++++++---
- drivers/usb/host/xhci.c      |  5 ++++-
- drivers/usb/host/xhci.h      |  1 +
- 3 files changed, 21 insertions(+), 4 deletions(-)
+ drivers/usb/host/xhci-ring.c | 20 ++++++--------------
+ 1 file changed, 6 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/usb/host/xhci-ring.c b/drivers/usb/host/xhci-ring.c
-index b0e6187925da4..3ebc2c6300bec 100644
+index 3ebc2c6300bec..de23dcaabc67a 100644
 --- a/drivers/usb/host/xhci-ring.c
 +++ b/drivers/usb/host/xhci-ring.c
-@@ -560,8 +560,8 @@ void xhci_ring_ep_doorbell(struct xhci_hcd *xhci,
- 	 * pointer command pending because the device can choose to start any
- 	 * stream once the endpoint is on the HW schedule.
- 	 */
--	if ((ep_state & EP_STOP_CMD_PENDING) || (ep_state & SET_DEQ_PENDING) ||
--	    (ep_state & EP_HALTED) || (ep_state & EP_CLEARING_TT))
-+	if (ep_state & (EP_STOP_CMD_PENDING | SET_DEQ_PENDING | EP_HALTED |
-+			EP_CLEARING_TT | EP_DROP_PENDING))
- 		return;
- 
- 	trace_xhci_ring_ep_doorbell(slot_id, DB_VALUE(ep_index, stream_id));
-@@ -1010,8 +1010,10 @@ static int xhci_handle_halted_endpoint(struct xhci_hcd *xhci,
- 	 * Can cause host hang.
- 	 * Device will be reset to recover an inactive link, so don't do anything
- 	 */
--	if (rhub_port->link_inactive || !rhub_port->connected)
-+	if (rhub_port->link_inactive || !rhub_port->connected) {
-+		ep->ep_state |= EP_DROP_PENDING;
- 		return -ENODEV;
-+	}
- 
- 	/* add td to cancelled list and let reset ep handler take care of it */
- 	if (reset_type == EP_HARD_RESET) {
-@@ -1081,6 +1083,13 @@ static int xhci_invalidate_cancelled_tds(struct xhci_virt_ep *ep)
- 				  td->urb, td->urb->stream_id);
- 			continue;
- 		}
-+
-+		/* device disconnected or link error, ep will be dropped */
-+		if (ep->ep_state & EP_DROP_PENDING) {
-+			td->cancel_status = TD_CLEARED;
-+			continue;
-+		}
-+
- 		/*
- 		 * If a ring stopped on the TD we need to cancel then we have to
- 		 * move the xHC endpoint ring dequeue pointer past this TD.
-@@ -1311,6 +1320,10 @@ static void xhci_handle_cmd_stop_ep(struct xhci_hcd *xhci, int slot_id,
- 		}
- 	}
- 
-+	/* link is inactive or disconnected, ep is not running and shouldn't be restarted */
-+	if (ep->vdev->rhub_port->link_inactive || !ep->vdev->rhub_port->connected)
-+		ep->ep_state |= EP_DROP_PENDING;
-+
- 	/* will queue a set TR deq if stopped on a cancelled, uncleared TD */
- 	xhci_invalidate_cancelled_tds(ep);
- 	ep->ep_state &= ~EP_STOP_CMD_PENDING;
-diff --git a/drivers/usb/host/xhci.c b/drivers/usb/host/xhci.c
-index 9c92ae311eaf4..dac6fdfb3a2ba 100644
---- a/drivers/usb/host/xhci.c
-+++ b/drivers/usb/host/xhci.c
-@@ -1872,7 +1872,7 @@ static int xhci_urb_dequeue(struct usb_hcd *hcd, struct urb *urb, int status)
- 	}
- 
- 	/* In this case no commands are pending but the endpoint is stopped */
--	if (ep->ep_state & EP_CLEARING_TT) {
-+	if (ep->ep_state & (EP_CLEARING_TT | EP_DROP_PENDING)) {
- 		/* and cancelled TDs can be given back right away */
- 		xhci_dbg(xhci, "Invalidating TDs instantly on slot %d ep %d in state 0x%x\n",
- 				urb->dev->slot_id, ep_index, ep->ep_state);
-@@ -4102,6 +4102,9 @@ static int xhci_discover_or_reset_device(struct usb_hcd *hcd,
- 	ret = 0;
- 
- command_cleanup:
-+	for (i = 0; i < EP_CTX_PER_DEV; i++)
-+		virt_dev->eps[i].ep_state &= ~EP_DROP_PENDING;
-+
- 	xhci_free_command(xhci, reset_device_cmd);
- 	return ret;
+@@ -572,9 +572,8 @@ void xhci_ring_ep_doorbell(struct xhci_hcd *xhci,
  }
-diff --git a/drivers/usb/host/xhci.h b/drivers/usb/host/xhci.h
-index c73b62c7ca877..2ca10a0c78a30 100644
---- a/drivers/usb/host/xhci.h
-+++ b/drivers/usb/host/xhci.h
-@@ -666,6 +666,7 @@ struct xhci_virt_ep {
- #define EP_SOFT_CLEAR_TOGGLE	BIT(7)
- /* usb_hub_clear_tt_buffer is in progress */
- #define EP_CLEARING_TT		BIT(8)
-+#define EP_DROP_PENDING		BIT(9) /* port disconnect or link error, don't restart */
- 	/* ----  Related to URB cancellation ---- */
- 	struct list_head	cancelled_td_list;
- 	struct xhci_hcd		*xhci;
+ 
+ /* Ring the doorbell for any rings with pending URBs */
+-static void ring_doorbell_for_active_rings(struct xhci_hcd *xhci,
+-		unsigned int slot_id,
+-		unsigned int ep_index)
++void xhci_ring_doorbell_for_active_rings(struct xhci_hcd *xhci, unsigned int slot_id,
++					 unsigned int ep_index)
+ {
+ 	unsigned int stream_id;
+ 	struct xhci_virt_ep *ep;
+@@ -597,13 +596,6 @@ static void ring_doorbell_for_active_rings(struct xhci_hcd *xhci,
+ 	}
+ }
+ 
+-void xhci_ring_doorbell_for_active_rings(struct xhci_hcd *xhci,
+-		unsigned int slot_id,
+-		unsigned int ep_index)
+-{
+-	ring_doorbell_for_active_rings(xhci, slot_id, ep_index);
+-}
+-
+ static struct xhci_virt_ep *xhci_get_virt_ep(struct xhci_hcd *xhci,
+ 					     unsigned int slot_id,
+ 					     unsigned int ep_index)
+@@ -1330,7 +1322,7 @@ static void xhci_handle_cmd_stop_ep(struct xhci_hcd *xhci, int slot_id,
+ 
+ 	/* Otherwise ring the doorbell(s) to restart queued transfers */
+ 	xhci_giveback_invalidated_tds(ep);
+-	ring_doorbell_for_active_rings(xhci, slot_id, ep_index);
++	xhci_ring_doorbell_for_active_rings(xhci, slot_id, ep_index);
+ }
+ 
+ static void xhci_kill_ring_urbs(struct xhci_hcd *xhci, struct xhci_ring *ring)
+@@ -1573,13 +1565,13 @@ static void xhci_handle_cmd_set_deq(struct xhci_hcd *xhci, int slot_id,
+ 			 __func__);
+ 		xhci_invalidate_cancelled_tds(ep);
+ 		/* Try to restart the endpoint if all is done */
+-		ring_doorbell_for_active_rings(xhci, slot_id, ep_index);
++		xhci_ring_doorbell_for_active_rings(xhci, slot_id, ep_index);
+ 		/* Start giving back any TDs invalidated above */
+ 		xhci_giveback_invalidated_tds(ep);
+ 	} else {
+ 		/* Restart any rings with pending URBs */
+ 		xhci_dbg(ep->xhci, "%s: All TDs cleared, ring doorbell\n", __func__);
+-		ring_doorbell_for_active_rings(xhci, slot_id, ep_index);
++		xhci_ring_doorbell_for_active_rings(xhci, slot_id, ep_index);
+ 	}
+ }
+ 
+@@ -1614,7 +1606,7 @@ static void xhci_handle_cmd_reset_ep(struct xhci_hcd *xhci, int slot_id,
+ 
+ 	/* if this was a soft reset, then restart */
+ 	if ((le32_to_cpu(trb->generic.field[3])) & TRB_TSP)
+-		ring_doorbell_for_active_rings(xhci, slot_id, ep_index);
++		xhci_ring_doorbell_for_active_rings(xhci, slot_id, ep_index);
+ }
+ 
+ static void xhci_handle_cmd_enable_slot(int slot_id, struct xhci_command *command,
 -- 
 2.53.0
 
