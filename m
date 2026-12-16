@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420740;
-	b=wFen9cjpqeP0RI7Vl752LzydLWQ8gnenhTTQJ1SlqdJHtExBQNW+OKGLeMTzowXk9xkz
-	 5jgtH7ToIDJZ/tZr6sxDyOmplTMJcIt7I2xpCmDzdthy5hgPpMgepMpwFyRZR5hIV7cx6
-	 PwsAW1P5MdO9sKMyh3e5Zr6HUCe0O8WXRYhnhoaLkliddJlXrCQjw2AtUCKVQ1jpL9/xv
-	 K08qVaQc3z0FdgPg7QJuIQKnOR1QJMoX1vruo/0k7jO8f5G2zNezrehi0BsN3hJVhd+PC
-	 bv4MB7nG/hBHLr3KZNbW3Jk8Lp0LMlxoyLz7UoxIabVXemn2dH+bG/bhrE6RU6tkP/A==
+	t=1797420743;
+	b=Dzr1r43JlsiVzL3A52jwwCaKOEyP7cvgBYT/mhI7tWzKz5BpEvEMCeTt2G20Eng/MVcz
+	 PAd3h3JJkQvam4Dn4sPmis7nQjZEJFHfYHLmZ6at+drfE+s6V2UygZV6pRNZ2KEApXvrU
+	 DLJkI1FVZSZK66rGsjWzTA92ubTHCA6hwk8KOHsmkrII27josL2QuaWrUUD0sQaIXiJXJ
+	 rqYTg54VGlGNS0MxNpmaNm+mD/Aq547gxn068UY2j2v3QJRsRadeBkG/gLy9cRr0TLwXS
+	 2SC6AWZ/tv0pQy3p6PIpvcwEbhNrLu0xZ/eKTdqPOG0ofY6p9tRDvGhT/j1hsiEWryA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420743;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Kvl6f+EO7xiNjetkJCB2nl7OmkYrB6teEQlo1t4UNsA=;
-	b=ZH+pvw5AtRceSf/535iRRmXmrRvR1NKOII1DkWHCoD/zPAdO4hTA/b3KbvfM7hM0jxzA
-	 +NmjsFVXtUuCDM/6dhh3uLcX2JDCtmnLfBmVo4WRGaB9fmjbQIZbRRny0e3ynA00xjERa
-	 iSq3bWJZwM2Tcf/gzYnZx0CJM2/gpvh5k4P/uZHRNWTqH7Jq9MI2WLtK0a1vEG3wEm6rS
-	 /F4AnW5uOu9RPIghD3YYDsd9EYRX5U4lTep39URkK6yeUz3dKFFhhs/jA2G5B1OPKfx0M
-	 qs/BvHH7pCyW78PLFW9Y4/PbrTkobHyAGlp8xbO+yWxvnzLiXjO3N2Y5Eag16brq5pA==
+	bh=lkVgDAMXLnydmFCB/XBFdODrYs4E8c8b+q+FYSsiPo8=;
+	b=WRth8Ps+UELIofhE4I2jBPjF8L0Q3+oFc0UegDgzwGrR7y9qtxEIg8SUf1PM4RrpmOmt
+	 Gg5ewNVlisYXQ7gVI3c2A+R+pP8coMhCdB/LRgvVSk1qfDDmkEwnR72oCNnsQu+5yNhFx
+	 9oCJvKJxw+B5voLJHihNb1ZNATzMY8n4Zp4OvH6JAIgXrA/xQbavjddVGHHwQE0RbLeQn
+	 9S07R5Nz8P2s080Ev3cBgDEU4tBXf2ZR/OFJ6R7M+5SV0jSzJTIw4PkBbL/8RInTj4+6I
+	 aE8q7eaIeRFMAN/mYtjOEHjVmkz5FE/cpWPmmogKcqftTTJQEiEunJxMIt3HxFW38zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="MJ4E/pRt";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="cGXgL76/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC51606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:32:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39A53606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:32:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MJ4E/pRt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0F811F00936;
-	Wed, 16 Dec 2026 11:32:19 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=cGXgL76/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CACD1F00936;
+	Wed, 16 Dec 2026 11:32:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420740;
-	bh=Kvl6f+EO7xiNjetkJCB2nl7OmkYrB6teEQlo1t4UNsA=;
+	s=korg; t=1797420743;
+	bh=lkVgDAMXLnydmFCB/XBFdODrYs4E8c8b+q+FYSsiPo8=;
 	h=Subject:To:Cc:From:Date;
-	b=MJ4E/pRthjtXLOiSRvo8juAz7xkYb95qvY+e5ZkkEkZtbHt4ULKabT53pmPSaP6/I
-	 izsWltTNG0SxlEG4FVUmXDzU+npBWfxC7OkWqetY+YEW8Fr4VYbKpRq6OqiZ0A6FMx
-	 kmbYWlMB4ujveJeceb15pEGb8MsPHTvg3yDarE6U=
-Subject: FAILED: patch "[PATCH] pmdomain: mediatek: Don't power cycle domains on probe" failed to apply to 6.6-stable tree
-To: ryanbrue.dev@gmail.com,ulfh@kernel.org
+	b=cGXgL76/N6rBU30MxsK+4XAm8FWr82dLx1utdl6X/IBkvAa0yimOmBzyp7lU/iVPZ
+	 35cfza2imHYpCFXjtJLALvQEqe5uI0gEtjsv5Oh1Vz60g+m1LuMcCnoc0s7xCJPnYo
+	 8ohRaRPcXZCVA0RDEKCzYVdGvoGzlpf8+qwcyDgY=
+Subject: FAILED: patch "[PATCH] pmdomain: mediatek: Don't power off default-off domains in" failed to apply to 7.3-stable tree
+To: nils@buechner.me,ulfh@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:56:08 +0100
-Message-ID: <2026121608-lemon-moonshine-914d@gregkh>
+Date: Wed, 16 Dec 2026 10:56:16 +0100
+Message-ID: <2026121616-unlisted-overblown-5912@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,23 +51,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.6-stable tree.
+The patch below does not apply to the 7.3-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-7.3.y
 git checkout FETCH_HEAD
-git cherry-pick -x ce02e68b40f92d86395a39d5f2a096295151e3d1
+git cherry-pick -x 18aa3ee4772f621c77d049c7650092dd51e219dd
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121608-lemon-moonshine-914d@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121616-unlisted-overblown-5912@gregkh' --subject-prefix 'PATCH 7.3.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,158 +79,72 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From ce02e68b40f92d86395a39d5f2a096295151e3d1 Mon Sep 17 00:00:00 2001
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Tue, 10 Nov 2026 19:23:57 -0600
-Subject: [PATCH] pmdomain: mediatek: Don't power cycle domains on probe
- deferral
+From 18aa3ee4772f621c77d049c7650092dd51e219dd Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Nils=20B=C3=BCchner?= <nils@buechner.me>
+Date: Tue, 6 Oct 2026 04:53:18 +0200
+Subject: [PATCH] pmdomain: mediatek: Don't power off default-off domains in
+ probe cleanup
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-scpsys_add_one_domain() powers each domain on as soon as it is added,
-before the probe has looked up the supplies and clocks of the domains
-after it. When one of those is not available yet the probe defers, and
-the cleanup powers off every domain added so far, whatever state it was
-found in. The retry then powers them all on again.
+scpsys_remove_one_domain() runs the power-off sequence for every domain
+that reads back as on. Domains with MTK_SCPD_KEEP_DEFAULT_OFF are
+registered with genpd as off and are never powered on by the driver
+before the provider is added, so their clocks are not enabled. When the
+bootloader left such a domain on and scpsys_probe() fails (typically
+-EPROBE_DEFER) after it was added, the cleanup disables those clocks
+anyway, triggering "already disabled"/"already unprepared" warnings from
+the clock core.
 
-A bootloader that leaves the display scanning out does not survive
-that. On the Amazon Fire HD 10 (MT8173), mfg_async's domain-supply comes
-from the MT6397 PMIC, which registers after the power controller first
-probes, and power cycling the MM domain under the running display hangs
-the SoC on almost every boot.
+Seen on MT8183 Juniper once the audio domain is KEEP_DEFAULT_OFF: six
+clk_core_disable/unprepare WARNs with backtraces on every boot.
 
-Power the domains on only once all of them have been added, so that a
-deferral leaves the hardware as it was found, and on cleanup power off
-only the domains this probe has turned on.
+Skip the power-off sequence for these domains; only drop the clock
+references.
 
-Fixes: 59b644b01cf4 ("soc: mediatek: Add MediaTek SCPSYS power domains")
+Runtime-tested on an Acer Chromebook Spin 311 (MT8183, juniper) with a
+7.0-based kernel (the hardware is not set up to boot mainline);
+build-tested on mainline with W=1. On the device with the audio
+domain marked MTK_SCPD_KEEP_DEFAULT_OFF: the six clk core warnings on
+the deferred first probe are gone and audio still works.
+
+The change and this changelog were drafted with an AI coding assistant
+during a debugging session on the hardware; they were reviewed and
+tested by the submitter.
+
+Fixes: c1f3163d8ff3 ("soc: mediatek: pm-domains: Add default power off flag")
 Cc: stable@vger.kernel.org
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+Signed-off-by: Nils Büchner <nils@buechner.me>
 Signed-off-by: Ulf Hansson <ulfh@kernel.org>
 
 diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-index 1b5cc9eb920a..6ec77ed0dd66 100644
+index 5f85db3fc539..1b5cc9eb920a 100644
 --- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
 +++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-@@ -984,12 +984,6 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
- 		pd->genpd.flags |= GENPD_FLAG_IRQ_SAFE;
- 	}
+@@ -1102,6 +1102,16 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd)
+ 			"failed to remove domain '%s' : %d - state may be inconsistent\n",
+ 			pd->genpd.name, ret);
  
--	/*
--	 * Initially turn on all domains to make the domains usable
--	 * with !CONFIG_PM and to get the hardware in sync with the
--	 * software.  The unused domains will be switched off during
--	 * late_init time.
--	 */
- 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF)) {
- 		bool domain_is_on;
- 
-@@ -1001,15 +995,8 @@ generic_pm_domain *scpsys_add_one_domain(struct scpsys *scpsys, struct device_no
- 		if (domain_is_on)
- 			dev_warn(scpsys->dev,
- 				 "%pOF: A default off power domain has been ON\n", node);
--	} else {
--		ret = pd->genpd.power_on(&pd->genpd);
--		if (ret < 0) {
--			dev_err(scpsys->dev, "%pOF: failed to power on domain: %d\n", node, ret);
--			goto err_put_subsys_clocks;
--		}
--
--		if (MTK_SCPD_CAPS(pd, MTK_SCPD_ALWAYS_ON))
--			pd->genpd.flags |= GENPD_FLAG_ALWAYS_ON;
-+	} else if (MTK_SCPD_CAPS(pd, MTK_SCPD_ALWAYS_ON)) {
-+		pd->genpd.flags |= GENPD_FLAG_ALWAYS_ON;
- 	}
- 
- 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_ACTIVE_WAKEUP))
-@@ -1087,7 +1074,7 @@ static int scpsys_add_subdomain(struct scpsys *scpsys, struct device_node *paren
- 	return ret;
- }
- 
--static void scpsys_remove_one_domain(struct scpsys_domain *pd)
-+static void scpsys_remove_one_domain(struct scpsys_domain *pd, bool powered_on)
- {
- 	struct scpsys *scpsys = pd->scpsys;
- 	int ret;
-@@ -1112,11 +1099,10 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd)
- 	if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF))
- 		goto put_clocks;
- 
--	if (scpsys->soc_data->type == SCPSYS_MTCMOS_TYPE_HW_VOTER) {
--		if (scpsys_hwv_domain_is_enable_done(pd))
-+	if (powered_on) {
-+		if (scpsys->soc_data->type == SCPSYS_MTCMOS_TYPE_HW_VOTER)
++	/*
++	 * Domains with MTK_SCPD_KEEP_DEFAULT_OFF are registered as off and were
++	 * never powered on by this driver (nothing can use them before the
++	 * provider is added), so their clocks were never enabled. If the
++	 * bootloader left one on, running the power-off sequence here would
++	 * disable clocks that are not enabled.
++	 */
++	if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF))
++		goto put_clocks;
++
+ 	if (scpsys->soc_data->type == SCPSYS_MTCMOS_TYPE_HW_VOTER) {
+ 		if (scpsys_hwv_domain_is_enable_done(pd))
  			scpsys_hwv_power_off_internal(pd);
--	} else {
--		if (scpsys_domain_is_on(pd) || MTK_SCPD_CAPS(pd, MTK_SCPD_SIMPLE_PWRSEQ))
-+		else
+@@ -1110,6 +1120,7 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd)
  			scpsys_power_off_internal(pd);
  	}
  
-@@ -1125,7 +1111,8 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd)
++put_clocks:
+ 	clk_bulk_put(pd->num_clks, pd->clks);
  	clk_bulk_put(pd->num_subsys_clks, pd->subsys_clks);
  }
- 
--static void scpsys_domain_cleanup(struct scpsys *scpsys, u8 *domains_idx, u8 num_probed)
-+static void scpsys_domain_cleanup(struct scpsys *scpsys, u8 *domains_idx,
-+				  u8 num_probed, u8 num_powered)
- {
- 	struct generic_pm_domain *genpd;
- 	struct scpsys_domain *pd;
-@@ -1137,7 +1124,7 @@ static void scpsys_domain_cleanup(struct scpsys *scpsys, u8 *domains_idx, u8 num
- 		genpd = scpsys->pd_data.domains[pd_idx];
- 		if (genpd) {
- 			pd = to_scpsys_domain(genpd);
--			scpsys_remove_one_domain(pd);
-+			scpsys_remove_one_domain(pd, i < num_powered);
- 		}
- 	}
- }
-@@ -1374,6 +1361,7 @@ static int scpsys_probe(struct platform_device *pdev)
- 	struct scpsys *scpsys;
- 	int num_domains, ret;
- 	u8 num_added_pds = 0;
-+	u8 num_powered_pds = 0;
- 	u8 *added_pds_idx;
- 
- 	soc = of_device_get_match_data(&pdev->dev);
-@@ -1449,6 +1437,31 @@ static int scpsys_probe(struct platform_device *pdev)
- 		return ret;
- 	}
- 
-+	/*
-+	 * Initially turn on all domains to make the domains usable
-+	 * with !CONFIG_PM and to get the hardware in sync with the
-+	 * software.  The unused domains will be switched off during
-+	 * late_init time.
-+	 *
-+	 * Do this only once every domain has got its supply and clocks,
-+	 * so that a probe deferral leaves the hardware as it was found:
-+	 * the bootloader may still be using a domain that is already on.
-+	 */
-+	for (; num_powered_pds < num_added_pds; num_powered_pds++) {
-+		struct scpsys_domain *pd;
-+
-+		pd = to_scpsys_domain(scpsys->domains[added_pds_idx[num_powered_pds]]);
-+		if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF))
-+			continue;
-+
-+		ret = pd->genpd.power_on(&pd->genpd);
-+		if (ret < 0) {
-+			dev_err(dev, "%s: failed to power on domain: %d\n",
-+				pd->genpd.name, ret);
-+			goto err_cleanup_domains;
-+		}
-+	}
-+
- 	ret = of_genpd_add_provider_onecell(np, &scpsys->pd_data);
- 	if (ret) {
- 		dev_err(dev, "failed to add provider: %d\n", ret);
-@@ -1459,7 +1472,7 @@ static int scpsys_probe(struct platform_device *pdev)
- 	return 0;
- 
- err_cleanup_domains:
--	scpsys_domain_cleanup(scpsys, added_pds_idx, num_added_pds);
-+	scpsys_domain_cleanup(scpsys, added_pds_idx, num_added_pds, num_powered_pds);
- 	return ret;
- }
- 
 
