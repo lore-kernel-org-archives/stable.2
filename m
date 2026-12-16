@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419912;
-	b=R1ykvNRKnRMj6BfIM40731oH+wc+SzFVgnJIt5hb1M0owT89scMZg7oSrwi+B9z2xbLt
-	 Ls//6dJYP8PSdDPdKcccCaZA+6tiwKpPXjjPlnTDGf58C6ZObv7hLIHX9PAbTX+4ouzN6
-	 EBndSqgg7zR8c72pEBgiTPJglkN2FxIBKtgmuSXcbUy7OST+Rx4rGuvz1f5O9znce+fdX
-	 X+RX3Uv/Hrz4K2XYqTzULdaMSOGZQhwpdFslFokPhEjCvbjFdLlnCUmuw5am/Imsn2rgX
-	 6uQrlZnaeiiZRBXvP2NfsA+Ad/zQqm3kxaw8/RTIzwhZVL3VN3qWdrIePGzZH7MFQBQ==
+	t=1797419915;
+	b=wkIo8GSyfe7fX0DuQsJacy7I+I4sDBNiISVyDP4K5pr7F9DZpB8t6bKjVpbFPI2mhXvl
+	 nP7zLaO84Qhlf7zoCXCdBEyqRJrlh+c1vpj0xL7tSX1hxIQn1d18fgXvXG5u8l2suI7JJ
+	 fezIHy93UT530HXCtiW9OQvNK2CrRcgj0Yj20TAxdXgO78l2ondgYbuyjRvRhKai6bkz6
+	 paWg5wzOKFxfSMeXqtcILmC8SIULpWqPLamfTbl/W+Pigz9uZzfGbDbHBUxNZvsrTquDS
+	 dSVGbKyQ5EqD3idZWJSOwZNCLuBJceX7Tre8CtGot26wSA/8jMT37IgQCi3KZVhzjiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419912;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419915;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DBXefOO7y/9cVgzylRYNJDhesuPtygfHeFcJeMSBpxw=;
-	b=AVktkaLa41rRV5msirazCsFxUY9AIwYa6vG4Z31rF+eW3TS9zdZyQbjfFNBffp5+cNZA
-	 RiozUOmJS4QcBAiRNU4iSg165pYTT2TWAJ+6kDJsa7kaD4sqwD4/dIm08NlI6pgZh+Dww
-	 o01N7c49QdIV2fDV3/uuz26Vr1U4OeT/HuT6mwaGTRwmlTgFUOO5omrZToNFSIevHywFg
-	 TL0XK27Jgdazl8i290OeKb6LI4XpXUceoamDBHkXIZWFgM7JeUK8Xyoeap5g+yl2f+HUi
-	 TSmUBEp3PVUq8NyXqJJMTuAEaLHDezC29NY0c+fSCJhQ7px29ny1fnWAyGrp08PoPWQ==
+	bh=NLC+g9NbWZsU/TrqifNqIvFVCDpGBsVC2+5u23YkGoo=;
+	b=wZ2rNikpOV85KHx0bgaiNZxRxMrcjYlV2Z8PQUXIri3rX9W7n5pxhSkq3LB+CX4AUZo4
+	 Gx073H+58JjdYXQfYf+DuEZHnIi9qG8KlG3JUzdvrcDOCDCltEWo9m8PGFNDWRVb79fJv
+	 OxWZwdLCmnfjOOeIK2xvBWHZCc/FxNyeZGDF9ja1s/NmdvDBVNn95vBxEG/o+wnUFv3At
+	 H57aZK6jZNbIkWXP5len8SHrxhTm/QEdTvMgKzir8QAto2AbpAKGpQ0/T6yiDr34KOmcx
+	 3K3Hx1Rx+yqPX+rQNqIGGzPKyMQC2EctHWZPxZxSUDu/g0jru4eb9WJU9DM2w3UwRrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RZjfaeHv;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1oMncmzn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B292606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:18:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9178B606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:18:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RZjfaeHv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F06BB1F00936;
-	Wed, 16 Dec 2026 11:18:30 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=1oMncmzn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 489E31F00936;
+	Wed, 16 Dec 2026 11:18:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797419911;
-	bh=DBXefOO7y/9cVgzylRYNJDhesuPtygfHeFcJeMSBpxw=;
+	s=korg; t=1797419914;
+	bh=NLC+g9NbWZsU/TrqifNqIvFVCDpGBsVC2+5u23YkGoo=;
 	h=Subject:To:Cc:From:Date;
-	b=RZjfaeHvxVFT+IK1r+W5goZNrUFHlsDebdwraIrwdT8FKyzg9FL0pOHl97ZO5ovUA
-	 2TZmR63tpY1jVAHt5yCReKxIMv4PDTEKLCHMbzdadg4ohiiVVOaAf/bSRaUWe9zHsr
-	 MK8NwBwwtCApwj1hM+kv54eBi0JemccJ2VSTEni0=
-Subject: FAILED: patch "[PATCH] mm/damon/core: do not update stat for core filter rejecting" failed to apply to 6.6-stable tree
-To: sj@kernel.org,akpm@linux-foundation.org,stable@vger.kernel.org
+	b=1oMncmznC9YnG7vdu0dk69p3grHBvXHh1YbljtQXoD5SzBk5wnClmS3ztDyBfux9q
+	 ixaHfANRLjNq/a4xTunnDIjyYKedl5OaxiJ5JcjSPWSrHianwaiJ0gE2IcRJE3ds+5
+	 gB3T+FI25TE39Kvy88gNJSBaEOWE0cQ51OU9XKhM=
+Subject: FAILED: patch "[PATCH] nvme-fcloop: initialize port structures before publishing" failed to apply to 6.6-stable tree
+To: kanie@linux.alibaba.com,hch@lst.de,kbusch@kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:40:11 +0100
-Message-ID: <2026121611-trend-undocked-a1e4@gregkh>
+Date: Wed, 16 Dec 2026 10:40:39 +0100
+Message-ID: <2026121639-automaker-jitters-9792@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,10 +64,10 @@ To reproduce the conflict and resubmit, you may use the following commands:
 
 git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
-git cherry-pick -x 3bf51e1c8407258d5560bd0be4d480f26697a6d9
+git cherry-pick -x d2590da0412eef1b0d625651303bfbc117d06a3c
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121611-trend-undocked-a1e4@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121639-automaker-jitters-9792@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,58 +79,101 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 3bf51e1c8407258d5560bd0be4d480f26697a6d9 Mon Sep 17 00:00:00 2001
-From: SJ Park <sj@kernel.org>
-Date: Sun, 29 Nov 2026 10:56:29 -0800
-Subject: [PATCH] mm/damon/core: do not update stat for core filter rejecting
- region
+From d2590da0412eef1b0d625651303bfbc117d06a3c Mon Sep 17 00:00:00 2001
+From: Guixin Liu <kanie@linux.alibaba.com>
+Date: Tue, 1 Dec 2026 19:53:45 +0800
+Subject: [PATCH] nvme-fcloop: initialize port structures before publishing
+ them
 
-damos_apply_scheme() update stats for regions that were unable to apply
-the scheme due to the quota.  Those are counted as tried and failed.  It
-doesn't update stats for regions that were rejected by DAMOS core filters.
-Those are counted as not tried at all.
+fcloop_create_remote_port() and fcloop_create_target_port() publish the
+new port in nport before initializing its flags, lock, LS work and LS
+list, and do so without fcloop_lock. A concurrent del_remote_port or
+del_target_port write can pick up the half-initialized port and call
+flush_work() on an uninitialized work_struct and list_empty() on an
+uninitialized list head. The private area comes from kmalloc(), so
+these fields contain heap garbage.
 
-However, the DAMOS quota-driven failure is handled before DAMOS core
-filters.  Regions that would be rejected by the core filter can, hence, be
-accounted as tried and failed.  As a result, users could show confusing
-stat changes.
+Initialize everything before publishing, and publish under fcloop_lock
+so the unlink side sees either NULL or a fully initialized port.
 
-Fix by handling core filters before quotas.
+Fixes: 38803fcffb5b ("nvme-fcloop: fix deallocation of working context")
+Fixes: 437c0b824dbd ("nvme-fcloop: add target to host LS request support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
 
-The user impact is not critical.  No crash or leak happens.  Only the
-DAMOS stat could occasionally move in an unexpected way.
-
-Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
-Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
-Signed-off-by: SJ Park <sj@kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
-Cc: <stable@vger.kernel.org> # 6.6.x
-
- mm/damon/core.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 653b25ddea74..a1ac9cd65c33 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -2790,6 +2790,9 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
- 	}
+diff --git a/drivers/nvme/target/fcloop.c b/drivers/nvme/target/fcloop.c
+index a9cde536c33b..e0ce7c5d5ed5 100644
+--- a/drivers/nvme/target/fcloop.c
++++ b/drivers/nvme/target/fcloop.c
+@@ -1445,6 +1445,7 @@ fcloop_create_remote_port(struct device *dev, struct device_attribute *attr,
+ 	struct fcloop_nport *nport;
+ 	struct fcloop_rport *rport;
+ 	struct nvme_fc_port_info pinfo;
++	unsigned long flags;
+ 	int ret;
  
- 	if (c->ops.apply_scheme) {
-+		if (damos_core_filter_out(c, t, r, s))
-+			return;
-+		sz = damon_sz_region(r);
- 		if (damos_quota_is_set(quota) &&
- 				quota->charged_sz + sz > quota->esz) {
- 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
-@@ -2799,8 +2802,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
- 			if (damon_split_region_at(t, r, sz))
- 				goto update_stat;
- 		}
--		if (damos_core_filter_out(c, t, r, s))
--			return;
- 		sz = damon_sz_region(r);
- 		ktime_get_coarse_ts64(&begin);
- 		trace_damos_before_apply(cidx, sidx, tidx, r, nr_accesses,
+ 	nport = fcloop_alloc_nport(buf, count, true);
+@@ -1467,18 +1468,21 @@ fcloop_create_remote_port(struct device *dev, struct device_attribute *attr,
+ 	/* success */
+ 	rport = remoteport->private;
+ 	rport->remoteport = remoteport;
++	rport->nport = nport;
++	rport->lport = nport->lport;
++	rport->flags = 0;
++	spin_lock_init(&rport->lock);
++	INIT_WORK(&rport->ls_work, fcloop_rport_lsrqst_work);
++	INIT_LIST_HEAD(&rport->ls_list);
++
++	spin_lock_irqsave(&fcloop_lock, flags);
+ 	rport->targetport = (nport->tport) ?  nport->tport->targetport : NULL;
+ 	if (nport->tport) {
+ 		nport->tport->remoteport = remoteport;
+ 		nport->tport->lport = nport->lport;
+ 	}
+-	rport->nport = nport;
+-	rport->lport = nport->lport;
+ 	nport->rport = rport;
+-	rport->flags = 0;
+-	spin_lock_init(&rport->lock);
+-	INIT_WORK(&rport->ls_work, fcloop_rport_lsrqst_work);
+-	INIT_LIST_HEAD(&rport->ls_list);
++	spin_unlock_irqrestore(&fcloop_lock, flags);
+ 
+ 	return count;
+ }
+@@ -1547,6 +1551,7 @@ fcloop_create_target_port(struct device *dev, struct device_attribute *attr,
+ 	struct fcloop_nport *nport;
+ 	struct fcloop_tport *tport;
+ 	struct nvmet_fc_port_info tinfo;
++	unsigned long flags;
+ 	int ret;
+ 
+ 	nport = fcloop_alloc_nport(buf, count, false);
+@@ -1567,17 +1572,20 @@ fcloop_create_target_port(struct device *dev, struct device_attribute *attr,
+ 	/* success */
+ 	tport = targetport->private;
+ 	tport->targetport = targetport;
+-	tport->remoteport = (nport->rport) ?  nport->rport->remoteport : NULL;
+-	if (nport->rport)
+-		nport->rport->targetport = targetport;
+ 	tport->nport = nport;
+ 	tport->lport = nport->lport;
+-	nport->tport = tport;
+ 	tport->flags = 0;
+ 	spin_lock_init(&tport->lock);
+ 	INIT_WORK(&tport->ls_work, fcloop_tport_lsrqst_work);
+ 	INIT_LIST_HEAD(&tport->ls_list);
+ 
++	spin_lock_irqsave(&fcloop_lock, flags);
++	tport->remoteport = (nport->rport) ?  nport->rport->remoteport : NULL;
++	if (nport->rport)
++		nport->rport->targetport = targetport;
++	nport->tport = tport;
++	spin_unlock_irqrestore(&fcloop_lock, flags);
++
+ 	return count;
+ }
+ 
 
