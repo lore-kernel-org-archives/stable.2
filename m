@@ -1,89 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797445727;
-	b=rhLXmIYOlM+XG4OhcCVD+31/qwWn+1tmX1bIebnvOv8xCEgSl0xdIVfghsqRxHcSZ4j+
-	 jjGBvsxRe2oeY10O6GVJRJbhP1Kuf+us2mVK0Hv+axxfvzjRMb24CVVR6d/UB4WlEVkHo
-	 Wpgx4w8Jky217JZ2MqUfM4cYWgkLILJO4KmG0/aSo5b12A6LX5+VtGdH15MdUxdwQ823B
-	 /CKBWHj99IM55juoOH4u7g1ZPzFh4MS10KPDr1pnlEKzSlI2meuk4gsgwAwl3007za10F
-	 iMa7Zvb9Zw23MI/LdnXbFerJGRrxGOR2qqT81fsg6Z1EcgOBhxffJMInDPqPOoreVUw==
+	b=Rcc7aNFCTbT/VvPkzIBoupOPSxTSWhg01dwzqIvve2Jcj6OZHLMHxKM0k6OF4X7QtNXJ
+	 iWyQbUDYi2EVNS/tFWtNMAZjTZy+2oWzH19znSprJ+o8hiOoUnWC8cW1uvZ1Awzx0V+qU
+	 Nh3VtpWqXMh4gRhsGsmTNBrjCfYPYLN7yd2pupwkwsKhLh8eMH+YIQC7hCzhYmZ1HS1cY
+	 YN4HmGvnineNXNHlZ922yMxhgS7AHBG/lr66pxH1naG+DMm6Q2HoLRM3FK058VFm1Q+HG
+	 4qtEtZlifaR9mDoQK0nL51na3kySsUROgM2v4xBEe9KiZ/6ZyxXEzBb5HEdCU/T4rWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797445727;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=U5l+w6eFGyMQMnUWwvrXq4uR0zuWZ13wOVA5X9YDiVY=;
-	b=hxTXTQFrn3opg9dxRo5affkm3l0F4+JrZK50HuuFU63S53mitI7VRr0nY7ESDvcu9uo4
-	 nuoo8YIEIHR5SFm/AiAXNvy+AirrE/PAxwy8b5Dlt+NYnH97IKQM0H0C+8HZAraMzZ/0d
-	 bUUOOnhfVLmAhQfk39InFDMGQKd+TjN89nrICI41QLf6x73OVi+rSLkioPUShxh6uuBw0
-	 906V+QDNPbZnvh8m50I4wkZ57O80zYV1XB/UTY4OF3IkJXPzNcko58AhDBXgXuHg1tMpg
-	 7cUr5++LglPZigUFFPlP9/i160VGmFzpBRr2rODoCP+LM7hkR9xI/WguWey/o8Fjx+Q==
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oOLAP1jXLyS7XCfS/GBImJvKmW0f11Wyg9VGji22r4E=;
+	b=N03WiSzuVO4Mg+G1czx4kJ13tq3u+e6eFJMrqwynU8hYyZnb0veacwKiLgLcYEFcyXo8
+	 iI5s8wOIaVKWs5Vz9oKiGuM6HMypXCBsVbPI8Uu5Sacp2YkeQwYsTEXSl5RnscC6SfoEg
+	 9oUBsuJwI9X/pxmT+3TTcEOMsEZwFqZowSHa8RfrY8PbdmBg0tw5DGbf1l8yhc6ASeY1x
+	 pqMTvBR+dSVsi69cWx7m3vgtm2I7Kil6gXW721453TZXaan90fd0fLhL/bwohj38GX9NU
+	 ZvYQNVEmrt7TN4L8i3X8bYD/KRyK0eQS8IVQVKsU2I4UB9E4R7YGO/GCnbpX0PJmctw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RqJ7lmwo;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.78.233
+Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F51D606A327
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 18:28:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F51D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RqJ7lmwo
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so2980475c88.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:28:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797445726; x=1798050526; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=U5l+w6eFGyMQMnUWwvrXq4uR0zuWZ13wOVA5X9YDiVY=;
-        b=RqJ7lmwo5MGwGq79y6vqVA5W42UKhwLHkdB9R8bhN3MeRgxwypTQg42eCswq6zVLIn
-         2hVmI4fejqbsblWqKQXWLnV0LPxKAf0HuP5FLCNqC6af0COBzu+p98Tca8larqcIaQpJ
-         0lro/nln4S8UzOksYGXHKjhtnHGo44FzzsxfE7LXMkPslSbmmwhxM300DiOdveqvGrB4
-         mYFk7zoGmUffdQmrEABxqUULt2IpZFWqcnz1yTLKrm4wuWTikeFIbeugrLhX9G65WA2+
-         wV4YvYnF+bch7jJ9rqeddY7Q9EkxMqt83UU7QxR36PiZNYuwwFSywmX/JvKjalHtyAWw
-         dlCw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797445726; x=1798050526;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U5l+w6eFGyMQMnUWwvrXq4uR0zuWZ13wOVA5X9YDiVY=;
-        b=VrD+pN24h/9urq+izJL7Cz9V0q0erChICMHUxcSpxw1r/zgNJ/uPeyyLk1wYIf/4QX
-         ENeQajZRgL4OYLgmoKx0h32hxj1OUxAqyLNMCuLFx675KNmmg2i+TwG1x5hLeS0AhgdG
-         wDZTapwcvqnUgpfQYc/qFRruvR1PfV3TCY5mj4TOrn+7Vcz/C7APkgQyjDe/AUwBEf7l
-         /02r3P9l9GLYVbcFDvB3FKIvtqJHqOwmghP/ZnTsNxTyYuTtxYCkJqgH6bK7WbMH/swV
-         YoIx/qr/2HSu12bgEzK/+PqM4fURfPcLAqyVfnB1L65Ll8fFCL6TuAM7+PsfEAprcnHl
-         HWGA==
-X-Forwarded-Encrypted: i=1; AL+hErEz6tvJ9ON/htymBANYhubAC9m1lG2HV0fRVHOMCRHK7IEvo9FYPem+ttFsMIyNA5Kd+nWPqy8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGceFcqw7xOAZdzoLvi03HdggtcRnEC/UhRLT4r7evst/jqVKY4
-	VxJp4DcipdFvjvM5DB61k14K4U5uvDjd0+Q5fZnA/DSXNtLDET9p6sJVkGJVUBX5
-X-Gm-Gg: AZFdTZd3UoEtKmfDWo3FYewG95LrpPiAMZZRwGNfgo1J+KAJ4LWPytkJ2rLFMC3KNbR
-	dlB/fLm8TcCsMh75nbKZ9MWhJEM+yeD+mmcOlpij1fyNpQ+QvSG+gvA0RE3ixoQFFOkp29VrDUg
-	hfOUUwaJ5Hi4xWILdjKuhf8s2gzUaEZKXaBlqKt3o9UN2XyV8pci4j4AA1/VYu/89kYUMZiGcH3
-	whcDLnNXjrYyAxLB/tjG9qRUtCEWQDuqMZ34wBZTfiJ2spgFlehUqUtxVouAznTVjOAq88jKoJR
-	oU570mddsUzjI3ptXdCJzLBH5PtNuCytu0Hu9RuAjXn7doJbf0qvKXGRFDjIavShMpQQYnEHldo
-	HnAIYoIOZErZ16LInx6Tvtsim6e6HVS06vXl8Ite4GuS7ysa5ckOr6GGBVpRsq8kVK/luLLGg+U
-	DcofmJpqwSXmUB9J6KTye6hkxjh0WvlvN4jdCs8Zb/yp3fbBsFxaq5oxP0FbchdsfwvMjwWMp2b
-	4JNbwAJUrG+RnaxYMlRqI8RtdvbSW6sT7aULs6mvLANVO+49waPh5PDri+g26SseKTFmqfJXmJz
-	HVuP6/JJVDJIwCcdnBd755MuQdxaOJuYUwDFJkLA9aUcQOwUjxk4gIBt2rJ8LJPhbUMcuiPYInX
-	R/2vKDK/p1Xu3mDgHsdq4SPG4CuA=
-X-Received: by 2002:a05:7023:e55:20b0:1bb:4ee3:95d2 with SMTP id a92af1059eb24-1bb4ee39974mr105856c88.21.1797445725569;
-        Wed, 16 Dec 2026 10:28:45 -0800 (PST)
-Received: from [10.1.10.3] ([181.103.2.51])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b93sm12286152c88.5.2026.12.16.10.28.41
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 10:28:45 -0800 (PST)
-Message-ID: <c21c9a72-0bbb-4957-89c7-68675cd56153@gmail.com>
-Date: Wed, 16 Dec 2026 15:28:35 -0300
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED85606A324;
+	Wed, 16 Dec 2026 18:28:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ED85606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout2.hostsharing.net (Postfix) with ESMTPS id 35AF310605;
+	Wed, 16 Dec 2026 19:28:45 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id 1E2D0603E03F; Wed, 16 Dec 2026 19:28:45 +0100 (CET)
+Date: Wed, 16 Dec 2026 19:28:45 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Aviv Bakal <avivb@amazon.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+	Bjoern Doebel <doebel@amazon.de>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Zeev Zilberman <zeev@amazon.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] PCI/PM: Let EARLY fixups mark PME from
+ D3hot/D3cold as broken
+Message-ID: <ayLYXZGcceXwQGdg@wunner.de>
+References: <20261216120436.3025160-1-avivb@amazon.com>
+ <20261216120436.3025160-3-avivb@amazon.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,33 +61,29 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261216145342.712504757@linuxfoundation.org>
-Content-Language: en-US
-From: Gabriel Almada <gabriel.lmd@gmail.com>
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216120436.3025160-3-avivb@amazon.com>
 
-Hi Greg,
+On Wed, Dec 16, 2026 at 02:04:35PM +0200, Aviv Bakal wrote:
+> Some devices advertise PME from D3hot or D3cold but do not send it.
+> pci_pm_init() reads PME_Support after the EARLY fixups and computes
+> bridge_d3 from it, so a FINAL fixup that clears pme_support comes too
+> late: bridge_d3 has already been computed from the advertised value.
+> 
+> Add a no_pme_d3 bit that an EARLY fixup can set, and have
+> pci_pm_init() drop the D3hot and D3cold bits when it reads PME_Support
+> for a device that has it set.
 
-I booted 7.3.10-rc1 on a Lenovo IdeaPad Slim 3 15Q8X10 (Snapdragon X
-X1-26-100, arm64). The build carries one out-of-tree patch that only
-adds this laptop to the qcom_scm QSEECOM allowlist. It boots fine and
-the hid-over-i2c interrupt storm I had on 7.3.8 is gone.
+Could you try using a final fixup and recompute bridge_d3 either with
 
-Sorry for answering patch 1119/1124 earlier instead of this thread.
+	pdev->bridge_d3 = pci_bridge_d3_possible(pdev);
 
-Tested-by: Gabriel Almada <gabriel.lmd@gmail.com>
+or maybe pci_bridge_d3_update().  (The latter is actually called for
+Endpoints below the bridge.)
 
-Thanks
+That would avoid the need for the no_pme_d3 flag.
 
+Thanks,
+
+Lukas
