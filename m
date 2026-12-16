@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385802;
-	b=qT0cYUlyd6E/Lqyps+Tq+B7YioHwQ/BBBpoEb6/tiqtRFEbwisInehIgnNV9FjrVUmih
-	 ZHwAD/xfdLDD8iiyMhvQhaOyvmCSmWLYoOMuR6xIXrWwlFGDulY7QnuOcqXEDjpSDt38X
-	 rCQX6DsNRrcy4QVC/n02cMnlOXXxCJ8RRkJq7K6tZ+8H8Ki5ZTxZa0NpDX8d2OrjWwgZU
-	 OdZI/rFl8FF04iCxFIzoBSWLtGoi9Pp1aw0jjFHq/o5ISYJtgqgD3FoY+KLvauO4SDWfg
-	 F/FGWygc6Y3BwVLHf2RxZD6ZxyGSMPrQX5+os7tJ7Tx9eoNRsDrLX+bt+qOLSUL/IAQ==
+	t=1797385957;
+	b=cBhOZLcGj5T2ZpkCorPCUiz29BLYlRfmQZHi+UDS5hsx2poBNALF0oeJjUFBa3FTqqBY
+	 UrG4tChnnfihNkiOcdCOvzkYtOKDlmqbjYmkjNCk1efE9ogtaZD67ns00SKtNA08+C2t+
+	 qk973KSEbSe2Bb+hAIJvSSym279rtgKDbB9++Psy8qEYaZSQ6tszQ1gdDZAOVmWWkHH+V
+	 +nWqjYhG+gIfxLBRoW4N2HNo7/je2J8lfunJdxBGRqA0YUWj//4zVIBVE8rXW4OvbKKJi
+	 xEHL/VIzjMd8mnpGnMGu5Vdca0S/XKXGhGVhWydUKk7yNryr6sFW3zQF8xGTVqoiiMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385802;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385957;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7MBby9g6NbtbA2nbXnUlIJQrC8LoUFJ650yB6QU229s=;
-	b=z1sEVdqxdKQikJWbo0kpDjjSG8uDlylX/twxahgXWfrkOWznOi8Boess2xzTzt5cjd61
-	 sdDryXpgMo/tAPvyp3w3P5wvuly/GvD7Dsi4fG0c/THtvB6M6O9J8Hv5Lfl2erdgIU2bd
-	 i6mR8R9e/ol/n8s2EA11RWDmDufMMAmeV0BAPyCXJS2tPoJtzrTmZ4wyKkGZzLAefTPSw
-	 fr4eXbG0EkM2GE/o1Hlc0w9m+MOruQ+U5jTgxXlK0ebMawP5NWnkZvgWapX2xWnfSDfTB
-	 ctwfCp9S6C/dYWTsDEEf1wdic6h/QKI4ddFv5IJIMHPvtQWalpwPF300QgBNhG6R7tg==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=L5QI6gvtgEUdpxQ5/1qgYh54nMaooceoAsNqhsbtrGU=;
+	b=HgBtys59T2BOqQr2KlNWALbkYeCpyCB+/wlVCFvgM8Im0MFDCuBSlclHZEnlp9MrVhw+
+	 FaGLC+E7VO7hjhZX/bB0QTi9zJpqjN0aOlCxp38hTJT0BZcIxikJLhUQxxV2xj+KWUc7B
+	 OC5fgAUyGbEZH0l4Ki9EPiQlJ2W0bf+VTVPLhFpe+xqUGN/NgvQR/QrPMTjyIVGzweVOQ
+	 LjTU6bHAmRr+Ba68v+BPalao827IDVSSn5OZuzMWmPdmbI2xlFyqqATqIorgcaJhn/TH/
+	 3Myt4SZ5bbodCGUYtjAj7lcaYCOJ5PUJCQ5k54W3Z69JBTsIRrbXGPF6n29t5A9wkDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i+/HvHsV";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkqaAkB6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDDC7606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:50:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31BC3606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 01:52:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i+/HvHsV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49E371F01562;
-	Wed, 16 Dec 2026 01:50:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkqaAkB6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D6C41F00936;
+	Wed, 16 Dec 2026 01:52:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797385801;
-	bh=7MBby9g6NbtbA2nbXnUlIJQrC8LoUFJ650yB6QU229s=;
+	s=k20260515; t=1797385956;
+	bh=L5QI6gvtgEUdpxQ5/1qgYh54nMaooceoAsNqhsbtrGU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i+/HvHsVJ6v1eO1Rep1A5rvJB8IFDY/9045MQXphypT6tuOP9iWY7zIoQcoNzz/o0
-	 FeMWHH96MfT8yR0ePoAZGx909mNhh0CwEMTxAz5QND3YhrMAhaYNv9XaXc0j4qFtFB
-	 i9Kpd6+mQbPKsDW3GfnQfZVdr+CO8zeTkV639nCnG7OqTgzb4CoOQPbhGSXbk6zqma
-	 S8Ii8mR4+lbJijRQyvlWmZEfmhvt1w8Daiq6Z1mchZSwVuLud+cliPIFxKQTWy8cFR
-	 5MxiAsmSd+ObhJcK3Wc1FAbS4aLT1/CYGluTCyIYfNFXG4OoJPugzBc9F49+chQ79k
-	 y67+PWfvuNbmw==
+	b=YkqaAkB6H1a0thpmaBKedf3TNYXVd2waLQcd41NndD4PL4Bk6VaWkyC3kfFFpeq40
+	 oZjaUeLLAlsjyVmt0AKFTG/mW68xMB1KqtVqebzLM5k124HUmfptQl+011zTm+XSl/
+	 4+UD4OA55LUyehhkV8+6ZiRfd8+A6AdQS3CHAgbdANbQWrFVKIsOOd1/tOIiriUqwE
+	 WfFkfO3KY9cMyjGTYplBD7UGu6jAYiMpAsXuiD0p+lACBoFhdhazI7CNon2rVrtf3d
+	 b+LAlJgyaI7rJGVp2hMzL/TUJshkwpXcdLCm/0YO1DozT4q9QsPB3opxl9HkE2aEJs
+	 30+WBXAc5qigA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Zhiqi Zhang <zhiqizhangg@gmail.com>,
+Cc: Chen Ridong <chenridong@huawei.com>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
 	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 2/2] cgroup: Preserve sign for fractional input
-Date: Tue, 15 Dec 2026 20:49:59 -0500
-Message-ID: <20261216014952.1461843-2-sashal@kernel.org>
+Subject: [PATCH 6.1.y 1/2] cgroup/freezer: Add cgroup CGRP_FROZEN flag update helper
+Date: Tue, 15 Dec 2026 20:52:34 -0500
+Message-ID: <20261216015218.1469945-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216014952.1461843-1-sashal@kernel.org>
-References: <2026121519-willing-doormat-981c@gregkh>
- <20261216014952.1461843-1-sashal@kernel.org>
+In-Reply-To: <2026121503-reclusive-squire-8efb@gregkh>
+References: <2026121503-reclusive-squire-8efb@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,116 +61,128 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+From: Chen Ridong <chenridong@huawei.com>
 
-[ Upstream commit f7d2a428108d90a4e3fdd2c4d7e4660e780855ff ]
+[ Upstream commit 16e83007cdc871fc2db80489962f6e4b781f1e3c ]
 
-cgroup_parse_float() parses the whole part with sscanf() and accumulates
-and rounds the fractional digits separately. The sign is only carried by
-the whole part, so "-0.5" is composed as 0.5 and "-1.5" as -0.5. If the
-fraction rounds up to a whole unit, "-1.999" at two decimal places is
-composed as zero.
+Add help to update cgroup CGRP_FROZEN flag. Both cgroup_propagate_frozen
+and cgroup_update_frozen functions update CGRP_FROZEN flag, this makes
+code concise.
 
-Callers such as cpu.uclamp.* and io.cost.qos reject negative parsed
-values. Losing the sign lets negative fractional input bypass those
-checks and be accepted as a nonnegative value.
-
-Read the leading sign once, after skipping whitespace, and parse the
-whole part with unsigned sscanf(). Compose the scaled unsigned magnitude
-with overflow checks, reject results above S64_MAX, and then apply the
-sign once at the end. This also rejects a large whole part that used to
-wrap during composition and be accepted as a small positive value.
-
-Extend the cpu.uclamp.min parsing selftest to cover negative fractions,
-rounding across a whole unit, rounding to zero, long negative fractions,
-whitespace after the sign, and whole-part overflow.
-
-Fixes: a5e112e6424a ("cgroup: add cgroup_parse_float()")
-Cc: stable@vger.kernel.org # v5.3+
-Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Reviewed-by: Michal Koutný <mkoutny@suse.com>
+Signed-off-by: Chen Ridong <chenridong@huawei.com>
 Signed-off-by: Tejun Heo <tj@kernel.org>
+Stable-dep-of: 4e381a1ef59e ("cgroup/freezer: check own tasks and descendants for the frozen state")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/cgroup/cgroup.c                    | 25 ++++++++++++++++++++---
- tools/testing/selftests/cgroup/test_cpu.c |  9 ++++++++
- 2 files changed, 31 insertions(+), 3 deletions(-)
+ kernel/cgroup/freezer.c | 67 ++++++++++++++++++++---------------------
+ 1 file changed, 32 insertions(+), 35 deletions(-)
 
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index bd584852bc9db..ee816f2cf88bf 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -36,6 +36,7 @@
- #include <linux/magic.h>
- #include <linux/mutex.h>
- #include <linux/mount.h>
-+#include <linux/overflow.h>
- #include <linux/pagemap.h>
- #include <linux/proc_fs.h>
- #include <linux/rcupdate.h>
-@@ -7545,12 +7546,19 @@ static u64 power_of_ten(int power)
-  */
- int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
- {
--	s64 whole, frac = 0;
-+	u64 whole, frac = 0, scale, abs_v;
- 	int wlen = 0;
- 	unsigned int i;
- 	const char *p;
-+	bool negative = false;
+diff --git a/kernel/cgroup/freezer.c b/kernel/cgroup/freezer.c
+index 22e193cd1e7c0..c09914eda052f 100644
+--- a/kernel/cgroup/freezer.c
++++ b/kernel/cgroup/freezer.c
+@@ -8,6 +8,28 @@
  
--	if (sscanf(input, "%lld%n", &whole, &wlen) != 1)
-+	input = skip_spaces(input);
-+	if (*input == '-') {
-+		negative = true;
-+		input++;
-+	}
-+
-+	if (sscanf(input, "%llu%n", &whole, &wlen) != 1)
- 		return -EINVAL;
+ #include <trace/events/cgroup.h>
  
- 	p = input + wlen;
-@@ -7569,7 +7577,18 @@ int cgroup_parse_float(const char *input, unsigned dec_shift, s64 *v)
- 			frac++;
- 	}
- 
--	*v = whole * power_of_ten(dec_shift) + frac;
-+	scale = power_of_ten(dec_shift);
-+	if (check_mul_overflow(whole, scale, &abs_v) ||
-+	    check_add_overflow(abs_v, frac, &abs_v))
-+		return -ERANGE;
++/*
++ * Update CGRP_FROZEN of cgroup.flag
++ * Return true if flags is updated; false if flags has no change
++ */
++static bool cgroup_update_frozen_flag(struct cgroup *cgrp, bool frozen)
++{
++	lockdep_assert_held(&css_set_lock);
 +
-+	if (abs_v > S64_MAX)
-+		return -ERANGE;
++	/* Already there? */
++	if (test_bit(CGRP_FROZEN, &cgrp->flags) == frozen)
++		return false;
 +
-+	if (negative)
-+		*v = -(s64)abs_v;
++	if (frozen)
++		set_bit(CGRP_FROZEN, &cgrp->flags);
 +	else
-+		*v = abs_v;
- 	return 0;
++		clear_bit(CGRP_FROZEN, &cgrp->flags);
++
++	cgroup_file_notify(&cgrp->events_file);
++	TRACE_CGROUP_PATH(notify_frozen, cgrp, frozen);
++	return true;
++}
++
+ /*
+  * Propagate the cgroup frozen state upwards by the cgroup tree.
+  */
+@@ -24,24 +46,16 @@ static void cgroup_propagate_frozen(struct cgroup *cgrp, bool frozen)
+ 	while ((cgrp = cgroup_parent(cgrp))) {
+ 		if (frozen) {
+ 			cgrp->freezer.nr_frozen_descendants += desc;
+-			if (!test_bit(CGRP_FROZEN, &cgrp->flags) &&
+-			    test_bit(CGRP_FREEZE, &cgrp->flags) &&
+-			    cgrp->freezer.nr_frozen_descendants ==
+-			    cgrp->nr_descendants) {
+-				set_bit(CGRP_FROZEN, &cgrp->flags);
+-				cgroup_file_notify(&cgrp->events_file);
+-				TRACE_CGROUP_PATH(notify_frozen, cgrp, 1);
+-				desc++;
+-			}
++			if (!test_bit(CGRP_FREEZE, &cgrp->flags) ||
++			    (cgrp->freezer.nr_frozen_descendants !=
++			    cgrp->nr_descendants))
++				continue;
+ 		} else {
+ 			cgrp->freezer.nr_frozen_descendants -= desc;
+-			if (test_bit(CGRP_FROZEN, &cgrp->flags)) {
+-				clear_bit(CGRP_FROZEN, &cgrp->flags);
+-				cgroup_file_notify(&cgrp->events_file);
+-				TRACE_CGROUP_PATH(notify_frozen, cgrp, 0);
+-				desc++;
+-			}
+ 		}
++
++		if (cgroup_update_frozen_flag(cgrp, frozen))
++			desc++;
+ 	}
  }
  
-diff --git a/tools/testing/selftests/cgroup/test_cpu.c b/tools/testing/selftests/cgroup/test_cpu.c
-index 40d4a2bd91732..9680a92ca6901 100644
---- a/tools/testing/selftests/cgroup/test_cpu.c
-+++ b/tools/testing/selftests/cgroup/test_cpu.c
-@@ -819,6 +819,15 @@ static int test_cpucg_uclamp_parse(const char *root)
- 		{ "50", "50.00\n" },
- 		{ "0.125", "0.13\n" },
- 		{ "0.999", "1.00\n" },
-+		{ "-0.5", NULL },
-+		{ "-0.005", NULL },
-+		{ "-0.999", NULL },
-+		{ "-1.999", NULL },
-+		{ "-0.004", "0.00\n" },
-+		{ "- 0.5", NULL },
-+		{ "- 0.004", "0.00\n" },
-+		{ "-0.5000000000000000000000000000000000", NULL },
-+		{ "-18446744073709551615", NULL },
- 		{ "100.01", NULL },
- 		{ "abc", NULL },
- 		{ "0.5000000000000", "0.50\n" },
+@@ -53,8 +67,6 @@ void cgroup_update_frozen(struct cgroup *cgrp)
+ {
+ 	bool frozen;
+ 
+-	lockdep_assert_held(&css_set_lock);
+-
+ 	/*
+ 	 * If the cgroup has to be frozen (CGRP_FREEZE bit set),
+ 	 * and all tasks are frozen and/or stopped, let's consider
+@@ -63,24 +75,9 @@ void cgroup_update_frozen(struct cgroup *cgrp)
+ 	frozen = test_bit(CGRP_FREEZE, &cgrp->flags) &&
+ 		cgrp->freezer.nr_frozen_tasks == __cgroup_task_count(cgrp);
+ 
+-	if (frozen) {
+-		/* Already there? */
+-		if (test_bit(CGRP_FROZEN, &cgrp->flags))
+-			return;
+-
+-		set_bit(CGRP_FROZEN, &cgrp->flags);
+-	} else {
+-		/* Already there? */
+-		if (!test_bit(CGRP_FROZEN, &cgrp->flags))
+-			return;
+-
+-		clear_bit(CGRP_FROZEN, &cgrp->flags);
+-	}
+-	cgroup_file_notify(&cgrp->events_file);
+-	TRACE_CGROUP_PATH(notify_frozen, cgrp, frozen);
+-
+-	/* Update the state of ancestor cgroups. */
+-	cgroup_propagate_frozen(cgrp, frozen);
++	/* If flags is updated, update the state of ancestor cgroups. */
++	if (cgroup_update_frozen_flag(cgrp, frozen))
++		cgroup_propagate_frozen(cgrp, frozen);
+ }
+ 
+ /*
 -- 
 2.53.0
 
