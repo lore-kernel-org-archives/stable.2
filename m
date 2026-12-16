@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415490;
-	b=0rhFfznVYPUvShUxDLtFdz09/4iwpBD52FlddCdVjpvTq7ifjgwFNq0fgZTseLopuPxE
-	 pZnCiPd+nrRwjnA9tIfohv/htxhugli7cg6rQOw9/+/zCadAdf23KmXqpB+ABttvxKBjy
-	 baB8zc6Zj+f/dLJZklZDmzY7mPIVoCd+EpDd9ng0NPcrwpsjL7te2fxY2Jd/XeQWllEoQ
-	 VdmcdT0Wc5Wu86X2rjzg45hGyPmagTqIcXXBzxXGrrS1hiUDChcYytynDF8B6ZWK112Bw
-	 evJ/e3/mob//+1dqOmMcWBoIF83yKlj5KzCwnKbYZJLiVe+TQ9ljEdxGya7l+r3vPgw==
+	t=1797415491;
+	b=vv30l1phHj4HZZ69lOJGtNPoh9VcocuZBE1bZDs9+kUTWkPBjzMCZv/6IUgOqfdW96f8
+	 qSEwvpDmVs43Y/O0C8EhkB2mMj/ju0vT19Em7c3oEhIbY1d1zRXMvK6o1rLxiqJHSDQM+
+	 MTFHCofrDo7gcSEHevxLJ8nPMzsrHMGifuFu7pMYdDXIYDWm3LWcs38w6fX+2K1xqhmcR
+	 Hfq54ImpoaWdP1R842UmHHN3dlIMQs3tK+xsQB0+pBA7cjr90qwpYB0guJYfd/3TQ/4Rz
+	 FHGnr5Mo7qZpmtWxtuy1g/QtjnkILh8ugDUCi8QWtfVbCzDYylJi8fOH7VkuEzggdag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415491;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IPvzbaQ82FZvBnWWz2gAglOm7ybVqOcosEHr4PUQfiQ=;
-	b=JAQCAwPKtbwWBhc6r7RAaLIOj7wxwRPksOXLzG6+TtR+eldfmleG0zZyBdmeMYggrN02
-	 7Ec03fL7HIdC8vIYdi5dbsX3QxnAp1pZhcVRyOJBS7hhWX51wOylgv7itDL6Hn50hVMTc
-	 obVfHvZ2eO4ogueJeXuEgoOZePnjHILVwXYripapzR+PduWaX+knLG5wojLcBINspUWm4
-	 wCHAvLfVjSVEQgD7NrSVtk2pvITfPMG5WYWwNOKyZ75AJ975tULg5+zVLL8Ayr8x2HkHY
-	 l/+UoerN7gQ4i2yIZ1Lmy+zv76Ls5aw0Pd7mSZRjbzwxDdIRGbDJFIxk+awnkr3ms4A==
+	bh=o7Kn2J5Idhz+XndGFiDGz/ZvSQKUdUXLWFMwe048aFA=;
+	b=gpAdBE5PSz1UEJG7kLXJajcQbmIHOmiri1YAFTc+D+NrcHyWmu2+CpdxT3EdwPk2tD/j
+	 6ZH4A6X3i09q0D/xwp7a7y8SG5xZoMIopn2cjyOjwpD3TZt6H+a83696a8c6OSmpwFBf4
+	 QeDXkRXi4Do0RIpjDsP+iLVVZc1LD0zfBfQGu5tqn+PGFyhAjeseVikxXu/XSQVCG9g4X
+	 Qw7rfwc4jfNiVP0ZhO8rB7IyS7eFADT2JVT93TH1X+uO5TdcyEtZqcw1th3+a8bEVFb7x
+	 Gkcuv4qd3mRO/pXf3Ujwt+V/h6FDP1G1TfRL9GizApNYV7CXyZMNwIvnCAH9ns9r6Og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bPsYrAHX;
-	arc=none smtp.remote-ip=115.124.30.100
-Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="sm/iCcII";
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F318760A2624;
-	Wed, 16 Dec 2026 10:04:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F318760A2624
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D34C606A682;
+	Wed, 16 Dec 2026 10:04:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D34C606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bPsYrAHX
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sm/iCcII
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797415486; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=IPvzbaQ82FZvBnWWz2gAglOm7ybVqOcosEHr4PUQfiQ=;
-	b=bPsYrAHXze0XQ97qdSZTzBrMG4+jFlMjm8Noo6tX56vfaKUgyHXULhqV7IyUcJKj8HJxiSem5dBsyx+hENCJjSjqA2kYwJ4zB0zYg9QCVIrMIDMLCqFVdcITbqyFnPrI/QWqLaIJ9aistbbAPKCtfgAkc8SZJHjme+qQs3IVVTk=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R541e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XHXz2LJ_1797415484;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2LJ_1797415484 cluster:ay36)
+	t=1797415484; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=o7Kn2J5Idhz+XndGFiDGz/ZvSQKUdUXLWFMwe048aFA=;
+	b=sm/iCcIIXwpD4tXF7WgZCrO/FJBsfhy5QUpd17rn9WGN2iC+nEKvKplVaj+s/JF6HRWGtyd5GRT0qySJuovNYOS966Y72vNXkuAbp7Za+nCS81z13QBokfRRtWOAKnHZV7UEXIO0rNW4Wb018u2pY3zN5U6dgu6VVhAUiI8NSx4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=18;SR=0;TI=SMTPD_---0XHXz2Kp_1797415483;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2Kp_1797415483 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 18:04:44 +0800
+          Wed, 16 Dec 2026 18:04:43 +0800
 From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 To: stable@vger.kernel.org,
 	linux-raid@vger.kernel.org
@@ -59,10 +59,11 @@ Cc: Song Liu <song@kernel.org>,
 	Greg KH <gregkh@linuxfoundation.org>,
 	yunye.zhao@linux.alibaba.com,
 	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 6.6.y v2 15/19] dm-raid: Fix WARN_ON_ONCE check for sync_thread in raid_resume
-Date: Wed, 16 Dec 2026 18:04:30 +0800
-Message-Id: <f306df9d94d1ca9b75070a5d2b0bf1dbb1a215be.1797408898.git.yunye.zhao@linux.alibaba.com>
+	linux-kernel@vger.kernel.org,
+	Yu Kuai <yukuai3@huawei.com>
+Subject: [PATCH 6.6.y v2 13/19] dm-raid: add a new helper prepare_suspend() in md_personality
+Date: Wed, 16 Dec 2026 18:04:28 +0800
+Message-Id: <1a31a395d1cda6c58f3783645899cd40db2c3b6d.1797408898.git.yunye.zhao@linux.alibaba.com>
 X-Mailer: git-send-email 2.19.1.6.gb485710b
 In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
 References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
@@ -77,52 +78,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Benjamin Marzinski <bmarzins@redhat.com>
+From: Yu Kuai <yukuai3@huawei.com>
 
-[ Upstream commit 3199a34bfaf7561410e0be1e33a61eba870768fc ]
+[ Upstream commit 5625ff8b72b0e5c13b0fc1fc1f198155af45f729 ]
 
-rm-raid devices will occasionally trigger the following warning when
-being resumed after a table load because DM_RECOVERY_RUNNING is set:
+There are no functional changes for now, prepare to fix a deadlock for
+dm-raid456.
 
-WARNING: CPU: 7 PID: 5660 at drivers/md/dm-raid.c:4105 raid_resume+0xee/0x100 [dm_raid]
+Cc: stable@vger.kernel.org # v6.7+
+Signed-off-by: Yu Kuai <yukuai3@huawei.com>
+Signed-off-by: Xiao Ni <xni@redhat.com>
+Acked-by: Mike Snitzer <snitzer@kernel.org>
+Signed-off-by: Song Liu <song@kernel.org>
+Link: https://lore.kernel.org/r/20240305072306.2562024-8-yukuai1@huaweicloud.com
 
-The failing check is:
-WARN_ON_ONCE(test_bit(MD_RECOVERY_RUNNING, &mddev->recovery));
-
-This check is designed to make sure that the sync thread isn't
-registered, but md_check_recovery can set MD_RECOVERY_RUNNING without
-the sync_thread ever getting registered. Instead of checking if
-MD_RECOVERY_RUNNING is set, check if sync_thread is non-NULL.
-
-Fixes: 16c4770c75b1 ("dm-raid: really frozen sync_thread during suspend")
-Suggested-by: Yu Kuai <yukuai3@huawei.com>
-Signed-off-by: Benjamin Marzinski <bmarzins@redhat.com>
-Reviewed-by: Yu Kuai <yukuai3@huawei.com>
-Signed-off-by: Mikulas Patocka <mpatocka@redhat.com>
-
+[yunye: context only (6.6 raid_io_hints() uses limits->io_opt).]
 Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 ---
- drivers/md/dm-raid.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/md/dm-raid.c | 18 ++++++++++++++++++
+ drivers/md/md.h      |  1 +
+ 2 files changed, 19 insertions(+)
 
 diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
-index b569ed48293a..f202d56b37af 100644
+index 6b383308bf4c..9ae33c920338 100644
 --- a/drivers/md/dm-raid.c
 +++ b/drivers/md/dm-raid.c
-@@ -4104,10 +4104,11 @@ static void raid_resume(struct dm_target *ti)
- 		if (mddev->delta_disks < 0)
- 			rs_set_capacity(rs);
+@@ -3804,6 +3804,23 @@ static void raid_io_hints(struct dm_target *ti, struct queue_limits *limits)
+ 	limits->io_opt = chunk_size_bytes * mddev_data_stripes(rs);
+ }
  
-+		mddev_lock_nointr(mddev);
- 		WARN_ON_ONCE(!test_bit(MD_RECOVERY_FROZEN, &mddev->recovery));
--		WARN_ON_ONCE(test_bit(MD_RECOVERY_RUNNING, &mddev->recovery));
-+		WARN_ON_ONCE(rcu_dereference_protected(mddev->sync_thread,
-+						       lockdep_is_held(&mddev->reconfig_mutex)));
- 		clear_bit(RT_FLAG_RS_FROZEN, &rs->runtime_flags);
--		mddev_lock_nointr(mddev);
- 		mddev->ro = 0;
- 		mddev->in_sync = 0;
- 		md_unfrozen_sync_thread(mddev);
++static void raid_presuspend(struct dm_target *ti)
++{
++	struct raid_set *rs = ti->private;
++	struct mddev *mddev = &rs->md;
++
++	if (!reshape_interrupted(mddev))
++		return;
++
++	/*
++	 * For raid456, if reshape is interrupted, IO across reshape position
++	 * will never make progress, while caller will wait for IO to be done.
++	 * Inform raid456 to handle those IO to prevent deadlock.
++	 */
++	if (mddev->pers && mddev->pers->prepare_suspend)
++		mddev->pers->prepare_suspend(mddev);
++}
++
+ static void raid_postsuspend(struct dm_target *ti)
+ {
+ 	struct raid_set *rs = ti->private;
+@@ -4093,6 +4110,7 @@ static struct target_type raid_target = {
+ 	.message = raid_message,
+ 	.iterate_devices = raid_iterate_devices,
+ 	.io_hints = raid_io_hints,
++	.presuspend = raid_presuspend,
+ 	.postsuspend = raid_postsuspend,
+ 	.preresume = raid_preresume,
+ 	.resume = raid_resume,
+diff --git a/drivers/md/md.h b/drivers/md/md.h
+index a5a939505e90..15de8aa07368 100644
+--- a/drivers/md/md.h
++++ b/drivers/md/md.h
+@@ -666,6 +666,7 @@ struct md_personality
+ 	int (*start_reshape) (struct mddev *mddev);
+ 	void (*finish_reshape) (struct mddev *mddev);
+ 	void (*update_reshape_pos) (struct mddev *mddev);
++	void (*prepare_suspend) (struct mddev *mddev);
+ 	/* quiesce suspends or resumes internal processing.
+ 	 * 1 - stop new actions and wait for action io to complete
+ 	 * 0 - return to normal behaviour
 -- 
 2.19.1.6.gb485710b
 
