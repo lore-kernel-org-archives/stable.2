@@ -1,59 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.100
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426301;
-	b=ITAxUPAOg/k6G7VEOkHRqh/Bc4PhNoIhEnib7FbYnY6Ng1bbtIXMH9fmWIdLvW+h1ks+
-	 4l10yrmtMrupOA3WL3XY6hzz0L34x021VppVjO3nTUwWuWi7u/k5mbzJtBfqX2vETxLX4
-	 m1fBdbObaPSIy5+ExsoZphPs4qmUPp1/kt1GmlOZq5Sr+JELdd/W61a+397bzAnRg5Xde
-	 4gK7GNb46O74CwVpBdbgCJoUXIorSBo4Vei1i39OFOA2T33O2bGmEz+tlKsRRPn48ioTH
-	 2MlfgsZJgo4BvV+S1TZbjW2fWWAr1axW/IrvdVfiN3wWNDdQL7mS78z2cuaXdS7XK7w==
+	t=1797426445;
+	b=LC+jwPsNjupQzo43r831141bO7VRopp+qfVZUMwCeB5QG8G/lrOi1ty6cS1jl4C2YcG1
+	 YTZbah1DkmhmSGnqyZq0ogBlP5+EmwZFfEOWs7jPF2KOtsatRDgee1V4BsdEWHXi3vske
+	 EBmSXId/4IspSP0QpxOMsGclr+Hk1pcPYdhIEaqBVrtSIVEaahym0M8Y2RU1uHFqwiAhr
+	 vZ6wvpXkhAXEwXJlLnEn3S1NxW2RVVKc+P0IP0AY2lbh+/9/0//e4jejjbZaETAjDOI45
+	 m/q2FNcupaPXWu2sgzfAF2242kwsqH8J0tki4xcg3xvZBZNqksV/7WzHtcBl66PT7ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426301;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=g/VQCMdaOOqiZjee/bdPjKi9NKyjOr5DK/G3Sg0ZxUA=;
-	b=ISX0NteNbYjjaXiDr/8wq57K0p4Z2fv6zQFt/vIsyvQ2hudIuX1YTPCuTd0YRdnwAv3H
-	 znsI7XbvGKQFMgJOgLcaB9VKgGbHTn5bLJUKx6BD7CNBkusXLSt6aQenTjm2dHvhxgs9u
-	 QgU+j+W7fwR6+6UOAsorf4L600Mofi8lzq5KfGqlQOSgMplmMkbSgSg2G0+7kDY09gvM9
-	 D4pM18z7KxRjGZu/z8oCPEd4RV4sr6LQF5Lz/hZ4+dceoIVJOvH8MavM/Wr03mXP8CjJh
-	 1JN4TdatSXD4xJwmAoaPS2jMjZ8DKZ30poXBLbSRD7yZyd+5ZDBFUREeo0N6JmR0VkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426445;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=PVmS8m5PmsDNw9dhrt/QHSYWj9Qpu90DXBErZOozLsg=;
+	b=onkeE82QkAZ2LNm83wkyX4P2TP0jCHi8UlN+OwoHt9sYhmidvBI9UWfVhJYXRgMpojTD
+	 y8RqvmOGfAS4/+jSeTGUFGWnKkU23f0yT1GEWJrF6UOKL+4STCY61NnK/dVnAY2374RRZ
+	 r2NFK5jt438wAW8ZpnnlILrVmiarzDlyRhd+k8Bpq92G1qtHQ98SXmuqGCY94sURh+rAi
+	 Mq+TOX7rEcbE99wq7TL5mHUQwvoT4Xlzhr2xmQyQjFowFwpq9C0e7GeaYH+KMKUxNFEtR
+	 8IPAB7q1QyH08unJ/D7Rcdxy3Hczkf5fgZCoPOQcxhOkQmsvxRltOzaF5Gyg96gh5YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Z2PnlOfh;
-	arc=none smtp.remote-ip=115.124.30.100
-Received: from out30-100.freemail.mail.aliyun.com (out30-100.freemail.mail.aliyun.com [115.124.30.100])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="qFv/n8ir";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A747F606A320;
-	Wed, 16 Dec 2026 13:04:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A747F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F255606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:07:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F255606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Z2PnlOfh
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797426295; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=g/VQCMdaOOqiZjee/bdPjKi9NKyjOr5DK/G3Sg0ZxUA=;
-	b=Z2PnlOfh+BsslEbfyqzPwHW+/o8iMD8hBBWPUWNVPoTaOQAZzgPnwtVPubhqDsCefeqe/Npw8ss8VtgTco569Fp+Tbmu/oLgJQ9zZEjD9k1AuedoxeePISpi67jOI9lUR63xF9UjUAIwJMdpFb51EhcU8KbhM2u3/b9D+6vMoOY=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R781e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHYRCJf_1797426294;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHYRCJf_1797426294 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 21:04:54 +0800
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-To: stable@vger.kernel.org
-Cc: Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	linux-raid@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>,
-	joseph.qi@linux.alibaba.com,
-	yunye.zhao@linux.alibaba.com
-Subject: [PATCH 6.18.y] md/raid5: clear bio status after waiting for reshape
-Date: Wed, 16 Dec 2026 21:04:53 +0800
-Message-Id: <20261216130454.61083-1-yunye.zhao@linux.alibaba.com>
-X-Mailer: git-send-email 2.19.1.6.gb485710b
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=qFv/n8ir
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 09B771A1ADD;
+	Wed, 16 Dec 2026 13:07:22 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D2A1D60887;
+	Wed, 16 Dec 2026 13:07:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9E288103C1D13;
+	Wed, 16 Dec 2026 14:07:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797426437; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=PVmS8m5PmsDNw9dhrt/QHSYWj9Qpu90DXBErZOozLsg=;
+	b=qFv/n8irzAL7LeUuudfsH9+f6Ewn96wDCLF4vPtDE8Pn9nGqmCNPDpDPbY/JdKrRvJNmaJ
+	lubgmDTxhfw81f+SWDwb8dPFZwnXtrODdv8z66UDKPiccNBWQmLF7yFafJTVh1DPEM9e5p
+	WwziSwzoNblRU3sxr45wuqtRoA3tZ3Ro1I1bkPi3cSua64RfHPrSwB6l0rCPvmyAAbMrHj
+	tHwB6CO2FGYMtGK+eO9YYE6y6yvapPCSuIJ21ngjUhntdUQWnEGiLwwWzIp7EneCjn0TUJ
+	kI80BxT3QrkEtV7rtyldy1FBOgxKP4f06GmJv+Jzd6R4e3kFaqBSbEx5CBeiOw==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Fang Xieyan <fangxy@xiaopeng.com>
+Cc: richard@nod.at,  vigneshr@ti.com,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  stable@vger.kernel.org
+Subject: Re: [PATCH 0/2] mtd: rawnand: diskonchip: fix parts[] under-sizing
+In-Reply-To: <20261214131746.53932-1-fangxy@xiaopeng.com> (Fang Xieyan's
+	message of "Mon, 14 Dec 2026 21:17:44 +0800")
+References: <20261214131746.53932-1-fangxy@xiaopeng.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 14:07:11 +0100
+Message-ID: <87h5gdcr28.fsf@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,54 +71,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-The STRIPE_WAIT_RESHAPE path sets BLK_STS_RESOURCE on the md clone and
-md_end_clone_io() propagates it to the original bio. A successful retry
-never clears it (req_bio_endio() only writes bi_status on error), so the
-IO completes with -ENOMEM. Clear front_bio->bi_status after the reshape
-wait, as the non-split path of upstream commit 661102bb87e4 ("md/raid5:
-split reshape bios before bitmap accounting") does.
+On 14/12/2026 at 21:17:44 +08, Fang Xieyan <fangxy@xiaopeng.com> wrote:
 
-This is a stable-only patch taking just that status clearing. It applies
-on top of commit 418b3e64e445 ("md/raid5: Fix UAF on IO across the
-reshape position") queued for 6.18.y/6.12.y, which replaces
-md_free_cloned_bio() with the completion wait.
+> Both patches grow a struct mtd_partition[] stack array in the
+> DiskOnChip G3 driver to match the number of entries its partscan
+> helper can produce when show_firmware_partition is set.  With the
+> parameter enabled the last entry scribbles past the caller's array;
+> the default path is unaffected.
+>
+> The two fixes are independent one-line size bumps and share the
+> same Fixes: tag (1a78ff6b4114 added show_firmware_partition without
+> widening the caller arrays).
 
-Fixes: 41425f96d7aa ("dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io concurrent with reshape")
-Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
----
- drivers/md/raid5.c | 3 +++
- 1 file changed, 3 insertions(+)
+Please fix the Fixes trailers as reported by Sashiko.
 
-diff --git a/drivers/md/raid5.c b/drivers/md/raid5.c
-index 764cfafe4..17d95e7cd 100644
---- a/drivers/md/raid5.c
-+++ b/drivers/md/raid5.c
-@@ -6154,6 +6154,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
- 	const int rw = bio_data_dir(bi);
- 	enum stripe_result res;
- 	int s, stripe_cnt;
-+	struct bio *front_bio;
- 
- 	if (unlikely(bi->bi_opf & REQ_PREFLUSH)) {
- 		int ret = log_handle_flush_request(conf, bi);
-@@ -6203,6 +6204,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
- 	pr_debug("raid456: %s, logical %llu to %llu\n", __func__,
- 		 bi->bi_iter.bi_sector, ctx.last_sector);
- 
-+	front_bio = bi;
- 	md_account_bio(mddev, &bi);
- 
- 	/*
-@@ -6271,6 +6273,7 @@ static bool raid5_make_request(struct mddev *mddev, struct bio * bi)
- 		bio_endio(bi);
- 
- 		wait_for_completion(&done);
-+		front_bio->bi_status = BLK_STS_OK;
- 		return false;
- 	}
- 
--- 
-2.19.1.6.gb485710b
-
+Thanks,
+Miqu=C3=A8l
