@@ -1,53 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381595;
-	b=bC+QykpKgnUm1R9FRXmy20bhYDSHeJm0SzBpD9S5JcUTWYsyjgda0UnYDTQlWXhWfY5K
-	 14HU4YpV/sp+s6+hu20slpFItl/PvgnPuuQrq7PXoCw+LofqUGV/om1RRzSF5G8U4zkzn
-	 iUZTRG5WOPXbWVdl12Ldvq4XLCzueDe8CHk1urssrydsMm1rYZUVX+fWx/kPM3dRVeFD1
-	 0Q5dzzJhCvCsRKuIQCKLs5Nxc7c/BJTmIbM5eKVkOHXBEaPuQ/y6iMyjahnYT1A97+VCk
-	 O6In7CAg9xJWFrWmDexgTvsx0wSUfhiwLgfRukmi0HVbPw3NF5BkDRB6mWENugDRxXA==
+	t=1797381622;
+	b=pKeF1+9a6QD1ngpxarT+IVYMd5Om6fLt8FL3QtSaWDoNTnmHyPdIwKnCJ4X1t3Hffeir
+	 0I9hZ7gCELrfwnCyUg+RSYkZNhcvfb1qN77xbj4ulDlzV1+niwMFNqgxtgb37eh99vsgH
+	 VgIBlt4QZDud78L9GvS0xqCkSmR5WCuxkuAKiqP5vo2OeOCyr4wrm5aEj3qnnldWdbEk9
+	 pZOJFweoZxAPrY3GvwSW+qJpm7xXj3ViHBoxyihic2QjMOlsPst/e+IJv8UifeVul35JB
+	 z2KmCi/PSvJHv8WknXuiGe5RXMDIuJA79Nu3PbGjtcDP1ac8nwnyL0O/cvjZdRzF4jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381595;
-	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
-	 Message-Id;
-	bh=oauhh7lm9AcnfNjOOdpv0KMWu/QAboXcZRkHFyhaMIQ=;
-	b=ziBGNgfkVk4CfSp8RseHrvp5lUMuH3CeyCwcGzxO4Oyk6hZDbBsJeu9wHUY8+ItUlNKM
-	 7F4XKnl9mJuJ6KD/TyE0/YkIgXUXWai2btGlCGGpexbqyaTbkT/UbgFAFsCkz7vIf8mpJ
-	 C6VR2CDXYNgaA/A9TAMGjfjdCIpnmDa5tCoo+5uiBo0GKrVeIFSl4nUMxfaUgvjTo0OQB
-	 +YQ4Oo9wcKlpj1SvbUjh+i+ScmuQjgc1FLoLiMUQB3vpSzmc/cKVhGXJSD/8tn0DT+5vL
-	 Lh4Z0ALaHur9OLaOkHPTqhAOSst0WTJ0MZ1JGq2C/kafvpzV7xzpKPIMMXR1zeR8BWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381622;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=46Ut36CVAP55EnaOvLfmRb+//Ewwvumf3d8u1EaxEmw=;
+	b=amRo99zy8oyX/NLSGURYEMfATKlFgSWh56OQYlqS93QhRmKZNUOjlwj6mWzT1MtdwsnR
+	 z/lBUK/bWLEdkHfV6oav4fb466K0t6Ixhge8DHEe/4J4xCQxCYVM/0h+23nKeJ0VUuQdq
+	 lKR8FMwUjcbAfHX6yjXITivS72jA4kRdtZQenkjvQhgcNkcfyP3sQXgqiKnCF79jNzx/g
+	 GSsSojxFcWY9VoVAd4NaG1s5hNz4o8XkQ6FHyXOFc4LoF3ImdTKgDN7h6Q97OJ9mMuNh9
+	 r9O8QmRhCnR7/aWwhpVY8iFHUcpTUIH2K6K/PFjLgkg/B7TlQLC2LAieNsJuRA8qn4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bRCXCHbX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlumYjNP;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1084606A31D;
-	Wed, 16 Dec 2026 00:39:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CBBE606A321
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:40:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=bRCXCHbX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A866E1F00936;
-	Wed, 16 Dec 2026 00:39:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381594;
-	bh=oauhh7lm9AcnfNjOOdpv0KMWu/QAboXcZRkHFyhaMIQ=;
-	h=Date:To:From:In-Reply-To:References:Subject;
-	b=bRCXCHbXexEYCeesy39VyrjA3fQH1cuxrftEqiu1SgT9mDxY+RhN3BSyvJI/+q3ql
-	 MTJmvglqcpRLGOj/Enbv7xIGNFwDyONIgWrmM3lOnaraFo+Agod9l+Jx2JFP3RWlgE
-	 QVajL8o4np93HL7ky2eXMcZ+oeDhHfLPQeu5kxZ0=
-Date: Tue, 15 Dec 2026 16:39:54 -0800
-To: mm-commits@vger.kernel.org,ziy@nvidia.com,vbabka@kernel.org,
-	usamaarif642@gmail.com,stable@vger.kernel.org,rostedt@goodmis.org,
-	pyyjason@gmail.com,pasha.tatashin@soleen.com,liam@infradead.org,
-	hao.ge@linux.dev,hannes@cmpxchg.org,david@kernel.org,clrkwllms@kernel.org,
-	brendan.jackman@linux.dev,bigeasy@linutronix.de,surenb@google.com,
-	akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261211030041.2301648-4-surenb@google.com>
-References: <20261211030041.2301648-4-surenb@google.com>
-Subject: [merged mm-stable] mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling.patch removed from -mm tree
-Message-Id: <20261216003954.A866E1F00936@smtp.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BlumYjNP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AE8B1F00936;
+	Wed, 16 Dec 2026 00:40:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797381622;
+	bh=46Ut36CVAP55EnaOvLfmRb+//Ewwvumf3d8u1EaxEmw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=BlumYjNPdNG44/cEdhnl/ttmqJvOBEY8GmDHi72cW+6bvi8T3Xz5yd+Zr0WdWR0Ax
+	 WByrhWJjlNw+F7d0zBRvQYXyMIFRcHhlZuOLoQrr947C5t9ivZ2HKMMxOQf6YW3POy
+	 ijH0LolW+MzDBaFtHIggI3W4oBBi2aZH47S4Y7ategnRCyV11YCh9fE9XbMmfaU1x0
+	 xh0EAta4GzlbkzgjHcKtv7/fTAqyJz9bSMPgjmFUyIh4vN+iGxoEGwDs7mU9OzIMS5
+	 yNNaw7+HBvgdWpU0JmtvJXrM6kkJUNOrhrYFTAJMSCbrYZ8YqYkVfjOiCuc3gEaw1Z
+	 8k6raV0xp+wBQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Pan Chuang <panchuang@vivo.com>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y 1/2] usb: gadget: Remove redundant dev_err()
+Date: Tue, 15 Dec 2026 19:40:19 -0500
+Message-ID: <20261216003940.1169748-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121555-grab-overarch-73e9@gregkh>
+References: <2026121555-grab-overarch-73e9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,308 +59,159 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
+From: Pan Chuang <panchuang@vivo.com>
 
-The quilt patch titled
-     Subject: mm/show_mem: avoid unsafe locking when reporting allocation profiling
-has been removed from the -mm tree.  Its filename was
-     mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling.patch
+[ Upstream commit c936c57e74a1bd6870c4e57d4545ca1a989999d7 ]
 
-This patch was dropped because it was merged into the mm-stable branch
-of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+Since commit 55b48e23f5c4 ("genirq/devres: Add error handling in
+devm_request_*_irq()"),
+devm_request_irq() and devm_request_threaded_irq() automatically log
+detailed error messages on failure. Remove the now-redundant
+driver-specific dev_err() calls.
 
-------------------------------------------------------
-From: Suren Baghdasaryan <surenb@google.com>
-Subject: mm/show_mem: avoid unsafe locking when reporting allocation profiling
-Date: Thu, 10 Dec 2026 19:00:41 -0800
+Signed-off-by: Pan Chuang <panchuang@vivo.com>
+Reviewed-by: Herve Codina <herve.codina@bootlin.com> # renesas_usbf.c
+Link: https://patch.msgid.link/20260731035448.252289-6-panchuang@vivo.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Stable-dep-of: e1af5eba00a4 ("usb: gadget: r8a66597: free the IRQ before deleting the timer")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/usb/gadget/udc/aspeed-vhub/core.c | 4 +---
+ drivers/usb/gadget/udc/aspeed_udc.c       | 4 +---
+ drivers/usb/gadget/udc/atmel_usba_udc.c   | 5 +----
+ drivers/usb/gadget/udc/r8a66597-udc.c     | 4 +---
+ drivers/usb/gadget/udc/renesas_usbf.c     | 8 ++------
+ drivers/usb/gadget/udc/snps_udc_plat.c    | 4 +---
+ drivers/usb/gadget/udc/tegra-xudc.c       | 5 +----
+ 7 files changed, 8 insertions(+), 26 deletions(-)
 
-With CONFIG_MEM_ALLOC_PROFILING=y, __show_mem() reports the top memory
-allocation tags.  __show_mem() can be reached from any context, including
-hardirq, NMI and panic, and the locking used for the report is not safe in
-all of them:
-
-1. __show_mem() takes mem_alloc_profiling_spinlock with spin_trylock().
-   On PREEMPT_RT spinlock_t is based on rtmutex and must not be acquired,
-   even with a trylock, from hardirq or NMI context.
-
-2. alloc_tag_top_users() takes alloc_tag_cttype->mod_lock with
-   down_read_trylock() and drops it with up_read(). The trylock never
-   blocks, but if a writer (module load/unload) queues up in the
-   meantime, up_read() has to take the rwsem's wait_lock and wake the
-   writer, which takes scheduler locks. From NMI this can deadlock if
-   the NMI interrupted a holder of one of those locks, and during panic
-   such a holder might have been stopped on another CPU. On PREEMPT_RT,
-   __rwbase_read_unlock() additionally uses raw_spin_lock_irq() and
-   raw_spin_unlock_irq(), enabling interrupts for a caller which had
-   them disabled.
-
-3. alloc_tag_top_users() drops alloc_tag_cttype->mod_lock before
-   returning raw struct codetag pointers to __show_mem(). Once the lock
-   is dropped, a concurrent module unload can free and NULL tag->counters
-   (and reuse the vm_module_tags slot) before __show_mem() calls
-   alloc_tag_read().
-
-Replace alloc_tag_top_users() and the printing loop in __show_mem() with
-alloc_tag_show_top_users(), keeping alloc_tag_cttype->mod_lock held across
-both tag collection and printing.  This prevents concurrent module unloads
-until reporting completes.
-
-Replace mem_alloc_profiling_spinlock with an atomic flag, which is safe in
-every context.
-
-Skip the report instead of trylocking the alloc_tag_cttype->mod_lock when
-dropping the lock would not be safe: in NMI, during panic, and on
-PREEMPT_RT in hardirq context or with interrupts disabled.
-
-As a result the "Memory allocations" section is no longer printed by
-__show_mem() calls made from those contexts.  Reports printed on OOM are
-not affected, including with panic_on_oom, since dump_header() runs before
-panic().
-
-Link: https://patch.msgid.link/20261211030041.2301648-4-surenb@google.com
-Fixes: 8147bc15b409 ("mm/show_mem: add trylock while printing alloc info")
-Fixes: 1438d349d16b ("lib: add memory allocations report in show_mem()")
-Signed-off-by: Suren Baghdasaryan <surenb@google.com>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Closes: https://sashiko.dev/#/bug/linux-852c758c-0935-4ef7-b76a-6a9c8cd55b2a
-Reviewed-by: Hao Ge <hao.ge@linux.dev>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Liam R. Howlett <liam@infradead.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Brendan Jackman <brendan.jackman@linux.dev>
-Cc: Zi Yan <ziy@nvidia.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: <clrkwllms@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>
-Cc: Yueyang Pan <pyyjason@gmail.com>
-Cc: Usama Arif <usamaarif642@gmail.com>
-Cc: <stable@vger.kernel.org>
-
- include/linux/alloc_tag.h |    8 --
- mm/alloc_tag.c            |   98 +++++++++++++++++++++++++++++++-----
- mm/show_mem.c             |   35 ------------
- 3 files changed, 91 insertions(+), 50 deletions(-)
-
---- a/include/linux/alloc_tag.h~mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling
-+++ a/include/linux/alloc_tag.h
-@@ -77,12 +77,7 @@ static inline void set_codetag_empty(uni
- 
- #ifdef CONFIG_MEM_ALLOC_PROFILING
- 
--struct codetag_bytes {
--	struct codetag *ct;
--	s64 bytes;
--};
--
--size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep);
-+void alloc_tag_show_top_users(void);
- 
- static inline struct alloc_tag *ct_to_alloc_tag(struct codetag *ct)
- {
-@@ -289,6 +284,7 @@ static inline void alloc_tag_sub(union c
- #else /* CONFIG_MEM_ALLOC_PROFILING */
- 
- #define DEFINE_ALLOC_TAG(_alloc_tag)
-+static inline void alloc_tag_show_top_users(void) {}
- static inline bool mem_alloc_profiling_enabled(void) { return false; }
- static inline bool mem_alloc_profiling_permanently_disabled(void) { return true; }
- static inline void alloc_tag_add(union codetag_ref *ref, struct alloc_tag *tag,
---- a/mm/alloc_tag.c~mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling
-+++ a/mm/alloc_tag.c
-@@ -6,6 +6,8 @@
- #include <linux/kallsyms.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/panic.h>
-+#include <linux/preempt.h>
- #include <linux/compat.h>
- #include <linux/page_ext.h>
- #include <linux/pgalloc_tag.h>
-@@ -14,6 +16,7 @@
- #include <linux/seq_buf.h>
- #include <linux/seq_file.h>
- #include <linux/string_choices.h>
-+#include <linux/string_helpers.h>
- #include <linux/vmalloc.h>
- #include <linux/kmemleak.h>
- #include <uapi/linux/alloc_tag.h>
-@@ -610,27 +613,51 @@ void alloc_tag_trace_mem_free(const void
- }
- EXPORT_SYMBOL(alloc_tag_trace_mem_free);
- 
--size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count, bool can_sleep)
-+/*
-+ * Trylocking the module list never blocks, but unlocking it can: if a writer
-+ * queued up after a successful trylock, up_read() has to take the rwsem's
-+ * wait_lock to wake the writer.
-+ */
-+static bool alloc_tag_can_trylock_module_list(void)
-+{
-+	/*
-+	 * Not safe from NMI (might have interrupted the lock holder).
-+	 * Not safe during panic (the lock holder might have been stopped
-+	 * on another CPU).
-+	 */
-+	if (in_nmi() || panic_in_progress())
-+		return false;
-+
-+	/*
-+	 * On PREEMPT_RT the unlock slow path uses raw_spin_lock_irq() and
-+	 * raw_spin_unlock_irq() which would enable interrupts unconditionally.
-+	 */
-+	if (IS_ENABLED(CONFIG_PREEMPT_RT) && (in_hardirq() || irqs_disabled()))
-+		return false;
-+
-+	return true;
-+}
-+
-+struct codetag_bytes {
-+	struct codetag *ct;
-+	s64 bytes;
-+	u64 calls;
-+};
-+
-+static size_t alloc_tag_top_users(struct codetag_bytes *tags, size_t count)
- {
- 	struct codetag_iterator iter;
- 	struct codetag *ct;
- 	struct codetag_bytes n;
- 	unsigned int i, nr = 0;
- 
--	if (IS_ERR_OR_NULL(alloc_tag_cttype))
--		return 0;
--
--	if (can_sleep)
--		codetag_lock_module_list(alloc_tag_cttype);
--	else if (!codetag_trylock_module_list(alloc_tag_cttype))
--		return 0;
--
- 	iter = codetag_get_ct_iter(alloc_tag_cttype);
- 	while ((ct = codetag_next_ct(&iter))) {
- 		struct alloc_tag_counters counter = alloc_tag_read(ct_to_alloc_tag(ct));
- 
- 		n.ct	= ct;
- 		n.bytes = counter.bytes;
-+		n.calls = counter.calls;
- 
- 		for (i = 0; i < nr; i++)
- 			if (n.bytes > tags[i].bytes)
-@@ -646,11 +673,60 @@ size_t alloc_tag_top_users(struct codeta
- 		}
+diff --git a/drivers/usb/gadget/udc/aspeed-vhub/core.c b/drivers/usb/gadget/udc/aspeed-vhub/core.c
+index 069673f0d3596..cabe8703fa6c9 100644
+--- a/drivers/usb/gadget/udc/aspeed-vhub/core.c
++++ b/drivers/usb/gadget/udc/aspeed-vhub/core.c
+@@ -383,10 +383,8 @@ static int ast_vhub_probe(struct platform_device *pdev)
  	}
- 
--	codetag_unlock_module_list(alloc_tag_cttype);
--
- 	return nr;
- }
- 
-+void alloc_tag_show_top_users(void)
-+{
-+	/*
-+	 * Prevents concurrent reports from interleaving. Use an atomic instead
-+	 * of a lock to keep it valid in any context, including hardirq, NMI,
-+	 * and on PREEMPT_RT.
-+	 */
-+	static atomic_t mem_alloc_profiling_busy;
-+	struct codetag_bytes tags[10];
-+	size_t i, nr;
-+
-+	if (IS_ERR_OR_NULL(alloc_tag_cttype))
-+		return;
-+
-+	if (!alloc_tag_can_trylock_module_list())
-+		return;
-+
-+	if (atomic_cmpxchg(&mem_alloc_profiling_busy, 0, 1))
-+		return;
-+
-+	if (!codetag_trylock_module_list(alloc_tag_cttype))
-+		goto out;
-+
-+	nr = alloc_tag_top_users(tags, ARRAY_SIZE(tags));
-+	if (nr) {
-+		pr_notice("Memory allocations (profiling is currently turned %s):\n",
-+			  mem_alloc_profiling_enabled() ? "on" : "off");
-+		for (i = 0; i < nr; i++) {
-+			struct codetag *ct = tags[i].ct;
-+			char bytes[10];
-+
-+			string_get_size(tags[i].bytes, 1, STRING_UNITS_2,
-+					bytes, sizeof(bytes));
-+
-+			/* Same as alloc_tag_to_text() but w/o intermediate buffer */
-+			if (ct->modname)
-+				pr_notice("%12s %8llu %s:%u [%s] func:%s\n",
-+					  bytes, tags[i].calls, ct->filename,
-+					  ct->lineno, ct->modname, ct->function);
-+			else
-+				pr_notice("%12s %8llu %s:%u func:%s\n",
-+					  bytes, tags[i].calls, ct->filename,
-+					  ct->lineno, ct->function);
-+		}
-+	}
-+
-+	codetag_unlock_module_list(alloc_tag_cttype);
-+out:
-+	atomic_set_release(&mem_alloc_profiling_busy, 0);
-+}
-+
- void pgalloc_tag_split(struct folio *folio, int old_order, int new_order)
- {
- 	int i;
---- a/mm/show_mem.c~mm-show_mem-avoid-unsafe-locking-when-reporting-allocation-profiling
-+++ a/mm/show_mem.c
-@@ -5,6 +5,7 @@
-  * Copyright (C) 2008 Johannes Weiner <hannes@saeurebad.de>
-  */
- 
-+#include <linux/alloc_tag.h>
- #include <linux/blkdev.h>
- #include <linux/cma.h>
- #include <linux/cpuset.h>
-@@ -432,37 +433,5 @@ void __show_mem(unsigned int filter, con
- #ifdef CONFIG_MEMORY_FAILURE
- 	printk("%ld pages hwpoisoned\n", atomic_long_read(&num_poisoned_pages));
- #endif
--#ifdef CONFIG_MEM_ALLOC_PROFILING
--	static DEFINE_SPINLOCK(mem_alloc_profiling_spinlock);
--
--	if (spin_trylock(&mem_alloc_profiling_spinlock)) {
--		struct codetag_bytes tags[10];
--		size_t i, nr;
--
--		nr = alloc_tag_top_users(tags, ARRAY_SIZE(tags), false);
--		if (nr) {
--			pr_notice("Memory allocations (profiling is currently turned %s):\n",
--				mem_alloc_profiling_enabled() ? "on" : "off");
--			for (i = 0; i < nr; i++) {
--				struct codetag *ct = tags[i].ct;
--				struct alloc_tag *tag = ct_to_alloc_tag(ct);
--				struct alloc_tag_counters counter = alloc_tag_read(tag);
--				char bytes[10];
--
--				string_get_size(counter.bytes, 1, STRING_UNITS_2, bytes, sizeof(bytes));
--
--				/* Same as alloc_tag_to_text() but w/o intermediate buffer */
--				if (ct->modname)
--					pr_notice("%12s %8llu %s:%u [%s] func:%s\n",
--						  bytes, counter.calls, ct->filename,
--						  ct->lineno, ct->modname, ct->function);
--				else
--					pr_notice("%12s %8llu %s:%u func:%s\n",
--						  bytes, counter.calls, ct->filename,
--						  ct->lineno, ct->function);
--			}
--		}
--		spin_unlock(&mem_alloc_profiling_spinlock);
+ 	rc = devm_request_irq(&pdev->dev, vhub->irq, ast_vhub_irq, 0,
+ 			      KBUILD_MODNAME, vhub);
+-	if (rc) {
+-		dev_err(&pdev->dev, "Failed to request interrupt\n");
++	if (rc)
+ 		goto err;
 -	}
--#endif
-+	alloc_tag_show_top_users();
- }
-_
-
-Patches currently in -mm which might be from surenb@google.com are
-
+ 
+ 	dma_mask_ptr = (u64 *)of_device_get_match_data(&pdev->dev);
+ 	if (dma_mask_ptr) {
+diff --git a/drivers/usb/gadget/udc/aspeed_udc.c b/drivers/usb/gadget/udc/aspeed_udc.c
+index 54f81e6680094..08b24902c7b95 100644
+--- a/drivers/usb/gadget/udc/aspeed_udc.c
++++ b/drivers/usb/gadget/udc/aspeed_udc.c
+@@ -1568,10 +1568,8 @@ static int ast_udc_probe(struct platform_device *pdev)
+ 
+ 	rc = devm_request_irq(&pdev->dev, udc->irq, ast_udc_isr, 0,
+ 			      KBUILD_MODNAME, udc);
+-	if (rc) {
+-		dev_err(&pdev->dev, "Failed to request interrupt\n");
++	if (rc)
+ 		goto err_cleanup;
+-	}
+ 
+ 	rc = usb_add_gadget_udc(&pdev->dev, &udc->gadget);
+ 	if (rc) {
+diff --git a/drivers/usb/gadget/udc/atmel_usba_udc.c b/drivers/usb/gadget/udc/atmel_usba_udc.c
+index 72a2f95ff0188..18b4b2358d1ea 100644
+--- a/drivers/usb/gadget/udc/atmel_usba_udc.c
++++ b/drivers/usb/gadget/udc/atmel_usba_udc.c
+@@ -2332,11 +2332,8 @@ static int usba_udc_probe(struct platform_device *pdev)
+ 
+ 	ret = devm_request_irq(&pdev->dev, irq, usba_udc_irq, 0,
+ 				"atmel_usba_udc", udc);
+-	if (ret) {
+-		dev_err(&pdev->dev, "Cannot request irq %d (error %d)\n",
+-			irq, ret);
++	if (ret)
+ 		return ret;
+-	}
+ 	udc->irq = irq;
+ 
+ 	if (udc->vbus_pin) {
+diff --git a/drivers/usb/gadget/udc/r8a66597-udc.c b/drivers/usb/gadget/udc/r8a66597-udc.c
+index d769ea530409e..44c7e6fd84faa 100644
+--- a/drivers/usb/gadget/udc/r8a66597-udc.c
++++ b/drivers/usb/gadget/udc/r8a66597-udc.c
+@@ -1906,10 +1906,8 @@ static int r8a66597_probe(struct platform_device *pdev)
+ 
+ 	ret = devm_request_irq(dev, irq, r8a66597_irq, IRQF_SHARED,
+ 			       udc_name, r8a66597);
+-	if (ret < 0) {
+-		dev_err(dev, "request_irq error (%d)\n", ret);
++	if (ret < 0)
+ 		goto clean_up2;
+-	}
+ 
+ 	INIT_LIST_HEAD(&r8a66597->gadget.ep_list);
+ 	r8a66597->gadget.ep0 = &r8a66597->ep[0].ep;
+diff --git a/drivers/usb/gadget/udc/renesas_usbf.c b/drivers/usb/gadget/udc/renesas_usbf.c
+index d67002ea049a0..367c9e73f366a 100644
+--- a/drivers/usb/gadget/udc/renesas_usbf.c
++++ b/drivers/usb/gadget/udc/renesas_usbf.c
+@@ -3335,19 +3335,15 @@ static int usbf_probe(struct platform_device *pdev)
+ 	if (irq < 0)
+ 		return irq;
+ 	ret = devm_request_irq(dev, irq, usbf_epc_irq, 0, "usbf-epc", udc);
+-	if (ret) {
+-		dev_err(dev, "cannot request irq %d err %d\n", irq, ret);
++	if (ret)
+ 		return ret;
+-	}
+ 
+ 	irq = platform_get_irq(pdev, 1);
+ 	if (irq < 0)
+ 		return irq;
+ 	ret = devm_request_irq(dev, irq, usbf_ahb_epc_irq, 0, "usbf-ahb-epc", udc);
+-	if (ret) {
+-		dev_err(dev, "cannot request irq %d err %d\n", irq, ret);
++	if (ret)
+ 		return ret;
+-	}
+ 
+ 	usbf_reg_bitset(udc, USBF_REG_AHBMCTR, USBF_SYS_WBURST_TYPE);
+ 
+diff --git a/drivers/usb/gadget/udc/snps_udc_plat.c b/drivers/usb/gadget/udc/snps_udc_plat.c
+index 80f48436fbdc6..e2e71cc947dc0 100644
+--- a/drivers/usb/gadget/udc/snps_udc_plat.c
++++ b/drivers/usb/gadget/udc/snps_udc_plat.c
+@@ -192,10 +192,8 @@ static int udc_plat_probe(struct platform_device *pdev)
+ 
+ 	ret = devm_request_irq(dev, udc->irq, udc_irq, IRQF_SHARED,
+ 			       "snps-udc", udc);
+-	if (ret < 0) {
+-		dev_err(dev, "Request irq %d failed for UDC\n", udc->irq);
++	if (ret < 0)
+ 		goto exit_dma;
+-	}
+ 
+ 	platform_set_drvdata(pdev, udc);
+ 	udc->chiprev = UDC_BCM_REV;
+diff --git a/drivers/usb/gadget/udc/tegra-xudc.c b/drivers/usb/gadget/udc/tegra-xudc.c
+index dd0a033b4a7f6..74302a64ac503 100644
+--- a/drivers/usb/gadget/udc/tegra-xudc.c
++++ b/drivers/usb/gadget/udc/tegra-xudc.c
+@@ -3803,11 +3803,8 @@ static int tegra_xudc_probe(struct platform_device *pdev)
+ 
+ 	err = devm_request_irq(&pdev->dev, xudc->irq, tegra_xudc_irq, 0,
+ 			       dev_name(&pdev->dev), xudc);
+-	if (err < 0) {
+-		dev_err(xudc->dev, "failed to claim IRQ#%u: %d\n", xudc->irq,
+-			err);
++	if (err < 0)
+ 		return err;
+-	}
+ 
+ 	xudc->clks = devm_kcalloc(&pdev->dev, xudc->soc->num_clks, sizeof(*xudc->clks),
+ 				  GFP_KERNEL);
+-- 
+2.53.0
 
