@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797419905;
-	b=uquhLD6En0fBKNLxWKg2o3VI+phJ83NGJvJSDkQeWZKrjFj9QaTfeRI3rQlVcyS1DVwv
-	 /jz2YUWyqZekF7lP1IVu7rsSkIAWI46PUtegwnhm6qLI3TMkfwsUPZilcVg36Mdbv7Lmy
-	 G04+OZCU38FdFAKGrjegwMb40ONG6WIw08U21Z/8SfHELwuv7YJuXWRfdIMHqyDVEb2UR
-	 5PWMUVJWFBA+rraQY+4QJXwKgVMqs9C26ZQXauj+s4kJTSr97barwUIzd58h717lr+wL9
-	 8VHym+elMu4iYX9UpoEMwLmtCeqs+WtLuW/mej4r8kfV6N88sxrJrz0csxux5zdLkzQ==
+	t=1797419908;
+	b=Tlwj6ozyKxHrX2RLKT/grI3icAsIGHOiJEPKbbm0GPExTfwE7laIHPWyxgWFevKFlvOB
+	 I3FjFb85weOxaF7Qa4w/hZ7Fas0T1Por6JcV8WOwRoQ2PSyl08z4Bb4d+JDvVKl2twfFo
+	 9uk4oa/EuOqIPxYML9Lr1odTvhDAuAq8PgxWC9T9YJbSkwRUGpXG9+1CsRmdz/gtdvgBj
+	 8p+u6fzzIxaerYxSVckwiHQDqRvYgZuHtPsx+UgYd4lHaoeYGZVi5GGNx/4KxfljFaJ5h
+	 C8vDnrZKiKxz7PJzOZ9C1F93YqW/pMWmRm5G15dE7ZfgCzgefAmnf7xsbt1qc3yyQ8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797419905;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797419908;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=9g3M+S5PghQ/xDbFvkEGvI+v8QtQYNCJL/FuCjcqE3I=;
-	b=ZTXEujUDUuEJfV4tLoP4EI0o/zKrSfv9lT+QPirDWeiQA4Vn37Tt0hNFJVpO7hwchc2H
-	 yAd45UJS8thpxZo0eCX68aXG2Fv2HrITdeULnJT/p3C6WMmIJbtw14KIoAEzfXlmlt59t
-	 Qo+typ9wUtylVMisxc0QUUe5hzKjzFsNs99aLy3Glhzh3/8QKb3rKrgzfStZlh2xAwP3d
-	 JemjAux39EiIdWPWers5j0pF+kNzWllU/J44yqGcc3OT00IaCFaeBNZn+e7ulCcwp96ZD
-	 PUMt3g3oiL0JIByIE/jobxCZhpM0o5Wb058PXgMEkDwYbV65LAlMyrn/jB4wJAHv35w==
+	bh=jW4CO8qMvh6AsMg23Bx8DG9RVylvyHhauQ7VORZt9mE=;
+	b=Mbv8+zUOqd6cVaUuLslesHvCo68vTlYZa199jmvKgyPNzxHAytXdabwj+HpiBpBzp1cP
+	 UfBPArg+Q9d7YV8lHi7RmnctIdCvWAnw9iEtQAnh54sNXl0UX1tt6HkQ6OOuYG4RZ3ubT
+	 5zj/RH+MPu4Z7aypp6i+5u8RHj2viVMJtwf4e3QZwRIh0hytjIAapKOlcwD4UmYuP9QUU
+	 MDIOJRQB24vpeTpePcgcyRJ7VKfb8ZBVJGPs8PE0Ef9TIDS4FOOCEd6w0azBLYs2U+qil
+	 /TQibeaIOOUfXU3lj/fv3PUzQYglE0/8m8iG4SthUi2CMc+5av8rhoPPMwb1habjecg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vYBu6UNm;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vxv8E2OZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 572B3606A32C
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:18:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A93B4606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:18:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vYBu6UNm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 62EF91F00936;
-	Wed, 16 Dec 2026 11:18:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vxv8E2OZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB27A1F00936;
+	Wed, 16 Dec 2026 11:18:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797419905;
-	bh=9g3M+S5PghQ/xDbFvkEGvI+v8QtQYNCJL/FuCjcqE3I=;
+	s=korg; t=1797419908;
+	bh=jW4CO8qMvh6AsMg23Bx8DG9RVylvyHhauQ7VORZt9mE=;
 	h=Subject:To:Cc:From:Date;
-	b=vYBu6UNmzF8P5KvWB7+4gSmgNrss+I53uIvR9+nwT4Ar8ngFeeHC2GLCLdz0DvZK7
-	 BaSLMekmz8D9BcbJ6mjNTZlOf9/nvXvx7aArcCi1yGMmVppeNoc0VsGGbS7M747kGl
-	 x4zUsYfJAA/KaZR9jLrabdePLXWvlcOJlrOQE2Zg=
-Subject: FAILED: patch "[PATCH] mm/damon/core: do not update stat for core filter rejecting" failed to apply to 6.12-stable tree
+	b=vxv8E2OZwz6f4sU+zZvOLOSuqg2Zc1/YKqy5CARtmhU8+ZMcWZXpEqR1jIlm8RCHi
+	 1F84mtwQkw01WkGfqX59Ab6P/+8dCcpYHSFIDpDOix7nrA//GnNhlv/bNFxoFi9XEw
+	 IoOgUSlmDos1GC5RYffWkpwElWYXG0/zxeSgh4m4=
+Subject: FAILED: patch "[PATCH] mm/damon/core: do not update stat for core filter rejecting" failed to apply to 6.18-stable tree
 To: sj@kernel.org,akpm@linux-foundation.org,stable@vger.kernel.org
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
 Date: Wed, 16 Dec 2026 10:40:10 +0100
-Message-ID: <2026121610-chance-fifth-37e6@gregkh>
+Message-ID: <2026121610-untoasted-duh-f658@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
 git cherry-pick -x 3bf51e1c8407258d5560bd0be4d480f26697a6d9
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121610-chance-fifth-37e6@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121610-untoasted-duh-f658@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
