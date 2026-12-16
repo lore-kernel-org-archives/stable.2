@@ -1,65 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410113;
-	b=ZxM/UW6YZ7uKEyEToEuJF7unXXYAgbuX79jrlCQDeMLUYF7oLplFWgTQCPUXEOZdxV9W
-	 xOMq+7d7zoUsvgFcQHukcnVwCFNLeUvmsK4ZiJLJBCZu7A4wD5I6ORgQetUresVOgAjwX
-	 xap9ruLZcHqVR+23dd/3P829L+iiGF0ARxFka9o85unazmvZF6HH6slzBgZIyjXqOJ+Rv
-	 pGxA7MqE6J3/EM54whEEFVItnTLR9btfGrKtha/xX+DVKe/wCnyFZ3dUcY8z7ieEAa6UB
-	 MPlBUAnSVbUHqSIWvUEXyStM2GI6+NJGPvt2CU8hgMSCf+LdJWwfdA/WKSs8xfB4dog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410113;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=0VTHkl7FNE7cnGPfjqed5251JP+4nadPNNUrvYKemJc=;
-	b=PtvOeR5FuhXf8D+fR5wb6bpfsVTfFNVFyiq/5o/GZyNYz7jAVRyO2sWJJ3qmbGJ4bTwV
-	 oe+me/rpE+w8SUth4hvOOtIRhRAx4CAeNiFqVGvjAk90c5+3gTkqeZEfi/Cv8rJQ97caI
-	 cFECUWsuk0I5iRh6SKQyyA1GafQKV/7VK0a9b9EK8VkkkNoRIaJ/7QBJQakuS8H7SOb6i
-	 dkh0XUQtAZpg0zwUgFyKr2VXBnVAMwgJAo/2XTMRTy5LCCiuzVf6FT5ebFBHvM8TSAgKt
-	 T1NwQP5lBKvAj0EZejqSY/rLiSCv4twLH7wfLeoK0aL60m/Zgs0VDfPkyuvZiyrdAeA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="jedH/8RG";
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797410238;
+	b=U/t1EWOHxvFFwujd4ts/74tha+z3TVi80MSO8csmdd+LHsWwcIAHprNtu6vTI5lbZ+Bz
+	 SVIOWfjifyPAFE+/FpRChvEUmny35FnmLZ0B5+P/SzQY1mUyV9/7lN0vn0F/iEI+bty3B
+	 JsNkl5TonOxWPX3/3bpmZoFdVSs5XG5m8Nq/T6lzsER860B1wjS+kCocYtH8HGWyGOeDu
+	 nhQZ6lPeCysg8O7k/mDHqe3QMT/OE0Z/OXjvYgZeBfES5+kOC8okkBpu55CITzHF0O3Hn
+	 6a3IZIVz0y4YMMbHEZLoJ85QRPokUScnmTkiVSXAsqmlwtITqU6shCVdEHqZrxDQxyQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410238;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=gZaQrQxDOK/OXQKFor/qgi5akfe8Nnfcl+R89uWpeZk=;
+	b=5s9lRnj2c7JBjj5WV8PWlBMMdjIPozATqaNfvZkDdfn81EDnOK8NyZyU8WFZfQEaI3iz
+	 5HMt5z3xIlAgV5GVV/IfUOrpwrR2/4J00yu03NfWy8J07hMu9qkxTicQ0NnPIi4IWIPoz
+	 rQKZBEh4P5iBcZTuVMH+yGiYyvmuFXN1i9Isnk99XeGP1YXjRALvPDGn3UA0qzBM83da7
+	 +/w+0lrcLSsorgL82jqnEDA+P7E04fiyx2eMRAh6P5U0tW1/JUoGfkRO2tsrHEjzQblln
+	 AfQtcUdbBLD7JvFxXAAXOJeUXXXp+h4dYUxX6fAPnf5czZcxVAQLQGcHkddopAZteYg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjvR2lXf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5789E606A31F;
+	Wed, 16 Dec 2026 08:37:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjvR2lXf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797410238;
+	b=zx7Qde6RTC2y8bHTRO6eNEEhHUHyDsdoILgbmmmwD/xEq9UJs30xwyP8FDRyP2tN8wQs
+	 aiEwTExcCXWx0gx0vDfvHR/Llqup5LupyEZO32DTVDA/NLQN3BiLSO78GXeTeLh7MBRWE
+	 EkkYQgoG/uy9IcYqLRxbIeMsyzDkszdsArZBNMbPExFK5FzJUoPtqX0ugtey5A+eNe5cl
+	 FF8+gzTddYKtg4q6roK1FF4dBgOGrVKBrt+s73TZ32hyoZAvjToEaaf4+DX95ZyTNdW9t
+	 oJYrcn73D/aBqmOrIArxw7hKUUR4OWJtv891mfASVuSecZLuNkI+Bjk4Br4+cPoaNdA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797410238;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=gZaQrQxDOK/OXQKFor/qgi5akfe8Nnfcl+R89uWpeZk=;
+	b=m5jc7btsBrX338EIwUKCr5CuzqVeoChPzoLt3gr4WxhIz6StytPk3d2Vh0czrghGThN2
+	 EKniTC0PDu6RR5nWiUcqtVNuYQXM7k48C7OBnpvKpDz51IjH/xl8ulF7/N5sNGSuCNshd
+	 teoV2TKdixqU3CetHCEuuZSXilW7P2NcgQKOK+UCEpjKoQOFxWye0rNczGEFDG+rhaV1A
+	 Mmien1m3CeOCS4a9O4Q+CPDwsehiR0pNwicofbtDXWasXt/TxGmX2ltVj5fmczLfu55dX
+	 Nonvd10gZl461VCcuPx7MNAaXCIkggJffVSiOcAFR6jfZtN+Ix6tUEsSaoxtabUmTCg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D9F606A327
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:35:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89D9F606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=jedH/8RG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=0V
-	THkl7FNE7cnGPfjqed5251JP+4nadPNNUrvYKemJc=; b=jedH/8RG3JComagM2Q
-	x0E4OFT8CoseZ3Yb5q1YPgOrOUFh+UhTyf67aHifakuDnKpp1igt03Z+wXW+Zh/l
-	y+S+UATfr83ERaLahcKYV7L/0HnOUMjEvGShY+482VSZnUYjLCMiQoJw8w2wZrTB
-	+mh3wh9uQkre/++PaKAkJZfF0=
-Received: from hpc (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgDHt58dTSJr2TKrMA--.37056S3;
-	Wed, 16 Dec 2026 16:34:38 +0800 (CST)
-From: john <love_goo@163.com>
-To: mawupeng1@huawei.com,
-	sunnanyong@huawei.com,
-	wangkefeng.wang@huawei.com
-Cc: Longlong Xia <xialonglong@kylinos.cn>,
-	Muchun Song <muchun.song@linux.dev>,
-	David Hildenbrand <david@kernel.org>,
-	Jinjiang Tu <tujinjiang@huawei.com>,
-	Oscar Salvador <osalvador@suse.de>,
-	stable@vger.kernel.org,
-	Andrew Morton <akpm@linux-foundation.org>
-Subject: [PATCH] mm/hugetlb: keep max_huge_pages when dissolving surplus folios
-Date: Wed, 16 Dec 2026 16:34:26 +0800
-Message-ID: <20261216083436.3532978-2-love_goo@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216083436.3532978-1-love_goo@163.com>
-References: <20261216083436.3532978-1-love_goo@163.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 731551F00936;
+	Wed, 16 Dec 2026 08:37:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797410237;
+	bh=gZaQrQxDOK/OXQKFor/qgi5akfe8Nnfcl+R89uWpeZk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=gjvR2lXfOwD4fu1zwyYf+qCKFoQVvX8FlZ9Mov8gDXBx8KWK3phonjbX+lsAP6wY9
+	 SpV94iya8QZCdOqZrA+rtO1aChdNLSst0yCWNGlqivJr1VySfywt0psq4DZ2Mg04sV
+	 kDNpLHzrBLZNPBQpb1/3/bdpkfzxabWYtBgoBFd4KwlwleqUHmCyhXO1m2DAvQ2Zn9
+	 t0+0xMEMY4OaGoi0apFMrsBoFAMZRnmseLsjKFCWdr4qxX0VAGfXCtdmHmp7XJLJGe
+	 3IU251WNQyXY9CasVVseHgmImqAZlX2f16fA2b0SaYq8L6lar0YspEZIwroSn1SBUI
+	 Q55y4ErWA1KGQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C55CE5458E;
+	Wed, 16 Dec 2026 08:37:16 +0000 (UTC)
+From: Xiubo Li via B4 Relay <devnull+xiubo.li.clyso.com@kernel.org>
+Subject: [PATCH v3 0/4] ceph: don't block the monitor dispatch on s_mutex
+ in check_new_map()
+Date: Wed, 16 Dec 2026 09:36:50 +0100
+Message-Id: <20261216-ceph-mdsmap-dispatch-stall-v3-0-d0769f2d0cb1@clyso.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,82 +84,82 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgDHt58dTSJr2TKrMA--.37056S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxZrWDZF4rZFyDCry8Zw4fXwb_yoW5Gw45pF
-	y3G3Zxu3yjqrykCF18Jryqk3W5Gw4UW3y0yryxGw4fXrnIyr9rKFy3Xr1rXa4vvrZ7JrWx
-	WrZFqFWqqF1Yq3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jnZ23UUUUU=
-X-CM-SenderInfo: 5oryvsxjrrqiywtou0bp/xtbC7AC+9msiTSDuAgAA3s
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/43Nuw6CQBCF4VchWzuGWRDEyvcwFrvDrKzhFgaJh
+ PDuAjZUxvJPTr4zKeHOs6hLMKmOBy++qZeIDoGiwtQPBp8vrXSoE9ThGYjbAqpcKtNC7qU1PRU
+ gvSlLSDl2TPaUZNqqBWg7dv694bf7t+Vln0z9Kq6LwkvfdOP2PuC6++toQEAwGp0lZ1EbulI5S
+ nOkplLr0aB3FOJPSkMIUWzCNIsyjI3bU/M8fwBBlV2tIQEAAA==
+X-Change-ID: 20261208-ceph-mdsmap-dispatch-stall-7e4fecb5692b
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xiubo Li <xiubo.li@clyso.com>, stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410233; l=2526;
+ i=xiubo.li@clyso.com; s=20260625; h=from:subject:message-id;
+ bh=3n9+iYAhB30AwvTZ3FcdvBCdD4uh4NCM+VetqVZlV+A=;
+ b=HvPNX1ZGf20inu9ZW0JMUKKbQh7+R7c7U4jaoGPikBYkYrqVqW2PGZgnbuwfnp/W9cyaJIN2+
+ NRgUqhpQNaXAEGKtuI9txUI6yBbIS7FhY2VwaL4SMlSw0rVAH+oKDfS
+X-Developer-Key: i=xiubo.li@clyso.com; a=ed25519;
+ pk=V3NGr0AgAopiUhaLY51ipBkLN5LlcLhjOEfLEq1RoZ8=
+X-Endpoint-Received: by B4 Relay for xiubo.li@clyso.com/20260625 with
+ auth_id=840
+X-Original-From: Xiubo Li <xiubo.li@clyso.com>
+Reply-To: xiubo.li@clyso.com
 
-From: Longlong Xia <xialonglong@kylinos.cn>
+check_new_map() takes s_mutex from the monitor client's dispatch; a
+long s_mutex holder then stalls every monitor message, and the client
+can miss the up:reconnect map and get blocklisted (tracker 84003).
+Patch 4 moves that work to a per-session work.  Patch 1 lets it drop
+messages from a connection closed for a reconnect.  Patches 2 and 3
+fix older bugs found on the way; patch 2 is for stable.
 
-mainline inclusion
-from mainline-v7.3-rc2
-commit 267bede12d3b108ca29997ce280e927a570ec97f
-category: bugfix
-bugzilla: https://atomgit.com/src-openeuler/kernel/issues/TBD
-
-Reference: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=267bede12d3b108ca29997ce280e927a570ec97f
-
---------------------------------
-
-dissolve_free_hugetlb_folio() can remove a free folio as surplus when its
-node has surplus pages.  In that case remove_hugetlb_folio() decrements
-both nr_huge_pages and surplus_huge_pages, leaving the persistent pool
-size unchanged.
-
-Updating max_huge_pages as if a persistent folio had been removed can
-therefore corrupt the persistent pool target and underflow it when
-max_huge_pages is zero.  Keep max_huge_pages unchanged for surplus folios,
-including the vmemmap restoration rollback path.
-
-Link: https://lore.kernel.org/20260814083027.1419487-1-xialonglong2025@163.com
-Fixes: cb402bbdabca ("mm/hugetlb: fix surplus pages in dissolve_free_huge_page()")
-Assisted-by: Codex:gpt-5.6-sol
-Signed-off-by: Longlong Xia <xialonglong@kylinos.cn>
-Reviewed-by: Muchun Song <muchun.song@linux.dev>
-Cc: David Hildenbrand <david@kernel.org>
-Cc: Jinjiang Tu <tujinjiang@huawei.com>
-Cc: Longlong Xia <xialonglong@kylinos.cn>
-Cc: Oscar Salvador <osalvador@suse.de>
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-
-Conflicts:
-	mm/hugetlb.c
-[ OLK-6.6 still has dissolve_free_huge_page(struct page *page)
-  instead of mainline dissolve_free_hugetlb_folio(struct folio *folio);
-  the same adjust_surplus guards are applied to the 6.6 function. ]
-Signed-off-by: Wupeng Ma <mawupeng1@huawei.com>
+Signed-off-by: Xiubo Li <xiubo.li@clyso.com>
 ---
- mm/hugetlb.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Changes in v3:
+- Don't retry a reconnect with too many realms (-ENOSPC) on every tick
+- Link to v2: https://patch.msgid.link/20261211-ceph-mdsmap-dispatch-stall-v2-0-34a0793914af@clyso.com
 
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 16e828e1c792..5e98980d7fb9 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -2448,7 +2448,8 @@ int dissolve_free_huge_page(struct page *page)
- 		if (h->surplus_huge_pages_node[folio_nid(folio)])
- 			adjust_surplus = true;
- 		remove_hugetlb_folio(h, folio, adjust_surplus);
--		h->max_huge_pages--;
-+		if (!adjust_surplus)
-+			h->max_huge_pages--;
- 		spin_unlock_irq(&hugetlb_lock);
- 
- 		/*
-@@ -2468,7 +2469,8 @@ int dissolve_free_huge_page(struct page *page)
- 			if (rc) {
- 				spin_lock_irq(&hugetlb_lock);
- 				add_hugetlb_folio(h, folio, adjust_surplus);
--				h->max_huge_pages++;
-+				if (!adjust_surplus)
-+					h->max_huge_pages++;
- 				goto out;
- 			}
- 		} else
--- 
-2.53.0
+Changes in v2:
+- Track an owed reconnect with a NEED_RECONNECT bit under mdsc->mutex
+  instead of s_state, so a stale OPEN can't cancel it; drop messages
+  received on the closed connection (patch 1) (Alex)
+- Keep deferring the reconnect while the rank is in up:replay (Alex)
+- Retry a failed reconnect build for maps that came in meanwhile, and
+  from delayed_work() while the rank is in up:reconnect (Alex)
+- Wake session caps with s_mutex held in the work (Alex)
+- Clean up a stopped rank in the work; requests and cap exports to it
+  wait until that is done
+- Reconnect, rather than open, an export target in up:reconnect
+- Don't let a REJECT in flight override a reconnect a newer map asked for
+- Don't queue work once ceph_mdsc_destroy() starts; flush it at umount
+- New patches 1-3
+- Link to v1: https://patch.msgid.link/20261208-ceph-mdsmap-dispatch-stall-v1-1-a21fbcfb12ac@clyso.com
+
+---
+Xiubo Li (4):
+      libceph: let a dispatcher tell whether its connection was closed since
+      ceph: don't read the mdsmap without mdsc->mutex on an MDS peer reset
+      ceph: don't bounce an async request back once it was submitted
+      ceph: don't block the monitor dispatch on s_mutex in check_new_map()
+
+ fs/ceph/caps.c                 |  46 ++-
+ fs/ceph/file.c                 |   4 +-
+ fs/ceph/mds_client.c           | 833 +++++++++++++++++++++++++++++++++++------
+ fs/ceph/mds_client.h           |  32 ++
+ fs/ceph/super.c                |  13 +-
+ include/linux/ceph/messenger.h |  19 +
+ net/ceph/messenger.c           |   2 +
+ net/ceph/messenger_v1.c        |   1 +
+ net/ceph/messenger_v2.c        |   1 +
+ 9 files changed, 836 insertions(+), 115 deletions(-)
+---
+base-commit: 27102e1331bc102fb241ecd79091024b605a566d
+change-id: 20261208-ceph-mdsmap-dispatch-stall-7e4fecb5692b
+
+Best regards,
+--  
+Xiubo Li <xiubo.li@clyso.com>
+
 
