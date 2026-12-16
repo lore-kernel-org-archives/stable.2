@@ -1,58 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433080;
-	b=Osvj61BfHpNs3P9sU0MEd8JXQrmnGj2HvXadzrTCUJHDRmZ1kdtUrqI453mSyZy2YZpq
-	 dz4Xw3/3C9RccJuFj/reIUOzQeRIhP8XhQ1gxloSuQzGnINq9A5nt6+aGQPUYfDPvI5Qs
-	 eIXOwCIL/XNu1mQu0k0ZMrreydV+eiKr32iEPJgKGgBpr1GAbvk80Yz/69E5ScHGDrRDB
-	 99zoYZj93/lZ8wlfgSWpGyT1US2WKXMf2FP85HfsSHJd7GGvkOmcFnxWIFNsgzGToS6q5
-	 w1tKFChV+9xUIyI+wo7gfvMCvbcGq3P2afV3XOIssa8Tkyk+lSkT3gLhx6rQTWys99g==
+	t=1797433084;
+	b=HQyIrdVSTgwsH7EKzX6YdGpS+TQw6a2tvXodI6nanS5xo2/kFF1117YKRms+gCQDiXs8
+	 JTaWvkhbQC8HcnRVkpqXA3PJuDzI0/xjcAmfyRrlRW8U9KCHFQvC9w28t6+xOkknSuLRN
+	 7F85CnPnMVPK767qN6qK30Gvz6NlPwU54dYJKNLplQdAP/oN3Dca18+iItoe0/NBWxFlM
+	 RBdLx1nBPH2QHP3fDFrQ7VOMK696oklmmJ28h7lAIPp7lxzGa/9QPtcYAjFtnqGoV2Qa0
+	 25LRljfNYipCROgdWJs1WhrZ4zwlJlNoRkPOq3Eu1MKvsvG4/Bj4jsAFw6zrqRdYrHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433084;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/nGOj33f6qtbdf98p5J7W/fOF5bxkPMsAEISLbNpYtE=;
-	b=eee0iSipt03+1Sr2MAj9qj6xNAhZe+M50y2kBOvxN7WCsVt6LyG4akd90vgXLTQ4AVW2
-	 cORywBppI3617XNGtR++X9APnPcIFK8fsTTAcgjVgZ+whYgzl7YIEtDoyoLKroR7Z4GTb
-	 r7KIKYRQ3yFWqiMTD42p8rze1VuhtSIql0jtAnkkqC3QRODp7fpA72DJOr3jhMMmuGzLy
-	 fvOXGTla2zYDH4fyBjSopqtmun+zrJKb7q94PVJBRiwNXWzOGkvobJMfbkzjRHT8KxbQf
-	 HSM+Xr7SRBlgx7OINy1QyE3k9tzXXDyv97zRqaUR1383Ca3RudCBsSarIyEX+GuQFVw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=rcYq0ik28gOEmoxzqrW9joZIP99sbf9QBVMQWLrMgHo=;
+	b=qbmFnizZUAa0YsWdYPxcJb3r+oSNx7/6g0LsmEy8wf9cvj+3jGPsb0McBhArubFAf3ia
+	 AYCtjUtHC+ITq6N6xbSJuw4p+vKfla5ib2x6YzHJ1pwGtR2TxP8C+3m0MtZBUr/zVnvJ+
+	 t6XSkLDkmPcGORIaRL9e0B7Ev5WWPv5g4zqqP87BAeThJdZjzJakWQEoS5ASnLSCLScCc
+	 SFPJjJt/m+VNsC/Tsomsb4RIqkGNtfcIYzCV/DwKNIzRcKz8xtGCwDy6FK/QuVFlh+n0g
+	 hN5ZPw3XEGLIPQi1WFt7lNybq5pl8fWa1BAiJjVFqhVga+LXUmPSiecgoA9KOS04AVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="zl3U/2BT";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nd1+L4jn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01731606A32F;
-	Wed, 16 Dec 2026 14:57:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26554606A33C;
+	Wed, 16 Dec 2026 14:58:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zl3U/2BT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 101CA1F01565;
-	Wed, 16 Dec 2026 14:57:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797433079;
-	bh=/nGOj33f6qtbdf98p5J7W/fOF5bxkPMsAEISLbNpYtE=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nd1+L4jn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04CD71F01562;
+	Wed, 16 Dec 2026 14:58:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797433083;
+	bh=rcYq0ik28gOEmoxzqrW9joZIP99sbf9QBVMQWLrMgHo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zl3U/2BTtYIP7ilYtCiKXE20/aDSma2hXKeca23GO+PmP76zrh3X5nB0ppH084wC2
-	 6sFrKEHcRLIdi4dHmuvYtSzIngBdEU8L6Ny8MMt2N/1v9zZ8LyQhEiYDolCDkjr6l9
-	 Y0oBZvTe+ZwK3lKs4zDpt8BlzcPB1asiK3Ys0nN4=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3 0038/1124] wifi: mac80211: clear the MBSSID options when starting an AP fails
-Date: Wed, 16 Dec 2026 15:36:19 +0100
-Message-ID: <20261216145343.647808979@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	b=nd1+L4jnkYBuwkWe3fJIhXDzHmTOUwXGyOsiZfYHjUjT5jCypGnmmCmdqWOMEDtDv
+	 tiuOLBKeWKUpst82ocS4hTKJYRqZO4UM0Q4NyMojlkml4aKWRox5xuFNtgEyZLrtwR
+	 cdaRmFnbV4vrR5R/i22RLT0oD3GG7uB66eM3U+JALGe4UBH+O1668S9pQnUZBUEfR1
+	 dVnXH5H/VZIYgKaRaYOHaQmJTrhpTBeSyoVFb4MG/aEiAJitJZDTpB00U2cf/hwuoZ
+	 /RV6dpaucDr0Ry2+dxkfbKlA0t+JJBY/0RySk9KauCa0AZ6y4lxD4k6iSGTAMC3n++
+	 DuMpS+e7ldtNw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	"Derek J. Clark" <derekjohn.clark@gmail.com>,
+	Rong Zhang <i@rong.moe>,
+	Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	platform-driver-x86@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Hans de Goede <johannes.goede@oss.qualcomm.com>,
+	"Mario Limonciello (AMD)" <superm1@kernel.org>,
+	Muhammad Bilal <meatuni001@gmail.com>
+Subject: [PATCH v3 07/10] platform/x86: lenovo-yogabook: Free IRQ before yogabook_remove()
+Date: Wed, 16 Dec 2026 14:55:49 +0000
+Message-ID: <20261216145656.2305738-8-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <20261216145656.2305738-1-lee@kernel.org>
+References: <20261216145656.2305738-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,74 +69,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+yogabook_pdev_remove() calls yogabook_remove(data) before
+free_irq(data->pen_touch_irq, data).  Because pen_touch_irq remains
+enabled while yogabook_remove() cancels data->work and calls
+device_reprobe() on kbd_dev and dig_dev, a pen-touch interrupt firing in
+that window can re-schedule data->work concurrently with teardown and
+unbind kbd_dev or dig_dev again after reprobing.
 
-------------------
+Free data->pen_touch_irq before calling yogabook_remove(data) so
+teardown runs in reverse initialisation order and yogabook_remove()'s
+cancel_work_sync(&data->work) drains the work item once and for all.
 
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
-
-[ Upstream commit 35c42b20ac87165c054c582380aa0ff0de8aeb4a ]
-
-ieee80211_start_ap() applies the MBSSID configuration with
-ieee80211_set_ap_mbssid_options() before it takes the channel. If
-ieee80211_link_use_channel() or a later step fails, the error paths
-restore the beacon interval and the SSID length but leave
-link_conf->tx_bss_conf and the other MBSSID fields set. cfg80211 does
-not consider the AP started, so STOP_AP does not clear them either.
-
-A retry with the same MBSSID configuration then fails with -EALREADY
-until the interface goes down, and a start without MBSSID succeeds but
-keeps the stale transmitting BSS.
-
-Clear the MBSSID options on both error paths.
-
-Fixes: 171964252189 ("mac80211: MBSSID support in interface handling")
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Link: https://patch.msgid.link/179552107132.1345245.6487482796651760102@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: 6df1523fa0b7 ("platform/x86: lenovo-yogabook: Add platform driver support")
+Closes: https://sashiko.dev/#/bug/linux-5a6b0327-79af-4117-975f-cd362aa3feca
+Cc: stable@vger.kernel.org
+Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
+Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
+Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
+Reviewed-by: Rong Zhang <i@rong.moe>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- net/mac80211/cfg.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
 
-diff --git a/net/mac80211/cfg.c b/net/mac80211/cfg.c
-index afad1d0217b16..50b1ab7cf3842 100644
---- a/net/mac80211/cfg.c
-+++ b/net/mac80211/cfg.c
-@@ -162,6 +162,15 @@ static int ieee80211_set_mon_options(struct ieee80211_sub_if_data *sdata,
- 	return 0;
- }
+v2 => v3:
+ - Fold Reviewed-by tags from Hans de Goede, Mark Pearson, Mario Limonciello, Muhammad Bilal, and Rong Zhang
+ - Rebase onto latest linux-next
+
+v1 => v2:
+ - Rebase onto latest linux-next (no functional change)
+
+ drivers/platform/x86/lenovo/yogabook.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/drivers/platform/x86/lenovo/yogabook.c b/drivers/platform/x86/lenovo/yogabook.c
+index ea8173200ed2..102f078f168d 100644
+--- a/drivers/platform/x86/lenovo/yogabook.c
++++ b/drivers/platform/x86/lenovo/yogabook.c
+@@ -524,9 +524,8 @@ static void yogabook_pdev_remove(struct platform_device *pdev)
+ {
+ 	struct yogabook_data *data = platform_get_drvdata(pdev);
  
-+static void ieee80211_clear_ap_mbssid_options(struct ieee80211_bss_conf *link_conf)
-+{
-+	RCU_INIT_POINTER(link_conf->tx_bss_conf, NULL);
-+	link_conf->bssid_index = 0;
-+	link_conf->nontransmitted = false;
-+	link_conf->ema_ap = false;
-+	link_conf->bssid_indicator = 0;
-+}
-+
- static int ieee80211_set_ap_mbssid_options(struct ieee80211_sub_if_data *sdata,
- 					   struct cfg80211_mbssid_config *params,
- 					   struct ieee80211_bss_conf *link_conf)
-@@ -1841,6 +1850,7 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
- 		ieee80211_link_copy_chanctx_to_vlans(link, false);
- 	if (err) {
- 		link_conf->beacon_int = prev_beacon_int;
-+		ieee80211_clear_ap_mbssid_options(link_conf);
- 		return err;
- 	}
- 
-@@ -1963,6 +1973,7 @@ static int ieee80211_start_ap(struct wiphy *wiphy, struct net_device *dev,
- 	link_conf->beacon_int = prev_beacon_int;
- 	sdata->vif.cfg.ssid_len = 0;
- 	ieee80211_link_release_channel(link);
-+	ieee80211_clear_ap_mbssid_options(link_conf);
- 
- 	return err;
+-	yogabook_remove(data);
+ 	free_irq(data->pen_touch_irq, data);
+-	cancel_work_sync(&data->work);
++	yogabook_remove(data);
+ 	put_device(data->dig_dev);
+ 	put_device(data->kbd_dev);
  }
 -- 
-2.53.0
-
-
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
