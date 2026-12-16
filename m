@@ -1,60 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797449325;
-	b=bGjfix7AKGXt38+sycIcSq/OW0aDNIcMmqrebRnAbjqgFYWpTAWi4EckQqy3+rgiFiLk
-	 CcNTMGdVTk9+5Dpoex4HIQseazjUbjPJpioE9bkhPMeCE6RQM0JUYn50oa9gZBj9gNORt
-	 5JTId/SvTz8Vekn12tWzoy8ooDKkd6H7YUJHpl6p/1JxNMbkTlQhdZ30i/ygcKuInQYTD
-	 tKngyB31beHI6So7LApIkEV7Jpsri87KzDQChDcDi+ZBHO/ThpUYpthbca7uDFMmj5n3R
-	 BHb5XkFfxpZaVuUE9svJArb9ws0fhu5Iu7gqU9r6MUagJK0pApCbc23GKlEqG5uau6g==
+	t=1797449637;
+	b=434lNu1HmhT/i+hdE2Bl9oH2XygXfApETz/GOUF0R4k6m/KrbYXGFxtep33vQ9cw0Ghc
+	 8+5LJsMmdCRyARfR/scYzKco7wlgLrbc6jR3Ooy7wICljJT1ldh75nG4sVwk6dG/ZCyFz
+	 MwH6OP/w6fQT4Toy3uv1R8j63TH6/VvF3qF2C0wHKMpltH7beMJnljZ1bR/FRbBeWv8ep
+	 cRV1oa3I5MR/5oF2utN13ygwjdXckYLBFYbXKJTTS1gXtkKnKnheN3Iq0JJ9k3h2OR/lv
+	 R1QEmIKlotcnnuTVw1IBed4a1/NcotkQGhscdxypUrtun1X+vvOccJH5aKPMyP1zfvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797449325;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=s12vRa+gt56lsQY4GncC4cM82MbEmCXzoiBecxJr/u8=;
-	b=v0mhB+HH/rQ8kzib4LXwmNpCf7RJS5TINmvi/jyz+qPziLdmXTNGgSTkgBwE/Xo17lBB
-	 NQwDdUUuSjh5cfpFKamEeE53TlMzyowW4Wmf8KIkhNA1ZV+ygEoajTG0KVsJwvWsCgidB
-	 h9pVzflCZW9qaqy6vpHro0OSAhzwUSbK6T3/vrxc2FCsRWHaOHbaTUgjjSGG+NtIjF4ic
-	 +u4ErdAV3XtgtaZrjhIcr7gmTX+0udhEZBWftFWXrqB3lJVwt/edE0C3o819bh0YVNJZH
-	 vaj/OFdVrIUauAmq3Tu67/zSle7kOYWhAo1SwJ0eihlXAs0E5eyaZUKLcqBiLlHTzXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449637;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=oVEqE0vPmbniQoUWDFbVf+Mso2JBiMcmjEIV9awFe0E=;
+	b=edus8hxF1z16AfEI0VDUCeIHBNPiXaHBNeP1eTgRcXMS9e1PkI7DCYcJZ3OoR8Mx1vu+
+	 JWau78TUpRLtUimhQ0lXr4gOxlQEw+5RXaZ5bSLJh/YNyjtQVQx1whFbO4C3vqZBxFEV+
+	 bawlVZ4LxkiDAdXxV2NxlSAtZx9W7VW/ULK8RAQJDI10Awm+g+LSjQKrMAA72fNVOD2gM
+	 AfF3Qdmrhj0Rlh8H/rVI7Yw0G40YoQs/BCyYF7O84qRXT+u238wY9/VjXKmmc8emlUgjX
+	 uNchE7cpCuGOvyYcQj5GPBhjvXkc/VP1wfxdxBQDYjl5EkkAy2wPmBCa2RYQrkhd26w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Azqxxv6p;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIunTR7p;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55961606A33D;
-	Wed, 16 Dec 2026 19:28:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A8B606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 19:33:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Azqxxv6p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C661F01566;
-	Wed, 16 Dec 2026 19:28:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KIunTR7p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BD1DA1F01565
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 19:33:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797449325;
-	bh=s12vRa+gt56lsQY4GncC4cM82MbEmCXzoiBecxJr/u8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Azqxxv6pIKeW0W+5+aRWU91fdZeskMeGINMzlAjFkl6fBoMXE1WANttNLCPFX8Jp4
-	 6KLx4xOIeevxsSNpChOU9lVLueJObouGNzRUSsgVm7+h/+1ixcEtByBI4rjrBo4WoO
-	 oNK/kTAv3XnJKWM92iKyr1PikOcoU3tedfL+xzcveeTntdI8F2zU0lLt5sFyjwtEOW
-	 i7QOz/cEvIWAq7yAxbEBNYv7KrZViAfSuUDGRZv1Y245BN+ajYH6elKZ6e6ZRdquXl
-	 1K5Xg0wwz3Nzl8gaotFSWWXNxYZSwRr8VS1OWUGGOkpBlYTUBl8FYXZWToy2e0Xl6y
-	 56WD/WWgXxO4A==
-Subject: Re: [PATCH can 4/4] can: j1939: transport: honour the packet count of
- an ETP DPO
-From: netdev-bot+sashiko@kernel.org
-To: o.rempel@pengutronix.de
-Cc: mkl@pengutronix.de, robin@protonic.nl, socketcan@hartkopp.net,
- bst@pengutronix.de, ecathinds@gmail.com, dev.kurt@vandijck-laurijssen.be,
- maxime.jayat@mobile-devices.fr, lkp@intel.com, linux-can@vger.kernel.org,
- kernel@pengutronix.de, stable@vger.kernel.org, kuba@kernel.org
-Date: Wed, 16 Dec 2026 19:28:43 +0000
-Message-ID: <179744932392.3133.13231225904398478965@kernel.org>
-In-Reply-To: <20261215-ore-j1939-rx-fixes-2026-12-13-v1-4-aff464566204@pengutronix.de>
-References: <20261215-ore-j1939-rx-fixes-2026-12-13-v1-4-aff464566204@pengutronix.de>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797449636;
+	bh=oVEqE0vPmbniQoUWDFbVf+Mso2JBiMcmjEIV9awFe0E=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=KIunTR7p8bPDOdl5FBD/FeSTy151g73mJDCMnOm5JmKQ1nqpmrV8Wthsfyu9A5dpd
+	 A9Js+g1wiiBqN1UQWnS+mNYnCG9VWdWvN/Ud3FC+nmz6mtfTkEtCuAN3vf8x0kJmkl
+	 f/I+Q17ge8jTc3ZyWFOmiaYlTR5kyxDoqEwd8Uu4N16TsrK/JeSISDgMS2864C9DG2
+	 ekxoRO+EkGi8gzNvDnTtx7ebJA7J7xp5wufoA0EVtTspCZwMC9fSEo/irLbsonmP0M
+	 YdtGqSSClVTe6EYrtj5v7Lg/VgVcdEcbkn6Gkpi/3FQgERsn4DtGvyqp/16Ro8yWN+
+	 /uKNYlenY/g+A==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so2193051e87.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:33:56 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGxllv6NZOj0sq3I9KBrWAK33PuJlQE2AFYaaZMoGQXyj/1tQgfkXUKzj/12t6YonA/dludSwk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH0jAqKscZvXwoXp+oMHFdNMlG4AQ3WPYu81DxVyNGwfjUKaq3C
+	NhOKyP7UVgPF/zR2OB/Latud+JBOmy631zKZKZJDCuanNOsQNO/ZZ2v1nczwXmw7M32IwjcOKYN
+	/RcQ7Gc3bt7uIc3TAoUNN0h2IZ7ySg34=
+X-Received: by 2002:a05:6512:31cf:b0:5c3:abc3:3048 with SMTP id
+ 2adb3069b0e04-5c54dd39908mr822008e87.40.1797449635156; Wed, 16 Dec 2026
+ 11:33:55 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,103 +59,125 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+ <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+In-Reply-To: <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Wed, 16 Dec 2026 20:33:41 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+X-Gm-Features: Aa3M54q-G0Ik1yzoyDkDc123vuoAwChObH0CrxSBxFkqcn6imWg71LXIf807jJA
+Message-ID: <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: Augusto Caringi <acaringi@redhat.com>
+Cc: linux-acpi@vger.kernel.org, christian.poetzsch@kernkonzept.com, 
+	mika.westerberg@linux.intel.com, sashal@kernel.org, linux-pm@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, stable@vger.kernel.org, 
+	regressions@lists.linux.dev, Brian Norris <briannorris@chromium.org>
+Content-Type: multipart/mixed; boundary="000000000000016e800662c55b8c"
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+--000000000000016e800662c55b8c
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Low priority / nit picks for your consideration:
+On Wed, Dec 16, 2026 at 5:48=E2=80=AFPM Rafael J. Wysocki (Intel)
+<rafael@kernel.org> wrote:
+>
+> On Mon, Dec 14, 2026 at 1:56=E2=80=AFPM Rafael J. Wysocki (Intel)
+> <rafael@kernel.org> wrote:
+> >
+> > On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi@redha=
+t.com> wrote:
+> > >
+> > > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
+> > > > Can you please ask the reporter to simply revert 29f3bb41bb31 and r=
+etest?
+> > >
+> > > Following up on the SYNA3602 touchpad regression (BZ#2592640):
+> > >
+> > > The revert of 29f3bb41bb31 did not fix the issue as you expected.
+> > > Further testing identified the actual culprit:
+> > >
+> > >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for acti=
+ve devices
+> > >                [ Upstream commit 55b2b8af704f ]
+> > >
+> > > A revert of this commit on 7.3.8 was tested by the reporter across
+> > > 4 consecutive boots, with the touchpad working correctly every time a=
+nd
+> > > no "irq 27: nobody cared" events in any of the logs.
+> > >
+> > > Our analysis suggests the i2c_designware controller (LPSS I2C0) goes
+> > > through a D3cold transition during initialization after this commit,
+> > > at a point where i2c_dw_isr is already registered.
+> >
+> > So have you figured out why it did not happen before commit 55b2b8af704=
+f?
+> >
+> > It is unclear to me why updating last_busy would cause an unwanted
+> > suspend to occur.
+> >
+> > > The D3cold=E2=86=92D0 resume appears to generate a spurious interrupt=
+ that the driver cannot
+> > > handle,
+> >
+> > Which indicates a driver problem.
+> >
+> > > resulting in IRQ 27 being permanently disabled and the
+> > > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
+> > > autosuspend delay set by the driver and the ~1 second gap observed
+> > > between LPSS initialization and the "nobody cared" event in the boot
+> > > logs are consistent with this theory.
+>
+> Is the i2c_designware controller a platform device or a PCI device?
 
-- [Low] The new block-end code in j1939_xtp_rx_dpo_one()
-  (net/can/j1939/transport.c:1888-1890) sets `session->pkt.last =…
+I gather from the logs attached to
+https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640 that it is a
+platform device.
 
---
+In that case, the reason why it works without commit bb77d679bdf6 is
+probably because dw_i2c_plat_probe() doesn't update last_busy (and the
+driver never updates last_busy directly at all AFAICS).  Since
+last_busy is zero and the device is active to start with, the
+PM_RUNTIME_ACQUIRE() in i2c_dw_probe() doesn't cause an autosuspend
+timer to be started and the device remains active till the first
+transfer.
 
-can: j1939: transport: honour the packet count of an ETP DPO
+With that commit in place, PM_RUNTIME_ACQUIRE() itself updates
+last_busy which allows an autosuspend timer to start, so the device
+gets suspended and receives an interrupt while suspended.
 
-This commit makes j1939_xtp_rx_dpo_one() end the receive block after the
-number of packets announced in an ETP.CM_DPO, when that count is smaller
-than what the last ETP.CM_CTS allowed. Before this, the receiver waited
-for packets that never came and the session ended with a T1 timeout.
+If I'm not mistaken, the attached (untested) patch should make the
+symptom go away.
 
-> diff --git a/net/can/j1939/transport.c b/net/can/j1939/transport.c
-> index a3351e17dab5c..400701dad2cfc 100644
-> --- a/net/can/j1939/transport.c
-> +++ b/net/can/j1939/transport.c
-> @@ -1879,6 +1879,15 @@ static void j1939_xtp_rx_dpo_one(struct j1939_session *session,
->  	/* transmitted without problems */
->  	session->pkt.dpo = dpo;
->  	session->last_cmd = dat[0];
-> +
-> +	/* The originator may send fewer packets than the CTS allowed. The
-> +	 * DPO announces how many follow; end the block there, so the next
-> +	 * CTS is sent after them instead of waiting for packets that will
-> +	 * not come (ISO 11783-3:2014, 5.11.4.1, NOTE 4).
-> +	 */
-> +	if (!session->transmission && dat[1] &&
-> +	    session->pkt.dpo + dat[1] < session->pkt.last)
-> +		session->pkt.last = session->pkt.dpo + dat[1];
+The expectation in the driver seems to be that the device will not be
+suspended if it was active to start with and last_busy was never
+updated, but if user space flips power/control auto -> on -> auto in
+the meantime, it will cause the device to suspend, so the expectation
+has never been actually correct.
 
-[Severity: Low]
-Can this move pkt.last below pkt.rx when the remote DPO offset is behind
-the receiver's position?
+If the driver wants the device to never suspend before the first
+transfer, it needs to ensure that explicitly.
 
-On the receive side, pkt.last comes from the loopback of our own CTS in
-j1939_xtp_rx_cts_one():
+--000000000000016e800662c55b8c
+Content-Type: text/x-patch; charset="US-ASCII"; name="i2c-designware-probe.patch"
+Content-Disposition: attachment; filename="i2c-designware-probe.patch"
+Content-Transfer-Encoding: base64
+Content-ID: <f_mxqitbxx0>
+X-Attachment-Id: f_mxqitbxx0
 
-    session->pkt.tx_acked = pkt - 1;
-    ...
-    session->pkt.last = session->pkt.tx_acked + dat[1];
-
-so tx_acked equals rx at that point. A conforming originator answers with
-an offset equal to tx_acked, as j1939_session_tx_dpo() does:
-
-    session->pkt.dpo = session->pkt.tx_acked;
-
-The only check on the incoming offset in j1939_xtp_rx_dpo_one() is
-dpo >= pkt.total. A peer on the bus can therefore send any offset below
-rx.
-
-For example, take rx = 10 and a CTS of 10 packets, so last = 20. If the
-peer then sends a DPO with offset 5 and count 3, the new condition
-5 + 3 < 20 is true and pkt.last becomes 8, which is below rx.
-
-On the next ETP.DT, j1939_xtp_rx_dat_one() computes:
-
-    packet = (dat[0] - 1 + session->pkt.dpo);
-    ...
-    if (packet == session->pkt.rx)
-        session->pkt.rx++;
-    ...
-        if (session->pkt.rx >= session->pkt.last)
-            do_cts_eoma = true;
-
-packet never equals rx, so rx stays at 10, and 10 >= 8 schedules the
-txtimer. j1939_xtp_txnext_receiver() then takes this branch:
-
-    } else if (session->pkt.rx >= session->pkt.last) {
-        session->last_txcmd = 0;
-        ret = j1939_session_tx_cts(session);
-
-This sends a CTS for packet 11 while the originator is still sending the
-block it just announced.
-
-last_txcmd is cleared, so the duplicate check in j1939_session_tx_cts()
-does not stop it. The same thing can repeat on each later stale data
-frame, until the CTS echo restores pkt.last in j1939_xtp_rx_cts_one().
-
-There is no memory-safety impact here. Before this patch, the same
-malformed DPO ended in a T1 timeout abort. With the patch it produces
-unsolicited CTS frames instead. If the offset is above rx, behaviour is
-unchanged.
-
-Would it make sense to shrink pkt.last only when dpo == session->pkt.rx,
-or to compute it from session->pkt.rx? Either would keep the intended
-fix and close this gap.
-
->  	j1939_tp_set_rxtimeout(session, 750);
->  
->  	if (!session->transmission)
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-ore-j1939-rx-fixes-2026-12-13-v1-0-aff464566204%40pengutronix.de
+LS0tCiBkcml2ZXJzL2kyYy9idXNzZXMvaTJjLWRlc2lnbndhcmUtY29tbW9uLmMgfCAgIDExICsr
+KysrKystLS0tCiAxIGZpbGUgY2hhbmdlZCwgNyBpbnNlcnRpb25zKCspLCA0IGRlbGV0aW9ucygt
+KQoKLS0tIGEvZHJpdmVycy9pMmMvYnVzc2VzL2kyYy1kZXNpZ253YXJlLWNvbW1vbi5jCisrKyBi
+L2RyaXZlcnMvaTJjL2J1c3Nlcy9pMmMtZGVzaWdud2FyZS1jb21tb24uYwpAQCAtOTY4LDEwICs5
+NjgsMTMgQEAgaW50IGkyY19kd19wcm9iZShzdHJ1Y3QgZHdfaTJjX2RldiAqZGV2KQogCSAqIHJl
+Z2lzdGVyZWQgdG8gdGhlIGRldmljZSBjb3JlIGFuZCBpbW1lZGlhdGUgcmVzdW1lIGluIGNhc2Ug
+YnVzIGhhcwogCSAqIHJlZ2lzdGVyZWQgSTJDIHNsYXZlcyB0aGF0IGRvIEkyQyB0cmFuc2ZlcnMg
+aW4gdGhlaXIgcHJvYmUuCiAJICovCi0JUE1fUlVOVElNRV9BQ1FVSVJFKGRldi0+ZGV2LCBwbSk7
+Ci0JcmV0ID0gUE1fUlVOVElNRV9BQ1FVSVJFX0VSUigmcG0pOwotCWlmIChyZXQpCi0JCXJldHVy
+biByZXQ7CisJZ3VhcmQocG1fcnVudGltZV9ub3Jlc3VtZSkoZGV2LT5kZXYpOworCisJaWYgKHBt
+X3J1bnRpbWVfc3RhdHVzX3N1c3BlbmRlZChkZXYtPmRldikpIHsKKwkJcmV0ID0gcG1fcnVudGlt
+ZV9yZXN1bWUoZGV2LT5kZXYpOworCQlpZiAocmV0KQorCQkJcmV0dXJuIHJldDsKKwl9CiAKIAly
+ZXR1cm4gaTJjX2FkZF9udW1iZXJlZF9hZGFwdGVyKGFkYXApOwogfQo=
+--000000000000016e800662c55b8c--
