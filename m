@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454624;
-	b=mKjLlt9XyVmgCE40VuPcQLeftJ0UsRdIfrcfgdHdEl+mIStMfukg26w5GFzWRdRi5S36
-	 lIuF5YKin64r1dQHHVZxbCZOwjVsDEvLcBuyA1wDdmWaMEH++1qg1mWEPfyz+YVk81coQ
-	 aCMPkOZ4xq1uplWmzZY22iTNDsv01xXhcaN3lZ77VDI3H7ZKhzz8ooCNk5gMY/5BJtTEI
-	 T/fycf0s0QwU0/D9WeG0dELEkQJwlvePKvSnaZUFJCjD1OWZpA7fvQPzR9v082mm6glVi
-	 6+7UAl/4MgjLJcVIdjQisCXoI/N2rjwrl15UKi7WQGGVkGKqguDmI8TN+toqHU4I7eQ==
+	t=1797454632;
+	b=YAKwTTNTEcNvkv0a/RXnGIeaMO9Pve6I+bP963qZ7yaJ8BPjIImEGqojWwF1ugfHd73n
+	 2hs5N4JTF+MFCw82ujtzqhCPfum7PQJ3kY/xxzNreuWRN9sZEl2oYoCV1TSnmxpeOvsHV
+	 q87f2vEm/LYqnaFdCwzbibdsEmjFB3KHX4W7C3G7kR9niQvvfjIptLWtS+Midzo60cJ24
+	 WVl7QoNzWOyG50+yEHFr2IO3bhVGc0wwhJp8+I1e3wQAskac01EAc52CvAsJKriM3UG95
+	 DhfyiMm/D93wwbJxVEeGKawri0ocguaUoRLCiOPATwheDZjXPcg3mi5mylfbVdhQyuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454632;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=gPXst/hVOzYL1HB4wvdAi04flchEe00aZpPEoS9XRIk=;
-	b=5WrQXxkau7plXwGizzPgSGWXc3xVZHbQrA9ig88dfQoFHTR8GT+yg0pXvMCEA0F0XDxb
-	 F68Q8JV1glDReYGdAzLa54WUNoxFJH4DEymuFnHpXRjuD8MTjFQoHSNxPUDls4goKJpZX
-	 J5ZtMBYB2t4cb4oErEtR7pxl6S7yVkCsFmtxPgjeJJHCB8ARiSdo8kMiWg84DusdCzn4S
-	 e3GcQzsoI7wd8XXJ+4HA9TkkthAxYWsvEDejMPjaU8xzZTibmcv12Ne2ZqVNamVuPpRZa
-	 sEvqeUjEiSoQCyyLcf+A/9355a5KyNjz9wGtWz0VKSinx/ljHuZHXjJ9HtH7+1bbqzQ==
+	bh=RBLCeSQUMBO38Wvi3o2/PBklDe5G9FkK7HOj1+hmL3Y=;
+	b=N7unTb38H38H5Y4EVsuemwf1i3/DXTrBy21fL8hQ7Ps3VAEQQbEKB/J+9ST6Jg/HRhcy
+	 vSSdBo+ik7uFRV0LNmYwqsyGPtSlLT41V5KAFp95eqjl0CVgwDTr4KbfHFxPPyI3irRI1
+	 XwOq/Wic3MDja5wGRRpsjUEuzVaxNZO1TLlCuiehYDyArJTpkKspoxbhZbZlCEj8JdmoY
+	 4WgSmB9I0kwnTtU6SzJAnE+8IrslimpEWGNn4iDLRnYfsOFHl0RFo1TysvQlM+2I0nRLq
+	 U/JxQgvAk6N3ZO7SdvtPXQqO0aXZFHD2ve6F5qTUWGJZCY7Okw9Wjy+WQLN6UJzs0iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=TFj32roL;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=HHkF+daG;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0C8606BF7C;
-	Wed, 16 Dec 2026 20:57:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F0C8606BF7C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB2FA606BF7C;
+	Wed, 16 Dec 2026 20:57:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB2FA606BF7C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=TFj32roL
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=HHkF+daG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=gPXst/hVOzYL1HB4wvdAi04flchEe00aZpPEoS9XRIk=; b=TFj32roLQ8dv5geQdt4NkrMK7R
-	YkXSDyShFlnrm1tTjlIS7ZDCzr/7+cgonjNcGSY92UPFJqQBxmGv3ZaWkHqftF4yBAxQlwl/YXkEC
-	Div5/OnIPxwv79wohFcNfrMJEKIfH243JNH8/QXpGOrbLCYCLqq1cn/n//fDAM+r4xr4E/qFX0yhL
-	nHxqRVida4H1f+atTuxluul3ciUzJ8WvVmey3iv3muSYBO0uBLJ4XR2ay3P0LmgWaAqPh+B+juLb3
-	fjHJbZhi5Z8FqpX6LwPSi5gegOGINzC3S9a+jt/qCXJgmSbyrLDKs68LW9l2M2e3EhUj/A+k8VQrs
-	RcKi+bVmuEBzouFAdZYdAebItZyzjMvvL1XwUNhe/tafEPQszef+HP1+N1XMcKFvxDsP55ja7kGv3
-	Oe8omJiazj/xsj1D5vqeRfDRXft0pdpz8pmlkOggnLyw1hSTHuBAImTPuxx68Az7WuiR8xvuFniOq
-	CWBtGfKH+azxIFG+/mQVd9ls;
+	bh=RBLCeSQUMBO38Wvi3o2/PBklDe5G9FkK7HOj1+hmL3Y=; b=HHkF+daGOxkyMGazSIHEG0/Y+n
+	wrdYtpig0Hj3PxZijy3QlZkIbW9wEEzh8hhL1F35n/F8EOBn4riu4BN36hKuM+E9mqfA1L9b8ttdt
+	hHXfb/fALo5jwwMwmdmcya5jWIOOowiLvH67WjD8Nic5EcyXzE1s2NYtmZTrLqatwFx1RVN4LOTjz
+	jAVb9GWLotwvjAz9QIevu1JnJ+8i/VIRx2W2YVsGh4H51xw/VXAzIlX1MAwb6HjwI26c/Di/nOUE2
+	cP8FMe7N0NeCRF65O6AeS0tGDi9yjrKVWV/gM/4KJ5ou3OaoYGgGQBYmL6Z2xnMs0tY+HXdpUIep7
+	nmwwnaiF9ofnB39wNStlNo0t7vyC8uXlg2Pqjwp+bB++T92TyB4fCZKB3PC6Yt+qnyTtL1CzuU44J
+	zErbfLugDFPv47XUPfOnQ7rjbuCkGQAmCOrKu12nCacWzAylZJrPOrhfrmTPAOhjhZo6vHE/+zdKE
+	bQajZjO3WHtFd1Ik7RH3MjeQ;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xdw3V-00000003pNX-1PhR;
-	Wed, 16 Dec 2026 20:56:59 +0000
+	id 1xdw3d-00000003pPK-3fE4;
+	Wed, 16 Dec 2026 20:57:06 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
 Cc: metze@samba.org,
-	Sashiko <sashiko-bot@kernel.org>,
 	stable@vger.kernel.org,
 	Paulo Alcantara <pc@manguebit.org>,
 	Namjae Jeon <linkinjeon@kernel.org>,
@@ -60,11 +59,10 @@ Cc: metze@samba.org,
 	Shyam Prasad N <sprasad@microsoft.com>,
 	Tom Talpey <tom@talpey.com>,
 	Bharath SM <bharathsm@microsoft.com>,
-	Aaditya Kansal <aadityakansal390@gmail.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v9 20/24] smb: client: don't release the transport under a sending request on exit
-Date: Wed, 16 Dec 2026 21:54:12 +0100
-Message-ID: <988c159b9b9e637c44282d26e74a7879246d3364.1797453368.git.metze@samba.org>
+Subject: [PATCH v9 21/24] smb: client: don't let compound_send_recv() clean up after a response
+Date: Wed, 16 Dec 2026 21:54:13 +0100
+Message-ID: <ef21cc3b8e8dae20fb161e280bcd955b65ea4a6c.1797453368.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797453367.git.metze@samba.org>
 References: <cover.1797453367.git.metze@samba.org>
@@ -79,93 +77,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-clean_demultiplex_info() releases server->ssocket and destroys the
-SMB Direct connection without cifs_server_lock(), after just giving the
-requests 125 ms to exit. But the senders use the transport under that
-lock: __smb_send_rqst() and cond_sock_shutdown() use server->ssocket,
-smbd_send() relies on server->smbd_conn not being destroyed while the
-lock is held. A request that already passed the status checks can still
-be sending, e.g. blocked in sock_sendmsg() for up to the send timeout,
-when the server goes away, e.g. on umount or when a channel is removed:
+Like cifs_call_async(), compound_send_recv() puts the mids on
+pending_mid_q before it sends the requests, and the send can fail after
+the requests reached the server, e.g. smbd_send() while it waits for
+the send completions. Then the demultiplex thread may already have
+found a mid of a response and called its callback, which adds the
+credits granted by the server and decrements in_flight. The error path
+then removes the mids and returns the credits of the requests again:
 
 CPU0                              cifsd
 compound_send_recv()
-  cifs_server_lock(server)
-  __smb_send_rqst()
-    smb_send_kvec()
-      sock_sendmsg(ssocket)
-                                  clean_demultiplex_info()
-                                    msleep(125)
-                                    sock_release(server->ssocket)
-                                    server->ssocket = NULL
-    tcp_sock_set_cork(ssocket->sk)  <-- use-after-free
+  smb_send_rqst()
+                                  smb2_find_mid()
+                                  cifs_compound_last_callback()
+                                    add_credits()
+  returns an error
+  revert_current_mid()
+  delete_mid()
+  add_credits()                   <-- in_flight decremented twice
 
-The same happens with smbd_send() and smbd_destroy().
+That decrements in_flight twice, which leaves it too low and warns about
+a zero in_flight in smb2_add_credits() and underflows if nothing else
+is in flight.
 
-Release the transport under cifs_server_lock(), like
-cifs_abort_connection() does, which waits for a request that is still
-sending. But such a request may wait until the connection breaks: an
-SMB Direct send for send credits, which can take minutes, as cifsd no
-longer processes the received messages that would grant them, a TCP
-send for up to the send timeout, again after each partial progress.
-So disconnect the transport first with the new
-cifs_shutdown_transport(), which wakes up such a sender, before waiting
-for the lock.
+After a failed send only remove the mids, if none of them was found or
+dequeued by someone else or got an interim response, everyone else
+takes a reference or dequeues them under mid_queue_lock. Otherwise wait
+for the responses like after a successful send and always ask for a
+reconnect, which completes the remaining mids, like it does for a
+connection that breaks after a successful send, as a failed send
+doesn't always ask for it itself, e.g. not for -EAGAIN from smbd_send()
+after the requests were posted. Responses that are lost to that
+reconnect complete their mids with MID_RETRY_NEEDED, then the caller
+replays the requests, as after a successful send.
 
-For SMB Direct it uses the new smbd_shutdown(), which holds the
-smbdirect socket via a reference. For TCP it calls
-kernel_sock_shutdown() on server->ssocket, which is safe, as only cifsd
-changes it once the server is visible (see below), under
-cifs_server_lock(), and the other callers hold that lock.
+A request without a response (CIFS_NO_SRV_RSP), the SMB1 oplock
+release, has the same problem also after a successful send: it returned
+the credits right away and only removed the mid at the end, without
+cifs_server_lock(), so a reconnect or the exit that dequeued the mid in
+between called the callback, which returned the credits a second time
+and let in_flight underflow. Check it in the same way under
+cifs_server_lock() right after the send, so that a reconnect can't
+dequeue it in between anymore, and wait for the callback of a mid that
+was handed over nevertheless, e.g. found by the demultiplex thread for
+a stray matching response, which returns the credits, instead of
+removing the mid under the demultiplex thread. The
+oplock release then returns the result of the callback, e.g. -EAGAIN or
+-EHOSTDOWN instead of 0, which cifs_oplock_break() only logs.
 
-The reconnect has the same problem: cifs_abort_connection() took
-cifs_server_lock() before the transport was shut down or destroyed, so
-it shuts it down first now as well, the extra shutdown in
-cifs_tcp_ses_needs_reconnect() right before isn't needed anymore.
-cond_sock_shutdown() only shut down a TCP socket, so a failed
-smbd_send() that left the connection up didn't trigger the reconnect,
-it uses cifs_shutdown_transport() now as well.
+As a handed over mid is now waited for, it must not stay in
+MID_REQUEST_SUBMITTED after its callback ran: clean_demultiplex_info()
+dequeues the pending mids without cifs_server_lock(), after it released
+the transport under it, so a request that takes the lock afterwards
+could queue a mid, have it dequeued and completed by the exit, and then
+overwrite its state with MID_REQUEST_SUBMITTED before the send fails,
+and wait for it forever. SMB2 doesn't queue a mid once the server is
+exiting, SMB1's allocate_mid() checks that now as well.
+is_smb_response() still dequeues the pending mids without
+cifs_server_lock() for an RFC1002 negative session response and
+completes them with MID_RC, normally only after its reconnect, which
+waits for the lock, but right away if the server is exiting. So it sets
+MID_RC under mid_lock now, and compound_send_recv() only moves a mid
+from MID_REQUEST_ALLOCATED to MID_REQUEST_SUBMITTED and installs its
+callback as long as the callback didn't run yet, both under mid_lock,
+so such a mid keeps MID_RC and returns its credits through our callback,
+or, if it was completed before, is not waited for in vain.
+is_smb_response() also keeps the order of the mids and sets MID_RC for
+all of them before calling the callbacks, like cifs_abort_connection(),
+so the callback of the last mid of a compound doesn't wake up the
+request while an earlier one isn't completed yet. MID_RC is stored
+with smp_store_release() after mid_rc, paired with smp_load_acquire()
+in cifs_sync_mid_result(), so a request woken by an unrelated wakeup
+sees the matching mid_rc. The lock table documents what mid_lock
+protects.
 
-A send that fails as the transport was shut down on purpose isn't
-logged as an error anymore, if the reconnect or the exit was started by
-the time the send failed. smb_send_kvec() also gives up on an error
-once the server is exiting, like during a reconnect, instead of retrying
-the send, which can wait for the send timeout again, while cifsd waits
-for the server mutex.
+This uses the helpers from "smb: client: don't let cifs_call_async()
+clean up after a handled response" and logs the case at FYI level.
 
-SMB1 reconnected from cifs_check_receive() after a failed signature
-check, mostly in the context of a request, which could replace or
-release server->ssocket while cifsd still used it without a lock, or
-create a new socket after clean_demultiplex_info() released the old one,
-which nobody would release. Let cifsd do the reconnect instead, like for
-all other errors, by marking the server for a reconnect and shutting the
-transport down with cond_sock_shutdown(), which doesn't shut down a new
-socket, if cifsd already reconnected meanwhile, so that only cifsd
-changes the transport.
-
-The 125 ms sleep, which only gave the requests time to stop using the
-transport, is not needed anymore. cifsd now waits for every holder of
-cifs_server_lock() before it releases the transport, also e.g. for a
-DNS upcall of the DFS target matching, which is bounded by its timeout.
-
-An iWARP connection is only disconnected gracefully, so a send that
-already waits for its send completions still waits until the
-connection breaks, e.g. the provider timeout if the peer is gone. An
-abortive disconnect needs support in smbdirect, that's left for a later
-change.
-
-With multichannel the channel server of a request can also go away
-while it's still sending, when the channel is removed. Together with
-"smb: client: let in-flight requests hold a TCP_Server_Info reference"
-and "smb: client: let cifs_pick_channel() return the channel server
-with a reference", which keep the struct of the server alive, the
-request no longer uses freed memory then.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Fixes: 050b8c374019 ("smbd: Make upper layer decide when to destroy the transport")
-Fixes: dc96f01d54cc ("smb: client: terminate session upon failed client required signing")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-b2a5f33e-1077-4269-bc27-c519be418784
+Fixes: ee258d79159a ("CIFS: Move credit processing to mid callbacks for SMB3")
 Cc: stable@vger.kernel.org
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Namjae Jeon <linkinjeon@kernel.org>
@@ -173,336 +162,259 @@ Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 Cc: Shyam Prasad N <sprasad@microsoft.com>
 Cc: Tom Talpey <tom@talpey.com>
 Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: Aaditya Kansal <aadityakansal390@gmail.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/client/cifsproto.h     |  2 ++
- fs/smb/client/connect.c       | 61 ++++++++++++++++++-----------------
- fs/smb/client/smb1transport.c | 12 ++++++-
- fs/smb/client/smbdirect.c     | 15 +++++++++
- fs/smb/client/smbdirect.h     |  2 ++
- fs/smb/client/transport.c     | 42 +++++++++++++++++-------
- 6 files changed, 92 insertions(+), 42 deletions(-)
+ fs/smb/client/cifsglob.h      |  12 +++-
+ fs/smb/client/connect.c       |  24 ++++++-
+ fs/smb/client/smb1transport.c |   9 +++
+ fs/smb/client/transport.c     | 115 ++++++++++++++++++++++++++++------
+ 4 files changed, 136 insertions(+), 24 deletions(-)
 
-diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
-index 5d9486d650cd..c7f006cfbb0e 100644
---- a/fs/smb/client/cifsproto.h
-+++ b/fs/smb/client/cifsproto.h
-@@ -88,6 +88,8 @@ void __delete_mid_locked(struct TCP_Server_Info *server,
- bool cifs_pending_mids_empty(struct TCP_Server_Info *server);
- bool cifs_mid_handle_status_pending(struct TCP_Server_Info *server,
- 				    struct mid_q_entry *mid, char *buf);
-+void cifs_shutdown_transport(struct TCP_Server_Info *server);
-+void cond_sock_shutdown(struct TCP_Server_Info *server);
- void __release_mid(struct TCP_Server_Info *server,
- 		   struct mid_q_entry *midEntry);
- void cifs_wake_up_task(struct TCP_Server_Info *server,
+diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
+index 1860267cebe6..7a51e1277cea 100644
+--- a/fs/smb/client/cifsglob.h
++++ b/fs/smb/client/cifsglob.h
+@@ -2106,7 +2106,17 @@ require use of the stronger protocol */
+  *				->oplock_break_cancelled
+  * smbdirect_mr->mutex		RDMA memory region management	(SMBDirect only)
+  * mid_q_entry->mid_lock	mid_q_entry->callback           alloc_mid
+- *								smb2_mid_entry_alloc
++ *				(taken and cleared by		smb2_mid_entry_alloc
++ *				mid_execute_callback())
++ *				->mid_state MID_REQUEST_ALLOCATED to
++ *				MID_REQUEST_SUBMITTED in __compound_send_recv(),
++ *				->mid_rc and MID_RC in is_smb_response()
++ *				->wait_cancelled (read without a lock by
++ *				__release_mid())
++ *				(the other ->mid_state changes are done by
++ *				the current owner of the mid, the dequeuer
++ *				under mid_queue_lock or the callback, the
++ *				waiters read it without a lock)
+  *				(Any fields of mid_q_entry that will need protection)
+  ****************************************************************************/
+ 
 diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index a51fcf56d955..f20407f1305b 100644
+index f20407f1305b..bd281adf2ae9 100644
 --- a/fs/smb/client/connect.c
 +++ b/fs/smb/client/connect.c
-@@ -305,6 +305,22 @@ cifs_mark_tcp_ses_conns_for_reconnect(struct TCP_Server_Info *server,
- 	spin_unlock(&cifs_tcp_ses_lock);
- }
- 
-+/*
-+ * Disconnect the transport without releasing it, which wakes up a
-+ * request that is still sending on it under cifs_server_lock().
-+ */
-+void cifs_shutdown_transport(struct TCP_Server_Info *server)
-+{
-+	smbd_shutdown(server);
-+
-+	/*
-+	 * Once the server is visible, only cifsd changes server->ssocket,
-+	 * under cifs_server_lock(), which the other callers hold.
-+	 */
-+	if (server->ssocket)
-+		kernel_sock_shutdown(server->ssocket, SHUT_RDWR);
-+}
-+
- static void
- cifs_abort_connection(struct TCP_Server_Info *server)
- {
-@@ -316,13 +332,10 @@ cifs_abort_connection(struct TCP_Server_Info *server)
- 
- 	/* do not want to be sending data on a socket we are freeing */
- 	cifs_dbg(FYI, "%s: tearing down socket\n", __func__);
-+	/* wake up a request that is still sending, see clean_demultiplex_info() */
-+	cifs_shutdown_transport(server);
- 	cifs_server_lock(server);
- 	if (server->ssocket) {
--		cifs_dbg(FYI, "State: 0x%x Flags: 0x%lx\n", server->ssocket->state,
--			 server->ssocket->flags);
--		kernel_sock_shutdown(server->ssocket, SHUT_WR);
--		cifs_dbg(FYI, "Post shutdown state: 0x%x Flags: 0x%lx\n", server->ssocket->state,
--			 server->ssocket->flags);
- 		sock_release(server->ssocket);
- 		server->ssocket = NULL;
- 	} else if (cifs_rdma_enabled(server)) {
-@@ -360,8 +373,6 @@ cifs_abort_connection(struct TCP_Server_Info *server)
- 
- static bool cifs_tcp_ses_needs_reconnect(struct TCP_Server_Info *server, int num_targets)
- {
--	bool shutdown;
--
- 	spin_lock(&server->srv_lock);
- 	server->nr_targets = num_targets;
- 	if (server->tcpStatus == CifsExiting) {
-@@ -375,24 +386,11 @@ static bool cifs_tcp_ses_needs_reconnect(struct TCP_Server_Info *server, int num
- 	trace_smb3_reconnect(server->current_mid, server->conn_id,
- 			     server->hostname);
- 
--	/*
--	 * Cover cases where sender tasks didn't manage to shutdown the socket
--	 * for some reason.
--	 */
--	shutdown = server->tcpStatus != CifsNeedReconnect ||
--		   server->need_sock_shutdown;
-+	/* cifs_abort_connection() shuts the transport down right after */
- 	server->need_sock_shutdown = false;
- 	server->tcpStatus = CifsNeedReconnect;
- 	spin_unlock(&server->srv_lock);
- 
--	if (shutdown) {
--		cifs_server_lock(server);
--		if (server->ssocket)
--			/* Don't release it here/yet! */
--			kernel_sock_shutdown(server->ssocket, SHUT_RDWR);
--		cifs_server_unlock(server);
--	}
--
- 	return true;
- }
- 
-@@ -401,9 +399,8 @@ static bool cifs_tcp_ses_needs_reconnect(struct TCP_Server_Info *server, int num
-  * server is exiting, cifs_put_tcp_session() wakes up response_q after
-  * setting CifsExiting.
-  *
-- * It's not interruptible on purpose, as cifs_reconnect() is also called
-- * from user processes and a pending signal would remove the delay
-- * between the attempts.
-+ * It's not interruptible, only cifsd reconnects and its wait ends
-+ * once the server is exiting, see above.
-  */
- static void cifs_reconnect_wait_before_retry(struct TCP_Server_Info *server)
- {
-@@ -649,10 +646,6 @@ static void cifs_reconnect_failed(struct TCP_Server_Info *server, bool local)
- 	if (!local)
- 		return;
- 
--	/*
--	 * Not only cifsd, SMB1 also reconnects from cifs_check_receive()
--	 * in the context of a request.
--	 */
- 	atomic_inc(&server->reconnect_local_failures);
- 	wake_up_all(&server->response_q);
- }
-@@ -1434,14 +1427,22 @@ clean_demultiplex_info(struct TCP_Server_Info *server)
- 	 * out of SendReceive.
- 	 */
- 	wake_up_all(&server->request_q);
--	/* give those requests time to exit */
--	msleep(125);
-+	/*
-+	 * The senders use the transport under cifs_server_lock(), so
-+	 * wait for a request that is still sending before releasing it,
-+	 * like cifs_abort_connection() does. It may wait until the
-+	 * connection breaks, e.g. an SMB Direct send for send credits,
-+	 * so disconnect it first.
-+	 */
-+	cifs_shutdown_transport(server);
-+	cifs_server_lock(server);
- 	if (cifs_rdma_enabled(server))
- 		smbd_destroy(server);
- 	if (server->ssocket) {
- 		sock_release(server->ssocket);
- 		server->ssocket = NULL;
- 	}
-+	cifs_server_unlock(server);
- 
- 	if (!list_empty(&server->pending_mid_q)) {
- 		struct mid_q_entry *mid_entry;
+@@ -1194,7 +1194,7 @@ is_smb_response(struct TCP_Server_Info *server, unsigned char type)
+ 			spin_lock(&server->mid_queue_lock);
+ 			list_for_each_entry_safe(mid, nmid, &server->pending_mid_q, qhead) {
+ 				smb_get_mid(mid);
+-				list_move(&mid->qhead, &dispose_list);
++				list_move_tail(&mid->qhead, &dispose_list);
+ 				mid->deleted_from_q = true;
+ 			}
+ 			spin_unlock(&server->mid_queue_lock);
+@@ -1222,10 +1222,28 @@ is_smb_response(struct TCP_Server_Info *server, unsigned char type)
+ 			 * callback. Use MID_RC state which indicates that the
+ 			 * return code should be read from mid_rc member.
+ 			 */
++			/*
++			 * Set the state of all mids before the callbacks,
++			 * like cifs_abort_connection(), so the callback of
++			 * the last mid of a compound doesn't wake up the
++			 * request while an earlier one isn't completed yet.
++			 * Under mid_lock, compound_send_recv() may still be
++			 * setting up the mids, if the server is exiting, see
++			 * __compound_send_recv().
++			 */
++			list_for_each_entry(mid, &dispose_list, qhead) {
++				spin_lock(&mid->mid_lock);
++				mid->mid_rc = mid_rc;
++				/*
++				 * A waiter woken by an unrelated wakeup must
++				 * see mid_rc with MID_RC, pairs with the
++				 * smp_load_acquire() in cifs_sync_mid_result().
++				 */
++				smp_store_release(&mid->mid_state, MID_RC);
++				spin_unlock(&mid->mid_lock);
++			}
+ 			list_for_each_entry_safe(mid, nmid, &dispose_list, qhead) {
+ 				list_del_init(&mid->qhead);
+-				mid->mid_rc = mid_rc;
+-				mid->mid_state = MID_RC;
+ 				mid_execute_callback(server, mid);
+ 				release_mid(server, mid);
+ 			}
 diff --git a/fs/smb/client/smb1transport.c b/fs/smb/client/smb1transport.c
-index 4ba3a3316288..ded475ab8fd7 100644
+index ded475ab8fd7..cd2caa8a71b9 100644
 --- a/fs/smb/client/smb1transport.c
 +++ b/fs/smb/client/smb1transport.c
-@@ -179,7 +179,17 @@ cifs_check_receive(struct mid_q_entry *mid, struct TCP_Server_Info *server,
- 				 rc);
+@@ -94,6 +94,15 @@ static int allocate_mid(struct cifs_ses *ses, struct smb_hdr *in_buf,
+ 	}
+ 	spin_unlock(&ses->ses_lock);
  
- 			if (!(server->sec_mode & SECMODE_SIGN_REQUIRED)) {
--				cifs_reconnect(server, true);
-+				/*
-+				 * Let cifsd reconnect, it's the only one that
-+				 * changes the transport.
-+				 * cond_sock_shutdown() only shuts it down, if
-+				 * cifsd didn't start the reconnect meanwhile,
-+				 * which may already use a new socket.
-+				 */
-+				cifs_signal_cifsd_for_reconnect(server, false);
-+				cifs_server_lock(server);
-+				cond_sock_shutdown(server);
-+				cifs_server_unlock(server);
- 				return rc;
- 			}
- 		}
-diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
-index df49788d5d65..34f9db96ad78 100644
---- a/fs/smb/client/smbdirect.c
-+++ b/fs/smb/client/smbdirect.c
-@@ -411,6 +411,21 @@ static void smbd_put_socket(struct smbdirect_socket *sc)
- }
- 
- /*
-+ * Disconnect the connection without destroying it, this wakes up a
-+ * sender that waits in smbd_send(), e.g. for send credits.
-+ */
-+void smbd_shutdown(struct TCP_Server_Info *server)
-+{
-+	struct smbdirect_socket *sc = smbd_get_socket(server);
++	/*
++	 * Like smb2_get_mid_entry(), clean_demultiplex_info() sets
++	 * CifsExiting before it takes cifs_server_lock(), which we hold,
++	 * and then dequeues the pending mids without it, a mid queued
++	 * afterwards would never be completed.
++	 */
++	if (READ_ONCE(ses->server->tcpStatus) == CifsExiting)
++		return -ENOENT;
 +
-+	if (!sc)
-+		return;
-+
-+	smbdirect_socket_shutdown(sc);
-+	smbd_put_socket(sc);
-+}
-+
-+/*
-  * Copy the current smbdirect socket parameters into *sp, so each caller
-  * gets its own stable snapshot. server->smbd_conn and its socket can be
-  * destroyed at any time, so we can't return a pointer into the socket,
-diff --git a/fs/smb/client/smbdirect.h b/fs/smb/client/smbdirect.h
-index ba67bddf5907..ae8ac65fb32c 100644
---- a/fs/smb/client/smbdirect.h
-+++ b/fs/smb/client/smbdirect.h
-@@ -40,6 +40,7 @@ int smbd_get_parameters(struct TCP_Server_Info *server,
- int smbd_reconnect(struct TCP_Server_Info *server);
- /* Destroy SMBDirect session */
- void smbd_destroy(struct TCP_Server_Info *server);
-+void smbd_shutdown(struct TCP_Server_Info *server);
- 
- /* Interface for carrying upper layer I/O through send/recv */
- int smbd_recv(struct smbd_connection *info, struct msghdr *msg);
-@@ -65,6 +66,7 @@ static inline void smbd_set_connection(struct TCP_Server_Info *server,
- 				       struct smbd_connection *info) {}
- static inline int smbd_reconnect(struct TCP_Server_Info *server) {return -1; }
- static inline void smbd_destroy(struct TCP_Server_Info *server) {}
-+static inline void smbd_shutdown(struct TCP_Server_Info *server) {}
- static inline int smbd_recv(struct smbd_connection *info, struct msghdr *msg) {return -1; }
- static inline int smbd_send(struct TCP_Server_Info *server, int num_rqst, struct smb_rqst *rqst) {return -1; }
- #endif
+ 	*ppmidQ = alloc_mid(in_buf, ses->server);
+ 	if (*ppmidQ == NULL)
+ 		return -ENOMEM;
 diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-index 077630e9d062..744e26d55286 100644
+index 744e26d55286..50dfaa915a3a 100644
 --- a/fs/smb/client/transport.c
 +++ b/fs/smb/client/transport.c
-@@ -237,6 +237,7 @@ smb_send_kvec(struct TCP_Server_Info *server, struct msghdr *smb_msg,
- 	int rc = 0;
- 	int retries = 0;
- 	struct socket *ssocket = server->ssocket;
-+	enum statusEnum status;
+@@ -960,7 +960,11 @@ int cifs_sync_mid_result(struct mid_q_entry *mid, struct TCP_Server_Info *server
+ 		 __func__, le16_to_cpu(mid->command), mid->mid, mid->mid_state);
  
- 	*sent = 0;
+ 	spin_lock(&server->mid_queue_lock);
+-	switch (mid->mid_state) {
++	/*
++	 * Pairs with the smp_store_release() of MID_RC in
++	 * is_smb_response(), which sets mid_rc before.
++	 */
++	switch (smp_load_acquire(&mid->mid_state)) {
+ 	case MID_RESPONSE_READY:
+ 		spin_unlock(&server->mid_queue_lock);
+ 		return rc;
+@@ -1104,6 +1108,7 @@ __compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
+ 		{ .value = 0, .instance = 0 }
+ 	};
+ 	unsigned int instance;
++	bool handed_over = false;
+ 	char *buf;
  
-@@ -266,13 +267,21 @@ smb_send_kvec(struct TCP_Server_Info *server, struct msghdr *smb_msg,
- 			rc = sock_sendmsg(ssocket, smb_msg);
+ 	optype = flags & CIFS_OP_MASK;
+@@ -1178,40 +1183,110 @@ __compound_send_recv(const unsigned int xid, struct cifs_ses *ses,
+ 		}
  
- 		/*
--		 * If need to reconnect, blame it for any non-interrupt error
--		 * and bail out early, even if -EAGAIN;  reconnect will never
--		 * happen in parallel as cifs_reconnect() needs server mutex
--		 * (which we're already holding), so it's pointless to retry.
-+		 * If need to reconnect or the server is exiting, blame it
-+		 * for any non-interrupt error and bail out early, even if
-+		 * -EAGAIN; the transport may have been shut down for the
-+		 * reconnect or the exit on purpose, which doesn't need the
-+		 * server mutex, while releasing and replacing it does, which
-+		 * we're holding, so it's pointless to retry, cifsd may wait
-+		 * for the mutex. The exception is ip_rfc1001_connect(), which
-+		 * cifsd calls during the reconnect on a new socket, which
-+		 * isn't shut down, there an -EAGAIN after the send timeout
-+		 * isn't retried either.
- 		 */
-+		status = READ_ONCE(server->tcpStatus);
- 		if (unlikely(rc <= 0 && !is_interrupt_error(rc) &&
--			     READ_ONCE(server->tcpStatus) == CifsNeedReconnect))
-+			     (status == CifsNeedReconnect ||
-+			      status == CifsExiting)))
- 			return -ECONNRESET;
+ 		mid[i]->sr_flags = flags;
+-		mid[i]->mid_state = MID_REQUEST_SUBMITTED;
+ 		mid[i]->optype = optype;
+-		/*
+-		 * Invoke callback for every part of the compound chain
+-		 * to calculate credits properly. Wake up this thread only when
+-		 * the last element is received.
+-		 */
+-		if (i < num_rqst - 1)
+-			mid[i]->callback = cifs_compound_callback;
+-		else
+-			mid[i]->callback = cifs_compound_last_callback;
++	}
++
++	/*
++	 * The mids are already on pending_mid_q. An exiting
++	 * clean_demultiplex_info() and cifs_abort_connection() only
++	 * dequeue them after they took cifs_server_lock(), which we hold
++	 * since the setup, and the setup doesn't queue them once the
++	 * server is exiting. But is_smb_response() dequeues the pending
++	 * mids without that lock for an RFC1002 negative session
++	 * response and completes them with MID_RC, normally only after
++	 * its reconnect took the lock, but right away if the server is
++	 * exiting. It sets MID_RC under mid_lock, and the callback is
++	 * cleared under mid_lock before it's called, see
++	 * mid_execute_callback(). So only move a mid that is still
++	 * MID_REQUEST_ALLOCATED to MID_REQUEST_SUBMITTED, and install
++	 * our callback as long as the callback didn't run yet, so that
++	 * it returns the credits. If an exiting is_smb_response()
++	 * already ran the default callback, the credit of that mid is
++	 * lost, which doesn't matter on a server that goes away.
++	 */
++	for (i = 0; i < num_rqst; i++) {
++		spin_lock(&mid[i]->mid_lock);
++		if (mid[i]->mid_state == MID_REQUEST_ALLOCATED)
++			mid[i]->mid_state = MID_REQUEST_SUBMITTED;
++		if (mid[i]->callback) {
++			/*
++			 * Invoke callback for every part of the compound
++			 * chain to calculate credits properly. Wake up
++			 * this thread only when the last element is
++			 * received.
++			 */
++			if (i < num_rqst - 1)
++				mid[i]->callback = cifs_compound_callback;
++			else
++				mid[i]->callback = cifs_compound_last_callback;
++		}
++		spin_unlock(&mid[i]->mid_lock);
+ 	}
+ 	rc = smb_send_rqst(server, num_rqst, rqst, flags);
  
- 		if (rc == -EAGAIN) {
-@@ -341,6 +350,7 @@ int __smb_send_rqst(struct TCP_Server_Info *server, int num_rqst,
- 	struct socket *ssocket = server->ssocket;
- 	struct msghdr smb_msg = {};
- 	__be32 rfc1002_marker;
-+	enum statusEnum status;
+ 	for (i = 0; i < num_rqst; i++)
+ 		cifs_save_when_sent(mid[i]);
  
- 	cifs_in_send_inc(server);
- 	if (cifs_rdma_enabled(server)) {
-@@ -348,6 +358,7 @@ int __smb_send_rqst(struct TCP_Server_Info *server, int num_rqst,
- 		rc = -EAGAIN;
- 		if (server->smbd_conn)
- 			rc = smbd_send(server, num_rqst, rqst);
-+		status = READ_ONCE(server->tcpStatus);
- 		goto smbd_done;
+-	if (rc < 0) {
+-		revert_current_mid(server, num_rqst);
+-		server->sequence_number -= 2;
++	if (rc < 0 || (flags & CIFS_NO_SRV_RSP)) {
++		bool send_failed = rc < 0;
++
++		/*
++		 * Like in __cifs_call_async(), the send may fail after
++		 * the requests reached the server, e.g. -EAGAIN from
++		 * smbd_send() after they were posted, then the
++		 * demultiplex thread may already have found or dequeued
++		 * a mid and called its callback, which returns the
++		 * credits of the response, or got an interim response.
++		 * The same can happen to an oplock release without a
++		 * response (CIFS_NO_SRV_RSP, only used by SMB1, where
++		 * the demultiplex thread always dequeues a mid it found
++		 * or reconnects) after a successful send. Only if that
++		 * didn't happen for any of them, we remove them and
++		 * return the credits below. Otherwise we wait for the
++		 * callbacks, which return them, like after a successful
++		 * send, after a failed send the reconnect we ask for
++		 * completes the remaining mids.
++		 */
++		spin_lock(&server->mid_queue_lock);
+ 		for (i = 0; i < num_rqst; i++) {
+-			delete_mid(server, mid[i]);
+-			cancelled_mid[i] = true;
++			/* only the reference of the request */
++			if (cifs_mid_handed_over_locked(server, mid[i], 1))
++				handed_over = true;
+ 		}
+-		cond_sock_shutdown(server);
++		if (!handed_over) {
++			for (i = 0; i < num_rqst; i++)
++				__delete_mid_locked(server, mid[i]);
++		}
++		spin_unlock(&server->mid_queue_lock);
++
++		if (handed_over) {
++			cifs_server_dbg(FYI, "send returned %d, but a mid was already handed over\n",
++					rc);
++			if (send_failed)
++				cifs_signal_cifsd_for_reconnect(server, false);
++			rc = 0;
++		} else {
++			if (send_failed) {
++				revert_current_mid(server, num_rqst);
++				server->sequence_number -= 2;
++			}
++			for (i = 0; i < num_rqst; i++) {
++				release_mid(server, mid[i]);
++				cancelled_mid[i] = true;
++			}
++		}
++		if (send_failed)
++			cond_sock_shutdown(server);
  	}
  
-@@ -445,6 +456,9 @@ int __smb_send_rqst(struct TCP_Server_Info *server, int num_rqst,
- 	/* uncork it */
- 	tcp_sock_set_cork(ssocket->sk, false);
+ 	cifs_server_unlock(server);
  
-+	/* after the send, before the partial send below signals cifsd */
-+	status = READ_ONCE(server->tcpStatus);
-+
- 	if ((total_len > 0) && (total_len != send_length)) {
- 		cifs_dbg(FYI, "partial send (wanted=%u sent=%zu): terminating session\n",
- 			 send_length, total_len);
-@@ -464,8 +478,14 @@ int __smb_send_rqst(struct TCP_Server_Info *server, int num_rqst,
- 	 * to retry the connection and hope it goes away.
+ 	/*
+-	 * If sending failed for some reason or it is an oplock break that we
+-	 * will not receive a response to - return credits back
++	 * Return the credits of the removed mids, after a failed send or
++	 * for an oplock release that we will not receive a response to,
++	 * the callbacks of handed over mids return them.
  	 */
- 	if (rc < 0 && rc != -EINTR && rc != -EAGAIN) {
--		cifs_server_dbg(VFS, "Error %d sending data on socket to server\n",
--			 rc);
-+		/*
-+		 * If a reconnect or the exit was started by the time the
-+		 * send failed, the transport was most likely shut down on
-+		 * purpose, that's not worth an error message.
-+		 */
-+		if (status != CifsNeedReconnect && status != CifsExiting)
-+			cifs_server_dbg(VFS, "Error %d sending data on socket to server\n",
-+					rc);
- 		rc = -ECONNABORTED;
- 		cifs_signal_cifsd_for_reconnect(server, false);
- 	} else if (rc > 0)
-@@ -762,7 +782,7 @@ int wait_for_response(struct TCP_Server_Info *server, struct mid_q_entry *mid)
- 	return 0;
- }
- 
--static void cond_sock_shutdown(struct TCP_Server_Info *server)
-+void cond_sock_shutdown(struct TCP_Server_Info *server)
- {
- 	bool shutdown;
- 
-@@ -773,13 +793,13 @@ static void cond_sock_shutdown(struct TCP_Server_Info *server)
- 	 * No need to check status, ->need_sock_shutdown is only set when it's
- 	 * CifsNeedReconnect.
- 	 */
--	shutdown = server->need_sock_shutdown && server->ssocket;
-+	shutdown = server->need_sock_shutdown;
- 	server->need_sock_shutdown = false;
- 	spin_unlock(&server->srv_lock);
- 
-+	/* Don't release it here/yet! */
- 	if (shutdown)
--		/* Don't release it here/yet! */
--		kernel_sock_shutdown(server->ssocket, SHUT_RDWR);
-+		cifs_shutdown_transport(server);
- }
- 
- static int
+-	if (rc < 0 || (flags & CIFS_NO_SRV_RSP)) {
++	if (rc < 0 || (!handed_over && (flags & CIFS_NO_SRV_RSP))) {
+ 		for (i = 0; i < num_rqst; i++)
+ 			add_credits(server, &credits[i], optype);
+ 		goto out;
 -- 
 2.43.0
 
