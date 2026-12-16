@@ -1,102 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421542;
-	b=eI3mI8CHdjDq3S3Ki2FBd2xAKYHQ/bk+/vReEKcfWpakQPxsdQ47g4LwvCRF1ciAY/vK
-	 76o7cPc8RUFEcU4HW8CrGcX/qBBPbLXO+alUaR7wlqPETXMdcJn99ushTBDHu9x8qlQ1g
-	 GAFUy0JF0cJFCLwuvo/GTg4StQIwy1k0xJkujYd9JIXHcXS3BrK1Gtm0sSE0zG8U8xd7y
-	 hFRIjofEoz9RV8x/zMvzfNL+tYfWUkTU+mp5SNT5sD6s2y8cvOKivlBwxmMgqtp/5IJnF
-	 Ua9jaDzoGj8x8p09uta8IFq7jGiSSiSRt2euw5JMPCioTmFsgvr+xa+akbk6aN8KntQ==
+	t=1797421668;
+	b=cqu5bZ6+DYErdWeqAthpth7bLD0nRY1RK+kZfVTUQffFIIy6jXdNi81tG9MSl3+xSvTE
+	 ucgSNP6ZtNoG3aF1shhbuooaOFtxg7QgvAURO5qtvL+Vf6xl6hA9U+PnmZG/2NAzZvEP6
+	 WhpE8iq7fAjJVxUCUHi7v3FS2tkmFKmpQ6eSbCIFDwprduXGqPpUqNu4W5hh8VFm3/yeK
+	 UqtFolEDkORmgTvRtTJJJofXKADQka1tNMBNsMhEKzDovkuxBdAyzG8TGpKSjIe9FRDem
+	 BNvhrRWq4Bpxazg8baPAwdhlC295+j6u3/Y6VQhnYvbTDPDVYj86ddFi/NVMbot8fAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421542;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=6hAy/VuHvMar5yonYCfkQXYYmrvrPeEgfNgL60R4ZFY=;
-	b=JrsxRlIorAjtBlIYbwGEcYO4VKZR8nA2DWPL8xX1MqRWzxAHvKtTiFuHdVEDTif8mZPZ
-	 GyGI/AH3rNwuazoAlF2BZ8jExdhyKI6K1IgJ5k89v8IJX7L/c7xZB8qXJt0+nFrcy88+L
-	 dtBbN2ddOX8YJB67Qir0RR2mAlOyP4PE/FOeG0pUAXFlyFb3FnFXdgmCpW2Vby8ViSgG0
-	 Z4RC7vXuLZWPaIIMRO+M39+YmATuTMox1why1ys+sr07hVmOiquYbNz/x5lUM5NDUqTdV
-	 Z0T8bXuo8COy0gwIhxB/7wRczZMKgo//rEVQwqf0hF/eotwvoY24HTDxpiXZfo4QufQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421668;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Z3TcrSrwOvNTWx/Btl1x6SHtuJYJzsVJ/Ju5KzOBjrY=;
+	b=sP96M07+eOVJUjRuig+DHX6efVLqILwO60vYrEQzhXuqtugrMYptVJIlYX0sUI82DYX9
+	 SAMuLf6swDE17dHn1sMXIyaQknECjatlqSSoFYeA6mpuy8D9nfhjOhlpqFyp/EkcHZ80y
+	 CwMDcDwH3R+1c1AnQo6fjWSymDdk8gM9D18vlWft2VQGlqr7XCr7gvA4PCVQp1BYCEnrd
+	 QGwcMwuXIjohsk1oXgJyrs+qifs6GorBAsq7B5gmTejboW+frviVinEtlGKy2s3eQvpTK
+	 O5IQ4G8thjE4XTKAvvXEH2UAbpP5k58+TxN76LHP+EDSWBnrv7iS7OsKqzdLA1RDzaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TjlFQhC+;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE4B9606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:45:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE4B9606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TjlFQhC+
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48e47347279so1340746f8f.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:45:41 -0800 (PST)
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 69760606A31D;
+	Wed, 16 Dec 2026 11:47:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69760606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797421540; x=1798026340; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=6hAy/VuHvMar5yonYCfkQXYYmrvrPeEgfNgL60R4ZFY=;
-        b=TjlFQhC+Ifshf5jYX4RYHsxnfnaC15YKlD9OXEZ4QULEALd/TFEYGZu/hvIMS+VO7v
-         6Xk9KowVk5Y6QJuJq7m74PqI852/7HLARQ8VFYL7XLbbCwkREpCl9ahHCgud3H91V0Sa
-         S0qN27DckOZSgW55uQYc4Y+Fqx3xATpsWHou5LWPrMwleYFevGVen/ZX+1PFXTozw799
-         e07SoAaaXTWqtSJttIKfquWhw0vDqD9PJQJXF2j3iRYBBm8U+IT1uW0+IeyWAYxzaLiL
-         flFJtbsHtTYaenR5LfiMLTK2tZxX1hNGTC5JnG75PNxDYKmUSas7Y91aEf4IVg3uvcG6
-         FF6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797421540; x=1798026340;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6hAy/VuHvMar5yonYCfkQXYYmrvrPeEgfNgL60R4ZFY=;
-        b=GRSfNQC5K8LHbiBRRqVzIIRZcJ1LlK31fWFmNf6c/eYwlHNcAwaeOchG3pBd8fXNW+
-         bQ5UgP5Gdf6fP64mod+jTPoOZuvlGVNUEtW7OvZbHbK0a721dbM8O1jXt0W2D8aSAou6
-         maAq3z4s11Wk/oL0JeKfjmkWMOznDFou9xEmHy5AuZ56Xr6gM5qPBrdTc3VG5FKEKUF8
-         3drELcgBTDRS3kryYVkhu1HFAVO5uYjsiO9GM5FR9JQpsXDBlfUJevVtM1HGiAXCe1tk
-         5eMUFq23QGoDzLWUuQmfDsAiIirXKtm0jnL3Ia+6XI7YOZnxAFr9tpDc9Xh1ag0zrhM0
-         sNlg==
-X-Forwarded-Encrypted: i=1; AL+hErHbiJGnDD2oQ+Et+VXf7Z5qyY3IUbPjcAkgP+0Lj2xOQnPrvaePv7XI/9Bkxzh6VkUAG6uzLhw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHuW7QNWrS3T9NMpc+ShyuRFEXxozZa+bCCsBiamP9xSNL9//Yv
-	S7MvAqBY46SMrhZ5CCgP3Dvtl4mAtTueTrxvwNZx5dUq5eUIXGQwstntDNyKsDRGfLv8
-X-Gm-Gg: AZFdTZesBk3s3sEoYIvxHQqDumaA+9AEdcD/eW0GzsUHAnAr4qgOfbIB1zf9Cy/O80c
-	3NEJkXXyzqPP+5gTrOmZZo/KiJ1M3hIL9ntGl7wZYcIE1lGaQdWJBjDFMpDsB0oLCzhN+yyISGC
-	q+3TRiUe+jm599Vf/PmSu9laRK0ghrf7oQ2ou2cbE52a6njAkLb9AdmMe0eFMg31Um3v4Ofl/Aq
-	F144uPvhdlU9O0f+86IzxDvVNxrleVPvOlCSdq761TCIGfAZCX9GS32MR4uWCpyRCq8b0wCwW+i
-	M+z2kMHnGH1FnKm1CMCB8wnJQo+vlC/P1AGbqg0qnI2f5KOLjRXJxsT7XZVXfXzEiMlpyZRnx7c
-	OWhKkCVWddEZ4TA41Lmq5XlL+rV9zg+GxR46qJqVIJfqRoLV0xE1VVh7k3b9xBLG8T/dAZwB+/A
-	eLIxyy26oDhtalS2z2adJ0cHAlkYTv7QuhkiYOSijtc7k5f2PCBItmpVSdAR4RUq1Rky/sH2AIG
-	AQ1hSZGJouSCsXCsLJKtp/nbk76Lx1NMTcjThx8ZbxZ+VrmYJ1sB6NZEigxxeGMQN7y2+ENVh0I
-	Dhl9Ef4vaikPqoVM0/MVLzapb4HNtuk1cBDJAprTZW5xp7HKeTnR2oVcmOk2ws31V4rjHwP7YjJ
-	0o8hKofSy
-X-Received: by 2002:a05:6000:38f:b0:4ea:ee80:7fb1 with SMTP id ffacd0b85a97d-4eaee808109mr2529301f8f.44.1797421537122;
-        Wed, 16 Dec 2026 03:45:37 -0800 (PST)
-Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccc00b5sm5375998f8f.59.2026.12.16.03.45.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:45:36 -0800 (PST)
-Message-ID: <32bdbc6d0c4b199359326124160dab8fe310d320.camel@amutable.com>
-Subject: Re: [PATCH RFC v5 1/9] xattr: retry inserting simple xattrs while
- the hashtable is resized
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
- Jann Horn <jannh@google.com>
-Cc: Alexander Mikhalitsyn <alexander@mihalicyn.com>, Alexander Viro
-	 <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	linux-kernel@vger.kernel.org, Lennart Poettering <lennart@poettering.net>, 
-	stable@vger.kernel.org
-Date: Wed, 16 Dec 2026 12:45:34 +0100
-In-Reply-To: <20261207-work-pidfs-inode-owner-v5-1-0ed934e3fd23@kernel.org>
-References: <20261207-work-pidfs-inode-owner-v5-0-0ed934e3fd23@kernel.org>
-	 <20261207-work-pidfs-inode-owner-v5-1-0ed934e3fd23@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=Z3TcrSrwOv
+	NTWx/Btl1x6SHtuJYJzsVJ/Ju5KzOBjrY=; b=CQbrqB4JYhl6SsNNVWl9M0TlR4
+	KJVIDw/A4BXIFWkHoHxnRySiK1QYfnFb3PDnrNbyEukbfmvZUkdSt+40QC0IodZx
+	mTeOCC894fKav0tuuMWckKQd0uEqaw+1BYh83BG/oCO8aiv6XD0Sy39qFIi3BvSV
+	j00vy2f0TZ+BW/Iyg=
+Received: from stu.xidian.edu.cn (unknown [113.200.174.75])
+	by hzbj-edu-front-4.icoremail.net (Coremail) with UTF8SMTPA id BrQMCkDGj8lXeiJrJbJZAA--.20396S2;
+	Wed, 16 Dec 2026 19:47:36 +0800 (CST)
+From: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Jeff Hugo <jeff.hugo@oss.qualcomm.com>,
+	mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>
+Subject: [PATCH] bus: mhi: host: pci_generic: free saved PCI state on error and removal
+Date: Wed, 16 Dec 2026 19:47:34 +0800
+Message-Id: <20261216114735.115062-1-26031212453@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,104 +58,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BrQMCkDGj8lXeiJrJbJZAA--.20396S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Zw1fCFW3uFWkXr15WrWktFb_yoW8tw17pF
+	s5ur4YkrZ3JrWUta1DKay2yrn8Gws2vryUCry7Gw1jqF9xtryqqrWv9FyYgF17C3929ay7
+	A3W5G34UWayvvF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r
+	18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vI
+	r41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r4kMxAIw28IcxkI7VAKI48JMxC20s
+	026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_
+	JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14
+	v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xva
+	j40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVWUJV
+	W8JbIYCTnIWIevJa73UjIFyTuYvjxU4TKZDUUUU
+X-CM-SenderInfo: yswqjiqsrskkut6v33wo0lvxldqovvfxof0/1tbiAgUJBWshVOCBVAACsi
 
-On Mon, 2026-12-07 at 15:36 +0100, Christian Brauner wrote:
-> Setting user.* xattrs on sockets fails with EBUSY when enough
-> processes
-> do it at the same time. With 16 processes each setting and removing
-> an
-> xattr on its own socket for 10 seconds fsetxattr() failed in 11 of
-> them:
->=20
-> =C2=A0 task 14 iteration 101445: fsetxattr: Device or resource busy
-> =C2=A0 task 5 iteration 463913: fsetxattr: Device or resource busy
->=20
-> Since commit 1e7cd8a53b72 ("simpe_xattr: use per-sb cache") all
-> simple
-> xattrs of a superblock live in a single hashtable. For sockfs that's
-> one
-> table for all sockets on the system. rhashtable_insert_fast() fails
-> with
-> -EBUSY if it races with a resize of the table. When the table it
-> inserts
-> into is above 100% load it wants to grow it. But if a concurrent
-> removal
-> has brought the table back below 75% by then and another resize is
-> still in progress it gives up. Before the switch to a shared table
-> writers to a table were serialized so the number of elements couldn't
-> change underneath an insertion. Now any user can make other users'
-> setxattr() calls fail. Automatic shrinking makes it a lot more likely
-> as
-> constant insertions and removals keep the table resizing.
->=20
-> The failure is transient. Retry the insertion just like
-> lib/test_rhashtable.c does. All callers can sleep as they allocate
-> the
-> xattr with GFP_KERNEL.
->=20
-> Fixes: 1e7cd8a53b72 ("simpe_xattr: use per-sb cache")
-> Cc: stable@vger.kernel.org=C2=A0# v7.2+
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+mhi_pci_probe() saves a copy of the PCI configuration for recovery
+and reset. pci_load_saved_state() leaves the copy intact so it can be
+reused. The driver never frees it, even when probe fails after saving
+the state. In one test kmemleak reported:
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+  unreferenced object (size 96):
+    backtrace:
+      pci_store_saved_state+0x100/0x220
+      mhi_pci_probe+0xce1/0x1510
 
-> ---
-> =C2=A0fs/xattr.c | 22 ++++++++++++++++++----
-> =C2=A01 file changed, 18 insertions(+), 4 deletions(-)
->=20
-> diff --git a/fs/xattr.c b/fs/xattr.c
-> index 0705801a62cc..9e55a1a0bc8b 100644
-> --- a/fs/xattr.c
-> +++ b/fs/xattr.c
-> @@ -1313,6 +1313,22 @@ static const struct rhashtable_params
-> simple_xattr_params =3D {
-> =C2=A0	.automatic_shrinking =3D true,
-> =C2=A0};
-> =C2=A0
-> +/*
-> + * rhashtable_insert_fast() fails with -EBUSY if it races with a
-> resize of
-> + * the table. That's transient so just try again.
-> + */
-> +static int simple_xattr_insert(struct rhashtable *ht, struct
-> simple_xattr *xattr)
-> +{
-> +	int err;
-> +
-> +	for (;;) {
-> +		err =3D rhashtable_insert_fast(ht, &xattr->hash_node,
-> simple_xattr_params);
-> +		if (err !=3D -EBUSY)
-> +			return err;
-> +		cond_resched();
-> +	}
-> +}
-> +
-> =C2=A0/**
-> =C2=A0 * simple_xattr_get - get an xattr object
-> =C2=A0 * @cache: anchor for the hash table
-> @@ -1485,9 +1501,7 @@ struct simple_xattr *simple_xattr_set(struct
-> simple_xattr_cache *cache, struct l
-> =C2=A0		 * new value simply insert it.
-> =C2=A0		 */
-> =C2=A0		if (new_xattr) {
-> -			err =3D rhashtable_insert_fast(ht,
-> -						=C2=A0=C2=A0=C2=A0=C2=A0 &new_xattr-
-> >hash_node,
-> -						=C2=A0=C2=A0=C2=A0=C2=A0
-> simple_xattr_params);
-> +			err =3D simple_xattr_insert(ht, new_xattr);
-> =C2=A0			if (err)
-> =C2=A0				return ERR_PTR(err);
-> =C2=A0
-> @@ -1673,7 +1687,7 @@ int simple_xattr_add(struct simple_xattr_cache
-> *cache, struct list_head *xattrs,
-> =C2=A0		return PTR_ERR(ht);
-> =C2=A0
-> =C2=A0	new_xattr->parent =3D xattrs;
-> -	err =3D rhashtable_insert_fast(ht, &new_xattr->hash_node,
-> simple_xattr_params);
-> +	err =3D simple_xattr_insert(ht, new_xattr);
-> =C2=A0	if (err)
-> =C2=A0		return err;
-> =C2=A0
+Free mhi_pdev->pci_state in mhi_pci_remove() after unregistering the MHI
+controller and on the mhi_pci_probe() error unwind paths.
+
+Found with syzkaller in QEMU. Compile-tested on x86-64 with W=1.
+The fix has not been runtime-tested.
+
+Fixes: 8ccc3279fcad ("mhi: pci_generic: Add support for reset")
+Cc: stable@vger.kernel.org
+Assisted-by: LLM
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Xincheng Wang <26031212453@stu.xidian.edu.cn>
+---
+ drivers/bus/mhi/host/pci_generic.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/bus/mhi/host/pci_generic.c b/drivers/bus/mhi/host/pci_generic.c
+index b636e2c23..30fff82fc 100644
+--- a/drivers/bus/mhi/host/pci_generic.c
++++ b/drivers/bus/mhi/host/pci_generic.c
+@@ -14,6 +14,7 @@
+ #include <linux/module.h>
+ #include <linux/pci.h>
+ #include <linux/pm_runtime.h>
++#include <linux/slab.h>
+ #include <linux/timer.h>
+ #include <linux/workqueue.h>
+ 
+@@ -1440,7 +1441,7 @@ static int mhi_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 
+ 	err = mhi_register_controller(mhi_cntrl, mhi_cntrl_config);
+ 	if (err)
+-		return err;
++		goto err_free_state;
+ 
+ 	/* MHI bus does not power up the controller by default */
+ 	err = mhi_prepare_for_power_up(mhi_cntrl);
+@@ -1475,6 +1476,8 @@ static int mhi_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+ 	mhi_unprepare_after_power_down(mhi_cntrl);
+ err_unregister:
+ 	mhi_unregister_controller(mhi_cntrl);
++err_free_state:
++	kfree(mhi_pdev->pci_state);
+ 
+ 	return err;
+ }
+@@ -1504,6 +1507,7 @@ static void mhi_pci_remove(struct pci_dev *pdev)
+ 		mhi_soc_reset(mhi_cntrl);
+ 
+ 	mhi_unregister_controller(mhi_cntrl);
++	kfree(mhi_pdev->pci_state);
+ }
+ 
+ static void mhi_pci_shutdown(struct pci_dev *pdev)
+-- 
+2.34.1
+
