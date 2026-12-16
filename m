@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436745;
-	b=q38+lCSK62v54eimATrjPp/5s0t0LpFj8y2HL2nFINg9hn1th6qQU5oFnxCGYV98uFyL
-	 kDDikg/RQTxvan/FHXUbXdSbKlU2JwSgHD+WN033SdJn8wcmAiPNhpQkBt1BxPXODFGna
-	 Dz+97KdwFnoX46xFhgcQu2EMNI/bGqSonBkxIQ13I+XgrakE09bUG45dsZPCWVauR3lZv
-	 urmoEGfSX8fVU8BYcDP+zRtljbKPgfuvjN6+Xe+dyxfUnUdY8LPDIG9PkpR/aSLciUKyY
-	 A927wHihpJsvKMd8LTrSFBClTRBwLdnEUlVtmiFBYwLwd5hg8c4fYR4pSnhnrB13SnQ==
+	t=1797436746;
+	b=d3azfUPTL6Xz9K1YLhl/NVCmrbjEbau87crJuUpkNoRJGOIJBYzVkJkrXJZDnMUE0U78
+	 LXXmZKQgJ6lobxGEMZ26a1Fq3CqpnK7H7DHhw79ZPbDmWhNCvM5kacl3Z9COPP0A1sZI9
+	 ddoYpSWwi+mOSxfBJX18ZdspuRNVFGID0Zvf6zqkBPfwnrq67qhXZaVH21OfVNGGgeUC8
+	 UR7cjvLq8gb0hc9xS3FmkiM5IZqiDTVEY97IB9n8CPqFR9I+YMA+QG1me13OuHUKWbdR+
+	 D6Ph+BSjo7/JI0XbI5W+mbQSV8twflB9ZVnk18CcpPlRLlUGQPXo73fyT77aVtaBG3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436745;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=YuMoVJcg6pR6t5Uj656y1/3ycaPTtF1/y46ArCoQWKE=;
-	b=QTgucByE40FmAdh24dKAvG4vMLh2rrcm3R7qqj8rjeAx+kVi0Z2I6kpvDryRGBWY7s3+
-	 rg9TV2AbbTMRwMouJz0hSYt+Vng8KqKJlf79fkmU+SxBh4k6DxzXiXc6k369VU0StYNd4
-	 3YibxhhN+uZMlS7B/NASMXCaoa6KHIqhqD51ZRBywEKbZp5LwzIqMqbBlx0J3n4QuVEy9
-	 xx33WpK8II4VrMjrj/t2txTRo7lQtUm2CGF0N3hLBQpFecrEcuabO3U6k+u18dcb2d/4k
-	 Q74w3uX8605jPohDWNyQRrIYn4vdJNcUNxPVUaErctKm8+8Ekz/pEB80Gxts9J0sQuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436746;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Content-Type:
+	 MIME-Version:Content-Transfer-Encoding:Subject:From:To:Cc:Reply-To:
+	 Date:Message-ID;
+	bh=AMylSktDCGHPkKiwCOP8xs7HwS8sWF61YvRtuP7ejIU=;
+	b=hTpWNGw2C7+o2SQOztxW35IuZ6CtT8X4h9PMSA55Azu/vmselKqzrUIpglSu+mYXLIIy
+	 aZ1agOwj5xzWFoqzqXgn89976fhguG+HJWdDXcTHh60GjY9QWxhJZjXjpDzSJIinNum/I
+	 zU6f10oqv3vlSoKauof1GqREzc4dczaqIAuT+gG1tTulDvc8OVUbi/kz8ayOZ7+7z+UHI
+	 k2mUeQxseZwY3M42YVFKVeq0p9CaxBMFOrWdWSbANaqo4Qs3oHAzgLEFRB7U3C0N5upwD
+	 xYmB117hFdlu43a4lEPUzKvVz5uX4uekhs9Ftp47+Q7CAf/JsCQoTnlt+n3Z73NLS0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gca1Ol81;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernelci.org;
+	spf=pass smtp.mailfrom=kernelci.org;
+	dkim=pass header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=LeFzvf49;
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC46F606A320;
-	Wed, 16 Dec 2026 15:59:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07A8606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:59:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B07A8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernelci.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernelci.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=gca1Ol81
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 170AF1F00936;
-	Wed, 16 Dec 2026 15:59:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436745;
-	bh=YuMoVJcg6pR6t5Uj656y1/3ycaPTtF1/y46ArCoQWKE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gca1Ol81gpN8xvLlkNfkdMoMicbI6zzaVWdrbXLyRvqi6VjMYzbfQNe9e8UzAwD9b
-	 swBEal71zbFfo7POY2iJxM6rJwzEf790aRsWaM5nFz1VkSMMECNxy3pbhxBPhniUve
-	 /8V+sTHaPgUv50LDeLUOBvZh/Tg4I9N6KeVH10Fk=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	=?UTF-8?q?Tom=C3=A1s=20Senart?= <ts@perfloop.ai>,
-	Jens Axboe <axboe@kernel.dk>
-Subject: [PATCH 6.18 043/986] io_uring/net: recheck buffer exhaustion after bundled receives
-Date: Wed, 16 Dec 2026 15:38:22 +0100
-Message-ID: <20261216145330.587302382@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-References: <20261216145329.350441726@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key, unprotected) header.d=kernelci.org header.i=@kernelci.org header.a=rsa-sha256 header.s=google header.b=LeFzvf49
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a456f1491so5835880eec.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:59:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernelci.org; s=google; t=1797436745; x=1798041545; darn=vger.kernel.org;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=AMylSktDCGHPkKiwCOP8xs7HwS8sWF61YvRtuP7ejIU=;
+        b=LeFzvf490nI3eITTnFmlI1/S7nXZAgKocUI7tYJk5dQHmbrKYzM1Q4Uwzc7e1bBgfz
+         ZOPTteejZ1LUDcnbKE3PyTTYO83nc5Eb493drP7brxvvO9e8QpDh+GNAump5cRmoJiJB
+         k7GG/IaD6p+gLQaziWf2WXQS2BdMmLNB9Z5sAvpSHLtPq6qmrqu/4/fMEE0CSy4i3Q2m
+         GxP7bsMMW2xEX0rGNdcE5GmxsojBNpXxeF8L8wmywS0eP+h5mTgHlIhLovv4965muOtZ
+         mvmpoll0GUkY9ju0OyFUEehApPXqUkXIifgyzROUARFSpEt4usyYqRGQ565++jpsdA6i
+         89IA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797436745; x=1798041545;
+        h=message-id:date:reply-to:cc:to:from:subject
+         :content-transfer-encoding:mime-version:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AMylSktDCGHPkKiwCOP8xs7HwS8sWF61YvRtuP7ejIU=;
+        b=Folu+o85gJCwCrRdKnf5B+aOhRVw1w+r+AlYnJprJrfbN99Mdip+ldvw0635hBo7s+
+         Xfbr1RjjPe2J2sgRl0X4djYSkg4Gh1l7mwzIWyQypA9kDbFxpi/XsIcFSnbTIiuOQc79
+         /XgtDJvArJYVodQOmjZkHB0Z1f+/zEo8CYDGefjpi8szxGIr9XQbbdfL28vCuKb6u7vr
+         +Udck9VEDR3tnT+aJVOzAufXcJe7nybsY4OMFQoF5mbKDkJNfS6BaGisZmKcKGBfWE7t
+         jKYwjgc78zVTfeRY5AH1WmjLL15XckT2CF+xohfbBCW9iCFiRFP0mhYbtbSdKd9o1l8m
+         JDYw==
+X-Gm-Message-State: AB4q+uG+LTRVyGiYhR5yb1ArXgb8Ojh6nP+G1CgUAl2AxuQ/x1WZrV/+
+	/MYZXeM+zzUZu4WWg3+PzahYQrsy2tBr6B5rtqon//z+7DucmPKNOSGUKTODpD2ChqWY2xOZ1Aj
+	OPSTw
+X-Gm-Gg: AZFdTZczvX1YMZd8Nl9DzvcQA+kODYk3KO65STaGP05It+HB7wY+I4f9iPTZF58ojMS
+	YKrHaWzTnGk64twIWGgcVtRfWpVLvu6loGZoux48+V0wfRItAsfyOijpd78DgNkqVQ32HV//U8H
+	bpLQgUCcKMIv0lGwF6YjG/5ONzCrX1ZHCjRpe/svSIw0hP0Tw4ZbwjE2rXR6sA0sDLs6cfNP7PG
+	JdmF3n22+VA/OCNkfgsoCkfZ9xA9OIJ8lLQ+QjpDsQ3PAL+Fxxzd2Km3s5Pqivl9EvsTYsMFNzC
+	O5Fqt3buU8F0utpiJeXT+D8jgXCh8WkWFnE88elFT41Fn1Zj6tc7LUiQHDg1gNxG9zySDL1i4UI
+	ndJ5HkH9i1qmJq/NxBMKj3A2U4YCgGYl9kka6bt6TqwcvqPAFkRisTBjv6uStOBOULIYoZu6kj0
+	04wIksfsy7rLzBSnQqTTDtWW+2bU8Y3DORSO+DtQsKIliVtXxfN0qcW/6o1VNkEbqa1oYC4mUWL
+	OQ4p6q04daBpQC2dNbpnkzsqODd5QoQF29NpRMN6hTw+/99facJmmngJXUNnIJ6gj2Nimbw67QD
+	srhXq9kaIMSluydcUkifCFRQ5pTpOpyHG9W1PAruNUWd
+X-Received: by 2002:a05:7300:503:b0:386:c850:1f25 with SMTP id 5a478bee46e88-38a546813eemr4621122eec.21.1797436744684;
+        Wed, 16 Dec 2026 07:59:04 -0800 (PST)
+Received: from 9d4d863af3b0 ([20.38.40.137])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841dd718sm11651941c88.14.2026.12.16.07.59.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 07:59:04 -0800 (PST)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,88 +89,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+Subject: [REGRESSION] stable-rc/linux-6.6.y: (build)call to undeclared
+ function
+ 'disable_work_sync'; ISO C99 and later ...
+From: KernelCI bot <bot@kernelci.org>
+To: kernelci-results@groups.io
+Cc: stable@vger.kernel.org
+Reply-To: kernelci@lists.linux.dev
+Date: Wed, 16 Dec 2026 15:59:04 -0000
+Message-ID: <179743674341.314544.12667382053975781389@kernelci.org>
 
-6.18-stable review patch.  If anyone has any objections, please let me know.
+Cc from: regression/stable-rc.yaml
 
-------------------
+New build issue found on stable-rc/linux-6.6.y:
 
-From: Tomás Senart <ts@perfloop.ai>
-
-Commit 493c207696962f0914aadeaf14ae6e423f34bfce upstream.
-
-A bundle preview can reach the published tail without consuming all of
-its buffers. A short receive into an incremental buffer can leave that
-same buffer available, yet REQ_F_BL_EMPTY ends the multishot request
-without IORING_CQE_F_MORE. A short receive can also leave unused
-ordinary ring entries from a multi-entry preview.
-
-Validate the empty hint against the committed head before ending a
-bundled receive. Keep the ring check in kbuf and leave buffer
-consumption and the other receive completion paths unchanged. An empty
-hint left by an -EAGAIN attempt also no longer ends the request after
-the application adds buffers.
-
-This affects single-shot bundles too: with 8192 bytes queued and one 64
-KiB incremental buffer, a receive with len 4096 now returns 8192 instead
-of stopping at 4096. With len 2048 and a 6144-byte multishot limit, the
-first two completions keep MORE and the third is terminal, instead of
-requiring a new SQE for each completion.
-
-Commit 8742f4b5a472 ("io_uring/kbuf: advance head when a pickup empties
-the buffer ring") also made these bounded receives end early, so this is
-in part a v7.4-rc1 regression. Real exhaustion and other terminal
-conditions still end the request. No CPU or latency improvement is
-claimed.
-
-Tested the bounded cases in QEMU with the liburing-based
-recv-bundle-exhaustion.c reproducer. Bundle/incremental testing was also
-performed in QEMU on master and for-next.
-
-Fixes: 2f9c9515bdfd ("io_uring/net: support bundles for recv")
-Fixes: ae98dbf43d75 ("io_uring/kbuf: add support for incremental buffer consumption")
-Fixes: 8742f4b5a472 ("io_uring/kbuf: advance head when a pickup empties the buffer ring")
-Signed-off-by: Tomás Senart <ts@perfloop.ai>
-Link: https://patch.msgid.link/20261210-hjct-bundle-exhaustion-v1-1-d2cb10e55d91@perfloop.ai
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- io_uring/kbuf.h |   12 ++++++++++++
- io_uring/net.c  |    2 +-
- 2 files changed, 13 insertions(+), 1 deletion(-)
+call to undeclared function 'disable_work_sync'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration] in drivers/mmc/host/dw_mmc.o (drivers/mmc/host/dw_mmc.c) [logspec:kbuild,kbuild.compiler.error]
+---
 
---- a/io_uring/kbuf.h
-+++ b/io_uring/kbuf.h
-@@ -96,6 +96,18 @@ bool io_kbuf_commit(struct io_kiocb *req
- struct io_mapped_region *io_pbuf_get_region(struct io_ring_ctx *ctx,
- 					    unsigned int bgid);
- 
-+/* Validate a selection's empty hint after committing the consumed buffers. */
-+static inline bool io_kbuf_is_empty(struct io_kiocb *req,
-+				    struct io_buffer_list *bl)
-+{
-+	if (!(req->flags & REQ_F_BL_EMPTY))
-+		return false;
-+	if (!bl || !(bl->flags & IOBL_BUF_RING))
-+		return true;
-+	/* Paired with the producer's release-store of the tail. */
-+	return bl->head == smp_load_acquire(&bl->buf_ring->tail);
-+}
-+
- static inline bool io_kbuf_recycle_ring(struct io_kiocb *req,
- 					struct io_buffer_list *bl)
- {
---- a/io_uring/net.c
-+++ b/io_uring/net.c
-@@ -901,7 +901,7 @@ static inline bool io_recv_finish(struct
- 		if (sr->mshot_len && sel->val >= sr->mshot_len)
- 			sr->flags |= IORING_RECV_MSHOT_CAP;
- 		/* bundle with no more immediate buffers, we're done */
--		if (req->flags & REQ_F_BL_EMPTY)
-+		if (io_kbuf_is_empty(req, sel->buf_list))
- 			goto finish;
- 		/*
- 		 * If more is available AND it was a full transfer, retry and
+Log excerpt:
+=====================================================
+/tmp/kci/linux/drivers/mmc/host/dw_mmc.c:3597:2: error: call to undeclared function 'disable_work_sync'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+ 3597 |         disable_work_sync(&host->bh_work);
+      |         ^
+/tmp/kci/linux/drivers/mmc/host/dw_mmc.c:3597:2: note: did you mean 'disable_irq_nosync'?
+/tmp/kci/linux/include/linux/interrupt.h:228:13: note: 'disable_irq_nosync' declared here
+  228 | extern void disable_irq_nosync(unsigned int irq);
+      |             ^
+/tmp/kci/linux/drivers/mmc/host/dw_mmc.c:3597:27: error: no member named 'bh_work' in 'struct dw_mci'
+ 3597 |         disable_work_sync(&host->bh_work);
+      |                            ~~~~  ^
+2 errors generated.
 
+=====================================================
 
+When fixing this issue, please attribute this report according to the
+patch submission rules:
+
+Reported-by: kernelci.org bot <bot@kernelci.org>
+
+For complete logs and details about the environment used, see the issue
+on the KernelCI dashboard:
+
+- dashboard: https://d.kernelci.org/i/maestro:0fcc5fa51ef3b01ae9d3a2e1d87ff276e72f2fe5
+- giturl: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git
+- commit HEAD:  f3a897cfb19716e30b35b18e02d6da552c713242
+
+# Builds where the incident occurred:
+
+## defconfig+allmodconfig+CONFIG_FRAME_WARN=2048 on (arm):
+- compiler: clang-21
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b2298bc1849c4b872307907
+
+## defconfig+arm64-chromebook+kselftest on (arm64):
+- compiler: clang-21
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b2298c51849c4b87230790f
+
+## multi_v7_defconfig on (arm):
+- compiler: clang-21
+- config: None
+- dashboard: https://d.kernelci.org/build/maestro:6b2298b81849c4b872307901
+
+#kernelci issue maestro:0fcc5fa51ef3b01ae9d3a2e1d87ff276e72f2fe5
+
+--
+This is an experimental report format. Please send feedback in!
+Talk to us at kernelci@lists.linux.dev
+
+Made with love by the KernelCI team - https://kernelci.org
