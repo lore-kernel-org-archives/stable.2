@@ -1,47 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797402315;
-	b=KRoMxluqIzbpWCgGlqf0zkW+/4B3eQN2XxGsnEwaS9+Xa2t89ld2yX9XcvDdWVkpXeH9
-	 ZrUkk9bnoQH8ZVpT9fImLbqlB9ZzgpQ0bRaNXbtrbWVynjDxWznvkeYfmwuESSMhQ0Y36
-	 pCl3hoWFIW7LxmVTF8DOlZbX9m0kRKUirp9zHv5IpY6wTol+gIBDX//IdU6rL+C7WEDkV
-	 43UGB5FqJGjHTS2aOt6BjGcE6TEmmReuWR4s3eY/0qILxsQhGs3lHauIQVzthPi6gj8pZ
-	 3qVIH/xIJxz2zp5rgAUhvRWSHT4bQSKT8JnV2sHMtZi8Vi2q1anQfPLKiYAyGOrZ5zQ==
+	t=1797402458;
+	b=ZcB/3lYx9FbNELFSfAzYu8s6PfYwIUugPpyfiRiDXdIxwqVaEre9M/bs0uduzNVc0Pnz
+	 Zv0C5qwoO3FmNqY4hKDjRmW4u1p53emfkRY4jkF8p3/5ziW+Q6vQCYqNbP1BHJffQhLJN
+	 JDhVP3bQMPQ9GI6jquSiKYO47SlmmLZMtaPiFzGHpQF0tjyufBGp2OGQuflaIbC8HHKVH
+	 aiQCq9thEz6X/ElbovTLi96Z7IsSf8jbHKfuRNh4Jg0WjkAhf6AJY0L97y+ZIv4Gawcrm
+	 bWs2wvN+R5JfQmwLa4PzSVhSb+PxUOX5FqJBGPz+Or4AputZFcoU7WgVGH0uEvOFoLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797402315;
-	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cHJCSKLmEqQxY7Vydcu4dJMLUSPSzeKVUXA4YSMh5C8=;
-	b=zCr41jySVotdG9qEaI+oaKYyZe+vVreiiKJOX6lJvi1Lasue7mVSpne/Y81Ps+YeyYn2
-	 oL4wlFef7Cj21sgxZx7CVpyhdlJoK8nwVpBoqXvM+1E9Lp1YtIBYqWJFX1J977dpyzUQM
-	 ASC1qKvJxxGzVGqca97RC84NkVrSaOvF7z7AeIiSjmysLFShd/ao4zh9G+H/BpB3AWEIR
-	 OU1GI1QRODTQqwzzjokr1G6PaAtBBkMsFexOTeYvnZ4Jk4TVqwAtvGkDczGb2O16Z8FcQ
-	 itGcdLPap08nSmHRY1soEdyLfwc0J7HBcL9md0eu+DOqHG94XbVpSiufYSeN2g9rD7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797402458;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=PspRppQXze7hHGGFSnd8MbAe/en9FML0kVAjxE0U0Mw=;
+	b=tsWdagz9/+4062/XXcZQzG3DIWPBVGOzm+voXJD+jY5jyPUpjUnvvYnFCkRFfGZABwcp
+	 pUFmu8/2cI7UBzGgaidEuKk2SSlX+Ibm3uKca06ck6wuqUY2dB8ZelCdQehlbbmbrryir
+	 6steHLx8pEe4Cz6IsIY1k+ICUlcc47e5rbfYNRgC9slaNFQJjZTs7TkgYwzcxYVueX3dP
+	 44QTf+vrpsvvHtMHopqwp1nBMCW3Fs1rPKM6Zy87ypkiGsqusnFyQpmzFaO8wF5JBI+o4
+	 morApfyXdSozz28NBVsmwWYcvOtIcmZAx/g+Jf5OJKb7UYcBhA8zMEZPsq2VppVtujw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EkSQQwWE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBCAA606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 06:25:15 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=EkSQQwWE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D060B1F00936;
-	Wed, 16 Dec 2026 06:25:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797402315;
-	bh=cHJCSKLmEqQxY7Vydcu4dJMLUSPSzeKVUXA4YSMh5C8=;
-	h=Subject:To:Cc:From:Date;
-	b=EkSQQwWE3CiXGP+WJmiZl+CRKlcVOu5BA/Y+2joKJRR5idY2OZhxkV7MUxBtqqQ8p
-	 JD209eQBxgKoxkBSuwl/QZbi9bif5Ga1I2ZcIvBQm/7XOV5+Z7EZUGZw55LzFmtAKG
-	 Xlg8t1e7Sd6N3P+LoUTFN7cnXJHgNWxJZc7453Ro=
-Subject: FAILED: patch "[PATCH] net: phy: broadcom: fix one-step P2P timestamping" failed to apply to 6.6-stable tree
-To: jjc@jclark.com,florian.fainelli@broadcom.com,nb@tipi-net.de,pabeni@redhat.com
-Cc: <stable@vger.kernel.org>
-From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 07:20:32 +0100
-Message-ID: <2026121632-boney-enclosure-c286@gregkh>
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 945A3606A31D;
+	Wed, 16 Dec 2026 06:27:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 945A3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-Id:MIME-Version:Content-Transfer-Encoding; bh=PspRppQXze
+	7hHGGFSnd8MbAe/en9FML0kVAjxE0U0Mw=; b=lEnO59LGJMsoARAVMC60iGfAq8
+	CfX29y3RDYP3smdDKC3c8gLPFMnzD1GmB42bg0YaO+ncS1oIM6YAL6ENrZzVtEUE
+	60lns1OK3JcBz7TqDp3PhSnUXhgCLRs7Wm0kPzmICUI7Tl7+kOw6Jui5UW1FEhAP
+	Pj3o8GKNvgHolYekI=
+Received: from localhost.localdomain (unknown [113.200.174.23])
+	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkDmDZQvLyJrE1hXAA--.1992S2;
+	Wed, 16 Dec 2026 14:27:09 +0800 (CST)
+From: Shuo Qin <23159100078@stu.xidian.edu.cn>
+To: Elad Nachman <eladv6@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	XinCheng Wang <26031212453@stu.xidian.edu.cn>
+Subject: [PATCH] net: marvell: prestera: Destroy the software FIB cache only once
+Date: Wed, 16 Dec 2026 14:25:49 +0800
+Message-Id: <20261216062550.2959-1-23159100078@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,113 +62,58 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BbQMCkDmDZQvLyJrE1hXAA--.1992S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7tr1xKF1ftr48Cr4fAry5Jwb_yoW8WFy7pF
+	W0yFyayry7tw48A39rJ3y7AF1Fqa98XrWUKF4kAw4fZa1kKr9rAFyUuFn7uFnIyr4rXry2
+	vr4Yy34DurnxJw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPF14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r1j6r1xM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr
+	1j6F4UJwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40E
+	FcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr
+	0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8v
+	x2IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4
+	vE14v_GF1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG
+	67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MI
+	IYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E
+	14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJV
+	W8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUnOJ5
+	UUUUU
+X-CM-SenderInfo: ystrkmqrqqiluy6v33wo0lvxldqovvfxof0/1tbiAQUJCWshUwF8rwAAsP
 
+KASAN reported a use-after-free in prestera_router_fini() during
+QEMU fuzzing. The free trace points to prestera_k_arb_abort(), which
+already frees the entries and destroys kern_fib_cache_ht.
 
-The patch below does not apply to the 6.6-stable tree.
-If someone wants it applied there, or to any other stable or longterm
-tree, then please email the backport, including the original git commit
-id to <stable@vger.kernel.org>.
+Remove the second call to destroy the table from prestera_router_fini().
+Keep the cleanup in prestera_router_init() since its error path does
+not call prestera_k_arb_abort().
+AI assisted with review and drafting. Compile-tested on x86_64 only.
 
-To reproduce the conflict and resubmit, you may use the following commands:
-
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
-git checkout FETCH_HEAD
-git cherry-pick -x 7446512defefae6641d3c37ea41d11dd1aabfe8f
-# <resolve conflicts, build, test, etc.>
-git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121632-boney-enclosure-c286@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
-
-Possible dependencies:
-
-
-
-thanks,
-
-greg k-h
-
------------------- original commit in Linus's tree ------------------
-
-From 7446512defefae6641d3c37ea41d11dd1aabfe8f Mon Sep 17 00:00:00 2001
-From: James Clark <jjc@jclark.com>
-Date: Fri, 27 Nov 2026 16:50:12 +0700
-Subject: [PATCH] net: phy: broadcom: fix one-step P2P timestamping
-
-On a Raspberry Pi CM4 and CM5, with one-step P2P, the BCM54210PE PHY
-sends an incorrect Pdelay_Resp: its correctionField does not include
-the time between receiving the Pdelay_Req and sending the Pdelay_Resp.
-This is because the driver sets up the PHY as for two-step. The peer
-then measures a path delay that is tens of microseconds too large.
-
-With one-step P2P, use mode 1 for Pdelay_Req on receive and for
-Pdelay_Resp on transmit; in this mode the PHY adds the time between the
-two to the correctionField. Also skip the normal processing of an RX
-timestamp for a Pdelay_Req, since in this mode the PHY does not insert
-one. Reject one-step P2P when the filter is HWTSTAMP_FILTER_NONE, since
-that filter turns off the PHY's processing of received messages, which
-would make the correctionField of Pdelay_Resp be incorrect.
-
-With this patch, on the CM4, the path delay measured with one-step P2P
-is the same as with E2E, over L2 and UDPv4. The PHY keeps the UDP
-checksum of Pdelay_Resp valid over UDPv4 and UDPv6, still captures the
-TX timestamp of Pdelay_Resp, and handles a Pdelay_Req and Pdelay_Resp on
-either side of a second boundary.
-
-Fixes: 39db6be781cd ("net: phy: broadcom: Add PTP support for some Broadcom PHYs.")
+Link: https://lore.kernel.org/r/178952253180.22033.10137454952622538480@kernel.org
+Fixes: 333fe4d033fa ("net: marvell: prestera: Add strict cleanup of fib arbiter")
 Cc: stable@vger.kernel.org
-Signed-off-by: James Clark <jjc@jclark.com>
-Tested-by: Nicolai Buchwitz <nb@tipi-net.de> # CM4, CM5
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
-Link: https://patch.msgid.link/729e09f62c40ac871cd6aba1a66f78db4706c61b.1795772837.git.jjc@jclark.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Shuo Qin <23159100078@stu.xidian.edu.cn>
+---
+ drivers/net/ethernet/marvell/prestera/prestera_router.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/net/phy/bcm-phy-ptp.c b/drivers/net/phy/bcm-phy-ptp.c
-index 4b24ba7115d7..42bd280ec80c 100644
---- a/drivers/net/phy/bcm-phy-ptp.c
-+++ b/drivers/net/phy/bcm-phy-ptp.c
-@@ -399,6 +399,13 @@ static bool bcm_ptp_rxtstamp(struct mii_timestamper *mii_ts,
- 	if (!header)
- 		return false;
+diff --git a/drivers/net/ethernet/marvell/prestera/prestera_router.c b/drivers/net/ethernet/marvell/prestera/prestera_router.c
+index 0c4f462baa6ef44deea97236b8c8066a0becc4f0..5d958e0737c7390a99c6d84e97cc1eaeac4cd3e8 100644
+--- a/drivers/net/ethernet/marvell/prestera/prestera_router.c
++++ b/drivers/net/ethernet/marvell/prestera/prestera_router.c
+@@ -1636,7 +1636,6 @@ void prestera_router_fini(struct prestera_switch *sw)
+ 	prestera_k_arb_abort(sw);
  
-+	/* In one-step P2P, the PHY updates the correctionField of
-+	 * Pdelay_Req instead of inserting a timestamp.
-+	 */
-+	if (priv->tx_type == HWTSTAMP_TX_ONESTEP_P2P &&
-+	    ptp_get_msgtype(header, type) == PTP_MSGTYPE_PDELAY_REQ)
-+		return false;
-+
- 	data = (u8 *)(header + 1);
- 	sec = get_unaligned_be32(data);
- 	nsec = get_unaligned_be32(data + 4);
-@@ -801,6 +808,8 @@ static int bcm_ptp_hwtstamp_set(struct mii_timestamper *mii_ts,
- 
- 	switch (cfg->rx_filter) {
- 	case HWTSTAMP_FILTER_NONE:
-+		if (cfg->tx_type == HWTSTAMP_TX_ONESTEP_P2P)
-+			return -ERANGE;
- 		priv->hwts_rx = false;
- 		break;
- 	case HWTSTAMP_FILTER_PTP_V2_L4_EVENT:
-@@ -827,13 +836,18 @@ static int bcm_ptp_hwtstamp_set(struct mii_timestamper *mii_ts,
- 	mode = TX_MODE_SEL(PORT, SYNC, REPLACE_TS) |
- 	       TX_MODE_SEL(PORT, DELAY_REQ, REPLACE_TS) |
- 	       TX_MODE_SEL(PORT, PDELAY_REQ, REPLACE_TS);
-+	if (priv->tx_type == HWTSTAMP_TX_ONESTEP_P2P)
-+		mode |= TX_MODE_SEL(PORT, PDELAY_RESP, UPDATE_CF);
- 
- 	bcm_phy_write_exp(priv->phydev, TX_EVENT_MODE, mode);
- 
- 	mode = RX_MODE_SEL(PORT, SYNC, INSERT_TS_64) |
- 	       RX_MODE_SEL(PORT, DELAY_REQ, INSERT_TS_64) |
--	       RX_MODE_SEL(PORT, PDELAY_REQ, INSERT_TS_64) |
- 	       RX_MODE_SEL(PORT, PDELAY_RESP, INSERT_TS_64);
-+	if (priv->tx_type == HWTSTAMP_TX_ONESTEP_P2P)
-+		mode |= RX_MODE_SEL(PORT, PDELAY_REQ, UPDATE_CF);
-+	else
-+		mode |= RX_MODE_SEL(PORT, PDELAY_REQ, INSERT_TS_64);
- 
- 	bcm_phy_write_exp(priv->phydev, RX_EVENT_MODE, mode);
- 
+ 	kfree(sw->router->nhgrp_hw_state_cache);
+-	rhashtable_destroy(&sw->router->kern_fib_cache_ht);
+ 	prestera_router_hw_fini(sw);
+ 	kfree(sw->router);
+ 	sw->router = NULL;
+-- 
+2.34.1
 
