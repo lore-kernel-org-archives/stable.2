@@ -1,42 +1,42 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381465;
-	b=H9Y8T1FpfKvOJ0IbJp295SjiSXRmCEqzVdf8WPR3YNrZLmVsVqi23lgpZmZAOIlhm1Ob
-	 LEHGTwQrg0yogqa/LHPZWq5tnNPakpC3vpiMCkiouDiowUSG26SAPHFwPNtBrGLLJqxyJ
-	 nOx0Nkjiq3Jd/YpfbnTdhoHa+ETWjXHyBjcTmzasW/QaFVHGdOtTcAKQT1USOc3iVe0yy
-	 YcyCNR0ZuDSWkuj9cV7loKMhQpXQZyn9TY32VMduI4/CFflMmrxV7uacLsWcQcVvesmZu
-	 48E03vRDwI+EQR4GqRJw6uGRLkpatkcLFRNEX+Fl+Bs8ZvXxxH3q/vSSeuNsljQsXmA==
+	t=1797381469;
+	b=43wivmjsBTnn4s3sAVSnMrN1U35EhnmHkN8PjZiVLHNknOdaECru+bdzXvyQIrhtPOny
+	 hlz8vLfi+whs1f61adF9OiiljZXYM78WNjnfnGhXmTLPYU2v3fvINPjWadPnXwvpt2BJb
+	 4vK+7bncKIaiUqx9jpl05bt/MMDIOVIGv14qpp5C6d4wGR3yIH6tbmkx8w28uKxFwpxLu
+	 AgYQ5oJ7GoIDIZ4rwcRaxy3Db04Qu4/5h+28+8ZPDY4ohEwtoIObLIZgAIXPO+yGjuNiW
+	 ulAscQY0dmoXFHmkPBsrlNBFKQ86sF+fo2Q6TITsTyC6YI1r/Y2L5EpP9+7x6OXFLjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381469;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=Z6NcF7Hw8ahQn5VQkftc6OAOjjDlG2lUoPb1NaxuGJ8=;
-	b=QxUpLsC37Vh+GmQrYYzB4YabWdhkJFBzT4k9ufeecPrSFfV1NtMpzDzJekN9VYAszBhh
-	 72L+TBPvGAnLedk00sn5Sj+323xSJDchp5e0Hx4KGjnsR0bkw6B1YJZAPsVAIwmX3mKCT
-	 TA/SymRLMe3E4F54BtcM+YUXw/GWRknx6kJYir8FeP/xLP6/szxty9urBagkVYEqKlH/O
-	 /cr5xu1+z9CWK8CSasT7V2rnksNNPNAXdyO26UyFoPDx3qF5gEI2pwEA/62grLYozxAXy
-	 c9odP/iQiD4CeDcpQfx/679XrOS3K05hA3Slzspmlo55no1JPfPY6KsqLU3fILzx/RA==
+	bh=fOs+IOpCTITbq8g2NQKRy2t2tStM9pHe2ToSt0875OM=;
+	b=e4hGujtlL0QjkpRGlPDq0oqCzmJU/jQg37XpKU35yeUmfFQLQWJ5FPOv2SpV7FbulL4X
+	 ZHMcPjmjJ59bOEMo0oR0V2UZZSh6slZhYr0Sw6TGkp6YzIoxFFGXdeMlLq64W5AHmYbqi
+	 HYAeewCATm/PS1O9z3E501NFVaadXDJnzQ+9tP5i9hNYr51MGQeSpBerfo0LUAwc2Aptu
+	 aQPmvOiQjZuefHQ2df/NDkPr4ttmiFBeTRZle9OXnlOKfayWQQ6aR4j+k9VMwXRL8mCp3
+	 OLDcQDJUwNzY6U4Q1Ek5gmSvFoXSKtdE4b8K29uwVg6+8JunLdLqv2vXlsrY2yUgDeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i0apS70W;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=og9nwjHv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F91606A31D;
-	Wed, 16 Dec 2026 00:37:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24F9C606A31D;
+	Wed, 16 Dec 2026 00:37:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=i0apS70W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B9821F01562;
-	Wed, 16 Dec 2026 00:37:45 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=og9nwjHv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D850C1F00936;
+	Wed, 16 Dec 2026 00:37:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381465;
-	bh=Z6NcF7Hw8ahQn5VQkftc6OAOjjDlG2lUoPb1NaxuGJ8=;
+	d=linux-foundation.org; s=korg; t=1797381469;
+	bh=fOs+IOpCTITbq8g2NQKRy2t2tStM9pHe2ToSt0875OM=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=i0apS70W3SIcqiphPHkI0f1Cj6H+OI0Fb4FstGvYQKRfpqnQ+j+kaEu0c3SAWdVQm
-	 /eTYX7EXBjN+TfbqTVihx9QVFC06dKu81KG7k0sHL1UsP6ZK14jyRoxI80qoQyvlVx
-	 //flGYsfc1IkRiVOZIuUwxe04qhK/q2PUgkgrtnM=
-Date: Tue, 15 Dec 2026 16:37:45 -0800
+	b=og9nwjHvvDRrpz6obz4lW9Oh+Lu85zP/qUcI4bMQXoMPgL8AA40RY+G5NhZTs/4Q7
+	 3IMo1FL6qnIt4dZKgP9O2y8QTCHtaO4plf46wERRGG3uE1aZD08I8I+xxgI9S0TMwi
+	 KNS/vMlB4dsUDE0jwbkbZMBUg8wbAIS6yfVE4XmI=
+Date: Tue, 15 Dec 2026 16:37:48 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	vivek.kasireddy@intel.com,vbabka@kernel.org,surenb@google.com,
 	stable@vger.kernel.org,skhan@linuxfoundation.org,shy828301@gmail.com,
@@ -58,10 +58,10 @@ To: mm-commits@vger.kernel.org,ziy@nvidia.com,ying.huang@linux.alibaba.com,
 	airlied@redhat.com,aarcange@redhat.com,david@kernel.org,
 	akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261208-hugetlb_fixes_2-v3-12-c58829b0625c@kernel.org>
-References: <20261208-hugetlb_fixes_2-v3-12-c58829b0625c@kernel.org>
-Subject: [merged mm-stable] fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch removed from -mm tree
-Message-Id: <20261216003745.8B9821F01562@smtp.kernel.org>
+In-Reply-To: <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
+References: <20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org>
+Subject: [merged mm-stable] hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch removed from -mm tree
+Message-Id: <20261216003748.D850C1F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,55 +73,48 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: fs/proc/task_mmu: don't clear VM_SOFTDIRTY on hugetlb VMAs
+     Subject: hugetlbfs: don't zero poisoned pages in a hole punch
 has been removed from the -mm tree.  Its filename was
-     fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas.patch
+     hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Subject: fs/proc/task_mmu: don't clear VM_SOFTDIRTY on hugetlb VMAs
-Date: Tue, 08 Dec 2026 15:50:04 +0100
+Subject: hugetlbfs: don't zero poisoned pages in a hole punch
+Date: Tue, 08 Dec 2026 15:50:06 +0100
 
-hugetlb does not support soft-dirty tracking: since commit f96f7a40874d
-("mm/hugetlb: fix hugetlb not supporting softdirty tracking"),
-vma_wants_writenotify() ignores VM_SOFTDIRTY for hugetlb VMAs, and
-clear_refs never clears the soft-dirty bits of hugetlb entries.
+Since commit 8625147cafaa ("hugetlbfs: don't delete error page from
+pagecache"), a poisoned hugetlb folio stays in the page cache, and we
+must not access its poisoned pages.
 
-However, clear_refs still clears VM_SOFTDIRTY on hugetlb VMAs. With
-CONFIG_MEM_SOFT_DIRTY, a FOLL_FORCE write to a private hugetlb mapping
-without VM_WRITE can then loop in __get_user_pages() until the task is
-killed, with the mmap_lock held for reading:
+However, hugetlbfs_zero_partial_page() zeroes the partial folio of an
+unaligned hole punch without checking for poison, which can cause
+issues like machine-checks.
 
-    __get_user_pages()
-    retry:
-      follow_page_mask()
-        follow_huge_pmd()
-          can_follow_write_pmd()
-            pmd_needs_soft_dirty_wp() is true
-          returns NULL
-      faultin_page()
-        hugetlb_wp()
-          set_huge_ptep_maybe_writable()
-            no VM_WRITE: the entry stays as it is
-        returns 0
-      goto retry
+Let's fix it by simply not zeroing poisoned folios. We don't really care
+about their content: the folio can no longer be mapped, and read() only
+returns data up to the first poisoned page.
 
-Let's fix it by not clearing VM_SOFTDIRTY on hugetlb VMAs, so we always
-treat hugetlb pages as soft-dirty.
+Only zeroing the pages that are not poisoned would need more thought, as
+we cannot reliably identify the poisoned pages; that is future work.
 
-This has low urgency, as the loop can be killed.
+Note that a folio that gets poisoned concurrently, after we checked it,
+can still be zeroed, and sync'ing with memory failure handling is also
+left as future work.
 
-Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-12-c58829b0625c@kernel.org
-Fixes: 052ccfbcc6cd ("mm/hugetlb: support FOLL_FORCE|FOLL_WRITE")
+This has low urgency, as it requires a hole punch on a poisoned folio.
+
+Link: https://patch.msgid.link/20261208-hugetlb_fixes_2-v3-14-c58829b0625c@kernel.org
+Fixes: 8625147cafaa ("hugetlbfs: don't delete error page from pagecache")
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
 Reported-by: Chris Mason <mason@kernel.org>
+Reviewed-by: Jiaqi Yan <jiaqiyan@google.com>
 Reviewed-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
 Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
-Cc: Oscar Salvador <osalvador@kernel.org>
+Reviewed-by: Oscar Salvador (SUSE) <osalvador@kernel.org>
 Cc: Hongfu Li <lihongfu@kylinos.cn>
 Cc: Jinmeng Zhou <jinmengzhou22@gmail.com>
 Cc: Mina Almasry <almasrymina@google.com>
@@ -176,25 +169,24 @@ Cc: Joern Engel <joern@lazybastard.org>
 Cc: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
 Cc: Gerd Hoffmann <kraxel@redhat.com>
 Cc: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Jiaqi Yan <jiaqiyan@google.com>
 Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
 Cc: <stable@vger.kernel.org>
 
- fs/proc/task_mmu.c |    3 +++
- 1 file changed, 3 insertions(+)
+ fs/hugetlbfs/inode.c |    3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
---- a/fs/proc/task_mmu.c~fs-proc-task_mmu-dont-clear-vm_softdirty-on-hugetlb-vmas
-+++ a/fs/proc/task_mmu.c
-@@ -1807,6 +1807,9 @@ static ssize_t clear_refs_write(struct f
+--- a/fs/hugetlbfs/inode.c~hugetlbfs-dont-zero-poisoned-pages-in-a-hole-punch
++++ a/fs/hugetlbfs/inode.c
+@@ -656,7 +656,8 @@ static void hugetlbfs_zero_partial_page(
+ 	if (!end)
+ 		end = huge_page_size(h);
  
- 		if (type == CLEAR_REFS_SOFT_DIRTY) {
- 			for_each_vma(vmi, vma) {
-+				/* hugetlb does not support soft-dirty tracking. */
-+				if (vma_is_hugetlb(vma))
-+					continue;
- 				if (!vma_test(vma, VMA_SOFTDIRTY_BIT))
- 					continue;
- 				vma_start_write(vma);
+-	folio_zero_segment(folio, (size_t)start, (size_t)end);
++	if (!folio_test_hwpoison(folio))
++		folio_zero_segment(folio, (size_t)start, (size_t)end);
+ 
+ 	folio_unlock(folio);
+ 	folio_put(folio);
 _
 
 Patches currently in -mm which might be from david@kernel.org are
