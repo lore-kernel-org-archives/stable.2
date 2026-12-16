@@ -1,85 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797407773;
-	b=y++P9DFndGfPokX4JixDm4vSg0OZDspz5EoiATz12FvBx2cgPIWDrz+eHtmenBGlPDHH
-	 RQGRr/Sd6GM3ok8Jo4WwWRCA3Izad36oMx3QBXkT+fwD7N5JEkEK2c3RqaIfhvimVVhYO
-	 aItqMb1AN/boT3Opu8V60wkeaupw3qXf9tZqKl9rt4TB+UjlYtZ7jJ6ecazr+Azhns0fo
-	 gfbw2pRHhFMqI1F5/+6o0bZSHA6pJe58CAkqKlks9C7iygBTSBV1uB9CkmGrvITMGpVeX
-	 IlfGoOaQrBRsCjVcJAiGSQWgpRluudJssC6qPuggAQjgKJyx3FiGaC7b9q9jX6adNjg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407773;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=WW2OwzlB8OmVnOYwC2j0vgPp/1ZlE9G+pXJKWLXHltY=;
-	b=Ze5/VOofa0YmJMhLkdmEtVw0l26ggDIUFPwOQWNMFJwdK3+6k9nlvyC8NJ2x36MRAxx9
-	 +7mZ0P2Bn2ipEnGpCOJrAxdVoyLNrKWOYLwdSa/EAizh7S259US9oXZVTQwii/m6T35Q7
-	 Si8OTQ7I+FYITby9YHYD8aDHG9TQ3ujz5FjfhbHN34LE6RVstMOz2OiYHpfa9Jdla6qu9
-	 e+gz6se4MSsPmEx34DBbIjDnr6NlIqeKBZVOFhQLbv+L/77A/3Bca+UfHyuH5btX8Foy3
-	 5YGbcO+hR5PJikxVsXvBkE+p2Cym8cgpclINdVGvenP/JpSkj8f2ePHTaiUoMFDVa/Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/VaRVIo";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797407954;
+	b=LxME8NXBFuVdGBGL8XM7A4mYnTqLYQVXhJgkvtwsc8i8WXAlOoUqHt0NnUJ8WaEin5lb
+	 qqKxShExzB5sH7znpr4xI3jE2PZ7asPZSwS5YKBBq+CdRe4ugzK1Xh/9St3MPAMF0OCAC
+	 Ha0y8FeEcjrJV4R9K7hw7npzsD1f/10+k/43+QAgK8czNfu3QzZcFvyCGTuWGxc7pRh9J
+	 FHHZ1PHS4JdlxZ/1KNqN0wp05rdxxtLvaVC4i0MvGTaZeSIftsPb0a4OVMmd/lXX6CYcX
+	 GTI8zxtj+3yOdYwxYtp4wH22Np/lr090NhAQ+1LAEc2yAdqgsPUcRy8i8Mfs7WuGVWg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407954;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JpfzB/f9RCtGQx28SZoxYVU+UzuxBtEcC/fesJHyYE0=;
+	b=hm9+DpCQeiosG6A75Sd52ZYeGcE2om43dhSbMLvyS1W1+VGWR3yY7ygGxGJ4K9+ktXSn
+	 m8Dbt9LnBHmF8gTCnp5l6J8YWSmxlgQDseTWrWU/bsNra9d1mWHviPGB2r9iuN2grJpyt
+	 fLno5wdRJKWMiJJaUQDm7RR65KFchmoefHNhjozbSt/Qy0c335JiX+AFTUg5t+h/zqUO3
+	 83DxjebiYuaT6SBroHL1M4dj1BB1Q5212UK3hOyWjMGUJjhOoDCx53RBRf/0r9EH40VQe
+	 lU5cZ67NIZuLPWBNptootpbYg/PyUP0OMPdljLule20U7Hd5UrjMYGPIdF2dGbhXAvQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lb0aOfZC;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02570606A31D;
-	Wed, 16 Dec 2026 07:56:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD91606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:59:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/VaRVIo
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797407772;
-	b=CnCQiRcggnAF6sqsGCz+8VAj9ZCqe3ATQ35ZSfje5j6V/ezVYE3zdNakJK8kQAuejA4d
-	 kE26aq6Z9U6FUSbblbvO7hNUAph+y1bFtyv8gZ9IZVdNzajuLwFtTMcSVSaXfkHwnzcso
-	 FqnsQ5JMYNRi7I3SDXjyi8RrVsBYsGXN8MEJ8qV2qJJ9PU4/mBsSMatbJvGPACZajh0a+
-	 7mHrv/6tdKtjQpVwWhTljY34tr8AM3+wphlr8QOiZneKpwGRLoL2o6Tmq/1mw/i+AaiBv
-	 LwHVBwNx8KVQ7w/iGxifh5Q8MLJUazkJjzTR2PNut1iOwIkOsdZxceMUGxlcgGJc0Wg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797407772;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=WW2OwzlB8OmVnOYwC2j0vgPp/1ZlE9G+pXJKWLXHltY=;
-	b=amtxPeXblmf2Ocs9Sdljgxf0HUMlBlG9ubhpF8ozK5Dct68myI7eZOHmejkbMRwfMscY
-	 bbenMkgrlhLnmI/KFSi3NZfctS6jKQVM+8oCBR/M1hiyu9bgXhkac3qSRJ/BPiaEk223M
-	 INAdIwxntcQGcoXAgPdQGa35VYh93PvPxraAXdUmv+CQrbcRyY0fxNHmXgX2nfTi6x3SC
-	 JAGDpMZyRF12rBREaJo1TjXLlHcS3AXbsW0cpN3gmQWsc6RcgnBn4/gjrp7+LbgNNFvOE
-	 yRELo+fX+tIGnSqUrgTGMooCxSeQpo3kzFjZLYPvHN1qJOsT6go8izcL5ERiqDkUUCw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 46DE71F01562;
-	Wed, 16 Dec 2026 07:56:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797407772;
-	bh=WW2OwzlB8OmVnOYwC2j0vgPp/1ZlE9G+pXJKWLXHltY=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=A/VaRVIo7QNR5nMnrdyfIsyxgK9MsIuGV03av+VJQgbym/qNpCi2UOl+pkDK4Ex2G
-	 FdLi6/r1PCoL24C45G0TEV8OWmXVMl+wrOHYicTzMVGSONM/ym7AxKWI/yWwgcSzZ+
-	 Iuie0zObXrKQLWj258Wfltn9usMm0MH+wiHt4Xf5eBMzi3LQ+IXKnewFkMSuk9kzzH
-	 MzanzDFgbHJo6wMJqxdkV+4b5Vrl9l9Z60a9CXxWhVibnZe2F1TBbjucp2SscWiGWF
-	 0RC5Px+8x7geXhthtg1KOdSEW+Lui9Digz6u770+YD1uQVhP31bnBL1Wj8L5NvygnT
-	 EaxjeKT939FTQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9C72854558;
-	Wed, 16 Dec 2026 07:56:11 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] scsi: target: tcm_loop: Suppress sysfs bind/unbind and
- clear tl_hba->sh
-Date: Wed, 16 Dec 2026 15:56:10 +0800
-Message-ID: <20261216075610.631-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Lb0aOfZC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2E9E1F00936;
+	Wed, 16 Dec 2026 07:59:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797407954;
+	bh=JpfzB/f9RCtGQx28SZoxYVU+UzuxBtEcC/fesJHyYE0=;
+	h=Subject:To:Cc:From:Date;
+	b=Lb0aOfZC/uuJAJYl0XGEtLJy+beys0Xo2E0IFdnNhGS5JDBf3Esoj4depMY8Wa8+a
+	 Vj3FJRrddJmSk97zc4s/l8KNxGerwllQISjzuyW2vNJHroCHQRQA9XawltqMp+gc6K
+	 drBnE/0kywH3XOAy4D5aVx+B1OWZHZRDqdmphKdE=
+Subject: FAILED: patch "[PATCH] Input: ili210x - widen the firmware address types" failed to apply to 6.18-stable tree
+To: chenaibing@cmss.chinamobile.com,dmitry.torokhov@gmail.com,lkp@intel.com
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Wed, 16 Dec 2026 08:55:24 +0100
+Message-ID: <2026121624-pushiness-edginess-33ff@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,81 +51,128 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797407770; l=2528;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=Vhr4basa59183/hUamKyn5/6PYUY3LL7NHEP+hm7IMw=;
- b=xYucsJm/qdt3Ov1YNKVQpOF0mAwP08JFhGx5qGVRg3b684nV0et6MLrd/tbJUcr9OHTN/U0nD
- 9brJYG7GofiDgCMpFri0aSTbX1DQ4yLRZUUo5Yir9Lnpbjr9djMA+es
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Type: text/plain; charset=ANSI_X3.4-1968
+Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
 
-tcm_loop virtual adapter devices (tcm_loop_adapter_*) are created and
-owned by configfs (tcm_loop_make_scsi_hba() / tcm_loop_drop_scsi_hba()),
-and configfs callbacks (tcm_loop_tpg_address_show(), tcm_loop_port_link(),
-tcm_loop_port_unlink(), and tcm_loop_drop_scsi_hba()) expect tl_hba->sh
-to remain valid until the HBA is dropped via configfs.
+The patch below does not apply to the 6.18-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-Because tcm_loop_driverfs does not set .suppress_bind_attrs = true,
-writing an adapter name to /sys/bus/tcm_loop_bus/drivers/tcm_loop/unbind
-invokes tcm_loop_driver_remove(), which removes and frees tl_hba->sh via
-scsi_remove_host() and scsi_host_put() without clearing tl_hba->sh while
-the configfs HBA, TPGs, and linked LUNs remain active.  Subsequent
-configfs operations immediately dereference the freed Scsi_Host:
+To reproduce the conflict and resubmit, you may use the following commands:
 
-  BUG: KASAN: use-after-free in tcm_loop_tpg_address_show+0x105/0x130
-  Read of size 4 at addr ffff88800dfb03dc by task busybox/102
-   tcm_loop_tpg_address_show+0x105/0x130
-   configfs_read_iter+0x309/0x5b0
-   vfs_read+0x6c8/0xb70
-  The buggy address belongs to the physical page:
-   page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0
-   page_type: f0(buddy)
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git checkout FETCH_HEAD
+git cherry-pick -x 08de403f0d57428e749f04ccaf08aa4c1ad8ffbf
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121624-pushiness-edginess-33ff@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
-Unlinking a previously linked LUN after sysfs unbind also dereferences the
-freed tl_hba->sh in scsi_device_lookup() and leaks tl_tpg_port_count,
-preventing subsequent nexus teardown.
+Possible dependencies:
 
-Set .suppress_bind_attrs = true on tcm_loop_driverfs so userspace cannot
-unbind the virtual SCSI host behind configfs's back, and clear tl_hba->sh
-in tcm_loop_driver_remove() so it is never left dangling after the host
-is released.
 
-Fixes: 3703b2c5d041 ("[SCSI] tcm_loop: Add multi-fabric Linux/SCSI LLD fabric module")
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 08de403f0d57428e749f04ccaf08aa4c1ad8ffbf Mon Sep 17 00:00:00 2001
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Date: Tue, 1 Dec 2026 11:52:12 +0800
+Subject: [PATCH] Input: ili210x - widen the firmware address types
+
+The firmware write command carries a 3-byte address, but the address
+variables are all u16, so an address of 0x10000 is truncated to 0.  The
+firmware blob validation explicitly allows the last block to end at
+SZ_64K, so df_end can reach 0x10000 and the dataflash area is then never
+written.
+
+Widen end, start, fw_addr, ac_end and df_end to u32, from the ihex parser
+down to ili210x_firmware_update(), so that the full 3-byte address range
+reaches the command.  Use put_unaligned_be24() for the address and for
+the CRC instead of the open-coded byte shifts; the CRC is 16 bit, so its
+upper byte is the constant zero.
+
+Reported-by: kernel test robot <lkp@intel.com>
+Closes: https://lore.kernel.org/all/202112071130.VjoibOrG-lkp@intel.com/
+Fixes: c6ac8f0b4ca9 ("Input: ili210x - add ili251x firmware update support")
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Link: https://patch.msgid.link/20261201035212.105-1-chenaibing@cmss.chinamobile.com
 Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/target/loopback/tcm_loop.c | 2 ++
- 1 file changed, 2 insertions(+)
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-diff --git a/drivers/target/loopback/tcm_loop.c b/drivers/target/loopback/tcm_loop.c
-index d29830b..983b4c0 100644
---- a/drivers/target/loopback/tcm_loop.c
-+++ b/drivers/target/loopback/tcm_loop.c
-@@ -93,6 +93,7 @@ static const struct bus_type tcm_loop_lld_bus = {
- static struct device_driver tcm_loop_driverfs = {
- 	.name			= "tcm_loop",
- 	.bus			= &tcm_loop_lld_bus,
-+	.suppress_bind_attrs	= true,
- };
- /*
-  * Used with root_device_register() in tcm_loop_alloc_core_bus() below
-@@ -344,6 +345,7 @@ static void tcm_loop_driver_remove(struct device *dev)
- 	sh = tl_hba->sh;
+diff --git a/drivers/input/touchscreen/ili210x.c b/drivers/input/touchscreen/ili210x.c
+index 3479698f55e3..03e74d9b1674 100644
+--- a/drivers/input/touchscreen/ili210x.c
++++ b/drivers/input/touchscreen/ili210x.c
+@@ -595,7 +595,7 @@ static ssize_t ili210x_calibrate(struct device *dev,
+ static DEVICE_ATTR(calibrate, S_IWUSR, NULL, ili210x_calibrate);
  
- 	if (sh) {
-+		tl_hba->sh = NULL;
- 		scsi_remove_host(sh);
- 		scsi_host_put(sh);
- 	}
--- 
-2.43.0
-
-
+ static const u8 *ili251x_firmware_to_buffer(const struct firmware *fw,
+-					    u16 *ac_end, u16 *df_end)
++					    u32 *ac_end, u32 *df_end)
+ {
+ 	const struct ihex_binrec *rec;
+ 	u32 fw_addr, fw_last_addr = 0;
+@@ -696,14 +696,14 @@ static int ili251x_firmware_busy(struct i2c_client *client)
+ }
+ 
+ static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
+-					u16 start, u16 end, u8 dataflash)
++					u32 start, u32 end, u8 dataflash)
+ {
+ 	struct i2c_client *client = to_i2c_client(dev);
+ 	struct ili210x *priv = i2c_get_clientdata(client);
+ 	u8 cmd_crc = REG_READ_DATA_CRC;
+ 	u8 crcrb[4] = { 0 };
+ 	u8 fw_data[33];
+-	u16 fw_addr;
++	u32 fw_addr;
+ 	int error;
+ 
+ 	/*
+@@ -716,10 +716,11 @@ static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
+ 	/* Unlock write to either AC (application) or DF (dataflash) area */
+ 	u8 cmd_wr[10] = {
+ 		REG_WRITE_ENABLE, 0x5a, 0xa5, dataflash,
+-		(end >> 16) & 0xff, (end >> 8) & 0xff, end & 0xff,
+-		(crc >> 16) & 0xff, (crc >> 8) & 0xff, crc & 0xff
+ 	};
+ 
++	put_unaligned_be24(end, &cmd_wr[4]);
++	put_unaligned_be24(crc, &cmd_wr[7]);
++
+ 	error = i2c_master_send(client, cmd_wr, sizeof(cmd_wr));
+ 	if (error != sizeof(cmd_wr))
+ 		return -EINVAL;
+@@ -781,7 +782,7 @@ static void ili210x_hardware_reset(struct gpio_desc *reset_gpio)
+ }
+ 
+ static int ili210x_do_firmware_update(struct ili210x *priv,
+-				      const u8 *fwbuf, u16 ac_end, u16 df_end)
++				      const u8 *fwbuf, u32 ac_end, u32 df_end)
+ {
+ 	struct i2c_client *client = priv->client;
+ 	struct device *dev = &client->dev;
+@@ -842,7 +843,7 @@ static int ili210x_do_firmware_update(struct ili210x *priv,
+ }
+ 
+ static ssize_t ili210x_firmware_update(struct device *dev, const u8 *fwbuf,
+-				       u16 ac_end, u16 df_end)
++				       u32 ac_end, u32 df_end)
+ {
+ 	struct i2c_client *client = to_i2c_client(dev);
+ 	struct ili210x *priv = i2c_get_clientdata(client);
+@@ -868,7 +869,7 @@ static ssize_t ili210x_firmware_update_store(struct device *dev,
+ {
+ 	struct i2c_client *client = to_i2c_client(dev);
+ 	const char *fwname = ILI251X_FW_FILENAME;
+-	u16 ac_end, df_end;
++	u32 ac_end, df_end;
+ 	int error;
+ 
+ 	const struct firmware *fw __free(firmware) = NULL;
 
