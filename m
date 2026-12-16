@@ -1,74 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797460917;
-	b=bN6W2Ilkx3noK3wQLK1bsMHxiSRBeqCPgsdYOjrwZnV01RpXxescmMM6+Y1bkToy2/k8
-	 IVXxcfOjTPWauBeANNja9Omiq/FioSwDFNFgGKDW5ul0IrdrrbBjvVjEnSwGy7HNch9uk
-	 6wS1QtCHZf3GMeSJCjCWDHQ0lI0Q5nc4lzcUjNtC6U37suzmE0iV5HYhsPPpsqE5SRMOM
-	 Xpt73qExoauEuyTnGJEPEyVQQwjFFeKPQ0qavZXz/sJ/6Rn0yJqqgvrCEs1IbAzkqYIst
-	 LbpetasNDOmZO8e3Lbs24W25UYQa2TaLryIzeLEn0ItxfmJ9ifMlGLXK4hvRV74HlKw==
+	t=1797462257;
+	b=M20NmCSGOcqhuUFmDhmW3Ft8K2D5p/YfBASYOe7lp8ucO8BLWnsn3OkoQ6rXzkfbWey8
+	 +g1DGuMU+4X5AbLODcqwMy/lTKv2beJzHMNxX6yFpnntRwU8du0MvliW3LLW7LD/b/CKl
+	 yc06IlhK2uaZghum6PSv5+onoBxeqMkG5r01UDq3hIeiG23QqwW1GWmeWLuidegHku8sL
+	 lFD7cRu1wkQdQ7mAtaKF5OtnedQWNZZgnYw+B2zvM9icB18PhQ1pHVxv1BzpibGJh7NUp
+	 z1MA/6pgJekXUkEwR2XxpzWyEIjNGMbqV/0slY1U8wmX18MKs3blPVA/pik1xhaA1aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797460917;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=+P8mcGPf7ThNowAbmIw+orSdSCPre/3FGTqtFgoba4U=;
-	b=CBN5zYSNY6T/2m5ur2EGGvs0GlQvVkL3XV/R6Ep9oEm8yyh0DIawNVNfearZPWEfRjes
-	 BNRT2zNtwhljD78xmtaqrrH2aKACBYZE02ceMCXVeyEo1oAr3MZBFfeH0eEUJwcZ02ZzK
-	 a1mVMCEx12drD9fUuEQwdYpq11qnh0iLglrSLcukSj7z/aZPYhnx1JsqW9ya7aXALVF/H
-	 VTMJfD0Qotz/n4ywl7JGP8fPZJPqDMULjS8KmktdEAUNmNsDoM07cHfNTSZk5jWJDFo8E
-	 jlMhGN85onlslrlARuMa0W/bE7u3qqqvXIwnzpdKLMfolu6RTZPHuEbUqH4qfWmDQng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797462257;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=s9ni2ZZ80TcxPrRtMeF4u4tG3aNkFPZKxuVqP2vXG98=;
+	b=SXqqYwQ90PzKszP3OGykoEW/p8Qy47ukV7OpT8t5kuyCnubJfHdaBE6Nj9bNvUC33e4w
+	 v7AmvgGp4EKQhdOYHSUwxrdV5KX5Ub5txK7bBztBHppjJlo1JaX/0/Y2A3FMAWeC+mucS
+	 9sU+g1/euw958lzdIZLEZpS4OPaULniRXUUfBRg9SYEVXoYvPTpETzsxM82qA8XU6cHe7
+	 jIZ+iJhBNXh26GzR9L4Ithm2eSnve75yIqzLw0DhhQxM6CcGG/RLTHtfWsaT8HMDTQe6o
+	 x0MDpLF1hLuNDNBv2/VzXAhzmFAN3eoewsprJ1XTNjBTMVPEq8GOJtbzINfU0F6il4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WG5PYUlX;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9tuTavz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D557606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 22:41:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D557606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2065D606A31D;
+	Wed, 16 Dec 2026 23:04:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WG5PYUlX
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4b597558c4cso165445b6e.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 14:41:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797460916; x=1798065716; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+P8mcGPf7ThNowAbmIw+orSdSCPre/3FGTqtFgoba4U=;
-        b=WG5PYUlXE7m3Pg4gCdCe2Ig9QCrnXbfzj1WDKgOI8reORnman9NlE+wgec8Djbxbzv
-         8qdIiNcgsIDRb0KIIMCKsF6o/8eC+aZPbwb/7ftEDWS+ig+/WEwTNilDioAy8VVioBHv
-         YFmNhWlif58dbLfbEIPmR3zkd19tE5WXNhDC4uB2CNhr9dSHawfzpmJJtdA/aG4arAw9
-         XBzvcT8DqehAjAWRijovPdEZzDXTdUHkMb9L5cRHcL4Tn7sCHCGJEdNX/4QXPmShprwM
-         WUELi6TK0ZCVKnqu79ixLZYSS0nBqdmQgKPtLQhXT++bcMiDMUat6sTItTnR/Vk65H+A
-         rP1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797460916; x=1798065716;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+P8mcGPf7ThNowAbmIw+orSdSCPre/3FGTqtFgoba4U=;
-        b=iap+K4nXjHaOP3cQAg9+s5ypfN+VQDvX1+/IsBupGhCDZ1vAcR2xpwr3/5kH7SLUJK
-         D0p791dnVRTJyp2P2v+yU7YL1bBCKqX5ZT1nVJMXaE6pxx8ZjaNe+ePGEZqNjuHg30KQ
-         AYFyZF5oe3yJ3chy10/kqTP/87+/T2+hn1eSl1WL32fDlNc3Jbu5Sz6nWm+XokyKz1s/
-         hs1dytXyh5REeyXRcwte7H/gjbjCO9gvxbhE4/QM4m46NVuuxcToFu6y+gfAuLcQHYrj
-         57BVCpHwaOfEkXBvWobbHiedZsS8zZqqLm2BZ0t6KEin2rWH9qjolOOhADbExugZrfig
-         HwpQ==
-X-Forwarded-Encrypted: i=1; AL+hErFkXDaShnIKAnYiQv695/V+JyVkQ7zUiNh2YTL4c6gjp8nK2r3Rg8sZK7D+8vTHopalF8fV31U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH5/LoU2V5xfiMsAJMK6eR1epgZK+SRrojhq04nUHK9XDXJWAF/
-	K7kqesPEZH4JcpPaTME0TILD9sX/MO4ahLQSV0APPk3A+9Q1KYa95ZCwY/Yy6fejnyQQ59OYvk1
-	JreJPIQ==
-X-Received: from ila10-n2.prod.google.com ([2002:a05:6e02:520a:20b0:54f:a907:9e11])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1524:b0:549:572c:fd42
- with SMTP id 5614622812f47-581f1f423d0mr3843723b6e.47.1797460915992; Wed, 16
- Dec 2026 14:41:55 -0800 (PST)
-Date: Wed, 16 Dec 2026 14:41:54 -0800
-In-Reply-To: <CAO9r8zPEbS70oi2mvY11rbKZJNu2xuGrGSjy+6vHn8oLrDA3zg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9tuTavz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 730BA1F01566;
+	Wed, 16 Dec 2026 23:04:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797462256;
+	bh=s9ni2ZZ80TcxPrRtMeF4u4tG3aNkFPZKxuVqP2vXG98=;
+	h=From:To:Cc:Subject:Date;
+	b=c9tuTavza2+WorVFHnvHnYjSs6WVwmrN5JBS7lscXsT5loig64MV7LfgTcGsA3tk+
+	 pO6BoO01/nHLaiKq6CnYAg0kJSDZk31XllKJMbqFmwcZ43utMoOM8D0X/q0ppchHgB
+	 T2tLUh2Rm7QaUgmupF4G9KNbp8Ig557LxR3FSIJVv5x2m9wc50RDbfgRaKCZvoKL6R
+	 1Jto7pAB6CuqJZSfTVQcm7ZLnWNKZALoMC1AHyT214Fg9gdDishUb+4rV8+LdpiruJ
+	 xglp0KtdWATA0/DAtrYKiA3gLiw8AeHwd8/qxkoVGMZI6xeYB0//LzRikP3oVqI2EK
+	 Tv8IfmRQvKRNA==
+From: Eric Biggers <ebiggers@kernel.org>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-crypto@vger.kernel.org
+Cc: Eric Biggers <ebiggers@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: af_alg - Register af_alg_restrict at boot even if af_alg is modular
+Date: Wed, 16 Dec 2026 15:04:01 -0800
+Message-ID: <20261216230401.82707-1-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,60 +56,202 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
- <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal> <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
- <ayMGyaESW6l0qNkc@seanjc-mac.roam.internal> <CAO9r8zPEbS70oi2mvY11rbKZJNu2xuGrGSjy+6vHn8oLrDA3zg@mail.gmail.com>
-Message-ID: <ayMTsvQdRBc8BbS6@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
- leaving nested
-From: Sean Christopherson <seanjc@google.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
-	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026, Yosry Ahmed wrote:
-> > > IIUC, you want svm_leave_nested() to be reworked to synthesize a
-> > > nested #VMEXIT as the stable backported fix *and* a prerequisite to
-> > > the rest of the series (the nSVM) portion, and you'll grap patches
-> > > 2-12 in the meantime. Did I get that right?
-> >
-> > Ya.  Unless you don't think it needs to be a prereq for the nSVM part of this
-> > series?  Honest question.  I haven't spent any meaningful time trying to understand
-> > the implications, I just assumed that it's a hard prereq since it's patch 1.
-> 
-> I don't think there is a dependency, I put this as patch #1 as it's a
-> stable backport, to make it easy to grab separately.
-> 
-> The bug fixed by this patch is that we don't do any pending flushes
-> for L1 if we force exit L2.
-> 
-> Without this series: L1 and L2 share the same ASID, so the missed TLB
-> flush may cause L1 to reuse L2's TLB entries.
->
-> With this series: L1 and L2 do not share the ASID, the only flush that
-> might be pending for L1 when force leaving L2 is flushing L1's ASID
-> due to L1 using FLUSH_ALL_ASID on a nested VMRUN. This is a much
-> better problem than L1 reusing L2's ASID, especially that I don't
-> think any hypervisor would actually set FLUSH_ALL_ASID in the VMCB to
-> flush its own ASID.
-> 
-> So I think the effect of the bug is narrower with the nSVM part of the
-> series, if anything.
+Currently, the /proc/sys/crypto/af_alg_restrict sysctl is registered by
+the af_alg module.
 
-What about "KVM: nSVM: Always switch VMCB before leaving guest mode" though?
-That's what caught my eye.  Hmm, and to some extent, "KVM: nSVM: Service
-local TLB flushes before nested transitions", specifically the need to also
-do svm_set_nested_state() there.  I'm not just worried about functional and
-correctness dependencies, but also the resulting cognitive load of trying
-to review and reason about the nSVM changes knowing that the underlying code
-is flawed.
+When CONFIG_CRYPTO_USER_API=m, this means that the sysctl doesn't exist
+until af_alg.ko is loaded.  In this case, if the system administrator
+chooses to completely disable AF_ALG by setting
+'crypto.af_alg_restrict = 2' in /etc/sysctl.d/, it has no effect if
+af_alg.ko isn't loaded yet.  Userspace programs using AF_ALG later (e.g.
+to exploit a security vulnerability) then cause af_alg.ko to be loaded
+with the default crypto.af_alg_restrict = 1.
 
-I agree that from a correctness/safety perspective, using separate ASIDs for
-L1 vs. L2 is a big win.
+That can be worked around by blacklisting af_alg.ko instead, which of
+course works only when it's actually a module, not built-in.  Needing
+two different solutions depending on the value of the tristate isn't
+ideal and is an unnecessary source of error.
 
-Regardless, I definitely think it makes sense to grab 2-12 "soon", and then
-do the nSVM stuff on top.
+Instead, move the af_alg_restrict variable and its sysctl registration
+into a new built-in file crypto/af_alg_sysctl.c, compiled whenever
+CONFIG_CRYPTO_USER_API is y or m and CONFIG_SYSCTL=y.
+
+Fixes: 2f204fe718f5 ("crypto: af_alg - Add af_alg_restrict sysctl, defaulting to 1")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+ crypto/Makefile         |  3 +++
+ crypto/af_alg.c         | 28 +++-------------------------
+ crypto/af_alg_sysctl.c  | 34 ++++++++++++++++++++++++++++++++++
+ include/crypto/if_alg.h | 15 +++++++++++++++
+ 4 files changed, 55 insertions(+), 25 deletions(-)
+ create mode 100644 crypto/af_alg_sysctl.c
+
+diff --git a/crypto/Makefile b/crypto/Makefile
+index 968d862c65ae5..5db935ea2e9df 100644
+--- a/crypto/Makefile
++++ b/crypto/Makefile
+@@ -160,6 +160,9 @@ jitterentropy_rng-y := jitterentropy.o jitterentropy-kcapi.o
+ obj-$(CONFIG_CRYPTO_JITTERENTROPY_TESTINTERFACE) += jitterentropy-testing.o
+ obj-$(CONFIG_CRYPTO_BENCHMARK) += tcrypt.o
+ obj-$(CONFIG_CRYPTO_USER_API) += af_alg.o
++ifdef CONFIG_CRYPTO_USER_API
++obj-$(CONFIG_SYSCTL) += af_alg_sysctl.o
++endif
+ obj-$(CONFIG_CRYPTO_USER_API_HASH) += algif_hash.o
+ obj-$(CONFIG_CRYPTO_USER_API_SKCIPHER) += algif_skcipher.o
+ obj-$(CONFIG_CRYPTO_USER_API_RNG) += algif_rng.o
+diff --git a/crypto/af_alg.c b/crypto/af_alg.c
+index 097e20abc9871..2f3fdc70df35a 100644
+--- a/crypto/af_alg.c
++++ b/crypto/af_alg.c
+@@ -23,28 +23,11 @@
+ #include <linux/sched/signal.h>
+ #include <linux/security.h>
+ #include <linux/string.h>
+-#include <linux/sysctl.h>
+ #include <linux/user_namespace.h>
+ #include <keys/user-type.h>
+ #include <keys/trusted-type.h>
+ #include <keys/encrypted-type.h>
+ 
+-static int af_alg_restrict = 1;
+-
+-static const struct ctl_table af_alg_table[] = {
+-	{
+-		.procname       = "af_alg_restrict",
+-		.data           = &af_alg_restrict,
+-		.maxlen         = sizeof(int),
+-		.mode           = 0644,
+-		.proc_handler   = proc_dointvec_minmax,
+-		.extra1		= SYSCTL_ZERO,
+-		.extra2		= SYSCTL_TWO,
+-	},
+-};
+-
+-static struct ctl_table_header *af_alg_header;
+-
+ struct alg_type_list {
+ 	const struct af_alg_type *type;
+ 	struct list_head list;
+@@ -138,7 +121,7 @@ static bool af_alg_capable(void)
+ int af_alg_check_restriction(const char *name,
+ 			     const struct af_alg_allowlist_entry allowlist[])
+ {
+-	int level = READ_ONCE(af_alg_restrict);
++	int level = af_alg_get_restrict();
+ 
+ 	if (level == 0)
+ 		return 0;
+@@ -562,7 +545,7 @@ static int alg_create(struct net *net, struct socket *sock, int protocol,
+ 	struct sock *sk;
+ 	int err;
+ 
+-	if (READ_ONCE(af_alg_restrict) == 2)
++	if (af_alg_get_restrict() == 2)
+ 		return -EAFNOSUPPORT;
+ 
+ 	if (sock->type != SOCK_SEQPACKET)
+@@ -1284,11 +1267,9 @@ static int __init af_alg_init(void)
+ {
+ 	int err;
+ 
+-	af_alg_header = register_sysctl("crypto", af_alg_table);
+-
+ 	err = proto_register(&alg_proto, 0);
+ 	if (err)
+-		goto out_unregister_sysctl;
++		return err;
+ 
+ 	err = sock_register(&alg_family);
+ 	if (err)
+@@ -1298,8 +1279,6 @@ static int __init af_alg_init(void)
+ 
+ out_unregister_proto:
+ 	proto_unregister(&alg_proto);
+-out_unregister_sysctl:
+-	unregister_sysctl_table(af_alg_header);
+ 	return err;
+ }
+ 
+@@ -1307,7 +1286,6 @@ static void __exit af_alg_exit(void)
+ {
+ 	sock_unregister(PF_ALG);
+ 	proto_unregister(&alg_proto);
+-	unregister_sysctl_table(af_alg_header);
+ }
+ 
+ module_init(af_alg_init);
+diff --git a/crypto/af_alg_sysctl.c b/crypto/af_alg_sysctl.c
+new file mode 100644
+index 0000000000000..8289958af9e1a
+--- /dev/null
++++ b/crypto/af_alg_sysctl.c
+@@ -0,0 +1,34 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Sysctl for AF_ALG restriction level.  This is built-in rather than part of
++ * af_alg.ko so that it can be set before af_alg.ko is loaded.
++ *
++ * Copyright 2026 Google LLC
++ */
++
++#include <crypto/if_alg.h>
++#include <linux/export.h>
++#include <linux/init.h>
++#include <linux/sysctl.h>
++
++int af_alg_restrict = AF_ALG_RESTRICT_DEFAULT;
++EXPORT_SYMBOL_FOR_MODULES(af_alg_restrict, "af_alg");
++
++static const struct ctl_table af_alg_table[] = {
++	{
++		.procname	= "af_alg_restrict",
++		.data		= &af_alg_restrict,
++		.maxlen		= sizeof(int),
++		.mode		= 0644,
++		.proc_handler	= proc_dointvec_minmax,
++		.extra1		= SYSCTL_ZERO,
++		.extra2		= SYSCTL_TWO,
++	},
++};
++
++static int __init af_alg_sysctl_init(void)
++{
++	register_sysctl_init("crypto", af_alg_table);
++	return 0;
++}
++subsys_initcall(af_alg_sysctl_init);
+diff --git a/include/crypto/if_alg.h b/include/crypto/if_alg.h
+index ac2e3365f2e2d..3b8ca574006b7 100644
+--- a/include/crypto/if_alg.h
++++ b/include/crypto/if_alg.h
+@@ -283,5 +283,20 @@ int af_alg_get_rsgl(struct sock *sk, struct msghdr *msg, int flags,
+ 	(CRYPTO_ALG_ASYNC | CRYPTO_ALG_ALLOCATES_MEMORY | \
+ 	 CRYPTO_ALG_KERN_DRIVER_ONLY)
+ 
++#define AF_ALG_RESTRICT_DEFAULT 1
++
++#ifdef CONFIG_SYSCTL
++extern int af_alg_restrict;
++
++static inline int af_alg_get_restrict(void)
++{
++	return READ_ONCE(af_alg_restrict);
++}
++#else
++static inline int af_alg_get_restrict(void)
++{
++	return AF_ALG_RESTRICT_DEFAULT;
++}
++#endif
+ 
+ #endif	/* _CRYPTO_IF_ALG_H */
+
+base-commit: 33ef9b450225bf0e6d6578849a4491476db4c232
+-- 
+2.56.1
+
