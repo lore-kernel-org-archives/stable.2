@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453003;
-	b=qjftuya+XQ8f9b1CIApXOXziHpMH160uEMnP8pOgn09UhRi1PKri90g0OeCvF1LQnqla
-	 ai9WtMtH6sqfpjk3d4ptseZYnAfVkOCf4mwdWbCqUP397QWtK1oM3/RT+rC8Iz0Am2fq6
-	 gRkssyVaKDLNhFvADtDWrw85J86v7N4KzbK+hwrRjAAUhqIGaEn6UGGcMcpnrEr4RIe7s
-	 cL6FBGrkCbwdc1QLvLIKlB/nXbtCdpL9hHtaAJe1yGxLIcEJ872K8zcyEOdO2v9nVaN0h
-	 parkq4eo5zRGIVK4YsKJN0sChRhpBLv9GWrT9huTq2FZ/Ib3UJ8aUb1koBLir62UYLw==
+	t=1797453069;
+	b=A2czLOzT6/seDFMQSS4SUqxuKW1x9GP/VkPiD8C1iH3HzNSPiVbbOC7+DzMnYyfJ4HDV
+	 mnyewmbs9ZCbznGgKJYkMXKJVpXJ7sZTDCNxS8IUZv4JQQol5BRFxp0Y80j3fmkH2LEJL
+	 77e1ZRNN+TJs9kegwvma7KkQJ1pjngDn4osmqtKPUAumLlqwBnOHc5u2+ouuA4nYlkbpX
+	 VD0b/oLux6OCyArXyibtx241UhWpbrzvCEPxS0E4y/AoX1NNw2an1pg8c0vgsWyTjxRgx
+	 hathLr3RnQRrZui6fgZgIgfEhoOoWMb4Oqn9U47GztJqBAVH71L5hPNqXzd5y2nk+YQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453003;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453069;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=zCMMlN1PeZOMb9CE/XYGZPN0rAX5e4Vh+L49/fJO/To=;
-	b=CBwwtK6QOlFiW6MBLywzVnj+ilcuDfOMeAI/6Z0URMEPoRmiqIXbRyZp5PopFZcceeA7
-	 yevqR/llpavbjQTCh+BAsKE+ZdViyPwCgjkZKzVXknz3VL98o3wkzJA9jhz2oH3QDSdqA
-	 fkVPT1XjzDQwBZ/WX/HatK3RGwEPrW28ChXwpN9tyhCya2vHZ9AR9biMsJ9PjtNBlJB3+
-	 XMlaajKnXiaw7aIG/JnAOgw5aMFE2G9ZTOoKSxXpRYuDoxN8hF9GFhV/bEC1qKERQ+hBh
-	 3tAbQYoulNtDFWUbWh+R1zPmBnZslEM2RnjJENVGVQNwCSBTQlQuwPPavniMr7HhKVw==
+	bh=DQJmQAVtu23WCwopBu6ZbR4JXZluJ1FMK4yYAyMBEMQ=;
+	b=GNd3J9IxZ3c6/3dW00475gJOlR+38Y3veV5MHr++WlI/ON3RSLDlZqQbhpTvgRzm27TI
+	 p2M1b17LDTdgBFEIOggYV/Ha8lljvpACzaG31jcyB2upqemdzJwNKlOyEgJi1jw88CHgR
+	 evFWsnSm9MTvaU2r1TbehTmy4cDPDRkewu00p7/xym4fQsm6rbVlO/40hbaobFyWx2nOB
+	 IEnytEhU1jb22o9vmy5Efgs3DZXYHqkwKm4U0FpK+jeiGfD8DwqfxR3o3eRMXQjly7vXG
+	 I7bvT+UgFQ/cgkLk+8x7t1hiOo/rV9Sqzej4hgRxiPeVwKKya1Bx36gpuSA0ecJTH6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwHDXNUc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyX6+Peg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83276606A69A
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:30:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC22F606A689
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:31:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VwHDXNUc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C44AB1F00936;
-	Wed, 16 Dec 2026 20:29:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyX6+Peg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13681F00936;
+	Wed, 16 Dec 2026 20:31:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453003;
-	bh=zCMMlN1PeZOMb9CE/XYGZPN0rAX5e4Vh+L49/fJO/To=;
+	s=k20260515; t=1797453069;
+	bh=DQJmQAVtu23WCwopBu6ZbR4JXZluJ1FMK4yYAyMBEMQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VwHDXNUcV6T/D5HtYGed2RTsjj/7lPoBg7qi0ewYJWRYzFxJdBujn2aoGf5ATWVgX
-	 YBttuSzSbFK9vWvVxPPvXgMLptTQwrCBgaPXggwwKcXxojZoMW+AzvsMU0oItUrh1a
-	 v/yV3BrqPe5r7IVNplIwyzjvut3aG1P3AXXNErj/WuVdzxHaNOOggzy3q/xyMC3NQW
-	 UhqHFqYkGIaosB/H1TswiH/2/XsH2FQ8iUGE1uqSsa9r8eN8J5ZsI/YEqCtxmLARso
-	 OY0FjZKn71WMIjnFxMSzpzGFZBiUoJkizwoUhC20eVnoOtlrIHkX635jnmQtyQTQrU
-	 DYULfz+wHUgrw==
-Message-ID: <bdf95ae7-a433-4e7e-8cdc-b8a5ad3304f5@kernel.org>
-Date: Wed, 16 Dec 2026 21:29:56 +0100
+	b=XyX6+PegTuwQg3bPJ9l4ZLXM1Lq3GIH25+jqScYcMhNPbO+rzpY6sCUaEtPXOq15R
+	 8xgpuHuqgeBmBd+CFgi94Mc5vtv74ToMeMNTqtA2kLKgXYKa6rGToZOXzZ4F8cspeJ
+	 R10OTApyaGBlTqvaYoe6V1+C3rieKYUT32MqouQYu5zqke8YMj4+syBB+0uXsZuEnf
+	 5w1MOX0qM9nfvaeEuYTqUEOwc1p6wSsoZPqGtd03YSAFi/7NJeg4UPnLfDZI6xJIoj
+	 rK6o7QD+Dp9x8P6lAPdGcVc9aYaqLikq81lKs+yGZwklfq2RrO8jwsVzIsB73h8bCm
+	 Pt+6A97ZSWO7A==
+Message-ID: <1e82acdf-63fc-43ce-b57e-ba9022a0b9a3@kernel.org>
+Date: Wed, 16 Dec 2026 21:31:02 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,16 +52,17 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/mmap: reset page offsets of MADV_WIPEONFORK VMAs on
- fork
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+Subject: Re: [PATCH v2] mm/mincore: use correct swap entry for large swapped
+ out shmem folios
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Hugh Dickins
+ <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
  "Liam R. Howlett" <liam@infradead.org>,
  Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
  Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Gregory Price <gourry@gourry.net>
-Cc: linux-mm@kvack.org, Manas <manas@hacktron.ai>, stable@vger.kernel.org
-References: <20261216-fix-dup-mmap-pgoff-v1-1-3d7c14aa1340@kernel.org>
+ Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, Hang Zhengyang <hang.zhengyang1010@gmail.com>,
+ stable@vger.kernel.org, Rik van Riel <riel@surriel.com>
+References: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -108,44 +109,55 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261216-fix-dup-mmap-pgoff-v1-1-3d7c14aa1340@kernel.org>
+In-Reply-To: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/16/26 17:26, Lorenzo Stoakes (ARM) wrote:
-> On fork, dup_mmap() clears the anon rmap of a MADV_WIPEONFORK VMA in the
-> child, leaving it unfaulted, but retains the parent's page offsets.
+On 12/15/26 17:46, Lorenzo Stoakes (ARM) wrote:
+> A swapped out large shmem folio is stored in the page cache as a single
+> multi-index entry, which however contains the swap entry of its first page
+> only.
 > 
-> If the parent VMA was faulted in and then mremap()'d, this violates the
-> invariant that an unfaulted anonymous VMA has page offset equal to
-> vma->vm_start >> PAGE_SHIFT, triggering the assert in assert_sane_pgoff()
-> should the child VMA subsequently be split.
+> mincore_page() as a result incorrectly looks up this entry for every page
+> in the folio's range and checks the swap cache for the first entry only,
+> thus misreporting residency.
 > 
-> Reset the page offsets when clearing the anon rmap.
+> This is an issue as the swap cache may contain only some of the folio's
+> pages if it is partially swapped in.
 > 
-> Fixes: 613562c29fa6 ("mm/vma: introduce and use vma_set_pgoff()")
-> Reported-by: Manas <manas@hacktron.ai>
+> For instance, madvise(..., MADV_WILLNEED) could read in only the first page
+> of a folio, after which mincore() reports the entire range as resident.
+> 
+> Fix this by introducing shmem_swap_entry() and using it in mincore_page().
+> 
+> This function looks up the entry and its order under the i_pages lock and
+> offsets the swap entry to that of the page at the specified index.
+> 
+> While here, de-duplicate shmem swap sub-entry lookup with
+> shmem_swapin_folio() in shmem_swap_sub_entry().
+> 
+> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+> Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
 > Cc: stable@vger.kernel.org
+> Reviewed-by: Rik van Riel <riel@surriel.com>
 > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 > ---
->  mm/mmap.c | 2 ++
->  1 file changed, 2 insertions(+)
+> v2:
+> * Factored out a helper for offsetting into a large swap entry and used it in
+>   shmem_swapin_folio(), as per Baolin.
+> * Collected Rik's Reviewed-by, thanks.
 > 
-> diff --git a/mm/mmap.c b/mm/mmap.c
-> index 7618e72766a5..0471c8d41b71 100644
-> --- a/mm/mmap.c
-> +++ b/mm/mmap.c
-> @@ -1772,6 +1772,8 @@ __latent_entropy int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm)
->  			 * don't copy pages for the current vma.
->  			 */
->  			tmp->anon_vma = NULL;
-> +			vma_set_pgoff(tmp, tmp->vm_start >> PAGE_SHIFT);
-> +			vma_set_anon_pgoff(tmp, tmp->vm_start >> PAGE_SHIFT);
+> v1:
+> https://lore.kernel.org/r/20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org
+> ---
+>  include/linux/shmem_fs.h |  1 +
+>  mm/mincore.c             |  5 +++-
+>  mm/shmem.c               | 66 ++++++++++++++++++++++++++++++++++++++++++++----
 
-I was briefly wondering whether there should be some anon-vma reset helper for a
-VMA.
+This is ... mostly shmem.
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+So I will take this through core.git ... once we approach the new year :)
 
 -- 
 Cheers,
