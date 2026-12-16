@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797425655;
-	b=q2Af19I5APF0wAgUCyQMTHC1X3IeRFgn00MI9t+Q2loePLJXykNdnMEwXvDJloIWlv3J
-	 2rxLT9rPRIjFIinivxWI5oaDGvyL1oUhAGgLB9yRpEqmjVb+Yn1qWXcQYrmVbVZcHO77P
-	 sA0i9sNqYfqUGmoxyJ50sE1GSWniPyrASGXqHNdEQSHhM4O954s9FYyvE3dmMBtEIEaXS
-	 WrQR9Jind4KE+VKSpPtAfnmFT7jhWIaHK499686Y7zzORcIog2AEsG/gCox4IVLfEq1bv
-	 s53PJcXgN/TVct7sfMH2cJdV/qBOJsUIm0RB0HooKgJKyR5m68D7oJDSrll+vCCdI7w==
+	t=1797425657;
+	b=d3kYXTXzPWIZ0agn/cWm8LvUhMEXUkuUxi7gXUBIhMORiNVI+Ez4dsU53ltr6sBhHNqD
+	 yFHhRCnbeJ1zdKoyDJaAmKLuafpR+Qdp5+kdAIfL+Q/O5JpwWE+6Cz3kZCfnqWR+uR1yL
+	 Gvhx/rm867Nvt5dqHsxaMWi0jtsDbkJmaUL1c4xbwRX2Lx6WOZPqK753hyC703QhN0qjI
+	 YBMWeWz65gzssWfNr1Dn+R9ANqq198zjRxFouw/60PxDTB5wzIGg5xATFe/lpb4ABWL8G
+	 yDO8tMp+2k0Kf/Z9EM8CFD181sgVPvby5eZJiD4j5dP4sG9G7PPvIwOBFyUDtj2+OwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797425655;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797425657;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cekgyRkUdYeS5u8uFs2C4vPLPRhu/181XY769aIRFXw=;
-	b=kFgOYeihMequWaNs3QlpDv6aslKybZ0T7LUB/HQLZ0SjoHCqfhtVnsneThrGJv/TOSMP
-	 7AIFL2/nLVcifBitdYnsXK9+23twoGxQklGEPmPhDG+/xDbuS6iu7Gs+0Xi4FM2OoijO2
-	 IqW+2jBBdAARDLLimDM5/ORspOSnmu1xqyo+e/aZVvix4cwK9oAf6/PVVYnY3g01uVLUB
-	 PzyBZyvd4K4mcxUEgqWGUf7qoR49nHHbJmYTKHDfWPUiK5HGixxdBa78wlB/ZOePqN1Dg
-	 EvnA7ror4D/fS8V930egUtlfXMv509nD/KkL9aTM/aWo9L34f9BUmNzGc7wo8Dya/vQ==
+	bh=fbVMaNpzOz8R3VwbhXrmxmTtegHzLApTCuwUWBMpnpQ=;
+	b=CEtJ6Fk8d5LrZBpnBDXPxu3s6RtyRLTqUNPivXkVZEmjHBHV2abHwOETevy6FrQxCIXH
+	 wvBOm6hxeJ3SWpjScovh25SWF8yKyebR5k1JxkHXpZElOu0xN+/vXa+h8cZOlxxKfwkuv
+	 7DUrkVg24kEyjyGrpsP6cLP/mYVPOtEX30P6cJxPO1zZ49UIaXEoEooGGbv9+IF/E6DhZ
+	 Zfx6g8nl91cXW0zo0hcrh68v4f+Ce5t4flw6U1RFDQy1EVuusIb4CVRJFTbgMVLkAB3pj
+	 bHpgPNv7sYTtAUoIZBCNbJ8fKVowHmAVoZgrWW2mgiZ8iera48gEthAyzwOupkazhMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KImRAB+F;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j1t1J8AS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01E53606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:54:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA31A606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:54:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=KImRAB+F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F1A41F00936;
-	Wed, 16 Dec 2026 12:54:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=j1t1J8AS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 092741F00936;
+	Wed, 16 Dec 2026 12:54:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797425654;
-	bh=cekgyRkUdYeS5u8uFs2C4vPLPRhu/181XY769aIRFXw=;
+	s=korg; t=1797425657;
+	bh=fbVMaNpzOz8R3VwbhXrmxmTtegHzLApTCuwUWBMpnpQ=;
 	h=Subject:To:Cc:From:Date;
-	b=KImRAB+FwtahmRErUTFsajkJhg5ByGZiNLuoH9sx9aGATN4gpavZPbliXGjeGUtW2
-	 tP4ErDKSRvqaHvtXx9hmaGHAusVTCEZuft5tVWix/s9SoqHCTBrZV0gAt1CBdk+IrY
-	 65jXHABGviJeLj0CTypuPSuqf8SOAY34NfStf8xo=
-Subject: FAILED: patch "[PATCH] smb: smbdirect: introduce" failed to apply to 6.1-stable tree
-To: metze@samba.org,linkinjeon@kernel.org,pc@manguebit.org,tom@talpey.com
+	b=j1t1J8AStYTKAb7cg8YMWud+sHeBVh5quZDI+9PC7BkA/YKPrv/xP29M5cchWDX/f
+	 O1bZi20zEViuQgpgL/qsozrV/adfCDN3LvGC9aycthTZZE5FfYJD14gUxGecFlhwyL
+	 ej9IkuAWUCvPY1uFAB/nPzjxuILzcKylX3Ja67ls=
+Subject: FAILED: patch "[PATCH] smb: smbdirect: use separate cqes for MR registration and" failed to apply to 6.12-stable tree
+To: metze@samba.org,linkinjeon@kernel.org,pc@manguebit.org,ronniesahlberg@gmail.com,tom@talpey.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 11:10:35 +0100
-Message-ID: <2026121635-robbing-audible-ed17@gregkh>
+Date: Wed, 16 Dec 2026 11:10:47 +0100
+Message-ID: <2026121647-very-overlaid-1217@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
-git cherry-pick -x 3258f5edc0944c0e75950adcfc879959b47b760c
+git cherry-pick -x 108fabae9ab2430f29bc0510b158c92506f6331f
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121635-robbing-audible-ed17@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121647-very-overlaid-1217@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,355 +79,104 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 3258f5edc0944c0e75950adcfc879959b47b760c Mon Sep 17 00:00:00 2001
+From 108fabae9ab2430f29bc0510b158c92506f6331f Mon Sep 17 00:00:00 2001
 From: Stefan Metzmacher <metze@samba.org>
-Date: Mon, 30 Nov 2026 23:29:03 +0100
-Subject: [PATCH] smb: smbdirect: introduce
- smbdirect_connection_invalidate_rkey() and its logic
+Date: Mon, 30 Nov 2026 23:29:04 +0100
+Subject: [PATCH] smb: smbdirect: use separate cqes for MR registration and
+ invalidation
 
-We remember all smbdirect_mr_io structures with their base_tag
-in a per connection xarray to find them again.
+smbdirect_connection_register_mr_io() posts a signaled IB_WR_REG_MR
+with mr->cqe.done = smbdirect_connection_mr_io_register_done, and
+smbdirect_connection_deregister_mr_io() reused the same mr->cqe for
+IB_WR_LOCAL_INV, overwriting cqe.done with
+smbdirect_connection_mr_io_local_inv_done.
 
-This keeps track of remote invalidations done by the peer
-and skips the IB_WR_LOCAL_INV in such a case.
+If the deregistration happens before the REG_MR completion was
+polled, that completion already ran local_inv_done(): it set the mr
+to SMBDIRECT_MR_INVALIDATED and completed invalidate_done too early,
+so the mr went back to SMBDIRECT_MR_READY (and ready.count++) while
+the LOCAL_INV was still outstanding. Its real completion later set the
+already reused mr to SMBDIRECT_MR_INVALIDATED again, leaving
+ready.count counting mrs that are no longer READY, which can make
+smbdirect_connection_get_mr_io() spin forever.
 
-Note we now ignore the 'need_invalidate' argument
-of smbdirect_connection_register_mr_io(), it will
-be removed in a follow up commit.
-
-The logic to let the caller decide and pass in
-'need_invalidate' is wrong as there can be errors
-in the server, so that it may skip the remote invalidation.
-
-Now we explicitly track remote invalidations by
-looking at the IB_WC_WITH_INVALIDATE flag in
-smbdirect_connection_recv_io_done().
-
-Remote invalidations we can't match are only logged at the info
-level: they are races with our own deregistration or keys we don't
-track, the MR is then invalidated locally as before, and as error
-messages a peer could flood the log with them.
-
-smbdirect_mr_io_disable_locked() clears need_invalidate under
-sc->mr_io.all.lock before it deregisters mr->mr, so a concurrent
-smbdirect_connection_invalidate_rkey() for a receive with
-IB_WC_WITH_INVALIDATE never looks at a deregistered mr->mr.
+Rename mr->cqe to mr->reg_cqe and add a separate mr->inv_cqe for the
+LOCAL_INV.
 
 Fixes: c7398583340a ("CIFS: SMBD: Implement RDMA memory registration")
 Cc: stable@vger.kernel.org
 Cc: Namjae Jeon <linkinjeon@kernel.org>
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Tom Talpey <tom@talpey.com>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
 Reviewed-by: Paulo Alcantara <pc@manguebit.org>
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
 
-diff --git a/fs/smb/smbdirect/connection.c b/fs/smb/smbdirect/connection.c
-index 9a824f4f76c5..871750529a98 100644
---- a/fs/smb/smbdirect/connection.c
-+++ b/fs/smb/smbdirect/connection.c
-@@ -1646,10 +1646,14 @@ void smbdirect_connection_recv_io_done(struct ib_cq *cq, struct ib_wc *wc)
- 	}
- 
- 	smbdirect_log_rdma_recv(sc, SMBDIRECT_LOG_INFO,
--		"recv_io=0x%p type=%d wc status=%s wc opcode %d byte_len=%d pkey_index=%u\n",
--		recv_io, sc->recv_io.expected,
--		ib_wc_status_msg(wc->status), wc->opcode,
--		wc->byte_len, wc->pkey_index);
-+		"recv_io=0x%p status=%s opcode %d byte_len=%d wc_flags=0x%x inv_rkey=0x%x\n",
-+		recv_io, ib_wc_status_msg(wc->status), wc->opcode,
-+		wc->byte_len, wc->wc_flags,
-+		(wc->wc_flags & IB_WC_WITH_INVALIDATE) ?
-+		wc->ex.invalidate_rkey : 0);
-+
-+	if (wc->wc_flags & IB_WC_WITH_INVALIDATE)
-+		smbdirect_connection_invalidate_rkey(sc, wc->ex.invalidate_rkey);
- 
- 	/*
- 	 * Reset timer to the keepalive interval in
-diff --git a/fs/smb/smbdirect/internal.h b/fs/smb/smbdirect/internal.h
-index 69d0c9f899de..fec71278421a 100644
---- a/fs/smb/smbdirect/internal.h
-+++ b/fs/smb/smbdirect/internal.h
-@@ -128,6 +128,8 @@ void smbdirect_connection_recv_io_done(struct ib_cq *cq, struct ib_wc *wc);
- 
- int smbdirect_connection_recv_io_refill(struct smbdirect_socket *sc);
- 
-+void smbdirect_connection_invalidate_rkey(struct smbdirect_socket *sc, u32 rkey);
-+
- int smbdirect_connection_create_mr_list(struct smbdirect_socket *sc);
- 
- void smbdirect_connection_destroy_mr_list(struct smbdirect_socket *sc);
 diff --git a/fs/smb/smbdirect/mr.c b/fs/smb/smbdirect/mr.c
-index 182bf64426ea..775c47c98da7 100644
+index 775c47c98da7..6c37206474bb 100644
 --- a/fs/smb/smbdirect/mr.c
 +++ b/fs/smb/smbdirect/mr.c
-@@ -60,6 +60,25 @@ int smbdirect_connection_create_mr_list(struct smbdirect_socket *sc)
- 		mr->socket = sc;
- 
- 		list_add_tail(&mr->list, &sc->mr_io.all.list);
-+
-+		mr->base_tag = mr->mr->rkey & ~U8_MAX;
-+		ret = xa_insert_irq(&sc->mr_io.all.tags,
-+				    mr->base_tag,
-+				    mr,
-+				    GFP_KERNEL);
-+		if (ret) {
-+			smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_ERR,
-+				"xa_insert_irq() for base_tag=0x%x failed: ret=%d (%1pe)\n",
-+				mr->base_tag,
-+				ret, SMBDIRECT_DEBUG_ERR_PTR(ret));
-+			/*
-+			 * Already added to sc->mr_io.all.list,
-+			 * so below we can just call
-+			 * smbdirect_connection_destroy_mr_list()
-+			 */
-+			goto xa_insert_failed;
-+		}
-+
- 		atomic_inc(&sc->mr_io.ready.count);
- 	}
- 
-@@ -71,6 +90,7 @@ int smbdirect_connection_create_mr_list(struct smbdirect_socket *sc)
- 	mutex_destroy(&mr->mutex);
- 	kfree(mr);
- kzalloc_mr_failed:
-+xa_insert_failed:
- 	smbdirect_connection_destroy_mr_list(sc);
- 	return ret;
- }
-@@ -78,12 +98,23 @@ int smbdirect_connection_create_mr_list(struct smbdirect_socket *sc)
- static void smbdirect_mr_io_disable_locked(struct smbdirect_mr_io *mr)
+@@ -242,7 +242,7 @@ smbdirect_connection_get_mr_io(struct smbdirect_socket *sc)
+ static void smbdirect_connection_mr_io_register_done(struct ib_cq *cq, struct ib_wc *wc)
  {
+ 	struct smbdirect_mr_io *mr =
+-		container_of(wc->wr_cqe, struct smbdirect_mr_io, cqe);
++		container_of(wc->wr_cqe, struct smbdirect_mr_io, reg_cqe);
  	struct smbdirect_socket *sc = mr->socket;
-+	unsigned long flags;
  
- 	lockdep_assert_held(&mr->mutex);
- 
- 	if (mr->state == SMBDIRECT_MR_DISABLED)
- 		return;
- 
-+	/*
-+	 * smbdirect_connection_invalidate_rkey() only looks at mr->mr
-+	 * while need_invalidate is set, so clear it before mr->mr
-+	 * is deregistered.
-+	 */
-+	spin_lock_irqsave(&sc->mr_io.all.lock, flags);
-+	mr->state = SMBDIRECT_MR_DISABLED;
-+	mr->need_invalidate = false;
-+	spin_unlock_irqrestore(&sc->mr_io.all.lock, flags);
-+
- 	if (mr->mr)
- 		ib_dereg_mr(mr->mr);
- 	if (mr->sgt.nents)
-@@ -93,8 +124,6 @@ static void smbdirect_mr_io_disable_locked(struct smbdirect_mr_io *mr)
- 	mr->mr = NULL;
- 	mr->sgt.sgl = NULL;
- 	mr->sgt.nents = 0;
--
--	mr->state = SMBDIRECT_MR_DISABLED;
- }
- 
- static void smbdirect_mr_io_free_locked(struct kref *kref)
-@@ -121,6 +150,11 @@ void smbdirect_connection_destroy_mr_list(struct smbdirect_socket *sc)
- 	LIST_HEAD(all_list);
- 	unsigned long flags;
- 
-+	/*
-+	 * This means we don't need explicit
-+	 * xa_erase() calls below.
-+	 */
-+	xa_destroy(&sc->mr_io.all.tags);
- 	spin_lock_irqsave(&sc->mr_io.all.lock, flags);
- 	list_splice_tail_init(&sc->mr_io.all.list, &all_list);
- 	spin_unlock_irqrestore(&sc->mr_io.all.lock, flags);
-@@ -274,12 +308,13 @@ struct smbdirect_mr_io *
- smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
- 				    struct iov_iter *iter,
- 				    bool writing,
--				    bool need_invalidate)
-+				    bool _ignored_need_invalidate)
+ 	if (wc->status != IB_WC_SUCCESS) {
+@@ -256,7 +256,7 @@ static void smbdirect_connection_mr_io_register_done(struct ib_cq *cq, struct ib
+ static void smbdirect_connection_mr_io_local_inv_done(struct ib_cq *cq, struct ib_wc *wc)
  {
- 	const struct smbdirect_socket_parameters *sp = &sc->parameters;
- 	struct smbdirect_mr_io *mr;
- 	int ret, num_pages, num_mapped;
- 	struct ib_reg_wr *reg_wr;
-+	unsigned long flags;
+ 	struct smbdirect_mr_io *mr =
+-		container_of(wc->wr_cqe, struct smbdirect_mr_io, cqe);
++		container_of(wc->wr_cqe, struct smbdirect_mr_io, inv_cqe);
+ 	struct smbdirect_socket *sc = mr->socket;
  
- 	num_pages = iov_iter_npages(iter, sp->max_frmr_depth + 1);
- 	if (num_pages > sp->max_frmr_depth) {
-@@ -300,7 +335,6 @@ smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
- 	mutex_lock(&mr->mutex);
- 
- 	mr->dir = writing ? DMA_FROM_DEVICE : DMA_TO_DEVICE;
--	mr->need_invalidate = need_invalidate;
- 	mr->sgt.nents = 0;
- 	mr->sgt.orig_nents = 0;
- 
-@@ -360,6 +394,8 @@ smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
- 	}
- 
- 	ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
-+	if (mr->mr->rkey == mr->base_tag)
-+		ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
+ 	mr->state = SMBDIRECT_MR_INVALIDATED;
+@@ -398,8 +398,8 @@ smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
+ 		ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
  	reg_wr = &mr->wr;
  	reg_wr->wr.opcode = IB_WR_REG_MR;
- 	mr->cqe.done = smbdirect_connection_mr_io_register_done;
-@@ -372,6 +408,10 @@ smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
- 			IB_ACCESS_REMOTE_WRITE | IB_ACCESS_LOCAL_WRITE :
- 			IB_ACCESS_REMOTE_READ;
- 
-+	spin_lock_irqsave(&sc->mr_io.all.lock, flags);
-+	mr->need_invalidate = true;
-+	spin_unlock_irqrestore(&sc->mr_io.all.lock, flags);
-+
- 	/*
- 	 * There is no need for waiting for complemtion on ib_post_send
- 	 * on IB_WR_REG_MR. Hardware enforces a barrier and order of execution
-@@ -389,6 +429,10 @@ smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
- 		return mr;
- 	}
- 
-+	spin_lock_irqsave(&sc->mr_io.all.lock, flags);
-+	mr->need_invalidate = false;
-+	spin_unlock_irqrestore(&sc->mr_io.all.lock, flags);
-+
- 	smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_ERR,
- 		"ib_post_send failed ret=%d (%1pe) reg_wr->key=0x%x\n",
- 		ret, SMBDIRECT_DEBUG_ERR_PTR(ret), reg_wr->key);
-@@ -452,6 +496,8 @@ EXPORT_SYMBOL_GPL(smbdirect_mr_io_fill_buffer_descriptor);
- void smbdirect_connection_deregister_mr_io(struct smbdirect_mr_io *mr)
- {
- 	struct smbdirect_socket *sc = mr->socket;
-+	bool need_invalidate;
-+	unsigned long flags;
- 	int ret = 0;
- 
- lock_again:
-@@ -464,7 +510,12 @@ void smbdirect_connection_deregister_mr_io(struct smbdirect_mr_io *mr)
- 		goto put_kref;
- 	}
- 
--	if (mr->need_invalidate) {
-+	spin_lock_irqsave(&sc->mr_io.all.lock, flags);
-+	need_invalidate = mr->need_invalidate;
-+	mr->need_invalidate = false;
-+	spin_unlock_irqrestore(&sc->mr_io.all.lock, flags);
-+
-+	if (need_invalidate) {
- 		struct ib_send_wr *wr = &mr->inv_wr;
+-	mr->cqe.done = smbdirect_connection_mr_io_register_done;
+-	reg_wr->wr.wr_cqe = &mr->cqe;
++	mr->reg_cqe.done = smbdirect_connection_mr_io_register_done;
++	reg_wr->wr.wr_cqe = &mr->reg_cqe;
+ 	reg_wr->wr.num_sge = 0;
+ 	reg_wr->wr.send_flags = IB_SEND_SIGNALED;
+ 	reg_wr->mr = mr->mr;
+@@ -520,8 +520,8 @@ void smbdirect_connection_deregister_mr_io(struct smbdirect_mr_io *mr)
  
  		/* Need to finish local invalidation before returning */
-@@ -492,7 +543,6 @@ void smbdirect_connection_deregister_mr_io(struct smbdirect_mr_io *mr)
- 		 */
- 		mutex_unlock(&mr->mutex);
- 		wait_for_completion(&mr->invalidate_done);
--		mr->need_invalidate = false;
- 		goto lock_again;
- 	} else
- 		/*
-@@ -535,3 +585,60 @@ void smbdirect_connection_deregister_mr_io(struct smbdirect_mr_io *mr)
- 		mutex_unlock(&mr->mutex);
- }
- EXPORT_SYMBOL_GPL(smbdirect_connection_deregister_mr_io);
-+
-+void smbdirect_connection_invalidate_rkey(struct smbdirect_socket *sc, u32 rkey)
-+{
-+	u32 base_tag = rkey & ~U8_MAX;
-+	struct smbdirect_mr_io *mr;
-+	unsigned long flags;
-+
-+	/*
-+	 * This might be called from an interrupt context,
-+	 * so we can't call mutex_lock(&mr->mutex); here.
-+	 *
-+	 * We run under the sc->mr_io.all.lock spin_lock
-+	 */
-+	spin_lock_irqsave(&sc->mr_io.all.lock, flags);
-+
-+	mr = xa_load(&sc->mr_io.all.tags, base_tag);
-+	if (!mr) {
-+		smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_INFO,
-+			"xa_load() for base_tag=0x%x rkey=0x%x failed\n",
-+			base_tag, rkey);
-+		goto done;
-+	}
-+
-+	if (!mr->need_invalidate) {
-+		smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_INFO,
-+			"invalidate rkey=0x%x for base_tag=0x%x not registered\n",
-+			rkey, base_tag);
-+		goto done;
-+	}
-+
-+	if (WARN_ON_ONCE(mr->base_tag != base_tag))
-+		goto done; /* internal error */
-+
-+	if (WARN_ON_ONCE(!mr->mr))
-+		goto done; /* internal error */
-+
-+	if (mr->mr->rkey != rkey) {
-+		/*
-+		 * Maybe a local invalidate was faster
-+		 * than the remote invalidate
-+		 */
-+		smbdirect_log_rdma_mr(sc, SMBDIRECT_LOG_INFO,
-+			"invalidate rkey=0x%x for base_tag=0x%x stale rkey=0x%x\n",
-+			rkey, base_tag, mr->mr->rkey);
-+		goto done;
-+	}
-+
-+	/*
-+	 * We can skip IB_WR_LOCAL_INV in
-+	 * smbdirect_connection_deregister_mr_io()
-+	 */
-+	mr->state = SMBDIRECT_MR_INVALIDATED;
-+	mr->need_invalidate = false;
-+
-+done:
-+	spin_unlock_irqrestore(&sc->mr_io.all.lock, flags);
-+}
+ 		wr->opcode = IB_WR_LOCAL_INV;
+-		mr->cqe.done = smbdirect_connection_mr_io_local_inv_done;
+-		wr->wr_cqe = &mr->cqe;
++		mr->inv_cqe.done = smbdirect_connection_mr_io_local_inv_done;
++		wr->wr_cqe = &mr->inv_cqe;
+ 		wr->num_sge = 0;
+ 		wr->ex.invalidate_rkey = mr->mr->rkey;
+ 		wr->send_flags = IB_SEND_SIGNALED;
 diff --git a/fs/smb/smbdirect/socket.h b/fs/smb/smbdirect/socket.h
-index dc1e906316ff..4dcbd9c86aaf 100644
+index 4dcbd9c86aaf..1fc4aebcdda5 100644
 --- a/fs/smb/smbdirect/socket.h
 +++ b/fs/smb/smbdirect/socket.h
-@@ -411,6 +411,7 @@ struct smbdirect_socket {
- 		 */
- 		struct {
- 			struct list_head list;
-+			struct xarray tags;
- 			spinlock_t lock;
- 		} all;
+@@ -826,7 +826,14 @@ enum smbdirect_mr_state {
  
-@@ -671,6 +672,7 @@ static __always_inline void smbdirect_socket_init(struct smbdirect_socket *sc)
+ struct smbdirect_mr_io {
+ 	struct smbdirect_socket *socket;
+-	struct ib_cqe cqe;
++	/*
++	 * Separate completion entries for IB_WR_REG_MR and IB_WR_LOCAL_INV:
++	 * smbdirect_connection_deregister_mr_io() can post the LOCAL_INV
++	 * before the REG_MR completion was polled, and with a shared entry
++	 * that completion would then already run the LOCAL_INV handler.
++	 */
++	struct ib_cqe reg_cqe;
++	struct ib_cqe inv_cqe;
  
- 	spin_lock_init(&sc->mr_io.all.lock);
- 	INIT_LIST_HEAD(&sc->mr_io.all.list);
-+	xa_init_flags(&sc->mr_io.all.tags, XA_FLAGS_LOCK_IRQ);
- 	atomic_set(&sc->mr_io.ready.count, 0);
- 	init_waitqueue_head(&sc->mr_io.ready.wait_queue);
- 	atomic_set(&sc->mr_io.used.count, 0);
-@@ -837,6 +839,7 @@ struct smbdirect_mr_io {
- 	struct list_head list;
- 
- 	enum smbdirect_mr_state state;
-+	u32 base_tag;
- 	struct ib_mr *mr;
- 	struct sg_table sgt;
- 	enum dma_data_direction dir;
-diff --git a/include/linux/smbdirect.h b/include/linux/smbdirect.h
-index f56c7a2ee098..61fa5f34ded7 100644
---- a/include/linux/smbdirect.h
-+++ b/include/linux/smbdirect.h
-@@ -178,7 +178,7 @@ struct smbdirect_mr_io *
- smbdirect_connection_register_mr_io(struct smbdirect_socket *sc,
- 				    struct iov_iter *iter,
- 				    bool writing,
--				    bool need_invalidate);
-+				    bool _ignored_need_invalidate);
- 
- void smbdirect_mr_io_fill_buffer_descriptor(struct smbdirect_mr_io *mr,
- 					    struct smbdirect_buffer_descriptor_v1 *v1);
+ 	/*
+ 	 * We can have up to two references:
 
