@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386516;
-	b=cZE+oGdIFxh0ZRifgvfI7gqgCeleJ3L8JSb+2C+CHGiZp16K5YZB4eOuuzRF6oxXYqOz
-	 iYf+LFTj4LWeXFzoj9y4rNR3BFbS3pOh1WSrAfHsTlMwwRCtH3KP747gqRdEpW5ps1iMe
-	 hz1sO81asXsis1eeCUdGmCddfCf6qqAo5k/wsv2+UOuMbpgaD+UJevquwgzxF1Ji+OuGi
-	 V8vmd6kslOp2Wve0Q9m6GxqhVKEPRohrxRlXXJmR+wKYkhX9PEgXAvcpHZIqwpy8De2Zi
-	 6cyrtFJueWecScisP5HvpGqOQCHlA9NYSmkk+kmPIC1VZA7Ndiq5+sZYAmvbgsDn/CA==
+	t=1797386534;
+	b=QAOmckdqTzcZqSnycnPOsm7HzV+9NDQSyrc1q8PXk3kfYurvnV8qq9SvwwdRQZYRP44Q
+	 SLshby358O5MosigaV6EeqtNhuT7E1mKWr5Xi6NaLC2yCIPXJvN2Iv7b2jpGSxoQAzs3k
+	 hGHaJS0VmHo7XAM1rZaIfyuu9KLa+9K53/RMCCSvHUMOJBBCx/Wpryv3f4/NzrOA2DtHE
+	 tq4doxIAch4swPZMbRicLO5TTsr0Om3RfcWW2Y8vDCvp5IELnFg0beJyMF/ONc2XyEYXR
+	 3PZ0/Y6aRBvoKGWbtLz/PEtmO2XS707HF0JdKJAyOPxL3fxhBY6HB4V5bPhDjY14SKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797386534;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FSd/2pzYWKEnzy9kenmV+k7TadQc3WDfsu69m/v8EM8=;
-	b=jRv6YE2NgRYZg4SuF27FLl3TjHlw5aCq6+ODKJOrrVkwRKT6uL9oTC3Fs2tsUAKRTtbC
-	 pS3Xtzw7FJXRZZce7xmUVMjgc+ZCQzonAVQKP+VEdymz+mLWs6vyhsDAyRaRk6MafzeF8
-	 3iuwlrZE/TfI/74VfzSwdXo0gwZRxiInvqOZ1hWftaKQiSxt/4hNODv2khafVn3RP5laJ
-	 R3hGcfciZuvo6kPtOZiKhO7ESktHsyrGHA3zUj1LmKgwXPAZKTnz0CNus6a++cfA+gnmR
-	 Yx2ag7g608ct6VcwK1maV8AT+/lJQW+nzKmwlC7G4Vumu+xnDqdoLpa0wBJZ6lL/Xtg==
+	bh=4zGVCo0F9W3uJlh7MYn2DlJvTQuKRzTxJGW6rPM3TTI=;
+	b=enioIjs5R9WT6iHOnzMktowBYHyFP4r+JQedidbAvFMl9RZiH/p7wQKdSQF8E93odwjr
+	 j4epyRVA4mgbmyHNDp8lFg2dWdqQZcwhHG5t/GGEIq+3aw6TbsEH1cSDYK5kQ3+WlYIoT
+	 SINE0nReL215XErEezhSu5sSRmkW+sQYH3bZzALbLlkScGbqJN4fOKbb3pCDXiV9Cnv78
+	 zT0DJbGZH06k+XXGoDr4gd2zcpo7WQhroVzu0Pq+83nEtZ1W0g0O+xapRHlsfxdpk7lGe
+	 9eGqnir5o5md2S4AIp18xs998pXTR73R/uuUlX7qtKHuLa8ycEAh95SFOL3KZqhccAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbR3NL02;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpvYUyWK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED76606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:01:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE6A606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:02:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbR3NL02
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230441F00936;
-	Wed, 16 Dec 2026 02:01:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpvYUyWK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 402131F00936;
+	Wed, 16 Dec 2026 02:02:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797386516;
-	bh=FSd/2pzYWKEnzy9kenmV+k7TadQc3WDfsu69m/v8EM8=;
+	s=k20260515; t=1797386533;
+	bh=4zGVCo0F9W3uJlh7MYn2DlJvTQuKRzTxJGW6rPM3TTI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FbR3NL02DIgMPB+7VQ7Xix/DDtUuIw7/vN3UBav65eQZKxbIgoJ240OUbS3nvdrV3
-	 I0GXePSFViMz8Q571sq1tU5F6V9EOKcMJm3DpeAB/zVUyw/TNZUkjhlJNY0bdPWoOT
-	 W4P5rZcimAVDhVFnNpZ9rx3ALBm0b5fydUeU7lu/43uSrKQ2SFvxvjWIMaLAvGVLhZ
-	 R2t7MPf3PePmMrah7BQJyo9sOXbDNulkADbEusLuLriRSbep9Yun9aRsMQjaEQwd1K
-	 8yEBmJXCsm0JwPM3ghUA576zDG5BxYBshd3isTYCChQTsY4cdfl4G9qPGVn8SwG4kI
-	 6HW6u+IOS//YA==
+	b=KpvYUyWKXKXkZfDo6rPA4IIGtffJbVCsf4sOcYUGGqkM1I8pNkn+Sr0f5duYgPCXR
+	 2xJ01r11qB5os8vrOmyKRp1ZAci7DCcXwksLcbpx4c0EOk9kwTSbjyRbDpiSYS2E6K
+	 RGMfpg4MbBBTcIkAmcX3dYLDc537NVETkuGhXcmz6S+mXwslDcXHlXxrvh5sOUeQtD
+	 wcrQRrTSAXh/XuVosrXwvEijEQ3lmLKE9sa0jXwDt3sIr60rZWNktjxEXXJwckeZEi
+	 +qs7Iw8xvxWT1tB11E3Keu+/EVlvIUAmn3qIHLqfcgMcvC+CiljemwVCZjC+pP+PUn
+	 TIy9ipbtNSEfg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: YanXin Li <fadouse@pm.me>,
-	Gao Xiang <xiang.gao@docker.com>,
+Cc: Chris Down <chris@chrisdown.name>,
+	Tejun Heo <tj@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] erofs: validate fsoffset alignment and fix metadata reads
-Date: Tue, 15 Dec 2026 21:01:55 -0500
-Message-ID: <20261216020114.1484453-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y 1/2] selftests/cgroup: Test parsing of long fractions in cpu.uclamp.min
+Date: Tue, 15 Dec 2026 21:02:11 -0500
+Message-ID: <20261216020203.1484350-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121553-repave-factsheet-193b@gregkh>
-References: <2026121553-repave-factsheet-193b@gregkh>
+In-Reply-To: <2026121520-upcountry-smog-725c@gregkh>
+References: <2026121520-upcountry-smog-725c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,143 +61,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: YanXin Li <fadouse@pm.me>
+From: Chris Down <chris@chrisdown.name>
 
-[ Upstream commit c9f1f6a547f699016bbe3425ea34828b042139c7 ]
+[ Upstream commit af8b797b745780ff011d38e3fe6aeae775248242 ]
 
-For block-backed mounts, fsoffset is validated too late, allowing
-out-of-bounds reads of the superblock, its checksum and compression
-configurations.  Metadata copies also ignore the backing offset.
+Add a test to test_cpu that writes values to cpu.uclamp.min and reads
+them back, checking that they are rounded to two decimal places and
+that malformed or out of range values are rejected.
 
-On a 4 KiB-page kernel with Generic KASAN, reproduce by placing a
-1 KiB-block image after a 3072-byte prefix in a loop backing file.
-With /dev/loopN exposing the whole file, run:
-
-  mount -t erofs -o fsoffset=3072 /dev/loopN /mnt
-
-The superblock falls in the next page, past the mapped page:
-
-  BUG: KASAN: use-after-free in erofs_fc_fill_super+0x2b04/0x36c0
-  Read of size 4 at addr ffff88800f8c1000 by task test_erofs_fsof/102
-  ...
-  erofs_fc_fill_super
-  get_tree_bdev_flags
-  erofs_fc_get_tree
-  vfs_get_tree
-  fc_mount
-  path_mount
-  __x64_sys_mount
-
-Fix this by validating sector alignment upfront, mapping the superblock
-at its actual offset, checking block alignment before checksumming and
-including the backing offset when bounding metadata copies.
-
-Fixes: c36ec00d7f67 ("erofs: add 'fsoffset' mount option to specify filesystem offset")
-Cc: stable@vger.kernel.org
-Signed-off-by: YanXin Li <fadouse@pm.me>
-[ Gao Xiang: adjust the logic a bit and refine the commit message. ]
-Signed-off-by: Gao Xiang <xiang.gao@docker.com>
-[ sashal: Preserved the existing rejection of nonzero filesystem offsets in FS-Cache mode. ]
+Signed-off-by: Chris Down <chris@chrisdown.name>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+Stable-dep-of: f7d2a428108d ("cgroup: Preserve sign for fractional input")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/erofs/super.c | 37 +++++++++++++++++++------------------
- 1 file changed, 19 insertions(+), 18 deletions(-)
+ tools/testing/selftests/cgroup/config     |  4 ++
+ tools/testing/selftests/cgroup/test_cpu.c | 71 +++++++++++++++++++++++
+ 2 files changed, 75 insertions(+)
 
-diff --git a/fs/erofs/super.c b/fs/erofs/super.c
-index eaaf80c40bc20..8f3e4f2fa6c4a 100644
---- a/fs/erofs/super.c
-+++ b/fs/erofs/super.c
-@@ -37,9 +37,9 @@ void _erofs_printk(struct super_block *sb, const char *fmt, ...)
- 	va_end(args);
+diff --git a/tools/testing/selftests/cgroup/config b/tools/testing/selftests/cgroup/config
+index 97d549ee894fa..13e4b199fdbb6 100644
+--- a/tools/testing/selftests/cgroup/config
++++ b/tools/testing/selftests/cgroup/config
+@@ -2,6 +2,10 @@ CONFIG_CGROUPS=y
+ CONFIG_CGROUP_CPUACCT=y
+ CONFIG_CGROUP_FREEZER=y
+ CONFIG_CGROUP_SCHED=y
++CONFIG_CPU_FREQ=y
++CONFIG_CPU_FREQ_GOV_SCHEDUTIL=y
+ CONFIG_MEMCG=y
+ CONFIG_MEMCG_KMEM=y
+ CONFIG_PAGE_COUNTER=y
++CONFIG_UCLAMP_TASK=y
++CONFIG_UCLAMP_TASK_GROUP=y
+diff --git a/tools/testing/selftests/cgroup/test_cpu.c b/tools/testing/selftests/cgroup/test_cpu.c
+index 186bf96f6a284..c2c6a3cd2b1c2 100644
+--- a/tools/testing/selftests/cgroup/test_cpu.c
++++ b/tools/testing/selftests/cgroup/test_cpu.c
+@@ -679,6 +679,76 @@ static int test_cpucg_max_nested(const char *root)
+ 	return ret;
  }
  
--static int erofs_superblock_csum_verify(struct super_block *sb, void *sbdata)
-+static int erofs_superblock_csum_verify(struct super_block *sb,
-+					struct erofs_super_block *dsb)
- {
--	struct erofs_super_block *dsb = sbdata + EROFS_SUPER_OFFSET;
- 	u32 len = 1 << EROFS_SB(sb)->blkszbits, crc;
- 
- 	if (len > EROFS_SUPER_OFFSET)
-@@ -108,8 +108,8 @@ void *erofs_read_metadata(struct super_block *sb, struct erofs_buf *buf,
- 	*lengthp = len;
- 
- 	for (i = 0; i < len; i += cnt) {
--		cnt = min_t(int, sb->s_blocksize - erofs_blkoff(sb, *offset),
--			    len - i);
-+		cnt = min_t(int, len - i, sb->s_blocksize -
-+				erofs_blkoff(sb, buf->off + *offset));
- 		ptr = erofs_bread(buf, *offset, true);
- 		if (IS_ERR(ptr)) {
- 			kfree(buffer);
-@@ -282,16 +282,14 @@ static int erofs_read_superblock(struct super_block *sb)
- 	struct erofs_sb_info *sbi = EROFS_SB(sb);
- 	struct erofs_buf buf = __EROFS_BUF_INITIALIZER;
- 	struct erofs_super_block *dsb;
--	void *data;
- 	int ret;
- 
--	data = erofs_read_metabuf(&buf, sb, 0, false);
--	if (IS_ERR(data)) {
--		erofs_err(sb, "cannot read erofs superblock");
--		return PTR_ERR(data);
-+	dsb = erofs_read_metabuf(&buf, sb, EROFS_SUPER_OFFSET, false);
-+	if (IS_ERR(dsb)) {
-+		erofs_err(sb, "cannot read erofs superblock: %pe", dsb);
-+		return PTR_ERR(dsb);
- 	}
- 
--	dsb = (struct erofs_super_block *)(data + EROFS_SUPER_OFFSET);
- 	ret = -EINVAL;
- 	if (le32_to_cpu(dsb->magic) != EROFS_SUPER_MAGIC_V1) {
- 		erofs_err(sb, "cannot find valid erofs superblock");
-@@ -303,6 +301,11 @@ static int erofs_read_superblock(struct super_block *sb)
- 		erofs_err(sb, "blkszbits %u isn't supported", sbi->blkszbits);
- 		goto out;
- 	}
-+	if (sbi->dif0.fsoff & ((1UL << sbi->blkszbits) - 1)) {
-+		erofs_err(sb, "fsoffset %llu is not aligned to block size %lu",
-+			  sbi->dif0.fsoff, 1UL << sbi->blkszbits);
-+		goto out;
++static int test_cpucg_uclamp_parse(const char *root)
++{
++	static const struct {
++		char *input;
++		char *expected;	/* NULL if the write must fail */
++	} cases[] = {
++		{ "12.34", "12.34\n" },
++		{ "50", "50.00\n" },
++		{ "0.125", "0.13\n" },
++		{ "0.999", "1.00\n" },
++		{ "100.01", NULL },
++		{ "abc", NULL },
++		{ "0.5000000000000", "0.50\n" },
++		{ "0.123456789012", "0.12\n" },
++		{ "0.99999999999999999999", "1.00\n" },
++		{ "0.0000000000000000000000000000000000", "0.00\n" },
++	};
++	int ret = KSFT_FAIL;
++	char buf[64];
++	char *cpucg;
++	int i, err;
++
++	cpucg = cg_name(root, "cpucg_test");
++	if (!cpucg)
++		goto cleanup;
++
++	if (cg_create(cpucg))
++		goto cleanup;
++
++	if (cg_read(cpucg, "cpu.uclamp.min", buf, sizeof(buf))) {
++		ret = KSFT_SKIP;
++		goto cleanup;
 +	}
- 	if (dsb->dirblkbits) {
- 		erofs_err(sb, "dirblkbits %u isn't supported", dsb->dirblkbits);
- 		goto out;
-@@ -310,7 +313,7 @@ static int erofs_read_superblock(struct super_block *sb)
++
++	for (i = 0; i < ARRAY_SIZE(cases); i++) {
++		err = cg_write(cpucg, "cpu.uclamp.min", cases[i].input);
++
++		if (!cases[i].expected) {
++			if (!err) {
++				ksft_print_msg("%s was accepted\n", cases[i].input);
++				goto cleanup;
++			}
++			continue;
++		}
++
++		if (err) {
++			ksft_print_msg("%s was rejected: %s\n", cases[i].input,
++				       strerror(-err));
++			goto cleanup;
++		}
++
++		if (cg_read(cpucg, "cpu.uclamp.min", buf, sizeof(buf)))
++			goto cleanup;
++
++		if (strcmp(buf, cases[i].expected)) {
++			ksft_print_msg("%s reads back as %s", cases[i].input,
++				       buf);
++			goto cleanup;
++		}
++	}
++
++	ret = KSFT_PASS;
++
++cleanup:
++	cg_destroy(cpucg);
++	free(cpucg);
++
++	return ret;
++}
++
+ #define T(x) { x, #x }
+ struct cpucg_test {
+ 	int (*fn)(const char *root);
+@@ -692,6 +762,7 @@ struct cpucg_test {
+ 	T(test_cpucg_nested_weight_underprovisioned),
+ 	T(test_cpucg_max),
+ 	T(test_cpucg_max_nested),
++	T(test_cpucg_uclamp_parse),
+ };
+ #undef T
  
- 	sbi->feature_compat = le32_to_cpu(dsb->feature_compat);
- 	if (erofs_sb_has_sb_chksum(sbi)) {
--		ret = erofs_superblock_csum_verify(sb, data);
-+		ret = erofs_superblock_csum_verify(sb, dsb);
- 		if (ret)
- 			goto out;
- 	}
-@@ -556,6 +559,9 @@ static int erofs_fc_parse_param(struct fs_context *fc,
- #endif
- 		break;
- 	case Opt_fsoffset:
-+		if (result.uint_64 & (SECTOR_SIZE - 1))
-+			return invalfc(fc, "fsoffset %llu is not " __stringify(SECTOR_SIZE) "-byte aligned",
-+				       result.uint_64);
- 		sbi->dif0.fsoff = result.uint_64;
- 		break;
- 	}
-@@ -718,13 +724,8 @@ static int erofs_fc_fill_super(struct super_block *sb, struct fs_context *fc)
- 		}
- 	}
- 
--	if (sbi->dif0.fsoff) {
--		if (sbi->dif0.fsoff & (sb->s_blocksize - 1))
--			return invalfc(fc, "fsoffset %llu is not aligned to block size %lu",
--				       sbi->dif0.fsoff, sb->s_blocksize);
--		if (erofs_is_fscache_mode(sb))
--			return invalfc(fc, "cannot use fsoffset in fscache mode");
--	}
-+	if (sbi->dif0.fsoff && erofs_is_fscache_mode(sb))
-+		return invalfc(fc, "cannot use fsoffset in fscache mode");
- 
- 	if (test_opt(&sbi->opt, DAX_ALWAYS) && sbi->blkszbits != PAGE_SHIFT) {
- 		erofs_info(sb, "unsupported blocksize for DAX");
 -- 
 2.53.0
 
