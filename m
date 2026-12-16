@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417548;
-	b=H71wTONWfXLRJ5dqW3J6JLY19kC6m3Tda7zUhj6RiX83hBF71rTm8jwOJiZgVV2dLiK7
-	 Ca01c74d4NjhfWRcf88jgFDxVaCeAoLvi0KyHhpx0G/vFde304pdZ//vTTfPUhqyMe/cc
-	 mSgq5uWYr0tkldZtekADMPXVDuGdfULkIaBLKsSiHnJWERx2FxoIR6Jt7ph4/q8088bVa
-	 NUYedND/317FSAIbllRCScvfX6OU3HIaQjL34wIe2mWSKWebO9Hw99dUR4DfSeP3UA1iJ
-	 S5pKc+InUwjYEonEBDDoi5DC4/PxcEprNJv4+iZeL5ZTtiTL5ZN4IWrESFUy+fYrV3Q==
+	t=1797417609;
+	b=w/WVufg7+8BYauRZfzIXxDOPVLZXH9xFWA+5VFLbQ3fIXqR3eoxjbKO0rfEaCOxfhV70
+	 DUizE+465dUGiyZU4WOiY5mW24A2ZsL9m7snJNQ0afMIvRHJgoqusv80ABo5M6ajs0T8T
+	 Mq8cUw8rxqz66RAHRax0YrhqA7mVvuiXJ40mPC1J9iZht5G0vr7QCMgFjK8U+T1xOlVnZ
+	 Fw/tLj+3EPulfMYR7ugXHWzH4lSX7ly2lsBRceM4C3lEYVpQ85g6+SG8eQq49UcUmr++u
+	 SAvi780jghjgo29ct/qXEm6hW9LYkdVciOfmgtqyIk9ECBtqetlpMuIA7RilO4byzZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417548;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=SX5fGuUcqq6CU74GyjjkyEZ5cVOkFit8gTj/arneNDY=;
-	b=4cJDeWYGccXRE/keVtMROYyv/8DL3gyF6BxTqgVDrWaPISA2ysGq5mVYpFSDOshiXqjy
-	 f/9RH3AxR1dKI/GptoHmbaMOr9iqaq2BWhrBx50EqpuO806IdYaysjcNcNTDJKS10QaF1
-	 m3X6vvXmqx12q9/IpPIal9JEqEaPmulkevBCMp3NeounNvXuqKEtSTVi3mFIEnAxE6BgG
-	 6QX9vZX42/xHXY+6UtdbRStQ+nlbXXzeUaRZbbWlEifNxpKZzU7pKSX98M3cVTsfaLK37
-	 ak/GKX0lWvdY3PSgnx6yfswhwXVGG3zqMYn3yEfEeiUs6JJvPG2HjPCvm2xsbaGU+Rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417609;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=p2Wv1glkBtSqhlSwLYJCP3szQmkJDoth5jMypPHHrmw=;
+	b=ulK2fM2JF3WtAjbACFpSEJ1p2z88m9UL9K2u+J6mDy+FzkB1dH4NOtXaWSNKmDQQigPK
+	 FeWB6uNSFPDP4GjUAutbJLQMskJvpIYHoMlLOplKGhb1bCJ9/YXZLFab9BuBPf1zyslZX
+	 PauDDIw4McNkVj6XOpDL8xc/qAytmnbX9HVElFrTsnIy6Qsmx7J9z1ZDDSONzGRXn7uSJ
+	 Cb8Wi2APzC757ROgdeF9oAfiT3htZVlPHWnXWmjhAkHfR4ae+dRjOUT15ZPKzEp2lFdaw
+	 UZheuZat0aDDSBROGHpSFFaePKzwPi6SOhTFCnbNcVG8bpC5p6K2TLw5FeS8lZ8QVxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BajhJvnb;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lc0DkkMJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F1A7606A68E
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:39:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F1A7606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24FBD60A2638;
+	Wed, 16 Dec 2026 10:40:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BajhJvnb
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b6202bd026so885159c88.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:39:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797417546; x=1798022346; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SX5fGuUcqq6CU74GyjjkyEZ5cVOkFit8gTj/arneNDY=;
-        b=BajhJvnbfUzwqFH4Zbg9UcAUKh3DPAyUc7UThrCMXMwbySACVXXejCIgI50O9GGN9I
-         Ih/73jg/pZ5AKoBd+B9OhGY8eOEovSymO0pY3GqAU602xulWb4LgWTyCSrcXRi0A4UeB
-         QRyzZdk6w7igheRGdU21zi3DW+qYeVWbLuOG2Jgta4aLkcCEUTjetTzSZ3kxteo5tv8B
-         dnrlHf5NltjGCfqCbAs0cC43NJbeBCzaayLHMXd55Xe92Xbj7djpgo2tB1Y2cUMx7ZbF
-         9Ij85xLIiDUKJKu12b/0qUQfMjHhzEsOnjIFUitFRML7442QmWzbUnQ3QJl5rv1yf6Vl
-         ux+Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797417546; x=1798022346;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SX5fGuUcqq6CU74GyjjkyEZ5cVOkFit8gTj/arneNDY=;
-        b=Rsh/fMnPfIBZYlBziajb2qQBeBU2UZT1uid4azuoPi+R56/9dpx590X/vyleqQKg9Z
-         AWWCA96COxJhBu5iEGrzNCeEPbyaN4C8cOQSwsrOtseUg0xV9VtISo3LN+InAKTfdYzx
-         UUa+7CvPuGl4Ld6c/3yCpJbpaUMj9vn9O7zpIE1ahlhgqKeLUyKCklivC9e4ppUy4t5b
-         hGKKRhDcIa8PDVzEAUh1V0Ytu5/JYOsyOMvMT8ddpaZfp85H415Y8xTnglaWsZh+tuR9
-         802MW+ADRNEPR9ID6BB1C8Jv1o7m2XeaXCROv+BBZ9CnHaAM4lp2vsevw6A42oqsinWQ
-         W5tA==
-X-Forwarded-Encrypted: i=1; AL+hErGMJdRLuXfc5mHKzjgMC4u0zfZZFg/HbzrMxRdE7d24s7b5vbHfVo8yWsZgJHHbUnpiinkvIGE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFIVFb2WLvaOPzt92TarRv4SPsfLP6u7S7zd/2WRdiF3A0AAoOA
-	TLew6PDxuFXYlesGAgr0K5d2by7J/U0bGB+Wa8RvM7NvnpRkv8H1Wj3H
-X-Gm-Gg: AZFdTZeGNySUyIDnEDbYg2ilhzuaGWdm0rWFD94eenKWwEBrGSYuZL3Z71N7KQfKKsw
-	katUOPH+sb9QjCeFhffDKV0oGHte6d4aCYbSokbwwisSD3ciIMTJejEPAGOUC73Tw48K0D10VMn
-	ekN89BBKhzjdBE8fvQM1ioU0FXRFqaysl6kefr2zKhqJ/vKzwPd5pLKIoamKHzFuB3g1q67E402
-	zWF5+Hy+YcKpGBv15BO/95TB0/AO2Dl9D1PTfhAwgFzzBPN1Fg2fBeOmkPln6GHcqDEGmfvljmZ
-	UF8vu+GGzns7YOjj/fnNU60ohBViLkcvRhYxNpOLjlhkDYheaDH98n/q3yejZlRYG989OUt751o
-	LYQTn//ofttZD16fEmxx52S3aB20QgEh2UzE9HBEKpi2kOHA4zsV81ppOaKOv1Hs5OTHGlVsaJV
-	1UmTIHbuBcR25sfCdG2qC404iFVD3WhOwm0WQjVsu93kIcPGUVlPLFFxGVvUG+msbmu4i7eREpj
-	VzoPCsGfByUakkucRi+c/qdF1W9P1GLTwRqh8RBY80fiL5nvshdRkfdCPOeZVeqVP2ncE07AQ3J
-	s7eCykUmx4np6u04PcHYzWi3/HxMa6JUYFEuf1kzUA9yq4fgELMhZ1zb2J1asNid3MXYpSn5hbh
-	1RnQdgDAQt78/UUqgxQRt7I7/JPTtow==
-X-Received: by 2002:a05:701b:4306:10b0:1b6:f9b:bdf9 with SMTP id a92af1059eb24-1b8eec8bccfmr1645473c88.11.1797417546357;
-        Wed, 16 Dec 2026 02:39:06 -0800 (PST)
-Received: from Notebook35 (167-250-30-148.b3dns.com.br. [167.250.30.148])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d8409sm9645961c88.12.2026.12.16.02.39.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:39:05 -0800 (PST)
-From: Diego Francio <dfrancio@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: marcel@holtmann.org,
-	luiz.dentz@gmail.com,
-	Diego Francio <dfrancio@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] Bluetooth: btusb: Disable LL Privacy on Intel JfP (8087:0aaa)
-Date: Wed, 16 Dec 2026 07:38:57 -0300
-Message-ID: <20261216103857.52989-3-dfrancio@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216103857.52989-1-dfrancio@gmail.com>
-References: <20261216103857.52989-1-dfrancio@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lc0DkkMJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29FCA1F0157F;
+	Wed, 16 Dec 2026 10:40:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797417608;
+	bh=p2Wv1glkBtSqhlSwLYJCP3szQmkJDoth5jMypPHHrmw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Lc0DkkMJ7+a9hBptLQ/38V006/1CuI4D9K4v6wdEtABoD7yklyrws4cK/4b67L+Gf
+	 1KvSX/tVS8j/LMj1DPfBJifTSJVtgb04HQG+iFCOizpwdvG9DHeJ3tY0ZrW/4kzoi0
+	 V/7yUOfWTnCYUN2kEqVusDygK6zpNMvv9eEmX5aJLvKAJOGYUKIKB+i19syLbvW1TL
+	 qgWOPYrXu19AWIPcP6uKsFBaKjfhcbnAOz4KyH70/PO3Uzat9GLBZzJ5Oh0Sd53n0I
+	 DkrvgUckHmSxL4ECliOrM7i0sHvY2NL9wbIT0Jb4tMAOw5g0I6RIqJKEBHLurgHsgO
+	 Us7vWUIi+1ROg==
+Date: Wed, 16 Dec 2026 11:40:06 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Jingyi Sun <1045704958@qq.com>
+Cc: Ray Jui <ray.jui@broadcom.com>, 
+	Scott Branden <scott.branden@broadcom.com>, bcm-kernel-feedback-list@broadcom.com, linux-pwm@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] pwm: bcm-iproc: avoid 32-bit overflow when computing
+ prescale factor
+Message-ID: <ayJnL5jN0VIiFWaM@monoceros>
+References: <tencent_A72D97A733EE3ABA0715EB4214F007681B08@qq.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,74 +58,110 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="flrmm732x4lwqhjf"
+Content-Disposition: inline
+In-Reply-To: <tencent_A72D97A733EE3ABA0715EB4214F007681B08@qq.com>
 
-The Intel Jefferson Peak controller (Wireless-AC 9460/9462/9560,
-USB 8087:0aaa) reports LL Privacy support, but since commit
-e209e5ccc5ac ("Bluetooth: MGMT: Mark LL Privacy as stable") the kernel
-uses it whenever the controller claims it. With BLE HID devices paired
-(Logitech ERGO K860 and MX Vertical), the controller firmware then
-crashes every few minutes:
 
-  Bluetooth: hci0: Hardware error 0x0c
-  Bluetooth: hci0: Exception info ...
+--flrmm732x4lwqhjf
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] pwm: bcm-iproc: avoid 32-bit overflow when computing
+ prescale factor
+MIME-Version: 1.0
 
-The reset drops every connection, so keyboard and mouse stall and
-reconnect over and over. Older firmware builds (2022.50 build 97 and a
-2022.22 build) behave the same, so this is not a firmware version
-regression.
+Hello,
 
-Tested on an Intel 9462 (CNVi, Alder Lake PCH) laptop running mainline
-builds: 6.1.190 and 6.12.70 are fine, while 6.17.12 and 7.0 crash every
-3-15 minutes. With LL Privacy forced off in hci_sync.c on top of
-Ubuntu 7.0.0-38, the same hardware and devices ran for 9 hours without
-a single Hardware Error. With this patch applied on the same kernel, the
-controller then ran for more than 4 hours with the keyboard and mouse
-connected and no Hardware Error. The exact HCI command that crashes the
-firmware was not identified.
+On Sun, Dec 13, 2026 at 12:11:23PM +0800, Jingyi Sun wrote:
+> In iproc_pwmc_get_state() and iproc_pwmc_apply(), prescale is an
+> unsigned long bounded by IPROC_PWM_PRESCALE_MAX (0x3f =3D 63), and
+> NSEC_PER_SEC is 1000000000L.  On 32-bit ARM SoCs, multiplying
+> NSEC_PER_SEC by (prescale + 1) is evaluated in 32-bit arithmetic before
+> being stored in the u64 variables multi and div.
+>=20
+> For any prescale >=3D 4 (60 out of 64 valid hardware prescaler settings),
+> the product exceeds UINT_MAX and wraps modulo 2^32 (e.g. prescale =3D 5
+> computes 1,705,032,704 instead of 6,000,000,000), producing wrong period
+> and duty cycle values in both get_state() and apply().
+>=20
+> Cast NSEC_PER_SEC to u64 before multiplying by (prescale + 1).
+>=20
+> Fixes: daa5abc41c80 ("pwm: Add support for Broadcom iProc PWM controller")
+> Cc: stable@vger.kernel.org
+>=20
+> Signed-off-by: Jingyi Sun <1045704958@qq.com>
 
-Set HCI_QUIRK_BROKEN_LL_PRIVACY for this USB ID so the resolving list is
-not used on it.
+Did you hit that issue on such a hardware in real life, or are you just
+fixing an issue found by an static checker or an AI?
 
-Fixes: e209e5ccc5ac ("Bluetooth: MGMT: Mark LL Privacy as stable")
-Cc: stable@vger.kernel.org # 6.14+
-Signed-off-by: Diego Francio <dfrancio@gmail.com>
----
- drivers/bluetooth/btusb_main.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> ---
+>  drivers/pwm/pwm-bcm-iproc.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/drivers/pwm/pwm-bcm-iproc.c b/drivers/pwm/pwm-bcm-iproc.c
+> index dc1e792b1e08..873e577afa84 100644
+> --- a/drivers/pwm/pwm-bcm-iproc.c
+> +++ b/drivers/pwm/pwm-bcm-iproc.c
+> @@ -97,7 +97,7 @@ static int iproc_pwmc_get_state(struct pwm_chip *chip, =
+struct pwm_device *pwm,
+>  	prescale =3D value >> IPROC_PWM_PRESCALE_SHIFT(pwm->hwpwm);
+>  	prescale &=3D IPROC_PWM_PRESCALE_MAX;
+> =20
+> -	multi =3D NSEC_PER_SEC * (prescale + 1);
+> +	multi =3D (u64)NSEC_PER_SEC * (prescale + 1);
+> =20
+>  	value =3D readl(ip->base + IPROC_PWM_PERIOD_OFFSET(pwm->hwpwm));
+>  	tmp =3D (value & IPROC_PWM_PERIOD_MAX) * multi;
+> @@ -133,7 +133,7 @@ static int iproc_pwmc_apply(struct pwm_chip *chip, st=
+ruct pwm_device *pwm,
+>  	while (1) {
+>  		u64 value, div;
+> =20
+> -		div =3D NSEC_PER_SEC * (prescale + 1);
+> +		div =3D (u64)NSEC_PER_SEC * (prescale + 1);
+>  		value =3D rate * state->period;
+>  		period =3D div64_u64(value, div);
+>  		value =3D rate * state->duty_cycle;
 
-diff --git a/drivers/bluetooth/btusb_main.c b/drivers/bluetooth/btusb_main.c
-index 1390dbd09..d9e504c40 100644
---- a/drivers/bluetooth/btusb_main.c
-+++ b/drivers/bluetooth/btusb_main.c
-@@ -72,6 +72,7 @@ static struct usb_driver btusb_driver;
- #define BTUSB_BARROT			BIT(28)
- #define BTUSB_BROKEN_HCI_TU_SIZE	BIT(29)
- #define BTUSB_QUALCOMM			BIT(30)
-+#define BTUSB_BROKEN_LL_PRIVACY		BIT(31)
- 
- static const struct usb_device_id btusb_table[] = {
- 	/*
-@@ -534,7 +535,8 @@ static const struct usb_device_id quirks_table[] = {
- 	{ USB_DEVICE(0x8087, 0x0aa7), .driver_info = BTUSB_INTEL_COMBINED |
- 						     BTUSB_BROKEN_HCI_TU_SIZE |
- 						     BTUSB_INTEL_BROKEN_SHUTDOWN_LED },
--	{ USB_DEVICE(0x8087, 0x0aaa), .driver_info = BTUSB_INTEL_COMBINED },
-+	{ USB_DEVICE(0x8087, 0x0aaa), .driver_info = BTUSB_INTEL_COMBINED |
-+						     BTUSB_BROKEN_LL_PRIVACY },
- 
- 	/* Other Intel Bluetooth devices */
- 	{ USB_VENDOR_AND_INTERFACE_INFO(0x8087, 0xe0, 0x01, 0x01),
-@@ -4633,6 +4635,9 @@ static int btusb_probe(struct usb_interface *intf,
- 			btintel_set_flag(hdev, INTEL_BROKEN_SHUTDOWN_LED);
- 	}
- 
-+	if (id->driver_info & BTUSB_BROKEN_LL_PRIVACY)
-+		hci_set_quirk(hdev, HCI_QUIRK_BROKEN_LL_PRIVACY);
-+
- 	if (id->driver_info & BTUSB_MARVELL)
- 		hdev->set_bdaddr = btusb_set_bdaddr_marvell;
- 
--- 
-2.53.0
+The patch looks good, however looking into iproc_pwmc_apply() there are
+a few more overflow issues:
 
+ - `value =3D rate * state->period` might overflow
+ - `div64_u64(value, div);` might return a value bigger than U32_MAX
+   that is then discarded when assigned to period (which has type u32).
+
+The same two issues happen identical on the two following lines for the
+duty cycle calculation.
+
+Then orthogonal to the overflow issues there is more opportunity for
+improvement:
+
+ - calculate prescale without a loop
+ - convert the driver to waveform
+
+Not sure addressing those is sensible without the hardware to test.
+
+If you want to address all overflow issues, I'd wait. Otherwise I apply
+your patch and add fixing the remaining issues on my todo list.
+
+Best regards
+Uwe
+
+--flrmm732x4lwqhjf
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsiaoMACgkQj4D7WH0S
+/k7SyAf9GnJ1oN7ssUynLr5oMjPoWxj+PufrHWUIpnTnBCYI/kqqLx/QQr3HeYp0
+4Gh3w5C7z9GC0Xrs6oo6CjLtfwlx33FwRbdPZNpMsnBpztcN/1KQi0yqcRbaRrwe
+U2Wp41XTAWuT6W6tTG/HVdfZm2nEyGvBtblQc4AUV+u96BxmOAtz1lwP78akd05I
+/Ly7PG/uUPZu5OQcdWncxdNbQVbehdizSvlAvi1rSoD5MjQ5/PNOgxCUmY6D3ZR3
++Caz6Dyj+LjPcV340lco/TUrf8lciWly/r4YvHtGbvg7+s3NsVs9Pb6b59lUKsem
+3NPCizFOERN/vGqSWLGefQ8ft3aIrg==
+=W8eD
+-----END PGP SIGNATURE-----
+
+--flrmm732x4lwqhjf--
