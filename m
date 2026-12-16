@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433084;
-	b=HQyIrdVSTgwsH7EKzX6YdGpS+TQw6a2tvXodI6nanS5xo2/kFF1117YKRms+gCQDiXs8
-	 JTaWvkhbQC8HcnRVkpqXA3PJuDzI0/xjcAmfyRrlRW8U9KCHFQvC9w28t6+xOkknSuLRN
-	 7F85CnPnMVPK767qN6qK30Gvz6NlPwU54dYJKNLplQdAP/oN3Dca18+iItoe0/NBWxFlM
-	 RBdLx1nBPH2QHP3fDFrQ7VOMK696oklmmJ28h7lAIPp7lxzGa/9QPtcYAjFtnqGoV2Qa0
-	 25LRljfNYipCROgdWJs1WhrZ4zwlJlNoRkPOq3Eu1MKvsvG4/Bj4jsAFw6zrqRdYrHg==
+	t=1797433085;
+	b=r9GhIJFeDb0iOfMim1+k2h/H6CwmLxq01XWgd+P6uGasQarK3/7zye8E7FOybCh+OVCJ
+	 tfAX8XIsyVQD2znEVjGHzATiVbjfkRhvvUmYPVl/3oA6n8OrgaABwlKBYZbtNQDdOCUPs
+	 iwLRycrQVpz/gS1cRl8GPPO+GiLh8zgHfY6ptmC2oHHQvdPSmTpj9v3qfRF4R/SkoB9qV
+	 rs9zT8bi6RnPJ7fWapmLbRenDWpxvBYfNlQqqP2DplDZReKNAmtpUPWpArklL63yHc8uE
+	 sH3PZ0ecM0gVOlpjUB7qciGdVK/XkEjx3E40uAW0f2R+CjC09Dtg6ydUNkfBXIBZp4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433084;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433085;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=rcYq0ik28gOEmoxzqrW9joZIP99sbf9QBVMQWLrMgHo=;
-	b=qbmFnizZUAa0YsWdYPxcJb3r+oSNx7/6g0LsmEy8wf9cvj+3jGPsb0McBhArubFAf3ia
-	 AYCtjUtHC+ITq6N6xbSJuw4p+vKfla5ib2x6YzHJ1pwGtR2TxP8C+3m0MtZBUr/zVnvJ+
-	 t6XSkLDkmPcGORIaRL9e0B7Ev5WWPv5g4zqqP87BAeThJdZjzJakWQEoS5ASnLSCLScCc
-	 SFPJjJt/m+VNsC/Tsomsb4RIqkGNtfcIYzCV/DwKNIzRcKz8xtGCwDy6FK/QuVFlh+n0g
-	 hN5ZPw3XEGLIPQi1WFt7lNybq5pl8fWa1BAiJjVFqhVga+LXUmPSiecgoA9KOS04AVg==
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=c7V2IG/SYRl7gi3cpiYycHI+BJ0NNMih107pWR8Je8A=;
+	b=vZnD/lAz0AGKl0B0qe5+HiOHOPwYSY3gFE/rWK7AEvt42Pjac1PC5t4WTOPikfrqJ9CZ
+	 RNQID7OYkTVprnIAg9GQhMSIo3ke+JPTXZ0S36n3yhACRwe4AecAEDhGbzGdfvRq+w5kg
+	 9PPIHch31J6kGlMw31VWT42s0XhKvsezKZDmtBGLYvCHYIJSIE/kejL3jA54nHuas3jd2
+	 wr3h7dBaH0mzHebXFzEQ6gSdsw6vi6p7HDGiCV3+r3mLYPn+ePAnkcI23B/hgzann7Tn/
+	 94jiy9P3wRI/r5nt02c0zck7Ye+3V1LWz8T3UbXuwcThNfnYU87WzWgFFTNCQ2R562w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nd1+L4jn;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gkf2QR1L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26554606A33C;
-	Wed, 16 Dec 2026 14:58:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 944B5606A333;
+	Wed, 16 Dec 2026 14:58:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nd1+L4jn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 04CD71F01562;
-	Wed, 16 Dec 2026 14:58:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433083;
-	bh=rcYq0ik28gOEmoxzqrW9joZIP99sbf9QBVMQWLrMgHo=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Gkf2QR1L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A46041F01565;
+	Wed, 16 Dec 2026 14:58:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797433085;
+	bh=c7V2IG/SYRl7gi3cpiYycHI+BJ0NNMih107pWR8Je8A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nd1+L4jnkYBuwkWe3fJIhXDzHmTOUwXGyOsiZfYHjUjT5jCypGnmmCmdqWOMEDtDv
-	 tiuOLBKeWKUpst82ocS4hTKJYRqZO4UM0Q4NyMojlkml4aKWRox5xuFNtgEyZLrtwR
-	 cdaRmFnbV4vrR5R/i22RLT0oD3GG7uB66eM3U+JALGe4UBH+O1668S9pQnUZBUEfR1
-	 dVnXH5H/VZIYgKaRaYOHaQmJTrhpTBeSyoVFb4MG/aEiAJitJZDTpB00U2cf/hwuoZ
-	 /RV6dpaucDr0Ry2+dxkfbKlA0t+JJBY/0RySk9KauCa0AZ6y4lxD4k6iSGTAMC3n++
-	 DuMpS+e7ldtNw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Hans de Goede <johannes.goede@oss.qualcomm.com>,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Muhammad Bilal <meatuni001@gmail.com>
-Subject: [PATCH v3 07/10] platform/x86: lenovo-yogabook: Free IRQ before yogabook_remove()
-Date: Wed, 16 Dec 2026 14:55:49 +0000
-Message-ID: <20261216145656.2305738-8-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216145656.2305738-1-lee@kernel.org>
-References: <20261216145656.2305738-1-lee@kernel.org>
+	b=Gkf2QR1L/dsVuoIeen7l7mlf8DXLeDmNVlnrd41xcP5htYblhOb5h9+tGwTClOwN+
+	 6B4tcC9pVc2abibQZCzdTFxcmOt3KuVDXwykx58k7TAZv0JhIxd+UkRJEfxD+ciWKJ
+	 MOwezsUld05JMQnL5ayQKwQ6csV9pzMS5o57MH0A=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	"Mike Rapoport (Microsoft)" <rppt@kernel.org>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0040/1124] s390/kdump: Write protect the crash kernel memory by its virtual address
+Date: Wed, 16 Dec 2026 15:36:21 +0100
+Message-ID: <20261216145343.695552663@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,53 +65,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-yogabook_pdev_remove() calls yogabook_remove(data) before
-free_irq(data->pen_touch_irq, data).  Because pen_touch_irq remains
-enabled while yogabook_remove() cancels data->work and calls
-device_reprobe() on kbd_dev and dig_dev, a pen-touch interrupt firing in
-that window can re-schedule data->work concurrently with teardown and
-unbind kbd_dev or dig_dev again after reprobing.
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-Free data->pen_touch_irq before calling yogabook_remove(data) so
-teardown runs in reverse initialisation order and yogabook_remove()'s
-cancel_work_sync(&data->work) drains the work item once and for all.
+------------------
 
-Fixes: 6df1523fa0b7 ("platform/x86: lenovo-yogabook: Add platform driver support")
-Closes: https://sashiko.dev/#/bug/linux-5a6b0327-79af-4117-975f-cd362aa3feca
-Cc: stable@vger.kernel.org
-Reviewed-by: Hans de Goede <johannes.goede@oss.qualcomm.com>
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
-Reviewed-by: Rong Zhang <i@rong.moe>
-Signed-off-by: Lee Jones <lee@kernel.org>
+From: Mike Rapoport (Microsoft) <rppt@kernel.org>
+
+[ Upstream commit a07bc01bec2337151166442b15047b8861c4b23e ]
+
+crash_protect_pages() passes crashk_res.start to set_memory_ro() and
+set_memory_rw(). That is a physical address. Since the identity mapping
+may start above zero, it is not the address of the crash kernel memory
+in the kernel page tables.
+
+With CONFIG_RANDOMIZE_IDENTITY_BASE the page table walk finds no mapping
+at that address and fails. The error is ignored, and the crash kernel
+memory stays writable after "kexec -p" loads it.
+
+Use the identity mapping address of the crash kernel memory.
+
+Fixes: c98d2ecae08f ("s390/mm: Uncouple physical vs virtual address spaces")
+Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
+Reviewed-by: Heiko Carstens <hca@linux.ibm.com>
+Signed-off-by: Alexander Gordeev <agordeev@linux.ibm.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ arch/s390/kernel/machine_kexec.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-v2 => v3:
- - Fold Reviewed-by tags from Hans de Goede, Mark Pearson, Mario Limonciello, Muhammad Bilal, and Rong Zhang
- - Rebase onto latest linux-next
-
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
-
- drivers/platform/x86/lenovo/yogabook.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/drivers/platform/x86/lenovo/yogabook.c b/drivers/platform/x86/lenovo/yogabook.c
-index ea8173200ed2..102f078f168d 100644
---- a/drivers/platform/x86/lenovo/yogabook.c
-+++ b/drivers/platform/x86/lenovo/yogabook.c
-@@ -524,9 +524,8 @@ static void yogabook_pdev_remove(struct platform_device *pdev)
- {
- 	struct yogabook_data *data = platform_get_drvdata(pdev);
+diff --git a/arch/s390/kernel/machine_kexec.c b/arch/s390/kernel/machine_kexec.c
+index baeb3dcfc1c8b..20ea3018462fa 100644
+--- a/arch/s390/kernel/machine_kexec.c
++++ b/arch/s390/kernel/machine_kexec.c
+@@ -151,15 +151,16 @@ void crash_free_reserved_phys_range(unsigned long begin, unsigned long end)
  
--	yogabook_remove(data);
- 	free_irq(data->pen_touch_irq, data);
--	cancel_work_sync(&data->work);
-+	yogabook_remove(data);
- 	put_device(data->dig_dev);
- 	put_device(data->kbd_dev);
+ static void crash_protect_pages(int protect)
+ {
+-	unsigned long size;
++	unsigned long addr, size;
+ 
+ 	if (!crashk_res.end)
+ 		return;
++	addr = (unsigned long)__va(crashk_res.start);
+ 	size = resource_size(&crashk_res);
+ 	if (protect)
+-		set_memory_ro(crashk_res.start, size >> PAGE_SHIFT);
++		set_memory_ro(addr, size >> PAGE_SHIFT);
+ 	else
+-		set_memory_rw(crashk_res.start, size >> PAGE_SHIFT);
++		set_memory_rw(addr, size >> PAGE_SHIFT);
  }
+ 
+ void arch_kexec_protect_crashkres(void)
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.53.0
+
+
 
