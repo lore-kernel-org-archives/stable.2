@@ -1,67 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=14.137.139.23
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797409611;
-	b=PqnHt/0D1LqNpXmWef/Qto8pQOLyGw4MXq7miYRW+rit7u2ffX00sKwH4LI/88R/77wk
-	 yQuipWGHRcTr/e5Q0nC2vAV7P+IeRXYhntk7qmzpXqDmJVUv4+NliVLnyUB7+nuNjQ86R
-	 S/mbCtC+fwIHu0VoYsAozjeC9jey/L5gpq/t7Xe2T8YzKDGmFT2ndAL1RJorsNMtknZjY
-	 Q1eDOxiIF6LLAf+bdA/KorFSepw24owQuQgVSs7Mm+wbHfGSUQsJRbeWxABZHISGpIU8h
-	 DNroEzg0az7j37aFY13l8gnH/k3bTRMfBvZ4DU4zgkOuuVpedpuCTJfzfVbw8LfOZKQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797409611;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Subject:From:To:
-	 Cc:Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=FdOgtzz+r5HbnyE1W6EgJOUKvxpXDtvMhC0b5zDALM4=;
-	b=qis5HSzSVl/8KmYrjewKNlphDaFJinI1LejTEM4USBy39dYm+03PXazH2Akw3yf+Dakh
-	 4tUWJ/rzDLfiDIGt/4FYLV0WaVF88FDQN835DnAEb6JQhJo6lO73k7bNu/pTzt7nMgRJj
-	 1qYI3DMiFOqP/hnLGgAFrbL+Pdhz6yZ5N5xQ5wQA1LoKuRhe2wZHrcZ5jO9tFbQMTCgn9
-	 D73hIzWEiF+AhG0WHq6N+P42GLN8yjq/J2LXhP/sFVWwj8MFXzwMqxXfmAPRcfVp8PdWR
-	 Ob13wya2R7umiM5JzMdevO/cJj7A0cLNEibeN/1+aGykJtOMmMoMw2vLcPpcVSQ7RxQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=14.137.139.23
-Received: from frasgout11.his.huawei.com (frasgout11.his.huawei.com [14.137.139.23])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797409853;
+	b=OkZTF6YbvPHL0QbiCEIfPlM9hR1JTQS8AeUzbaQDV1BKXB5QNeFYmTfrY1HHevq+7NU9
+	 4Vtay9UQHD6pdPkmJPfTT3dG60iIVk4chsr3nnuxRTjdevAKkCrE2wSPCymA8TgFbK8p4
+	 A/PIaBpiqitdGJvqRFKhCpPWcPf/SIRT0xroSqmx/5J6FaS89HiDhZSvP5SZ6DXSLGSVB
+	 c9/k257RLuOZURVnl/sZRgUXgunbljhiHIsnv0aWcm0JxbLzSMbrZVLKvrZipHVO5mAME
+	 wWCsWVe/gbLgvzmSRqLEHoAviRI5jEBiCbA5zr+xSdfPTIlpbCzHrJmRMv4wHOr4iDA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797409853;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DEtJBY2MAUBPpYEZIhQpJSeDFj8W2YKRBLFVxViHK68=;
+	b=QNbCHiIskaSi38KhoDznRDZvWiKkAZID1NiNeiNHXA1cfIsk6ZKhN7clQIjhKXds5DYA
+	 H07L+96QKeq2DZGGGGb8OGALPk4Q6NkEqJwyf4oa7yByuMUYa24xss5C6AblgDdj16VNK
+	 4sXxTYLVah2uLZrvcXvmeLUoinquqfBd9Fk9co4odWAviggae2KCW98oR5m3PbClAlDsv
+	 kuE/DKabimsL4I3POqtZslSR6/jV+9ma/mRNkuVdKk7mLCwvvjzRr0DQ0offWMG4j7zgH
+	 RrNFUYD6YTlP9OClQSDWUFeUiENXBM/m5dCyER3YnM1VNBdtxUBu3sA7jTTzEmSaD9g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIg3lXga;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B760C606A32F;
+	Wed, 16 Dec 2026 08:30:53 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cIg3lXga
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797409853;
+	b=MSWauF6hghSZLkg4PDysED0u3CRFjOCo1i20r/ovV3EFO0S3oQmEZKpzzvWIxHwpzuw/
+	 OLW8V2s0lnxNcciADylT3G2Cf7OE/o244mEsplL/kBdDA+ve2198aIUgfHsGZM8miPaoc
+	 SUfmd6Lrn2bG1AhY4AsYBN0m3uaZwP/ALH8qUfxQMWa2LVBRIuIDGVVO8x9JUZGqvGBMl
+	 Zyy8B+HaRcbH/aHnZDqw5qApfXG4YZXgJ+4xjCD23NFqxSZuwi7j0rdSWmLUHdJxtft53
+	 /8u9IKEQLZUzYzcOMXrXvlYwEIOr0ok/nx2PE3HcrRyknIPXS9ykR+/rnkvP3OkLKhg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797409853;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=DEtJBY2MAUBPpYEZIhQpJSeDFj8W2YKRBLFVxViHK68=;
+	b=G+RiHKK3vkScaO3W6/6Cvc+E2u5lprdh46CTxqTE/RF46LVIxFnA+iWcI93U75lo01a7
+	 w4APzRBEM+qz+0Przl4L2lZ40fU+uZ+B56mZnFjqzfUsysGuuNMMFXysZNUVYBzII2AZW
+	 b3Gd2yk6zg1Ai4GbTOXA7Z/6T04OcXX8q+3oaiDl6xn8e93qZCvh+sWl8j73ZYgVnVZLL
+	 mKGPpCW+PSFEBMMyn+l2IQL+aLh9DKTGIkHktMJJa/3yrdiSYl4KefhnDR8z2LtabRZ0/
+	 OFbg5O2UMK291xbnfs3NiQCs/TQU2ItTlWw9Z1xV30IBuG2NYnYeI66S0Jbpq/hTjxA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 487D0606A31F;
-	Wed, 16 Dec 2026 08:26:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 487D0606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.18.224.196])
-	by frasgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jq6Rr19Szz1HCd0;
-	Wed, 16 Dec 2026 16:25:28 +0800 (CST)
-Received: from mail02.huawei.com (unknown [7.182.16.218])
-	by mail.maildlp.com (Postfix) with ESMTP id EFA0340491;
-	Wed, 16 Dec 2026 16:26:40 +0800 (CST)
-Received: from [10.204.63.22] (unknown [10.204.63.22])
-	by dep2_app2 (Coremail) with UTF8SMTPA id 2hC2B0DWdWU2SyJrvn8XAA--.17457S2;
-	Wed, 16 Dec 2026 09:26:40 +0100 (CET)
-Message-ID: <e0ab027b12c629607328df142de0ce64e58a4081.camel@huaweicloud.com>
-Subject: Re: [PATCH v4] ima: fix races when deleting measurement list records
-From: Roberto Sassu <roberto.sassu@huaweicloud.com>
-To: Mimi Zohar <zohar@linux.ibm.com>, Weibin Liu <liuwb@xiaopeng.com>, 
-	linux-integrity@vger.kernel.org
-Cc: linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin
- <dmitry.kasatkin@gmail.com>, Eric Snowberg <eric.snowberg@oracle.com>, Paul
- Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E.
- Hallyn" <serge@hallyn.com>, Steven Chen <chenste@linux.microsoft.com>,
- stable@vger.kernel.org, Zhu Guanglei <zhugl3@xiaopeng.com>, Lin Qiaojie
- <linqj@xiaopeng.com>
-Date: Wed, 16 Dec 2026 09:26:27 +0100
-In-Reply-To: <124f6dc00d17882aaeecbd85cf068e159d371286.camel@linux.ibm.com>
-References: <20261113145610.1826692-1-liuwb@xiaopeng.com>
-	 <7d0ec1b06038d1a6f3279e28447602342835c1e3.camel@huaweicloud.com>
-	 <09e4d8ab77804ed42709f0c59778f988e450656a.camel@linux.ibm.com>
-	 <c1c13dec-5234-4df9-ab88-3317f5483485@huaweicloud.com>
-	 <124f6dc00d17882aaeecbd85cf068e159d371286.camel@linux.ibm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.52.3-0ubuntu1 
+	by smtp.kernel.org (Postfix) with ESMTPS id 005B21F01565;
+	Wed, 16 Dec 2026 08:30:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797409853;
+	bh=DEtJBY2MAUBPpYEZIhQpJSeDFj8W2YKRBLFVxViHK68=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=cIg3lXgad9frcjkHdNjYUWCqYxUZ97w7LYrfbMKC3uYoywAzDaqotC8Bjroj9SKgr
+	 xx/BGTsbiROzdubfnxxyrK2hC7RsdubdBxNdziigCjVBMckJxXIBp8HlfHtg/oE6E4
+	 d+E+HZLvxdxBC8BEaFq2B+b8Z+FTN6SjWfaebpaHzv8CwX0o/hrnAKv6vrodUPLRHd
+	 qoLBN4H28+lX1x2EKUbG/8mU66L2PiJx/6hU5+r1MyZcGufuL8PMWD1DQv40JMvzey
+	 aEh7biijLbOq2MrN6py3GCNeIuxCwbaBX6C0+86wTqitT4AnQUs2Xn/SreksJFnxhC
+	 lH4oUPd+trLQA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5348E5457D;
+	Wed, 16 Dec 2026 08:30:52 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Gerd Hoffmann <kraxel@redhat.com>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org, 
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH] dma-buf/udmabuf: serialize CPU sync and map sg_table
+ bidirectionally
+Date: Wed, 16 Dec 2026 16:30:51 +0800
+Message-ID: <20261216083051.377-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,189 +93,170 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:2hC2B0DWdWU2SyJrvn8XAA--.17457S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxtr1kuw48Kw4rJrW8CFy5XFb_yoWxAF4Upa
-	yrK3Wjkr4kt3yayr48Kan5ZryF9ws7JayUXr1DGry5Xr90gr1Y9FWfJw1j9F9Fkrn7Jr1j
-	qF4jq3sxZ3yqyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvjb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxV
-	AFwI0_Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AF
-	wI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4
-	xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43
-	MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I
-	0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWU
-	JVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUF1
-	v3UUUUU
-X-CM-SenderInfo: purev21wro2thvvxqx5xdzvxpfor3voofrz/1tbiAQAPDWsiB30orwABs2
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797409851; l=4865;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=+qKWuak7H0SxkQo6OzrqCjP6Mcf50f39dXIdSxX0MDk=;
+ b=2fSGTSFNd98nNnVDRHsbbn51FnVpJUa+Qhz6DwB9LC+Dzprm7C1l2mgOzGAePgeHBpJHbDCX/
+ bf/pBxhxBGDDfsA0Ud6mgda1l9XbjL+oIN1q8m8efBMdDKTTk2ydo82
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-On Tue, 2026-12-15 at 11:45 -0500, Mimi Zohar wrote:
-> Hi Weibin, Roberto,
->=20
-> The patch description is really long and could be cleaned up a bit.  It
-> definitely shouldn't start "Without this patch".  I could just remove tha=
-t
-> phrase, or we could replace it with Claude's cleanup below.  I'm fine eit=
-her
-> way.  What do you think?  No need to repost the patch.
->=20
-> ima_queue_delete_partial() looks up the queue entry at which the
-> measurement list is cut without holding ima_extend_list_mutex, relying
-> on ima_fs.c's "single-writer exclusion".  That exclusion is only
-> enforced at open()/release() time, and the same task may open the file
-> several times.  Each open() creates its own struct file, so f_pos_lock
-> serializes neither those writers nor their readers.
->=20
-> Two racing writers can resolve the same or overlapping trim position;
-> the second then dereferences an entry the first has already detached.
-> Depending on timing this corrupts the list, reads freed memory in
-> __list_cut_position(), or double-frees the entry.  A concurrent reader
-> thread can also race with deletion, since seq_read()/seq_lseek() walk
-> the list without ima_extend_list_mutex.
->=20
-> Reproducer: generate tens of thousands of records, open the
-> measurement list for writing several times from one task, and write
-> "20000\n" from as many threads.  KASAN reports a stack-out-of-bounds
-> access in ima_queue_delete(); adding a reader thread triggers a GPF in
-> ima_measurements_show().
->=20
-> Add ima_measure_rwsem at the file-operation layer: writers take it with
-> down_write_killable() around _ima_measurements_write(), readers with
-> down_read_killable() around seq_read() and seq_lseek().  A fatal signal
-> while waiting returns -EINTR.  This covers the binary/ASCII and
-> current/staged file operations.  The existing open-time exclusion is
-> unchanged.
+From: Bin Luo <luob87709@gmail.com>
 
-Sure, no problem also from my side.
+dma_buf_begin_cpu_access() and dma_buf_end_cpu_access() invoke the
+exporter's .begin_cpu_access() and .end_cpu_access() callbacks without
+holding any lock.  In udmabuf, begin_cpu_udmabuf() lazily allocates and
+DMA-maps ubuf->sg without synchronization, causing three issues:
 
-Thanks
+1. Concurrent DMA_BUF_IOCTL_SYNC (DMA_BUF_SYNC_START) calls on a fresh
+   udmabuf race on `if (!ubuf->sg)` and concurrently call get_sg_table().
+   The overlapping writes to ubuf->sg leak both the displaced sg_table
+   allocations and their active DMA mappings, and trigger overlapping
+   cacheline warnings under CONFIG_DMA_API_DEBUG=y:
 
-Roberto
+   DMA-API: exceeded 7 overlapping mappings of cacheline 0x000000000028a0c0
+   WARNING: kernel/dma/debug.c:465 at add_dma_entry+0x312/0x3d0
+    debug_dma_map_sg+0x51b/0xcb0
+    dma_map_sgtable+0x6a/0xe0
+    get_sg_table.isra.0+0xcc/0x150
+    begin_cpu_udmabuf+0x161/0x230
 
-> thanks,
->=20
-> Mimi
->=20
-> On Thu, 2026-12-10 at 08:43 +0100, Roberto Sassu wrote:
-> >=20
-> > On 12/9/2026 9:02 PM, Mimi Zohar wrote:
-> > > On Wed, 2026-11-18 at 10:21 +0100, Roberto Sassu wrote:
-> > > > On Fri, 2026-11-13 at 22:56 +0800, Weibin Liu wrote:
-> > > > > Without this patch, ima_queue_delete_partial() looks up the queue=
- entry
-> > > > > at which the measurement list has to be cut without holding
-> > > > > ima_extend_list_mutex, and only takes the mutex afterwards for
-> > > > > __list_cut_position().  The comment above the cut justifies this =
-with
-> > > > > "ima_fs.c enforces single-writer exclusion".
-> > > > >=20
-> > > > > That exclusion only covers cross-process opens and is only enforc=
-ed at
-> > > > > open() and release() time.  ima_measure_lock() registers measure_=
-writer
-> > > > > at open() time and even lets the same task open the file again by
-> > > > > incrementing measure_writer_extra_writes, while
-> > > > > _ima_measurements_write() never checks the caller's identity.  A
-> > > > > privileged task can therefore open several descriptors for the
-> > > > > measurement list and use them concurrently from its own threads. =
- Each
-> > > > > open() creates a separate struct file, so the f_pos_lock taken by
-> > > > > fdget_pos() serializes neither these writers nor their readers.
-> > > > >=20
-> > > > > Two racing writers can then resolve the same, or an overlapping, =
-trim
-> > > > > position, and the second one dereferences a queue entry that the =
-first
-> > > > > one has already detached and handed to ima_queue_delete().  Depen=
-ding
-> > > > > on the interleaving this corrupts the measurement list, reads fre=
-ed
-> > > > > memory in __list_cut_position(), or frees the same entry twice.
-> > > > >=20
-> > > > > Reproducer: generate some tens of thousands of measurement record=
-s,
-> > > > > open() the measurement list for writing several times from one ta=
-sk,
-> > > > > then write "20000\n" from that many threads using one descriptor =
-each.
-> > > > > KASAN reports a stack-out-of-bounds access in ima_queue_delete(),
-> > > > > called from ima_queue_delete_partial().
-> > > > >=20
-> > > > > The extend mutex alone cannot protect readers: the binary and ASC=
-II
-> > > > > file operations call seq_read()/seq_lseek(), which traverse the l=
-ist
-> > > > > without taking ima_extend_list_mutex.  Readers from other process=
-es
-> > > > > are already excluded at open time, but an independent O_RDWR desc=
-riptor
-> > > > > lets a reader thread of the writer process race with deletion fro=
-m
-> > > > > another thread.  Adding a concurrent reader to the writer reprodu=
-cer
-> > > > > triggers a general protection fault in ima_measurements_show(), r=
-eached
-> > > > > from seq_read().
-> > > > >=20
-> > > > > Introduce ima_measure_rwsem at the file-operation layer.  Writers=
- use
-> > > > > down_write_killable() around _ima_measurements_write(); readers u=
-se
-> > > > > down_read_killable() around seq_read() and seq_lseek().  If a fat=
-al
-> > > > > signal interrupts lock acquisition, return -EINTR without enterin=
-g the
-> > > > > protected operation.  Cover the binary/ASCII and current/staged f=
-ile
-> > > > > operations, since they all expose the same list traversal and del=
-etion
-> > > > > commands.  The resulting lock order is rwsem followed by seq_file=
-'s
-> > > > > lock on the read side, or ima_extend_list_mutex on the write side=
-.
-> > > > > Freeing the private trimmed list remains outside the extend mutex=
- but
-> > > > > inside the rwsem write-side critical section.  The existing open-=
-time
-> > > > > exclusion remains unchanged, so one task cannot delete a staged l=
-ist
-> > > > > belonging to another.
-> > > > >=20
-> > > > > Keep the existing list_for_each_entry_rcu() traversal outside
-> > > > > ima_extend_list_mutex.  The rwsem serializes staging/delete write=
-rs, so
-> > > > > only ima_add_template_entry() can race with the traversal by appe=
-nding
-> > > > > an entry.  The selected entry stays valid until the cut.  Take th=
-e
-> > > > > extend mutex only for the suspended check, the cut and the accoun=
-ting
-> > > > > updates.  Preserve the error precedence: a short list returns -EN=
-OENT
-> > > > > before the suspended check.
-> > > > >=20
-> > > > > Suggested-by: Roberto Sassu <roberto.sassu@huawei.com>
-> > > > > Fixes: e9b491e27bf6 ("ima: Add support for staging measurements w=
-ith prompt")
-> > > > > Fixes: fcb0318a2969 ("ima: Support staging and deleting N measure=
-ments records")
-> > > > > Cc: stable@vger.kernel.org # v7.2+
-> > > > > Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
-> > > > > Signed-off-by: Weibin Liu <liuwb@xiaopeng.com>
-> > > >=20
-> > > > Reviewed-by: Roberto Sassu <roberto.sassu@huawei.com>
-> > >=20
-> > > Can your Reviewed-by tag be converted to either a Reviewed-and-tested=
--by or
-> > > Acked-by tag?
-> >=20
-> > Sure:
-> >=20
-> > Acked-by: Roberto Sassu <roberto.sassu@huawei.com>
-> >=20
-> > Roberto
-> >=20
+2. Assigning `ubuf->sg = get_sg_table(...)` before checking IS_ERR()
+   transiently exposes an ERR_PTR() in ubuf->sg to concurrent
+   begin_cpu_udmabuf() and end_cpu_udmabuf() callers.
+
+3. Mapping the cached buffer-wide ubuf->sg with the first caller's
+   unidirectional direction (e.g., DMA_FROM_DEVICE) triggers a DMA-API
+   direction-mismatch warning as soon as a subsequent sync uses a
+   different direction (e.g., DMA_TO_DEVICE or DMA_BIDIRECTIONAL):
+
+   DMA-API: misc udmabuf: device driver syncs DMA memory with different
+   direction [mapped with DMA_FROM_DEVICE] [synced with DMA_BIDIRECTIONAL]
+   WARNING: kernel/dma/debug.c:1183 at check_sync+0xd7b/0x1bd0
+    end_cpu_udmabuf+0x13e/0x1a0
+
+Protect ubuf->sg initialization and sync operations in begin_cpu_udmabuf()
+and end_cpu_udmabuf() with a per-buffer mutex, assign ubuf->sg only after
+get_sg_table() succeeds, and map/unmap the cached ubuf->sg with
+DMA_BIDIRECTIONAL (keeping DMA_ATTR_SKIP_CPU_SYNC in get_sg_table() so
+each sync still performs only the caller-requested direction).
+
+Fixes: 284562e1f348 ("udmabuf: implement begin_cpu_access/end_cpu_access hooks")
+Fixes: fb7b1a0ab25a ("udmabuf: fix DMA direction mismatch in release_udmabuf()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ drivers/dma-buf/udmabuf.c | 45 ++++++++++++++++++++++++++-------------
+ 1 file changed, 30 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
+index df6dd00..09897ac 100644
+--- a/drivers/dma-buf/udmabuf.c
++++ b/drivers/dma-buf/udmabuf.c
+@@ -9,6 +9,7 @@
+ #include <linux/memfd.h>
+ #include <linux/miscdevice.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/shmem_fs.h>
+ #include <linux/hugetlb.h>
+ #include <linux/slab.h>
+@@ -39,8 +40,8 @@ struct udmabuf {
+ 	pgoff_t nr_pinned;
+ 	struct folio **pinned_folios;
+ 
++	struct mutex lock; /* protects sg allocation and CPU sync */
+ 	struct sg_table *sg;
+-	enum dma_data_direction sg_dir;
+ 	struct miscdevice *device;
+ };
+ 
+@@ -213,7 +214,7 @@ static void release_udmabuf(struct dma_buf *buf)
+ 	struct device *dev = ubuf->device->this_device;
+ 
+ 	if (ubuf->sg)
+-		put_sg_table(dev, ubuf->sg, ubuf->sg_dir);
++		put_sg_table(dev, ubuf->sg, DMA_BIDIRECTIONAL);
+ 
+ 	deinit_udmabuf(ubuf);
+ 	kfree(ubuf);
+@@ -224,22 +225,26 @@ static int begin_cpu_udmabuf(struct dma_buf *buf,
+ {
+ 	struct udmabuf *ubuf = buf->priv;
+ 	struct device *dev = ubuf->device->this_device;
++	int ret = 0;
++
++	mutex_lock(&ubuf->lock);
+ 
+ 	if (!ubuf->sg) {
+-		ubuf->sg = get_sg_table(dev, buf, direction);
+-		if (IS_ERR(ubuf->sg)) {
+-			int ret;
+-
+-			ret = PTR_ERR(ubuf->sg);
+-			ubuf->sg = NULL;
+-			return ret;
+-		} else {
+-			ubuf->sg_dir = direction;
++		struct sg_table *sg;
++
++		sg = get_sg_table(dev, buf, DMA_BIDIRECTIONAL);
++		if (IS_ERR(sg)) {
++			ret = PTR_ERR(sg);
++			goto out_unlock;
+ 		}
++		ubuf->sg = sg;
+ 	}
+ 
+ 	dma_sync_sgtable_for_cpu(dev, ubuf->sg, direction);
+-	return 0;
++
++out_unlock:
++	mutex_unlock(&ubuf->lock);
++	return ret;
+ }
+ 
+ static int end_cpu_udmabuf(struct dma_buf *buf,
+@@ -247,12 +252,20 @@ static int end_cpu_udmabuf(struct dma_buf *buf,
+ {
+ 	struct udmabuf *ubuf = buf->priv;
+ 	struct device *dev = ubuf->device->this_device;
++	int ret = 0;
+ 
+-	if (!ubuf->sg)
+-		return -EINVAL;
++	mutex_lock(&ubuf->lock);
++
++	if (!ubuf->sg) {
++		ret = -EINVAL;
++		goto out_unlock;
++	}
+ 
+ 	dma_sync_sgtable_for_device(dev, ubuf->sg, direction);
+-	return 0;
++
++out_unlock:
++	mutex_unlock(&ubuf->lock);
++	return ret;
+ }
+ 
+ static const struct dma_buf_ops udmabuf_ops = {
+@@ -363,6 +376,8 @@ static long udmabuf_create(struct miscdevice *device,
+ 	if (!ubuf)
+ 		return -ENOMEM;
+ 
++	mutex_init(&ubuf->lock);
++
+ 	pglimit = ((u64)size_limit_mb * 1024 * 1024) >> PAGE_SHIFT;
+ 	for (i = 0; i < head->count; i++) {
+ 		pgoff_t subpgcnt;
+-- 
+2.43.0
+
+
 
