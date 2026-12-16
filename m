@@ -1,81 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442667;
-	b=J4HY+kGCGCbSR4Z8IW4bTMRs3TJeTJ5RCO5/BLWpwxOLSsvQpOMsNGv26IjbSVRA38QV
-	 ukn7Fzef631+FHe94Y28kjdGLZgrmQ4t/JXGSCUTjoXo53lQoShMw6nNj0c6Igf395RDq
-	 8xlE/pvdyXwXKaCUF9KTn9l+CUD8YeY4OqoOho/68S9pYG7DnrxurkspZgQcwDlwqac8z
-	 GQHjxkGALVXTQHvC/apXctqcNNhibtT6cLUqc26CI1UnLFZPj7hZD77xZSyhzRJ8STq4N
-	 djA466SBBawwJOjB+La+5SjlPUoSppui8kU9ZdEORXSB/Ro+6+pzL+kCrcM2a23uZpg==
+	t=1797442668;
+	b=0cn37mDtR10fEMS30WzGdUgNoHLk6iCLNIxKx3hkqo6txaWTeXgLqGiMQ02brPLpKY74
+	 TYhtM/UleYIkBiG/tP/amAd2YJ96QCeabFaW7gCH7jT42nOQYyYb4Q4Ba1fVgd51KybSp
+	 VCh8CyHxfP2Ei1hHA5b2QV4w5r6+IRlnQ0nI5ePN3E1IIBnN3qCjf7D80BFGcnPvE3FsB
+	 ZXWSiaIcP7TbzNi4SQ39xObDXKT2eviuTibc77CBxXHXD9nmXRK6+VBcxjvhTr7G8i0Us
+	 lfOGHxbgoPtvth9EuzXyFr7Na/N8nXDMPJBey/7WBUW5/EimlsuEEGpWt+EIO2xaZFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442667;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=Nai/Vv/DZ4VtES8Ljzx4qqYqxAFDL/qWPkPt1AGx3DQ=;
-	b=EheRe5xOHZK0MpgHMH+2skqB+4jTSfzmWh5vs6o0hhIWLT21tpOigjruuB+VOZU8hWtc
-	 N0uk18xk/Wv7PWdZvtU80BL1U+r3ov9HA41vCGHFA+9LFcX60pYSb2piuL206A1pq3h68
-	 yT/r38+AMrXse4bdMKpwrochZqxxLwuTY3W3RRqJhA9vcNN9nz7uY9rrxgtZo3MKnKuI6
-	 zT+lLKk1ZbC9cquhQ8tt+JguGuG94pafkh7iU5w3Nph8lI+ODAL4RbAkHUcjhrpP6KPos
-	 jOWs8iSVQkPHsPetAKi9VzQ9tmNHMpt2OliGJSSOkIGCIYmSjE+Kbmz1X3AlCLT91PQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442668;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=pKqVVeLMFHT0eDJKuYb73jArJszn2oAn7Z3CDPzNKSo=;
+	b=dsRlQwLQ6wMRaf5zxUtUIrNqbthb6FJyS+olaVaL6SyWyZs1U9AeEiVz3IVSQ/iPviMN
+	 7GDs7lvYfc0qO4yfUB2LD/FQK47zlKZZhnr4gOZvaqcOvOaDpCixfhhQ6B2PkLsG6b+HG
+	 D7HGLCPVIIM1S/fjdBkpRkvPLFRdaR6UJLPO8fXR4j2ajw5jo9LrUB5wb7kTb+sWHdzn5
+	 QafSrYaJ6oOD0YvKFdDPZPKR/+NFoVAIBV/xVrtD/WEzcRRFvmifklO0EQkYxFTt/HWcH
+	 tqkQ0JFZUh1jDhmQKKzI5yKQX4HrtrDObsrwxwS1I6fPxtKT1cGwz2Dh3IY1Q4xNQlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QWJwMuYr;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DCExV37o;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3059C606A329;
-	Wed, 16 Dec 2026 17:37:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3059C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A75A7606A334;
+	Wed, 16 Dec 2026 17:37:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=QWJwMuYr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797442666; x=1828978666;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=Nai/Vv/DZ4VtES8Ljzx4qqYqxAFDL/qWPkPt1AGx3DQ=;
-  b=QWJwMuYr0yir3J3ERHbJWWEJN8UDexBY+z/luyNElREDvq4wWquCgbhc
-   TIDXdTnxLtcyZfA8nPmrBMcRWm3VnAHt3VQhhniaE52WddI0WVgOQlClG
-   HyG4u7yg0B4Do/dFihgsiE6LUoVOnLFvDVEXdY8YcnVufE8DPkGmRzkjn
-   q7nDTJrKwDCoUI5umZH94C609AGY4nQc9bqLEuauYkDpLasytmYsyPEu/
-   l/xgTP5z7LEPl1FbQ9xeOAcFZ5YXLidCfnvjnKs2bF/B24isxH5ktm2tq
-   HDKO/FOoZCm+gm+LSA52YgqrtWYYhwRVrO5CkFTQtFRAU129u6ntL7c2X
-   w==;
-X-CSE-ConnectionGUID: n1NbQrPLTuehfszZkLAVjw==
-X-CSE-MsgGUID: 9RrHh9ApQYShbhl6GK9ZMg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6544939"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6544939"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:37:40 -0800
-X-CSE-ConnectionGUID: OUmNf9GIQu+3kIxVr4izqA==
-X-CSE-MsgGUID: YzFcyoY4RSCed/pXKAbh/w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="19036577"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:37:38 -0800
-Date: Wed, 16 Dec 2026 19:37:35 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Adrian Fluturel <fluturel.adrian@gmail.com>,
-	Carlos Song <carlos.song@nxp.com>, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] iio: magnetometer: mmc5633: Use DMA-safe buffers
- for I3C transfers
-Message-ID: <ayLMX5GdLgII3oSj@ashevche-desk.local>
-References: <20261216170556.2647145-1-lee@kernel.org>
- <20261216170556.2647145-2-lee@kernel.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=DCExV37o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B60D31F01562;
+	Wed, 16 Dec 2026 17:37:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797442668;
+	bh=pKqVVeLMFHT0eDJKuYb73jArJszn2oAn7Z3CDPzNKSo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DCExV37odF7bXDnFDW7eUd2uzd+bnI8I28LIMW9DvsYbNFose+LxsDmyjiUz7tCU/
+	 Co6dJSeGtCuuDL3Ai+YS0IHhif+T1QfevRoHgJ6YCiYQrLkl7zsEK4hhRzNAqqXMnD
+	 KH3xg6aAVa56hAirMudRsUViT+3LBBgEmOKRetlE=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	syzbot+c38f93f387ac25eabf68@syzkaller.appspotmail.com,
+	Eduard Zateev <hackerowskiy@gmail.com>,
+	Johannes Berg <johannes.berg@intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6 080/631] wifi: mac80211: use owner vif for AP VLAN station TXQs
+Date: Wed, 16 Dec 2026 15:44:16 +0100
+Message-ID: <20261216145256.183929790@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
+References: <20261216145253.832805489@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,62 +63,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216170556.2647145-2-lee@kernel.org>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 05:05:34PM +0000, Lee Jones wrote:
-> mmc5633_read_measurement() and mmc5633_read_raw() pass stack-allocated
-> buffers (data_cmd, status, and buf) to i3c_device_do_xfers(), which
-> violates DMA mapping requirements for I3C controllers that use DMA.
-> 
-> Move all three transfer buffers to the end of struct mmc5633_data with
-> __aligned(IIO_DMA_MINALIGN) on the first buffer (since all three I3C
-> transfers are strictly sequential under data->mutex), and read the
-> measurement result out of data->buf while still holding data->mutex.
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-...
+------------------
 
-> -		data_cmd[0] = 0;
-> -		data_cmd[1] = (address == MMC5633_TEMPERATURE) ?
-> -			      MMC5633_HDR_CTRL0_MEAS_T : MMC5633_HDR_CTRL0_MEAS_M;
-> +		data->data_cmd[0] = 0;
+From: Eduard Zateev <hackerowskiy@gmail.com>
 
-> +		data->data_cmd[1] = (address == MMC5633_TEMPERATURE) ?
-> +				    MMC5633_HDR_CTRL0_MEAS_T :
-> +				    MMC5633_HDR_CTRL0_MEAS_M;
+[ Upstream commit 6acf038efc458eb1e70c5e9c00b71326b4ca52aa ]
 
-While at it, I would slightly reformat it
+AP VLAN interfaces are not added to the driver, so their station TXQs
+must wake the queue through the owning AP interface.  Keep the AP VLAN
+interface in skb control data for key selection, but associate its
+station TXQ with the driver-facing AP vif.
 
-		data->data_cmd[1] = (address == MMC5633_TEMPERATURE) ?
-			MMC5633_HDR_CTRL0_MEAS_T : MMC5633_HDR_CTRL0_MEAS_M;
+This avoids calling drv_wake_tx_queue() with an AP VLAN vif that has no
+IEEE80211_SDATA_IN_DRIVER flag.
 
-...
+Fixes: e937b8da5a59 ("mac80211: Add TXQ scheduling API")
+Reported-by: syzbot+c38f93f387ac25eabf68@syzkaller.appspotmail.com
+Link: https://syzkaller.appspot.com/bug?extid=c38f93f387ac25eabf68
+Signed-off-by: Eduard Zateev <hackerowskiy@gmail.com>
+Link: https://patch.msgid.link/20261026095414.149334-1-hackerowskiy@gmail.com
+Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/mac80211/tx.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
->  		ready = (address == MMC5633_TEMPERATURE) ?
->  			MMC5633_STATUS1_MEAS_T_DONE_BIT : MMC5633_STATUS1_MEAS_M_DONE_BIT;
-
-(here is the example of the used style that I proposed above)
-
->  		ret = read_poll_timeout(i3c_device_do_xfers, val,
-> -					val || (status[0] & ready),
-> +					val || (data->status[0] & ready),
->  					10 * USEC_PER_MSEC,
->  					100 * 10 * USEC_PER_MSEC, 0,
->  					data->i3cdev, xfers_rd_sta_cmd,
-
-While at it, I would slightly reformat and fix 0 to be false
-(as the parameter is boolean).
-
-		ret = read_poll_timeout(i3c_device_do_xfers,
-					val, val || (data->status[0] & ready),
-					10 * USEC_PER_MSEC, 100 * 10 * USEC_PER_MSEC,
-					false, data->i3cdev, xfers_rd_sta_cmd,
-
+diff --git a/net/mac80211/tx.c b/net/mac80211/tx.c
+index ac53dd047ee9d..0147cdc7a2eec 100644
+--- a/net/mac80211/tx.c
++++ b/net/mac80211/tx.c
+@@ -1570,6 +1570,13 @@ void ieee80211_txq_init(struct ieee80211_sub_if_data *sdata,
+ 	INIT_LIST_HEAD(&txqi->schedule_order);
+ 
+ 	txqi->txq.vif = &sdata->vif;
++	if (sta && sdata->vif.type == NL80211_IFTYPE_AP_VLAN) {
++		struct ieee80211_sub_if_data *ap;
++
++		ap = container_of(sdata->bss,
++				  struct ieee80211_sub_if_data, u.ap);
++		txqi->txq.vif = &ap->vif;
++	}
+ 
+ 	if (!sta) {
+ 		sdata->vif.txq = &txqi->txq;
 -- 
-With Best Regards,
-Andy Shevchenko
+2.53.0
+
 
 
