@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381321;
-	b=2ye2xp+o33pdhAoKPw4myo2E0h+SUIcy3Aiq0ocl4Bt7ADtHwctGNd34FAfFZ7Xm+J20
-	 /33cjyfl1SWmd5739JW4cqYJdW534Qa8bzMSvHyLkEAW/NXb4tbG0q7Hx7teE+g5ANndc
-	 PDo3z8vaYJRluVTHzvr5qhWfZhYkiZ1TgGhjUIRwOAUtxydYwjL+qGHte5EMpcON9gOom
-	 I9Q98f8YNCdy1ZYsp0BSM7cMh20PqyzKizMzoaoIuWmKORHn7YekpKT9tv9Q+FO9v4naI
-	 3/tFVpnpxKealej+/WAibT3w6JIJoHbPtAOgHSpKX3MP9Etj1otZzc/4p5+kluGCdvQ==
+	t=1797381325;
+	b=0rGcdYk2do7SR+A7wDw5HCgnGMo5cRnTN9X5JuDqyFJwfxLYwqHR9wTpVzVuJ5jl608a
+	 MpyowXwUhmkq0aMNvcsi83cGs6SKJP9KASYHabecpx4n8PW/m0Wvs7wFSqGoas2pXuZf3
+	 0rlwF2H/eiRCQRKG2dr4ybxiliR+6sMb3eFxI5yoFb5KOuOM9XpPiMSy9vRpWgiddJlmc
+	 jQpPTl6UK9QuGMam6TdX8+bclNmG7sy3rL8bCp1HIXpZm/EEYXtKxQlfaZbQq+irw3cdg
+	 grIrXRZCzx5LO5+iYmrtZNNVepz8U7UI2OV3XvkVTj7fUHFW/sh07bwSK4Srt7eYqgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381325;
 	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
 	 Message-Id;
-	bh=iKKTvSlSSRiQmz4XqxBxsIzG8uEMwJg4XUV0VvyRh9c=;
-	b=VKrmDIzrNpcSSrwuRi18goYQgd/Dl1KsCk0dMsAuR8FZUPze3rqj2GUn83i5DvZ4ZvKG
-	 DTOkVLqGlmLRpHBZKT3a/hDO9WkAiaS2Q+BASzT4+g2Pl7N81xS1LF3OJ3revLEiYD/mf
-	 D6cIh6rzrfeeDPp8eFSkL4EmYw76hkr2Magi7pgdnBX7fGr8TROhVPRvn5m1K0vPQnxg9
-	 o+D65+ZTi4z+3PEGbLB7XCjqYSqXypSkgz+7tWRlzhJoG8KHzNCxAQldU34L79Kog5tob
-	 DA+hS/tIBKW9mOv2U+Bp0t9+PB7JswIZQEOHuoySCLFzCiQBWu1yQRumEum12Xwjmvw==
+	bh=R4Q572PHg17eXQiuNLaX0SflFmEHjQukIqxJ5yGWmN4=;
+	b=cAWVlVhhR+HcAGxCX/KyHWJKKQ7JtbsMJfMlvIERDLOcrKPfxYhX+aV+D5w4DprvAjxy
+	 w9MQ7as3r/3BcFhz4s0fMHVZsU0FjNyMp9wpKzrpTEv51xPWMUgE30hgfBlw/R0k/zUVl
+	 5tIpIZ8chs9AzNJlAF0ES2/gJpImTf2plvjylviCTmnJD/JLHKdW7luizEfYGEZKRtYL4
+	 gQvDjBhPnm+UZudneHU08MGaOzaZfFSgQvDuMolIqwSuA2xU9jAixYxm7o8OdWcda82Cb
+	 5KH1c/IDlnupbr+w9gvlhXk98HWAeS1IhGw5B2bhHxntm5ip/u2lDiwzi8QO7H3lYjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="lfguk/9Q";
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ipE6wYPU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC6F606A32C;
-	Wed, 16 Dec 2026 00:35:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5414B606A322;
+	Wed, 16 Dec 2026 00:35:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=lfguk/9Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78F6B1F0156A;
-	Wed, 16 Dec 2026 00:35:21 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ipE6wYPU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0641F01566;
+	Wed, 16 Dec 2026 00:35:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797381321;
-	bh=iKKTvSlSSRiQmz4XqxBxsIzG8uEMwJg4XUV0VvyRh9c=;
+	d=linux-foundation.org; s=korg; t=1797381325;
+	bh=R4Q572PHg17eXQiuNLaX0SflFmEHjQukIqxJ5yGWmN4=;
 	h=Date:To:From:In-Reply-To:References:Subject;
-	b=lfguk/9QRzyaFfqjj7TMadM2KqzpQlvDIxYQzycMXI+wP2TzDTxFh1HKYlPpe2C3w
-	 oWN4071hCTLT9tDMoEIYDEFvY6k7nUkda4qFRXEoJhuo6+Fm+CmsxlSETRXY5ENg10
-	 ft9b0NfWj9cdI3V6ZWkMiyooA8HA6n4yl1LPz13E=
-Date: Tue, 15 Dec 2026 16:35:21 -0800
+	b=ipE6wYPU9ehyHp9a1gtZ+7MXh1xab3ePLhH0ckYZ8B16sBc0zGzrvpxfNwyBy5SZR
+	 Y70ZF9SiNtomHTmNfXDjUIEGykYb/YrbPreeE+hqYHCXV8vHtNEsCqkpdEdwFlM+QU
+	 JCvpNaQrcnf/V+jZpGIxNia9UpwiFpSNeXkPyXfk=
+Date: Tue, 15 Dec 2026 16:35:24 -0800
 To: mm-commits@vger.kernel.org,ziy@nvidia.com,yu-cheng.yu@intel.com,
 	ying.huang@linux.alibaba.com,willy@infradead.org,vbabka@kernel.org,
 	usama.arif@linux.dev,tj@kernel.org,surenb@google.com,stable@vger.kernel.org,
 	shakeel.butt@linux.dev,rppt@kernel.org,rientjes@google.com,
 	rick.p.edgecombe@intel.com,pfalcato@suse.de,peng.fan@nxp.com,
-	nphamcs@gmail.com,mhocko@suse.com,matthew.brost@intel.com,ljs@kernel.org,
+	nphamcs@gmail.com,mhocko@suse.com,matthew.brost@intel.com,mason@kernel.org,
 	liam@infradead.org,kasong@tencent.com,kas@kernel.org,joshua.hahnjy@gmail.com,
 	jglisse@redhat.com,jbacik@fb.com,jannh@google.com,jack@suse.cz,
 	hannes@cmpxchg.org,gourry@gourry.net,dennis@kernel.org,david@kernel.org,
 	dave.hansen@linux.intel.com,cl@gentwo.org,chris@chrisdown.name,
 	byungchul@sk.com,broonie@kernel.org,bp@alien8.de,balbirs@nvidia.com,
-	apopple@nvidia.com,mason@kernel.org,akpm@linux-foundation.org
+	apopple@nvidia.com,ljs@kernel.org,akpm@linux-foundation.org
 From: Andrew Morton <akpm@linux-foundation.org>
-In-Reply-To: <20261113-mason-migrate-et-al-fixes-v2-2-50a2ed382b61@kernel.org>
-References: <20261113-mason-migrate-et-al-fixes-v2-2-50a2ed382b61@kernel.org>
-Subject: [merged mm-stable] mm-cachestat-count-each-page-only-once.patch removed from -mm tree
-Message-Id: <20261216003521.78F6B1F0156A@smtp.kernel.org>
+In-Reply-To: <20261113-mason-migrate-et-al-fixes-v2-12-50a2ed382b61@kernel.org>
+References: <20261113-mason-migrate-et-al-fixes-v2-12-50a2ed382b61@kernel.org>
+Subject: [merged mm-stable] percpu-search-the-whole-reserved-chunk.patch removed from -mm tree
+Message-Id: <20261216003525.0B0641F01566@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,63 +65,49 @@ Precedence: list
 
 
 The quilt patch titled
-     Subject: mm: cachestat: count each page only once
+     Subject: percpu: search the whole reserved chunk
 has been removed from the -mm tree.  Its filename was
-     mm-cachestat-count-each-page-only-once.patch
+     percpu-search-the-whole-reserved-chunk.patch
 
 This patch was dropped because it was merged into the mm-stable branch
 of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
 ------------------------------------------------------
-From: Chris Mason <mason@kernel.org>
-Subject: mm: cachestat: count each page only once
-Date: Fri, 13 Nov 2026 21:45:20 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Subject: percpu: search the whole reserved chunk
+Date: Fri, 13 Nov 2026 21:45:30 +0000
 
-It turns out that filemap_cachestat() can unwittingly return incorrect
-page counts, if large folios are present.
+Loading a module with static percpu data can fail with -ENOMEM even
+though the reserved chunk has a free area that fits the data.
 
-This can occur due to underflow - nr_cache is nearly 2^64 on a 64-bit
-kernel if the input range starts more than 64 pages into a folio that is
-split during the call.
+pcpu_find_block_fit() does not scan the allocation bitmap, rather it
+tests the request against hints, starting with the contig_hint of the
+chunk, which describes its largest free area. If that area is too small
+once aligned, the search gives up even if a smaller free area fits.
 
-It can also occur due to pages after a large folio being skipped if the
-range starts in its second or later XArray slot and the call reschedules at
-that folio.
+Consider:
 
-Finally it can be caused by pages being counted twice due to folios in the
-range being split or collapsed during the call.
+    request:      256 bytes, aligned to 256 bytes
+    contig_hint:  260 bytes, starts 4 bytes after a 256-byte boundary,
+                  so 8 bytes remain after alignment
+    also free:    256 bytes, starts on a 256-byte boundary
 
-filemap_cachestat() walks the page cache under the RCU read lock only,
-and for each entry it counts the pages that lie in the range. It does
-not track how far it has counted, so the counts are only right if the
-walk returns each index once.
+Ordinarily this is fine as the allocator moves on to the next chunk or
+creates a new one, but the static percpu data of modules can only come
+from the reserved chunk.
 
-But a large folio can be split during the walk, or small folios can be
-collapsed into a large one, and the next entries then cover indices that
-were already counted.
+Fix this by searching the allocation bitmap of the reserved chunk
+directly rather than using hints.
 
-Resolve the issue by tracking the current index as one past the last index
-in the folio, and explicitly using xas_set() to set the current position in
-the XArray.
-
-Additionally, add a check for folio_last_index reaching or exceeding
-last_index and break out of the loop if so.
-
-[ljs@kernel.org: updated to use curr_index, fixed comments, updated commit message]
-Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-2-50a2ed382b61@kernel.org
-Fixes: cf264e1329fb ("cachestat: implement cachestat syscall")
-Signed-off-by: Chris Mason <mason@kernel.org>
+Link: https://patch.msgid.link/20261113-mason-migrate-et-al-fixes-v2-12-50a2ed382b61@kernel.org
+Fixes: 13f966373f92 ("percpu: skip chunks if the alloc does not fit in the contig hint")
+Fixes: b4c2116cfae6 ("percpu: update pcpu_find_block_fit to use an iterator")
 Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Reported-by: Chris Mason <mason@kernel.org>
 Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Johannes Weiner <hannes@cmpxchg.org>
-Acked-by: Nhat Pham <nphamcs@gmail.com>
-Reviewed-by: Pedro Falcato <pfalcato@suse.de>
-Acked-by: Usama Arif <usama.arif@linux.dev>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 Reviewed-by: Chris Down <chris@chrisdown.name>
-Tested-by: Chris Down <chris@chrisdown.name>
-  Link: https://lore.kernel.org/20261114115635.8346206195d50372@chrisdown.name
 Cc: David Hildenbrand <david@kernel.org>
 Cc: Liam R. Howlett <liam@infradead.org>
 Cc: Vlastimil Babka <vbabka@kernel.org>
@@ -131,14 +117,18 @@ Cc: Michal Hocko <mhocko@suse.com>
 Cc: David Rientjes <rientjes@google.com>
 Cc: Shakeel Butt <shakeel.butt@linux.dev>
 Cc: Jann Horn <jannh@google.com>
+Cc: Pedro Falcato <pfalcato@suse.de>
 Cc: Matthew Wilcox (Oracle) <willy@infradead.org>
 Cc: Jan Kara <jack@suse.cz>
+Cc: Nhat Pham <nphamcs@gmail.com>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
 Cc: Zi Yan <ziy@nvidia.com>
 Cc: Matthew Brost <matthew.brost@intel.com>
 Cc: Joshua Hahn <joshua.hahnjy@gmail.com>
 Cc: Byungchul Park <byungchul@sk.com>
 Cc: Ying Huang <ying.huang@linux.alibaba.com>
 Cc: Alistair Popple <apopple@nvidia.com>
+Cc: Usama Arif <usama.arif@linux.dev>
 Cc: Kairui Song <kasong@tencent.com>
 Cc: Balbir Singh <balbirs@nvidia.com>
 Cc: Jérôme Glisse <jglisse@redhat.com>
@@ -155,59 +145,30 @@ Cc: Mark Brown <broonie@kernel.org>
 Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>
 Cc: <stable@vger.kernel.org>
 
- mm/filemap.c |   16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ mm/percpu.c |    7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
---- a/mm/filemap.c~mm-cachestat-count-each-page-only-once
-+++ a/mm/filemap.c
-@@ -4665,6 +4665,7 @@ static void filemap_cachestat(struct add
- {
- 	XA_STATE(xas, &mapping->i_pages, first_index);
- 	struct folio *folio;
-+	pgoff_t curr_index = first_index;
+--- a/mm/percpu.c~percpu-search-the-whole-reserved-chunk
++++ a/mm/percpu.c
+@@ -1775,8 +1775,11 @@ void __percpu *pcpu_alloc_noprof(size_t
+ 	if (reserved && pcpu_reserved_chunk) {
+ 		chunk = pcpu_reserved_chunk;
  
- 	/* Flush stats (and potentially sleep) outside the RCU read section. */
- 	mem_cgroup_flush_stats_ratelimited(NULL);
-@@ -4694,13 +4695,19 @@ static void filemap_cachestat(struct add
- 		folio_first_index = round_down(xas.xa_index, 1 << order);
- 		folio_last_index = folio_first_index + nr_pages - 1;
- 
-+		/* Skip already counted entries, e.g. after a split/collapse. */
-+		if (folio_last_index < curr_index)
-+			goto resched;
-+
- 		/* Folios might straddle the range boundaries, only count covered pages */
--		if (folio_first_index < first_index)
--			nr_pages -= first_index - folio_first_index;
-+		if (folio_first_index < curr_index)
-+			nr_pages -= curr_index - folio_first_index;
- 
- 		if (folio_last_index > last_index)
- 			nr_pages -= folio_last_index - last_index;
- 
-+		curr_index = folio_last_index + 1;
-+
- 		if (xa_is_value(folio)) {
- 			/* page is evicted */
- 			void *shadow = (void *)folio;
-@@ -4748,8 +4755,11 @@ static void filemap_cachestat(struct add
- 			cs->nr_writeback += nr_pages;
- 
- resched:
-+		if (folio_last_index >= last_index)
-+			break;
-+
- 		if (need_resched()) {
--			xas_pause(&xas);
-+			xas_set(&xas, curr_index);
- 			cond_resched_rcu();
+-		off = pcpu_find_block_fit(chunk, bits, bit_align, is_atomic);
+-		if (off < 0) {
++		/* No other chunk to fall back on, so don't rely on hints. */
++		off = bitmap_find_next_zero_area(chunk->alloc_map,
++						 pcpu_chunk_map_bits(chunk), 0,
++						 bits, bit_align - 1);
++		if (off >= pcpu_chunk_map_bits(chunk)) {
+ 			err = "alloc from reserved chunk failed";
+ 			goto fail_unlock;
  		}
- 	}
 _
 
-Patches currently in -mm which might be from mason@kernel.org are
+Patches currently in -mm which might be from ljs@kernel.org are
 
-mm-mglru-fix-a-potential-memory-leak-in-reset_bloom_filter.patch
-mm-mlock-dont-mlock-zone_device-folios.patch
-mm-madvise-stop-madv_guard_install-on-a-fatal-signal.patch
+mm-mlock-cap-mlock_count-at-1-for-batched-mlocks.patch
+mm-madvise-dont-hold-zapped-pages-over-a-uffd-wait.patch
+mm-mincore-use-correct-swap-entry-for-large-swapped-out-shmem-folios.patch
 
