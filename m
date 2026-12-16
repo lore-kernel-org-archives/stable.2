@@ -1,86 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797388399;
-	b=Ew17cwcELaKshtnlm8UpM5Zum39EGyXDD2VZRPCOm/tOxMF9XYRlsljeTMJP8uvWtUfr
-	 B8QICZrLox47EtNLNjZP5VsLGzNA8sUdGlcNS0vcRzRw3fGvA8VLpKiMu8ShKgs6Oxy63
-	 oU0Q2tOWIJrZxSB02BNEst7lo9uk+jH0avnx0Gc+EDa7fqCCJf+jXUGi73Bg7fp9va1Eg
-	 GNZvaDI9UGs6wiW2NPpB5iTsgOOQ0zaS3gJL5+fy4JxUlF2qCV8a3eNyogXMxie6MSS5S
-	 mTRpKJFuqoJk6mMoFzUPUrsLHfJbR4aKF0rqyFMjoC3hdOnMydKcJo8j/bJ8o3TdbVQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797388399;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=D5n4UEe2UgHJKTCwnlMGmo/zZyxt9Z0jp0N1ve3AiL0=;
-	b=D3B4EY1PXiWKYmN8mNAF08inn7b2/4zTh8L5njcD2k3ajm6m7Fgt9IAScFqCDGKv2+T2
-	 AkQwu63ke0PZvJVnWLyoq89QVXHr1yPI7zLgaYUp6Y6Jh296XK+IxHoh4YyeJnHHPEkrW
-	 JpZk0nZxNxnP4pLIH4s670MlDyi6s8d/AnYgOs85kKgeRYl/E6mBwQnKUIw6AaCTn6agV
-	 /8cRcm3CHYTVet0sjoDG9f5KiDTg+qXp0W7xXHmLcUvCxYfIYrVlfFb4vgLrfvazdKRnw
-	 6aVsQAlbpV6bxUe8lPrJWpahvY1NHDnRZB+elx2zWiYd5MHs+zebzVq++O/Wyhpf+DA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKZCl9EJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D147606A698;
-	Wed, 16 Dec 2026 02:33:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hKZCl9EJ
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797388399;
-	b=XycOCTFlXSKHoi4vC/uNXOixvPOPz9mJm31qzZ1+S3xi8umkeHQF29tEalsimM6e5FRy
-	 dif6Escc4OmdnaEEMJHlJkEG7QSIHAAi8zaWZGXNpa5szZL5W6f2PBxLqKhtWM1T9qWwA
-	 FBkxd/wk8t/YWo1sQNIvW4kdZkeKjACWCzheQ+OrRJzmtVznOJFt2SoQxnHt82h8KiQ4r
-	 azlUgiv54rCNJj0A+qZzW3PKz2+Pz34swzgnYFlaBBwr3m70OD7HnnYx9FKLs+D4uUQZk
-	 3Bzj/pzTii+t4g+HKXOOFGfSQ8IaFqCKojVriAz439I9YnTPfYIkHvSibQ88rgVwrMQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797388399;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=D5n4UEe2UgHJKTCwnlMGmo/zZyxt9Z0jp0N1ve3AiL0=;
-	b=z6q8xoK+DFPt/LeasWcOGQaQVrwD844vgbdLWuJJaSmvnMbVAN/cHMgVdZoCMYi838fn
-	 gkal4zf1Ym+jNyu++mMFGImHoSfFpblEesPIIwbNwnMZbD+WonnhGVbJKxp/HyOv0+Uos
-	 W+pkpvNlCwU4Hh/Ct7LwrxwbNqhoRUJ+ZOtEOsXwSGtvGbs8ihyu3qk6p8793Gm7cFcHG
-	 HURxeHIgFeqYhB62NUu8CvkJboBXVEK/x8Yrft/uRgCErJO6IK9/ijLjJOsexsfSjmy74
-	 1vuXPz7Velem13xVdlBkB9c3BE6RDaegRsBKf0xik/5yb63rdghMTTYnqkUyeVzMefA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797388493;
+	b=zJPH80SYJxl4XCriSMzAfjACzU1p/uvQ4IabLTjLnPb7YHaFirqlRul4uLj5LBXhfVHA
+	 oRr8NwQifca3zCX4HeXeQvGPVMxuIVD/gETwA2PDTYEr++v1j6suGsZGoBNGb/DrEAzs1
+	 fnr+oFpypCvNjUw4gBIcFkBukxTn4Vtk82fIUogf5B9e+JexhTqosc6shBZrGp1sIJP/S
+	 eE0tvU8Xkd2/wGm7Y0VAoaGFtPne5qK8zMzCXO07mTu62/qHgpd9/h567eHjm2O/q6XI8
+	 bYOV0oWVHopzSJR2IVGzhFPIV+hCR/DZWptckNi6rHTwaBGAfCMY9rzf0foWxVNHxzw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797388493;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=F8TnhvByE56brWPcRvpW2Pdx1kfwUqf7ZR66Ao7pa8E=;
+	b=HwYMm5bdxZgsqJmoSzxda/KW/fMbysEO/SButGJsGfGCIVABdvI9ReZYyrGJxVSgwmBt
+	 Iek9fHJ2SH1pUQCVFODPRqpCcfL8lAqFHtTeCogijMF6uCQ+gkJS007EsKDDBXjPMxr/0
+	 pCmSatZIGEsiCCkMHRaJQMsfAS6b2FkRx78AYbfJdEYV7M089Ct7fUvP2R4vbVptyaO3B
+	 ZGY3Qo5VgZfy8jt0GexQjUrqUolTZ7y4BuHM5bgOcrq0dpM8BRfCuOz9g8tqe7bh1bCiX
+	 NOve4A9HqFsEkiNSiUGOtJL45g3NJNTXeNLZXfGJuepqnK9BSSGp1OzU6ai0sLxqMTg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=upIkNUxn;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8E6781F00936;
-	Wed, 16 Dec 2026 02:33:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797388399;
-	bh=D5n4UEe2UgHJKTCwnlMGmo/zZyxt9Z0jp0N1ve3AiL0=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=hKZCl9EJ1CP1wah4emPCVLzy/9OqCr/ZWwgeM740l5taHreJPoFuZLbXTonOa0jHB
-	 uhlJwAfwoZ8+pdRjr7Lpc8iNQbvx6CtqTDJqtUoIlVRuQpOD4+znvgGBzHNckAkKf6
-	 eJzbQk7cKe0VYtoutMpwiokX1uyiZZTrk1DEk5MvXQ4fU9/gpzgn/uaNfNNHpnvNaq
-	 Eij4Su9T4TVlk4rcm9liiICPsn9kXUjPKiTUmAGSctUnKfobqQogknQ7ef8m7UxcR+
-	 4tiWlHzEKeDu1NmhA+G+GySQQH23PWtqOv5xKSDebuQLrjc3uk2KZ437ZRKKY7iy40
-	 bPYDzXVWRFE1w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 20AE15443F;
-	Wed, 16 Dec 2026 02:33:18 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Hans Verkuil <hverkuil@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH] media: vivid: stop CEC bus kthread before unregistering
- CEC adapters
-Date: Wed, 16 Dec 2026 10:33:16 +0800
-Message-ID: <20261216023316.511-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7F2606A337
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 02:34:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C7F2606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=upIkNUxn
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797388489; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=F8TnhvByE56brWPcRvpW2Pdx1kfwUqf7ZR66Ao7pa8E=;
+	b=upIkNUxnsxtV3ZjnfhcWMH3ioB0cTEOIyyK4emZXIJwxiogp6skrq+FZ0fw7NdMQtkVAbQUsV6yPUW7Mc/y0hrXbbfELhkyufob8V2MwP6pkUqp+DMko3UTK9a6tjXcVK2Hsybhw4JNDn6KuQWtCKhHS+tTsK+ewMz44BfAs6K8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037009110;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=14;SR=0;TI=SMTPD_---0XHW16le_1797388486;
+Received: from 30.74.144.139(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XHW16le_1797388486 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 16 Dec 2026 10:34:47 +0800
+Message-ID: <32098079-8c15-4a07-973a-f5fc52d50409@linux.alibaba.com>
+Date: Wed, 16 Dec 2026 10:34:46 +0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,107 +53,124 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797388396; l=3278;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=didJTiJ1dQFYYDzeXjLg4Uiorev1AdE6vTzq8ePGLpw=;
- b=2KiNvFBmvl15Zf+JmJDdTaPG49wGeEhXC97KugTYOiUTZ0uB1MtNKPb58nX9KOTmB5GJo3Ojj
- 9gc018Ds+PgAySNDXLuS5ERFYotswwhdHnbQ+wRxSXl7/PvLvrlGjlJ
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
-
-From: Bin Luo <luob87709@gmail.com>
-
-In vivid_remove() and the vivid_create_instance() error path,
-cec_unregister_adapter() is called for dev->cec_rx_adap and
-dev->cec_tx_adap[j] before kthread_stop(dev->kthread_cec).
-
-When no userspace file descriptors are open on the CEC devices,
-cec_unregister_adapter() drops the last reference to the adapter device
-and immediately frees struct cec_adapter via cec_delete_adapter(). If
-vivid_cec_bus_thread() is currently simulating a transfer on the bus, it
-wakes up from usleep_range() and calls cec_transmit_attempt_done() and
-cec_received_msg() on the already-freed struct cec_adapter:
-
-  BUG: KASAN: slab-use-after-free in cec_transmit_done_ts+0xdbf/0x1330
-  Read of size 1 at addr ffff88800cefc739 by task vivid_cec-vivid/77
-  Call Trace:
-   cec_transmit_done_ts+0xdbf/0x1330
-   cec_transmit_attempt_done_ts+0x8f/0xd0
-   vivid_cec_bus_thread+0x7e6/0x12c0
-  Freed by task 174:
-   kfree+0x303/0x530
-   device_release+0xc8/0x240
-   kobject_put+0x14d/0x280
-   vivid_remove+0x546/0x8b0
-
-Furthermore, when multiple vivid instances are present (n_devs > 1), one
-instance's vivid_cec_bus_thread() can deliver messages to another
-instance's cec_tx_adap via vivid_ctrl_hdmi_to_output_instance[].
-
-Stop dev->kthread_cec across all vivid instances in vivid_remove() before
-unregistering any CEC adapters, and likewise stop dev->kthread_cec before
-cec_unregister_adapter() in vivid_create_instance()'s error path.
-
-Fixes: c6c709ee55ec ("media: vivid: add signal-free time for cec message xfer")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/media/test-drivers/vivid/vivid-core.c | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/media/test-drivers/vivid/vivid-core.c b/drivers/media/test-drivers/vivid/vivid-core.c
-index c042d92..bc35071 100644
---- a/drivers/media/test-drivers/vivid/vivid-core.c
-+++ b/drivers/media/test-drivers/vivid/vivid-core.c
-@@ -2062,11 +2062,13 @@ unreg_dev:
- 	vb2_video_unregister_device(&dev->vbi_cap_dev);
- 	vb2_video_unregister_device(&dev->vid_out_dev);
- 	vb2_video_unregister_device(&dev->vid_cap_dev);
-+	if (dev->kthread_cec) {
-+		kthread_stop(dev->kthread_cec);
-+		dev->kthread_cec = NULL;
-+	}
- 	cec_unregister_adapter(dev->cec_rx_adap);
- 	for (i = 0; i < MAX_HDMI_OUTPUTS; i++)
- 		cec_unregister_adapter(dev->cec_tx_adap[i]);
--	if (dev->kthread_cec)
--		kthread_stop(dev->kthread_cec);
- free_dev:
- 	v4l2_device_put(&dev->v4l2_dev);
- 	return ret;
-@@ -2154,6 +2156,16 @@ static void vivid_remove(struct platform_device *pdev)
- 	struct vivid_dev *dev;
- 	unsigned int i, j;
- 
-+	for (i = 0; i < n_devs; i++) {
-+		dev = vivid_devs[i];
-+		if (!dev)
-+			continue;
-+		if (dev->kthread_cec) {
-+			kthread_stop(dev->kthread_cec);
-+			dev->kthread_cec = NULL;
-+		}
-+	}
-+
- 	for (i = 0; i < n_devs; i++) {
- 		dev = vivid_devs[i];
- 		if (!dev)
-@@ -2220,8 +2232,6 @@ static void vivid_remove(struct platform_device *pdev)
- 		cec_unregister_adapter(dev->cec_rx_adap);
- 		for (j = 0; j < MAX_HDMI_OUTPUTS; j++)
- 			cec_unregister_adapter(dev->cec_tx_adap[j]);
--		if (dev->kthread_cec)
--			kthread_stop(dev->kthread_cec);
- 		v4l2_device_put(&dev->v4l2_dev);
- 		vivid_devs[i] = NULL;
- 	}
--- 
-2.43.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm/mincore: use correct swap entry for large swapped
+ out shmem folios
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Hugh Dickins
+ <hughd@google.com>, David Hildenbrand <david@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>
+Cc: linux-mm@kvack.org, Hang Zhengyang <hang.zhengyang1010@gmail.com>,
+ stable@vger.kernel.org, Rik van Riel <riel@surriel.com>
+References: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
 
+On 12/16/26 12:46 AM, Lorenzo Stoakes (ARM) wrote:
+> A swapped out large shmem folio is stored in the page cache as a single
+> multi-index entry, which however contains the swap entry of its first page
+> only.
+> 
+> mincore_page() as a result incorrectly looks up this entry for every page
+> in the folio's range and checks the swap cache for the first entry only,
+> thus misreporting residency.
+> 
+> This is an issue as the swap cache may contain only some of the folio's
+> pages if it is partially swapped in.
+> 
+> For instance, madvise(..., MADV_WILLNEED) could read in only the first page
+> of a folio, after which mincore() reports the entire range as resident.
+> 
+> Fix this by introducing shmem_swap_entry() and using it in mincore_page().
+> 
+> This function looks up the entry and its order under the i_pages lock and
+> offsets the swap entry to that of the page at the specified index.
+> 
+> While here, de-duplicate shmem swap sub-entry lookup with
+> shmem_swapin_folio() in shmem_swap_sub_entry().
+> 
+> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
+> Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+> Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Rik van Riel <riel@surriel.com>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> ---
+
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+
+> v2:
+> * Factored out a helper for offsetting into a large swap entry and used it in
+>    shmem_swapin_folio(), as per Baolin.
+> * Collected Rik's Reviewed-by, thanks.
+> 
+> v1:
+> https://lore.kernel.org/r/20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org
+> ---
+>   include/linux/shmem_fs.h |  1 +
+>   mm/mincore.c             |  5 +++-
+>   mm/shmem.c               | 66 ++++++++++++++++++++++++++++++++++++++++++++----
+>   3 files changed, 66 insertions(+), 6 deletions(-)
+> 
+> diff --git a/include/linux/shmem_fs.h b/include/linux/shmem_fs.h
+> index f89b4b151133..fecdc466a614 100644
+> --- a/include/linux/shmem_fs.h
+> +++ b/include/linux/shmem_fs.h
+> @@ -171,6 +171,7 @@ static inline void shmem_uncharge(struct inode *inode, long pages)
+>   #endif
+>   extern unsigned long shmem_partial_swap_usage(struct address_space *mapping,
+>   						pgoff_t start, pgoff_t end);
+> +softleaf_t shmem_swap_entry(struct address_space *mapping, pgoff_t index);
+>   
+>   /* Flag allocation requirements to shmem_get_folio */
+>   enum sgp_type {
+> diff --git a/mm/mincore.c b/mm/mincore.c
+> index 0fe50f8a7e62..1e4e8ab3bc57 100644
+> --- a/mm/mincore.c
+> +++ b/mm/mincore.c
+> @@ -107,9 +107,12 @@ static unsigned char mincore_page(struct address_space *mapping, pgoff_t index)
+>   		return 0;
+>   
+>   	if (xa_is_value(folio)) {
+> +		softleaf_t entry;
+> +
+>   		if (!shmem_mapping(mapping))
+>   			return 0;
+> -		return mincore_swap(radix_to_swp_entry(folio), true);
+> +		entry = shmem_swap_entry(mapping, index);
+> +		return mincore_swap(entry, true);
+>   	}
+>   	present = folio_test_uptodate(folio);
+>   	folio_put(folio);
+> diff --git a/mm/shmem.c b/mm/shmem.c
+> index a5713109c843..783e4ac07471 100644
+> --- a/mm/shmem.c
+> +++ b/mm/shmem.c
+> @@ -1238,6 +1238,66 @@ static bool shmem_free_swap(struct address_space *mapping,
+>   	return nr_pages;
+>   }
+>   
+> +/*
+> + * A large swap entry is that of the first page in its range, so if index points
+> + * to the middle of it, offset it to get the sub entry.
+> + */
+> +static softleaf_t shmem_swap_sub_entry(softleaf_t swap, pgoff_t index,
+> +		int order)
+> +{
+> +	pgoff_t offset;
+> +
+> +	if (!order)
+> +		return swap;
+> +
+> +	offset = index - round_down(index, 1 << order);
+> +	return swp_entry(swp_type(swap), swp_offset(swap) + offset);
+> +}
+
+Thanks. I like this. :)
