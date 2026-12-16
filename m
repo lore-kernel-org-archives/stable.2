@@ -1,51 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437827;
-	b=jvHWoo4EmATpippyHGrKjhyFLQOLmdXh01fmydyk9ua0fIlc/7bxgwpw7RQJmcOK2PIM
-	 lB3OUndOAwShBeib7OrR4PWMFkk/AIlI3RuDMqupUc69ApGK7usdSFj/TPOdAdldMMl6W
-	 5ujbLrFh7/wb416+JvjimrSBefOcpldCjevgjbSMBmdJzkhK03Okg2/3pH39EzOaOEQQf
-	 PI3UCNe/s2gjtEVcLh/u0UaziL5NX43WC8Ns9aI8h4hB5uPf2bowaTxydS4O6j4dhBwG8
-	 Gsex8Qvs7amM6B4czb5EasUDVkuJfb27cJQiLSteKQ/IG/SySkAEtfsHhR4gMb8uLNg==
+	t=1797437859;
+	b=zOSIiTsgyl59wMkO0rgxakxLbEinWFaKEP4VXGttzFKhc2D+sZ1lqeif6NsS7WUj5icz
+	 SncrzkAv/v0cNsH+SdRQsxo3XmptPZDiDyekPQXUMhciWrpUcYnE8AJM0PttTNxawWupr
+	 pMZc7EMikRnTiVHVzorThH0hpmXam7BwAjDghg16z4H7SOyv3hgdI0Os8pBayU2KM9uLo
+	 TFXuwMIyNnwzsRQUwBu8GE1/OKKsWLIj7tnqGiaDkBmV+ALXtUswTla6PXy7K03NZOrvB
+	 3m9jD7ZF9D252Br4imeZj3qOZ7+NOn3p6NeIqgzj6F8H26EsROiGpDuJW0ZPrang3cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437827;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6x4ikwCllDNyldxvQkIgTGirNgCcvrUHfRqTV73w7uI=;
-	b=W5J3jf4/TL2QZoAZ7SQcy/vjR7lG5KjXyNTXewb0tJGLGkdGrQP//fylYlJatxH2DDdp
-	 ph8lEAB/l8RJxGtnKfvu07B4xs0vH0elm80kXGIArH7qcIFkxi104xckRBIFsXSwTbCgO
-	 1bbwJzcWhl3haFbQywAkDLKO1BRZa8WAx6anph4OilnAiktN7UnxehVOb2ArVxoX9y1SM
-	 nY+1kK5MtqRXgPDJn+Ntdi3yDYqhEUjQNjlsicEBjT0at6nP91BHpELHDzZLLG/DcF0P7
-	 ZOrruFCKoQTmaAOFR0AenG5pp6fFQVEveIcxduv17AC/05UifsLQqDvPwBo6yGGwT7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437859;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FaZF2qtGJnq2ltXutFqowoW0b41JyTGcSdW9r3lPE+g=;
+	b=V0LTH4PioiCmVchgt6xcZeMWAuV5BF06lb/BxGPAiu5LWs6Bz7vwRPPSmK25AHdoi7nP
+	 dQPBQkPR6t+UIFiImRdfAg5bJGdjSIh8lYJOWHeW3l9UsvvkWof+yyjWpLJOuCu+aql+Z
+	 6TJQqYaP2iyd4MULwPpWxrrpi16OfRTuxspInzauXbFmMVHEYWKvkJrjJzz9dskrxBGyI
+	 g09TTPXfIIpODNAOw+SIyCJY6vUa0Sz8bEKxXNLCbm7l6OVNFtlODC6sUXNeYUQYOK2jb
+	 On2NI+3Z+cHF5+unZ4UZdsfSZ0titXdVXOomwuLXLMctBmrqS3LR+wwf4Y22VvwmRzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="F8/5ocpN";
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LBvqSsJI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A614606A31D;
-	Wed, 16 Dec 2026 16:17:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18452606A31D;
+	Wed, 16 Dec 2026 16:17:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=F8/5ocpN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3BCF1F01562;
-	Wed, 16 Dec 2026 16:17:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LBvqSsJI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D5DF1F00936;
+	Wed, 16 Dec 2026 16:17:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797437827;
-	bh=6x4ikwCllDNyldxvQkIgTGirNgCcvrUHfRqTV73w7uI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F8/5ocpNVoflZB0RMs5Gf+56stkd+otCBQbLdQhEPPoiPkmdeN6VNqiLq/HbkPVBo
-	 s7AZKeC47/EkCfAIlXAj8SZMC4s+HNippC6SqQ6zDETATNh6/0hkzvyqbrJ97RFc8x
-	 e6qYRB9Oy594+sFcm7vpueFyF3CsbP683f7xjXj8=
-Date: Wed, 16 Dec 2026 17:13:27 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: DRIF ABDELMALEK MOHAMED SAID <drifabdelmalekmohamedsaid@gmail.com>
-Cc: linux-media@vger.kernel.org, stable@vger.kernel.org,
-	syzbot@syzkaller.appspotmail.com, linuxtv-commits@linuxtv.org
-Subject: Re: [media.git/next] media: em28xx: fix v4l2 use-after-free after
- failed init
-Message-ID: <2026121619-stick-shortcut-ebdc@gregkh>
-References: <E1xSLiR-0003Hc-1M@linuxtv.org>
- <CA+xk8n-vdF6c7ozP=oXsJaMjvN4L45gtkW=vvuVrcYw1WSbMow@mail.gmail.com>
+	s=korg; t=1797437858;
+	bh=FaZF2qtGJnq2ltXutFqowoW0b41JyTGcSdW9r3lPE+g=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LBvqSsJImObtQyQfWKceqK3chKXBXjRMY+V9/U5RUB7gbmTKoryen/8wGu0XzeCAS
+	 sZlmvbGbfL+vXnNVbqT7CHgweuhh2iT0EUkV36OwOjRHu6HjS9NpFMds6HUXzy8jZH
+	 2TA2I5MKpBXIBpIEPVcIKda0Tn0Bhz5C9jFwgNlM=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 135/986] net: sparx5/lan969x: dont report host FDB entries to the bridge
+Date: Wed, 16 Dec 2026 15:39:54 +0100
+Message-ID: <20261216145332.827175420@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
+References: <20261216145329.350441726@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +62,79 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CA+xk8n-vdF6c7ozP=oXsJaMjvN4L45gtkW=vvuVrcYw1WSbMow@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 05:04:27PM +0100, DRIF ABDELMALEK MOHAMED SAID wrote:
-> cc: stable@vger.kernel.org
-> 
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-<formletter>
+------------------
 
-This is not the correct way to submit patches for inclusion in the
-stable kernel tree.  Please read:
-    https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html
-for how to do this properly.
+From: Daniel Machon <daniel.machon@microchip.com>
 
-</formletter>
+[ Upstream commit 8a1263432522e04e3e56b2af6925cae8ab271566 ]
+
+Since commit 9f01cfbf2922 ("net: sparx5: Use Switchdev fdb events for
+managing fdb entries"), the driver handles the FDB events of every
+netdev in the system. The entries of a netdev that is not a sparx5 port
+are trapped to the CPU as host entries, and, like port entries,
+reported back to the bridge with SWITCHDEV_FDB_ADD_TO_BRIDGE on that
+netdev.
+
+For a foreign bridge port, such as a veth or tap in the offloaded
+bridge, or a port of an unrelated software bridge, the report makes the
+bridge entry extern_learn. On a VLAN-unaware bridge, where the driver
+maps VID 0 to VID 1, it adds a second, extern_learn entry in VLAN 1
+instead. The bridge does not age extern_learn entries, and the driver
+never deletes them, so the learned entries of software bridges
+accumulate, and `bridge fdb show` lists them as offloaded, although they
+are bridged in software.
+
+Only report the entries of sparx5 ports. Host entries are trapped to
+the CPU and forwarded by the software bridge, so they are not
+offloaded.
+
+The issue was found by Sashiko while preparing LAG support for sparx5
+and lan969x. It was reproduced on a lan9698 EV board with a static entry
+on a veth in a software bridge, which `bridge fdb show` then lists as
+"vlan 1 extern_learn offload":
+
+  ip link add br1 type bridge
+  ip link add veth0 type veth peer name veth1
+  ip link set veth0 master br1
+  ip link set br1 up
+  ip link set veth0 up
+  bridge fdb add 00:11:22:33:44:55 dev veth0 master static
+  bridge fdb show dev veth0
+
+An entry the bridge learns on the veth is listed the same way.
+
+Fixes: 9f01cfbf2922 ("net: sparx5: Use Switchdev fdb events for managing fdb entries")
+Signed-off-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261204-sparx5-host-fdb-report-v1-1-6fb6ec0f9b5f@microchip.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
+index 2bf9c5f64151c..64e954d5597d1 100644
+--- a/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
++++ b/drivers/net/ethernet/microchip/sparx5/sparx5_mactable.c
+@@ -328,8 +328,10 @@ int sparx5_add_mact_entry(struct sparx5 *sparx5,
+ 	/* New entry? */
+ 	if (mact_entry->flags == 0) {
+ 		mact_entry->flags |= MAC_ENT_LOCK; /* Don't age this */
+-		sparx5_fdb_call_notifiers(SWITCHDEV_FDB_ADD_TO_BRIDGE, addr, vid,
+-					  dev, true);
++		/* Host entries are bridged in software, don't report them */
++		if (sparx5_netdevice_check(dev))
++			sparx5_fdb_call_notifiers(SWITCHDEV_FDB_ADD_TO_BRIDGE,
++						  addr, vid, dev, true);
+ 	}
+ 
+ 	return ret;
+-- 
+2.53.0
+
+
+
