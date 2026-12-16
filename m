@@ -1,189 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797463351;
-	b=nKs3tJLPeHK/ZNr0HuyMRLhgRaTw/ceLdWt0Eu8oh0yt4NrSKBlNIpouCU94CCDnU/b8
-	 cqF1SE+/QWzNPFdpGSwS71bnIf0dA3cvLRk+9kQ9aDxtdyJHwVdDHexDfM2yarir2DuCP
-	 cpHlhALw8Ljl8uKF4V290svYfyXkJ83VqoB59WncxWBjXyiCBT7kwZx+AWKjy58YLe180
-	 smJm3+OPcNRtx/GkoCshmasLGT7TuS5SuBgh8a8X/PcGxXZVCC/8WnwzUqr6CVpdT7z8q
-	 mnGkTkI91J8FrtdSIbbpQQllAbHunXWXCB+2PuGFh2ioo9ECL9uq/j8dTZRIHJPtZtw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797463351;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=iizQ1PbBedTVmQaak7tgkF8ShwgYloiI1KTUDP8oSU8=;
-	b=IYFpc5EA3JmgnG/aIrxiOmr46L5FKbXE8t+kNA2EHPT8UyZ9v9sLuvjMAbELRoeYsKfj
-	 v8Q5XxwkZO7G1bHafoG7LIUISgN9hOD8+T0Tiw+DCS0Q522q/tyGYzRNhje9p/AwBvLQn
-	 Arg/yUxChdO/UEXRnj39WGWoVnMitPrM/Ut5WktVqfBu4HGvczYvUp5dfUkSjvLQ+RfLT
-	 EqzLnqTalkoIM9BUHjvF0ZgdUXY4put7TLJDi7KpKtYJ69H8WtEWwO/3N0uvZAavFq5Lk
-	 9eLC7Aue1UKa1qxcvIgG7aSMo8hdBJNOCCSrj8yNQrZNWN6tYeTljQDzY8Dbkm661Yg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aieeHRPa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797463989;
+	b=tRzi8GQxb0rvdaP9VxQ3hkouDHT9mXQCX5SXjiiI4h9td/Ipg//coVGubwjDynokppoY
+	 mJHL+wbSJKZlUjiekZnz1XUbcUXVJqX3qskFj3kkRzCUacfkfWff6/dLFT9jIJmjH7M7c
+	 H+JT27/G6VAdt0ryRRcIbcvhcGywmsd2axiNLBngLTeg1w9wExRfD73AEr/Ko3Ez++pJa
+	 njKR9phdIo5LWH++2QTd7fVjLqyzv6ribEqadI7Vdx6EZDSGlk9iZ/JLvhWBH3fxo9pHm
+	 9pZC1OQzhJOsC2vOnNq4vM+fh8CAsCgCPTtlRefiXumJtdSIjSESNnyuXyP7Z9QUUcw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797463989;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tDnxPXQeVWsMf6e+JU4WLIF0wtrJ4vmJOP9slBIMzmg=;
+	b=vmiH9cAhWUnAWaymvRLHPiXwdTAIO5qaRHewjjYvUCcjjsVJH7rRex4wDTNvK9Ubqk18
+	 EBCyrlHfh3LWv9LOSt+63plfaNerkDsquiuISTk6mUttYeCd+QmQYs+kb9yPsKspWFHu2
+	 JZFrt3wmcz8jFcHtxj636hpaz5HlMmEe4Ag/L0adglBnkxnhpojiQy9xSs0BnxMPqMazU
+	 Y8USB9DsorQIL1pdggY0zXBMNEx694e4+Vft0ebzwqGMGno9yXpy6hKe/tzwqaSbd6eUG
+	 q5gdEQKHU/XXQV7Rm5OSsG9YSKhXjli6vTV+5/KUFW/NR8YfAFghYk07zkoGP1LHi0g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxdSyiMD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA77606A31D;
-	Wed, 16 Dec 2026 23:22:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AA77606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03AF8606A321
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:33:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aieeHRPa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797463350; x=1828999350;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=iizQ1PbBedTVmQaak7tgkF8ShwgYloiI1KTUDP8oSU8=;
-  b=aieeHRPa9gIlJDC4oe+gXJaVQFKyRaVuc/uC5tuu+7sGgypIeFd8Ljk2
-   /R0W/qpx372gx9hCkfGMIxk/GNOmD7rUaEMs6q+2N/+FtGBx2nx+ltHf1
-   F0cCwgHeMAI3HoqlQNRX4lDi+JmNHgzT9r3fhifY26oQE98a1xItWvSVs
-   hkfjRrGrpVPMEUYdsWtLxDw5gmzNT5ssHEOu8A69k0qonFJo4ZHglJrHV
-   FW+oXcRIDPc/8b8SKp6xMs/3XI/9G9XqbCmKF1K27NhlpLidw0NNUQCKE
-   NSK6JpGrWwGgKze+tDNo4MuLD09iuMX7lv4iqTzxQOfGbYhQKLRcFabFK
-   g==;
-X-CSE-ConnectionGUID: B4M+ITedQnui2+Bw+UB1jQ==
-X-CSE-MsgGUID: +sdPEDSWRL2IE4izr4mmiA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6497194"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6497194"
-Received: from fmviesa010.fm.intel.com ([10.60.135.150])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 15:22:29 -0800
-X-CSE-ConnectionGUID: +CX0I50DRrGnEZpUzVhBbQ==
-X-CSE-MsgGUID: YoK23peDRNCaWnTfBwpJNQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18193283"
-Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
-  by fmviesa010.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 15:22:29 -0800
-Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
- ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 15:22:28 -0800
-Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Wed, 16 Dec 2026 15:22:28 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.8) by
- edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 15:22:27 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ja0v8OEdnuVSzulHgCzwsFT5SD+CSUWaWH8EzXCXBohayzXNHYXWdb3RObLwEdNHKCIYeRpouj+Ov5x1v8pgwAIVskxWsNzzMoWfjyKDa5akSZEHI+Gg1n7s8E7ke8rXDVOOGLsH2e8uVOKoCC6JQWZxYe20sjf+XQcejs/HgOm/t37r0Q+dec9Qbu07xQlLxv1xUFDC/jJZ4vU9NsWNv+fp/UMIxGfTVaK8txr3PksIXFG0z0NUZMM55QrqqAK/T1txK5JEf1UFPXkRoQ9ubzzX/N/Zqms03rYxsnBmHCfUUSdJGoRCnO3mOBL9gbOTw8wR/QE6mssVJYLZ1DsSbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iizQ1PbBedTVmQaak7tgkF8ShwgYloiI1KTUDP8oSU8=;
- b=VvHhpACh3S5uZVXiat0PFGV4lQWP2RIbHabtqhiZk5BZeKio0TvNLaKyu6A2Rx0I3cxdMIcWe2BoGjSR3z237dOCUlq2+sJrOurVfZOdldZFiMndAKXif/UvaZtcOcLNXqErov9XbvCLJOcSKH7E566k0cdBoHOE1Z+JdCzpBfk59xCF+DrTv8HU4ekwJ1W6m6i3LZLAq2/GbHeZtaj6PvMfBco/MIZghAa8rBnpLege4daLFtZhin4WeaZDWcox7GTXmHQF+lp7EbaZWY6pgMcKT75rwlx9mlzGsoHWtwq8T2XIiKaURcAfWgvlOjPCBvDvu6h5b6o6Pp0Xy3iDfQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from LV1PR11MB8790.namprd11.prod.outlook.com (2603:10b6:408:2b1::16)
- by CH3PR11MB8362.namprd11.prod.outlook.com (2603:10b6:610:175::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 16 Dec
- 2026 23:22:22 +0000
-Received: from LV1PR11MB8790.namprd11.prod.outlook.com
- ([fe80::27cb:7a60:19bb:584a]) by LV1PR11MB8790.namprd11.prod.outlook.com
- ([fe80::27cb:7a60:19bb:584a%6]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 23:22:22 +0000
-From: "Nowlin, Alexander" <alexander.nowlin@intel.com>
-To: "tkusters@aweta.nl" <tkusters@aweta.nl>, "Nguyen, Anthony L"
-	<anthony.l.nguyen@intel.com>, "Kitszel, Przemyslaw"
-	<przemyslaw.kitszel@intel.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
- S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Alexander Duyck
-	<alexander.h.duyck@intel.com>
-CC: "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"stable@vger.kernel.org" <stable@vger.kernel.org>
-Subject: RE: [PATCH net] igb: do not let a VF set other VMOLR bits through its
- frame size
-Thread-Topic: [PATCH net] igb: do not let a VF set other VMOLR bits through
- its frame size
-Thread-Index: AQHdbCahJaX8jnHuTkOzMMEKPQ2fYbdgkATw
-Date: Wed, 16 Dec 2026 23:22:21 +0000
-Message-ID: <LV1PR11MB87900A063F38775DB47AC12A905E2@LV1PR11MB8790.namprd11.prod.outlook.com>
-References: <20261104-igb-vf-rlpml-v1-1-729621b60eee@aweta.nl>
-In-Reply-To: <20261104-igb-vf-rlpml-v1-1-729621b60eee@aweta.nl>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: LV1PR11MB8790:EE_|CH3PR11MB8362:EE_
-x-ms-office365-filtering-correlation-id: 816c6efa-da69-408b-1b44-08df5bcb6fb7
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|22082099003|18002099003|921020|38070700021|261009223027099003|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261021135927099003|261022105027099003|261022075727099003|261026140227099003|6133799003|261026121527099003|5023799004|11063799006|13003099007|261021123027099003;
-x-microsoft-antispam-message-info: sPNQZP1c6vfvgGKGstk+SNPj//7gqAAIQ8uNTU9UAkBAOvUkn9JCdu1Sya5W1mEYdLwKeSxv7cPxLaD4g1iCYNnZKTMAWAYDvgQPFF/k9HhaBV+vBNitotXFbp8fxsB2ymlin6cPOphIJwpPO0Zf2kAtPQRyK1iya2TkZPbHo6nbes35o9UAEx/6WvExYnQWIpsT22BuV+y1eRJiL4RXwbOKZYUp5R39/JfHP+vc8c+ZKeuoNy4xz8L7DXnSf3ei+IkUxseBEusatxP0vHlpUdxNjiZPdBA9MjECAyXb91EfLNGIqM7st7RXl4YJJ7CXBGfP1e35G5bDAo47CiXKm1GVukPKQaUGPWfo1hNrxHgL11n9snjNg5JgIUX1coevjHZB2K5cOcyrqamyMU9akmBOJy5ITKzBzq6N1sd9r6pjP92VppqjAq6Gf3NNwaSUOZcfLohzDvKvgZFRGsqCo+bf1stkzyrghx2H7LfAe1Wtj0mHyI6TV9eL117su3g34bqmx8F9vdrd6Qq/OY2RPqE0ryy8uhxiMD87k3C/p78G/d0if2ynpE53ZhYz8/V7fOwKwuNmQlJUtn+Mxf+ZerD9dwSUuVHNiy/UAzE8LHm8UY0m28UrUWfXjPJhnI/0f8fqEpnYgkudlpKolrzJ9OQCl2SDMUGxk+hyZgHSYRWQmM+6gh4Edw5ZF39DARTu
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV1PR11MB8790.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(22082099003)(18002099003)(921020)(38070700021)(261009223027099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261021135927099003)(261022105027099003)(261022075727099003)(261026140227099003)(6133799003)(261026121527099003)(5023799004)(11063799006)(13003099007)(261021123027099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?cGRCYmt2b1lkK1FMVUd6N3NteU5QSUgrQ3dsZUNSdWhVWkd0RW5HZEhpZy9l?=
- =?utf-8?B?L2xDUDljL1pFU2luazhDR2dyMk9NdGtvbGl4QkJ3WmNTdXdBK3dyRE5XQjZv?=
- =?utf-8?B?MlEvZXc5b21CNVhhTm5aK3pKS2Rma2lKSFFCMkpXcHFheWpYbjM0ZHpRSDNJ?=
- =?utf-8?B?RnZ1ZVYvNC9tTm5mVHc0U3YxQWpXUTk2MVFxRVEybWF6THFGWmpxSlp1RkJv?=
- =?utf-8?B?bHk4YjJuRTI4MXFzSTR4cllyZ0tPZENGQTdiS05rVnRsNHRWWmphb01oWjNj?=
- =?utf-8?B?MDFLWGhqL2ROTHg0cDFjMWpWbldVLzJnNk5MMVZwSDBRdndDS2hZMVNjcFJo?=
- =?utf-8?B?UlhYcWlUSkNqeGkvZFg0UHBTb1dvQktldXNyT1FqV0JIWFdWSDNMbkRhc1gy?=
- =?utf-8?B?YW9IS3lmNjRlVE5yRnYzNTlFMGtEQXl0THVGTDIwLzJSajBTb21PbXZjOGJR?=
- =?utf-8?B?aWRrTUlnWFp2QTFtYzZpY1E1NE9BRXhsSEJYVklmazhtMTNwWC80NUwzWXFt?=
- =?utf-8?B?ZFBRNHl1Nzg0OFJudHdRUHhEOHFySU91anE1dFRPdFVyODlxYnhxOXpDUmxw?=
- =?utf-8?B?MFQ2a2FEMlNLY1cxOVIxUDdBK2lmbTVSZnZjWm5RS2t1TUIzYWZPRW4vV3Yv?=
- =?utf-8?B?T094YW1vNmRSTFd3am0wVGFZcVBZSWdZSDQvaXNQazRxaFRSU3NtRVFEbllm?=
- =?utf-8?B?TGh6TnBUanlQOWlaSFc2ZHNRRUIvOWNmajA3Y1hGdG5pTzg1QWFMVmFiQnJR?=
- =?utf-8?B?dDB6QU5TYVZvU290V3k4THdnMjRETEN1SkVjeHVnVWpFYXVjR3dJekh0Q29P?=
- =?utf-8?B?bmdKYzRhYzFRRDJtWUlzRHFxS2d2K0ZlUHQrbklVdEZucTlsVlc0eXR3V0hL?=
- =?utf-8?B?RkFpYXhWQVJGaEUreUxraUlCOFRwQ0N6bVlUQWVkakl0SnhSTUthL2ZRYXpP?=
- =?utf-8?B?dHpLL1NFS2FUZUhnUXhBbmMwVGU5U2JtWGxZakgzL0ZYL0JCd05IanI3YWtU?=
- =?utf-8?B?c0V1cTYwR2pLVzN0R29xL3h6N0xMYnJ3RXA3QVRicHAweUU5THN4UFkvVGNr?=
- =?utf-8?B?Sm8ralVQMEJQcWllMDFyaWU5OGhnYVliYUUreDBFZ1RSa3BqUlZBWHBGaWJ0?=
- =?utf-8?B?MVdaZG5yNmU5VkMrRWZwc215UzdMNERIeC8yc2tiTDQ4VmdMSThkaHFRZUxz?=
- =?utf-8?B?Ukl6dUNGWVR0UFFobk94SUJhdnBkM3h1cDJqMDkydVZEaFNteHB1NDc0Sk5n?=
- =?utf-8?B?aWdiMSs3aXBVWS9JNDBxSDFseWNua05TVFh0OEp5djJBck9KSFJIbWI5TTN4?=
- =?utf-8?B?by9GR1U3N3NhRURZSkI2NkdPdklzS1FQRTNwb2ZPTFdoa2JUc3FTOUd4Ulcr?=
- =?utf-8?B?Q1haZWlRMTNJN0VXVStFQ1p2VlVVZUdxbGM2SXUvNXpyR2M1dzdROGlxU0hu?=
- =?utf-8?B?SGFKTldTb0loRTVqRnNRRi9QYjBCT1lHL25IQkdud0l2R1FIVTI1c1ZnMVRV?=
- =?utf-8?B?NGRpUmdCaWxZc0ZPTVNZRGpUVms0MlZUNlUvTVNnK2dmNldzQk85TlkrdDE4?=
- =?utf-8?B?cnVad2JDSkpBa0pXVHRLdFJiMUtmM2RFWTdPKzA4YUszdE1pOXUvd0d1Sk1h?=
- =?utf-8?B?ZGszLzVtaDR0WFFmWXljZW5ORVdjbGVsUWViTHdCUmpETndGT1ptT0lmU0NB?=
- =?utf-8?B?cnBsM1RzT0hBb3V0Z3RHS2JXdEVBTW5EUk9EakdDbEN5OTE3ck9Ydmp0Qkli?=
- =?utf-8?B?QVI4b3ZXMU8xTkl1Vm52blRzRjVpU042UWZWSGdJNGhYZ0crSit4YldRTXBl?=
- =?utf-8?B?ZzMyQWxyNk8ySUJVWWROSXMxaUhodk9uUU9OZ292QnBMOUFYeXhCRzJaL3Nu?=
- =?utf-8?B?VU84TGxZN3doRXpGRkpDenNyUnMxdGJ3TlRkKzJBNk1RZEJaTFhDL3BHQ1Fu?=
- =?utf-8?B?NUZ4SjRjdnBFTk9xVWZ1TTJaN1A5bUlKZ1IyUGdYK0Jpa1hhUnpHODR6YzJO?=
- =?utf-8?B?dUx2V3ZrbFcrbk9nQkIvN3pYS3V5YjhXeCtvT1pteXMwVCtoNk54cm1UMnRs?=
- =?utf-8?B?NC90TE9EMUdqc2h2SzJBcVJSWHRKRkNHb3RvWUp2MFlxaFpyOXJDNVJ5bUxV?=
- =?utf-8?B?TmZUS3NTeVhRNTBxR015Y0Z6UXlxMkxhZWZKNlJkQU0vRTA3dnd4SC92ZERp?=
- =?utf-8?B?QWFzaXpnMGh6MWhrREFzVVZINWhtTXNMYVU4V3ptKzNqVE9aejRKZmhSRE9C?=
- =?utf-8?B?WEF0WEhyai96QzZJWkJZWlJmTG8wQXE0U3hUSmIzaUZ3a002dTBFYm50cVdw?=
- =?utf-8?B?bTRIakZudG81TGZDRnBGL0s0QUZTbzdyRUE0ZU93U2pIWTZjNXdRQT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxdSyiMD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E8951F01566
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:33:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797463988;
+	bh=tDnxPXQeVWsMf6e+JU4WLIF0wtrJ4vmJOP9slBIMzmg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=PxdSyiMDwbjUtwmZno8etgfLLS/us/A2fIpysP7RsDLHCiVrhn01mYVdOAMxqN2V9
+	 bhp46OMEzFCmcTGp7RitZcPOx7DgBFYFBbdy89um43B0W8oiVSeHKk56qNpZRzXABf
+	 qbGMbM719q4E6wo0lxKFQF8M4F3fSDhWY8vpKAW6HBeT7g3pTSdxCzjdMUnm1fFeYP
+	 Cj9nNA2CU6/AtTtOjiuE9GgfPRRnEUT6n/TJ1C/Xu3E++Tq08LqvTF7BnAmY6jUe8q
+	 JYl9ju1Oa43guRQzrfUlfcR4+byLOYDDO2bw35TuCXK0n5CihrSZQXDeVBFrclKsHL
+	 2uKUPo99wf4iQ==
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c567aacc198so34335866b.3
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:33:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHFxea4ayYRhdCoZMIGO22qB82NuHXUjdVgGN7es9Z3fTxiccLfRCcwPT3G7OpOGGk0QYHAVpc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+BOqHpsNsiAGCByrBjEwCryaLG0oYT2dhE8/ywj0ZpDpo5zdp
+	cEt8cNWebuPq4Ac1C2r9nrPEqJsGdrv0ChElBv/DuoaogrzMJMm0JNV+fjwmsltnjyuiLfHvEvz
+	0WQ16x3QpOzLV4UAygEEOIHJ7Z6pP4SE=
+X-Received: by 2002:a17:906:794a:b0:c55:9141:f083 with SMTP id
+ a640c23a62f3a-c56a3700e09mr1509866b.29.1797463987501; Wed, 16 Dec 2026
+ 15:33:07 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -193,69 +59,86 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: U81h0oxaJVta1UOmDEJO+QAuPpoIAl8moexzMn+yKrmCxEglBwbnbux9YwNdWHuar9rkAq/mfWr+E0oS3Dq4mRyZ5ShLJ7eJk5Zn4WBvjoCanD+kQ7lE/STi5SdK9CgmjX2SeUyHum1xJq9R0jx5nkx7xGuDN7eYXh0JkJd9FjVaMgPL/thsb7iezxuYZGmM4qG6m6IrL5uMLMYAyiyyy9nrS/C9QJtLjlMeVt47BfYcn0EP+VRZfetf9TFSZOgG9Fm68H6krGU+RHNE2Wkd9YusC0wEx8LJQA3tfpmCZx2sHc9JAB71A3P/kHI2O8H6ykygV5SaGJ3dvSAPyqKfHA==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: LV1PR11MB8790.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 816c6efa-da69-408b-1b44-08df5bcb6fb7
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 23:22:22.0553
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: wD7HtvYmop5Pf5/iplCdMXBo3blmCjOwFjSG8Nz3b4tUZz5AjqhdIReXWyHU59i8cAQlhPF0C8Kvcz9JrLwuH7zLXCSrnnIXnODOEcpheo8=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR11MB8362
-X-OriginatorOrg: intel.com
+References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
+ <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal> <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
+ <ayMGyaESW6l0qNkc@seanjc-mac.roam.internal> <CAO9r8zPEbS70oi2mvY11rbKZJNu2xuGrGSjy+6vHn8oLrDA3zg@mail.gmail.com>
+ <ayMTsvQdRBc8BbS6@seanjc-mac.roam.internal>
+In-Reply-To: <ayMTsvQdRBc8BbS6@seanjc-mac.roam.internal>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 16 Dec 2026 15:32:55 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNbeEEP=kbqMZkW9CC+FZr4SHaKC5xoGwxZj6=mR1yP2A@mail.gmail.com>
+X-Gm-Features: Aa3M54qwjFju8Gf_1pI--HN1b8MlsR_xSKdwBmbw7B77kdir2I7eIlWlrmj3HDk
+Message-ID: <CAO9r8zNbeEEP=kbqMZkW9CC+FZr4SHaKC5xoGwxZj6=mR1yP2A@mail.gmail.com>
+Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
+ leaving nested
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
+	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-PiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBUamVyayBLdXN0ZXJzIHZpYSBC
-NCBSZWxheSA8ZGV2bnVsbCt0a3VzdGVycy5hd2V0YS5ubEBrZXJuZWwub3JnPiANCj4gU2VudDog
-VHVlc2RheSwgTm92ZW1iZXIgMywgMjAyNiAxMDozNSBQTQ0KPiBUbzogTmd1eWVuLCBBbnRob255
-IEwgPGFudGhvbnkubC5uZ3V5ZW5AaW50ZWwuY29tPjsgS2l0c3plbCwgUHJ6ZW15c2xhdyA8cHJ6
-ZW15c2xhdy5raXRzemVsQGludGVsLmNvbT47IEFuZHJldyBMdW5uIDxhbmRyZXcrbmV0ZGV2QGx1
-bm4uY2g+OyBEYXZpZCBTLiBNaWxsZXIgPGRhdmVtQGRhdmVtbG9mdC5uZXQ+OyBFcmljIER1bWF6
-ZXQgPGVkdW1hemV0QGtlcm5lbC5vcmc+OyBKYWt1YiBLaWNpbnNraSA8a3ViYUBrZXJuZWwub3Jn
-PjsgUGFvbG8gQWJlbmkgPHBhYmVuaUByZWRoYXQuY29tPjsgQWxleGFuZGVyIER1eWNrIDxhbGV4
-YW5kZXIuaC5kdXlja0BpbnRlbC5jb20+DQo+IENjOiBpbnRlbC13aXJlZC1sYW5AbGlzdHMub3N1
-b3NsLm9yZzsgbmV0ZGV2QHZnZXIua2VybmVsLm9yZzsgbGludXgta2VybmVsQHZnZXIua2VybmVs
-Lm9yZzsgc3RhYmxlQHZnZXIua2VybmVsLm9yZzsgVGplcmsgS3VzdGVycyA8dGt1c3RlcnNAYXdl
-dGEubmw+DQo+U3ViamVjdDogW1BBVENIIG5ldF0gaWdiOiBkbyBub3QgbGV0IGEgVkYgc2V0IG90
-aGVyIFZNT0xSIGJpdHMgdGhyb3VnaCBpdHMgZnJhbWUgc2l6ZQ0KPiANCj4gRnJvbTogVGplcmsg
-S3VzdGVycyA8dGt1c3RlcnNAYXdldGEubmw+DQo+IA0KPiBpZ2Jfc2V0X3ZmX3JscG1sKCkgZ2V0
-cyB0aGUgbWF4aW11bSBmcmFtZSBzaXplIGZyb20gdGhlIFZGJ3MgRTEwMDBfVkZfU0VUX0xQRSBt
-YWlsYm94IG1lc3NhZ2UgYW5kIHRha2VzIGl0IGFzIGEgc2lnbmVkIGludC4gQSB2YWx1ZSB3aXRo
-IGJpdCAzMSBzZXQgaXMgbmVnYXRpdmUsIHNvIGl0IHBhc3NlcyB0aGUgInNpemUgPiBNQVhfSlVN
-Qk9fRlJBTUVfU0laRSIgY2xhbXAsIGFuZCBpdCBpcyB0aGVuIE9SZWQgaW50byB0aGUgVkYgcG9v
-bCdzIFZNT0xSIHdpdGhvdXQgbWFza2luZy4gSXRzIHVwcGVyIGJpdHMgc2V0IG90aGVyIGJpdHMg
-b2YgdGhhdCByZWdpc3Rlciwgc3VjaCBhcyBBVVBFIGFuZCBST1BFLg0KPiANCj4gQSBWRiB3aG9z
-ZSBwb3J0IFZMQU4gd2FzIHNldCBieSB0aGUgUEYgaGFzIEFVUEUgY2xlYXJlZCwgc28gdGhhdCBp
-dCBvbmx5IHJlY2VpdmVzIGZyYW1lcyB0YWdnZWQgd2l0aCB0aGF0IFZMQU4uIFRocm91Z2ggdGhp
-cyBtZXNzYWdlIGl0IGNhbiBzZXQgQVVQRSBhZ2FpbiBhbmQgcmVjZWl2ZSB1bnRhZ2dlZCBmcmFt
-ZXMuIEl0IGNhbiBhbHNvIHNldCBST1BFLCBzbyB0aGF0IGl0cyBwb29sIGFjY2VwdHMgdW5pY2Fz
-dCBmcmFtZXMgdGhhdCBtYXRjaCB0aGUgVW5pY2FzdCBUYWJsZSBBcnJheTsgd2hpbGUgdGhlIFBG
-IGZpbGxzIHRoYXQgdGFibGUsIGluIHByb21pc2N1b3VzIG1vZGUgb3Igd2hlbiBpdCBoYXMgbW9y
-ZSB1bmljYXN0IGFkZHJlc3NlcyB0aGFuIHJlY2VpdmUgYWRkcmVzcyByZWdpc3RlcnMsIHRoYXQg
-aXMgYWxsIHVuaWNhc3QgPiB0cmFmZmljLg0KPiBpZ2Jfc2V0X3ZmX3Byb21pc2MoKSBkb2VzIG5v
-dCBvZmZlciB0aGlzIHRvIFZGcy4NCj4gDQo+IFRha2UgdGhlIHNpemUgYXMgdTMyLCBzbyB0aGF0
-IHN1Y2ggdmFsdWVzIGFyZSBjbGFtcGVkIHRvIE1BWF9KVU1CT19GUkFNRV9TSVpFLCB3aGljaCBm
-aXRzIGluIHRoZSBSTFBNTCBmaWVsZC4NCj4gDQo+IFRlc3RlZCBvbiBhbiBJMzUwIHdpdGggdHdv
-IFZGcyBhbmQga2VybmVsIDcuMy4xLiBWRiAwIGdvdCBwb3J0IFZMQU4gMTAwLCBhbmQgYSB0ZXN0
-IGJ1aWxkIG9mIGlnYnZmIHNlbnQgaXRzIGZyYW1lIHNpemUgd2l0aCBiaXRzIDMxLCAyNiBhbmQg
-MjQgc2V0LiBCZWZvcmUgdGhpcyBwYXRjaCwgQVVQRSwgUk9QRSBhbmQgU1RSQ1JDIHdlcmUgdGhl
-biBzZXQgaW4gdGhhdCBWRiBwb29sJ3MgVk1PTFIgKDB4OGYwMTBiY2UpOyB3aXRoIGl0IHRoZXkg
-c3RheSBjbGVhciwgYW5kIHRoZSBzaXplIGlzIGNsYW1wZWQgdG8gOTcyOC4gVGhlIG5vcm1hbCBp
-Z2J2ZiBzdGlsbCBzZXRzIGl0cyBzaXplICgzMDIyIGF0IFZGIE1UVQ0KPiAzMDAwKSBhcyBiZWZv
-cmUuDQo+IA0KPiBUaGlzIHdhcyBmb3VuZCBieSB0aGUgU2FzaGlrbyBBSSByZXZpZXcgb2YgYW5v
-dGhlciBpZ2IgcGF0Y2guDQo+IA0KPiBMaW5rOiBodHRwczovL2xvcmUua2VybmVsLm9yZy9hbGwv
-MTc5MzcwNDU4MTkwLjQ4ODg1Ni4xNzY5NzUzOTc4OTQzODYzMTg5NkBrZXJuZWwub3JnLw0KPiBG
-aXhlczogNGFlMTk2ZGZkNjFkICgiaWdiOiBBZGQgc3VwcG9ydCBmb3IgZW5hYmxpbmcgVkZzIHRv
-IFBGIGRyaXZlci4iKQ0KPiBDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZw0KPiBTaWduZWQtb2Zm
-LWJ5OiBUamVyayBLdXN0ZXJzIDx0a3VzdGVyc0Bhd2V0YS5ubD4NCj4gLS0tDQo+IFRoZSBTYXNo
-aWtvIEFJIHJldmlldyByZXBvcnRlZCB0aGlzIGFzIGEgcHJlLWV4aXN0aW5nIGlzc3VlIG9uIHY0
-IG9mIG15IGlnYiBSeCB0aW1lc3RhbXAgc2VyaWVzOg0KPiBodHRwczovL2xvcmUua2VybmVsLm9y
-Zy9hbGwvMTc5MzcwNDU4MTkwLjQ4ODg1Ni4xNzY5NzUzOTc4OTQzODYzMTg5NkBrZXJuZWwub3Jn
-Lw0KPiANCj4gVGhlIHBhdGNoIGFuZCBpdHMgZGVzY3JpcHRpb24gd2VyZSBwcmVwYXJlZCB3aXRo
-IHRoZSBoZWxwIG9mIGFuIEFJIGNvZGluZyBhc3Npc3RhbnQgKENsYXVkZSkuIEkgcmV2aWV3ZWQg
-dGhlbSBhbmQgcmFuIHRoZSB0ZXN0IGRlc2NyaWJlZCBpbiB0aGUgY29tbWl0IG1lc3NhZ2Ugb24g
-bXkgdGVzdCBiZW5jaC4NCj4gLS0tDQo+ICBkcml2ZXJzL25ldC9ldGhlcm5ldC9pbnRlbC9pZ2Iv
-aWdiX21haW4uYyB8IDMgKystDQo+ICAxIGZpbGUgY2hhbmdlZCwgMiBpbnNlcnRpb25zKCspLCAx
-IGRlbGV0aW9uKC0pDQoNClRlc3RlZC1ieTogQWxleGFuZGVyIE5vd2xpbiA8YWxleGFuZGVyLm5v
-d2xpbkBpbnRlbC5jb20+DQo=
+On Wed, Dec 16, 2026 at 2:41=E2=80=AFPM Sean Christopherson <seanjc@google.=
+com> wrote:
+>
+> On Wed, Dec 16, 2026, Yosry Ahmed wrote:
+> > > > IIUC, you want svm_leave_nested() to be reworked to synthesize a
+> > > > nested #VMEXIT as the stable backported fix *and* a prerequisite to
+> > > > the rest of the series (the nSVM) portion, and you'll grap patches
+> > > > 2-12 in the meantime. Did I get that right?
+> > >
+> > > Ya.  Unless you don't think it needs to be a prereq for the nSVM part=
+ of this
+> > > series?  Honest question.  I haven't spent any meaningful time trying=
+ to understand
+> > > the implications, I just assumed that it's a hard prereq since it's p=
+atch 1.
+> >
+> > I don't think there is a dependency, I put this as patch #1 as it's a
+> > stable backport, to make it easy to grab separately.
+> >
+> > The bug fixed by this patch is that we don't do any pending flushes
+> > for L1 if we force exit L2.
+> >
+> > Without this series: L1 and L2 share the same ASID, so the missed TLB
+> > flush may cause L1 to reuse L2's TLB entries.
+> >
+> > With this series: L1 and L2 do not share the ASID, the only flush that
+> > might be pending for L1 when force leaving L2 is flushing L1's ASID
+> > due to L1 using FLUSH_ALL_ASID on a nested VMRUN. This is a much
+> > better problem than L1 reusing L2's ASID, especially that I don't
+> > think any hypervisor would actually set FLUSH_ALL_ASID in the VMCB to
+> > flush its own ASID.
+> >
+> > So I think the effect of the bug is narrower with the nSVM part of the
+> > series, if anything.
+>
+> What about "KVM: nSVM: Always switch VMCB before leaving guest mode" thou=
+gh?
+> That's what caught my eye.  Hmm, and to some extent, "KVM: nSVM: Service
+> local TLB flushes before nested transitions", specifically the need to al=
+so
+> do svm_set_nested_state() there.  I'm not just worried about functional a=
+nd
+> correctness dependencies, but also the resulting cognitive load of trying
+> to review and reason about the nSVM changes knowing that the underlying c=
+ode
+> is flawed.
+
+I think both these patches are orthogonal to this fix, but yeah I am
+not necessarily disagreeing with the cognitive load part. I will look
+into the svm_leave_nested() cleanup before I respin this series, and
+unless I find bigger questions to answer I will try to do the cleanup
+before respinning nSVM TLB stuff, or do both in parallel and call out
+the dependency.
+
+> I agree that from a correctness/safety perspective, using separate ASIDs =
+for
+> L1 vs. L2 is a big win.
+>
+> Regardless, I definitely think it makes sense to grab 2-12 "soon", and th=
+en
+> do the nSVM stuff on top.
+
+Yeah that would make my life a bit easier, thanks!
