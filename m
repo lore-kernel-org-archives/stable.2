@@ -1,94 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418292;
-	b=yzXhW1/GDfAayCujWY/2xrgvj+KMqoj0XvUInNxX/fazoMQQCLYn+ci0Gwl58Wknz9T+
-	 jM6aJxeCdibr750LCHqlltAL2mzDs2+uvWVOB+A47zsnKo6uzlyZyM18Y6xeoMUCsUZS5
-	 TLP60VlVtue4ADfTmOM6qTp77ifEHztW8xXPBhbpqFX10CBNVlU0KAjrIUl/3WJvG3JBt
-	 rkbz0q+Vh52NFhJr6/s+59tMNkyZbtJVWK188UgZ1Sx+B5awYtJrNM+2N0Hq4AJ5pMSNY
-	 WU9u7g69JcUq+DeuJvFlXAi9FaI+GDAv7kCZF+iAcM9+z0Ns1pArr8oQbNND7+ZtKTw==
+	t=1797418540;
+	b=hNZiHHVuoWGDWBwieB7AH/l4B6x8ec1fPAqrYKXUKPL/WvBDx/zT6WClqatzgvYw7zUU
+	 fCeapMdBP+hAcwZlE2X6IFT/WTLIALut9CtZxAh5Vfv6IyPMFSGzo8jy6S1+tUhcLY+Wx
+	 TjI3jJnC/AtVc70W4bEdqzIxi2g4VU1x66E+ihBMa/Cy+4KLc4TFDezvQv/4Xi0FYgbG9
+	 iih0Zsoz6+9VikfQV8IqC9KAfdciZGIzfoEWdENlbM6JxeN2AYVW8VjEkoBF8W1l8csf9
+	 D9OnVG4rEMGQVtK0pxIyAbL4mYCtgT1nd6CUHO5XPFNJnmz2H37j6LtqTz1KpunCsaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418540;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
 	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=RZoSvKPC4SPok0yiEC99YpKD4QBlvYTsVX3ZSb4fioU=;
-	b=T8R4PdlTDLOnJqTnpqYeRGaltwpj350cm79Y1YhJ2ecMS/mGtk/4U2PPeSfh3ZZ+A3Rd
-	 Zp15smzo5BaovyRc4cllZbBR18G6wwcruWtUSSvvKahADqDA6MIY2otRlCaeAaJ19qgvs
-	 QUSKifPrwfLZ6EqomaxHmvPb5Xm8LR7O4cLHTlJLc+ASEjLIeoQHkHhSKbnVd/SVsOr1V
-	 aKyKkwg3PxL7RrWVyZFv1gw9mjfIieSgf7d5x9b9JvdorI2ZBkmEhj+07Cl7gV2U8ltuX
-	 B9meM2hdHjlrtBhpdoVq3hJsKCXXmJTaSSQWYb6b/ujyUhaZpxpqNsIt6lZXLBsK+GA==
+	bh=n652uLzhBOvX8HwZx6HW6e902B0MBxU62UhPv6iBe2o=;
+	b=4akeAQeQlPT89+DitguGksHPLq6EGT0VhKSLdIhyYzD1ASjcYPZJYa7P5ITntfUgbAZl
+	 v5xVh7G6AL07QuSHY+7vktiLdNvEcozLh7i7x1OadLrNvw7eIb5jdzxsMeWN//CsxXBXU
+	 JBXyer2RLs7ZOE+w1iEDcLZBenjyNTc35Mm3yloRrYNL3SME0YAd6fHOX7wuUmoUhqSFc
+	 i4pwMwYYY1TolAssOCABiQc4iKl8HD2oAoFMQWYH9O71y2oxITPxIqu7EAHV6Kd1CG9OO
+	 /6Me4xl8slxo5uLk9cRg8+tk5a+QWRPceGIZSu987YKZDEV+t2AJXVilAszyqpXyX8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.ibm.com;
 	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="Px/QzNTK";
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BkgYl2wj;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6834606A320;
-	Wed, 16 Dec 2026 10:51:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6834606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6EA5606A31F;
+	Wed, 16 Dec 2026 10:55:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6EA5606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Px/QzNTK
-Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8UFkb3194062;
-	Wed, 16 Dec 2026 10:51:18 GMT
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=BkgYl2wj
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8UMHI3191047;
+	Wed, 16 Dec 2026 10:55:30 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=RZoSvKPC4SPok0yiE
-	C99YpKD4QBlvYTsVX3ZSb4fioU=; b=Px/QzNTKZdHmm6wTCcua5/rXDXZmBgg8D
-	zO1yGhP423tdnhc13K+p4PqLSNXY8nywY1reTei1nKAZ13A/PUkE8o57c8bIYnwZ
-	I6ZxuHOC9T9kF96eiPdFd4WMB/tG9uJzpXiQGL0lleCICem4TPVskp4aJVsITL47
-	C1Z+XApZO46tKgzw/ggYpkLjP9AbZsr9udtCjQty9pQqYmTjd+J81P4H+r5r1oA6
-	MRC8Jn5bYVYi8w1OMzvnnC9/QPSbmQWZqhJ0hOimCLRMwNGFOdI7CYIaGl5+zwKa
-	7W+CD9XxM8md2skkItDjQODXhgZi8uWnhXVAf+JNjAi5G8HDRogJA==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbmpnr-1
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=n652uLzhBOvX8HwZx6HW6e902B0MBxU62UhPv6iBe
+	2o=; b=BkgYl2wj1BfJauLf+55n+GJojudSGNiScTE2+3QmNBNM5mQ9hAgl2ieLS
+	d3eeJLuBUzIeHxlnQikrzchHlVEzo6/aD5GM6TRCvbaEla23vYHOWWIXfMosx0TE
+	hOKbbDmNxZjnLszYappT2JGY3A4YmKOTclOSmCreYZANpqq2ibTlUkmSnzluPa4j
+	hwFp+O7mNEn8nmL2jZ9K+qjiGz5k3RiRojtqELQB85fzbUWJ7/Bw6A994TtrlvN3
+	nyVIxuXlNooPPOR5VqI7CZu5XFfdLbFNZr0Jf4Xd8fqiPizOcmvynYAbhtJ8iJ/F
+	o1esdkBqcvMs00Z+eJe8RNf83B2JQ==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwdbet-1
 	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 10:51:17 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8JGZh3801820;
-	Wed, 16 Dec 2026 10:51:16 GMT
+	Wed, 16 Dec 2026 10:55:29 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8JNSb3073955;
+	Wed, 16 Dec 2026 10:55:29 GMT
 Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jk725vax2-1
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jknvf8r16-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 10:51:16 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (smtpav01.dal12v.mail.ibm.com [10.241.53.100])
-	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGApEf653608946
+	Wed, 16 Dec 2026 10:55:29 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGAtSCP38601352
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 16 Dec 2026 10:51:15 GMT
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id B327F58058;
-	Wed, 16 Dec 2026 10:51:14 +0000 (GMT)
-Received: from smtpav01.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id ACA1F58057;
-	Wed, 16 Dec 2026 10:51:08 +0000 (GMT)
-Received: from li-fc74f8cc-3279-11b2-a85c-ef5828687581.ibm.com (unknown [9.67.109.149])
-	by smtpav01.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Wed, 16 Dec 2026 10:51:08 +0000 (GMT)
-From: Srish Srinivasan <ssrish@linux.ibm.com>
-To: linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
-        linuxppc-dev@lists.ozlabs.org
-Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
-        mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu,
-        James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
-        zohar@linux.ibm.com, linux-kernel@vger.kernel.org,
-        linux-security-module@vger.kernel.org, nayna@linux.ibm.com,
-        rnsastry@linux.ibm.com, ssrish@linux.ibm.com, stable@vger.kernel.org
-Subject: [PATCH v8 6/9] pseries/plpks: fix length types for wrapping operations
-Date: Wed, 16 Dec 2026 16:20:16 +0530
-Message-ID: <20261216105019.981823-7-ssrish@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216105019.981823-1-ssrish@linux.ibm.com>
-References: <20261216105019.981823-1-ssrish@linux.ibm.com>
+	Wed, 16 Dec 2026 10:55:28 GMT
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id ADEEA5805F;
+	Wed, 16 Dec 2026 10:55:28 +0000 (GMT)
+Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5BED058059;
+	Wed, 16 Dec 2026 10:55:24 +0000 (GMT)
+Received: from mahanta-jambigi.bl1-in.ibm.com (unknown [9.123.8.4])
+	by smtpav02.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 10:55:23 +0000 (GMT)
+From: Mahanta Jambigi <mjambigi@linux.ibm.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: Jiri Pirko <jiri@resnulli.us>, Etienne AUJAMES <eaujames@ddn.com>,
+        Parav Pandit <parav@nvidia.com>, zhenwei pi <zhenwei.pi@linux.dev>,
+        Rosen Penev <rosenp@gmail.com>, linux-rdma@vger.kernel.org,
+        Mahanta Jambigi <mjambigi@linux.ibm.com>, stable@vger.kernel.org
+Subject: [PATCH rdma-rc] RDMA/core: keep the GID table alive for GID entry references
+Date: Wed, 16 Dec 2026 16:25:23 +0530
+Message-ID: <20261216105522.79998-2-mjambigi@linux.ibm.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,169 +95,190 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-TM-AS-GCONF: 00
 X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: AnhAYVkpHHzGmyxBANhsYjRdvtHjQvhA
-X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b226d26 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b226e22 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
  a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=RzCfie-kr_QcCd8fBx8p:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
- a=9fGkF-8gFJ1lMNA_rXYA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX1hEWilnc3XHS
- tKMpa0ehmeCf2YRU86wo7cUkyIXsP4Sj2oiEBKle0/dRbCz9gHLpIbhNIdSJ5wgTaYxXHl4pe3W
- DUpcbECjhljOA5Bwfw+4hVpRT70RRqmJ11gjeXPB/1X0KP+l98LRk5WWWGjIElRkkF/csjJjPg1
- 8+74LKo24Y/mogerpho2S7Wc1CH+H7RGCOACml+UKoECc7Gq0DTYq0zwRrxL4hpjASpIIbmoS3W
- 0i2++0OUzDSNtyf3y8Yw+K/PseqDdd8uCgBwmz/piO7pPKLKwPxLhZZ9MZ1nmK8ROYAXWm/m9Eo
- 1xHNzhs7EucgXECdKt6/XNJu7jrG2sY/SniBzYgnFEux0IkWXXQXsWgUQOcPgV3QseTkJpf7XGS
- i4eo1ULe93fENs5IfwIRbX9PdjNH6eG9gxAf4x4vLdr7v1A7Eev3MEUyxheNBTzd69XxuDIJMbm
- aP64h1Mg7k51+TK/UAg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfXzW8NyehWkCfo
- JfH7tcH3nE/c5i8iIbhrnrhomONGREUQoVUXWRlsDrVJFg/Hd3rgZk9Pm39IFDL3UijsDSc2c+J
- zmFuOUN9n3jeNijGxoIntS3PImtrXnA=
-X-Proofpoint-GUID: zHDfdzz_iyyXe5zoAwT-NycoBpdUa4bm
+ a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=K7jB8_BtS57gnBk5RlMA:9
+X-Proofpoint-ORIG-GUID: QIuKk4yVGjkFPYJ2l0oST-jd5A2GxV-K
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX8tunVzwj8rzb
+ kBUw8uJ+w5zilj28laqGeTshm1rmRzHTcoeOWDJ3qJp2J4rTtD4jNk8j1e8pIkXbvrB8eQhy3uy
+ rzEvV6OndzPTvLmIlODi/FYQuVe+lGA=
+X-Proofpoint-GUID: fjqdIKWszgNe2FH1D_fYQY5J5lt0Ml7r
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MSBTYWx0ZWRfX04ZxPBloQdTn
+ dW2DuF14X4xWnrB83/FtF1jtKv7hE2XIXX4NLhcYyLrJJHAMBi4Mf96wUYNJJlJ2Ct0uLu5thlS
+ /AugMHgVrXYJ3zNrDFmPSnz7sYuDZakm2hSI++NDI8PxGJX9GN4RKrAWIKSvDw1LI1B3pKLJEjc
+ 4GYwuhDoEWfNjT7wq8+eQl9FnqN1NVQAhRk+k9GoIintUstOrEvjiogFSWjP3mqzmqYFZqHZpk9
+ e93uugl3vwvxrk03tFQkxqf3ZwnJWPNsnPGCS30PQOOVuzPSFcI9zcahtZY/vM5t2EGI8hDiype
+ RHaCFEWdqaPno5TUAhGyLHXlraSxH/xxQ6phxHoFTIPkKdoidl5jxNXGK+Is6s3REosRFy1OG2V
+ WhyD38592dMVnpL8Xg4tzF+ngmQOuVkxTjhvuJbD5AZCqp+AaqQbAJi/BtLk6udTjWLtuiNolV5
+ jwknbWKOtwW5EaOOVlQ==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 lowpriorityscore=0 adultscore=0 phishscore=0
- priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1011
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160041
 
-The object wrapping and unwrapping HCALLs use 64-bit length values, but
-plpks_wrap_object() and plpks_unwrap_object() currently use u32 for the
-input and output length parameters.
+free_gid_work() re-derives the GID table from
+device->port_data[port].cache.gid. A client can hold a GID attribute
+reference (rdma_get_gid_attr()/rdma_hold_gid_attr()) past device
+unregistration; release_gid_table() warns about the entry and frees the
+table, and gid_table_release_one() then clears cache.gid. When the
+client later drops its reference, the delayed free_gid_work() runs
+without a table and dereferences NULL in mutex_lock(), panicking the
+kernel.
 
-Use u64 for the length parameters to match the underlying HCALL interfaces,
-and update the PKWM consumer accordingly. Validate input lengths against
-the HCALL-defined limits before calculating output buffer sizes.
+Give the table a reference count, store it in the GID entry and take a
+reference for every entry. release_gid_table() drops the owner reference
+and the table is freed when the last entry is freed, after the table
+lock is dropped in the work path. The release-time leak scan runs under
+table->lock so it cannot race a concurrent entry free, and the work uses
+entry->table instead of looking it up through port_data. The dev_dbg()
+in the free path is dropped: it dereferences the device, which may
+already be freed when the delayed free runs.
 
-Fixes: 133aa79e211d ("pseries/plpks: add HCALLs for PowerVM Key Wrapping Module")
-Fixes: c99fcb0d735b ("keys/trusted_keys: establish PKWM as a trusted source")
-Cc: stable@vger.kernel.org # 7.0
-Signed-off-by: Srish Srinivasan <ssrish@linux.ibm.com>
+Found by code inspection; reproduced by holding a GID attribute
+reference across device removal: the release reports the GID entry ref
+leak and the delayed free oopses in mutex_lock().
+
+Fixes: b150c3862d21 ("IB/core: Introduce GID entry reference counts")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mahanta Jambigi <mjambigi@linux.ibm.com>
 ---
- arch/powerpc/include/asm/plpks.h          |  8 ++++----
- arch/powerpc/platforms/pseries/plpks.c    | 23 +++++++++++++++++------
- security/keys/trusted-keys/trusted_pkwm.c |  4 ++--
- 3 files changed, 23 insertions(+), 12 deletions(-)
+ drivers/infiniband/core/cache.c | 42 +++++++++++++++++++++++----------
+ 1 file changed, 29 insertions(+), 13 deletions(-)
 
-diff --git a/arch/powerpc/include/asm/plpks.h b/arch/powerpc/include/asm/plpks.h
-index e87f90e40d4e..8b2ffb27db5a 100644
---- a/arch/powerpc/include/asm/plpks.h
-+++ b/arch/powerpc/include/asm/plpks.h
-@@ -118,11 +118,11 @@ bool plpks_wrapping_is_supported(void);
+diff --git a/drivers/infiniband/core/cache.c b/drivers/infiniband/core/cache.c
+index 647a547e2d7f..3c65e989bd4a 100644
+--- a/drivers/infiniband/core/cache.c
++++ b/drivers/infiniband/core/cache.c
+@@ -84,6 +84,7 @@ struct roce_gid_ndev_storage {
  
- int plpks_gen_wrapping_key(void);
+ struct ib_gid_table_entry {
+ 	struct kref			kref;
++	struct ib_gid_table		*table;
+ 	struct work_struct		del_work;
+ 	struct ib_gid_attr		attr;
+ 	void				*context;
+@@ -97,6 +98,7 @@ struct ib_gid_table_entry {
+ };
  
--int plpks_wrap_object(u8 **input_buf, u32 input_len, u16 wrap_flags,
--		      u8 **output_buf, u32 *output_len);
-+int plpks_wrap_object(u8 **input_buf, u64 input_len, u16 wrap_flags,
-+		      u8 **output_buf, u64 *output_len);
+ struct ib_gid_table {
++	struct kref			kref;
+ 	int				sz;
+ 	/* In RoCE, adding a GID to the table requires:
+ 	 * (a) Find if this GID is already exists.
+@@ -234,14 +236,18 @@ static void put_gid_ndev(struct rcu_head *head)
+ 	kfree(storage);
+ }
  
--int plpks_unwrap_object(u8 **input_buf, u32 input_len,
--			u8 **output_buf, u32 *output_len);
-+int plpks_unwrap_object(u8 **input_buf, u64 input_len,
-+			u8 **output_buf, u64 *output_len);
- #else // CONFIG_PSERIES_PLPKS
- static inline bool plpks_is_available(void) { return false; }
- static inline u16 plpks_get_passwordlen(void) { BUILD_BUG(); }
-diff --git a/arch/powerpc/platforms/pseries/plpks.c b/arch/powerpc/platforms/pseries/plpks.c
-index 376c50d459fc..d5adc563f71f 100644
---- a/arch/powerpc/platforms/pseries/plpks.c
-+++ b/arch/powerpc/platforms/pseries/plpks.c
-@@ -22,6 +22,9 @@
-  * than the input buffer's length during the WRAP H_CALL
-  */
- #define PLPKS_WRAPPING_BUF_DIFF	1024
-+#define PLPKS_MAX_WRAPPING_INPUT_SIZE	(32 * 1024)
-+#define PLPKS_MAX_WRAPPED_OBJECT_SIZE	\
-+	(PLPKS_MAX_WRAPPING_INPUT_SIZE + PLPKS_WRAPPING_BUF_DIFF)
- 
- #define PLPKS_WRAP_INTERFACE_BIT	3
- #define PLPKS_WRAPPING_KEY_LENGTH	32
-@@ -989,7 +992,7 @@ EXPORT_SYMBOL_GPL(plpks_gen_wrapping_key);
-  * plpks_wrap_object() - Wrap an object using the default wrapping key stored in
-  * the PLPKS.
-  * @input_buf: buffer containing the data to be wrapped
-- * @input_len: length of the input buffer
-+ * @input_len: length of the input buffer (non-zero, at most 32KB)
-  * @wrap_flags: object wrapping flags
-  * @output_buf: buffer to store the wrapped data
-  * @output_len: length of the output buffer
-@@ -1026,8 +1029,8 @@ EXPORT_SYMBOL_GPL(plpks_gen_wrapping_key);
-  *
-  * Returns: On success 0 is returned, a negative errno if not.
-  */
--int plpks_wrap_object(u8 **input_buf, u32 input_len, u16 wrap_flags,
--		      u8 **output_buf, u32 *output_len)
-+int plpks_wrap_object(u8 **input_buf, u64 input_len, u16 wrap_flags,
-+		      u8 **output_buf, u64 *output_len)
+-static void free_gid_entry_locked(struct ib_gid_table_entry *entry)
++static void free_gid_table(struct kref *kref)
  {
- 	unsigned long retbuf[PLPAR_HCALL9_BUFSIZE] = { 0 };
- 	struct plpks_auth *auth;
-@@ -1044,6 +1047,9 @@ int plpks_wrap_object(u8 **input_buf, u32 input_len, u16 wrap_flags,
- 		.component = PLPKS_WRAPKEY_COMPONENT
- 	};
+-	struct ib_device *device = entry->attr.device;
+-	u32 port_num = entry->attr.port_num;
+-	struct ib_gid_table *table = rdma_gid_table(device, port_num);
++	struct ib_gid_table *table =
++			container_of(kref, struct ib_gid_table, kref);
  
-+	if (!input_len || input_len > PLPKS_MAX_WRAPPING_INPUT_SIZE)
-+		return -EINVAL;
+-	dev_dbg(&device->dev, "%s port=%u index=%u gid %pI6\n", __func__,
+-		port_num, entry->attr.index, entry->attr.gid.raw);
++	mutex_destroy(&table->lock);
++	kfree(table);
++}
 +
- 	auth = construct_auth(PLPKS_OS_OWNER);
- 	if (IS_ERR(auth))
- 		return PTR_ERR(auth);
-@@ -1114,7 +1120,7 @@ EXPORT_SYMBOL_GPL(plpks_wrap_object);
-  * plpks_unwrap_object() - Unwrap an object using the default wrapping key
-  * stored in the PLPKS.
-  * @input_buf: buffer containing the data to be unwrapped
-- * @input_len: length of the input buffer
-+ * @input_len: length of the input buffer (more than 1KB, at most 33KB)
-  * @output_buf: buffer to store the unwrapped data
-  * @output_len: length of the output buffer
-  *
-@@ -1145,8 +1151,8 @@ EXPORT_SYMBOL_GPL(plpks_wrap_object);
-  *
-  * Returns: On success 0 is returned, a negative errno if not.
-  */
--int plpks_unwrap_object(u8 **input_buf, u32 input_len, u8 **output_buf,
--			u32 *output_len)
-+int plpks_unwrap_object(u8 **input_buf, u64 input_len, u8 **output_buf,
-+			u64 *output_len)
++static void free_gid_entry_locked(struct ib_gid_table_entry *entry)
++{
++	struct ib_gid_table *table = entry->table;
+ 
+ 	write_lock_irq(&table->rwlock);
+ 
+@@ -265,8 +271,14 @@ static void free_gid_entry(struct kref *kref)
  {
- 	unsigned long retbuf[PLPAR_HCALL9_BUFSIZE] = { 0 };
- 	struct plpks_auth *auth;
-@@ -1154,6 +1160,11 @@ int plpks_unwrap_object(u8 **input_buf, u32 input_len, u8 **output_buf,
- 	u64 objwrapflags = 0;
- 	int rc = 0, pseries_status = 0;
+ 	struct ib_gid_table_entry *entry =
+ 			container_of(kref, struct ib_gid_table_entry, kref);
++	struct ib_gid_table *table = entry->table;
  
-+	/* outlen = inlen - 1KB must be non-zero */
-+	if (input_len <= PLPKS_WRAPPING_BUF_DIFF ||
-+	    input_len > PLPKS_MAX_WRAPPED_OBJECT_SIZE)
-+		return -EINVAL;
-+
- 	auth = construct_auth(PLPKS_OS_OWNER);
- 	if (IS_ERR(auth))
- 		return PTR_ERR(auth);
-diff --git a/security/keys/trusted-keys/trusted_pkwm.c b/security/keys/trusted-keys/trusted_pkwm.c
-index be69d2b6d46b..b5c3d17be475 100644
---- a/security/keys/trusted-keys/trusted_pkwm.c
-+++ b/security/keys/trusted-keys/trusted_pkwm.c
-@@ -83,7 +83,7 @@ static int trusted_pkwm_seal(struct trusted_key_payload *p, char *datablob)
- 	struct trusted_key_options *options = NULL;
- 	struct trusted_pkwm_options *pkwm = NULL;
- 	u8 *input_buf, *output_buf = NULL;
--	u32 output_len, input_len;
-+	u64 output_len, input_len;
- 	int rc;
+ 	free_gid_entry_locked(entry);
++	/*
++	 * del_gid() only runs while the device owns the table, so dropping
++	 * the entry reference here cannot be the last table reference.
++	 */
++	kref_put(&table->kref, free_gid_table);
+ }
  
- 	options = trusted_options_alloc();
-@@ -130,7 +130,7 @@ static int trusted_pkwm_seal(struct trusted_key_payload *p, char *datablob)
- static int trusted_pkwm_unseal(struct trusted_key_payload *p, char *datablob)
+ /**
+@@ -281,17 +293,17 @@ static void free_gid_work(struct work_struct *work)
  {
- 	u8 *input_buf, *output_buf = NULL;
--	u32 input_len, output_len;
-+	u64 input_len, output_len;
- 	int rc;
+ 	struct ib_gid_table_entry *entry =
+ 		container_of(work, struct ib_gid_table_entry, del_work);
+-	struct ib_device *device = entry->attr.device;
+-	u32 port_num = entry->attr.port_num;
+-	struct ib_gid_table *table = rdma_gid_table(device, port_num);
++	struct ib_gid_table *table = entry->table;
  
- 	input_len = p->blob_len;
+ 	mutex_lock(&table->lock);
+ 	free_gid_entry_locked(entry);
+ 	mutex_unlock(&table->lock);
++	/* the table may be freed here, after its lock is released */
++	kref_put(&table->kref, free_gid_table);
+ }
+ 
+ static struct ib_gid_table_entry *
+-alloc_gid_entry(const struct ib_gid_attr *attr)
++alloc_gid_entry(struct ib_gid_table *table, const struct ib_gid_attr *attr)
+ {
+ 	struct ib_gid_table_entry *entry;
+ 	struct net_device *ndev;
+@@ -312,6 +324,8 @@ alloc_gid_entry(const struct ib_gid_attr *attr)
+ 	}
+ 	kref_init(&entry->kref);
+ 	memcpy(&entry->attr, attr, sizeof(*attr));
++	entry->table = table;
++	kref_get(&table->kref);
+ 	INIT_WORK(&entry->del_work, free_gid_work);
+ 	entry->state = GID_TABLE_ENTRY_INVALID;
+ 	return entry;
+@@ -443,7 +457,7 @@ static int add_modify_gid(struct ib_gid_table *table,
+ 	if (rdma_is_zero_gid(&attr->gid))
+ 		return 0;
+ 
+-	entry = alloc_gid_entry(attr);
++	entry = alloc_gid_entry(table, attr);
+ 	if (!entry)
+ 		return -ENOMEM;
+ 
+@@ -776,6 +790,7 @@ static struct ib_gid_table *alloc_gid_table(int sz)
+ 		return NULL;
+ 
+ 	table->sz = sz;
++	kref_init(&table->kref);
+ 
+ 	mutex_init(&table->lock);
+ 	rwlock_init(&table->rwlock);
+@@ -790,6 +805,7 @@ static void release_gid_table(struct ib_device *device,
+ 	if (!table)
+ 		return;
+ 
++	mutex_lock(&table->lock);
+ 	for (i = 0; i < table->sz; i++) {
+ 		if (is_gid_entry_free(table->data_vec[i]))
+ 			continue;
+@@ -799,9 +815,9 @@ static void release_gid_table(struct ib_device *device,
+ 			  dev_name(&device->dev), i,
+ 			  kref_read(&table->data_vec[i]->kref));
+ 	}
++	mutex_unlock(&table->lock);
+ 
+-	mutex_destroy(&table->lock);
+-	kfree(table);
++	kref_put(&table->kref, free_gid_table);
+ }
+ 
+ static void cleanup_gid_table_port(struct ib_device *ib_dev, u32 port,
 -- 
-2.52.1
+2.50.1 (Apple Git-155)
 
