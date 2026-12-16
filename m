@@ -1,47 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453069;
-	b=A2czLOzT6/seDFMQSS4SUqxuKW1x9GP/VkPiD8C1iH3HzNSPiVbbOC7+DzMnYyfJ4HDV
-	 mnyewmbs9ZCbznGgKJYkMXKJVpXJ7sZTDCNxS8IUZv4JQQol5BRFxp0Y80j3fmkH2LEJL
-	 77e1ZRNN+TJs9kegwvma7KkQJ1pjngDn4osmqtKPUAumLlqwBnOHc5u2+ouuA4nYlkbpX
-	 VD0b/oLux6OCyArXyibtx241UhWpbrzvCEPxS0E4y/AoX1NNw2an1pg8c0vgsWyTjxRgx
-	 hathLr3RnQRrZui6fgZgIgfEhoOoWMb4Oqn9U47GztJqBAVH71L5hPNqXzd5y2nk+YQ==
+	t=1797453264;
+	b=Bh5h6/Gvz6Pqusu3wcBV4/joW1etdOQZnpdytkxq2kSxOqxWhVlUJpVkqAH2mEWnnLbQ
+	 BhbMzD3w5rqtqxamu7i08XbrqlJg9CESAx47TKJ7n6QJyAqCL9qS0cDBpA5ePWNBlOQbR
+	 afIiQEPbdmTiaHMYNLv84b7R+lJLbgn8NYdhN4lKbQ23yyMG5BboQOm0Iat5Bpy+ZEdQE
+	 gdzkPqGUpAYuFfhhXqh7joPnFuthgsN8eagudqn6niIf5i8TLJ6lDrICrQN8rTq6P/UQj
+	 NkScXq9yTPX4QRnJn9LaXkoYnu69irAfr3qgXFLMnl5I3mRAVSNVwNfkNA/Dwme+96A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453069;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DQJmQAVtu23WCwopBu6ZbR4JXZluJ1FMK4yYAyMBEMQ=;
-	b=GNd3J9IxZ3c6/3dW00475gJOlR+38Y3veV5MHr++WlI/ON3RSLDlZqQbhpTvgRzm27TI
-	 p2M1b17LDTdgBFEIOggYV/Ha8lljvpACzaG31jcyB2upqemdzJwNKlOyEgJi1jw88CHgR
-	 evFWsnSm9MTvaU2r1TbehTmy4cDPDRkewu00p7/xym4fQsm6rbVlO/40hbaobFyWx2nOB
-	 IEnytEhU1jb22o9vmy5Efgs3DZXYHqkwKm4U0FpK+jeiGfD8DwqfxR3o3eRMXQjly7vXG
-	 I7bvT+UgFQ/cgkLk+8x7t1hiOo/rV9Sqzej4hgRxiPeVwKKya1Bx36gpuSA0ecJTH6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453264;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=0r2vFyJB2cPh0FNNAT3Fn5xZNsc3TwubieDoMnVAta8=;
+	b=gFXxGxtC4TC4NgfFncu4hI7sM/P4ECSYQkphpYzNCTWQ+xoEn7wpwyjM7ena7Utdg+Kp
+	 I464p9g/AsCmsnqJRy80E8LTYMPiD7KQsAAV3LEUpPETb2kKDRB9ygnqpQkii6cgQcQ+X
+	 KAqi0QIoEmaQtMFlVsWeAORo+o7N4fUXppDJr7DMUWMzPylnHallk69/GRm2iAHkvh1HM
+	 TjstSsmcz0l64IeAMkCIFProFmtB9na7p0BiTPsQsxtfq8VWPdDUqxzijjM1vp61l7tRv
+	 xVqrHD9RYPncrXI9P6KoT3JKG6ilpwFu3+vac0dtpKSzLjmL9th0hAjC19q72gfvZ2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyX6+Peg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSXImwKV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC22F606A689
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:31:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB46F606A695
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:34:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XyX6+Peg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13681F00936;
-	Wed, 16 Dec 2026 20:31:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSXImwKV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01A981F01562;
+	Wed, 16 Dec 2026 20:34:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797453069;
-	bh=DQJmQAVtu23WCwopBu6ZbR4JXZluJ1FMK4yYAyMBEMQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=XyX6+PegTuwQg3bPJ9l4ZLXM1Lq3GIH25+jqScYcMhNPbO+rzpY6sCUaEtPXOq15R
-	 8xgpuHuqgeBmBd+CFgi94Mc5vtv74ToMeMNTqtA2kLKgXYKa6rGToZOXzZ4F8cspeJ
-	 R10OTApyaGBlTqvaYoe6V1+C3rieKYUT32MqouQYu5zqke8YMj4+syBB+0uXsZuEnf
-	 5w1MOX0qM9nfvaeEuYTqUEOwc1p6wSsoZPqGtd03YSAFi/7NJeg4UPnLfDZI6xJIoj
-	 rK6o7QD+Dp9x8P6lAPdGcVc9aYaqLikq81lKs+yGZwklfq2RrO8jwsVzIsB73h8bCm
-	 Pt+6A97ZSWO7A==
-Message-ID: <1e82acdf-63fc-43ce-b57e-ba9022a0b9a3@kernel.org>
-Date: Wed, 16 Dec 2026 21:31:02 +0100
+	s=k20260515; t=1797453264;
+	bh=0r2vFyJB2cPh0FNNAT3Fn5xZNsc3TwubieDoMnVAta8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=QSXImwKVzaNYJGCJwLP24Dlo/Vy26/sSjpqIAuAPQF0Q5OOCAgwedL9g++/KJLsL9
+	 nri5sbRNcrNwDxYSYh6d+JlonFzUIIXHsC3uZ3uYnAMjirEb36jXIDmdnMfVxA7p3R
+	 irCjbfbHR2iTmw4cM2Ld2123lF4iKxnFkWmxGYK+3AC2t0dJkWEJD/Zbm47UEr6mUi
+	 SwqocjXi2nUsuJlAkuBBK+4DLgAR2/dZ+50WG+rrQ0twzO+Bkd35QNKU5WgjnxOLNP
+	 VsDQGbyPbaxXvyCEqGfWKm9UjbCX1bpBJMKhN3uWA7CHdMu5Afo1U4X9XWYnU8qiUh
+	 bbnMY9+zboQxg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sandeep Haemoon <sandeeph@loljews.com>,
+	Eugene Markus <eugene@fiftyone-percent.net>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] net: ethernet: mtk_eth_soc: reset dma_addr for every RX
+Date: Wed, 16 Dec 2026 15:34:22 -0500
+Message-ID: <20261216203359.1716025-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121501-boasting-program-8917@gregkh>
+References: <2026121501-boasting-program-8917@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,115 +60,89 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/mincore: use correct swap entry for large swapped
- out shmem folios
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Hugh Dickins
- <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>,
- Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>,
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, Hang Zhengyang <hang.zhengyang1010@gmail.com>,
- stable@vger.kernel.org, Rik van Riel <riel@surriel.com>
-References: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261215-fix-mincore-large-shmem-swap-v2-1-c962f32550d3@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/15/26 17:46, Lorenzo Stoakes (ARM) wrote:
-> A swapped out large shmem folio is stored in the page cache as a single
-> multi-index entry, which however contains the swap entry of its first page
-> only.
-> 
-> mincore_page() as a result incorrectly looks up this entry for every page
-> in the folio's range and checks the swap cache for the first entry only,
-> thus misreporting residency.
-> 
-> This is an issue as the swap cache may contain only some of the folio's
-> pages if it is partially swapped in.
-> 
-> For instance, madvise(..., MADV_WILLNEED) could read in only the first page
-> of a folio, after which mincore() reports the entire range as resident.
-> 
-> Fix this by introducing shmem_swap_entry() and using it in mincore_page().
-> 
-> This function looks up the entry and its order under the i_pages lock and
-> offsets the swap entry to that of the page at the specified index.
-> 
-> While here, de-duplicate shmem swap sub-entry lookup with
-> shmem_swapin_folio() in shmem_swap_sub_entry().
-> 
-> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
-> Reported-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-> Closes: https://lore.kernel.org/all/20261206042154.2023282-1-hang.zhengyang1010@gmail.com/
-> Cc: stable@vger.kernel.org
-> Reviewed-by: Rik van Riel <riel@surriel.com>
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> ---
-> v2:
-> * Factored out a helper for offsetting into a large swap entry and used it in
->   shmem_swapin_folio(), as per Baolin.
-> * Collected Rik's Reviewed-by, thanks.
-> 
-> v1:
-> https://lore.kernel.org/r/20261207-fix-mincore-large-shmem-swap-v1-1-a6b7a0e56ad4@kernel.org
-> ---
->  include/linux/shmem_fs.h |  1 +
->  mm/mincore.c             |  5 +++-
->  mm/shmem.c               | 66 ++++++++++++++++++++++++++++++++++++++++++++----
+From: Sandeep Haemoon <sandeeph@loljews.com>
 
-This is ... mostly shmem.
+[ Upstream commit 62a62abea3150f4ada4bda942e5b520a3c54dad1 ]
 
-So I will take this through core.git ... once we approach the new year :)
+mtk_poll_rx() keeps one dma_addr_t across the whole poll loop and only
+refreshes it when a replacement buffer was mapped for the descriptor
+being processed.  The paths that jump straight to release_desc (no
+netdev for the source port, MTK_RESETTING set, or a refill allocation
+failure) re-arm the descriptor with the buffer it still holds.  The
+address written back must therefore come from the descriptor's own
+rxd2, and the release path relies on dma_addr being DMA_MAPPING_ERROR
+to select those bits.
 
+The declaration was moved to function scope and initialised to
+DMA_MAPPING_ERROR by commit e10a35abb3da ("net: ethernet: mtk_eth_soc:
+fix uninitialized variable"), which also added the first check for
+that sentinel on the release path.  The check was later replaced with
+the FIELD_GET(rxd2) fallback below by commit 6e0490fc36cd ("net:
+ethernet: mtk_eth_soc: fix SER panic with 4GB+ RAM").  Because the
+sentinel is
+only still true before the first successful mapping in a poll, that
+fallback has only ever been taken before that point.  From the
+second iteration on, the previous descriptor's high address bits are
+combined with the current descriptor's low bits in rxd1.  With
+MTK_36BIT_DMA and DRAM above 4 GiB the hardware then DMAs the next
+frame into kernel memory the driver does not own, silently corrupting
+it, and the driver passes the stale contents of the untouched buffer up
+the stack.  mtk_rx_clean() unmaps the same mismatched address during a
+SER, which is the panic that commit was fixing.
+
+Eugene Markus reports that on an MT7988 board with 8 GiB of RAM,
+misdirected frames corrupted page-cache and page-table pages.
+
+Reset dma_addr to DMA_MAPPING_ERROR at the start of every iteration,
+so a descriptor that is released without a new mapping keeps its own
+address bits.
+
+This change depends on the FIELD_GET(rxd2) fallback, so that commit or
+its stable backport has to be present: on a tree without it the
+release path would clear the high bits instead of preserving them.
+
+Fixes: 2d75891ebc09 ("net: ethernet: mtk_eth_soc: support 36-bit DMA addressing on MT7988")
+Cc: stable@vger.kernel.org
+Reported-by: Eugene Markus <eugene@fiftyone-percent.net>
+Link: https://lore.kernel.org/all/17e86b6f-25af-43fc-b0ca-a0eb982e6cf4@fiftyone-percent.net/
+Tested-by: Eugene Markus <eugene@fiftyone-percent.net>
+Signed-off-by: Sandeep Haemoon <sandeeph@loljews.com>
+Link: https://patch.msgid.link/patch-d7f0fb2678768cc97f1e9fb7ff0a27b5@loljews.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Adjusted the context around the dma_addr declaration because mtk_poll_rx() lacks the adjacent ppe_idx declaration. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index 379fc508549d9..78bdfd632689e 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -2012,7 +2012,7 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
+ 	u8 *data, *new_data;
+ 	struct mtk_rx_dma_v2 *rxd, trxd;
+ 	int done = 0, bytes = 0;
+-	dma_addr_t dma_addr = DMA_MAPPING_ERROR;
++	dma_addr_t dma_addr;
+ 
+ 	while (done < budget) {
+ 		unsigned int pktlen, *rxdcsum;
+@@ -2020,6 +2020,12 @@ static int mtk_poll_rx(struct napi_struct *napi, int budget,
+ 		u32 hash, reason;
+ 		int mac = 0;
+ 
++		/* The release paths below hand the descriptor back with the
++		 * buffer it still holds, so only overwrite its address when
++		 * a new buffer was actually mapped for it.
++		 */
++		dma_addr = DMA_MAPPING_ERROR;
++
+ 		ring = mtk_get_rx_ring(eth);
+ 		if (unlikely(!ring))
+ 			goto rx_done;
 -- 
-Cheers,
+2.53.0
 
-David
