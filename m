@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797382530;
-	b=jYH5tQnM799YDZQX4+6iuJ+wrZtvz3HfXDGOr4KrVPsaZefn3u5KMFoEvxWeXQFHA6k5
-	 U5qVkC9EK5SyOYPMX2O9SEUWbypJQfxnYbaaRkgQdJib+SPQQECoa3W48q2E1X11wfTtz
-	 xJrnI6oDOZv/0PL+WYn7h4vpMPySZexOga2KJBELROa5z4WGIX+LuSyTHRQBcwapCnvmN
-	 3mmmQ++LGGKyWz67dWXBH6Rsv7AuIGNu0ZDeiShA2vMvg+nskcthQ/xGJWaSX8E69TpnM
-	 iHRPGcMUwDqpNvdUeaYYHHkSwVyaIc3hs9y2wEMyQ6m/bJcXuym4OV5JQCv9Y/Mw60A==
+	t=1797382559;
+	b=pwoP/lE8dEWXmpGCe4oRC8h+p7F9JZBcxNacZSVpRA2+ZykwE6YfYYXPanPZyuSjpd0W
+	 Yp+dXKZL1YavydPqg/hm9jAIF1+xA9M83etgdaFJHKobqnYaBFGJJutxIV1FtdlxbfGON
+	 l2jlpMBg9FnT+Xh26CL4d9g/lF/axzYQLl9fNilOURF6obww/9jXMtEWNuIgPiBYzqQaU
+	 zkpaQd0Y0Cyi6dEoIf8u8ABYIN2XNyZDKGTqwcgpH82O9ir/pi8E4bdhzqWvBkzINj04M
+	 AM1g/Fiy1c+ugx8akN/bB1pJlVFoHxRuhtv7VSOzXi5c44OhAYixz7hSSbGDxstauIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382530;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797382559;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=55lKZL85dzG7zt07BCnnTj6UiY5HmgyoEeA8DWxMkgI=;
-	b=JJOcBZe5sw256jTo2nGLkuFEmkfZSw2RoyZBlbS0AvESZh1XTF5qQc+r1UJeYa3pBMu5
-	 ivmGFc4ikFe8JH4MQVonLiaBzVP7sfSmQ2ko2efTmxEx1n1mjU62EFSlf3iRaCw0ryuZG
-	 9c/KefoSwh5vBsYNYn0AvGdYyDg4U3GsiYxGkjbZZnA+s8o3bY4w/0Gvmg6vj580MVf08
-	 EXfVMB4hwnjONb2Iv6sJA+jOMnicw+GVDNVTXe7/VIeYzMcXrvihTtVBLzjmgUtghTx6F
-	 AtFkQbnxsWoMwmUOVI7vYOpNIq7rcjLd0VZOhHyFodPX4XNCS0OYbABCml5csCqDCYQ==
+	bh=Z7YiG2mxeYS8Ctrge0g5Gi5rkoZq8T7z89oz5bfXeS4=;
+	b=nMtV+TFn4L6Dkmz/zU4kWM7HsELjQI5X4cvCAcf0jMwbMUP1QSRdbY+bHuatwY59nHsX
+	 EYbNxaA+QgAk/7WrdPBGUcFqYU75l2IIyaaVSZlXVS4WQIoIonURIaAQZjAfZiva9Lbbf
+	 5EEFvdl30RNeHyZdCHbwnaXCdsI4o1Qp7CLzpxcJjerop7KQNsOvY8popMSX2nD8PckoE
+	 Ss9S4+rMH6sNX5JyOaze2r+CZ2Cr6V+UjJw7m3QolTJGvWQ/kJsifRmcO/MvjNwygF19r
+	 msl33BYYJifrjY3LK72OJPj+k7fKcFROQmhmh/k4iSiCiO1fsuzTcA757vVkwN74ucQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqLAbGW2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjvAKG5h;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02E8606A329
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:55:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7BD9606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:55:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqLAbGW2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23DA31F01567;
-	Wed, 16 Dec 2026 00:55:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjvAKG5h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 607F91F00936;
+	Wed, 16 Dec 2026 00:55:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797382530;
-	bh=55lKZL85dzG7zt07BCnnTj6UiY5HmgyoEeA8DWxMkgI=;
+	s=k20260515; t=1797382559;
+	bh=Z7YiG2mxeYS8Ctrge0g5Gi5rkoZq8T7z89oz5bfXeS4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fqLAbGW2eznsI0TF2Y1XCH4fRaNyZ4z8tOwTWBR75e8bpmOEuT2FOM4ZxzMNrrvBV
-	 db/oSuP4dNpxAG3lXKW62kausufLho0NRq60JgvOC5BeinTB1pU8vTjRWRhRcCiCiw
-	 3DAcTUkrGGJ31Im58OLjDVi2sgSMQlm7+AD2iTXvh+a4HmPrT5vrdS4jNTP3qsuvsT
-	 DmBRJdQEm4RZVJugpbOEJioJNE2zKOxhHWhmR9+rv5C2i4JWAUAJqBogROlwA4X4HT
-	 ryVCPvTJ+QczVdvzGbQeGTo/FfgcGy+Z8td69G4GPp/CPJe1L6ySbZm9NxCNKhKU9t
-	 SFXeLtiYGXfBg==
+	b=CjvAKG5htHQ/vGqdWFCEGZey5IZvKWj4tKujnQ+Ckw8u4sqdb3CYm+4DLXYdxUgj3
+	 7crm78EHCNBgh+nZ/X7oSGp3IUd72CLoolGMd6K5mcvnMtvobPmAbU1mGLbM0p/LG8
+	 UJXWp+wH9hqB4xKFXlR153cNc2I/LhHsscEaGL8aVwgGkxEtqd2uPEqFpaAwLrZNgp
+	 /kDFLDPXnviRMFJUe01AY98yXX/SigJWm8GByu7uny5h0ihe21e+Fjfk+HSCORZppG
+	 mwZspPJR6VHj9MQoWIslXOlCow0reqfapuxBKRuC9A8rhRkm91TzUVSmofKuYk1ucg
+	 3yEDwacfvtrjQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Yu Zhang <yuz08559@gmail.com>,
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+Cc: Chengyu Liu <lui2012qwq@gmail.com>,
+	Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 2/2] thermal: sysfs: take the zone lock in the tzp attribute handlers
-Date: Tue, 15 Dec 2026 19:55:28 -0500
-Message-ID: <20261216005522.1224160-2-sashal@kernel.org>
+Subject: [PATCH 6.1.y] usb: gadget: r8a66597: free the IRQ before deleting the timer
+Date: Tue, 15 Dec 2026 19:55:57 -0500
+Message-ID: <20261216005529.1231390-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216005522.1224160-1-sashal@kernel.org>
-References: <2026121526-thinning-grab-3fd4@gregkh>
- <20261216005522.1224160-1-sashal@kernel.org>
+In-Reply-To: <2026121556-spoiling-recreate-16ca@gregkh>
+References: <2026121556-spoiling-recreate-16ca@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,118 +62,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yu Zhang <yuz08559@gmail.com>
+From: Chengyu Liu <lui2012qwq@gmail.com>
 
-[ Upstream commit 52424a7805a05286743a5e9cb2dfe6548480b4af ]
+[ Upstream commit e1af5eba00a4fd13a8e638eefaa00e00e3d7fa1c ]
 
-The thermal zone parameter (tz->tzp) sysfs attributes - sustainable_power,
-k_po, k_pu, k_i, k_d, integral_cutoff, slope and offset - dereference
-tz->tzp without holding the zone lock:
+r8a66597_remove() deletes r8a66597->timer while the interrupt is
+still live: the IRQ is devm-managed and only freed at detach, and
+r8a66597_irq() re-arms the timer when sampling VBUS (VBINT).  An
+interrupt landing after timer_delete_sync() re-arms the timer, and
+r8a66597_timer() then runs on freed memory.
 
-	if (!tz->tzp)
-		return -EIO;
-	...
-	tz->tzp->name = value;
+Store the requested IRQ number at probe time and free it before
+deleting the timer; freeing also waits for any running handler, so
+nothing can re-arm the timer past the delete.
 
-For a zone registered without thermal zone parameters (tzp == NULL at
-registration - the thermal testing zones, ACPI thermal and every driver
-using thermal_zone_device_register_with_trips(..., NULL, ...)),
-power_allocator_bind() allocates tz->tzp and power_allocator_unbind()
-frees it and sets it back to NULL, both under the zone lock:
+Found by static analysis.
 
-	tz->tzp = kzalloc(sizeof(*tz->tzp), GFP_KERNEL);
-	...
-	params->allocated_tzp = true;
-	/* unbind */
-	if (params->allocated_tzp) {
-		kfree(tz->tzp);
-		tz->tzp = NULL;
-	}
-
-bind/unbind run from policy_store() -> thermal_zone_device_set_policy()
-under the zone lock when the governor is switched to or away from
-power_allocator.  The tzp attribute handlers take no lock, so a read or
-write of one of these files racing a governor switch dereferences a
-freed tz->tzp or a NULL pointer.  The read side (0644) is reachable by
-an unprivileged user.
-
-KASAN, one test thermal zone, one loop switching the policy between
-power_allocator and step_wise and one loop writing k_pu, panics in
-seconds:
-
-  BUG: KASAN: slab-use-after-free in k_pu_store+0xd7/0x130
-  Write of size 4 at addr ffff8880064e5c94 by task init
-   k_pu_store+0xd7/0x130
-   dev_attr_store+0x46/0x70
-   sysfs_kf_write+0xed/0x110
-   kernfs_fop_write_iter+0x29f/0x380
-   vfs_write+0x5df/0x950
-   ksys_write+0xfd/0x1e0
-  Allocated by task:
-   power_allocator_bind+0x51a/0x600
-   thermal_set_governor+0x86/0x170
-   thermal_zone_device_set_policy+0x58/0xb0
-  Freed by task:
-   power_allocator_unbind+0xad/0xd0
-   thermal_set_governor+0x57/0x170
-   thermal_zone_device_set_policy+0x58/0xb0
-
-Take the zone lock in the tzp attribute handlers, as mode_show() and
-weight_store() already do ("Don't race with governors using the
-'weight' value").  The governor already reads these fields under the
-zone lock, so this also serialises the PID constant updates against a
-running power_allocator.
-
-Fixes: f5cbb182586e ("thermal: power_allocator: don't require tzp to be present for the thermal zone")
+Fixes: c41442474a26 ("usb: gadget: R8A66597 peripheral controller support.")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yu Zhang <yuz08559@gmail.com>
-Link: https://patch.msgid.link/20261113045502.68053-1-yuz08559@gmail.com
-Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Reviewed-by: Neill Kapron <nkapron@google.com>
+Signed-off-by: Chengyu Liu <lui2012qwq@gmail.com>
+Link: https://patch.msgid.link/20261113063409.47485-4-lui2012qwq@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: adjusted context for del_timer_sync() instead of timer_delete_sync() ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/thermal/thermal_sysfs.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ drivers/usb/gadget/udc/r8a66597-udc.c | 8 ++++++++
+ drivers/usb/gadget/udc/r8a66597-udc.h | 1 +
+ 2 files changed, 9 insertions(+)
 
-diff --git a/drivers/thermal/thermal_sysfs.c b/drivers/thermal/thermal_sysfs.c
-index 47daba943a764..0c2313c794272 100644
---- a/drivers/thermal/thermal_sysfs.c
-+++ b/drivers/thermal/thermal_sysfs.c
-@@ -258,6 +258,8 @@ sustainable_power_show(struct device *dev, struct device_attribute *devattr,
- {
- 	struct thermal_zone_device *tz = to_thermal_zone(dev);
+diff --git a/drivers/usb/gadget/udc/r8a66597-udc.c b/drivers/usb/gadget/udc/r8a66597-udc.c
+index a417aaaeccf98..3135c25259018 100644
+--- a/drivers/usb/gadget/udc/r8a66597-udc.c
++++ b/drivers/usb/gadget/udc/r8a66597-udc.c
+@@ -1822,6 +1822,13 @@ static int r8a66597_remove(struct platform_device *pdev)
+ 	struct r8a66597		*r8a66597 = platform_get_drvdata(pdev);
  
-+	guard(thermal_zone)(tz);
+ 	usb_del_gadget_udc(&r8a66597->gadget);
 +
- 	if (tz->tzp)
- 		return sysfs_emit(buf, "%u\n", tz->tzp->sustainable_power);
- 	else
-@@ -271,6 +273,8 @@ sustainable_power_store(struct device *dev, struct device_attribute *devattr,
- 	struct thermal_zone_device *tz = to_thermal_zone(dev);
- 	u32 sustainable_power;
++	/*
++	 * The interrupt handler re-arms the timer on VBUS changes; the
++	 * IRQ is devm-managed and freed only at detach, so free it
++	 * before deleting the timer.
++	 */
++	devm_free_irq(&pdev->dev, r8a66597->irq, r8a66597);
+ 	del_timer_sync(&r8a66597->timer);
+ 	r8a66597_free_request(&r8a66597->ep[0].ep, r8a66597->ep0_req);
  
-+	guard(thermal_zone)(tz);
-+
- 	if (!tz->tzp)
- 		return -EIO;
+@@ -1912,6 +1919,7 @@ static int r8a66597_probe(struct platform_device *pdev)
+ 		dev_err(dev, "request_irq error (%d)\n", ret);
+ 		goto clean_up2;
+ 	}
++	r8a66597->irq = irq;
  
-@@ -289,6 +293,8 @@ sustainable_power_store(struct device *dev, struct device_attribute *devattr,
- 	{								\
- 		struct thermal_zone_device *tz = to_thermal_zone(dev);	\
- 									\
-+		guard(thermal_zone)(tz);				\
-+									\
- 		if (!tz->tzp)						\
- 			return -EIO;					\
- 									\
-@@ -302,6 +308,8 @@ sustainable_power_store(struct device *dev, struct device_attribute *devattr,
- 		struct thermal_zone_device *tz = to_thermal_zone(dev);	\
- 		s32 value;						\
- 									\
-+		guard(thermal_zone)(tz);				\
-+									\
- 		if (!tz->tzp)						\
- 			return -EIO;					\
- 									\
+ 	INIT_LIST_HEAD(&r8a66597->gadget.ep_list);
+ 	r8a66597->gadget.ep0 = &r8a66597->ep[0].ep;
+diff --git a/drivers/usb/gadget/udc/r8a66597-udc.h b/drivers/usb/gadget/udc/r8a66597-udc.h
+index 9a115caba6610..08acabe02421d 100644
+--- a/drivers/usb/gadget/udc/r8a66597-udc.h
++++ b/drivers/usb/gadget/udc/r8a66597-udc.h
+@@ -110,6 +110,7 @@ struct r8a66597 {
+ 	unsigned char interrupt;
+ 	unsigned char isochronous;
+ 	unsigned char num_dma;
++	int irq;
+ 
+ 	unsigned irq_sense_low:1;
+ };
 -- 
 2.53.0
 
