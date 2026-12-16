@@ -1,58 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381264;
-	b=r/tvdPLhk/OE19O2YZKmve4rzHgu6H4UdFlB5dYOVJI6Ny0ypHX9m9Ggp6lGTesWOOjS
-	 CcEBFNelzNe7WMC83wYUaf/okT+tlxMzry4uUTz7U/Q3IKY7ymDFodPXDFfxb1TjneCQE
-	 bSJxX4zE6D8QxuYKE39rdciy5qwwVh79ZcNtcpMRx+ZROqrt9xZSamG5xmxDKiLA4kwMw
-	 oZd5mIZo09vOP0NcQ0b6Wu9tj0BF6ZUoR9bft84yT6elXxtp8CSAry3IzEpkmyy6LPgu5
-	 INHaM7um2cGKwqRkzqFECF1gWhx0z7MTk5pINPCgkB5sYOkqHMYnTkNu0czNiTaZtsA==
+	t=1797381311;
+	b=n/a6mgWYWgWTNMnf+veFC7J4X9s02vhA0BMWbuJHwwssdlGV9UDXW8iW0UgVvCwy1laF
+	 4vJgBYXTCzSWJ49GStVp+89y5FqfGE2lrKYVIFYM4emV72pL8xV4U4oV85Dww68hrm6nL
+	 3sxCF05PTv+2IV5FsjLr+aJ/P6BFI3p2ZqeK+rT4KLZcGXdvnpU0hR9s9B8Hw7q/++lya
+	 6xef3cql3pKhiAMN8TWH46fFFKSITjvT11RtVj31HvvuaEKdXsKQu0IhBaT4k26Z+bg3u
+	 d0pRx46i9neUYIhfHF+ETXDBL59/vZgqPXm8d0WDhpUQ7rebbzrg+MNEkPZsnU5bQYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381264;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=+CsU8DwNiA+EYcRb3spv8B2eqWI1a+6RVOuUFCQqmKA=;
-	b=YiTSJe06oWL+mV2MLvESKDaCTYrAxBI0gUstTZA+M52Y+GzpUEaBF1IBRyb/373qLwxd
-	 Wpc2A+AeFFYKlGPED7PSpG/oU7Ak1VKAa6ZgTrOeKy0vtrFcpIv3I2xkEPYpQ6vW/wvy1
-	 Pf0Ae3FwU9g0+cx/aH/IFcYbMVw49coHbmDlj1GZh6fg4ES+DfH+AZsK07HecrG/xPOrq
-	 j8RGfrVFF1832PawK4gY4tuoXO0NbQQ/5Ce7vbCvMqmaYBZzH7/kv7iVSI5EWPzX3gTiQ
-	 mZ/112D0F1Qk2VGxt3CnJaqufvGQ00O8VMAd70k1/69Y9c9ZDGP/b9ZY4+scpKoyaoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381311;
+	h=Received:DKIM-Signature:Date:To:From:In-Reply-To:References:Subject:
+	 Message-Id;
+	bh=yI9u8vbgzaZJ2ctwIXzabQyuM85Ws3kpdbz5lH/PTUE=;
+	b=y/udNpWqllcb4ovw2je2T5Fg9NnV9GtKXF0+fl3NtHa449qPfoOqD/o9FKfwsvzo1FtD
+	 V0jbFtekZTULIENSMXqJ8VQUZiuGi29M7nun9jY+v/Wuhc0k2OlFFEy/TYoxQpvTCtOc2
+	 WNzzmU/7xkw+/E5nJYKj6BUzVDGGigQKeAox7xuYGeXXX+IjpO/FL3GSFwOiyA7d3U2lA
+	 f1VukJqPaI9/IZjpY/nd9KP6Ce/k+f6W3NTeUr+f5Tx2sINnoliJZHXXride/DKLrJX36
+	 PG7EI3kbmNNcN1EvaBYibDksz5v/fdR7Hf5KLBoBAUAtm1ZtoaxMGm29ro/u8WhdPXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtxFdCIT;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=icwkCxFw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B75606A324
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 00:34:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D838C606A324;
+	Wed, 16 Dec 2026 00:35:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtxFdCIT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC94A1F00936;
-	Wed, 16 Dec 2026 00:34:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797381263;
-	bh=+CsU8DwNiA+EYcRb3spv8B2eqWI1a+6RVOuUFCQqmKA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dtxFdCITgRXEDVI3XpoGcuY9pE3eFflyk1AUVKJ7r5BPnReZrty4vJpbTpnxa8/2G
-	 89nqIOaEcOhH8kRu34ZgV2xA1bUxFmfQMseMpk9YubknpNfvVAqwba6y0EOqBvguTh
-	 kisRGn9GsvQ9qhRMHgcb6/c0IPIFTo7ScHrEoarXan9X5TBHlRwKToukTwzkMa519q
-	 YWEwz4/dF8ikq0DNX9MWzyALdxdRznvjGqplpvnIYBSY/45WItBxlHptgi1sRBGENV
-	 j6YGs2SBecfyQbFC+6MWuLetzN6HUDWtsdJ2ry9nNhYfxkxnZel813wlDxOUXBM9A1
-	 R3ztn2ZF/7b0Q==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Jie Zhang <jie.zhang@oss.qualcomm.com>,
-	Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 7/7] drm/msm/a6xx: Fix stale boot up BW vote
-Date: Tue, 15 Dec 2026 19:34:16 -0500
-Message-ID: <20261216003405.882295-7-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216003405.882295-1-sashal@kernel.org>
-References: <2026121526-rimmed-skeleton-5ea2@gregkh>
- <20261216003405.882295-1-sashal@kernel.org>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=icwkCxFw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E56C1F00936;
+	Wed, 16 Dec 2026 00:35:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797381311;
+	bh=yI9u8vbgzaZJ2ctwIXzabQyuM85Ws3kpdbz5lH/PTUE=;
+	h=Date:To:From:In-Reply-To:References:Subject;
+	b=icwkCxFwvVC21GkL7oE9fdZmgoFwVohXTKEC/5YKoIonmQcIjZcIPZpZLs8JYKFmN
+	 wVN8xFHhXOfw78Py/xhaLVy9jpqSTRQ83++mOCga3LzxqZa1Ot1j24znf+twKFfFaI
+	 fmKUR3HDoGB1VcWKCc1ezAMVVqUHYVOrYxQqoHVU=
+Date: Tue, 15 Dec 2026 16:35:11 -0800
+To: mm-commits@vger.kernel.org,stable@vger.kernel.org,shakeel.butt@linux.dev,
+	roman.gushchin@linux.dev,muchun.song@linux.dev,mhocko@kernel.org,
+	harry@kernel.org,hannes@cmpxchg.org,zhuhui@kylinos.cn,
+	akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+In-Reply-To: <20261210083855.482119-1-hui.zhu@linux.dev>
+References: <20261210083855.482119-1-hui.zhu@linux.dev>
+Subject: [merged mm-stable] revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying.patch removed from -mm tree
+Message-Id: <20261216003511.8E56C1F00936@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,112 +54,104 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Jie Zhang <jie.zhang@oss.qualcomm.com>
 
-[ Upstream commit 0989920b0904cc27ee79dbcdc384aef49298bde3 ]
+The quilt patch titled
+     Subject: Revert "mm: memcg: skip the RCU lock when the memcg is not dying"
+has been removed from the -mm tree.  Its filename was
+     revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying.patch
 
-An initial bus bandwidth is voted during boot to bring up the GMU. In GPUs
-where the GMU drives bandwidth scaling, this boot-time BW vote is
-redundant and can be removed.
+This patch was dropped because it was merged into the mm-stable branch
+of git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-Fixes: 7047e655a567 ("drm/msm: adreno: find bandwidth index of OPP and set it along freq index")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jie Zhang <jie.zhang@oss.qualcomm.com>
-Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-Acked-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Patchwork: https://patchwork.freedesktop.org/patch/762796/
-Message-ID: <20261024-assorted-fixes-oct-v1-3-2977f974ddb7@oss.qualcomm.com>
-Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/gpu/drm/msm/adreno/a6xx_gmu.c | 16 +++++++++++++---
- drivers/gpu/drm/msm/adreno/a6xx_gmu.h |  1 +
- drivers/gpu/drm/msm/adreno/a6xx_hfi.c |  2 +-
- 3 files changed, 15 insertions(+), 4 deletions(-)
+------------------------------------------------------
+From: Hui Zhu <zhuhui@kylinos.cn>
+Subject: Revert "mm: memcg: skip the RCU lock when the memcg is not dying"
+Date: Thu, 10 Dec 2026 16:38:55 +0800
 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-index 7a902ccdebc0a..a001c6e7a7067 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.c
-@@ -75,6 +75,13 @@ static irqreturn_t a6xx_hfi_irq(int irq, void *data)
- 	return IRQ_HANDLED;
+This reverts commit 7c0a645068deaf4c3a8c619ddbb8b84c477f9a9a.
+
+Commit 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is
+not dying") assumed that the RCU read lock is only needed for the walk
+from a dying memcg up to a non-dying ancestor, and skipped the RCU read
+lock when the memcg is not dying.
+
+The commit overlooked that the RCU read lock is required to guarantee
+that non-hierarchical stats are reparented and do not get lost. As a
+result, it broke the ordering between stat updates and reparenting.
+
+The sequence of memcg offlining is as follows:
+
+  1. Set CSS_DYING
+  2. Wait for RCU grace period
+  3. Do reparenting via mem_cgroup_css_offline()
+
+Paired with rcu_read_lock()/rcu_read_unlock() in the stat update path,
+this guarantees that either:
+
+  1) the updater sees CSS_DYING flag and redirects it to the first
+     non-dying ancestor, or
+
+  2) the update is applied to a memcg that may be dying, but if the
+     memcg dies in the meantime, RCU guarantees that the update
+     completes before reparenting, so it is reparented correctly.
+
+Without RCU, reparenting can complete between the dying check and the
+stat update, and the update is then lost in the dying memcg because its
+stats have already been moved to the parent.
+
+Revert the commit to ensure non-hierarchical stats do not get lost.
+
+[harry@kernel.org: redo changelog]
+Link: https://patch.msgid.link/20261210083855.482119-1-hui.zhu@linux.dev
+Fixes: 7c0a645068de ("mm: memcg: skip the RCU lock when the memcg is not dying")
+Signed-off-by: Hui Zhu <zhuhui@kylinos.cn>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Muchun Song <muchun.song@linux.dev>
+Closes: https://sashiko.dev/#/bug/linux-af13cf54-9e88-4cbe-98b0-9232cb232a7a
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+Acked-by: Shakeel Butt <shakeel.butt@linux.dev>
+Reviewed-by: Harry Yoo (Meta) <harry@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Michal Hocko <mhocko@kernel.org>
+Cc: Roman Gushchin <roman.gushchin@linux.dev>
+Cc: <stable@vger.kernel.org>
+
+ mm/memcontrol.c |   14 --------------
+ 1 file changed, 14 deletions(-)
+
+--- a/mm/memcontrol.c~revert-mm-memcg-skip-the-rcu-lock-when-the-memcg-is-not-dying
++++ a/mm/memcontrol.c
+@@ -915,17 +915,6 @@ static long memcg_state_val_in_pages(int
+ static inline struct mem_cgroup *
+ get_non_dying_memcg_start(struct mem_cgroup *memcg, bool *rcu_locked)
+ {
+-	/*
+-	 * Fast path: the caller holds a reference to @memcg, so reading
+-	 * its CSS_DYING flag without the RCU lock is safe.  The RCU lock
+-	 * is only needed to walk up to a non-dying ancestor, which
+-	 * happens only while a memcg is actually being offlined.
+-	 */
+-	if (!memcg_is_dying(memcg)) {
+-		*rcu_locked = false;
+-		return memcg;
+-	}
+-
+ 	rcu_read_lock();
+ 	*rcu_locked = true;
+ 
+@@ -937,9 +926,6 @@ get_non_dying_memcg_start(struct mem_cgr
+ 
+ static inline void get_non_dying_memcg_end(bool rcu_locked)
+ {
+-	if (!rcu_locked)
+-		return;
+-
+ 	rcu_read_unlock();
  }
  
-+bool a6xx_gmu_scales_bw(struct a6xx_gmu *gmu)
-+{
-+	struct a6xx_gpu *a6xx_gpu = container_of(gmu, struct a6xx_gpu, gmu);
-+
-+	return a6xx_gpu->base.info->a6xx->bcms && gmu->nr_gpu_bws > 1;
-+}
-+
- bool a6xx_gmu_sptprac_is_on(struct a6xx_gmu *gmu)
- {
- 	u32 val;
-@@ -121,7 +128,6 @@ void a6xx_gmu_set_freq(struct msm_gpu *gpu, struct dev_pm_opp *opp,
- 		       bool suspended)
- {
- 	struct adreno_gpu *adreno_gpu = to_adreno_gpu(gpu);
--	const struct a6xx_info *info = adreno_gpu->info->a6xx;
- 	struct a6xx_gpu *a6xx_gpu = to_a6xx_gpu(adreno_gpu);
- 	struct a6xx_gmu *gmu = &a6xx_gpu->gmu;
- 	u32 perf_index;
-@@ -139,7 +145,7 @@ void a6xx_gmu_set_freq(struct msm_gpu *gpu, struct dev_pm_opp *opp,
- 			break;
- 
- 	/* If enabled, find the corresponding DDR bandwidth index */
--	if (info->bcms && gmu->nr_gpu_bws > 1) {
-+	if (a6xx_gmu_scales_bw(gmu)) {
- 		unsigned int bw = dev_pm_opp_get_bw(opp, true, 0);
- 
- 		for (bw_index = 0; bw_index < gmu->nr_gpu_bws - 1; bw_index++) {
-@@ -1167,6 +1173,10 @@ int a6xx_gmu_resume(struct a6xx_gpu *a6xx_gpu)
- 	/* Set the GPU to the current freq */
- 	a6xx_gmu_set_initial_freq(gpu, gmu);
- 
-+	/* Clear the boot bus quota to allow GMU-driven BW scaling */
-+	if (a6xx_gmu_scales_bw(gmu))
-+		dev_pm_opp_set_opp(&gpu->pdev->dev, NULL);
-+
- 	return 0;
- 
- disable_irq:
-@@ -1602,7 +1612,7 @@ static int a6xx_gmu_rpmh_votes_init(struct a6xx_gmu *gmu)
- 		gmu->gmu_freqs, gmu->nr_gmu_freqs, "cx.lvl", "mx.lvl");
- 
- 	/* Build the interconnect votes */
--	if (info->bcms && gmu->nr_gpu_bws > 1)
-+	if (a6xx_gmu_scales_bw(gmu))
- 		ret |= a6xx_gmu_rpmh_bw_votes_init(adreno_gpu, info, gmu);
- 
- 	return ret;
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_gmu.h b/drivers/gpu/drm/msm/adreno/a6xx_gmu.h
-index 55b1c78daa8b5..f3efb9e950603 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_gmu.h
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_gmu.h
-@@ -232,6 +232,7 @@ int a6xx_hfi_set_freq(struct a6xx_gmu *gmu, u32 perf_index, u32 bw_index);
- 
- bool a6xx_gmu_gx_is_on(struct a6xx_gmu *gmu);
- bool a6xx_gmu_sptprac_is_on(struct a6xx_gmu *gmu);
-+bool a6xx_gmu_scales_bw(struct a6xx_gmu *gmu);
- void a6xx_sptprac_disable(struct a6xx_gmu *gmu);
- int a6xx_sptprac_enable(struct a6xx_gmu *gmu);
- 
-diff --git a/drivers/gpu/drm/msm/adreno/a6xx_hfi.c b/drivers/gpu/drm/msm/adreno/a6xx_hfi.c
-index ef1365afd767b..61182cbdf8337 100644
---- a/drivers/gpu/drm/msm/adreno/a6xx_hfi.c
-+++ b/drivers/gpu/drm/msm/adreno/a6xx_hfi.c
-@@ -740,7 +740,7 @@ static int a6xx_hfi_send_bw_table(struct a6xx_gmu *gmu)
- 	if (!msg)
- 		return -ENOMEM;
- 
--	if (info->bcms && gmu->nr_gpu_bws > 1)
-+	if (a6xx_gmu_scales_bw(gmu))
- 		a6xx_generate_bw_table(info, gmu, msg);
- 	else if (adreno_is_a618(adreno_gpu))
- 		a618_build_bw_table(msg);
--- 
-2.53.0
+_
+
+Patches currently in -mm which might be from zhuhui@kylinos.cn are
+
 
