@@ -1,80 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797442598;
-	b=uDl9rtU52x0LTeFgDlr4qzz2lWi2K0QTD/lEzuR3uK7kEgUA5tDa+71lgzeyy3K+gXoz
-	 oVgGcA13mjE4FMSNpMmsRw/HIvYs7r+gMCX0g5XA3KhArCY+/it4Ypn6gpZeiCPJSKboi
-	 4T2/tdldTD8LAISAfrfxomXAuByOBYCbyBvD9jvWWnv+9HiJfdkzmXMrHf5fmHDc22+8e
-	 z+Yv/l13LD6L6mNGXki43rx6KMLlnsbxjuue1Whs/lHZ2Dx5uQx8Hxla4zae8NHtk5KrG
-	 ZMwRUpNqbN1EltsfJAma/zrmca1MsiTMFN3d/HQA2TmV5mo5Lx52BVsZdU3yE0cQ/Pg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442598;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=DyJrBekhDzv3F1krkts3IEHE3ToOGrfWfLsor5jyc58=;
-	b=o8T5QrRo1GSrAr11Rx5+0cpaoCqfy+HnMVvDzFitlgiJe8dvfVYyMoA5b8lsnhcULWPR
-	 hfoyZQ5zt8qJWeP/JAzfQM4vu0eMSS1H2cA60uMrGrOGcpMRU0J78SuUGdFXdRcBnqhoW
-	 9fo5via8b6L9HAYBUpAt9IPfaC3JMOX8l+fplRbJ2hj63ES4uyqM9X2GkX9QWVRc/Sb6T
-	 esciSKKLC4ufuQkb2fO3KohwIC9Vr4Act+TuvtfyB17r2fM+R5Pl2748fJ6C8lxHBGkcZ
-	 WYNYNqs52y5KmBMURMqhjcpVnzIbgrDg+vLJQhrx2jNyT6j6kEee67IWPH0luRMiRKw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Um9VXOZr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797442599;
+	b=f1hxAotHXlb3zVchUpRUep3o0SNRzG7PmrJ2xpeD5Un6/AWgHL+03Y0rRj0BYbFMWVK0
+	 k8vd+VD1zWT8CLs2QBg3cWM1YtV5FcI+Mp7/2N8d1Z7nZtncCL4KXpsCYb/c5Oi0ADNUA
+	 FRShtAiSf960Xf9v0SHQubTGU/T6LtfRBbqM/KGyEUQvbvCUewn55OqbXfVquSqs9fJ5C
+	 NvMfgB5Pv1eP/e83KLo5qJRxmSLDzCB7u1fWPr+35gm1kdYHoJ0SAGyQx4PEhkxBWoN/W
+	 nQS7gJ9tuuVsxskpd+WRkmb5xNy/UPAOwnyIpTj9YO5R8xR4D/WeHPEg62pbO0oKw9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797442599;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9MvJbDwkC6YcEMOJ/AEISLF8ekQszLYiABBcB2wHElU=;
+	b=1+Pys86Pz6aMn/8VFHxvdZgs1EBBtypDUPGvF5uaFqslKG8Xz2Qxp5r3HVv4jVArUT3f
+	 OzY49vLkq0znZm5JBAXr1PEeYWoAZtt3U5nBdGuSWU7uwTmCRlQcwGWRSzfyUpOWheEx6
+	 FRUtt3kjbSFuzKZq/mM78S/gnKYv4zIAaaT584rOsP2Ql6kG3dRNZpOo28OvAKoXc1cHt
+	 Q1RryguYdooIsDoO1fqp0rtYHNvdkILT7EaElNStr3XZ5jyy8HzJzZUEBW69Eth2DmNoL
+	 vzrfaLZIYDtgmCMaE+ESmI4HDaWXJ4+cy0uEIu4uedRmE8JOCWjALDKpQEiAFQZQEOg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QOsZvjgS;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F9F8606A31D;
-	Wed, 16 Dec 2026 17:36:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FDE3606A32D;
+	Wed, 16 Dec 2026 17:36:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Um9VXOZr
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797442598;
-	b=VtO8wqr36omRxGSKKRU2VWFhq8jTz/SQiZk75BIe0U1jLLPHYdWJiLR5f3d+kMssuOzT
-	 sull+FjeROhCwDXPmDLGwQW5/oNG9GJnX8SNIxo052mAG0yj20XwsBLcoNNbFY37Go7Gq
-	 jMknPmJ3JUV0THSslFvpJ++rVPgORrCC1G9ZqKjZMVApaW6B81jrYzn3SgoPvFAhdy9rW
-	 xCrAIe6womWjgO6p5km+BuxlMVKy1Bq+3ooVXAtcyeEopRBcBay7Jugci2z/uXpBUAhQK
-	 lH5ERT//KSQHpogPmg+pgrO2L1WvC2B69Blz8SiXPWPHspUlz0lNDo2nNTqj6wSFPow==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797442598;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=DyJrBekhDzv3F1krkts3IEHE3ToOGrfWfLsor5jyc58=;
-	b=k5kWSkPM5ugo/SKWajjBJSYrc+7KfknXZPnPkHKC1L823sfskSMfqWDfZfd+R/PfktKF
-	 tCBnDlXohsudKu2VLqWXYS084YDo5zrcGbo6kuLDrJDkKiESJDGBdWtYgXx9VtitTjFFd
-	 4EJmIqML3WKkyzse0sfyeR90j1q7B+5dEV/7s5Y/fjzKrUO21Us91b8jWzXIZNwlRGgEd
-	 O+J61gwCqgdNjT+lWVzmlj1db7wachCNC0FMiETvCLgUn/eUCJ1vGtb2/aITex9QfMOyp
-	 bdHZsMocSRwTH2M6PnXwaUXHMqo+CSwMDbl3Rrq50U7RFdTqaucHh1uZxMcStkeZ39A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7D8DC1F01562;
-	Wed, 16 Dec 2026 17:36:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797442598;
-	bh=DyJrBekhDzv3F1krkts3IEHE3ToOGrfWfLsor5jyc58=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=Um9VXOZrrtgHvN+VgKJ7O5/E1BgL2cf+SxkaW2tym/eKXM8ASLy+fibF5tgp7RXYD
-	 qiNePOQof6yxJPpb3DuH88lysSHrVBIRfCUqXtfJS3MR0gK5C1j5o7T+TRXQr2hz/4
-	 07kF5I6qRsnT2+Vfn+IdQN3ZXBsxWKRh9JL+4wqvk6Q8cklQiuh0pErvXr2aBTX9Bl
-	 JjAGuAmC+Ir1a9V12cKHe/ULLtQZVBumlh+WHxJ8FwU4nB3oapmAUSxVSAsfJhTt6X
-	 +dXE7g0Rr4okzngIGQLZL2a8H6kPjQSEwFaTPyebhFKYMCISQe73QppAA4J4OuIwjN
-	 uy+LRM8fIZ43Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EF47254840;
-	Wed, 16 Dec 2026 17:36:36 +0000 (UTC)
-From: MiaoMing Chen via B4 Relay <devnull+miaomingc.proton.me@kernel.org>
-Subject: [PATCH net 0/2] ipv6: preserve local and anycast routes during
- prefix updates
-Date: Thu, 17 Dec 2026 01:36:33 +0800
-Message-Id: <20261217-fix-ipv6-prefix-route-type-v1-0-069e2edcc502@proton.me>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QOsZvjgS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E2F01F01567;
+	Wed, 16 Dec 2026 17:36:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797442598;
+	bh=9MvJbDwkC6YcEMOJ/AEISLF8ekQszLYiABBcB2wHElU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=QOsZvjgSIgIUMsFrzcOqPoTuWJGKt+A69OmUsGVBd2EyknNe4Ahy4GCzanb8FzoZ3
+	 aDTUY7Qs0IqYCLi8zFD5eECWBUya+8tg9vjKD9VCQSw1ERLGpcm3B0rsBo6bqyS4CF
+	 muQ9EXSKFqBJsYjtitZZGK7o2CcreaHhm7Q8YpX0=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Steve French <stfrench@microsoft.com>,
+	Wentao Guan <guanwentao@uniontech.com>
+Subject: [PATCH 6.6 076/631] ksmbd: fix durable reconnect context parsing
+Date: Wed, 16 Dec 2026 15:44:12 +0100
+Message-ID: <20261216145256.073965007@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
+References: <20261216145253.832805489@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,88 +62,81 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ6CMBREr0L+2p/QYkr1KoYF4hS/i9K0hWAId
- 7fIbt7k5W2UEAWJ7tVGEYskmXwBdaloePd+BMurMOlaG6VVy05WlrAYDhHHjtOcwfkbwDfXams
- b01t3pRI4jX/8QR6ZuvNM8/ODIR9Z2vcft4bqioMAAAA=
-X-Change-ID: 20261217-fix-ipv6-prefix-route-type-9f728836a8f4
-To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
- Shuah Khan <shuah@kernel.org>
-Cc: David Ahern <dsahern@gmail.com>, netdev@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, MiaoMing Chen <miaomingc@proton.me>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2139;
- i=miaomingc@proton.me; h=from:subject:message-id;
- bh=ACydHNFBG7g7mE7V3kfyp87p8KcDExBpcCCFN9XjIeQ=;
- b=owGbwMvMwCV2o5rjz5/PbDsYT6slMWQrnVGO5rBwWXtZX/KP0qr1BhFeLjm1mnFH1wdwu38P9
- zO/7vK4YyILgxgXg6WYIsvzZ2vb07qyt8XsdimDmcPKBDJEWqSBAQhYGPhyE/NKjXSM9Ey1DfUM
- gQwdIwYuTgGYap4JDP9sQjdxt3xq5336Y/6loiB7q5KNmcm8p0KfPVJ+bCXNeG8pI8PPjg/vFTR
- apjWrZX0wfPvxzLLLNT51j679WflwU83cxmAWAA==
-X-Developer-Key: i=miaomingc@proton.me; a=openpgp;
- fpr=1FED23DDE64C59FA8A4433877AECF455131801AB
-X-Endpoint-Received: by B4 Relay for miaomingc@proton.me/default with
- auth_id=1901
-X-Original-From: MiaoMing Chen <miaomingc@proton.me>
-Reply-To: miaomingc@proton.me
+Content-Transfer-Encoding: 8bit
 
-Hi,
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-I traced Magic DNS timeouts in Rayfish to the loss of an IPv6 local
-route when the application assigned the same /128 to its TUN device
-a second time. The address remained configured, but incoming packets
-for it were no longer delivered locally.
+------------------
 
-The original bug report and userspace workaround are available at:
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-  https://github.com/rayfish/rayfish/issues/308
-  https://github.com/rayfish/rayfish/pull/309
+commit 73cd6295d01d8d49abaa03472878ef133e43d26a upstream.
 
-The same problem affects devices in a VRF. When host and prefix routes
-share a table, addrconf can also remove a subnet-router anycast route
-when deleting a peer. Testing the parent of 4832c30d5458 and the commit
-itself confirmed the regression for peer deletion and for switching
-an existing address to noprefixroute.
+SMB2 create context DataLength describes only the create context data
+payload. It does not include the create context header, name field, or
+any local padding that exists in ksmbd's helper structures.
 
-Patch 1 restricts prefix route lookup to unicast entries. Patch 2
-exercises the three cases in fib_tests.sh on a dummy device and, when
-available, a device in a VRF.
+ksmbd validated durable reconnect contexts by comparing
+DataOffset + DataLength against sizeof the whole helper structure. This
+rejects a valid durable v2 reconnect context because the wire DH2C data
+is 36 bytes while struct create_durable_handle_reconnect_v2 contains an
+extra four byte pad.
 
-I tested the series in QEMU/KVM with and without IPv6 multiple tables.
-Before the fix, five of six new checks failed on both the single-table
-kernel and the VRF device. All 18 new checks passed after the fix, as
-did the selected address metric, address deletion and VRF source
-address tests.
+Validate the durable context payload length against the corresponding
+payload member instead. Also keep the reconnect context authoritative
+when a later durable request context is present, matching the existing
+durable v1 reconnect behavior.
 
-I built the series on x86-64 with GCC 16.2.1 and W=1, with
-CONFIG_WERROR disabled. Both allyesconfig and allmodconfig builds
-completed without new warnings compared with the net base.
+This fixes smbtorture smb2.durable-v2-open.durable-v2-setinfo, where
+the durable v2 reconnect after SET_INFO was rejected with
+STATUS_INVALID_PARAMETER.
 
-I used Codex to help trace the regression,I personally reviewed all
-changes and verified the fix and test results.
-
-Thanks,
-MiaoMing
-
-Signed-off-by: MiaoMing Chen <miaomingc@proton.me>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Steve French <stfrench@microsoft.com>
+Fixes: 542027e123fc ("ksmbd: add bounds check for durable handle context")
+Signed-off-by: Wentao Guan <guanwentao@uniontech.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
-MiaoMing Chen (2):
-      ipv6: match only unicast routes in addrconf_get_prefix_route()
-      selftests: net: check IPv6 prefix route selection in fib_tests.sh
+ fs/smb/server/smb2pdu.c |   15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
- net/ipv6/addrconf.c                      |  3 ++
- tools/testing/selftests/net/fib_tests.sh | 77 ++++++++++++++++++++++++++++++--
- 2 files changed, 77 insertions(+), 3 deletions(-)
----
-base-commit: eb71efcafb3c9422025a4c79fcb55afabd859e15
-change-id: 20261217-fix-ipv6-prefix-route-type-9f728836a8f4
-
-Best regards,
---  
-MiaoMing Chen <miaomingc@proton.me>
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -2820,9 +2820,8 @@ static int parse_durable_handle_context(
+ 				goto out;
+ 			}
+ 
+-			if (le16_to_cpu(context->DataOffset) +
+-				le32_to_cpu(context->DataLength) <
+-			    sizeof(struct create_durable_handle_reconnect_v2)) {
++			if (le32_to_cpu(context->DataLength) <
++			    sizeof(recon_v2->dcontext)) {
+ 				err = -EINVAL;
+ 				goto out;
+ 			}
+@@ -2860,9 +2859,8 @@ static int parse_durable_handle_context(
+ 				goto out;
+ 			}
+ 
+-			if (le16_to_cpu(context->DataOffset) +
+-				le32_to_cpu(context->DataLength) <
+-			    sizeof(create_durable_reconn_t)) {
++			if (le32_to_cpu(context->DataLength) <
++			    sizeof(recon->Data)) {
+ 				err = -EINVAL;
+ 				goto out;
+ 			}
+@@ -2892,9 +2890,8 @@ static int parse_durable_handle_context(
+ 				goto out;
+ 			}
+ 
+-			if (le16_to_cpu(context->DataOffset) +
+-				le32_to_cpu(context->DataLength) <
+-			    sizeof(struct create_durable_req_v2)) {
++			if (le32_to_cpu(context->DataLength) <
++			    sizeof(durable_v2_blob->dcontext)) {
+ 				err = -EINVAL;
+ 				goto out;
+ 			}
 
 
