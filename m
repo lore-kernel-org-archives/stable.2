@@ -1,87 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797458387;
-	b=UBqzDSKVsxsOfmm+Nmak36TvHPGeWQfJY2Bq8LV4DOzolEx5CQZUA6dSWWd4cOYLy9TZ
-	 avy0VWLkeBc9rR669toh6Hr3jzSt0EbJ6d2nBcET8CfbN5MSTvk7Ly00KNiIy4KSocl0M
-	 xAjwq2wlgd+JpyUARABIUN8YzjY+iNvPhZC+UxFaAL/Cx0vN3qBnS3CpFvPBPRk/Izhwy
-	 zzgwDF/yYCo1Vr0H7mVGGZebEFO1JK401Ah9aLDfJVEgaRRxB0m6XVwYDIKM4r4Im0kBW
-	 ceMEBqvCw5mkfU4R7r96xG/xjo68eiRuPcO5ObM1rVGUtbzUazepAExs9FV3k6LlMQg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797458387;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=vbkVrJr9wwiEWLmzyukc0YRhhJYAbpmqzR92nEZOg2M=;
-	b=sXxRoBLPGrvkUVRNpX2hHsPvqzZaiVTAzjvNXL4BvTExo9ac5UPRGSoKh4HtN8X6S5op
-	 2dH4bT/r4c5RpTT3gDMGUh8poceZ1NzjWPl0+Lt2a4wQWFM//gYd+wxT/luln8fCPlnUu
-	 NaXaymSFRUTb9VosYXKPs4KNgAVR2UZ/NCmPNU3JUR63CWHN9T2Pn/JtQ5VM/ilmyUfyR
-	 YsnY49+f0WcrPUc0vvzl4nzCUpQ1ITuZfVzsg4fICmFjiQuk+Xmu8zV8gn77HpQiBe+Lj
-	 xBI/Wb3yhm9ZvSXNOobgaIGu1tiemYN/MMkien1S8k2Hwn4Q2GP17xB+9QgmcK9vv2A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UCfi6+wz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797459894;
+	b=dfKpAhipinwtVPNk6+1xb0M5VajBaee6lAP2Zq9VP8EswuzJbJICPGeCq4byeyLPhago
+	 3GQdmWiZJJgfYC9kYjH4Ax1o3n+VIzTck3/0RylzMtf2gPR16rHs8AZUo/Z1AdWimHpQ9
+	 w9T6ZuxwzGIe38XJIdm/ayfI3nHCYEeA2KRPGnSp0kwJ9Dcfr9+AlgEOqkB2W+wttOwNv
+	 Mw0A1iNPjnqo11x6oyLXrkvMzsRJLK/NjI5rtif+0co4RGXrmMzikHUoU2nLvWl3ASwAF
+	 YtGzMDXXny9JLwjGoKBnAkPGP1pogLtzrLtcNHQbUveOBCR14gF/dEO7Bezl5BXxrzg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459894;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=fK6uh61rxspnwWfzXmkMALaLMFYuUDOjPl5qgWn40VU=;
+	b=HEGg62PJZkdWJAL49NjRtGZV7W1RFu8sB3TqZ3BHXk43mJBsEXh7syMLhiP7u8fV3Ql9
+	 yzHvXl2TxBY8uMFGgj33OdzEq+Qg7EOcb3RIbI9hYnESH6NjnCYHwrwsGf5NPeCh3uBVY
+	 81SePX1psDcndB/gQLuv8QuZNQajdFECp00iM07kLwRxWkqh9rSRO2Qt0kMgJahPCks64
+	 IAA1ISvlwAxUseGiTovX0Zh2fXjvXbg5UkgofX5KN4PRzSRhfSv8lhTIkwklBq4pt2vbB
+	 xSE+yasfRu1882x9ZdCpJyHEjqHwe5VWrfM4EODs8d3Sm+5ct6ukF0nJzIImLAISQwQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0vAXaVS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 005E6606A339;
-	Wed, 16 Dec 2026 21:59:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 005E6606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33794606A31D;
+	Wed, 16 Dec 2026 22:24:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=UCfi6+wz
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id EDDDD205A67;
-	Wed, 16 Dec 2026 22:59:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797458377;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vbkVrJr9wwiEWLmzyukc0YRhhJYAbpmqzR92nEZOg2M=;
-	b=UCfi6+wzn4iZB0j2h9QxW1t8DXATvCy95kxmXo3qvrxpN56NzDonoMYLafnob4yM0zXpaR
-	+QL5SGCgN/6eTD4RuB/XlpMvJAbbCfEj3USSM7enyw5xbd776iEP1Bkqpfff2Zlb7v6orZ
-	w+GpwT1xG3MK6Eg+T9FL2UsW5zms4Sv6zdFJufVFolVWhXKfyM0IdEvdKqCyKz9tire0LO
-	9YbePosFDqVFzJS5MLqPQELKBJSV3wJu1XUfN59CZHUdyAhgsrNsjrpkumNEuFiwx4Nikm
-	cQ+TrasqPH4MDOLU0AJIIcshLw0VluuE7FT/LRjdUJLWRn5wyMWbMGuLMTM7Jg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797458377;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=vbkVrJr9wwiEWLmzyukc0YRhhJYAbpmqzR92nEZOg2M=;
-	b=CbqdxRiOqk8Y0SxziObtEAkMo8Vw6H+X6fABRa+6e8wQugbUg45gHAsiuFkIdnschYx396
-	dL0uRUMzUuRTUfMH8TpzFPQJ2HYya3PMEc3S38C9UFd3bqM2x2QasFk4v7jLbwFmW6qrcP
-	YH4QUhGtXBmeYwacNbWww3v3i2DHPnjHXMYRUkBPVbeZouZXoEeh8cr7z9Tlvij+2DE18K
-	DYDk1sLg/RW0BDZ++WPgrVKzmcYn6kBkm6N7IFKUdf/HeIl29V7FdG1Iwy63tzuOxksziT
-	7rKwWZWcdzbIL1o2HmewST0Fq4Km+h02T/Q68ere5ELnWojo0NNInooEI/jivA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797458377; a=rsa-sha256;
-	cv=none;
-	b=P46brQszNYDK1B81L8DwnDrvPMwzoYVmXpQsphCvIIUKIjkYyfQ7DIBOhnOFKvOuxOQ/jg
-	I/FkA+FQ1BlDs1bSen4qaLGY9QiS+d+HrfXw8+YJGu7+kZG24wlalZDAAD6J0aMJARZeg3
-	EU5rY6xDv5+rX+6KV74c3NjgS07HwoAw3ZmMJGQkh9vhRrM+Rs6ULh/gQliJndbCyJhKCZ
-	j3fkkUw4q0wpTb5vjNo24ZcD6pMJ7maDkd6pH9NRZMjKUVN/pUsrFwRBqCeO5rWIBkbq6u
-	kerJqfSFsQomlNpHGrWwzg8PwIuv40h1B9pJcR52KdlVjPt/mAdG5oiO9vsLaQ==
-Date: Wed, 16 Dec 2026 22:59:36 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Thorsten Scherer <t.scherer@eckelmann.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Gavin Schenk <g.schenk@eckelmann.de>, kernel@pengutronix.de, 
-	linux-kernel@vger.kernel.org, Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH next 3/3] siox: siox_master_unregister(): fix potential
- polling thread leak on master unregister
-Message-ID: <20261216-artificial-velociraptor-of-novelty-db5e52-mkl@pengutronix.de>
-References: <20261215-b4-siox-fixes-v1-0-dd1090dfb875@pengutronix.de>
- <20261215-b4-siox-fixes-v1-3-dd1090dfb875@pengutronix.de>
- <ayK8LbOAl1av_eJd@monoceros>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K0vAXaVS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 385901F00936;
+	Wed, 16 Dec 2026 22:24:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797459893;
+	bh=fK6uh61rxspnwWfzXmkMALaLMFYuUDOjPl5qgWn40VU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=K0vAXaVSBXzsNUs8V11qeHiamt2UdcMpnFd0HDDph51sdnebeo9WUcIB+kK9n2KLI
+	 YIaRADrDAd/k1GmIIzRHBC/n0FCovMvJk/LfvyL23mui22+JnXW7lU8r3oAU0e0tpz
+	 2A4cjVMp1KY1VMkE93y9tEYBmG06JGFmIpBKkSHryuikvnC1BlkxQTDzCnFYIo/lPj
+	 8hIpFxSt6D2IiWCO0R9hWjgZdmYGySdt/PlozKKXCNR/oc4fqxF4MwxCJ8D31grqB4
+	 XMzPVwb9pK72OysgzBneDblPaJPje3nQ2b2RMJ5m0RgxCB6YoNRQ1sa5/t+gCvUnIS
+	 A3jqgImooivSg==
+Subject: Re: [PATCH net] net/x25: keep the call when a signal interrupts a
+ blocking connect()
+From: netdev-bot+sashiko@kernel.org
+To: ms@dev.tdt.de
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ linux-x25@vger.kernel.org, netdev@vger.kernel.org, stable@vger.kernel.org
+Date: Wed, 16 Dec 2026 22:24:52 +0000
+Message-ID: <179745989273.3136.3617389040108873411@kernel.org>
+In-Reply-To: <20261214-x25-connect-signal-v1-1-60899c6e9117@dev.tdt.de>
+References: <20261214-x25-connect-signal-v1-1-60899c6e9117@dev.tdt.de>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -91,135 +63,158 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="7cvpfi5yn27t7b6y"
-Content-Disposition: inline
-In-Reply-To: <ayK8LbOAl1av_eJd@monoceros>
 
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
---7cvpfi5yn27t7b6y
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH next 3/3] siox: siox_master_unregister(): fix potential
- polling thread leak on master unregister
-MIME-Version: 1.0
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 0
 
-On 16.12.2026 17:37:08, Uwe Kleine-K=C3=B6nig wrote:
-> Hello,
->
-> On Tue, Dec 15, 2026 at 05:54:55PM +0100, Marc Kleine-Budde wrote:
-> > From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> >
-> > siox_master_unregister() stops transfers but leaves the polling thread
-> > running. The thread retains its reference to the master and prevents
-> > the master from being released.
-> >
-> > Stop the thread after dropping the master lock, which the thread also
-> > takes, and before dropping the registration reference.
-> >
-> > This issue was found by our static analysis tool under development.
-> >
-> > Fixes: bbecb07fa0af ("siox: new driver framework for eckelmann SIOX")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> > Reviewed-by: Marc Kleine-Budde <mkl@pengutronix.de>
-> > Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
-> > ---
-> >  drivers/siox/siox-core.c | 1 +
-> >  1 file changed, 1 insertion(+)
-> >
-> > diff --git a/drivers/siox/siox-core.c b/drivers/siox/siox-core.c
-> > index bd50ee9bfce9..f9f677711761 100644
-> > --- a/drivers/siox/siox-core.c
-> > +++ b/drivers/siox/siox-core.c
-> > @@ -799,6 +799,7 @@ void siox_master_unregister(struct siox_master *sma=
-ster)
-> >
-> >  	siox_master_unlock(smaster);
-> >
-> > +	kthread_stop(smaster->poll_thread);
-> >  	put_device(&smaster->dev);
-> >  }
-> >  EXPORT_SYMBOL_GPL(siox_master_unregister);
->
-> Intuitively I would have done that while still holding the lock, not
-> sure it matters though.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-I think this is OK, holding the lock could theoretically result in a
-deadlock.
+- [Medium] The commit message understates what the old signal path did.
 
-> static int siox_poll_thread(void *data)
-> {
-> 	struct siox_master *smaster =3D data;
-> 	signed long timeout =3D 0;
->
-> 	get_device(&smaster->dev);
->
-> 	for (;;) {
-> 		if (kthread_should_stop()) {
-> 			put_device(&smaster->dev);
-> 			return 0;
-> 		}
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but x25_sendmsg()
+  and x25_output() still dereference x25->neighbour after retaking the…
 
-If the siox_master_unregister() holds the lock then the
-siox_poll_thread() might theoretically wait here. Then kthread_stop()
-would wait forever for the siox_poll_thread() to reach the
-kthread_should_stop().
+--
 
-> 		siox_master_lock(smaster);
->
-> 		if (smaster->active) {
-> 			unsigned long next_poll =3D
-> 				smaster->last_poll + smaster->poll_interval;
-> 			if (time_is_before_eq_jiffies(next_poll))
-> 				siox_poll(smaster);
->
-> 			timeout =3D smaster->poll_interval -
-> 				(jiffies - smaster->last_poll);
-> 		} else {
-> 			timeout =3D MAX_SCHEDULE_TIMEOUT;
-> 		}
->
-> 		/*
-> 		 * Set the task to idle while holding the lock. This makes sure
-> 		 * that we don't sleep too long when the bus is reenabled before
-> 		 * schedule_timeout is reached.
-> 		 */
-> 		if (timeout > 0)
-> 			set_current_state(TASK_IDLE);
->
-> 		siox_master_unlock(smaster);
->
-> 		if (timeout > 0)
-> 			schedule_timeout(timeout);
->
-> 		/*
-> 		 * I'm not clear if/why it is important to set the state to
-> 		 * RUNNING again, but it fixes a "do not call blocking ops when
-> 		 * !TASK_RUNNING;"-warning.
-> 		 */
-> 		set_current_state(TASK_RUNNING);
-> 	}
-> }
+net/x25: keep the call when a signal interrupts a blocking connect()
 
-Marc
+When a signal interrupts the wait in
+x25_wait_for_connection_establishment(), x25_connect() now leaves the
+call in progress and returns -ERESTARTSYS. Before, it dropped the
+neighbour and reset x25->state, and the call was lost. This matches
+what is already done for a nonblocking connect().
 
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+Link: https://lore.kernel.org/all/20261207-x25-kill-by-neigh-v4-1-88eea241a0cb@dev.tdt.de/
 
---7cvpfi5yn27t7b6y
-Content-Type: application/pgp-signature; name="signature.asc"
+> - x25_wait_for_connection_establishment() checks for a signal before
+>   it checks for TCP_ESTABLISHED, so the same happens if CALL ACCEPTED
+>   has already been processed. Then the next connect() returns 0, but
+>   x25_sendmsg() fails with -ENETUNREACH. A thread that waits for
+>   memory in x25_sendmsg() or x25_output() at that moment finds
+>   x25->neighbour NULL once it has the socket again, and the fragments
+>   it has queued stay on the write queue until the socket is closed.
 
------BEGIN PGP SIGNATURE-----
+[Severity: Medium]
+Does this cover everything that happens to a thread waiting in
+x25_sendmsg() or x25_output()?
 
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayMJxgAKCRDMOmT6rpmt
-0gmZAQDF7fGEId75M33kzc6xPuvyLj3u23huFrGWLE5GTAyMHwD/cwmjmktFCO3e
-NSwmZEoV++N4saTnFVAMH7IXz9ioNA8=
-=iXbK
------END PGP SIGNATURE-----
+Before this patch, the -ERESTARTSYS path in x25_connect() went to
+out_put_neigh and set x25->neighbour = NULL. It set neither sk_err nor
+SEND_SHUTDOWN. It could do this while another thread had dropped the
+socket lock around sock_alloc_send_skb().
 
---7cvpfi5yn27t7b6y--
+x25_sendmsg() checks the pointer only before it drops the lock:
+
+net/x25/af_x25.c:x25_sendmsg() {
+    ...
+	rc = -ENETUNREACH;
+	if (!x25->neighbour)
+		goto out;
+    ...
+	release_sock(sk);
+	skb = sock_alloc_send_skb(sk, size, noblock, &rc);
+	lock_sock(sk);
+    ...
+	if (msg->msg_flags & MSG_OOB) {
+		if (x25->neighbour->extended) {
+    ...
+	} else {
+		if (x25->neighbour->extended) {
+    ...
+}
+
+x25_output() does the same for every non-final fragment:
+
+net/x25/x25_out.c:x25_output() {
+    ...
+			release_sock(sk);
+			skbn = sock_alloc_send_skb(sk, frontlen + max_len,
+						   noblock, &err);
+			lock_sock(sk);
+    ...
+			if (skb->len > 0) {
+				if (x25->neighbour->extended)
+    ...
+}
+
+As far as I can tell, fragments are left on the write queue only when
+the window covers the allocation of the last fragment. In that case
+x25_kick() returns early because x25->state is X25_STATE_0. The header
+build in x25_sendmsg() and every non-final fragment in x25_output()
+would dereference a NULL x25->neighbour instead.
+
+This also seems reachable in the first case the message describes
+(signal before CALL ACCEPTED). A sendto() whose msg_name matches
+dest_addr skips the TCP_ESTABLISHED check in x25_sendmsg(). So a sender
+can be in the allocation window while the call is still in TCP_SYN_SENT.
+
+Since this is tagged for stable, could the commit message say that the
+old signal path could cause a NULL pointer dereference in x25_sendmsg()
+and x25_output()?
+
+> diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
+> index ddb32d582e4f8..ac629fa34f2d3 100644
+> --- a/net/x25/af_x25.c
+> +++ b/net/x25/af_x25.c
+> @@ -816,6 +816,9 @@ static int x25_connect(struct socket *sock, struct sockaddr_unsized *uaddr,
+>  		goto out_put_route;
+>  
+>  	rc = x25_wait_for_connection_establishment(sk);
+> +	/* Like a nonblocking connect, a signal leaves the call in progress */
+> +	if (rc == -ERESTARTSYS)
+> +		goto out_put_route;
+>  	if (rc)
+>  		goto out_put_neigh;
+>  
+
+[Severity: High]
+This isn't a bug introduced by this patch, but x25->neighbour can still
+become NULL while x25_sendmsg() or x25_output() has the socket lock
+dropped. This happens through x25_disconnect():
+
+net/x25/x25_subr.c:x25_disconnect() {
+    ...
+	if (x25->neighbour) {
+		read_lock_bh(&x25_list_lock);
+		x25_neigh_put(x25->neighbour);
+		x25->neighbour = NULL;
+		read_unlock_bh(&x25_list_lock);
+	}
+}
+
+While the sender is between release_sock() and lock_sock(),
+x25_disconnect() can be reached from several places:
+
+- RX softirq. x25_receive_data() handles the frame directly when
+  !sock_owned_by_user(sk). A CLEAR REQUEST from the peer then goes
+  x25_process_rx_frame()->x25_state3_machine()->x25_disconnect(). In
+  state 1, the state 1 machine calls it with ECONNREFUSED.
+- Timer. T21 expiry moves the call to X25_STATE_2, then T23 expiry
+  calls x25_disconnect() with ETIMEDOUT from x25_do_timer_expiry().
+- x25_kill_by_neigh(), on link or netdev events.
+
+sock_alloc_send_pskb() checks sock_error() and SEND_SHUTDOWN only at
+the top of its wait loop, before it allocates. A disconnect during the
+GFP_KERNEL allocation, or between its return and lock_sock(), goes
+unnoticed, and a valid skb is returned.
+
+After lock_sock(), x25_sendmsg() reads x25->neighbour->extended before
+any sk_state check. x25_output() does the same for non-final fragments.
+A sendto() whose msg_name matches dest_addr can also hit this window
+while the call is still in TCP_SYN_SENT.
+
+Could a CLEAR REQUEST from the peer, or a T23 timeout, then cause a NULL
+pointer dereference here with the socket lock held?
+
+Would it make sense to check x25->neighbour (or sk_state) again after
+each lock_sock() in these two functions?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-x25-connect-signal-v1-1-60899c6e9117%40dev.tdt.de
