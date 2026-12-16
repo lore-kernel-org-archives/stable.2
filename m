@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433326;
-	b=bjZl/LJKNntpHLntGRKrtfdf1JSyIo2LjarqeM4kG2X9g5TtSji5RD9obAKMg9+gIHGt
-	 MmD+q052TpCVjPNwO9dNbYo89y3wj+1lz1tZ6wOVBPHiw8/DBK0R6zXQvGdX8fDsExHpY
-	 2Ukc0+tURtzfDO7zT3mqOpK1ewetPN9OUNeuBtrcHhQ6oELt/32WsmiagQNIboxZYbVgG
-	 cPGRdk0gfRDGWnyU9HOOrPR1OakfuDWfNwjt/i7sWJOd2qsLBWRegyJ6ximDQqFzYm41B
-	 ZRSRHO9TvI+CXiVwTWjsk5tLE5kYDAHG94b0Ktlz2+shncMH6zQUKTDTebNT+LFCugg==
+	t=1797433327;
+	b=MMUZZFFDMMNiX+bPz4Y/QK8Aytaj2/t0qYJwrdPpM1VNmSbR0rKT5m7sloq1kycI2gnZ
+	 s4DrcpuFiziZGvop13z8nJt/m0j5edxCdG5zWTPvWDGB8lzDjGkB48sFqv0lUATBHFJ19
+	 77ruVUgEIN+b1uRDoYp4DnIfPx3Yh6XewX8Odlw2jxhxdfLKav02RyGii3issJqyKbjn9
+	 q0UoVaVJc2pZNRrYH5q3Yku9vWphcDnnNKszB610G0yNvW0LHca1agnIG6nEEUN9SnYsi
+	 7trGF8ui+SrrNrmIuHRMAlAhO7rffSbaafFLYFKBnEYd8elS080OOp5KwFuieUsWeYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433326;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=knNDhcsWR31Xe1uOWMs2iepx2NLjVn/tZ0rYKVM+IRs=;
-	b=qKNEnpxuUziaBqWGfdIwYv9xgLrQBmJn3M+RfJDmXVWBM8Teo2Efj0QkFPwDY/lZd4kG
-	 SjpG5AoHS7+woDfvZkGKZIjR6ghIa52UOrZTvc/mMlzaIpVVhVFj5rDsuke1T5CnAuqFZ
-	 J8ZpM1qgrc5itwJUxZm1BagJU+1Lcetx2/01XPF4tSgFvopb92WeCDapTuC+VEA5o0NYV
-	 vA9xP0IeBRlKsyKeqVgGU51lbEaj/qiqSddKPTzW4aW0oBN+obFO7zeBpzUP8stUmegpN
-	 dk9OfZwwvKJ34uyNcvR3lwoh/HvD/9tTlgY1fN9t738Heo90kHfwsbG1jhyxakXDpTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433327;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sISQS/EGP6Ucn0BBbpxIvCQ0xknqYgHMRMzOKBuxR0M=;
+	b=kYmVGViiKxoK5ukMnQOMEwm4rcAPOXujXCizgrFW6cjx2mphCOZWygjzSbZFN6ZM2+oC
+	 nGdbf2aQMn/qNxBdDUGXSXWuir6eMZzOcaIonYx8MDdFFr0b1fLIW672NIIsfhb6wszve
+	 YyIqtfkqOn9vPGQVPDblJyZeb9Jj0PNATPBJKlAW2Zv8IljNdJmV5cwZ0ek3uLEHUttXJ
+	 rqepxa452TC3yqNHZFKq28oWP2177ONBCzn7Tv0iZ5uf2zZMvUohSVzKE1eD2OSWD9WVk
+	 eM45urn57BFFe9eRLVIsV/9EPmHLXtBObi96ySoXQCjkNcGI9L8gRvhno4g5PSQNrFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cgX7qxD+;
-	arc=none smtp.remote-ip=185.70.43.101
-Received: from mail-43101.protonmail.ch (mail-43101.protonmail.ch [185.70.43.101])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RuuwZg0l;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C799E606A321;
-	Wed, 16 Dec 2026 15:02:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C799E606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A9C4606A333;
+	Wed, 16 Dec 2026 15:02:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cgX7qxD+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797433320; x=1797692520;
-	bh=knNDhcsWR31Xe1uOWMs2iepx2NLjVn/tZ0rYKVM+IRs=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=cgX7qxD+tbK8Own8OST81VbhklIDS6EsQ6LZZXakuLxBOnTBzqUDO055N52MeCDwp
-	 kwF9fgjgawrrOQiiD3rxqR3ucrPjnw+jm/hCknegb0mfOAo6V6rhKlsO+6MjfNxYa8
-	 L7+sqYgugZkrH/upnuJcc+/Jl6zsCRH/OJRtCVU23uBrocgGQ1G0//sezF8CF9q2y8
-	 OkIZrRfVUXzP8U4xbN7V1QxQJczDhY3vyzm/X+ZCAU6IXl0uLRkI9QzmFVQ0JkQ1Ql
-	 7XEdedeG2JU3gvlmE1WWJ4F0yzfqWo80wZwu2cb2dvxgPigxvEuK03l6EW4VCc3OqA
-	 ZnTk9hsvnUigw==
-Date: Wed, 16 Dec 2026 15:01:57 +0000
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, Rodrigo Siqueira <siqueira@igalia.com>, Alex Deucher <alexander.deucher@amd.com>, =?utf-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-From: Ali Burak Sert <lckt0@protonmail.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, Ali Burak Sert <lckt0@protonmail.com>, stable@vger.kernel.org
-Subject: [PATCH 2/2] drm/amd/display: Stop disable_timeout from cancelling the SMU retry count
-Message-ID: <20261216-dmub-bound-waits-v1-2-535d96192bb2@protonmail.com>
-In-Reply-To: <20261216-dmub-bound-waits-v1-0-535d96192bb2@protonmail.com>
-References: <20261216-dmub-bound-waits-v1-0-535d96192bb2@protonmail.com>
-Feedback-ID: 43716506:user:proton
-X-Pm-Message-ID: eb5bc7a482b7e136d0371f7044dc9511ff4e1699
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=RuuwZg0l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DFA71F00936;
+	Wed, 16 Dec 2026 15:02:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797433326;
+	bh=sISQS/EGP6Ucn0BBbpxIvCQ0xknqYgHMRMzOKBuxR0M=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RuuwZg0laZRFQYl8tl+kJzZVthMLxvzdjiSucn5nGvoRuVqX3HzcDKx14RLuOcFpH
+	 9E+SceTjvh9Fs++tHJiLHu3rvcGzv8e3i6l2f8ykOPznB+ESMkBZCBMSVpSIQIvi6c
+	 OM6s+faXLGYuxZmdCeBSrqZlK+0IbQUNtPytisQs=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	"Kwonyong Lee (Null2Root)" <larips950@gmail.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3 0166/1124] perf: Fix use-after-free read of ctx->task in event_function_call()
+Date: Wed, 16 Dec 2026 15:38:27 +0100
+Message-ID: <20261216145346.722674554@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,77 +62,123 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-[Why]
-dcn35_smu_wait_for_response() and dcn42_smu_wait_for_response() poll the
-SMU response register up to max_retries times. When disable_timeout is
-set, each iteration also does:
+7.3-stable review patch.  If anyone has any objections, please let me know.
 
-=09if (clk_mgr->base.ctx->dc->debug.disable_timeout)
-=09=09max_retries++;
-=09} while (max_retries--);
+------------------
 
-The increment cancels the decrement, so the loop only exits when the SMU
-answers. If the SMU never answers, the calling thread spins forever
-inside udelay(), and the IS_SMU_TIMEOUT() handling in the send_msg
-functions can never run.
+From: Kwonyong Lee (Null2Root) <larips950@gmail.com>
 
-disable_timeout is set by default on DCN 3.5, 3.6, 4.2 and 4.2b, so this
-is the behaviour on production systems, not only on debug builds.
+[ Upstream commit 6f85bca6e8f038ddcd82e79e2b139e35a239446c ]
 
-[How]
-Remove the increment. The loop is then bounded by the max_retries value
-that the callers already pass (2000000 polls of 10 us). This is the same
-bound that every other DCN SMU wait (dcn31, dcn314, dcn315, dcn316 and
-others) already uses. A slow SMU is still waited for. An SMU that does
-not respond is reported through the existing paths instead of hanging
-the system.
+event_function_call() loads ctx->task without taking a reference and
+passes the pointer to task_function_call(), which reads task_cpu() of
+it on every round of its retry loop. remote_function() reads it once
+more from the IPI.
 
-Fixes: cc6201b773f1 ("drm/amd/display: Add disable timeout option")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ali Burak Sert <lckt0@protonmail.com>
+ctx::mutex, which the callers hold, does not keep that task around.
+perf_event_context_sched_out() hands a context to the next task without
+taking ctx::mutex when the two contexts are clones of each other. The
+task that was loaded then owns the other context, so it can exit, be
+reaped and have its task_struct freed while event_function_call() is
+still using the pointer. The reload of ctx->task under ctx::lock has
+the same problem once the lock is dropped for the "goto again".
+
+event_function_call() has used ctx->task this way since it was added,
+and the open-coded loops it replaced did the same.
+
+KASAN reports the stale read:
+
+  BUG: KASAN: slab-use-after-free in event_function_call+0x32f/0x3a0
+  Read of size 4 at addr ffff888103340014 by task poc/62
+
+A second report for the same object comes from remote_function().
+
+The context holds a reference on ctx->task and the pointer only changes
+under ctx::lock. Take a reference under that lock, for the initial load
+as well as for the reload, and drop it after task_function_call().
+
+The problem was found by LLM-based code review and confirmed with a
+KASAN reproducer. Tested with that reproducer on KASAN and on KASAN +
+PROVE_LOCKING kernels: the reports are gone and lockdep stays quiet.
+
+[peterz: cleanup patch]
+Fixes: 0017960f38a2 ("perf/core: Collapse common IPI pattern")
+Signed-off-by: Kwonyong Lee (Null2Root) <larips950@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Link: https://patch.msgid.link/20261208152038.GT2883950@noisy.programming.kicks-ass.net
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c | 3 ---
- drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c | 3 ---
- 2 files changed, 6 deletions(-)
+ kernel/events/core.c | 44 ++++++++++++++++++++++++--------------------
+ 1 file changed, 24 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c b/dri=
-vers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
-index 9d8f81c3d..4c9357e00 100644
---- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
-+++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn35/dcn35_smu.c
-@@ -125,9 +125,6 @@ static uint32_t dcn35_smu_wait_for_response(struct clk_=
-mgr_internal *clk_mgr, un
- =09=09=09msleep(delay_us/1000);
- =09=09else if (delay_us > 0)
- =09=09=09udelay(delay_us);
--
--=09=09if (clk_mgr->base.ctx->dc->debug.disable_timeout)
--=09=09=09max_retries++;
- =09} while (max_retries--);
-=20
- =09return res_val;
-diff --git a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c b/dri=
-vers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
-index 5e8d979f2..8ba849de1 100644
---- a/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
-+++ b/drivers/gpu/drm/amd/display/dc/clk_mgr/dcn42/dcn42_smu.c
-@@ -117,9 +117,6 @@ static uint32_t dcn42_smu_wait_for_response(struct clk_=
-mgr_internal *clk_mgr,
- =09=09=09msleep(delay_us/1000);
- =09=09else if (delay_us > 0)
- =09=09=09udelay(delay_us);
--
--=09=09if (clk_mgr->base.ctx->dc->debug.disable_timeout)
--=09=09=09max_retries++;
- =09} while (max_retries--);
-=20
- =09return res_val;
-
---=20
-2.56.1
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 91566db65000b..327066e931f5d 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -334,6 +334,7 @@ static void event_function_call(struct perf_event *event, event_f func, void *da
+ 		.func = func,
+ 		.data = data,
+ 	};
++	int ret;
+ 
+ 	if (!event->parent) {
+ 		/*
+@@ -353,28 +354,31 @@ static void event_function_call(struct perf_event *event, event_f func, void *da
+ 		return;
+ 
+ again:
+-	if (!task_function_call(task, event_function, &efs))
+-		return;
++	scoped_guard (irq) {
++		cpuctx = this_cpu_ptr(&perf_cpu_context);
++		guard(perf_ctx_lock)(cpuctx, ctx);
++		/*
++		 * Reload the task pointer, it might have been changed by
++		 * a concurrent perf_event_context_sched_out().
++		 */
++		task = ctx->task;
++		if (task == TASK_TOMBSTONE)
++			return;
++		if (ctx->is_active) {
++			/*
++			 * event_function() will double-check/validate
++			 * the task <-> ctx relation.
++			 */
++			get_task_struct(task);
++			break;
++		}
++		return func(event, NULL, ctx, data);
++	}
+ 
+-	local_irq_disable();
+-	cpuctx = this_cpu_ptr(&perf_cpu_context);
+-	perf_ctx_lock(cpuctx, ctx);
+-	/*
+-	 * Reload the task pointer, it might have been changed by
+-	 * a concurrent perf_event_context_sched_out().
+-	 */
+-	task = ctx->task;
+-	if (task == TASK_TOMBSTONE)
+-		goto unlock;
+-	if (ctx->is_active) {
+-		perf_ctx_unlock(cpuctx, ctx);
+-		local_irq_enable();
++	ret = task_function_call(task, event_function, &efs);
++	put_task_struct(task);
++	if (ret)
+ 		goto again;
+-	}
+-	func(event, NULL, ctx, data);
+-unlock:
+-	perf_ctx_unlock(cpuctx, ctx);
+-	local_irq_enable();
+ }
+ 
+ /*
+-- 
+2.53.0
 
 
 
