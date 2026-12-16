@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797451439;
-	b=QuCs0R4t5oUuLzzZkXtuWA3ab2+LD2TYDzb+CodxrYq9H49+aHDL900qxdHeInEKpHh2
-	 0X98bgAmjJyMMoPj5pdQ6dA7lNnp6AsSEdcSjlZLd7EIQ7b+mWV86vZuSMoAz9/2QaCzK
-	 jOxsIuf2Db/0FhB/B+DEa6y0xkt65Fo8PvmNnG4/wO30/FHPuwesryDsBTbVyCwIlnTXj
-	 2Nm4tZaBcg14db/pihQW4gynWptxA0SVtJwfu50JY4rJvfXXF13cYdQsEfjxFHJS9socL
-	 stza1XnvD6SaCDN/mYe+J8QVLXkIOlEDEGWVL8JSOydqBC/mmi6aTf9DuR03v6pTKKA==
+	t=1797451539;
+	b=UHISWBqsBeYjNAjKUAJJ5e2CUTPPVdsIQIlPzZanMme/R+G0y4itGKFS8ox/44lPXD9F
+	 FieiiMm63Vp29ol+2SJeQbM+G93/vtKc1ZpQiydX1jTr5Wsy+u6SZH97LWZk85jqK0qjf
+	 P5yJzUQYYFlddAgl28Rv+H8lk4hx/qYc+l4J4yz4BNyjiqasoLuzsZj6QdvD1M/yKFJIY
+	 8j0H6xnKv8vEEu6jNT6vyk9HUbGn8+sq52P5ehLAHCQK+H/ozXoEIf4Vyb0y1j2/DiTMz
+	 M5ViB/TNhEjYb7sKZAgJIiQk4YsS1udtkGesAUu/OJsbrCKwaGDNviW/6vIETEHoIDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451439;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451539;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=z5O6U+ujkWlj64cqx4U8hnHfjaJ4M2AGKSTnJBFx3Xk=;
-	b=G6fCLQ3SpL15Mm3YYN73WB/PLtYRmFW8sDpNzRjJ+hiZ06DEkmOf7gij4aL7JHSurn7k
-	 hi0TOsZHPMzdQ1MHHmH6bzfbCWFIUwt4MtA3HwAUFAArzeEqjsgmylYJTgBHoEGVeLyA/
-	 VljEacq+TArL6BUjgclB4e8QGqNlj9p3u3vLps0zATzzT7kyhzlP4Ooirrzzf30e8PFIr
-	 Dxo4xMhVDQ+zNPoC8eXTQQ4kIVyd/Ejs1QL0iQcKOVWWsiuxFZGNK3nB+0AMSd3v7tVuj
-	 3zS56/jJwoaN0QQJYbJQLFfsVyX3T4nqbjGMmMVQJhJgs7cyCtLPnXpabZtCmO+/y5g==
+	bh=eT8MK9gdFvt8uqQPwKMk9UU/YCjEXf/LXzjTy7tyKLA=;
+	b=I23HcZmfllxkJVeqJ+E9TWdKRKB1L3LdTmElLhKzHFaOF8Vcq/BARVGBLnXsEMcTbKqe
+	 GnJ3JRU7qAdu0hSOQTHzVmqSAXbgh3M8RnsZINzKJJasNU+7S6SQ1JcLXHEwFBVChMDjN
+	 Mssn2NCRLoHkHjX1VlikknwTBoU8DfaFcvUzmlcdBq5/X05StQXaQObBKHAcfP+ST1Gn9
+	 oj4M2hsRfKc6UpLPQqTLiM1YIYUlDih220iPPqIAJjNxJnZyZM/H4qy/ArHGtNZKc/Syo
+	 AZ34bcBAieUEV0eFt8v08y+u5NvqY74meBBB6k2myDiXceVdxL1QHmI0zIiAW3yYZxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5kN0PH6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkxDibMy;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CC7C607069A;
-	Wed, 16 Dec 2026 20:03:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFE3606A697;
+	Wed, 16 Dec 2026 20:05:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a5kN0PH6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 97A7E1F0156A;
-	Wed, 16 Dec 2026 20:03:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkxDibMy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19C601F01562;
+	Wed, 16 Dec 2026 20:05:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797451438;
-	bh=z5O6U+ujkWlj64cqx4U8hnHfjaJ4M2AGKSTnJBFx3Xk=;
+	s=k20260515; t=1797451538;
+	bh=eT8MK9gdFvt8uqQPwKMk9UU/YCjEXf/LXzjTy7tyKLA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=a5kN0PH6sEJ36iMD92bBBktcue6aGiXuywcbhz8bZxQoCv6MWv0XJtS4J4G65OD8z
-	 qZWBKc0Ivb8K3z+O9ouAx6dKinVPLW4UpYgY0fXcfhpJPLeJQ0V8JH3/latRJoRcZJ
-	 btY+zr2I3umQ8urALpZpk4a+R2nCkQrVFFfg2cgBewnsOaGq9sY9XAr+6yrHOO03QM
-	 JE4P/MauzLnQCGRwcht7q6s97PewkFnVWL7D8d+DylMSeAzq+yOi+J+zlrYXZEI8xn
-	 rGwCGCQluxRenDWpzrlBlo8NIgoQrxj9Yn7mbSDzuJ9pdH3kR4s1KMcxlCaAS14JYu
-	 wFTdgNf0xAOrg==
+	b=IkxDibMyGZJSa/elVS+5x4VkqkrFouQtaopBEL/a7P6ijgRSQGGZCuwNZwEI2O97w
+	 SvKeX91NcGxYbGosvIkHaXRgm204aAYJ7o0vU4GPe30FMleW7p9I7xB+icsMdMbfad
+	 IBE/0bFsHhm5u42QathRk4/f1FX5UWzRMhYOJMSFHWZeHOPwIUH+KZvZ2xW3NGisyQ
+	 QLoPuaUGcSkDh3w2sqxgU9mPzEfMD4BM0YbGNTjsq7qmY44iz1Qg9o1bJDwrH3bYoi
+	 j7ofrQ9G2d0ZglL0Y2YcT3rXmcOMpFtGMn0l6BZuNYlSeIzoktQfrAtx0srENa9gpF
+	 mDL2drPX24yVA==
 From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Wed, 16 Dec 2026 21:03:02 +0100
-Subject: [PATCH 02/28] mm/migrate_device: split PMD migration entries of
- all processes
+Date: Wed, 16 Dec 2026 21:03:09 +0100
+Subject: [PATCH 09/28] mm/ksm: don't merge a migrated KSM folio into
+ another KSM folio
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-fixes_core_4-v1-2-294d43c772ab@kernel.org>
+Message-Id: <20261216-fixes_core_4-v1-9-294d43c772ab@kernel.org>
 References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 In-Reply-To: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
 To: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
@@ -97,119 +97,79 @@ Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
  "David Hildenbrand (Arm)" <david@kernel.org>, 
  Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3886; i=david@kernel.org;
- h=from:subject:message-id; bh=k7D89dhoHXHU+YOaytIAfzr6uNXfbeIQ6vgPWPfo9Us=;
- b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3tUXPxOvOCMcsUxBessFkbnNC3aZF2RJ/ZgTu+Lne
- fWZ25ff6ihlYRDjYJAVU2QJCr5v8PLlutpqNz5mmDmsTCBDGLg4BWAi8+MZ/soXtARm175+WSP8
- +H1A6O7/O9ZIHD/kLnQ+yFc21CX++wpGhudCbt/v/cpXbxEKDZM4cYjRqul7s4bN1blmzkxHOK/
- 3MgEA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2616; i=david@kernel.org;
+ h=from:subject:message-id; bh=lw/UQteH2uZMKUPXh0E5Ncg2jNSo+va/Pob8fqVPaOA=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLKV3tXble2/dGDBTqcqk/7Dhvfsrpgc+XXK1MCs/OzTb
+ 2tWqOQVdpSyMIhxMMiKKbIEBd83ePlyXW21Gx8zzBxWJpAhDFycAjCRT0wM/wwu8DVYnYgTL5mc
+ 9C+0bs6Sqte/Bd48eDdzx9uq8ikiv0UZ/nCYHJ6zg9/kfPwEmb1GicqiCmEb2g63H4pILeI7znF
+ zOSsA
 X-Developer-Key: i=david@kernel.org; a=openpgp;
  fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-Ordinary folio migration allocates the destination before unmapping
-the folio, which installs migration entries. If it fails allocating a THP,
-it splits the source folio while it is still mapped, and only afterwards
-unmaps the source folio.
+With merge_across_nodes disabled, stable_tree_search() inserts the stable
+node of a KSM folio that was migrated to another NUMA node into the
+stable tree of the new node.
 
-Device migration, however, installs the migration entries first, and
-the driver allocates the destination pages afterwards. If the driver
-falls back to small folios, migrate_vma_split_unmapped_folio() splits the
-folio and the single PMD, but leaves PMD migration entries in other
-mappings in place.
+If it finds an identical KSM folio and the migrated folio is mapped at
+most once, it returns that KSM folio, so the caller will try merging
+the migrated folio into it.
 
-If the THP is shared with other processes, for example, after fork(),
-remove_migration_ptes() then finds PMD migration entries with a folio
-that is not pmd-mappable, triggering the VM_BUG_ON_FOLIO() in
-remove_migration_pte(), and installing a PMD that maps a small folio.
+However, that never worked as intended: try_to_merge_one_page() always
+fails for a KSM folio, because it has no anon_vma. While that wouldn't
+be the end of the world, cmp_and_merge_page() already removed the rmap_item
+from our stable node.
 
-Let's fix it by splitting the PMD migration entries of all processes
-through an rmap walk.
+Consequently, the folio stays mapped without the stable node tracking
+it, so rmap walks no longer find the mapping; it can no longer get
+reclaimed, migrated, ... Further, the KSM statistics will be imprecise.
 
-Reproduced with test_hmm by migrating a THP shared with a child process to
-device memory with HMM_DMIRROR_FLAG_FAIL_ALLOC set:
+Reproduce in a VM with two NUMA nodes: merge two identical folios on node
+0 and two on node 1, zap one of the mappings on node 1 and migrate the
+remaining folio (mapcount == 1) from node 1 to node 0. After ksmd scanned
+it, pages_shared drops from 2 to 1 and migrating the folio back to node 1
+fails.
 
-  kernel BUG at mm/migrate.c:377!
+Let's fix it by always adding the stable node of a migrated KSM folio to
+the chain, like we already do if it is mapped more than once.
 
-This has medium urgency, as it requires migrating a THP shared with a
-child to device memory and failing to allocate a destination THP.
+This has low urgency, but let's CC stable.
 
-Fixes: 4265d67e405a ("mm/migrate_device: add THP splitting during migration")
+Fixes: 4146d2d673e8 ("ksm: make !merge_across_nodes migration safe")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
 Cc: stable@vger.kernel.org
 Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- mm/migrate_device.c | 30 ++++++++++++++++++++++--------
- 1 file changed, 22 insertions(+), 8 deletions(-)
+ mm/ksm.c | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-index d59413d92b089..c7c7752657298 100644
---- a/mm/migrate_device.c
-+++ b/mm/migrate_device.c
-@@ -964,16 +964,33 @@ static int migrate_vma_insert_huge_pmd_page(struct migrate_vma *migrate,
- 	return 0;
- }
+diff --git a/mm/ksm.c b/mm/ksm.c
+index 251aa801483d2..58490a1a0e5e3 100644
+--- a/mm/ksm.c
++++ b/mm/ksm.c
+@@ -1975,18 +1975,13 @@ static struct folio *stable_tree_search(struct page *page)
+ 			new = &parent->rb_right;
+ 		else {
+ 			if (page_node) {
+-				VM_BUG_ON(page_node->head != &migrate_nodes);
++				VM_WARN_ON_ONCE(page_node->head != &migrate_nodes);
+ 				/*
+-				 * If the mapcount of our migrated KSM folio is
+-				 * at most 1, we can merge it with another
+-				 * KSM folio where we know that we have space
+-				 * for one more mapping without exceeding the
+-				 * ksm_max_page_sharing limit: see
+-				 * chain_prune(). This way, we can avoid adding
+-				 * this stable node to the chain.
++				 * We cannot merge a migrated KSM folio into
++				 * another KSM folio, so add its stable node to
++				 * the chain.
+ 				 */
+-				if (folio_mapcount(folio) > 1)
+-					goto chain_append;
++				goto chain_append;
+ 			}
  
-+static bool migrate_vma_split_pmd_one(struct folio *folio,
-+		struct vm_area_struct *vma, unsigned long addr, void *arg)
-+{
-+	DEFINE_FOLIO_VMA_WALK(pvmw, folio, vma, addr,
-+			      PVMW_SYNC | PVMW_MIGRATION);
-+
-+	if (page_vma_mapped_walk(&pvmw)) {
-+		if (!pvmw.pte)
-+			split_huge_pmd_locked(vma, pvmw.address, pvmw.pmd, false);
-+		page_vma_mapped_walk_done(&pvmw);
-+	}
-+	return true;
-+}
-+
- static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
--					    unsigned long idx, unsigned long addr,
--					    struct folio *folio)
-+		unsigned long idx, struct folio *folio)
- {
-+	struct rmap_walk_control rwc = {
-+		.rmap_one = migrate_vma_split_pmd_one,
-+	};
- 	unsigned long i;
- 	unsigned long pfn;
- 	unsigned long flags;
- 	int ret = 0;
- 
--	split_huge_pmd_address(migrate->vma, addr, false);
-+	/* Process all PMD migration entries installed by try_to_migrate(). */
-+	rmap_walk(folio, &rwc);
- 	ret = folio_split_unmapped(folio, 0);
- 	if (ret)
- 		return ret;
-@@ -995,8 +1012,7 @@ static int migrate_vma_insert_huge_pmd_page(struct migrate_vma *migrate,
- }
- 
- static int migrate_vma_split_unmapped_folio(struct migrate_vma *migrate,
--					    unsigned long idx, unsigned long addr,
--					    struct folio *folio)
-+		unsigned long idx, struct folio *folio)
- {
- 	return 0;
- }
-@@ -1166,7 +1182,6 @@ static void __migrate_device_pages(unsigned long *src_pfns,
- 	struct mmu_notifier_range range;
- 	unsigned long i, j;
- 	bool notified = false;
--	unsigned long addr;
- 
- 	for (i = 0; i < npages; ) {
- 		struct page *newpage = migrate_pfn_to_page(dst_pfns[i]);
-@@ -1240,8 +1255,7 @@ static void __migrate_device_pages(unsigned long *src_pfns,
- 					goto next;
- 				}
- 				nr = 1 << folio_order(folio);
--				addr = migrate->start + i * PAGE_SIZE;
--				if (migrate_vma_split_unmapped_folio(migrate, i, addr, folio)) {
-+				if (migrate_vma_split_unmapped_folio(migrate, i, folio)) {
- 					src_pfns[i] &= ~(MIGRATE_PFN_MIGRATE |
- 							 MIGRATE_PFN_COMPOUND);
- 					goto next;
+ 			if (!is_page_sharing_candidate(stable_node_dup)) {
 
 -- 
 2.56.1
