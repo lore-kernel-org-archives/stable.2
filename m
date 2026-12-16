@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423591;
-	b=vBwtYWYRukfiTMglLDTHm7CGWadF+yXgLymMzU2uqdi5Uzbi4MfOpfza5vnnWkwHFwaP
-	 Y/m9fuqd/BTLR+DDoCbYWF6rxT3/GwEng0UP1nRsCUTmajyOEvQO5246oUiP7mT1YOZH9
-	 2nL8iqmy0vHOEfvsQYk3/x6Fw09rvLBEsPPpG02xjiGS8YIboJUydCy79a+1zIctlU2Ik
-	 g4MDNe2/LG87+zRB0Z4S5sV+kFylUZOFii7Rv4P6EVAKs0DNjkmWOtC0EG5WL/EislXwa
-	 7DYrzXcoVq+8alngGiun9rQ4WyidtMT/HXqqju+oXc/wRwvB9UYIN+HYhKp6I0fB24A==
+	t=1797423779;
+	b=c96rL7yJyFi4sVRf4l56tV96lXJeY30f4O/Po32WxyKXPODJKP+MuUYoyMUNIPgypccZ
+	 C4vyIdLjOWNZugAXvxE42zK1PP5cxoJMk6hNbClHhyGwPMZ+89Ys+pOVWXj8u9qtmgTW1
+	 G1vr0ITMqhfLeBLv9y6Zln3b1VmBYsSpsEDgRgxlm9UzVsmWd80aVS9FtO84c/lgk7YVd
+	 P7WHPj4xQD7032ShzWBOOJyMgqQCa33QxCIamd7yLSJURmauYc45iffZIUvMCu87adneU
+	 6ZEmh0T9/nKluRaRtiLmDMcQHmk74rwi+NYucmkhQGSvo81+yIB1ISVvg3O+navzFMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423591;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423779;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5xaMTBSgzq18kWWpjjtgs7WCfrt6Uz7cm/E0YyvLqgE=;
-	b=mRcjvGr0N2q3DFtsk7jUsQ36MFUBKdd+px8jSdRWuzKuogwD11ok98SjnVO31PYZfd6p
-	 yBfHGN9FctrJjmWtraVa6giWfrPtOt7yyFJ3qt7AWbC8ATGjqBw3xOgLN7HCcqYDphunY
-	 lcqjyygu4HdwscGamVShWaYkHGijH2lLmOWeurg6bro1sOBDEWnIHLpuFi3ksnHIncQNa
-	 WfP4FocQc20sJWttHitOww8j5YYkBpXeJ3rcI9hOIftbkGY+4APx88DnEyy2ffOIKh3qb
-	 BS5OpLF+avQ5pduHbZyzZOqivNYtZOZtGKopfgqJqOSBbIYYADTqWvM2BRtR7ADQyrg==
+	bh=VTg9ujGnNq79grMNHOQEwKE6pNDvUQEh9qC+q1JkMr4=;
+	b=C2ejm28Az4mIk8pFXyDXOvwxOknptnUHQQ0okedxfCSFxrjaI+UVXrLcpkWy9ychWz60
+	 dvNXgXYa3Ax2RgvY97cPtmAOu6BRaYfDn/7tZHVAKG1fS13v29tWpwMwnGH5h8Jnjhbll
+	 od69qnaP/StDdKq+qo1botqfLi49KAVR161A118g8pZAfHK++2yRlP8ojNNwcF1etwbKB
+	 AFm1zsdbVTqMZI8B/DVfe9ddQZHi+gj5u0YFK2My7xYZCxaAJ0sH7T4724qLvm6H6cRMZ
+	 H7IkM0W4grn38EdFdmXiOZISukggyluNK2LtK8bTp9C15VN3HVYnAcBTz+v8AJXpWHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bf4YTi83;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eB46WRMV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC30F606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:19:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A10A4606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 12:22:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bf4YTi83
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE0781F00936;
-	Wed, 16 Dec 2026 12:19:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eB46WRMV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AE4B1F00936;
+	Wed, 16 Dec 2026 12:22:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797423591;
-	bh=5xaMTBSgzq18kWWpjjtgs7WCfrt6Uz7cm/E0YyvLqgE=;
+	s=k20260515; t=1797423779;
+	bh=VTg9ujGnNq79grMNHOQEwKE6pNDvUQEh9qC+q1JkMr4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bf4YTi83GN50PDUvF91RgSwaxzlanbB8wVo28dzniEz2gpHhqJBL/vfa4nP/nAaP+
-	 j0wD4mRRs2ztgFGtTdUP4u8abBIzAB31Pdho5vTL1ty+KyiC13sFE84SDw7l67vkve
-	 dFj8cgp9dbyl1E3VnGoHXWeqakCr57kB6hB0OeoizkSwHjgNbroA/mPuO1leBE2K02
-	 69cC6I+fsqln9aXRYsYhf/xWc/1WrR0k4lZv1gzTlzuuWDtBYzeL4kGYXuoMD0QNlg
-	 ze8Qs1hpXVCJK5BXExiJxvze+SsKciw+bcDOM1lGTeArTl7PnETdYo5v8dUSRWmkmh
-	 hOYyKmAs7EDiA==
+	b=eB46WRMVoDlsfoebFo/DxeeX0G4Bb+LMy+GBWSGWarENiBfn7ztgPeVqKpm5Fcq7B
+	 lgy1/pbLTYHGZEdAlwioqU3oSp6KprJM/p9X0xxMMv52fJmQGv18G67LvGn3qrPRol
+	 7fE2biu29+lSQx+86aexwD+L948ZAjlXLcJGU64Ek3PEJQ6B5FpAqhzLgDPfj2oWmM
+	 kzIchmcWxmjjKqiMF2vukx8EoeOGs1W0hGP9ZJMMa4QH/Wf1oF3KdpPq7vS78uXMaW
+	 4LV98q3vdr5icbVlQzS9PL6w6cfLBlQ3kKzmBKiIOjQwtRaZRuwmS4YtLqK1r7YOVf
+	 7Yx8/8P6Rpr7Q==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Bin Luo <luob87709@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
+Cc: Mani Tofigh <mt4022@columbia.edu>,
+	"Masami Hiramatsu (Google)" <mhiramat@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] tracing: Sync and disable fsnotify_work before removing trace instance
-Date: Wed, 16 Dec 2026 07:19:49 -0500
-Message-ID: <20261216121849.2807463-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y 1/5] kprobes: Disarm disabled optprobe on forced unoptimization
+Date: Wed, 16 Dec 2026 07:22:54 -0500
+Message-ID: <20261216122135.2802764-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121528-october-keenness-0eb0@gregkh>
-References: <2026121528-october-keenness-0eb0@gregkh>
+In-Reply-To: <2026121522-defame-fancied-f824@gregkh>
+References: <2026121522-defame-fancied-f824@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,85 +61,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Bin Luo <luob87709@gmail.com>
+From: Mani Tofigh <mt4022@columbia.edu>
 
-[ Upstream commit a559f93c571944445902b4da4e08ddf7c4f94e3b ]
+[ Upstream commit 0be7a931c5e41dcfdaf297f5cd34def2696b0a7e ]
 
-Dynamic tracefs instances create a "tracing_max_latency" file via
-trace_create_maxlat_file(), which initializes tr->fsnotify_irqwork and
-tr->fsnotify_work. Whenever a snapshot or max latency update triggers
-latency_fsnotify(tr), it queues tr->fsnotify_irqwork, whose handler
-queues tr->fsnotify_work onto fsnotify_wq to call
-fsnotify_inode(tr->d_max_latency->d_inode, FS_MODIFY).
+A disabled optimized probe can be freed with its int3 still in the
+text.  It waits on the unoptimizing list for the optimizer to remove its
+jump.  If another probe is armed on one of the bytes that jump replaced,
+unoptimize_kprobe() forces the unoptimization and moves the disabled
+probe straight to a cooling list without removing its int3:
 
-However, __remove_instance() never synchronizes tr->fsnotify_irqwork or
-cancels tr->fsnotify_work before calling tracefs_remove(tr->dir) and
-kfree(tr). When an instance is removed shortly after a snapshot or
-latency update (for example, mkdir + echo 1 > snapshot + rmdir),
-kfree(tr) frees an active work_struct and latency_fsnotify_workfn()
-subsequently runs on the freed trace_array / removed dentry:
+  Task A (tracefs)                       Task B (optimizer)
+  disable k1
+    /* k1 queued to unoptimize */
+                                         /* still on an earlier batch */
+  enable k2 on a byte k1's jump replaced
+    unoptimize_kprobe(k1, true)
+      /* int3 back, k1 on a cooling list */
+  remove k1
+    /* k1 freed, int3 left in the text */
 
-  [    3.687019] ODEBUG: free active (active state 0) object: 00000000d52f4277 object type: work_struct hint: latency_fsnotify_workfn+0x0/0x170
-  [    3.994370]  kfree+0x2e0/0x530
-  [    4.000631]  __remove_instance+0x6d4/0x960
-  [    4.007053]  instance_rmdir+0x94/0xd0
-  [    4.014144]  tracefs_syscall_rmdir+0xe4/0x1a0
+The next call into the function then oopses:
+
+  [    9.924313] Oops: int3: 0000 [#1] SMP KASAN NOPTI
+  [    9.925627] CPU: 0 UID: 0 PID: 68 Comm: kprobeopt Tainted: G        W            7.3.0-17087-gd865f2677c44 #1 PREEMPT
+  [    9.930933] RIP: 0010:__do_sys_sysinfo+0x8/0xe0
   ...
-  [    4.983120] Oops: general protection fault, probably for non-canonical address 0xdffffc0000000005: 0000 [#1] SMP KASAN NOPTI
-  [    5.055845] Workqueue: tr_max_lat_wq latency_fsnotify_workfn
-  [    5.065508] RIP: 0010:latency_fsnotify_workfn+0x66/0x170
+  [    9.949348] Call Trace:
+  [    9.949890]  <TASK>
+  [    9.950404]  do_syscall_64+0xfb/0x590
+  [    9.952027]  entry_SYSCALL_64_after_hwframe+0x77/0x7f
+  ...
+  [    9.966436]  </TASK>
+  ...
+  [    9.968009] Kernel panic - not syncing: Fatal exception in interrupt
 
-Add trace_destroy_maxlat_file() to wait for tr->fsnotify_irqwork via
-irq_work_sync() and disable/wait for tr->fsnotify_work via
-disable_work_sync() before clearing tr->d_max_latency. Call it after
-stopping tracers and event triggers and before tracefs_remove(tr->dir)
-in __remove_instance() and in the trace_array_create_dir() error path.
-Also guard latency_fsnotify() against a NULL tr->d_max_latency in case
-trace_create_file() fails or an early trace_array has not created its
-tracefs files yet.
+Disarm a disabled probe on that path before it goes to the freeing or
+cooling list, like do_unoptimize_kprobes() does.  With the fix, the int3
+is gone by the time the probe is freed.
 
-Cc: stable@vger.kernel.org
-Fixes: 91edde2e6ae1 ("ftrace: Implement fs notification for tracing_max_latency")
-Link: https://patch.msgid.link/20261209043233.384-1-luob87709@gmail.com
-Signed-off-by: Bin Luo <luob87709@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
-[ sashal: Inlined cleanup in __remove_instance() because directory creation can only fail before the latency file is initialized. ]
+This bug was identified and confirmed with the help of a deterministic
+hypervisor currently under development.  The C reproducer below however
+hits it within about 10s.
+
+Link: https://lore.kernel.org/all/20261105-kprobes-optprobe-state-v2-1-7a2f5290baa0@columbia.edu/
+
+Fixes: 06e0d3b89da1 ("kprobes: Make optprobe optimizer multi-generational and asynchronous")
+Signed-off-by: Mani Tofigh <mt4022@columbia.edu>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Stable-dep-of: 60d7b31ffca3 ("kprobes: Fix reuse_unused_kprobe() and unoptimization when disarmed")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+Depends on <20261216031402.1749891-1-sashal@kernel.org>
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index 1375e6d9d8378..f7b772c2f2f63 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -1937,7 +1937,7 @@ late_initcall_sync(latency_fsnotify_init);
- 
- void latency_fsnotify(struct trace_array *tr)
- {
--	if (!fsnotify_wq)
-+	if (!fsnotify_wq || !tr->d_max_latency)
- 		return;
- 	/*
- 	 * We cannot call queue_work(&tr->fsnotify_work) from here because it's
-@@ -10376,6 +10376,17 @@ static int __remove_instance(struct trace_array *tr)
- 	event_trace_del_tracer(tr);
- 	ftrace_clear_pids(tr);
- 	ftrace_destroy_function_files(tr);
-+
-+#ifdef CONFIG_TRACER_MAX_TRACE
-+#ifdef LATENCY_FS_NOTIFY
-+	if (tr->d_max_latency) {
-+		irq_work_sync(&tr->fsnotify_irqwork);
-+		disable_work_sync(&tr->fsnotify_work);
-+	}
-+#endif
-+	tr->d_max_latency = NULL;
-+#endif
-+
- 	tracefs_remove(tr->dir);
- 	free_percpu(tr->last_func_repeats);
- 	free_trace_buffers(tr);
+ kernel/kprobes.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/kprobes.c b/kernel/kprobes.c
+index 3bb23001b729a..22736f7d1c861 100644
+--- a/kernel/kprobes.c
++++ b/kernel/kprobes.c
+@@ -1016,9 +1016,10 @@ static void unoptimize_kprobe(struct kprobe *p, bool force)
+ 				 * for cooling down (or freeing if unused).
+ 				 */
+ 				force_unoptimize_kprobe(op);
++				/* Disarm probes if marked disabled and not gone */
++				if (kprobe_disabled(&op->kp) && !kprobe_gone(&op->kp))
++					arch_disarm_kprobe(&op->kp);
+ 				if (kprobe_unused(&op->kp)) {
+-					if (!kprobe_gone(&op->kp))
+-						arch_disarm_kprobe(&op->kp);
+ 					hlist_del_init_rcu(&op->kp.hlist);
+ 					list_move(&op->list, &cur->freeing_list);
+ 				} else {
 -- 
 2.53.0
 
