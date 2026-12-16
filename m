@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436108;
-	b=ZYVj38k8Co+GamMeI6HZcBZtMBkmACf4EUtMKiQ1feLXkDdM+nG0MuMAurqwe4J4K42+
-	 QK73+pRgCzlEkhfiKkcoAg17G9H92F300KXOuUayO6N1MNyb6hMXYAiZLDXMPFa14j5PU
-	 vABM5cB3NqFXZjJ8JvBWmY2gxI6VQr8+o4zFXSrwBGquhTgKurEa4TXfzcHDSemvFjwEq
-	 Iyq51P5jB2olGZk79tPu3hapdYHDvJQR+oj/12pLy0mtdwWHQ7v+83y5jDXpY4glYNUIq
-	 ty4QqBvnnSk1A+QsiNsW1zxEjNwpeB6rdEDmMWNXb8rCZ2ncx1y9WxxTxGTMG8rIQpA==
+	t=1797436109;
+	b=qQeMvsHe+UuQACwSdp08oDcWkhfu/fbi8Xmh1Nfk4hRUzCr+jXdd2uJh9ZYi/1SL6JH4
+	 /WsIixdY84ESdra6qqRpJRdNDAyvVQ6oKkjP5+dAnjoDgvslhamDFxWoxiJ1h3xD5widZ
+	 7G5jz3rEJDpx9n3wS6/tHeFU6J81EZJ8e9Wi/EPqRkXu1XCU57DeXzL2RQv9HjV/jy6K/
+	 2bZExghjq/LJtcnl30xfbawlyi8APrpqDCzVlldsEo4rCh2YkDk42n9ev3FsghfoEEVaF
+	 mk7cg/rZqIraj+xWbb1YoF3wvUsg0mWO2V7bl6eLVxauxTtVHtjt64X9BHIm2/YgXyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436109;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=F0q8Rkt5+mNJ0QlTKvpayz5Am1XqlTdWoYusq+JIbZQ=;
-	b=ytq5srWixmC3+JKyO5ODoqk0d8AO+nqayhiL/YcuP8u5hvrUPSE1Lj5aS1FyFtIvohWE
-	 jNI2wOMSQc4FZLqaI73bW7DQeu9yZYI6XHK37MOsuP68CTWOVB8SG6V3bS3GoT3ynoGo+
-	 I1Og3HLhGI1R6Mx1Jd/qO75V2oZ0dIQ8a7OEEOMpZVnNSv8dCUoolIZsaiTBkvu4/x1Uc
-	 O4/KHvRxi5hZsTl1WxIhcNBtCtISxeUVNl1e1h3s+YQMnr0tIEyMcjPPhUyEJ/oicc89V
-	 4KAwL/VIBR3lkEeM4RRLADuWf9jfBOAk5FPDIjcKq3CiytrcNCaCq0uMsWbSbW7KTrg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=q3pOjk8ObMjkTFykH15e/rOAtMDxQ8lo/GcKhoWGqQM=;
+	b=M+f59OKCCk7OSnuCsGkB9Hky04x2x4zbsjLDX6eLnzxLhEJ3XMjQy8+vM+9jxLzxFa9i
+	 DoJGO5cUmpwCXDTqSz8EgHylwRQHMwnINBYRHfq3sO5lTCJLp+gnVthzL6wXqtxs8cbdQ
+	 f3bdpNFODkfEbzwdx0h3yBML7Mn2cNVB0GtqOy/lfmORWU7XCdmfArbN0+F80vl2VVjCc
+	 KUPwfKcIDEf3saVaIh34Yu3sWaltFJREwshwrJvBgMRlw8XQV2qeoy5dlK82ybQi0EoXI
+	 Rz0hhP3VgsYrBjw1IfV3iCwBZn8NTGw63b3g/WQ+znUDzlxjDxBq45Aj1X4tRYx0rkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K8mxiCFM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4aaRR8x;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0C9606A31D;
-	Wed, 16 Dec 2026 15:48:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F3B7606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 15:48:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K8mxiCFM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ECEE1F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E4aaRR8x
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB8191F01566;
 	Wed, 16 Dec 2026 15:48:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797436108;
-	bh=F0q8Rkt5+mNJ0QlTKvpayz5Am1XqlTdWoYusq+JIbZQ=;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797436109;
+	bh=q3pOjk8ObMjkTFykH15e/rOAtMDxQ8lo/GcKhoWGqQM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K8mxiCFMh1MT33LKtEqEbX3PFVAleZbn3LA0Y1getUU3Tc1hI90SbyMefhN4ISXJG
-	 SCiSe15ERs7hUfDIihZcVaNrI/jKJQtuf8VvbPVCM0Dgq9LCFhxn1ENXjQ/pruoxI2
-	 zr/OOqC9OzBHuoRaQwowzRDZKrH2FMwmp6X/m3kY=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+	b=E4aaRR8xysUTa5bUwT5lwV/ZBaT/4j3VJebfsIe5T3zLywI7OnvkBxQTUtI/9c62a
+	 jNVarul+xxQYujf7qiBNLn1/tA9++w9cqX6VMxqOOxoZ+N1hDkHHDv4zOkau274lic
+	 hxCpDdxIEhsNd7NRxebQ5zLE+bh6GBarOGD8+o6mqaNv3V13PAphOXxNwyHDLEK9NW
+	 JB/IauqkQjA+ItBooUcBlzNFPgeog9M33kf/E61g7WmizOtiYIfxuIs1RUkRIbY73D
+	 0DPNECFt1LbRgr8V9uHJYBdj9tqV8QnjEkZOiPEpOzhnYtG5fzVUC42lndGCZzovyy
+	 EEHbzrtZsWdUA==
+From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Guixin Liu <kanie@linux.alibaba.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Keith Busch <kbusch@kernel.org>
-Subject: [PATCH 7.3 0937/1124] nvme: guard nvme_strlen() against all-space strings
-Date: Wed, 16 Dec 2026 15:51:18 +0100
-Message-ID: <20261216145406.273284718@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+Cc: Wang Zhan <wang.zhan@smartx.com>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y 1/5] net: sysfs: factor out link settings read
+Date: Wed, 16 Dec 2026 10:48:23 -0500
+Message-ID: <20261216124620.2912924-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121515-setback-expletive-9bfe@gregkh>
+References: <2026121515-setback-expletive-9bfe@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,47 +61,160 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-7.3-stable review patch.  If anyone has any objections, please let me know.
+From: Wang Zhan <wang.zhan@smartx.com>
 
-------------------
+[ Upstream commit fc73b71c1bdbf293d3fca7158424d6117466d4f8 ]
 
-From: Guixin Liu <kanie@linux.alibaba.com>
+speed_show() and duplex_show() duplicate device validation, RTNL
+locking and the link settings query. Move this common work to
+sysfs_get_link_ksettings() so later locking changes stay in one place.
 
-commit 5819086dff9a5662425f45997fc95ca0e62379be upstream.
+RTNL is released before calling sysfs_emit(). The lock only protects the
+link settings query; formatting uses the local cmd copy, so the sysfs
+output and error handling remain unchanged.
 
-nvme_strlen() strips the space padding from Identify Controller string
-fields without checking the remaining length. A device returning an
-all-space Model Number or Firmware Revision, which the NVMe spec's
-space padding rules allow, drives the index below zero and reads memory
-before the start of the buffer; with an all-space serial number in
-front of the model the walk keeps going into the preceding fields. The
-negative length then reaches dev_err() as a %.*s precision, which the
-kernel clamps to zero, so the field also prints empty.
+No functional changes.
 
-Stop the loop at the start of the string, like wwid_show() already
-does.
-
-Fixes: 2f0dad1719cbb ("nvme: add bug report info for global duplicate id")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Assisted-by: LLM
+Signed-off-by: Wang Zhan <wang.zhan@smartx.com>
+Link: https://patch.msgid.link/20260903133314.3703381-2-wang.zhan@smartx.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Stable-dep-of: 7228acd58801 ("rtnetlink: queue the rtnl_getlink() reply before releasing RTNL")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/nvme/host/nvme.h |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ net/core/net-sysfs.c | 97 ++++++++++++++++++++++----------------------
+ 1 file changed, 48 insertions(+), 49 deletions(-)
 
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -728,7 +728,7 @@ static inline struct request *nvme_cid_t
-  */
- static inline int nvme_strlen(char *s, int len)
- {
--	while (s[len - 1] == ' ')
-+	while (len > 0 && s[len - 1] == ' ')
- 		len--;
- 	return len;
+diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
+index f457c8a8bcc19..9590f254cc28b 100644
+--- a/net/core/net-sysfs.c
++++ b/net/core/net-sysfs.c
+@@ -118,6 +118,34 @@ static int sysfs_rtnl_lock(struct kobject *kobj, struct attribute *attr,
+ 	return ret;
  }
-
+ 
++static int sysfs_get_link_ksettings(struct device *dev,
++				    struct device_attribute *attr,
++				    struct ethtool_link_ksettings *cmd)
++{
++	struct net_device *netdev = to_net_dev(dev);
++	int ret;
++
++	/*
++	 * The check is also done in __ethtool_get_link_ksettings; this helps
++	 * returning early without hitting the locking section below.
++	 */
++	if (!netdev->ethtool_ops->get_link_ksettings)
++		return -EINVAL;
++
++	ret = sysfs_rtnl_lock(&dev->kobj, &attr->attr, netdev);
++	if (ret)
++		return ret;
++
++	ret = -EINVAL;
++	if (netif_running(netdev)) {
++		if (!__ethtool_get_link_ksettings(netdev, cmd))
++			ret = 0;
++	}
++
++	rtnl_unlock();
++	return ret;
++}
++
+ /* use same locking rules as GIF* ioctl's */
+ static ssize_t netdev_show(const struct device *dev,
+ 			   struct device_attribute *attr, char *buf,
+@@ -332,70 +360,41 @@ static DEVICE_ATTR_RW(carrier);
+ static ssize_t speed_show(struct device *dev,
+ 			  struct device_attribute *attr, char *buf)
+ {
+-	struct net_device *netdev = to_net_dev(dev);
+-	int ret = -EINVAL;
+-
+-	/* The check is also done in __ethtool_get_link_ksettings; this helps
+-	 * returning early without hitting the locking section below.
+-	 */
+-	if (!netdev->ethtool_ops->get_link_ksettings)
+-		return ret;
++	struct ethtool_link_ksettings cmd;
++	int ret;
+ 
+-	ret = sysfs_rtnl_lock(&dev->kobj, &attr->attr, netdev);
++	ret = sysfs_get_link_ksettings(dev, attr, &cmd);
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = -EINVAL;
+-	if (netif_running(netdev)) {
+-		struct ethtool_link_ksettings cmd;
+-
+-		if (!__ethtool_get_link_ksettings(netdev, &cmd))
+-			ret = sysfs_emit(buf, fmt_dec, cmd.base.speed);
+-	}
+-	rtnl_unlock();
+-	return ret;
++	return sysfs_emit(buf, fmt_dec, cmd.base.speed);
+ }
+ static DEVICE_ATTR_RO(speed);
+ 
+ static ssize_t duplex_show(struct device *dev,
+ 			   struct device_attribute *attr, char *buf)
+ {
+-	struct net_device *netdev = to_net_dev(dev);
+-	int ret = -EINVAL;
+-
+-	/* The check is also done in __ethtool_get_link_ksettings; this helps
+-	 * returning early without hitting the locking section below.
+-	 */
+-	if (!netdev->ethtool_ops->get_link_ksettings)
+-		return ret;
++	struct ethtool_link_ksettings cmd;
++	const char *duplex;
++	int ret;
+ 
+-	ret = sysfs_rtnl_lock(&dev->kobj, &attr->attr, netdev);
++	ret = sysfs_get_link_ksettings(dev, attr, &cmd);
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = -EINVAL;
+-	if (netif_running(netdev)) {
+-		struct ethtool_link_ksettings cmd;
+-
+-		if (!__ethtool_get_link_ksettings(netdev, &cmd)) {
+-			const char *duplex;
+-
+-			switch (cmd.base.duplex) {
+-			case DUPLEX_HALF:
+-				duplex = "half";
+-				break;
+-			case DUPLEX_FULL:
+-				duplex = "full";
+-				break;
+-			default:
+-				duplex = "unknown";
+-				break;
+-			}
+-			ret = sysfs_emit(buf, "%s\n", duplex);
+-		}
++	switch (cmd.base.duplex) {
++	case DUPLEX_HALF:
++		duplex = "half";
++		break;
++	case DUPLEX_FULL:
++		duplex = "full";
++		break;
++	default:
++		duplex = "unknown";
++		break;
+ 	}
+-	rtnl_unlock();
+-	return ret;
++
++	return sysfs_emit(buf, "%s\n", duplex);
+ }
+ static DEVICE_ATTR_RO(duplex);
+ 
+-- 
+2.53.0
 
