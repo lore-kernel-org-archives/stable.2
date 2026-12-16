@@ -1,108 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797444088;
-	b=Mxa7T5sfiXmbpUX4F6EIY1VDTdrYx3yTIjRooW4BU7gRcq0zHqsPkxTnTbZpuz13Pd6c
-	 NnXyIvkxPGs9v+7bXABMuU66LeYMBfLnDPhNNhs9NlqFRFJLm0WYbWcOs7WpZiu8qWvTD
-	 Rg9C3CNMHeYUDJcegp20jrHGpz49nUbxrgd+1HF/21F+4sZFVSMMcpffLSOeCKVpkqgAT
-	 Ds1QSeVVUpC4SC6ERk5HOPNu9unlHVKeqtrEjA99Ac3rBQd8iubjZdKEm37t8UilyiO2O
-	 Af5JDJv/pwqLiWVxBZGMWNwu1Emy7KsQ9WtQRl8EyegDYOdi7mpN08RssxLKE5QmXPQ==
+	b=MFAgn1kTzUkU5kam4wikr57OESzKfQoTQA2zxsEyNBL7fQIBX/SwU86XJC8QEOrJ3phU
+	 EKLoDCB33YGEPT1FleJFjELA6HA1onriBtqKrytZJ8qxd7mUSMJ16R39X9G8AY/QLVeba
+	 RBMgDLXtZ0uWCUj80Ao+QitG643FjVTRg9R206iCuDeF5oEGqVsq4EPQIypjdjwSdljKq
+	 NbzBjUuTdDvj9fgIMb8J8Kew9zGG5n2KhEqu1o3u09kYxJKl7G8Z/5zPxy7lZt8+aJivQ
+	 dIR2V8stb0Wl8GdkjjqeKk1xDIB3dSz1FPgc5UL3ZU+WMaiYhzQduOYNE4b+Jpjf9xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797444088;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=V4gCj5rZrPwopHKwPqauyudcFhZ2eh8CtjcDGrONNKU=;
-	b=ChEEq5eETsQ9ZCGBtG8XHnigwDqJNMmO4yiqvBV+4XUIbnjaOynp+PE+5M9Pgtqx0Dxk
-	 wX780XKHvu9DV6W+rThlyUveZxNcOJGLTOjXPqFeBV94DIcf78+Z6pfXvW0TmW85u5nxi
-	 PizP+/Mohy4/HbEbr7DLryb2TiaHrS0GDqmq0ARuckkihVGGWoi56AUz9fUoimjBv4XCt
-	 Gjdma8zuYwRQRgNuVTI/52eCuquAYwLyeIeOpyem1Il8FVu0YQ7sRpcCvoIH/7va73I5F
-	 SwPRc4iSpqHo+iQU15Q+UfLYIqVxW5i+45AHi77WvYlUWyfSk+pHuq1/7gp5ZRZue4w==
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=fbtUgujHBWU+L3G2/roa7m6yXHrqyAzlvLgE1CxkECg=;
+	b=yP/g2lDFadfswiRQ7Czef9moAizXFZEHSBQ9VqA8eCz2L1gcae0itrmXSfC5ygb8+fkX
+	 h41StCqPEB091OIx4/WpaYIx25DRczBmb/+X8+M/tHEUKd15pa5z4DLK9BTt+z11Y5ttB
+	 MMo9Pr3LcnRv1piucQkfoIdLc2mWlaTx2KfHFyN7UFaPCYf4b4B5xQPL7k23VUSu46tDO
+	 wz7OkBavw927JoUPhOj6EgaHIYOcbVYip2aodSeRrggq8Tsn6lHL4A2gWDIMXTKdrqMeV
+	 IS9gYlR6dj9ZVHq7X/HozDUeHk27VJTqrwBmEUrCCsu8PXAsLtr7xgYN3SDqK4nAl0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U7kqETDG;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pENC8Ioy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47AD6606A683
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 18:01:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47AD6606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F7CE606A68A;
+	Wed, 16 Dec 2026 18:01:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=U7kqETDG
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f146d5607aso11545ad.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 10:01:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797444086; x=1798048886; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=V4gCj5rZrPwopHKwPqauyudcFhZ2eh8CtjcDGrONNKU=;
-        b=U7kqETDGkbPgmW1UnlDO5MGsBSXqFv2tBvxldC5qYiSj621+Il3z4OT37LBW3i7sCj
-         Cie/3IJcQQP+s9KMjLy394kzmyYggsuhs5JOT4K24WZNzjG74VGFn2sW185fDHmWxJNh
-         QGNUUQbpvjYMJtRFD2K9N96mWWdp8b3Z+PKLem0jFPcMuY2kdJLI2kAZqc2otNYcbEYx
-         50h8Mx3dj4DfhF43VeJQAfJPlqEUDTRdB96sPsJK9kC7olu6SRgSTcMrcrqScVw14AQc
-         UZ2x2l3ijeORE5xvYzV8TgD0M7XxhWEFpwgC/VCiOl+PPSaUPjDx5WrUj1Ckz524nvdk
-         lkmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797444086; x=1798048886;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=V4gCj5rZrPwopHKwPqauyudcFhZ2eh8CtjcDGrONNKU=;
-        b=uoUAN6BI08QkIGpYeyihj6P490+cOP6+JLq6s64pUdzw2Jbn+mNiBY/e9+0iFLLbHK
-         2Azb/uj3t6C3RrI2GjM+07TU07AFQaqOW7PEXkM5pvaK2kwO8b8RoWzNUON6BN46LE0W
-         lxF1KVukJEdkVGd0Z1piyJV/HIMWfVE5sNamNNzEBCrQ2tCb9Wc1emmZAb9+NocwYmno
-         BxHmmODjnYXhKOb0LpAxCbCiVZASoiO6OJtFGh0aCobmLYLMtFRS51NfUN5V/0C6iZg/
-         fHEHho1TyQZMQSzn+Md3o7X7fc8TpVUW9ZWNObEoid8ISguMiXMb+eUX8Nf3nfRXZ9+k
-         gbRA==
-X-Forwarded-Encrypted: i=1; AL+hErEE1t0+GvQ4b0p1q6zGpTb44BF+OboDoTbh/z1Ju/MrMYbgCogxJkaIkVqSja5BlFdq9fL4s7o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmgBwSmEdL3R0dVDwWPe81Z7Te1hauDOrgr6YSZJQ77hVEQWTI
-	Pop7+QxV6/9mS+MGk2lYBTyjg1JrQlL1oviCWq3kQYeCOPD7iWnUo/LeHENA3WEiug==
-X-Gm-Gg: AZFdTZdR64cEGREY/kLl9nicg5GAtFr1nAaX9IvQIYc6rc0VEft2m7jkdVd+/c+lAs/
-	lr1vvyt8INvQf+qySAdhmvcZbHrtE15LrPDjIcU6W8ngqXlZCMCCUl1vk+xjwG1bc6NXEVnwbYm
-	iYBdir4zqdr0XPZwRwv8EjDrY+TJ+gIqFBQT97T1ZX/CkhT+5Qq6SxXiGkxh7yOO/mhoG3+lLkO
-	WYowqSfAeQnGbxess5JOZn/fS1ttfQz3f24j9TizRV5DRhUHat8D+o4EJGgVkmRiBuapv57XNMz
-	8DhyQyq3T6hyAMruDXdvDXoHawPXmaSHk2nNIDtOr9bv64ONKTByXe8Q9///GpQacHQTVNZFrNh
-	Ds34EGTwKMi9a82MYH5MMBeWS/ZMqzMl7veSkjUWhqUP9r37DNJycpXNgoO+Aac4fBAa0nnBNCS
-	M6wjcafu7TiQpr46rGwa1KkTnxbSqbrlQD2NzYCaNb/mV8cjyMvcJn1EnrM9GrJP+wQzwBHeaZS
-	sQL99+dnpFu78nuYYYvfk5S35UShf++8YTRvbo1W5B3ClG+wvmPBEmtML1p1bIJ2YYoGZnBUSb8
-	JdUV5OvdDm+rEbRRX65zniy+XFU4waTVODGznHgctEjlWCVNTQIUKQuCpZ4cGLEJebL3Y4LjosX
-	5EE0IcMvOT0zJURIHk466xWO/StvU2d3XSJ7yy5XU9MnKTVi6tqgD4ZGJXnsbartuzR8nJXf+zT
-	Lc+Yemd/bOtGE8UiBTRhHAvb8V93sqhNaB2gWTP6G86e7aPl46RiUXXHxlYbb+m5+Vw1x1owGPt
-	D/5b0gjeUZQ2Al0K7is
-X-Received: by 2002:a17:903:185:b0:2f1:b8a0:2232 with SMTP id d9443c01a7336-2f5206bdd52mr2417765ad.30.1797444085911;
-        Wed, 16 Dec 2026 10:01:25 -0800 (PST)
-Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b935319f81sm11665516a91.16.2026.12.16.10.01.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 10:01:25 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:01:20 +0000
-From: Carlos Llamas <cmllamas@google.com>
-To: Alice Ryhl <aliceryhl@google.com>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pENC8Ioy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 001C31F0156D;
+	Wed, 16 Dec 2026 18:01:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797444088;
+	bh=fbtUgujHBWU+L3G2/roa7m6yXHrqyAzlvLgE1CxkECg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=pENC8IoyRgF/glRDpH6sVYrJwQ/CGF+fnYneNolv3GlsgjpAr/zz8aJpXP/mcVwby
+	 P7Z/Z8aGVjaZdYmQpA7aXSVaxXbmfYb+bB6UqbBK0oIjjlOj1IUtHIK8J+UkwPhrWI
+	 q+GId9u7EUBVdVRFz1hvjh/HpxpcrPvqW95NXe7Q=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 2/3] rust_binder: use KVVec for debug_print() snapshots
-Message-ID: <ayLR8BFqfqfTxHA6@google.com>
-References: <20261215-binder-kvvec-v1-0-ff0fc90293bc@google.com>
- <20261215-binder-kvvec-v1-2-ff0fc90293bc@google.com>
+	patches@lists.linux.dev,
+	=?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>,
+	Paul Moore <paul@paul-moore.com>
+Subject: [PATCH 6.6 618/631] selinux: do not cache permissive grants after enabling enforcing mode
+Date: Wed, 16 Dec 2026 15:53:14 +0100
+Message-ID: <20261216145310.715958705@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
+References: <20261216145253.832805489@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -112,29 +62,77 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215-binder-kvvec-v1-2-ff0fc90293bc@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 02:32:25PM +0000, Alice Ryhl wrote:
-> Process::debug_print() currently snapshots a process's threads and
-> nodes into `KVec`s, so a process with more than 524,288 live nodes
-> exceeds `KMALLOC_MAX_SIZE` (4 MiB) and triggers `WARN_ON_ONCE` in
-> `___kmalloc_large_node()`. Thus switch to kvmalloc().
-> 
-> Even with KVVec, `all_nodes` has no hard upper bound, so an unbounded
-> snapshot could exceed kvmalloc()'s INT_MAX (2 GiB) limit and also
-> iterate indefinitely while holding `self.inner.lock()`. Thus, cap both
-> `all_threads` and `all_nodes` at `MAX_DEBUG_PRINT_ITEMS` (65536) and
-> print a truncation notice when exceeded.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-> ---
+6.6-stable review patch.  If anyone has any objections, please let me know.
 
-I just had a look at sashiko's feedback about locking around `all_nodes`
-and it makes sense to me. wdyt?
+------------------
 
---
-Carlos Llamas
+From: Christian Göttsche <cgzones@googlemail.com>
+
+commit 0d688f79f6753346ec04e2f2c5583e11a72f27d9 upstream.
+
+In permissive mode avc_denied() allows a denied access and records the
+grant in the AVC node via avc_update_node(AVC_CALLBACK_GRANT).  Enabling
+enforcing mode relies on the subsequent avc_ss_reset() to flush such
+grants.  The enforcing check and the node update are not atomic though:
+
+  CPU A (permissive check)     CPU B (setenforce 1)  CPU C (same access)
+  avc_denied()
+    enforcing_enabled() false
+                               enforcing_set(1)
+                               avc_flush()
+                                                     cache miss,
+                                                     avc_insert()
+    avc_update_node(GRANT)
+      finds the new node
+
+Toggling enforcing mode does not change the policy seqno, so the node
+inserted by CPU C has the same seqno as the decision CPU A checked, and
+the seqno check in avc_update_node() does not catch it.  The grant then
+stays cached in enforcing mode, and subsequent checks allow the access
+without a denial until the node is flushed or reclaimed.  The same
+applies to extended permission grants.
+
+Recheck the enforcing mode under the bucket lock before applying a
+grant, unless the domain is permissive.  avc_flush() takes every bucket
+lock after enforcing_set(), so an update that takes the lock after the
+flush of its bucket observes enforcing mode, while any grant applied
+before is removed by the flush.  The current access is still allowed,
+as it was checked before the switch; only the grant is not cached.
+
+Cc: stable@vger.kernel.org
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
+Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
+Signed-off-by: Paul Moore <paul@paul-moore.com>
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+---
+ security/selinux/avc.c |   13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+--- a/security/selinux/avc.c
++++ b/security/selinux/avc.c
+@@ -871,6 +871,19 @@ static int avc_update_node(u32 event, u3
+ 	}
+ 
+ 	/*
++	 * A grant made in permissive mode must not be cached once enforcing
++	 * mode is enabled.  A concurrent switch to enforcing mode can flush
++	 * the node checked by avc_denied(), after which a new node with the
++	 * same seqno can be inserted.  avc_flush() takes every bucket lock
++	 * after enforcing_set(), so checking again under the lock suffices.
++	 */
++	if (event == AVC_CALLBACK_GRANT && enforcing_enabled() &&
++	    !(orig->ae.avd.flags & AVD_FLAGS_PERMISSIVE)) {
++		avc_node_kill(node);
++		goto out_unlock;
++	}
++
++	/*
+ 	 * Copy and replace original node.
+ 	 */
+ 
+
+
