@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440535;
-	b=bRdOWcc7ma00yqrtcIIs/UM4uUydHQi5gBx1N+BE8o5pza/pds4Y5g0SMT24EbXgDDoN
-	 nS1XlHJyAyUt4BCKnyOvOE9+8obTiNIFJC+xOfY+VD3UifjZvF4Z/xvillJsirOVDWANl
-	 8HLQD4kwmiqBVGjzcqd31c+/p7Q0DR+zQkZHtSdb9EO9Ap2F7ijkd6sJ/Q9rwNixWKWWF
-	 pCHoMfWNVcmHTvs1SIIDuryhwWxZognJ9/7X4qX4XR8m4e3Gm6+ygfwgfiCSciqu0TBN6
-	 kpBFxugknJhGhdmIvlhBpRhXpMNtrp2ehqa7StmKK0C0gXWrfjmvhlNnE4epqVjTc3g==
+	t=1797440538;
+	b=Jo/n/7yfOmYHLaLM9TlMX6VzN36s+3oT1V8KzeLbSTn1fsJIe4X31tBG3nXnQM3rKaHy
+	 ReeR9fX+AUSp7nx7xTnEeyzf4l72vu0dlNFWyAfsU214oJpMMWQuApR7j97Vf6BIfInTT
+	 b35Zd3iBN4H8svLVeSP9ecNZsDYryO1yxy/0zfJQJ1rG52HTfFKV6PTHpnkhGNsmcoF/s
+	 g/zLqVgwZ6GjTakY9xynslK1gd8/l5EaCnVrYQGxam5MAUHBY1ob3lNr/uh82iSS9cbwJ
+	 VAau1pdTNbe+EKKMH+FYaAEABJWDQYM0nV6Z5CgwXpLHBMvlq4UZ17ZCW+Gf9StFISA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440538;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=m3WR/4PhXfUPjsOCapZnZXxELC/XHpPTjKWMehwFoyQ=;
-	b=DCSGJZmJZgzr/ChWsBE8TujejU3lXrNLYhSaJCW1qU4ebD9QrDOdOk3wwmyU0fLDggp7
-	 +fgIjRyA/kHxVja0GMaDA3Xn6DNKrrFE3uPppjJzE3yv8zt9gpN/qIuKfDg4/eZYEmdYI
-	 aYJSzrQBbgELtZ2kvnoN5GgH5cHE8G3mmxeZ971/UMLa/i/fBZbhisLPHafAXXmHzXXz+
-	 CKKAqNsxkGc8c6n+K4qO27d/Pb4bsdSVDXS1ZyPc31M+8MLmuMe7lOZ8CY5YHcIwegmtX
-	 SSjJu1bt5TaW9yVtY++BuhCkDINcatkEAOVabno7FZYC0UOUhP+gWu4Lx8YMYbwgspg==
+	bh=UOckCMYpJNGRYLnLGw1WuARdTSB1w8z9b1Hx0cR2lUk=;
+	b=oWs+mUveXtvGYQ13N3B9GewNIeTHAmUFJqvaXaxVxaDEW2uHevkBayfjPO2Y79k4akCV
+	 BIxvey5SFDair1TLQhkQuJoqztWuiS2VXPkzcGmYW5VcjkVMbOl2kJrabM4ryITTyTHoA
+	 S4GaLW20OTgEI5onQMlC/r27h9JWxeKycMF4/AzBU2v98CZ9TrZr7bZRq1U9GGSf+sROT
+	 rSOqOjqJVFp0TGUM2+IYLI7FArZpxPVSWmH57yPOYINbJlS3DU5MVhmjTg1tdCc6hL1+s
+	 uGIZYGIuYctFsLd3LWg1b31UElJOk1pGj/V+yaeyUUW3BMydj0dnOhUQNQTc+3SruBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hD6CkBe9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="MEt/g6D/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3470606A337;
-	Wed, 16 Dec 2026 17:02:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6980E606A320;
+	Wed, 16 Dec 2026 17:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hD6CkBe9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00BFB1F01562;
-	Wed, 16 Dec 2026 17:02:14 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=MEt/g6D/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BBCE81F01569;
+	Wed, 16 Dec 2026 17:02:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797440535;
-	bh=m3WR/4PhXfUPjsOCapZnZXxELC/XHpPTjKWMehwFoyQ=;
+	s=korg; t=1797440538;
+	bh=UOckCMYpJNGRYLnLGw1WuARdTSB1w8z9b1Hx0cR2lUk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hD6CkBe9D7B4cxf0ENxndg/wqwPqFq2ZWlxwSQe99Io42f962ZIUqu99mW3dUFXnu
-	 wEMPaKXOpT19b0fIiu911OHHUlr2KRlVqOTzcWrvnpaVmepQwoPrxgS9UdUozLsQFH
-	 XXDvME+9mXnyBlgMyrqXp815DbiQdSs1SlxuxMT8=
+	b=MEt/g6D/9cqJIoLRCudw9hK63zOfZF7ZhdvLiDsFyO9jyjZ8Ew3IK8kINMVlwWLBx
+	 PVJn9zuARecdywEFWugmw+hJWnaZXmQiof3Ye2DQxstWNxIJGNjYM5m73kStrwU7qC
+	 dwdFw6MctN70BdPhwXCMpfmrqe0V0UQWEs49DH20=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Johannes Berg <johannes.berg@intel.com>,
+	Mohammad Shahid <mdshahid03@gmail.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12 096/747] wifi: cfg80211: unlink hidden SSID members of the merged BSS on CSA
-Date: Wed, 16 Dec 2026 15:42:46 +0100
-Message-ID: <20261216145308.265833938@linuxfoundation.org>
+Subject: [PATCH 6.12 105/747] tcp: fix division by zero in tcp_cong_avoid_ai()
+Date: Wed, 16 Dec 2026 15:42:55 +0100
+Message-ID: <20261216145308.501207578@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -68,68 +69,46 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Kyuwon Cho <kyuwoncho18@gmail.com>
+From: Mohammad Shahid <mdshahid03@gmail.com>
 
-[ Upstream commit a0f515842cdc5fd690b6251ac3a7adf5f79f335a ]
+[ Upstream commit 19727ac1afdaa3dac66e0f75daca7c3d156e1ca9 ]
 
-When the associated BSS moves to a new channel,
-cfg80211_update_assoc_bss_entry() gives the IEs of a matching entry on
-that channel (new) to the associated BSS and unlinks new. If new is the
-beacon entry of a hidden SSID group, __cfg80211_unlink_bss() refuses
-while the group has probe response entries, so the WARN_ON() fires and
-new stays on the list. The probe response entries keep sharing the
-beacon IEs that now belong to the associated BSS, and read them after
-that BSS is freed:
+The tcp_cong_avoid_ai() function divides tp->snd_cwnd_cnt by
+the argument w without checking whether w is zero.
 
-  BUG: KASAN: slab-use-after-free in nl80211_send_bss.constprop.0 (net/wireless/nl80211.c:12959)
-  Read of size 1 at addr ff1100001428e61c by task test/115
-  Call Trace:
-   nl80211_send_bss.constprop.0 (net/wireless/nl80211.c:12959)
-   nl80211_dump_scan (net/wireless/nl80211.c:13105)
-   genl_dumpit (net/netlink/genetlink.c:1026)
-   netlink_dump (net/netlink/af_netlink.c:2360)
+Since w is an unsigned value, the condition tp->snd_cwnd_cnt
+>= w does not prevent division by zero when w is zero.
 
-Unlink the probe response entries of new before new itself, and clear
-their beacon IEs, which they no longer share with any entry.
+The function is also exposed as BPF kfunc through the bpf-tcp-cc
+allowlist. The BPF verifier does not enforce a nonzero value for
+this argument.
 
-Fixes: 0afd425b1b64 ("cfg80211: fix duplicated scan entries after channel switch")
-Signed-off-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Link: https://patch.msgid.link/179538424838.2896923.3237950934209281172@gmail.com
-Signed-off-by: Johannes Berg <johannes.berg@intel.com>
+Return early when w is zero to prevent division by zero.
+
+Fixes: e78aea8b2170 ("bpf: tcp: Put some tcp cong functions in allowlist for bpf-tcp-cc")
+Signed-off-by: Mohammad Shahid <mdshahid03@gmail.com>
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+Link: https://patch.msgid.link/20261126164150.8838-1-mdshahid03@gmail.com
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/wireless/scan.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ net/ipv4/tcp_cong.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/wireless/scan.c b/net/wireless/scan.c
-index 36bc1ae69c7e5..ab084752cdd0e 100644
---- a/net/wireless/scan.c
-+++ b/net/wireless/scan.c
-@@ -3389,7 +3389,7 @@ void cfg80211_update_assoc_bss_entry(struct wireless_dev *wdev,
- 	struct cfg80211_registered_device *rdev = wiphy_to_rdev(wiphy);
- 	struct cfg80211_internal_bss *cbss = wdev->links[link_id].client.current_bss;
- 	struct cfg80211_internal_bss *new = NULL;
--	struct cfg80211_internal_bss *bss;
-+	struct cfg80211_internal_bss *bss, *next;
- 	struct cfg80211_bss *nontrans_bss;
- 	struct cfg80211_bss *tmp;
- 
-@@ -3432,6 +3432,15 @@ void cfg80211_update_assoc_bss_entry(struct wireless_dev *wdev,
- 				rdev->bss_generation++;
- 		}
- 
-+		if (!new->pub.hidden_beacon_bss) {
-+			list_for_each_entry_safe(bss, next, &new->hidden_list,
-+						 hidden_list) {
-+				RCU_INIT_POINTER(bss->pub.beacon_ies, NULL);
-+				if (__cfg80211_unlink_bss(rdev, bss))
-+					rdev->bss_generation++;
-+			}
-+		}
+diff --git a/net/ipv4/tcp_cong.c b/net/ipv4/tcp_cong.c
+index eba40a8ab3fa1..c53392f8b8650 100644
+--- a/net/ipv4/tcp_cong.c
++++ b/net/ipv4/tcp_cong.c
+@@ -471,6 +471,9 @@ EXPORT_SYMBOL_GPL(tcp_slow_start);
+  */
+ __bpf_kfunc void tcp_cong_avoid_ai(struct tcp_sock *tp, u32 w, u32 acked)
+ {
++	if (unlikely(!w))
++		return;
 +
- 		WARN_ON(atomic_read(&new->hold));
- 		if (!WARN_ON(!__cfg80211_unlink_bss(rdev, new)))
- 			rdev->bss_generation++;
+ 	/* If credits accumulated at a higher w, apply them gently now. */
+ 	if (tp->snd_cwnd_cnt >= w) {
+ 		tp->snd_cwnd_cnt = 0;
 -- 
 2.53.0
 
