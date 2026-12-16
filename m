@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407998;
-	b=vk8ei0wLw4PO2Lajd1uUT0ctX2NUtFMTg6JSHPak1pPeBwFVuk1/ESAugE9TK3qr1sT+
-	 LLCdV1CXn5G3nE5PUgpvis5FWNtf6DxlT5hdhJQ+qY37ZIL+6oiRqbHbusKgvyPI6yM4x
-	 sNlVhATiJq70gRtYRYWeYeDJCG609Bba360cDfvORTC6la6uJwCtL65qeVXI+K79BtZVp
-	 WpcIHGqwOUMT+rI7hbHAMN4wO1zHwxyA3KWa+YPWMkaL6g5RtQbG06kGW1b8gL1f4W0G2
-	 qME0y/kbXsPbNX/giw97qJL/shH7NKaFogEA3DMzyI+c7vFaQm3qmresf7WfuEoUZ0w==
+	t=1797408003;
+	b=DRDJ0SGjBUYNV5IqtW7U1LIxpBZIrgzJvZrYdDJjwaRN4UBtGVixl4quxGnapVy2Jxfh
+	 cOgiNA7NY2WUbxrvYC+T2sZpDyvzbTHPORKZc+f51rP6Jm89Zqxc+qrZlTGsyBspRtVv/
+	 /kXnrnCsBMihNuDvmkob+0uXGJSWMbUL4vFN+5tCCTAXBhoHxvfpT/qOmuKE2rpURe4Ka
+	 IZZj9Jvn1nGGgvquNkrYBVU1rniXvX02ultshsxWnXm+YtiSnGBbbyqu+vSHY/WQiNmlW
+	 B5g4DJc6J20Jru+gWLmzoeldUb2YhOX9f1hmycN80hkByQpWkBtIbDpgghDQ8Ha+r6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407998;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408003;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=75YUA2+sCalPaN6gucleI9PZ11h+mqLmUcHB8P65pO4=;
-	b=Vs6jqs5Uc3PtnA47DLc4Sc8Lhx/RJxGQ/582SMC3pobm+pOL8MpW6eQ+DybPPxK8DwxQ
-	 axevLj7RoX40PrPNX50HodcgttVEKCVUdSkr63RzkwKPyUX42E3CWdTVPZavUAuhpLf0L
-	 mkk+A+TMkPqDZiJA5Q6DeAcsRxe+CSJhBArOr4Z14alJ8sIC1uihdM7eh6j+7xx6N8ZI9
-	 jgoKeZl/V/lNme14y83zgMzkbjMc1jAP1yQ6cyyQ3s15J6e7g+y/kRt7RPYg6eI24zat3
-	 2b8ajXsakWImN/88Pg0HyGMcBqidN5mt6LhQwtL21/QvqyqRBvwg97CsFeAmvpn9XHQ==
+	bh=LNWBvWy/+WDw4cloGf3ToF+Yrog4ZFiSmI2Uo6oddHk=;
+	b=yi39jkIogWigmLoHXYfdkT+eSDJTLsw4gW6ENyRU9LHmXexYIR0iHuhSrGOXA7y/0RW5
+	 /47jHcaMsmyP4bzpGRHdBv/XcJFCIgtgFaGac6q1L27A+dbTunZdOJiuAfKpqZTcjrxtw
+	 egHb7NkDPMcX6hV+SWCv8PDIKgkt6i8ht+pkl8b6vtm/i7tq/stcUbPsdBHCrGRDJgy/p
+	 zpeRXEVW3kQU0R44Oq49y9KpIej56ggNf0D7YKn/bJx1VlAFb80DM/QvS5NSkEZZ8c7TC
+	 PSX2fHt/3FPDjJMVKdpHSeADqEGjk5+tcTlRe77obeFiqlzmTfPoAneemDVWfwIpQBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QjDaltK9;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="a/KsEsbG";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B126606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 07:59:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE470606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:00:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=QjDaltK9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F15C1F01569;
-	Wed, 16 Dec 2026 07:59:57 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=a/KsEsbG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37EBC1F00936;
+	Wed, 16 Dec 2026 08:00:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797407998;
-	bh=75YUA2+sCalPaN6gucleI9PZ11h+mqLmUcHB8P65pO4=;
+	s=korg; t=1797408003;
+	bh=LNWBvWy/+WDw4cloGf3ToF+Yrog4ZFiSmI2Uo6oddHk=;
 	h=Subject:To:Cc:From:Date;
-	b=QjDaltK9/LBnrdevrC0eOQVFqIN3ywiFNQdohTQDyRYM9hZuSQPqcs1Sd/tVExwtw
-	 FXZCD46HF3Tvc9700nj4bT5NfzIoosG5R8769sVxO7lbqNjCsShBCRRzV+7IB1TVXc
-	 GEE4EaDQp6ZhyWkkdoEsZl4KCJnTbftCODK4ZM+8=
-Subject: FAILED: patch "[PATCH] Input: stmfts - fix i2c_smbus_read_i2c_block_data() check in" failed to apply to 6.1-stable tree
-To: lee@kernel.org,david@ixit.cz,dmitry.torokhov@gmail.com
+	b=a/KsEsbG0rVnlzrMcY2KglrOAuMnNeVCe7cFoN99DL0ycODzLDrWNwEvvPFYabHLk
+	 UdBlkLwv5tm7eERCsaGUR4Ixi08rMT2enEHLVf2aIgXsn0uZND+l9pG38uvNPDWgtV
+	 pcQmiqAJZecXu8jGEZ/ovuDNH4RFB9DoxaEvob8o=
+Subject: FAILED: patch "[PATCH] Input: sx8654 - check SX8650 status read errors" failed to apply to 6.18-stable tree
+To: filipp.dunsky@gmail.com,dmitry.torokhov@gmail.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 08:56:28 +0100
-Message-ID: <2026121628-refining-evade-a5ff@gregkh>
+Date: Wed, 16 Dec 2026 08:56:35 +0100
+Message-ID: <2026121635-okay-cartel-8052@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.1-stable tree.
+The patch below does not apply to the 6.18-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.1.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
 git checkout FETCH_HEAD
-git cherry-pick -x 82ebdcc2716d4d21acdc61fbe76bd3368f645148
+git cherry-pick -x 55909e337adf86980e616ee1f284751f50959663
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121628-refining-evade-a5ff@gregkh' --subject-prefix 'PATCH 6.1.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121635-okay-cartel-8052@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
 
 Possible dependencies:
 
@@ -79,45 +79,45 @@ greg k-h
 
 ------------------ original commit in Linus's tree ------------------
 
-From 82ebdcc2716d4d21acdc61fbe76bd3368f645148 Mon Sep 17 00:00:00 2001
-From: Lee Jones <lee@kernel.org>
-Date: Fri, 27 Nov 2026 20:09:59 +0000
-Subject: [PATCH] Input: stmfts - fix i2c_smbus_read_i2c_block_data() check in
- status sysfs
+From 55909e337adf86980e616ee1f284751f50959663 Mon Sep 17 00:00:00 2001
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+Date: Mon, 23 Nov 2026 21:41:46 +0300
+Subject: [PATCH] Input: sx8654 - check SX8650 status read errors
 
-i2c_smbus_read_i2c_block_data() returns the positive byte count on
-success or a negative error code on failure.  stmfts_sysfs_read_status()
-checks if (err) and returns err directly, so a normal 4-byte read
-returns 4 without formatting buf (exposing unpopulated sysfs buffer
-bytes), while a 0-byte read formats uninitialised stack memory.
+Keep the signed return value of i2c_smbus_read_byte_data and reject
+errors before testing CONVIRQ. Truncating an errno to u8 can set the
+conversion-pending bit; for example, -EIO becomes 0xfb and causes a
+channel read and potentially a touch report after the failed status
+read.
 
-Return negative errors immediately and require sizeof(status) bytes to
-be read, matching stmfts_read_system_info().
-
-Fixes: 78bcac7b2ae1 ("Input: add support for the STMicroelectronics FingerTip touchscreen")
-Closes: https://sashiko.dev/#/bug/linux-bd87edf0-6f79-4318-8780-d69205787e7d
+Fixes: 43df039c6d92 ("Input: sx8654 - add sx8650 support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Reviewed-by: David Heidelberg <david@ixit.cz>
-Link: https://patch.msgid.link/20261127201050.3532488-6-lee@kernel.org
+Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+Link: https://patch.msgid.link/20261123-b4-sx8650-fixes-v1-2-b82a881b971d@gmail.com
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-diff --git a/drivers/input/touchscreen/stmfts.c b/drivers/input/touchscreen/stmfts.c
-index 972687797f82..aa6afc559ace 100644
---- a/drivers/input/touchscreen/stmfts.c
-+++ b/drivers/input/touchscreen/stmfts.c
-@@ -455,9 +455,12 @@ static ssize_t stmfts_sysfs_read_status(struct device *dev,
+diff --git a/drivers/input/touchscreen/sx8654.c b/drivers/input/touchscreen/sx8654.c
+index 1866e999c96a..902b794da748 100644
+--- a/drivers/input/touchscreen/sx8654.c
++++ b/drivers/input/touchscreen/sx8654.c
+@@ -130,8 +130,7 @@ static irqreturn_t sx8650_irq(int irq, void *handle)
+ {
+ 	struct sx8654 *ts = handle;
+ 	struct device *dev = &ts->client->dev;
+-	int len, i;
+-	u8 stat;
++	int len, i, stat;
+ 	u16 x, y;
+ 	u16 ch;
+ 	u16 chdata;
+@@ -142,6 +141,9 @@ static irqreturn_t sx8650_irq(int irq, void *handle)
+ 	stat = i2c_smbus_read_byte_data(ts->client, CMD_READ_REGISTER
+ 						    | I2C_REG_SX8650_STAT);
  
- 	err = i2c_smbus_read_i2c_block_data(sdata->client, STMFTS_READ_STATUS,
- 					    sizeof(status), status);
--	if (err)
-+	if (err < 0)
- 		return err;
- 
-+	if (err != sizeof(status))
-+		return -EIO;
++	if (stat < 0)
++		return IRQ_HANDLED;
 +
- 	return sysfs_emit(buf, "%#02x\n", status[0]);
- }
- 
+ 	if (!(stat & SX8650_STAT_CONVIRQ)) {
+ 		dev_dbg(dev, "%s ignore stat [0x%02x]", __func__, stat);
+ 		return IRQ_HANDLED;
 
