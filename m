@@ -1,116 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420391;
-	b=f+v2VLEpoUcizwZCvUGzVsWdPqYqqZG9ZCIY6PvrgDcAt+TR8ApQ2LmxEjhjPNE+g/Pw
-	 N3kPfDgRecqKTrm0Gifh1nT6H6Tjixnvu2VUJ67hTxZw2Bsq9Cuf4C9aWzurdPUB2Md/+
-	 0yQo8EtMgm3JzKwlppMoy44BQHmI2LK79zx9oKrqHnHRgiU+iJbzm1dWiBXLk1dhHIOwT
-	 EYq4IYl/0vmdBRdwbUirgVrqjvHlADfJ//GgDesnVvlgJBx4WGZTRwUOfAG2jtHJZ4Izk
-	 oafPSjRxEMlsE7vG7UO7CmB+lpsKSx8ZxXCtKQdMR7ZPaGNnS1/INySJE5sbM4Pk4jA==
+	t=1797420514;
+	b=IiSVSuA/JnskK8PqdjEnCvjaGzUPOXNIxbd6bN4SSYyaIXA6l1JfbuLD47CUyc0k+PuR
+	 XLrhriQ0LDAKfKkDLKus/OCW6J/wabav6uFPo8Xb6uK5SufAc1xMDRo694qTVwAiWc0FC
+	 7uX/r0HkbCIkKI1HLm0ypIcRvQA2U5vInDu057Z8AtZI4uwy6Vv++RKBEjtlBs9DmmqRA
+	 lPJHKxqdxegPNH8wBalZlE2ko/pX8YvqiZM1uO+fOSN+f+Rh6e6xKdS292LKjCUz9HaiL
+	 aRw9fkKxtsQN0tNRk7Z4NiRWDEYorJJ9LK6g2bBUq8aTrXHD09Q+LpZvQpijM5PgEzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420391;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=V3oXFEwIdSDPzDr+JeIIG8IdkEzNs2fR2JkcGMEDL84=;
-	b=fYvnluUJp7HMCQiXHRkAsZph8b2nX5XNDSvin99DRLIuLHiqg7f6ePkf3l/oYUl/f0Cg
-	 KGY20YQqoNwiOOE7ETCainE23GQVVx7goRh3lxH5O69hHkud2wuzZUbdMCYfCHOMUQMI8
-	 bWnLtafvlPz2k33IT+HjRF7bDsLNBxe2BBu2F9VhF5kgk4xPNG6ndZHkTGSiS+FmQdrd7
-	 YmZ4VZk2+k8cj5YBEF/MX/+J36AO1Dw9rLhOJ5gxU6Tgnsc3L2jTsNlEO+59jIRgBlRne
-	 6t//sIRTfP4deH5DyDixoexrES9oNKrkcuUOzW2j1YGe3tzVZ6a/aT6ig0eKqz4M7bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420514;
+	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=5Ib+3kn5RBHpRzhDMly8bRoay6l/c1A3MSQsmCuuK1c=;
+	b=1ZxZsuiBEb0XXUsUsrYSNoxnaMntd8Ojl4UBR6dJ1khjv9q/bPwLqmbqu9EVDKhdwppo
+	 kf//9PTXrr/GpRwi1p9qJ2YjHA+uxhLzvg5V1tvkM98Ri6JboDa2DXGIGeJZGhH1wparz
+	 dEa510kPJ79r9cnOrl0P1XAEwvJi2Y5r8dAV89XD4xbcumrmbEinVXXUodNAwWP4bH/TB
+	 GjDNXkgfVJPof5KMyvqNHkyOM3OFYvk/5oOAjC0tLSADAgBBXxuEHXjsLjf3U4P1P8B30
+	 FYWmv3P3mR0hdOS5Wu3z1VmOHGk9iSzebj4KJI8HFXJrH/eJRvG31zuTPKVcm4N/7Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=gjmuoAs+;
-	arc=none smtp.remote-ip=209.85.217.98
-Received: from mail-vs1-f98.google.com (mail-vs1-f98.google.com [209.85.217.98])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y62jecaj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFA1606A327
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:26:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CFA1606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16E44606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:28:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=gjmuoAs+
-Received: by mail-vs1-f98.google.com with SMTP id ada2fe7eead31-7db06eacdd2so628045137.2
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:26:31 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797420390; x=1798025190;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=V3oXFEwIdSDPzDr+JeIIG8IdkEzNs2fR2JkcGMEDL84=;
-        b=EXYlW6kMyvtk2NjnpvVHN4Y+jPh18Oqk5PVONO+UkSMP9nX9YATUw4kYKx90MojO30
-         ew0/qhvsBLsIYYJjUMxImWTHKZBig1TUDsNXcqlYK2S5TGtbLPh7JPA6InZ30YgLXcFO
-         W7oa6KMvV0LVZclMYaaJCYaAWO7Ix8K3Q44PKTCMvwLfwCBPuBbJgfSEXx6AbkbOJlcb
-         pCvZLJPoEDNFriqmZ3Kd0zweR9rMJYhP7x+3i+xgAlnRt55s6xhpLP9oCjzZ5hyDxdpc
-         NDw5dz0K7AOcOui+0ZAg4izQoCJ+X9cF0/DhkkB6cMMFRcchcqHQ/55Dajwo1zINpJtU
-         Knrw==
-X-Forwarded-Encrypted: i=1; AL+hErGGsjORBRIItmsCnfjOHCEXqRIy9L32XDLnoahdyjXfoQVl2emSjbydqNsoAeWuP7BjPYUO6E0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF3Xc0QGvyt+unOhvG5/mFp2scPJvHO1EPoT4w8wVQV8pJ5wKdY
-	PcwCV8M0LvQDVgF0hCvSrDVv2TtDYK4ZUlGL8iv9ejFcnRGJX4ciryfYYBVP5QixvtIK0zgnQ1z
-	eyQHo9/i34GR+yYZpQehQ8S+jAodrKbyaXTNkr0KltYa5iT+iu5TG0gAz8DZeqCGIDllCCNzIt3
-	+IqGqWAgBWDEyIErKlT48vLgDmZunudyxBRrk5X3e7rj0XGGswz9SuvMoXsRH0u3ERAhmUpnUiW
-	ekDwau+NNeGdsKjaA==
-X-Gm-Gg: AZFdTZeOA2UAtfJw5k2m/kp6FDrqyYRWDB6S+Qh7UKoirBi0U4h9e3RBD3mexRSVXmq
-	ocQxVEKc0io4B8tqbhwl1ZcQ3NmNKpZ8R8cRMq/U1w2GQi4OPNY0OBwRX14GQ5dOihtYZtRFzJf
-	6c7NsLmTCTnDzYOobuDXUfLOphMcpgEwKu7VsJWDbj3WOnaZefr31s394nswulFUU3PtKjVK6IB
-	OUDxMJZHXA6LI/fhWmb0wqdVd37jgRL48iQ2MEhkNnpRX0x3RV3VVLykhf91JosLl14TYWqu4si
-	jVZ3WZYEFog/+fXdcEVRKznWkBRaEnCA09Gg9zVkQfu6AYjtG7rFligidZzSTZSWOGNWAiCyn4D
-	hxVmu70NQTWa/368knV0vEc0CXe6eG5PdOm7LFD3N25nafCZ5Br9nTXZeP3CjtEyBk0o+rKbzKA
-	==
-X-Received: by 2002:a05:6102:5123:b0:7d6:864a:5523 with SMTP id ada2fe7eead31-7dbd046341fmr921678137.27.1797420390146;
-        Wed, 16 Dec 2026 03:26:30 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
-        by smtp-relay.gmail.com with ESMTPS id a1e0cc1a2514c-9a16fea7d68sm279391241.0.2026.12.16.03.26.28
-        for <stable@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 16 Dec 2026 03:26:30 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-382af5cfc58so4425492eec.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:26:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797420388; x=1798025188; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=V3oXFEwIdSDPzDr+JeIIG8IdkEzNs2fR2JkcGMEDL84=;
-        b=gjmuoAs+OAgfh7J40h9ezvbuPUB08hI3JDjrz67hsrDjfKgt9yUxi136BFRjGb8sJe
-         f36KvhXiqb11dR9OFWwBYVoaN9m3V4H3XQYYthnPYh6OVWQ8JX/JRTTOZCN7EzKtLFP3
-         O++sI+YlYJOF/0EafK5ye//MTCbsRPZPDC/vs=
-X-Forwarded-Encrypted: i=1; AL+hErGJDynVeYwoy520RNzJnoeziMBtfp75s8z6E+ZbscgpVmeLFATH/T++jflLlfChmHoweim/T+Y=@vger.kernel.org
-X-Received: by 2002:a05:7300:3249:b0:385:774:fb23 with SMTP id 5a478bee46e88-38a545dce11mr3389846eec.6.1797420387889;
-        Wed, 16 Dec 2026 03:26:27 -0800 (PST)
-X-Received: by 2002:a05:7300:3249:b0:385:774:fb23 with SMTP id 5a478bee46e88-38a545dce11mr3389561eec.6.1797420383276;
-        Wed, 16 Dec 2026 03:26:23 -0800 (PST)
-Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm12435628eec.27.2026.12.16.03.26.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:26:22 -0800 (PST)
-From: Arend van Spriel <arend.vanspriel@broadcom.com>
-To: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Cc: Hector Martin <marcan@marcan.st>,
-	Alvin Sipraga <alvin.sipraga@analog.com>,
-	Russell King <rmk+kernel@armlinux.org.uk>,
-	Kalle Valo <kvalo@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	linux-wireless@vger.kernel.org,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	stable@vger.kernel.org,
-	Arend van Spriel <arend.vanspriel@broadcom.com>
-Subject: Re: [PATCH wireless-next] wifi: brcmfmac: pcie: Do not leak Apple board type strings
-Date: Wed, 16 Dec 2026 12:26:17 +0100
-Message-ID: <20261216112618.2011275-1-arend.vanspriel@broadcom.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-s2p-d63-v1-1-9d6aa775e58d@mbzuai.ac.ae>
-References: <20261201-s2p-d63-v1-1-9d6aa775e58d@mbzuai.ac.ae>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Y62jecaj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636071F01562;
+	Wed, 16 Dec 2026 11:28:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797420513;
+	bh=5Ib+3kn5RBHpRzhDMly8bRoay6l/c1A3MSQsmCuuK1c=;
+	h=Subject:To:Cc:From:Date;
+	b=Y62jecaj0To+S8fEuUDEdVXvWGBC3LPOAhTkQgdfz+nCv0MQ4w66rVgAgyyRM+0Mv
+	 MO9nM+YMvi3Evu/p1VLM/wUbQkyqnfeOLIodZJPEu5J0IDN4gexXp8oW5V0b981E2r
+	 0NMog1VaPhyGNmJNuZIZTnDBYpkXwWHypi6c4wq0=
+Subject: FAILED: patch "[PATCH] nvmem: retain the provider node until device release" failed to apply to 6.18-stable tree
+To: james.hilliard1@gmail.com,gregkh@linuxfoundation.org,srini@kernel.org
+Cc: <stable@vger.kernel.org>
+From: <gregkh@linuxfoundation.org>
+Date: Wed, 16 Dec 2026 10:44:56 +0100
+Message-ID: <2026121656-poncho-cradle-bc47@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -120,23 +51,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Tue, 01 Dec 2026 02:56:23 +0400, Arina Kharlamova wrote:
-> The strings only depend on the board settings, which come from DT,
-> ACPI or DMI, and on the OTP data, so build them once with kasprintf(),
-> keep them in brcmf_pciedev_info, and free them together with it.
->
-> Fixes: 6bad3eeab6d3 ("wifi: brcmfmac: pcie: Perform firmware selection for Apple platforms")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-> Reviewed-by: Linus Walleij <linusw@kernel.org>
-> ---
->  .../wireless/broadcom/brcm80211/brcmfmac/pcie.c    | 92 ++++++++++++++--------
->  1 file changed, 60 insertions(+), 32 deletions(-)
 
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+The patch below does not apply to the 6.18-stable tree.
+If someone wants it applied there, or to any other stable or longterm
+tree, then please email the backport, including the original git commit
+id to <stable@vger.kernel.org>.
 
-Regards,
-Arend
+To reproduce the conflict and resubmit, you may use the following commands:
+
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git checkout FETCH_HEAD
+git cherry-pick -x 9ac1ad9f9554c88ddfddb29f268387a4314575f9
+# <resolve conflicts, build, test, etc.>
+git commit -s
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121656-poncho-cradle-bc47@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+
+Possible dependencies:
+
+
+
+thanks,
+
+greg k-h
+
+------------------ original commit in Linus's tree ------------------
+
+From 9ac1ad9f9554c88ddfddb29f268387a4314575f9 Mon Sep 17 00:00:00 2001
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Tue, 1 Dec 2026 23:26:50 +0000
+Subject: [PATCH] nvmem: retain the provider node until device release
+
+An NVMEM device can outlive its provider after unregister. Take a
+reference to the configured OF node, or reuse the provider device's node
+when none is specified. Drop the reference in the device release path
+so the node remains valid for the lifetime of the NVMEM device.
+
+Fixes: 1333a6779501 ("nvmem: core: allow specifying of_node")
+Cc: stable@vger.kernel.org
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261201232657.537736-4-srini@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index c54d57e4bb4a..be7c046b703d 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -569,6 +569,7 @@ static void nvmem_release(struct device *dev)
+ 	gpiod_put(nvmem->wp_gpio);
+ 	nvmem_device_remove_all_cells(nvmem);
+ 	ida_free(&nvmem_ida, nvmem->id);
++	of_node_put(nvmem->dev.of_node);
+ 	cleanup_srcu_struct(&nvmem->srcu);
+ 	kfree(nvmem);
+ }
+@@ -974,9 +975,9 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
+ 	nvmem->keepout = config->keepout;
+ 	nvmem->nkeepout = config->nkeepout;
+ 	if (config->of_node)
+-		nvmem->dev.of_node = config->of_node;
++		nvmem->dev.of_node = of_node_get(config->of_node);
+ 	else
+-		nvmem->dev.of_node = config->dev->of_node;
++		device_set_of_node_from_dev(&nvmem->dev, config->dev);
+ 
+ 	switch (config->id) {
+ 	case NVMEM_DEVID_NONE:
+
