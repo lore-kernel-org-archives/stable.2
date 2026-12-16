@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413778;
-	b=37p/5gM1G8QRN9CXCP5vpv8sjz5M3IRcjqN9uYdpoi3fEU3XAncxtl1fOBblwfX4MwtS
-	 HKOF9qhGitxOG1OkfjUTdDuEWEwEn7ZEJ0GjxrWoOy539kqQ1o7TwkhT0wWJisZ4RH4TI
-	 ttBenbKXLAvPp6Z5TbkGfnuGbcQjNj6TWiwnQpE87YT38CB05zAK3jSYIdN/fTk+IVZEe
-	 XUq7LHYMNA7sZtbrKz7AW/BCEJ4Ma/iFH2JWXSqoDjIZM8U1CHFhLFM4PRto0udJ7CSYc
-	 3QsThFPvGCz0jXIecS1dJ/9SxfQuB/5cT9p/NXxEh+gvBK17XoCRI9wkOk2OxHcfayA==
+	t=1797414824;
+	b=VcJ67Q7v/lMlTy4j3XklBOHCC9q4KOWLSEkGauaO0lMrtL26YiWPL2VxR1+JZjb94XH3
+	 gZnl+Aor2NlQfTo1duEnOnKUAzGcnX1NxjyBBkkZuoNNf8MTlBX/AIVLVnjnNXywH7l4S
+	 8iOUhIFvgn/eIlGKgr3nPeqt5aOKKDI7NzgNQAznQ/SrLzZffybzBlH4xS2U2opFtZ1bY
+	 WttuCtyl/TWO2cgSrPVHFPkEgN2ID8vjCGd3jfC3Xq71YkE7viiwi2TapGGssmoXH65b9
+	 Ae9PYJbbQlpPWMNXsNzigIlulsIZCeYVmOKIPckVgI1Wjg1pTsgWDL8z74RA5YMgZJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413778;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=FQv1fPGZsyK1ajywhUyeAtWGm8tBQzLIKRAeFuYf+zk=;
-	b=NHQHIFpesPHm0/Psp/6qe1koqiF7cvwX4Uzexgdln0a6Dq9Xixm8/w00fVKLYeAgXv4y
-	 up2ZZGyrxeX4PQpIz2mNS/DuBbn5eorKPqNJ18sqFKGXn5UNeeGgj6QG+Cd+TZDJ3EP+8
-	 DBwcrIyHg+8hf+uCcyUA54dUXa2bQDeLozY+2xTilXpEtiL2YnxEZkjKf73qIK9Pu5H/3
-	 /OJ6aK3aP7GStSZ7odt5yD6h0KzlYpyk9LPyAjq/FSdzDmIJD3yyQBfcHsVvoqpL6BYMv
-	 2MqX2//XBV+F3MF3tga2imvRakjMeFopq7wmdUCQDZuUUKxTHlnYcfLD4M5LfFt89uw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414824;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=LXkGJQM20O8z3w6xPs6LGgWvpu30dVxNmD5Yx4uyR0Q=;
+	b=R9UsXnAVz8CRZ8uYiD7qGXnqtbpq0bQaPtVQHAvfcNfFI6T6CC28WThfsWqNdlgW9AHd
+	 E1+6JvNvB65bEiwhtS3m5sqcmITNiOSB47aCrC9qwab2bLe4k+CmrbbT6x5Lm0H6BvXMI
+	 Ah2MGyoqsRAwaKJaeOmztf7CRJKf5oqcOQ7TXJ288wWXjh5B3cnort2lk1eCviRwq5iB5
+	 W0ov5Umva684vu5tdhA0K5vW3Broj9kzlODDYmB2cyWmp5r4ce+eMzpbBAif6ON8fwCv8
+	 3xWrjBWV8hQiC98XbkVGUWtRE0wtZB/M9MGYuB7wCFx9VsKAeaoiGb/GsVCJ0bYgv5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkmhYLfW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=igalia.com;
+	spf=pass smtp.mailfrom=igalia.com;
+	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=W2jw77dh;
+	arc=none smtp.remote-ip=213.97.179.56
+Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE148606A324;
-	Wed, 16 Dec 2026 09:36:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B300606A31F
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B300606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XkmhYLfW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB2A01F00936;
-	Wed, 16 Dec 2026 09:36:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797413777;
-	bh=FQv1fPGZsyK1ajywhUyeAtWGm8tBQzLIKRAeFuYf+zk=;
-	h=From:To:Cc:Subject:Date;
-	b=XkmhYLfWLa8xOzHWvZEB7qCnVhJn4kY3i2R6EjXBHGByxEdPg/vuhMVMeNiGwwXOp
-	 LwtbIWO2RIsbpJnnEHVoPB8/ONAWPH2UuJkPFWp5mCGXCwmZWPJnnoDJM37LzwM29/
-	 5FBpl2duONez4+dSV5Tn4G1e3luN8BIdarTmLKB1tI3kZ2oT3gCnvA78N3A3U08K7E
-	 +QL5QMUo9BA6PWMsFsWACsI/AB643XOEquO4cVo99dseLk2Ys70NODSgVn+/gYeJQw
-	 M8wz36N5zxmKwWoCMFZAxnzfH6vC9y0eeq4Er/zzvbuonKk3rqL+WwB3csQdTVkfMf
-	 JJzNH1r6Jsy9Q==
-From: Chao Yu <chao@kernel.org>
-To: jaegeuk@kernel.org
-Cc: linux-f2fs-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Chao Yu <chao@kernel.org>,
-	stable@vger.kernel.org,
-	=?UTF-8?q?=C3=96zg=C3=BCn=20K=C3=BCltekin?= <ozgunkultekin@gmail.com>
-Subject: [PATCH] f2fs: fix to validate blkaddr in f2fs_write_compressed_pages()
-Date: Wed, 16 Dec 2026 09:36:11 +0000
-Message-ID: <20261216093611.3963702-2-chao@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+	dkim=pass (2048-bit key, unprotected) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=W2jw77dh
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
+	s=20170329; h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+	Subject:Cc:To:From:Date:From:Reply-To;
+	bh=LXkGJQM20O8z3w6xPs6LGgWvpu30dVxNmD5Yx4uyR0Q=; t=1797414822; x=2112774822; 
+	b=W2jw77dhbrWFtr+H9a/I/oiPCar3Z55/gGHafsTrL7SOh8sn5oVx0fHEnLRA6vp42lbHfBf+XVS
+	7X+wZa2jgHWisf590qr3ns0mFEzDHjTfuQxRlD9HCi5vEiyug2iuywLW5/vupDiaYb4oe6a0GZlsN
+	O7cjPrEz2fan2VSxkoPBFa/kE9c6YeQoF0zf5Vo4MlFvVRTvYMYCqf5zY0G5hj8EYePXCpCzP6ONI
+	ReyNAFMPlepilxYRCra0/NuzhBx1+op4uzQoBT1QLZ4wwLP7h6IPFz8YD9b46eoqzWZi+J37A2dM+
+	4zDw+P6dER87BND7fZI6UGtVabyW8Jm0ebdw==;
+Received: from 179-125-72-1-dinamico.pombonet.net.br ([179.125.72.1] helo=quatroqueijos.cascardo.eti.br)
+	by fanzine2.igalia.com with esmtpsa 
+	(Cipher TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
+	(envelope-from <cascardo@igalia.com>)
+	id 1xdlhV-00000006llD-1kzS;
+	Wed, 16 Dec 2026 10:53:34 +0100
+Date: Wed, 16 Dec 2026 06:53:27 -0300
+From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+To: Sasha Levin <sashal@kernel.org>, g@quatroqueijos.cascardo.eti.br
+Cc: stable@vger.kernel.org, Zihao Mu <zmu@amd.com>,
+	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>
+Subject: Re: [PATCH 7.3.y 2/2] drm/amdgpu: pass job id as part of
+ amdgpu_vm_update_params
+Message-ID: <ayJflwtpqylZ4HX2@quatroqueijos.cascardo.eti.br>
+References: <2026121550-frequency-chug-7199@gregkh>
+ <20261215233833.221042-1-sashal@kernel.org>
+ <20261215233833.221042-2-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,58 +69,206 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215233833.221042-2-sashal@kernel.org>
 
-From: Chao Yu <chao@kernel.org>
+On Tue, Dec 15, 2026 at 09:56:40PM -0500, Sasha Levin wrote:
+> From: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+> 
+> [ Upstream commit 1dbcc74d522dbd1aaf1b57dbf3b8d95cd4f96e77 ]
+> 
+> Keep the original identifier in the update context so replacement jobs
+> and phases restarted around allocation use the same tracing identity.
+> 
+> Initialize the ID for range, PDE and table-clear contexts. Use it in
+> SDMA's initial and rollover allocations, and remove prepare's separate
+> job-ID argument from both backends and the callback type.
+> 
+> v2:
+> Setting params.k_job_id is group with setting other params fields.
+> 
+> [zmu: Complete the SDMA prepare/alloc_job/rollover changes omitted from
+> the inline proposal, and adapt to the current context layout.]
+> Link: https://lore.kernel.org/amd-gfx/avRl4ajLaCSa8AeG@quatroqueijos.cascardo.eti.br/
+> Signed-off-by: Thadeu Lima de Souza Cascardo <cascardo@igalia.com>
+> Signed-off-by: Zihao Mu <zmu@amd.com>
+> Reviewed-by: Christian K�nig <christian.koenig@amd.com>
+> Signed-off-by: Alex Deucher <alexander.deucher@amd.com>
+> (cherry picked from commit a345ca0a8ab5f962e5758d82e0ea28616d1da724)
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
 
-In f2fs_write_compressed_pages(), old block addresses read from the dnode
-are passed to f2fs_invalidate_blocks() and f2fs_outplace_write_data()
-after checking only __is_valid_data_blkaddr(), which skips NULL_ADDR,
-NEW_ADDR, and COMPRESS_ADDR but does not check whether the address lies
-within the main area.
+Hi, Sasha.
 
-On a crafted image where a compressed cluster slot holds an out-of-range
-block address, GET_SEGNO() indexes SIT_I(sbi)->sentries[] and segment
-bitmaps out of bounds in update_segment_mtime() and update_sit_entry(),
-leading to KASAN slab-out-of-bounds accesses, a general protection fault,
-and a filesystem hang.
+This commit was originally prepared as a part of a series that fixes a bug
+that would be important to get fixed in stable trees. However, the complete
+series has not been merged yet, and only this prep commit.
 
-Validate every valid data block address of the cluster with
-f2fs_is_valid_blkaddr(sbi, blkaddr, DATA_GENERIC_ENHANCE) alongside the
-existing NULL_ADDR check before modifying any metadata. If an invalid
-address is found, bail out with -EAGAIN so the caller falls back to
-f2fs_write_raw_pages(), which rejects it with -EFSCORRUPTED.
+So, though this patch by itself is not important for stable (sorry about
+the Cc to stable there), it might be a prereq in the future.
 
-Fixes: 4c8ff7095bef ("f2fs: support data compression")
-Cc: stable@vger.kernel.org
-Reported-by: Özgün Kültekin <ozgunkultekin@gmail.com>
-Signed-off-by: Chao Yu <chao@kernel.org>
----
- fs/f2fs/compress.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+You can drop it from stable queue for now.
 
-diff --git a/fs/f2fs/compress.c b/fs/f2fs/compress.c
-index 787fa3184c16..378718fc2a66 100644
---- a/fs/f2fs/compress.c
-+++ b/fs/f2fs/compress.c
-@@ -1484,8 +1484,14 @@ static int f2fs_write_compressed_pages(struct compress_ctx *cc,
- 		goto out_unlock_op;
- 
- 	for (i = 0; i < cc->cluster_size; i++) {
--		if (data_blkaddr(dn.inode, dn.node_entry,
--					dn.ofs_in_node + i) == NULL_ADDR)
-+		block_t blkaddr = data_blkaddr(dn.inode, dn.node_entry,
-+						dn.ofs_in_node + i);
-+
-+		if (blkaddr == NULL_ADDR)
-+			goto out_put_dnode;
-+		/* old blocks are invalidated below, don't trust the dnode */
-+		if (__is_valid_data_blkaddr(blkaddr) &&
-+		    !f2fs_is_valid_blkaddr(sbi, blkaddr, DATA_GENERIC_ENHANCE))
- 			goto out_put_dnode;
- 	}
- 
--- 
-2.49.0
+Thanks.
+Cascardo.
 
+> ---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c          |  8 ++++----
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c      |  4 +---
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h |  7 ++++++-
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c       |  4 ++--
+>  drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c     | 12 +++++-------
+>  5 files changed, 18 insertions(+), 17 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> index c9beafa8e7686..f3afd1702cfbb 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm.c
+> @@ -1029,9 +1029,9 @@ int amdgpu_vm_update_pdes(struct amdgpu_device *adev,
+>  	params.adev = adev;
+>  	params.vm = vm;
+>  	params.immediate = immediate;
+> +	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES;
+>  
+> -	r = vm->update_funcs->prepare(&params, NULL,
+> -				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_PDES);
+> +	r = vm->update_funcs->prepare(&params, NULL);
+>  	if (r)
+>  		goto error;
+>  
+> @@ -1181,6 +1181,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+>  	params.unlocked = unlocked;
+>  	params.needs_flush = flush_tlb;
+>  	params.override_pte = allow_override && adev->gmc.override_pte;
+> +	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_UPDATE_RANGE;
+>  	INIT_LIST_HEAD(&params.tlb_flush_waitlist);
+>  
+>  	amdgpu_vm_eviction_lock(vm);
+> @@ -1197,8 +1198,7 @@ int amdgpu_vm_update_range(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+>  		dma_fence_put(tmp);
+>  	}
+>  
+> -	r = vm->update_funcs->prepare(&params, sync,
+> -				      AMDGPU_KERNEL_JOB_ID_VM_UPDATE_RANGE);
+> +	r = vm->update_funcs->prepare(&params, sync);
+>  	if (r)
+>  		goto error_free;
+>  
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
+> index d03b9bbe20c7c..dd62fef0ca164 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_cpu.c
+> @@ -43,14 +43,12 @@ static int amdgpu_vm_cpu_map_table(struct amdgpu_bo_vm *table)
+>   *
+>   * @p: see amdgpu_vm_update_params definition
+>   * @sync: sync obj with fences to wait on
+> - * @k_job_id: the id for tracing/debug purposes
+>   *
+>   * Returns:
+>   * Negativ errno, 0 for success.
+>   */
+>  static int amdgpu_vm_cpu_prepare(struct amdgpu_vm_update_params *p,
+> -				 struct amdgpu_sync *sync,
+> -				 u64 k_job_id)
+> +				 struct amdgpu_sync *sync)
+>  {
+>  	if (!sync)
+>  		return 0;
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
+> index 447195cc45932..e92a865ed1f0e 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_internal.h
+> @@ -77,6 +77,11 @@ struct amdgpu_vm_update_params {
+>  	 */
+>  	struct amdgpu_job *job;
+>  
+> +	/**
+> +	 * @k_job_id: original job identifier for every submission in this context
+> +	 */
+> +	u64 k_job_id;
+> +
+>  	/**
+>  	 * @num_dw_left: number of dw left for the IB
+>  	 */
+> @@ -102,7 +107,7 @@ struct amdgpu_vm_update_params {
+>  struct amdgpu_vm_update_funcs {
+>  	int (*map_table)(struct amdgpu_bo_vm *bo);
+>  	int (*prepare)(struct amdgpu_vm_update_params *p,
+> -		       struct amdgpu_sync *sync, u64 k_job_id);
+> +		       struct amdgpu_sync *sync);
+>  	int (*update)(struct amdgpu_vm_update_params *p,
+>  		      struct amdgpu_bo_vm *bo, uint64_t pe, uint64_t addr,
+>  		      unsigned count, uint32_t incr, uint64_t flags);
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
+> index 974e3f5809198..e47b41c49ff70 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_pt.c
+> @@ -398,9 +398,9 @@ int amdgpu_vm_pt_clear(struct amdgpu_device *adev, struct amdgpu_vm *vm,
+>  	params.adev = adev;
+>  	params.vm = vm;
+>  	params.immediate = immediate;
+> +	params.k_job_id = AMDGPU_KERNEL_JOB_ID_VM_PT_CLEAR;
+>  
+> -	r = vm->update_funcs->prepare(&params, NULL,
+> -				      AMDGPU_KERNEL_JOB_ID_VM_PT_CLEAR);
+> +	r = vm->update_funcs->prepare(&params, NULL);
+>  	if (r)
+>  		goto exit;
+>  
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+> index d3a5e8487419e..398e7a1157ade 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vm_sdma.c
+> @@ -41,7 +41,7 @@ static int amdgpu_vm_sdma_map_table(struct amdgpu_bo_vm *table)
+>  
+>  /* Allocate a new job for @count PTE updates */
+>  static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
+> -				    unsigned int count, u64 k_job_id)
+> +				    unsigned int count)
+>  {
+>  	enum amdgpu_ib_pool_type pool = p->immediate ? AMDGPU_IB_POOL_IMMEDIATE
+>  		: AMDGPU_IB_POOL_DELAYED;
+> @@ -57,7 +57,7 @@ static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
+>  	ndw = min(ndw, AMDGPU_VM_SDMA_MAX_NUM_DW);
+>  
+>  	r = amdgpu_job_alloc_with_ib(p->adev, entity, AMDGPU_FENCE_OWNER_VM,
+> -				     ndw * 4, pool, k_job_id, &p->job);
+> +				     ndw * 4, pool, p->k_job_id, &p->job);
+>  	if (r)
+>  		return r;
+>  
+> @@ -70,17 +70,16 @@ static int amdgpu_vm_sdma_alloc_job(struct amdgpu_vm_update_params *p,
+>   *
+>   * @p: see amdgpu_vm_update_params definition
+>   * @sync: amdgpu_sync object with fences to wait for
+> - * @k_job_id: identifier of the job, for tracing purpose
+>   *
+>   * Returns:
+>   * Negativ errno, 0 for success.
+>   */
+>  static int amdgpu_vm_sdma_prepare(struct amdgpu_vm_update_params *p,
+> -				  struct amdgpu_sync *sync, u64 k_job_id)
+> +				  struct amdgpu_sync *sync)
+>  {
+>  	int r;
+>  
+> -	r = amdgpu_vm_sdma_alloc_job(p, 0, k_job_id);
+> +	r = amdgpu_vm_sdma_alloc_job(p, 0);
+>  	if (r)
+>  		return r;
+>  
+> @@ -250,8 +249,7 @@ static int amdgpu_vm_sdma_update(struct amdgpu_vm_update_params *p,
+>  			if (r)
+>  				return r;
+>  
+> -			r = amdgpu_vm_sdma_alloc_job(p, count,
+> -						     AMDGPU_KERNEL_JOB_ID_VM_UPDATE);
+> +			r = amdgpu_vm_sdma_alloc_job(p, count);
+>  			if (r)
+>  				return r;
+>  
+> -- 
+> 2.53.0
+> 
