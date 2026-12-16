@@ -1,53 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454636;
-	b=qpcFFJmq+zpqeCudzh74hHsBG6o/GsRJVhxBAKPl8aoLbwr8xUgZ7B2xNt7j1tsguZbS
-	 /RkdTG1bYAC2O5QKZLDucELzrHxDREXxIuWhx3JIT5pGfCqn10ISk4cBGBdG3HGfS7v1G
-	 XTvTgklZacfukicEdm3aRy3FzM1tZya1u/OaVCXD6Oz/fq97BSDnacAZJnh3n/YodgrsM
-	 myyuNsalbOEUsImuUWwcfcralO+Iu+lcoS+BM5OwUB7xUjnyiQvazziR2PmbxIFb3b9DL
-	 cwXnfZntKdnCZrTb3fgAVfhoRz0TxS/b59Owy/nH6rVUj7UzkyNMzqfJrB97feDKNUg==
+	t=1797454645;
+	b=Xx1TCSiH2QjFFtvV1nIQZ2LPDXRQ7T+Fd5gO7xAGIsACzmgcsyaWivOO1Y0dV+1S26jY
+	 3jbVSTgnLuG3wUqHzGp1aukUI+U2Tt2AOeFX2lHfWqlHpLVJ5ypNIANIZ3kSUwpBi3Q4Z
+	 +JHQa4pjrLm9CYBRUMYAMmMkWU/L83MC+sa3JSE5V2QYUkiGyXItaGwq3leZGjot88Wbk
+	 AMmNj6H9VnAFMd6bmfZtPCPzT2kk9qluiemnr6ALysNqutKdw0qG3s46aKI4K0H9f3AaO
+	 XKtIPiHbOLH9RAaP6MZp1/P5yvmJL6Zc7La0s1sLB85K6Xgw+5/5kZbV9P2WQQZ8AIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454636;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454645;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=slP1Ou5wE3g+HN+GkeGYkHCZ5n/kL13WWRdDnt9BM9g=;
-	b=Q8GrgoitLJptf59tHmrZk+lKv9JaARYkVEZomICjMuhLVqx5OfXM3X6Srk7+J96PhYod
-	 mEq7tjVl710BwXxM8rxohm5uwsM7VgsffBbNx2kR7H9os5r9m6yZAUmNGeBi8sgIi/xlE
-	 pj5dAnCBsufq++cpZuKpdeb+SFN+euP2mahYX6Qhly0ZSt5eG9D/kFihu2jvHhSZNHWC5
-	 pzdB7DP4X27SQ9U0u8KAfmr0NXl/PsdTfv5lQq1w2uCAuy/sYbYX9SLxRsCZviaeNkbiw
-	 An2NDNkstWd3UcaTsYNgkQ+Rmcq/uxfykbSEpWTLf6s8GubPxR88U0Ls0zEkS13A+3Q==
+	bh=/RhnlRStp48v0XXd9OefYzjAkJYM8qNXZM2WwwoPVwU=;
+	b=PHBCqFQthk3h90lE018OFeJGOscqZge1Uf5gNOEp2VP1Q1M6DbYoKiLFAs/m0hh25oiE
+	 q94SVBHOPKYvDF5q8uYrhITqFXkiTMS+Y9XEYLxUQkFV9Eya/e4o2KKo7SUcGdjh2EXmR
+	 sKfVI3zgXPvrtx7PJ6Xc9C1BH/K8FzPfGl906bnCCXAPp87ekeIvuPd0wmh9JbyEP1si5
+	 V8JWvXgQs6h4/C7FJB/xN4BMgU0R+l8sM1nABz/mVPw1HJej7E4II2AakCsMb4ZIkw2ox
+	 4K6Vn/Gtq8bzJOXFP0KfP2CgJ6qCnf6iSrq0LF9UnlsJQFdPhWBIjAzr1dgpGASLaUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=XUyQZgvU;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="3DAX/17b";
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCCD160A260A;
-	Wed, 16 Dec 2026 20:57:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCCD160A260A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38A75606A6A9;
+	Wed, 16 Dec 2026 20:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38A75606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=XUyQZgvU
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=3DAX/17b
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=slP1Ou5wE3g+HN+GkeGYkHCZ5n/kL13WWRdDnt9BM9g=; b=XUyQZgvU27+fGRSyO9WMJAr+js
-	Fc2lAWoml1Xq+ZKGrT+W8a5kKMhHDGVK+b4pUkqAPRA4GwzFIHyfoTEB8r4w5pMkZSBOXlb7E5I9l
-	sHn+NKx2HZ3YHCAeKLnIwIseSvFGvCtHpXJaW6LYqDWkBJA0FQGPg3otckaqAuk7Xoedjz4aV+a4/
-	kSuEdDcYuO5nD7x1ymnpjc350qGfmwITMoD3cBMhHNv5Cklv/aI5ngCTQW1FOLT2589ZHsEhLSalX
-	sBeU63xUddNzuAJtUA7MgwkdFnEDfXKcVAk4Cb5L7S2HICXIaPhjpKmU+aSZPFeMc89aTE+PkmvdS
-	iVfM84H2P3Gi/kggzUwbKeTpEy9rPybI8XxPFdJgnqd+CnOaFl5CaTxz+EDQuCqHB7q+zFjrIQcVT
-	+Qo5QzQKfa4/tvlVAv8EKk/Pwh+n/sYcbj+G5tBAwqJrmDg0akhbTwdHvnTR+T9+KP8D47q0UiIX7
-	IJJKW04liyUjHNeePmHOBs3c;
+	bh=/RhnlRStp48v0XXd9OefYzjAkJYM8qNXZM2WwwoPVwU=; b=3DAX/17bfAB1J+5lqYs1npdsEw
+	xqTk8+vs6mQW9D+hd+fhTYqJmodKA7KBqM9OQi/R00nv3L6EGtrRKEGTSH8dQcVbryB9VWYESa2xK
+	0YxZZrtNgIxyVlm4mYfPK23OLQGHF9+9JcaijxMt7DMqGuBEyDZ2rQCNd2hq8275nw1z480NVeQLF
+	5Tj11mmYVfw8/QY8fUJUBG7kNHMWCsDSoyhNJthtAc4olOayP0QLKY1U+J7IPyatdA13oz04yu+Mc
+	YSAoQPIMECTIUuQizhjTbukI8TlBxzgFRveIHyd1ezMvasUIc2U6VFa3CbhyqrMAua6fyYBXnzVdX
+	+CcDokBMOnv8pkxPfUyUZcOzPe7qoMDPLOdszOmzzUfnSmzY6qu5TzIoG0Wv3NC4ycpdtqgUbeaKH
+	XeA5y4m/GcQmliCkKl7kXvktz+q0jsgc1IpZ6A8xiXJtdqAbalHE3y1f17XpbqtuLvWdZnH1a9JP9
+	qFBDaGn9lrCsqC0HBt6B0h3C;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xdw3k-00000003pQE-0abM;
-	Wed, 16 Dec 2026 20:57:12 +0000
+	id 1xdw3q-00000003pRI-0Oik;
+	Wed, 16 Dec 2026 20:57:18 +0000
 From: Stefan Metzmacher <metze@samba.org>
 To: linux-cifs@vger.kernel.org,
 	samba-technical@lists.samba.org
@@ -59,10 +59,12 @@ Cc: metze@samba.org,
 	Shyam Prasad N <sprasad@microsoft.com>,
 	Tom Talpey <tom@talpey.com>,
 	Bharath SM <bharathsm@microsoft.com>,
+	Wang Zhaolong <wangzhaolong3@outlook.com>,
+	Enzo Matsumiya <ematsumiya@suse.de>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v9 22/24] smb: client: don't read from or reuse a failed socket
-Date: Wed, 16 Dec 2026 21:54:14 +0100
-Message-ID: <cf0d678fdb19c0c2d4c18e7a9b189545683699aa.1797453368.git.metze@samba.org>
+Subject: [PATCH v9 23/24] smb: client: don't share a byte between the mid flags
+Date: Wed, 16 Dec 2026 21:54:15 +0100
+Message-ID: <684cf4e0f48bd9de5478224023b2017fd12eca84.1797453368.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1797453367.git.metze@samba.org>
 References: <cover.1797453367.git.metze@samba.org>
@@ -77,27 +79,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If the server answers the NEGOTIATE with an RFC1002 negative session
-response, is_smb_response() calls cifs_reconnect_once(). If its only
-reconnect attempt fails in kernel_connect(), generic_ip_connect()
-released the socket and set server->ssocket to NULL, the server stays
-in CifsNeedReconnect and cifsd continues to read from server->ssocket,
-so sock_recvmsg() dereferences NULL. The same happens, also for SMB
-Direct without server->smbd_conn, if a failed read of an encrypted
-response made cifsd reconnect, the reconnect stopped as the server is
-exiting and receive_encrypted_read() then discards the rest of the PDU.
+The flags of struct mid_q_entry are bitfields, which share one byte,
+but they are written under different locks: wait_cancelled under
+mid_lock, deleted_from_q under mid_queue_lock, large_buf, multiRsp,
+multiEnd and decrypted by the demultiplex thread or the decrypt offload
+work without a lock. Each write is a read-modify-write of the whole
+byte, so a concurrent write of another flag can be lost, e.g. when a
+request is interrupted while the connection is reconnected:
 
-Let cifs_readv_from_socket() reconnect instead of reading, if there's
-no transport.
+CPU0                              cifsd
+__compound_send_recv()
+  wait_for_response() interrupted
+  spin_lock(&mid->mid_lock)
+  load byte (deleted_from_q=0)
+                                  cifs_abort_connection()
+                                    spin_lock(&server->mid_queue_lock)
+                                    list_move(&mid->qhead, &retry_list)
+                                    mid->deleted_from_q = true
+  store byte (wait_cancelled=1,
+              deleted_from_q=0)
+  spin_unlock(&mid->mid_lock)
+  delete_mid()
+    list_del_init(&mid->qhead)    <-- removes it from retry_list,
+                                      which cifsd walks without a lock
 
-If bind_socket() or ip_rfc1001_connect() failed, the socket was kept,
-bound or connected, and the next attempt reused it, so that
-bind_socket() failed with -EINVAL again and again with srcaddr=, or
-kernel_connect() with -EISCONN. Release it like after a failed
-kernel_connect(), which is safe now.
+Or a lost large_buf lets __release_mid() free a large response buffer
+as a small one, a lost wait_cancelled skips handle_cancelled_mid(),
+which leaks the handle of a cancelled open on the server.
 
-Fixes: 665e18794804 ("cifs: Improve handling of NetBIOS packets")
-Fixes: a9f1b85e5ba8 ("CIFS: Simplify ipv*_connect functions into one (try #4)")
+Use plain bools, which are written separately.
+
+Fixes: 3fd8ec2fc93b ("smb: client: smb: client: eliminate mid_flags field")
+Fixes: e3835731e169 ("smb: client: fix mid_q_entry memleak leak with per-mid locking")
 Cc: stable@vger.kernel.org
 Cc: Paulo Alcantara <pc@manguebit.org>
 Cc: Namjae Jeon <linkinjeon@kernel.org>
@@ -105,81 +118,44 @@ Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
 Cc: Shyam Prasad N <sprasad@microsoft.com>
 Cc: Tom Talpey <tom@talpey.com>
 Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: Wang Zhaolong <wangzhaolong3@outlook.com>
+Cc: Enzo Matsumiya <ematsumiya@suse.de>
 Cc: linux-cifs@vger.kernel.org
 Cc: samba-technical@lists.samba.org
 Cc: linux-kernel@vger.kernel.org
 Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- fs/smb/client/connect.c | 33 ++++++++++++++++++++++++++++-----
- 1 file changed, 28 insertions(+), 5 deletions(-)
+ fs/smb/client/cifsglob.h | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/fs/smb/client/connect.c b/fs/smb/client/connect.c
-index bd281adf2ae9..758a7feba4a7 100644
---- a/fs/smb/client/connect.c
-+++ b/fs/smb/client/connect.c
-@@ -1054,7 +1054,21 @@ cifs_readv_from_socket(struct TCP_Server_Info *server, struct msghdr *smb_msg)
- 
- 		if (server_unresponsive(server))
- 			return -ECONNABORTED;
--		if (cifs_rdma_enabled(server) && server->smbd_conn)
-+
-+		/*
-+		 * A failed attempt of cifs_reconnect_once(), see
-+		 * is_smb_response(), or a reconnect that stopped as the
-+		 * server is exiting, after which receive_encrypted_read()
-+		 * still discards the rest of the PDU, leaves no transport
-+		 * behind, reconnect instead of reading from it.
-+		 */
-+		if (cifs_rdma_enabled(server) ? !server->smbd_conn :
-+						!server->ssocket) {
-+			cifs_reconnect(server, false);
-+			return -ECONNABORTED;
-+		}
-+
-+		if (cifs_rdma_enabled(server))
- 			length = smbd_recv(server->smbd_conn, smb_msg);
- 		else
- 			length = sock_recvmsg(server->ssocket, smb_msg, 0);
-@@ -3812,7 +3826,7 @@ generic_ip_connect(struct TCP_Server_Info *server)
- 
- 	rc = bind_socket(server);
- 	if (rc < 0)
--		return rc;
-+		goto release;
- 
- 	/*
- 	 * Eventually check for other socket options to change from
-@@ -3842,9 +3856,7 @@ generic_ip_connect(struct TCP_Server_Info *server)
- 	if (rc < 0) {
- 		cifs_dbg(FYI, "Error %d connecting to server\n", rc);
- 		trace_smb3_connect_err(server->hostname, server->conn_id, &server->dstaddr, rc);
--		sock_release(socket);
--		server->ssocket = NULL;
--		return rc;
-+		goto release;
- 	}
- 	trace_smb3_connect_done(server->hostname, server->conn_id, &server->dstaddr);
- 
-@@ -3858,8 +3870,19 @@ generic_ip_connect(struct TCP_Server_Info *server)
- 	    server->rfc1001_sessinit == 1 ||
- 	    (server->rfc1001_sessinit == -1 && sport == htons(RFC1001_PORT)))
- 		rc = ip_rfc1001_connect(server);
-+	if (rc < 0)
-+		goto release;
- 
- 	return rc;
-+
-+release:
+diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
+index 7a51e1277cea..78bcd3526590 100644
+--- a/fs/smb/client/cifsglob.h
++++ b/fs/smb/client/cifsglob.h
+@@ -1779,12 +1779,17 @@ struct mid_q_entry {
+ 	spinlock_t mid_lock;
+ 	/* got an interim response, under mid_queue_lock */
+ 	bool interim_received;
+-	bool wait_cancelled:1;  /* Cancelled while waiting for response */
+-	bool deleted_from_q:1;  /* Whether Mid has been dequeued frem pending_mid_q */
+-	bool large_buf:1;	/* if valid response, is pointer to large buf */
+-	bool multiRsp:1;	/* multiple trans2 responses for one request  */
+-	bool multiEnd:1;	/* both received */
+-	bool decrypted:1;	/* decrypted entry */
 +	/*
-+	 * Don't let the next attempt reuse a socket that is already bound
-+	 * or connected, bind_socket() or kernel_connect() would fail then.
++	 * No bitfields, they are written under different locks or
++	 * none, a read-modify-write of a shared byte could lose the
++	 * update of another one.
 +	 */
-+	sock_release(server->ssocket);
-+	server->ssocket = NULL;
-+	return rc;
- }
++	bool wait_cancelled;	/* Cancelled while waiting for response */
++	bool deleted_from_q;	/* Whether Mid has been dequeued from pending_mid_q */
++	bool large_buf;		/* if valid response, is pointer to large buf */
++	bool multiRsp;		/* multiple trans2 responses for one request  */
++	bool multiEnd;		/* both received */
++	bool decrypted;		/* decrypted entry */
+ };
  
- static int
+ struct close_cancelled_open {
 -- 
 2.43.0
 
