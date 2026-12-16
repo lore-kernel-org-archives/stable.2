@@ -1,112 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420014;
-	b=cdeZt9sw8q8TQoz5nIaWz8m1RRH8u48AC7jN+lRqN2MBHKz0FR5FTdNJ0l8xv4XgTbk9
-	 B2ukNMoULy2GQ/3X8DaGjx/l1DEn5Pzu2vzkdJQOXX/Te6O4OFwwRjzeMa1b4fRdzEx1C
-	 1bEnC43D7/REaAnndQ9N4ttEXyKoTqD9QFdzeaPwHsVvZaQFFp2KIAZoNg+aQp6MIWEDH
-	 /OLx1SxjXt+d/VUX+ZYLeitHYMQFRWyZvgh7jlQlz1MmzWxyir3PxSq4VqauQkLJz/LG8
-	 qNbDd5cZAk22Ut5jk+faD29xBDjEODI5/4Da+brpyRxlUDz+Nhw/G1erN52Dx+F42+g==
+	t=1797420075;
+	b=c7gnAcwxbz2NDfKMEieIvXjoTbduNKypSpdPFxm04R/ASj0K/6FOzXm5ObnCGpueepEX
+	 YssVmgim7fCE+5x3cfjVNS0yYCAMaz3172do59GdkxLoaDLEF/BO0Psp0rs9QXe0bJb+p
+	 4eQIQCDbBATxxIiFNWagwtbAcZHgLGbuMIe1UDIb9qd5vm6O29Lsg4dXv4BTacKd8Ne7C
+	 TpQnSr2R7ecQixvIGRN4TTklLUYoai84xlFKq02OwIa4E+KcL2knt5+hMqjHmkhFnz5kd
+	 Wzqx/3pMEn/s/ll3oh/naSldrO4EWj7iUqvDmIKWwmIzSqeqkCyjsvtnneY9278oIiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420014;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=jvG1VX3aLOVD1tRgJU4YKqga4x9qO7+gTs2kUBVSzR0=;
-	b=1lxSDLU2UlN3Xhqwi6CH8zPK/xKjm/OvxB2lAeXBihYdDDrw8XfXjcQSgZauEKfwaJIe
-	 L9c1rasMEEX1bGoLCek6s3Km1EWp9DLzzIFTUj3aIdNs48SNAK3QhfJ+otyqnZnV2ZfgP
-	 mjYbYcDXPRjxBamobiOmtZOjMbeLvcTypEErWIAnTw7VQTTGW7OYqG621kzj75ArQOdRI
-	 +/Kh63OsbJHEp7756ra2WoXuiRR6U+l9phB5qtHO6cQt2g1LkG2IgLJDNYpZWQ2iW/cSS
-	 w2uhoZKj9b04gzamvTECb6N7mUlfe66uAIyfFA0YELyXSsl4OGAggDs5/lU53YR3SUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420075;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=bxrjebzGlZxpS8p2igaf4BPx2blHCHzfXBdOOzMKjFg=;
+	b=c51RxAu5kORvWJsEArimTVK5pQ33y4vvz86JfXiyCq9DnbkfzvlSnXr9CJKpoK6Y2JXG
+	 ShDKPJck63WmlEsM5N38zG96aEWhbYqC6tq3BtiClSrCXaTEVIxlxmW4QZuat+f0YnUrL
+	 HubK5UZJy0zh9T9jpkJIibgh9tE2zY9W1GOultUdoXL5P01LgfnWMDM12vMqZi8mwV9Pn
+	 T2iY/jjFYc0SDPc+sGNLpUazXtC8NNv19Y/NZGIoy9Tsr1C/eF50FH0bn03LQ7y52CUbY
+	 YzuCZc5NcpTkXJCaHIbHTp/f/7xObImQWk0lg3pvst7kv9QDqILv6zgwcBfrwvew3aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XUzA8WYG;
-	arc=none smtp.remote-ip=209.85.215.226
-Received: from mail-pg1-f226.google.com (mail-pg1-f226.google.com [209.85.215.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V9Ik4KKl;
+	arc=none smtp.remote-ip=195.10.208.51
+Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87BCB606A322
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:20:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87BCB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC112606A31D;
+	Wed, 16 Dec 2026 11:21:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC112606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XUzA8WYG
-Received: by mail-pg1-f226.google.com with SMTP id 41be03b00d2f7-ce23d98e37cso1021159a12.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:20:14 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797420014; x=1798024814;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jvG1VX3aLOVD1tRgJU4YKqga4x9qO7+gTs2kUBVSzR0=;
-        b=zzchxqHLqu8RZYuyVpjq8Y/2Re0oU4EM0tQ3vnpDlGyWkFeWx2+Kmd/xb11uihgIjO
-         9uUcxQR7YTsE+ZqvMtKVaLtk7jldsiU40LSOjwYJbnVRChPZiHXLtuLzwRVD2HGPdl97
-         1Xe7bhvETJ2WF3WXFoaXM4nJU3qLxzWndLq7z7s5zQWRCOxDVFqNEfqS4VDIQFFq8+OL
-         Zmqfp/d0o/4erDe3s+/xH3511zYYBr0S1aHLBGXmnqewDn64OnoifplKEoMWAAlpRxWZ
-         yb7MuiMMKvP2U/U+RB06k+zr4SxhWO+3ZJ9Fcb4G74W+mz0dF3CddNlhbQXtazgyYShv
-         V6Qw==
-X-Forwarded-Encrypted: i=1; AL+hErFgdRM5fQtCOEO6kJquDr0LlVavm39fNlBjCivw+t7DaKpCQbdnM6na4G9BGtYDWMIQgL5H6nw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRcO/QzNYWMkqebpMY9D311KEaCIJPQyNSQ+zK76hwFddPezYz
-	ak9kn1OGq7MYlDL8aa50WgEaeP3aBxitmfBPt5mprB7dnBAdy9seWMqyDIb49SjbkdR3D9CP8ae
-	8Bz+MAqPMgU5ZwvkWrxoXNvyG4JcWerwUdX5BG0LZ8w/LadYcQaxcc2Fv6Xph2F91QcP1g4v+6j
-	Dj8G5uws3RiLFsNuCrnfjSPCW6EfL/d47L0XGH8l7zXwCsMz9ttQdZ2iUbYNGMXXN6N5Wb38LCy
-	d5+GaPb24GKEpA=
-X-Gm-Gg: AZFdTZd3/vpywIuHmaNlvGxkxix7z8Mvx2AY+nz51mGZ86d8vttr5bbGICk7WpDmmpM
-	gmW5O8yN54lvTf0IOduDCXcc+oBWfuLj0qxGJILpJSKi1LWPy/JhjtZySJEpQpok26Ty13GIMRc
-	eFcn8v0c1gOpSFMAMQY9kouhc+CJaCAqdeEOrfi4wa4GJoHzORJMI9dCnTVsMCWsD6/vZIKL9wV
-	TLEY8Ovr6ZwpUvulqOIafWLE711tHuTQaSG3mvAM8NWqfFML/gtX7YkdzeHOdI/BHbbJh2qR3dC
-	c/0JZHPO/R/Dj1UYLbEfd+T+n2cb2MPpTu4pF+FKl065ORVrMZ8jNA/hk+7slAhfywfQgXXYW8S
-	ojaaTgG8maL2SD2OW6m2J9OClcp7nzP4ptGMgvv3ZAP/oCsmhhzmv0T9ltJJg0sVlJRHrGj7rjU
-	XHFkRPTmZW/1No8uN7/A8mow4tcUf3L5XjqpFqIZgTgg+xVx0=
-X-Received: by 2002:a17:90b:2743:b0:3b8:af5a:a9e5 with SMTP id 98e67ed59e1d1-3b9460225b2mr2137853a91.10.1797420013797;
-        Wed, 16 Dec 2026 03:20:13 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9510bc434sm640534a91.2.2026.12.16.03.20.13
-        for <stable@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 16 Dec 2026 03:20:13 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-383ec96a7deso2539605eec.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 03:20:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797420012; x=1798024812; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jvG1VX3aLOVD1tRgJU4YKqga4x9qO7+gTs2kUBVSzR0=;
-        b=XUzA8WYGDJ+1KO2TwvY7qd3+BMG/AsdX/OlvmMdat9PI1MXRzXKlrDUC0GuAGP1fXj
-         dPtg1TEBNUG3o+M/Nqx/QjEP8eyy4+QnWAZ8qka+29FXDPnzFGwwjlsCp+na0JoVE5Xh
-         e1gSfnPJrAntv8LB7ryT59teodAw5UFtvlU5M=
-X-Forwarded-Encrypted: i=1; AL+hErG6+s9Jx5e61tBaWWX1aX5cjO838CSQdRXfP9mmO8bdvTl5GV02CtFGNWE05aueqxIBjtWm71I=@vger.kernel.org
-X-Received: by 2002:a05:7300:bc10:b0:387:4e5c:397d with SMTP id 5a478bee46e88-38a54377313mr3423232eec.11.1797420012126;
-        Wed, 16 Dec 2026 03:20:12 -0800 (PST)
-X-Received: by 2002:a05:7300:bc10:b0:387:4e5c:397d with SMTP id 5a478bee46e88-38a54377313mr3423182eec.11.1797420011321;
-        Wed, 16 Dec 2026 03:20:11 -0800 (PST)
-Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb72dsm13231396eec.8.2026.12.16.03.20.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:20:10 -0800 (PST)
-From: Arend van Spriel <arend.vanspriel@broadcom.com>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-wireless@vger.kernel.org,
-	brcm80211@lists.linux.dev,
-	brcm80211-dev-list.pdl@broadcom.com,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Arend van Spriel <arend.vanspriel@broadcom.com>
-Subject: Re: [PATCH wireless] wifi: brcmfmac: attach P2P before wiphy_register()
-Date: Wed, 16 Dec 2026 12:20:06 +0100
-Message-ID: <20261216112006.1978118-1-arend.vanspriel@broadcom.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <11597277-F0D7-4A75-92F0-6C4867FE4DAE@stu.pku.edu.cn>
-References: <11597277-F0D7-4A75-92F0-6C4867FE4DAE@stu.pku.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V9Ik4KKl
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jqBLZ4BjCzH6;
+	Wed, 16 Dec 2026 12:21:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797420070;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bxrjebzGlZxpS8p2igaf4BPx2blHCHzfXBdOOzMKjFg=;
+	b=V9Ik4KKlrpM0PFeJCNAvRyDXN7c4KNasT8dQ1X9CHqgVA49ogqnZj5h56OtMI6cs2jCvL9
+	f25BZw5Dy672aP1oZTzV5W2YsaHZKG0kcPJfH2vxBGdtvy5K/f/26ti6eUR/uufYLwr5Gb
+	C06+Ggh4y1LaXWRVbeta9KFvIh/7ifqR2/exifDZLs2DU0xcMRmdgludM1vijl8bbFvOP5
+	sSyP9VkpqswCF+Rs1WN49fSLBD4eHEbeeV82oU1rr133zOtZl1AFE2WcTL0J6d1nfY5NnN
+	0AIUVX4N/4ZQV+dBovtzxJR7BpoX4xY53K9wLqYWBqCGnwPElM0mRC2jPwFwkQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+Message-ID: <2dcc0168-eb2c-4815-b826-659a8ab81064@mandelbit.com>
+Date: Wed, 16 Dec 2026 12:21:05 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,31 +66,204 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v9 1/6] igb: don't wait for RTNL when runtime
+ suspending
+To: "Jagielski, Jedrzej" <jedrzej.jagielski@intel.com>,
+ "intel-wired-lan@lists.osuosl.org" <intel-wired-lan@lists.osuosl.org>
+Cc: "Nguyen, Anthony L" <anthony.l.nguyen@intel.com>,
+ "Kitszel, Przemyslaw" <przemyslaw.kitszel@intel.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Janis Edvarts Lacis <janislacis06@gmail.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+ Kurt Kanzenbach <kurt@linutronix.de>,
+ "Fijalkowski, Maciej" <maciej.fijalkowski@intel.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Joe Damato <joe@dama.to>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Sven Auhagen <sven.auhagen@voleatech.de>,
+ "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+ "linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "bpf@vger.kernel.org" <bpf@vger.kernel.org>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>
+References: <20261216102346.2580138-1-antonio@mandelbit.com>
+ <20261216102346.2580138-2-antonio@mandelbit.com>
+ <PH0PR11MB590273FE4A427DFF43378C63F05E2@PH0PR11MB5902.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: Antonio Quartulli <antonio@mandelbit.com>
+Organization: Mandelbit SRL
+In-Reply-To: <PH0PR11MB590273FE4A427DFF43378C63F05E2@PH0PR11MB5902.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 4jqBLZ4BjCzH6
 
-On Tue, 08 Dec 2026 22:48:34 +0800, Yuanfu Xie wrote:
-> Move brcmf_p2p_attach() in front of wiphy_register(), so that P2P is set
-> up before the driver's ops become reachable through nl80211.  Because
-> P2P is now attached at that point, the three failure paths after
-> wiphy_register() (wiphy_register() itself, brcmf_setup_wiphybands() and
-> brcmf_fweh_activate_events()) get a brcmf_p2p_detach() call, and a
-> failure of brcmf_p2p_attach() goes to priv_out, since the wiphy is not
-> registered yet.
+Hi,
 
-[...]
+On 16/12/2026 12:07, Jagielski, Jedrzej wrote:
+> From: Antonio Quartulli <antonio@mandelbit.com>
+> Sent: Wednesday, December 16, 2026 11:24 AM
+> 
+>> The PM core marks the device as suspending before calling
+>> igb_runtime_suspend(), which takes RTNL. An RTNL holder that resumes the
+>> device meanwhile, e.g. ethtool, igb_open() or igb_close(), waits for the
+>> suspend to end, and the suspend waits for RTNL: both hang, with RTNL
+>> taken.
+>>
+>> The suspend still needs RTNL, as it closes the interface and frees the
+>> queues. When runtime suspending, only try to take it, and return -EBUSY
+>> if it's taken, which keeps the device active. Retry from a work item:
+>> once the failed suspend is over, an idle check schedules a new suspend
+>> if the link is still down.
+>>
+>> Fixes: 9474933caf21 ("igb: close/suspend race in netif_device_detach")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+>> ---
+>> v9: the retry work waits for the failed suspend and asks for an idle
+>> check, instead of resuming the device, which could wake a device
+>> suspended meanwhile (Sashiko)
+>> v8: move the new work item to the bottom of struct igb_adapter (Sashiko)
+>> v7: no changes
+>> v6: new patch (Sashiko)
+>>
+>> drivers/net/ethernet/intel/igb/igb.h      |  2 ++
+>> drivers/net/ethernet/intel/igb/igb_main.c | 28 ++++++++++++++++++++++-
+>> 2 files changed, 29 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
+>> index 8c9b020..55c542f 100644
+>> --- a/drivers/net/ethernet/intel/igb/igb.h
+>> +++ b/drivers/net/ethernet/intel/igb/igb.h
+>> @@ -676,6 +676,8 @@ struct igb_adapter {
+>> 	struct vf_mac_filter *vf_mac_list;
+>> 	/* lock for VF resources */
+>> 	spinlock_t vfs_lock;
+>> +
+>> +	struct work_struct rpm_retry_task;
+>> };
+>>
+>> /* flags controlling PTP/1588 function */
+>> diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+>> index d4a897a..40affe4 100644
+>> --- a/drivers/net/ethernet/intel/igb/igb_main.c
+>> +++ b/drivers/net/ethernet/intel/igb/igb_main.c
+>> @@ -119,6 +119,7 @@ static void igb_set_rx_mode(struct net_device *);
+>> static void igb_update_phy_info(struct timer_list *);
+>> static void igb_watchdog(struct timer_list *);
+>> static void igb_watchdog_task(struct work_struct *);
+>> +static void igb_rpm_retry_task(struct work_struct *);
+>> static netdev_tx_t igb_xmit_frame(struct sk_buff *skb, struct net_device *);
+>> static void igb_get_stats64(struct net_device *dev,
+>> 			    struct rtnl_link_stats64 *stats);
+>> @@ -3426,6 +3427,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+>>
+>> 	INIT_WORK(&adapter->reset_task, igb_reset_task);
+>> 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
+>> +	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
+> 
+> Looks like some kind of w/a, not a proper fix. We are covering the
+> deadlock, not eliminating the cause of it. Probably would be better
+> to have proper refactor of runtime_suspend implementation.
+> 
+> Adding dedicated workque for each possible deadlock case is not
+> a direction we want to go i believe
 
-> Fixes: 9f440b7bc786 ("brcmfmac: add peer-to-peer group discovery support")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->  drivers/net/wireless/broadcom/...cmfmac/cfg80211.c | 14 +++++++++-----
->  1 file changed, 9 insertions(+), 5 deletions(-)
+I agree it can be overkill indeed.
+I was still trying to keep the footprint low for a fix, but I am with 
+you that this would require a proper larger refactoring..
 
-This is a long-standing race rather than a current-cycle regression, so it
-should go through wireless-next rather than wireless.
+> 
+> Whats the motivation behind this patch? It was added to the series
+> because Sashiko fired with a warning for this as a preexisting one.
 
-Acked-by: Arend van Spriel <arend.vanspriel@broadcom.com>
+Correct. Sashiko flagged it as preexisting (I think it's there since the 
+10 yo commit 9474933caf21), but since patch 2/6 is adding yet another 
+RTNL holder, I thought it would make sense to attempt fixing it, before 
+risking to make it worse.
+
+Also, I could reproduce this with ethtool running during a runtime 
+suspend event, therefore it's not so theoretical (although we have lived 
+with it for 10y).
+
+What do you suggest? Should we drop this patch from the series and 
+attempt fixing this specific issue separately later on in net-next with 
+a proper refactoring?
+
+Alternatively, I could rework patch 1 to make igb_runtime_suspend() 
+return -EBUSY when RTNL is taken and let the core auto-reschedule 
+another attempt.
+We'd not be fixing the core issue yet, but at least the workaround is 
+less invasive and we'd avoid the deadlock.
+
+[and thanks for the review! ;)]
 
 Regards,
-Arend
+
+> 
+>>
+>> 	/* Initialize link properties that are user-changeable */
+>> 	adapter->fc_autoneg = true;
+>> @@ -3889,6 +3891,7 @@ static void igb_remove(struct pci_dev *pdev)
+>>
+>> 	cancel_work_sync(&adapter->reset_task);
+>> 	cancel_work_sync(&adapter->watchdog_task);
+>> +	cancel_work_sync(&adapter->rpm_retry_task);
+>>
+>> #ifdef CONFIG_IGB_DCA
+>> 	if (adapter->flags & IGB_FLAG_DCA_ENABLED) {
+>> @@ -9501,7 +9504,18 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
+>> 	u32 wufc = runtime ? E1000_WUFC_LNKC : adapter->wol;
+>> 	bool wake;
+>>
+>> -	rtnl_lock();
+>> +	/* The PM core marks the device as suspending before a runtime
+>> +	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
+>> +	 * waits for the suspend to end: waiting for RTNL here would deadlock.
+>> +	 * Only try to take it: -EBUSY keeps the device active, and
+>> +	 * igb_rpm_retry_task() retries through igb_runtime_idle().
+>> +	 */
+>> +	if (!runtime) {
+>> +		rtnl_lock();
+>> +	} else if (!rtnl_trylock()) {
+>> +		schedule_work(&adapter->rpm_retry_task);
+>> +		return -EBUSY;
+>> +	}
+>> 	netif_device_detach(netdev);
+>>
+>> 	if (netif_running(netdev))
+>> @@ -9666,6 +9680,18 @@ static int igb_runtime_idle(struct device *dev)
+>> 	return -EBUSY;
+>> }
+>>
+>> +/* Once the failed suspend is over, igb_runtime_idle() schedules a new one if
+>> + * the link is still down. A device suspended meanwhile is left alone.
+>> + */
+>> +static void igb_rpm_retry_task(struct work_struct *work)
+>> +{
+>> +	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
+>> +						   rpm_retry_task);
+>> +
+>> +	pm_runtime_barrier(&adapter->pdev->dev);
+>> +	pm_request_idle(&adapter->pdev->dev);
+>> +}
+>> +
+>> static int igb_runtime_suspend(struct device *dev)
+>> {
+>> 	return __igb_shutdown(to_pci_dev(dev), NULL, 1);
+>> -- 
+>> 2.56.1
+> 
+
+-- 
+Antonio Quartulli
+
+CEO and Co-Founder
+Mandelbit Srl
+https://www.mandelbit.com
+
