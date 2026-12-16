@@ -1,53 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438197;
-	b=xAm2D71cgIbHnGk8KDYyIVUCRdb1eRtzBQ4Hf0mO1Ax/fm7i7jNOeL3hWrdAbVGanKD4
-	 UH5VnLJms7NuaaYKc5oPQN5nX+Z6qcnZRA0nJbsfDn0ciBkNwCS6h5TMbLQy7r8bs/XJl
-	 wepYd4zYsxa87kW+SzQgFm6G8UgC+keWAf/0nQ3Q6YRMobylS5/z6pJJCfb0bv3R2/yDy
-	 UYGlXnhz2vQecoSLuMdpNz18BZQRXw3BuMuVC9YSqUr13ncXv4qGyBHyE7QmuuUymCSoS
-	 lCCd2MbharfVBFccVduQDv6FYnuL9OpBInSzUJzsZP25lMwHI99HENTWTA7FyVp86ig==
+	t=1797438203;
+	b=XsHudNUG9t5ARVPhRuDSpQ8D0DDlpWzjEcp57eRgW8bzMjKo65fNX+0YmRYUcjePxahU
+	 9BpQbdfN+lMtbmBDouXlX3xIydT/vwYYzhF27KizxKNowKDxTmZLbr3kFrlMJoGxiNKE4
+	 1gMBnbd59B0jwUVnwk1qk5LQ2wSvqjyTtSO9ebi7hBypZnmCraldZoI2NpnoRXYYTUdcL
+	 inB5nEio4H6cQAVeKyin+DeClEh5wbNDTJKiK1QTf0Zgb9X64VBYY/v+sNTSRAXgv+Q/+
+	 +BK7IyTShbuiDGDAE2Ts2fH6RXkDwFovgKVcg9k2HHWrII5yig5zCyrCufwSjnvVa8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438197;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PkDnLwNDClmH2gTd9Veqjk+xwUqI5demqltxXWn7eHI=;
-	b=Bm4ht6F+Dn+CT3J0hN1qGw2Om1kUN+kHggPzfxwHGDE6bjumuBfrSY0GYRUqZhtUNf6Q
-	 oHmY8ilonvL6uMkD+XqXUHNk7tYO7F9fAqRwMTuitG3pxIDuluUWkVhLv59wggu5atXv2
-	 6ZTKT3aYrNRGR4nqCbJDtnKAq1SeGWmHDPNuRm3uO2C/WkC94odalU5hviFVMGAeMtFW9
-	 ZFEKLOyYTR0trYsszwH2YhiN6PMYWwgYHI+jLEgO+8sCW7uJVe0NmgPYU1eF4c6env8Yo
-	 KCOExcfIg0n0qzKj/xuMwApOxs9k69drYvDPiYgkVsmygCrhMuVeXw2t/7jCfHiBMPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438203;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=NCTBUKFycdOPhj5+baGRgPBUNkpHqeJv+tF4sZsOW/4=;
+	b=p9Y6BV1bfHjXSTWGzRcvJmQbsK2U8gu2jYbY5KSylCoCWlgCmWszRUD/HgIwoGj5vD6o
+	 77s9E6llfvD1TyFaJTLuud3JFtUstZqLFogDaEiOvh9Kig/3eD5ZzBHMiOrG0pB/NHOkJ
+	 VmZozMM7UInvNZlFoxpyI54LLM6V1aDW43Jfvz2DRff2AFHBdfZMQ2LXn4EzCMaJyO7HA
+	 Y/CsabN76W1Hl0I+v5EDCi9UgpDqiLI/Bj+l6TFljfSMxHq2vuqq6qa6zF5HJLQxCDAYZ
+	 xmX0f2IWARrjT2l8rlkNBUXiFxRMG0Pux5LXUULxgXVVW/3AMPVsmXneIAhUSENFq8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1Wu0iV5;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yESJtlHN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0D543606A31D;
-	Wed, 16 Dec 2026 16:23:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6932B606A680;
+	Wed, 16 Dec 2026 16:23:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M1Wu0iV5
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 26B6C1F00936;
-	Wed, 16 Dec 2026 16:23:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438196;
-	bh=PkDnLwNDClmH2gTd9Veqjk+xwUqI5demqltxXWn7eHI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M1Wu0iV5iuMHRAX3Fpw/3Z6WpdPRsRmM51P6gXbzTARhVKpUKkZWeL9vx5qTtKlSS
-	 AZtzDvC/NOt/GwYJWlIH+9FhlNMM974IcdNfimTlwqurKDc4d3h7jIt+I6CnW7x6bw
-	 Z4DvpSDGo3C4VWoMm1q6/rp6NH8DKQHJ2vnyYnglpWfzcCoOlTeWRFnw0TJj+UFdsx
-	 PpEtQudJhHyIxpQgwabrUb4SHOPYny5hAGV51fYN9oj1zxhVSF+zAgrUFSgoPoE1Oy
-	 ctOXaebymIG8M2YBqDhAFi0jcLfmfa3R7vadqQ6/ANJyI4nuosLfKi2hLEtvFePDt9
-	 SjXRd80MWMe2g==
-Date: Wed, 16 Dec 2026 18:23:12 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Snider Calvo Quiros <sniderquiros5@gmail.com>
-Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org,
-	linux-integrity@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] ACPI: PNP: Do not claim MSFT0101 CRB TPM devices
-Message-ID: <ayK68Kuw9bfoyMEC@kernel.org>
-References: <20261216021414.9895-1-sniderquiros5@gmail.com>
- <ayK5PVyuKlDWNtwE@kernel.org>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yESJtlHN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC7D91F01565;
+	Wed, 16 Dec 2026 16:23:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797438203;
+	bh=NCTBUKFycdOPhj5+baGRgPBUNkpHqeJv+tF4sZsOW/4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=yESJtlHNo2haMVsmsyp9mdco0UCUeFfC1zh9WjZBGzKT0hgs7ZMqlpA3fLZEIdjFB
+	 JnaG5LqqxXlWsr/RnqDPEavLvcRoPpmau45T/VyRDGrIVObmplyeI7N0XVu7mfoYPk
+	 hlFV2LkAn497FXCEGwjPbeWsVxR4ViFB/nJBeAb4=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 258/986] accel/rocket: Fix the extra iommu_group_get call in rocket_job_handle_irq
+Date: Wed, 16 Dec 2026 15:41:57 +0100
+Message-ID: <20261216145335.573515350@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
+References: <20261216145329.350441726@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,35 +62,48 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayK5PVyuKlDWNtwE@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 06:16:02PM +0200, Jarkko Sakkinen wrote:
-> This should not matter as your understanding should be equal regardless
-> of tool. I.e., as good as you had made with 'ed'.
-> 
-> I have minor distrust that this is the case because the amount of test
-> environment information i.e., what LLM bots write to pub's toilet wall.
-> They use documentation as a messaging board and these type of commit
-> messages make you a mechanical part of that process.
-> 
-> If there is issue or problem, which of your bots I should address
-> complains?
-> 
-> Also, keep in mind that git log itself is a tool for maintainers so
-> the quality of it, is more important than the code change itself.
-> This type of commits will destroy that purpose.
-> 
-> Thus, nack. Come back with a better formed commit, and we'll revisit.
+6.18-stable review patch.  If anyone has any objections, please let me know.
 
-Something I stand behind to the end and put to my tombstone.
+------------------
 
-I.e., there is a claim that AI enhances and "makes better".
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
-Thus, the only possible logical consequence of this is that quality is
-expected to be "equal or BETTER" instead of "faster but WORSE". 
+[ Upstream commit 5c4aeafcac8c46be7b08b86795baa64453eb68aa ]
 
-This is part of the faster but worse category.
+The rocket attaches the IOMMU group in rocket_job_run() and detaches it
+in rocket_job_handle_irq(). Calling  iommu_group_get() in
+rocket_job_handle_irq() causes the reference count to increase
+unexpectedly. And this causes rocket_core_fini() to fail to release the
+IOMMU group, leading to a resource leak.
 
-Br, Jarkko
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
+Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Reviewed-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+[tomeu: Fixes points at the commit that added the call]
+Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Link: https://patch.msgid.link/20260814022453.437-4-kernel@airkyi.com
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/accel/rocket/rocket_job.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 8a86d4b11ff37..0b4247dfceb9b 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -355,7 +355,7 @@ static void rocket_job_handle_irq(struct rocket_core *core)
+ 				return;
+ 			}
+ 
+-			iommu_detach_group(NULL, iommu_group_get(core->dev));
++			iommu_detach_group(NULL, core->iommu_group);
+ 			dma_fence_signal(core->in_flight_job->done_fence);
+ 			pm_runtime_put_autosuspend(core->dev);
+ 			core->in_flight_job = NULL;
+-- 
+2.53.0
+
+
+
