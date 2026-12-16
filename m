@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441444;
-	b=0Flb6X68d2N+9AqCIdu4OAXu39L4QWns1vT5IrK8VvGJ+7dYApz96lDdx78Zl1z14UU2
-	 b0CJvy3yzJWaeiTI5x8t/WL5mAJnitIQoJi86yfLCn3xlm8oZasrjqinW7gdKpimIglPq
-	 hds6Z0Iokpf5vwf3y0ew0+Z82uGoSRMwe168M2utNlOZBOBwdnW+M35uLO8+K1y05UX5Z
-	 /3kalhOtrd67o+lLM3s0/aERLi4GQxBqs4VtGUNuwqNpcYI6m7RBOZ9mKhgYzvZtWFDpN
-	 Rhva0UWF/PteMk1zgCnocp8qu31JDpYhHAZXy1OQrow+eLk3q4cqTc4a9KBE9m0kCdA==
+	t=1797441445;
+	b=3Aw5XUG0Y5/ykGGfZcI+F7rfuA8de6L7gaVlT1tiP3cQLn4pjmgH4F6x04dCPJmKL8v8
+	 rx0tiN4j4rEuW6qEoChHSSgSihiHEi37+Bp4Q5X8j1BCkMlgAwKXWoPM//bYJfZxl86mr
+	 DhGrnfZ5DToZAZJK8yAtUfJ2AZFwZVeuZaZ8pbw3fzk12h6wg7uA5l2VzGlDOIPIVYKdF
+	 YvkE3Lj+c6XZSlvqGNO/S/v0hA+vVE5WsH6sFB/wlIY+tYG00ymRwYn/0q5DkE0K7ad9p
+	 iegYHo+XFGKWS1QOhQ2Z+5Mmt4R3RAoyyY+nhSTc/rRVIkFMUZnlqrbilpAzr+Wu4xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441444;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=o7Eq7vUnnMVgE8H7RdmLQFRMZcdgJgamWJXPcI2CmPk=;
-	b=GIX8M5QVXI9H7QARuxZS0jdST1kqbOIiIQgpgv+rmMHvUDU3ED8+aPfLDTbIK+VNi8qh
-	 ScQKWICu/4ES8MGzumqWGnJ+qwPBlDvzhnR7iik9/nzbEb9HHlnURfL4GxgJtkw0AHYJ3
-	 Sl9J/DsbLg7wLDqkr9H0IemsVMSk9uZmkCGxTuOLejE1ftsRd/7RGBMx8FEnWI9lv4PxE
-	 +Ts5YA6HI0JqxIq3BSJ4fuUcLQHYg3UaFCmuSqTCOyGzD0NLCds9pWrSGXZomKwczYzp8
-	 VH3ZR3fKs2GjUgYAT+++HUy0+ZyvHrgbEWU2zx4RAUztVnJNDYXc276QzG9ELScUsQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441445;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=4VA6pCpvghVrVEXQmJwjnOeHzRS2zKl0W+5I1GXYAK4=;
+	b=enKYXEGdW1mq22AVhmn6zNZ9lZPJ5n6Vc8GmCbawrdMW+KsujxrjoT12STZAY45tEK0f
+	 ZHq+6JmGNoEDwD84ZN7uZfxe40tPFzkFapsIwiGjSISUxZuN76av2yxySYDh/fEHFz0tn
+	 ZKNCt5MFNyEv8Tc/Z9jK5ilgPCAsC2rbFDWYMkElUSu2oqONsPPC/TwsQ2GMkXCF+NEEz
+	 NycmxeQsPzFkMPO2uIILaD6xSx2l6GYSUgxq/ooKC0NpQSsVUiAB6fQkB1Ai0btj9xtuv
+	 LKZGa/eA9A0XLrymXZGACml4d07F+/5wlNtqt6X5Ak8gqZ6eg3RtpQX7MdW9D80570g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iXBhRRnR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SJtdgQGz;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KYZY1OIq;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F055D606A322;
-	Wed, 16 Dec 2026 17:17:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB50606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:17:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DB50606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=iXBhRRnR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 478BC1F01565;
-	Wed, 16 Dec 2026 17:17:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441443;
-	bh=o7Eq7vUnnMVgE8H7RdmLQFRMZcdgJgamWJXPcI2CmPk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iXBhRRnReMcfxkG9w01KU7NXW5VVjm8eK5PZ8u4heFChAX/8xutBTSOmvLlPreeCj
-	 k1CUoIrreDBQYwEGThoJKZSb1it3h2yOzzVd/GOy53QqM1a3bqRcOHZdJC4AuVrq5A
-	 AqAQbQGXpb8GfKqvboFVAZngJiyd82b+PYARKYHs=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	Thierry Reding <treding@nvidia.com>
-Subject: [PATCH 6.12 424/747] arm64: tegra: Override ethernet FIFO sizes on Tegra194
-Date: Wed, 16 Dec 2026 15:48:14 +0100
-Message-ID: <20261216145317.489088368@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
-References: <20261216145305.510565757@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SJtdgQGz;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KYZY1OIq
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFowuU667540
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:17:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	4VA6pCpvghVrVEXQmJwjnOeHzRS2zKl0W+5I1GXYAK4=; b=SJtdgQGz79Gg4uKD
+	wgi0X3IgnvRG+N568IeXiZpieiDSc3+fGyUBH4txOAZ/L6cr68Ke9tE9dsFXAOfn
+	CyC8Qo0aaSwugztYYxAzgNHuMoUoJb8JvdV0mPtvF3cQ+uqfVX3jZ8giIVvDUiWt
+	JtXAIVk4Cr2pdFo3C6wWMEPCIvOlx8Mm6d4sMYvLPVoQHmNPLSb+gFWz1URFilmG
+	fGzi8F38P8IJG6mk1GCByLcozD0Dy5Hg7R7iflWzDWsmUSqI8CFycVhBTAQkb/fL
+	cjxlQQTmUQXF/1uSkrv9g++C/GKwG7fNiv7O93/CaMNr09DK8TOCtLoecVe2NIlC
+	dARROg==
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkscssjjh-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:17:24 +0000 (GMT)
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b40e7f4fa2so2847265a91.2
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 09:17:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797441444; x=1798046244; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4VA6pCpvghVrVEXQmJwjnOeHzRS2zKl0W+5I1GXYAK4=;
+        b=KYZY1OIqjs66njPHXaxNMLF9CJOfTd51IavtyU0fz5PSJD4cnpSKtLjdVB4P4G7CxV
+         5wpT+GQKtdBS2nQnTSAy/iFgqlmwFu5EOiGcih795/pq7nRj+sq68oH9CW1SINdku81y
+         htT5SzAxArnNO8G7An7y5Idqxu1uS/L0BYzD7bj/Reje/KGuWoTzQ6PcogEM7KR9pNwr
+         xGno72Gc3AM1GLXZ6cfWF1qdzMWj47p9yRikzT3M33zkK29IcBGtDuLHqJ9eKbd6cK53
+         7vf5lADLhulseRnaH1nJx5t+4aMrbpwMEy4RBAfU2TAj8wAWUCTTUbIh7gyzEa/Q1s5B
+         dRHA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797441444; x=1798046244;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4VA6pCpvghVrVEXQmJwjnOeHzRS2zKl0W+5I1GXYAK4=;
+        b=myq6fsCOq3uoGgS78XBkyOJ1dSOo9Y4rNQnKU2FF/IYm5s+S4RuDKBhLW/QBDVxLkQ
+         D//bwyz/XgGnkrNwbr33fWvwXxwCavGyKVR1YBUtOz7PlLhy5LtXtl74OkuEA4pEoIF4
+         dvjfqQbRoCrDOrfxEVJhFPtUTb/wo5xt1hS2XcyKJEfQZliV8QrYm3GxuVF8mmBvGK2Z
+         tIyy+HAMtyzPhpI81DjGS8cmMbQmspACrweldzBIeOeynTJtyvK+jdzTz733h9ALWKoj
+         46AVQiz1i8YhHTD85L52sG8TE/TcYs6n5SFqbQR/6cfub4YDnQFmnNNCCnJ6wOPxA02p
+         AEZA==
+X-Forwarded-Encrypted: i=1; AL+hErFHJyd4S1IWYOwWweRMmwtlvO5eretrOHo7EFcuANcG3wOMTtaighyA5ITLuGKoSS2AJNSzjM4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFrrtx4pnMaTIrxV0RAxQ4sE5NgxJgIrOVJE3NZnwPjrItNXAy5
+	pkUdx2jq/T3AYmo0aewJRfZsHdnvZeXjwfknIZgl+I/xQW0u5TEgREv9IUtZC+q01ufWKEwFUUL
+	5uiA4JWeCkgMz8UJv1gmUxuTfjLqLL4rueBZCYbQ7L6297CfM5GzLVSGeKTQ=
+X-Gm-Gg: AZFdTZfjZPItdyV0mwkSrpRSLxlmQ7bdSKmiwmWhaXdMdD5Dygwy7enkBmvChswVj0K
+	oW5uG4MMiLt37+9tbEfU+YUKqP+zyHkVbwWGLzjwgtibrUMKXeIANGKos9n+xUbsDaAUs+z2N/w
+	8gi+xLXcc+HqivPrw/Sk5qiQIz9SSGaDyBehlWJuY/Hf/mS4MxMtnqbrbbrqtgQGpPichklyn5y
+	6g5gFpfz1nxKzQxR7/0qdC9CjydYPmszYAVHan9rataLW/Fnf1Ghoo/h2Rpvng9oxTRRU30msPF
+	GvOj5Y+krW2p4APKgKo4J0VHTPIiTN4HbMWSeKrp0M+IfhtKigsIoMiZUrSICICpyjrQhoGXsA5
+	mTFsgbVsjyPtrO/l0g9vJRF7JxiRoVk9aeFD0NOoz6tBdHcbElaMCR+lKqQJhS+g+SybIRCLnuv
+	eB4hBIg5HqnLkHOfGFYg==
+X-Received: by 2002:a17:90b:4b81:b0:3b5:cef6:12b5 with SMTP id 98e67ed59e1d1-3b94ca9c7b4mr2725026a91.66.1797441443707;
+        Wed, 16 Dec 2026 09:17:23 -0800 (PST)
+X-Received: by 2002:a17:90b:4b81:b0:3b5:cef6:12b5 with SMTP id 98e67ed59e1d1-3b94ca9c7b4mr2724577a91.66.1797441432818;
+        Wed, 16 Dec 2026 09:17:12 -0800 (PST)
+Received: from hu-kuldsing-hyd.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351ee680sm11806311a91.9.2026.12.16.09.17.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 09:17:12 -0800 (PST)
+From: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 22:46:13 +0530
+Subject: [PATCH v4 5/7] scsi: ufs: qcom: Unwind resources when ICE resume
+ fails
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,43 +116,105 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-qcom_ice_pm_enable-v4-5-2c5ffbbcb1a0@oss.qualcomm.com>
+References: <20261216-qcom_ice_pm_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com>
+In-Reply-To: <20261216-qcom_ice_pm_enable-v4-0-2c5ffbbcb1a0@oss.qualcomm.com>
+To: Abel Vesa <abelvesa@kernel.org>, Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Harshal Dev <harshal.dev@oss.qualcomm.com>,
+        Eric Biggers <ebiggers@google.com>,
+        "Martin K. Petersen" <mkp@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+        Adrian Hunter <adrian.hunter@intel.com>,
+        Satya Tangirala <satyat@google.com>,
+        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+        Avri Altman <avri.altman@sandisk.com>,
+        Anjana Hari <anjana.hari@oss.qualcomm.com>,
+        Shazad Hussain <shazad.hussain@oss.qualcomm.com>,
+        Ram Kumar Dwivedi <ram.dwivedi@oss.qualcomm.com>
+Cc: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>,
+        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+        linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
+        linux-mmc@vger.kernel.org, linux-scsi@vger.kernel.org,
+        stable@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Authority-Analysis: v=2.4 cv=K4+3jCWI c=1 sm=1 tr=0 ts=6b22c7a4 cx=c_pps
+ a=vVfyC5vLCtgYJKYeQD43oA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=W8bsb4p8sh9gl6uokuYA:9 a=QEXdDO2ut3YA:10
+ a=rl5im9kqc5Lf4LNbBjHf:22
+X-Proofpoint-GUID: Y4yX6hJWymd6M6NVLSzebUPN7ma1w4ue
+X-Proofpoint-ORIG-GUID: Y4yX6hJWymd6M6NVLSzebUPN7ma1w4ue
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2OCBTYWx0ZWRfX3Wle7eQBoaj6
+ q0C77cJQM6o/rlUOJoMp5ILslZdudsaAWep7XSTzYeDfTs0uErQPSULf1w35A2ASqysr2aZKpY1
+ qwo0ePaSkEqKz2G2EEIVwryc2i9OKM9s6Uap+HhCFyzkeIJWXMNRKQaEX8AGYGYv9Akz0/luFzn
+ FJbKB03op/HTD7qPA5hK4kjqFI50ZWul2hhTYEPOS1YmdhOkymNDQaZpqZQ93u6C+AgR1T5Bx3s
+ DzGYhR4wiDqZKNNOdNFwXqgVVGM5g6fOOoPkLiByAY9WUxaOthVB+WX/m7UPIOMlNdx69rggiUz
+ 7lHUsDjrQAHH9dtO2bKJwoIYPkflsi7DdjR0c9uSpoPOxaDw3gDsiOW5+9Xnu6VTgyiJ6r/vtvI
+ MEFl5mkARn0xIYKc22mJz1XZj3rViv/eLQ7Z4jPLtphZqPVPH7MPAFCkniZoqy/LggBiRiwPGcK
+ LWI8lZTQI539zSSnN2A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2OCBTYWx0ZWRfX8nHglRhtIdKl
+ LOaehv0vGmkBW3MrEiqIB/5kFt5CxREYTX4t/YKGB5eDt6gdz+JSR4KuK3KOSgxYrDlYcc6iL9J
+ kdeRKJ1wEjd/4UB4K3kBz2n2TRbg0xc=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 adultscore=0 suspectscore=0 phishscore=0 clxscore=1015
+ bulkscore=0 malwarescore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160068
 
-6.12-stable review patch.  If anyone has any objections, please let me know.
+ufs-qcom resume path enables lane clocks before resuming ICE, while the
+firmware-managed path acquires a runtime PM reference. Both return an
+ICE resume error without releasing the resource acquired beforehand.
 
-------------------
+Make necessary changes like disabling lane clocks and releasing runtime
+PM reference on a firmware-managed failure.
 
-From: Mikko Perttunen <mperttunen@nvidia.com>
-
-commit 8ba5d858f3477d70ac5da09b7b887e79f5fa6cea upstream.
-
-The eqos ethernet device on Tegra194 has 36KiB of each of RX and TX FIFO
-memory. The hardware registers that report the sizes to the driver only
-work in powers of two, and are rounding up to 64KiB, causing
-intermittent network hangs.
-
-Fix this by overriding the FIFO sizes to 36KiB here in the device tree.
-
-Fixes: f89b58ce71a9 ("arm64: tegra: Add ethernet controller on Tegra194")
+Fixes: df4ec2fa7a4d ("scsi: ufs-qcom: Add Inline Crypto Engine support")
+Fixes: ad44cf1b2845 ("scsi: ufs: ufs-qcom: Add support for firmware-managed resource abstraction")
 Cc: stable@vger.kernel.org
-Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
-Signed-off-by: Thierry Reding <treding@nvidia.com>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Signed-off-by: Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/nvidia/tegra194.dtsi |    3 +++
- 1 file changed, 3 insertions(+)
+ drivers/ufs/host/ufs-qcom.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
---- a/arch/arm64/boot/dts/nvidia/tegra194.dtsi
-+++ b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
-@@ -159,6 +159,9 @@
- 			iommus = <&smmu TEGRA194_SID_EQOS>;
- 			status = "disabled";
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+index 6afb8498b8c2..67de6c06f135 100644
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -859,7 +859,11 @@ static int ufs_qcom_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
+ 		ufshcd_readl(hba, UFS_MEM_ICE_CFG);
+ 	}
  
-+			rx-fifo-depth = <36864>;
-+			tx-fifo-depth = <36864>;
+-	return ufs_qcom_ice_resume(host);
++	err = ufs_qcom_ice_resume(host);
++	if (err)
++		ufs_qcom_disable_lane_clks(host);
 +
- 			snps,write-requests = <1>;
- 			snps,read-requests = <3>;
- 			snps,burst-map = <0x7>;
++	return err;
+ }
+ 
+ static int ufs_qcom_fw_managed_suspend(struct ufs_hba *hba, enum ufs_pm_op pm_op,
+@@ -886,7 +890,11 @@ static int ufs_qcom_fw_managed_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
+ 		return err;
+ 	}
+ 
+-	return ufs_qcom_ice_resume(host);
++	err = ufs_qcom_ice_resume(host);
++	if (err)
++		pm_runtime_put_sync(hba->dev);
++
++	return err;
+ }
+ 
+ static void ufs_qcom_dev_ref_clk_ctrl(struct ufs_qcom_host *host, bool enable)
 
+-- 
+2.34.1
 
