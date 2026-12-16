@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.95.204
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445549;
-	b=WHTi0O3loV/OgitwuRAlFCKFmJBWa5NKlSzNC2fggAoIW4kFwE4JbmPq4IopbAOGKDRi
-	 P2vXvNUi4kHBuzN/nOLF1I9sdBLxaiCDSoYzVqYNKb0tdsnckd8gV0GhHUs/q9tcjnGsP
-	 7fZ8CxKEEg8aBGVfwKbGD1nEE1EupPaaSa+0SeZSlL/taJTH3N2oeWoQrDkeSGsGSWIYK
-	 3o+qwrs76SyKx+n6miq9ltTdPo6C0s4WCB/IWZ9LAC3igYVtCkrDlQUD4xOsYX8hDSrwa
-	 itGgEs/ydlVJ0BLUH/Nf2G8xGQO0vCy5609s2lsTp7WidwYxghOFm7jYUSFWUAvSeIg==
+	t=1797445550;
+	b=lSY22cYJ/T7etUfb1KfRysm1cNjUbdHlKy1oj4IZ4E+eElbK4Km5127DzjE8d9Fj7H3U
+	 63mS/d1VJmYkx+dMtgV+bjwhsJnATGa6jWoqRf4SC/w9ULpLODR/qjIq2ePyssmJaA6Kq
+	 4kHg33a5YZap6RODeJdVJe2J8W4/CaxG/TmxuPJMXzbxS0MeL8XpH5i/ZWz86+TWuY72C
+	 wlpmYRXjNlPYcpuY1d8Q1BVPH/WRQswFTy/L/RPV/oKUoVSJFFWKugsGS2ymG8saRB1Y4
+	 jxWXzest0njXe+8OGE2KpQrU82vgFk2Vgv6nI9/J1Co+WTVBHetoil49SqeuRWGCgLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445549;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ua4iBQYZKrO/i7rmf3F1qMsSRijKG5prM2QkbQb85QE=;
-	b=ksYgLV46quezygjZ1TOaFpCfrChpwE1P4kjC3bXC6kQ+nUXNBNFjaiEDy+SUPsMvwj2+
-	 0N/qxSuhuAEvDQvtd67SavEvrHnstPYqc/LtkVMISEw2GbaPvHw0Lr9NrI+EOHa0T353D
-	 TV3HWp43+GGd5GrDAe2Oc+T1/NpjZKlVw2mM9qihGRNhitnRFE1nlldSqf10nojiJ6Tr7
-	 nakCHpO1CDtskmQjCEDGTVvcTDX8woPhr7ekhQ+2/72wL135U9sqcuPi3/zP1dKFrZnCY
-	 V3TOfPtKmsO9Amz/loAX3QlDE1qfGgp9ARCpXgfVJJWCSBcR4uf7YbxE/7fdVHhLwRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445550;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hsqYwmsLE4e10SnLpoZD+hvnCjeGr9uIcKOT5zdj3dU=;
+	b=SUPshr+8dLuaGRlZyRUrf9IVmxwG6oTCgfnVS99WciUKSj/z5I8a9ofnXz09p7o5LBO/
+	 juhV8nD3HM3KXDoUlahASNUBLrJFlGvI/79Tj8OHot6q1oYLwxq4EfUu8p02q2dmjZxe7
+	 fysX5LfBVQO/egrJEDMLq7dYLb3QsrosKwZMI3jcqfXrMtqqdSxPhIoFPbahQ0w3cnzWJ
+	 dDBKl4eFDvVpMxGFDlamgSl6mGHCkHN4InjN+xeIbE9Nifg7rbGNWb0YnGMCC4EYsBBso
+	 SyToeI8w7Qp9TgTnKxH41PcOjzPt+eGWCvgd3UMqXli7WYNQSxodx1eZa2sN+En3LyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yPNvf4pC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.95.204
+Received: from mailout1.hostsharing.net (mailout1.hostsharing.net [83.223.95.204])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DF2D606A320;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 533A6606A321;
 	Wed, 16 Dec 2026 18:25:49 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yPNvf4pC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EC751F00936;
-	Wed, 16 Dec 2026 18:25:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445549;
-	bh=ua4iBQYZKrO/i7rmf3F1qMsSRijKG5prM2QkbQb85QE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=yPNvf4pC1eaCUKcQ/19rdaBLYEj1Lh2uLo/ccTN95VSVpsAj6pntlbikxDxUA3voX
-	 gxVf6IRO6U5A75hDE1aAft1yBUl2vBVNwAr1fv83yons2TKyc5Dz1e5o97tJmSWjav
-	 GX82x9qveuiRUi1W7/PNAhygDuPpryx6LsNKX5Hk=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Mateusz Nowicki <mateusz.nowicki@posteo.net>,
-	Linus Walleij <linusw@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>
-Subject: [PATCH 6.1 501/540] mmc: mmci: do not count a data CRC error as a complete transfer
-Date: Wed, 16 Dec 2026 15:52:38 +0100
-Message-ID: <20261216145300.051603320@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
-References: <20261216145245.998752809@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 533A6606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [IPv6:2a01:37:1000::53df:5f1c:0])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout1.hostsharing.net (Postfix) with ESMTPS id 13C401819;
+	Wed, 16 Dec 2026 19:25:47 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id F1413603E03F; Wed, 16 Dec 2026 19:25:46 +0100 (CET)
+Date: Wed, 16 Dec 2026 19:25:46 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Aviv Bakal <avivb@amazon.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+	Bjoern Doebel <doebel@amazon.de>, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Zeev Zilberman <zeev@amazon.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] PCI/PM: Keep hotplug ports out of D3 if they
+ can't signal PME from D3hot
+Message-ID: <ayLXqjD6qCCPVuUr@wunner.de>
+References: <20261216120436.3025160-1-avivb@amazon.com>
+ <20261216120436.3025160-2-avivb@amazon.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,49 +61,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216120436.3025160-2-avivb@amazon.com>
 
-6.1-stable review patch.  If anyone has any objections, please let me know.
+On Wed, Dec 16, 2026 at 02:04:34PM +0200, Aviv Bakal wrote:
+> +++ b/drivers/pci/pci.c
+> @@ -3077,6 +3077,14 @@ bool pci_bridge_d3_possible(struct pci_dev *bridge)
+>  		if (platform_pci_bridge_d3(bridge))
+>  			return true;
+>  
+> +		/*
+> +		 * pciehp masks the hotplug interrupt on runtime suspend and
+> +		 * relies on PME to resume the port on a slot event. A port
+> +		 * that cannot signal PME from D3hot is not resumed.
+> +		 */
+> +		if (bridge->is_pciehp && !pci_pme_capable(bridge, PCI_D3hot))
+> +			return false;
+> +
 
-------------------
+Is this really pciehp-specific?  If a bridge can't signal PME from
+D3hot, it probably shouldn't be put into that state irrespective
+whether it's hotplug-capable.  It might want to signal wakeup
+for other reasons than a hotplug event.
 
-From: Mateusz Nowicki <mateusz.nowicki@posteo.net>
+> @@ -3279,6 +3286,9 @@ void pci_pm_init(struct pci_dev *dev)
+>  		pci_pme_active(dev, false);
+>  	}
+>  
+> +	/* pci_bridge_d3_possible() looks at pme_support */
+> +	dev->bridge_d3 = pci_bridge_d3_possible(dev);
+> +
 
-commit f904000c6cd503a7c81c6424dd6bbcccc4043bee upstream.
+I'd drop the code comment.
 
-With datacnt_useless (STM32 variants) success is 0 on a data error and
-a CRC error subtracts one from it. bytes_xfered becomes 0xfffffe00 and
-mmc_blk completes the whole request as successful, although the
-controller stopped at the failing block. Reads return stale data and
-writes are lost without any error.
+Thanks,
 
-Tested on the STM32MP257F-DK eMMC in HS200 with a forced bad tuning:
-without this change 5 of 14 reads returned zeros, with it all 10 reads
-were correct.
-
-Fixes: b79220b3e0af ("mmc: mmci: add variant property to not read datacnt")
-Cc: stable@vger.kernel.org
-Signed-off-by: Mateusz Nowicki <mateusz.nowicki@posteo.net>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
----
- drivers/mmc/host/mmci.c |    5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
---- a/drivers/mmc/host/mmci.c
-+++ b/drivers/mmc/host/mmci.c
-@@ -1310,8 +1310,9 @@ mmci_data_irq(struct mmci_host *host, st
- 		dev_dbg(mmc_dev(host->mmc), "MCI ERROR IRQ, status 0x%08x at 0x%08x\n",
- 			status_err, success);
- 		if (status_err & MCI_DATACRCFAIL) {
--			/* Last block was not successful */
--			success -= 1;
-+			/* Last block was not successful, nothing counted when DATACNT is useless */
-+			if (success)
-+				success -= 1;
- 			data->error = -EILSEQ;
- 		} else if (status_err & MCI_DATATIMEOUT) {
- 			data->error = -ETIMEDOUT;
-
-
+Lukas
