@@ -1,95 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797457477;
-	b=JCE4toUHswX7Ea2p6cgruQXdTwfumiAm8HkJJ7d7NHLj6r6u3DRTzlwPsB7N0TI4ZPWp
-	 3jzsd6Wbrb9VQAlfHrw80nVC2IGgdUBuHJj29jbkQzZAg+6OMvO43WNPckM9Ie7ZxAPvl
-	 q0d/BvVthvQBenuDcTuwu6ynLzCLSLtJ2pWeAzyLZcaqvMkZJho1YieGqOt+UMBFXhF4h
-	 lMFB7nZ/h2Qu2K80e3AskLX/8bzgCrIkZaw5AvexJ8ebYCvh3+F3pmeOcLAyWTjbD+jH3
-	 g3hJa/gqxtLbkVgGXl8YxyPgYTS0a9nSTwR1SggPYBcwq78qybo9kX4T0YHBtbPF2TQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797457477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jpii7rR0KHvLtNZbCj8rIGlzK/XK2wRQY468JaAhPCM=;
-	b=dHd8A8DU0+qFVE7GUECgQqZJqwJI/XNBfPwL+hxRvHTo6uzaEzFSLPZjjXiaZp2iL/QL
-	 A8GJNw0F/vDpxhvtq+Fndf63BQq/eQglhcwG1fADO7Yvy3t1IlVaz+nM1MhD2t8rN1bEU
-	 kIxntcxib/2d0/l1ri0fDf65xEdiCT/wGyoDKR6/kJzxvs9GOji8LEYPTnxG6Q1k07Qyq
-	 ICVOgYFS+0gzYHcEpMjSchbqK+NXOKB1airl8dyLwPYKFrBSUxq0b9tZVk1ZTM4iCIFNm
-	 O9Iztqbat2JiAjRNtrHoxbdzuwzsniQ/oPzeQn8WX9NUbD+YuyS1ss9jf78SV1T8iPA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0+hH+VI;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797457518;
+	b=O++cqUMNjHF1DbrYMi/GLL1y2raNsstY+TQeHUZ/lvQObDd3R+pj+4rLJ1I/t56Om3zN
+	 e0Qae19QLZskZFrXIog+VxfSUoB6EvfrgA+XzDofJIqo34vkVmMmRt7WxxHYc8XrsbNMk
+	 R94lxmTmSAJFGKtU+jzVZMeGIIL07ku7uhYIZRMZYHy1odBiGa4HH5Yq44K1m4FmUo1OO
+	 jQ/1WKEoYUcoRRuZpznxOlFq3d43MtbuF0+UygnrNLkLSziqAfWCzSkRGF3WZ9UvtaH47
+	 5YBmdkYZFEGyNr4uGJHctKqZuCMP+oq7o5JwKBWWldoyTrKsKelZkOfTFqAX7aZ0K8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797457518;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9Di3HzeZMOs8cW23QIQgIwZxCHmxUcssj3f/WjfACYI=;
+	b=r3BnfHI6w0Is21H4/pVpoTA9mh/kCpnYj+heKQsPYpK11zxjZVB1KLbbkYtYrQZP/rY3
+	 VLszUKYRO1d2XMHEMzY9M2XeoPZ+PrAl8Jq6YE5sODqQHQ3dxIZt6Rt6UDYxPV0tapipj
+	 QXr63diQ2CbAJ4ycuNL4d+5gr8ILyM7fIPaqWdKb8IxUd/GZt0OL847XlqAtVeasss4c/
+	 hJ5c+ykrX6K8CcFKcuN/gSIDxFdQvL5fMUnBO0p51YJnm9q+6PeI40FJ15TmOm8ulWRTv
+	 5ecGIcFXcuH3SM6vloRFUbD7ugO4FzWfVywrX5hS/Abihv/4XRyNB6IuJzByiMXMu7A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZysSMMZd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACFF7606A326;
+	Wed, 16 Dec 2026 21:45:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZysSMMZd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797457518;
+	b=ZQvgyuIJAPt2fTygcMAI68DImUGZUYUq2w4jUWL7O3AI9pkN8gZbQxqzZyROD2jWJVSd
+	 cB2h+MUG+if3YMgQ11uBqTdPGEeesX2256O9udNDnCfX0WspMaKU1h5eOWtwO4vZaCSxq
+	 7wnY/LAAtYyhMVllSRsdmUodCt+ljfE2zapVnygH2IOyBZYwT9uZnnRD18gIinPEOfst1
+	 Eqj3LHWW0iQT/vRyg3f+5DVp+N28rlHkaIkmpCRWcjTbMfzJvzMr61D1dplIv1judMTvR
+	 9bMhrmgIEuXnGnTKnmTwyi7arjaSTQLbrZh6wfNGYJb+ektg/EbI3/CVU6NFeB9LNgQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797457518;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9Di3HzeZMOs8cW23QIQgIwZxCHmxUcssj3f/WjfACYI=;
+	b=e13vSL4XfMTtwURHH8XdWn1Qe+dDhxwQIQy7pVXz5n2Y2maMUvkp569FThdBaUHYBmtq
+	 ZP874YnzH3zJ1KyOPQILNgIkXdb0qTlpu62kcENZ69/qxNZ7+MUYhcLdA72npRJriTcfU
+	 n55HkB1HSsu3j0atTxY0FZ2Eai3trY66sxZUhM9CWARHAYC94OJ0TXrHzV3Dig14FBtI2
+	 pyzdyKtoAlWLDWBKrSPVTGn1bPUvxUN9dEAHnYrbao7HitEIsSv7+QqNzO4o40d8s4rfH
+	 Z/4aG6mVFNfc2MZlb4s/WIxlR/CceD8hGFhF0w36pLeecMc3ZSPO28+zeymSvbOA8VQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88AB6606A697
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:44:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88AB6606A697
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h0+hH+VI
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a2dca7d39so43841eec.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 13:44:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797457470; x=1798062270; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jpii7rR0KHvLtNZbCj8rIGlzK/XK2wRQY468JaAhPCM=;
-        b=h0+hH+VIw0CZSdKP6RRyPaSyUfXie/Ex+u9u/mxFFSaw9oplVK5Cuq1a28dMNpELn6
-         a1upBPPnYaQdfm+S4apxajSKaYBAdsmQTQJY/j9UxC7maPKvTfLdFtAYUSPRN9MYZkWw
-         rnJeLTXIhhGcbiJjz1JQ1IQ6yJPuE0EQxGctf/acnRSUVhnazyshMd7Ims5xjrFnbhni
-         4UjiB1a/z89b07btBiSCL7L40+Wu5xCWPdvR1Jpp5MmeMpYKUZdmn0GXKKyEvNCy3pff
-         N5q9xx4nyshm/0H983YauOTWnJR/trTjUNWplEwAvHckgypHmcruuexYM9AO05LnThAV
-         cqsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797457470; x=1798062270;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jpii7rR0KHvLtNZbCj8rIGlzK/XK2wRQY468JaAhPCM=;
-        b=WxCN/0U2/O1owXoDZojecUNoFlGCwt1D9GI9SZ6KlLLyEU2CK5ruJcAMajWkiYs3/T
-         apo8+qAJSWo5QBnveO9qoD7HvjMFSZRehB1TmdB9+jBNCWRgDXtbt5vWyo6CRH+mh69S
-         sNRmX/a5crADeLcg3j1v03PRyU8w3Oq3bgyCG6tVWZiiCu/cgnfZu6uvG0gSriWL04o5
-         Ue1vDVBUgNFh3ECsMbXETggP5ACjhtyUI+6oZRXDlKVS3+GZpqu4CuAzRlcQyKvXniEB
-         NFvNq56iJ1E2IQ2isMMPCMClpc573Px5fowtSZa02X0QlhjyccVgwV3H6NWPqUJpCiTh
-         4XUw==
-X-Forwarded-Encrypted: i=1; AL+hErHIffxvX6hTahCCHmv4Ol3KO+bPE39cKvPC/m3z75uAT6mU29KKB2P9EX6SlqoX+m6fmVMCWeQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNPcYfLKfx1KXTDyVjgpjo52gM2SpmYAQ+9EdfDCLJdJIT7+l0
-	a628co1Bmf7Kzp7d1iNKrcxDJHPHGLlhzTfUMxIl1aw4HpAKCuFdVSym
-X-Gm-Gg: AZFdTZdSymh+Pn5VdQoE5pcdiQ02jWni0v3Y7Mk2ni7jAzt1e0UzJwVfrBAGdsagTSQ
-	oIKG3U9bVQFxYT+IYvECgzPW9+dM+15b5QNUfrxM+GsjvfhPrWp4outkSFAb5Rzcx17BNie869y
-	efqPikUd7e7GCEuyX5q5u+tFjNyWhTXr0tL3/hJ0M7JEsgzGAwqpcix9VBvYHG3e9rZ8CBPJm+Z
-	w4CBR1/EaeyFTWNK4p/tREWD1rcnB37bI1Fv6cM0iZWf1WYnhtuFt2jO2cADwlfDXr8TcQQYS33
-	njwa74IIdsUFjj5x1rqFmzaTChWARHhm/xe0iDIRxDs20u0AzNN064mnb9hMnE4rhdqEgSnyKns
-	RLF1uwdnNvtUVgCiMUNDalxLRqg1v93F4gqhqJ3iDekAU5nptCTE7J7Mg1KpYdaL/tRfgzoT5Uv
-	7cGecIuWb/VnVkzpu3YK5X7FLynNEQEf2l+oiX6T00a8JtrPFvIap6cHq8Irfp0nhtEOeacjGgw
-	iwuOxcR5J3TpYIyT0TIuAHeeJJT1/VVHMwin7aNgIBUcrh6AVqbV39a7R5fv3IYMiiAyZPL/Bvu
-	OEOLrDw+n5iu9xHcDFtvkwEicY2ambEIzv9vJNOMudEN9hbbLLboYR/T/o7A74/xU+8=
-X-Received: by 2002:a05:7300:4341:b0:38a:474c:f84c with SMTP id 5a478bee46e88-38a577f1768mr3964492eec.30.1797457469490;
-        Wed, 16 Dec 2026 13:44:29 -0800 (PST)
-Received: from Notebook35 ([201.37.177.8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm14542441eec.11.2026.12.16.13.44.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 13:44:28 -0800 (PST)
-From: Diego Francio <dfrancio@gmail.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: marcel@holtmann.org,
-	luiz.dentz@gmail.com,
-	Diego Francio <dfrancio@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 1/2] Bluetooth: Add HCI_QUIRK_BROKEN_LL_PRIVACY
-Date: Wed, 16 Dec 2026 18:44:19 -0300
-Message-ID: <20261216214420.339615-2-dfrancio@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216214420.339615-1-dfrancio@gmail.com>
-References: <20261216214420.339615-1-dfrancio@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id BAFE81F00936;
+	Wed, 16 Dec 2026 21:45:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797457518;
+	bh=9Di3HzeZMOs8cW23QIQgIwZxCHmxUcssj3f/WjfACYI=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=ZysSMMZdJg7DE0M7pfJhLHayns2GyTdw4h18564cGSSA5MfllGrLHidKJWMKRoGQD
+	 jhPpgesfXF6KFY8xXBke7G2MDBxjxusT7eT5Pb85cmkmwLBFZ7Hi2EmSPORmhjIZp3
+	 AeFx1k4JMjg1YQbL5g1mIK2XOaiyT6Dyhin7QQXERaf+DpGeihiSSBeTvIMWXZqY7E
+	 dNXVgKWIjDcjhWdVuH5K+m95JF3nCwAGg7rOXaWCXofREC5sBe3Wa2w8bpviEgez/9
+	 Bb1JHqiR+8oZJ3C5uCN9cLngc1LBYCAYXh4aB1ek3+ewsUpAwT1I1ChycBqMU2zi4a
+	 nXTwGB5WtWfVw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1619F54938;
+	Wed, 16 Dec 2026 21:45:17 +0000 (UTC)
+From: Han Gao via B4 Relay <devnull+gaohan.iscas.ac.cn@kernel.org>
+Date: Thu, 17 Dec 2026 05:45:11 +0800
+Subject: [PATCH iwl-net] ixgbe: don't check FWSM.FW_VAL on X520-T2
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,97 +82,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-b4-ixgbe-fwsm-v1-1-b73c4a5096c9@iscas.ac.cn>
+X-B4-Tracking: v=1; b=H4sIAGYGI2sC/x3MQQ5AMBBA0avIrE2iowhXEQt0yiSUtIJE3F1j+
+ Rb/PxDYCwdokgc8nxJkcxEqTWCcezcxiokGyqhUpCocNMo9DYz2CivWRhvqiyyvK4LY7J6t3P+
+ vBbkWdHxA974fFpmNx2gAAAA=
+X-Change-ID: 20261217-b4-ixgbe-fwsm-9d4d2a503972
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
+ Jacob Keller <jacob.e.keller@intel.com>, 
+ Alexander Lobakin <aleksander.lobakin@intel.com>, 
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Sebastian Basierski <sebastianx.basierski@intel.com>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
+ Han Gao <rabenda.cn@gmail.com>, stable@vger.kernel.org, 
+ Han Gao <gaohan@iscas.ac.cn>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797457516; l=2102;
+ i=gaohan@iscas.ac.cn; s=20261021; h=from:subject:message-id;
+ bh=n/pkV9TPQEp7rSGdEl2oAewwvcYjwxje7e6iaaqcJsA=;
+ b=H3HPIJrivQMekCAYqykI4Za4bOUV7/SjpkJV+qyGzpgQcDiWAsp8GuToDQVx+FZWpu3E6auPz
+ ASgIy3yt/Z9A61FYV4uSgVI+WqtTRCPF6wjCREAPvJC4iA9sQctVtDb
+X-Developer-Key: i=gaohan@iscas.ac.cn; a=ed25519;
+ pk=J8WHEK3filS86QaCaIHDGafqhxKyQ4K7+vFgRirTIiY=
+X-Endpoint-Received: by B4 Relay for gaohan@iscas.ac.cn/20261021 with
+ auth_id=1262
+X-Original-From: Han Gao <gaohan@iscas.ac.cn>
+Reply-To: gaohan@iscas.ac.cn
+Content-Transfer-Encoding: 7bit
 
-Some controllers report LL Privacy support in their LE features, but
-their firmware crashes, or does not resolve addresses, once the
-resolving list is programmed.
+From: Han Gao <gaohan@iscas.ac.cn>
 
-Add a quirk that makes ll_privacy_capable() return false for these
-controllers, so that the resolving list and the related commands are
-never used, mirroring what le_coded_capable() does for
-HCI_QUIRK_BROKEN_LE_CODED.
+The X520-T2 (device ID 0x151c) has no manageability firmware. FWSM
+reads 0x00000000, so ixgbe_check_fw_error() warns from the service task
+about every two seconds per port:
 
-The resolving list read and clear commands and the RPA timeout command
-sent during controller init are now also gated on ll_privacy_capable(),
-so a controller with this quirk does not receive them either. This also
-skips them on controllers that support these commands but do not report
-the LL Privacy feature. Address resolution is never enabled on those
-controllers, so the commands had no effect there.
+  ixgbe 0000:03:00.0: Warning firmware error detected FWSM: 0x00000000
 
-Fixes: e209e5ccc5ac ("Bluetooth: MGMT: Mark LL Privacy as stable")
-Cc: stable@vger.kernel.org # 6.14+
-Signed-off-by: Diego Francio <dfrancio@gmail.com>
+Skip the FW_VAL check for this device ID, as already done for E610.
+
+Tested on X520-T2 E10G42BT, PBA E95990-004, subsystem 8086:a02c.
+
+Fixes: 59dd45d550c5 ("ixgbe: firmware recovery mode")
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=207555
+Cc: stable@vger.kernel.org
+Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 ---
- include/net/bluetooth/hci.h      | 8 ++++++++
- include/net/bluetooth/hci_core.h | 3 ++-
- net/bluetooth/hci_sync.c         | 6 +++---
- 3 files changed, 13 insertions(+), 4 deletions(-)
+ drivers/net/ethernet/intel/ixgbe/ixgbe_main.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/include/net/bluetooth/hci.h b/include/net/bluetooth/hci.h
-index 50ba26f77..a189f264d 100644
---- a/include/net/bluetooth/hci.h
-+++ b/include/net/bluetooth/hci.h
-@@ -392,6 +392,14 @@ enum {
- 	 */
- 	HCI_QUIRK_BROKEN_READ_PAGE_SCAN_TYPE,
+diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+index b9496f0bee1312499f28c2f3c24fcff9a1e66e0d..d4c8cbde2257242ec75aee431666e7038d9deccc 100644
+--- a/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
++++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_main.c
+@@ -8610,15 +8610,21 @@ static int ixgbe_check_fw_api_mismatch(struct ixgbe_adapter *adapter)
+ static bool ixgbe_check_fw_error(struct ixgbe_adapter *adapter)
+ {
+ 	struct ixgbe_hw *hw = &adapter->hw;
++	bool check_fw_val;
+ 	u32 fwsm;
+ 	int err;
  
-+	/*
-+	 * When this quirk is set, ll_privacy_capable() returns false even if the
-+	 * controller reports LL Privacy support. Use it for controllers whose
-+	 * firmware crashes, or does not resolve addresses, once the resolving
-+	 * list is programmed.
+ 	/* read fwsm.ext_err_ind register and log errors */
+ 	fwsm = IXGBE_READ_REG(hw, IXGBE_FWSM(hw));
+ 
+-	/* skip if E610's FW is reloading, warning in that case may be misleading */
++	/* E610 FW clears FW_VAL while it reloads. The X520-T2 has no
++	 * manageability firmware to set FW_VAL.
 +	 */
-+	HCI_QUIRK_BROKEN_LL_PRIVACY,
++	check_fw_val = hw->mac.type != ixgbe_mac_e610 &&
++		       hw->device_id != IXGBE_DEV_ID_82599_T3_LOM;
 +
- 	__HCI_NUM_QUIRKS,
- };
+ 	if (fwsm & IXGBE_FWSM_EXT_ERR_IND_MASK ||
+-	    (!(fwsm & IXGBE_FWSM_FW_VAL_BIT) && !(hw->mac.type == ixgbe_mac_e610)))
++	    (check_fw_val && !(fwsm & IXGBE_FWSM_FW_VAL_BIT)))
+ 		e_dev_warn("Warning firmware error detected FWSM: 0x%08X\n",
+ 			   fwsm);
  
-diff --git a/include/net/bluetooth/hci_core.h b/include/net/bluetooth/hci_core.h
-index 41070da03..c3acafaae 100644
---- a/include/net/bluetooth/hci_core.h
-+++ b/include/net/bluetooth/hci_core.h
-@@ -2113,7 +2113,8 @@ void hci_conn_del_sysfs(struct hci_conn *conn);
- #define scan_coded(dev) (((dev)->le_tx_def_phys & HCI_LE_SET_PHY_CODED) || \
- 			 ((dev)->le_rx_def_phys & HCI_LE_SET_PHY_CODED))
- 
--#define ll_privacy_capable(dev) ((dev)->le_features[0] & HCI_LE_LL_PRIVACY)
-+#define ll_privacy_capable(dev) (((dev)->le_features[0] & HCI_LE_LL_PRIVACY) && \
-+				 !hci_test_quirk((dev), HCI_QUIRK_BROKEN_LL_PRIVACY))
- #define ll_privacy_enabled(dev) (le_enabled(dev) && ll_privacy_capable(dev))
- 
- #define privacy_mode_capable(dev) (ll_privacy_capable(dev) && \
-diff --git a/net/bluetooth/hci_sync.c b/net/bluetooth/hci_sync.c
-index 56eb51032..2f0999d42 100644
---- a/net/bluetooth/hci_sync.c
-+++ b/net/bluetooth/hci_sync.c
-@@ -5080,7 +5080,7 @@ static int hci_le_read_accept_list_size_sync(struct hci_dev *hdev)
- /* Read LE Resolving List Size */
- static int hci_le_read_resolv_list_size_sync(struct hci_dev *hdev)
- {
--	if (!(hdev->commands[34] & 0x40))
-+	if (!ll_privacy_capable(hdev) || !(hdev->commands[34] & 0x40))
- 		return 0;
- 
- 	return __hci_cmd_sync_status(hdev, HCI_OP_LE_READ_RESOLV_LIST_SIZE,
-@@ -5090,7 +5090,7 @@ static int hci_le_read_resolv_list_size_sync(struct hci_dev *hdev)
- /* Clear LE Resolving List */
- static int hci_le_clear_resolv_list_sync(struct hci_dev *hdev)
- {
--	if (!(hdev->commands[34] & 0x20))
-+	if (!ll_privacy_capable(hdev) || !(hdev->commands[34] & 0x20))
- 		return 0;
- 
- 	return __hci_cmd_sync_status(hdev, HCI_OP_LE_CLEAR_RESOLV_LIST, 0, NULL,
-@@ -5102,7 +5102,7 @@ static int hci_le_set_rpa_timeout_sync(struct hci_dev *hdev)
- {
- 	__le16 timeout = cpu_to_le16(hdev->rpa_timeout);
- 
--	if (!(hdev->commands[35] & 0x04) ||
-+	if (!ll_privacy_capable(hdev) || !(hdev->commands[35] & 0x04) ||
- 	    hci_test_quirk(hdev, HCI_QUIRK_BROKEN_SET_RPA_TIMEOUT))
- 		return 0;
- 
+
+---
+base-commit: f998ab28f0c6bbb102422bdec090ed008ddc5103
+change-id: 20261217-b4-ixgbe-fwsm-9d4d2a503972
+
+Best regards,
 -- 
-2.53.0
+Han Gao <gaohan@iscas.ac.cn>
+
 
