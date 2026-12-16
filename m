@@ -1,81 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.26.1.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437546;
-	b=aMOOmfqPxMDmAH3Rl99R0nlZEMQkQJwCA7x/6g34cNbACSC8JCdXeLJAbIXIkoOXqi2E
-	 YM1Rbf36a4giUx7aEKIBsqrFA3aS8jb6HlsNjIsfuZFqwO1/OFojKId0wqxZlacDUgJKR
-	 Fs87nJazlUCzXv39BAvDzBIi7RHrVA2LVYMF8RTzCisshuvZFMMdILz7oG3aOieOizDlp
-	 3y/cdfKy+2Hekph3xiIo0aJM4evXSSyMy8z8g510jh2SHMnkOywqmDnlIat47wCaWIT0t
-	 p5mE46/UjXdqXRQ1qh3waGw0RO5m6YADd34J+77jkDaFN59uYW0Wlrpw6/biyMYcD/A==
+	t=1797437761;
+	b=PLNhIbZhXdISrnpRgx8UwaopmJtFbDlPwmnlEVWgY4ENk2jD/KCacUANyVO5kfKyI5/m
+	 xEYK7gncDeWo2Fn+Z+vZ1xzIZQLWhaEQRdI+HfG0yrubFWA9dR9MNnTFST4YWrqRgN6CU
+	 IRJg7xLpzXlpA1VxBg9MO/Hjj772KAuNTzhkfT1pMXHC34TdpFQNgaHwzEJcZKFOwD6aW
+	 wna+Y9EkD4wrwZevPVgYK4z/8zot5BzJcVYoCzgmDvwE1PocMOCbAAReAHvlbeZAN29LO
+	 oM11hSbzjsgd9DPu0YfLTnCY59yKLiTH8O6kBlztsAqjdgxfBamATAhqW6RHuv/2ppQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437546;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=FzcvtZO9JRUSsu63pyW9aYgcSN6YyVs/49lw0PzjYHQ=;
-	b=FVWbgxLMsv2CQk4Hw65Vp7GquszFNy5mN0yrPgqHFX+j1iSSL9WxO+BkT9Fph2C/bUer
-	 kssUs+W2LKkmnIEh9Qa3+h1bzmyao7Ox0WzHLKnUMwkc3CSLptGgTtwJH1mJ8uA4mtTXu
-	 Or2X0O7VSIo6M/tSMiqXFqejPjaXn1d0vYRKtlpi8aoiVwLZfC3QRY/jXteJ5NJNuNLFp
-	 6tYR+e1SZjr2IGzGduc358HAixidZvUxQgQhyle0tpuE413x/vNfnXlMWVrQ990h6lN9m
-	 herzMsSTF995hZvRoxB5YPaNkL/SVCvFwS6ffOWESBNIX6Rm1axRTPrT9M/N60aQv7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437761;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=acn7dxYnGHJlLzW/IYMz26fy8u0jj1pc8DChX1oerpI=;
+	b=nuZnx8aWM2fJrAPLYUpgnSiSZ7Cr/ybRRP5ZmIES1bJpqxXyKru/LCc0Y5afWl6/XEfr
+	 0H8x8ffCj2fZvYg4CgnTQF38N45XYuBa6XbrhjeweYKmFwtuXofW+stLUiKtr7ZUmM2fS
+	 9+ZQYUPpRr1xWz/cFqFYBE7Q3W+J0BHuI+9ze0rYuejxerxp+SC9T6LEKtkSRbXsoHugq
+	 fzZ3ccgIYPvq65fGGVNW/3vXDxWgp0kT9ys1NXdCrZPRdiw/mqAHgyFev1pNkUrV8CWL7
+	 2yhdGcA6yz3HQVNod9VCj7tr53C+07pG9CHq4PZm9HLxn1Ap2JwwQzxjp7ZHbjG7IqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.de;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=qGuR21rq;
-	arc=none smtp.remote-ip=52.26.1.71
-Received: from pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.26.1.71])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViWDKWHE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9756606A322;
-	Wed, 16 Dec 2026 16:12:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9756606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id D4AD6606A329;
+	Wed, 16 Dec 2026 16:16:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=qGuR21rq
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1797437545; x=1828973545;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=FzcvtZO9JRUSsu63pyW9aYgcSN6YyVs/49lw0PzjYHQ=;
-  b=qGuR21rqXm0uCrYRpkKjc3BYdz2Xq6O4dF4VhI8Uq8n8IIG116yghpXe
-   L7dqRwxRgCPBPmSLWhLg10VrOOtIaJ2XD2Fhr4c2HhfSvyAnLwyA6K9ZS
-   cClVoHCbhD/UIw+uiZJame5cPJK7+1erd1GeNuOdltO/MQe4/DyEZbCXS
-   GQh/jSsISS16EuDKiHeQpKuLt0jz8SPbUBPUs1F43Z5lYNlvS+0MJH1fm
-   Wi9uKW9O5xZoa0AR+90J4iXa7Sy9GxRPyz60WO5IeGx42H1GOzgz2+0fE
-   3ayqkntlwp1scFA2luQw5u6RKLpWP6hpFqI147DESP6DP+IE2PdxCCmPj
-   Q==;
-X-CSE-ConnectionGUID: GSMjABgNR360HYeRwmVr/A==
-X-CSE-MsgGUID: pJPg7TrsSSqYctT984W+0w==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="37229935"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-006.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 16:12:23 +0000
-Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:12338]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.20:2525] with esmtp (Farcaster)
- id 3106ceb8-f36b-4edc-bfef-258d59caa2ad; Wed, 16 Dec 2026 16:12:23 +0000 (UTC)
-X-Farcaster-Flow-ID: 3106ceb8-f36b-4edc-bfef-258d59caa2ad
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 16:12:22 +0000
-Received: from dev-dsk-doebel-1a-7b355d76.us-east-1.amazon.com (10.169.119.5)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 16:12:22 +0000
-From: Bjoern Doebel <doebel@amazon.de>
-To: <stable@vger.kernel.org>
-CC: <netdev@vger.kernel.org>, "David Hildenbrand (Arm)" <david@kernel.org>,
-	Willem de Bruijn <willemb@google.com>, <gregkh@linuxfoundation.org>, "Sasha
- Levin" <sashal@kernel.org>
-Subject: Re: [PATCH 6.12] net: skbuff: limit folio refcount when splicing from sockets
-Date: Wed, 16 Dec 2026 16:12:09 +0000
-Message-ID: <20261216161214.1253459-1-doebel@amazon.de>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261216154731.936918-1-doebel@amazon.de>
-References: <20261216154731.936918-1-doebel@amazon.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViWDKWHE
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0E4461F01565;
+	Wed, 16 Dec 2026 16:16:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797437761;
+	bh=acn7dxYnGHJlLzW/IYMz26fy8u0jj1pc8DChX1oerpI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ViWDKWHEKNiTkfuFLrtjF67z/q2adrdW//ykgMZG9tS0H0BxDNmy8VAz9VNOCrRee
+	 VWSPB2D/9rxO4My1+Jgo/778AD8bE87foh0DPqPV3gUsH1DAApHZq6MFbsvpj0auX4
+	 Kc0CT2QMMnchaAbtpmKhaPtuRjyUbaZafLsDCXl3bgrLDbKqAzbU8QPCalSB9mYxY3
+	 iRp5apMLxlFysEhsWCDeBe6M6A/LFupyE63AZI0EydCVxThELPwgapXPF84dk52itS
+	 BNAU+Iegc1h03hpMy07RET2Ho8BLhLZki8B6k1XQX1tZUQvD6i23BYb5nyrl8Lakra
+	 8K/waIXS/IW4g==
+Date: Wed, 16 Dec 2026 18:15:57 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Snider Calvo Quiros <sniderquiros5@gmail.com>
+Cc: rafael@kernel.org, lenb@kernel.org, linux-acpi@vger.kernel.org,
+	linux-integrity@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] ACPI: PNP: Do not claim MSFT0101 CRB TPM devices
+Message-ID: <ayK5PVyuKlDWNtwE@kernel.org>
+References: <20261216021414.9895-1-sniderquiros5@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,25 +56,110 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216021414.9895-1-sniderquiros5@gmail.com>
 
-Hi,
+On Tue, Dec 15, 2026 at 08:14:14PM -0600, Snider Calvo Quiros wrote:
+> Commit 48fe2cddc85c ("tpm_crb: Convert ACPI driver to a platform one")
+> made tpm_crb bind to the platform device created by
+> acpi_default_enumeration() instead of to the ACPI device directly.
+> Some firmware, such as the Gigabyte GA-H110M-H (Intel PTT, BIOS F28b),
+> describes the TPM with _HID MSFT0101 and _CID PNP0C31.
+> 
+> PNP0C31 is listed in acpi_pnp_device_ids[], so acpi_pnp_attach() claims
+> the device and acpi_bus_attach() skips acpi_default_enumeration(). No
+> platform device is created, tpm_crb never probes and /dev/tpm0 does not
+> exist. The same machine has a working TPM 2.0 on 6.18 and none on 7.3.x.
+> 
+> Do not attach the PNP handler to MSFT0101 devices unless the TPM2 table
+> selects ACPI_TPM2_MEMORY_MAPPED, the only start method that tpm_crb
+> rejects and leaves to the FIFO driver.
+> 
+> Tested on a GA-H110M-H (i7-7700) with downstream CachyOS 7.3.8 and
+> 7.3.9 trees. Without the patch /sys/class/tpm is empty and MSFT0101:00
+> stays on the PNP bus with no driver bound. With the patch tpm_crb_acpi
+> binds it, /dev/tpm0 and /dev/tpmrm0 appear, tpm_version_major is 2 and
+> tpm2_getrandom works across 11 boots (cold boots and reboots).
+> drivers/acpi/acpi_pnp.o builds without warnings with W=1 on mainline.
+> Not tested: the FIFO path (no hardware; behaviour unchanged by
+> construction) and suspend/resume (the out-of-tree NVIDIA driver aborts
+> suspend on this machine).
+> 
+> Tool use: the root-cause analysis, the acpi_pnp_tpm_is_crb() helper and
+> this changelog were developed with AI coding assistants: Antigravity
+> (model: Gemini 4 Hydrogen) and Claude (Claude Sonnet 5.5). Antigravity
+> read the kernel tree and produced the patch, starting from a helper
+> outline proposed by Claude, which only saw the dmesg/sysfs output and
+> code fragments I pasted. I asked them to trace why the device stays on
+> the PNP bus and to propose a narrowly scoped fix. I reviewed the patch
+> myself, built and booted it and ran the tests above.
 
-please disregard this backport as well — Sasha's two-patch series
-already covers it for 6.12.y:
+This should not matter as your understanding should be equal regardless
+of tool. I.e., as good as you had made with 'ed'.
 
-    https://lore.kernel.org/stable/20261208174829.3242454-2-sashal@kernel.org/
+I have minor distrust that this is the case because the amount of test
+environment information i.e., what LLM bots write to pub's toilet wall.
+They use documentation as a messaging board and these type of commit
+messages make you a mechanical part of that process.
 
-His series first backports the upstream "net: splice: Drop unused @pipe"
-cleanup (1024f1207161) as a prerequisite, so the actual fix applies
-essentially unchanged from upstream. Mine instead carried the extra pipe
-parameter through the adapted signatures. Both of his patches are queued
-for the next 6.12.y release, so there is nothing left for this version
-to add.
+If there is issue or problem, which of your bots I should address
+complains?
 
-Sorry for the noise, and thanks again Sasha.
+Also, keep in mind that git log itself is a tool for maintainers so
+the quality of it, is more important than the code change itself.
+This type of commits will destroy that purpose.
 
-Bjoern
+Thus, nack. Come back with a better formed commit, and we'll revisit.
+
+> 
+> Fixes: 48fe2cddc85c ("tpm_crb: Convert ACPI driver to a platform one")
+> Cc: stable@vger.kernel.org # v7.1+
+> Link: https://github.com/CachyOS/linux-cachyos/issues/1200
+> Signed-off-by: Snider Calvo Quiros <sniderquiros5@gmail.com>
+> ---
+>  drivers/acpi/acpi_pnp.c | 23 +++++++++++++++++++++++
+>  1 file changed, 23 insertions(+)
+> 
+> diff --git a/drivers/acpi/acpi_pnp.c b/drivers/acpi/acpi_pnp.c
+> index da886923b008..f3d5a4e8be4a 100644
+> --- a/drivers/acpi/acpi_pnp.c
+> +++ b/drivers/acpi/acpi_pnp.c
+> @@ -339,9 +339,32 @@ static bool acpi_pnp_match(const char *idstr, const struct acpi_device_id **matc
+>  	return false;
+>  }
+>  
+> +static bool acpi_pnp_tpm_is_crb(struct acpi_device *adev)
+> +{
+> +	struct acpi_table_tpm2 *tbl;
+> +	acpi_status status;
+> +	bool is_crb;
+> +
+> +	if (strcmp(acpi_device_hid(adev), "MSFT0101"))
+> +		return false;
+> +
+> +	status = acpi_get_table(ACPI_SIG_TPM2, 0,
+> +				(struct acpi_table_header **)&tbl);
+> +	if (ACPI_FAILURE(status) || tbl->header.length < sizeof(*tbl))
+> +		return false;
+> +
+> +	is_crb = tbl->start_method != ACPI_TPM2_MEMORY_MAPPED;
+> +	acpi_put_table((struct acpi_table_header *)tbl);
+> +
+> +	return is_crb;
+> +}
+> +
+>  static int acpi_pnp_attach(struct acpi_device *adev,
+>  			   const struct acpi_device_id *id)
+>  {
+> +	if (acpi_pnp_tpm_is_crb(adev))
+> +		return 0;
+> +
+>  	return true;
+>  }
+>  
+> -- 
+> 2.56.1
+> 
+
+Br, Jarkko
