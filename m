@@ -1,53 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797441894;
-	b=wAn+iGIneaaa4VpVMpa6xqrW7ipMx0y+JERBiiDDCwyFfl7c96Fw6yh6AezeXe3WbQFU
-	 lqdk7OPuFNXywNNmMrAvwMgRZFDuIJUsQQ3CwOOtj94LeIDzmxy+Wlq7wiNe5X6sId9lN
-	 In5AYtAgUhm3nXzQ19MswV7FGaoC0Bg7oFEPLGiIGNY/ddr6wy56KdzybEFv+wClKDujU
-	 7ghmkUfeipvwehNYQp9OauVCyEDTg1lyosa7rgHym9EeKCg0Y/dfqQV3efyu3AfFrLy9v
-	 8/l0Pj70LztHcEjpZ2JDygAGMhFRrDb+WGkk1NiGL5lo5ehA5pNraImIUqLY+YjlHqA==
+	t=1797441899;
+	b=CeFyLb9h0Tu6vSKvK3hETAcRkO0bGRSdSyPULSdweB0a/4P8XyzjuJAFdwJxJzB7k5UN
+	 1ETDBeQqo4P4Rmwgt46s5HLkN9hV5J5dyQbfu+D6JqPz/0j8Bjncy8L1lhMIirDdgh1RC
+	 iePqG5icMfB5oRbsjVEV3D9LlS3Xr21Y10XEbeuNiAJ0eyvcXz9CI1/dVvjAgS1+7tMaV
+	 lsc6rRvolunGVqcP8t97g3pCjPLt6l2BJUqND9DaGYM8c1f/zLhvwdmmIfbHNUuHPTm9y
+	 b6fVknOnpk2OKmTosCKqxJEpd9vmedMO4Bo3M9ds9K+qjZMMpo2rgk9zRQ4T7FZy5AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797441894;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797441899;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bakA7U5lmxe3LLF6FMoBxDUEfInoBuSj6KeWhiMvwEw=;
-	b=3cDWTS8ajXuY9JrfNqJ+mrIc5oZdm4tYMioKRItQLABlrtv8OZxnZPj3emzQshBmujTh
-	 Qgjrwed77Kfm5bcNQovnKWGSlNcnMMR7a1+1T+9WgCkDUleusdirZ7UIdCK8iQOR3GGBR
-	 +mFpvMNSURyvbxrrU3iUbTpTMBNOl+wv7BqyXfNd4wV+CdVsfsC/1DUo83L+FYl4uw2YA
-	 +8UuasPNDjAAhsLkEX7IPHSABUlLVSILW1RoRawFHclQCbSCDwKm5JotpnISeSohoouUJ
-	 HuPP3fEeV1gonmdzVwOX9Wsj2byPdyN5gApNbVhc7Y/k5C/6OVLLqv0mmi5FKFyT2Eg==
+	bh=38CuqveJ1P4LgkxbqcB6IZH17E6H9+sBG6kJ2kCCVFc=;
+	b=T2BcokM0SVERLywW+icTjPNVCQPak5W7AbleWV2KJ8G+t2Mc2OlsB/Z7mMXd4fTxGVa5
+	 CmRQ2S25/yYjjgiDfMxNPJA96v6UJFWrs49eUvTEdS+kC+a6ul/97WayGVR/UDH5u5Ey9
+	 05xm8bGDCj+hGhmt2rN9GAyFaPt/deIFWXI+O3pDhQN4UABNoKwJk5+5GV5Y3Zbs/grOh
+	 hUaIbQNC3ME+nnbnWp+5Luu+k8++SDhh6yfa66qm/5toOhS/n6hJtFhT7hjseUoi4CL9K
+	 8/8bNti7/QIE4vOHtpGUZ7K4SF+vomku7UL0aQWp8aTsJfWEpMB28D7tsEZm3EbXIYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zdOKDirN;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uZOT2SoV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD39606A32C;
-	Wed, 16 Dec 2026 17:24:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B55F7606A321;
+	Wed, 16 Dec 2026 17:24:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=zdOKDirN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F4CA1F01565;
-	Wed, 16 Dec 2026 17:24:53 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=uZOT2SoV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15F351F01565;
+	Wed, 16 Dec 2026 17:24:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797441894;
-	bh=bakA7U5lmxe3LLF6FMoBxDUEfInoBuSj6KeWhiMvwEw=;
+	s=korg; t=1797441899;
+	bh=38CuqveJ1P4LgkxbqcB6IZH17E6H9+sBG6kJ2kCCVFc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=zdOKDirN5mmaUDKACbNqRPUr7n97kYwQQIl/9SDLTRSagGvlUzX5WxfS71WnneBx1
-	 hny8s56a7fH0rarBDhsAHWI8RUL/13mp/VHc34GaLPwpAd+SylEk2zp1mdJOJVNdO7
-	 uEUZRnh7jyYMkkw+bueDRff/8HRMluQxfxVARcjk=
+	b=uZOT2SoV+SduVaoV6WlySSbYWL8WxHgg+inrN7e+DMIBV/rLAdtdRVSDw4YDSp/3H
+	 bdIvPhFQ260ZDzfnQd5Pe7cRVBNFPf7Q/+F7j4JkIJFCA491hXcYbXvnGvDk2dtXwY
+	 +XkBPzAsu49n+74A5mIMhz1/VuMQec8nP0O3xKMg=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Kyuwon Cho <kyuwoncho18@gmail.com>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Subject: [PATCH 6.12 586/747] bridge: mcast: Fix source list rollback on failure
-Date: Wed, 16 Dec 2026 15:50:56 +0100
-Message-ID: <20261216145321.456815272@linuxfoundation.org>
+	stable <stable@kernel.org>,
+	syzbot+3a0d6aa450317f25e501@syzkaller.appspotmail.com,
+	Alexander Bendezu <alexanderbendezu10@gmail.com>
+Subject: [PATCH 6.12 552/747] usb: gadget: f_phonet: dont call gether_get_ifname() on a non-u_ether netdev
+Date: Wed, 16 Dec 2026 15:50:22 +0100
+Message-ID: <20261216145320.659035680@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 References: <20261216145305.510565757@linuxfoundation.org>
@@ -69,131 +68,94 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: Ido Schimmel <idosch@nvidia.com>
+From: Alexander Bendezu <alexanderbendezu10@gmail.com>
 
-commit da4a53461d46577545bfc6533a2f039e3f525b14 upstream.
+commit ee7b2cade62ff4565049b0abdd6359645fb7999b upstream.
 
-When the bridge fails to add or replace an MDB entry with a source list,
-br_mdb_add_group_srcs() rolls back the operation by looking up and
-deleting the source entries of all the sources that were already
-processed. This is wrong for two reasons.
+The f_phonet_ifname_show() function incorrectly used gether_get_ifname(),
+which casts the net_device private data to 'struct eth_dev'. Since the
+Phonet gadget only allocates a small 'struct phonet_port' for its private
+data, this resulted in a KASAN slab-out-of-bounds read when accessing
+dev->ifname_set.
 
-First, with NLM_F_REPLACE, a source can appear more than once in the
-source list. Its source entry is deleted when rolling back one
-occurrence and the lookup fails for the other, triggering a
-WARN_ON_ONCE() [1].
+  BUG: KASAN: slab-out-of-bounds in gether_get_ifname+0xda/0x100
+  Read of size 1 at addr ffff8880091feaea by task cat/190
 
-Second, when replacing an existing entry fails, sources from the new
-source list that already existed before the replace are deleted together
-with their (S, G) entries instead of being kept.
+  Call Trace:
+   <TASK>
+   dump_stack_lvl+0x4d/0x70
+   print_report+0x153/0x4c6
+   kasan_report+0xda/0x110
+   gether_get_ifname+0xda/0x100
+   f_phonet_ifname_show+0x3a/0x60
+   configfs_read_iter+0x2ea/0x600
+   vfs_read+0x6da/0xa40
+   ksys_read+0xfd/0x200
+   do_syscall_64+0xe0/0x5a0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
 
-Fix by marking source entries that were created by the current operation
-and only deleting them on failure.
+  Allocated by task 189:
+   kasan_save_stack+0x30/0x50
+   kasan_save_track+0x14/0x30
+   __kasan_kmalloc+0x7f/0x90
+   __kvmalloc_node_noprof+0x1c2/0x5b0
+   alloc_netdev_mqs+0x78/0x12d0
+   phonet_alloc_inst+0x9e/0x1d0
+   try_get_usb_function_instance+0xf9/0x1a0
+   usb_get_function_instance+0xd/0x50
+   function_make+0x163/0x340
+   configfs_mkdir+0x47d/0xfc0
 
-[1]
-WARNING: net/bridge/br_mdb.c:901 at br_mdb_add_group_srcs+0x310/0x440, CPU#10: repro/304
-[...]
-RIP: 0010:br_mdb_add_group_srcs (net/bridge/br_mdb.c:901 (discriminator 2) net/bridge/br_mdb.c:924 (discriminator 2))
-[...]
-Call Trace:
- <TASK>
- br_mdb_add_group_star_g (net/bridge/br_mdb.c:1021)
- br_mdb_add_group (net/bridge/br_mdb.c:1082)
- br_mdb_add (net/bridge/br_mdb.c:1097 net/bridge/br_mdb.c:1360)
- rtnl_mdb_add (net/core/rtnetlink.c:6925)
- rtnetlink_rcv_msg (net/core/rtnetlink.c:7178)
- [...]
+  The buggy address is located 154 bytes to the right of
+   allocated 2640-byte region [ffff8880091fe000, ffff8880091fea50)
 
-Fixes: 61f2183512a7 ("bridge: mcast: Support replacement of MDB port group entries")
-Cc: stable@vger.kernel.org
-Reported-by: Kyuwon Cho <kyuwoncho18@gmail.com>
-Closes: https://lore.kernel.org/netdev/179489219555.3099318.10297266282803881244@gmail.com/
-Signed-off-by: Ido Schimmel <idosch@nvidia.com>
-Acked-by: Nikolay Aleksandrov <razor@blackwall.org>
-Link: https://patch.msgid.link/20261122072504.2623702-1-idosch@nvidia.com
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Fix this by reading the network device name directly with sysfs_emit(),
+avoiding the invalid struct cast. The u_ether.h include is no longer
+needed and is dropped.
+
+No locking is needed: opts->net is established before the config group is
+initialised, so the attribute cannot exist without a valid netdev, and
+holding rtnl_lock() across the read would not prevent a rename from taking
+effect before userspace sees the buffer.
+
+It went unnoticed because the helper function is reached only through
+USB_ETHERNET_CONFIGFS_ITEM_ATTR_IFNAME(), which is used exclusively by
+u_ether functions, so phonet was the only caller passing a netdev u_ether
+did not create.
+
+Fixes: 83408745b202 ("usb: gadget: f_phonet: add configfs support")
+Cc: stable <stable@kernel.org>
+Reported-by: syzbot+3a0d6aa450317f25e501@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=3a0d6aa450317f25e501
+Signed-off-by: Alexander Bendezu <alexanderbendezu10@gmail.com>
+Link: https://patch.msgid.link/20260913000546.99778-1-alexanderbendezu10@gmail.com
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 ---
- net/bridge/br_mdb.c     |   29 ++++++++++++++---------------
- net/bridge/br_private.h |    1 +
- 2 files changed, 15 insertions(+), 15 deletions(-)
+ drivers/usb/gadget/function/f_phonet.c |    5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
---- a/net/bridge/br_mdb.c
-+++ b/net/bridge/br_mdb.c
-@@ -849,6 +849,7 @@ static int br_mdb_add_group_src(const st
- 			NL_SET_ERR_MSG_MOD(extack, "Failed to add new source entry");
- 			return -ENOSPC;
- 		}
-+		ent->flags |= BR_SGRP_F_NEW;
- 	} else if (!(cfg->nlflags & NLM_F_REPLACE)) {
- 		NL_SET_ERR_MSG_MOD(extack, "Source entry already exists");
- 		return -EEXIST;
-@@ -865,31 +866,24 @@ static int br_mdb_add_group_src(const st
- 	if (err)
- 		goto err_del_sg;
+--- a/drivers/usb/gadget/function/f_phonet.c
++++ b/drivers/usb/gadget/function/f_phonet.c
+@@ -23,7 +23,6 @@
+ #include <linux/usb/composite.h>
  
--	ent->flags = BR_SGRP_F_INSTALLED | BR_SGRP_F_USER_ADDED;
-+	ent->flags = BR_SGRP_F_INSTALLED | BR_SGRP_F_USER_ADDED |
-+		     (ent->flags & BR_SGRP_F_NEW);
+ #include "u_phonet.h"
+-#include "u_ether.h"
  
- 	return 0;
+ #define PN_MEDIA_USB	0x1B
+ #define MAXPACKET	512
+@@ -600,7 +599,9 @@ static struct configfs_item_operations p
  
- err_del_sg:
--	__br_multicast_del_group_src(ent);
-+	if (ent->flags & BR_SGRP_F_NEW)
-+		__br_multicast_del_group_src(ent);
- 	return err;
- }
- 
--static void br_mdb_del_group_src(struct net_bridge_port_group *pg,
--				 struct br_mdb_src_entry *src)
--{
--	struct net_bridge_group_src *ent;
--
--	ent = br_multicast_find_group_src(pg, &src->addr);
--	if (WARN_ON_ONCE(!ent))
--		return;
--	br_multicast_del_group_src(ent, false);
--}
--
- static int br_mdb_add_group_srcs(const struct br_mdb_config *cfg,
- 				 struct net_bridge_port_group *pg,
- 				 struct net_bridge_mcast *brmctx,
- 				 struct netlink_ext_ack *extack)
+ static ssize_t f_phonet_ifname_show(struct config_item *item, char *page)
  {
-+	struct net_bridge_group_src *ent;
-+	struct hlist_node *tmp;
- 	int i, err;
- 
- 	for (i = 0; i < cfg->num_src_entries; i++) {
-@@ -899,11 +893,16 @@ static int br_mdb_add_group_srcs(const s
- 			goto err_del_group_srcs;
- 	}
- 
-+	hlist_for_each_entry(ent, &pg->src_list, node)
-+		ent->flags &= ~BR_SGRP_F_NEW;
+-	return gether_get_ifname(to_f_phonet_opts(item)->net, page, PAGE_SIZE);
++	struct net_device *net = to_f_phonet_opts(item)->net;
 +
- 	return 0;
- 
- err_del_group_srcs:
--	for (i--; i >= 0; i--)
--		br_mdb_del_group_src(pg, &cfg->src_entries[i]);
-+	hlist_for_each_entry_safe(ent, tmp, &pg->src_list, node) {
-+		if (ent->flags & BR_SGRP_F_NEW)
-+			br_multicast_del_group_src(ent, false);
-+	}
- 	return err;
++	return sysfs_emit(page, "%s\n", netdev_name(net));
  }
  
---- a/net/bridge/br_private.h
-+++ b/net/bridge/br_private.h
-@@ -323,6 +323,7 @@ struct net_bridge_fdb_flush_desc {
- #define BR_SGRP_F_SEND		BIT(1)
- #define BR_SGRP_F_INSTALLED	BIT(2)
- #define BR_SGRP_F_USER_ADDED	BIT(3)
-+#define BR_SGRP_F_NEW		BIT(4)
- 
- struct net_bridge_mcast_gc {
- 	struct hlist_node		gc_node;
+ CONFIGFS_ATTR_RO(f_phonet_, ifname);
 
 
