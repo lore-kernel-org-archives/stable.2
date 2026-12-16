@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420787;
-	b=UnsAmg0yBS0fz5o0t0jSEwXnnvzmzM1fgHrGXo+ZYH7f51QSbcrEOZ9F/a9hGM0WlWBs
-	 DsafsAFdosP9pCsC0LBf8s/aoETfGpiOR6XtZzp2Y6Huhm4HjIA5gqNoN4PLfef+ntGWx
-	 kdKeuLjaaNEeEy6VS3LejHQ2pmtr8JQtgg6hk0TY9OVp0R3ISttLSEwrhq1a2VVZ1vYOL
-	 EYtc2YwTDGkdmWeIs0CKTueWeGgqzT25JmdX3lwxL+AJQ4Bavi0O8zlwBcA54dnoVwvVD
-	 +zCt18qxYfFhns2W7qBOdGdNg5IDOXfuZuvMSIBhC7qKZ4apAn5qCaf54BFSh0GQs1w==
+	t=1797420790;
+	b=3X4Bl7VRPc5HNwOGz14Pr9fZVhqxqrqc4kwQZ72goxV6EcxXDWGuCSWD83GcAf9e9AL4
+	 TS6tA24Oarvxsml+kRUVHKCFD1RX6mZHgQR2/cHHePie2UM1838hX1kdCgyGIzeHTsWoQ
+	 f9lFn+TOLTHt0va5uGuCVXS4v1+lSfVhoXSjpgLjDuO7VqqEKnuYVFlvQ7v0nrgugBHPe
+	 LHRPxR+8aenJntpEYAwiQR8xCVeqzfRDrSRr5gTDKplHPxSCE1PHLSZ5Rpy9jTSIACwpX
+	 v67YqXuuEuOpw7zvtMVcQnB8bIGMnX1S/HvfhJU35Se1q+1/zBwoH2ZOrfBPRIQr59g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420790;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=MsZLpHLU/5Se/MTL6bZqeC+RHQEzfMVsLzlEOAA9dzw=;
-	b=DAY8/6R/xPoU+TPXP92v/hZUu5NagJ4O8v+uU+LmwE93UYrM1JvvEyJ2duqg7pMUYbrd
-	 7QWYKCYS0ptQFe3F+Zrw2coCo6n13AAY0N88WGTlzvagGyUt0Btb2ann7gO5l+FLFQN3F
-	 ImuZSQh31Lbwotq01gDwL8KrGubY/ANe6q5ktaUAVcDgrGyxReHcvWr0E9bVw0yPELW7x
-	 5Ok1RaG8znzcPaV8xvOw/xG2kWFnBHgQ6X5+dRsuGsR2Ct06VDPWZ9V6pJSBaelxolvhD
-	 nWyQ8lGuOulNSMVftCFetN1jdaAyu+ZCpUvyUd1fX5gGR27FaF7CvqRJ/ZK2LUAcOrQ==
+	bh=M7D6nre1s/CLp3emyvePfsAlIchoZW8PMD5M5OnDtVU=;
+	b=KmDYMmuxDPyQE7Oew3gajZP8JSgXfbSLtbsgmUYUyrngsZ9+KY5AukdpI1tq22Aowp/R
+	 7GSXt4V20Z7u6DtQpdL6/6keRbuORlu59SoQkoNbfQLgV4L+TvMzYrJveYKJoPKFAdR06
+	 qOvuLKGlSTdD+cYtVCF2TvDJMn70z2CskDYpETArHKvUSX5ee36tSGH4vYCiETIGl7ojp
+	 rUWM/MjHsQ1juqwxyV2QoyStsWQPMZtgnhS9K5fczRm0L96/saz0Q2bo/meiP5xMOFaq2
+	 zvgdyE0npBhGPTyPEfocpefVtBp2+J5YahzUZsZZe5GsqjMNCR8O3RY1/7liv2jnkUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AbKLcvhR;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vchKqd8I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 955BC606A320
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:33:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 403F0606A320
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:33:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=AbKLcvhR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE0771F00936;
-	Wed, 16 Dec 2026 11:33:06 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=vchKqd8I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C8A81F01562;
+	Wed, 16 Dec 2026 11:33:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420787;
-	bh=MsZLpHLU/5Se/MTL6bZqeC+RHQEzfMVsLzlEOAA9dzw=;
+	s=korg; t=1797420790;
+	bh=M7D6nre1s/CLp3emyvePfsAlIchoZW8PMD5M5OnDtVU=;
 	h=Subject:To:Cc:From:Date;
-	b=AbKLcvhRPXryxARzjB0lrb1l9zPIGWoXPQ0gIOtv/HKQkdBb1ttRve9W6Nr67mKKq
-	 eOh9wpGqqRc4ggJCQET32kRJXpDmxJjuZJ0ILV5+zTsAw334kKfTiD7Ef9bUmlsgaT
-	 /G3MJQM+yqDsTV7x2PBnH1EMuU0rEeGg7K0QXC+4=
-Subject: FAILED: patch "[PATCH] mptcp: return EOF after a DATA_FIN, as TCP does" failed to apply to 6.12-stable tree
+	b=vchKqd8I+g0jJziNvQr0jW/5aXgGFAr82RvgcV6h7ASZbgEiLcDY00JFe+Nw2Fr9o
+	 RAOdSiMFcwcNKZs8y+sUH1ZNkVRj7iH5KadfMywUljJe11eqVjriXG9E6lyJlt/xsm
+	 p8YpdX2+7es5ndFiK6ImuETGJFHjPOC5o2JVQVVE=
+Subject: FAILED: patch "[PATCH] mptcp: return EOF after a DATA_FIN, as TCP does" failed to apply to 6.6-stable tree
 To: matttbe@kernel.org,geliang@kernel.org,martineau@kernel.org,pabeni@redhat.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:58:41 +0100
-Message-ID: <2026121641-almanac-squishy-6c73@gregkh>
+Date: Wed, 16 Dec 2026 10:58:42 +0100
+Message-ID: <2026121642-zippy-enforced-b5c1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=ANSI_X3.4-1968
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.12-stable tree.
+The patch below does not apply to the 6.6-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.6.y
 git checkout FETCH_HEAD
 git cherry-pick -x de40645ec9a26fea99bdee4f97b9fc747747ba0b
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121641-almanac-squishy-6c73@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121642-zippy-enforced-b5c1@gregkh' --subject-prefix 'PATCH 6.6.y' 'HEAD^..'
 
 Possible dependencies:
 
