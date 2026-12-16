@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438424;
-	b=KqLcVvb4g0+jlG3QNqE7B/DmIqGQXlbUPFoAc8cM7EriLelY/6wbpfp6ADgBXhJm5pz2
-	 LFJntw051TmsEoGlUMg9aS6gkp8Wm/pHl+dl3gRASf51n/cVYtD/isRYf33BZ3eHnbaeJ
-	 qxDmPKo6bMPQ5h/+nrIWkVDuTmWF/IoPBOMO77uIoxilCGWJGbYT+T8n/i7st2r2hzA7x
-	 rXN1Gt1gHD11JYzzP3LDg5hppO2DD1sb8rtdv91ZoMnwAglJWo0CTEuL+YGdiMUMT9hyQ
-	 yJ1a/G9gmz+xtedTKjqVq4mV45kkjmyyTuRXbMegkW0YTGMDW//RugFam/a20KOeb/g==
+	t=1797438430;
+	b=0fOcdPkNO0d1/hKZBMGqMGO2R/SkX93Dz89xbnfPQ3IJlvmuWIiARvRG7ycVyn1bq6cR
+	 IAxxs07J74OCNKcSw8RlhaKXoM9q2IK2KpOAZkMDjDkhpmGl2P8hcb+l9R2KAReJdMGdX
+	 qbvUDOudfTkh8i6XgH77jbdxndBvIfYzTVUdpDjcFq/hpQidsgJGa+7e/hlSowhANRzJm
+	 /Eq0j2shMB3fkOv5FwAPS5eevSF+KuznSEqCFokgg4eSX8URUez0uwHigfAyYJNs2ZSUb
+	 rGRuFhyymp9iDKywfixdAMP695wIzRqCy8DXIX/MlKYOs+4CJNk/+1Gey11IpWER+Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438424;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438430;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=YfUddpOJCl0tzQlJao6yk+45dCcbCetF8CKM/HDWivM=;
-	b=u9/VvN02enhXNq0nHzeropR7MmfcwocQin0EDgwT7Rco6gGsUvDUwNG5pHS5Z3c120pa
-	 2GKZnTTpOSjOh4QInFfUld7vo011fL8QkEHXn9kgGN7EyUN7SFeQtHChbmzlqySrkupZ9
-	 wqAul46vVfV9yCWNHrCo6dKfzl6N/P0DgcR+jr7BcILlsIMtfjun/ViLgjj/cmQ70lvdx
-	 1gbVf7ewsxtPs7apHCQCXqcpxbeDDNioq3RA02SINaRWasR620ybIgGfpMmyBOAVwOhb2
-	 JC4SajATBc/RwKvAAc/UKust4M37+6CTSDhi3s6jEvBe3J6ipIfw0t27vK/k4HyXcBg==
+	bh=HpV+pWqFNnfgNwe/tofYmVx0TxEpCkyTm+aCpb1O1Gk=;
+	b=g76VRTutLadMm7qrunXzv0Q98+75zV9ix3bGNPy/Y9C7YsHpcaZlFhIN8vhE5DMSPl68
+	 x9z4bOEIcdrwW9nm27alEzhTxtKmlO2pp5Emx1+lAynIfZlO8GPEDbsJYJngQvpTAEmeZ
+	 aKwSgnklFfJxRjWBK402HiDbmgJGcBQCmfjzm6TGc5PvYZXYvJ5rVLD8IQhFZdQOyVJgu
+	 PZdn6bJoH4hZaQh+7Zh13EElTGe9BtwWuIkD69CvBqlrcrI/nE6LWnhRuE7rVsPrZKs5j
+	 GHKJRbvOItLfwmXSUPBjWMN9Bfbzp59QIrgsCsnFyxWF289lcrO5XzCDAj35PXCxORg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kai4qzTp;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P723Y4Wa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A96BC606A320;
-	Wed, 16 Dec 2026 16:27:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61519606A320;
+	Wed, 16 Dec 2026 16:27:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Kai4qzTp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B6AD1F01562;
-	Wed, 16 Dec 2026 16:27:03 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=P723Y4Wa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC4221F00936;
+	Wed, 16 Dec 2026 16:27:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797438424;
-	bh=YfUddpOJCl0tzQlJao6yk+45dCcbCetF8CKM/HDWivM=;
+	s=korg; t=1797438430;
+	bh=HpV+pWqFNnfgNwe/tofYmVx0TxEpCkyTm+aCpb1O1Gk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Kai4qzTpNePpMLLsKrz0TzMz5ad9JO7fI0bG0eAXqxy9auu1qb0QEQVLg7X5nC8+V
-	 86r9QC2o836YrvA7VnJwtJuCcksCxtrwXG8ceSj8DXt42UVkURZxENkbHnkI2BE3GH
-	 VIDNUzT8BQZAD2uDSzxCQzlna3TZxGenrUNkn/5w=
+	b=P723Y4Wa15G3tqtmfQpX3MDAa3ccqxVnZrWZmmUQK8ysxnfSYrkxd4Pjc4upChylV
+	 llL8hnV6Yl2va8GVJy4rp6QNnhtynD0PTYmWXvT1aJfyrYGyAzmDbBGrZwWkAEPnRp
+	 aq17szTZOyceAE6c0Pr/yUBRXdXz9QIbhaQ6Pej8=
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	patches@lists.linux.dev,
-	Steven Rostedt <rostedt@goodmis.org>,
-	David Carlier <devnexen@gmail.com>,
+	Tejun Heo <tj@kernel.org>,
+	Changwoo Min <changwoo@igalia.com>,
+	Kuba Piecuch <jpiecuch@google.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18 337/986] tracing/filters: Fix MATCH_END_ONLY on dynamic char arrays
-Date: Wed, 16 Dec 2026 15:43:16 +0100
-Message-ID: <20261216145337.378027919@linuxfoundation.org>
+Subject: [PATCH 6.18 339/986] sched_ext: Drop unlocked scx_rq_clock_invalidate() from scx_root_disable()
+Date: Wed, 16 Dec 2026 15:43:18 +0100
+Message-ID: <20261216145337.422190804@linuxfoundation.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
 References: <20261216145329.350441726@linuxfoundation.org>
@@ -68,81 +69,67 @@ Content-Transfer-Encoding: 8bit
 
 ------------------
 
-From: David Carlier <devnexen@gmail.com>
+From: Tejun Heo <tj@kernel.org>
 
-[ Upstream commit 0007fdb4c997937d7c89f945c718f0605f9b7d04 ]
+[ Upstream commit d44093323131a42a85184315bb9b6da4813cc39b ]
 
-regex_match_end() assumes the length counts a trailing NUL, which is
-wrong for a __dynamic_array() of char. On xfs_lookup,
-'name ~ "*.txt"' misses "foo.txt" and matches "a.txtz".
+scx_root_disable() invalidates each rq's clock before taking the rq lock.
+scx_rq_clock_invalidate() is a plain read-modify-write of rq->scx.flags and
+every other writer of the word runs under the rq lock, so the unlocked
+update can race a concurrent flags update and lose one side's bits.
 
-Replace it with regex_match_end_str(), which uses strnlen(), for all
-MATCH_END_ONLY filters and give that the regex_match_end() name.
-Rename regex_match_end_dynstr() to regex_match_end_dyn() to match.
-The char pointer path passes strlen() + 1, so it is unaffected.
+The invalidation doesn't matter in the first place. The cached clock is read
+only by scx_bpf_now() from a loaded scheduler's BPF programs, nothing can
+re-validate the clock while sched_ext is disabled as scx_rq_clock_update()
+is gated on scx_enabled() too, and the usual rq lock cycles under the next
+scheduler refresh or invalidate it before it's practically observable. Drop
+the invalidation instead of fixing the locking.
 
-Link: https://patch.msgid.link/20261204040238.5221-1-devnexen@gmail.com
-Fixes: a3291c14ecf0 ("tracing/filters: Fix MATCH_END_ONLY filter matching")
-Suggested-by: Steven Rostedt <rostedt@goodmis.org>
-Signed-off-by: David Carlier <devnexen@gmail.com>
-Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+v2: Description and comment updated - the invalidation is unnecessary rather
+    than subsumed by the rq lock cycle below.
+
+Fixes: 3a9910b5904d ("sched_ext: Implement scx_bpf_now()")
+Signed-off-by: Tejun Heo <tj@kernel.org>
+Cc: Changwoo Min <changwoo@igalia.com>
+[ jpiecuch: Adapted path from kernel/sched/ext/ext.c to kernel/sched/ext.c.
+  On 6.18.y the for_each_possible_cpu() loop in scx_root_disable() has no
+  dl_server_swap_bw() work and does nothing else, so drop the entire loop
+  and the now-unused local cpu variable. ]
+
+Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/trace/trace_events_filter.c | 24 ++++--------------------
- 1 file changed, 4 insertions(+), 20 deletions(-)
+ kernel/sched/ext.c | 10 ----------
+ 1 file changed, 10 deletions(-)
 
-diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index 3dab3d2132b14..36beb7a5170fa 100644
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -1065,16 +1065,6 @@ static int regex_match_middle(char *str, struct regex *r, int len)
- }
+diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
+index 793a4e0e509a5..ed1a4465b32f1 100644
+--- a/kernel/sched/ext.c
++++ b/kernel/sched/ext.c
+@@ -4094,7 +4094,6 @@ static void scx_root_disable(struct scx_sched *sch)
+ 	struct scx_exit_info *ei = sch->exit_info;
+ 	struct scx_task_iter sti;
+ 	struct task_struct *p;
+-	int cpu;
  
- static int regex_match_end(char *str, struct regex *r, int len)
--{
--	int strlen = len - 1;
+ 	/* guarantee forward progress by bypassing scx_ops */
+ 	scx_bypass(true);
+@@ -4165,15 +4164,6 @@ static void scx_root_disable(struct scx_sched *sch)
+ 	scx_task_iter_stop(&sti);
+ 	percpu_up_write(&scx_fork_rwsem);
+ 
+-	/*
+-	 * Invalidate all the rq clocks to prevent getting outdated
+-	 * rq clocks from a previous scx scheduler.
+-	 */
+-	for_each_possible_cpu(cpu) {
+-		struct rq *rq = cpu_rq(cpu);
+-		scx_rq_clock_invalidate(rq);
+-	}
 -
--	if (strlen >= r->len &&
--	    memcmp(str + strlen - r->len, r->pattern, r->len) == 0)
--		return 1;
--	return 0;
--}
--
--static int regex_match_end_str(char *str, struct regex *r, int len)
- {
- 	int slen;
- 
-@@ -1088,7 +1078,7 @@ static int regex_match_end_str(char *str, struct regex *r, int len)
- 	return 0;
- }
- 
--static int regex_match_end_dynstr(char *str, struct regex *r, int len)
-+static int regex_match_end_dyn(char *str, struct regex *r, int len)
- {
- 	int slen = strlen(str);
- 
-@@ -1986,18 +1976,12 @@ static int parse_pred(const char *str, void *data,
- 
- 		if (field->filter_type == FILTER_COMM) {
- 			pred->fn_num = FILTER_PRED_FN_COMM;
--			if (pred->regex->match == regex_match_end)
--				pred->regex->match = regex_match_end_str;
--
- 		} else if (field->filter_type == FILTER_STATIC_STRING) {
- 			pred->fn_num = FILTER_PRED_FN_STRING;
- 			pred->regex->field_len = field->size;
--			if (pred->regex->match == regex_match_end) {
--				if (!field->size)
--					pred->regex->match = regex_match_end_dynstr;
--				else
--					pred->regex->match = regex_match_end_str;
--			}
-+			if (pred->regex->match == regex_match_end &&
-+			    !field->size)
-+				pred->regex->match = regex_match_end_dyn;
- 
- 		} else if (field->filter_type == FILTER_DYN_STRING) {
- 			pred->fn_num = FILTER_PRED_FN_STRLOC;
+ 	/* no task is on scx, turn off all the switches and flush in-progress calls */
+ 	static_branch_disable(&__scx_enabled);
+ 	bitmap_zero(sch->has_op, SCX_OPI_END);
 -- 
 2.53.0
 
