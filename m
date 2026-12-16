@@ -1,97 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439033;
-	b=QfC9ei9HRdcEyUev/VXoiieIbhNenGc2H4mbm7/QihdjXZLy/yhvb8624niMk+GVDvIW
-	 aaXV/63CKQJIt5Qx3Si2zrnp9nMIATprZbshCJSK+egzr48rUHKIwru5Ze5u+QUZUAswn
-	 PdsGFz4gShCTyzo7kOw1DEJqgP+ViEhF6MPGMYo0S1bt0RfyDKVd8Qu7svkIui5sDNgIr
-	 7AnMSXNVKhIIpEwPApGUJOa2+ZM1EoIe0dprUNdV0Xb+7GTUa0vUAvkAaygV57qaREHY5
-	 p1v4KdQ2EN9t5pQIG/3c2Qa4Vcd0x7NIrW7uZXbeguWV9XLTw40GYXazSX1TuuNFHdA==
+	t=1797439034;
+	b=0UUjP0LkgcqLcbPy2bQ5zTPQcyMFrzq3wj+epEb2mWHDfH26VQalRq7u8jLcIozdmA5s
+	 xSJ2PXKeipwEd+PAItmc4lDZqFDMZoQ7aGAdTV5n+LRq/8go0yA/K+H1yeJfExKRxrgWz
+	 8W/f2lfmWyhNN/ge6ejT7T99+Gx6AkSRtXbovEq0aEtle7XUCkXOj+PsBU5VUnqMhwVsJ
+	 VK6Ue8ihA9l0HaKd5twdBRhiQ4YVH7eGydj/adyPiz9MrWY2sSPdT3vUgkuXMgft9j/Dr
+	 n+nU0CdMA7qx53L69r8kzr4yH1iWIOvH0KZk1Zc2D/KCtksTaCBuC5vY57y6qLksa6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439033;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=7KNmMY//w/gOOQy51hDMSRglU/jyqz8aONJmRqqCl8A=;
-	b=bIuUIiAqxJdpgyYUDM6ynPR9D4MkT024OW+bAd7lyV5xH2N7vi8xnGy5YGxXVEEyjM0d
-	 MN314vddRCWGhdhJvGGRRV1svYdntK12Iq/9hQap9dYOpDyTqK+MLqjy1Q/AQxiGGaRNQ
-	 v0ivwk3VcnBcevaJOTGx6K4mybfrpregf7M7IN/COSayNOYyk2WNwI1O9FAuoysBq3O0L
-	 DiFSe7Tn89+hjBK6wW1nJaQtMbDZQV1QamWXAuPRv5EC72nVc4i4lU+cbol1uYk7jWOxl
-	 vzgtmBrB3ePJKTyD4yeVDOFwaw5iSoBlkv+jqXyM9ZtKJJReVm87sQPzjS9WvOqKt6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797439034;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dDAlIXF+sOw4YTWgAWGgcAtYWeuTyOByIrjsrLIgR5I=;
+	b=gUYpO0aUuxJOiMxsGcwtFL6yVo1bq3kUeG1QIJnPveXmtme53G31EW60YmFwGQpQEG/8
+	 7cpFwonImvB8QgmbiduP8EAJhZjWDqTp0sDT2x9yWHYliAXIRVTHPCAUfZEY0xEXgdw+q
+	 TZ6jDZ0lTCtXd5w9Mc2KnP/1ISKQFp8YLkCJLGSGyPMzzJ9iCkXJwFORIzg1r59JyPFjH
+	 0j2JhYDCtEjigfLFr4N1OJdaFTGn3vfhEhnELoMBapg81+FoEn42RrkZIscYinf23vetB
+	 6pvxThqSDt0oMhxSSykawqgZ7liRZzqBoaHLoUl+xYda1d+w+SXZrMvNVw9fs3n7zKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=E+sKf8wm;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="knPc/r1+";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B64A606A31D
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 16:37:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B64A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26D3F606A322;
+	Wed, 16 Dec 2026 16:37:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=E+sKf8wm
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso19478305e9.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 08:37:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797439031; x=1798043831; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7KNmMY//w/gOOQy51hDMSRglU/jyqz8aONJmRqqCl8A=;
-        b=E+sKf8wmmypgQU5kFx0KfAV0kc+27zf7G4IPRkUYyIDTCctkdmRnLz1/UJ0m/tV+gS
-         CMV8ldXsA4+tFPsHnJh1EyP+TtdgfxHibFnaZMyeaNRQ85WY/tk7YpC6Vtrw8JcBUIrj
-         JX28sWWhT1azMT3hZF3oT1zHjE9KexzAtHaL5kwON8Boeii6dSzWvJMSsGqVhrJoq+oV
-         BKRuv4eIePU+tmLSHXbA+PD5TlBBMLMuirVKhwXuhnblbkJuEi1tsL30kD4GOINCyPts
-         D3N975qbxJ9fy8el2O9EKFubNyNnkIresaKghbzUHiTQNgMVNH3dpPri5eygKAR0/cYj
-         80SA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797439031; x=1798043831;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7KNmMY//w/gOOQy51hDMSRglU/jyqz8aONJmRqqCl8A=;
-        b=G4TIC3cMJJYANj0JGoYmCEMK+BZ0HiBaRkc+xBz9CmF5nUE/G4ysfjxbvD6R8KVG3U
-         i6BDVPddQGDWSjkptMwm9f/NyATNbkVegknkGsf99AcEUvwY4VFH+O8vCkgYtt9uJ/Zu
-         ln528ZSEsrbay5nCPfKVNg19ndF17BhAop4fSP5iQicGZ49GZVBzNLguIDNhuY2YNnlD
-         i2APVGP5fu3cIeSDct5nQ4lky3oDsbL44HhleqqpkB9nwY+jiPrG1Ci9cwpqJdfAe1r4
-         lx2I5bXd4e7bjH4jbVzQT7nwrRdctJxJ/iwffI8flC6aj7N5ctlzBZ2z8oRtAVfBqB1l
-         2sHQ==
-X-Forwarded-Encrypted: i=1; AL+hErHxD1g1a6NQIvnVANy27Jh4eeXQjUe6fp3IQEOjcL9x8Z+lWl6T+4KJUl20l40qSnCnzbvVA+0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSJUnXat/lWkBbc8KTMpF5j6dyCoxLWRENTR6XE5qrOEsByZDm
-	LCCLII90MOnfqHECKnUZP1kTctWpwJKLeSyhMHTK2UbWKwm4Iz6YLkIv9zKXbJhUWbw=
-X-Gm-Gg: AZFdTZf/Bkoe77DLPMiWn4O6ybMnthM/PCKkQIB9kCAj58Fx4+C/afR93mooRjCerRx
-	Xtj4CW0yX3KS+1ewwJjY9UGt1TfpvLA20qTFjetrpWl9xO93/jQ/+pR3wuhegdLanvLt3eMd3ae
-	f+nDZ6Suq/KSD9R0iN2Z4eSLr86XfTEBOe2cdu/1IB+jAEA4V0yxr+XwS9MCKaYU6Tci1n470Yo
-	IKaNxlRwb4aeQ6XTeLTDoGtSSDGxELnTTpmWb/HdCajysM2PkcHF8lc5YppgdAaC8V0QzR/RrlP
-	jIFAZnzugT6HiUpfcCJBpiUV0yxygW0tcaUGhCEgApdiq825Ns+jRVnDHoSk1HFWF01ZKRzm0CL
-	n2PRuyPOPgoXrG987Bp39Zf9WtqMDn7/M7hTuvjz0vmGvq+bxWXdZUvplVOXzd1hqigJed55DL4
-	L+9g8igvre9ZyTjxvvTI8tB7TlBzdPh5VjeOpOEmjGq0YwuaCzgN/wdPx89n9IVwh5Wzb4z8PpW
-	RrXPVK07zSOLdahfzA9IWGjEaR3BYBRDvHiR4QvM2TchHxMEH2thqEC+tVskCi1c4ac60maUxdd
-	LhnwdBsFK3yjhGSdrIDIfmqc0EIeRO/pMFAuAyaw7JfjClOAvGKAlh8aUYuEmXjdZ0uSpf+/edk
-	UJWCXVf9E4kc4ll4YkgNj++Db93lK4BHM9aIL
-X-Received: by 2002:a05:600c:8b6f:b0:4bc:36c7:7882 with SMTP id 5b1f17b1804b1-4bd936c3df2mr54149525e9.21.1797439030869;
-        Wed, 16 Dec 2026 08:37:10 -0800 (PST)
-Received: from localhost (p200300f65f125a08b6cce7510b401125.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:b6cc:e751:b40:1125])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd31e9sm150725045e9.14.2026.12.16.08.37.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:37:10 -0800 (PST)
-Date: Wed, 16 Dec 2026 17:37:08 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Thorsten Scherer <t.scherer@eckelmann.de>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Gavin Schenk <g.schenk@eckelmann.de>, kernel@pengutronix.de, 
-	linux-kernel@vger.kernel.org, Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH next 3/3] siox: siox_master_unregister(): fix potential
- polling thread leak on master unregister
-Message-ID: <ayK8LbOAl1av_eJd@monoceros>
-References: <20261215-b4-siox-fixes-v1-0-dd1090dfb875@pengutronix.de>
- <20261215-b4-siox-fixes-v1-3-dd1090dfb875@pengutronix.de>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=knPc/r1+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CECF1F01565;
+	Wed, 16 Dec 2026 16:37:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797439034;
+	bh=dDAlIXF+sOw4YTWgAWGgcAtYWeuTyOByIrjsrLIgR5I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=knPc/r1+pKWbw87RDAlz+bOdDCDuMrbSUx13IswUHanzS/px0+YnlQFiVnyu0CYIG
+	 CPELdVYippKzl/XhziubTCJ0Sviirt8l7ymHSijkCrpMwTe2KPeXkdrUS6oGxF7O+A
+	 5ODVe1iZOWBwhqN+C3YJGUxj95+L+cGY9Qk9QvIw=
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	patches@lists.linux.dev,
+	Cen Zhang <zzzccc427@gmail.com>,
+	Steffen Klassert <steffen.klassert@secunet.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18 516/986] xfrm: hold migrated states through rollback
+Date: Wed, 16 Dec 2026 15:46:15 +0100
+Message-ID: <20261216145341.355432487@linuxfoundation.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
+References: <20261216145329.350441726@linuxfoundation.org>
+User-Agent: quilt/0.69
+X-stable: review
+X-Patchwork-Hint: ignore
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,76 +62,184 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="dkmkw4houm7n2pa3"
-Content-Disposition: inline
-In-Reply-To: <20261215-b4-siox-fixes-v1-3-dd1090dfb875@pengutronix.de>
+Content-Transfer-Encoding: 8bit
+
+6.18-stable review patch.  If anyone has any objections, please let me know.
+
+------------------
+
+From: Cen Zhang <zzzccc427@gmail.com>
+
+[ Upstream commit f0e68014f4ac1653b2980ab76744f4dfdffdbac5 ]
+
+xfrm_migrate() needs to keep each new state alive until it either commits
+or rolls back the migration. xfrm_state_migrate() publishes the successor
+using its initial reference as SAD ownership, then returns it without a
+caller reference. The pointer saved in x_new[] can therefore outlive the
+state.
+
+A legacy migration can find an existing policy with no matching templates,
+install a successor and then fail xfrm_policy_migrate() with -ENODATA. If
+the successor inherits a finite hard lifetime and the migration task is
+delayed before rollback, expiry and GC can finish first:
+
+  Migration task                  Timer / GC
+  xfrm_state_migrate()
+    publish xc, arm mtimer
+  save xc in x_new[]
+  xfrm_policy_migrate()
+    return -ENODATA
+  <task delayed>                  xfrm_timer_handler(xc)
+                                    __xfrm_state_delete(xc)
+                                    drop SAD reference
+                                  xfrm_state_gc_task()
+                                    synchronize_rcu()
+                                    free xc
+  xfrm_states_delete(x_new)
+    xfrm_state_delete(xc)
+      spin_lock_bh(&xc->lock)
+
+The control mutex does not serialize the timer or GC, and migration holds
+no RCU read lock across this interval. Rollback consequently accesses the
+freed state's lock. This also affects the PF_KEY migration entry, which
+uses the same helpers.
+
+Take a caller reference before installing the successor, and release it
+on installation failure or after the transaction succeeds. On rollback,
+delete the successors before dropping their caller references. This keeps
+each allocation alive even if its timer has already removed it from the
+SAD.
+
+The reported execution used trace probes and paused the netlink migration
+before the rollback lock access while the normal timer and GC ran. The
+userspace setup installed an SA with a five-second hard lifetime and a
+policy without templates using ordinary XFRM requests.
+
+KASAN report as below:
+
+    ==================================================================
+    BUG: KASAN: slab-use-after-free in _raw_spin_lock_bh+0x38/0x50
+    Read of size 1 at addr ffff8881076d6248 by task python3/417
+
+    Call Trace:
+     <TASK>
+     dump_stack_lvl+0x93/0xd0
+     print_report+0xce/0x630
+     kasan_report+0xe0/0x110
+     __kasan_check_byte+0x36/0x50
+     lock_acquire+0x113/0x2f0
+     _raw_spin_lock_bh+0x38/0x50
+     xfrm_state_delete+0x26/0x60
+     xfrm_migrate+0x11af/0x18a0
+     xfrm_do_migrate+0x797/0xad0
+     xfrm_user_rcv_msg+0x3b3/0xc20
+     netlink_rcv_skb+0x133/0x390
+     xfrm_netlink_rcv+0x76/0x90
+     netlink_unicast+0x504/0x840
+     netlink_sendmsg+0x7f7/0xcf0
+     __sys_sendto+0x425/0x470
+     __x64_sys_sendto+0xe5/0x1c0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+     </TASK>
+
+    Allocated by task 417:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     __kasan_slab_alloc+0x89/0x90
+     kmem_cache_alloc_noprof+0x20b/0x5f0
+     xfrm_state_alloc+0x28/0x5d0
+     xfrm_state_migrate_create+0x55/0x2470
+     xfrm_state_migrate+0x37/0x450
+     xfrm_migrate+0x80b/0x18a0
+     xfrm_do_migrate+0x797/0xad0
+     xfrm_user_rcv_msg+0x3b3/0xc20
+     netlink_rcv_skb+0x133/0x390
+     xfrm_netlink_rcv+0x76/0x90
+     netlink_unicast+0x504/0x840
+     netlink_sendmsg+0x7f7/0xcf0
+     __sys_sendto+0x425/0x470
+     __x64_sys_sendto+0xe5/0x1c0
+     do_syscall_64+0x115/0x6a0
+     entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+    Freed by task 11:
+     kasan_save_stack+0x33/0x60
+     kasan_save_track+0x14/0x30
+     kasan_save_free_info+0x3b/0x60
+     __kasan_slab_free+0x5f/0x80
+     kmem_cache_free+0x242/0x580
+     xfrm_state_gc_task+0x533/0x730
+     process_one_work+0x908/0x19c0
+     worker_thread+0x65c/0xe40
+     kthread+0x34f/0x460
+     ret_from_fork+0x659/0x940
+     ret_from_fork_asm+0x1a/0x30
+
+    The buggy address belongs to the object at ffff8881076d61c0
+     which belongs to the cache xfrm_state of size 936
+    The buggy address is located 136 bytes inside of
+     freed 936-byte region [ffff8881076d61c0, ffff8881076d6568)
+    ==================================================================
+
+Fixes: 80c9abaabf42 ("[XFRM]: Extension for dynamic update of endpoint address(es)")
+Signed-off-by: Cen Zhang <zzzccc427@gmail.com>
+Signed-off-by: Steffen Klassert <steffen.klassert@secunet.com>
+[ sashal: Adapted reference handling to xfrm_state_migrate(), which still creates and installs states inline. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/xfrm/xfrm_policy.c | 5 ++++-
+ net/xfrm/xfrm_state.c  | 4 ++++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/net/xfrm/xfrm_policy.c b/net/xfrm/xfrm_policy.c
+index ca08cca9d5ef0..774f89f533398 100644
+--- a/net/xfrm/xfrm_policy.c
++++ b/net/xfrm/xfrm_policy.c
+@@ -4743,6 +4743,7 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
+ 	/* Stage 5 - announce */
+ 	km_migrate(sel, dir, type, m, num_migrate, k, net, encap);
+ 
++	xfrm_states_put(x_new, nx_new);
+ 	xfrm_pol_put(pol);
+ 
+ 	return 0;
+@@ -4754,8 +4755,10 @@ int xfrm_migrate(const struct xfrm_selector *sel, u8 dir, u8 type,
+ 		xfrm_pol_put(pol);
+ 	if (nx_cur)
+ 		xfrm_states_put(x_cur, nx_cur);
+-	if (nx_new)
++	if (nx_new) {
+ 		xfrm_states_delete(x_new, nx_new);
++		xfrm_states_put(x_new, nx_new);
++	}
+ 
+ 	return err;
+ }
+diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
+index e76e6fd43e133..be62bd6345cd4 100644
+--- a/net/xfrm/xfrm_state.c
++++ b/net/xfrm/xfrm_state.c
+@@ -2194,6 +2194,9 @@ struct xfrm_state *xfrm_state_migrate(struct xfrm_state *x,
+ 	if (xuo && xfrm_dev_state_add(net, xc, xuo, extack))
+ 		goto error;
+ 
++	/* Hold a reference for the caller before publishing the state. */
++	xfrm_state_hold(xc);
++
+ 	/* add state */
+ 	if (xfrm_addr_equal(&x->id.daddr, &m->new_daddr, m->new_family)) {
+ 		/* a care is needed when the destination address of the
+@@ -2206,6 +2209,7 @@ struct xfrm_state *xfrm_state_migrate(struct xfrm_state *x,
+ 
+ 	return xc;
+ error_add:
++	xfrm_state_put(xc);
+ 	if (xuo)
+ 		xfrm_dev_state_delete(xc);
+ error:
+-- 
+2.53.0
 
 
---dkmkw4houm7n2pa3
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH next 3/3] siox: siox_master_unregister(): fix potential
- polling thread leak on master unregister
-MIME-Version: 1.0
 
-Hello,
-
-On Tue, Dec 15, 2026 at 05:54:55PM +0100, Marc Kleine-Budde wrote:
-> From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
->=20
-> siox_master_unregister() stops transfers but leaves the polling thread
-> running. The thread retains its reference to the master and prevents
-> the master from being released.
->=20
-> Stop the thread after dropping the master lock, which the thread also
-> takes, and before dropping the registration reference.
->=20
-> This issue was found by our static analysis tool under development.
->=20
-> Fixes: bbecb07fa0af ("siox: new driver framework for eckelmann SIOX")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-> Reviewed-by: Marc Kleine-Budde <mkl@pengutronix.de>
-> Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
-> ---
->  drivers/siox/siox-core.c | 1 +
->  1 file changed, 1 insertion(+)
->=20
-> diff --git a/drivers/siox/siox-core.c b/drivers/siox/siox-core.c
-> index bd50ee9bfce9..f9f677711761 100644
-> --- a/drivers/siox/siox-core.c
-> +++ b/drivers/siox/siox-core.c
-> @@ -799,6 +799,7 @@ void siox_master_unregister(struct siox_master *smast=
-er)
-> =20
->  	siox_master_unlock(smaster);
-> =20
-> +	kthread_stop(smaster->poll_thread);
->  	put_device(&smaster->dev);
->  }
->  EXPORT_SYMBOL_GPL(siox_master_unregister);
-
-Intuitively I would have done that while still holding the lock, not
-sure it matters though.
-
-Best regards
-Uwe
-
---dkmkw4houm7n2pa3
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsivjEACgkQj4D7WH0S
-/k6oPwf/d9TDdLsNw3xchwfKRT8VueEmyhOWbBKUT2H7NEjAv03PQE/z6McWp959
-Dvyq2wmrUWcsci6yIHUNPY5x6Pp7TcRSX6YGZxRKk6xKD1ogTkVCEJy0UF+uQ7ML
-tQ+OQeYUfaGsh3TPy9jA9F48jVLSEh0e9s/Ln+SF3gRKcG87stYsBfoaMB2dwsOv
-IPCzwp7sAIqNgJsn4YAZ/5LO4hln8shkqRdURNSEFGwJMfEk8fjWDcfgq+7WRbWB
-/T7C58NJoGsQ+WITzZTXJ09pGePE0rKQoPkNaievlbifh0nZjWTXNonQcls2UNLh
-etZUgMET+j2+B0KmpMiH0vTtPwSJlg==
-=GLmW
------END PGP SIGNATURE-----
-
---dkmkw4houm7n2pa3--
