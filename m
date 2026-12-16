@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420647;
-	b=CMUq+TIn7lcpctBIiPRIeH5WxevtAopxobKRQntOirBK2p7qpsHTjbyFybWsfuM7RWUH
-	 a2x9f7HNhjJT3EuKv/CBCQpmsEL2+kIWySSdUhrsNGFF2YYo6/bgA9+U4mzQzY+dz4/sQ
-	 CTHUw8vRdHfjxOH1bU/l9ocEhUjRy8vQdCEAf51y7B0fYA85h5BKHF0909dAJ/9GKqOcy
-	 Se/kY+5k7WAwyNhi14icHYbVEGWKMY0pF7AVNCc9Wr7Y1+MrLdKvkZR91H/FeYRQP3j0d
-	 oSfBJ/uB/ARGMexOPwY2hFpGPfcisscSaQOQ7/Guf3JhHNyE/fhnWVpOEFOV5u2QKrQ==
+	t=1797420650;
+	b=hx2EzHClEYjSlVYyB4dEIUHw4fJITqZ2cLSXF6L5fDblVe3XEP1NQOv+vb260xaxHd/9
+	 LGCiNVcnnvYZV80Qp2KBzgHDYK+Cr0nFG2GdnsJ06hVLYK6YXrtDXYIBZjLQBfJ485YV7
+	 HZ9X0R76ZUm+0/1Eo0YvIxuh37eY0dT7hCeKCK0w1EdBk8D1VE2iUZMxUKyi9Ai4l0NTK
+	 +4cy3sa0ZNtJRXqku2LsaKfTz/TZTOEf4AlkE3rFToiaQbRlNZPimIA0ita4bhzuzphJm
+	 /zb6I3mqt2iFiwnNPdi5l23uBbnpUu4sN8erlApHSdosWdCw19d5Z51yzd9DSFdGA+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420647;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420650;
 	h=Received:DKIM-Signature:Subject:To:Cc:From:Date:Message-ID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Oj/Q3tAr9uc5oboc0j1MLQIIPeTwsjJk2/17oQz00e8=;
-	b=5Y7oRcDlNhw4M9IBzJltrQ+DlyXCML/eOwnPIuv9fF/ff81qZPNfE1431kyqvNFfkJ8+
-	 f9hufFUkjIYd443XzC7HZFbNf/dnpVb4J7NqFL2YqHkkQhe59z6pfBf/ok+MWk5lOftSR
-	 9lGcHb1F8664ju9ktUt6jiE1dRPt24ZQXgF8frrqlMWh3jlS0vUs5f18hKJMMr9UFO/OO
-	 pG22vsXUVdySY6NdypFv/XmpjxrMoQzpw4iZSDtfySNGJlRauMxeFZe9cloy/mofqPPGs
-	 cZLca6eToNN5eiMJ5M0zl+UfJfk23y4ruPtUUxMpldXyKowLMLqU4Xdz3/gCvhcANQA==
+	bh=Z0HWfOnL6q+lB3Bqyw38PG+eKw50sw8hc9oaAHOzzrU=;
+	b=VI4TqnyMOIdCSkt7HQ2vV6Oxr7lkUTO6RQbvQ8+0fulwSa3fMaPI4eAwyZUZJ0AkMXfr
+	 rnPfyJ2Uux818OCr7dU2gGgHhnBMmZxT8V1vzzKTghYGqKge72daR5dQwL+M/+Mg+NnKF
+	 orS4gQfr2Z5+xEhZ40Hc8J5VimZ3KXjjFTsLPqwxOuNteya/inthQyt0Blx2+zT0HuUMQ
+	 QYmsCUueQKpQHdBBl9lKykL4XPyaT5Hj44hpTTJl0I0QS8iIgYbE2+R6wOO7Kx2xXdLTO
+	 MpIu9SaoLTIjm0ykv2Nhuu6zRRlI+sbVAAEtJaLN47ltqDDYv+IC8kd50lo8Dm9vUMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xaO3P4ju;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=astQRqKi;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C594C606A322
-	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:30:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DA0D606A31D
+	for <stable@vger.kernel.org>; Wed, 16 Dec 2026 11:30:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xaO3P4ju
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 253A51F00936;
-	Wed, 16 Dec 2026 11:30:46 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=astQRqKi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFEE81F00936;
+	Wed, 16 Dec 2026 11:30:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797420647;
-	bh=Oj/Q3tAr9uc5oboc0j1MLQIIPeTwsjJk2/17oQz00e8=;
+	s=korg; t=1797420650;
+	bh=Z0HWfOnL6q+lB3Bqyw38PG+eKw50sw8hc9oaAHOzzrU=;
 	h=Subject:To:Cc:From:Date;
-	b=xaO3P4juSTNp8sszGnD9mCIG8AC5J4/IMp/djocD8+efnCZ1Wk9IRAv1/pzF7FdIv
-	 vTXdn2AHKY2JVNpLBnXJLZZcaizR24YcMosCv9jr7F+ZHOsEsr4OMrrRey/rIw3VSm
-	 3NS3Uom5sSuclaW3iqNhxVWhEMxP7FM4uQdi09hQ=
-Subject: FAILED: patch "[PATCH] misc: fastrpc: fix context leak and hang on" failed to apply to 6.18-stable tree
+	b=astQRqKiaDZ7yHniYXc+I9+YDgJs1J9D2YaCRNb8yDObooRP5fYvf2Il0WKmdAXkx
+	 X/GwT5YPzSLUtm5ynFvGPUMkNh9XDVmaeLypRMb1+HCRTiqgYN2p0rrB+zhyZO3d3d
+	 uDn1N/7aYgYw7MsuN2svySP/W9l3lruUF9LwajNE=
+Subject: FAILED: patch "[PATCH] misc: fastrpc: fix context leak and hang on" failed to apply to 6.12-stable tree
 To: anandu.e@oss.qualcomm.com,gregkh@linuxfoundation.org,rene@renesp.com.br,srini@kernel.org,srinivas.kandagatla@oss.qualcomm.com
 Cc: <stable@vger.kernel.org>
 From: <gregkh@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 10:52:18 +0100
-Message-ID: <2026121618-sedation-untrue-9a26@gregkh>
+Date: Wed, 16 Dec 2026 10:52:21 +0100
+Message-ID: <2026121621-ecard-anyway-d0d2@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,19 +55,19 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 
-The patch below does not apply to the 6.18-stable tree.
+The patch below does not apply to the 6.12-stable tree.
 If someone wants it applied there, or to any other stable or longterm
 tree, then please email the backport, including the original git commit
 id to <stable@vger.kernel.org>.
 
 To reproduce the conflict and resubmit, you may use the following commands:
 
-git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.18.y
+git fetch https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/ linux-6.12.y
 git checkout FETCH_HEAD
 git cherry-pick -x 28b1f55cba430c0a73e57bcff71cf1dabd511332
 # <resolve conflicts, build, test, etc.>
 git commit -s
-git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121618-sedation-untrue-9a26@gregkh' --subject-prefix 'PATCH 6.18.y' 'HEAD^..'
+git send-email --to '<stable@vger.kernel.org>' --in-reply-to '2026121621-ecard-anyway-d0d2@gregkh' --subject-prefix 'PATCH 6.12.y' 'HEAD^..'
 
 Possible dependencies:
 
