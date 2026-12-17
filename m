@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797529004;
-	b=uTzgtPAoJhkOBdP2WGeNyy5sEvuN2/qvA0RbBPffbDBs7JaF81A3FwNC0ALXiREiZ5f0
-	 YUrJfFXU03H+wckTG4WgH+0BrPuQs2A63Rsu3a/KiS4wonS2bCt75/7DDrIWXez18n3Ln
-	 4NnY9Nh/En66wFmeGRIXR5ZD9kxXQeL25eByo9eMeK+uGJY08Kx8XunouHYD3P5gUI7vx
-	 hiquARvij1nroSqOczj19JVbjGu4+4FtcSWliv+JMnNsY++X8gF/sjguq1YdVKOKdJ7+S
-	 c5Em4kwbrsH/XhtUieMfKbn8nIVAw18k49OqBJs5qVI6xTdumLKtwe3711ISBp/d7sg==
+	t=1797529264;
+	b=e8QAgFg//BExMtnQYGIrtGgPoPb5aJn8yy5ML61q9v5TLQ0z3Nt0B0hTC7WoIFxz3N7C
+	 9WFVdrxUlY6Zu4/XH+wN9FKepk9Ebhw+RciBatulAu8EvN2/evabl1/UBrn/2qXSX1LME
+	 Z7GQ6fe1GHw3XTLDNp9SFMb63iqLiOawKic1R+afHnkLWvmw4x9lTpmAXTo0HQ7adze1d
+	 Je2DaRqELqLNEBwIEmL9qEGgrvdIogxswc1feKreaDwK2B6xheVheGESloEGDguTpl1C3
+	 QReEBL4U89quOQ8zijsmq1waKNOsRpT0nv6g2jzc14vfN5zig4IQEFEYpaMpQRJVFWg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797529004;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=+enmU4hiPc/7paRyD1LtyrXGVH5KaK6+x0z+XoJGl1A=;
-	b=1odDKUa1mPaI1Ox07rDZikagkBXJW1+D2btcTRTfN4HzgM2DDyWRfp/Qe84aXWhl1yfR
-	 pef0g6JhMJetvIEFd82XTANZ720gGvLvaM0IfUzn1qIdKqsDEYzIXD7gJpudiiS/Bvdep
-	 Tu45zcp7jL6rKWp9YW1VqP4vyV5W4lYpSGFctmsYjnuyF7qvQjW7Ezy4SXup3CQNmGGmn
-	 yCtOhZsn2n57jxNVbAu0PdGB5EISJIvn2g3L5P0ZKp6UZl2mi249YVr5Kz5qAAZigbe4C
-	 z1tzMdaC4nOpMl9rAP2PNgvypu84Kmlpx4h7yOR4B5Mc52ormzQ6gkPflMxjkeqn+IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529264;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=BE3B92hria7rA9fEIEW4iZT74dmzwYUOBXdOCVjpdWw=;
+	b=jXZ9N64YNn6+31arxVAlt6UXHDRGZUb1lZiaJCJ6PwQAusLgRqymtO1AIMBc2XmkJiVu
+	 ke2C0w5f2YPi0riMuENYj/9pY3M1Uu33AgiEbO59/MPvw2dv6EDpmbcOufCBHJNuzMqVr
+	 Dyh1b2ud6oPt4wZzJT/4Mh9t+F55i+8L2aYsnmAyK4n+ihfz97RJlkTIxuOczBQVtRr3a
+	 pKJsX8npb/kuewdjnxk1J8hpgVkVuZoF+EY7dsNGtcfKNUwVvDF29YQOT5W+SgsjxOFo+
+	 KU+PS4tvDihsHvqJw3t/DOiNVZz2bdB6gVc1g9vL7lebFeFjF0LSBW1kXrRsPYtzd0g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Ifm5Cv4J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=dSXfWZF8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
+Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1F63606A337;
-	Thu, 17 Dec 2026 17:36:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1F63606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9A6606A337;
+	Thu, 17 Dec 2026 17:41:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B9A6606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Ifm5Cv4J
-ARC-Seal: i=1; a=rsa-sha256; t=1797528985; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=OqXY/mn9r9X8rLm5Snygl7mcgi1M26ktHbWIIFgseOFvSGMUkgW7I2x19Dm6UY1VS/plTTpuZJUC7HYKASXTpl5D9M7KeQP3So/fHRR7IX7RIMq+fbfp8If54w4E0NYrwA7S526uffqPo4fveYbkIiNY1jWB5zA0W78H3oBkjK4=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797528985; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=+enmU4hiPc/7paRyD1LtyrXGVH5KaK6+x0z+XoJGl1A=; 
-	b=HvAhJr83MN4cXmmpyF75ESM4UStG0wPblnPWhe1B0pjt7Pl1W1qpMYJyhQvmhio9Yrvn3Khx5XsX7sdQ1jv9foAgZsPmJnsAQDVi2hEnm2Jtikrhzt/zIZBGvgbC1ODMjlZP94aKdf/I3oFThQuqqjEm6sed7Y6N1vZeO0I58k4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=Ifm5Cv4JWwaGr8nwWx4FFxnLodbl3i8xjy3rMmQnoYMKCK17V8kZQl4JdQ3UTIj34SfgO/3YjAOhOmC3wuLTNjuxL4EhVoDlF5iEUqsVRnJiSC1acP7CGIZujWVPgC/eea6i14yQaDxe3w/QDiFrsFsjGfJRCVQUaqkoJIwSlCU7/dzk3jSqE5ioZyC1m4v2mAuQVsZ39KsJ0l37BSbzAeKAa98aH4GzCzxGuGADzmUWisFhfI0jG4sKIEXO0dnAsnHeUxBQRSjZxCXl3ARdz+LZxzMmE5QLpFwaAzD5wtMGD0ndejVTH/GO2jGtRUgOOHBnwpDjGVfTXMdcGoQPTA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=+enmU4hiPc/7paRyD1LtyrXGVH5KaK6+x0z+XoJGl1A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797528984556902.8561826400414;
-	Thu, 17 Dec 2026 09:36:24 -0800 (PST)
-From: Rong Zhang <i@rong.moe>
-Date: Fri, 18 Dec 2026 01:35:33 +0800
-Subject: [PATCH v3 1/6] platform/x86: ideapad-laptop: Register battery hook
- after checking features
+	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=dSXfWZF8
+ARC-Seal: i=1; a=rsa-sha256; t=1797529247; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=djtqfbjf33ARtdznFHxWv4lYxmfT9YT6DSf4N8Pslcv1kZ0eRFe2UrBcw0Q1Nn7x/dJKZ575wt1JIdC+nMLLZMPW4C3Lo+w2hYILHKWlZvJnF8kaXnloI9x+jNf6Cirur1sFMj3uOWhKpyOYuxc/iX85ctrRwhQM8CCHoMozhLg=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797529247; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=BE3B92hria7rA9fEIEW4iZT74dmzwYUOBXdOCVjpdWw=; 
+	b=g/X2DepJFFiRE4yCqKinrfE19hsior7p6VWAKFA2SlzIT6u/muYaT9EpFlqxx/079cYkuyRd/R4k5DqRwZcnQrS2aqvoMI7AWiJjZ+JqgdvPlcHk4WreGvhcH+jNcswKexCZBDQkre/MJNj1w0uJW4mwNRBn5zjCzeQtM0H1H6k=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=dSXfWZF81jlIBcoZUSH6NvLMKorirD3SF9z2UE/SuLajtdB6t2BxZm5aD8Z4xFPTanwxioMbIrTriBukikCK+9TTPUzUJb1XzgsI4SbmFH10Wo/DuXNC8KnY7XOpE/4NZlRUrLZVwAHBMGzY+adJTQMlPQd9VocNbEFACXrU1rU=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=BE3B92hria7rA9fEIEW4iZT74dmzwYUOBXdOCVjpdWw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797529244276109.49271329679175;
+	Thu, 17 Dec 2026 18:40:44 +0100 (CET)
+Date: Thu, 17 Dec 2026 19:40:41 +0200
+From: Igor Velkov <iav@iav.lv>
+To: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
+Subject: Re: [PATCH] clk: meson: g12a: restore the CPU clocks after a firmware suspend
+Message-ID: <20261217-193907-re-3507d3bf@iav.lv>
+In-Reply-To: <1jtskc2ssf.fsf@starbuckisacylon.baylibre.com>
+References: <20261217-b4-g12a-cpu-clk-resume-v1-1-6a48319e3514@iav.lv> <1jtskc2ssf.fsf@starbuckisacylon.baylibre.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,82 +64,15 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-ideapad-battery-temp-v3-1-b6f5feef30da@rong.moe>
-References: <20261218-ideapad-battery-temp-v3-0-b6f5feef30da@rong.moe>
-In-Reply-To: <20261218-ideapad-battery-temp-v3-0-b6f5feef30da@rong.moe>
-To: Ike Panhc <ikepanhc@gmail.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Sourajyoti Basak <wiz28@protonmail.com>, 
- platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Rong Zhang <i@rong.moe>, stable@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>
-X-Mailer: b4 0.17-dev-106ec
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-ideapad_check_features() registers the battery hook in the middle of
-feature probing. Once the hook is published, battery hotplug or sysfs
-access can invoke the extension callbacks while later probes, such as
-HALS, are still writing other bits in the shared priv->features
-bitfield. This may trigger a KCSAN data race.
+On Thu, Dec 17, 2026 at 09:52 +0100, Jerome Brunet wrote:
+> I'll eventually get around to do it unless someone else beats me to it.
+> Let me know if you'd like work on this.
 
-Move the hook registration to the end of ideapad_check_features() so
-that all features are initialized before any battery callback can run.
+Hi Jerome,
 
-Fixes: 90430ea98f55 ("platform/x86: ideapad-laptop: Add charge_types:Fast (Rapid Charge)")
-Cc: stable@vger.kernel.org
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://sashiko.dev/#/patchset/20261213-ideapad-battery-temp-v1-0-af629d1e50ba%40protonmail.com
-Signed-off-by: Rong Zhang <i@rong.moe>
----
-Changes in v2:
-- New patch.
----
- drivers/platform/x86/lenovo/ideapad-laptop.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+That is too big a task for me, so I'll wait for your rework.
 
-diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
-index a28e7f8dfb90..a01241e6c23b 100644
---- a/drivers/platform/x86/lenovo/ideapad-laptop.c
-+++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
-@@ -2675,15 +2675,6 @@ static int ideapad_check_features(struct ideapad_private *priv)
- 			priv->battery_ext = priv->features.rapid_charge
- 					    ? &ideapad_battery_ext_v2
- 					    : &ideapad_battery_ext_v1;
--
--			priv->battery_hook.add_battery = ideapad_battery_add;
--			priv->battery_hook.remove_battery = ideapad_battery_remove;
--			priv->battery_hook.name = "Ideapad Battery Extension";
--
--			err = devm_battery_hook_register(&priv->platform_device->dev,
--							 &priv->battery_hook);
--			if (err)
--				return err;
- 		}
- 	}
- 
-@@ -2728,6 +2719,16 @@ static int ideapad_check_features(struct ideapad_private *priv)
- 		}
- 	}
- 
-+	if (priv->features.conservation_mode) {
-+		priv->battery_hook.add_battery = ideapad_battery_add;
-+		priv->battery_hook.remove_battery = ideapad_battery_remove;
-+		priv->battery_hook.name = "Ideapad Battery Extension";
-+
-+		err = devm_battery_hook_register(&priv->platform_device->dev, &priv->battery_hook);
-+		if (err)
-+			return err;
-+	}
-+
- 	return 0;
- }
- 
-
--- 
-2.55.0
-
+Igor
