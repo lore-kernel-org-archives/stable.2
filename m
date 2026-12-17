@@ -1,117 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493995;
-	b=LkBBnUeg4fbaceVr7kPTE3Ou96SFemYmCwJE54dhdNBsq1KsnsvOKwIrYC2IUwqyTheG
-	 MtWZP3viyWu2sHxgYegD8HDjKhwHjZPG4IPpoDR2JQ1YS5b6yWOSGv8974i1gxUnD+62o
-	 mCW2cFjxeYe43V3VC+meANn79xyWr4oDJ6pJrf7I+DUo5WFD7PJFsriXAaEQIglDCZwel
-	 V9NLQUMo5MK6hbc+qEd+0V+8gsIvqSR8FeIPhnu0zertfLl6WW73wwqrRYjfzpHb3pLPT
-	 jE6JgXGuQ+vk5ixVqhbWEyaRJvnidh9ITkR2uVVFKFw+DH8iN1lwYay8w4l2vcpELpg==
+	t=1797494180;
+	b=o1gFtilrUZ3OpiERqFZqtyx8QQ2c6fvURP1k/CcNRvW1Kz9YiqH+gd8CrnnjcKFu9mGM
+	 JsfzoK4sqITJGCvgDbQhMETyTpbTjQptydZj/42Qf4MITY1ui8mDvWpndF9Go4LDDx0I5
+	 CTAote/Lv5yHfr5Ftpk7brXI/9EM38iZUt7umUaIDxFNzvQBW4mYcg4HIeyoKQZ3KuAFR
+	 2XZ+/4zSx0v8i3jFdbs0A1OqW7fTdeaapDxkinz+xl3kGzmm9NlJFXTNDC6qs6RUQvaAt
+	 UOlz7ig+KTjJjQR8wEIJ68oR6tba4ufII3xTMsJH82ji4SLsboRptN7StX5aljGwrHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493995;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494180;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
-	bh=QVHGmoMNrgJJ/BdP5XAPIavat7DxD4Je6lIOhPrVhvA=;
-	b=brbulyOPXFAXnWAw8W4V+vecusvCCinThe7nNqf5ekaWX78kQPOLyW7QJVZRA3qnB3iE
-	 ixF4ayxkfsVkgKbZZB7cj577DVoXnjtE6D+peDbELiCM/XPM9+w7U2+UUDD1VKiLKS4fb
-	 WnRXz2GfVayIEyp85bk+R2l6nj3voqW2S69lJMRtKxUrcGNJF1BGP8/OW1U5FqDDPwLcd
-	 XOKK/WkI/1hkyxMLrBLiVUbtI0fz+XoGEgrVY4wkjX/RkPdVlgnp2UPm4C6VJSfcEl8Bv
-	 +QwD8gjF8wat6o9BEqZ04lNjboR+9EsejWVY5adhmu+Q97qHIGdPWhHOZirwMa6Hj6Q==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3MrLID4IDmvMTThz580OMZ4VX+MJOVxRa9MLKilQwe0=;
+	b=FuJcPifjA07JeVuJF8/OAPwIDb/zrzYC8VYyQZDxJr1G+/SlFXr5IgIB7aomHBK0xRCI
+	 7inkGXmS9f92epdjRwQWmYbP7ggXU98icl51gBYHMYZg/6C4U011vv0mBTTHNvzXY7/r+
+	 CVjy2hGtBkeSgpJK3tKu14maHiWiGTi6QE+1stQiyCSQa+21nCFMcMRCjPcbm1z596z0c
+	 J/e1dice0UmVeqDbqydf+1xRxI7UoH32IC9EhQNEVsWTxvkVO6A/o29LaJ7aGJayZUOYn
+	 fwBvDdi5X5GdeCnVCrUTvfOevGcOZAqErryNa9OPNp1vNhRE9F+EDD0FD6iiXr8z4LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=creC4Q1Z;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZxUxOS3v;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53463606A32C
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:53:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53463606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC53E606A32C
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:56:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC53E606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=creC4Q1Z
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e1e3569cf9so194788b3a.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:53:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZxUxOS3v
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso206681a91.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:56:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797493995; x=1798098795; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=QVHGmoMNrgJJ/BdP5XAPIavat7DxD4Je6lIOhPrVhvA=;
-        b=creC4Q1Z381+Oko6XazORnB/dzSm1xGptAOIMsSXiS7KOhkINYt+wdkPSJwOwcrmge
-         X4YCTyATlOxeUYeF7qh7KQ4AzUBajRmZ9kDv3VY1QUrdeGwP6UQPtiRSQpFXnycmwTsh
-         Ck3FXbsGiyBRZmn9RHOUeiC0qVNL8UKLN/ON0escFbgxlOjczJant6oxP5mexIwLHBNp
-         sYoQFm03Dn1knYAxMyFZsvtuEjUhoTniclnC36bN1PEPcNc9Dzp5Mfxp0c0HVrh8KM0H
-         XDKk/ema6eWNOYcF9fCCCbXnfHQVZfiLl8at03dd6KGJmJl/2+wstKzNgWwe+4EQF6az
-         EcFw==
+        d=gmail.com; s=20260707; t=1797494179; x=1798098979; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3MrLID4IDmvMTThz580OMZ4VX+MJOVxRa9MLKilQwe0=;
+        b=ZxUxOS3vuZiKO/PMoXHl43qW+b+Xe5uXXg5oSewfgr7WqEx8n8GJbsZNGvjBxRT+On
+         u/2Psy9tbfBWHyI2/OqKDaqFfWf4uGp3AhTDoXcHe6eE2o3ngATQaebAXN2bgkdqNW70
+         bkzRKyqSI1Pt1OvWv3vWDTHRTaJgm/7AwwYdAgmN1pQOK+FL603NjkK0+PeGIQqxq9lI
+         cJl9au1ss+dT6F1dXJ1DZDaUErw7vUveEfEUDOt7hHBqonPJQQXXjZxgvf7/+ZkC7jnV
+         B+DCo+NMuDKFT1PKSeVkGmK91FjtmO44ivJ3oC4zzDjSWBoCyfkmCLXjT7VCtfvSaHlE
+         Qlhw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797493995; x=1798098795;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QVHGmoMNrgJJ/BdP5XAPIavat7DxD4Je6lIOhPrVhvA=;
-        b=O9Sw4IHgLu2JorRnbYXgb4HznRBZxE1d265V6BNQdpMmcG5hhcI0GcC95qxFpYpwTk
-         ncF0vh9ZuENH7QNuoKHkv5psDPl/kiFc1o8CKGKIFVZWNhV3KHkIG0PY4+nfbEXfLcZI
-         exmCfA3f2RsqcD7NqptCTO9dsuMlsRCfOdu748PPAjtSFVCkX2Qv+e6K+AQDiBxXymst
-         HsTZSsc1EuKcI3kbsf6rJT146yOv/EvRQ/grt2ko+yBSdA+CaFM7Ra4O1W2wJzR8P7I/
-         CjVviA/JNVIsUs3EfgQ6Re7gUcqj+KHzxbceY60pydi2dIhevOtFVQWWQIaxTBXmG5aC
-         r5BQ==
-X-Forwarded-Encrypted: i=1; AL+hErGuIGN/U/QgzV1MqiyMclZwzfIaLIDgFxOhYtS7keQJAFEvjmzkhTG+JtxAPRII2QQjLieYSVc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEN8Cn3or5GkbnH4SYeAPuXWIrrzQ5IJQ+wM92DWxSRZxJMrnZB
-	AhlzCDwsP+/tzUIlPruIPSDF9RlVHOIRkxIe3HPmObl5ZisLkkDnc/9d
-X-Gm-Gg: AZFdTZfxRp/5U/hpcjb+c+TpW+xSRG+reFUSNMvXGd1Nr1Cu9heBHq/4R2ZvY+ZMIqw
-	PFbkbQlAM7GFwwIuTUY8iA7KVlkcAoPdD+lCdydnpmB6EZTN7oMPfo8jmEIW+fGUnFmUgCw29dz
-	XbLEP9mravsppP5VHKF93jzRURF2vEeoKahPdvAnwSAbe+C9TTpbIWMWdXvk2PdWjStT1VDMa2R
-	Q2aeM9JyDnhAAr4y+S9jUgmV7QJtGuNX4OIMbCbo7ayIps/C9/Qop0U8mVWnfY0YuEZOun3djHm
-	2LQvHqUffhyl6L+0GIbgca3pNud9Ko1YSe3354xr6U00xonHVORiXgwPMJwCaDjqytjm04Keozy
-	oSuyKAr7dBS9lr86hDhleQwoFBSHqrv03Uak03HlIFMINapu4WBntaKR10g9xLMF5zuWmBD3UeL
-	RMMdJRYuQOaYURVknpuwSbdg22S02nvp7eF37w15/74dukTdJRmNSabD7xSPNgvW5vrAob2pYQ/
-	rVMsZy7GnG+gMDqpzAopoYRsNG0dNqSjiGoD1fnY/hA7o+/yTttBLz7ay6skTh998kd+ouIowub
-	qsMvSdpiy0UJeaoHnWfjrcWBYDUSQh5xbJ9meibVXIQiKJFQ8AefNVyazPAQKyK+FPADbgk5/Ii
-	NfSf9HHZVyRPqK35EGQQQeus4cscXbtvh/aneQGsAJTtdpmg=
-X-Received: by 2002:a05:6a00:28cd:b0:8df:f053:7236 with SMTP id d2e1a72fcca58-8f210f22938mr693563b3a.47.1797493994563;
-        Wed, 16 Dec 2026 23:53:14 -0800 (PST)
-Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c012sm7461518b3a.2.2026.12.16.23.53.00
+        d=1e100.net; s=20260707; t=1797494179; x=1798098979;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3MrLID4IDmvMTThz580OMZ4VX+MJOVxRa9MLKilQwe0=;
+        b=j44fnKqvBsopLZz7UXKxP72JJ+IgPedvgHbqjDLuyINuEOMgWVex7R0dWRwISbO+9R
+         6spFBhtDRmC9zhvzUWUSAP2S8krYG4fOWpJDt8gaeOUxMPzW8ECub3L0f8gF2yDSazOi
+         eGpHtCdbkgPEzkQtvXPZL+oUeMF3kDJUDWo/BE1XSOCC6GNdRIZdxhx40fph/b5/36af
+         TwwWpu/pjP7QWkNamx76pogMDI3ipnX6Su+KJKuYgIfxxyjctNDT4ewuKJqu+FFoW9Zy
+         4gd1nWM0czd706Dvi+lMLyMj3ZdGn1mKPU+BsoF17VGmbDYOEMIM23/hWicnL5GjbRGN
+         oNsQ==
+X-Forwarded-Encrypted: i=1; AL+hErG4eL04Fl8kk2jnuvRxU2wiIYUAXVdGXVcGDssx7fuuQfNDHVzrEOVd/5LvP2yOQmxzT4muaw8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGO7SbwbsQ0u3Xi8KryiFo5J7Zkqe7FOeJp6kolgplnShtuq4O3
+	01d+sB8jUHUtVX+ltOLzV9y8mpklngYLE7JvNvGGTGDZ2Q5xRJLl0m70
+X-Gm-Gg: AZFdTZfJaC3pZkb8R+ek/d1VJEen2upBqkSrGzISD/YhACQ1PLFCIOGWqOtx5sTgYqS
+	oeSaEGwf88QOuESjlBICkQ6zZsVjOCkbB/btLz2i7LX9qdzdpAFoP+pnTgjKGZOlce41A/DVT81
+	kO4MPgCGrd+fXWFvjDph3axDzifCv4y5sO1h1FVbbgVcoLLlaMefuNsXFaj48PsAvztHej2d0Uh
+	rJblp/0b4RVvSFEKERpyIhbYs/X/2rYJ7cNLOVgJXBN+gwJ6/3txF9nu3779ObQiYNwRmYisnIw
+	kfizPWqFPG2hFMTbOulzk6VIjiCREri2PJaDuO2Z1pkbF+551KddxtUHNujBMOgx2YYbBEarb2c
+	QYgANXrXHj8642VIGLPoWOXEZ3RK5NYnOXq5N8XlIL7ZnZmXbY3KiT73CJkhpkaq+ZFynqLvm7X
+	xOn8AwKwYuqBNnUsELzp5yGbLqIlusYu8WlDpIoUbZt6nvPirvP/qIPe0lNztscfngQbmX+bSnQ
+	ye9zOKzHkNsuBiQGfg3BoIiHnZ8PY/LuTcYCFqEB8tEkgolq9Dz8vJfvPUneU1imUd3vOr8lJAf
+	qzLGYmJzQ0Z8ro/8B+ATMv8ler1SNKrzD0CAKTZA5DQTKmBIPH/ezijTt/4c
+X-Received: by 2002:a17:90b:590d:b0:3b4:691:d073 with SMTP id 98e67ed59e1d1-3b9701eb56bmr790858a91.55.1797494179180;
+        Wed, 16 Dec 2026 23:56:19 -0800 (PST)
+Received: from iris.. ([36.24.96.102])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b970a5a0dcsm1888469a91.3.2026.12.16.23.56.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:53:14 -0800 (PST)
-From: Shengqiang Zeng <poilandgginchi@gmail.com>
-To: Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Danilo Krummrich <dakr@kernel.org>
-Cc: David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Deborah Brouwer <deborah.brouwer@collabora.com>,
-	Boris Brezillon <boris.brezillon@collabora.com>,
-	dri-devel@lists.freedesktop.org,
-	rust-for-linux@vger.kernel.org,
-	llvm@lists.linux.dev,
+        Wed, 16 Dec 2026 23:56:18 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Daniel Lezcano <daniel.lezcano@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Lukasz Luba <lukasz.luba@arm.com>,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] drm/tyr: retain slot data when activation fails
-Date: Thu, 17 Dec 2026 15:52:31 +0800
-Message-ID: <20261217-batch4-work-v1-1-43f61b22479e@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217-batch4-work-v1-0-43f61b22479e@gmail.com>
-References: <20261217-batch4-work-v1-0-43f61b22479e@gmail.com>
+Subject: [PATCH] powercap: dtpm_cpu: Move freq_qos_add_request() out of RCU
+Date: Thu, 17 Dec 2026 15:56:08 +0800
+Message-Id: <20261217075608.3828158-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -121,99 +98,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-SlotManager::activate_slot() drops the supplied slot data when the
-activation callback returns an error. The callback can have programmed
-hardware before failing. In particular, AddressSpaceManager::as_enable()
-writes the page-table address before issuing UPDATE, which can time out.
-Dropping the last Arc<VmAsData> then releases a page table that hardware
-may still reference.
+__dtpm_cpu_setup() calls freq_qos_add_request() inside an rcu_read_lock()
+critical section. freq_qos_add_request() calls freq_qos_apply() ->
+pm_qos_update_target() -> blocking_notifier_call_chain(), which acquires
+an rw_semaphore and may sleep, triggering an RCU read-side sleeping bug:
 
-Keep the slot data in a faulted slot when activation fails and exclude
-that slot from subsequent allocations. Leave the seat unassigned so a
-retry cannot bypass the activation callback. This extends the resource
-retention already used for failed evictions to failed activations.
+  BUG: sleeping function called from invalid context at kernel/locking/rwsem.c:1573
+  in_atomic(): 0, irqs_disabled(): 0, non_block: 0, pid: 94, name: busybox
+  preempt_count: 0, expected: 0
+  RCU nest depth: 1, expected: 0
+  locks held by busybox/94: 2, on CPU#0:
+   #0: (dtpm_lock){+.+.}-{4:4}, at: dtpm_create_hierarchy+0x1c/0x100
+   #1: (rcu_read_lock){....}-{1:3}, at: dtpm_cpu_setup+0x197/0x3b0
+  Call Trace:
+   __might_resched+0x13f/0x250
+   down_read+0x19/0x160
+   blocking_notifier_call_chain+0x26/0x60
+   pm_qos_update_target+0xcb/0x180
+   freq_qos_add_request+0x6c/0x90
+   dtpm_cpu_setup+0x1ff/0x3b0
+   dtpm_setup_dt+0x37/0x90
+   dtpm_for_each_child+0x53/0xb0
+   dtpm_create_hierarchy+0x77/0x100
 
-Faulted slots remain unavailable for the lifetime of the slot manager.
-Recovering them requires hardware recovery support.
+Read table[pd->nr_perf_states - 1].frequency into a local variable under
+rcu_read_lock(), call rcu_read_unlock(), and then call
+freq_qos_add_request(), matching set_pd_power_limit() in the same file.
 
-Fixes: ae047468e047 ("drm/tyr: add Memory Management Unit (MMU) support")
-Link: https://lore.kernel.org/all/20261207-emailbox-review-0005-v1-1-e19c1da33991@gmail.com/
+Fixes: e20b7a8172b5 ("powercap/dtpm_cpu: Use new Energy Model interface to get table")
 Cc: stable@vger.kernel.org
-Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
 ---
- drivers/gpu/drm/tyr/mmu/address_space.rs |  8 ++++----
- drivers/gpu/drm/tyr/slot.rs              | 27 ++++++++++++++++++++++-----
- 2 files changed, 26 insertions(+), 9 deletions(-)
+ drivers/powercap/dtpm_cpu.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/tyr/mmu/address_space.rs b/drivers/gpu/drm/tyr/mmu/address_space.rs
-index 76e3d2df6afd..cadf400d2f19 100644
---- a/drivers/gpu/drm/tyr/mmu/address_space.rs
-+++ b/drivers/gpu/drm/tyr/mmu/address_space.rs
-@@ -137,6 +137,6 @@ fn as_config(&self) -> Result<AddressSpaceConfig> {
-             // SAFETY: The SlotManager holds an `Arc<VmAsData>` as SlotData while this
--            // TTBR is programmed and stores that Arc in the active slot before
--            // returning. Eviction flushes and disables the slot before releasing
--            // the Arc; if eviction fails, the slot retains it. Therefore the page
--            // table cannot be dropped while the GPU is using it.
-+            // TTBR is programmed and retains that Arc in an active or faulted slot
-+            // before returning. Successful eviction flushes and disables the slot
-+            // before releasing the Arc. Failed activation or eviction retains the
-+            // Arc, so the page table cannot be dropped while the GPU is using it.
-             transtab: unsafe { pt.ttbr() },
-diff --git a/drivers/gpu/drm/tyr/slot.rs b/drivers/gpu/drm/tyr/slot.rs
-index d194ead53f71..1aa4d220b729 100644
---- a/drivers/gpu/drm/tyr/slot.rs
-+++ b/drivers/gpu/drm/tyr/slot.rs
-@@ -129,2 +129,8 @@ enum Slot<D> {
-     Idle(SlotInfo<D>),
-+
-+    /// Activation failed and hardware may still reference the slot data.
-+    Faulted {
-+        /// Retained until the slot manager is destroyed, as with a failed eviction.
-+        _slot_data: D,
-+    },
- }
-@@ -142,2 +148,5 @@ pub(crate) trait SlotOperations<const MAX_SLOTS: usize>: Sized {
-     /// Called when a slot is being activated for a seat.
-+    ///
-+    /// On error, the slot is made unavailable and its data is retained until the
-+    /// slot manager is destroyed, since hardware may already reference it.
-     fn activate(&mut self, _slot_idx: usize, _slot_data: &Self::SlotData) -> Result {
-@@ -216,3 +225,4 @@ fn reactivate_slot(&mut self, slot_idx: usize, slot_data: &T::SlotData) -> Resul
-             Slot::Active(slot_info) | Slot::Idle(slot_info) => slot_info,
--            Slot::Free => {
-+            slot => {
-+                self.slots[slot_idx] = slot;
-                 *T::seat(slot_data).access_mut(self) = Seat::NoSeat;
-@@ -237,3 +247,10 @@ fn reactivate_slot(&mut self, slot_idx: usize, slot_data: &T::SlotData) -> Resul
-     fn activate_slot(&mut self, slot_idx: usize, slot_data: T::SlotData) -> Result {
--        self.manager.activate(slot_idx, &slot_data)?;
-+        if let Err(err) = self.manager.activate(slot_idx, &slot_data) {
-+            // The activation callback may have programmed hardware before failing.
-+            // Keep its resources alive and prevent reuse of the slot.
-+            self.slots[slot_idx] = Slot::Faulted {
-+                _slot_data: slot_data,
-+            };
-+            return Err(err);
-+        }
-         self.record_active_slot(slot_idx, slot_data);
-@@ -262,3 +279,3 @@ fn allocate_slot(&mut self, slot_data: T::SlotData) -> Result {
-                 }
--                Slot::Active(_) => (),
-+                Slot::Active(_) | Slot::Faulted { .. } => (),
-             }
-@@ -290,4 +307,4 @@ fn idle_slot(&mut self, slot_idx: usize, locked_seat: &LockedSeat<T, MAX_SLOTS>)
+diff --git a/drivers/powercap/dtpm_cpu.c b/drivers/powercap/dtpm_cpu.c
+index 21355db..fe8db6f 100644
+--- a/drivers/powercap/dtpm_cpu.c
++++ b/drivers/powercap/dtpm_cpu.c
+@@ -196,6 +196,7 @@ static int __dtpm_cpu_setup(int cpu, struct dtpm *parent)
+ 	struct em_perf_state *table;
+ 	struct em_perf_domain *pd;
+ 	char name[CPUFREQ_NAME_LEN];
++	unsigned long max_freq;
+ 	int ret = -ENOMEM;
  
--            // A free slot remains free.
--            Slot::Free => Slot::Free,
-+            // Preserve free and faulted slots.
-+            slot => slot,
-         };
-
+ 	dtpm_cpu = per_cpu(dtpm_per_cpu, cpu);
+@@ -232,10 +233,11 @@ static int __dtpm_cpu_setup(int cpu, struct dtpm *parent)
+ 
+ 	rcu_read_lock();
+ 	table = em_perf_state_from_pd(pd);
+-	ret = freq_qos_add_request(&policy->constraints,
+-				   &dtpm_cpu->qos_req, FREQ_QOS_MAX,
+-				   table[pd->nr_perf_states - 1].frequency);
++	max_freq = table[pd->nr_perf_states - 1].frequency;
+ 	rcu_read_unlock();
++
++	ret = freq_qos_add_request(&policy->constraints,
++				   &dtpm_cpu->qos_req, FREQ_QOS_MAX, max_freq);
+ 	if (ret < 0)
+ 		goto out_dtpm_unregister;
+ 
 -- 
-2.43.0
+2.34.1
 
