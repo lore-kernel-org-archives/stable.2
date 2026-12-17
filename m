@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531964;
-	b=IRqEERFeWEkLMAb4yGyEVuYpSnJ2G1weKjHMPsFAiouEiQMeMdEpLQAdhUmvqfPl8o42
-	 5R6ovOkE225gtTY4g2lrjpJ1asJNAZyS0RDsUbh1JCuKEVrXGzYuTX5L36KdlfOm3ryqL
-	 lu4+p/Zq/IFF7SCtojmhJY4yL1XlSqe30jsm/b3FcvCqlz0zhkqubNGSLo+dqoC4+jVjE
-	 edShPybI2xYwdYcdHfOv+Dd7r+uv8ueB/iuam0rFEPXXUDLLJ2MbrOUDBxX6Jbe728eaw
-	 O7YxzxhYEVUvKKr51nJpm8kWYAX7/2uhh4x993KMelnDB1M7T7dtgSZlsTuLi0RjtJA==
+	t=1797532189;
+	b=Tomd48rLCaAnqJsXEZHZeOC9G2ii6J7/UQ25ll4whp0SuIhF1oj1zJ3CiEZLqYv6Mc0D
+	 D5aFCpeuUbQpAzWBFawxdLJFYlEcArSjdoeZ9szEC6OCzrVwgPNBHXlSp09sMxby2QFic
+	 UepGEsG4Pcc7vy6uMdXMpJkDb/qbI2qtJrQrnmD2t9afnq1isg4FWkcTo5OFoyctrv3st
+	 E0XmC6+CouPfZdF5/ngDw1Kc//NgdZP7Ifyx7xmGz9ElzwowspHoxcw+Ig+wn/bCkK1OX
+	 Cu6XMNxBYsgnEXqv1o8bRfj1IEM1+/ApN98pfscTFyBNbdV+odkJspvMRwkEoNsjcEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532189;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zcj1S84zON7RcMrdvJ8eA3D9x/xOx2vFt2dLJkR6TCY=;
-	b=rlPaAMxdBATuJwC+nCZEV2wbK8Nk9Wz6E1Ud/7jV4wxh/sugHdh+PJUY+1Q/tWUmKi3n
-	 2WPpoggIz3hXUmN076etDpS6m7hNsg4XfxzlsmCE0RtrNPWGqw0Usx3HjU8qUFfgqNIDV
-	 UWXLRns5QIFQ74r/mrknQaFpLZx02IeR/pFI+xR2oW3M1i6qtGA6Gd5FevZ255H5OSTvj
-	 HQiZj+xc0GWo89dwofm70sKE/kO5HsU6FSWk2aNyDAuAZzjtxJR+9WUpRk06xseSMbzB8
-	 hW39fsXu5apDhTP3QU8BikypaREeo8LcKiC/Y0RAWa/95BMTyI8x81G8P4D/LZa8OLQ==
+	bh=e06wHQqAZkoE37evKrm+Txjz4cV8907MSLwoevPFQtc=;
+	b=ChqvHcxYvLDj3NWIRzqlSwTc49/4vuGhQd4h0/ym2G5AdxFbHWcjkZ/1HgTvvgRIKRDI
+	 gyNzPKaceI07snfcaTX2utK1w2oYPtmg7O6yHWMykuHSfCJ9VKF/pXGWmjkx5+BqnSenO
+	 lEpQcBXNFT+u5qKFrpCl3Xl7t8gyMobTw7SfZ4qK6Clbw/cFSsb+CudoKZAzPIl5lVEme
+	 +nchoQgpIyAeWjet0nfZ0cVSqBj/bIL/42YP9hUnNPvLZbCDix9sxBgVYa8sOah8Pw+N7
+	 Ket20mBGAbHIBKmV7nS1v6HfxkkFvRa4Xk6Cpd+F9l0KbqazHQfndLOupoJeex4ma0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5FMeC0z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vbv8Np7y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7182606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:26:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DB46606A329
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:29:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i5FMeC0z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC1DE1F000D9;
-	Thu, 17 Dec 2026 18:26:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vbv8Np7y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FE561F000DE;
+	Thu, 17 Dec 2026 18:29:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531964;
-	bh=zcj1S84zON7RcMrdvJ8eA3D9x/xOx2vFt2dLJkR6TCY=;
+	s=k20260515; t=1797532188;
+	bh=e06wHQqAZkoE37evKrm+Txjz4cV8907MSLwoevPFQtc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i5FMeC0zomFroBKCWqSH32ckiHgfpEoNslFg9KvLH5EAaY0FWHcJT8EiVciRpofaI
-	 N7Prgq+g6EZZiDfBBpQejaBh/ucJJ3rKG9xboARwg9WIOfFo+bDymwIpr8Ucao2t2r
-	 hvYWQ1W0deM8UqNb8vYAnFbi69cqhnnOac45zk9dDlFQXyY7BgCbQQtDItJhgFfU2j
-	 WdVEZKUrD/gjoFxqk72MaBsVvaagl/pXcPN2AOUpQkM2TkwMSa8oiuu+8+1XnqDFZo
-	 wwGOrUGdSuCSfK4S13AE2iF+8a6GLH4pyBxW8L4bFhrcVTQutVJPeAm/CNqXtED/XD
-	 3K771UgzEwoBw==
+	b=Vbv8Np7ytm5VNkljohPcCASfo2UIC4RwANHIS3DLERAgAqoGM2shdzaatzrXdE8jK
+	 2noqZTn+ffxoXwqVmLOZWYmS/W+SWPXcWo1LtA9927zwfQ7LFXiZmk6PitbBKyevRL
+	 SwyMdsBfIDCkLEauwffp7wX20729qwSzqFCYxosDloZdkzZwEztDUxrxNAhiySbYSo
+	 tC4N9X4NnVwORYDxfbNkXXsz3J6x0owfuCFh54368wzgFgej8kvoq+NzSMgtBJ8U1G
+	 IO2SYiwpuqoi8dgQTex7YhuHgKEGTD/wXD7RUpsHkWIqWYNq7yfPLseBzG65AwhYOS
+	 ZgvTb7EX4NZNA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
 	Srinivas Kandagatla <srini@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] misc: fastrpc: remove dead context drain in fastrpc_user_free()
-Date: Thu, 17 Dec 2026 13:26:02 -0500
-Message-ID: <20261217182540.3462346-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] misc: fastrpc: remove dead context drain in fastrpc_user_free()
+Date: Thu, 17 Dec 2026 13:29:46 -0500
+Message-ID: <20261217182923.3484470-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121655-cranberry-baked-2460@gregkh>
-References: <2026121655-cranberry-baked-2460@gregkh>
+In-Reply-To: <2026121656-dismay-hypnotism-aac8@gregkh>
+References: <2026121656-dismay-hypnotism-aac8@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,10 +94,10 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
  1 file changed, 6 deletions(-)
 
 diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 5e65d501152d7..01839d2eb1f8e 100644
+index 8a6d320276ba5..890a2f5714bc5 100644
 --- a/drivers/misc/fastrpc.c
 +++ b/drivers/misc/fastrpc.c
-@@ -491,18 +491,12 @@ static void fastrpc_context_put(struct fastrpc_invoke_ctx *ctx);
+@@ -488,18 +488,12 @@ static void fastrpc_context_put(struct fastrpc_invoke_ctx *ctx);
  static void fastrpc_user_free(struct kref *ref)
  {
  	struct fastrpc_user *fl = container_of(ref, struct fastrpc_user, refcount);
