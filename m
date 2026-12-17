@@ -1,54 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.135
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797477738;
-	b=AlJVCW/LjAjaayHuvSllr2dxnQ4IydUfpINsrKhyTbMB5qkPdd7MWIofocCfsiNvhGHv
-	 0y2tlGdSf5iOpJMt8WJ8cVfIIiVbVgktYupdXEa8TuL/Tpa4+Nu5OIzua3bz/jTIm7P3y
-	 V/iQ/6s/Ry7Aq8ARADbcmCbxk0DRXFjeISL8lS++PpvLuG/YBEh0cp620pTUvhxIm2sPg
-	 6bW0YdovgPqAjhGZIHGCoMolCUtKZudbGhUslNaVED6K+XVgBIh8d3mYAlCIv3bg/uEDb
-	 QCtN3je3GJmw36aYotIO28HpBLCuPA5k90ImXfzcePgOb0Rfqqcl81wQ+NShl1ISMLA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797477738;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
-	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
-	 To:X-Mailer;
-	bh=mY5PaYBqeYLyJ+LizluOjBJBhNJVWGA5aBneNoewaOY=;
-	b=tsMgYgMW+5EmMv0eJ3QPWkIOjTTeviVKiavbyPZmwjwCvYFxsZ4aDRywKdthN/O1LYZH
-	 xI5sQp/4FRDauY97gzl4x3lHgR2IxJBbNoL8FeDwhmJP38cHZnZbwDjgBk3iKI3/3dyoc
-	 TrzIDozgiACTAFtxkpW8+Ed1M68XcuDPJIp31I57zND05Wjg3RFwuBgvet6cOWQq1bKUP
-	 0KoxF8jZGTaD10ucFD8slYqM9JUoiDfOYRZsfhFCeJp72q4TlTHo3rG16QzZlbMBaLBqp
-	 KCWWZoJmr0/U1SwgGYynJhcfADak5Ygxhxb51wGqzk7nH0KtAXolJGCWTx9RPwe9LeQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="u/r9+suA";
-	arc=none smtp.remote-ip=95.215.58.135
-Received: from mta1.migadu.com (out-135.mta1.migadu.com [95.215.58.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797478670;
+	b=ORd4QTAvHzsKKsKg3uQerJBkb4s8NYjJ/segrmsaI4nCKreW9F4OoGnf/f9W8dCkBPPI
+	 nZuPPIRPOHMPpkevKavXSteExfUe6QgthlcaSn7qgv6pM5j9MREXvnI2l6DoqmfTxx+UK
+	 atNimbUJ8KtUeutjRHQjSnxreQYNw+eLBDaD9H7QtVhlgBhInQbhpB42TpsVYrzu5aiL+
+	 VK4ozlvVtGTcF3MtsFHxb6Dev4+oaJQKbn08eA013WDtXail0S+6ouYl+i5hQZO5Nc6aH
+	 PlCGk+qznhXCMrn+Tdw0JM3Z9h0BIdq7KcCnFdj38ennZokoejIHLhvzEOF5jEE6ozg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478670;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ShIs3XSSqQH3M14Nu+4qR+ZY+WE5AKBxYyziavxT2/w=;
+	b=y5YuScp26jUAi2EDDHzQPOcqpun3DVVHtrE71j/s6llODWNJ68vI1Cym3twAOBbDfiSW
+	 ok4jTnLkt6ks9HSyK+48SbOGyJM6ArXdvvezhhJeTkDB2Vl8p/4Uwni/CgQZ5d8FyapoH
+	 xlwsGj8Knietspo+QRodfZbPRRxa9W94WgwqpxPlVpKn+qyluNcESF8T6gQ++dJxs5IwL
+	 t985aXICvgd7151E1yisz6b9VOa3J+/wWqslCaK5LMVQMBDtKMob+wHbmuq2+gSTdCE2w
+	 y6NIrlZ2o7k4xHjx5w0pJlWo1G3JfWaqC41VP8/RjGJgu2Hrf1QgAb17HLfcW6jBIVw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPhc82jG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F2CB606A320;
+	Thu, 17 Dec 2026 03:37:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FPhc82jG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797478670;
+	b=uUmfEUHJjylJ014mCgQsS7guMv9MsOOo+xNKvYzBCIf2Im6nfrodjp8UuTn76ZmvnyhN
+	 xNIhGSUKTc9/dAQZdnG/xrgLHHqPgNr31uF76IilwQ/TT0dQ+F7EkF2SCa9FPhhWyqaC5
+	 avHrnQA5MdC9yb/S2Lwp+LibQMg0mB584TWSh44SvX0Vik3SiUjpEfL6UySyISV0OMkUj
+	 RCq2Lj8R4EZVd7rc36AjxmzUdU2sLVrLAMDjHL8VlPA93I6IReiI+4pLN0+90Ar4pufiZ
+	 raBTcnQajKHmmeHjXLEgEmcyTX9PPERGTexpr8Rn5N0yI4R4Dklzaqxcwlq4cMLUznQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797478670;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ShIs3XSSqQH3M14Nu+4qR+ZY+WE5AKBxYyziavxT2/w=;
+	b=a6Glt9UYMo6oxLRmXoedD4wqv7xLa+Xf2EOeGm/JlxgT5IBhBv01MrntLbt32saJw98u
+	 HefOYTC4Ikua0lJB0S9ZQVNGQmKibCGbqm2ttZNRUxTXSEfMfkzuzmHVvyAFN8LiZyaDr
+	 o1KQiWh+g3UelG+iirrQ1qd6K8bw6AlilKWEkwtv4EnaW/alcpG2s7z+6Gq/mwuqKVpXB
+	 yjLHs+BADU4JapHifyeQnaTDPPelIXSOO0Djs2cz9NWQRmekSwVytNfXRtFibjz1P11hQ
+	 LTfZuieRCALZ7H9ejZKwvqnVoFmnDzcA+ynlwHhDjj00dvTPE3tUgDPDLAc42UUl6Dg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA46E606A320
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 03:22:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA46E606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=u/r9+suA
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=mY5PaYBqeYLyJ+LizluOjBJBhNJVWGA5aBneNoewaOY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797477736; v=1; x=1798082536;
- b=u/r9+suAIxVUJbPW3r10RWvbA4R/gqwVC6D/tcLs23Cft0jIsAhAgeG9D10xOxcGoCx0Ics9
- gUXN9YmnmCOk/UYGYyGfopIOd/w2DbLEIw2E1++/34wrL7MfaGQRO0Rhw+JeknY2oB5XGuxY7To
- 0jxtTryvLELu1qWaGSdPcVPI=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 3669f31fad242c52;
-	Thu, 17 Dec 2026 03:22:15 +0000
-X-Mizu-Trace-ID: 3669f31fad242c52
-X-Migadu-Flow: FLOW_OUT
-Content-Type: text/plain;
-	charset=us-ascii
+	by smtp.kernel.org (Postfix) with ESMTPS id DEFC71F01564;
+	Thu, 17 Dec 2026 03:37:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797478670;
+	bh=ShIs3XSSqQH3M14Nu+4qR+ZY+WE5AKBxYyziavxT2/w=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=FPhc82jG6fCaPINkgbYlaa1pDrRxlBTYSMMGKOS18YsRYhzm3nejsTWo/kgmmGqXu
+	 EZfJyagLv2n8PVpHulh7DV7xOkgXkyIFDoepd2YeideStyOZltIw8rGKHKPyLi8KEt
+	 9PjY/+dxIaWgr0tPCPt7nvV6SWyPv0q9Y9taL2Z4bYyyyyEwxnFHrT7GmLCXXO9cPu
+	 Gd0JT38KtZVdN+pBoko0LBJm/c9vTOGkAw4joCsShDjuj6yOHMZApmtOv4pgj42J05
+	 lpuUH1jfSQxdZLGl5la/o9pRMq8c+IRDOF6tAghzvBagdYTFhAc0mb4ED5ZHTEEZo8
+	 baueeWY+y5kVg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3F7B054A1C;
+	Thu, 17 Dec 2026 03:37:49 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: Bart Van Assche <bvanassche@acm.org>, 
+ Douglas Gilbert <dgilbert@interlog.com>, linux-scsi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: [PATCH v2 0/2] scsi: scsi_debug: Fix debugfs fail_reset UAF and
+ missing .owner
+Date: Thu, 17 Dec 2026 11:37:47 +0800
+Message-ID: <20261217033747.496-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,92 +90,43 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH] mm: don't disable IRQs for swap cache removal in
- __remove_mapping()
-From: Muchun Song <muchun.song@linux.dev>
-In-Reply-To: <20261216154455.2928575-1-shakeel.butt@linux.dev>
-Date: Thu, 17 Dec 2026 11:21:56 +0800
-Cc: Muchun Song <muchun.song@linux.dev>,
- Andrew Morton <akpm@linux-foundation.org>,
- David Hildenbrand <david@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>,
- Michal Hocko <mhocko@kernel.org>,
- Roman Gushchin <roman.gushchin@linux.dev>,
- Vlastimil Babka <vbabka@kernel.org>,
- Kairui Song <kasong@tencent.com>,
- Nhat Pham <nphamcs@gmail.com>,
- cgroups@vger.kernel.org,
- linux-mm@kvack.org,
- linux-rt-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org,
- Meta kernel team <kernel-team@meta.com>,
- syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com,
- Yosry Ahmed <yosry@kernel.org>,
- Masaharu Noguchi <nogunix@gmail.com>,
- stable@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <E5B1AA5D-E814-42C6-B276-BA729C3CE8BF@linux.dev>
-References: <20261216154455.2928575-1-shakeel.butt@linux.dev>
-To: Shakeel Butt <shakeel.butt@linux.dev>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797478667; l=971;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=2rxC+WSE6r65kef3dlp2nBqmqJUud9PiqdYaKSdXBjs=;
+ b=ty94t/6GxRj4/p1H0dRhQrFTo5InxeYBDJBFz98UPPKSLb+wcg36DpRA4v0auvvmX4EmVXv86
+ 8ukC37ZkoLrBRQ2L3A6lBM0ElhuIY8NpLpp2qDgUW51zGqTJOEJTQnY
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
+
+This two-patch series fixes debugfs lifetime issues in scsi_debug:
+
+- Patch 1 fixes the slab-use-after-free in the target fail_reset debugfs
+  handler by passing targetip directly as inode->i_private and accessing
+  targetip->reset_fail with READ_ONCE()/WRITE_ONCE().
+- Patch 2 sets .owner = THIS_MODULE on sdebug_error_fops,
+  sdebug_corrupt_fops, and sdebug_target_reset_fail_fops.
+
+Changes in v2:
+- Split into a 2-patch series and added Patch 2 to set .owner = THIS_MODULE
+  on the three debugfs file_operations structs, as suggested by Bart Van Assche.
+- Re-tested with W=1, checkpatch --strict, and QEMU KVM (KASAN + PROVE_LOCKING
+  + DEBUG_OBJECTS) regression testing.
+
+Bin Luo (2):
+  scsi: scsi_debug: Fix UAF in target fail_reset debugfs
+  scsi: scsi_debug: Set .owner = THIS_MODULE on debugfs file_operations
+
+ drivers/scsi/scsi_debug.c | 33 ++++++++++++++++-----------------
+ 1 file changed, 16 insertions(+), 17 deletions(-)
+
+-- 
+2.43.0
 
 
-
-> On Dec 16, 2026, at 23:44, Shakeel Butt <shakeel.butt@linux.dev> =
-wrote:
->=20
-> syzbot reported a lockdep warning in __zswap_pool_empty(). With IRQs
-> disabled, __remove_mapping() can free swap entries through
-> __swap_cache_do_del_folio() -> __swap_cluster_free_entries() ->
-> zswap_invalidate(). When that drops the last reference to an old zswap
-> pool, __zswap_pool_empty() calls xa_erase_bh(), and spin_unlock_bh()
-> warns because IRQs are disabled.
->=20
-> __remove_mapping() takes the swap cluster lock with IRQs disabled when
-> it removes a swap cache folio. The lock itself doesn't need this, as =
-it
-> is never taken from IRQ context. The only reason is =
-__memcg1_swapout(),
-> which requires its caller to disable IRQs.
->=20
-> Only one part of __memcg1_swapout() needs IRQs disabled: the update of
-> the cgroup v1 per-CPU event counters in memcg1_charge_statistics() and
-> memcg1_check_events(). They use non-atomic __this_cpu_*() operations,
-> and the uncharge path can update the same counters from IRQ context.
-> The rest of the function is safe with IRQs enabled.
->=20
-> So disable IRQs around these updates inside __memcg1_swapout(), as
-> memcg1_commit_charge() and memcg1_uncharge_batch() already do. This
-> replaces preempt_disable_nested(), which was needed only on PREEMPT_RT
-> where spin_lock_irq() does not disable IRQs, and
-> VM_WARN_ON_IRQS_ENABLED(), which checked the caller.
->=20
-> Then take the swap cluster lock in __remove_mapping() without =
-disabling
-> IRQs, and drop the IRQ requirement from the comments of
-> __memcg1_swapout() and __swap_cache_del_folio(). Nothing else under =
-the
-> lock needs IRQs disabled. workingset_eviction() only does atomic
-> updates, the swap cache stats use the IRQ-safe helpers, and
-> swap_cache_del_folio() already calls __swap_cache_del_folio() with =
-IRQs
-> enabled. Reclaim now removes a swap cache folio with IRQs enabled,
-> apart from the cgroup v1 event counter update.
->=20
-> VM_WARN_ON_IRQS_ENABLED() has no users left. Remove it, together with
-> CONFIG_DEBUG_VM_IRQSOFF, which only existed to enable it.
->=20
-> Fixes: 2732acda82c9 ("mm, swap: use swap cache as the swap in =
-synchronize layer")
-> Reported-by: syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=3D8c0d16449ca24f4c9d82
-> Suggested-by: Yosry Ahmed <yosry@kernel.org>
-> Tested-by: Masaharu Noguchi <nogunix@gmail.com>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
-
-Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
-
-Thanks.
 
