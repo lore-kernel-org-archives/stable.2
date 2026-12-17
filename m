@@ -1,112 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499833;
-	b=EV9wSh2gSLw6N8g0UaFZz07Qb3Hu6+vlO+LTHIiS4YDAgIsfZn+O1vuntAsExv0diAB7
-	 rLU6TQOdaQHy4byiqJE+7cenAMpTkXrVYWP5WhJMZ9tc/loXoLuQ6BGgXJULOYm8F64+C
-	 A2ZikhG7sGWzqNzSAAdZu4EcP6MHSFG40dEA83pc0BMCNHLJh3N0uq5Oww23SexHWZbrc
-	 R+k8ZU2/mcNkO10hwxCgWTWGwZWsEBVQrUzmG7ywB2PzlN6sLfzSdyu2XtYnlSzGXbEaB
-	 vi5KzbJRI1+qodvls53xPtCabNanxXox44x06A/l7I8teAj/wT6BsovaHniCQCb7XNQ==
+	t=1797499847;
+	b=GHm32LHbHq0xwfHLgfhWmFCaJfB29/TRa5S0mwstG6/MqI0zz5DI7ai0AZaLUUMF/KFV
+	 XicomLNIXSFXoAUOjbAOe7FuVIk4rOkBWKbdj636phC0seIX4mO7k91/VOD3Y8tn4imZ8
+	 WEqglyNt+6n8raKLYrWN23AT8+ZGlBNfWYFDHKRCK8BdRDdYRq2xbcKi/po5Pkb5VbDww
+	 hqSvGyCt6i5PwsCmJxqV98ue2yyQdMognTO5/WZVvRMXS/ecC6hki9twm7kW3g6gLd6YY
+	 2US5MpOeDCY383Ca1BunlZkwW1bzKZqKgqCWgh5/UOY+jItsrxmkjVB5AxiooHFR81g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499833;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=/hXr3VsdhjsrA8HXp6DdNcIqFk38ZuUShzIyDKezxq4=;
-	b=RSEzDWCFOTM7u0b2DLDRGQYvZLEwbxo2IE24tSGEM4ZIeuQAB6bf9SQaiR0BmkCafEa/
-	 XMmWT4E3/LWVNY7TaUQwFJrA8zaDHdULe5AqbDVmQD17kErGMLBxdL+QoSSzuB2MAv3NE
-	 +odS11VlufJOJWhxvBwDHXHwzcPYqL0Wbb/lA3l+Vrd+6wsAUC7kWTeyTP7HQp0Mr23hZ
-	 GoLkEPb43dBG7tzOEL/ph1EYkaxBbKmzr0gq498ndV8YE53uc4ZUaG7gEUcb3uhDg0svP
-	 9f8jr7ClkIGkdLO/mvpwJXwcQguhx4Zdl66rUgd3/MYBElVwB3X336fesPBuoJIrkSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499847;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4MVnd6tj497HmRnfHoAV+h8puuMSI8DEXytH9U3sB7w=;
+	b=F5O/NaiK/S880q6/LNYK+ktQnKu5zeVziN9zFC+bfiNZNNGdEhLPgUZ3M60pQGsQf2Pk
+	 F+XlQAAum9S2yhH/+6HCSdAa/rHsser8MGX4L/ztTJW3Eb76Qu/4YQyoqe37QQpyFY6ZJ
+	 Rw2m/BCIBzTsYhC/KYUEYo3PGPug1B46cR/MwyxyQsHlTNygmWdUHQQgNtEsNs6xYq2XQ
+	 /TI25uxy2ZqFq8jgs97IIlwtRMU2JnYU6Hjp4M0+nEO3Xa714BUn5LNmqEuBpoFcuWzuE
+	 XKD1xzTqfuN1wAhHe8GZFHEaO1UCkmqZVXoQkZjuKtFNBwD+QUOzTAw3ckwxDnYJzAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XDHXuHwL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dcAXdbUh;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pxqS1mMQ;
+	arc=none smtp.remote-ip=74.125.82.52
+Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com [74.125.82.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77779606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:30:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77779606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96688606A32C
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:30:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96688606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XDHXuHwL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dcAXdbUh
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH7bnb21859756
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:30:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	/hXr3VsdhjsrA8HXp6DdNcIqFk38ZuUShzIyDKezxq4=; b=XDHXuHwLG5aGzQUa
-	t+eWxnExcybPmI17diaumQKPzWeuoK0NPpSpBACg/3iRIzLC1GdbK+V2fnHMk1n0
-	8MaG8ZwVS00pJCoNzcUYNKHjoLzDYBNhI3i6ljJvok/CpVspQbLcvQ2tn9KGqPBg
-	g7k31KFtNjgtumbguz5CVbiDx+/ij037hlrXt65wmalV99Eo2LHS+P43T4wh3JB7
-	IJM5PzFFS41AIsJG9iW2qjVfWfvGjZByabMps+aFLIQAXhNers69NJwE1S9t7fj4
-	jYdFnMRMAmltj+cA527d0TawRzTSww4S9K6gZMGnzlDFczqOP8BKCLN+kr1DHgHM
-	dJbPiA==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm51chxwv-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:30:32 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e3d18c5d8bso707265b3a.3
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 01:30:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pxqS1mMQ
+Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5d60183f9so433105c88.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 01:30:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797499832; x=1798104632; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/hXr3VsdhjsrA8HXp6DdNcIqFk38ZuUShzIyDKezxq4=;
-        b=dcAXdbUh/kkVUuhKJzA+YO1wle3i4p91wG4dvwtEbGBdRGT8HzPEGaRtwcmR1Ggdgq
-         ZKd2v04qiBBVNfPrd1v+qlOuUIgjspgJ+n1wMu5w4p6wfrvmkMp8l5nc50zUUDucoNoZ
-         Db1sCuaCW70DmRQb65LlH9rKinwj8MAGz3Fht1X3t6CBAVyMXOllcmNP4pn+QvURMwlF
-         02FxpfRR1zx/nuC1+cbs2TdyHfeOHT1gIqJXeVpBM6v1ppk8T84PMxi/mSt7hYyzkLl0
-         ycu4YSTQ8fxuQ13VKB4H0BYtIWuldpNNkOY/MMMiRggChAYfTlmcFS/GHIf6gZigcvve
-         vh1Q==
+        d=gmail.com; s=20260707; t=1797499846; x=1798104646; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4MVnd6tj497HmRnfHoAV+h8puuMSI8DEXytH9U3sB7w=;
+        b=pxqS1mMQ/Gz7tBXZTFtZgv9rfweeywtSFg4mVIAyIvEa3QwlTYUjkITnTIJ80MyTZw
+         hXiK0Y5Q2zbPI0F9DMt+6/B3qwRbkmtZ9CtW5Hk2Nvfa/kQrTJMKCtaGoK3CtGNS6/jh
+         A3ef1R29nJKvUm5pnPT+djyiAA7I3WpbEpnWQGU/aPbZyh58OpPnHx2H2cb1VJkitlV9
+         FZe3we8r+b0volimcMWpMbsiht/ZdUiK9zmaKuVSU+aqSQt7qd1BKaBGCmOPbksWWW0l
+         1B4czgqPwsPSe+fie+/+ivPrlZr0QtBKNBpilH5JLrJBSn0xo/DIo9H0VF8jjMvlBaWV
+         Slag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499832; x=1798104632;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797499846; x=1798104646;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/hXr3VsdhjsrA8HXp6DdNcIqFk38ZuUShzIyDKezxq4=;
-        b=Z9qeFG554ndc7KKON9WKHks87LXhjJLZ+3TFpR2p8KTYK36boKXfG+DZO0ShDPTDVK
-         hs5PIR8poO7H6vVzpTFZNBIrTXjLR8pzrRi7slBq8jptq7BerLjpG2q91T8N5HPeLC8A
-         40gRcVGK6kwM4EvNYRmPb8kwH3fn1ZIc5YV2SX615459N5EQPk6uz9o42Zq8B4J7CNhE
-         d1vnmU0AtRUMpVTt6dkXOFVh9FK6qNTwlgJJh5Oa4VcXZEDAnu+CdqHShjMFWOHq8Dsy
-         H+s7JKo3Ef/IdG1Eicsp68BJZ4uYkocmjpX8uRQADfiSYRq4+1pzhlMSqoQXYiQ6aomQ
-         O6XQ==
-X-Forwarded-Encrypted: i=1; AL+hErFNUvD7T6s+Nn+fcC9h4Bby4YVssIbuhddwDqTfkKDu+1eSUVhRUa9Kv9tZ1VvhRC2oB1ZxEQE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvB/OFC8u4JCfN3ygsCu701yqjSOJx7j9ZUfSiCt+7dJK/3DEw
-	lEadXJOKzoztR49Xhx8ja4HdkzFIq4alWfHVJm9afDcXqr+8m3t/GmoJ2uVWwyyN3HkADgJ99pr
-	zjzYh8TbxZWXfHAR7LrMY7xWBBZjN9P2ti8xNjNDlZYgtkTjXHWFNT6siwwU=
-X-Gm-Gg: AZFdTZdupLOD+h3Gv53TGEZkGVtTJNIowoJ3MdMuhGyhd4rd3Fc9fs3RXMfsgdPe2xX
-	dPUfx9g8jrzhbcvC66+SpmxsxIKPXRbS9uV0NpBbB8lbgiWzYf9Wkg74y5/Rq0HdY24myEU3S2W
-	OCoK2cH0HdrEQEFkvHvvElf4Mx1tlcEhnNSFdyAuz+vkmXamOEu1TcsJCtVYSl3/1OO9HjwoHdH
-	a/PKz41szn2gO1ePWhGlIBo2B8qFz6hMJqRhp9A9Jvo4D5beiwG8PDotGPimWxzmdOU+Qo6y5GA
-	fMVTkfKpygGb+LNlI7jCaZJ9AcJgqgccFgB/AirwLKL80wo2ZxUQw/GASfATlc8wQ85Pzu20uFo
-	J67GjBCgIqvnW0oHn3trJAa2PijZqDSDlaIJ2MryXMxONKwFTz8in/gJBDl4xRQJTkuxUxArGCv
-	M2/1MOIXXQ3e69
-X-Received: by 2002:a17:90b:3986:b0:3b0:968f:fdef with SMTP id 98e67ed59e1d1-3b97029eb05mr1178898a91.49.1797499831766;
-        Thu, 17 Dec 2026 01:30:31 -0800 (PST)
-X-Received: by 2002:a17:90b:3986:b0:3b0:968f:fdef with SMTP id 98e67ed59e1d1-3b97029eb05mr1178858a91.49.1797499831210;
-        Thu, 17 Dec 2026 01:30:31 -0800 (PST)
-Received: from [10.219.56.59] ([202.46.23.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b945e30ebcsm5890099a91.1.2026.12.17.01.30.28
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 01:30:30 -0800 (PST)
-Message-ID: <1071b72e-754c-4dfc-b929-4cce6e283e0d@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 15:00:27 +0530
+        bh=4MVnd6tj497HmRnfHoAV+h8puuMSI8DEXytH9U3sB7w=;
+        b=m9iBb2X0vYKOfXjksvF/S4GXR89BzCWEWYMEqb9Rcq6Ln8QGkcqmXoSP+Fo1ooWTtE
+         +44d33rzGK//8Dlfm2BPzaEIy2SXXqM5z9WUDDtPusoqObJX1BUCBLYY91jo4wPFJy5X
+         LJvNDPG99eewfaiKfqnJRgU5C0gGh54QM6lEP/8Y41YWz9NsOqLIjR7rHE2S/FkSeL81
+         5FABxDtnLd2ejF73qIm7itDOzh9t1gK2LBFNwPjTwA2D7S4uO5nXKTQG5jyT2YYOqvWb
+         lhrXzweyre7BrbMfDxSU4zDjb1puh+MM0t6+307W5h1TSf0Hv4f0qRL1jkGOgX9HesnG
+         H1DQ==
+X-Forwarded-Encrypted: i=1; AL+hErExNDmXsMey4JwBrnfem2+QQ5BpR4742xhlg+2GuWeXk8n3xUnTffYFpZ24P4CVFwtC9yiIEKY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uErR3K4tAdGHZIlw/hItblA0M+SGoxtIESLq8F9wW1lkQc+z7cs
+	+OqYjWE3NlA4oIsu6cCyidcSxK42dsWgQOjaTQZcRejSigbgAACcXiaX
+X-Gm-Gg: AZFdTZf5AWaaICGptFpoyC9ld2rl6eRmdfSLCIiOlroASnm3z1pGQcyuFIhu0E5HW7/
+	MrAjZszZ62xD/OjF40YxCMY7604GZXkRBF7mzcutV5j6I3KXZJ4LAEugCcgGTHuf1HQUEcsY9B3
+	7r2wPZ07tLdIQGriubxCGORs5Q2u9N3KbDCv4HHNoqIm24kuY8s/Df/jb85I2N1TN6fHqBZZ1Vv
+	35aZt9vzpGx3XIjU3b2t1Fq+8GDa5yO3BRHknRI766/TGn+i//vZC1svl/ltktK+mxCHbT/mu9p
+	JftXAJDZD4I8by1uWg1paCMcz0Ll97NqW/wxC6miRtVrr2YemrzAWSFU9GVzYDLfi3nTsa/fnkK
+	30YW9qwXLqSofyTj8b6YEzl+k33zICSj8q3iUcrYN2sYCKDCrCX7Sbi9BBUc3KQKi97+c71pB8A
+	UZTIOhRluU11QviREZDpGVntg6YRPTtKVyr8sczG4sG0ajE7gD57+VbNoHcGHxj4zRF/azwZbDg
+	bxLcJbaoi8B8ANB8oIuHbYRJ4+igO5uyWR3I/mO3Mk+fvpWc1vB7HruKGLWG+w7LGLnOFFiEcG3
+	GYIORrFpSdufeXypfzpMn9cNcdJDAjFLFdWJJ6PcFdEF9IQS3q2K9Fki04GfkGO8UHGcv6Hl534
+	gMItZ8k3kVpJdyOlgbFiNOm3Eq7A=
+X-Received: by 2002:a05:7023:e4e:20b0:1b6:2eff:956 with SMTP id a92af1059eb24-1bc0948d9e5mr1012161c88.25.1797499845407;
+        Thu, 17 Dec 2026 01:30:45 -0800 (PST)
+Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a59c5sm17196531c88.7.2026.12.17.01.30.43
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 01:30:44 -0800 (PST)
+From: Jingbo Fan <fanjingbo1@gmail.com>
+To: David Sterba <dsterba@suse.com>,
+	Chris Mason <mason@kernel.org>
+Cc: Qu Wenruo <wqu@suse.com>,
+	linux-btrfs@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] btrfs: tree-checker: reject non-dir inode sizes above S64_MAX
+Date: Thu, 17 Dec 2026 17:30:35 +0800
+Message-Id: <20261217093035.78465-1-fanjingbo1@gmail.com>
+X-Mailer: git-send-email 2.40.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -116,67 +97,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] misc: fastrpc: fix map leak when copying the MEM_MAP
- result fails
-To: Yige Jiang <yigejiang86@gmail.com>, Srinivas Kandagatla <srini@kernel.org>
-Cc: Arnd Bergmann <arnd@arndb.de>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        Xuanzhe Yu <xuanzheyu6@gmail.com>, stable@vger.kernel.org
-References: <20261208051052.18332-1-yigejiang86@gmail.com>
-Content-Language: en-US
-From: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
-In-Reply-To: <20261208051052.18332-1-yigejiang86@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAzNyBTYWx0ZWRfX2/XbOXOpvvm3
- jkw/OODkY0EtmezwOxdzsbH+7JyZGmMNe/9IW3qu0Gvts/k1+oHEUsJmTHHJ/HmXWUcYB7yyntB
- 8f2BaTpU2wY6AR7TPI/ghW8sEAU1TuI=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAzNyBTYWx0ZWRfX8tnBmeM84Ja4
- AHYpUZt4ccOFTdfporQL1ThNaPA94QX9jcZp8xFSyK/+Q0RNEB7YT2M7wD7Y1rNiRxGwtkQGLBM
- MvHTIM78+JGpuKgi7G1tCqE0ynj5D/20C6si6vm7Th6BN8x+AorFGlMRMb8s59NfVNQoM+9aTs6
- cW9duiFfPCX0I3lKcERCEuVD37uvvRjSQDVoWdgYJD3pPp+5I8ZpTjGNmvrQV5qbZOO0VKRShXu
- D6dmYXJJqkh1XD2K/DaUyUmV0yPWjUG62uTQgbnOyLlervbHR7f+nmo2HEH6rZ5SmEVlaY0/K4P
- /KqgxYeJavach8Rfg7dUzEQnsKiplaJhQBhGmrKqvbKGVdqxLNuiNUne/ds3FfXrJy1ybCmUXgO
- MUqw0CftnJeWfxTMExLnHg1AwKq06C76rucJ6fYnE4OfP65b7/08sZwW/KssjWTXmcos0/6w85C
- 6vgQpb80W7Do64kZ5ew==
-X-Proofpoint-ORIG-GUID: 5Q1MVaDFjTGG5M4cKCFFsZ_y2-ay73Vw
-X-Authority-Analysis: v=2.4 cv=IOCXmQvG c=1 sm=1 tr=0 ts=6b23abb8 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=QvF23oJP25ZzjxJO330A:9
- a=QEXdDO2ut3YA:10 a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-GUID: 5Q1MVaDFjTGG5M4cKCFFsZ_y2-ay73Vw
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0
- adultscore=0 impostorscore=0 priorityscore=1501 malwarescore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170037
+Content-Transfer-Encoding: 8bit
 
-On 08-12-2026 10:40, Yige Jiang wrote:
-> When copy_to_user() fails at the end of fastrpc_req_mem_map(), the
-> mapping just created on the DSP is meant to be undone with
-> fastrpc_req_mem_unmap_impl(). req_unmap is zero-initialised and only its
-> vaddr and length are filled in, but fastrpc_req_mem_unmap_impl() looks
-> the map up by fd and remote address, so it searches for fd 0, logs "map
-> not in list" and returns. The DSP mapping is left in place, and the
-> fastrpc_map, with its dma-buf reference, stays on the list until the
-> device file is closed.
-> 
-> Set req_unmap.fd to the fd of the mapping being undone.
-> 
-> This was found by an LLM-assisted static analysis tool under
-> development. It was not reproduced, as no hardware with a FastRPC DSP
-> was available; the change was only compile-tested.
-> 
-> Fixes: 5c1b97c7d7b7 ("misc: fastrpc: add support for FASTRPC_IOCTL_MEM_MAP/UNMAP")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
-> ---
+check_inode_item() currently skips all validation of the on-disk
+btrfs_inode_item::size field.  Because VFS represents inode->i_size
+as a signed 64-bit loff_t, any non-directory inode item whose unsigned
+64-bit on-disk size exceeds S64_MAX becomes negative when loaded by
+btrfs_read_locked_inode().
 
-Reviewed-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+For a regular file, this directly breaks the buffered write path:
+during a buffered write, btrfs_dirty_folio() compares the unsigned
+u64 end position with the signed loff_t i_size, converting the negative
+i_size to a large unsigned value so i_size is not updated.  A subsequent
+call to pagecache_isize_extended() then triggers its signed
+WARN_ON(to > inode->i_size):
+
+  WARNING: mm/truncate.c:902 at pagecache_isize_extended+0x248/0x3b0
+  Call Trace:
+   btrfs_buffered_write+0xf82/0x15f0
+   btrfs_do_write_iter+0x6c2/0x8d0
+   btrfs_file_write_iter+0x28/0x30
+   vfs_write+0x610/0xee0
+
+More generally, no non-directory inode should carry an on-disk size
+that cannot be represented in a nonnegative loff_t.  Reject such inode
+items in check_inode_item() with -EUCLEAN while continuing to exempt
+directories so legacy filesystems with historical directory i_size
+accounting errors remain mountable.
+
+Tested on v7.4-rc7+ by flipping bit 63 of a regular file's inode size
+in a freshly created mkfs.btrfs image and recalculating the leaf
+CRC32C checksum so metadata csum validation passes: unpatched kernels
+reproduce the pagecache_isize_extended() WARNING (3/3), while the
+patched kernel rejects the corrupt leaf at read time:
+
+  BTRFS critical (device vda): corrupt leaf: root=5 block=5242880
+    slot=4 ino=257, invalid inode size: has 9223372036854775820
+    expect [0, 9223372036854775807]
+
+A matching legacy directory underflow image (0xfffffffffffffff0)
+continues to mount cleanly, and all CONFIG_BTRFS_FS_RUN_SANITY_TESTS=y
+selftests pass.
+
+Cc: stable@vger.kernel.org
+Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
+---
+Changelog:
+v2:
+- Remove the Fixes tag as suggested by Qu Wenruo.
+
+ fs/btrfs/tree-checker.c | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/fs/btrfs/tree-checker.c b/fs/btrfs/tree-checker.c
+index a2aa4013e..70b3fe31d 100644
+--- a/fs/btrfs/tree-checker.c
++++ b/fs/btrfs/tree-checker.c
+@@ -1287,11 +1287,6 @@ static int check_inode_item(struct extent_buffer *leaf,
+ 		return -EUCLEAN;
+ 	}
+ 
+-	/*
+-	 * For size and nbytes it's better not to be too strict, as for dir
+-	 * item its size/nbytes can easily get wrong, but doesn't affect
+-	 * anything in the fs. So here we skip the check.
+-	 */
+ 	mode = btrfs_inode_mode(leaf, iitem);
+ 	if (unlikely(mode & ~valid_mask)) {
+ 		inode_item_err(leaf, slot,
+@@ -1319,6 +1314,17 @@ static int check_inode_item(struct extent_buffer *leaf,
+ 			btrfs_inode_nlink(leaf, iitem));
+ 		return -EUCLEAN;
+ 	}
++	/*
++	 * The on-disk size must fit in a signed loff_t.  Skip directories
++	 * as their size accounting may be incorrect on older filesystems.
++	 * Leave nbytes unchecked for the same compatibility reasons.
++	 */
++	if (unlikely(!S_ISDIR(mode) && btrfs_inode_size(leaf, iitem) > S64_MAX)) {
++		inode_item_err(leaf, slot,
++			       "invalid inode size: has %llu expect [0, %lld]",
++			       btrfs_inode_size(leaf, iitem), S64_MAX);
++		return -EUCLEAN;
++	}
+ 	btrfs_inode_split_flags(btrfs_inode_flags(leaf, iitem), &flags, &ro_flags);
+ 	if (unlikely(flags & ~BTRFS_INODE_FLAG_MASK)) {
+ 		inode_item_err(leaf, slot,
+-- 
+2.53.0
+
