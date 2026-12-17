@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493983;
-	b=CHhxpGoeDQBTppEjP91aQKOfSductlT+YhtNI5cWtUZTVVReRkOpPMAes3MFNxEZPxxK
-	 Fe277k6JV4D54GG/AcCyQqcyfkACN9y5yoKjvVl2Iqvd23sS8HMiAFxvMTQRlmdOaMC2E
-	 9PUT0H985v1jI8Tm2m30ycqjI5nDQgQ0sZZ/xYQpScLVyYhxeQMxNUenG6VqOVXkL3mdm
-	 dXfivilBQU5adUXZzLfii1HaxzzukQL7kGwbFJqA4hLhJqWIrXfJqB9aAhq8ZvbWioYGV
-	 c9sbduHsu+ohCPkGuaPYTyy/2wqlXtTGGPMJiiX5kTzcNKi4t7lBg8Ukfub/ThmpqQw==
+	t=1797493995;
+	b=LkBBnUeg4fbaceVr7kPTE3Ou96SFemYmCwJE54dhdNBsq1KsnsvOKwIrYC2IUwqyTheG
+	 MtWZP3viyWu2sHxgYegD8HDjKhwHjZPG4IPpoDR2JQ1YS5b6yWOSGv8974i1gxUnD+62o
+	 mCW2cFjxeYe43V3VC+meANn79xyWr4oDJ6pJrf7I+DUo5WFD7PJFsriXAaEQIglDCZwel
+	 V9NLQUMo5MK6hbc+qEd+0V+8gsIvqSR8FeIPhnu0zertfLl6WW73wwqrRYjfzpHb3pLPT
+	 jE6JgXGuQ+vk5ixVqhbWEyaRJvnidh9ITkR2uVVFKFw+DH8iN1lwYay8w4l2vcpELpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493995;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
-	bh=mh9rfuQ9Gs0oV4ZolG04xELsyblZw/TDzKjM9SZInrM=;
-	b=OW7LNZTO7xXZ5KMS7Vm1eU2kpnf40LKGZHvNI8TOCzvB+hgLv3Ah+qeNXCnbqT38mNa7
-	 bqhsdE6/a+0MyMpKKWnLZpfbUtkJFiRSyDJZUQ9kLBGX2IYP6F8oIv+k+p2Pw3sm1ZPiO
-	 lt3OGz+NLOOrABvs40X7taZCj6Eq++HfCjCLxvVpMF0f4NNnrokCmRFLo5pz4Qi2yvCnX
-	 GwlgrtCuX0aO6Nt6qCdgWy24fPLZRLYg+xcFaJZi2iLhXOzo0ZV/sWnANyhkiQZ5DFAk8
-	 LuzDLPoTAAEXtB6TX8sP6pD5wS6s9PJDRZOoWtai+SEmx76tluU0qRLj/OZSPNbO6dQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
+	bh=QVHGmoMNrgJJ/BdP5XAPIavat7DxD4Je6lIOhPrVhvA=;
+	b=brbulyOPXFAXnWAw8W4V+vecusvCCinThe7nNqf5ekaWX78kQPOLyW7QJVZRA3qnB3iE
+	 ixF4ayxkfsVkgKbZZB7cj577DVoXnjtE6D+peDbELiCM/XPM9+w7U2+UUDD1VKiLKS4fb
+	 WnRXz2GfVayIEyp85bk+R2l6nj3voqW2S69lJMRtKxUrcGNJF1BGP8/OW1U5FqDDPwLcd
+	 XOKK/WkI/1hkyxMLrBLiVUbtI0fz+XoGEgrVY4wkjX/RkPdVlgnp2UPm4C6VJSfcEl8Bv
+	 +QwD8gjF8wat6o9BEqZ04lNjboR+9EsejWVY5adhmu+Q97qHIGdPWhHOZirwMa6Hj6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BV31fKEa;
-	arc=none smtp.remote-ip=209.85.216.53
-Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=creC4Q1Z;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C66B7606A337
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:53:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C66B7606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53463606A32C
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:53:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53463606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BV31fKEa
-Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b931543721so296254a91.3
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:53:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=creC4Q1Z
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e1e3569cf9so194788b3a.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:53:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797493980; x=1798098780; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mh9rfuQ9Gs0oV4ZolG04xELsyblZw/TDzKjM9SZInrM=;
-        b=BV31fKEaEuPnB07S9qu1LRbTuQzDYQGgR695NUMfwsbaFUoEOt9VR6qdswH33webA1
-         nMNTEpw4SLkHUEj0z+7XN+0h3n4gOb6Ov5q6uANscIG1CCyy4l+/WwMOY5zWL5wR1b0T
-         Byq98jIgyUik2mJF+RS+S+55b5CPfhR36KlHW/b3K3m8R4X6hoG4z/mpAaayZQ3hQDeI
-         RWuMMNzVVQwm1VgIP6c9oU/wdOX/p0xCp8Hozy2l1vTQTqDNTqeHlfFGSo856hShDhMs
-         5C9ab7SH7xZiNtubg193GRuAF0yW+CgSOHywVkdkCnTp1msijtZl87qcax6wV723buDR
-         GsiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797493980; x=1798098780;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797493995; x=1798098795; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=mh9rfuQ9Gs0oV4ZolG04xELsyblZw/TDzKjM9SZInrM=;
-        b=WtWTmZ/nLTnijDvSdQ8ImY5IA63S/V5E/JFMAqiMtArHWPvz3Qq5x3M+bF3/a8JEkk
-         t7c4Hr5KvfRFnBt3PGIXcIf9aKmIgDfQLJa42tN2lK6UgkIiQJv+zFtfXgLHysf/pPEL
-         GiO8x3+yHMZr7vXxDjk8pqEASyp86VHAcXitliR1668twEN/cqdTkh9zIse4bmrLzrmu
-         9ZrYzL9sr7BAxyWBTttnQ43eBIvQcJLvjPdUc/GUNMx+YWFVRUxG5D+hQlPMPpgpah+R
-         JtVj+4Z+gLatpaGn/+CggZXhiYnNxtL+86pPFneJCSqOazqpOC5kcbyEN3UKMDJapX3q
-         nL5A==
-X-Forwarded-Encrypted: i=1; AL+hErECSJgx3ScyhywiliZa/r2xSemSh5NpRPU81n3WezQJPpp+EHVwn+O4SyV2CeYE02K9yXSPGNU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEEdWXEtwPlC7+iBgURWX36HPKZXkJjebm1D3+ozG0xAaG4hZff
-	a3jrugwaoTgp13z2VmWkL+t/fEa5356h/CjIqg+bx/On+Yg+VUoiJSJL
-X-Gm-Gg: AZFdTZczjsrVZaNPh4kNaClaASsP8VKMxY8Sagf0cZDUf3B2dpFqLzNEQu6/8IkC3TV
-	rSJYLFdiSusFlhKL/WqauMdMVelfvfLx1ullMiWOMgUbaIlD00xeJYinE7qPa2xb80k5FOYXjba
-	BvlD0gmu3YvPv60+1m1PXcqMlrY286R2O/tUayQ9SMwnR1cFGK1U5kVGO6nQh8vD45A+QV90RmA
-	w1CtBv8ck6sxBBa+/QSysJw0oG2jxCjtxmBVSjZVq8SoZeceueL/4N2wdxDMsxNML0sgVUonI8t
-	RWeWCRYqHJD+lSDOETG9F7HXM1Y3TyHSMre+C6zoSumXt/kp5CDQR4lFm5zgyd/TitwPcaEymkM
-	1joDBGPelBG+yK8cdbPo72hOUr+sR+E7618CdFYjskRgwi9+eQCm+RfYFYLKbVVlAGYG6T2gd93
-	DUyjSa/3EqdNSZ+KpCA5mMHrNpIx0Vv9+dv6XfaEmV3dngCSSP5gCLt9+b6GBw8hlQY7IYiT8uP
-	M/6bYyN9ng1L4w6mZSrSR6+fEN3eEhABy4GalcRi1yTDtAjwNbOhpdeqHg/PqQjAtGjAP5iwFrr
-	lplVogMy1KRy/IY4daeJ6t1J24OaxE51sSUSlDttemRvIUIhthzP35dKMEnTmcre3MIFBZ6AJqe
-	kh/cgeu5cToqsY0dFFrW+rvKQfbMVIaGSwlu29n+F9OLeSQg=
-X-Received: by 2002:a17:90b:42:b0:3b9:4bd7:fde8 with SMTP id 98e67ed59e1d1-3b96f55c7c8mr795932a91.8.1797493979960;
-        Wed, 16 Dec 2026 23:52:59 -0800 (PST)
+        bh=QVHGmoMNrgJJ/BdP5XAPIavat7DxD4Je6lIOhPrVhvA=;
+        b=creC4Q1Z381+Oko6XazORnB/dzSm1xGptAOIMsSXiS7KOhkINYt+wdkPSJwOwcrmge
+         X4YCTyATlOxeUYeF7qh7KQ4AzUBajRmZ9kDv3VY1QUrdeGwP6UQPtiRSQpFXnycmwTsh
+         Ck3FXbsGiyBRZmn9RHOUeiC0qVNL8UKLN/ON0escFbgxlOjczJant6oxP5mexIwLHBNp
+         sYoQFm03Dn1knYAxMyFZsvtuEjUhoTniclnC36bN1PEPcNc9Dzp5Mfxp0c0HVrh8KM0H
+         XDKk/ema6eWNOYcF9fCCCbXnfHQVZfiLl8at03dd6KGJmJl/2+wstKzNgWwe+4EQF6az
+         EcFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797493995; x=1798098795;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QVHGmoMNrgJJ/BdP5XAPIavat7DxD4Je6lIOhPrVhvA=;
+        b=O9Sw4IHgLu2JorRnbYXgb4HznRBZxE1d265V6BNQdpMmcG5hhcI0GcC95qxFpYpwTk
+         ncF0vh9ZuENH7QNuoKHkv5psDPl/kiFc1o8CKGKIFVZWNhV3KHkIG0PY4+nfbEXfLcZI
+         exmCfA3f2RsqcD7NqptCTO9dsuMlsRCfOdu748PPAjtSFVCkX2Qv+e6K+AQDiBxXymst
+         HsTZSsc1EuKcI3kbsf6rJT146yOv/EvRQ/grt2ko+yBSdA+CaFM7Ra4O1W2wJzR8P7I/
+         CjVviA/JNVIsUs3EfgQ6Re7gUcqj+KHzxbceY60pydi2dIhevOtFVQWWQIaxTBXmG5aC
+         r5BQ==
+X-Forwarded-Encrypted: i=1; AL+hErGuIGN/U/QgzV1MqiyMclZwzfIaLIDgFxOhYtS7keQJAFEvjmzkhTG+JtxAPRII2QQjLieYSVc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEN8Cn3or5GkbnH4SYeAPuXWIrrzQ5IJQ+wM92DWxSRZxJMrnZB
+	AhlzCDwsP+/tzUIlPruIPSDF9RlVHOIRkxIe3HPmObl5ZisLkkDnc/9d
+X-Gm-Gg: AZFdTZfxRp/5U/hpcjb+c+TpW+xSRG+reFUSNMvXGd1Nr1Cu9heBHq/4R2ZvY+ZMIqw
+	PFbkbQlAM7GFwwIuTUY8iA7KVlkcAoPdD+lCdydnpmB6EZTN7oMPfo8jmEIW+fGUnFmUgCw29dz
+	XbLEP9mravsppP5VHKF93jzRURF2vEeoKahPdvAnwSAbe+C9TTpbIWMWdXvk2PdWjStT1VDMa2R
+	Q2aeM9JyDnhAAr4y+S9jUgmV7QJtGuNX4OIMbCbo7ayIps/C9/Qop0U8mVWnfY0YuEZOun3djHm
+	2LQvHqUffhyl6L+0GIbgca3pNud9Ko1YSe3354xr6U00xonHVORiXgwPMJwCaDjqytjm04Keozy
+	oSuyKAr7dBS9lr86hDhleQwoFBSHqrv03Uak03HlIFMINapu4WBntaKR10g9xLMF5zuWmBD3UeL
+	RMMdJRYuQOaYURVknpuwSbdg22S02nvp7eF37w15/74dukTdJRmNSabD7xSPNgvW5vrAob2pYQ/
+	rVMsZy7GnG+gMDqpzAopoYRsNG0dNqSjiGoD1fnY/hA7o+/yTttBLz7ay6skTh998kd+ouIowub
+	qsMvSdpiy0UJeaoHnWfjrcWBYDUSQh5xbJ9meibVXIQiKJFQ8AefNVyazPAQKyK+FPADbgk5/Ii
+	NfSf9HHZVyRPqK35EGQQQeus4cscXbtvh/aneQGsAJTtdpmg=
+X-Received: by 2002:a05:6a00:28cd:b0:8df:f053:7236 with SMTP id d2e1a72fcca58-8f210f22938mr693563b3a.47.1797493994563;
+        Wed, 16 Dec 2026 23:53:14 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c012sm7461518b3a.2.2026.12.16.23.52.36
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c012sm7461518b3a.2.2026.12.16.23.53.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:52:59 -0800 (PST)
+        Wed, 16 Dec 2026 23:53:14 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
 To: Daniel Almeida <daniel.almeida@collabora.com>,
 	Alice Ryhl <aliceryhl@google.com>,
@@ -105,10 +106,12 @@ Cc: David Airlie <airlied@gmail.com>,
 	rust-for-linux@vger.kernel.org,
 	llvm@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH 0/2] drm/tyr: retain AS resources on activation failure and handle timeouts
-Date: Thu, 17 Dec 2026 15:52:30 +0800
-Message-ID: <20261217-batch4-work-v1-0-43f61b22479e@gmail.com>
+Subject: [PATCH 1/2] drm/tyr: retain slot data when activation fails
+Date: Thu, 17 Dec 2026 15:52:31 +0800
+Message-ID: <20261217-batch4-work-v1-1-43f61b22479e@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217-batch4-work-v1-0-43f61b22479e@gmail.com>
+References: <20261217-batch4-work-v1-0-43f61b22479e@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,40 +122,98 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-X-Change-ID: 20261217-batch4-work-84233378d89f
 X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-Keep address-space slot data alive when activation fails after hardware
-may have observed the page-table address. Then remember timed-out AS
-commands so repeated waits can fail promptly while the slot remains
-active, and allow later commands once STATUS reports idle.
+SlotManager::activate_slot() drops the supplied slot data when the
+activation callback returns an error. The callback can have programmed
+hardware before failing. In particular, AddressSpaceManager::as_enable()
+writes the page-table address before issuing UPDATE, which can time out.
+Dropping the last Arc<VmAsData> then releases a page table that hardware
+may still reference.
 
-Patch 2 checks readiness before parameter-register writes and rechecks
-STATUS at the polling deadline. The activation-failure and timeout
-changes were previously posted independently in the linked submissions.
+Keep the slot data in a faulted slot when activation fails and exclude
+that slot from subsequent allocations. Leave the seat unassigned so a
+retry cannot bypass the activation callback. This extends the resource
+retention already used for failed evictions to failed activations.
 
-The series applies to v7.4-rc5. Each intermediate commit was build-tested
-on x86_64 with COMPILE_TEST, LLVM=1 and CLIPPY=1 for rust/kernel.o and
-drivers/gpu/drm/tyr/tyr.o. The final exported patch emails pass
-git am --whitespace=error on a clean base.
+Faulted slots remain unavailable for the lifetime of the slot manager.
+Recovering them requires hardware recovery support.
 
+Fixes: ae047468e047 ("drm/tyr: add Memory Management Unit (MMU) support")
 Link: https://lore.kernel.org/all/20261207-emailbox-review-0005-v1-1-e19c1da33991@gmail.com/
-Link: https://lore.kernel.org/all/20261208-emailbox-review-0008-v2-1-98644ebc1852@gmail.com/
-
+Cc: stable@vger.kernel.org
+Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
-Shengqiang Zeng (2):
-      drm/tyr: retain slot data when activation fails
-      drm/tyr: stop polling AS slots after a command timeout
+ drivers/gpu/drm/tyr/mmu/address_space.rs |  8 ++++----
+ drivers/gpu/drm/tyr/slot.rs              | 27 ++++++++++++++++++++++-----
+ 2 files changed, 26 insertions(+), 9 deletions(-)
 
- drivers/gpu/drm/tyr/mmu/address_space.rs | 53 ++++++++++++++++++++++++++------
- drivers/gpu/drm/tyr/slot.rs              | 27 +++++++++++++---
- 2 files changed, 65 insertions(+), 15 deletions(-)
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261217-batch4-work-84233378d89f
+diff --git a/drivers/gpu/drm/tyr/mmu/address_space.rs b/drivers/gpu/drm/tyr/mmu/address_space.rs
+index 76e3d2df6afd..cadf400d2f19 100644
+--- a/drivers/gpu/drm/tyr/mmu/address_space.rs
++++ b/drivers/gpu/drm/tyr/mmu/address_space.rs
+@@ -137,6 +137,6 @@ fn as_config(&self) -> Result<AddressSpaceConfig> {
+             // SAFETY: The SlotManager holds an `Arc<VmAsData>` as SlotData while this
+-            // TTBR is programmed and stores that Arc in the active slot before
+-            // returning. Eviction flushes and disables the slot before releasing
+-            // the Arc; if eviction fails, the slot retains it. Therefore the page
+-            // table cannot be dropped while the GPU is using it.
++            // TTBR is programmed and retains that Arc in an active or faulted slot
++            // before returning. Successful eviction flushes and disables the slot
++            // before releasing the Arc. Failed activation or eviction retains the
++            // Arc, so the page table cannot be dropped while the GPU is using it.
+             transtab: unsafe { pt.ttbr() },
+diff --git a/drivers/gpu/drm/tyr/slot.rs b/drivers/gpu/drm/tyr/slot.rs
+index d194ead53f71..1aa4d220b729 100644
+--- a/drivers/gpu/drm/tyr/slot.rs
++++ b/drivers/gpu/drm/tyr/slot.rs
+@@ -129,2 +129,8 @@ enum Slot<D> {
+     Idle(SlotInfo<D>),
++
++    /// Activation failed and hardware may still reference the slot data.
++    Faulted {
++        /// Retained until the slot manager is destroyed, as with a failed eviction.
++        _slot_data: D,
++    },
+ }
+@@ -142,2 +148,5 @@ pub(crate) trait SlotOperations<const MAX_SLOTS: usize>: Sized {
+     /// Called when a slot is being activated for a seat.
++    ///
++    /// On error, the slot is made unavailable and its data is retained until the
++    /// slot manager is destroyed, since hardware may already reference it.
+     fn activate(&mut self, _slot_idx: usize, _slot_data: &Self::SlotData) -> Result {
+@@ -216,3 +225,4 @@ fn reactivate_slot(&mut self, slot_idx: usize, slot_data: &T::SlotData) -> Resul
+             Slot::Active(slot_info) | Slot::Idle(slot_info) => slot_info,
+-            Slot::Free => {
++            slot => {
++                self.slots[slot_idx] = slot;
+                 *T::seat(slot_data).access_mut(self) = Seat::NoSeat;
+@@ -237,3 +247,10 @@ fn reactivate_slot(&mut self, slot_idx: usize, slot_data: &T::SlotData) -> Resul
+     fn activate_slot(&mut self, slot_idx: usize, slot_data: T::SlotData) -> Result {
+-        self.manager.activate(slot_idx, &slot_data)?;
++        if let Err(err) = self.manager.activate(slot_idx, &slot_data) {
++            // The activation callback may have programmed hardware before failing.
++            // Keep its resources alive and prevent reuse of the slot.
++            self.slots[slot_idx] = Slot::Faulted {
++                _slot_data: slot_data,
++            };
++            return Err(err);
++        }
+         self.record_active_slot(slot_idx, slot_data);
+@@ -262,3 +279,3 @@ fn allocate_slot(&mut self, slot_data: T::SlotData) -> Result {
+                 }
+-                Slot::Active(_) => (),
++                Slot::Active(_) | Slot::Faulted { .. } => (),
+             }
+@@ -290,4 +307,4 @@ fn idle_slot(&mut self, slot_idx: usize, locked_seat: &LockedSeat<T, MAX_SLOTS>)
+ 
+-            // A free slot remains free.
+-            Slot::Free => Slot::Free,
++            // Preserve free and faulted slots.
++            slot => slot,
+         };
 
-Best regards,
---  
-Shengqiang Zeng <poilandgginchi@gmail.com>
+-- 
+2.43.0
 
