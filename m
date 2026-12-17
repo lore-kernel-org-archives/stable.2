@@ -1,79 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797520475;
-	b=Oj2phYtyJ//TUEnCDtAI3Ybsptf+UOu/8N4kDV9Sw+GnXJ2nniJe++D5WeG0t/97ZjQX
-	 jN9bI17IX6nFTrPmudkHa7rKiU+CSKc6mnrAtU/AzkW9cmprd7t9priK3SfzKXTxN9G2a
-	 wXzHZt4/XyNuuOKbTAwSoFCdQiAE96tqCrDaszql4x717RfzKJYDASsB91FPFdNHYpASK
-	 uFoMN221MnvcR7PFLaa1XieBhSuNKqlDIN3aHY3NCM+R4176Nl1CUHzihw0LqDRfwEqC9
-	 +p4f7XIqFEmru5SULqZ8HpvlGwPuX65grf8ZnBDDHKullhKRHwJ9wcz09JsLb5Gpnqw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520475;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zHUvhM0j45qD/MAf7D5neIKvD+1Jw5hcL80irUKAJfw=;
-	b=bJQcNnaGCtd60W23/VzSvTpkGcyQv2AVjz62P5YHGlFRQy+3GxNsSBS+WjyZ+eahDC5l
-	 U1vXVPLKmZSp/Zy/4QwpWFc2T0cN/KWPt+5Idcl+qS40ypOHaXgQvfNO8sRG7zJHVpRqT
-	 Fh2xEZRIAOSfH1DYWMEijZ0babEV2xrsdtk/W6CDi6oQ8RXUAC5LuDBZkNXyz1YCKu8d8
-	 CIYBOlZs8zeTzsOh0Ile0QXOHYBkIW20CBqAbzyrkPM+XLvJZSeG2vU9tCu1J1ZVqdUQ1
-	 xxBlmFz/y6PMkZ6FKxhEjY4vrVNflcgb4/VLGuDKY7gsxsidEHKnQnyWJs/xhYC16Fg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6mmRUXb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797520495;
+	b=y+ot+gQeqASzrONzOFYo24eCrqecGsdJA5i03eBO0Gi9RgPSo1gHoMvZZKuT4+YovH3S
+	 K2DiMn0R1fTe+AiuWw55XgYbOfoJxe9fz1Mme1/Ztk/MTzD5qudYGIDtJQoHxfg21azAL
+	 ZSIBBEI4SoVOataCYX3S3dl6woLrGyFom/UL9sdGGKhzwVaJ5guHaBkYOj0Pj3pCZPAb0
+	 NWL6LfFpMmuc3jC4X9GUYjYYw4DVNWduwG3oiT6ocFXYkfcL9rVjmfGmPXiwmbFAyJ9Hj
+	 Qw5iSQZmXNU+UZxLIAHlIzduTuD8YtAJ27Zb8YN2xNdLeXmzN1bBX6yjRlwxtc2hqpQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520495;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Vqxfb1PX1dkA6fjXwiMk6zZPq4LBU9HZAH6Cud8q3/4=;
+	b=M4YY6vv+8QEKqGTlmU0j+0OXKsjaXylLxQYpbCqN/9b3AHD1xzAieW9M4BE4R5WVp4Mv
+	 dzhGAXlUy5CvTZ9sBRdxI53dw/4/3v7KfLi2AEGDt4W3I1u0KfSqKmTgdyu7H5A2VUXeO
+	 FC4hBgubpZFAGasUUqbOQ1kzr5ET9EuUsl885f7miOxuMomtUzNlCuPCTQ/eQoigVRpOw
+	 iMrwTEfcptygHMDGQ8LCSgcox8nFn1biu12ioW27bYsDUaUx7YxOJmikg6ZZ1/+rhC16f
+	 6aUjW2WP6THnZO4UXocHJq1arpE1sOY8tTYvyo4i9x+LCyC51uvdiMcZ0SyC6SgTZVw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5nM8DE9;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B30D5606A323;
-	Thu, 17 Dec 2026 15:14:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDBA5606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:14:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h6mmRUXb
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797520475;
-	b=a76r73Tg9w5HJ8/b6RwEGQvuBHvhgTNYkQvIDtahkMg384xm1NSTZy7dkVGSI+bps/7C
-	 CD1Pq63TiSeYrW4Vr3WonV57AMvBRrb2AXgdA0zdc9r+aJ5ILWIhecEq5K8AWIPR/p3dG
-	 nyWgUonr1lSwCYS8IBIr1AT8fdBlqIrTz4ZFxjI0gLY7MBErNzH3OHEuomzL5QxRglNRd
-	 SJ1VoKvPvT+w7Rtw/gotOAIhSKg6Mvr8zB71NxHH4b+zckpIK4TgbDKLlRq/pDk2e/AIz
-	 3DD7m4ISrD70+maUIATopF4RwVHC7CRCBAnmOmcURoZ2pcM+PQlCSHXz+bj7TvLQNMw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797520475;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=zHUvhM0j45qD/MAf7D5neIKvD+1Jw5hcL80irUKAJfw=;
-	b=VaxH0kDNl5aBsuvPDRs7Hh5HMZowzQwggatci+uWjv53aHFlqIw5Dg1GbqSvoIMVT/9V
-	 j6Ji6ZPtliAvUrSEtPB+UXHDUwL5DBG7j81h607t2IsCloJdaqaqx1CaAYlT/aQKJLg86
-	 TBnbd51GLu1VnO8S552PeWlxg/MLupnGYEOkdbVqjIBiZI4Y91Nrdvu3fCV6mRSrpRDuN
-	 poj8THOdgMHp8YRGHZXqD6HTZuJLXK6dzS0ysvfEWTcrl/NXfBQ/tJUgzD92PYT7b2gdH
-	 uzo+ZyQuIYxvKgCgipTQiI5I/qMH5Q6BwAly3WXCt+qakadGUcPy57Ee/llYUz7BfOg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id BCCF41F000DD;
-	Thu, 17 Dec 2026 15:14:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5nM8DE9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D93CE1F000D9;
+	Thu, 17 Dec 2026 15:14:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520475;
-	bh=zHUvhM0j45qD/MAf7D5neIKvD+1Jw5hcL80irUKAJfw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=h6mmRUXbcwtcV+OpcotL+DiC0EGWBESNllVc7u2fq/ugtRzr8hyu9a/FbCjhb+RI7
-	 C+mmCpk01o2qDuqed0e8KUNF/nGSr4v37h72Oa+5EZgPb2FXN8R82L82JwDz096KKx
-	 oqB0tOeqT9N4JwjROBVoIfCSOt4jyKv3mRTxZH9OPuVDibnpApg9yoFB5l/0yFGEcw
-	 ODU3Pc2+zF1j5ImIKuGhOohisB3PQlIIHqVnggAfhSK2x7C9O+5hbkS5fB6wgq540P
-	 Vg0g5B2OZcny8vFdHNmqGOOD26dTZL6LrCGWN6NK2rMlrr/hP20jWwUTf6mSMl6hOO
-	 DSth9eeq+TL7w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4F25454CE5;
-	Thu, 17 Dec 2026 15:14:34 +0000 (UTC)
-From: Alexandre Rapaille via B4 Relay <devnull+arapaille.atlr-engineering.com@kernel.org>
-Date: Thu, 17 Dec 2026 16:14:35 +0100
-Subject: [PATCH v2] mmc: sdhci-msm: resume the controller before removing
- the host
+	s=k20260515; t=1797520495;
+	bh=Vqxfb1PX1dkA6fjXwiMk6zZPq4LBU9HZAH6Cud8q3/4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=l5nM8DE9O3hwHcUfYl9vQ4UjMOzDGtHLv57oMKGExaB42QZGc/x0cOpLxcliGWFwv
+	 hW1tI8u+gQy1iEQvDPDgajqmD2LkyjXtt3+/VamFQI2c35X2QMgpnVFQvFdx35NV18
+	 VcDzeHIlYTXxnxUQ3BEBO125xNe6Rw0Mxf52wnOb7/jdswLCze3s0cUnofHTMVwSYm
+	 kwyqiN5YhhtF/bzQxvRHFZV3eiQFxUKfl3Hip0CQoJa5SdRLK0NGeFoqa+dlYACT1e
+	 cl2s8bs0xMcGpmLP4D5HPPo8ItgGkQ0UZqc7vzU2VeTI8paJPjXuXJI18oUQ/peqqJ
+	 giKehb52gV5JQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Ankit Gupta <ankit6791@gmail.com>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	Keith Busch <kbusch@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] nvme: limit Write Zeroes to 65536 logical blocks
+Date: Thu, 17 Dec 2026 10:14:53 -0500
+Message-ID: <20261217151415.3085770-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121658-anemia-smite-1a7b@gregkh>
+References: <2026121658-anemia-smite-1a7b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,92 +60,69 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-sdhci-msm-remove-rpm-v2-1-518fcda59245@atlr-engineering.com>
-X-B4-Tracking: v=1; b=H4sIAFr8I2sC/22PQQ6CMBBFr2K6dgytUNCV9zAsSjtADW1Ji42Gc
- HdbjDuXb/L/y5+VBPQaA7keVuIx6qCdTcCOByJHYQcErRITVjBOGa0gqFFqMMGAR+Migp8NNGd
- eU46yxEaSVJ099vq1a+/tl8Oze6BcsisnOhEQOi+sHPOpn1kyw8QoTE6onBh1WJx/78sizabfC
- P5/RKRAoapVU/BLVZeivIll8oB20BbTl3Y4SWdIu23bB6/m4IL3AAAA
-X-Change-ID: 20261215-sdhci-msm-remove-rpm-836716ec4e8c
-To: Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>
-Cc: Pramod Gurav <pramod.gurav@linaro.org>, 
- Georgi Djakov <djakov@kernel.org>, 
- Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, linux-mmc@vger.kernel.org, 
- linux-arm-msm@vger.kernel.org, stable@vger.kernel.org, 
- Alexandre Rapaille <arapaille@atlr-engineering.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797520474; l=2427;
- i=arapaille@atlr-engineering.com; s=20261118; h=from:subject:message-id;
- bh=wUB12oKMh4ntNcj8oOtVA5kMjNoGJb0QkCqoB4/wzhw=;
- b=JpgKY2/AZwOVI5pFQmriZdqxLKoKdYifatBmsip0lAHQSVLJgMg6F0+JGIuewJkT2tsgMxOif
- VFx4kQY3XRWAI8RZjfFg6MNfncRPxK3xUMGGMaDmznWHfwdpu2ytcza
-X-Developer-Key: i=arapaille@atlr-engineering.com; a=ed25519;
- pk=xskH/sIiNU/aZCeGeBB1TK/AuiG3MXlX0m2wMlbMl08=
-X-Endpoint-Received: by B4 Relay for
- arapaille@atlr-engineering.com/20261118 with auth_id=1560
-X-Original-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
-Reply-To: arapaille@atlr-engineering.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Alexandre Rapaille <arapaille@atlr-engineering.com>
+From: Ankit Gupta <ankit6791@gmail.com>
 
-The driver core drops its runtime PM reference before ->remove(), so an
-idle host can be suspended, clocks off, when sdhci_msm_remove() reads
-SDHCI_INT_STATUS and resets the controller. On msm8974 this unclocked
-access warm-resets the SoC.
+[ Upstream commit 49a768272ae1445714efc6ab2b23f9de1398d61e ]
 
-Take the runtime PM reference first. If the resume fails, treat the host
-as dead so that neither the read nor the reset touches it.
+With nvme-tcp connected to nvmet-tcp at default settings, the target
+reports MDTS 0 and WZSL 0. A 33 MiB Write Zeroes request on a
+512-byte-LBA namespace then completes successfully after zeroing only
+the first 1 MiB.
 
-Fixes: 67e6db113c90 ("mmc: sdhci-msm: Add pm_runtime and system PM support")
+The native Write Zeroes command encodes the number of logical blocks
+in a zero-based 16-bit field. The namespace queue can advertise a
+larger limit, either through the MDTS fallback or through WZSL. In
+that case the host truncates the count when building the command and
+reports success after zeroing only part of the requested range.
+
+Cap the native Write Zeroes limit at the number of logical blocks the
+command can encode. Convert that limit to sectors for each namespace
+and retain any smaller controller limit. The DSM deallocation quirk
+continues to use its own limit.
+
+Fixes: b94e8cd2e6a9 ("nvme: fix Write Zeroes limitations")
 Cc: stable@vger.kernel.org
-Signed-off-by: Alexandre Rapaille <arapaille@atlr-engineering.com>
+Signed-off-by: Ankit Gupta <ankit6791@gmail.com>
+Reviewed-by: Chaitanya Kulkarni <kch@nvidia.com>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+[ sashal: Inlined the limit calculation in nvme_update_disk_info() to match the older queue-limit API. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Tested on a Fairphone 2 (msm8974) with next-20261127, whose sdhci-msm.c
-is identical to next-20261214. The test unbinds and rebinds the driver
-of the empty, polled SD slot every 0.5 s: without the patch the board
-reset within 5 s in 3 runs out of 3; with v1, 3 runs of 10 minutes
-(1574 cycles) completed with no reset and no warning. v2 passed the same
-test: 2 runs of 10 minutes (1033 cycles), no reset.
----
-Changes in v2:
-- Skip the register read when pm_runtime_get_sync() fails (Konrad).
-  sdhci_remove_host() still writes a few interrupt-enable registers on
-  a dead host; that path is best effort.
-- Link to v1: https://patch.msgid.link/20261216-sdhci-msm-remove-rpm-v1-1-57d8069574a4@atlr-engineering.com
----
- drivers/mmc/host/sdhci-msm.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ drivers/nvme/host/core.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/mmc/host/sdhci-msm.c b/drivers/mmc/host/sdhci-msm.c
-index 32b1bcba47d6..31b1e83bf101 100644
---- a/drivers/mmc/host/sdhci-msm.c
-+++ b/drivers/mmc/host/sdhci-msm.c
-@@ -2925,12 +2925,14 @@ static void sdhci_msm_remove(struct platform_device *pdev)
- 	struct sdhci_host *host = platform_get_drvdata(pdev);
- 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
- 	struct sdhci_msm_host *msm_host = sdhci_pltfm_priv(pltfm_host);
--	int dead = (readl_relaxed(host->ioaddr + SDHCI_INT_STATUS) ==
--		    0xffffffff);
-+	int dead, ret;
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index 8243c82955796..15178ac70f051 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -1935,6 +1935,7 @@ static void nvme_update_disk_info(struct gendisk *disk,
+ 		struct nvme_ns *ns, struct nvme_id_ns *id)
+ {
+ 	sector_t capacity = nvme_lba_to_sect(ns, le64_to_cpu(id->nsze));
++	u32 max_zeroes_sectors = ns->ctrl->max_zeroes_sectors;
+ 	unsigned short bs = 1 << ns->lba_shift;
+ 	u32 atomic_bs, phys_bs, io_opt = 0;
  
-+	ret = pm_runtime_get_sync(&pdev->dev);
+@@ -1998,8 +1999,15 @@ static void nvme_update_disk_info(struct gendisk *disk,
+ 	set_capacity_and_notify(disk, capacity);
+ 
+ 	nvme_config_discard(disk, ns);
+-	blk_queue_max_write_zeroes_sectors(disk->queue,
+-					   ns->ctrl->max_zeroes_sectors);
++	if (!(ns->ctrl->quirks & NVME_QUIRK_DEALLOCATE_ZEROES)) {
++		const size_t nlb_bytes =
++			sizeof_field(struct nvme_write_zeroes_cmd, length);
++		const u64 max_lbas = BIT_ULL(BYTES_TO_BITS(nlb_bytes));
 +
-+	dead = ret < 0 ||
-+	       readl_relaxed(host->ioaddr + SDHCI_INT_STATUS) == 0xffffffff;
- 	sdhci_remove_host(host, dead);
++		max_zeroes_sectors = min_t(sector_t, max_zeroes_sectors,
++					   nvme_lba_to_sect(ns, max_lbas));
++	}
++	blk_queue_max_write_zeroes_sectors(disk->queue, max_zeroes_sectors);
+ }
  
--	pm_runtime_get_sync(&pdev->dev);
- 	pm_runtime_disable(&pdev->dev);
- 	pm_runtime_put_noidle(&pdev->dev);
- 
-
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261215-sdhci-msm-remove-rpm-836716ec4e8c
-
-Best regards,
---  
-Alexandre Rapaille <arapaille@atlr-engineering.com>
-
+ static bool nvme_ns_is_readonly(struct nvme_ns *ns, struct nvme_ns_info *info)
+-- 
+2.53.0
 
