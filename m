@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515513;
-	b=ShvuuK+DAcjMMGJ03Rgd7nM8g0UDtF9Bw7SMg58TJqhaSQNPsY7Bv736w2+idBMuSGIe
-	 hD2yjlwEILOwWep6F3rvZqfsGEr/BMip4iFPooSlPif6TgzLlsUwZWMf3Fy8/al17l8oB
-	 6XP/4yZDiX1gluOYfkqK9Tcbm63FbFL/tD95WZfbukojepQL3JLhhqhZWAwdC4PUYhvLt
-	 W55a8Q55A+147T3TXylG0xcRsl697tiJejIv2VxiOEpIMZJrHDMqW6M6++agv0p3knSom
-	 CdZEpOOQJbmfHMTc87d+EgfUB4N5MM6pZZKJfjpXqotzIxUvFH011c0WR/H8Tst4aRA==
+	t=1797515514;
+	b=Vjx5whU3AbuKD9fPB6ie9eNgi54diaZpUQREMk9kfUNqMF05crtGv/hMDfyFAT0DpZzT
+	 lMBGN+FGOSDlnTanYH/V/2knWGHbH+WUi1WJePELTwLq+PaRjqeN8S4slz2UWHxMJq91u
+	 H0Odo2KPiiy9mnFnUM4ZYAnPdzbhl7efidmY3zPvx+tp53o+YDrWoReatPMYyNHm1rgDC
+	 TuWUSKfYbNFRTx7dPmIP5eYwtYmZVq/Qlc0fY1dk2i4ESDgKD+EotbLAFc6axdTCJju2f
+	 VRbq2D7Y/IMflOBb+A5r6c4SVK0Wb3g1TBrUjdSkKaXASuUZYWZzj6D2KlVUc64tW3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515513;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515514;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=F4UDLF04y2WbpJ2cEPFBRD/7aU3qIBvQ/rNUTj6mcQ4=;
-	b=4nvYZ+iqK6n1SfsB88FpV/flkW0rHQgBiuZUq48a4qLcnzdCDU6U3ZX6wz1OFSxpK7lE
-	 jFbzT9Bs0rEaMr5ZQe0jawX59ZtclBfD7+P7OQuqEAbkXPmsfbD4zrbVEi2yTO74pfsnS
-	 WqWJXnAyNZBXolGH4ADH2kcjBSN5zgJjSmLjSw2ENSDXAh2/ACRED+Gh/A34bjCAg/fB8
-	 yNp10F4wvgC1C6dgVWzY02doFyfASBVm/HCqvcvn/YBsGuFm+vIPbh3LVtQYhY7x8Anwl
-	 zCx89hR8syqNahtboKo3i1kgwBiQ+IfjsX8vlK5/XG1a5rMD5sAN5sq7zz5N4Ljr6IQ==
+	bh=m5zEZVS02hv9PebJpetUU+N0sx9rqFCfm9CmcUIjJw0=;
+	b=43DVLoGYa5cdGwOrF7KK04n0zk7tjPKOALS/sskTiiqxh6S8eV76I99O9SVWAqQ2miE3
+	 syiZFEn8M+vNdTgEB0gWZtgew9A8/xjhyIzqsiPk0ATwJZPpSHLH90gWKxa56UnBSQ3cD
+	 WEGKIR9pBYeVG310d/QS6FuMvPDks8typoB1GCrtkM+m2G4tN4Sv8+AqO7Hw9VGnRFocq
+	 Rq6Jq2Eu3aJkINiQ4hD47x1NwqGCqwv2jYnF6U0SUDn+UA0J6Xo3CMaTz+ok9I7BkGtJU
+	 4KP98R/3oBA+vWVO3WEJlil38A9N/ElrAyr/6H8aj9a8zULMK97LZaidnn4dE8JAj+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5yDGW0d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oyro1oza;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E82606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:51:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25049606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:51:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5yDGW0d
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3258B1F00936;
-	Thu, 17 Dec 2026 13:51:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oyro1oza
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63D421F01565;
+	Thu, 17 Dec 2026 13:51:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797515513;
-	bh=F4UDLF04y2WbpJ2cEPFBRD/7aU3qIBvQ/rNUTj6mcQ4=;
+	bh=m5zEZVS02hv9PebJpetUU+N0sx9rqFCfm9CmcUIjJw0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d5yDGW0dEbzYIwCvR+4mEXT8dX4W9JLX6voqickA6KnTwhKMTdL1WRKcloq+pS+Ds
-	 zMBbUvqJc7dOx7WKZodBs8PLKGLTv/RcwAgYDZnOYKB/7OtshR28UDkoc9vH6nXByy
-	 NSCnaSXW8Y/VzIgOPiJlEe16+DR5jwHRw8vl7qNiIjgljITdK6DSCQSTEOnuMnwmqV
-	 wWmxM2Xo7wMhC1ceH6qdkhQ9fJL5TeH+PZNmHxWrvLynxYThgxSy1mZR36OdXyGvwG
-	 ByyzWU74kHzB4G5zYKr16YhoqSRsUNiXpFS25S07N2PiOcBvrrMhjDGDKTXaiyuWLC
-	 o0/w2JtlDsH1Q==
+	b=Oyro1ozaqZyf/AcGE1EcmKIk7XPgAOD9ZeAk44X5+K8t7CoA5/RxnL/n1qVvrGUEm
+	 MtYwFItZAg5qFP9rp67asdgFCUSMfH1XJ7TACGWPi66XMHlaiWYnqha4uuS/RX/sAL
+	 y4HpHNVG62tYx76fiXIXWjb4X8i/S4NKxxdw0itHNYb57O1D+A1iHttYgezfsT07Ad
+	 k4mXsp2NvJpTDtv/ztFgeY2MxfK2EuoBMdW6XOxG3rrtiGvrHOzXqvTIurgTKM/0u9
+	 px9CfMG7N8bUbMDcy25Y8g40oOipvmYUaq25BFnnJLqoWEtSYUX4tfW0dow8sPWtpD
+	 oidOxkTsKPLBw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Dan Williams <dan.j.williams@intel.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Pankaj Gupta <pankaj.gupta@amd.com>,
-	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Thomas Gleixner <tglx@linutronix.de>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 1/6] mm/slab: Add __free() support for kvfree
-Date: Thu, 17 Dec 2026 08:51:46 -0500
-Message-ID: <20261217135004.2826208-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 2/6] linux/interrupt.h: allow "guard" notation to disable and reenable IRQ
+Date: Thu, 17 Dec 2026 08:51:47 -0500
+Message-ID: <20261217135004.2826208-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121626-fester-plenty-318c@gregkh>
+In-Reply-To: <20261217135004.2826208-1-sashal@kernel.org>
 References: <2026121626-fester-plenty-318c@gregkh>
+ <20261217135004.2826208-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,45 +62,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Dan Williams <dan.j.williams@intel.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-[ Upstream commit a67d74a4b163878a3c0537033ed1b20db92ebfc5 ]
+[ Upstream commit c76494768761aef7630e7e0db820ba7b375964da ]
 
-Allow for the declaration of variables that trigger kvfree() when they
-go out of scope. The check for NULL and call to kvfree() can be elided
-by the compiler in most cases, otherwise without the NULL check an
-unnecessary call to kvfree() may be emitted. Peter proposed a comment
-for this detail [1].
+Drivers often need to first disable an interrupt, carry out some
+action, and then reenable the interrupt. Introduce support for the
+"guard" notation for this so that the following is possible:
 
-Link: http://lore.kernel.org/r/20230816103102.GF980931@hirez.programming.kicks-ass.net [1]
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: Peter Zijlstra <peterz@infradead.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Acked-by: Pankaj Gupta <pankaj.gupta@amd.com>
-Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Reviewed-by: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
-Tested-by: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
-Reviewed-by: Tom Lendacky <thomas.lendacky@amd.com>
-Signed-off-by: Dan Williams <dan.j.williams@intel.com>
+	...
+
+	scoped_cond_guard(mutex_intr, return -EINTR, &data->sysfs_mutex) {
+		guard(disable_irq)(&client->irq);
+
+		error = elan_acquire_baseline(data);
+		if (error)
+			return error;
+	}
+
+	...
+
+Reviewed-by: Thomas Gleixner <tglx@linutronix.de>
+Link: https://lore.kernel.org/r/ZljAV6HjkPSEhWSw@google.com
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Stable-dep-of: 08de403f0d57 ("Input: ili210x - widen the firmware address types")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- include/linux/slab.h | 2 ++
- 1 file changed, 2 insertions(+)
+ include/linux/interrupt.h | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/include/linux/slab.h b/include/linux/slab.h
-index 0abdc47ac72e8..4326ceea27456 100644
---- a/include/linux/slab.h
-+++ b/include/linux/slab.h
-@@ -742,6 +742,8 @@ static inline __alloc_size(1, 2) void *kvcalloc(size_t n, size_t size, gfp_t fla
- extern void *kvrealloc(const void *p, size_t oldsize, size_t newsize, gfp_t flags)
- 		      __realloc_size(3);
- extern void kvfree(const void *addr);
-+DEFINE_FREE(kvfree, void *, if (_T) kvfree(_T))
-+
- extern void kvfree_sensitive(const void *addr, size_t len);
+diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
+index 2d1dd4a86e49c..384f72a065af7 100644
+--- a/include/linux/interrupt.h
++++ b/include/linux/interrupt.h
+@@ -5,6 +5,7 @@
  
- unsigned int kmem_cache_size(struct kmem_cache *s);
+ #include <linux/kernel.h>
+ #include <linux/bitops.h>
++#include <linux/cleanup.h>
+ #include <linux/cpumask.h>
+ #include <linux/irqreturn.h>
+ #include <linux/irqnr.h>
+@@ -234,6 +235,9 @@ extern void enable_percpu_irq(unsigned int irq, unsigned int type);
+ extern bool irq_percpu_is_enabled(unsigned int irq);
+ extern void irq_wake_thread(unsigned int irq, void *dev_id);
+ 
++DEFINE_LOCK_GUARD_1(disable_irq, int,
++		    disable_irq(*_T->lock), enable_irq(*_T->lock))
++
+ extern void disable_nmi_nosync(unsigned int irq);
+ extern void disable_percpu_nmi(unsigned int irq);
+ extern void enable_nmi(unsigned int irq);
 -- 
 2.53.0
 
