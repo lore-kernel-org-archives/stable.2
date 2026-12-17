@@ -1,91 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493855;
-	b=2AZSLVoY+mBQXclmyTGkk5tNsiY7qR80AdXU/b5MiWydqmNzZEux79RNMqSasXta3iKn
-	 wJ1wC/I7j6lWaDWcrlSnw37drfgER6QedQFRKJOxqTRB6lrFwZa43GyyQtQd4U+3XCfGC
-	 05JWV+DehGwnwW0araTkUqhLD7tIYKL7CbbJJXi7sxn3n5xEiXRTyVGaq90dbLyyC291C
-	 31CTFfxn3OImHILArHjIbIZabGBBWCXM8x/6bJk6w40T4uajnoJyTHhW0cHTcMpi1ANQF
-	 uW1qOlC0GUoKr3KIMq7N3az6qLoEAu2g30edbYRmV8SZGQHW4HcNv5psMHg2+nIDgVw==
+	t=1797493916;
+	b=j+eNzBalwMjWwn44Iwt5+P+4yHt2HrjMxzTtK6UwBL0Z674lIklCn4trzu2lY5ZhVkv8
+	 3Ydl4I9F2QfLXaQtj8sNoRq13lZNF1UZYXWpI6W6gm6aElVAwuf98U/OV6rterNkYKNru
+	 rM35Zj85dDLdEAyqGl8N5Re8cZyQV6SRUVLkFGDZcUC0xW8PAuX30Z65iDY5hz2084/IY
+	 whgFyrwqVbMIRhYk0JRu/9k+f1HIDfEch9kXjH5dlRZwdS+v+UeoRMkvXtL8PBn630LSL
+	 Ae8iAjxkVGO0XrNjMwJjIX3pmDFYZobT0p9Xv15YJSA6WPNtrbdCb2qBb0drIdA1oaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493855;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493916;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=g0GB3g+4rhjRUNVMyf5sM8JTJ+Tza7amhNelTerQHZA=;
-	b=4pxr387yRMe2nTojZ7NO0F7z8QuejqgYb8ke9mXMarWxYYrPUJ7OxIu8dZbfff+/HHbi
-	 n0CAnTDGXpCmbmDNsTD5WOqrSg7pP1XC7O9jK8w2e0Cxkd5x/NzFwYRxZALF6wrLWfwTp
-	 FE9dFgK55/fQIbhSvzYS0MaLSFv51FrFjOURKN28+M1iw5vnH6ZNwG2j+rQ9EEhHWxLqv
-	 YGpq3Y8Ptc3w/N/p6j0RmrhgJIkL8rg5mcMH3lz15+JIlNSdbmIL3QaPtgkOQjIvlsiEt
-	 75RcJqBfo9VXQ3zFhzL9Gpqco23zTCuaxW8o7bA62nHsGHgquJCmopdC8uPmAdwQfow==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
+	bh=LptYUz+sFGJbI/Q/a8OZMVANF5LeExla0F178c7Wv8A=;
+	b=l2NaWOuuth1esR4WnSyjttgpxyTAesdqAmTlJ5kztPbD4ReeCmHSEgf50gRVnIJIkOeF
+	 pJTROrgr2wBnXk5fTnp+HO09+7+K0XGNiwP5gHIJ8ydhSdgUVATdSSO2YOnjtv3Z4kr1i
+	 eWPCbCoL70jfdW8o+lsa+GHy7cUwlerYDEM7W/oVjhpZIeyFmfBKnOfQ2Ej/x06SWgGeV
+	 mA3GTvp6uP9IXYZ7PP1br7I6nCoh07tPg8ff7wpzqOiSXOxD3AIVtGzvxgtO8umkM6jxm
+	 2k9wW042Zcw8m2fFotwoH3lNU2IeUfurEog1ouoZFn9OLWLBLGe+nL61qv3ymfgpgHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=kBbrlzS7;
-	arc=none smtp.remote-ip=209.85.167.176
-Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CbNMiFHf;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5367A606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:50:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5367A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B4F606A32C
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:51:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6B4F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=kBbrlzS7
-Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-4b28d7c729fso316543b6e.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:50:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CbNMiFHf
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso345135b3a.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:51:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797493854; x=1798098654; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=g0GB3g+4rhjRUNVMyf5sM8JTJ+Tza7amhNelTerQHZA=;
-        b=kBbrlzS7nF5xzhR2+0Se50ZLulsMM4PCqqJ9vFBNpcZ4D5U4gOG+hsXROUbFv2rwLb
-         +7t3ll9LP+5A2dcKSZ/PDc4PGXXSC4+TRBHC7u6UkMX0bKmgj0fmH0XrnQrHx+R350ZT
-         gd9WGbvlAIHNVZeNkmstRwk6085GPSh69tWuQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797493854; x=1798098654;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797493915; x=1798098715; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=g0GB3g+4rhjRUNVMyf5sM8JTJ+Tza7amhNelTerQHZA=;
-        b=PhtV13XhpomlWgy3lteTycmhcGGCtBNXaQb/F56xAvfgwtfpPqPykD2DRdqNPGI+yQ
-         Plw09xnL8wc5I4xKfu6dYfDXUp0UPgi+ZUDWhFtPi0XeuNANm4t72F8g80cqis3AAOJL
-         Pr/QAt9ngCRsRYiG8sx22GTap3pnIuNAPBzsUQJrJ7edAe8GNt1yovdYBoCWpIqxaNPX
-         8yRLHvFIERIUr5tXuRqkMKbV3G+w3y5/UwKaYm9u6wJJ+3IoP0jblYDeGvkazMG8NENR
-         /owjNLhJo2ZJr4XSd+2d1705Wr2PR+UPVmyXw9tBd4H0ntfqsGPvU7wQclPcu2pNY9zc
-         EICg==
-X-Forwarded-Encrypted: i=1; AL+hErHCOWfBYENzs9haF7eudSYJDUv5q3zvC/hJiLXTocBF+nz/plLJkmYhDIMxZBsEodTCq59slrI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9I31vrVvLjjW5mdxS80azfhsDbRmi/X74GD/AmvBO0Rw4DFwF
-	arLXehQviHQT5NC5Lrg7XMd74n0ni/434IBG6WqHqj8yPgN/UUF7d5AL/xMam4ZlqC0HflsCE8v
-	Flqo=
-X-Gm-Gg: AZFdTZfhv+pZ98oVU/QRKEZijznk3mUTV5NdLSqkKAlZ/OG5bqZdF+f5lGUp/5LQv3a
-	T2v/kCPsEUlnFL7XbmRpivqvjmSYxNUDByJRyiSABPGBm3OxO1HtIPAeqdpze2SNTBxOGlhY1z+
-	FA5uuipOvfyfpzSUOPWHcwtnKm4Jt7iovOIxdvtZY/uEw4XidelfN1r3reurMY8c8cAre3cwR2O
-	OLNC7W6togG5kOjgAv29OQ3JcogsJVfYEq6sD9OwpYbkURGvUIm8GIWuoK/gG4GyA6e/Pxar15v
-	rBawz2A/viXxcb1TcvGnxxRff2OGvM2yrCXvOGPE++Xe8v4xNb99z02+AqEcZcYZq9xkYU8Ul4P
-	WVymaAYUZjYWOyW4RjXcj7BiyWYZ+3FeRMV/M9MzXIsha/cMIrxPx73AGLJTH3slLlZkLD1UsaU
-	O5bjD+VrUD687AJUnrinERjemn/OpqSswJ40bChaJbnaakBHP3aqrE47WK9kVH9LCgibEcFTG30
-	JV5QbWYdjONDuWLGG6UVSZxCaKqmdQujyzavGkHT4hJS1i0/ao64jT4qRv1OG+d6Nxt0GesRmBK
-	jQecLiqhXpTVpTxbSbLCdx2zDlOH9e/uvttuGRLBZzbQ/FmX0chRvQ8nO0PZBydMhwA7kTn5nyw
-	QqLkFbufsgDg=
-X-Received: by 2002:a05:6808:150b:b0:57e:9c9d:d3d2 with SMTP id 5614622812f47-5826c55444fmr542609b6e.0.1797493854030;
-        Wed, 16 Dec 2026 23:50:54 -0800 (PST)
-Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com. [209.85.160.49])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043ecd41dsm6167639b6e.17.2026.12.16.23.50.53
-        for <stable@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 23:50:53 -0800 (PST)
-Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-483a66818edso285837fac.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:50:53 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHWHrcRIxp3tIJMOedrR8i8weHbu7LJy9ctNr/kDnWIw7gHM8HTL3B58VWrlTyIXPJzL7jO0gM=@vger.kernel.org
-X-Received: by 2002:a05:7301:5781:b0:38a:5166:88f5 with SMTP id
- 5a478bee46e88-38a72632852mr1229517eec.28.1797493482450; Wed, 16 Dec 2026
- 23:44:42 -0800 (PST)
+        bh=LptYUz+sFGJbI/Q/a8OZMVANF5LeExla0F178c7Wv8A=;
+        b=CbNMiFHfuBGAP5tJ1e++YtlKIu9YCWIpMPQAX+VSDAyGlRu7Rdz3IWZ1EtujJATPzk
+         FuWkv9Yy1Lhc1uxfMkrLG37VrWN98XettsTt7EMX3D9sS9hOET+3AMb8C/jTVQk0f3pm
+         AFlCOMcSrTK9uIWg1vAVzqd/6EA0XVWHXRd2SFHVvsIgt/UQmV+pjtHrgwRxONu4jh3m
+         DtgJIjG6OAih+ptZjR6N4XS/5bKB6LvU0vHKshDbLzUFlWizqF5SecHRr8ty9PkA97ue
+         VHP7CpltU33H0pAogFan0XTP50WjwIf/OCWpdsTYG3KGowEa4jBV6D438R1UHagnIgvf
+         5h4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797493915; x=1798098715;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LptYUz+sFGJbI/Q/a8OZMVANF5LeExla0F178c7Wv8A=;
+        b=kXW3Q3/yvPz0nylGHDtAYqLQFpEANoG3iNeKUxedGkww8FXxH5cAiy9P3JFzKE7GtQ
+         NTdP9IfNhfL6YqCYctl7TzsyXfuhgk2KuP/V0RlUbISzGXzafHkE8bb4q+dT1k6xGjIl
+         aI1Ign2wzym8YoYXONo2d55OYj3YCs6hC7JlHAQnmoDU+zwdghQjkxZTk4XajRd3SM/R
+         9Sd/YFlVPA4xhUvfz8ShXSdeTTHwl07QUNGNTN6X+N1n0bsWFCOgBvC4SLcVpp/XZ4ov
+         Hm72gE6RxQ0j0FyJGdwmQQXUosCA2lML35JCaccDvM096rWRJF4ZLt5lCfYQCSka3J7j
+         PRkQ==
+X-Forwarded-Encrypted: i=1; AL+hErE5Oomv8xHG5Fh9WFoAJBqEQdmlTYUqzdu3jvdL1Db9MJQt9P1DDrSIB3AAVbKDqHfWpACaLOU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGr7VMmQWxSgm+aakrFBKcQLdHT/aQURpRXzbl8m2jIzkX2ux+U
+	Uxip0P4MCKj4adJhvBH7/zIckHGsCJK6fD1EmSD8ZGE9ameVeIAn+NT0
+X-Gm-Gg: AZFdTZc2dsOOg1b9YDY5qJ/OLCHH0aFgKsvpqNAt/3eUBEj39xsKBGTiyxdwWx/kq5k
+	+n0D/DdKIpOOEiqQhcFwWxzgaF8La0Bhsp/RP9JjMGNl+eGgiMOHxRACGqZkyzh3eoBVZEMlCN7
+	MKhu94jIqT6U7URK4S95BG8blnG8l1AxIccK/vYt+na+9FxYWTRei3UN76EF0JwRymx9tvH72Jz
+	yI1t2I3H+m/MeDFr8L7JMAV1wXQnqtW9A5jpn2hbwUd/raw2ZnbNqQEPN+TILu6T0xLf6+O5RFL
+	gIk4xcFUxIsWVgfbApgjOPMSCSHN9ClcwrpiIvLpZnPaJnjxcAVUIXyJ0dgz8UY4U4ffduVoMfy
+	+cKXq7RA+WjHy63qfcQIK4TLgda6IOqP/FOWYCXnZBCj74i+Lq63PAFYblasnrpIYUS623an+66
+	pEzdaiyQZTGAxUb+pB0+SFjte71RiznzmlxlHuHVUxPiBmU1VX8P9oXeus86lquJH7xbwojRr7l
+	QQym//TqHXeNQlM7P3yZ5eVDAtBtenwg7tAWV4eqd/Q8Hh8Zs/MMtfadYUubF4xnAOauNrHpKPe
+	7VFkx21CiWTTl03nst3VsAetAiVQckBRhvaHnauoJi4pAB7vLvPyfCeXpXZ+VeyY6DszVSMpOuz
+	Yn2JjMO/ckSxJjdBeygauwIWuXXapCUbpxicn/iVsYewjV/JN
+X-Received: by 2002:a05:6a00:a257:b0:8e0:5374:19a7 with SMTP id d2e1a72fcca58-8f210f22944mr762130b3a.13.1797493914803;
+        Wed, 16 Dec 2026 23:51:54 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a59d407sm7380947b3a.46.2026.12.16.23.51.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 23:51:54 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Danilo Krummrich <dakr@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Abdiel Janulgue <abdiel.janulgue@gmail.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Deborah Brouwer <deborah.brouwer@collabora.com>
+Cc: dri-devel@lists.freedesktop.org,
+	rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	stable@vger.kernel.org
+Subject: [PATCH 0/3] drm/tyr: configure DMA segments and synchronize firmware buffers
+Date: Thu, 17 Dec 2026 15:51:26 +0800
+Message-ID: <20261217-batch4-work-v1-0-03b589fbc5e2@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,137 +116,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
- <ayJPtwzHK0gRStfQ@ashevche-desk.local> <2026121609-stinging-audio-9594@gregkh>
- <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com>
- <2026121630-duct-subduing-f71a@gregkh> <CADvTj4psoN-jM0nW__A24TAQh71+m+=Kzy_mVUPUb3bSgM5ZmQ@mail.gmail.com>
-In-Reply-To: <CADvTj4psoN-jM0nW__A24TAQh71+m+=Kzy_mVUPUb3bSgM5ZmQ@mail.gmail.com>
-From: Fei Shao <fshao@chromium.org>
-Date: Thu, 17 Dec 2026 15:44:02 +0800
-X-Gmail-Original-Message-ID: <CAC=S1niTm833gO1aq84Orf7fv2z9-EN1q12=i+EdShNe_6bemA@mail.gmail.com>
-X-Gm-Features: Aa3M54qSn26bqxpa9OVXhV6EhLF__TqSiQJW7LhDDdY3EJK99m3dIXllA4ODfco
-Message-ID: <CAC=S1niTm833gO1aq84Orf7fv2z9-EN1q12=i+EdShNe_6bemA@mail.gmail.com>
-Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and DMA handling
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Jiri Slaby <jirislaby@kernel.org>, 
-	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Jisheng Zhang <jszhang@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>, 
-	Raul E Rangel <rrangel@chromium.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Crescent Hsieh <crescentcy.hsieh@moxa.com>, "Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, 
-	Vinod Koul <vkoul@kernel.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
-	Ferry Toth <ftoth@exalondelft.nl>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	Tony Lindgren <tony@atomide.com>, "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, John Keeping <jkeeping@inmusicbrands.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261217-batch4-work-d702039ac7b1
+X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 1:32=E2=80=AFAM James Hilliard
-<james.hilliard1@gmail.com> wrote:
->
-> On Wed, Dec 16, 2026 at 9:17=E2=80=AFAM Greg Kroah-Hartman
-> <gregkh@linuxfoundation.org> wrote:
-> >
-> > On Wed, Dec 16, 2026 at 09:01:33AM -0700, James Hilliard wrote:
-> > > > Yeah, frankly I'm just ignoring these as it seems like nothing is b=
-eing
-> > > > tested locally and they are using us for a CI service for some reas=
-on.
-> > >
-> > > I have been testing with local sashiko runs as well, but it doesn't
-> > > seem to always match up well with the public version running on the
-> > > list, that could be due to different model configurations though.
-> >
-> > Perhaps, also due to not good enough testing?
->
-> There are currently a very large amount of correctness issues that
-> sashiko and other tools flag in this subsystem, fixing them all at the
-> same time is obviously not feasible.
->
-> I can easily find more bugs that need fixing, the hard part is finding
-> a good boundary for scoping fixes so that they are reviewable and
-> so that they don't trigger Sashiko for pre-existing issues that should
-> be addressed separately.
->
-> > > > Perhaps a LLM gone rogue?
-> > >
-> > > You asked me to combine many of the patches into a single series whic=
-h
-> > > seems to have made the sashiko bot more prone to picking up additiona=
-l
-> > > pre-existing issues in surrounding code. I had kept patches split up =
-before
-> > > to narrow the scope of the issues sashiko picks up.
-> >
-> > Putting things in a series shouldn't have messed with sashiko, as the
-> > underlying issue is still there.
->
-> I looked into how Sashiko handles this. While it reviews each patch
-> individually, it uses the state of the tree before the entire series
-> as its baseline for determining whether an issue is pre-existing. So
-> in practice it actually does mess with sashiko in a very significant way
-> that's somewhat non-obvious.
->
-> Sashiko has some rules to try and prevent flagging pre-existing
-> issues but AFAIU when I put patches in a series Sashiko then effectively
-> widens the scope of the regression analysis for each individual patch to
-> effectively everything the entire series, even when the patches are not
-> particularly related. This may not seem like it should be a big differenc=
-e
-> but in practice it is as Sashiko is so good at identifying bugs.
->
-> This widening of the scope is particularly problematic here due to there
-> being many pre-existing issues in this subsystem and also many existing
-> issues even in other subsystems(i.e DMA subsystem) that then get
-> flagged when the regression analysis for each patch is actually being
-> done against the changes in the entire series.
->
-> > The point is you are "churning" out patches faster than we can review
-> > them, which implies that you are not actually testing them and they are
-> > being created by a llm, not a person :(
->
-> Avoiding this is exactly why I was isolating patches as much as possible
-> and not putting many of them in a series originally. It's significantly m=
-ore
-> difficult to avoid Sashiko related churn when unrelated bug fixes are put
-> into a series due to how Sashiko works. It also greatly increases the
-> quantity of patches on the mailing list since I'm then re-spinning an ent=
-ire
-> series even if I'm just fixing one issue in one specific patch.
->
-> I actually was the one who added support to Sashiko for b4 dependency
-> resolution to make it easier to keep unrelated bug fixes more narrowly
-> scoped while still allowing for stacking of further changes that touch co=
-de
-> which has pre-existing bugs on top of smaller isolated independent fixes.
->
-> I don't know why you wanted me to combine the patches here into a series
-> when they didn't conflict and were addressing different correctness bugs.
->
-> I had carefully designed my original fix scoping and patch splits to isol=
-ate
-> fixes and make them easier to review, combining them all like you asked
-> kind of broke a lot of that.
+Configure the DMA segment limit during probe, add scatterlist ownership
+synchronization wrappers, and use them while filling firmware sections.
+The firmware path transfers ownership to the CPU before writing section
+bytes and back to the device before starting the MCU, using the same
+bidirectional direction as the shmem DMA mapping.
 
-Just my 2 cents.
+This series applies to v7.4-rc5. Patch 3 uses the API added by patch 2.
+Each intermediate commit was build-tested on x86_64 with COMPILE_TEST,
+LLVM=1 and CLIPPY=1 for rust/helpers/helpers.o, rust/kernel.o and
+drivers/gpu/drm/tyr/tyr.o. Compile checks accepted explicit unsafe calls
+and rejected calls from a safe context. The final exported patch emails
+pass git am --whitespace=error on a clean base.
 
-I don't think it's a binary choice between "sending 10+ individual
-patches" and "grouping them all into a single series". Scattered small
-patches are harder to track, while larger series are harder to review.
-There can be a balance, for example by grouping them into 3-4 smaller
-series where the patches are more closely related, and sending one
-series every few days (or even once a week) to avoid flooding people's
-inboxes. That also gives some time to fully test each series on real
-hardware in between, so maintainers can be more confident the changes
-won't break existing devices.
+---
+Shengqiang Zeng (3):
+      drm/tyr: declare unlimited DMA max segment size
+      rust: scatterlist: add DMA ownership synchronization
+      drm/tyr: synchronize firmware sections for device after loading
 
-Humans are not LLMs and have smaller context windows and less time.
-What we can do is help maintainers review and apply patches more
-efficiently. Making their lives easier also means your patches are
-more likely to be accepted sooner, which is a win-win.
+ drivers/gpu/drm/tyr/driver.rs |  5 +++++
+ drivers/gpu/drm/tyr/fw.rs     | 15 ++++++++++++++-
+ rust/helpers/dma.c            | 14 ++++++++++++++
+ rust/kernel/scatterlist.rs    | 33 +++++++++++++++++++++++++++++++++
+ 4 files changed, 66 insertions(+), 1 deletion(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261217-batch4-work-d702039ac7b1
 
-Regards,
-Fei
+Best regards,
+--  
+Shengqiang Zeng <poilandgginchi@gmail.com>
+
