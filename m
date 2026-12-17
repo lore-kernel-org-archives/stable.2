@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515034;
-	b=W/tMvbElp2HuVn4QSRr9h4DVOW3JgsuZofQ1zGRkXYGN34mRU9BuZTGbOquq1R0mk9/A
-	 G//vc19vjgnpMLSRPpTJJ+Z7qDIgqGqvtP49J+bUVpe+eGs/USu9j59ZIX8hBWpMGttgh
-	 QALvhefC+haqKIrWC83oJAWoSbGqcocn5Wdpk6tyY2Vt8rUgxK5QxR9/iCZ+1OaYMUxak
-	 I6BmqZzTbOvb9jeXs4FZLlz6eVKQfisvAPYuSMY5yhxQQWUH6tURt8TV+Ds6+Fq1obfAR
-	 Tk4s2wozGJUqLhqfU/OFvpjyFCQ9BVhStHXgC58Zwev4CRnpS+O9tKkde6xi8W5EmOg==
+	t=1797515064;
+	b=N2dM7FrqNg0tjjoz6xmVsqwazxyIyx7If6KrmgSM5FHzojgbxD3fbmhSC/PxemSprags
+	 z0CDQmxlOkGXEmUp/fkS2Zmq4eUjBgK8RiEvzVHXlThDIoWaUhOBO168ocZ2SCCwc31/c
+	 +dHna+aE6MyrL3/kMWQatnMMKahdvxSl0dFzZoQXXcq7Jq16Xm0GCH49OuDMhtTva0L21
+	 VZcXYpOO0fQA4kTsmdbFqJsSEfaXMRpYo/0iYvFr+FPzqdZguXaYDUcAg5tp5VZRw91VD
+	 60PJrNFGjK5OKYWw9QDOMEJ3qPJJJQMMZ7sAOkXNkzkSYTVoAW8LIQ/G7iAa5nydqXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515034;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515064;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ikyzJL4g0Y9m3K4tzBnwYkS6J8g7r5Vi9eh8/3ShkDg=;
-	b=FJK8/ZSz+f/TJNGhlC0J/BQy69R9WEIhjt3tdGPa9HvrMnG9h/1NWe8URAnsvs+oaOJq
-	 /d2CzU5xaHLkczivv7ERrEc8Oq8WvKVPxTIqSGkt6vxtypEM+wl2hq6108jvaXdGqtiaw
-	 hhmG6TVx5CjjW8btr2nOGDp0FZ5RNzfUPoqB5wKK1+aAILbova45vAAunFBuGny1Xpxes
-	 7+64RECNXOAXINGHaBO3U9U5k0DXz07oWfKWew8SPNJzHxTD8/qU2zrFMOTPPQusTROIF
-	 kM8fyWSGhTSSBPvfol5kh1Ad1/XA9A411hYVrEdjjyGfMBZ5THgZbhG2EURs+Mi8cZQ==
+	bh=IvBykxTayGbBHAy8+PWaxfV3UhF00dZSqKfwS1aKWws=;
+	b=VLU8GLz3Ch2ZgQK9JzU6KWQFPfI+auUY4cEKalQ1m6cM+cIEup3gMb2GoxxBz4iAX/xn
+	 NKomISn6leSvQ7ReUWGKf/f0dxFxqvUZgDaMp6LX3KJYi+GKzKXipK/mTHyKoLMQSpFi6
+	 yNENZS7JgacQCiil7cHx9hb0zFzypCcI2YmiY3IlF/kFah7FuyfAtMXxWtlY1WRoUl6Lv
+	 nzBTDDDc1e/7pc8FlrbwDD8SgTXYvGqLnKcQuiJbArfIkDcExInQPtIqvuCIOu6L8zQCn
+	 /mulduie/0ev2VjfUBDoQbInB17+376RdBbDzpUioDqiPv3jTS26IPIW9wjmYUA9j9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xDzdx0xI;
-	arc=none smtp.remote-ip=209.85.210.172
-Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cLovDWZa;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97D6606A332
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:43:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A97D6606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A30B9606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:44:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A30B9606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xDzdx0xI
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e060f22dc2so368072b3a.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 05:43:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cLovDWZa
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8e23e2f6fb2so319214b3a.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 05:44:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797515033; x=1798119833; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797515063; x=1798119863; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ikyzJL4g0Y9m3K4tzBnwYkS6J8g7r5Vi9eh8/3ShkDg=;
-        b=xDzdx0xICeeVqlb7DkMr2qa9CVZsfD2jA8cia9v74B68wyMHPjWM1f1UFDseYns+u9
-         8xeejoZS2qa5CErAtWcwPOAynOrQYpMhJmnWMkeM06QuAD4EeTHXpQzzRwc8xxooxzT/
-         nq9A8TEzvaC8sive+XE3IEEbwVoeiZoMflOdP6T7Q9mNFPLiR3e5JBBpluJznlR5sUgc
-         035LXIyk1MJWfDDIOkPlHOhCu47wB+vbhwk36HhbCt/z84SrRN/s4sXL9Kt2xkJJUf62
-         FdovgPDIfWAF2RqEFgxPEFUvOR1McTBlammw9Xi2pQHcn5e8rKFa0W4YWV8L6jN8KAi2
-         sIAw==
+        bh=IvBykxTayGbBHAy8+PWaxfV3UhF00dZSqKfwS1aKWws=;
+        b=cLovDWZaAeoQIXAOTSleoKOik3orc0ip8h3cIBvFTCRoH7jnRJzrmPj4cvZj/mk97O
+         gjVMZmfVfbCNWDcDm4hieuUTzdTdvoLpNngvUgkfgXQVTVqir1UuTBmEs/eHZXcf7/hd
+         Ebzc1P/FnUKxyP2wuQ+bF8VTnjvngYavrgRZSpHO/onWG8Qm0zur95swNusPRht8esbQ
+         UnJVHn7R46O2EVXtgfsOubUQRT8c2x6A3jr9OCtJx6GNe0PGLfnVyGQBXolFDsHEophR
+         OenXHDDX1RvpCfwzfZQ26aXKoNa4XC7QEwbvkDdvHBf14AvazhSNGaGxvepw84CtShkj
+         mBng==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797515033; x=1798119833;
+        d=1e100.net; s=20260707; t=1797515063; x=1798119863;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ikyzJL4g0Y9m3K4tzBnwYkS6J8g7r5Vi9eh8/3ShkDg=;
-        b=SXKPOc/8ygeWPVMO2M329IF8uDaJJ/bzMS7az7IfXlB1P9f4ecauLYk8zTqx+sLW0M
-         t0bwU5lVoencz41uYGRKF0PoBbPvKcL8MiGN4VrIqvMz0bP6e+qv4qZbfWf2z/4FcZSo
-         lgrhqx4qlzAiXG5XJvM4bmGaXexHCiXGiNXBlybI3vkqt9UrHi+yNT1W0InNeE8KBz5c
-         ntlsz+tzxGarA5OQ9ZUqi8Zi9fn/jseMKX5Ul97owuqe+8yyamzOWarJ9h5S4J9bWh0O
-         muU3KFeLqKaLxf9kTGRP8QCynzLq8S/h0uh59sQ+VWnbmOR91LQEawE/APH8vA8oBItE
-         F7YQ==
-X-Forwarded-Encrypted: i=1; AL+hErExTdv0+EimyAZvflYrgkTZfgJKSjZTLpDhIE8jdsfMUqm+sXxioVF3uB9rWcaLLNBYihh2xPE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWNlcZlEGnlvVaTORO+GZQ30h8Lg/5K8MgFxHmvIwvHTmvGB0S
-	lrIhvH0wPWcxD77M7COkhMwE8olbImJbaF4EF/KQhqxJgxeXyYmD/YJY
-X-Gm-Gg: AZFdTZc0fKuYzIyEg4u+1sr3WBTjJrf57GrQ56xt+XOccRl+P8GgvLBLOIYAZ6EScgz
-	5wKQk2MkV/1dd6xV5X05cKYqew1KPhMm7rpdDVyGCin9zYQ4YioRFYC9Oc74PHlvfcHLO1wtkIP
-	d5iY4WuTgJyL6p+hR6Ergp3xg8LWsFD9Mjw2BRy7Z/cIBK0V+R9YouJijN6ug5Hutv3l8cwehRt
-	GtnExjIEZG3zreKAReHdJ59AYHMtJqaV9ZKoJZI6L1mhtkJEQDfasBYN9GhbO7WubHQbaHwpvwc
-	4xkFglk1jFpUhEM22SkqxhoAcOY3fubkgh4RSNPHjMShs1CutpArX5ed1ilaFqP7OHRzYE8Ga8P
-	B2nf/FHcGicgTBP1FFib4D0Roargcd+F8ida/o8Eu/vwThngt9w9nXCWVNm/5PdUhjBt1cNUv/F
-	0c9mvt/axJeLzQNumnWkzcOTJZ5L4kgmJLBXRMSelsxQgSFXMhRf5XP/Js7UMr2IHK5uuYKLOa6
-	XWnBUze64KBnn/OEOze1/IQoIODIpHmPRRU+a82R8/TMID3LuxiKpTf1/SqSxyVG2guVvVzVv6j
-	QT0hBc9fM31aFh6AN5xFhTl5xBnKr/Uo0MMTuyy7XY8EkuuD1zG15quboaNl8mk=
-X-Received: by 2002:a17:90b:4b0b:b0:3b0:d070:3c46 with SMTP id 98e67ed59e1d1-3b96fe34cb4mr1474610a91.12.1797515032870;
-        Thu, 17 Dec 2026 05:43:52 -0800 (PST)
+        bh=IvBykxTayGbBHAy8+PWaxfV3UhF00dZSqKfwS1aKWws=;
+        b=PS7FkJfz1LXydWJ1zLYe+l6yl4C2l0OMTEEk55nmsFQvSlSsyaOUU5nEEAlvnddcFq
+         IG/l1j06dFBzOp92c4jWQmfAmVqrbgTlN7itD9zA/tsg7rQgk2JlIuajh0I+LcwS+Yoe
+         RTZZoC7oqFrl8WkW1/p9yr8RR7tdi9v/Pbdhm5xN1dYRagIx+NV5Np8gSSMIWbbA3AiZ
+         MC3z3LuOAYwVFSu8Uz9ANoU0vyEQBycS05pA8v4uRIUjruMLkiTXlSB0sxVA9uaSYtr5
+         w9lnl8N9GcuJYDWag8Ek/cU99bs8ep4olPElARHn+Y1Ibt1r7dqC/YI38T57VRspwGua
+         /eBw==
+X-Forwarded-Encrypted: i=1; AL+hErFjmxRlKfqsCOzVllzr8ueF3JKCa73PsvBySbeyeaXva6N00IUHFx4I4m2PRuZ74x7GJ2UvcoA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF6lLlwXwUIRnqkxU/Qsd9FzkqKsBEk33GDYOg1uEX5y1T4/bjT
+	o+GY5i2xpNGNSBs5LbgYaDeQwQs8XWOmw9WkBPEKKLXTP3/6AFbX14bbBXz3egck
+X-Gm-Gg: AZFdTZdwOHTYcU998KjI5Bkxtj6X3voMy6d6ia1tByYtgncLCZejrN22Rmhmp0CMxPE
+	dMsa1aMe0OK2s6fOLXFpAbnlcXOuMu+CZrbQXhm+LrSYlgmKNcqCoEG3r6hnzodwUbea7MtWst8
+	TSVE8Z65FiWvuZyjx1o6MVYeIsPkLb0fRDk0sMdLeNGHr3sp8oLWxgd4E0oAZQOwkBafONBVMs6
+	MIAtPPK4gNiKVSGTXuqmcbQwh+3LO7oc9zeKAFd22U/q6ta+4Czp0+meeJjcwT707j3ZG5nenwN
+	VnQ+yeOoCX7TEw/6FmLLU2i/iMmKk692UwNu510Z84dNxaDsxlwPGgFiu5NSS0Apu1mn34lRY9a
+	NCT9YSsz4qnDZQP55mZyftM08CJv4fSx7BnK4FqQfYxMdy5Sso4sP/J7UtMjW8Na5GAdTR7oqnt
+	LlSMT3BCrME1DWwm60h6eBz2nyXKThHQvWkzNBZ2YZZUqRasKCEaHLHZBl/GyJKxsdHYe5H5Hv4
+	2OFNTW2iRQHVZeDIqP9IiA3sKBYvRpNoGgKu6cJzu9itZY3snd76YJryT3LjVrFURB1EkkXMoyw
+	I8o54hQJrutgKcxMqZ5qvx8/1Z2NV5v+i4cObyRArLS17OSizsG4xKo399sFww==
+X-Received: by 2002:a17:90a:e7cd:b0:3ac:a11a:7c7f with SMTP id 98e67ed59e1d1-3b96fe6d5d6mr1307694a91.23.1797515062928;
+        Thu, 17 Dec 2026 05:44:22 -0800 (PST)
 Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f8337sm8659254b3a.21.2026.12.17.05.43.48
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b956d1e8afsm8749619a91.12.2026.12.17.05.44.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 05:43:52 -0800 (PST)
+        Thu, 17 Dec 2026 05:44:22 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Petre Rodan <petre.rodan@subdimension.ro>,
-	linux-iio@vger.kernel.org,
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Antti Laakso <antti.laakso@linux.intel.com>,
+	linux-usb@vger.kernel.org,
 	stable@vger.kernel.org,
 	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: Re: [PATCH] iio: accel: bma220: notify trigger when reading data fails
-Date: Thu, 17 Dec 2026 13:43:28 +0000
-Message-ID: <20261217134328.119839-1-vineet789thakran@gmail.com>
+Subject: Re: [PATCH v2 2/2] usb: misc: usbio: check the control reply length against the received data
+Date: Thu, 17 Dec 2026 13:44:02 +0000
+Message-ID: <20261217134402.120850-1-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214015234.31a429e0@jic23-hlaptop>
-References: <20261213104937.232440-1-vineet789thakran@gmail.com> <20261214015234.31a429e0@jic23-hlaptop>
+In-Reply-To: <2026121458-preorder-mockup-3e45@gregkh>
+References: <20261213121629.415179-1-vineet789thakran@gmail.com> <20261213121629.415179-3-vineet789thakran@gmail.com> <2026121458-preorder-mockup-3e45@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,31 +103,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 01:52:34AM +0000, Jonathan Cameron wrote:
-> Some recent discussion (look for a thread with Matti and I)
-> There are advantages to returning IRQ_NONE.
-> We were also discussing more about when iio_trigger_notify_done
-> should be called (the case here falls into that discussion).
->
-> So I 'almost' agree with your fix, but not completely.
+On Mon, Dec 14, 2026 at 02:42:10PM +0100, Greg KH wrote:
+> Are you sure this is correct?  Many people keep trying to "fix" this
+> function, and yet it keeps breaking real devices.  Please run it on a
+> real device and prove that things still work properly before touching
+> this driver anymore.
 
-Thanks, I have read the bm1390 thread.
+No, I can't be sure. I only tested it in QEMU with an emulated device,
+and I don't have access to real hardware, so I can't show that it is
+safe for real devices.
 
-Would it work for you if v2 keeps IRQ_NONE for a failed read and only
-adds the missing notify?
-
-	if (ret < 0) {
-		iio_trigger_notify_done(indio_dev->trig);
-		return IRQ_NONE;
-	}
-
-The handler would then run again on the next trigger, so a single bus
-error no longer stops the capture. If the reads keep failing, the
-spurious interrupt detection gets to see every IRQ_NONE. Today it sees
-only the first one, because the handler is not called again after that.
-
-Or would you prefer to leave this driver alone until your rework moves
-iio_trigger_notify_done() into the core?
+Please drop both patches of this series.
 
 Thanks,
 Vineet
