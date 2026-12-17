@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=99.33.87.210
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533212;
-	b=G18oYSwdckqFI45u59639F8Ijcmjbk3ySMmNmPIa4L6q5y6aSAwfmGZJDXl5VoaOaY+x
-	 aNUhgPaaF9qnT4hSdzdet/hAp3gDWnRZb9FEVDqTwv301TuQ3rDzhWOTW/LVW0YhXfhg8
-	 OyQGTSq1X47Ywkk3LR0PPj2hABP3vb3iP4tZO71dL++ncmms/4j3TeHrZd/8ATs8WyCm6
-	 O1H7P5VdPRHmtSARHHwYFtIY+UBth54AElbHcrCM2p4rXNnValbW1MjRTRcrirYBe43b8
-	 8nErMJhpq9307aJ6DTLfb3JR1zUQp9eooBcZ4pjFsk2WubQkLQnl1ETmyR97SzxbtVg==
+	t=1797533430;
+	b=oQrX55hwFBwcmtbT8j45XrMaFweA4Lyx/DqZlVPBJ4s8hZC/gNKHTXtkGBN2pvOw6LMs
+	 xLhCzSKT6ZFq2Eltc8YNDDT5+f2gCuj5Owu5Hv2MBLeHPtdjjPIQI3T7PAVupOP5rVk/o
+	 SYv9Kjy/E4Ic9mw7P6mLWQrjEFXXbEmr1ZoVEPC3Ho4BkiiBr/iEy2ZFIFtkUY7VKvvmx
+	 CaVkZJxG7n50rxdiFJb3vgJcLvRQRSx8BPzl3NXUlCMDQh0X2bGYZY7HO/9xWiS+7nfHx
+	 xZ1uK/Jxp6Z+b9hohcijswBAO1TmLAZqMjp3qAsybTv3yZwJbZhU9pKtpBzkufOBZrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533212;
-	h=DMARC-Filter:Received:Date:From:X-X-Sender:To:cc:Subject:In-Reply-To:
-	 Message-ID:References:MIME-Version:Content-Type;
-	bh=003JSvALuw7ME7XdZzywLQTos3r+s+C0Jl2XZJ9iVNM=;
-	b=yXB4+YnDHSx62Bu8/ooFJPY6wui74tB5Attj8oqD6e4w5qztoGkb+MAZNr0nrzh902/S
-	 ZRGHJjBRBsn7H0U/bn5fgMEr2CMWPJhLrZQ+zmKl7bw6vIBPezeLGcZ0HiqK7+iw+aMci
-	 EzEjIufgvZ7DzTyxJ92Tr9eS6A4WJPVuxtI1VV+5ExFk1YgdjkSzAuO9MjHNhgzNCAKP6
-	 C1yiz1pkZPhG6aLsVxlkRc2So2hMc9YQrdr1A6ZYilgI2NvEtiYzRQftJvELPNPBY1yYv
-	 DPKxgUFB+SQU9hxB2C/FuY+Jn4INXag+UuGez1b0vHWt4GkqeI1mW0Jh8Ornpt7JdAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533430;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=/s3lVcRXltroLRPshxzSNoWZccqxnXvb70TVoj5e8+A=;
+	b=Ukzp1JW3BidRZZD98pDvfvT1i+qFC31oduppaKIyFUNCLSZoj4g7zz308GB3V5Z9LCTB
+	 PVbsSvR9or+kevRadTHc6hKfUnfR4zOfYSeGsSp0HWKjQn+Fw5sqMcwmiwTQ815rCjDr1
+	 t2aL5kTGY+NrVzBQ/B97Nz8wKgtDJ/ifO1gotBYmIhjlEUvT355c7JwgMUZeOD0TdgEc2
+	 sHhsGmrqe0Z5WHUDup4Cg2NwOFer2S4re2J0CL9Jfqm3LMVrQvkyJxZPjcJXFgcmwhaVw
+	 lfuIPqAMNAXIWX1aMAGzv1IWdz+uRNI9BSUfJbenUqTFj/fkiDLrKfi7mhoE+CSUtlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=aaazen.com;
-	spf=pass smtp.mailfrom=aaazen.com;
-	arc=none smtp.remote-ip=99.33.87.210
-Received: from mail.aaazen.com (99-33-87-210.lightspeed.sntcca.sbcglobal.net [99.33.87.210])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUGD5vgg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C389606A323;
-	Thu, 17 Dec 2026 18:46:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C389606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=aaazen.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aaazen.com
-Received: from localhost (localhost [127.0.0.1])
-	by thursday.test (OpenSMTPD) with ESMTP id b538d82b;
-	Thu, 17 Dec 2026 10:46:45 -0800 (PST)
-Date: Thu, 17 Dec 2026 10:46:45 -0800 (PST)
-From: Richard Narron <richard@aaazen.com>
-X-X-Sender: richard@thursday.test
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-cc: stable@vger.kernel.org, patches@lists.linux.dev, 
-    linux-kernel@vger.kernel.org, torvalds@linux-foundation.org, 
-    akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org, 
-    patches@kernelci.org, lkft-triage@lists.linaro.org, pavel@nabladev.com, 
-    jonathanh@nvidia.com, f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, 
-    rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, broonie@kernel.org, 
-    achill@achill.org, sr@sladewatkins.com
-Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
-Message-ID: <7fbae113-5c90-209e-a243-b091cd91724@aaazen.com>
-References: <20261216145305.510565757@linuxfoundation.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE05606C9A2
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:50:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUGD5vgg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E39B21F000D9;
+	Thu, 17 Dec 2026 18:50:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797533429;
+	bh=/s3lVcRXltroLRPshxzSNoWZccqxnXvb70TVoj5e8+A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=UUGD5vggciCzdVoHZAyUnKmoUUavSinECUGYZhPOBnDKQG50FnIDGD3BEYuEycZVd
+	 s82dUvOqW6JMygRrXepeqhP6CHFVd8EWlFY7RGEGdNkHiL6cyh/nwYb9ekdmzXXVBq
+	 //0epTTK1bJXWH1z4sWyema69OTffe6/2YBdex72MAxHEcKx0XRgUh6qEDLGmDxoCK
+	 vUiIYu7EBZVI4e3T/9uFXmW5Y4lR/Ory56RBzNMPAg+ZvOjLf7AmgRk05WQiwlSm3m
+	 tk6/ZYk1RyqCw4u5/JfrFXW87RBH2z3GOt1B3EjPqTZ2MNpm1ExCGt2ZPRJjaWyBdQ
+	 cWr7EDN44sKew==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Usama Arif <usama.arif@linux.dev>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] perf/core: Don't let BPF programs read an uninitialized sample address
+Date: Thu, 17 Dec 2026 13:50:27 -0500
+Message-ID: <20261217184929.3612452-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121650-vibes-snowfall-a587@gregkh>
+References: <2026121650-vibes-snowfall-a587@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,26 +60,61 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026, Greg Kroah-Hartman wrote:
+From: Usama Arif <usama.arif@linux.dev>
 
-> This is the start of the stable review cycle for the 6.12.123 release.
-> There are 747 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Fri, 18 Dec 2026 14:51:45 +0000.
-> Anything received after that time might be too late.
->
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.123-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
->
+[ Upstream commit c9ef606bc68a7bbbaa5fc9cef968a5226c12a283 ]
 
-Tested on   AMD  amd64 12-core and 4-core                systems
-and    on Intel x86-64             4-core and x86 1-core systems
+A BPF program attached to a perf event gets a struct
+bpf_perf_event_data, and reading its addr field turns into a load from
+the perf_sample_data the sample is being assembled in. The verifier
+allows that load no matter which fields the event samples.
 
-Tested-by: Richard Narron <richard@aaazen.com>
+perf_sample_data_init() used to store the address unconditionally, so
+the program read 0 when there was none. To touch fewer cachelines, it
+now stores the address only when it is non-zero, and
+perf_prepare_sample() fills it in only when the event samples it
+(PERF_SAMPLE_ADDR, PHYS_ADDR or DATA_PAGE_SIZE). For all other events,
+including context switches, cpu-clock and hardware counters like
+cycles, the program reads whatever was left in that stack slot, often a
+kernel pointer.
+
+Kernels built with CONFIG_INIT_STACK_ALL_ZERO, the default when the
+compiler supports it, mostly hide this by clearing the struct on
+function entry. With INIT_STACK_ALL_PATTERN the program reads the fill
+pattern instead.
+
+Clear the address before running the program if nobody filled it in,
+the same way the SIGTRAP path already checks PERF_SAMPLE_ADDR before
+using it. Events without a BPF program are not affected.
+
+Fixes: 7b0846301531 ("perf: Use sample_flags for addr")
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/20261119211235.99805-3-usama.arif@linux.dev
+[ sashal: Adjusted context in bpf_overflow_handler() because callchain preparation is still inline. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ kernel/events/core.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 3ccc9b2110f09..05a306e302439 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -10302,6 +10302,9 @@ static void bpf_overflow_handler(struct perf_event *event,
+ 			data->sample_flags |= PERF_SAMPLE_CALLCHAIN;
+ 		}
+ 
++		/* bpf_perf_event_data::addr is readable without PERF_SAMPLE_ADDR */
++		if (!(data->sample_flags & PERF_SAMPLE_ADDR))
++			data->addr = 0;
+ 		ret = bpf_prog_run(prog, &ctx);
+ 	}
+ 	rcu_read_unlock();
+-- 
+2.53.0
 
