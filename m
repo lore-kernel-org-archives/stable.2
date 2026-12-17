@@ -1,106 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.19
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797545737;
-	b=HCHKSkKAH4V4S7WT3s1pcaDETSUCSIilIt50n8yEGTMpbZMkcqnr8dCLl84Apn8Z5Ehd
-	 i5VxuHppQpGbh/uTRujYNKUXXHS0IAJKcUNMXbvKh+3UQkClYfPLPEt0d+alt5wqFdzow
-	 iFh9wxB4amvPfjiXRp8Sg4qwwCebv8ihTVw0yCixyX7FthMvj/JsaZg1ILpJxTmqRr/D9
-	 C9D/BzkKKBi70j9Z7DVrd8vlJsFGcVAU/swBzbJDfe2RuTnhqHvPpi2IT0gXLNiZL+DWg
-	 iAKozr8qOdTmOAR91mEdeU1dnqcqu2TR1ACMqlcoxMq8WyVAGayWPXEk0BAlVP67E2A==
+	t=1797545744;
+	b=OM8yJGT4CAUpHHMc0MjntsGbRucoDg4jvulHaGD1MKgVfu94N8/LwTrwNW6V993V+O5q
+	 Xa5UM0OCNfJs6lETK3QbGLqPamQcwSx27yJ6T+JbCVIprsX9+43Xhd4t+uHXWjrK564DK
+	 wGURrNB7jOcBEapnj519Jcj4eJr9TQbdRLijg9MJ2VGD1tjGdYcIdAnd8OpiJPX95rYKC
+	 blSnDsLyeNb235H3JVyFCoiXwk2vgQtPcDSpYYDuocpcIvLq1h5pU6R2hk1dLFlB13k0j
+	 2Rcvn0U9E8XaC7g/Bmq5L8WoMNqBcor9OxDtAPztXcSeGGYPd4Mi8x+TBUZ/YNbuXfA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797545737;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Mailer:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=8jyYwdmW/pdyrqxEYHJ5AUki9z9JF+ng0u8tEBjfHDg=;
-	b=o1FE8n4nBwlfBSb+Dp2WHx3fgA3zP3O1M8ZiHqRM81QWZguZAaXr4JtMY/rq4g0Qmi22
-	 XQ4s2UvrOw88VOjYYdKDa3ygbnSXG2B4IAxy8x7ZAGBdpLM21QnODfRsgB53DOp5fgTMr
-	 Qv0HVB1D8Kk8RoZDpPwVq8vihArpAoTRDsTcgIYqJAvnLxpqE5vKDUb76c4FgfwngrAby
-	 y5aZXUDU98Lyav3Dl2kTOaGFz5kobdje+Ukyl2bNVRGhTUv60P3Yx5e6CDDZj+IBZ+avy
-	 KNEUbJKoNlgJ9p6384oc1h6fJh38D2OJcRZsRUa9Jed4jkqb31iDRLeeJpg4UKCIcHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545744;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=6ZqkEhTAQbqUACRZy0YT2SkccERcwfxYoIx3mGzDm2s=;
+	b=Se8WQBreES7otgSAFvFE09X3gXvn8IUlh3ODboS9bf7e6zyX7rLA3v6adpOw2DECyIdE
+	 D9CjK0XmX6lcmTjPjxEptjcJ0HlVSsy4qIGQIfJdZfPhllquclCPvZyUZhAg//uis7aQK
+	 uFUrEAGmcFIaG0tDfX28w7OpYegdk94Zi+C97LcxO7tyoSxIOYvr+tDSQAysrwuunQhoe
+	 /5vDRLPuLAvLn5JV/22QhQOCtA+k24EJwwyRzSQCj/6hfdCpzBsPqJX3enL5NC83og2bc
+	 QollPNdCKigImaxfSHjsmJZjocpKf8NDM4Y6Qy4kH6Qjc9qDX165qrnljyIXXYW++kw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pqq4CS2Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="W8CeIF/e";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.19
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010019.outbound.protection.outlook.com [52.101.61.19])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E78BC606A334
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 22:15:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E78BC606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39FB8606A68E;
+	Thu, 17 Dec 2026 22:15:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39FB8606A68E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pqq4CS2Y
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b931543721so799187a91.3
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:15:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797545736; cv=none;
-        d=google.com; s=arc-20260327;
-        b=q1OVGqrXiMrhdWGgAqL8viBgQiLArpKEkMylsI+b1iIqjUtVReMprGY4aYvx61jpGM
-         ev576Gjzl6aW5kW5TGTMvCwzj8lYCcZVEOhVerVWEFDYBdUjRQD9lKYl6bZyUYMJp6vT
-         7QcMO71NAx3lsAq1wuL03wSVklh1KKC1Ro4rUhJ7VV98Rbzw4zQLyx1p3GJrd89uLfhA
-         ocpMDmDkOHM3YNNIHq3R5HP7yIg/WP+evHaC9yYcsKlSSQgmF81S8G29/4hMrVLweNRo
-         6up+bCfiXQ9GdSx3m/uHHhI+75hp/O5nsw3EjlxpXXG4Xjm3GmFMjNONrzGgxZuv8bJ9
-         2p2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
-         :from:dkim-signature;
-        bh=8jyYwdmW/pdyrqxEYHJ5AUki9z9JF+ng0u8tEBjfHDg=;
-        fh=ZnbZTu/MrbYeZMj7B39ZA3RWba19XnAkeoJ685E7WKs=;
-        b=GEBbtFV8iDLC1MUwH9DXuSfLhrCPgsV2jy2LVPiGovVHK2RTBrm6wsexzqTnkM8RAz
-         m7TQqTjrr7/8XAAS3QH3/fs2FW7j5EJ13nONBl3kJyFsPcG+GiLreLeeecHhYS2P6hN/
-         GICGQO2AKZYSMzEPTUqRZalcU9Z+Kw+7Bddoovii+54u2tKhhRABOplOHjErzNKXHfZ2
-         Ph2uelawhvXephu0p8lhKsQhbdMh2MNwS6nRHwxV8s7M7uI43fynO8lRPiH3ltnjsYaV
-         M3XWr4ui4oSy/TOj5npeZCaDz40EHVqkB1H2UHmuKw+pzOXeNhYSvWd8i5RpuSzwRmZC
-         K7+w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797545736; x=1798150536; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8jyYwdmW/pdyrqxEYHJ5AUki9z9JF+ng0u8tEBjfHDg=;
-        b=Pqq4CS2YyHc2voiqHnIqa8NidtuhdwgIaFUIBTRxL1BPWL1dH1ZddCCCfxLaxqzZUQ
-         5Zpx0Zq93i6BhVrUDnXpDUQrTl9h+VxxOZijUA6CHwhh1XhB6TSenK90TwjwiX+5wAP6
-         qxDOvN+sscTXFkqo5A3VhlK/WLjnCP0QCyFN3xTuqVl0u8FH6vbzH7luRe2t5TumNoKI
-         wX5mWVPQpf+9Hl/9Br1Bo1L2STGYcZzos+6Qk8Fr+tIjffYbbwnb1id25oKBMewPbQoX
-         aaH5AAQWOGWAkQIk3B7YOHFklo1dMbUq4D6//ThsZ2CzC6wpc2r/AMf/Q+Htyg90/XzB
-         ll9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797545736; x=1798150536;
-        h=content-type:cc:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8jyYwdmW/pdyrqxEYHJ5AUki9z9JF+ng0u8tEBjfHDg=;
-        b=yB9DCFq8Te2dXmmBQ/QEHHSt8m5Dqsv8ljT4/3bzhPQXtDm2h7bPmoJnYJLsYettYp
-         /ZiXixPlzQWFlIAbcA9XsAJscl1QzhatGah99c0lDmj/4UvjUbWrztIA6vjSJuFyPahW
-         Fevj7IemvmSMGMeFt87cTj/eVsaC2JaSFVTAmNTaxPVe0CDwjddWFt+XBjR4tLNkvNka
-         OlcEcbQPgGFdjWTemtlODwTUFdPwC0v9srjsFKh6d1/rb/3nOxuVFoEDGsZvIToSoFco
-         8bKaxZ7y7+Ur9BeGwPxmZhaMb97qbTUt2bm1YX3b/Uf0vTnOzp5eVcpAHkXxpBehcmtP
-         ByUg==
-X-Forwarded-Encrypted: i=1; AL+hErHxNFIcNa2RdLM1X4WNzLSG0PtHRVWQTwNKTr1QNd3TvTtVuwA/blVY26szYfJc7sQCy6zKmyE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG7TEAUEkkKsHIor/dvI/YzEQdmiE+dX3crSMSB0CIwypWx09lm
-	Z0vQ7GaDgYQiF+lWovmCPyw2xBg6qBmEzBQIWaw5M7gFGBiWNoVX9nIXgBpE0hoQn95NgN61D57
-	ApemVkjw35eN9RcDjDvLUv8vGRN8KeVE=
-X-Gm-Gg: AZFdTZdlXM/gXV0sRRMIIkapWAiM6qBqlN4T+w2VkuSVrLY3BXxEp6XZdR7oIDRbSc3
-	uRZ+J+ea54AE4GADupDA504s25Mp8lcN+v0hFUPAilTjf20cwdeV8QBCS2vkmXLMCQx4udok/4l
-	1qrafxIra+QKxSXKt/5yf9DqEU0tzIhW8In6naFzUmX+Yzrp3evb8zCe3PpBNqO6qxJyO2bxoCk
-	5RW4XrXqHepD8+uq7VlYJnFcjxovPpD93BNz2l5GkPM/ghRgBHvIr/2E9+bPBNcx2vj4cANl5eo
-	iigwg16j/GM+wH9ZKYkZc9e+qLV+xcCNTYDImQ92xGeGR5lkSMWlq6v/WWvKuz/VMXrmfDjECMD
-	S6uiv+PqEXPnKypMpRk1XVH2891PVcVpRpR9F5RHWQnYgCLpdwst2lpXzxE7vGNBZN4+rWn1oO8
-	ulsPqo
-X-Received: by 2002:a17:90b:2f0b:b0:3b5:776f:b4e8 with SMTP id
- 98e67ed59e1d1-3b98f6decd2mr71315a91.65.1797545736284; Thu, 17 Dec 2026
- 14:15:36 -0800 (PST)
-Received: from 697753085301 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 14:15:35 -0800
-From: Jialin Yang <zeshimengxin71453@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com>
-References: <CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=W8CeIF/e
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ln/Lm6N6s75lJMpBgUZzstu7jFwixmDtWF3oeANXTxX5Xl807P1UqEUAZ+X7YVkj4QaVJX32x2Ne+JzWHChA+VpWZ2iQ1tQ2WFVgGtKM0KIc7UvFYwMcwGizxsHOnESRh1Xn1Xlmmc2b0rtQTP+vBPJ2IHGCvVbW+Dd7LV5NS5rHaYNtV4ksWt2VOTuvqMA3fDMmi0wwEWTUTQPANDAguWQrzMyTUYmQxeqnf2ETu74vU4Ayxmmzi391/oPEN1pDEhZw9hWvTr/LkxrM6KWohmnti22ZzEmZ/pLGMkgyt/fXhHLUY24TNe/3FDHqhIRWs8NPiVYV62yAH3qwwgTvsQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=6ZqkEhTAQbqUACRZy0YT2SkccERcwfxYoIx3mGzDm2s=;
+ b=PrzG7lEP+tw7ne3uBbFs9N4ck3lRQGDAVCAz9p450N3aM2UC3tO5jZMHI3FiMMoDZOvRY9qf+V5jVrdWMwtQddIRU9XYlCp547UcQJGrnMPDgdGsgw0elI8RrMLJa19vECECXVL4rlesUXBkJrEQFNNt4qq6uW70UpwC8SR20qGlQh/M6eotsxsXMrtmygyHfSJ0HD3JNyMw5pbf0ZXIqnARngBaS2GvVHfCpElu7lMNkfmTEvgYMPaNCMgvU7Z8zBzPMk+uvgmDg7SKbptOHAD7eZz0iLiBpgDEkxy6Tu6zgQJUwGSQkvrUCw9HTGwy43lWT7UyeRD7lXXlFpfU8A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6ZqkEhTAQbqUACRZy0YT2SkccERcwfxYoIx3mGzDm2s=;
+ b=W8CeIF/eIyU1e8WMpPx2CLStCIYiX8kh571Xr1Cpuw67/v3RlMslZFf/i5UI/XfYL0totp8rnLlYjpffdYQBZmDF7LSfBUiyTV7ET5okUCqHr6g9X3XhttQFLvooTCqK2hptVLw6ByvfX2V6pb12kuEezscdM6jxOC5iaUXBNWwF73Bcxg/V81u3emuXiJwKami0SZbciv1ZY1qSDwhKyplTk6+Z6j7v+KkMUO0evpfXyQP+SyBSPgws9SD+Trpa8vDk0/K1/p/HLM9MA70Vlu3mqlCOTDQra82iRb2quTATqJouXgmGYnTmwMFZN/TwNOzfz46ZMV+aGe2sNDQ7AA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA1PR12MB9739.namprd12.prod.outlook.com (2603:10b6:208:465::9)
+ by IA0PR12MB7774.namprd12.prod.outlook.com (2603:10b6:208:430::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 22:15:36 +0000
+Received: from IA1PR12MB9739.namprd12.prod.outlook.com
+ ([fe80::769e:ca66:82fa:aaf7]) by IA1PR12MB9739.namprd12.prod.outlook.com
+ ([fe80::769e:ca66:82fa:aaf7%5]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 22:15:35 +0000
+Message-ID: <033ee89b-1074-4624-8846-062c53cc3b79@nvidia.com>
+Date: Fri, 18 Dec 2026 09:15:10 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/28] mm: various (non-urgent) fixes, part 4
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>,
+ Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>,
+ Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Naman Jain <namjain@linux.microsoft.com>,
+ Michael Kelley <mhklinux@outlook.com>,
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org,
+ linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216230418.a0b8c6d572679fdecfea72ef@linux-foundation.org>
+ <62134689-4849-4757-92cc-0aa7956988f5@nvidia.com>
+ <20261217140256.cb28653c1a4c99cea3d8c4d6@linux-foundation.org>
+Content-Language: en-US
+From: Balbir Singh <balbirs@nvidia.com>
+In-Reply-To: <20261217140256.cb28653c1a4c99cea3d8c4d6@linux-foundation.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: ME0PR01CA0048.ausprd01.prod.outlook.com
+ (2603:10c6:220:210::19) To CH3PR12MB9730.namprd12.prod.outlook.com
+ (2603:10b6:610:253::9)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -110,187 +135,94 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 14:15:35 -0800
-X-Gm-Features: Aa3M54qOCMbuAQfjCO2-MAYnsdCukMwjPE2KBxrVVaRbFYQZfN9K9YloChz2dwE
-Message-ID: <CAJ5MVFKLGvT-001BqJPoSZM7cScd2mNL0PTMvj3LJCubhV8Onw@mail.gmail.com>
-Subject: [PATCH 2/2] misc: fastrpc: release unused remote heap on reboot
-To: Srinivas Kandagatla <srini@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org
-Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, Arnd Bergmann <arnd@arndb.de>, 
-	Jianping Li <jianping.li@oss.qualcomm.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA1PR12MB9739:EE_|IA0PR12MB7774:EE_
+X-MS-Office365-Filtering-Correlation-Id: bf21f8e7-ee42-4262-6f4d-08df5c8b453e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|10070799003|18002099003|22082099003|261026121527099003|261022105027099003|10067099003|261022075727099003|261028144727099003|261102123227099003|261021121427099003|261026140227099003|261022113327099003|56012099006|5023799004|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	H5+VOzyD8gWRRMDm6Wi33QiuOlNf9ZRPfNJKu3bqzvggP5jbz0bKgnoXecZ2cdfbLOOpN0Wmj0iVLvkiuth7bIeaG+8DKcaa8wZCjpKtqym/t3td3f7RyBuef65OZkERv2Bx5/erx1Df/ObgfB9+n+4H4QkEWZk2sbp1JA22cIM1Yw92kaB9WS+ZBZgjGwtprXfowlotvsiIlqMNAyzE0SwdyHTIIBydJRXww4lJ86HlOYYEVAdCLojDhnlLHR3UvsX9JR8ONzeEAuk5OjuDyNXRNQgOLvJQPD16xSJ6vtTJVQyHP+v18J/jBPunyxzcVDzHyjd2M4gAHtQHZOlvvS773kge8/kp8iOOQgeA2UZgPS4+8t6eJOfQYeA9TqbqniZXsmRX2HROxdOogbA9BjSFxFY2hVUIdAS30ICPJtIbSXthfXzPFzgZvvKhNMDt2jx1mICi3sEEt+tvtMhjxUzB1etFdiQklp4LlU7EzYt042LAM0kVZHiqjK3JsI/BTwJUFqplaIP6H0SIMjH172pNk+lDpWzYBfMiO+3IrnM3xE1U5lbqZ2H7pj8ZWxQTSyystfVURFDAuw6xTj/AD9fWhHIN5xt2Ps2pyr4sHtjxavctI4ci3xYlJwHUR0rnJb7t4tL1uT+Fo98B5F2edvNZ8oR/4YQodGCGZNiXGB4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA1PR12MB9739.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(10070799003)(18002099003)(22082099003)(261026121527099003)(261022105027099003)(10067099003)(261022075727099003)(261028144727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261022113327099003)(56012099006)(5023799004)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MG14cUk3Ky9JVnlzZ2pPZ1VSWUFvYXVhYVpMN0trTGJYMU9rS08zZUxJY1hq?=
+ =?utf-8?B?dG9YVmpoL0FlS0tncnh2U0xoMk9Xd3NmOW9vWW1pRnVGeFBibFI0VVJCZ2R5?=
+ =?utf-8?B?RzBwU25tV0l6NVRCVlZVVnlZVC9pSWo4d290MUs1c0lYZ0hzOXBabTY0Um45?=
+ =?utf-8?B?dFozaFVuOTgvY25PS3ZBSGdMSVF2YlhwT3Q4bHNBbFJFQ1U5MlRtN2FiTmdG?=
+ =?utf-8?B?RGIxbHlCcXEzSGl0cHdkS3JsYmhiZ2MxUU9CYXJ4UDczQ1Z6TmRWeGV4bE45?=
+ =?utf-8?B?RURyd3ZEcWNFYit4RFNyU1FPYnFBYy9TR0pCQmZxd2N1Y0g0OWEzQmxzMUY2?=
+ =?utf-8?B?MXNvR1VPd0Z4SDR1dEs2V1NNRWdpaHlmclNUNmdSNUE4ZUx5MEdSMzhOZzlr?=
+ =?utf-8?B?aDlpblNXLzNlUzcyQ3QrSTAxSU1wUzEweTdIZ0lmcHpvS0RQVHU2SVRrMmpj?=
+ =?utf-8?B?Y01VWGREYU4vWWFIZm0zVFBIdXdFcy9wcmNRRG90S2d3dFlCZlBiR1lYbWll?=
+ =?utf-8?B?S1RyYWIvbmxCSlg5VlNlbnVEaXVsVC84NzdrL2JzS1Y4YU94aXZtQU9BMUQw?=
+ =?utf-8?B?cHpzV1FCU1B5SndDUlg0cmR1SXU5TmZ5b2FhYk9pYUhIYlAwU2t4emNWUUFr?=
+ =?utf-8?B?WXpJVjd6MThxeDh6cG1Nck5YSlBzR0JaOWdhVWRUelpBM0hRK0t1a2R1ZllX?=
+ =?utf-8?B?UVpnU1ZyK3FiUVFMZ2IrejA1SlA1bC9Ca0lwRU9oc2Q5Q1YxbmxoT3lwRTFZ?=
+ =?utf-8?B?aDVUM1dRM2ozSWUxYWdXZEtQZnRNZTNKTm1CZ1B6ZlBGMW5SR0U1R2thYnhj?=
+ =?utf-8?B?bEpvcUoyY2JndmVJWm40Z0ZRam9UZFVCWmcyaVFycXBkczFYRmIxTlpQYmdN?=
+ =?utf-8?B?RU90U2tvWjc2NnZwbTlTamxENWxuRGxEMjc4N0FhMzZTSnpKQnRzUklSL0ZH?=
+ =?utf-8?B?SndNenRMd0RrS1k4eFJSUitVU3YxaFZBOUV2SlJ0UndxRlhFMGtiSEJPOENE?=
+ =?utf-8?B?K1ZNN05pUXRrV0dHSTYrbXdYOFV3UGxVc0RkOW5oSHg3VXJRVzdyZWVqbitO?=
+ =?utf-8?B?MmJJc3FXWWUrK09xNTd2c1dKOXdsc04zSmFlVEFoRVdiNy9CTlhoem9jUlNk?=
+ =?utf-8?B?ZWxLRG5OLzEzREkyZlM0eEFWZ08vTDRHa3VHQXZ3TVJIbnNXR2NYc25OY2pR?=
+ =?utf-8?B?bWtkSFVMV1c0TmZEdkl0aWJvTWxwbVZac3pZN2JwSXhFTlZodUJkSVdsMW1p?=
+ =?utf-8?B?NUVJcURUb1Y5ZldZSnRwN0lUVGlKSWdZYk1GR1pxZmpBYlRjWmozSWFmQ1Ba?=
+ =?utf-8?B?cWc0SmplVkVNYkpNRDR0TGZMd1JuT2pPVkQ5cTlVbjNDOG1tRlpvaWZDa291?=
+ =?utf-8?B?SkQ4U29KZG5xZWIzSG5aRnRna3BBa0JPM0lNbEdiVjVyL1lMZGcyMTNzYmJk?=
+ =?utf-8?B?Qll0dzNsRFVrdmpoQjJBREc3WGlHWW9UcUFkOS84azB3Y0E0cmRWNmliVm5M?=
+ =?utf-8?B?MnFER0lLUWVDL280VDdzT0tBYmc1WmJXZ1VaTVBCZXZkRjNITmJ5MHQvODFD?=
+ =?utf-8?B?c0RJOGljMm1VSXRURFJjaHhTUlMrcmFMckk1TGh6MzJmWUtnd2J6c0Rmb1lo?=
+ =?utf-8?B?NEwrM0xyTW5XVDVqRFhWL3pSNU1tZFY1NUJqanQ1SXZodVRlSkM2Z2ZNcEZl?=
+ =?utf-8?B?eVord2k3UHdZTklrOTJHSi9aME1lcHhBTEp2c0xjNUhtMFlLKzVaY2FLdnM4?=
+ =?utf-8?B?OE1UNnpYNEJzMjVON0Irdk9MOVZuSnBaMzN0SlJCTnAvb0lLQzNSTTlmM0Vh?=
+ =?utf-8?B?NnFhOGxQTGczTG9sb3pqMitZV3JlaWFFc3ZXaTQ3SzV1TFU4SWV5bit2Y1k5?=
+ =?utf-8?B?TkR3ZUZobkVnU1BXbnVqUWdlZk9LOEwvc2xyTG5zbktMbC9GWm5hd2I0T0x0?=
+ =?utf-8?B?VVpOd0lhZnc4OUNkUEcvZUtTcTBoOTlGVVBXbURKemJ5KzBiaGpRcjVmVWtB?=
+ =?utf-8?B?b0VRbE1HM1kvb2t2cHNuWGIxcEZBbDVUYVBCYWUwMFhXdFJaNHowQm1DdnZz?=
+ =?utf-8?B?ZXlUVGFkTTRLakdqYzlLWVZ5WWhNbEZOVjF1cTRZK09sY3FVNkdBVCtPTkwy?=
+ =?utf-8?B?dVlKcE55WFVPaEhDV3RTai9vZ1Ixc0dDK3lSUUdIb2JiRXlCMGdKcW1mNCsr?=
+ =?utf-8?B?V1drQnJ1TDh0TFVWZW14TGQxR3V2YVZRMkJCVGxqQ3A1a0Z6MmIrMStDU0RY?=
+ =?utf-8?B?N2s5VHpCRjVqTjhTSmpBQjNjZm1EWDBwMnB2UVBkTjlFTFlwbi9XOWtkaFBX?=
+ =?utf-8?B?cmNkUDNONGNOTldYc2NNYWZNVVFaazNMMU5vOEFhUDNrL0hRQjFGVDhEUG9t?=
+ =?utf-8?Q?P2i7JVCzfBs08Qq0z5P/qfeZrG1PYeSVbiQ9ab/JeGZaO?=
+X-MS-Exchange-AntiSpam-MessageData-1: hpBuePbYJ3Vmgg==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bf21f8e7-ee42-4262-6f4d-08df5c8b453e
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR12MB9730.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 22:15:35.2045
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CIzB9IdD/LTvtI1gbyRtVWtemR0eq/KdOezlht46+ibSymBREuk+qVlUdLAJko6AX1URm2l4TNO2i/hN87D1Ig==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB7774
 
-fastrpc_init_reserved_mem() assigns the Audio PD reserved-memory region
-to the DSP during rpmsg probe, but driver remove does not run on reboot.
-If the Audio PD never received the heap address (audio_init_mem is
-false), a warm reset leaves the XPU assignment in place, so the next
-boot can hang when the HLOS accesses pages still owned by the DSP.
+On 12/18/26 9:02 AM, Andrew Morton wrote:
+> On Fri, 18 Dec 2026 08:54:29 +1100 Balbir Singh <balbirs@nvidia.com> wrote:
+> 
+>>> Performance: no change beyond noise (within about 3%) in 24 of the 25
+>>> measurements.  GUP-fast over a packet ring, whose folios have no
+>>> mapping and so hit the check added by [11/28], took about 405 us per
+>>> 512 pages with the series against 190 or 370 us without (bimodal
+>>> without it, cause unknown).
+> 
+> This slowdown was bogus btw.  CPU frequency changes messed with the test.
+> 
+>>
+>> Andrew,
+>>
+>> Thanks! I am wondering if it is worth converting any of your lib/test_hmm
+>> changes and other tests into a permanent fixture, do we need a new security test
+>> suite for mm or should we get a new updated skill?
+> 
+> Sorry, I'm just not understanding what you're proposing here :(
 
-Register a reboot notifier that returns the region to the HLOS and
-frees the DMA pool allocation when the Audio PD was never initialized.
-If audio_init_mem is true, leave the region assigned because the DSP
-may still be using it.
+Just trying to see what it would take to reproduce your results and it can be
+automated via an AI skill? I assume that the test bot wrote new tests to check
+for security issues?
 
-Detach the cached region under cctx->lock while checking
-audio_init_mem, and recheck the region under the same lock in
-fastrpc_init_create_static_process(), so userspace cannot start handing
-the heap to the DSP while it is being returned and freed.  Unregister
-the reboot notifier at the start of fastrpc_rpmsg_remove(); the blocking
-reboot notifier chain serializes unregister against an in-flight
-callback before teardown clears cctx->rpdev.  Register the notifier only
-when remote_heap_size is non-zero, so channels without a cached remote
-heap do not register an unnecessary global notifier, and unregister it
-conditionally when notifier_call is set.
-
-Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory
-for Audio PD in probe")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
----
- drivers/misc/fastrpc.c | 56 +++++++++++++++++++++++++++++++++++++++---
- 1 file changed, 52 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index a0249f101..a95c5429d 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -16,6 +16,7 @@
- #include <linux/platform_device.h>
- #include <linux/sort.h>
- #include <linux/of_platform.h>
-+#include <linux/reboot.h>
- #include <linux/rpmsg.h>
- #include <linux/scatterlist.h>
- #include <linux/slab.h>
-@@ -326,6 +327,7 @@ struct fastrpc_channel_ctx {
- 	u64 remote_heap_size;
- 	void *remote_heap_cookie;
- 	bool remote_heap_assigned;
-+	struct notifier_block reboot_nb;
- 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
- 	struct fastrpc_device *secure_fdevice;
- 	struct fastrpc_device *fdevice;
-@@ -1624,6 +1626,11 @@ static int
-fastrpc_init_create_static_process(struct fastrpc_user *fl,
- 	 * initialized memory pool.
- 	 */
- 	spin_lock_irqsave(&cctx->lock, flags);
-+	if (!cctx->remote_heap_addr || !cctx->remote_heap_size) {
-+		spin_unlock_irqrestore(&cctx->lock, flags);
-+		err = -ENOMEM;
-+		goto err_invoke;
-+	}
- 	if (!cctx->audio_init_mem) {
- 		pages[0].addr = cctx->remote_heap_addr;
- 		pages[0].size = cctx->remote_heap_size;
-@@ -2641,7 +2648,8 @@ static bool fastrpc_has_dma_pool(struct device *dev)
- }
-
- static void fastrpc_release_reserved_mem(struct fastrpc_channel_ctx *cctx,
--					 struct device *rdev)
-+					 struct device *rdev,
-+					 bool skip_if_used)
- {
- 	unsigned long flags;
- 	void *cookie;
-@@ -2650,6 +2658,10 @@ static void fastrpc_release_reserved_mem(struct
-fastrpc_channel_ctx *cctx,
- 	bool assigned;
-
- 	spin_lock_irqsave(&cctx->lock, flags);
-+	if (skip_if_used && cctx->audio_init_mem) {
-+		spin_unlock_irqrestore(&cctx->lock, flags);
-+		return;
-+	}
- 	addr = cctx->remote_heap_addr;
- 	size = cctx->remote_heap_size;
- 	cookie = cctx->remote_heap_cookie;
-@@ -2693,6 +2705,29 @@ static void fastrpc_release_reserved_mem(struct
-fastrpc_channel_ctx *cctx,
- 			       DMA_ATTR_NO_KERNEL_MAPPING);
- }
-
-+static int fastrpc_reboot_notify(struct notifier_block *nb,
-+				 unsigned long action, void *data)
-+{
-+	struct fastrpc_channel_ctx *cctx = container_of(nb,
-+			struct fastrpc_channel_ctx, reboot_nb);
-+	struct device *rdev;
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&cctx->lock, flags);
-+	rdev = cctx->rpdev ? &cctx->rpdev->dev : NULL;
-+	spin_unlock_irqrestore(&cctx->lock, flags);
-+
-+	/*
-+	 * Driver remove does not run on reboot. When the Audio PD never
-+	 * received the remote heap address, return the region to the HLOS
-+	 * so a warm reset does not leave XPU-protected pages behind.
-+	 */
-+	if (rdev)
-+		fastrpc_release_reserved_mem(cctx, rdev, true);
-+
-+	return NOTIFY_DONE;
-+}
-+
- static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
- 				     struct device *rdev, u32 domain_id)
- {
-@@ -2893,6 +2928,16 @@ static int fastrpc_rpmsg_probe(struct
-rpmsg_device *rpdev)
- 		goto err_depopulate;
- 	}
-
-+	if (data->remote_heap_size) {
-+		data->reboot_nb.notifier_call = fastrpc_reboot_notify;
-+		err = register_reboot_notifier(&data->reboot_nb);
-+		if (err) {
-+			dev_err(rdev,
-+				"failed to register reboot notifier: %d\n", err);
-+			goto err_deregister_fdev;
-+		}
-+	}
-+
- 	return 0;
-
- err_deregister_fdev:
-@@ -2914,13 +2959,13 @@ err_depopulate:
- 	spin_unlock_irqrestore(&data->lock, flags);
-
- 	of_platform_depopulate(rdev);
--	fastrpc_release_reserved_mem(data, rdev);
-+	fastrpc_release_reserved_mem(data, rdev, false);
- 	rdev->dma_mask = NULL;
- 	fastrpc_channel_ctx_put(data);
- 	return err;
-
- err_free_data:
--	fastrpc_release_reserved_mem(data, rdev);
-+	fastrpc_release_reserved_mem(data, rdev, false);
- 	rdev->dma_mask = NULL;
- 	dev_set_drvdata(&rpdev->dev, NULL);
- 	kfree(data);
-@@ -2933,6 +2978,9 @@ static void fastrpc_rpmsg_remove(struct
-rpmsg_device *rpdev)
- 	struct fastrpc_user *user;
- 	unsigned long flags;
-
-+	if (cctx->reboot_nb.notifier_call)
-+		unregister_reboot_notifier(&cctx->reboot_nb);
-+
- 	if (cctx->fdevice)
- 		misc_deregister(&cctx->fdevice->miscdev);
-
-@@ -2946,7 +2994,7 @@ static void fastrpc_rpmsg_remove(struct
-rpmsg_device *rpdev)
- 		fastrpc_notify_users(user);
- 	spin_unlock_irqrestore(&cctx->lock, flags);
-
--	fastrpc_release_reserved_mem(cctx, &rpdev->dev);
-+	fastrpc_release_reserved_mem(cctx, &rpdev->dev, false);
-
- 	of_platform_depopulate(&rpdev->dev);
-
--- 
-2.56.1
+Balbir
