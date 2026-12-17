@@ -1,54 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499575;
-	b=cgNQwi5ZqW2P/MGalWkggKnS2f94A3fAkDEP92pOUhP2qPt3OKOlRutd3crGE60NEpmv
-	 witalDUbYWQb/UCzJeDta1qOYtxuPNjCAJWAj8xaYSvg9prjNa3yQ1EHTzMQ4kLnvC750
-	 xbinOpEmepWgUZSoT9obxfy0GQ3g19jskUCeVpBeHEHwR0tmiLe0npckSthed4WFGxCQ+
-	 6mfWTGDhBw3vVm1VH4pnU6pB/8VNt/Xtd/hl5H0ptsSGCQkNWJOlgwrqgY6ZyDyFQqS/7
-	 5waaKEGW/QwtWFyT40k8BpdhLPlrq1onEmeSu4gC15gmdZdhRyoK0Bdxx/xih1QPjjw==
+	t=1797499624;
+	b=RUpS9CP7ycy7M/HwzMTPnXFzpD9jNqOL8xVr7n/PhWDK+wvcPhl6EqCoVCcvyneYRwUG
+	 Wa3uh6WAW72QMzB8mEfSulDFHacJIFbJAyCdCQu3Q6tQA6+U5cR1mtmwqQu+QtCrEN5fs
+	 GUs0zv7wdcVHZAvK+7lfPiXoL50SDXVdikuM0oj2viUtcBnhzB7GtFO6IgpDP1CEKCGEx
+	 sN6etVp9x/w+it16wG1zX9ljanWc6vFFDzWVAhjHjVVYbi3AyLTFWJlBGkBDqAIW0s2nQ
+	 QAcx3p6MQ6Wdn09uUCje9hgvKWKlPQlcYLvEy/x+dOSAI9iuh/fjBnjGDj2qusaTOCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499575;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=j6NLOwlDma3EdOK+wqXQz1pw9YT5U24C7t29Hf+9jok=;
-	b=3qqiMUbFxrUHSxp2Pd7KrqbT0nP7klUj8/9yScCfzb28Uc2QVEW269/pEXXT4UhpITeF
-	 9Lbvbenhx4px3CXR+c4cvrlgxXomIsdGCI7viwIFnnh9tOFE0zCEldfnNF50/IbMf04CR
-	 UiUiNPNrsUwbXUya96GWpYDOlBLEJSO4nTkXW9kTovLplAUBDWTX/+EgcB4+iRlIC+0TY
-	 VVnaHGInsN79TaLWKe4i+WdPKnBYeawLhxDlz94wrGvbXi4pJ5zVvrpyWZbgEciHYc0xX
-	 cl8bgt22gHkHc7SLle+KuFvmgbo0p17RIRRlnyNMe9pd5ig1sVKRiIrwdoQqSll8PQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499624;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
+	bh=MmO4/CQea493ySyGdRj5fyY+rcGIkPxsgI6jNHdpu1g=;
+	b=djqcp7W1pH4AzDEX44XgqCUUkm+MEuYzl62aXrbSk1UK0Qngwb67M8DLh1ivFVRf9dm5
+	 3uT5mTKdF/W3IyMDfnMuA3evNPap50aIEGST+ifwbVIBiZQRJr5+ki5zsusdj7LhMmz39
+	 bf64aNbgE4YWSMi2fvhk1xcM/RPqqWMK5F/txYOty1AKxBBT0Vz7TqNs/9eOcGp1wWAGh
+	 3FacKJhtI+l50clf/o3NRs9JNKg+tfeHsSzZCOXxxir6I1gw0UlrBMiBO1ZJi9qZeJFj0
+	 gvF2f+wnVBvdemLNxYNyBRaabiUa/2iaUKlCJ3DoHKPrKlmDAIxOHd6532jlO/0ma8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=semi.ac.cn;
-	spf=pass smtp.mailfrom=semi.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.21
-Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
+	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=FvsJhxnk;
+	arc=none smtp.remote-ip=185.136.64.225
+Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BB69606A32E;
-	Thu, 17 Dec 2026 09:26:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BB69606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=semi.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=semi.ac.cn
-Received: from localhost.localdomain (unknown [159.226.228.94])
-	by APP-01 (Coremail) with SMTP id qwCowAAn7u2jqiNr250uAA--.19808S2;
-	Thu, 17 Dec 2026 17:26:03 +0800 (CST)
-From: Gaobin Huang <huanggaobin23@semi.ac.cn>
-To: nvdimm@lists.linux.dev,
-	linux-cxl@vger.kernel.org
-Cc: djbw@kernel.org,
-	dave.jiang@intel.com,
-	alison.schofield@intel.com,
-	vishal@kernel.org,
-	John@Groves.net,
-	junho.cha@xcena.com,
-	benjamin.cheatham@amd.com,
-	linux-kernel@vger.kernel.org,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F708606A32D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:27:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F708606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=FvsJhxnk
+Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 2026121709265422c6bcc9ab000207d4
+        for <stable@vger.kernel.org>;
+        Thu, 17 Dec 2026 10:26:54 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
+ d=siemens.com; i=alexander.sverdlin@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=MmO4/CQea493ySyGdRj5fyY+rcGIkPxsgI6jNHdpu1g=;
+ b=FvsJhxnke9dM1to8qWlhZj7QzHnUE3o91sQLnij8RP9m4dFwBUvSSjLihYLV4Tc5m+TQNW
+ EDsyx3Qg/XLSNs6gq56JwvSKPznfZmg37Cno7BS6pBWZvX6Js2c7c2skgbygulV/WRBYn3cQ
+ 5uPZzo3syPiWOFZnSF8MGDenf7F1K3QsMn4DudkIDlxaQmPotqsWjeoixXZA80TJ14HNiWNa
+ Gw+gRgNeyqBgTltrS5HZyoj4yyhjrH7X3ZvPhjlvMK42pFWzt690hyg6DUaRJCg0adla2g3i
+ +Dppf49O4xkNgIOlilRKZ4s3KoozwkSBybFmByeiSF8DXM9HzgcuhPRg==;
+From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
+To: linux-i2c@vger.kernel.org
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Vignesh R <vigneshr@ti.com>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Shubhrajyoti D <shubhrajyoti@ti.com>,
+	Felipe Balbi <balbi@ti.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	Alexander Kochetkov <al.kochet@gmail.com>,
+	linux-omap@vger.kernel.org,
+	Lukas Stockmann <lukas.stockmann@siemens.com>,
+	Antoni Pokusinski <apokusinski01@gmail.com>,
 	stable@vger.kernel.org
-Subject: [RFC PATCH] dax: allocate a fresh cdev per device_dax probe
-Date: Thu, 17 Dec 2026 17:25:50 +0800
-Message-Id: <20261217092550.1333360-1-huanggaobin23@semi.ac.cn>
-X-Mailer: git-send-email 2.34.1
+Subject: [PATCH v2 1/5] i2c: omap: Don't reset the controller under the IRQ handler
+Date: Thu, 17 Dec 2026 10:26:31 +0100
+Message-ID: <20261217092643.1091500-2-alexander.sverdlin@siemens.com>
+In-Reply-To: <20261217092643.1091500-1-alexander.sverdlin@siemens.com>
+References: <20261217092643.1091500-1-alexander.sverdlin@siemens.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,163 +78,79 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qwCowAAn7u2jqiNr250uAA--.19808S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxtw1xGw18Zr4DKFy3Kr17Wrg_yoW7tF43pF
-	W7XFy5trWDGr4vkwn7ZFy8uFyayFn7C3yrGryjgFWa9r15X34jgFySgFyjyFWYkrWxJF4Y
-	qr45Wa48uFnrWaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBCb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVWxJr0_GcWlnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_Jr
-	ylYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxG
-	rwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GF
-	Wl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWU
-	JVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7V
-	AKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42
-	IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUgIPSDUUUU
-X-CM-SenderInfo: xkxd0wxjdruxrqstq2xhplhtffof0/1tbiCRMEDGsjhNWUjgAAsR
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-456497:519-21489:flowmailer
 
-dev_dax_probe() reuses the struct cdev embedded in struct dax_device
-(via dax_inode(dax_dev)->i_cdev) and calls cdev_init() on every bind:
+From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-	inode = dax_inode(dax_dev);
-	cdev = inode->i_cdev;
-	cdev_init(cdev, &dax_fops);
+omap_i2c_xfer_msg() resets and reinitializes the controller after a timeout
+and after an overrun or underflow without synchronizing with the IRQ
+handler. After a timeout, the (threaded) handler may still be running on
+another CPU or be preempted on the same one. It then accesses the
+controller during the soft reset, and may still move data between the FIFO
+and msg->buf after the message has been returned to the caller.
 
-Unlike a one-shot device creation path, a dev_dax instance on the dax
-bus can be unbound and rebound across its lifetime (for example,
-reconfiguring a device via daxctl or unbind/bind).  If userspace holds
-an open file descriptor on /dev/daxX.Y when device_dax is unbound:
+Disable the interrupt around the reset in interrupt mode.
 
-  1. cdev_del() unmaps the cdev and drops the driver reference
-     (kref 2 -> 1), leaving cdev alive and still linked on
-     devtmpfs_inode->i_cdev.
-  2. Rebinding device_dax runs cdev_init() on the same cdev, which
-     memsets the live struct cdev, resets kref back to 1, clears
-     cdev->list without purging the cached inode link, and leaks the
-     previous parent kobject reference.
-  3. A subsequent unbind drops kref 1 -> 0; closing the original fd
-     then triggers refcount_t underflow and saturates cdev->kobj.kref:
+This was found by Sashiko when reviewing changes which make the handler
+disable the controller interrupts [1].
 
-	refcount_t: underflow; use-after-free.
-	WARNING: lib/refcount.c:28 at refcount_warn_saturate+0x95/0xe0
-	Call Trace:
-	 kobject_put+0x232/0x360
-	 cdev_put+0x33/0x50
-	 __fput+0x583/0x5b0
-
-  4. Because the saturated kref bypasses kobject_get_unless_zero() in
-     cdev_get(), a subsequent open()/mmap() on the unbound /dev/daxX.Y
-     reaches dax_open(), where dax_get_private() returns NULL (since
-     DAXDEV_ALIVE was cleared), leaving filp->private_data == NULL and
-     causing a kernel NULL-pointer dereference Oops in __check_vma()
-     via dax_mmap_prepare().
-
-Allocate a fresh dynamic cdev with cdev_alloc() on each probe so an
-older cdev held open by userspace remains untouched until its final
-close frees it via cdev_dynamic_release().  Retrieve dev_dax in
-dax_open() from the cdev's pinned parent kobject (&dev_dax->dev.kobj)
-and fail with -ENXIO if dax_get_private() returns NULL.
-
-Note that drivers/dax/fsdev.c uses the same embedded cdev_init()
-pattern in fsdev_dax_probe() (with fsdev_dax_from_file() calling
-inode_dax()) and should be audited alongside this fix.
-
-Fixes: 9567da0b408a ("device-dax: Introduce bus + driver model")
+Fixes: f38e66e00776 ("omap: i2c: Add i2c support on omap4 platform")
+Fixes: 3b2f8f82dad7 ("i2c: omap: switch to threaded IRQ support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Gaobin Huang <huanggaobin23@semi.ac.cn>
+Link: https://sashiko.dev/#/patchset/20261203080245.572992-1-alexander.sverdlin%40siemens.com [1]
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 ---
-RFC notes (not for commit message):
-- Tested against the unbind -> bind -> unbind -> close -> open/mmap
-  sequence on standard CXL RAM dev_dax in KVM (5/5 fresh boots: 0
-  refcount warnings, 0 Oopses, open on unbound device returns -ENXIO;
-  2/2 fresh boots: post-rebind open/mmap/read/write works cleanly).
-  Minimal shell/Python reproducer is available privately on request.
-- drivers/dax/fsdev.c:380-389 (fsdev_dax_probe()) uses the same
-  embedded cdev_init() pattern (and fsdev_dax_from_file() calls
-  inode_dax()).  Before sending a non-RFC series covering both
-  device.c and fsdev.c, could you advise whether you prefer:
-    (A) cdev_alloc() per probe in both device.c and fsdev.c (note:
-        while an old device_dax fd stays open, devtmpfs_inode->i_cdev
-        remains cached on the old cdev, so open() would also need to
-        check the active driver if rebound to fsdev_dax), or
-    (B) tying cdev initialization/registration to dev_dax creation once
-        (e.g. cdev_device_add() in devm_create_dev_dax()) and gating
-        open() on the bound driver?
-- Related recent thread: Junho Cha's "dax/device: Fail open of a
-  disabled device" [1] adds the !dev_dax -> -ENXIO check in dax_open()
-  for the disabled-device second-open Oops.  This RFC addresses the
-  separate unbind -> rebind -> unbind refcount_t underflow / UAF caused
-  by re-initializing the still-live embedded cdev via cdev_init(), and
-  can be rebased onto [1] if it lands first.  Cc'ing Junho and Ben
-  given the overlapping dax_open() / unbind-while-open discussion.
+Changelog:
+v2:
+- patch introduced
 
-  [1] https://lore.kernel.org/nvdimm/20261209-junhomax-fix-dax-open-disabled-device-v1-1-e00f57ea93b7@xcena.com/
+ drivers/i2c/busses/i2c-omap.c | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
-Tooling note:
-Surfaced during automated QEMU/KVM lifecycle testing.  An AI coding
-assistant helped draft the initial analysis, patch, and changelog;
-I reviewed all code changes and verified the fix under KASAN+LOCKDEP
-in KVM.
-
- drivers/dax/device.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/dax/device.c b/drivers/dax/device.c
-index e52f488..d269f3b 100644
---- a/drivers/dax/device.c
-+++ b/drivers/dax/device.c
-@@ -332,9 +332,13 @@ static const struct address_space_operations dev_dax_aops = {
+diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
+index 2f2ca97944c09..8eae59f2a4373 100644
+--- a/drivers/i2c/busses/i2c-omap.c
++++ b/drivers/i2c/busses/i2c-omap.c
+@@ -853,6 +853,18 @@ static void omap_i2c_disable_pio_irqs(struct omap_i2c_dev *omap, u16 mask)
+ 				   mask);
+ }
  
- static int dax_open(struct inode *inode, struct file *filp)
- {
--	struct dax_device *dax_dev = inode_dax(inode);
-+	struct dev_dax *dev_dax =
-+		to_dev_dax(kobj_to_dev(inode->i_cdev->kobj.parent));
-+	struct dax_device *dax_dev = dev_dax->dax_dev;
- 	struct inode *__dax_inode = dax_inode(dax_dev);
--	struct dev_dax *dev_dax = dax_get_private(dax_dev);
++static void omap_i2c_reinit(struct omap_i2c_dev *omap, bool polling)
++{
++	if (!polling)
++		disable_irq(omap->irq);
 +
-+	if (!dax_get_private(dax_dev))
-+		return -ENXIO;
- 
- 	dev_dbg(&dev_dax->dev, "trace\n");
- 	inode->i_mapping = __dax_inode->i_mapping;
-@@ -382,7 +386,6 @@ static int dev_dax_probe(struct dev_dax *dev_dax)
- 	struct dax_device *dax_dev = dev_dax->dax_dev;
- 	struct device *dev = &dev_dax->dev;
- 	struct dev_pagemap *pgmap;
--	struct inode *inode;
- 	struct cdev *cdev;
- 	void *addr;
- 	int rc, i;
-@@ -435,14 +438,19 @@ static int dev_dax_probe(struct dev_dax *dev_dax)
- 	if (IS_ERR(addr))
- 		return PTR_ERR(addr);
- 
--	inode = dax_inode(dax_dev);
--	cdev = inode->i_cdev;
--	cdev_init(cdev, &dax_fops);
-+	cdev = cdev_alloc();
-+	if (!cdev)
-+		return -ENOMEM;
++	omap_i2c_reset(omap);
++	__omap_i2c_init(omap);
 +
-+	cdev->ops = &dax_fops;
- 	cdev->owner = dev->driver->owner;
- 	cdev_set_parent(cdev, &dev->kobj);
- 	rc = cdev_add(cdev, dev->devt, 1);
--	if (rc)
-+	if (rc) {
-+		cdev->kobj.parent = NULL;
-+		kobject_put(&cdev->kobj);
- 		return rc;
-+	}
++	if (!polling)
++		enable_irq(omap->irq);
++}
++
+ /*
+  * Low level master read/write transaction.
+  */
+@@ -1007,8 +1019,7 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
+ 	}
  
- 	rc = devm_add_action_or_reset(dev, dev_dax_cdev_del, cdev);
- 	if (rc)
+ 	if (!time_left) {
+-		omap_i2c_reset(omap);
+-		__omap_i2c_init(omap);
++		omap_i2c_reinit(omap, polling);
+ 		return -ETIMEDOUT;
+ 	}
+ 
+@@ -1017,8 +1028,7 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
+ 
+ 	/* We have an error */
+ 	if (omap->cmd_err & (OMAP_I2C_STAT_ROVR | OMAP_I2C_STAT_XUDF)) {
+-		omap_i2c_reset(omap);
+-		__omap_i2c_init(omap);
++		omap_i2c_reinit(omap, polling);
+ 		return -EIO;
+ 	}
+ 
 -- 
-2.34.1
+2.56.1
 
