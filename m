@@ -1,55 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526660;
-	b=0MMdC7UzeYnkJx/M0Pd7TE+cM9sIlciFjLMRD79Afa4OFtNxCE7MjN7fYtN8Rbcm1Om5
-	 y7/UCvDa3dFori6ba5QGWV7kf+7DxJXSq6Lt2vv2QtCOCvmLtEkcc9DCxRZwAwea1LMVr
-	 eHkd0aNBJvSLzTn67XJ/Wz3tfAIwIUZf6vvq2EdVWMKeWTA3ENPkl/oMdVOtgIGPBecgG
-	 0358Bm7tg/e2Im1xhHLcmFDXSkmClKBxZQk6meuruapZXP0RzZuJoP9o+qjbTb+4B6d96
-	 PuQSkTxVQ+/GVRjVqsHX0qUcmTbu6jOnMtFPqATUngTvYlYFkRrVNun9m4UltIGVWhw==
+	t=1797526807;
+	b=Hu3OQUABR2UMYxR9nTkrhdaVSg/+yYY3rwynxVq58LwcHJUieZmtC1MX05vilPloBGqf
+	 E8DqTHSq82gJ4zOHLbC3gkaqFrVhi28YiJWO44fmvAP80UOKxdFdRLsgYYfipC0K/8Hpu
+	 6mpBHZAgBJbs+UgYxd8Q0QAkSoOgrZgQJhf3UQcW68r/KQhU7SeTb/ZkTxcbR32IohUg9
+	 X9ydca3H394uS7IkLzwBlymJWBXHoqJCEfOp8VEE0cDaFmqeTvgTWWzaf04imZbsNqC6G
+	 2/snHhtxBbXMt8gfLuzmTeN27Ua1FhUBP1ppUHUINbSH1m6JSy6b2+aIexeWEXnGvkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526660;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=yN/VkRUZGHM3HZBn4ID7bxsRMM8pD+vzuYPyk9SMH2I=;
-	b=bVXPdQzLGQL/8FDfTAxGvc4fDjOdE/D97XnVDeV++2bTcsvMP/3tryQ5nvUPyV3rg9Lo
-	 t4qVSaDNv1rP0OLaf18QPmERATDAv2N7R5/CmicjyAYwWOFgexjZ+P8YIPMUKumYquF54
-	 GD8uWqk2rv+ZD28IpPsMEhfikyYDTW8lPt7kPJnQLykGgxogoKs2zNncYaX+bzMI3J3+D
-	 i396QcQqc8zW+nidgS6BHVugKC39s2tMA9+/NB1Sh71+mWZa/fU1z3EWFehUh1pmSSeqi
-	 pzDpcRioADrW29Y5aVR/0GqS8BLJW8nv4HhRRsERZpe6ztb6SbSgCBQTQrej9g2qdBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526807;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CMnf8N5gyug4Jk19inX5mIh7AT0qarNEPJUAtPtmgYc=;
+	b=1eNFtTjW4PFyFTLdHB1qtDcZ9avtZutkFL8pjYmLHPD5MUOiLjMCE6XkFYYxedQ/oHTp
+	 G/Y5lZA2Fuu+R4Ba9EL1VDxUwI5oepnfBvQCUW85G2j5ESjv/uVOfZzrMUy20a5SCgFxS
+	 XYsKSiZOy7zLct/fpwquBRhSxtDlJDCr8+Iha/F2bU72bhjsgPSbyiQQRCOw/3rQqe2Ay
+	 zjxUByfUlQtslZcALfjPGSzeSXqAFrTHlZJ8o0UWFZ/xo64Tl1ZD6Xmp5l07TA6gy0c7p
+	 8LqCQ3XQTjBoMi+DZTZUmyBoZFT7ASB+twsehqzPcf9dCeidKy1h9hb5lNpHYnuR5oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="U/BNyRMD";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=R+7pposs;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A6E606A33C
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:57:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73B32606A33D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 17:00:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73B32606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U/BNyRMD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A2D0D1F000D9;
-	Thu, 17 Dec 2026 16:57:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797526660;
-	bh=yN/VkRUZGHM3HZBn4ID7bxsRMM8pD+vzuYPyk9SMH2I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=U/BNyRMDSKDlixa8QChABLYggKDpNUdlvT/X2bWDpv4t/4Mw18iQvUf6ALz9tZ2xS
-	 H/DrO3VyrR2uv40ylSDc2Jyj1nR3ry/OC4omWHY4qK4WHC0wjYMBj3AZuY+nvJnNo7
-	 9ROc/rdje8KZ8ccpTjtf7fwIiXQ8flghdthNgdJIsoP/ZsyVWxoNCw+PeZTzymFM59
-	 SqSzTZ32/1Ht/HIKUekaNZPRS+3qBY6z9Civi/bxLG6ZtNZ6UKUrff0LZRinBhbOET
-	 XgOa/KX7bY0C06TvcxDy9f8+VE6I3HoLBfo2h2e42uTBZGVt9AaNbf++feRtcxMlki
-	 JtlAFvoYd58mg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Lee Jones <lee@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] watchdog: octeon-wdt: Serialise countdown and IRQ state with per-CPU raw spinlock
-Date: Thu, 17 Dec 2026 11:57:38 -0500
-Message-ID: <20261217165708.3342320-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=R+7pposs
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so554687f8f.0
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:00:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ionos.com; s=google; t=1797526805; x=1798131605; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CMnf8N5gyug4Jk19inX5mIh7AT0qarNEPJUAtPtmgYc=;
+        b=R+7ppossfgcToJcbPXdhY8NoDJRYbh2aDC+uTABoDPiIFyvrQBIb9bqiH5BAXyTzJx
+         1Vge51+EW9+tHQ348gOKNcB3UwXvVroFHz1DVUM63tdruO+TU6jdHojhXb3lfn9hGwsx
+         QedxgKMlFIFTHbJJRDnBK/FSO+q7bwJ93I00d98I2swoHCXzn+hHXyEOlOU0YMc4oH50
+         3wIbe0i11fpvtfxG5BV+XjvmjRnHvPlEI4XJYva+/hz0ymUX53xUOOyhpTwcbRuiUtX9
+         uwC2SJxTWApnL3oX30AEbaimqi5gvEU6n613q0smU52pMbUP69jWb9yyOKx6eFjIdkhY
+         jQEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797526805; x=1798131605;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CMnf8N5gyug4Jk19inX5mIh7AT0qarNEPJUAtPtmgYc=;
+        b=FU7hr6g6rf0Z2qvSk0F9lwZg/cPvrouf6qE2khApZJzvf7mC7vEBks+xob2cVRNAul
+         BMOj53RZPAoo6gwI3oaWENGybz3lYEBwKIqcQZzICHhoOw9SkzsQORNEUjYLr4PNX89D
+         LiYiTJ1iaMBBGErbZ9FSlQUTHauH4PNfOFypCi5a5s+B+uCnu1yPswQkeMVU0USYya4l
+         FTxUbhIo0u0fGXNjNjSgJN1QEzwq3R7rug994nfrLMFmIsj/141REdSgRp3YZrqabp4y
+         8UujFTr2nNWkG0dZVPR84yxRbmqkuCcc3n80q3AQZ5wnkhitFgxXDhEvo81NhNvII7WQ
+         21rg==
+X-Forwarded-Encrypted: i=1; AL+hErH4T3IjT2dQXw8fUaO8K7YcD/ySWiCm1u+H4VyLHCo67sw4PvgwC8pH9jdzy42zfp7emX6tfw0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHZ1Ec6jRgs3FOJ9b8/Gqp9dpejwL4lSUagkFsKtGLr0L4vcjM8
+	rTjfecs4X7Mb/GOoOPCD0ud4qLWVTQeAOIxkZ48yxqSmvrwFgEcGMl5fuE9M4edUglU=
+X-Gm-Gg: AZFdTZe0JDE7MOLEdDwockRmWa8bWUBtGbOp8eFdrS4wPQbXdLnA7UKXJWgtRRTe30g
+	QuOQgZwcSrEjVMm6AKTxwPA5zESLFGCt+gEY4Aq4Vc/BcOBht8j6yi5MJEH1d/l8TxhJF3bGQBh
+	ijH9Wa8U08ou6BE1uHdPIf1gRnbatolO4zAioydmpUObcTpu2Bf/5k6WvemAoVOuDIqxlTTchCq
+	cKAVq7Bk0i6Dr5CtJ0Zo8G/XHur+Jm2FAjYSuV9xvYpitIkWsyyf4GETnYGzYb9hA3NNVAdb3jh
+	zvMg35jjszVxwNPGUSsrcT/RHk8n71Gkznu1RZzDMsRmksE44p2jOahhUNnLTnTQuppqmKXGTf+
+	IQ9rwdjU8ABmjDpmiuTaDHb6BP4dLtJeMqxKpQ6vTOdtZgAUCxdFuWp/IjWAFhljfEid9R0V1cq
+	iQ4IF8BJmBDDEg5FusVlLuQguQKtzZ2Ws5Yr12GiIuS8SM3/8BXwm5zLyd4GiVnX/q/Yf5fEWko
+	ym87slcQkXRvoPZ7OG6rGcqHZ8cZGe1W51sSEnnNKSwnTUjSlM8bl40Pai/u0DdP4ZVakrAWa2j
+	wKNdJQ6hATey3DTFW7JyXud1ijMImWugW9DzaPbzergFaZX1bLY2H26V1EShWUZpEnzK8i0xBKy
+	NU+3wodZIuA2iHzTQdMCfqLPhAaOP6Sh5hB3wMZyy6Qsfz3K6IKU=
+X-Received: by 2002:a05:600c:3492:b0:4bd:9727:14a3 with SMTP id 5b1f17b1804b1-4bd9e0bb97cmr40290685e9.15.1797526804517;
+        Thu, 17 Dec 2026 09:00:04 -0800 (PST)
+Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327725sm14026552f8f.33.2026.12.17.09.00.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:00:04 -0800 (PST)
+From: Max Kellermann <max.kellermann@ionos.com>
+To: idryomov@gmail.com,
+	amarkuze@redhat.com,
+	xiubo.li@clyso.com,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Max Kellermann <max.kellermann@ionos.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v4 02/43] ceph: don't unregister a closed session twice
+Date: Thu, 17 Dec 2026 17:59:14 +0100
+Message-ID: <20261217165956.2732454-3-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121629-deflate-hankering-271a@gregkh>
-References: <2026121629-deflate-hankering-271a@gregkh>
+In-Reply-To: <20261217165956.2732454-1-max.kellermann@ionos.com>
+References: <20261217165956.2732454-1-max.kellermann@ionos.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,219 +104,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Lee Jones <lee@kernel.org>
+mds_dispatch() checks that the session is registered before calling
+handle_session(), but drops mdsc->mutex in between.  If
+ceph_mdsc_close_sessions() tears the session down meanwhile, a CLOSE
+reply unregisters it a second time and triggers the BUG_ON() in
+__unregister_session().
 
-[ Upstream commit eea65827b92bef91daa37fa434ccc5b97652cc4e ]
+Check the registration again under mdsc->mutex, and drop the CLOSE
+reply if the session is gone: handling it would reset and kick the
+requests of its MDS rank, which may belong to a new session by then.
 
-octeon_wdt_poke_irq() runs in hardirq context (IRQF_NO_THREAD) and
-updates per_cpu_countdown[], disables the watchdog IRQ, and clears
-irq_enabled_cpus without locking.  Concurrently, octeon_wdt_ping()
-writes per_cpu_countdown[] and tests irq_enabled_cpus in process
-context.  This allows octeon_wdt_ping() to miss the cleared bit and
-leave the watchdog IRQ permanently disabled, or lose a countdown reset.
-
-Protect per-CPU countdown and IRQ-enable state with a per-CPU
-raw_spinlock_t across the IRQ handler, ping, and CPU hotplug callbacks
-so hardirq handlers on different CPUs never contend with one another,
-use READ_ONCE()/WRITE_ONCE() for do_countdown and countdown_reset,
-defer enable_irq() and panic() until after the lock is released, and
-guard online-CPU iterations with cpus_read_lock().
-
-Fixes: 4c076fb41ac9 ("WATCHDOG: Add watchdog driver for OCTEON SOCs")
-Closes: https://sashiko.dev/#/bug/linux-1d98fa88-4055-42e9-b51b-69f0073793a8
+Fixes: 2600d2dd5085 ("ceph: drop messages on unregistered mds sessions; cleanup")
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261208125014.4059679-4-lee@kernel.org
-[groeck: Dropped panic_on_timeout handling, to be introduced in 7.5]
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-[ sashal: Adjusted the include context because the driver still uses __MODULE_STRING() instead of __stringify(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
- drivers/watchdog/octeon-wdt-main.c | 59 ++++++++++++++++++++++++------
- 1 file changed, 47 insertions(+), 12 deletions(-)
+ fs/ceph/mds_client.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/watchdog/octeon-wdt-main.c b/drivers/watchdog/octeon-wdt-main.c
-index 0615bb8160821..b695fad0ed154 100644
---- a/drivers/watchdog/octeon-wdt-main.c
-+++ b/drivers/watchdog/octeon-wdt-main.c
-@@ -55,6 +55,8 @@
- #include <linux/cpu.h>
- #include <linux/irq.h>
- #include <linux/irqdomain.h>
-+#include <linux/percpu.h>
-+#include <linux/spinlock.h>
- 
- #include <asm/mipsregs.h>
- #include <asm/uasm.h>
-@@ -84,6 +86,7 @@ static unsigned int countdown_reset;
- static unsigned int per_cpu_countdown[NR_CPUS];
- 
- static cpumask_t irq_enabled_cpus;
-+static DEFINE_PER_CPU(raw_spinlock_t, octeon_wdt_lock);
- 
- #define WD_TIMO 60			/* Default heartbeat = 60 seconds */
- 
-@@ -132,8 +135,11 @@ static irqreturn_t octeon_wdt_poke_irq(int cpl, void *dev_id)
- 	int cpu = raw_smp_processor_id();
- 	unsigned int core = cpu2core(cpu);
- 	int node = cpu_to_node(cpu);
-+	raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+	unsigned long flags;
- 
--	if (do_countdown) {
-+	raw_spin_lock_irqsave(lock, flags);
-+	if (READ_ONCE(do_countdown)) {
- 		if (per_cpu_countdown[cpu] > 0) {
- 			/* We're alive, poke the watchdog */
- 			cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
-@@ -147,6 +153,8 @@ static irqreturn_t octeon_wdt_poke_irq(int cpl, void *dev_id)
- 		/* Not open, just ping away... */
- 		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 1e704151c675..63cfdc9a9846 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -4689,6 +4689,11 @@ static void handle_session(struct ceph_mds_session *session,
+ 			ceph_metric_bind_session(mdsc, session);
  	}
-+	raw_spin_unlock_irqrestore(lock, flags);
-+
- 	return IRQ_HANDLED;
- }
- 
-@@ -327,6 +335,8 @@ static int octeon_wdt_cpu_pre_down(unsigned int cpu)
- 	unsigned int core;
- 	int node;
- 	union cvmx_ciu_wdogx ciu_wdog;
-+	raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+	unsigned long flags;
- 
- 	core = cpu2core(cpu);
- 
-@@ -340,6 +350,11 @@ static int octeon_wdt_cpu_pre_down(unsigned int cpu)
- 	cvmx_write_csr_node(node, CVMX_CIU_WDOGX(core), ciu_wdog.u64);
- 
- 	free_irq(octeon_wdt_cpu_to_irq(cpu), octeon_wdt_poke_irq);
-+
-+	raw_spin_lock_irqsave(lock, flags);
-+	cpumask_clear_cpu(cpu, &irq_enabled_cpus);
-+	raw_spin_unlock_irqrestore(lock, flags);
-+
- 	return 0;
- }
- 
-@@ -351,6 +366,8 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
- 	int node;
- 	struct irq_domain *domain;
- 	int hwirq;
-+	raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+	unsigned long flags;
- 
- 	core = cpu2core(cpu);
- 	node = cpu_to_node(cpu);
-@@ -361,7 +378,10 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
- 	ciu_wdog.u64 = 0;
- 	cvmx_write_csr_node(node, CVMX_CIU_WDOGX(core), ciu_wdog.u64);
- 
--	per_cpu_countdown[cpu] = countdown_reset;
-+	raw_spin_lock_irqsave(lock, flags);
-+	per_cpu_countdown[cpu] = READ_ONCE(countdown_reset);
-+	cpumask_set_cpu(cpu, &irq_enabled_cpus);
-+	raw_spin_unlock_irqrestore(lock, flags);
- 
- 	if (octeon_has_feature(OCTEON_FEATURE_CIU3)) {
- 		/* Must get the domain for the watchdog block */
-@@ -384,8 +404,6 @@ static int octeon_wdt_cpu_online(unsigned int cpu)
- 		irq_set_affinity(irq, cpumask_of(cpu));
+ 	if (op == CEPH_SESSION_CLOSE) {
++		/* ceph_mdsc_close_sessions() may have torn it down */
++		if (__verify_registered_session(mdsc, session) < 0) {
++			mutex_unlock(&mdsc->mutex);
++			return;
++		}
+ 		ceph_get_mds_session(session);
+ 		__unregister_session(mdsc, session);
  	}
- 
--	cpumask_set_cpu(cpu, &irq_enabled_cpus);
--
- 	/* Poke the watchdog to clear out its state */
- 	cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(core), 1);
- 
-@@ -407,18 +425,30 @@ static int octeon_wdt_ping(struct watchdog_device __always_unused *wdog)
- 	if (disable)
- 		return 0;
- 
-+	cpus_read_lock();
- 	for_each_online_cpu(cpu) {
-+		raw_spinlock_t *lock = per_cpu_ptr(&octeon_wdt_lock, cpu);
-+		unsigned int reset = READ_ONCE(countdown_reset);
-+		unsigned long flags;
-+		bool reenable = false;
-+
- 		coreid = cpu2core(cpu);
- 		node = cpu_to_node(cpu);
- 		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(coreid), 1);
--		per_cpu_countdown[cpu] = countdown_reset;
--		if ((countdown_reset || !do_countdown) &&
-+
-+		raw_spin_lock_irqsave(lock, flags);
-+		per_cpu_countdown[cpu] = reset;
-+		if ((reset || !READ_ONCE(do_countdown)) &&
- 		    !cpumask_test_cpu(cpu, &irq_enabled_cpus)) {
--			/* We have to enable the irq */
--			enable_irq(octeon_wdt_cpu_to_irq(cpu));
- 			cpumask_set_cpu(cpu, &irq_enabled_cpus);
-+			reenable = true;
- 		}
-+		raw_spin_unlock_irqrestore(lock, flags);
-+
-+		if (reenable)
-+			enable_irq(octeon_wdt_cpu_to_irq(cpu));
- 	}
-+	cpus_read_unlock();
- 	return 0;
- }
- 
-@@ -443,7 +473,7 @@ static void octeon_wdt_calc_parameters(int t)
- 	 * then to the nmi, so we subtract them off.
- 	 */
- 
--	countdown_reset = periods > 2 ? periods - 2 : 0;
-+	WRITE_ONCE(countdown_reset, periods > 2 ? periods - 2 : 0);
- 	heartbeat = t;
- 	timeout_cnt = ((octeon_get_io_clock_rate() / divisor) * timeout_sec) >> 8;
- }
-@@ -464,6 +494,7 @@ static int octeon_wdt_set_timeout(struct watchdog_device *wdog,
- 	if (disable)
- 		return 0;
- 
-+	cpus_read_lock();
- 	for_each_online_cpu(cpu) {
- 		coreid = cpu2core(cpu);
- 		node = cpu_to_node(cpu);
-@@ -474,6 +505,7 @@ static int octeon_wdt_set_timeout(struct watchdog_device *wdog,
- 		cvmx_write_csr_node(node, CVMX_CIU_WDOGX(coreid), ciu_wdog.u64);
- 		cvmx_write_csr_node(node, CVMX_CIU_PP_POKEX(coreid), 1);
- 	}
-+	cpus_read_unlock();
- 	octeon_wdt_ping(wdog); /* Get the irqs back on. */
- 	return 0;
- }
-@@ -481,13 +513,13 @@ static int octeon_wdt_set_timeout(struct watchdog_device *wdog,
- static int octeon_wdt_start(struct watchdog_device *wdog)
- {
- 	octeon_wdt_ping(wdog);
--	do_countdown = 1;
-+	WRITE_ONCE(do_countdown, 1);
- 	return 0;
- }
- 
- static int octeon_wdt_stop(struct watchdog_device *wdog)
- {
--	do_countdown = 0;
-+	WRITE_ONCE(do_countdown, 0);
- 	octeon_wdt_ping(wdog);
- 	return 0;
- }
-@@ -518,7 +550,10 @@ static enum cpuhp_state octeon_wdt_online;
-  */
- static int __init octeon_wdt_init(void)
- {
--	int ret;
-+	int cpu, ret;
-+
-+	for_each_possible_cpu(cpu)
-+		raw_spin_lock_init(per_cpu_ptr(&octeon_wdt_lock, cpu));
- 
- 	octeon_wdt_bootvector = cvmx_boot_vector_get();
- 	if (!octeon_wdt_bootvector) {
 -- 
 2.53.0
 
