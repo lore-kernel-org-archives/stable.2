@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533873;
-	b=Ke/rPPWIlWktE5kkEV3xvSpoQwo4ylexMkY5FXyj15Z3Tb+a5KtVa0+oeRDPGMF8wrLY
-	 ELo9Xr2Og0IVlnOa/FPTaMPeZLI8hsIuk89x9zSQcAlQltKTxwQr6LYZKPaRJvAKfbJMC
-	 NTg5KVs+/QioKMk55ryiSig3Fr9iK1KakNjEKxv67jOdKlubQq9k3+113bF+5dB5hB1yL
-	 J94q2RBKlh27bvCX8oYs2kchdRHxXXy7ajMgWdMyOaSJUQHTpcPDf1eAolXupGgBv/gTe
-	 VPEik+0HhmvOPAMfbC6iPtNnM1L7sv534zYUAkEl9sZVKvFJ+yDSolD4nrSiJQJbrDA==
+	t=1797533884;
+	b=cfIU67dfifksoEDOB4HiKCQfYZvN1doozyvmVtvbfaRqSX4xhdlE8ONJasDoAKoM29lD
+	 pn6tZHcTgZG0s8o+ZOC5WsghCKpeOCTnvcswZlfpKg+tuWF/CctqjUdrY4C9NJHjLYkAB
+	 2DuO/hEckFY2n8zlf9V9iQonwHOZTY7hx4EtqZ1Af1+9N4CnC2PY+n6pPoayHSac+zBgV
+	 T+M3NOUHydeuYkCOS0OmwTm67jJu7rzofBv8GTzJmUZ2VSGxGsJX+Di78BKEwjGTrstYC
+	 Z1j5VbG/PKsHTzIFcRIja7RJhzisCX5H4O0zEWi40XIbiot3il8jgE0zvHcfxSiTqXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533873;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mJVGAkFoPs4gAMYShURyS+uRQsLYxM9/3ZojE4alHYU=;
-	b=PrhqWV5Pn8SFtDsBikzKdteTdPTHilSga66FZNqBtXC8LunjpASM6wEt6qYbLK+JiiBP
-	 09Ji2gXUeny0iKnDISO4VELGbp3l/IhhKkvdOyAJ8p5I3XX5YQxs0Zrz4lFlmbLM7ZQPY
-	 hzH91U5AN7CKsTrUmwj/Crzr6uEvYfmXGIuJeArxQWPX6fqnHPfRbauTkPUb/5UQPJjka
-	 R4qxe+UUPEZ2pppHTMsTdguLxLaEp7/efxI75BPrBtbnXmcgpMKqtvRywZMHA4yYEuUl4
-	 RXkF7qLpEeFUGdcF4wxpxMH0fd/0k0IQIFWAfA5KeeUj3ev/HSxGZhZYXcvs075Iz3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533884;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=CDSDiRDCsMTp//G6FX7c+3Ms4SlOxylVFFUKkI5jaQ0=;
+	b=Gs32/r3fgo9tO6E6/ZOsLap/DaHgyOcZCqEMJomOUrkhvrWkuY/dNYhwCvSUN0GUO2xB
+	 +/nQiqjR9JUSNhq/UzUziyATRZ72RlR0f+a5mR7rncWgM9rwRbHQZe3zzOaKpqyVfjIRu
+	 39kgIRqgNeHx5/hcFVODCS8lPFSf/snwEaYzjCK1IfZjI7wo5096MR1WwBJtY/Vj8sr1f
+	 AukFzG9Z18bFoKXtS4XcJKEcAw3zOenHYNhSNbC1nJGzeKk6BXeLTWy6wfwDxcT32LPMu
+	 yadLIzfieo+COR33heWh2ytCMiIoc+sPzKSDqpWxHx39/Rktyfdafw5q9BYu9DK2sQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVWoVPKN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmoBESF6;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C1C606A323
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:57:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD403606A32E
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:58:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD403606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YVWoVPKN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 574401F000DB
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:57:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533873;
-	bh=mJVGAkFoPs4gAMYShURyS+uRQsLYxM9/3ZojE4alHYU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=YVWoVPKNEAYYw7MfyvA1N0R+sQy2UKTm2mH9DbQ3C7KvcFoFe0Mmqp4DDOSzQAb6l
-	 B+R99hF4lxvwYPWHn52M/BYuS1BBo4xTF2g8XiwuAUng02q0gHrcYxUINO2sXIX8s6
-	 e0w0OfR5d7+2231YbK5gEIseLyA/fd4Siru8Q6u4wDhxIwOJ+porRKqLhyzXDcbwy6
-	 BrX7cxpKTpWVpK+i/hiBmT/8FFWPW0/04j73nGbfs3v3C+DArlu+1VgdGw/FGFQq9E
-	 CMWxtO2bpLdYqGQTEhGUyaQi5XnGgAg4SHfUCr+JQ56SS0rTjRThAQ0Amh9164bu9a
-	 HFqbXwbrF+y3w==
-Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-48ed0b68895so778602fac.1
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 10:57:53 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHjCd1A3SAntOpi3jEvKpg9bC1uCJwaQ9xSYmvBW/RmNsYgAZTyVx4JsLqMnb/2qK/rXAuUmTg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFw8XEqfRkgVcQtz5yd6UAPi/ZT5qLZjVMAKtPxVth6rl2kGWZG
-	QFRcZnXlSIpfNjCXLqT/919MtxnTL5axegFmM3/g6IiCMG5uVi6SHBsBDRQt2SHfecTpNMlVqwL
-	sd+s1aRbH+TnuZERVODSGlOyNPJU1J+Q=
-X-Received: by 2002:a05:6808:250c:b0:4df:5cd0:89c1 with SMTP id
- 5614622812f47-582711b99c6mr1968962b6e.23.1797533872708; Thu, 17 Dec 2026
- 10:57:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmoBESF6
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f32050e72so293465485a.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 10:58:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797533883; x=1798138683; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CDSDiRDCsMTp//G6FX7c+3Ms4SlOxylVFFUKkI5jaQ0=;
+        b=dmoBESF6OFyeaN6SuPv6fjsmRl7G2Msc/6KDADNX5aTSG91j1qiFnzR8RBh9waZ4z3
+         9jTMto9DzWQs5kzAZpQDBq/KcTdcKutLInafRD5h4Z05N7FiVUzrln57Ep/F5r+lHrVw
+         ADCeVbe7/XfzoYoxY6UNuxMUOaq4pFVMlzG56XfBB33sr2aQEfFd04QbKGs6CQODie+c
+         PzFWxhJ1i8JJIioVRdAZRIC1XhJbZ6M2fMmAQUAIg8VahQayyXh3F4DWGPeyhn1xJzMO
+         ijDI8yyWjpa1bDxTYW1rI4s6stUk3ZJoXazdonCqmPwh4LK3HigzzHYlIG0+FWscCCWZ
+         ZBSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533883; x=1798138683;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CDSDiRDCsMTp//G6FX7c+3Ms4SlOxylVFFUKkI5jaQ0=;
+        b=0Bv/Q/OPkwzEWk8WubU9e37kYSjP+XWsJoczCdIOgHFM25/Is8SeLDOEEozEcLL+NV
+         VnxH8Yjvd3hBKKlqTeUiHwmTp3avKufkHrJ22KD7bk8wewd/JxD/CVOow1ixCChha1+O
+         ikd/9wlUhpUeu9Fifh0f1en+ohN0x20326GI+eKJ2Hpa5sBCbFSPXDTIw4sAkJyoqR54
+         TgSiw6ODLu3MU3JgLlziQkU7vVgYmHMQ2cnaEnY+RKds/9V7qIwWaKL+4/aRsryIZ7YL
+         6CdubRYfjVeMocYEbk72kIO7naisxxGygb2f4NZMO/+Tl/0LprGpWK9Bvd0fXMJBGAmN
+         3azA==
+X-Forwarded-Encrypted: i=1; AL+hErE39yKOB3JHDgqvRv46f/RaSds065jqJT3+5kOT5pKZqQfFhZ1fWhb0v9vRpOY6VO5/HSfPTyo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFcEKgyH22RpEwh0nbVBZD2f2DwShOdqnc6uJC5/VXPE9rkfkBa
+	SgxvSmw6B2A0IZFBipUBBiWxWI5zDtI4YlzbGl3U+0R/ZZ2DLHF72q2fiaf9EDfBfxMW2qo0//E
+	VEpUmYMMP5Lj3/4WwiF9+dw==
+X-Received: from qvqh4.prod.google.com ([2002:a0c:fca4:0:b0:921:db34:3254])
+ (user=madhavadas job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:620a:a2d7:10b0:94d:81c9:82c5 with SMTP id af79cd13be357-94f1307d5a7mr391773185a.48.1797533882661;
+ Thu, 17 Dec 2026 10:58:02 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:57:55 +0000
+In-Reply-To: <20261217185756.3837321-1-madhavadas@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,165 +78,146 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261217031339.68080-1-a879650736@gmail.com>
-In-Reply-To: <20261217031339.68080-1-a879650736@gmail.com>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Thu, 17 Dec 2026 19:57:41 +0100
-X-Gmail-Original-Message-ID: <CAL4WiionaS2ayPYxnugdt55Fsk+oGjgDA6jXozjLEwEYhUv_XA@mail.gmail.com>
-X-Gm-Features: Aa3M54qzxCDaW6dTTMMU4qrvNZG5ixLe8fCE0aLle7D_t0ywCT5JUfPWX-3pGIo
-Message-ID: <CAL4WiionaS2ayPYxnugdt55Fsk+oGjgDA6jXozjLEwEYhUv_XA@mail.gmail.com>
-Subject: Re: [PATCH net v3] udp: gso: preserve outer pseudo-header checksum
- for non-partial GSO segments
-To: a879650736@gmail.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
-	stable@vger.kernel.org, steffen.klassert@secunet.com, 
-	alice.kernel@fastmail.im
+Mime-Version: 1.0
+References: <20261217185756.3837321-1-madhavadas@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217185756.3837321-2-madhavadas@google.com>
+Subject: [PATCH v3 1/2] usb: typec: ucsi: Handle GET_ERROR_STATUS as a bitmask
+From: Madhavadas Pottekkat <madhavadas@google.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Benson Leung <bleung@chromium.org>, Andrei Kuchynski <akuchynski@chromium.org>, 
+	Madhavadas Pottekkat <madhavadas@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Le jeu. 17 d=C3=A9c. 2026 =C3=A0 04:13, <a879650736@gmail.com> a =C3=A9crit=
- :
->
-> From: SiyunaSun <a879650736@gmail.com>
->
-> Cross-host TCP performance tests over Geneve showed low throughput.
-> In the test setup, a veth pair connected the gateway network namespace
-> to the host routing stack. The receiver dropped packets with UDP_CSUM.
-> Packet captures showed that their inner TCP checksums were valid and
-> their outer UDP checksums were incorrect. Tracing on the sender showed
-> that the outer checksum was already wrong when the second round of
-> software segmentation returned on the bond slave, before the driver
-> received the packet.
->
-> Software segmentation of a UDP tunnel packet with a frag_list can
-> return segments that are still GSO without setting SKB_GSO_PARTIAL. If
-> an inner segment uses CHECKSUM_PARTIAL, __skb_udp_tunnel_segment() sets
-> encapsulation and calls gso_make_checksum() for the outer UDP header.
-> This overwrites the pseudo-header sum that a second round of software
-> segmentation needs to adjust for the new segment length.
->
-> In the software checksum path, keep the pseudo-header sum when the
-> segment remains GSO without SKB_GSO_PARTIAL. Continue to initialize the
-> outer CHECKSUM_PARTIAL metadata when the device can offload the outer
-> checksum and the inner checksum does not require encapsulation. This
-> also covers remote checksum offload, which clears ip_summed after inner
-> segmentation.
+Per the UCSI specification, the Error Information field returned by
+GET_ERROR_STATUS is a 16-bit bitmask rather than a single enum value,
+and a PPM may set multiple error bits simultaneously (for example,
+UCSI_ERROR_OVERCURRENT | UCSI_ERROR_CC_COMMUNICATION_ERR = 0x90).
 
-I do not think the remcsum sentence is accurate. With remcsum, a GSO
-child can only be produced when offload_csum is true (otherwise
-NETIF_F_HW_CSUM is not added to features and skb_segment() does not
-split at the frag_list), and in that case we take the else branch,
-which your patch does not touch. Please drop or reword.
+ucsi_read_error() currently evaluates the returned value with a scalar
+switch statement. When multiple error bits are set, execution falls
+through to the default branch, logging "unknown error" and returning
+-EIO instead of reporting each set condition and returning an
+appropriate error code such as -ECOMM.
 
->
-> On a veth/bond/Geneve setup, receiver-side verification found 1643 bad
-> outer UDP checksums in 1997 packets on the unpatched kernel. All 1997
-> passed on the updated kernel. A separate in-kernel test with a
-> controlled inner segmentation callback confirmed that a non-partial GSO
-> child with remote checksum offload retained the pseudo-header sum and
-> had csum_start and csum_offset set for outer UDP.
+Evaluate all defined UCSI_ERROR_* bits with bitwise checks so every
+active condition is logged, specific errno mappings (-EINVAL, -EPERM,
+-EOPNOTSUPP, -ECOMM, -EPROTO) are preserved for both single-bit and
+composite error masks, and zero or unknown error bits are logged at the
+end before returning.
 
-Can you turn the veth/bond/geneve reproducer into a selftest
-(tools/testing/selftests/net/, udpgro_fwd.sh might be a good place) ?
-This path has apparently been broken since 2016, so it clearly has no
-coverage.
+Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
+Cc: stable@vger.kernel.org
+Assisted-by: Google Gemini
+Signed-off-by: Madhavadas Pottekkat <madhavadas@google.com>
+---
+ drivers/usb/typec/ucsi/ucsi.c | 74 +++++++++++++++++++----------------
+ 1 file changed, 41 insertions(+), 33 deletions(-)
 
-> An IPv4 VXLAN remote
-> checksum offload transfer also delivered 1 MiB intact.
->
-> On the d712527-based kernel used for testing, all 1995 packets checked
-> in a repeat Geneve run had valid outer checksums. The udpgso.sh,
-> udpgro_frglist.sh and udpgro_fwd.sh networking selftests passed on the
-> same kernel.
->
-> With GCC 16.2.1 on x86-64, W=3D1 C=3D1 allmodconfig and allyesconfig buil=
-ds
-> completed successfully on both the d712527 parent and patched trees
-> using identical configs. The patch introduced no new diagnostics in
-> either configuration. In allmodconfig, five existing sparse diagnostics
-> moved with the changed lines. These builds and runtime tests were
-> completed before rebasing onto 035e85510185, and have not yet been rerun
-> on the updated net tree.
+diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
+index 9e453d216c16..dbf3a80c9561 100644
+--- a/drivers/usb/typec/ucsi/ucsi.c
++++ b/drivers/usb/typec/ucsi/ucsi.c
+@@ -168,6 +168,21 @@ static int ucsi_run_command(struct ucsi *ucsi, u64 command, u32 *cci,
+ 
+ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+ {
++	const u16 driver_bug_errors = UCSI_ERROR_INVALID_CON_NUM |
++				      UCSI_ERROR_UNREGONIZED_CMD |
++				      UCSI_ERROR_INVALID_CMD_ARGUMENT;
++	const u16 known_errors = driver_bug_errors |
++				 UCSI_ERROR_INCOMPATIBLE_PARTNER |
++				 UCSI_ERROR_CC_COMMUNICATION_ERR |
++				 UCSI_ERROR_DEAD_BATTERY |
++				 UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL |
++				 UCSI_ERROR_OVERCURRENT |
++				 UCSI_ERROR_PARTNER_REJECTED_SWAP |
++				 UCSI_ERROR_HARD_RESET |
++				 UCSI_ERROR_PPM_POLICY_CONFLICT |
++				 UCSI_ERROR_SWAP_REJECTED |
++				 UCSI_ERROR_REVERSE_CURRENT_PROTECTION |
++				 UCSI_ERROR_SET_SINK_PATH_REJECTED;
+ 	u64 command;
+ 	u16 error;
+ 	u32 cci;
+@@ -179,49 +194,42 @@ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+ 	if (ret < 0)
+ 		return ret;
+ 
+-	switch (error) {
+-	case UCSI_ERROR_INCOMPATIBLE_PARTNER:
+-		return -EOPNOTSUPP;
+-	case UCSI_ERROR_CC_COMMUNICATION_ERR:
+-		return -ECOMM;
+-	case UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL:
+-		return -EPROTO;
+-	case UCSI_ERROR_DEAD_BATTERY:
+-		dev_warn(ucsi->dev, "Dead battery condition!\n");
+-		return -EPERM;
+-	case UCSI_ERROR_INVALID_CON_NUM:
+-	case UCSI_ERROR_UNREGONIZED_CMD:
+-	case UCSI_ERROR_INVALID_CMD_ARGUMENT:
++	if (error & driver_bug_errors)
+ 		dev_err(ucsi->dev, "possible UCSI driver bug %u\n", error);
+-		return -EINVAL;
+-	case UCSI_ERROR_OVERCURRENT:
++	if (error & UCSI_ERROR_DEAD_BATTERY)
++		dev_warn(ucsi->dev, "Dead battery condition!\n");
++	if (error & UCSI_ERROR_OVERCURRENT)
+ 		dev_warn(ucsi->dev, "Overcurrent condition\n");
+-		break;
+-	case UCSI_ERROR_PARTNER_REJECTED_SWAP:
++	if (error & UCSI_ERROR_PARTNER_REJECTED_SWAP)
+ 		dev_warn(ucsi->dev, "Partner rejected swap\n");
+-		break;
+-	case UCSI_ERROR_HARD_RESET:
++	if (error & UCSI_ERROR_HARD_RESET)
+ 		dev_warn(ucsi->dev, "Hard reset occurred\n");
+-		break;
+-	case UCSI_ERROR_PPM_POLICY_CONFLICT:
++	if (error & UCSI_ERROR_PPM_POLICY_CONFLICT)
+ 		dev_warn(ucsi->dev, "PPM Policy conflict\n");
+-		break;
+-	case UCSI_ERROR_SWAP_REJECTED:
++	if (error & UCSI_ERROR_SWAP_REJECTED)
+ 		dev_warn(ucsi->dev, "Swap rejected\n");
+-		break;
+-	case UCSI_ERROR_REVERSE_CURRENT_PROTECTION:
++	if (error & UCSI_ERROR_REVERSE_CURRENT_PROTECTION)
+ 		dev_warn(ucsi->dev, "Reverse Current Protection detected\n");
+-		break;
+-	case UCSI_ERROR_SET_SINK_PATH_REJECTED:
++	if (error & UCSI_ERROR_SET_SINK_PATH_REJECTED)
+ 		dev_warn(ucsi->dev, "Set Sink Path rejected\n");
+-		break;
+-	case UCSI_ERROR_UNDEFINED:
+-	default:
++
++	if (error & driver_bug_errors)
++		ret = -EINVAL;
++	else if (error & UCSI_ERROR_DEAD_BATTERY)
++		ret = -EPERM;
++	else if (error & UCSI_ERROR_INCOMPATIBLE_PARTNER)
++		ret = -EOPNOTSUPP;
++	else if (error & UCSI_ERROR_CC_COMMUNICATION_ERR)
++		ret = -ECOMM;
++	else if (error & UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL)
++		ret = -EPROTO;
++	else
++		ret = -EIO;
++
++	if (!error || (error & ~known_errors))
+ 		dev_err(ucsi->dev, "unknown error %u\n", error);
+-		break;
+-	}
+ 
+-	return -EIO;
++	return ret;
+ }
+ 
+ static int ucsi_send_command_common(struct ucsi *ucsi, u64 cmd,
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
-None of this belongs in the changelog. d712527 means nothing to
-readers, and build logs are not useful in git history. Put this
-after the --- marker if you want to share it.
-
-More importantly, please test the patch you are actually sending,
-on the tree you are sending it for.
-
->
-> Codex assisted with analysis, patch drafting, and test execution.
->
-
-If you must disclose this, use Assisted-by: tag, see
-Documentation/process/coding-assistants.rst
-
-> Fixes: 07b26c9454a2 ("gso: Support partial splitting at the frag_list poi=
-nter")
-> Cc: stable@vger.kernel.org
-> Cc: steffen.klassert@secunet.com
-> Cc: alice.kernel@fastmail.im
-> Signed-off-by: SiyunaSun <a879650736@gmail.com>
-
-Please use your real name, spelled the same way in From: and
-Signed-off-by: (v2 was sent as "si yuan sun").
-
->
-> ---
-> Changes in v3:
-> - Preserve patch whitespace when sending through email.
-
-v2 and v3 were sent 27 minutes apart. Please wait 24 hours between
-versions, see Documentation/process/maintainer-netdev.rst
-
-Also please run scripts/get_maintainer.pl, you missed several people
-
-> ---
->  net/ipv4/udp_offload.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->
-> diff --git a/net/ipv4/udp_offload.c b/net/ipv4/udp_offload.c
-> index 8c77f6f95..9f6d4cffb 100644
-> --- a/net/ipv4/udp_offload.c
-> +++ b/net/ipv4/udp_offload.c
-> @@ -295,7 +295,9 @@ static struct sk_buff *__skb_udp_tunnel_segment(struc=
-t sk_buff *skb,
->                                        (__force __wsum)htonl(len)));
->
->                 if (skb->encapsulation || !offload_csum) {
-> -                       uh->check =3D gso_make_checksum(skb, ~uh->check);
-> +                       /* Keep the pseudo-header sum for the next segmen=
-tation. */
-> +                       if (!skb_is_gso(skb) || gso_partial)
-> +                               uh->check =3D gso_make_checksum(skb, ~uh-=
->check);
->                         if (uh->check =3D=3D 0)
->                                 uh->check =3D CSUM_MANGLED_0;
->                 } else {
-
-The code change looks correct to me.
-
-A non-partial GSO child should look like what udp_set_csum() built
-for the original packet: uh->check holding the pseudo-header sum,
-because the next __skb_udp_tunnel_segment() round starts with
-
-partial =3D csum_sub(csum_unfold(uh->check), htonl(skb->len));
-
-Note this is not only about a second round of software segmentation.
-A NIC accepting the child for SKB_GSO_UDP_TUNNEL_CSUM TSO also expects
-the pseudo-header sum there (see i40e_tso() for instance), so I think
-the changelog could mention that, and the comment could be less
-specific, something like:
-
-/* Non-partial GSO segments must keep the pseudo-header sum,
-* as expected by drivers or a later software segmentation.
-*/
-
-Please send a v4 with a shorter changelog (after 24 hours delay),
-tested on the net tree.
-
-Thanks.
-
-pw-bot: cr
