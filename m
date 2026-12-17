@@ -1,80 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512066;
-	b=sorbx3b9p7pU9NcEoNYGYFRJfkFWFLsJaW4eHB6EaadxPRIK4mgPNO66uUEmd49H4Jsj
-	 dpXns6OUwG9mjzNriltgd75jCdfrfpM0ro2qkGEL/xBG/EzqbhHKwDtQybbO4FC3QBT0H
-	 kGzaiItBR/qQdMGU7Akr+aPg83Dv9+xi9rB9Yz+pAnbSk8SznfI3aoVpVvnxKbMNBb/66
-	 zUxRx6SpVU5Jj1uKMTLmDOy+c/B5TBmuY1RL2dmwbeIiXvl8RH6MwjRs25wO8J5LwZz4N
-	 uGfVJ49xCRQ1tAwJvzqGaGiKhTwQlUo548s6lHlGyqrOBnQ/mD6XuFRg8D1xZX+De3g==
+	t=1797512123;
+	b=JcE8PdWAAZFCIItJqW8E+kBJ28MzwxUCXX3oCQljkLFPMHo7eNPZfRLriFdNFpdRFNa3
+	 t+6wAw7DJGCaO5l4xSRgBh3R13FRl9h/Lr7SvEAPizbqTGXO32p3ggxkH6gN0ndEl946E
+	 1FrAu2OXOHgVBnxT0b42ioisbyXYEvj+ZU9+gbQYa3mwVRVnxJQGTUg//RII/Lslvpn+P
+	 /sJ3h8WcANl/zylsSu+Yz6RlMWmyfRJBjqNkq9gtfWT4oiQwrX0cwWP9vx31vr8PRUpC5
+	 dkI4ahT4pMM5WVL21HsWN1pQSj+vRRleTMWCWvv3hokHeyX9fCJ31IoY01tLTB9Q/WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512066;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
-	 X-MBO-RS-META;
-	bh=woVbXboeMLJu0S09eXk0riIqDVc221JodCjShQJV4Rs=;
-	b=bghBtbd3Ww2OLxsvNaYkZX0pKo1EUr83/kBQfjPdjDJg0dzacW/OY9HF8YWuaY+Ith2f
-	 7pI2PkpwxyKAoXBwvUg/WAR1/EH19q3IoyG0EXHFWSZx1ZwUSuG1/JZlnyUBWthPGlONC
-	 ol2/qI2wfLuyY6YVl9tvORjoqzivZOFuwUk/vrvNFa1jnWazHzj0guRw3UF+oF5MaR9c3
-	 2GpT8d4qiyoP1un1wvYzfXeiyx6EXzoyAR7s62blwlePGwxQhFiQ0lX8D6KKJxwjLOOJ3
-	 1wO4XOLAF5u46tWyOiWiwxODbYjSDTaQICycnl/UFS3Px2A+GbmKvGKjiFBo0LtHRMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512123;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=wxXAeZ4YK3+/NpbR6/ADJWPCROs8MUvGWSFGH/GE5Yw=;
+	b=S2cNB232q/bitvsAa0hUQ0+t8yyErpb+KHWJtU9wRz0PjM6NodLP13VC5TajzBZ7jYsm
+	 8RkAaVK96HQ0OsmeWueWnHsmUNpnVb/UIFGvjYre40JVOkFS5+oX6nsgUXIgJ5ynrzjhe
+	 6wc7cz1j0TOKvNWNwzJKnQW1O38xoHVvm0kpmN6PIbjboeMXhdGIzrZJv4yhvkr99GGUz
+	 WWmSwnmtZA+0OJvslYSq4u76BCre7a2zbVb+kL6jf6tLMEeYumKAd4oi+pITZv4Jn67dQ
+	 63Q+o6ltAdjMQWCRyJMe0LO2hml0GCCuL6VMijEVL0mtvEN7pudmjKSuD4Q3ShVxUzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="U/JQOTFZ";
-	arc=none smtp.remote-ip=80.241.56.152
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DbGHP5G7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CBCE606A31D;
-	Thu, 17 Dec 2026 12:54:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CBCE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFBC606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:55:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=U/JQOTFZ
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jqrMX5BnGzKqc1;
-	Thu, 17 Dec 2026 13:54:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797512056; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=woVbXboeMLJu0S09eXk0riIqDVc221JodCjShQJV4Rs=;
-	b=U/JQOTFZmPXZMrp1y3qHPbE3u64UweS9uQEyqUgelwJn6IC1SffgfimvL8coeiI9eDv0wp
-	MZOxOmovTW7w++CcWAQsJnHKP2YrZ8jKrJK8VZvW0HzXLqIwALYDOxP8eZHYOrjHCm4x+e
-	BZKXQ69qkRqHRbpR6FwcC4NgwYVgQCJPrVsq1Ucnsx+mnTR63GUIklq/iiyvPK16i7ClUO
-	wut8v084lf8zY2BBnyY7mj5KqqPeLmpulwbLgIeTBf6nE4rzeW1U4w8ZsvNQsM/8+47fpc
-	RQMnK8UvROjWh0qbSGosI/Zse8Q/wCGtpNjtC16v2acXvybCYoIvUvTkH0mpmQ==
-Message-ID: <6c68cc7bcafc3463aa01aa9d26d6a11d578a356d.camel@mailbox.org>
-Subject: Re: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during
- teardown
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, Matthew Brost	
- <matthew.brost@intel.com>, Danilo Krummrich <dakr@kernel.org>, Philipp
- Stanner	 <phasta@kernel.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
- <ckoenig.leichtzumerken@gmail.com>, Maarten Lankhorst	
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Boris Brezillon
- <boris.brezillon@collabora.com>, Thomas =?ISO-8859-1?Q?Hellstr=F6m?=	
- <thomas.hellstrom@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	kernel@collabora.com, intel-xe@lists.freedesktop.org, stable@vger.kernel.org
-Date: Thu, 17 Dec 2026 13:54:11 +0100
-In-Reply-To: <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
-References: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
-	 <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DbGHP5G7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B506B1F00936;
+	Thu, 17 Dec 2026 12:55:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797512123;
+	bh=wxXAeZ4YK3+/NpbR6/ADJWPCROs8MUvGWSFGH/GE5Yw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DbGHP5G7bRvy5UJ9S1TjO/qrqAA+9lHx1tJAWgl8FddLbT2pN6JwWX7dxssU+2f3d
+	 1cFCe6SlI2cZAbFQjtFTTAluCw3WnjJz1kidqyOw6C8+Jey26+tJHFD/i0W8X8qsJF
+	 hntxv+gOPFijMR62HELXbQM0eD+I2y8w7DKHvOyncoWFeUqXhnS7ZmucRfOFqkTawM
+	 sPFGbOZd3ApzsDFB5gAMqLmpg4U9UlnORgyYggZZfnsFMsJ+ZI47B73Hsj9kQFkzDn
+	 W5zZFac0BLZ1rmChGUJ0E6dJNhQGEKwvOXL2Ae0hcgNGxdOSkB6Q2HAI8UIb3OC2aI
+	 oFBS6TlXYqJtQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Lee Jones <lee@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] Input: applespi - disable touchpad registration work on removal
+Date: Thu, 17 Dec 2026 07:55:21 -0500
+Message-ID: <20261217125407.2646907-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121630-survivor-polygraph-3a2c@gregkh>
+References: <2026121630-survivor-polygraph-3a2c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,148 +59,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-ID: 64f79b2958a0e3ad949
-X-MBO-RS-META: mzhajh4d7xwtjkdhsucc55pn7jziss5s
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2026-12-16 at 16:51 +0100, Nicolas Frattaroli wrote:
-> a single atomic register does not a mutual exclusion primitive
-> make.
+From: Lee Jones <lee@kernel.org>
 
-Hm, what does that mean?
+[ Upstream commit 22b19cf2f74af7e7135d2421b85c63b69bca3d3b ]
 
-> The effect of this is that work_run_job and work_free_job could re-queue
-> each other. More pressingly, work_tdr could restart the wqueue entirely,
-> as it might trigger a drm scheduler reset. This means that during
-> drm_sched_fini, a late running timeout job could re-start the work
+applespi_probe() allocates its driver state with devm_kzalloc_obj() and
+initiates an asynchronous touchpad information query whose completion
+schedules applespi->work to allocate and register the managed touchpad
+input device in applespi_worker().
 
-s/timeout/timedout
+applespi_remove() disables the ACPI GPE and drains in-flight SPI writes
+and reads, but never disables applespi->work.  If a touchpad info
+response scheduled applespi->work just before applespi_drain_reads()
+completed, applespi_worker() can run during or after devres teardown,
+corrupting the device resource list via devm_input_allocate_device() and
+dereferencing freed driver data.
 
-Important little difference :)
+Disable applespi->work synchronously after applespi_drain_reads(), once
+no further SPI responses can schedule it.
 
-Or maybe better "timewout worker"?
+Fixes: 038b1a05eae6 ("Input: add Apple SPI keyboard and trackpad driver")
+Closes: https://sashiko.dev/#/bug/linux-bb2fd773-6c20-468c-a092-6814f008077f
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261127145209.2884170-3-lee@kernel.org
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+[ sashal: Replaced the unavailable disable_work_sync() with cancel_work_sync() in applespi_remove(). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/input/keyboard/applespi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-> queue, queue jobs, and cause a null pointer dereference on sched_rq in
-> the work function.
->=20
-> To fix this, use SRCU as a handy way to define a critical section during
-> wqueue_start which teardown can synchronise with. pause_submit is
-> replaced with a "running" atomic, which can emulate both the old (but
-> busted on SMP systems) unbalanced starts/stops behaviour, and serve as a
-> teardown flag during drm_sched_fini.
+diff --git a/drivers/input/keyboard/applespi.c b/drivers/input/keyboard/applespi.c
+index cf25177b48301..4c29894ce6e0b 100644
+--- a/drivers/input/keyboard/applespi.c
++++ b/drivers/input/keyboard/applespi.c
+@@ -1855,6 +1855,7 @@ static void applespi_remove(struct spi_device *spi)
+ 	device_wakeup_disable(&spi->dev);
+ 
+ 	applespi_drain_reads(applespi);
++	cancel_work_sync(&applespi->work);
+ 
+ 	debugfs_remove_recursive(applespi->debugfs_root);
+ }
+-- 
+2.53.0
 
-I would cut the "emulate" wording. It's a more robust replacement for
-the old mechanism.
-
-> To initialise the SRCU, the drm_sched_init function is lightly
-> refactored. Doing a debug print during -ENOMEM is generally agreed to be
-> not very useful as the print itself will also be unable to allocate, so
-> it's removed altogether.
-
-The print tries allocate?? O=C3=B4
-
-Maybe this could be a separate cleanup patch. Tvrtko has sent a few of
-these in the past.
-
->=20
-> @@ -1223,13 +1230,17 @@ void drm_sched_fini(struct drm_gpu_scheduler *sch=
-ed)
-> =C2=A0{
-> =C2=A0	int i;
-> =C2=A0
-> +	atomic_set(&sched->running, -1);
-
-The semantic meaning of -1 did not get clear to me.
-
-What do you need the third state for? Shouldn't true and false be
-sufficient?
-
-> +	/* Wait for all concurrent starts that haven't seen the teardown flag *=
-/
-> +	synchronize_srcu(&sched->srcu);
-
-I think the comment would be unnecessary if 'srcu' had a better name.
-'is_running_srcu_syncer' or sth, and running -> is_running?
-
-
-> =C2=A0	drm_sched_wqueue_stop(sched);
-> =C2=A0
-> =C2=A0	/* Wakeup everyone stuck in drm_sched_entity_flush for this schedu=
-ler */
-> =C2=A0	wake_up_all(&sched->job_scheduled);
-> =C2=A0
-> =C2=A0	/* Confirm no work left behind accessing device structures */
-> -	cancel_delayed_work_sync(&sched->work_tdr);
-> +	disable_delayed_work_sync(&sched->work_tdr);
-
-Is that change for performance reasons? Has the comment above to be
-adjusted?
-
->=20
-> @@ -1314,9 +1327,14 @@ EXPORT_SYMBOL(drm_sched_wqueue_ready);
-> =C2=A0 */
-> =C2=A0void drm_sched_wqueue_stop(struct drm_gpu_scheduler *sched)
-> =C2=A0{
-> -	WRITE_ONCE(sched->pause_submit, true);
-> -	cancel_work_sync(&sched->work_run_job);
-> -	cancel_work_sync(&sched->work_free_job);
-> +	int ret;
-> +
-> +	ret =3D atomic_cmpxchg(&sched->running, 1, 0);
-> +	if (!ret)
-> +		return;
-> +
-> +	disable_work_sync(&sched->work_run_job);
-> +	disable_work_sync(&sched->work_free_job);
-
-In JobQueue we do a synchronize_srcu() here to ensure that everyone has
-seen the update. Only this way you know that all workers have really
-stopped once this function returns. Why is that not done here?
-
-> =C2=A0}
-> =C2=A0EXPORT_SYMBOL(drm_sched_wqueue_stop);
-> =C2=A0
-> @@ -1331,9 +1349,13 @@ EXPORT_SYMBOL(drm_sched_wqueue_stop);
-> =C2=A0 */
-> =C2=A0void drm_sched_wqueue_start(struct drm_gpu_scheduler *sched)
-> =C2=A0{
-> -	WRITE_ONCE(sched->pause_submit, false);
-> -	queue_work(sched->submit_wq, &sched->work_run_job);
-> -	queue_work(sched->submit_wq, &sched->work_free_job);
-> +	guard(srcu)(&sched->srcu);
-
-What does the guard achieve here?
-
-> +
-> +	if (atomic_cmpxchg(&sched->running, 0, 1))
-> +		return;
-> +
-> +	enable_and_queue_work(sched->submit_wq, &sched->work_run_job);
-> +	enable_and_queue_work(sched->submit_wq, &sched->work_free_job);
-
-If you unconditionally queue the workers, as we used to do, then they
-will always see the flag in the right state. workqueue ensures
-ordering.
-
-Right?
-
-> =C2=A0}
-> =C2=A0EXPORT_SYMBOL(drm_sched_wqueue_start);
-> =C2=A0
-> @@ -1345,7 +1367,7 @@ EXPORT_SYMBOL(drm_sched_wqueue_start);
-> =C2=A0 */
-> =C2=A0bool drm_sched_is_stopped(struct drm_gpu_scheduler *sched)
-> =C2=A0{
-> -	return READ_ONCE(sched->pause_submit);
-> +	return !atomic_read(&sched->running);
-
-So how do you interpret -1 here? 0 and -1 are both just "stopped =3D=3D
-true", aren't they?
-
-
-
-
-But in general we're going to the right direction here, thx for working on =
-it
-
-
-Philipp
