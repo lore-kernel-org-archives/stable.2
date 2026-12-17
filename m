@@ -1,80 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542823;
-	b=ikFVaZv+v7LBG+DdEn4MOrinupg45uDhG6U0KV6WfwkU11VtDO+XBpYSmaKmAZEJWwpX
-	 yJfzVMvGeCXLjMFHUMmsO0LWu+/6KDe9UK1g/XCk+ZMw6AXlMcZJ36R+wwy6Xy5qDjtCa
-	 8dmT7RA8QH1qEFHzTQvW24U47n2t2c+2Tb+KxW6iGNtMzQbF5W36XHijvuL/mSLcFRKvi
-	 D3SshU5CXikFUsu+posVBc7MeHNj/VzpzYuHWRuDyenN4hF+dVeunE8qYWTNMslMaAfKb
-	 z7VAvFLXnfRs/tHzi5AKRLZ0l4lUa6/kchpmbTHtB7TDMx82aDRVUS5D80KGC2bjERQ==
+	t=1797542974;
+	b=TuMsIzAUcwlbUOk1aFhhYJkoRXK2Fb8qitIR7zXrDUSGwC7Sh4jB2MHkOucEQwEQNPOq
+	 kWGOG3YbBuallcKeGGz3IBqW8YZpdKTGtnz+Ecz6H900tekr0Pa4due73PfTjATYQ7+rC
+	 4IYy7nILCm0P0Q4GnE5w8d6YHf6TBbttNSLoRSnJpnTvAPYwjE8fJQMpXMHFVw7k1dcU6
+	 kBET5ubEiwwEP6tG180tK2bQRTnToSsKlklZnFL5mpSI0gajJbMIzYYS2QNewE4SRvH2L
+	 zTGk6tHsRjxo9gvPExOq1y+ZLCU2gUzWx8X5SgYGVUqPWzo+q8QvnV1bMzRLGyJ5Hcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542823;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=oA1X9M46wgfY/Go/XV7NxREVpPY1I6ZHrHOGDE0PQTo=;
-	b=uaoW9h1n7nio1ay9BspSdN4yjhnE2F5cMGJ8t5ox1uP231WZiLSXFEhnT/0VxAm0Ugjq
-	 YREEGsySFpg3yTGOuZUIm54w3gZH+Hy2e16u14TIEOtgkhffbB9Gm5kWllpydh22wGUAF
-	 4MekwMhz6LyLDAOWZexaBTVx8JtdV6D3F6JS6QqhDVeCDKHXzayynRmPkuG5+fYEk5xfo
-	 obzwwrsBm+o+t2IlnrIG71p/n0UFsrhmqVt66jh+BJzayyzGjcVarCSVJwB4mt6DduTiR
-	 QWSjQ8JJkFMQiCj91/uE9Z3YsD7YOAtcWyUan8Uf5cLw4wDQTGjpBkYGKi9vj6fz4aw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542974;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=Ci/2JKRx4n0RiC3ZufK1b3f7K0qZcly5NlcDvX67Dug=;
+	b=KkIWSBo+v1fWw78EyJiYaA9T9gBnPcbceOdzF6Fg2H2Q4+LdjS3ai6AIitenohNQRwNh
+	 zcVKW7X80kDLg3W7KqibILjkkuVMToPwSR2qFe5nX+As2WgC4SOZD5JO7uneoNkE1NK9Z
+	 kbzcMkIy82jsKcldMOhyNHs0YXdplyzqkSwnHdMP2dtFcAcQpmmeLKzUEvqPAt/w4gV+G
+	 f+dyz46ejzVyqyrrFI/YKFWjIyBse+gHSkZbckdaRFk5TROTpf43mririp1yEyKzyDgD6
+	 fpQ5wn40KvDwdYXWA+Ftaa5Fwf/i4+y8rqgWiGLO0h1VDYvzHj6+dOcghd+q8dgAkQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="TNiJAvE/";
-	arc=none smtp.remote-ip=52.35.192.45
-Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GypnJgSk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ECE760A263A
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 21:27:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ECE760A263A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 321E5606A329
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 21:29:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=TNiJAvE/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797542823; x=1829078823;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=oA1X9M46wgfY/Go/XV7NxREVpPY1I6ZHrHOGDE0PQTo=;
-  b=TNiJAvE/jgex9AH6ryI5FGKZ6hm38atqKSIKhqx70mAyBDGtiA57Nqo7
-   BAPJweDJvQbDkaKWKrE88wbROty4bkCCPfAEtEMY7mpHOo0M1J2DiN7Um
-   a+nKS1Ht8bPw8O/dL4VYSAEC3smEcUafh81YYYgu823yx7ARd5r+yj+ZA
-   BOHQ1aDBeAWI0FJZClM55rfVnRuLgSGuwelfPoHl3feW4vHUQJk070Neq
-   AlZOzGZGKQxkBscpH1EQKvcM86LnryBw/THtsPbX+WTh13nA768Carz7S
-   1G8tyKxESZIvKPoGpeQ0Hh8D6Zbe4Drt+WBZopGWicYLR/U15YsWMgqkq
-   Q==;
-X-CSE-ConnectionGUID: blGpeqP/QiiUQ3Dpz+6sEQ==
-X-CSE-MsgGUID: WAlMXcOLQ1GJK2gtB2f+lg==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="37035985"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 21:27:03 +0000
-Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:11208]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.33.65:2525] with esmtp (Farcaster)
- id 00578027-8836-4ca7-b478-c269bfd8000e; Thu, 17 Dec 2026 21:27:02 +0000 (UTC)
-X-Farcaster-Flow-ID: 00578027-8836-4ca7-b478-c269bfd8000e
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 21:27:02 +0000
-Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 21:27:02 +0000
-From: Mark Bundschuh <mkbund@amazon.com>
-To: <stable@vger.kernel.org>
-CC: Pauli Virtanen <pav@iki.fi>, Luiz Augusto von Dentz
-	<luiz.von.dentz@intel.com>, Mark Bundschuh <mkbund@amazon.com>
-Subject: [PATCH 6.12.y 5/5] Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer
-Date: Thu, 17 Dec 2026 21:26:57 +0000
-Message-ID: <20261217212640.484098-6-mkbund@amazon.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261217210721.595193-1-mkbund@amazon.com>
-References: <20261217210721.595193-1-mkbund@amazon.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GypnJgSk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E6C51F000DC;
+	Thu, 17 Dec 2026 21:29:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797542973;
+	bh=Ci/2JKRx4n0RiC3ZufK1b3f7K0qZcly5NlcDvX67Dug=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=GypnJgSkuc8IjNgyxngdVytP4utiwNzUxMNLJBJXpJFjktZDfxdX1SGk+xZIHU7F5
+	 YnUglDH63w9hVb8wG0vxDRD18L8Bs53WaSGiCRGjzA3PdWeAjK7x/Od5xoEab+C7FL
+	 rnhCSx0ZFdHnfh0Polp3hqxPOVYVOvEbZN6M2GIOWRPlynLk0Y63AhRWiIlWHLA2Ek
+	 hUOoSUcaFlslGckm5S5nHMQoXEVAZcAPFY56l12Gb926luMXf8dqgFFc4uwHe4cKZ4
+	 3RjMJ3VD4BeDFK+QKtn08r7M3T4Cy4vC+66WZthrcc5iekwppslC1M7okTna5L0koH
+	 8XyNOgrVN6z3w==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id D9DE0F40069;
+	Thu, 17 Dec 2026 16:29:32 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Thu, 17 Dec 2026 16:29:32 -0500
+X-ME-Sender: <xms:PFQkayQBm03OnyMyDzL6POTSC5Me5tkAgLu7i8ru3LraJ_XKbNRWYA>
+    <xme:PFQkaymoxG4Ba2Fmc-CSP0Lf0Uo_-eAh0IlBmo4L82idZQmVKsSCqPm4qUqd5K1me
+    appG6usiomplkrbuq-1-buOG5lZxP3nBPVOtmPUc-9qUClxJwuewMl4>
+X-ME-Proxy-Cause: dmFkZTGKDiriJxiHIDN+rKyNKAq7+QXbxq/vHHE/sXH3rpeODCLITenolJiNkIAT2qOX6E
+    dMU5cTTK7K5CsoHwzq1mRaJHHyXmpLgniYfiD5No+ZxJzZhYWqJGUbpEVzJkndL3LDJvZj
+    WWfn0UBqkkesFJTwO+V4D+cTG2HfzBh9+D+xws61ryriFgBa8i3EHMVQg/IvMg904IMrLu
+    kLvSNS3Hz/txcvh8W3qSVmatwKmodZBnA0MZ673ka/9JdanzJScQuKDpkiT4v4rc6TvOBE
+    xddaQ+OvhbBM6ZD4t41xOSnVKVGY3t/DJ2xIKiN7TRmWoI/RlbU7z+8r6YXBem2TMVkTjY
+    Ffa5Ifniuc56fEAIslOy5rbwKGe7eQctTOEj3MZzo4ZoKz3t6X5xnlqABDySouCCXrdtws
+    rmoWVv+tX5N0IvZ+hkkYEJwU6QFYjgWNIRg5s5hWcmBMR90HlcneOh72FtkIQZa6Fw1u+5
+    rc027EyNdJxap9MUt7TxLGSFmVCZqVlKrFQds4uiYcnPhB4JJelmqiCok5ouYAyOWdwAJS
+    iFCu4kWeb6lFGLDJwZnUIS4DK0v5kslXK5AAZpTp8GXvyD0w7scVYdvHmTlTniMq1TOyom
+    +qe/pmASjVJN1qJafDuU6wakQeAyzmfQm6s3AwtWeNwOpBLqUu8SsHnCrTYA
+X-ME-Proxy: <xmx:PFQka9Qim6flxF1dxPxUT4W6HrAjLd8IhVqupELN8nzI8NrJ_Byf4Q>
+    <xmx:PFQkayxKgJLGUV9_zIt6Kq5wvWkgZOlwR7Q90xc3cCdhTQX6G0A9lw>
+    <xmx:PFQka1Btlq5Z3jUsCF0Y4hjF60HhLFztLZ0pID4lyHkDNFzbm2aPfw>
+    <xmx:PFQka2FLttTRi2SPwYgsPrHBJsy7NOCVF7kgLDbGhgdlPTDKARXbVw>
+    <xmx:PFQka0MT4Xug4o99CVn7cFqi9Pzf6Tp6UmUAGbnADUJjjUgWPupKCenf>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id B060D780070; Thu, 17 Dec 2026 16:29:32 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,131 +77,102 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A76Lf7sXhiFN
+Date: Thu, 17 Dec 2026 16:29:12 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Mike Snitzer" <snitzer@kernel.org>, stable@vger.kernel.org
+Cc: linux-nfs@vger.kernel.org, "Jeff Layton" <jlayton@kernel.org>,
+ NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>
+Message-Id: <0dc3f2f3-5cac-4c06-a080-1355c3ef2fd1@app.fastmail.com>
+In-Reply-To: <20261217204309.93718-1-snitzer@kernel.org>
+References: <20261217204309.93718-1-snitzer@kernel.org>
+Subject: Re: [PATCH 6.6.y 6.12.y 6.18.y] NFSD: Fix a dentry reference leak in
+ nfsd_unlink()
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Transfer-Encoding: 7bit
 
-From: Pauli Virtanen <pav@iki.fi>
 
-[ Upstream commit 32d86e048d8efedb7aa6cbbd3c36c3c435401c92 ]
 
-__l2cap_ecred_conn_rsp_defer() > __l2cap_chan_list_id() accesses
-conn->chan_l which is guarded by conn->lock. The lock fails to be held
-when calling from l2cap_sock.c.
+On Thu, Dec 17, 2026, at 3:43 PM, Mike Snitzer wrote:
+> nfsd_unlink() looks up the entry to be removed, then collects the
+> parent directory's pre-operation attributes. When fh_fill_pre_attrs()
+> fails, the error path unlocks the directory but never drops the
+> reference that the lookup took on the entry.
+>
+> fh_fill_pre_attrs() fails when getattr on the directory fails, for
+> instance with -EIO once the underlying filesystem has shut down. Each
+> REMOVE of an existing name then leaks a reference to that name's
+> dentry. The leaked reference pins no mount, so the exported
+> filesystem can still be unmounted, and generic_shutdown_super() then
+> finds the dentry in use (the last line only with
+> CONFIG_BUG_ON_DATA_CORRUPTION):
+>
+>   BUG: Dentry ... still in use (1) [unmount of xfs dm-1]
+>   VFS: Busy inodes after unmount of dm-1 (xfs)
+>   kernel BUG at fs/super.c:647!
+>
+> Drop the reference before taking the error path.
+>
+> Upstream, commit bd6ede8a06e8 ("VFS/nfsd/cachefiles/ovl: introduce
+> start_removing() and end_removing()") removed this leak as part of a
+> larger rework that is not suitable for stable kernels.
+>
+> Fixes: a332018a91c4 ("nfsd: handle failure to collect pre/post-op attrs 
+> more sanely")
+> Cc: stable@vger.kernel.org # v6.6+
 
-Fix by using l2cap_chan_conn_lock(), and taking the locks in required
-order l2cap_conn::lock > l2cap_chan::lock > sk.  Leave fast path with
-sk->sk_state precheck.  Move the L2CAP defer handling to
-l2cap_sock_defer().
+Since you are sending this patch to stable@ already, the Cc: tag
+is unnecessary -- and what's more this patch will cause a double
+dput() if applied to v7.3. So the three LTS kernels targeted in
+the Subject: seem good enough.
 
-The code should also take l2cap_chan_lock() for sibling channels, but
-that needs separate fix due to lock nesting.
+Reviewed-by: Chuck Lever <cel@kernel.org>
 
-Fixes: ab4eedb790ca ("Bluetooth: L2CAP: Fix corrupted list in hci_chan_del")
-Signed-off-by: Pauli Virtanen <pav@iki.fi>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ - 11770f41b8a7 ("Bluetooth: L2CAP: add TX timestamping") is not
-    backported because it adds TX timestamping and the MSG_ERRQUEUE path
-    in recvmsg, so l2cap_sock_recvmsg() has no sock_recv_errqueue()
-    check.
-  - 6.12 1aab252c97b5 ("Bluetooth: L2CAP: return LE credits from recvmsg
-    under the conn lock") on this branch adds a struct l2cap_conn *conn
-    local to l2cap_sock_recvmsg() for its rx_avail locking, kept as
-    context in the new recvmsg. ]
-Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
----
- net/bluetooth/l2cap_sock.c | 64 +++++++++++++++++++++++++++-----------
- 1 file changed, 46 insertions(+), 18 deletions(-)
 
-diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index ed4df090e20e..62e8c89d4ba2 100644
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -1228,37 +1228,65 @@ static void l2cap_publish_rx_avail(struct l2cap_chan *chan)
- 		l2cap_chan_rx_avail(chan, -1);
- }
- 
--static int l2cap_sock_recvmsg(struct socket *sock, struct msghdr *msg,
--			      size_t len, int flags)
-+static int l2cap_sock_defer(struct sock *sk)
- {
--	struct sock *sk = sock->sk;
--	struct l2cap_pinfo *pi = l2cap_pi(sk);
--	struct l2cap_conn *conn;
--	int err;
-+	struct l2cap_chan *chan = l2cap_pi(sk)->chan;
-+	bool have_conn;
-+	int err = 0;
-+
-+	/* Fast path check */
-+	lock_sock(sk);
-+	if (sk->sk_state != BT_CONNECT2) {
-+		release_sock(sk);
-+		return 0;
-+	}
-+	release_sock(sk);
- 
-+	have_conn = l2cap_chan_lock_conn(chan);
- 	lock_sock(sk);
- 
- 	if (sk->sk_state == BT_CONNECT2 && test_bit(BT_SK_DEFER_SETUP,
- 						    &bt_sk(sk)->flags)) {
--		if (pi->chan->mode == L2CAP_MODE_EXT_FLOWCTL) {
-+		err = 1;
-+
-+		if (!have_conn) {
-+			release_sock(sk);
-+			err = -ENOTCONN;
-+		} else if (chan->mode == L2CAP_MODE_EXT_FLOWCTL) {
- 			sk->sk_state = BT_CONNECTED;
--			pi->chan->state = BT_CONNECTED;
--			__l2cap_ecred_conn_rsp_defer(pi->chan);
--		} else if (bdaddr_type_is_le(pi->chan->src_type)) {
-+			chan->state = BT_CONNECTED;
-+			release_sock(sk);
-+			__l2cap_ecred_conn_rsp_defer(chan);
-+		} else if (bdaddr_type_is_le(chan->src_type)) {
- 			sk->sk_state = BT_CONNECTED;
--			pi->chan->state = BT_CONNECTED;
--			__l2cap_le_connect_rsp_defer(pi->chan);
-+			chan->state = BT_CONNECTED;
-+			release_sock(sk);
-+			__l2cap_le_connect_rsp_defer(chan);
- 		} else {
- 			sk->sk_state = BT_CONFIG;
--			pi->chan->state = BT_CONFIG;
--			__l2cap_connect_rsp_defer(pi->chan);
-+			chan->state = BT_CONFIG;
-+			release_sock(sk);
-+			__l2cap_connect_rsp_defer(chan);
- 		}
--
--		err = 0;
--		goto done;
-+	} else {
-+		release_sock(sk);
- 	}
- 
--	release_sock(sk);
-+	l2cap_chan_unlock_conn(chan, have_conn);
-+	return err;
-+}
-+
-+static int l2cap_sock_recvmsg(struct socket *sock, struct msghdr *msg,
-+			      size_t len, int flags)
-+{
-+	struct sock *sk = sock->sk;
-+	struct l2cap_pinfo *pi = l2cap_pi(sk);
-+	struct l2cap_conn *conn;
-+	int err;
-+
-+	err = l2cap_sock_defer(sk);
-+	if (err)
-+		return err < 0 ? err : 0;
- 
- 	if (sock->type == SOCK_STREAM)
- 		err = bt_sock_stream_recvmsg(sock, msg, len, flags);
+> Signed-off-by: Mike Snitzer <snitzer@kernel.org>
+> ---
+> This is a stable-only fix: there is no upstream commit to backport.
+> Mainline does not have the leak since v6.19, where commit bd6ede8a06e8
+> ("VFS/nfsd/cachefiles/ovl: introduce start_removing() and
+> end_removing()") reworked nfsd_unlink() so that its error path ends in
+> end_removing(), which drops the dentry.  That rework belongs to a VFS
+> directory-locking series and is not suitable for stable.
+>
+> The same patch applies as is to 6.6.y, 6.12.y and 6.18.y (checked with
+> git apply on v6.6.165, v6.12.122 and v6.18.68), and fs/nfsd/vfs.o builds
+> with W=1 and CONFIG_WERROR on all three.
+>
+> Reproducer: export an XFS over NFS, look up a file in it from the
+> client, shut the XFS down ("xfs_io -x -c shutdown"), remove the file
+> from the client (the REMOVE fails with EIO), then unmount the XFS on
+> the server.  On a 6.12-based kernel without this patch, the unmount
+> reported the dentry still in use and hit the BUG above.  With the
+> patch, REMOVE and RMDIR both left their dentries unreferenced over
+> NFSv3 and NFSv4.2, and the unmount was clean.
+>
+>  fs/nfsd/vfs.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+>
+> diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
+> index 29f80b665267a..0ae9e6925037d 100644
+> --- a/fs/nfsd/vfs.c
+> +++ b/fs/nfsd/vfs.c
+> @@ -1997,8 +1997,10 @@ nfsd_unlink(struct svc_rqst *rqstp, struct 
+> svc_fh *fhp, int type,
+>  	}
+>  	rinode = d_inode(rdentry);
+>  	err = fh_fill_pre_attrs(fhp);
+> -	if (err != nfs_ok)
+> +	if (err != nfs_ok) {
+> +		dput(rdentry);
+>  		goto out_unlock;
+> +	}
+> 
+>  	ihold(rinode);
+>  	if (!type)
+> -- 
+> 2.52.0
+
 -- 
-2.39.5
-
+Chuck Lever
