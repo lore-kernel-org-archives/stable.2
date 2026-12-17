@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522561;
-	b=WW1oVfHTYAMmCsKt9zVtAYFbtDTD1cnUm2WCPGxHo9wzFIyIKLetM3d0QojclixdjbNG
-	 SZc6pEtPRpTgVDYs4UR9cBHU/QEzRA1pLc8o0lPXokrOU8RRrksUPSa9O+3t5gidChK8Y
-	 wP1ygA1Rcvgsjhyo/oBxpcT4eWow2j9MI0jinVbdy0mq1211127hz7gOaNX6ooQZdPeEI
-	 F7J7iAAmd+tixx99dvtXg64MpoMz0ufkphYbb0MvlhaDwHoKTTPNij+UjLDsuiBs+cCG6
-	 ZKEVv46pRZPORf81k0nnOpGWvcwu1Ai5ruJgSBqGG9D4a9/jVf83glIPpkDrlxB3lEQ==
+	t=1797522570;
+	b=3cEwn5dxQlYCNHIUxUn6Re7BepHFHsR+mh++q6+OLIDefgxjyjs1FVZfHu7JgAzF38mY
+	 MVCG0Jw4lrMXcVNiiGz6PBe+MWyRkeQPXuW5IZZkMO/n8Trubmd9WKSmtTfcx8sgjsoFC
+	 9WrBEVcuJ+injBhsvO+kQsXWPjyVO+4Ac2B8g0VdiqbHelC9eeHYFGvdGPHxuzD6qr7kz
+	 xaEnxddNVwJoGPKRMo3WiCH/TzxtxX0ZJAZywztJEBRxfFkzTpfUFwgYhWlGxxNy9VhFA
+	 UpjjjV4HgSLar7vUWOuKkSwfNS69e8wpOQwTUe/hIPnXWuw8UsA+OYpVvZWdgFjuL+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522570;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=a4megw2JeUp5Ohp0sfmwcSOG987Grav75ReZ8aWtqAA=;
-	b=ttJhfXuTqWn9Uhu5MNFVBI+ygzeBLRPVgFCTZBGaTVRnqPFHCfVqr2twiFzdQFc4rYMh
-	 kvBxYaMQPOuGy2mM5R4Qvn5wIYYW4hUynRl2+T1Y4tSy7UwnchlS/pE/jcO3Q+F09SXrT
-	 WxqximPggCvR6vEAj9eoCg3ipQ9rhdsbun26hm5EErevR4SzPIRZ9Fl+Jo/wHm/iFgw84
-	 0jCUsPYWRWd/zkzB0E0ep7BCVf1nw28t9Z/Cv9hA57dIoQOwclAQ6c7D7Pr6zxzYUNoRo
-	 pffSNeMm3IBCWu9M5SbpJQf36xoHDLjD6aDM3on40fBjwS6ZbcYe1k19Al8IfNE7fbQ==
+	bh=oEZWd7j3jpqUzD/Z8+V/HLZ3Xc3ROqCDWiW3FEyPmZo=;
+	b=klEQKumZNw3Y5Q1x46cYZvAGBHGy7c0P5Ti3Oz4Bsft2fILVUzZFtMyyeBktHc5rgC2T
+	 Hd54aUE0bgPN/KAegj9DXcMk1HVDSxCx672X2LmGDYZZuhM6Q02KZ9npNMXW+nx4QvDn7
+	 PEmJ2W4vcAlM09o4NX32pR7EHr6lYJFpBHWx+UONB+MQ1Kq4brZE/Y8quUv2u2skpMNRT
+	 orjjqhMLvYJnvnUQeAPunxBEkAxS6maSAhvS6Gslmwr/lmUeve8vLZwVwujQYMLGNClM8
+	 akqWRhG2S6gwlbvxVYQIzmN6aHqqhbWhUD0jPUNVQpskbqyZNfeOHAsmmvvBZa/tLYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=caO1ztPQ;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Z50SAt7n;
 	arc=none smtp.remote-ip=195.10.208.55
 Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4CC606A323;
-	Thu, 17 Dec 2026 15:49:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA4CC606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72BB3606A68B;
+	Thu, 17 Dec 2026 15:49:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72BB3606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=caO1ztPQ
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Z50SAt7n
 Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jqwFR67F3zNkxT;
-	Thu, 17 Dec 2026 16:49:15 +0100 (CET)
+	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jqwFd2q2czNlhk;
+	Thu, 17 Dec 2026 16:49:25 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797522555;
+	s=MBO0001; t=1797522565;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=a4megw2JeUp5Ohp0sfmwcSOG987Grav75ReZ8aWtqAA=;
-	b=caO1ztPQjP00u/jZwC23ggA3qoLRhRKrDsvDTmrLqtfc9GoO3rGlZxA9MgIfK5sgzQ/0pZ
-	rxqEH/oKtG9nS8vlYlpPecdYniP6WRuCYBDP2FxNeRRndpI9d+wFYHRE+ouohMBp8uJV8t
-	H2cxbj1JTHBocQCnHXmemjRk5ppwJr7lhu2nqCkJamV2mBBPr52yBhHRQUpEiy8iKeyUUo
-	ob1C2zU/2nO4BR7QLbrQJ3jD/QpsN1HuRT7pLyEKLCh4oMp/bjmuyZF01XBFRcWdHYeMxL
-	iJj2sSDX3dSr5+cHd5hHFJbYB/zdqMPbnjhYTor4N2L4LPEGEgjW2j4Vq6vOqA==
+	bh=oEZWd7j3jpqUzD/Z8+V/HLZ3Xc3ROqCDWiW3FEyPmZo=;
+	b=Z50SAt7nzv1uCld3t9xIQhsaqPC2XAZRGrfAn0Jr9sFMu7TGmjrfaXbOe73Mb9XcWQGs8v
+	GtFfomXjq+MmXeZ04OcuxO2lxYS9v5aCzRtJD3VJarO/tjU7WzpxBcC319MrKgQY5Mibou
+	xDBl+xnMEw8DgoDUSnIJE+cvO6ndJY9I3IlwWO80p0Pfn6e7UoisgAsqjpcR5AAVuwInkL
+	49QnJaZOP+baexIBRo5TtHmk561Xx4deJhGLJU4RGFgNswIqI+gGqvOuIKMkhYMNYEId7z
+	IlwLJNq5wV4UKhFdCPhm8s/VxJbI6BYYK2TAKgdf1092TpyRoJ/uKNHohhzw9w==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -83,9 +83,9 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	linux-kernel@vger.kernel.org,
 	bpf@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH net v10 1/5] igb: resume the device before changing XDP or XSK settings
-Date: Thu, 17 Dec 2026 16:49:03 +0100
-Message-ID: <20261217154909.2455384-2-antonio@mandelbit.com>
+Subject: [PATCH net v10 5/5] igb: only allow runtime PM if the device can wake up
+Date: Thu, 17 Dec 2026 16:49:07 +0100
+Message-ID: <20261217154909.2455384-6-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261217154909.2455384-1-antonio@mandelbit.com>
 References: <20261217154909.2455384-1-antonio@mandelbit.com>
@@ -99,325 +99,99 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jqwFR67F3zNkxT
+X-Rspamd-Queue-Id: 4jqwFd2q2czNlhk
 
-igb_xdp() can run while the device is runtime suspended or resuming,
-and __igb_resume() rebuilds the queue counts and the rings without
-RTNL. igb_xdp_setup() and igb_xsk_pool_setup() can then see no rings,
-or a queue count whose rings don't exist yet (NULL dereference), or a
-NAPI that isn't enabled yet (napi_disable() never returns). Changing the
-XDP program of a runtime suspended device also opened it twice, leaking
-its rings and leaving IRQs requested for freed q_vectors.
+igb lets the device be runtime suspended even if it can't signal a
+wake-up from D3. Such a device doesn't notice the link coming back, so
+the port stays down until it is resumed from user space.
 
-Resume the device for the duration of igb_xdp(), as ethtool does. A
-runtime resume can't take RTNL, and one that failed can be retried
-without it while igb_xdp() runs, so serialize igb_xdp() with the ring
-rebuild of a runtime resume through a new mutex, rpm_lock, taken after
-RTNL. Like the other RTNL holders that resume the device, e.g. ethtool,
-igb_xdp() can then wait for a runtime suspend in progress, which takes
-RTNL itself; that deadlock predates this patch and needs a runtime
-suspend that doesn't take RTNL.
+Only schedule a runtime suspend if pci_dev_run_wake() is true. Devices
+that can't wake up no longer runtime suspend, even with power/control
+set to auto. Checking it when scheduling the suspend, rather than at
+probe and remove as e1000e and r8169 do, keeps the runtime PM usage
+count balanced if the result changes while the driver is bound. Check
+it again when suspending, as it can change after the suspend was
+scheduled, e.g. through d3cold_allowed.
 
-If resuming fails, the rings don't exist, or have no resources and their
-NAPIs were never enabled: don't touch them when disabling an XSK pool,
-and refuse to enable one. igb_close() doesn't close the device then, as
-it's detached: only update the software state when changing the XDP
-program.
+Tested with the 82576 emulated by QEMU.
 
-Rings that a resume allocated while the interface is down aren't
-configured yet, so they don't know their Rx buffer size, and removing a
-program, or adding one with an MTU that needs 3K buffers, failed. Check
-the frame size only when adding or replacing a program, and for rings
-without resources, or none at all after a failed resume, against the
-largest buffer they can get, also when changing the MTU.
-
-PCI error recovery, which also detaches the device, isn't changed.
-
-Tested with the 82576 emulated by QEMU by closing a zero-copy AF_XDP
-socket and attaching an XDP program while the device is runtime
-suspended; the latter no longer warns in __netif_napi_del_locked()
-because of the double open. Also, with a test hook making the open fail
-on resume, by closing a socket and changing the XDP program after a
-failed resume, and by removing and adding a program that needs 3K
-buffers while the interface is down and runtime suspended. The races
-themselves weren't reproduced.
-
-Fixes: 9cbc948b5a20 ("igb: add XDP support")
-Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
+Fixes: 749ab2cd1270 ("igb: add basic runtime PM support")
 Cc: stable@vger.kernel.org
+Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
+Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
 Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
 ---
-v10: a system resume takes RTNL only around the open again, as taking it
-before rebuilding the rings could deadlock through pci_disable_sriov()
-and serialized the resets of multi-port cards (Sashiko); also check the
-frame size when a failed resume left no rings (Sashiko); "igb: don't
-wait for RTNL when runtime suspending" was dropped (Jedrzej): igb_xdp()
-can now wait for a runtime suspend like the other RTNL holders, see the
-message
-v9: moved before the XSK ring patch, so that a backport doesn't need it
-(Sashiko); a new mutex, rpm_lock, serializes igb_xdp() with the ring
-rebuild of a runtime resume, as a failed resume can be retried without
-RTNL meanwhile (Sashiko); a system resume takes RTNL before rebuilding
-the rings; the message describes what the double open did (Sashiko);
-this patch needs patch 1
-v8: only update the software state after a failed resume (rings
-without resources), and leave PCI error recovery as it was, as v7
-replaced its double open with an out-of-bounds write (Sashiko); check
-rings without resources against the largest buffer they can get, also
-when changing the MTU, as v7 refused an MTU that needs 3K buffers
-(Sashiko); fix a comment in igb_xdp() (Sashiko)
-v7: igb_xdp_setup(): only update the software state on a detached device
-(failed resume, PCI error recovery), and only check the Rx buffer size
-when adding or replacing a program (Sashiko)
-v6: handle a failed resume: skip rings without resources, refuse to
-enable a pool or add an XDP program, and only update the software state
-when removing or replacing one (Sashiko); dropped Janis's Reviewed-by
-v5: new patch (Sashiko)
+v10: removed a comment about the work item of the dropped "igb: don't
+wait for RTNL when runtime suspending"
+v9: check pci_dev_run_wake() again when suspending, as it can change
+meanwhile (Sashiko); comments; dropped Janis's Reviewed-by, as the patch
+changed
+v8: no changes
+v7: mention the wake-up condition in two comments (Sashiko)
+v6: no changes
+v5: check pci_dev_run_wake() when scheduling the suspend rather than
+at probe and remove, which keeps the usage count balanced (Sashiko)
+v4: no changes
+v3: no changes
+v2: no code changes; mention the tested hardware
 
- drivers/net/ethernet/intel/igb/igb.h      |   6 ++
- drivers/net/ethernet/intel/igb/igb_main.c | 114 ++++++++++++++++------
- drivers/net/ethernet/intel/igb/igb_xsk.c  |  14 ++-
- 3 files changed, 104 insertions(+), 30 deletions(-)
+Note: igc has the same issue: igc_probe() also allows runtime PM
+regardless of pci_dev_run_wake().
 
-diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
-index 8c9b020..5b5f74f 100644
---- a/drivers/net/ethernet/intel/igb/igb.h
-+++ b/drivers/net/ethernet/intel/igb/igb.h
-@@ -676,6 +676,12 @@ struct igb_adapter {
- 	struct vf_mac_filter *vf_mac_list;
- 	/* lock for VF resources */
- 	spinlock_t vfs_lock;
-+
-+	/* Held by a runtime resume, which can't take RTNL, while it rebuilds
-+	 * the rings, and by the RTNL holders that use them while the device
-+	 * may be resuming. Lock order: RTNL, then rpm_lock.
-+	 */
-+	struct mutex rpm_lock;
- };
- 
- /* flags controlling PTP/1588 function */
+ drivers/net/ethernet/intel/igb/igb_main.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
+
 diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index d4a897a..21605e3 100644
+index 747fb41..272d482 100644
 --- a/drivers/net/ethernet/intel/igb/igb_main.c
 +++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -2886,6 +2886,31 @@ static int igb_setup_tc(struct net_device *dev, enum tc_setup_type type,
- 	}
+@@ -5676,6 +5676,15 @@ static void igb_watchdog(struct timer_list *t)
+ 	schedule_work(&adapter->watchdog_task);
  }
  
-+/* The Rx buffer an XDP frame must fit in. Rings without resources, e.g.
-+ * allocated by a resume while the device is down, or no rings at all after a
-+ * failed resume, aren't configured yet: they get the largest buffer that
-+ * igb_set_rx_buffer_len() can choose, if needed.
++/* A device that can't wake up wouldn't notice the link coming back while
++ * runtime suspended
 + */
-+static unsigned int igb_xdp_rx_bufsz(struct igb_adapter *adapter)
++static void igb_schedule_runtime_suspend(struct igb_adapter *adapter)
 +{
-+	unsigned int bufsz = IGB_RXBUFFER_2048;
-+	int i;
-+
-+#if (PAGE_SIZE < 8192)
-+	if (!(adapter->flags & IGB_FLAG_RX_LEGACY))
-+		bufsz = IGB_RXBUFFER_3072;
-+#endif
-+
-+	for (i = 0; i < adapter->num_rx_queues; i++) {
-+		struct igb_ring *ring = adapter->rx_ring[i];
-+
-+		if (ring->desc)
-+			bufsz = min(bufsz, igb_rx_bufsz(ring));
-+	}
-+
-+	return bufsz;
++	if (pci_dev_run_wake(adapter->pdev))
++		pm_schedule_suspend(&adapter->pdev->dev, MSEC_PER_SEC * 5);
 +}
 +
- static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
+ static void igb_watchdog_task(struct work_struct *work)
  {
- 	int i, frame_size = dev->mtu + IGB_ETH_PKT_HDR_PAD;
-@@ -2894,17 +2919,26 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
- 	bool running = netif_running(dev);
- 	bool need_reset;
+ 	struct igb_adapter *adapter = container_of(work,
+@@ -5828,8 +5837,7 @@ no_wait:
+ 					return;
+ 				}
+ 			}
+-			pm_schedule_suspend(netdev->dev.parent,
+-					    MSEC_PER_SEC * 5);
++			igb_schedule_runtime_suspend(adapter);
  
--	/* verify igb ring attributes are sufficient for XDP */
--	for (i = 0; i < adapter->num_rx_queues; i++) {
--		struct igb_ring *ring = adapter->rx_ring[i];
-+	ASSERT_RTNL();
-+	lockdep_assert_held(&adapter->rpm_lock);
- 
--		if (frame_size > igb_rx_bufsz(ring)) {
--			NL_SET_ERR_MSG_MOD(bpf->extack,
--					   "The RX buffer size is too small for the frame size");
--			netdev_warn(dev, "XDP RX buffer size %d is too small for the frame size %d\n",
--				    igb_rx_bufsz(ring), frame_size);
--			return -EINVAL;
--		}
-+	/* After a failed resume the device is detached and its rings have no
-+	 * resources, and igb_close() wouldn't close it: only update the
-+	 * software state
-+	 */
-+	if (running && !netif_device_present(dev) &&
-+	    (!adapter->num_rx_queues || !adapter->rx_ring[0]->desc))
-+		running = false;
-+
-+	/* verify igb ring attributes are sufficient for XDP when adding or
-+	 * replacing a program
-+	 */
-+	if (prog && frame_size > igb_xdp_rx_bufsz(adapter)) {
-+		NL_SET_ERR_MSG_MOD(bpf->extack,
-+				   "The RX buffer size is too small for the frame size");
-+		netdev_warn(dev, "XDP RX buffer size %d is too small for the frame size %d\n",
-+			    igb_xdp_rx_bufsz(adapter), frame_size);
-+		return -EINVAL;
- 	}
- 
- 	old_prog = xchg(&adapter->xdp_prog, prog);
-@@ -2941,16 +2975,32 @@ static int igb_xdp_setup(struct net_device *dev, struct netdev_bpf *bpf)
- static int igb_xdp(struct net_device *dev, struct netdev_bpf *xdp)
- {
- 	struct igb_adapter *adapter = netdev_priv(dev);
-+	int err;
-+
-+	/* The rings only exist while the device is resumed, and a runtime
-+	 * resume rebuilds them holding rpm_lock. If resuming fails, the device
-+	 * stays detached, with rings that have no resources: igb_xdp_setup()
-+	 * and igb_xsk_pool_setup() check for that.
-+	 */
-+	pm_runtime_get_sync(&adapter->pdev->dev);
-+	mutex_lock(&adapter->rpm_lock);
- 
- 	switch (xdp->command) {
- 	case XDP_SETUP_PROG:
--		return igb_xdp_setup(dev, xdp);
-+		err = igb_xdp_setup(dev, xdp);
-+		break;
- 	case XDP_SETUP_XSK_POOL:
--		return igb_xsk_pool_setup(adapter, xdp->xsk.pool,
--					  xdp->xsk.queue_id);
-+		err = igb_xsk_pool_setup(adapter, xdp->xsk.pool,
-+					 xdp->xsk.queue_id);
-+		break;
- 	default:
--		return -EINVAL;
-+		err = -EINVAL;
- 	}
-+
-+	mutex_unlock(&adapter->rpm_lock);
-+	pm_runtime_put(&adapter->pdev->dev);
-+
-+	return err;
- }
- 
- int igb_xdp_xmit_back(struct igb_adapter *adapter, struct xdp_buff *xdp)
-@@ -3426,6 +3476,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- 
- 	INIT_WORK(&adapter->reset_task, igb_reset_task);
- 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
-+	mutex_init(&adapter->rpm_lock);
- 
- 	/* Initialize link properties that are user-changeable */
- 	adapter->fc_autoneg = true;
-@@ -6707,19 +6758,12 @@ static int igb_change_mtu(struct net_device *netdev, int new_mtu)
+ 		/* also check for alternate media here */
+ 		} else if (!netif_carrier_ok(netdev) &&
+@@ -9792,13 +9800,19 @@ static int igb_runtime_idle(struct device *dev)
  	struct igb_adapter *adapter = netdev_priv(netdev);
- 	int max_frame = new_mtu + IGB_ETH_PKT_HDR_PAD;
  
--	if (igb_xdp_is_enabled(adapter)) {
--		int i;
--
--		for (i = 0; i < adapter->num_rx_queues; i++) {
--			struct igb_ring *ring = adapter->rx_ring[i];
--
--			if (max_frame > igb_rx_bufsz(ring)) {
--				netdev_warn(adapter->netdev,
--					    "Requested MTU size is not supported with XDP. Max frame size is %d\n",
--					    max_frame);
--				return -EINVAL;
--			}
--		}
-+	if (igb_xdp_is_enabled(adapter) &&
-+	    max_frame > igb_xdp_rx_bufsz(adapter)) {
-+		netdev_warn(adapter->netdev,
-+			    "Requested MTU size is not supported with XDP. Max frame size is %d\n",
-+			    max_frame);
-+		return -EINVAL;
- 	}
+ 	if (!igb_has_link(adapter))
+-		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
++		igb_schedule_runtime_suspend(adapter);
  
- 	/* adjust max frame to be at least the size of a standard frame */
-@@ -9619,9 +9663,17 @@ static int __igb_resume(struct device *dev, bool rpm)
- 	pci_enable_wake(pdev, PCI_D3hot, 0);
- 	pci_enable_wake(pdev, PCI_D3cold, 0);
- 
-+	/* Don't let igb_xdp() see the rings being rebuilt. A runtime resume
-+	 * can't take RTNL, as RTNL holders resume the device synchronously:
-+	 * it takes rpm_lock instead.
-+	 */
-+	if (rpm)
-+		mutex_lock(&adapter->rpm_lock);
-+
- 	if (igb_init_interrupt_scheme(adapter, true)) {
- 		dev_err(&pdev->dev, "Unable to allocate memory for queues\n");
--		return -ENOMEM;
-+		err = -ENOMEM;
-+		goto unlock;
- 	}
- 
- 	igb_reset(adapter);
-@@ -9639,7 +9691,7 @@ static int __igb_resume(struct device *dev, bool rpm)
- 
- 	if (!rpm)
- 		rtnl_lock();
--	if (!err && netif_running(netdev))
-+	if (netif_running(netdev))
- 		err = __igb_open(netdev, true);
- 
- 	if (!err)
-@@ -9647,6 +9699,10 @@ static int __igb_resume(struct device *dev, bool rpm)
- 	if (!rpm)
- 		rtnl_unlock();
- 
-+unlock:
-+	if (rpm)
-+		mutex_unlock(&adapter->rpm_lock);
-+
- 	return err;
+ 	return -EBUSY;
  }
  
-diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
-index ce4a7b5..39c0858 100644
---- a/drivers/net/ethernet/intel/igb/igb_xsk.c
-+++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
-@@ -110,6 +110,10 @@ static int igb_xsk_pool_enable(struct igb_adapter *adapter,
- 	    qid >= netdev->real_num_tx_queues)
- 		return -EINVAL;
- 
-+	/* After a failed resume the rings have no resources */
-+	if (netif_running(netdev) && !adapter->rx_ring[qid]->desc)
-+		return -ENODEV;
-+
- 	err = xsk_pool_dma_map(pool, &adapter->pdev->dev, IGB_RX_DMA_ATTR);
- 	if (err)
- 		return err;
-@@ -148,7 +152,12 @@ static int igb_xsk_pool_disable(struct igb_adapter *adapter, u16 qid)
- 		return -EINVAL;
- 
- 	rx_ring = adapter->rx_ring[qid];
--	if_running = netif_running(adapter->netdev) && igb_xdp_is_enabled(adapter);
-+	/* After a failed resume the rings don't exist, or have no resources:
-+	 * skip them
-+	 */
-+	if_running = netif_running(adapter->netdev) &&
-+		     igb_xdp_is_enabled(adapter) &&
-+		     qid < adapter->num_rx_queues && rx_ring->desc;
- 	if (if_running)
- 		igb_txrx_ring_disable(adapter, qid);
- 
-@@ -169,6 +178,9 @@ int igb_xsk_pool_setup(struct igb_adapter *adapter,
- 		       struct xsk_buff_pool *pool,
- 		       u16 qid)
+ static int igb_runtime_suspend(struct device *dev)
  {
-+	ASSERT_RTNL();
-+	lockdep_assert_held(&adapter->rpm_lock);
++	/* Whether the device can wake up can change after the suspend was
++	 * scheduled, e.g. through d3cold_allowed
++	 */
++	if (!pci_dev_run_wake(to_pci_dev(dev)))
++		return -EBUSY;
 +
- 	return pool ? igb_xsk_pool_enable(adapter, pool, qid) :
- 		igb_xsk_pool_disable(adapter, qid);
+ 	return __igb_shutdown(to_pci_dev(dev), NULL, 1);
  }
+ 
 -- 
 2.56.1
 
