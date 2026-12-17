@@ -1,55 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.24
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520929;
-	b=nngAo5aKsRQCj3JFcqAQpmqKkxB25axgWzUxt6JotONtgcjqWKMf2p+DgYNin10S3EcN
-	 AKYRpz4q5INWSPzHLM9OKQZXtOJ6mVprzT+Yjpm964GW1u7oHZc9UFl1jZOFRqexg3QM0
-	 ysPShdJrKWBaD4l7wOgx6wCWz+eBMlg7t+IpitjfKeggARmN6ptxg/i8Xosudsb5LOFq9
-	 H4eZgAT5T8WOdRpOZ3z81AJjtDoazs4Uz/sSDzIilG3mqVS2CAtzNm2DiaO69JDmUKZLv
-	 tYrK0qeN5mm2UWXTzjHJIfnGEhSU/2RN212YRFN4gfVXtOiKvDxC6FFHWHbT5z60cBg==
+	t=1797520962;
+	b=IYWh41flulc2qLyhjebi/m0oQZPCoHmSiHiSalSVNL9WEZwnw4rnQK4tueNdkrt8+FfW
+	 oZGQdDAle4AsfrdC9rhDKcgn8yyUisM6XBJANwHbrMJpDsScZ6c9nNZNp3jF6L7VXDLf2
+	 /3/PMNCoy4rUvThtoQ83r2iWiBiLxCIUJt0CWw/nzxthQ0u6NpuRmH2RGCzljFOO1c7Ub
+	 SdnRtKhg8mqpDx/yiOoLh+PKaRu+HJo7eF0KZ26kPa5bCnQcG/4Yz9K2k1x9DV0hEzign
+	 usPXDELDLmAX4KbsbhVQdVIEkFzcRIIU18gjJuo+cOBeTQdKiwvhPKDUaSFeAzR2nJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520929;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=aCuVkBwUgPEfUc6RzrQAU19AA6NwYS1qLecQcABXHAQ=;
-	b=mG4cyCpkQQld4q/zvLGhUilm1dlAgYzg+1wEoirqoa7FdDan5/XpdTGHFEi2FkJ+t5O8
-	 7FLCdHjwRmwloRvO65Rb3ndGmtg5bq8dC/+zMhH0LidYWAA0f90Afuq0750O3lNdi8Wwa
-	 SKH95rkbu6e+9urj5mhc1ar1FzXOUzMWhS4aQhMOeP8UxyJLkrmMZgTR0pAlVCOsaJpow
-	 ZB/voEbj3gfaRzpSbT4n8PGW5laqiVkI2yAine3A88NjMnSDpNMPJ691Ioy+iUOvrDeii
-	 cK+AqjCNqnczk0MdkzOOzWZh/f8PqlzKLnnqSbU6GCH/VKCZQs1NvsVZguYXNf1slnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520962;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=FqxIUEDl3wJA9fc7E9g89p+Gr6z0xs7U00DjCRXfwbk=;
+	b=AkK+2JX5kJP0M4qUR7H4jBHzU1mlxkzg39ECHpXT9Tt34UU4feTeMn710vhVx+JKFmKB
+	 Puv/Vc7R1MapztIvonBIu+M7PSDg6ymfM7ApqAahP7w9e/+CzOO2a1UwK/OUlD9jW6OeQ
+	 4V8uEVjyfe6JFNw85efIK1LPTrdG13yrlYyS2pXujxil3vo1tMQ3PzKsC6DD7tXtohWYl
+	 t6lGebYOE+Aqyzn4INoIuIi8+A1hQy9ZTvRC8pVFPVlJWdhtsXbCiVHoeqRwDuKnVJQTB
+	 Qc6FBGz2Af2wTvegKeo0IEGZFc2Tyv/dSeyHyY2612Suiia/yaPxrtPL4TOPZkaa/BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFn8SMK4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ZxnJUNpL;
+	arc=none smtp.remote-ip=109.224.244.24
+Received: from mail-24424.protonmail.ch (mail-24424.protonmail.ch [109.224.244.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9217606A329
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:22:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 431EE606A31D;
+	Thu, 17 Dec 2026 15:22:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 431EE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mFn8SMK4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B44231F000D9
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:22:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520929;
-	bh=aCuVkBwUgPEfUc6RzrQAU19AA6NwYS1qLecQcABXHAQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mFn8SMK4CW7KS8MaBhJDPf4p4kO0KD/gU1KE/7tMO5k3/eNFcqckdhUac0PlwcIiv
-	 1rJLDz+D8VLIUF0uxeoF3JjdrwQuwYZyt0GCbBzmW3kop9IEyHZbImWiQKRBDTvVbr
-	 jx8YOAC3KUIh6H1dZJZqvoMcaWNztF+cOAODB+Huf+tdCZz/fW22xSo1ffMHvDkIt7
-	 IZdxzlno/jX/VCir318BZOtKSENb2HFPBbrk5GYaxHxRc4yw9P/8N+K0smv/9SOLPT
-	 WXT0MzXhSjww9+TNcvb/F9fDsQOPU+gGpe0A+Pcxcxi/jC4LQSGsSom4CUFZtJeS/W
-	 f7DkOtx4Ok3Og==
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ace304021eso10072741fa.2
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:22:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHdxTO0qe4ZLaAmyoSoQiEuB/r5huBJnfx2MMXJZ8ze4Cp2PIT/Sd7rMinAG+HZwoo78u8/2v8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0tMCeSf4RJfyE1NX8/clbSTW45E/I3+mEM8425gwhQnsqW4XY
-	3QOPp72ZXuv3KTPV757MNr26nGV2L/AfR63P/I2x0VadFDsoStUiDoK9sdR73iyUpVE/uNTgptc
-	qclmu2fORavq1ZcMq4z7mPkvVgb2nz40=
-X-Received: by 2002:a05:6512:3e0f:b0:5c3:bbf6:48bb with SMTP id
- 2adb3069b0e04-5c55aef59d8mr583608e87.11.1797520928089; Thu, 17 Dec 2026
- 07:22:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=ZxnJUNpL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797520949; x=1797780149;
+	bh=FqxIUEDl3wJA9fc7E9g89p+Gr6z0xs7U00DjCRXfwbk=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=ZxnJUNpLNqFO6VoePHAXoRc4PB3ZnDrwS93ZJsymLv/m0MUc5dnLc+TlpAU4MidIF
+	 7Hu48xhYRuyuuR3ijGBAN1yCeQkC6EPRzeK0jKCdU8ze5AwqGW5InX3tRoqKaJWydq
+	 49IX2wG7dvZ6/+nb4RvyKh38QjjguHMM0WuAOzDgwrQfvPo8S40+gR8gUVpWFM+l58
+	 kC2e5wzCzB/1HGr6UKCxhsVnrTFiwczwVDMXWzGBcSdg9fJsylG4njF5A+V1uUsj39
+	 iuqsuvvrsAURms4Dwx0q3mH86N9+AB38Sa0U3eZIo/U0wx8WbDLS37q9mnpw0+qam9
+	 I/CNXy78om0iA==
+Date: Thu, 17 Dec 2026 15:22:20 +0000
+To: Rong Zhang <i@rong.moe>
+From: wizard28 <wiz28@protonmail.com>
+Cc: Ike Panhc <ikepanhc@gmail.com>, Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek J. Clark" <derekjohn.clark@gmail.com>, Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCH v2 0/6] platform/x86: ideapad-laptop: Report battery temperature and manufacture date
+Message-ID: <eQDpIY0sfMV7MmO0D0IDLTUy_5kKUU6FiQWi4VjNlLXMmKxVJ5J-ozYrXfXYr9cqVgMHIfUXpdnSTigjzAFaTbmo39wrRPUTJ1A9Bz63oC0=@protonmail.com>
+In-Reply-To: <fafcf9089ec8a313daa5adabb815279f05b80924.camel@rong.moe>
+References: <20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe> <fafcf9089ec8a313daa5adabb815279f05b80924.camel@rong.moe>
+Feedback-ID: 34868085:user:proton
+X-Pm-Message-ID: 7610427ef2be28837be0b5c0705ef82912caebd7
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,119 +64,36 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com> <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
-In-Reply-To: <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 17 Dec 2026 16:21:55 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
-X-Gm-Features: Aa3M54pSmUmzxLipZYLIk4NoMXc_8v_6Nn72ZwBzvd_Eo5VyJy52XluK6XK3Go0
-Message-ID: <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Augusto Caringi <acaringi@redhat.com>
-Cc: linux-acpi@vger.kernel.org, christian.poetzsch@kernkonzept.com, 
-	mika.westerberg@linux.intel.com, sashal@kernel.org, linux-pm@vger.kernel.org, 
-	linux-i2c@vger.kernel.org, stable@vger.kernel.org, 
-	regressions@lists.linux.dev, Brian Norris <briannorris@chromium.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Andi Shyti <andi.shyti@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 8:33=E2=80=AFPM Rafael J. Wysocki (Intel)
-<rafael@kernel.org> wrote:
->
-> On Wed, Dec 16, 2026 at 5:48=E2=80=AFPM Rafael J. Wysocki (Intel)
-> <rafael@kernel.org> wrote:
-> >
-> > On Mon, Dec 14, 2026 at 1:56=E2=80=AFPM Rafael J. Wysocki (Intel)
-> > <rafael@kernel.org> wrote:
-> > >
-> > > On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi@red=
-hat.com> wrote:
-> > > >
-> > > > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
-> > > > > Can you please ask the reporter to simply revert 29f3bb41bb31 and=
- retest?
-> > > >
-> > > > Following up on the SYNA3602 touchpad regression (BZ#2592640):
-> > > >
-> > > > The revert of 29f3bb41bb31 did not fix the issue as you expected.
-> > > > Further testing identified the actual culprit:
-> > > >
-> > > >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() for ac=
-tive devices
-> > > >                [ Upstream commit 55b2b8af704f ]
-> > > >
-> > > > A revert of this commit on 7.3.8 was tested by the reporter across
-> > > > 4 consecutive boots, with the touchpad working correctly every time=
- and
-> > > > no "irq 27: nobody cared" events in any of the logs.
-> > > >
-> > > > Our analysis suggests the i2c_designware controller (LPSS I2C0) goe=
-s
-> > > > through a D3cold transition during initialization after this commit=
-,
-> > > > at a point where i2c_dw_isr is already registered.
-> > >
-> > > So have you figured out why it did not happen before commit 55b2b8af7=
-04f?
-> > >
-> > > It is unclear to me why updating last_busy would cause an unwanted
-> > > suspend to occur.
-> > >
-> > > > The D3cold=E2=86=92D0 resume appears to generate a spurious interru=
-pt that the driver cannot
-> > > > handle,
-> > >
-> > > Which indicates a driver problem.
-> > >
-> > > > resulting in IRQ 27 being permanently disabled and the
-> > > > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
-> > > > autosuspend delay set by the driver and the ~1 second gap observed
-> > > > between LPSS initialization and the "nobody cared" event in the boo=
-t
-> > > > logs are consistent with this theory.
-> >
-> > Is the i2c_designware controller a platform device or a PCI device?
->
-> I gather from the logs attached to
-> https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640 that it is a
-> platform device.
->
-> In that case, the reason why it works without commit bb77d679bdf6 is
-> probably because dw_i2c_plat_probe() doesn't update last_busy (and the
-> driver never updates last_busy directly at all AFAICS).  Since
-> last_busy is zero and the device is active to start with, the
-> PM_RUNTIME_ACQUIRE() in i2c_dw_probe() doesn't cause an autosuspend
-> timer to be started and the device remains active till the first
-> transfer.
->
-> With that commit in place, PM_RUNTIME_ACQUIRE() itself updates
-> last_busy which allows an autosuspend timer to start, so the device
-> gets suspended and receives an interrupt while suspended.
->
-> If I'm not mistaken, the attached (untested) patch should make the
-> symptom go away.
->
-> The expectation in the driver seems to be that the device will not be
-> suspended if it was active to start with and last_busy was never
-> updated, but if user space flips power/control auto -> on -> auto in
-> the meantime, it will cause the device to suspend, so the expectation
-> has never been actually correct.
->
-> If the driver wants the device to never suspend before the first
-> transfer, it needs to ensure that explicitly.
+On Thursday, December 17th, 2026 at 12:00 AM, Rong Zhang <i@rong.moe> wrote=
+:
 
-AFAICS, there's no proper synchronization between i2c_dw_isr_master()
-(in particular) and i2c_dw_runtime_suspend().  The
-pm_runtime_suspended() check in i2c_dw_isr_master() is racy and the
-driver uses autosuspend, which means that an autosuspend timer may
-trigger when interrupt processing is in progress.
+> I'd like to
+> defer to Sourajyoti's feedback before that.
 
-I think that i2c_dw_probe() should just leave the device's runtime PM
-counter at 1 until the above is addressed properly.
+Hi Rong,
 
-Thanks!
+Thanks for the v2 and for keeping the co-developed-by credit.
+
+5/6 and 6/6 look good to me.
+
+I built a full kernel from the six patches on top of for-next
+(e3a6a03b2eae) using clang 23.1.7 and LLD. I booted it on my IdeaPad 3
+15ALC6 (82KU with BAT0 as the only battery):
+
+  - BAT0/temp reads 230 (23.0 C)
+  - manufacture_year/month/day read 2021/12/13 (unchanged from my v1
+    testing)
+  - charge_types is unchanged (Fast Standard [Long_Life])
+  - dmesg shows only the "new hook: Ideapad Battery Extension" message
+    from this driver and no warnings or oops
+
+The BATx to GSBI index mapping for other batteries is untested on my
+side as I could only test BAT0.
+
+I'll test v3 on the 82KU when it is out and send a Tested-by then.
+
+Thanks,
+Sourajyoti
