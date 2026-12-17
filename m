@@ -1,115 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521147;
-	b=Zo0qVRoYpx/L9F0MmIOUZRtuFfKIITRSeuTggsAtmyzlgpzOs5mGsP/2P+P8dDzVtQyP
-	 m45KKaiE4o4orAbzOlp2+ADsNzcLQI9IP23DxML7AmyILnjfD3I9zPwcQFvJfJnQfiGad
-	 IjN46RRuK7wVfMPQnDO9mGTnLcd2U4KXLI3qkno3qEvO9tv38PgBUxwHNi7NDiGMyjCbH
-	 N46XaM+6ldV10iGZYax8GUa/zNP4/tBirdTWNDzoLCA+AghGm2EtiJruBaG0BRSvLaML3
-	 ce4/EiVD/+XgGl38P0rcjHkXxbKt3EUXQJbJHvzX5lEHoR9YRaoBDpKDS8RoLvZMvsw==
+	t=1797521226;
+	b=o7hGEM6/RT2RGkCr1Ptp0jJF7MVzxYphm9WAWCnga7hI1yIcJmRDA0tybKLCNV+b4VHn
+	 ffOPMpA6j17YkKOXoZTDQxk2zJNiq/EvFBrOInRqjNjVOg8Fiv+Njs/ACjgyL3476FQes
+	 gIvkBtJA9qUe3HdGpcZ8/RKF07LC7Ai2gAHavAS8PW0+vi15Y3s+pQJyJcsBNR7tGoIr7
+	 kT6GjTgX7x41r3dRz8dPCHgsnEjTNTfBMs802r6rPX5EqT3SbLUmVyqbqXp5UDsuGvzt8
+	 CUamllLreKWBqGhwUo1D88PnDKKySJaIa3RERz+jRfh4J60QLdxOXsxO3GPun7MQy2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521147;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=eXiBDU5OW8YEbk/6Y6Smk20VQc49C9bAlBjNZUrZHTc=;
-	b=fXCPzEWBT9TXTMhueukyCScWZ74WNGd7yjO1agEmvYskBqQnIZNm+EnhWoaFhnL5/TlM
-	 VSwNFaa6t5+JaHd+ZDgWWi/BrX8qKzDHp3nGeTAwsEFLiVMSq35OOCeW2AsSq6M06yutI
-	 gZvlbdkG9Hb0qYaY9RwzzCRiZRvvexYfK3wJwC/g229utRweyJBIM8Z5Xn6/r5MsN+KyF
-	 8uAdxDzoQMtr7Nhxak8ZrtCY3QL41da/xh8UcjNGLI9JLcDoKepjxlfKmLlKaCkQb143C
-	 NkGfHngihPhh6eAseVEfOlyI+/URgbftRMR5Vnc/hmztjd7aPShUKeR0K/nK52zZIRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521226;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=wdLVxzo8L3xiV1V0i3NXIFQPjh8w4UOaqBfTj0h4IbM=;
+	b=LUu7wM5wRNfoN5IbyA1/xj5JofM1CR6dOVFNL0K9cx+A3orEmlblp53gI1P6D0Ckz+o4
+	 HEB7sCKdmYRqgF+t3fGvkBAxZsf2ils4YgNprM38uExahVZpLzl4MwNTJKCswV5H7owuj
+	 f6azrGrv83L2kcpJrr7ul7g8zSeKE9PuFUWul/Q28J8aj34eE9DcPyk0auYksGkBC/hCM
+	 DiUE8nkk5VHgRYfImlunrgTzVL2a0wzyAXM+iccu/v0+59qMvmeKWfHogBm+GQYgJG4sh
+	 1tmYXSDNttseGnHst45GXzyEcR/vVdpmnVK1swjj2cppH+h7P8+9R4N4Cqdc3VHoZNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pobox.com;
-	spf=pass smtp.mailfrom=pobox.com;
-	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=D2LbqgXd;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qHCohyan;
-	arc=none smtp.remote-ip=202.12.124.152
-Received: from fhigh-b1-smtp.messagingengine.com (fhigh-b1-smtp.messagingengine.com [202.12.124.152])
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=YEGsazcJ;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A81606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:25:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34A81606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A8BB606A334;
+	Thu, 17 Dec 2026 15:27:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A8BB606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=D2LbqgXd;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qHCohyan
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 8EC557A0159
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 10:25:45 -0500 (EST)
-Received: from phl-frontend-01 ([10.202.2.160])
-  by phl-compute-06.internal (MEProxy); Thu, 17 Dec 2026 10:25:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797521145;
-	 x=1797607545; bh=eXiBDU5OW8YEbk/6Y6Smk20VQc49C9bAlBjNZUrZHTc=; b=
-	D2LbqgXdPBgxKyw7dLyeA5xNO+5FYgoOzw0iefh+WeXqHr9cjpN/Crxs60Z5ydZU
-	nfzo9AhdXpWv/SAVg0vcGMDFaop1H7gotoAN29c/yWOtgS05K8eyIdcTiCiyDxQo
-	kYvvhqD8ujOgxF2Ub3oby+D0NqwYMijlOfBDR+gfg1CYWYc0wsZQV6BeninkjCpW
-	1pt/ujMc61VtzeyROQr5npe6vKrTE8osEzz4M6iOn03JhrIjSYBl7vpwklY8mcOD
-	e/FCWLcJ3HC5yjIDkOY36sdbgiscnh5oat6S+1+YUYjZ1isvwOjdET/Da1XXqJ2L
-	E5FW7hgepWF89R3/5CjQeQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797521145; x=
-	1797607545; bh=eXiBDU5OW8YEbk/6Y6Smk20VQc49C9bAlBjNZUrZHTc=; b=q
-	HCohyan7s6cnUpAc1Wx8smSaoD529bKr+uF5mY+pC1FW+SJZ4gRkk+jspXvOgZcx
-	GXxz7C27nPBgtmf0G/xeLs+6pejGt7ZNqRWLONWATtuyh8/BF7Cu2H6pIM54Xe+m
-	bLlWa7etwUI5hI9v2RtG9VKXtgDM/0LhY1QtD4vK5ScPLOE3cH9GwSoSyMygdYPt
-	4NagfRA4wlXbdbsXpJY32SE0m4yiSM4TSXu8Dql9WW66znqzUOWw0C2a28XTUpbb
-	QRZhbPaGr590/rJizr5Jq13OK3QWj6Tq+CjsFvUX+tSjI+HQU2RKAWcgrdjyA8WR
-	GG1qxMM3ltdgRMvbJxgfQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=pobox.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797521145; d=pobox.com;
-	mf=PGJhcnJ5bkBwb2JveC5jb20+;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:hC+ZnwcbZHHI27vb4QcOttjSiH3chdnPAU3VpcllbLGfjVI
-	Q9FN3ZksCnknO5J4oZ76Rsm2Pvj7PhlA8xGn5wZsu40eytFrZs0hdfDncsBOKq/g
-	gSS7tcLfUCxI1/WHMVUPhNIanXOk4ImT69c2X0D068N0HZCOINH41ssQGJoIc95M
-	A+YNbL3DpUHyl+qLHF0KsYGdW6Y1XUQs6k1OHbhd1EAtlBwbJDF1vZxqxrg/SvZk
-	8qng86/6Y2OnXctqgFHQTvxcm7MSaC7m7gePQJH3JidXC36Nen4vWnDG50SgDCKM
-	Kaxlw+V0z545kQOBpP2K+FluXizz9H/YfYCcqhw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:HNkaE1nwsxZzk4tfqD2OasN9EybBhcin/mykO3EcMvE=:A3LbWc6JyhtrFXdRu6jYH/wMuupYG+OzCEkJDuLX5h0=;
-X-ME-Sender: <xms:-P4ja5jMNjf4IVfNymKnMNN8f6W_ud-MH_WEDIYf6wgp1PD9W9kggQ>
-    <xme:-P4ja577SAb9VO_HnANBUaLHzGVlaG-bbGLJvGMz_PdvJnin6J5HTNB-R0w1bocnC
-    ajOdq3WszDQRJjHtzeb7AdFipzpOF0ceJEFexfTuBuBkB53URYyMtSa>
-X-ME-Received: <xmr:-P4ja0n93kFdi6MWoUu-cN5Tf_Rr9e-1QBtv3auuidn51x8h-XaT4ibT03HT4eGSzTRCEeZwWSJMom3imWsiqqpazf5QGzI0>
-X-ME-Proxy-Cause: dmFkZTEcFL//uldE+VwPBSttl11nZnSsaFA3/YLQQhFCYEK51uaowGNdM/JBLTznFjFtJ6
-    PnY87Z7dBb5srJ1kvVRLXFIoewReQ6vlZ+9HgRh0TTN7JtqKZzZkhL3rspDAmjmv7wCPfF
-    OK/Yb0dGnm4f/VUJgBvl5ipvIJXrNb8z4z7HTazOYeN/kI4wwBJAisNRFWlJmYFDPK1aW1
-    iXmAPkdzIaJcyU133rwnaRCEM9fCZ8Dsl6m84hadL1nO4TDeB96nNVAH37tR8PlmxyDueu
-    HSg+ErPxUkc9aXNfOjol/kHwEjeq24fCnG3W3+kz3z5pztB4tc7immjn8/pTKyXPqGL7ft
-    rHgPiUGjMZYdCO4dvXa05VGI4clF/pZKAsI6rjXgGNu41JZ984QOey1cs2CLtBPACux+8v
-    xln8UmRSPfGJHEBtJH8CTafmKIfrYNS9SnAyOovsBgRoKM9XwAYo3VgENp5pnkowWlDx+b
-    itprupJH3F+jZDvd3veL/DcJcKZIfDBCBwIWgVWzmfUN57wRaOUvl1jfTsve9QiQrJLRlq
-    KU//5LZJ0JC2b8b0PSoLNXFsThwt1NssmW9CnFe9nRSvojFlRbnW+M/DVLjuV87Md/rxn2
-    1YGgh1bI+DwTs8D/FmldhGYY0vPsE45eU8HOU6q0zJYweBidi7B0bMcM+jtg
-X-ME-Proxy: <xmx:-P4jayNYQIR35ZKygezh0ANzI_jbQayQPWvg9rv3LbBJ6UykHUNi9A>
-    <xmx:-P4ja-qxRDRcq4tl687vsSrz_Z7d5LSJHnQavN2hA8Iaw53fZ9nQBQ>
-    <xmx:-P4jazuTK6no7DqnGhvci0bQW1lbngTZPGkaX--F1KSz32hQTST1kg>
-    <xmx:-P4ja67TAhy5bn-p6OGor9UOep_Xa18p2eV16gMy-Hg3ep6g0GTMGg>
-    <xmx:-f4ja42-YpnSu7oDLh7bmv4WDMTgFiw7qkVptoHn38qh3rrBV-f3gSLa>
-Feedback-ID: i6289494f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 10:25:42 -0500 (EST)
-Message-ID: <89957071-eb68-4dff-9846-bcba526267d1@pobox.com>
-Date: Thu, 17 Dec 2026 07:25:40 -0800
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=YEGsazcJ
+Received: from PC-202605011814.localdomain (unknown [221.228.238.82])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71523fe73;
+	Thu, 17 Dec 2026 23:26:59 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Kery Qi <qikeyu2017@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	Jianhao Xu <jianhao.xu@seu.edu.cn>,
+	Ziwen Wang <ziwenwang@seu.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH net 1/2] rocker: Drain OF-DPA FDB users before freeing a port
+Date: Fri, 18 Dec 2026 00:26:45 +0900
+Message-Id: <ef871bfd5decef0f4029d9e245a0adcb40be7ac9.1797520957.git.runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <cover.1797520957.git.runyu.xiao@seu.edu.cn>
+References: <cover.1797520957.git.runyu.xiao@seu.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,50 +65,130 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.18 000/986] 6.18.69-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261216145329.350441726@linuxfoundation.org>
-Content-Language: en-US
-From: "Barry K. Nathan" <barryn@pobox.com>
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2849d1e1b03a1kunmb079372c28d0
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHR1OVklOQkpNSR5IHRlOHVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUpVSUlDVUlIQ1VDSVlXWRYaDxIVHRRZQVlPS0hVSktISk
+	9ITFVKS0tVSkJLS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=YEGsazcJxeLTSyyiwFap5Ym9/d3TqU0fUxRkOGVa1bgmd2SQLh9S5UzsyQJm/m9Tp8b+1WFjXjZgOHhTWnQKB4JB/bHW9ro48XWGvKNGpBCNqasik9nF+s9Ij9YWldgUuAA51BPsmYV7UCzjQPLpLE6SDpU2PktZ+s0xEKuziRI=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=wdLVxzo8L3xiV1V0i3NXIFQPjh8w4UOaqBfTj0h4IbM=;
+	h=date:mime-version:subject:message-id:from;
 
-On 12/16/26 6:37 AM, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.18.69 release.
-> There are 986 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Fri, 18 Dec 2026 14:51:43 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.69-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
+KASAN reported a use-after-free in ofdpa_fdb_cleanup() during PCI
+removal on a QEMU Rocker device.
 
-I tested 6.18.68 + stable-queue as of commit
-07859b74e53236b6364d6d210db8794dacc63c49 ("fix up xhci patches in 6.18").
-This includes all of the changes after 6.18.69-rc1, as of this writing.
+rocker_remove() unregisters the switchdev notifiers before removing
+ports. Bridged ports therefore miss the STP disable notification that
+normally flushes their FDB entries. The cleanup timer can still follow
+an entry to a freed port, and learning work can outlive the port and
+its net_device.
 
-Tested on a Lenovo ThinkPad T14 Gen 1, an Apple MacBook Air 2017, and
-an arm64 virtual machine. Working well, no regressions observed.
+Remove the port's FDB entries under fdb_tbl_lock and drain pending
+learning work before freeing the port. Queue that work on Rocker's
+ordered workqueue and skip notifications for unregistered devices.
+Use timer_shutdown_sync() to prevent the cleanup timer from being
+rearmed during teardown.
 
-Tested-by: Barry K. Nathan <barryn@pobox.com>
+A test module completed five PCI removal and rescan cycles on a
+six-port QEMU Rocker device without KASAN reports. The tested version
+included both fixes in this series and a separate change marking
+concurrent accesses to the ageing intervals. No physical hardware
+was tested.
 
+Testing: The series passed x86_64 allyesconfig and allmodconfig builds
+with W=1. Kernel selftests were not run.
+
+Our static analysis tool flagged this issue. An LLM assisted with this
+patch.
+
+Fixes: 8d7ba71e4621 ("rocker: fix memory leak in rocker_world_port_post_fini()")
+Cc: stable@vger.kernel.org
+Co-developed-by: Ziwen Wang <ziwenwang@seu.edu.cn>
+Signed-off-by: Ziwen Wang <ziwenwang@seu.edu.cn>
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+---
+ drivers/net/ethernet/rocker/rocker_ofdpa.c | 30 +++++++++++++++++++---
+ 1 file changed, 27 insertions(+), 3 deletions(-)
+
+Build details:
+- Base: net/main at 41c6ccdec670217047a390d35c2c86289a7cb470.
+- x86_64 builds with GCC 15.2.0 and GNU Make 4.4.1.
+- allyesconfig and allmodconfig passed with W=1 for the two-patch series.
+- CONFIG_WERROR was disabled because GCC 15 promoted unrelated baseline
+  warnings to errors; W=1 remained enabled.
+
+diff --git a/drivers/net/ethernet/rocker/rocker_ofdpa.c b/drivers/net/ethernet/rocker/rocker_ofdpa.c
+index 1e0558bd7..813c4d5c2 100644
+--- a/drivers/net/ethernet/rocker/rocker_ofdpa.c
++++ b/drivers/net/ethernet/rocker/rocker_ofdpa.c
+@@ -1814,7 +1814,9 @@ static void ofdpa_port_fdb_learn_work(struct work_struct *work)
+ 			   SWITCHDEV_FDB_ADD_TO_BRIDGE;
+ 
+ 	rtnl_lock();
+-	call_switchdev_notifiers(event, lw->ofdpa_port->dev, &info.info, NULL);
++	if (lw->ofdpa_port->dev->reg_state == NETREG_REGISTERED)
++		call_switchdev_notifiers(event, lw->ofdpa_port->dev,
++					 &info.info, NULL);
+ 	rtnl_unlock();
+ 
+ 	kfree(work);
+@@ -1860,7 +1862,7 @@ static int ofdpa_port_fdb_learn(struct ofdpa_port *ofdpa_port,
+ 	ether_addr_copy(lw->addr, addr);
+ 	lw->vid = ofdpa_port_vlan_to_vid(ofdpa_port, vlan_id);
+ 
+-	schedule_work(&lw->work);
++	queue_work(ofdpa_port->ofdpa->rocker->rocker_owq, &lw->work);
+ 	return 0;
+ }
+ 
+@@ -2372,7 +2374,7 @@ static void ofdpa_fini(struct rocker *rocker)
+ 	struct hlist_node *tmp;
+ 	int bkt;
+ 
+-	timer_delete_sync(&ofdpa->fdb_cleanup_timer);
++	timer_shutdown_sync(&ofdpa->fdb_cleanup_timer);
+ 	flush_workqueue(rocker->rocker_owq);
+ 
+ 	spin_lock_irqsave(&ofdpa->flow_tbl_lock, flags);
+@@ -2452,6 +2454,27 @@ static void ofdpa_port_fini(struct rocker_port *rocker_port)
+ 	ofdpa_port_ig_tbl(ofdpa_port, OFDPA_OP_FLAG_REMOVE);
+ }
+ 
++static void ofdpa_port_post_fini(struct rocker_port *rocker_port)
++{
++	struct ofdpa_port *ofdpa_port = rocker_port->wpriv;
++	struct ofdpa *ofdpa = ofdpa_port->ofdpa;
++	struct ofdpa_fdb_tbl_entry *found;
++	unsigned long lock_flags;
++	struct hlist_node *tmp;
++	int bkt;
++
++	spin_lock_irqsave(&ofdpa->fdb_tbl_lock, lock_flags);
++	hash_for_each_safe(ofdpa->fdb_tbl, bkt, tmp, found, entry) {
++		if (found->key.ofdpa_port != ofdpa_port)
++			continue;
++		hash_del(&found->entry);
++		kfree(found);
++	}
++	spin_unlock_irqrestore(&ofdpa->fdb_tbl_lock, lock_flags);
++
++	flush_workqueue(ofdpa->rocker->rocker_owq);
++}
++
+ static int ofdpa_port_open(struct rocker_port *rocker_port)
+ {
+ 	struct ofdpa_port *ofdpa_port = rocker_port->wpriv;
+@@ -2788,6 +2811,7 @@ struct rocker_world_ops rocker_ofdpa_ops = {
+ 	.port_pre_init = ofdpa_port_pre_init,
+ 	.port_init = ofdpa_port_init,
+ 	.port_fini = ofdpa_port_fini,
++	.port_post_fini = ofdpa_port_post_fini,
+ 	.port_open = ofdpa_port_open,
+ 	.port_stop = ofdpa_port_stop,
+ 	.port_attr_stp_state_set = ofdpa_port_attr_stp_state_set,
 -- 
--Barry K. Nathan  <barryn@pobox.com>
+2.53.0
+
