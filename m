@@ -1,56 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521248;
-	b=MwTfdh2ob564o1j40RA1cktd1lpMolvhAvo+rL1qZ3VA/Y+EAIPNoswZFLAmMh/xL6DG
-	 8Nn0LXAaS4SlXW/DBgdinaKrKnflLKjdnEbwHEXVqK4TGJ+mz5ohziFMUzsiKZ6c2bcDn
-	 FmPzjbeu8jFzD/vUrVLfxw9vE9StbzLAb4dZEFKudKjeI+gf4DrCnxJEMn/Tr92Zn5CKm
-	 ewpKue/A0defYpCL/5o5kBake/wRxxrDlQhzTpt8ogXeMIuvsXhGiYOOx7Rqe0r8gdHMP
-	 kSEmCf2qmZQvJ8HDweWtrnbZN5tDFWp/nyv63bsPbswx+spb3TwDoqz6djgVrLaRNNQ==
+	t=1797521360;
+	b=TTIYUn3CBS5GG6M0SxBqDlkXWWoW38NRs9XxJK8C0z9mfSkgfnAtPq5IlYv3XcaAu7PT
+	 vg0m/aZOWmihKNtV2AqOzV5Y4Nwqjw5EVDBN0WJ0Xowo1dHcraG8qQgFo50w2q1rOIzvh
+	 QV5QbUMTK9sKuUzjkQa6oSaOOEGc+3Fu6cRcO4DcRcJljG4BGS7M9+rrrLmdpvZwbZB8c
+	 UYlk8kBEUEIrYjsUQsY1wmh2767bXC4tppV6RCT24FVfSsY6l1nQvftYVQfH0TXlxOpsR
+	 2B9E9a/foXnzC7PKujGZ2gwG97st6o/svCArS6dDrnug36qwVU9q+lEDo8qjwi8aePw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521248;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BPzwF35e3dBuQmoJVZejB3YpzKkgYyMDShkyilNeR04=;
-	b=QGaEKHJdO1WjAlIaY2KMi3B6lEAt3pL7BwjVUX0JCDFXtAHdExn9dOJaVPhchc4/ghtb
-	 AD10p68iU6efPdC5TsoQVJ0aTgxOD3ejm5PW1jeMjyXo1rmDVHDvKGC3D7A/L0vwbeNzK
-	 UV8uvkswX/qwL01COB5lcoNf09dLJdX6NQKZ7CeGio8PeGXgEWeYX8bwHM5FbfTJu+T8J
-	 vdcAZxkszqLgc26liU84YGW5HqBdIaLiJainODrNXrb5wpMXbiEp2VZ49dVOYb0Xcxu3+
-	 ktJc8L9PcpybLPs4Fz+kUIPK/X5Jpvdwz9fP7YwJe77eKx5Y8QgIqU9wmKLIWvV5ctA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521360;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Date:Message-ID:In-Reply-To:References:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=iC+8LzPMZavj1+KzyQSN1uHtVFd+PIIpaH/UesagexQ=;
+	b=HhTYBJdeD/ONaPzAGNN3puVGEjdhSmApNYY1QwVg7/Yczc3jTkGo274hVJA6IARtnRYR
+	 sIA8GhoY8ex44e7tgekTj2p3Od1qBn/YIwMIMuqRxYHccTLaY/+x3R83z5el9IV85Zmg+
+	 KM9sDkRSzwGk9U+E8seVJxTzzMzPtSttvcoag5zPS48k971/3ByAacuolZRQwq4D2Y/FD
+	 OAq1cIN05wxaLBh2TzYw8EzmoEuIn0QHBMuDWEO1OqokGU9JwMSz57glx7X9nKiSCKYnu
+	 sHF9wUW3cPnkvqnHqQbXSvl9oh47jh/O8Ha9cqRtzELCreq+L0nEkFaryhmuP3RfhlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LP/ABCNb";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTgt8veZ;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE1B606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:27:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96189606A32C
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:29:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96189606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LP/ABCNb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4425A1F000D9;
-	Thu, 17 Dec 2026 15:27:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521247;
-	bh=BPzwF35e3dBuQmoJVZejB3YpzKkgYyMDShkyilNeR04=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LP/ABCNbb4sMCv/SO9jB9m9qjRqJWVVT5cwqfpxMhXHw2XbVz5HqWNycrA6JamRmB
-	 igITcPSIRVt/2ZkNo4bodug2P1DsTIqLJyylP5GlMpee6A4AHyN7jQqYreL5xDRXA2
-	 +axBMgc7aJPk86R2oPlUcafXYjSL4uzWwiHswTDAwdW6NEBAK608GRxoFO/2OVbDTk
-	 Du+MsjPm4ehv4XaRkVmTnWhrLu+QXsB0xMoOQGZkcAL2R1vFC+nPEV1I0PwSKBhIaj
-	 C4DeK6H0+iYt9uDY+uRj3qDi2ZR7KiGXC5XwooXswOBODpCLJw02mtn1GEfqa3dSUm
-	 5dKpARiBX2C4g==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: James Hilliard <james.hilliard1@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] nvmem: retain the provider node until device release
-Date: Thu, 17 Dec 2026 10:27:26 -0500
-Message-ID: <20261217152649.3136727-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121657-curse-parasitic-3663@gregkh>
-References: <2026121657-curse-parasitic-3663@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OTgt8veZ
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f05bc71e01so5236035ad.0
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:29:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797521359; x=1798126159; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :references:in-reply-to:message-id:date:cc:to:from:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iC+8LzPMZavj1+KzyQSN1uHtVFd+PIIpaH/UesagexQ=;
+        b=OTgt8veZGKLk3Thw3yEEkqs7e5G5m1iTrOSkJuy+nULejbfOVcwqNHIIS6YoE71o0c
+         5eGw4lg5rnd6gfTHf5cg1rUlhAch2dVH3p0cOAyOSZCJ88Q/lXN3JM6tVqAHLxf2MRUs
+         MxogNYfO4i9ThFe83BYFkUJUmDvbVlLHlPZNhvwRwvhgdOPFNCQ1O6MTE76tW1a24jNn
+         3TuNvASsqhr/Y/lZQkDTyBWAXuxYszjjzVM4N/lEeI3XMZQ4ATsq2V+IdqR7G68i+5QL
+         o9WMVQZ6g6VrjzvFiblgSPVlpi3OB9NgcupR/TbrZTw248VIpklWlQKAG0EvZDgIOwSJ
+         ++Zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797521359; x=1798126159;
+        h=content-transfer-encoding:content-type:mime-version:subject
+         :references:in-reply-to:message-id:date:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iC+8LzPMZavj1+KzyQSN1uHtVFd+PIIpaH/UesagexQ=;
+        b=R0rKM8/mvDQNtXVVM/ekjLL9bLX9tm2aC148obwmNG2LkYa8FsqcBq8CRSx61zGa7N
+         Wfg0yojHbx92zKfWzWVkMWsIPLtBJbMkEt4KjxWggO/UdKQ+6QnXC8KqLuZ/s4/qMyuA
+         HY95EBI7C+8KTuAAYK5m6+ih/xZLxAp8XOWR/oa9Ks/g5j0qfzUGUWqkoGDfG5+wIYHO
+         7O4ceF1RLHgtYx08C9pw63dENEbGqy6b0498TkvOPLoaLTaI8DgG79XDpY0wpy7E9qTD
+         FwlwJM3uF1OEaSbsnAwKFJrbUmftmU6F6nAPjwDHqpop/cOYo5Xx9nPkUOtLcbF8PQR2
+         ZIPw==
+X-Forwarded-Encrypted: i=1; AL+hErH+07a/FZPZ2ta3MAhcS+G5WrSjZQbtDglKAflu0tAbhI4n9fH8sWsvJlm5Qj8p25fGq4tQdWU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uELfWAIZJpDrsA7sTKUEAccymy5PX1TnOPjN7S9kxw/5Io16CIh
+	7XYTKPmqE4Gn+48M97h/rLxmzxN1lQc9SC3XXD/7i/vROfssbJYJSnKd
+X-Gm-Gg: AZFdTZcB0GQiaiTKnCYvvm6a3O/1/Qkm/tBGhGrJGkOGdSWche80r64itq/WuJkpYl5
+	SzM+ibUv7wERbzCg2l2xbBC/AI7zhZTSphJw4/NxHQ9HJXlrxEiWE6CNqoCrPzKRykdoEjH+N/A
+	m14tD5K83Bxsx5XAZzHAoFmiUBnRkyAkYcupjGU7NGTWNlzJVtxJY61cgKsw5MCxuIJvcoydIHG
+	YOpySHXYALAIXdL3Mo9Tw08C3XSYUQCuMk0vLp1kVDY8jg8qwqORaURHwGdgJ7xu7TPs+Tz1DWX
+	qdG2KU9fIL32DZYMd5LN1x6Q2lRjEkcIfmAwUHIRhwpAq0HOHPvlHfD6M3vuhJcK/+C/JdO0iMG
+	dF/nyM5ilD2fpU3pl3/9MpO+MiadjK2HxBnsRWblB4RKfdUADxJ13Kf46Ghb/NJtRJo3fqH0pNp
+	xlFTeYIfqTA4hzMg1h3oAnJ/4FiKeBSlxTWmO93cqjkOEGFDstG7xKP8ByTzCin9Qw5HELfdpjN
+	CYaZJOywtc6ksutU6W2AoQvZZhNjVsfX54WyTJUqTigO7kX4Q9gxGOEGzIdE+Ywaes2CwCWxFy0
+	R0dxGCVTK2kjpqfHLyiekx0+qEZkz8du/YL8Ejx2N3UBifT/7fke+9qR0om26u+yAPDD+Y+JgQp
+	wh0gp9SyGCQETUQ7GD5g2N0TtAdviDVg=
+X-Received: by 2002:a17:903:1b30:b0:2f5:1af0:36f5 with SMTP id d9443c01a7336-2f548b6c364mr22726315ad.15.1797521358785;
+        Thu, 17 Dec 2026 07:29:18 -0800 (PST)
+Received: from reply.eml (n058152022226.netvigator.com. [58.152.22.226])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a6e197sm76126875ad.37.2026.12.17.07.29.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:29:18 -0800 (PST)
+From: Yuqi Xu <xuyuqiabc@gmail.com>
+To: netdev-bot+sinfo@kernel.org,
+    netdev@vger.kernel.org
+Cc: linux-bluetooth@vger.kernel.org,
+    linux-wpan@vger.kernel.org,
+    Alexander Aring <alex.aring@gmail.com>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>,
+    Jakub Kicinski <kuba@kernel.org>,
+    Paolo Abeni <pabeni@redhat.com>,
+    Willem de Bruijn <willemb@google.com>,
+    Simon Horman <horms@kernel.org>,
+    Marcel Holtmann <marcel@holtmann.org>,
+    Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+    Miquel Raynal <miquel.raynal@bootlin.com>,
+    stable@vger.kernel.org,
+    Vega <vega@nebusec.ai>,
+    Ren Wei <weir@nebusec.ai>,
+    xuyq21@lenovo.com
+Date: Thu, 17 Dec 2026 23:29:08 +0800
+Message-ID: <20261217232908.90905-rreply-sinfo-xuyuqiabc@gmail.com>
+In-Reply-To: <179752080260.3303.17436201498636568042@kernel.org>
+References: <cover.1797519720.git.xuyuqiabc@gmail.com> <179752080260.3303.17436201498636568042@kernel.org>
+Subject: Re: [PATCH net 0/1] 6lowpan: validate the headers used by IPHC
+ compression
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,53 +114,20 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: James Hilliard <james.hilliard1@gmail.com>
+Hi,
 
-[ Upstream commit 9ac1ad9f9554c88ddfddb29f268387a4314575f9 ]
+The issue was found during LLM-assisted static analysis of the 6LoWPAN
+IPHC/NHC compression paths (no production crash or syzbot report).  It
+was then checked with manual code inspection and confirmed with the
+40-byte IPv6/UDP and 80-byte SOCK_RAW frames in the x86 QEMU
+mac802154_hwsim setup described in the cover letter.  A Sashiko review
+of a related 6lowpan patch also flagged the same unchecked header paths
+as a pre-existing issue.
 
-An NVMEM device can outlive its provider after unregister. Take a
-reference to the configured OF node, or reuse the provider device's node
-when none is specified. Drop the reference in the device release path
-so the node remains valid for the lifetime of the NVMEM device.
+No repost is needed.
 
-Fixes: 1333a6779501 ("nvmem: core: allow specifying of_node")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232657.537736-4-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Adjusted context for the existing nvmem_release() layout and config->no_of_node check. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/nvmem/core.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 788111fb3495e..60e9854482400 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -399,6 +399,7 @@ static void nvmem_release(struct device *dev)
- 
- 	ida_free(&nvmem_ida, nvmem->id);
- 	gpiod_put(nvmem->wp_gpio);
-+	of_node_put(nvmem->dev.of_node);
- 	kfree(nvmem);
- }
- 
-@@ -846,9 +847,9 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
- 	nvmem->keepout = config->keepout;
- 	nvmem->nkeepout = config->nkeepout;
- 	if (config->of_node)
--		nvmem->dev.of_node = config->of_node;
-+		nvmem->dev.of_node = of_node_get(config->of_node);
- 	else if (!config->no_of_node)
--		nvmem->dev.of_node = config->dev->of_node;
-+		device_set_of_node_from_dev(&nvmem->dev, config->dev);
- 
- 	switch (config->id) {
- 	case NVMEM_DEVID_NONE:
--- 
-2.53.0
-
+Thanks,
+Yuqi Xu
