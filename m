@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533430;
-	b=oQrX55hwFBwcmtbT8j45XrMaFweA4Lyx/DqZlVPBJ4s8hZC/gNKHTXtkGBN2pvOw6LMs
-	 xLhCzSKT6ZFq2Eltc8YNDDT5+f2gCuj5Owu5Hv2MBLeHPtdjjPIQI3T7PAVupOP5rVk/o
-	 SYv9Kjy/E4Ic9mw7P6mLWQrjEFXXbEmr1ZoVEPC3Ho4BkiiBr/iEy2ZFIFtkUY7VKvvmx
-	 CaVkZJxG7n50rxdiFJb3vgJcLvRQRSx8BPzl3NXUlCMDQh0X2bGYZY7HO/9xWiS+7nfHx
-	 xZ1uK/Jxp6Z+b9hohcijswBAO1TmLAZqMjp3qAsybTv3yZwJbZhU9pKtpBzkufOBZrg==
+	t=1797533448;
+	b=psB0FK1quYu2XP2U6kYo3JeE2zQEw2zVob3hkUp6KAZNdgXS2vbMKvYiJvj9yyRXbOyP
+	 +yOq67FlR/9+M2YhKsMZ2+SxK3jfAXWjRbiPnj7KsoR/2XSLcvUhl8sgBC/7TCqQvg/j2
+	 vF5Zs93MeaNBMuujm2Q1sOVYYitGkqGCf/EuGAezlwfiPmzMXvyhZwgcFdy/1Qv3mkB5x
+	 /W2DD4vQw8aXVlwIEbH15OQ5Hyz+3WEw9umrsfJbIKG2kqgSXds60zyJoDWp5fNnOM2Wt
+	 8CskKv9Z0V/yu5tKm6+XH1DQsT3cyU95Zm4tqe1Z4yk6iQhnf89A6/FpNX3HRw5RdXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533430;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533448;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/s3lVcRXltroLRPshxzSNoWZccqxnXvb70TVoj5e8+A=;
-	b=Ukzp1JW3BidRZZD98pDvfvT1i+qFC31oduppaKIyFUNCLSZoj4g7zz308GB3V5Z9LCTB
-	 PVbsSvR9or+kevRadTHc6hKfUnfR4zOfYSeGsSp0HWKjQn+Fw5sqMcwmiwTQ815rCjDr1
-	 t2aL5kTGY+NrVzBQ/B97Nz8wKgtDJ/ifO1gotBYmIhjlEUvT355c7JwgMUZeOD0TdgEc2
-	 sHhsGmrqe0Z5WHUDup4Cg2NwOFer2S4re2J0CL9Jfqm3LMVrQvkyJxZPjcJXFgcmwhaVw
-	 lfuIPqAMNAXIWX1aMAGzv1IWdz+uRNI9BSUfJbenUqTFj/fkiDLrKfi7mhoE+CSUtlg==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=OejO2ikK2GwZOZOZkicoW5gFY0GNi6Bm4QPGW0oMn40=;
+	b=OVVos8cAN/+beAEQYM66PrB3YGoybPVQi8WD+D5aB1pIaOMd3bRKp2J9ER/qIzVCcTrC
+	 OzMZb/1BjDiwgLwopXsCdozWVt7ONK1pfZues9SkMz8tiw/drO0dhaFhVZXGVDDBbUgpe
+	 J1icKdQjPFIgLdda0BP+MU0DzjaLuoUSgOEcyYPyDIKznVR3P6WkLNzGldzCw1AZ+4Eae
+	 OyZq+OAlnRw1fuPBQdzJcPrRIbp++EuaoM12erw12vZtB5GL+numKhXu1pGZN3rUwet1n
+	 iwNnZCcFTZKQ9tLlU01MlF2yH6jmD9zx5u8fagLy2P5TxWnJ9gk37fif12bohKXHYag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUGD5vgg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="odu5h/1Q";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE05606C9A2
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:50:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D70606B795
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:50:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUGD5vgg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E39B21F000D9;
-	Thu, 17 Dec 2026 18:50:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=odu5h/1Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2C4A1F000DA;
+	Thu, 17 Dec 2026 18:50:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533429;
-	bh=/s3lVcRXltroLRPshxzSNoWZccqxnXvb70TVoj5e8+A=;
+	s=k20260515; t=1797533448;
+	bh=OejO2ikK2GwZOZOZkicoW5gFY0GNi6Bm4QPGW0oMn40=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UUGD5vggciCzdVoHZAyUnKmoUUavSinECUGYZhPOBnDKQG50FnIDGD3BEYuEycZVd
-	 s82dUvOqW6JMygRrXepeqhP6CHFVd8EWlFY7RGEGdNkHiL6cyh/nwYb9ekdmzXXVBq
-	 //0epTTK1bJXWH1z4sWyema69OTffe6/2YBdex72MAxHEcKx0XRgUh6qEDLGmDxoCK
-	 vUiIYu7EBZVI4e3T/9uFXmW5Y4lR/Ory56RBzNMPAg+ZvOjLf7AmgRk05WQiwlSm3m
-	 tk6/ZYk1RyqCw4u5/JfrFXW87RBH2z3GOt1B3EjPqTZ2MNpm1ExCGt2ZPRJjaWyBdQ
-	 cWr7EDN44sKew==
+	b=odu5h/1QHefIstke9QzmBMCbSUOWWr17gfyWTCNOlaacJXu8GwUHOMZge39Ik9b3T
+	 zPbFZKOo0ARCBEL+5f4SRSkQ2RGC3Tm0d2UQioOWmqzZid4Zfp8Wp1IPJIt6QjM0XU
+	 LsGsvD82LiXSDOvBoJcdkpwrpuO3oawAF5dVbQK1HyTbip/q5WdasNoTsm0NCpR1oO
+	 SE/7UmnGk94JKUwf1txojDgFr/VTlOQN7kMETPGH6k2brvZO514f9g529UUi6CmYCR
+	 KhO6jkT7TwViQ0M+RT8BINnNJh5ZWHoBEbWb0MqnPq9kK8bRRbfMwW4UFIDNgu9boL
+	 LosSuxn9PzetA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Usama Arif <usama.arif@linux.dev>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+Cc: Peter Zijlstra <peterz@infradead.org>,
+	Hanxiang Xu <xuhx@hust.edu.cn>,
 	Ingo Molnar <mingo@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] perf/core: Don't let BPF programs read an uninitialized sample address
-Date: Thu, 17 Dec 2026 13:50:27 -0500
-Message-ID: <20261217184929.3612452-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] perf/core: Fix perf_pmu_register() sysfs race
+Date: Thu, 17 Dec 2026 13:50:46 -0500
+Message-ID: <20261217185016.3622888-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121650-vibes-snowfall-a587@gregkh>
-References: <2026121650-vibes-snowfall-a587@gregkh>
+In-Reply-To: <2026121612-afford-perish-8bf7@gregkh>
+References: <2026121612-afford-perish-8bf7@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,61 +61,90 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Usama Arif <usama.arif@linux.dev>
+From: Peter Zijlstra <peterz@infradead.org>
 
-[ Upstream commit c9ef606bc68a7bbbaa5fc9cef968a5226c12a283 ]
+[ Upstream commit dd1e556d9a5aef3e731fbe31ae43d9b4eaf05c1b ]
 
-A BPF program attached to a perf event gets a struct
-bpf_perf_event_data, and reading its addr field turns into a load from
-the perf_sample_data the sample is being assembled in. The verifier
-allows that load no matter which fields the event samples.
+Only expose the sysfs files after fully initializing the data they expose.
 
-perf_sample_data_init() used to store the address unconditionally, so
-the program read 0 when there was none. To touch fewer cachelines, it
-now stores the address only when it is non-zero, and
-perf_prepare_sample() fills it in only when the event samples it
-(PERF_SAMPLE_ADDR, PHYS_ADDR or DATA_PAGE_SIZE). For all other events,
-including context switches, cpu-clock and hardware counters like
-cycles, the program reads whatever was left in that stack slot, often a
-kernel pointer.
-
-Kernels built with CONFIG_INIT_STACK_ALL_ZERO, the default when the
-compiler supports it, mostly hide this by clearing the struct on
-function entry. With INIT_STACK_ALL_PATTERN the program reads the fill
-pattern instead.
-
-Clear the address before running the program if nobody filled it in,
-the same way the SIGTRAP path already checks PERF_SAMPLE_ADDR before
-using it. Events without a BPF program are not affected.
-
-Fixes: 7b0846301531 ("perf: Use sample_flags for addr")
-Signed-off-by: Usama Arif <usama.arif@linux.dev>
+Reported-by: Hanxiang Xu <xuhx@hust.edu.cn>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
 Signed-off-by: Ingo Molnar <mingo@kernel.org>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261119211235.99805-3-usama.arif@linux.dev
-[ sashal: Adjusted context in bpf_overflow_handler() because callchain preparation is still inline. ]
+Cc: <stable@vger.kernel.org>
+[ sashal: Adapted upstream’s automatic cleanup to use explicit error labels in reverse allocation order. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- kernel/events/core.c | 3 +++
- 1 file changed, 3 insertions(+)
+ kernel/events/core.c | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 3ccc9b2110f09..05a306e302439 100644
+index 2e4842d8eac66..3b6dda1ee5cfe 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -10302,6 +10302,9 @@ static void bpf_overflow_handler(struct perf_event *event,
- 			data->sample_flags |= PERF_SAMPLE_CALLCHAIN;
- 		}
+@@ -11712,16 +11712,10 @@ int perf_pmu_register(struct pmu *pmu, const char *name, int type)
+ 	pmu->type = type;
+ 	atomic_set(&pmu->exclusive_cnt, 0);
  
-+		/* bpf_perf_event_data::addr is readable without PERF_SAMPLE_ADDR */
-+		if (!(data->sample_flags & PERF_SAMPLE_ADDR))
-+			data->addr = 0;
- 		ret = bpf_prog_run(prog, &ctx);
+-	if (pmu_bus_running && !pmu->dev) {
+-		ret = pmu_dev_alloc(pmu);
+-		if (ret)
+-			goto free_idr;
+-	}
+-
+ 	ret = -ENOMEM;
+ 	pmu->cpu_pmu_context = alloc_percpu(struct perf_cpu_pmu_context);
+ 	if (!pmu->cpu_pmu_context)
+-		goto free_dev;
++		goto free_idr;
+ 
+ 	for_each_possible_cpu(cpu) {
+ 		struct perf_cpu_pmu_context *cpc;
+@@ -11731,6 +11725,12 @@ int perf_pmu_register(struct pmu *pmu, const char *name, int type)
+ 		__perf_mux_hrtimer_init(cpc, cpu);
  	}
- 	rcu_read_unlock();
+ 
++	if (pmu_bus_running && !pmu->dev) {
++		ret = pmu_dev_alloc(pmu);
++		if (ret)
++			goto free_context;
++	}
++
+ 	if (!pmu->start_txn) {
+ 		if (pmu->pmu_enable) {
+ 			/*
+@@ -11762,8 +11762,9 @@ int perf_pmu_register(struct pmu *pmu, const char *name, int type)
+ 	/*
+ 	 * Now that the PMU is complete, make it visible to perf_try_init_event().
+ 	 */
++	ret = -ENOMEM;
+ 	if (!idr_cmpxchg(&pmu_idr, pmu->type, NULL, pmu))
+-		goto free_context;
++		goto free_dev;
+ 	list_add_rcu(&pmu->entry, &pmus);
+ 
+ 	ret = 0;
+@@ -11772,15 +11773,15 @@ int perf_pmu_register(struct pmu *pmu, const char *name, int type)
+ 
+ 	return ret;
+ 
+-free_context:
+-	free_percpu(pmu->cpu_pmu_context);
+-
+ free_dev:
+ 	if (pmu->dev && pmu->dev != PMU_NULL_DEV) {
+ 		device_del(pmu->dev);
+ 		put_device(pmu->dev);
+ 	}
+ 
++free_context:
++	free_percpu(pmu->cpu_pmu_context);
++
+ free_idr:
+ 	idr_remove(&pmu_idr, pmu->type);
+ 
 -- 
 2.53.0
 
