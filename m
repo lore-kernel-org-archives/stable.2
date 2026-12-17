@@ -1,84 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512236;
-	b=df13H0dMBOsVe7e2Qtk3gfheqNoTC3zJVAYtwTPI9Sn+Yx3uxi8RPxOy5JjDG2BpTVC2
-	 sy+EYAJwDRusOrnCL15oGsbOHs+H4zTmYh0NU5Jxl/Z7/Naycg1tmbBMXEi9fmZJOsBle
-	 ePDAOtP64zxNUA9HRG/LoBnqhnqtkeZRy3zfT6AQaiOt1hQvpnyHnkkzfj3Wrfcr/J57S
-	 k6cocHZlGzR6KAWkqZ3mH3JbtFB6Y58QqcBLTd/s8/Zf/57q5W8z20gNaayPJw5t8ZSS8
-	 oJBxo/yXpAvmkX4OUBintxtWP1Ijo6bgB+EiRT2kupbX/jsqDDaaJLTnqZK2jbf60ZA==
+	t=1797512290;
+	b=P75Y4B7FHAY0S/ZUgfsujAtb8vFqzPFrAQs/uGfVTa5L7zHdbpL37DEXN4RgcUOvPNHP
+	 e+iBB5HPlDuijf4Ij7r8P4lunCd3uFY6LMSCnMQW3PAQPOFzTZA1vhdpE4GUwwqq9KupF
+	 aBWKx6r1WksQjmukwD8K5va2soejKbcXXEKr08FfS5/RAqVkpqMJ+zpX13e+f8uoB4WBc
+	 nVn5qAYHsbNlwb0PN/zfbzKOuSFFdCo7qOUbS0ntmCsHrXVSDRrJ3vKIjWcmZQmUrIFqx
+	 HCtL52+TdBwRJUi6SszOneP69VlxNY/uPS+ps34fuQrcrBljXRQqu0d/jZnHk2cIyMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512236;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=8STrJtllUEWaGWqPp3/dcRlWIURgQjVHB+rTY8fix7M=;
-	b=RmvhZgZokR6Rn4JU1nEhbBWZZybj7fKyZ7l78A3Sp4K9ZxClnUqRKj5OYUjgClaONXtt
-	 RAiLP5SsMHLeGYuULXOrEO/0HPxD2wdlW++wff30UlafI5hPw1WIkwTL+2vhha7X+9fmJ
-	 5UVag+5cQQiSNCP5kdfB5Z/+cX06lqaGG+Y2I63ABDYwp4rcK/bs2qBrzWKUjJA7y5rwt
-	 EcxGr6MkHGIOHtv3FzFknweaZlgURGnqBg9c2TexlBmOkbebCjs1vj6Xqd9w6TU04B64+
-	 1B6885r4TKjqCFrUodBDqbD7rZ3FkPINZusvqNRMqUccgwjHSpatZaoiydgMSYyfR8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512290;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=U4atKzoHjpiLf+BPVH+edjplIc3ZHJ2mQr8qfPYbIPg=;
+	b=mXLMiCVwO3ilQEVY0VptnhGSrxqn5gXUeo5bfJ+y0i9ErjoFuXqd21/BbUizZk0j5gjT
+	 P/6Xyt3FLCBItblnU2wNBLokmvpDO/kfj20djs3LbvUv3k2sgA4/lZAZ4sWKt8p6hnESe
+	 2fLXi3DYwRb5vCfDk+ZDkBgJkIpRL9TbVKPPwhZN6oyAajEXe0f+pkReb1giGlOGNWZML
+	 0UqU/K+Jm3fcch2C/+IjCC5lhZBp9baIYH1i6+EnKaquKYbBKijma6+rMP7K8D3znJF6S
+	 TeOj2//457aWthBKAxgZUqwQtGjzYOIfpwJiCJw5VtkKNOHStGknTxmj3c4NfaMJdwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Xtk6Gc65;
-	arc=none smtp.remote-ip=35.83.148.184
-Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GF3a9q8N;
+	arc=none smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6610A606A31D;
-	Thu, 17 Dec 2026 12:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6610A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC45B606A332
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:58:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC45B606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Xtk6Gc65
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GF3a9q8N
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c52748f6330so105531566b.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 04:58:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797512236; x=1829048236;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=8STrJtllUEWaGWqPp3/dcRlWIURgQjVHB+rTY8fix7M=;
-  b=Xtk6Gc65kaYyHxrUGsoc1yO2g5ZFXbcP4uegPmJerlkTtYR1c874yCgO
-   w3vsycBktlYYlqX3y+Y+BDT6id4qTb8zRn9NHEU44Pvvl2et42sHcTt1x
-   1IXcbKLpJdz2dKHwIQwWW6qoyjgu5xnqHMncId6XN1lFgaEJHeguoMNF5
-   x2E5dGc64stgeYU+i57A+4yqcGjY7qCXbG8xEvx8hHwWirQpI6bPEMih3
-   cvx/TnG27jenCHpazBiR5p09OWTD5xKk8736YJkXOChh+GWBICkfCKsgl
-   vUdk1WTlpIxIxHtHikZneZJKGBfdWGpPrsQue8HfzMPrz698cPXBuYcQG
-   Q==;
-X-CSE-ConnectionGUID: faC9uOn2SVSo2DfbBpGP8Q==
-X-CSE-MsgGUID: Cjn1yY8USuWUiXZJyn+agg==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="37066850"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 12:57:14 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:6829]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.10.47:2525] with esmtp (Farcaster)
- id dfe94678-342f-4ebc-be1d-f962f5a70674; Thu, 17 Dec 2026 12:57:13 +0000 (UTC)
-X-Farcaster-Flow-ID: dfe94678-342f-4ebc-be1d-f962f5a70674
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 12:57:13 +0000
-Received: from dev-dsk-evostrov-1a-14f749d5.eu-west-1.amazon.com
- (10.253.90.84) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Thu, 17 Dec 2026
- 12:57:11 +0000
-From: Evgeny Ostrovsky <evostrov@amazon.com>
-To: Guo Zihao <guozh23@xiaopeng.com>, Arthur Kiyanovski <akiyano@amazon.com>,
-	David Arinzon <darinzon@amazon.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>, <ena-linux-upstream-maintainers@amazon.com>
-Subject: Re: [PATCH net] net: ena: reject RX buffer lengths that do not fit the RX buffer
-Date: Thu, 17 Dec 2026 12:56:55 +0000
-Message-ID: <20261217125656.23779-1-evostrov@amazon.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217072119.2322363-1-guozh23@xiaopeng.com>
-References: <20261217072119.2322363-1-guozh23@xiaopeng.com>
+        d=gmail.com; s=20260707; t=1797512288; x=1798117088; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U4atKzoHjpiLf+BPVH+edjplIc3ZHJ2mQr8qfPYbIPg=;
+        b=GF3a9q8Nx/cqXjpSFNGnoNasXdLfWrJ/s1Lv993Cd8Ft7plaGEEcojmT7F+f+oKRFH
+         GBabXyWfDU3IqUYNoRhEt/RRfN1uiXJDEY5sAyu3l7FVUmfsCgYJH1LjMJjLIVTKjCUq
+         EpBE2IBHc4ePdbmx4EiO6mlRIYlsJRzbiV8Uh5xEjAIw0y7Ff3fEuztmC6TOvbP5QOcL
+         bbXhUp1wNNZ4l8yLuiohiz13cLbe/7H58b/hJN3Pry7FaRAe8QfnAqXH57w9qH4bP1st
+         EeryHSmWx5xJh4zjSqvawkrtf3obG9uzQwQi5KPoATqV6Z/JMBbXa075+TTkcJF5s+q/
+         MKuA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797512288; x=1798117088;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U4atKzoHjpiLf+BPVH+edjplIc3ZHJ2mQr8qfPYbIPg=;
+        b=ZfB6KaEaZ9Fuq2bEwuyKEr5pcIKJOY56rjpm5q3pwx2i2vCQM5OkUX/AQgPQDH1jDF
+         i2PBfMt2kx4HCCSZBgEOp0IZa+DyrWgcVb6nZJPIpfD7juActAp3H7Fr9wnIcMg1U1em
+         17XMfzR4vm1QxCaFoSf4j42eEbGj99wGnfHRQnp7ESFVps0GdrowfppDk3aOy14z5/fd
+         KbPCPcPVdwScfnpyFfMyDobouZjIPknLxR+iUKVMinIgipWuJ6RbjG1t5CkEqfuAkriL
+         /2g/ECRfxAewbNYNUJAe8JDLvXWhkp2x5I/CPhVs12VZS8x6jx7FuHieQZji8RbLjksO
+         fB8g==
+X-Gm-Message-State: AB4q+uHjkcCcRqGHIjIuoVxIOf2SwFGkk6lgohzBGQGiyvubXN9ZeI8V
+	zoyXIM7pr0/ffAQAfE8qJBOjm0zGkOC3pNxPPCcDebTOEAQdh+RtJush/x06yO2r
+X-Gm-Gg: AZFdTZdxJGCNXX8RbXl8r1F8W2d+iKxQf/7eIeVsC3GW7UOEehBEMGFaVsbcvVU8dZO
+	56XsJfXgxal0KpliR5Wx8m83U+WwB5MfC4aOBPjM/rsEzSWPb3zRnziS4JBrQ25W9zAHHOjyi4m
+	2RRDS5D55IwC6+FlSEyM9N2+mj35w/fzfSzHKryM1nekA0gpIdXZhgqzNBWWXTdmLUicoTp7HD8
+	9yWRwcWY0uRFKg7HBMRhtf9w1V+1cd4W+c/hD4X2l45cdR07msBwVxgjIeV9oD/LPWBuIAxuAs3
+	7i1kILGA0Rai8AsHsl1tNrxHVBIzTfUS1cDVAFx9ypcxSKWvC2qaCUNZjhrqgS10UmRPwXLFgDk
+	UVUv9l7WFZrjeLdxFioexm0LetFEG3TmfWXhAs4xmujeFPTaQK0+RPcJA9Mfp2uFRNPigBrCuKx
+	g5AFqu9SRLM8ArKnVO7Gq6KeB8d8vTd5j5gnIrfe2yw4cyN85FeCS0k5XTSB0ae4J4tCZNSUmCW
+	INuJT5WNRP7YFril2E4X0b71cNOa1n1bbUURiE4XFfal6FF2hS8LPdfMYJJpGBu9bs6BHznQPOP
+	3W4lStbxE5w5BpcIce8zC9JGtLGfw5K/m7icPRmMyZd2hVQvUjr6dg6xqbFh/2/I7L1oNleZXMU
+	o33vjTQ==
+X-Received: by 2002:a17:907:3c8f:b0:c56:77b4:8893 with SMTP id a640c23a62f3a-c56a35c455bmr129432666b.23.1797512287819;
+        Thu, 17 Dec 2026 04:58:07 -0800 (PST)
+Received: from cherrypc.astra-monitoring.ru ([38.74.72.197])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c567895047bsm148434166b.51.2026.12.17.04.58.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:58:07 -0800 (PST)
+From: Nazar Kalashnikov <nazarkalashnikov0@gmail.com>
+To: stable@vger.kernel.org
+Cc: brauner@kernel.org,
+	gregkh@linuxfoundation.org
+Subject: [PATCH 6.6.y 6.1.y 1/4] proc: add proc_splice_unmountable()
+Date: Thu, 17 Dec 2026 15:58:03 +0300
+Message-ID: <20261217125806.194853-1-nazarkalashnikov0@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -89,58 +94,56 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Hi Guo,
+From: Christian Brauner <brauner@kernel.org>
 
-Thanks for the patch.
+commit 32a0a965b8a5b7b505babae2ee10c513ede376d8 upstream.
 
-The length the device reports in the RX completion descriptor is indeed
-not validated today. Only req_id is checked, in ena_com_rx_pkt().
+Add a tiny procfs helper to splice a dentry that cannot be mounted upon.
 
-This patch cannot be applied as it is. Details below.
+Link: https://lore.kernel.org/r/20240806-work-procfs-v1-3-fb04e1d09f0c@kernel.org
+Reviewed-by: Josef Bacik <josef@toxicpanda.com>
+Signed-off-by: Christian Brauner <brauner@kernel.org>
+Signed-off-by: Nazar Kalashnikov <nazarkalashnikov0@gmail.com>
+---
+Allowing bind mounts over /proc/<pid>/fd/<n> magic links can leak
+mounts until the process exits if the corresponding file descriptor
+is closed.
 
-On Thu, 17 Dec 2026 15:21:19 +0800 Guo Zihao wrote:
-> Fixes: 1738cd3ed342 ("net: ena: Add a driver for Amazon Elastic Network Adapters (ENA)")
-> Cc: stable@vger.kernel.org
+This also causes LTP's mount08 to fail on v6.6.165 and v6.1.195.
+With this series applied, mount() fails with ENOENT and the test passes
+on both kernels.
 
-It is tagged as a fix and copied to stable. No ENA device is known to
-report a length larger than the RX buffer, and we have no report of this
-in the field. The AddressSanitizer run on a userspace copy of
-ena_rx_skb() does not show that a device produces such a descriptor.
-This is not a fix for an observed bug and does not belong in stable.
+Ubuntu has also backported these changes to its 5.15 and 6.8
+kernels [1][2].
 
-> +	for (i = 0; i < descs; i++) {
-> +		rx_info = &rx_ring->rx_buffer_info[ena_bufs[i].req_id];
-> +
-> +		if (likely(ena_bufs[i].len <= rx_info->ena_buf.len))
-> +			continue;
-> +
-> +		adapter = rx_ring->adapter;
-> +		netif_err(adapter, rx_err, rx_ring->netdev,
-> +			  "Invalid RX buffer length %u > %u. qid %u req_id %u\n",
-> +			  ena_bufs[i].len, rx_info->ena_buf.len,
-> +			  rx_ring->qid, ena_bufs[i].req_id);
-> +		ena_increase_stat(&rx_ring->rx_stats.bad_length, 1,
-> +				  &rx_ring->syncp);
-> +		ena_reset_device(adapter, ENA_REGS_RESET_RX_DESCRIPTOR_MALFORMED);
-> +		return NULL;
-> +	}
+[1] https://lists.ubuntu.com/archives/kernel-team/2026-August/171300.html
+[2] https://lists.ubuntu.com/archives/kernel-team/2026-June/169274.html
 
-The check is too late for the first descriptor. ena_clean_rx_irq() reads
-rx_ring->ena_bufs[0].len before it calls ena_rx_skb(): as the size of
-dma_sync_single_for_cpu(), and in ena_xdp_handle_buff(), where
-xdp_prepare_buff() turns it into xdp->data_end. Both still take an
-unchecked length.
+ fs/proc/internal.h | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-It also checks a value the device did not report. After XDP_PASS,
-ena_xdp_handle_buff() sets ena_bufs[0].len to xdp->data_end - xdp->data.
-A program that prepends bytes with bpf_xdp_adjust_head() makes that
-larger than ena_buf.len, and this loop then resets the device. With a
-program attached ena_buf.len is 3520 and ENA_XDP_MAX_MTU allows a frame
-of about 3512 bytes, so a prepend of more than 8 bytes on a full size
-frame is enough, and such a frame is valid today.
+diff --git a/fs/proc/internal.h b/fs/proc/internal.h
+index a8a8576d8592..9e3f25e4c188 100644
+--- a/fs/proc/internal.h
++++ b/fs/proc/internal.h
+@@ -349,3 +349,16 @@ static inline void pde_force_lookup(struct proc_dir_entry *pde)
+ 	/* /proc/net/ entries can be changed under us by setns(CLONE_NEWNET) */
+ 	pde->proc_dops = &proc_net_dentry_ops;
+ }
++
++/*
++ * Add a new procfs dentry that can't serve as a mountpoint. That should
++ * encompass anything that is ephemeral and can just disappear while the
++ * process is still around.
++ */
++static inline struct dentry *proc_splice_unmountable(struct inode *inode,
++		struct dentry *dentry, const struct dentry_operations *d_ops)
++{
++	d_set_d_op(dentry, d_ops);
++	dont_mount(dentry);
++	return d_splice_alias(inode, dentry);
++}
+-- 
+2.43.0
 
-Thanks
