@@ -1,75 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522659;
-	b=0tGJh0KRI6cX0z46FK7UnoPQHBx7YLtaaqp/zVe/+nNy80nM9wA0a+1pAnte7Nac17kS
-	 EPRuq3yCFEx8yJ/ydz4DFPSlqvwgRZ80jF5DNFJwTPBpBZCevTQJwSjYrbm0tDxgcyOsG
-	 2QiGwO0eLkUVjtSqDaU6dJgVm38lFYFhi75R+I6HwTQoh806IQrN2OQ/m9aDhGIk687Xj
-	 2JQWFjLE/dhd2Ymq/zzNbq9wv97uxYvhBvWDZQFzHpwAyFVQeMVfAIz7Eg9WFcuh4NhZw
-	 Rai38iIqpnCtRRuUq4cqhEOonT9Xtwa+l0doNJqne+IHsb0mbz6m18PuLxpbAivbhzA==
+	t=1797523027;
+	b=b39u+/xZcjgI0Bap2Gpu12fS2Zf6edZ5T4yH8j43P81NYqwcty+HEMb60A7sQIFzYPLW
+	 fgUfR0hp7aMvzNCJ/r/dpiWqzFC3FTH92MODsETY+IRK1cLPQV3tJnZ/ZOEGMn+BZyPTW
+	 ilJjjsB07j7ln4R8efQ4NP6fk01ZQ196JjSduUIizGihSR8O0DZT/VH7nxCLz5DzLxeGR
+	 vYwXepckgE9ULA9Kk2ATwy8rgYPxm1Aoqi6nWmc51KXmeI5SjrlEbycAhQLpseur6BL9O
+	 WXkP+QdcOZx5ecwVGbFO1zu7q9hG4tkuOMpRiprkCaK/NmNtv3r/53xWMgs9DmJO3mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522659;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-ThriftRelayHost:Received:From:To:CC:In-Reply-To:References:Subject:
-	 Message-ID:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version;
-	bh=YMzUIDiWpJaZmSIjWUtvBIBahiMczyMnvYKtY4rtKGI=;
-	b=c9ahmKY8Q5VMfJfP1Qx2WYYaExnQfUvsS+zV9e4yZDZsrov8a9X4Qp32gwBhbhbQPo9v
-	 Qy/lE4VkLH+GOJmEqR+JBEJr4rssA517yK4eEwa2w7iKSKf2ZRripB550rPi70aVOTg7Q
-	 bB8hJi1Ii0RNyYWnqYp3UH+VJn4DVoAoDoPn/fxi7zJOumEtVj1mmlHd2fErhoaUf9JXg
-	 fO2ksMYwaJbnXp+yp+Owcp4eqJbAKy6vVTOMMh8VO+lxnaD0YBqnSpk13vbZJB1P1habQ
-	 SH1Fj5J94xUEv9Xt5Znatv4UzuNutVYVy+u94IPnh7ioTZDJgyOOwkA+drru6yiIS0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523027;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=1QGk2UHDIMo1kP+t1WqFoWVY3OUh3KjocN4fPcxhz2U=;
+	b=MK+RoIVoGyZ7bT03cFcC3oNF+CNVbfkCv30tEk1HMnNNQOcQGdSDCl2JqDpuE3mkbDRu
+	 dn8ZgIFGhpsprGaDRAe+NgQTB33p9NcbTUKChSNi2Iz0OvqJDcLN0+PHrS5RYMY+kfe3e
+	 YWrmricdvWelD/SgJ8tLJCO/DPvIwM6u52KCW22YsjgwfH3qgBvdW0NjLWkieRDmxZSea
+	 X9Xza/GubvHxhFadxwu+nR2zO945bo7LP3wSot2ECg7i7K4GMghZAl6n7Rm/w2BUWi6oB
+	 uLWoHEanu7OaaIrGPrrbtF3s5q8B+Pe2+btGv2liygtmI/BwdpGrE9bLiOZS8erookA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=l4WKTqB1;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=A9YaaNd1;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09AC3606A32D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:50:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09AC3606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10AF2606A31D;
+	Thu, 17 Dec 2026 15:57:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10AF2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=l4WKTqB1
-Received: from pps.filterd (m0528004.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHF9NOx555349
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:50:58 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=YMzUIDiWpJaZmSIjWUtvBIBahiMczyMnvYKtY
-	4rtKGI=; b=l4WKTqB15h55QqPV7Dd9oHCE6EwaWh3lMC6CIS5+tRa7c+pJge9Y4
-	RhxTOPEpR8snZ4tHQ4Qapk6Ve8jMgfMf/QfOVfIjx4Y2LREkDE8r7DzlQiNaT4CP
-	7MXJ8roxZL+6+717aRRV7laSHXH7pCUebrrbV4u6xA9j5US+22mRKwkJn9B10ne8
-	ENEwHFhFzUt9m98za7I97cqP40TG9gTyH46rdWlCcyRXTKcn1i6d7WhCVE9qWtR0
-	8aSTFZcT9HOuB0lOeKu6+p3NnDrXuN1MUc1OEFgPJvEwQ90V1AqP2luw81Lv+lbm
-	/Ydmbv6Ub+HSgg2VujyOZykofG+v6Wbhg==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jm6vmbgcs-4
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:50:57 -0800 (PST)
-Received: from twshared47110.34.frc3.facebook.com (2620:10d:c0a9:76::238a) by
- mail.thefacebook.com (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.58; Thu, 17 Dec 2026 15:50:46 +0000
-X-ThriftRelayHost: devbig197.nha3.facebook.com
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 85A8330D6EDD3;
-	Thu, 17 Dec 2026 07:50:44 -0800 (PST)
-From: Keith Busch <kbusch@meta.com>
-To: <kbusch@kernel.org>, <hch@lst.de>, <shao.mingyin@zte.com.cn>
-CC: <axboe@kernel.dk>, <sagi@grimberg.me>, <linux-nvme@lists.infradead.org>,
-        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
-In-Reply-To: <20261122224829803Cnc907ditjVjp2YzW1gmE@zte.com.cn>
-References: <20261122224829803Cnc907ditjVjp2YzW1gmE@zte.com.cn>
-Subject: Re: [PATCH v2 0/2] nvme: ZNS append limit and FDP feature decoding
-Message-ID: <179752264453.3006236.161924078110868245.b4-ty@meta.com>
-Date: Thu, 17 Dec 2026 07:50:44 -0800
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=A9YaaNd1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=1Q
+	Gk2UHDIMo1kP+t1WqFoWVY3OUh3KjocN4fPcxhz2U=; b=A9YaaNd1+/r4WEcofr
+	ICPG5X0D1UtvdL80l6x8Z11m+OO6kfEuy7C5M37u2fLzxK/X2IxbrA0z9TDCBiMZ
+	fJCLbAKJkOGSAWOKfPmFOsTfOxphknTamq+KPahAcmqLSktUmOMd+lBh4chrx7la
+	qCgWShqSSdP3e859Bl/BZ1+Lw=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgD3_7InBiRrixVnMQ--.47551S2;
+	Thu, 17 Dec 2026 23:56:30 +0800 (CST)
+From: Junlin Li <junlin_0118@163.com>
+To: Srujana Challa <schalla@marvell.com>,
+	Bharat Bhushan <bbhushan2@marvell.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] crypto: marvell/octeontx - check array bounds before writing in ucode_load_store()
+Date: Thu, 17 Dec 2026 23:56:11 +0800
+Message-ID: <20261217155612.552680-1-junlin_0118@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <ayO9T3ByVhM4FGp0@gondor.apana.org.au>
+References: <ayO9T3ByVhM4FGp0@gondor.apana.org.au>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,50 +66,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-Proofpoint-ORIG-GUID: RmklEnI7WqFxNqSVLg0XXFq2cpzA1hHf
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2MiBTYWx0ZWRfX8NbAzUJxPJaI
- lH2hk2y3aziRkAZ6BWDRMYUMA3DZIXcgMyEc9p6ardWJpYdY3kUbRFDIjnLNuHtQ7Y1uWgFSEW5
- ncnG+6sC4iyxP1QfNDIECA0D5N3vjYY=
-X-Proofpoint-GUID: RmklEnI7WqFxNqSVLg0XXFq2cpzA1hHf
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2MiBTYWx0ZWRfX2OSh5OxNws7j
- LHM4aEZx2fPk0Pv3m0niaOkN6SoJ4PoM1r8+cG1FtbC8ohcxJUCPEzkViJoWhyd5YVvGBDNnUMX
- ZSgliWOW2vUNYKbkdrR44Lh5nW7n4W+UkPZU4vK1pl0aKr39isKSjI7qRy3tUk+x89uCR3ZWZ/g
- 5zyQBQLIPPCqAhOyarnH0yp38n7dt3BZLKaF3X+bbpYp9k27+gGOKhQ3nKRBEKrL6hauORkPhXO
- 1cmlUXVR4P6u2wXBhIqcC1SnsuV0fDop9BJULd8ivDu4AB+kauGfWhVpnezfIphJXe8VGwLPMPU
- 49ygez8v1UKMmEY0gowfu0fhVUE36BGA23kIOpSFl7v7/UesWmcnotGBRg3S1MLswIu64dwbjkz
- mKwaspFC1X5QXxkiPEHOHZeOVwQC0gmhLRsFKS9271+wEPrRl169jnsRNKJ6VzME7fIrcUzbgS+
- TJgYlD3KnruV/R2Gkag==
-X-Authority-Analysis: v=2.4 cv=YcEodARf c=1 sm=1 tr=0 ts=6b2404e1 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=GbPsI2Ihf5RTnMjR_gZv:22
- a=1RTuLK3dAAAA:8 a=VwQbUJbxAAAA:8 a=1ac-sG6AmqdW19GXgkcA:9 a=QEXdDO2ut3YA:10
- a=kRpfLKi8w9umh8uBmg1i:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgD3_7InBiRrixVnMQ--.47551S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxWrWxJrW7ZrWrtry5GF13CFg_yoW5Cr1rpa
+	n3AayUCF18XF9IkrW5CrWUCr15Xwnrtay3Gr4kKF1IyFnrtwn7WrW2y34IgFWUGrWkuw1a
+	vFW5JFy09wn8ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j_DGOUUUUU=
+X-CM-SenderInfo: xmxqzx1qbqiiqy6rljoofrz/xtbC+BBxBWskBjAVbwAA3f
 
-On Sun, 22 Nov 2026 22:48:29 +0800 (CST), shao.mingyin@zte.com.cn wrote:
-> Two fixes from the [PATCH 0/5] nvme series posted on November 15 are
-> resent as a second revision.  The other members of that series are
-> settled: 3/5 "nvmet: validate the LBA format count of a passthrough
-> namespace" was applied as e52b8562e2ad, 5/5 "nvme: bound the reservation
-> report retry loop" as b80093c7d0aa, and 2/5 "nvme: map passthrough data
-> when the length is nonzero" is withdrawn, because reusing a command
-> structure for a no-data command regressed from success to EFAULT.
-> 
-> [...]
+ucode_load_store() declares engs[] and ucode_filename[] on the stack
+with OTX_CPT_MAX_ETYPES_PER_GRP (1) entry each. The "se:" and "ae:"
+branches only check has_se/has_ae before writing engs[grp_idx], so an
+input specifying both engine types writes past engs[] before the
+post-loop check runs. Likewise, the filename branch checks
+"ucode_idx > 1", allowing a second filename to write past
+ucode_filename[].
 
-Thanks, applied to nvme-7.5.
+Guard grp_idx (preserving the existing overflow error message) and
+ucode_idx against OTX_CPT_MAX_ETYPES_PER_GRP before indexing either
+stack array, and remove the now-unreachable post-loop checks.
 
-[1/2] nvme: zns: reject an out-of-range zone append size limit
-      commit: 41a438fa984676871f70ddf1c68a1a455cf95758
-[2/2] nvme: decode the FDP Get Features result as a dword
-      commit: d1c259851eed852156fdae285e9157f0e9ac8148
---
-Keith Busch <kbusch@kernel.org>
+Found by LLM-assisted static analysis.
+Compile-tested on x86_64; not tested on real hardware.
 
+Fixes: d9110b0b01ff ("crypto: marvell - add support for OCTEON TX CPT engine")
+Cc: stable@vger.kernel.org
+Signed-off-by: Junlin Li <junlin_0118@163.com>
+---
+v1 -> v2:
+- Preserve the "Error max 2 engine types can be attached" error message
+  when grp_idx reaches OTX_CPT_MAX_ETYPES_PER_GRP (Herbert Xu).
+
+v1: https://lore.kernel.org/r/20261212105427.82898-1-junlin_0118@163.com
+ .../crypto/marvell/octeontx/otx_cptpf_ucode.c  | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c b/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
+index c66cd3229..ab465c729 100644
+--- a/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
++++ b/drivers/crypto/marvell/octeontx/otx_cptpf_ucode.c
+@@ -1353,6 +1353,10 @@ static ssize_t ucode_load_store(struct device *dev,
+ 		} else if (!strncasecmp(val, "se", 2) && strchr(val, ':')) {
+ 			if (has_se || ucode_idx)
+ 				goto err_print;
++			if (grp_idx >= OTX_CPT_MAX_ETYPES_PER_GRP) {
++				err_msg = "Error max 2 engine types can be attached";
++				goto err_print;
++			}
+ 			tmp = strim(strsep(&val, ":"));
+ 			if (!val)
+ 				goto err_print;
+@@ -1365,6 +1369,10 @@ static ssize_t ucode_load_store(struct device *dev,
+ 		} else if (!strncasecmp(val, "ae", 2) && strchr(val, ':')) {
+ 			if (has_ae || ucode_idx)
+ 				goto err_print;
++			if (grp_idx >= OTX_CPT_MAX_ETYPES_PER_GRP) {
++				err_msg = "Error max 2 engine types can be attached";
++				goto err_print;
++			}
+ 			tmp = strim(strsep(&val, ":"));
+ 			if (!val)
+ 				goto err_print;
+@@ -1375,7 +1383,7 @@ static ssize_t ucode_load_store(struct device *dev,
+ 			engs[grp_idx++].type = OTX_CPT_AE_TYPES;
+ 			has_ae = true;
+ 		} else {
+-			if (ucode_idx > 1)
++			if (ucode_idx >= OTX_CPT_MAX_ETYPES_PER_GRP)
+ 				goto err_print;
+ 			if (!strlen(val))
+ 				goto err_print;
+@@ -1390,14 +1398,6 @@ static ssize_t ucode_load_store(struct device *dev,
+ 		if (!(grp_idx && ucode_idx))
+ 			goto err_print;
+ 
+-		if (ucode_idx > 1 && grp_idx < 2)
+-			goto err_print;
+-
+-		if (grp_idx > OTX_CPT_MAX_ETYPES_PER_GRP) {
+-			err_msg = "Error max 2 engine types can be attached";
+-			goto err_print;
+-		}
+-
+ 	} else {
+ 		if (del_grp_idx < 0 ||
+ 		    del_grp_idx >= OTX_CPT_MAX_ENGINE_GROUPS) {
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
