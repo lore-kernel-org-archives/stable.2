@@ -1,51 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515515;
-	b=DYuAEWExEO6QIMISss59EVwumyYPut+6QVkkUufd2SllVEJw/3QcvgelmdtBrPUr1AB+
-	 JOEgq6zCVI/ssEzWQD0RmS0WkQ1TT8jJvIWXs1Qi2/o0aWX2wZdXA1TpcDqJ6joql3Y2e
-	 H2ZdgKcAPCGjQu1CC4Iod0qLoRaqkQ59pZaIt/kywbQ59kxWX2vtncHfyyd+Fkpw2U25V
-	 zy6uEU77VECVzJgysJwZhfD5nemAN7IXr/rJaQG0LT0Btr+fMKn+UzYU52fADSsT+R5sn
-	 4d39sIXKq+ztVBoRAZ18RzP/ZXi7WGQpsuzaXonPQog4cxrdGUH6i4pcC5IZBDP3G9w==
+	t=1797515516;
+	b=yYYHRNg7bS7CT3YBuTunCQPH+hhMv9HDiG3IjWsWZz+O5jC/au7AswNfKQcMstPsU4il
+	 XXTB5l3Smo6YDSmWDAVeY4JQzmopSSsNamjLW7STomjAusnQ+QzHWDSDSDF5jBl4Qup0n
+	 zEBRJIlkS5bWDnMj178IC2W5UqD5bDoo/KPAQ41YZyxu9fVdJP730Ol7N2D3z54ickskj
+	 mNcgZ6N5rHJOELc7VSaoydLTQyxtH/6FnniQ8wTEaGRgEWWfaUTMuPrWz9bQbrRm93G2A
+	 aiEN5mJ45DK9FQEbfwAPcFMIXb2IB8F/6TziIehKcUKfVMLbrcinMGZ6N2W1nbkJyCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515515;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515516;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=W/tLbUS40ZmtxBzrRs7XhRLcQfXe3p/6TaO0Rs69M94=;
-	b=T+QMHp1TJ36L24FCzMAhLtI650uIRw+7IP2ZvUQ5uF6df/qmODcXyaux+uRas9UfZ1Df
-	 Wc4pk8LUanVpYnS/ntGPVReR8i2oNtdgDrIabhqJjOU+MHN7YJ5GOWSj/6XkS2Wy0D3A3
-	 z0JRhEVkshSWs319U0abH8oHam3vbJrFh+McKke4VjojQHH10LhrxDfU9QDQA+WKa9hYn
-	 RDBulRNO6HW0nFn+OK00aTgti6+T0xXhP7rF46o2TLj1QXDsrQPATzKwu/F0NS8y8Um2c
-	 Qvaxrk2GvbjFXZhxzZ5Eu/kJIDStkvo45SNCL03uYrWaV8zVR9TkqpjsOwIpZJz0y1w==
+	bh=C2THGaPz4Ry5qtOJpPyo3Bw2D+x+D9PKpyhpxh/Jz2E=;
+	b=MAPIl9JMn5EY9Rxx9dD3+hFJxQHPLSQlaUlhnx4sXPqEY5/i9gICwaw8+YSyvEu5qV7W
+	 xubRdM1AkadVZq/R9qD9pdPx6EFpt0EA7u087uA0ZpeH2ijIaKkdmdqkgAZQc9lcten/f
+	 +VdkfVpCtmkEiMX/ojFkY8ZV62HM6V/WGvIgNjcfCIMoZj1Emm76/zCXy+UuCPqR4leKc
+	 WGAjMkAiIkw5oK8saYookJww5CR0KZFVinTgL5Oj66V10xzPCNh6skS/DHBH4oKKLP1ch
+	 gC+AJOrPYuXBh/MLsvm2QcTeXrYxhSFxCDkiRSnyndVLTZI0pjiGoUrqX3Y6smh5xjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eBkdoMbq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="k/EAYaYF";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD54606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:51:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 829D8606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:51:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eBkdoMbq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9E391F01565;
-	Thu, 17 Dec 2026 13:51:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k/EAYaYF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 791131F00936;
+	Thu, 17 Dec 2026 13:51:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797515515;
-	bh=W/tLbUS40ZmtxBzrRs7XhRLcQfXe3p/6TaO0Rs69M94=;
+	s=k20260515; t=1797515516;
+	bh=C2THGaPz4Ry5qtOJpPyo3Bw2D+x+D9PKpyhpxh/Jz2E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eBkdoMbqj0hxqbOW1pBdiIW0NzxE+kp8/DMQWSKVyhNt2FmofCfVkMzKUnfVLgTUb
-	 XWCrl+8aGH7sTssILgIzd+IQRNwNgMLsF7Nts6jl53RNdgCuM8qVBOl7bEUABjqggF
-	 9XY5E15cBSCZKBID+gn5dYlQTB5WS9LCBjXB5/uWHGbFbhEd0sclW9YtQg8R3s+h5/
-	 ssO+dAZ+NcGO5OjNWbqED/zSC9dFjm1x+/n2ywLfnt+l/xPmYznJTOlMFYxsaiQc/j
-	 siDewnvVM/6ClTRfikkhjY2PCKEJbs9Zdoqn23QLoxn+QZqm+4tZSI1JVNtq3M7jLN
-	 lNMB/+U6yqzvA==
+	b=k/EAYaYFSK4kIDZa+G63bFD9sexK3lvvnt469Kf/Gz7eTVcwO82RxJor1rPIi5ejq
+	 0myd6LXr82vj+v5CC7+JE16LiK3C9Q9CtIaRRfinUEh2XoUfe4PyS+qaz4hf0w+rVl
+	 UuyGz6FiAux8phIk9EpAn47EvFe0cum6iXohLT6lHVE4SsrD6PQ5SPZnDsYiDMYAov
+	 Vo2pE2i7Z8Etwvp3bURgOLzLuoAUwFLlp1UvZv5wYyAc0UXZQEXPSItu3R0ZFewWbl
+	 5Oh9DrYf1r2JJlDVbnv9BWWuzIeP07hjuM+vJd50rJ2P3jwq3xEWJgP+pvFafixiXK
+	 JQJB+u7x4gxBw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 4/6] Input: ili210x - use guard notation when disabling and reenabling IRQ
-Date: Thu, 17 Dec 2026 08:51:49 -0500
-Message-ID: <20261217135004.2826208-4-sashal@kernel.org>
+Subject: [PATCH 6.1.y 5/6] Input: ili210x - convert to dev_err_probe()
+Date: Thu, 17 Dec 2026 08:51:50 -0500
+Message-ID: <20261217135004.2826208-5-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217135004.2826208-1-sashal@kernel.org>
 References: <2026121626-fester-plenty-318c@gregkh>
@@ -61,50 +64,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
 
-[ Upstream commit 7c459517252ebbad515a0b6f972454962ca549e2 ]
+[ Upstream commit 05c7f348f64281e62da38da20a8821da2df9b9d6 ]
 
-This makes the code more compact and error handling more robust.
+Simplify error return handling, use dev_err_probe() where possible.
+No functional change.
 
-Link: https://lore.kernel.org/r/20240609234757.610273-3-dmitry.torokhov@gmail.com
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260117001215.59272-2-marek.vasut+renesas@mailbox.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 Stable-dep-of: 08de403f0d57 ("Input: ili210x - widen the firmware address types")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/input/touchscreen/ili210x.c | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ drivers/input/touchscreen/ili210x.c | 31 ++++++++++-------------------
+ 1 file changed, 10 insertions(+), 21 deletions(-)
 
 diff --git a/drivers/input/touchscreen/ili210x.c b/drivers/input/touchscreen/ili210x.c
-index 8428f15c8fdeb..63937a9a5f7ab 100644
+index 63937a9a5f7ab..b12ee3f310a3f 100644
 --- a/drivers/input/touchscreen/ili210x.c
 +++ b/drivers/input/touchscreen/ili210x.c
-@@ -849,19 +849,17 @@ static ssize_t ili210x_firmware_update_store(struct device *dev,
- 	 * the touch controller to disable the IRQs during update, so we have
- 	 * to do it this way here.
- 	 */
--	disable_irq(client->irq);
-+	scoped_guard(disable_irq, &client->irq) {
-+		dev_dbg(dev, "Firmware update started, firmware=%s\n", fwname);
+@@ -930,15 +930,11 @@ static int ili210x_i2c_probe(struct i2c_client *client,
+ 	chip = device_get_match_data(dev);
+ 	if (!chip && id)
+ 		chip = (const struct ili2xxx_chip *)id->driver_data;
+-	if (!chip) {
+-		dev_err(&client->dev, "unknown device model\n");
+-		return -ENODEV;
+-	}
++	if (!chip)
++		return dev_err_probe(&client->dev, -ENODEV, "unknown device model\n");
  
--	dev_dbg(dev, "Firmware update started, firmware=%s\n", fwname);
-+		ili210x_hardware_reset(priv->reset_gpio);
+-	if (client->irq <= 0) {
+-		dev_err(dev, "No IRQ!\n");
+-		return -EINVAL;
+-	}
++	if (client->irq <= 0)
++		return dev_err_probe(dev, -EINVAL, "No IRQ!\n");
  
--	ili210x_hardware_reset(priv->reset_gpio);
-+		error = ili210x_do_firmware_update(priv, fwbuf, ac_end, df_end);
+ 	reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
+ 	if (IS_ERR(reset_gpio))
+@@ -987,18 +983,13 @@ static int ili210x_i2c_probe(struct i2c_client *client,
  
--	error = ili210x_do_firmware_update(priv, fwbuf, ac_end, df_end);
-+		ili210x_hardware_reset(priv->reset_gpio);
+ 	error = input_mt_init_slots(input, priv->chip->max_touches,
+ 				    INPUT_MT_DIRECT);
+-	if (error) {
+-		dev_err(dev, "Unable to set up slots, err: %d\n", error);
+-		return error;
+-	}
++	if (error)
++		return dev_err_probe(dev, error, "Unable to set up slots\n");
  
--	ili210x_hardware_reset(priv->reset_gpio);
--
--	dev_dbg(dev, "Firmware update ended, error=%i\n", error);
--
--	enable_irq(client->irq);
-+		dev_dbg(dev, "Firmware update ended, error=%i\n", error);
-+	}
+ 	error = devm_request_threaded_irq(dev, client->irq, NULL, ili210x_irq,
+ 					  IRQF_ONESHOT, client->name, priv);
+-	if (error) {
+-		dev_err(dev, "Unable to request touchscreen IRQ, err: %d\n",
+-			error);
+-		return error;
+-	}
++	if (error)
++		return dev_err_probe(dev, error, "Unable to request touchscreen IRQ\n");
  
- 	return error ?: count;
+ 	error = devm_add_action_or_reset(dev, ili210x_stop, priv);
+ 	if (error)
+@@ -1012,10 +1003,8 @@ static int ili210x_i2c_probe(struct i2c_client *client,
+ 	}
+ 
+ 	error = input_register_device(priv->input);
+-	if (error) {
+-		dev_err(dev, "Cannot register input device, err: %d\n", error);
+-		return error;
+-	}
++	if (error)
++		return dev_err_probe(dev, error, "Cannot register input device\n");
+ 
+ 	return 0;
  }
 -- 
 2.53.0
