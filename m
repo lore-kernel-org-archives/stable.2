@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533884;
-	b=cfIU67dfifksoEDOB4HiKCQfYZvN1doozyvmVtvbfaRqSX4xhdlE8ONJasDoAKoM29lD
-	 pn6tZHcTgZG0s8o+ZOC5WsghCKpeOCTnvcswZlfpKg+tuWF/CctqjUdrY4C9NJHjLYkAB
-	 2DuO/hEckFY2n8zlf9V9iQonwHOZTY7hx4EtqZ1Af1+9N4CnC2PY+n6pPoayHSac+zBgV
-	 T+M3NOUHydeuYkCOS0OmwTm67jJu7rzofBv8GTzJmUZ2VSGxGsJX+Di78BKEwjGTrstYC
-	 Z1j5VbG/PKsHTzIFcRIja7RJhzisCX5H4O0zEWi40XIbiot3il8jgE0zvHcfxSiTqXA==
+	t=1797533885;
+	b=yPOSef+UOGBok5vBOU4isLfsAAsGAonVGymVoR6hplR8iikdwMUDjo+Gi38m/Sh7/pze
+	 TxbPbaEZKDfXwwNGETxiru/N52omkcHKURluXIm0RIfRAvETE/EH6mRjFP5WXYzOaD2Lk
+	 kxmc8DoWk7VhUcrcgIiVNoNKaade2MPfijFouMd0sNIXX0NdgZLBPI6z0AsMSmfbewkNP
+	 P+LqDYuwtlLfLoux+qBf1OOiaos5LWACApsojUbbw304BtOmFIqm55AhFy1cyscqH336i
+	 +mHmpSE2nI/rpzDkBrG2Pv/ixIxHXNNWesbI5nuhqQ5rm0ZP+XLjcKFa8bgJesbfXNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533885;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=CDSDiRDCsMTp//G6FX7c+3Ms4SlOxylVFFUKkI5jaQ0=;
-	b=Gs32/r3fgo9tO6E6/ZOsLap/DaHgyOcZCqEMJomOUrkhvrWkuY/dNYhwCvSUN0GUO2xB
-	 +/nQiqjR9JUSNhq/UzUziyATRZ72RlR0f+a5mR7rncWgM9rwRbHQZe3zzOaKpqyVfjIRu
-	 39kgIRqgNeHx5/hcFVODCS8lPFSf/snwEaYzjCK1IfZjI7wo5096MR1WwBJtY/Vj8sr1f
-	 AukFzG9Z18bFoKXtS4XcJKEcAw3zOenHYNhSNbC1nJGzeKk6BXeLTWy6wfwDxcT32LPMu
-	 yadLIzfieo+COR33heWh2ytCMiIoc+sPzKSDqpWxHx39/Rktyfdafw5q9BYu9DK2sQQ==
+	bh=AecPPg1ezLIPKA+/12z7M09B+KUKqrQsgx80THRVD0U=;
+	b=XJHrgv/gcQwprDleFGMzIi22/7e4JkrHVds62c8C5KLpJIYPb4Yebp0Io7Q9WnaSnk3H
+	 3oOo8m71wq6x4PVOEtzKUOlA1Nr+pIfq2PUkv9RrVdZ2shgAuaNuQQTsG4MeejamU/43c
+	 WAD9oR4hP0KZdYEq7LXAk0c4wkMfXy1AU45gP1Y7KiGMqUSIsCh4XTSFwLYHYvT1A6671
+	 GtGvZT6VKe5OahiyVvDQ31TgZ0ZZYm/YCW7NrA/3q53NK9vXtfCQa5LEoKzoFA/sPKZUZ
+	 AC+bda+xSnXUKxy2yOLv2aUCcraDHmT5F+3vOLT+ZG8QGrxlGXQNjRxdsKHCi8h4vng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmoBESF6;
-	arc=none smtp.remote-ip=209.85.222.198
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d1bTUXdO;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD403606A32E
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:58:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD403606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14891606A68B
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:58:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14891606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=dmoBESF6
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93f32050e72so293465485a.1
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 10:58:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d1bTUXdO
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-9212d968d19so17795806d6.3
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 10:58:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797533883; x=1798138683; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797533884; x=1798138684; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CDSDiRDCsMTp//G6FX7c+3Ms4SlOxylVFFUKkI5jaQ0=;
-        b=dmoBESF6OFyeaN6SuPv6fjsmRl7G2Msc/6KDADNX5aTSG91j1qiFnzR8RBh9waZ4z3
-         9jTMto9DzWQs5kzAZpQDBq/KcTdcKutLInafRD5h4Z05N7FiVUzrln57Ep/F5r+lHrVw
-         ADCeVbe7/XfzoYoxY6UNuxMUOaq4pFVMlzG56XfBB33sr2aQEfFd04QbKGs6CQODie+c
-         PzFWxhJ1i8JJIioVRdAZRIC1XhJbZ6M2fMmAQUAIg8VahQayyXh3F4DWGPeyhn1xJzMO
-         ijDI8yyWjpa1bDxTYW1rI4s6stUk3ZJoXazdonCqmPwh4LK3HigzzHYlIG0+FWscCCWZ
-         ZBSw==
+        bh=AecPPg1ezLIPKA+/12z7M09B+KUKqrQsgx80THRVD0U=;
+        b=d1bTUXdO+IKstCFXIZyyF6MZ97cClAwCN/kUDvh7+oAYyw/3AFQ8zDND2ALQb1IFmh
+         U0y1eSImEKUQuKAGfZ+2R1nISjCCz8yqCj6r5G/kbSMOP2Yx8/p/6tl6w/XWH02gs3IR
+         S941yIMQ5wo49IAZWWS80GUN77CH5CGfDkEx3ae7dii0FM9yxCSrVqYijr1TId9yBtOh
+         rr5C5VpbMlNqon7QQ7y5eIi+q3SKZJ9raS17YNA3jVM0XcaKv3/5pC2tFmjWfv1DEWpD
+         FhwvCcNH0Qp75ss++RDUy9DoGFDqoPoYIAdYTflyZWFJMxsS2/bHkW6B0bGWdAxyI8Jb
+         LIeg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533883; x=1798138683;
+        d=1e100.net; s=20260707; t=1797533884; x=1798138684;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CDSDiRDCsMTp//G6FX7c+3Ms4SlOxylVFFUKkI5jaQ0=;
-        b=0Bv/Q/OPkwzEWk8WubU9e37kYSjP+XWsJoczCdIOgHFM25/Is8SeLDOEEozEcLL+NV
-         VnxH8Yjvd3hBKKlqTeUiHwmTp3avKufkHrJ22KD7bk8wewd/JxD/CVOow1ixCChha1+O
-         ikd/9wlUhpUeu9Fifh0f1en+ohN0x20326GI+eKJ2Hpa5sBCbFSPXDTIw4sAkJyoqR54
-         TgSiw6ODLu3MU3JgLlziQkU7vVgYmHMQ2cnaEnY+RKds/9V7qIwWaKL+4/aRsryIZ7YL
-         6CdubRYfjVeMocYEbk72kIO7naisxxGygb2f4NZMO/+Tl/0LprGpWK9Bvd0fXMJBGAmN
-         3azA==
-X-Forwarded-Encrypted: i=1; AL+hErE39yKOB3JHDgqvRv46f/RaSds065jqJT3+5kOT5pKZqQfFhZ1fWhb0v9vRpOY6VO5/HSfPTyo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFcEKgyH22RpEwh0nbVBZD2f2DwShOdqnc6uJC5/VXPE9rkfkBa
-	SgxvSmw6B2A0IZFBipUBBiWxWI5zDtI4YlzbGl3U+0R/ZZ2DLHF72q2fiaf9EDfBfxMW2qo0//E
-	VEpUmYMMP5Lj3/4WwiF9+dw==
-X-Received: from qvqh4.prod.google.com ([2002:a0c:fca4:0:b0:921:db34:3254])
+        bh=AecPPg1ezLIPKA+/12z7M09B+KUKqrQsgx80THRVD0U=;
+        b=RjlBpDYvGD8FnqpgoTDEFZkT7/uWUrQVW4b16S0GMuHG2qOq3OtIOCwFQoKRj7Jjs3
+         pHyXsWzHC3WajpP0riS+nIFMGYfP91HDUXEH6t1aBcpAcR3xarfzlylWPnIK+jLYJiWd
+         VJVN5W337/HYvRYnKVhAFUFtS+k+oMpYCj8BMPPTn/iEOrc5dl0FKWWw7OYFdwVs/mzw
+         /WQ4CZv88kEv7HFyBxVu9UXoDsJi7D8PdqOpKUEz++VazrBTpjfEBmwxrFE1V7elYTLJ
+         Ztd6XRU8Hdlwa5EjGGPVsLbpvWFe/3enbVj5Hcp4UGmPqrGta0A9B4PTpZ+D4FyUyvVh
+         2jUA==
+X-Forwarded-Encrypted: i=1; AL+hErEoyvSyyw57sI+jRcySWvewgz6WlR5gV7XwDgZH8Bx2qNDtNFDds9JSMGAUKo/M4WnS5XKETSI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzi5UfDydf2yU+0dgvppKx22I9iMP9s8lhoJXxSYvcxFjTHofA
+	3yNEFO86f3ld2QmJ0I/rZTqsiBPWNH1CgtvyEMyqFOtz+4i3PPeeqRmrUBnDE0c94p6dalpC0Aa
+	A9Mp6hyobt5EG23Y26TfAoQ==
+X-Received: from qvjr6.prod.google.com ([2002:a05:6214:c46:b0:920:fee2:1621])
  (user=madhavadas job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:620a:a2d7:10b0:94d:81c9:82c5 with SMTP id af79cd13be357-94f1307d5a7mr391773185a.48.1797533882661;
- Thu, 17 Dec 2026 10:58:02 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:57:55 +0000
+ 2002:a05:6214:5009:b0:921:2010:4a0a with SMTP id 6a1803df08f44-924533476dbmr53523536d6.19.1797533883592;
+ Thu, 17 Dec 2026 10:58:03 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:57:56 +0000
 In-Reply-To: <20261217185756.3837321-1-madhavadas@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261217185756.3837321-1-madhavadas@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217185756.3837321-2-madhavadas@google.com>
-Subject: [PATCH v3 1/2] usb: typec: ucsi: Handle GET_ERROR_STATUS as a bitmask
+Message-ID: <20261217185756.3837321-3-madhavadas@google.com>
+Subject: [PATCH v3 2/2] usb: typec: ucsi: Retry partner tasks on -ECOMM
 From: Madhavadas Pottekkat <madhavadas@google.com>
 To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
@@ -91,133 +91,291 @@ Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Madhavadas Pottekkat <madhavadas@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Per the UCSI specification, the Error Information field returned by
-GET_ERROR_STATUS is a 16-bit bitmask rather than a single enum value,
-and a PPM may set multiple error bits simultaneously (for example,
-UCSI_ERROR_OVERCURRENT | UCSI_ERROR_CC_COMMUNICATION_ERR = 0x90).
+During Type-C hotplug and initial partner discovery, transient CC line
+communication errors (UCSI_ERROR_CC_COMMUNICATION_ERR, mapped to -ECOMM
+by ucsi_read_error()) can cause partner polling tasks such as alternate
+mode discovery or PDO queries to fail on an early attempt.
 
-ucsi_read_error() currently evaluates the returned value with a scalar
-switch statement. When multiple error bits are set, execution falls
-through to the default branch, logging "unknown error" and returning
--EIO instead of reporting each set condition and returning an
-appropriate error code such as -ECOMM.
+ucsi_poll_worker() currently retries only on -EBUSY and -ETIMEDOUT,
+dropping all remaining retries and freeing the work item immediately
+when a callback returns -ECOMM.
 
-Evaluate all defined UCSI_ERROR_* bits with bitwise checks so every
-active condition is logged, specific errno mappings (-EINVAL, -EPERM,
--EOPNOTSUPP, -ECOMM, -EPROTO) are preserved for both single-bit and
-composite error masks, and zero or unknown error bits are logged at the
-end before returning.
+Retry partner polling tasks on -ECOMM as well so transient CC
+communication errors can recover on subsequent attempts while the
+partner remains connected, with the following safeguards:
 
-Fixes: c1b0bc2dabfa ("usb: typec: Add support for UCSI interface")
+- Cap -ECOMM retries per task to UCSI_ECOMM_RETRIES (3) while still
+  honoring uwork->count, and pace retries with at least HZ delay when a
+  task is scheduled with 0 initial delay (such as ucsi_get_src_pdos()).
+  This avoids firing retries back-to-back and prevents a persistent
+  -ECOMM on 30-retry tasks (ucsi_get_src_pdos() and
+  ucsi_check_altmodes()) from running 62 command cycles over 31 seconds
+  holding con->lock and controller-wide ucsi->ppm_lock.
+- Mark queued con->partner_tasks entries stale in
+  ucsi_unregister_partner() under con->lock so stale retries from a
+  disconnected partner are dropped even if a new partner connects before
+  a delayed retry runs.
+- Read into temporary buffers in ucsi_get_connector_status(),
+  ucsi_get_src_pdos(), and ucsi_check_connector_capability(), updating
+  con->status, con->src_pdos, and con->cap only on success. Because
+  ucsi_sync_control_common() still reads MESSAGE_IN when
+  UCSI_CCI_COMMAND_COMPLETE | UCSI_CCI_ERROR is set, staging the read
+  preserves cached connector state across -ECOMM retries (such as
+  prev_state in ucsi_check_connection()) without altering
+  ucsi_sync_control_common() behavior for UCSI v1.0 DisplayPort entry
+  or transport wrappers.
+- In ucsi_check_altmodes(), only call
+  typec_partner_set_num_altmodes(con->partner, 0) when !ret so retries
+  do not prematurely clear the -1 pending state or emit spurious
+  KOBJ_CHANGE uevents. When ucsi_poll_worker() stops retrying (or when
+  ucsi_register_port() calls ucsi_check_altmodes() directly) with no
+  other non-stale ucsi_check_altmodes task pending and no altmodes
+  registered, publish 0 so number_of_alternate_modes does not remain
+  hidden at -1.
+- Suppress dev_err() for -ECOMM alongside -ETIMEDOUT in ucsi_read_pdos()
+  and ucsi_check_altmodes() to avoid repeated error logging across
+  retries.
+
+Fixes: b9aa02ca39a4 ("usb: typec: ucsi: Add polling mechanism for partner tasks like alt mode checking")
 Cc: stable@vger.kernel.org
 Assisted-by: Google Gemini
 Signed-off-by: Madhavadas Pottekkat <madhavadas@google.com>
 ---
- drivers/usb/typec/ucsi/ucsi.c | 74 +++++++++++++++++++----------------
- 1 file changed, 41 insertions(+), 33 deletions(-)
+ drivers/usb/typec/ucsi/ucsi.c | 88 +++++++++++++++++++++++++++++------
+ 1 file changed, 74 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index 9e453d216c16..dbf3a80c9561 100644
+index dbf3a80c9561..cfd63c2f8230 100644
 --- a/drivers/usb/typec/ucsi/ucsi.c
 +++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -168,6 +168,21 @@ static int ucsi_run_command(struct ucsi *ucsi, u64 command, u32 *cci,
+@@ -37,6 +37,15 @@
+  */
+ #define UCSI_SWAP_TIMEOUT_MS	5000
  
- static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
++/*
++ * UCSI_ECOMM_RETRIES - Maximum retries for -ECOMM in partner polling tasks
++ *
++ * Cap retries on CC communication errors so a persistent -ECOMM does not
++ * inherit the full retry count of long-running polling tasks and cause
++ * excessive ppm_lock contention.
++ */
++#define UCSI_ECOMM_RETRIES	3
++
+ void ucsi_notify_common(struct ucsi *ucsi, u32 cci)
  {
-+	const u16 driver_bug_errors = UCSI_ERROR_INVALID_CON_NUM |
-+				      UCSI_ERROR_UNREGONIZED_CMD |
-+				      UCSI_ERROR_INVALID_CMD_ARGUMENT;
-+	const u16 known_errors = driver_bug_errors |
-+				 UCSI_ERROR_INCOMPATIBLE_PARTNER |
-+				 UCSI_ERROR_CC_COMMUNICATION_ERR |
-+				 UCSI_ERROR_DEAD_BATTERY |
-+				 UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL |
-+				 UCSI_ERROR_OVERCURRENT |
-+				 UCSI_ERROR_PARTNER_REJECTED_SWAP |
-+				 UCSI_ERROR_HARD_RESET |
-+				 UCSI_ERROR_PPM_POLICY_CONFLICT |
-+				 UCSI_ERROR_SWAP_REJECTED |
-+				 UCSI_ERROR_REVERSE_CURRENT_PROTECTION |
-+				 UCSI_ERROR_SET_SINK_PATH_REJECTED;
- 	u64 command;
- 	u16 error;
- 	u32 cci;
-@@ -179,49 +194,42 @@ static int ucsi_read_error(struct ucsi *ucsi, u8 connector_num)
+ 	/* Ignore bogus data in CCI if busy indicator is set. */
+@@ -301,19 +310,37 @@ struct ucsi_work {
+ 	struct list_head node;
+ 	unsigned long delay;
+ 	unsigned int count;
++	unsigned int ecomm_retries;
++	bool stale;
+ 	struct ucsi_connector *con;
+ 	int (*cb)(struct ucsi_connector *);
+ };
+ 
++static int ucsi_check_altmodes(struct ucsi_connector *con);
++
++static bool ucsi_partner_task_pending(struct ucsi_connector *con,
++				      int (*cb)(struct ucsi_connector *))
++{
++	struct ucsi_work *uwork;
++
++	list_for_each_entry(uwork, &con->partner_tasks, node) {
++		if (!uwork->stale && uwork->cb == cb)
++			return true;
++	}
++
++	return false;
++}
++
+ static void ucsi_poll_worker(struct work_struct *work)
+ {
+ 	struct ucsi_work *uwork = container_of(work, struct ucsi_work, work.work);
+ 	struct ucsi_connector *con = uwork->con;
++	bool retry = false;
+ 	int ret;
+ 
+ 	mutex_lock(&con->lock);
+ 
+-	if (!con->partner) {
++	if (!con->partner || uwork->stale) {
+ 		list_del(&uwork->node);
+ 		mutex_unlock(&con->lock);
+ 		kfree(uwork);
+@@ -322,10 +349,24 @@ static void ucsi_poll_worker(struct work_struct *work)
+ 
+ 	ret = uwork->cb(con);
+ 
+-	if (uwork->count-- && (ret == -EBUSY || ret == -ETIMEDOUT)) {
+-		queue_delayed_work(con->wq, &uwork->work, uwork->delay);
++	if (uwork->count) {
++		if (ret == -EBUSY || ret == -ETIMEDOUT) {
++			retry = true;
++		} else if (ret == -ECOMM && uwork->ecomm_retries) {
++			uwork->ecomm_retries--;
++			retry = true;
++		}
++	}
++
++	if (retry) {
++		uwork->count--;
++		queue_delayed_work(con->wq, &uwork->work, uwork->delay ?: HZ);
+ 	} else {
+ 		list_del(&uwork->node);
++		if (ret < 0 && uwork->cb == ucsi_check_altmodes &&
++		    !con->partner_altmode[0] &&
++		    !ucsi_partner_task_pending(con, ucsi_check_altmodes))
++			typec_partner_set_num_altmodes(con->partner, 0);
+ 		kfree(uwork);
+ 	}
+ 
+@@ -347,6 +388,7 @@ static int ucsi_partner_task(struct ucsi_connector *con,
+ 
+ 	INIT_DELAYED_WORK(&uwork->work, ucsi_poll_worker);
+ 	uwork->count = retries;
++	uwork->ecomm_retries = UCSI_ECOMM_RETRIES;
+ 	uwork->delay = delay;
+ 	uwork->con = con;
+ 	uwork->cb = cb;
+@@ -854,15 +896,20 @@ static void ucsi_unregister_altmodes(struct ucsi_connector *con, u8 recipient)
+ 
+ static int ucsi_get_connector_status(struct ucsi_connector *con, bool conn_ack)
+ {
++	DECLARE_BITMAP(status, UCSI_GET_CONNECTOR_STATUS_SIZE);
+ 	u64 command = UCSI_GET_CONNECTOR_STATUS | UCSI_CONNECTOR_NUMBER(con->num);
+ 	size_t size = min(sizeof(con->status),
+ 			  UCSI_MAX_DATA_LENGTH(con->ucsi));
+ 	int ret;
+ 
+-	ret = ucsi_send_command_common(con->ucsi, command, &con->status, size,
++	bitmap_zero(status, UCSI_GET_CONNECTOR_STATUS_SIZE);
++	ret = ucsi_send_command_common(con->ucsi, command, status, size,
+ 				       NULL, 0, conn_ack);
++	if (ret < 0)
++		return ret;
+ 
+-	return ret < 0 ? ret : 0;
++	memcpy(con->status, status, size);
++	return 0;
+ }
+ 
+ static int ucsi_read_pdos(struct ucsi_connector *con,
+@@ -885,7 +932,7 @@ static int ucsi_read_pdos(struct ucsi_connector *con,
+ 	command |= is_source(role) ? UCSI_GET_PDOS_SRC_PDOS : 0;
+ 	ret = ucsi_send_command(ucsi, command, pdos + offset,
+ 				num_pdos * sizeof(u32));
+-	if (ret < 0 && ret != -ETIMEDOUT)
++	if (ret < 0 && ret != -ETIMEDOUT && ret != -ECOMM)
+ 		dev_err(ucsi->dev, "UCSI_GET_PDOS failed (%d)\n", ret);
+ 
+ 	return ret;
+@@ -921,12 +968,14 @@ static int ucsi_get_pdos(struct ucsi_connector *con, enum typec_role role,
+ 
+ static int ucsi_get_src_pdos(struct ucsi_connector *con)
+ {
++	u32 pdos[PDO_MAX_OBJECTS] = {};
+ 	int ret;
+ 
+-	ret = ucsi_get_pdos(con, TYPEC_SOURCE, 1, con->src_pdos);
++	ret = ucsi_get_pdos(con, TYPEC_SOURCE, 1, pdos);
  	if (ret < 0)
  		return ret;
  
--	switch (error) {
--	case UCSI_ERROR_INCOMPATIBLE_PARTNER:
--		return -EOPNOTSUPP;
--	case UCSI_ERROR_CC_COMMUNICATION_ERR:
--		return -ECOMM;
--	case UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL:
--		return -EPROTO;
--	case UCSI_ERROR_DEAD_BATTERY:
--		dev_warn(ucsi->dev, "Dead battery condition!\n");
--		return -EPERM;
--	case UCSI_ERROR_INVALID_CON_NUM:
--	case UCSI_ERROR_UNREGONIZED_CMD:
--	case UCSI_ERROR_INVALID_CMD_ARGUMENT:
-+	if (error & driver_bug_errors)
- 		dev_err(ucsi->dev, "possible UCSI driver bug %u\n", error);
--		return -EINVAL;
--	case UCSI_ERROR_OVERCURRENT:
-+	if (error & UCSI_ERROR_DEAD_BATTERY)
-+		dev_warn(ucsi->dev, "Dead battery condition!\n");
-+	if (error & UCSI_ERROR_OVERCURRENT)
- 		dev_warn(ucsi->dev, "Overcurrent condition\n");
--		break;
--	case UCSI_ERROR_PARTNER_REJECTED_SWAP:
-+	if (error & UCSI_ERROR_PARTNER_REJECTED_SWAP)
- 		dev_warn(ucsi->dev, "Partner rejected swap\n");
--		break;
--	case UCSI_ERROR_HARD_RESET:
-+	if (error & UCSI_ERROR_HARD_RESET)
- 		dev_warn(ucsi->dev, "Hard reset occurred\n");
--		break;
--	case UCSI_ERROR_PPM_POLICY_CONFLICT:
-+	if (error & UCSI_ERROR_PPM_POLICY_CONFLICT)
- 		dev_warn(ucsi->dev, "PPM Policy conflict\n");
--		break;
--	case UCSI_ERROR_SWAP_REJECTED:
-+	if (error & UCSI_ERROR_SWAP_REJECTED)
- 		dev_warn(ucsi->dev, "Swap rejected\n");
--		break;
--	case UCSI_ERROR_REVERSE_CURRENT_PROTECTION:
-+	if (error & UCSI_ERROR_REVERSE_CURRENT_PROTECTION)
- 		dev_warn(ucsi->dev, "Reverse Current Protection detected\n");
--		break;
--	case UCSI_ERROR_SET_SINK_PATH_REJECTED:
-+	if (error & UCSI_ERROR_SET_SINK_PATH_REJECTED)
- 		dev_warn(ucsi->dev, "Set Sink Path rejected\n");
--		break;
--	case UCSI_ERROR_UNDEFINED:
--	default:
-+
-+	if (error & driver_bug_errors)
-+		ret = -EINVAL;
-+	else if (error & UCSI_ERROR_DEAD_BATTERY)
-+		ret = -EPERM;
-+	else if (error & UCSI_ERROR_INCOMPATIBLE_PARTNER)
-+		ret = -EOPNOTSUPP;
-+	else if (error & UCSI_ERROR_CC_COMMUNICATION_ERR)
-+		ret = -ECOMM;
-+	else if (error & UCSI_ERROR_CONTRACT_NEGOTIATION_FAIL)
-+		ret = -EPROTO;
-+	else
-+		ret = -EIO;
-+
-+	if (!error || (error & ~known_errors))
- 		dev_err(ucsi->dev, "unknown error %u\n", error);
--		break;
--	}
++	memcpy(con->src_pdos, pdos, sizeof(con->src_pdos));
+ 	con->num_pdos = ret;
  
--	return -EIO;
-+	return ret;
+ 	ucsi_port_psy_changed(con);
+@@ -1023,7 +1072,7 @@ static int ucsi_check_altmodes(struct ucsi_connector *con)
+ 	int ret, num_partner_am;
+ 
+ 	ret = ucsi_register_altmodes(con, UCSI_RECIPIENT_SOP);
+-	if (ret && ret != -ETIMEDOUT)
++	if (ret && ret != -ETIMEDOUT && ret != -ECOMM)
+ 		dev_err(con->ucsi->dev,
+ 			"con%d: failed to register partner alt modes (%d)\n",
+ 			con->num, ret);
+@@ -1036,10 +1085,11 @@ static int ucsi_check_altmodes(struct ucsi_connector *con)
+ 			con->ucsi->ops->add_partner_altmodes(con);
+ 		ucsi_altmode_update_active(con);
+ 		return 0;
+-	} else {
+-		typec_partner_set_num_altmodes(con->partner, 0);
+ 	}
+ 
++	if (!ret)
++		typec_partner_set_num_altmodes(con->partner, 0);
++
+ 	return ret;
  }
  
- static int ucsi_send_command_common(struct ucsi *ucsi, u64 cmd,
+@@ -1079,13 +1129,13 @@ static int ucsi_register_partner_pdos(struct ucsi_connector *con)
+ 
+ 	cap = ucsi_get_pd_caps(con, TYPEC_SOURCE, true);
+ 	if (IS_ERR(cap))
+-	    return PTR_ERR(cap);
++		return PTR_ERR(cap);
+ 
+ 	con->partner_source_caps = cap;
+ 
+ 	cap = ucsi_get_pd_caps(con, TYPEC_SINK, true);
+ 	if (IS_ERR(cap))
+-	    return PTR_ERR(cap);
++		return PTR_ERR(cap);
+ 
+ 	con->partner_sink_caps = cap;
+ 
+@@ -1191,6 +1241,7 @@ static void ucsi_unregister_cable(struct ucsi_connector *con)
+ 
+ static int ucsi_check_connector_capability(struct ucsi_connector *con)
+ {
++	DECLARE_BITMAP(cap, UCSI_GET_CONNECTOR_CAPABILITY_SIZE);
+ 	u64 pd_revision;
+ 	u64 command;
+ 	int ret;
+@@ -1198,13 +1249,15 @@ static int ucsi_check_connector_capability(struct ucsi_connector *con)
+ 	if (!con->partner || con->ucsi->version < UCSI_VERSION_2_1)
+ 		return 0;
+ 
++	bitmap_zero(cap, UCSI_GET_CONNECTOR_CAPABILITY_SIZE);
+ 	command = UCSI_GET_CONNECTOR_CAPABILITY | UCSI_CONNECTOR_NUMBER(con->num);
+-	ret = ucsi_send_command(con->ucsi, command, &con->cap, sizeof(con->cap));
++	ret = ucsi_send_command(con->ucsi, command, cap, sizeof(cap));
+ 	if (ret < 0) {
+ 		dev_err(con->ucsi->dev, "GET_CONNECTOR_CAPABILITY failed (%d)\n", ret);
+ 		return ret;
+ 	}
+ 
++	memcpy(con->cap, cap, sizeof(con->cap));
+ 	pd_revision = UCSI_CONCAP(con, PARTNER_PD_REVISION_V2_1);
+ 	typec_partner_set_pd_revision(con->partner, UCSI_SPEC_REVISION_TO_BCD(pd_revision));
+ 
+@@ -1318,9 +1371,14 @@ static int ucsi_register_partner(struct ucsi_connector *con)
+ 
+ static void ucsi_unregister_partner(struct ucsi_connector *con)
+ {
++	struct ucsi_work *uwork;
++
+ 	if (!con->partner)
+ 		return;
+ 
++	list_for_each_entry(uwork, &con->partner_tasks, node)
++		uwork->stale = true;
++
+ 	typec_set_mode(con->port, TYPEC_STATE_SAFE);
+ 	if (con->ucsi->ops->remove_partner_altmodes)
+ 		con->ucsi->ops->remove_partner_altmodes(con);
+@@ -1985,7 +2043,9 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
+ 	if (con->partner && UCSI_CONSTAT(con, PWR_OPMODE) == UCSI_CONSTAT_PWR_OPMODE_PD) {
+ 		ucsi_register_device_pdos(con);
+ 		ucsi_get_src_pdos(con);
+-		ucsi_check_altmodes(con);
++		if (ucsi_check_altmodes(con) < 0 && !con->partner_altmode[0] &&
++		    !ucsi_partner_task_pending(con, ucsi_check_altmodes))
++			typec_partner_set_num_altmodes(con->partner, 0);
+ 		ucsi_check_connector_capability(con);
+ 	}
+ 
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
