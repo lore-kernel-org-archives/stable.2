@@ -1,102 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797533027;
-	b=NdseBF3pim9lbYVT4pLE3gNReD0KRZHiqoySmAL1JhreFB9hvkwiksiG8++z2Htr+Tb7
-	 JkLcb6fNT0gmjJ/ivniS9ZYwbGmlzhKcj1gne4ksHq5BBnVvC7T79jhgwUAD86jQngnAp
-	 AastoSRTWW3jzhyP0BuATv11GVVoqb2NYE0+4jKbKQYYw99gENRNZzFl1GQK9VElwe2zg
-	 EHX0ni7IDoX6L5SYsCudTY9NqInTkAvAW0SRguqGYnffywnQsgYYVBidkh03yGaaoNsJ3
-	 YE84StOnLNGHCjgIHu7oTa+TVpG8v315Ostrdb7NJ9Yd4w+7rS6GBWjT4GRrsqEgUaQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533027;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=SPfG3UgfubRbv0Xkr0ArALum9OeePgraTkNTNUQtPW4=;
-	b=VHlbWkE4/7tulWAenFf+5ETWMsXclaoaM9vLuhU+jmrqPr6Q8rwAm0qDmAm0dQCObsEd
-	 amP2mSngAJygrFjHt7JtFiV0tNzplcRmXn1ZDkNeBZnYNbeLA/NRf8uH07E0l5tJvbRzp
-	 zt7JZo0LCFN1XSy4GRYmk7bgq5xlQmAbr5Xbe4vKW/rb1MkxbcUPtSJKHKgw9X8PvAMTD
-	 9cPKwkQmJdy9HkO0JY2H48q0yR4N6iCkFn2L/p5MW8TIMYqhGhno5V0YGEIV3P2XJZgy5
-	 tVU1hgFl6Cr9yLo3rCuu5scJenqFbE+bRxfVefmg2zVWw2OzKC8LBH2kb/TXmwsgGTw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EINikgLb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
-Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797533038;
+	b=D4sPR+3xZU4U6VBfnoRAg82/UGuVBaHxTvhzQGcysOrMFGtiEq5haJto0WZ6nklbS5Q3
+	 rDTL/WCjuP1YQQJGbdhet4wifKdj+KPiLpbD6hEKMvC0eWLKLl4pLQS33tG8RY5uie4+8
+	 FAGLDMINXtjnwFv4yKE/60wqhzsusoC/TJD8BJJKDxUoFKqWAVO6fYFJCy3fXRTys/biR
+	 TaJX2B4cFOvOOi/seI6BHDD5fUvBqt9K1ocUqr/fBdhxWymAd6Naq35NaIesVMzRzsjmy
+	 9KtwT8a8YwV1cTh5+urQa4m40/RtXNBciQt+VeEO7wAX3u43a/R0CdBeqEJQQ7zRLTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533038;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=86TMA2yEVjOJ7Ecl57scJ18wSN/GwrBqxEqLwwHIHTI=;
+	b=WlUNkhxH7tHCjYRKO9tnPBH21qvDKdT1nH7M/YfgHpQK77b7GGbkZG5TgP9MfyNLYT7x
+	 dGHxr19IidfpUCN+4togE1aU5E7SyzZtm4Jw90bOOYG/tQbk6VK/EP1fGyEBvVea1eFbZ
+	 0S6+iJD5TfPmHtTvlCHWcE0jmOSO8NUPcbmPv8luxWE/UjOTDYhiQ4YRrLIKUNe0qNMCo
+	 3qNORHn9hhyUEXyy6Nxoh1LX7btvfX/Ud7k6LD1XhAIBIiwUuTNfPyMgA7bha4n2jklXL
+	 zEawhTY/iZG+YqtszxGX5772ENaxP16J0oAdr2IX0oeDjmeAVICJDzcGjAz+ybKNB6g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OExskdJY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39921606A683
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:43:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39921606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2796B606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:43:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EINikgLb
-Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b7d25a7276so11367267b3.3
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 10:43:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797533026; cv=none;
-        d=google.com; s=arc-20260327;
-        b=aTd5aRK1WUXq/TLX+YWn8jhxkZ7E7qsc4sYJ+WuPeTj/Wzqf5h6ppilYTksuqfwz41
-         yqDjt91uVzjjgoBH+RpqjO4Ki3isVAvlCcZN0mP9ZS0mwcdvAMLsCCQzn2Nn7e2gydST
-         lslgKSP/oVIcLUE0iBCs3a8xL0WEHaz96xxkH5CMZyg/Ec57S+PywJz3OLDLKagaY+Xb
-         cJ27PUnh+Kihy5bAxq6+lNHQ5cOL/Z1M6Pg9AB29sksNEV0zzAxS7kOymAzPNqef8fqq
-         QzWakpSgOhcSR3uPFWq0qneDQviKiNKPRDoxKSS9Asa886soE1HLFL+egaXoITJM1r7n
-         nGkA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SPfG3UgfubRbv0Xkr0ArALum9OeePgraTkNTNUQtPW4=;
-        fh=gHD7lKFtR+z/hEHF0I60DHm+re3r28AgYWbDZFsuiHk=;
-        b=HswV5NLvBkJF47u2nM+BE4W8OVg4WlIMl1NlVvdIfEM//4Sr5/KMrKXs1hsED/1C9+
-         eUVwqAdRbI287J17KEURNN2kKFSZT43HpWQnimvEgL1RxdS4GZ/1FbxludYtk+Ffdolw
-         ByT+XSEhCalN6+XJSuET8WK8++jGLdn9RzaGqEHM7eqs9VJrz+wLwKzG7qH3IbsFqOYT
-         JWCYzRvA343xE7ycU191QYpz4AMelg1i8KYsPZCVIin/Qqcfy1JjP0B28vFVZaA2deFy
-         OQjn9X0YC9PZ6rQRSbu12NKGKPzIGbKata5c/SQJhkhrk3Bll3o3Kb9vjuHTZeFcYED3
-         Skhg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797533026; x=1798137826; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SPfG3UgfubRbv0Xkr0ArALum9OeePgraTkNTNUQtPW4=;
-        b=EINikgLbb663+1oXXOnHl5/MU2WSzl2CX66tkpeABuaGgwPlYKXqkhPfxgxkg3VAJ5
-         EBvapVZV19P1JIPwO+ab61t3t4TsI8sx5ebnR9rjvWRrL0FaCfuhS3aoVPD4zgg0p+IA
-         xXH2tcNdt46YBYKAbb3q3HeZBR8coig0UBB6JpOyp5OQ516GYYVqUY64oxgzKThGP5Ei
-         eDn9lcG98TiekPo6Ajb8HIwKswscdct8wCsfvs7j7ip4XokspL9+CDxeRXlj3nJ/lTOJ
-         8LK53jDg6c7oQV1Ny8rjciyH29QSojqgBvZOcB+fQb136GFM6jEAEEgncF2KvIvRl/5J
-         61Nw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533026; x=1798137826;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SPfG3UgfubRbv0Xkr0ArALum9OeePgraTkNTNUQtPW4=;
-        b=LEILYmXn0uloBAWY+zvdL/IKrV1NCkF2nqQX2l6Wsn5jVN8QxFWzJOFEQ1ZIIlma5n
-         FbLBR3oG2rL4GbBS6bxfCf+YmHEUOQOH47i5H4f3Ek5E8pm+BLK3CW+nnN/iFNFS9aSG
-         ACNQd+dcUYnF+/ls6gcor7kE5bnM/3KpU8r3AuLvrqJy1j63meraGd1KBiKi2EigErng
-         v78o9boYUu2r470ot29BYvwYzOayeI8Ss03RhmToVHZRXB6tVBPUo/Ki0FuJq/3ciOHn
-         XGN0whG+WaK6o/4ZOoAX7EbeO5uy1CFz7uHRx5pq0sd4cLABssXpfToutN0iRPYoiPlK
-         4JVg==
-X-Forwarded-Encrypted: i=1; AL+hErHnZXaQVx7pUIKgMzeeHh7ogRjtWLYnbU+DXmCnYRvnIYqBV33SNxFCK/U/hY+1AmOdgLHpI6E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHT3/h087otEVoLTy3Qr6B8RxZA2IOP3qPiWMRFz1eTwlSH7cvP
-	rC7lFmXcXTLs6larkHDeSpGf0h7uqVdFcI4ekpUgBuhxR7vSB/JWmM22PYSHjV2fMqEZDv0kofP
-	6rf8FhusL2OeVaIUklCTAvqfmglR7/S4qxYoh
-X-Gm-Gg: AZFdTZfJDfjKhHIoT0p0EZaLs3mhU+lr/Smxwv72Nv3krRJblcUDaGfrsQCKc8fk3zU
-	Ez/PbaptIuGmXRwREHJx1riY+zoY4I1KEju+yNYTg13/ZCRY2oyVFS/Dzp6Dl04WbynJ05g3+Zi
-	fFiM2W8N1gGSzxTbkmG4tuT4myFxQ1EcGfRiE+Kn2CmsI32WodvK6yFtCWKZdHRh4HE85m05Q/K
-	1TUtmzc4fBk0j5y0ZJ+md6co8TXBrPa28MC7VCjDFgdGVGFNryUO7X1agEjKhsluN3FFnkfo1yw
-	slsej4LR6kfpP7D+zSYWHlbnkEBpyU+cL0UzqFnOyPli2CFsHPNCfhPwx2ot9uaR2iwtXq108gj
-	6Xc+cj2v/5qkZnOG585PohmP0B3F0N4YR9odB/OLiaFg591juE8paSgq66l90DHucxvJWUdX83s
-	AXP51+nlmqp8cu6HGWLaDxsPMbzQiRyd1E7iw5VJnBVv8//Wup9ZqqADxUXddxgnRy8r/DEb3x5
-	ew5z0aSOw==
-X-Received: by 2002:a05:690e:803:20b0:67d:b66f:dc96 with SMTP id
- 956f58d0204a3-680bd5f89efmr695889d50.118.1797533026007; Thu, 17 Dec 2026
- 10:43:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OExskdJY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC071F000DD;
+	Thu, 17 Dec 2026 18:43:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797533037;
+	bh=86TMA2yEVjOJ7Ecl57scJ18wSN/GwrBqxEqLwwHIHTI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OExskdJYU7dKVaz+WcbxagwhW7JH+3exRFQEJSpOmG/QnWvzRV5FvwWj6Co0rXbpd
+	 ph13xXJOubjVzy7wSlTiPX1OE9UKeFrfBuxdSEbfME1PZeJg0NoiLBW8cx/glJ6lSK
+	 GLWC/zGSgHWEIWK1aDPGp3yYIxlSJfGzIg7BqDDtJ0rbaeua62zM1xOR1FOOX9xLB9
+	 5vst0Zr0KJR3lJvT8HYvMgtzy/0JpbdvASWY7Rkj1PJqBHuBjQYCkrZ/31komjs2/W
+	 MoyzZBywg6oqgOHcqAHk7MZeOFTpexgD9zjWOdSF3Lmd2BPrUXCwIydSNjMtsUD5L0
+	 Ng1MQJYB4QsPA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Jingyi Sun <1045704958@qq.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] perf: Avoid 32-bit truncation of pgoff_start in perf_mmap_aux()
+Date: Thu, 17 Dec 2026 13:43:55 -0500
+Message-ID: <20261217184329.3599156-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121613-timing-jujitsu-5c60@gregkh>
+References: <2026121613-timing-jujitsu-5c60@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,66 +59,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-fix_hfp_0a2a-v1-1-c9462f4592d7@oss.qualcomm.com> <24b3c354-8d55-4d8d-98e3-1ce91e572f55@redhat.com>
-In-Reply-To: <24b3c354-8d55-4d8d-98e3-1ce91e572f55@redhat.com>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Thu, 17 Dec 2026 13:43:33 -0500
-X-Gm-Features: Aa3M54r39GFhLg_xAP4ARZBml6A64Mv2EdcJ3o21o7S5Lguc8NK_ULaoQ9zi8zc
-Message-ID: <CABBYNZKUhAXdLTjNWDGbdAo43nD5=c_s+8HQ56LjRxoE_L-nxw@mail.gmail.com>
-Subject: Re: [PATCH] Bluetooth: btusb: Fix broken HFP over HCI data path for
- Intel 8087:0a2a
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: Zijun Hu <zijun_hu@icloud.com>, Zijun Hu <zijun.hu@oss.qualcomm.com>, 
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, linux-bluetooth@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Marcel Holtmann <marcel@holtmann.org>, regressions@lists.linux.dev, 
-	Kiran K <kiran.k@intel.com>, Adam Reeve <adreeve@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Paolo,
+From: Jingyi Sun <1045704958@qq.com>
 
-On Thu, Dec 17, 2026 at 1:37=E2=80=AFPM Paolo Abeni <pabeni@redhat.com> wro=
-te:
->
-> Hi Luiz,
->
-> On 12/16/26 03:31, Zijun Hu wrote:
-> > Broken HFP over HCI data path is also reported for the Intel btusb
-> > controller 8087:0a2a
-> >
-> > Core spec requires [Input|Output]_Transport_Unit_Size of
-> > HCI_Enhanced_Setup_Synchronous_Connection to be 0 for HCI data path,
-> > but this controller rejects 0 with "Invalid HCI Command Parameters".
-> >
-> > Fix by setting HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE for this
-> > controller.
-> >
-> > Fixes: 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Unit_=
-Size for HCI data path")
-> > Cc: stable@vger.kernel.org
-> > Cc: regressions@lists.linux.dev
-> > Cc: Kiran K <kiran.k@intel.com>
-> > Reported-by: Adam Reeve <adreeve@gmail.com>
-> > Closes: https://lore.kernel.org/all/20261216005717.114512-1-adreeve@gma=
-il.com/
-> > Closes: https://bugzilla.redhat.com/show_bug.cgi?id=3D2596766
-> > Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
-> This fixes one of the few known 7.4 regressions. Since we are closing the=
- net-rc8 PR
-> right now, do you have any objections if we pick the fix directly in the =
-net tree,
-> with your ack?
+[ Upstream commit c9ff120c9d6f2f38b029552bb24bd9d8158766bf ]
 
-Ack, please go ahead and pick this one. I assume the one from the
-Fixes tag has also been merged for 7.4, right?
+In perf_mmap_aux(), `pgoff_start` is a pgoff_t (32-bit unsigned long on
+32-bit architectures), while `aux_offset` is a 64-bit u64 read from
+rb->user_page->aux_offset:
 
-> Thanks,
->
-> Paolo
+    if (aux_offset != pgoff_start << PAGE_SHIFT)
+        return -EINVAL;
 
+On 32-bit kernels, mmap2() accepts a 32-bit page offset (up to 16 TiB
+with 4 KiB pages), so `pgoff_start << PAGE_SHIFT` truncates the upper
+PAGE_SHIFT bits before promoting to u64. As a result:
 
+1. A valid AUX mapping with aux_offset >= 4 GiB matching vma->vm_pgoff
+   is falsely rejected with -EINVAL.
+2. A mismatched mapping whose vma->vm_pgoff has non-zero upper bits
+   (e.g., pgoff_start = 0x100002 with aux_offset = 0x2000) wraps to
+   0x2000 and bypasses the offset check.
 
---=20
-Luiz Augusto von Dentz
+Observed on QEMU ARM32 (multi_v7) with vma->vm_pgoff = 0x100002:
+perf_mmap_aux() returned -EINVAL for aux_offset = 0x100002000 and
+returned 0 for mismatched aux_offset = 0x2000. With the u64 cast,
+ARM32 returns 0 and -EINVAL respectively, matching ARM64.
+
+Cast `pgoff_start` to u64 before shifting by PAGE_SHIFT.
+
+Fixes: 45bfb2e50471 ("perf: Add AUX area to ring buffer for raw data streams")
+Signed-off-by: Jingyi Sun <1045704958@qq.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Cc: stable@vger.kernel.org
+Link: https://patch.msgid.link/tencent_40A131780634A296AB532F77305DD80A5B07@qq.com
+[ sashal: Used vma->vm_pgoff in perf_mmap() instead of pgoff_start in perf_mmap_aux(). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ kernel/events/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 3ccc9b2110f09..70c05eb3e592b 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -6368,7 +6368,7 @@ static int perf_mmap(struct file *file, struct vm_area_struct *vma)
+ 		if (aux_offset < perf_data_size(rb) + PAGE_SIZE)
+ 			goto aux_unlock;
+ 
+-		if (aux_offset != vma->vm_pgoff << PAGE_SHIFT)
++		if (aux_offset != (u64)vma->vm_pgoff << PAGE_SHIFT)
+ 			goto aux_unlock;
+ 
+ 		/* already mapped with a different offset */
+-- 
+2.53.0
+
