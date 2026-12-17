@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521469;
-	b=lahJW+F7vORBFSRbYdW/uMpQgJkVcvN3Z0sDy1PHQvk6Xqx70+EU7L4B82pcwfpzU8Ym
-	 haymT5u+5oRc4PxwpCQsvKuAzNpk5SbukIcZOdnC0e/smoG5mpeenDL4V4EppngYFa/ws
-	 RCoFutVdE3ZpbQ2l40M7/8s26VefMfpS9YDhJxo7xTIiynYBi6tIPnzdJ0VQRTlpYf7Wp
-	 PMdjn7VleuEeTOC82oKpMjfAzDMARK7+1RTQSW/INdNoBSWiZzIK/yNu8Gz+VeKyduev/
-	 2ozr0S4cfHtTOMoulPL9/TDPVx072siH9kyHr15rKld29gXljDP6+99tiqz3zr2bMzA==
+	t=1797521625;
+	b=mv2r70e2ccaoZW03yklyEreYclgQN5tmOhJOpXH2D+4cqWwL3GKvaMi4N3luZ25sEKbP
+	 8oxogJJMHIlgxSyrZUvfT3zEOVKD5wfiQ3gLDmwLwZZ0ccK9HnvGRvypIDSvPAbRODIYN
+	 4SecWzwRLi9RZGscpcg5oES6yXPbCND6B3/CTk87ReTXMkIs6ow2K9bfwBW/5/IlDOmUV
+	 L+rL4NywZjH7SfHiRDaiepQhmWSPLzVnvhyc+Pl1wbSEjZvUBuzq9bpZdW0i//7c4bt4/
+	 3ZG6W2UuVLgzoEbjmR6BLnoMuIavkVX+LecBNZaXBVdR5gkLI3mSIDUlWUe9d7RJp6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521469;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6HcM/d7lqgybJ27hmuO5mriTaCR2p+fvEzrxtF7rm/E=;
-	b=Sq35qtaCfU8pB6ylRKIQHaEwrh2aIJlUGZ/jWlHvlXFf1X0zj238jntGocA6c076Gk8k
-	 QRvE2CPum4Uh71HxrHhf9tvqvUUvoQQDtz1gSxEeDxRua1FF4NgeQlwMb8Ajhox68vGo1
-	 BdyZp+5PuG6UpbSDXCHmozX+joXldA22Zz1pvBOX6gB0kjtvndfSkQCmKbi95amoCDPDT
-	 76otz9y42hDMJlTa6iFB+Lk5zvb09u+T8s9bQGaNjqs+kS9tdhg7hC2oPEmPes9rmUIJU
-	 QwiiiEBgCpchur2P3cRvau0v03tgl01IOp5sYLft3hgJgFhZQ5CBec0Vftn8zgOffbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521625;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KgdNhWtn8yFyjNjRH0zZ+nbb2YzqiKdw0TU/crJpBwU=;
+	b=ACv8WeHVbFE9FraIPgvf6BQibycbTNtENzmNJicwFIJ/et5vTVTdZ9lKmg/d6t0z7QvS
+	 69Ygu9fyfDP8BOyJDxonIXz5KiKJED8tmbkP1FGBbtequmEZj1NnMe/X3NRvUyrLaeWBn
+	 N5D2n3gGT2mZ4c49sQT05dOxP90Y0RUk4Ano3C4qyUp7XTp7F0jP+1hHhtbkNI9jy9QVw
+	 DarFZGBoI2z5YU2rhV9nnSjcWEED1xgMIoqHZ/eDx5CflroxlrWCI9cTQQwogxDzHvFdH
+	 O+EWbUx4Cgfxdve1iw5Jm7WI++f66t8FxS39CZIt12R6OcK+n5Nnxtr3a8NPDyiFn+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9KDEBtt;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ueYPqPaB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E78D2606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:31:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B8DE606A31D;
+	Thu, 17 Dec 2026 15:33:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P9KDEBtt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 319FC1F000D9;
-	Thu, 17 Dec 2026 15:31:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521468;
-	bh=6HcM/d7lqgybJ27hmuO5mriTaCR2p+fvEzrxtF7rm/E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=P9KDEBttzDusRWz4DwQR/kinYQImJmdmmTQAYzr1Wwxn+10AWcIftlkp2PVIb73PL
-	 JwEiLh0oFmWq2cntJRrUQJQQeOg0MugrhG/JeeRVG+EfRw/TNHFYiT+Cab8htB+wlJ
-	 16bE56es6W4nnJWf3wx+mQFs1X4Mb0TFKFfN3FBj50voRmQSX8usUoKWXuQ1sbwukC
-	 oBs7dHXXGvDJ56LrGHykgQFgE4HuushZC7ZqacLaC0zXm/XvEaWy+qITfgXi1mSots
-	 NN+LDgWJBG4HL0Wc+buNjme+qVeQ2HF2flNQ0aiQSM5rJ75/AAitJ+E1IKlYM1/gB+
-	 Lj2YGv/8x5ZIw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: James Hilliard <james.hilliard1@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] nvmem: retain the provider node until device release
-Date: Thu, 17 Dec 2026 10:31:07 -0500
-Message-ID: <20261217153029.3155194-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121658-gamma-unsalted-6828@gregkh>
-References: <2026121658-gamma-unsalted-6828@gregkh>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ueYPqPaB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E7D21F000DB;
+	Thu, 17 Dec 2026 15:33:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797521624;
+	bh=KgdNhWtn8yFyjNjRH0zZ+nbb2YzqiKdw0TU/crJpBwU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ueYPqPaBBDUDHd0OKF7QbUi0FTQAIbTa2Bkzy3r4oZTenHxksa56apdcrZOYqCJzQ
+	 8yFZu7UR9CQfB0k8FKSabzAuqtpd3is3I3zep+CY/fS9pm/SjAL6pOiMldY+lrcika
+	 s/I/j/ffLaLk1JTDW+JBHX6Mj5zbN/fMn2qi7OZQ=
+Date: Thu, 17 Dec 2026 16:11:25 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Vineet Thakran <vineet789thakran@gmail.com>
+Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] usb: misc: cytherm: check the length of replies before
+ using them
+Message-ID: <2026121708-cider-asleep-5ed5@gregkh>
+References: <20261213105451.241517-1-vineet789thakran@gmail.com>
+ <2026121437-giddy-blinked-79c9@gregkh>
+ <20261217140423.171408-1-vineet789thakran@gmail.com>
+ <2026121711-reseller-clever-ee29@gregkh>
+ <20261217150627.220364-1-vineet789thakran@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,53 +57,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217150627.220364-1-vineet789thakran@gmail.com>
 
-From: James Hilliard <james.hilliard1@gmail.com>
+On Thu, Dec 17, 2026 at 03:06:27PM +0000, Vineet Thakran wrote:
+> On Thu, Dec 17, 2026 at 03:08:53PM +0100, Greg KH wrote:
+> > I have no patch context here, sorry :(
+> 
+> Sorry, I trimmed too much. This is the code in question, from
+> port0_show(). temp, button and port1 do the same:
+> 
+> 	buffer = kmalloc(8, GFP_KERNEL);
+> 	if (!buffer)
+> 		return 0;
+> 
+> 	retval = vendor_command(cytherm->udev, READ_PORT, 0, 0, buffer, 8);
+> 	if (retval)
+> 		dev_dbg(&cytherm->udev->dev, "retval = %d\n", retval);
+> 
+> 	retval = buffer[1];
+> 
+> > If you don't have hardware for this, then why make this patch at all?
+> 
+> I found the bug by reading the code, and it does not depend on what the
+> real device does: if the transfer fails or is too short, buffer[1] is
+> printed without ever being written. I could reproduce that in QEMU with
+> an emulated device.
+> 
+> > Worst case, you read a 0 value, right?
+> 
+> No, the buffer comes from kmalloc(), so unless init_on_alloc is enabled,
+> it is a byte of old heap memory. With empty replies, port0 read 229 in
+> one run and 25 in another.
 
-[ Upstream commit 9ac1ad9f9554c88ddfddb29f268387a4314575f9 ]
+Then fix this like we have other places, kzalloc() the buffer.
 
-An NVMEM device can outlive its provider after unregister. Take a
-reference to the configured OF node, or reuse the provider device's node
-when none is specified. Drop the reference in the device release path
-so the node remains valid for the lifetime of the NVMEM device.
+thanks,
 
-Fixes: 1333a6779501 ("nvmem: core: allow specifying of_node")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232657.537736-4-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Preserved the existing !config->no_of_node guard around device_set_of_node_from_dev(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/nvmem/core.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index a3ab4829d1867..fb5cdcd9e3a00 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -417,6 +417,7 @@ static void nvmem_release(struct device *dev)
- 
- 	ida_free(&nvmem_ida, nvmem->id);
- 	gpiod_put(nvmem->wp_gpio);
-+	of_node_put(nvmem->dev.of_node);
- 	kfree(nvmem);
- }
- 
-@@ -804,9 +805,9 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
- 	nvmem->keepout = config->keepout;
- 	nvmem->nkeepout = config->nkeepout;
- 	if (config->of_node)
--		nvmem->dev.of_node = config->of_node;
-+		nvmem->dev.of_node = of_node_get(config->of_node);
- 	else if (!config->no_of_node)
--		nvmem->dev.of_node = config->dev->of_node;
-+		device_set_of_node_from_dev(&nvmem->dev, config->dev);
- 
- 	switch (config->id) {
- 	case NVMEM_DEVID_NONE:
--- 
-2.53.0
-
+greg k-h
