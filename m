@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797523846;
-	b=hyhCGJ6/L/vuPVQJ4kNqC23A/MXJyQ142Mo0cyh4SQqgT9+4Z0NxqAsUY6izTRMh08lA
-	 MUaBLbljLA8EDemQZmczlAg8PiPyYyf1IhOo3SyHegWUG6zfEO5+7KvdBnd/LaX1GXUnW
-	 EmiespcAdTimJEEkyQxjpaRyIrRbYEEalE+bg2tGlie+TJ1tj8j1FihGBNLS/C9YAPLPD
-	 CO4UOW9cDwt+e+3jzrpiv5tdDilG4ib3BIrvSYjUOrVToa0kRJi4vgmd2Tb3H1WoufALA
-	 6mZo0kzzGXWy5sZij47rV06GLPl+30670IZwwKrHqEk+xbYjmM902qT2wBbXREIrOBQ==
+	b=TxkkMX9pVwfR+Sgakp4o0IHURaxSflB3EdCxaQNzNMhxvZd0RS1cyI7EDZ14exK+8AVT
+	 BWa2glmAaIxXq+Y1uqyK7RojYuP4xs2jT8nLxdvlj0RBtil6VdKCR19rPmemm/KFBlQJ8
+	 sO5j+WsuTtRc0Y4c57zBI+t3VGyEVXs2h492axLJToGi6zMkLAqTv7fgzrM7jcXEOp/oG
+	 3vIdsP5D7IXdO6DP8R4cxgZ7srnjTa1ZXrug/g1tmzhhxqdSwqFYEiu1gMUlK2+DEZ6Ry
+	 DzRQ1Hl4+0+nc8Y+LrslbVtR0i+5ReAks6xdG9CpcNaujxYyU1ErBmoxzZcmt7wwZDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797523846;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4VT6zAXSJYQy2lkWjhOHT2Vf2mzlqIyAhkeV2EBZ1h0=;
-	b=bxf6e6d/7fQpolkd2YU96SGVftsmXa4MdyoXR3Z8gjUrWd/cefq3ciAdStd46EzYC1aX
-	 ryP+Xx5ipZPalu61POtyaODcfKmmA3PQMHd7BA7WUWF29uSdhxHcnoW2zGCRwx4JGo0fT
-	 kjsNuUAVyYi0YDNNSkE6aZMRuNSdJE+9+Y1gsSF/soKsFBQALCgXlMjZ3mTgTfkJKX3eA
-	 tkxCbzxYMX5YPVRAa8CMQu7Yu5hnJYTAJyeYw6+Xd60J8qmoLBoOMoDcmpXcDivLhOTFv
-	 QYUnj0CfjBR+teRGV2qG4R40j/aD3CBuRvU5wRNX+If9HUZz8og/C1UdDCv2AxL7zmw==
+	bh=Z/YJdyP8O1zl+aPuJ3cNMfgVC9Gb5uCw3AexFs5ZkZg=;
+	b=s77z7md6LnWClrJDTIGmZXhxvTOb6tjm1lhQLH9v0Mrb8SDKTNWCBoDICuG+Eb8tYrcY
+	 1IkdFt5OSQgwV6Dn6/ZSgEPkSh+0uWIwGOyP7/jp5kadvPqJa7fY3Gb2W3uR4SHPiLUTc
+	 Hd1GPDrV20QR+Uze2vqbKL26pkCWuK7jjr1iAU33/NIuU26wbzrLqP869Edau6tq4dZyJ
+	 qW7wk5hBhnoV8uYu0s9azQIkygXKY0ZRk4saZEnR5f1XC66ZF9pPCyOYASM8kF+vkqAY6
+	 wZawza35+EXhB3yqDM00tKjnTQMm2qLX4bSmPwqqfeK79ZFrGfseK1ql1u8BKGzwNWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+HEkRLS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaKxZL4R;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 923E6606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96A75606A686
 	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:10:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+HEkRLS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD9A51F0283F;
-	Thu, 17 Dec 2026 16:04:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IaKxZL4R
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 595431F00AEA;
+	Thu, 17 Dec 2026 16:01:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797523452;
-	bh=4VT6zAXSJYQy2lkWjhOHT2Vf2mzlqIyAhkeV2EBZ1h0=;
+	s=k20260515; t=1797523273;
+	bh=Z/YJdyP8O1zl+aPuJ3cNMfgVC9Gb5uCw3AexFs5ZkZg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y+HEkRLSxlzXlbt8PxNrT3j5N6I1shaITb+mP6nvsxu1arwknepRYwtAqbGnjajd1
-	 QzvZ2Zb1f7FutDaIbdloGgtlY7QbHAWNwUExdwKpIs+MC2xl3jgtJeBkDCuYAJ7OwK
-	 vH0rxOCOS7K5YbwRcxji9oJ5l83e3kftSVooixAHSApYKqFZRNeBrYddbZZl1EGXJu
-	 RULcMqUuJ2TGaYi5zmFawcMBxuCC4bD3z6omwctzvgCyYr6gEa1X1eKhgpyqzkjth6
-	 86eGlxSChrz0jg9yV66fgjxEYGNbUrOq3QeYt5xiq1uwecjy8kcyDV8mHNFoX25cLG
-	 pUOvnfVFnYcog==
+	b=IaKxZL4RM9KAu5NwopcpNLTMp06TixuAHwKGalEeWbmu3xMXiPZ2uEKNyUgfgxJLZ
+	 lTiJMVtvSsepUREIllfqyqbltftIcpWxPD2oVKPpkb21H1wQlFoQQEqBPyUGpxjbOp
+	 x/pWHyTuHuQzNa91hsP9KKSFbtupx4U+uUXUcAIfDtY+x5wTz/VYQtueKgrRCNoML8
+	 kcQ5k92udIbHhprie/EVbLMmPkbYihzpDOSjRMJJ8BBircETXsjBY/kPdApPu3wbR7
+	 R/jTjoud4ivIlW/I7L0XkXK66wDuBNFZiUSgMBnKWrDjAtgCh4HUXw80bhvH6msPRF
+	 8tT4IBA5IuHDA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Miklos Szeredi <mszeredi@redhat.com>,
@@ -46,12 +46,12 @@ Cc: Miklos Szeredi <mszeredi@redhat.com>,
 	Li Wang <liwang@kylinos.cn>,
 	German Maglione <gmaglione@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] virtiofs: fix DAX range leak on unmount
-Date: Thu, 17 Dec 2026 11:04:10 -0500
-Message-ID: <20261217160342.3269825-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y] virtiofs: fix DAX range leak on unmount
+Date: Thu, 17 Dec 2026 11:01:11 -0500
+Message-ID: <20261217160052.3255448-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121651-stays-outlet-1272@gregkh>
-References: <2026121651-stays-outlet-1272@gregkh>
+In-Reply-To: <2026121650-saddling-evident-48ba@gregkh>
+References: <2026121650-saddling-evident-48ba@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -102,10 +102,10 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
  1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
-index 08a47565cdad7..029d9e831eee5 100644
+index 091a375c32a8d..c25a2e41674f4 100644
 --- a/fs/fuse/inode.c
 +++ b/fs/fuse/inode.c
-@@ -155,11 +155,16 @@ static void fuse_evict_inode(struct inode *inode)
+@@ -167,11 +167,16 @@ static void fuse_evict_inode(struct inode *inode)
  
  	truncate_inode_pages_final(&inode->i_data);
  	clear_inode(inode);
