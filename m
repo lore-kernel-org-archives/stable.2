@@ -1,56 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516819;
-	b=I6mldud/5ZS+Vx7Y6EGSdV7ntMTbWl4kYcXllDAfZeWCSXv+e3PKjqmsdrc3qAeqB1EA
-	 8S0JAXsFRga/+p/EKAUi06/90fQ1AlSCycvSnOhvWMaOQAPlGZGRs0fTFL2Bcq6KO6110
-	 yE1gX3fiDoL+9S1DWqfBBf1oLXptfxxwx2AF37LRtQAAowbrGt4K4cJhKMSCv+fhnMZNy
-	 mXiMJKb2SEHYVtbctx9exbfDEQ6hSXGGoZ/EFSTQbgpKvbWdLI488RyP/TX0bBimzVuM9
-	 igqhBaARa99WlxgoyOkV3nfaCE/82TIyrTr158O+mk7ivjyEOIVXvhHLHsAChhNnFZQ==
+	t=1797516950;
+	b=rNBIYXKPqDV+9jVN2vK/6pMIM/pD9V9+mNnC4tyvsS8+O3hlUtjoLC6qImn3XxA6reNn
+	 a01ZNebc8MsNqGZOXpFzvge4SoarAwSgeCSYTb9FqD+uHs1h2R9cEH2R3lJujhzCfB1IF
+	 +BH1VYaq9++EaYDjgUEjuYe3PnlMBhRdgF3Q/nZRgw8GtYw6BjtIpzQBV6qbFQQVbEhqW
+	 g7ZVLVsGahM9euBh6+vbgZ/ANoqEguBfswyVfRBU8cKkKEzrz/N9HYTViio6ZG/SXrudF
+	 3cHbD5OLl3QEOe3vCkBGnXx48Oo55i84Ohza2/DDk0RR+Ku/uqb5MCLr6xNM1KYhcxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516819;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=I/EyDfF8ohiJ5kz2KPlgqrVawIfkRvoZlwZ79Qxg1yQ=;
-	b=S++m+ddkZ08r3rnUsbewDKdAd9fXuXc/gHvev6EHPrD0b14VzL3fG+ZTPM2fduFcKnLd
-	 hi1LVtYyw9tRn59Y8MF0ZGvWyV16xKLu1Wz4P0Yz96s4lcfQSbKd7b6DdYNPVeoL1EJT7
-	 HHD5sULmMjmK908po6l4/wiMLY4gwz8BAE5MGucI/Gw9aXZVmBaVo5da1vqF3L7kN5hfj
-	 ZJKraVA3i9Wk2xx3BFiUdkI9QG91LJsf7gcCJYv+RWUN7KkFEYEu6A/lwys/87tK+Z1/Y
-	 MzYBQDGebZ5dpXmZntyMGuUzIttAlMuaTsRnrUK1D6EFLZeujBNnq1fJfuWDLQJ9zTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516950;
+	h=Received:DKIM-Signature:Date:From:To:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YlbWiUq5NjbV05wgms2f1a9EClhXGMSjs+xinZzaTqw=;
+	b=QLj8m5eNA8wcPgSasfnG2UVI1M9odgXPkevdp6oEaLuNe4CNNWMRtUL/cvSj7znJIAZ6
+	 pUBUhxnKZ9UQn3wxDxYIEHiKQLDpruE4HRgz4VmsnQ7EZkiMdblDQS8Z/vAbj7N7BX4pL
+	 PHkwY6EW1L1I1+d4yTiyOhuyu+U6rUBIFvaB1IkzmCltk4KKlAmLoQr2l2fVLL49G3MkR
+	 bShYtlI9K1qFzGVRfKinr1+2YaPkES67XMZDgu6uYHrYy1yntN9h5bEPbVzOaaK59j/Vv
+	 BZd+HmOnT15RqyWySHqk2gfErtS2kYNBgTdtelpFv9t1CJmvH+AOEPWZ0WZ56k3Vlyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCryzkdT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kuX2oR94;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04AF5606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:13:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B40606A31D;
+	Thu, 17 Dec 2026 14:15:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bCryzkdT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4845B1F00936;
-	Thu, 17 Dec 2026 14:13:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kuX2oR94
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68E461F00936;
+	Thu, 17 Dec 2026 14:15:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516818;
-	bh=I/EyDfF8ohiJ5kz2KPlgqrVawIfkRvoZlwZ79Qxg1yQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bCryzkdTA8W+QX5z+3OGg46dy0ZG+QFnYdZJ9133BSpLbIN2+cZ0HIWXUY0bLqszT
-	 NSKUZUPvpxgR9keowMtZzyYH/hILWqaPE7Ydb6bZG2X4emJzqXo2Gwaa+UAMzlXlGm
-	 xJgSD3Cqa6D25jOYaffv6g11cp705gAKmeOiQ4eHEwqumuuS5uFoC0VM77jk3ETRiw
-	 BYAAI+6nx0MEapgAaFockr3QspGVzl60hjGgDRcbTBUhEtuYvR8EHtBatXSULEXTZ7
-	 +zcJR3VbpiGl/DeYubjaYQ1AyBAOlH5OznBQduLQOWTxAQNPhNflq0NdFts+XhEtLz
-	 EVHUBvTzqS/Xg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Myeonghun Pak <mhun512@gmail.com>,
-	Ijae Kim <ae878000@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] memstick: r592: shut down the detect timer on removal
-Date: Thu, 17 Dec 2026 09:13:37 -0500
-Message-ID: <20261217141259.2909426-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121645-unlaced-pursuit-8a06@gregkh>
-References: <2026121645-unlaced-pursuit-8a06@gregkh>
+	s=k20260515; t=1797516950;
+	bh=YlbWiUq5NjbV05wgms2f1a9EClhXGMSjs+xinZzaTqw=;
+	h=Date:From:To:Subject:References:In-Reply-To;
+	b=kuX2oR94qrCf90dcG9k76X+bBYwQJsjqjphrPOXqaJvjq1XNpkfo+8X/86m3bVJyG
+	 NapI8g3LcwayQLtp0BvphEuHE9srk5mLC999fi2jSDBkRF/Iw6lQcCbgcqRpSLdtf7
+	 NqslHPdW0vtT6rvd1OspGMHmFkyK5h1NsBH1aWMBOVz7FDSqq0t7qiYeM1ZG/zXeQm
+	 9Am29hcMOu8bUTEZqDt3GNuHn2GKBLFl5PY4n8sXbOi/WQMbdIp9CSkkFxYNsKoEC0
+	 uADr7Mlse4Ys/I27VH3MIql6SF4o8rI9QMoFh8z3QEv2abZzJkWtFHzn/h4wEbWjtb
+	 rrlhyR2m1WsyA==
+Date: Thu, 17 Dec 2026 14:15:46 +0000
+From: Lee Jones <lee@kernel.org>
+To: linux1394-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 07/10] firewire: ohci: Cancel isochronous work before
+ freeing context
+Message-ID: <20261217141546.GY87716@kernel.org>
+References: <20261211095650.3293141-1-lee@kernel.org>
+ <20261211095650.3293141-8-lee@kernel.org>
+ <20261217132625.GA164031@sakamocchi.jp>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,48 +58,38 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217132625.GA164031@sakamocchi.jp>
 
-From: Myeonghun Pak <mhun512@gmail.com>
+On Thu, 17 Dec 2026, Takashi Sakamoto wrote:
 
-[ Upstream commit 3552d128d3d31c2102061e11cdac3468cf3bb592 ]
+> Hi,
+> 
+> On Fri, Dec 11, 2026 at 09:55:40AM +0000, Lee Jones wrote:
+> > Closing a FireWire device file without a prior stop ioctl calls
+> > ohci_free_iso_context(), which stops the hardware context and frees the
+> > DMA descriptors and header buffer without cancelling base->work.  A
+> > pending or running isochronous work item can then dereference freed DMA
+> > descriptors, a NULL header pointer, or the freed client context.
+> > 
+> > Call disable_work_sync(&base->work) after ohci_stop_iso() and before
+> > releasing context resources in ohci_free_iso_context().
+> > 
+> > Fixes: 5390813c34d7 ("firewire: ohci: operate IT/IR events in sleepable work process instead of tasklet softIRQ")
+> > Closes: https://sashiko.dev/#/bug/linux-0c5cd604-ac91-4eff-9f79-d0184ce723a3
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> >  drivers/firewire/ohci.c | 1 +
+> >  1 file changed, 1 insertion(+)
+> 
+> Applied to the for-linus branch.
+> 
+> Sorry, but please repost the remaining patches, excluding the patches I
+> have pointed out, after the next merge window closes.
 
-r592_remove() deletes detect_timer before freeing the interrupt.
-A card insertion or removal interrupt can re-arm it in between,
-allowing r592_detect_timer() to access unmapped registers and queue
-media_checker work on the freed host.
+Sure.  No problem.  Thanks.
 
-Use timer_shutdown_sync() to wait for the callback and prevent
-re-arming. Keep timer_delete_sync() in r592_suspend(), since the
-timer is needed again after resume.
-
-Found by a static analysis tool under development.
-
-Fixes: 632644227850 ("memstick: r592: Fix UAF bug in r592_remove due to race condition")
-Cc: stable@vger.kernel.org
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-[ sashal: Replaced del_timer_sync() instead of timer_delete_sync(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/memstick/host/r592.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/memstick/host/r592.c b/drivers/memstick/host/r592.c
-index 461f5ffd02bc1..aab9d28bf47ff 100644
---- a/drivers/memstick/host/r592.c
-+++ b/drivers/memstick/host/r592.c
-@@ -827,7 +827,7 @@ static void r592_remove(struct pci_dev *pdev)
- 	/* Stop the processing thread.
- 	That ensures that we won't take any more requests */
- 	kthread_stop(dev->io_thread);
--	del_timer_sync(&dev->detect_timer);
-+	timer_shutdown_sync(&dev->detect_timer);
- 	r592_enable_device(dev, false);
- 
- 	while (!error && dev->req) {
 -- 
-2.53.0
-
+Lee Jones
