@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518368;
-	b=0iYfkTZ4xM0RzQM5+oj3C/8M6SF6OCzudpCv2EgtkWcDHyoIN64/4SkncogUSe7Du7Tf
-	 wCw16wZIKbo78JMOWkKW+DvS3s7eZrwRmLdyF5loN3OeIbYwFvYfdsyih6vj7jCkiIRUq
-	 WkWiaLN+YfOZXezO8SQZ2FJ1QvQDBjOhWazz3xk29+IVY8FVwodQiLyLOXlcvKyDYXlnD
-	 oli85LLDVE6lefUEDTwo7oVjF12nv4OlTnjz/8qBHkdTwJWERqKm/CclB7Dtp+6Y+4vfU
-	 v4O4t7Nlmd6wkvL0v957DQACYK3znJhZqCNWFZyMIfddhX5fhEJuZKQbYsb1cdCRpiQ==
+	t=1797518369;
+	b=4dHg8ouxbIjZ1z+C6F4oUiyJwnWAy8LfbG2XJaSC76wEs9T8xb25ylRzpL44l2YDmwq5
+	 CFYQkE50CL/bceUBK5qq20c5WDPUtoCNG2y9GYynBwvTp1TIs+nApCsMmvLlMICLcjiHg
+	 egxOw8UuAZ7I1fAYVnqw2gYN80u7brxMFCOd0amKk4AItSh7501aodHwXqi19XLyUsgs7
+	 M+QBI9StCa9FOtspaVToPg7Nh9Aw6MQDthHyU+pb/C8QxAmxlR4rQl6VE7dTwLUVttMFB
+	 B5p17PRuP4CtEh750X/We/cXmaoEBeSuieN0VltKthdCYAZkZdMKktDi+hBU3f0M0Xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518368;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518369;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=g/7NRtjJNMzMxeY1irbiBhF7F2rS+KQ70wDG5uBKY8A=;
-	b=xV6D6CLLQHzv0x+39vy8ptkvAbfcew3GD9xnUezRMlHilrkIuHsSOI74J6DPFnQsC7Nb
-	 i7b/9PpMftrPZnNPxT7srxeps69ig6QXBTDdjOyv35D/dj0z8VqQ8qyEPx2Yl18b6hkvD
-	 VzVtG0GkVlLRXjsDJ5WyNxHaA3nuGtfU/3aLCO5B+SJWolUSKKX8GgmndxA5KtWWsh2Vj
-	 KMBKnw8zbwAHbBGonrgdaVx5Kxn5WxDqg/7W8lWfuWoBL7iZUUIGPW/yZgWaG3Hvd21ZT
-	 wP0/n224lzCrniC360JG0HQP0ZRGz0kUfiHDnlyAdeQ8W+t6HbmAt71gfl05hFQqXXQ==
+	bh=uvAIx8x0/LIoZNmGMJXjvvC2RbygDk7bjy57MJiuRrw=;
+	b=5p9UfHlipQgic/0yKG6++n7+XQ2xopCaPDLcydB+OtHTh2izMGoZWVvgPojj7L3kKXyV
+	 n94BVR50BTx21lA8k0AiCOIU8T12dVnLpmnNjtoyA0racPdm3oSaTC9V4ZFS2YpgbC4Yd
+	 IKI6PbATKWN50MuKJKuYQBU0Y+jWygpx5FeswVrRBGHyMZesPQTCr+wlUnCz0iLxu0rfT
+	 WGs/rYQDKQSMTE1+WilsQktFdHjoHXK0SO6/C1b9HvHqPTQDHKbIveUzWAM0Iu1J9kKM7
+	 RudV+t6a7WdMtDIsPRYwDsALSORXjt0gXBpKjne+R17393rUuuG2b4BViG3h1Iidg+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGGs2AHB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RggYo/Db";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9732606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:39:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C99C606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:39:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aGGs2AHB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B7701F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RggYo/Db
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D36641F01566;
 	Thu, 17 Dec 2026 14:39:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518367;
-	bh=g/7NRtjJNMzMxeY1irbiBhF7F2rS+KQ70wDG5uBKY8A=;
+	s=k20260515; t=1797518368;
+	bh=uvAIx8x0/LIoZNmGMJXjvvC2RbygDk7bjy57MJiuRrw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aGGs2AHBJDU+k+7FpQ7axwtf810kR2VDycAITV4V4c8OPwNgNZKoYWurdqZxU6vGm
-	 Nmf5otLbbhakMbULqNcOwSSl9z+pbAVWMaJvfpDslfXLNiIXe8bSMX9fl5JrYZ50n6
-	 l0gkkRG/y8epCf1BQ9kN2pRFn2V0ULKWXJsi8+Z39OFQNbnDEx8FSIwNT/A45ISUA5
-	 h5sgnMfIwYQ7xd6hCTwXk6k29N+PBw0hQ3r0d4KQfrxbWtHwguK3cquF86Si5h0mU+
-	 Bx+BeNmJyvYtp1CidSV8uxSnEGq2yUr2COB/9YaRRVfICdmqu0rwi2LFmbkyqEo9uk
-	 RrJyD6YTM4aLw==
+	b=RggYo/DbHZbBLYhkiMLr3gvzK43UJFlWgiCYmotKiMoYJCxKmBa9H5eMDQg5i/bRe
+	 tkp6KcEWPfxMZwt5hQDgPO0/pSPOSu7cWoWcUuq+vxQYERUqMcca2cWnPHDiTN3ZDl
+	 38KKBc/JJ9uYSXVN/NnjhLl+rm0s5hAwfJF3mYxSCP9laqS7lGBD8GisxAFQPvb8Ku
+	 WHkAMzSaz3VSFvAiXWM5oxI25UCVi6BcuXGoNBGcAQ1xzyIePDIaglG1ZQU22SZPUr
+	 hnmGqQFTAov6bO9SUr8sf0+MlTBX79mepHOOpRauwsqC/QN5qOWNcykHwcJKCrE8sn
+	 0Xo6zKpBdlWYA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Yann Gautier <yann.gautier@foss.st.com>,
+Cc: Ben Wolsieffer <Ben.Wolsieffer@hefring.com>,
+	Linus Walleij <linus.walleij@linaro.org>,
 	Ulf Hansson <ulf.hansson@linaro.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 1/4] mmc: mmci: add stm32_idmabsize_align parameter
-Date: Thu, 17 Dec 2026 09:39:23 -0500
-Message-ID: <20261217143804.2926754-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 2/4] mmc: mmci: use peripheral flow control for STM32
+Date: Thu, 17 Dec 2026 09:39:24 -0500
+Message-ID: <20261217143804.2926754-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121624-browbeat-reemerge-9036@gregkh>
+In-Reply-To: <20261217143804.2926754-1-sashal@kernel.org>
 References: <2026121624-browbeat-reemerge-9036@gregkh>
+ <20261217143804.2926754-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,89 +63,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yann Gautier <yann.gautier@foss.st.com>
+From: Ben Wolsieffer <Ben.Wolsieffer@hefring.com>
 
-[ Upstream commit 88167e6c2e8e5d99f83a4d1d466e1d9c35c8f596 ]
+[ Upstream commit 44ac5e91580b9c88212bd0336214ac204e6e9fe7 ]
 
-The alignment for the IDMA size depends on the peripheral version, it
-should then be configurable. Add stm32_idmabsize_align in the variant
-structure.
-And remove now unused (and wrong) MMCI_STM32_IDMABNDT_* macros.
+The STM32 SDMMC peripheral (at least for the STM32F429, STM32F469 and
+STM32F746, which are all the currently supported devices using periphid
+0x00880180) requires DMA to be performed in peripheral flow controller
+mode. From the STM32F74/5 reference manual, section 35.3.2:
 
-Signed-off-by: Yann Gautier <yann.gautier@foss.st.com>
-Link: https://lore.kernel.org/r/20230619115120.64474-3-yann.gautier@foss.st.com
+"SDMMC host allows only to use the DMA in peripheral flow controller
+mode. DMA stream used to serve SDMMC must be configured in peripheral
+flow controller mode"
+
+This patch adds a variant option to control peripheral flow control and
+enables it for the STM32 variant.
+
+Signed-off-by: Ben Wolsieffer <Ben.Wolsieffer@hefring.com>
+Reviewed-by: Linus Walleij <linus.walleij@linaro.org>
+Link: https://lore.kernel.org/r/20230928135644.1489691-1-ben.wolsieffer@hefring.com
 Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
 Stable-dep-of: f552cd223c3f ("mmc: mmci: stm32: reset and restore SDMMC state on system resume")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/mmc/host/mmci.c             | 2 ++
- drivers/mmc/host/mmci.h             | 3 +--
- drivers/mmc/host/mmci_stm32_sdmmc.c | 4 ++--
- 3 files changed, 5 insertions(+), 4 deletions(-)
+ drivers/mmc/host/mmci.c | 3 ++-
+ drivers/mmc/host/mmci.h | 2 ++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/mmc/host/mmci.c b/drivers/mmc/host/mmci.c
-index 1be8c86c8a90a..9d9c9609e76b9 100644
+index 9d9c9609e76b9..6ff3138fa7465 100644
 --- a/drivers/mmc/host/mmci.c
 +++ b/drivers/mmc/host/mmci.c
-@@ -270,6 +270,7 @@ static struct variant_data variant_stm32_sdmmc = {
- 	.datactrl_any_blocksz	= true,
- 	.datactrl_mask_sdio	= MCI_DPSM_ST_SDIOEN,
- 	.stm32_idmabsize_mask	= GENMASK(12, 5),
-+	.stm32_idmabsize_align	= BIT(5),
- 	.busy_timeout		= true,
- 	.busy_detect		= true,
- 	.busy_detect_flag	= MCI_STM32_BUSYD0,
-@@ -296,6 +297,7 @@ static struct variant_data variant_stm32_sdmmcv2 = {
- 	.datactrl_any_blocksz	= true,
- 	.datactrl_mask_sdio	= MCI_DPSM_ST_SDIOEN,
- 	.stm32_idmabsize_mask	= GENMASK(16, 5),
-+	.stm32_idmabsize_align	= BIT(5),
- 	.dma_lli		= true,
- 	.busy_timeout		= true,
- 	.busy_detect		= true,
+@@ -248,6 +248,7 @@ static struct variant_data variant_stm32 = {
+ 	.f_max			= 48000000,
+ 	.pwrreg_clkgate		= true,
+ 	.pwrreg_nopower		= true,
++	.dma_flow_controller	= true,
+ 	.init			= mmci_variant_init,
+ };
+ 
+@@ -915,7 +916,7 @@ static int _mmci_dmae_prep_data(struct mmci_host *host, struct mmc_data *data,
+ 		.dst_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES,
+ 		.src_maxburst = variant->fifohalfsize >> 2, /* # of words */
+ 		.dst_maxburst = variant->fifohalfsize >> 2, /* # of words */
+-		.device_fc = false,
++		.device_fc = variant->dma_flow_controller,
+ 	};
+ 	struct dma_chan *chan;
+ 	struct dma_device *device;
 diff --git a/drivers/mmc/host/mmci.h b/drivers/mmc/host/mmci.h
-index e1a9b96a3396f..edafe5746e54c 100644
+index edafe5746e54c..6befbfdbc4f53 100644
 --- a/drivers/mmc/host/mmci.h
 +++ b/drivers/mmc/host/mmci.h
-@@ -227,8 +227,6 @@
- #define MMCI_STM32_IDMALLIEN	BIT(1)
- 
- #define MMCI_STM32_IDMABSIZER		0x054
--#define MMCI_STM32_IDMABNDT_SHIFT	5
--#define MMCI_STM32_IDMABNDT_MASK	GENMASK(12, 5)
- 
- #define MMCI_STM32_IDMABASE0R	0x058
- 
-@@ -361,6 +359,7 @@ struct variant_data {
- 	u32			opendrain;
+@@ -314,6 +314,7 @@ struct mmci_host;
+  * @opendrain: bitmask identifying the OPENDRAIN bit inside MMCIPOWER register
+  * @dma_lli: true if variant has dma link list feature.
+  * @stm32_idmabsize_mask: stm32 sdmmc idma buffer size.
++ * @dma_flow_controller: use peripheral as flow controller for DMA.
+  */
+ struct variant_data {
+ 	unsigned int		clkreg;
+@@ -360,6 +361,7 @@ struct variant_data {
  	u8			dma_lli:1;
  	u32			stm32_idmabsize_mask;
-+	u32			stm32_idmabsize_align;
+ 	u32			stm32_idmabsize_align;
++	bool			dma_flow_controller;
  	void (*init)(struct mmci_host *host);
  };
  
-diff --git a/drivers/mmc/host/mmci_stm32_sdmmc.c b/drivers/mmc/host/mmci_stm32_sdmmc.c
-index 0511583ffa764..1852d8d8e9985 100644
---- a/drivers/mmc/host/mmci_stm32_sdmmc.c
-+++ b/drivers/mmc/host/mmci_stm32_sdmmc.c
-@@ -15,7 +15,6 @@
- #include "mmci.h"
- 
- #define SDMMC_LLI_BUF_LEN	PAGE_SIZE
--#define SDMMC_IDMA_BURST	BIT(MMCI_STM32_IDMABNDT_SHIFT)
- 
- #define DLYB_CR			0x0
- #define DLYB_CR_DEN		BIT(0)
-@@ -69,7 +68,8 @@ static int sdmmc_idma_validate_data(struct mmci_host *host,
- 	idma->use_bounce_buffer = false;
- 	for_each_sg(data->sg, sg, data->sg_len - 1, i) {
- 		if (!IS_ALIGNED(sg->offset, sizeof(u32)) ||
--		    !IS_ALIGNED(sg->length, SDMMC_IDMA_BURST)) {
-+		    !IS_ALIGNED(sg->length,
-+				host->variant->stm32_idmabsize_align)) {
- 			dev_dbg(mmc_dev(host->mmc),
- 				"unaligned scatterlist: ofst:%x length:%d\n",
- 				data->sg->offset, data->sg->length);
 -- 
 2.53.0
 
