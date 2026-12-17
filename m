@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536473;
-	b=wjA7ND/HypKQXxw3fm7Vxr0xxMATEelGxZoVHZPhJnmS5RhGX+3cyAyt3s+0Vg5603nm
-	 AH5YF932bsQWPzw20YxJTYPVX00+pIg2SK2nSxy5tQ7wUxubuJrylzTrG8R8Y1e+gY8hH
-	 OlD0SLTPYfKnl1XXU16Y2l/Sfc1j2zfk3+D7+KcRLRItzjFue8I+4Gba4beM6P9WZmiXi
-	 8sgtHWkXQkN8Qq0knsIt7iMR1Ee4BqnPYdUNhJZNGs/f4qIULENmCy3nrnsRKaijwNt+b
-	 FpoDO96a7Ukg/bramGYWk00mJTTwgEz+8/u2DJ3N0zhEMquj7ecgcAXuFD2MhD6a/ig==
+	t=1797536516;
+	b=1YOVxD+qssNR798NCYuYz7E1gwWx0CNW1NwGk+lbDMOkcJO5g6mrEKsMtr+mYg/ejaOr
+	 0Qrwt6//3bduavtxt6NMxHYX7qIs3RRZ8iPAcCQEa97A59FWKkdh6sgTVgQtWrxvcoz1r
+	 RU3IspXLrafmsfw9T0zPA8v9uu3Jeia9IQB36i6peXSYyLHk/ZKIYOYOHe08B1EKuuyK7
+	 31DkZ1G3VpZ0uvTnfd5ySQTCKQRp4V7xzAw4reo0ZU/8dK1P/yH9e0+dDQD4ooluqqTbv
+	 rGEcEXNH+ARfIggifnV/o7/g3tX2juYzN8Dul4WKdHEqkvWbgurEQMkIMH+PRU89VeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536473;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536516;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lVjiPEtkx/JwwLAVYLoqmyhxlpMkYruEw6Yf2yGL1dM=;
-	b=mL6EugTpqiLSqCdJlPaaxIfghLxQMh7TF6eSn0W/pwS7S/JeXzzD584D5OOcBfOvZKje
-	 QAf232NEb2cAmjNaUYcVpHT16eV3+lBxI1+9yO4eOviX9mKfq+3i8dEQdbcnMtHkDCAnk
-	 yurhS6WXUxyA+ZmerTjZ6q9m8h/3aBd8lmDP5v/qs8PaczfLORjy6EC96tQZoYK8vRReX
-	 Oxpdv9kFO3JLzu+5r9SNdfKsLE6NDbOSun6lkswafaWz/vkmT8rp4FF4QoaK/8X0M0TuY
-	 LUOfurG5YqjFOstBptgxVo7x4rLnUJTKzjf+TaV8yFWQcmOZky6m0t1q/aMqS4QgdQg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=IUATz1dkewo7k8QuAexmnFOiWQz2dmRGvGbxklion2s=;
+	b=meCrNnNJ7uGDP2kTueljYW9DbTN4Xi6BltPuErTuLIGtMpjZm4G3nO/MYTB/EzZ6I0xM
+	 jfPcaRiTWO87RPvyWB1zBsRBvsduNUhN7pupe33XX9ad9fph1OdNMrvhW2bVz77BHWpua
+	 KadoKzrTiK/l4UMGiKzM+XNrTqkRmNogeyQtJx6vaindGbw0MwJG26uJivBOon/Hyg/eD
+	 DTwb+SxRJClNVmsyAS+eRw4WN0/mRmEhjHLJ9W/sLFA2poZ8K1WNVtSjaQhGrleEL8uXQ
+	 xYENdiwJWIzWUfVwGr7Zdx1h/z0FMNXYU+KoUtfaFlcd5AqCbNZG3c6UFW+UmXgPjCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzT0IK56;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euXcXzU4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA41606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:41:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC623606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzT0IK56
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF7311F000D9;
-	Thu, 17 Dec 2026 19:41:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euXcXzU4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1649B1F000D9;
+	Thu, 17 Dec 2026 19:41:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797536473;
-	bh=lVjiPEtkx/JwwLAVYLoqmyhxlpMkYruEw6Yf2yGL1dM=;
+	s=k20260515; t=1797536516;
+	bh=IUATz1dkewo7k8QuAexmnFOiWQz2dmRGvGbxklion2s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BzT0IK56CkQ/JRjRt9uoXtGrTl8Ak9KeJNeJdAxrfQndWWp1Sjp/IT6M27jZ13UEJ
-	 +lu6eO8cDrAX+azw9opNugiEDPLbXGjksWhAz0yiWza7dISLloNQIJyvHDEHxazvBZ
-	 f4LMqXhbGg04eTthva7LZe/QTFWSwySG18brGaO4knjMvvv2Lefpx+7Vsx62HRPzp/
-	 uoQT9GsjBgWU+N1osKvgr1yqDLnaM/CeBP9VUTVnzP5piPPRgs4+w05jPkP/t//U2f
-	 QrER8utMUNKY9IDCmRiIcJPryXYIg6yD5w6Y/qpkVwEC/Oqe23arSKjSwDStsmo6se
-	 GWLW87wdhhWgA==
+	b=euXcXzU477sRkIPLwq7M31+olDHzoEScbEx8EBa7hw6vZwxkfKlB73McQrn3lUTyN
+	 ehlQpzBEdwPy3ZUuY275lm8QBC/1YgDw9sMyiaEVEIHhQuH6uawWsVhtcGyHVBipYQ
+	 OFYDRg1hNBdCLTKT/hpmoOQVfAfrFnoVoLX8MB2iyimX0w73xJ8XjKAVy90Son2eki
+	 c3ccbQrDHVAltTqDO38o41SlDDukaPsIlM/t6IycHuwKqkwEZzUUZVCt5L/WZORIk/
+	 T5MWasVySG8C9QH5wp4h8j2Y40FYXD2ctpgMFuto/fGbtUkKZO44YNLR3W4rqO3P8t
+	 ALLipdn/0ciRA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: =?UTF-8?q?Nils=20B=C3=BCchner?= <nils@buechner.me>,
-	Ulf Hansson <ulfh@kernel.org>,
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Yiming Qian <yimingqian591@gmail.com>,
+	Geliang Tang <geliang@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] pmdomain: mediatek: Don't power off default-off domains in probe cleanup
-Date: Thu, 17 Dec 2026 14:41:11 -0500
-Message-ID: <20261217194020.3919308-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] mptcp: pm: kernel: c-flag: keep local_addr_used in sync
+Date: Thu, 17 Dec 2026 14:41:54 -0500
+Message-ID: <20261217194134.3919469-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121618-sabotage-deport-4caf@gregkh>
-References: <2026121618-sabotage-deport-4caf@gregkh>
+In-Reply-To: <2026121617-flammable-subzero-e529@gregkh>
+References: <2026121617-flammable-subzero-e529@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,74 +61,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Nils Büchner <nils@buechner.me>
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 
-[ Upstream commit 18aa3ee4772f621c77d049c7650092dd51e219dd ]
+[ Upstream commit 0311dc00b4c1c69373b2051cdf952821e1e16af9 ]
 
-scpsys_remove_one_domain() runs the power-off sequence for every domain
-that reads back as on. Domains with MTK_SCPD_KEEP_DEFAULT_OFF are
-registered with genpd as off and are never powered on by the driver
-before the provider is added, so their clocks are not enabled. When the
-bootloader left such a domain on and scpsys_probe() fails (typically
--EPROBE_DEFER) after it was added, the cleanup disables those clocks
-anyway, triggering "already disabled"/"already unprepared" warnings from
-the clock core.
+The ID was marked as used before incrementing local_addr_used counter
+when the families were not matching.
 
-Seen on MT8183 Juniper once the audio domain is KEEP_DEFAULT_OFF: six
-clk_core_disable/unprepare WARNs with backtraces on every boot.
+Marking endpoints as used while they are not can have an impact on the
+local_addr_used counter when endpoints not linked to the initial subflow
+are removed -- CAP_NET_ADMIN is required -- and active connections have
+such badly marked endpoints. In this case, the local counter will be
+decremented while it shouldn't. If the counter was already at 0, this
+warning will be emitted:
 
-Skip the power-off sequence for these domains; only drop the clock
-references.
+  WARNING: net/mptcp/pm_kernel.c:1080 at __mark_subflow_endp_available+0x46/0x50, CPU#0: a.out/149
+  RIP: 0010:__mark_subflow_endp_available (net/mptcp/pm_kernel.c:1080 (discriminator 2) net/mptcp/pm_kernel.c:1076 (discriminator 2))
+  Call Trace:
+   mptcp_pm_nl_del_addr_doit (net/mptcp/pm_kernel.c:1112 net/mptcp/pm_kernel.c:1227)
+   genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
 
-Runtime-tested on an Acer Chromebook Spin 311 (MT8183, juniper) with a
-7.0-based kernel (the hardware is not set up to boot mainline);
-build-tested on mainline with W=1. On the device with the audio
-domain marked MTK_SCPD_KEEP_DEFAULT_OFF: the six clk core warnings on
-the deferred first probe are gone and audio still works.
+The fix is easy: increment local_addr_used similar to what is done in
+mptcp_pm_create_subflow_or_signal_addr() for the non C-flag case.
 
-The change and this changelog were drafted with an AI coding assistant
-during a debugging session on the hardware; they were reviewed and
-tested by the submitter.
-
-Fixes: c1f3163d8ff3 ("soc: mediatek: pm-domains: Add default power off flag")
+Fixes: 4b1ff850e0c1 ("mptcp: pm: in-kernel: usable client side with C-flag")
 Cc: stable@vger.kernel.org
-Signed-off-by: Nils Büchner <nils@buechner.me>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-[ sashal: Adjusted context because scpsys_remove_one_domain() lacks the hardware voter branch. ]
+Reported-by: Yiming Qian <yimingqian591@gmail.com>
+Closes: https://lore.kernel.org/20261006114409.117190-1-yimingqian591@gmail.com
+Reviewed-by: Geliang Tang <geliang@kernel.org>
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-1-9f03efcb1a17@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Applied the change directly in fill_local_addresses_vec() because fill_local_addresses_vec_c_flag() is absent. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pmdomain/mediatek/mtk-pm-domains.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ net/mptcp/pm_kernel.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-index 88406e9ac63c2..994751d50f87a 100644
---- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
-+++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-@@ -595,9 +595,21 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd)
- 		dev_err(pd->scpsys->dev,
- 			"failed to remove domain '%s' : %d - state may be inconsistent\n",
- 			pd->genpd.name, ret);
-+
-+	/*
-+	 * Domains with MTK_SCPD_KEEP_DEFAULT_OFF are registered as off and were
-+	 * never powered on by this driver (nothing can use them before the
-+	 * provider is added), so their clocks were never enabled. If the
-+	 * bootloader left one on, running the power-off sequence here would
-+	 * disable clocks that are not enabled.
-+	 */
-+	if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF))
-+		goto put_clocks;
-+
- 	if (scpsys_domain_is_on(pd))
- 		scpsys_power_off(&pd->genpd);
+diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
+index 6e51b16f10d97..cc32ac9f3e1e5 100644
+--- a/net/mptcp/pm_kernel.c
++++ b/net/mptcp/pm_kernel.c
+@@ -784,15 +784,17 @@ static unsigned int fill_local_addresses_vec(struct mptcp_sock *msk,
  
-+put_clocks:
- 	clk_bulk_put(pd->num_clks, pd->clks);
- 	clk_bulk_put(pd->num_subsys_clks, pd->subsys_clks);
- }
+ 			__clear_bit(local->addr.id, msk->pm.id_avail_bitmap);
+ 
+-			if (!mptcp_pm_addr_families_match(sk, &local->addr,
+-							  remote))
+-				continue;
+-
+ 			if (mptcp_addresses_equal(&local->addr, &mpc_addr,
+ 						  local->addr.port))
+ 				continue;
+ 
++			/* Increment before checking families, similar to non C-flag */
+ 			msk->pm.local_addr_used++;
++
++			if (!mptcp_pm_addr_families_match(sk, &local->addr,
++							  remote))
++				continue;
++
+ 			msk->pm.subflows++;
+ 			i++;
+ 		}
 -- 
 2.53.0
 
