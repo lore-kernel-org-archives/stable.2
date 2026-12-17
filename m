@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492096;
-	b=Ox4CWt9jDxcKgmJQDzIPeXoHVOURdP0vsupmX7hqmMz2nNJw+g9lQiFlCcjAL+TIYAIx
-	 597/fhdra+YfasbMHfvnMhEvXTNQ/n1l7ovYJE5KfxowVSPYcudXDW+WcQmqRDyagSr4E
-	 mBrpJypisJwV8GLUWA4u/KhxGPh64vm9f41ksTBbZv1YaUtmzh6xpZWyw7nCUdkRirMXc
-	 sCHaiTESZREeF7xv76XzGee06drt58wUyy7ubqdlK4mFebL7DlkJE2ElXlgg6Ujpzxhrr
-	 K69gZ84KEv45z0QJjvCO6NbacrC4W2vqjGH4H6oz2lNQfGmqxpx4VWgk9auHXeKsJTw==
+	t=1797492097;
+	b=NXYvk1T3udO8ORL++F4woembpkoFsDUXe8QptpuKx5jSIElvY9W+cf5nVHIJI1Yyybzh
+	 6rALGKU0DtpI/de6X61ycXWc3FWE+kqKSqEYEtjwRmULKHPVnF0V2bQ2PE/8oZHAffc5s
+	 wzWT5h3kDXdl8N233w2BAckRcuuhoOMhVkIL86V2iIz68BuHonvr8uYwscDQcorRe98ji
+	 /SV5NgRwAmpH6MabBFTp9z92nUkHmaSVzzqeTMwWre8dKzLrZFOMdLaXbBQIeNwT/21UB
+	 6zWFcW1kG0edv01fubH4JLsR6mDxUbE8OycRmCWzMbZXfSEN2xxFJhUfpWtE7vByGqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492096;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492097;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ylagpe4A7Bi1N3z1IkEQEVu0LfkiMBNuwXSu6q6Rwq8=;
-	b=KPbcTF/+J+wwLv/k5XNj5HtTf2ql4MjwzrHihhOsbCHVSfvFoSAF8DMydnuyv4v9jqlW
-	 3TOAFPISnKL/0Z/9FXQ4tsvfPkItQsTqMMzB1U/Mhnqa05aexQFt6YXy2fhSXv7fipkeV
-	 FeRIPQeIzuvlE4xBe0WcuAP3K7Wsw58q5qvRQTQIpNDjNBSHgR4NQmX8ozMt2/a/b8jX8
-	 u+DkJU9zbk2CnRVjhCT8Fua2Lq5Nv2MzL9kFrVAZCBxU/24WAHWZt28TIBA5C9h+TGajG
-	 MAonax8IoIVE0azzNclWsOkEIJEVM3VMwaao3RnxVaWJEyVo4GP13ZhltsOuq6sRGdQ==
+	bh=pwhdZQK6zjuspXVCyPkN1AJe2vFyZMLreaxAoqBRFZc=;
+	b=fwTsudZyK/++0vxfd/trS9NDKlq7o9DHS1m2lUtxbbWZ6wWRPZz+p8sND3L+eb4rvto/
+	 2C4YbYvqnOyXX87XVpSMHQAtFvg4R3tjSx0AksWp3MuBE61CMDiPuMMLdkGfHcNxVykCg
+	 v13e1MnCuCT4E6+lR8F9OnsH7dt5khZPBavEqTJb6binkTti6AoSqQ5PVleADVrv1aKaa
+	 Bx5lMTqdSYy9DyOnR093UK0U8C/ZHAD2V9FVBrc8qsRsmCPtyXsSRm6I9+v7AQvVOjPHZ
+	 mSZM2Zx6XIJcFf2Zaqzqh1XD4UPgEdR2Sj/+hk8omnLt/3nBTXSxD+6tpZBDR7w4yGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=kikm0ley;
-	arc=none smtp.remote-ip=115.124.28.1
-Received: from out28-1.mail.aliyun.com (out28-1.mail.aliyun.com [115.124.28.1])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=aosRFbNK;
+	arc=none smtp.remote-ip=115.124.28.73
+Received: from out28-73.mail.aliyun.com (out28-73.mail.aliyun.com [115.124.28.73])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC738606A6A7;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9F9606A6AA;
 	Thu, 17 Dec 2026 07:21:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC738606A6A7
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B9F9606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=kikm0ley
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=aosRFbNK
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797492085; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=Ylagpe4A7Bi1N3z1IkEQEVu0LfkiMBNuwXSu6q6Rwq8=;
-	b=kikm0leylFW/yZcV+ly8rIUSo6MipFj4lE1mDOvo+y+x6OKlNd0HkGeCuPL5o1dhihQi6Q4z0yjUVGiiFNnfgMwqKqXBvI4yZVm7PBD99IWaqe+kyezf5S89vgFublBYB0UtXx6hL7dzKe2wXbMeEL/VILbUuRJhVaykuCNVy1A=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.5571056|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00103699-0.000176263-0.998787;FP=14951944607688814054|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037006180;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kPufDze_1797492084;
-Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kPufDze_1797492084 cluster:ay29)
+	t=1797492086; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=pwhdZQK6zjuspXVCyPkN1AJe2vFyZMLreaxAoqBRFZc=;
+	b=aosRFbNKlGHMbKAkF1NKe65kQb3hl5sO3XG8Cy759tpVjO2cfWwfFnxMA9SErWSnTfNH/ZD9lgTETboprpFXYqD0q7Ol1eQflkgC4yiCpo5TeX/jTmJPhFGFynZ3ZvJEQDSh1fXqgJA1enmolNwR203cUjoCbKrbdChFXYpleAA=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07718883|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00196484-0.00120315-0.996832;FP=8754432518882215591|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kPxVAYY_1797492085;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kPxVAYY_1797492085 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 15:21:24 +0800
+          Thu, 17 Dec 2026 15:21:25 +0800
 From: Guo Zihao <guozh23@xiaopeng.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
+To: Emil Renner Berthing <kernel@esmil.dk>,
+	Hal Feng <hal.feng@starfivetech.com>,
 	Linus Walleij <linusw@kernel.org>
-Cc: linux-renesas-soc@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
+Cc: linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] pinctrl: rzn1: count a group only when it has pins
-Date: Thu, 17 Dec 2026 15:21:23 +0800
-Message-ID: <20261217072123.2323163-1-guozh23@xiaopeng.com>
+Subject: [PATCH] pinctrl: starfive: check the pins of a group against the pin space
+Date: Thu, 17 Dec 2026 15:21:25 +0800
+Message-ID: <20261217072125.2323284-1-guozh23@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -64,59 +64,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-rzn1_pinctrl_count_function_groups() counts the subnodes of a function that
-carry the pins property, and that count sizes two arrays:
+starfive_dt_node_to_map() reads the pins of a group straight from the
+device tree:
 
-    func->groups = devm_kmalloc_array(ipctl->dev,
-                                      func->num_groups, sizeof(char *),
-                                      GFP_KERNEL);
-
-The filling loop then walks every subnode, including the ones without the
-property, and stores the name of each of them:
-
-    for_each_child_of_node_scoped(np, child) {
-            func->groups[i] = child->name;
-            grp = &ipctl->groups[ipctl->ngroups];
-            ...
-            i++;
-            ipctl->ngroups++;
+    for (i = 0; i < npins; i++) {
+            ret = of_property_read_u32_index(child, "pins", i, &v);
+            if (ret)
+                    goto free_map;
+            pins[i] = v;
     }
 
-A subnode without pins makes the loop store one entry more than the count,
-which writes past the end of both arrays.
+The number is recorded as a pin of the controller without being compared
+against the pins that the controller describes, and the pin is later used
+to address the pad control register:
 
-Skip the subnodes that the counting step does not count.
+    void __iomem *reg = sfp->padctl + 4 * (pin / 2);
 
-A userspace copy of rzn1_pinctrl_parse_functions(), given a function node
-with one child that has no pinmux property, is reported by
-AddressSanitizer:
+A group that names a pin beyond the last one therefore makes the pad
+control helper address a register that belongs to no pad, and for a large
+enough pin, memory outside the register window.
+
+Reject such a group while the map is built.
+
+A userspace copy of starfive_dt_node_to_map() and the group config path,
+given a group naming pin 2048 on the 4096-byte padctl window, is reported
+by AddressSanitizer:
 
   ERROR: AddressSanitizer: heap-buffer-overflow
-  WRITE of size 8
-  0 bytes to the right of 16-byte region
+  READ of size 4
+  0 bytes to the right of 4096-byte region
 
-Fixes: 4e53b5004745 ("pinctrl: renesas: Renesas RZ/N1 pinctrl driver")
+Fixes: ec648f6b7686 ("pinctrl: starfive: Add pinctrl driver for StarFive SoCs")
 Cc: stable@vger.kernel.org
-Reviewed-by: Weibin Liu <liuwb@xiaopeng.com>
+Reviewed-by: Liu Chao <liuc63@xiaopeng.com>
 Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
 ---
- drivers/pinctrl/renesas/pinctrl-rzn1.c | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/pinctrl/renesas/pinctrl-rzn1.c b/drivers/pinctrl/renesas/pinctrl-rzn1.c
-index fb874867dbfb..8627ec49439d 100644
---- a/drivers/pinctrl/renesas/pinctrl-rzn1.c
-+++ b/drivers/pinctrl/renesas/pinctrl-rzn1.c
-@@ -791,6 +791,9 @@ static int rzn1_pinctrl_parse_functions(struct device_node *np,
- 	}
- 
- 	for_each_child_of_node_scoped(np, child) {
-+		if (of_property_count_u32_elems(child, RZN1_PINS_PROP) <= 0)
-+			continue;
-+
- 		func->groups[i] = child->name;
- 		grp = &ipctl->groups[ipctl->ngroups];
- 		grp->func = func->name;
+diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c b/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c
+index 37da176cad49..f941d3750675 100644
+--- a/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c
++++ b/drivers/pinctrl/starfive/pinctrl-starfive-jh7100.c
+@@ -577,6 +577,11 @@ static int starfive_dt_node_to_map(struct pinctrl_dev *pctldev,
+ 				ret = of_property_read_u32_index(child, "pins", i, &v);
+ 				if (ret)
+ 					goto free_map;
++				if (v >= pctldev->desc->npins) {
++					dev_err(dev, "pin %u is out of range\n", v);
++					ret = -EINVAL;
++					goto free_map;
++				}
+ 				pins[i] = v;
+ 			}
+ 		} else {
 -- 
 2.50.1
 
