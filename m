@@ -1,70 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797505386;
-	b=FU/ZwpuvguEUR7ZlOdGjqkzSpf1ZV1FpTOulCYF4Job3M7xCuURm8gC9Y/3vxaq7K7M3
-	 XXV+MH3un4w+j9FjDqJyA+JLVznELLI+Dp56ry5KSLgROCDDg27x0gXnawWL63kuHxG5G
-	 AE0WYgDnDOyq1afoB4AfqVswFVRUiKaFyZcxT28OV1W2PejWxKmcslCsGa3d+Y1Bo3Gzn
-	 zskW8ay+brJNgrpp3XyvgPZECqZOzYSiEBaDEkpyEJuM5C/JdGkSh8kDfqwn1VPnc6CXv
-	 sKZxV4vi91b4zdwGRPrTb5Ks/UIcYBsONeGL+LluDmq1TvPVz33wIRH6J7os0msnN1w==
+	t=1797505519;
+	b=pVWIbK+cL3WczBUtvfHLQhk0KuoCJZrS3vV5Mnw7LynIJ5QuInArPQ1EeIt/jCPiM06c
+	 H4WCVuNSLLVKCYJ8d9XTn55YFnUuDDdOFR7WC5KxOh3g+XUtKhXJmcAx17FDFCg/djEpM
+	 zL9LlnuQdHsIiJzSouqw667BB7d9H0fcCZ/68+JQMXRZ4fVGr9h9dUilzB5tz0Z1iBrtk
+	 +mcgCIA+/jlsIY1H0KziXhii3fILd0/Fr4Oay8Mt13WZP++fHgvOJ97ujU+0W9zYUUl1Z
+	 FWCkDVd6GcGATBr/smNpubDUZrDxy/+lWt94lrLwHfU6kC/ltCiEKfvuoFARuYIaqqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797505386;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=PRQkHdJZuGIN9LnI1z3qiW9oYJ1MPpZd8Wv4xlvqdno=;
-	b=Rdbb9GtuFwN47tlwme0CQ+txc37lNHB84kUa14eKbkHoIzyDvT0uRDfAX9AY8YWFgVtn
-	 khGUP3BiOoYFJNgcEVLG/c9Fzz5z3qQSRZqngNq+DXoLkaBJc4uNVH9wGVJLXkKXhkk6F
-	 Dv7paPBAH9Wwx6V+TvdNND4oKV6PyNKddbauJ0ciFqgUe36Gw2bxY9L8HTZphRcCLs7ne
-	 AUNVJHRT++FTUZQVWJ2U/R56VITI13xq7lgsBRd6pnd5jnVZqnke6nTV52Et+oDsZh1Ns
-	 rBGJb34fk4niQn7DvIde5XuArlVfoYyigm6vfjnRLwhofkBLK0aW7H2kiEhScwbGcew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797505519;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=/9P9TOXvLwo9ptMwx/1ZcR7rfLmHIej5z/Ncp0mpib0=;
+	b=WB090ZmqCCFodXTI0KI4c/R96r2wXdSFkp3mFH7l9w7pfEapl8N7fgGABiH6HYdtLWJg
+	 z98HrGLeIDgesgyq0PMLab2IGLo+J5UTtzv1simxBSGTg+13rgnAZ1URu8H/Vr5RRvSwc
+	 56BCsvpL17Zlg9GyuYJd5/bFJUvtuZw3MVVyFMJtHRNT8O+8d/iUTyC1CWiNAvaaHapRH
+	 FSQbJcTrYAlpYpATGasIPXpIskiUl6ejk3kNOG1cFL1o9lRDB+h9bmreDXp2baIR1Nm0+
+	 oiMzdhCwaPHYqVUFdeNPswwF4yTr7C5DnV8Uo34ewInf9NHBsI52GYoK+eQOHE7qO1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pr2jZ9n9;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=w6rz.net;
+	spf=pass smtp.mailfrom=w6rz.net;
+	dkim=pass header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=XLUB6xSH;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14AE3606A339;
-	Thu, 17 Dec 2026 11:03:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14AE3606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A01606A329
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:05:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28A01606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=w6rz.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=w6rz.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pr2jZ9n9
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 68F2E4E419FF;
-	Thu, 17 Dec 2026 11:03:04 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3692B604ED;
-	Thu, 17 Dec 2026 11:03:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E69D4103C1F89;
-	Thu, 17 Dec 2026 12:03:00 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797505383; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=PRQkHdJZuGIN9LnI1z3qiW9oYJ1MPpZd8Wv4xlvqdno=;
-	b=pr2jZ9n9XWza4uyGSy4zLwSrwoUYi8wIg3e46lMrYPrfeLDu5ygA/G5fpy+EA4fZev7o/8
-	TAW1Vfiho/bR2/X1Oinln4dJtacy/XGXhA9Tytp03GPJNnJo6hj1kjxTVyIIAK1yZGZJPG
-	6jzLHaCYBEcvjZtUkz1aBzymRmE2qa9WYHtrGe1Uka//HvUnZdGa7fgmKrO5VcGSsEkA56
-	hEPtKxzzCe8u0iF2c86xp199i14XCfOfIC32Qb+Ke+W4COYlbE6tnmYpSbBQfXgrAqWsOP
-	isHpmrZUKgaPLxcSj4RgeTejQwnZW5N1kxE3zeKPqGUiVqVF3JRIUZ3tQ7CDBg==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Richard Weinberger <richard@nod.at>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- =?utf-8?q?Micha=C5=82_K=C4=99pie=C5=84?= <kernel@kempniu.pl>, 
- David Woodhouse <dwmw2@infradead.org>, 
- James Hilliard <james.hilliard1@gmail.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261209-submit-mtdchar-page-chunking-v1-v7-0-8ea7696705cc@gmail.com>
-References: <20261209-submit-mtdchar-page-chunking-v1-v7-0-8ea7696705cc@gmail.com>
-Subject: Re: [PATCH v7 0/5] mtd: keep data and OOB aligned across ioctl
- chunks
-Message-Id: <179750538084.79228.16239084665986072141.b4-ty@bootlin.com>
-Date: Thu, 17 Dec 2026 12:03:00 +0100
+	dkim=pass (2048-bit key) header.d=w6rz.net header.i=@w6rz.net header.a=rsa-sha256 header.s=default header.b=XLUB6xSH
+Received: from eig-obgw-6007b.ext.cloudfilter.net ([10.0.30.166])
+	by cmsmtp with ESMTPS
+	id dqUrxxfLr4vCDe9IUxQKaH; Thu, 17 Dec 2026 11:05:18 +0000
+Received: from box5620.bluehost.com ([162.241.219.59])
+	by cmsmtp with ESMTPS
+	id e9ITxzusHxnYNe9IUxeksn; Thu, 17 Dec 2026 11:05:18 +0000
+X-Authority-Analysis: v=2.4 cv=UuVjN/wB c=1 sm=1 tr=0 ts=6b23c1ee
+ a=30941lsx5skRcbJ0JMGu9A==:117 a=30941lsx5skRcbJ0JMGu9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=7vwVE5O1G3EA:10 a=VwQbUJbxAAAA:8
+ a=HaFmDPmJAAAA:8 a=49j0FZ7RFL9ueZfULrUA:9 a=QEXdDO2ut3YA:10
+ a=nmWuMzfKamIsx3l42hEX:22 a=L5EjiQpGQaFGZdqT14z7:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=w6rz.net;
+	s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=/9P9TOXvLwo9ptMwx/1ZcR7rfLmHIej5z/Ncp0mpib0=; b=XLUB6xSH+59x6akpJMr6tSgkhh
+	gvsHNbp0oxczY81HaUmZ4GnivAru623npr0AqSIJQAvYoGiDepKkbUM0lz9hTghKs51UuhDzqgRo2
+	yzssy8G5Vxz6CZUEEka3PqYJ+aaeeQ/iNiqadVs3qM+36WwhREFpY98+THXge/eUi6JMf1zXPOgs9
+	oOoyi23LbDkebwwhEMzkCSi5TVdeKYfSGvv49v6s/ELGupx3WNKxNQGSLtzTqnL3M3r+jrojSNNPO
+	AGdfBSI1id2W0FnkBVBXgTkIW02W9hWALyHb0aqhMadHLvEvigePXUlZt26ivBO5P1PpThWeRKXmn
+	YtGmdOXw==;
+Received: from c-73-162-206-103.hsd1.ca.comcast.net ([73.162.206.103]:54620 helo=[10.0.1.180])
+	by box5620.bluehost.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.100.3)
+	(envelope-from <re@w6rz.net>)
+	id 1xe9IT-00000002rdo-0EMH;
+	Thu, 17 Dec 2026 04:05:17 -0700
+Message-ID: <acd71b54-9a61-4c09-b264-ac1d9f3c21d0@w6rz.net>
+Date: Thu, 17 Dec 2026 03:05:15 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,39 +76,63 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.14.3
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.6 000/631] 6.6.166-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261216145253.832805489@linuxfoundation.org>
+Content-Language: en-US
+From: Ron Economos <re@w6rz.net>
+In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - box5620.bluehost.com
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - w6rz.net
+X-BWhitelist: no
+X-Source-IP: 73.162.206.103
+X-Source-L: No
+X-Exim-ID: 1xe9IT-00000002rdo-0EMH
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: c-73-162-206-103.hsd1.ca.comcast.net ([10.0.1.180]) [73.162.206.103]:54620
+X-Source-Auth: re@w6rz.net
+X-Email-Count: 19
+X-Org: HG=bhshared;ORG=bluehost;
+X-Source-Cap: d3NpeHJ6bmU7d3NpeHJ6bmU7Ym94NTYyMC5ibHVlaG9zdC5jb20=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfAVSktY17WfwBjjTfgj1q7y6TrZcO9Z7My7jVt2gHeretJdXIHQpUi1J8EcP3FSAiXQ0XF353pzG4mnRJrB/oX7kgPRQQNZjOZ96g+kEGTQLIxRk9CP0
+ qcSxZ04vNd8KVIvrob3zzEQOb9gHt2HIz4GScCpszcpsD/cLZ3TgMyDs4n2isCerJC41BfE3gI+3Qg==
 
-On Wed, 09 Dec 2026 17:29:03 -0700, James Hilliard wrote:
-> MEMREAD and MEMWRITE transfer the data and spare bytes of a request in
-> chunks. This series fixes the places where the spare bytes can end up
-> on the wrong pages, be returned twice or be rejected, in mtdchar and in
-> concatenated devices.
-> 
-> Patches 1-2 make a concatenated device pass each member only the spare
-> bytes of its own pages when a request continues on the next member, and
-> keep the ECC statistics of every member it reads.
-> 
-> [...]
+On 12/16/26 06:42, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.6.166 release.
+> There are 631 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+>
+> Responses should be made by Fri, 18 Dec 2026 14:51:47 +0000.
+> Anything received after that time might be too late.
+>
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.6.166-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.6.y
+> and the diffstat can be found below.
+>
+> thanks,
+>
+> greg k-h
 
-Applied to mtd/next, thanks!
+Built and booted successfully on RISC-V RV64 (HiFive Unmatched).
 
-[1/5] mtd: concat: pass each member only the spare bytes of its own pages
-      commit: 829106a7a9585a16121e01d006a0a8236c534817
-[2/5] mtd: concat: keep the ECC statistics of every member read
-      commit: 6cfaefecf6ba2084afc35f7a27e0e3d513bd091a
-[3/5] mtdchar: reject OOB requests that run past the end of the device
-      commit: 79a6f4985fca7c16078226c218b968b7663cba54
-[4/5] mtdchar: bound OOB reads to the data in intermediate chunks
-      commit: 94368ec805123a0ed9901fea3ef5bac4dbf1aba0
-[5/5] mtdchar: advance OOB-only requests past the pages they transfer
-      commit: 5dfd4014b0cc214e9e2658526c5b691c3bbcdfe5
-
-Patche(s) should be available on mtd/linux.git and will be
-part of the next PR (provided that no robot complains by then).
-
-Kind regards,
-Miquèl
+Tested-by: Ron Economos <re@w6rz.net>
 
