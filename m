@@ -1,71 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797468337;
-	b=XBaF+uXoTWAQRSuIARztNIHNibkJ44y3cu77MKGi4tpLnI9U0p5yyN328LUGYXcL9XMl
-	 Y9LLjylEvm02Wwyef5JtLxYxP5SgK7B1D+pz8M10YkSNe7IenjEpFwIu2rOzN1+ggg3Ai
-	 y05imAeYPVPPtDeusl4Y60bMi2H/X+0DbNLj6KPcB1KTHWQQWOs6b7rYOMAGKbTpC1F3R
-	 +wq1tbHd4GDiodJ/0yDiJEVEbO2WsPrKGtRw/vtO8yBiWOqMkBDwSwv7mc76GKsYEQZru
-	 qdy/Nxsb3GIAr7NHJBuaCeiu+IoRz0erS6eQDSQZ1V8g9wRJ66Uh/dCMMGwtbiNPYzA==
+	t=1797469220;
+	b=mvlSSHUI5lWHArbsJYnVtHGsVwplT4b5ECC6tBjZfa9qba9OWALrvYDwX4Qpd09Jcc9q
+	 HlCVvHbQOKTGjo06uHvBh95xq75PIC+QZpE19n2eUTVKptl+4pPkx2klUUZXMJPwrDWQA
+	 3mMztsxp/YDEbjzwatHR0pi4SMjLv48/nZYly/GNuwQABjAoswSF4S4m5XvuA9cWIVHSU
+	 +DC8e35CQjEOFqTYmwiOJuP9eSQ3vFGrZ3dpSrEmdpMBJSQ+d/q5fsdphqoRIZrgDAOUY
+	 d8ki/BVNpkr/97IBAk0YLBVJgmiCrYVVsgLgO6AmnofZkEzv5ugEW2J8blRb3HyJ/iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797468337;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=bh47A/yrInv9xhvHZlEASfbxQYJ/9Nb6N+GxRtllUwM=;
-	b=RzqBha7pxHaJX8dbYZZrg7pAvXVrNGGgM3F2d0Ge7d3FuUiPOVYG9BAcVgWsGElLvCMj
-	 i6J6w336Mue6Z8LYgg9hHoJ+HE9gQ9En52BXGYMQWKYnP2lgKTX3yuu7Dzpl+uAcfksGr
-	 niwhRhYnrnEOcmKs7gd9fXhsu+NzvEnurgEgH2GLWq19MnTK/puaoYS51DDOvnyuAlNQ8
-	 iUhAvSv26bApXK/UmrdDdp61BIk7w/qTwoQPjHMwNZAzAA+WANHiUM6PjqswdP0Hp8o4B
-	 eIHvEuCG9tyMAZ9amM6Yt0VBdVhRsJdDhJ8QH+ZukAV1g8P98ky7V/U7beZSoUK12lg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797469220;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UALle6isivNfQ9G/L36XlTnpI6w5RtAMmwWibWA7RHM=;
+	b=AJIcBkAtmTYrY+6t6dokNM96/3GOKu2iiFI3pp4s6xqpYUwMHjmvv1VKUcQ/K76qqpOT
+	 aRLKA8mqs9E+HLrt3Td67tJR4R4zSbQDC6mq+NXvUqZAgWlhc9O7Dldm6PyJ4uTNJCPE3
+	 9Ph81QzO0QFlR5Ucd2Qt30fy305qorysE71MQtSmkv5nfsM9JwMptsQp2Z/Vlo84Ah0d0
+	 E46hd1GkmJMV/+OETBUr8no3go4BBu1fmXziyp/M6rlGo6/Zc52XUUhd5mOchDa+LQQ7H
+	 YtvpVFGDD+Jlf8RFfDlS1ijSO8f+f6lXU6gcLChrTwvNlktYK0n98kHkqXv7jd5W4HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=bDkazkJF;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z2NGuDDm;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0990E606A31D;
-	Thu, 17 Dec 2026 00:45:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0990E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BB1F606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 01:00:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BB1F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=bDkazkJF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1797468335;
-	bh=bh47A/yrInv9xhvHZlEASfbxQYJ/9Nb6N+GxRtllUwM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bDkazkJFQpV+pII4nmMuLpYk6hBkmD06tThNBPC8aK/aazDMMrBkKOAy/oEjy9kib
-	 hP/jFhYgzg09gG2byAmhgdyI7fQCdCjhUIGtDkgqB0gzo8nZ5hiKGqiCZVYM4c98rz
-	 hgBY8wmbjJ3AG+xDRTuW4WDhOiReVPlFu/LXsaUyeMsPykq2kAqke1Q1ok4UiEQ5E9
-	 Bhlsigg5dT5elVGsxv8bO2glMWeqxH2zeABgI0Zg4QSX5p5PrHIXItWmois50XlBlD
-	 7INAumHGajehn8vPDok9TzWFz2PLL/c3Vgk7etVPjPLK9LRrIyM6oIuQb1/Og7dZuq
-	 Kn7VzY+jI1kUA==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id E19B66005C;
-	Thu, 17 Dec 2026 01:45:34 +0100 (CET)
-Date: Thu, 17 Dec 2026 01:45:32 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: Jamal Hadi Salim <jhs@mojatatu.com>
-Cc: netdev@vger.kernel.org, "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Eli Cohen <elic@nvidia.com>,
-	Jiri Pirko <jiri@resnulli.us>,
-	Victor Nogueira <victor@mojatatu.com>,
-	Qihang <q.h.hack.winter@gmail.com>, sashiko-bot@kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] net/sched: cls_api: unwind a failed indirect bind
-Message-ID: <ayMwrNhCgnNixSJ_@chamomile>
-References: <CORE-YCVG.v3.r0.20261207115554-1@mojatatu.com>
- <axlJ8smRlaihn7Wt@chamomile>
- <CAM0EoMnWynN8pjgOnmOrhJ--D=KepfwcEWT0ct2ZQ=2Tiby-NA@mail.gmail.com>
- <axmTb_-0LB2rWk7M@chamomile>
- <CAM0EoM=T+7uRV6Mz466VbbXFvwZxJcdueEVrSDjHYi77GPz7WA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z2NGuDDm
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-386bd881d39so328503eec.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:00:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797469219; x=1798074019; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UALle6isivNfQ9G/L36XlTnpI6w5RtAMmwWibWA7RHM=;
+        b=Z2NGuDDmdo492b/CyY4fciAAxadrPXIIMzKDGuXNbjNhr+cuRFA597ntSx3xSvYiCI
+         bTK0qrb1PmPIep1gK/3w2a7ZPt4YCTjnKEiryDcqfh/GEmHwaSmnGyQdeQzGDuNAxguQ
+         W/Q0YV/Ecj07+2P5CdeHk1PnRPozOJcWNqevcfiaOwY8J5auzI4hu5VE4SV68dPsbilO
+         ZYWuwNCzi300rU2kp2lmFxcQHOGWanPdoRFSrpCNK/P/+dYgUclZOas+qpd9tSk/xLp/
+         72cfe9Ii/TE8B9F7IgQme1RDxB0vk+tlRc+2k4x61VfGpOLmootEC04xzfYy0lxoopia
+         Yukg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797469219; x=1798074019;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UALle6isivNfQ9G/L36XlTnpI6w5RtAMmwWibWA7RHM=;
+        b=0WUWom8mCqhvkJsUBnMkRPHkOBhcnEqKBQnJoFfIbSEA1TzvIjy4x5aNQwdeNcu+qQ
+         Q3b88ZFNTCUIABxjhREWCG51XE5bEDjMjYUlAajOMNNJmtz2e0LyNrS6HOZJtCVICnX4
+         6gQfq/ZMwtaZWSu9N8aTSJzQvsuvxB9TbkiGQ9tAGVwK9DNcB0HbqE2MFy4GFCrTSXlC
+         s9XSYfyoQphoktmnrR/Ix8IB3w/D5QOML0gJEfG3y0fo8747Wx0nJirvo2ctFkbkpUcH
+         qruMLUWJAtbpzUUAtzH1I7luJc2J3BkaVRxBhvkbY1T2jLLHAmD2orLy82WefnX2nqVW
+         Edkw==
+X-Forwarded-Encrypted: i=1; AL+hErGfn4BKZyJ/G3R6d8T6vq7msrndmwafeDQeTzWFNddScguFIYOQS1nXmF5J7a1gYzsTMTLV03c=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpcBHlV30gTeiRsheiKLDQF90Ucyluz+zj+ll75vWtaSzT4ADF
+	QRsQHN5PLwNjpp60cuVq1zBzgYndoPcnNeCptsb0dKhlGVgQVwUHfcdu
+X-Gm-Gg: AZFdTZe07/U1nFEz8ybI1rNFDbg37Ykqi+IQZ6GL0rMHaYPiFDQLCl3aumnCsEVokcC
+	hfOf2/loLPz0JekTvMtLFc1JOQeIDoa/tk0tGre57rA9LskEvPtn4lU0GAg+MMPFCRRt2V96GIK
+	3egrLqWOX9TqTqTtHpkoICqkvAbv1ktHM8EriIJQ/vRKPqlM7LVUWfIbn8KtDyQLvyqQMy5mZwr
+	DsGDlmHBUAj8MmdoeYvW/xQbRD80A1rin4MznB7ecNXNQCNWlkVagUzXNlSZdHgW6VzsTYF61XG
+	U4P4FAJtkxAgClgHIYzkCqlpxIlAv3D15k1qY2usrraawD2+reZfKBHjBcfRwDzHK4FXRPI2Xli
+	yu+v5k65sNctOzRsl8c5w9GBpYUGcXFTt9FHM3ST1pXWzME8pF5cA8itaovUO828iorkkau/UmO
+	cANtwIY42MbChE22iiaxSMYw3mMYwdxffLkr6RoiersKnx2PcWO0x/9qyhIdsQ1/Kwoh7a/ZG31
+	hBFI+aWsQrMuZQZF5umxdZquyaiPLGUeNgzlZKz/p2qTpHhYqO+pL9/06yIFcnjgFZnEaMyUOvO
+	dKRk7ZHX4343smmGXRbnWlTd5FCYP2k4VU1kqmEShXKYW3wBlPp2HyFqmpIh0VzYqr7b/F8RNuu
+	offpbL88=
+X-Received: by 2002:a05:7301:4593:b0:36d:3c0f:cc6f with SMTP id 5a478bee46e88-38a721ec931mr155278eec.3.1797469218363;
+        Wed, 16 Dec 2026 17:00:18 -0800 (PST)
+Received: from [10.222.2.168] ([59.20.222.203])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a92e5sm14202743c88.8.2026.12.16.17.00.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 17:00:17 -0800 (PST)
+Message-ID: <21c9efa9-2e55-441a-a6c9-246effe96c74@gmail.com>
+Date: Thu, 17 Dec 2026 10:00:13 +0900
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,61 +93,55 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAM0EoM=T+7uRV6Mz466VbbXFvwZxJcdueEVrSDjHYi77GPz7WA@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261216145342.712504757@linuxfoundation.org>
+Content-Language: en-US
+From: Joungmin Lee <leejm516@gmail.com>
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi jamal,
-
-On Wed, Dec 16, 2026 at 06:50:29AM -0500, Jamal Hadi Salim wrote:
-> On Wed, Dec 9, 2026 at 12:44 PM Pablo Neira Ayuso <pablo@netfilter.org> wrote:
-> >
-> > Hi Jamal,
-> >
-> > On Wed, Dec 09, 2026 at 09:33:45AM -0500, Jamal Hadi Salim wrote:
-> > > Hi Pablo,
-> > >
-> > > On Wed, Dec 9, 2026 at 7:30 AM Pablo Neira Ayuso <pablo@netfilter.org> wrote:
-> > > >
-> > > > Hi Jamal,
-> > > >
-> > > > On Wed, Dec 09, 2026 at 02:33:36AM -0500, Jamal Hadi Salim wrote:
-> > > > > This is a followup of commit 1fac52da5942c ("net: flow_offload:
-> > > > > consolidate indirect flow_block infrastructure") as reported by Sashiko.
-> > > > >
-> > > > > The issue:
-> > > > > When an indirect bind fails, tcf_block_bind()'s err_unroll frees the
-> > > > > callbacks that the indirect provider created. flow_indr_block_cb_alloc()
-> > > > > had linked each callback on flow_block_indr_list, but err_unroll leaves
-> > > > > that link in place, so the next flow_indr_dev_unregister() walks the list
-> > > > > and reads freed memory; the cleanup it then runs touches the same freed
-> > > > > node.
-> > > >
-> > > > It looks like a notifier to drivers is missing, so they can clean up
-> > > > what they have internally allocated and registered on this error path.
-> > > >
-> > > > Would it be possible to follow that path instead?
-> > > >
-> > >
-> > > The driver is already asked to clean up on that path: the failed bind
-> > > frees each callback, dropping its per-bind state. The only thing left
-> > > over is the core's own entry on the indirect list i.e following the
-> > > unbind notifier wouldn't reach those callbacks. On a failed bind they
-> > > never made it into the block's callback list, so the providers would
-> > > just report they can't find them, and the unbind would then ask for
-> > > filters that were never added. That's why I kept the unlink in the
-> > > core for this fix. I can implement the provider-notified side as a
-> > > separate net-next cleanup.
-> >
-> > Please, let me take a look and see if I can provide anything else,
-> > give me a few days, otherwise we can proceed with your patch.
+On 12/16/26 23:35, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 7.3.10 release.
+> There are 1124 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 > 
-> Pablo, Sashiko pointed out some issues. Can I post a v4 while you
-> continue to think about it?
+> Responses should be made by Fri, 18 Dec 2026 14:51:41 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.10-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-7.3.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
+> 
+> -------------
 
-The indirect flow_block already started being a complex piece of code,
-which got more complexity in incremental updates it seems.
+Hi, Greg:
 
-I am exploring if there is a way to address this without adding
-another layer of complexity.
+7.3.10-rc1 was built and booted successfully on my system 
+without any notable regressions.
+
+Distribution: Arch Linux
+Architecture: x86_64 (ASUS Zenbook UM3504DA)
+CPU: AMD Ryzen 7 7735U
+iGPU: AMD Radeon 680M
+
+[    0.000000] Linux version 7.3.10-rc1-myllvm-g8542642e70b9 (user1@arch-zenbook) (clang version 23.1.7, LLD 23.1.7) #1 SMP PREEMPT_DYNAMIC Thu Dec 17 08:22:57 KST 2026
+
+Best,
+Joungmin
