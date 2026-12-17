@@ -1,69 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491179;
-	b=oplRtNk69rNOB0cU8YCSARfRY3CFyKE+5ZwE1i3bpuPiFdfA8hka0GHrCcL/a027DdBg
-	 QC9hPtiE++PIlZJNh8V19Xo9pWnPUpYFBH7kiEMAFaeaRqe07gWHpa998/Q6WMlT9zzo4
-	 RiZyxgHDMvYQiGAsJUmFkKLgUDMrCuXAHWTLWe4P995Ko3X1/imBO3MlWf0Ps/NxVhxWY
-	 KSmrLrBdwruW0MdJcIPXOiGchDNlvaHwEmXlH+LPWaD9lxOMdRfIXrB+SrFwo5rijyBBz
-	 NiKU5ZVz6jN0Id57mCO/o7GbtC6aJNG89Un8vWSoa9uRzwTfVh3pIW0gs/Fag89ZzDA==
+	t=1797491329;
+	b=umoz5yp+uSqsp27l9RZv75WQfhtpjTQDTkXl1VBHgfcplXxcg4ZZVrKOHhNwzwEOirwf
+	 qh1KLX8hN4wCrBDMMGyRq0EbdmVCpNGJruiBZk4gJ0psySZrsPtF5OUjrxXITJBParGqV
+	 M/Msu4DySD8lT8nAHIlTtHAq4R5mWusQkwNhAmBVO9o0XHsj7BTKP/pP6/jd2zJOYMYxa
+	 mnbcQlQR4+il8vVWTUkQpFTXLN0WAZO9f2JAyg2q6MLBlDZjGnuuL262FqlczcZMzN8Rc
+	 k9ma314prv+KbLEF/ttTP2Rewe41eMsvYENZMJCBSBLmeZO609d6bA4z+Ib2lDKme3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491179;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
-	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
-	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
-	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:X-purgate:
-	 X-purgate-type:X-purgate-ID;
-	bh=o2hfKwBnsYqkBbrfM9S4VSfZyds8Kmz7c7EaMzKr0Wk=;
-	b=iiDQlZUwejZLXwWortqEwRkCrSvmVbpUDdYdFgkNMWCRDyI/ancQOd4Imup/8AIoD4H5
-	 jDJLNXjLawB/XEOUsQMQszVzCxjuCEV1kucLmROTIvjtSjJzsaXzABKNLHL9aF+przsbX
-	 li3wbO57WhHGptRr5fg6Ytw8H0+Baz+vGnc7S88Y/TKq75PBLP06Ll2Qy5yFKN/zIqNGy
-	 2EzE90HIFvAjfvmRH1S5mDDcKgMNbOhMOU+GhzSthbOAHIkXLDWv26gqO37aGwmOuzZrj
-	 OltTB9nVwVQMmEtgotMaLbcuSgZVEDExkxfJZmYW201Ljt2L4cEaa/ouSzozchk+Hxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491329;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=s1p0g/lxseDwdXwrPZpmHhSynPxkjLa4cDxmONhcLOw=;
+	b=J6B8DRO3z49jwCdtpWLAOhUNTH/SxdfTgGyZt9Mor+TdwdnNJavaYafodAwXbZOVFszU
+	 +NyCgS3M3STIEqG5X/zXmdt/vlxxXF9za2EorDUeUiYHZlQ+tpvVIEYK1c5Cq6s48qoRj
+	 tD1w9zvcnklHvzSV1F9ZZJAjwoXmCOfpMC3rR8k6UOPSO0cBEIzCXPgke8oZccpHlS/GH
+	 RlUDQBPN+4wkEY7/RR4kuQclSmRGKHYhul3m8Ab65scUq5zkYm5/h/LBFegPlNwiqsNQb
+	 vt2Rl/3GE/2y2Wx4s1W040RGXK79GjetNuVO2MCV5teIbf5CZRE2GkoCbqusch4q/mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=dev.tdt.de;
-	spf=pass smtp.mailfrom=dev.tdt.de;
-	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=ceC3K6Tn;
-	arc=none smtp.remote-ip=194.37.255.70
-Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=tOuapOfd;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B419F606A32D;
-	Thu, 17 Dec 2026 07:06:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B419F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1BC5606A31D;
+	Thu, 17 Dec 2026 07:08:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1BC5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=ceC3K6Tn
-Received: from [194.37.255.9] (helo=mxout.expurgate.net)
-	by relay.expurgate.net with smtp (Exim 4.100.2)
-	(envelope-from <prvs=782564dcb6=ms@dev.tdt.de>)
-	id 1xe5Z4-0000000EIso-1j1e;
-	Thu, 17 Dec 2026 08:06:10 +0100
-Received: from [195.243.126.94] (helo=securemail.tdt.de)
-	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:SECP256R1)
-	(Exim 4.100.2)
-	(envelope-from <ms@dev.tdt.de>)
-	id 1xe5Z3-0000000CYEC-2fdm;
-	Thu, 17 Dec 2026 08:06:09 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
-	s=z1-selector1; t=1797491168;
-	bh=o2hfKwBnsYqkBbrfM9S4VSfZyds8Kmz7c7EaMzKr0Wk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=ceC3K6Tnp8qROv7a8uUKo7x2SX07HldcWgeAId84Jk8GrB0XnbBWJsq2jdYIYci+X
-	 oLUqsmzIQPdxpp9woFk3dcov/uD/za5Sz/61GkzT2dcqyS1ZiJw+CZy5H7u0ORd5OH
-	 iSXux81ghCenlYFpczO5ElQ1Anp4xw6QZinsgJwDNRP5tDjGORtmQ7YwGjGrtMOytE
-	 qB9FEE/kidB/uVF0BWPSseR1PomZCpyIIoi2P+dDQagbYS1Gsj6YBvn1rQL7BuIUvg
-	 4fGBeBa54T5n/apiBXbB1H5Su9djLqbreshBjZrmsJABo7FAAuuVw65ofnm2ETHT+e
-	 E4cpfEI4TnIZw==
-Received: from securemail.tdt.de (localhost [127.0.0.1])
-	by securemail.tdt.de (Postfix) with ESMTP id DD6D1240041;
-	Thu, 17 Dec 2026 08:06:08 +0100 (CET)
-Received: from mail.dev.tdt.de (unknown [10.2.4.42])
-	by securemail.tdt.de (Postfix) with ESMTP id C9ECD240040;
-	Thu, 17 Dec 2026 08:06:08 +0100 (CET)
-Received: from mail.dev.tdt.de (localhost [IPv6:::1])
-	by mail.dev.tdt.de (Postfix) with ESMTP id 8AFC32BBCD;
-	Thu, 17 Dec 2026 08:06:08 +0100 (CET)
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=tOuapOfd
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=s1p0g/lxseDwdXwrPZpmHhSynPxkjLa4cDxmONhcLOw=; b=tOuapOfdC5f5sjJRtCDb5vfndJ
+	41DjisXPGEryCnISwty7RgHojHwZUFFwmP08kWXey+zl60ekuVorkW1aQWchULqiMqbIvtH8tLhf+
+	zVHhpddwr7nZ21PbaMPAM0w5xWFMmdFelHAHH0jHg/qk+x30lyOOofTLxKZa7PlIij8A=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xe5bS-005ciS-50; Thu, 17 Dec 2026 08:08:38 +0100
+Date: Thu, 17 Dec 2026 08:08:38 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Martin Schiller <ms@dev.tdt.de>
+Cc: Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Jiri Pirko <jiri@resnulli.us>,
+	Florian Fainelli <f.fainelli@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Vivien Didelot <vivien.didelot@gmail.com>,
+	John Crispin <john@phrozen.org>, netdev@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net 0/2] net: dsa: two fixes for the fastest ageing time
+Message-ID: <7e0726c0-2c5c-496e-b399-68905ebeab57@lunn.ch>
+References: <20261217-dsa-ageing-v1-0-d6f460b1b42f@dev.tdt.de>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,74 +70,16 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Date: Thu, 17 Dec 2026 08:06:08 +0100 (CET)
-From: Martin Schiller <ms@dev.tdt.de>
-To: netdev-bot+sashiko@kernel.org
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, willemb@google.com, horms@kernel.org,
-	linux-x25@vger.kernel.org, netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net] net/x25: keep the call when a signal interrupts a
- blocking connect()
-Organization: TDT AG
-In-Reply-To: <179745989273.3136.3617389040108873411@kernel.org>
-References: <20261214-x25-connect-signal-v1-1-60899c6e9117@dev.tdt.de>
- <179745989273.3136.3617389040108873411@kernel.org>
-Message-ID: <e80fc439a9bb1e51ab56f86dbe97ab66@dev.tdt.de>
-X-Sender: ms@dev.tdt.de
-User-Agent: Roundcube Webmail/1.3.17
-X-purgate: clean
-X-purgate-type: clean
-X-purgate-ID: 151534::1797491170-A151D07A-36BE25AD/0/0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-dsa-ageing-v1-0-d6f460b1b42f@dev.tdt.de>
 
-On Wed, 16 Dec 2026 23:24:52 +0100 (CET), netdev-bot+sashiko@kernel.org wrote:
-> - [Medium] The commit message understates what the old signal path did.
-[...]
-> Since this is tagged for stable, could the commit message say that the
-> old signal path could cause a NULL pointer dereference in x25_sendmsg()
-> and x25_output()?
+On Thu, Dec 17, 2026 at 08:02:48AM +0100, Martin Schiller wrote:
+> DSA programs the shortest ageing time of all ports of a switch, as
+> computed by dsa_switch_fastest_ageing_time(), because the ageing time of
+> most switches is one for all their bridges. Two things go wrong there:
 
-Yes, I'll send a v2 with that; the code stays the same.
+Please search the archive. There have been patches posted which i
+think are fixing these issues.
 
-The commit message describes what happens in net-next, where commit
-0d1ae3bc2881 ("net/x25: re-check x25->neighbour after re-acquiring the
-socket lock") makes x25_sendmsg() and x25_output() check
-x25->neighbour again after lock_sock(), and send() fails with
--ENOTCONN. This patch is for net, which doesn't have that commit yet.
-There the sender dereferences the NULL pointer as you describe, and
-the sendto() path before CALL ACCEPTED exists as well.
-
-I reproduced the dereference on net in QEMU with KASAN, without kernel
-changes. A thread stalled in SIOCX25GFACILITIES on a userfaultfd page
-owns the caller while CALL ACCEPTED waits in the backlog, and a sender
-queues for the socket lock before the interrupted connect() does, so it
-gets the socket first. With the smallest send buffer, it then waits for
-memory in x25_output() for its first fragment while connect() takes its
-signal path; in a second test, another sender waits in x25_sendmsg()
-behind it. Once they get memory, KASAN reports a null-ptr-deref in
-x25_output() or in x25_sendmsg(). With this patch, the data goes
-through. I haven't reproduced the case before CALL ACCEPTED.
-
-> [Severity: High]
-> This isn't a bug introduced by this patch, but x25->neighbour can still
-> become NULL while x25_sendmsg() or x25_output() has the socket lock
-> dropped. This happens through x25_disconnect():
-[...]
-> Could a CLEAR REQUEST from the peer, or a T23 timeout, then cause a NULL
-> pointer dereference here with the socket lock held?
->
-> Would it make sense to check x25->neighbour (or sk_state) again after
-> each lock_sock() in these two functions?
-
-Yes on net, and that is what commit 0d1ae3bc2881 above does. It was
-applied to net-next on Dec 13 together with the x25_kill_by_neigh()
-fix [1]. Both functions fail with -ENOTCONN there, and x25_recvmsg()
-skips x25_check_rbuf(), which had the same problem. Krystian Kaniewski
-had reproduced the dereference with a CLEAR REQUEST from the peer. The
-commit goes to mainline in the next merge window.
-
-[1] https://lore.kernel.org/all/20261207-x25-kill-by-neigh-v4-1-88eea241a0cb@dev.tdt.de/
-
-pw-bot: cr
+      Andrew
