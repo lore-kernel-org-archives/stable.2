@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536353;
-	b=ihBpfeZEB1UZpnF+cNm0ScIqeG3eWio+rOmeFEzzc6H52+SQgUCc9/bJVOyJcdq8KQh2
-	 b4wqvA4fX6nfpnV0FajQQAuDc47LsGLL1hzcWIscKWohVdBAsUJSDu4NdxdfVPbmHmv5E
-	 rJ7ltGhJHvqr5soHOvLZ0rlAE39oPOJ7ERPv4xoTK6puBsDNaWPgIcWNpjJzJ2lM+ygq0
-	 +jLsXh+/oLKZpr1s7j05Q4XlNn0xoy2MBc/ukiCKrj5u0hOH7FfycDUPbg1ydO+U4nm8M
-	 e4eXlcEyMULMOEKOloHZyuhBKmIqn8CN3wkNGOZnkCe1iH3iVUvJTXTK2dJZ9jqVGOw==
+	t=1797536377;
+	b=OQAa/ROyn1519Zy+dFbG+sGH/5GWZg6h8i0IciJyfaC/3u3jqpXQIPfd+fM4uaIBAct4
+	 YJwF0jCUlCu+LyWE0mBhoz5MVat7zpDZ5wV0w3fSNNhX/ijDjoM2wJKAoCSlUyZCLnN2k
+	 L9GfLRTixTVaxb0NyaU6EtaS+jiefdvXJQVc7b2RIcnhRc4jeKA9kiqsa1T4XqAb0slK5
+	 /3PmwA8AmxSO4V573uWoHz7ET0sFtQYCDXYxJQdTZTOQIltY9XgU+cCiqiCM8I+yKOvtc
+	 +NYOfv/lIZgoPqWW8E2Tq6Em6xvlJzjrZq6leMhrZYAXMDquAg8ZjRZjIkxDbh5yxhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536377;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CpO80wCaY0YTfXgfjlgfsSE0Pq7HVbpOkBTR0scOlUU=;
-	b=1Ip1ndYfBSQo4RUzqiDjSPdRo0GwZ644LYF+ynADMiT9WgJ18hpwClUNYxBtAuUjCUfK
-	 Q/xGdDcfTmPZk7PMCqkwKJuVkAhJ2MwNyExTU16/XKeo2mtsLJTDUP6qPV1VbuXaqoqPm
-	 Or1GqCI0eq2zYMVYZVkOyDa74+FwRPf9UAvJ6/8xO0jss/ZKQ+DigYtTF2cLk66qxZKw9
-	 xrC3YziZb0wQBRZ2RfciJ/vvbNwP1+z6VRdfVTrJaBdjxWE6XjThPQT9vuO5smjZUj24Q
-	 Fo0znQGaixsS6ckmMxLCWeiNuVUka4dMqnCCpSMEtJxrWYiFRy+17lhjdfGxRGOiyUQ==
+	bh=TU0/+JvAnvEVUDwsT2lv3sFqqt0dqSHPrIBoSpzlIOQ=;
+	b=cDTkqn/ydxMjXXwxlMpdwAcqG1nYTzufyM/lsXA6TmHV7cJlkG2WJYpAsxf5KbJr3AA+
+	 6DygJLLIuSlefUafoOBymLTa8h7DcWIb6YqvWo0f2zsaoaSrDnUedz+VizWer9lniuz3a
+	 GWPypEaVU+Mt8L53yKGoVUYKFa4b94cBluErmS9CpdJXfRRIo7zYIsP4OwIBIhVYyCnLf
+	 QdXzkIV7iB1DaMueJ8tQ5QYN6/1moSF9pOQtZaOsuSaPbODOBC3oe0dA8YlRvj5l2T8BK
+	 n301jxgxayx/3zfPxlemtJrmnp3hmPrPZH9qmcHCYHuXz6OZYVls9DvP7m7dguWQNeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPhHZzy+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oH3Be6oZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9552C606A32E;
-	Thu, 17 Dec 2026 19:39:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDFB606A31D;
+	Thu, 17 Dec 2026 19:39:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPhHZzy+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC1BC1F000D9;
-	Thu, 17 Dec 2026 19:39:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oH3Be6oZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E02B1F000D9;
+	Thu, 17 Dec 2026 19:39:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797536353;
-	bh=CpO80wCaY0YTfXgfjlgfsSE0Pq7HVbpOkBTR0scOlUU=;
+	s=k20260515; t=1797536376;
+	bh=TU0/+JvAnvEVUDwsT2lv3sFqqt0dqSHPrIBoSpzlIOQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SPhHZzy+G/SOjZp7v+uuoeGtpeeqLWA464fciQSJ7EokLpIMN4iDh2FWpNN3H1Z62
-	 eUVgFqGDO4onzgbjJAwvU/JnhGBme7cfvn056UidThf1IqvPGT2owBjC6NmCS7D4HY
-	 nvaq833Tk21iaP+JRJpEUjdhnlwJQZf7Pved6AYF57laZnR/SEZ9wpS67gGq23J0rD
-	 N4CxLV8fMGyYrbFx0ZCUBPL42q1sjeKOTQTIF6pPzcrdtd24hij8Pv5J4pRDLkNU4+
-	 eXBGZ46v02MI0HClxjKI3xzJ9/xj8xwX8sJcOSao7cC76P4qZOk5BdAda+fq7BlPbC
-	 k3n1XU69Ltu5Q==
+	b=oH3Be6oZWifA4MppC6L8Ku2LAfA02FJWCaKwNJOLBiqJ22QFquNxc+5H0KqYtT7uO
+	 pbxWa++ZTyBQNvFHRV5NPhd/rKAIBKxbrS9G6TKX4LW37YyL/J7qwBxPBB43itLU9P
+	 EgReEvKGe5dr9vnpUVVl52sCpKI5SqN1JRhcC19lBOUqoaLMWSqqT85rVKTniIVN5k
+	 DSUgP3/HPNAv5Q9+th6nMiJSI0iLpIIUdLf6iBhRDYdzlV8cNa75DRno7CYuoMhpk/
+	 Wx8cbjEcldxfK/2CwBMkK8Qa8dmJVpqkekLEusTeElcifSO/fJ+VXyfbJbZa9b6ZPM
+	 dVoaZY0RSi0bA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Krzysztof Kozlowski <krzk@kernel.org>,
-	Josef Bacik <josef@bacik.io>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Imre Kaloz <kaloz@kernel.org>,
 	Evgeniy Polyakov <zbr@ioremap.net>,
-	David Fries <David@Fries.net>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org,
 	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [RESEND 2/6] w1: Synchronise thread teardown with netlink callbacks
-Date: Thu, 17 Dec 2026 19:37:43 +0000
-Message-ID: <20261217193849.3686613-3-lee@kernel.org>
+Subject: [RESEND 3/6] w1: Return actual bytes read from w1_read_block() and rw_read()
+Date: Thu, 17 Dec 2026 19:37:44 +0000
+Message-ID: <20261217193849.3686613-4-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
 In-Reply-To: <20261217193849.3686613-1-lee@kernel.org>
 References: <20261217193849.3686613-1-lee@kernel.org>
@@ -66,22 +65,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When __w1_remove_master_device() stops dev->thread via kthread_stop(),
-a concurrent w1_cn_callback() that already holds a reference on dev can
-still call wake_up_process(dev->thread) after the kthread task_struct
-has been freed, causing a use-after-free.  In addition, draining queued
-netlink commands via w1_process_cb() during teardown can execute
-W1_CMD_SLAVE_ADD or W1_CMD_SEARCH after the master has already detached
-all slaves, re-attaching a slave and leaving dev->refcnt permanently
-non-zero.
+rw_read() discards the return value of w1_read_block() and always
+returns the requested count.  When a bus master's read_block callback
+fails (for instance ds9490r_read_block() returning 0 on a USB error or
+allocation failure), buf is left untouched and rw_read() exposes up to
+PAGE_SIZE bytes of uninitialised kernel heap memory to userspace.  In
+addition, w1_bus_master::read_block, w1_read_block(), and
+ds9490r_read_block() return u8, which truncates counts of 256 bytes or
+more (such as a PAGE_SIZE read).
 
-Clear dev->thread under dev->list_mutex before calling kthread_stop(),
-only call wake_up_process(dev->thread) in w1_cn_callback() when
-dev->thread is non-NULL, and fail queued commands with -ENODEV in
-w1_process_cb() once W1_ABORT_SEARCH is set.
+Widen the return type of read_block, w1_read_block(), and
+ds9490r_read_block() from u8 to int, return 0 in w1_read_block() when
+len is non-positive, and return the byte count from w1_read_block() in
+rw_read().
 
-Fixes: 9fcbbac5ded4 ("w1: process w1 netlink commands in w1_process thread")
-Closes: https://sashiko.dev/#/bug/linux-9bfa25b6-f273-41d6-9b56-ad4779ba6dd2
+Fixes: f522d2396138 ("[PATCH] w1: Added default generic read/write operations.")
+Closes: https://sashiko.dev/#/bug/linux-ea892b13-33ef-4375-ae35-db4cafb332c0
 Cc: stable@vger.kernel.org
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
@@ -90,64 +89,80 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 Resent rebased onto latest linux-next with Krzysztof Kozlowski's
 Reviewed-by tag folded (no functional change).
 
- drivers/w1/w1_int.c     | 8 +++++++-
- drivers/w1/w1_netlink.c | 9 +++++++--
- 2 files changed, 14 insertions(+), 3 deletions(-)
+ drivers/w1/masters/ds2490.c | 2 +-
+ drivers/w1/w1.c             | 2 +-
+ drivers/w1/w1_io.c          | 7 +++++--
+ include/linux/w1.h          | 4 ++--
+ 4 files changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/w1/w1_int.c b/drivers/w1/w1_int.c
-index c140a3e92bca..f5d0f67e1001 100644
---- a/drivers/w1/w1_int.c
-+++ b/drivers/w1/w1_int.c
-@@ -171,6 +171,7 @@ EXPORT_SYMBOL(w1_add_master_device);
+diff --git a/drivers/w1/masters/ds2490.c b/drivers/w1/masters/ds2490.c
+index f1d4075075a6..a1032fef59af 100644
+--- a/drivers/w1/masters/ds2490.c
++++ b/drivers/w1/masters/ds2490.c
+@@ -921,7 +921,7 @@ static void ds9490r_write_block(void *data, const u8 *buf, int len)
+ 	kfree(tbuf);
+ }
  
- void __w1_remove_master_device(struct w1_master *dev)
+-static u8 ds9490r_read_block(void *data, u8 *buf, int len)
++static int ds9490r_read_block(void *data, u8 *buf, int len)
  {
-+	struct task_struct *thread;
- 	struct w1_netlink_msg msg;
- 	struct w1_slave *sl, *sln;
+ 	struct ds_device *dev = data;
+ 	int err;
+diff --git a/drivers/w1/w1.c b/drivers/w1/w1.c
+index 90f2860dee3b..0f6bef2718f6 100644
+--- a/drivers/w1/w1.c
++++ b/drivers/w1/w1.c
+@@ -142,7 +142,7 @@ static ssize_t rw_read(struct file *filp, struct kobject *kobj,
+ 	struct w1_slave *sl = kobj_to_w1_slave(kobj);
  
-@@ -186,7 +187,12 @@ void __w1_remove_master_device(struct w1_master *dev)
- 	 */
- 	w1_destroy_master_attributes(dev);
- 
--	kthread_stop(dev->thread);
-+	mutex_lock(&dev->list_mutex);
-+	thread = dev->thread;
-+	dev->thread = NULL;
-+	mutex_unlock(&dev->list_mutex);
+ 	mutex_lock(&sl->master->bus_mutex);
+-	w1_read_block(sl->master, buf, count);
++	count = w1_read_block(sl->master, buf, count);
+ 	mutex_unlock(&sl->master->bus_mutex);
+ 	return count;
+ }
+diff --git a/drivers/w1/w1_io.c b/drivers/w1/w1_io.c
+index db3c9522a8a2..445a60a18e6c 100644
+--- a/drivers/w1/w1_io.c
++++ b/drivers/w1/w1_io.c
+@@ -293,10 +293,13 @@ EXPORT_SYMBOL_GPL(w1_touch_block);
+  * @len:	the number of bytes to read
+  * Return:	the number of bytes read
+  */
+-u8 w1_read_block(struct w1_master *dev, u8 *buf, int len)
++int w1_read_block(struct w1_master *dev, u8 *buf, int len)
+ {
+ 	int i;
+-	u8 ret;
++	int ret;
 +
-+	kthread_stop(thread);
++	if (len <= 0)
++		return 0;
  
- 	mutex_lock(&dev->mutex);
- 	mutex_lock(&dev->list_mutex);
-diff --git a/drivers/w1/w1_netlink.c b/drivers/w1/w1_netlink.c
-index 40fbb96a793e..c1104886d707 100644
---- a/drivers/w1/w1_netlink.c
-+++ b/drivers/w1/w1_netlink.c
-@@ -451,8 +451,12 @@ static void w1_process_cb(struct w1_master *dev, struct w1_async_cmd *async_cmd)
+ 	if (dev->bus_master->read_block)
+ 		ret = dev->bus_master->read_block(dev->bus_master->data, buf, len);
+diff --git a/include/linux/w1.h b/include/linux/w1.h
+index 88c5299476ed..091c1df96245 100644
+--- a/include/linux/w1.h
++++ b/include/linux/w1.h
+@@ -145,7 +145,7 @@ struct w1_bus_master {
  
- 	mutex_lock(&dev->bus_mutex);
- 	dev->priv = node->block;
--	if (sl && w1_reset_select_slave(sl))
-+	if (test_bit(W1_ABORT_SEARCH, &dev->flags)) {
- 		err = -ENODEV;
-+		cmd = NULL;
-+	} else if (sl && w1_reset_select_slave(sl)) {
-+		err = -ENODEV;
-+	}
- 	node->block->cur_msg = node->msg;
+ 	void		(*write_byte)(void *, u8);
  
- 	while (mlen && !err) {
-@@ -688,7 +692,8 @@ static void w1_cn_callback(struct cn_msg *cn, struct netlink_skb_parms *nsp)
+-	u8		(*read_block)(void *, u8 *, int);
++	int		(*read_block)(void *data, u8 *buf, int len);
  
- 		mutex_lock(&dev->list_mutex);
- 		list_add_tail(&node->async.async_entry, &dev->async_list);
--		wake_up_process(dev->thread);
-+		if (dev->thread)
-+			wake_up_process(dev->thread);
- 		mutex_unlock(&dev->list_mutex);
- 		++node;
+ 	void		(*write_block)(void *, const u8 *, int);
  
+@@ -305,7 +305,7 @@ int w1_reset_bus(struct w1_master *);
+ u8 w1_calc_crc8(u8 *, int);
+ void w1_write_block(struct w1_master *, const u8 *, int);
+ void w1_touch_block(struct w1_master *, u8 *, int);
+-u8 w1_read_block(struct w1_master *, u8 *, int);
++int w1_read_block(struct w1_master *dev, u8 *buf, int len);
+ int w1_reset_select_slave(struct w1_slave *sl);
+ int w1_reset_resume_command(struct w1_master *);
+ void w1_next_pullup(struct w1_master *, int);
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
