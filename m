@@ -1,73 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797526436;
-	b=gXFQ5EZidNy61VC86ylsJfDCAAS0sd2InUdAETd/OWtXcw2MQpLzXH/+oWglvmKbrI/1
-	 tboW57cDcmUEDSQNDUxGQ0+K0hk32y2hpSyNKFM/6Ptloq+iHRheOb7Tmme3c2RflaC0T
-	 KiHVXODC+HjKo2YQWoojHoSN4hP0P+oYsJdIAHDFVimG9+F615yzXrNzSjqYRcQ35TO7s
-	 rk6nF9HwxIpMdt/tZj1GPTwbDrJdJq17ehV8d1Ux9rhlXDbgfC46XurzGfnKKm7cx8MPQ
-	 4lxUZVNFcz7EtaduCnANZaDbJYsOiIJxf127qxb5g1XhcITMyFV0Jfg3VITRWM3Gf0w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526436;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=XWFKifV9MfE1cSl9o4QofpDWFzZrBkZAUnrKSzLZIJc=;
-	b=0VW2Guevy5n2VdPLqTDNo0ZPeNvQhlwOvMaFdHE/Qjesw5Vawxy1wabJeRcAplLNC/rW
-	 SYv3A6ZbRnERbOG5Iw0UGsCXJeIi0jveAvfQ64I9+2n3L02WSWvNfc7mXRU6nb8LaPZaA
-	 Nz/QX2Ku/+x+0Ia3d4mvekkepcHpDaHlF7rxNh49a51DnzifrxNPpuJvIOhxCKVKJZzAz
-	 3Gt6uSqPwmFxGkOv+oPaW+j06waVKK7zCpin5zkCSIFQRMnOfzUee0XBDcnXce/l7qvRV
-	 luTx3Oxzs6soLLKuxR/L42CfAQaOU0NTxUBaikTesJzIYFcJtu7XiZA+4eYeHWBY+1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dyMByq1Z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797526596;
+	b=rZiOON6XuXgt5HfJ6SJWjoZ/fZRwXhm7YowN/S3zvGmMZ9Hqjvzz78uVjyOHa0iNFHHK
+	 nS4sYWekH5+NlBeJE0wGl+sN49qt+eH8tBzmFkdMp5NEGytS/lYpMu34FxtgOwpCDjvcB
+	 Tf3vvmsQhxRrnNHmKB6JzA0LyjjqpJgtsGXQxROzyo889gR5+33DnOtcYK+aHjDbLD9fa
+	 cTpOKCyJaf2BO3EvRz02RbpxI5/LlukcD4axGvyQT2suCBDXV1fRMravNFibQ55+jJb4u
+	 e4hWAvmxWSzBDm5L9fIwqGfLW80J1p9O6AyKk5VX3Rm3GFu0FF1HTj6tsMoZcXoLqsw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526596;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QevYETZltSOZTjubG6e9LV/aXr0RQ+d1nQZD1YUSbEU=;
+	b=wjWnyjJTs1cURTElXib5lSLIIcrOicLFW+1Iipjh9Tt0a9f0mVWpHvAhlWRq0LrH93AW
+	 018RXwwCONT/Qy9aevfNC3giQsY2N/yTgU5X8j3YABakeNhgwltBLpt7vUtrWW8/WdQRb
+	 Rb0rF9cqt4PDtCo6LGiJXEbzNdFKLvd9XaMCgiUTaJ7/+PqjXt6x4SMxzHQdfqmVdaJ6G
+	 E67iBO49yLIm8ATWJuQy5I7dd2HUt969nfcorZP1nzihZRv2mloiYIeiaIINEe9HOcnFD
+	 u4hHrqp2OnxM8SXqMwTqLtKU4ZzDfZHEgQdjur7j6nuaf/avWSsHIXqM8P3MgVvSsag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eu2XEuz5;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 526D8606A31D;
-	Thu, 17 Dec 2026 16:53:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 526D8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32A6D606A339
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:56:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32A6D606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dyMByq1Z
-ARC-Seal: i=1; a=rsa-sha256; t=1797526405; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=Ya/EOPCK/SvuLlwuusN1/BjeXvysQBjpDnvfrVGhY4PnU6PEyJWG+5DR1Jrcn84oqn2OBQUhXg/VB/kNQnrgmsiUxp62yiKcODnmPFt5/lLCZsieFyD/ixGedzYBNRLeLrOEvYg5DHqwviKCeRQQDS7joqJTKxQhSNXOl+wKDRU=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797526405; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=XWFKifV9MfE1cSl9o4QofpDWFzZrBkZAUnrKSzLZIJc=; 
-	b=FsD9FKYCixJAh3WNZOWse449tpW2aQovRnEN3g2979jsnW6MM8uz1OUAH62Qy6+dqq500ZYN+izYACMuqU4NEoSnWM2PDyOhYeT8gD/JZOjTrET15ZflWs7zwM5UosKVEjTsJ35RzFn1O51SrARjA2Jd3lNjQQcRoykdB6Y9wRY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=dyMByq1ZwPlUyzj2655AzMUpKcfO0L7An60cgCabk5w32pmMUDAFklabX8iN8IYAj+ulkH/2I9jrDbxzfWgXd8kfFY/RkXq8hvJlAdomM2x50tbKpJhA6EojJ79jBmiwgZ+lPGPV3EQ41axYX5nOrNdOywGeh9KGwFLtIq514wg=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=XWFKifV9MfE1cSl9o4QofpDWFzZrBkZAUnrKSzLZIJc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797526404219499.2942381625868;
-	Thu, 17 Dec 2026 08:53:24 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Matthew Brost <matthew.brost@intel.com>,
- Danilo Krummrich <dakr@kernel.org>, Philipp Stanner <phasta@kernel.org>,
- Christian =?UTF-8?B?S8O2bmln?= <ckoenig.leichtzumerken@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Boris Brezillon <boris.brezillon@collabora.com>,
- Thomas =?UTF-8?B?SGVsbHN0csO2bQ==?= <thomas.hellstrom@linux.intel.com>,
- Rodrigo Vivi <rodrigo.vivi@intel.com>, phasta@kernel.org
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- kernel@collabora.com, intel-xe@lists.freedesktop.org, stable@vger.kernel.org
-Subject:
- Re: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during teardown
-Date: Thu, 17 Dec 2026 17:53:18 +0100
-Message-ID: <LbUgZsVORuuoWKAUIr3UGQ@collabora.com>
-In-Reply-To: <6c68cc7bcafc3463aa01aa9d26d6a11d578a356d.camel@mailbox.org>
-References:
- <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
- <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
- <6c68cc7bcafc3463aa01aa9d26d6a11d578a356d.camel@mailbox.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eu2XEuz5
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33fb4680717so23115eec.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 08:56:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797526595; x=1798131395; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QevYETZltSOZTjubG6e9LV/aXr0RQ+d1nQZD1YUSbEU=;
+        b=eu2XEuz5E7YTA8sf5Tg3TZu6IlbebtScCqpY9FXLO45yVogwUTHYeAnbnF/HXasmo8
+         O0/IJ7X1x1MlWwVHMVWvlPpwH5pEZFo4aUJU4jgqyu25jI+4gRkTsvD/PytLdye6Z9uX
+         Wv/i30N5zXtoB4CuRaiW6jvx3I06k7yCOYLzXssFtT9upw/fZHiJLcJ3FAM9M0kqpDQQ
+         lihRXu28L39hhuHrxGQcS4G3v1foxJqYzFwN3Nylmkb3hpOBIMVLNw1uSkgHIjIimL/f
+         f3iY8YjSRsHBE8j655gWQAvr3AFuV6UJ4Jn80TIo5/3iByiYIRHtzG1K1+OWJGPfeob0
+         pqVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797526595; x=1798131395;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QevYETZltSOZTjubG6e9LV/aXr0RQ+d1nQZD1YUSbEU=;
+        b=Z33cwBcCxepllcj6+hPDx4BaOfrs7JY6KddWPCh2L3nm1k9S9HWOSYvUqF3nlkyb0J
+         q3buTwhJXEjwkRYrUx3dfS/JxtcQLgkIyd+ZnGD7aCe+1TNBzivBDgIDo3QKKabvN+am
+         yu8kyVaS3kiMVkzQhnuYj+Bub7N6glho4St/l/jn7LlB5RYpPs6kETXRm3FVOGGOqHm9
+         Djgisdi25d2vUB20knDazzvggVWxLoN8g4Y+sPhfCWEgKvxnvF+ucwdGpmc0+dqQIH1/
+         mYpSO7iHnrGYJSeowgFfdMlghJwlqWvPP4JtW8jOIMASH3t5wA1fnGZgjfRIiEtkro6e
+         jNSg==
+X-Forwarded-Encrypted: i=1; AL+hErFCostaWUlDmT/H7vr//Qt6T3RRfT1otZaajCr4PleC5/TRrAUhzOP8AMaYnz+Kj9g0QDmk/Ic=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFr+BYCAm0rWLo+Z9um5w2uHKdK/pT8xKxEjmyZk/y5sKN+CLhR
+	zEzlxWvAhJlJwDqZz2GqUb2XRZuQv4122pAaCmpIrjjvMWxid4u/5OIV
+X-Gm-Gg: AZFdTZey0+wVwIGG3sIQS5yKqLCI57eZF410VJP/PAa8ePdmohxtd/c1vh7UUZaIaCo
+	+Sz+Ag/TEWPcWP1iDg8jvQJ18dnFCPviXv0ChNfriGkReE2K3Mm3niqpYKAegR0cVuUC736YJOy
+	xt2leibo5f444hHBBRo6diwMZSMUe1raZUW5/5DmnSC5R2Rn3nutj+h7kHZwnPPcAsxvmM9ZqSL
+	XFakLUBbGFJcCC94R/KHzySJD/YoStOBcCvdq7GbnJFaCAD/tWGMqsMZ99kyO0e+zgaxIZZvIj2
+	xyWrqBCI327eexf2EekAsGQjSEQ3nXmz23pY95CmLrqAcTq2bp/iA7v9KV+as7nY6byc/yyiWji
+	Us/ekWYbtP76em0Kiqm7p3CcJt8J/SGzaAxccfoPns/INo46FuQRyW1H9AMTiHENn2c51aOW274
+	q/MR5+NbZMpC0Y+w3/Gg2lg1NL5+gkb9Vs7lz5xoonWHiQ/nE5bBHChExGSdKOKUB3cLizhH0ra
+	mXJeSY6OhhcYYIaUeDVjczKjfcTwAG6RcLe6sTQ0SoIzslGZNo2dTyB4UNMuFBa6M8ykITqXsj2
+	V0z9pPiy1zrryc9x/RlCAZjVqSiDYdI8Ki9Advx+enmA4qZ88tU+3wmW9mY=
+X-Received: by 2002:a05:7300:6d06:b0:38a:6aa7:1523 with SMTP id 5a478bee46e88-38a7259e581mr3535468eec.8.1797526594878;
+        Thu, 17 Dec 2026 08:56:34 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm23551497eec.13.2026.12.17.08.56.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 08:56:34 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Ricardo Ribalda <ribalda@chromium.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>
+Subject: Re: [PATCH] media: uvcvideo: Fix lock order inversion in uvc_ctrl_add_event()
+Date: Fri, 18 Dec 2026 00:56:27 +0800
+Message-Id: <20261217165627.3974530-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261217164831.GF3225@killaraus.ideasonboard.com>
+References: <20261217153434.3949054-1-xyangxi5@gmail.com> <20261217162948.GD3225@killaraus.ideasonboard.com> <20261217163748.3968953-1-xyangxi5@gmail.com> <20261217164831.GF3225@killaraus.ideasonboard.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,243 +102,18 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Thursday, 17 December 2026 13:54:11 Central European Standard Time Phili=
-pp Stanner wrote:
-> On Wed, 2026-12-16 at 16:51 +0100, Nicolas Frattaroli wrote:
-> > a single atomic register does not a mutual exclusion primitive
-> > make.
->=20
-> Hm, what does that mean?
+On Thu, Dec 17, 2026 at 06:48:31PM +0200, Laurent Pinchart wrote:
+> I don't take LLM-generated patches that have been tested in QEMU only.
+> If I decide that this problem needs fixing, I may submit a patch (that
+> may or may not be similar or identical to yours) without crediting you.
 
-That making pause_submit alone atomic would not fix the issue with the
-approach taken in this patch, and the SRCU is needed to make sure any
-concurrent starts that haven't seen the new atomic value are done.
+Fair enough. For what it's worth, the bug was found by static lock-order
+analysis, not an LLM, and I used QEMU only because I don't have a UVC
+camera that generates async control status events.
 
->=20
-> > The effect of this is that work_run_job and work_free_job could re-queue
-> > each other. More pressingly, work_tdr could restart the wqueue entirely,
-> > as it might trigger a drm scheduler reset. This means that during
-> > drm_sched_fini, a late running timeout job could re-start the work
->=20
-> s/timeout/timedout
->=20
-> Important little difference :)
->=20
-> Or maybe better "timewout worker"?
->=20
-> > queue, queue jobs, and cause a null pointer dereference on sched_rq in
-> > the work function.
-> >=20
-> > To fix this, use SRCU as a handy way to define a critical section during
-> > wqueue_start which teardown can synchronise with. pause_submit is
-> > replaced with a "running" atomic, which can emulate both the old (but
-> > busted on SMP systems) unbalanced starts/stops behaviour, and serve as a
-> > teardown flag during drm_sched_fini.
->=20
-> I would cut the "emulate" wording. It's a more robust replacement for
-> the old mechanism.
->=20
-> > To initialise the SRCU, the drm_sched_init function is lightly
-> > refactored. Doing a debug print during -ENOMEM is generally agreed to be
-> > not very useful as the print itself will also be unable to allocate, so
-> > it's removed altogether.
->=20
-> The print tries allocate?? O=C3=B4
+Handle the fix however you prefer.
 
-AFAIK generally yes, kprint may allocate. I've been told off before for
-having them as part of -ENOMEM paths for this reason.
-
-> Maybe this could be a separate cleanup patch. Tvrtko has sent a few of
-> these in the past.
-
-In my opinion, it would not make sense to change the wording of the print
-in this patch to not assume ENOMEM, just to then get rid of it altogether
-in a subsequent patch.
-=20
-> >=20
-> > @@ -1223,13 +1230,17 @@ void drm_sched_fini(struct drm_gpu_scheduler *s=
-ched)
-> >  {
-> >  	int i;
-> > =20
-> > +	atomic_set(&sched->running, -1);
->=20
-> The semantic meaning of -1 did not get clear to me.
->=20
-> What do you need the third state for? Shouldn't true and false be
-> sufficient?
-
-No. We need to ensure wqueue_start does not see running=3D=3D0 and decide
-to restart it, we need to have a state other than 1 and 0 for the
-cmpxchg to do its job and return early on starts where it's already
-started as well as starts where teardown is indicated, but *not*
-return early on stops where teardown is indicated (but return early
-when it's already stopped).
-
-So, for wqueue_stop:
-=2D Entering with running=3D=3D0  -> exit early without touching queues
-=2D Entering with running=3D=3D1  -> normal, disable the queues
-=2D Entering with running=3D=3D-1 -> normal, disable the queues
-
-and for wqueue_start:
-=2D Entering with running=3D=3D0  -> normal, re-enable and queue
-=2D Entering with running=3D=3D1  -> exit early without touching queues
-=2D Entering with running=3D=3D-1 -> exit early without touching queues
-
->=20
-> > +	/* Wait for all concurrent starts that haven't seen the teardown flag=
- */
-> > +	synchronize_srcu(&sched->srcu);
->=20
-> I think the comment would be unnecessary if 'srcu' had a better name.
-> 'is_running_srcu_syncer' or sth, and running -> is_running?
->=20
->=20
-> >  	drm_sched_wqueue_stop(sched);
-> > =20
-> >  	/* Wakeup everyone stuck in drm_sched_entity_flush for this scheduler=
- */
-> >  	wake_up_all(&sched->job_scheduled);
-> > =20
-> >  	/* Confirm no work left behind accessing device structures */
-> > -	cancel_delayed_work_sync(&sched->work_tdr);
-> > +	disable_delayed_work_sync(&sched->work_tdr);
->=20
-> Is that change for performance reasons? Has the comment above to be
-> adjusted?
-
-A remaining job that has been woken up in the line above might call
-drm_sched_fault asynchronously, which mod_delayed_work's the work_tdr,
-which in turn re-queues it. We do not need work_tdr after this point
-and most definitely do not want it running, so disabling it rather
-than cancelling it is the safest option.
-
->=20
-> >=20
-> > @@ -1314,9 +1327,14 @@ EXPORT_SYMBOL(drm_sched_wqueue_ready);
-> >   */
-> >  void drm_sched_wqueue_stop(struct drm_gpu_scheduler *sched)
-> >  {
-> > -	WRITE_ONCE(sched->pause_submit, true);
-> > -	cancel_work_sync(&sched->work_run_job);
-> > -	cancel_work_sync(&sched->work_free_job);
-> > +	int ret;
-> > +
-> > +	ret =3D atomic_cmpxchg(&sched->running, 1, 0);
-> > +	if (!ret)
-> > +		return;
-> > +
-> > +	disable_work_sync(&sched->work_run_job);
-> > +	disable_work_sync(&sched->work_free_job);
->=20
-> In JobQueue we do a synchronize_srcu() here to ensure that everyone has
-> seen the update. Only this way you know that all workers have really
-> stopped once this function returns. Why is that not done here?
-
-It's not a strict requirement for fixing the bug. A start that is
-concurrently running with a stop will either cause a bailout on
-one of the two at the cmpxchg stage, or it'll find a sequential
-point at the queue-internal enable/disable accounting. Knowing
-whether all workers have stopped when exiting the function
-requires mutual exclusion outside of the stop, e.g. the
-synchronise_srcu() the drm_sched_fini does after setting a flag.
-Even if you synchronise_srcu() here, doing
-
-drm_sched_wqueue_stop()
-if (!atomic_read(&sched->running))
-  do_something_assuming_stopped();
-
-is a potential TOCTOU bug. Similarly, omitting the if condition
-and assuming it's stopped also doesn't fly. In both cases, you
-either need to guarantee that nothing can concurrently call a
-sched_wqueue_start(), or do what drm_sched_fini does, which is set a
-running state start can't undo and then synchronise_srcu().
-
->=20
-> >  }
-> >  EXPORT_SYMBOL(drm_sched_wqueue_stop);
-> > =20
-> > @@ -1331,9 +1349,13 @@ EXPORT_SYMBOL(drm_sched_wqueue_stop);
-> >   */
-> >  void drm_sched_wqueue_start(struct drm_gpu_scheduler *sched)
-> >  {
-> > -	WRITE_ONCE(sched->pause_submit, false);
-> > -	queue_work(sched->submit_wq, &sched->work_run_job);
-> > -	queue_work(sched->submit_wq, &sched->work_free_job);
-> > +	guard(srcu)(&sched->srcu);
->=20
-> What does the guard achieve here?
-
-It allows drm_sched_fini to synchronise_srcu() to ensure that no
-drm_sched_wqueue_starts are occurring that still operate based on
-running !=3D -1. It is *the* mutual exclusion primitive used to make
-this entire thing sound.
-
->=20
-> > +
-> > +	if (atomic_cmpxchg(&sched->running, 0, 1))
-> > +		return;
-> > +
-> > +	enable_and_queue_work(sched->submit_wq, &sched->work_run_job);
-> > +	enable_and_queue_work(sched->submit_wq, &sched->work_free_job);
->=20
-> If you unconditionally queue the workers, as we used to do, then they
-> will always see the flag in the right state. workqueue ensures
-> ordering.
->=20
-> Right?
-
-The cmpxchg here is to make sure enable_and_queue_work isn't run during
-the teardown when running =3D=3D -1. In sched_wqueue_stop, the cmpxchg is
-for making sure we don't reach a disable depth higher than 1, which would
-change the semantics of these two functions if we allowed that.
-
->=20
-> >  }
-> >  EXPORT_SYMBOL(drm_sched_wqueue_start);
-> > =20
-> > @@ -1345,7 +1367,7 @@ EXPORT_SYMBOL(drm_sched_wqueue_start);
-> >   */
-> >  bool drm_sched_is_stopped(struct drm_gpu_scheduler *sched)
-> >  {
-> > -	return READ_ONCE(sched->pause_submit);
-> > +	return !atomic_read(&sched->running);
->=20
-> So how do you interpret -1 here? 0 and -1 are both just "stopped =3D=3D
-> true", aren't they?
-
-I don't think anyone should be using drm_sched_is_stopped for any purpose
-other than personal amusement due to its inherently race-y nature. If I
-change this to "return atomic_read(&sched->running) !=3D 1", that's equally
-incorrect, because during teardown the scheduler may either still be
-running (we set running=3D=3D-1, but wqueue_stop() hasn't been called yet) =
-or
-we are actually already stopped (after wqueue_stop() has executed).
-
->=20
->=20
->=20
->=20
-> But in general we're going to the right direction here, thx for working o=
-n it
-
-=46wiw Boris disagrees with the direction, he pointed out that since wqueue=
-_start
-can never make the queue disables less than 0, a reordering to disable work=
-_tdr
-before then disabling the other two work items such that we know we're one
-disable above whatever the driver is doing with wqueue_start/stop is enough.
-This would rid us of the need for srcu entirely. That's an alternate approa=
-ch
-that may ultimately be simpler.
-
->=20
-> Philipp
->=20
-
-
-
+Yangxi
 
