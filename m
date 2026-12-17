@@ -1,99 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510963;
-	b=UlsJ6c9riAWXZA0mcsLUGIdj0nO3e7rASFjqiJL+9N0Krx5LHPZf6rB8scb4R1Ltdir0
-	 eFogLJ9lGBxIgNCMA5RfhH0Zd85H2Oq0ozGrEH12DcfVTshbsxKkfS2A6YWRmJTT6crQo
-	 wZ6nnK6Ne4K2lYgJxVn8qgF9UYcazYoTRRXsPW2Ulahx0gs/6n4VourNMz4paw60WexBc
-	 hyQoxVW5am8qLvHtbCrAAz39kR/kn1n6DLrqvUQETCDHH/1LKlH23MqcZBT7E/a1AZPuy
-	 TMVDAPaSxWo4lXPON6nYhGD6vlUGm2J0wGC1bDCDgIuMknFXWAxOu6Nx3SK+EWwSKGA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510963;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.82.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797510978;
+	b=gbp0nF7wis0ub1yOxVGC6n7EvRXPqUTR+GBVUTdTxqyOQ6r3nJ/n2gApi8axmg0SOfV8
+	 DYslo8qj6SuRNEgQPm66mksNyygU/Q9StqK9GtwMXXXO7JGuPoOAD3F6QB3UJo0Bti91j
+	 XZ9yivj8DC74ASClk8xsffJJBxmKYfRccUxdPedbCKSeR+KXd5hAnmTdAQfWEcNzm2Pmu
+	 zWX+Qq07DFTn3p+fIFlbirEPMwSWeitXyyboFQJwivWYfFboKk9us0usrJdKDeH0OpGlo
+	 RECCWFp9Qr4RI1pgw4ug7Z4SySxQSB5H4EA5Ghuldaib8Y8vkNgMUH4Xki68GYTgJeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510978;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xKZP/2Zqwakg+JOgLx0DxhneSmBEG5E57rGwWQJdcVM=;
-	b=eVtovC5L+GLmExMPsjbsiou9fnQbKKlz9wJvY3s/tkZWdgkty70A4UlSdMmyarIjHIFS
-	 wrayGSK5GLZgv6dA97+00X6BPVQsFWy3WDdTfMsz5klcw524CnsqdsXfHowFCww6P34Uw
-	 2lYVHrMCCqAxjkngqH8RyTUww1p+UVaJwXmtUkcRf5LO0ln6cBgUzaCynf9XX9dIjJVuM
-	 3TLIIQIISloAZA1slnJ9BexD+IAKTQLHIk66vbYAXWVhmfC+mtczQOzEtXufPALHEZxld
-	 tvIM5P9HrRiQz6KpiYoYWxH5c/ieYV68ht4Af+PjrvTrNCiX7KyRpxgBeo1v7whP9yQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwD6rXfD;
-	arc=none smtp.remote-ip=209.85.210.180
-Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=/qMmxd2B70ig656uxLSxsFSVfUSdu2kMtDLApvBh1VU=;
+	b=qgnyvdAlA2MNTPd0YxI+SO9znrbYNUhtIxWqoLVPZSDpd2P0QHKcmKoReGmc2suGwICz
+	 5rpG3w7VY/Fc1s5zkKh6+4oaFFUhx1+kgkxPCE7WayRioI3VzZcxlLSOToEDrfKOdbXhJ
+	 hDzoHPmPfJS7SjkfposcO1lqZ3W+2kfXHorKdR3fmzE/tW7x3vT0f8s1ts74l29qUeoS3
+	 zCO25c0qlTfRnKi1hdV0qKkLjN+3D3OQB64kcwb8wlMMlwybi1VxPrGy+xrle/Z8NkiAs
+	 Tf2Rca0XH50kR3YpBRiQTmLd2u/+niTNH1gmOxgOsvdjYlvjIywuQ7QadU/oh1YKAPA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=0x0f.com;
+	spf=pass smtp.mailfrom=0x0f.com;
+	dkim=pass header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=tTvRct8G;
+	arc=fail smtp.remote-ip=74.125.82.45
+Received: from mail-dl1-f45.google.com (mail-dl1-f45.google.com [74.125.82.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 125C3606A323
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:36:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 125C3606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF989606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:36:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF989606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=0x0f.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=0x0f.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IwD6rXfD
-Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8c4cc85a315so481685b3a.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 04:36:02 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=0x0f.com header.i=@0x0f.com header.a=rsa-sha256 header.s=google header.b=tTvRct8G
+Received: by mail-dl1-f45.google.com with SMTP id a92af1059eb24-1b6202bd026so397255c88.0
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 04:36:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797510977; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WPfdEZTdmo7XkGYRJoM8Ly98gnY9drdoXfqrxJjBNCc3bM5qccmXp6FpJ+0PB0OTxl
+         JeLO3KsHEN1FUq59VcS2vs9r3b1VQseNKH4xo/vRL0hND31SajiESf5TXweH5khKR4Lg
+         U9dRs6SX1uv18ddtqvOC8PfXj8ioOwHevd0Y+C8PWbHMcFYON+o8irM3QiEgLyheXjAC
+         UN2qg/5nqzZDrQIFDElk8GKEZ9VK56ry6FlXNw4NGjbZlyAr+gav4dFDGRmauvnVlfjk
+         TQm7D3PQ0C/CMGBA3iLrod/csdTcSeEt390/ue9v3k34w4cEkVh6/h/0deEWV3zqs/aM
+         eX1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=/qMmxd2B70ig656uxLSxsFSVfUSdu2kMtDLApvBh1VU=;
+        fh=tk39+Jx25B6tYi3e1ffLSl++cBxVEsVPTjwSHSJ7CRI=;
+        b=QlpnhOQ1GuidU84U3geJBhv8IDqYYNaqG15Y7S5rBWj/webd1i3kue39UR7nYMai/W
+         LqkBNf5f/efLNueRL/CBZYay+wM+KyW8QNQfWkSw/LgdvaNtATE6fur5Ra1Ne0yIs5m6
+         IzfTOj2XZIeXQ3DcLEz4j6ht95276vSMpb5t7Lsr3nFCa+4sngYDNJQN00zzFwd3OufI
+         cJx3OcJ9b/Tey0EsshEXJ7cAFCeV9gqK2kkLlk+TgNMuy0A6sYdQyOVy6S6A28EKADdc
+         aGxeBoNAPbg0QTsRFOw2M+2dNIm2tq7nDxfmDvgwYx2INcLsLsa8idv66m0ScgvzFB6W
+         VKuw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797510962; x=1798115762; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xKZP/2Zqwakg+JOgLx0DxhneSmBEG5E57rGwWQJdcVM=;
-        b=IwD6rXfDKz1SoLHUgxRS8n9OSnpDJqYhT+hJqPKhEFXyfISGU0UJHAP9e85Ui31rQ8
-         c9xOx/oCvgPUYZM+wiHfQT6FuZGf3su5Mjm9aOe8dvnJLVG8dMzBxKyZxjww8EbECmfp
-         cRabtyiSFFn4/jrmCHUw1/nHCfGRR8YUPgQeHitExZIj0M4vnOwePdWtb/Eu8GhYSJLM
-         Zrxh3fI/A9lEK8P+QVjBI52rvwLnIwwTXB+XomhanoPFEhmtBrppiAi91hQQ6lGYVD6V
-         66blsocBq8j04xNQ+WPK7Vxv5ThXDY4ceYBaQa0gBZlNJgsYTXnkYjb6e1jLuWVKF7QB
-         UCUw==
+        d=0x0f.com; s=google; t=1797510977; x=1798115777; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/qMmxd2B70ig656uxLSxsFSVfUSdu2kMtDLApvBh1VU=;
+        b=tTvRct8G2EFU4R/NM64BhRbH37w5EvBxSLboxjcvMWdPtHDi+/b3wu9VYLnk88jB4R
+         x38Na+dbaVh0VQoLn0tWWxfZK6ylwe1CpIjPSdSC5DSEW/2CVP1/tersprxbTfcxjWuf
+         UoecS3DDwoZFvR2v1i+tCDgXOcNSj9jLDiI2U=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797510962; x=1798115762;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xKZP/2Zqwakg+JOgLx0DxhneSmBEG5E57rGwWQJdcVM=;
-        b=nR35XGHjZO5uPgDke2qg+9bUnTXLNu5Ek+ZZQPmtwlCYo2TkL7uJdD2Te++ynkhWsV
-         QfZJjzAg7GDuu9XJaq2KOj0C8H9j4+Qxn3qBa1/Ywtl8YX+9VuFA3CsyafAdXb8qTb/d
-         5H03HM1SMlqAlD1g0jjAiu41snmaszXfXpXgnp+aVp5Zuc6krGonKtjQaW/xGLm8JAyR
-         7yFYwu9vyhyPDzyN1MiVWwap4di4b/dvYVb8v3lwtEqtynoP9zGshynRSqmXLAjG0kuT
-         nIO9CYH8lxWwsdpWpwSH9US7cERnNNvp1mv7kFO3/cfDUure1djCtBywA1ZQo1NCBBbC
-         XYKQ==
-X-Forwarded-Encrypted: i=1; AL+hErHiKEfpPDzPvYyMZ88C+DRAn5/ZsDsk9WGtfTMdXQZDWeoRu4OP0+cQOi4KeCe5PSuFY+D8++A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEg/eyxkc/SN910qXpnqeA8QSg3MSxT5Ow8XS1m0ogyhtG98Fw0
-	tk3jKKK61vnZyoK8W4Xki8hnAxyTts0q5NHorXJxpt/bvjaqwziDwVl7
-X-Gm-Gg: AZFdTZcSMxfHjBhVALgPDc75ge8XRFimoW9iHaPRxr6+jboH32/ITCQsOHa3PJxdoXN
-	FoP3I1uzyJ6G6c48ACSsBLXYUyr1Jqm0Zj2I7yCCkgXmDubdXkK/hLrb2PFp0j95VTbyiHMb7eS
-	xzidPlh4FSXPHgLrgUvA8A9SvDpklbdED6xxyLy7IpEInWQwBTprSVSO27EHQdU/54/La46iSVn
-	y/disSQ1x1hPyCOK+gsmyF7Lo3W4LbxT7v47/gZlZPzJDvqbKGq5hI1qoM9nlJTfAfXZAKG/8up
-	rzALwuPkiebqo+SzaXY19bLYTSKdK4lJnSl7D5jg+TLV6qRI63EMIXdvX4UnmX0E1iLwG2S80Ct
-	lP6w5FBLumI/hI7oa8WN7hSHOQVjHtbmE+afpElmRgajk1jgmuyZzhA7oWIIRs06Now8Ct5ssmm
-	wwgiUpbKIV2xQcA0RBNQTPAYsyLg1/1fhEo+yj+mZEzzwZyAbLspZcoOv79WV9D8tEYwNmwpgYJ
-	TnyByoHjlxFGx5vIKMt7uYBxYuM7yuObG8Dp/F71jtrhHrgaDyNW3HDOHLrX+AcLGlakVwuxnwB
-	mhnD6zMiyTi+TM0/kSEPA6lTFuNZjxwFtxJGCPZVKo3Zm7rKYKInjLNY4ue/qB3GDlRh7u7swNR
-	FOKKJs9HICd1/P0xVm1fr8ZqTWSqH
-X-Received: by 2002:a05:6a00:14c5:b0:8ea:b12d:52d0 with SMTP id d2e1a72fcca58-8f213086590mr1470980b3a.49.1797510962251;
-        Thu, 17 Dec 2026 04:36:02 -0800 (PST)
-Received: from localhost.localdomain ([112.158.192.173])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608bf89sm8221241b3a.1.2026.12.17.04.35.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:36:01 -0800 (PST)
-From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	linux-arm-msm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] net: qrtr: don't flow control messages to the control port
-Date: Thu, 17 Dec 2026 21:34:39 +0900
-Message-Id: <20261217123439.2226605-1-hyeonjunhong330@gmail.com>
-X-Mailer: git-send-email 2.34.1
+        d=1e100.net; s=20260707; t=1797510977; x=1798115777;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=/qMmxd2B70ig656uxLSxsFSVfUSdu2kMtDLApvBh1VU=;
+        b=tos0q8jiCoju6llPX3t23JSET0QbWCZYd316xpygWgSdRWhLG9ME6i2/oYgQtgVkvM
+         c5dCnn8t9Q+kU8MNKt0yXImVB+APinxSgeJU9hMQD6t78AJYqr9BLl3U5LTyDMb/KnVX
+         xh0Obhr/YCnHpeA6mJpZ7w9TLkQh9GlPVuc/fe3sWsGaKnZ6H76QEezBTft27/jFIt0L
+         51BFwc6+su8oh8z5Zc3Xagz+xC8I/HbOcZPInxNEWQhQV9yPqVRTOyH57rRk+Bz+CqbU
+         J9Mfl6IZlfGlfiVRZNRMVxFZvcy9RoIbEIZWoljoltYJxuDw//ja1vo7nmZHsOhbC7F3
+         BCiw==
+X-Forwarded-Encrypted: i=1; AL+hErHh15oNa7X6fsBM6GjPZi4OCJ2JCRtaugUqT8/IBqQkrcAolqufkH9muzOADgPf9GE7i2vEwoo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGVolg/a/Drv5UiCn5EF9tyf5v1TM5SYcDPKzJ+W2xfzWz29ei
+	0UpPicTLQrWnlkyt7LQ+E8VvnpZv8ZnwejW0EXJfkMORR5S62ON6HK3hJmoXgU1xbWy+u2zx06X
+	Y5yTi2XQILvwEjtNmH/UvjIwGjDVOxupUd4UIVTx3A5q8CIgtiO1wm+c=
+X-Gm-Gg: AZFdTZeIi2K3wuyj/ZxyYPfzX9z+PQkXBZ8t7Nlcx5Ld1x0eBuxxeXsBY/WUD2m7J7y
+	xQ8ZvK/pyvBaO2LkEZDUYCvVA5mCaLrPfu3w0FLJL1DB1cIG4oO0VDb7JrmSs40wIouFZIQ94ub
+	5aoDcX7OO0mQ8BeVdWdeH3VI9UjEzyuZUW6tlhuVPkiwFQ+ibH+lpJH1WFDAFZJRP+/FP1JhoBE
+	2SzWmJMquHvxqVlrJR3asJq+1+n4JE+q+k5DPcThGAfDG/9HRKfDNF0f1kv5F8x3gNfUoGIUgoc
+	ze++HSXx/pVz4tBbC8EvxBK0mSMJlhYhAgyP2HDsQB0dqFjczRq5YuYiKCYzWm/Zy7RYntR4NnZ
+	LDoVRuXtzoPiWLkh0S7G9wyFapFGOp7U+OFCvan927v+9T8IRbRQqNYyqCmE=
+X-Received: by 2002:a05:701a:cc5e:10b0:1b2:6b17:28e6 with SMTP id
+ a92af1059eb24-1bc09e4876dmr1456159c88.9.1797510976995; Thu, 17 Dec 2026
+ 04:36:16 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,69 +100,29 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261217122518.1587192-1-linux-dev@morknet.de>
+In-Reply-To: <20261217122518.1587192-1-linux-dev@morknet.de>
+From: Daniel Palmer <daniel@0x0f.com>
+Date: Thu, 17 Dec 2026 21:36:05 +0900
+X-Gm-Features: Aa3M54q-1VQw10YJ-2T3zKcNaZq45oVUcbRbCyGi2xWMA1hbHbW1aO0Gv3AIGDQ
+Message-ID: <CAFr9PXmFag0S02kRssZyejamCKD8G8UWtsD2OoXbqERPw82jeg@mail.gmail.com>
+Subject: Re: [PATCH] m68k: defconfig: Enable CGROUPS on Amiga
+To: "Steffen A. Mork" <linux-dev@morknet.de>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Any local socket may send a datagram to {QRTR_NODE_BCAST, QRTR_PORT_CTRL}.
-qrtr_bcast_enqueue() then calls qrtr_node_enqueue() for every node with
-qrtr_node_lock held, and since the sender is not the control socket the
-message has type QRTR_TYPE_DATA and goes through qrtr_tx_wait().
+Hi Steffen,
 
-The flow is keyed by the destination the sender asked for, but for the
-control port the header is rewritten to carry the node's own id, so a
-RESUME_TX from the remote is accounted to a different key and the
-pending count of the broadcast flow only ever grows. The 11th broadcast
-from one or more unprivileged sockets therefore sleeps in qrtr_tx_wait()
-with qrtr_node_lock held. Until that sender is killed, every other
-sendmsg() to a remote node blocks uninterruptibly in qrtr_node_lookup(),
-and so do endpoint registration and node release.
+On Thu, 17 Dec 2026 at 21:25, Steffen A. Mork <linux-dev@morknet.de> wrote:
+>
+> On Debian/Sid, systemd is the preferred init system.
 
-Skip flow control for the control port. Control messages sent by the
-name service are already exempt because they are not QRTR_TYPE_DATA.
+Not strictly about the patch but is that usable? I gave up on debian
+on these older machines because even just running apt update was
+painful.
+My amigas, sparc stations etc are all on buildroot.
 
-This was found by an AI code review agent (Claude) reading net/qrtr.
-It was then triggered on an unmodified kernel in QEMU, with no fault
-injection: root registers a node through /dev/qrtr-tun and completes
-the hello exchange, an unprivileged user sends 11 broadcasts, and a
-sendto() from a second user to that node stays in D state in
-qrtr_node_lookup() until the first process is killed. It behaves the
-same when the tun peer answers every confirm_rx with RESUME_TX. A real
-modem or other hardware endpoint was not available for testing.
+Cheers,
 
-With the fix 40 broadcasts return immediately and the second user is
-not delayed. Flow control to ordinary ports was compared before and
-after: with a peer that sends RESUME_TX 25 of 25 sends complete, and
-without it the 11th send still blocks. The reproducer and the ordinary
-port test give the same results on 6.12.122 and 6.6.165 with this patch
-applied.
-
-Fixes: 5fdeb0d372ab ("net: qrtr: Implement outgoing flow control")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
----
- net/qrtr/af_qrtr.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/net/qrtr/af_qrtr.c b/net/qrtr/af_qrtr.c
-index 45cb8e8c36ca..a3c5917150a8 100644
---- a/net/qrtr/af_qrtr.c
-+++ b/net/qrtr/af_qrtr.c
-@@ -275,6 +275,14 @@ static int qrtr_tx_wait(struct qrtr_node *node, int dest_node, int dest_port,
- 	if (type != QRTR_TYPE_DATA)
- 		return 0;
- 
-+	/* The control port is not flow controlled. The header carries the
-+	 * node's own id as the destination, so a RESUME_TX from the remote
-+	 * could never be matched to a flow keyed by what the sender asked for,
-+	 * and broadcasts get here with qrtr_node_lock held.
-+	 */
-+	if (dest_port == QRTR_PORT_CTRL)
-+		return 0;
-+
- 	mutex_lock(&node->qrtr_tx_lock);
- 	flow = xa_load(&node->qrtr_tx_flow, key);
- 	if (!flow) {
-
-base-commit: 08d0d57c8b4e3bb880f959d2ef94c67d4cce8a40
--- 
-2.34.1
-
+Daniel
