@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536757;
-	b=LVrsfxfAIckZ8hKBLcI2C8lFCx4YOHSZXH/2dWGvLVEGBXZ+zStaawHwF9K6+FOCmISf
-	 76TbKilM7P/XzEAYQOkm/0YHyobuuOhu5lPOaH3/WRGM2fBsygfBSzKV+Jc0ZC/qlmmKF
-	 /KJSrr5mGwjUErjxfBI7bpgcTZrogc8PLtB3bghFKVUG955GwHUUfL/Y+AqsGC/3Bozb1
-	 vwbVB6Hk5tksy0CVxOtTN0PdYqUtq8PaJiNPGjlSpI4SHW9JZ2KyY9DG4876Tmvulis6i
-	 r1iGnaZs5Jbfqgbb2qfdgk7BPUrAq7okgvsa5hw9rQer44GDM7Mgyb3D2Wc7fSYXASg==
+	t=1797536779;
+	b=Q8g+EVvfTSfMKWfirJCa6KwKLQL6Za3VlRkQxljUJHJilonOCQX0hGrF5PlJdD2ajEpz
+	 m97kQTWqj3Q7MBFTjqfrpO0QibGl+27vE070xqEGcTUluBHzQd2No8nkNgm1M40iSMWu2
+	 CD+wZcPhPmcVfHYdQKgydrxH2nKJqe/8fPy1dGJf5QVwcWkD92HKeVrC0RoddOL7qG2vU
+	 EfPG6Y+bkpZ7WK2l5Az5Wc1zPu9O5S+kH/yMr1YU72O0ObOmPPHMAdB/87OYWRyikIoM8
+	 sCbBZkt/oXU9rUO1NGUQ58TFlccMs9IF/TUNq+TAUCpiFy1Fz7L5RWnG1W0aP5ipOWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536757;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=78CToNKwnQAm7ZN7Y+85/UEx3ltwZDSknHGj2Yr0fFc=;
-	b=Mwhfc8THlTfpduJXBgPAZ02u5nNbrZrjZe3b5T6EmqiGICyQlgRn77fFKIw7WkQPXja2
-	 +lvCQXq5WsiuBqZQEq7WR1i8+BU95ewCKV1e7bDGeNnwLYAyNbtY6PqJrunF5kbZJpL5E
-	 IX+MZ3txEbfA94cEvkV8ifgCuHSUv8PpoiWNecNUkebSSJrEcJVumV+cyNfzEKM9fD8fp
-	 FhXBRA3CeZYnkinhGnJxfv2oyTceOv7uB3IBgk1NODu8llatx3UqWxfPQpIvtHnVWD2UW
-	 +NoXQEfXwKa1mt7iWjnBkYyR/gU9UsCQ7qs0y5m5xhRj9Uk2zuuKA6GRLsb6vKCkuuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536779;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=Mk65e3wDX6fOJa+Ls44YQsZ1TLqLNOmm7U0cHtmBQm0=;
+	b=RkXNY92os/SrCwxc6lMv+ts32DSQ+vZmJWvUiXZVcScrxA6ZtK4sqSO0EblPCQGoQfh2
+	 B5n6kfHp80IL4OxywWigUUOZK77VxGh5d7wmrPPULcVEaEXa8ei2IETbSEONSlA/NKhFQ
+	 tfA5oWSKiuecHMfrxTnR9xkHI7mro3QJEX7F6toLWzurgBhBLRBRZ7Cdajdv2hrVliNJT
+	 atko4sYnvclXrXfltZ0w8274xjzz9EZAw1lKad1qbDUNPM7odHGEVJf6mFiBSdtWWLWoz
+	 E5ov7bnV/cwkMgnDgpUw4e3Bm1Us2gve7GaITkNTcrcCGIVxeI61/uT+Joyqi+eNsSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BW7detuy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=hSIKc59Y;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BDC5606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:45:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E6D606A31D;
+	Thu, 17 Dec 2026 19:46:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E6D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BW7detuy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6269A1F000DE;
-	Thu, 17 Dec 2026 19:45:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797536756;
-	bh=78CToNKwnQAm7ZN7Y+85/UEx3ltwZDSknHGj2Yr0fFc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BW7detuyM0ZFRnczk6ujxcvpYNb9e0VYv5vATB7pJhv/k+r5SGyoAKOFkh2ruIM9N
-	 Aqa16HGzONnnDF6nIyHDJMpSXMQR4MlZCFHGZPOellW58zR73x+0Ruijbzl+xB45ck
-	 M51cGok0d9O49GjhJbEv90/O6RPC1Gjs6Knu/ZRAupQij5ynxb9MNzuxLZFZv6dxSz
-	 4vKF3F3hYpcoyxx3jxtryRBgIIN26XkFFHIXzLmBh3D2A8Q6Pu2+bpLT28IcZBFNy0
-	 +L5VU79dCCfSkAHpKm/Df3951ISD27bSFvpj5ukPwasOazTD3ot9Nma4ODdV1x925t
-	 Qm8QMVJrmHzXA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: =?UTF-8?q?Nils=20B=C3=BCchner?= <nils@buechner.me>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] pmdomain: mediatek: Don't power off default-off domains in probe cleanup
-Date: Thu, 17 Dec 2026 14:45:55 -0500
-Message-ID: <20261217194503.3944951-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121619-pursuable-surging-d562@gregkh>
-References: <2026121619-pursuable-surging-d562@gregkh>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=hSIKc59Y
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=Mk65e3wDX6fOJa+Ls44YQsZ1TLqLNOmm7U0cHtmBQm0=; b=hSIKc59Ylt+3eNRqyhlLltMN8d
+	oFfSbk8HMp4lXpegevxKSEr6YO+ClpAzVScz9htKJzKSzAfT5GnbamTcMZ3h6/QGUNCjihXdYmjlc
+	rSEWEL+1nnIiXK5Q2EDciP8tV8kZNFvM55IpXE5+H47nSrTJuhExidmpX4dk28M61jHs=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xeHQM-005kVs-Qu; Thu, 17 Dec 2026 20:45:58 +0100
+Date: Thu, 17 Dec 2026 20:45:58 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Suraj Gupta <suraj.gupta2@amd.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Michal Simek <michal.simek@amd.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+	Daniel Borkmann <daniel@iogearbox.net>, netdev@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, git@amd.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v2 1/3] net: xilinx: axienet: Fix NULL deref on
+ remove after MDIO setup failure
+Message-ID: <fcbc80cb-7df8-4330-9cad-7bfe5482594d@lunn.ch>
+References: <20261217122704.3807004-1-suraj.gupta2@amd.com>
+ <20261217122704.3807004-2-suraj.gupta2@amd.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,74 +72,15 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217122704.3807004-2-suraj.gupta2@amd.com>
 
-From: Nils Büchner <nils@buechner.me>
+On Thu, Dec 17, 2026 at 05:57:02PM +0530, Suraj Gupta wrote:
+> axienet_probe() only warns when axienet_mdio_setup() fails and carries on
+> binding the device.
 
-[ Upstream commit 18aa3ee4772f621c77d049c7650092dd51e219dd ]
+Is there a reason for this? Maybe it would be better to make errors
+here fatal to probe?
 
-scpsys_remove_one_domain() runs the power-off sequence for every domain
-that reads back as on. Domains with MTK_SCPD_KEEP_DEFAULT_OFF are
-registered with genpd as off and are never powered on by the driver
-before the provider is added, so their clocks are not enabled. When the
-bootloader left such a domain on and scpsys_probe() fails (typically
--EPROBE_DEFER) after it was added, the cleanup disables those clocks
-anyway, triggering "already disabled"/"already unprepared" warnings from
-the clock core.
-
-Seen on MT8183 Juniper once the audio domain is KEEP_DEFAULT_OFF: six
-clk_core_disable/unprepare WARNs with backtraces on every boot.
-
-Skip the power-off sequence for these domains; only drop the clock
-references.
-
-Runtime-tested on an Acer Chromebook Spin 311 (MT8183, juniper) with a
-7.0-based kernel (the hardware is not set up to boot mainline);
-build-tested on mainline with W=1. On the device with the audio
-domain marked MTK_SCPD_KEEP_DEFAULT_OFF: the six clk core warnings on
-the deferred first probe are gone and audio still works.
-
-The change and this changelog were drafted with an AI coding assistant
-during a debugging session on the hardware; they were reviewed and
-tested by the submitter.
-
-Fixes: c1f3163d8ff3 ("soc: mediatek: pm-domains: Add default power off flag")
-Cc: stable@vger.kernel.org
-Signed-off-by: Nils Büchner <nils@buechner.me>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-[ sashal: Adjusted context to match the direct scpsys_power_off() call without the hardware voter branch. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/pmdomain/mediatek/mtk-pm-domains.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-index edded392950ce..85b96d9d2ab57 100644
---- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
-+++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
-@@ -544,9 +544,21 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd)
- 		dev_err(pd->scpsys->dev,
- 			"failed to remove domain '%s' : %d - state may be inconsistent\n",
- 			pd->genpd.name, ret);
-+
-+	/*
-+	 * Domains with MTK_SCPD_KEEP_DEFAULT_OFF are registered as off and were
-+	 * never powered on by this driver (nothing can use them before the
-+	 * provider is added), so their clocks were never enabled. If the
-+	 * bootloader left one on, running the power-off sequence here would
-+	 * disable clocks that are not enabled.
-+	 */
-+	if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF))
-+		goto put_clocks;
-+
- 	if (scpsys_domain_is_on(pd))
- 		scpsys_power_off(&pd->genpd);
- 
-+put_clocks:
- 	clk_bulk_put(pd->num_clks, pd->clks);
- 	clk_bulk_put(pd->num_subsys_clks, pd->subsys_clks);
- }
--- 
-2.53.0
-
+     Andrew
