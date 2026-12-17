@@ -1,132 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797495689;
-	b=dMwRi1a+b6hiMxil2ROMEr3SqGtYkyySVuOv46vtkcSRDVRPHf+J+laELniDtboLOZtW
-	 MS8WYcNuAvllZ0pbqmEuIv87uKmRNOD4lgJaxrLGAPLsYdSaLGjaXm9c4Q2rkZ8Aezm3c
-	 tk+eOq8dL9JDirm3bV4CzZBv5iwHvWA4nAXo+zfLTlGnn7OIAgp5DKZKbRKYCFYaTDOBO
-	 6ZyVx3epncbNtRH/3VxDuoQffgf2p0G4rW6SqDkecakVSFKH8bNssUlytfA4q9ruq0hVE
-	 /g5dNoB5QHMCyMOaQo/oYy6iQraXMhhRUrw0KPpRxV6G2puUd6SC5nAobqmQySl9Sog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495689;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=O+xZl29VsTMQVNjLHsh2Dhfpr0dFcN110ggsL+BBFa0=;
-	b=1aWL3jLANdUUpPVTRhiCAXNdArvVcUL/CBRbFgQgpjPNH/+NMhr85wLUNxbMBV6TFXoe
-	 GDzqWBemjfblPRcZPoKGsjKjZzchEP/azLZVZ8LeoWikD5w81WdmKwm3aYMI4raPi8yEE
-	 wha2845ZmTYHWuoRLZTYN0BxDKBVcdtobRvlfvJIpyBRIj67X/AA7hX0iXoPGfIpKt/wl
-	 2P4okAOpMny2mqpEHSDy7V+i3PubX9bcSY6N7IoPBlZkX68Lm2Gh919EgtczWLLcqfjdM
-	 Jr5QHzlJ0xfv+tZ46vdKhU4jwsByg4jv5+cH5zKNVYgGxxB5UaA0+0cXP5WKcC9CKwg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V8hJ6vbD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797495733;
+	b=oRQ74lAWIxpEvFhPyPF/krQ+6aaUiz8c4rwd9i2WRp/xyKO4Im+W5GB8Qp+VVu1KqK8W
+	 qXnweOG0ag77He1tkz9ypB9GYjjVCKwJCPmvPm/tthAv3lTWALHXoDsrtS7hoDoA1ianD
+	 2drHchqaO6CEQRg/JKz/Jal6taF5wmwAwR44pURhewTbxILATKzELp2F33UOcIyX+FNH5
+	 HeI/6u9/aCylNeX7iYzmtsOz+iRjWamqdKaaq+jK//3yJRf5NEVd76Px2xwis1je1BH5p
+	 BMoSndAKVAgrVXAWjljSnKWKT7lQiIDWjjIXiMFZQzQWsaTfk2xjpHl0iIao0LgBqpw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495733;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Spam-Status:
+	 X-Spam-Checker-Version:X-purgate-type:X-purgate:X-purgate-ID;
+	bh=uy749FzpjeoB/yWihfmlk1LkK93FUOsYxMUpXr0pS1g=;
+	b=bwa0OYFCfCsgwgAEX3Lm5LBtoIY80lGrq4UMk88/rjPBxlLKJeRiPGOLZaZF5YHYDNRd
+	 8MILgGXzwhShFj4wYuHl0DSjQeFPfwbVIxhn8lSEomzmNYIdq1sCM28AH9o0QSlb+PWWu
+	 +x3p5vn3Z2oDzxqAPq7Z0NCJhP1bHdXLahepEw/qOmL8Lg3M0Fr1nHPQxGMntjnXfWw18
+	 MxWFOdfqkWsOC5esEx80LVdcdcSU+ZhgGJ0HDsS2riNzqnXFv1jIwhEpByUWpZkO+2c2E
+	 YaOtypQ+EFOQjphJQvK2ICTTyb0zfzbgMYUnRH9aofCKhIf1QRw0ADhzZ9bF1nACBWQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=dev.tdt.de;
+	spf=pass smtp.mailfrom=dev.tdt.de;
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=UxcfHCYp;
+	arc=none smtp.remote-ip=194.37.255.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF4A8606A329;
-	Thu, 17 Dec 2026 08:21:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF4A8606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD401606A31D;
+	Thu, 17 Dec 2026 08:22:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD401606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V8hJ6vbD
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797495689; x=1829031689;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=O+xZl29VsTMQVNjLHsh2Dhfpr0dFcN110ggsL+BBFa0=;
-  b=V8hJ6vbDxBZQHTTy1aZCg4eVxYdKJH8EoDC7+136tb5DPAWO8TpfBKKz
-   KLi8+EAZXzOOywxdA3ciusJn4WmC9FqeS5sr+9wxJSDcABTVSN6pqnsym
-   aZzqivzmFBP7hkYIMiA9WYthJbU54oBXnr54T2zrUPlKa3ewXwmg66k1w
-   V9m+aL47BJvj/l3BNrWu43/SnnuQrxRcc5SCR9SVEp624Le7iKRXCj4F+
-   V855Ol5Gtz9aOPg7YJx5/1GwPRyOkFOTzFR/1dBtOqGE3S7UfsbPc++BD
-   l2OKRRIEt17Ld4qXZh6cz1GG6Sh9xBepNXEs7qBs5qKI/twnz+gb0jhU5
-   Q==;
-X-CSE-ConnectionGUID: aEw0B//pTPezqCj5O7l5GQ==
-X-CSE-MsgGUID: zimBLEwyQWGJPmoivxHe6Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6471401"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6471401"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 00:21:29 -0800
-X-CSE-ConnectionGUID: uarsBoxrQI20jg+L+XiihA==
-X-CSE-MsgGUID: gTaFk3vMRAGx34BokXjTRA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17702790"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by fmviesa005.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 00:21:28 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 00:21:27 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Thu, 17 Dec 2026 00:21:27 -0800
-Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.71) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Thu, 17 Dec 2026 00:21:26 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TZDo0Mfq+taEfmmZ7UOLvcI460OG3LIeE895DQ6JnJyP79VffdsR1GfQKgbSMuoq3jnOBAAr+LQo+Uq1uXsheWieKm7I4ISYm0yJDXQ9QYvqwiJNS2pkBXWLG0ob/duNIhp+gLryMdvSNyiVCOw4YutmPD8AIQ+4MIdIzqK6FzgkuIWhwQwQoScHSUpgm4pu9s8GVnyhY7umoeMnXMmhHgFFNQPwn7XDczpLvGBwNkq1gZSfBPO0nX7HmynCGfqTyqRPu0OOiDMQsM4mNXaIRTeAlCvz6Isiov2WjtgZn3vtWcmFGbQ2hn2IfIQit+DZ8JNJ6sOr76OKc7yMBU7F3g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=O+xZl29VsTMQVNjLHsh2Dhfpr0dFcN110ggsL+BBFa0=;
- b=nzbyxjedBfnzTOPAmat0nLL3/kqX9JhoLzKCp4YfJ5B7voErKptf56dcCpi/I9/cncEEwhKo6BUPPoGneYFZQdT1OHWdE3thT9KMn+XzVfTZnPQxan9wYGDPcabGznZda7gB33+hSZGyBkSgyQyKZK3JwDjFx+D1go9ZmGn1PH8AZopbJ6c+52gA5i5wmgkAXY2e8MMZnvfPOJ1Vn1mM1+ZW5kIrBTI33KwqMP6zUzUBrfHqV+RgF7BoBjyrNhpd2ItTJVizepuFxBFNJHN+XPpDA0mto1FsiB9xXjZXi3lRJNOXnmH4YVZwZ68Kvpf0K/4NR/JLkpKFP2DjhcOBuQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SA0PR11MB4527.namprd11.prod.outlook.com (2603:10b6:806:72::17)
- by IA3PR11MB308894.namprd11.prod.outlook.com (2603:10b6:208:61f::23) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.18; Thu, 17 Dec
- 2026 08:21:19 +0000
-Received: from SA0PR11MB4527.namprd11.prod.outlook.com
- ([fe80::1058:e1d:9694:c2fe]) by SA0PR11MB4527.namprd11.prod.outlook.com
- ([fe80::1058:e1d:9694:c2fe%4]) with mapi id 15.21.0709.014; Thu, 17 Dec 2026
- 08:21:19 +0000
-Message-ID: <b5cbd142-e0ac-4f2b-9531-e673c96c46cf@intel.com>
-Date: Thu, 17 Dec 2026 16:29:41 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] iommu/vt-d: Do not set the PD flag in the IQE recovery
- wait descriptor
-To: Guanghui Feng <guanghuifeng@linux.alibaba.com>, <dwmw2@infradead.org>,
-	<baolu.lu@linux.intel.com>, <joro@8bytes.org>, <will@kernel.org>,
-	<robin.murphy@arm.com>
-CC: <iommu@lists.linux.dev>, <linux-kernel@vger.kernel.org>,
-	<stable@vger.kernel.org>
-References: <20261216080911.3588346-1-guanghuifeng@linux.alibaba.com>
-Content-Language: en-US
-From: Yi Liu <yi.l.liu@intel.com>
-In-Reply-To: <20261216080911.3588346-1-guanghuifeng@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SG2PR04CA0199.apcprd04.prod.outlook.com
- (2603:1096:4:187::13) To SA0PR11MB4527.namprd11.prod.outlook.com
- (2603:10b6:806:72::17)
+	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=UxcfHCYp
+Received: from [194.37.255.9] (helo=mxout.expurgate.net)
+	by relay.expurgate.net with smtp (Exim 4.100.2)
+	(envelope-from <prvs=782564dcb6=ms@dev.tdt.de>)
+	id 1xe6kb-0000000F420-3KL0;
+	Thu, 17 Dec 2026 09:22:09 +0100
+Received: from [195.243.126.94] (helo=securemail.tdt.de)
+	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:SECP256R1)
+	(Exim 4.100.2)
+	(envelope-from <ms@dev.tdt.de>)
+	id 1xe6ka-0000000Ejvq-3Vfw;
+	Thu, 17 Dec 2026 09:22:08 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
+	s=z1-selector1; t=1797495728;
+	bh=uy749FzpjeoB/yWihfmlk1LkK93FUOsYxMUpXr0pS1g=;
+	h=From:Date:Subject:To:Cc:From;
+	b=UxcfHCYpmCbIhcvMj0TNSzS4QA7M1y1yr2H7wg4sjuP6+AqL/FLCpy+st2fP8RGCA
+	 3qewg84kYELB0OdeNhXvjXCGr8DpBZKi2A4iLhQcAUFUUW4kP6BFkdkrxdt8agjvrf
+	 SHhKqGM7PB1UKYMG3fzGwNEBzXhmp6z04Xgc2z6fMn3gISrbibA0qjPg/3aprpkXZx
+	 DrxUlO7tLt/o2B1KseHYHPHSp5FFGZ/ROauo3M7tzCvpWLBivk2SqyvrDFH82Dt2bj
+	 SKX7/zS8jcqHJb8QSTTfF6V32664lQfd2pt9xehrEddRiA/TjcvJTFJ4gDbnWbGNQf
+	 F7k4BaEv5kvfA==
+Received: from securemail.tdt.de (localhost [127.0.0.1])
+	by securemail.tdt.de (Postfix) with ESMTP id 27720240041;
+	Thu, 17 Dec 2026 09:22:08 +0100 (CET)
+Received: from mail.dev.tdt.de (unknown [10.2.4.42])
+	by securemail.tdt.de (Postfix) with ESMTP id 1BB4C240040;
+	Thu, 17 Dec 2026 09:22:08 +0100 (CET)
+Received: from [127.0.1.1] (unknown [10.2.3.19])
+	by mail.dev.tdt.de (Postfix) with ESMTPSA id B2A5C29482;
+	Thu, 17 Dec 2026 09:22:06 +0100 (CET)
+From: Martin Schiller <ms@dev.tdt.de>
+Date: Thu, 17 Dec 2026 09:22:02 +0100 (CET)
+Subject: [PATCH net v2] net/x25: keep the call when a signal interrupts a
+ blocking connect()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -136,119 +77,141 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA0PR11MB4527:EE_|IA3PR11MB308894:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8d9465e3-975f-4287-c636-08df5c16ba53
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|42112799006|1800799024|366016|23010399003|376014|18002099003|22082099003|10067099003|261022105027099003|261021123027099003|261026121527099003|261021121427099003|261026140227099003|261102123227099003|261028144727099003|261009223027099003|6133799003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: jd8R5gqj/VDPizipayr1UQINwoVDHusEMbMiMxl2j6l6KwVbYvctSwlwpeYfgGGycxAdLVoOlqbaU1mo6/ye6aS5tgjN1W679nFKuwXVWuXG4D+WoT81bhxjuheA5ddxouB155Wn4vt0NqdNfQG7Tp4ItDSGVnaBIQR8BGxL8H0V9QtkHI5smHtkjSEW878yXjX53AzaFmR8AYdcXoutbUgoe6I5H7egT+/HF5KYajRxNxdyHdhJ2JT/DBWoSnlCAndYTvKOetEHeeM7fGkjLnrvnOie6hgJ4XEJsBKJah3TqtP1zL4+uBEQL+3l4iSDzb8Y2Gmdc0mBezD3jJnE0P7xgskFPnjZgDD10yPRToBxhs3PFSvNJnRhWssfAsD6hvUl9k++IgPbjcGE6cEyru88OkQx70+AnVMfIaYNXxzQ4HK3nJuMxbWllu1qgGvaJA1wW4ugIZvR6q/rNM75zV7Wbqe+ffKXSuFPRe7de6eO26VoYM8x/sspSmibsWi0xiAdHLG2HOp5BxJwRDOVkg4rlABuO5W5x2KbnUefFc1GGQnZZrm03l8oiRgumi2/y6xAYq+fcwxTBPrdf/gwCHbiIBUe9IZMq5Br97fnqMz3dIbAo1H906jZXkY4N76sY9X+AYXe3TwPtk7RhTeTkApUcFko5dI4Z1TcYde5nZ8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA0PR11MB4527.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(42112799006)(1800799024)(366016)(23010399003)(376014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261021123027099003)(261026121527099003)(261021121427099003)(261026140227099003)(261102123227099003)(261028144727099003)(261009223027099003)(6133799003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eFJNZUZLWm1nblhnRGFHUmtubHVUSTFCdzB5OUg0Q1M2eEgzU1dsQkI5Uy9Y?=
- =?utf-8?B?VmkwRkwwbkYvZ3VNRmp1c0k1NjNSVXkrQ0tzMkdrR09vUnFGNmdhbC96OVlk?=
- =?utf-8?B?S3M1V0hTNWFPcTBXNUlWNmhQbm51ZVZSbkJVV1ZidTB1bDlaemZTYXM1WC9n?=
- =?utf-8?B?TllRdUVlbVd1UXIyWGhDMGl3eGw3YnlHVEk5dDgwMlBTNkxBWDB5UHdrdUl1?=
- =?utf-8?B?UU5Ua0hDdng4bkV5blozeFM1Rzk0YmdVUXNDRkkvdldqME8vOWp6elM2YVpM?=
- =?utf-8?B?UG81b01LSDdOTHVLTk5jRU5vTVlSRHdvTHhoa0dCdzBhWkpxTmozdUdNZ2hB?=
- =?utf-8?B?ZFpEYWRzNjFCcysxem9zdk9uYVRZS1BReXdURFd5K1piWURPTE5mZVdXaG5k?=
- =?utf-8?B?NHp3UWg4SVRNSXdRZ0pOQW5ZQysrL0hlaXdjc3RxNHQrWE9DRStHaGhObVM1?=
- =?utf-8?B?V3VLd29EeFlOK0NmTjBkZ2V6K0RsTTYrVGRIeHc0U3JJNXppZHM1d3Bub21P?=
- =?utf-8?B?ZmJnSWtXSVFtOXNaaVUvV1dUVzlzUXJaTmZrc1BmeFUyMThDNFgrRnlVTG5D?=
- =?utf-8?B?QjkzYVVZUEZnYXJOVi9UVFc0VUkvTWQxVHROM2xhMHJnUmVHOEtId3Zrbk9s?=
- =?utf-8?B?RGxuU0M3UjVqKzVTU004Z2dsZDROZm53MnF0M2M4TGhUbkQ3U3g5cEhlQnJu?=
- =?utf-8?B?ZVdnemRsd1RMRW1BMm9Rb2ZHdzJBTmpKMktueGcrcElWNEZlVGlrMXZLOGlG?=
- =?utf-8?B?cVU3Tk1qNnFLTXFSRmtLbUc4T09sRGc0VmdIdDlkbWI4cHA1SncyM0UzR0gy?=
- =?utf-8?B?TG9oTXhnUkJReGtObkFQZjB0QnRkWGY4L1Mzc1ZKTVl3bEJ2a01zNFJBL3lC?=
- =?utf-8?B?V0ZkTFFBSWRzVm1NR0l1c2N2YnhzT2x1T3E5UDB1ZmdBUnNScTlFRWQvNXhL?=
- =?utf-8?B?czRnU2dZMTJ1Vm4zc0YrYlpYNXlqSUpyc01iSHBYRThWTTV6Z3l2cVBUM2VT?=
- =?utf-8?B?aEdZTndGZ3lXZWdOQ09NUzUrZ3BJR01PSjh3aXVKSkhwQ3pOM1FKcUtQbGYw?=
- =?utf-8?B?dkhVYklYcW9YaVhtSk1UdmF0ZExwNEVQVjU0Z29rYjN2QVQrdmN3RXdEUXVB?=
- =?utf-8?B?RE1EN2V5b1hjMEZ1bSs1a3cxSEZqM2Q5ODY4anBYOTZsZ3AvbWw5alNkL0Rr?=
- =?utf-8?B?d1lzV0R1N3VKVDdlWWpSeTk0TWRCN1dTdm1hcWZQaHZCdVFCL2xkNy91dVV1?=
- =?utf-8?B?VFJyaC9qTi9vcXgwd3U5MHRYTkIzQm1BeVJhZEhnKzVGVTc1MzM1WDB4bEJW?=
- =?utf-8?B?VjBmWDdxUlkrWUtOUUVoUzRWK0IxUkJyQmhVbE9ZRm5NVkhvdTFCOFJDL2xs?=
- =?utf-8?B?elF5U3NrN2IwVjE3dFpvQVhIcXZDSzJHbThGRG5GRFZUdGZFRTFIeHNiQmJF?=
- =?utf-8?B?Tno0a2xRUTNUa1dMNFIzSVhoMlNOakQ5QnhaM2JNRHJFWGVPYTU0alY2QWhj?=
- =?utf-8?B?VEpLM0ZNMUJ6eXYvK3QrNlZGendoK0NtdDhyMUVEbWNVbWFqMnV6Tjd1Z2lr?=
- =?utf-8?B?aGZlN1ErcHlWSjVpOG4vOGdQRmF1aGlVckdlbU9VSVhZbTZXUEU4K0RkdkVy?=
- =?utf-8?B?bklJbzh6eHI2N29sYWs0Ui9wVGNETUhkQVFsZVN1ZjQ4ak91SWs1a2YyZEVJ?=
- =?utf-8?B?TnAyamMrT2FhRmt5MTNQejl0Uys1WitLeFU4K29CK2pzaWZLTTd4bkhwQ29N?=
- =?utf-8?B?NDhiY1lyVFRkb05ENzNvakRCNWZNb3NOWTB0RkNRWmpTek1QVXhTR0tSRlVv?=
- =?utf-8?B?WmJEL0RyTmlxaXRwd05OdmZOTktpTGFrc2tBOXVYVnFxeUI1elJpUWY1NkZw?=
- =?utf-8?B?b2drOTBzM21lUm53dmR3Kzl4Qjg5MFhmNURJenJDSGpiSWx2bTVLaTVhL0p1?=
- =?utf-8?B?bnpBK3pHalJ5Z2hLOVpnRktxN1hWT3I3UGVqOXZuaTZmOWNPQmRKMzJZL1dD?=
- =?utf-8?B?V21sdnFuakNvTmtzTDZLdy9abnRuSFhGMGZPVjEyczF1b3pyaEtVcE5mamY1?=
- =?utf-8?B?Sm1nazV0UEZYcFRvQmFUUE02R0FFK3JmRG9LK1dxdzdHVldGdmI0WFZrT2JY?=
- =?utf-8?B?VEo4OStKUlVJL3dWRWVuc1RESGs5ZWw4N1NSTnVUUDBDb1VObnFqeU5saXN1?=
- =?utf-8?B?eTV2SWdHNFhsNS9kV1A5WDd4QmpPMWdWcnFMaG5CL1k1cDdyK3k2TWpVRXFy?=
- =?utf-8?B?Y0ZiR212bDloS0tycTNWUFBoV0tGQXdHc2R4U2MxdlgyY3lEbnkreEVvZEJy?=
- =?utf-8?B?ZXlDc1oyUnhqdnV3YVAvZWRvTUdrUkZsVC9pMFE1R1JLcEM3SExHZz09?=
-X-Exchange-RoutingPolicyChecked: AHQeEYwr8XDpwPAiAJ3CiE0HaVPKkGql3lLOqyHMdAthq20WdF+8gouN2Xwc3M21SCGR3QRlyM4dmQ8cJKxLKu8oDnIo+4xKNT/Dp4tid3Pi/h3wvR2V+atA7biUxDpQ3oiE8Iju2vh8iF3cvnthzPGezD8yOk3B4zi9DhXGemDJ/875sOwI4/NtPf9ENX0R64p8cwKGy2bDNwTRrUmULzbJmC/IYJ8Qe86VrXVR4k2O6klx+eTqrx6gOBOWBqfYKGyga1YmihkrVf4v0u6sPkZNvH66HjtTs4O97d0FYfbxpUCL0PAtA3tJmSEt7lgKP20AUtQhFBKOInJYz00mKA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8d9465e3-975f-4287-c636-08df5c16ba53
-X-MS-Exchange-CrossTenant-AuthSource: SA0PR11MB4527.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 08:21:19.7984
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: XA56HtwQg/4q9Q++U5wRdMaNyult6LXYl8VEP239jKtI/jeBYG0zGS3ib9iRaq3ub99uxc43xz/UkPYVpjGwAA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA3PR11MB308894
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261217-x25-connect-signal-v2-1-5af259e9302b@dev.tdt.de>
+X-B4-Tracking: v=1; b=H4sIAKmbI2sC/32NQQqDMBBFryKz7oiT2rS66j2KC8mMOlBiSUKwi
+ Hdv8ABdvv/57+8QJahE6KsdgmSNuvoC5lKBW0Y/CyoXBtMYS4Za3MwN3eq9uIRRZz++kdnK5My
+ 1bS1DGX6CTLqd0hd4STCUcNGY1vA9jzKd1T9nJiS0zaPrnJWO6P5kyXXiVLPAcBzHD51REKa6A
+ AAA
+X-Change-ID: 20261214-x25-connect-signal-dd6efc23446d
+To: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>
+Cc: linux-x25@vger.kernel.org, netdev@vger.kernel.org,
+	stable@vger.kernel.org, Martin Schiller <ms@dev.tdt.de>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797495726; l=5646;
+ i=ms@dev.tdt.de; s=20260220; h=from:subject:message-id;
+ bh=RSXtIZPRcm3RRIpVs5Gx/3D4asPqB5Rxp+GpF7iO8c4=;
+ b=pr4Tio3od3lzwwcYB2GHTqJqUEqWgcPJStMhbWJbFuDIHoC/BPT6uWQ3NY43I0gzjRKhAnpg3
+ cfaBCZ+EmMJCqEshUtKX/iix9BDFqXY15YKnzxZXkxRgqP6cIDxCXc4
+X-Developer-Key: i=ms@dev.tdt.de; a=ed25519;
+ pk=MAojd7D5IafMnqCYSFC7hY/u/jppX58CLIEhsEsSOYE=
+X-purgate-type: clean
+X-purgate: clean
+X-purgate-ID: 151534::1797495729-71CFD01D-29841DF4/0/0
 
-On 12/16/26 16:09, Guanghui Feng wrote:
-> qi_drain_remaining_descs() unconditionally sets the PD flag in the
-> wait descriptor used to recover from an Invalidation Queue Error
-> (IQE). When ECAP.PDS=0 the PD field is reserved (VT-d Rev 5.0,
-> section 6.5.2.9) and software must program reserved fields as zero
-> (section 6.5.2). On implementations that validate reserved fields,
-> the recovery wait descriptor triggers a second IQE (IQEI=4); the
-> recovery poll then times out after 10 seconds with FSTS.IQE still
-> set, leaving the invalidation queue permanently stalled.
-> 
-> Recovery only needs the fence and the status write to confirm that
-> the hardware consumed the batch. The nop descriptors have already
-> overwritten the original batch, including any dev_tlb_inv_dsc, so
-> the drain sequence cannot be preserved, and section 6.5.2.9 says to
-> set PD only if Page Request draining is required. The normal wait
-> descriptor path already gates PD on ecap_pds(). Drop the flag from
-> the recovery wait descriptor.
+x25_connect() sends the CALL REQUEST and then waits in
+x25_wait_for_connection_establishment(), which returns -ERESTARTSYS as
+soon as a signal is pending. x25_connect() treats that like a failed
+call: it drops the neighbour, sets x25->neighbour to NULL and resets
+x25->state to X25_STATE_0. sock->state and sk->sk_state stay as they
+are, and so does the call on the peer's side:
 
-a nit. maybe more simpler words for this paragraph. The goal of recovery
-is to let hardware skip the failed batch properly and roll up the error
-to upper level caller of qi_submit_sync(). So the recovery wait
-descriptor does not need any flag other than FN and SW. So drop PD flag.
+- If the signal comes before CALL ACCEPTED, x25_find_socket() no
+  longer finds the socket for the answer, as it matches the neighbour.
+  The socket stays in TCP_SYN_SENT, and every further connect()
+  returns -EALREADY.
+- x25_wait_for_connection_establishment() checks for a signal before
+  it checks for TCP_ESTABLISHED, so the same happens if CALL ACCEPTED
+  has already been processed. Then the next connect() returns 0, but
+  x25_sendmsg() fails with -ENETUNREACH.
 
-another nit is about the subject, may use "Drop" rather than "Do not set".
+In both cases the call is never cleared towards the peer.
 
-Overall, this patch LGTM.
+Worse, another thread may be in x25_sendmsg() or x25_output() at that
+moment, allocating with the socket lock dropped. A sendto() to the
+destination address can be in x25_sendmsg() even before CALL ACCEPTED,
+as it skips the check for TCP_ESTABLISHED before the allocation. The
+signal path sets neither sk_err nor SEND_SHUTDOWN, so a sender that
+waits for memory goes on once it gets it. With the socket locked again,
+it dereferences the NULL x25->neighbour: x25_sendmsg() when it builds
+the packet header, x25_output() for every fragment but the last.
+Commit 0d1ae3bc2881 ("net/x25: re-check x25->neighbour after
+re-acquiring the socket lock") in net-next adds the missing checks;
+with it, send() fails with -ENOTCONN instead.
 
-Reviewed-by: Yi Liu <yi.l.liu@intel.com>
+The neighbour reference has been dropped on a signal since the
+beginning. Commit 95d6ebd53c79 ("net/x25: fix use-after-free in
+x25_device_event()") then cleared the pointer, and commit ee74d0bd4325
+("net/x25: reset state in x25_connect()") reset the state as well, which
+turned the stale pointer into a lost call. Commit e21dba7a4df4
+("net/x25: fix nonblocking connect") already stopped resetting the call
+after a nonblocking connect(), and x25_connect() handles a call in
+progress when it is called again: it returns 0 once the call is
+established, -EALREADY while it is pending and -ECONNREFUSED if it has
+failed.
 
-> 
-> Fixes: 754d07b940c4 ("iommu/vt-d: Fix IQE handling to cover all descriptors in submission range")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-> ---
->   drivers/iommu/intel/dmar.c | 4 ++--
->   1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/iommu/intel/dmar.c b/drivers/iommu/intel/dmar.c
-> index 6377ba97a9ea..e42fc02625b2 100644
-> --- a/drivers/iommu/intel/dmar.c
-> +++ b/drivers/iommu/intel/dmar.c
-> @@ -1355,8 +1355,8 @@ static int qi_drain_remaining_descs(struct intel_iommu *iommu, int head,
->   
->   	nop_desc.qw0 = QI_IWD_FENCE | QI_IWD_TYPE;
->   
-> -	wait_desc.qw0 = QI_IWD_STATUS_DATA(QI_DONE) | QI_IWD_PRQ_DRAIN |
-> -			QI_IWD_STATUS_WRITE | QI_IWD_FENCE | QI_IWD_TYPE;
-> +	wait_desc.qw0 = QI_IWD_STATUS_DATA(QI_DONE) | QI_IWD_STATUS_WRITE |
-> +			QI_IWD_FENCE | QI_IWD_TYPE;
->   	wait_desc.qw1 = virt_to_phys(&qi->desc_status[wait_index]);
->   
->   	while (head != wait_index) {
-> 
-> base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+Do the same when a signal interrupts a blocking connect(): leave the
+call in progress and return -ERESTARTSYS. x25_disconnect() then releases
+the neighbour when the call ends, as it does after a nonblocking
+connect(). If the signal handler lets connect() restart, the restarted
+call takes the same paths as a second connect(), as before.
+
+The netdev AI review of the x25_kill_by_neigh() fix pointed out the
+second case [1]; the first one was found by code inspection from there.
+The netdev AI review of an earlier version of this patch pointed out the
+NULL pointer dereference [2]. Both cases and the dereference after CALL
+ACCEPTED were reproduced in QEMU on net, without modifying the kernel,
+with two lapbether devices on a veth pair and a listener that only
+answers on SIOCX25SENDCALLACCPT. The caller is interrupted by a signal
+before the answer, or while CALL ACCEPTED waits in the backlog of the
+socket, which a second thread owns in SIOCX25GFACILITIES, stalled on a
+userfaultfd page. Without this patch, connect() then returns -EALREADY
+or 0, and send() fails with -ENETUNREACH. For the dereference, the
+caller has the smallest send buffer, and a sender queues for the socket
+lock before the interrupted connect() does. That sender waits for memory
+in x25_output() for its first fragment while connect() takes its signal
+path; in a second test, another sender waits in x25_sendmsg() behind it.
+KASAN then reports a NULL pointer dereference in x25_output() or in
+x25_sendmsg(), respectively. The sendto() case before CALL ACCEPTED was
+not reproduced. With this patch, the call stays up and carries data in
+all cases, connect() returns 0 when it is called again, and neither
+KASAN nor lockdep report anything.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/all/20261207-x25-kill-by-neigh-v4-1-88eea241a0cb@dev.tdt.de/ [1]
+Link: https://lore.kernel.org/all/179745989273.3136.3617389040108873411@kernel.org/ [2]
+Signed-off-by: Martin Schiller <ms@dev.tdt.de>
+---
+This fix and its test were prepared with the help of an AI assistant
+(Claude, Anthropic).
+---
+Changes in v2:
+- Commit message only, the code is unchanged. v1 described a sender
+  that waits for memory as it behaves with commit 0d1ae3bc2881, which
+  is only in net-next. On net, it dereferences the NULL
+  x25->neighbour; that is reproduced now, and the tests in the commit
+  message ran on net (netdev AI review of v1).
+- Link to v1: https://lore.kernel.org/r/20261214-x25-connect-signal-v1-1-60899c6e9117@dev.tdt.de
+---
+ net/x25/af_x25.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/net/x25/af_x25.c b/net/x25/af_x25.c
+index ddb32d582e4f8d6900a74c3fd92dc67420944723..ac629fa34f2d3cd2d7e3fc07b5169b36bb2a8240 100644
+--- a/net/x25/af_x25.c
++++ b/net/x25/af_x25.c
+@@ -816,6 +816,9 @@ static int x25_connect(struct socket *sock, struct sockaddr_unsized *uaddr,
+ 		goto out_put_route;
+ 
+ 	rc = x25_wait_for_connection_establishment(sk);
++	/* Like a nonblocking connect, a signal leaves the call in progress */
++	if (rc == -ERESTARTSYS)
++		goto out_put_route;
+ 	if (rc)
+ 		goto out_put_neigh;
+ 
+
+---
+base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
+change-id: 20261214-x25-connect-signal-dd6efc23446d
+
+Best regards,
+-- 
+Martin Schiller <ms@dev.tdt.de>
 
