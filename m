@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797545626;
-	b=2fnfYxy6PhyP3hmCoyhPi642iJtyAlQcte/ZBG3TuAJzjdFXlMwqxH7kcL8ZHwtJLfLD
-	 pm0TTWj68ffMZuDDVx4lfDifCg6pm3NFZnyV/yO6bZStsFCEhHTD/PWPWQtxyop9pCsw6
-	 WC189FSh1OONzKoHMC8kJA+eAltHGIS6SW2d9GKAjzMtw272dZWsSuLetSCBhsAwyK8Vi
-	 9TOlR4FTymP0sEv2c9Rgst5cYW+djpxXAaoBpKLzFpU2QyM4AMEo3RCXZL7zMBGC29yL0
-	 XYoQc2b/mDwa3lPSAfZ6ZX/vstopayPTraThatO+XvjhS67PFybM5smNS5aOREpqwaQ==
+	b=URSiweJ3i9O6O9BOIksjYwBiEgTN1gC0j2eiZJjjUkq6yP0Ghp3Lakx6sdc7Zgs0mIxN
+	 j7eDMHZSlC/mRcjZR+IptS5yuLSEIOwUqtaIsm0CedzPuitGO1e43qbWJxmdUcSqTj598
+	 KqjsRWRjr+BBooivl1LSmtniDzW9JWnHazjNIgA7JFzhTO/vEDHrtDKwAx/6m8gpSTfti
+	 HjkN6do6mOSSRh2T/jTn6nwySVS6mNXiTlNSbTxttbxgra4lRbrWo+Xk1jbY/ozDJ3MKN
+	 XFsyDDwes1WVEzfbKHphNnEHVbTU33IZb7fWLtpdEpG26jicqDBFsEeabaW33r5N0xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797545626;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YNW8rYiQqOpdAggxQonOj3EnLVIKHcrjixv10F9v58A=;
-	b=ytxjt3xolZTEAt+RvaCNHA8/aq0BMzkoR/B8qFsQKZPHzrxy2wT70r15anIIdrPl0eM3
-	 0v8jxZcLp65EXiYw34bg6G4ZNaQY6xGQxlOPKg8CqGbLahJlCe9RUAst4f5Y1pwNojdrr
-	 scx3hDh0vEQFJpfKQ7RODV7d+WePTYC7QE1gKAq0pO04MqZsyZzwzx/LBUnNEWcym3UjR
-	 HRTmTGXd0qqpzUvjH7gKHsFXQlO0wLnBzjeFQtrZHPF1CvGQ+NrE6nwZG2Z1ULy6Ii2GB
-	 j4oc/qOuwfxd69A7kkBWzNKBI2UfBNHbzQV4mMpJCM4tqLTX9DAMOW+3Z3gWJxzvZjA==
+	bh=4WM5eNDP1oNFP9D4016Me91EH5yUYwAikVc6Kg5mK2g=;
+	b=YpE+uOVMxaEsNTA78YiqV61WJxe0BazFnW2E02GHWdsZqifCnhUhMWCX96oDc9EsKK5t
+	 Q2xwsW32bNddqT2YqrKOxKcA1/GnS/wChIwrNwnRG5jKqcZ5HItNkmuTpe9j+iB8X0TR2
+	 8gYIDEeX8UUKAsvyPn2IG1QdSMk6FYnZjRnSOkyjOBJVkz2Egv4k2mLWqbLLQWDfILwyP
+	 SI/5nw2RmtGDC6nCiHW6/IrJBK91m90JarGWgmq+xmhmK/WvPCty+6GI+HLfHAaQ0BgNx
+	 9hKIihnu69Alb/ZPFG2qllVRTfFUDpq/nmzatHfYMKrSuh4piMVydDrnF8OGjv/Aekw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIgU6duz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etPBA87s;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19912606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 22:13:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95612606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 22:13:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIgU6duz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2899E1F000DA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etPBA87s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E7D161F000DC;
 	Thu, 17 Dec 2026 22:13:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797545625;
-	bh=YNW8rYiQqOpdAggxQonOj3EnLVIKHcrjixv10F9v58A=;
+	s=k20260515; t=1797545626;
+	bh=4WM5eNDP1oNFP9D4016Me91EH5yUYwAikVc6Kg5mK2g=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eIgU6duzxZnQjMS97Jl7iZKRh/fyGco23Tliv1LOYDMbld5xTiJQCDAOq4OqeLC25
-	 1bzyKubXWzPJEYM84IkBcEBqPB5r/ZsJpUeZx7pyT8Zoj8EczgdX9eTdCARmaStV+f
-	 MXk5uvQzajBZYv0rhUi7z5wYLlFwLWT6PkXverrnT5KWXqjub6+wBMV4PK8apgkeiP
-	 WPQqoTmgt2DapPuniamYgeA7sQFTg70jGfNKiXeL5fkErpVbyZd9ZkXdJuM2ySEThi
-	 Lu9S7umu0naapvB7C5Sf8oxgBGrp5pzgcJP7CQjbZcxcuXX1jRRlO9CpoMVG3HglNb
-	 XZTbquZRQxbIQ==
+	b=etPBA87sAPdL+g5J8WYrqwbIwHPpfTMYEbi2B4enDrMVEVJZEV3fenci9xSWqki+4
+	 xKF/ovDrpO8zhuYdLZGsvogOhWhB0tYWpYfHe8UxCdgz6ZVXrAGrAHjb8QaZ9CfBO+
+	 mu8mtqHhfZeBfiluV2Id8qynW0aS1KkUiuI+HrXY5XRtf4QO1gCDyzhe7kp3PCI5GH
+	 FXz+I13sNOKwy85QlpnG2pqcnJ+8pHmTVps5dza12ljqMbli/hIXc/X/VH8HarGB/Z
+	 ewBIGIHeQzQKiuEj0ZM3pZaXWfj3Fk7yu1x52DJZnQfY4kxh7D+LJ+kyQWZnfkYMSQ
+	 yKvXDttiyG/8w==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Namjae Jeon <linkinjeon@kernel.org>,
-	Steve French <stfrench@microsoft.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 1/3] ksmbd: preserve open change time across rename
-Date: Thu, 17 Dec 2026 17:13:41 -0500
-Message-ID: <20261217221252.894281-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y 2/3] ksmbd: preserve compression state in set basic info
+Date: Thu, 17 Dec 2026 17:13:42 -0500
+Message-ID: <20261217221252.894281-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121652-tapering-outward-7325@gregkh>
+In-Reply-To: <20261217221252.894281-1-sashal@kernel.org>
 References: <2026121652-tapering-outward-7325@gregkh>
+ <20261217221252.894281-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,129 +63,45 @@ Content-Transfer-Encoding: 8bit
 
 From: Namjae Jeon <linkinjeon@kernel.org>
 
-[ Upstream commit 24dcee8305d6ba18c69594ca6fb42eaa32f8e63e ]
+[ Upstream commit bea20b65163500b2192fa10933fbf3a7edd5044a ]
 
-inode ctime is updated when a file is renamed. ksmbd returned that
-ctime directly as SMB2 ChangeTime for handle-based query information.
-This makes ChangeTime change after a rename through an already-open
-handle, while Windows keeps the handle's ChangeTime stable for this
-case.
-
-Store the SMB ChangeTime in struct ksmbd_file when the handle is opened
-and use that value for create, close, and handle-based query information
-responses.  If a client explicitly sets FILE_BASIC_INFORMATION
-ChangeTime, update the stored value as well.
-
-This fixes smbtorture smb2.rename.simple_modtime, which expects
-ChangeTime and LastWriteTime to remain unchanged after renaming an
-already-open file.
+FILE_ATTRIBUTE_COMPRESSED is controlled by FSCTL_SET_COMPRESSION and should
+not be set directly through FileBasicInformation.  Keep the existing
+compression state when updating basic attributes and ignore the compressed
+bit supplied by the client in the basic information request.
 
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Steve French <stfrench@microsoft.com>
 Stable-dep-of: e803eb371559 ("ksmbd: fix timestamp corruption on special values")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/server/smb2pdu.c   | 23 ++++++++++-------------
- fs/smb/server/vfs_cache.h |  1 +
- 2 files changed, 11 insertions(+), 13 deletions(-)
+ fs/smb/server/smb2pdu.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index aec95c9990610..fd4a043226463 100644
+index fd4a043226463..c10089cf2f1a4 100644
 --- a/fs/smb/server/smb2pdu.c
 +++ b/fs/smb/server/smb2pdu.c
-@@ -3784,6 +3784,7 @@ int smb2_open(struct ksmbd_work *work)
- 		fp->create_time = ksmbd_UnixTimeToNT(stat.btime);
- 	else
- 		fp->create_time = ksmbd_UnixTimeToNT(stat.ctime);
-+	fp->change_time = ksmbd_UnixTimeToNT(stat.ctime);
- 	if (req->FileAttributes || fp->f_ci->m_fattr == 0)
- 		fp->f_ci->m_fattr =
- 			cpu_to_le32(smb2_get_dos_mode(&stat, le32_to_cpu(req->FileAttributes)));
-@@ -3833,8 +3834,7 @@ int smb2_open(struct ksmbd_work *work)
- 	rsp->LastAccessTime = cpu_to_le64(time);
- 	time = ksmbd_UnixTimeToNT(stat.mtime);
- 	rsp->LastWriteTime = cpu_to_le64(time);
--	time = ksmbd_UnixTimeToNT(stat.ctime);
--	rsp->ChangeTime = cpu_to_le64(time);
-+	rsp->ChangeTime = cpu_to_le64(fp->change_time);
- 	rsp->AllocationSize = S_ISDIR(stat.mode) ? 0 :
- 		cpu_to_le64(stat.blocks << 9);
- 	rsp->EndofFile = S_ISDIR(stat.mode) ? 0 : cpu_to_le64(stat.size);
-@@ -5119,8 +5119,7 @@ static int get_file_basic_info(struct smb2_query_info_rsp *rsp,
- 	basic_info->LastAccessTime = cpu_to_le64(time);
- 	time = ksmbd_UnixTimeToNT(stat.mtime);
- 	basic_info->LastWriteTime = cpu_to_le64(time);
--	time = ksmbd_UnixTimeToNT(stat.ctime);
--	basic_info->ChangeTime = cpu_to_le64(time);
-+	basic_info->ChangeTime = cpu_to_le64(fp->change_time);
- 	basic_info->Attributes = fp->f_ci->m_fattr;
- 	basic_info->Pad1 = 0;
- 	rsp->OutputBufferLength =
-@@ -5215,8 +5214,7 @@ static int get_file_all_info(struct ksmbd_work *work,
- 	file_info->LastAccessTime = cpu_to_le64(time);
- 	time = ksmbd_UnixTimeToNT(stat.mtime);
- 	file_info->LastWriteTime = cpu_to_le64(time);
--	time = ksmbd_UnixTimeToNT(stat.ctime);
--	file_info->ChangeTime = cpu_to_le64(time);
-+	file_info->ChangeTime = cpu_to_le64(fp->change_time);
- 	file_info->Attributes = fp->f_ci->m_fattr;
- 	file_info->Pad1 = 0;
- 	file_info->AllocationSize =
-@@ -5466,8 +5464,7 @@ static int get_file_network_open_info(struct smb2_query_info_rsp *rsp,
- 	file_info->LastAccessTime = cpu_to_le64(time);
- 	time = ksmbd_UnixTimeToNT(stat.mtime);
- 	file_info->LastWriteTime = cpu_to_le64(time);
--	time = ksmbd_UnixTimeToNT(stat.ctime);
--	file_info->ChangeTime = cpu_to_le64(time);
-+	file_info->ChangeTime = cpu_to_le64(fp->change_time);
- 	file_info->Attributes = fp->f_ci->m_fattr;
- 	file_info->AllocationSize = cpu_to_le64(stat.blocks << 9);
- 	file_info->EndOfFile = S_ISDIR(stat.mode) ? 0 : cpu_to_le64(stat.size);
-@@ -5584,8 +5581,7 @@ static int find_file_posix_info(struct smb2_query_info_rsp *rsp,
- 	file_info->LastAccessTime = cpu_to_le64(time);
- 	time = ksmbd_UnixTimeToNT(stat.mtime);
- 	file_info->LastWriteTime = cpu_to_le64(time);
--	time = ksmbd_UnixTimeToNT(stat.ctime);
--	file_info->ChangeTime = cpu_to_le64(time);
-+	file_info->ChangeTime = cpu_to_le64(fp->change_time);
- 	file_info->DosAttributes = fp->f_ci->m_fattr;
- 	file_info->Inode = cpu_to_le64(stat.ino);
- 	file_info->EndOfFile = cpu_to_le64(stat.size);
-@@ -6333,8 +6329,7 @@ int smb2_close(struct ksmbd_work *work)
- 		rsp->LastAccessTime = cpu_to_le64(time);
- 		time = ksmbd_UnixTimeToNT(stat.mtime);
- 		rsp->LastWriteTime = cpu_to_le64(time);
--		time = ksmbd_UnixTimeToNT(stat.ctime);
--		rsp->ChangeTime = cpu_to_le64(time);
-+		rsp->ChangeTime = cpu_to_le64(fp->change_time);
- 		ksmbd_fd_put(work, fp);
- 	} else {
- 		rsp->Flags = 0;
-@@ -6556,9 +6551,11 @@ static int set_file_basic_info(struct ksmbd_file *fp,
- 		attrs.ia_valid |= (ATTR_ATIME | ATTR_ATIME_SET);
+@@ -6528,6 +6528,8 @@ static int set_file_basic_info(struct ksmbd_file *fp,
+ 	struct file *filp;
+ 	struct inode *inode;
+ 	struct mnt_idmap *idmap;
++	__le32 attrs_mask = FILE_ATTRIBUTE_DIRECTORY_LE |
++		FILE_ATTRIBUTE_COMPRESSED_LE;
+ 	int rc = 0;
+ 
+ 	if (!(fp->daccess & FILE_WRITE_ATTRIBUTES_LE))
+@@ -6570,8 +6572,9 @@ static int set_file_basic_info(struct ksmbd_file *fp,
+ 		}
+ 
+ 		if (!(S_ISDIR(inode->i_mode) && file_info->Attributes == FILE_ATTRIBUTE_NORMAL_LE))
+-			fp->f_ci->m_fattr = file_info->Attributes |
+-				(fp->f_ci->m_fattr & FILE_ATTRIBUTE_DIRECTORY_LE);
++			fp->f_ci->m_fattr =
++				(file_info->Attributes & ~FILE_ATTRIBUTE_COMPRESSED_LE) |
++				(fp->f_ci->m_fattr & attrs_mask);
  	}
  
--	if (file_info->ChangeTime)
-+	if (file_info->ChangeTime) {
-+		fp->change_time = le64_to_cpu(file_info->ChangeTime);
- 		inode_set_ctime_to_ts(inode,
- 				ksmbd_NTtimeToUnix(file_info->ChangeTime));
-+	}
- 
- 	if (file_info->LastWriteTime) {
- 		attrs.ia_mtime = ksmbd_NTtimeToUnix(file_info->LastWriteTime);
-diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
-index 060b758008ceb..77014045d7a69 100644
---- a/fs/smb/server/vfs_cache.h
-+++ b/fs/smb/server/vfs_cache.h
-@@ -100,6 +100,7 @@ struct ksmbd_file {
- 	__le32				coption;
- 	__le32				cdoption;
- 	__u64				create_time;
-+	__u64				change_time;
- 	__u64				itime;
- 
- 	bool				is_nt_open;
+ 	if (test_share_config_flag(share, KSMBD_SHARE_FLAG_STORE_DOS_ATTRS) &&
 -- 
 2.53.0
 
