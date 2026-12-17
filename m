@@ -1,80 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.245.243.92
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543787;
-	b=huMbAR5qd03zh2eW9un0jPQ38ikpCQ5k7K0o7JRvRS5ks9Megic8dh+4eo4PjNCSY230
-	 wyfWGnUKhxyQGl4g5n3P1wfzbc1TTISbVmeTpOeFcq6oRllu0GHcUyX8zi1VlglMvpb9T
-	 52SDeFis+OOZykiP1xrqUxZjamVOZrLMlTehCfymPmWpxcgN++Kk7rA5GXLSZmxhHHtur
-	 VK5SbjITw96E/INuWl+N66dDYOlfI0loLE8UmcSwX7EcPOBZryicvGNv1/Woh0LCVanFw
-	 WFSv+uj2vrYa8IMT8UenFZatokbcq2U/YBlvizGlYzx1AZWeKHVbLWPnnzHNSa/Ax9A==
+	t=1797543844;
+	b=YHQljla4OBkV2vqN1AogPF1+AsGazoeMIQk2vxoL33WW4o4ZCPs/Zc3/i9ia9WMn4NJr
+	 qJyiSP6T5UkUuohwDuRZxbtNu/T1c9cC5DK9blgdwapveFFG2Lc9qvnalBJzDgx3CdyXp
+	 c+7dMYhqwW+mOQZdOR327bO/O2LMrpAF2kEkG1FT7BRybj01nsiuxCQ4+rNl0JSZp/4FY
+	 i9Uvh3wQIg8AcCjpYc6DVsQOZhfqIi0rBBGth9fC97+D3+2MDCsqHcfyB8KTQsTiQYmOA
+	 qfZ7lcJquTaf8xNl8qf1QXfPRDFoHpQGXDsfUi+Vo71H300ggTDxMR4jgyEnl+eQcCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543787;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=YszGgOD0F//ljmFShRUeiB9zk7Ai+VfxSOpKPUOf5fY=;
-	b=1DfaX0x4tccuLU6syYHKIyWTk/jfkIsTZkwM3eMPKq2uaQSDKuZ21+T2eWA+QGMTP+tD
-	 xgnfqhBxO6RfNPyXjbcEDVcdVuh8YEsM5o4rIdwbWNjjFNcupJptZ0rwDwSLmUFF7wa8I
-	 UeFB6iYqOhrQZN+3lgor+ok55L+DpgXr6Gj70ZtE+/6IdyTpetpVY2Qtn9XC1+mnHydib
-	 vgq2Ib61xvg1kUQ9Drkc662YkufVCxB0LJl/3cBtvf/xFuAXZKGJBojXbdBtHpb/t6H/M
-	 qttCEpiCo+pb3c+omChIIv3Q7JWaa1MnFJUHNV+phEwXQwq8YTjQRIGo7o6ExNc+CWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543844;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
+	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=ibCli3IYb7y4tTYkWrCdQYNRj46GWD4g0eLciIQbd18=;
+	b=elaOnT5wCKHoijkNT+1aoQSxSHHEoEFUzz3yl5Rl21GEyytiHEVviXjodgEH0+Dw3rf7
+	 9oR9MGWX6h376SiWghQl61G3IfAr147668aHagSiucBnkuGIadmjiUmP+uMRwiSIeS7jf
+	 B/MN48w6BwGESKvUk7sRoRANR3E7omjA0Jg1nexHVML1OvxR0z6Splo2zMzy31efxhis/
+	 BrxsAMGpb03b9QX2LX3CGAwB83tH4VfqW6N9s9LvLVLP6y4WvIjA2hkMOxy0rKjDGlcN/
+	 6hzCGrVNduOiPloA8jhmR1uCqheRQF7g1Cw5DitZ98dnqeXO4rfQ+QXOwQWLASRKoHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=nVOVJYQT;
-	arc=none smtp.remote-ip=44.245.243.92
-Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.245.243.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=linux-m68k.org;
+	spf=none smtp.mailfrom=linux-m68k.org;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0JdaB1Ed;
+	arc=none smtp.remote-ip=202.12.124.157
+Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0C9606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 21:43:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E0C9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5E9606A31D;
+	Thu, 17 Dec 2026 21:44:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB5E9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=nVOVJYQT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797543787; x=1829079787;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=YszGgOD0F//ljmFShRUeiB9zk7Ai+VfxSOpKPUOf5fY=;
-  b=nVOVJYQTKr4kqxHqMykkwAR4gplBGzGNTyOvEKaU/3R7O3Je06yIJL8q
-   Ts/+FyXbLs8Ff9HyOPwiY9pG/3mrNQQyx6Zm0xGy/rLEN37oE3BGWh3Qb
-   2Ih6dSGKKS1Lahj0r/07Vo6zMiF2zhS0VnlpFectF+zgEMVE/e+6KVXSH
-   69bnZVXccYcVVsPJA6Oh64u5M0s8JqbniqMaloeTPuXyu9Vmr5Ed3nw/d
-   q4Tl5Xhjh9nIuflrVyVxfux8ViWDIVm1/SZ+WOzoT7J8cU8b5ioL2jpQz
-   5SeCdM6AFOszcEkvGfeY7be+F41gFhs79Fp2xVmBn+QE5Np6u5ynvbu1G
-   Q==;
-X-CSE-ConnectionGUID: Y/2WLEAIROGcCzACzrWjGA==
-X-CSE-MsgGUID: +a8VouU4T0yMkhdn16ffDQ==
-X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="36831509"
-Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
-  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 21:43:06 +0000
-Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:19850]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.28.70:2525] with esmtp (Farcaster)
- id 144b274f-687c-4149-9a4e-14f5fa2f42ad; Thu, 17 Dec 2026 21:43:06 +0000 (UTC)
-X-Farcaster-Flow-ID: 144b274f-687c-4149-9a4e-14f5fa2f42ad
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 21:43:03 +0000
-Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 21:42:48 +0000
-From: Mark Bundschuh <mkbund@amazon.com>
-To: <stable@vger.kernel.org>
-CC: Pauli Virtanen <pav@iki.fi>, Luiz Augusto von Dentz
-	<luiz.von.dentz@intel.com>, Mark Bundschuh <mkbund@amazon.com>
-Subject: [PATCH 6.6.y 5/5] Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer
-Date: Thu, 17 Dec 2026 21:42:43 +0000
-Message-ID: <20261217214155.754337-6-mkbund@amazon.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261217214155.754337-1-mkbund@amazon.com>
-References: <20261217214155.754337-1-mkbund@amazon.com>
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0JdaB1Ed
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 18EBD7A00E4;
+	Thu, 17 Dec 2026 16:44:03 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-04.internal (MEProxy); Thu, 17 Dec 2026 16:44:03 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797543842; x=1797630242; bh=ibCli3IYb7y4tTYkWrCdQYNRj46GWD4g0eL
+	ciIQbd18=; b=0JdaB1EdAAAwBPLX8pg1/vDbUsAIzfBWsGL/RXsjQArnY6B/V5p
+	/o5VosEdfOiwdN8Cuht+8MjDbM8/JY6DrUGXlIIiuOhwg6SLt29F//p2ekIAd17m
+	03SfHfBBEUvx3Pzwq/xy7Cq2VA4A6S5LWntj+mScHGo0m5ednKNZoE6vQTYiqn3J
+	l5Urok+vsjov8yupsJh6IfbPpoj4doCMZXFLbU+0N5VaKGYm+7GuCAVNr1V8vto9
+	mk3zjhEgr96ooWEqYa7JdNaDuyo7Hx0/dMkTIFRQc0YxWPYZVMBHw1zKukcxAktj
+	PnqdhqTxcnWjeEXIbh4TezZpuDXf2ljkTWQ==
+X-ME-Sender: <xms:olcka_tWPyHdeolgAouHZpnzXyTM-Gj2qYeBu2HT6xxIbxqCPZjKOg>
+    <xme:olcka7apsXji06ozXxC2US97ll01y7Sy762mziwPmD4gaDfFjyiGzDb0TdocYSIkO
+    KhPydI6BurMPjYUJhxRTbRJx2cQmtzcGqQqErm8cuj58SkoD3CUpMMo>
+X-ME-Received: <xmr:olckaxw971cPJtTfQIvHiKAr-EKiS8jT60ZLG26n3GO3W4cdlk_ypw-XJHlKhrCUKgK5b9GdxLnLZgqgPRxNzQmwI9JMxpCNCjY>
+X-ME-Proxy-Cause: dmFkZTGBBOwtkmuwQf4BMAO0UhdxnffcE18yMt8kyQYO3x303GTx/4db0hjWH4P6ge+V2Y
+    d2xH+plQea/CGoZQlQbpQsSY9PC5X6cWSyt2Df8Bor4QKSxqzBVGzNSX3q8aXvKlOS/8zy
+    toaaZTkDSOb0bV66aIzwIs2FbU5cXTpf0+Zu/+k8UQJj4yTjfW56v9bHvKjCCsALKHmfJo
+    wgtFYA7MOR1Re0mVukRX4Je/fT3Dy+wPnfhn732yHq5aAG5nc5XOsKk+lsCuyD+q8lTCXg
+    EVu7vlBlJIugPQ2nGtdgNe3J9SemrwbJdux8kg62q4F28/2BLETUS6aXj4/qx0uRuWbXiA
+    PhCQHsb2N7hr0nKMA8agXj8NuljTgUAW8uHVE0wWnQJFHIeVBHPFZ/5OrmVEZtdfJoppNn
+    STzcZmw+d2RHCgfkemkgfuOP3YCXCFj6jdpFULr6pyqMM+I5MPdX2gmHpD9U4utqkewW/m
+    A2LImJVlL/vFC9Pu6R6xi6E+SJmaHQUy/WHP/ijd4qZkoyRHinMtnuDuHU8fUYJMUoHBQ+
+    +eTmW4Ep44lA6LtMAVbAZbo58PhA9poJCEyRG+UnmM/y9CX30eoL2dtKWSjAXY4kC4tJ+j
+    spTy8NlSjQu8x7xeHeVTuneInHxv/IyLHTlvtN4LPD8bm5KUR6qMtBsE4eVQ
+X-ME-Proxy: <xmx:olckazgxYv4FemWRgGjZ2_EDYNwugTvxDh9aDEybhQBhM8aJQ4JU9A>
+    <xmx:olcka9kg62L1c4pV6ADJyak_WAMr-Uiw8oP7_4EtgmczB0Bdkqf-jA>
+    <xmx:olcka5hgW2LyGh2P2asjExKu1k46rEK6bUkqI1lQlYLrdC07FRB4_w>
+    <xmx:olckax2FhR0fpokR40wWKIFiNFjBCx7tlkpdlROHwDr2KLaw1RGOiQ>
+    <xmx:olcka4zpNIg0L6R1_WoUld0uXiAaMcejgRMbZnms_tjz9da0WiLI33zj>
+Feedback-ID: i58a146ae:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 16:43:59 -0500 (EST)
+Date: Fri, 18 Dec 2026 08:43:55 +1100 (AEDT)
+From: Finn Thain <fthain@linux-m68k.org>
+To: "Steffen A. Mork" <linux-dev@morknet.de>, Daniel Palmer <daniel@0x0f.com>
+cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@vger.kernel.org, 
+    linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] m68k: defconfig: Enable CGROUPS on Amiga
+In-Reply-To: <CAFr9PXmFag0S02kRssZyejamCKD8G8UWtsD2OoXbqERPw82jeg@mail.gmail.com>
+Message-ID: <d715c034-ac23-7b23-694b-02122c3196e1@linux-m68k.org>
+References: <20261217122518.1587192-1-linux-dev@morknet.de> <CAFr9PXmFag0S02kRssZyejamCKD8G8UWtsD2OoXbqERPw82jeg@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -84,124 +91,34 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset=us-ascii
 
-From: Pauli Virtanen <pav@iki.fi>
 
-[ Upstream commit 32d86e048d8efedb7aa6cbbd3c36c3c435401c92 ]
+On Thu, 17 Dec 2026, Daniel Palmer wrote:
 
-__l2cap_ecred_conn_rsp_defer() > __l2cap_chan_list_id() accesses
-conn->chan_l which is guarded by conn->lock. The lock fails to be held
-when calling from l2cap_sock.c.
+> On Thu, 17 Dec 2026 at 21:25, Steffen A. Mork <linux-dev@morknet.de> wrote:
+> >
+> > On Debian/Sid, systemd is the preferred init system.
+> 
+> Not strictly about the patch but is that usable? I gave up on debian
+> on these older machines because even just running apt update was
+> painful.
+> My amigas, sparc stations etc are all on buildroot.
+> 
 
-Fix by using l2cap_chan_conn_lock(), and taking the locks in required
-order l2cap_conn::lock > l2cap_chan::lock > sk.  Leave fast path with
-sk->sk_state precheck.  Move the L2CAP defer handling to
-l2cap_sock_defer().
+Also, the defconfigs are not there to support any particular preference. 
+User preferences change over time, and tend to conflict, so such patches 
+would amount to churn.
 
-The code should also take l2cap_chan_lock() for sibling channels, but
-that needs separate fix due to lock nesting.
+I'm having a hard time understanding why people who eschew Debian's actual 
+kernel binaries would want to build their own using some sort of Debian 
+"preferred" .config... seems contrived and unrealistic to me.
 
-Fixes: ab4eedb790ca ("Bluetooth: L2CAP: Fix corrupted list in hci_chan_del")
-Signed-off-by: Pauli Virtanen <pav@iki.fi>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-[ 11770f41b8a7 ("Bluetooth: L2CAP: add TX timestamping") is not
-  backported because it adds TX timestamping and the MSG_ERRQUEUE path
-  in recvmsg, so l2cap_sock_recvmsg() has no sock_recv_errqueue() check. ]
-Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
----
- net/bluetooth/l2cap_sock.c | 62 +++++++++++++++++++++++++++-----------
- 1 file changed, 45 insertions(+), 17 deletions(-)
+The patch description doesn't mention the effect upon existing uses of 
+defconfigs. Nor does it explain why systemd users shouldn't have to enable 
+what they require, whereas others should have to disable what they don't 
+want (e.g. because it is "consuming too many resources").
 
-diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
-index 79e8f8f0c705..59ff188df1d4 100644
---- a/net/bluetooth/l2cap_sock.c
-+++ b/net/bluetooth/l2cap_sock.c
-@@ -1212,36 +1212,64 @@ static void l2cap_publish_rx_avail(struct l2cap_chan *chan)
- 		l2cap_chan_rx_avail(chan, -1);
- }
- 
--static int l2cap_sock_recvmsg(struct socket *sock, struct msghdr *msg,
--			      size_t len, int flags)
-+static int l2cap_sock_defer(struct sock *sk)
- {
--	struct sock *sk = sock->sk;
--	struct l2cap_pinfo *pi = l2cap_pi(sk);
--	int err;
-+	struct l2cap_chan *chan = l2cap_pi(sk)->chan;
-+	bool have_conn;
-+	int err = 0;
- 
-+	/* Fast path check */
-+	lock_sock(sk);
-+	if (sk->sk_state != BT_CONNECT2) {
-+		release_sock(sk);
-+		return 0;
-+	}
-+	release_sock(sk);
-+
-+	have_conn = l2cap_chan_lock_conn(chan);
- 	lock_sock(sk);
- 
- 	if (sk->sk_state == BT_CONNECT2 && test_bit(BT_SK_DEFER_SETUP,
- 						    &bt_sk(sk)->flags)) {
--		if (pi->chan->mode == L2CAP_MODE_EXT_FLOWCTL) {
-+		err = 1;
-+
-+		if (!have_conn) {
-+			release_sock(sk);
-+			err = -ENOTCONN;
-+		} else if (chan->mode == L2CAP_MODE_EXT_FLOWCTL) {
- 			sk->sk_state = BT_CONNECTED;
--			pi->chan->state = BT_CONNECTED;
--			__l2cap_ecred_conn_rsp_defer(pi->chan);
--		} else if (bdaddr_type_is_le(pi->chan->src_type)) {
-+			chan->state = BT_CONNECTED;
-+			release_sock(sk);
-+			__l2cap_ecred_conn_rsp_defer(chan);
-+		} else if (bdaddr_type_is_le(chan->src_type)) {
- 			sk->sk_state = BT_CONNECTED;
--			pi->chan->state = BT_CONNECTED;
--			__l2cap_le_connect_rsp_defer(pi->chan);
-+			chan->state = BT_CONNECTED;
-+			release_sock(sk);
-+			__l2cap_le_connect_rsp_defer(chan);
- 		} else {
- 			sk->sk_state = BT_CONFIG;
--			pi->chan->state = BT_CONFIG;
--			__l2cap_connect_rsp_defer(pi->chan);
-+			chan->state = BT_CONFIG;
-+			release_sock(sk);
-+			__l2cap_connect_rsp_defer(chan);
- 		}
--
--		err = 0;
--		goto done;
-+	} else {
-+		release_sock(sk);
- 	}
- 
--	release_sock(sk);
-+	l2cap_chan_unlock_conn(chan, have_conn);
-+	return err;
-+}
-+
-+static int l2cap_sock_recvmsg(struct socket *sock, struct msghdr *msg,
-+			      size_t len, int flags)
-+{
-+	struct sock *sk = sock->sk;
-+	struct l2cap_pinfo *pi = l2cap_pi(sk);
-+	int err;
-+
-+	err = l2cap_sock_defer(sk);
-+	if (err)
-+		return err < 0 ? err : 0;
- 
- 	if (sock->type == SOCK_STREAM)
- 		err = bt_sock_stream_recvmsg(sock, msg, len, flags);
--- 
-2.39.5
-
+So the patch description doesn't meet the basic requirements discussed in 
+Documention/process/. Also, why was the stable mailing list Cc'd on this? 
+Where is the regression?
