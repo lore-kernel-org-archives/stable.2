@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518250;
-	b=y4OReMFnVo2f3R2dkp14JxjzWtCsFZx5gylJxXyCWKflhv+/aX5F7Zg6dsP231zOGgyQ
-	 l6uISub0FHcH+V+P7QV/B+RMuqM18DcEAu6CsorYAbhEN0TIyj8CTEWiBKek7hGLydlhY
-	 +76Df+bTWR2PFb1KKuuGQAk+yFIhxOp3ih4wEiqH8i3EBatqkbsYe6sDnBhUAbUkL5Qqq
-	 +Gg40859Nlyw88vIuyRcqzHCf20pfkaflk/iu1J07jpg4YaZB0YAGghjQsxNHhAmZY/za
-	 bjW626p5fSpXW9M7nPE9gGf9SZg2NSJu50DNRHoG3dq5/Tb20LkIMTV3tZawD/N/b8g==
+	t=1797518266;
+	b=ErpBgMb7MoOWsA7L3j62l1FPMCcO/GWrKH1i1/eHkWHtJH5v7pgKJxGp6kinnzF0tEa/
+	 eiQTJ8AXX3Elbot2Q+UoEDnj+XP6qfmpWcXWtzrHYqSEZeeHM/S7mmUKCwfc8t6ry28L9
+	 Z2zpT+Q0SDAQxQZociHTcsfhEn2Hj33OetV4chzofHkwcEDM3d74EQejGlETRUuDuaIu/
+	 jcZ8LRQXYDNKk2hu2LihD0D0GLX+P7BwlxjDspp/JYT3iyHlDWcGA9w+rxqGp3aCTC3nd
+	 2yFIbHMQFViZX+gvEkO9FbVcx5QueKDGgGFuSOTUBedEnnyFttDhHjXK5hZV7aPNvrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518250;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518266;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=flVjjnIwxnNzftoJgIxZl9VnmkSqFSe3o9qzqmKXwHI=;
-	b=duvVUBsoN8zasiN+G95vquQTbhv/Arps29MRrLMi6xp8pN2eUNP2LT6fZw8EmmYznPoJ
-	 mIXVZsUPCjaBF0lcMoDcLohSLGRhbLjfnV+ersqiWBkTF6DEPfj/pZH43JihmOQ+gFgNB
-	 3KGtawQjya47VYJOMjQkVhqjMzMjyEQIhtJlw/f9wUPKXKwmdR596N8HGEsMwj8d0RQLj
-	 x9bz/GTVCIIPc4PShTyrK3DpFo2FJcJtRnHwBnV8EfX58fgSLtabjIkovXM4ggY+HpmWO
-	 /6RVxbVc3sTqecUE6ZHWLMohDYe7+XrsfuDbh3qtv+jncAEZ+r+LrbtzrbDM5aXuIpQ==
+	bh=G8OMHWHN80Z5jboLgkydqgkViJvlBSdDOKiIgsYmMfk=;
+	b=Ai6Ny8QxkOPgHf9rgcKrwgCH3HQnpVcov5EJfTLnY57dAtGeT2jzZryXg6dzWKIMppzC
+	 /yww8tsR+ZeivK+EwPfhpS2UJgOSkN6vVMcXnHUQ/D39YLWvuG20M3BIsPDHlhUgqAI71
+	 QgAesB91lwJ4/0dmIa72QiQ+xGBPkY5Xm2+e2ik1TTAoGXt3fN6zFeox3rDdx0ZGoo35j
+	 vL5E04eImBxBQvykMkNskPvB8HvsTYL1kgobBRqwbUARWY1AWkbGEFHLgOuG2aZTLAERq
+	 1/OxOV99wA2i+cwykc6RDkqy/hiOrNBlUP1ImXwnrwJFtp8z5zeNPmhozYN/G9pr5DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=free.fr;
 	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=vXH4PMMT;
+	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=te1vn7al;
 	arc=none smtp.remote-ip=212.27.42.5
 Received: from smtp5-g21.free.fr (smtp5-g21.free.fr [212.27.42.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13163606A31D;
-	Thu, 17 Dec 2026 14:37:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13163606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E9E606A31D;
+	Thu, 17 Dec 2026 14:37:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28E9E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=vXH4PMMT
+	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=te1vn7al
 Received: from stf-laptop.peak-system.com (unknown [IPv6:2a02:8424:8fef:6e01:4eab:56c7:78de:7f5e])
 	(Authenticated sender: stephane.grosjean@free.fr)
-	by smtp5-g21.free.fr (Postfix) with ESMTPSA id CCD1D5FFB4;
-	Thu, 17 Dec 2026 15:37:13 +0100 (CET)
+	by smtp5-g21.free.fr (Postfix) with ESMTPSA id 933555FFA3;
+	Thu, 17 Dec 2026 15:37:28 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1797518248;
-	bh=19nA63jgESWQTvosKlsKcOVU2VfQU+dhro9LrFQK+TI=;
+	s=smtp-20201208; t=1797518264;
+	bh=G8OMHWHN80Z5jboLgkydqgkViJvlBSdDOKiIgsYmMfk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=vXH4PMMTyeiOgD8yXcs9eYIs73ZpzA/GCWnucdIgB+9WXiSfodG2v373e2ov6yHXq
-	 owHnSzdPFPWDFWR/AWIg/bWuhdNmYx9RlRj4VqMX3FqDCQKegdWQnSDyFEKmv4Nnrz
-	 v4I8eIzTpeBtQ+KRF8gm1wJLhSfqHCWLV+JfXuWglws8aIfZmZ+dVXPNwA5eyDkcqB
-	 JHs5eoxf89Sa8g+AsMk9NYeIVvoS0TRo+5AwBr/w2qsgO4k+TY9sd2QMl7p+mLCEXi
-	 XlYf6xuJYMJ9pefTKyn/E/V+1sMsEC/GjM4Akc7lAmtadXOiFWtK3+Uergizc1fIxF
-	 tJDhPwadnUHXA==
+	b=te1vn7alzoz4dAUwJ0D95pAQbvXlxs3BS/XXFJFKPW8K4AKzg8en1TgzabaTZu0gk
+	 y2unD/ZISp/M+PHU1hZlwAYIWYfJGvjqQhIIm9pc/LJh8oqWkXtLA6iLZp0YLkgv8S
+	 7nVI5jgM6sBxU9FbfSYkkIi7Jylx/mDPqywttUVDLHSAcsfYmRbn+/LbBeQajEvIdS
+	 PL312ujoV0ggTb9laJXAqgAeohw968u6C8+WW7jgNZzNcYGZ8LJlH7gJTxLT7z1F7P
+	 pFazJ5ymzwbHQeUrlMUSuU24pAKThdYqJnSzutK3mxLoKZnRfdGXMVkX9RnpUWxNZo
+	 A8nbwNsllFa7w==
 From: =?UTF-8?q?St=C3=A9phane=20Grosjean?= <stephane.grosjean@free.fr>
 To: netdev-bot+sashiko@kernel.org
 Cc: s.grosjean@peak-system.fr,
@@ -63,12 +63,12 @@ Cc: s.grosjean@peak-system.fr,
 	joasantonio108@gmail.com,
 	stable@vger.kernel.org,
 	kuba@kernel.org
-Subject: Re: [PATCH v11 07/15] can: peak_usb: reject records for unset channels in PCAN-USB Pro
-Date: Thu, 17 Dec 2026 15:35:03 +0100
-Message-ID: <20261217143506.80808-5-stephane.grosjean@free.fr>
+Subject: Re: [PATCH v11 08/15] can: peak_usb: register the netdevs only once all channels are set up
+Date: Thu, 17 Dec 2026 15:35:04 +0100
+Message-ID: <20261217143506.80808-6-stephane.grosjean@free.fr>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <179748354507.3144.3195060162573549284@kernel.org>
-References: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr> <20261215-canfd_check_channel_idx-v11-7-f90986b7ff65@peak-system.fr> <179748354507.3144.3195060162573549284@kernel.org>
+In-Reply-To: <179748354634.3144.15482603569876903137@kernel.org>
+References: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr> <20261215-canfd_check_channel_idx-v11-8-f90986b7ff65@peak-system.fr> <179748354634.3144.15482603569876903137@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,36 +83,36 @@ Content-Transfer-Encoding: 8bit
 
 On 17/12/2026 05:59, netdev-bot+sashiko@kernel.org wrote:
 > [Severity: Medium]
-> Is clearing the slot here enough when this patch is backported to stable
-> by itself? The commit message says:
->
->   This patch does not depend on the rest of the series, so that it can be
->   backported alone.
->
-> The WRITE_ONCE() only unpublishes the slot. It does not wait for a decoder
-> that has already loaded the pointer. After dev_free() returns,
-> peak_usb_create_dev() frees the channel with unregister_candev() and
-> free_candev().
+> Will this make an open of one channel drop frames on its siblings that are
+> already running, for longer than before?
 [...]
-> This is still better than the baseline, where every later record uses the
-> stale slot. Could the commit message say that clearing the slot relies on
-> peak_usb_stop_rx()? Or could "harden channel handling in PCAN-USB FD" go
-> to stable as well?
+> So the drop window now also covers one USB command round-trip on the FD
+> adapters and two on Pro. The CAN frames and status records lost in that
+> window are not counted in rx_dropped.
 
-Right, backported alone, clearing the slot does not wait for a decoder
-that has already read it. With hardware host controllers, the URBs are
-given back in hard IRQ or BH context, and unregister_candev(), called
-right after dev_free(), waits for such a decoder in synchronize_net().
-vhci_hcd gives them back from its RX kthread, so a USB/IP peer could
-still hit that window as you describe: channel 0 opened by userspace
-while channel 1 is probed, the probe of channel 1 failing after
-dev_init(), and a channel 1 record decoded at that moment.
+Yes, this is the issue Sashiko reported on the same patch, answered in
+its thread: the window is not new (the RX URBs of a channel being
+opened already dropped what they received until the end of
+dev_start()), and it now also covers dev_set_bus(dev, 1), i.e. one
+command on the FD adapters and two on the PCAN-USB Pro. That is the
+price of never decoding the records of a channel whose open fails,
+which was the issue reported on v10. The records dropped in that window
+were never counted in rx_dropped, before this series either.
 
-Patch 5, which closes it, is not for stable: it relies on patch 4 and
-is larger than the stable rules allow. Since this patch is still a
-strict improvement, v12 keeps it and its Cc: stable as is, and the
-commit message now says what a backport of this patch alone leaves
-open, instead of "can be backported alone":
+> The close side was shortened on purpose with usb_kill_anchored_urbs()
+> right after clear_bit(). Could the per-URB check be relaxed on the
+> multi-channel adapters, so that the open side does not get longer?
+
+The first version of this fix did that, and Sashiko found that the
+timestamp records, which are not per channel, were then decoded before
+peak_usb_init_time_ref() on the first open of an adapter:
+
+https://lore.kernel.org/r/sashiko-outbox-254537@kernel.org
+
+so it was dropped. A narrower relaxation, or submitting the RX URBs
+only once the bus is on, would shorten the open side, but both rework
+peak_usb_start() and the RX path, so I'd rather do that in a separate
+linux-can-next patch than in this series of fixes. Not changed in v12:
 
 https://lore.kernel.org/r/20261217-canfd_check_channel_idx-v12-0-adc1da3ca7b8@peak-system.fr
 
