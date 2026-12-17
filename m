@@ -1,102 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797540924;
-	b=g55QDZpmMgeqHfRn3wvq0OBublGIXrFKj1I8j4efpZkR9jzY0IVeLlwgo8c/SCDTmTfF
-	 hzzuAShVaRE2O1SZTwnBZQSIUA0dbDCV7hudflNrhxkg2RBfNsj3YHtu6I9y+kb1jgXP6
-	 XuUDFufN5FlmOLAfKc4WoubbRrGfyvt2UNtlbyQgDmvfJx/pEN0iLz2scjGo8oYLmRd3W
-	 OvSGY8kgF9ebAO17ZORGwXrzwUP3Un5+q/ZdhZx+8J8Rl/N9155Wdxg3+TGLNumFguF9b
-	 N29cHDw6wMQrsEdGVhYuzebWCpK8VJtHxoJWnuRFXAWWa+iyEAXpt/pFTGqP1dbQWMw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540924;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
-	b=ARS58u/2wGxm3UbEWGGVh0JDZgAlNe50RgG36mXwqnRh3FXUPGPxAZe7KlRdwYi9sfsP
-	 53W2w2mIDbcmODxPIISQZpG+RtMhxrPdor50a8xiAcwHIzXMZQjfee6+ldDG/hcllFrPu
-	 jRndHU0vYcGihkMvHm3FlpeZ37MWfMjDhCi4jftDcZp/ep9LQOX8lQz80jR7gh7ZLP/fo
-	 BNOsmfI5FCUyWSPI9cbLFjcg9rUV1yyiTM7sy9gVX8fjI/6KitlGwljAIRXNbj+Mx8yj8
-	 4wGwv8+CCxQazfn8hnde+7wV3QXxkEtIN1sRyqGDhq8wdQgLotyjsATzqq+pWa0GGXA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="BmWvp/lh";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
-Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797540988;
+	b=NAWFZ9L7KWAFxn5II8N+qo7NIQUCZNSd7V7DxHwMMKyT7PD18Dg/Lr1Lju+ogiQwCsKj
+	 j9B2FVQFUSivYG2/lKZDcrAxOrKdjQZyejot110OACmg978VaPX9htgpca7L7pNOcmxLy
+	 l6sUbTfJkfCqjwzRRupd5R5yuLFxt3+QlogF0ZC6qiw+oQilTEnnu8DyGFaHZkFD68lNh
+	 HublQyox5+BjzxgApLR/wB24oQy9xObinkcne492Wkrg5MqsiQzRNIzm/DrpMtKbVfIMa
+	 uVF/be9QvMZ8JxmjSMEZi5aWq5UFSdnE/8mVJF8ZYK2t38Fg7//NvcJwqML1KsZJZtA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797540988;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=NjUaSRKg8VCn9BKGh5gr14eTlLtV+UIJbXd0ecr8HbA=;
+	b=TUIwkYj3LWypK/gDd1wGbh9VnxmP7b/N2mkf5VWlcZePw9kqm3mR4ZOqcarZoYpJQQAY
+	 CaBsYY8hE17E/3zQWta7FAcMwoUfHnhMfUAQ5OX5KDqFnZ6v67tUr7LqmQqeR4alKEEbJ
+	 AYCabAf58EW6ujSfb+D6D5isbcGwGYtGbmZML0G1kZ1y9MT/aINzuD1GEnMmjoPC/H/Zl
+	 9SDtlcZ6C7U/7VMRbseUHf5KUwudsM7D+HYyT6RQJD3t0DLoqmj9q7zJbN+DhcvM0JTRw
+	 CWGtg0oTq7EcJeZCs8Jy2JyUNQpsOL9sfS/kjpKOiIvEpnAy4Axv6HpmSpWsTRI+FiQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKukguh3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D176606A32F
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 20:55:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D176606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 059C9606A329
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 20:56:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BmWvp/lh
-Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67dae7d3f7dso1095808d50.2
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:55:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797540922; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Uyfo6rxuLhitQCvDaIYtkRDkpC5yg6AOMNXwNtniBTcvmpfQ71MZORlL+t5/D7DQIe
-         VTK+3Q1f0DzoZgzkpWslJtF2NHJcx8xnPTG0ZHJESuzV0nYwyNb0lVTYV0IRIduMTaKx
-         PnNzxXw2VFOhO8KzydGb2gwp/7cLjK7VTJRo0vegc9QqjzDU70yjWZflI5mIScj7/9Mj
-         wi48V93++shrrT5Nl5aPLh6hdhwA6CdfiTN/gahxnnnMTic3ewesGVJqGBQOvI0i3hpb
-         Lv8IQz8PD8fEkUez1EKxL/lEdIw6ZVNHA0OAQt2aucYMnh2xuw7zZ2IylDTTlSB+Nf0x
-         pxYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
-        fh=+S+Xen1uH6UASLeTrHnJY9Ca1arcrgZ3brbwkgXi884=;
-        b=nG8HePFG1PQ7YiYW2Fq5SXWtfh5fFiwv2cRzGDoKvw29DTkQit+lnW9VQZuoGrHHiI
-         ebfnIv49iurLumEXq15BWcj18KS73t2jPjKeJcgy4DRV78X3B1Y114ygw2QMIR+JbST/
-         O0GYc+4DcDjRTp3v0UhU5ttsZnrqA6bAloLMt2nY2gee6Uq1Yd0/LrI/xbSO6Dv1RI5s
-         /PvBZcGBe6WaQsqavQlGdZcdyOgV3/ilgm9dQQhr4DktjJ9jeBy7PEVHIO3C73pTQUso
-         0mwLPJPETJA9+Sk41LT7uiATcmK6Af6lx+fAYzVY/ahDTElJn7hLT93GZB27+9WwyHfS
-         EYKQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797540922; x=1798145722; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
-        b=BmWvp/lhXyovusqzi0NI9+F1PdUwKhGNpWWnK2M62oYoh/AqZS5Bj+2RTPRm91vSws
-         d4Py5Gu1ohiPXB7y/UTW+dT9AB2uNz5UL96FRcBtLSQrGfePMQzKGBzw11i9dLtx14ZZ
-         i69caT7WvXk+beTnIF6RpnWcjhH7wujDsBZldZpH9YdTiw3iMD2m/Epl6goPYNlw7mMM
-         Gwv72IsTwse19zhaMo1YBxB3B1XUjlVikEMmpgKLaZW7C5cCIH/40KJ4KAv+eWqFYDwB
-         sJEdIIW3vfgDZaJXcg88C9C5sZSbnH7dFmag2yVj+dZ/0B8S4Ml/yXdzj3nnRKKWEvlC
-         heyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797540922; x=1798145722;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iLgy1dRfzZyLPdEXhJpVgcvkUbnagS3SfmS/YziblA0=;
-        b=tvrNISeepbgBScouZgeA366cP7apEVx/gJt4JA+ZTsJh67hEodAUDz4OnQwYmDxfJu
-         4DhTEGxGhnZe2pOdYFICu97nqqtfO/fL7TJ94YAN3srkmLMIjfQmfVSbTqBdtlbpukij
-         FUyX2ngcBp2S43fanPBWbjC1aQFRuRuCFdPd2pq/svGD+Rd+g7J6J/GOBoIWIORpUIFf
-         rYBKKUACJd527i0zGfoZpXveICC19uwenml2uQcw+ZYGFBOSoA+EvAezSGE2aoZT04Gm
-         hW9g5vrUzL1qYD+9zyR9Zk/0ldy5lqh+6gmSKyiiu2BlAUs5DwD4PmkmKFMdHZ5TtSTf
-         ayIA==
-X-Forwarded-Encrypted: i=1; AL+hErHUBzQeaXrR/P2eYBaNQQzlIN2eK3nnPVDAreVMistOoSSM0JJXmuwr5r6ADg3pwZ2mpNxzGZk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHURUukYSHVGG5c07ef6qGrt7/Dvf4KXxC2xIjk6y/ES1BxDjP1
-	1BBXHv3DYeJzelCVQTmoHZPFX1j0WcK+GDUqD4ya+hFVPuMRZMTDvnmaZdlk5vyTuBrQD1NGTDx
-	5irWthmaQMsg2sxHIOGwiNqZAtg0Zn14=
-X-Gm-Gg: AZFdTZdTTxIq+o1H0NjBYugRqZhqXpN+YMbDz3phDqc/79LM81cPRjrgnCesn8JmMf2
-	KrVfGZiAAhiusWfRDQ9J5jvLwUHOBBjqi3QB8ms04CIn6VPY+uqD0hg3JNWqwqfMGpkb4YN6g6C
-	LRDbv5UCE5MBE9b4mWR2wSb6zMeyn0Z/okCgXN9gyv86y0O5g01jbK04iF4r8c2ez7wh2gfjjIT
-	1RLGjVr+h+QN/opjrfBOxJ+QkNI+TGbNjPNLt3Hj/ZuHyrqYFL21VskTQJOq4Dvwx6isnyfoIps
-	wrazan5U3OOj6Fsm2DSIVc3R/0Rxn2Ktb/KhWOdZOeU5VxFxbgmJjch4oV7R83KQeP6XfwM1nu8
-	fG+r4e/iaKz1cleHUfivxnps0HBpoFchJv01YAIq1iE8vODmSjvZxr/jum8LQAYLhAsidyxy6Aw
-	JQyOIHpQbV2KK7YL7cFUYjVDFVgkhaCipqXEsA1g/raqw+/lcbQpnkYNGgkmTqNlgOu4tmidCsY
-	GYcHJ4d
-X-Received: by 2002:a05:690e:4199:b0:680:c94e:c2d9 with SMTP id
- 956f58d0204a3-680c94ecc09mr412450d50.26.1797540922576; Thu, 17 Dec 2026
- 12:55:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKukguh3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF17D1F000D9;
+	Thu, 17 Dec 2026 20:56:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797540987;
+	bh=NjUaSRKg8VCn9BKGh5gr14eTlLtV+UIJbXd0ecr8HbA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=mKukguh3BgzWQwuIvovrSjCbYk+RdMQEayIhkWxUS/3T8JHkG0Ngn8OTOWtkzYzHi
+	 Kq/yon3sn7jNGFihbTTBJDE2l71LaWz6/oEKGgsVT+85fdYK7SWTQmJB3eQBlkmx6X
+	 SuPUVJ3dCjm9+hTlydJFUc5o4RQksDO0HOH4D7QiyRLt6VzILgTZzVqQ2CjcS9P418
+	 +2vDyTbDwb0LFhwKUQv82baLgW49VsYB2S0g2VDdZO+L/sBL0C7IzE67blOydO6uKJ
+	 qsdnQX5qohlTuBCFIyhR0P3dMSMYYbqNEaw6mHMI3f61g8n566M/MbPkxxpjv7tDmk
+	 MlQZA83nwrjFg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] mptcp: count orphans as TCP does
+Date: Thu, 17 Dec 2026 15:56:24 -0500
+Message-ID: <20261217204939.4005308-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121635-aroma-corrosive-4324@gregkh>
+References: <2026121635-aroma-corrosive-4324@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,95 +60,117 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-fix_hfp_0a2a-v1-1-c9462f4592d7@oss.qualcomm.com>
- <24b3c354-8d55-4d8d-98e3-1ce91e572f55@redhat.com> <CABBYNZKUhAXdLTjNWDGbdAo43nD5=c_s+8HQ56LjRxoE_L-nxw@mail.gmail.com>
- <6b5ebc6a-9aec-4cb3-a797-d332bec6343d@redhat.com> <90d678e0-c07a-4080-9bdc-c6ce3cf2e97e@redhat.com>
-In-Reply-To: <90d678e0-c07a-4080-9bdc-c6ce3cf2e97e@redhat.com>
-From: Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Date: Thu, 17 Dec 2026 15:55:10 -0500
-X-Gm-Features: Aa3M54rJ4yaYXjSvqjYuqSp2RZt2Bk1mgfQDJGW2NhefCtvteQqFFUTs-XfTlvY
-Message-ID: <CABBYNZL7cPwFFrf2EMRpswTrKOzHwL8gn9+EmUVz1TGYxGUZQQ@mail.gmail.com>
-Subject: Re: [PATCH] Bluetooth: btusb: Fix broken HFP over HCI data path for
- Intel 8087:0a2a
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: Zijun Hu <zijun_hu@icloud.com>, Zijun Hu <zijun.hu@oss.qualcomm.com>, 
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, linux-bluetooth@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Marcel Holtmann <marcel@holtmann.org>, regressions@lists.linux.dev, 
-	Kiran K <kiran.k@intel.com>, Adam Reeve <adreeve@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
-	Willem de Bruijn <willemb@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Paolo,
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 
-On Thu, Dec 17, 2026 at 2:21=E2=80=AFPM Paolo Abeni <pabeni@redhat.com> wro=
-te:
->
-> On 12/17/26 20:01, Paolo Abeni wrote:
-> > On 12/17/26 19:43, Luiz Augusto von Dentz wrote:
-> >> Hi Paolo,
-> >>
-> >> On Thu, Dec 17, 2026 at 1:37=E2=80=AFPM Paolo Abeni <pabeni@redhat.com=
-> wrote:
-> >>>
-> >>> Hi Luiz,
-> >>>
-> >>> On 12/16/26 03:31, Zijun Hu wrote:
-> >>>> Broken HFP over HCI data path is also reported for the Intel btusb
-> >>>> controller 8087:0a2a
-> >>>>
-> >>>> Core spec requires [Input|Output]_Transport_Unit_Size of
-> >>>> HCI_Enhanced_Setup_Synchronous_Connection to be 0 for HCI data path,
-> >>>> but this controller rejects 0 with "Invalid HCI Command Parameters".
-> >>>>
-> >>>> Fix by setting HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE for this
-> >>>> controller.
-> >>>>
-> >>>> Fixes: 3efdadae3a25 ("Bluetooth: hci_conn: Fix SCO/eSCO Transport_Un=
-it_Size for HCI data path")
-> >>>> Cc: stable@vger.kernel.org
-> >>>> Cc: regressions@lists.linux.dev
-> >>>> Cc: Kiran K <kiran.k@intel.com>
-> >>>> Reported-by: Adam Reeve <adreeve@gmail.com>
-> >>>> Closes: https://lore.kernel.org/all/20261216005717.114512-1-adreeve@=
-gmail.com/
-> >>>> Closes: https://bugzilla.redhat.com/show_bug.cgi?id=3D2596766
-> >>>> Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
-> >>> This fixes one of the few known 7.4 regressions. Since we are closing=
- the net-rc8 PR
-> >>> right now, do you have any objections if we pick the fix directly in =
-the net tree,
-> >>> with your ack?
-> >>
-> >> Ack, please go ahead and pick this one. I assume the one from the
-> >> Fixes tag has also been merged for 7.4, right?
-> > BTW the fix does not apply cleanly to net, because we don't have:
-> >
-> >      { USB_DEVICE(0x8087, 0x0a2b), .driver_info =3D BTUSB_INTEL_COMBINE=
-D |
-> >                           BTUSB_BROKEN_HCI_TU_SIZE },
-> > //                                          this ^^^^
-> >      { USB_DEVICE(0x8087, 0x0aa7), .driver_info =3D BTUSB_INTEL_COMBINE=
-D |
-> >                               BTUSB_BROKEN_HCI_TU_SIZE |
-> > //                         and this ^^^
-> >
-> > are that somewhat related fixes or we can ignore?
-> ah it looks like it depends (builds fails otherwise) on:
->
-> https://lore.kernel.org/all/20261213-fix_hfp-v2-0-2c796cdbe391@oss.qualco=
-mm.com/
->
-> I guess we would need a small PR with all the tree patches, directly pick=
- them
-> all, or eventually accept the regression.
+[ Upstream commit 8d0127f2d6f4e1e9c72649e76bde3953516bb163 ]
 
-Yeah, it needs 8ea8d85924c3 ("Bluetooth: btusb: Fix broken HFP over
-HCI data path for Intel controllers"), it looks like that we missed it
-as a Fixes tag, anyway I would carry both since there are 3 hardware
-variant affected, first 2 were fixed by the commit above and then
-latter another variant was found with the same problem.
+The MPTCP sockets orphaned by close() were not counted in
+tcp_orphan_count, contrary to TCP: tcp_max_orphans did not limit them,
+and they were not visible in /proc/net/sockstat.
 
---=20
-Luiz Augusto von Dentz
+This is all the more needed since commit "mptcp: keep an orphan while it
+can send its data": an orphan can then be kept longer than its close
+timeout, e.g., as Sashiko noticed, by a peer acking the data at the TCP
+level only, without moving the DATA_ACK.
+
+Count them, and as TCP does, reset an orphan when there are too many
+orphans, or when TCP uses too much memory: at close(), and when its
+close timeout expires while it is kept to send its data. This is similar
+to what tcp_out_of_resources() does from the TCP timers, without the
+stricter limit for the stalled orphans. These resets are counted in
+TCPAbortOnMemory, not in a new MPTCP counter: the MPTCP orphans now
+share the TCP orphan count and limits.
+
+This has been found by a review agent, and validated with a script
+closing 8 connections whose peer doesn't read, with tcp_max_orphans set
+to 4: the MPTCP orphans were all kept, without being counted, while
+other orphans were reset. Now, only 5 or 6 are kept, vs 4 or 5 with TCP,
+which also checks the limit from the timers of its orphans.
+
+Fixes: e16163b6e2b7 ("mptcp: refactor shutdown and close")
+Cc: stable@vger.kernel.org
+Reviewed-by: Mat Martineau <martineau@kernel.org>
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-4-9f03efcb1a17@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Adjusted context for the missing mptcp_subflow_probe_timed_out() helper. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/mptcp/protocol.c | 24 ++++++++++++++++++++++--
+ net/mptcp/protocol.h |  1 +
+ 2 files changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 085e3b7ee81ee..a6561ed7bb517 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -2700,6 +2700,16 @@ static bool mptcp_close_tout_expired(const struct sock *sk)
+ 		  inet_csk(sk)->icsk_mtup.probe_timestamp + mptcp_close_timeout(sk));
+ }
+ 
++/* As TCP orphans: limited in number and memory */
++static bool mptcp_orphan_oom(struct sock *sk)
++{
++	if (!tcp_check_oom(sk, 0))
++		return false;
++
++	NET_INC_STATS(sock_net(sk), LINUX_MIB_TCPABORTONMEMORY);
++	return true;
++}
++
+ /* Before its DATA_FIN, keep an orphan while a subflow can send its data */
+ static bool mptcp_orphan_keep(struct sock *sk)
+ {
+@@ -2716,7 +2726,7 @@ static bool mptcp_orphan_keep(struct sock *sk)
+ 		if (__mptcp_subflow_active(subflow) &&
+ 		    tcp_jiffies32 - READ_ONCE(tcp_sk(ssk)->rcv_tstamp) <
+ 		    2 * TCP_RTO_MAX)
+-			return true;
++			return !mptcp_orphan_oom(sk);
+ 	}
+ 
+ 	return false;
+@@ -3258,6 +3268,9 @@ static void __mptcp_destroy_sock(struct sock *sk)
+ 	sk_stream_kill_queues(sk);
+ 	xfrm_sk_free_policy(sk);
+ 
++	if (test_and_clear_bit(MPTCP_ORPHAN_COUNTED, &msk->flags))
++		tcp_orphan_count_dec();
++
+ 	sock_put(sk);
+ }
+ 
+@@ -3347,8 +3360,15 @@ bool __mptcp_close(struct sock *sk, long timeout)
+ 	/* all the subflows are closed, only timeout can change the msk
+ 	 * state, let's not keep resources busy for no reasons
+ 	 */
+-	if (subflows_alive == 0)
++	if (subflows_alive == 0) {
+ 		mptcp_set_state(sk, TCP_CLOSE);
++	} else if (sk->sk_state != TCP_CLOSE) {
++		/* as TCP orphans: counted, and limited */
++		tcp_orphan_count_inc();
++		set_bit(MPTCP_ORPHAN_COUNTED, &msk->flags);
++		if (mptcp_orphan_oom(sk))
++			mptcp_do_fastclose(sk);
++	}
+ 
+ 	sock_hold(sk);
+ 	pr_debug("msk=%p state=%d\n", sk, sk->sk_state);
+diff --git a/net/mptcp/protocol.h b/net/mptcp/protocol.h
+index e715b46c2c812..f0c3b0cc1a8a9 100644
+--- a/net/mptcp/protocol.h
++++ b/net/mptcp/protocol.h
+@@ -117,6 +117,7 @@
+ #define MPTCP_FALLBACK_DONE	2
+ #define MPTCP_WORK_CLOSE_SUBFLOW 3
+ #define MPTCP_RTX_ENABLED	4
++#define MPTCP_ORPHAN_COUNTED	5
+ 
+ /* MPTCP socket release cb flags */
+ #define MPTCP_PUSH_PENDING	1
+-- 
+2.53.0
+
