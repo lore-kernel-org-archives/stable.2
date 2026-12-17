@@ -1,85 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797544979;
-	b=XKFTOdlJRbDguOvqZIM7TNht0amTT1CHTGBavlQbNwlpRgqs9wkjxCREkv4iL1I6uuYq
-	 4uAx++JantciMpbC9vUPNoZJbT8MLjZX3Gj7suJ6FvNi3qiIJE6eRVeBpC2W0UX1MdR/Y
-	 0N3dz3GM7XvtcdcqmlQRhSmqg6SThcF6VILIbEKawvcAYxU/FEUMllgFv4L4Q+xARxn5T
-	 Nybtuj5Qk+Oi9zEajMYMNXA0sPLbTMgiiXDBUl67oUBHING81EZqhvZ7/pHt7zwsqTWzC
-	 F304J1Y5mG5rNbNAtqk1DpxfeihG/wKQdDdiy+OiPoPg6sEJ9ITFKck99G2sq8vUNHg==
+	t=1797545626;
+	b=2fnfYxy6PhyP3hmCoyhPi642iJtyAlQcte/ZBG3TuAJzjdFXlMwqxH7kcL8ZHwtJLfLD
+	 pm0TTWj68ffMZuDDVx4lfDifCg6pm3NFZnyV/yO6bZStsFCEhHTD/PWPWQtxyop9pCsw6
+	 WC189FSh1OONzKoHMC8kJA+eAltHGIS6SW2d9GKAjzMtw272dZWsSuLetSCBhsAwyK8Vi
+	 9TOlR4FTymP0sEv2c9Rgst5cYW+djpxXAaoBpKLzFpU2QyM4AMEo3RCXZL7zMBGC29yL0
+	 XYoQc2b/mDwa3lPSAfZ6ZX/vstopayPTraThatO+XvjhS67PFybM5smNS5aOREpqwaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797544979;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=aCv0WnnTPt7I89XHIX8JTOk3TgPJrAnOFPdIUvaxmGc=;
-	b=4Sd5sSPlTFAnduGdd9LkNnvjspq0IbHtvogMsHTb5ijqcu1hz3CR8kKnrdEDW3JgACwC
-	 HW8knzJbAdqMR9jH9X0NW/Ma/HHVCTbeIeyvoF1PaKSNEsJ/eQu22L9Cnc/miNVhwa2pF
-	 1pu4ucA77wXFyol4zvxueR1kzpUupRYRGgbtQCI01abSiBBhQ4+ZNFLNJxsCEFgLcp4Yv
-	 XPPHopX5Fgt6DAEZW0LcEvhXg0l3qbTCfRIb2gI1LNaPUkSf1z/BqUw0eyqGSPh7Q7h83
-	 tQBMqcBiOzxqGVhrgwFFj3K1FIKbCVdeyVT40jB3FxJrH0YghAxk7jG7fM96mnXdXfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545626;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=YNW8rYiQqOpdAggxQonOj3EnLVIKHcrjixv10F9v58A=;
+	b=ytxjt3xolZTEAt+RvaCNHA8/aq0BMzkoR/B8qFsQKZPHzrxy2wT70r15anIIdrPl0eM3
+	 0v8jxZcLp65EXiYw34bg6G4ZNaQY6xGQxlOPKg8CqGbLahJlCe9RUAst4f5Y1pwNojdrr
+	 scx3hDh0vEQFJpfKQ7RODV7d+WePTYC7QE1gKAq0pO04MqZsyZzwzx/LBUnNEWcym3UjR
+	 HRTmTGXd0qqpzUvjH7gKHsFXQlO0wLnBzjeFQtrZHPF1CvGQ+NrE6nwZG2Z1ULy6Ii2GB
+	 j4oc/qOuwfxd69A7kkBWzNKBI2UfBNHbzQV4mMpJCM4tqLTX9DAMOW+3Z3gWJxzvZjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zvVoqhMJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIgU6duz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B32CF606A31D;
-	Thu, 17 Dec 2026 22:02:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19912606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 22:13:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=zvVoqhMJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FC911F000DA;
-	Thu, 17 Dec 2026 22:02:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797544979;
-	bh=aCv0WnnTPt7I89XHIX8JTOk3TgPJrAnOFPdIUvaxmGc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=zvVoqhMJfSXlW287gg8yr/9DWGl1FLgsIYqL6g1zoK7DG4CVbQd3VEUA1/TTcp9d9
-	 TyxmQMmSTfuOqyJPZcU6yC+HbkdqsLT0vkx5YFvDreKBNhtpF0Xg9oHCPtIW9tHlDq
-	 deaMufFyTyHFjpxPteVcxR+aU1KONEs1VFHmAMGs=
-Date: Thu, 17 Dec 2026 14:02:56 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Balbir Singh <balbirs@nvidia.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
- Matthew Brost <matthew.brost@intel.com>, Joshua Hahn
- <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, Gregory Price
- <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, Alistair
- Popple <apopple@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, Xu Xin
- <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador
- <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, Andrey Ryabinin
- <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, Peter Xu
- <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, Chengming Zhou
- <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, Jason
- Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Saurabh
- Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, Naman
- Jain <namjain@linux.microsoft.com>, Michael Kelley <mhklinux@outlook.com>,
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev
- Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, Lance Yang
- <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau
- <kas@kernel.org>, Anshuman Khandual <anshuman.khandual@arm.com>, Vlastimil
- Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, Jens Axboe
- <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, Mel
- Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, Kemeng Shi
- <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
- <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Sashiko
- <sashiko-bot@kernel.org>, stable@vger.kernel.org, Chris Mason
- <mason@kernel.org>
-Subject: Re: [PATCH 00/28] mm: various (non-urgent) fixes, part 4
-Message-Id: <20261217140256.cb28653c1a4c99cea3d8c4d6@linux-foundation.org>
-In-Reply-To: <62134689-4849-4757-92cc-0aa7956988f5@nvidia.com>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
-	<20261216230418.a0b8c6d572679fdecfea72ef@linux-foundation.org>
-	<62134689-4849-4757-92cc-0aa7956988f5@nvidia.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eIgU6duz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2899E1F000DA;
+	Thu, 17 Dec 2026 22:13:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797545625;
+	bh=YNW8rYiQqOpdAggxQonOj3EnLVIKHcrjixv10F9v58A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=eIgU6duzxZnQjMS97Jl7iZKRh/fyGco23Tliv1LOYDMbld5xTiJQCDAOq4OqeLC25
+	 1bzyKubXWzPJEYM84IkBcEBqPB5r/ZsJpUeZx7pyT8Zoj8EczgdX9eTdCARmaStV+f
+	 MXk5uvQzajBZYv0rhUi7z5wYLlFwLWT6PkXverrnT5KWXqjub6+wBMV4PK8apgkeiP
+	 WPQqoTmgt2DapPuniamYgeA7sQFTg70jGfNKiXeL5fkErpVbyZd9ZkXdJuM2ySEThi
+	 Lu9S7umu0naapvB7C5Sf8oxgBGrp5pzgcJP7CQjbZcxcuXX1jRRlO9CpoMVG3HglNb
+	 XZTbquZRQxbIQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>,
+	Steve French <stfrench@microsoft.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y 1/3] ksmbd: preserve open change time across rename
+Date: Thu, 17 Dec 2026 17:13:41 -0500
+Message-ID: <20261217221252.894281-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121652-tapering-outward-7325@gregkh>
+References: <2026121652-tapering-outward-7325@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -88,25 +58,134 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 08:54:29 +1100 Balbir Singh <balbirs@nvidia.com> wrote:
+From: Namjae Jeon <linkinjeon@kernel.org>
 
-> > Performance: no change beyond noise (within about 3%) in 24 of the 25
-> > measurements.  GUP-fast over a packet ring, whose folios have no
-> > mapping and so hit the check added by [11/28], took about 405 us per
-> > 512 pages with the series against 190 or 370 us without (bimodal
-> > without it, cause unknown).
+[ Upstream commit 24dcee8305d6ba18c69594ca6fb42eaa32f8e63e ]
 
-This slowdown was bogus btw.  CPU frequency changes messed with the test.
+inode ctime is updated when a file is renamed. ksmbd returned that
+ctime directly as SMB2 ChangeTime for handle-based query information.
+This makes ChangeTime change after a rename through an already-open
+handle, while Windows keeps the handle's ChangeTime stable for this
+case.
 
-> 
-> Andrew,
-> 
-> Thanks! I am wondering if it is worth converting any of your lib/test_hmm
-> changes and other tests into a permanent fixture, do we need a new security test
-> suite for mm or should we get a new updated skill?
+Store the SMB ChangeTime in struct ksmbd_file when the handle is opened
+and use that value for create, close, and handle-based query information
+responses.  If a client explicitly sets FILE_BASIC_INFORMATION
+ChangeTime, update the stored value as well.
 
-Sorry, I'm just not understanding what you're proposing here :(
+This fixes smbtorture smb2.rename.simple_modtime, which expects
+ChangeTime and LastWriteTime to remain unchanged after renaming an
+already-open file.
+
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+Signed-off-by: Steve French <stfrench@microsoft.com>
+Stable-dep-of: e803eb371559 ("ksmbd: fix timestamp corruption on special values")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/smb/server/smb2pdu.c   | 23 ++++++++++-------------
+ fs/smb/server/vfs_cache.h |  1 +
+ 2 files changed, 11 insertions(+), 13 deletions(-)
+
+diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
+index aec95c9990610..fd4a043226463 100644
+--- a/fs/smb/server/smb2pdu.c
++++ b/fs/smb/server/smb2pdu.c
+@@ -3784,6 +3784,7 @@ int smb2_open(struct ksmbd_work *work)
+ 		fp->create_time = ksmbd_UnixTimeToNT(stat.btime);
+ 	else
+ 		fp->create_time = ksmbd_UnixTimeToNT(stat.ctime);
++	fp->change_time = ksmbd_UnixTimeToNT(stat.ctime);
+ 	if (req->FileAttributes || fp->f_ci->m_fattr == 0)
+ 		fp->f_ci->m_fattr =
+ 			cpu_to_le32(smb2_get_dos_mode(&stat, le32_to_cpu(req->FileAttributes)));
+@@ -3833,8 +3834,7 @@ int smb2_open(struct ksmbd_work *work)
+ 	rsp->LastAccessTime = cpu_to_le64(time);
+ 	time = ksmbd_UnixTimeToNT(stat.mtime);
+ 	rsp->LastWriteTime = cpu_to_le64(time);
+-	time = ksmbd_UnixTimeToNT(stat.ctime);
+-	rsp->ChangeTime = cpu_to_le64(time);
++	rsp->ChangeTime = cpu_to_le64(fp->change_time);
+ 	rsp->AllocationSize = S_ISDIR(stat.mode) ? 0 :
+ 		cpu_to_le64(stat.blocks << 9);
+ 	rsp->EndofFile = S_ISDIR(stat.mode) ? 0 : cpu_to_le64(stat.size);
+@@ -5119,8 +5119,7 @@ static int get_file_basic_info(struct smb2_query_info_rsp *rsp,
+ 	basic_info->LastAccessTime = cpu_to_le64(time);
+ 	time = ksmbd_UnixTimeToNT(stat.mtime);
+ 	basic_info->LastWriteTime = cpu_to_le64(time);
+-	time = ksmbd_UnixTimeToNT(stat.ctime);
+-	basic_info->ChangeTime = cpu_to_le64(time);
++	basic_info->ChangeTime = cpu_to_le64(fp->change_time);
+ 	basic_info->Attributes = fp->f_ci->m_fattr;
+ 	basic_info->Pad1 = 0;
+ 	rsp->OutputBufferLength =
+@@ -5215,8 +5214,7 @@ static int get_file_all_info(struct ksmbd_work *work,
+ 	file_info->LastAccessTime = cpu_to_le64(time);
+ 	time = ksmbd_UnixTimeToNT(stat.mtime);
+ 	file_info->LastWriteTime = cpu_to_le64(time);
+-	time = ksmbd_UnixTimeToNT(stat.ctime);
+-	file_info->ChangeTime = cpu_to_le64(time);
++	file_info->ChangeTime = cpu_to_le64(fp->change_time);
+ 	file_info->Attributes = fp->f_ci->m_fattr;
+ 	file_info->Pad1 = 0;
+ 	file_info->AllocationSize =
+@@ -5466,8 +5464,7 @@ static int get_file_network_open_info(struct smb2_query_info_rsp *rsp,
+ 	file_info->LastAccessTime = cpu_to_le64(time);
+ 	time = ksmbd_UnixTimeToNT(stat.mtime);
+ 	file_info->LastWriteTime = cpu_to_le64(time);
+-	time = ksmbd_UnixTimeToNT(stat.ctime);
+-	file_info->ChangeTime = cpu_to_le64(time);
++	file_info->ChangeTime = cpu_to_le64(fp->change_time);
+ 	file_info->Attributes = fp->f_ci->m_fattr;
+ 	file_info->AllocationSize = cpu_to_le64(stat.blocks << 9);
+ 	file_info->EndOfFile = S_ISDIR(stat.mode) ? 0 : cpu_to_le64(stat.size);
+@@ -5584,8 +5581,7 @@ static int find_file_posix_info(struct smb2_query_info_rsp *rsp,
+ 	file_info->LastAccessTime = cpu_to_le64(time);
+ 	time = ksmbd_UnixTimeToNT(stat.mtime);
+ 	file_info->LastWriteTime = cpu_to_le64(time);
+-	time = ksmbd_UnixTimeToNT(stat.ctime);
+-	file_info->ChangeTime = cpu_to_le64(time);
++	file_info->ChangeTime = cpu_to_le64(fp->change_time);
+ 	file_info->DosAttributes = fp->f_ci->m_fattr;
+ 	file_info->Inode = cpu_to_le64(stat.ino);
+ 	file_info->EndOfFile = cpu_to_le64(stat.size);
+@@ -6333,8 +6329,7 @@ int smb2_close(struct ksmbd_work *work)
+ 		rsp->LastAccessTime = cpu_to_le64(time);
+ 		time = ksmbd_UnixTimeToNT(stat.mtime);
+ 		rsp->LastWriteTime = cpu_to_le64(time);
+-		time = ksmbd_UnixTimeToNT(stat.ctime);
+-		rsp->ChangeTime = cpu_to_le64(time);
++		rsp->ChangeTime = cpu_to_le64(fp->change_time);
+ 		ksmbd_fd_put(work, fp);
+ 	} else {
+ 		rsp->Flags = 0;
+@@ -6556,9 +6551,11 @@ static int set_file_basic_info(struct ksmbd_file *fp,
+ 		attrs.ia_valid |= (ATTR_ATIME | ATTR_ATIME_SET);
+ 	}
+ 
+-	if (file_info->ChangeTime)
++	if (file_info->ChangeTime) {
++		fp->change_time = le64_to_cpu(file_info->ChangeTime);
+ 		inode_set_ctime_to_ts(inode,
+ 				ksmbd_NTtimeToUnix(file_info->ChangeTime));
++	}
+ 
+ 	if (file_info->LastWriteTime) {
+ 		attrs.ia_mtime = ksmbd_NTtimeToUnix(file_info->LastWriteTime);
+diff --git a/fs/smb/server/vfs_cache.h b/fs/smb/server/vfs_cache.h
+index 060b758008ceb..77014045d7a69 100644
+--- a/fs/smb/server/vfs_cache.h
++++ b/fs/smb/server/vfs_cache.h
+@@ -100,6 +100,7 @@ struct ksmbd_file {
+ 	__le32				coption;
+ 	__le32				cdoption;
+ 	__u64				create_time;
++	__u64				change_time;
+ 	__u64				itime;
+ 
+ 	bool				is_nt_open;
+-- 
+2.53.0
+
