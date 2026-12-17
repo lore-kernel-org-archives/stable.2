@@ -1,95 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797483414;
-	b=ViLzoWeYXtPLt5PihmL3uxjOCr1kM5/zjeMRazRAeQpoccxCycgzUC9ObWay5aoTHqxT
-	 V1gKrdD7e91uuAEtVkh/U40xgW4K+/gsL5Zo1MoXYNvVGXbZnm0gNG2F6XMhCcjOGzOcO
-	 NwBrKoInHaLyvKaoFA+xM3GG7nWitUywDWM1jSRcQhPDOSj8V5w1XbciLqB5mM3MO3gmN
-	 fK4DZnyttFPzklxmxQWGLJJK5KVXkGLNtDVmewCY/bK+mUnpPtJ3cmcT644rBmJNdTeP/
-	 qsRm+pEwBMmeml2pQy6fKf3pep5zBt1i51WYAdKt9bHFE/YSNzTfWfyzwlDZgfncGGA==
+	t=1797483545;
+	b=4eABC8tg5QfCSq6+uIOrCArz9wJGOL5fv/vdyslGijYOSFf/Tq1jo8GnQqPBfYTWWpqR
+	 t0aXoA1Fv2eHE/PK05ab05trW6oRn3MXMzJ3Oy3YJQNM1e/M3wfgC+ZCx7oaOyAgMFg5k
+	 iICQPM2DSDYR5+IgZK6VlD8BE8UtCaCa2TQ+4HnXuapMVGP5WyU6dod9IXMr0HhaXJmQx
+	 qUMU5KW6Inf1AuDi0eyy0QSngK2o8N3Vtreo+a2yUiTnETSCjKELulCKGCSlN3MPoXlfA
+	 U8+AS2acIALKrw0QdSHlJMN1z76BGLkvDQ2sziI8zhHSc1IxGIi8PVUW5g7SuBHzS4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797483414;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zEsx01FKMAVOQfsuSVFe+LENrPnvZSRVuM3ekNIdfxE=;
-	b=OUFX+927QcT4z7PlBZX8X2BgcIfmFZUhHiAA5j5LztOHaz30wmeUUnYvTKia3xRomj4B
-	 D/PhX6YBNPCdvnPMYtEkFMUgChV0GSn3cYVShzy1gEQgZbk4Mae/tz+6nChR16vr3cocP
-	 /AE3ZaOgM1nW2MaJ3N/DboBh6y1AjI4iI6aWhjIIqAte9Cf/LryfL2hHyuy9AeZZpQuy3
-	 hjJTDHjNKmOL7hibOkdgGg2KBp3iVXDgcVgrn13hXm8UnmZ0f0PkjgNryBMtfFIFCwtmC
-	 bYszJTHcTkeAD4n6jASaDClqw+sogoTWvP+9h/Fei8q5r2UJXMIos1LjWlyQ5Ps4M+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797483545;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=PNtBLvKpBuzk2U2RoMRYDuTLNEFXyIiQJ7ufoxuvuqg=;
+	b=0n5e9ePErFT2kDMRQ/KeVUxqAS5zQzEPej2TK6MWvHdGANjHGapqYNJ8lOhDr0neOZKI
+	 68+uUPykBXDQurds2vSlYDjs2KrvX0GqnALWg6i1Z1mw3AVVVjcAVaGA9tcDE0/1JqNn4
+	 aqNmq3S9rzh+IAd/1bQxBQE+9Tg94rr200GqSgwpoRq514VOMcLfoKacPY7mMDitnhFEw
+	 wVsdoePE8Xo7PfVaveKdDvgIiP8bLkkHuDupyyJYPzffBWdlg10HeoCSdoZk5EJmV5zF9
+	 vPFq4mzycvohNe7G1Zz9a1xdzcJA9dcBFjwl2oYOSkKceDmvowBu++5pKFhz6DtshxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=78researchlab.com;
-	spf=none smtp.mailfrom=78researchlab.com;
-	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=B9voDGr9;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKDwa4uU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B74E5606A320
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 04:56:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B74E5606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D149606A31D;
+	Thu, 17 Dec 2026 04:59:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=B9voDGr9
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so420520c88.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 20:56:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797483413; x=1798088213; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zEsx01FKMAVOQfsuSVFe+LENrPnvZSRVuM3ekNIdfxE=;
-        b=B9voDGr9i1qyn9GFMrTWkiVozpdcWJM7LOVKG1ebPz8SJuhFVJMlAzMsgVETIMlaFH
-         R+KMxr57IGZZ9wTjuUkyME6TERV27DguYpf435bJt+nY0D4Mf9FXhAlUlW6scRwURr2y
-         CBofkQ+LR6BW6aA05ybE7WwQ71z2581zru1i3JYYIyk2fiDFFdeZ/noSb8gZoM4bVcbT
-         PdUePDBIFXHWESTvvSiRfXMgXBqL2Nl0yLC2P0g9G+vLZJjcVIQhtnbWW+Q9QRCvUWFm
-         hDeS1sBcZNhN8iWKYqiE5lMvCovAYhTde2JgbTROR+mXTm5PHk9Su7iq0oYRIzpDK5pO
-         SBIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797483413; x=1798088213;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zEsx01FKMAVOQfsuSVFe+LENrPnvZSRVuM3ekNIdfxE=;
-        b=mCa8QwSx53KF7kvB0IN7imrmxvIsEImsK3YLMCK4oAamgHXdLbnt93S6NWET8CZoWo
-         MAua0Hf1cuAilC2dP5koYk0dBpDMEk/Rsh85mVElzPKOIcDVMvwDFpCHxIthlfGAE7JA
-         /x6Fvnqc8uFWQ59Mt2F4BJpXPzajo+GRQkr8qmcWRYiK1ojWvt3sMOKsUBcI56hYGPJf
-         MADerGOTxJkx1V2FDxXsDfp4d2K9nFYxP7hDaksR9ZCz4iv3wICq32utokefGhhriM7b
-         fVFMYBtQYJw0diTWr8UWHNugScbjwo3nyczf/bNCpo6a+FFVCQWOEVOzbt/uJAx8mT9y
-         CYZQ==
-X-Forwarded-Encrypted: i=1; AL+hErF5AYySIWCVSgJ+wocTsHggjmfHAvehaXOYFSEB+tH/UgWiO54BpEIEscmSNrvMOxOM4ziQuRw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF7BQl2IaWKoqDx+48S0gkkfVEGqCKR8M5gJ43N6rtdEY/e4I7b
-	8jwkF25Ro2aQ2rCJtp3bMYPTTwC/BTogQrGdoTdNu+TZwuHSrDj8vxySrczvImuj98k=
-X-Gm-Gg: AZFdTZcaLkLVsOQprPioT9a927/opl81sI491aIyOHzYkN8pIInN02HfOf9OVcshEY0
-	uFC09BmmeHM+jyxJfES8ajMgAITJUu4w7iBCnff7eh3Ija9e3VVoVwp3U5kn2DpABnUrnXZ0Rw3
-	evTbhI9MsabnYZiVZ5E6ppTiSI+T9mmSGwS6cGNRuAEc/UvgBxvaDt99VPY2cdX2bgo2IfjjSQS
-	3fPtOk1LNXO1Y3BqEFNmJI8Gjf5EsoSVXa8HYs3GRpwMLWBn8lhjQaDPdhoeWmNhHE7U00POvke
-	LmtzAfKwyZmXSqqzwK9AcnCloHprRA58THfDZ6jMc4y/ope66g6eKZvkcva2j49uLoI6mKSFsJT
-	iF7ciPpxUdbmSPkB5kYH7kaXmCPJopzOduFvjYPbIw0qZSjh2FK13l0KvNhNQ9O+/uNq/PDO+jf
-	++m2qfepiEfZ/JXEg2krCO+JyXFRmPyuL3xlRLxZDSlngdOlAUfcUzYYJpAC1enPbsKXNA1HElJ
-	3zJzb2UsBaPlsMt2JK/VTSGGEsLrS6QNayYbuluv7ERMenZjnCRlpFihqoyJWHYS+oB92rQwVKA
-	5nEuTiUmt1+3Vpk11+kwPKFk7xEbEci3tm0K/ry6DYG1qg0j0ezV+QEXf6TNhEt4d0KNxPkz40H
-	uVEpvWzYIDLTNn+fV0RhrMxA=
-X-Received: by 2002:a05:701a:cbc6:20b0:1b7:7637:250a with SMTP id a92af1059eb24-1bc0788f60bmr599636c88.8.1797483412689;
-        Wed, 16 Dec 2026 20:56:52 -0800 (PST)
-Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841dd718sm15636314c88.14.2026.12.16.20.56.50
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 20:56:52 -0800 (PST)
-From: 78syh <choam2426@78researchlab.com>
-To: Dominique Martinet <asmadeus@codewreck.org>,
-	Eric Van Hensbergen <ericvh@kernel.org>,
-	Latchesar Ionkov <lucho@ionkov.net>,
-	Christian Schoenebeck <linux_oss@crudebyte.com>
-Cc: v9fs@lists.linux.dev,
-	Yonghun Shin <choam2426@78researchlab.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] 9p/trans_virtio: fix request refcount underflow on interrupted ring wait
-Date: Thu, 17 Dec 2026 13:56:21 +0900
-Message-ID: <20261217045621.287964-1-choam2426@78researchlab.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKDwa4uU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3602C1F00936;
+	Thu, 17 Dec 2026 04:59:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797483544;
+	bh=PNtBLvKpBuzk2U2RoMRYDuTLNEFXyIiQJ7ufoxuvuqg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=IKDwa4uUq/9NtIbhnlf1zLOwCsV1Zo0vDsruoYjukX4NOo5Icgn6IWJAmqb/yFGm+
+	 icc7gdhOuJyglA0rNrIBh3xSX+zZg4aSr1aU4S2V9DqVxXlivKyPvzticasR2O4nO6
+	 syOfBUr1C90gdctqjK84kSfpiEiW2A02ygalDbzsR6dygY8UgL5iDeRr1n/yhHUl58
+	 VNx2ji5VQ2lLj5N0pFzg4jctaaEobfCB+KX+HbmMs6A7tyAfr1XOH01/LvR0CX21Yn
+	 Ia9PzB3dv35n+aQivYE/at6BB7QHajU0LagWb5V6xFkXES8XCHOBz3qH7yTXtfIYiD
+	 UrKNZnFxglU1Q==
+Subject:
+ Re: [PATCH v11 05/15] can: peak_usb: harden channel handling in PCAN-USB FD
+From: netdev-bot+sashiko@kernel.org
+To: s.grosjean@peak-system.fr
+Cc: mkl@pengutronix.de, mailhol@kernel.org, wg@grandegger.com,
+ error27@gmail.com, lukas.magel@posteo.net, linux-can@vger.kernel.org,
+ linux-kernel@vger.kernel.org, tristmd@gmail.com, tristan@talencesecurity.com,
+ stefangun@pm.me, joasantonio108@gmail.com, stable@vger.kernel.org,
+ kuba@kernel.org
+Date: Thu, 17 Dec 2026 04:59:03 +0000
+Message-ID: <179748354374.3144.10339155198450567333@kernel.org>
+In-Reply-To: <20261215-canfd_check_channel_idx-v11-5-f90986b7ff65@peak-system.fr>
+References: <20261215-canfd_check_channel_idx-v11-5-f90986b7ff65@peak-system.fr>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,84 +65,237 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Yonghun Shin <choam2426@78researchlab.com>
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-p9_virtio_zc_request() marks the request REQ_STATUS_SENT before it
-tries to add it to the virtqueue. If the ring is full, it sleeps in
-io_wait_event_killable() waiting for ring space. When that wait is
-interrupted by a fatal signal, the request was never queued, so the
-error path drops the transport's ("reply") reference because no reply
-will ever come.
+Low priority / nit picks for your consideration:
 
-The caller, p9_client_zc_rpc(), then sees -ERESTARTSYS on a connected
-client and calls p9_client_flush(). Since the status is still
-REQ_STATUS_SENT, p9_client_flush() calls p9_virtio_cancelled(), which
-drops the same reply reference a second time. The caller finally drops
-its own reference in the reterr path, so the request takes three puts
-for two references:
+- [Low] can: peak_usb: spurious netdev_err() on -EPERM in
+  peak_usb_read_bulk_callback()
 
-  refcount_t: underflow; use-after-free.
-  WARNING: lib/refcount.c:37 at refcount_warn_saturate+0xad/0xe0
-  Call Trace:
-   p9_req_put+0x18a/0x1f0
-   p9_client_zc_rpc.constprop.0+0x32d/0x810
-   ...
+Pre-existing issues:
+- [High] In peak_usb_create_dev()
+  (drivers/net/can/usb/peak_usb/pcan_usb_core.c) at this commit, the…
+- [High] At this commit, if pcan_usb_fd_init() fails for channel 0 after
+  allocating usb_if (e.g. pcan_usb_fd_drv_loaded() fails), its…
+- [Medium] PCAN-USB Pro decoders (pcan_usb_pro_handle_canmsg(),
+  pcan_usb_pro_handle_error() in…
 
-The second put frees the request back to p9_req_cache, so the last put
-runs on a freed object. If the object was reallocated for a new request
-in between, the stale put drops a reference of that new request and
-frees it while it is still in flight.
+--
 
-No special privilege is needed: an unprivileged user with read access
-to a virtio 9p mount can fill the ring with concurrent zero-copy reads
-from many threads and SIGKILL threads waiting for ring space.
+can: peak_usb: harden channel handling in PCAN-USB FD
 
-Only mark the request as sent once it has actually been added to the
-virtqueue. This is done under chan->lock, which req_done() also takes,
-so a reply cannot be processed before the status is set. An
-interrupted ring wait now leaves the status at REQ_STATUS_ALLOC, so
-p9_client_flush() does not call ->cancelled() and the reply reference
-is dropped exactly once, by the error path in p9_virtio_zc_request().
+This patch makes the PCAN-USB FD decoders check the record channel number
+against the adapter's ctrl_count, and reject records for empty dev[] slots.
+It also clears the slot in pcan_usb_fd_free() and stops RX on the channel
+and its siblings before freeing them on the probe error path.
+peak_usb_disconnect() now stops RX on all channels before it unregisters
+any of them.
 
-Tested on current mainline (7.4-rc7+) with KASAN and a QEMU 10.0
-virtio-9p share, running the reproducer as uid 1000. Without this patch
-the refcount underflow warning triggered in 2 out of 2 runs. With it,
-3 runs (1300 kill rounds in total) produced no warning and every
-reader exited.
+> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.c b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+> index a1b17e1e6fea6..f5c39b43b0fa1 100644
+> --- a/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+> +++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
 
-The issue was found with an AI-assisted code review, and the analysis,
-fix and testing were done with an AI coding assistant.
+[ ... ]
 
-Fixes: 728356dedeff ("9p: Add refcount to p9_req_t")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
----
- net/9p/trans_virtio.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> @@ -1014,6 +1041,13 @@ static int peak_usb_create_dev(const struct peak_usb_adapter *peak_usb_adapter,
+>  	return 0;
+>  
+>  adap_dev_free:
+> +	/* the whole interface is released when probing a channel fails:
+> +	 * stop RX on this channel, which may already be open, and on the
+> +	 * channels already created, since their RX URBs may carry records
+> +	 * for this one.
+> +	 */
+> +	peak_usb_stop_rx(dev);
+> +
+>  	if (dev->adapter->dev_free)
+>  		dev->adapter->dev_free(dev);
+>  
 
-diff --git a/net/9p/trans_virtio.c b/net/9p/trans_virtio.c
-index 9fa63e3eb..efd642c6b 100644
---- a/net/9p/trans_virtio.c
-+++ b/net/9p/trans_virtio.c
-@@ -467,7 +467,6 @@ p9_virtio_zc_request(struct p9_client *client, struct p9_req_t *req,
- 			inlen = n;
- 		}
- 	}
--	WRITE_ONCE(req->status, REQ_STATUS_SENT);
- req_retry_pinned:
- 	spin_lock_irqsave(&chan->lock, flags);
- 
-@@ -526,6 +525,7 @@ p9_virtio_zc_request(struct p9_client *client, struct p9_req_t *req,
- 			goto err_out;
- 		}
- 	}
-+	WRITE_ONCE(req->status, REQ_STATUS_SENT);
- 	virtqueue_kick(chan->vq);
- 	spin_unlock_irqrestore(&chan->lock, flags);
- 	kicked = 1;
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch. The new
+comment says this channel "may already be open", but the error path still
+calls dev_free() before unregister_candev():
+
+adap_dev_free:
+	peak_usb_stop_rx(dev);
+	if (dev->adapter->dev_free)
+		dev->adapter->dev_free(dev);
+
+lbl_unregister_candev:
+	unregister_candev(netdev);
+
+This applies to channel 0: a single-channel PCAN-USB FD or PCAN-Chip USB,
+or the first channel of a two-channel adapter. For that channel,
+pcan_usb_fd_free() finds no siblings and calls kfree() on
+pdev->cmd_buffer_addr and pdev->usb_if.
+
+register_candev() runs before dev_init(), so userspace may open the netdev
+during that window. If dev_set_bus(dev, 0) then fails, unregister_candev()
+closes the open device:
+
+unregister_candev()
+  peak_usb_ndo_stop()
+    pcan_usb_fd_stop()
+      reads and decrements pdev->usb_if->dev_opened_count
+      pcan_usb_fd_set_options() -> builds a command in cmd_buffer_addr
+    pcan_usb_fd_set_bus(dev, 0) -> builds a command in cmd_buffer_addr
+
+Does this lead to a use-after-free of usb_if and the command buffer? The
+new peak_usb_stop_rx() call does not change this ndo_stop path.
+
+This appears to be fixed later in the series by "can: peak_usb: register
+the netdevs only once all channels are set up". That commit moves
+register_candev() into peak_usb_probe(), after all channels are created,
+and removes unregister_candev() from peak_usb_create_dev().
+
+[Severity: High]
+This is also a pre-existing issue and was not introduced by this patch. A
+dev_init() failure jumps past the new peak_usb_stop_rx() call:
+
+	if (dev->adapter->dev_init) {
+		err = dev->adapter->dev_init(dev);
+		if (err)
+			goto lbl_unregister_candev;
+	}
+
+pcan_usb_fd_init() can fail for channel 0 after usb_if has been allocated,
+for example when pcan_usb_fd_drv_loaded() fails. Its error labels then free
+both objects without clearing pdev->usb_if:
+
+err_out_2:
+	kfree(pdev->cmd_buffer_addr);
+err_out_1:
+	kfree(pdev->usb_if);
+
+Suppose userspace opened can0 after register_candev() returned. Would its
+RX URBs keep running, with pcan_usb_fd_decode_buf() reading the freed
+usb_if until unregister_candev() closes the device? The later
+peak_usb_ndo_stop()->pcan_usb_fd_stop() call would also access the freed
+usb_if.
+
+The same later commit, "can: peak_usb: register the netdevs only once all
+channels are set up", seems to resolve this too. After it, no netdev is
+registered while dev_init() runs, and a dev_init() failure jumps to
+lbl_restore_intf_data.
+
+[ ... ]
+
+> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
+> index 729d294f71e55..43c16e743c155 100644
+> --- a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
+> +++ b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
+
+[ ... ]
+
+> @@ -536,10 +537,16 @@ static int pcan_usb_fd_decode_canmsg(struct pcan_usb_fd_if *usb_if,
+>  	struct sk_buff *skb;
+>  	const u16 rx_msg_flags = le16_to_cpu(rm->flags);
+>  
+> -	if (pucan_msg_get_channel(rm) >= ARRAY_SIZE(usb_if->dev))
+> -		return -ENOMEM;
+> +	/* Reject invalid channel numbers reported by the firmware */
+> +	if (pucan_msg_get_channel(rm) >= usb_if->adapter->ctrl_count)
+> +		return -EINVAL;
+> +
+> +	dev = READ_ONCE(usb_if->dev[pucan_msg_get_channel(rm)]);
+> +
+> +	/* reject records for a channel that is not (or no longer) set up */
+> +	if (!dev)
+> +		return -EINVAL;
+>  
+> -	dev = usb_if->dev[pucan_msg_get_channel(rm)];
+>  	netdev = dev->netdev;
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but the PCAN-USB Pro decoders in
+drivers/net/can/usb/peak_usb/pcan_usb_pro.c still use the old checks.
+pcan_usb_pro_handle_canmsg() and pcan_usb_pro_handle_error() check the
+index only against the array size, then dereference the slot without a
+NULL check:
+
+	if (ctrl_idx >= ARRAY_SIZE(usb_if->dev))
+		return -EINVAL;
+	...
+	netdev = usb_if->dev[ctrl_idx]->netdev;
+
+pcan_usb_pro_free() also never clears usb_if->dev[dev->ctrl_idx].
+
+Suppose channel 0 is open and a record for channel 1 arrives before
+channel 1's slot is set. Could that cause the same NULL pointer dereference
+in URB completion context? The bound itself is fine there, because
+ARRAY_SIZE(usb_if->dev) equals the Pro ctrl_count of 2.
+
+This looks like it is handled later in the series by "can: peak_usb:
+reject records for unset channels in PCAN-USB Pro". That commit adds
+READ_ONCE() and a NULL check to both decoders, publishes the slot with
+smp_store_release() in pcan_usb_pro_init(), and clears it with WRITE_ONCE()
+in pcan_usb_pro_free().
+
+[ ... ]
+
+> @@ -904,6 +908,29 @@ int pcan_get_ts_info(struct net_device *dev, struct kernel_ethtool_ts_info *info
+>  	return 0;
+>  }
+>  
+> +/*
+> + * stop RX on dev and on all its previous siblings: clearing CONNECTED makes
+> + * peak_usb_ndo_open() fail, then poisoning the RX anchors waits for running
+> + * completion handlers and makes any later submission on them fail.
+> + *
+> + * peak_usb_ndo_open() runs under RTNL: clearing CONNECTED under RTNL ensures
+> + * that no ndo_open() is in progress (so no RX URB is anchored but not yet
+> + * submitted, which usb_poison_anchored_urbs() would busy-wait on) and that
+> + * any later one fails.
+> + */
+> +static void peak_usb_stop_rx(struct peak_usb_device *dev)
+> +{
+> +	struct peak_usb_device *d;
+> +
+> +	rtnl_lock();
+> +	for (d = dev; d; d = d->prev_siblings)
+> +		clear_bit(PCAN_USB_STATE_CONNECTED, &d->state);
+> +	rtnl_unlock();
+> +
+> +	for (d = dev; d; d = d->prev_siblings)
+> +		usb_poison_anchored_urbs(&d->rx_submitted);
+> +}
+> +
+>  /*
+>   * create one device which is attached to CAN controller #ctrl_idx of the
+>   * usb adapter.
+
+[Severity: Low]
+peak_usb_stop_rx() now poisons dev->rx_submitted. Before this patch,
+that anchor was only ever killed. Can this make the teardown paths log
+a spurious error?
+
+Suppose peak_usb_read_bulk_callback() is already running for a URB
+that completed with status 0 when usb_poison_anchored_urbs() marks the
+anchor poisoned. The callback then carries on to resubmit_urb. There,
+usb_anchor_urb() on the poisoned anchor increments urb->reject, and
+usb_submit_urb() fails in usb_hcd_link_urb_to_ep() with -EPERM.
+
+The resubmit error handling in peak_usb_read_bulk_callback() only
+special-cases -ENODEV, by calling netif_device_detach(). Every other
+error goes to netdev_err(), so this case prints "failed resubmitting
+read bulk urb: -1" during an otherwise normal teardown.
+
+This is most likely on the peak_usb_create_dev() adap_dev_free path.
+There the USB core has not disabled the interface, and the RX URBs of
+the sibling channels are still completing normally. The URB is
+unanchored and released, so nothing leaks. It is only log noise, but it
+looks like a real failure.
+
+Poisoning is now the intended way to stop RX. Should
+peak_usb_read_bulk_callback() treat -EPERM as an expected teardown
+result and stay silent, as several other USB drivers do? Or would you
+rather avoid the resubmit once PCAN_USB_STATE_CONNECTED has been
+cleared?
+
 -- 
-2.47.3
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-canfd_check_channel_idx-v11-0-f90986b7ff65%40peak-system.fr
