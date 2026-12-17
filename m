@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797487776;
-	b=Er0M0r8rpvMDaVnam59RjNdmrEIo7j4a3xOAMRxDrpYmFD+vwHQPKYwQLg8z9S2mko2k
-	 UFFjumWphXY2rxeZbx/2wWz15HEG3eq977pSapuEQDRwveIRig0KrnWMLwYD9sclJtiZ7
-	 csiCM18DJY3zsJ9UXxZyZ4ECenf34LzNJYhGcDq8Av6YyXTW8Uvg9/fqqxVk36CzDk4bn
-	 Xa+Wic3l2RE95gZLJT6x2od/ulsbw6q8fKBv2S5YhEVeTzftMxvDEuix2kSbiF0XynpAx
-	 rfiio+/2v0Uw/l3d74mkY06WlUnuiqUMX7uTxyttHBfkaPzgao75EsbKtHwprkCHWvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797487776;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797487987;
+	b=Lws30fpNL6OJ548m8m6S7rmKF9rni9ENF5OZU/pVDoIP1CjypURoghYhaCA6mSCcUdtr
+	 E/5FfqaTxrB8kGlhdZNlXgNtYWXMURWKLDqiizcFtOfcym5vle2f2BNR0KgjNJCjZcIFO
+	 tek14ufxYaSaOO+AgAmv55U1PbrqnCnckgF54Uuk7XBdKbLXsiLwI0gA8rIWcnnPISVKe
+	 ecNsd0epZlT7ht1FpNPsw8st6+84EyAFiCNYrC28qJdHcSFAFh7vWqhoY/cfvjhz+qtIh
+	 adKH3yb8TpggNW7+h3lQwZwg0BiVOpSRXzB9FDNgY0PsQ2RJ9Wcf5UOsTK63vUun1dw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487987;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yqkaMxNEbcxP7+VKcM1Nz5RD9d676SsFdqaoCnaSzhE=;
+	b=SKYZML8UVITMxf32RpQcyBNujjxql14ikdHDB/eM41XVrWPFeCJYtpqhcrq+UDZvO60h
+	 N0M+z6+/NkrV1bQOfWtm/xVRTGFe+kWGb6Oq/TIC3Vu7I0yfrnqQsp0ey8GO9/Z31zRF9
+	 wD95zUnzJgy6Sj2cRToapEc8Og59DaKTXS2BHe3qXjml1iXaoDFhZdHm9rOvu2z6ftHNc
+	 CeV5psOobkpNx9vfOKAN7NV7pPQU29cCcHnoTjMQwWw5UXvyP+Z2AX+RK0drZdRN8ag2Q
+	 deKLq9RBh8V8DCuV+8uRiZvX4OBARZTcl4eJwGSiTQviWEXfpZRVXFCSn6VwwxvXf7Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jiym3w6/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A038606A31D;
+	Thu, 17 Dec 2026 06:13:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jiym3w6/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797487986;
+	b=J/9dDa8buI9mbr7k4RxmZ6+vF2YyIAwLI3acbdGuoF03w8Hjkjy5cxo3sn/p/Fdbl+in
+	 iOLG6Yp1Xnf4aWLBV3f2Z6emvHgWao+u9enq0E9fefyy1EVnGOkdu8lM5GyQJmRK660EC
+	 lHBDwdSUq6Q8FLAvFOmEA5Bfhn+lEZt7IZBWload2jZUgjbEDiTT688254eQYE0EmGI6m
+	 OV9TFSk98zxr6R0thGTlog6YKjn/4AMCmw2e8bBlnALV7/38wVZijB4pcR8U+gihO4R19
+	 23m6n+tMt7aG903BxIH0j6iKAXTy/U9DRrhn8zt4g3sL9Td8CmFyMVfdiKDAkRkNGpQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797487986;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=e/KPdKTWD7gvaXxQ3Qu7KRvR48ZwJnapUNxKUdyoVCI=;
-	b=oOLyoo3F6lyj7/EJ9d0hF6L7nBWYh5kB4u29ztKaIzgG9E93l3QiFMiAgf2MhnPls8tQ
-	 09mH5h7c1+MLOrSx1jts5e3iM9kNUfxcxAtaH9iLGj2JVOPtC+loEKE5ktDgxxDrL+dGr
-	 gkMYwi5IPuO+vJtTQLr9hprjmLpwY0Dw3sOJH9Sk/o+/7Txywgclr233fXp6HZIkYISz2
-	 BlbFyJnFqqxIJx3u1FS5l4rvZlzZEV7QUrgvWer5RSCy2xdlm+p01LPC4Nax6oa+Jx/dv
-	 Zi41XInKtvw6BhUR/7vfqHVCAxC7+aRcAdgoiGWLqazak/JXY27hFmy6H5EkKMLii8Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3luuM5u;
-	arc=none smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yqkaMxNEbcxP7+VKcM1Nz5RD9d676SsFdqaoCnaSzhE=;
+	b=h72+bp2Xr6ZFYOCNlpqfZrj/LynNzsdVK3Dd2Z4/j4JkkrKjx6Z7coofQPWQe3GuxPZo
+	 aGAMX5LUbS7qFXulWN7B4g11a/lh8NJoKAPI7aJFBt4wF2bTJbIVdJ4iyaTjw8Bt0tnv+
+	 tXwUyFVVfYkngT0bZL9Uao4Pkro/DElY5zzdJykDX4c5xm7kwtP3rwnFM8jDuU2Tq+XMx
+	 aC+PyT10NBaiHh9U+rkGEceuP5HI7o3depVh9bDIzI6Iz42efXKA0tTNrqFphV+94h42F
+	 PWw9cVuChfqQG0U+YrpyfausIlojzC5sE8YrJ5W2r491eLq9OqDMpCAYqs7GbedaPSA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04703606A322
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 06:09:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04703606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y3luuM5u
-Received: by mail-oo2-f11.google.com with SMTP id 46e09a7af769-863208c7496so98802a34.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 22:09:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797487775; x=1798092575; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=e/KPdKTWD7gvaXxQ3Qu7KRvR48ZwJnapUNxKUdyoVCI=;
-        b=y3luuM5uHXHIfqK1hJcpu10manK2/9z9XXPUus8TTWVYSyDowj9l3qFF6FedgMlOdw
-         lwIphHjjx83fHYeoNhKXr/MZ6hiplMTw/HgQ9YCNJfiTl1dKpRqzks0951hd+AZ8aGhQ
-         /tnXJ0dv18RWEMcj8FnVjaKBMyheqIVQVWjKsIXq218TaPBNVRl21HDsYO7bqKD01A2d
-         gkqPJ5tJ0YtPiHp7azZgXA16as28DyOhGGm/OF59jCnfS0t0NoYqmgy1Mvaa9vEIRcz9
-         NwYOaavVWPogve+yEuFOUxbIcZg8qBwT+/aR07w7+F2VBKfhNFDWna2zmNWf8eb9wdOr
-         VZkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797487775; x=1798092575;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=e/KPdKTWD7gvaXxQ3Qu7KRvR48ZwJnapUNxKUdyoVCI=;
-        b=fSgy7V4SyouHf71N6JMkENstqBnxW7ijqw0aUXKJsHyjaFoSwJjUa66YdD9/MFsQZO
-         frhKVgmqG2ocKXHucAgX5mqBvILn53ViNKQyIGdmPz36nWLVcdLxDd3WvUX+rdnERDVs
-         eckD+scKFIojyuUVa3WBUIs64cZI6I3J29sBcKs4XK07uhQIsCRzExxzL9MvYyQgufoA
-         bBR9hga4r+2kEveOdle9H+x4f2UzsASzhJqHX+bYlMffsBraq+ZEQ4WQSygm0TNX3K9L
-         DCSTPsNU1G19ezytgNaKkXdfQxN6FEzaD6s+jvSTo60HddhL8LZwovSboz5SZons4Rmv
-         qCaQ==
-X-Forwarded-Encrypted: i=1; AL+hErF2O/AQlFK/ANAGok0QxE/awddiPOh26U8fmKRjDKBeqkoWtzaXDCIDlGS0kFHQaE3MJ1azFac=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4ZKpm4/XVDRYp2orsieNetloC4bqtX8eXAXc6+WuoFwb89hH4
-	3USjw09EkkMg+gfnfIYGBzkdBCHcq3etlPI5mJj/ej5wQdmw7q6b8itwmpUiGWb6RRA=
-X-Gm-Gg: AZFdTZdpGw+oM/nlRkTbAytmU3AfjdZwJ8ZvEK6EtaNasHOeKbLxSh+XO+zw2BFblvm
-	seRQZEtFrNqCn66J1Ra0Hj/0gma+50HKddF1WL3XZh1LQ2BuMUybYUwJtfoZhXlKH2w9YIEa7xA
-	xuVVY1vPe6PMFYdMJC/O1HVwArs+ohpWUBrdbN7f0Mjrdzi5uvI3am+W5/98wyXcELLGaKEixlj
-	D6XFL6mtgXMc2lLtO0dvAg1DuADFuMn6LOGPC5sXeh8a2JePcF5JNlPRh9DbtGE66XdZq3cJ5g0
-	87b7yI4bexkjMbLzn+Tg1ov8ziVhtj+527NcvFnhpHQS+SnJI+//NNVGRC9baQmomyZo2h6TIOx
-	uoy2+UDEFxDwhEtw6I6KeWl975WhVI3qbH7hdaK3i6T188qMxcNAISgG4iKjwb908j/B631quKo
-	iMO7hNvpUu5bbDFh2Da8XuAyWzBjEIxUIimIrxY+jfq+4DgcqECA3pslXv1RxqlM7FAt5gAdiC/
-	VfywtDOSiJl5u2AbEmm2VqS+I/Pcf2joqRZ6z+ZAZ+Dh1cb/7tLCFtb3GhGtOfJg0k0qycbskAD
-	X+DwKbNMxHMwkdjz8kn7PmLPDZy7vYT8CZueBsg8TaLZpw==
-X-Received: by 2002:a05:6820:2015:b0:70d:d3a7:24bd with SMTP id 006d021491bc7-725d7d63ab3mr556821eaf.49.1797487774938;
-        Wed, 16 Dec 2026 22:09:34 -0800 (PST)
-Received: from [192.168.18.110] ([2600:8804:5716:d800::236f])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71e01122e7bsm6303123eaf.7.2026.12.16.22.09.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 22:09:33 -0800 (PST)
-From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Thu, 17 Dec 2026 00:09:27 -0600
-Subject: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
- resume
+	by smtp.kernel.org (Postfix) with ESMTPS id B7D861F00936;
+	Thu, 17 Dec 2026 06:13:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797487986;
+	bh=yqkaMxNEbcxP7+VKcM1Nz5RD9d676SsFdqaoCnaSzhE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Jiym3w6/CZj9WCC2XZqk8h36+jxFSxSNuzr3zAV7rAWcQf6Bdx9sZ2KhQ+MNH8E8/
+	 FIvBCPntpEm/2jRNaOONpvz1jwwtMYyOarJ+MVlsBnM110bRW51DLGEd2JZkYf64B0
+	 N5c+5DD6DFEEwEeCHyZXdCona0LTY9liZ0RfgfrTJej86smkzMWSaKkRc6+EksMCeW
+	 TX7zTekUg4tike2UY1K0m2w+1gQxRldpJe6adVrIhWf2hnzIEWyUjDcfP6i1SSBZHg
+	 OONVx2Y+JPtYgBjdo4e1NL91+3IXsw9fkZHS6db5w8Xc9gE6XrId0EY7hOrqbo0a9J
+	 cj3r8AlMYTg6Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1CFA454ABE;
+	Thu, 17 Dec 2026 06:13:05 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Thu, 17 Dec 2026 06:13:01 +0000
+Subject: [PATCH] clk: meson: g12a: restore the CPU clocks after a firmware
+ suspend
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,158 +84,359 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MUQqDMAwG4KuE/9mArVi2XmXswaVxCzgrqYyBe
- PfBvgN8B5q6aUOmA64fa1ZXZAodQV7T+lS2gkyIfUwhhsSy6OTste68vZXLIHUpLPPl+uhl1DE
- N6Aib62zf/3u7n+cPK1K18mcAAAA=
-X-Change-ID: 20261216-clear-root-pme-d3cold-cf89b0c5e563
-To: Bjorn Helgaas <bhelgaas@google.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
- Lyude Paul <lyude.paul@maintainer.cc>, 
- "Derek J. Clark" <derekjohn.clark@gmail.com>, 
- Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
- John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, 
- linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- nouveau@lists.freedesktop.org, stable@vger.kernel.org, 
- Ryan Brue <ryanbrue.dev@gmail.com>
+Message-Id: <20261217-b4-g12a-cpu-clk-resume-v1-1-6a48319e3514@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQqDMBBA4avIrDvgDCaCVyldpOM0HfypJEQK4
+ t0NLr/FewdkTaYZhuaApLtl+60V9GhAvmGNijZWA7fsicnhu8NIHFC2gjJPmDSXRVHGTpzzFJh
+ 7qPGW9GP/e/x8necFuF7EbGgAAAA=
+X-Change-ID: 20261215-b4-g12a-cpu-clk-resume-cd4c5561a227
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797487772; l=4530;
- i=ryanbrue.dev@gmail.com; s=20261217; h=from:subject:message-id;
- bh=apNJZ/vosM1qlkVsZzhbml6uvrRGRv9xgfaCuur4KSg=;
- b=NlLXCdaTlD0MAdmXKct7KF14yVzfxL1hVYLWQh4hvC2p6/HXQvQUyRjMJSaiukgKtshHGvwuH
- cTJqB2sLlF/A69OT8Qlc7YNyLD18o4XCVK8lnLK3blHvSVKebMA4Kro
-X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
- pk=lHwLMCz2WUWpOw8xFJojfw46M6Y4vlnANWryXC4RZFw=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11792; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=nEBJMxVOvU4gymRCz7kEtGcO2gOqy5FsOAEB0yfZ0jM=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNnKtQXv/6e1d5k+zRW5IaqSrLJ7QqrQ5E2L857r8/lof
+ cw648LcUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACai9Y7hn8mCqRdZo4TuZYql
+ FB/fbvLbuiTeYtEy5mNeIWoZh09X7GT4K7K3cFHd7sNWfRvyd9XofKthXGhw+6/67VM3D8S7pcd
+ lMwIA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
+Content-Transfer-Encoding: 7bit
 
-On some Lenovo Legion and LOQ laptops, powering up the Nvidia GPU's Root
-Port from D3cold sets its PME Status, with the port itself as the
-requester. No interrupt is raised, so nothing clears it. The next runtime
-suspend then triggers a wakeup right away, and the GPU never stays in
-D3cold again.
+From: Igor Velkov <iav@iav.lv>
 
-Check for this on runtime resume, and let the existing work item handle it.
-Since this can happen on every resume, make the message about spurious PMEs
-a debug message.
+After PSCI SYSTEM_SUSPEND the firmware leaves the CPU clocks in a state
+CCF does not know about. On SM1 (ODROID-HC4) cpu_clk_dyn0_sel ends up
+on the xtal (HHI_SYS_CPU_CLK_CNTL0 0x80000801 -> 0x80000800 across a
+suspend entered at 2.1 GHz), and after a suspend entered at 1 GHz
+sys_pll is disabled and in reset (HHI_SYS_PLL_CNTL0 0xd80104af ->
+0x280104af). The 1 GHz OPP then runs from the 24 MHz xtal (a 3.46 s
+busy loop takes 163.9 s), and the first switch above 1 GHz moves the
+CPU to the stopped PLL and hangs: sys_pll_dco is CLK_IS_CRITICAL, so
+CCF never calls its enable op again, and meson_clk_pll_set_rate() does
+not start a disabled PLL.
 
-Link: https://github.com/NVIDIA/open-gpu-kernel-modules/issues/905
-Cc: stable@vger.kernel.org
-Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+Save the CPU clock and PLL control registers on suspend and restore
+them after a firmware resume: both dyn channels and the dyn mux when
+any of them differs, each channel while it is not selected; then, if
+needed, the PLL with the CPU on the dyn path; then the final mux,
+unless the PLL failed to lock. Before the first write and after each
+mux write, the hook polls the read-only state bits (31, 30, 28 per the
+S905X3 and S922X datasheets) for up to 1 ms; on timeout it warns and
+waits 100 us more.
+
+The cluster with the boot CPU is handled in syscore hooks, before the
+secondary CPUs come up. The G12B A73 cluster is handled in the noirq
+callbacks of the clock controller: its HHI_SYS_CPUB_CLK_CNTL reads 0
+once its CPUs are offline, and after a firmware suspend the CPU_ON that
+brings them back during resume sets 50 MHz and disables sys_pll, both
+outside the syscore window. If the A73 cluster is offline at suspend,
+0 is saved and still read at resume, so only its sys_pll is restored.
+
+The hooks do nothing after a hibernation restore, which is not a
+firmware resume. struct syscore is not available in 6.18 and older.
+
+Fixes: ffae8475b90c ("clk: meson: g12a: add notifiers to handle cpu clock change")
+Cc: stable@vger.kernel.org # 6.19.x
+Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
-This replaces the broken-GPE quirk I sent as v4 [1]. The GPE isn't really
-broken: it fires because the GPU's Root Port still has PME Status set from
-when it was powered up. Handling that fixes the problem without a list of
-laptop models.
-
-I don't know why powering up the port sets PME Status.
-
-Tested on a Legion 16APH8 (RTX 4060 Mobile, Nvidia's open driver), on
-v7.4-rc7:
-- The GPU stays in D3cold after being woken, including after
-  suspend/resume (s2idle).
-- Skipping the new callback on the same kernel brings the problem back, and
-  enabling it again stops it.
-
-The other models from v4 haven't been tested with this patch yet. It needs
-native PME, which I've only confirmed on the 16APH8.
-
-Two limitations:
-- Nothing stops the port from suspending again before the work item runs.
-  In practice the autosuspend delay prevents it, and otherwise the next
-  resume tries again.
-- The work item clears pme_poll for the port, even though there was no
-  interrupt. pci_acpi_wake_dev() already does the same.
-
-The investigation and patch were done with the help of an LLM, and the
-patch was reviewed locally with Sashiko until only low items were
-remaining.
-
-I would appreciate testing from anyone with a Legion laptop experiencing
-this issue as well. Send me Tested-bys if working, otherwise let me know.
-
-[1] https://patch.msgid.link/20261110-broken-gpe-legion-v4-1-c672bb1c4d91@gmail.com
+Tested on Armbian's 7.4-rc6 meson64 kernel; its patches do not touch
+drivers/clk/meson, but add the 2016 and 2100 MHz OPPs on SM1.
+ - HC4 (SM1): 20 suspend-to-RAM cycles, two entered at each OPP from
+   1 to 2.1 GHz, each followed by an OPP switch.
+ - N2 (G12B): 25 at 1 GHz followed by a switch to the top OPP; 16, two
+   entered at each OPP, each followed by an OPP switch; 4 with the A73
+   cluster offline, 3 of them followed by bringing it back and raising
+   it to the top OPP.
+After every resume the PLLs were locked and a busy loop ran at the
+speed of the selected OPP. G12A is not tested.
 ---
- drivers/pci/pcie/pme.c | 34 +++++++++++++++++++++++++++++++++-
- 1 file changed, 33 insertions(+), 1 deletion(-)
+ drivers/clk/meson/g12a.c | 199 ++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 197 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/pci/pcie/pme.c b/drivers/pci/pcie/pme.c
-index 4996cc4789f3..b6a26b692b52 100644
---- a/drivers/pci/pcie/pme.c
-+++ b/drivers/pci/pcie/pme.c
-@@ -204,7 +204,7 @@ static void pcie_pme_handle_request(struct pci_dev *port, u16 req_id)
+diff --git a/drivers/clk/meson/g12a.c b/drivers/clk/meson/g12a.c
+index beed610e4a82..0e3c01e96cec 100644
+--- a/drivers/clk/meson/g12a.c
++++ b/drivers/clk/meson/g12a.c
+@@ -12,10 +12,13 @@
  
-  out:
- 	if (!found)
--		pci_info(port, "Spurious native interrupt!\n");
-+		pci_dbg(port, "Spurious PME!\n");
+ #include <linux/clk-provider.h>
+ #include <linux/init.h>
++#include <linux/iopoll.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/clk.h>
+ #include <linux/module.h>
++#include <linux/suspend.h>
++#include <linux/syscore_ops.h>
+ 
+ #include "clk-mpll.h"
+ #include "clk-pll.h"
+@@ -1755,9 +1758,13 @@ static struct g12a_cpu_clk_dyn_nb_data g12b_cpub_clk_dyn0_nb_data = {
+ 
+ struct g12a_sys_pll_nb_data {
+ 	struct notifier_block nb;
++	struct syscore syscore;
+ 	struct clk_hw *sys_pll;
++	struct clk_hw *sys_pll_dco;
+ 	struct clk_hw *cpu_clk;
+ 	struct clk_hw *cpu_clk_dyn;
++	u32 saved_cpu_cntl;
++	u32 saved_pll_cntl;
+ };
+ 
+ static int g12a_sys_pll_notifier_cb(struct notifier_block *nb,
+@@ -1820,8 +1827,187 @@ static int g12a_sys_pll_notifier_cb(struct notifier_block *nb,
+ 	}
  }
  
- /**
-@@ -439,6 +439,31 @@ static int pcie_pme_resume(struct pcie_device *srv)
- 	return 0;
- }
- 
-+/**
-+ * pcie_pme_runtime_resume - Runtime resume PCIe PME service device.
-+ * @srv: PCIe service device to resume.
-+ *
-+ * Some root ports report a PME from themselves when powered up from D3cold,
-+ * without raising an interrupt.  Handle it, or it wakes the port again on the
-+ * next runtime suspend.
-+ */
-+static int pcie_pme_runtime_resume(struct pcie_device *srv)
-+{
-+	struct pcie_pme_service_data *data = get_service_data(srv);
-+	u32 rtsta;
++/* Fields of the CPU clock control register, the same for both clusters */
++#define G12A_CPU_CLK_DYN0_EN	BIT(26)
++#define G12A_CPU_CLK_DYN0	(BIT(26) | GENMASK(9, 4) | GENMASK(2, 0))
++#define G12A_CPU_CLK_DYN1	(GENMASK(25, 20) | GENMASK(18, 16))
++#define G12A_CPU_CLK_DYN_SEL	BIT(10)
++#define G12A_CPU_CLK_SEL	BIT(11)
++#define G12A_CPU_CLK_MUXES	(G12A_CPU_CLK_SEL | G12A_CPU_CLK_DYN_SEL)
++/* Read-only: bits 31:30 report the inputs in use, bit 28 a switch in progress */
++#define G12A_CPU_CLK_STATE_SHIFT	20
++#define G12A_CPU_CLK_SWITCHING	BIT(28)
 +
-+	/* The service is being removed. */
-+	if (!data)
++static bool g12a_cpu_clk_switched(u32 val)
++{
++	return !(val & G12A_CPU_CLK_SWITCHING) &&
++	       (val >> G12A_CPU_CLK_STATE_SHIFT & G12A_CPU_CLK_MUXES) ==
++	       (val & G12A_CPU_CLK_MUXES);
++}
++
++/* Count the timeout in delays: syscore order does not guarantee timekeeping */
++static void g12a_cpu_clk_wait(struct regmap *map, unsigned int reg)
++{
++	unsigned int val = 0;
++	int ret, err;
++
++	ret = read_poll_timeout_atomic(regmap_read, err,
++				       err || g12a_cpu_clk_switched(val),
++				       1, 1000, false, map, reg, &val);
++	if (ret || err) {
++		pr_warn("cpu clock muxes report no switch: reg %#x = %#x\n", reg, val);
++		udelay(100);
++	}
++}
++
++static int g12a_cpu_clk_suspend(void *data)
++{
++	struct g12a_sys_pll_nb_data *nb_data = data;
++	struct clk_regmap *cpu = to_clk_regmap(nb_data->cpu_clk);
++	struct clk_regmap *pll = to_clk_regmap(nb_data->sys_pll);
++	int ret;
++
++	ret = regmap_read(cpu->map, clk_get_regmap_mux_data(cpu)->offset,
++			  &nb_data->saved_cpu_cntl);
++	if (ret)
++		return ret;
++
++	return regmap_read(pll->map, clk_get_regmap_div_data(pll)->offset,
++			   &nb_data->saved_pll_cntl);
++}
++
++static void g12a_cpu_clk_dyn_restore(struct regmap *map, unsigned int reg,
++				     u32 mask, u32 val)
++{
++	/* Set the dyn enable bit first, as meson_clk_cpu_dyndiv_ops does */
++	regmap_set_bits(map, reg, mask & G12A_CPU_CLK_DYN0_EN);
++	regmap_update_bits(map, reg, mask, val);
++}
++
++static void g12a_cpu_clk_resume(void *data)
++{
++	struct g12a_sys_pll_nb_data *nb_data = data;
++	struct clk_regmap *cpu = to_clk_regmap(nb_data->cpu_clk);
++	struct clk_regmap *dco = to_clk_regmap(nb_data->sys_pll_dco);
++	struct clk_regmap_div_data *od =
++		clk_get_regmap_div_data(to_clk_regmap(nb_data->sys_pll));
++	struct meson_clk_pll_data *pll = dco->data;
++	unsigned int reg = clk_get_regmap_mux_data(cpu)->offset;
++	u32 pll_mask = SETPMASK(pll->m.width, pll->m.shift) |
++		       SETPMASK(pll->n.width, pll->n.shift) |
++		       clk_div_mask(od->width) << od->shift;
++	u32 saved = nb_data->saved_cpu_cntl;
++	u32 idle = G12A_CPU_CLK_DYN1, busy = G12A_CPU_CLK_DYN0;
++	unsigned int val;
++
++	/* Only the suspend firmware reprograms the CPU clocks */
++	if (!pm_resume_via_firmware())
++		return;
++
++	g12a_cpu_clk_wait(cpu->map, reg);
++	regmap_read(cpu->map, reg, &val);
++	if (val & G12A_CPU_CLK_DYN_SEL)
++		swap(idle, busy);
++
++	/* Reprogram a dyn channel only while cpu_clk_dyn does not select it */
++	if ((val ^ saved) & (idle | busy | G12A_CPU_CLK_DYN_SEL)) {
++		g12a_cpu_clk_dyn_restore(cpu->map, reg, idle, saved);
++		regmap_update_bits(cpu->map, reg, G12A_CPU_CLK_DYN_SEL, ~val);
++		g12a_cpu_clk_wait(cpu->map, reg);
++
++		g12a_cpu_clk_dyn_restore(cpu->map, reg, busy, saved);
++		regmap_update_bits(cpu->map, reg, G12A_CPU_CLK_DYN_SEL, saved);
++		g12a_cpu_clk_wait(cpu->map, reg);
++	}
++
++	regmap_read(dco->map, od->offset, &val);
++	if ((val ^ nb_data->saved_pll_cntl) & pll_mask ||
++	    !clk_hw_is_enabled(&dco->hw)) {
++		/* The CPU runs from the dyn path until the PLL locks */
++		regmap_clear_bits(cpu->map, reg, G12A_CPU_CLK_SEL);
++		g12a_cpu_clk_wait(cpu->map, reg);
++
++		meson_clk_pll_ops.disable(&dco->hw);
++		regmap_update_bits(dco->map, od->offset, pll_mask,
++				   nb_data->saved_pll_cntl);
++		if (meson_clk_pll_ops.enable(&dco->hw)) {
++			pr_err("%s: no lock after resume, CPU left on %s\n",
++			       clk_hw_get_name(&dco->hw),
++			       clk_hw_get_name(nb_data->cpu_clk_dyn));
++			return;
++		}
++	}
++
++	regmap_update_bits(cpu->map, reg, G12A_CPU_CLK_SEL, saved);
++	g12a_cpu_clk_wait(cpu->map, reg);
++}
++
++static const struct syscore_ops g12a_cpu_clk_syscore_ops = {
++	.suspend = g12a_cpu_clk_suspend,
++	.resume = g12a_cpu_clk_resume,
++};
++
++static void g12a_cpu_clk_unregister_syscore(void *data)
++{
++	unregister_syscore(data);
++}
++
++static int g12a_cpu_clk_register_syscore(struct device *dev,
++					 struct g12a_sys_pll_nb_data *nb_data)
++{
++	nb_data->syscore.ops = &g12a_cpu_clk_syscore_ops;
++	nb_data->syscore.data = nb_data;
++	register_syscore(&nb_data->syscore);
++
++	return devm_add_action_or_reset(dev, g12a_cpu_clk_unregister_syscore,
++					&nb_data->syscore);
++}
++
++/*
++ * The firmware stops the clock of a cluster without the boot CPU when its
++ * CPUs go offline, before the syscore hooks run, and programs its own one
++ * when they come back, after them. Handle that cluster while its CPUs run.
++ */
++static struct g12a_sys_pll_nb_data *g12a_cpu_clk_noirq_nb_data;
++
++static int g12a_clkc_suspend_noirq(struct device *dev)
++{
++	if (!g12a_cpu_clk_noirq_nb_data)
 +		return 0;
 +
-+	pcie_capability_read_dword(srv->port, PCI_EXP_RTSTA, &rtsta);
-+	if (!PCI_POSSIBLE_ERROR(rtsta) && (rtsta & PCI_EXP_RTSTA_PME) &&
-+	    FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) == pci_dev_id(srv->port))
-+		schedule_work(&data->work);
++	return g12a_cpu_clk_suspend(g12a_cpu_clk_noirq_nb_data);
++}
++
++static int g12a_clkc_resume_noirq(struct device *dev)
++{
++	if (g12a_cpu_clk_noirq_nb_data)
++		g12a_cpu_clk_resume(g12a_cpu_clk_noirq_nb_data);
 +
 +	return 0;
 +}
 +
- /**
-  * pcie_pme_remove - Prepare PCIe PME service device for removal.
-  * @srv: PCIe service device to remove.
-@@ -447,10 +472,16 @@ static void pcie_pme_remove(struct pcie_device *srv)
- {
- 	struct pcie_pme_service_data *data = get_service_data(srv);
++static const struct dev_pm_ops g12a_clkc_pm_ops = {
++	.suspend_noirq = g12a_clkc_suspend_noirq,
++	.resume_noirq = g12a_clkc_resume_noirq,
++};
++
++static void g12a_cpu_clk_unregister_noirq(void *data)
++{
++	g12a_cpu_clk_noirq_nb_data = NULL;
++}
++
++static int g12a_cpu_clk_register_noirq(struct device *dev,
++				       struct g12a_sys_pll_nb_data *nb_data)
++{
++	g12a_cpu_clk_noirq_nb_data = nb_data;
++
++	return devm_add_action_or_reset(dev, g12a_cpu_clk_unregister_noirq,
++					NULL);
++}
++
+ static struct g12a_sys_pll_nb_data g12a_sys_pll_nb_data = {
+ 	.sys_pll = &g12a_sys_pll.hw,
++	.sys_pll_dco = &g12a_sys_pll_dco.hw,
+ 	.cpu_clk = &g12a_cpu_clk.hw,
+ 	.cpu_clk_dyn = &g12a_cpu_clk_dyn.hw,
+ 	.nb.notifier_call = g12a_sys_pll_notifier_cb,
+@@ -1830,6 +2016,7 @@ static struct g12a_sys_pll_nb_data g12a_sys_pll_nb_data = {
+ /* G12B first CPU cluster uses sys1_pll */
+ static struct g12a_sys_pll_nb_data g12b_cpu_clk_sys1_pll_nb_data = {
+ 	.sys_pll = &g12b_sys1_pll.hw,
++	.sys_pll_dco = &g12b_sys1_pll_dco.hw,
+ 	.cpu_clk = &g12b_cpu_clk.hw,
+ 	.cpu_clk_dyn = &g12a_cpu_clk_dyn.hw,
+ 	.nb.notifier_call = g12a_sys_pll_notifier_cb,
+@@ -1838,6 +2025,7 @@ static struct g12a_sys_pll_nb_data g12b_cpu_clk_sys1_pll_nb_data = {
+ /* G12B second CPU cluster uses sys_pll */
+ static struct g12a_sys_pll_nb_data g12b_cpub_clk_sys_pll_nb_data = {
+ 	.sys_pll = &g12a_sys_pll.hw,
++	.sys_pll_dco = &g12a_sys_pll_dco.hw,
+ 	.cpu_clk = &g12b_cpub_clk.hw,
+ 	.cpu_clk_dyn = &g12b_cpub_clk_dyn.hw,
+ 	.nb.notifier_call = g12a_sys_pll_notifier_cb,
+@@ -5348,7 +5536,13 @@ static int g12b_dvfs_setup(struct platform_device *pdev)
+ 		return ret;
+ 	}
  
-+	/* Keep pcie_pme_runtime_resume() from running until data is cleared. */
-+	pm_runtime_get_sync(&srv->port->dev);
+-	return 0;
++	ret = g12a_cpu_clk_register_syscore(dev,
++					    &g12b_cpu_clk_sys1_pll_nb_data);
++	if (ret)
++		return ret;
 +
- 	pcie_pme_disable_interrupt(srv->port, data);
- 	free_irq(srv->irq, srv);
- 	cancel_work_sync(&data->work);
-+	set_service_data(srv, NULL);
- 	kfree(data);
-+
-+	pm_runtime_put(&srv->port->dev);
++	return g12a_cpu_clk_register_noirq(dev,
++					   &g12b_cpub_clk_sys_pll_nb_data);
  }
  
- static struct pcie_port_service_driver pcie_pme_driver = {
-@@ -461,6 +492,7 @@ static struct pcie_port_service_driver pcie_pme_driver = {
- 	.probe		= pcie_pme_probe,
- 	.suspend	= pcie_pme_suspend,
- 	.resume		= pcie_pme_resume,
-+	.runtime_resume	= pcie_pme_runtime_resume,
- 	.remove		= pcie_pme_remove,
- };
+ static int g12a_dvfs_setup(struct platform_device *pdev)
+@@ -5380,7 +5574,7 @@ static int g12a_dvfs_setup(struct platform_device *pdev)
+ 		return ret;
+ 	}
  
+-	return 0;
++	return g12a_cpu_clk_register_syscore(dev, &g12a_sys_pll_nb_data);
+ }
+ 
+ struct g12a_clkc_data {
+@@ -5465,6 +5659,7 @@ static struct platform_driver g12a_clkc_driver = {
+ 	.driver		= {
+ 		.name	= "g12a-clkc",
+ 		.of_match_table = g12a_clkc_match_table,
++		.pm	= pm_sleep_ptr(&g12a_clkc_pm_ops),
+ 	},
+ };
+ module_platform_driver(g12a_clkc_driver);
 
 ---
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261216-clear-root-pme-d3cold-cf89b0c5e563
+base-commit: a4b9f7723cd96be08908ebf3928efe5c3a835884
+change-id: 20261215-b4-g12a-cpu-clk-resume-cd4c5561a227
 
 Best regards,
 -- 
-Ryan Brue <ryanbrue.dev@gmail.com>
+Igor Velkov <iav@iav.lv>
+
 
