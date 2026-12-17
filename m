@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515517;
-	b=OZWdJR1Y605ikJT0/Spkuvw1ZGeaFdVsJkPWXkvCxJoeJ6o+Fc4XTz5IPvnG2qa+1a4e
-	 KNSYteFyj0fqrDxVJPqxUXE+hRrXjZSFhBrpZef7jbPkHa5mq7Zs2aJQFiuu0eYM7456L
-	 u6y/p+cN0o++SpDQVdFP6NwfS3bpd8lyXnUssRyCq1LpRh0QJ5jVlbERMuxax6ijECW3Y
-	 vlmuBtiVSr62BSJK5o8nsCJ0PzXnoA32cNody/3dGMUdgM8SSm711SMvut/Muw7tMQLSH
-	 wNhQ97y4NqlOuKEG7/2FGjTYgGO86jNUCu4bCjDEcJ0G9hHcPAFciUDml+FnHHNmgEQ==
+	t=1797515795;
+	b=jFXdZhPkq0y2q7mMuvLVGmnLLiVADZImWzWBa5QNv7r7BL6ayVgAYBQimlew/s3BO1vZ
+	 LTKpSxovMmEL/lyEwwg7YSMpT92+XslQIwoH0++/nWJAa1XRx6hXlIa1+rx0UDGJIyi4B
+	 SaJE41XamEgjrIBvzMTuBpdIchPErZYr1XoLZBZXfbwzL2Ru/AEz5ihmxBTYQRYZIAImq
+	 Z/WZE8RDpLx939Da6mlkNRKAtGpKPCsl9C2/QqagyRua1efo+Sg7G1/7PVZby5jYkOh8N
+	 03VP4vc2pAEKsCSb7nTxQpL+mVCTWwBvER4JxWi/yxVIANjfbtWzZxxpWmDtrEc6sCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515517;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DUhgD3Oa5CV52nmlZXrCTJAJxv3AKtdJy0FqEbHqyZI=;
-	b=o9rT7kuckXdMZlsw5ANQPcDLGl+JiZMAgIGB/Jq61hcZ/yaBaVVjevVfWAXd7KJI8Yff
-	 addSzeN8YkqeD4wC1kzzqHWDMXTJ/cEPoocfBuXHUp1lkGjnhQjX+88IWzUz31lEf2SDn
-	 6hniN+KFVzVvztgGSYwJYxely6zjO7UJeWan+cr5JlqfNiYM+5ft7ZG/GnDK6uxfCtNfL
-	 LjckjGgLU8aPhXJcPMOY8y/A5YHSH4//FwELWVozdcnhzsMFQgmk6T0I8vAADhPahlNaY
-	 oaVgPycTb8OxyKQIm7YXCk7G0EBFXe+MNLxONuboqL6rOeAPi6L/kF0mlIXjoWhtbXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515795;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
+	bh=QfUzmSTtP3uHouFNAgeef28DyZxGkXVULJQTgdhchLg=;
+	b=xX9jizPSHmyi+jsUrtey2HgmECL4d+hEQIIX9sw+nWLWm8t38ESIh676dppWIzPifVdu
+	 2Mo+/XjOavLT2dUlQfqdCVwG/YUK4AnOjKGqobaJDfHj3jVbP1BU93D1oYl6Okk2yWG8M
+	 iP2OvHar1b6vU5sPcaAtxf9R4fCUZjs/mZQgB+QlBkFmLYFcZMPL2afJgaihuu/UG0Yyt
+	 1GbtxTNZZmP4R9TlSH2yyblBOpZ0mVRRxad8EEkvXhTTkvcmRamroChXPC56jK31F/QZe
+	 I1VR5WuKTnof6MTSkYlQBx8D7anruElZhBXXAaBS9a9ao3E0tXh/tkusXhbb/fVeKnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0RQeGhJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=Y3jOT3hv;
+	arc=none smtp.remote-ip=185.132.180.163
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52043606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:51:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589A2606A323;
+	Thu, 17 Dec 2026 13:56:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 589A2606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a0RQeGhJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C5CB1F01566;
-	Thu, 17 Dec 2026 13:51:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797515517;
-	bh=DUhgD3Oa5CV52nmlZXrCTJAJxv3AKtdJy0FqEbHqyZI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=a0RQeGhJUefhNCNByF1u6gP3hDK9kvWd2+dVVVbhWkagPHc+qz5rt5rOZduRGptLn
-	 UZqjwcH00obH58LrXTKDFCFIw2BlavUP9qdsJHM9NTWOu4p+B7/3EN5ElrM/u4VnLz
-	 jD4/MllbZ+wnmNNzgR4JyIYRBnacHsZkKM97JgeCLW39rLdBF8D1LG2GCv92JzIBV2
-	 Ud7cfWv6/+UpdwW08C/LbzSEZnfnIWCj1HV5tqXNlYV1LE+1WRb2zDc+WKSgCqPdTl
-	 ePKZFyKeF7TDKwGOJFvzYqpBsqla/zILGZhPIM1K/kRWGSjO8knSKbzZfCqEKjxHEY
-	 /3E4xzxh1++Gw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	kernel test robot <lkp@intel.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 6/6] Input: ili210x - widen the firmware address types
-Date: Thu, 17 Dec 2026 08:51:51 -0500
-Message-ID: <20261217135004.2826208-6-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217135004.2826208-1-sashal@kernel.org>
-References: <2026121626-fester-plenty-318c@gregkh>
- <20261217135004.2826208-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=Y3jOT3hv
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BHCcAQC1931346;
+	Thu, 17 Dec 2026 13:56:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=dk201812; bh=QfUzmSTtP3uHouFNAgeef28
+	DyZxGkXVULJQTgdhchLg=; b=Y3jOT3hvVi9Mvnyms6FIoja+b5/zYk3ekxjYgLv
+	zwyf64dgr2ngreu4z1hAdx0E5vRZP3qEC4ev1ry7sbze83jwoa2Rb/tlh+i3ckTH
+	KZD1bobNViM9V5J6hOB3MOOZ3FU6iswMP4XvJydbCm2FSQADNklMipaAzRRtNi2w
+	tLTgVM4XxHjV+lG9iCViuVj/0peg4nERPdV+n5+Fm9WWEFKY0qP2i0GV0ZqkMEoW
+	fqhrenaJKwv+HCp6IRGNgloTftHVKC1iYpc7q1j1eHArgQ/jSNTKG/GO06JAg78t
+	vPcGtXaJJ1C31ZplJueZPSqsxjWUFxI2/4zfoC8UCV7t9cg==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jgy80cphx-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Thu, 17 Dec 2026 13:56:00 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.128.158) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 13:55:56 +0000
+From: Brajesh Gupta <brajesh.gupta@imgtec.com>
+Date: Thu, 17 Dec 2026 19:24:45 +0530
+Subject: [PATCH v4] drm/imagination: Validate GPU info query padding
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,99 +68,139 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261217-dev_query_ioctl_fix-v4-1-95c7a9129c76@imgtec.com>
+X-B4-Tracking: v=1; b=H4sIAKTpI2sC/43NTQ6CMBAF4KuYrq2hP0hx5T2MIWUYoEZAW2w0h
+ Lvb6kajMW4meZOZ703EoTXoyGYxEYveODP0IcjlgkCr+wapqUImPOFrFgat0BfnC9pbYQYYj0V
+ trjRRkPNcp2wtJQmfJ4th/VB3+2d2l/KAMEYqXrTGjYO9PWo9i3e/GzyjjKpUACRCZbLMtqZrR
+ oQVDB2JFZ6/Iuo7wmlCM60yJbgApvIPRPyBiIDUuk4hrbWECt+QeZ7vNw2VtlMBAAA=
+X-Change-ID: 20261202-dev_query_ioctl_fix-08c929a51644
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Frank Binns <frank.binns@imgtec.com>,
+        "Matt
+ Coster" <opensource@mtcoster.net>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>,
+        Brajesh Gupta
+	<brajesh.gupta@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3278;
+ i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
+ bh=co2oR21sIrQ+wkcVd4ZbdYUhkJNUTSOi97QMhfu8I+Q=;
+ b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrI+nrdFW9xRUPiwj5z7LdFtsOGuWx0NOOjvgf3
+ gHdNGGX1GOJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCayPp6wAKCRDQJndZfgLx
+ cAkiEACr/RnMhRYrgw8cmrAbVN0twBLDCpxVWhRQ4uGHEveOVjQWFrXLtsDQYVVeFQL4gVtwdHx
+ 0hcDh9riJJ3B4lcQeXidKuVBGI8HUeRTG9pWAThnEAVlmQvDKbXs7r4SMODxG9mh6OhGs8E5CA2
+ jTYUV2tUiZG9qJZcMdB/O1BT031NEwCnXNk3NO3C9Ode/tni+QV4THBtjvsd/G0XAmL/SR3KW7S
+ yK6cdU87AdSVzlEGy8I9iHfvRyQzDXsTwHNWbQuYcF/lgKYA085qRAbAko8ukMUOl/6BKCa6nNR
+ itKEGul+yBLp1va7zC6fmSu/Qw73sxXunAvNByOSu3j6+YfLRwilec1mZdrRzYetKCQ3kXUc9nj
+ I2VzNQneX3wi/6VL793ZDpRwRf5eDienF/QU0xXy0i+VgC6hM3QWGTI+0JJlyBz5RLHH6Q9yoCl
+ 44lBDIQpsDeAIs9i5QI29rW/ZQGgWPjN4L0Z/WX+6F2JgDaCfVJBoR3cxrOcOQtZVa2riPJlvnp
+ dbTfzis+UgQ1bxhvAwSpnZkukJGmPN53AAHvQKJoC2Cqcdxm5s1MEHTgRyOHopEsnq/PgqrMsSh
+ QoWdEB/UjRUzMj5X7FFXQNbADRQoDh85/Jj5PkwNA8k8pqUsHT7WM+IloTuRhOA4m2O14eWnKzz
+ R6j9vwOj1OMdgxg==
+X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
+ fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
+X-Authority-Analysis: v=2.4 cv=UfLE26SN c=1 sm=1 tr=0 ts=6b23e9f1 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=x1VBDH5lXswA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=bC-a23v3AAAA:8 a=r_1tXGB3AAAA:8 a=hmXVNsKLgdk2ZzHVH-wA:9 a=QEXdDO2ut3YA:10
+ a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-GUID: dCo_l8OP2qJExkcPoxIXSLusE_6tlP6k
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1NSBTYWx0ZWRfX7PIgKr6Ki/ln
+ HdDN1eqsrMnU9OHaDa5Grsn2akDcC59w6GAp2Y5Q0jAKk4OkN1WSO+DK3tESeb7tAc86j8Zf3hI
+ VY1etwbOoaeVu/mBxapPFoxMfSMUwKq6ZafcHWZKRRxBDjqjEeUQ+wiPUwIIpdUfOkVSBOTLD1w
+ gtO6QxaScQ9iXx106IhNatznntwutL7IZAk1vJgmNK6MgpZPi3fsmKL9+E1u6iw6QLRr0uHLD0f
+ 7x1Dpok9pwKpzjerhGt5euu1eMLcJcC7dhUCs4lrF92SL/N1mbd26/y10OLWSotUsmY/EaXoME9
+ pmPoYBkzh92o/AudetmmB+X9yubcKjHd7nk/OoJKwPlbs9yuqJbqeoVW7k9TzULMte+9S5XPzTo
+ JqWbzHnNJvDd40tC0fQZGMX1e39b9S1JEfxjypogovZ19afHZ8BhU6S88fHHUDwCZqCNyYRY/My
+ pwllPxLSh8RChPOVsAQ==
+X-Proofpoint-ORIG-GUID: dCo_l8OP2qJExkcPoxIXSLusE_6tlP6k
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1NSBTYWx0ZWRfX+LdVn9sxLruo
+ 3HFzDU+c+D0eRWVqWpy7WcUzj+OUyOOKOn2vFY2bvPNPl+d2N1ZHWDbjXTh9wcn7u+ZJMC1dhXt
+ eWnW+JW2pAbJoluEwNSrszbu7fGEpeY=
 
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Update pvr_dev_query_gpu_info_get() interface to read the full input
+structure and reject non zero padding fields to enforce padding
+restrictions.
 
-[ Upstream commit 08de403f0d57428e749f04ccaf08aa4c1ad8ffbf ]
-
-The firmware write command carries a 3-byte address, but the address
-variables are all u16, so an address of 0x10000 is truncated to 0.  The
-firmware blob validation explicitly allows the last block to end at
-SZ_64K, so df_end can reach 0x10000 and the dataflash area is then never
-written.
-
-Widen end, start, fw_addr, ac_end and df_end to u32, from the ihex parser
-down to ili210x_firmware_update(), so that the full 3-byte address range
-reaches the command.  Use put_unaligned_be24() for the address and for
-the CRC instead of the open-coded byte shifts; the CRC is 16 bit, so its
-upper byte is the constant zero.
-
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/all/202112071130.VjoibOrG-lkp@intel.com/
-Fixes: c6ac8f0b4ca9 ("Input: ili210x - add ili251x firmware update support")
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261201035212.105-1-chenaibing@cmss.chinamobile.com
-Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-[ sashal: Omitted the signature change for the missing ili210x_firmware_update() helper. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: f99f5f3ea7ef ("drm/imagination: Add GPU ID parsing and firmware loading")
+Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
 ---
- drivers/input/touchscreen/ili210x.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+Update GPU info type handling under dev_query IOCTL to enforce
+zero padding field expectation.
+---
+Changes in v4:
+- Update the return value description of pvr_dev_query_gpu_info_get().
+- Squash commits to consolidate input size updates and validation.
+- Link to v3: https://patch.msgid.link/20261208-dev_query_ioctl_fix-v3-0-faf5c5fa4cde@imgtec.com
 
-diff --git a/drivers/input/touchscreen/ili210x.c b/drivers/input/touchscreen/ili210x.c
-index b12ee3f310a3f..7231d521f828a 100644
---- a/drivers/input/touchscreen/ili210x.c
-+++ b/drivers/input/touchscreen/ili210x.c
-@@ -572,7 +572,7 @@ static ssize_t ili210x_calibrate(struct device *dev,
- static DEVICE_ATTR(calibrate, S_IWUSR, NULL, ili210x_calibrate);
+Changes in v3:
+- Fix wrong commit message for the commit added in v2.
+- Link to v2: https://patch.msgid.link/20261208-dev_query_ioctl_fix-v2-0-7a878323c189@imgtec.com
+
+Changes in v2:
+- Resolved the issue raised by Sashiko related to GPU info input reading.
+- Link to v1: https://patch.msgid.link/20261202-dev_query_ioctl_fix-v1-1-853cc03874b7@imgtec.com
+---
+ drivers/gpu/drm/imagination/pvr_drv.c | 8 ++++++++
+ drivers/gpu/drm/imagination/pvr_drv.h | 2 +-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imagination/pvr_drv.c
+index 2d522a8e46ad..b61a15809f34 100644
+--- a/drivers/gpu/drm/imagination/pvr_drv.c
++++ b/drivers/gpu/drm/imagination/pvr_drv.c
+@@ -349,6 +349,8 @@ rogue_get_cdm_max_local_mem_size_regs(struct pvr_device *pvr_dev)
+  *
+  * Returns:
+  *  * 0 on success, or if size is requested using a NULL pointer, or
++ *  * -%EINVAL if args contained non-zero reserved fields or
++ *    if the input object is smaller than the minimum required, or
+  *  * -%E2BIG if the indicated length of the allocation is less than is
+  *    required to contain the copied data, or
+  *  * -%EFAULT if local memory could not be copied to userspace.
+@@ -365,6 +367,12 @@ pvr_dev_query_gpu_info_get(struct pvr_device *pvr_dev,
+ 		return 0;
+ 	}
  
- static const u8 *ili251x_firmware_to_buffer(const struct firmware *fw,
--					    u16 *ac_end, u16 *df_end)
-+					    u32 *ac_end, u32 *df_end)
- {
- 	const struct ihex_binrec *rec;
- 	u32 fw_addr, fw_last_addr = 0;
-@@ -673,14 +673,14 @@ static int ili251x_firmware_busy(struct i2c_client *client)
- }
- 
- static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
--					u16 start, u16 end, u8 dataflash)
-+					u32 start, u32 end, u8 dataflash)
- {
- 	struct i2c_client *client = to_i2c_client(dev);
- 	struct ili210x *priv = i2c_get_clientdata(client);
- 	u8 cmd_crc = REG_READ_DATA_CRC;
- 	u8 crcrb[4] = { 0 };
- 	u8 fw_data[33];
--	u16 fw_addr;
-+	u32 fw_addr;
- 	int error;
- 
- 	/*
-@@ -693,10 +693,11 @@ static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
- 	/* Unlock write to either AC (application) or DF (dataflash) area */
- 	u8 cmd_wr[10] = {
- 		REG_WRITE_ENABLE, 0x5a, 0xa5, dataflash,
--		(end >> 16) & 0xff, (end >> 8) & 0xff, end & 0xff,
--		(crc >> 16) & 0xff, (crc >> 8) & 0xff, crc & 0xff
- 	};
- 
-+	put_unaligned_be24(end, &cmd_wr[4]);
-+	put_unaligned_be24(crc, &cmd_wr[7]);
++	err = PVR_UOBJ_GET(gpu_info, args->size, args->pointer);
++	if (err < 0)
++		return err;
++	if (gpu_info._padding_c)
++		return -EINVAL;
 +
- 	error = i2c_master_send(client, cmd_wr, sizeof(cmd_wr));
- 	if (error != sizeof(cmd_wr))
- 		return -EINVAL;
-@@ -758,7 +759,7 @@ static void ili210x_hardware_reset(struct gpio_desc *reset_gpio)
- }
- 
- static int ili210x_do_firmware_update(struct ili210x *priv,
--				      const u8 *fwbuf, u16 ac_end, u16 df_end)
-+				      const u8 *fwbuf, u32 ac_end, u32 df_end)
- {
- 	struct i2c_client *client = priv->client;
- 	struct device *dev = &client->dev;
-@@ -825,7 +826,7 @@ static ssize_t ili210x_firmware_update_store(struct device *dev,
- 	struct i2c_client *client = to_i2c_client(dev);
- 	struct ili210x *priv = i2c_get_clientdata(client);
- 	const char *fwname = ILI251X_FW_FILENAME;
--	u16 ac_end, df_end;
-+	u32 ac_end, df_end;
- 	int error;
- 
- 	const struct firmware *fw __free(firmware) = NULL;
--- 
-2.53.0
+ 	gpu_info.gpu_id =
+ 		pvr_gpu_id_to_packed_bvnc(&pvr_dev->gpu_id);
+ 	gpu_info.num_phantoms = rogue_get_num_phantoms(pvr_dev);
+diff --git a/drivers/gpu/drm/imagination/pvr_drv.h b/drivers/gpu/drm/imagination/pvr_drv.h
+index 4e058a6fdd5c..d28301bf8a9d 100644
+--- a/drivers/gpu/drm/imagination/pvr_drv.h
++++ b/drivers/gpu/drm/imagination/pvr_drv.h
+@@ -61,7 +61,7 @@ int pvr_set_uobj_array(const struct drm_pvr_obj_array *out, u32 min_stride, u32
+ #define PVR_UOBJ_MIN_SIZE(_obj_name) _Generic(_obj_name \
+ 	PVR_UOBJ_DECL(struct drm_pvr_job, hwrt) \
+ 	PVR_UOBJ_DECL(struct drm_pvr_sync_op, value) \
+-	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, num_phantoms) \
++	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, _padding_c) \
+ 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_runtime_info, cdm_max_local_mem_size_regs) \
+ 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_quirks, _padding_c) \
+ 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_enhancements, _padding_c) \
+
+---
+base-commit: c88084027d0e922dd925b96e5a0d184ba04a8f43
+change-id: 20261202-dev_query_ioctl_fix-08c929a51644
+
+Best regards,
+--  
+Brajesh Gupta <brajesh.gupta@imgtec.com>
 
