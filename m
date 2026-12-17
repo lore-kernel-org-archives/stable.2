@@ -1,111 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520310;
-	b=KKvwLC7pGPUBawq3EstZMX+7eUBjJPS/4I3RgZ9e9wNK1tP8NLt1Er3KTgqfnkYcMlEO
-	 MS48+B6d8wZN2lMMgaQydfKdTImiCs+rr83Z48xOvE5AQPiWGa9uUWjY4kMctlXKoz+FS
-	 gEB0KM+43OQ3fGNig2BBLL79uUMBma/h8b+/lqXe3dLVv1nVk4ivBgwfYIlML9RjfchS+
-	 9gfCuvuohI0l3V/qWuwivpMPk6ytJaBAmgCYt/Skxi9JWzvo1aFWE+mV96lMkT7ul9e9M
-	 RHL/qdkuveDOq5LE/BwubbELvgh+fX51Vr88GYBdvfGsTUjG5sQcBD2aPI42lLRmLgA==
+	t=1797520455;
+	b=MGiaJmWtdlmATKwW9/nOeu2YIwyh4FseNAdiGOHYJeFAaP1cOqHrx2SQEEsnahopcR7t
+	 vXvJkZokmGYkVH4m9sk/+ABadFoEBxTI7PPS3cScdlJX6BUjpONUjPEqgQH+GzDqk6XHW
+	 oMJnPCLQQy3Ut3LDGuzZ8ljCWXP7saRzRqNdzgjsvDYDW8Buu+GBI18VNb67tUbC9OibM
+	 vTvLJ/r+kCL7wrtWGZUEpEIa5bd4C1m0GAmdtsOQJf/gwO5mZizdfa1hBzZ6MG7FclGXo
+	 ejnLa3gMuWhWHGdQosqhBdF8aoHvhX1JDi5sxEdZoxWpo1WD7b1Qb6vI+SjsuTCXdFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520310;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=;
-	b=AcNiPJOzv4b68n0umUUOCknujk7GtpOQzMV98XY7n+OtQn7lSFKliGKavSedNft6Fiwq
-	 6JBc3t3hbnAph5Tzo0ZcUJ/auBnwL2VfabJUD9XWvVloTga7wAb/F+zFNDczDayOSe+hL
-	 gmacRg8VKrNqtXRWbDuKa6Abrw9HqH9XPosw5MZUdahy99/6rvueP9SPUGg4zto2obOxj
-	 a7Wb/7nx8vo4KWOnBmoFKgTSFd0ZPJPRUiLx6xTrEQ9phUTGqRbkY1euy4wpX1KOZzoVK
-	 oisWykRiWAowVuxveGVxQNLDDEddkFfEVzNJU9oleqBj3XpI/Lk+vA9khypCKA70+xg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520455;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=9On80M+0xoTfZjwdSfHyK5qsfI322bQD7/JEhPLBaH8=;
+	b=DIAZ27klcQm4go8KpdUjzcFYtq5z+gMngVVpwvIUTyBxisY6V8RE0WFQYxVk+C3PpHPT
+	 Bup4Sk1oqR2qy/t904b+o8Frj5bkMzZO1PnAg0sCiV3uXUaETB8UFFBcQ1zkDLxDS6f/R
+	 wLKic4rlN4hKY6zeKm1dtErHYNNdn/aFRFEkjB9aFeWcp8Fdtwr4vDc6QCaGFFnfDCZWq
+	 w0k5IxzbEG1mDucVkSTccmmYQewb2spg1uC9UGy0Mers3N/ce8xTNUJb7ISAoHY2ehazA
+	 jTR8NHSEiHGUWCyQYRiBaIanjfksUpTRdWsBBTB08ffW+b8L/6yJJUWmXYnex1NqbKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b="GB20/VZK";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OBNjoN27;
-	arc=none smtp.remote-ip=202.12.124.141
-Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpsqSKJu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5D4606A32C
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:11:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C5D4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DDF606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=GB20/VZK;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=OBNjoN27
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 88F5013000FD
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 10:11:49 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Thu, 17 Dec 2026 10:11:49 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797520308;
-	 x=1797523908; bh=JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=; b=
-	GB20/VZK74Gtjjk+13Ab5tGfTOYOqDQRQOcYXjYJE4Xr79Mz9wxe5OS6WgD1BTKb
-	UsRDEcbiRVI0y0I4D78zTNrl+ZfFIQe+3hZAVuGIn3is4tu+NcSnJgNjYqGFNnhz
-	DKMh53I9Ja2VACKxcRfQJ3mtRqda+QgK92E5GNOSeTZd3x4WZBTdPoSP2k0s/4ov
-	tSV7KnwflihfToo22XOuGe0u3d5sNiYmy8LR1wXi1xypFvlthsYP5Qwj70QWVeFI
-	7DTCGlAi+zEWm2i1GIuHsOMzJri554FDQ38LD8AmkXI/RYM+TiyRyBQc4yJHPWYe
-	Dhm67jzox4DbBC5szmV0ZQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797520308; x=
-	1797523908; bh=JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=; b=O
-	BNjoN27/j4yAcVUZAHVYymH+mSHIetOjDXBiyLwGq60JghwZW2huGGVbvAu3Ydlp
-	XEVKpWKCvTxyqOSvquCP6uD64hfHmiISKhnjbMZvBvfHZyrWyxvOvhYTKizWaG/x
-	fLslZE/aza6uP6BqpTp0/FxcWOP+7k9kQVk0mqS34flIz+qK8k+2xIKNm6H31r53
-	e1PibHmWcSGt0xG0oLrSAeY0Tzy50kn57V/xW5rrdaTyCE7ph8B3mY1vXsErnAWS
-	JBGb3SDDgoxojcpFveOdPuwFJzwg3l3+fVFmUEeNiDbMpxmjIJxRu5KSAzmIgVMZ
-	XfNid1nKziVPq+3SdVRqA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797520308; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:a2JOhFaJLLnwlfPtb4bozOMr0KMyuEMK1oUgpKap01UQuu7
-	62UN1d5GPa1JN0vdJyRaaDHrEAiBxS3OeScktlOScdOoC9JaxdqIixhkHSnBNcWs
-	joklG45Gg5YkH+5tVPXt7lC2t9YPa/QUuuxOb90zh/NkapVdBJNlIqBkp+2bUtat
-	pwey62kNBncliGVRhPK+mwpoO2wN43zjNnShhscJ6ADR8jMnDK9jBUySMc7xlPCD
-	EeNMuGjOOu+7LnCqsfVULaRjeDl+tztYppkrSbSEt1kVEqTt2c0DiA4hGzL06cau
-	6aWXEVZKYrpkmynYh23SPn8Q4fyuMfLF974k1oQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:oAuo9h+tHAlfWggLN47wxok4SQJfk3/grJmR5Jytnlw=:JASaaou71eIKxZiaUb9+G1W/c32qRv/+Z+jJA6xFkUw=;
-X-ME-Sender: <xms:s_sja7oX7l1gtIS6bz6l3lrBsinkwJbHqz7qN2H87mB-BClPKe1duA>
-    <xme:s_sjawcKuO4VIqEImIB0eWaZhYwJTWdFw1phflGYj08bMGArzpaTx8jIy5IdtLLW5
-    r9ZW2dBkYnXzcLTcAXNWpNgGnX_0vgTYFbYPbWa1U46gBUGlau54bGI>
-X-ME-Proxy-Cause: dmFkZTGbD5zQwo6xwHTTbxMQL0Lf6UejL+yOjtvy8HMtQXixQCIh+hyeDGM4fVZiwcS4eX
-    MUcDipaJ/twaf5WnejIYC04Am/gxrfD9R1sv0Vn+VBJH/iR0HNxMQzSPnk5vpP7jVfljRx
-    +pzEdB2JELCZT7OBJMniYk+ksFgDRTc3QCPJxPAjit1ILi5RIumisxxYmK9M/ID84TmJ4e
-    J7CPU7aWwvn4wabnR67G/W7SzDKpMiYbvRhN9aZalYnon734NVNWBPrBxMq74X4eP4ycTD
-    o4GFOChf/F+dBkXdwaA/Hhslv93V+ZaWBvLQ2pLUgqIvLL9KzDXDM1cdTymo3YRFfDcgRn
-    MZWkHXDzYRXjENpmqSnWF2msbc8Ulp3Sf8009eLVvo5qImmXTtVX0FJTiHE3ARSZedUq9+
-    aaD1Rcy1La6JVl7Iw01n9Cg6956XpUfrcIx0MJGMUjLqUGwrP2h5ER7I7fLulu6jsw3TDz
-    rlclIrm4/OSSE191wDJkuoViDwt8A/VUCKj3lh48NSMOrhUfxqVPmUOfbzSRUx38DvMNDP
-    9qTkEO+haQnmMY6yLJ3jauUdh/2nuaP1W+O7YfhNxACNmF1U8n83iDw+Sc7PR+FiYPX9a2
-    7sEcNcdUP5/BYZU31OCk1kprjGvgCzapaFusmZnWM538OjoD0mGMDUGv+atg
-X-ME-Proxy: <xmx:s_sja_-K657rtBiKBQeKb3XmHTHBPAXkazMc8zPITeo-QZBJeWH6Sg>
-    <xmx:s_sja1tmKAO84Mvk2_yHtrf-_LeMDUV1IFWNgZvgsSccGYmJNLsCWQ>
-    <xmx:s_sjazrlSxKkfCHp9hUYiNenyfjHXmB1dkO1sX2LzckdBwkkAVnlyg>
-    <xmx:s_sja5qzcnguc1fG5GQBlQbLZysgQYPr3pjQTdiBPaEob0hTFIz4Ug>
-    <xmx:tPsjayQdZO5DczNhTZXNcsKWaMp8iJ-buRTENgfisR8pQeckmcclK1Vb>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id C2458B6006E; Thu, 17 Dec 2026 10:11:47 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpsqSKJu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E0251F000D9;
+	Thu, 17 Dec 2026 15:14:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797520454;
+	bh=9On80M+0xoTfZjwdSfHyK5qsfI322bQD7/JEhPLBaH8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=KpsqSKJu6wSIIh8a06+rCeNxtfdVvaaN7GsfyrZsJmaCjuTLmluvZiVZ+jtKS/rxM
+	 ZaFbgxzn89DZBDaYK0H8KL556sfLLPPsq1rC5F8449AmrGn7whYa0M9UoGFVk/RGKj
+	 b4Sj2uyrgQHrGk5uzsZPmc3FzyjDoWspCoREwT0eRnDPxEVRm1c43z/XTiLBX2pU5i
+	 j/jPqZsywmeAMYobmXbyFpgPpJS7rM/ewgQfBINj/GsbJYzHiUoJkFAbDv8W9CdRxD
+	 F7aKit7o6QDiG/TnluGJOhuFwubCenijbAwUAOSSDLBU0v0akcLTLz6A7Q5+EV4OZs
+	 dX266/CvJfQkg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 7.3.y 1/3] nvmem: remove duplicated reference counting
+Date: Thu, 17 Dec 2026 10:14:10 -0500
+Message-ID: <20261217151357.3072117-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121656-parish-knee-39c6@gregkh>
+References: <2026121656-parish-knee-39c6@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -115,25 +60,206 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AgRk5jLVp6PN
-Date: Thu, 17 Dec 2026 10:11:27 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Lucas Jacques" <contact@lucasjacques.com>
-Cc: axboe@kernel.dk, tj@kernel.org, cgroups@vger.kernel.org,
- linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Message-Id: <1797513520.e73e880499b31a6c@bacik.io>
-In-Reply-To: <20261217121929.33229-1-contact@lucasjacques.com>
-References: <20261217121929.33229-1-contact@lucasjacques.com>
-Subject: Re: [PATCH] blk-throttle: read jiffies once in throtl_trim_slice()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 01:19:29PM +0100, Lucas Jacques wrote:
-> Read jiffies once and use it for both computations.
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-Reviewed-by: Josef Bacik <josef@bacik.io>
+[ Upstream commit 87341c4dd5deaefeeb815e3ca0312493c4ef99d9 ]
 
-Thanks,
+Commit c1de7f43bd84 ("nvmem: use kref") introduced reference counting
+with kref to an already reference counted nvmem_device structure. We
+only need one refcount so use the one provded by device's kobject and
+drop the kref field from struct nvmem_device.
 
-Josef
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261002101352.1084447-9-srini@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Stable-dep-of: 9ac1ad9f9554 ("nvmem: retain the provider node until device release")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/nvmem/core.c      | 80 +++++++++++++++++----------------------
+ drivers/nvmem/internals.h |  1 -
+ 2 files changed, 34 insertions(+), 47 deletions(-)
+
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index c9592f6989e33..bd71e00bb097f 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -535,24 +535,6 @@ static void nvmem_sysfs_remove_compat(struct nvmem_device *nvmem)
+ 
+ #endif /* CONFIG_NVMEM_SYSFS */
+ 
+-static void nvmem_release(struct device *dev)
+-{
+-	struct nvmem_device *nvmem = to_nvmem_device(dev);
+-
+-	ida_free(&nvmem_ida, nvmem->id);
+-	gpiod_put(nvmem->wp_gpio);
+-	kfree(nvmem->ops);
+-	kfree(nvmem);
+-}
+-
+-static const struct device_type nvmem_provider_type = {
+-	.release	= nvmem_release,
+-};
+-
+-static const struct bus_type nvmem_bus_type = {
+-	.name		= "nvmem",
+-};
+-
+ static void nvmem_cell_entry_drop(struct nvmem_cell_entry *cell)
+ {
+ 	blocking_notifier_call_chain(&nvmem_notifier, NVMEM_CELL_REMOVE, cell);
+@@ -571,6 +553,25 @@ static void nvmem_device_remove_all_cells(const struct nvmem_device *nvmem)
+ 		nvmem_cell_entry_drop(cell);
+ }
+ 
++static void nvmem_release(struct device *dev)
++{
++	struct nvmem_device *nvmem = to_nvmem_device(dev);
++
++	gpiod_put(nvmem->wp_gpio);
++	nvmem_device_remove_all_cells(nvmem);
++	ida_free(&nvmem_ida, nvmem->id);
++	kfree(nvmem->ops);
++	kfree(nvmem);
++}
++
++static const struct device_type nvmem_provider_type = {
++	.release	= nvmem_release,
++};
++
++static const struct bus_type nvmem_bus_type = {
++	.name		= "nvmem",
++};
++
+ static void nvmem_cell_entry_add(struct nvmem_cell_entry *cell)
+ {
+ 	scoped_guard(mutex, &nvmem_mutex)
+@@ -920,6 +921,7 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
+ 	nvmem->dev.type = &nvmem_provider_type;
+ 	nvmem->dev.bus = &nvmem_bus_type;
+ 	nvmem->dev.parent = config->dev;
++	INIT_LIST_HEAD(&nvmem->cells);
+ 	nvmem->ops = ops;
+ 
+ 	device_initialize(&nvmem->dev);
+@@ -933,8 +935,6 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
+ 		goto err_put_device;
+ 	}
+ 
+-	kref_init(&nvmem->refcnt);
+-	INIT_LIST_HEAD(&nvmem->cells);
+ 	nvmem->fixup_dt_cell_info = config->fixup_dt_cell_info;
+ 
+ 	ops->reg_read = config->reg_read;
+@@ -995,20 +995,20 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
+ 	if (config->cells) {
+ 		rval = nvmem_add_cells(nvmem, config->cells, config->ncells);
+ 		if (rval)
+-			goto err_remove_cells;
++			goto err_remove_compat;
+ 	}
+ 
+ 	if (config->add_legacy_fixed_of_cells) {
+ 		rval = nvmem_add_cells_from_legacy_of(nvmem);
+ 		if (rval)
+-			goto err_remove_cells;
++			goto err_remove_compat;
+ 	}
+ 
+ 	dev_dbg(&nvmem->dev, "Registering nvmem device %s\n", config->name);
+ 
+ 	rval = device_add(&nvmem->dev);
+ 	if (rval)
+-		goto err_remove_cells;
++		goto err_remove_compat;
+ 
+ 	rval = nvmem_populate_layout(nvmem);
+ 	if (rval)
+@@ -1034,8 +1034,7 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
+ #endif
+ err_remove_dev:
+ 	device_del(&nvmem->dev);
+-err_remove_cells:
+-	nvmem_device_remove_all_cells(nvmem);
++err_remove_compat:
+ 	nvmem_sysfs_remove_compat(nvmem);
+ err_put_device:
+ 	put_device(&nvmem->dev);
+@@ -1044,21 +1043,6 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
+ }
+ EXPORT_SYMBOL_GPL(nvmem_register);
+ 
+-static void nvmem_device_release(struct kref *kref)
+-{
+-	struct nvmem_device *nvmem;
+-
+-	nvmem = container_of(kref, struct nvmem_device, refcnt);
+-
+-	blocking_notifier_call_chain(&nvmem_notifier, NVMEM_REMOVE, nvmem);
+-
+-	nvmem_sysfs_remove_compat(nvmem);
+-
+-	nvmem_device_remove_all_cells(nvmem);
+-	nvmem_destroy_layout(nvmem);
+-	device_unregister(&nvmem->dev);
+-}
+-
+ /**
+  * nvmem_unregister() - Unregister previously registered nvmem device
+  *
+@@ -1066,8 +1050,15 @@ static void nvmem_device_release(struct kref *kref)
+  */
+ void nvmem_unregister(struct nvmem_device *nvmem)
+ {
+-	if (nvmem)
+-		kref_put(&nvmem->refcnt, nvmem_device_release);
++	if (!nvmem)
++		return;
++
++	blocking_notifier_call_chain(&nvmem_notifier, NVMEM_REMOVE, nvmem);
++
++	nvmem_sysfs_remove_compat(nvmem);
++	nvmem_destroy_layout(nvmem);
++
++	device_unregister(&nvmem->dev);
+ }
+ EXPORT_SYMBOL_GPL(nvmem_unregister);
+ 
+@@ -1128,8 +1119,6 @@ static struct nvmem_device *nvmem_device_match(void *data,
+ 		return ERR_PTR(-EINVAL);
+ 	}
+ 
+-	kref_get(&nvmem->refcnt);
+-
+ 	return nvmem;
+ }
+ 
+@@ -1245,9 +1234,8 @@ EXPORT_SYMBOL_GPL(devm_nvmem_device_put);
+  */
+ void nvmem_device_put(struct nvmem_device *nvmem)
+ {
+-	put_device(&nvmem->dev);
+ 	module_put(nvmem->owner);
+-	kref_put(&nvmem->refcnt, nvmem_device_release);
++	put_device(&nvmem->dev);
+ }
+ EXPORT_SYMBOL_GPL(nvmem_device_put);
+ 
+diff --git a/drivers/nvmem/internals.h b/drivers/nvmem/internals.h
+index 4e610deeaa7b3..2c3645a272727 100644
+--- a/drivers/nvmem/internals.h
++++ b/drivers/nvmem/internals.h
+@@ -19,7 +19,6 @@ struct nvmem_device {
+ 	int			stride;
+ 	int			word_size;
+ 	int			id;
+-	struct kref		refcnt;
+ 	size_t			size;
+ 	bool			read_only;
+ 	bool			root_only;
+-- 
+2.53.0
+
