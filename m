@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506962;
-	b=XE+C1uo1XBtPREHjumO03c8LDF9dqXhCMxgpj87ByqgZAkNK5rjEVikoQICtIWN2DvK9
-	 /8u9+C194nIzRxUDnjTjzyCB30iAeXBbF+VSskXeRcD+LmJSR797oxZbyfFtra9Yzv2As
-	 SH4f3lMQ65N4bEr6xpmHMTSu9Nxrfc5hahjRyCKhjRoteBZDaG+J8j6InvIzGJYl21dGa
-	 y3J76K1JPoQHVjafsmb6jBDk6gVlQg40VUEDp8XKSfV/eiHcIMQxhvem6vj1eY6DKKj6d
-	 +sSPjaFyUVZ9PQDeGYhnMQnOeozUEIPTNRwsVIO1DqIluQSbnrvuHkoNpEootQnH9OQ==
+	t=1797506974;
+	b=YrKMdQ/9/26oa5ZYoi9YU35QuvxTnwYLlAA7pVfovqSrtQ00pFWC0x7Z8HfGUXQvu5kq
+	 5WhpOAsKpfSTYHzcI0elUfeEZj3mFE6FfVeR7A2TDos1aKBbhmk4gpN/4Qbm+cauiW3Lz
+	 Ew60/HL0XrTmIUkmj6Jf3/XA65cqTvOeXFzA+l1y1IwpgZzaqsJqaGvHrZA5WAktPMO9K
+	 VKBuaZgsa2ufwseLmhcDLAVf7hP8pX4pbYMSxSlXI6j4uzIa5D91VoQx5ISD4eIyF82Nl
+	 OjECwGlOLYf7WvUo3WtO3pKTnVBT+B76N67oi+mniL3TeAvoidTDoNQBMevSu9oisOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506974;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
 	 To:Cc:Subject:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=ZTQVfm7D+1wWreuj4XEbAzvnW0qUuX3JEpbl4KkHV0k=;
-	b=zYLYKWUpoL2fyoT5n4jtejRLP7p2iiY3U5svkWfmOcTb5VEmyPVaEYTkcijdyU96BxIA
-	 SLEgjcUy2RVE+30Vh6PkcbK3j1PnPsRedlVS7s3D3Rt76vg001yXEG61aT2Bg2eW0mPUw
-	 +1rskIkWwg/+wLcbilzQWqmmnKfzmlPhkS2fgd+0WdDW4I76qrOf+RjHBZ3VNZVVbik1n
-	 96kRm5ZyuHtriHiN1+WJoMkthfpt5QVl5rGjdNMunLJIqv9/b0W2fdYJ+NULzhDHn7yKI
-	 MTiZR7sLGDjt9NuZA1fsYR4hvw/JQ0FD+fUt+ABF2aTqbp18McxOApQpRA8Xm4TfLOg==
+	bh=FbEmBxltZGOJf2gby9Xo4vCuiRF7JEIAQjTIWNVZFks=;
+	b=Bd7hBZpNaUUMnLYrKVpYWCahMKYM/b5VUPO5U6hkv3y2ZY68/bhj+CFQdLy41YvsnTMa
+	 EOGQN475a7H3GbmdWIOvuE8TzHKZHkRTKqVp1+QPMYFj7nuK5cyQBfojpS0zjcb8BBKjj
+	 S/91M/TOMyHpumrqPOPj9/cqAJyoq5ji0gkp3JoZ6jNW4aI6URuoOF/kXqHaVTjBozb3p
+	 Lw1cPd3uuaBN/cDsjO0mTC0sAfKgYGu5vnoCEKnA5+UXleqGyvI7XI0rcFHJQiQiD/U9V
+	 3WM6zPDwyz5mWhd6PIpzGxvgrSvK+iNJOJYP8Xndcp30ApvrfT0iMtzXpeX4X49N2ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lwF784A4;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EvZDzEBM;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E599606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:29:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E599606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B4F2606A32C
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:29:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B4F2606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lwF784A4
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso461342f8f.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 03:29:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EvZDzEBM
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so8772205e9.0
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 03:29:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797506961; x=1798111761; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797506972; x=1798111772; darn=vger.kernel.org;
         h=mime-version:content-transfer-encoding:content-type:subject:cc:to
          :from:date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ZTQVfm7D+1wWreuj4XEbAzvnW0qUuX3JEpbl4KkHV0k=;
-        b=lwF784A4G6PhTyIbtGP015MLpiopayY0WjK2HcgYB0jgeP6KL6l+UI3BhYwi/uey0R
-         2t8dEWlU4I2loapifrZbKe7xV8XmI0iSKeUny3GWoJIG6jvU6YxxA6TMJQGDl+YNGjet
-         oBZDb5Ef3g7seG09Xmu2puOQ/zN9ppdfaZfR3/vxBW59hCH2tNAxFS+mBkDIL+yGvra1
-         yjLr5JULmdYUcNprWrfj2AGu+d80WbqSMFvqS4mw3ZAIYXpTodrJ8SHv7EOEipi2LtsA
-         sYAU/F5w147S69IXYXwLJQr2bedYipSDKLf0GgVyTYEEBA6gdJZVtci1QnUsvGmux5e7
-         /dXw==
+        bh=FbEmBxltZGOJf2gby9Xo4vCuiRF7JEIAQjTIWNVZFks=;
+        b=EvZDzEBMFhY/PcXJEOBXdG1/k6ZeaWQmsLrQMBPcjaq0KXRtL8f1IVq37snk6NZX0l
+         dYNBOQB3wfhrwPDnmCAuB6wJnukHDtEv+Apaj4chI45CQaRzL++Q1X5yo4FgbT+dbQIv
+         D7RlrZENESGbCd+JR0NGS2tM2dJpypfvrQg3T7HZrzLcck4Aa+JwsLfjaXfMMqzOwawS
+         IGIpfkPfv+ZNFD+NRBp5YlMpDL2nt58SzH52tjLe05CrKskKwH5vEke87SwYVGVuLbMs
+         LCjCBfEX/Tp0F/aJPf/Qg9eXRQGUiHioPFqYSBShPVfHQARQ0u7BFC1Y3l/cCGxn8KHe
+         V17Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797506961; x=1798111761;
+        d=1e100.net; s=20260707; t=1797506972; x=1798111772;
         h=mime-version:content-transfer-encoding:content-type:subject:cc:to
          :from:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=ZTQVfm7D+1wWreuj4XEbAzvnW0qUuX3JEpbl4KkHV0k=;
-        b=QJgGLiW81wY6P3Pu5+5lOuBvJKkVAdwZ+tGGgkYeCFUVg3cFCuHVLoNX5kAbjA+npZ
-         zu+UQ+/1ZiRU+Do1bJvI3S8OVgR7gTHlWjhu6dmZQ6ooGGG9U7ZtgpDwZsVFXkccWgmr
-         6/cj0LHaGZHR5dkGTutmHfI1L77RUqneYT+3GomdsFwfC40SxbEEJQ4l4yD7G9e4NMvO
-         OkZsE//MEIJRSuViZaGp41vfot+V1YW8v/IbgjiVvGepnN0JyepB0FbMo5Xh7RKUMb4e
-         lThF6fWydkD/YB6+aaWjwnlA1hE7iuwJdNleq6w5KSqRtHq62yOmtYa7D1fHTC7nTV7H
-         GvHA==
-X-Gm-Message-State: AB4q+uFLSFWP+jqkY1G274TKM1BMtxHjDZoxsXL+7bBS+6Q+SjMiRKid
-	q4rTMO4biRJ7lsQB2gcimqA4fvP19zYwMr+jCZ5PGlv4Y2pNtzTrGxSC
-X-Gm-Gg: AZFdTZd7avtOR2awhhGvB6abZcXgJ6YfVlIe0mSIAfOH3s3vJzC1WiSjiuXypjpTVcL
-	F8gcq0bPt1xevo9XY8Fk7k2TXl0SViMcT+/I8ogwWyg4X5sbibpV+aa9SzFVGoP3JblDF7gvtJ2
-	QwlyDqXKDgIC1/HxDjLSkPxqwx8CC2qmP2DnG1vMdGRnd7EbtJd2BZeObYmF5lemAKoSH40NMvf
-	nUBmO8BA1079ANtFaKv1dwS2Xs4cvcS1+zUNYBmVCFZRWd9SZxYD3xVJSCjRVFdpPD7URG8+iSo
-	HFbthzED4hT3krr2m6ZZMhy5X0H9c8WSb4bIc4VmGQ8VaigfiSOapuPIy4YAqb91h7M734XWFyB
-	z6C3ZopZqYfWe8bR9gQu0ytgck+eq9aS91hqHZzIW4A2M2iZMe3PJ0zTcOqpFD60RrHcVGnKXfO
-	qRCJm+RXMNIjaJVudEZTle06f08JmsSM1pmJf4hsSk6rrD5tfwxAG+8qThTf2hIxcmyNpbaWlNs
-	W/Z02aOdr+rzgP/qIiNWgLXlLPU+skltXVimCnw+4vYNNCquxiEz3uLFm+SLPnEebPZLpRufP0H
-	bf1xyqKwVgHQaDxnQ5d9mL0PIvGcExAiwZaMCmNXFJd7mkZ1yBR1Cg==
-X-Received: by 2002:a05:6000:40ce:b0:4cc:2387:f571 with SMTP id ffacd0b85a97d-4ec1f1aa5c9mr3109667f8f.36.1797506960741;
-        Thu, 17 Dec 2026 03:29:20 -0800 (PST)
+        bh=FbEmBxltZGOJf2gby9Xo4vCuiRF7JEIAQjTIWNVZFks=;
+        b=1ZL1J3v3OtDUEQtsczW8CymxtMyqOCT1DX/2w7VKMRaPgwQFJ9tzwuX/sAD8mG5gjL
+         IvSEvgqEWzgwRE7FPsIWZTTDJc6bB50wtZkeYptq7OOyB7TT2Cc3bH0OlFCQMLpj2D31
+         /wAz08Z65Sn+9ZIGgtUaKDZq2U5MfosuqYnWoHOSQrsmc83V96WvKTIwgmOhBDjlZwXE
+         W5eIjbbG4DyLZQVVLphTlYiAnTjNw1W/Byi+/nfrak1DJp9mV1eOrX2UYn57T42cJcXS
+         Wt8Wv97hmmPBNNCM0T0e4oN2LQxG21Ci/ZQL5f6uBF2F9FrT2KqPq5FMyyOrcqEWElTm
+         J9hg==
+X-Gm-Message-State: AB4q+uGpS176dD7VNGq/leayhxg/EJAv4VEWu+lmi/crCtifzkec5o9v
+	tmPKTB0RiHyWfBzr9Ykp72p2MUFqzSVh/ZSZOaFGFQs0V9yf1zwzUB+kVyCljo8h8EQ=
+X-Gm-Gg: AZFdTZfYwndyVNQGmPfNOfC1jDzRFlK1yzgkYdhjnggvZCsYj+MjQmlyLxOnth/fpAn
+	Je8McCqOpqkBCRXo/2F+Bj8OF00C+62o48SuMjBjGr10Hf2wgkqDYuXHdZmPNlrPyPnXm8OBzW4
+	biwJu9RTSL2mP+CvB33wx4k3LK141OioMAyQKBTLrGICFZZSamCgIVb0zIe4X3HiVS26L9VFv7I
+	KSA2UXZjo23NymcUpxfuD9lKCjX9W4RAwU43g+TP3m2ThMstWEfoiqnLMYgW1Q6BYDU63j+MWAW
+	HsicWKHOUVosAXWe1FS3LI8MHrDdPvK6qmdHC8W2jKyTnR6PaEFKs+SrHMBHFFi0Ue/CPZEfFD2
+	Yg+rb+QQUIBxm6KNnpmRz1knGeDA8+XVEPIJh6CPU3WQcLCiLEVGXELYl+neoFI3cvo2J8GPqMM
+	LZQnj0++YQXfLqUYwi0pZS7rAqtmbhj+MfqtfBf/cmUPnNJeAErI5p5RYwrFHX6vJq9YK8Di39B
+	VqzcEIoHcqitETgy4ajMPPugGIKcn7CYfmUK3ioutnSmlGuyH3Z+Q6ObeQYXRBI4tK6bDSLoNZc
+	HWbRCqiAEKFyFMZ6rKJQGQlp5ISoYeAQedKucu52BOAb4DqWgqbeZg==
+X-Received: by 2002:a05:600c:430b:b0:4bc:1cc8:9500 with SMTP id 5b1f17b1804b1-4bd9901d5abmr43657305e9.15.1797506971795;
+        Thu, 17 Dec 2026 03:29:31 -0800 (PST)
 Received: from SurHub.localdomain ([196.188.114.14])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e60bsm11619681f8f.11.2026.12.17.03.29.19
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e530sm13041074f8f.10.2026.12.17.03.29.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 03:29:20 -0800 (PST)
-Message-ID: <6b23c790.6be96c63.2c29a2.8ef8@mx.google.com>
-Date: Thu, 17 Dec 2026 03:29:20 -0800 (PST)
+        Thu, 17 Dec 2026 03:29:31 -0800 (PST)
+Message-ID: <6b23c79b.a80d427c.33aff9.0125@mx.google.com>
+Date: Thu, 17 Dec 2026 03:29:31 -0800 (PST)
 From: Abdifatah Suruur <suruurism@gmail.com>
-To: xen-devel@lists.xenproject.org, linux-kernel@vger.kernel.org
+To: linux-kernel@vger.kernel.org, trivial@kernel.org
 Cc: stable@vger.kernel.org
-Subject: [PATCH] xen/gntdev: prevent private mappings from becoming writable
+Subject: [PATCH] char: uv_mmtimer: prevent read-only mmtimer mapping from
+ becoming writable
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: stable@vger.kernel.org
@@ -94,39 +95,35 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-gntdev_mmap() rejects writable private (non-shared) mappings of foreign
-grant pages, because a private writable mapping takes the COW path on
-pages that have no proper struct-page backing.  However, VM_MAYWRITE is
-left set, so userspace can map the grant read-only and then upgrade the
-mapping to writable with mprotect(), hitting the same COW path the
-check was written to prevent.
+uv_mmtimer_mmap() rejects writable mappings of the system-wide mmtimer
+register page, but leaves VM_MAYWRITE set.  Userspace can map the page
+read-only and then upgrade the mapping to writable with mprotect(),
+after which it can write to the shared RTC registers.
 
-Clear VM_MAYWRITE for private mappings, as i915 does for its read-only
+Clear VM_MAYWRITE on the read-only path, as i915 does for its read-only
 objects and as fixed in drm/vc4 (CVE-2026-68445) and drm/panthor
 (CVE-2024-53071) and ptp: vmclock (commit
 a5edadbae57e2298a56cf7a4e774a027905a331f).
 
-Fixes: ab31523c2fcac ("xen/gntdev: allow usermode to map granted pages")
+Fixes: fbd8ae106850b ("char: add SGI UV mmtimer driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
 
 ---
-diff --git a/drivers/xen/gntdev.c b/drivers/xen/gntdev.c
-index 1dcc4675580ed..b71f5bae25b63 100644
---- a/drivers/xen/gntdev.c
-+++ b/drivers/xen/gntdev.c
-@@ -1066,6 +1066,13 @@ static int gntdev_mmap(struct file *flip, struct vm_ar=
-ea_struct *vma)
- 	if ((vma->vm_flags & VM_WRITE) && !(vma->vm_flags & VM_SHARED))
-  		return -EINVAL;
+--- a/drivers/char/uv_mmtimer.c b/drivers/char/uv_mmtimer.c
+--- a/drivers/char/uv_mmtimer.c
++++ b/drivers/char/uv_mmtimer.c
+@@ -154,6 +154,13 @@ static int uv_mmtimer_mmap(struct file *file, struct vm_=
+area_struct *vma)
+ 	if (vma->vm_flags & VM_WRITE)
+  		return -EPERM;
  =20
 	/*
-	 * Private mappings of foreign grant pages must never become
-	 * writable: they would take the COW path on granted pages.
+	 * The mmtimer page is a system-wide read-only register page.
+	 * Prevent the mapping from being upgraded to writable with
+	 * mprotect().
 	 */
-	if (!(vma->vm_flags & VM_SHARED))
-		vm_flags_clear(vma, VM_MAYWRITE);
+	vm_flags_clear(vma, VM_MAYWRITE);
 
-	pr_debug("map %d+%d at %lx (pgoff %lx)
-",
-		 index, count, vma->vm_start, vma->vm_pgoff);
+	if (PAGE_SIZE > (1 << 16))
+		return -ENOSYS;
