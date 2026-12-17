@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797489405;
-	b=iJj5OwMpOQaVMpdb2jC22eofQ1jtat+pwJwjBhkqt3smYZgrS5yYB1l3og6wXCFnlUfg
-	 EzqhUogmnxyw0XsAe05OLZiqWrWjSFDNMwtTrGz8dR4Po9gVDjPgld0IBVuUL2+qFSxKd
-	 +ISl5Rcr91xnXdRx3xLQFI0Z+Oyy8UalpDsvhyNsM+ds3dNbT/gKoFjueuJH4G7wGaJ+t
-	 7tUHlpyqlPqz9wSV2btdlyz/q9N3NDhxRFztkqcz9Jo9pcZr+T01xZhkJpHLbrmRcNy05
-	 8P7ce3Y7bKFZaeVJJiw/rZzd1hZJZKQDzYw11ps6Prh4cL5AwJ4vSLz3Nkp24dvIHEg==
+	t=1797489780;
+	b=EtLYcEFKE6R4e4UMV4ZjUqHD9DOZOVzlIAV/UqTQ+k4s70idgAOPs5RD2tl9OYVOClaP
+	 DIqCI3zIb95ip2IMV+3TEPdwVPhIilliMyx2xJb0xO6x+ZamgAVdCN5sUNVGqvn/Nh4HB
+	 s0ipbQNRV401prDPPBRXUWLv3ldsu5JV/DCsybRJ/9W61jiDLnfnvLUtvtokEZwGqNplQ
+	 pWMxnrRnnLHjJT85gGpjko+ScCz2uqBI1z32pN8M6kdTT7pqPn1UTC9xBXx3NDwq0ePSx
+	 TT73E2pmAaMwmVB0S+oi8JtcO8Ipx6UbPY6PgiGAoP3fWVgnWusN64pPjVi3YnEa+Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797489405;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Yz37wpUGd3SA2JPpccp+5RGOCNjE2Dnul+bSGFWC/60=;
-	b=y19kgG92oVIp4+Ygg+jIvL4M4RTL7BrGrDSXNdeoGUMp7MTk8Z4gTLfR01NRVH+BTDVw
-	 DjP+NGIp6bypSLscDQG6j5uyvEquvX+zmOKEQfZopMBBB0zzsxNDfc0qLol1p3w8YYG06
-	 i/6ya6Ea7g1o+H3HxJI5Tx6uSEI4ylQqDVs33xNQRnY3fKKGeNWHSnWe8ZNJb7Ud7MMyF
-	 pUoks9ZYSixRw+EorvH9tM5ktQs0bsg0QTwW9YxgfCTAVODoE6FfmWyrlzJTp83cSLAaS
-	 eYK41LJ53yCYZ7NZRhHKYt8ShBkf7JK1LcfxGjXi2plqqXJERRbBSIJZlxKUKoUMDZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797489780;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=oDZX3Ab2zOkehlA5xerrvluDiIHD9zJYQK303VACOik=;
+	b=HY/MaUlRPS3p0KDhCoOQEl7WKRwFvYom32yyNjlIgNceWB4IE3PN9y1EisbYbIJvf78v
+	 LolLa6uMLLw8LdQoSthmSrTHjzCrmEHB6GeJlBuhlK0VyjEFMzS6pXYxjkrJmGjWzxQ7T
+	 TIjKRzf2pkchTPzyCsWSqc+F53YIGYSn/M1UFH4j5kcDNXYHspWRBU4VrVTVligDWQC8a
+	 d2L7tYSWfovNFci+vDnwo21Qg7Chs5HT+AmYiM7H6YrGBKandQ14cpNVYVy3xzSv64uQe
+	 U1/vi0YsqY1SrxxgEsLV6+x1qzu80BPAMnGc2zQvCGOObki7cPiuj1pv4XE5pcsBnnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=kVJpckSi;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXdkqaVN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6ACA606A331
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 06:36:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6ACA606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94F4A606A320;
+	Thu, 17 Dec 2026 06:43:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=kVJpckSi
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so3849415e9.3
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 22:36:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797489403; x=1798094203; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Yz37wpUGd3SA2JPpccp+5RGOCNjE2Dnul+bSGFWC/60=;
-        b=kVJpckSiTpNgw7jS7aRTX2eV4AV1t+CJpvwqRkYK55v6i6Vvk1Qv+7UNvybmKeRFcd
-         qjaykCqpHm13l2yW4wQrPii8Jww748MvR4BQmGUfzTrNAN5HJ0ht+PvodHA3tGvGhvUH
-         vQqfXvmVjTx5qsIq/dRrCFgFITQ7AH5d+kTHfj702yAjBl/7u4xDr5/37Kgjjqt8Bn28
-         0r/2ZcryNAI465F0cWk91Cutsl0+O4C8l8g1j/JQjpewWaUCUpBcaE81ZkqbKQhpIKEE
-         HKZKzLHV3DLs5n73skNSHPcEo2xXdtaHCzt+Qfu2qTNB0DiXRps6Ss9EGYBgyRPX2aZX
-         uRAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797489403; x=1798094203;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Yz37wpUGd3SA2JPpccp+5RGOCNjE2Dnul+bSGFWC/60=;
-        b=t0CZ5JTlkj0yxirsN3yiBKR7Q/Zq6RLJPG1zDR5+HUbJDEnsWplq00dpMypV/0QNvl
-         lulilkTrwgm+jsNZHWoJ7cF8tK0ck4CP/BV8qMU/9Qpe5+0cLl5fr6UE2hUUuOl64MMk
-         c9Pf+/5ordxbNsIhU7iAWD095QTnuc2zWz9vnr45BWqqWJx1Uei0s5n+fKAck0+NKvUv
-         gLnRX7TViJ9kZTt2b2a/AJo2DGalrY8O1BY+/I/6uzXaV1ojTpccJr2QM8KLc5mHulbT
-         LyY1OfBJ2U+yjyQfkup+5w8w9zo3y6m79JrDXz5qfthPPcra7auP3rS/NJf+WtQOuq7N
-         vLsw==
-X-Forwarded-Encrypted: i=1; AL+hErGAbcpwwcpE+KKXhcnHLNZNrrV8Im+08wJEKSHKROYLDA0LKoUXXaib4pn9s9skgemMTzTG8S4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHJ/1w3mlKM8e1Rvz+aXUgOpyjAwexhwNvz7L3n1XCR6p0u2G3H
-	qeBNgPQjoWDTfoWfDp8n0/xAIGYs4ldRfHvSNjnxj3bDhj9moPmE2lI=
-X-Gm-Gg: AZFdTZfAN6OmXwAnxnk1Bp1vanO8qf3C5ND9lUIvwVtrIF39wmPE/ZADItLp7c5Egyk
-	RYvwbP+J+yYT4z8v+rHBl+jwOvRcfZMA5cr99mu4pIF9Xj25cosAEMVLQFoxM0CBXA6bjsbf6XM
-	rniYzi6zkv96B9zxN+bRemZ/TKCx4RltHwNWEEvLYo6s2ChWCT9EsGTZou2tG7W1pEOWwfo6JpW
-	EGzjEBPetJpLI/bGZSMJ21yRg1WMt8AFqeK0IanNA+a8YvhHH7tg+CSuBxWP6PJne+7M1VKOQ+F
-	xCZ9I8h4ssc/eSrMlMUyd2QDSIj0m+3XABtHl8y8xICFv7vPKKyxnX4fKmJuaAIpr3ssStp9scZ
-	D5gXkNR8rvwcNntkfMFe6v3oIvlgzlc51P9tZJnMG+o823e5ZISgndkriWd9MvaLVK/4hOwlzoz
-	fpbT36eMSHAPleLvc6T1vzkjs9HH8vMk46tTdDbhCj+u+zWijzXxqYHrSHWhOx06HemMlRXVeSs
-	m91HWPyZsR/lPch8EGMBw+13p1J1ettLcJi6dBN8AQEcgKVsKdSKHeY75kPQdbOAVax+RKKV2eW
-	vCSww3v9qqnqASUmz0XjJxc3+8H0kVrP0mcjJg12MTP73cgXbwaEnq/j948JJwMmDbA9zRywmRM
-	l30sjd4UzUHoPP4BZRk7WEsrq
-X-Received: by 2002:a05:600c:1d02:b0:4bc:2e89:8cfb with SMTP id 5b1f17b1804b1-4bd9df4516emr13859875e9.2.1797489402723;
-        Wed, 16 Dec 2026 22:36:42 -0800 (PST)
-Received: from [192.168.1.3] (p5b2b4153.dip0.t-ipconnect.de. [91.43.65.83])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41d11dsm12585954f8f.44.2026.12.16.22.36.41
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 22:36:42 -0800 (PST)
-Message-ID: <c9a994eb-4858-42b7-b09f-c6604bc76271@googlemail.com>
-Date: Thu, 17 Dec 2026 07:36:41 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nXdkqaVN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A80C1F00936;
+	Thu, 17 Dec 2026 06:42:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797489780;
+	bh=oDZX3Ab2zOkehlA5xerrvluDiIHD9zJYQK303VACOik=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nXdkqaVN/JLnBrH6kbxOED76QvxqYEs/SijPmX5u7T8+wZQ/J+gpn7mw6sOA4HJf3
+	 axUCupxUgpRbJbZTmo1BSv7RTPw9hUGKEAiLYL67rQxi03+csUTpTcJAiKs9/7it8D
+	 GWw7nkTZZfB40hIer4BOc7ZjazHCztgMvCKlqZfSpar5C/WTsQK7kaJxNOe9VX1fFa
+	 Ey09JJR/VAyGUkslClaSufx/nNuYpz9dj6VBuOTOFRbv6mFzCPy4/LRg4jnj79tICv
+	 4hh42+R2UQOV0OBP4BZWZXhh+TnPGNl2BMTJxv+USqxasLe5uunYR9YuclWKWqfxEJ
+	 Q3RBWoWbR18Eg==
+Date: Thu, 17 Dec 2026 12:12:52 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Ben Cressey <ben@cressey.dev>
+Cc: Vinod Koul <vkoul@kernel.org>, Nathan Chancellor <nathan@kernel.org>, 
+	Kees Cook <kees@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+	linux-phy@lists.infradead.org, llvm@lists.linux.dev, linux-hardening@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] phy: cadence: Sierra: Assign .num before accessing .hws
+Message-ID: <ayOEVnTrrTyoLMN4@debian>
+References: <20261203-phy-sierra-count-order-v1-1-eb023a382fdc@cressey.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,43 +61,31 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
-Content-Language: de-DE
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261216145305.510565757@linuxfoundation.org>
-From: Peter Schneider <pschneider1968@googlemail.com>
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261203-phy-sierra-count-order-v1-1-eb023a382fdc@cressey.dev>
 
-Am 16.12.2026 um 15:41 schrieb Greg Kroah-Hartman:
-> This is the start of the stable review cycle for the 6.12.123 release.
-> There are 747 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+On Thu, Dec 03, 2026 at 04:08:56PM -0800, Ben Cressey wrote:
+> hws[] is annotated with __counted_by(num), but
+> cdns_sierra_clk_register() sets num after its helpers have filled the
+> array. The count is still zero with Clang 20 and 21, where
+> devm_kzalloc_flex() does not set it, and on v6.6 to v7.3, which use
+> devm_kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS reports
+> the accesses and CONFIG_UBSAN_TRAP makes the first one trap during
+> probe.
+> 
+> Set num in cdns_sierra_phy_probe(), after the allocation.
+> 
+> Found by an LLM-assisted check of __counted_by users.
+> 
+> Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ben Cressey <ben@cressey.dev>
 
-Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-Tested-by: Peter Schneider <pschneider1968@googlemail.com>
-
-
-Beste Grüße,
-Peter Schneider
+- Mani
 
 -- 
-Climb the mountain not to plant your flag, but to embrace the challenge,
-enjoy the air and behold the view. Climb it so you can see the world,
-not so the world can see you.                    -- David McCullough Jr.
-
-OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
-Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
+மணிவண்ணன் சதாசிவம்
