@@ -1,67 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524853;
-	b=KhEdkJhI2otnElXE92X9WP0ztzxFRdTSBXF2azz4Xwz9P4UgZd90ZS4hUwTcFoR9C4mq
-	 A9rU2wBGkUCZ04nJWhiAnXQCfe0VuEZQZn4L/Ngfz9244EqG25KWKF7TVss1j/gQF3M1E
-	 NTlMWSGf7+ff6q0tH8SrArVVYhY5RHacmDQMpozNcNzD8Urc4BxwcJyH7EqakWQtZP+LO
-	 OczrcwO+usc5FIGQKB8mXuU5EiusU6ou5mA8XnwRHrRJ9Gz8mbi6tzKfdTFUlfkzV2UMe
-	 LPH7Zf2K2NrBaOdlsMc/Byb07vcBHpI2MH+8kgkWF0IY/6bH/OQwpak336CdjgnNKDw==
+	t=1797524936;
+	b=FmsSDVUsjIIgpKqYYJNHS5si8JPc2JInfMkzl3TpPZevZy7A1rI/bQhnpKXehSMSq6+U
+	 pR/AFJwkIhefORpTLkq3LcRqSqLqpWxa0k46nOzPCPORqFmHqO0PDFVg339DAKms9K+Cy
+	 6awVI1Y9CGj4d+XHE6Q5E6NyuIpZ49/lZIsk1uQhGtixlyc3/n2+6qQ+xpDEDdL8fpqBt
+	 pY/gCJHo+8nOl+jybSxqiGUC2v+jpDhyyBLE2OSfyNZcx1yU6ZRSF5u/Z5I/AoZ5LjzM8
+	 8xLA7dkquDzVppDb9KGCLmbmt4HRnWECnjMUHLI0e94P8oNdOA3A4fKm1cDNjtUyRMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524853;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wRY8S65yQtl1dyToZvJ7cE2zPL5YztsXGXr8tppKcN4=;
-	b=vaXG4LE+vMzO8GWLhqu8fudR8ocb8Ucs5or4X+iQ6IUdCmyOEgUn8pywAQi5RIoKYURl
-	 7HBeQmUvnC2t5SJOgfLSq5rrZTOmOeTpuIW/QHKvU7aHW28T+Px0Q3gCpgjyibqpJp+Ge
-	 XVnpEkLuc14Ag7K7QAwoFIZ2LIzoeo8eTmExcRpxYh75uJBJOWZMU1QBun0MWKdBUtZNL
-	 zAq6rXUGD/WvzbYmjfOIMdbvBEJ/4yAzYgzbjFzJFKcQl6amhSQTUujX9pkVt3U+zB63l
-	 LTgZQGMe0WmbdRVmHTU7UO4akhioLuje91OQy+VxINJm/u5fJmCuSQcXYSn9C8hO2oA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524936;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=VJwQCkSDi2QfAyB84Hvb/qVYZdgZuwnbgOUdh547JSg=;
+	b=NbPoP/gUolhGW/yXAnc0YxALicJVx2KQ2OfIna1IlqJi554Kith+UitXaR0x1cdO3J7V
+	 +7PyrhfOQUqyX1eSLSX9DAdGIuSpaHWCHNmqApA+gxG/uMdoMxx1Wg3Ia5KO4FCEW/KDg
+	 d8g05fZwqSbUS4wcaQvomdCI9k5RQI91zTUlnwtQ0Cu/BGZgbZyscKclVNZ20J1DVTn5K
+	 pI1RM8N7w7XPR+yJyn5Y234rhTl5VqJED4o9qBhhmU5DZfUWp8iVTi2sVHdeNfsrQ3mdF
+	 OqfuajUwC9KPyngmCSBTiYYAZeqVrQv1/0MH97neMtaaLQS9XtPGmV5sitH4ZyZXE3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBUDu9BR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="JV2UG/Gd";
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89375606A323;
-	Thu, 17 Dec 2026 16:27:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA1D2606A32E;
+	Thu, 17 Dec 2026 16:28:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA1D2606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBUDu9BR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A79AC1F000DB;
-	Thu, 17 Dec 2026 16:27:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524853;
-	bh=wRY8S65yQtl1dyToZvJ7cE2zPL5YztsXGXr8tppKcN4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TBUDu9BR9ssngCm6ZsA32SG5nIqiDXrfPsVQLvwMuI94m7LTTmubaagYTJmbMaKdn
-	 6vmPoG/JsFkaLoXLQbgE1JyDz83o8frAj6SKvnCAQPItPz0XL1xfxaVPWXbNqdQf9S
-	 ZLNAwHG7jsVF/vtvOk+4zIeyfblmF9a3BgxxAltuzyyMtPDfxF8wxAukDCxePEIQLp
-	 w8BKZzYjSyPYDF9uI1TmsunjHyDJgPIdkkjw1dUYKI8cYo9J3EBOBwSJDFMw/1TSkJ
-	 Z5HwzIt8whk1B9sTRWs5uQZhM4C/DioG0JetOeX//nFSFkNHYHHbdc5RRQFqUOt6LD
-	 n/UWw7JBt4RAw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Pengfei Li <pengfei.li_1@nxp.com>,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 5/5] thermal/drivers/imx91: Return -EAGAIN when disabled in imx91_tmu_get_temp()
-Date: Thu, 17 Dec 2026 16:25:34 +0000
-Message-ID: <20261217162622.3203486-6-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261217162622.3203486-1-lee@kernel.org>
-References: <20261217162622.3203486-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JV2UG/Gd
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 4813C4E41A03;
+	Thu, 17 Dec 2026 16:28:54 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1AD6260439;
+	Thu, 17 Dec 2026 16:28:54 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C6A87103C1F4C;
+	Thu, 17 Dec 2026 17:28:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797524929; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=VJwQCkSDi2QfAyB84Hvb/qVYZdgZuwnbgOUdh547JSg=;
+	b=JV2UG/GdiQtbaWDTKb4ZIztPa8N+dkdz3ZIbFly8FO79vpIzDlPcH9pWz5WsQzSm3HVKhe
+	PfteKarNW4rDxaw0BTmwJaoji4R0jLiFb50KCde5AOFEVL0mwwNuGe+cqGr3g3oPPJlTL8
+	QeEuRfrBq9PXXX08vDizgnmes+WNSjyfj4ndRlWVQdsDecFLw/CXdjfn4vF5DBcUo6XxIj
+	OCvoz2NQZyLNP/TtQ1AC+NThcvuQpSdQew9EQwLD70CcNaajyDpqBtsIm/CS2S1fRT/5il
+	3ODxENFelhVkA0/Ke8OP+47uwY8brfJ06UaV6ZCvaWzjWHwMpo+BpomQangTLg==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Yuqi Xu <xuyuqiabc@gmail.com>
+Cc: netdev@vger.kernel.org,  linux-bluetooth@vger.kernel.org,
+  linux-wpan@vger.kernel.org,  Alexander Aring <alex.aring@gmail.com>,
+  "David S. Miller" <davem@davemloft.net>,  Eric Dumazet
+ <edumazet@kernel.org>,  Jakub Kicinski <kuba@kernel.org>,  Paolo Abeni
+ <pabeni@redhat.com>,  Willem de Bruijn <willemb@google.com>,  Simon Horman
+ <horms@kernel.org>,  Marcel Holtmann <marcel@holtmann.org>,  Luiz Augusto
+ von Dentz <luiz.dentz@gmail.com>,  stable@vger.kernel.org,  Vega
+ <vega@nebusec.ai>,  Ren Wei <weir@nebusec.ai>,  xuyq21@lenovo.com
+Subject: Re: [PATCH net 1/1] 6lowpan: validate the headers used by IPHC
+ compression
+In-Reply-To: <702a3867a84661386b85220a24eb45a0f0290076.1797519720.git.xuyuqiabc@gmail.com>
+	(Yuqi Xu's message of "Mon, 14 Dec 2026 11:44:34 +0800")
+References: <cover.1797519720.git.xuyuqiabc@gmail.com>
+	<702a3867a84661386b85220a24eb45a0f0290076.1797519720.git.xuyuqiabc@gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 17 Dec 2026 17:28:43 +0100
+Message-ID: <87h5gbdg78.fsf@bootlin.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -71,84 +79,21 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-When the thermal zone is disabled via imx91_tmu_change_mode(), the TMU
-is stopped and its runtime PM reference is dropped, allowing
-imx91_tmu_runtime_suspend() to gate tmu->clk.  Subsequent temperature
-reads via thermal_zone_get_temp() (which does not check tz->mode) then
-access IMX91_TMU_DATA0 while clocks are gated, risking an imprecise
-external abort or stale data.  The same stale read can occur during the
-brief registration window before thermal_of_zone_register() enables the
-zone.
 
-Track the current thermal device mode in struct imx91_tmu (initialised
-to THERMAL_DEVICE_DISABLED in imx91_tmu_probe() and updated in
-imx91_tmu_change_mode()) and return -EAGAIN from imx91_tmu_get_temp()
-whenever the zone is not enabled.  Because change_mode() and get_temp()
-are serialised under the thermal zone lock and imx91_tmu_change_mode()
-already holds a runtime PM reference while enabled, no additional
-runtime PM calls are needed in imx91_tmu_get_temp().
+> Validate the IPv6 header with pskb_may_pull() before it is parsed, and
+> in lowpan_nhc_check_compression() require the transport header to be in
+> the linear area.  Both checks are relative to the network header, not to
+> skb->data: lowpan devices reserve hard_header_len bytes, so an AF_PACKET
+> SOCK_RAW frame reaches compression with a non-zero network offset.  Drop
+> that link header after validating the IPv6 header, so the pulls removing
+> the IPv6 and transport headers start at the network header instead of
+> removing the link header.  If the transport header is not linear, fall
 
-Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
-Closes: https://sashiko.dev/#/bug/linux-366503cb-0dfd-43b0-9c97-f75af5382e66
-Cc: stable@vger.kernel.org
-Suggested-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+May I also challenge this assumption? I believe this is not reachable
+through regular Tx path.
 
-v2 => v3:
- - Drop redundant runtime PM calls from imx91_tmu_get_temp() per Frank
-   Li, add Suggested-by, and describe disabled-zone clock gating
-   accurately in the commit message
- - Rebase onto latest linux-next
-
-v1 => v2:
- - Track tmu->mode and return -EAGAIN from imx91_tmu_get_temp() when the
-   thermal zone is disabled
-
- drivers/thermal/imx91_thermal.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
-index 081e9f812886..b5d3d5850a1d 100644
---- a/drivers/thermal/imx91_thermal.c
-+++ b/drivers/thermal/imx91_thermal.c
-@@ -78,6 +78,7 @@ struct imx91_tmu {
- 	struct clk *clk;
- 	struct device *dev;
- 	struct thermal_zone_device *tzd;
-+	enum thermal_device_mode mode;
- };
- 
- static void imx91_tmu_start(struct imx91_tmu *tmu, bool start)
-@@ -111,6 +112,9 @@ static int imx91_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
- 	struct imx91_tmu *tmu = thermal_zone_device_priv(tz);
- 	s16 data;
- 
-+	if (tmu->mode != THERMAL_DEVICE_ENABLED)
-+		return -EAGAIN;
-+
- 	/* DATA0 is 16bit signed number */
- 	data = readw_relaxed(tmu->base + IMX91_TMU_DATA0);
- 	*temp = imx91_tmu_to_mcelsius(data);
-@@ -222,6 +226,8 @@ static int imx91_tmu_change_mode(struct thermal_zone_device *tz, enum thermal_de
- 		pm_runtime_put(tmu->dev);
- 	}
- 
-+	tmu->mode = mode;
-+
- 	return 0;
- }
- 
-@@ -244,6 +250,7 @@ static int imx91_tmu_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	tmu->dev = dev;
-+	tmu->mode = THERMAL_DEVICE_DISABLED;
- 
- 	tmu->base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(tmu->base))
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+Miqu=C3=A8l
