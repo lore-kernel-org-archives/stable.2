@@ -1,96 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797522545;
-	b=jp4qvn2Mi/N8GDsWemVuwQwMA2kxjmlXPQuIWIrYfTyJfc2WPE5gJx1NH0RNNqtQdNUp
-	 bHNO2rHb480eBQxG7J+kvWlnutZpEgd/WcW8XUTeCJT2tA2Ox0/kiLtFwMRsYLYOOzMbn
-	 46UndzEYFxeTPey4WSEe7Cmcqdl/jlGeCrwZTAEoR/KH0jhGA98+cNFu6a3C5I3ft1BO0
-	 yz9zV8dnHsdoL0MC/X4yXos3DqNr8Vfk0zgh6qRMKrdqEf6w05mMht5FUzieSycjAs5Yj
-	 mjo5CxfyOPUEvJqTu/OA2ypZ769fDx0veccR+dclOkF964Hmhzy6fItVgXVIjho7Bwg==
+	t=1797522563;
+	b=V7HRJCyrL8kcSY+SC7OY/1ao37rXPPpv/YvL9Pn3Kw5RcCbjgFK9R2EkVoA44iEYk3t6
+	 pYpcg+d3AvvcIVMYZrlsUWEF9xZu5XEsNZtHelzqjQsaEYwE9687RRDkowAM3oWU3BpPW
+	 S3QIp2HyjLdQS3r8dZobCW3q5Tqzsyo30mbeskguV6lKqaar0/EOnJI/ZU/C8SNQcnEIE
+	 Jo78TXuUuMwbpZip6JBAVobh/xH4vaklWAKwgJNi7IFAA+wCAgSEFPKIEmUuiHuFfwW6A
+	 2N40+5VAx7A6bOlDiLV4s/Q8Tdd9SCDj8EqkfZkoNyFbtltZR4d9Ij9BZRbla/5oO+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797522545;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jqhuBOHlK/a5xVkqHdUX8MhIlHDAdkfsE7dzHzK00ZA=;
-	b=DvbTmpfrsX7hxWw4UsRZYbmSPN1YNvIUw7WWXfSwjj6Z6ULfvyeDJHBjxz8E9hlZayW0
-	 6QqidEAHr1jWPEtIpcKSzrlaC0S3lOfusjN4cXprBNC142ZcMUDpDhpoHqdK1ruADlnKK
-	 z5tM5uUd0uV/WLMzYwxMBUsYZbDihTKFFE03Ss5GP4ijhaRv5eTCElPjU3H4Hm2ZvUkjm
-	 kF3UCJYk759KPUHqjxEwhBtDOwgn2n4BCd0W1KAy1picHncD/qztRj1rBcRzC1Fubcat5
-	 D6jIDd275AMj4fEoj5rZEH8tp9Ok46qiRpV+LVfNHjJ2khzW+/MPiAq9xuwpi8lbL4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522563;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=NV2mjOmVOnqp/SkCWkrANRLmpiJVngQe8HnU9ZNPs6c=;
+	b=1IPZXZ3OgxibAh2ai7drK4h37riDYtPrPw4+RwtiKvFyCztHT8MXC42H3QzTjEdsGopv
+	 JxwFy/P5dY10gmVxlroKgQJM9xLU/tke3X2sS1sOJitjSYyWFq6dYzacCKu1lQFBynhfZ
+	 q2AgTBONcX5U1PixtGkdOAATVG/98hESNs02akTwxc86Aac/RcgtPfhJXgI5Hpr2JBep/
+	 QjogocXXlT59FCk/A/JbM+s7TLJ1Y+Yb2nx3N5XjWCbfbc6mWMA7LtBYM2kbYuHENIWJI
+	 UDgapXsU9TJKntqaVm60xM+52E5cRAt++Iuwkw4VA3GCeYP3vkR6tCrZ4MK4bbEE0oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AJ2D54ZU;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=HNOoLlkk;
+	arc=none smtp.remote-ip=195.10.208.51
+Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E0BC606A323
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:49:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E0BC606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ECC8606A331;
+	Thu, 17 Dec 2026 15:49:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ECC8606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AJ2D54ZU
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so5922205e9.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:49:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797522544; x=1798127344; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jqhuBOHlK/a5xVkqHdUX8MhIlHDAdkfsE7dzHzK00ZA=;
-        b=AJ2D54ZUo6WUFnWL6Y5TdLBKxNj0Q3MDSiRS1K5e1LT3ZOA6qCmBtjBOpuZvnk6MDV
-         hsxrZx1UN+/CjNu/nJRKZ0f3V1Eglao21Pbi1ptEBSK1K7CWMcD5KQpUV/FQfyD6DG/z
-         hmjx7nNVkBwnP3T+xBWFEyqHHgMP2wOQnJohntqqYooFVpy6faCn3zxr99jdTXcxufVe
-         +M5ARD9JswIuIzRNce4LuOnvUl25cQV5Gf848rsJNH6Y1o/kH9Vlrql91eSxCaakwy97
-         TCrZPksoWwjrRk3Lubyft7gZLv83CrSeqSS1VoKiIJk879bApxIWUb1Dt/TbzGC5fYnh
-         B2xQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797522544; x=1798127344;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jqhuBOHlK/a5xVkqHdUX8MhIlHDAdkfsE7dzHzK00ZA=;
-        b=dwwSKyE9Rr8wd38k1q1tghQkz1zTOU9xm+TGK9FMbNRQKmt8AzcEFlQmRP5JjYlTxd
-         u+jwBmQibRGLVFHp4PlJmu6R5kP6qsWmcr2k4JQ6jIcgHPUbzu8Zb/V3jAs8TVV4uhe7
-         tuPmwfYtnm6yMXt49dXeo9WDXvu2px5S+B6hBc9HiY2fx5OAF10AsY5waQ9Jvqtk/oJ0
-         WGGyGcZg+JyPKy9xl5uO87gmiiwbKsx/IfFkD7g2w/SqfLLQi3EPr9DLYjTUUQIJYBJr
-         35upC/GAnZw87YlE8ZtP0VVDsT1eIjTt9uuqOmA/Kv7QStMSFtD8tD2LUpZXsza4xhZ+
-         El7A==
-X-Forwarded-Encrypted: i=1; AL+hErEggO4zc3EHNfIujNR4hVQ1XVjCDvEiEa2QeqTTbZ4/dIx3LwtYiW9O1JxJw2lj7H4lBKRamNI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCoB5QJfY5TacG+Z0NJuH+8DiqM15pckbah6MGZzrjeJAeScxq
-	RH2ZVyqMqX5k8nXbESl6zvuyURbCMITWkVk0CLimxV0B/FqVNGFty1Dt
-X-Gm-Gg: AZFdTZeJ8Gq7RuIcPf+Rzwkn8JbAYJRQ1q6tNz6XpZY9eKfaGKww64qufPk74/pl2i8
-	m4ruNldz95h7pNa8ZqwO/NCIBw8YjVYZ1JbL81IYTkN/MGGgBmFKxHDzrDxuW6cQ+Df8yt2/M9I
-	xhBaBFeDmeqptTIrUE4wY8e3x/skC4FRfYDx7v4aJyTSjd9GuwJd0dIdFE1gIRXxnLqAevmewda
-	RxeWgvrq7McG80+JHTcZyQOtNnQEw99HBJdZI5cRgHQ2F6A0J3uUYg1FW6p1vSRp0yNkVyWyQD4
-	IQZw29wSxws3a9DS6V22yUGDCch/G0rlajgV7XEAvLJIWCREYr/E3ZP4ywJFVArUKxp5pagGOW1
-	nY2Z1bd6mOPCZJeIW0b/e2dWr8mS7ikN9fLHCgL229ayQs0l/g+Q9cDcbG4w3vVBqAAal0J+XK7
-	asPJGjK541WVB5mjSLrbA6eZuEco998NCtxZnZ94QheBKCKNcnN04dX8/elnHXmvWWVRgsO85mZ
-	sCvHgOed+xVtgXrnEmx++jayAU3Knu5FG4xDiSohTrcn4QTgt0ffGuu7jtlYXMpFksAcB1RW0Xc
-	Un/j/7qh9ZQdG5j6LIEVa3yNnwGFAUieHHLaVVQk+vdSVixRWkm98nOSzZReI3aGRVTdEmmRsV+
-	0/9aP4tF5
-X-Received: by 2002:a05:600c:4f4d:b0:4bd:9129:6750 with SMTP id 5b1f17b1804b1-4bd9e0dbf05mr42355955e9.23.1797522543552;
-        Thu, 17 Dec 2026 07:49:03 -0800 (PST)
-Received: from foxbook (bgt136.neoplus.adsl.tpnet.pl. [83.28.83.136])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm252936985e9.8.2026.12.17.07.49.02
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Thu, 17 Dec 2026 07:49:02 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:49:10 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Andriy Nesterenko <nesterenko.andre@gmail.com>
-Cc: mathias.nyman@linux.intel.com, linux-usb@vger.kernel.org,
- stable@vger.kernel.org, regressions@lists.linux.dev, superm1@kernel.org,
- leungantoine@gmail.com
-Subject: Re: [REGRESSION] Sony VAIO SVP13215PXB hangs at xHCI handoff on
- 6.18.67
-Message-ID: <20261217164910.7e56bb68.michal.pecio@gmail.com>
-In-Reply-To: <CAKt-kUCh+y9BeCnUE0S7j8kk9BFifVHUd-7kBRrbyGvhhxu57Q@mail.gmail.com>
-References: <CAKt-kUCh+y9BeCnUE0S7j8kk9BFifVHUd-7kBRrbyGvhhxu57Q@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=HNOoLlkk
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jqwFV4YqCzN5;
+	Thu, 17 Dec 2026 16:49:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1797522558;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=NV2mjOmVOnqp/SkCWkrANRLmpiJVngQe8HnU9ZNPs6c=;
+	b=HNOoLlkkp5zNjlQqLp8Xxl+vggxXiWu2F9vNeN4znKDOo8t5oBuCuXJqX7e2gQt94aO1a9
+	TxjyfAM3PitNd/9vCsWm3NXpV49bgf2Dh2qVm4IG3tqfEzDNEiSWj7kozfaZyz/AzX1v5A
+	3VwRw8oeF5ST5bsgia2lF/Q31O2RPYZv2ZZaQVuOkyLjyXWb0tHX8M0d+PcfYbG+TVxZx6
+	v0bCdUW7Efg7fmEoKdGI5thjAULMlMEwSWBGUKwPoqB0F9MIZtF90r0/jNfYahbBYLqhB2
+	02WiDgzK6NnBeOgRFn+vOMwKE1AqCGLmKSR/6SDOGLP8Jb8pnpWZ0V3b0rSBPQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Jedrzej Jagielski <jedrzej.jagielski@intel.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v10 2/5] igb: don't touch rings that don't exist when disabling an XSK pool
+Date: Thu, 17 Dec 2026 16:49:04 +0100
+Message-ID: <20261217154909.2455384-3-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217154909.2455384-1-antonio@mandelbit.com>
+References: <20261217154909.2455384-1-antonio@mandelbit.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -100,47 +98,115 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jqwFV4YqCzN5
 
-Hi,
+xsk_get_pool_from_qid() checks the queue id against the stack's real
+queue counts, which can be higher than the number of rings the device
+has: on 82576, enabling VFs leaves a single Tx queue while keeping two
+Rx queues. Disabling the pool of a queue bound before enabling VFs,
+e.g. queue 1, then passes a NULL Tx ring to igb_txrx_ring_disable().
 
-On Thu, 17 Dec 2026 10:16:10 -0500, Andriy Nesterenko wrote:
-> On 6.12.121 a USB Bluetooth dongle (2357:0604) in an external port is
-> never enumerated. The internal Bluetooth (0a5c:21e6, 1-1.4 behind the
-> EHCI rate-matching hub) still enumerates. The kernel log shows no USB
-> error, no handoff warning and no "HC died" message. The controllers
-> probe identically on both kernels, e.g.:
-> 
-> xhci_hcd 0000:00:14.0: hcc params 0x20007181 hci version 0x100 quirks
-> 0x000000000000b930
-> 
-> The only difference in the USB part of the boot log is that the dongle
-> line is missing on 6.12.121. On 6.12.118 it shows up on the EHCI side:
-> 
-> usb 1-1.2: new full-speed USB device number 3 using ehci-pci
-> usb 1-1.2: New USB device found, idVendor=2357, idProduct=0604, bcdDevice=
-> 2.00
+Only disable and re-enable the Tx part of the queue if it has a Tx ring,
+so that the Rx ring using the pool still stops using it.
 
-A bit odd that touching xHCI would affect EHCI, but a buggy BIOS might
-cause any sort of trouble, I guess.
+Tested with the 82576 emulated by QEMU and a zero-copy AF_XDP socket on
+queue 1: closing it after enabling a VF no longer oopses and the Rx ring
+no longer references the pool afterwards (checked with a debug print, as
+QEMU doesn't spread traffic over the PF queues with VFs), and without
+VFs queue 1 keeps receiving after the close. Not run under KASAN.
 
-> Between 6.12.118 and 6.12.121, the only changes to
-> drivers/usb/host/pci-quirks.c that I could find are:
-> 
-> 6.12.119 e93731c29f74 ("USB: pci-quirks: Release EHCI device reference")
-> 6.12.120 555040535119 ("usb: pci-quirks: always assert xHCI OS ownership")
-> 
-> Given the reports in this thread, 555040535119 looks like the more
-> likely cause, but I have not bisected or tested a revert yet.
-> 
-> Mathias, I saw your proposed patch ("usb: pci-quirks: avoid writing a
-> stale xHCI BIOS Owned bit in handoff"). This box is a home server, so I
-> cannot easily build and boot test kernels on it right now, but I can
-> boot a Debian kernel that carries a fix or a revert and report back.
+Fixes: 80f6ccf9f116 ("igb: Introduce XSK data structures and helpers")
+Cc: stable@vger.kernel.org # 6.14+
+Link: https://lore.kernel.org/netdev/20261116153041.3002666-2-antonio@mandelbit.com/
+Reviewed-by: Jedrzej Jagielski <jedrzej.jagielski@intel.com>
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+---
+v10: no changes
+v9: only about the missing Tx ring with VFs: the runtime suspended case
+is now handled by the previous patch, which comes first (Sashiko);
+dropped Janis's Reviewed-by, as the patch changed
+v8: no changes
+v7: no changes
+v6: the message and comment name the runtime suspended case instead of
+the MSI fallback, which only reaches this check with patch 4 (Sashiko);
+no code changes
+v5: the message also mentions the runtime suspended case (no code
+changes)
+v4: also handle queues with an Rx but no Tx ring, as with VFs (Sashiko):
+tear down the Rx ring and skip only the Tx part; tested with a
+zero-copy AF_XDP socket; subject was "don't disable rings that don't exist
+..."
+v3: new patch.
 
-If your distribution offers such packages, you could also test .119 and
-.120 releases to narrow down the range of suspects.
+ drivers/net/ethernet/intel/igb/igb_xsk.c | 30 ++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
 
-Regards,
-Michal
+diff --git a/drivers/net/ethernet/intel/igb/igb_xsk.c b/drivers/net/ethernet/intel/igb/igb_xsk.c
+index 39c0858..23ce4ee 100644
+--- a/drivers/net/ethernet/intel/igb/igb_xsk.c
++++ b/drivers/net/ethernet/intel/igb/igb_xsk.c
+@@ -31,15 +31,22 @@ static int igb_realloc_rx_buffer_info(struct igb_ring *ring, bool pool_present)
+ 	return 0;
+ }
+ 
++/* With VFs, the device has a single Tx queue but can have more Rx queues */
++static struct igb_ring *igb_xsk_tx_ring(struct igb_adapter *adapter, u16 qid)
++{
++	return qid < adapter->num_tx_queues ? adapter->tx_ring[qid] : NULL;
++}
++
+ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
+ {
+-	struct igb_ring *tx_ring = adapter->tx_ring[qid];
++	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
+ 	struct igb_ring *rx_ring = adapter->rx_ring[qid];
+ 	struct e1000_hw *hw = &adapter->hw;
+ 
+-	set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
+-
+-	wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
++	if (tx_ring) {
++		set_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
++		wr32(E1000_TXDCTL(tx_ring->reg_idx), 0);
++	}
+ 	wr32(E1000_RXDCTL(rx_ring->reg_idx), 0);
+ 
+ 	synchronize_net();
+@@ -47,24 +54,27 @@ static void igb_txrx_ring_disable(struct igb_adapter *adapter, u16 qid)
+ 	/* Rx/Tx share the same napi context. */
+ 	napi_disable(&rx_ring->q_vector->napi);
+ 
+-	igb_clean_tx_ring(tx_ring);
++	if (tx_ring) {
++		igb_clean_tx_ring(tx_ring);
++		memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
++	}
+ 	igb_clean_rx_ring(rx_ring);
+-
+ 	memset(&rx_ring->rx_stats, 0, sizeof(rx_ring->rx_stats));
+-	memset(&tx_ring->tx_stats, 0, sizeof(tx_ring->tx_stats));
+ }
+ 
+ static void igb_txrx_ring_enable(struct igb_adapter *adapter, u16 qid)
+ {
+-	struct igb_ring *tx_ring = adapter->tx_ring[qid];
++	struct igb_ring *tx_ring = igb_xsk_tx_ring(adapter, qid);
+ 	struct igb_ring *rx_ring = adapter->rx_ring[qid];
+ 
+-	igb_configure_tx_ring(adapter, tx_ring);
++	if (tx_ring)
++		igb_configure_tx_ring(adapter, tx_ring);
+ 	igb_configure_rx_ring(adapter, rx_ring);
+ 
+ 	synchronize_net();
+ 
+-	clear_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
++	if (tx_ring)
++		clear_bit(IGB_RING_FLAG_TX_DISABLED, &tx_ring->flags);
+ 
+ 	/* call igb_desc_unused which always leaves
+ 	 * at least 1 descriptor unused to make sure
+-- 
+2.56.1
+
