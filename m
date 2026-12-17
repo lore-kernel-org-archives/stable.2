@@ -1,75 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797488830;
-	b=j5Ks6yDjrake/no1aNjBnYp32opLdcnDr/zYem0L1jrh89hOlqPeL4CxOGIJ6CslGQ5B
-	 DIbE/Ui2lB92SY0lO/7NIgQ7HXpVcv6Tdmmsu916rDz2Xfnhj96BJqY0z2BLeXnDy8NMX
-	 iNWAbFs9xuzQ95ZVA16OuJuPQ6Xxyu1PTXck/cyeMF/Gv3+mAMIwTvRYBMUWWZUmvOQpq
-	 HzfXiqAMX1HI3T1L97MzIPGBWbImp74SJ+i6pACqssi7JOI7CmtkTD/y0uAyFjbYiOOCh
-	 ki31as1Ov8YwTLlcZVWMbmu2Pl6ayTOX3VTvvYCD16/iBX/88e2Xq+dY9UAqLbOdeSw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797488830;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=cyD3uFNA/YdfAKSAVxVdGHDxdiYV5eo7MM03tgRhG4M=;
-	b=lMbS+ng5bYnpAvjprfBurKL8sttbMVTNsbscKxsP+3BQ4vIgGv6CRyyFIsCHH2ljwyCH
-	 CH60FREAgOP9N9A/os/i9JgoF6DaknsVKVm6BDdGDoq0rzWWhM39kAgMY2EkthMhgEvN4
-	 nLKLQiKk9gOaYyHWacepgYmh+Ik6K0rSKcW0f+Io6JofPOSg6eNnPWeV3PpKEXovdL7fw
-	 yHoofK/tjgwe/HBx59LPqnsi1XXXtRrMBN746WTk03GmWIfgKx8aotA9mu3LtWlq0c0Jw
-	 OF31GnmfLaRr7U72Be7gEdbcEvcZZCGWu0iPhFHBYGjBV3hbw52Y8UdapL+jabOC7+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X3Sjp76C;
-	arc=none smtp.remote-ip=209.85.160.200
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797488912;
+	b=PI+dCDlMaZUiq44mPZmqv55Tcq9Yh+3c1n80oMaIXKdvgaEI4AJ0dVhxPOEvKXeS0UDV
+	 Vgm+OquoEA/NBbgvE+Knfz+lP6MzoCo8QvD/B70LZDjpBqqxmqcV0CB+KV65l7EgE2oHH
+	 yMQyRH347eMXCHNB0mK7WSKQevBumFdHVIrNQDGg1jLw5u7oQzr+0PC2GtgRbldHauPZD
+	 cPPc3MIBq1enLjSoLs9pyUDuoMI2CxiIasrpbK0zZG3oFvin5tDnFlv1vQ2Ex7TqI2gQk
+	 RvvYLf6igWWDAvsQAZKiaMu5lh6acUbBKJpdOQxxcK09cvRw32lyWvVQoVPGVjJYgUQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797488912;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=0PCLTx3y7BX8oTGWPgB3kaMAu1kb6+bLUWftDBMWbJY=;
+	b=4xPk+3zC2At2VrDaW5uE1lBP9yIWEauXZZb4Ke4hyhetwQn4r+onOQDT3/4Y28rb9n/4
+	 7CDyuBwhRBlwff8Ng4rjSAB1rfdv/m+oeAR46kc7mQSUuU1YVzkC+mcxBx2Y4Bg3S2lW5
+	 Vq/6Sw0zI40C8M5cs8BlS9s6Y79FvK7wAaWPwkV6v/ztE81XgFph9lA0JWqWrzgMpRrrF
+	 Ee3py8IKxVoie0uEj2dtfvCLjsXtiLPUM8CO9Wkvi/eSMmQTOiWOWf7HfaOeRVfztPRWV
+	 qh0sSDgzfbezd6T9WNZXdqIZ2tpTdGUU/qHolGkg6O07GWoS2maze9lnEigFAvg1feQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fcy7hXsZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.49
+Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011049.outbound.protection.outlook.com [40.107.208.49])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CDC606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 06:27:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0CDC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--madhavadas.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44C7A606A320;
+	Thu, 17 Dec 2026 06:28:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44C7A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=X3Sjp76C
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-537548d4bc0so11213091cf.2
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 22:27:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797488829; x=1798093629; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cyD3uFNA/YdfAKSAVxVdGHDxdiYV5eo7MM03tgRhG4M=;
-        b=X3Sjp76CZhBpJB3IgM4Aiqf9bJkh6j4Ge3Im8g8tZ09Ccj9TZVhhO2uHM+iph2dkXQ
-         002O8pV6l7S/NtLTbuhG6mnt/d/wODY8XZtTj2WAp0YmVnIZwG8wh1o5wcwFsfB1ZA4l
-         JWnd9vzAAXrkNncVESz4NlPftYrZV79aFf3ZqFvrul1uJ+rOcY3+wjLYSnDb5lBVDHlD
-         j31gd4RlVnAp43tLzwSi+lKx/OSjwmq4NAAmYd58KVt3CVRWqu489ZPbRPmD995M5NaO
-         R9pflQNc+oPcPFt/cXG3eXoIk9JqqPLAV/uOc2pwpOE2DMPXig7yVnElNXKVtLBK/eeU
-         23Pw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797488829; x=1798093629;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cyD3uFNA/YdfAKSAVxVdGHDxdiYV5eo7MM03tgRhG4M=;
-        b=lXMWWYCwVhYVRWTh4xs/I29KnNAu2eETPi1N2SQUBZBQFXJcPsBbxs/lRm0zcx1yZK
-         m3K95ggAoJcYBwCXYajW2Sw9c9NltsO/OXJ+dYh3rFrYB9fYHicwC7fTgnoClfxEG+Pc
-         IRUsJj7lRhsjd2wK3YBkzXPv7a0ViR9SE11ZmZw0XjbiKNZvD1qsj7Rrs+h9LsA102QU
-         ZW339KdcApaug8QO5xzoruc/h7K3OJyxrL2rJMBRY1GGH83nS6xAh04kHFsQkHCNFFVL
-         V7jhWq4Pfu6iOruqDiflYioIZEwNnAL0emx5TGHxxSj3j8PdK10Zz2PiM5kaAsM9yb6J
-         BJ3w==
-X-Forwarded-Encrypted: i=1; AL+hErEQ9ErYaK2IQ5BX1REfBjCZEXLxvO5c/wYusjccfDcwIH6h4lmdjeztkAmNI32KESedlsqF52A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzDbv1g6PQigecJ1N4gqBr/fM6mgi5dOTRRToaTSpHsLe3HidA
-	dUIdz3o8SuDKDuXPoirLoeQC/NZjYk2SU9QFU4OSFdds0ATRHcdwD0yArOu4458atiZU+Hz+5mI
-	BIKnkevLJkhL0D+zzKKHARQ==
-X-Received: from qtcpo28-n1.prod.google.com ([2002:a05:622a:e41c:10b0:55a:2bce:723])
- (user=madhavadas job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:622b:307:b0:560:2320:33be with SMTP id d75a77b69052e-56050b4a187mr8926841cf.66.1797488828479;
- Wed, 16 Dec 2026 22:27:08 -0800 (PST)
-Date: Thu, 17 Dec 2026 06:26:50 +0000
-In-Reply-To: <20261217062650.2954177-1-madhavadas@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=fcy7hXsZ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=w8Flr/8YW3spkpodS29tec4C5OkGFgXvuZsPk+TVII38zoqcvLi269jVcjYYCnSRSQn/VcaSG/qz55hPlrbNC9SvWMbE3cE14u7ZBCvJQVn8yauQctULSiDOdPsk8nPbhbgmSXbU43M0yvmj1GFHMDG6ex2eJeyPIptsytZtGUsp2hR0vfMGZZ3pN1ixZCFfBtnijb1zELLvHTzIuS3V7PaDxDJRt8Ti2nl8SAfMfSLVyGo5xzTy77DMkiOmXd8PFlY3WNwSw9geu/oGFrkjKActOT8/gou3J+OXGb/Dn96C6c2poJ9Q3gL8Q3CuK5zFWBjSoVsU7xYGT6/mZMAe2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=0PCLTx3y7BX8oTGWPgB3kaMAu1kb6+bLUWftDBMWbJY=;
+ b=lwVxOlizXr8MYUXh/SdN21zKGr6a0LzZezIspGIcgdWlv+FSYUCpq1weZckrTFZ8LZ7Ks66CGTAcQHcMSV+RCVYYlwTpnrdrPJwl1lv//2D61rFYPQm8VvAGl1kP4ZPo64kkiJFrIC9zO01rpkfuus8D/pzJLYMpd0GeyuUsm0gPqCqZGJrtlFY4OCgyoGTuff4/DKplg1JHkB9xHgJUrWnpb87FnHRrx2STJMc5f32PnC9QfKOl6leUqtrvcoz3cfr4+jVE9o8kmLEAU47OuVABW/RjMQlowgOHDAMIubjGJm/kzcd3MYPcEhhigjVOzSyeD1cKkuC5fxSAU6kVeQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=0PCLTx3y7BX8oTGWPgB3kaMAu1kb6+bLUWftDBMWbJY=;
+ b=fcy7hXsZesrd/C52O4LSpkf0uhm9UxmcrAJuWUWWaWgjCze77W7BcCZVD2kH49544nhotL7AA0e5Z6rl9fZ57NLZgnnwKwjDU0hMaK66Y3HUNNpi3Vi2vDyrH02QmR6InbNV2N+5iyHewOS+znZ09cQ9GmGt7V91VGyUU7QteRTeyOs2CotNnYIWUNEVxk05aBTG103yuj3arbcuGJYmv4SK8blZAcS/wRiwh1oPxC9yHaBKMdrMpZYrihgIn2Y9wb++Aq40gilTTvH73sHPE+9/TTMSL3NqGLv/Yry1anY7u24CxUlg/qcYuqDT1oVV+YbfpTVJ+qa/q5fVj5oACQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CH3PR12MB9730.namprd12.prod.outlook.com (2603:10b6:610:253::9)
+ by DS5PPF1ADAD2878.namprd12.prod.outlook.com (2603:10b6:f:fc00::646) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 06:28:16 +0000
+Received: from CH3PR12MB9730.namprd12.prod.outlook.com
+ ([fe80::843d:c1f0:b2ed:4128]) by CH3PR12MB9730.namprd12.prod.outlook.com
+ ([fe80::843d:c1f0:b2ed:4128%3]) with mapi id 15.21.0688.015; Thu, 17 Dec 2026
+ 06:28:15 +0000
+Message-ID: <d9a1e2b1-581f-438d-9324-0e57756aa6b6@nvidia.com>
+Date: Thu, 17 Dec 2026 17:27:56 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/28] mm/migrate_device: don't block on folio locks when
+ splitting
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Yang Yang
+ <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>,
+ Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>,
+ Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Naman Jain <namjain@linux.microsoft.com>,
+ Michael Kelley <mhklinux@outlook.com>,
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
+ <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-1-294d43c772ab@kernel.org>
+Content-Language: en-US
+From: Balbir Singh <balbirs@nvidia.com>
+In-Reply-To: <20261216-fixes_core_4-v1-1-294d43c772ab@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MEWPR01CA0008.ausprd01.prod.outlook.com
+ (2603:10c6:220:1e3::7) To CH3PR12MB9730.namprd12.prod.outlook.com
+ (2603:10b6:610:253::9)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,367 +132,135 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217062650.2954177-1-madhavadas@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217062650.2954177-3-madhavadas@google.com>
-Subject: [PATCH v2 2/2] usb: typec: ucsi: Retry partner tasks on -ECOMM
-From: Madhavadas Pottekkat <madhavadas@google.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Benson Leung <bleung@chromium.org>, Andrei Kuchynski <akuchynski@chromium.org>, 
-	Madhavadas Pottekkat <madhavadas@google.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH3PR12MB9730:EE_|DS5PPF1ADAD2878:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9b0be811-bc74-4830-d1bb-08df5c06eed0
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|56012099006|11063799006|4143699003|261009223027099003|6133799003|921020|22082099003|18002099003|261026121527099003|261028144727099003|261021123027099003|261022105027099003|261022075727099003|261026140227099003|261021121427099003|10067099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	oxF0RV7UvGiXn42CGdsAiXL494MY7oY50waERQ5SJyJiqlRBJaEtJ1yHSSgXPe7zu+OPm7aywk8EwAsDuZYiGX5jivqx/v0WACpSR20Iu0RVj+SPfwOXZZpbKRaRtLe7B23rLdoBpFMgw+oHNJL+YdRoHV4kTfXIU3ASq3FCUgQPwXfjssFBmSHSEnFwXk57jVxte6bQJTgbwLiz/nOooUvHlNHMoT32LqvIVknT7eFyEXcnmL9M2oNrKHiVkQj7DuvFqzwD0RWrNJsuk0dbiTf38REy8ryplmLBficgNEmtkvCM0Bb7iDf1CBLf++3qwevzmENjEh1RHryXoTmIyw8g35fkdVLR/L2Z4K7ZIcaONK+Eehdp7yN/xkYHYtutFPVb5EknX+VWYKs3rTO4P19BYo64QOuYHtVzc1+sVlGHuoiGlhkYMaeNGlwIvIe50YDOQx29alRw3mWCQXmHT01kdtkAzyW5zzxPMTnWFglyrx+ZoafevjvgO3r5elapRK9OU9+NOsslMrirP759qnWq7Z7Lv5/zjC2gJYe/+BX+fcASa5uoyygmp6Z7QucIUqOU6GDa4Qopw/cdVQ1QMUua6OC4LM0tlbRtL6AZ/jsuCNjv1R+0dABxLoJObUATXNMXqCL5eHEUGvz3mPRfS0qQE2NHDjf/ALUC06L8Ugw9EV+EYlRCNRYhUmb8LVwhwPEd01gfAqcnCQ2EWrGbIg==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR12MB9730.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(921020)(22082099003)(18002099003)(261026121527099003)(261028144727099003)(261021123027099003)(261022105027099003)(261022075727099003)(261026140227099003)(261021121427099003)(10067099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?czl3bkVOeXBhNlBQNG1tMGhIaHYyMWMwSkxvbjZWeW1MbHB4TmxDaTJudDBn?=
+ =?utf-8?B?ditCOFFNc0FVT0NmOStXL2lLR3pyV2ltUzFyemJzWnBkT3pwU3VialZyUitP?=
+ =?utf-8?B?VnJtM0s5R1J0d3ByY1hRdUswV2FSSmVLWTRrQURZZThwbUV5K0VLZE9BRnVs?=
+ =?utf-8?B?OWRMdkFuVm9pdFhDanRMdHlOdytrb1pyNFd2SkdEZkZCT0M4Sys2QjZBT3lr?=
+ =?utf-8?B?Q050cHpYMllmUytuMjRJR09FQ0loQS81OWdrU1JPV0hJdjlHWjFadGYvS0Ey?=
+ =?utf-8?B?YjBzMEUzNDIwV3RiYlBqS3BVWldVM2syZURjcXU0cjJtUGhvakFDa1BvaVRt?=
+ =?utf-8?B?b1hGa3pGSTZ4bGZrL2J4RFZUcDVBazh6ZWZmTWVaYlVGTUpseEdwdytZZ0xq?=
+ =?utf-8?B?UEdFbmxIZFA4WlozNlduSTFZRDRDOFJScjIzUS9MdW9GQ29DVytHdlY1Y2wy?=
+ =?utf-8?B?NkhHZzNadnFtQzFzS1RIMGl5bElFR25zWWZaZVVSVWF4Sk9mYjAyRTJybG44?=
+ =?utf-8?B?MmlLa29WRktaZSsyWHlqSG92eGxONW9DSGdOcEZkTDYvdHNDR3Y2eWErdllq?=
+ =?utf-8?B?SWdOZU14cUNnVDdEcXRVM2ZoWTVDdEI3Qmd6c2pVbDB1R1Q4YTN4ZW52SUlD?=
+ =?utf-8?B?elBEVk1zTVg5N2hTbDlZKzJTS0k4UnRPc2RvbkpZdUZUZkVyMGtPY09rbnc1?=
+ =?utf-8?B?UXg1RzVJalFGSXg0R0J1TFFCUU9GV2d6SHNqeXBqa0syUHFFYURpbGFNbEFG?=
+ =?utf-8?B?bUhpR2I1bEhqcTcrSW95V0ZoVG04V2l1QjNleW1nQXNhVHZGdGVhTDlNODRi?=
+ =?utf-8?B?R3JNVDl5eUx5M2JyNzE2ZjJRMjNsSnFmTVcrU25DdVN0VjIxbG1SR1ZGbnVj?=
+ =?utf-8?B?dWFMVmIzZnhvUW5xZU9Bemdxc1RzK3hhTkZOYVByQ2o2UUNLSURtbUJxZktU?=
+ =?utf-8?B?QWVqOVN0Sm5CRU9vQXY3WjRVYjZLaFVMaVAzWnRQTG5EVHZlOXNMY250SnB2?=
+ =?utf-8?B?MFowYklCVmJ1eXF5VlVXcHVOSkxlTFZzSjZ4SlZDbzFRekhjUHphaU9BL1M3?=
+ =?utf-8?B?LzRaZTJtN1hyUHFtTVR5YXFvU2ZyVlNsbDBHOXB3Sko3UlZhQ0drRW02N3gw?=
+ =?utf-8?B?TDUyYklGTnpzV21NejZiOTBUN1RTcWl6M25MOWthbHhrQ0M3ZVcyUiswSGhs?=
+ =?utf-8?B?Q0hTNG9iMWovR1VsKzVBWW9makVVYUZuQVhDTmlYaDZQOFBjUjFselpTZGVl?=
+ =?utf-8?B?MGhjS0tob3RvTklaWTBjOHFXMzVuV0NSOUtDZ21SM0RxUGlLK2FEK1F4bXp5?=
+ =?utf-8?B?d3FtaXc1a1F3dFpkZzRGQXd4d3JGL1M3alh5RDhvakNjUXdtbFRTc3kzMnI4?=
+ =?utf-8?B?eEhzNkIvT3p5d3U4ZmQ4STNjTGtHZU1SRVMydWpscEFySUxFUjNvOG1lMWph?=
+ =?utf-8?B?NEFGMTBDemtqRnZUUldEc1VSaW56ODgxU3k2VVlwaitrVGJYbElpY3ZhNjRC?=
+ =?utf-8?B?WUhHMFNmOW1uMTN4amRNdmNKbWJmamlWcFVmN2RyY2wxN1BHVWxwWXB1aW05?=
+ =?utf-8?B?aDFoa3JTVUNDbmtadytTQmxaWi93SjZ2N0xOam8vTHg2RVBNeU8yem42Mlo2?=
+ =?utf-8?B?QkhGV3hjbFZINVVleFNwY0c1Wk9iZUIraTNTMHoyNVJLdk9rV0VGc2JBcWM2?=
+ =?utf-8?B?dEhyL0RGVmNYVzNxMFRYR2tPQitRcTluMTFYRzZpczIyVWN6OTkrbGhaZmxJ?=
+ =?utf-8?B?UlNSbWYyWkR1R2dGYVJKbXAvcTRMREEyUlh4NDZBNXhJcTMwem1nbm1vNURF?=
+ =?utf-8?B?OG84R29QM3AyWWxSK0pFaEd3ak1UQUxBZGJDVDVoVThrdXNvUVlMdzFETFQ2?=
+ =?utf-8?B?eVV5U01iZjhiVEdGWDNwbU1VYlRWQkMvVC9zMlVvNkZyUHQ0aVQwN0hWM1J0?=
+ =?utf-8?B?MzBDYkY4SzlSdnVGVmlyVTZsZndYTnVqM1NnbVpENGlPcDhFNVhCWktndHpu?=
+ =?utf-8?B?S3c3MlQxdGdLS1lHSzdzckhJZUhsSE9UU0Y5MG5EdElqM3dBZ28veE1QUTBZ?=
+ =?utf-8?B?dU0xSVdLTnIyaU9zWTkzR1d3M3JXaGF4VUtadGptRkZLcHVCUG9Wc1hPN0JV?=
+ =?utf-8?B?UHZ0NVVBcnZtbUl3WElSbGRtTTRzeTZHNFZ5TzA0bFN4YjgzQUdUWWdyV05Z?=
+ =?utf-8?B?Q044L09QbXJJZ2ZLUVZHUEkxODlOVWFvQnB3R0F4eU1aMkRSZ09OeUNoUXVs?=
+ =?utf-8?B?WXJUN2FKdDRUNWVDeWpleWhyYm1SYnRaMUlQRDNiQkI3MUpXUFVhVWFVU21h?=
+ =?utf-8?B?RDdHbVYrV2pBTE94R3B2eUhpYlFJSDlYbTRFNzB6VUZMYkgwZzV3Zz09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9b0be811-bc74-4830-d1bb-08df5c06eed0
+X-MS-Exchange-CrossTenant-AuthSource: CH3PR12MB9730.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 06:28:15.7696
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1c8AsKUy2uEzJODRPTVQKWOCPSHLjtRvti2ghwP+Dbn15RHaKw5jUlkNtXLjOA2frYgYRhtCXwW6N8/vMLsBuw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PPF1ADAD2878
 
-During Type-C hotplug and initial partner discovery, transient CC line
-communication errors (UCSI_ERROR_CC_COMMUNICATION_ERR, mapped to -ECOMM
-by ucsi_read_error()) can cause partner polling tasks such as alternate
-mode discovery or PDO queries to fail on an early attempt.
+On 12/17/26 7:03 AM, David Hildenbrand (Arm) wrote:
+> In migrate_vma_collect_pmd(), the fault handler still has the fault folio
+> locked, while the function collects and locks more folios.
+> 
+> To avoid deadlocks, it only trylocks folios it collects, similar to
+> other migration code that works in batches.
+> 
+> However, migrate_vma_split_folio() uses folio_lock() on any large
+> folio other than the fault folio. Therefore, a device-private page-fault
+> can deadlock with a migration that already collected a THP as a whole and
+> now wants to split the fault folio:
+> 
+>   CPU0                              CPU1
+>   do_swap_page()
+>     folio_trylock(folio_B)
+>                                     migrate_vma_collect_huge_pmd()
+>                                       folio_trylock(folio_A)
+>                                     migrate_vma_split_folio()
+>                                       folio_lock(folio_B)
+>     migrate_vma_split_folio()
+>       folio_lock(folio_A)
+> 
+> No in-tree driver can trigger this as is. But two page faults can deadlock
+> the same way if a third thread zaps folio_A using MADV_DONTNEED at the
+> right time.
+> 
+> Consequently, both tasks hang while holding the mmap lock in read mode.
+> 
+> Reproduced with a modified test_hmm that migrates larger ranges at once
+> and sleeps in the fault handler: after fork(), the child faults on a THP
+> while the parent migrates that THP and the one before it back to system
+> memory.
+> 
+> Let's fix it by only trylocking the folio, and failing the split if
+> trylocking fails. The callers then skip the remaining range, which is
+> fine as migration is only best effort.
+> 
+> This has low-medium urgency as we can trigger a deadlock, but the race is
+> hard to trigger.
+> 
+> Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>  mm/migrate_device.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+> index 3e5bd8a2ee136..d59413d92b089 100644
+> --- a/mm/migrate_device.c
+> +++ b/mm/migrate_device.c
+> @@ -96,7 +96,10 @@ static int migrate_vma_split_folio(struct folio *folio,
+>  	if (folio == fault_folio)
+>  		return split_huge_page(fault_page);
+>  
+> -	folio_lock(folio);
+> +	if (!folio_trylock(folio)) {
+> +		folio_put(folio);
+> +		return -EAGAIN;
+> +	}
+>  	ret = split_folio(folio);
+>  	folio_unlock(folio);
+>  	folio_put(folio);
+> 
 
-ucsi_poll_worker() currently retries only on -EBUSY and -ETIMEDOUT,
-dropping all remaining retries and freeing the work item immediately
-when a callback returns -ECOMM.
-
-Retry partner polling tasks on -ECOMM as well so transient CC
-communication errors can recover on subsequent attempts while the
-partner remains connected, with the following safeguards:
-
-- Cap -ECOMM retries per task to UCSI_ECOMM_RETRIES (3) while still
-  honoring uwork->count, and pace retries with at least HZ delay when a
-  task is scheduled with 0 initial delay (such as ucsi_get_src_pdos()).
-  This avoids firing retries back-to-back and prevents a persistent
-  -ECOMM on 30-retry tasks (ucsi_get_src_pdos() and
-  ucsi_check_altmodes()) from running 62 command cycles over 31 seconds
-  holding con->lock and controller-wide ucsi->ppm_lock.
-- Read into temporary buffers in ucsi_get_connector_status(),
-  ucsi_get_src_pdos(), and ucsi_check_connector_capability(), updating
-  con->status, con->src_pdos, and con->cap only on success. Because
-  ucsi_sync_control_common() still reads MESSAGE_IN when
-  UCSI_CCI_COMMAND_COMPLETE | UCSI_CCI_ERROR is set, staging the read
-  preserves cached connector state across -ECOMM retries (such as
-  prev_state in ucsi_check_connection()) without altering
-  ucsi_sync_control_common() behavior for UCSI v1.0 DisplayPort entry
-  or transport wrappers.
-- In ucsi_check_altmodes(), only call
-  typec_partner_set_num_altmodes(con->partner, 0) when !ret so retries
-  do not prematurely clear the -1 pending state or emit spurious
-  KOBJ_CHANGE uevents. When ucsi_poll_worker() stops retrying (or when
-  ucsi_register_port() calls ucsi_check_altmodes() directly) with no
-  other ucsi_check_altmodes task pending and no altmodes registered,
-  publish 0 so number_of_alternate_modes does not remain hidden at -1.
-- Make ucsi_register_partner_pdos() and ucsi_check_cable() resume from
-  the incomplete step (avoiding storing an ERR_PTR in con->partner_pd,
-  and preserving already-registered partner PD capabilities and valid
-  non-eMarked cable devices) instead of short-circuiting on retry or
-  tearing down valid registrations.
-- Suppress dev_err() for -ECOMM alongside -ETIMEDOUT in ucsi_read_pdos()
-  and ucsi_check_altmodes() to avoid repeated error logging across
-  retries.
-
-Fixes: b9aa02ca39a4 ("usb: typec: ucsi: Add polling mechanism for partner tasks like alt mode checking")
-Cc: stable@vger.kernel.org
-Assisted-by: Google Gemini
-Signed-off-by: Madhavadas Pottekkat <madhavadas@google.com>
----
- drivers/usb/typec/ucsi/ucsi.c | 148 ++++++++++++++++++++++++----------
- 1 file changed, 106 insertions(+), 42 deletions(-)
-
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index dbf3a80c9561..c7b9d8100846 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -37,6 +37,15 @@
-  */
- #define UCSI_SWAP_TIMEOUT_MS	5000
- 
-+/*
-+ * UCSI_ECOMM_RETRIES - Maximum retries for -ECOMM in partner polling tasks
-+ *
-+ * Cap retries on CC communication errors so a persistent -ECOMM does not
-+ * inherit the full retry count of long-running polling tasks and cause
-+ * excessive ppm_lock contention.
-+ */
-+#define UCSI_ECOMM_RETRIES	3
-+
- void ucsi_notify_common(struct ucsi *ucsi, u32 cci)
- {
- 	/* Ignore bogus data in CCI if busy indicator is set. */
-@@ -301,14 +310,31 @@ struct ucsi_work {
- 	struct list_head node;
- 	unsigned long delay;
- 	unsigned int count;
-+	unsigned int ecomm_retries;
- 	struct ucsi_connector *con;
- 	int (*cb)(struct ucsi_connector *);
- };
- 
-+static int ucsi_check_altmodes(struct ucsi_connector *con);
-+
-+static bool ucsi_partner_task_pending(struct ucsi_connector *con,
-+				      int (*cb)(struct ucsi_connector *))
-+{
-+	struct ucsi_work *uwork;
-+
-+	list_for_each_entry(uwork, &con->partner_tasks, node) {
-+		if (uwork->cb == cb)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static void ucsi_poll_worker(struct work_struct *work)
- {
- 	struct ucsi_work *uwork = container_of(work, struct ucsi_work, work.work);
- 	struct ucsi_connector *con = uwork->con;
-+	bool retry = false;
- 	int ret;
- 
- 	mutex_lock(&con->lock);
-@@ -322,10 +348,24 @@ static void ucsi_poll_worker(struct work_struct *work)
- 
- 	ret = uwork->cb(con);
- 
--	if (uwork->count-- && (ret == -EBUSY || ret == -ETIMEDOUT)) {
--		queue_delayed_work(con->wq, &uwork->work, uwork->delay);
-+	if (uwork->count) {
-+		if (ret == -EBUSY || ret == -ETIMEDOUT) {
-+			retry = true;
-+		} else if (ret == -ECOMM && uwork->ecomm_retries) {
-+			uwork->ecomm_retries--;
-+			retry = true;
-+		}
-+	}
-+
-+	if (retry) {
-+		uwork->count--;
-+		queue_delayed_work(con->wq, &uwork->work, uwork->delay ?: HZ);
- 	} else {
- 		list_del(&uwork->node);
-+		if (ret < 0 && uwork->cb == ucsi_check_altmodes &&
-+		    !con->partner_altmode[0] &&
-+		    !ucsi_partner_task_pending(con, ucsi_check_altmodes))
-+			typec_partner_set_num_altmodes(con->partner, 0);
- 		kfree(uwork);
- 	}
- 
-@@ -347,6 +387,7 @@ static int ucsi_partner_task(struct ucsi_connector *con,
- 
- 	INIT_DELAYED_WORK(&uwork->work, ucsi_poll_worker);
- 	uwork->count = retries;
-+	uwork->ecomm_retries = UCSI_ECOMM_RETRIES;
- 	uwork->delay = delay;
- 	uwork->con = con;
- 	uwork->cb = cb;
-@@ -854,15 +895,20 @@ static void ucsi_unregister_altmodes(struct ucsi_connector *con, u8 recipient)
- 
- static int ucsi_get_connector_status(struct ucsi_connector *con, bool conn_ack)
- {
-+	DECLARE_BITMAP(status, UCSI_GET_CONNECTOR_STATUS_SIZE);
- 	u64 command = UCSI_GET_CONNECTOR_STATUS | UCSI_CONNECTOR_NUMBER(con->num);
- 	size_t size = min(sizeof(con->status),
- 			  UCSI_MAX_DATA_LENGTH(con->ucsi));
- 	int ret;
- 
--	ret = ucsi_send_command_common(con->ucsi, command, &con->status, size,
-+	bitmap_zero(status, UCSI_GET_CONNECTOR_STATUS_SIZE);
-+	ret = ucsi_send_command_common(con->ucsi, command, status, size,
- 				       NULL, 0, conn_ack);
-+	if (ret < 0)
-+		return ret;
- 
--	return ret < 0 ? ret : 0;
-+	memcpy(con->status, status, size);
-+	return 0;
- }
- 
- static int ucsi_read_pdos(struct ucsi_connector *con,
-@@ -885,7 +931,7 @@ static int ucsi_read_pdos(struct ucsi_connector *con,
- 	command |= is_source(role) ? UCSI_GET_PDOS_SRC_PDOS : 0;
- 	ret = ucsi_send_command(ucsi, command, pdos + offset,
- 				num_pdos * sizeof(u32));
--	if (ret < 0 && ret != -ETIMEDOUT)
-+	if (ret < 0 && ret != -ETIMEDOUT && ret != -ECOMM)
- 		dev_err(ucsi->dev, "UCSI_GET_PDOS failed (%d)\n", ret);
- 
- 	return ret;
-@@ -921,12 +967,14 @@ static int ucsi_get_pdos(struct ucsi_connector *con, enum typec_role role,
- 
- static int ucsi_get_src_pdos(struct ucsi_connector *con)
- {
-+	u32 pdos[PDO_MAX_OBJECTS] = {};
- 	int ret;
- 
--	ret = ucsi_get_pdos(con, TYPEC_SOURCE, 1, con->src_pdos);
-+	ret = ucsi_get_pdos(con, TYPEC_SOURCE, 1, pdos);
- 	if (ret < 0)
- 		return ret;
- 
-+	memcpy(con->src_pdos, pdos, sizeof(con->src_pdos));
- 	con->num_pdos = ret;
- 
- 	ucsi_port_psy_changed(con);
-@@ -1023,7 +1071,7 @@ static int ucsi_check_altmodes(struct ucsi_connector *con)
- 	int ret, num_partner_am;
- 
- 	ret = ucsi_register_altmodes(con, UCSI_RECIPIENT_SOP);
--	if (ret && ret != -ETIMEDOUT)
-+	if (ret && ret != -ETIMEDOUT && ret != -ECOMM)
- 		dev_err(con->ucsi->dev,
- 			"con%d: failed to register partner alt modes (%d)\n",
- 			con->num, ret);
-@@ -1036,10 +1084,11 @@ static int ucsi_check_altmodes(struct ucsi_connector *con)
- 			con->ucsi->ops->add_partner_altmodes(con);
- 		ucsi_altmode_update_active(con);
- 		return 0;
--	} else {
--		typec_partner_set_num_altmodes(con->partner, 0);
- 	}
- 
-+	if (!ret)
-+		typec_partner_set_num_altmodes(con->partner, 0);
-+
- 	return ret;
- }
- 
-@@ -1069,25 +1118,31 @@ static int ucsi_register_partner_pdos(struct ucsi_connector *con)
- {
- 	struct usb_power_delivery_desc desc = { con->ucsi->cap.pd_version };
- 	struct usb_power_delivery_capabilities *cap;
-+	struct usb_power_delivery *pd;
- 
--	if (con->partner_pd)
--		return 0;
-+	if (!con->partner_pd) {
-+		pd = typec_partner_usb_power_delivery_register(con->partner, &desc);
-+		if (IS_ERR(pd))
-+			return PTR_ERR(pd);
- 
--	con->partner_pd = typec_partner_usb_power_delivery_register(con->partner, &desc);
--	if (IS_ERR(con->partner_pd))
--		return PTR_ERR(con->partner_pd);
-+		con->partner_pd = pd;
-+	}
- 
--	cap = ucsi_get_pd_caps(con, TYPEC_SOURCE, true);
--	if (IS_ERR(cap))
--	    return PTR_ERR(cap);
-+	if (!con->partner_source_caps) {
-+		cap = ucsi_get_pd_caps(con, TYPEC_SOURCE, true);
-+		if (IS_ERR(cap))
-+			return PTR_ERR(cap);
- 
--	con->partner_source_caps = cap;
-+		con->partner_source_caps = cap;
-+	}
- 
--	cap = ucsi_get_pd_caps(con, TYPEC_SINK, true);
--	if (IS_ERR(cap))
--	    return PTR_ERR(cap);
-+	if (!con->partner_sink_caps) {
-+		cap = ucsi_get_pd_caps(con, TYPEC_SINK, true);
-+		if (IS_ERR(cap))
-+			return PTR_ERR(cap);
- 
--	con->partner_sink_caps = cap;
-+		con->partner_sink_caps = cap;
-+	}
- 
- 	return typec_partner_set_usb_power_delivery(con->partner, con->partner_pd);
- }
-@@ -1191,6 +1246,7 @@ static void ucsi_unregister_cable(struct ucsi_connector *con)
- 
- static int ucsi_check_connector_capability(struct ucsi_connector *con)
- {
-+	DECLARE_BITMAP(cap, UCSI_GET_CONNECTOR_CAPABILITY_SIZE);
- 	u64 pd_revision;
- 	u64 command;
- 	int ret;
-@@ -1198,13 +1254,15 @@ static int ucsi_check_connector_capability(struct ucsi_connector *con)
- 	if (!con->partner || con->ucsi->version < UCSI_VERSION_2_1)
- 		return 0;
- 
-+	bitmap_zero(cap, UCSI_GET_CONNECTOR_CAPABILITY_SIZE);
- 	command = UCSI_GET_CONNECTOR_CAPABILITY | UCSI_CONNECTOR_NUMBER(con->num);
--	ret = ucsi_send_command(con->ucsi, command, &con->cap, sizeof(con->cap));
-+	ret = ucsi_send_command(con->ucsi, command, cap, sizeof(cap));
- 	if (ret < 0) {
- 		dev_err(con->ucsi->dev, "GET_CONNECTOR_CAPABILITY failed (%d)\n", ret);
- 		return ret;
- 	}
- 
-+	memcpy(con->cap, cap, sizeof(con->cap));
- 	pd_revision = UCSI_CONCAP(con, PARTNER_PD_REVISION_V2_1);
- 	typec_partner_set_pd_revision(con->partner, UCSI_SPEC_REVISION_TO_BCD(pd_revision));
- 
-@@ -1417,33 +1475,37 @@ static int ucsi_check_cable(struct ucsi_connector *con)
- {
- 	int ret, num_plug_am;
- 
--	if (con->cable)
--		return 0;
--
--	ret = ucsi_register_cable(con);
--	if (ret < 0)
--		return ret;
-+	if (!con->cable) {
-+		ret = ucsi_register_cable(con);
-+		if (ret < 0)
-+			return ret;
-+	}
- 
--	if (con->ucsi->cap.features & UCSI_CAP_GET_PD_MESSAGE) {
-+	if ((con->ucsi->cap.features & UCSI_CAP_GET_PD_MESSAGE) &&
-+	    !con->cable_identity.id_header) {
- 		ret = ucsi_get_cable_identity(con);
- 		if (ret < 0)
- 			return ret;
- 	}
- 
- 	if (con->ucsi->cap.features & UCSI_CAP_ALT_MODE_DETAILS) {
--		ret = ucsi_register_plug(con);
--		if (ret < 0)
--			return ret;
-+		if (!con->plug) {
-+			ret = ucsi_register_plug(con);
-+			if (ret < 0)
-+				return ret;
-+		}
- 
--		ret = ucsi_register_altmodes(con, UCSI_RECIPIENT_SOP_P);
--		if (ret < 0)
--			return ret;
-+		if (!con->plug_altmode[0]) {
-+			ret = ucsi_register_altmodes(con, UCSI_RECIPIENT_SOP_P);
-+			if (ret < 0 && !con->plug_altmode[0])
-+				return ret;
- 
--		if (con->plug_altmode[0]) {
--			num_plug_am = ucsi_get_num_altmode(con->plug_altmode);
--			typec_plug_set_num_altmodes(con->plug, num_plug_am);
--		} else {
--			typec_plug_set_num_altmodes(con->plug, 0);
-+			if (con->plug_altmode[0]) {
-+				num_plug_am = ucsi_get_num_altmode(con->plug_altmode);
-+				typec_plug_set_num_altmodes(con->plug, num_plug_am);
-+			} else {
-+				typec_plug_set_num_altmodes(con->plug, 0);
-+			}
- 		}
- 	}
- 
-@@ -1985,7 +2047,9 @@ static int ucsi_register_port(struct ucsi *ucsi, struct ucsi_connector *con)
- 	if (con->partner && UCSI_CONSTAT(con, PWR_OPMODE) == UCSI_CONSTAT_PWR_OPMODE_PD) {
- 		ucsi_register_device_pdos(con);
- 		ucsi_get_src_pdos(con);
--		ucsi_check_altmodes(con);
-+		if (ucsi_check_altmodes(con) < 0 && !con->partner_altmode[0] &&
-+		    !ucsi_partner_task_pending(con, ucsi_check_altmodes))
-+			typec_partner_set_num_altmodes(con->partner, 0);
- 		ucsi_check_connector_capability(con);
- 	}
- 
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+Acked-by: Balbir Singh <balbirs@nvidia.com>
