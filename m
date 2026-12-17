@@ -1,73 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542974;
-	b=TuMsIzAUcwlbUOk1aFhhYJkoRXK2Fb8qitIR7zXrDUSGwC7Sh4jB2MHkOucEQwEQNPOq
-	 kWGOG3YbBuallcKeGGz3IBqW8YZpdKTGtnz+Ecz6H900tekr0Pa4due73PfTjATYQ7+rC
-	 4IYy7nILCm0P0Q4GnE5w8d6YHf6TBbttNSLoRSnJpnTvAPYwjE8fJQMpXMHFVw7k1dcU6
-	 kBET5ubEiwwEP6tG180tK2bQRTnToSsKlklZnFL5mpSI0gajJbMIzYYS2QNewE4SRvH2L
-	 zTGk6tHsRjxo9gvPExOq1y+ZLCU2gUzWx8X5SgYGVUqPWzo+q8QvnV1bMzRLGyJ5Hcw==
+	t=1797543243;
+	b=tnJX1g/Dr+o5uvZBvNjntX5Lu96ZLqFr7Qgq+ZXU+t874Cm4wxHv9/KajGZl7Z3+jrgu
+	 GL9rmNabWP/keSoZu5TstV68XD+Ut7r23qbsEmpzvjSEM1+4DdqgcjfB0iq3YVjmui8RK
+	 yt1SFwkKWx4gk9xWI6hF0XQJSD+QIOsN2W4YXNJCqQi/duxfjcvKJVKnZRMfmWS6WEwYY
+	 iHPnnZ8h3/8lpsS+ShA4JJWDr7jBphJm//Vk2qKrZ+Lo3lig9NxcRA+WzrF5GEk8rQRXU
+	 W+qQ7jlR6jrfnerx1Ry+JCYubtn8N/bHRAD8+JIvVZRLmb1K0QBzAmLEQ1v2JW5FmJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542974;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Ci/2JKRx4n0RiC3ZufK1b3f7K0qZcly5NlcDvX67Dug=;
-	b=KkIWSBo+v1fWw78EyJiYaA9T9gBnPcbceOdzF6Fg2H2Q4+LdjS3ai6AIitenohNQRwNh
-	 zcVKW7X80kDLg3W7KqibILjkkuVMToPwSR2qFe5nX+As2WgC4SOZD5JO7uneoNkE1NK9Z
-	 kbzcMkIy82jsKcldMOhyNHs0YXdplyzqkSwnHdMP2dtFcAcQpmmeLKzUEvqPAt/w4gV+G
-	 f+dyz46ejzVyqyrrFI/YKFWjIyBse+gHSkZbckdaRFk5TROTpf43mririp1yEyKzyDgD6
-	 fpQ5wn40KvDwdYXWA+Ftaa5Fwf/i4+y8rqgWiGLO0h1VDYvzHj6+dOcghd+q8dgAkQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543243;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=oQr0B9XxeVc7zBIaN/aoeQHjuTwT2Oq8e7UCSBhQ418=;
+	b=manDW+3blkZXcIFc3gyP74lr3nrhqYtlSpn5a2DeOwljNk32TC0O4dniIcJhBoqLeZ7B
+	 wGJacP+u9SI3jpWBfF8RMFmD9SNSNSdyMkDx5ceMWr3GMiEn/vdUKCg+B5Xeoo2EN2rIL
+	 qD1FOsp4ipnERIcTr0JJXuYbQwJxCu1bbU4JqLMEwi0p8jBVPONnPlicxvnJkZ9PPOIrN
+	 et8IMMhCkJvrK2Xg7p8httjDX0wkBXEDWZzD1nU7Ekl9l8w9EyQMHmObIPxCMvij/6NX/
+	 pZP7TYcGiJ8EjKp/YhkiSqgUepTiPEDQQcJZCM2Ecl4c23WM5YKGJNaDZvZRvhtjo/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GypnJgSk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f93u2tkp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 321E5606A329
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 21:29:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66760606A31D;
+	Thu, 17 Dec 2026 21:34:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GypnJgSk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E6C51F000DC;
-	Thu, 17 Dec 2026 21:29:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f93u2tkp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 108C11F000DC;
+	Thu, 17 Dec 2026 21:34:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797542973;
-	bh=Ci/2JKRx4n0RiC3ZufK1b3f7K0qZcly5NlcDvX67Dug=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=GypnJgSkuc8IjNgyxngdVytP4utiwNzUxMNLJBJXpJFjktZDfxdX1SGk+xZIHU7F5
-	 YnUglDH63w9hVb8wG0vxDRD18L8Bs53WaSGiCRGjzA3PdWeAjK7x/Od5xoEab+C7FL
-	 rnhCSx0ZFdHnfh0Polp3hqxPOVYVOvEbZN6M2GIOWRPlynLk0Y63AhRWiIlWHLA2Ek
-	 hUOoSUcaFlslGckm5S5nHMQoXEVAZcAPFY56l12Gb926luMXf8dqgFFc4uwHe4cKZ4
-	 3RjMJ3VD4BeDFK+QKtn08r7M3T4Cy4vC+66WZthrcc5iekwppslC1M7okTna5L0koH
-	 8XyNOgrVN6z3w==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id D9DE0F40069;
-	Thu, 17 Dec 2026 16:29:32 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Thu, 17 Dec 2026 16:29:32 -0500
-X-ME-Sender: <xms:PFQkayQBm03OnyMyDzL6POTSC5Me5tkAgLu7i8ru3LraJ_XKbNRWYA>
-    <xme:PFQkaymoxG4Ba2Fmc-CSP0Lf0Uo_-eAh0IlBmo4L82idZQmVKsSCqPm4qUqd5K1me
-    appG6usiomplkrbuq-1-buOG5lZxP3nBPVOtmPUc-9qUClxJwuewMl4>
-X-ME-Proxy-Cause: dmFkZTGKDiriJxiHIDN+rKyNKAq7+QXbxq/vHHE/sXH3rpeODCLITenolJiNkIAT2qOX6E
-    dMU5cTTK7K5CsoHwzq1mRaJHHyXmpLgniYfiD5No+ZxJzZhYWqJGUbpEVzJkndL3LDJvZj
-    WWfn0UBqkkesFJTwO+V4D+cTG2HfzBh9+D+xws61ryriFgBa8i3EHMVQg/IvMg904IMrLu
-    kLvSNS3Hz/txcvh8W3qSVmatwKmodZBnA0MZ673ka/9JdanzJScQuKDpkiT4v4rc6TvOBE
-    xddaQ+OvhbBM6ZD4t41xOSnVKVGY3t/DJ2xIKiN7TRmWoI/RlbU7z+8r6YXBem2TMVkTjY
-    Ffa5Ifniuc56fEAIslOy5rbwKGe7eQctTOEj3MZzo4ZoKz3t6X5xnlqABDySouCCXrdtws
-    rmoWVv+tX5N0IvZ+hkkYEJwU6QFYjgWNIRg5s5hWcmBMR90HlcneOh72FtkIQZa6Fw1u+5
-    rc027EyNdJxap9MUt7TxLGSFmVCZqVlKrFQds4uiYcnPhB4JJelmqiCok5ouYAyOWdwAJS
-    iFCu4kWeb6lFGLDJwZnUIS4DK0v5kslXK5AAZpTp8GXvyD0w7scVYdvHmTlTniMq1TOyom
-    +qe/pmASjVJN1qJafDuU6wakQeAyzmfQm6s3AwtWeNwOpBLqUu8SsHnCrTYA
-X-ME-Proxy: <xmx:PFQka9Qim6flxF1dxPxUT4W6HrAjLd8IhVqupELN8nzI8NrJ_Byf4Q>
-    <xmx:PFQkayxKgJLGUV9_zIt6Kq5wvWkgZOlwR7Q90xc3cCdhTQX6G0A9lw>
-    <xmx:PFQka1Btlq5Z3jUsCF0Y4hjF60HhLFztLZ0pID4lyHkDNFzbm2aPfw>
-    <xmx:PFQka2FLttTRi2SPwYgsPrHBJsy7NOCVF7kgLDbGhgdlPTDKARXbVw>
-    <xmx:PFQka0MT4Xug4o99CVn7cFqi9Pzf6Tp6UmUAGbnADUJjjUgWPupKCenf>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id B060D780070; Thu, 17 Dec 2026 16:29:32 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797543243;
+	bh=oQr0B9XxeVc7zBIaN/aoeQHjuTwT2Oq8e7UCSBhQ418=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=f93u2tkpVedrFMjVryU2CcVPYeLSL6+/cJ2NJ3mqkLs7jaW9sALSW2J/VscKicRlu
+	 CXxSINXE6rUxP02fDeUuNjBP4qexrnQ9S/WBLfh3NajasvEgjdz3asjLpiiZ+VYDlA
+	 DKSHz6jlWfKXRtc2zIhrecI70GSbrm4iW6Wcn5PxRR4i5Nk3DSqEEboJzCZFar0Lfs
+	 EohVSzgmT/QI71xjSOR7+WYnt+BhXXKQyP8YGaz+ovPKDuGmzPmWh5Jd7joQqty2nw
+	 LO99nclHANb9PafeGFIwX4K0qdvPUFq051I3zGRnfGUwU69PziyzNRz/DUzargrAn4
+	 9DT3segm+h7gA==
+Date: Thu, 17 Dec 2026 15:34:01 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Han Gao <gaohan@iscas.ac.cn>
+Cc: Aksh Garg <a-garg7@ti.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+	Chen Wang <unicorn_wang@outlook.com>,
+	Chen Wang <chen.wang@linux.dev>,
+	Inochi Amaoto <inochiama@gmail.com>, Han Gao <rabenda.cn@gmail.com>,
+	linux-pci@vger.kernel.org, sophgo@lists.linux.dev,
+	Jingkun Zheng <zhengjingkun@iscas.ac.cn>, stable@vger.kernel.org,
+	Alex Deucher <alexander.deucher@amd.com>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>
+Subject: Re: [PATCH 2/2] PCI: sg2042: Disable the Completion Timeout on
+ Sophgo SG2042 Root Ports
+Message-ID: <20261217213401.GA2780983@bhelgaas>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,102 +65,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A76Lf7sXhiFN
-Date: Thu, 17 Dec 2026 16:29:12 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Mike Snitzer" <snitzer@kernel.org>, stable@vger.kernel.org
-Cc: linux-nfs@vger.kernel.org, "Jeff Layton" <jlayton@kernel.org>,
- NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
- "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>
-Message-Id: <0dc3f2f3-5cac-4c06-a080-1355c3ef2fd1@app.fastmail.com>
-In-Reply-To: <20261217204309.93718-1-snitzer@kernel.org>
-References: <20261217204309.93718-1-snitzer@kernel.org>
-Subject: Re: [PATCH 6.6.y 6.12.y 6.18.y] NFSD: Fix a dentry reference leak in
- nfsd_unlink()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-b4-sg2042-pcie-cto-v1-2-2135fb251015@iscas.ac.cn>
 
+[+cc amdgpu folks]
 
-
-On Thu, Dec 17, 2026, at 3:43 PM, Mike Snitzer wrote:
-> nfsd_unlink() looks up the entry to be removed, then collects the
-> parent directory's pre-operation attributes. When fh_fill_pre_attrs()
-> fails, the error path unlocks the directory but never drops the
-> reference that the lookup took on the entry.
->
-> fh_fill_pre_attrs() fails when getattr on the directory fails, for
-> instance with -EIO once the underlying filesystem has shut down. Each
-> REMOVE of an existing name then leaks a reference to that name's
-> dentry. The leaked reference pins no mount, so the exported
-> filesystem can still be unmounted, and generic_shutdown_super() then
-> finds the dentry in use (the last line only with
-> CONFIG_BUG_ON_DATA_CORRUPTION):
->
->   BUG: Dentry ... still in use (1) [unmount of xfs dm-1]
->   VFS: Busy inodes after unmount of dm-1 (xfs)
->   kernel BUG at fs/super.c:647!
->
-> Drop the reference before taking the error path.
->
-> Upstream, commit bd6ede8a06e8 ("VFS/nfsd/cachefiles/ovl: introduce
-> start_removing() and end_removing()") removed this leak as part of a
-> larger rework that is not suitable for stable kernels.
->
-> Fixes: a332018a91c4 ("nfsd: handle failure to collect pre/post-op attrs 
-> more sanely")
-> Cc: stable@vger.kernel.org # v6.6+
-
-Since you are sending this patch to stable@ already, the Cc: tag
-is unnecessary -- and what's more this patch will cause a double
-dput() if applied to v7.3. So the three LTS kernels targeted in
-the Subject: seem good enough.
-
-Reviewed-by: Chuck Lever <cel@kernel.org>
-
-
-> Signed-off-by: Mike Snitzer <snitzer@kernel.org>
-> ---
-> This is a stable-only fix: there is no upstream commit to backport.
-> Mainline does not have the leak since v6.19, where commit bd6ede8a06e8
-> ("VFS/nfsd/cachefiles/ovl: introduce start_removing() and
-> end_removing()") reworked nfsd_unlink() so that its error path ends in
-> end_removing(), which drops the dentry.  That rework belongs to a VFS
-> directory-locking series and is not suitable for stable.
->
-> The same patch applies as is to 6.6.y, 6.12.y and 6.18.y (checked with
-> git apply on v6.6.165, v6.12.122 and v6.18.68), and fs/nfsd/vfs.o builds
-> with W=1 and CONFIG_WERROR on all three.
->
-> Reproducer: export an XFS over NFS, look up a file in it from the
-> client, shut the XFS down ("xfs_io -x -c shutdown"), remove the file
-> from the client (the REMOVE fails with EIO), then unmount the XFS on
-> the server.  On a 6.12-based kernel without this patch, the unmount
-> reported the dentry still in use and hit the BUG above.  With the
-> patch, REMOVE and RMDIR both left their dentries unreferenced over
-> NFSv3 and NFSv4.2, and the unmount was clean.
->
->  fs/nfsd/vfs.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->
-> diff --git a/fs/nfsd/vfs.c b/fs/nfsd/vfs.c
-> index 29f80b665267a..0ae9e6925037d 100644
-> --- a/fs/nfsd/vfs.c
-> +++ b/fs/nfsd/vfs.c
-> @@ -1997,8 +1997,10 @@ nfsd_unlink(struct svc_rqst *rqstp, struct 
-> svc_fh *fhp, int type,
->  	}
->  	rinode = d_inode(rdentry);
->  	err = fh_fill_pre_attrs(fhp);
-> -	if (err != nfs_ok)
-> +	if (err != nfs_ok) {
-> +		dput(rdentry);
->  		goto out_unlock;
-> +	}
+On Mon, Dec 14, 2026 at 04:06:20AM +0800, Han Gao wrote:
+> On Milk-V Pioneer v1.3 with an AMD Radeon RX 6400, the Root Port records
+> Completion Timeout and Unexpected Completion errors during every amdgpu
+> PSP memory training. Some boots hang during the training.
 > 
->  	ihold(rinode);
->  	if (!type)
-> -- 
-> 2.52.0
+> During the training, a single register read can take more than 400 ms.
+> The SG2042 Root Ports support only Completion Timeout range B, which
+> ends at 210 ms, so no supported timeout value is long enough.
 
--- 
-Chuck Lever
+Why is this only a problem on SG2042?  It seems like at least partly
+a Radeon RX 6400 issue if a read takes 400 ms.  The PCIe spec default
+Completion Timeout is 50 us to 50 ms.
+
+> Disable the Completion Timeout on the SG2042 Root Ports, as pcie-qcom
+> does for some Qualcomm controllers. With this change, the Root Port
+> recorded neither error in 40 consecutive cold boots, and amdgpu
+> initialization completed in all of them.
+> 
+> Reported-by: Jingkun Zheng <zhengjingkun@iscas.ac.cn>
+> Fixes: 1c72774df028 ("PCI: sg2042: Add Sophgo SG2042 PCIe driver")
+> Cc: stable@vger.kernel.org # 7.1.x
+> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> ---
+>  drivers/pci/controller/cadence/pcie-sg2042.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/drivers/pci/controller/cadence/pcie-sg2042.c b/drivers/pci/controller/cadence/pcie-sg2042.c
+> index 265246aa18fdee98c09ccc28671138e04a77d31f..d226afdd303ac695e08122a8eb3607d7a154e046 100644
+> --- a/drivers/pci/controller/cadence/pcie-sg2042.c
+> +++ b/drivers/pci/controller/cadence/pcie-sg2042.c
+> @@ -49,6 +49,7 @@ static int sg2042_pcie_probe(struct platform_device *pdev)
+>  	rc = pci_host_bridge_priv(bridge);
+>  	rc->quirk_broken_aspm_l0s = 1;
+>  	rc->quirk_broken_aspm_l1 = 1;
+> +	rc->quirk_disable_cpl_timeout = 1;
+>  	pcie = &rc->pcie;
+>  	pcie->dev = dev;
+>  
+> 
+> -- 
+> 2.47.3
+> 
