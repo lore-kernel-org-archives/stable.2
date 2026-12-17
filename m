@@ -1,69 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797491755;
-	b=dNb7sZ+Qanx0m092AeCnkYwF+bVW9UlbGp30AmZ89wIn0mIallU0YQW35RMp3hVjhUuo
-	 WTGVz3xAJxjFonn8qjkgzmTVum0+RQ59sEPcBSnNHicUYofHXnu3gagy1pgKe5T7oMFw8
-	 KXd1MqrLniQcRZzg44F/iQ0FEmWB7pDblhppWY4hcNZk1q11ZKXCCfBSEV15MXzByqe1R
-	 xINqgzFmvphQ10GUVrywMrCwSCEtsAIU/rcWfSefzNY7J+endrSqgzw9vaGCabUNCPalT
-	 xBis6K8ALx+1p/pJNfkwJVK5IUqnhdiABENeFH50heQ5QqpiV2PapukJee648oJ33dg==
+	t=1797492089;
+	b=ooJHYvav1V5gFbbeKvWFWUqeZNEYTYgnk0//4bTkhlqJ2/xrpLPQMC0CIH8zJkT+d73x
+	 A9fE5fMGy+Rwzw4tONeoeQGiF/sbGPznaUtuxf8EQw55787wMhmoU0kYs3QgrEBpxEefd
+	 odVvBWqUHYut078bEmAOtI4LPFvcEmmNRXAnM8ozXG3TAKsf1XJDExxmL0fpC1iqPfw/2
+	 q0lGTN0bzVD+Qq5Uh/bCxEgApr1UAYjkcN6eiH+Ryad/+qtAMaE7SpDGBlwUqxleecfV3
+	 wTs1OZXw2PfWDe2XhoniiIYEuYlEXsOxA68vJAOOxOlpK7ZBnFqvXQQJaRbja694uig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797491755;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ANHDA2bkhqxQeeDpfjojw/r/N1/w/B+W2XYrak6QwDg=;
-	b=FYE27c/Dbhfjw3GRbDZNBMdu05HlgYWyQ9aPF4bbSeoHckSdIML6Vyn6agdIavE8r5ce
-	 vVYvbq0qYGptZgkmYCWEuHJxQ48qCDoTAEzNjWq6zqK9voeSRy8MDaQQ1VqkwKo+Br2RO
-	 tyaypunm+M0GV6pqTdoxsCvu+ptkEljC767odnvsuUkusp3UGFws7jugai9+DtQodMg98
-	 frROvDz3A7pvZ3PPXlpcwMAwaOYMkF2SinHCkQ1iDwPBMNif8VVu0Am9U0EU8UmBUFQkh
-	 535Hli1h7/G4hFdZHe5H/G1ESGDiZIqcxzO+Hx5V2lng9uDT5Hvo39kxek/f8L96iHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492089;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ctW76ZiZwRCiMI6Ro1yGXidSWSLNaj9NoQAs4ahX+6A=;
+	b=AGvWny/pz+aoScWx1pypX0mUyUk7XFNzFm1Lzw9zgACmliC2DcNmCEzlPjHSlTEY4P09
+	 pEGY4Ic5FFj5Ar+IUVEySzjT380HXxEzJ3dgtRKEXHM2mcoTzUqNWKL/hZTV7RVMiFwAP
+	 rauEhzggq5yCA0t+5OSo5CSdMUZAGLlFXGgnYhzYToQW1LJFjJMbbDKhBqdfHp7FZ+bWG
+	 BWIkFVti4VmWIItGHYhjZV409Zk/vqc2DIdtoKcIKFHb6sqjX5ge9SK43FM2+98LTrn/g
+	 VU1dFR65LaBFO4dzaqdBYWQg4CeUFc1k8lIT1R1q1UYyQZ3sn/ti5JV7HbDLFQPQIug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbIeuiDC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b="JYaBi9/Q";
+	arc=none smtp.remote-ip=115.124.28.171
+Received: from out28-171.mail.aliyun.com (out28-171.mail.aliyun.com [115.124.28.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E18BD606A31D;
-	Thu, 17 Dec 2026 07:15:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910D9606A32E;
+	Thu, 17 Dec 2026 07:21:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 910D9606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbIeuiDC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6BE31F01565;
-	Thu, 17 Dec 2026 07:15:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797491754;
-	bh=ANHDA2bkhqxQeeDpfjojw/r/N1/w/B+W2XYrak6QwDg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dbIeuiDCYoWeW6GZ5oG81UlCYjYSdOReZH5kfRL7Xu/mS0ZDKPYLW/TVk7ZZlJm/k
-	 9nxLuAJDxz0M1WhrLA6bGbIOnIYEnBEGEoLCFff8O85ldKml7ApDmre1YHpQEtVhje
-	 T60dwWbvp+weZOzgKyI6a0pAV2DMcgDnY9NEXqkVpFaNeeBGpwrHoyuH2HqF0zptUs
-	 U2oUDK/HrOckoMX4EXcDpIpGXr2lSWfCsYFliOPhGzIBoW3WnldIHro99WLkvzU7zk
-	 RDapIDScQec+9nuapoxLgMq2UpnEhXRUzOeQS2psOkeI0LkCMAHiBpRED423u+dRyJ
-	 HxSvuWxC9Qeyg==
-Date: Thu, 17 Dec 2026 09:15:45 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Ryan Roberts <ryan.roberts@arm.com>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nick Piggin <npiggin@gmail.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
-	Linu Cherian <linu.cherian@arm.com>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=JYaBi9/Q
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797492082; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=ctW76ZiZwRCiMI6Ro1yGXidSWSLNaj9NoQAs4ahX+6A=;
+	b=JYaBi9/Qiz0r3Q4pYAKPVUBzt3wv6B09GbKXI0sSpcR41GZK/LCtvHAWC03KWylax+U6G76fcAMkt1L727pkAXHzvN9Naqg6wWIgesqfB1sEFD0hvJxRuoWceyIs/YIswXZX5RFIREHUch7ETlPx0HdJF7Rd8/RxbGKld3ckqns=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.100292|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.00143748-0.000122504-0.99844;FP=10328147846840856432|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=10;RT=10;SR=0;TI=SMTPD_---.kPvVwDH_1797492081;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kPvVwDH_1797492081 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Thu, 17 Dec 2026 15:21:22 +0800
+From: Guo Zihao <guozh23@xiaopeng.com>
+To: Iyappan Subramanian <iyappan@os.amperecomputing.com>,
+	Keyur Chudgar <keyur@os.amperecomputing.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v1 02/14] mm/userfaultfd: flush pending reclaim batch
- before filling private shmem PTEs
-Message-ID: <ayOMIVopPVCpY5jO@kernel.org>
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-3-ryan.roberts@arm.com>
- <ec77db77-4f99-4565-9008-4ea7e1ad8a38@kernel.org>
- <64cfe338-9699-4900-9e12-99840fed2f5d@arm.com>
- <b1933fef-20ff-45da-bd64-469b4d8e8220@kernel.org>
- <6a2b28a1-3632-4b4e-a4c2-2ca180e00961@arm.com>
+Subject: [PATCH net] net: xgene-v2: drop RX descriptors whose length exceeds the buffer
+Date: Thu, 17 Dec 2026 15:21:21 +0800
+Message-ID: <20261217072121.2322695-1-guozh23@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,88 +66,52 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <6a2b28a1-3632-4b4e-a4c2-2ca180e00961@arm.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 08:25:37AM +0000, Ryan Roberts wrote:
-> On 14/12/2026 19:51, David Hildenbrand (Arm) wrote:
-> > On 12/14/26 18:25, Ryan Roberts wrote:
-> >> On 14/12/2026 16:50, David Hildenbrand (Arm) wrote:
-> >>> On 12/14/26 17:41, Ryan Roberts wrote:
-> >>>> Reclaim can clear a read-only PTE mapping that maps a shmem folio and
-> >>>> release the PTL while the TLB flush is still pending. For a MAP_PRIVATE
-> >>>> mapping, UFFDIO_COPY can fill that empty PTE with an anonymous page
-> >>>> containing data supplied by userspace. UFFDIO_ZEROPAGE can install the
-> >>>> zero page. Neither operation needs the old shmem folio's lock, so either
-> >>>> can complete before reclaim flushes the old translation.
-> >>>>
-> >>>> On x86 and arm64, a thread can therefore read the old shmem data even
-> >>>> after the ioctl has returned and another thread sees the new contents.
-> >>>> On arm64, installing the replacement PTE before the old translation has
-> >>>> been invalidated can also violate break-before-make requirements.
-> >>>>
-> >>>> CPU 0 (reclaim)          CPU 1 (UFFD handler)     CPU 2 (reader)
-> >>>> =======================  =======================  ======================
-> >>>>                                                   Cache VA -> A (RO).
-> >>>> Clear the PTE for A.
-> >>>> Batch the TLB flush.
-> >>>> Drop the PTL.
-> >>>>                          UFFDIO_COPY takes PTL.
-> >>>>                          Find the PTE empty.
-> >>>>                          Install VA -> B.
-> >>>>                          Drop PTL and return.
-> >>>>                                                   Load VA through the
-> >>>>                                                   cached mapping to A.
-> >>>
-> >>> I think I argued somewhere already why we don't really care about it, and why i
-> >>> skipped this (and more similar things, like during UFFDIO_MOVE). In short:
-> >>> that's not how UFFD is used. UFFD users either zap or never fault in in the
-> >>> first place.
-> >>>
-> >>> Otherwise your UFFDIO_COPY / MOVE / ZEROPAGE will just fail unpredictably.
-> >>>
-> >>> So I don't think we have to worry about this in the context of this series.
-> >>
-> >> Hmm, I think you're saying that if user space does dumb stuff with the API, and
-> >> end up losing coherence, when we don't care? Dev has a reproducer that shows the
-> >> user definitely can do this.
-> >>
-> >> I guess on x86 the user is only hurting themself, but on arm64, this also
-> > 
-> > Ah, yes, that's what I meant. "nobody cares" but in fact "arm64 cares for
-> > different reasons" :)
-> > 
-> >> violates BBM requirement, so left unfixed, a rogue user could theoretically
-> >> force amalgamation in the TLB, which would be a security escape.
-> >>
-> >> I can look into fixing it only for arm64 if that's preferred?
-> > 
-> > I guess we can fix this here for all. I was just confused for a second why we
-> > should care ...
-> > 
-> > Would it really hurt if we just unconditionally flush_tlb_batched_pending() and
-> > get rid of mfill_sync_tlb?
-> 
-> I have no idea; I was trying to minimise the chances of actually flushing.
-> 
-> I'm using mfill_sync_tlb() in a later patch as a convenient place to put the
-> sync_tlb_flush_for_bbm() call. But I guess we are going to try to figure out a
-> cleaner way to do that.
-> 
-> If we don't care about performance here (or are convinced this won't hurt it),
-> I'm happy to change this to unconditional flush_tlb_batched_pending().
+xge_rx_poll() reads the frame length from the PKT_SIZE field of the
+receive descriptor and hands it straight to skb_put(). PKT_SIZE is a
+12-bit field, so the hardware can report up to 4095 bytes, while the
+receive skb is allocated with netdev_alloc_skb() for XGENE_ENET_STD_MTU
+(1536) bytes and the DMA mapping is set up for the same length. A frame
+longer than that makes skb_put() extend the skb past the end of its
+linear data and corrupt neighbouring heap objects -- and it is already
+beyond the buffer the device was told it may write into.
 
-Normally UFFDIO_COPY/ZEROPAGE are completion of a page fault reported to
-the userspace, which is not exactly a fast path.
+Reject descriptors whose length exceeds XGENE_ENET_STD_MTU before the
+skb is touched, and let the existing error path drop the frame and
+refill the ring.
 
-It's still worth benchmarking, but I believe there won't be measurable
-difference in realistic scenarios.
+A userspace copy of xge_rx_poll(), given a receive descriptor with
+PKT_SIZE 2000, calls skb_put() with 2000 bytes on an skb whose end is
+1728 (netdev_alloc_skb() for 1536 bytes) and ends in skb_over_panic:
+
+  skb_over_panic: skb_put len:2000 tail:2000 end:1728
+
+Fixes: b105bcdaaa0e ("drivers: net: xgene-v2: Add transmit and receive")
+Cc: stable@vger.kernel.org
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+---
+ drivers/net/ethernet/apm/xgene-v2/main.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/net/ethernet/apm/xgene-v2/main.c b/drivers/net/ethernet/apm/xgene-v2/main.c
+index b51f320149e5..491b928e1457 100644
+--- a/drivers/net/ethernet/apm/xgene-v2/main.c
++++ b/drivers/net/ethernet/apm/xgene-v2/main.c
+@@ -323,6 +323,12 @@ static int xge_rx_poll(struct net_device *ndev, unsigned int budget)
+ 			goto out;
+ 		}
  
-> Thanks,
-> Ryan
-> 
-
++		if (unlikely(len > XGENE_ENET_STD_MTU)) {
++			pdata->stats.rx_errors++;
++			dev_kfree_skb_any(skb);
++			goto out;
++		}
++
+ 		skb_put(skb, len);
+ 		skb->protocol = eth_type_trans(skb, ndev);
+ 
 -- 
-Sincerely yours,
-Mike.
+2.50.1
+
