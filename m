@@ -1,62 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797472811;
-	b=3SSChztK0dRWOcZ/YX3z3FGMy4scVEVf4es6JeTTqeBPpvTPVZhvH05q1VT2junwkUfO
-	 fPDVp1182RAMG5ZjDABzYn94lBKIN+R9P0jXIf+n+YerILk7ZVrnnc3jG/eKWeKOOLvit
-	 yX588xiFLiA/c1Lu7fzpHZab4vL6tyWfz1ghAkXH/xOB+4WTBbzNV5s4ZUeqkz4JGl1oP
-	 xRVrghPxFgYEl/B8sVZeQAXZr4eP6/6L62VdMeOd7iP3T8/jV/7gWHZtfsGKn2wIOff9S
-	 /HbKxH2OOOmcC5g+33SGe6FbT5srrkJG0ED7ERbBoRrV+Cmx/drD7g85gZwoVvwma9Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797472811;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QVWEB5CO/YfmVarOrEgVmysaR3corwzkIikFx1LY1eA=;
-	b=ty8zNvDIwvmYghbXoJPqDNLjlTpQ1kY/mGd4qUUvaGiGjqg1BmXUb445lVMibR0YiPr6
-	 y/F/Fte17jJHDjvPj6wLAJG61d2ZPJs1MROXvW77RYlxai4J3fsKfeQqTzbwrNAcHqNtr
-	 exziej6Ghhy6MbeAb6bC324t1tQUTBcpfcAKIYHg9zOpXfhvSJf77BDXH7zirOdwyhw04
-	 S5qwYr6HiL+G0LI830w3qXxPqrJ7HUMHLHlrmg5gsMi48hvfC+YTV75nGOnpbo3Medfmg
-	 kP5/QFa0hVULA7cXYw6cEeQ+wXenTGPt9ashk3RQZ4x6WOQcXkGajY0TAK/i2uAOhRA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=W1xmgDCm;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797473789;
+	b=CivbQVc3oozQNoA+y4XnIRDu9C8Itf1kEbsgstF/1I4wf/GOqaEWNdHe5uDyoMcCXKRT
+	 YWR33PyTPXoyY5lz+vnNsF7env5Y6VYNCUspbC5SVe76Uq1N+7E/pwY6EJX70K98XpLdz
+	 +vokpgTE77gaQsW4lCu+PJ1mKiYLv71WN9Ok8X8EgoaAg9mGQZ/41rbP9p3pU0WRebvUS
+	 PUWx2B8Y5plo/xFIyamHiF0Dyoki9WiTr2gq3i/MSXwNFLC+ipLQCap4pOHmd3B5hDlcE
+	 iI56oUvpekxdSJlPYg2T0fW5eCsAtgnnVy7PV1NzxaLwbUOoU8zdV+5qiYLfCF8fM+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797473789;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=d7Heo1/VnF/TtB8JEmxV0Fpdjb0scT72yCrFgLae3wY=;
+	b=udWlToRV/7kggpXfYucVo0gybpvb8wo7hlxLZnk3na+JYlJSrsygMcn7tl7t0Rr0t79N
+	 Cxm0EofhPsMngD/a6hL56yIfjT7kIQ8CvW2x2CzYRKQXeNWFyLbCVwUDEtrDKus48c8qf
+	 Dp5RxHfAOEwEcldP9tObKvQG4XDjfHvKwVOWj06udgUIMnq0vxfiA3DJyX9D41ceZuu/h
+	 LX88ZedNXgVJ77UfKY55WNQazzr7BkmCQOpu0yiZGwU3p+scuqX2H6u62pylzUY3oc1BQ
+	 Ul7ps4jUXGGJJRcdlhYBv/rE7d1v63Wkm/ByVGs6avlE1sOK52xZZvasdp8ZLKHtXbw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q9bxd4BJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EEE8606A32E;
-	Thu, 17 Dec 2026 02:00:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EEE8606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBC0606A320
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 02:16:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BBC0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=W1xmgDCm
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797472807; h=From:To:Subject:Date:Message-Id:MIME-Version:Content-Type;
-	bh=QVWEB5CO/YfmVarOrEgVmysaR3corwzkIikFx1LY1eA=;
-	b=W1xmgDCmcaDUR8GONs+TACJlDN8EzU/cwyi43Yu/QOtKFzxUa+sq1whLezeVnr9FPURK2/cKhvq1N97WenjHYtvJWZZBIq1AIizRbIs3yPSgUnTwzaU0ocY9G38bN47iGgJhFFLz5K7wc2Bjtl461Y9xV23txfXSAlQWAn/SbPg=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHa-CUf_1797472806;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHa-CUf_1797472806 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 10:00:07 +0800
-From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: Yunye Zhao <yunye.zhao@linux.alibaba.com>,
-	stable@vger.kernel.org,
-	Song Liu <song@kernel.org>,
-	Yu Kuai <yukuai@fygo.io>,
-	linux-raid@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>,
-	joseph.qi@linux.alibaba.com
-Subject: Re: [PATCH 6.18.y] md/raid5: clear bio status after waiting for reshape
-Date: Thu, 17 Dec 2026 10:00:06 +0800
-Message-Id: <20261217020006.39898-1-yunye.zhao@linux.alibaba.com>
-X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <2026121648-silencer-designate-b948@gregkh>
-References: <20261216130454.61083-1-yunye.zhao@linux.alibaba.com> <2026121648-silencer-designate-b948@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q9bxd4BJ
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so1913075e9.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 18:16:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797473788; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WL4zzs0qGZ+qNfJF+0AxTa4cpJm4f7x9Un3T8fv0TE1pVY/h9WjQtffLt/YYmfal0o
+         2Ufkf919UmejWQ9R2DeCNQKS/ru5JJnP6ZadZMpGpNsmIVMWy7KKsiW7nRYIpffNTNrG
+         WQOY+ZM8KIMaDn1Nj63FQPC0NC8oW3A43bnzIZjcWNlEQbw/OWd+u4Y4/v9MNS/+X61h
+         7DfbkDUtRScnqzKLS6qlVWZi9dV1taX6EP6dGyejWzauhdWr4IAWDONEtuIuS35uwuCm
+         hG9UaEeuowke1eXqY1wh0fIWAqfx5ZB+2ecWwtYTwvFSJFlrm8dZeTY3jqEpAytcorOw
+         sQBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=d7Heo1/VnF/TtB8JEmxV0Fpdjb0scT72yCrFgLae3wY=;
+        fh=fAjiOQUN05At0bMtwfd5NaII+9g9LUbJP5OZ1tVBlMY=;
+        b=aP+bu7hX8UGauerpZMK+3cOjvb7F2fqMYGJST388O1inrlN73hDbGzHviglThmIXOv
+         MmZ97rO12PzcsDQYe2BHLmCCqdJNNLtpxQR9xFDEfS/yK5krCBEi7J6xrNpSc84R1z3G
+         ZuZTwlYBSMeDr6IAm36hA3QOHLU577COMcJ5mvfd9XG5itYVA5tfY54UTF5eiyQeSUUu
+         EPPkDOSOmUZ6gBeuInorKFBhg/6cejQIe6ml+fgTQsslQExiy0BiU4yq6rTblBlK+t2w
+         Uxh7AgZfh0nQC5wohjAx4CJaJbHihHu8TAUWUr8+NwW0AA0HoGKeYgLWtzK4chyB25H4
+         +w0w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797473788; x=1798078588; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=d7Heo1/VnF/TtB8JEmxV0Fpdjb0scT72yCrFgLae3wY=;
+        b=Q9bxd4BJyWNU8mPuonYoDhu1h8KVjohZUf+/uGLvRB8KKHu07w5JF1vPMSPfGDORVm
+         rXWVnNTSUTnt36d4ELNOnCtDicV2nX2joOIcb6YnCtxdjgeRP6oe36bQF9WoYasjBBZg
+         VNTWckjSBTRJILeRsMBJXa8L8BqabIx4C0HTK0x46cehIThUMtRtRGusQB4ovnsjuiWD
+         zbVYwiRLJcKq3rLnKus5QCgYC6WbXR0Y41NnsuQIQROLuvpMwm7q585+88xhwWYTTiju
+         IVGSMh/9MkypEj2wKYrq3ZVLkOHQhOB9W6WI7shUlZmU2x15K1JnSeT9n2BxmnzimIKx
+         QS4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797473788; x=1798078588;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d7Heo1/VnF/TtB8JEmxV0Fpdjb0scT72yCrFgLae3wY=;
+        b=uVu1IhviVDZCd7qC+PfHuT2WjsjI16MHOrQhh9yzUO5u6PtpKz2/Q4vqqGuCwvuOIU
+         86deA7TBWi0kPtwts+YvVqb6bJFXEafV6YrIAZXFZvBnSAm0kPE6gAfw/lGGid0A523E
+         pdVQxajjCX12vPf4t+eyX6Eiiactuihg4B9EaXSg/7to+xwaje6neJTBB/umCLNe0ZoO
+         CimrcoUvDtxdywVreszxO02YbRuK2Tl5o0CTWr2J+7lvExGS1qSUVzXvUH/OHnJQA5iY
+         FsoDt+QuvUHCp89fx0g2HE4sK6jgrvB2uhqkTg3oCrhH0ILhLQF40D3RlsCcSldK5pOh
+         2ECA==
+X-Forwarded-Encrypted: i=1; AL+hErHW6jk3kXBEON0BXDnoA2RQOG8j5JXtZ7RbjNEksQGE0vNzDaEoI4H5HAR71W79+ITHhbAf5V0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/t9sEU+3nczQdP/nn4scxaFAlbuiifeFa8TYmD1n5wSyVRtHj
+	nWqKO3iYWDKffSllbS2sGkS4ZOjhlJlKc8d0HCICoxW+Xoq1sduhJSXcCao/YiC2duSprzXUnpd
+	ZP6qxtlQr6TuYQvam1fs8jZSqjRFptT4=
+X-Gm-Gg: AZFdTZd2AoYTyWGZPKwKeOYvjI9OGzBLW6/e44UJaT0DxQx28+bv/sC31zSg49UEiel
+	nhhoc+qA1ktWHUTyFJWBA78axJfi0ymwDsG60iLnuLfznk/YG5WtCJ8TCz7RwtWjh/VAKs5989n
+	MZmaqnaxwMb1ZBMFs12bc7FoVZC9z+EBxGKkxqNRCt2Ej762MiUmwNFcB2xupUtrah0BbVbynun
+	Wi6aIWaKkWa9Zs8Up2JtoUzyTn92jZIpLZr+CukC7ZSZlOPAX1GTyGwaYsT20GpHdDCucIHn//j
+	Uf3ylTc5ZQaFl6dg+QeP4kF7ziFW6lmwuje+sxgxGJK3r+6KbMF9vravjvHJxS6Zr2B1tp3Ahbp
+	q+x5SJXiLzTjcs3EwUlsZmEhfUxHJQCnXhR2iabrC/YW231s3qpAm343zyc1+xKphCDVC3gcEex
+	n9mtDHu/Ot9cvInvPG
+X-Received: by 2002:a7b:c056:0:b0:4bb:5f12:336a with SMTP id
+ 5b1f17b1804b1-4bd99002b67mr28664515e9.10.1797473787718; Wed, 16 Dec 2026
+ 18:16:27 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,36 +105,59 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261212-binder-batch3-1-functional-v1-20261212-v1-0-4b0c320f9aec@gmail.com>
+ <20261212-binder-batch3-1-functional-v1-20261212-v1-1-4b0c320f9aec@gmail.com> <ayLaSM4JYrTLNTqY@google.com>
+In-Reply-To: <ayLaSM4JYrTLNTqY@google.com>
+From: Poil Zero <poilandgginchi@gmail.com>
+Date: Thu, 17 Dec 2026 10:16:16 +0800
+X-Gm-Features: Aa3M54rLXp1F3TtHdzlB96un2HzHvqFzpwDDv8KTSqogF1v2Imlw0e4JwVq0PmY
+Message-ID: <CAGdLfDdWTCafqU4r9KSXci_za7Nwh-CASu1a05cKn5GU7DoxJw@mail.gmail.com>
+Subject: Re: [PATCH 1/3] rust_binder: report death notification allocation
+ failure via BR_ERROR
+To: Carlos Llamas <cmllamas@google.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, =?UTF-8?B?QXJ2ZSBIasO4bm5ldsOlZw==?= <arve@android.com>, 
+	Todd Kjos <tkjos@android.com>, Christian Brauner <brauner@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Wedson Almeida Filho <wedsonaf@gmail.com>, 
+	Matt Gilbride <mattgilbride@google.com>, Paul Moore <paul@paul-moore.com>, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 02:26:06PM +0100, Greg KH wrote:
-> On Wed, Dec 16, 2026 at 09:04:53PM +0800, Yunye Zhao wrote:
-> > The STRIPE_WAIT_RESHAPE path sets BLK_STS_RESOURCE on the md clone and
-> > md_end_clone_io() propagates it to the original bio. A successful retry
-> > never clears it (req_bio_endio() only writes bi_status on error), so the
-> > IO completes with -ENOMEM. Clear front_bio->bi_status after the reshape
-> > wait, as the non-split path of upstream commit 661102bb87e4 ("md/raid5:
-> > split reshape bios before bitmap accounting") does.
-> >
-> > This is a stable-only patch taking just that status clearing. It applies
-> > on top of commit 418b3e64e445 ("md/raid5: Fix UAF on IO across the
-> > reshape position") queued for 6.18.y/6.12.y, which replaces
-> > md_free_cloned_bio() with the completion wait.
+On Wed, Dec 16, 2026 at 06:36:56PM +0000, Carlos Llamas wrote:
+> nit: please drop this emtpy line between tags.
 >
-> Why not take what is in upstream instead?  That's always preferred.
+> The change itself LGTM, so feel free to add for v2:
+>
+> Acked-by: Carlos Llamas <cmllamas@google.com>
 
-Hi Greg,
+Thanks for reviewing all three patches, Carlos! In v2 I'll drop the
+blank line after Fixes: and add your Acked-by to each patch.
 
-The upstream clearing is in 661102bb87e4, which belongs to the llbitmap
-reshape series and depends on the reshape bio-split infrastructure
-(mddev_bio_split_at_reshape_offset(), added by ffd3e73d6e0c, and
-conf->bio_split). None of that is in 6.12.y/6.18.y, so taking the commit
-whole would backport a feature, not just the fix.
+Shengqiang Zeng
 
-6.12.y/6.18.y never split bios at the reshape offset, so only the
-unsplit path of 661102bb87e4 is relevant: clear front_bio->bi_status
-after the reshape wait. This patch takes exactly that hunk.
-
-Thanks,
-Yunye
+Carlos Llamas <cmllamas@google.com> =E4=BA=8E2026=E5=B9=B412=E6=9C=8817=E6=
+=97=A5=E5=91=A8=E5=9B=9B 02:37=E5=86=99=E9=81=93=EF=BC=9A
+>
+> On Sat, Dec 12, 2026 at 10:42:45PM +0800, Shengqiang Zeng wrote:
+> > request_death() queues BR_ERROR if allocating the death notification
+> > fails, then propagates the allocation error to BINDER_WRITE_READ. This
+> > reports the same failure through both the Binder protocol and the ioctl
+> > return value, and prevents the read phase from delivering the queued
+> > error in that call.
+> >
+> > Return success after queuing BR_ERROR so the error is delivered through
+> > the Binder protocol, matching the C driver's command handling. Failures
+> > to read the command arguments still return their user access error.
+> >
+> > Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+> >
+>
+> nit: please drop this emtpy line between tags.
+>
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+> > ---
+>
+> The change itself LGTM, so feel free to add for v2:
+>
+> Acked-by: Carlos Llamas <cmllamas@google.com>
