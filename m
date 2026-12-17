@@ -1,47 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797471574;
-	b=CXRmImnhBojmqjrXXyLxrCxxEX/lW39a/p12x7llWa8xumvAVMlDMkdFMIBUFHpMow1o
-	 RYknVWNNL5iu+v5bUZ7WNjJQlsl6UE5IddO5Qc/EX5KezDMikkVwQ6CDX2zT4JhN4CYvp
-	 cOBzfS9ZPlfNaXG/VDhFaWwhnYNuCQAbFXbblr0yhhzJ7FeCNDoLLwgi2hVj3k7RlGA0U
-	 muwi43bQGC5ioAqHdc3Ap/YliSj0AIGohyfJZACk4Ia9B4J0mC1pU5aMJ1xfJWRqljY8b
-	 H3iUsWveHIwgQau/Vod/9WM5pQBoV4HqbHDKnRiXvvQCtA4x99alQOTrJ6Wd4Eb8H1g==
+	t=1797471594;
+	b=yXqW52Bh1D9fYrzztMb9jYk++3vZ5I3rf8d/nySNqUCx/mxpYTkd/bTdkgtCirhDxmFT
+	 1kGBBUv9mSXE/ieRO87DPUka6xesWHKCHV0SxQRQnTKulD9aD/bp4kRcBz/XOFKyl+kyD
+	 Okdix1+v7WyHdXVlkfKAICIUxZ1eiSP/p7/XlzpWVxX+F9NfVmzO+kMMZp2KX5IwbrSzM
+	 3A4KJLm9isNEXRkvSvql7jfTv/54msYncIWylPPjuyMGzXPobaCQa54eFWp3z0VsnKkkY
+	 g1M99gZlf666gSpkxUboxyVATXwt9EbzhV/KRnaXwEGytmWNyKQq1I6NGIkr4iXOFcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797471574;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=OTXvuOvkMfmcUzhYy4s3AYyylP00Iij+w5q7q29eDwI=;
-	b=uBgssHD0sTtTUDraFjLm+IuxCQ+cqkQwIHZbfWNLPcyShp1+c/Ni2tisCVLzAZiI9zlu
-	 jAXLjyhiRSh80eMgdXSu/TvsZqhQQY9JRw3ejGKdHvreXcrw31mK72ylRmdJbrWMvYvuf
-	 u7UjHKiA9QvvB0xVcQiS5wXIAfE7HYLb79/TsYVFCDXDGvYOnC2vEoSptqYEqKf1icdfU
-	 MEAg0+ar1Gyb/z6hU/GKCIUhsF4srmdSnUslEF1UDyvX9I3NS44TXed/iSIoe/b17cay2
-	 r1CtmuKFzsat+Xx+uYSQmM5xido5Ksqstdb1t1Z/ZbYC7RN49PPo4N+FCAYObvErgdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797471594;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=oeiIb8LZfAHPmjk9M1eLOODUDgrj+2Hx1kTlafh0vfo=;
+	b=YcBBha1/RwgdWyrm/vERHwMNHMKohB+FUdjOr4ukvQhe/H9FKdPrcWyLKxjUOb5M2sIj
+	 pDX7F1x6S+wjudd/7aMvTmJCwNVn+dKMXFjqthThJtGkXs7yeJRmv4HOH0hmZ4xlPFMzK
+	 0HnFkJ49Ljbrlcm/ljOxREkmM8W0r9/hXl/fTN50B2XL+At43WHX0TkJ4hj0ItTyt65go
+	 USOwpLF0wq6w4+6koxurMcTVbeHw7t0ndussOH1Zc2CAU6/ypGHMT4F2frABIOBrDRRIV
+	 cf8wXFrmXyX7eXpZCjoOhdxCvXQeR+qW55wvMxdFtDr6YQbSocXWMT/gwqFQfOP8c3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iehhbD22;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CoGEA2pe;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF59D606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 01:39:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF59D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3727B606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 01:39:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3727B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iehhbD22
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=OTXvuOvkMfmcUzhYy4s3AYyylP00Iij+w5q7q29eDwI=;
-	b=iehhbD22W4MKIZzIY9rR0usw7qwY2AYDnxJMv0FhkUdfQamgx715chsiGfl8Vu
-	g7cY8/uFH7+ibBBGoNz2CH4ugM/VzZ9dpRDTcocSwmzMqtV4BFYLF8GvNJ15HT0O
-	xVFx9Zf86rTBto9J4BSIkDv2EIzWRnPTuuZhlKJaYFM7M=
-Message-ID: <f80d1086-5186-46bb-a9b5-6185143c5568@163.com>
-Date: Thu, 17 Dec 2026 09:38:52 +0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CoGEA2pe
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f5844e383so55062685a.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:39:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797471592; x=1798076392; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oeiIb8LZfAHPmjk9M1eLOODUDgrj+2Hx1kTlafh0vfo=;
+        b=CoGEA2peOoZd0lTlYRlFF9/OTnaEyNbBm4zvQ5ZsxNOmWlktneGKRQURwsWTSWQOX/
+         /1LJUwkKtYJao5EsJxdzcECqqDGsm0Aqd8gaM4hf59f96NpoLVlX/yRkFKCVi61tlwy9
+         huUAuq1MsLRfTYicxx7cDhQd/XB86vr36pdmMlLxurAw/Ww2YfcBvoVVuYbOHfORi17t
+         3g4x6mv3MZ+vaV7K5YJ2XYghjYoRr6wcLAydZfQaqX411AkybJTClwPaeeBOyohf0JM2
+         kyd49ARUEWufhJnihv1HsxSAjxagw3K7srRkKVavuni4Yp9jJ7RK3mttYg5t7cp0Tbr+
+         wE6A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797471592; x=1798076392;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oeiIb8LZfAHPmjk9M1eLOODUDgrj+2Hx1kTlafh0vfo=;
+        b=uNrTQjYX8fiq0YTc9MElh5VdoSWJeeqjMvjpHP967WKx0ORFwOayr72PzKPqM35sCc
+         c0M0VOxO+5LFcIlAdfwlJGVwpPI/BU9n56VfLjuu3z8Yx/9hpI1G628WwaXOk1URQBrL
+         vkJqMkLVslhbbUUb08a0Qx3RU8j+zysi0jA8CR5uDn9r9Dy2Y3tkrcy856PLjkpDL3hl
+         bIU0Af5cqP3FXMmv8EpRstkb50LbD0tMQoxFwwtr82K07JNASsH3O1gAKUNdgsfJkE4J
+         hhuSKR5FxFaefC/iBdgY7s2m6NKuRkjRfGXkcprIHoBz52puA7f6W/y0TUPXV0EchC1u
+         hdOA==
+X-Forwarded-Encrypted: i=1; AL+hErFLioGJcBZjH+m044AGKlgc/+hh4mU8TvLWC1NNdCbZxW6DBb7PrMfmheqKGE1+KpJ+CumcfaE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxgCyPT79B+Aj+cdHNUJRwF9fyv3kWwtsVz4b9LA/nbR/pqzkK
+	iKY9OkgkCHpzeZ4Ec/AXNUac6L3brhJkZtMcuPrck83Zk/Ieh+vLKKnGu0Pm4Aqm9vVUg1GJqZS
+	sfVcLuN2xYw==
+X-Received: from qknoq16.prod.google.com ([2002:a05:620a:6110:b0:94c:6592:233f])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a99a:20b0:94e:31fc:28d9
+ with SMTP id af79cd13be357-94f125d1f70mr25045585a.53.1797471591951; Wed, 16
+ Dec 2026 17:39:51 -0800 (PST)
+Date: Wed, 16 Dec 2026 20:39:48 -0500
+In-Reply-To: <CAMr8NgqzxwjCOwhphuW9D=4mn38oeYB6jmdLL-x=DaVuseuvCQ@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -50,105 +78,39 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/hugetlb: keep max_huge_pages when dissolving surplus
- folios
-To: Muchun Song <muchun.song@linux.dev>
-Cc: mawupeng1@huawei.com, sunnanyong@huawei.com, wangkefeng.wang@huawei.com,
- Longlong Xia <xialonglong@kylinos.cn>, David Hildenbrand <david@kernel.org>,
- Jinjiang Tu <tujinjiang@huawei.com>, Oscar Salvador <osalvador@suse.de>,
- stable@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>
-References: <20261216083436.3532978-2-love_goo@163.com>
- <71614A1B-6D3D-484A-BE34-EBE4800B63E5@linux.dev>
-From: john <love_goo@163.com>
-In-Reply-To: <71614A1B-6D3D-484A-BE34-EBE4800B63E5@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v+kuPSNrxS7vOg--.42682S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXryxuF4kWr1ktFy7Kr4kJFb_yoW5CFWDpF
-	y3G3ZxurWUXrykC3WIqF4qk3WUK3yUW3y8Zryxtw4fZrnIyry7KF9xXr1rWa4vvrW8GrWI
-	gr4qqFyqgFn0v3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UYAp5UUUUU=
-X-CM-SenderInfo: 5oryvsxjrrqiywtou0bp/xtbC7A-9NmsjPS+6VAAA3c
+Mime-Version: 1.0
+References: <CAMr8NgqzxwjCOwhphuW9D=4mn38oeYB6jmdLL-x=DaVuseuvCQ@mail.gmail.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217013948.627421-1-willemb@google.com>
+Subject: Re: [PATCH net v2] net/sched: em_meta: reject out-of-range INT shift values
+From: Willem de Bruijn <willemb@google.com>
+To: azaalijani06@gmail.com
+Cc: jhs@mojatatu.com, jiri@resnulli.us, netdev@vger.kernel.org, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	horms@kernel.org, stable@vger.kernel.org, 
+	syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
+Content-Type: text/plain; charset="UTF-8"
 
-
-在 2026/12/16 17:56, Muchun Song 写道:
+On Sun, 13 Dec 2026 09:23:38 -0600, azaalijani06@gmail.com wrote:
+> The meta ematch stores the shift values from the userspace-supplied
+> header without any validation. When a packet is classified,
+> meta_int_apply_extras() shifts an unsigned long by that value, so a
+> shift of 64 or more is undefined behaviour and triggers a UBSAN
+> shift-out-of-bounds splat.
 >
->> On Dec 16, 2026, at 16:35, john <love_goo@163.com> wrote:
->>
->> ﻿From: Longlong Xia <xialonglong@kylinos.cn>
->>
->> mainline inclusion
->> from mainline-v7.3-rc2
->> commit 267bede12d3b108ca29997ce280e927a570ec97f
->> category: bugfix
->> bugzilla: https://atomgit.com/src-openeuler/kernel/issues/TBD
->>
->> Reference: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=267bede12d3b108ca29997ce280e927a570ec97f
-> I don’t know what you are doing here?
-Sorry all — I accidentally CC’d the wrong people on a patch-related 
-thread. Please ignore this email; no action is required. Apologies for 
-the noise.
->> --------------------------------
->>
->> dissolve_free_hugetlb_folio() can remove a free folio as surplus when its
->> node has surplus pages.  In that case remove_hugetlb_folio() decrements
->> both nr_huge_pages and surplus_huge_pages, leaving the persistent pool
->> size unchanged.
->>
->> Updating max_huge_pages as if a persistent folio had been removed can
->> therefore corrupt the persistent pool target and underflow it when
->> max_huge_pages is zero.  Keep max_huge_pages unchanged for surplus folios,
->> including the vmemmap restoration rollback path.
->>
->> Link: https://lore.kernel.org/20260814083027.1419487-1-xialonglong2025@163.com
->> Fixes: cb402bbdabca ("mm/hugetlb: fix surplus pages in dissolve_free_huge_page()")
->> Assisted-by: Codex:gpt-5.6-sol
->> Signed-off-by: Longlong Xia <xialonglong@kylinos.cn>
->> Reviewed-by: Muchun Song <muchun.song@linux.dev>
->> Cc: David Hildenbrand <david@kernel.org>
->> Cc: Jinjiang Tu <tujinjiang@huawei.com>
->> Cc: Longlong Xia <xialonglong@kylinos.cn>
->> Cc: Oscar Salvador <osalvador@suse.de>
->> Cc: <stable@vger.kernel.org>
->> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
->>
->> Conflicts:
->>     mm/hugetlb.c
->> [ OLK-6.6 still has dissolve_free_huge_page(struct page *page)
->>   instead of mainline dissolve_free_hugetlb_folio(struct folio *folio);
->>   the same adjust_surplus guards are applied to the 6.6 function. ]
->> Signed-off-by: Wupeng Ma <mawupeng1@huawei.com>
->> ---
->> mm/hugetlb.c | 6 ++++--
->> 1 file changed, 4 insertions(+), 2 deletions(-)
->>
->> diff --git a/mm/hugetlb.c b/mm/hugetlb.c
->> index 16e828e1c792..5e98980d7fb9 100644
->> --- a/mm/hugetlb.c
->> +++ b/mm/hugetlb.c
->> @@ -2448,7 +2448,8 @@ int dissolve_free_huge_page(struct page *page)
->>         if (h->surplus_huge_pages_node[folio_nid(folio)])
->>             adjust_surplus = true;
->>         remove_hugetlb_folio(h, folio, adjust_surplus);
->> -        h->max_huge_pages--;
->> +        if (!adjust_surplus)
->> +            h->max_huge_pages--;
->>         spin_unlock_irq(&hugetlb_lock);
->>
->>         /*
->> @@ -2468,7 +2469,8 @@ int dissolve_free_huge_page(struct page *page)
->>             if (rc) {
->>                 spin_lock_irq(&hugetlb_lock);
->>                 add_hugetlb_folio(h, folio, adjust_surplus);
->> -                h->max_huge_pages++;
->> +                if (!adjust_surplus)
->> +                    h->max_huge_pages++;
->>                 goto out;
->>             }
->>         } else
->> --
->> 2.53.0
->>
+> Reject such configurations in em_meta_change(): if either value is
+> of INT type and its shift is >= BITS_PER_LONG, fail with -EINVAL so
+> the invalid filter is never created. Reproduced with the syzbot C
+> reproducer: UBSAN splat before this change, clean run after.
+>
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Reported-by: syzbot+7721fa414292e0f5af61@syzkaller.appspotmail.com
+> Cc: stable@vger.kernel.org
+> Signed-off-by: yealux <azaalijani06@gmail.com>
 
+This patch does not apply cleanly to the current net tree. As a result,
+the NIPA checks could not run. Please rebase onto the latest net and
+resend as v3.
+
+-- 
+pw-bot: cr
