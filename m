@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797523846;
-	b=uZXFEgplnZLUkpC4cPXHDC6Iy0UANRwJOsxMOOOK0P9qrszLPwslB6whMdQ/UqFDC/Cv
-	 Xn4DICpvfR03bGWGtU7VAET0O61cOsj5scg/cfXz5JtG691pJBK1LOOBCfhGuWYIXaEbC
-	 25+TLANofWhnPDWGizn5bnbYjFr2pqgkc2LR8Dnv/8xdXBdXEFCbgr/YLdJpXaTerrKzt
-	 mGofHOYHIuY9HhmadUTV52bNIP3CtPPM5uC9oeWtqbZVT4mwYHBHuCfOEoveifwjcrBTr
-	 j3FvgID56muqJHO8aaA53oJImJoqt+rYMYAopiquh5Hny3MTT4xcFPvGGWHdgUEF3NQ==
+	b=hyhCGJ6/L/vuPVQJ4kNqC23A/MXJyQ142Mo0cyh4SQqgT9+4Z0NxqAsUY6izTRMh08lA
+	 MUaBLbljLA8EDemQZmczlAg8PiPyYyf1IhOo3SyHegWUG6zfEO5+7KvdBnd/LaX1GXUnW
+	 EmiespcAdTimJEEkyQxjpaRyIrRbYEEalE+bg2tGlie+TJ1tj8j1FihGBNLS/C9YAPLPD
+	 CO4UOW9cDwt+e+3jzrpiv5tdDilG4ib3BIrvSYjUOrVToa0kRJi4vgmd2Tb3H1WoufALA
+	 6mZo0kzzGXWy5sZij47rV06GLPl+30670IZwwKrHqEk+xbYjmM902qT2wBbXREIrOBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797523846;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=inP/edxjbjK4nO0v7Eb21qXZIyn9eT70v7J1oylCYn0=;
-	b=wGXQZqxRdO6jSTpq6IS0LMjeiYMk4LPQSCxyuNxJPc/i6DR0GTgyRnp4UL9pEcIv6+J8
-	 /1n8DS1PyrZrcY8XyWIU6TBl5TFOGLikFNYApnZZA55uSAmlv5TE1heQDPc22wInvUUcy
-	 RinC2PZ4+lTrqujH9wICElAKQjE4kf/o3SzZBKbI4+ZumXE8hkaBiKTV7uABfdbMZqt0R
-	 ui/pHE7wY3XYbyucpm8qzYTa/lid+EXhgZbBmBxnpi+yV2djpe/atYNYsX0BsN83yaktT
-	 thtjP3KTBmAc4U6klQjGD9WIVJ6Z6xPRdK79vT0tuQgcO+u4oRid4QCfFeit8kq+B5w==
+	bh=4VT6zAXSJYQy2lkWjhOHT2Vf2mzlqIyAhkeV2EBZ1h0=;
+	b=bxf6e6d/7fQpolkd2YU96SGVftsmXa4MdyoXR3Z8gjUrWd/cefq3ciAdStd46EzYC1aX
+	 ryP+Xx5ipZPalu61POtyaODcfKmmA3PQMHd7BA7WUWF29uSdhxHcnoW2zGCRwx4JGo0fT
+	 kjsNuUAVyYi0YDNNSkE6aZMRuNSdJE+9+Y1gsSF/soKsFBQALCgXlMjZ3mTgTfkJKX3eA
+	 tkxCbzxYMX5YPVRAa8CMQu7Yu5hnJYTAJyeYw6+Xd60J8qmoLBoOMoDcmpXcDivLhOTFv
+	 QYUnj0CfjBR+teRGV2qG4R40j/aD3CBuRvU5wRNX+If9HUZz8og/C1UdDCv2AxL7zmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hBx/eBQ5";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+HEkRLS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDD1606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 923E6606A682
 	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:10:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hBx/eBQ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF3C71F031C7;
-	Thu, 17 Dec 2026 16:04:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+HEkRLS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD9A51F0283F;
+	Thu, 17 Dec 2026 16:04:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797523460;
-	bh=inP/edxjbjK4nO0v7Eb21qXZIyn9eT70v7J1oylCYn0=;
+	s=k20260515; t=1797523452;
+	bh=4VT6zAXSJYQy2lkWjhOHT2Vf2mzlqIyAhkeV2EBZ1h0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hBx/eBQ5otYiPBG2WYplp6nfv6/ODYyAA1ErQiEQInQcdNY+egjYDB6ZW101M6AMD
-	 2z15kj2vbxI+NOyBsFTsqtWbMnkvE6Ld+bA+MaB6qt1YiJyTltn+CTmniveSr+xhfa
-	 xn4Xx9RWn5YT4rCqw1bQjacsYHMAkGd0CELNlaKrm6+HoUl9h2OvOVYCHPNVhsWzDN
-	 3f3FzTOm6nxZHqfBc2RK6YWC6Ov0uEKJqMqYXciU1wo4MfP4AoRKMuujBZIPyticRI
-	 OUCFrhxebXuuZB+SuDYvWaY6mdS+K+MaJSmBAbWnqUwL+nOdAE4xzaVedRsuEWZ0w2
-	 JNLBQ5EzBD5CQ==
+	b=Y+HEkRLSxlzXlbt8PxNrT3j5N6I1shaITb+mP6nvsxu1arwknepRYwtAqbGnjajd1
+	 QzvZ2Zb1f7FutDaIbdloGgtlY7QbHAWNwUExdwKpIs+MC2xl3jgtJeBkDCuYAJ7OwK
+	 vH0rxOCOS7K5YbwRcxji9oJ5l83e3kftSVooixAHSApYKqFZRNeBrYddbZZl1EGXJu
+	 RULcMqUuJ2TGaYi5zmFawcMBxuCC4bD3z6omwctzvgCyYr6gEa1X1eKhgpyqzkjth6
+	 86eGlxSChrz0jg9yV66fgjxEYGNbUrOq3QeYt5xiq1uwecjy8kcyDV8mHNFoX25cLG
+	 pUOvnfVFnYcog==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Matt Turner <mattst88@gmail.com>,
-	Helge Deller <deller@gmx.de>,
+Cc: Miklos Szeredi <mszeredi@redhat.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Li Wang <liwang@kylinos.cn>,
+	German Maglione <gmaglione@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] parisc: Use inc_irq_stat() for the FP assist and unaligned counters
-Date: Thu, 17 Dec 2026 11:04:18 -0500
-Message-ID: <20261217160340.3222615-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] virtiofs: fix DAX range leak on unmount
+Date: Thu, 17 Dec 2026 11:04:10 -0500
+Message-ID: <20261217160342.3269825-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121659-broadness-tinwork-736e@gregkh>
-References: <2026121659-broadness-tinwork-736e@gregkh>
+In-Reply-To: <2026121651-stays-outlet-1272@gregkh>
+References: <2026121651-stays-outlet-1272@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,70 +63,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Matt Turner <mattst88@gmail.com>
+From: Miklos Szeredi <mszeredi@redhat.com>
 
-[ Upstream commit 6a923ca66ddd55f09b8005cd6968a715f0501015 ]
+[ Upstream commit af26326fe13156b7352d6fb31300322703f7d276 ]
 
-handle_interruption() enables interrupts when the trapping context had
-them enabled, so the FP assist trap (code 14) and the unaligned access
-handler can run preemptible. Both bump a per-CPU counter with
-__inc_irq_stat(), which is only safe with preemption disabled. A task
-can migrate in the middle of the read-modify-write and lose an update
-to another CPU's count, and with CONFIG_DEBUG_PREEMPT it warns:
+generic_shutdown_super() clears SB_ACTIVE before calling evict_inodes(),
+so at unmount time fuse_evict_inode() skipped fuse_vdax_inode_cleanup()
+for every remaining inode.  The DAX ranges owned by those inodes stay on
+fc->vdax->busy_ranges instead of being returned to the free pool, and
+fuse_vdax_conn_free() only frees free_ranges before kfree()ing the
+connection, so the busy fuse_dax_mapping objects are leaked.  Nothing
+warns about it: fuse_free_inode() kfree()s fi->vdax without checking
+that the interval tree is empty.
 
-  BUG: using __this_cpu_add() in preemptible [00000000] code: systemd-timesyn/1338
-  caller is __this_cpu_preempt_check+0x38/0x4c
-  ...
-  Backtrace:
-   show_stack+0x68/0x80
-   dump_stack_lvl+0x1a8/0x260
-   dump_stack+0x34/0x48
-   check_preemption_disabled+0x18c/0x194
-   __this_cpu_preempt_check+0x38/0x4c
-   handle_interruption+0x674/0x106c
+Call fuse_vdax_inode_cleanup() regardless of SB_ACTIVE.  That is what
+virtio_fs_conn_destroy() has always assumed ("Soon evict_inodes() will
+be called which will free all memory ranges belonging to all inodes").
+Unlike the FORGET in the same block, which is pointless once DESTROY has
+been sent, the DAX cleanup is the only thing there that owns memory.
 
-(The rest of the trace is garbage from the unwinder bug fixed by
-"parisc: unwind: Stop at interruptions from user space".)
+On a full unmount virtio_fs_conn_destroy() has already run by the time
+evict_inodes() is called, so the FUSE_REMOVEMAPPING requests sent by
+fuse_vdax_inode_cleanup() fail with -ENOTCONN, which
+inode_reclaim_dmap_range() ignores.  On a submount unmount the
+connection is still alive and those requests are both valid and needed.
 
-Use inc_irq_stat() instead.
-
-Fixes: d0c3be806a3f ("parisc: show number of FPE and unaligned access handler calls in /proc/interrupts")
-Cc: stable@vger.kernel.org
-Signed-off-by: Matt Turner <mattst88@gmail.com>
-Signed-off-by: Helge Deller <deller@gmx.de>
-[ sashal: Adjusted context for missing perf_sw_event() calls in both handlers. ]
+Fixes: c2d0ad00d948 ("virtiofs: implement dax read/write operations")
+Cc: <stable@vger.kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-3b38f8c0-5e4a-4c21-87a6-4f96cc3cf147
+Reviewed-by: Li Wang <liwang@kylinos.cn>
+Reviewed-by: German Maglione <gmaglione@redhat.com>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+[ sashal: Replaced FUSE_IS_VDAX() and fuse_vdax_inode_cleanup() with FUSE_IS_DAX() and fuse_dax_inode_cleanup(). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- arch/parisc/kernel/traps.c     | 2 +-
- arch/parisc/kernel/unaligned.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ fs/fuse/inode.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/arch/parisc/kernel/traps.c b/arch/parisc/kernel/traps.c
-index 67b51841dc8b4..980f7945a66bb 100644
---- a/arch/parisc/kernel/traps.c
-+++ b/arch/parisc/kernel/traps.c
-@@ -623,7 +623,7 @@ void notrace handle_interruption(int code, struct pt_regs *regs)
- 	case 14:
- 		/* Assist Exception Trap, i.e. floating point exception. */
- 		die_if_kernel("Floating point exception", regs, 0); /* quiet */
--		__inc_irq_stat(irq_fpassist_count);
-+		inc_irq_stat(irq_fpassist_count);
- 		handle_fpe(regs);
- 		return;
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+index 08a47565cdad7..029d9e831eee5 100644
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -155,11 +155,16 @@ static void fuse_evict_inode(struct inode *inode)
  
-diff --git a/arch/parisc/kernel/unaligned.c b/arch/parisc/kernel/unaligned.c
-index 71b03db602010..d37763b89d571 100644
---- a/arch/parisc/kernel/unaligned.c
-+++ b/arch/parisc/kernel/unaligned.c
-@@ -374,7 +374,7 @@ void handle_unaligned(struct pt_regs *regs)
- 	int modify = 0;
- 	int ret = ERR_NOTHANDLED;
+ 	truncate_inode_pages_final(&inode->i_data);
+ 	clear_inode(inode);
++	/*
++	 * Must be done unconditionally: the DAX ranges owned by this inode
++	 * are freed nowhere else, so skipping this on an inactive
++	 * superblock would leak them.
++	 */
++	if (FUSE_IS_DAX(inode))
++		fuse_dax_inode_cleanup(inode);
+ 	if (inode->i_sb->s_flags & SB_ACTIVE) {
+ 		struct fuse_conn *fc = get_fuse_conn(inode);
  
--	__inc_irq_stat(irq_unaligned_count);
-+	inc_irq_stat(irq_unaligned_count);
- 
- 	/* log a message with pacing */
- 	if (user_mode(regs)) {
+-		if (FUSE_IS_DAX(inode))
+-			fuse_dax_inode_cleanup(inode);
+ 		if (fi->nlookup) {
+ 			fuse_queue_forget(fc, fi->forget, fi->nodeid,
+ 					  fi->nlookup);
 -- 
 2.53.0
 
