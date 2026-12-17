@@ -1,94 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797496703;
-	b=jh26FjzbXEAsEnGQvsU4qTPg253Fy6rXkgddDZsZBXatwQlgIwKdS3XX0+LUi5+qT8LU
-	 qnOwajYDS1I0VphsXVGFS1rW48RqOxiV6DIdOejPXC95n7uMtC16/mOBhdB+oIy5UJKXb
-	 VY+e6BMceGvwTjxG/7Nvw51fR1ja8cXwJpY70mIY623ngLcPD8zBKN+sdgAUwqOgkUNM0
-	 kWMqJrJ9DXT/BS78KsGLeSkEJpMFkGg2WDpGxk+h0aKl5En/K4R/K6WitkY6KClu/LIMz
-	 RJwbyW+geTujydKZVoV3lS0Na4+LxZ91sWFkKiPQqWBvvnMmOdE8x4iulkyo7+dE4QQ==
+	t=1797496934;
+	b=qwhP8x1nNskt5GrZPKCSOUlFqRDR7v2gOCa6JsZQ3Sjdb1erpVHb6zH+DyosooTsiFlA
+	 oenB10JC46SRIxWd9EudanBSc1OlqOQdPHsaM3YwNd1jKSJdsQtCC3PKI37JbZPp/RgWS
+	 Hwj/NmrT2HPoVkfuKXmmnK9guAyOjhPSl3lfHMo6yypXdQFIdRaYd+tz55A5v+ixqRB/X
+	 nYYa8C+tKqL8asoy8ECR31VR6InURUMy1YIC3rewV+NVf8qFR41JSYB4t6+7+o08vkgLA
+	 7k9mBRb1Mh9qN7zrLQJwBBHdGNPhrPxmMl37mmvvtLAutK2Ke8seqNPjKEx9IzSJYWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496703;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=U/cWsZ4ip66YVsYN7vjmOYh1NFLu0mCA4A+40D0la+0=;
-	b=5HYi4PLOfnnerGr4wvBT1Q5oxWC0827NaKF2SLllwrp7xY3xKsjvm/yjChYWnn5vUho+
-	 rhblyeu1+HrEgpn15VgI125RFl/150/tMWWm1kv0FBwNmBLAvLGdHBUjj2YDumhizotLu
-	 MLZkByxAO0Y+ism365qg3FWpvVr8R0UMo+Nv4uM2h8nxqVTD9kWB5bjNx5AwCwtTfUsTS
-	 gBj/GU0A1+F+IioC3b1taVMSbWnICVFns0IiWM9XGm8PlV+Mo3s7L8gvnxMcWzZU/ytZE
-	 FbaMjHNGZD4DbXsw6Y4ZaiFDwJjCeVwHwK/10tfcLa9P4auZGUhqj+k7A7joEMbvgLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496934;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=dTkFgIFdAKy+0gTZUyork8ZpFKSz+HwUTUOrR90t31Q=;
+	b=deew9xiO6l05aJDE+jSq0Z8GF5SqLPU3y1PDXXFUn7Ac8GOB+hWoUBMQkmBWudGBZQzB
+	 qd9BjauLVXffFnsNwVpbL/3GWx19FqsIPVYqstQz/NfDRHxl4WK0PC1XHT5s6vLGjaBiX
+	 EccsEeAHjRI2vh1fxT7pIoY+84YnSUlUrRMrEstpNqqJMd91VakdAtz7/3gPRMyyByf7D
+	 RMYxmG79/Ql5N4EvceTFFQLoj2ingecoywEkWVAiPetRpp93B042cY9c7MC4SBw5Ssjsz
+	 fvWNvSBRjp1x5/8Dt23E1GAw1HaNSUQLpctf89ZJTd+PZO8mmMthAjqKPmtG4qwLxDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="w7eUazZ/";
-	arc=none smtp.remote-ip=209.85.167.51
-Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64513606A685
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 08:38:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64513606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BPzXKIaF;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2B4D8606A695;
+	Thu, 17 Dec 2026 08:42:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B4D8606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w7eUazZ/
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c39c3bb0d3so269878e87.2
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 00:38:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797496685; x=1798101485; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U/cWsZ4ip66YVsYN7vjmOYh1NFLu0mCA4A+40D0la+0=;
-        b=w7eUazZ/13de/v5FjXl78pP6UamXf90dezMt4ExaHbP7SBFRnyxZBfb5n/qH3U1nmn
-         qu8bTHEdkma+qziEG2UFBv+7J5Jl349LUPzfR2MPJDps13XKuGby82x5Dyk2pRxnCCEh
-         ngbsBANBg4AbIrR1OF+MhVTTD+xy9mes8wOXdP7BBSB0z4/HJo9quMu7o+3sS3KTQ9+k
-         yX1kHM16qRBPcAdPXEkGMQVEdq12a4YlYmGmtHfwJwiVMGW1FhcvfcKuAGIdan8Acpfn
-         a8biPebi/+3+ujo2+hHBsN8AJ1UeMoGHKCDIG2cTgfiojmAMZ6UW6prVT1rd+Iqg2REG
-         KXiw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797496685; x=1798101485;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U/cWsZ4ip66YVsYN7vjmOYh1NFLu0mCA4A+40D0la+0=;
-        b=dvziDO4EsO47eQumiofWYPWYSrilG8SQztMfoi7rQGtznwRk/OrtXzEmIZLyoi1RmF
-         68/caXxklK+F7JWhG+4loaGzJyK9NANxZdhnTuQ1Gcnp3pOOd+WP/lzuRWzDNQEMEQiH
-         /8Zb+SgiIwsel6bsCX+MxwpYoB0q+sgKgiDrLQKZicXZZL5VFonoJDlTJ6x9SroS0/rN
-         V8Z1lmO9NEpZAsWgOXIRlLk7YDkmk20JgSne4DTj4/uBP8UXYoNMpcwQvT2VnMF0xeiI
-         KNyxcWTC5Qif3FGRRIx2iYLPHtiPi6P+qgzRQ5YbYqfTJMvTVbjrC4ADgZCQGd94ED0Y
-         kP+g==
-X-Gm-Message-State: AB4q+uFVz5FTjK5FluRnAltV+lplsOSrysdqS/nnHIQO2mww2XyJNKeZ
-	lBBU5FnwZsLk4of6lt/Sc0HzkqH0RA63M46wnHp8SrWqsC0jriKGgxgAsgwG8jgg
-X-Gm-Gg: AZFdTZe8Oy6QbgtjAkmXQX4ftHemdwvYzUbchZTm3OsLzQSP/eovf9/4wvM89wVF91I
-	QfCLE38xyqlROY7m6zGXFip/LkQ/xGWwK6KOocWe0i5Nh6LkN0bak/7CDfsdTR/TTAaf213SVyn
-	QJZ90r8V+L5mSbVQtMtJz6wmLK9Nc4zTgc0cn/4XxthJkzSf6/LBwj6iJxHZEBak+ORox11BWZn
-	Z+eoVJUW6fyVQKOV7gocyCnIDrb4vjS/+7miEXrymAuwXl1Wdw9c/ldgQtYPRuZrl4F8w0+qk1X
-	rg7FovvqODez4MdgiuXhb89uyi0jDTLU8iwJPq0w6uWj1Ju2DossbpONU6/R8BMvkLMu5soiBT0
-	CJQ6AMMVb+mUz8YHNo4aQIFSx+G8WcQTqIJnIfyEGdG/Kq9WaH7opjHwpZkxIo4f56qRQ+Ff9/T
-	oRzSZPhM7ia2rqYP/oLaoSrsEXL/hCkyEWZ8+wMclrovTxt74YMzpDT2s4JljVYRqRu2jzazwYN
-	mbDHdluJriWR0J+e5005AZfrgQSzAtG92LFpdzIZUd2x4lziZD5se+TPi/hIo5kHJB2kWZgXDps
-	LP5JJHRwqRGG7LoNmSn+aFF0waoqWzlhQsM4x+wMbQoigTpLAGzIQ3CGWIB77fZHxfPbVxoQeCZ
-	/L44wVMxnTo6S
-X-Received: by 2002:a05:6512:3c9c:b0:5c1:6065:40d with SMTP id 2adb3069b0e04-5c55af09834mr276323e87.38.1797496684264;
-        Thu, 17 Dec 2026 00:38:04 -0800 (PST)
-Received: from sc-mac-012.corp.sbercloud.ru ([188.191.29.26])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5404001e0sm1645387e87.36.2026.12.17.00.38.03
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 00:38:03 -0800 (PST)
-From: Dmitry Kandybka <d.kandybka@gmail.com>
-To: stable@vger.kernel.org
-Cc: Yao Sang <sangyao@kylinos.cn>,
-	linux-nvme@lists.infradead.org,
-	Dmitry Kandybka <d.kandybka@gmail.com>
-Subject: [PATCH v2 6.1] nvme: fix command effects log lifetime for multipath heads
-Date: Thu, 17 Dec 2026 11:38:00 +0300
-Message-ID: <20261217083801.23066-1-d.kandybka@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261210180830.55685-1-d.kandybka@gmail.com>
-References: <20261210180830.55685-1-d.kandybka@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BPzXKIaF
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6E85D1476;
+	Thu, 17 Dec 2026 00:42:05 -0800 (PST)
+Received: from [10.57.21.106] (unknown [10.57.21.106])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A9D8E3F871;
+	Thu, 17 Dec 2026 00:42:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797496928; bh=ylnR1DU2HvsGYP66jH0lw1TMnJEz4NlEdOh7KGnNd8U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=BPzXKIaF3KXNFRvNkWzh4IbynkLR1N6jUpSHtN6XZLQel0uLXV7EBZt0jdRFAE61b
+	 FZ3g8MQAttmUdN16nrV+ysmuX0oYj23lRsvukXLl8Ombu9atA98Ere6qGPktzhK6Zs
+	 lXPjnOVBnXlGh7/Dp2F949Zx1WQtxoFHWZ8dXzT8=
+Message-ID: <1b601878-ce56-4389-84cf-52cc2beacb9b@arm.com>
+Date: Thu, 17 Dec 2026 08:42:03 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,187 +53,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] sched/fair: Use one EM table per performance domain
+ in EAS
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: rafael@kernel.org, mingo@redhat.com, peterz@infradead.org,
+ juri.lelli@redhat.com, dietmar.eggemann@arm.com, rostedt@goodmis.org,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261215150529.304774-1-lukasz.luba@arm.com>
+ <20261215150529.304774-2-lukasz.luba@arm.com>
+ <CAKfTPtBA8fnmdHQyo6Um2uWDDJ_aM95Se8O3cLGB+chuZpFHgw@mail.gmail.com>
+Content-Language: en-US
+From: Lukasz Luba <lukasz.luba@arm.com>
+In-Reply-To: <CAKfTPtBA8fnmdHQyo6Um2uWDDJ_aM95Se8O3cLGB+chuZpFHgw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Yao Sang <sangyao@kylinos.cn>
 
-[ Upstream commit 72ece656abd4de8645a421fb482d7a11e6533a45 ]
 
-KASAN reported a use-after-free when an I/O passthrough command was sent
-through a multipath namespace head after the controller path that first
-created the head had been removed:
+On 12/16/26 15:45, Vincent Guittot wrote:
+> On Tue, 15 Dec 2026 at 16:05, Lukasz Luba <lukasz.luba@arm.com> wrote:
+>>
+>> Energy Aware Scheduling (EAS) estimates the energy cost of placing a
+>> waking task on a CPU by comparing the energy of the performance domain
+>> (PD) with and without the task.
+>>
+>> Each call to em_cpu_energy() looks up the Energy Model (EM) table
+>> independently. RCU keeps the table alive, but a concurrent EM update
+>> can replace it between the baseline and candidate estimates.
+>>
+>> If the update lowers the cost of a performance state, the estimated
+>> energy with the task can fall below the baseline without the task.
+>> find_energy_efficient_cpu() interprets this as a change in CPU
+>> utilization and stops evaluating candidates.
+>>
+>> Use em_perf_state_from_pd_all() in find_energy_efficient_cpu() to
+>> look up the EM table once per PD. Pass the same table through
+>> compute_energy() to em_cpu_energy() for the baseline and all candidate
+>> placements in that PD. The existing RCU read-side critical section in
+>> the wakeup path keeps the table valid throughout the comparison.
+>>
+>> Fixes: 977230d5d503 ("PM: EM: Introduce em_dev_update_perf_domain() for EM updates")
+>> Cc: <stable@vger.kernel.org>
+>> Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
+> 
+> Looks good to me
+> Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
+> 
+Thank you Vincent for the review.
 
-  BUG: KASAN: slab-use-after-free in nvme_command_effects+0x192/0x200 [nvme_core]
-  Read of size 4 at addr ffff888141b14400 by task nvme/19811
-  nvme_command_effects+0x192/0x200 [nvme_core]
-  nvme_cmd_allowed+0x7e/0x1b0 [nvme_core]
-  nvme_user_cmd.constprop.0+0x1b5/0x450 [nvme_core]
-  nvme_ns_head_chr_ioctl+0xf4/0x2a0 [nvme_core]
+I would wait for an ACK from Rafael for the patch 2/2
+so this could go via tip/sched/core and we can focus
+on your v4 eevdf stuff.
 
-Move the log cache to the subsystem, with one entry per command set. Both
-controllers and namespace heads hold subsystem references, keeping their
-log pointers valid until subsystem release.
-
-Fixes: be93e87e7802 ("nvme: support for multiple Command Sets Supported and Effects log pages")
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Yao Sang <sangyao@kylinos.cn>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-[Dmitry: dropped __guarded_by() usage (not available in this branch).
-Removed changes to nvme_init_effects(), nvme_init_effects_log() and
-nvme_check_ctrl_fabric_info() - these are not present in this version.
-v2: moved fetch the effects log after nvme_init_subsystem()
-and keeps subsys->lock.]
-Suggested-by: Sasha Levin <sashal@kernel.org>
-Signed-off-by: Dmitry Kandybka <d.kandybka@gmail.com>
----
-Changes in v2:
-- Moved nvme_get_effects_log() call after nvme_init_subsystem() in
-  nvme_init_identify(). (suggested by Sasha Levin)
-- Added subsys->lock protection around nvme_get_effects_log() to avoid
-  avoid the leak. (suggested by Sasha Levin)
-- Deleted (CVE-2026-98814) label in subject.
-- Added linux-nvme@lists.infradead.org list to CC.
-
-v1: https://lore.kernel.org/all/20261210180830.55685-1-d.kandybka@gmail.com
-
- drivers/nvme/host/core.c | 43 ++++++++++++++++++----------------------
- drivers/nvme/host/nvme.h |  2 +-
- 2 files changed, 20 insertions(+), 25 deletions(-)
-
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index f35165aa0bb7..9815a1ebeb45 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -2849,9 +2849,16 @@ static void nvme_release_subsystem(struct device *dev)
- {
- 	struct nvme_subsystem *subsys =
- 		container_of(dev, struct nvme_subsystem, dev);
-+	struct nvme_effects_log *cel;
-+	unsigned long i;
- 
- 	if (subsys->instance >= 0)
- 		ida_free(&nvme_instance_ida, subsys->instance);
-+	xa_for_each(&subsys->cels, i, cel) {
-+		xa_erase(&subsys->cels, i);
-+		kfree(cel);
-+	}
-+	xa_destroy(&subsys->cels);
- 	kfree(subsys);
- }
- 
-@@ -3021,6 +3028,7 @@ static int nvme_init_subsystem(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
- 	kref_init(&subsys->ref);
- 	INIT_LIST_HEAD(&subsys->ctrls);
- 	INIT_LIST_HEAD(&subsys->nsheads);
-+	xa_init(&subsys->cels);
- 	nvme_init_subnqn(subsys, ctrl, id);
- 	memcpy(subsys->serial, id->sn, sizeof(subsys->serial));
- 	memcpy(subsys->model, id->mn, sizeof(subsys->model));
-@@ -3120,7 +3128,7 @@ int nvme_get_log(struct nvme_ctrl *ctrl, u32 nsid, u8 log_page, u8 lsp, u8 csi,
- static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
- 				struct nvme_effects_log **log)
- {
--	struct nvme_effects_log *old, *cel = xa_load(&ctrl->cels, csi);
-+	struct nvme_effects_log *old, *cel = xa_load(&ctrl->subsys->cels, csi);
- 	int ret;
- 
- 	if (cel)
-@@ -3137,7 +3145,7 @@ static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
- 		return ret;
- 	}
- 
--	old = xa_store(&ctrl->cels, csi, cel, GFP_KERNEL);
-+	old = xa_store(&ctrl->subsys->cels, csi, cel, GFP_KERNEL);
- 	if (xa_is_err(old)) {
- 		kfree(cel);
- 		return xa_err(old);
-@@ -3222,12 +3230,6 @@ static int nvme_init_identify(struct nvme_ctrl *ctrl)
- 		return -EIO;
- 	}
- 
--	if (id->lpa & NVME_CTRL_LPA_CMD_EFFECTS_LOG) {
--		ret = nvme_get_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
--		if (ret < 0)
--			goto out_free;
--	}
--
- 	if (!(ctrl->ops->flags & NVME_F_FABRICS))
- 		ctrl->cntlid = le16_to_cpu(id->cntlid);
- 
-@@ -3251,6 +3253,15 @@ static int nvme_init_identify(struct nvme_ctrl *ctrl)
- 		if (ret)
- 			goto out_free;
- 	}
-+	
-+	if (id->lpa & NVME_CTRL_LPA_CMD_EFFECTS_LOG) {
-+		mutex_lock(&ctrl->subsys->lock);
-+		ret = nvme_get_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
-+		mutex_unlock(&ctrl->subsys->lock);
-+		if (ret < 0)
-+			goto out_free;
-+	}
-+
- 	memcpy(ctrl->subsys->firmware_rev, id->fr,
- 	       sizeof(ctrl->subsys->firmware_rev));
- 
-@@ -5193,19 +5204,6 @@ void nvme_uninit_ctrl(struct nvme_ctrl *ctrl)
- }
- EXPORT_SYMBOL_GPL(nvme_uninit_ctrl);
- 
--static void nvme_free_cels(struct nvme_ctrl *ctrl)
--{
--	struct nvme_effects_log	*cel;
--	unsigned long i;
--
--	xa_for_each(&ctrl->cels, i, cel) {
--		xa_erase(&ctrl->cels, i);
--		kfree(cel);
--	}
--
--	xa_destroy(&ctrl->cels);
--}
--
- static void nvme_free_ctrl(struct device *dev)
- {
- 	struct nvme_ctrl *ctrl =
-@@ -5218,8 +5216,6 @@ static void nvme_free_ctrl(struct device *dev)
- 		blk_put_queue(ctrl->fabrics_q);
- 	if (!subsys || ctrl->instance != subsys->instance)
- 		ida_free(&nvme_instance_ida, ctrl->instance);
--
--	nvme_free_cels(ctrl);
- 	nvme_mpath_uninit(ctrl);
- 	nvme_auth_stop(ctrl);
- 	nvme_auth_free(ctrl);
-@@ -5253,7 +5249,6 @@ int nvme_init_ctrl(struct nvme_ctrl *ctrl, struct device *dev,
- 	spin_lock_init(&ctrl->lock);
- 	mutex_init(&ctrl->scan_lock);
- 	INIT_LIST_HEAD(&ctrl->namespaces);
--	xa_init(&ctrl->cels);
- 	init_rwsem(&ctrl->namespaces_rwsem);
- 	ctrl->dev = dev;
- 	ctrl->ops = ops;
-diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-index 338f98b45c89..5592f17a1411 100644
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -327,7 +327,6 @@ struct nvme_ctrl {
- 	unsigned long quirks;
- 	struct nvme_id_power_state psd[32];
- 	struct nvme_effects_log *effects;
--	struct xarray cels;
- 	struct work_struct scan_work;
- 	struct work_struct async_event_work;
- 	struct delayed_work ka_work;
-@@ -409,6 +408,7 @@ struct nvme_subsystem {
- 	struct mutex		lock;
- 	struct list_head	ctrls;
- 	struct list_head	nsheads;
-+	struct xarray		cels;
- 	char			subnqn[NVMF_NQN_SIZE];
- 	char			serial[20];
- 	char			model[40];
--- 
-2.54.0
-
+Regards,
+Lukasz
