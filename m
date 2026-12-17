@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797504261;
-	b=r71sCRKdXZjShcMKNIoNrPgd0WCtvnHDzlZ63B+pJjnEyevMsTVIWntGzJAVrLT5sjJo
-	 n/UJBMM198CUTigenh+A6mJgGQQTwGEwm3W+OGbrg46poMSvLkA4wo/YkM3Q09GKAGBhM
-	 J4mqXpix5aSC8ivtgVs6k0WuqXKN0t7ul+//uXGZQau5uw7lpIvm6Gan1mDv0g9Abah+6
-	 ifUqlzIFZwVm6gAr9BHXqshaNnl7lj7ZxjOm/JUSaobmjW37D7HLcDvwXJ3vmVUz5CGDI
-	 iO0xQ7ErOYMMfeGMYBBPbkRQI4iB80xkoJB8KNC2cVwjFsFUimFFxGnWSEbWrDat4cg==
+	t=1797504340;
+	b=yewe+nSSLymrrgWCcyL2aLA8l7lkSybxa+9JRnxcpRqBRFJ32MD1Y0kuWH0quf7ku3HN
+	 lgdQYaKe+B97tijHJStQjip80XA30PLSa7GSwfLrG4mR2Os0F8eS28/73P+xe7EiGGRYD
+	 0+VodA666cw7CcFSViDss7tXXXifVE9lWNQSqRql4MctZe+hWNcNCYb8DsxJTBzoQhXDP
+	 RgwjuX9wEr7nWXkf+QAG+teElIDacUigcH/NTI2DTgXcQNbZcXqRgvtJNAY+7FCCzdaYw
+	 1vLj3UcsRWQODyQlQprItItXDMep3OsgcYKn8tarrsghZcaQcJtReZJSnAn5nXpO4MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797504261;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=PHj8Dhc74SWsR6vvewwFYUlGtdl4cAAV1LBeiqZF7N0=;
-	b=MBWeFMVPxJkIFdFKc7yYelRe9djYjV6QBTQxP3Mu71optTUxEyMuAK3C7TYA6xfVA3rl
-	 gD7f97KAoo3ZdybmiLUsHYrWdktjjuQbBgEb8WqvUDUMV6q9LUEi1DCcLDy3qq0yxAMI0
-	 OxurDcmYa5J3RZrJS9dKnu7ev24TacYnmQQjZfd0wmRiLKJrXG+mrLLczN80f1HIOlRGW
-	 Xu/ixDLFoPV0rURQzSGROv19LPOtS60Oknpv1O6eTaif3cY+F7Y53GQmCmuBiHDfawdQC
-	 AxFZQyni9EfcEoNe9eYmTSZGVVV7mNuIVNFxgPVE0h1gVcwMsmDsnWwg5sW0OwQvcKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797504340;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Newsgroups;
+	bh=k+d2RQvqxxfTaCYVRsIlyF/mp7MEaW/1hdXKNEZLZc8=;
+	b=VWxRwOHlKLFyLJh+G4lMLAUCaMccgm2O4QZ3JagfSN37S7mzJybGWyDAcfhnm4dTOnN8
+	 0sBgGm7q/oSvOhUlLBvipV6HV1mufAdHzoXg/X9e1j942WRlMy9rwlvPQGfwKf/+GN1HB
+	 +Jg60ZR2MGQhudpW3o53zagK0/mKLCpGigbZMezURVfreokw0N7IGa25ipJNjzBMovCDY
+	 44RDDCo4gQG4umXUubWhRsiweS1xyIdaK1QDSvOPYJOu3F4UkPxLghtf3cKBObDx96rXX
+	 CevLkH6+GLZYkJZr9H6mQm+B5uZ5tPS3ezDxd1C4CVgr+VHF/n1k5kU5EumfXP1ytzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rb5CtpTL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=hX2X0nsz;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E50E606A329;
-	Thu, 17 Dec 2026 10:44:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22BAA606A31D;
+	Thu, 17 Dec 2026 10:45:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22BAA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Rb5CtpTL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9CC071F01567;
-	Thu, 17 Dec 2026 10:44:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797504261;
-	bh=PHj8Dhc74SWsR6vvewwFYUlGtdl4cAAV1LBeiqZF7N0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Rb5CtpTLM8fgc4pV+dt/xMIBICviY4hXmRnqVjGj63YTR3cNx8UurvN1NfGFY4/xA
-	 yAb90pBSs+xeO/cOpVKA0hKE6ZUbmLgpRcQMoh4OZEwPY9W/+/a7TgoOcUUC8hDlVs
-	 Pq6Ec0jZKGAhol1WoS+r/K2s7b53t5/eiGlNpGZw=
-Date: Thu, 17 Dec 2026 11:29:48 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: "Barry K. Nathan" <barryn@pobox.com>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
-	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
-	patches@kernelci.org, lkft-triage@lists.linaro.org,
-	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
-	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 6.18 000/986] 6.18.69-rc1 review
-Message-ID: <2026121733-nacho-mandatory-5b87@gregkh>
-References: <20261216145329.350441726@linuxfoundation.org>
- <74409a87-4fdf-4645-adde-b13eec303c85@pobox.com>
- <2026121702-puzzling-chomp-e48c@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=hX2X0nsz
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:from:
+	content-type:references:reply-to;
+	bh=k+d2RQvqxxfTaCYVRsIlyF/mp7MEaW/1hdXKNEZLZc8=; b=hX2X0nszIGDN5b+wbw/jgUqid4
+	yWM1MgpGDCK0lz/qQYgvPC97HNa2PfkHk0+9BIaTWxCvUT1PVxGagfXtbKfYC3Zu9UB50vLkxm3Rl
+	y2n6Zi32TTy8QKqMN16A9gk1pHCPS9i0i5OhJxyd/wcwi4aLP0HTbTxUIcbULH3zm28TPB6RNFmgC
+	tyy5hXKo32Q8cnZvFY02WUbrsHgQinMZNgZRgr5qflMipJSB2+uCieAiAqs+jmxjuHAAX52iSQe2Y
+	Hsw4xq4h82x2scM/3HrTWgfEDqbQ+V+WH6OM422LEt/O5MVDyxo99F7FDDqdZvpILTgZtUzZqaL0j
+	cqncXSMQ==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xe8zP-0000000AI3J-1qsu;
+	Thu, 17 Dec 2026 18:45:36 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 18:45:35 +0800
+Date: Thu, 17 Dec 2026 18:45:35 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Junlin Li <junlin_0118@163.com>
+Cc: schalla@marvell.com, bbhushan2@marvell.com, davem@davemloft.net,
+	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] crypto: marvell/octeontx - check array bounds before
+ writing in ucode_load_store()
+Message-ID: <ayO9T3ByVhM4FGp0@gondor.apana.org.au>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,48 +66,28 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <2026121702-puzzling-chomp-e48c@gregkh>
+In-Reply-To: <20261212105427.82898-1-junlin_0118@163.com>
+X-Newsgroups: apana.lists.os.linux.cryptoapi,apana.lists.os.linux.kernel
 
-On Thu, Dec 17, 2026 at 11:10:13AM +0100, Greg Kroah-Hartman wrote:
-> On Thu, Dec 17, 2026 at 01:34:32AM -0800, Barry K. Nathan wrote:
-> > On 12/16/26 6:37 AM, Greg Kroah-Hartman wrote:
-> > > This is the start of the stable review cycle for the 6.18.69 release.
-> > > There are 986 patches in this series, all will be posted as a response
-> > > to this one.  If anyone has any issues with these being applied, please
-> > > let me know.
-> > > 
-> > > Responses should be made by Fri, 18 Dec 2026 14:51:43 +0000.
-> > > Anything received after that time might be too late.
-> > > 
-> > > The whole patch series can be found in one patch at:
-> > > 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.69-rc1.gz
-> > > or in the git tree and branch at:
-> > > 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
-> > > and the diffstat can be found below.
-> > > 
-> > > thanks,
-> > > 
-> > > greg k-h
-> > 
-> > Unfortunately, a change in stable-queue after 6.18.69-rc1 introduced
-> > a build failure (I tested stable-queue as of commit
-> > ac050406152a1e564a64355d3430e2aba612d01f, "6.1-stable patches"):
-> > 
-> > drivers/usb/host/xhci-hub.c: In function ‘xhci_get_port_status’:
-> > drivers/usb/host/xhci-hub.c:1193:15: error: ‘portsc’ undeclared (first use in this function); did you mean ‘port’?
-> >  1193 |         if (!(portsc & PORT_RESET)) {
-> >       |               ^~~~~~
-> >       |               port
-> > drivers/usb/host/xhci-hub.c:1193:15: note: each undeclared identifier is reported only once for each function it appears in
-> > 
-> > Reverting "xhci: keep port link_inactive and connected flags in sync when
-> > polled" fixes the build error for me.
+Junlin Li <junlin_0118@163.com> wrote:
+>
+> @@ -1390,14 +1392,6 @@ static ssize_t ucode_load_store(struct device *dev,
+>                if (!(grp_idx && ucode_idx))
+>                        goto err_print;
 > 
-> Ick, you are right.  Let me go revisit these xhci patches...
+> -               if (ucode_idx > 1 && grp_idx < 2)
+> -                       goto err_print;
+> -
+> -               if (grp_idx > OTX_CPT_MAX_ETYPES_PER_GRP) {
+> -                       err_msg = "Error max 2 engine types can be attached";
+> -                       goto err_print;
 
-Ok, should all be fixed up now, thanks for pointing this out.
+Please preserve this error message when grp_idx overflows.
 
-greg k-h
+Thanks,
+-- 
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
