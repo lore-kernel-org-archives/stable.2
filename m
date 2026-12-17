@@ -1,57 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517215;
-	b=MH683UBkw6F3wqzrTrTEOg+pHBEPGo04Z0HRcw44vJbEMrwiyfy7/4Rzkbhckwzbiwd/
-	 5JEpmn5qxToW+R6BY4tow4aUnGYZNY2xdaONq8J3t3bYeYzU7XfsiQ3nqINzuHrL0BwKt
-	 TDqvg5V2G+V9h/5xR2g1o7VO7uu6RkceZlR9iiowZnpJ7mWmZ5HZ1VGjM1mFNvzqIiICz
-	 05tw5FXHPbxqdECdqlP/pMYPGqYMjuZK6CNc/xGc4G5nLZOGNMApnbmVShr+o2mjT3lGf
-	 /VO1lzKw0hj7v8/Ej1klp+lUzjDSZ7rWhBJsZb2n1RKy+cDmiFIAH9ell+DAw0Ai+nw==
+	t=1797517320;
+	b=rUo8uKwc72Un6n4+/+pBuT8LKB8fDA6CfE6F4h7IcQ/fQASkLrYWWD+ICwG9wrg2f0oF
+	 oC77odvjrugL/dmGO4Su7GIgaYStYVGXj2FsL+w4Kz0HUUAZj5/7DA6J1WcSqKA/vSOv6
+	 ZV5Qy/+e7KZOyFAGQuTZnzyHWws8S/kaTUpuQPVc09sZQt+kPaHP7YxrIHrfREVDelmHg
+	 rcfPMxQZVuWXH3g9cRxqPyPG9KqE1EWsaUGijjmljeMeVFxWTDGHUS/zot+N4wz6vtAc0
+	 8Yh1Jmp0w3gKHJELF2JyCgNNSvtx00SpGBXrAMZW2nBXZa7FnFGsWzfvR1Nza0hz8XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517215;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=la4Sp7/f3kRHJBV2bdVoNfQpEWW614te2uclytQaJoU=;
-	b=bIHY5AT1KSL2gg3VfVihBoOOBD2m4b1IDBRfdF7xLpar71oVg0jZBqJmqCUcoZiFOcLg
-	 83vWpSUkaHXW3MvJ5+1QZULP+xOD2vLJRExw5Tl/YzMzph7xHGQS5zSR8JtXi9A1t47Ch
-	 ukzfiaL/d//dzRF893hbNqIJoba0iH9Grn6nDdPBg87tXK1KuyBwwbEh2fCACxXlNXbZJ
-	 CnrQNoO/vj3EU4TMTY1Ao7w4a65LEDIwyDIEcd255q+vdHA9HoPfjLVyUQDO6IT9cBi9g
-	 OfQt8SF0hoRT3rwLNiJoPLiswrC3jCcPVJoBNbB6BGOpxfmRyA9LfiDZ0RNYsHoXo4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517320;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Spam-Flag:X-Spam-Score:
+	 X-Spamd-Result:X-Spam-Level;
+	bh=4+L7pFS15ggS1Tng1KgbKpZGPrimu4LW8yhb2yEr194=;
+	b=ybXAyycPREwQcCiDPBLpDFqlifqLN4sWgzY9zwe1iL4HpRgvjtmBWlGNpILmoRjeEYE5
+	 JDrQEszQQ4t3FPNyW1hn65RdCENh64AsrWbS7btGiS3+YuB9dcZGdtMIJIHCUj5FtY4OV
+	 PhlHHrxmaDDqrG0pQFtbG2q0NDEM8IJ94JqRlCLVhQPPKCA+Ssm8xzitL2jfRhHaA5hrU
+	 kzqp+neOMt+EGwSw36kARRluzHVwuTSi3HCBzP5PjCnhWY3+C2tsWK3Jg+aMxKBpiosKY
+	 yKTxndN5dhWMNyx4TKLBUYHFdElR5Zm7Brd/PlGaWK8Ck8Bt6jcJY9P/c6JUNO3TnAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6OubwW7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ytGUGstt;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AdktD3ce;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=KqWnpcVs;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AsSQs0Vl;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D4D606A323
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:20:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC39F606A331;
+	Thu, 17 Dec 2026 14:21:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC39F606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N6OubwW7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F38A1F0156A;
-	Thu, 17 Dec 2026 14:20:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797517215;
-	bh=la4Sp7/f3kRHJBV2bdVoNfQpEWW614te2uclytQaJoU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=N6OubwW7yuHYGgx916Qhu6iazB28SqPVIRd54CmiAwZna3FUHq6hBqCFoBqvPUwAk
-	 K2EC+4H+XF/u0aiShKdlOsbghfZrTk6oy5Ob2gdpaA+NNMSAjN42iSx71BvHDEJl9a
-	 YL/rNuEqsdSalOYyrk1JlZjLy4L771x+sGY0ihI3iD6szYpkuX1LM2ejwB3UNt0QCa
-	 JF87p5fwYUgwIdsdW9Iik41g2H2okIWYIOGXaWq0poF9LVVWsqQrn87uiE/fPUTxw4
-	 E6fnqIQyOlqmmBCYadWF89+Cux2dEVt2w0EU9h4MFIxjYW5XRg1A3qy8M17uA25zPr
-	 fDKzZ2irhixLQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Christophe Kerello <christophe.kerello@foss.st.com>,
-	Marek Vasut <marex@nabladev.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 2/2] mmc: mmci: stm32: reset and restore SDMMC state on system resume
-Date: Thu, 17 Dec 2026 09:20:12 -0500
-Message-ID: <20261217141901.2916424-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217141901.2916424-1-sashal@kernel.org>
-References: <2026121622-overstate-lunacy-8c90@gregkh>
- <20261217141901.2916424-1-sashal@kernel.org>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=ytGUGstt;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AdktD3ce;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=KqWnpcVs;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AsSQs0Vl
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 8713B22232;
+	Thu, 17 Dec 2026 14:21:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797517317; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4+L7pFS15ggS1Tng1KgbKpZGPrimu4LW8yhb2yEr194=;
+	b=ytGUGstt//DibHdsZVKZ2YvH+mEc3DV3NEZRqb5UyPYD5javD1xuX5dhCfuZc2u6aJ521e
+	0a7DfoM+x01FAXJJRKLAMXVKxDktVfyCpSHE2IXwv+SIaBhW6raMmtAtsbbgiUbamypTAN
+	pAeXqYmXH5MEY/R/Nm7J2duEma0+gCQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797517317;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4+L7pFS15ggS1Tng1KgbKpZGPrimu4LW8yhb2yEr194=;
+	b=AdktD3cee7vzr+NZUUnN6PeW8ztlFrGDW0ntoOveuLDTl8oVEbQfyFna83lPL2CL+M/V8S
+	Q2pzAzaOi0Ves+DA==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797517316; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4+L7pFS15ggS1Tng1KgbKpZGPrimu4LW8yhb2yEr194=;
+	b=KqWnpcVsr0rqI5oAgoGppOMXc1aH9OtFDUqB5CABW0XiYOTeXwXDdis2ACyO/4auqLtjHf
+	3t9tE/DKCf/R8MgKO1M/iZazBrePWqM/FzKBe3ylFYznseMwc/WHXOaM6vWOyHx8eIywFq
+	9AWCDqV9fSDuePWdwOiTRWY7alv1R/8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797517316;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4+L7pFS15ggS1Tng1KgbKpZGPrimu4LW8yhb2yEr194=;
+	b=AsSQs0VlkDzxkXBvyJJ1n5mfVhDaB//DEAc9RY+1lrx0oLpl09xainzx5flOKttWX2zVz8
+	qBso4UVeGo12eTAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4DB7213408;
+	Thu, 17 Dec 2026 14:21:56 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id VkJACgTwI2sgFQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Thu, 17 Dec 2026 14:21:56 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id D03FB190950; Thu, 17 Dec 2026 15:21:55 +0100 (CET)
+Date: Thu, 17 Dec 2026 15:21:55 +0100
+From: Jan Kara <jack@suse.cz>
+To: Petr =?utf-8?B?VmFuxJtr?= <petr.vanek@e2b.dev>
+Cc: Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, Deepanshu Kartikey <kartikey406@gmail.com>, 
+	Arbab Haider <arbabhaider649@gmail.com>, Qing Zhang <diasyzhangqing@gmail.com>, 
+	linux-ext4@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH v2 3/8] ext4: restore inline data when converting it to
+ an extent fails
+Message-ID: <luya2yvdrutop57j7zhfwocdat3kospqgwj6i6gpf6s2lkv7nu@hr4sru63apli>
+References: <20261214130526.1892040-1-petr.vanek@e2b.dev>
+ <20261214130526.1892040-4-petr.vanek@e2b.dev>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,157 +120,125 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261214130526.1892040-4-petr.vanek@e2b.dev>
+X-Spam-Flag: NO
+X-Spam-Score: -11.30
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[14];
+	TAGGED_RCPT(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,vger.kernel.org,kernel.org];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,iloc.bh:url,imap1.dmz-prg2.suse.org:helo,e2b.dev:email]
+X-Spam-Level: 
 
-From: Christophe Kerello <christophe.kerello@foss.st.com>
+On Mon 14-12-26 14:05:21, Petr Vaněk wrote:
+> ext4_convert_inline_data_to_extent() drops the inline data before it
+> maps block 0.  If mapping fails, it truncates the file, but by then the
+> old bytes are only in the clean folio 0.  A write that starts past
+> block 0 never maps or dirties block 0, so once the folio is reclaimed
+> the file's old data is gone.
+> 
+> On a nodelalloc mount this happens whenever such a write fails with
+> -ENOSPC on a full filesystem:
+> 
+>   mkfs.ext4 -O inline_data /dev/vdb 64M
+>   mount -o nodelalloc /dev/vdb /mnt
+>   xfs_io -f -c "pwrite -S 0x61 0 42" /mnt/small
+>   xfs_io -f -c "falloc 0 64m" /mnt/fill            # ENOSPC, fs is full
+>   xfs_io -c "pwrite -S 0x62 4096 4096" /mnt/small  # ENOSPC
+>   umount /mnt; mount -o nodelalloc /dev/vdb /mnt
+>   od -c /mnt/small                                 # 42 zero bytes, not 'a'
+> 
+> Keep a copy of the inline data and restore it when mapping block 0
+> fails, as ext4_convert_inline_data_nolock() does.  The -ENOSPC retry
+> then finds the inline data again and converts it properly, and the
+> truncate that follows has no block to remove.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Link: https://lore.kernel.org/linux-ext4/sashiko-outbox-240817@kernel.org/
+> Fixes: f19d5870cbf7 ("ext4: add normal write support for inline data")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Petr Vaněk <petr.vanek@e2b.dev>
 
-[ Upstream commit f552cd223c3f097cd88e25c0c4339d821f8f62be ]
+...
 
-On standby exit, the bootrom may reuse the SDMMC instance used as boot
-device, leaving the IP in a state not known by Linux.
+> @@ -643,6 +647,15 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
+>  			goto out;
+>  	}
+>  
+> +	buf = kmalloc(to, GFP_NOFS);
+> +	if (!buf) {
+> +		ret = -ENOMEM;
+> +		goto out;
+> +	}
 
-STM32 variants do not set pwrreg_nopower, so MMCICLOCK, MMCIDATACTRL and
-MMCIPOWER are neither saved nor restored by mmci_save()/mmci_restore():
-their content is expected to be retained by the hardware.
+Why do you allocated and fill a separate buffer when you have the data in
+the folio? You can just restore the data from the folio...
 
-Add a reset_on_resume variant flag. When set, and if the card is powered
-off and a reset line is available, reset the IP on system resume and
-restore the cached MMCICLOCK, MMCIDATACTRL and MMCIPOWER values.
+								Honza
 
-This is done from a .resume_noirq callback, so that mmci_irq() cannot run
-on a state left by the bootrom once device interrupts are re-enabled. It
-also runs before pm_runtime_force_resume(), which does not resume the
-device if it was already runtime suspended before system suspend. The
-clock is therefore enabled locally for the duration of the sequence.
-Clock and reset errors are reported to the PM core.
-
-Enable the flag for all STM32 SDMMC variants.
-
-Fixes: 46b723dd867d ("mmc: mmci: add stm32 sdmmc variant")
-Cc: stable@vger.kernel.org
-Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
-Tested-by: Marek Vasut <marex@nabladev.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/mmc/host/mmci.c | 58 +++++++++++++++++++++++++++++++++++++++++
- drivers/mmc/host/mmci.h |  4 +++
- 2 files changed, 62 insertions(+)
-
-diff --git a/drivers/mmc/host/mmci.c b/drivers/mmc/host/mmci.c
-index e1c2ed3b4654c..24de4bcc4e7df 100644
---- a/drivers/mmc/host/mmci.c
-+++ b/drivers/mmc/host/mmci.c
-@@ -278,6 +278,7 @@ static struct variant_data variant_stm32_sdmmc = {
- 	.busy_detect		= true,
- 	.busy_detect_flag	= MCI_STM32_BUSYD0,
- 	.busy_detect_mask	= MCI_STM32_BUSYD0ENDMASK,
-+	.reset_on_resume	= true,
- 	.init			= sdmmc_variant_init,
- };
- 
-@@ -307,6 +308,7 @@ static struct variant_data variant_stm32_sdmmcv2 = {
- 	.busy_detect		= true,
- 	.busy_detect_flag	= MCI_STM32_BUSYD0,
- 	.busy_detect_mask	= MCI_STM32_BUSYD0ENDMASK,
-+	.reset_on_resume	= true,
- 	.init			= sdmmc_variant_init,
- };
- 
-@@ -336,6 +338,7 @@ static struct variant_data variant_stm32_sdmmcv3 = {
- 	.busy_detect		= true,
- 	.busy_detect_flag	= MCI_STM32_BUSYD0,
- 	.busy_detect_mask	= MCI_STM32_BUSYD0ENDMASK,
-+	.reset_on_resume	= true,
- 	.init			= sdmmc_variant_init,
- };
- 
-@@ -2597,8 +2600,63 @@ static int mmci_runtime_resume(struct device *dev)
- 	return 0;
- }
- 
-+static int mmci_reset_on_resume(struct mmci_host *host)
-+{
-+	struct device *dev = mmc_dev(host->mmc);
-+	unsigned long flags;
-+	int ret;
-+
-+	if (!host->variant->reset_on_resume || !host->rst ||
-+	    host->mmc->ios.power_mode != MMC_POWER_OFF)
-+		return 0;
-+
-+	ret = clk_prepare_enable(host->clk);
-+	if (ret) {
-+		dev_err(dev, "failed to enable clock: %d\n", ret);
-+		return ret;
-+	}
-+
-+	ret = reset_control_assert(host->rst);
-+	if (ret) {
-+		dev_err(dev, "failed to assert reset: %d\n", ret);
-+		goto out;
-+	}
-+
-+	udelay(2);
-+
-+	ret = reset_control_deassert(host->rst);
-+	if (ret) {
-+		dev_err(dev, "failed to deassert reset: %d\n", ret);
-+		goto out;
-+	}
-+
-+	spin_lock_irqsave(&host->lock, flags);
-+	writel(host->clk_reg, host->base + MMCICLOCK);
-+	writel(host->datactrl_reg, host->base + MMCIDATACTRL);
-+	writel(host->pwr_reg, host->base + MMCIPOWER);
-+	mmci_reg_delay(host);
-+	spin_unlock_irqrestore(&host->lock, flags);
-+
-+out:
-+	clk_disable_unprepare(host->clk);
-+
-+	return ret;
-+}
-+
-+static int mmci_resume_noirq(struct device *dev)
-+{
-+	struct amba_device *adev = to_amba_device(dev);
-+	struct mmc_host *mmc = amba_get_drvdata(adev);
-+
-+	if (!mmc)
-+		return 0;
-+
-+	return mmci_reset_on_resume(mmc_priv(mmc));
-+}
-+
- static const struct dev_pm_ops mmci_dev_pm_ops = {
- 	SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
-+	NOIRQ_SYSTEM_SLEEP_PM_OPS(NULL, mmci_resume_noirq)
- 	RUNTIME_PM_OPS(mmci_runtime_suspend, mmci_runtime_resume, NULL)
- };
- 
-diff --git a/drivers/mmc/host/mmci.h b/drivers/mmc/host/mmci.h
-index a5eb4ced4d5d2..0f9dfc87019a9 100644
---- a/drivers/mmc/host/mmci.h
-+++ b/drivers/mmc/host/mmci.h
-@@ -334,6 +334,9 @@ enum mmci_busy_state {
-  * @supports_sdio_irq: allow SD I/O card to interrupt the host
-  * @stm32_idmabsize_mask: stm32 sdmmc idma buffer size.
-  * @dma_flow_controller: use peripheral as flow controller for DMA.
-+ * @reset_on_resume: on system resume, if the card is powered off, reset the
-+ *		     IP and restore MMCICLOCK, MMCIDATACTRL and MMCIPOWER, as
-+ *		     the IP may have been used by a bootloader or the bootrom.
-  */
- struct variant_data {
- 	unsigned int		clkreg;
-@@ -382,6 +385,7 @@ struct variant_data {
- 	u32			stm32_idmabsize_mask;
- 	u32			stm32_idmabsize_align;
- 	bool			dma_flow_controller;
-+	bool			reset_on_resume;
- 	void (*init)(struct mmci_host *host);
- };
- 
+> +	ret = ext4_read_inline_data(inode, buf, to, &iloc);
+> +	if (ret < 0)
+> +		goto out;
+> +
+>  	ext4_fc_track_inode(handle, inode);
+>  	ret = ext4_destroy_inline_data_nolock(handle, inode);
+>  	if (ret)
+> @@ -654,6 +667,13 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
+>  	} else
+>  		ret = ext4_block_write_begin(handle, folio, from, to,
+>  					     ext4_get_block);
+> +	/*
+> +	 * Block 0 is not mapped, so put the inline data back: a retry would
+> +	 * find nothing to convert, and the data would survive only in the
+> +	 * clean folio.
+> +	 */
+> +	if (ret)
+> +		ext4_restore_inline_data(handle, inode, &iloc, buf, to);
+>  	clear_buffer_new(folio_buffers(folio));
+>  
+>  	if (!ret && ext4_should_journal_data(inode)) {
+> @@ -680,6 +700,8 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
+>  		 */
+>  		if (inode->i_nlink)
+>  			ext4_orphan_del(NULL, inode);
+> +		kfree(buf);
+> +		buf = NULL;
+>  	}
+>  
+>  	if (ret == -ENOSPC && ext4_should_retry_alloc(inode->i_sb, &retries))
+> @@ -697,6 +719,7 @@ static int ext4_convert_inline_data_to_extent(struct address_space *mapping,
+>  		ext4_write_unlock_xattr(inode, &no_expand);
+>  	if (handle)
+>  		ext4_journal_stop(handle);
+> +	kfree(buf);
+>  	brelse(iloc.bh);
+>  	return ret;
+>  }
+> -- 
+> 2.56.1
+> 
 -- 
-2.53.0
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
