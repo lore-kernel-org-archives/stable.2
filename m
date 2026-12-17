@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=50.112.246.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797541905;
-	b=JCTTjkaS2c3lxaLjmFXnfSrAGMKjWkc5kbW8DpuBSXRMVSV7txdkdjmoyF4H0SAjxX+N
-	 Mx0gv1Xcw4zSfASkRT4ttBY3vgMniqfJsD3EArJIW04gTgbKWv66z9W4jALbeOtFbu0U+
-	 a7oaaV4n9T9GOYLEXqfHDhFEvHXMvxMerxxKTjMp0d2t/7FfUEMIFpr2bJN6ibm1YEBX3
-	 UImKaKjpGDaONgLxxGiahYXbSiXJnEeGzOSlFElNpfq2MtAhB9ZS4P369mNvLVhX6XMgz
-	 rzFjb95DPTEf1408OP3cac64gQofPgItOvAmwxknRJfAnfvoGzofuJ/h+pCTPQibpVg==
+	b=FKhQu7h5CpW9yFiJQuLfNOIiTaMAT3pShnWybr3D4OeEKnBQHBniaKBcnDJPn/hQop3o
+	 ZCXvcp53xVG1zpdATflEBVUJ0/bGxFcmnGiGatEB0CfX+68Q8BZO1W5scmRSxOS1WAorA
+	 4Vy0f76V7kZBnlaqCrjkIhSod8SRy2GIaoK+WBA2bJns9wQK1BQtnHxIes9paz2aL7mFz
+	 mYH4R20bUPQIfRp59oCAETIodqUzYciA7yrt9o1v3qbEL2m55VFV6RxjAFwHRn0/98m8s
+	 HSM05INxKjhpYAySjEnaZEJMIPoO48Wlj4J+0pkir+pkS8fcnTcKqpICiz/suP6WgHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797541905;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
@@ -13,50 +13,50 @@ ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
 	 X-ClientProxiedBy;
-	bh=/DmHI+4pyDAYgz7KT2atROlz2agazjTmgppJHf8aacY=;
-	b=qiohv1rxMxUozXo3KcSZ50w2PuicgEV3IpdR8wbyid9UQ5hBmh11JLyN9aPdMlX6bFaU
-	 u6oZ5P5h9uwZ4eqvi40ilCbvmKLsN8Je+LIP6jz3f3K6UrzLlQevN3LNiJLPUJGEsn34Q
-	 nNvH5ZSt6NWXsXf5fQtLbRHpFFIo88Up6K9VL9aIW6tOh0tWLHuHQf46FZ2TGRE1rn5SZ
-	 v0+3iTnYSZRj7nK/Rr6yrhz1aU2l4h+ca9nJk0RFOlaFGzYutawwx8w8TaDMOjWsncTx8
-	 uuXW8U+Okxj3AQybpw8Tho9qT6PTjSi50T7eikQGQwBbECdut/wxwX9hRqwSZPEGH9g==
+	bh=1nLSduc2quduAzaYnvWod63c/uHCDKszkagDWFj+Iqs=;
+	b=hjMaRUai6MNTmhEpgWYKLHgmhl7lIDbSfw/y1prYDqLrsQybdHDODhEYH+n1qmn4P1Na
+	 iWpVhBRIC6/h0WHj47nb+6PjC2VxIJ+OyvCyCi5csSYITD3eFaYhLKBiVFw/82LRqOEly
+	 A+Nqzr6gZkrxu6hI4nKtgiLXRz6wSZzhgleZSZ2/JK+JQ5Ct6h7ldTzwdHKw4H4w0kvH/
+	 OWIfnluiAFEQx6fpt7/N/lX7X5/qbI5hJ2MxJbIX7cfY7mc0+TB2SCV6u/0ld3/ESa2nq
+	 igFUsHDu/dk+nOdAKt2aQYOjDYzz+1DD9zfp1iyuk5ikm+DlPjWWmSpUxVLr3RfVk5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amazon.com;
 	spf=pass smtp.mailfrom=amazon.com;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=F7HYjV2l;
-	arc=none smtp.remote-ip=44.246.1.125
-Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=QkhiRz68;
+	arc=none smtp.remote-ip=50.112.246.219
+Received: from pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com [50.112.246.219])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B12606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4FD606A33F
 	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 21:11:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93B12606A334
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA4FD606A33F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=F7HYjV2l
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=QkhiRz68
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
   t=1797541904; x=1829077904;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=/DmHI+4pyDAYgz7KT2atROlz2agazjTmgppJHf8aacY=;
-  b=F7HYjV2lbp310EU94eb/Do0I8ANELIBUSMurSbCr7MKbUB0vM/mdIpRx
-   +vY4bXa8ALiurELubjDjXDIVLaxNrg2IeV209YYqiuH6+WzQgRZTFxhwX
-   ILFGX0NkjhsILK4GtfBYWentO4FioOnK/itwrEyaSFYXCftYv6t7rA1V5
-   RAq/i2FA9b74n2cQiO0VOScEJA+QQaErqfXnEptk3X0VGOpaPx/oQUOn7
-   aNG5pqkJGlC6zfdNyC+qWlp4JHCdRKGh6JfLR0APEc+yTVzjm6TUrgBfq
-   SkfqcBaWOU8W8fqsCT2K45IGAHy7X+ABc0hBuRmImutgCJzwjvnBdftBu
-   w==;
-X-CSE-ConnectionGUID: kOBdW3LKQWSCMQLjtQWrjg==
-X-CSE-MsgGUID: 7ZvluUO9Qa+3IopaPm61Cg==
+  bh=1nLSduc2quduAzaYnvWod63c/uHCDKszkagDWFj+Iqs=;
+  b=QkhiRz68xwdWqfurLhbmn7e67htOooWGG87IXMKv7XQiNV/jj8EDUqZ9
+   ieh+e14EoRuOp0nB+ee80ltXlIJIebnNKnXZqwoF+J6pbcJ5aA9lzHS2p
+   yINmJda6HE61nX94sHvO+jS0QvHFu2ybtuAf5RdjBv80yAf0xXf4OX51G
+   Gl0+CWxrdcOLSL2Md3ncsy+yoL0zKn4mP/W5eX73VWfGTMvqwlbJE7yOY
+   2P6dmbKzcO7wfRFIAavjniuPNipE0zsZTGacVRZ5xHViDrSPndkCRhke8
+   iAZnXWaHeirnstm6iazG3QrkwL4lWcgT72XJOImtXQvk4w8EXkV9DoTGl
+   A==;
+X-CSE-ConnectionGUID: 9BBtNNJ1SwGQNRXC+6chnQ==
+X-CSE-MsgGUID: r9BiVRa2Q9mu9i/q+WqBuQ==
 X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
-   d="scan'208";a="37300200"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 21:11:44 +0000
+   d="scan'208";a="37123329"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 21:11:44 +0000
 Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:6623]
  by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.10.47:2525] with esmtp (Farcaster)
- id 1ee32e1e-734b-4596-946b-0134d550e14b; Thu, 17 Dec 2026 21:11:43 +0000 (UTC)
-X-Farcaster-Flow-ID: 1ee32e1e-734b-4596-946b-0134d550e14b
+ id 61314035-dcfa-473a-984c-143e8bc78f6e; Thu, 17 Dec 2026 21:11:44 +0000 (UTC)
+X-Farcaster-Flow-ID: 61314035-dcfa-473a-984c-143e8bc78f6e
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
  EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
@@ -64,14 +64,14 @@ Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
 Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
  by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 17 Dec 2026 21:11:42 +0000
+ Thu, 17 Dec 2026 21:11:43 +0000
 From: Mark Bundschuh <mkbund@amazon.com>
 To: <stable@vger.kernel.org>
 CC: Pauli Virtanen <pav@iki.fi>, Luiz Augusto von Dentz
 	<luiz.von.dentz@intel.com>, Mark Bundschuh <mkbund@amazon.com>
-Subject: [PATCH 6.12.y 1/5] Bluetooth: L2CAP: add l2cap_chan_close_unlocked() and locking helpers
-Date: Thu, 17 Dec 2026 21:11:33 +0000
-Message-ID: <20261217210721.595193-2-mkbund@amazon.com>
+Subject: [PATCH 6.12.y 4/5] Bluetooth: 6lowpan: avoid concurrent peer_del() in bt_6lowpan_disconnect
+Date: Thu, 17 Dec 2026 21:11:36 +0000
+Message-ID: <20261217210721.595193-5-mkbund@amazon.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261217210721.595193-1-mkbund@amazon.com>
 References: <20261217210721.595193-1-mkbund@amazon.com>
@@ -91,179 +91,56 @@ X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
 
 From: Pauli Virtanen <pav@iki.fi>
 
-[ Upstream commit 608e0b7a675b2affbbf38167cad0fa63d8e064f7 ]
+[ Upstream commit df5175dfcf4879f6bcdadee614ac089e5627b721 ]
 
-l2cap_chan_close() requires holding chan->lock and chan->conn->lock if
-associated chan->conn exists, to guard eg. conn->chan_l. Taking the
-locks with right ordering requires handling a race condition.
+bt_6lowpan_disconnect() looks up and accesses peer->chan, without
+holding locks guaranteeing peer_del() cannot free the peer concurrently.
 
-Add helper function l2cap_chan_(un)lock_conn that do the locking right.
+Take devices_lock to ensure peer can be dereferenced safely.
 
-Add l2cap_chan_close_unlocked() that does not require locks to be held,
-as all callsites do this lock -> close -> unlock pattern.
-
-Link: https://syzkaller.appspot.com/bug?extid=0e4ebcc970728e056324
+Fixes: 15f32cabf426 ("Bluetooth: 6lowpan: add missing l2cap_chan_lock()")
 Signed-off-by: Pauli Virtanen <pav@iki.fi>
 Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
-Stable-dep-of: 79ff49a72c06 ("Bluetooth: L2CAP: fix race condition in l2cap_sock_shutdown()")
-[ 3269701cb256 ("compiler-context-analysis: Add infrastructure for
-  Context Analysis with Clang") is not backported because it adds the
-  Clang context analysis framework this branch lacks, so the
-  __must_not_hold, __acquires/__cond_acquires, __context_unsafe go. ]
 Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
 ---
- include/net/bluetooth/l2cap.h | 15 +++++++++
- net/bluetooth/l2cap_core.c    | 60 ++++++++++++++++++++++++++++++++---
- 2 files changed, 70 insertions(+), 5 deletions(-)
+ net/bluetooth/6lowpan.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/include/net/bluetooth/l2cap.h b/include/net/bluetooth/l2cap.h
-index b076fceb877e..288ececa4e04 100644
---- a/include/net/bluetooth/l2cap.h
-+++ b/include/net/bluetooth/l2cap.h
-@@ -969,6 +969,7 @@ int l2cap_add_scid(struct l2cap_chan *chan,  __u16 scid);
- 
- struct l2cap_chan *l2cap_chan_create(void);
- void l2cap_chan_close(struct l2cap_chan *chan, int reason);
-+void l2cap_chan_close_unlocked(struct l2cap_chan *chan, int reason);
- int l2cap_chan_connect(struct l2cap_chan *chan, __le16 psm, u16 cid,
- 		       bdaddr_t *dst, u8 dst_type, u16 timeout);
- int l2cap_chan_reconfigure(struct l2cap_chan *chan, __u16 mtu);
-@@ -994,4 +995,18 @@ void l2cap_conn_put(struct l2cap_conn *conn);
- int l2cap_register_user(struct l2cap_conn *conn, struct l2cap_user *user);
- void l2cap_unregister_user(struct l2cap_conn *conn, struct l2cap_user *user);
- 
-+bool l2cap_chan_lock_conn(struct l2cap_chan *chan);
-+
-+/* Release macro for l2cap_chan_lock_conn */
-+#define l2cap_chan_unlock_conn(chan, conn_locked)			\
-+	({								\
-+		struct l2cap_chan *__chan = (chan);			\
-+		struct l2cap_conn *__conn = __chan->conn;		\
-+		l2cap_chan_unlock(__chan);				\
-+		if (conn_locked) {					\
-+			mutex_unlock(&__conn->lock);			\
-+			l2cap_conn_put(__conn);				\
-+		}							\
-+	})
-+
- #endif /* __L2CAP_H */
-diff --git a/net/bluetooth/l2cap_core.c b/net/bluetooth/l2cap_core.c
-index ca2f7095728c..2a2fc331d948 100644
---- a/net/bluetooth/l2cap_core.c
-+++ b/net/bluetooth/l2cap_core.c
-@@ -62,6 +62,7 @@ static void l2cap_tx(struct l2cap_chan *chan, struct l2cap_ctrl *control,
- static void l2cap_retrans_timeout(struct work_struct *work);
- static void l2cap_monitor_timeout(struct work_struct *work);
- static void l2cap_ack_timeout(struct work_struct *work);
-+static void __l2cap_chan_close(struct l2cap_chan *chan, int reason);
- 
- static inline u8 bdaddr_type(u8 link_type, u8 bdaddr_type)
+diff --git a/net/bluetooth/6lowpan.c b/net/bluetooth/6lowpan.c
+index c65d865b144c..1101d142f928 100644
+--- a/net/bluetooth/6lowpan.c
++++ b/net/bluetooth/6lowpan.c
+@@ -912,16 +912,27 @@ static int bt_6lowpan_connect(bdaddr_t *addr, u8 dst_type)
+ static int bt_6lowpan_disconnect(struct l2cap_conn *conn, u8 dst_type)
  {
-@@ -448,7 +449,7 @@ static void l2cap_chan_timeout(struct work_struct *work)
- 	else
- 		reason = ETIMEDOUT;
+ 	struct lowpan_peer *peer;
++	struct l2cap_chan *chan;
  
--	l2cap_chan_close(chan, reason);
-+	__l2cap_chan_close(chan, reason);
+ 	BT_DBG("conn %p dst type %u", conn, dst_type);
  
- 	chan->ops->close(chan);
- 
-@@ -859,7 +860,7 @@ static void l2cap_chan_connect_reject(struct l2cap_chan *chan)
- 	l2cap_send_cmd(conn, chan->ident, L2CAP_CONN_RSP, sizeof(rsp), &rsp);
- }
- 
--void l2cap_chan_close(struct l2cap_chan *chan, int reason)
-+static void __l2cap_chan_close(struct l2cap_chan *chan, int reason)
- {
- 	struct l2cap_conn *conn = chan->conn;
- 
-@@ -908,8 +909,57 @@ void l2cap_chan_close(struct l2cap_chan *chan, int reason)
- 		break;
- 	}
- }
++	spin_lock(&devices_lock);
 +
-+void l2cap_chan_close(struct l2cap_chan *chan, int reason)
-+{
-+	__l2cap_chan_close(chan, reason);
-+}
- EXPORT_SYMBOL(l2cap_chan_close);
- 
-+/* Take chan->lock. If chan->conn is non-NULL, take new reference on it, take
-+ * chan->conn->lock, and return true. Otherwise return false.
-+ */
-+bool l2cap_chan_lock_conn(struct l2cap_chan *chan)
-+{
-+	/* Handle conn->lock > chan->lock ordering + race on chan->conn */
-+	for (;;) {
-+		struct l2cap_conn *conn;
-+
-+		l2cap_chan_lock(chan);
-+		conn = chan->conn;
-+		if (conn)
-+			l2cap_conn_get(conn);
-+		l2cap_chan_unlock(chan);
-+
-+		if (conn)
-+			mutex_lock(&conn->lock);
-+
-+		l2cap_chan_lock(chan);
-+
-+		if (chan->conn != conn) {
-+			l2cap_chan_unlock(chan);
-+			if (conn) {
-+				mutex_unlock(&conn->lock);
-+				l2cap_conn_put(conn);
-+			}
-+			schedule();
-+			continue;
-+		}
-+
-+		return chan->conn;
+ 	peer = lookup_peer(conn);
+-	if (!peer)
++	if (!peer) {
++		spin_unlock(&devices_lock);
+ 		return -ENOENT;
 +	}
-+}
 +
-+void l2cap_chan_close_unlocked(struct l2cap_chan *chan, int reason)
-+{
-+	bool have_conn;
++	chan = peer->chan;
++	l2cap_chan_hold(chan);
 +
-+	have_conn = l2cap_chan_lock_conn(chan);
-+	__l2cap_chan_close(chan, reason);
-+	l2cap_chan_unlock_conn(chan, have_conn);
-+}
-+EXPORT_SYMBOL(l2cap_chan_close_unlocked);
-+
- static inline u8 l2cap_get_auth_type(struct l2cap_chan *chan)
- {
- 	switch (chan->chan_type) {
-@@ -1602,7 +1652,7 @@ static void l2cap_conn_start(struct l2cap_conn *conn)
- 			if (!l2cap_mode_supported(chan->mode, conn->feat_mask)
- 			    && test_bit(CONF_STATE2_DEVICE,
- 					&chan->conf_state)) {
--				l2cap_chan_close(chan, ECONNRESET);
-+				__l2cap_chan_close(chan, ECONNRESET);
- 				l2cap_chan_unlock(chan);
- 				continue;
- 			}
-@@ -1610,7 +1660,7 @@ static void l2cap_conn_start(struct l2cap_conn *conn)
- 			if (l2cap_check_enc_key_size(conn->hcon, chan))
- 				l2cap_start_connection(chan);
- 			else
--				l2cap_chan_close(chan, ECONNREFUSED);
-+				__l2cap_chan_close(chan, ECONNREFUSED);
++	spin_unlock(&devices_lock);
  
- 		} else if (chan->state == BT_CONNECT2) {
- 			struct l2cap_conn_rsp rsp;
-@@ -7721,7 +7771,7 @@ static inline void l2cap_check_encryption(struct l2cap_chan *chan, u8 encrypt)
- 			__set_chan_timer(chan, L2CAP_ENC_TIMEOUT);
- 		} else if (chan->sec_level == BT_SECURITY_HIGH ||
- 			   chan->sec_level == BT_SECURITY_FIPS)
--			l2cap_chan_close(chan, ECONNREFUSED);
-+			__l2cap_chan_close(chan, ECONNREFUSED);
- 	} else {
- 		if (chan->sec_level == BT_SECURITY_MEDIUM)
- 			__clear_chan_timer(chan);
-
-base-commit: d55bde4653692400e0cbb40c5400b295da34bf82
+-	BT_DBG("peer %p chan %p", peer, peer->chan);
++	BT_DBG("peer %p chan %p", peer, chan);
+ 
+-	l2cap_chan_close_unlocked(peer->chan, ENOENT);
++	l2cap_chan_close_unlocked(chan, ENOENT);
++	l2cap_chan_put(chan);
+ 
+ 	return 0;
+ }
 -- 
 2.39.5
 
