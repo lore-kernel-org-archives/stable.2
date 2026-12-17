@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519664;
-	b=RwtHKPvDtgTofdAQefU7WikAXfkgYX3fpEIW+Ekj+SIvA1M87o+WxkA7yNfLzNPkfcLF
-	 ioobiXVM1OadrMeobb4I2Qy1kwJ0GiI3Zpq0z6z0M6HSZDNmm0xShREGhzduIV/qDVr+y
-	 1Y3ELhBd91DxjeIW/eyyAMhrAt+tFfYEzkuu5t1RPegV30ZPQdVmB129LerKXV0VIckqK
-	 gqR1+lJO94xCizRRoQHJ4Ctu02x6SIUnBG7ER+kHMrrtt77lU9VYn7LcW8gAcNCgettgp
-	 YADTIsz75Gd/gIovPXi/daVoQVMnBmdRNOZ1b/jhrxAcpKxR/o98+cVigz07vfJixDA==
+	t=1797519729;
+	b=dn2/jkMYNL2lNiTqr8ig7l+VkuvkPoMGT6HhXuWUhItEo+OKuqdpsSsl+2LdYVb0TaY/
+	 jRqwYUJVzKqCWh0rgEL0B5EbyaqrLJzFB9ZvaeXureOaPTCORQYPi3EADDPjc1qImmT9T
+	 JmGQwTyjcZX6XArpe6pY/iikaxuXwpKmtS7q78mmO1CeMh30Q0c1GwGjIkbrsENJ/onPJ
+	 UP2eX7GDn5rIBJ/RAI9G1B9iJ+LG3QRRUR/EaqMOwlhm9vAeGRLjpOfAqZ7QHy0tmsZZB
+	 3F5rXd7oVX9Mga1Jma6wgy4aKAJ0MpjC1Tw9U16X7RbyWn7pv7238nY25uT49c5W5ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519664;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519729;
 	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-Last-TLS-Session-Version;
-	bh=rxuU2UK5YgnWQ4dQl4+1Z9wOpWM+pv0fXFGVWo9st94=;
-	b=Mip6g077JvdgfbSPJkv75l6ND5AI3hIy6y0C4Tmx/ltGfMrTGqdMDe8krNtIXl6K6Azt
-	 cN+EP7vKP6NkYDitMNIDBzPsPUsZKQHUWgR7bGlv4SM/vX8xU+WFayLUehZeN1zaFjvln
-	 +CPa+IPaY5L0RkTwmPCpIoHtObr30DqWwlQToXMSnjmclBJ2fRRMbxjNaq/whczhzdlVb
-	 SJJeG3lIzMSUKYfBt9cefH/PGzZZ1/gSprGDw6nkd+hWgm8fpSKlYR2Y2ngbVopJt/xxM
-	 naXbMrPFewtkEWPWwBjv5B2ugWIreb0owbR2J1cuzK8+uJUTG0xzKE9edzfInkjbecg==
+	bh=Yf7f6UB6KoN0a4wVCMKa8FOdiblIEB8U3Em+70+Egx8=;
+	b=tAhOG3PtwZ+Q8t269C6mkD3x6pGJvPJYwT6B/bKgXEgo3+XZEHh9LIvhP8X5+DOx2puP
+	 Xf8LGfu7WMHMQ3eDhBOVnOrWkW5CgRTD8dfpbtaFGh9/66kDNRa65u5TxOyQay63K0Qnc
+	 wpJTiQ7lJj+Z6Na7owXyNr43YRRaIC34s2Gs1wvMDe4FWbaf68J4J3ACjzGZHBBSTMeHm
+	 q+evHZRyRMzFDIQMvcRR0cx7WhYZLswLv943kj+Pb9PXveEXVf8e5Vkv4jXdm8NRnO165
+	 aa/yLsR+cXlsxA+xnZhHzmeyL1gG2huLLPo1dehhTTCj/V36j78L+aWwVMwEAG1SFlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nabladev.com;
 	spf=pass smtp.mailfrom=nabladev.com;
-	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=FdOvw6Jr;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=iOZ7coYd;
 	arc=none smtp.remote-ip=178.251.229.89
 Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B94D606A323;
-	Thu, 17 Dec 2026 15:01:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B94D606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDAB7606A323;
+	Thu, 17 Dec 2026 15:02:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDAB7606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=FdOvw6Jr
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5F263101FE4;
-	Thu, 17 Dec 2026 16:00:57 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=iOZ7coYd
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CF876101FE4;
+	Thu, 17 Dec 2026 16:02:00 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797519658;
+	s=dkim; t=1797519723;
 	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=rxuU2UK5YgnWQ4dQl4+1Z9wOpWM+pv0fXFGVWo9st94=;
-	b=FdOvw6JrP+f5T8JLKiegUwJqcUP+ELHZIvgACHnRrH3FD5fVcpeY47frCdfMgLMhf/xgDM
-	02DON0MqUWuAjR6CTsBNMarIli+Ekoqrntdcyjt622C+TwwpP7tc6Dx06XXL284CBkaIgi
-	MTUNRIv+dh7sDjghBHoVCewzxMfQL48OBmvJWC0KEvFW482NoPzyM/yEl2emMRVhzG66Yg
-	MBr5lpK7shEFQhN3NG1qy1hdtDscet5m3DXUEi/XPJtoOyTCXmaL5iEVnxh8iJN9WYbRMa
-	Jjsw8Bm9d/nrtKdQWzeSRtll1XPTugJvK5FzWxtyNEquylDg9lWiJ2Mv4X9PSA==
-Date: Thu, 17 Dec 2026 16:00:55 +0100
+	 in-reply-to:references; bh=Yf7f6UB6KoN0a4wVCMKa8FOdiblIEB8U3Em+70+Egx8=;
+	b=iOZ7coYdIMO/jIeY1zr24uGzUGguv+EjHIZdCyZpOldpJsEqG0ZhBuw3Lo0YZBV0eV8f/F
+	YaLmg4kybioMmCNAsNHS0250Dvq815yRzRWSK/MIbMS/MU5Os3kazqZa4axJyS8DvfBYy4
+	v5lvka9+FHYxWgsIRuKIHaf3nsKz/uleSmeuBQRvtCM7QXBuA9sRdkbJjQn9uaG3FUYUfT
+	7mi+og0qaFeBPURDnOR7tHEcq9BdESVV3G32SNeCA+LqjQW98Cc/kDJcKMFYTe+TgYy55a
+	lY5psC2jSq3ECE9HVl8pwahgYw5XyC8vcQSYi+degQ2n1PWU1V9kEcrXucOalQ==
+Date: Thu, 17 Dec 2026 16:01:59 +0100
 From: Pavel Machek <pavel@nabladev.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: stable@vger.kernel.org, patches@lists.linux.dev,
@@ -55,9 +55,9 @@ Cc: stable@vger.kernel.org, patches@lists.linux.dev,
 	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
 	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
 	sr@sladewatkins.com
-Subject: Re: [PATCH 6.6 000/631] 6.6.166-rc1 review
-Message-ID: <ayP5J2lcPkZvydNt@duo.ucw.cz>
-References: <20261216145253.832805489@linuxfoundation.org>
+Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
+Message-ID: <ayP5ZzQrcJ8QmZOd@duo.ucw.cz>
+References: <20261216145305.510565757@linuxfoundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,40 +68,40 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="YstmAyV86CMhwc8N"
+	protocol="application/pgp-signature"; boundary="JPi/o9YjgRbh3Odw"
 Content-Disposition: inline
-In-Reply-To: <20261216145253.832805489@linuxfoundation.org>
+In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
 X-Last-TLS-Session-Version: TLSv1.3
 
 
---YstmAyV86CMhwc8N
+--JPi/o9YjgRbh3Odw
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
 Hi!
 
-> This is the start of the stable review cycle for the 6.6.166 release.
-> There are 631 patches in this series, all will be posted as a response
+> This is the start of the stable review cycle for the 6.12.123 release.
+> There are 747 patches in this series, all will be posted as a response
 > to this one.  If anyone has any issues with these being applied, please
 > let me know.
 
 CIP testing did not find any problems here:
 
-https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/tree/linux-6.6.y
+https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/tree/linux-6.12.y
 
 Tested-by: Pavel Machek (CIP) <pavel@nabladev.com>
 
 Best regards,
                                                                 Pavel
 
---YstmAyV86CMhwc8N
+--JPi/o9YjgRbh3Odw
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCayP5JwAKCRAw5/Bqldv6
-8goxAJ97eQ4AsW9c5FwTWLV3d4SRlR+ASgCgtbZTBCoN78RKb0ArgJt1bTOfZjE=
-=Ez9w
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCayP5ZwAKCRAw5/Bqldv6
+8rCYAJ96330ZbRaHmsnJS8ceAqEQfGRIrACgiNiqHisSqtdogSzHPSuIyYCFb+o=
+=XwcP
 -----END PGP SIGNATURE-----
 
---YstmAyV86CMhwc8N--
+--JPi/o9YjgRbh3Odw--
