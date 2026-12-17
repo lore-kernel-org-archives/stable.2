@@ -1,90 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506974;
-	b=YrKMdQ/9/26oa5ZYoi9YU35QuvxTnwYLlAA7pVfovqSrtQ00pFWC0x7Z8HfGUXQvu5kq
-	 5WhpOAsKpfSTYHzcI0elUfeEZj3mFE6FfVeR7A2TDos1aKBbhmk4gpN/4Qbm+cauiW3Lz
-	 Ew60/HL0XrTmIUkmj6Jf3/XA65cqTvOeXFzA+l1y1IwpgZzaqsJqaGvHrZA5WAktPMO9K
-	 VKBuaZgsa2ufwseLmhcDLAVf7hP8pX4pbYMSxSlXI6j4uzIa5D91VoQx5ISD4eIyF82Nl
-	 OjECwGlOLYf7WvUo3WtO3pKTnVBT+B76N67oi+mniL3TeAvoidTDoNQBMevSu9oisOQ==
+	t=1797507204;
+	b=Xh/s83tOWgWnjkNB4SAezbnGCXxV+dm9XPqJyHJhvXiqUYhrGZuDF9uyfV0CfSjqIjUC
+	 VPSMBpWSvQAym6+zQt8MnGq79sNqzZjGHHAxfGDgUpgZPxRh707W/p7djAJSrUR1hnSkO
+	 2pYLNd2shhlvoEOC2UlhybSg/W6oDctqjQXrw+eNuymJ4q2KlwfS04geQ+ivMxIgv5VZx
+	 QshQgDvNihnTBnxT+6xaDyyzCkbtlm/35Rzl53stMijH4/AD+ccc8S/7iN6VSeqb8WvtC
+	 0S52E8nJKYieH1Z9ufbz796J7bKG4JRLI+Htemv89yWVUHrj77Mp3unpcLy5QXfmdAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506974;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:From:
-	 To:Cc:Subject:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=FbEmBxltZGOJf2gby9Xo4vCuiRF7JEIAQjTIWNVZFks=;
-	b=Bd7hBZpNaUUMnLYrKVpYWCahMKYM/b5VUPO5U6hkv3y2ZY68/bhj+CFQdLy41YvsnTMa
-	 EOGQN475a7H3GbmdWIOvuE8TzHKZHkRTKqVp1+QPMYFj7nuK5cyQBfojpS0zjcb8BBKjj
-	 S/91M/TOMyHpumrqPOPj9/cqAJyoq5ji0gkp3JoZ6jNW4aI6URuoOF/kXqHaVTjBozb3p
-	 Lw1cPd3uuaBN/cDsjO0mTC0sAfKgYGu5vnoCEKnA5+UXleqGyvI7XI0rcFHJQiQiD/U9V
-	 3WM6zPDwyz5mWhd6PIpzGxvgrSvK+iNJOJYP8Xndcp30ApvrfT0iMtzXpeX4X49N2ug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507204;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4IqKiCa0bHbYTc0jZkGrsrWB/f5wmBoCUQTxVpf6ppA=;
+	b=sy/kZHMLP9efkKCUUqfKfEynstQBxeyjRkypmMN/F/DjKK1QvVFHOiTGqSwHJKjaTvaA
+	 NF2TciEOkfv9sx8/RAGGbkOxzB9l6nAFZHJ+kQ0pq9+GXcBK3PTObWNQXyk/FkfuCCQ5w
+	 quQ3uoln/mUmSGD8lijqiyE3wjKUFw4AO83257Gq51b88DDXSVOgdYiGdNGqp12WuLPrV
+	 5dzath6T6r3MG1EaV2MVY4x1PmKjFO7Pi60f7ntGlPEKmuvHqHrERTcs+Jc3nzauIn65B
+	 qLDojv6T5kjRaLeUxQl7O2NAkAwQWNze8ilYaLPEa/zai9qhv8x5ZGggRc+IKm9KZjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EvZDzEBM;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFXXaFia;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B4F2606A32C
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:29:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B4F2606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DAE606A329;
+	Thu, 17 Dec 2026 11:33:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EvZDzEBM
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so8772205e9.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 03:29:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797506972; x=1798111772; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
-         :from:date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FbEmBxltZGOJf2gby9Xo4vCuiRF7JEIAQjTIWNVZFks=;
-        b=EvZDzEBMFhY/PcXJEOBXdG1/k6ZeaWQmsLrQMBPcjaq0KXRtL8f1IVq37snk6NZX0l
-         dYNBOQB3wfhrwPDnmCAuB6wJnukHDtEv+Apaj4chI45CQaRzL++Q1X5yo4FgbT+dbQIv
-         D7RlrZENESGbCd+JR0NGS2tM2dJpypfvrQg3T7HZrzLcck4Aa+JwsLfjaXfMMqzOwawS
-         IGIpfkPfv+ZNFD+NRBp5YlMpDL2nt58SzH52tjLe05CrKskKwH5vEke87SwYVGVuLbMs
-         LCjCBfEX/Tp0F/aJPf/Qg9eXRQGUiHioPFqYSBShPVfHQARQ0u7BFC1Y3l/cCGxn8KHe
-         V17Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797506972; x=1798111772;
-        h=mime-version:content-transfer-encoding:content-type:subject:cc:to
-         :from:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FbEmBxltZGOJf2gby9Xo4vCuiRF7JEIAQjTIWNVZFks=;
-        b=1ZL1J3v3OtDUEQtsczW8CymxtMyqOCT1DX/2w7VKMRaPgwQFJ9tzwuX/sAD8mG5gjL
-         IvSEvgqEWzgwRE7FPsIWZTTDJc6bB50wtZkeYptq7OOyB7TT2Cc3bH0OlFCQMLpj2D31
-         /wAz08Z65Sn+9ZIGgtUaKDZq2U5MfosuqYnWoHOSQrsmc83V96WvKTIwgmOhBDjlZwXE
-         W5eIjbbG4DyLZQVVLphTlYiAnTjNw1W/Byi+/nfrak1DJp9mV1eOrX2UYn57T42cJcXS
-         Wt8Wv97hmmPBNNCM0T0e4oN2LQxG21Ci/ZQL5f6uBF2F9FrT2KqPq5FMyyOrcqEWElTm
-         J9hg==
-X-Gm-Message-State: AB4q+uGpS176dD7VNGq/leayhxg/EJAv4VEWu+lmi/crCtifzkec5o9v
-	tmPKTB0RiHyWfBzr9Ykp72p2MUFqzSVh/ZSZOaFGFQs0V9yf1zwzUB+kVyCljo8h8EQ=
-X-Gm-Gg: AZFdTZfYwndyVNQGmPfNOfC1jDzRFlK1yzgkYdhjnggvZCsYj+MjQmlyLxOnth/fpAn
-	Je8McCqOpqkBCRXo/2F+Bj8OF00C+62o48SuMjBjGr10Hf2wgkqDYuXHdZmPNlrPyPnXm8OBzW4
-	biwJu9RTSL2mP+CvB33wx4k3LK141OioMAyQKBTLrGICFZZSamCgIVb0zIe4X3HiVS26L9VFv7I
-	KSA2UXZjo23NymcUpxfuD9lKCjX9W4RAwU43g+TP3m2ThMstWEfoiqnLMYgW1Q6BYDU63j+MWAW
-	HsicWKHOUVosAXWe1FS3LI8MHrDdPvK6qmdHC8W2jKyTnR6PaEFKs+SrHMBHFFi0Ue/CPZEfFD2
-	Yg+rb+QQUIBxm6KNnpmRz1knGeDA8+XVEPIJh6CPU3WQcLCiLEVGXELYl+neoFI3cvo2J8GPqMM
-	LZQnj0++YQXfLqUYwi0pZS7rAqtmbhj+MfqtfBf/cmUPnNJeAErI5p5RYwrFHX6vJq9YK8Di39B
-	VqzcEIoHcqitETgy4ajMPPugGIKcn7CYfmUK3ioutnSmlGuyH3Z+Q6ObeQYXRBI4tK6bDSLoNZc
-	HWbRCqiAEKFyFMZ6rKJQGQlp5ISoYeAQedKucu52BOAb4DqWgqbeZg==
-X-Received: by 2002:a05:600c:430b:b0:4bc:1cc8:9500 with SMTP id 5b1f17b1804b1-4bd9901d5abmr43657305e9.15.1797506971795;
-        Thu, 17 Dec 2026 03:29:31 -0800 (PST)
-Received: from SurHub.localdomain ([196.188.114.14])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e530sm13041074f8f.10.2026.12.17.03.29.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 03:29:31 -0800 (PST)
-Message-ID: <6b23c79b.a80d427c.33aff9.0125@mx.google.com>
-Date: Thu, 17 Dec 2026 03:29:31 -0800 (PST)
-From: Abdifatah Suruur <suruurism@gmail.com>
-To: linux-kernel@vger.kernel.org, trivial@kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH] char: uv_mmtimer: prevent read-only mmtimer mapping from
- becoming writable
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFXXaFia
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CAEE1F00936;
+	Thu, 17 Dec 2026 11:33:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797507204;
+	bh=4IqKiCa0bHbYTc0jZkGrsrWB/f5wmBoCUQTxVpf6ppA=;
+	h=From:To:Cc:Subject:Date;
+	b=JFXXaFiaKCBlcuufBoM5fraMtrgKIdAGNxqRZ35Ns8zyP25TIXDCnFGdxwfHRi3wo
+	 NKQpkDP+GjXORb60JuazyzklaJ+pGBh0o1ovQrJRcTzz8RUeCBFJRUTIoWzNbifQ5+
+	 9aA6nbz8XUchiBld0qKarExSZSrcZ7pKjyOipDVKSnYlKECWk2Vco6GEFOMrrHS4YM
+	 JIcmw53KbtNXDAAJQK7zXfpx2sBqj15H0ZTfydn51aV0ovum5v3wjDF8d4FjDpB8un
+	 vvacOPelH2s3xgP3NVZClKW3XOWPVr3FwgQ1QMuJ1hhcZMXb4FGa0BmlWdqssqjyte
+	 YzvgfnIelPbeA==
+From: Chao Yu <chao@kernel.org>
+To: jaegeuk@kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net,
+	linux-kernel@vger.kernel.org,
+	Chao Yu <chao@kernel.org>,
+	stable@vger.kernel.org,
+	Hengyu Liang <hengyul@cs.unc.edu>
+Subject: [PATCH] f2fs: fix to drop stale dentries when dirsync checkpoint fails
+Date: Thu, 17 Dec 2026 11:33:19 +0000
+Message-ID: <20261217113318.3637829-2-chao@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,36 +59,105 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-uv_mmtimer_mmap() rejects writable mappings of the system-wide mmtimer
-register page, but leaves VM_MAYWRITE set.  Userspace can map the page
-read-only and then upgrade the mapping to writable with mprotect(),
-after which it can write to the shared RTC registers.
+From: Chao Yu <chao@kernel.org>
 
-Clear VM_MAYWRITE on the read-only path, as i915 does for its read-only
-objects and as fixed in drm/vc4 (CVE-2026-68445) and drm/panthor
-(CVE-2024-53071) and ptp: vmclock (commit
-a5edadbae57e2298a56cf7a4e774a027905a331f).
+Since commit dafb84f092a6 ("f2fs: fix to propagate error from
+f2fs_sync_fs()"), unlink, rmdir and rename on a dirsync directory return
+the checkpoint error after the directory has been changed. The VFS takes
+an error to mean that nothing happened, and skips d_delete(), d_move(),
+d_exchange() and S_DEAD, so the dcache no longer matches the directory:
+e.g. a failed rename() leaves new_dentry pointing to the overwritten inode
+whose link count has already been dropped, and a removed directory can
+still get new entries via its cwd/fd.
 
-Fixes: fbd8ae106850b ("char: add SGI UV mmtimer driver")
+Keep returning the error, since the caller asked for a durable change and
+it is not, but unhash the dentries that no longer match the directory, as
+commit d33f89b34aa3 ("f2fs: invalidate dentry cache on failed whiteout
+creation") does for the whiteout error path, so that the next lookup
+rebuilds them from the directory. Use d_drop() rather than d_invalidate()
+so that submounts below a renamed directory survive, and mark a removed
+directory S_DEAD as vfs_rmdir() and vfs_rename() would do.
+
+The create family doesn't need this: the dentry has been instantiated
+already, and the VFS doesn't undo that on error.
+
+Fixes: dafb84f092a6 ("f2fs: fix to propagate error from f2fs_sync_fs()")
 Cc: stable@vger.kernel.org
-Signed-off-by: Abdifatah Suruur <suruurism@gmail.com>
-
+Reported-by: Hengyu Liang <hengyul@cs.unc.edu>
+Closes: https://lore.kernel.org/linux-f2fs-devel/20261030091524.292463-1-hengyul@cs.unc.edu
+Signed-off-by: Chao Yu <chao@kernel.org>
 ---
---- a/drivers/char/uv_mmtimer.c b/drivers/char/uv_mmtimer.c
---- a/drivers/char/uv_mmtimer.c
-+++ b/drivers/char/uv_mmtimer.c
-@@ -154,6 +154,13 @@ static int uv_mmtimer_mmap(struct file *file, struct vm_=
-area_struct *vma)
- 	if (vma->vm_flags & VM_WRITE)
-  		return -EPERM;
- =20
-	/*
-	 * The mmtimer page is a system-wide read-only register page.
-	 * Prevent the mapping from being upgraded to writable with
-	 * mprotect().
-	 */
-	vm_flags_clear(vma, VM_MAYWRITE);
+ fs/f2fs/namei.c | 31 ++++++++++++++++++++++++++++---
+ 1 file changed, 28 insertions(+), 3 deletions(-)
 
-	if (PAGE_SIZE > (1 << 16))
-		return -ENOSYS;
+diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
+index aaf5d988e08d..a853ffdeebdf 100644
+--- a/fs/f2fs/namei.c
++++ b/fs/f2fs/namei.c
+@@ -624,6 +624,22 @@ static int __do_unlink(struct inode *dir, struct inode *inode,
+ 	return err;
+ }
+ 
++/*
++ * The directory has been changed and only the dirsync checkpoint failed.
++ * The VFS takes the error to mean that nothing happened and skips d_move(),
++ * d_exchange(), d_delete() and S_DEAD, so unhash the dentries that no longer
++ * match the directory and let the next lookup rebuild them from it.
++ */
++static void f2fs_drop_stale_dentry(struct dentry *dentry, bool removed)
++{
++	struct inode *inode = d_inode(dentry);
++
++	/* don't allow new entries in a removed directory, as VFS does */
++	if (removed && inode && S_ISDIR(inode->i_mode))
++		inode->i_flags |= S_DEAD;
++	d_drop(dentry);
++}
++
+ static int f2fs_unlink(struct inode *dir, struct dentry *dentry)
+ {
+ 	int err;
+@@ -642,8 +658,11 @@ static int f2fs_unlink(struct inode *dir, struct dentry *dentry)
+ 	if (IS_ENABLED(CONFIG_UNICODE) && IS_CASEFOLDED(dir))
+ 		d_invalidate(dentry);
+ 
+-	if (IS_DIRSYNC(dir))
++	if (IS_DIRSYNC(dir)) {
+ 		err = f2fs_sync_fs(F2FS_I_SB(dir)->sb, 1);
++		if (err)
++			f2fs_drop_stale_dentry(dentry, true);
++	}
+ out:
+ 	trace_f2fs_unlink_exit(d_inode(dentry), err);
+ 	return err;
+@@ -1152,8 +1171,11 @@ static int f2fs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
+ 
+ 	if (IS_DIRSYNC(old_dir) || IS_DIRSYNC(new_dir)) {
+ 		err = f2fs_sync_fs(sbi->sb, 1);
+-		if (err)
++		if (err) {
++			f2fs_drop_stale_dentry(old_dentry, false);
++			f2fs_drop_stale_dentry(new_dentry, true);
+ 			return err;
++		}
+ 	}
+ 
+ 	f2fs_update_time(sbi, REQ_TIME);
+@@ -1324,8 +1346,11 @@ static int f2fs_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
+ 
+ 	if (IS_DIRSYNC(old_dir) || IS_DIRSYNC(new_dir)) {
+ 		err = f2fs_sync_fs(sbi->sb, 1);
+-		if (err)
++		if (err) {
++			f2fs_drop_stale_dentry(old_dentry, false);
++			f2fs_drop_stale_dentry(new_dentry, false);
+ 			return err;
++		}
+ 	}
+ 
+ 	f2fs_update_time(sbi, REQ_TIME);
+-- 
+2.49.0
+
