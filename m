@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=62.96.220.36
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494344;
-	b=OEbKFOFgfZ4qISblvr3Dz2SLDg5CJ+DzLxJL78rGvEpCF01jH94WYEnbpHSSXw5iTYiC
-	 odWNMenD/PLgaEOM7mv51zeBf0f/jPqrY6d+lMLlQUpNAeHGlTZe+9FBAH8iQqSgU7uvi
-	 GmOLo7k1NsINARbOR1ZIg+sAT4xE0hV/aExIRwIGw1L/4x0m3kc10I6PsHLwv0cc3aRGF
-	 djhMEyAPWUKO7AVT8flJOjbnrzPHAgNbv5aMjHTwKHeE5k40+P1vKvB2RNT5qq3FOB7zM
-	 UIWkwxFJR3ytUl6a3DSTorvbPUyyu4Z9lBAQ/5vL5IU/xNH+I9LoG6/myLdrbiMYUeA==
+	t=1797494351;
+	b=RhxR93M4Ye668o97gbI5pxzo1Ol0FDgOfSHGOqUfxqY8hLW6I88rofRj5TPNUwbjrDQ1
+	 6VIgUKNbOwXe1nGLT29AACkNBRgT6hjfcBFnW/rGVjxn/EVeQ67r1Qpyoj0k3Wzw65wIb
+	 9TFcsLimYEdTkErnW4oUYEi31PBHLZcZleCJdV2vjKwUv+7FBwTCEDTcuygGQZnAMb72b
+	 yq14m1mYk1mv/Gic0s1in4karJzC71MFhkGtU5+l5Nj+JZ52xKOpcpcbkPizaAZ14f0ZT
+	 iMk1VjCjAF8BVxyNSfVkn2jjnRXci5MzzIALPY3gB8taqXvrf6AZG3EryHvTy81LnFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494344;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=USPKkuRYzdaYxYVPTgBc41HSggrNvpRLiBdzRWumh+w=;
-	b=f9fFmh3QcurQyyuPN3NudpTIsNItrVd95FtGWtEAQZKKfXG1CZPgGMCK4+EC7lmjf/FJ
-	 W1GIH1p2yD+hzdZ4/K72tQrpWCn9xZa+ciM7ZnplPHO3N8BItusIGRJrZZBKXrE0yQcp4
-	 RUzp1ZpXbTIZTE/eyMST/daVP+u9EI9eLdidn/k7k83CJUUyqymWbZK2CR5IbHSp4+LKx
-	 ckXEjoRJR7LxBnmEz3pzIpF5AQx8QyVfrZ+7zXhEFv0yj1IwgBnp2DY0p7gG0GIf3jlFr
-	 jYEr/9FF6apUdv26K3DmBWBFNebbIFC9GZc0Im5PA91NcJZGFzB6e2LVlPrwQHZ/SeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494351;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:Received:DKIM-Filter:
+	 DKIM-Signature:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy;
+	bh=maf0VM1roUZG0pMlkzIAdrrK/Kl5jjzir50SqCVK9Fw=;
+	b=q18siCjtPxRNUBsahLvayBJJG6SVetmfryo0YjmhfqKmRY47OqfC/SxtdRPBDf79A2Ys
+	 cxrl6EXW1yg2Sx6Qsgbnw/CQihJZ7+w8iNiBifKa9xdeYoG6s1wtCXFwp5Id/qRX2LMOY
+	 suc4ddzee4qnSgC2ytaximzw4wfw+lHjePz0GO661GjDAIybw4zyw+/b6QZoWhgJYfKms
+	 FmJwOo/1ibg8/HU2GDnCLACzne9OV2bB+Fanl6SNksXYMDP3PnFxnyatKA6nXi70lLYyd
+	 ylol1nGcOH1D4+Jd6GS3B3m8KnFXmIuK2wM6k5RO0ooifNy/4ePl9LrQjBYVMRq3yIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+XkxZat;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=secunet.com;
+	spf=pass smtp.mailfrom=secunet.com;
+	dkim=pass header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=CrjaV3HS;
+	arc=none smtp.remote-ip=62.96.220.36
+Received: from mx1.secunet.com (mx1.secunet.com [62.96.220.36])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA29C606A31D;
-	Thu, 17 Dec 2026 07:59:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDCE0606A32C;
+	Thu, 17 Dec 2026 07:59:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDCE0606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=secunet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=secunet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+XkxZat
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DDDA1F00936;
-	Thu, 17 Dec 2026 07:58:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797494344;
-	bh=USPKkuRYzdaYxYVPTgBc41HSggrNvpRLiBdzRWumh+w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=d+XkxZat5zWGZE27StlWQwYPrkItOaTtt9tyFVLPtprolqyNgcBvFi/keo2/tTnFb
-	 X+IQtlcG51v4O9MQ1Bj/tjuDISdH5vh8uz0nRBcsUgdAgwRpNlFaaveFZSwo921uE5
-	 GGFG43jvRj8gF47+vuhkzyGfj+9JBN5aRBHe2vsrovLxWR9KFhR87feVGzpAPVs3H6
-	 lQt2OxPZYZD5nC0x3xbBIKkZ1pnuh3VPRf6nx/++fXBWCS8PwPBcWVvmNlC7CVUG6x
-	 ho+gcAELEazs8qviGxn4NFJ+Pyvl73ehS6T0HbixNLCs2bWRXEEfDpILL8hfp3sF67
-	 Aa4GhPJuxIFaQ==
-Message-ID: <9e8f476b-cdaa-48d8-8f0b-b73a88b014ea@kernel.org>
-Date: Thu, 17 Dec 2026 08:58:55 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=secunet.com header.i=@secunet.com header.a=rsa-sha256 header.s=202301 header.b=CrjaV3HS
+Received: from localhost (localhost [127.0.0.1])
+	by mx1.secunet.com (Postfix) with ESMTP id ADD19207FC;
+	Thu, 17 Dec 2026 08:59:07 +0100 (CET)
+X-Virus-Scanned: by secunet
+Received: from mx1.secunet.com ([127.0.0.1])
+ by localhost (mx1.secunet.com [127.0.0.1]) (amavisd-new, port 10024)
+ with ESMTP id OIAh47tJb1OQ; Thu, 17 Dec 2026 08:59:06 +0100 (CET)
+Received: from EXCH-01.secunet.de (rl1.secunet.de [10.32.0.231])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.secunet.com (Postfix) with ESMTPS id 68DC42067F;
+	Thu, 17 Dec 2026 08:59:06 +0100 (CET)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mx1.secunet.com 68DC42067F
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=secunet.com;
+	s=202301; t=1797494346;
+	bh=maf0VM1roUZG0pMlkzIAdrrK/Kl5jjzir50SqCVK9Fw=;
+	h=Date:From:To:CC:Subject:References:In-Reply-To:From;
+	b=CrjaV3HSE/bkNaFW+KbNel9B0+chmMAOR9VWH+4V9MPNeI+4hDvs/oG7MDi1oPoA+
+	 eq6jrNdXMq9XSesu1XK/WywHuqORcrxNQ8nohPKcggZysRHhrP+s7CyRqN517GnWml
+	 GaUmU++UgG/arwlw5F/CHXTP4pChV4cT6XIKj7Y6CL39fUiKtaiaGIz3k5oOCantEa
+	 j3yNppYXKECLz7EorrAxt7PKQBTaVzOuTyvIXn2ZEZswYbq4lGQllhoOIRpLs3xCoo
+	 zoC64YlobmSIQFMWobTciVB/qF+fyVT5ReOuu3ie+/sAdnv4TRfkRZ088Hd3+bixCe
+	 m+w94KJX9WxjA==
+Received: from gauss4 (10.182.7.102) by EXCH-01.secunet.de (10.32.0.171) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.49; Thu, 17 Dec
+ 2026 08:59:05 +0100
+Received: (nullmailer pid 2840152 invoked by uid 1000);
+	Thu, 17 Dec 2026 07:59:04 -0000
+Date: Thu, 17 Dec 2026 08:59:04 +0100
+From: Steffen Klassert <steffen.klassert@secunet.com>
+To: <netdev-bot+sashiko@kernel.org>
+CC: <opensource@andrii.net>, <herbert@gondor.apana.org.au>,
+	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <willemb@google.com>, <horms@kernel.org>,
+	<chopps@labn.net>, <netdev@vger.kernel.org>, <ipsec@lists.linux.dev>,
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH ipsec v2] xfrm: iptfs: give a runt-started inner packet a
+ MAC header
+Message-ID: <ayOWSKXnvGsbFhAr@gauss4>
+References: <1c38647f-c20d-4046-9956-ee0a926c9778@mid.andrii.net>
+ <179679076346.3148.303514404159719269@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,115 +84,217 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 03/14] mm: synchronize pending TLB flushes before
- installing page tables
-To: Ryan Roberts <ryan.roberts@arm.com>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
- Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
- Linu Cherian <linu.cherian@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-4-ryan.roberts@arm.com>
- <aa672b22-ca2e-433d-a162-f13361217184@kernel.org>
- <abac76c8-958a-45c0-948d-717501933bf7@arm.com>
- <0f86e4c8-4c40-46f8-a161-ff0ec27b813e@kernel.org>
- <2b4308e1-f90e-4966-8aa8-bbcdb0822110@arm.com>
- <d0950985-6963-4a86-b18e-80ec6669d175@arm.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <d0950985-6963-4a86-b18e-80ec6669d175@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179679076346.3148.303514404159719269@kernel.org>
+X-ClientProxiedBy: EXCH-04.secunet.de (10.32.0.184) To EXCH-01.secunet.de
+ (10.32.0.171)
 
-On 12/15/26 09:32, Ryan Roberts wrote:
-> On 15/12/2026 08:31, Ryan Roberts wrote:
->> On 14/12/2026 19:35, David Hildenbrand (Arm) wrote:
->>>
->>> Hm. Maybe we need a new set of helpers that wrap this and clearly document why
->>> it is required, maybe?
->>>
->>> Right now it's really magic where we have to use it. And people will easily get
->>> this wrong.
->>>
->>>
->>> Its all pretty ugly.
->>>
->>>
->>> Maybe also for the setting part we need some proper helper functions that wrap
->>> both operations, and clearly document when/how/why they are used?
->>
->> If we want to make this less magical, I think we should try the approach of a
->> special helper for an *opt-out* case; that makes it safe by default, and
->> performant where it really matters. That's the approach I tried (and so far
->> failed at) with burying it in set_ptes(). Let me have another go.
-
-Yeah, any of that works for me.
-
->>
->> If I can't make progress there, I'll try to formulate a clear spec for an opt-in
->> helper. But it's hard to be clear about "if some completely unrelated previous
->> operation could be racing with this one"...
->>
+On Wed, Dec 09, 2026 at 04:32:43AM +0000, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
 > 
-> I should also say, we tried the approach of modifying mmu_gather to always flush
-> before unlocking the PTL; needless to say the performance of various micros
-> (e.g. munmap) tanked...
+> Critical: 0 · High: 0 (1) · Medium: 1 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] xfrm: iptfs: h_proto write corrupts non-Ethernet or tagged L2
+>   headers
 
-Yeah, while a quick fix it's a horrible solution.
+Can you please have a look at this?
 
--- 
-Cheers,
+Thanks!
 
-David
+> - [Low] The comments added to iptfs_reassem_cont()
+>   (net/xfrm/xfrm_iptfs.c, around lines 849-856) point at things that do…
+> 
+> Pre-existing issues:
+> - [High] This problem wasn't introduced by this patch, but the patch adds
+>   headroom and ETH_HLEN guards to the runt path and leaves the same MAC-…
+> 
+> --
+> 
+> xfrm: iptfs: give a runt-started inner packet a MAC header
+> 
+> When an inner packet's IP header is split across two outer packets (a
+> runt), iptfs_reassem_cont() allocates a new skb but never sets its MAC
+> header, so packet taps and GRO push or read past the skb head. This patch
+> rebuilds the MAC header on the new skb from the outer packet. It grows
+> the headroom with pskb_expand_head() when mac_len exceeds it, and writes
+> h_proto only when mac_len >= ETH_HLEN.
+> 
+> > diff --git a/net/xfrm/xfrm_iptfs.c b/net/xfrm/xfrm_iptfs.c
+> > index 76272b0a18296..2564e1c74c78b 100644
+> > --- a/net/xfrm/xfrm_iptfs.c
+> > +++ b/net/xfrm/xfrm_iptfs.c
+> 
+> [ ... ]
+> 
+> > @@ -845,6 +846,31 @@ static u32 iptfs_reassem_cont(struct xfrm_iptfs_data *xtfs, u64 seq,
+> >  		}
+> >  		xtfs->ra_newskb = newskb;
+> >  
+> > +		/* Rebuild the mac header from the outer packet, as
+> > +		 * __input_process_payload() does for the skbs it allocates;
+> > +		 * packet taps push back to it on receive.
+> > +		 */
+> > +		if (skb_mac_header_was_set(skb)) {
+> > +			/* C1 grows this headroom centrally; stay safe when
+> > +			 * this fix lands first.
+> > +			 */
+> 
+> [Severity: Low]
+> Could these comments be reworded so they still make sense once this is
+> merged?
+> 
+> "C1 grows this headroom centrally" seems to refer to an unmerged
+> companion patch. Nothing in the tree grows the receive-side headroom.
+> iptfs_alloc_skb() with l3resv == false always does:
+> 
+> 	resv = XFRM_IPTFS_MIN_L2HEADROOM;
+> 
+> and that is a fixed 64 or 80 bytes. The words "when this fix lands first"
+> also stop making sense once either patch is merged. The v2 notes say the
+> C1 dependency was dropped, but this comment still refers to it.
+> 
+> The comment above, "as __input_process_payload() does for the skbs it
+> allocates", suggests the two sites are equivalent. However, the rebuild
+> in __input_process_payload() has neither the headroom growth nor the
+> ETH_HLEN check.
+> 
+> Two behaviour changes from v2 are described only below the "---":
+> 
+> - the reassembly is abandoned and LINUX_MIB_XFRMINBUFFERERROR is
+>   counted when pskb_expand_head() fails
+> - h_proto is written only when mac_len >= ETH_HLEN
+> 
+> This patch is tagged for stable. Would it be worth moving these into the
+> commit message so they end up in git history?
+> 
+> > +			if (skb->mac_len > skb_headroom(newskb) &&
+> > +			    pskb_expand_head(newskb, skb->mac_len -
+> > +					     skb_headroom(newskb), 0,
+> > +					     GFP_ATOMIC | __GFP_NOWARN)) {
+> > +				XFRM_INC_STATS(xs_net(xtfs->x),
+> > +					       LINUX_MIB_XFRMINBUFFERERROR);
+> > +				goto abandon;
+> > +			}
+> > +			skb_set_mac_header(newskb, -skb->mac_len);
+> > +			memcpy(skb_mac_header(newskb), skb_mac_header(skb),
+> > +			       skb->mac_len);
+> > +			if (skb->mac_len >= ETH_HLEN)
+> > +				eth_hdr(newskb)->h_proto =
+> > +					(xtfs->ra_runt[0] >> 4) == 6 ?
+> > +					htons(ETH_P_IPV6) : htons(ETH_P_IP);
+> > +		}
+> 
+> [Severity: Medium]
+> The mac_len >= ETH_HLEN test keeps the store inside the copied header,
+> but does it guarantee that bytes 12-13 are an EtherType?
+> 
+> skb->mac_len here is whatever the ingress device left between
+> mac_header and network_header. The new pskb_expand_head() branch exists
+> so that headers longer than an Ethernet header can be copied. For any of
+> those headers, eth_hdr(newskb)->h_proto can land on some other field.
+> 
+> IPoIB is one concrete case. ipoib_ib_handle_rx_wc() calls
+> skb_add_pseudo_hdr(), which does three things:
+> 
+> - pushes a zeroed 20-byte ipoib_pseudo_header in front of the 4-byte
+>   ipoib_header
+> - resets the mac header to the start of the pseudo header
+> - pulls IPOIB_HARD_LEN
+> 
+> __netif_receive_skb_core() then ends up with mac_len == IPOIB_HARD_LEN
+> (24). Offset 12 is inside ipoib_pseudo_header.hwaddr, so this store
+> writes ETH_P_IP or ETH_P_IPV6 into the pseudo address. The real
+> protocol field at offset 20 keeps whatever the outer packet carried.
+> 
+> A frame that still has an 802.1Q or 802.1ad tag in front of the network
+> header has a similar problem. The TPID at offset 12 is replaced, so a
+> tap would parse the TCI as the start of the L3 header.
+> 
+> The inner IP data is not touched. However, AF_PACKET taps on the device
+> see a corrupted link-layer header for runt-started inner packets, and
+> the rewritten bytes are the ones gro_list_prepare() compares.
+> 
+> Would it be better to rewrite h_proto only when skb->dev->type ==
+> ARPHRD_ETHER and skb->mac_len == ETH_HLEN, and otherwise copy the
+> header unchanged? Or is there a reason to fix up the protocol field at
+> a device-specific offset instead?
+> 
+> [Severity: High]
+> This isn't a bug introduced by this patch, but the same MAC header
+> rebuild in __input_process_payload() has neither of these guards:
+> 
+> net/xfrm/xfrm_iptfs.c:__input_process_payload() {
+>     ...
+> 			skb->protocol = protocol;
+> 			if (old_mac) {
+> 				/* rebuild the mac header */
+> 				skb_set_mac_header(skb, -first_skb->mac_len);
+> 				memcpy(skb_mac_header(skb), old_mac, first_skb->mac_len);
+> 				eth_hdr(skb)->h_proto = skb->protocol;
+> 			}
+>     ...
+> }
+> 
+> The skb there comes from iptfs_pskb_extract_seq() or
+> iptfs_pskb_add_frags(). Both call iptfs_alloc_skb(..., false), so the
+> headroom is only XFRM_IPTFS_MIN_L2HEADROOM.
+> 
+> When mac_len is 0, does the h_proto store overwrite bytes 12-13 of the
+> inner IP header? A point-to-point GRE ingress device is one way to get
+> there:
+> 
+>   __ipgre_rcv()
+>     skb_reset_mac_header()   /* header_ops != &ipgre_header_ops */
+>   ip_tunnel_rcv()            /* network header at offset 0 */
+>   __netif_receive_skb_core()
+>     skb_reset_mac_len()      /* mac_len == 0 */
+> 
+> In that case eth_hdr(skb) is skb->data, so the store lands on the inner
+> IPv4 saddr or on IPv6 source address bytes.
+> 
+> iptfs_complete_inner_skb() sets CHECKSUM_NONE, so inner IPv4 packets
+> fail the header checksum in ip_rcv_core() and are dropped. IPv6 packets
+> are either dropped by L4 checksum checks or delivered with a wrong source
+> address.
+> 
+> This affects every inner packet that takes the allocate path, for
+> example every non-first inner packet in an aggregated outer packet.
+> 
+> When first_skb->mac_len is larger than the headroom, can skb->mac_header
+> (a u16) wrap so that the memcpy() writes outside the skb head? With
+> ipgre_header_ops, skb_pop_mac_header() sets mac_len to the outer IP
+> header plus the GRE header, which can be up to 76 bytes. The headroom is
+> only 64 bytes when L1_CACHE_BYTES > 64:
+> 
+>   #define XFRM_IPTFS_MIN_L2HEADROOM (L1_CACHE_BYTES > 64 ? 64 : 64 + 16)
+> 
+> The reuse path a little earlier in __input_process_payload() uses yet
+> another check:
+> 
+> 				skb_mac_header_rebuild(skb);
+> 				if (skb->mac_len)
+> 					eth_hdr(skb)->h_proto = skb->protocol;
+> 
+> The commit message doesn't mention the sibling path. A stable backport
+> of this patch alone would leave the non-runt path open to both problems
+> that the v2 notes call Issue 1 and Issue 2.
+> 
+> Should the rebuild in __input_process_payload() get the same headroom
+> and ETH_HLEN guards?
+> 
+> > +
+> >  		/* Copy the runt data into the buffer, but leave data
+> >  		 * pointers the same as normal non-runt case. The extra `rrem`
+> >  		 * recopied bytes are basically cacheline free. Allows using
+> 
+> -- 
+> Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/1c38647f-c20d-4046-9956-ee0a926c9778%40mid.andrii.net
