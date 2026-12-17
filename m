@@ -1,57 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797511951;
-	b=mARv6X2cIdtOmzCbWktEwLMHFRvkl59wCJD7ggDmqGjrzrYa3gfCJadefek7cjBeEJmF
-	 6WUXNgBYyF5gJGwwHRsiGHrqhzzdEQ8wIjUaMB9nKhMJPOSx8JFhH1FQYUQeTWu9w9w/+
-	 HefV0y+4KRTuhNMgBhH9rVcLeeaHlGonRe0xRlKsk5PA3yAGBLszHm3O1PPXMfiC0JQnr
-	 2h8bmooSgH01mRP9Qs0UJqu3xVSrNqLtw8zSL7hZTg+TsDpTeOdnvW6pz2tGnKGGMMMbK
-	 HNcJUg/+TqCAioY2ueKDjp0qcvYYe1/Abp3A1EurLHRlyOB0nmLBtsZ2rqzqCsdZY1g==
+	t=1797512066;
+	b=sorbx3b9p7pU9NcEoNYGYFRJfkFWFLsJaW4eHB6EaadxPRIK4mgPNO66uUEmd49H4Jsj
+	 dpXns6OUwG9mjzNriltgd75jCdfrfpM0ro2qkGEL/xBG/EzqbhHKwDtQybbO4FC3QBT0H
+	 kGzaiItBR/qQdMGU7Akr+aPg83Dv9+xi9rB9Yz+pAnbSk8SznfI3aoVpVvnxKbMNBb/66
+	 zUxRx6SpVU5Jj1uKMTLmDOy+c/B5TBmuY1RL2dmwbeIiXvl8RH6MwjRs25wO8J5LwZz4N
+	 uGfVJ49xCRQ1tAwJvzqGaGiKhTwQlUo548s6lHlGyqrOBnQ/mD6XuFRg8D1xZX+De3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797511951;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dp1Tj4UynuVjJ0SU6sb9z5B2qg0XGJz0wDkTlGhDWVc=;
-	b=1cLkWrSI8b8jEie797mihsFqjxT0N4jYOJJpzJ7rJMaAXz9Fe4/A0ipsVVKRRbDUNGSO
-	 XtssV7JAdjMjzeg5r6Yfgl2zhQAujR4HlL6NenBrheC/wv5iOWNsfvF4iFpbW7vuhFkCu
-	 OTRs3swe1IRZzR7CXGnBrl15kcR13xtuGlJT2cVjmr2yQ9WTjH31vSnr0MjFADm9DDfNP
-	 DsN4qUGO6MKaiSjJLeJ9Wt1aNN0yxsro1ICTVs3k5xniDMyrMNrYf83aRXYciYY1XCfhV
-	 QUUNMOZNl/3Y4JoIFX1URRf0OSLcUP03f0uCUDUhG/BSzlsV5vvl9xn3UyFw+UPPQ7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512066;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
+	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-ID:
+	 X-MBO-RS-META;
+	bh=woVbXboeMLJu0S09eXk0riIqDVc221JodCjShQJV4Rs=;
+	b=bghBtbd3Ww2OLxsvNaYkZX0pKo1EUr83/kBQfjPdjDJg0dzacW/OY9HF8YWuaY+Ith2f
+	 7pI2PkpwxyKAoXBwvUg/WAR1/EH19q3IoyG0EXHFWSZx1ZwUSuG1/JZlnyUBWthPGlONC
+	 ol2/qI2wfLuyY6YVl9tvORjoqzivZOFuwUk/vrvNFa1jnWazHzj0guRw3UF+oF5MaR9c3
+	 2GpT8d4qiyoP1un1wvYzfXeiyx6EXzoyAR7s62blwlePGwxQhFiQ0lX8D6KKJxwjLOOJ3
+	 1wO4XOLAF5u46tWyOiWiwxODbYjSDTaQICycnl/UFS3Px2A+GbmKvGKjiFBo0LtHRMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmT3wXZZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b="U/JQOTFZ";
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B7A0606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:52:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CBCE606A31D;
+	Thu, 17 Dec 2026 12:54:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CBCE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SmT3wXZZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B7821F01564;
-	Thu, 17 Dec 2026 12:52:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797511950;
-	bh=dp1Tj4UynuVjJ0SU6sb9z5B2qg0XGJz0wDkTlGhDWVc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SmT3wXZZW2djuOh2o/dBumD0EtcZraeeYAEZxnavGdYR9y8oMfkSeVaiGBIuMTHY/
-	 Q+iipLeeLzUgI7BxXh0xRAG82WXR21mc2stGvp9OGa2S1krsOLtQJEdCKJvtpuE+9M
-	 VxAHl6XJ2sZw9rNfxIUID/XkyoBCoGQsRhMz8OQS9dhU0Z6Rx45JCoVgg60uHimLfV
-	 12pgQNS9vyXoigz7mTno9xVS/vSNzHGz+PpFFfsmWqD6j/vAk6aggSck5WhdctV/pi
-	 YOG6rmHcN0P3aFzhJ/eEWzvGEqnba2sNLRGiSDcW82cUL93IFVS5IXZii+ZiQBqRRn
-	 looF2BT2eb10A==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Luca Leonardo Scorcia <l.scorcia@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/2] Input: goodix - sync the irq controller while starting firmware
-Date: Thu, 17 Dec 2026 07:52:28 -0500
-Message-ID: <20261217125215.2646340-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217125215.2646340-1-sashal@kernel.org>
-References: <2026121658-cope-quill-9179@gregkh>
- <20261217125215.2646340-1-sashal@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=U/JQOTFZ
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jqrMX5BnGzKqc1;
+	Thu, 17 Dec 2026 13:54:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797512056; h=from:from:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=woVbXboeMLJu0S09eXk0riIqDVc221JodCjShQJV4Rs=;
+	b=U/JQOTFZmPXZMrp1y3qHPbE3u64UweS9uQEyqUgelwJn6IC1SffgfimvL8coeiI9eDv0wp
+	MZOxOmovTW7w++CcWAQsJnHKP2YrZ8jKrJK8VZvW0HzXLqIwALYDOxP8eZHYOrjHCm4x+e
+	BZKXQ69qkRqHRbpR6FwcC4NgwYVgQCJPrVsq1Ucnsx+mnTR63GUIklq/iiyvPK16i7ClUO
+	wut8v084lf8zY2BBnyY7mj5KqqPeLmpulwbLgIeTBf6nE4rzeW1U4w8ZsvNQsM/8+47fpc
+	RQMnK8UvROjWh0qbSGosI/Zse8Q/wCGtpNjtC16v2acXvybCYoIvUvTkH0mpmQ==
+Message-ID: <6c68cc7bcafc3463aa01aa9d26d6a11d578a356d.camel@mailbox.org>
+Subject: Re: [PATCH v2 1/2] drm/sched: Prevent wqueue from restarting during
+ teardown
+From: Philipp Stanner <phasta@mailbox.org>
+Reply-To: phasta@kernel.org
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>, Matthew Brost	
+ <matthew.brost@intel.com>, Danilo Krummrich <dakr@kernel.org>, Philipp
+ Stanner	 <phasta@kernel.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
+ <ckoenig.leichtzumerken@gmail.com>, Maarten Lankhorst	
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Boris Brezillon
+ <boris.brezillon@collabora.com>, Thomas =?ISO-8859-1?Q?Hellstr=F6m?=	
+ <thomas.hellstrom@linux.intel.com>, Rodrigo Vivi <rodrigo.vivi@intel.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	kernel@collabora.com, intel-xe@lists.freedesktop.org, stable@vger.kernel.org
+Date: Thu, 17 Dec 2026 13:54:11 +0100
+In-Reply-To: <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
+References: <20261216-drm-sched-fini-race-v2-0-ca8319d70f99@collabora.com>
+	 <20261216-drm-sched-fini-race-v2-1-ca8319d70f99@collabora.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,71 +84,148 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 64f79b2958a0e3ad949
+X-MBO-RS-META: mzhajh4d7xwtjkdhsucc55pn7jziss5s
 
-From: Luca Leonardo Scorcia <l.scorcia@gmail.com>
+On Wed, 2026-12-16 at 16:51 +0100, Nicolas Frattaroli wrote:
+> a single atomic register does not a mutual exclusion primitive
+> make.
 
-[ Upstream commit a74c1c7406d06839d0eb15b69bca344e62e729fc ]
+Hm, what does that mean?
 
-On the Lenovo Tab E7 (TB-7104F), which has a Goodix GT-912 touch screen,
-the touch screen fails to come online after loading firmware, printing
-the error "Error reading 1 bytes from 0x8041: -6".
+> The effect of this is that work_run_job and work_free_job could re-queue
+> each other. More pressingly, work_tdr could restart the wqueue entirely,
+> as it might trigger a drm scheduler reset. This means that during
+> drm_sched_fini, a late running timeout job could re-start the work
 
-Comparing the upstream code with the Android stock sources, the existing
-call to goodix_int_sync should be moved between the upload of the firmware
-and the watchdog restart. With this change the touchscreen is correctly
-detected and working.
+s/timeout/timedout
 
-Signed-off-by: Luca Leonardo Scorcia <l.scorcia@gmail.com>
-Fixes: 09182ed20c04 ("Input: goodix - add support for controllers without flash")
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Link: https://patch.msgid.link/20261124085058.128173-1-l.scorcia@gmail.com
-Cc: stable@vger.kernel.org
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/input/touchscreen/goodix_fwupload.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Important little difference :)
 
-diff --git a/drivers/input/touchscreen/goodix_fwupload.c b/drivers/input/touchscreen/goodix_fwupload.c
-index 888da7538c065..642a632d363c5 100644
---- a/drivers/input/touchscreen/goodix_fwupload.c
-+++ b/drivers/input/touchscreen/goodix_fwupload.c
-@@ -153,8 +153,9 @@ static int goodix_enter_upload_mode(struct i2c_client *client)
- 	return 0;
- }
- 
--static int goodix_start_firmware(struct i2c_client *client)
-+static int goodix_start_firmware(struct goodix_ts_data *ts)
- {
-+	struct i2c_client *client = ts->client;
- 	int error;
- 	u8 val;
- 
-@@ -168,6 +169,10 @@ static int goodix_start_firmware(struct i2c_client *client)
- 	if (error)
- 		return error;
- 
-+	error = goodix_int_sync(ts);
-+	if (error)
-+		return error;
-+
- 	error = goodix_i2c_read(client, GOODIX_REG_SW_WDT, &val, 1);
- 	if (error)
- 		return error;
-@@ -249,11 +254,7 @@ static int goodix_firmware_upload(struct goodix_ts_data *ts)
- 	if (error)
- 		return error;
- 
--	error = goodix_start_firmware(ts->client);
--	if (error)
--		return error;
--
--	error = goodix_int_sync(ts);
-+	error = goodix_start_firmware(ts);
- 	if (error)
- 		return error;
- 
--- 
-2.53.0
+Or maybe better "timewout worker"?
 
+> queue, queue jobs, and cause a null pointer dereference on sched_rq in
+> the work function.
+>=20
+> To fix this, use SRCU as a handy way to define a critical section during
+> wqueue_start which teardown can synchronise with. pause_submit is
+> replaced with a "running" atomic, which can emulate both the old (but
+> busted on SMP systems) unbalanced starts/stops behaviour, and serve as a
+> teardown flag during drm_sched_fini.
+
+I would cut the "emulate" wording. It's a more robust replacement for
+the old mechanism.
+
+> To initialise the SRCU, the drm_sched_init function is lightly
+> refactored. Doing a debug print during -ENOMEM is generally agreed to be
+> not very useful as the print itself will also be unable to allocate, so
+> it's removed altogether.
+
+The print tries allocate?? O=C3=B4
+
+Maybe this could be a separate cleanup patch. Tvrtko has sent a few of
+these in the past.
+
+>=20
+> @@ -1223,13 +1230,17 @@ void drm_sched_fini(struct drm_gpu_scheduler *sch=
+ed)
+> =C2=A0{
+> =C2=A0	int i;
+> =C2=A0
+> +	atomic_set(&sched->running, -1);
+
+The semantic meaning of -1 did not get clear to me.
+
+What do you need the third state for? Shouldn't true and false be
+sufficient?
+
+> +	/* Wait for all concurrent starts that haven't seen the teardown flag *=
+/
+> +	synchronize_srcu(&sched->srcu);
+
+I think the comment would be unnecessary if 'srcu' had a better name.
+'is_running_srcu_syncer' or sth, and running -> is_running?
+
+
+> =C2=A0	drm_sched_wqueue_stop(sched);
+> =C2=A0
+> =C2=A0	/* Wakeup everyone stuck in drm_sched_entity_flush for this schedu=
+ler */
+> =C2=A0	wake_up_all(&sched->job_scheduled);
+> =C2=A0
+> =C2=A0	/* Confirm no work left behind accessing device structures */
+> -	cancel_delayed_work_sync(&sched->work_tdr);
+> +	disable_delayed_work_sync(&sched->work_tdr);
+
+Is that change for performance reasons? Has the comment above to be
+adjusted?
+
+>=20
+> @@ -1314,9 +1327,14 @@ EXPORT_SYMBOL(drm_sched_wqueue_ready);
+> =C2=A0 */
+> =C2=A0void drm_sched_wqueue_stop(struct drm_gpu_scheduler *sched)
+> =C2=A0{
+> -	WRITE_ONCE(sched->pause_submit, true);
+> -	cancel_work_sync(&sched->work_run_job);
+> -	cancel_work_sync(&sched->work_free_job);
+> +	int ret;
+> +
+> +	ret =3D atomic_cmpxchg(&sched->running, 1, 0);
+> +	if (!ret)
+> +		return;
+> +
+> +	disable_work_sync(&sched->work_run_job);
+> +	disable_work_sync(&sched->work_free_job);
+
+In JobQueue we do a synchronize_srcu() here to ensure that everyone has
+seen the update. Only this way you know that all workers have really
+stopped once this function returns. Why is that not done here?
+
+> =C2=A0}
+> =C2=A0EXPORT_SYMBOL(drm_sched_wqueue_stop);
+> =C2=A0
+> @@ -1331,9 +1349,13 @@ EXPORT_SYMBOL(drm_sched_wqueue_stop);
+> =C2=A0 */
+> =C2=A0void drm_sched_wqueue_start(struct drm_gpu_scheduler *sched)
+> =C2=A0{
+> -	WRITE_ONCE(sched->pause_submit, false);
+> -	queue_work(sched->submit_wq, &sched->work_run_job);
+> -	queue_work(sched->submit_wq, &sched->work_free_job);
+> +	guard(srcu)(&sched->srcu);
+
+What does the guard achieve here?
+
+> +
+> +	if (atomic_cmpxchg(&sched->running, 0, 1))
+> +		return;
+> +
+> +	enable_and_queue_work(sched->submit_wq, &sched->work_run_job);
+> +	enable_and_queue_work(sched->submit_wq, &sched->work_free_job);
+
+If you unconditionally queue the workers, as we used to do, then they
+will always see the flag in the right state. workqueue ensures
+ordering.
+
+Right?
+
+> =C2=A0}
+> =C2=A0EXPORT_SYMBOL(drm_sched_wqueue_start);
+> =C2=A0
+> @@ -1345,7 +1367,7 @@ EXPORT_SYMBOL(drm_sched_wqueue_start);
+> =C2=A0 */
+> =C2=A0bool drm_sched_is_stopped(struct drm_gpu_scheduler *sched)
+> =C2=A0{
+> -	return READ_ONCE(sched->pause_submit);
+> +	return !atomic_read(&sched->running);
+
+So how do you interpret -1 here? 0 and -1 are both just "stopped =3D=3D
+true", aren't they?
+
+
+
+
+But in general we're going to the right direction here, thx for working on =
+it
+
+
+Philipp
