@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524692;
-	b=kMyl0Ns66UBtfLLT+MEhLgdXspHvwg23lO6HJRojIsUL4kx39DrVXac3zHPa2h6s9cYA
-	 v1JFkHGDfZyUC8GnozwMAyus20jVpo7NfaFwNiTDKiHZbAPdHGkELiDOP7GHtAGYz6rJC
-	 acEUbNmykPOKshoGfE0tL5i0O4JIsWVq0juF/qmr+dpcrXhqUGoDwUc4G9QIdPyC7ikjX
-	 hTrMs4iK4BUZHRvo70+ptj0dw7EApDN+D7sB7aVTwAoDs2GqGEtTqf5+P3LdUkdwVOIAG
-	 APNblzDRNkk67ztuycejZd/CvFnZ8PWxeRUWavOIn/fcxAs69eQgyKbRzLSJLyoOArQ==
+	t=1797524693;
+	b=SE/S3bqJj3DGNdXjbfNivELdeFSXXTMdKa/hLCkGZRNbVVUEK9iDE+Zzxdn6TW/VNGtc
+	 7L3b6QRGs864TJ5abQqlimJ6pdBOPDDKW+fQ41aQxl4TUAkfY8aSn7dbMxBC0Zm4DJ/RU
+	 kJEG1elyjO6PIwSPjsioJ7wp3mJ3fIiR0vOjQ0Dquz5X55+pXb2dBK7cCFlBvPAiJZydd
+	 JPNB1KmzuZnV+TSpPyfTs64/9qUpORvtG/XqHytc7xf/jCYWgxi8BGfgxJn9oOdgH5rOX
+	 2F44OAfinmpMWFhjRbmiWYtEqYwXDBh3O766VGE/dOGpBPm+u1Pk9NXCnIcGe71FEHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524692;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YMdrtPyUZktQG0adfkpqcxoL2LAFYezTpMX7kSFpEF0=;
-	b=lG5Ut4kN2/04Ys7EAwHBoegmGoEyNLmj6m5xf2FzGSTki8U73QHwJoA3JGl5GrPihDo1
-	 iKNTIqrWubtJ2pmI3aoOx05fNu93f1FPMRgp7br74qPm79t59iI2zEXq/5/6V2JWb4W19
-	 GGvPF7OeeZJsOy4X+u0kcGC2ki05aGXRTtif9CHPGXY+lsEXuVBZLyz6AwvRDPA1yf21T
-	 SvacJBEWrbCQJrDA6iwSqFj/2D3ddHijOWT5riMmropzW0mRdTjNRD/7B8rp8A+2uKPPT
-	 A/Gh8mTGEPyAJENuHuncsEOVfw6V2Lv0zTnQVcreiab7iSYP0vxaZxU1gswWUAk7J8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524693;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8t5T99lgdBPJJaGCPWwfO76e+l+OBbWhlZvyGxSCRP0=;
+	b=sX+lGPGi9Zy7pgeXweqlxPCCi24Xkpuo+vPwJczHMKL0h8MnDAlh+GClbktvSvklXSeH
+	 kQe29cmXJJo+SZo5vfvjlhTieIPSe0doU5hkutThQK2IkUQ0bEegzM6hENzlHtAiP3/Sh
+	 eAbEu8ELoCm3fbkg0XhIQGSbQjk8Bhu7P8xPxfEuskfsTasrc/onTI48CKQWdZT+hTUS6
+	 vgp1cADVoFGfHV+rqiX97fEfL2z0AIpBDEKKt7RM81z78XTAUPCn6Xb1QuLrupWbcX6rT
+	 iyMyZY0S0G/Y+dqR4VEb0FjSRWNQFHiw9rnFGJwM0/PjxqMD7pkPs8/rWJiFeK/+xEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLdMPv77;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7X3rNiB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B29606A32D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:24:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C3B7606A333;
+	Thu, 17 Dec 2026 16:24:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLdMPv77
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7FDCE1F000D9;
-	Thu, 17 Dec 2026 16:24:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S7X3rNiB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A06B1F000DB;
+	Thu, 17 Dec 2026 16:24:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524692;
-	bh=YMdrtPyUZktQG0adfkpqcxoL2LAFYezTpMX7kSFpEF0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lLdMPv7723eN7Erj7CdS4g010zMqs1ScCSICajPxm/iukoj7bNNV2nf5XrXs1oFyO
-	 xHUxXzsEhu6610u1PDgjhFr3u1FhgRg0StkgnpKWxyt3hBNyFv7572etIAsKBGEl0j
-	 oFOXgLIPBeq4v4hUUmPs1KEB2qy9P/203vLL9HbTZUaIwDxuGXGw1sXFwRebFMTnnz
-	 GyBZBWruznyn+FwYid79R+BuwO2ES8v+7EOVK5zXq8dAWnXgJn3BD9PHE28Cs11rPW
-	 hcdsh52rP85vPp367v/MvLMw8UWXjHuiEMurCwXRFEyjEF26DxBBQ3lykdryrs5+GI
-	 ddF3ukhD46Zsg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Artem Shimko <a.shimko.dev@gmail.com>,
-	Igor Velkov <iav@iav.lv>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 7.3.y 1/2] watchdog: dw_wdt: manage reset line during system suspend/resume
-Date: Thu, 17 Dec 2026 11:24:49 -0500
-Message-ID: <20261217162435.3318288-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121649-science-parabola-f047@gregkh>
-References: <2026121649-science-parabola-f047@gregkh>
+	s=k20260515; t=1797524693;
+	bh=8t5T99lgdBPJJaGCPWwfO76e+l+OBbWhlZvyGxSCRP0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=S7X3rNiB3t28qg18Sv+WWn5odeBU7/fqs5IELM+ZvA9Wvf6Z0cgqAAnwI+lrmyM8s
+	 qcofghG+fN8a6WCS9LUp2Bf6ShVu15+wPAiE3NHFoDxStAJfM7O/GDpauF8xLn0tzS
+	 9geSoIEzFebeHJYxJIKbJ9jZiS2xjlG+u6y6pAOiGTIcxtqndpz8s4YD5Jznw8D3ex
+	 jrLQzEzPM0GBKM9v+JKse5VXdnTZufHav6cAfGej59V350mmXrCmR5aOPW24jLEXxt
+	 gqhrkBpJljtZZrHazpDkP1sWkTHNtamLMBqWSZZ6okDSo1qoh97NAFHlVYduN/MNR/
+	 iG3/6+NeZaQbA==
+Date: Thu, 17 Dec 2026 17:24:50 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: Joshua Crofts <crofts@kernel.org>, 
+	Sai Masarapu <Sai.Masarapu@imgtec.com>, Andrew Bresticker <abrestic@chromium.org>, 
+	Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>, Naidu Tellapati <naidu.tellapati@gmail.com>, 
+	Thierry Reding <thierry.reding@gmail.com>, linux-pwm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3] pwm: img: Unregister PWM chip before disabling
+ runtime PM and clocks
+Message-ID: <ayQMOhT2nKDvH1Ob@monoceros>
+References: <20261217131719.2704773-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,91 +60,68 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="44z2nfs3fvh5wqjz"
+Content-Disposition: inline
+In-Reply-To: <20261217131719.2704773-1-lee@kernel.org>
 
-From: Artem Shimko <a.shimko.dev@gmail.com>
 
-[ Upstream commit 7985dcee602df5b97c75362dbab24d3746f2f3ef ]
+--44z2nfs3fvh5wqjz
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v3] pwm: img: Unregister PWM chip before disabling
+ runtime PM and clocks
+MIME-Version: 1.0
 
-The watchdog controller reset line is not currently managed during system
-suspend/resume. This can lead to an inconsistent hardware state when
-resuming from suspend, as the controller may not be properly reinitialized.
+Hello Lee,
 
-Assert the reset line before disabling clocks during suspend to ensure
-the controller is held in reset while power is gated. During resume,
-deassert the reset after clocks are enabled and before restoring register
-state to guarantee the controller is properly initialized.
+On Thu, Dec 17, 2026 at 01:17:08PM +0000, Lee Jones wrote:
+> img_pwm_remove() disables runtime PM and gates the PWM clocks via
+> img_pwm_runtime_suspend() before calling pwmchip_remove().  While the
+> PWM chip is still registered, a concurrent consumer calling
+> img_pwm_apply() can access the controller registers with clocks gated
+> and runtime PM disabled.
+>=20
+> Call pwmchip_remove() first so all active consumers finish before
+> disabling runtime PM and suspending the clocks.  Because the PWM chip
+> and its driver data are allocated with devm_pwmchip_alloc(), they
+> remain valid across pm_runtime_disable() and img_pwm_runtime_suspend()
+> until devres cleanup runs after img_pwm_remove() returns.
+>=20
+> Fixes: 277bb6a29e00 ("pwm: Imagination Technologies PWM DAC driver")
+> Closes: https://sashiko.dev/#/bug/linux-b06bab8d-dbf2-4ba2-9f5d-c5e141076=
+abd
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-Tested-by: Igor Velkov <iav@iav.lv>
-Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
-Signed-off-by: Artem Shimko <a.shimko.dev@gmail.com>
-Link: https://patch.msgid.link/20261024140854.25664-3-a.shimko.dev@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-Stable-dep-of: dbece9ccb781 ("watchdog: dw_wdt: Guard shared IRQ handler during system suspend and resume")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/watchdog/dw_wdt.c | 25 ++++++++++++++++++++-----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+Applied to
+https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git pwm/for-=
+next
+with Joshua's R-b.
 
-diff --git a/drivers/watchdog/dw_wdt.c b/drivers/watchdog/dw_wdt.c
-index 869cff2000e60..16dd8d272ee33 100644
---- a/drivers/watchdog/dw_wdt.c
-+++ b/drivers/watchdog/dw_wdt.c
-@@ -378,10 +378,15 @@ static irqreturn_t dw_wdt_irq(int irq, void *devid)
- static int dw_wdt_suspend(struct device *dev)
- {
- 	struct dw_wdt *dw_wdt = dev_get_drvdata(dev);
-+	int err;
- 
- 	dw_wdt->control = readl(dw_wdt->regs + WDOG_CONTROL_REG_OFFSET);
- 	dw_wdt->timeout = readl(dw_wdt->regs + WDOG_TIMEOUT_RANGE_REG_OFFSET);
- 
-+	err = reset_control_assert(dw_wdt->rst);
-+	if (err)
-+		return err;
-+
- 	clk_disable_unprepare(dw_wdt->pclk);
- 	clk_disable_unprepare(dw_wdt->clk);
- 
-@@ -391,16 +396,19 @@ static int dw_wdt_suspend(struct device *dev)
- static int dw_wdt_resume(struct device *dev)
- {
- 	struct dw_wdt *dw_wdt = dev_get_drvdata(dev);
--	int err = clk_prepare_enable(dw_wdt->clk);
-+	int err;
- 
-+	err = clk_prepare_enable(dw_wdt->clk);
- 	if (err)
- 		return err;
- 
- 	err = clk_prepare_enable(dw_wdt->pclk);
--	if (err) {
--		clk_disable_unprepare(dw_wdt->clk);
--		return err;
--	}
-+	if (err)
-+		goto unprepare_clk;
-+
-+	err = reset_control_deassert(dw_wdt->rst);
-+	if (err)
-+		goto unprepare_pclk;
- 
- 	writel(dw_wdt->timeout, dw_wdt->regs + WDOG_TIMEOUT_RANGE_REG_OFFSET);
- 	writel(dw_wdt->control, dw_wdt->regs + WDOG_CONTROL_REG_OFFSET);
-@@ -408,6 +416,13 @@ static int dw_wdt_resume(struct device *dev)
- 	dw_wdt_ping(&dw_wdt->wdd);
- 
- 	return 0;
-+
-+unprepare_pclk:
-+	clk_disable_unprepare(dw_wdt->pclk);
-+unprepare_clk:
-+	clk_disable_unprepare(dw_wdt->clk);
-+
-+	return err;
- }
- 
- static DEFINE_SIMPLE_DEV_PM_OPS(dw_wdt_pm_ops, dw_wdt_suspend, dw_wdt_resume);
--- 
-2.53.0
+Thanks for going through Sashiko's reports and address the issues. Very
+welcome.
 
+Will you attend FOSDEM? If yes, I'll bring some German chocolate cookies
+to eat together.
+
+Best regards
+Uwe
+
+--44z2nfs3fvh5wqjz
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmskDM8ACgkQj4D7WH0S
+/k6xcgf+MUmMr3OT0YW1Ih3uUzbsF2wW4ucOcklUGks9JcwWyjDzIWdTsYWrrP64
+cDlNvtVWTI7PoA60zDHMHumT+9Ah3Rz0oTpsH1V1B5JRICfniCbT0Do85VVGUcAD
+009lXByVsA+KwY8waGavh/RcFWM96zv42SmHNvv4iFhvuf9becZOqeSbdGZCG58F
+/w94dMkSQCCHCbbdZ7fxp8n64A0tmW/brG4Can8F+6q9Y1E1GupnBQ7Zjzs9f1q1
+v/DoN8R+uu7WZyDQR1WkLfXYnaT+zDYvYtmhjebIafFYy7NK2y9E8LTDyr1MdTvg
+yQmJOClV3aWNk/1E+XWFlTHVuxU6rw==
+=nOsi
+-----END PGP SIGNATURE-----
+
+--44z2nfs3fvh5wqjz--
