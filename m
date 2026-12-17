@@ -1,98 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530430;
-	b=hPLPaJJ0N7jk9rqyIeMyJ3bX1auHhb92SIXnRou9dVDtuoQpCliqx/GwehwgDxlG1g4p
-	 kPOpA2kSBzZIzZuEC1jV6Gues0xUdNzCXwqcvsKeXE4TA4q2oYJPXjsgd8Pxxh6TWDCKz
-	 GsLh2hl27KEAig9bq9Ta7sovEPEy0YVX/va0tFVLxBx9eYFOsFeud88BUVK8su4yyIxta
-	 LFgGov2NQF8GK+YkkYrE0JauZJYB6HG+7QfFs9JgPVTlJKDDEOBylv07gTWbpRxUU2JqN
-	 yXz5Sh4OuH08UvAe0aGhQD6U5bihvONneAKYJiT9rnCUegmvHuKq1NF89yrdkhexnQA==
+	t=1797530511;
+	b=mwMlRXxdKw8ueajSQBn3l5wap7doLz1FfFMXQkLPQmNRKHConi8wJMkWkj2uuqmUIXBF
+	 +hvgIWLzzYrzhLANy99nLN98HaV8z8hCuZS1DBWnrvOx1cKe08sbIqlo1P3nWU5Jg/g6M
+	 FwI2n3xGPQgiEuRVWwo1HJ2zNhsnkvbeR0Ow+s4vBky9VoitZ/eJ6Eb4QW/86EX+GNKru
+	 KE5FmBIFPGuJ9K7ILa4GY3qPIEZMnQlNiIeliRQAB0K3kz+8LwY25cSp96hqkA26CiHlw
+	 BFLrrpySNBfns83ROwt2C0R8kJDoFno+IEvAqanbVadszxUyp2dAguRWkRCmrOYdNQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530430;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=s+qY+2biIJdfsPKBTcDImYJNhGEzyab6gpcs1WXsi7Y=;
-	b=QWup9/2n63Vws3hTrl5F1LDWBggCiIb2GgWuUjSd0vgk7PObfqXeNW0T+1NcpUa9klLz
-	 ICUyGskf3PsIYU5aiaA30P2MnFaujyouIoaKmkzRSb6FCUWg6AmFMkx6RSI6XlW1zn4yr
-	 h+ydoTstpmo7Kyckj433Ty4Wrxj/oVH2maAeGNVdjs+OiB3mNbUa6gt7c/6jjIRS4KNUX
-	 b+ibxXsFYYAZSVB5C6mkcMOIVQm63c6KqnHolF+KL7gCYH8WCjtXu/GchG3UDtJb/3q46
-	 KGo7hfIHokE29NM6p1Wfxa7tZyxiWF9B2GBZMql+2Xl+HN1BUWv489UNR5qrp7dxK9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530511;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=3bZkpDJdDcNzJq85Qb6cRJdqS3/uWh9DPrN0i1lqA7Y=;
+	b=NFcdbleAX6Ye+0Zo/X6B/NIRWb3OVoCpd91huE/JBQOXi12NWeRzmVtDl3GmujwguhRY
+	 AlOmXBjUYMd7GFLw7EZ3WF5g0rQzBH9OTniYJjJaI6JHk6TpUsX1LNtYYSdzteKfHw5iO
+	 SHYVzA60/TURiK7QKzc5/z+kQ87a1QsGeFqrTaK1+wFVajia9J6LzxM4blNTfP8QvsqUa
+	 GCjf+dIBJFq+dYCtpoPyoog4zkxmDcRk+7q19jjWg5QaOM/TVilca4YB2npwXgOdzBJOa
+	 LEj+8xIy5c/6YY/3QIHhCDEl+uOjoJNADSf6yQZzfGM8dXiXoaAIpAeIk8qJOjm33YQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ke7vFacd;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZFcGBiN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F02C4606A32E
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:00:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F02C4606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843DB606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:01:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ke7vFacd
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b8eab3b6b5so1021566a91.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 10:00:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797530429; x=1798135229; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s+qY+2biIJdfsPKBTcDImYJNhGEzyab6gpcs1WXsi7Y=;
-        b=ke7vFacd+fW/wapn2ychAGNBWURRbZ+U3i41LpojPJcqeQr6x9/Ou7nM2wmtdFRXcL
-         MGMK13TiiyC3HuAPQf3vs829gvCSE8uFqY/EDXKhXBYfILzLvWWcETwKGuMi/TYnfe2o
-         FZ/gEZaYHtmIVRsguBjNXLPeAyienySUzUIEcY/j20iavUWK2rMdAeLONGwrrz/UTon7
-         YgQEHtStg4kjk2U9cybtdI9fEkxznVIvDFUaSRljDAypxjyOQ59WpjHhv4J+qUwlxyoS
-         yYr6MTBX2SW4YvXpEVuEPivAOF2Ih1f2y0/BU9N3XWghd2bum+oXhGqdcW/BmQ8fP65Z
-         bnpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797530429; x=1798135229;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=s+qY+2biIJdfsPKBTcDImYJNhGEzyab6gpcs1WXsi7Y=;
-        b=yGKBVYfMbBDueFiDw5j7XT4iGWtakA9YsmnEKKX7THG5dCUR+I0uEP+HJ6GHfuXEOA
-         5tebLnf4Ofj6YLAnhRtJoF2HpmuEylXiF18r9zHNjVw7MUefNoeE/GU17423cqAWpbYx
-         cwj35HKiKAfb34HzNZn0TKJSZ0uAr7TnrQSNqsbWyfJYsIXttPZn7Lp5Ov3X7/Ct+ZDT
-         AeUZ1r0UDG5IvmLsLQJgksJ0pv3Zl5j2ijJN7Slgk0AQoUBbUdm0atk+vNzWxVYUB9vo
-         qfriHnq/6y+4jYIn2K+GNOnRhjo11xiIMPBYkxVNmKcC2Ca8X7A25XzbuKsEcCQWbnCd
-         0Dfw==
-X-Forwarded-Encrypted: i=1; AL+hErHNY3VpHyIdrtYOfRjgxKYXgB5leZjRrbWvzVaFfTVbfC5Moezy85SD6VLAKUfl7cqcVasRhq4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFEVVPMPtVTZmJ7VCvDZlayJQOvGsX8N6YWZiQh8Ygb+Atr1Xzh
-	1ljY0u5aGJ5oymI+if83mqWqcdhaDuunHUKjVqFZ1IwAgjaJHoUvxudX
-X-Gm-Gg: AZFdTZe+sIDclG4pInkxxHVOaKKaXJeQvcXcO9vaGGpnMxjsqW50JkV0J78tSaD8X2P
-	B1Bg3ate1RVX9dCWKIZicirNM1S44RinXlEvM9l+8w16Vv7iUU7j2/YGe83q6+qeOCP4YGYKXXL
-	lSq3N5wVXh8zKzLz8m4w6nZrDza3gyb05eJ5pWs3crXg7oGvAEr46Rjimznu9u6bVbOD0UU4RvW
-	YNKvpdcDzca3ibiJoo9kiwYtvzEtdGxDd/F1u9QLqWBpewqJMdccuxWu1qpxSc0OC+YMWnTKIij
-	3BhMh+ElCQc9HmoMcOOJKM9zWAFat1uPqbz5YfVdgyWQiWqmVPGDbDwGbLnKadM01nxkTV1j9tU
-	rRPN4x/koy3fKXzIdJq6pmVvnE4OUumAuXLA6yyfZ7IMDS+RQWO29xWcPGF/lRB8O8DnXfGyi3m
-	AnEb9WrMQ23srfdBPfUahO45TB+IH+WsjFmYPncape3irjxfMdOtYaOaHwQfCpjPALXRWFnttkX
-	WNsWTZIKmBomNRUrRRNsLNsioPOOmWxa+PPldG7TtnRPitksW8bPpHStPBJHbJbmwjtkYQyhWGC
-	zCsjW6QBarN7dpwp2dgw3tYXyq+YAU1ikCjg1rgaVEirnr82iPoMTvYkICTnEBaLDyRyrvq1CTl
-	4SHmbut4=
-X-Received: by 2002:a17:90b:5251:b0:3ac:b2e6:317d with SMTP id 98e67ed59e1d1-3b96fe7d1d1mr1849251a91.35.1797530428991;
-        Thu, 17 Dec 2026 10:00:28 -0800 (PST)
-Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531d3d9sm17164448a91.17.2026.12.17.10.00.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:00:28 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Alisa-Dariana Roman <alisa.roman@analog.com>,
-	linux@analog.com,
-	linux-iio@vger.kernel.org,
-	stable@vger.kernel.org,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: [PATCH] iio: adc: ad7192: reject sampling frequencies the divider cannot represent
-Date: Thu, 17 Dec 2026 18:00:20 +0000
-Message-ID: <20261217180020.486449-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZFcGBiN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 848F01F000D9;
+	Thu, 17 Dec 2026 18:01:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797530511;
+	bh=3bZkpDJdDcNzJq85Qb6cRJdqS3/uWh9DPrN0i1lqA7Y=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=gZFcGBiNkwju04VX+hPoJT8yxV24OZSXRiZjOUznoC7cia47E0mKLtcGl3aO/h9PQ
+	 L2nhw6+DtwY+CthWW11actRY9PqEcB+HeKRV+CWfhDhAXf4s/Pn26jocDhYFEmbVjB
+	 9veicJErhmk/N22JHLjSI3kKHklq3TzDtmIlxaQcJxhWJ8E8mqvOIiiTcJqfyrH2G0
+	 COhCSK7HgSA+2OWudV7SC8BQabn16tRqPwbk9Bta+WhY4mzFp1fvUeFmHfFHJRw+ts
+	 DogIa4litzvMUd3leK9Qpu8UbOO+9kV3MTzta0pQWAdkcn9JyHQ6RpXN7/cQhjfPBV
+	 iG27jEJcyt3DA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Todd Freed <toddfreed@meta.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] ipv6: don't send redirects for decrypted skbs
+Date: Thu, 17 Dec 2026 13:01:49 -0500
+Message-ID: <20261217125420.2636518-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121555-backer-vest-ebf5@gregkh>
+References: <2026121555-backer-vest-ebf5@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -104,67 +62,99 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__ad7192_write_raw() computes the divider for sampling_frequency as
+From: Todd Freed <toddfreed@meta.com>
 
-	div = st->fclk / (val * ad7192_get_f_order(st) * 1024);
+[ Upstream commit 2cca0ee2bc1fab31f3bdc4f949660440ac044efc ]
 
-with val a user supplied int. The product is an int, so a large val makes
-it wrap. For f_order 1, writing 4194304 wraps it to exactly 0 and the
-division by zero oopses; f_order 4 does the same for 1048576. A wrapped
-product that lands in a valid range makes the driver accept a bogus
-frequency instead, for example 4199104 or -4189504 both select a divider
-of 1. Negative values were never rejected either, only 0 was.
+When ip6_forward() forwards a packet back out of the interface it came
+in on, it sends an NDISC Redirect to the packet's source. The Redirected
+Header option quotes as much of the invoking packet as fits in the
+minimum IPv6 MTU. If the device had decrypted the packet (as indicated
+by skb->decrypted), the redirect sends part of it back out onto the
+network in cleartext.
 
-A divider of at least 1 needs val * f_order * 1024 <= fclk, so any val
-above fclk / 1024 is invalid anyway. Reject val <= 0 and val > fclk / 1024
-before multiplying. f_order is at most 19, so the product then stays far
-below INT_MAX and every value that was accepted before without overflow
-gives the same divider as before.
+The redirect is built by ndisc_send_redirect(), not icmp6_send(), so the
+previous patch for ICMPv6 errors doesn't cover it. On IPv4 the redirect
+goes through __icmp_send(), which the patch for ICMP errors covers.
 
-Fixes: a13e831fcaa7 ("staging: iio: ad7192: implement IIO_CHAN_INFO_SAMP_FREQ")
+Both PSP and kTLS RX device offload can get a decrypted skb forwarded:
+
+ - mlx5 decrypts PSP packets whatever their destination address. A PSP
+   packet encrypted with the server's key but addressed to another host
+   on the link, and routed via the server, is decrypted and forwarded.
+ - kTLS RX device offload keeps decrypting a connection's packets after
+   its local address is removed. With TCP early demux disabled
+   (net.ipv4.ip_early_demux=0), they are then forwarded. With early
+   demux, ip6_forward() drops them, as early demux attached the socket.
+
+Note that the forwarded packet itself is dropped by
+sk_validate_xmit_skb() because of skb->decrypted.
+
+Reproduced with mlx5 (ConnectX-7), with a client C, a server S and a
+peer P on the same link. On S, forwarding is enabled on the interface
+only:
+
+  sysctl -w net.ipv6.conf.eth0.force_forwarding=1
+
+PSP:
+
+ - C routes P's address via S:
+     ip -6 route add P/128 via S dev eth0
+ - C connects to a TCP server on P, with PSP on its socket using S's
+   key.
+ - S's device decrypts the segments C sends, and ip6_forward() routes
+   them back out of eth0 towards P. S sends the redirect.
+
+kTLS:
+
+kTLS RX device offload only decrypts the flows of local kTLS sockets, so
+the packets have to belong to a connection to S that is no longer
+delivered locally:
+
+ - S has a second address S2 on the prefix. C opens a kTLS connection
+   to S2, with kTLS RX device offload on S.
+ - S disables TCP early demux (net.ipv4.ip_early_demux=0), then removes
+   S2 while C keeps sending.
+ - S's device keeps decrypting the connection's records, S forwards them
+   back out of eth0, and sends C redirects quoting them in cleartext.
+
+With this patch, no redirect is sent for the decrypted packets (in both
+cases), and packets which weren't decrypted still get one.
+
+Don't send redirects for decrypted skbs, as for skbs decapsulated from
+IPsec.
+
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261117203137.804424-1-toddfreed%40meta.com
+Fixes: 784abe24c903 ("net: Add decrypted field to skb")
 Cc: stable@vger.kernel.org
-Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+Signed-off-by: Todd Freed <toddfreed@meta.com>
+Link: https://patch.msgid.link/20261124010601.3995693-7-toddfreed@meta.com
+Signed-off-by: Willem de Bruijn <willemb@google.com>
+[ sashal: Replaced skb_is_decrypted(skb) with a direct skb->decrypted check guarded by CONFIG_TLS_DEVICE. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ net/ipv6/ip6_output.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Notes:
-    Compile-tested only (arm64, W=1, no warnings). There is no AD7192 model for
-    QEMU, so the driver itself was not run. The divider arithmetic was checked in a
-    userspace program that uses the driver's types (int val, u32 fclk, int f_order,
-    wrapping signed arithmetic) and runs the old and the new expression for every
-    int val and every f_order the driver can return (1, 3, 4, 5, 10, 11, 18, 19), for
-    fclk = 4915200 (internal clock) and 2457600 / 5120000 (external clock limits):
-    
-      old: 13304 inputs divide by zero per fclk, e.g. val=4194304 at f_order 1 and
-           val=1048576 at f_order 4; 19.6M to 40.9M overflowed or negative inputs
-           accepted as a valid divider, e.g. val=4199104 and val=-4189504
-      new: no input differs from the old result when val * f_order * 1024 does not
-           overflow (4995 / 9988 / 10404 accepted values identical), and no
-           overflowing or negative input is accepted
-    
-    The user-visible write path (sysfs -> iio_write_channel_info -> write_raw) was
-    not exercised.
-
- drivers/iio/adc/ad7192.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/iio/adc/ad7192.c b/drivers/iio/adc/ad7192.c
-index 5aa540c10b5f2..db97fcdc8b3d0 100644
---- a/drivers/iio/adc/ad7192.c
-+++ b/drivers/iio/adc/ad7192.c
-@@ -983,7 +983,12 @@ static int __ad7192_write_raw(struct iio_dev *indio_dev,
- 		}
- 		return -EINVAL;
- 	case IIO_CHAN_INFO_SAMP_FREQ:
--		if (!val)
-+		/*
-+		 * A divider of at least 1 needs val * f_order * 1024 <= fclk,
-+		 * so a larger val is invalid. Reject it before multiplying,
-+		 * because the product can wrap to 0 or to a valid-looking value.
-+		 */
-+		if (val <= 0 || val > st->fclk / 1024)
- 			return -EINVAL;
- 
- 		div = st->fclk / (val * ad7192_get_f_order(st) * 1024);
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index 60d793810d344..d31025b07fcb7 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -606,8 +606,13 @@ int ip6_forward(struct sk_buff *skb)
+ 	/* IPv6 specs say nothing about it, but it is clear that we cannot
+ 	   send redirects to source routed frames.
+ 	   We don't send redirects to frames decapsulated from IPsec.
++	   Nor to frames decrypted by the device: the redirect would quote
++	   them in cleartext.
+ 	 */
+ 	if (IP6CB(skb)->iif == dst->dev->ifindex &&
++#ifdef CONFIG_TLS_DEVICE
++	    !skb->decrypted &&
++#endif
+ 	    opt->srcrt == 0 && !skb_sec_path(skb)) {
+ 		struct in6_addr *target = NULL;
+ 		struct inet_peer *peer;
 -- 
-2.43.0
+2.53.0
 
