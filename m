@@ -1,93 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493707;
-	b=deUNZYVW310bkvd5uAr7DOSaKj9xh53cGhGGPILvOXvVuEc8YqowMfyiCU3fzyXWdiWC
-	 2UIAnah3ImKYcBKpfiJeMwYIUYMO3UhBuDxFwf1OLBOK+e+B3jUHJP2QS+jJI9rgoUvzN
-	 GH6eHgPte9TX0G6I2EtezSGyv5j6OLIh3gESQwPGV8mcWYBZzr2roLScFA2j0TcR1027u
-	 jBZ1suiWWd+oqxzLf9okAYKEw34yMutSA0sX2TmGNhuwa9aslVBZQcGhRTS2SekpB9PXV
-	 7GTOViHrkZM1Jrnhj5U76sp3hyDF5zlKz9neLttaSsH4eAB22D5hTnPQglG72GG/DZw==
+	t=1797493825;
+	b=BAIjXYbPm6+3+FlFInmjnC6kQiK/KO2yv3h7/hs5ScwhS85GCInpGcZhN7ByepqnxEQC
+	 iU07vmsR6LQ3T0MYGV+bZwPVdjIYgm7FK3VHtAmkSj/1KMj6CW/REbHG7sRdYcQkt6WNw
+	 A3rHmazP+4t/LwAeNdvMP9Kl3fe/sQWmWjXA0Xg1/Qbc0zSnrHUG65KUdDpSfOxvPedOS
+	 VZtDUmS4pZ304BH2XSXiRvkTbLTICduXoM58Ht7lSy/ycbLERhZMuvou59XAe0XK/bW0n
+	 YzPKcPMQBh2+HgVvAA/D4CuMzCvw5pWtX7vpjAKlOwqDhgTEusFSXQNl0BytIg+N6hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493707;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=6TPW1xsnBh+dC/vtVX0C2wYR3UCCxoacq9fXRNXMyoI=;
-	b=xWjx2yOfK1MAZGrxwHoJ+dacz7JkQiXPGsFNVuzkoCP3FrqLf5t7y4q5E5mstt8QDhd9
-	 lBkyWxgtFwrO3KKzmO+XGrp61kBSVmp6o7q5CgBwmlArcatW3Vfnv4JcobEq5kyOQVruI
-	 yVJhw1KiV8f0Q9N68aIG7+xewEYfWauA2hNvOwcvR9aM26wuieiCNmOfi8PoH5gp2gECq
-	 gC55YEiVzWIAYFaUB5I6shjpbsJpST4Kar2rYqCE+cTAl/H8fX5SwslesWJe+EZMlGXo+
-	 1vcM3pWVvoE6ls/L8FPd+1YNtxVNBqs2rCcosmITV481LdcQ6gBuS13j4HorLW0bV1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493825;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=d6W1C0Pb+m08piIJjh5Kce+dqUF+smRdRUqQE8Up++4=;
+	b=wtYPDLAGIJijNMuo3TGLHn1JewG5PAkUrGlCx00WpI4Vk2sZl/+GMlLu45LfpUuQX9/3
+	 9kM4w7O7xYpJIRC9NrG0GwUwKUai1gRvjd6+AH/v2RuxPmFkQlK1zAYXgjbbbFLL2nyoB
+	 foISTf80BppIBIalbqO1OcV/GrZycX68Fk4pFIjBFYEdMI1G97PhN8SwNY0Yl3cCBDDeq
+	 6sFENHsssHl2UgZQ/viVI1t86pwtiK3mGiYGAVWxjl2nT9lWZxxpyCd29GV/XTYZpHciW
+	 c2k0cruzC+UKxod4UkZBCSMpazYJj8NE8GgZ+cPM2NPn2TxOEJMWmOcLZwVUYNUIjaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bnL245dk;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eE7EJ+yt;
+	arc=none smtp.remote-ip=203.205.221.149
+Received: from out203-205-221-149.mail.qq.com (out203-205-221-149.mail.qq.com [203.205.221.149])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FCD9606A32C
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:48:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FCD9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412D4606A32E;
+	Thu, 17 Dec 2026 07:50:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 412D4606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bnL245dk
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33fb4680717so1225873eec.1
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:48:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797493706; x=1798098506; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6TPW1xsnBh+dC/vtVX0C2wYR3UCCxoacq9fXRNXMyoI=;
-        b=bnL245dkBThHB8QwE/dtDnL6STcV8TF5pVXX2xn8COF/1/3O1nt1bOekJVovxRoESY
-         93lSQJFakh9bewy9iydwnIYkJ06t3XbdO3tDmsVEEpJY/kA3JqrFFnuF3BfXua2JKkSg
-         KFR0hjcraF/cO1fLrGZq13tJGGtdkhVQhPHyg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797493706; x=1798098506;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6TPW1xsnBh+dC/vtVX0C2wYR3UCCxoacq9fXRNXMyoI=;
-        b=RDOxUhBcfbtNWAhblZF3JGIouyiEZ1rZHd64zDH3SEgfCfpgZ1MKqicKGNE574Qsv6
-         YJDVMF8eo1YgDZhXl9KqkNiJYfEMSlFtiMLkhZHnJNzArBQuar7tznlU1JPPmZbB79Nt
-         a6qO/Z5d3u6W0LH00DIC9jhJ7o/mUWFqn8EtV2NHuHkWaHkFk3NnQe2pL9NegAnxscR1
-         k4JRr76xdklNoJP5hKK26hqK2Bp0HAnizWi6k3IOXt4TRsmXbk9WL+NPkIgHDIw2aFDP
-         EueFH38xZV1XfdlaI4LHyQq4q3YYk8ZM+h/lSUMfjV4BveH36TBwcr5XJzghP5Pn5dBd
-         UDgA==
-X-Forwarded-Encrypted: i=1; AL+hErGA+xBsIBCt0QxPN/5HGE89Zk4+FCkK0VC72FEAhT+2Eml/rJo4oK39G8QAGaMypY4J9XgK60o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGWCGvP9CfouBhsqlN8pqRC1SRRT3GEtkpCcD09xPfUbhIHmjI/
-	C+reywHve8qoWjd7LifJ/WkGb3AjBaAmEZdCRvdWYOd7kd3H4DTlse7TCnwC1pJeDw==
-X-Gm-Gg: AZFdTZcnVheb+mryzmaiJpI6bM9VOkT1AlK+h+1kKUPjyQK27jTGv04tDBz9UoESOlT
-	gDi5hajC+r+2wmzP3vPyjt9yT939/+LZpyRcc4UFEj5z1iaP4yKwISXGCJZ3TKEVJj2AlJr3duh
-	yIOz7J/ZFhn58l7P1YKPhBRR2qbxvE3Bz8QQ4S9o1Uw70O8UA+/0IRvUV1O1Lc74inZV7vb1Kl9
-	FGB+P/aVkkgUcZGT0wZaC2fQ2EY8TFa5Vnb2DKSA+5I+HVIDXVnTO0CaKI5ZJTMP5Z54tFRUn/K
-	JkZcPu/szJzERVBWmNHc75XiBLMv/oztUhVv7Ce9rC0dBzMK5axE+6RXxdQuc36iJH7sG90Agr+
-	8bIpojWanxmhU3BULWDFJaCykElIiRAPFeLwx/Sq0JgORuZyApPXmVVujAcVsUGftHvaRAwHMs5
-	MyqOOrLFjhv8sGCTcpfBnlLVGmslSfOxmJJ1VJqWbWkfRh8+H+WGgFk68P7qc7MJja9HNzCRxRb
-	PNlTj5eRWnRDZkCWyltOUtsccFPvxh5ptHhsppdIxwfCRgdHrfLo7+xlt4nM0WEcFULySMqQ7XA
-	6iQg84j/i7rVpDgdoP9lsELV22qDsCm5kLZynr/sAyyeryhYWXUr4UuoRr67/rVtN2lO8dkhl9X
-	+x8PrBpdK0VcxTpQ=
-X-Received: by 2002:a05:7300:80d0:b0:36a:1709:458 with SMTP id 5a478bee46e88-38a7262b5bbmr1301107eec.27.1797493706239;
-        Wed, 16 Dec 2026 23:48:26 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:d977:9565:d36c:70d8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm20439807eec.9.2026.12.16.23.48.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:48:25 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:48:21 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Andrew Morton <akpm@linux-foundation.org>, 
-	Chung-Wei Lan <zwwe1f@gmail.com>
-Cc: Minchan Kim <minchan@kernel.org>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, Keith Busch <kbusch@kernel.org>, 
-	Mike Snitzer <snitzer@kernel.org>, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH] zram: set dma alignment to page size without partial I/O
-Message-ID: <ayOSEt-0B8iGFxPX@google.com>
-References: <20261216135548.226368-1-zwwe1f@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eE7EJ+yt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797493820; bh=d6W1C0Pb+m08piIJjh5Kce+dqUF+smRdRUqQE8Up++4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=eE7EJ+ytVwSPu6/7NieIaGdUPpkAXAvfy3/LRBXEsmK5W6sMlWmj2vtRCXtbX1aUp
+	 cTvN/ikp/IRgGqyxXhkLolDSsmcJIvmOZ9/dtl6800anOithJ6RVWIH9BSBwE0ncNw
+	 UuDwCP4AO4X+OaCKxUU2GBqvfTGqKq/JcWpZN0qk=
+Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id C91814E6; Thu, 17 Dec 2026 15:50:17 +0800
+X-QQ-mid: xmsmtpt1797493817tgmcz8gk1
+Message-ID: <tencent_1383C526276ADC5FA4A758C4E4D99B207009@qq.com>
+X-QQ-XMAILINFO: NGZp1yYNf7Y+QoFZV69HOAnMbamqNwaLLQc0pi4gvU/5vMmIPOHWaAhjgnQ+Ea
+	 LsseZYNtZplDoajJ2Ld0B+MKhNn7VVmvufDYeqXcGQSQPzWemMw0FePNoABaufpkvMhokDDz0cXm
+	 PQ/PQiCjza2dQDdd3U/Aj/qvwu8oHs69+wSIElkC9nfMJcWeNu03dZqON2dnRhVkTmtKPw+kgTEZ
+	 Wzq0Ahvyyc5si6RN+Ah0sbHnoUilIgocJjnixKufLrdbJEbV9+RhGuDDtC0VOKtKwMLvVeMU15HR
+	 3cjYvyCmI5Ki8RglwmK9QDo9lZm2eS8FYWf3AB09t6sQ4A+fRqt2xe/R6Aqk1FH6vMbK4MEHtTUj
+	 fAw8bs/z7hQnhchrsXzzxIMPyCGHA/00Z9fShvjtZnhTlpqJ2lbROQxY3+fT+piiV++sIdzD8RFp
+	 gDHOM/F72QTaVvUhjI/fbri7thD7ShfNXia/c79aoKE92JIZ9TZxM1H4LNuBgkPTHPgczgVJybc0
+	 JjSvZjsfS+9uCSSCLvkowvyLjaqEJ4MbojTpBu/gJBieMFBgcRjTBZUbngM54XRaCfeoTVi100Bm
+	 i98E3Hj6KoiL84NLyYVdRjn3577IYUWGY/Xo9dYgsDfXf8H+Ffhg7FeF682RS21+SO/Sq9ZuYnjW
+	 lxb2uOfSlt4JYpgIjzXGUYIM3FWroXutFNVV9klyB1BLis9RXNa3iwhA2gnqFGMBG/0UpnbVSEgh
+	 1sEOr7toAbDPdAkzhoAncCEHWKFY7RJg3nhrynEQunX2ejMotS18HQlsGD3ENbJL9np0Bx+mc8IV
+	 Cxbyzyojv+71teIgJA16amNgWd+ocFH0HP0w7I9/zb8zy0XdFKR+yHtn+BcQOvPQdb5D1dyARJmB
+	 VgaVJSKiNV3eJV6JBBZZsQrBfQb5ecl+sKEkGCtgBhRfCCAYhReo3H88UkHZaaocSVg7pPDl3rrr
+	 Zc7OQYDQGFmaXnPgxxF0ClkPFNSwx6SJoa/lE9jx/WeI61NzKE9ss4dhmj7KQyOIoQXL09Lr0QeI
+	 +fS2gl/36RGnOqTw5wgcoF+NofCxqW5t1Jt435ocLJ12B+vjy1Tq4KmxYWh6jjLZJGTrs1+HQAaz
+	 vJRXuE
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Shuai Liu <847807867@qq.com>
+To: linux-mtd@lists.infradead.org
+Cc: dwmw2@infradead.org,
+	richard@nod.at,
+	dhowells@redhat.com,
+	viro@zeniv.linux.org.uk,
+	syzbot+1989e204392f8731ab08@syzkaller.appspotmail.com,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Shuai Liu <847807867@qq.com>
+Subject: [PATCH] jffs2: fix GC thread being started on read-only mounts
+Date: Thu, 17 Dec 2026 15:50:17 +0800
+X-OQ-MSGID: <20261217075017.211386-1-847807867@qq.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <6b221735.68e0b293.1287c7.0001.GAE@google.com>
+References: <6b221735.68e0b293.1287c7.0001.GAE@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,26 +86,106 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216135548.226368-1-zwwe1f@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On (26/12/16 21:55), Chung-Wei Lan wrote:
-> With 4K pages, zram has no partial I/O: it reads and writes each
-> bio_vec as a whole page. A write stores all of bv_page, and a read
-> fills all of it, whatever bv_offset and bv_len are. The queue limits
-> don't say so. The DMA alignment is the default of 511, so direct I/O
-> from a buffer that starts 512 bytes into a page passes the block layer
-> checks and reaches zram as bio_vecs that start or end inside a page.
-> The write then succeeds and stores the wrong data, and the read
-> changes memory before and after the buffer.
-> 
-> Set the DMA alignment to the page size when there is no partial I/O,
-> so that the block layer rejects such buffers.
-> 
-> Fixes: bf8d08532bc1 ("iomap: add support for dma aligned direct-io")
-> Fixes: b1a000d3b8ec ("block: relax direct io memory alignment")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
+fspick() reconfiguration which does not mention "ro"/"rw" leaves the
+mount read-only: FSCONFIG_CMD_RECONFIGURE on a plain fspick() creates
+the fs_context with empty sb_flags and sb_flags_mask
+(fs_context_for_reconfigure(target, 0, 0)), reconfigure_super() calls
+->reconfigure() unconditionally and only afterwards updates sb->s_flags
+with the mask.
 
-Reviewed-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+jffs2_do_remount_fs() decides whether to start the garbage collect
+thread by testing !(fc->sb_flags & SB_RDONLY) without honouring
+fc->sb_flags_mask.  On a read-only mount this evaluates to true, so
+jffs2_gcd_mtdN is spawned while the superblock stays RDONLY, violating
+the invariant that the GC thread only runs on writable mounts.  A
+second such reconfiguration then hits BUG_ON(c->gc_task) in
+jffs2_start_garbage_collect_thread().
+
+On unmount jffs2_kill_sb() gates jffs2_stop_garbage_collect_thread()
+on !sb_rdonly(sb), which is also true, so the GC thread survives the
+superblock teardown.  jffs2_put_super() then frees the raw node ref
+blocks while the still-running thread dereferences a freed
+jffs2_refblock in do_verify_xattr_datum():
+
+  KASAN: slab-use-after-free Read in do_verify_xattr_datum
+  Read of size 4 by task jffs2_gcd_mtd0
+  ...
+  Freed by task ...:
+    jffs2_free_raw_node_refs
+    jffs2_put_super
+    jffs2_kill_sb
+
+Compute the target read-only state honouring sb_flags_mask so the GC
+thread is only (re)started when the mount ends up writable, and stop
+the GC thread in jffs2_kill_sb() whenever the filesystem was
+successfully mounted (sb->s_root set) instead of gating on
+!sb_rdonly(sb).  The GC thread is only started from the successful
+mount path, so s_root also guarantees that the locks used by
+jffs2_stop_garbage_collect_thread() are initialised.
+
+Verified on x86_64 with QEMU (KASAN + mtdram): an initramfs trigger
+mounts jffs2 read-only, issues two fspick() reconfigurations (baseline
+hits the BUG_ON, fixed survives), then unmounts while waking the GC
+thread (baseline reports slab-use-after-free in jffs2_garbage_collect_pass()
+on the freed jffs2_sb_info, fixed reports nothing).
+
+Reported-by: syzbot+1989e204392f8731ab08@syzkaller.appspotmail.com
+Closes: https://syzbot.org/bug?extid=1989e204392f8731ab08
+Fixes: ec10a24f10c8 ("vfs: Convert jffs2 to use the new mount API")
+Cc: stable@vger.kernel.org
+Link: https://lore.kernel.org/all/6b221735.68e0b293.1287c7.0001.GAE@google.com/T/
+Signed-off-by: Shuai Liu <847807867@qq.com>
+
+This patch was prepared with the assistance of an AI coding assistant
+(bug triage, analysis, patch authoring and repro verification);
+reviewed and submitted by a human.
+---
+ fs/jffs2/fs.c    | 8 ++++++--
+ fs/jffs2/super.c | 2 +-
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/fs/jffs2/fs.c b/fs/jffs2/fs.c
+index 05cf860307c7..871a2c96c9a1 100644
+--- a/fs/jffs2/fs.c
++++ b/fs/jffs2/fs.c
+@@ -396,8 +396,12 @@ void jffs2_dirty_inode(struct inode *inode, int flags)
+ int jffs2_do_remount_fs(struct super_block *sb, struct fs_context *fc)
+ {
+ 	struct jffs2_sb_info *c = JFFS2_SB_INFO(sb);
++	bool rdonly = sb_rdonly(sb);
+ 
+-	if (c->flags & JFFS2_SB_FLAG_RO && !sb_rdonly(sb))
++	if (fc->sb_flags_mask & SB_RDONLY)
++		rdonly = !!(fc->sb_flags & SB_RDONLY);
++
++	if (c->flags & JFFS2_SB_FLAG_RO && !rdonly)
+ 		return -EROFS;
+ 
+ 	/* We stop if it was running, then restart if it needs to.
+@@ -411,7 +415,7 @@ int jffs2_do_remount_fs(struct super_block *sb, struct fs_context *fc)
+ 		mutex_unlock(&c->alloc_sem);
+ 	}
+ 
+-	if (!(fc->sb_flags & SB_RDONLY))
++	if (!rdonly)
+ 		jffs2_start_garbage_collect_thread(c);
+ 
+ 	fc->sb_flags |= SB_NOATIME;
+diff --git a/fs/jffs2/super.c b/fs/jffs2/super.c
+index 81396a092ba8..94da74111580 100644
+--- a/fs/jffs2/super.c
++++ b/fs/jffs2/super.c
+@@ -345,7 +345,7 @@ static void jffs2_put_super (struct super_block *sb)
+ static void jffs2_kill_sb(struct super_block *sb)
+ {
+ 	struct jffs2_sb_info *c = JFFS2_SB_INFO(sb);
+-	if (c && !sb_rdonly(sb))
++	if (c && sb->s_root)
+ 		jffs2_stop_garbage_collect_thread(c);
+ 	kill_mtd_super(sb);
+ 	kfree(c);
+-- 
+2.43.0
+
