@@ -1,110 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797479376;
-	b=HGTGaQ6t9vK4vH/pViCQC/K/B9HLVMyXubVfDC6JofnKtLvgxMyx8kXLXqzyguXb/pzY
-	 dXqp8j05t6L6G/x4BuXsoOYDVrsy/ymTKo8Pht3JYNoYIhzAPos92Mb/VE0lfvEnS3D70
-	 PvB9Uo8ZWw4RLmKVsaFpf6Vidzcv/tZZ+yi+tM69kz9qL/ImNRCvvYoybRGMkHihXf5EM
-	 zW7neQ40GVQkwaAXB9CQwid7NkWax6uEZXNyCGLfLFjBg0gPyvWk/UWSN3bIaq62DgDgS
-	 gLBBkck5i7agDCH3vd2XiKKRH8vKmrae3r1K53AyceM0EheC7x09QuuWT6d5FTW410A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797479376;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+dp//KWh1BuAQS1UGuSMpEoH8k2TzbNCJ+D+3ieMtpI=;
-	b=g75XCyiOlQf75rfdroZ38Xh7M08QlwWpT8+6UAjAyKZVoE/4sGV5/tf15BeKCZVPo/sX
-	 3PNRg1Z2LpWIlCDRTSXWzcxJzkfn1cLcbv9jTKj5HXuYbLIeI1ZdqqEfRNUTJWV1xDQd9
-	 GMwHeB0dNV6G7uMTm4QrRtS4nvBT5uyeRbg1C9efZOMrww4EenT1mzfap9NtURtzjMP3q
-	 L0HYJ4JnzwWxYfvYdPTGPmmiJSrRMhOq8PSbemPx7J4jzBS3P2lJhVYTfjetuRTUq8dFe
-	 fCxU/aepxAMiCN5/sPHZZ/hhrgz3K8XT7IpUc3Faddu97lYBmEL6JL3rXqHn8/V+G6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tZ6Vv8HF;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797479735;
+	b=LtY53JqWLXuru0+V0yQDyW+WHScWzEU1KStKl+5ZbZ9fu2gribzdohidYVKfD0YMVel3
+	 Byq4Yjti8+W1sWl6qANnId7k/Q6+k4PNPdWTv9Tkcimhgs3aTgpeP7uDjD89mAm4KMKjy
+	 kDJv9/pz6oj4tvnHfTFx0J73UPuTyJtbgQ4aVo/leJjdonJ4jE/kOszwWvGp+yEdX646u
+	 Adac7X0hgCCXPFfjaIxwMxrJqfZL6UJE711z5l7kTeVztTSi8rdNZWnsyEKr2Fak18sjn
+	 cEnhm5Zk14Hc0OuA6Sr/aaAKTV6OMpf+cUiJ7eN0CkiBrshZ3L2erLcuUN+bs3jwblA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797479735;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=02Ui+RgL0czVumbg/8alzZMeW2RcP5KBmw7fm+hYp8U=;
+	b=v7ec0IFsrfFY+f/Mjggvhbvai/XWPP7cJERYt4YhFPFocKJTNiMt7vkzIMXy+ZZC/JpU
+	 8vY3kyLfhqL6VpKSmJvNMh1Z/tDh/92rH8wEtjPvDeLkNVExHPgIKXpd1ZFJlTwSMK6MU
+	 ikFrFYnzbSH3hx/VQh1ZnjjFOqbwCS1JcLluPmx/7KnZ5yJwfvrT1gAuezKYAuAybTPeT
+	 a4zZ1nFJNpY1GpyXwbhx6j53icET242Vr4eNMnoNn1AHhZscHhtLdbE8G4p/GmRdGmCTw
+	 54aRKlIHdzm+W78vkrTbY5Wys3LmRVAPo0UJkwB3fdBrizYffEoiaxPFQoyVkzZCElQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNKZUPwu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF434606A31D;
+	Thu, 17 Dec 2026 03:55:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNKZUPwu
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797479735;
+	b=FDhLdJigParF84H4Y+KkmCfvHTOr9U3xaBNRoAB+5cWLDSIH2XwbiwGxen+5XJDQHU9z
+	 4kxIUKVrXaZdKJgllRZgiP84JD7j5EQll9YEdXsh48sfWU+nA12S0hY/UKIPU/PMVnwij
+	 I0G7lLt52g44O3wKncIg3cjtfo7bLBQvbUjhSw5Qm8+4om3XXoWAnsjSwScVxlJvXWXVs
+	 zpPKIihhHw90XvFnXMErUeaUDd+KoUdmzB+yWfyGYjeL2A24Wkkm+VCm3PfWmCgNYod4T
+	 80NRRWNaeNvmQOWPypgW/RaS4EZro/XFWk3ivyeNyh89PwabDM6jNQ7/SgdnP+KeZrA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797479735;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=02Ui+RgL0czVumbg/8alzZMeW2RcP5KBmw7fm+hYp8U=;
+	b=rQgp0BfQIDC9O2Yknp7GztXmXWX+2ZnKlOzrUwVuDYHEzTw+iDi97vNQpWx+FR6r4joO
+	 F2dp/X4EcCuYv8UmVdPSh+kxdWVHfSjHwM9dJqQfX5oUaDh9Sk51KddoxfPzT4Cas0bQ9
+	 pKe0MLQWyuOhvjTy9W3vbMqhrSMTfbCl7YdGdcglP4OtVknE870SIa09X/zE6qZigON3K
+	 YFwP6wmk5+WI6vxv9hFmCHDDMyVNf82vXdw12ADTYKwMPUuxhMCwX7eWauo2DaMpmBFxx
+	 rfejiCP+Jg165xRgCBYdst7XF3hMjgzA5HK0lp6LOpFy53AiM9QRNZ5GZs/4RPE5FjA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE005606A321
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 03:49:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE005606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tZ6Vv8HF
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38a3a7cb097so437283eec.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 19:49:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797479375; x=1798084175; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+dp//KWh1BuAQS1UGuSMpEoH8k2TzbNCJ+D+3ieMtpI=;
-        b=tZ6Vv8HFKjjnHqlam0f+kBFN0CyB3JuxjT1zQMCM4Yy8IQXQZwmXzLTiWLWhvOJwHS
-         LLZgPhneKdMYFVjaFQcytEwqZCE/EHPzKRtCW0gdSPBlZZu2QRmFc0eDQDBSAvcaCqm8
-         m8FYt7QykeDEoLWK3Qr3DGG8jo38z5204ZMOmMc/MfvkUhL4jKokpXQF11r04HTDEUkY
-         ucPQCTRA7mjqvspsZMv9YOnoruvdtcx+kCR+Q+2UDUOLHzvpps/DXGN60HEACP/tOEYh
-         VTO2Q3gp3pj+Xb0jv9pq1pGJa4/9ksXh3OAGyeaUmrFCSAqKv7j/mMY4rNfzZVz/fLo/
-         C1lA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797479375; x=1798084175;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+dp//KWh1BuAQS1UGuSMpEoH8k2TzbNCJ+D+3ieMtpI=;
-        b=oAWOZLRODoOYeR1f1dsTlreMekq+AUzMn5jfEtVkBJLmGuV/mduf5FaVtRSaljeEyn
-         bd16ArKTXivEHkc93tk/gtNDRRgSP9PGnZCQNpbKATm5QpAx+RPfpCwHf2R+xgfl17l8
-         cZP8gUlU2uqvTmGM1Qc0bX35veWGMWwGSMPeFwmnKZ3vl7W74r1gKHxjsfBXVyK0mUVl
-         GIMIlmGG3RcFSdKdAiDHRCLEqVl3g6vYuWwxVVe3o4DRLDmYd/YZPuDVUYy0f8owDOKl
-         QMsg8P8zIs7DAoym7b4UT+NV9tY3tlMYrCwLFKnIkyyPRzLYosPvkdhWhKVs98uJKuX2
-         eEBw==
-X-Gm-Message-State: AB4q+uG02IuZefut1JYyve84Hziq1/kHgtrGYrGZVUXO0uv0ka4Ip64S
-	GlGgWxwLHgjPnhHt02/jD/vxM2iW21fULERJfHZyc3CVlCH1c+4rarun
-X-Gm-Gg: AZFdTZeYydrS+g+WWHj6gxDCHYJS67RSQuTaGtF2YcjxP/+cgzgpG3DEhRju8JU9DEy
-	1DeJkviF0rOfW8PGxgAcFElmOyObYSa6/Jku1MnVD/xXlk5CO01J4k6ZOwGri/NaxhVGPm7H2M6
-	k+P/qI6mCUta+xYypJUkGgBq25d/GlUfFFzwSwiVGRox0teC1Am9+2WpOOR/oKiNkOhPPH8r0XF
-	w2IVU9vDFMjgFpT22HYQ4sGfMp7C+ytlBnvGTIseP1y0Zrec8QKeABy6vwGMWpO0DxMihAIUovP
-	OtU8aJM1tR/0q5ug+4snS3T9RHBnPhm+bjmvRYktGTGrvEsFaCGO/C0ookh1prF3SMLHybVFpNZ
-	ICdI2/kGu3TZ1R+rGFDSfQ+ce/xL+KNY8bJ4CMalS4OFTqklKnvBQ6ZLznvT/0saytP5DQG2EYb
-	jJbXka5kVMbE8X8mp+mW/ONLXtTsK5HItKNDtalqGVeTgq+xAUXemreF0tRglSaOn64ZuTan0ED
-	LlqNcMJA9s5g5ZdmXQES8RZd/xo/CVMCpMzaj8bzIN/47JfIl9a8b6ZlMVDS5/WAE3GhNX8vC+V
-	aSj0nW4ACRXkOgFNU8+eQMbbAeImRNB3DK2fgDNZn7FG224H4u5I9KydAmlvxvQLv50dVhNNG9h
-	/TGXtJmop2ZTAKacKeQiA198gjcQk4zs3sEtqYXuxBQ==
-X-Received: by 2002:a05:7300:730a:b0:37b:e01b:9f15 with SMTP id 5a478bee46e88-38a7268e4b7mr561560eec.24.1797479374279;
-        Wed, 16 Dec 2026 19:49:34 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a58a6dfcesm9875810eec.18.2026.12.16.19.49.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 19:49:33 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org,
-	patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	akpm@linux-foundation.org,
-	linux@roeck-us.net,
-	shuah@kernel.org,
-	patches@kernelci.org,
-	lkft-triage@lists.linaro.org,
-	pavel@nabladev.com,
-	jonathanh@nvidia.com,
-	f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com,
-	rwarsow@gmx.de,
-	conor@kernel.org,
-	hargar@microsoft.com,
-	broonie@kernel.org,
-	achill@achill.org,
-	sr@sladewatkins.com
-Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
-Date: Thu, 17 Dec 2026 03:49:12 +0000
-Message-ID: <20261217034914.2230703-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-References: <20261216145342.712504757@linuxfoundation.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id BB4C71F01564;
+	Thu, 17 Dec 2026 03:55:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797479735;
+	bh=02Ui+RgL0czVumbg/8alzZMeW2RcP5KBmw7fm+hYp8U=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=mNKZUPwuJM5QyrcniG/LWHIUNgHrjpnPXQzoV6jDIRaOcEeJOSRtO5tiXAKp1VkVz
+	 qc5HI8cpbSMLlOyg+frhak/pu9vyopCG0Fhetlvq3AAKkT+HP9ySSXLpJt2NiNS/13
+	 /bZZLddvhsg2YuVHesKS59pgvFaWNn+cQWYTxvmxcJfz6DmXOktaOt26ICnwcpDtsS
+	 YpnaXVSWzqhK9NJ6zuWA7PseFkqlipWI+qqGLJ3F4LXgWPA0FHlGPQKFWI7fEUcITN
+	 SKNoOYZZeshnjWqsNJ9lLJCwDoD5yr/0zCi40WedquYkYYkM5x1uzOREBdn8DQ6dpc
+	 R98phHuPPu9mg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1C43654A0C;
+	Thu, 17 Dec 2026 03:55:34 +0000 (UTC)
+From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
+To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
+ Mikulas Patocka <mpatocka@redhat.com>, 
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH] dm-crypt: serialize key manipulation, table status, and
+ suspend/resume
+Date: Thu, 17 Dec 2026 11:55:32 +0800
+Message-ID: <20261217035532.382-1-luob87709@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -114,24 +91,191 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797479732; l=5665;
+ i=luob87709@gmail.com; h=from:subject:message-id;
+ bh=Sd5s9AEFRC1x9r0uKjmDHnEw4cAdhF7HCL5WuFt5quk=;
+ b=ShN/8ERAvfqr/Dh1L9Bt2liJiVGCBLmyv9WRgjMdMdH8TXbOwPcbQSYqvBPbkwBhC5VxpUaQT
+ TAuF4WuVv5qA1pK+bhc5M4VYsvRjSr2IUIlrLmPxa95Pqp68LlpJb16
+X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
+ pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
+X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
+ auth_id=1739
+X-Original-From: Bin Luo <luob87709@gmail.com>
+Reply-To: luob87709@gmail.com
 
-On Wed, Dec 16, 2026 at 03:35:41PM +0100, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 7.3.10 release.
+From: Bin Luo <luob87709@gmail.com>
 
-Built and booted on a Raspberry Pi 5 (arm64, 16K pages): the Raspberry
-Pi rpi-7.3.y tree at 7.3.9 with patch-7.3.10-rc1 on top (three hunks
-resolved by hand against the Pi tree's own changes, in ahci.c, gpiolib.c
-and mmc/core/sd.c). No new warnings in the build, nothing in dmesg.
+Device-mapper delivers DM_TARGET_MSG (target_message()) and
+DM_TABLE_STATUS (table_status()) under the live table's SRCU read lock
+without mutual exclusion.  In dm-crypt, crypt_message() invokes
+crypt_set_key() and crypt_wipe_key() without synchronization, which
+free and replace cc->key_string via kfree_sensitive(), overwrite cc->key
+and cipher tfm keys, and toggle DM_CRYPT_KEY_VALID.  Meanwhile,
+crypt_status(STATUSTYPE_TABLE) reads cc->key_string and cc->key locklessly,
+and crypt_postsuspend()/crypt_preresume()/crypt_resume() inspect or toggle
+DM_CRYPT_SUSPENDED and DM_CRYPT_KEY_VALID without serialization.
 
-On this bench:
-- cdc-acm: the CH347F MISSING_CAP_BRK quirk works from the stock module
-  (BREAK on all four ports of two CH347Fs, a CH583 taken out of its
-  application by it, no probe error on the vendor interface).
-- Bluetooth: our hardware test of the advertising-set fixes on a
-  single-set controller passes 5 of 5; mgmt-tester 507 of 518, with
-  /sys/module/bluetooth/refcnt flat across the run (the sk reference
-  fix); the failures are in Read Ext Controller Info and LL Privacy,
-  where this mgmt-tester (BlueZ master) also fails cases on 7.4-rc2.
+Concurrent DM_TARGET_MSG ("key set" / "key wipe") and DM_TABLE_STATUS
+ioctls on a suspended dm-crypt target therefore race on cc->key_string
+and cc->key, triggering a slab-use-after-free / double-free:
 
-Tested-by: Weihong Guan <weihong.guan@gmail.com>
+  BUG: KASAN: slab-use-after-free in kfree_sensitive+0xe/0x50
+  Read of size 1 at addr ffff88800d936380 by task dmcrypt_key_rac/100
+  Call Trace:
+   ksize+0x1c/0x130
+   kfree_sensitive+0xe/0x50
+   crypt_message+0x1e0/0x520
+   target_message+0x4fc/0x6a0
+   ctl_ioctl+0x362/0xa10
+  Allocated by task 98:
+   kstrdup+0x35/0x90
+   crypt_set_key+0x2ba/0x640
+   crypt_message+0x30e/0x520
+  Freed by task 99:
+   kfree+0x303/0x530
+   crypt_message+0x1e0/0x520
+
+Add a per-target mutex (cc->key_lock), initialized before the first error
+path in crypt_ctr() and destroyed in crypt_dtr(), to serialize key
+manipulation in crypt_message(), key/key_string formatting in
+crypt_status(STATUSTYPE_TABLE), and state transitions in
+crypt_postsuspend(), crypt_preresume(), and crypt_resume().
+
+Fixes: c538f6ec9f56 ("dm crypt: add ability to use keys from the kernel key retention service")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ drivers/md/dm-crypt.c | 33 ++++++++++++++++++++++++++++-----
+ 1 file changed, 28 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
+index 02038a9..237c9e3 100644
+--- a/drivers/md/dm-crypt.c
++++ b/drivers/md/dm-crypt.c
+@@ -232,6 +232,7 @@ struct crypt_config {
+ 
+ 	struct bio_set bs;
+ 	struct mutex bio_alloc_lock;
++	struct mutex key_lock; /* serializes key ops, status, suspend/resume */
+ 
+ 	u8 *authenc_key; /* space for keys in authenc() format (if used) */
+ 	u8 key[] __counted_by(key_size);
+@@ -2755,6 +2756,7 @@ static void crypt_dtr(struct dm_target *ti)
+ 	kfree_sensitive(cc->authenc_key);
+ 
+ 	mutex_destroy(&cc->bio_alloc_lock);
++	mutex_destroy(&cc->key_lock);
+ 
+ 	/* Must zero key material before freeing */
+ 	kfree_sensitive(cc);
+@@ -3241,6 +3243,8 @@ static int crypt_ctr(struct dm_target *ti, unsigned int argc, char **argv)
+ 		return ret;
+ 	}
+ 
++	mutex_init(&cc->key_lock);
++
+ 	cc->key_size = key_size;
+ 	cc->sector_size = (1 << SECTOR_SHIFT);
+ 	cc->sector_shift = 0;
+@@ -3548,6 +3552,7 @@ static void crypt_status(struct dm_target *ti, status_type_t type,
+ 	case STATUSTYPE_TABLE:
+ 		DMEMIT("%s ", cc->cipher_string);
+ 
++		mutex_lock(&cc->key_lock);
+ 		if (cc->key_size > 0) {
+ 			if (cc->key_string)
+ 				DMEMIT(":%u:%s", cc->key_size, cc->key_string);
+@@ -3559,6 +3564,7 @@ static void crypt_status(struct dm_target *ti, status_type_t type,
+ 			}
+ 		} else
+ 			DMEMIT("-");
++		mutex_unlock(&cc->key_lock);
+ 
+ 		DMEMIT(" %llu %s %llu", (unsigned long long)cc->iv_offset,
+ 				cc->dev->name, (unsigned long long)cc->start);
+@@ -3633,26 +3639,33 @@ static void crypt_postsuspend(struct dm_target *ti)
+ {
+ 	struct crypt_config *cc = ti->private;
+ 
++	mutex_lock(&cc->key_lock);
+ 	set_bit(DM_CRYPT_SUSPENDED, &cc->flags);
++	mutex_unlock(&cc->key_lock);
+ }
+ 
+ static int crypt_preresume(struct dm_target *ti)
+ {
+ 	struct crypt_config *cc = ti->private;
++	int ret = 0;
+ 
++	mutex_lock(&cc->key_lock);
+ 	if (!test_bit(DM_CRYPT_KEY_VALID, &cc->flags)) {
+ 		DMERR("aborting resume - crypt key is not set.");
+-		return -EAGAIN;
++		ret = -EAGAIN;
+ 	}
++	mutex_unlock(&cc->key_lock);
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static void crypt_resume(struct dm_target *ti)
+ {
+ 	struct crypt_config *cc = ti->private;
+ 
++	mutex_lock(&cc->key_lock);
+ 	clear_bit(DM_CRYPT_SUSPENDED, &cc->flags);
++	mutex_unlock(&cc->key_lock);
+ }
+ 
+ /* Message interface
+@@ -3669,7 +3682,9 @@ static int crypt_message(struct dm_target *ti, unsigned int argc, char **argv,
+ 		goto error;
+ 
+ 	if (!strcasecmp(argv[0], "key")) {
++		mutex_lock(&cc->key_lock);
+ 		if (!test_bit(DM_CRYPT_SUSPENDED, &cc->flags)) {
++			mutex_unlock(&cc->key_lock);
+ 			DMWARN("not suspended during key manipulation.");
+ 			return -EINVAL;
+ 		}
+@@ -3677,22 +3692,30 @@ static int crypt_message(struct dm_target *ti, unsigned int argc, char **argv,
+ 			/* The key size may not be changed. */
+ 			key_size = get_key_size(&argv[2]);
+ 			if (key_size < 0 || cc->key_size != key_size) {
++				mutex_unlock(&cc->key_lock);
+ 				memzero_explicit(argv[2], strlen(argv[2]));
+ 				return -EINVAL;
+ 			}
+ 
+ 			ret = crypt_set_key(cc, argv[2]);
+-			if (ret)
++			if (ret) {
++				mutex_unlock(&cc->key_lock);
+ 				return ret;
++			}
+ 			if (cc->iv_gen_ops && cc->iv_gen_ops->init)
+ 				ret = cc->iv_gen_ops->init(cc);
+ 			/* wipe the kernel key payload copy */
+ 			if (cc->key_string)
+ 				memzero_explicit(cc->key, cc->key_size);
++			mutex_unlock(&cc->key_lock);
++			return ret;
++		}
++		if (argc == 2 && !strcasecmp(argv[1], "wipe")) {
++			ret = crypt_wipe_key(cc);
++			mutex_unlock(&cc->key_lock);
+ 			return ret;
+ 		}
+-		if (argc == 2 && !strcasecmp(argv[1], "wipe"))
+-			return crypt_wipe_key(cc);
++		mutex_unlock(&cc->key_lock);
+ 	}
+ 
+ error:
+-- 
+2.43.0
+
+
+
