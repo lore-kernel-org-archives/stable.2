@@ -1,86 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509993;
-	b=mGELwdPqIoOggQ7875SwKPFcDAYPeTDFAP+Grk7DzCKfvTzw+Fkgx2cZkF2Ej+yZlGnC
-	 tx333GO3v6qFeg4hjHMOFm32cWka3BlggAE9RHtB9cBC30FdjT9anGSvTq4a0gjMASQj5
-	 akJ/V7kf7dqgw/49FDTfNHJRmRlLZw6D2jhoQFHL7EmbZDfLXdWskQG+zqAgD8jtIvNcu
-	 LLPxqB7JhPtCB3bkqe0O5MJsFNnE7mpfD05v0I6HZqwazyxonUNkbkAaXzwR6GIaq8pFx
-	 sAjug5JrE+DI7byZaPZftlUNIgE69oY9bEZ/7vNkkmz+Ki9mLrt4TO3m5g7mAh2aTkw==
+	t=1797510088;
+	b=Ln5DzJjMAW5NkKrLW9CbRIn0+odUS87S/PEl9pFuQWQksKSqbc+F6tbVb1M3uKfmGO8t
+	 h3WnT8KeSR6bCUlABpJIYjvwVBnJTbIJps1CNWALMS4UfVzJrrIVak5lNJ2ctaJFzCuFq
+	 St6qiQrc8T/AHa34Cw89giWqC482X6/BOlsItyEahoyW6Gw/3/RlWL1SKhDJnUt47GPHl
+	 UjKSkUZJHSJ5Tc76qaLsrmMPXJdjKRtAeT8PPnm0CASRzS4Rc6BdPB2Y3YzGTwpDrHcrJ
+	 im8Cf8e/ZoQAnX/wvuOMN+oo7BvZKCXA/r7pT3GeiQ1qSuKHIwBnI1Z6vGbGYIovLdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509993;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Provags-ID:
-	 X-Spam-Flag:UI-OutboundReport;
-	bh=XyYa/5o1BVnG95sXQMUUmQWs9qcFZ5XsX2tu8t8WijE=;
-	b=Qd7BICmIgQnOuf8kB1ikTK1n4Uxu0dwsdvLueJqL2g5eUZVrMI5HGjcEHid0u4IjDgHf
-	 fgAndM98MXUZB/rM1BrMfxpsfI+kopwaNDDYao8t7j46+yVhiptPvkaK1Avebv6YbGOCK
-	 NB8B7ns83WlHne2hh29nf0PwvWv2sMktUbT6wK3OejoHM3v2E7B4asFvFeO7+HxR6RstJ
-	 mZ3vIA/0FT9nEPi0nxeuTUnk9wa2hcvSYUzzbbZmbYyIUU2hx9/AU0n/HTnkqWgUlfNuN
-	 AoW7P+Dsow0cfZ7wNIUdn3KAA1pgGOX6jNMDc9Q5VcEj0D5PXZbEeZXoduAKHiecvrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510088;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
+	 X-Spam-Flag:X-Spam-Level;
+	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
+	b=omYJCgCOSKik7Bksfjx1V7OB9D3nL3VFbvf4XEtI5f9SNRZZpw9BjIqbJGZ2rIFmYrEJ
+	 q+bmDUGbgeUl5VQ8iFbhPlxGFyPdD8HyF/1sH9nSuY96FFRgB6S5RFPsDY+s0KTHeCxId
+	 8518LdLmT0jWQ6OJcPypmhKRwzbb+bIFf0yQbSCad9BZilq1TkCDOTRu8ZBOpAkrVKASk
+	 WiNBDmeUoE5ay1ZK4cXs7W+UqBTismLWzRAWYT3m6/jM1eRUUpgoHhHAt98M82hUq6fYQ
+	 3ZWiOm2xrR+UKfl5d2HZMmJiFKZyzMBa+C6sXYxHvzC9uh4q3lSnvTiZ+s94rHTCUIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucasjacques.com;
-	spf=pass smtp.mailfrom=lucasjacques.com;
-	dkim=pass header.d=lucasjacques.com header.i=contact@lucasjacques.com header.a=rsa-sha256 header.s=s1-ionos header.b=MJHsl5TE;
-	arc=none smtp.remote-ip=212.227.126.133
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.133])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=I00V8zVX;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h38Ot4QN;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=I00V8zVX;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h38Ot4QN;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474FE606A33C
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:19:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 474FE606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucasjacques.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucasjacques.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441DA606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:21:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 441DA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lucasjacques.com header.i=contact@lucasjacques.com header.a=rsa-sha256 header.s=s1-ionos header.b=MJHsl5TE
-DKIM2-Signature:  i=1; m=1; t=1797509990;
- mf=PGNvbnRhY3RAbHVjYXNqYWNxdWVzLmNvbT4=;
- rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
- d=lucasjacques.com;
- s=s1-ionos:rsa-sha256:oSxT0Y3dkShXtGagi0s8JpMSvwEg
-   Ax5Q4i9KeArTmEdYgs4NR8OHvVktW5iXCs8j/HYYgLkIxiGBH1zcuy71g0OSZfZjGiURWhVjjZk
-   iHLWp0cE12+k/xARWOZBSOB+HIa1mzN/gDkVybWXSFvUhQMH4+WBMBdatgikAg8RvFik+n/Mg31
-   /q0V0GL6jB/1cUhUo+QdF6f1kF53DDPV1OQNYkM2WmhaNx6Z43UxwdcZcVxSkUCByXgbg2RbxGT
-   3rfhlB5dzDuqg4nGC+osK+UEdpXFuwpoAeKZunoFuH9lXuuvf2bmamT2zpm5UmDZsmmDqIe1+Fo
-   A/LdlFCKtCOiRg==;
-Message-Instance:  m=1;
- h=sha256:
-   XdHuf8+5oO1pU7mYbl6/dVe+/5OyLiXPkJGP8FZxsLo=:
-   Alz8IAtRJWOBq40j2zON5lN2miVaVn1iE/qa4o/+r9U=,
-  sha512:
-   kbvWC1J2QYnwcIGb0v0rlGd8CTNvuEWXalU/xr+X6cSyTyx/CiCsI3BdnPl1BvWMkvTkhE5DT/EolhaU0x3KZg==:
-   YWp5sg/18bYDKYuV6Lhm28RhLgZ4LRToAMpeu+ET4w4fIBHZ6/oYlDlR9Il9+vWoC2ps7bX4oESndzh2VllExg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucasjacques.com;
-	s=s1-ionos; t=1797509973; x=1798114773; i=contact@lucasjacques.com;
-	bh=XyYa/5o1BVnG95sXQMUUmQWs9qcFZ5XsX2tu8t8WijE=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=MJHsl5TEHGCuCi5w5QxZ1G5U3NmG2zwcYFEKzX9L5yEVzX/uHaFbwVIjaTuNCfEw
-	 Z4HRyu8H/LIHPGRGR9kSmEhBXjVPlQPsA+R+InHktrIh/AZjN9h8jmJyElMBTNpnM
-	 s1Gt0ZPIjseFwwSkiGnhiePLYU3FAy4zDZRXRI8zvO8bj4PJKsI+vPK/lg73lOrFg
-	 ZGG2yj6Cu1rtt7hmqZ/ZBk/inpq+6u5WnFadoyVGQ9buLP/5xfX/Q7UXp9ytqblGQ
-	 MWbYMrVlGCZrU1/04vCOFGXHVlDPGFyp58WEpzsSsspApJvUk2sEfW41Bjq4l6EBS
-	 FzFIRzAt+Cgu+qEAwQ==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue009
- [213.165.67.103]) with ESMTPSA (Nemesis) id 1Mwfj0-1yanU72eHi-00qrJS; Thu, 17
- Dec 2026 13:19:33 +0100
-From: Lucas Jacques <contact@lucasjacques.com>
-To: axboe@kernel.dk
-Cc: tj@kernel.org,
-	josef@bacik.io,
-	cgroups@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Lucas Jacques <contact@lucasjacques.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] blk-throttle: read jiffies once in throtl_trim_slice()
-Date: Thu, 17 Dec 2026 13:19:29 +0100
-Message-ID: <20261217121929.33229-1-contact@lucasjacques.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=I00V8zVX;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h38Ot4QN;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=I00V8zVX;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h38Ot4QN
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 040F2221BA;
+	Thu, 17 Dec 2026 12:21:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797510077; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
+	b=I00V8zVXnjvLmkdzBHacS5Q/rsUt+B1do77rBdP5mPik12T3JFpcAsKIu8yTciHhIflaTa
+	G64cAmWJPqraSOP4yislxGXUYDLyi3OH1xzFXhiseEa0iL5fxDTyXcTg1MoybbJ2iKdApO
+	u4dEoYXm5tDY4RtXg1sw6yK8O3hPRfw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797510077;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
+	b=h38Ot4QNTzz9Vt/69tHnDacyGpceYl1ZGbQ7BM8IQ+y/nDhyx3ZEtXh2mjjGShR7L1AbKq
+	4jz4UZR14jwN7rBg==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797510077; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
+	b=I00V8zVXnjvLmkdzBHacS5Q/rsUt+B1do77rBdP5mPik12T3JFpcAsKIu8yTciHhIflaTa
+	G64cAmWJPqraSOP4yislxGXUYDLyi3OH1xzFXhiseEa0iL5fxDTyXcTg1MoybbJ2iKdApO
+	u4dEoYXm5tDY4RtXg1sw6yK8O3hPRfw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797510077;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
+	b=h38Ot4QNTzz9Vt/69tHnDacyGpceYl1ZGbQ7BM8IQ+y/nDhyx3ZEtXh2mjjGShR7L1AbKq
+	4jz4UZR14jwN7rBg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 230061348F;
+	Thu, 17 Dec 2026 12:21:16 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id l2QbA7zTI2stFwAAD6G6ig
+	(envelope-from <fmancera@suse.de>); Thu, 17 Dec 2026 12:21:16 +0000
+Message-ID: <6c4cab49-321f-4166-8ef8-a33fba59e8e6@suse.de>
+Date: Thu, 17 Dec 2026 13:19:39 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,135 +106,102 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:ervjw+//Je9Bwi+8l0ERsS63En/qsoEEVwTIAqq9kRTnWjutdnh
- QonSvee5eyvAwk6AYiik76whv3ccPPXuQioRKlUYv0qp1zL6rLFBb486yBFlbrsg5uORJnd
- iUON4YdldlvRCjtriyCVALztyyEXnpinVXf8nd5KovspkQcHJVKiR6sQxGL7BTyvOCu6gfP
- 3HnzMWKi2LS1W2VhU4SNw==
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2] vxlan: fix NULL deref when joining a group without
+ a socket
+To: Wentao Luo <luowentao077@gmail.com>, netdev@vger.kernel.org,
+ Jiri Benc <jbenc@redhat.com>
+Cc: Wen Gu <guwen@linux.alibaba.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>,
+ Antonio Quartulli <antonio@openvpn.net>, ecree.xilinx@gmail.com,
+ stable@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
+Content-Language: en-US
+From: Fernando Fernandez Mancera <fmancera@suse.de>
+In-Reply-To: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Spamd-Result: default: False [-11.79 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	RCVD_TLS_ALL(0.00)[];
+	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[14];
+	TAGGED_RCPT(0.00)[netdev];
+	MID_RHS_MATCH_FROM(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[linux.alibaba.com,lunn.ch,davemloft.net,kernel.org,redhat.com,google.com,openvpn.net,gmail.com,vger.kernel.org];
+	FREEMAIL_TO(0.00)[gmail.com,vger.kernel.org,redhat.com];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
+X-Spam-Score: -11.79
 X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:bcLDmvpftLE=;+TPLnrVgWxA56+F1dyNnZMwWyeO
- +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
- D6NqZJOqw5I2ZfHZGwxEGjDiBtlYwFY=
+X-Spam-Level: 
 
-throtl_trim_slice() reads jiffies twice: once to set slice_end and once
-to compute how far slice_start advances. If the CPU stalls between the
-two reads, slice_start can pass slice_end, and the next trim of that
-group hits:
+On 12/16/26 1:23 PM, Wentao Luo wrote:
+> vxlan_nl2conf() and vxlan_dev_configure() allow combining
+> IFLA_VXLAN_COLLECT_METADATA with an IPv6 multicast group (e.g.
+> "external group ff05::1"), even without vnifilter. Before commit
+> d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter"),
+> vxlan_sock_add() failed with -EAFNOSUPPORT under ipv6.disable=1 before
+> vxlan_open() could join the group. Since then, vxlan_sock_add() ignores
+> -EAFNOSUPPORT on the IPv6 socket, creates the IPv4 socket, and returns 0
+> with vn6_sock NULL; vxlan_open() then proceeds to vxlan_multicast_join()
+> -> vxlan_igmp_join() and dereferences vn6_sock.
+> 
+> The same crash is also reached on an external vnifilter device when
+> adding an IPv6 multicast group while the device is up:
+> 
+>    BUG: KASAN: null-ptr-deref in vxlan_igmp_join+0xb8/0x18c
+>    Read of size 8 at addr 0000000000000010 by task bridge/729
+>    Call trace:
+>     show_stack+0x18/0x24 (C)
+>     dump_stack_lvl+0x78/0x90
+>     print_report+0x468/0x5cc
+>     kasan_report+0xa4/0xf0
+>     __asan_load8+0x7c/0xd0
+>     vxlan_igmp_join+0xb8/0x18c
+>     vxlan_vni_update_group+0x2b4/0x390
+>     vxlan_process_vni_filter+0xfe0/0x1750
+>     vxlan_vnifilter_process+0x218/0x270
+>     rtnetlink_rcv_msg+0x1ec/0x514
+>     netlink_rcv_skb+0xc0/0x1f0
+>     rtnetlink_rcv+0x18/0x24
+>     netlink_unicast+0x4b8/0x558
+>     netlink_sendmsg+0x2b8/0x584
+>     ...
+> 
+> Return -EAFNOSUPPORT from vxlan_igmp_join() when the socket for the
+> address family is NULL, and return 0 from vxlan_igmp_leave() since
+> there is no membership to drop.
+> 
+> Note that vxlan_igmp_leave() can still be reached with vn6_sock NULL
+> after a failed join: vxlan_multicast_join_vnigrp() runs its rollback
+> loop when the first join fails (vgood is NULL), and
+> vxlan_vni_update_group() stores vninode->remote_ip before joining so a
+> subsequent stop, delete, or group update calls vxlan_igmp_leave().
+> Returning 0 lets those callers continue instead of aborting on a missing
+> socket.
+> 
+> Fixes: d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wentao Luo <luowentao077@gmail.com>
 
-  BUG_ON(time_before(tg->slice_end[rw], tg->slice_start[rw]));
+Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
 
-On bare metal the window is a few instructions, but a guest vCPU can be
-descheduled by the host right there. We hit this three times on a KVM
-guest running 6.12.12, where any parent of an io.max limited cgroup can
-trigger it, with slice_start 1-2 jiffies past slice_end in the oops
-registers:
-
-  kernel BUG at block/blk-throttle.c:585!
-  RIP: 0010:throtl_trim_slice+0x2c6/0x370
-  Call Trace:
-   __blk_throtl_bio
-   submit_bio_noacct
-   bio_submit_split
-   blk_mq_submit_bio
-   blk_throtl_dispatch_work_fn
-
-Current kernels need a longer stall, more than two 100ms slices, and only
-a group without an iops limit trimming for a BIO_BPS_THROTTLED bio skips
-the slice update that would repair it, but the BUG_ON is still reachable.
-
-Read jiffies once and use it for both computations.
-
-Developed with an AI coding assistant (Claude Code, Anthropic), which
-analysed the crash and wrote this fix and a reproducer; I reviewed both.
-
-Fixes: d1ae8ffdfaa1 ("blk-throttle: Trim/adjust slice_end once a bio has b=
-een dispatched")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lucas Jacques <contact@lucasjacques.com>
-=2D--
-
-Notes:
-    Reproducer: block/for-7.5/block plus a test-only mdelay(500) after
-    throtl_set_slice_end(), in a 4-vCPU QEMU guest, with a parent cgroup
-    limited by wiops, a child limited by wbps, and 1M O_DIRECT writes from
-    the child to null_blk with max_sectors_kb=3D64. Without this patch the
-    first delay hits the BUG_ON (blk-throttle.c:666); with it, 96 delays
-    pass and the writes complete.
-
- block/blk-throttle.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/block/blk-throttle.c b/block/blk-throttle.c
-index 78a2c6aca5f..39f1175430c 100644
-=2D-- a/block/blk-throttle.c
-+++ b/block/blk-throttle.c
-@@ -658,7 +658,7 @@ static int throtl_trim_iops(struct throtl_grp *tg, boo=
-l rw,
- /* Trim the used slices and adjust slice start accordingly */
- static inline void throtl_trim_slice(struct throtl_grp *tg, bool rw)
- {
--	unsigned long time_elapsed;
-+	unsigned long time_elapsed, now;
- 	long long bytes_trim;
- 	int io_trim;
-=20
-@@ -679,10 +679,10 @@ static inline void throtl_trim_slice(struct throtl_g=
-rp *tg, bool rw)
- 	 * sooner, then we need to reduce slice_end. A high bogus slice_end
- 	 * is bad because it does not allow new slice to start.
- 	 */
--	throtl_set_slice_end(tg, rw, jiffies + DFL_THROTL_SLICE);
-+	now =3D jiffies;
-+	throtl_set_slice_end(tg, rw, now + DFL_THROTL_SLICE);
-=20
--	time_elapsed =3D rounddown(jiffies - tg->slice_start[rw],
--				 DFL_THROTL_SLICE);
-+	time_elapsed =3D rounddown(now - tg->slice_start[rw], DFL_THROTL_SLICE);
- 	/* Don't trim slice until at least 2 slices are used */
- 	if (time_elapsed < DFL_THROTL_SLICE * 2)
- 		return;
-
-base-commit: f0d3edf210feb89bd99a8c27e64fb0e1a73ae1de
-=2D-=20
-2.54.0 (Apple Git-157)
-
+Thanks!
