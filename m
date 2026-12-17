@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797483545;
-	b=4eABC8tg5QfCSq6+uIOrCArz9wJGOL5fv/vdyslGijYOSFf/Tq1jo8GnQqPBfYTWWpqR
-	 t0aXoA1Fv2eHE/PK05ab05trW6oRn3MXMzJ3Oy3YJQNM1e/M3wfgC+ZCx7oaOyAgMFg5k
-	 iICQPM2DSDYR5+IgZK6VlD8BE8UtCaCa2TQ+4HnXuapMVGP5WyU6dod9IXMr0HhaXJmQx
-	 qUMU5KW6Inf1AuDi0eyy0QSngK2o8N3Vtreo+a2yUiTnETSCjKELulCKGCSlN3MPoXlfA
-	 U8+AS2acIALKrw0QdSHlJMN1z76BGLkvDQ2sziI8zhHSc1IxGIi8PVUW5g7SuBHzS4g==
+	t=1797483546;
+	b=oTi5qnSdmzHgMtB82lxKelwi7YpmYgvqS+zDTyyxfGmNft/GSuhObI4s79OLKeo/1o9O
+	 zoXFzbsIBjhPtoZIDGgkCOtGtGWigv5XJExK+OAW393uJZqJQ8mlfCJoq7xlMaNA5/vFa
+	 KfJxo/nrehzNyvGmfGDKLFPqc50mWOGXS3v9NKKnKBqT7owV6e0xGau0qKrldjgeBhPzL
+	 FwCGQT5Zhf25p2NQ2I0JPwkg8LtwKV2TVPooQkkLAi9SMi7vqHTagTf8BUXQAPyhwkhI/
+	 JpAlRG8PnLnO3CoLmG1KQqhX7oylQy53g+DeZGKi8xZbuFwJrCimthMLU9jdjqWiAqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797483545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797483546;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=PNtBLvKpBuzk2U2RoMRYDuTLNEFXyIiQJ7ufoxuvuqg=;
-	b=0n5e9ePErFT2kDMRQ/KeVUxqAS5zQzEPej2TK6MWvHdGANjHGapqYNJ8lOhDr0neOZKI
-	 68+uUPykBXDQurds2vSlYDjs2KrvX0GqnALWg6i1Z1mw3AVVVjcAVaGA9tcDE0/1JqNn4
-	 aqNmq3S9rzh+IAd/1bQxBQE+9Tg94rr200GqSgwpoRq514VOMcLfoKacPY7mMDitnhFEw
-	 wVsdoePE8Xo7PfVaveKdDvgIiP8bLkkHuDupyyJYPzffBWdlg10HeoCSdoZk5EJmV5zF9
-	 vPFq4mzycvohNe7G1Zz9a1xdzcJA9dcBFjwl2oYOSkKceDmvowBu++5pKFhz6DtshxQ==
+	bh=8shaSAkCQuF4ou4tAeNCDNfGzylUGarOLAYrtdsYNiY=;
+	b=SXDBkX3xZxu5nbnSo7/7WuBGurAp+JE+f37YNObc4qpKWiQzW1lFpX0X4lsrbTq08l5u
+	 2DGfRCEgmsTtOS41NUHNrxjG271wrR6Gd8cdE9JkIuyLBV3TdL8dkLVR9GfJW6XJ4bXCc
+	 P14oLxH4KYfxgyoyTLNyGhudHXQPlAyTeGz9Qr1ePpDpglgjABZ5WUTAmXF9pHlQrk6/S
+	 +fNTIszhnxoaPKB7x0HGk1k3cknf5hcZ8b/v5TnLRoyvTZ0MGUn2k0UVJxKsM3nIfA0Aj
+	 n9j+EuG5/l0njrFaOseqQYlTqFAjPQuunHqpyrdYmw6LTUSKMxe+yCY3RAeAAMmPYYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKDwa4uU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMiRqbKj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D149606A31D;
-	Thu, 17 Dec 2026 04:59:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 670DE606A32D;
+	Thu, 17 Dec 2026 04:59:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IKDwa4uU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3602C1F00936;
-	Thu, 17 Dec 2026 04:59:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CMiRqbKj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78D461F01564;
+	Thu, 17 Dec 2026 04:59:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797483544;
-	bh=PNtBLvKpBuzk2U2RoMRYDuTLNEFXyIiQJ7ufoxuvuqg=;
+	s=k20260515; t=1797483546;
+	bh=8shaSAkCQuF4ou4tAeNCDNfGzylUGarOLAYrtdsYNiY=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IKDwa4uUq/9NtIbhnlf1zLOwCsV1Zo0vDsruoYjukX4NOo5Icgn6IWJAmqb/yFGm+
-	 icc7gdhOuJyglA0rNrIBh3xSX+zZg4aSr1aU4S2V9DqVxXlivKyPvzticasR2O4nO6
-	 syOfBUr1C90gdctqjK84kSfpiEiW2A02ygalDbzsR6dygY8UgL5iDeRr1n/yhHUl58
-	 VNx2ji5VQ2lLj5N0pFzg4jctaaEobfCB+KX+HbmMs6A7tyAfr1XOH01/LvR0CX21Yn
-	 Ia9PzB3dv35n+aQivYE/at6BB7QHajU0LagWb5V6xFkXES8XCHOBz3qH7yTXtfIYiD
-	 UrKNZnFxglU1Q==
-Subject:
- Re: [PATCH v11 05/15] can: peak_usb: harden channel handling in PCAN-USB FD
+	b=CMiRqbKjebtH90yJwXFrGbjf/FJOF0ZcrP/p1HiFI0e6tmsGtRLN8BirS7Z5O9ntP
+	 GWMUgfjKqT1El27LUVJ1+OwfIi5nWNfD00NgIJu0tcZOjWSrCzFyfO5ckGkVA1qwVU
+	 ScSQ5o827u4AE6B9UnOF6XaBiM4sBQEnN4wj/CissfE+X/fQwwzXZYArKrN8Fe6te2
+	 eJmbz4GZmIMDt3eAGEvv9n7fp0XfujaOXDSJsNs7oaDlYrHKf0kB96z9bxowelm1R+
+	 iVSFwHbsixZ0M1cZo5ECNJsqFQ5bms+uP91EdNcEShV7k++dVMw4g9b2Suxak7vLcr
+	 /eLAE45oiesww==
+Subject: Re: [PATCH v11 07/15] can: peak_usb: reject records for unset
+ channels in PCAN-USB Pro
 From: netdev-bot+sashiko@kernel.org
 To: s.grosjean@peak-system.fr
 Cc: mkl@pengutronix.de, mailhol@kernel.org, wg@grandegger.com,
@@ -49,11 +49,11 @@ Cc: mkl@pengutronix.de, mailhol@kernel.org, wg@grandegger.com,
  linux-kernel@vger.kernel.org, tristmd@gmail.com, tristan@talencesecurity.com,
  stefangun@pm.me, joasantonio108@gmail.com, stable@vger.kernel.org,
  kuba@kernel.org
-Date: Thu, 17 Dec 2026 04:59:03 +0000
-Message-ID: <179748354374.3144.10339155198450567333@kernel.org>
-In-Reply-To: <20261215-canfd_check_channel_idx-v11-5-f90986b7ff65@peak-system.fr>
-References: <20261215-canfd_check_channel_idx-v11-5-f90986b7ff65@peak-system.fr>
-X-sashiko-severity: Low
+Date: Thu, 17 Dec 2026 04:59:05 +0000
+Message-ID: <179748354507.3144.3195060162573549284@kernel.org>
+In-Reply-To: <20261215-canfd_check_channel_idx-v11-7-f90986b7ff65@peak-system.fr>
+References: <20261215-canfd_check_channel_idx-v11-7-f90986b7ff65@peak-system.fr>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -66,236 +66,141 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] can: peak_usb: spurious netdev_err() on -EPERM in
-  peak_usb_read_bulk_callback()
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Pre-existing issues:
-- [High] In peak_usb_create_dev()
-  (drivers/net/can/usb/peak_usb/pcan_usb_core.c) at this commit, the…
-- [High] At this commit, if pcan_usb_fd_init() fails for channel 0 after
-  allocating usb_if (e.g. pcan_usb_fd_drv_loaded() fails), its…
-- [Medium] PCAN-USB Pro decoders (pcan_usb_pro_handle_canmsg(),
-  pcan_usb_pro_handle_error() in…
+- [Medium] The commit says it "does not depend on the rest of the series,
+  so that it can be backported alone" (Cc: stable).
 
 --
 
-can: peak_usb: harden channel handling in PCAN-USB FD
+can: peak_usb: reject records for unset channels in PCAN-USB Pro
 
-This patch makes the PCAN-USB FD decoders check the record channel number
-against the adapter's ctrl_count, and reject records for empty dev[] slots.
-It also clears the slot in pcan_usb_fd_free() and stops RX on the channel
-and its siblings before freeing them on the probe error path.
-peak_usb_disconnect() now stops RX on all channels before it unregisters
-any of them.
+With this patch, the PCAN-USB Pro decoders reject records whose channel
+slot in usb_if->dev[] is NULL. pcan_usb_pro_init() now publishes the slot
+with smp_store_release(), and pcan_usb_pro_free() clears it. The patch is
+tagged for stable and is described as backportable on its own.
 
-> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.c b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
-> index a1b17e1e6fea6..f5c39b43b0fa1 100644
-> --- a/drivers/net/can/usb/peak_usb/pcan_usb_core.c
-> +++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+Link: https://lore.kernel.org/r/179713761751.3133.331873182762176585@kernel.org
+
+> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_pro.c b/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
+> index e38aee7834cef..9e2f48683a9d2 100644
+> --- a/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
+> +++ b/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
+> @@ -543,7 +543,12 @@ static int pcan_usb_pro_handle_canmsg(struct pcan_usb_pro_interface *usb_if,
+>  	if (ctrl_idx >= ARRAY_SIZE(usb_if->dev))
+>  		return -EINVAL;
+>  
+> -	dev = usb_if->dev[ctrl_idx];
+> +	dev = READ_ONCE(usb_if->dev[ctrl_idx]);
+> +
+> +	/* reject records for a channel that is not (or no longer) set up */
+> +	if (!dev)
+> +		return -EINVAL;
+> +
+>  	netdev = dev->netdev;
+>  
+>  	skb = alloc_can_skb(netdev, &can_frame);
 
 [ ... ]
 
-> @@ -1014,6 +1041,13 @@ static int peak_usb_create_dev(const struct peak_usb_adapter *peak_usb_adapter,
->  	return 0;
->  
->  adap_dev_free:
-> +	/* the whole interface is released when probing a channel fails:
-> +	 * stop RX on this channel, which may already be open, and on the
-> +	 * channels already created, since their RX URBs may carry records
-> +	 * for this one.
-> +	 */
-> +	peak_usb_stop_rx(dev);
+> @@ -981,6 +992,9 @@ static void pcan_usb_pro_exit(struct peak_usb_device *dev)
+>   */
+>  static void pcan_usb_pro_free(struct peak_usb_device *dev)
+>  {
+> +	/* clear this channel's slot: dev is going to be freed */
+> +	WRITE_ONCE(pcan_usb_pro_dev_if(dev)->dev[dev->ctrl_idx], NULL);
 > +
->  	if (dev->adapter->dev_free)
->  		dev->adapter->dev_free(dev);
->  
+>  	/* last device: can free pcan_usb_pro_interface object now */
+>  	if (!dev->prev_siblings && !dev->next_siblings)
+>  		kfree(pcan_usb_pro_dev_if(dev));
 
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch. The new
-comment says this channel "may already be open", but the error path still
-calls dev_free() before unregister_candev():
+[Severity: Medium]
+Is clearing the slot here enough when this patch is backported to stable
+by itself? The commit message says:
 
+  This patch does not depend on the rest of the series, so that it can be
+  backported alone.
+
+The WRITE_ONCE() only unpublishes the slot. It does not wait for a decoder
+that has already loaded the pointer. After dev_free() returns,
+peak_usb_create_dev() frees the channel with unregister_candev() and
+free_candev().
+
+In this tree, the peak_usb_stop_rx() call before dev_free() covers that:
+
+drivers/net/can/usb/peak_usb/pcan_usb_core.c:peak_usb_create_dev() {
+    ...
 adap_dev_free:
+	...
 	peak_usb_stop_rx(dev);
+
+	if (dev->adapter->dev_free)
+		dev->adapter->dev_free(dev);
+    ...
+}
+
+peak_usb_stop_rx() poisons the RX anchors of channel 1 and channel 0. It
+was added by "harden channel handling in PCAN-USB FD", which is not tagged
+for stable. Without that commit, the code looks like the baseline:
+
+drivers/net/can/usb/peak_usb/pcan_usb_core.c:peak_usb_create_dev() {
+    ...
+adap_dev_free:
 	if (dev->adapter->dev_free)
 		dev->adapter->dev_free(dev);
 
 lbl_unregister_candev:
 	unregister_candev(netdev);
+    ...
+lbl_free_candev:
+	free_candev(netdev);
+    ...
+}
 
-This applies to channel 0: a single-channel PCAN-USB FD or PCAN-Chip USB,
-or the first channel of a two-channel adapter. For that channel,
-pcan_usb_fd_free() finds no siblings and calls kfree() on
-pdev->cmd_buffer_addr and pdev->usb_if.
+In such a backport, a channel 0 RX completion could race with a channel 1
+probe that fails in dev_set_bus(dev, 0):
 
-register_candev() runs before dev_init(), so userspace may open the netdev
-during that window. If dev_set_bus(dev, 0) then fails, unregister_candev()
-closes the open device:
+channel 0 RX completion
+pcan_usb_pro_handle_canmsg()
+    dev = READ_ONCE(usb_if->dev[1]);   /* gets ch1 */
+    <preempted>
 
-unregister_candev()
-  peak_usb_ndo_stop()
-    pcan_usb_fd_stop()
-      reads and decrements pdev->usb_if->dev_opened_count
-      pcan_usb_fd_set_options() -> builds a command in cmd_buffer_addr
-    pcan_usb_fd_set_bus(dev, 0) -> builds a command in cmd_buffer_addr
+                         channel 1 probe failure
+                         peak_usb_create_dev()
+                             dev_free() -> pcan_usb_pro_free()
+                                 WRITE_ONCE(...->dev[1], NULL);
+                             unregister_candev(netdev);
+                             free_candev(netdev);
 
-Does this lead to a use-after-free of usb_if and the command buffer? The
-new peak_usb_stop_rx() call does not change this ndo_stop path.
+    netdev = dev->netdev;              /* ch1 already freed */
+    alloc_can_skb(netdev, ...);
+    netif_rx(skb);
 
-This appears to be fixed later in the series by "can: peak_usb: register
-the netdevs only once all channels are set up". That commit moves
-register_candev() into peak_usb_probe(), after all channels are created,
-and removes unregister_candev() from peak_usb_create_dev().
+pcan_usb_pro_handle_error() follows the same pattern and can also reach
+can_bus_off(netdev).
 
-[Severity: High]
-This is also a pre-existing issue and was not introduced by this patch. A
-dev_init() failure jumps past the new peak_usb_stop_rx() call:
+The synchronize_net() in unregister_netdevice_many_notify() only waits out
+completions that run in softirq or hardirq context. Host controllers
+without HCD_BH can give back URBs from task context.
 
-	if (dev->adapter->dev_init) {
-		err = dev->adapter->dev_init(dev);
-		if (err)
-			goto lbl_unregister_candev;
-	}
+vhci_hcd (USB/IP) is one example. It calls usb_hcd_giveback_urb() from its
+RX kthread, so the decoder can be preempted and runs outside any RCU
+read-side section. A remote USB/IP server could pose as a PCAN-USB Pro and
+fail the channel 1 control transfer to reach adap_dev_free.
 
-pcan_usb_fd_init() can fail for channel 0 after usb_if has been allocated,
-for example when pcan_usb_fd_drv_loaded() fails. Its error labels then free
-both objects without clearing pdev->usb_if:
-
-err_out_2:
-	kfree(pdev->cmd_buffer_addr);
-err_out_1:
-	kfree(pdev->usb_if);
-
-Suppose userspace opened can0 after register_candev() returned. Would its
-RX URBs keep running, with pcan_usb_fd_decode_buf() reading the freed
-usb_if until unregister_candev() closes the device? The later
-peak_usb_ndo_stop()->pcan_usb_fd_stop() call would also access the freed
-usb_if.
-
-The same later commit, "can: peak_usb: register the netdevs only once all
-channels are set up", seems to resolve this too. After it, no netdev is
-registered while dev_init() runs, and a dev_init() failure jumps to
-lbl_restore_intf_data.
-
-[ ... ]
-
-> diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
-> index 729d294f71e55..43c16e743c155 100644
-> --- a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
-> +++ b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
-
-[ ... ]
-
-> @@ -536,10 +537,16 @@ static int pcan_usb_fd_decode_canmsg(struct pcan_usb_fd_if *usb_if,
->  	struct sk_buff *skb;
->  	const u16 rx_msg_flags = le16_to_cpu(rm->flags);
->  
-> -	if (pucan_msg_get_channel(rm) >= ARRAY_SIZE(usb_if->dev))
-> -		return -ENOMEM;
-> +	/* Reject invalid channel numbers reported by the firmware */
-> +	if (pucan_msg_get_channel(rm) >= usb_if->adapter->ctrl_count)
-> +		return -EINVAL;
-> +
-> +	dev = READ_ONCE(usb_if->dev[pucan_msg_get_channel(rm)]);
-> +
-> +	/* reject records for a channel that is not (or no longer) set up */
-> +	if (!dev)
-> +		return -EINVAL;
->  
-> -	dev = usb_if->dev[pucan_msg_get_channel(rm)];
->  	netdev = dev->netdev;
-
-[Severity: Medium]
-This isn't a bug introduced by this patch, but the PCAN-USB Pro decoders in
-drivers/net/can/usb/peak_usb/pcan_usb_pro.c still use the old checks.
-pcan_usb_pro_handle_canmsg() and pcan_usb_pro_handle_error() check the
-index only against the array size, then dereference the slot without a
-NULL check:
-
-	if (ctrl_idx >= ARRAY_SIZE(usb_if->dev))
-		return -EINVAL;
-	...
-	netdev = usb_if->dev[ctrl_idx]->netdev;
-
-pcan_usb_pro_free() also never clears usb_if->dev[dev->ctrl_idx].
-
-Suppose channel 0 is open and a record for channel 1 arrives before
-channel 1's slot is set. Could that cause the same NULL pointer dereference
-in URB completion context? The bound itself is fine there, because
-ARRAY_SIZE(usb_if->dev) equals the Pro ctrl_count of 2.
-
-This looks like it is handled later in the series by "can: peak_usb:
-reject records for unset channels in PCAN-USB Pro". That commit adds
-READ_ONCE() and a NULL check to both decoders, publishes the slot with
-smp_store_release() in pcan_usb_pro_init(), and clears it with WRITE_ONCE()
-in pcan_usb_pro_free().
-
-[ ... ]
-
-> @@ -904,6 +908,29 @@ int pcan_get_ts_info(struct net_device *dev, struct kernel_ethtool_ts_info *info
->  	return 0;
->  }
->  
-> +/*
-> + * stop RX on dev and on all its previous siblings: clearing CONNECTED makes
-> + * peak_usb_ndo_open() fail, then poisoning the RX anchors waits for running
-> + * completion handlers and makes any later submission on them fail.
-> + *
-> + * peak_usb_ndo_open() runs under RTNL: clearing CONNECTED under RTNL ensures
-> + * that no ndo_open() is in progress (so no RX URB is anchored but not yet
-> + * submitted, which usb_poison_anchored_urbs() would busy-wait on) and that
-> + * any later one fails.
-> + */
-> +static void peak_usb_stop_rx(struct peak_usb_device *dev)
-> +{
-> +	struct peak_usb_device *d;
-> +
-> +	rtnl_lock();
-> +	for (d = dev; d; d = d->prev_siblings)
-> +		clear_bit(PCAN_USB_STATE_CONNECTED, &d->state);
-> +	rtnl_unlock();
-> +
-> +	for (d = dev; d; d = d->prev_siblings)
-> +		usb_poison_anchored_urbs(&d->rx_submitted);
-> +}
-> +
->  /*
->   * create one device which is attached to CAN controller #ctrl_idx of the
->   * usb adapter.
-
-[Severity: Low]
-peak_usb_stop_rx() now poisons dev->rx_submitted. Before this patch,
-that anchor was only ever killed. Can this make the teardown paths log
-a spurious error?
-
-Suppose peak_usb_read_bulk_callback() is already running for a URB
-that completed with status 0 when usb_poison_anchored_urbs() marks the
-anchor poisoned. The callback then carries on to resubmit_urb. There,
-usb_anchor_urb() on the poisoned anchor increments urb->reject, and
-usb_submit_urb() fails in usb_hcd_link_urb_to_ep() with -EPERM.
-
-The resubmit error handling in peak_usb_read_bulk_callback() only
-special-cases -ENODEV, by calling netif_device_detach(). Every other
-error goes to netdev_err(), so this case prints "failed resubmitting
-read bulk urb: -1" during an otherwise normal teardown.
-
-This is most likely on the peak_usb_create_dev() adap_dev_free path.
-There the USB core has not disabled the interface, and the RX URBs of
-the sibling channels are still completing normally. The URB is
-unanchored and released, so nothing leaks. It is only log noise, but it
-looks like a real failure.
-
-Poisoning is now the intended way to stop RX. Should
-peak_usb_read_bulk_callback() treat -EPERM as an expected teardown
-result and stay silent, as several other USB drivers do? Or would you
-rather avoid the resubmit once PCAN_USB_STATE_CONNECTED has been
-cleared?
+This is still better than the baseline, where every later record uses the
+stale slot. Could the commit message say that clearing the slot relies on
+peak_usb_stop_rx()? Or could "harden channel handling in PCAN-USB FD" go
+to stable as well?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261215-canfd_check_channel_idx-v11-0-f90986b7ff65%40peak-system.fr
