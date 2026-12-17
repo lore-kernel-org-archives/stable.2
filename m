@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521655;
-	b=f/32orafHlWcCpm1jNfBiBfhjKnS9IdSeULKX7Wrk/wrBr1KKfHKhM7gFO3oebFeKQ5W
-	 HMYAbisOC4O38mg2B/xdzgwuG38wPk/aOWQc5InLUmzbqGWSCoeLxRQKpMtidKZ02H1sm
-	 AcFjlsCcKN4TtcEvR+ZAv5xCEhsWQ0480y7ZmXpBqY464EsCpMpD75dZN5Ga43yX4F8k4
-	 a9a3Nw/cRilOrQOwVQDB7zHaSVxd1TF+YuGE/a0HlT9f2Vw+VbedcFFvKJvJWEcgVcRRv
-	 DIJpLAcWK/d/OtWJSK9BFD1HDqtqTZfDY0y2jWr2ytb7UEYe7hg6K+NG+KwRfSQsakA==
+	t=1797521675;
+	b=deQUEusHymveHBR4z0oPVklEvA3Z40eRuvv8Z2O25xIroG+3gthPeqvIWmC1hHABItRw
+	 DB6niimwdKgqrxHjw1+tNJpvy1+W+KMV/uAnV2x22gWk95uicFUJ4Un2DEHSiISmvYZnf
+	 9BUDihLRrYyUn0fzGSj6FkAg9IiZhX1cnBBCF0a1k96m9RpgKutb3Ydjf29m7nbS0714C
+	 t47rdKqiJnZS/b80dU6ouxkJygB5j0aiWrkYosuZL2SgPaqozCqEVVHX3Z+gwD9qhEs9q
+	 F/Dloa4v9pD8vXxDWcrpb1oT+6vWHSNcMkvDKCELdE44SKBjgOU6g1GoeCBxVgNHUOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521655;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MKnYzZ16OiGz+2i1tKBWN8UAH+bYH8KHDTP9+cWAUWk=;
-	b=YXtKuf4aW2ZoJohelm08v8hwweE302e6vN5DVX2wNzJzzksA1GBJ3SARKlC8uiUvqlGP
-	 Yhjol2BhF5WLbAudifblBhr/F/7QNAlefB+rXM2jgJ8xV0q7/9lyn4/SlFlCrdt1ZRLgE
-	 OTx0Md1lHUlEyZ4C8J5lciG5Ecjl5em3FXEcoPsOgDCh/olu3Y/sHsd9Uz5+DYaIgXM10
-	 88d4xAVCTeIsC27cLb+FFVAuc81C22XY0lZHpXTxoTDADxaDJ04Nq31F6SH2b7yH4JWZ3
-	 V473Bt1m9qDlVVCBrLq2E6TsXsHHGZuIaZs1rAUaJYzpcKUk6P4hCrnzHOmDdnOUzIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521675;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=OsMLqvJE7/bLlSgMxZ2R+JTsJbtDk0QHczbHmqJd9Uc=;
+	b=38vbtXqK+yXhGL5LsnclXnDII4t3AZSG6UAsASnyO1w4XV4JwPT5kjFs1F1o2Iofame3
+	 cH1k5SdVN0L8nxXx1QwB33Gl9qwHlE/jIuId/GPuk48S1B8UvIo2n/cNSUd9qwZfOc3AG
+	 m3FordRRdVpIGY1X8rsfGRrjlH3mq1P/E3XOJkckcJxyJ1ECY4mSzJrkY2NXB7+tCtjjr
+	 53RV5NZ95/je15HHy3QZGBDLUnWHFps5+52dhTxVJNCTneopfnmwRlOMnO4D7AcF73FMR
+	 dpbMvQvda4yQQnkCPLZDh+z9M/GPSHHithXJQVyc2GirzTkdPz8MUhuHKomSe0dtyyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMpJw2tU;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvqecVBY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58F9606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:34:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D78606A333;
+	Thu, 17 Dec 2026 15:34:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMpJw2tU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12AF31F000D9;
-	Thu, 17 Dec 2026 15:34:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521655;
-	bh=MKnYzZ16OiGz+2i1tKBWN8UAH+bYH8KHDTP9+cWAUWk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cMpJw2tUnYJRPC1OGariPlXr01/WjO816dB5hWD1jWLbF/M1pN1nHtsGiCt29CClq
-	 ZpkFzHrGzc/oiT9bgrn3vBjcoGAGR889lE3Jo5a+30FU0nv3pYJdLtPD7sSW8HQ0eL
-	 nncFJh9dxKdKTciUpaEpeCOOE8pGGzMe4QEaWXy+wdSTtSBLLgwF+cU2EqMwOG2YU1
-	 q3XVSLUweWoRQD+n4cm2kwQEYGelf4D8LaG0VRKwgPmXjYgG9YBgyHOM/DEnQoHVRE
-	 xOvC5BkD6id1p99Yjdy0eT7/Z/jLL/uazcMNmD2LrXIVbMWTsEV6U5CdA1itsJo2yr
-	 iyJ7k8pXOqXpg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Sanman Pradhan <psanman@juniper.net>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] nvmem: core: reject reads and writes beyond the device size
-Date: Thu, 17 Dec 2026 10:34:14 -0500
-Message-ID: <20261217153330.3164344-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121604-turbulent-upstage-c286@gregkh>
-References: <2026121604-turbulent-upstage-c286@gregkh>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=GvqecVBY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB89B1F000DA;
+	Thu, 17 Dec 2026 15:34:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797521675;
+	bh=OsMLqvJE7/bLlSgMxZ2R+JTsJbtDk0QHczbHmqJd9Uc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GvqecVBYh2v9LRYDONlPIhQbf59JyZ5GBZNSQeocKvivbuvrdPKE/r+PjgdHaI+YN
+	 idAQlQQaM1UBlyq7tCeeAC2djZ74PMCEZ4AJmrliwqryLQpr2TJahhQU3TdR0XCOSz
+	 CQium6dGhvxZm9VJkfeIPCvEZOG+r8oTq5cOA4eU=
+Date: Thu, 17 Dec 2026 16:34:22 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Miguel Ojeda <ojeda@kernel.org>
+Cc: aliceryhl@google.com, patches@lists.linux.dev, sashiko-bot@kernel.org,
+	stable@kernel.org, stable@vger.kernel.org,
+	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Carlos Llamas <cmllamas@google.com>
+Subject: Re: [PATCH 6.18.y] rust_binder: validate handle in
+ get_node_info_from_ref()
+Message-ID: <2026121713-reconfirm-tasty-b266@gregkh>
+References: <20261216145338.759917526@linuxfoundation.org>
+ <20261217094940.33227-1-ojeda@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,61 +59,60 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217094940.33227-1-ojeda@kernel.org>
 
-From: Sanman Pradhan <psanman@juniper.net>
+On Thu, Dec 17, 2026 at 10:49:40AM +0100, Miguel Ojeda wrote:
+> From: Alice Ryhl <aliceryhl@google.com>
+> 
+> commit f19e5829337a6fe5a7628581c70318997d82360d upstream.
+> 
+> When servicing BINDER_GET_NODE_INFO_FOR_REF, get_node_info_from_ref()
+> returns ENOENT for unknown handles and succeeds on handles that only
+> hold a weak reference. This diverges from C Binder, which requires a
+> strong reference and returns EINVAL in both cases. Thus, return EINVAL
+> for unknown or weak-only handles in get_node_info_from_ref().
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://sashiko.dev/#/bug/linux-756a00e6-8404-4b56-badf-e15ba0bd93a3
+> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+> Cc: stable <stable@kernel.org>
+> Signed-off-by: Alice Ryhl <aliceryhl@google.com>
+> Link: https://patch.msgid.link/20261126-binder-node-info-ref-v1-1-efbc97174846@google.com
+> Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+> [ Replaced `binder_debug!` with `pr_warn!` since 6.18.y does not have
+>   mainline commit 2847d9ab088b ("rust_binder: Add dynamic debug logging
+>   mask"). - Miguel ]
+> Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
+> ---
+> This is meant to replace the one in 6.18.69-rc1.
+> 
+>  drivers/android/binder/process.rs | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
+> index 7e2e8427c5fa..b2e6c75bbdaa 100644
+> --- a/drivers/android/binder/process.rs
+> +++ b/drivers/android/binder/process.rs
+> @@ -1169,8 +1169,12 @@ fn get_node_info_from_ref(&self, data: UserSlice) -> Result {
+> 
+>          {
+>              let mut node_refs = self.node_refs.lock();
+> -            let node_info = node_refs.by_handle.get_mut(&out.handle).ok_or(ENOENT)?;
+> +            let node_info = node_refs.by_handle.get_mut(&out.handle).ok_or(EINVAL)?;
+>              let node_ref = node_info.node_ref();
+> +            if node_ref.get_count().0 == 0 {
+> +                pr_warn!("tried to use weak ref as strong ref\n");
+> +                return Err(EINVAL);
+> +            }
+>              let owner_inner = node_ref.node.owner.inner.lock();
+>              node_ref.node.populate_counts(&mut out, &owner_inner);
+>          }
+> --
+> 2.56.1
+> 
 
-[ Upstream commit ae35ac13e1a527e9daae791598cbb1c11e0026f9 ]
+Now replaced, thanks!
 
-The nvmem core passes the requested offset and length to the provider
-callbacks without checking them against the device size. The sysfs
-binary attribute is bounded by its size, but the in-kernel device and
-cell APIs are not, so a caller can request a range that extends past
-the end of the device.
-
-Add a bounds check to nvmem_access_locked(), the common entry point for
-device and cell reads and writes, so out-of-range requests are rejected
-before keepout processing or provider access, rather than relying on
-each provider to validate. The subtraction-based test avoids an
-offset + bytes overflow.
-
-Fixes: 69aba7948cbe ("nvmem: Add a simple NVMEM framework for consumers")
-Suggested-by: Srinivas Kandagatla <srini@kernel.org>
-Cc: stable@vger.kernel.org
-Signed-off-by: Sanman Pradhan <psanman@juniper.net>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232657.537736-10-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Moved the bounds check from nvmem_access_locked() into both nvmem_reg_read() and nvmem_reg_write(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/nvmem/core.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index c2c404c47d2c7..ae7edd4a884ae 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -146,6 +146,9 @@ static int nvmem_access_with_keepouts(struct nvmem_device *nvmem,
- static int nvmem_reg_read(struct nvmem_device *nvmem, unsigned int offset,
- 			  void *val, size_t bytes)
- {
-+	if (offset > nvmem->size || bytes > nvmem->size - offset)
-+		return -ERANGE;
-+
- 	if (!nvmem->nkeepout)
- 		return __nvmem_reg_read(nvmem, offset, val, bytes);
- 
-@@ -155,6 +158,9 @@ static int nvmem_reg_read(struct nvmem_device *nvmem, unsigned int offset,
- static int nvmem_reg_write(struct nvmem_device *nvmem, unsigned int offset,
- 			   void *val, size_t bytes)
- {
-+	if (offset > nvmem->size || bytes > nvmem->size - offset)
-+		return -ERANGE;
-+
- 	if (!nvmem->nkeepout)
- 		return __nvmem_reg_write(nvmem, offset, val, bytes);
- 
--- 
-2.53.0
-
+greg k-h
