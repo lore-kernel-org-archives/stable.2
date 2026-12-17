@@ -1,124 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513990;
-	b=XocZFt0s1NfopIX81tTx/XcsjGlWugxrHCKlWadiiAj2W4NQj1rgF+Vls58RVjTg2aK7
-	 Cs0sm5cFtCn6KChIAa3vwMF79+OLZ+hkdcR5NDYvgkFz2qupGr8UFg25sZEF/12aSn0Qz
-	 sUljPx0l19v+aOfr3LFuBMmR5GDGApLU8YQICXTPe5XACa4no/z2glwJAZKAFjh5QuFF4
-	 tiAet8dRwZ1n0UDEKM9dTK/1GVQDF5O9QC2CBtidQhQpYY0ZhyBM09VOZmkr5EPrX/rYl
-	 N32pGrdhgWwASa9C8QfZO/A6BTnuOXmz/l6m3PRff4CjgNCNAv1HgC8NE6c4ah6iiuw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513990;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eQ58RkGPhcR7azB6iCiOOi59/YSx/wfGnxxddjTR5+I=;
-	b=TKgAOQDK6K+z/vCdAuHalD6cvX4tVUYsMhmhW5qoBA64i9dnjv+UVG43/e/CRagcfYTe
-	 KFXZyTPwOFfHux0dOdah+vSykPKDQUyKCAQr1v7Tto6yatgSg2Z2QNjc831xJ5izoYyoc
-	 W7Kd0KHy1abEYkvzXDdBHq5uo6gAdCGC3r1MZ2r9cIA6JJFBPN5mKx083bIl3Iv3brvxq
-	 xuKfJoz8Q0I/hfawHvkxChMUh+BTth4fFX4juupu8g2iqoNfLFcShHGmtnghVAV+4xSGS
-	 4DGQ2IDZxWLk19Z/nzCdOnbSMpDAbzdppRslE14vRUhYQ46VAm5YrsjcaPVVkHtDtNA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sakamocchi.jp;
-	spf=pass smtp.mailfrom=sakamocchi.jp;
-	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=keFJPvBF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AgFkjVz+;
-	arc=none smtp.remote-ip=202.12.124.147
-Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797514052;
+	b=5jxpjeRYxjpf63lzLJB3/CQ0eu7b5eDN+TiSvJUaJCz0JhBCQbN2mKC1cNI8vm3nYsZP
+	 IREj0DLddcyFvmqfADvbCrE5gzx5WBV4VmR3I0lYlUTg5VrhYsQw6OVJA0nYd6NH0dr1S
+	 bCJnKUaEKx2ORONPeHGlwu2gYT/6gax+Xt/svAOIocYR6KqB13/ekMGoL1nmt+P55uJeH
+	 FAh8wUq55hY3s4w11uOApPh2dEtP3tWXID7j8r8/R97w9imtN8znbD4aAFiis+ztZ9BF1
+	 KwzAWuwaugiCQJlI/kAbdjmFefe2SKc6NkPSK/I6zRM3nqCN0ph6JzFI2nF8mQy+vGw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797514052;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=CPrfGLj7avFTh3jixZh63Ke4R8VfWOX4Mu+D3rtYGOY=;
+	b=3kA37I2UF/vzBM/Iud93cTD0rzFMDTcFizBkPq8+7WPLtvnwVSX1AKZs470jtXIjD7yi
+	 5rpTaohgm/BGFW+2swNzkWQb3JwEwRdiMf+jwFskvPL/tdOGv/beGSc/4PAefHHqoZn4/
+	 bZ/3keKGwTixsF3D5wy0FHToWNi7wYd7kU4cE/hCFCYiOssJITiryE0o5O+Fj+/O+86Bo
+	 xfNiKIYlpzVuULhs3Off/Ga6dRnm6SJucjDEh9WcBWRbLXrIbIyB+SGFdSmw1Moe4gq2J
+	 HYWwns+xKorYWTuaV0/3k7QQYmuNB+lajEROjvwlGxwmL/WDJmGvUlhii8KtsZMRTiw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mojatatu.com;
+	spf=none smtp.mailfrom=mojatatu.com;
+	dkim=pass header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=vLWmsteH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F41C606A323
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:26:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F41C606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECB38606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:27:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ECB38606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mojatatu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mojatatu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=keFJPvBF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=AgFkjVz+
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.stl.internal (Postfix) with ESMTP id E6CD11D00127
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 08:26:29 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Thu, 17 Dec 2026 08:26:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1797513989; x=
-	1797600389; bh=eQ58RkGPhcR7azB6iCiOOi59/YSx/wfGnxxddjTR5+I=; b=k
-	eFJPvBFF88xFZuu1Mxzsj9cmOmwNQLODsldJjoYPOOBxvH0GkeXp8TSu7KYhCHHi
-	9KVbXhYwcUvj3XtXe30BuRdKI6poS7uNCSEuNiypP6T81l0DGEUK7Ns3Z6nTwR73
-	11XejJnDgwDpBRYATC53eG24vUM3FfxjVe+M0IhDox3kDlsI1lDcXJ8458ja7T3U
-	G6geJUW6hTuqVicyuTb2Ge97OjLdbf6Y9wSOgs6WNauttnD40CwavwaAcaotb/gV
-	+NqcUAr/COFXgYYa1mU/PjMs3+hSb3lkv5usHsJjzZrfh1OY61jsCJtnLayADBfj
-	ACD8UHi3PhDaAi2PUxBdg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797513989; x=1797600389; bh=eQ58RkGPhcR7azB6iCiOOi59/YSx/wfGnxx
-	ddjTR5+I=; b=AgFkjVz+XkVm3EuaWa7kChWmjKYJG5nx14P5OvaCno0OiK8C+6v
-	cJolLNmUKIaLMk/aMTxxm1+jvmOafcHAl4mwdyigEVcqr2Os1a6hZtZS5MDhR3lw
-	rgS7xDcyp+tB+s+3KkuY5/PLYN4T/d3dLSIS6bb+Rhr+H+29lef/7HjoObiEJ55R
-	wdP+QsSrTyCKq2gHW5mfi/BpcBR2qlMFqyiyzxaIICZPzfPQ1yfCoR/FavsVS5VV
-	Yi6twhJayCRlEc73BaWnLW2IMpm9diAz5jAdFzHrhfP7BTvhpKlr6UxPDjIgjnyn
-	Fzgq9ZbRPQaU7zXuAmAAcLHe8Upicp39sKA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=sakamocchi.jp a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797513989; d=sakamocchi.jp;
-	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:gdaLsjMgJsFd0FbX8GdiuvfoglM+ItzAeYERPXRIQ0GwdRV
-	I3Xvs5niH/8b22GRRiQC/7OUi6C31LvyOaZ6ps2o1+iAlImpB4SipaRbvidQnkb7
-	kYAXafuQYvC2N7OQnSRYHENHOaWpPTgTrcMR/35hAUK4Ml03ZQIFGV+IXGNLMleV
-	REOOzoUVzck+pmgBmn1r3w6gZTMQLkA8hicFr9ExkLLEqI/bzHcGr7UXhofY88GX
-	WL8MzfLWSxWo/Jb3sPajxeaYujv065WsbIZeedk0pn18UGDvmbNwYm0/Q6lDPyQm
-	b/LL59goCmsTKUn7mkk8Dkr1LnXwOXTo0drLy8g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,mail-followup-to,message-id,mime-version,references,
-	subject,to;
-Message-Instance: m=1; h=sha256:CiZRS+GaRfqL+ExAIv/ER6MqcGLV3QNYAcF5XHJRST0=:l0/axrcrY3lU7wtO0rwKK4pIswAnqMxz920LWI7M/to=;
-X-ME-Sender: <xms:BeMja3WcKj_Sem8fCa4YuO7QrRz4DzpJR3U4WiK3asZYI7EHkkBAzw>
-    <xme:BeMja7AJKC6_vEcc1wp9VivySumv2xQC3yd4yN3o8Ioq_H75sztVnYjYLKxtvWD5Z
-    i3pW1-kvdv6ykNQiAZo1l3lfVmEnUQ25qagoFXeKLccLHysV4Ob-Jw>
-X-ME-Received: <xmr:BeMja25T67UZgz5HAIENbYLlkNPi3eEIMRfIoKMeRAWyDdepCq90rrEozoAIGAdbj0x3sxkzXVxouLnjPqMC_I5C867w>
-X-ME-Proxy-Cause: dmFkZTGUUwXmjedH0t1fS6r1NwtzQtS68/XPVOV7t4Dv6tSVurPgzZkO5Vqxfe8PqHPrIx
-    rKqbPv+oBmdJZXNDN2JzMngq704B8EzgqLXpD4J8Ir+Jxx7cfmQQdPPi9YtUFZzXYuyvLw
-    aUbfCW0/QxQKnLB5tQYKstTcoPScogNx80UDkyokLiynEeNBH2ockIUTI3qgD6TBn/Kjrg
-    pSc6+A9Dubn7wNEm3U/JwqQxP91xhasG12qhN3Vh2ggugIAQsFm7oPBeun055lBZyLoTzJ
-    iEWgKLjx1OCXQA1VkeYuZVTfKK3Rxu6ztyaTlM19OhPhhrS49OoVXG9PpziOLDSI3BMHho
-    yv8bEcyK6gtuwAXbVCIvhaoxjLaSmaS5B8bw+Dqmi7XcDqQMfcZpSncB81k05fxiUZ2X+L
-    1tdS0ftGfICZPjvX8Yl0/qUKdGNa/kQNj9+KuMmN/7DFKByW+w037SePGRF+qUJZHUKhjh
-    mw8K18lv52Vrd/AkngpKJscCPVtMzjE03UEcWEVqFjzY1UillwDCP7CIzCqPsZKVeDf33I
-    TzaJ/OJYJBSTxXcAenXb3Z1iDrQht11IZ6yp66k+ixjihXXzhS6UTIgtBKyeWJmTJv3mix
-    kpOoXlaUE9yaYzN1R60G5sAH/+wtPKBAp/+sZyGmjbGM/2AZWcy9Bbsg5anw
-X-ME-Proxy: <xmx:BeMja2xAvEqrExfFoIcb5Fz61CqBy2sIoZZYoYgkuua1gjY1ucVZFw>
-    <xmx:BeMja9wIq6KTgJ3nnHlTM-vdz7yJCEWFbYM3OlCGI_Rkll_haEKXSw>
-    <xmx:BeMja-yXOWW8UUzyTvN3azp8FQ5J0yqe0JTpAnurNowuL65aBnbgVA>
-    <xmx:BeMja3Z0qcJtynhUmvhSjoECeui6kVFs-PBU015C7dcfAhBWUuuxPw>
-    <xmx:BeMja-wqNkNnX1E-YDfe4EBvWNFaGRZKwe1Hu5DtwJdLgLM5QgtVzKYA>
-Feedback-ID: ie8e14432:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 08:26:27 -0500 (EST)
-Date: Thu, 17 Dec 2026 22:26:25 +0900
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-To: Lee Jones <lee@kernel.org>
-Cc: linux1394-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 07/10] firewire: ohci: Cancel isochronous work before
- freeing context
-Message-ID: <20261217132625.GA164031@sakamocchi.jp>
-Mail-Followup-To: Lee Jones <lee@kernel.org>,
-	linux1394-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-References: <20261211095650.3293141-1-lee@kernel.org>
- <20261211095650.3293141-8-lee@kernel.org>
+	dkim=pass (1024-bit key) header.d=mojatatu.com header.i=@mojatatu.com header.a=rsa-sha256 header.s=google header.b=vLWmsteH
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8b2382bf051so362351b3a.3
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 05:27:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797514051; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GMeqE1WZqEPeaYlAyJfTCOTji+av1ibgC6twNO/nRuPfkRaGuXEAol4K3XeFDyJdKi
+         XNg6KuDD56PbPyXtR0RasxuDjPNn4aDOJDBwyZ37zWmYh8QOxd+OCe6EQzzpCZEc4JVV
+         Bt1I9GdQkI/HpjC7jcG6FQa9+mja25pUfpb90AvWhlkxDR6UESMi5QzUYUH2b4dbISyk
+         mzpgJSCHqSK09oCn67gwmoiZJM55lL3BQTtrR4/vSNOOwNIb3LEAOlQl5cYRetTV14x8
+         mgv/0bbaFxOi9igjLh4lMGfnSkhwb/GiN0Y+oEe/nozAm1Mi1Ntb/OIqIq8zP8logDvL
+         8u2g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=CPrfGLj7avFTh3jixZh63Ke4R8VfWOX4Mu+D3rtYGOY=;
+        fh=gqmBFd3gP9AkizJucx4nr2/YDF9gx7TMypRdBonOQdo=;
+        b=drymSeiL2FCA2IVxj46uTAyY9S7MUuC0O7onmqQuVdg5iONcmdq1BPVhTGv4+LS+zw
+         T+6Ryg5S6gpKhdRc/vKRuujgiq2txXIHP1ZdEKvIM+9vg1/bcV3f56/ztakDgfYR4gu9
+         jKsSc533ARK2fuXHeUYyDGUR3D3jNltR7myqKoT7ERs134Gcas+mAsykj9yy6Mw7eh2J
+         e45V7MDvj3bFqWzYoGJ4noG6POkQ1AfzukpylRaWL0qBVvqc771xoSFXFjoZIQmwIccc
+         wQgECqhjOFiardM9ClEWwmf1hLMCmPGu8mqP/AGVfoooKBiLXDIjSn+yenKv5bS6m6ZF
+         bX0w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=mojatatu.com; s=google; t=1797514051; x=1798118851; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CPrfGLj7avFTh3jixZh63Ke4R8VfWOX4Mu+D3rtYGOY=;
+        b=vLWmsteHzYlHi0dHCPw1NVMrMaYqfh0sftwPOuCg/1DaDGnH31yuL2LZc35X73WDNa
+         N63oXpB00lB1sAw/b2YXDY8P82mPclm7/WM3SFIFR0DdO1Lh01kvYVuOnpntQprlsEfE
+         /AOj9CPNkQTAqdKkpKvrzpKcX7cudrWmtcgEc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797514051; x=1798118851;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CPrfGLj7avFTh3jixZh63Ke4R8VfWOX4Mu+D3rtYGOY=;
+        b=UyeIbBnaNHkpM5P5ssJtT7TybCjo3Tzegwg6sI79lmuFERdibfRNxY10zvPf8rbY8k
+         tUNjsgFPwZ6UOk52nTmZSW7hF+WCtadg94lQn8YD1rn+H+DAvovelZfP/ZBnoWB86cBR
+         FFR2kbo+M1RmJD3nQwjT1sPE8YIAKChPmW0LB/9XazCF3itTW7u3n0mr+fHrLLn9cXfJ
+         m1mzuaWk2SWZ6P+3FBWCXvaoO/0PboUKZYL4u+Lf0L83ht+34eD2FcKhKifO0sMcck+r
+         hAgAoBkMiU/VRHzEOjg3SfogbEytlFrrvirV2VfI1o022FBYKjb0CKyz7xr4u0E53E1o
+         xTuQ==
+X-Forwarded-Encrypted: i=1; AL+hErFlkwksthU5Ll0i5u9e0CQKMNSzeu1Bb29n9wGNiQYxOcMLshxeMDzXoUI7rdjlslD6Lv70oYI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUch3RSd2INNsKZu2JjkGA93kxBaFsbcWWYBV4D/dDZ7k6s+Ea
+	S+Fp/qklYuidxS++VLiomZsNGIDPytz5ZK8ZOOHji3Zdf7BuTcgg3Aic/btL6be/p2Y06OeQFyQ
+	pexDWLE1b4pLUMwNE2aATmbRmY/BQQpeM+fHcNtt8
+X-Gm-Gg: AZFdTZdjjNPhgCh0MyfWJcqYqb9afAn3Ff6/Tc457q0Wj1UlWVuXHms/C8eq11YpjFk
+	EcwKhXjDT3E/kZrOO6LjV5jhiR9BCIn/b9rUofAt6I04Gw864g4JAqPWnLTOtTo8fBXDsw54ldL
+	cgn06Tkn4LU7GNDBLAv08ywgx68Xi4qaNUy24XBp6t3cS4VXsT+8MmIsK5EHNGTrSFJrNl1TxXw
+	wd7ChbzszGvmCIPGvZY8JX5Ybk316ILpiHnp9ezhrZLnLX+mK+nljLJGEKQZ56mLadqO0DtVkV2
+	YQEJH7L7SPCnAPB+bb/tkUGpBJerJLkaB73JeZRCu+9We869axz/DNZYurlo01B1UdAfthN/zBb
+	cpInGuSQiwv8g0gqj6yYLvkFN9fSUDL7lAOlkgmY3QYa3FlVlwTmCB1J0MKP6dectY3bjvQwbnf
+	gfEKEjiyQ5t2QsLgJNcT/Ql2WrkDy7OMeO060kiSbMXsrz5YOy9T11f8ysxqzpBxgup3zOZ15ic
+	tkNzdfF/W38B3vHGxAeeg47EOD+
+X-Received: by 2002:a05:6a00:b50:b0:881:158b:ea8c with SMTP id
+ d2e1a72fcca58-8f210a10948mr1452611b3a.26.1797514051329; Thu, 17 Dec 2026
+ 05:27:31 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -128,51 +103,87 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211095650.3293141-8-lee@kernel.org>
+References: <CORE-ATNO.v2.r0.20261209023921-1@mojatatu.com>
+ <179714931335.3136.17764672995718412632@kernel.org> <39644d23-a985-4fbe-8746-51b4380374e5@redhat.com>
+ <CAM0EoM=0POQh_NrWF7R4No_NSqR1r3XZqSz73OFYRavirQ59WQ@mail.gmail.com>
+In-Reply-To: <CAM0EoM=0POQh_NrWF7R4No_NSqR1r3XZqSz73OFYRavirQ59WQ@mail.gmail.com>
+From: Jamal Hadi Salim <jhs@mojatatu.com>
+Date: Thu, 17 Dec 2026 08:27:19 -0500
+X-Gm-Features: Aa3M54rTbu2PIxTUgzcmfBAOwf52lZG4AbaU4i61QGNZm-OxkNsMb-eQZZ05fvQ
+Message-ID: <CAM0EoMnwZxSkWDJw80EDRxjugG7F9Kkvs6Vo0uqYSMHSSsOu7A@mail.gmail.com>
+Subject: Re: [PATCH net] net: re-notify tx_queue_len when a qdisc resize is
+ rolled back
+To: Paolo Abeni <pabeni@redhat.com>
+Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org, davem@davemloft.net, 
+	edumazet@kernel.org, kuba@kernel.org, willemb@google.com, horms@kernel.org, 
+	tariqt@nvidia.com, eranbe@nvidia.com, jiri@resnulli.us, adrianox@gmail.com, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi,
+On Thu, Dec 17, 2026 at 8:25=E2=80=AFAM Jamal Hadi Salim <jhs@mojatatu.com>=
+ wrote:
+>
+> On Thu, Dec 17, 2026 at 6:34=E2=80=AFAM Paolo Abeni <pabeni@redhat.com> w=
+rote:
+> >
+> > On 12/13/26 09:08, netdev-bot+sashiko@kernel.org wrote:
+> > > Thank you for your contribution! Sashiko AI review found 2 potential
+> > > issue(s) to consider.
+> > >
+> > > Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+> > >
+> > > If you believe none of the issues are legitimate, please reply to eac=
+h
+> > > issue of Medium severity or higher and explain why the AI is wrong.
+> > > If any of them are legitimate and you plan to respin, please let patc=
+hwork
+> > > know by including "pw-bot: cr" as a separate line at the end of your =
+reply
+> > > (one such reply per series is enough).
+> > >
+> > > - [Medium] The rollback notification in `netif_change_tx_queue_len()`
+> > >    (net/core/dev.c:10237) ignores its return value.
+> > > - [Low] The re-notification is added on the shared `err_rollback` lab=
+el
+> > >    in `netif_change_tx_queue_len()` (net/core/dev.c), so it fires on =
+both=E2=80=A6
+> >
+> > I think both the above should be addressed; the `low` one using separat=
+e
+> > rollback labels, and the `mid` one adding the mentioned warn.
+>
+> Not sure how the scripts missed this sashiko message.
+>
+> The low is actually asking for a commit message change (unless i
+> missed something)?
+>
+> On the medium:
+> I would argue it is a best-effort rollback - even before this patch
+> listeners were never told about the rollback at all. Re-notifying and
+> reacting to that would be very invasive, for example
+> tun/macvtap/ipvtap will have to allocate new rings again when already
+> under memory pressure (which triggered this failure in the first
+> place).
+>
+> Would the following suffice (+ shows the patch changes)?
+>
+>     err_rollback:
+>                 netdev_err(dev, "refused to change device tx_queue_len\n"=
+);
+>                 WRITE_ONCE(dev->tx_queue_len, orig_len);
+>             +    if
+> (notifier_to_errno(call_netdevice_notifiers(NETDEV_CHANGE_TX_QUEUE_LEN,
+> dev)))
+>             +          netdev_warn(dev, "tx_queue_len rollback
+> notification failed\n");
+>             +   return res;
+>
 
-On Fri, Dec 11, 2026 at 09:55:40AM +0000, Lee Jones wrote:
-> Closing a FireWire device file without a prior stop ioctl calls
-> ohci_free_iso_context(), which stops the hardware context and frees the
-> DMA descriptors and header buffer without cancelling base->work.  A
-> pending or running isochronous work item can then dereference freed DMA
-> descriptors, a NULL header pointer, or the freed client context.
-> 
-> Call disable_work_sync(&base->work) after ohci_stop_iso() and before
-> releasing context resources in ohci_free_iso_context().
-> 
-> Fixes: 5390813c34d7 ("firewire: ohci: operate IT/IR events in sleepable work process instead of tasklet softIRQ")
-> Closes: https://sashiko.dev/#/bug/linux-0c5cd604-ac91-4eff-9f79-d0184ce723a3
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
->  drivers/firewire/ohci.c | 1 +
->  1 file changed, 1 insertion(+)
+forgot to say
+pw-bot: cr
 
-Applied to the for-linus branch.
-
-Sorry, but please repost the remaining patches, excluding the patches I
-have pointed out, after the next merge window closes.
-
-> diff --git a/drivers/firewire/ohci.c b/drivers/firewire/ohci.c
-> index 5300623a6284..2b4452b3ac70 100644
-> --- a/drivers/firewire/ohci.c
-> +++ b/drivers/firewire/ohci.c
-> @@ -3258,6 +3258,7 @@ static void ohci_free_iso_context(struct fw_iso_context *base)
->  	int index;
->  
->  	ohci_stop_iso(base);
-> +	disable_work_sync(&base->work);
->  	context_release(&ctx->context);
->  
->  	if (base->type != FW_ISO_CONTEXT_RECEIVE_MULTICHANNEL) {
-> -- 
-> 2.56.1.987.g2ec0ab4260-goog
-
-
-Thanks
-
-Takashi Sakamoto
+cheers,
+jamal
+> cheers,
+> jamal
