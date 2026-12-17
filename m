@@ -1,104 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797498615;
-	b=wFqPMFqM1AlBinYzOgpBR3Hn653ejw+22dG/Wb7TrI/kQqf/NWOwsgN4DrPfl4sV4LXa
-	 mcunBXSU/ZZeJ8d0Ckv6Y99ordTs68Ap9xvopkCUBBjKUxOxpygExaxSsr4b78dLRFc8J
-	 s+AQmDnbSC+D7pwap5/HsZZPs+2N85nTITin5Z87OznfcUwwIO4fWU33QI1l68WUn3aI4
-	 jjXgNyKUYGmMPrNQ20NZhqYWH8uXHO5rODILqKw8u1ZcT4EFYt9ezCcYGQL03O+u+KuaE
-	 qmSOCJvUiRQQx7aA9suzRASQEl4lJ6LJqxx8Uzd62ZVWq9ItXIYY9WkmpeaFFPEPjDQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498615;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=cCOptrznv9Mr8h4LGTN/6DCjV6rjDXbLz6I/xLXgiP0=;
-	b=V4uOJpSsIEXErroFanMTB7NWyNtDFPXmzd82tauGS4pyq8ifaKN3tOACf90/GIbtAiot
-	 hpTIFDK3ZSAQz/cqSJYT2FuL+6zA4ndDHD5gEUXRGGGYfVK7f9glOdyKo0eAjlcGq/0RM
-	 4knAO/GKedXdlY8tZT++OwUVpp1DCjJBjzo3GmdhNIhSEK8dGJpgNPDIADBDAPZ+OPnls
-	 IQP1VibUjpxOTE0aLvKyB1x3XnUdVmJcfjd828YarSHGhmkV3D3hXwiHqXzSYSEARs9et
-	 /D5LVQVtCOJ+nmScdncbe1HTgQKwTfMWbTgjS1fcgRuiNnf3tG4v1AoigYlsNVRG4aQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=T0z2Clcj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.43
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010043.outbound.protection.outlook.com [52.101.46.43])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797498697;
+	b=lsxtKo99mn6vsVVGeCzWv1Hrt1Nm8Z6Doi4qgYK+pqABNRJfbsTvRRxvML2rwVRIF8YD
+	 j9CMc9l90du5+Ht7Asit8eWAZ0DAYP19mbGqoF/rgkjVAhhVT5PCnWPaqzu3o3pnkKWQs
+	 tPO4yBCobw0Wb1cWdn8ORRWaqEa2pyHCvHrFRI4k6o7mtdGY02vV2t3WRyuC+Ojc4xTIj
+	 +tLAJ6Y4k9dyYXu+mF1yKgHk6MKjvR3RUhfADRRsbs3WmtK/VdssP8LsC83Mj7VTPVO8F
+	 BI8Yv6LPLdPzQKjuqrShW9Ll6YzTML3i0+2EUCJRfH+nQyK+bBZ6R//BFoaAzAKPywg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498697;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=FFTp3Jm191OvizcRzSJkL3Qmxqx9OAS4T6pDs2F/eCo=;
+	b=qXO9nUByPV1gyswiRytdiL3dr++DYf8s7gz5cznEF6Op+2vuLGMBxrKnDdD9yCPhmsit
+	 OyMKYKxfk/VQjsKA1InZQybreMcJw+Q+0ayzE42wZ2DbPtsLaefuRHKij3Iui60PeD6dV
+	 L8xWGo8itKzY3ubGauE/cWJwc9hIbzVjFsqgUviH5utfpe054nbmjfvNT55H+5GEHI23u
+	 BcVg403bTy8ax4WHLIjlLMHchxaxU9yXc3TOTvI8nCPX4mFz4aKW2Oo6qQpw5xX+ChL4s
+	 s2qzvByCqOv/pP51Knpfhmxj3Qv9N6xHgYhnJgTomgUv8/IhEFFwYe0aw0TlNV6AF7A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MDNO5sJP;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0991606A31D;
-	Thu, 17 Dec 2026 09:10:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0991606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8B0C606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:11:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8B0C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=T0z2Clcj
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=fxel+I4AYkD6f5QXRGzJrpq8lDCtnpHnwraGOE6Vv8ZlyzPYtDZRZgSD04X+vkPywb//bHj0HUTgtsCafHSgnxMOrOCyqP5PLJd1HV9GAi5MT1hniB/b6Du2SGdzry16wARf475nrIfQayD9oO5aS7t2r8fzG6Svs/RBVtHVLqMLrrbxbhkRbC3hl0INON741zmEZIEGaGuu/DFRykarLi9vqihS9tOdbrHFSizg01KAKTsdX7JPnRtual0591URGLgl2U4L7DMbYd0uUpirR5FcF+6d8Gq5SzgHsRD605/UbVlRWoyR5FrlnmGt32pXG9bH93GDcOWeHW43MhhWLg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=cCOptrznv9Mr8h4LGTN/6DCjV6rjDXbLz6I/xLXgiP0=;
- b=JpB5Vbt3I6lpHlYnEg/a4h/D7pPbxNmv+QrLlQz3cUik+0Z5aNnBnWAeYrD2CYDxqgdjqUSf+BnOve87ptdmZ+8tAsduXvsBmuXbw8YMmwcS+NfOSMUd3c1CNaZ00iZebrG14t9H79DHeWW0zze2bRxeRKEGUwpt60HJbvWXDibC3HN0z/hMPWUdzA73S1QgYBYoXItW/ZuHqakAed7kFIgB8AyvvHvhQL4yFCV/LLRmZamv8cnHyw8gYb60urdWSdAw7kPsTQgNMWXqPN960WP9i5XcYw/CBFIGrwj4IWf2aADmWzkEltCMVrlldqmIKwAGr5VY7XcqBubaglosgA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=cCOptrznv9Mr8h4LGTN/6DCjV6rjDXbLz6I/xLXgiP0=;
- b=T0z2ClcjD20WJARI442MrnN1L5VcmBe3lGsAIQkSznaDL9GIPbUjXjF4ORuuFDVOL7ynN8Wn3ZXSTqyN8D35+soICQkAsVXJemsmP6u19wyvb3USfWQViMjkr6qPU28pCwjRR6vT1llkEL0+92DdEppsNM9ewwygp9wN1vK53U4=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by DS7PR12MB8370.namprd12.prod.outlook.com (2603:10b6:8:eb::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
- 2026 09:10:11 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Thu, 17 Dec 2026
- 09:10:11 +0000
-Message-ID: <b5114247-0b80-499a-9980-420d931fcda1@amd.com>
-Date: Thu, 17 Dec 2026 10:10:02 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] mm/gup: check write access in memfd_pin_folios()
-To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
- <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>,
- Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
- Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
- Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- linux-mm@kvack.org, iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261216181137.9736-1-dingf3ng@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261216181137.9736-1-dingf3ng@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: FR4P281CA0162.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:ba::16) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MDNO5sJP
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5688a6079fso132849566b.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 01:11:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797498695; x=1798103495; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FFTp3Jm191OvizcRzSJkL3Qmxqx9OAS4T6pDs2F/eCo=;
+        b=MDNO5sJPHJrYB3LaeIysjvbkuq/XFfqB9YrS8VFf6g54rsOKJDKt6Zb9Hhi6MNAe8a
+         BtiFjo5/IdccAMuPeEPVtqC+bm4SCf4UJ+Y5qWZUAFyax4o6wjOrUyVLXFTpzY/B3wqn
+         d1GJWZasTTSZfgYZPo77bavNaT+Y5A9E3CUnbNZmwQq4tHrlWSAIoWTkVsZyfk1oKGe8
+         Sd9WvjWV2ZkXhpBTLihEBhN2gaRjGNNhB7e3sxyKPhh5RUCc9F1VRZUlaBcVGLVda2hw
+         nbRnPyFUE4I+4rGZVuZpVvThy8QTSTT6Nf95SVfUDvdUaalfZsJVA+DHgZK6oq+Ta6lr
+         +i4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797498695; x=1798103495;
+        h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FFTp3Jm191OvizcRzSJkL3Qmxqx9OAS4T6pDs2F/eCo=;
+        b=i7EUJLK1Avssf6GWjVHYdenDsio9OJG2TLw5kaDayE41d1G8e7bXV5K9ucrtjFiB3E
+         FExz2LS9ksJqHUm+Q9gbWZi4C8M7iSrE/0KW1NTaegVJw4F3jk1ZERDJFtnMzM/tFrTz
+         ZR0avVhXS9++x3sExi144UV281FLr3yrkVgaQd82SLgVeOrAVClBBPugzE33Mk3Lbxcm
+         mEoGGB7CyKXiUee2ofR5kanzu0JO1Q/NfjvuzDzzbL2fXE8ferjGKRm58a/RSIOCf6Sb
+         llWa5avE/MFXMOnmFl5aD0JypLilyRoVMeOWWppwj+xOt0JwIPl5lH33tfktz2vUByYK
+         +JSw==
+X-Forwarded-Encrypted: i=1; AL+hErH0PJjhVDh4HmI4vDRFurteRL2U1WUoOZJklPEpiEc7Qsu6xQOImq68bce1bpGFpCJa7zHARgo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGpIEGK9N6bmxbXlfaZZmKmUVUVcRJ247eDIcxErcMTjd6Xe+E
+	SA6kcTL4kVGL3y8bWFWM97Q797nQMMlE2oE3gbbJzPsgxyC3+WAZr14AVzgS6HwfBQk=
+X-Gm-Gg: AZFdTZc6gbeSXeo4U83AF/Bu4eBiCVNW/Bxu4XhSeriYBx/BHu9aTOmCwZE9U6x5zII
+	NXzDbzbVsrfdBY2LsPLgjM1AsCkmv/Wo6iZltXHz38O5ByNnUS8y4q+QYuhRf2LMGX3Z4bXG0Ef
+	aFeiRhpE1cdsNChRgjWU4FZE3DWlEQMz+bHfd/1UYSLa4P31x0erHSDOx3mBMlCDboifZBq4F5/
+	qPpNyEET9HPlnCk9UUXtVAAh4xnwSNSMJRHf/iLTmyqTGYxASviYp08WyAH2vQCNhllASGU/BAD
+	pisWaLbThAOFLEc3fMvacMSRrFnGebINEKyRXUiNzSVQd8vcFw4GviCXYuXDMeH3BEoLZjPg0H9
+	xbd/LTL5olKjXmxtoM5//Ln59cZF4A6wPZVQlvSqTrVV8uqBlHYeSFNmsxhj3dRqRp0ACTsZbK/
+	gtl596hPj5wZ751mAl1vtk51K3Si0Q0csESd/1zC8Nxv1VWd3AfJk/+VxVH0PON+N/4IrrwNhJG
+	A+dRT/TioV07ENFTfYh7375Zfu0c26OFx0ToeLKAoUQR+5DDYQi++QuOKkaeX8GEwKZobJQriGR
+	/r/crD/vAxmoZNZnzTtYHt7uYw/xB1lBcNcIiNafHi4=
+X-Received: by 2002:a17:907:6095:b0:c52:5185:e6eb with SMTP id a640c23a62f3a-c5690fbf610mr196240466b.4.1797498695067;
+        Thu, 17 Dec 2026 01:11:35 -0800 (PST)
+Received: from [172.16.0.229] ([159.196.52.54])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a0b9a42sm7405563b3a.34.2026.12.17.01.11.31
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 01:11:33 -0800 (PST)
+Message-ID: <bb7b91b3-f60c-4f78-8591-faf04ffc6dbe@suse.com>
+Date: Thu, 17 Dec 2026 19:41:29 +1030
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -108,228 +92,135 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|DS7PR12MB8370:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1d5856fd-202b-44bb-702e-08df5c1d8dbd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|56012099006|11063799006|261009223027099003|6133799003|13003099007|22082099003|18002099003|261026140227099003|261102130727099003|261022075727099003|261022115727099003|261026130827099003|261022113327099003|261022105027099003|261026121527099003|261028144727099003|261021121427099003|261021123027099003|261021135927099003|261021130227099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	HnvdPU7dNi1ggLC98hE2Rakhe4LJEa0TP4bDF+l6mq3CED7JvCBGhZPL6sxByshnJsfNCUxJ0OfGjdgejdtkVOhb5KCp26+xUg2RKUGwSXPNz4swP0wIRipKHWOr++Ieq4uFIjxe6p00sX3v6JHmCf1EjpF1A5+Jzt0T6DH/J5JlV9VTBZpl67c2eBw4giQoENjgw7giqdFfQUvnpo8TFGQKbbCh4Z+qAf1+vOmdo8PPUpQN7b6/cXK6Q8H8zlrN6/ilS4u0uKxQc6cpnJXJ+QMga5HjgFu78OOukBj5bj7R6AzFDNbstKWIDX8E7znJzejS87/1V4xm1XGXMQ06Fu/JpprcYZ4TLI4jqTQxb4IoIgt/MuPqkISMNrSILMDdOCaEwGomTHFt6Wfns9qJnrv/cfwzw3DVjnHOVp8Fspa/RNBN82ynWz9UtZ6m6fCAIBEQHixj/cQCXLJCXSCqxHWXe9xK7bKhAPXTryAvZxUCsKOZeLsFVqoM/q5j5ZY5uQpnvsH5OKRjy/dzVAJA1NG5J12bEwVzIUGc0bwx5k/lSlqvJzmbBLu8dhFTUX2MZRWVEp5fGJ8PXL9X84DszxBAtTTfLAl0MGiRXDCY5eM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(56012099006)(11063799006)(261009223027099003)(6133799003)(13003099007)(22082099003)(18002099003)(261026140227099003)(261102130727099003)(261022075727099003)(261022115727099003)(261026130827099003)(261022113327099003)(261022105027099003)(261026121527099003)(261028144727099003)(261021121427099003)(261021123027099003)(261021135927099003)(261021130227099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?TlVVVzJxMjJLT3QwYkJTN3ZtNWdPV2NnMzZjMzJJRkZ4QjlsL3krL1JHbWZz?=
- =?utf-8?B?Slpwc1g2V1BmcXllY29rdDAySU9CdDVvaHU4bWlVbjd1dUM5d3FtR3VuajlN?=
- =?utf-8?B?eTJWdzdCTnNWNXpSNnBkb2s3Sis4c01QNGFqbU44cnBablcrbkhjS2Z4WFM0?=
- =?utf-8?B?REpZRVBEY1J5M2N5QUpiQUtyaXlTRXZsOUN5VTV6VGd3eUhFOER6bkJBaTlW?=
- =?utf-8?B?V0Z3Zy9JMTdFT2t3d2VxTlJ4amE2Tlg1akhSQ2lMNWxsRzNPdCtBanZhSWRu?=
- =?utf-8?B?clUyN3NJdU9RVHE3WUM5ZzJMa1dTUlM0elZYY0NGaTNxMHB5TnQwQlVWRi9n?=
- =?utf-8?B?V01kdkMwK3ZBeUs0eDNJZGZ1a0hVT3U2WkFKSG5XM3F2RFpmRzJLaUxGeWgz?=
- =?utf-8?B?Y2VqdFA5UHlkZU9tQWk0L0dLdmhtUnllOXVETUNOdUoza1laRlBHdlFOS0hq?=
- =?utf-8?B?RHNLSHE2YjBSemJNTE9wUVhncmNZRVd3clBRSGh3TjJrSGgvbkkvcWFlZXBo?=
- =?utf-8?B?c1EycDMrdk9PUi9LMk5wMkt0N05iV2JObCtRcnpRT2JrR29lOWt1WGNQOVN0?=
- =?utf-8?B?NWR5bTdhVFBxUEh2VVdQSk1vbURYWHREcFFMTUlrVjFDaUd0NW55amxmV2Zq?=
- =?utf-8?B?NjBaTEVuUWlUWmM3aHljZkpRb2FWeG5HUnJIQmRJODBiNVRKcEZ0eGJyUkov?=
- =?utf-8?B?ZDFSU25GcEVtdCtnYXpnUE1NaWpRRkR3NlJLb0k2QkpRVHFiT2hmakgzVHFO?=
- =?utf-8?B?RkM1MTBhMk9mOTMxc3JWcEJ1L05kSlNKb0xuWjBnNkR4ZGNuR0pUaW9jYU8y?=
- =?utf-8?B?QnJ2a0FWeGpiZVlkR2JPRVBMMU1ocms4V1JsZjlyQzB4bUlBR2RucklaenBT?=
- =?utf-8?B?QXRwMU0zcGFueTZqYVlJejhXUnhiS0VNbTNCZkwxSDlidFkwZ25nbVpGN1Vs?=
- =?utf-8?B?T2JVZE9FL0g5NWNtNDI4RWYvS3kwT3c2TkdJakdGZzRoMHVCUzdtNm5KWTV0?=
- =?utf-8?B?QklPM0l5Q2djNjEwYjQxMUZoS0xFcWwxNXRDQTFUQnBJTzZNbm8rblJQS1h0?=
- =?utf-8?B?QnRlS2NWT0ljY04rKzI5enVkVjVuOHlrcUUxQ1gxdEo3cDJJTE1hbFQ5WkhJ?=
- =?utf-8?B?ZUVITS9GR3ZDL3ozZ0pVOUVFREVITDhPandkWWE3RzRsS0NxdGdjaU9WU1VM?=
- =?utf-8?B?ZU4wRmhjOEZuYjFuVU5Ia01sYkdkOXN1dThVSjFXRUFHcmJLOXAvMVpRaTdT?=
- =?utf-8?B?V0hqZitvNzR5c0NtN3poQXlkZkxPMWQzOUVObTFVWEoxWlduamRXNDE5cGx6?=
- =?utf-8?B?eFlQN0w3UE9Qb240TFBjb1ZwUEhxTnlOcDFpREZudFZNdGFsSC9tMmM5d1Rl?=
- =?utf-8?B?aWowYXlPaHFpL0lJSTFEWXZJTkRGYk1UVUtjbThuTis5Y09QQlFlMUxvWmJ4?=
- =?utf-8?B?a3Uzd1Z3WFNsWFp0bmNHeDYwdENUaDFEcHVIYnl0WmVPdm9LR3dmZzZGQjJN?=
- =?utf-8?B?bXRLaVlUWEMwYkt5R0pvV3NOVVUzZ3YvWjdNYkFteFVzK3BaMzJ1SFU0KzJT?=
- =?utf-8?B?T2h4eURwUGVrN0M4SzJVRHJnSk9OSUduOFl3R3B4SFQ5LzZPM0M3ejZ2N1d1?=
- =?utf-8?B?NWdmY1NEam9OWlZhMW1FbVRYdnRBNjhtZ3EvZkcvK1g5TWVkVjNQclVLYWZW?=
- =?utf-8?B?TFpEa0o0dXJzRVNDV29qS3pIWTBDNmxPc2NUaGNqYnJIS0NxY0JjZ3FqNTYy?=
- =?utf-8?B?Qk55bW5SSjZVQ2NYMnBUTW5MVzQxSU1ZUGIzaVpLMzdBdXVqMDF2VFpaZWtX?=
- =?utf-8?B?YjBYWnQrTi9VeGFSaXpCKzlTR0JheFBCSU9OZTFvMHorZ21UQWRDVjBPRTBB?=
- =?utf-8?B?V3VTaVNQT3B1NDFkcmVIRHI4eXRzYUc0aFoyR3hueEhlaUFSY2xrY3FVcWdQ?=
- =?utf-8?B?OVIrNmpHOUVLNEdDbkZidkhxTkt2VWhweWpoMWkzSTNLc3daYlJaN2t5ZDZN?=
- =?utf-8?B?NTVkdjQ5YWtrcVc4Sm1TN3B3WkFHcFNBSlJvd2poTDJvVFFoOFJYbGFpUlVT?=
- =?utf-8?B?VllRRWhlZVN1MnV6MFhpZ1M1K2VmRk1QdW5LODMxYm9WS0RBU29BaG5vdDFW?=
- =?utf-8?B?cGFzY21EOWc4UEVWTFpCOThDWnlXTUp0Q2txUVFBa0J0S2o5NVNYdGp5TVh6?=
- =?utf-8?B?NTBkd1ppMEVPQ25HbStJbDFwaHM1YkJabVluREhtNlFpajNkM0MvOWFJUktO?=
- =?utf-8?B?NVphR0ZseWgrM1VkNWtWSitGNXdSdk1XTW9RVHVKOUV3dW9RdVFWeHhJOGFj?=
- =?utf-8?Q?4ycSOnxNe2dRFWvQE7?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1d5856fd-202b-44bb-702e-08df5c1d8dbd
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 09:10:11.3206
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3/OxCPlyTRVyzfcdnqCv2ptZ3JpSAe+bu07+0IxXYRzFcPb6CAJum/S+E4RzhUrs
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB8370
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] btrfs: tree-checker: reject non-dir inode sizes above
+ S64_MAX
+To: Jingbo Fan <fanjingbo1@gmail.com>, David Sterba <dsterba@suse.com>,
+ Chris Mason <mason@kernel.org>
+Cc: linux-btrfs@vger.kernel.org, stable@vger.kernel.org
+References: <20261217085020.68640-1-fanjingbo1@gmail.com>
+Content-Language: en-US
+From: Qu Wenruo <wqu@suse.com>
+Autocrypt: addr=wqu@suse.com; keydata=
+ xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
+ 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
+ 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
+ 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
+ gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
+ AAHNGFF1IFdlbnJ1byA8d3F1QHN1c2UuY29tPsLAlAQTAQgAPgIbAwULCQgHAgYVCAkKCwIE
+ FgIDAQIeAQIXgBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ujyBQkUpLw5AAoJEMI9kfOh
+ Jf6o8OIH/0mqW+TQM4m2x3hCsnK+oB4yJH1qnGvIhFF/Lhs48wI02sGh6/4aA0hkCDfd9LHQ
+ +ci4FUepZ9y4VS01+oIExbg/8ytzGYTzLtb44jK2GBOBVSJkMiha6jp22XFt7WUkT/tvbreu
+ WWdGsaJIRQaZChy7xsMI8lqQ2WdmluZJ4LT0wD3l/l6QU1ZseMGySebdY9sVOQEOJNV7Qj92
+ /KOAFNmeZshV/qDI8Iw1RTs6TvLqCcqmlZLCmJkYSVhT1RonWRren8xIRcFEgMe004IDnt7V
+ qdQhk/nhTS9x9MBAhMRl0TTE1VKDLvVALsud3iZLrmmtYvwPApzGJk052f0m28vOwE0EWdWB
+ rwEIAKpT62HgSzL9zwGe+WIUCMB+nOEjXAfvoUPUwk+YCEDcOdfkkM5FyBoJs8TCEuPXGXBO
+ Cl5P5B8OYYnkHkGWutAVlUTV8KESOIm/KJIA7jJA+Ss9VhMjtePfgWexw+P8itFRSRrrwyUf
+ E+0WcAevblUi45LjWWZgpg3A80tHP0iToOZ5MbdYk7YFBE29cDSleskfV80ZKxFv6koQocq0
+ vXzTfHvXNDELAuH7Ms/WJcdUzmPyBf3Oq6mKBBH8J6XZc9LjjNZwNbyvsHSrV5bgmu/THX2n
+ g/3be+iqf6OggCiy3I1NSMJ5KtR0q2H2Nx2Vqb1fYPOID8McMV9Ll6rh8S8AEQEAAcLAfAQY
+ AQgAJgIbDBYhBC3fcuWlpVuonapC4cI9kfOhJf6oBQJq3ukKBQkUzDspAAoJEMI9kfOhJf6o
+ SNsH/1ysUWOKmzY0rGS3ZdS61QgqMGhSWD/EJ4UiPw+xO4l4+GtX0fOAqxqsmBKqje3vyhBa
+ Z5o/1Y+gNiN+E6RBcSz4b1TAd78sQ2bvT5DWOvBjeeVxHdiuQMIn4S8xk5ZpySBw5ifjoiuL
+ 0M33UVtJOzM8yfAeL+d/Rp4leJw72SutjkLyZTG/gJIp4pJGD/kFHn24OLL0IxEcO0gOekNZ
+ os5e1R6jAJ2ILk7+MDnvU8wXHcCiVzuDhJLI1tih1uUIE50muHQJWbYuVBbdJeu8WlIDDssx
+ UOCxLylNG3gDXV5MhLubPTOpp9OiFc/XC37nvkgEcrlmlOFBv4/NJCbECpo=
+In-Reply-To: <20261217085020.68640-1-fanjingbo1@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 12/16/26 19:11, Ding Feng wrote:
-> memfd_pin_folios() pins the folios of a shmem or hugetlbfs file without
-> checking that its caller may write to them. udmabuf and a writable
-> IOMMU_IOAS_MAP_FILE both let the pinned folios be written, yet neither
-> checks that the file is open for writing, and iommufd ignores the write
-> seals.
-> 
-> Treat every pin as a write and apply the checks of a new shared writable
-> mapping: EACCES if the file is not open for reading and writing or is
-> append-only, EPERM if it is sealed against writing. i_mmap_writable
-> stays raised for the duration of the call, so F_SEAL_WRITE cannot be
-> added before the folios are pinned. After that, memfd_add_seals() sees
-> the pins.
-> 
-> udmabuf exports a dma-buf that its importers may write, and already
-> refuses write-sealed memfds. For iommufd, a read-only
-> IOMMU_IOAS_MAP_FILE of a file that is not open for writing, is
-> append-only or is write-sealed now fails too.
-> 
-> memfd_luo_preserve_folios() does not use memfd_pin_folios(). It takes
-> its own references to hand the contents to the next kernel and never
-> writes through them.
-> 
-> Yiming Qian and Keenan Dong reported the iommufd case and sent a fix
-> there, where Jason Gunthorpe asked for the check to live in
-> memfd_pin_folios(). David Hildenbrand and Christian König asked for
-> every pin to count as a write.
-> 
-> The udmabuf case was found with the AI coding assistant Claude, which
-> was also used to write the patch and this text.
-> 
-> Fixes: fbb0de795078 ("Add udmabuf misc device")
-> Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
-> Reported-by: Yiming Qian <yimingqian591@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Reported-by: Keenan Dong <keenanat2000@gmail.com>
-> Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
-> Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
-> Suggested-by: David Hildenbrand <david@kernel.org>
-> Suggested-by: Christian König <christian.koenig@amd.com>
-> Cc: stable@vger.kernel.org # 6.11.x
-> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
 
-I'm seriously not an expert for this code, so I don't think I can judge the correctness of this change.
 
-But feel free to add:
+在 2026/12/17 19:20, Jingbo Fan 写道:
+> check_inode_item() currently skips all validation of the on-disk
+> btrfs_inode_item::size field.  Because VFS represents inode->i_size
+> as a signed 64-bit loff_t, any non-directory inode item whose unsigned
+> 64-bit on-disk size exceeds S64_MAX becomes negative when loaded by
+> btrfs_read_locked_inode().
+> 
+> For a regular file, this directly breaks the buffered write path:
+> during a buffered write, btrfs_dirty_folio() compares the unsigned
+> u64 end position with the signed loff_t i_size, converting the negative
+> i_size to a large unsigned value so i_size is not updated.  A subsequent
+> call to pagecache_isize_extended() then triggers its signed
+> WARN_ON(to > inode->i_size):
+> 
+>    WARNING: mm/truncate.c:902 at pagecache_isize_extended+0x248/0x3b0
+>    Call Trace:
+>     btrfs_buffered_write+0xf82/0x15f0
+>     btrfs_do_write_iter+0x6c2/0x8d0
+>     btrfs_file_write_iter+0x28/0x30
+>     vfs_write+0x610/0xee0
+> 
+> More generally, no non-directory inode should carry an on-disk size
+> that cannot be represented in a nonnegative loff_t.  Reject such inode
+> items in check_inode_item() with -EUCLEAN while continuing to exempt
+> directories so legacy filesystems with historical directory i_size
+> accounting errors remain mountable.
+> 
+> Tested on v7.4-rc7+ by flipping bit 63 of a regular file's inode size
+> in a freshly created mkfs.btrfs image and recalculating the leaf
+> CRC32C checksum so metadata csum validation passes: unpatched kernels
+> reproduce the pagecache_isize_extended() WARNING (3/3), while the
+> patched kernel rejects the corrupt leaf at read time:
+> 
+>    BTRFS critical (device vda): corrupt leaf: root=5 block=5242880
+>      slot=4 ino=257, invalid inode size: has 9223372036854775820
+>      expect [0, 9223372036854775807]
+> 
+> A matching legacy directory underflow image (0xfffffffffffffff0)
+> continues to mount cleanly, and all CONFIG_BTRFS_FS_RUN_SANITY_TESTS=y
+> selftests pass.
+> 
+> Fixes: 496245cac57e ("btrfs: tree-checker: Verify inode item")
 
-Acked-by: Christian König <christian.koenig@amd.com>
+Nope, you are adding a new validation, not fixing a bug.
 
-Regards,
-Christian.
+Or every inode item related new checks will be a bug fix to the 
+introducing one.
 
+Remove the fixes tag.
+
+Otherwise looks good to me.
+
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
 > ---
-> v3:
-> - no flag: every pin is checked as a write, so udmabuf, iommufd and
->   include/linux/mm.h are unchanged (Christian, David)
-> - EACCES for an append-only file (Sashiko) and, as in do_mmap(), for a
->   file not open for reading
-> - argument checks run first (Sashiko)
-> - v2: https://lore.kernel.org/all/20261215142008.23424-1-dingf3ng@gmail.com/
-> - v1: https://lore.kernel.org/all/20261213005548.9685-1-dingf3ng@gmail.com/
+>   fs/btrfs/tree-checker.c | 16 +++++++++++-----
+>   1 file changed, 11 insertions(+), 5 deletions(-)
 > 
-> Jason, this means a read-only IOMMU_IOAS_MAP_FILE fails for a file that
-> is not open for writing, is append-only or is write-sealed. QEMU's
-> iommufd backend maps every shared, fd-backed RAM block with
-> IOMMU_IOAS_MAP_FILE, readable only for read-only sections, so a guest
-> with memory-backend-file,share=on,readonly=on on tmpfs or hugetlbfs
-> would fail to map its devices. If that has to keep working, I'll bring
-> back v2's flag.
-> 
-> Based on next-20261211 and tested in QEMU. The udmabuf and iommufd
-> selftests give the same results with and without the patch: udmabuf
-> passes tests 1 to 5 and stops in the hugetlb test, and iommufd passes
-> 236 tests, every file mapping test among them, and fails 5
-> (area_auto_iova in four variants and reserved_overflow).
-> 
-> I have more tests, which I can send privately. udmabuf refuses a file
-> not open for reading, a file not open for writing and an append-only
-> memfd with EACCES. iommufd refuses a read-only file with EACCES and a
-> file sealed with F_SEAL_FUTURE_WRITE or F_SEAL_WRITE with EPERM, and
-> F_SEAL_WRITE fails with EBUSY while a mapping pins the file. All pass
-> with the patch. Without it, the udmabuf cases and the read-only iommufd
-> case fail.
-> 
-> The check runs at pin time, so on an IOAS without a domain
-> IOMMU_IOAS_MAP_FILE still succeeds for a read-only file, and the error
-> comes when a domain is attached. An error from the ioctl itself would
-> need a separate check in iommufd.
-> 
-> Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
-> different fix there.
-> 
->  mm/gup.c | 29 +++++++++++++++++++++++++++++
->  1 file changed, 29 insertions(+)
-> 
-> diff --git a/mm/gup.c b/mm/gup.c
-> index ace9e68..6b920da 100644
-> --- a/mm/gup.c
-> +++ b/mm/gup.c
-> @@ -3598,6 +3598,24 @@ bool file_is_memfd_compatible(struct file *file)
->  }
->  EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
->  
-> +/*
-> + * Applies the access and seal checks of a new shared writable mapping of
-> + * @memfd. On success, i_mmap_writable is raised, so F_SEAL_WRITE cannot be
-> + * added until the caller lowers it with mapping_unmap_writable(). After that,
-> + * memfd_add_seals() fails with -EBUSY while the folios stay pinned.
-> + */
-> +static int memfd_pin_writable(struct file *memfd)
-> +{
-> +	int seals = memfd_get_seals(memfd);
-> +
-> +	if (!(memfd->f_mode & FMODE_READ) || !(memfd->f_mode & FMODE_WRITE) ||
-> +	    IS_APPEND(file_inode(memfd)))
-> +		return -EACCES;
-> +	if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
-> +		return -EPERM;
-> +	return mapping_map_writable(memfd->f_mapping);
-> +}
-> +
->  /**
->   * memfd_pin_folios() - pin folios associated with a memfd
->   * @memfd:      the memfd whose folios are to be pinned
-> @@ -3620,6 +3638,11 @@ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
->   * would be controlled by the userspace. This behavior is effectively the
->   * same as using FOLL_LONGTERM with other GUP APIs.
->   *
-> + * The folios are pinned for writing, so the rules of a new shared writable
-> + * mapping apply: the call fails with -EACCES if @memfd is not open for reading
-> + * and writing or is append-only, and with -EPERM if it is sealed against
-> + * writing.
-> + *
->   * Returns number of folios pinned, which could be less than @max_folios
->   * as it depends on the folio sizes that cover the range [start, end].
->   * If no folios were pinned, it returns -errno.
-> @@ -3648,6 +3671,10 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
->  	if (end >= i_size_read(file_inode(memfd)))
->  		return -EINVAL;
->  
-> +	ret = memfd_pin_writable(memfd);
-> +	if (ret)
-> +		return ret;
-> +
->  	if (is_file_hugepages(memfd)) {
->  		h = hstate_file(memfd);
->  		pgshift = huge_page_shift(h);
-> @@ -3746,10 +3773,12 @@ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
->  	} while (ret == -EAGAIN);
->  
->  	memalloc_pin_restore(flags);
-> +	mapping_unmap_writable(memfd->f_mapping);
->  	return ret ? ret : nr_folios;
->  err:
->  	memalloc_pin_restore(flags);
->  	unpin_folios(folios, nr_folios);
-> +	mapping_unmap_writable(memfd->f_mapping);
->  
->  	return ret;
->  }
+> diff --git a/fs/btrfs/tree-checker.c b/fs/btrfs/tree-checker.c
+> index a2aa4013e..70b3fe31d 100644
+> --- a/fs/btrfs/tree-checker.c
+> +++ b/fs/btrfs/tree-checker.c
+> @@ -1287,11 +1287,6 @@ static int check_inode_item(struct extent_buffer *leaf,
+>   		return -EUCLEAN;
+>   	}
+>   
+> -	/*
+> -	 * For size and nbytes it's better not to be too strict, as for dir
+> -	 * item its size/nbytes can easily get wrong, but doesn't affect
+> -	 * anything in the fs. So here we skip the check.
+> -	 */
+>   	mode = btrfs_inode_mode(leaf, iitem);
+>   	if (unlikely(mode & ~valid_mask)) {
+>   		inode_item_err(leaf, slot,
+> @@ -1319,6 +1314,17 @@ static int check_inode_item(struct extent_buffer *leaf,
+>   			btrfs_inode_nlink(leaf, iitem));
+>   		return -EUCLEAN;
+>   	}
+> +	/*
+> +	 * The on-disk size must fit in a signed loff_t.  Skip directories
+> +	 * as their size accounting may be incorrect on older filesystems.
+> +	 * Leave nbytes unchecked for the same compatibility reasons.
+> +	 */
+> +	if (unlikely(!S_ISDIR(mode) && btrfs_inode_size(leaf, iitem) > S64_MAX)) {
+> +		inode_item_err(leaf, slot,
+> +			       "invalid inode size: has %llu expect [0, %lld]",
+> +			       btrfs_inode_size(leaf, iitem), S64_MAX);
+> +		return -EUCLEAN;
+> +	}
+>   	btrfs_inode_split_flags(btrfs_inode_flags(leaf, iitem), &flags, &ro_flags);
+>   	if (unlikely(flags & ~BTRFS_INODE_FLAG_MASK)) {
+>   		inode_item_err(leaf, slot,
 
