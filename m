@@ -1,61 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509223;
-	b=p/cgJ5DIX6WSiog3QYeCDOzhvY9aU8qWRBcE3KpCOBzd/V8jkNofr7ud+ylPBpNF8xrl
-	 tqqsn1VPIXdX1jitHpgryCEays8bnTkgfjEQzm43/cCng8cJtG3E8TzJIy8pkrmXd9rbZ
-	 evKyoqwahxh1AQoLNQCXNQA7ZCxxQbVIvurB6qwx9j0JvSwTpwoXjT90hrhwEzgjvRUM2
-	 /nBM16EFcXrZ2VU6ouVpJkvb3ayLlLJqqNtwdKR9JVKC3ByvPw0jIBhiho1QSJs1V0T/U
-	 aH+Qfl1Y0Z+U60x7yvvR6NivKD9bLDlOTnJt27OQyIHEJHvi1wIlxTSB1v2h8so1bzg==
+	t=1797509246;
+	b=18NxN/uqcxF4MIg23q0801CvXkc+qxeStK6+TJhVVYyttPU297B4vrOR0Y9Q860yaODM
+	 N4aWUJmOEstxFNellDf+eGau/box7yjpxONPzQJyIL1HoVpAuEyLd5MnqoaYGaI/5OQvQ
+	 ECEa0tT/FQcv45HnXOS0gHCIpnIgHDcMu2n/f3IY7mfQeEkUYxZmO2PlKn/oLbIg9afZg
+	 HaNM6QVhmDos57EwQPB/cEz0M7M/jn+0rBwoy/JzJFux+4NtsDeGweN7CV9i+YIiwqPPJ
+	 f6rLqJQYhx5lvsBAF8Zv/x7iyY4kQLibURoqYDa1IBV3xL3UNiPgy25ZGUNfXIoO48w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509223;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=hfArPCKD+HpIc6O1H/MXos6Ru3Hl4KKMNLieWUtKZZI=;
-	b=iIt+4Bfl1PD3TOb7qpw4rgnHulvcWKgT4waKMvoQ2Il0LN6TsY4sueVjfRosm2DzxTeA
-	 0BqOnw6zqiNNmnXEe1ynf67doTsQyBhWH/ph8ZWYYfcbtcdw6NHI8YIc+xPwBtiMWCpJn
-	 /LzI1OtdDBeThNZfCVnJCbCPeGsnve9Lv1zC8IoRufTfwo3f8eqkIlZX2aE/4NHheiOhg
-	 /pGxpURedFGAa8KIKArTGgZABporjpZiSrnX+XpzayyQ92LY/vv5bQSNzLQEduzSBufMp
-	 kK6VG2b1rsWqLuI8Dklvd3k30APvu4Ce7Kan5yqbIxZW0UZmkh8IAQ8m/SHM/cRuSzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509246;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding:
+	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=FsULu4SZxfIOlWQjBGTdghoeL8AmwjImj8TLsyWA2T8=;
+	b=gL4J8Isv+6tb/PcyiqvdpKzPBoTjmKxIjN092ehla5awrXsoHkkZEkBqaQm+FalAaYGK
+	 wp6fgOxXy4f1TZM8eDO/sY0w6FxqbkndR1Tf29kQZ1cAlEOYOt92rP0mu/C+K0Nrts1tO
+	 5B4KdB5N5nfqpAkRBzDWlRgUXUS1qd9DTNmxpyyGlzzhWhGJLNnTfws5+mj3jprqRjAvO
+	 03fDCBFMukgIUHnstgZn7+x6tgKG3dLfHARV1FkxzA43o1Nq6zItSPLQps2borBR98WLd
+	 51A0AnebRPExPGm/EJFX1HxbcTqF68oTmiQSiHkhNVegW1FObaGhZw0auRfDr0EgcUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b="UEnRR/I2";
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=xpqSxT+x;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=m4TbnWX+;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cwUaGjlP;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Pa4oV67I;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3363606A31D;
-	Thu, 17 Dec 2026 12:07:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3363606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16D66606A32C;
+	Thu, 17 Dec 2026 12:07:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16D66606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=UEnRR/I2
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=hfArPCKD+HpIc6O1H/MXos6Ru3Hl4KKMNLieWUtKZZI=; 
-	b=UEnRR/I2q0PL8b6T94uyk6ABNxC2eqIdT78D2kHGxEsgvectus3WGEfMl36dgdOv774zJ+hq8rh
-	vSyTeS2LTEPWo1QSQ6n74gPMiclwWTWzhwpCwfIguaKRQvuPBQnglUNzW4009NS/om8Q8lYN/xbVT
-	NB8jmYBfGac5wpkSmFhHzAp2238t+RInJ4OdoIvBOyGL5pHaHU+uHmEwoo2YJ0qYKxgmqDXF48GGB
-	dy8bp3bkiAc7JIpnDz5GSJrpp2Yy+SRpVNFWL8AYZ427c5vVYnkkwXp9H4uZ6SODkI/Cj8MuFS3WC
-	fGXeKpbbXnFaBg/Ez3Ix+O4s9BQxAnN+jWSw==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xeAG9-0000000AJsi-42F1;
-	Thu, 17 Dec 2026 20:06:59 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 20:06:57 +0800
-Date: Thu, 17 Dec 2026 20:06:57 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Ryan Prinz <rc4d5a@protonmail.com>
-Cc: "David S . Miller" <davem@davemloft.net>, linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3] crypto: jitter - fix permanent health failure flag
- using &= instead of |=
-Message-ID: <ayPQYTtA_CVqVIal@gondor.apana.org.au>
-References: <20261207201010.995794-1-rc4d5a@protonmail.com>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=xpqSxT+x;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=m4TbnWX+;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=cwUaGjlP;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Pa4oV67I
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 2554C1F745;
+	Thu, 17 Dec 2026 12:07:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797509244; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FsULu4SZxfIOlWQjBGTdghoeL8AmwjImj8TLsyWA2T8=;
+	b=xpqSxT+xhVb1iQoV0KoOCuhhQo/OFiYD1TiYWzVIp6uOF7kGt3LS/bcGV2oY/PX/BDJYnl
+	U409nR9yScESnbPtOqCK9Kws2p8uTvz56FuTW4ZzBXY3yyKNI5mCy6IXQ9Gx1fOHgefwFg
+	6IFZPffdCaqIy7e0VaasKKjHFNGlMK8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797509244;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FsULu4SZxfIOlWQjBGTdghoeL8AmwjImj8TLsyWA2T8=;
+	b=m4TbnWX+hiy6iXPGZJD43DmkAq3CrBn0G73WBkSVz9ZdFnxJdTkcSKbGjuu5ba//YSbp7L
+	bWWFPODLMUDZ+zDQ==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797509243; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FsULu4SZxfIOlWQjBGTdghoeL8AmwjImj8TLsyWA2T8=;
+	b=cwUaGjlPJGAO5qGkuQFSrXFOBhtpuCLyL6T4jQk8CUBybE6HMc7CMvI1J0MsPyI8SPOQgT
+	N1F4MIFsT0EA/6jRyTPHZocBLvauyqtFgNX32F1SKdF55ys1FZzMkNCkAAF4H7uDiyewSN
+	W0NxRB7Ae2DssWfLWMNG9JdTYp00PSI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797509243;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FsULu4SZxfIOlWQjBGTdghoeL8AmwjImj8TLsyWA2T8=;
+	b=Pa4oV67IS/80xSiMwGiDRW86umoItBUU0It4d8ICLnOC+o+RAhhyMTeW9mxiveAY+w3vpX
+	L5uDWjcXtjDNKJDA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0D7AB13506;
+	Thu, 17 Dec 2026 12:07:23 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id Or5UO3rQI2veCAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Thu, 17 Dec 2026 12:07:23 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 923A718C845; Thu, 17 Dec 2026 13:07:22 +0100 (CET)
+From: Jan Kara <jack@suse.cz>
+To: Ted Tso <tytso@mit.edu>
+Cc: <linux-ext4@vger.kernel.org>,
+	Jyun-An Chen <jun930436@gmail.com>,
+	Jan Kara <jack@suse.cz>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] ext4: fix GETFSMAP skipping allocated blocks at end of block group
+Date: Thu, 17 Dec 2026 13:07:14 +0100
+Message-ID: <20261217120718.361322-4-jack@suse.cz>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217120514.3191-1-jack@suse.cz>
+References: <20261217120514.3191-1-jack@suse.cz>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,63 +118,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207201010.995794-1-rc4d5a@protonmail.com>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2415; i=jack@suse.cz; h=from:subject; bh=FLPFvbQJaOMZ66hYJKV+8Ggwu5rQVFt8x3ScEe4RUNI=; b=owEBbQGS/pANAwAIAZydqgc/ZEDZAcsmYgBrI9B2hxZKb7czi7EcEcknZ+2Qztll9mRSomKSB o0LQ7jFRrKJATMEAAEIAB0WIQSrWdEr1p4yirVVKBycnaoHP2RA2QUCayPQdgAKCRCcnaoHP2RA 2Q+LCAC+G+sBJ9nCf5j0h0wO3v1VQYCLQYJSiEVL2avPKU2bhAVmtlQRK0+H88kLs7eQDDx7rFf gL+qCPesAeoWjHJssO5+WBJvic5aAYktQmQlTwPmnJnyxHGW8igIWCWEYL05q474c5DKKtebKOE E2TWrAFGpn05lGBvNOy2U8QMrQ/RLxurXcHgsS5JPkra3sHFt6cezaZaD0bFk6ZPNrUQWcLTKfw X9mIEiK4uGvp2eORRfUSRqyKqcj0JrTW7qV3rzZHOdPrwxLpj6yX9YCSf/+vrSaF5PvYDhaLL9N 1QV6/rz+AABKSddTn2H2y8UXzrHh5iIy/6wCYdIM//qXSlra
+X-Developer-Key: i=jack@suse.cz; a=openpgp; fpr=93C6099A142276A28BBE35D815BC833443038D8C
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -11.80
+X-Spamd-Result: default: False [-11.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_MISSING_CHARSET(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_TLS_LAST(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_CC(0.00)[vger.kernel.org,gmail.com,suse.cz];
+	TO_DN_SOME(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,imap1.dmz-prg2.suse.org:helo];
+	FROM_EQ_ENVFROM(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCPT_COUNT_FIVE(0.00)[5];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com]
+X-Spam-Level: 
 
-On Mon, Dec 07, 2026 at 08:10:27PM +0000, Ryan Prinz wrote:
-> jent_read_entropy() is supposed to permanently retire a jitter RNG
-> instance once its startup retest confirms a health-test failure
-> wasn't transient. The line meant to record that uses &= instead of
-> |=. &= can only clear bits already present in health_failure; it
-> can't set the permanent bit on its own, which is backward from what
-> "mark the permanent error" needs.
-> 
-> In the common case this line runs with only an intermittent bit set,
-> so the &= clears health_failure to 0 instead of setting the
-> permanent bit.
-> 
-> jent_health_failure() only reports a failure when fips_enabled.
-> There, crypto_jent_get_bytes() panics on this same call's -3 return
-> before any later call could observe the incorrectly-cleared state,
-> so the bug has no observable effect today. It would matter again if
-> the panic-on-failure behavior ever changed, or if this code were
-> reused by a caller that doesn't panic on -3.
-> 
-> Fixed by using |= to set the permanent-failure bits instead of
-> clearing everything else.
-> 
-> Fixes: cf27d9475f37 ("crypto: jitter - use permanent health test storage")
-> Signed-off-by: Ryan Prinz <rc4d5a@protonmail.com>
-> ---
-> v3:
->  - Updated to correct function name crypto_jent_get_bytes().
->    (Sashiko's automated review.)
-> 
-> v2:
->  - Corrected the description of this bug's impact.
->    jent_health_failure() only reports a failure in FIPS mode, and
->    the caller panics on that same -3 return before any later call
->    could see the incorrectly-cleared state, so this doesn't let
->    entropy generation resume from a failed source the way v1 said.
-> (v2-v3 found by Sashiko's automated review.)
-> 
-> Verified with a standalone check mirroring the exact bit values
-> (JENT_RCT_FAILURE = 1, JENT_RCT_FAILURE_PERMANENT = 1 << 16, etc.):
-> the unpatched line reduces health_failure to 0 starting from an
-> intermittent failure; the patched line correctly preserves and sets
-> the permanent bits.
-> 
-> AI Disclosure: An AI assistant was used to assist with the
-> analysis and testing. I have verified the issue, the fix, and the
-> test results myself and take responsibility for this contribution,
-> per Documentation/process/coding-assistants.rst.
-> 
->  crypto/jitterentropy.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+ext4_getfsmap_meta_helper() gets called for the used blocks at the
+beginning of the queried part of a block group. When no fixed metadata
+extent overlaps them, fsb remains set to fs_start and the function
+advances gfi_next_fsblk to it. However the used blocks at the end of the
+previous group may not have been reported yet. These get reported only
+as a gap in front of the next record we emit so advancing gfi_next_fsblk
+makes GETFSMAP silently omit them from the output.
 
-Patch applied.  Thanks.
+For example, on a 128 MB filesystem with 1k blocks and flex_bg where a
+60 MB file fills several block groups, we return (in units of blocks):
+
+  [8451,8963)    inodes
+  [16385,24577)  unknown
+
+so blocks 8963-16384 are missing although they contain file data. In
+total 31224 out of 131072 blocks are not reported for this filesystem.
+
+ext4_getfsmap_helper() already advances gfi_next_fsblk past each record
+it processes so there's no need to update it in
+ext4_getfsmap_meta_helper() at all. Just remove the updates. The used
+blocks are then properly reported as a gap before the next record or at
+the end of the queried range.
+
+Fixes: 4a622e4d477b ("ext4: fix FS_IOC_GETFSMAP handling")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jan Kara <jack@suse.cz>
+---
+ fs/ext4/fsmap.c | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/fs/ext4/fsmap.c b/fs/ext4/fsmap.c
+index f41c2298d196..40bdb7736ad5 100644
+--- a/fs/ext4/fsmap.c
++++ b/fs/ext4/fsmap.c
+@@ -196,11 +196,10 @@ static int ext4_getfsmap_meta_helper(struct super_block *sb,
+ 	struct ext4_fsmap *p;
+ 	struct ext4_fsmap *tmp;
+ 	struct ext4_sb_info *sbi = EXT4_SB(sb);
+-	ext4_fsblk_t fsb, fs_start, fs_end;
++	ext4_fsblk_t fs_start, fs_end;
+ 	int error;
+ 
+-	fs_start = fsb = (EXT4_C2B(sbi, start) +
+-			  ext4_group_first_block_no(sb, agno));
++	fs_start = EXT4_C2B(sbi, start) + ext4_group_first_block_no(sb, agno);
+ 	fs_end = fs_start + EXT4_C2B(sbi, len);
+ 
+ 	/*
+@@ -226,16 +225,11 @@ static int ext4_getfsmap_meta_helper(struct super_block *sb,
+ 			error = ext4_getfsmap_helper(sb, info, p);
+ 			if (error)
+ 				return error;
+-			fsb = p->fmr_physical + p->fmr_length;
+-			if (info->gfi_next_fsblk < fsb)
+-				info->gfi_next_fsblk = fsb;
+ 			list_del(&p->fmr_list);
+ 			kfree(p);
+ 			continue;
+ 		}
+ 	}
+-	if (info->gfi_next_fsblk < fsb)
+-		info->gfi_next_fsblk = fsb;
+ 
+ 	return 0;
+ }
 -- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+2.53.0
+
