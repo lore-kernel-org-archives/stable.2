@@ -1,56 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516736;
-	b=BARi1MR6l6/O/XPEf6Yaq+/hpCDlTC5gm7gfPMe45/WOYDDHmpJcCPHOXWdSM9E+qoS5
-	 0PwMIuQ3n3V9a5uKjXJVveVJglIzdvZrz37AfGmOLetbtp4JMvt14M+P7VZbiacLOeFMw
-	 UekRZ0eKoEpWofZcGQ0nfIo0POQ9gbevTE66qPMRx1yYgKGqDjIeCNWigNMpmYzG3Y2sO
-	 PQNjA/GlX7EEymFpaz8ICMvAw7/xWt8Vr9USx14mAEp0DIheTxgF7YZHhKQ18KcmNAbgp
-	 r6CWBvvQ5m1NqgXyrvsw0pyDTlMnXMEKfiq4AMW8tScOyz1pOzNvoM9+Vjwwtc271Dg==
+	t=1797516757;
+	b=yFOAoxZt1S9WI6XSxgAsRy8+XFPr/6lWCUTQjOVvh4/dPa18UY/aUz6wCgleX6gDwe+y
+	 HwCcrrVvLrzLIi8Vq6nWhX/BFxC+xcnIw3z7jldqZkjddSLYJK4ELNRAZjFeZkKbsdeXZ
+	 jlSyDtv4/shDxSJXr4DD1iXsj5Is/0ItZYOBMnOsj+onducfBDAoRp/oxCRgqR3VaVVSt
+	 y/O3V8EncGgL85kZyHfllW83RXJD8bIvbsXhw2ZYk5gLaOo+cZmPOxgsJo1Dkcc2zTD0O
+	 YOxd7Jlo5DfHW9Wc1Y5kuFg/t7ebxV5Tv2oTW+bDHHWMWPCsqHAcmtWlPiqtVZxzQNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516736;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=xT5fnrtGxbSZ/rocXTyYK2XF08F33zGuq3sRnt1/GpM=;
-	b=Rqo8WmW87GPCn7gLZDVZPI3zLENpc0FQ+xz8mWja2p+3S9MDb54cUmj4N5RBsoAAi1Eo
-	 lLzB0U25MP+hMH5jAxAjPUSbKabdfLqXsCpf9TBHc98rEk1HzWVrzInZ/eb4AdP72eYM8
-	 PDln+CgZHL27+Y/yUVb7PrTzPF2YXCTh4j/xCYpXr0YEnOLymmAkoc9HfbAXfOz2x6MHB
-	 GYhib5mIS2O+IHmaTiVHgvPREYWoecPjmnUfKDNlKN3BgAPEghUVKB3RntiptY4674XDT
-	 Gov9j2dGkAvHnHEeNNusKgsxwipuNK0cze5k/8C4PY4VEJj7yrdmWPNmzFggJ+j+Ltg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516757;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=eHDi2oHBSBbDSIm+g3sa0n5amqVcK+Ev0DUm9ppuGZ0=;
+	b=Ulmi4Qn5hqHV3UgyG/PEfqlfsUuMbcRTtOrTi7BlTgbzw9knGhi547I6/7WLpr6WbBQL
+	 FrlUIswyq4pjSd0p7SEOheAWSK92GJwpN96ChtxL7BDRGOnEkZM945/l6wz8vzgb58/pW
+	 6c9XYXmRX/3jz6OJZD/2Au2NzXRrbIJOOelkrf24SVaX3hcfbJAXzGLp65WDyQ9YHj96D
+	 OkQBTrOf28VaWYEb6eX0poXddi8sivLKjFYvgJR5pmBl90PFNCOzliMcaHCtSCtMeZHjX
+	 x5QYuUKYB/hgB6qLJg1jMdjkBmlkAqJL3WNepLgestChq0rpyCatu4TsttuAx4CkZkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChCYV6bM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L4wJZgPU;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE23606A31D;
-	Thu, 17 Dec 2026 14:12:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3DA2606A334
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:12:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3DA2606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChCYV6bM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01F9A1F00936;
-	Thu, 17 Dec 2026 14:12:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516736;
-	bh=xT5fnrtGxbSZ/rocXTyYK2XF08F33zGuq3sRnt1/GpM=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=ChCYV6bM7OoXf7qs50u6ViP7KS8yGD07xRxdIJkhQZwJ6QTxDHfeOOfJuWsnCOOb6
-	 lUez9+GGr7/e1lEWGcq8gx1+j0c/JS/arDwUff99DcsiDX+idKq58SBuKVyrhv6qzp
-	 r50anBH8nGhm4nrDiXTtzej2TIRasFZsHbV7ruGUdiBnSMv37lDnCoNfThkgLaqe8c
-	 xzOwI+S42Y/1Ci609Evo0zvl5ZqmTp0MrSdry3m7Fu+umZ5cAZF3oyM7vVmKCBeWdr
-	 aOdq2blB2Uxe7O4jljBiJjxEO9BAjV28S3iJUabw7fzPj8dLRG6MB3GpD5yt4ikqD/
-	 EPik25e2oWc3A==
-From: Leon Romanovsky <leon@kernel.org>
-To: Selvin Xavier <selvin.xavier@broadcom.com>, 
- Kalesh AP <kalesh-anakkur.purayil@broadcom.com>, 
- Jason Gunthorpe <jgg@ziepe.ca>, Yuansheng Yang <0xbeac@gmail.com>
-Cc: linux-rdma@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261215164609.262618-1-0xbeac@gmail.com>
-References: <20261215164609.262618-1-0xbeac@gmail.com>
-Subject: Re: [PATCH v2] RDMA/bnxt_re: clear sq->swq pointer on error in
- bnxt_re_setup_qp_swqs()
-Message-Id: <179751673226.721860.13081023191614871984.b4-ty@b4>
-Date: Thu, 17 Dec 2026 16:12:12 +0200
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L4wJZgPU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797516756;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=eHDi2oHBSBbDSIm+g3sa0n5amqVcK+Ev0DUm9ppuGZ0=;
+	b=L4wJZgPUu6pN//9Ry4xW8Kgv2L6qpuwjXy7aDPwOYjvVflLyVwnvxSjV/bfPYyHqw+qIB2
+	tnwVrN2Q2yqK8Tip2ylmtjFwm9z/Y7EMDe8X7PmpP3Yi69817w2gvwiwKiu5Unk5ufFygV
+	JRNxUtOg/rtvp8PzFNvbTAX4cbCv7OI=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-322-QvhJwukKMKa7I9DcuQswzA-1; Thu,
+ 17 Dec 2026 14:12:31 +0000
+X-MC-Unique: QvhJwukKMKa7I9DcuQswzA-1
+X-Mimecast-MFC-AGG-ID: QvhJwukKMKa7I9DcuQswzA_1797516750
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8FDCB1956094;
+	Thu, 17 Dec 2026 14:12:30 +0000 (UTC)
+Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 726C51956095;
+	Thu, 17 Dec 2026 14:12:28 +0000 (UTC)
+From: Paolo Bonzini <pbonzini@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	kvm@vger.kernel.org
+Cc: mlevitsk@redhat.com,
+	peterz@infradead.org,
+	stable@vger.kernel.org,
+	x86@kernel.org
+Subject: [PATCH] x86, bitops: add memory clobber to constant {clear,change}_bit
+Date: Thu, 17 Dec 2026 15:12:26 +0100
+Message-ID: <20261217141226.141768-1-pbonzini@redhat.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,32 +77,75 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-d2b70
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
+Back in the day (at the beginning of the git history) adding a memory
+barrier before or after clear_bit() used macros smp_mb__before_clear_bit()
+and smp_mb__after_clear_bit().  These were compiler barriers, matching the
+lack of a memory clobber in the constant branches of arch_clear_bit().
+Commit d00a569284b1 ("arch,x86: Convert smp_mb__*()") then renamed
+those two compiler-barrier macros into smp_mb__before_atomic() and
+smp_mb__after_atomic().
 
-On Wed, 16 Dec 2026 00:46:09 +0800, Yuansheng Yang wrote:
-> In bnxt_re_setup_qp_swqs(), which only runs for kernel QPs
-> (!qplqp->is_user; user QPs return early at the top of the function), if
-> rq->swq allocation fails when !qplqp->srq after sq->swq has already been
-> allocated, the error path frees sq->swq via kfree(sq->swq) without
-> resetting sq->swq to NULL.
-> 
-> Both callers, bnxt_qplib_create_qp1() and bnxt_qplib_create_qp(), destroy
-> the firmware QP and propagate the error back to bnxt_re_create_qp(),
-> whose free_hwq unwind label calls bnxt_qplib_free_qp_res(). Because
-> qp->sq.swq is still non-NULL, bnxt_qplib_free_qp_res() calls
-> kfree(qp->sq.swq) a second time on the already-freed buffer.
-> 
-> [...]
+Later, the memory clobbers were added to the non-constant cases by
+commit 5b77e95dd779 ("x86/asm: Use stricter assembly constraints in
+bitops"), because the existing memory operand isn't precise enough
+for btr/bts/btc instructions.  However, because that reason doesn't
+apply to the constant case, it was left unchanged.  At that point
+smp_mb__before_atomic() and smp_mb__after_atomic() still had compiler
+barriers though, and everything was fine.
 
-Applied, thanks!
+In Linux 5.3, however, commit 69d927bba395 ("x86/atomic: Fix
+smp_mb__{before,after}_atomic()") did the opposite of what the subject
+says: it strengthened most atomic RMW ops to include a compiler barrier,
+and made smp_mb__before_atomic() and smp_mb__after_atomic() no-ops.
+Unfortunately, clear_bit() and change_bit() at that point still lacked
+a consistent memory clobber, which means that this sequence:
 
-[1/1] RDMA/bnxt_re: clear sq->swq pointer on error in bnxt_re_setup_qp_swqs()
-      https://git.kernel.org/rdma/rdma/c/1802db658a22c8
+    clear_bit(CONSTANT, p);
+    smp_mb__after_atomic();
+    if (READ_ONCE(q)) ...
 
-Best regards,
+could now have its read moved before the clear_bit().
+
+Do it now, for both arch_clear_bit() and arch_change_bit(), to avoid
+any reordering in the presence of clear_bit() + smp_mb__after_atomic().
+
+Link: https://lore.kernel.org/kvm/sashiko-outbox-274390@kernel.org/
+Fixes: 69d927bba395 ("x86/atomic: Fix smp_mb__{before,after}_atomic()")
+Cc: peterz@infradead.org
+Cc: stable@vger.kernel.org
+Cc: x86@kernel.org
+Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
+---
+ arch/x86/include/asm/bitops.h | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/arch/x86/include/asm/bitops.h b/arch/x86/include/asm/bitops.h
+index c2ce213f2b9b..dd57af6ab5af 100644
+--- a/arch/x86/include/asm/bitops.h
++++ b/arch/x86/include/asm/bitops.h
+@@ -74,7 +74,8 @@ arch_clear_bit(long nr, volatile unsigned long *addr)
+ 	if (__builtin_constant_p(nr)) {
+ 		asm_inline volatile(LOCK_PREFIX "andb %b1,%0"
+ 			: CONST_MASK_ADDR(nr, addr)
+-			: "iq" (~CONST_MASK(nr)));
++			: "iq" (~CONST_MASK(nr))
++			: "memory");
+ 	} else {
+ 		asm_inline volatile(LOCK_PREFIX __ASM_SIZE(btr) " %1,%0"
+ 			: : RLONG_ADDR(addr), "Ir" (nr) : "memory");
+@@ -123,7 +124,8 @@ arch_change_bit(long nr, volatile unsigned long *addr)
+ 	if (__builtin_constant_p(nr)) {
+ 		asm_inline volatile(LOCK_PREFIX "xorb %b1,%0"
+ 			: CONST_MASK_ADDR(nr, addr)
+-			: "iq" (CONST_MASK(nr)));
++			: "iq" (CONST_MASK(nr))
++			: "memory");
+ 	} else {
+ 		asm_inline volatile(LOCK_PREFIX __ASM_SIZE(btc) " %1,%0"
+ 			: : RLONG_ADDR(addr), "Ir" (nr) : "memory");
 -- 
-Leon Romanovsky <leon@kernel.org>
+2.56.1
 
