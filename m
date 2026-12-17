@@ -1,100 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.217.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534673;
-	b=OZswaImOtgDuoPY0WVqQGie0TzpL2YEPphb/quDOQNN4Jn/NRyhf2v1udExT7zSDiYbm
-	 TeYx1yGRKE3NQ1zDDhnPlGMpAhrdKAo8X5vAPnE8UNZVt93mU6eKLkMQERo5HEBJsv9dG
-	 eQRtVzk08oTSOmnxiBI2uRuCraEMSu/ZXQktkf6+aqD4ZUlCbE1Irj7stWpJjSyAFsFTj
-	 LqD7/vu6jePcBxByKmqEukZ3X4mPJUVjBBCrYQu/ph4KFZI4hWyiJ91RxNece71Zj4Hwb
-	 QAStAocMx1KKHMvpXiWkEz6xGb2RLPewBDol0FGjuTypiZrYFNXHzdMMxUZa4WYo54Q==
+	t=1797534676;
+	b=yQHBm+RF9/x/nkTS6DapBwuRYhDZh7s6LipJYFfY5NbexeYKgsvqX7Qx4IKf+VB2v0Np
+	 YAIdKpzKk4eVhPgK88HDhRMlonC3jVYpCDjd6n2wBnWGe2hYAe3SrMt5iffi8/ZwSN9US
+	 LPpzmKSbBsyYyg7lJUuUYhrGw3LnkqhboOJLeB2TzNP/2e6pyerq+x6VJlJpcBHD+Ompz
+	 uY43zDcr5ituv5e1Soug2idwwRxdYrSLy71KaECky+B+KawDJnUJcbIY2iPTHdwLPxwH8
+	 7AooyFPRFt8iwr4MmHYh1ADXU8CtQla5RLm858q/rhWRy6PghDDCJt2eAQKsmni+pYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534673;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797534676;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=G/BPj8iooAvYgdZc5PFkvQfvgJpgy+2tMXKCzqEjN70=;
-	b=WBi2DiKqQtD9P9bQwG/ghHIxqIc7h3RMbJe8Eo5qkemyMS/ed/A3Id3/BURxef2g5aZy
-	 KriMMrfDeZNMLGcEtlxIOFAnrslnLr3cy07z0el5oryjbEZwT5h8sObdAxHfwEPBGQe3w
-	 KDq8fbtIKaCPsdPspRnG32YaQiKyEEDUL6PxXFMohBqwHt3RaaaogkcwtTObWTPYGgxOI
-	 cHu2yVx7gaaopldWTZslyqwjDkxfAWa+BM7tuwn5bVSkWEfNwg42iDuYoBnRcsmCaGMVj
-	 xUqkAE8p2e+lsiCXMkk41yPalu0lenOX/Owh191Gi+NIHQaNU53HjTojgZ1bn+6/TYQ==
+	bh=eMK0GZ0Wi67ItxTG7OLQXD7AmO6/wfm4IGNmXq38kwo=;
+	b=15nji3ev9RflHPIcDGWzP7JWdcpJ9RwwY8MLzC2J4DUCz9I67xMRQRDiOPj7sz8dQbax
+	 TtgjFeNQ8uMdhtDy5tkRHQUDpgkJZHm3ASJwKbv/1lcAA/s/ytvtcADH/fyTj9kQhzCme
+	 s+L1MEXG+QN7tAAlMwQBE8/AxruHADTmpvUqj+AphHCWy6/bplM5myFzdB3WRC1+MClRy
+	 J5/na3jDcavr36AUJ3NOR7QBiGN6YwlATvh+n3/uKd0EaY5cRDR4YFAKmaMhAKpQcNsvq
+	 UDOQoKEpuy9cTmbZrE1ybzPEMj3QlZ/hRS1kzmGmyW/Jw27SlQTVuAlFI+NaNPBqCrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FUOmx0LF;
-	arc=none smtp.remote-ip=209.85.222.178
-Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uwVQzeGl;
+	arc=none smtp.remote-ip=209.85.217.48
+Received: from mail-vs1-f48.google.com (mail-vs1-f48.google.com [209.85.217.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB7B606A32E
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:11:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AB7B606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 169EF606A329
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:11:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 169EF606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FUOmx0LF
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-94c3441515fso122992585a.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:11:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uwVQzeGl
+Received: by mail-vs1-f48.google.com with SMTP id ada2fe7eead31-74ab99038afso763381137.3
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:11:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797534672; x=1798139472; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797534675; x=1798139475; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=G/BPj8iooAvYgdZc5PFkvQfvgJpgy+2tMXKCzqEjN70=;
-        b=FUOmx0LFQb0G/a1qqyUWmXk8otanNz2/PLDWCraPz0p/JWt0y139b3O9QCjqSS3Ygm
-         Baf2yiDMwd3bSFZODj01xqtGHzMBTeMc8sOocg6Op7yeT033KiyzoEiFDoQMocp0CAfu
-         SgSXz0txqVA8VspxmguJYfwQ1Qos4d6yjUK6lK/zKsUlQrW5RdbPjaIYXZUYGHbOPZZU
-         q6HarbXUi6K90GVVwhp2Xm0hKFB7L858VZa4ErxYNgNWsDVzWvW9EGvKHqDY6pANW70J
-         5u+pKTz+auBrEz4vJFS9rQFIDUiJokOkaErJrBPb5vPVXR+U2RCA7loKR56W1q7+btG5
-         V/MQ==
+        bh=eMK0GZ0Wi67ItxTG7OLQXD7AmO6/wfm4IGNmXq38kwo=;
+        b=uwVQzeGl4HEjstZDaS9OINxXVlz21HCpyXrh6FqOubk+S6WlIc5B179EOok46G7NDu
+         axiFGe9W/P5fBWVU89zv20RAQ7//M6TGsDo8VpijQdprDHpMO5xDY9pfThSJn60NsvNg
+         OkEqx/fq0IXnjv6nEbainLCnx1Ewr3QBcsX2hZehHUtLQOqCF5lautMMp/DzVX9b2zFw
+         SoF6a8/6zlWlV6Cwlk5tvmo+GVNza8rKEXYpzM2+NscXrXVp7JlMOXq0+K2OJuC3rFv+
+         UsHS1XMmLpeYm5WfMgsYG+1bOkh8/xmuL804v/39jA9i075sFpwRlwnUXGIoLqpkanl0
+         3UFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797534672; x=1798139472;
+        d=1e100.net; s=20260707; t=1797534675; x=1798139475;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=G/BPj8iooAvYgdZc5PFkvQfvgJpgy+2tMXKCzqEjN70=;
-        b=kjH1TsZk1mVFQuiN2bzXLsF/ZJMLJTLL+3Hq+GHRsUpNUCUbl0VNFcfHzMwf88tiDF
-         aUVwjdgIMFnj0tIteR5NLPlHVbCEYaLvT4Z/CtD5alQtxvdNgfy8e1Jrd414MdrrsSzc
-         swgjcacxmdhS9uKtiU8TvizQRkm6F7tCteID6/9FYSTrvt/vFjnkbPId1QxSjKSwxlOz
-         Y+AozOxztOVlyo+9WI8HFc36rT+YBoAiULftkmVjsh+gHX4h3qDJGw024D19c6jKlvBb
-         T5KUc4jycSTiSJiuvMfrMFTD78UDnGyhtl3Xavxc6NMuRXnEQi3xkQr0Phw5GHsL9Rk/
-         8pBw==
-X-Forwarded-Encrypted: i=1; AL+hErF8ytAjx1zVUSAePk4N/hxrOAI/5DKpQgUbu+ztiHRBuCbd1DunfuRayK1PN7BlJKZuU4LEgVw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEVrWv+2f93ytuhqbSD0cVvblPL+aFqYa9T+Emhl2SRmswfCtBl
-	AqXHltXOAmOU5MdGlKsoOayaFMKWnj8gSDjOMvU65yifPvUFhcQNLwnK
-X-Gm-Gg: AZFdTZffnLa+Gy8KTooURYokLbQzlbv9TAZEre9YDZ39W0cyxbYCcpV5yHS/odzTtyR
-	hEThzcUiWdUHQ9SX6AlfNIpe51jlttx9kQxkx8HTfdpr6LilHKawrW9F+puOVc1TB+zzvhP6Sap
-	IVlmB10BmKkS6eyiXjo6FOeVRr9OTFcC24nCndsvrm2WvhFiu5f8bkYSkuA6msAaXyDrFROqNLM
-	fohUN+qEMqqzUzYmBCuY8O13+h4Ht+WebqJwqPDHodxFZt+sBG3GL2j9rDgPjSL+uDP0huXohXH
-	mFqrBHi5CXjAMJ6mVUZL2sTfx88cdJYMWs4/FOzF9hHz9YoRbcb71QTZ0Seg7lxgrrSiQnbvmPH
-	C0vzpEUKJuj+Cd7PVF0A9fDVGmXEFPU9Yu8aq3WhzmL6+BBYVU629aHQrO4dzmzWhzYaFOFDcQR
-	5COvapc+qURGWCLDbIxHf29kqm82WWBc9F4b+du8u+C8f2+ODUKzS+D9QySTDNVkcMaCNZXGSWC
-	fgnEZuLm7a+fOepKFZzHZqm5oP8nR/Atnkd5VsfKFIH5kNPVPMVJcKiUgw903CMAiwwAI65NRth
-	OW4FUvNBYq0yIMH4C6MbIiAmtibujoz1nYN5t+ZG5jY+d3mOiIRZ1akfoJrWwh/VedoMU87OyUM
-	JePAefBakRFpRDU3J4XeF5sCr2Q==
-X-Received: by 2002:a05:620a:2808:b0:949:c454:291b with SMTP id af79cd13be357-94e6e1faad8mr853709385a.37.1797534672286;
-        Thu, 17 Dec 2026 11:11:12 -0800 (PST)
+        bh=eMK0GZ0Wi67ItxTG7OLQXD7AmO6/wfm4IGNmXq38kwo=;
+        b=oW0n1ZAsL7bcLxH63TCh1RSDxvpeiPYyOtrk3AkuT20GxX7akrLVtXmR2116i8B/mp
+         BgwfdupX7//Zt1D3reTsAacIhinWWEGpGOnR6K4s9S8rNrqRvqTrwojp70v+24SlXwpg
+         RGjnd24xmuAYPGZO7ww9wVQ4x33197Cw3NuUjpXlaI0ES4jNK8Tv54kJLhDa0ZPGKx57
+         zwFoMbA4dMiGQtZCwsntaViEzrWu+9PQ6TkT4TxH35p/moboQxponlYsFt22neClIHU6
+         t7jUqosCJcFxM7byrzdRskub10UJ0eHRAGkPLzVsg12THQoo1zQCaE0iCAD+txBoZuBO
+         nJ/g==
+X-Forwarded-Encrypted: i=1; AL+hErFdWBgQ59xZmusYxdYzIJ0lh6Q5o0n5XTJARgADopV54+bpOFntZlPjdIlFV8RBp+3dMfs2aHQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7IQcf+4hSm61WvMxa5b9F5ioJdOMDpoGgt7DhXnL0gO5nKXsT
+	1/honcMpYvt/7vqFtk4st2G8iqrRk2v/7IbFjGcaG9Jfgkbtpfm3RhD+
+X-Gm-Gg: AZFdTZdfcK87JcL7Gmqd+AWwMHxEeljzuKcsSm3radiN41OwCe2/GT5hq8p4m3CRAof
+	WoiW0rQzTczVyRg9FgEEwd5R9SG3GH/G3j6m23H0gBaV90XuErs5CjHtZf7S+NM5ypYygsiDF0J
+	4dtKghLcHmVJbsj8RpSL6Ojx6J6z80ay6x43PJFmB7+AlURHRWjAxEUngIn1GOrjA3xTbWUvtw4
+	f2EeS9DwEbxBB/NJ9Vgyf2AwmxP3BrERqw4b76oSZKeRmLoFq/Qvqy+D1BhncQK7r9NH+7dtfwR
+	Ast5445I3gdKLTIoIdV+WnvmzWzd1GFhaNt6yz6wNUJhvbDVBZXHsuyQHspc5AyFJrIH2LVZfnM
+	IRqeRdHtcRKA+HH7+m4ZXifO0ylLWZgKUaaOv8N9q617H8CAgap59fAADMil8JdT7J7cksvJTWw
+	A6L0VssvqtsLpmnSuj/iQZ6HwQdXKDBC06YBv3QBe5CcQx4sDH6YV9rIlJT6MxhB1t2vkATV8WQ
+	iFmejBTo+rP3sJdwSuel3GAP5xvR0THwaDKQbaD9yenWlmKva07ONNo9vAMuo1DAZua5jZ0i8K4
+	hwdR+AGz5IrMxFl2NzzbkL4DWb715hHmFt6r7t8qrDXVgeXI73OyKw8xJFaHwFL6L8pziKwKF7V
+	ZEnt/NUHORTIEZft8/y66aRWkYw==
+X-Received: by 2002:a05:6102:a46:b0:7db:2e75:9dbf with SMTP id ada2fe7eead31-7dd6c35f331mr1694262137.17.1797534674989;
+        Thu, 17 Dec 2026 11:11:14 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94dfe81f958sm369075885a.15.2026.12.17.11.11.11
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fa7fcsm51023326d6.16.2026.12.17.11.11.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 11:11:11 -0800 (PST)
+        Thu, 17 Dec 2026 11:11:14 -0800 (PST)
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+To: Paul Moore <paul@paul-moore.com>,
+	Stephen Smalley <stephen.smalley.work@gmail.com>
+Cc: =?UTF-8?q?Ondrej=20Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>,
+	selinux@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] perf/core: Fix 32-bit truncation of address filter file offset
-Date: Thu, 17 Dec 2026 22:11:09 +0300
-Message-ID: <20261217191110.35-1-ndokutovich@gmail.com>
+Subject: [PATCH] selinuxfs: Fix 32-bit truncation of mmap policy offset
+Date: Thu, 17 Dec 2026 22:11:12 +0300
+Message-ID: <20261217191112.52-1-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -107,82 +99,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-perf_addr_filter_vma_adjust() computes the VMA file offset as:
+sel_mmap_policy_fault() computes the policy file offset as:
 
-    unsigned long off = vma_start_pgoff(vma) << PAGE_SHIFT;
+    offset = vmf->pgoff << PAGE_SHIFT;
 
-On 32-bit kernels unsigned long is 32 bits, while a file mapping can
-have a page offset large enough that the shift overflows.  The truncated
-offset is compared with the filter file range in perf_addr_filter_match(),
-so a filter matching the low truncated range can be applied to a VMA
-mapping a different part of the file 4 GiB or more away.  perf_event_mmap()
-in the same file already casts vma_start_pgoff(vma) to u64 before
-shifting.
+On 32-bit kernels this shift is evaluated in 32-bit unsigned long before
+the comparison with roundup(plm->len, PAGE_SIZE).  A mapping at a file
+offset at or above 4 GiB therefore wraps to a low offset, passes the
+bounds check and maps an unrelated (low) page of the policy image instead
+of returning SIGBUS.
 
-Use u64 for off and widen the comparisons in perf_addr_filter_match() so
-the full file offset is matched.  Replace the endpoint-sum range checks
-with subtraction-based half-open overlap tests so that adjacent ranges do
-not match with a zero-length range at the 4 GiB boundary and endpoint
-additions cannot overflow.  Use min_t(u64, ...) for the clipped size.
+Use a u64 offset and cast vmf->pgoff before shifting.
 
-Fixes: 375637bc5249 ("perf/core: Introduce address range filtering")
+Fixes: 845ca30fe969 ("selinux: implement mmap on /selinux/policy")
 Cc: stable@vger.kernel.org
 Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 ---
- kernel/events/core.c | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ security/selinux/selinuxfs.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 0b015a868df6..0ea60e68eab6 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -10074,7 +10074,7 @@ static void perf_event_mmap_event(struct perf_mmap_event *mmap_event)
-  * Check whether inode and address range match filter criteria.
-  */
- static bool perf_addr_filter_match(struct perf_addr_filter *filter,
--				     struct file *file, unsigned long offset,
-+				     struct file *file, u64 offset,
- 				     unsigned long size)
+diff --git a/security/selinux/selinuxfs.c b/security/selinux/selinuxfs.c
+index 96a33b7d2b7b..b9f5d4ff022b 100644
+--- a/security/selinux/selinuxfs.c
++++ b/security/selinux/selinuxfs.c
+@@ -396,13 +396,13 @@ static ssize_t sel_read_policy(struct file *filp, char __user *buf,
+ static vm_fault_t sel_mmap_policy_fault(struct vm_fault *vmf)
  {
- 	/* d_inode(NULL) won't be equal to any mapped user-space file */
-@@ -10084,13 +10084,10 @@ static bool perf_addr_filter_match(struct perf_addr_filter *filter,
- 	if (d_inode(filter->path.dentry) != file_user_inode(file))
- 		return false;
+ 	struct policy_load_memory *plm = vmf->vma->vm_file->private_data;
+-	unsigned long offset;
++	u64 offset;
+ 	struct page *page;
  
--	if (filter->offset > offset + size)
--		return false;
--
--	if (filter->offset + filter->size < offset)
--		return false;
-+	if (filter->offset < offset)
-+		return offset - filter->offset < filter->size;
+ 	if (vmf->flags & (FAULT_FLAG_MKWRITE | FAULT_FLAG_WRITE))
+ 		return VM_FAULT_SIGBUS;
  
--	return true;
-+	return filter->offset - offset < size;
- }
- 
- static bool perf_addr_filter_vma_adjust(struct perf_addr_filter *filter,
-@@ -10098,7 +10095,7 @@ static bool perf_addr_filter_vma_adjust(struct perf_addr_filter *filter,
- 					struct perf_addr_filter_range *fr)
- {
- 	unsigned long vma_size = vma->vm_end - vma->vm_start;
--	unsigned long off = vma_start_pgoff(vma) << PAGE_SHIFT;
-+	u64 off = (u64)vma_start_pgoff(vma) << PAGE_SHIFT;
- 	struct file *file = vma->vm_file;
- 
- 	if (!perf_addr_filter_match(filter, file, off, vma_size))
-@@ -10106,9 +10103,10 @@ static bool perf_addr_filter_vma_adjust(struct perf_addr_filter *filter,
- 
- 	if (filter->offset < off) {
- 		fr->start = vma->vm_start;
--		fr->size = min(vma_size, filter->size - (off - filter->offset));
-+		fr->size = min_t(u64, vma_size,
-+				 filter->size - (off - filter->offset));
- 	} else {
--		fr->start = vma->vm_start + filter->offset - off;
-+		fr->start = vma->vm_start + (filter->offset - off);
- 		fr->size = min(vma->vm_end - fr->start, filter->size);
- 	}
+-	offset = vmf->pgoff << PAGE_SHIFT;
++	offset = (u64)vmf->pgoff << PAGE_SHIFT;
+ 	if (offset >= roundup(plm->len, PAGE_SIZE))
+ 		return VM_FAULT_SIGBUS;
  
 -- 
 2.43.0
