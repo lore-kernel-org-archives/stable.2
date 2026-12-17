@@ -1,87 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543844;
-	b=YHQljla4OBkV2vqN1AogPF1+AsGazoeMIQk2vxoL33WW4o4ZCPs/Zc3/i9ia9WMn4NJr
-	 qJyiSP6T5UkUuohwDuRZxbtNu/T1c9cC5DK9blgdwapveFFG2Lc9qvnalBJzDgx3CdyXp
-	 c+7dMYhqwW+mOQZdOR327bO/O2LMrpAF2kEkG1FT7BRybj01nsiuxCQ4+rNl0JSZp/4FY
-	 i9Uvh3wQIg8AcCjpYc6DVsQOZhfqIi0rBBGth9fC97+D3+2MDCsqHcfyB8KTQsTiQYmOA
-	 qfZ7lcJquTaf8xNl8qf1QXfPRDFoHpQGXDsfUi+Vo71H300ggTDxMR4jgyEnl+eQcCw==
+	t=1797543953;
+	b=CkRBA8U43HJIMd6Sf/iTXKXDqsp4gLGJHr6Ywz7EiJw+BphPE1UGGoxzzJbFACVNgMUu
+	 Glgu49SITSlR6uPl4FB/f3ECMp//yzlxzlfPH8sey1YjcNWd4EY9LErmRMyHY8R/T1iSF
+	 CSp99J+3MqGCk5sJELBb2/UY5Vn3xvz3hYRsHdPQw/IHRnHcNztnyqiShYYerMQBQfWmU
+	 /wMyDL6nFczs3CgxiRm22brFBIr4ebOTUBuZntT4RTKzlyVYuDb9bKdsnqaj+Oj8SL9Zc
+	 9rIi/u5Ngwc4lPgO3hUQ+lfQWQh8OVXFYlA3zJ0kXll3ArOitDsfzfJwaKQrjLo5qCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543844;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=ibCli3IYb7y4tTYkWrCdQYNRj46GWD4g0eLciIQbd18=;
-	b=elaOnT5wCKHoijkNT+1aoQSxSHHEoEFUzz3yl5Rl21GEyytiHEVviXjodgEH0+Dw3rf7
-	 9oR9MGWX6h376SiWghQl61G3IfAr147668aHagSiucBnkuGIadmjiUmP+uMRwiSIeS7jf
-	 B/MN48w6BwGESKvUk7sRoRANR3E7omjA0Jg1nexHVML1OvxR0z6Splo2zMzy31efxhis/
-	 BrxsAMGpb03b9QX2LX3CGAwB83tH4VfqW6N9s9LvLVLP6y4WvIjA2hkMOxy0rKjDGlcN/
-	 6hzCGrVNduOiPloA8jhmR1uCqheRQF7g1Cw5DitZ98dnqeXO4rfQ+QXOwQWLASRKoHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797543953;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=aNSFuDUq869USr8M8ff0W+i0e4BzHm8jbklno3/4zMI=;
+	b=GRGA2yljRFMRTfJO0TdeEw/wYcxOBPyeSehcavwwHaM2OD1sSCGsDKAnfJ/fV0NXV1tp
+	 NrHyy4up0vzar8gro0XbSqNRoL+wL8CKqmGuh9y+Lv+C7SWBZQRbyaRB4D1QlVYkj2wrm
+	 Bmh5OXJ9Zf7BA7OZleYmYL6hagQP6JLGa8drOi7b0zSKrC6OitRFq1AjqJTrwUAdDmftk
+	 Dd1oH1YKSETni+inJtT8//f77+hBv9AillMTkNE9/7qLz3Ihu8ANrZotDQw6oJ+3Ht2tg
+	 haZvV/f1mnVtjTMjSklB/rsV+XQZdL0EBs+Fue9znLrD5l3VzQMhrdVHUKodbHAYXdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0JdaB1Ed;
-	arc=none smtp.remote-ip=202.12.124.157
-Received: from fhigh-b6-smtp.messagingengine.com (fhigh-b6-smtp.messagingengine.com [202.12.124.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NOC6pjMN;
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB5E9606A31D;
-	Thu, 17 Dec 2026 21:44:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB5E9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F105606A33C
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 21:45:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F105606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0JdaB1Ed
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 18EBD7A00E4;
-	Thu, 17 Dec 2026 16:44:03 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Thu, 17 Dec 2026 16:44:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797543842; x=1797630242; bh=ibCli3IYb7y4tTYkWrCdQYNRj46GWD4g0eL
-	ciIQbd18=; b=0JdaB1EdAAAwBPLX8pg1/vDbUsAIzfBWsGL/RXsjQArnY6B/V5p
-	/o5VosEdfOiwdN8Cuht+8MjDbM8/JY6DrUGXlIIiuOhwg6SLt29F//p2ekIAd17m
-	03SfHfBBEUvx3Pzwq/xy7Cq2VA4A6S5LWntj+mScHGo0m5ednKNZoE6vQTYiqn3J
-	l5Urok+vsjov8yupsJh6IfbPpoj4doCMZXFLbU+0N5VaKGYm+7GuCAVNr1V8vto9
-	mk3zjhEgr96ooWEqYa7JdNaDuyo7Hx0/dMkTIFRQc0YxWPYZVMBHw1zKukcxAktj
-	PnqdhqTxcnWjeEXIbh4TezZpuDXf2ljkTWQ==
-X-ME-Sender: <xms:olcka_tWPyHdeolgAouHZpnzXyTM-Gj2qYeBu2HT6xxIbxqCPZjKOg>
-    <xme:olcka7apsXji06ozXxC2US97ll01y7Sy762mziwPmD4gaDfFjyiGzDb0TdocYSIkO
-    KhPydI6BurMPjYUJhxRTbRJx2cQmtzcGqQqErm8cuj58SkoD3CUpMMo>
-X-ME-Received: <xmr:olckaxw971cPJtTfQIvHiKAr-EKiS8jT60ZLG26n3GO3W4cdlk_ypw-XJHlKhrCUKgK5b9GdxLnLZgqgPRxNzQmwI9JMxpCNCjY>
-X-ME-Proxy-Cause: dmFkZTGBBOwtkmuwQf4BMAO0UhdxnffcE18yMt8kyQYO3x303GTx/4db0hjWH4P6ge+V2Y
-    d2xH+plQea/CGoZQlQbpQsSY9PC5X6cWSyt2Df8Bor4QKSxqzBVGzNSX3q8aXvKlOS/8zy
-    toaaZTkDSOb0bV66aIzwIs2FbU5cXTpf0+Zu/+k8UQJj4yTjfW56v9bHvKjCCsALKHmfJo
-    wgtFYA7MOR1Re0mVukRX4Je/fT3Dy+wPnfhn732yHq5aAG5nc5XOsKk+lsCuyD+q8lTCXg
-    EVu7vlBlJIugPQ2nGtdgNe3J9SemrwbJdux8kg62q4F28/2BLETUS6aXj4/qx0uRuWbXiA
-    PhCQHsb2N7hr0nKMA8agXj8NuljTgUAW8uHVE0wWnQJFHIeVBHPFZ/5OrmVEZtdfJoppNn
-    STzcZmw+d2RHCgfkemkgfuOP3YCXCFj6jdpFULr6pyqMM+I5MPdX2gmHpD9U4utqkewW/m
-    A2LImJVlL/vFC9Pu6R6xi6E+SJmaHQUy/WHP/ijd4qZkoyRHinMtnuDuHU8fUYJMUoHBQ+
-    +eTmW4Ep44lA6LtMAVbAZbo58PhA9poJCEyRG+UnmM/y9CX30eoL2dtKWSjAXY4kC4tJ+j
-    spTy8NlSjQu8x7xeHeVTuneInHxv/IyLHTlvtN4LPD8bm5KUR6qMtBsE4eVQ
-X-ME-Proxy: <xmx:olckazgxYv4FemWRgGjZ2_EDYNwugTvxDh9aDEybhQBhM8aJQ4JU9A>
-    <xmx:olcka9kg62L1c4pV6ADJyak_WAMr-Uiw8oP7_4EtgmczB0Bdkqf-jA>
-    <xmx:olcka5hgW2LyGh2P2asjExKu1k46rEK6bUkqI1lQlYLrdC07FRB4_w>
-    <xmx:olckax2FhR0fpokR40wWKIFiNFjBCx7tlkpdlROHwDr2KLaw1RGOiQ>
-    <xmx:olcka4zpNIg0L6R1_WoUld0uXiAaMcejgRMbZnms_tjz9da0WiLI33zj>
-Feedback-ID: i58a146ae:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 16:43:59 -0500 (EST)
-Date: Fri, 18 Dec 2026 08:43:55 +1100 (AEDT)
-From: Finn Thain <fthain@linux-m68k.org>
-To: "Steffen A. Mork" <linux-dev@morknet.de>, Daniel Palmer <daniel@0x0f.com>
-cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@vger.kernel.org, 
-    linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] m68k: defconfig: Enable CGROUPS on Amiga
-In-Reply-To: <CAFr9PXmFag0S02kRssZyejamCKD8G8UWtsD2OoXbqERPw82jeg@mail.gmail.com>
-Message-ID: <d715c034-ac23-7b23-694b-02122c3196e1@linux-m68k.org>
-References: <20261217122518.1587192-1-linux-dev@morknet.de> <CAFr9PXmFag0S02kRssZyejamCKD8G8UWtsD2OoXbqERPw82jeg@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NOC6pjMN
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-5804a635d4eso1440571b6e.2
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:45:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797543952; x=1798148752; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=aNSFuDUq869USr8M8ff0W+i0e4BzHm8jbklno3/4zMI=;
+        b=NOC6pjMNbdxSk7ZU/N+gjgvWJ9BT0sSZBjpzY0rfIggUjTGW4L22vhz4OAZ2mzvC0Q
+         EzaxGcAkpIREHieWerN9aU4qA1frIKrJ3hbetZasL0+djqZqKmuYi6mrBBiplkeVdlhz
+         +b9ysdLfZrL658+PE4r1TGw4YmRN6d1iKliG/M26GmizGug1bj8w0QYgXIbRNzOIYgc2
+         h73DyHPe3lU/ku55asJ2t+86oap9ndbnmhENPakTp2kktXqjQv9jT0VgVJyGNUdg3ni3
+         ridsIoo810b8NOdQWvYbZnNUDMdRFYM/OVI9QxeDzeFurnMgT+f1sztAZYFkA97jOSTn
+         rOGQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797543952; x=1798148752;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aNSFuDUq869USr8M8ff0W+i0e4BzHm8jbklno3/4zMI=;
+        b=oPHh54sHQYaIAaHkvqjV861hzofGckZ5mazf0eeVLZJaUj2CZdki9Wjo78VVcLpIM/
+         vCbhv0IG8+JNpi6IjZ7E0Zfix/EYRAhM2YR/Tjj+WoCw3XhJuYZpmg9Jt76J0hxbgIoQ
+         YZb+r7n/0Oj0ZF8pZ8zKJi4Ja7VwgPT1v+jjXYbhVnaqyVprWqoEcaTuYMy0TPVG6PN8
+         siPw9i5cd1tolm2zZhQgDfy9BKoBeF/cp0oxL7w9Oz8Q7Lnka+5RNL+KzIL1EJ610q0O
+         exWbZYFIxoYZ163aOaaf+3tGPYO2jT29KBqvbdBpNGpmkkqzY9TAxw53h/LHBgyA27BM
+         DpIQ==
+X-Forwarded-Encrypted: i=1; AL+hErE4y3Inx+NQ/wrpN9Qtz9Z7L5MhPrrCWmlq2dqzv7BqBTotFguCbeZELtlm2ND3QFCJY+8HprE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfImIQM1M+x7iE0haW6ty652wk19MPt4TM6rtq/SlGILBNYOiI
+	LQZ8QBgBSXGhIsr7KWZWl59VJa0ZgAmzk0tpM86V3fae3XcDKXst9SwQliV48fkGpgxUxzsX1D3
+	DRMgow2YbACKVUl7pk1FbS/TzalMzjMZyDQ==
+X-Received: from ilb21-n1.prod.google.com ([2002:a05:6e02:5315:10b0:555:2fa0:8426])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:c1fa:b0:582:4f94:d9ce with SMTP id 5614622812f47-583c00d34a8mr105556b6e.35.1797543952146;
+ Thu, 17 Dec 2026 13:45:52 -0800 (PST)
+Date: Thu, 17 Dec 2026 21:45:51 +0000
+In-Reply-To: <b7f82a7b-d37a-476a-a822-e520f4aff31c@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -90,35 +79,57 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0
+References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
+ <sashiko-outbox-274606@kernel.org> <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
+ <20261217180611.1137866-1-rathodpriyank@google.com> <b7f82a7b-d37a-476a-a822-e520f4aff31c@gmail.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217214551.2086490-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime resume
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
+	Lyude Paul <lyude.paul@maintainer.cc>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+	Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
+	John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hey Ryan,
 
-On Thu, 17 Dec 2026, Daniel Palmer wrote:
+On Thu, 17 Dec 2026 13:57:49 -0600, Ryan Brue wrote:
+> I did have to clear it in a small bounded loop, because the pending PME=
+=20
+> doesn't raise an interrupt here. If Root Status is 00030009 on resume,=20
+> clearing it once gives 00010009, the port's interrupt count doesn't=20
+> change, and the port keeps waking up. Clearing it again fixes that.
+>
+> One question though: pci_pm_bridge_power_up_actions() only runs when=20
+> resuming from D3cold. From D3hot, could this lose a PME that the port=20
+> reports on behalf of a conventional PCI device? If that matters, would=20
+> you limit this to D3cold if it were you?
 
-> On Thu, 17 Dec 2026 at 21:25, Steffen A. Mork <linux-dev@morknet.de> wrote:
-> >
-> > On Debian/Sid, systemd is the preferred init system.
-> 
-> Not strictly about the patch but is that usable? I gave up on debian
-> on these older machines because even just running apt update was
-> painful.
-> My amigas, sparc stations etc are all on buildroot.
-> 
+On 0x00030009: bit 17 is PME Pending (PCIe r7.0 7.5.3.14), so clearing
+PME Status once lets hardware promote the queued PME into bit 16
+immediately. Doing a small bounded loop under data->lock makes sense =E2=80=
+=94
+just re-check PCI_POSSIBLE_ERROR(rtsta) and
+FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) =3D=3D pci_dev_id(port) on each
+pass so a queued downstream PME isn't swallowed.
 
-Also, the defconfigs are not there to support any particular preference. 
-User preferences change over time, and tend to conflict, so such patches 
-would amount to churn.
+For D3hot vs D3cold: pci_pm_default_resume_early() already sets
+port->current_state to PCI_D0 before pm->runtime_resume runs, so
+pcie_pme_runtime_resume() can't see prev_state directly anyway. If you
+want to preserve conventional PCI PMEs from D3hot too, you could call
+pcie_pme_walk_bus(port->subordinate) under down_read(&pci_bus_sem) right
+after dropping data->lock (guarded by `if (port->subordinate)` since
+RCECs also bind pcie_pme). It only touches non-PCIe children with
+PMCSR.PME_Status set, doesn't clear port->pme_poll, and avoids any
+async workqueue races.
 
-I'm having a hard time understanding why people who eschew Debian's actual 
-kernel binaries would want to build their own using some sort of Debian 
-"preferred" .config... seems contrived and unrealistic to me.
-
-The patch description doesn't mention the effect upon existing uses of 
-defconfigs. Nor does it explain why systemd users shouldn't have to enable 
-what they require, whereas others should have to disable what they don't 
-want (e.g. because it is "consuming too many resources").
-
-So the patch description doesn't meet the basic requirements discussed in 
-Documention/process/. Also, why was the stable mailing list Cc'd on this? 
-Where is the regression?
+Thanks,
+Priyank
