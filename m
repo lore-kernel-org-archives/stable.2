@@ -1,73 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516757;
-	b=yFOAoxZt1S9WI6XSxgAsRy8+XFPr/6lWCUTQjOVvh4/dPa18UY/aUz6wCgleX6gDwe+y
-	 HwCcrrVvLrzLIi8Vq6nWhX/BFxC+xcnIw3z7jldqZkjddSLYJK4ELNRAZjFeZkKbsdeXZ
-	 jlSyDtv4/shDxSJXr4DD1iXsj5Is/0ItZYOBMnOsj+onducfBDAoRp/oxCRgqR3VaVVSt
-	 y/O3V8EncGgL85kZyHfllW83RXJD8bIvbsXhw2ZYk5gLaOo+cZmPOxgsJo1Dkcc2zTD0O
-	 YOxd7Jlo5DfHW9Wc1Y5kuFg/t7ebxV5Tv2oTW+bDHHWMWPCsqHAcmtWlPiqtVZxzQNw==
+	t=1797516775;
+	b=k5xjxAXcWNu+sJ/m4m/hByXBm/kuUwrKNXMv3MWlPG0Xz54PAOIW7Ymk3ZqD2Idgm+u5
+	 A1YwCMJDX6vphQoSTH5TvGNPb90ISlL+DRj84a9w9U2FBh704uEsJ1boLKdMEOucDLIgX
+	 xXMSmrAZ3tlE4eBpnPmnnzNhaWiWHgrsxCGvNPmlC0EcaU1qhnNPk6L+J5QEZoR2Vj7xe
+	 bhEkzBnkawwYjYBFQJ3d0+ckig0+vMRu+BNbIW59ffQl+h2+pnzSR86om5H23zPo7HbDb
+	 +txTqpR18JUdZqm41xxjYe3tzoSC6hLC3L3dB+l0v0e70u9b5MvSIn9Oj1d2T0bXBjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516757;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=eHDi2oHBSBbDSIm+g3sa0n5amqVcK+Ev0DUm9ppuGZ0=;
-	b=Ulmi4Qn5hqHV3UgyG/PEfqlfsUuMbcRTtOrTi7BlTgbzw9knGhi547I6/7WLpr6WbBQL
-	 FrlUIswyq4pjSd0p7SEOheAWSK92GJwpN96ChtxL7BDRGOnEkZM945/l6wz8vzgb58/pW
-	 6c9XYXmRX/3jz6OJZD/2Au2NzXRrbIJOOelkrf24SVaX3hcfbJAXzGLp65WDyQ9YHj96D
-	 OkQBTrOf28VaWYEb6eX0poXddi8sivLKjFYvgJR5pmBl90PFNCOzliMcaHCtSCtMeZHjX
-	 x5QYuUKYB/hgB6qLJg1jMdjkBmlkAqJL3WNepLgestChq0rpyCatu4TsttuAx4CkZkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516775;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4Lm7juT0z6ocDJzdcikOQe00X9lXnusaUcYvdC7HtoI=;
+	b=48M76Pg2ZKK8xxokQgWHRZex7BrbQ5RfQubr6elGhagnvRbMxH3CpXFzKxMWW7aIX7iY
+	 mTyzsLURTuUlsDtF/UCtRGuSjZ2phgLua+AXcOqI6/hp6ROQwZNXXa7yhgqXcDT4w87M0
+	 LNZh6gnhEcyy2JbeIWeN9kXoE87Euueazi1WjNFUgmopPN3P7uklsbAj8KTvA0rTtTUcO
+	 QrshFmerhcKGqNsu/Nco4im1HTraTl8AZIHMR9vdXAeIdzz/D8ze3rSmFOJ7XeHNP5oYc
+	 9vDhNiGHiaFWJb+KuFuX/O+wDguKKMsTniVIPhOTYdWl0HrMvy84Ovt2D6CvIf/nAgA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L4wJZgPU;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAaQvN0f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3DA2606A334
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:12:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3DA2606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 558C9606A31D;
+	Thu, 17 Dec 2026 14:12:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=L4wJZgPU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797516756;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=eHDi2oHBSBbDSIm+g3sa0n5amqVcK+Ev0DUm9ppuGZ0=;
-	b=L4wJZgPUu6pN//9Ry4xW8Kgv2L6qpuwjXy7aDPwOYjvVflLyVwnvxSjV/bfPYyHqw+qIB2
-	tnwVrN2Q2yqK8Tip2ylmtjFwm9z/Y7EMDe8X7PmpP3Yi69817w2gvwiwKiu5Unk5ufFygV
-	JRNxUtOg/rtvp8PzFNvbTAX4cbCv7OI=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-322-QvhJwukKMKa7I9DcuQswzA-1; Thu,
- 17 Dec 2026 14:12:31 +0000
-X-MC-Unique: QvhJwukKMKa7I9DcuQswzA-1
-X-Mimecast-MFC-AGG-ID: QvhJwukKMKa7I9DcuQswzA_1797516750
-Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 8FDCB1956094;
-	Thu, 17 Dec 2026 14:12:30 +0000 (UTC)
-Received: from pbonzini-thinkpadx1carbon6th.rmtit.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 726C51956095;
-	Thu, 17 Dec 2026 14:12:28 +0000 (UTC)
-From: Paolo Bonzini <pbonzini@redhat.com>
-To: linux-kernel@vger.kernel.org,
-	kvm@vger.kernel.org
-Cc: mlevitsk@redhat.com,
-	peterz@infradead.org,
-	stable@vger.kernel.org,
-	x86@kernel.org
-Subject: [PATCH] x86, bitops: add memory clobber to constant {clear,change}_bit
-Date: Thu, 17 Dec 2026 15:12:26 +0100
-Message-ID: <20261217141226.141768-1-pbonzini@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAaQvN0f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCDF61F00936;
+	Thu, 17 Dec 2026 14:12:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797516775;
+	bh=4Lm7juT0z6ocDJzdcikOQe00X9lXnusaUcYvdC7HtoI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AAaQvN0fQ0nub3Lz7+EhLZNYzQc8wwkfUQGbsFDRFxsf3UTegI6ZSwfkFCp8G2DcF
+	 eBPNK5EO8jFk6SqDCk0cbUcZiWw45JmmAXC2tvN/OWe5ZTg0KHmSCtQ1bR2RXtdoZo
+	 /t5vhvZK49KIMLAuQp6c5K2lrmY/B0oLHnoL57MUMQVXe0ZgP07t/BCngSMiReA0f3
+	 ujdQNIfHgu3MZbNtKppDCFqi7AZ3RIiZ2hMVvs/7+Q9en2YmWRXpv0uwmcqYqSar3o
+	 4Je1mb9Z7DbI0DPto5IBhQ/OQ3sJkX/fO/DJpFXeWY2bLKrwGwFxlBADJtPbKusM0N
+	 /QDlEnRZ5d36Q==
+Date: Thu, 17 Dec 2026 14:12:43 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, 
+	Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>, 
+	Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	John Hubbard <jhubbard@nvidia.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
+	Wei Liu <wei.liu@kernel.org>, Naman Jain <namjain@linux.microsoft.com>, 
+	Michael Kelley <mhklinux@outlook.com>, Roman Kisel <romank@linux.microsoft.com>, 
+	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Anshuman Khandual <anshuman.khandual@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Michal Hocko <mhocko@suse.com>, Jens Axboe <axboe@kernel.dk>, 
+	David Howells <dhowells@redhat.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>, 
+	Dave Jiang <dave.jiang@intel.com>, Steven Price <steven.price@arm.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, 
+	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Wei Yang <richard.weiyang@gmail.com>, 
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Sashiko <sashiko-bot@kernel.org>, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH 01/28] mm/migrate_device: don't block on folio locks when
+ splitting
+Message-ID: <ayPt1KCwifBKhFBC@gremlin>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-1-294d43c772ab@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,75 +85,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-fixes_core_4-v1-1-294d43c772ab@kernel.org>
 
-Back in the day (at the beginning of the git history) adding a memory
-barrier before or after clear_bit() used macros smp_mb__before_clear_bit()
-and smp_mb__after_clear_bit().  These were compiler barriers, matching the
-lack of a memory clobber in the constant branches of arch_clear_bit().
-Commit d00a569284b1 ("arch,x86: Convert smp_mb__*()") then renamed
-those two compiler-barrier macros into smp_mb__before_atomic() and
-smp_mb__after_atomic().
+On Wed, Dec 16, 2026 at 09:03:01PM +0100, David Hildenbrand (Arm) wrote:
+> In migrate_vma_collect_pmd(), the fault handler still has the fault folio
+> locked, while the function collects and locks more folios.
+>
+> To avoid deadlocks, it only trylocks folios it collects, similar to
+> other migration code that works in batches.
+>
+> However, migrate_vma_split_folio() uses folio_lock() on any large
+> folio other than the fault folio. Therefore, a device-private page-fault
+> can deadlock with a migration that already collected a THP as a whole and
+> now wants to split the fault folio:
+>
+>   CPU0                              CPU1
+>   do_swap_page()
+>     folio_trylock(folio_B)
+>                                     migrate_vma_collect_huge_pmd()
+>                                       folio_trylock(folio_A)
+>                                     migrate_vma_split_folio()
+>                                       folio_lock(folio_B)
+>     migrate_vma_split_folio()
+>       folio_lock(folio_A)
+>
+> No in-tree driver can trigger this as is. But two page faults can deadlock
+> the same way if a third thread zaps folio_A using MADV_DONTNEED at the
+> right time.
+>
+> Consequently, both tasks hang while holding the mmap lock in read mode.
+>
+> Reproduced with a modified test_hmm that migrates larger ranges at once
+> and sleeps in the fault handler: after fork(), the child faults on a THP
+> while the parent migrates that THP and the one before it back to system
+> memory.
+>
+> Let's fix it by only trylocking the folio, and failing the split if
+> trylocking fails. The callers then skip the remaining range, which is
+> fine as migration is only best effort.
+>
+> This has low-medium urgency as we can trigger a deadlock, but the race is
+> hard to trigger.
+>
+> Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Later, the memory clobbers were added to the non-constant cases by
-commit 5b77e95dd779 ("x86/asm: Use stricter assembly constraints in
-bitops"), because the existing memory operand isn't precise enough
-for btr/bts/btc instructions.  However, because that reason doesn't
-apply to the constant case, it was left unchanged.  At that point
-smp_mb__before_atomic() and smp_mb__after_atomic() still had compiler
-barriers though, and everything was fine.
+Seems reasonable:
 
-In Linux 5.3, however, commit 69d927bba395 ("x86/atomic: Fix
-smp_mb__{before,after}_atomic()") did the opposite of what the subject
-says: it strengthened most atomic RMW ops to include a compiler barrier,
-and made smp_mb__before_atomic() and smp_mb__after_atomic() no-ops.
-Unfortunately, clear_bit() and change_bit() at that point still lacked
-a consistent memory clobber, which means that this sequence:
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-    clear_bit(CONSTANT, p);
-    smp_mb__after_atomic();
-    if (READ_ONCE(q)) ...
+> ---
+>  mm/migrate_device.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+>
+> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
+> index 3e5bd8a2ee136..d59413d92b089 100644
+> --- a/mm/migrate_device.c
+> +++ b/mm/migrate_device.c
+> @@ -96,7 +96,10 @@ static int migrate_vma_split_folio(struct folio *folio,
+>  	if (folio == fault_folio)
+>  		return split_huge_page(fault_page);
+>
+> -	folio_lock(folio);
+> +	if (!folio_trylock(folio)) {
+> +		folio_put(folio);
+> +		return -EAGAIN;
+> +	}
+>  	ret = split_folio(folio);
+>  	folio_unlock(folio);
+>  	folio_put(folio);
+>
+> --
+> 2.56.1
+>
 
-could now have its read moved before the clear_bit().
-
-Do it now, for both arch_clear_bit() and arch_change_bit(), to avoid
-any reordering in the presence of clear_bit() + smp_mb__after_atomic().
-
-Link: https://lore.kernel.org/kvm/sashiko-outbox-274390@kernel.org/
-Fixes: 69d927bba395 ("x86/atomic: Fix smp_mb__{before,after}_atomic()")
-Cc: peterz@infradead.org
-Cc: stable@vger.kernel.org
-Cc: x86@kernel.org
-Signed-off-by: Paolo Bonzini <pbonzini@redhat.com>
----
- arch/x86/include/asm/bitops.h | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/arch/x86/include/asm/bitops.h b/arch/x86/include/asm/bitops.h
-index c2ce213f2b9b..dd57af6ab5af 100644
---- a/arch/x86/include/asm/bitops.h
-+++ b/arch/x86/include/asm/bitops.h
-@@ -74,7 +74,8 @@ arch_clear_bit(long nr, volatile unsigned long *addr)
- 	if (__builtin_constant_p(nr)) {
- 		asm_inline volatile(LOCK_PREFIX "andb %b1,%0"
- 			: CONST_MASK_ADDR(nr, addr)
--			: "iq" (~CONST_MASK(nr)));
-+			: "iq" (~CONST_MASK(nr))
-+			: "memory");
- 	} else {
- 		asm_inline volatile(LOCK_PREFIX __ASM_SIZE(btr) " %1,%0"
- 			: : RLONG_ADDR(addr), "Ir" (nr) : "memory");
-@@ -123,7 +124,8 @@ arch_change_bit(long nr, volatile unsigned long *addr)
- 	if (__builtin_constant_p(nr)) {
- 		asm_inline volatile(LOCK_PREFIX "xorb %b1,%0"
- 			: CONST_MASK_ADDR(nr, addr)
--			: "iq" (CONST_MASK(nr)));
-+			: "iq" (CONST_MASK(nr))
-+			: "memory");
- 	} else {
- 		asm_inline volatile(LOCK_PREFIX __ASM_SIZE(btc) " %1,%0"
- 			: : RLONG_ADDR(addr), "Ir" (nr) : "memory");
--- 
-2.56.1
-
+--
+Cheers, Lorenzo
