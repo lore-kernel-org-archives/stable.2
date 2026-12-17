@@ -1,60 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542813;
-	b=eYWCdAF3rfU3Z7ABAQVWXH1BjkEtc64t46DGMcaJzqrc1LkddcPOO2AimksELMYUZGXB
-	 DAKbI8uTXyTjzovkVSUm6ga8ozKnR6WH/KdrzH7fwwLk8R7IaC0SRu6cbiEaO/Gxkqyhm
-	 oGPeU/6/PIcu7hp/yHzcKW8+LyK2faYSLfa2KijAr8M3UCuhDvxJdQM+YciGXbC3oHQcI
-	 SwWWB7NBFOxF/lm7+6J8BxH1qdaQaM1RyHLPFFuYiDdw5cJKgnWU2lRf2DmX87RRa7Bl4
-	 RtjSqTGaOUINrhX+z87oIH5SUlpXU29eNRt/T/DlIMZ0VmflpfX/yvlTgxMVY3hx9qA==
+	t=1797542823;
+	b=ikFVaZv+v7LBG+DdEn4MOrinupg45uDhG6U0KV6WfwkU11VtDO+XBpYSmaKmAZEJWwpX
+	 yJfzVMvGeCXLjMFHUMmsO0LWu+/6KDe9UK1g/XCk+ZMw6AXlMcZJ36R+wwy6Xy5qDjtCa
+	 8dmT7RA8QH1qEFHzTQvW24U47n2t2c+2Tb+KxW6iGNtMzQbF5W36XHijvuL/mSLcFRKvi
+	 D3SshU5CXikFUsu+posVBc7MeHNj/VzpzYuHWRuDyenN4hF+dVeunE8qYWTNMslMaAfKb
+	 z7VAvFLXnfRs/tHzi5AKRLZ0l4lUa6/kchpmbTHtB7TDMx82aDRVUS5D80KGC2bjERQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542813;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=7zrJ2EFQNF/TDtJFoNPZ0xBMWm7V9KrEob16OHgjTlg=;
-	b=DVd1pMCyiCLPGXZPJ9zlvAGgIRbpsRBY3U4rI+Kr/5Rs3H6lUyrd/Fx4rxp8INtbY3YK
-	 XSkrPAa2CwsNEmZz4ouJwRAy6VcUA5YMqZEmX+M2yDoC6qF/d+vefQ+0d5Uaj8m76pNru
-	 6BGzyZ7coarUHyWY4gDiGTQrNiwVCTNP7WPW8+FKca2jxjnONCr28VpHsdrcmpZ/3rpTL
-	 wslU4fivg447HNb4yhjP47AZSs96akeJEGKua7HhkKxfCKWP7Ile1VIoJIjjtNFaizQ4C
-	 vOZXweCIZUhZkXXq8sPE3+QRsYfrqZzP5tas53bKdfQLWAvEO/EnmWwxX+NIcEkGICw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542823;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=oA1X9M46wgfY/Go/XV7NxREVpPY1I6ZHrHOGDE0PQTo=;
+	b=uaoW9h1n7nio1ay9BspSdN4yjhnE2F5cMGJ8t5ox1uP231WZiLSXFEhnT/0VxAm0Ugjq
+	 YREEGsySFpg3yTGOuZUIm54w3gZH+Hy2e16u14TIEOtgkhffbB9Gm5kWllpydh22wGUAF
+	 4MekwMhz6LyLDAOWZexaBTVx8JtdV6D3F6JS6QqhDVeCDKHXzayynRmPkuG5+fYEk5xfo
+	 obzwwrsBm+o+t2IlnrIG71p/n0UFsrhmqVt66jh+BJzayyzGjcVarCSVJwB4mt6DduTiR
+	 QWSjQ8JJkFMQiCj91/uE9Z3YsD7YOAtcWyUan8Uf5cLw4wDQTGjpBkYGKi9vj6fz4aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=XViyNiOL;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="TNiJAvE/";
+	arc=none smtp.remote-ip=52.35.192.45
+Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7195606A31D;
-	Thu, 17 Dec 2026 21:26:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7195606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ECE760A263A
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 21:27:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ECE760A263A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=XViyNiOL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797542810;
-	bh=WSVV2U9zJ2nKgfs59gztLoksV6nOKkuTmdccQTTmKNs=;
-	h=From:Subject:Date:To:Cc:From;
-	b=XViyNiOL/y68fE6hVjNDMOmr3JtECCLce+hpasfSIF+gT74zgyTHDube9eJXKixWE
-	 4ZQckj5xn68NFVUpixnRryfg8iHCYsDC2Nw1WSt6/2Hy/oYULh3sjxDS05Q0dD/4EL
-	 97DEfrKffbNB4hQhV9yIxz1GxvegoXzEKXcdQuqWXrZ9c8AKfORgSBIk2kUR5uUh9S
-	 ZhE23zT0B5fIvG/9/+4rpp9nEtT1DbGzb5h2BD9wIlgbm5AOxXgz8BINCDuHedEOf9
-	 39rfd151an2QDu39mvjvaAktLNug0+CmX19pxJBBLHvJXhGE69VQRmZhHF/7RHLLdy
-	 ITH6ZlnA0xCcQ==
-Received: from localhost (unknown [100.64.0.241])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 7796D17E0474;
-	Thu, 17 Dec 2026 22:26:50 +0100 (CET)
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Subject: [PATCH v4 00/24] drm: HDMI connector API cleanup and HDMI 2.0 test
- coverage
-Date: Thu, 17 Dec 2026 23:26:33 +0200
-Message-Id: <20261217-drm-conn-hdmi-cleanup-v4-0-47945d3f6b71@collabora.com>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=TNiJAvE/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797542823; x=1829078823;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=oA1X9M46wgfY/Go/XV7NxREVpPY1I6ZHrHOGDE0PQTo=;
+  b=TNiJAvE/jgex9AH6ryI5FGKZ6hm38atqKSIKhqx70mAyBDGtiA57Nqo7
+   BAPJweDJvQbDkaKWKrE88wbROty4bkCCPfAEtEMY7mpHOo0M1J2DiN7Um
+   a+nKS1Ht8bPw8O/dL4VYSAEC3smEcUafh81YYYgu823yx7ARd5r+yj+ZA
+   BOHQ1aDBeAWI0FJZClM55rfVnRuLgSGuwelfPoHl3feW4vHUQJk070Neq
+   AlZOzGZGKQxkBscpH1EQKvcM86LnryBw/THtsPbX+WTh13nA768Carz7S
+   1G8tyKxESZIvKPoGpeQ0Hh8D6Zbe4Drt+WBZopGWicYLR/U15YsWMgqkq
+   Q==;
+X-CSE-ConnectionGUID: blGpeqP/QiiUQ3Dpz+6sEQ==
+X-CSE-MsgGUID: WAlMXcOLQ1GJK2gtB2f+lg==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37035985"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 21:27:03 +0000
+Received: from EX19MTAUWC002.ant.amazon.com [205.251.233.51:11208]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.33.65:2525] with esmtp (Farcaster)
+ id 00578027-8836-4ca7-b478-c269bfd8000e; Thu, 17 Dec 2026 21:27:02 +0000 (UTC)
+X-Farcaster-Flow-ID: 00578027-8836-4ca7-b478-c269bfd8000e
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC002.ant.amazon.com (10.250.64.143) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 21:27:02 +0000
+Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 21:27:02 +0000
+From: Mark Bundschuh <mkbund@amazon.com>
+To: <stable@vger.kernel.org>
+CC: Pauli Virtanen <pav@iki.fi>, Luiz Augusto von Dentz
+	<luiz.von.dentz@intel.com>, Mark Bundschuh <mkbund@amazon.com>
+Subject: [PATCH 6.12.y 5/5] Bluetooth: L2CAP: hold conn->lock for __l2cap_ecred_conn_rsp_defer
+Date: Thu, 17 Dec 2026 21:26:57 +0000
+Message-ID: <20261217212640.484098-6-mkbund@amazon.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261217210721.595193-1-mkbund@amazon.com>
+References: <20261217210721.595193-1-mkbund@amazon.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,217 +84,131 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WQy07EMAxFf6XKmkBefUxX/AdikYehQU0yk7TVo
- NH8O24rNAgxYmP5Sva59r2QAtlDIX11IRkWX3yKKNRDReyg4ztQ71ATwUTDOVfU5UBtipEOLnh
- qR9BxPlJ3cAdlO+4sGIK7xwxv/rxxX153XWbzAXZaYevE4MuU8udmvPB17j+PhVNGBYNOS6mF6
- Jpnm8ZRm5T1o02BrD6LuJGw3CMJJBndOinqmoFWf5HkDxJv75EkkiR0snNCSG7Eb9J1fz7DacZ
- spz2RW7R9tT/N1M4t1lksWQdDtwBpW7Na1VrIhskeg0Ke0QXwlhD81FfrXcEX+/Td0AjnCY2vX
- 9SqKcDcAQAA
-X-Change-ID: 20261114-drm-conn-hdmi-cleanup-d9d94c81dceb
-To: Helge Deller <deller@gmx.de>, Sam Ravnborg <sam@ravnborg.org>, 
- Thomas Zimmermann <tzimmermann@suse.de>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Diederik de Haas <diederik@cknow-tech.com>, 
- =?utf-8?q?Robin_R=C3=A4ber?= <robin.raebi@gmail.com>, 
- Igor Paunovic <royalnet026@gmail.com>
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-This is the remaining part of "[PATCH v11 00/74] Add HDMI 2.0 support to
-DW HDMI QP TX" [1], to clean up the DRM HDMI connector infrastructure
-and extend the KUnit coverage of the HDMI connector, bridge and
-probe-helper code.
+From: Pauli Virtanen <pav@iki.fi>
 
-Patch series structure
-======================
+[ Upstream commit 32d86e048d8efedb7aa6cbbd3c36c3c435401c92 ]
 
-Patches 1-2 fix the SPD InfoFrame vendor/product copies by using
-strtomem_pad(), so that non-NUL-terminated data is no longer read past
-its end, and define the related field lengths.
+__l2cap_ecred_conn_rsp_defer() > __l2cap_chan_list_id() accesses
+conn->chan_l which is guarded by conn->lock. The lock fails to be held
+when calling from l2cap_sock.c.
 
-Patch 3 drops drm_atomic_helper_connector_hdmi_force(), which has no
-users left now that drivers use .force_ctx().
+Fix by using l2cap_chan_conn_lock(), and taking the locks in required
+order l2cap_conn::lock > l2cap_chan::lock > sk.  Leave fast path with
+sk->sk_state precheck.  Move the L2CAP defer handling to
+l2cap_sock_defer().
 
-Patches 4-6 convert the connector and HDMI tests to
-drmm_connector_hdmi_init() and remove the transitional
-drmm_connector_hdmi_ini2().
+The code should also take l2cap_chan_lock() for sibling channels, but
+that needs separate fix due to lock nesting.
 
-Patches 7-11 drop the redundant HDMI vendor/product, supported_formats
-and max_bpc fields from the connector, use the SPD InfoFrame field
-length defines, and fix a comment in drmm_connector_hdmi_init().
-
-Patches 12-14 fix the conformity of two existing EDID test blobs and add
-a 4K@60Hz EDID with a 600MHz TMDS limit.
-
-Patches 15-21 add connector and HDMI state helper tests:
-max_tmds_char_rate initialization and limits, the source-side scrambling
-decision, SPD InfoFrame vendor/product generation, HDMI 2.0 scrambling
-helpers and SCDC resync on hotplug.
-
-Patches 22-23 set the supported HDMI version in the bridge tests and add
-HDMI 2.0 bridge connector coverage.
-
-Patch 24 adds .force_ctx() connector callback coverage to the probe
-helper tests.
-
-KUnit runtime dependency
-========================
-
-Please note that a few unit tests are expected to fail until the
-following commits from drm-misc-fixes land in drm-misc-next:
-
-- 59d532e39ea7 ("drm/display: hdmi: Use committed state to decide on SCDC resync")
-- b4146c6155b1 ("drm/display: hdmi: Reset sink scrambling on non-scrambled modesets")
-
-For now I added them as a dependency in b4 to help with Sashiko's review.
-
-[1] https://lore.kernel.org/all/20260901-dw-hdmi-qp-scramb-v11-0-bc12954a0688@collabora.com/
-
-Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Fixes: ab4eedb790ca ("Bluetooth: L2CAP: Fix corrupted list in hci_chan_del")
+Signed-off-by: Pauli Virtanen <pav@iki.fi>
+Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+[ - 11770f41b8a7 ("Bluetooth: L2CAP: add TX timestamping") is not
+    backported because it adds TX timestamping and the MSG_ERRQUEUE path
+    in recvmsg, so l2cap_sock_recvmsg() has no sock_recv_errqueue()
+    check.
+  - 6.12 1aab252c97b5 ("Bluetooth: L2CAP: return LE credits from recvmsg
+    under the conn lock") on this branch adds a struct l2cap_conn *conn
+    local to l2cap_sock_recvmsg() for its rx_avail locking, kept as
+    context in the new recvmsg. ]
+Signed-off-by: Mark Bundschuh <mkbund@amazon.com>
 ---
-Changes in v4:
-- Collected R-b and A-b tags from Luca
-- Corrected the helper name in "drm/connector: Remove
-  drmm_connector_hdmi_ini2()" commit message (Sashiko)
-- Referred to YCbCr 4:2:0 Capability Map Data Block instead of Video
-  Data Block in "drm/tests: edid: Fix conformity for 4K RGB/YUV 340MHz
-  EDID" commit message (Sashiko)
-- Addressed Sashiko findings in "drm/tests: edid: Add 4K@60Hz EDID with
-  600MHz TMDS":
-  * Kept HDMI 1.4b VSDB Max_TMDS_Clock at 340 MHz, as required by spec
-  * Updated commit message to reflect the actual delta from the parent
-    EDID
-- Partially handled Sashiko report on "drm/tests: hdmi: Add HDMI 2.0
-  scrambling helpers coverage"
-  * Used .xfer instead of the deprecated .master_xfer in fake DDC algos
-  * Registered the fake DDC adapter only when a DDC algo is provided
-  * Replaced racy work_busy() checks with flush_delayed_work() and
-    stopped the SCDC work before inspecting the fake sink registers
-- Fixed Sashiko findings in "drm/tests: probe-helper: Add .force_ctx()
-  callback coverage"
-  * Handled -EDEADLK injected by CONFIG_DEBUG_WW_MUTEX_SLOWPATH in the
-    contender kthread
-  * Collected the contender result and wait for its exit via
-    kthread_stop_put(), to avoid UAF on timeout, module text UAF on exit
-    and a data race on the shared result field
-- Link to v3: https://patch.msgid.link/20261217-drm-conn-hdmi-cleanup-v3-0-3e838d2231b2@collabora.com
+ net/bluetooth/l2cap_sock.c | 64 +++++++++++++++++++++++++++-----------
+ 1 file changed, 46 insertions(+), 18 deletions(-)
 
-Changes in v3:
-- Dropped patch "drm/display: hdmi-state-helper: Reject connectors
-  lacking HDMI funcs" (Maxime)
-- Updated "drm/tests: hdmi: Add HDMI 2.0 scrambling helpers coverage"
-  * Moved fake DDC adapter registration to a dedicated function and
-    called it unconditionally in __connector_hdmi_init()
-  * Replaced dummy accept_scrambler_{enable,disable}() callbacks with
-    count_scrambler_{enable,disable}()
-  * Reused connector states in test cases instead of creating new ones
-  * Created dedicated set of functions to avoid modifying input data,
-    including an alternative DDC algorithm where .master_xfer() is
-    always failing
-- Reworked sync_scdc_test_init() helper in "drm/tests: hdmi: Verify SCDC
-  resync on hotplug") to make use of the alternative DDC algo for
-  testing the IO error conditions
-- Added the aforementioned patches required for the KUnit runtime as b4
-  dependencies to help with Sashiko's review
-- Rebased onto the most recent drm-misc-next
-- Link to v2: https://patch.msgid.link/20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com
-
-Changes in v2:
-- Collected R-b and A-b trailers from Maxime
-- Pointed the Fixes tag in "video/hdmi: Copy SPD vendor/product with
-  strtomem_pad()" to the actual commit introducing the unbounded
-  strlen() calls (Sashiko)
-- Reworked "drm/display: hdmi-state-helper: Reject connectors lacking
-  HDMI funcs" to bail out in hdmi_compute_format_bpc() instead of
-  drm_atomic_helper_connector_hdmi_check() (Maxime)
-- Rebased series onto latest drm-misc-next; note the two fixes from
-  drm-misc-fixes still didn't show up, so Sashiko will continue to
-  complain about a few unit tests in the last patches
-- Link to v1: https://patch.msgid.link/20261114-drm-conn-hdmi-cleanup-v1-0-20e8a33a2286@collabora.com
-
-Changes since [1]:
-- Added new patch 'drm/display: hdmi-state-helper: Reject connectors
-  lacking HDMI funcs'
-- Split 'video/hdmi: Define SPD InfoFrame field lengths and use
-  strtomem_pad()' into
-  * Copy SPD vendor/product with strtomem_pad()
-  * Define SPD InfoFrame vendor/product field lengths
-- Fixed comment block in drmm_connector_hdmi_init()
-- Dropped the now redundant !connector->hdmi.funcs check in
-  'drm/connector: Drop redundant hdmi supported_formats field'
-- Updated some of the existing test cases
-  * connector: test NULL hdmi_funcs rejection, max_tmds_char_rate
-    inference for all HDMI versions, HDMI 2.0 rate capping, and
-    scrambler callbacks being ignored below HDMI 2.0
-  * hdmi_state_helper: verify the scrambling decision accounts for
-    output format and bpc, and gets cleared when switching to a low TMDS
-    rate mode
-  * SPD InfoFrame: also check the packed buffer handed over to
-    .write_infoframe(), and drop the redundant atomic check that
-    triggered drm_WARN_ON(state->checked)
-- New patch adding HDMI 2.0 scrambling helpers coverage, using a fake
-  SCDC sink on the DDC bus: drm_hdmi_mode_needs_scrambling(),
-  drm_connector_hdmi_{enable,disable}_scrambling() including error paths
-  and rollback, and the SCDC status monitoring work
-- New patch adding SCDC resync on hotplug coverage, i.e.
-  drm_connector_hdmi_sync_scdc() via the hotplug and .force_ctx()
-  helpers
-- New patch adding probe helper .force_ctx() coverage, including the
-  -EDEADLK backoff and retry path
-- New patch adding HDMI 2.0 bridge connector coverage: scrambler
-  callback forwarding, missing ops rejection, and version and max TMDS
-  character rate propagation
-
----
-Cristian Ciocaltea (24):
-      video/hdmi: Copy SPD vendor/product with strtomem_pad()
-      video/hdmi: Define SPD InfoFrame vendor/product field lengths
-      drm/display: hdmi-state-helper: Drop drm_atomic_helper_connector_hdmi_force()
-      drm/tests: connector: Convert to drmm_connector_hdmi_init()
-      drm/tests: hdmi: Convert to drmm_connector_hdmi_init()
-      drm/connector: Remove drmm_connector_hdmi_ini2()
-      drm/connector: Drop redundant hdmi vendor/product fields
-      drm/connector: Drop redundant hdmi supported_formats field
-      drm/connector: Drop redundant max_bpc field
-      drm/connector: Use the SPD InfoFrame field length defines
-      drm/connector: Fix comment in drmm_connector_hdmi_init()
-      drm/tests: edid: Fix conformity for 1080p+4K YUV420 200MHz EDID
-      drm/tests: edid: Fix conformity for 4K RGB/YUV 340MHz EDID
-      drm/tests: edid: Add 4K@60Hz EDID with 600MHz TMDS
-      drm/tests: connector: Add HDMI max_tmds_char_rate init coverage
-      drm/tests: connector: Add HDMI source-side scrambler coverage
-      drm/tests: hdmi: Cover mode validation against connector max_tmds_char_rate
-      drm/tests: hdmi: Verify scrambler_needed computation
-      drm/tests: hdmi: Add SPD InfoFrame vendor/product coverage
-      drm/tests: hdmi: Add HDMI 2.0 scrambling helpers coverage
-      drm/tests: hdmi: Verify SCDC resync on hotplug
-      drm/tests: bridge: Set supported HDMI version
-      drm/tests: bridge: Add HDMI 2.0 bridge connector coverage
-      drm/tests: probe-helper: Add .force_ctx() callback coverage
-
- drivers/gpu/drm/display/drm_hdmi_state_helper.c    |   27 +-
- drivers/gpu/drm/drm_connector.c                    |  123 +-
- drivers/gpu/drm/tests/drm_bridge_test.c            |  185 +-
- drivers/gpu/drm/tests/drm_connector_test.c         |  643 ++++--
- drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 2038 ++++++++++++++++++--
- drivers/gpu/drm/tests/drm_kunit_edid.c             |  251 ++-
- drivers/gpu/drm/tests/drm_kunit_edid.h             |    1 +
- drivers/gpu/drm/tests/drm_probe_helper_test.c      |  310 +++
- drivers/video/hdmi.c                               |   31 +-
- include/drm/display/drm_hdmi_state_helper.h        |    1 -
- include/drm/drm_connector.h                        |   38 +-
- include/linux/hdmi.h                               |    7 +-
- 12 files changed, 3081 insertions(+), 574 deletions(-)
----
-base-commit: 57df5570d4f04579ff125a095b1dfedc80d9f3c2
-change-id: 20261114-drm-conn-hdmi-cleanup-d9d94c81dceb
-prerequisite-change-id: 20261104-hdmi-scdc-scramb-fixes-750545a23603:v1
-prerequisite-patch-id: acfccd9b8cd0a20c56afa2a8f6fa48a82078ea87
-prerequisite-patch-id: fee8a647b129c5f7e8e5d193c24904853c7caad3
-prerequisite-patch-id: 0b96a56fb3874c7912914d8fb5f31a12819dfa02
+diff --git a/net/bluetooth/l2cap_sock.c b/net/bluetooth/l2cap_sock.c
+index ed4df090e20e..62e8c89d4ba2 100644
+--- a/net/bluetooth/l2cap_sock.c
++++ b/net/bluetooth/l2cap_sock.c
+@@ -1228,37 +1228,65 @@ static void l2cap_publish_rx_avail(struct l2cap_chan *chan)
+ 		l2cap_chan_rx_avail(chan, -1);
+ }
+ 
+-static int l2cap_sock_recvmsg(struct socket *sock, struct msghdr *msg,
+-			      size_t len, int flags)
++static int l2cap_sock_defer(struct sock *sk)
+ {
+-	struct sock *sk = sock->sk;
+-	struct l2cap_pinfo *pi = l2cap_pi(sk);
+-	struct l2cap_conn *conn;
+-	int err;
++	struct l2cap_chan *chan = l2cap_pi(sk)->chan;
++	bool have_conn;
++	int err = 0;
++
++	/* Fast path check */
++	lock_sock(sk);
++	if (sk->sk_state != BT_CONNECT2) {
++		release_sock(sk);
++		return 0;
++	}
++	release_sock(sk);
+ 
++	have_conn = l2cap_chan_lock_conn(chan);
+ 	lock_sock(sk);
+ 
+ 	if (sk->sk_state == BT_CONNECT2 && test_bit(BT_SK_DEFER_SETUP,
+ 						    &bt_sk(sk)->flags)) {
+-		if (pi->chan->mode == L2CAP_MODE_EXT_FLOWCTL) {
++		err = 1;
++
++		if (!have_conn) {
++			release_sock(sk);
++			err = -ENOTCONN;
++		} else if (chan->mode == L2CAP_MODE_EXT_FLOWCTL) {
+ 			sk->sk_state = BT_CONNECTED;
+-			pi->chan->state = BT_CONNECTED;
+-			__l2cap_ecred_conn_rsp_defer(pi->chan);
+-		} else if (bdaddr_type_is_le(pi->chan->src_type)) {
++			chan->state = BT_CONNECTED;
++			release_sock(sk);
++			__l2cap_ecred_conn_rsp_defer(chan);
++		} else if (bdaddr_type_is_le(chan->src_type)) {
+ 			sk->sk_state = BT_CONNECTED;
+-			pi->chan->state = BT_CONNECTED;
+-			__l2cap_le_connect_rsp_defer(pi->chan);
++			chan->state = BT_CONNECTED;
++			release_sock(sk);
++			__l2cap_le_connect_rsp_defer(chan);
+ 		} else {
+ 			sk->sk_state = BT_CONFIG;
+-			pi->chan->state = BT_CONFIG;
+-			__l2cap_connect_rsp_defer(pi->chan);
++			chan->state = BT_CONFIG;
++			release_sock(sk);
++			__l2cap_connect_rsp_defer(chan);
+ 		}
+-
+-		err = 0;
+-		goto done;
++	} else {
++		release_sock(sk);
+ 	}
+ 
+-	release_sock(sk);
++	l2cap_chan_unlock_conn(chan, have_conn);
++	return err;
++}
++
++static int l2cap_sock_recvmsg(struct socket *sock, struct msghdr *msg,
++			      size_t len, int flags)
++{
++	struct sock *sk = sock->sk;
++	struct l2cap_pinfo *pi = l2cap_pi(sk);
++	struct l2cap_conn *conn;
++	int err;
++
++	err = l2cap_sock_defer(sk);
++	if (err)
++		return err < 0 ? err : 0;
+ 
+ 	if (sock->type == SOCK_STREAM)
+ 		err = bt_sock_stream_recvmsg(sock, msg, len, flags);
+-- 
+2.39.5
 
