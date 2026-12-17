@@ -1,75 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797534972;
-	b=U6JCsVkTCXCZ7fwj5oyYXlT3O2Ild6ZnoB7YQFiGtfL2ZiNC4ctfBzxTp0XDSadHAQ06
-	 KALGVQrfwkSpZ1gCoMNEvLYntBk8PaUzev3GzOUIz/r5Nkr5rU5/AU50BgQ2tuA26hbDw
-	 GPggDSIisgB3Sa0SeJ3n8qm7wgthBfLqdBrbVWpKy6qdgB6CmhHtDl7r225pjpjeiqRzO
-	 E6mf2bMGfTTgc7KTk+5iH7cNItDE2alWj+TOgJKEA+tk5W8Pvse4ZZwUFHsZpPBBKjJty
-	 jJQK1sE8BmRDx5HaZnakpGhSHOe6FeTJUElsDB8lYEXjpZhHD0pGsGVKgc4M72TVMgA==
+	t=1797535213;
+	b=r3mU1xmFeHoP/FYvj5Z1butcBwqs3iZrn80XfK8lsUSP1lWuBdOmXt6Rv/zjx2YXYafk
+	 EpEH47O3iSsSl5IKSLDh1dza73D5Z2wAwe+Vc3TGsClOE7ncc3dVNJOh3d0A4TgwrVP5M
+	 MwPIv/dT2aNjWhxztVP1ULl7onOD6kDQanARN/1YPzlzvnOHsKToI0fWUZpAwIhZyrIHL
+	 ww6fH7NK/lOGWNj2LFOBhFsptRlQ4tPT678BClobraT3hThV1cY7ouc2OPw8C4mDkdi+2
+	 VrOAMfma0ycHqA7wNlA5eHEfK0DhZ3xf+m0oBW8Yj7GTW9jz2Z4Hpg9JuBzm6J9MI6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797534972;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=33u5J41O93/d6gyhXrMrCim79SYEG1RW/rI+bJbXr5g=;
-	b=Ks+tAEKenxQgcoCAXRrRA3qmKRAjvmDCOplh9ptI0CoF2DduatrCkoEh+y8xwxNhGn0s
-	 QrRTUfPibyfFA6yeSTnU54Ng5kTbdVvTdN4wRhhls6dr6bHyFIxOTjC0OepWYUm2tVkNf
-	 eRZR8jyv9XcasMirdcX6VIoKg6MNIR5XwrF//akKk6wfGv+TjEV4G0zUhbhwKlsVJd8QX
-	 KJ6+5ztRbFR6uBX2Kkz+/IUVAgK8mCHucucf9PtANprT4QrsDqA0vvepiPfNEehf77CWu
-	 uWKFiKAe+KqxbfwnwOLNHQYSSlX9m6cU7if9AIxXlHbs061n0KZ4JVhRaWCY+2Dm9Eg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535213;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=BZYfrC4jHSwep/bKrppSbSh1LowRcRR6urx9Ye8WlfY=;
+	b=A6dL0i+Je+tzj0ZJWYe2VOMrBePLcZ704vb95D/dRXtcAype9bU7w0hzRKLeMRbfsY5G
+	 JOmGFwSN12BklaXEA+rk5Pdmu1uCbJyFfFDBRPqo4hRsg/O5VpRv5GsO3W4fm6wuLvluM
+	 Ofu2dNJMIB8vzika7fEtSF4N5nokK078kapPewJmLmYcb974WtoBmVY3Tfg9lxTL1y/D9
+	 NAssi3+P1qj5jJl84phfngg5NN5Y03xblttzABiI2oNqvFrRMdThOlvPtyny6GBglEtRI
+	 XztYurjKOU3A6nKMWQFu7lp/NcyJfKew7eDoFEHBAld00SAOOclMuWTJwB3WryOffMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GdV2VeWr;
-	arc=none smtp.remote-ip=209.85.210.200
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtRWZRZt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE3E0606A690
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:16:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE3E0606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93DE6606A68D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:20:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GdV2VeWr
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e2f375c5ecso798499b3a.3
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:16:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797534971; x=1798139771; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=33u5J41O93/d6gyhXrMrCim79SYEG1RW/rI+bJbXr5g=;
-        b=GdV2VeWrWZ7hTDA5Xg7GJb7dGr6FpNbSoZeiEuzdixWpVz7Xj4rSXUYdyXgxBEO9bT
-         pLra2K8QDJuyKlzP5acrKFMXv0HI4b1+uT8MrH+Hq9C2P3FdFrY5PFaroZJf+V2EZVo1
-         VepZOYVkGqy6cLBFNCC0IFoV+/bOO5Z+8suSu3BVjIbKPjhoJ74Cqq1h//VjKUfBEj67
-         y6aWJDbpQerSS2Pi9KKEWucseuwjH7xx6OCrylQk4lqO8dF6/huVfhO+Akq8bRs+hXkZ
-         ZwW4GF7iiUc9TUQFdeICsJRk4F4146/e0J4VciF7nhzDL8ahO+BD9Q4dXD6HTkrqCmR5
-         Qm+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797534971; x=1798139771;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=33u5J41O93/d6gyhXrMrCim79SYEG1RW/rI+bJbXr5g=;
-        b=OGr9k+lpI/yskJz+0USHdfLqctuBu5trFFggvubY3rBF2iHflApShXZCuZK7urwq+l
-         0ox6HQ4Co5zhoyMYZa6yJoLglprWEUoA5z5wO6mD2eICKmlwIZVMrPwyfZ5ivmmZThbI
-         +7tELfE4g9izubLzr2ZAAkKqqT0Fafrt1iu836fgYl0uqe6WGKkcrjpo8h/ROaJVbsE5
-         jamqWAe59v3Ykn2C6hPKZ3PHJhtDZlVTb63C9kZ7JSTIA9pTOCboPwhljZXLFcR10/NV
-         IDvpkSOkp8e7viW8YEvq777IroLwzAUi/wI+ZykPKmke9i2UsLjk3L83bcc/GcX7Q/+T
-         v4qQ==
-X-Forwarded-Encrypted: i=1; AL+hErFayvK7nRqBu/XRuICAI8JW29quKtuIL15bJn4QtxAFa5kAZaolN2TT8RUvVtfyJCQdmBJ08Fo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEE/wCl4imkEWbf6YYOLRGAf4ZmS7Cv7vzSsDiJiGwwn+upVGo3
-	x4v3d9W/H54U/RqRAep/G+GS7+6N2xqlTFZySTv1zV2vFW3Dig/lb6jrR8L9smc1Cu9MkbPNk00
-	oQ1rGcWp2ht4vFMaJeo18GrfTVWOd+gNKjg==
-X-Received: from pfbig2.prod.google.com ([2002:a05:6a00:8b82:b0:8e0:a61:6ec7])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a00:1898:b0:8e3:671d:c37b with SMTP id d2e1a72fcca58-8f210ef0a24mr2195157b3a.34.1797534970873;
- Thu, 17 Dec 2026 11:16:10 -0800 (PST)
-Date: Thu, 17 Dec 2026 19:16:10 +0000
-In-Reply-To: <20261217092430.1332832-1-huanggaobin23@semi.ac.cn>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtRWZRZt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAF641F000D9;
+	Thu, 17 Dec 2026 19:20:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797535213;
+	bh=BZYfrC4jHSwep/bKrppSbSh1LowRcRR6urx9Ye8WlfY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TtRWZRZtoWovzMVpZj4rmVEUYZPToVjorPmvZ0veXaCUgkf5ls1aLnDKeZbOGWW9h
+	 4vodYvq7lgEYlLKRT04M6FPdASTIlrm/lTJE5tROfB42iUb0XB7MaNTHdftpYHFfxF
+	 rWZ9XXtOcRBK8SvKA1MPNdTSRXTiXFpm9Q+UcjVaCuC6hUqJLCJMgtFzvJI87/s0N1
+	 H1US1yJqj5LAScq3XLh1JpXDMT6sEunnxSALDXPEIym4zLm/exLQP6QSGFbMx6AElf
+	 BFvyixj9q+tZac03gJCzenxttuI410zTgcuib1vs154/lDDe4XLoAnkG5hVZJrrUTi
+	 p0cA2Jn1cM0aw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: wangqing <wangqing7171@gmail.com>,
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
+	Ingo Molnar <mingo@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] perf/core: Drop css refcount on perf_cgroup_ensure_storage() failure
+Date: Thu, 17 Dec 2026 14:20:11 -0500
+Message-ID: <20261217191859.3615407-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121601-splicing-keenly-7cc4@gregkh>
+References: <2026121601-splicing-keenly-7cc4@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -78,33 +59,46 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261217092430.1332832-1-huanggaobin23@semi.ac.cn>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261217191610.1479025-1-rathodpriyank@google.com>
-Subject: Re: [PATCH] cxl/pmem: release device locks before put_device() in devm_cxl_add_nvdimm()
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Gaobin Huang <huanggaobin23@semi.ac.cn>
-Cc: linux-cxl@vger.kernel.org, dave@stgolabs.net, jic23@kernel.org, 
-	dave.jiang@intel.com, alison.schofield@intel.com, vishal@kernel.org, 
-	djbw@kernel.org, iweiny@kernel.org, ming.li@zohomail.com, icheng@nvidia.com, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hey Gaobin,
+From: wangqing <wangqing7171@gmail.com>
 
-On Thu, 17 Dec 2026 17:24:30 +0800, Gaobin Huang wrote:
-> Commit 96a1fd0d84b1 ("cxl: Fix race of nvdimm_bus object when creating
-> nvdimm objects") added two function-scoped guard(device) declarations
-> in devm_cxl_add_nvdimm():
+[ Upstream commit 5637dd68129a35e0935eda7e7989a86e6d17ff52 ]
 
-Tightening the lock scope fixes the put_device(&cxl_nvb->dev)
-unlock-after-free, though keeping `goto err_alloc` / `goto err` inside
-`scoped_guard()` still mixes `goto` with cleanup.h guards, which
-include/linux/cleanup.h explicitly advises against. Factoring the
-locked registration block into a small helper (or dropping the gotos)
-would keep the cleanup order clean and avoid repeating the 96a1fd0d84b1
-pattern.
+perf_cgroup_connect() takes a css refcount with
+css_tryget_online_from_dir().  If perf_cgroup_ensure_storage() fails,
+the function returns without dropping the refcount, so the css is
+never freed and the cgroup cannot be released after rmdir.
 
-Thanks,
-Priyank
+Fixes: c2283c9368d4 ("perf/cgroup: Grow per perf_cpu_context heap storage")
+Signed-off-by: wangqing <wangqing7171@gmail.com>
+Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+Signed-off-by: Ingo Molnar <mingo@kernel.org>
+Cc: <stable@vger.kernel.org>
+Link: https://patch.msgid.link/20261202085312.3185133-1-wangqing7171@gmail.com
+[ sashal: Replaced the early return with goto out to preserve explicit fdput() cleanup. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ kernel/events/core.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 2e4842d8eac66..edd7cb8211398 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -975,8 +975,10 @@ static inline int perf_cgroup_connect(int fd, struct perf_event *event,
+ 	}
+ 
+ 	ret = perf_cgroup_ensure_storage(event, css);
+-	if (ret)
++	if (ret) {
++		css_put(css);
+ 		goto out;
++	}
+ 
+ 	cgrp = container_of(css, struct perf_cgroup, css);
+ 	event->cgrp = cgrp;
+-- 
+2.53.0
+
