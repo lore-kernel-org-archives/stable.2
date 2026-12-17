@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797520104;
-	b=UvJPuriC053I4yFXpHs+nOAtFl1T1mZWqlCaL2qKvt4DgGYKZjRUNxUANdbCEhONEGQc
-	 8VBW/deiD+b0RuRFgkJzC2YpniVyiOjSaeZW+1cDN/KPW6J237NpqrrGryVAK3sK6I0/Q
-	 Qh2QBNwOik3COW96L9Niw/kwT9wiT9F+CKIdAJ636KoLzRqi/2XigyrdsOavmKCJsa3lB
-	 oczPcnh/DS7zVLWuCh8YjDk+S9g2ja+sHnB7cXiTQH4DBW2/kmf4+DiD/nFdZ548ZhEMv
-	 G5AirKVY5w6J3Q118Gi6pYodEXfgyrOAT1rvQjoTzCJo8kAwON2Y7jL6gXTZHD+VVog==
+	t=1797520181;
+	b=H67lBuQ+wyEjzfILEQbpp2vVaCtKcq7fIPxaKwn4cVK2oXawnTanmNAu+xmL4O6Rwz6t
+	 oPQFXcbRCDWv1UhFC5QZtcxeif9dPs2G9h7/ZSY5hGCyGGbo+5+avnG5G8apivXjgRGw3
+	 2m4v4dARwy4cOxajVMF3YQlsKHrMiwf2Eoskzox/31qS2rR+4x5ssnry2AfoHKEUFNC/p
+	 4nzpgCo3ceMWLiS4Kq6Ra37zxr2dVLtpADfJvsybFq0FODfu1ppn2hJPIIJLjMXxM1UkR
+	 hnFE9AmHJy2hxXlI7NbdPvbMyNfZbVjTl303f8VbOVK55DWwbeNFHgU3AcUigaBxZOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797520104;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/h0N0cS0whzrtlTI9bOdG2OQXiFKBo5FYyl8WMUOfY4=;
-	b=r43jyM7dGyQFBzGuVgv5L8vv0G2jI7VWTs45oG3PQKAnjNHpYF+LDG2Ii+1f8/Aptd/U
-	 VK1QB4f5DuX5LRzbJj6KecCdwub8yN1nEPQe+4WfQd1UB1lavfjywE7UpNL8C6iKJtVGW
-	 y/lkxO0jOgQFTZBda9jckbsZRLZOCfGksJIWxBl9bQcir68dNzbGcH9lyzUGgiZLMc/X8
-	 TYt8CmISO4+RxrXTM1vkbX7jlcBCif1Ot2X7QNLiwA73jpL8XFibj8nGA1Fj4ppUhFeDH
-	 1X8GtNrCT9tfvZMCviTsFgBizwY4oi9KeDm1/LaUNgdbK++LEFvCYxkft045ujs/Mjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797520181;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=ocQfJJeW/im+MMS12RE0kS0XOid5h3N9o1gEF9dTd78=;
+	b=aBSywcWsw3n60P1n1IHdvGkMF2430zdgozQf+Fx/qGapk76dWlCF8hjwr1taga/E1GLs
+	 I7moFmjzNKjPetli9PznrJYoD2HLIB6RMGN6NvzcfvvSR01Bi71JlfHa9udB6ng2t4qcL
+	 kMWYkKcRBm9g0GzkhVuPdw/GXNwHavelqa6u0S120vM2Jwqsth/2c5FxDVR+B7R6d18XB
+	 z6N9SjMyKgjzTc78FwvlLViYcHAuzni4t8Dne3H8vUYnvSvkYmnQvCiL6SNN0dYe2kMw3
+	 F286s68PaM6i5KyaZ1nl6xxaEa9KKHqmKFLS6kNFEDmpSqgCthG1U1NlNZJwY95rrOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSdRErB9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="V1R/h66y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB143606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:08:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B077E606A31D;
+	Thu, 17 Dec 2026 15:09:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aSdRErB9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 025A61F00936;
-	Thu, 17 Dec 2026 15:08:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V1R/h66y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 239181F000C3;
+	Thu, 17 Dec 2026 15:09:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797520104;
-	bh=/h0N0cS0whzrtlTI9bOdG2OQXiFKBo5FYyl8WMUOfY4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aSdRErB98yvKHqmIcTp8tri0vLoPSIMc5ipvJgjhMDD40anz4Px5sFuTFzeYOAmtH
-	 zBvYMlAjHjH8NivNu5Fh+de6qhsDPsBW0A7uXhhW442ZIvl6LsbFaLj5zqUIrZwiA3
-	 RdtEzpo0ti15qBMgLRHnBi5vT2YMRBthAOxt5ng0PU8Bzo7frMtVrCn8DfG3HZWGWi
-	 OCFGCffyG6VEb0L4iDuHcB7dygOw/lN4F2+Wcibo+BpIL56nSBnmcpecLHgE5saQDM
-	 221Xn24olJ0eHu8Atq4BsfAX/GMtVmhXffvWgzde867jhL+w7Trl6P4RYaYTbO9lKc
-	 eCHZK/NMY3d3A==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Ankit Gupta <ankit6791@gmail.com>,
-	Chaitanya Kulkarni <kch@nvidia.com>,
-	Keith Busch <kbusch@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] nvme: limit Write Zeroes to 65536 logical blocks
-Date: Thu, 17 Dec 2026 10:08:22 -0500
-Message-ID: <20261217150748.3049278-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121657-map-shorts-0af7@gregkh>
-References: <2026121657-map-shorts-0af7@gregkh>
+	s=k20260515; t=1797520181;
+	bh=ocQfJJeW/im+MMS12RE0kS0XOid5h3N9o1gEF9dTd78=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=V1R/h66yNktKtQKGeOZhI+fvimqYwYfcHw5NfM8kL4hM3mOVhvtYPUHp1OPYpGgbn
+	 7mY2ZjDCvvX7YC/l807mNhr71qTQ1WW7PycC7xLnUH796+oJNjVKqNdgssQ6oIu/qM
+	 lqzKQh7NhVQJtWrq46tSeMErGMoC4YbSjBbDEbxWb0LcuJX/5AqjJdEQn+0eOcUSx3
+	 yy+QjVio3bhJSD6ZTkw+HzLau7Efl2PBVItSzmSFbYtVF9FySl4vUS74riQx3DbYnT
+	 ssFjeRTm7C71kuggBSF9wujmqRcJyDf18rstNNlKtJji52M8lMnx656YaGAcVyoDKv
+	 XVhJtydD/0uNw==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Aksh Garg <a-garg7@ti.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
+ Chen Wang <unicorn_wang@outlook.com>, Han Gao <gaohan@iscas.ac.cn>
+Cc: Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
+ Han Gao <rabenda.cn@gmail.com>, linux-pci@vger.kernel.org, 
+ sophgo@lists.linux.dev, stable@vger.kernel.org, 
+ Jingkun Zheng <zhengjingkun@iscas.ac.cn>
+In-Reply-To: <20261214-b4-sg2042-pcie-cto-v1-0-2135fb251015@iscas.ac.cn>
+References: <20261214-b4-sg2042-pcie-cto-v1-0-2135fb251015@iscas.ac.cn>
+Subject: Re: [PATCH 0/2] PCI: sg2042: Disable the Completion Timeout on
+ Sophgo SG2042 Root Ports
+Message-Id: <179752017671.121028.17391167131353694696.b4-ty@b4>
+Date: Thu, 17 Dec 2026 20:39:36 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,69 +64,30 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-From: Ankit Gupta <ankit6791@gmail.com>
 
-[ Upstream commit 49a768272ae1445714efc6ab2b23f9de1398d61e ]
+On Mon, 14 Dec 2026 04:06:18 +0800, Han Gao wrote:
+> On Milk-V Pioneer v1.3 with an AMD Radeon RX 6400, the SG2042 Root Port
+> records Completion Timeout and Unexpected Completion errors during every
+> amdgpu PSP memory training, and some boots hang. Patch 2 has the details.
+> 
+> Patch 1 adds a Cadence host flag to disable the Completion Timeout on
+> the Root Port. Patch 2 sets it for SG2042.
+> 
+> [...]
 
-With nvme-tcp connected to nvmet-tcp at default settings, the target
-reports MDTS 0 and WZSL 0. A 33 MiB Write Zeroes request on a
-512-byte-LBA namespace then completes successfully after zeroing only
-the first 1 MiB.
+Applied, thanks!
 
-The native Write Zeroes command encodes the number of logical blocks
-in a zero-based 16-bit field. The namespace queue can advertise a
-larger limit, either through the MDTS fallback or through WZSL. In
-that case the host truncates the count when building the command and
-reports success after zeroing only part of the requested range.
+[1/2] PCI: cadence: Add flag to disable the Completion Timeout on Root Ports
+      commit: b3560fd5b1c910f1551cba40b62a3b21b597abfb
+[2/2] PCI: sg2042: Disable the Completion Timeout on Sophgo SG2042 Root Ports
+      commit: 7d04a177981725f0d49023c939a0cf3806596a43
 
-Cap the native Write Zeroes limit at the number of logical blocks the
-command can encode. Convert that limit to sectors for each namespace
-and retain any smaller controller limit. The DSM deallocation quirk
-continues to use its own limit.
-
-Fixes: b94e8cd2e6a9 ("nvme: fix Write Zeroes limitations")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ankit Gupta <ankit6791@gmail.com>
-Reviewed-by: Chaitanya Kulkarni <kch@nvidia.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-[ sashal: Inlined the calculation in nvme_update_disk_info() using the existing blk_queue_max_write_zeroes_sectors() API. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/nvme/host/core.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index d1358c8bb02e2..47aa6efe81ce8 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -1878,6 +1878,7 @@ static void nvme_update_disk_info(struct gendisk *disk,
- 		struct nvme_ns *ns, struct nvme_id_ns *id)
- {
- 	sector_t capacity = nvme_lba_to_sect(ns, le64_to_cpu(id->nsze));
-+	u32 max_zeroes_sectors = ns->ctrl->max_zeroes_sectors;
- 	u32 bs = 1U << ns->lba_shift;
- 	u32 atomic_bs, phys_bs, io_opt = 0;
- 
-@@ -1941,8 +1942,15 @@ static void nvme_update_disk_info(struct gendisk *disk,
- 	set_capacity_and_notify(disk, capacity);
- 
- 	nvme_config_discard(disk, ns);
--	blk_queue_max_write_zeroes_sectors(disk->queue,
--					   ns->ctrl->max_zeroes_sectors);
-+	if (!(ns->ctrl->quirks & NVME_QUIRK_DEALLOCATE_ZEROES)) {
-+		const size_t nlb_bytes =
-+			sizeof_field(struct nvme_write_zeroes_cmd, length);
-+		const u64 max_lbas = BIT_ULL(BYTES_TO_BITS(nlb_bytes));
-+
-+		max_zeroes_sectors = min_t(sector_t, max_zeroes_sectors,
-+					   nvme_lba_to_sect(ns, max_lbas));
-+	}
-+	blk_queue_max_write_zeroes_sectors(disk->queue, max_zeroes_sectors);
- }
- 
- static bool nvme_ns_is_readonly(struct nvme_ns *ns, struct nvme_ns_info *info)
+Best regards,
 -- 
-2.53.0
+மணிவண்ணன் சதாசிவம்
+
 
