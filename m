@@ -1,68 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536779;
-	b=Q8g+EVvfTSfMKWfirJCa6KwKLQL6Za3VlRkQxljUJHJilonOCQX0hGrF5PlJdD2ajEpz
-	 m97kQTWqj3Q7MBFTjqfrpO0QibGl+27vE070xqEGcTUluBHzQd2No8nkNgm1M40iSMWu2
-	 CD+wZcPhPmcVfHYdQKgydrxH2nKJqe/8fPy1dGJf5QVwcWkD92HKeVrC0RoddOL7qG2vU
-	 EfPG6Y+bkpZ7WK2l5Az5Wc1zPu9O5S+kH/yMr1YU72O0ObOmPPHMAdB/87OYWRyikIoM8
-	 sCbBZkt/oXU9rUO1NGUQ58TFlccMs9IF/TUNq+TAUCpiFy1Fz7L5RWnG1W0aP5ipOWA==
+	t=1797536927;
+	b=Yd+RHXT5xpokjVdEbj28hiUSjHFhoKSHmBypohp6Lj090Aw550CHUN8qL0qsBiyto/wN
+	 ZOSOyAzivgXabuOCN2ikeCo4e4LJiNURN0IBzaRuSO6nmpIyz3CwTooFioq3xAYnG8doc
+	 vXN6s0VUo5pap+77DriM7FL41EKHF9oqxpViXsJjZ6WjoG6y3jakFM9cq02jgz1Gr+vtb
+	 jvgXKF1SUHlIhHiN48NjlQNmgf1tjGyPEricdOFOJy0JJcoRFbmOujuNb2TfBirnkcgd/
+	 BqEbStnu+eu9j7o7NhxyUtf6izqLBejy9wj3jyivrx9FWUVqs2g6BOe+iP9M3VFJzcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536779;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Mk65e3wDX6fOJa+Ls44YQsZ1TLqLNOmm7U0cHtmBQm0=;
-	b=RkXNY92os/SrCwxc6lMv+ts32DSQ+vZmJWvUiXZVcScrxA6ZtK4sqSO0EblPCQGoQfh2
-	 B5n6kfHp80IL4OxywWigUUOZK77VxGh5d7wmrPPULcVEaEXa8ei2IETbSEONSlA/NKhFQ
-	 tfA5oWSKiuecHMfrxTnR9xkHI7mro3QJEX7F6toLWzurgBhBLRBRZ7Cdajdv2hrVliNJT
-	 atko4sYnvclXrXfltZ0w8274xjzz9EZAw1lKad1qbDUNPM7odHGEVJf6mFiBSdtWWLWoz
-	 E5ov7bnV/cwkMgnDgpUw4e3Bm1Us2gve7GaITkNTcrcCGIVxeI61/uT+Joyqi+eNsSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536927;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=VBWSndQxqnk0RJXZAk2lUEp6Nrk9vuUrmqyTmiUO+F4=;
+	b=Q1iaViYhIClAoUuvWxj7K6y8GHipTAGg6Ll1C9OL0Nh9E3g5ZnrVlGSV55ir0b7JLZ+f
+	 Zyr1TXjXJuyMytvIEam3DNuojJKh7R2GSPLOUnjBqtorEpKClTl6IU2GEJZZB1C9o1uhh
+	 PAgjWB4nswZwV5wOHyEcxvHMuLrOCiQ63DCYFMrhXm0FdOtsHmtd01KJ8NGu2E0gOq7Gc
+	 XhPI8Ezit16NON6WC87U/tOMUG0aUIpXhsk/+j3NPpdW5w3eYyv9u1dhWPKtfChc/Cr9C
+	 UmfRmed5t0CF3FlLl8M8Rk9QzxQjVK34hstsq5PIXXBZ4obYyN2aeJSL9QAUIQnR3sQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=hSIKc59Y;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZKmMjNhu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2E6D606A31D;
-	Thu, 17 Dec 2026 19:46:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E6D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA8D606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=hSIKc59Y
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=Mk65e3wDX6fOJa+Ls44YQsZ1TLqLNOmm7U0cHtmBQm0=; b=hSIKc59Ylt+3eNRqyhlLltMN8d
-	oFfSbk8HMp4lXpegevxKSEr6YO+ClpAzVScz9htKJzKSzAfT5GnbamTcMZ3h6/QGUNCjihXdYmjlc
-	rSEWEL+1nnIiXK5Q2EDciP8tV8kZNFvM55IpXE5+H47nSrTJuhExidmpX4dk28M61jHs=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xeHQM-005kVs-Qu; Thu, 17 Dec 2026 20:45:58 +0100
-Date: Thu, 17 Dec 2026 20:45:58 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Suraj Gupta <suraj.gupta2@amd.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
-	Daniel Borkmann <daniel@iogearbox.net>, netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, git@amd.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v2 1/3] net: xilinx: axienet: Fix NULL deref on
- remove after MDIO setup failure
-Message-ID: <fcbc80cb-7df8-4330-9cad-7bfe5482594d@lunn.ch>
-References: <20261217122704.3807004-1-suraj.gupta2@amd.com>
- <20261217122704.3807004-2-suraj.gupta2@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZKmMjNhu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AEB9D1F000DC;
+	Thu, 17 Dec 2026 19:48:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797536927;
+	bh=VBWSndQxqnk0RJXZAk2lUEp6Nrk9vuUrmqyTmiUO+F4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZKmMjNhu9Ks4m/2koSNfcy/QqX2A8cjjO0/1zh/f96LOC+VPp4frbJOKj3mcrQ1E1
+	 zrMkPpkv3BNOocAiMOqsTslLPXkbOG2TOAKP4b4vlpy/GOOqFn7MF+UdHL51SaxZvl
+	 Yx1W0ggErf8f9X/Z+rtmidP4IWsjpOIcTB2U2mR6FI/4t/kPfqRC+Jh3tN3a2+90H1
+	 b/wE30+dGT5Qr6FpcCrGoOTrQHRM0TdWkVSonwc0LputIPUjit0fiepq7yh1VZ+Lr/
+	 SbWCITPcf4dbne7otHJF5saOIMnhONGniI/FV1PTh+gVQFPD+Soy/YHFl3MxA+/5E4
+	 WScVQ3ZCjpUCw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Yiming Qian <yimingqian591@gmail.com>,
+	Geliang Tang <geliang@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] mptcp: pm: kernel: c-flag: keep local_addr_used in sync
+Date: Thu, 17 Dec 2026 14:48:45 -0500
+Message-ID: <20261217194818.3948439-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121618-frostbite-bleep-b533@gregkh>
+References: <2026121618-frostbite-bleep-b533@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -72,15 +61,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217122704.3807004-2-suraj.gupta2@amd.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 05:57:02PM +0530, Suraj Gupta wrote:
-> axienet_probe() only warns when axienet_mdio_setup() fails and carries on
-> binding the device.
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 
-Is there a reason for this? Maybe it would be better to make errors
-here fatal to probe?
+[ Upstream commit 0311dc00b4c1c69373b2051cdf952821e1e16af9 ]
 
-     Andrew
+The ID was marked as used before incrementing local_addr_used counter
+when the families were not matching.
+
+Marking endpoints as used while they are not can have an impact on the
+local_addr_used counter when endpoints not linked to the initial subflow
+are removed -- CAP_NET_ADMIN is required -- and active connections have
+such badly marked endpoints. In this case, the local counter will be
+decremented while it shouldn't. If the counter was already at 0, this
+warning will be emitted:
+
+  WARNING: net/mptcp/pm_kernel.c:1080 at __mark_subflow_endp_available+0x46/0x50, CPU#0: a.out/149
+  RIP: 0010:__mark_subflow_endp_available (net/mptcp/pm_kernel.c:1080 (discriminator 2) net/mptcp/pm_kernel.c:1076 (discriminator 2))
+  Call Trace:
+   mptcp_pm_nl_del_addr_doit (net/mptcp/pm_kernel.c:1112 net/mptcp/pm_kernel.c:1227)
+   genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
+
+The fix is easy: increment local_addr_used similar to what is done in
+mptcp_pm_create_subflow_or_signal_addr() for the non C-flag case.
+
+Fixes: 4b1ff850e0c1 ("mptcp: pm: in-kernel: usable client side with C-flag")
+Cc: stable@vger.kernel.org
+Reported-by: Yiming Qian <yimingqian591@gmail.com>
+Closes: https://lore.kernel.org/20261006114409.117190-1-yimingqian591@gmail.com
+Reviewed-by: Geliang Tang <geliang@kernel.org>
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-1-9f03efcb1a17@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Applied the change in fill_local_addresses_vec() because fill_local_addresses_vec_c_flag() had not yet been extracted. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/mptcp/pm_netlink.c | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/net/mptcp/pm_netlink.c b/net/mptcp/pm_netlink.c
+index 81d78a5121fb1..8dc3d15031f88 100644
+--- a/net/mptcp/pm_netlink.c
++++ b/net/mptcp/pm_netlink.c
+@@ -783,17 +783,19 @@ static unsigned int fill_local_addresses_vec(struct mptcp_sock *msk,
+ 
+ 			__clear_bit(local.addr.id, msk->pm.id_avail_bitmap);
+ 
+-			if (!mptcp_pm_addr_families_match(sk, &local.addr,
+-							  remote))
+-				continue;
+-
+ 			if (mptcp_addresses_equal(&local.addr, &mpc_addr,
+ 						  local.addr.port))
+ 				continue;
+ 
++			/* Increment before checking families, similar to non C-flag */
++			msk->pm.local_addr_used++;
++
++			if (!mptcp_pm_addr_families_match(sk, &local.addr,
++							  remote))
++				continue;
++
+ 			addrs[i] = local.addr;
+ 
+-			msk->pm.local_addr_used++;
+ 			msk->pm.subflows++;
+ 			i++;
+ 		}
+-- 
+2.53.0
+
