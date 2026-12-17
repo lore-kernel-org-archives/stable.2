@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500997;
-	b=BvF3/yAiTqGVpu16XU2/WLyVM0c+uQrin0WFHVlgoW+Uvd9iqmXLKcBjvSC2ayzv0sDh
-	 rh5Z5KyIJGCz5pQGLQgsiNKuU8bigs0DAeu3mDFYwOyW8+f3WROTWm0rTXzZdUo4e6Eug
-	 atK8GRdkU8UFLSrVIajNZA067rS5bZSf1GhqSnDBynIdlv4gPOnhVeNHogF53Bodq0mDz
-	 ll/eJKbqzdQ9hE5r3uZuZyWuMpRBLEQP45zlP24wpSWXuUutnMTpXgFg2efCJem/JxaRc
-	 5YLYTFwOniC6Tz/jkCRzSCYl26muWGX+nrakzDwfYXiIs1QhM3KbnxcFP9ZynBZa+7w==
+	t=1797501240;
+	b=rJGKkxUOh92XRGXe4/SIHprySFp3WdUiDV7M/m7ktrEbfuQwmvuYRkVqXGX5MMYxkzxW
+	 4ACzMJfPkLgfoymz+6aJIj9Vzbs708bSQ9a0L79mpK0rVw5JGMJNgk0qGhvCOBnf+8Zs8
+	 HRBOb8N2PbtaASZd+TKRtKC8DmQiX62VU2u8KuwKiOCoeWSW6tsM4adACpXv+s+c6TEq/
+	 4lvSbZGlHIyj28y0nRGzesHI7/mfAbuVdic5LvgzSmSuP6Mr2GSkshFqyQO9qbw48Fqz4
+	 VBoFFoBdsO5QOyYuXVFfsGA9/uSNdrk3HYBPycXCZGHBBBiQsyyG3qt5mATNs3L6lUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500997;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=v5GPE19yRLU2mODEjuRBoZkWc63LcNVQFdJ26A6rKXM=;
-	b=tgPkNrpG9w/H/jPt37Ce4xW7suN4rADwNMc1wQmdIfOVgIjDp6d13H67AlY718VXM8sT
-	 g1A1rjVaaOZjZ5bmdeTi32UGvbn/DzQBB/Wd+mPZaF3Bo8MOllKOxafBAwDiTbrMFySe7
-	 XbEioAjmqbpa3+cboVGIEaKOLVDr1zPaYIxwLtqKljDqusqivjPdQeeBv9ddkjyO7yk4m
-	 UB7bCf7X/Yxwdu6rHPf2rj3B6NCj2kUc6tDAe0cSI2li3VZrcwuGqfMvBjaJZPtvbpx6U
-	 us1jVLi41tyyztJi+L9DnY7eUUbU0EXXLAyBxcZejIth6so/BnbjEbfbhL65cV4yPfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797501240;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6w5Kh+25TKAM/nnsS7hoEwRdE57s2icilRCOJxDMyn4=;
+	b=MbGqea5va71VnfoiOZOedXgboI/pZQO5r1ffzy9tB6Uo3K+oEgPul7YMRAD4Grk/bwA5
+	 ZbXXJNt00NITQQkmMQL5UWpEw4zg14aoHHuapFm7bmUTh/8CVBMdRuH1FaZD3NoY4V19W
+	 BfUzO4HE+EepnARfJZnweKFRbroKKE1GpXHEEpl4fnFPinbHR/fNP+pZePS+cIV1c+J3u
+	 eVflmOzBQ3zpOa6FskEVIjubdSLHjubuj+amd1AjuGxeG5HLkLcYhObp8oxxaBVpOybmn
+	 PE0yyIgaS0MZIhxdRFdehrdg9rxxfozJJyOQBzQS9nM0XF/Xn9LRP7derl0DM7WB1Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdjAH6XC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLjp6qUc;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE02606A32C;
-	Thu, 17 Dec 2026 09:49:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49EDE606A69B
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:54:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdjAH6XC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 443101F01564;
-	Thu, 17 Dec 2026 09:49:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GLjp6qUc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9178C1F01576;
+	Thu, 17 Dec 2026 09:53:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797500997;
-	bh=v5GPE19yRLU2mODEjuRBoZkWc63LcNVQFdJ26A6rKXM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JdjAH6XC2iiKmJYuXr9H1ChNlIvaRPsbwIlVhBrE4FOwqnWpA3N/lpnSbMMbPZZi5
-	 trwYXI9fBfPb4zIfa9DvKCld9KeLyEQGzGW6QstwAvGBW8ljBFJWRnFnK2dR5K7689
-	 CTciEmjIG87QLoEDKBNUOXsoEJlkscQ0PCt4GIYWA6BCJmDG4FmMKEB/WEDeyOC1Kt
-	 DnnDAyQaGDm+J/57c9lFWW0K2BOZKl9OUiXL9HV0t76yRP2ptRid2RgLs6BeMzUGru
-	 0D2TlfdGOoScxfvxmClcdwTJBYrObWGmQRzqaM8zBokRTv6/5OfqBgrZeBzUNVgfo/
-	 abLxAqC7OfxaA==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: gregkh@linuxfoundation.org
-Cc: aliceryhl@google.com,
-	patches@lists.linux.dev,
-	sashiko-bot@kernel.org,
-	stable@kernel.org,
-	stable@vger.kernel.org,
-	=?UTF-8?q?Arve=20Hj=C3=B8nnev=C3=A5g?= <arve@android.com>,
-	Todd Kjos <tkjos@android.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Carlos Llamas <cmllamas@google.com>,
-	Miguel Ojeda <ojeda@kernel.org>
-Subject: [PATCH 6.18.y] rust_binder: validate handle in get_node_info_from_ref()
-Date: Thu, 17 Dec 2026 10:49:40 +0100
-Message-ID: <20261217094940.33227-1-ojeda@kernel.org>
-In-Reply-To: <20261216145338.759917526@linuxfoundation.org>
-References: <20261216145338.759917526@linuxfoundation.org>
+	s=k20260515; t=1797501239;
+	bh=6w5Kh+25TKAM/nnsS7hoEwRdE57s2icilRCOJxDMyn4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GLjp6qUcC+buQCB0v40OM8cok21N3V+GLaLXv0E3KenMaVpBUKN92zpKvFQdc2hDw
+	 ZDLB4Emt5ipq8kj2o/YdwqsZkh2o+wzbu0KdVDTYbxGeHx8Ua4IAzC6TyGJ6HYt0Yz
+	 Sqq/O3hSwwfdlJ/ciKgMsMtvPBs2RknQVkILRhHU6ILLcrA9ZbwViXxUiHIj/2ThwC
+	 n1G5N7vIhNWC+W+aLJ6qIHQ89oqDwcxWp12JN3AZ/WzSd56KKNK8t8EoocJUOxvBFc
+	 u5cKjlSUhoBMXYA+YgzI0Lel2mnKpVmZtCBLfGkl7aaqNGc9f1rsmCv4q233mOrXBD
+	 q45v4OVkAoylQ==
+Date: Thu, 17 Dec 2026 09:53:54 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Gregory Price <gourry@gourry.net>, linux-mm@kvack.org, 
+	Manas <manas@hacktron.ai>, stable@vger.kernel.org
+Subject: Re: [PATCH] mm/mmap: reset page offsets of MADV_WIPEONFORK VMAs on
+ fork
+Message-ID: <ayOxH_E7Q1cfZIoc@gremlin>
+References: <20261216-fix-dup-mmap-pgoff-v1-1-3d7c14aa1340@kernel.org>
+ <bdf95ae7-a433-4e7e-8cdc-b8a5ad3304f5@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,52 +61,51 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <bdf95ae7-a433-4e7e-8cdc-b8a5ad3304f5@kernel.org>
 
-From: Alice Ryhl <aliceryhl@google.com>
+On Wed, Dec 16, 2026 at 09:29:56PM +0100, David Hildenbrand (Arm) wrote:
+> On 12/16/26 17:26, Lorenzo Stoakes (ARM) wrote:
+> > On fork, dup_mmap() clears the anon rmap of a MADV_WIPEONFORK VMA in the
+> > child, leaving it unfaulted, but retains the parent's page offsets.
+> >
+> > If the parent VMA was faulted in and then mremap()'d, this violates the
+> > invariant that an unfaulted anonymous VMA has page offset equal to
+> > vma->vm_start >> PAGE_SHIFT, triggering the assert in assert_sane_pgoff()
+> > should the child VMA subsequently be split.
+> >
+> > Reset the page offsets when clearing the anon rmap.
+> >
+> > Fixes: 613562c29fa6 ("mm/vma: introduce and use vma_set_pgoff()")
+> > Reported-by: Manas <manas@hacktron.ai>
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> > ---
+> >  mm/mmap.c | 2 ++
+> >  1 file changed, 2 insertions(+)
+> >
+> > diff --git a/mm/mmap.c b/mm/mmap.c
+> > index 7618e72766a5..0471c8d41b71 100644
+> > --- a/mm/mmap.c
+> > +++ b/mm/mmap.c
+> > @@ -1772,6 +1772,8 @@ __latent_entropy int dup_mmap(struct mm_struct *mm, struct mm_struct *oldmm)
+> >  			 * don't copy pages for the current vma.
+> >  			 */
+> >  			tmp->anon_vma = NULL;
+> > +			vma_set_pgoff(tmp, tmp->vm_start >> PAGE_SHIFT);
+> > +			vma_set_anon_pgoff(tmp, tmp->vm_start >> PAGE_SHIFT);
+>
+> I was briefly wondering whether there should be some anon-vma reset helper for a
+> VMA.
 
-commit f19e5829337a6fe5a7628581c70318997d82360d upstream.
+Yeah at this point I wonder if that'd be helpful actually! :) Will chase up next
+cycle.
 
-When servicing BINDER_GET_NODE_INFO_FOR_REF, get_node_info_from_ref()
-returns ENOENT for unknown handles and succeeds on handles that only
-hold a weak reference. This diverges from C Binder, which requires a
-strong reference and returns EINVAL in both cases. Thus, return EINVAL
-for unknown or weak-only handles in get_node_info_from_ref().
+>
+> Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-756a00e6-8404-4b56-badf-e15ba0bd93a3
-Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
-Cc: stable <stable@kernel.org>
-Signed-off-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://patch.msgid.link/20261126-binder-node-info-ref-v1-1-efbc97174846@google.com
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ Replaced `binder_debug!` with `pr_warn!` since 6.18.y does not have
-  mainline commit 2847d9ab088b ("rust_binder: Add dynamic debug logging
-  mask"). - Miguel ]
-Signed-off-by: Miguel Ojeda <ojeda@kernel.org>
----
-This is meant to replace the one in 6.18.69-rc1.
+Thanks!
 
- drivers/android/binder/process.rs | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/android/binder/process.rs b/drivers/android/binder/process.rs
-index 7e2e8427c5fa..b2e6c75bbdaa 100644
---- a/drivers/android/binder/process.rs
-+++ b/drivers/android/binder/process.rs
-@@ -1169,8 +1169,12 @@ fn get_node_info_from_ref(&self, data: UserSlice) -> Result {
-
-         {
-             let mut node_refs = self.node_refs.lock();
--            let node_info = node_refs.by_handle.get_mut(&out.handle).ok_or(ENOENT)?;
-+            let node_info = node_refs.by_handle.get_mut(&out.handle).ok_or(EINVAL)?;
-             let node_ref = node_info.node_ref();
-+            if node_ref.get_count().0 == 0 {
-+                pr_warn!("tried to use weak ref as strong ref\n");
-+                return Err(EINVAL);
-+            }
-             let owner_inner = node_ref.node.owner.inner.lock();
-             node_ref.node.populate_counts(&mut out, &owner_inner);
-         }
 --
-2.56.1
+Cheers, Lorenzo
