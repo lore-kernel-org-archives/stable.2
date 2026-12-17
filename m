@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797478736;
-	b=mtK/24YzjffuzY1pK1uKaZMbaivRzIQ8ZMCWc/tNo73VVExXW/SjUb12NOQs+deHacrO
-	 XaZoPeBYbE4cqfaZGxQQas9Il3cIl+LmARz/T0E/WNLF1a2Jio10sFXiXL4+sqGn+ZSyQ
-	 CDn0a9shN33jcZUGIBCjOSW4nAArqW5aeKBZO0N48B10CWIY7U1/pBDpKB2ceLhtsiTih
-	 x1yNXpMbP9t4b8Is9DiYSX2N/buB0FbeQ5R7eYNIAXUkjlwm73n4ed4MSs181/bXHrI6r
-	 1DqDTGzwuY4Cn3Jwo8fnuBaaWDmObopScfxt31KOugnwhnHoblMSoopUb/bwCqQ6mBg==
+	t=1797478740;
+	b=SRdpEuEW6e/+otLPcuIEjj+Ath7hTq6Ed7QFpGqSWv0ttgiMTkwVcHhx4+2riBYWZ1uW
+	 PGKJRg0NTpkwgR+5ZZT5UrKnUSZ87+nDD8/Qbm08cEVy5NpAowaPXMIY8ryhzzau+r88x
+	 SuQ9oV0+ZN9i8pGjf8ZV3zGz6LclLDv7VTt7v0jVGWd6Tu1tnDsNtwWnbQJiSj10q7Jqz
+	 I2Z3Jn40cLM5jvwADswzwNYVCpKX2qNEn9AoNxGeCeVCmoE3pJjVXgLwysovS8V4hxWQa
+	 1q5jbr4US4mjAgVFrgT4RAxXLq4YnqXJWwsUabJJf5I3zqHLqwmuwoK1ruzTpmEVy1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797478736;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797478740;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=Vm67uuwkTTVfqV4ivwvFRPWjuU7jJyVQFY8Q9H15GXw=;
-	b=5i8wNj+zBycUzwwERxXkzZQIVbOl/QNwQOSpBkQVa0EeadhgFsBHnQaM3nVvAuBYhdKU
-	 Cn6t9IHta4DMzTs/rG8ZoicF6KDWZUFxNC979zIcqfVvswfUvFXkjE0eTt0z6ThEZt08p
-	 4rKeW2FcwHPLxvwDyqi0djhszVvqvNMwWSN6bot3XIE8MQTim/2FAgskbdw3lYgvUB6c3
-	 gN617UT7f3pUE6Kky25UZs7V+jOMQ3Ar67HUJ84xIQC2mEVDVCDXPAlOlLgPaJDKfVfMP
-	 jl2UaupDbUvaE90oxjWZyxYlzG6KtqlnnvbRDTSPrtYVdTHTTrmMzKtOTSKi/nj6yvA==
+	bh=8xXH9zPUZPUKMSJpLYB+zwYvmsH0S8wv/FpYjxJWveQ=;
+	b=VqWnb/UzfJGRAcCPohDtITuLrta159iPVTi1alBpfu14RNxXI8VaXn3wtBr7FJoY25Ol
+	 VGFqPbQbi7xzBEu5flQ7KS6aRae/beMEhxlqvkGq9+Du7ugtsoFuT2aCRP3Y94MtyD+8j
+	 GIv/Y64mNiEKjbEvE4fTJXNYjDZMtx2Bw47mIYSMbr/MIMjqtn7RB7hkGwMvUj8QgRlvx
+	 aIvci32jRjSvKtM4RLA2aaKoQ9HWm0LaX0tKga+TTew9PSBPaSNjJnk+Kw+9/AQP13cdU
+	 f+u3r2ccJwauZPlcNkIK/C8jfuTzt1XMylnrN4aldotsQqsDxnPD4Y1ywx/gQbuCI/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--tsehanlin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HpxEyMpg;
-	arc=none smtp.remote-ip=209.85.167.200
-Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=amn2D2HL;
+	arc=none smtp.remote-ip=209.85.160.72
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED43606A324
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 03:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ED43606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137C4606A324
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 03:39:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 137C4606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tsehanlin.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HpxEyMpg
-Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-4dab94dc3e7so421056b6e.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 19:38:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=amn2D2HL
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-4cf8e45c10fso307074fac.3
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 19:38:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797478734; x=1798083534; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797478739; x=1798083539; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Vm67uuwkTTVfqV4ivwvFRPWjuU7jJyVQFY8Q9H15GXw=;
-        b=HpxEyMpgklx6zuiBvOVb9DULsHUksVBX2WAGfqfAuWO0MKw4LaDQAytWw9PB4AqEdu
-         VYWAYtc+QOudOpB7OLgllQSLWj2zZ//qV9DamqIHl3Wn9tO//GlAkIVRn8vcnWd+WCcl
-         bR9Lrguqc6aTMARfr8cMSQ0ANNALC/GswFWuuO320Rdk594CBZrI+qvT/8ydaigsUIwT
-         CCAljGKUUZ494qmvL56j5kRDmahQwu6Q0keVGj15sYGBhhvAmkfAFNv6EeSVg9zh6yeZ
-         UTWx8NrI5rhX1EqGxVHWzLTFVda1Knwnj3jQ+5HofpFsz/ajghX9ysPR+jjH8yxHopbr
-         zFdg==
+        bh=8xXH9zPUZPUKMSJpLYB+zwYvmsH0S8wv/FpYjxJWveQ=;
+        b=amn2D2HL7szYVZVWujFtfKLxrtnyIqWwkQIknm+sRJfE5JnZav8mRNLi4fILxx3KJP
+         1Vo7xJd685/SWJS93fkocj2laCp8lsRv03zV4KBE0i64nbQjLKHomEc7ugMAKFi+QPKB
+         8gARwsepAC3D0YmREntPlsVtLAp9ksn8x7cWMZNjVgN/KCwznSod6dBsq/d7XYFcFn9u
+         4HmqF74B6GxQd/DQ39a6NplXkN+xVdVO+4aTCG6fRHaGAkxgKEmKg7gUUlDKecYdZVNz
+         EkXc7ItKC+4hM7D9xeW964BOS+ABPMchcZ8U5Cbqei+Ql4j+n7zYCJjfgCDSmnNOvMDn
+         wE6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797478734; x=1798083534;
+        d=1e100.net; s=20260707; t=1797478739; x=1798083539;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Vm67uuwkTTVfqV4ivwvFRPWjuU7jJyVQFY8Q9H15GXw=;
-        b=qQhmJ0bUKutFMPdNBgND+lKIm9stwgrIeEiPUkvd/cJN3aH8CRkYmFGumdqShQLBxc
-         nm7pbXS+r7SsFqIo9AAe72N/gm6RGmWHIjOJ9qLyLwiRX2POOyp6qJWV8GLxO9RinaLi
-         JMc/Y+DiqfxqAJzCkxCQBF0WNIJzWV2WRBbFHjhCk5PR9E/O1e4m8BEHND7UxqdvxZBf
-         5zXolUC1VgeO8+zKENRV34z3qMF//c85tzrGIVIn3ZzMxKEGUQIg0TADo3cMb3RyTATI
-         M2KSjuhW60yKIzQ5jk8+z3AnmpQpaTfPYZy4KnTgwOlgY7OLXH04Q3eLuqW8Hnxr/RYs
-         JTjQ==
-X-Forwarded-Encrypted: i=1; AL+hErHUINznCISoTXEg5vPFRNxwg2YB7XNpZvTjtHJ+1gfL4DrEZDrk/gMJDyAz1Hg3nfDa46KVI+M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uElJ04rZumVV5NUrVmAiXe+ldC/bE0EmVk2qoHryhkhPdVJ7TK7
-	de8wkGmwn3AymVn5BSq6FSTxJm4iKaJmIfiSnZjExybeRGLTnhVJF3UvMhlAWlOAjQVFc+zcLfF
-	J7+g5z3Sa/E/6h+xseA==
-X-Received: from ilbdx23-n2.prod.google.com ([2002:a05:6e02:4217:20b0:53d:20f2:6884])
+        bh=8xXH9zPUZPUKMSJpLYB+zwYvmsH0S8wv/FpYjxJWveQ=;
+        b=Hu1QgXS99BIelCW4Dae1bl9Vp0HE7Qmx8kt74rvDOnvzVxZjHr+2KGgxZEiBnCC782
+         f5hJN1wlT6BpH3sNOTlRtEFU1ESbS46otLk2Uf4u3P6CKJJHXHaGZU6XLdNraEnob+xa
+         DCHgaF765G4yPM4uCdb71DUjznIlxqT+X7i5AfaU2X077bGJTA3akwbG6x1M712QQh2V
+         N2+1zF7alzxQ0EBLmGfJr2mmqK70XsL2+N79jUqISgEMgIq30n2vRiDtxYOA/9ZeXXwI
+         UoylY6KxCapNPgOrTr7BlHzcdMldBNDWRkvZseLfA1fpvpTxU3/Rr0pJBnPjtYggyYEY
+         dhFA==
+X-Forwarded-Encrypted: i=1; AL+hErFxXjXCjKg3myWCM5Nk9D62DltoV6BAGSUOz0Qcz1Kg7VotGBO0iRlqvfjDej5jbumUHCQ5+gM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmXQTP6TQLyapEjKPB6ouD0taIK6Q6ZYoS8jsXCbQlv6hhoxyp
+	ldTyVCcaxZAKzYFzPsdck/qxt01VsRq87oaCt5UZDFZE3vpZM/WvUZNrJ9x+NWeK2HZDN0+K/0O
+	d/akvk0GArp/jXuMlQg==
+X-Received: from oabfp9.prod.google.com ([2002:a05:6870:6589:b0:4f8:1e32:ca61])
  (user=tsehanlin job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6809:8b:20b0:581:b833:6c7f with SMTP id 5614622812f47-58273af1db5mr208702b6e.55.1797478734174;
- Wed, 16 Dec 2026 19:38:54 -0800 (PST)
-Date: Thu, 17 Dec 2026 03:38:37 +0000
+ 2002:a05:6870:d150:b0:49e:377b:3270 with SMTP id 586e51a60fabf-50c8f79c0f0mr314779fac.44.1797478738795;
+ Wed, 16 Dec 2026 19:38:58 -0800 (PST)
+Date: Thu, 17 Dec 2026 03:38:38 +0000
 In-Reply-To: <20261217033839.4044509-1-tsehanlin@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261217033839.4044509-1-tsehanlin@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217033839.4044509-3-tsehanlin@google.com>
-Subject: [PATCH v2 2/4] perf/core: Clamp AUX wakeup watermark as unsigned long
+Message-ID: <20261217033839.4044509-4-tsehanlin@google.com>
+Subject: [PATCH v2 3/4] perf/core: Fix unsigned underflow and race in wakeup check
 From: Hans Lin <tsehanlin@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -94,83 +94,90 @@ Cc: Mark Rutland <mark.rutland@arm.com>,
 	Hans Lin <tsehanlin@google.com>, stable@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-In perf_mmap_aux(), event->attr.aux_watermark (__u32) is passed
-unvalidated to rb_alloc_aux(), which currently accepts a signed long
-watermark and stores it directly in rb->aux_watermark without clamping.
+In __perf_output_begin(), the local variable 'head' is declared as
+unsigned long while rb->wakeup is local_t (long) and rb->watermark is
+long. As a result, 'head - local_read(&rb->wakeup)' promotes to unsigned
+long and the comparison against rb->watermark is unsigned.
 
-On 32-bit kernels, any aux_watermark >= 0x80000000 converts to a
-negative long. In rb_need_aux_wakeup(), rb->aux_watermark is then
-passed as the divisor to rounddown(rb->aux_head, rb->aux_watermark),
-causing signed modulo by a negative divisor (where 0xffffffff becomes
--1, risking a divide error on LONG_MIN % -1), while the signed
-comparison against aux_head - aux_wakeup is always true for
-non-negative differences.
+Because __perf_output_begin() only disables preemption, a nested IRQ or
+NMI perf event (such as an x86 PMU NMI or an ARM64 PMU pseudo-NMI) can
+preempt an outer event between reserving rb->head and updating
+rb->wakeup (with initial rb->wakeup = 0 and W > 64):
 
-Change the watermark parameter of rb_alloc_aux() to unsigned long and
-clamp it with min3(max_size, watermark, LONG_MAX / 2), while keeping
-the U32_MAX cap on the default !watermark calculation for 64-bit AUX
-buffers >= 8 GiB.
+  Outer event                     Nested IRQ/NMI event
+  -----------                     --------------------
+  head = W - 16
+  local_try_cmpxchg(&rb->head,
+                    &offset, head)
+                                  head = W + 64
+                                  local_try_cmpxchg(&rb->head,
+                                                    &offset, head)
+                                  head - wakeup (W + 64) > W
+                                  rb->wakeup += W  (now W)
+  head - local_read(&rb->wakeup)
+    => (unsigned long)(W - 16 - W)
+    => ULONG_MAX - 15 > W (true!)
+  rb->wakeup += W  (now 2 * W > rb->head)
 
-Analysis and this changelog were prepared with assistance from an AI
-coding assistant (Google Gemini).
+Once rb->wakeup advances past rb->head, every subsequent sample on that
+CPU underflows 'head - local_read(&rb->wakeup)', adds another
+rb->watermark to rb->wakeup, and causes perf_output_put_handle() to
+observe 'handle->wakeup != local_read(&rb->wakeup)' and trigger
+perf_output_wakeup() on every sample until recording stops.
 
-Fixes: 1a5941312414 ("perf: Add wakeup watermark control to the AUX area")
-Suggested-by: James Clark <james.clark@linaro.org>
+Even with a signed comparison, an IRQ or NMI can also preempt between
+local_read(&rb->wakeup) and local_add(rb->watermark, &rb->wakeup) when
+both events cross the watermark, causing both to add rb->watermark and
+skip a wakeup cycle.
+
+Read rb->wakeup into a local variable, cast (head - wakeup) to long
+before comparing against rb->watermark, and update rb->wakeup with
+local_cmpxchg() using unsigned addition to avoid signed overflow when
+rb->wakeup wraps LONG_MAX. If a nested IRQ/NMI already updated
+rb->wakeup, the outer local_cmpxchg() fails cleanly without advancing
+rb->wakeup twice, and perf_output_put_handle() still observes
+handle->wakeup != local_read(&rb->wakeup) to wake userspace.
+
+Verified on ARM64 hardware with pseudo-NMI enabled under high-frequency
+perf sampling combining software context-switches with PMU events (4 MB
+ring buffer, 2 MB watermark): wakeup-storm latching dropped from 13/20
+runs (65%) before the fix to 0/20 runs (0%) after the fix.
+
+Root-cause analysis and this changelog were prepared with assistance
+from an AI coding assistant (Google Gemini).
+
+Fixes: adb8e118f288 ("perf: Fix wakeup storm for RO mmap()s")
 Cc: stable@vger.kernel.org
 Signed-off-by: Hans Lin <tsehanlin@google.com>
 ---
- kernel/events/internal.h    |  3 ++-
- kernel/events/ring_buffer.c | 11 +++++++----
- 2 files changed, 9 insertions(+), 5 deletions(-)
+ kernel/events/ring_buffer.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/events/internal.h b/kernel/events/internal.h
-index e9bddd0fea11..a3093820da98 100644
---- a/kernel/events/internal.h
-+++ b/kernel/events/internal.h
-@@ -83,7 +83,8 @@ extern struct perf_buffer *
- rb_alloc(int nr_pages, unsigned long watermark, int cpu, int flags);
- extern void perf_event_wakeup(struct perf_event *event);
- extern int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
--			pgoff_t pgoff, int nr_pages, long watermark, int flags);
-+			pgoff_t pgoff, int nr_pages, unsigned long watermark,
-+			int flags);
- extern void rb_free_aux(struct perf_buffer *rb);
- extern struct perf_buffer *ring_buffer_get(struct perf_event *event);
- extern void ring_buffer_put(struct perf_buffer *rb);
 diff --git a/kernel/events/ring_buffer.c b/kernel/events/ring_buffer.c
-index cfb0ab9fe8b5..1f30fc1bff3e 100644
+index 1f30fc1bff3e..8715dec98ff0 100644
 --- a/kernel/events/ring_buffer.c
 +++ b/kernel/events/ring_buffer.c
-@@ -680,7 +680,8 @@ static void __rb_free_aux(struct perf_buffer *rb)
- }
- 
- int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
--		 pgoff_t pgoff, int nr_pages, long watermark, int flags)
-+		 pgoff_t pgoff, int nr_pages, unsigned long watermark,
-+		 int flags)
+@@ -157,6 +157,7 @@ __perf_output_begin(struct perf_output_handle *handle,
  {
- 	bool overwrite = !(flags & RING_BUFFER_WRITABLE);
- 	int node = (event->cpu == -1) ? -1 : cpu_to_node(event->cpu);
-@@ -693,14 +694,16 @@ int rb_alloc_aux(struct perf_buffer *rb, struct perf_event *event,
- 		return -EINVAL;
+ 	struct perf_buffer *rb;
+ 	unsigned long tail, offset, head;
++	long wakeup;
+ 	int have_lost, page_shift;
+ 	struct {
+ 		struct perf_event_header header;
+@@ -235,8 +236,10 @@ __perf_output_begin(struct perf_output_handle *handle,
+ 	 * none of the data stores below can be lifted up by the compiler.
+ 	 */
  
- 	if (!overwrite) {
-+		unsigned long max_size = (unsigned long)nr_pages << PAGE_SHIFT;
-+
- 		/*
- 		 * Watermark defaults to half the buffer, and so does the
- 		 * max_order, to aid PMU drivers in double buffering.
- 		 */
- 		if (!watermark)
--			watermark = min_t(unsigned long,
--					  U32_MAX,
--					  (unsigned long)nr_pages << (PAGE_SHIFT - 1));
-+			watermark = min(U32_MAX, max_size / 2);
-+
-+		watermark = min3(max_size, watermark, LONG_MAX / 2);
+-	if (unlikely(head - local_read(&rb->wakeup) > rb->watermark))
+-		local_add(rb->watermark, &rb->wakeup);
++	wakeup = local_read(&rb->wakeup);
++	if (unlikely((long)(head - wakeup) > rb->watermark))
++		local_cmpxchg(&rb->wakeup, wakeup,
++			      (unsigned long)wakeup + rb->watermark);
  
- 		/*
- 		 * Use aux_watermark as the basis for chunking to
+ 	page_shift = PAGE_SHIFT + page_order(rb);
+ 
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
