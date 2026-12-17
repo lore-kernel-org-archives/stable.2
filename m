@@ -1,66 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518927;
-	b=M+YRLvilP3XJiomCIiFg9HIIG2JEDgaJHp0CPLkkonobv1n+azHVtcQg/4N4UJ9mYHuN
-	 wOWUplCHnEwXAXq6jkfDm3muS3P/i+1LlprVR6HY5YWHJaD+GuAeOwuSK2EWHSMrjHors
-	 aVu46gr4C7mKk9IXSLO154GKxXxAN5b0tpSk+kUJ3ZqZlmce2CahcCNOJ8NdqX0dXJZTa
-	 unoTvoz+dBF/EmeXRMf+WZNtoOTgd8BHbyYicoYIvPUktoC7cqJHUhTuzvmB8kqqeZzbH
-	 lRiRkcQOf6uk6yETERSqTYH5HzRu2IANaG/cio1v0dnnyeJAwncIJhj3i15brsveSxA==
+	t=1797519021;
+	b=I/uQGG3EEvRCXWsfPC+hr+90NQvysKVZbz2lj3EIyzygwV2zN1/L8zu4zoM8r5TppEB7
+	 feCADnfnNAU8fonv08ML7OVQEJAKhpt6Pdb+5+WeBTrehUbgRVnePRwzi+83/46EgKtC9
+	 MqoaZDGWHMY3xxrAdA637b+NnovO8rAWVFzzxy1FnkZaa0PJ1qZwR4IBz8ypm4p+Rr+OF
+	 mO0QYWUDHDuSEfzoNmq+KZMlvRuRYcSvwOFpKNICGQncJtu7V1LJ2RqnZYcTqx/KwpEPH
+	 0DNiaR5hIVxKWoFfnERYyM5sblZ9/cr1NWbNXtFnmjC+9uzzFFz9ZS41k2HDufK885A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518927;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=f9qOfzFenWR3XgvzgkjDLB8qFclxd2g8i5Me31gNhSs=;
-	b=To3Fr1LtUKP2zATGV7e77U6n6Ifciym12p/LO0fAseXn1IZ1bX4vNo+1Pq8kLzLb+8pA
-	 TmQWsS8Ur9uzVTnmaBWNjHYoTGwnHYK+1Q8tHkhUjG9L0SB4eVHTHmn2qthBXFIar8Iah
-	 LEic0YijajqU8VwwRgTe1hz7y78xImLkTUfMUEtKmc4VBtNUVr0fiBIiPSXRO0wQ1eowe
-	 383A2U70JL4Zw3f74xK76tvNGfoH7Lgu7SgovZmdjE4SWlf46hhgIU4nFO/sJUe5NpRtq
-	 NFkLbo0I+FGrE34oNN2dUg91PHOBK529L0gyenuF74KwJkDHVdtHTrVaW8PU+0Xleeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519021;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IbYcFFkICWMbYTa3Pm/ClZtZxYGuxNt71oOe17Bavec=;
+	b=1dugEj37uGFWLXRcupJ9/dVBtOA4D2tK5eJ2+r/9c94kAgMgG5hYPwrMpDC8X5Xb7n/F
+	 3/wEBIK5k8FwSnD6CIork1zNWrtXAQzqcU0myf9v1cpjMTxL7hBJkOBqpuIdQmZqydX9Z
+	 tNq82HVpSgeQIWK2N9pl6GFm0L4DfOjCuonJdBv4jwrtiSY6nm5YEYQNlCHrSRtC8nSMY
+	 uM2kj7Du/uAW+e5diIRlyldvTHUKU7lZ6aj80xOjd1KWaDIfmzGKiPed3vwwBEU7YiGJd
+	 8C2PY544WjfgRm4y9Nsw/MgytrTjZd9AMSuB700kJ6CkKSuJUaHey4wlDiYOa2ezSdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eC8AxDv4;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id AE750606A331;
-	Thu, 17 Dec 2026 14:48:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE750606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBATurrb;
+	arc=none smtp.remote-ip=74.125.82.173
+Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E45B606A329
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:50:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E45B606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=eC8AxDv4
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 091951476;
-	Thu, 17 Dec 2026 06:48:43 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 39DAF3F628;
-	Thu, 17 Dec 2026 06:48:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797518925; bh=Z8oMygz0rHKkdNBZJHwe9yQ6nMw+Yg9gOGKmQfV0gyM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=eC8AxDv4o9DAFHtpbh/EJxIwgVJadfo8peoMaDaYKfSaRZu3QOyHrCc+G7gsywMfp
-	 xS6aarIf53wsMnbrUQ6HlGnbiTyq4xdFTNoPonJnCRxj40Q9jKBMbWC3GC4lNwniZ/
-	 MVuT2vbzqKahdhd6wwoAwMaNZD4CZnws0LbxOQHk=
-Date: Thu, 17 Dec 2026 14:48:40 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Fuad Tabba <fuad.tabba@linux.dev>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>, Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Peter Collingbourne <peter@pcc.me.uk>,
-	Cornelia Huck <cohuck@redhat.com>,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, Fuad Tabba <tabba@google.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] KVM: arm64: Set PG_mte_tagged before copying MTE tags
- from userspace
-Message-ID: <ayP2SLAwiqI9zdOa@arm.com>
-References: <20261124110213.587871-1-fuad.tabba@linux.dev>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBATurrb
+Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386d1859e1cso625277eec.0
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 06:50:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797519019; x=1798123819; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IbYcFFkICWMbYTa3Pm/ClZtZxYGuxNt71oOe17Bavec=;
+        b=kBATurrbkEPSEVRNvOk8QzK4O0APg5zsGBQFgVtKc/+c4BZpP/yrVZW+N1sxDGnTlK
+         cYzC2LW2uwGlTVyAu3kntzcLWlR0qBSmaS1EmucnB/NCSxz3jxeTtRULf8gq3hSsbgWR
+         70uOs89kOLSTJAxFvcyaoxTbyzVnjQbZiyEGmJ7UASkcrEjh9QqWVuBbXGKKzVA6vI+n
+         F7Bi/lugrnHV6twsTfTQClQ36sJ4gxgIo/L5YskvRkusxB6REYkkNfOxyMuDECqbJdK1
+         RRFWb+iFJLKpR8chTNwFZA15m9mx4mGTd40b5R+o3EldYrMpfu2owhv6bybuFvJCNEuF
+         PAsw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797519019; x=1798123819;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IbYcFFkICWMbYTa3Pm/ClZtZxYGuxNt71oOe17Bavec=;
+        b=QxI/K6gyvrrngf0ANWhI7Em12WJymnmcsf0iIfhbN8SsyD9oPwEEwffSEVikC/JkqZ
+         1cAlmQQx/M89DUi1+MjTX4AXIRn1G0D7pgQPi4+E+nzewoiat24hboCb9I78s8hQo6BT
+         8lyfQqyWELnBJcNcdQRTcFt5A8YyW8yDO9HDUsISn06UIAsfUiDIjQlNnUiuJVsvF92p
+         lKekVfLJZRfE9v2h7S45w1Y2xFeu5D2AZhfzHQOyPZu7NZRAoSPRGm8NplznaDPYRfo5
+         WHgG2XveuL4vAskU5amD0XlXY+799wNWH+l17LWSFvIMooJoLwoRs767TGV927CKLwa2
+         DQBw==
+X-Forwarded-Encrypted: i=1; AL+hErGXbI02H3GWB2MoGxjyXJZvQqd/+sN+8/IW1eoxCPo/tq23wPLa7x92lwls9O52txvev/GqK1o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDoEDEOjNxlUQlcFlcVqCZK151nLhZorEandNbFD3KefkR2YvK
+	FQc8ues2SKweDEZ0h94C63po56nrAbNC+bSCFwDw868x5oq7iUEq7z7i
+X-Gm-Gg: AZFdTZd/GEX8b5qX5dJV0c1bBT7ejLvXIQJL5XLKpq6dRnZ+oFw/NbNhkNfFBfYI1Yh
+	Et66PlZPYnovQTFJcO1KWFkbm0MsSOEH2235bp7Qi3uvmsxCbNzzJ6j9j1gzJgVMKjwr6DFiv8/
+	1XMVDFVhOwzUPMqm1e/DP7rstCOi8BPNrt0hyyFuhrwBurEm6oYu9r+B0GVfWAkkJDGgTmyTxbR
+	OwzejLkyH207r4COI1Ao9EJyCBMuzY1aFFeP0WNr4yBurZEC7Yab4Uq3vZahgGUdWbXjM5IJ0C4
+	OWeRIS2818MMCEojod/ztsK8YBNygDfGWA//zW/yXNKxPhohqnQCN8getcIVSoIWMpAdYHEeykh
+	LEvrexLpn0AALSGhPwbSDD76KF6VfXkMfMlo65EvHYmiZkgaJsXHJ7K+3ZRZkuRWDDpIvweg01c
+	ZmSce2TcK+pirOHlt993LkwZmEUO8PFKeMLPR90WXe3EeisWEd2Y3+/G+B8fwUNXPYO+bWZBdrA
+	qUNSDN+9JUVbsmSduH/9KLS1CHVvVCEKH6b2LpmVSCWOW5tHU2pj/z3aF9RDh5uVRw4BRNqkVI6
+	ToSLUUWWCiNiqh/AW9RzekR4ZYYJnJm8GAuqOacNrXUJnqj4GkUGG25m58E=
+X-Received: by 2002:a05:693c:63d2:b0:386:bd8:7abb with SMTP id 5a478bee46e88-38a6590981amr3226303eec.11.1797519019081;
+        Thu, 17 Dec 2026 06:50:19 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ca5a3sm19350746eec.4.2026.12.17.06.50.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 06:50:18 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Neill Kapron <nkapron@google.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>
+Subject: [PATCH] usb: gadget: max3420_udc: do not hold spinlock across kthread_stop()
+Date: Thu, 17 Dec 2026 22:50:11 +0800
+Message-Id: <20261217145011.3934863-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,51 +97,53 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261124110213.587871-1-fuad.tabba@linux.dev>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Nov 24, 2026 at 11:02:13AM +0000, Fuad Tabba wrote:
-> KVM_ARM_MTE_COPY_TAGS takes PG_mte_lock on a page's first tagging, and
-> sets PG_mte_tagged only after copying the tags in from userspace.
-> However, that copy faults on the same page if the VMM passes a PROT_MTE
-> mapping of the page as the tags buffer. The fault then spins forever in
-> mte_sync_tags(), waiting for PG_mte_tagged to be set.
-> 
-> Call sanitise_mte_tags() before the copy, so that PG_mte_tagged is
-> already set if the copy faults. The ioctl calls it holding a reference
-> on the page rather than kvm->mmu_lock, and either keeps the page from
-> being freed. A racing vCPU fault or __set_ptes() then finds the page
-> tagged and doesn't touch its tags. The guest and the VMM can read
-> cleared tags from the page until the copy finishes.
-> 
-> Fixes: d77e59a8fccde ("arm64: mte: Lock a page for MTE tag initialisation")
-> Reported-by: Catalin Marinas <catalin.marinas@arm.com>
-> Closes: https://lore.kernel.org/all/auPCV6VdMEz4uZkK@arm.com/
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
+max3420_remove() holds spin_lock_irqsave(&udc->lock, flags) across
+kthread_stop(udc->thread_task). kthread_stop() sleeps waiting for the
+thread to exit, and max3420_thread() itself acquires udc->lock, causing
+a sleeping-in-atomic bug and a potential deadlock on driver removal:
 
-Completely forgot about this.
+  BUG: sleeping function called from invalid context at
+  kernel/sched/completion.c:116
+  in_atomic(): 1, irqs_disabled(): 1, non_block: 0
+  preempt_count: 1, expected: 0
+  Call Trace:
+   __might_resched+0x13f/0x250
+   __wait_for_common+0x3f/0x200
+   kthread_stop+0x80/0x220
+   max3420_remove+0x32/0x50 [max3420_udc]
 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index a0d4981ebb998..9365d83a646d7 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -1598,11 +1598,10 @@ static int get_vma_page_shift(struct vm_area_struct *vma)
->   * able to see the page's tags and therefore they must be initialised first. If
->   * PG_mte_tagged is set, tags have already been initialised.
->   *
-> - * Must be called with kvm->mmu_lock held to ensure the memory remains mapped
-> - * while the tags are zeroed.
-> + * The caller must hold kvm->mmu_lock or a reference on the page, so that the
-> + * page isn't freed while the tags are zeroed.
->   */
-> -static void sanitise_mte_tags(struct kvm *kvm, kvm_pfn_t pfn,
-> -			      unsigned long size)
-> +void sanitise_mte_tags(struct kvm *kvm, kvm_pfn_t pfn, unsigned long size)
+Remove the spinlock around kthread_stop().
 
-Nit: since it's no longer static, should we add some kvm_ prefix? Well,
-it wouldn't be the first arm64 KVM function without a prefix. Either
-way:
+Fixes: 48ba02b2e2b1 ("usb: gadget: add udc driver for max3420")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+---
+ drivers/usb/gadget/udc/max3420_udc.c | 5 -----
+ 1 file changed, 5 deletions(-)
 
-Reviewed-by: Catalin Marinas <catalin.marinas@arm.com>
+diff --git a/drivers/usb/gadget/udc/max3420_udc.c b/drivers/usb/gadget/udc/max3420_udc.c
+index 6dbea43022a7e3..4779d9c74d5510 100644
+--- a/drivers/usb/gadget/udc/max3420_udc.c
++++ b/drivers/usb/gadget/udc/max3420_udc.c
+@@ -1296,15 +1296,10 @@ static int max3420_probe(struct spi_device *spi)
+ static void max3420_remove(struct spi_device *spi)
+ {
+ 	struct max3420_udc *udc = spi_get_drvdata(spi);
+-	unsigned long flags;
+ 
+ 	usb_del_gadget_udc(&udc->gadget);
+ 
+-	spin_lock_irqsave(&udc->lock, flags);
+-
+ 	kthread_stop(udc->thread_task);
+-
+-	spin_unlock_irqrestore(&udc->lock, flags);
+ }
+ 
+ static const struct of_device_id max3420_udc_of_match[] = {
+-- 
+2.34.1
+
+
