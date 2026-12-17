@@ -1,84 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797471152;
-	b=PNhSHPlrMHaXOxcZajE4Z7maJ9/w0tPTkI3TtC8THLy8KDdiCIqcgSgcBTsy+nMAI9qM
-	 4+U4QFoR/FTE6r/4+TNvpqQ+RXKfAPqmKAf7ysSP0nwNnjd6VtrZCWMkAsdHqTvI+lDI4
-	 T6u5QnycBVW9xeQe4dp/OdeKuyAalBxbO1hbC9EarmZwxX0tlbhj26WStin7D3zdNRyV7
-	 nRTGbb/daiKmN5Jy72Pt/3ktgB7tq3YvnUnYYsC6fAprTKI/JAw7Lq5uGYvr780E8m4Hd
-	 e8BJwtlw/cmZePGf6qBDamEc31mqwXy/UMLlxzisBaVg+ET9VqxZ+cc+8ftH+EGNbJg==
+	t=1797471465;
+	b=L0VvMj2/cB1/4D8t1XCv63KurGYb209/xkl2MCPPXlg7wQEOPj1e+DP0+5uc2f9dJh1g
+	 3jISVIunJK9OPKf4p/GzlrILA7P/cYFwLSYf2Hs5sqZqmyFeQZ6trDB2HteEtSzFKZVGT
+	 /CQ4Io0yjYTjKkjXGp9i6omI5YuBTWLavtyIQFHVF7qmwAGoESrKzJRKJQz0DXRMMN71R
+	 MFfO8W1J5yVmqp9x9ia1v5mbKPlTDHqiob1llft6LKgpPNjtdr1K7731nz+lY71N3SstN
+	 DHroYceLZQhoqxT8Qd2EBlzAucZo7aIckzBtfAyvCxyYaPEa/qMVyCfLD58HTiCi7FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797471152;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=/8cQulg6+OW4KR/4lExDggZTE+bwJKqQLuy2eC0p0Wo=;
-	b=IwFaKlVwYlTHL3uiBe6YrglaD3144U+L7vql/1z5hNj2592iChOGH+q0TC1Hsb1p1Eg6
-	 /5njYu1Ny5/MoE5jHltC8+CLlqtXb9WqQAeet3lsy4+oBI2d4ZG6+cNQyAYZj7bP+LhKr
-	 1FJMtl2BjCqRnTJ5GFLsk27/lrL4cRQUlJxdrn0/jw4AbciWlT4XPC/l6P5mq7+arLFlr
-	 /McBO4q0cPNrkKZ+LRhSz1ZA3bm9ZxUBcDrUAmLvc+YJiZcgrua2/a/n4KDRzwP63hCt/
-	 EbfDRTcTVP5zdhwU2QHew35jduEKHDFuS/tkn+JvR1HHIECuwftu8jHQSHlCicAjE6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797471465;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=pSNtPfMmBvf7OLdsXj3JFGEFUeqfuKaxPlnKNfV0G1s=;
+	b=udPCphhmeu2pfocKj0piIOg10x1adsZUSGFQEJ2eFbz08j/i0YVvz+d5ohJ8PO8x0xPb
+	 rLwyftSGmQNMat8cTK2Ronv7PwtT8atfJEtGrIWW7pslH6BB7Z33zuVQ5nFABuLGD1DE3
+	 rKo+ZTWIoND1kBYINxJ+LKkQbHRR0FY6RGddqUO5gFfhjVJ+75W5eY54HtKJUXJ5EqplE
+	 ZiM6PF4F0ZWFeUz9p/ziWlRwXDFFMOZBfBrBS5ulFF6umSSo6lwm7F6nVwwfA1WNxS4Rm
+	 f6GTbhpX/Dq/iHsUnrXQJ8IjKJvxj2qldQmlO4HCYsqSP5rglByszm4F0heyf8B9gZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FJCAXJMt;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="PR/oGiT1";
+	arc=none smtp.remote-ip=209.85.128.199
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com [209.85.128.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF9D606A336;
-	Thu, 17 Dec 2026 01:32:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CF9D606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1101606A320
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 01:37:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1101606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FJCAXJMt
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PR/oGiT1
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b7c87b7ebbso3492997b3.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 17:37:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797471152; x=1829007152;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=/8cQulg6+OW4KR/4lExDggZTE+bwJKqQLuy2eC0p0Wo=;
-  b=FJCAXJMta6Po1c7A2Y4YnVrjbByCYMQ3OUzxFMcuf697qoa8V+Laww9I
-   87YQ9Q76ONyO2TeKJPe0FmFjEsmSvQe6pOTRycv89RhJnq4Bq8aVI54pE
-   U9H2+T5sCWmAF5n30VKiOAnMr55x51ZMORWEMVZuTUW7PpsHPoAl7gKj5
-   yFAjSNEhbIGDPfnJk/eKCT7Q0YAqs5A2i+vMP/98A2udcB4m7001Hsxal
-   OLoFbpgU2CMsYTGww5d5Ld/CN0jr9mg2m+KI7vIl54VIQ1Ul4yANibKGE
-   u1mqwmDUV3yMOmh7VjuHDMnh2rUfJWxFopOwgED66P8VdN5s/CAmfPJ63
-   A==;
-X-CSE-ConnectionGUID: 0LKscrCLQKKdJygzomgTgA==
-X-CSE-MsgGUID: kjE8e3u0Qf2rVKHhM3DjRA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6607269"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6607269"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 17:32:31 -0800
-X-CSE-ConnectionGUID: m1wQPYW/QeOGynB4lHIcLA==
-X-CSE-MsgGUID: J2UdhHZsTfeg1iPSyzcrAw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17687508"
-Received: from emr-371.sh.intel.com ([10.112.106.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 17:32:28 -0800
-From: Baoli Zhang <baoli.zhang@linux.intel.com>
-To: intel-xe@lists.freedesktop.org,
-	intel-gfx@lists.freedesktop.org
-Cc: dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	matthew.brost@intel.com,
-	thomas.hellstrom@linux.intel.com,
-	rodrigo.vivi@intel.com,
-	himal.prasad.ghimiray@intel.com,
-	arvind.yadav@intel.com,
-	matthew.auld@intel.com,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	baoli.zhang@linux.intel.com,
-	stable@vger.kernel.org
-Subject: [PATCH] drm/xe: Fix NULL sg table dereference when binding a DONTNEED VMA
-Date: Thu, 17 Dec 2026 09:32:24 +0800
-Message-ID: <20261217013224.2207406-1-baoli.zhang@linux.intel.com>
-X-Mailer: git-send-email 2.43.0
+        d=google.com; s=20260707; t=1797471464; x=1798076264; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pSNtPfMmBvf7OLdsXj3JFGEFUeqfuKaxPlnKNfV0G1s=;
+        b=PR/oGiT1Z5jsTIqbTWoKPL6RBsolHBoSBWqsskqKrlLirc32Y37u1S/ajQZhJWnDCj
+         9imO1flPFXsvPpqL6sgjsIBNQ0I6brt+GNIvwMtkO4dBrSgMj9DekeI9w9AzMMc16k9+
+         EdBGw9Z0Hu9g/o0CLy2+GW4dAtXGutGMhnOqabJS+FXWFEBU6DsMVYaNU938whibX1vf
+         TYcWknJsz4wb6pt6X0zbjky2MSbVNw1VVndSib5ouxgQDiqTMnYPCkOXbvteVEHtFh/H
+         zvg314Y2DKBOtD3pmAueJdt/+SC0PpaAD/n7J/hsIxDqPeXmqDak2/LqfhMvi23vpoUf
+         CbDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797471464; x=1798076264;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pSNtPfMmBvf7OLdsXj3JFGEFUeqfuKaxPlnKNfV0G1s=;
+        b=i9/EFrV1QAeZUrhgapERZJ00NqcuU7zeHV2AuwyDaWUuJON4JQOS0pnammHkVR1ae9
+         p/HlLxVAnxIPObnV/nMsTQ0/eVgefSRuCFE7r01Tnc+2zzhEHfpxJPPuTG8FkIrSTVlw
+         lxCnyTuWwcOSb4IR1IMa+g2FB8owjvGJlea9PJjlVjDcJk7Onlucxe74ZSMh6IaCdhXg
+         zvkhYT1CbvQ6e7wB7rxBR5TCSoTmP5wSTRqd/oUU2Tn4EDgxa2WKcqDauy8ANhp18lT1
+         31CgfGCl11TjRlWh6NGsu/NORA5tRHdm4jG8G85x4axqFLhG+dBNj3zC+AHb+yz8fQlJ
+         +F5w==
+X-Forwarded-Encrypted: i=1; AL+hErGqxYZSjCKfK8d60k5xf9BfSLb/Xvz5FiBHVUdF0nD6EmXRzN/Wfd7gmrHOKZdixrEZ5HbHseo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNNwlvMfEeR9t6peuXl2LN/dRIwi1TOT0MvZieoTF1TV79AFD0
+	+iA+BrwDfDDVquY/hKkIBLvjR1wsZcF+PtbAqOAhtj34WEeDEzh3aX9MpR75sG6hB6Je+/NWC1H
+	xnwuQ+Q1c8Q==
+X-Received: from ywet5.prod.google.com ([2002:a05:690c:c745:b0:8b4:cd81:b089])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:690c:e185:20b0:8b4:f3a1:aa65
+ with SMTP id 00721157ae682-8b7d89b5a7bmr294377b3.23.1797471463595; Wed, 16
+ Dec 2026 17:37:43 -0800 (PST)
+Date: Wed, 16 Dec 2026 20:37:42 -0500
+In-Reply-To: <20261212-b4-t7xx-fm350-s1-v1-0-733ff4626976@proton.me>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,140 +78,140 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261212-b4-t7xx-fm350-s1-v1-0-733ff4626976@proton.me>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261217013742.624215-1-willemb@google.com>
+Subject: Re: [PATCH net 0/9] net: wwan: t7xx: Fix TX stalls and an RX panic
+From: Willem de Bruijn <willemb@google.com>
+To: cyeteam@proton.me
+Cc: Chandrashekar Devegowda <chandrashekar.devegowda@intel.com>, Liu Haijun <haijun.liu@mediatek.com>, 
+	Ricardo Martinez <ricardo.martinez@linux.intel.com>, 
+	Loic Poulain <loic.poulain@oss.qualcomm.com>, Sergey Ryazanov <ryazanov.s.a@gmail.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Syzkaller hit a WARNING followed by a NULL pointer dereference in
-xe_pt_stage_bind() on a Nova Lake integrated GPU. It can be reproduced
-by binding a system memory BO, running the shrinker with
-"echo 2 > /proc/sys/vm/drop_caches", marking the BO's range DONTNEED
-with DRM_IOCTL_XE_MADVISE, and then unbinding part of that range:
+On Sat, 12 Dec 2026 00:31:23 +0400, Maksim Kukuruza wrote:
+> My home router is an ASUS laptop with a Fibocom FM350-GL (MediaTek T700)
+> as its 5G uplink, forwarding all of the apartment's LAN traffic to the
+> modem. On the stock mtk_t7xx driver TX died five times in about seven
+> hours. With these nine fixes in place, the link has stayed up.
+>
+> Most of the series deals with TX stalls:
+>
+> - Patches 1 and 2 fix the TX release path, where an empty pass could
+>   free buffers the modem hadn't fetched yet and unmap released slots a
+>   second time.
+> - Patches 3 and 4 fix register polls that spun for about 12 s instead
+>   of 10 ms after the v6.5 iopoll change. Patch 4's Fixes tag points at
+>   that iopoll commit, since zero-delay polls worked fine while the
+>   helpers still read the clock.
+> - Patches 5 and 6 fix two ways a sleep-lock timeout leaves TX wedged.
+> - Patch 7 linearizes TX skbs that carry an empty frag, so the driver
+>   stops emitting zero-byte payload DRBs for them, which most likely
+>   froze the UL engine. If someone at MediaTek can confirm whether the
+>   UL engine accepts a zero-byte payload DRB, or has other limits on
+>   packets with multiple payload DRBs, that would settle patch 7.
+>
+> Two other fixes are included. Patch 8 sets the MAC header on RX to stop
+> a 6.12 kernel panic under an ingress redirect, and patch 9 fixes the
+> private data lookup in tx_timeout.
+>
+> Other t7xx fixes on the list
+>
+> Liu Chao posted a fix for the same release loop in October [1]. That
+> patch still unmaps a slot with no skb, which patch 2 skips. Tim JH
+> Chen's v7 series [2] also touches the DPMAIF TX and RX paths, and both
+> series apply on top of each other in either order. Patch 4 leaves the
+> zero-delay poll in t7xx_dpmaif_rx_stop() alone because v7 6/6 rewrites
+> that function. Wanquan Zhong's series [3] edits
+> t7xx_txq_burst_send_skb() right next to patch 6 and applies cleanly in
+> either order as well.
+>
+> AI use
+>
+> Claude Opus 5.5 (Anthropic), running in Claude Code, did nearly all of
+> this work from late November onward. I asked it to figure out why the
+> uplink kept stalling, fix the driver on my machine without a rewrite,
+> and then prepare the fixes for upstream. It read the logs and traces,
+> tracked down the bugs, and wrote the code, the commit messages, and an
+> earlier draft of this letter. A separate code audit I ran with Gemini
+> (Google) first spotted the ordering bug in patch 6, and Claude verified
+> it against the driver. Every commit message notes how its bug was found
+> and that Claude wrote it. Before posting, I rebased the series onto
+> current net, ran another review pass with Gemini and DeepSeek, and
+> reworked this cover letter from the same facts.
+>
+> Testing
+>
+> The hardware is an ASUS VivoBook S14 M433IA (Ryzen 5 4500U) with the
+> FM350-GL in its second M.2 slot (14c3:4d75, subsystem 1cf8:3502,
+> firmware 81600.0000.00.29.23.30_5000.0002.021.102.002_F32).
+>
+> The live tests ran on an out-of-tree build carrying earlier versions of
+> these fixes, backported to Debian's 6.12 and running since 2026-12-02.
+> Changes from patches 1 to 4 and 9 ran before that, starting on
+> 2026-11-25 and 2026-11-26 on a 7.2 kernel. That build also carries
+> debug counters, a fault injector, and three extra changes not in this
+> series: a check on the hardware read index, a 100 ms sleep-lock hold,
+> and NETIF_F_SG turned off. Any place where the out-of-tree build
+> differs from an upstream patch is called out in that commit's message.
+>
+> With the full set running, the uplink hasn't stalled since 2026-12-04
+> (with the caveat in patch 7). Patches 2, 5, and 6 also went through the
+> fault injector, with 8000 flood pings after each injected fault. There
+> are no kernel selftests for this driver.
+>
+> This exact upstream series has only been built, not booted. Every patch
+> builds on net (base-commit below) with allmodconfig and W=1. The whole
+> series also builds under allyesconfig (W=1) and clang (W=1), passes
+> sparse and smatch with no new warnings, and is clean under
+> checkpatch --strict.
+>
+> What I couldn't do
+>
+> I don't have a reproducer on an unmodified kernel for patches 5 and 6,
+> and I didn't run the fault injection without the fixes. I can't prove
+> empty frags caused the UL stalls in patch 7, since the trace only
+> recorded DRB counts. All testing happened on one machine, one modem,
+> and one firmware.
+>
+> [1] https://lore.kernel.org/netdev/20261016041156.2295670-1-liuc63@xiaopeng.com/
+> [2] https://lore.kernel.org/netdev/20261120015556.131547-2-tim770802@gmail.com/
+> [3] https://lore.kernel.org/netdev/0cfb6f26ef0a027fbfc9e74fb19e7a4e66a5d21b.1796279181.git.zwq2226404116@163.com/
+>
+> Signed-off-by: Maksim Kukuruza <cyeteam@proton.me>
+> ---
+> Maksim Kukuruza (9):
+>       net: wwan: t7xx: Skip TX release when no DRB is done
+>       net: wwan: t7xx: Move on from a TX slot that has no skb
+>       net: wwan: t7xx: Don't poll for the UL interrupt unmask
+>       net: wwan: t7xx: Add a delay to the atomic polls
+>       net: wwan: t7xx: Retry TX done when the sleep lock times out
+>       net: wwan: t7xx: Take the sleep lock before writing TX DRBs
+>       net: wwan: t7xx: Linearize TX skbs that have an empty frag
+>       net: wwan: t7xx: Set the MAC header of RX packets
+>       net: wwan: t7xx: Use wwan_netdev_drvpriv() in tx_timeout
+>
+>  drivers/net/wwan/t7xx/t7xx_dpmaif.c        | 73 ++++++++++++++----------------
+>  drivers/net/wwan/t7xx/t7xx_dpmaif.h        |  1 +
+>  drivers/net/wwan/t7xx/t7xx_hif_dpmaif_tx.c | 48 ++++++++++++--------
+>  drivers/net/wwan/t7xx/t7xx_netdev.c        | 25 +++++++++-
+>  4 files changed, 88 insertions(+), 59 deletions(-)
+> ---
+> base-commit: 035e8551018552be3eb2fd78c886a0f09d24363e
+> change-id: 20261212-b4-t7xx-fm350-s1-f82968b787c2
+>
+> Best regards,
+> --
+> Maksim Kukuruza <cyeteam@proton.me>
 
-  WARNING: drivers/gpu/drm/xe/xe_res_cursor.h:219 at xe_pt_stage_bind+0x1d31/0x20e0 [xe], CPU#1: xe275-repro/3494
-  ...
-  Oops: general protection fault, probably for non-canonical address 0xdffffc0000000000: 0000 [#1] SMP KASAN NOPTI
-  KASAN: null-ptr-deref in range [0x0000000000000000-0x0000000000000007]
-  RIP: 0010:xe_pt_stage_bind+0x1b0d/0x20e0 [xe]
-  Call Trace:
-   bind_op_prepare+0x345/0xae0 [xe]
-   op_prepare+0x941/0xab0 [xe]
-   xe_pt_update_ops_prepare+0x3ab/0x650 [xe]
-   ops_execute.part.0+0x2cf/0x1cc0 [xe]
-   ops_execute+0x2f0/0x470 [xe]
-   vm_bind_ioctl_ops_execute+0x39a/0x770 [xe]
-   xe_vm_bind_ioctl+0x1ebc/0x2460 [xe]
+This series does not apply cleanly to the current net tree. As a result,
+the NIPA checks could not run. Please rebase onto the latest net and
+resend as v2.
 
-The shrinker moves the idle BO from XE_PL_TT to XE_PL_SYSTEM and unmaps
-its sg table. The partial unbind is a remap, and the new prev and next
-VMAs inherit the DONTNEED attribute. Since commit 23fb2ea56cb4f
-("drm/xe/madvise: Track purgeability with BO-local counters"),
-vma_lock_and_validate() doesn't validate the BO of a VMA that is not
-WILLNEED, so the BO stays in XE_PL_SYSTEM without an sg table.
-xe_pt_stage_bind() only skips the sg walk for a purged BO, and passes
-the NULL sg table to xe_res_first_sg().
-
-vma_lock_and_validate() looks at the VMA's attribute, not at the BO's
-state, so this also happens when another VMA keeps the BO itself
-WILLNEED.
-
-Fix this by clearing the PTEs in xe_pt_stage_bind() when a VMA that is
-not WILLNEED is bound to a BO in XE_PL_SYSTEM, as is already done for a
-purged BO on a non-scratch VM. The move to XE_PL_SYSTEM marked the BO
-evicted, so these VMAs are rebound to its pages once it is validated
-again. Scratch PTEs can't be used instead: pte_encode_vma() sets
-XE_PTE_NULL only for a purged BO.
-
-Fixes: 23fb2ea56cb4f ("drm/xe/madvise: Track purgeability with BO-local counters")
-Cc: stable@vger.kernel.org # v7.2+
-Signed-off-by: Baoli Zhang <baoli.zhang@linux.intel.com>
----
-Tested on a Nova Lake (NVL-H, 8086:d742) RVP with a v7.3.7 based KASAN
-kernel: without this patch, the reproducer below hits the WARNING and
-the oops above every time. A variant that also maps the BO at a second
-address and leaves that VMA WILLNEED, so that the BO itself stays
-WILLNEED, hits them too. With this patch, both pass three runs each, and
-so does the reproducer on a fault-mode VM.
-
-Also with this patch: a test that marks the remnants WILLNEED again
-after the unbind and writes to them with MI_STORE_DWORD_IMM finds every
-value at the right offset in the BO, so the cleared range is rebound to
-the BO's pages on the next exec. 960 runs of the reproducers and that
-test in 4 parallel loops passed with nothing in dmesg. The IGT
-xe_madvise, xe_vm, xe_exec_store, xe_exec_basic, xe_exec_fault_mode,
-xe_exec_compute_mode, xe_exec_threads and xe_waitfence subtests (436 in
-all; xe_evict skips on this GPU) give the same results with and without
-this patch. Build tested on v7.4-rc7 with allmodconfig and W=1.
-
-Reproducer, run as root (error handling trimmed):
-
-	int fd = open("/dev/dri/renderD128", O_RDWR);
-	struct drm_xe_vm_create vc = {};
-	ioctl(fd, DRM_IOCTL_XE_VM_CREATE, &vc);
-
-	struct drm_xe_gem_create gc = {
-		.size = 0x10000,
-		.placement = 1 << 0,		/* system memory */
-		.cpu_caching = DRM_XE_GEM_CPU_CACHING_WC,
-	};
-	ioctl(fd, DRM_IOCTL_XE_GEM_CREATE, &gc);
-
-	struct drm_xe_vm_bind b = {
-		.vm_id = vc.vm_id, .num_binds = 1,
-		.bind = { .obj = gc.handle, .range = 0x10000,
-			  .addr = 0x1a0000, .op = DRM_XE_VM_BIND_OP_MAP },
-	};
-	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
-
-	/* Shrink the idle BO: XE_PL_TT -> XE_PL_SYSTEM, sg table unmapped */
-	sleep(1);
-	int dc = open("/proc/sys/vm/drop_caches", O_WRONLY);
-	write(dc, "2", 1);
-
-	__u32 retained = 0;
-	struct drm_xe_madvise ma = {
-		.vm_id = vc.vm_id, .start = 0x1a0000, .range = 0x10000,
-		.type = DRM_XE_VMA_ATTR_PURGEABLE_STATE,
-		.purge_state_val.val = DRM_XE_VMA_PURGEABLE_STATE_DONTNEED,
-		.purge_state_val.retained_ptr = (uintptr_t)&retained,
-	};
-	ioctl(fd, DRM_IOCTL_XE_MADVISE, &ma);
-
-	/* Unbind the middle: the prev/next remnants get bound */
-	b.bind = (struct drm_xe_vm_bind_op){ .range = 0x4000,
-		.addr = 0x1a4000, .op = DRM_XE_VM_BIND_OP_UNMAP };
-	ioctl(fd, DRM_IOCTL_XE_VM_BIND, &b);
-
- drivers/gpu/drm/xe/xe_pt.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
-index aeeac0f1ab83e..fc1b36f49f55c 100644
---- a/drivers/gpu/drm/xe/xe_pt.c
-+++ b/drivers/gpu/drm/xe/xe_pt.c
-@@ -857,8 +857,21 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
- 
- 	xe_walk.target_leaf_level = xe_pt_target_leaf_level_from_bo(xe, vma);
- 	xe_walk.needs_64K = (vm->flags & XE_VM_FLAG_64K);
-+
-+	/*
-+	 * Binding a VMA that isn't WILLNEED, such as a remap remnant of a
-+	 * DONTNEED VMA, doesn't validate the BO. If the shrinker or an
-+	 * eviction moved the BO to system memory, it has no pages to map:
-+	 * clear the PTEs.
-+	 */
-+	if (bo && !is_purged &&
-+	    vma->attr.purgeable_state != XE_MADV_PURGEABLE_WILLNEED &&
-+	    xe_bo_is_mem_type(bo, XE_PL_SYSTEM))
-+		clear_pt = true;
-+
- 	if (clear_pt) {
- 		xe_assert(xe, !range);
-+		xe_walk.clear_pt = true;
- 		curs.size = xe_vma_size(vma);
- 		goto walk_pt;
- 	}
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-2.43.0
-
+pw-bot: cr
