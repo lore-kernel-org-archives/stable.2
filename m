@@ -1,58 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.251.229.89
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519529;
-	b=2L4GXxp3VW9lyJSVJAoaY2DHL3Y8D7BzxjVB6lpShYsd1FUnRqswGcvKrDjXaVZ13pDO
-	 07rOHKnqgIOjET18yL4sM7FWDS2ULC4EX4EEr/ril4UsGNkJX7S3tx70JG6BByNwDlpvQ
-	 pyirPcTCNom82G3mfFEkFxEGmzwees+7Da9oOzn/PzUxV04zPnD/MAX7BHkPjCXUx5nHf
-	 IzQ7VZMKqGTH4dY8ElaTv1s+4b6c2aX646yOimjbhgHXDXtnAgZX979bBWzbFRtphsfhn
-	 hdO556cVlSgQs652eopbPtWxGSrVkJq+2LnCkY8kdKgHVwc3rFqpO9BlmKPJ/etd+4A==
+	t=1797519597;
+	b=yPa6vEk7GKFu16arc5AcgbZL9VmVB2c/7YiI6oobDXCA/MgJ+pC+4PWYzgAh5xUtyH/G
+	 CkuEbH4oa1K5h7O3UTUeg2WqULmDcQjhr5stq1rAuCnzk4pukr4f7GJhEBy5tDjqIeQvu
+	 XcengmiiJK6KQv2xI09AdWpzq2bcVxaNmqKRpmHkXmKo+Nc1KTVT8HyC32itsUU+6uiAb
+	 jDXEXItvrnAL8ZPBSr9gZC3wGHUoyMHpZoSHmLVuqUOoegBmVv82n66g1Viq+LuGKHEBJ
+	 LR2tmIygU2n0dP+r8TNxlvbdZxfJFKDPEJYoysG+BgQ9U2bIArc6K51pj534ff94EsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519529;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UtbB76/xso63JQtsfryZDam7sBUSmCAtHKO69huubVc=;
-	b=BtiZvgi15fAGVNClq6Zu0B/PBrMO4OmBfG/ES/1W+nzEG4QTX1j4fcG7YBpTquO4jyqP
-	 sNLMhuaY6cvBSGkABEgqLRQaqJm0n83OFSJzRKqYpBQONIoOoPM0IQPPG7mGXRxHhh84F
-	 AOweHYWdj7hTW2iQk6jUqKSDYnariQquPuLvp+FmVLPBklvVoLo6gL5BWEFnLJwkNZ8wZ
-	 emaK1eetI4Id8RlURw0E1s4bbRZcEzF/C+KGwcghVspiTXZtmXHwYQvnnBBsKBw15MnXz
-	 WsaMyjblY97NRsSshBhKtgSNuv9AKIuL3H090tg6OSj9qLZpSOP/QF05rVOtXKIN/9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519597;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Last-TLS-Session-Version;
+	bh=/xZ8aLgdVOpICqJkubI41748oa9togXB97YY+BEwZ20=;
+	b=MVnbafwpTgeC+IzBNCpfldsHlu4aLyCc74xYsUtGr4dfvdylKDEFrpx9F/eSZe3/fml2
+	 mAp4y3AJ/gVaQF307p3J4Fvim3Ecrs9xrQZY78HNDNtEPTZW2Q3znAd1Gysy+aZLC2+57
+	 R0bunEY2qQfw5/LrWPzBpthXF/CG7+1eME+553pCAnkdoKXE/MIV4uLLdiaJnzkmdqkox
+	 8xKvsVdEDUFz0Ri0jA6YgLURPMB+dat+J8zkE4oP/uEd2vZ8FRdwD1Rd5Bnv1qsUxrUob
+	 Ty3hCd6HzmxTPzGyfsp66mdfXn3ot7eA0u+5Tw5SDwO9qc5Xkjjp6n0ivUVx4lY7O9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IJN5uDso;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nabladev.com;
+	spf=pass smtp.mailfrom=nabladev.com;
+	dkim=pass header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=ZcWE8AOQ;
+	arc=none smtp.remote-ip=178.251.229.89
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A968606A332
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:58:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9477606A31D;
+	Thu, 17 Dec 2026 14:59:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9477606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nabladev.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nabladev.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IJN5uDso
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EED81F01564;
-	Thu, 17 Dec 2026 14:58:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797519528;
-	bh=UtbB76/xso63JQtsfryZDam7sBUSmCAtHKO69huubVc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IJN5uDsoY20kakZ4kV/lkwNxnXmNwux3Exmif79NE97dI5RX6cnKdsu49GJJefm7a
-	 dPotbt9T5WCltM27xpRsXsEjmtfkSn+XGPjweish0uvNbQ1k9mnBW0htHXyeeqp/Gq
-	 qe5Q+qQvNGWP2Y5QuyXNAKbTybeAlAYRbWCXhJSWzXCxKB8ganq5e07ZjvqfIg2OYZ
-	 nsfLQrFAbedEeXojlD4SCv5gfLsuu3aQ8jtPrT7vNdHY7vxtJhVPXKyYoSPtFgp7uD
-	 aYY7Uh8fysZVhn3d5bcJ3CPyFPAlADecDKc29elx6V8fJf6yDx5WCrV8XnWuuU4M2g
-	 tBnxpZDA2ruzQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Guixin Liu <kanie@linux.alibaba.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Hannes Reinecke <hare@kernel.org>,
-	Nilay Shroff <nilay@linux.ibm.com>,
-	Keith Busch <kbusch@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] nvme-multipath: delete the ANATT timer after draining ana_work
-Date: Thu, 17 Dec 2026 09:58:46 -0500
-Message-ID: <20261217145806.3021754-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121651-anyplace-charm-0a31@gregkh>
-References: <2026121651-anyplace-charm-0a31@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=ZcWE8AOQ
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 96BD6102040;
+	Thu, 17 Dec 2026 15:59:42 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1797519584;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=/xZ8aLgdVOpICqJkubI41748oa9togXB97YY+BEwZ20=;
+	b=ZcWE8AOQDYBoMszqZ4Q/XAZk/Iiuui029NGHfh33IqM3k2nw7sp+4Pv4sdZrV1aWOme7Zc
+	xllSyutxEEVjKEdQtNdinSKWTrvl8OgR3RJww42QdVH5Y8qm2XowOmqxrYVQvK0AayZsss
+	tTYJHFJphtDRp3W5qkpPAYJ5d8bxvzlJ46STgphj53mXwBUPF5DdyYbVHGgvs9ukYs7zay
+	AqMMtz3ZbxdTpH0RiBVJ/epQIEizXggUYz6PmM+B8/nDfsdosrD7RMQ4VBfk2gcCUIFm5M
+	aUDm/Q5T/YZjiSvzJ5JdXMMWsN6BHJ2ayxIXHpwoLvxtydOwHnWuNkEzfg9dIQ==
+Date: Thu, 17 Dec 2026 15:59:40 +0100
+From: Pavel Machek <pavel@nabladev.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+	akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+	patches@kernelci.org, lkft-triage@lists.linaro.org,
+	pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+	hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+	sr@sladewatkins.com
+Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
+Message-ID: <ayP43OsZzjLjgL33@duo.ucw.cz>
+References: <20261216145342.712504757@linuxfoundation.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,60 +67,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="pJ+RuAs+dj1SWHFH"
+Content-Disposition: inline
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Guixin Liu <kanie@linux.alibaba.com>
 
-[ Upstream commit 083775310ce4fa21fa80f82b852f85de05f30329 ]
+--pJ+RuAs+dj1SWHFH
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-nvme_mpath_stop() deletes the ANATT timer before cancelling ana_work.
-An ana_work that is already past its controller state check can still
-read the ANA log and arm the timer after the timer was deleted. The
-controller is then freed with the timer armed, and nvme_anatt_timeout()
-dereferences the freed controller when it fires.
+Hi!
 
-Cancel ana_work before deleting the timer so it cannot be armed again.
-Also delete the timer in nvme_mpath_uninit() after draining ana_work:
-commit 9b657c565984 ("nvme: stop asynchronous event work before ANA
-teardown") added the work drain there because ana_work has multiple
-producers and nvme_mpath_stop() is skipped once ana_log_buf is NULL.
-The timer needs the same treatment before the ANA resources are freed.
+> This is the start of the stable review cycle for the 7.3.10 release.
+> There are 1124 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-Fixes: 0d0b660f214d ("nvme: add ANA support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Reviewed-by: Hannes Reinecke <hare@kernel.org>
-Reviewed-by: Nilay Shroff <nilay@linux.ibm.com>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-[ sashal: adjusted the removed line to match the existing del_timer_sync() call instead of timer_delete_sync() ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/nvme/host/multipath.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+CIP testing did not find any problems here:
 
-diff --git a/drivers/nvme/host/multipath.c b/drivers/nvme/host/multipath.c
-index 98d2aa5fb3946..3b8257cef6c03 100644
---- a/drivers/nvme/host/multipath.c
-+++ b/drivers/nvme/host/multipath.c
-@@ -778,8 +778,8 @@ void nvme_mpath_stop(struct nvme_ctrl *ctrl)
- {
- 	if (!nvme_ctrl_use_ana(ctrl))
- 		return;
--	del_timer_sync(&ctrl->anatt_timer);
- 	cancel_work_sync(&ctrl->ana_work);
-+	timer_delete_sync(&ctrl->anatt_timer);
- }
- 
- #define SUBSYS_ATTR_RW(_name, _mode, _show, _store)  \
-@@ -971,6 +971,7 @@ void nvme_mpath_uninit(struct nvme_ctrl *ctrl)
- 	 * resources.
- 	 */
- 	cancel_work_sync(&ctrl->ana_work);
-+	timer_delete_sync(&ctrl->anatt_timer);
- 
- 	kvfree(ctrl->ana_log_buf);
- 	ctrl->ana_log_buf = NULL;
--- 
-2.53.0
+https://gitlab.com/cip-project/cip-testing/linux-stable-rc-ci/-/tree/linux-7.3.y
 
+Tested-by: Pavel Machek (CIP) <pavel@nabladev.com>
+
+Best regards,
+                                                                Pavel
+
+--pJ+RuAs+dj1SWHFH
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iF0EABECAB0WIQRPfPO7r0eAhk010v0w5/Bqldv68gUCayP43AAKCRAw5/Bqldv6
+8va5AKC6YhuarJkCadAS17sA9HGzYELiZACffzsQihv2UAV95jFfuUAAwOGRJkg=
+=zMC3
+-----END PGP SIGNATURE-----
+
+--pJ+RuAs+dj1SWHFH--
