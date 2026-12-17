@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531601;
-	b=ATeTioeH60NvQ3bL6A6a94kIAcBXt1ucO9ja+eoTkkpTt2STkuJ5FGBPlfO+wA6+2CcK
-	 rm5oFvx2DjI0BEqE0unYU5tlvZ80INavEjDIQYVPnGlJWJ7SkaAZJ9FYLS2d4dVH3+PWx
-	 fzbCHhjuV+lN96xorcsijwNvRRagYWq/ssskhR/Pp+MSPutTLvMhfYmZBYsE7qeLz/Vnl
-	 EAZ+ik50GKAGahX93h72ZxA7JMNGllt/QnVcKS5RCnbeIjN5A4xjIdXZwVo8Sa5D/yqCp
-	 cWtCqnMOe/hniD1Q5CnTFiiQBkIpbJl7zwxTj1Jm790FJZp37DdPYPnqu7ReyWqOrPw==
+	t=1797531602;
+	b=oY6esRLSILF+ERSVM4Y4XbpfgjNtzoIfcgwkeJInkjir2gEXWXgtzKX79p3urLfNqMzx
+	 J808XCg0WV/DXPJkfIF7zNDk9OC53KaZspowka1vU+8U0SitmWOtLATWBCFB+ci0hCqOT
+	 Th4S+CaOj8EwmVjSzvsB5im3OzaxFjx9ANWOa3Kw//yC8zY3z4tz/4E9opFcTbR20CCOP
+	 8yTa80aK67ZU6s9X9JvJ8x1TAj5fPtP0N2EzRAvy+Of58yaAyKhLRlJpsFaoAV/otV7tw
+	 GTWpUpX5hpen0QK7zKJFvUr2WCUyls6yq4QcqfsUdBNrT7g04sfmRe5meIYjTnGJK+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531602;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uTA89zIPcqPS1NynpvfiKwdClqwiAIY3ALw6rOHyYuc=;
-	b=jl5QkS2j+x7AVlRutiU0eie+g3y5/3TqsUu1/g6cYp4KrTolLUWrRjiV9FBbbBjmxRbd
-	 c/L82OvuqveeCxIcKiA8azABTbLQJOnemvbAqb/Awv1522vAedxjC46OPFNzXs1qq4YVP
-	 RPlbDrDPdBKkUAcgv8DyfDbos2kiIT7HtuDA4hITWFmfJuKMaxYR7xrCbuO1G08k126aV
-	 Umm02RpcdutMAw39JC83YJfv1JJm390xLeJ1dCZw4X4C08VHg0ay3HInIx0Dormkl36JQ
-	 QUBNFdcLXOlIs6zA3K9t6gYp5zB1nlrKRowfywDeMJnOoUxrvi7/wgOOyi/tlK42G6Q==
+	bh=C6zl/nAZsqs7etTU/jTsSVkvnNSDiKQtt7zF2h0TnTI=;
+	b=c5w1Pi0zgwF4mi13q+GsdoJUqu3PlOdTl1F78bjRBhsr+GnDCbcF+5Lxnh2q6Co9cwHy
+	 mta7rrII0062glL4V6Wkq59GQISXuqT3Aky2+div8EPe7VWIXteKgyG47rJ4cJ7v1r/PZ
+	 SlC3WLyvSmNxhODzMcThyLg60xxbJ5Q8ZWVpeTxoGG1olBANAd0TZwel8Eon9s67J2cqb
+	 OwM0ECgGdAqJjIEkwLVaU4Q3256Kbsje+kWVrDOW9rhTwDYA1wennZwm6zy5FTo0P61Y0
+	 T5TeHnuBmLNzzeg9vrTjLzKBpmRt/p4dyz2vqgJ25rhALOXr06iy1TIc9dTD0k5xwVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XN6p6TKR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WN3fobl3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3DA3606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA301606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:20:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XN6p6TKR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 035631F000D9;
-	Thu, 17 Dec 2026 18:20:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WN3fobl3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D247C1F000DE;
+	Thu, 17 Dec 2026 18:20:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531601;
-	bh=uTA89zIPcqPS1NynpvfiKwdClqwiAIY3ALw6rOHyYuc=;
+	s=k20260515; t=1797531602;
+	bh=C6zl/nAZsqs7etTU/jTsSVkvnNSDiKQtt7zF2h0TnTI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XN6p6TKR67eatiNa4EmGNum4IcYKwq77hnc7Z1Ep22OgavU87YkJAbkpglRcHHoy1
-	 7Jjt6srezB5QED26hNU9N8avFWAl96m0fReD/Jj4AJLrVl0N1WssStbmYJ2+Ss0qpq
-	 o95hXi4l+F0nt/12p7B1C3oIemsmKvPD0TPYetA/Gyn2zSmu6V3iUVUF6TAtHXHBVG
-	 IU2NV/hdZedN6QL+33FrJLiupDq3auzinNuXXHL7zAjQP/nnzVTKR6Qx6dXJ+U3+c4
-	 WDeZPwpgZbxRS7SOt/Q2w97K5TOY7jqRQBb40xYlEkqVUcBqMYTzZrIUv7/x4lBsXu
-	 TuOBDk/1ioN4g==
+	b=WN3fobl3Dzdfn5ctOetaMpX72NJNRv/44EK9BcIBfPlZKKavBOS+pQdzDsOPoN5BO
+	 y1o1quHuZcQV93sQB/MwKBlfz3wXChK2RZJvI+m+wn81vLn3v9TNmQ9W/K1SrHSdES
+	 OW82edgH2rJI/7s5D4d6eRx3/hIhkRExBP9aanWpxOazj1ynrjmzWBQWJ32LQglB/N
+	 f1mNnTbwIRb5za+NK+gbKsbsFaBZoVEU7dCrHpulOJ4yWAc9nDWWab6eyoVdorXI2a
+	 QQheJkjYosAN2pyjajTB7EfWlmLzN4Cyg+qRaHequQWfCvZEcznowEQVjV8d83fJ4H
+	 M9JXifUCXxEbw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Abel Vesa <abel.vesa@linaro.org>,
-	Srinivas Kandagatla <srinivas.kandagatla@linaro.org>,
+Cc: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+	Tyler Baker <tyler.baker@oss.qualcomm.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 1/2] misc: fastrpc: Safekeep mmaps on interrupted invoke
-Date: Thu, 17 Dec 2026 13:19:58 -0500
-Message-ID: <20261217181940.3393483-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 2/2] misc: fastrpc: fix NULL rpdev dereference when session alloc fails
+Date: Thu, 17 Dec 2026 13:19:59 -0500
+Message-ID: <20261217181940.3393483-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121642-emcee-upright-62c7@gregkh>
+In-Reply-To: <20261217181940.3393483-1-sashal@kernel.org>
 References: <2026121642-emcee-upright-62c7@gregkh>
+ <20261217181940.3393483-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,142 +65,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Abel Vesa <abel.vesa@linaro.org>
+From: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
 
-[ Upstream commit 76e8e4ace1ed2c97dba3b1370e0e105e07c572bc ]
+[ Upstream commit 85f055e32e9fdb2059a281d2898666c442f839b7 ]
 
-If the userspace daemon is killed in the middle of an invoke (e.g.
-audiopd listerner invoke), we need to skip the unmapping on device
-release, otherwise the DSP will crash. So lets safekeep all the maps
-only if there is in invoke interrupted, by attaching them to the channel
-context (which is resident until RPMSG driver is removed), and free them
-on RPMSG driver remove.
+When a fastrpc client process dies abnormally without closing its file
+descriptor, fastrpc_device_release() is never called and the compute-cb
+session slot is never freed. The abnormal client death on the DSP side
+triggers a glink channel teardown which propagates up through the rpmsg
+bus and calls fastrpc_rpmsg_remove().
 
-Signed-off-by: Abel Vesa <abel.vesa@linaro.org>
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@linaro.org>
-Link: https://lore.kernel.org/r/20221125071405.148786-9-srinivas.kandagatla@linaro.org
+fastrpc_rpmsg_remove() nulls cctx->rpdev before calling
+misc_deregister(). If a concurrent open() enters fastrpc_device_open()
+in this window and fastrpc_session_alloc() returns NULL (sessions
+exhausted by the leaked slot), the error path dereferences
+cctx->rpdev->dev causing a NULL pointer dereference:
+
+  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000000
+  pc : fastrpc_device_open+0x1b8/0x258 [fastrpc]
+  Call trace:
+   fastrpc_device_open+0x1b8/0x258 [fastrpc] (P)
+   misc_open+0xd8/0x1a0
+
+Fix by moving misc_deregister() before rpdev = NULL. misc_open() and
+misc_deregister() both take misc_mtx, so misc_deregister() will either
+block until fastrpc_device_open() completes or prevent new opens from
+entering it entirely.
+
+Fixes: 7c11df42d0c7 ("misc: fastrpc: Fix device_open when no session is available")
+Cc: stable@vger.kernel.org
+Reviewed-by: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>
+Tested-by: Tyler Baker <tyler.baker@oss.qualcomm.com> # Eliza EVK, EL2
+Signed-off-by: Vinayak Katoch <vinayak.katoch@oss.qualcomm.com>
+Fixes: 46248400d81e ("misc: fastrpc: reject new invocations during device removal")
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261127104354.8452-2-srini@kernel.org
 Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-
-Transfer the mappings only when the wait for a DSP reply is
-interrupted. Hold the channel lock before the user lock, as in the
-removal path, so the transfer cannot race with unmap or add buffers
-after channel shutdown. Publish each buffer only after the mmap
-request has finished using it, including any rollback on copy failure.
-
-Free the saved DMA buffers before removing the child devices. Just
-unlinking the buffers would lose the last pointer to each allocation.
-
-Stable-dep-of: 85f055e32e9f ("misc: fastrpc: fix NULL rpdev dereference when session alloc fails")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/misc/fastrpc.c | 43 +++++++++++++++++++++++++++++-------------
- 1 file changed, 30 insertions(+), 13 deletions(-)
+ drivers/misc/fastrpc.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 777511d597008..69c96603a183c 100644
+index 69c96603a183c..55678177d1191 100644
 --- a/drivers/misc/fastrpc.c
 +++ b/drivers/misc/fastrpc.c
-@@ -260,6 +260,7 @@ struct fastrpc_channel_ctx {
- 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
- 	struct fastrpc_device *secure_fdevice;
- 	struct fastrpc_device *fdevice;
-+	struct list_head invoke_interrupted_mmaps;
- 	bool secure;
- 	bool unsigned_support;
- 	u64 dma_mask;
-@@ -1152,12 +1153,14 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 				   struct fastrpc_invoke_args *args)
- {
- 	struct fastrpc_invoke_ctx *ctx = NULL;
-+	struct fastrpc_channel_ctx *cctx = fl->cctx;
-+	unsigned long flags;
- 	int err = 0;
- 
- 	if (!fl->sctx)
- 		return -EINVAL;
- 
--	if (!fl->cctx->rpdev)
-+	if (!cctx->rpdev)
- 		return -EPIPE;
- 
- 	if (handle == FASTRPC_INIT_HANDLE && !kernel) {
-@@ -1187,6 +1190,17 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 		err = wait_for_completion_interruptible(&ctx->work);
- 	}
- 
-+	if (err == -ERESTARTSYS) {
-+		/* The DSP may still be using these mappings until removal. */
-+		spin_lock_irqsave(&cctx->lock, flags);
-+		if (cctx->rpdev) {
-+			spin_lock(&fl->lock);
-+			list_splice_tail_init(&fl->mmaps, &cctx->invoke_interrupted_mmaps);
-+			spin_unlock(&fl->lock);
-+		}
-+		spin_unlock_irqrestore(&cctx->lock, flags);
-+	}
-+
- 	if (err)
- 		goto bail;
- 
-@@ -1784,22 +1798,19 @@ static int fastrpc_req_mmap(struct fastrpc_user *fl, char __user *argp)
- 	/* let the client know the address to use */
- 	req.vaddrout = rsp_msg.vaddr;
- 
--	spin_lock(&fl->lock);
--	list_add_tail(&buf->node, &fl->mmaps);
--	spin_unlock(&fl->lock);
--
- 	if (copy_to_user((void __user *)argp, &req, sizeof(req))) {
-+		if (!fastrpc_req_munmap_impl(fl, buf))
-+			return -EFAULT;
- 		err = -EFAULT;
--		goto err_assign;
-+	} else {
-+		dev_dbg(dev, "mmap\t\tpt 0x%09lx OK [len 0x%08llx]\n",
-+			buf->raddr, buf->size);
- 	}
- 
--	dev_dbg(dev, "mmap\t\tpt 0x%09lx OK [len 0x%08llx]\n",
--		buf->raddr, buf->size);
--
--	return 0;
--
--err_assign:
--	fastrpc_req_munmap_impl(fl, buf);
-+	/* An interrupted invoke can transfer ownership as soon as we link it. */
-+	spin_lock(&fl->lock);
-+	list_add_tail(&buf->node, &fl->mmaps);
-+	spin_unlock(&fl->lock);
- 
- 	return err;
- }
-@@ -2183,6 +2194,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	rdev->dma_mask = &data->dma_mask;
- 	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
- 	INIT_LIST_HEAD(&data->users);
-+	INIT_LIST_HEAD(&data->invoke_interrupted_mmaps);
- 	spin_lock_init(&data->lock);
- 	idr_init(&data->ctx_idr);
- 	data->domain_id = domain_id;
-@@ -2228,6 +2240,7 @@ static void fastrpc_notify_users(struct fastrpc_user *user)
- static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- {
- 	struct fastrpc_channel_ctx *cctx = dev_get_drvdata(&rpdev->dev);
-+	struct fastrpc_buf *buf, *b;
+@@ -2244,6 +2244,12 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
  	struct fastrpc_user *user;
  	unsigned long flags;
  
-@@ -2244,6 +2257,10 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- 	if (cctx->secure_fdevice)
- 		misc_deregister(&cctx->secure_fdevice->miscdev);
- 
-+	list_for_each_entry_safe(buf, b, &cctx->invoke_interrupted_mmaps, node)
-+		fastrpc_buf_free(buf);
-+	INIT_LIST_HEAD(&cctx->invoke_interrupted_mmaps);
++	if (cctx->fdevice)
++		misc_deregister(&cctx->fdevice->miscdev);
 +
- 	of_platform_depopulate(&rpdev->dev);
++	if (cctx->secure_fdevice)
++		misc_deregister(&cctx->secure_fdevice->miscdev);
++
+ 	/* No invocations past this point */
+ 	spin_lock_irqsave(&cctx->lock, flags);
+ 	cctx->rpdev = NULL;
+@@ -2251,12 +2257,6 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
+ 		fastrpc_notify_users(user);
+ 	spin_unlock_irqrestore(&cctx->lock, flags);
  
- 	fastrpc_channel_ctx_put(cctx);
+-	if (cctx->fdevice)
+-		misc_deregister(&cctx->fdevice->miscdev);
+-
+-	if (cctx->secure_fdevice)
+-		misc_deregister(&cctx->secure_fdevice->miscdev);
+-
+ 	list_for_each_entry_safe(buf, b, &cctx->invoke_interrupted_mmaps, node)
+ 		fastrpc_buf_free(buf);
+ 	INIT_LIST_HEAD(&cctx->invoke_interrupted_mmaps);
 -- 
 2.53.0
 
