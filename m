@@ -1,56 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530511;
-	b=mwMlRXxdKw8ueajSQBn3l5wap7doLz1FfFMXQkLPQmNRKHConi8wJMkWkj2uuqmUIXBF
-	 +hvgIWLzzYrzhLANy99nLN98HaV8z8hCuZS1DBWnrvOx1cKe08sbIqlo1P3nWU5Jg/g6M
-	 FwI2n3xGPQgiEuRVWwo1HJ2zNhsnkvbeR0Ow+s4vBky9VoitZ/eJ6Eb4QW/86EX+GNKru
-	 KE5FmBIFPGuJ9K7ILa4GY3qPIEZMnQlNiIeliRQAB0K3kz+8LwY25cSp96hqkA26CiHlw
-	 BFLrrpySNBfns83ROwt2C0R8kJDoFno+IEvAqanbVadszxUyp2dAguRWkRCmrOYdNQg==
+	t=1797530530;
+	b=l0NBdV/Qcp+yv8lBOsLQbW+yB/J1e/hiTITEHknFUMTXlmvVy/r49X1qkUFTpdBrzXG9
+	 H69dSjer9+jZTfzhUEdb2tGj5XSkRKb4WdAeD1OrEi94qbbFfOX2sDrq32Z4OVMYVM+Qk
+	 ZgK1Gj6yMcgzA8UJGsF3X9NszHR4Gl6JxMxzp1kAsR9ooRLYOlVlrSpIaxMfwoULeX2i1
+	 Ov00O2tjuPgA8XYGfG2AJjzinLv2FQgAM/7U1YHpIMJDYCFKCDxjdLaJrdjadD4fitKve
+	 YP7YxYHDyO1sib6CxnHGG5W/wnCbcRmZ7wt7SsdbaTdcUFZO0cJU257XsthEC8kCofw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530511;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=3bZkpDJdDcNzJq85Qb6cRJdqS3/uWh9DPrN0i1lqA7Y=;
-	b=NFcdbleAX6Ye+0Zo/X6B/NIRWb3OVoCpd91huE/JBQOXi12NWeRzmVtDl3GmujwguhRY
-	 AlOmXBjUYMd7GFLw7EZ3WF5g0rQzBH9OTniYJjJaI6JHk6TpUsX1LNtYYSdzteKfHw5iO
-	 SHYVzA60/TURiK7QKzc5/z+kQ87a1QsGeFqrTaK1+wFVajia9J6LzxM4blNTfP8QvsqUa
-	 GCjf+dIBJFq+dYCtpoPyoog4zkxmDcRk+7q19jjWg5QaOM/TVilca4YB2npwXgOdzBJOa
-	 LEj+8xIy5c/6YY/3QIHhCDEl+uOjoJNADSf6yQZzfGM8dXiXoaAIpAeIk8qJOjm33YQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530530;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 X-Relaying-Domain:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6SGnuRo/eN5uzZkD7KcJUGSYUPCZkywMzhXVm6LGlz8=;
+	b=Mr+I9BXla7L21jB2T7wsDUhxe5oUqRk3pOm81bvjLNsV9BkG4ty8CQwX+Wi3IMLxTJ7n
+	 /X/rzrZeimU6JLfBBUln3u2KAPgj6ElW4Pt7zCu/lnyFxXFKca+GYpJhRnexCP5gsRM9/
+	 8nKM5QSlwZ+Tk05yObU96yRSpO+8UnqR1bmEzlDOcAYcMrv6dJd4oCSEApvpaMeCJ+L/i
+	 O8y0YbBQaPeizh23Cfg4QictHlO13gH30sG0+ZDuSkphsrVPeUZxBeEaNaraMb3933tcB
+	 JpmebXxQ2n4p/XurlGjxpLJO40R017raDUBw3uhdYJLfbBNVQgMWT8CluQ5j7Q7/Exg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZFcGBiN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=everpuredata.com;
+	spf=pass smtp.mailfrom=everpuredata.com;
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=woguHJyW;
+	arc=none smtp.remote-ip=209.85.216.98
+Received: from mail-pj1-f98.google.com (mail-pj1-f98.google.com [209.85.216.98])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843DB606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:01:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE423606A323
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:02:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE423606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=everpuredata.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gZFcGBiN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 848F01F000D9;
-	Thu, 17 Dec 2026 18:01:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530511;
-	bh=3bZkpDJdDcNzJq85Qb6cRJdqS3/uWh9DPrN0i1lqA7Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gZFcGBiNkwju04VX+hPoJT8yxV24OZSXRiZjOUznoC7cia47E0mKLtcGl3aO/h9PQ
-	 L2nhw6+DtwY+CthWW11actRY9PqEcB+HeKRV+CWfhDhAXf4s/Pn26jocDhYFEmbVjB
-	 9veicJErhmk/N22JHLjSI3kKHklq3TzDtmIlxaQcJxhWJ8E8mqvOIiiTcJqfyrH2G0
-	 COhCSK7HgSA+2OWudV7SC8BQabn16tRqPwbk9Bta+WhY4mzFp1fvUeFmHfFHJRw+ts
-	 DogIa4litzvMUd3leK9Qpu8UbOO+9kV3MTzta0pQWAdkcn9JyHQ6RpXN7/cQhjfPBV
-	 iG27jEJcyt3DA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Todd Freed <toddfreed@meta.com>,
-	Sashiko <sashiko-bot@kernel.org>,
-	Willem de Bruijn <willemb@google.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] ipv6: don't send redirects for decrypted skbs
-Date: Thu, 17 Dec 2026 13:01:49 -0500
-Message-ID: <20261217125420.2636518-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=woguHJyW
+Received: by mail-pj1-f98.google.com with SMTP id 98e67ed59e1d1-3b43d30822fso574193a91.3
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 10:02:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=everpuredata.com; s=google; t=1797530529; x=1798135329; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=6SGnuRo/eN5uzZkD7KcJUGSYUPCZkywMzhXVm6LGlz8=;
+        b=woguHJyWLFOoDNdJmadiCDOSvj54Um0KXZvqjiAPaarFSerKPKt4GS+H4ZgG1gHQeK
+         vRGQpS4XU2lk2/gBEsKEr+SoxHKpf38v3tL+KURhNT+Rpf7tFSC+Vjkg9WcyL20afeQ0
+         ziEJyJtuxxdCFjDWYD3T907w043Zl2JnY5jWNr9piMIwvQbmFo7YtsTN19UnfHoBP4u8
+         3CgJOJQfNr6RTsg2380nou9XZMu8tEB158iB7NgiTnCeEsz3HaISPqhWeIowhAz6uvK4
+         udhojfTnEq8UheyWgcWr0MOMT74mqXcnvBLjyJy1LKp2LT5yg5MlMa9bnesm8XbcA2PT
+         dgXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797530529; x=1798135329;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6SGnuRo/eN5uzZkD7KcJUGSYUPCZkywMzhXVm6LGlz8=;
+        b=mcCL3TAEhi2hElb+5hnkasiyeVCi6NNXkoVIVdW2/NS7mKDNVTsBf4rTcSIFzVd16d
+         wS7WH4bwuNnHBxSei+olBZrmfuK6k5XO4/z9rlyOG7i6PddPPxdUjJJBv4Scm1wllmRs
+         95katMIehLKIapmGDpe2m9aR8+C4Ykd6dJJejQfD8vSyR3UU3wv7OJbyOfUtP57veirA
+         oFCM6DyGR4fKVF/gstVU3NWbyYYrjGNv8gH6UqcBM52dWr27MYdYqhMLIwyHfbuRppZp
+         7UVvpyXGTjeRM8mqjSfZR8x00Li5yXSIvlHIpZLQukX7BxM3Bs53NqNBNZDjJYrc8gVD
+         P7eg==
+X-Forwarded-Encrypted: i=1; AL+hErFDf93M8m93FLtZbrAGwI+21dJa2/K6JIKfR6ReskvtzocJHJMhmEOSKoIeJH58kiHwxtBIa7g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGTNfiVglpKUOE8f6AcB7nyqXR2vAx1s03GZckNNh0EVbDJ7XIo
+	ua7quSl/ZdNZRdT0kyfRxPyh7IrylTRx3nP/3hvlbgZG7EtXpmwsCm+fsJWY507a5XVBypkKzgY
+	yt0Yh0DYKUYAXSxeJhzl6jmq2Jjk6Lkbggzu3
+X-Gm-Gg: AZFdTZcZQC8/3f/1KiB9uiub5xgZ+Tz/T8n1Rg3A9RiOi71Sy7jYlcxgbDZr7swStp3
+	paLLj3pDx1Hv43o6e5YrKTeWRmH1yHrBNVjYWJ3umvHxeAOnwjYyHJ3FVtVk+HlgZoxAlfsVLzi
+	0QYYTQLeeAUR7RV8QUakDq7Mcx6M3d55rC2ywTDNfv0gXHdsmAwIg14vpxTKFZzzm5QpcRk3wBT
+	1zNcvXIqwn6zAdTyzVxJR8nA3I5bac2T+hXkleuAK+6nikffhHpOf3GaaGH4RJldfNW+rgbBXZ3
+	9ZA/uSd5tmnMAhqZY6xii6GLu9xBawEpyoiGawGwP5PSu46xyEgXbaPndWst/ycIvegpAWHOpGh
+	ZNGos+bUPO55tuiTSapfx08gfsz0cCAGxRg3A2YeKiMVzRYyh1g==
+X-Received: by 2002:a17:90b:3b48:b0:3b9:59e3:55c4 with SMTP id 98e67ed59e1d1-3b970008834mr1794489a91.54.1797530528795;
+        Thu, 17 Dec 2026 10:02:08 -0800 (PST)
+Received: from c14-smtp-2023.dev.purestorage.com ([208.88.158.128])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9898faa1asm44770a91.3.2026.12.17.10.02.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:02:08 -0800 (PST)
+X-Relaying-Domain: everpuredata.com
+Received: from irdv-tmenninger.dev.purestorage.com (irdv-tmenninger.dev.purestorage.com [10.32.149.15])
+	by c14-smtp-2023.dev.purestorage.com (Postfix) with ESMTPS id 0074F341873;
+	Thu, 17 Dec 2026 10:01:38 -0800 (PST)
+From: Tim Menninger <tmenninger@everpuredata.com>
+To: jlayton@kernel.org
+Cc: anna@kernel.org,
+	ehagberg@janestreet.com,
+	gakim@janestreet.com,
+	hch@lst.de,
+	linux-nfs@vger.kernel.org,
+	stable@vger.kernel.org,
+	tmenninger@everpuredata.com,
+	trondmy@kernel.org
+Subject: Re: [PATCH] nfs: account for folio support in nfs writeback congestion
+Date: Thu, 17 Dec 2026 18:01:37 +0000
+Message-ID: <20261217180137.857570-1-tmenninger@everpuredata.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121555-backer-vest-ebf5@gregkh>
-References: <2026121555-backer-vest-ebf5@gregkh>
+In-Reply-To: <19443e5bf4b3c9c6d03d75f29ee8a472a03979ca.camel@kernel.org>
+References: <19443e5bf4b3c9c6d03d75f29ee8a472a03979ca.camel@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,99 +108,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Todd Freed <toddfreed@meta.com>
+> Tim sent basically the same patch Friday last week. My set is taking a
+> bit longer than I hoped, but I'm getting there. If it helps you guys we
+> could take Tim's patch in first and I can base my series on top.
 
-[ Upstream commit 2cca0ee2bc1fab31f3bdc4f949660440ac044efc ]
-
-When ip6_forward() forwards a packet back out of the interface it came
-in on, it sends an NDISC Redirect to the packet's source. The Redirected
-Header option quotes as much of the invoking packet as fits in the
-minimum IPv6 MTU. If the device had decrypted the packet (as indicated
-by skb->decrypted), the redirect sends part of it back out onto the
-network in cleartext.
-
-The redirect is built by ndisc_send_redirect(), not icmp6_send(), so the
-previous patch for ICMPv6 errors doesn't cover it. On IPv4 the redirect
-goes through __icmp_send(), which the patch for ICMP errors covers.
-
-Both PSP and kTLS RX device offload can get a decrypted skb forwarded:
-
- - mlx5 decrypts PSP packets whatever their destination address. A PSP
-   packet encrypted with the server's key but addressed to another host
-   on the link, and routed via the server, is decrypted and forwarded.
- - kTLS RX device offload keeps decrypting a connection's packets after
-   its local address is removed. With TCP early demux disabled
-   (net.ipv4.ip_early_demux=0), they are then forwarded. With early
-   demux, ip6_forward() drops them, as early demux attached the socket.
-
-Note that the forwarded packet itself is dropped by
-sk_validate_xmit_skb() because of skb->decrypted.
-
-Reproduced with mlx5 (ConnectX-7), with a client C, a server S and a
-peer P on the same link. On S, forwarding is enabled on the interface
-only:
-
-  sysctl -w net.ipv6.conf.eth0.force_forwarding=1
-
-PSP:
-
- - C routes P's address via S:
-     ip -6 route add P/128 via S dev eth0
- - C connects to a TCP server on P, with PSP on its socket using S's
-   key.
- - S's device decrypts the segments C sends, and ip6_forward() routes
-   them back out of eth0 towards P. S sends the redirect.
-
-kTLS:
-
-kTLS RX device offload only decrypts the flows of local kTLS sockets, so
-the packets have to belong to a connection to S that is no longer
-delivered locally:
-
- - S has a second address S2 on the prefix. C opens a kTLS connection
-   to S2, with kTLS RX device offload on S.
- - S disables TCP early demux (net.ipv4.ip_early_demux=0), then removes
-   S2 while C keeps sending.
- - S's device keeps decrypting the connection's records, S forwards them
-   back out of eth0, and sends C redirects quoting them in cleartext.
-
-With this patch, no redirect is sent for the decrypted packets (in both
-cases), and packets which weren't decrypted still get one.
-
-Don't send redirects for decrypted skbs, as for skbs decapsulated from
-IPsec.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261117203137.804424-1-toddfreed%40meta.com
-Fixes: 784abe24c903 ("net: Add decrypted field to skb")
-Cc: stable@vger.kernel.org
-Signed-off-by: Todd Freed <toddfreed@meta.com>
-Link: https://patch.msgid.link/20261124010601.3995693-7-toddfreed@meta.com
-Signed-off-by: Willem de Bruijn <willemb@google.com>
-[ sashal: Replaced skb_is_decrypted(skb) with a direct skb->decrypted check guarded by CONFIG_TLS_DEVICE. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/ipv6/ip6_output.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
-index 60d793810d344..d31025b07fcb7 100644
---- a/net/ipv6/ip6_output.c
-+++ b/net/ipv6/ip6_output.c
-@@ -606,8 +606,13 @@ int ip6_forward(struct sk_buff *skb)
- 	/* IPv6 specs say nothing about it, but it is clear that we cannot
- 	   send redirects to source routed frames.
- 	   We don't send redirects to frames decapsulated from IPsec.
-+	   Nor to frames decrypted by the device: the redirect would quote
-+	   them in cleartext.
- 	 */
- 	if (IP6CB(skb)->iif == dst->dev->ifindex &&
-+#ifdef CONFIG_TLS_DEVICE
-+	    !skb->decrypted &&
-+#endif
- 	    opt->srcrt == 0 && !skb_sec_path(skb)) {
- 		struct in6_addr *target = NULL;
- 		struct inet_peer *peer;
--- 
-2.53.0
-
+No strong feelings here. Maybe breaking this out of your 06/23 and
+having it stand alone in your submission will address all concerns: easy
+to backport, reduces friction merging your series?
