@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516729;
-	b=n61rR2SbKCyP+2lVocUwrNmNPnRsE6AlKDQVJbOzce5+HDPePolY6ALCReVz3F59YQEA
-	 gNjivigVVagM6djHIzXB/FvXs03TIQDm9TSiUnwndpaGQZzioYu2q5fFrfm3Y9V27FV8L
-	 N29AJu4N9R1erXNBSf9nol84V7yPaeLfMqvjY0R2NvAsOVWn3/TUhXWGB5ZDq0lpp3YtM
-	 NdyrjDB06BIOH0kKVXvOdRyEaEUI73Prf7g0p8EEZsuVl3psmUaOW5jOi7QSqaf2wmqSt
-	 imOCwRoFrG5u565Ge8u8W3N1VzaJatw0lqGjRJZGIRjbkscHakoh2PM1W32bxiRC+SA==
+	t=1797516733;
+	b=2NfPsngP12HugKwCWEI5TVXzobFCl5yfjpqFPFgMEq02MAuyh5Mjp82rp6238LrZpj3o
+	 vo6nDALJkrdPP2KuJgPrQqTKnBCcfno6awTEWnWag39eoBfKBuJQaxtdXHxoqcNQlKDax
+	 TcUKlRZLRyq63rvuXQPhV8347jQHF5ObZCA1rd2rS0R7cT8obHw8VZ9pAZi4SWLF8A5HQ
+	 E67tyMqdzTE7XZf9WykC0Co3M7q4gf9JLcARUxMDezMT6byeBmfhqRSS9pjsF32jRxA1b
+	 xFLybTOBwu5TbUjlPrho+cw1gRNgoGN4eHg9hgKGCevRvyodWQ0ANjzWo28Okn2LHAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516733;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MEFjSFJ1LajOiMLRgOMZq6w3YSLqqNpZDLq4ahXFaU0=;
-	b=E1VYo7Ey4ih2a1nx4e7Jr1sYIrNBmj3btbaoW+QDSLWmWUPKmzWmrSIfFvFBHOLjoMnH
-	 TmyIxjdK8cuGZH4AiR/rYD4buGpkKUwZPtiXJl7crItT47ZfdM1d/hbJbqSCyDgHb2q7E
-	 aC9uI+uxq5k3EL3461SrUXHHe4CMS564auK2ateZ8Y2so3cZcjFMGLt+BEZ/0FpONf56F
-	 Mg2uydpVABNS6oqvGvYjpPovUaTn6rM7HmWnkbi6296Dis6KtXYU3nzyKcUYjg9UeQkoW
-	 33OTcOVvYP27bh5c16bJc6hg9TYoMGq0X3UAV7Ivax9o0BxecSFhq0SP+VKVyTHH9ag==
+	bh=R2HbRPqf2PkJ9GEjwOycsxb+qhbIVFC65s0hC+rbHgs=;
+	b=DHau0ULQR00ZbeK6rDiK2iYin4LImnU8FDgp6i1YNLi85fyEHRaNltRlycTpt0QjDDI1
+	 ddRQJuWXws+YKTJplq8clP6w9Ig5SVt++ERrtO2FWYXd/rUtc+xz6qRgew9aFe2bPZtdR
+	 U0iVDSUyChvCZeXSdI7UY5pqgQ2eoLHjRUmIiOleC7ZHWTHQg9I1z0Fm8b+xruYwMhra1
+	 +CblyIOn/Dl4DqHfkIAF9OlfD6SAZZPGA2IcL/6me7q5Rj0ptZCWq/2BVSKb1t3r5Zy+n
+	 7U/IWA05qYOWQ4a1DoZ4RYHYQZy2nukZt9MiOzYvkVK40d7NYDho4Bowj0abZQxxg2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ke9fc6la;
-	arc=none smtp.remote-ip=209.85.215.181
-Received: from mail-pg1-f181.google.com (mail-pg1-f181.google.com [209.85.215.181])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4ZkV7qS;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B44606A323
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:12:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53B44606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7074606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:12:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7074606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ke9fc6la
-Received: by mail-pg1-f181.google.com with SMTP id 41be03b00d2f7-ce3fbd1c7a1so160430a12.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 06:12:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i4ZkV7qS
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f04e3bf46dso5489865ad.2
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 06:12:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797516729; x=1798121529; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797516732; x=1798121532; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MEFjSFJ1LajOiMLRgOMZq6w3YSLqqNpZDLq4ahXFaU0=;
-        b=Ke9fc6la5/ZekQbTKPInyJfhPSGrlo6h9mwzDmCkstwF+RUkrfBMnzawVLeIPnluw+
-         EqIS7WLv0QomOS7DDeHVJykCwfBvtuRP8/h1qZ3yd2OFeVZs69m9+beta7zE+/mMNQY/
-         8OFD+KEIm7JKyIedRneBGuo6YE+z2m9b+FexXA3PYkmW69s6Y3QISNxDNRp/6RNZ9NUa
-         1hPSVu5YO+hE28QSZkYZVa0pgdE1194KEzmky9Asidz+MZY12/Ze/4u20nh7SJskSSuL
-         BYHXDqGmTUzcCoFbnlLZTyOtAcXUL4cAR0wluhs7yzTiPSQnljvx6mzotLMiqq9ea5BY
-         mJ6A==
+        bh=R2HbRPqf2PkJ9GEjwOycsxb+qhbIVFC65s0hC+rbHgs=;
+        b=i4ZkV7qSr+jBhfURp2OTOusgl/jPRDl792UdnQHOTX6RjDkNGKqwba+TDtrM63XhTN
+         VdGTSo1LvA8H9sbln0+zgDdnUXt2woae4D4zjdOuQi9yzsOFrVfxvdecr81dvv2TJsvv
+         UObPqIhqfiVXVGhw98SIsxfuczytlXe8LVxleLmjIqb8PkyaUx5sdQS7KShzjtob1UYA
+         aacuFGzOuOz/u2xMLfdkSZFU+2R2EAx0yIvOcfFN1HynQxC2WrKF/PQqy6AKyqzp2rAz
+         luxmgW9PdgCII5e8xhhpmNDB8shhPoAoKg4c/GG0XyE46MppYST048n+LXU2K4jjRZxb
+         0ahw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797516729; x=1798121529;
+        d=1e100.net; s=20260707; t=1797516732; x=1798121532;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MEFjSFJ1LajOiMLRgOMZq6w3YSLqqNpZDLq4ahXFaU0=;
-        b=HB/LDWWSH9vd2z0VMA1Jjs+cI31JkvoepkCYyF+qtECH36ZdWIZa8odz22PK6Q7opm
-         nGqjGZ3VsS93l7bOE5Rxt6bVi4Qi5jdP40NDBFr0ZU2138ek3REzw+AYLWzc+5J1F+23
-         aKoHTb/whSIpcxfyZ/Sf59g723Hp4I18rR4/pAcuJMf2k3+6JrbmxzoxHSI5yXkBzuWP
-         pDathCW3QaSVI4IUtV1KemxsiUorE6k0WmJVswAPwQR2La0OLMx4FlTURxSO4eK27B26
-         GuelbylhlRrMbg3zxlEsmSi8XRix3cDxpCk3i0K7+a8MeAiJd860/x6GO788/6dRI26o
-         mphg==
-X-Forwarded-Encrypted: i=1; AL+hErG+qxwGI3fIClgvwn8U8yUPx32ahoe+bJ+z/Xc9ogo+o2vjzVwz7kcZcwSxvsvrRnNKh+74xqA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGwgfx0LOqMX3LqTrMCAzKibcdr+ERyWI4wKvNu1K1T16P/LmFk
-	Jy6c3UHUqaWXnB1dYb8PyffFcBG2ZLWIBhLqsrVRVqSJJ/k/Pb4KZSSPmuM8+g==
-X-Gm-Gg: AZFdTZexLv9Z11BwrQ2F4UP2mQh+3aRmcrKsKNYK70c7SkbW6O6pyAl18/xZq68EWMT
-	3uWU4FmzTU82VFc7LyBcDs0CCXUWZHJ7Snrg4Ly6RjYkPkCuzsgD2UeWb2p7+vzTtTcC/+CRc1E
-	M5sllo6SkS14Eib0/0vLU6QV4aohkx3iguMChJSXhL36eHfCx98IUvEwRLu1WHtbrv4TWRBbzot
-	VuVawCOPgUI6W5IbrgBLo4RQD0XHY8p5bxx8XwrZnBHPQwNFjF+8GcGX7F+ttPAnGDp0SEDQr22
-	payq6VQeO7zX/L30mSaRmOxh6oqaTMIEMB9eQ5qTdoHTiYnSgbM8jayJSDiqeumSNcxKLJlmKZv
-	rPPSR+xeRHUfsAISYj4yxUcu+8n+zSDPtk96/gnNyWpCPdsBDh7no4WkVBYi0E7AdH3/TxTIdgK
-	fZwOJOqSifXu7zeDk6OsD/x8qOU7eSYRhu3oZAc7kiAvH5lIyDusAz4vCRCa+r6WcMCkvaKOOaf
-	8cQHqd2sk3IzLNcVAjGNgZ8OgRAhogru50bJqSxpWddBVuQg2s0pvxZIkKc3AqVwJsq74r3cLkB
-	Q8BuV6WjIrJxLCtX8doekOnDmp1/ZyGkoMCGrRik3ckVhdP8e77Z1fd6dP57AyQCORbBaG4sp3J
-	PUzqM8oE=
-X-Received: by 2002:a17:902:db0f:b0:2ef:fcd8:df75 with SMTP id d9443c01a7336-2f549028758mr22505505ad.36.1797516728372;
-        Thu, 17 Dec 2026 06:12:08 -0800 (PST)
+        bh=R2HbRPqf2PkJ9GEjwOycsxb+qhbIVFC65s0hC+rbHgs=;
+        b=ZDn/Keqkx3VCndMiVf3kYrwMmHUxdV3SW2ViTGk8c9Fra1IJMt8YK+Bg6q8dhB8Dcq
+         AGyyfduNYSV9AylIuJprLw0yUIcCi1f6HTmF92zWI5WI9oadAoINohCynWCKI255q29f
+         fC4TvlNeppSGHYNMua4P1CmsVomzbxht1dO68bFTGMqnHK4cI3eEqUVwqm6J2GICmC79
+         tvaUagkWyOYOKbqs/rernApTZfBNIDruzRmxiWawzgGYPYR5ldsQ/dEJch5BPAWbcTDI
+         9cK40AVI6eGPG2iqUNnOR4SWZj3D2y+krn7Y8zx17SH0LJzvA2mgIid3yyvmPM/DGs6m
+         6leg==
+X-Forwarded-Encrypted: i=1; AL+hErGrjKfYIVTcNZb1JXFb1/092x//xGpP+xeS+9cJPZeBjn+6y+ZRjx/r0/vSlEVtM8Nvz4PLeds=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8lhAW8ry8eOrznQ/l3YkjzOzGauNYEQQOAN7uzfjZfqUuJU9V
+	QKf248TRTEU+jRAHc3gylFeFEEh99bpsh0oPG5sbXNYXNxt5/bf6OG9z
+X-Gm-Gg: AZFdTZdkB8HtvgoaajWbTh3RBoCq8ny2i6iNiuLyPE9VXCu8J2wEGNZ2/rX3XGE3OUH
+	CRpd7b1a9mP7eqn+9dLcNpmvy4F6/0nv8s+luP3dgUfRA+wD0Lop37dUu3Up8YzUFJxmjgCu6Zr
+	wgqt7tfB5RPVgaUu3/wqKjWYxvG+fuV5VEVnogLBd54sPN++HWwosFEqOhFlUogRA0Mn+WbDnjM
+	W+jtSSlT/I7mIZUilGme+Gipv8fJp6bBGL7uZkbvYekUhTNK05XxZdiWepb9AHxNcQs+jhYwxqB
+	L13QH3ybkjYNyaD63KMzBic6UWJKlQgrZ1FMImtASces9NqaoYsOIlCoA6fieanAFbNSBreHq6f
+	fSpdHRotpp4plVyOFYsldF09EwPL7acYXuJRKzQzy3nbjCuNKx11awTGJAAP2Bqc4M2MssoBPKz
+	K7OryxaRISiVLfanjfGbW4Fk3CYMeOVDhDiX2w+j1zViYfZuXanLczMAI3xy2J9LcrTurTdcGze
+	+O186LjU6dfRibdYxv5KE+g7NiNIkfZrrWTasZDpk9yZCulBNIC/3W4lqKYaPCqNUVQGwvWRD/q
+	7RRevsFoLH/pAer3WB//A3KpukmcczzPbXooCB2YvCF68ccM3mEp4Y57LV76Qw==
+X-Received: by 2002:a17:902:f687:b0:2ed:2856:6442 with SMTP id d9443c01a7336-2f548c78370mr18694875ad.28.1797516732148;
+        Thu, 17 Dec 2026 06:12:12 -0800 (PST)
 Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28e50sm75739195ad.26.2026.12.17.06.12.05
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28e50sm75739195ad.26.2026.12.17.06.12.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:12:07 -0800 (PST)
+        Thu, 17 Dec 2026 06:12:11 -0800 (PST)
 From: Vineet Thakran <vineet789thakran@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
 Cc: David Lechner <dlechner@baylibre.com>,
@@ -87,9 +86,9 @@ Cc: David Lechner <dlechner@baylibre.com>,
 	linux-iio@vger.kernel.org,
 	Vineet Thakran <vineet789thakran@gmail.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] iio: light: gp2ap020a00f: fix the lifetime of the scan buffer
-Date: Thu, 17 Dec 2026 14:11:15 +0000
-Message-ID: <20261217141116.191004-2-vineet789thakran@gmail.com>
+Subject: [PATCH v2 2/2] iio: light: gp2ap020a00f: shut the sensor down after unregistering
+Date: Thu, 17 Dec 2026 14:11:16 +0000
+Message-ID: <20261217141116.191004-3-vineet789thakran@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217141116.191004-1-vineet789thakran@gmail.com>
 References: <20261217141116.191004-1-vineet789thakran@gmail.com>
@@ -104,30 +103,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The scan buffer used by gp2ap020a00f_trigger_handler() is allocated at
-the end of the postenable callback and freed at the end of the
-predisable callback. This has several problems:
+gp2ap020a00f_remove() shuts the sensor down before calling
+iio_device_unregister(), so the sysfs attributes stay live for a window
+after shutdown. Enabling a threshold event in that window turns the
+sensor back on, and nothing shuts it down again, because
+iio_device_unregister() does not disable events. The shutdown in
+remove() also updates the cached operation mode without holding
+data->lock, which the event and buffer callbacks take before changing
+it.
 
-- predisable returns early if disabling the trigger mode of a channel
-  fails, so the buffer is leaked, and the next buffer enable allocates
-  a new one.
-- predisable runs before the IIO core detaches the poll function, so a
-  trigger handler that runs before the detach writes to the freed
-  buffer. The driver does not restrict which trigger is used, so with
-  an hrtimer trigger, for example, the handler can run at any time
-  while the poll function is attached.
-- postenable runs after the poll function is attached, so a trigger
-  handler that runs before the allocation writes through the pointer
-  left over from the previous buffer disable, which was freed.
-- the buffer is not zeroed, so the padding bytes in a scan expose
-  uninitialized heap memory to user space.
-
-The buffer needs at most 24 bytes, so there is no reason to allocate it
-at runtime. Embed it in struct gp2ap020a00f_data, which is zeroed when
-it is allocated and outlives the poll function.
+Shut the sensor down after iio_device_unregister(), when no sysfs access
+or buffer is left that can change the operation mode. The interrupt is
+still requested at that point, and the rest of the teardown order is
+unchanged.
 
 Fixes: bf29fbeaa13d ("iio: gp2ap020a00f: Add a driver for the device")
-Fixes: a305b0c9edd2 ("iio: light: gp2ap020a00f: fix iio_triggered_buffer_{predisable,postenable} positions")
 Cc: stable@vger.kernel.org
 Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
 ---
@@ -136,61 +126,29 @@ Notes:
     Compile-tested only (W=1, sparse, checkpatch --strict); I don't have
     GP2AP020A00F hardware.
     
-    v2: embed the buffer in the driver data instead of moving the allocation
-        to preenable/postdisable (Jonathan); mention the uninitialized
-        padding.
+    v2: no changes.
 
- drivers/iio/light/gp2ap020a00f.c | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ drivers/iio/light/gp2ap020a00f.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/iio/light/gp2ap020a00f.c b/drivers/iio/light/gp2ap020a00f.c
-index 773bd751c4fa3..170356f800b49 100644
+index 170356f800b49..cd2e6f9075d4d 100644
 --- a/drivers/iio/light/gp2ap020a00f.c
 +++ b/drivers/iio/light/gp2ap020a00f.c
-@@ -44,7 +44,6 @@
- #include <linux/mutex.h>
- #include <linux/regmap.h>
- #include <linux/regulator/consumer.h>
--#include <linux/slab.h>
- #include <linux/unaligned.h>
+@@ -1613,11 +1613,12 @@ static void gp2ap020a00f_remove(struct i2c_client *client)
+ 	struct device *dev = &client->dev;
+ 	int err;
  
- #include <linux/iio/buffer.h>
-@@ -254,7 +253,6 @@ struct gp2ap020a00f_data {
- 	const struct gp2ap020a00f_chip_info *chip_info;
- 	struct i2c_client *client;
- 	struct mutex lock;
--	char *buffer;
- 	struct regulator *vled_reg;
- 	unsigned long flags;
- 	enum gp2ap020a00f_opmode cur_opmode;
-@@ -262,6 +260,8 @@ struct gp2ap020a00f_data {
- 	struct regmap *regmap;
- 	unsigned int thresh_val[4];
- 	wait_queue_head_t data_ready_queue;
-+	/* Two 32-bit light channels, one 16-bit proximity channel, timestamp */
-+	IIO_DECLARE_BUFFER_WITH_TS(u8, buffer, 10);
- };
++	iio_device_unregister(indio_dev);
++
+ 	err = gp2ap020a00f_set_operation_mode(data, GP2AP020A00F_OPMODE_SHUTDOWN);
+ 	if (err < 0)
+ 		dev_err(dev, "Failed to power off the device.\n");
  
- static const u8 gp2ap020a00f_reg_init_tab[] = {
-@@ -1451,10 +1451,6 @@ static int gp2ap020a00f_buffer_postenable(struct iio_dev *indio_dev)
- 			return err;
- 	}
- 
--	data->buffer = kmalloc(indio_dev->scan_bytes, GFP_KERNEL);
--	if (!data->buffer)
--		return -ENOMEM;
--
- 	return 0;
- }
- 
-@@ -1487,7 +1483,6 @@ static int gp2ap020a00f_buffer_predisable(struct iio_dev *indio_dev)
- 			return err;
- 	}
- 
--	kfree(data->buffer);
- 	return 0;
- }
- 
+-	iio_device_unregister(indio_dev);
+ 	iio_trigger_unregister(data->trig);
+ 	free_irq(client->irq, indio_dev);
+ 	iio_triggered_buffer_cleanup(indio_dev);
 -- 
 2.43.0
 
