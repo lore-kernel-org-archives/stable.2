@@ -1,103 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797547272;
-	b=Cz+qzJ6DLcrOBYv2k4ml7Y3vMGiAwCt/VzFy5WKt33UjoskulzgPWv5Vmm7XdiKOE0k+
-	 NeTNBgCvMKLRyWQt9pUigDKjEeswVgctquJlFu6leZFQSO9EoKgpfBUP8HPCM7ah4vs4U
-	 IObScxY2w91x1H/rzGfMZDAoQbBqsqqK2DE1DUP0mQOMDN5vWOr8CTxD85nYv8fipXZSO
-	 DMnYs3Nh7zUBavw2pkx6xQ7Jh4cuUV6HI/QvTAQjMzLoX2d//mL/nyqz7vhoW7757k0R2
-	 o0jprKsuluBwgGPpdHpfuVvbd9M3VZ/V1AYo8uHFQyYbdjbL2FC9VH0zzsIcyG11LzA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797547272;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:In-Reply-To:References:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=T63IZwhuTE+03XVqnqmnao7sKei1YWVoDmA0vOgEv+A=;
-	b=tAx+SQIA4D81Azb2xl9PcuHxCxu5WgVHcLCIgeJ81u8Fmwl0HiMVUT9JgTfcrCYXzB1+
-	 ilYDzQwE/Ks8I2e8aZ2Ef0MUeZFa2UTn8RfQPJ5YQqsBHA/CfBEKEngRJaYZYLkqmMGX4
-	 foCNoki4wA+BCNX/EBFoUtpQsdq72KmUHQaB/MIQh8615Me4rfdyQVIyNCE3GtQuPavDN
-	 C7o/ZYDGhC2i5c1DPebrlc1SBNAN7r18efxGTXhvlQIj09+64sAudbWHsiXRd/5ZMI38m
-	 ky3LIdPu7KzRSNpbEpXGlOM4HQbF7bMp9OBw2oCzgmPv5Q6eSYPOcwesIeqqcf25Egg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FOhEcMQ3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.43
-Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797547318;
+	b=UzOuEg5UL4ZoWwQngP9fwzIH/rQdeAI0I70NBGCcqv57xfKp02m/rwD+rWJohfVRW2lw
+	 2PL7i16qV+HOxQScf8HNDW4UWajQWbPrleRfWEi0+uvYy9BRgWhZtcpsgTC1aUlhJeRQA
+	 K4pjg1pP6hYFDL5yEhGuoBgqDSlUDO3NZmsnZJJzLbLikaVQaXFUtFvlzRM2gabgtNu8j
+	 1/kJZz48aG3O1bEnY7XJOjdO6szWop4ksQpilzN47gTyFGhniOw9OvhhAgWDpdB6z4fzY
+	 6H4NN33pCLVnusO0it5lj/jud0mrvLoTt+DRnf3tebXbfUVtFuIccRpCFeYtHZlo1sA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797547318;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=EnOQn8kFA1Z44NvZHDuUh5GZut4bwZe1C2gksNkpVt4=;
+	b=YINnoOD+NWO/QgBUmN6s/5UrZos9YiJ2Rl8kS0Tvw/w20Svmk9jOtsdZbaBkb/01fLzs
+	 nrWSoAmbeXc040P/paAqi7PJfGHieApBz3MynklHGeWdr587Q7vYVkMw3sU7qa4TWjmSJ
+	 0/r9x/ZUDJ09CrWyOHZ31pKxkupoJMiUGfAza1OGc5+MOdhwgOBES7c9Ho8EsfEupmoMk
+	 X2Xuu/x5oa1NaiF84jx9YTekTpzgdAlL72Bc9Zy6fwmQ05rKBcgtAWwnLIqFHiyWDQY1C
+	 y1zqLGxwTBY2lWd6Mn6szjJrfivsrTYwnX3guYsCxBn3VD1Dxi3jndiFaQxNZSI575A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLkupCzu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F2F606A32E
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 22:41:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F2F606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41E08606A332
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 22:41:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FOhEcMQ3
-Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-9215934a14cso13799806d6.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:41:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797547270; cv=none;
-        d=google.com; s=arc-20260327;
-        b=SoratlDstGFSryxGbzkx/E0v48/TO/UETLFS+FXTVjbBOrshw8qZxiT24lwW65IckN
-         werAAOtEdbl+suaHHpzd9xiNQEFpwmjfqJKJUcoOP5CkNVIaF49rfSSRsXl98m3Lsj7d
-         iATCnIWbPb2FYE64y3lPKq+4NVlP6W8qcbiM70TnzEnOnIP8uyqY4AsaY2y6Zl+KUMBl
-         oXCCXjGOM3XpZV+EAYrZoqCTSXxKId8i+bqsQXYXRMwB6uq8WWX7nM4jdTITjIA0ZdOs
-         VpCWN706tC2oUcZZcKg8KX0uCKlT4rjIeUhoTwzETINoXgqFoJWZouDhHeWMa2yX+NQZ
-         uaDQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=T63IZwhuTE+03XVqnqmnao7sKei1YWVoDmA0vOgEv+A=;
-        fh=pv2+LKBEeeg2S7rPYLz1xskb2lSVj/mczz7WojM2s58=;
-        b=A+hcYUTB93Oah8Tzgxh/rO2stNdRHJO4scPXXOAxmpqrINRbIbeBCRZMpxaV/qiEhS
-         CoRVq28zQBI7XxRxWyAMYZXk1rKplHw9F9lVYnrCzlBMwleWXp0OZS9W9xfl6jVBQSwx
-         EfDJcylOslmSB0TntcCQ24eHwMSQH871wU7pacl1Wln0upfCpG7itQdv/YigbfQdCzFa
-         cIAvKoXscd6IFjb3cpotVfiqNZZDgLLFv3T5plksN3Wm3LI+j5f7yhMqGvqkYjVDMFMV
-         YSwHi107ox8vdEsLwRyJN35w4IUWvE2vg4UuUnMy8sO/EHRyfgdG/fAORQago/ZVXqP4
-         0JAQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797547270; x=1798152070; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T63IZwhuTE+03XVqnqmnao7sKei1YWVoDmA0vOgEv+A=;
-        b=FOhEcMQ3qnmAoR8XO6koi5l0rGWF0SPvphoZgxvn1XV4AM8XJ79hHToN+fl3hE55zq
-         6GVlEiJUYjkqfe3JSU38UNQ1NPOWSKba+/YWqzISdBWA3ca8TzRqSSLsIDPsE9PoT4Oa
-         XMZwoPM7BZC51nfpQx4VlaJOGePnCU9rjLfqM+HXtDhuX6oZrdVreW6t7FVRsWUL01Gx
-         /QPDRSy0Eze2RLa61J9DBjAFCEVwHsb1CtGFMz3cNUENaEByIEQTbBFrzl05dlQ8Cywc
-         8Rog1pXjjBSVI+1e9tKbu7NdqNyPqsQ9enclNkzwZnU8kdwluHSp/YEpcpyhCNtfYaTu
-         H9wA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797547270; x=1798152070;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=T63IZwhuTE+03XVqnqmnao7sKei1YWVoDmA0vOgEv+A=;
-        b=kIN96gHIdPRMQJ3LXTnVQc0uK2sWtm3ww2xJk8leVPJ3AZFlo1ZA6nxcOwVfNw9ToJ
-         Xw3NBIAjSe1pnsMRXh56md0DAAtqnfHMNzRtYWE5S6TcomYvIAOp1i6ik+asZ+MmumvV
-         GnP6keG365AWUkHK6Ifg3zkTp/3MmyFBEz0nXCLRSvnkIdWZe28tmxQp8uYjKQlabbkC
-         Kr9lu4dKJ1LVTwLXDHMLONdk2Xm9TTB99Hl0iz8NmITfTIlDze6cV1atYAJtRiPV9mOB
-         7Q3u3Y32hzfM5kWtcI/ebfuSDcvShclGr3SixyY/vgQ6VDFvozoQ2bUqbujYbuCCPfvW
-         5b9Q==
-X-Gm-Message-State: AB4q+uGoi5cWfJ3wLDQ7ruovDxHrwDdZdQysGqG5EWrGaOhF5PnhGImQ
-	c4BtO6IriUbDLDpLbqZGGSMvImT9ceExk5f3BaeQkuD4i+AA0SQED6xMhhHWk4r6b6iAFvLJtbj
-	ig9wGnSkxyieG5KDkI8jFNO768cdym6KZ4Exmxu6b
-X-Gm-Gg: AZFdTZeFHDKrQqKVJI6VkU23zCzrjkK6UJHDWRBGfJLT/aZPyqQSRUIRF4JSXbwodXY
-	fo6VnG1wOoG9f43F5oYlYxNKhUKgAZyqwan3v/YV69ZhGOOxWXanmYO1QmJ4foZDLXCEoOJ9A6V
-	rk6x8QNSCmskIlHOtLnDaL1MJ1FyMadbTv02NmQ7yIN4oBGK22nvsnvgtbHGvASS9G1YMYmnb1k
-	w6ib/KeHmdwOj8cty7BonTf9hMYScvKDNpYWOIbb/kHZj6j8SRdZPQHA5VeX2tyRPl9sLOO+QWY
-	v0BaWh9B/Q7nLzZ9JowbcpsgYv4S1WGiapnRkRXenrBBjXAY0Ww61C3eViFm9rnaSQQH43X3pKj
-	W7oXrHgoNZD3L+35FJS8m0AqhT1/sTzGZ4qZdXQ2T4MwD1yfa+woKkBkII+vqUyUqds+1L7RvFW
-	g9Ub8ztHev6Q==
-X-Received: by 2002:ad4:5ce7:0:b0:921:e1d5:9e51 with SMTP id
- 6a1803df08f44-924533ace83mr70712336d6.55.1797547269732; Thu, 17 Dec 2026
- 14:41:09 -0800 (PST)
-Received: from 913411032810 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 14:41:09 -0800
-In-Reply-To: <20261216145334.798844693@linuxfoundation.org>
-References: <20261216145329.350441726@linuxfoundation.org> <20261216145334.798844693@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JLkupCzu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B2BD1F000DA;
+	Thu, 17 Dec 2026 22:41:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797547318;
+	bh=EnOQn8kFA1Z44NvZHDuUh5GZut4bwZe1C2gksNkpVt4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=JLkupCzuInzBGZS/CMtXDS+A+4+aECe/YHfXjjLV6nvsxKOpYVHyWOnFD44J4/NKt
+	 WZkpZNediHnk9a2rwAvmekUyg6ezgU6/93VcIliRsFUa2uCQ11Ev0OxVVRi6rh9dUU
+	 XP2q4xXmy1Rw9lWjlFK5OYH+5iqvPpxdA+u58edvOJr4Ft5ivybVFQyHFg+I1rkeND
+	 Gv3ONHbiJJj5TQ9h6wWIYgFczWeiPjfO99JtbefLtdB0zCeS7j3/XE7eGAc58uh2ez
+	 evzr6aOk5XVdGG/7VLumfx49ZULbQcjoU1tKGMHPlMuz2+u0P1XSfAibfN8TZYMuNn
+	 l7zc8CPfqUVLQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Fredric Cover <fredric.cover.lkernel@gmail.com>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y 2/2] smb: client: convert DFS prefix from cache charset on reconnect
+Date: Thu, 17 Dec 2026 17:41:55 -0500
+Message-ID: <20261217224119.1006641-2-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261217224119.1006641-1-sashal@kernel.org>
+References: <2026121642-chest-sheet-b044@gregkh>
+ <20261217224119.1006641-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -107,31 +60,139 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Gabriel Marin <gmx@google.com>
-Date: Thu, 17 Dec 2026 14:41:09 -0800
-X-Gm-Features: Aa3M54qhPWvIWEboDJv1Mr4oo7cfBdwx2W6HGIlCYAvrl87LySVJj8aZGcsZeJI
-Message-ID: <CAJ6M-TnOvnnf3Nnw0PUzd+Lvd+ddAO_xDa9bSxWSnADfFZzrbA@mail.gmail.com>
-Subject: Re: [PATCH 6.18 223/986] perf test: Add inject ASLR test
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: stable@vger.kernel.org, patches@lists.linux.dev, 
-	Ian Rogers <irogers@google.com>, James Clark <james.clark@linaro.org>, 
-	Adrian Hunter <adrian.hunter@intel.com>, Ingo Molnar <mingo@redhat.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Arnaldo Carvalho de Melo <acme@redhat.com>, Sasha Levin <sashal@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi Greg,
+From: Fredric Cover <fredric.cover.lkernel@gmail.com>
 
-Could you please drop 190c45463844 ("perf test: Add inject ASLR
-test"), 5786fa53dc7a ("perf test: Skip failing 'perf test aslr' test
-case"), and the tools/perf/tests/shell/inject_aslr.sh hunk of
-a9aa5c5e40d9 ("perf test: Remove redundant shellcheck source paths")
-from queue-6.18? Linux 6.18 doesn't have perf inject --aslr
-(190c45463844 looks pulled in via Stable-dep-of 8e2287c5df74), and
-perf test auto-runs all executable scripts under
-tools/perf/tests/shell/, so keeping inject_aslr.sh will fail perf test
-on 6.18-stable. I checked with Ian (CC'd) internally and he is fine
-with me following up here.
+[ Upstream commit eaf10afc0cb3103bf0601e7e227dceea526363eb ]
 
-Thanks,
-Gabriel
+The DFS referral cache stores paths and target strings in UTF-8
+(cache_cp), whereas cifs_sb->prepath must be encoded in the mount's
+local charset (cifs_sb->local_nls).
+
+When reconnecting a DFS link in tree_connect_dfs_target(),
+dfs_cache_get_tgt_share() returns @prefix in cache_cp, which was
+passed directly to cifs_update_super_prepath(). On mounts using a
+non-UTF-8 iocharset such as iso8859-1, this overwrites
+cifs_sb->prepath with UTF-8 bytes. Subsequent operations then
+re-encode cifs_sb->prepath to UTF-16LE using cifs_sb->local_nls,
+corrupting non-ASCII characters on the wire and causing lookups to
+fail with -ENOENT.
+
+Add dfs_cache_local_path() to convert a path from cache_cp to a
+caller-specified codepage via UTF-16, and use it in a new
+set_super_prepath_from_cache() helper called by
+tree_connect_dfs_target() so cifs_sb->prepath stays in
+cifs_sb->local_nls across reconnects.
+
+Tested against Samba with iocharset=utf8 and iocharset=iso8859-1
+across multiple smbd restarts.
+
+Fixes: c870a8e70e68 ("cifs: handle different charsets in dfs cache")
+Cc: stable@vger.kernel.org
+Signed-off-by: Fredric Cover <fredric.cover.lkernel@gmail.com>
+Signed-off-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/smb/client/dfs.c       | 22 +++++++++++++++++++++-
+ fs/smb/client/dfs_cache.c | 31 +++++++++++++++++++++++++++++++
+ fs/smb/client/dfs_cache.h |  1 +
+ 3 files changed, 53 insertions(+), 1 deletion(-)
+
+diff --git a/fs/smb/client/dfs.c b/fs/smb/client/dfs.c
+index f87c3be75ff67..5bc3c906d3399 100644
+--- a/fs/smb/client/dfs.c
++++ b/fs/smb/client/dfs.c
+@@ -404,6 +404,26 @@ static int target_share_matches_server(struct TCP_Server_Info *server, char *sha
+ 	return rc;
+ }
+ 
++
++/*
++ * @prefix is in the DFS cache charset, the superblock prefix in the mount
++ * charset.
++ */
++static int set_super_prepath(struct cifs_sb_info *cifs_sb, const char *prefix)
++{
++	char *lprefix = NULL;
++	int rc;
++
++	if (prefix && *prefix) {
++		lprefix = dfs_cache_local_path(prefix, cifs_sb->local_nls);
++		if (IS_ERR(lprefix))
++			return PTR_ERR(lprefix);
++	}
++	rc = cifs_update_super_prepath(cifs_sb, lprefix);
++	kfree(lprefix);
++	return rc;
++}
++
+ static int tree_connect_dfs_target(const unsigned int xid,
+ 				   struct cifs_tcon *tcon,
+ 				   struct cifs_sb_info *cifs_sb,
+@@ -444,7 +464,7 @@ static int tree_connect_dfs_target(const unsigned int xid,
+ 		rc = ops->tree_connect(xid, tcon->ses, tree,
+ 				       tcon, tcon->ses->local_nls);
+ 		if (islink && !rc && cifs_sb)
+-			rc = cifs_update_super_prepath(cifs_sb, prefix);
++			rc = set_super_prepath(cifs_sb, prefix);
+ 		break;
+ 	}
+ 
+diff --git a/fs/smb/client/dfs_cache.c b/fs/smb/client/dfs_cache.c
+index ce9c0dc27b944..a2eda5ad4869d 100644
+--- a/fs/smb/client/dfs_cache.c
++++ b/fs/smb/client/dfs_cache.c
+@@ -105,6 +105,37 @@ char *dfs_cache_canonical_path(const char *path, const struct nls_table *cp, int
+ 	return npath;
+ }
+ 
++/**
++ * dfs_cache_local_path - convert a path from the DFS cache charset
++ *
++ * @path: path in the DFS cache charset
++ * @cp: codepage to convert to
++ *
++ * Return the converted path, which the caller must free, or an error pointer.
++ */
++char *dfs_cache_local_path(const char *path, const struct nls_table *cp)
++{
++	char *tmp, *npath;
++	int plen = 0;
++
++	if (!path || !cp || unlikely(!cache_cp))
++		return ERR_PTR(-EINVAL);
++
++	if (!strcmp(cp->charset, cache_cp->charset)) {
++		npath = kstrdup(path, GFP_KERNEL);
++		return npath ?: ERR_PTR(-ENOMEM);
++	}
++
++	tmp = (char *)cifs_strndup_to_utf16(path, strlen(path), &plen,
++					    cache_cp, NO_MAP_UNI_RSVD);
++	if (!tmp)
++		return ERR_PTR(-ENOMEM);
++
++	npath = cifs_strndup_from_utf16(tmp, plen, true, cp);
++	kfree(tmp);
++	return npath ?: ERR_PTR(-ENOMEM);
++}
++
+ static inline bool cache_entry_expired(const struct cache_entry *ce)
+ {
+ 	struct timespec64 ts;
+diff --git a/fs/smb/client/dfs_cache.h b/fs/smb/client/dfs_cache.h
+index c99dc3546c700..636eb15543114 100644
+--- a/fs/smb/client/dfs_cache.h
++++ b/fs/smb/client/dfs_cache.h
+@@ -53,6 +53,7 @@ int dfs_cache_get_tgt_share(char *path,
+ 			    char **share, char **prefix);
+ char *dfs_cache_canonical_path(const char *path, const struct nls_table *cp,
+ 			       int remap);
++char *dfs_cache_local_path(const char *path, const struct nls_table *cp);
+ int dfs_cache_remount_fs(struct cifs_sb_info *cifs_sb);
+ void dfs_cache_refresh(struct work_struct *work);
+ 
+-- 
+2.53.0
+
