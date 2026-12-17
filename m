@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526047;
-	b=POhD64Mi/7fMkr2SJ1Dks10ig8pJhju+Ar/aWuqiL+O8ow7BwN+xdO0Y+XkD4TfMVEGH
-	 tJjFTeqJ5hw602rUWbaPZzHwSYla9EMUwwcMYdBKphSuyc3vBCNFafGWwsC1HvU5LvXi9
-	 Si7KA8uX3PM/VtmNADyFFtTqLwQH4sKpX0gSGTuZZwUgufPSUNw+sodwYY/K+Iluz4tE9
-	 rMm1diPmXwEL1Y+srJzTACnRS8RPsr4UAlJl0ZE+jMDPfuNxTiUZsNH2Ho1955sRyMZuB
-	 LTQwNwznZHoaDdG/TpiZS3Ltidb5+yiAcfTcRpD7u8RkiIxJg0imTf4JtC0NNcTlf8g==
+	t=1797526116;
+	b=XEW8u39HwRK7taxlXxd1gcg3wlB8+rZaaqfjzdqJ8KkMvEXpQI3Lg8wJqvIy84JgUwpk
+	 zTJ47SPt9ysPaUl3zb8cydK3doqoBHnH3jbIxRDzcyfscDmav6wLSE6bbiOpScCx73So4
+	 aKfqlWTvNzEXkcdzwRLsoinOMV74o94IcDmTTJ7RY3F4AaJQ9CdUByXWm8Fyq3X8qD5GX
+	 Y/woSYByzevhfC3mkxF3fc1zQJ9kizxhd7CCfAAIV9hjYk2cNtVjdmp6b/CcIoBSaSQUI
+	 QeTqhLfjfQodLLCK//xzz0FtvhjRm2xSsnOFA4r6cRQIXCmEXtVsQfvXitKpdEQZuiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526047;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=p9UC+yU9K3/XvW8Bzq42q6wNcyAywnbkIbUtjREshfo=;
-	b=ce5dlH8/W0IAAKWDUU98UPx0+Hvs7Oya/moU9tJ4ZXSWSJ8237mHBaUL9FALPPo0XhB2
-	 9aKPKjANAQlQujDFH9lXTMSYF/iEQQ1R6FtJeEDZSQI8qzVMPH+PvdsZY7/FdQbDJ4HQ5
-	 b7OV7f6yWp2uqF0axzWEO/69467Y75xyDkrdkYMXx11nIPGSUN1gqFp6u7vrUNRjMrd7O
-	 THHNbsz+pe/qg5RF40im8NcJZXYzskwpX73p1mTbxn+Pz6zTTPLr1yhPThkUHIGuFkpX3
-	 4HJ0/Z/9Z3JMg0S6VxOCs1UNmQADp/LxMtk7NF4Z/8j+aaz20p3QVZaKB64Cb7BxTpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797526116;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ZJnlecY8pZVZOy6c596i7reymMyWWOaWDFVVwqLwE/8=;
+	b=xFer4e02WqjYumf1TtKxTreSwIYAR6ammXgeS2n8INBAh/zzBfwKJQho59AbVbWF1Pgc
+	 xY7JvbAJnuuxvcYpUGbQFuC3xnJ90xNI2DYabW9dmPVVRl/gzD9DMPMLkjWGu6pnyM4V5
+	 5TWvuqYEf6cH7hIK5sNv/ZpVVf1Wk7CuEsQYaLW+N6+2SaHNoj7uVQmJt/IsfvC/y7lKs
+	 k6BJHoj/hTRLa/8elWayZJpjZTX3GfQ17O6EPuNaMkJiLwVmRTllCkUTER1CV1Agq0cta
+	 CQqtG1CV9iJmfpVL5HxeayG4ujLY4OFPZh+g7VJl7lQ3fZvWhz6rM9UNkMaAT+MSGJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrjnnPRk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=O+Wp6RqF;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F291C606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:47:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A81B606A31D;
+	Thu, 17 Dec 2026 16:48:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A81B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UrjnnPRk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 589F81F000DD;
-	Thu, 17 Dec 2026 16:47:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797526046;
-	bh=p9UC+yU9K3/XvW8Bzq42q6wNcyAywnbkIbUtjREshfo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UrjnnPRkNMZNUC/bJX4j6moB0oIxmn+Z9Y3fYLC4UtAqQ2KcCByERkkhYWME8dB7p
-	 KMb7GevcXCfwlwf/zYpC/2KgzoUTtyuL+GNr9YDyPuhVxiQNfaRIX7pF6Hv04OTJO/
-	 ryxo05vc+5hck7XZeBe1qti4g5Gf3jMHwY2S+HSE2rgDOVzmO3ewxPqq8FA127+lt1
-	 WU2QtC+Y44cbALcF5mQnfMTQiRJgosfT8h4nERKlz+3vLvnAO62OYrXCjl+mA9V8vH
-	 sn95ZDzTJ7QpHJ2PdxCdQ/zudW/PkNZHrTXwhic8ZmOonDByZ8wPXFhKcp7BWWd/iH
-	 15qGNsbqQNgEA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: James Buck <jbuck2005+linux@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 2/2] watchdog: sbsa_gwdt: restore WOR on resume
-Date: Thu, 17 Dec 2026 11:47:24 -0500
-Message-ID: <20261217164644.3337952-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217164644.3337952-1-sashal@kernel.org>
-References: <2026121620-enzyme-length-a023@gregkh>
- <20261217164644.3337952-1-sashal@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=O+Wp6RqF
+Received: from killaraus.ideasonboard.com (2001-14ba-7086-3000--a06.rev.dnainternet.fi [IPv6:2001:14ba:7086:3000::a06])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 11414269;
+	Thu, 17 Dec 2026 17:45:43 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797525943;
+	bh=FD8vcci0aGnhIAYz3XPkTMUhwB8xO8qYs1ExQinEjrg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=O+Wp6RqFaMgTuL4M8eT4euN/NNykef6Eo9w2ev6VHifWpOCmfBX+OkzjOkhf+8eYs
+	 XPbJUPmRm9LQZt3bMZonLCNYBQ1y0OLJ6Tpy/mvq89D3hILiaoK4uBOlzkL/2KgJoq
+	 FdKg3Jfj6VTjhI6LM3CHDpADcK6ASCezKaXgW/JU=
+Date: Thu, 17 Dec 2026 18:48:31 +0200
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Yangxi Xiang <xyangxi5@gmail.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Ricardo Ribalda <ribalda@chromium.org>, linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] media: uvcvideo: Fix lock order inversion in
+ uvc_ctrl_add_event()
+Message-ID: <20261217164831.GF3225@killaraus.ideasonboard.com>
+References: <20261217153434.3949054-1-xyangxi5@gmail.com>
+ <20261217162948.GD3225@killaraus.ideasonboard.com>
+ <20261217163748.3968953-1-xyangxi5@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,71 +65,38 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261217163748.3968953-1-xyangxi5@gmail.com>
 
-From: James Buck <jbuck2005+linux@gmail.com>
+On Fri, Dec 18, 2026 at 12:37:48AM +0800, Yangxi Xiang wrote:
+> On Thu, Dec 17, 2026 at 04:29:48PM +0000, Laurent Pinchart wrote:
+> > How have you tested this (on real hardware) ?
+> 
+> Dear Laurent,
+> 
+> I have not tested this on physical UVC hardware. I tested it on mainline
+> 7.4.0-rc7 (with CONFIG_PROVE_LOCKING=y) in QEMU/KVM using the in-tree
+> dummy_hcd and raw_gadget drivers to emulate a UVC 1.10 device exposing a
+> Processing Unit Brightness control and a status interrupt IN endpoint.
+> 
+> On the host side, one thread loops VIDIOC_SUBSCRIBE_EVENT (with
+> V4L2_EVENT_SUB_FL_SEND_INITIAL), VIDIOC_DQEVENT, and
+> VIDIOC_UNSUBSCRIBE_EVENT on V4L2_CID_BRIGHTNESS, while a second thread
+> loops VIDIOC_G_EXT_CTRLS and the emulated device streams valid control
+> status change interrupt packets (with a 30 ms delay on GET_CUR).
+> 
+> Before the patch, this triggers the lockdep circular locking warning and
+> deadlocks after 5 status events (0 subscribe iterations completed). With
+> the patch applied, the same test completes 476 subscribe/unsubscribe
+> iterations across 796+ status events in 25 seconds with no lockdep
+> warnings and no hang.
 
-[ Upstream commit 2c79eb9cc6b64bf7085c59290037adbc90336f94 ]
+I don't take LLM-generated patches that have been tested in QEMU only.
+If I decide that this problem needs fixing, I may submit a patch (that
+may or may not be similar or identical to yours) without crediting you.
 
-The driver programs the watchdog offset register (WOR) at probe and
-when the timeout changes, and only toggles WCS.EN across system sleep.
-It assumes that WOR keeps its value while the system is suspended.
-
-The SBSA does not require firmware to preserve WOR across a system
-suspend, and the firmware on the Orange Pi 6 (CIX Sky1, ACPI) does not:
-after resuming from deep suspend (S3), both WCS and WOR read back as 0.
-The watchdog is disabled at that point, so nothing happens until it is
-next enabled. When systemd then opens /dev/watchdog to arm it for the
-reboot, sbsa_gwdt_start() sets WCS.EN with WOR = 0, the watchdog
-expires immediately and resets the system before the kernel has shut
-down its devices. On this board that happens about 0.2 s after
-reboot.target is reached, and the NVMe drive records an unsafe
-shutdown for every reboot that follows a suspend.
-
-Program WOR from the current timeout at resume, before the watchdog
-can be enabled again. Writing WOR also refreshes the watchdog, so this
-is safe whether or not it is running.
-
-Tested on an Orange Pi 6 with firmware dated 2026-11-18: three cycles
-of two deep suspends followed by a warm reboot. Before this change the
-board was reset 0.2 s after reboot.target; with it, every reboot shuts
-the NVMe drive down and restarts normally, and the drive's unsafe
-shutdown count stays the same.
-
-Fixes: 57d2caaabfc7 ("Watchdog: introduce ARM SBSA watchdog driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Buck <jbuck2005+linux@gmail.com>
-Link: https://patch.msgid.link/20261208-sbsa-wor2-v1-1-d286d54fadd6@gmail.com
-Signed-off-by: Guenter Roeck <linux@roeck-us.net>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/watchdog/sbsa_gwdt.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/watchdog/sbsa_gwdt.c b/drivers/watchdog/sbsa_gwdt.c
-index e35dc45a37db6..48fee7c388c35 100644
---- a/drivers/watchdog/sbsa_gwdt.c
-+++ b/drivers/watchdog/sbsa_gwdt.c
-@@ -413,11 +413,18 @@ static int __maybe_unused sbsa_gwdt_suspend(struct device *dev)
- 	return 0;
- }
- 
--/* Enable watchdog if necessary */
-+/* Restore the timeout and enable watchdog if necessary */
- static int __maybe_unused sbsa_gwdt_resume(struct device *dev)
- {
- 	struct sbsa_gwdt *gwdt = dev_get_drvdata(dev);
- 
-+	/*
-+	 * Firmware is not required to preserve WOR across system sleep, and
-+	 * some clear it. Enabling the watchdog with WOR = 0 makes it expire
-+	 * at once, so program it again before it can be enabled.
-+	 */
-+	sbsa_gwdt_set_timeout(&gwdt->wdd, gwdt->wdd.timeout);
-+
- 	if (watchdog_hw_running(&gwdt->wdd))
- 		sbsa_gwdt_start(&gwdt->wdd);
- 
 -- 
-2.53.0
+Regards,
 
+Laurent Pinchart
