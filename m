@@ -1,64 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510178;
-	b=SKcOiiylF5fUR2+FgeolIJPMaK76b7GSoH2VJtLrQ64oeX1DKvQC292+56e5Jz9qmM5e
-	 jsWl9voNvzMYw9Ee7RW/JWcgOCb2S5x/BMfwA8n/62IsCjlLJ0mhQzxrCdWI/qRPW3Xv3
-	 JabNd3TT09dKdX/iSu+xV1cTeG5LVJPKf5ccQUbWHcKFC9aBpcGelL8XOUP/fZCjDpvWF
-	 8LkiH0fV3grK9f1VXbGTD8skqgKhjM/uug81sw0q4nE2E53+wEGcg26MWcQtF3ZsSd0Y6
-	 um1L/qp8m9Yu5APzrkyYOpRhKYfCvcOsh01MhrVhChjqccmPvgKbP9oGOB/ofcQpHug==
+	t=1797510263;
+	b=bYP5N6pfsx3E/etIgDakq3uDTLQJIuAbZNvjYmNXwIXE173ZosIdmxd8aL0pfmakvMpf
+	 HnkOYQuE3f6qUTnxSkfKCzF+DqY6K2Cx+BSc4AWTwvxwd54+k5zq9vzCdbnIeHNdFQMQH
+	 1fsWDwtL1C9p5HhUazYBrjkCmq4mI0HjR81j+J3bHrxLevex8uzhmzAScQ7p57NU13mmh
+	 wsHh6sLauipLPTO/0tLaqTS+gCxrHz2vPrWTJMNSMIEk/OAYgKJDceY7UaI8s6Bv1aCGX
+	 LInS3eHThNKDFXHJhxNXXbtTaGMBReV8GDcbS/aKC7A9QCI47HKiiwzArmGEI2yizDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510178;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=KduXJM8eLYUteTBzsaxTf/sqMCZk2r5PuFv9n8naSSY=;
-	b=NeOfIPOly+LDmyTYEWDQ9w9A0JpdyM8vGwzRFajyCoHc5chfDcBpfFTnSt0PC0TbHrq4
-	 0jlR8xPR5oeeduvABGfnIGmFYX1A+eHwvAr/ZbsVQAnvR3+D9gv85puONAZs7CgKmZ/Pn
-	 h753uQPuhqolcbuZgAATNkN8XT0WdhXR3C9kA/OrG2vGj9LITMLQ7q+rW/CA9Vfrpm7z5
-	 33ylhuNxP19JDMseSq+AR6CYpKvFICYgBDdLO943o7KmGDV6K3vVW2/2MMx80/rc20Vnm
-	 SBZHOsLwbF1gRTwOA/Rhs/Eg9J1+4QPQVKQrnDds6M7Q+JDTv6/ViyheK2jUevIK4gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510263;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=ym5tEZOsGLD3m67Lv9YJ3fr8C0VVMa2MKfAfqIzpM28=;
+	b=GuFe7ogEVSsdJmkqA4c/gA1s470bNM3w9HinAIP9C+sRXP5Hf8Z8uZn7gcGV+MpGQZYe
+	 +y/guqgORFpkTGqz6jsDi9GbcjEikqtl/wRxPuSNHd1JthVtt3Caf9KTb7/IPTkyWIsJr
+	 mM/ZHPNM0h2unT2DROVVpJC4IqVWWAm6VcFPNe3aamvKKRb0f6BgaFKIl64uNfFtUl3Uq
+	 2O7CHFiydeTIchi58CeweBulbKo3349kRls197yb+ZX+nGcdBme79oCWok3eiQPhF5Vh+
+	 qo8GDMg9WSBuuNCKuSh1nWzihJTPzxWMr+Rja/3e7K4ERI/fpJX+rl8UTLif8VeJrLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOhpTbKf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=VAZXqvaE;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D8F606A31D;
-	Thu, 17 Dec 2026 12:22:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D2A606A31D;
+	Thu, 17 Dec 2026 12:24:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19D2A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TOhpTbKf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCAB81F00936;
-	Thu, 17 Dec 2026 12:22:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797510177;
-	bh=KduXJM8eLYUteTBzsaxTf/sqMCZk2r5PuFv9n8naSSY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TOhpTbKflxQImNJt/rmu77Y7om9KEHIFo+rxQUDVYoz6Xj7g3bN0aiNIOhVpeAzjN
-	 owp+6w+ZW0e96hXaXVvo48tj03r4n9stNLudLBGDHKCJkatxFtCkZMxGyzmCpbPgsq
-	 sv7bQrGq5sxz0Imw9MhXXtQPoQw3V196RGquF9GyUvjlRmRBSknDe39Us6dcXlMujO
-	 U878st1ijJOE/J0Uye9YoM5RjdBc9nbO1qvCUO0d/pkyaUlCmL4raIq/hcEGkmjlTs
-	 N6jXYQowc4Smkfx/rajDdatvlyKx3sRckgj4FSDVafBXa3JNtk2BUmmGfcvYvScfRz
-	 f5M0qt82doenA==
-Date: Thu, 17 Dec 2026 12:22:52 +0000
-From: Lee Jones <lee@kernel.org>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Niravkumar L Rabara <niravkumarlaxmidas.rabara@altera.com>,
-	Piotr Sroka <piotrs@cadence.com>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	Hui-Ping Chen <hpchen0nvt@gmail.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	kernel test robot <lkp@intel.com>,
-	Dan Carpenter <error27@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v5 0/5] mtd: rawnand: cadence/nuvoton: Misc fixes
-Message-ID: <20261217122252.GX87716@kernel.org>
-References: <20261216-perso-upstreaming-rawnand-fixes-v5-0-bf3743f7ce32@bootlin.com>
- <179750676730.120437.1951807613057850477.b4-ty@bootlin.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=VAZXqvaE
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=ym5tEZOsGLD3m67Lv9YJ3fr8C0VVMa2MKfAfqIzpM28=; 
+	b=VAZXqvaEpMbYgIyPQq+aSmS2qr6N/WubA7ba591U3/czrJVqwH6BFbwuy8b+X/KbPllJyVXmkQY
+	mesdEhr7LNHq45jyc1NZcgFwe13lL0C9FiR3HJynBPsgJvehqveocz20Qi1I+/BPnEJTPahNEzo4k
+	hUh12w2PgbWWP0XjOHyRjVjaSfXbrHPtpGLm0dgeealr5NAcNMpeoVjZBrWnbcAXyT10De5EMIQqq
+	CX2A3DuzGaZ7KT55ItBw+G54ix7qSxsnDe7RsrzvDmYlhPcWS+Vj6qV/glMG5vTM0LWlpTANzeA3v
+	ypn2w6LHnWz10AuQyEmp4WpXCX8IfCoGaQZQ==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xeAWu-0000000AKKu-2cpb;
+	Thu, 17 Dec 2026 20:24:17 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 20:24:16 +0800
+Date: Thu, 17 Dec 2026 20:24:16 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: vz@mleia.com, linux-crypto@vger.kernel.org, krzk@kernel.org,
+	davem@davemloft.net, linux-samsung-soc@vger.kernel.org,
+	stable@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] crypto: s5p-sss: init tasklets before requesting the
+ IRQ
+Message-ID: <ayPUcNMK7uzkDr_G@gondor.apana.org.au>
+References: <20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn>
+ <20261212-b175-v2-v2-1-fc367613427c@stu.pku.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,36 +67,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <179750676730.120437.1951807613057850477.b4-ty@bootlin.com>
+In-Reply-To: <20261212-b175-v2-v2-1-fc367613427c@stu.pku.edu.cn>
 
-On Thu, 17 Dec 2026, Miquel Raynal wrote:
-
-> On Wed, 16 Dec 2026 10:58:25 +0100, Miquel Raynal wrote:
-> > Small series fixing a report dating from September on the Cadence
-> > controller.
-> > 
-> > 
+On Sat, Dec 12, 2026 at 09:53:26PM +0800, Yuanfu Xie wrote:
+> s5p_aes_probe() requests the feed control interrupt at
+> drivers/crypto/s5p-sss.c:2221 and initialises pdata->tasklet and
+> pdata->hash_tasklet only afterwards (:2234 and :2247). The action is
+> published inside request_threaded_irq(): __setup_irq() stores it at
+> kernel/irq/manage.c:1796 before the call returns. The natural window is
+> only the rest of that setup and a few assignments, but
+> s5p_aes_interrupt() can run while both tasklets are still zeroed.
 > 
-> Applied to nand/next, thanks!
+> pdata comes from devm_kzalloc_obj() (:2142), so hash_tasklet.func is
+> NULL. When FCINTSTAT reports HDONEINT or HPARTINT, s5p_aes_interrupt()
+> sets hx_end and calls tasklet_schedule(&dev->hash_tasklet) (:752-753).
+> tasklet_schedule() only tests TASKLET_STATE_SCHED, so the zeroed tasklet
+> is queued and tasklet_action_common() calls t->func(t->data) through a
+> NULL pointer. The fault is in interrupt context, so the oops is followed
+> by a kernel panic even with panic_on_oops=0. Reaching this needs one of
+> those status bits set when the line is unmasked, for example left over
+> from a warm reboot, kexec or a rebind.
 > 
-> [1/5] mtd: rawnand: cadence: Fix DMA device dereference when DMA is disabled
->       commit: 968644bc0520f724aab50d5b4a2acd394b7bf96e
-> [2/5] mtd: rawnand: cadence: Only copy the delivered OOB bytes
->       commit: 7cdb978f3428be125f7c4e741a639c552979fa28
-> [3/5] mtd: rawnand: cadence: Size the bounce buffer correctly
->       commit: 8c9e6137b84870fcc29a7f702a68d7385ec5c5b8
-> [4/5] mtd: rawnand: cadence: Scan all chips before registering them
->       commit: 2a30ff479d028e26037459efcde28b236b662d6f
-> [5/5] mtd: rawnand: nuvoton: Scan all chips before registering them
->       commit: bb971b043c8107ec2c31b1881616195ec520a01c
+> With the unmodified driver on 7.4-rc6 (KASAN and lockdep), an interrupt
+> delivered in that window produces:
 > 
-> Patche(s) should be available on mtd/linux.git and will be
-> part of the next PR (provided that no robot complains by then).
+>  BUG: kernel NULL pointer dereference, address: 0000000000000000
+>  #PF: supervisor instruction fetch in kernel mode
+>  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
+>  RIP: 0010:0x0
+>  Call Trace:
+>   <TASK>
+>   tasklet_action_common+0x187/0x200
+>   handle_softirqs+0x133/0x5f0
+>   run_ksoftirqd+0x33/0x60
+>   smpboot_thread_fn+0x156/0x490
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   ret_from_fork_asm+0x1a/0x30
+>   </TASK>
+> 
+> Initialise both tasklets, both queues, platform_set_drvdata() and s5p_dev
+> before the interrupt is requested. The hash tasklet and queue are
+> initialised unconditionally: the handler schedules them whenever hx_end
+> is set, regardless of pdata->use_hash, so leaving them inside the use_hash
+> branch would still leave them zeroed when the hash algorithms are not
+> registered. Kill both tasklets unconditionally on probe failure and
+> removal for the same reason, but only after the algorithms that can
+> reach them are unregistered: tasklet_kill() does not stop a later
+> tasklet_schedule(), so a request still reachable through the registered
+> ahash algorithms could reschedule the hash tasklet after the kill and
+> the callback would then run after pdata has been freed. The probe error
+> path already unwinds in that order, err_hash unregisters the ahash
+> algorithms before err_algs kills the tasklets.
+> 
+> Fixes: c2afad6c6105 ("crypto: s5p-sss - Add HASH support for Exynos")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> Changes in v2:
+> - In s5p_aes_remove(), kill hash_tasklet only after
+>   crypto_unregister_ahashes(), so no hash request can reschedule it between
+>   the kill and the unregister.
+> - Keep the v1 reorder: both tasklets and the hash queue are initialized
+>   before devm_request_threaded_irq().
+> 
+> Link to v1: https://lore.kernel.org/r/20261212034427.2879391-1-yuanfuxie@stu.pku.edu.cn
+> 
+> Testing: v2 was re-run with the probe-window PoC: the trigger fired inside the widened window and the v2 module produced no target signature (the v1 base still oopsed in tasklet_action_common()). The remove path is not exercised by this PoC.
+> 
+> A reproducer is available privately on request.
+> ---
+>  drivers/crypto/s5p-sss.c | 27 +++++++++++++--------------
+>  1 file changed, 13 insertions(+), 14 deletions(-)
 
-Thank you, Miquèl.  Much appreciated.
-
+Patch applied.  Thanks.
 -- 
-Lee Jones
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
