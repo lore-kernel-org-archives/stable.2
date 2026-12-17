@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797512949;
-	b=E2Qpsr/4hi4r9BT4CUy/5D9peaKuAxrNEujzYWMvOxdUHu7XforfpZrtk73xuHHiQEA6
-	 mOmg9DE+02zNMJnrX0F4GalFEtiOkLBEXJMXb1O60fTCbgFuu2X6coSaNcAAQbdBZTK1N
-	 U+2fz9l9MW/xqQRD3m2QJ6GKgDF9kkACY3KaFNUNx1VbF4m3cayBgYBgozY91VdLvKOXX
-	 tzrbYnSsGUkpSlJKTmzrHz3BSXkq/fONTXFEOYfIDnzfzzPwCWN4qNvlpfq2oR1BnIMdj
-	 xUl/HNGoTUdfhynqSrUsMPDIvuN7SIwwtNwkhvHBfsUWBgqF13XU/Wy655gLYn69X9w==
+	b=g9zRcmx+iTuxMzzFzuyFmpjMIO9uLG1PtxkTF2kldiSlhZQzJjZRTF1P7wiMdIp5FIAl
+	 TH+bBxjbeWfvI+FuZdc1xmRBOwuAp3t3xudjwktH1KMEB4GIBHt4OhTc4ZciFtXvV8Qis
+	 IyQuPcAnPI4v7hJAN1IPm//I8kGfeetMklxO8ij6CcNOc1ILbEH8vHs7PNc8nNDWN0wkn
+	 tASbjyyp3UDZCFAWzPKnhXSOqbB1L7+S7MXkJi/FXpQozLKHDMOKQe3mheaSUUf5Lfx5t
+	 DMcch4UyMq86ZRp2tfgFucftGFtX4jYoI7sBZ8yB2aopYoELK5Zwevbq7QpCS1AsTpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797512949;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VaqTPQ+bNsu92opZrqvqHmlxjIQPsPkrE31aaIA5898=;
-	b=kfICo3nkWSqpvM1VQuR+mkcTezeJ66cz1tNNLcc2WIoS6z36JmRd5wBB4bKwA2s7fNcY
-	 q5KjHk8OZMiX1BQAz65Sg0IavcaUinxJloW/Vv8sFke/BnntWKto4JHK74umt/g1GHU7W
-	 o5oKe7JTZbF0GyseNSufayiM4BsAv3hH5xtiQyE3eQpymK8xCG+zr5dFFNjXF34mI3fc9
-	 UcoEwNkyoaJrzTqrQL+Kfnr+7uv0t6SIjFovJFc5T6uUquLeKgOeEAm7qFLX+4M1EAXO7
-	 uRKnkxVhv3rdn+QFrUA/sctLe1YtlTSgTasuiomeeWLewfycwoX73CPz2DCnJT7e4QA==
+	bh=dp1Tj4UynuVjJ0SU6sb9z5B2qg0XGJz0wDkTlGhDWVc=;
+	b=QxKOXiQkWMe+PDHRd3f3drqUUM5kBwM6EunwawrixZ4VdDzErLu2XOmpx73BwqloQFdq
+	 Qe7atmczP3vL6wYdT6O+gHQyEkFNbqP4h/lUt5vxQSHN0cyX33VT93LyoOXjOwuJSDNNq
+	 tkc3ZHii7p8BuqZfyfKH2dJgRHGhLsUZu7UrXy8noUu+zic0yV3ESpghxrIFMBoYKnD2V
+	 8NTjD3M3v0JUw4+e2kzWny4HtDaAScgO00eUG8eEYfZmHH/gZNCX61wOUeDHFWzlgCyaq
+	 mjppB10GQqPLomiG7NjC8EbC324WHpRToq3XEoU5hXv48BAKW+5f4XGfmPUODt3h3SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRZGn75r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+Djq+IW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2AFC60A3803
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:09:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA9AB60A380A
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:09:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iRZGn75r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1AB211F01567;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+Djq+IW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFFB01F01568;
 	Thu, 17 Dec 2026 13:09:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512948;
-	bh=VaqTPQ+bNsu92opZrqvqHmlxjIQPsPkrE31aaIA5898=;
+	s=k20260515; t=1797512949;
+	bh=dp1Tj4UynuVjJ0SU6sb9z5B2qg0XGJz0wDkTlGhDWVc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iRZGn75r4w2EWKO80ZfRaOt5EBxkXkK8mOFl+kUG1zch1l0KftDW8YY5Zlz2fzrjb
-	 +Eljl4/1E9RjiiNihYO53wt+SWW9bTh5VbbcJt8jbJ0KqMWQ9LrsF8jh/jtA+HeLRF
-	 CIOrUfOS7zOuihZEzCRBZjSX2FOmsUbARPBpl5BCou428wieS5vckZw/PSq40H9a5M
-	 uN1x+flxbRbEapvDvn6Bkqy7QFoTWZoMLgp1pXJp5vARR+QmxTU39L2jnLKFNsnmfQ
-	 jtm7CDLroou0L2W/nodrgItipQ8TpCfiXB72fONvXnd0UhnElry3jBlDohfakR0G4b
-	 xK/YceQRSJvXg==
+	b=j+Djq+IW/d3D3YtyTFBjj4TboxZDWTbIxnqbhN9ku36a0b8QBaweZN5TQ9Ya9++D2
+	 O46P4aE/Z2ZJsGj6Ne1WD+7GhygjCBIQmhFQrzlEhdbogK4bCB5EA+HnfKgAkhFn4A
+	 5De/TqC8Kx1mbNxCP/HpjgCmZJrUVHKIVwI2ZsSMCaQif3UVLS/FQLmL+5WSMUIpj7
+	 +nKZWO80Ucv0Bcmc6ojAOqhKwppv5cUC5ejyAN91rRpQvqHEKl0nN5lvBbGvjfQ9mI
+	 sfe61N0amdovhC0O3RH2RCELnwF19xgDWdbNQzSvK3iRp3KYFN2WiNQp8xO4fIhHZQ
+	 g6qZ7+udkMG5g==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+Cc: Luca Leonardo Scorcia <l.scorcia@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y 1/2] Input: goodix - switch to using cleanup functions in firmware code
-Date: Thu, 17 Dec 2026 08:09:06 -0500
-Message-ID: <20261217130855.2715747-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y 2/2] Input: goodix - sync the irq controller while starting firmware
+Date: Thu, 17 Dec 2026 08:09:07 -0500
+Message-ID: <20261217130855.2715747-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121658-favorable-subtitle-35a0@gregkh>
+In-Reply-To: <20261217130855.2715747-1-sashal@kernel.org>
 References: <2026121658-favorable-subtitle-35a0@gregkh>
+ <20261217130855.2715747-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,113 +63,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+From: Luca Leonardo Scorcia <l.scorcia@gmail.com>
 
-[ Upstream commit 777f5b42f895a1c3693ec4968023d02722acdd7c ]
+[ Upstream commit a74c1c7406d06839d0eb15b69bca344e62e729fc ]
 
-Start using __free(firmware) to simplify the code and error handling.
+On the Lenovo Tab E7 (TB-7104F), which has a Goodix GT-912 touch screen,
+the touch screen fails to come online after loading firmware, printing
+the error "Error reading 1 bytes from 0x8041: -6".
 
+Comparing the upstream code with the Android stock sources, the existing
+call to goodix_int_sync should be moved between the upload of the firmware
+and the watchdog restart. With this change the touchscreen is correctly
+detected and working.
+
+Signed-off-by: Luca Leonardo Scorcia <l.scorcia@gmail.com>
+Fixes: 09182ed20c04 ("Input: goodix - add support for controllers without flash")
+Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Link: https://patch.msgid.link/20261124085058.128173-1-l.scorcia@gmail.com
+Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Stable-dep-of: a74c1c7406d0 ("Input: goodix - sync the irq controller while starting firmware")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/input/touchscreen/goodix_fwupload.c | 29 +++++++++++----------
- 1 file changed, 15 insertions(+), 14 deletions(-)
+ drivers/input/touchscreen/goodix_fwupload.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/drivers/input/touchscreen/goodix_fwupload.c b/drivers/input/touchscreen/goodix_fwupload.c
-index 3c33e29c7c927..888da7538c065 100644
+index 888da7538c065..642a632d363c5 100644
 --- a/drivers/input/touchscreen/goodix_fwupload.c
 +++ b/drivers/input/touchscreen/goodix_fwupload.c
-@@ -188,13 +188,13 @@ static int goodix_start_firmware(struct i2c_client *client)
+@@ -153,8 +153,9 @@ static int goodix_enter_upload_mode(struct i2c_client *client)
+ 	return 0;
+ }
  
- static int goodix_firmware_upload(struct goodix_ts_data *ts)
+-static int goodix_start_firmware(struct i2c_client *client)
++static int goodix_start_firmware(struct goodix_ts_data *ts)
  {
--	const struct firmware *fw;
- 	char fw_name[64];
- 	const u8 *data;
++	struct i2c_client *client = ts->client;
  	int error;
+ 	u8 val;
  
- 	snprintf(fw_name, sizeof(fw_name), "goodix/%s", ts->firmware_name);
- 
-+	const struct firmware *fw __free(firmware) = NULL;
- 	error = request_firmware(&fw, fw_name, &ts->client->dev);
- 	if (error) {
- 		dev_err(&ts->client->dev, "Firmware request error %d\n", error);
-@@ -203,60 +203,61 @@ static int goodix_firmware_upload(struct goodix_ts_data *ts)
- 
- 	error = goodix_firmware_verify(&ts->client->dev, fw);
+@@ -168,6 +169,10 @@ static int goodix_start_firmware(struct i2c_client *client)
  	if (error)
--		goto release;
-+		return error;
+ 		return error;
  
- 	error = goodix_reset_no_int_sync(ts);
- 	if (error)
--		goto release;
-+		return error;
- 
- 	error = goodix_enter_upload_mode(ts->client);
- 	if (error)
--		goto release;
-+		return error;
- 
- 	/* Select SRAM bank 0 and upload section 1 & 2 */
- 	error = goodix_i2c_write_u8(ts->client,
- 				    GOODIX_REG_MISCTL_SRAM_BANK, 0x00);
- 	if (error)
--		goto release;
-+		return error;
- 
- 	data = fw->data + GOODIX_FW_HEADER_LENGTH;
- 	error = goodix_i2c_write(ts->client, GOODIX_FW_UPLOAD_ADDRESS,
- 				 data, 2 * GOODIX_FW_SECTION_LENGTH);
- 	if (error)
--		goto release;
-+		return error;
- 
- 	/* Select SRAM bank 1 and upload section 3 & 4 */
- 	error = goodix_i2c_write_u8(ts->client,
- 				    GOODIX_REG_MISCTL_SRAM_BANK, 0x01);
- 	if (error)
--		goto release;
-+		return error;
- 
- 	data += 2 * GOODIX_FW_SECTION_LENGTH;
- 	error = goodix_i2c_write(ts->client, GOODIX_FW_UPLOAD_ADDRESS,
- 				 data, 2 * GOODIX_FW_SECTION_LENGTH);
- 	if (error)
--		goto release;
-+		return error;
- 
- 	/* Select SRAM bank 2 and upload the DSP firmware */
- 	error = goodix_i2c_write_u8(ts->client,
- 				    GOODIX_REG_MISCTL_SRAM_BANK, 0x02);
- 	if (error)
--		goto release;
-+		return error;
- 
- 	data += 2 * GOODIX_FW_SECTION_LENGTH;
- 	error = goodix_i2c_write(ts->client, GOODIX_FW_UPLOAD_ADDRESS,
- 				 data, GOODIX_FW_DSP_LENGTH);
- 	if (error)
--		goto release;
-+		return error;
- 
- 	error = goodix_start_firmware(ts->client);
- 	if (error)
--		goto release;
-+		return error;
- 
- 	error = goodix_int_sync(ts);
--release:
--	release_firmware(fw);
--	return error;
++	error = goodix_int_sync(ts);
 +	if (error)
 +		return error;
 +
-+	return 0;
- }
+ 	error = goodix_i2c_read(client, GOODIX_REG_SW_WDT, &val, 1);
+ 	if (error)
+ 		return error;
+@@ -249,11 +254,7 @@ static int goodix_firmware_upload(struct goodix_ts_data *ts)
+ 	if (error)
+ 		return error;
  
- static int goodix_prepare_bak_ref(struct goodix_ts_data *ts)
+-	error = goodix_start_firmware(ts->client);
+-	if (error)
+-		return error;
+-
+-	error = goodix_int_sync(ts);
++	error = goodix_start_firmware(ts);
+ 	if (error)
+ 		return error;
+ 
 -- 
 2.53.0
 
