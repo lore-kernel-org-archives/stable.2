@@ -1,124 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499632;
-	b=gyl9855I7cOlPG6xMp3VR5Q3xAtla/N9IPOx+df/AOyF3G8eXAfr4TenHWoZpkI+uzqY
-	 g6T/j9ADwXvooFF8zvIEaRWsVMy2+2u8vmXps29jRDBv/Jc9RiGOUZ5tuKX9WKom0UZbT
-	 pYzj921uRBWAhoYl2xpZhyKeNRMoFxhW7hmaDfD8jycwCPCJ316/z9BTQ2KLaatN8A9vn
-	 opsS3CNcZhKshFtLjhsxgXsLVAf9KRz1Rv3Pzso9R7Z0VeYw3O+Lnq+km42F892jHOpNG
-	 71ZQL4ieYyG/ElxSqSI+SjT2rSNCU/8tdDnK3BwmxqsU4Cm3Zmk53eLkCY9T0GOqQ6A==
+	t=1797499722;
+	b=1e9bgq9sGUraNdhCo6lc6z2qoPrJ/Q0DEp4HHwfvQXS5YmIEf9SJlwTEnO1mV7Zs73/t
+	 uKDasRwnoyj+23oALbXbddnXiWljs6dyQa+Y1hjRUmzQABFbPxKyRoT3k4J/BAFau3T//
+	 8nNa1hnJ1qZl0pjCG3kEYUSS5V7tuhhmGymqQOLjxP3n01Ou8ulCpwH+nhvZ1uMBxZdx2
+	 RG6AQRB9WiVcn3zj2F4naGXyM/msqX84Z0WpZbMNjIugqNzWzte/87KBgIt232JnNKSaD
+	 BrrIq5/JF8DrDXUEKNyWhVZgfne2XYS14uTwBesQoO65A2i8oP0XPIiApS9MbFhUQdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499632;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9XFsl0BYMOQ8wlNxfVwNHisAyua+EigeI5FWHUGph1g=;
-	b=CrjWsvi3IKBYyKJ+jmMur39NaLCQCJAHO6b6ejzU1zua6CpNnRWN6XNlK8ZlLmOhS8H3
-	 RIXQ/10Iuud5gnZFizfYgnEvKe3pl+AYRqm8SK5/LJ9+wLbTVqXw6w8SQImQ+1fp1E6yQ
-	 Ya/2g3xH4QgHd5ed8fg7LfMhhRo8t2a52m6Tyxddi35MTTVjoIFifS/WV5f7fAkarpxQz
-	 8Ws00/uK6B5YrUE1aPJD6rpuWUZ9dZgyH1EzUigWTRdOBrxSMajrN4jMl+LJ+ktrca3SL
-	 ph8QOpli4GGUKvYnEppwE7Y7oVN+xQ3YA0bEK+ds7f0QTZnav0YFarB0jio/H1HFC6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499722;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=aU5jaTb9/Y1iFSzMIEJJxgf/l1jHRI9vantIc/4qihs=;
+	b=v9xdAmEx82ZEVcRw0qrbp+0w6zwuyqV7dOqxXaRGyVgJ/vBq8DbQ5TbGE0+3d088+6o3
+	 PZoyNOX34EyqWzHNvJEhum+uT3ZbUE8E0Yh863Ca+03gfeHU6MzSriZtLvHtoPxmZGXfR
+	 BtFcE0vCO7NsT9LLgbtpdnai5DgasIdMAkuR9H/noKnCcz+9ToO0peI0cxGIgu9EpbLnw
+	 QmGgbpOAQ5VfXpNAuZNs2PvNu36bRuEOye64Ro5T/xzHdWgm+ZXACMIDURSzQMu4toZng
+	 24tFgXBxyeE8o6HEXqpTLKDRaWw1alSWvH9MjyFT9s21hoWL7t3FK369sBXXuY6/Muw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm3 header.b=kqi8gQ96;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O+ruXuPt;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NslEQ6vU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6583606A32C
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:27:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6583606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B73E606A69E
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:28:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm3 header.b=kqi8gQ96;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O+ruXuPt
-Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
-	by mailfout.phl.internal (Postfix) with ESMTP id 07481EC0237
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 04:27:11 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-07.internal (MEProxy); Thu, 17 Dec 2026 04:27:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1797499630; x=1797586030; bh=9XFsl0BYMO
-	Q8wlNxfVwNHisAyua+EigeI5FWHUGph1g=; b=kqi8gQ96JO/jrXEeNamtD+mVdB
-	rTtwch2RTJ1AXufagVWgFWM7FFfhJRbrODT7nb79S6ueHt3yfTMtSn4OgYysJyAU
-	uwurD2/b9aGlDrv7Bw8NQ7xZtDM/8Xuk84rur5scVmC+SjwrOBsZ2ZinQzL7YW+7
-	gTLEzYhNNj/6TdPirmN2cJaq4l8/1dH7yOUmcQ+0ns6TGNm/69V8ZiNSotd/207A
-	qYNZ25oHY4dMbg5DC+j/+qRpfCkIKL08fwpSLqv9vPWD0qZC/LwA0h4gp8NUglrt
-	kKGu2p7aNyLEDWJTcXU3d8zf/VNfSleB1MKRt29ur0atNlxeQmwluc87PWkg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797499630; x=1797586030; bh=9XFsl0BYMOQ8wlNxfVwNHisAyua+EigeI5F
-	WHUGph1g=; b=O+ruXuPtd+/E/5TDqKYY/ole2D653DBDmaIbjZ1oTR1GaSTyc7g
-	NZAE7jhCkdaoX8P5k16Tf9XxaezXiG1Ej24wq86KhA14yE40f5cnSQXZxIQNcBGY
-	OrnlSXEoe6oNY3Tm9Ru372nvORC6081MDR6eQOFS+eOA+SeaGb0jke2b3TR9ogma
-	r3CA5xfC462pgqUXuWEElnbwyyntmXI6x+qpsPmvEnX8abuaxq2OOzXkFDh0mR8Q
-	Q091SaMb4+Zrpp88YRzS2stZZRLYmmertNbdw6JJcazQW0fBmxrPSJF1h8PCh806
-	kpiMWg7pXoK33MIXa5hovPxTvwwy6JKXxbA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797499630; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=; rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:IUThI0gFi50l5nJE7dKuAt7P0UJ9MVH9XkXIIJdph+2BmUO
-	a6cJ1qoYhzIATYL0Yb5SkiRVVsbtH/9QIr7EtBpUeYBApO6CkDsInvgW1zeSR3Az
-	PUq5wdxVl/pcfKecvfOR4K5A8JM6C5yDD3lwwz1AeDL5QwjnBUQg25wqKx9CFt+B
-	7D66ZKq0Cnva4HxNIX0jU0CM3gp4814Xtih5cC2pJlfsviS13PkgU8cvADhp4gWu
-	N2k21FeYg+yCu55UDW7mHQoYPJXfmkU0coL02ZLVUvjdOAV5ulQx/BdcnxQ3BrJ3
-	vmsfyaU8w5+W6rgYA4ZkF0RI8Uh4gDJXWgK2COA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:A/PpszdVoDFzV0ijkxGSNtzKK020vj+neGqKY+Lq6wk=:RLZnUbdMZYdzS6kGC8e/qYG1NjcHPUURmPdbyvRCiTQ=;
-X-ME-Sender: <xms:7qoja-aENpf2X3bmwkinEHXS5CCNn_tbuMnGObyvDlw3Z2FKCYN9Zg>
-    <xme:7qoja-yiZek52C1tT_5wnr8RsGkZ9k4c3HITz36nabMn5j36bfPoa-2AWd895nBu5
-    E643RfK5Q5S_RCQZZZfOBity8thw-37bmJyXi7NnGxzF4eCcR8_R9Ge>
-X-ME-Received: <xmr:7qojayd3qEzu6sX5YFQ84wV-5rkN-sZZ2d7GlFn4FervrqpXhDZ7wOpvJFCDb6u2bjCsxcOpR7gOvBmYHW4YYXs-kTAeZqrPGQ>
-X-ME-Proxy-Cause: dmFkZTFjhLuxM+EMOC7Ah/rNXPg24VxiR4wNTkaAdIrSXtxg9itmsoCJJOB7NDYDAyPRup
-    cHZanKZJ883/BxrBJt8CQM6lztXlQBCufdOdeijoI4EH5ktEHanupwLNuHP049am8xfq+4
-    NZiQqDPFogcvf8b6pm+4/eN4sOPwK/48uYnq6/JnJiVapHcnkB+YB/bLM4fZBJt1cCnSzD
-    kOM5Cr2/YJXH9LLX6lZJprJvADi15I1cVv1WoX9xXMc0mQXwQzSQ9j217sXQx1vniCfyKA
-    fufn8f1sWLZiGvhLv4BgjZXJ4zKTltG2mdLgsvk8LzVbVFaOp0cCZVEdqvlEPF7yCl92fz
-    8Qr+9NpKenJUcj0yiyFIBFZAtgR8KL6LHFFTdq6G94XEEtw/gEsyvF5ZC5ATBtmuJ7gGwd
-    zn+trWlweBCNj9wXA9ouyn9qmeRIxK/ekYF0A2VWf/FRLwN7FE8VuESsz0yPXl8GcJ2xzS
-    eSCOPVAsxBmWMi8CjsB55h2SZn5/TfOycybzJECbY39jlxHoapWCnKflxlVgy4cPtCHh8s
-    efnfQlajo4M5jWRa3ziHJg0DpxVgTFPQl1hzkmHZ8N42ep76VskKNJ7yP0E1G6sCd5r4sA
-    qYAkscx60ZC/7/ZLQ2gGHL+v8eizHxbSXmbnsUjr33m1FcOHAeihlAS4D9+Q
-X-ME-Proxy: <xmx:7qoja76HNjIJEJG40SLHQNBSZwpUEVyB590LjzG0MILdwAESBrexZg>
-    <xmx:7qoja_IFzai7IyFqKHnByQ_QCzq69q-7a1pt99425ou3omsJfYOukQ>
-    <xmx:7qoja7w3CWG7xUdsIISIxkUY8C2sNekfDVZVs4esm4OqcCO34yC7ZQ>
-    <xmx:7qoja_J1NPlvIzujc_171_uNQvZwjjCNlHgp-wDBpCkMfFQMuxWO-w>
-    <xmx:7qojawiyMeUtdXNXXs3x5QbgDFtmMw9jSPVZrPK9IDzknY6SgzJWVKUU>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 04:27:10 -0500 (EST)
-Date: Thu, 17 Dec 2026 10:27:08 +0100
-From: Janne Grunau <j@jannau.net>
-To: Willem de Bruijn <willemb@google.com>
-Cc: Sukhdeep Singh <sukhdeeps@marvell.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v5 2/3] net: atlantic: AQC113: Limit multicast filters to
- available slots
-Message-ID: <20261217092708.GA1489325@robin.jannau.net>
-References: <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-0-0eba42c741ed@jannau.net>
- <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-2-0eba42c741ed@jannau.net>
- <willemb.1ba18a3e937e2@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NslEQ6vU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1852F1F0156A
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:28:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797499722;
+	bh=aU5jaTb9/Y1iFSzMIEJJxgf/l1jHRI9vantIc/4qihs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=NslEQ6vUOrtLpTlmcAaEtdxEe8UxRC+IBYxN8V028MHU+y/JrP37dusv82B+FZNtQ
+	 Wle12nu7BqtnGd5DR2jcTXBwp7eAmkg3yUhcugtrVZtcBzchnBb01cuuwb5ZjD7n6M
+	 SMcJgGBH6fi/jlmWKRrKJv71Y3kYTM++ZMn/cpx3KVfxnsCmIwr5pHws/3Jh+6uSGE
+	 XIuMkoeppJrFwttgl34cLVkCAFtQiN/d7I0NclpGpEuiDgeIppD3tKaqr1vNTJr2nH
+	 7YzlnnGqvdoz1EYj+SVPxTMVo6pqyNgR5PmYFCYlTd2baCKRvThCETx9KUIuTzc0f3
+	 ebZ0HzpH8iDOg==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c525b413cceso101900766b.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 01:28:42 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHfraGFoY0S1XeSQJ6AVjIYNCYocUlrN6uCTjaaJ+lGeqMFkuY6vmTvnNpfuMz7cxB22naVSME=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHU4qbpRyYF31FV4XEdGh+RsRlRkM39Rb9/UNEQQBiH8DXI/wuw
+	tpczUT4I9C/MV3ZYZ85Xhn4gIUdQrgbJQi7gqyF0OppjljlFw2hodeYJjwMBIua9iO8P2+DIbQ2
+	hfQ7cPlPX3jhRe1qET5DIOyuwztNJNfs=
+X-Received: by 2002:a17:906:794d:b0:c51:f967:649c with SMTP id
+ a640c23a62f3a-c56a35a353bmr83743566b.8.1797499720643; Thu, 17 Dec 2026
+ 01:28:40 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -128,71 +59,340 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <willemb.1ba18a3e937e2@google.com>
+References: <20261206110441.7802-1-shyliuli@aosc.io>
+In-Reply-To: <20261206110441.7802-1-shyliuli@aosc.io>
+From: Huacai Chen <chenhuacai@kernel.org>
+Date: Thu, 17 Dec 2026 17:28:27 +0800
+X-Gmail-Original-Message-ID: <CAAhV-H6YHrLQne-VRge_Y+rtMpE7muaBg-3zizZC7a2fZV2j9Q@mail.gmail.com>
+X-Gm-Features: Aa3M54rUL9DSOKpWuNWgX2AJVaxT5H966zmDmkrBaoNKZf4Y9iV-tPi3amwaDvk
+Message-ID: <CAAhV-H6YHrLQne-VRge_Y+rtMpE7muaBg-3zizZC7a2fZV2j9Q@mail.gmail.com>
+Subject: Re: [PATCH] LoongArch: Avoid livelock when saving sctx_info in signal frame
+To: Haoyu Sun <shyliuli@aosc.io>
+Cc: WANG Xuerui <kernel@xen0n.name>, loongarch@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 09:30:30PM -0500, Willem de Bruijn wrote:
-> Janne Grunau wrote:
-> > Since commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART,
-> > L2 filter slot, MAC address") hw_atl2_hw_multicast_list_set() uses L2
-> > filter slots based on the firmware-assigned L2 filter base index.
-> > On Apple silicon systems with AQC113 the firmware returns
-> > `l2_filters_base_index = 9` and `l2_filter_count = 29` which is
-> > less than AQ_HW_MULTICAST_ADDRESS_MAX (32).
-> > Add a new `struct aq_hw_ops` function pointer
-> > hw_get_multicast_address_max to query the number of available L2 filter
-> > slots. hw_atl_a0 and hw_atl_b0 will return AQ_HW_MULTICAST_ADDRESS_MAX
-> > and hw_atl2 may return a smaller value based on l2_filter_count..
-> > aq_nic_set_multicast_list() uses the number of available L2 filter slots
-> > to configure the packet filter to IFF_PROMISC and/or IFF_ALLMULTI based
-> > on the number of unicast and multicast addresses.
-> > 
-> > Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Janne Grunau <j@jannau.net>
-> > ---
-> >  drivers/net/ethernet/aquantia/atlantic/aq_hw.h            |  2 ++
-> >  drivers/net/ethernet/aquantia/atlantic/aq_nic.c           |  9 ++++++---
-> >  drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c |  7 +++++++
-> >  drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c |  7 +++++++
-> >  drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c  | 11 ++++++++++-
-> >  5 files changed, 32 insertions(+), 4 deletions(-)
-> > 
-> > diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
-> > index 338c956ad1f7..98b37d025e67 100644
-> > --- a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
-> > +++ b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
-> > @@ -374,6 +374,8 @@ struct aq_hw_ops {
-> >  
-> >  	int (*hw_read_module_eeprom)(struct aq_hw_s *self, u8 dev_addr,
-> >  				     u8 reg_start_addr, int len, u8 *data);
-> > +
-> > +	unsigned int (*hw_get_multicast_address_max)(struct aq_hw_s *self);
-> >  };
-> >  
-> >  struct aq_fw_ops {
-> > diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
-> > index 42e0fe9248f2..8ef54be36037 100644
-> > --- a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
-> > +++ b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
-> > @@ -976,11 +976,14 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
-> >  	struct aq_nic_cfg_s *cfg = &self->aq_nic_cfg;
-> >  	unsigned int packet_filter = ndev->flags;
-> >  	struct netdev_hw_addr *ha = NULL;
-> > +	unsigned int mc_address_max;
-> >  	unsigned int i = 0U;
-> >  	int err = 0;
-> >  
-> > +	mc_address_max = hw_ops->hw_get_multicast_address_max(self->aq_hw);
-> > +
-> 
-> Does this have to be a callback, or can this just be a branch here for the
-> atl2 case?
+Applied, thanks.
 
-From the driver design it can't be a branch as the information is in
-struct hw_atl2_priv only used within hw_atl2 subdirectory. It would be
-possible add a field to struct aq_hw_s and set it in the hw_reset ops.
-I'll update to that for v6.
+Huacai
 
-Janne
+On Sun, Dec 6, 2026 at 7:05=E2=80=AFPM Haoyu Sun <shyliuli@aosc.io> wrote:
+>
+> In a LoongArch signal frame, each optional extended context (FPU, LSX,
+> LASX, and LBT) is laid out with a 16-byte sctx_info header immediately
+> preceding the context body:
+>
+> struct extended_context {
+>   // unwritable page!
+>   struct sctx_info info;
+>   // --- page boundary ---
+>   struct {fpu,lsx,lasx,lbt}_context ctx;
+> }
+>
+> Currently, protected_save_{fpu,lsx,lasx,lbt}_context() write info->magic
+> and info->size inside the while (1) retry loop, after unlocking FPU/LBT
+> ownership. When a page boundary falls between info and ctx, with info
+> on an unwritable page and ctx on a writable page, saving ctx succeeds,
+> __put_user() to info->magic fails with -EFAULT, and then the retry path
+> only probes ctx on the writable page. That probe succeeds and resets
+> err to 0, causing an infinite livelock in kernel mode.
+>
+> While one could also touch info in the retry path, the retry loop only
+> exists because saving the hardware context runs inside
+> lock_{fpu,lbt}_owner() with page faults disabled, so resolvable faults
+> such as COW cannot be handled inline. Writing sctx_info, however, runs
+> with page faults enabled: resolvable faults are handled transparently
+> by do_page_fault(), so an -EFAULT here is already unrecoverable and
+> should never be retried. Move the __put_user() calls for info->magic
+> and info->size before the while (1) loop and return immediately
+> on error.
+>
+> Found with a signal frame page-boundary scanner while investigating
+> related LBT signal frame fault-handling issues:
+> https://lore.kernel.org/loongarch/20261129122728.48472-1-shyliuli@aosc.io=
+/
+>
+> I tested this patch on Loongson-3B6000 (bare metal and KVM).
+>
+> Antigravity assisted with writing the reproducer and translating this
+> commit message.
+>
+> Fixes: b74baf4ad05b ("LoongArch: Add signal handling support")
+> Fixes: 616500232e63 ("LoongArch: Add vector extensions support")
+> Fixes: bd3c5798484a ("LoongArch: Add Loongson Binary Translation (LBT) ex=
+tension support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Haoyu Sun <shyliuli@aosc.io>
+> ---
+> Based on top of the LBT signal frame fault handling series [1] (already
+> applied). The scanner below sweeps signal-frame page boundaries across
+> all save and restore paths.
+>
+> Tested together with [1] on mainline on Loongson-3B6000 (bare metal and
+> KVM): all four modes complete cleanly with other=3D0 and hang=3D0. Note t=
+hat
+> if you run this scanner with only this patch applied (without [1]),
+> save_lo passes cleanly, while save_hi will still hit the kernel oops in
+> _save_ftop_context() fixed by [1], which is expected.
+>
+> [1] https://lore.kernel.org/loongarch/20261129122728.48472-1-shyliuli@aos=
+c.io/
+>
+> Reproducer (scan_sigreturn.c):
+>
+>   #define _GNU_SOURCE
+>   #include <errno.h>
+>   #include <signal.h>
+>   #include <stdint.h>
+>   #include <stdio.h>
+>   #include <stdlib.h>
+>   #include <string.h>
+>   #include <sys/mman.h>
+>   #include <sys/prctl.h>
+>   #include <sys/syscall.h>
+>   #include <sys/wait.h>
+>   #include <unistd.h>
+>
+>   void *g_prot_addr;
+>   size_t g_pgsz;
+>
+>   /*
+>    * if (g_prot_addr !=3D NULL)
+>    *     mprotect(g_prot_addr, g_pgsz, PROT_NONE);  // syscall 226
+>    * rt_sigreturn();                                // syscall 139
+>    */
+>   extern void raw_handler(int sig);
+>   __asm__(".text\n"
+>           ".globl raw_handler\n"
+>           "raw_handler:\n"
+>           "  la.local $t0, g_prot_addr\n"
+>           "  ld.d     $a0, $t0, 0\n"
+>           "  beqz     $a0, 1f\n"
+>           "  la.local $t0, g_pgsz\n"
+>           "  ld.d     $a1, $t0, 0\n"
+>           "  ori      $a2, $zero, 0\n"
+>           "  ori      $a7, $zero, 226\n"
+>           "  syscall  0\n"
+>           "1:\n"
+>           "  ori      $a7, $zero, 139\n"
+>           "  syscall  0\n");
+>
+>   static void run_one(int mode, size_t off)
+>   {
+>       /*
+>        * Disable coredumps for expected SIGSEGV children so systemd-cored=
+ump
+>        * does not slow them down and cause false-positive hang timeouts.
+>        */
+>       prctl(PR_SET_DUMPABLE, 0);
+>       g_pgsz =3D (size_t)sysconf(_SC_PAGESIZE);
+>       char *base =3D mmap(NULL, 2 * g_pgsz, PROT_READ | PROT_WRITE,
+>                         MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+>       if (base =3D=3D MAP_FAILED)
+>           _exit(99);
+>       memset(base, 0x41, 2 * g_pgsz);
+>
+>       if (mode =3D=3D 2) {
+>           if (mprotect(base + g_pgsz, g_pgsz, PROT_NONE) !=3D 0)
+>               _exit(98);
+>           g_prot_addr =3D NULL;
+>       } else if (mode =3D=3D 3) {
+>           if (mprotect(base, g_pgsz, PROT_NONE) !=3D 0)
+>               _exit(98);
+>           g_prot_addr =3D NULL;
+>       } else if (mode =3D=3D 0) {
+>           g_prot_addr =3D base;
+>       } else {
+>           g_prot_addr =3D base + g_pgsz;
+>       }
+>
+>       stack_t ss =3D { .ss_sp =3D base, .ss_size =3D g_pgsz + off, .ss_fl=
+ags =3D 0 };
+>       if (sigaltstack(&ss, NULL) !=3D 0)
+>           _exit(97);
+>
+>       struct sigaction sa =3D { 0 };
+>       sa.sa_handler =3D raw_handler;
+>       sa.sa_flags =3D SA_ONSTACK | SA_SIGINFO;
+>       if (sigaction(SIGUSR1, &sa, NULL) !=3D 0)
+>           _exit(96);
+>
+>       /* Activate FPU, LASX, and LBT state */
+>       __asm__ volatile("movgr2fr.d $f0, $zero\n"
+>                        "xvldi      $xr0, 0\n"
+>                        "movgr2scr  $scr0, $zero\n");
+>
+>       raise(SIGUSR1);
+>       _exit(0);
+>   }
+>
+>   int main(void)
+>   {
+>       setvbuf(stdout, NULL, _IONBF, 0);
+>       size_t pgsz =3D (size_t)sysconf(_SC_PAGESIZE);
+>       const char *names[4] =3D { "restore_lo", "restore_hi", "save_hi", "=
+save_lo" };
+>       printf("Page size: %zu bytes\n", pgsz);
+>
+>       for (int mode =3D 0; mode < 4; mode++) {
+>           int n_ok =3D 0, n_segv =3D 0, n_other =3D 0, n_hang =3D 0;
+>           printf("=3D=3D=3D mode: %s =3D=3D=3D\n", names[mode]);
+>           for (size_t off =3D 16; off <=3D 2048; off +=3D 16) {
+>               pid_t pid =3D fork();
+>               if (pid =3D=3D 0)
+>                   run_one(mode, off);
+>               int status =3D 0, waited =3D 0;
+>               for (int i =3D 0; i < 50; i++) {
+>                   if (waitpid(pid, &status, WNOHANG) =3D=3D pid) {
+>                       waited =3D 1;
+>                       break;
+>                   }
+>                   usleep(10000);
+>               }
+>               if (!waited) {
+>                   n_hang++;
+>                   printf("[%s] off=3D%4zu: HANG/LIVELOCK!\n", names[mode]=
+, off);
+>                   kill(pid, SIGKILL);
+>                   usleep(50000);
+>                   waitpid(pid, &status, WNOHANG);
+>               } else if (WIFSIGNALED(status)) {
+>                   int s =3D WTERMSIG(status);
+>                   if (s =3D=3D SIGSEGV)
+>                       n_segv++;
+>                   else {
+>                       n_other++;
+>                       printf("[%s] off=3D%4zu: sig=3D%d\n", names[mode], =
+off, s);
+>                   }
+>               } else if (WIFEXITED(status) && WEXITSTATUS(status) !=3D 0)=
+ {
+>                   n_other++;
+>                   printf("[%s] off=3D%4zu: exit=3D%d\n", names[mode], off=
+,
+>                          WEXITSTATUS(status));
+>               } else {
+>                   n_ok++;
+>               }
+>           }
+>           printf("[%s] summary: ok=3D%d segv=3D%d other=3D%d hang=3D%d\n"=
+,
+>                  names[mode], n_ok, n_segv, n_other, n_hang);
+>       }
+>       printf("DONE\n");
+>       return 0;
+>   }
+>
+>  arch/loongarch/kernel/signal.c | 36 +++++++++++++++++++---------------
+>  1 file changed, 20 insertions(+), 16 deletions(-)
+>
+> diff --git a/arch/loongarch/kernel/signal.c b/arch/loongarch/kernel/signa=
+l.c
+> index 57231a4d580d..843607173935 100644
+> --- a/arch/loongarch/kernel/signal.c
+> +++ b/arch/loongarch/kernel/signal.c
+> @@ -373,6 +373,11 @@ static int protected_save_fpu_context(struct extctx_=
+layout *extctx)
+>         uint64_t __user *fcc    =3D &fpu_ctx->fcc;
+>         uint32_t __user *fcsr   =3D &fpu_ctx->fcsr;
+>
+> +       err |=3D __put_user(FPU_CTX_MAGIC, &info->magic);
+> +       err |=3D __put_user(extctx->fpu.size, &info->size);
+> +       if (err)
+> +               return err;
+> +
+>         while (1) {
+>                 lock_fpu_owner();
+>                 if (is_fpu_owner())
+> @@ -380,10 +385,6 @@ static int protected_save_fpu_context(struct extctx_=
+layout *extctx)
+>                 else
+>                         err =3D copy_fpu_to_sigcontext(fpu_ctx);
+>                 unlock_fpu_owner();
+> -
+> -               err |=3D __put_user(FPU_CTX_MAGIC, &info->magic);
+> -               err |=3D __put_user(extctx->fpu.size, &info->size);
+> -
+>                 if (likely(!err))
+>                         break;
+>                 /* Touch the FPU context and try again */
+> @@ -442,6 +443,11 @@ static int protected_save_lsx_context(struct extctx_=
+layout *extctx)
+>         uint64_t __user *fcc    =3D &lsx_ctx->fcc;
+>         uint32_t __user *fcsr   =3D &lsx_ctx->fcsr;
+>
+> +       err |=3D __put_user(LSX_CTX_MAGIC, &info->magic);
+> +       err |=3D __put_user(extctx->lsx.size, &info->size);
+> +       if (err)
+> +               return err;
+> +
+>         while (1) {
+>                 lock_fpu_owner();
+>                 if (is_lsx_enabled())
+> @@ -452,10 +458,6 @@ static int protected_save_lsx_context(struct extctx_=
+layout *extctx)
+>                         err =3D copy_lsx_to_sigcontext(lsx_ctx);
+>                 }
+>                 unlock_fpu_owner();
+> -
+> -               err |=3D __put_user(LSX_CTX_MAGIC, &info->magic);
+> -               err |=3D __put_user(extctx->lsx.size, &info->size);
+> -
+>                 if (likely(!err))
+>                         break;
+>                 /* Touch the LSX context and try again */
+> @@ -518,6 +520,11 @@ static int protected_save_lasx_context(struct extctx=
+_layout *extctx)
+>         uint64_t __user *fcc    =3D &lasx_ctx->fcc;
+>         uint32_t __user *fcsr   =3D &lasx_ctx->fcsr;
+>
+> +       err |=3D __put_user(LASX_CTX_MAGIC, &info->magic);
+> +       err |=3D __put_user(extctx->lasx.size, &info->size);
+> +       if (err)
+> +               return err;
+> +
+>         while (1) {
+>                 lock_fpu_owner();
+>                 if (is_lasx_enabled())
+> @@ -530,10 +537,6 @@ static int protected_save_lasx_context(struct extctx=
+_layout *extctx)
+>                         err =3D copy_lasx_to_sigcontext(lasx_ctx);
+>                 }
+>                 unlock_fpu_owner();
+> -
+> -               err |=3D __put_user(LASX_CTX_MAGIC, &info->magic);
+> -               err |=3D __put_user(extctx->lasx.size, &info->size);
+> -
+>                 if (likely(!err))
+>                         break;
+>                 /* Touch the LASX context and try again */
+> @@ -599,6 +602,11 @@ static int protected_save_lbt_context(struct extctx_=
+layout *extctx)
+>         uint64_t __user *regs   =3D (uint64_t *)&lbt_ctx->regs;
+>         uint32_t __user *ftop   =3D &lbt_ctx->ftop;
+>
+> +       err |=3D __put_user(LBT_CTX_MAGIC, &info->magic);
+> +       err |=3D __put_user(extctx->lbt.size, &info->size);
+> +       if (err)
+> +               return err;
+> +
+>         while (1) {
+>                 lock_lbt_owner();
+>                 if (is_lbt_owner())
+> @@ -610,10 +618,6 @@ static int protected_save_lbt_context(struct extctx_=
+layout *extctx)
+>                 else
+>                         err |=3D copy_ftop_to_sigcontext(lbt_ctx);
+>                 unlock_lbt_owner();
+> -
+> -               err |=3D __put_user(LBT_CTX_MAGIC, &info->magic);
+> -               err |=3D __put_user(extctx->lbt.size, &info->size);
+> -
+>                 if (likely(!err))
+>                         break;
+>                 /* Touch the LBT context and try again */
+> --
+> 2.56.0
+>
+>
