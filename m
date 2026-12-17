@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524300;
-	b=nnhYHOCUHR5pC6KMpWlJAWJ1OxMpyxAH4kZH9goaUk+m4M8NvVPnmDTwW/dVgVsXzgja
-	 ftD5mrD9p2s2J0K5pLXn6l0ct99KNWc8TzOP8cM/TvYpbcGy+d6mnDH8Soq4MFev9hG9W
-	 d4n1FXlLCWMkEYsEOtvqvYF69E/dP6GvcTY2mehFnqexg0Fk0YhoS7aq1z4BJcOTJSpHp
-	 OLnyOGTFvzipjpNCMne8FSdQBBnDyAKt1LN7d4zWS8bZKwZgGWpRse23wLEcNl0MMq/lc
-	 KNJKVi83+HBZt7RH4o3QiccKANL+agI1UnnyM5rwzuUbP3Ooyy4OjkeC4NYSB0nj47g==
+	t=1797524305;
+	b=ITfBEz0jEkCwta/s/NVbo9t/pBUvp4qLn2f4kJViQKKjV3p1forc/vwFT6jezQ5LGThT
+	 /aLheIugWY5l3Fd7movH3ZRnPk2HuND/6fACznJzEANXiFw685mEJ+eFFomRpocoqqGJW
+	 0y5tNbo7cTdSydWiez5gYC9mpUX+8At1iWOLITKYJ/xZpiXZAFohMiEdnxdxXZu/cz7vl
+	 BjFg9fmckPYK55lsnwT36+12Bul0t+Bd5Ca2kmV8ZJmB9LZdtGPtyVWypgliVh5w3FbIK
+	 lAJCFAm+LI7GxC/hCrmL8mCfx2sgSAsc8TbKKCD+PM3SCw+gnu/CoHSU0FcgA0LGyEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524300;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4DFGKt2d5vS+UHSlEgFoi1fL/hyP0EGQ1LmrHMDDW2s=;
-	b=2boMNRn3Y1n0kC8HPvYn5jIOKMOO3b6mnFHAQcBGQzx8+nVSBVMCHemLwYkejqwLX1/E
-	 dBoqAyFNh+/4z0H0LOkNvPt1auc+XaSX4OPlZeUSg8bbKhagS0F5RnvhKc+ahanKdyc8e
-	 RipQwiS9Ig7Zupn1TgryEczZHxzhDdL1gsECP9G5oDwSu+nVacvJkDtxR/CHis4RPuJCV
-	 ykDewmpkokZEgHPTWK1SCjvkKaKeSWeUCw/gk2CVvdxle9wJZ9KK5L+kWBu9qhgRPQ/N/
-	 RUVBKlOB5GQzQb3V31oPrCb2B5xRmu0FTlmch9zuGmhpLyqfUEee/F7MC4TgfLBrIeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524305;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=CdEURcKurPyNL1cQLlPYbDzosurcyFT7SDbNOV558kw=;
+	b=cjObYv4t09WtkT2k/NhXtTl5RN2wPdz/FF/M9RkbtP3ak6miUg++96xl70wAoDIupGyg
+	 PBCqJnesQX9FYF+4j+xOWV8yJ/rQD6w7Yf8sYC4VmmtvrgfrHlmBXH+IxlX/rfCovvVL3
+	 QhIIJlb2srj2lC9P5Bl7dE99QoRf+A8QuUzAr5v5LKDmpswqBB6OaajMZYp+f9gTFjiMr
+	 KiJdQfZ78/TzRif74oUMiXsatnCv6ldFUdkMnv63lxvYW1IWmXGHUGYNFFuVCXuNJoAkK
+	 sIVM91GNavvVsfv67UgDFLvdjRRIXNovmhqC8vP4DyWk/my4Zhh5sx4bI1wpFeoPsGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ERNCdVzj;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdlAjBeh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C2EA606A31D;
-	Thu, 17 Dec 2026 16:18:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C2EA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9F1A606A323
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:18:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=ERNCdVzj
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jqwtz1Pb9zlfq9x;
-	Thu, 17 Dec 2026 16:18:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797524293; x=1800116294; bh=4DFGKt2d5vS+UHSlEgFoi1fL
-	/hyP0EGQ1LmrHMDDW2s=; b=ERNCdVzjCA7KSB/ezWje6lPvQGyd5rcKACmYeLi9
-	CtSkCCfqPFO1ZPhAaEgyLM6j2kM6akcloIor6i/Vj804aAUpBqGxme7QwWDvlzV9
-	JIXTYRW0OQIBoPOpFmJVJAnaOuxUKRI2U3TPfxpmZ/6S0OjcabbZ+3SdWfJ34CBO
-	I+6OMw6I9JzCvFYY0iFHy5FGdmNcVsGPHfqog/6tRc5U7VJxrVMEGbAatzUr/OnN
-	/hLXO3VVs1uU/KYmuBW5Ha6N6jOirDX/SebF4pb1VZf3RVHXeXPJEJiuUEXGY5gU
-	F1XISydtDLMk5RazsXk+uLdkqsBIoTcabNWJ3gKeuGAXiw==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id iOJa7I-1Gp7z; Thu, 17 Dec 2026 16:18:13 +0000 (UTC)
-Received: from [IPV6:2a00:79e0:2ed2:d:1926:44f4:594:6e36] (unknown [104.135.182.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jqwtr6FxTzlfdfg;
-	Thu, 17 Dec 2026 16:18:12 +0000 (UTC)
-Message-ID: <4892fd2d-f7bc-4e07-9144-62dd027ba6fd@acm.org>
-Date: Thu, 17 Dec 2026 08:18:12 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JdlAjBeh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA91A1F000DA;
+	Thu, 17 Dec 2026 16:18:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797524305;
+	bh=CdEURcKurPyNL1cQLlPYbDzosurcyFT7SDbNOV558kw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=JdlAjBehv8l3VTbf6Qvsg/VM5JazXPctpvSyQm79gt+NuXsrL2SJlzvcNK+UoGNjm
+	 j2xdze7k34C9JTeEpLx3sFmGO9j1QY7EUAxxjvQUIrDhDf+DopZJFCVFoPsUKLsIjK
+	 Y0lbePNgGe7qbcqX5S25UP2anD1J1pS9PynZh13oGoGc3UjUtAKmwV+z7vVXXDD9z5
+	 b1shVQeS8iP+WoN9pFL1rh2b73U1XDDp0hvk5yXSh0uF+PtkjchR93Vz3Kqz9U7kBA
+	 hoL7Mk/pU+AWJBQG/79yohxXwW/OsOPhZIhcj2r9ke/cs1eVege/9bC72Fnn1PY0UK
+	 WhFlB0rojvKoA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Cosmin Tanislav <demonsingur@gmail.com>,
+	Cosmin Tanislav <cosmin.tanislav@analog.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y 1/2] watchdog: dw_wdt: stop on reboot
+Date: Thu, 17 Dec 2026 11:18:22 -0500
+Message-ID: <20261217161809.3315142-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121641-detonate-tanning-2369@gregkh>
+References: <2026121641-detonate-tanning-2369@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -70,90 +61,44 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/5] scsi: ufs: core: Fix clock gating suspend hold
- accounting
-To: Po-Wen Kao <powenkao@google.com>, linux-scsi@vger.kernel.org
-Cc: Konstantin Vyshetsky <vkon@google.com>,
- Randall Huang <huangrandall@google.com>,
- Alim Akhtar <alim.akhtar@samsung.com>, Bean Huo <beanhuo@micron.com>,
- Stanley Jhu <stanleyjhu@google.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, stable@vger.kernel.org,
- Peter Wang <peter.wang@mediatek.com>, Can Guo <can.guo@oss.qualcomm.com>,
- John Garry <john.garry@linux.dev>, Hyeoncheol Jeong
- <hyenc.jeong@samsung.com>, Brian Norris <briannorris@chromium.org>,
- open list <linux-kernel@vger.kernel.org>
-References: <cover.1797408126.git.powenkao@google.com>
- <e689d3854ffcda0c2cb4bf905ef707d73a69ce05.1797408126.git.powenkao@google.com>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <e689d3854ffcda0c2cb4bf905ef707d73a69ce05.1797408126.git.powenkao@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/17/26 12:47 AM, Brian Kao wrote:
- > Two bugs break clk_gating.is_suspended and active_reqs accounting:
+From: Cosmin Tanislav <demonsingur@gmail.com>
 
-Please split this into two patches (one change per patch):
-1. Drop the obsolete unlocked clk_gating.is_suspended toggle from
-    ufshcd_ungate_work().
-2. Add ufshcd_clk_gating_suspend() and ufshcd_clk_gating_resume() to
-    keep active_reqs balanced across PM failures and recovery.
+[ Upstream commit 7bfd2747d3ec2c400857084527448c172a720d2a ]
 
-Also, in the second patch, please mention the runtime dependency on
-patch 3: removing `hba->clk_gating.is_suspended = true` from the start
-of __ufshcd_wl_suspend() relies on patch 3's early return in
-ufshcd_hold() so that a vops_suspend(POST_CHANGE) callback calling
-ufshcd_hold() while the link is in hibern8 does not spin forever (the
-case fixed by commit 93b6c5db0602 ("scsi: ufs: Fix possible infinite
-loop in ufshcd_hold")).
+HW running watchdogs are just watchdogs that are enabled before the
+Linux driver is probed, usually by the bootloader (eg. U-Boot).
 
- > +static void ufshcd_clk_gating_suspend(struct ufs_hba *hba)
- > +{
- > +	if (!ufshcd_is_clkgating_allowed(hba) ||
- > +	    !hba->clk_gating.is_initialized)
- > +		return;
- > +
- > +	guard(spinlock_irqsave)(&hba->clk_gating.lock);
- > +	if (hba->clk_gating.is_suspended)
- > +		return;
- > +	hba->clk_gating.is_suspended = true;
- > +	hba->clk_gating.active_reqs++;
- > +}
+When the system is shutting down, the mechanism for keeping a HW running
+watchdog pinged is also stopped, but the watchdog itself is not stopped,
+causing a reset, and preventing the system from being shut down.
 
-Please add a brief comment (and optionally
-WARN_ON_ONCE(!hba->clk_gating.active_reqs)) noting that the caller must
-already hold a ufshcd_hold() reference, since this increments
-active_reqs without ungating clocks.
+Opt into stopping watchdogs on reboot.
 
- >  			hba->dev_info.b_rpm_dev_flush_capable = false;
- >  			cancel_delayed_work(&hba->rpm_dev_flush_recheck_work);
- >  		}
- > +		ufshcd_clk_gating_resume(hba);
- >  	}
+Signed-off-by: Cosmin Tanislav <cosmin.tanislav@analog.com>
+Reviewed-by: Guenter Roeck <linux@roeck-us.net>
+Link: https://lore.kernel.org/r/20221118150809.102505-1-cosmin.tanislav@analog.com
+Signed-off-by: Guenter Roeck <linux@roeck-us.net>
+Signed-off-by: Wim Van Sebroeck <wim@linux-watchdog.org>
+Stable-dep-of: 050604ae00f1 ("watchdog: dw_wdt: Stop ping worker on system suspend")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/watchdog/dw_wdt.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-This inherits the same lockless !pm_runtime_status_suspended() race as
-patch 1: before patch 5 disables W-LUN runtime PM, if a concurrent
-__ufshcd_wl_resume() is in RPM_RESUMING after hba->dev is activated,
-ufshcd_recover_pm_error() clears is_suspended and drops the suspend hold
-while the W-LUN is still resuming. If that resume fails, is_suspended is
-left false with the W-LUN still RPM_SUSPENDED; if EH drops its own hold
-first, gate_work can even run underneath __ufshcd_wl_resume().
+diff --git a/drivers/watchdog/dw_wdt.c b/drivers/watchdog/dw_wdt.c
+index e3e09dc38c655..9ad36a380d48a 100644
+--- a/drivers/watchdog/dw_wdt.c
++++ b/drivers/watchdog/dw_wdt.c
+@@ -665,6 +665,7 @@ static int dw_wdt_drv_probe(struct platform_device *pdev)
+ 	platform_set_drvdata(pdev, dw_wdt);
+ 
+ 	watchdog_set_restart_priority(wdd, 128);
++	watchdog_stop_on_reboot(wdd);
+ 
+ 	ret = watchdog_register_device(wdd);
+ 	if (ret)
+-- 
+2.53.0
 
-Note also that when patch 1 moves the b_rpm_dev_flush_capable cleanup
-behind !pm_runtime_set_active(wlun_dev), ufshcd_clk_gating_resume() must
-still run after a failed system resume where hba->is_sys_suspended was
-true while the W-LUN stayed RPM_ACTIVE (so pm_runtime_set_active() did
-not run), while staying skipped if the W-LUN remains RPM_SUSPENDED.
-Saving `was_sys_suspended = hba->is_sys_suspended` before clearing it
-and calling ufshcd_clk_gating_resume() when either
-pm_runtime_set_active(wlun_dev) succeeded or (was_sys_suspended &&
-wlun_is_active) -- checking wlun_dev->power.runtime_status == RPM_ACTIVE
-under wlun_dev->power.lock, since pm_runtime_active() also returns true
-when disable_depth > 0 -- handles both cases without matching
-RPM_RESUMING.
-
-Thanks,
-
-Bart.
