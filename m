@@ -1,51 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797517765;
-	b=u9GyUMmq5+gYEqSOGfbbhfnPyhrkiL93gMP/EdMWvNfaDqI5Q4+ADs3xbHX7fZV2zWg3
-	 rukhKYLX4Lh5SORizzstRbdZkuRm/pMs9O6xaep7gx2dv0zk0cTyyvln4ZDvHcCI8ZAEp
-	 lg5ml63mbw7uJ9x2RsFoTHGjfT7muE4kbCKYl5k8ci/UbiKAWBSJH6euM5ORRIfB94u1Q
-	 2U2zTbYrC6OlS3kBExjoLn/KWxNv/65FQGLmAiBKtvHPK4UMTfSZ5SFGyRLTkjSZLNVii
-	 vB6Riyo5xkbqmPEP/uIn7RPZWgEdSgX4nayedFHtNVqVMuVeyP/Y38vPZYOiZjmyH7w==
+	t=1797517812;
+	b=cslavxvcX7NW6AJp5JKJkTmkSiX9qG36W2xkBsEteiSdJL3PuOgmEZwphWxWYth+iq5p
+	 J6JI91TardWrQhzKPI8uJ0F0GbwuY6T5g0RC+LZva+ytCYoyEkKeFXySDQsR2pVsUxkhP
+	 paWhb6Wfgp7QE0uaxgPZKDkXpXbn30raPrX0z5pihDGWYGa+CKB+fNLzTmaQeMRpTa3KS
+	 Hd49FgKNTdBK+5HqNpgLulAqopfCyoHFJAZYjFJG3IfggrD9Nzbqrcf/TFUF4AuFLuGFw
+	 ZauZq3QnrT8rcC0Mw6wervbyZ6v3pZNlPH4fQEN+/9WcBd4t8C3/PqFpRABnf6C8Dbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797517765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797517812;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZasCb9nhskl69Wl58+PInlif0AshUVIbUJlHd0h3VH8=;
-	b=sHEqruMsf09ieaTGXHpNG9Jzk9GNDmsV5Io0ZIY16cPLQfbMCtJgj5bU/EE1T+s1WUR6
-	 bWy+QDtf0/CPC4XY6V3EifcfWafFpB6QeAzYcm/BrgEvUQK5Jix/YAqeqUsK9gjBsQ9ED
-	 WyrZq9oQFA/sPfy/b93WVcxNVRrAg4dZ78jCGxuvFYTqFHaAOzvRMHwoxp6ZDfLMhnhEV
-	 KdeJhKG5g5FN0XJd4hn4TX1E0psXYbmPLIATubxYbVup/Z0JcgTT3N59XepQENHsN0LL5
-	 TP/oQ4JMysmxnDYHTAQMlaDt4gAqVyEA46AEVn8YTanqTK0CudozIwUP8ScW5ilWfUw==
+	bh=jsL5PEItBrjsu92E2Tdd+X1r9jEdHEgOnI54mZn16v4=;
+	b=ucdoGTk7rM/LMyYSTTK+IQfgQswlkHWctWteU8yVfJD/BGHQBWy28XVNRUa6gMpakOdk
+	 rl9Di33/82c3irXqvvgnpDi0FQyVNsNIoSTzYXbpmZddriFbyuODtxeuSRM4LQutg8y9H
+	 PZLCt0ZfE1eUDw+oMgeG6L911iPzrHpRwaHfws89khZEfO832X0QL1HPMe/W/66LIXZdi
+	 qi0iycfP6xhON26hXVkVZj6OhmYrp/fAP79TDBRIRBBqnHmmp6nUVQfwXaINEh5BV8UtG
+	 E8AXH4yUcDZnDBISpjmygOAfD/+wqK46LCcYDfxJ1M8iSkOA9LnSvu2ZnaHNISIYk6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BopP3tjs;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B+BgcjtC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B458606A31D;
-	Thu, 17 Dec 2026 14:29:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17AAF606A32E;
+	Thu, 17 Dec 2026 14:30:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=BopP3tjs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 691221F01564;
-	Thu, 17 Dec 2026 14:29:24 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=B+BgcjtC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3DBE91F01567;
+	Thu, 17 Dec 2026 14:30:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797517764;
-	bh=ZasCb9nhskl69Wl58+PInlif0AshUVIbUJlHd0h3VH8=;
+	s=korg; t=1797517811;
+	bh=jsL5PEItBrjsu92E2Tdd+X1r9jEdHEgOnI54mZn16v4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BopP3tjszyW5jN0vhMwZzICYHT2qrwTHpJSVEg/Z0EROPJz+3PcTUvIQFLQOSwLRr
-	 U1lEHY9/CFIhnf23U57+oN2BrmbhN13MC1WGQZ9j9QDZJGWB7/ICzBvzfCSdKBcAV1
-	 hNZKLE6keDq2xDfPgtmxC7qUvyvaJaLNmgDrFPf8=
-Date: Thu, 17 Dec 2026 15:08:53 +0100
-From: Greg KH <gregkh@linuxfoundation.org>
-To: Vineet Thakran <vineet789thakran@gmail.com>
-Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] usb: misc: cytherm: check the length of replies before
- using them
-Message-ID: <2026121711-reseller-clever-ee29@gregkh>
-References: <20261213105451.241517-1-vineet789thakran@gmail.com>
- <2026121437-giddy-blinked-79c9@gregkh>
- <20261217140423.171408-1-vineet789thakran@gmail.com>
+	b=B+BgcjtCHaaPLEO1byzC2Y22gJLNqJZLuprEy48z/ZVDUhwea/O53sQnexHXR2eKc
+	 +hGJnIMtdqISPRSQ9wu3gFUev5b05UgWxZPNfJ211ei58sZ3vbigIVaVxayayjtMf+
+	 Huw/e97ZBzaVdIqPgQSg8MrQqV9Ybb+36MR9UCN8=
+Date: Thu, 17 Dec 2026 15:24:31 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Oliver Neukum <oneukum@suse.com>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+	Mathias Nyman <mathias.nyman@linux.intel.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: Re: [PATCH 6.18 944/986] xhci: use BIT macro
+Message-ID: <2026121724-cusp-starting-eede@gregkh>
+References: <20261216145329.350441726@linuxfoundation.org>
+ <20261216145351.610350108@linuxfoundation.org>
+ <d9cdaded-8dc3-4888-9cfd-0d665232aacc@suse.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -57,35 +58,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217140423.171408-1-vineet789thakran@gmail.com>
+In-Reply-To: <d9cdaded-8dc3-4888-9cfd-0d665232aacc@suse.com>
 
-On Thu, Dec 17, 2026 at 02:04:23PM +0000, Vineet Thakran wrote:
-> On Mon, Dec 14, 2026 at 03:08:39PM +0100, Greg KH wrote:
-> > This can be made a lot simpler if you let vendor_comand() call
-> > usb_control_msg_recv(), right?
+On Thu, Dec 17, 2026 at 02:35:23PM +0100, Oliver Neukum wrote:
 > 
-> It would be simpler, but I'm worried that it could break real devices.
-> usb_control_msg_recv() fails unless all 8 bytes arrive, while the driver
-> only uses the second one. I don't have the hardware, so I don't know how
-> many bytes it really sends.
 > 
-> This patch accepts any reply that contains the byte the driver uses.
-> cypress_cy7c63 does the same check.
-> 
-> I tested both in QEMU with an emulated device, reading temp, button,
-> port0 and port1:
-> 
->   reply     unpatched      this patch    usb_control_msg_recv()
->   0 bytes   heap garbage   -EIO          -EREMOTEIO
->   2 bytes   works          works         -EREMOTEIO
->   8 bytes   works          works         works
-> 
-> Is it OK to keep the patch as it is, or do you still prefer
-> usb_control_msg_recv()?
+> On 16.12.26 15:53, Greg Kroah-Hartman wrote:
+> > 6.18-stable review patch.  If anyone has any objections, please let me know.
+> > 
+> > ------------------
+> > 
+> > From: Oliver Neukum <oneukum@suse.com>
+> > 
+> > [ Upstream commit abe93f27cdd7838007703ff02d0c5f7fc0e5d7f6 ]
+> > 
+> > We have the macro. Use it.
+> This is a cleanup, not a fix.
 
-I have no patch context here, sorry :(
-
-If you don't have hardware for this, then why make this patch at all?
-Worst case, you read a 0 value, right?
-
-greg k-h
+It;'s now dropped.
