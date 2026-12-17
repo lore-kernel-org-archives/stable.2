@@ -1,89 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797547130;
-	b=N5R37D34Kl1ik8ZmaiCcqjyiMCDB2D/DkZvGM0Jdvd0Uq68A3ZRSvmfvXq3XGChPbhB/
-	 ID81gtm9Kb38cH59CBbG1H5gLMbkM1ckfb/extfSHU9LX+JgfkcPwvGiGql2ge6pksq7f
-	 bXMnf3knJgaTJv2Y1C+kmBDObFHxYrfUZ2P+KGdc5VQrB+CsQyiCr9c7IqX8jwR3HBWtR
-	 2ADVlYgldxAYel2mJWtyERP63MY8AuGGvisIxtcrwOPBAYmyJoHtzvq6/TV7I53zkl3N/
-	 3CXm0Js/B51yJsXEbvvYvCn6rRUV153DydVz1fWx1sISq7KnrNe4jefNKHByaRyV8wg==
+	t=1797547265;
+	b=KlB4NkFSZYr1C6q3fUF0O2qppSy3JCTNOsJjbtpNi7MBxxSpYnQrpfplNdi3FDJAuiD1
+	 NAwtpLzRAOYZ/yIqLau5mVntOH31ACwcZwldFfi4+D1p/WqvYDtqEgm+wjlJ771tB2OYM
+	 GfzuZ1/mpLaueL8XHCmOUEnndK1v4bt3J4kIPma+skyiOhSdATvUak8QF3moehk9KQWGy
+	 6xaqF9tE/jjnZldwwqm88ornA4plH7+3o0QK3M9Vs7bTwwasq2ZBw0HtJSunFHjKcZ7qg
+	 ta+GxJHFNfa3+6dn+bdalf8IeW98Vx9dFwGgzraPZmryDMNUMJ4eUCaP//vaCKq6++Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797547130;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Content-Type:Content-Transfer-Encoding:Mime-Version:Subject:
-	 Message-Id:Date:Cc:To:X-Mailer;
-	bh=GEVWVfKja4ppNRGksc3hOtHTHbqXoD7APkgmKLryOoQ=;
-	b=TJur2zDxtQ9PzRzwWfjqBogbE1g3jBpbxrkyvDFX6u/VLvvFE3WEo3SBLJvELX4YQzjd
-	 lm+BtefkNE+GGI/dyDKKVe4SsZgnn8bPaQbKcunrs/Y6E3wYP/UyZX1NQpfk4hnN8FFW4
-	 EtECWhBB98eQPlYqxZa/tlaRW/B34/6iwuNADblmpQfWJk5EnmZaXSPlFQTFUC65D9CL5
-	 ciIccFEaPZN+CFuRd8kehS9etjti6CBaSeuNxqnLNVMCjc/HOqhmTL+FsHRzOwmxfC3Ld
-	 gyxNJT52j8u5VIqvVqbrcaqrMB34mZFm8+x+vXBJY8Kt0D1wQUXKc/fezszDV1KZkww==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797547265;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=tEanl2MnxrBK4/y6jAU4TRQaJ3JdkL9E9dvJJq1eGgc=;
+	b=VaqpU9hwmRf5ztdMYtwpW8bdckgbPw2G7X20Vu9fPGxcSEGjM89L6EMfKgZ1QBzw2rMc
+	 k9Eq7xTNkOKm4D7sp/EGfmt81yMWMXCiSuL76uUaxIHImGfzk3Z81UHiYr6ndkb99CTe9
+	 vAKhMV8GAClanIDetI9FXWLDA9h1nCz1JTW8MTXibOhSMFGsnXloRB6HrdxF0NOTZO2pZ
+	 EzHu7ROOtwTuh7oupZ69Bd2mYH5uC22AuQ6neGLPB9uQG+ao45Bl4cLeQnFZnJhadLl8W
+	 ZbCWDi4mWo7wnqVpoYvERRI1PSemdeeRe+Yb0/P2ANZS3L2gim18kFInUoUB94xi+lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sgJcJ4Vp;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jr9gP2i6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3615A606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 22:38:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3615A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A585A606A31D;
+	Thu, 17 Dec 2026 22:41:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sgJcJ4Vp
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so8049585e9.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:38:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797547129; x=1798151929; darn=vger.kernel.org;
-        h=to:cc:date:message-id:subject:mime-version
-         :content-transfer-encoding:content-type:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GEVWVfKja4ppNRGksc3hOtHTHbqXoD7APkgmKLryOoQ=;
-        b=sgJcJ4VpGZ4+pWKCwtlXKXhyLW2eIRZGrlfe2NrNMDi2MlTOYdFgPUiz+MK3lKHH2F
-         2YiHF5sT1LdJG2e+fXogN1L04cZ7ALgj+Jh0Ugr5yNQT9FwC6PtU2abzBMALpvg9chUq
-         jFcaKn9UhdQDruK1utq1N48hYR9j3v1Wl3pJQaZIB5ZFMWDQF4dIpuPAhlFH5yVkiWlp
-         HMH/t0iAJAbbadxQa+hyyi/TRQtw93QhM90JUUHsnveWVUcQ0oD/S14G1MWZFj800xV/
-         GKGzIbhrrkZxcpqocVuAdxY1K9QiDZ4xWJN2Y5KEXoOyVND92Vrg8mG+odJI0ewcGtPu
-         wVnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797547129; x=1798151929;
-        h=to:cc:date:message-id:subject:mime-version
-         :content-transfer-encoding:content-type:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GEVWVfKja4ppNRGksc3hOtHTHbqXoD7APkgmKLryOoQ=;
-        b=uSPUMH5J9zRoBiQYhIbPTJO46fF06NPLpw98FzHgSgcbjYohvlE8Ip4vgvsEkP4vLo
-         izi9a5kpRglWNwzCk2/qtdHOyV2qu1ypgbsT0OE8y93kPlonNUYmYbmsbpyrFB6c9CMQ
-         vGAD/Yv8kRcuJJnUjdQsq52WD5BxQ7h/wowHNHacgkzIkGI3+xfbKOZenusVT2SZ9K7z
-         UzyXDiU9fRO42DcXuxlZ/RtFqzFC9QGUbwUxDJuJt6V82od8XAJwly2u7gGPr2rbaHdH
-         Qbk5Jrx6dEVxHosKRVo4MKJ219n+0aHExGM+OLqGnu4M5R6vBrXkDcm9dt8eFdjECBm4
-         am+w==
-X-Forwarded-Encrypted: i=1; AL+hErEda+aJHx08ka5SudN/4i9Ji6dcFZeruVF+0taeSEkHVB9YDFLkoxv3DjEqBb3B7hjmGxBgBEE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6j+xNFlNJE3aK/4My2PocQNRLQIE7bPKY27A+6a1t0qw4+DJN
-	eFopzt3CRaSLpow0SBFygkzhP9XjqQndxgdP2aeXS3MFyhu/RutOYBgv
-X-Gm-Gg: AZFdTZcJcm6RBOMy4PezldaJ8hW8bxc1P2Hwhb6a7ds9theH3r40Gja6EHRJx0dS4Of
-	2S1IzWvE6MmhBU04yIA8lp3dUy1QRXZocP7kR/OXq+YOTpnPzE9MbIAXujApYjuzdReb8YtyCN0
-	6D43oqgXzjfsW9Js7Uz9nFRnKUnibytbYE8eZ4kR4SvGf9+LdOA85BMld9in56jyJfuu1r8jbld
-	PTGSCnn8a2VdX3NyAXfns9ESO3ZWDXz2lpzlsJ53xDv6WohBqH/1wvGdwayX/MlcHvEGWFu3UPd
-	OKVOWjBfkOXOeIpI5rd7F40pYMe7DVTmhLP6Ygc5DNR1OcJcnIVKqVyQu39CzIISAyKZo6npW/c
-	Nh+B4bjqZkSkWkoebi+4igrwTs99oidzI6ItZ4Qobnbfkv1LdTX/mJg3YECarbLmnfA/anfzkAo
-	430sSizXk/osEWizWRoRTx3fTMyxLa/Lnl/gIM9mADbHYGX2TjHkXQ6ZZ3/2hssF/3/9mDzb0jY
-	sPt/Z9wBtmYhjmq80VUbzj4yILE2FpXtIPrW16qm+H9079zSa/HUXVABp1I+pwviCaXCL6rkoUO
-	i3igec7sVcwCQoG+Dktsu84wFzIP0h+yHV1d7Rnn/M5wzskMNzBBXjfAbZZ4aoTuEWV914DEW7E
-	eGWsiD3eZMDUgmeo8ElWcq9sAvQ2IT15n
-X-Received: by 2002:a05:600c:1989:b0:4bd:92fa:2589 with SMTP id 5b1f17b1804b1-4bda5ee16a0mr1619005e9.3.1797547128448;
-        Thu, 17 Dec 2026 14:38:48 -0800 (PST)
-Received: from smtpclient.apple (netacc-gpn-5-113-179.pool.yettel.hu. [84.225.113.179])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb8a17sm208893315e9.5.2026.12.17.14.38.47
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Thu, 17 Dec 2026 14:38:48 -0800 (PST)
-From: werdy27 <werdy77@gmail.com>
-Content-Type: text/plain;
-	charset=us-ascii
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jr9gP2i6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 184711F000D9;
+	Thu, 17 Dec 2026 22:41:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797547265;
+	bh=tEanl2MnxrBK4/y6jAU4TRQaJ3JdkL9E9dvJJq1eGgc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=jr9gP2i6IWFkG5wg153c1ytvYmmPzFICoYOyfN/bbSKvS/i9njw9+Px4pVUOzigtn
+	 4IQrqi8afyGThAOdZVClO/TFxayKQUwEJFmjvZFfp6CmCL2JwJJxyMImDtgT3K4Pna
+	 xAj4wYdZXCt0l234jN56vNcpeGrlqfimWBEimdfJN3kFlr309w90UQKqk9LPHbz1zL
+	 nhYUcKkilnUA4BScWNlgjk5TEP8IcUcTdArzs0bL98+dp784HYLrQrl1N5swbQkl06
+	 zkmKcTyBZp+HktnPfmXNLbB9yIcSRYFLg/yqEcnBNoFYWN4e3BJYXK3gDHGMdQjPXe
+	 nQ5FEPBaHVHvA==
+Date: Thu, 17 Dec 2026 16:41:03 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Yanghan Ye <yyh94306@gmail.com>
+Cc: Ryder Lee <ryder.lee@mediatek.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
+	linux-pci@vger.kernel.org, linux-mediatek@lists.infradead.org,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] PCI: mediatek-gen3: Fix inverted max-link-speed
+ comparison
+Message-ID: <20261217224103.GA2783223@bhelgaas>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,28 +61,72 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: [PATCH v2] drm/amdgpu/gfx9: deactivate all compute HQDs before
- MODE2 on APUs
-Message-Id: <072EB76F-2211-4B08-8646-AFD84CD81CA8@gmail.com>
-Date: Thu, 17 Dec 2026 23:38:37 +0100
-Cc: caberliner@gmail.com,
- stable@vger.kernel.org
-To: amd-gfx@lists.freedesktop.org
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211014906.2957119-1-yyh94306@gmail.com>
 
-Tested-on box (second data point for the same defect):
+On Thu, Dec 10, 2026 at 05:49:06PM -0800, Yanghan Ye wrote:
+> In mtk_pcie_setup(), the controller capability check tests
+> `max_speed <= err` instead of `err <= max_speed`. As a result, a valid
+> max-link-speed limit lower than the controller maximum (such as Gen2 on
+> a Gen3 controller) is silently ignored, while a speed higher than the
+> controller maximum is accepted and programmed into pcie->max_link_speed.
+> 
+> Invert the comparison to `err <= max_speed` so pcie->max_link_speed is
+> only overridden when the requested link speed is within the controller's
+> supported capability.
+> 
+> Fixes: ade7da14954a ("PCI: mediatek-gen3: Add support for setting max-link-speed limit")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+> ---
+>  drivers/pci/controller/pcie-mediatek-gen3.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pci/controller/pcie-mediatek-gen3.c b/drivers/pci/controller/pcie-mediatek-gen3.c
+> index e2fb6e372..970efdcf1 100644
+> --- a/drivers/pci/controller/pcie-mediatek-gen3.c
+> +++ b/drivers/pci/controller/pcie-mediatek-gen3.c
+> @@ -1205,7 +1205,7 @@ static int mtk_pcie_setup(struct mtk_gen3_pcie *pcie)
 
-  AMD Ryzen 7 5825U (Barcelo), pci 1002:15E7, gfx_v9_0 + smu_v12_0, 8 =
-CUs, 512M VRAM + ~10G GTT
-  Alpine linux-lts 6.18.68-0-lts (has c3988a7ad479 KCQ fix, not this =
-patch)
+More context:
 
-Symptom without the patch, after a MODE2 reset: the next HIP/KFD queue
-create or program hangs with "qcm fence wait loop timeout expired" and
-"DQM create queue type 0 failed. ret -62", repeating until reboot.
-With the patch applied (out-of-tree build of 851fb23c38be) the reset
-completes and KFD keeps working.
+        err = of_pci_get_max_link_speed(pcie->dev->of_node);
+        if (pcie_get_link_speed(err) != PCI_SPEED_UNKNOWN) {
+                /* Get the maximum speed supported by the controller */
 
---=20
-Zoltan Kovacs=
+>  		max_speed = mtk_pcie_get_controller_max_link_speed(pcie);
+>  
+>  		/* Set max_link_speed only if the controller supports it */
+> -		if (max_speed >= 0 && max_speed <= err) {
+> +		if (max_speed >= 0 && err <= max_speed) {
+>  			pcie->max_link_speed = err;
+
+I think this is still somewhat broken.
+
+"err" is an unfortunate naming choice for the DT 'max-link-speed'
+value, especially since we don't explicitly check whether
+of_pci_get_max_link_speed() returned an error.
+
+of_pci_get_max_link_speed() returns "int".  Documented as "Return:
+Maximum link speed value on success, errno on failure."  In fact, it
+returns a *negative* errno on failures.
+
+We implicitly check it because pcie_get_link_speed() takes "unsigned
+int", and passing a negative error value is interpreted as being >=
+ARRAY_SIZE(pcie_link_speed), so it returns PCI_SPEED_UNKNOWN.
+
+I think this is the only place this driver sets pcie->max_link_speed,
+so I guess it's zero unless DT has a valid 'max-link-speed'?  And
+pci_host_common_link_train_delay() gets a speed that might or might
+not be accurate?
+
+I guess this is an improvement on what we had before.  But this all
+seems pretty ugly.
+
+>  			dev_info(pcie->dev,
+>  				 "maximum controller link speed Gen%d, overriding to Gen%u",
+> -- 
+> 2.43.0
+> 
