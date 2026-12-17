@@ -1,81 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516775;
-	b=k5xjxAXcWNu+sJ/m4m/hByXBm/kuUwrKNXMv3MWlPG0Xz54PAOIW7Ymk3ZqD2Idgm+u5
-	 A1YwCMJDX6vphQoSTH5TvGNPb90ISlL+DRj84a9w9U2FBh704uEsJ1boLKdMEOucDLIgX
-	 xXMSmrAZ3tlE4eBpnPmnnzNhaWiWHgrsxCGvNPmlC0EcaU1qhnNPk6L+J5QEZoR2Vj7xe
-	 bhEkzBnkawwYjYBFQJ3d0+ckig0+vMRu+BNbIW59ffQl+h2+pnzSR86om5H23zPo7HbDb
-	 +txTqpR18JUdZqm41xxjYe3tzoSC6hLC3L3dB+l0v0e70u9b5MvSIn9Oj1d2T0bXBjA==
+	t=1797516800;
+	b=B6C+ragAf4JmPmdcAjGzWwSLXHPqJzth/acug7FY85BgXfH5EsR5l4MGlvIOQrEX/6J0
+	 l79z6dUx+ULaZy9pIgL7qTcTyaB2CV7vY2e6od+OkkZaX00je+L6zV20adk4ZR9sbkQLl
+	 TZ2nvr2q3AYe2rHJHAjC09k3TyMpvoEpV8MgSlkq1WFsN7IDwwoKESiZURFv5+9U7l0wr
+	 QmQ50T954uKjtAs90JQv077YVNt3tGfzDRDN+b3CNfK9NUdybcfVFgrhviwh2t6LvxrzJ
+	 4BuPomKuUsdMVqMkXI/cXH9/pf8kd/FjMxDMLXpOJaKQrdJOQMmg1y9LXFj6mXcq5Xg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516775;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4Lm7juT0z6ocDJzdcikOQe00X9lXnusaUcYvdC7HtoI=;
-	b=48M76Pg2ZKK8xxokQgWHRZex7BrbQ5RfQubr6elGhagnvRbMxH3CpXFzKxMWW7aIX7iY
-	 mTyzsLURTuUlsDtF/UCtRGuSjZ2phgLua+AXcOqI6/hp6ROQwZNXXa7yhgqXcDT4w87M0
-	 LNZh6gnhEcyy2JbeIWeN9kXoE87Euueazi1WjNFUgmopPN3P7uklsbAj8KTvA0rTtTUcO
-	 QrshFmerhcKGqNsu/Nco4im1HTraTl8AZIHMR9vdXAeIdzz/D8ze3rSmFOJ7XeHNP5oYc
-	 9vDhNiGHiaFWJb+KuFuX/O+wDguKKMsTniVIPhOTYdWl0HrMvy84Ovt2D6CvIf/nAgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516800;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=n7bEsRToj5wEivmAbCAncFwUmjwAUsj6BClLGOCBQPY=;
+	b=2kP/O9MUmMYqIl/m3DeHIHtqgwquQK3wHVWbSJR3NXLqCBD4CAKI4fhT3Jn4gjLQWePC
+	 OfdlXONN3CNviq0dp6iiHxbrtJbCgfq0m37iHkfYMCGAuUcgSjJ3EGhKOeoCxtA5ZobFg
+	 bTxrvwnWu3flmVpxTs9pSQy5SSlib5M2o8hHut2NpiYjdbBZAPxwy+O48jl1sogFo+kG3
+	 Pyymsw4hVC4W1TTXU/6bMYRtC0xqWNDS+vXKLHXT6UELH/FNKEnKhHFgJNv6XRvfZhYrO
+	 DXfIqm2otF5FtvP/Bprm/IGLkZOL+eXYpKHGEoNWXwRlFfr0/AqDDpI3ukoRMMah9pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAaQvN0f;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFbSGVJf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 558C9606A31D;
-	Thu, 17 Dec 2026 14:12:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33657606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:13:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AAaQvN0f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCDF61F00936;
-	Thu, 17 Dec 2026 14:12:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EFbSGVJf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79BB51F00936;
+	Thu, 17 Dec 2026 14:13:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516775;
-	bh=4Lm7juT0z6ocDJzdcikOQe00X9lXnusaUcYvdC7HtoI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AAaQvN0fQ0nub3Lz7+EhLZNYzQc8wwkfUQGbsFDRFxsf3UTegI6ZSwfkFCp8G2DcF
-	 eBPNK5EO8jFk6SqDCk0cbUcZiWw45JmmAXC2tvN/OWe5ZTg0KHmSCtQ1bR2RXtdoZo
-	 /t5vhvZK49KIMLAuQp6c5K2lrmY/B0oLHnoL57MUMQVXe0ZgP07t/BCngSMiReA0f3
-	 ujdQNIfHgu3MZbNtKppDCFqi7AZ3RIiZ2hMVvs/7+Q9en2YmWRXpv0uwmcqYqSar3o
-	 4Je1mb9Z7DbI0DPto5IBhQ/OQ3sJkX/fO/DJpFXeWY2bLKrwGwFxlBADJtPbKusM0N
-	 /QDlEnRZ5d36Q==
-Date: Thu, 17 Dec 2026 14:12:43 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, Xu Xin <xu.xin@linux.dev>, 
-	Xiaokai Ran <ran.xiaokai@zte.com.cn>, Oscar Salvador <osalvador@suse.de>, 
-	Dan Williams <djbw@kernel.org>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
-	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
-	Suren Baghdasaryan <surenb@google.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	John Hubbard <jhubbard@nvidia.com>, Saurabh Sengar <ssengar@linux.microsoft.com>, 
-	Wei Liu <wei.liu@kernel.org>, Naman Jain <namjain@linux.microsoft.com>, 
-	Michael Kelley <mhklinux@outlook.com>, Roman Kisel <romank@linux.microsoft.com>, 
-	Dave Airlie <airlied@redhat.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Michal Hocko <mhocko@suse.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Howells <dhowells@redhat.com>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Jan Kara <jack@suse.cz>, Muchun Song <muchun.song@linux.dev>, 
-	Dave Jiang <dave.jiang@intel.com>, Steven Price <steven.price@arm.com>, 
-	Rakie Kim <rakie.kim@sk.com>, Mel Gorman <mgorman@suse.de>, 
-	David Rientjes <rientjes@google.com>, "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, linux-cxl@vger.kernel.org, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Wei Yang <richard.weiyang@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, Sashiko <sashiko-bot@kernel.org>, 
-	stable@vger.kernel.org
-Subject: Re: [PATCH 01/28] mm/migrate_device: don't block on folio locks when
- splitting
-Message-ID: <ayPt1KCwifBKhFBC@gremlin>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216-fixes_core_4-v1-1-294d43c772ab@kernel.org>
+	s=k20260515; t=1797516800;
+	bh=n7bEsRToj5wEivmAbCAncFwUmjwAUsj6BClLGOCBQPY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=EFbSGVJfXOMrGIYK5C0TgSxbfyZ5tafrZF4bfvbmO9Rrg4Gj5ck8T+aWQlaE0Dzgy
+	 MGnmZ/EN7zIu7FuFDaCv581AEtleD0H61uS+gVKoj4shcU2yUwKBhkaxtOZ/spsoZv
+	 NEjAIvhCEP7woYQPjSTwl/ZNW/IzqpI2VWPzbKkzUFhPKjDmPtu2LHtOUHZsHkz7Ym
+	 szsc29lJNs0SCuBAvlhYm7bFPPgmshTD4V9p92jDB7U4VdwaF2e/M/3f2s617dK/p0
+	 5KOEiUo+2IDl612Kp7/zD3h0YJbxcEOKq1AkoX/6ScXIU0GUV67iP+DFaoqQ2EkaVn
+	 coAzaMVWeJx0Q==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Petr Hodina <petr.hodina@protonmail.com>,
+	David Heidelberg <david@ixit.cz>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y 1/2] Input: stmfts - use sysfs_emit() instead of sprintf()
+Date: Thu, 17 Dec 2026 09:13:17 -0500
+Message-ID: <20261217141307.2906138-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121628-refining-evade-a5ff@gregkh>
+References: <2026121628-refining-evade-a5ff@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -85,83 +60,93 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-fixes_core_4-v1-1-294d43c772ab@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 09:03:01PM +0100, David Hildenbrand (Arm) wrote:
-> In migrate_vma_collect_pmd(), the fault handler still has the fault folio
-> locked, while the function collects and locks more folios.
->
-> To avoid deadlocks, it only trylocks folios it collects, similar to
-> other migration code that works in batches.
->
-> However, migrate_vma_split_folio() uses folio_lock() on any large
-> folio other than the fault folio. Therefore, a device-private page-fault
-> can deadlock with a migration that already collected a THP as a whole and
-> now wants to split the fault folio:
->
->   CPU0                              CPU1
->   do_swap_page()
->     folio_trylock(folio_B)
->                                     migrate_vma_collect_huge_pmd()
->                                       folio_trylock(folio_A)
->                                     migrate_vma_split_folio()
->                                       folio_lock(folio_B)
->     migrate_vma_split_folio()
->       folio_lock(folio_A)
->
-> No in-tree driver can trigger this as is. But two page faults can deadlock
-> the same way if a third thread zaps folio_A using MADV_DONTNEED at the
-> right time.
->
-> Consequently, both tasks hang while holding the mmap lock in read mode.
->
-> Reproduced with a modified test_hmm that migrates larger ranges at once
-> and sleeps in the fault handler: after fork(), the child faults on a THP
-> while the parent migrates that THP and the one before it back to system
-> memory.
->
-> Let's fix it by only trylocking the folio, and failing the split if
-> trylocking fails. The callers then skip the remaining range, which is
-> fine as migration is only best effort.
->
-> This has low-medium urgency as we can trigger a deadlock, but the race is
-> hard to trigger.
->
-> Fixes: 022a12deda53 ("mm/migrate_device: handle partially mapped folios during collection")
-> Reported-by: Sashiko <sashiko-bot@kernel.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+From: Petr Hodina <petr.hodina@protonmail.com>
 
-Seems reasonable:
+[ Upstream commit 995186145d682077470e1d4e657548d872602e6a ]
 
-Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Follow the advice in Documentation/filesystems/sysfs.rst:
+show() should only use sysfs_emit() or sysfs_emit_at() when formatting
+the value to be returned to user space.
 
-> ---
->  mm/migrate_device.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
->
-> diff --git a/mm/migrate_device.c b/mm/migrate_device.c
-> index 3e5bd8a2ee136..d59413d92b089 100644
-> --- a/mm/migrate_device.c
-> +++ b/mm/migrate_device.c
-> @@ -96,7 +96,10 @@ static int migrate_vma_split_folio(struct folio *folio,
->  	if (folio == fault_folio)
->  		return split_huge_page(fault_page);
->
-> -	folio_lock(folio);
-> +	if (!folio_trylock(folio)) {
-> +		folio_put(folio);
-> +		return -EAGAIN;
-> +	}
->  	ret = split_folio(folio);
->  	folio_unlock(folio);
->  	folio_put(folio);
->
-> --
-> 2.56.1
->
+Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
+Signed-off-by: David Heidelberg <david@ixit.cz>
+Link: https://patch.msgid.link/20251215-fts-fixes-v1-3-8c1e3a63ebf1@ixit.cz
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Stable-dep-of: 82ebdcc2716d ("Input: stmfts - fix i2c_smbus_read_i2c_block_data() check in status sysfs")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ drivers/input/touchscreen/stmfts.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
---
-Cheers, Lorenzo
+diff --git a/drivers/input/touchscreen/stmfts.c b/drivers/input/touchscreen/stmfts.c
+index d5bd170808fb1..95291de274c72 100644
+--- a/drivers/input/touchscreen/stmfts.c
++++ b/drivers/input/touchscreen/stmfts.c
+@@ -410,7 +410,7 @@ static ssize_t stmfts_sysfs_chip_id(struct device *dev,
+ {
+ 	struct stmfts_data *sdata = dev_get_drvdata(dev);
+ 
+-	return sprintf(buf, "%#x\n", sdata->chip_id);
++	return sysfs_emit(buf, "%#x\n", sdata->chip_id);
+ }
+ 
+ static ssize_t stmfts_sysfs_chip_version(struct device *dev,
+@@ -418,7 +418,7 @@ static ssize_t stmfts_sysfs_chip_version(struct device *dev,
+ {
+ 	struct stmfts_data *sdata = dev_get_drvdata(dev);
+ 
+-	return sprintf(buf, "%u\n", sdata->chip_ver);
++	return sysfs_emit(buf, "%u\n", sdata->chip_ver);
+ }
+ 
+ static ssize_t stmfts_sysfs_fw_ver(struct device *dev,
+@@ -426,7 +426,7 @@ static ssize_t stmfts_sysfs_fw_ver(struct device *dev,
+ {
+ 	struct stmfts_data *sdata = dev_get_drvdata(dev);
+ 
+-	return sprintf(buf, "%u\n", sdata->fw_ver);
++	return sysfs_emit(buf, "%u\n", sdata->fw_ver);
+ }
+ 
+ static ssize_t stmfts_sysfs_config_id(struct device *dev,
+@@ -434,7 +434,7 @@ static ssize_t stmfts_sysfs_config_id(struct device *dev,
+ {
+ 	struct stmfts_data *sdata = dev_get_drvdata(dev);
+ 
+-	return sprintf(buf, "%#x\n", sdata->config_id);
++	return sysfs_emit(buf, "%#x\n", sdata->config_id);
+ }
+ 
+ static ssize_t stmfts_sysfs_config_version(struct device *dev,
+@@ -442,7 +442,7 @@ static ssize_t stmfts_sysfs_config_version(struct device *dev,
+ {
+ 	struct stmfts_data *sdata = dev_get_drvdata(dev);
+ 
+-	return sprintf(buf, "%u\n", sdata->config_ver);
++	return sysfs_emit(buf, "%u\n", sdata->config_ver);
+ }
+ 
+ static ssize_t stmfts_sysfs_read_status(struct device *dev,
+@@ -457,7 +457,7 @@ static ssize_t stmfts_sysfs_read_status(struct device *dev,
+ 	if (err)
+ 		return err;
+ 
+-	return sprintf(buf, "%#02x\n", status[0]);
++	return sysfs_emit(buf, "%#02x\n", status[0]);
+ }
+ 
+ static ssize_t stmfts_sysfs_hover_enable_read(struct device *dev,
+@@ -465,7 +465,7 @@ static ssize_t stmfts_sysfs_hover_enable_read(struct device *dev,
+ {
+ 	struct stmfts_data *sdata = dev_get_drvdata(dev);
+ 
+-	return sprintf(buf, "%u\n", sdata->hover_enabled);
++	return sysfs_emit(buf, "%u\n", sdata->hover_enabled);
+ }
+ 
+ static ssize_t stmfts_sysfs_hover_enable_write(struct device *dev,
+-- 
+2.53.0
+
