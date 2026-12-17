@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797533677;
-	b=MA1x6jArLNHxvjQLvQD0Gmf5us6YoFMvkhYoqWhUoXKXXiUctZHWm7xvzshK00UAISEF
-	 c9coUE/FajT22TTnF/C34olIfNR493HCYtrPngoQPS0s2TYn1ey/je+/x3onbD/J/4Ewf
-	 KnwnweYgjbogp7ZQPid5nCYwUys8GrIUDHADrF91eh7tS3KvxMgY8iuDCPUKmo6DwkHfx
-	 wqb7Cannj3zkFvhKXOy55S1jC1fa2dPqqtoQ2vWfaDbcbbopDJ8DB1qEwpHgWR7iQNp2Z
-	 16xCvxyHiYR71MsabbfSijGTkPqI+znkkY490q0UJQVoosrtWJ1tQVITRVDZgZsaJjA==
+	t=1797533687;
+	b=c7HnBnuUzNzbMkg4cJjaM54JMLxcnW+tYXvhd+NGBCaZEyEl7HMM+oVqALWxe46WPgkF
+	 gY99rywUqbAtvnnYkDLON/ojW1qk2Kb3LHSUiq9w81ibCS60ELejZJ1sJCWD94tfJ2zVZ
+	 HzdJFkgaKs0+kg1F85qS7WbSGJsHpexQ43u4An2kjOyACS8uoCoY0PdYhF3ba70iLSHoG
+	 40xWZ2YdKzla4rHdw5S0xJRNsdmgy3WyqGUuYbvmTk1t+2EMBglLExySY9GipP7hpbZCC
+	 os7GN3cF2/y0BRURl9qZ3qYNbaGT2aCHJB1+C7ARgbRgHqduVYvCyHrAKa3ojQ37jdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797533677;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yXRVWIS4tX+BwC92W1CZVMcdm8ya7/84cSRC6URyNro=;
-	b=lAUfz58sp6OJT2RnHfKg4lT1vaGBAn05OepEGPb2ej8QvobhpgjTVReTu5z589EwIqk7
-	 LcxhQ9pjozaiF4cIU5ifRmLQf6jVhZadFnKW137rvLzVx0btfbcIeA97LWPmUY6m04pLw
-	 1bdMtaaQ/Ax8N0AO8ux753oQoaIOV7Yv+fso+AwzzqE10dn9CdmW/G0NUnPkhS2IwNPzP
-	 m8EBgA/YXUgBHfjs1OpJOR+Jil9qS32a0duhCyxPyIpNQy+6zaJb0YV3BWavUJW2rS/d2
-	 NPkZp9Obq+jG9FNdn6NHTaq8mpnVal7C1LL7iNGEeTOLOED9wYrOp3jMTM5yAhvigWQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533687;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=sOwmZtPc0y3NuGai/g4vHoAgsyToxHJz7NrpDCenDqA=;
+	b=V5nLFw5buUJJbg5T4ysd/ugSSEOwH58/FRA/XZ9uIDMA4TdYupL8wlu2wCaV92NOg3y9
+	 8oiu4eKmXhYEtYITf0b7FVcrY6r/w9JXay223g9ac+E1cibvmEh8gn5Frl47rkpiVvyYD
+	 ZJyjIYrj1N/0PzMVrCZJLneowqzwQ9AThS/1Y52sjo2lWO811rL1+TwOnr2aCb1e4oB39
+	 tsRwdAHMLZRQQ64tcNWPuK0aZUeVAP9MRjK0Q58lkpjf/c9dZNtWQplO9Cr8wUrTAq4Et
+	 FpyesYpaIvjw4xQVDnty+bKAtjtCII7jqXVeQFTWY3/K4X1aCSOZYTZFnpQxsfXA9Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4qxaVSl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l688CK1v;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6A9606A338
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:54:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B951A606B797
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:54:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B951A606B797
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4qxaVSl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D34E21F000D9;
-	Thu, 17 Dec 2026 18:54:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797533676;
-	bh=yXRVWIS4tX+BwC92W1CZVMcdm8ya7/84cSRC6URyNro=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=G4qxaVSlXuQdMwuBtvQZGwCuTRFXSMRADnXPdZyIQPa9ZbZg4Q4Na3Lu9hch5SskF
-	 ypA6zffuRr73T193LxWdW3fyFidMf8jtO07yCBMaEEj9RZwZV3U6M4KEWOQMFNmfcr
-	 jjY26ICDnaCaeqVdL3dYBLv/K9uttVBHVU8VeHvvW87V0teKuAEX4SXQjBzyKHqMCe
-	 FY89pRNqW9zbqTXRY+UtQgdGOGyStMMpeoMsoAc7gj+jl0Vl6Ysc7MzTRNmAJOCOyC
-	 cVBw+4B/cPyyk7y/dUHFcIGeujoMhCtUygb1JS1FvnMTmwfS0FjKFUdvHY9J/ZI6Pj
-	 OC08WkmG6ZlKQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
-	stable@kernel.org,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	=?UTF-8?q?Ren=C3=AA=20de=20Souza=20Pinto?= <rene@renesp.com.br>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] misc: fastrpc: fix context leak and hang on signal-interrupted invoke
-Date: Thu, 17 Dec 2026 13:54:34 -0500
-Message-ID: <20261217184237.3520074-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121618-sedation-untrue-9a26@gregkh>
-References: <2026121618-sedation-untrue-9a26@gregkh>
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l688CK1v
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8f156ce1844so571218b3a.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 10:54:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797533686; x=1798138486; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=sOwmZtPc0y3NuGai/g4vHoAgsyToxHJz7NrpDCenDqA=;
+        b=l688CK1vftTEBeo8THQ2rBVTpH6gch5cBzNg2ZPr5Xe+sMlDtMT52BbX72zeu1KhjY
+         ix/RdqK6AkP7SkWkxvpp8VS+5Rw3vrf4C/irvciL5p5uY6Yqi4xtHTADYBr5Hkc0SBvg
+         OV3MthMz4J2PMafp2dtDDu5A8cIgP75RpR0XmcWG+0f+ld/xwDmEYAMfY+TbSdCCAthM
+         eZoHfL59606PCQN/4nr0S6FzKFYEFDNCKt1RtLN/3sZmZL50PgdV3/KwfU2oJdWCEjYX
+         vBhTI+oielAEZ3yLVbtuGPGPbksixyx7+5jvyIvg6TZlR1hKCQbmVyBRn3aJ33GfwgwD
+         ramA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533686; x=1798138486;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=sOwmZtPc0y3NuGai/g4vHoAgsyToxHJz7NrpDCenDqA=;
+        b=XPHkw/IGU7TdbyyFbNPz1XZrENZhKGEiIfhFa9dSRJ2KWWxaZTmx05pJYFVjYX4jWk
+         wVpf8Y9FJCFNh3dPRA+0J7xD7jOm4a51ek0ObdKTMfin4rvcGRD89kQ8EpDFOBWcQiUr
+         5b8ttbtt6FzvF+FuST3UAUgAuc+aQIhP5OVqXRt/lJDoD71Ul/7qH0+VQUY4A2z61VSH
+         qfCQLhLZnblqvaW2cixTC05A17oTmAkipalNh0O5BWBh0LWus2wWY0kjre8h+3P1yGeX
+         xDekFKxn1zexJx+9OLcVUA5ewu0k5xsaTO3Ys6TayYkJOLt6rAcJiBZrWQWTQbOS9T2B
+         pQzA==
+X-Forwarded-Encrypted: i=1; AL+hErGWy2XmmHIgesHvSgPUDQFaW4/s6JFzmuznQo0ZtVBdAjIxLogt0CHxmXgJniwcR6d6YkSm5QU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEr0CaabAymROxIaObChzhuHMly/claJdR1ZkLsOUvKjPpSafX
+	Njxm2foIOGxJQsGrJhU1Rrm6tO0eyyMv8e0akhbI37SWIWRghbf6dt1OJwLioSTh4iI=
+X-Gm-Gg: AZFdTZeNTej06rhBhzkDMuXz3ap7B3ppk9npuh8IGbP7MU5Ja0yxnpN5aewZbxEy7J2
+	fdt7hgDUvihRGNE9e4tJAmr4YS7rZ6n99CjP7A1i2agb1Uax3Hr4RREvDEj7E+huYL1Bvl6vL4s
+	LsrRfNtLcoD/62A0uELIr1g5+17wxdIVoQmV0+6ntt5+VMgpKK5OSfaFg56HWWeB8J8ZM1CNJhO
+	Sos6jXzNZ+sg3z21GBQ5nUOxr1/+egt6PDdzZ9y6Swd3T4lUAKO79eeoZjUKj+D7099jhp38keY
+	xPld3wZm5cULmQeQ/iMPSCGl9OIKR+Knjstlf3i7oE3abwbF4MjixNK2zGnJGs257UwyKCR1zug
+	2drBBBtqRWq4EmW+NwsrOfw+FTKjLvuNXHNPgHuSkUszV5NCzatt/Hood0puhjem5RS8hJdaciE
+	KgqIs16XZQRBIzqpURGDyMvCzXxn5PiXptkAhLPcdMNUG/NYgGeGOcyXSsWGhnaXPLViFx1m1Cf
+	P23UbEomvVqWmUzl2e8AMzQhM2brf2S8I36fN1nFVzQvNXGM7yU14We3zn7OleAE+BCGO+eMYwo
+	FFiHbrjKJaxF6T9r33wlKUzZlLDjeSfYa7fUifWcN1o7QNyJ
+X-Received: by 2002:a05:6a00:6f53:b0:8f2:283c:92db with SMTP id d2e1a72fcca58-8f2283c9496mr154665b3a.59.1797533685802;
+        Thu, 17 Dec 2026 10:54:45 -0800 (PST)
+Received: from localhost ([71.212.200.170])
+        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8ef887666e9sm9103592b3a.22.2026.12.17.10.54.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 10:54:45 -0800 (PST)
+From: "Kevin Hilman (TI)" <khilman@baylibre.com>
+Date: Thu, 17 Dec 2026 10:54:17 -0800
+Subject: [PATCH] spi: spi-mem: reject operations once the controller is
+ suspended
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,495 +92,103 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-spi-mem-suspended-v1-1-5b765d3b8517@baylibre.com>
+X-B4-Tracking: v=1; b=H4sIANgvJGsC/y2Nyw6CMBBFf4XM2jGWYKn8imFR2kHHpDw6lJgQ/
+ t0qLk9y7rkbCEUmgabYINLKwuOQQZ0KcE87PAjZZ4byUmpVqhplYgwUUJJMNHjyWBmj+6t12vg
+ b5N0Uqef3r3lvD5bUvcgt39DfiDSnfLYcGnRWCN0YAi9NsdbnCqNT0O77B0q5q+ihAAAA
+X-Change-ID: 20261217-spi-mem-suspended-4886f5ac68d9
+To: Mark Brown <broonie@kernel.org>, Mark Hasemeyer <markhas@chromium.org>, 
+ Frieder Schrempf <frieder.schrempf@exceet.de>, 
+ Boris Brezillon <bbrezillon@kernel.org>
+Cc: linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2657; i=khilman@baylibre.com;
+ h=from:subject:message-id; bh=vyZPL3FkUa8wpULhqIa45PjFNiX16FZlPSm5AkI35FA=;
+ b=owEBbQKS/ZANAwAIAVk3GJrT+8ZlAcsmYgBrJC/0Bh9xxkvluaqVSYMvQBfEca/zUVQxVoHz8
+ WNuzdsXhNCJAjMEAAEIAB0WIQR7h0YOFpJ/qfW/8QxZNxia0/vGZQUCayQv9AAKCRBZNxia0/vG
+ ZbjDEACVPf/GMKWZ+1lFsr4sudasL0z6CIsVBSTlwSCy1t9bpc3/0u3Xj3EFd0Hzq8hbavot9i2
+ mdfKY/cikj9ZRWDwRw833BPVkQxSRG284S1pkk03ly7+Nh4VSXYmkb/BDpFJTQx9WkGCLgofOPT
+ mMEPcPNSNIgLVBA+G/BeATKGgrPFLmGtxC3p/6o61jD1ht+HYMxbsNvPdUTpnrkRMx90jyHAbkK
+ q6yNv5AFrbrcd9tDCNYsRRRXwIDnYqXAHhjH9JJPEF+8JkQEzqhNQ1besripKFVRZF87BnaHcvt
+ bb5Um14vLDd2Kj5OCawhx3MZGwFi6hqZArFOtd8CPmwOOJjUDROqa49l86crBBUEM4gqx2QEkuA
+ 4oeyffU4hoU9nuPeGJUn60yiTEjKKUDxVjeEwHo9kLZ5Gh6Vt9amjyA6unUbmeZV1/5ePOWHqpt
+ MOnkg685gUzI/7HIOMxVFN+cj1Qf1jjPOYy3rvhSpTFDJbrOJh2eXkx55VSA72T4E900Lad161I
+ ee/cxw+L54fxoj5e9EmnNe9Edx/E6luWxVHaaET8pwXqaQltHBoWtdiFPJjlw5g1A3BFnYlwxAJ
+ i8QlyDREDqC/65iHzWGFxeyVC+SwzwzOO4DwkWUzWAtZXSEG6rYA8Mz8r7J+WfS0Rf7VHZ/oEyK
+ Jaqg2jHZ+0phF9g==
+X-Developer-Key: i=khilman@baylibre.com; a=openpgp;
+ fpr=7B87460E16927FA9F5BFF10C5937189AD3FBC665
 
-From: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
+spi_controller_suspend() marks the controller suspended under
+bus_lock_mutex, and __spi_sync() then refuses new messages with
+-ESHUTDOWN. spi-mem operations take the same lock but don't check the
+flag, so they can still be issued after the controller is suspended,
+racing with the controller driver's system suspend.
 
-[ Upstream commit 28b1f55cba430c0a73e57bcff71cf1dabd511332 ]
+With cadence-qspi, this lets a DMA read be started on a controller
+whose clock is already off. The transfer never completes, and resume
+blocks until the read times out.
 
-fastrpc invokes work by sending an RPC message to the DSP and blocking
-in wait_for_completion_interruptible() until the DSP responds. If a
-signal arrives during this wait, the syscall returns -ERESTARTSYS and
-the invoke context, which holds the in-flight DMA buffers and
-completion state, is left stranded in fl->pending.
+Check the flag in spi_mem_access_start(), and fail with -ESHUTDOWN like
+__spi_sync() does.
 
-On the next syscall attempt (either auto-restarted by the kernel via
-SA_RESTART or manually retried by user-space after EINTR), a fresh
-context is allocated and the RPC message is re-sent to the DSP. This
-has two consequences:
+The flag was added by commit bef4a48f4ef7 ("spi: Fix null dereference
+on suspend"), so stable trees without it need that commit as well.
 
- - The original context leaks in fl->pending until the file is closed.
- - The DSP receives a duplicate invocation. If the DSP was mid-way
-   through processing the first request and had issued a reverse RPC
-   call back to the host, the retry sends a new forward request
-   instead of the expected reverse-RPC response. The DSP thread
-   waiting for that response is never woken, causing a hang.
-
-Fix this by saving the interrupted context to a new fl->interrupted
-list on -ERESTARTSYS, instead of freeing it or leaving it on
-fl->pending. The context keeps the same reference it already held;
-only list membership changes, so the refcount stays symmetric no
-matter how many times a context is interrupted and retried. When the
-same thread retries with a matching handle and sc, the context is
-pulled back onto fl->pending and the call jumps straight to the wait,
-skipping context allocation and message re-send. A mismatched
-handle/sc falls through to a normal fresh allocation, so a thread
-that issues a different call after an interrupted one is never
-wedged.
-
-A context on fl->interrupted can be matched and reclaimed by
-fastrpc_context_restore_interrupted() on a retry while a concurrent
-kref_put() from an unrelated drain (SSR, fd close, or a delayed DSP
-response) has already dropped its refcount to zero and is waiting on
-fl->lock to unlink it in fastrpc_context_free(). Without a check, the
-retry can win that lock race, hand back a context already committed
-to being freed, and use it after the other side frees it.
-kref_get_unless_zero() closes the window: it fails if the refcount is
-already zero, so the retry falls through to a fresh allocation
-instead of resurrecting a dying context.
-
-Distinguish an interruption of the send itself (rpmsg_send() returning
--ERESTARTSYS before the message ever reaches the DSP) from an
-interruption of the wait that follows a successful send: only the
-latter is safe to park and resume without resending, since nothing is
-actually in flight in the former case. Rather than track this with an
-extra flag, give the two failure sites their own cleanup instead of
-funnelling both into the same bail: label.
-
-ctx->args is now owned by the context (copied at alloc time) and
-freed exactly once by fastrpc_context_free(), rather than aliasing the
-caller's array, which could otherwise be freed or reused by the time
-a parked context is eventually drained.
-
-A context parked on fl->interrupted is reachable from a resumed retry,
-process exit and SSR all at once. fastrpc_context_free() now removes
-it from whichever list it is on before releasing its resources, using
-list_del_init() (plain list_del() poisons the node, which would
-otherwise break this same check if the context is freed via a race
-with one of the other drains). Because the DSP response worker
-(fastrpc_rpmsg_callback()) and the exit/SSR/fd-close paths can all end
-up scheduling the same ctx->put_work for a parked context, a
-put_work_scheduled flag checked and set under fl->lock ensures only
-one of them actually queues it.
-
-fastrpc_device_release() now also drains fl->interrupted, completing
-any parked context with -EPIPE and dropping the invoker's reference,
-so a context stuck there at fd close cannot leak it. It cannot drop
-the worker reference unconditionally, though: the DSP may still be
-using that context's buffers if it hasn't answered yet, and freeing
-them under it would be unsafe. fastrpc_release_current_dsp_process(),
-already called at the top of fastrpc_device_release(), tells the DSP
-to tear down the whole process; if that succeeds, the DSP is known to
-be done with everything for this process, so the worker reference is
-dropped too. If it doesn't succeed, the context is left exactly where
-a real response or a future SSR would still find it: still linked on
-fl->interrupted, and fl is left on cctx->users (the unlink moves from
-fastrpc_device_release() into fastrpc_user_free(), which only runs
-once fl truly has no references left) so fastrpc_notify_users() can
-still walk down to it later.
-
-The same unreachable-orphan problem exists for a timed-out kernel
-invoke (-ETIMEDOUT, only possible when kernel=true): the bail: path
-used to unconditionally unlink the context from fl->pending before
-dropping its reference, even though the DSP may still answer later.
-Leave it linked on fl->pending in that case instead, so
-fastrpc_notify_users() can still find and release it if the channel
-is torn down before that answer arrives.
-
-Remove the obsolete invoke_interrupted_mmaps mechanism from
-fastrpc_channel_ctx; context resources are now kept alive through the
-context refcount rather than by migrating mmaps to a channel-level
-list.
-
-Fixes: 387f625585d1 ("misc: fastrpc: handle interrupted contexts")
-Cc: stable@kernel.org
-Co-developed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-Tested-by: Renê de Souza Pinto <rene@renesp.com.br>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261127104354.8452-6-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Placed the wait label before the existing inline completion waits. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Fixes: c36ff266dc82 ("spi: Extend the core to ease integration of SPI memory controllers")
+Cc: stable@vger.kernel.org # 6.1.x
+Signed-off-by: Kevin Hilman (TI) <khilman@baylibre.com>
 ---
- drivers/misc/fastrpc.c | 188 ++++++++++++++++++++++++++++++++---------
- 1 file changed, 146 insertions(+), 42 deletions(-)
+I found this on TI AM62L during s2idle suspend/resume while reading
+from OSPI flash (cadence-qspi, using DMA for reads). A read started
+after spi_controller_suspend() reached the controller after its clock
+was turned off; the DMA never completed, and resume was stalled for
+~65 seconds until the read timed out.
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 06413557e6c3f..5a4c661710e23 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -231,9 +231,12 @@ struct fastrpc_invoke_ctx {
- 	int pid;
- 	int client_id;
- 	u32 sc;
-+	u32 handle;
- 	u32 *crc;
- 	u64 ctxid;
- 	u64 msg_sz;
-+	/* set once put_work has been scheduled for this ctx, guarded by fl->lock */
-+	bool put_work_scheduled;
- 	struct kref refcount;
- 	struct list_head node; /* list of ctxs */
- 	struct completion work;
-@@ -276,7 +279,6 @@ struct fastrpc_channel_ctx {
- 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
- 	struct fastrpc_device *secure_fdevice;
- 	struct fastrpc_device *fdevice;
--	struct list_head invoke_interrupted_mmaps;
- 	bool secure;
- 	bool unsigned_support;
- 	u64 dma_mask;
-@@ -292,6 +294,7 @@ struct fastrpc_user {
- 	struct list_head user;
- 	struct list_head maps;
- 	struct list_head pending;
-+	struct list_head interrupted;
- 	struct list_head mmaps;
+I tested this on hardware (AM62L EVM) using TI's ti-linux-6.18.y
+branch, where spi_mem_access_start() and the controller suspend code
+are the same as in mainline. On v7.4-rc1 I've only build-tested it.
+
+I used an AI coding assistant (Claude Code) to help find this bug and
+to write this patch and its description.
+---
+ drivers/spi/spi-mem.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/drivers/spi/spi-mem.c b/drivers/spi/spi-mem.c
+index b94680b60af9..5431996cac43 100644
+--- a/drivers/spi/spi-mem.c
++++ b/drivers/spi/spi-mem.c
+@@ -320,6 +320,20 @@ static int spi_mem_access_start(struct spi_mem *mem)
+ 	mutex_lock(&ctlr->bus_lock_mutex);
+ 	mutex_lock(&ctlr->io_mutex);
  
- 	struct fastrpc_channel_ctx *cctx;
-@@ -488,9 +491,16 @@ static void fastrpc_context_put(struct fastrpc_invoke_ctx *ctx);
- static void fastrpc_user_free(struct kref *ref)
- {
- 	struct fastrpc_user *fl = container_of(ref, struct fastrpc_user, refcount);
-+	struct fastrpc_channel_ctx *cctx = fl->cctx;
- 	struct fastrpc_invoke_ctx *ctx, *n;
- 	struct fastrpc_map *map, *m;
- 	struct fastrpc_buf *buf, *b;
-+	unsigned long flags;
-+
-+	/* fl stays on cctx->users until this point, so an SSR before fd close can still find it. */
-+	spin_lock_irqsave(&cctx->lock, flags);
-+	list_del(&fl->user);
-+	spin_unlock_irqrestore(&cctx->lock, flags);
- 
- 	if (fl->init_mem)
- 		fastrpc_buf_free(fl->init_mem);
-@@ -508,7 +518,7 @@ static void fastrpc_user_free(struct kref *ref)
- 		fastrpc_buf_free(buf);
- 	}
- 
--	fastrpc_channel_ctx_put(fl->cctx);
-+	fastrpc_channel_ctx_put(cctx);
- 	mutex_destroy(&fl->mutex);
- 	kfree(fl);
- }
-@@ -535,6 +545,12 @@ static void fastrpc_context_free(struct kref *ref)
- 	cctx = ctx->cctx;
- 	fl = ctx->fl;
- 
-+	/* list_del_init(), not list_del(): a concurrent drain may still check list_empty(). */
-+	spin_lock(&fl->lock);
-+	if (!list_empty(&ctx->node))
-+		list_del_init(&ctx->node);
-+	spin_unlock(&fl->lock);
-+
- 	for (i = 0; i < ctx->nbufs; i++)
- 		fastrpc_map_put(ctx->maps[i]);
- 
-@@ -547,6 +563,7 @@ static void fastrpc_context_free(struct kref *ref)
- 
- 	kfree(ctx->maps);
- 	kfree(ctx->olaps);
-+	kfree(ctx->args);
- 	kfree(ctx);
- 
- 	/* Release the reference taken in fastrpc_context_alloc() */
-@@ -572,6 +589,54 @@ static void fastrpc_context_put_wq(struct work_struct *work)
- 	fastrpc_context_put(ctx);
- }
- 
-+/* Schedules put_work at most once per ctx; racing callers may both try. */
-+static void fastrpc_context_schedule_put_work(struct fastrpc_invoke_ctx *ctx)
-+{
-+	bool do_schedule;
-+
-+	spin_lock(&ctx->fl->lock);
-+	do_schedule = !ctx->put_work_scheduled;
-+	ctx->put_work_scheduled = true;
-+	spin_unlock(&ctx->fl->lock);
-+
-+	if (do_schedule)
-+		schedule_work(&ctx->put_work);
-+}
-+
-+/* References held by ctx are left intact; only list membership changes. */
-+static void fastrpc_context_save_interrupted(struct fastrpc_invoke_ctx *ctx)
-+{
-+	spin_lock(&ctx->fl->lock);
-+	list_move_tail(&ctx->node, &ctx->fl->interrupted);
-+	spin_unlock(&ctx->fl->lock);
-+}
-+
-+/* Matches on handle+sc, not sc alone, to avoid resuming an unrelated call. */
-+static struct fastrpc_invoke_ctx *fastrpc_context_restore_interrupted(struct fastrpc_user *fl,
-+								      u32 handle, u32 sc)
-+{
-+	struct fastrpc_invoke_ctx *ctx = NULL, *ictx;
-+
-+	spin_lock(&fl->lock);
-+	list_for_each_entry(ictx, &fl->interrupted, node) {
-+		if (ictx->pid == current->pid && ictx->handle == handle &&
-+		    ictx->sc == sc) {
-+			/* May already be mid-teardown; don't resurrect it. */
-+			if (kref_get_unless_zero(&ictx->refcount)) {
-+				ctx = ictx;
-+				list_move_tail(&ctx->node, &fl->pending);
-+			}
-+			break;
-+		}
-+	}
-+	spin_unlock(&fl->lock);
-+
-+	if (ctx)
-+		fastrpc_context_put(ctx);
-+
-+	return ctx;
-+}
-+
- #define CMP(aa, bb) ((aa) == (bb) ? 0 : (aa) < (bb) ? -1 : 1)
- static int olaps_cmp(const void *a, const void *b)
- {
-@@ -622,7 +687,7 @@ static void fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
- }
- 
- static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
--			struct fastrpc_user *user, u32 kernel, u32 sc,
-+			struct fastrpc_user *user, u32 kernel, u32 handle, u32 sc,
- 			struct fastrpc_invoke_args *args)
- {
- 	struct fastrpc_channel_ctx *cctx = user->cctx;
-@@ -654,7 +719,15 @@ static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
- 			kfree(ctx);
- 			return ERR_PTR(-ENOMEM);
- 		}
--		ctx->args = args;
-+		/* Own copy: ctx may outlive the caller's args if parked on fl->interrupted. */
-+		ctx->args = kzalloc_objs(*ctx->args, ctx->nscalars);
-+		if (!ctx->args) {
-+			kfree(ctx->olaps);
-+			kfree(ctx->maps);
-+			kfree(ctx);
-+			return ERR_PTR(-ENOMEM);
-+		}
-+		memcpy(ctx->args, args, ctx->nscalars * sizeof(*args));
- 		fastrpc_get_buff_overlaps(ctx);
- 	}
- 
-@@ -664,6 +737,7 @@ static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
- 	fastrpc_user_get(user);
- 
- 	ctx->sc = sc;
-+	ctx->handle = handle;
- 	ctx->retval = -1;
- 	ctx->pid = current->pid;
- 	ctx->client_id = user->client_id;
-@@ -696,6 +770,7 @@ static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
- 	fastrpc_channel_ctx_put(cctx);
- 	kfree(ctx->maps);
- 	kfree(ctx->olaps);
-+	kfree(ctx->args);
- 	kfree(ctx);
- 
- 	return ERR_PTR(ret);
-@@ -1219,8 +1294,6 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 				   struct fastrpc_invoke_args *args)
- {
- 	struct fastrpc_invoke_ctx *ctx = NULL;
--	struct fastrpc_buf *buf, *b;
--
- 	int err = 0;
- 
- 	if (!fl->sctx)
-@@ -1234,7 +1307,13 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 		return -EPERM;
- 	}
- 
--	ctx = fastrpc_context_alloc(fl, kernel, sc, args);
-+	/* Resume an interrupted invoke instead of resending to the DSP. */
-+	if (!kernel)
-+		ctx = fastrpc_context_restore_interrupted(fl, handle, sc);
-+	if (ctx)
-+		goto wait;
-+
-+	ctx = fastrpc_context_alloc(fl, kernel, handle, sc, args);
- 	if (IS_ERR(ctx))
- 		return PTR_ERR(ctx);
- 
-@@ -1246,9 +1325,17 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 	dma_wmb();
- 	/* Send invoke buffer to remote dsp */
- 	err = fastrpc_invoke_send(fl->sctx, ctx, kernel, handle);
--	if (err)
--		goto bail;
-+	if (err) {
-+		/* Never sent, so not safe to park and resume like bail: does. */
-+		spin_lock(&fl->lock);
-+		list_del_init(&ctx->node);
-+		spin_unlock(&fl->lock);
-+		fastrpc_context_put(ctx);
-+		dev_dbg(fl->sctx->dev, "Error: Invoke Failed %d\n", err);
-+		return err;
-+	}
- 
-+wait:
- 	if (kernel) {
- 		if (!wait_for_completion_timeout(&ctx->work, 10 * HZ))
- 			err = -ETIMEDOUT;
-@@ -1256,6 +1343,14 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 		err = wait_for_completion_interruptible(&ctx->work);
- 	}
- 
-+	if (err == -ETIMEDOUT)
-+		dev_warn(fl->sctx->dev,
-+			 "fastrpc_invoke: TIMEOUT ctxid=0x%llx handle=0x%x nscalars=%d\n",
-+			 ctx->ctxid, handle, ctx->nscalars);
-+	else if (err == -ERESTARTSYS)
-+		dev_dbg(fl->sctx->dev,
-+			"fastrpc_invoke: INTERRUPTED ctxid=0x%llx handle=0x%x nscalars=%d\n",
-+			ctx->ctxid, handle, ctx->nscalars);
- 	if (err)
- 		goto bail;
- 
-@@ -1272,21 +1367,16 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 		goto bail;
- 
- bail:
--	if (err != -ERESTARTSYS && err != -ETIMEDOUT) {
--		/* We are done with this compute context */
--		spin_lock(&fl->lock);
--		list_del(&ctx->node);
--		spin_unlock(&fl->lock);
--		fastrpc_context_put(ctx);
--	}
--
- 	if (err == -ERESTARTSYS) {
-+		fastrpc_context_save_interrupted(ctx);
-+	} else if (err == -ETIMEDOUT) {
-+		/* Leave linked: a late DSP answer or notify_users() still needs to reach it. */
-+		fastrpc_context_put(ctx);
-+	} else {
- 		spin_lock(&fl->lock);
--		list_for_each_entry_safe(buf, b, &fl->mmaps, node) {
--			list_del(&buf->node);
--			list_add_tail(&buf->node, &fl->cctx->invoke_interrupted_mmaps);
--		}
-+		list_del_init(&ctx->node);
- 		spin_unlock(&fl->lock);
-+		fastrpc_context_put(ctx);
- 	}
- 
- 	if (err)
-@@ -1588,13 +1678,28 @@ static int fastrpc_device_release(struct inode *inode, struct file *file)
- {
- 	struct fastrpc_user *fl = (struct fastrpc_user *)file->private_data;
- 	struct fastrpc_channel_ctx *cctx = fl->cctx;
--	unsigned long flags;
-+	struct fastrpc_invoke_ctx *ctx, *n;
-+	int release_err;
- 
--	fastrpc_release_current_dsp_process(fl);
-+	release_err = fastrpc_release_current_dsp_process(fl);
- 
--	spin_lock_irqsave(&cctx->lock, flags);
--	list_del(&fl->user);
--	spin_unlock_irqrestore(&cctx->lock, flags);
 +	/*
-+	 * Drop the invoker ref unconditionally: no retry can arrive once the
-+	 * fd is closed. Drop the worker ref only if the DSP confirmed it is
-+	 * done with the process; otherwise leave ctx linked so a real answer
-+	 * or a later SSR can still release it.
++	 * spi_controller_suspend() marks the controller suspended under
++	 * bus_lock_mutex. Refuse new operations once that has happened, like
++	 * __spi_sync() does for regular messages, so that they cannot race
++	 * with the controller driver's system suspend.
 +	 */
-+	spin_lock(&fl->lock);
-+	list_for_each_entry_safe(ctx, n, &fl->interrupted, node) {
-+		ctx->retval = -EPIPE;
-+		complete(&ctx->work);
-+		spin_unlock(&fl->lock);
-+		if (!release_err)
-+			fastrpc_context_schedule_put_work(ctx);
-+		fastrpc_context_put(ctx);
-+		spin_lock(&fl->lock);
++	if (ctlr->flags & SPI_CONTROLLER_SUSPENDED) {
++		mutex_unlock(&ctlr->io_mutex);
++		mutex_unlock(&ctlr->bus_lock_mutex);
++		if (ctlr->auto_runtime_pm)
++			pm_runtime_put(ctlr->dev.parent);
++		return -ESHUTDOWN;
 +	}
-+	spin_unlock(&fl->lock);
- 
- 	fastrpc_session_free(cctx, fl->sctx);
- 	file->private_data = NULL;
-@@ -1625,6 +1730,7 @@ static int fastrpc_device_open(struct inode *inode, struct file *filp)
- 	spin_lock_init(&fl->lock);
- 	mutex_init(&fl->mutex);
- 	INIT_LIST_HEAD(&fl->pending);
-+	INIT_LIST_HEAD(&fl->interrupted);
- 	INIT_LIST_HEAD(&fl->maps);
- 	INIT_LIST_HEAD(&fl->mmaps);
- 	INIT_LIST_HEAD(&fl->user);
-@@ -2414,7 +2520,6 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	rdev->dma_mask = &data->dma_mask;
- 	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
- 	INIT_LIST_HEAD(&data->users);
--	INIT_LIST_HEAD(&data->invoke_interrupted_mmaps);
- 	spin_lock_init(&data->lock);
- 	idr_init(&data->ctx_idr);
- 	data->domain_id = domain_id;
-@@ -2446,13 +2551,16 @@ static void fastrpc_notify_users(struct fastrpc_user *user)
- 	list_for_each_entry(ctx, &user->pending, node) {
- 		ctx->retval = -EPIPE;
- 		complete(&ctx->work);
--		/*
--		 * fastrpc_invoke_send() took a second reference for the
--		 * DSP response that will now never arrive since the
--		 * channel is gone; schedule the matching put the same
--		 * way a real response would via fastrpc_rpmsg_callback().
--		 */
--		schedule_work(&ctx->put_work);
-+		fastrpc_context_schedule_put_work(ctx);
-+	}
-+	/*
-+	 * Invoker ref for a parked context is released by fastrpc_user_free()
-+	 * or fastrpc_device_release(); this only drops the worker ref.
-+	 */
-+	list_for_each_entry(ctx, &user->interrupted, node) {
-+		ctx->retval = -EPIPE;
-+		complete(&ctx->work);
-+		fastrpc_context_schedule_put_work(ctx);
- 	}
- 	spin_unlock(&user->lock);
- }
-@@ -2460,7 +2568,6 @@ static void fastrpc_notify_users(struct fastrpc_user *user)
- static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- {
- 	struct fastrpc_channel_ctx *cctx = dev_get_drvdata(&rpdev->dev);
--	struct fastrpc_buf *buf, *b;
- 	struct fastrpc_user *user;
- 	unsigned long flags;
- 
-@@ -2477,9 +2584,6 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- 		fastrpc_notify_users(user);
- 	spin_unlock_irqrestore(&cctx->lock, flags);
- 
--	list_for_each_entry_safe(buf, b, &cctx->invoke_interrupted_mmaps, node)
--		list_del(&buf->node);
--
- 	if (cctx->remote_heap_size && cctx->vmcount) {
- 		u64 src_perms = 0;
- 		int err, i;
-@@ -2535,11 +2639,11 @@ static int fastrpc_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
- 	complete(&ctx->work);
- 
- 	/*
--	 * The DMA buffer associated with the context cannot be freed in
--	 * interrupt context so schedule it through a worker thread to
--	 * avoid a kernel BUG.
-+	 * Can't free the DMA buffer in interrupt context; defer to a
-+	 * worker. Guarded: notify_users()/device_release() may also be
-+	 * racing to schedule this for the same ctx.
- 	 */
--	schedule_work(&ctx->put_work);
-+	fastrpc_context_schedule_put_work(ctx);
- 
++
  	return 0;
  }
--- 
-2.53.0
+ 
+
+---
+base-commit: bc71431221f5ba8bb33918399552636e059c2c45
+change-id: 20261217-spi-mem-suspended-4886f5ac68d9
+
+Best regards,
+--  
+Kevin Hilman (TI) <khilman@baylibre.com>
 
