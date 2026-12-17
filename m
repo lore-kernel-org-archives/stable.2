@@ -1,102 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510088;
-	b=Ln5DzJjMAW5NkKrLW9CbRIn0+odUS87S/PEl9pFuQWQksKSqbc+F6tbVb1M3uKfmGO8t
-	 h3WnT8KeSR6bCUlABpJIYjvwVBnJTbIJps1CNWALMS4UfVzJrrIVak5lNJ2ctaJFzCuFq
-	 St6qiQrc8T/AHa34Cw89giWqC482X6/BOlsItyEahoyW6Gw/3/RlWL1SKhDJnUt47GPHl
-	 UjKSkUZJHSJ5Tc76qaLsrmMPXJdjKRtAeT8PPnm0CASRzS4Rc6BdPB2Y3YzGTwpDrHcrJ
-	 im8Cf8e/ZoQAnX/wvuOMN+oo7BvZKCXA/r7pT3GeiQ1qSuKHIwBnI1Z6vGbGYIovLdQ==
+	t=1797510105;
+	b=QpqZh1z1r06eucfPyLNvOaf92hyR+rpy0g6R6odGVjQUU0YBJ/rRUMrRe+ZZl/9bZJZy
+	 /SGxK6S9qfPrSXtvEOT0fH8eASdoSLmEuFBMAoWNZsJ4ayGnG3DK4tfVKmD21m2Q5ZFkc
+	 rNPI07s+Z3Q7Y79ktJr7umUPIQCRLt/g/bg2M4a7VRiG3itTKZaCQBGZM+R/B+vdo/UJp
+	 xcJ6jfL6HtXSrlmQG5ImVQWK/zAGh9GX7I73vrjXESbqjQxei2LjrUlGTL5ZXcXi6BDA8
+	 9f1rtwE0Wl+7jKO1pnKz0fBDbO69j173fYFsyYHHI1CO5P0kU1m162CXnsFlOYzfw/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510088;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:
-	 X-Spam-Flag:X-Spam-Level;
-	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
-	b=omYJCgCOSKik7Bksfjx1V7OB9D3nL3VFbvf4XEtI5f9SNRZZpw9BjIqbJGZ2rIFmYrEJ
-	 q+bmDUGbgeUl5VQ8iFbhPlxGFyPdD8HyF/1sH9nSuY96FFRgB6S5RFPsDY+s0KTHeCxId
-	 8518LdLmT0jWQ6OJcPypmhKRwzbb+bIFf0yQbSCad9BZilq1TkCDOTRu8ZBOpAkrVKASk
-	 WiNBDmeUoE5ay1ZK4cXs7W+UqBTismLWzRAWYT3m6/jM1eRUUpgoHhHAt98M82hUq6fYQ
-	 3ZWiOm2xrR+UKfl5d2HZMmJiFKZyzMBa+C6sXYxHvzC9uh4q3lSnvTiZ+s94rHTCUIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510105;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=xKs/q5tLySHQtoysTKcV8fAZUSzahiAJYh/zmkPavcw=;
+	b=ZRsv586Y+wUoJLROQ3oQ3BjD5aKZXXsEgApsjkIhzsd6vb7TPQWMg0ND+2HQ9MCKYJRe
+	 RgmPKLzxTcbQ1oJRtk3AJbEQzwVuoaa+suaoMctKCv7SnA6tJ/v0DN3HbBFZGsJgmRHh6
+	 GKVlyO0DalXxhSNfFM0M9RttfgX4ErDoGergAWv4Q7dwhl/+msrqu5Npz0l/G78A+yZIl
+	 z220PcGUhWGIw+/lukMMf+OpuuPBsABl0WpGp1JhnBFE39oZJhI09feEcBBdPDWt1mibi
+	 A1gk1rrOfYn0FJe7JjKcMRMrWAS3Y0LLFknfdnUgOTkzGTqEBv6WIWIM7hkq8Xhgktw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=I00V8zVX;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h38Ot4QN;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=I00V8zVX;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h38Ot4QN;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ci3sG7cd;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441DA606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:21:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 441DA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0AB4606A32E
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:21:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0AB4606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=I00V8zVX;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h38Ot4QN;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=I00V8zVX;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=h38Ot4QN
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 040F2221BA;
-	Thu, 17 Dec 2026 12:21:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797510077; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
-	b=I00V8zVXnjvLmkdzBHacS5Q/rsUt+B1do77rBdP5mPik12T3JFpcAsKIu8yTciHhIflaTa
-	G64cAmWJPqraSOP4yislxGXUYDLyi3OH1xzFXhiseEa0iL5fxDTyXcTg1MoybbJ2iKdApO
-	u4dEoYXm5tDY4RtXg1sw6yK8O3hPRfw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797510077;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
-	b=h38Ot4QNTzz9Vt/69tHnDacyGpceYl1ZGbQ7BM8IQ+y/nDhyx3ZEtXh2mjjGShR7L1AbKq
-	4jz4UZR14jwN7rBg==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797510077; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
-	b=I00V8zVXnjvLmkdzBHacS5Q/rsUt+B1do77rBdP5mPik12T3JFpcAsKIu8yTciHhIflaTa
-	G64cAmWJPqraSOP4yislxGXUYDLyi3OH1xzFXhiseEa0iL5fxDTyXcTg1MoybbJ2iKdApO
-	u4dEoYXm5tDY4RtXg1sw6yK8O3hPRfw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797510077;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=FnrD5gRn6uje4YLvTSgvgPpD2vKPlt/xIfSxjwFVpmc=;
-	b=h38Ot4QNTzz9Vt/69tHnDacyGpceYl1ZGbQ7BM8IQ+y/nDhyx3ZEtXh2mjjGShR7L1AbKq
-	4jz4UZR14jwN7rBg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 230061348F;
-	Thu, 17 Dec 2026 12:21:16 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id l2QbA7zTI2stFwAAD6G6ig
-	(envelope-from <fmancera@suse.de>); Thu, 17 Dec 2026 12:21:16 +0000
-Message-ID: <6c4cab49-321f-4166-8ef8-a33fba59e8e6@suse.de>
-Date: Thu, 17 Dec 2026 13:19:39 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ci3sG7cd
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-93f20b304c0so57533885a.3
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 04:21:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797510103; x=1798114903; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xKs/q5tLySHQtoysTKcV8fAZUSzahiAJYh/zmkPavcw=;
+        b=ci3sG7cdkhlLJbmgg4DN8I5edFrFGbBA724ZsPjiPrk8hrvGNfk/f9EgfnZ8wJ8BM2
+         XdioZiO2Vh0+Cm51s3GcnoBYB6dFaoqbd8TSB50xsX4m88rPEeG/Se8/1D6Vch4QcZwD
+         hxGNpqQaFubxSw7xbcGw/WWT3iPzavvA+h04hIVDNONYxWTkLTHCslP9/zmZKy/ONoJU
+         bTtrRv51Zt5Kap9/vMptqwlmr9WBY7QqdN07AhQC59Y9cbJY/a+ybVLdS7Z+f8IItf2t
+         kT/FiQ3Caut2ltKWgDEUnAguYpnqhghdEoor5NJK5gUzWo5LEWA612rWx8p6vLfOzJHV
+         1vOw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797510103; x=1798114903;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xKs/q5tLySHQtoysTKcV8fAZUSzahiAJYh/zmkPavcw=;
+        b=YAH5vSEefivOkAesgoEQlECpy0N814jYymr6WqGjcBF8qjH2kAzNbgsBDEzDTtOkvo
+         UIZZ4LOTqxzKTOUAugkn9hXEjnX8yhg5uMNANbsqpIprYJrDtU6WVCTnQzqsZdr7RJ8T
+         I01dsVB1VG3Qh4aT/ElbvwXNrsYfT7wKyV6ytD6eIoRqZXjNNB3JZC62xgjLfI15JnsK
+         OzSdsLrxtAEvlKZHdS8Ik2qx/2HwAo/ReEcYMXP+L1RuFPHcU6drx9NoKn7x0rhe5XUM
+         evQYYnWVCzz+h7JqkSc3fgPD50flnfERaYclkO2zVsUcfDZQ/JXvtUeIr3NUhnjLEV8S
+         NbMw==
+X-Forwarded-Encrypted: i=1; AL+hErFJKiLU+rhLQ+QopdUlp4fmuXWErRiV4Ic6IvcTH91h3mCfE/iSmDyhNq7PHeA7su/Ual4rv7Y=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFK1oBbRZeUe/lDjA0x3kALBwgAh34GqGMYR1MU4/eHxG9wq5g/
+	fa/m+sAAa9A2ZeM0vH4G1QFXYo5LrfztdX8SNqYAVyASJfKHiOJV2uMx
+X-Gm-Gg: AZFdTZduFatKurhxBMAx9Y7iqdyUKdpeiEfYhtnIrwVDA2DwZPddD7IP7aANASFdPzi
+	6pg/8fRi9mrfhA4W4LJOxwviOzFs3VdsGPr4nCHphQxd01knKEkqKqizqfj02wPYolODiwXJpDE
+	QrUBPS1WQplsyDIV1jYTqFd6Hu73wFSWgfwDQDclNhC0Vz6Ht9Q9pbvzNZ1qiS+7lFflxrC+WTF
+	8nsmlgDEGtjcLzIEqCMkhpY2w/Ois292whQeVP8iKJOrbo2oItl3QmlbMk30wT2yiTItU9o9p3y
+	PrW3qPEYdERFoEnMc1VLQU9YmH/FMfE18177nPXAKEhb/a3myibFhk/oyrTktIIQyKrVLUaRAo9
+	mkJM0vABY33Q/gRbo1NXjvXxnU5PZLR6CGSzNMnYZZMLa0GXdOWeeebjbBZh97tQQTwZn+C3z29
+	cGmJw8HDknDhSZ0a1xPugj8Kh2verRT7YvPc6UhdBwcWoKUlWBM0GWOSTR1fKeoBEA7Te9b+2I1
+	3nDCkUpEyG8WgmiR1TDRARP6W9rOtiSwf8i2kL4cRoekVt/fx8c7/432ashhPGqqfH4ufkGOyay
+	EgRDKmCDpHOvvQIeEppiZ2hWvbb6N4ZOBaLX/2JSC3f9H18QEl+hVUaqw2b/dstQmk24Se1gOEP
+	pKU2UgA==
+X-Received: by 2002:a05:620a:a881:20b0:949:75de:b222 with SMTP id af79cd13be357-94f1161e0d0mr190006485a.26.1797510103119;
+        Thu, 17 Dec 2026 04:21:43 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:15::])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357d1b4bsm42790356d6.14.2026.12.17.04.21.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 04:21:42 -0800 (PST)
+Date: Thu, 17 Dec 2026 04:21:42 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: "Gregory Price (Meta)" <gourry@gourry.net>
+Cc: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+	Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Arnd Bergmann <arnd@arndb.de>, 
+	Feng Tang <feng.79.tang@gmail.com>, Michal Hocko <mhocko@suse.com>, Wei Xu <weixugc@google.com>, 
+	"Aneesh Kumar K.V" <aneesh.kumar@linux.ibm.com>, Ingo Molnar <mingo@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Juri Lelli <juri.lelli@redhat.com>, 
+	Vincent Guittot <vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
+	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 1/6] mm/mempolicy: respect the size of the last input
+ bitmap word
+Message-ID: <20261217121958.500509-10-joshua.hahnjy@gmail.com>
+References: <20261211-mempolicy-fixes-v1-0-25d5529aa0d6@gourry.net>
+ <20261211-mempolicy-fixes-v1-1-25d5529aa0d6@gourry.net>
+ <20261214113136.500509-2-joshua.hahnjy@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -106,102 +111,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v2] vxlan: fix NULL deref when joining a group without
- a socket
-To: Wentao Luo <luowentao077@gmail.com>, netdev@vger.kernel.org,
- Jiri Benc <jbenc@redhat.com>
-Cc: Wen Gu <guwen@linux.alibaba.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Kuniyuki Iwashima <kuniyu@google.com>,
- Antonio Quartulli <antonio@openvpn.net>, ecree.xilinx@gmail.com,
- stable@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
-Content-Language: en-US
-From: Fernando Fernandez Mancera <fmancera@suse.de>
-In-Reply-To: <57fbe990-2291-4680-8434-0aa6900062da@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Spamd-Result: default: False [-11.79 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	RCVD_TLS_ALL(0.00)[];
-	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	TAGGED_RCPT(0.00)[netdev];
-	MID_RHS_MATCH_FROM(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[linux.alibaba.com,lunn.ch,davemloft.net,kernel.org,redhat.com,google.com,openvpn.net,gmail.com,vger.kernel.org];
-	FREEMAIL_TO(0.00)[gmail.com,vger.kernel.org,redhat.com];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
-X-Spam-Score: -11.79
-X-Spam-Flag: NO
-X-Spam-Level: 
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214113136.500509-2-joshua.hahnjy@gmail.com>
 
-On 12/16/26 1:23 PM, Wentao Luo wrote:
-> vxlan_nl2conf() and vxlan_dev_configure() allow combining
-> IFLA_VXLAN_COLLECT_METADATA with an IPv6 multicast group (e.g.
-> "external group ff05::1"), even without vnifilter. Before commit
-> d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter"),
-> vxlan_sock_add() failed with -EAFNOSUPPORT under ipv6.disable=1 before
-> vxlan_open() could join the group. Since then, vxlan_sock_add() ignores
-> -EAFNOSUPPORT on the IPv6 socket, creates the IPv4 socket, and returns 0
-> with vn6_sock NULL; vxlan_open() then proceeds to vxlan_multicast_join()
-> -> vxlan_igmp_join() and dereferences vn6_sock.
+On Mon, Dec 14, 2026 at 03:35:52AM -0800, Joshua Hahn wrote:
+> On Fri, Dec 11, 2026 at 11:38:37AM -0500, Gregory Price (Meta) wrote:
+> > set_mempolicy() and mbind() can return EINVAL for nodemasks with nonzero
+> > padding beyond the requested size. On a 64-bit kernel, a compat call
+> > with a 1056-bit zero mask ending at a guard page returns EFAULT because
+> > it reads four bytes past the mask.
 > 
-> The same crash is also reached on an external vnifilter device when
-> adding an IPv6 multicast group while the device is up:
+> I the issue is actually even bigger than is presented, since the window
+> is not aligned properly I think this also means some nodes aren't
+> checked.
 > 
->    BUG: KASAN: null-ptr-deref in vxlan_igmp_join+0xb8/0x18c
->    Read of size 8 at addr 0000000000000010 by task bridge/729
->    Call trace:
->     show_stack+0x18/0x24 (C)
->     dump_stack_lvl+0x78/0x90
->     print_report+0x468/0x5cc
->     kasan_report+0xa4/0xf0
->     __asan_load8+0x7c/0xd0
->     vxlan_igmp_join+0xb8/0x18c
->     vxlan_vni_update_group+0x2b4/0x390
->     vxlan_process_vni_filter+0xfe0/0x1750
->     vxlan_vnifilter_process+0x218/0x270
->     rtnetlink_rcv_msg+0x1ec/0x514
->     netlink_rcv_skb+0xc0/0x1f0
->     rtnetlink_rcv+0x18/0x24
->     netlink_unicast+0x4b8/0x558
->     netlink_sendmsg+0x2b8/0x584
->     ...
+> > Validate only the significant bits in the last word. Keep the backwards
+> > walk word-aligned so it also checks unsupported bits on small-node-limit
+> > configurations.
+> > 
+> > Reported-by: Sashiko <sashiko-bot@kernel.org>
+> > Closes: https://sashiko.dev/bug/linux-63f6e8fb-3a25-4aa5-94b3-1e1eaacf85f1
+> > Fixes: e130242dc351 ("mm: simplify compat numa syscalls")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 > 
-> Return -EAFNOSUPPORT from vxlan_igmp_join() when the socket for the
-> address family is NULL, and return 0 from vxlan_igmp_leave() since
-> there is no membership to drop.
-> 
-> Note that vxlan_igmp_leave() can still be reached with vn6_sock NULL
-> after a failed join: vxlan_multicast_join_vnigrp() runs its rollback
-> loop when the first join fails (vgood is NULL), and
-> vxlan_vni_update_group() stores vninode->remote_ip before joining so a
-> subsequent stop, delete, or group update calls vxlan_igmp_leave().
-> Returning 0 lets those callers continue instead of aborting on a missing
-> socket.
-> 
-> Fixes: d074bf960044 ("vxlan: correctly handle ipv6.disable module parameter")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Wentao Luo <luowentao077@gmail.com>
+> Looks good to me, have a great day Gregory!
+> Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 
-Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
+I also tested this and reproduced the bug / fix in a VM.
+- set_mempolicy() with a 1056-bit mask ending at a guard page returned
+  EFAULT, and
+- set_mempolicy()/mbind() with a stray bit past maxnode in the last word
+  returned EINVAL.
+With this patch both succeeded:
+Tested-by: Joshua Hahn <joshua.hahnjy@gmail.com>
 
-Thanks!
+> Orthogonally get_nodes() was pretty dense to understand, a bunch of
+> bitwise operations that I didn't really understand :p (but maybe that's
+> just all bitwise operations)
