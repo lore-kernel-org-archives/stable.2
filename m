@@ -1,56 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518533;
-	b=nz+gLFxFO7P+vqGvt//0iVvMH4gU7gTRzODG6le7m77vUsV2b1eVyZ+jxVrD2RiEhNYK
-	 gSC3y/iKXCDhoxZadrJTV+PWE8sBQwLSnE+J//aHY0AUltXHcE4AgjyqSVmlzlxFDfHa8
-	 AMUJZEkEAU7ObEf+eQzvinDvk6BwbXy9AcgRyPC18IA5WwRxeTW8KzWcYqsWzDg5vR2+8
-	 GRf1Q98z/iq4sAOCdlSQtIjmo5xfhvubc8rs6WrEd6ZG/m+RFT1S7rzkRPLbiQexl1EN/
-	 6l23NHfBsWXg7V0zr8ZKuPO8/CZZYJHKP0SCzPyTmoU/jDCInBLVGaK51I/RExjF1fQ==
+	t=1797518542;
+	b=vzenrQC4h8bYcz1rY7tnFZzmkpzRPbJcHSOz1g9b2g7NCQX+FyUsD9WqmVVmzV0MXCao
+	 T8K1/ueKd5JtkAsF52Nsh+h5IZLHHCNP+NXv4Jsl9i2Bp65GwNtwKLQaum/OsrHeqs4iA
+	 QfzyeqL1NgtvbHBFwYA/V7NTUblKPzrkv0Bf0LJNa6aAvr7sJCFc9++e/7R1cJaeSxdR+
+	 B+bO7x9V0bVfA2A4WFPgV3PiPTqfyUSLnJVCLXNLCdFmNnCeFf9dhrbFUnk9vNvaip/gS
+	 yXxn3490ltlmwIlCfV2DdtcdnIW7AT+OlVCBjRqlxdipcy9V4ARLgyhyswLo07uQvJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518533;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=D7jqHM5igN/g0qSUa+p8M3qhD1iKhK/V5PtypZjs3sw=;
-	b=wNYafHxlDZSxg/kg4gMfkIdormKyYysKEcCk1VsVtTfYpS13jmO5fEAcsthD/DC5bJpV
-	 Cdr5usoRYhzAFuZ8/nhbAmJ1eVaLu7xxqI4QxGeytPl9GyeZz4OTT2pHouTIlLSpHk1yo
-	 cozgsY7Fm06yxrn+g6xxhpJdvaSOmqV6Rfsq9JRKyOkJ9Zvgv/oE5rTZtMGrlSjbxOVTQ
-	 OHcnW09/Cr0/lcC62yN88CGE49noiJTkHG7GlL20pnG+cZuJ1j6ZTpWTfTMiXg6XhA++W
-	 J+Xd3xA574l2t7MUxF/qdILrisTsEhmrfyStjS+35f+VzQeSzchXH4PJibTPtrHH3Dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518542;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DDZd/RAz21Xm9n2U/b88x4mVo50HMX/RwydKPNmMZTU=;
+	b=VMg4Pqc6xq5o0osoFTh64jXEDSvoLboX9ZVKPI0ebU3L4mw0J7NmkVsTdxa1uIn//Jyz
+	 qtb+5JTDdhvj+taFBnmHevevq8AdIi3hljhtRapAPx1D5lsY3gDKkRerAksCKJngOM7AL
+	 t+ljgQ5wt5ueTTkRQv+2GX0XaMYWFN/XzKq+J07aYM7j8JjIywXEmWkwowIyTnZqOwOBu
+	 jzOnEDHEHuYQxqxsLm8XIapx5bQ6zG1FtDFJD2rhi1rZtY6tzPP3pju7sflwvDAg1JYik
+	 pr3WoVfS30qwNwGZAvLAhIpzO3MGaKOLI1765PcP81z6TSdGpcX771uSF0uYXx8es8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf8Vz5EK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cDMLuC4Q;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82554606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:42:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E04E606A32C
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:42:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E04E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf8Vz5EK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0A01F00936;
-	Thu, 17 Dec 2026 14:42:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518533;
-	bh=D7jqHM5igN/g0qSUa+p8M3qhD1iKhK/V5PtypZjs3sw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Pf8Vz5EK8JGxNvOeTWXSfuV7+5aSUKW47PH1qIERfG8qmN8SMCwzjZTbzeOO2uEMi
-	 4wmdRq3U9lk924kdbUPPNJ1ik43fABHQtPWrOYfxC6UmXT9CHQt99Pm0321i7/FavJ
-	 JhyCrLJkO+3wuFjG5D2O8mVYrfCO31dn+NGEGyLRK6HNTpjqH4i9Ugoyq54KgslW1J
-	 /qZ5l3Bgen8u0x87xkBiDXaKZUClujlgRZlWxwzaZkcc69QRYuldWou0L1OZ38OEsd
-	 hSGx6BRi/MyMTWrxRVHVrUzus942AyDc9gedtx10giXtki7hfgohE5T1dXfIjxJUKO
-	 R7Hyrwr6owZ6g==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Guixin Liu <kanie@linux.alibaba.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] nvme-fcloop: initialize port structures before publishing them
-Date: Thu, 17 Dec 2026 09:42:11 -0500
-Message-ID: <20261217144135.2958367-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121639-uptown-copied-2639@gregkh>
-References: <2026121639-uptown-copied-2639@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cDMLuC4Q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797518542; x=1829054542;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=DDZd/RAz21Xm9n2U/b88x4mVo50HMX/RwydKPNmMZTU=;
+  b=cDMLuC4Q4SxiCzOdRIgob+zaGuGiymAr28LGXT8NI2YirQ2kEpvQl6WH
+   fGV2iCRz0j0eLxflUCKESvXm3qinfWkH0Mk5MXGrHyUuEp8AmtilO4vvb
+   JCp+v98LdLigaXZxue+UOtmMDX17GDd+mi7xmGbXFIYpCVgrTcpIKb3uS
+   mgmtphkmBVXLBHNssHe0ZuG/0PYzB3ZwP8UtFtv+KaWJddD/kxSOsmc6U
+   sdoWapehUuyxPGMNoPQ/FgRblv/wTPnOFkEOH2EtgQYyYj1wzhO5EtLJW
+   mubYx90+RrFKJu6O5dkCJuTUOu9THpR01ZhRpIXsr+tBV9H/DAJjBI7pP
+   w==;
+X-CSE-ConnectionGUID: i5+53zt4QqOR/lLH0DLpWA==
+X-CSE-MsgGUID: C+TzzWKwRd6O0SSrEfqjnA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6639754"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6639754"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 06:42:21 -0800
+X-CSE-ConnectionGUID: oRPEKZAOSTaBFhn3tdt+DA==
+X-CSE-MsgGUID: hK68OsTRRW2Dkok2idXogg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17795218"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa005.fm.intel.com with ESMTP; 17 Dec 2026 06:42:19 -0800
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Matthew Brost <matthew.brost@intel.com>
+Cc: Raag Jadav <raag.jadav@intel.com>,
+	Ramesh Babu B <ramesh.babu.b@intel.com>,
+	intel-xe@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org,
+	anshuman.gupta@intel.com,
+	badal.nilawar@intel.com,
+	stable@vger.kernel.org
+Subject: [PATCH v2 0/2] drm/xe/i2c: Fix teardown race
+Date: Thu, 17 Dec 2026 15:42:16 +0100
+Message-ID: <20261217144218.428160-1-heikki.krogerus@linux.intel.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,103 +86,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Guixin Liu <kanie@linux.alibaba.com>
+Changed in v2:
+- Hopefully prevented the potential use-after-free that sashiko-bot
+  found in v1.
+- Closed another race window found by our internal review tools - the
+  one in amc_alert_reason_show().
+- The commit message of the second patch had to be rewritten,
+  including the subject line.
+- kernel-doc for xe_irq_synchronize_irq()
 
-[ Upstream commit d2590da0412eef1b0d625651303bfbc117d06a3c ]
+v1: https://lists.freedesktop.org/archives/intel-xe/2026-December/154131.html
 
-fcloop_create_remote_port() and fcloop_create_target_port() publish the
-new port in nport before initializing its flags, lock, LS work and LS
-list, and do so without fcloop_lock. A concurrent del_remote_port or
-del_target_port write can pick up the half-initialized port and call
-flush_work() on an uninitialized work_struct and list_empty() on an
-uninitialized list head. The private area comes from kmalloc(), so
-these fields contain heap garbage.
+Heikki Krogerus (2):
+  drm/xe: Add xe_irq_synchronize_irq() helper
+  drm/xe/i2c: Prevent IRQ race and UAF during xe_i2c_remove()
 
-Initialize everything before publishing, and publish under fcloop_lock
-so the unlink side sees either NULL or a fully initialized port.
+ drivers/gpu/drm/xe/xe_amc.c | 23 ++++++++++++++++++-----
+ drivers/gpu/drm/xe/xe_i2c.c | 25 ++++++++++++++++++++-----
+ drivers/gpu/drm/xe/xe_irq.c | 20 ++++++++++++++++----
+ drivers/gpu/drm/xe/xe_irq.h |  1 +
+ 4 files changed, 55 insertions(+), 14 deletions(-)
 
-Fixes: 38803fcffb5b ("nvme-fcloop: fix deallocation of working context")
-Fixes: 437c0b824dbd ("nvme-fcloop: add target to host LS request support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-[ sashal: Omitted the flags initializers because neither port structure has a flags field. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/nvme/target/fcloop.c | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/nvme/target/fcloop.c b/drivers/nvme/target/fcloop.c
-index f1b5ffc00ce88..7f641060f65c6 100644
---- a/drivers/nvme/target/fcloop.c
-+++ b/drivers/nvme/target/fcloop.c
-@@ -1317,6 +1317,7 @@ fcloop_create_remote_port(struct device *dev, struct device_attribute *attr,
- 	struct fcloop_nport *nport;
- 	struct fcloop_rport *rport;
- 	struct nvme_fc_port_info pinfo;
-+	unsigned long flags;
- 	int ret;
- 
- 	nport = fcloop_alloc_nport(buf, count, true);
-@@ -1339,17 +1340,20 @@ fcloop_create_remote_port(struct device *dev, struct device_attribute *attr,
- 	/* success */
- 	rport = remoteport->private;
- 	rport->remoteport = remoteport;
-+	rport->nport = nport;
-+	rport->lport = nport->lport;
-+	spin_lock_init(&rport->lock);
-+	INIT_WORK(&rport->ls_work, fcloop_rport_lsrqst_work);
-+	INIT_LIST_HEAD(&rport->ls_list);
-+
-+	spin_lock_irqsave(&fcloop_lock, flags);
- 	rport->targetport = (nport->tport) ?  nport->tport->targetport : NULL;
- 	if (nport->tport) {
- 		nport->tport->remoteport = remoteport;
- 		nport->tport->lport = nport->lport;
- 	}
--	rport->nport = nport;
--	rport->lport = nport->lport;
- 	nport->rport = rport;
--	spin_lock_init(&rport->lock);
--	INIT_WORK(&rport->ls_work, fcloop_rport_lsrqst_work);
--	INIT_LIST_HEAD(&rport->ls_list);
-+	spin_unlock_irqrestore(&fcloop_lock, flags);
- 
- 	return count;
- }
-@@ -1421,6 +1425,7 @@ fcloop_create_target_port(struct device *dev, struct device_attribute *attr,
- 	struct fcloop_nport *nport;
- 	struct fcloop_tport *tport;
- 	struct nvmet_fc_port_info tinfo;
-+	unsigned long flags;
- 	int ret;
- 
- 	nport = fcloop_alloc_nport(buf, count, false);
-@@ -1441,16 +1446,19 @@ fcloop_create_target_port(struct device *dev, struct device_attribute *attr,
- 	/* success */
- 	tport = targetport->private;
- 	tport->targetport = targetport;
--	tport->remoteport = (nport->rport) ?  nport->rport->remoteport : NULL;
--	if (nport->rport)
--		nport->rport->targetport = targetport;
- 	tport->nport = nport;
- 	tport->lport = nport->lport;
--	nport->tport = tport;
- 	spin_lock_init(&tport->lock);
- 	INIT_WORK(&tport->ls_work, fcloop_tport_lsrqst_work);
- 	INIT_LIST_HEAD(&tport->ls_list);
- 
-+	spin_lock_irqsave(&fcloop_lock, flags);
-+	tport->remoteport = (nport->rport) ?  nport->rport->remoteport : NULL;
-+	if (nport->rport)
-+		nport->rport->targetport = targetport;
-+	nport->tport = tport;
-+	spin_unlock_irqrestore(&fcloop_lock, flags);
-+
- 	return count;
- }
- 
 -- 
-2.53.0
+2.50.1
 
