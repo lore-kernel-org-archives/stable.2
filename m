@@ -1,60 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797499947;
-	b=LyYQHQvnHm0HFb86ls/f2sPNCyed8Q5uOQeoj6kz1ckW0OXGkTBrV9EU92UwUWHtDCkE
-	 dTdHp+C7+mDdRNHyhRj7aTuwrucalw3YBIWAswagGYKOYsakeQCAJjCMHinHBI36pF4QA
-	 GxtniQj7PwotT89tPT0xHu9Jo7CAsRtPxZLdCVtVAOO2bPKTqPTKnPG+21B9z+eGX6vJp
-	 DurT3UsX77NF/TNEwYEL2+d57wq5jVnoji/MJcLf5D35NzwZI0N1vFMsWBgh40p6sM59G
-	 j8mtrKUtS501eidBD4h+uHWv438UsDMMtnmZH8HQCm7T4omlUMzuKqR1+uRv+g94u7Q==
+	b=edu2pOQOY5RNVhKT3rThtDCrFdmx/BiPG9LlLspXBrTi9PIOIo2cSbZRrCmUVGXXKhgE
+	 0+SaCrPEaSV2QUhFBnKbDAQjNVv5QowwJ1qdrLxgH+xqHdXmOzMpN64YJ0Gt9BZB8T1n+
+	 wmd114Q9cmOZJTrhK4KHpLrXFzPoYpMOMk8dF/E5EfkMGeKPgFxKH/hbdzqGGmS8Agh73
+	 XvZiqBuneONURYBhRz2MntmS3PTvFS1/xUZi5W2L+GN5Hmy32z3icjLkQIJTRBSFNJ7LG
+	 UJkYGl1/v2VUiQ5nAAUnWY6SsOCDoe6lWUvEUSm/JGp0oiN2dPaZPUN2LTVaIEfHNwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797499947;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=BLS7ndDYGe1KkYAIevtaZyVHtwu4+QVXxASFranYlcI=;
-	b=rGXKviPj2RQ1VnlSVvZtLL7SBa6uJWo3nGl1YwDzr+RcV4bDAECHCSZ/zEcpekWWrqvd
-	 55HchJK+VsSfoxOvwesmHfF+Vn/3tLOObDiKzbd3hU3CpEAK5sLvRLSPCa7H/QSsIHwC4
-	 XnqqvxEP5/LsU04ocE4GPFTfcAle1bZXoZnn86yMHGvuVC1uG8WEPz4E/IVR/TscYvc5k
-	 fJODnA3sjlDZnlQl9btuySGE4FdsO8FfaPGnAEDN7BV0PJzmOKgg7DQfs83Az8+sA1gpl
-	 uXh5zf12v16fFALOssYWOXISIWQGY8VFsLqkTwzLR2IUczui+oPBkFwHtx4Jt4PsjJA==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
+	bh=xsX8ir+H+ngd45VO+JZb5rWY4NrciaD+V6J5WWRimzo=;
+	b=esubDufPhmeyG/nld3afrj6OGnKcCgz5R6vMdUBa38jeIVxzaiC/3kCpQCgXHSsl9cZU
+	 1mATxoSXNtY7g7VNGKDWwzlYedO1k5aCakxj8czqKgW+SD/4qieaTQJlPblbliBklIIwE
+	 RZptaAo35EPuVso25fdpwf5qHKDU+qSLjKXcPk/JUlnDHgu86NFlaZyfK5GWSQWyqzriS
+	 piMmg6Zbic4JCpuipW+H5dCK0PhkQONkp2Zn/zornnNWdarhOQHI2oIjreVHzRY5iYkiE
+	 Il0PDpqmY7jOrRejA8sDI1qeHZewPuBX7bYBUDKlQC6Dufovprydahli5+m/ZeokKkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZALG5sT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OsR+3nNM;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5860D606A32E;
-	Thu, 17 Dec 2026 09:32:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 689F1606A332
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:32:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 689F1606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lZALG5sT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B91581F01565;
-	Thu, 17 Dec 2026 09:32:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797499947;
-	bh=BLS7ndDYGe1KkYAIevtaZyVHtwu4+QVXxASFranYlcI=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=lZALG5sTXlMPqrsOLS/yaty2jriR/LTyg3IdEkV8qdFkn4YJsyZPlWwfF0XkAqown
-	 3BuqkKcgoaRM8yFRhzGBYmukCsSNovqcKKm3Ctw4txJpl7hhyvL1ZjXInR40k254q1
-	 4K+LX6Un3wdbHsq1NRjZUakrIvF5dJwVngztyjcetUsoSlAbkC9Sis9dDAGkngYMPF
-	 0VkLqgYxFGQYCCxiRVpQovc29HbEmnVWG/FMpk6PmFRQ2CMDLDlkJAVa5O8of+K+WD
-	 fV8gUItx7obJYR2SXH12dgk9enR2mry/4PvgNBX8BfX7bvlb1a14WcjNdvfaUzJLfY
-	 oSX81bSpC0wRw==
-Subject:
- Re: [PATCH net] ixgbe: ptp: init timecounter before registering the clock
-From: netdev-bot+sashiko@kernel.org
-To: yuanfuxie@stu.pku.edu.cn
-Cc: anthony.l.nguyen@intel.com, przemyslaw.kitszel@intel.com,
- intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org,
- richardcochran@gmail.com, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, kuba@kernel.org
-Date: Thu, 17 Dec 2026 09:32:26 +0000
-Message-ID: <179749994630.3147.11476540256875660831@kernel.org>
-In-Reply-To: <20261214082939.2497544-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261214082939.2497544-1-yuanfuxie@stu.pku.edu.cn>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OsR+3nNM
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f052ae3c86so3222255ad.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 01:32:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797499947; x=1798104747; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xsX8ir+H+ngd45VO+JZb5rWY4NrciaD+V6J5WWRimzo=;
+        b=OsR+3nNMbEoaCyU/L3fqvwFBIGths0O3mOivtZRH/L014+MgF3TttYkswHh+HDRfhp
+         LhJ7uKBPhccShdNpDubiYoXDoYCkpN1xrbmCMANfTQqGXQXW/eKuAIGWrBPjhEBD/Ons
+         TcRdzuc0L2lOChkQFX2RFyvfs5BD6yMSoCGVd4NN0TeuPwd9suB/WZc5fAk9TK9S8n9A
+         wlQESlbnuYcOWR41JPYTfB24IfGAcgfaC4gJxhkwJwHs5Olw+KgdB5NhTmWrp23risQE
+         zjmF0xiHJdbHWTfBO6tVnX8lbZeBYLEpreV25mrtMD7bk/XwjbStXoSD56xpJ7O2gvzJ
+         kltA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797499947; x=1798104747;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xsX8ir+H+ngd45VO+JZb5rWY4NrciaD+V6J5WWRimzo=;
+        b=L2Brj3435bLo7cQQDN8QZF3+8Npnz2FppkF67/4KnQfcncwoINbr1qJIvDLqdb1Jp5
+         TrJ470U00dy7n7jHGpAwqxwlAEvKkk/XbflWlOK3ORaeUXS4C9fsOtPR5MZ79UCk/wLJ
+         /+n2rd+osvOuZj0aypA26USpz84DS+IfXsgrsEfOlgVmKpuscka/Pg32jhzwSdn/gSlJ
+         bIx5dYMxk4500jQbWoi3kivR5eS/YuPo9ZHm44fT4j2BPlfYlzWWpz1jsMdyxiR5Ozdu
+         v1IaQZ8kEL780L7nNEc6E0msklFX+ZboDApkJirey5IrRIdCnMbJsS0uf7ebF4Xswg0T
+         LU/w==
+X-Forwarded-Encrypted: i=1; AL+hErHeul6/n+AWsvaiu4auUvP5LPwthwcPajRT8+in5TMab7jjJRfGUBMH+1kIMqtbVflEEFqk+TE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHFzfyBLMirUbpxBh3Kxq3buvHDQwKbUCoKwl+eiT/3Cx6V0TRr
+	LU7MtAKCbesoOiZhkmW7jz6EtqTB2wtOwmhEqVHYvXY/KcEijNAxfnqE
+X-Gm-Gg: AZFdTZcf5g34RRNuLvvmq1fI0ydBCcbpPStRP26eRHDVOqNCgP5jJ/FvIvWz5CTHeOT
+	oGr016o8YbilqgN+u0lC4VXaUrKmHWutlMJb98AEE7EMaVSrPXMrI/8iLCGhYzLDRn+HMd6Q2SR
+	f3q+J17XiQv9AsYRRpuZEq2WxHGJYKlgxYHYuE7ytwtisvjEepfGGMU5t+dbkB3VUfTjDvg0QyJ
+	rrisjbUWMWx5A042pKLUQGiiqL9VFByGEl6JCcwJUGsGqcwatnuNppBI/alt5i00vPqB7bjcIB/
+	t+rxJU/vMpsx5OFd75nblOpA/wpgukuGiL+Nd9+y/+LLcRdxGm4Bd1FAIBzz37adjrMXQdpO2vN
+	r8hKDOICQN5fHMDiPrZ9Gv/8x9uhVtn4x0Deu+IV1+qUSYMTfIjglMOzOAme4t0RA/pWWZJA9XU
+	epfrzU80TttLWj7BY2QyNmKwsf+kq1TXGqWx/LAOGvwXLZ/BCgHzM/AZRqXuk2J3ngPJzRJobwv
+	UKjDnh2E+TAyalBzIFSSm7rSXpOMeUIwZf6l0vz3eM+1EprcApQd0f6iqjjbPBvP8CKn6+nzRQw
+	Tfj0WVqyGiWAYf10uaHxxK96AVDhjUV1Auh2OClRGJRCugbaaokRxfDu+WNFrGb1M3cUgDAuOxe
+	2XKE8Kk8cauNWR3t7DH1NM+3/QBrDgAqBKRTJ00PXJbkRsn0=
+X-Received: by 2002:a17:903:2350:b0:2f5:3d6:8756 with SMTP id d9443c01a7336-2f548ed8e96mr13018655ad.51.1797499946676;
+        Thu, 17 Dec 2026 01:32:26 -0800 (PST)
+Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5332fc90bsm31823015ad.21.2026.12.17.01.32.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 01:32:26 -0800 (PST)
+From: Shengqiang Zeng <poilandgginchi@gmail.com>
+To: Michal Wilczynski <m.wilczynski@samsung.com>,
+	=?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Cc: Drew Fustini <fustini@kernel.org>,
+	Guo Ren <guoren@kernel.org>,
+	Fu Wei <wefu@redhat.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	Elle Rhumsaa <elle@weathered-steel.dev>,
+	linux-riscv@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/2] pwm: th1520: choose polarity from rounded cycle counts
+Date: Thu, 17 Dec 2026 17:31:38 +0800
+Message-ID: <20261217-batch4-work-v2-2-41a94471a302@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217-batch4-work-v2-0-41a94471a302@gmail.com>
+References: <20261217-batch4-work-v2-0-41a94471a302@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,156 +108,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+For a 3000 ns period, 1500 ns duty and 1500 ns offset at 1 MHz, selecting
+inverted polarity from requested nanoseconds produces a 2000 ns offset
+after rounding. The callback reports success even though the offset grew.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+Select the initial polarity from rounded cycle counts and require the
+rounded high time to be strictly below the period before selecting an
+inverted nonconstant waveform. Saturated counts must not turn a full-duty
+request into an inverted zero first-phase value. Already started channels
+retain the polarity used by the rounding and write paths.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Fixes: e03724aac758 ("pwm: Add Rust driver for T-HEAD TH1520 SoC")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+---
+ drivers/pwm/pwm_th1520.rs | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-- [Medium] When the PHC is re-created, ixgbe_ptp_create_clock() now
-  programs the hardware from the previous session's timestamp config and…
-- [Low] Stale comment: in ixgbe_ptp_create_clock() the early-return
-  branch is still commented '/* do nothing if we already have a clock…
-- [Low] If ptp_clock_register() fails, the PTP hardware may already be
-  timestamping with nothing maintaining it.
-
---
-
-ixgbe: ptp: init timecounter before registering the clock
-
-This patch moves the ixgbe_ptp_reset() and INIT_WORK() calls ahead of
-ptp_clock_register(), so adapter->hw_cc and adapter->hw_tc are set up
-before /dev/ptpN becomes visible. ixgbe_ptp_create_clock() now calls
-ixgbe_ptp_reset() on both the clock reuse path and the new clock path.
-
-> diff --git a/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c b/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
-> index 6885d2343c483..43f2ced4031d0 100644
-> --- a/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
-> +++ b/drivers/net/ethernet/intel/ixgbe/ixgbe_ptp.c
-> @@ -1375,8 +1375,10 @@ static long ixgbe_ptp_create_clock(struct ixgbe_adapter *adapter)
->  	long err;
->  
->  	/* do nothing if we already have a clock device */
-> -	if (!IS_ERR_OR_NULL(adapter->ptp_clock))
-> +	if (!IS_ERR_OR_NULL(adapter->ptp_clock)) {
-> +		ixgbe_ptp_reset(adapter);
->  		return 0;
-> +	}
-
-[Severity: Low]
-This isn't a bug, but the "do nothing if we already have a clock device"
-comment above this branch no longer matches the code. The branch now does
-a full ixgbe_ptp_reset().
-
-The kernel-doc for ixgbe_ptp_create_clock() still describes only the setup
-of the entry point table and the clock device.
-
-The kernel-doc for ixgbe_ptp_init() still says:
-
-  If PTP support has already been loaded it simply calls the
-  cyclecounter init routine and exits.
-
-That work now happens inside ixgbe_ptp_create_clock().
-
-Should these comments be updated as well?
-
-[ ... ]
-
-> @@ -1436,6 +1438,8 @@ static long ixgbe_ptp_create_clock(struct ixgbe_adapter *adapter)
->  		return -EOPNOTSUPP;
->  	}
->  
-> +	ixgbe_ptp_reset(adapter);
-> +
-
-[Severity: Medium]
-Can this program the hardware from a stale timestamp config?
-
-ixgbe_ptp_reset() starts with:
-
-	ixgbe_ptp_set_timestamp_mode(adapter, &adapter->tstamp_config);
-
-The defaults are only applied later in ixgbe_ptp_create_clock(), after
-registration:
-
-	adapter->tstamp_config.rx_filter = HWTSTAMP_FILTER_NONE;
-	adapter->tstamp_config.tx_type = HWTSTAMP_TX_OFF;
-
-Consider this sequence:
-
-  ndo_hwtstamp_set()            /* user enables RX/TX timestamping */
-  ixgbe_close()
-    ixgbe_ptp_stop()            /* ptp_clock = NULL, tstamp_config kept */
-  ixgbe_open()
-    ixgbe_ptp_init()
-      ixgbe_ptp_create_clock()
-        ixgbe_ptp_reset()
-          ixgbe_ptp_set_timestamp_mode()  /* programs the old config */
-        ptp_clock_register()
-        tstamp_config set to HWTSTAMP_FILTER_NONE / HWTSTAMP_TX_OFF
-
-ixgbe_ptp_set_timestamp_mode() writes ETQF, TSYNCTXCTL, TSYNCRXCTL and
-RXMTRL from the old config. It also sets adapter->flags, including
-IXGBE_FLAG_RX_HWTSTAMP_ENABLED, plus IXGBE_FLAG_RX_HWTSTAMP_IN_REGISTER on
-82599/X540. Nothing reprograms the hardware after tstamp_config is reset.
-
-After that, ixgbe_ptp_hwtstamp_get() reports timestamping as disabled.
-However, ixgbe_process_skb_fields() still sees
-IXGBE_FLAG_RX_HWTSTAMP_ENABLED and keeps timestamping RX packets.
-
-On X550/E610 with HWTSTAMP_FILTER_ALL, that means every packet is
-converted under tmreg_lock. TSYNCTXCTL also stays enabled, while the TX
-path treats TX timestamping as off.
-
-Before this patch, the config was reset first and then programmed by the
-ixgbe_ptp_reset() call in ixgbe_ptp_init(). So each re-creation disabled
-timestamping in hardware, which is what the "set default timestamp mode
-to disabled here" comment describes. The same close/open path is also
-reached from ixgbe_setup_tc().
-
-Would it work to apply the defaults before this ixgbe_ptp_reset() call on
-the create path? Another option is to split the timecounter init out of
-ixgbe_ptp_reset().
-
->  	adapter->ptp_clock = ptp_clock_register(&adapter->ptp_caps,
->  						&adapter->pdev->dev);
->  	if (IS_ERR(adapter->ptp_clock)) {
-
-[Severity: Low]
-What state is the hardware left in if ptp_clock_register() fails here?
-
-By this point ixgbe_ptp_reset() has already programmed the PTP hardware
-from tstamp_config. The error return skips the defaults. Then
-ixgbe_ptp_init() returns before setting __IXGBE_PTP_RUNNING:
-
-	if (ixgbe_ptp_create_clock(adapter))
-		return;
-
-Suppose tstamp_config still holds an enabled setting from an earlier
-session, as in the close/open sequence above. Then RX timestamping stays
-enabled in TSYNCRXCTL/ETQF, and IXGBE_FLAG_RX_HWTSTAMP_ENABLED stays set.
-
-With __IXGBE_PTP_RUNNING clear, ixgbe_service_task() skips
-ixgbe_ptp_overflow_check() and ixgbe_ptp_rx_hang(). ixgbe_reset() also
-does not re-apply the PTP state.
-
-RX timestamps would keep being converted through hw_tc with no overflow
-tracking. On 82599/X540, a latched RXSTMPL/H for a dropped packet would
-never be released, so RX timestamping would stop.
-
-Before this patch, a registration failure returned before any PTP
-hardware programming. Userspace could already reach a similar state by
-calling ndo_hwtstamp_set() after a failed registration, but this patch
-adds an automatic path into it.
-
-Applying the defaults before ixgbe_ptp_reset(), as suggested above, would
-also cover this case.
+diff --git a/drivers/pwm/pwm_th1520.rs b/drivers/pwm/pwm_th1520.rs
+index 020b4eb1a674..64af5b093bd0 100644
+--- a/drivers/pwm/pwm_th1520.rs
++++ b/drivers/pwm/pwm_th1520.rs
+@@ -148,6 +148,7 @@ fn round_waveform_tohw(
+         }
+ 
+         let mut duty_cycles = ns_to_cycles(wf.duty_length_ns, rate_hz).min(u64::from(u32::MAX));
++        let offset_cycles = ns_to_cycles(wf.duty_offset_ns, rate_hz).min(u64::from(u32::MAX));
+ 
+         let mut ctrl_val = TH1520_PWM_CONTINUOUS_MODE;
+ 
+@@ -157,9 +158,10 @@ fn round_waveform_tohw(
+         let is_inversed = if channel.started {
+             channel.inverted
+         } else {
+-            wf.duty_length_ns > 0
+-                && wf.duty_offset_ns > 0
+-                && wf.duty_offset_ns >= wf.period_length_ns.saturating_sub(wf.duty_length_ns)
++            duty_cycles > 0
++                && duty_cycles < period_cycles
++                && offset_cycles > 0
++                && duty_cycles + offset_cycles >= period_cycles
+         };
+         if is_inversed {
+             duty_cycles = period_cycles - duty_cycles;
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214082939.2497544-1-yuanfuxie%40stu.pku.edu.cn
+2.43.0
+
