@@ -1,91 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525272;
-	b=tam0lyIrNugx6FE7jEZOO0FymhrIqN155gPWK1Glq2Td2mq1tMKCf2FsUzVCV8w9iWqi
-	 bcRiZU3MWwlJWzhl1KNt70nvv5Ll+rnFOl72Gi+M872YlywhrjIhiGfsDZUSMg8PBsAQW
-	 d8ycryNTvhkyYejeTJUS+uP4CDALInzpLGMs+KQoxO9fUo6kVCTNs3sjldtLi/XB5oMCK
-	 Nf5rntanRcR1a7U9+ii94KikNEPyb7yfzB+FuWTA3QIJY6JPgK+xHHY+D4aJs25yebOuj
-	 o6BlVGR2kG3sEHbxFSCGIDoElqaghj4qIbqkaPw+RNnmWU5M0ekLzrRjCLu7xUjHdog==
+	t=1797525309;
+	b=EN8+htRgKwj4vpiWl/wj1fYyK4xUMONKCAwiKorPPeDJrhu2Dc1Q8UC37rtmwkfqPoe/
+	 BMJ2KhIV3inH3l8WH8UofnH783ufQL6ZHEYDPPYW7dcwKFgYEck3NjtDKAT4pMqUkIeYp
+	 c2WlyWO/zSGhv7WMssFJlf8/+ljS+KtgKEgTKfRKaqDj3N6Es2/ii7184T8HW2YrgvPiE
+	 gF5wfI3jUBYOPUBnkxNDE95+mEmeYl4LYlyOr5Al0e3OFGgCpXXJqM0JR11XsfF5LpxCI
+	 DyeX5R5fMQJwasq6EVsdC7d5F8ezKJ0+iA3t2xh1xAClHhG7sEoL519P7LzuAq+t6bA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525272;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JD2qFKZJmVjq8nkwL2f/bccPwsBewTpjuLJU6HoXXDg=;
-	b=G9FMKJHLadvEOa3T7fPAL7o8uLlpOtcBtfWqOu6NLsu5WYuQmhJnqQGeYJwGA8o7fNA1
-	 jzsKV4oZYd+SO332pIUiYMwtm6fEYCqyWGKmc/kilNxIVtTirS9SjzzR3Znc6QD78VdOY
-	 M1jxRL2IVLJRRflRJnNJc5TchEqCjko7aZ9qi5YhBr4FjFETZY7r683Wm4G8Ehn0FYyMx
-	 b3+GY7Pmiwn3aAmTGiHV53DpkxdmCym07xRiAebf+g+tJ+baPEzKDjeRXYZCe4pOLFgmb
-	 tXDcCP7hdvXAV/objo09xYhjkBRh6CPIe4TLwjnESZQsHYlcbSZmIpqBkqfe6/lVMoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525309;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DNJu6/Y8mbubdrGqgKun0/gKU8u9HnNQJNUdDqRa63o=;
+	b=GH1vi4oZv7Uu7Oc42POPbgtAAS7msLVR4HIh6AnMax5aO523K/UfEuK3pFe4mn40pplC
+	 E5LLGd8TD/fdVRHC4zUM/Cb/cBFc0WF4JPusMqIF8/fQMb3pggh3aOO7PCq6nf6XaYH9s
+	 wQKaVPcWG1ca3FBjl0PD1lwzLhDD6SblEwB558afJ92UQc3zBoQQgwFmfd+qywjOW+jZw
+	 vcwImAsw65la7wlyUfyEyhY0OvYfhu0TzDF9hsKwHahLirqxFHGZH4kFzPDO1R4Z62XBR
+	 eTgQgNXcVhx7r9gz7vODQf9j1emPH12SYUZi3o0X6Ub0MZt5bChTW5lvH/nS6NSU6pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PitXFdy/";
-	arc=none smtp.remote-ip=209.85.210.169
-Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=janestreet.com;
+	spf=pass smtp.mailfrom=janestreet.com;
+	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=khymrGJw;
+	arc=none smtp.remote-ip=64.215.233.18
+Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C6D7606A329
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:34:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C6D7606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E1DE606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:35:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E1DE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PitXFdy/
-Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8e9cec84da4so682202b3a.3
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 08:34:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797525271; x=1798130071; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JD2qFKZJmVjq8nkwL2f/bccPwsBewTpjuLJU6HoXXDg=;
-        b=PitXFdy/q0Rds6XjCgb2HWjsoQkWVVdwELZUOANhJZyAH25R96PH4F0L4Ohcx+m2FH
-         qUWz1okKhNhugUxhiUZq2fEt26ygsTLvVO242i4jHsEAxKjGaxbRLCf1+Rw6K+JlvDnB
-         fTULpH78eL9Sc9PBK5j1J1RFtYRXKaUALgCL+ao49xqWyuOh7pnnTbJxMRBkYZUFBU77
-         6nyxSdI6ZY2yc69DYRlbzcv2oW6kQoc2yA8F/QSkzxQitdt8Kp56pEoHCpiAnh8PoYkp
-         VysyqYaYTC+cj7uru6TFUqlbxBo8GXRgXskk7sWGDlYk6l7ZbRSMFeIgs6jtVFHMOSkf
-         j4Pg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797525271; x=1798130071;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JD2qFKZJmVjq8nkwL2f/bccPwsBewTpjuLJU6HoXXDg=;
-        b=bSF3Zb1Ep3kSclxc7F6ibrNqj/OvWQPjI68GIo55saobj4X6qWxbKTBLU3hIAk1JkA
-         4uiS0rqANznCjBS6CvMgxQZ0XkqV8LLJH/Qz/Y7q0/0bJV2Ti+4Ka8VtgFg8bnqNG2m9
-         zvd7+Prt49F+ZITq9vQUrCd9Ce9zWN6kaoyHV5lv3nWoSLEg2XcDLnrSz4im6F9VFajK
-         ht62wiA+YMgo36656pDcI+Jbv44V5N+KCfwxyu1syGm9vGGAE5JTkIMk2oUNH54vUdgq
-         CtQAfxqMDLEZOohRNPGqBEM49lmrf2Gk8gby4T7xB0yU0TBipfDxcOXOb7whn522jeJy
-         fvyQ==
-X-Forwarded-Encrypted: i=1; AL+hErGmPZLcTX4CJXmohjfRu74Akfr//RkgUKn5X5JPHOfCzAM5s8dYDIrJycsqWeaFqsuuVKfNOXU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQHTPrGDHwB3mNAseQFbHIeyflZCqHipYAD/yp1vQMM+iNnl2c
-	wL5Lxzsj2JdvFeJzJXdQtt6x2pZ5mUKgx4XFGGTpI4qZwbjusmfmyg6t
-X-Gm-Gg: AZFdTZf93OQj3YvVq8U7frmE4OvsS0GGCUavhQjeFynf5FMJLBftyyZENLwl1W32OkX
-	RdplJ5MZY581yQJDnOtIVODbCBL9xdwsyMa6G9IvRUmJgq4+wzviA1R2/PoqNTSSxV3HN9l0RfE
-	WvsGR5/ZcFIV54hOeEEeEZ51AX1v7TqPdF8zfiFUHJ7Fudf1JFS/1TS8hucN14qqJp8Wy1iNCF2
-	ZjxMFc2goYdNEjBDpklZcR9T86iAN1dWGMiyACsgh8faL9Qn+QGWdx2L0mVNzIZ3UgHq0tuI3af
-	yShFxfuiOafV5PsVa+qTIu3L83xMIWH3g4c04qquksDA3MyUTwZBPg9fCTrSroB3IP+uj/xW908
-	ojAk7kzJUzoOG2Hu5JPAmuNqnGm9/3UEuJq1YW6DFaeNgK9WeYAzDktrA8N0Yd7okWkjHRkb64l
-	a0+Ed24OzEo4JdcYdVRpX7AiiCCPcKhmuT6Y3Qn+kSSYM9WazDRU/6UfMjAerjs+M3XfNEORovg
-	wk8Thc3jNolY6/DFYPDgm5mfViMvIpWenL9kBS8TmiIiNruHxnrQHgGB8Yy8lLYs6uNhGLgLfJ/
-	emzEAuR+4ij6K8+fKAzz5lGYwNMyHpizW678oQ0uyJPsEaEkFqxkUki2V9ZkQg==
-X-Received: by 2002:a05:6a00:400c:b0:8e1:6df7:662 with SMTP id d2e1a72fcca58-8f211327a0fmr2083698b3a.11.1797525271305;
-        Thu, 17 Dec 2026 08:34:31 -0800 (PST)
-Received: from vineet-kernel.. ([106.51.245.14])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1aede0sm8853402b3a.35.2026.12.17.08.34.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:34:30 -0800 (PST)
-From: Vineet Thakran <vineet789thakran@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	stable@vger.kernel.org,
-	Vineet Thakran <vineet789thakran@gmail.com>
-Subject: [PATCH v2] usb: misc: cytherm: zero the buffers for device replies
-Date: Thu, 17 Dec 2026 16:34:03 +0000
-Message-ID: <20261217163403.320844-1-vineet789thakran@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=khymrGJw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
+  s=waixah; t=1797525301;
+  bh=DNJu6/Y8mbubdrGqgKun0/gKU8u9HnNQJNUdDqRa63o=;
+  h=From:To:Cc:Subject:Date;
+  b=khymrGJw3EWwpDuolghtay9GSOq22kzNpsIplTObpO/87Z9ck1qz3/8SRoX0ueuT2
+  F9ooE5At/z5n0fvaTPZFczMLfHLJ2BuYvLJ/UrgRfuye0Y41DJ2d97VRbA09LPxU/X
+  nJ9IV1bA88Fwf5xTp2EtA2fwxKR1ugnsSlvqFel9ZkxMw5hefY3GDcGIk+Qma5he3k
+  B7REh8Vepk83VkpJ2+Npq3s7u7ibIOkEmof/Q5BRqa9UTyItE9E580hwcjrjTIrDt3
+  I6zEn9HDCXXVKCVtoB3trR5Z+Q9bq7bvJ11ZW9aO02vnzSUNX4K51G/fuJU+ujkuzz
+  eHmf1Obw2G/sw==
+From: Gary Kim <gakim@janestreet.com>
+To: gakim@janestreet.com,
+ 	Trond Myklebust <trondmy@kernel.org>,
+ 	Anna Schumaker <anna@kernel.org>
+Cc: linux-nfs@vger.kernel.org,
+ 	Jeff Layton <jlayton@kernel.org>,
+ 	Christoph Hellwig <hch@lst.de>,
+ 	Eric Hagberg <ehagberg@janestreet.com>,
+ 	stable@vger.kernel.org
+Subject: [PATCH] nfs: account for folio support in nfs writeback congestion
+Date: Thu, 17 Dec 2026 11:31:04 -0500
+Message-ID: <20261217163125.1923680-1-gakim@janestreet.com>
+X-Mailer: git-send-email 2.54.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,73 +66,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The temp, button, port0 and port1 sysfs attributes read a byte from the
-device with a vendor control request into an 8-byte kmalloc() buffer and
-print buffer[1], even if the request failed or the device sent a reply
-shorter than two bytes. The value printed to user space is then
-uninitialized heap memory.
+NFS_CONGESTION_ON_THRESH and NFS_CONGESTION_OFF_THRESH are expressed in
+pages, but with NFS regular files now using large folios,
+nfs_folio_set_writeback() and nfs_folio_end_writeback() adjust
+nfss->writeback by one per folio.
 
-Allocate the buffers with kzalloc() instead.
+This can cause the effective limit on data under writeback to be higher
+than intended before setting write_congested. For instance, with 2M
+folios and a 4K page size, write_congested requires up to 512x more
+pages before triggering (128G instead of 256M). When writing a lot of
+files summing up to ~100G, this can delay the flush from a close() and
+cause it to block for minutes.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Account for folio_nr_pages() so the threshold works as intended.
+
+Fixes: 49b29a573da8 ("nfs: add support for large folios")
 Cc: stable@vger.kernel.org
-Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+Assisted-by: LLM
+Signed-off-by: Gary Kim <gakim@janestreet.com>
 ---
+I noticed that this issue is also addressed in Jeff Layton
+<jlayton@kernel.org>'s patch series
+(https://lore.kernel.org/all/20261211-nfs-write-congestion-v2-6-decc926ca54e@kernel.org/),
+but on top of a larger refactor of the write congestion code.
 
-Notes:
-    Tested in QEMU (arm64) with dummy_hcd and a raw-gadget device
-    emulating 04b4:0002. With zero-length replies, temp/button/port0/port1
-    print heap garbage before this patch and 0 with it. With 2-byte and
-    8-byte replies, the values read are the same before and after.
-    
-    v2: only zero the buffers instead of checking the reply length (Greg).
-    v1: https://lore.kernel.org/r/20261213105451.241517-1-vineet789thakran@gmail.com
+I'm hoping this is a more easily backportable version of the fix for
+current stable kernels.
 
- drivers/usb/misc/cytherm.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ fs/nfs/write.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/usb/misc/cytherm.c b/drivers/usb/misc/cytherm.c
-index b183df9826bc6..a6137898608e0 100644
---- a/drivers/usb/misc/cytherm.c
-+++ b/drivers/usb/misc/cytherm.c
-@@ -124,7 +124,7 @@ static ssize_t temp_show(struct device *dev, struct device_attribute *attr, char
+diff --git a/fs/nfs/write.c b/fs/nfs/write.c
+index 0b42d31f7a75..d583061419d9 100644
+--- a/fs/nfs/write.c
++++ b/fs/nfs/write.c
+@@ -286,18 +286,21 @@ int nfs_congestion_kb;
+ static void nfs_folio_set_writeback(struct folio *folio)
+ {
+ 	struct nfs_server *nfss = NFS_SERVER(folio->mapping->host);
++	long nr = folio_nr_pages(folio);
  
- 	int temp, sign;
-    
--	buffer = kmalloc(8, GFP_KERNEL);
-+	buffer = kzalloc(8, GFP_KERNEL);
- 	if (!buffer)
- 		return 0;
+ 	folio_start_writeback(folio);
+-	if (atomic_long_inc_return(&nfss->writeback) > NFS_CONGESTION_ON_THRESH)
++	if (atomic_long_add_return(nr, &nfss->writeback) >
++	    NFS_CONGESTION_ON_THRESH)
+ 		nfss->write_congested = 1;
+ }
  
-@@ -159,7 +159,7 @@ static ssize_t button_show(struct device *dev, struct device_attribute *attr, ch
- 	int retval;
- 	unsigned char *buffer;
+ static void nfs_folio_end_writeback(struct folio *folio)
+ {
+ 	struct nfs_server *nfss = NFS_SERVER(folio->mapping->host);
++	long nr = folio_nr_pages(folio);
  
--	buffer = kmalloc(8, GFP_KERNEL);
-+	buffer = kzalloc(8, GFP_KERNEL);
- 	if (!buffer)
- 		return 0;
- 
-@@ -188,7 +188,7 @@ static ssize_t port0_show(struct device *dev, struct device_attribute *attr, cha
- 	int retval;
- 	unsigned char *buffer;
- 
--	buffer = kmalloc(8, GFP_KERNEL);
-+	buffer = kzalloc(8, GFP_KERNEL);
- 	if (!buffer)
- 		return 0;
- 
-@@ -243,7 +243,7 @@ static ssize_t port1_show(struct device *dev, struct device_attribute *attr, cha
- 	int retval;
- 	unsigned char *buffer;
- 
--	buffer = kmalloc(8, GFP_KERNEL);
-+	buffer = kzalloc(8, GFP_KERNEL);
- 	if (!buffer)
- 		return 0;
- 
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+ 	folio_end_writeback_no_dropbehind(folio);
+-	if (atomic_long_dec_return(&nfss->writeback) <
++	if (atomic_long_sub_return(nr, &nfss->writeback) <
+ 	    NFS_CONGESTION_OFF_THRESH) {
+ 		nfss->write_congested = 0;
+ 		wake_up_all(&nfss->write_congestion_wait);
 -- 
-2.43.0
+2.54.1
 
