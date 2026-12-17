@@ -1,94 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.134
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797548684;
-	b=b7CJN9aMpWufyv41SsAVMsap1tYyK1VYJckhFy9r6qfKsgYPWHWXCWl2dBgSmYNczuUL
-	 xb8O+0yZIPhBnDL9eTr0caeXYTTbRruwGG6QymSS9R5mxs/dkBLIqY5DLYA1iyys4CDMb
-	 aKF9csTjaPCwm2pO9KH9ZBKQzVbmYOKT+ZA2TSXEX6I/f2rhuo0B8F58aQj/vMHCTMWZ6
-	 3KpjPt5SKoGzml+QtzeGsFjliV8OAQb+eZ5QIlJcwIFT3GJ391zkBtlB1Q57g6Tep17dS
-	 ct8y6suRA6MMCdeQz1txt9iJj6OqxcbRPB9AilP37AyxzjsfL/0H2i0xe/XT5CWkk/Q==
+	t=1797549699;
+	b=IJga2NlHZBKGd52NAh10AHgWqvOCGuBaRg3ejShnz6RocjweEIHOhCbmw0QWcdFR7Hef
+	 f3DSpHxhWLcIo53wHEcBahzN0g2laMHuIr4Uvgd8TFeweu/W4JpJGj0HLApG4a7mU+kS7
+	 nGKECTni7eOEQP2trCK4cslmCctoEEJypRzbg7ke6CFMnMOPCMN+Q1SrxB/mFvlGaSRCn
+	 v5dhkGZ5u1oZjmzdO6/hRSyd5Y4gR0+mCmwryloRyxryYeoaBJtv3xv2FeDtlDMcnCm0T
+	 kl7GpBybtFBJqMt7+Cww8qa8bQEpm/KIxxsYPbuJYybvJIWMsBM5gDfKEL7LorheC0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797548684;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797549699;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=0EMR+ZQhvOCwShdT8fPGWhSbrz05e0qKv1HMhozNZgo=;
-	b=NaQuKGL6GBiFwCXNM6Yz8lV7JvpKHsjAxYzAyNx42szFDT3S7qYc8tK5bXn6OLxDIw82
-	 EtMATf3+pYMnBdBw8H7O36Z68Iy6Nx+ZgXRoJ8C5dxcCvG6gSuhqTxLbsZxeZ0EAVoUpe
-	 ej2tSuAx3GLIc31G/K83q8VT2mHAHPIDp2QAQAqa/Z4CvAiNYctGol+3rV2B+U2eVlpQ/
-	 sBCd6KDRuPvnC+nmA9b+kml92KYc1jNyerpBSC6CYfI6RvQyp3U1NctKk4dQtd7/M2kDF
-	 Ccuc0aLMDE8GD+dy3rYhawL5lJTEI7CTM8s/qprwCs2m2txg2IllrKG1A5cRgWu4Www==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=H9RHuiaI7mP7iM2mOyseCVPoqQCbYgj3832BFVjesik=;
+	b=XKysXNEKDJze3qfqwoOmeWKCHj93+i3rQ8BZKbj883YgdgAJQ7cf6zZ56NfJgJToVi3/
+	 H3l/7UpsO2RT1U2kB50YMlYVGWl/S9/oQuBIGJ8LcC94PF0g2i+CxTXGAJEDhysL73nh2
+	 hgtwKGE21h0p0YiXBI3egyhskOQHQpxZbsa0RdsEhI3MZYe6MQn3z4o6sE9yMqwJIGbC3
+	 0QFAbNv+XQSBDJlGB7//D/7dCUXOpKr1ZoCj3bUgIf85v6wXYplwldWIJc2sJmp/C4gVJ
+	 z85Wvkhd7NZXWVnQUmCyyS9LSX7jfm3SKHAQpnf5gYG0tN6kzB8CJDdHs+Ohc/m2nVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zjqj2D95;
-	arc=none smtp.remote-ip=209.85.208.173
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zzWmt9Zh;
+	arc=none smtp.remote-ip=74.125.231.134
+Received: from mail-oo2-f6.google.com (mail-oo2-f6.google.com [74.125.231.134])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F96B606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 23:04:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F96B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 836F1606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 23:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 836F1606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zjqj2D95
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b023d545d6so11124021fa.3
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:04:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zzWmt9Zh
+Received: by mail-oo2-f6.google.com with SMTP id 46e09a7af769-862990b7bbbso513377a34.0
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:21:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797548682; x=1798153482; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0EMR+ZQhvOCwShdT8fPGWhSbrz05e0qKv1HMhozNZgo=;
-        b=zjqj2D954gsI9h0kpqIJnF9zFqzFiA1aKOWx3KI3Vohx4P1UrOFRlbPNLA8EdPbrY5
-         U377GHm8SDQgKPg7VU3nWSokO6CXpB/4lJCbCSkNPY2nVokD9SVIRDffDAqKFG4pksSX
-         2TipKCYnlAQyoX3USFOm5ChrEvYCQJHUA4d+nVH6Z7UOVCUTfF8QCAxHZjtRQOIJCC6t
-         8LBdQAT7W3LsBTFa2rX2K4yPJ8J99IQfkyMBECzLG1kXxA8j1NNPxfZDvT1KHBOMtvao
-         xercjo+QK+6RAho1b7VMPEmR+9kPm6GG/aYWzdNAsdMqIdM44i3LHMS/Vi4gKNGReGk9
-         BmJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797548682; x=1798153482;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797549698; x=1798154498; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0EMR+ZQhvOCwShdT8fPGWhSbrz05e0qKv1HMhozNZgo=;
-        b=RKzGXOt4fuipEDSQPYfa2opBHdOzHRCXzMGKF278vy3jNYkwDHRS2QePUnnnxhigQc
-         rAF/F+ZnQ/IUKemrpcz/nm5QxGQJYh0safMwQYVhtUrovcrml0Folv7b+DTDtDjHtAuL
-         CRWlAr29sF+aZPEPGDLkOkdmXoyvlTPHv1PKivr3oKWMe5FfmiPDpOorgd6pbJkfiBi5
-         92PhMu2j0wKBmKRvQ3R1Q463XNZeNYcFBzpQFJedSKuXhm1QvhPplrINKWsUrH8mTd4H
-         g9wO1IPxjm5kjjDCXWmK4/rnTIcyDGASWJOfvdJ/PPVkaDf3K3UdaeBJkoq0xlSiASwV
-         z6vQ==
-X-Gm-Message-State: AB4q+uGHCrpD4oJ9YxIM5jX3CwG8WV+ZunnIQzSRa1bKHznMcjphvQgO
-	6k3r0Pzo0iD4GlLj32PT2kHiFZjAx4duVWk8RNeP0SDxHVaKkMVb2DBWqqW8FcsV
-X-Gm-Gg: AZFdTZcsl3PDxJlctF1hKVaUNwZ5yqop2j4nDjCIvDGsQDBn9uH04IbSSYOBN6PxAup
-	JcKB6gppIBZqzAAOs2s/1+E5wDDJsx6tWA/XZpj6Je4aj5C2b0xzGTSH5fJHF37KoaLQFSVorXl
-	QEG7EbZJMFuAooKfUjczR6Jw1w3u754SXqwbuCh4Oa57d6oe9IdleywNnv2SHY1FfCCVs6NxQbj
-	WLgezbUSvewr33mSuFr33Og6gntyJb0rjQwSKuP6eOw1bY/iSfZKCvhiEMsov1PWmyJOhA4wlYi
-	NwELO2jIlG7rk1tRjloA9zzYLbCZ1YGJZBrGan29G9R95kUbgHTjrf0PvQAd1kUxs0j2tBe6vwY
-	iWybGi/A1wf17XgELVj26cvsqc85o9S/lMaIv8L50OxUQUfg5vnrHmianXdbGsLLR57jy4zCM0v
-	pEzXA9jhcdPAyzQqVGOh1Szd8bL1OZCk25cIa/NlzBiKf9i2AiRm7v0TtVOnI8h7dxUPemDJpnm
-	jlm+DW1f71NqPy0fZs1OhCZ7J2zl4XFvQLCNJdxWNGWob2RjfZsrwx+qh0Nng1dtUYGm+uah9uB
-	1pU2mIIj/5fojrQCGIQg8et3k3TK52QiMB+9GvEL6W6SZHgsar0J7LWEeGWJwY9J
-X-Received: by 2002:a05:6512:65dc:20b0:5c1:44ea:cfa8 with SMTP id 2adb3069b0e04-5c55af0a82dmr721542e87.47.1797548682010;
-        Thu, 17 Dec 2026 15:04:42 -0800 (PST)
-Received: from sc-mac-012 ([188.191.29.26])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54d8b541dsm1308145e87.71.2026.12.17.15.04.39
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 15:04:40 -0800 (PST)
-From: Dmitry Kandybka <d.kandybka@gmail.com>
-To: stable@vger.kernel.org
-Cc: linux-nvme@lists.infradead.org,
-	lvc-patches@linuxtesting.org,
-	Dmitry Kandybka <d.kandybka@gmail.com>
-Subject: [PATCH v4 6.1] nvme: fix command effects log lifetime for multipath heads
-Date: Fri, 18 Dec 2026 02:04:36 +0300
-Message-ID: <20261217230438.70398-1-d.kandybka@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261210180830.55685-1-d.kandybka@gmail.com>
-References: <20261210180830.55685-1-d.kandybka@gmail.com>
+        bh=H9RHuiaI7mP7iM2mOyseCVPoqQCbYgj3832BFVjesik=;
+        b=zzWmt9ZhYtOV7Ddkyozlr4c7kR4ZNycI7wvArWVFqZm5NcdaTw8OuuKgMFPYI5MjGX
+         z9D7LObVStjuYSFJTwR0w+6XTnKBc4v3oX6aboKpNabOOHmRqhfAZaafnGiVdTN0I9SV
+         lOTLRso2OaTN6o2NkIpH7+nLYYeWLNznD5P5Bf97j7l69FRLDHRRmHvdc79syr9ap6zM
+         Kz0rZ2k1745cNJj8l4NpDPSB/LH75VaFr9kZId+4TeyRTR9KYbHYDAtnVp99mTB2NjuQ
+         bqGSqhvBbxOZ5QsIdyy+2Ic+kxX7Lo+GR7Bev0K4ASlZMHBiLserEG2mAPzR+HCa0bhs
+         dS5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797549698; x=1798154498;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=H9RHuiaI7mP7iM2mOyseCVPoqQCbYgj3832BFVjesik=;
+        b=RnGmREQ4va4ps3LDTqPZJp0YXKa8Uoz7pemmznZ9LN96YaU+emS0vEAD9HXd8wjWOo
+         y4D87OxlVlpy2ygtzaP3Ij9OGbsj05lOW0CmF2A5CsPGFodxgCJZfXdYyxiunlasbpBk
+         TxXCNcSxIT/FA7iRmfXKB7ZZ4fBUWUbxbi3YjaMMAaGanm9sV++TY8VheumHcftdc/bZ
+         thA1wvDs5khXKjoqMU2i8KNbkeSy6wZv4P3DfJThfIvayAHLfio9gpnRLaGom3rEOPvf
+         GCWS6NpgA0MHWa7qMtKWdn3w4ol8YfHJnmHcVf5GLd2tR5As02a7hhHP2nTVs7S4oRuZ
+         hMGg==
+X-Forwarded-Encrypted: i=1; AL+hErF58DmQZUudXNTctzxSEDPQ0WAfyaajfwXybjSTVMQGrkzO4vOyPS5s2qv788IOIbMlhRZCIYw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEICJpyvjmjrdU2u4vNayD3VpYfYUjvJRerCPsnqooMSKExpGP5
+	cgOftlrNDyFqZuDReeIZpoMep5KBirkDS6jqNii9YyG0MMdgmCTvcesn
+X-Gm-Gg: AZFdTZfaRoFuco+KQtK619MTTCibPW5OK6xV62DCfUTnSFIUJBxMbWaD4IHY5iu8VzZ
+	ShbhBNnbwO0/nBoMeWxTgCfrTvIDs/DyZ6WfSgYoMIReyu0BO2gW4RT0JGBsY5vPHRq3Q+/Y+rM
+	jB4ndOWHCe5R4AgKix1rL0Jr9tumUmLfkq5GQ54ADaSiRYdaU+wtjYtjGMcL5d3j9Lvd/fimWc/
+	bILYK/LNnKCodEoG9VgUlFsBsqgNRJIORCQI14dd4Iyp9z62NBuflyICbZsjEFb3/DA2+oF1JmL
+	icdiy1wf7DEjNPmWS3FcZgR0x7REgu3dOWTXnR0kWtYIkuH07FZQibm8CCKDNyIc4bCQPAjYqmG
+	kyFpwH3tVDg6yXw+q1QaYj3UOcxMbdZqWK0VymeIGgBsYaqR36zucodlc4k5A+wHvSqmIqolX1J
+	NLvCqVB99bLhPipLSGNoo5Nur9XOznj+yoMAPrNhL+Ciayub9QVuBcxo71MaeYCf4EdIZnlT54v
+	/PYIfTmd+fXNhZc4pQMsES1lQXa4bHUKWQWkQqKWHdyxOComNXw6ii6rcsYqv7+fKjYHRkw5UUB
+	i9TX6i+510odP4vVqdeiWXSK9mGdrYigVxyzEPyocQhnC2adjXng7Xh82QYziaSiIlE=
+X-Received: by 2002:a05:6820:5284:b0:720:ab02:c5c2 with SMTP id 006d021491bc7-725dde2b1d8mr2144745eaf.31.1797549698457;
+        Thu, 17 Dec 2026 15:21:38 -0800 (PST)
+Received: from ?IPV6:2600:8804:5716:d800::591a? ([2600:8804:5716:d800::591a])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8659617e1b6sm10035223a34.13.2026.12.17.15.21.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 15:21:37 -0800 (PST)
+Message-ID: <a207123a-197e-4dd3-af21-2097080c6f11@gmail.com>
+Date: Thu, 17 Dec 2026 17:21:33 -0600
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,255 +92,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime
+ resume
+To: Priyank Rathod <rathodpriyank@google.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki"
+ <rafael@kernel.org>, Lukas Wunner <lukas@wunner.de>,
+ Mika Westerberg <westeri@kernel.org>, Lyude Paul <lyude.paul@maintainer.cc>,
+ "Derek J. Clark" <derekjohn.clark@gmail.com>,
+ Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>,
+ John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-acpi@vger.kernel.org,
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ nouveau@lists.freedesktop.org, stable@vger.kernel.org
+References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
+ <sashiko-outbox-274606@kernel.org>
+ <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
+ <20261217180611.1137866-1-rathodpriyank@google.com>
+ <b7f82a7b-d37a-476a-a822-e520f4aff31c@gmail.com>
+ <20261217214551.2086490-1-rathodpriyank@google.com>
+Content-Language: en-US
+From: Ryan Brue <ryanbrue.dev@gmail.com>
+In-Reply-To: <20261217214551.2086490-1-rathodpriyank@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-From: Yao Sang <sangyao@kylinos.cn>
+On 12/17/26 3:45 PM, Priyank Rathod wrote:
+> Hey Ryan,
+>
+> On Thu, 17 Dec 2026 13:57:49 -0600, Ryan Brue wrote:
+>> I did have to clear it in a small bounded loop, because the pending PME
+>> doesn't raise an interrupt here. If Root Status is 00030009 on resume,
+>> clearing it once gives 00010009, the port's interrupt count doesn't
+>> change, and the port keeps waking up. Clearing it again fixes that.
+>>
+>> One question though: pci_pm_bridge_power_up_actions() only runs when
+>> resuming from D3cold. From D3hot, could this lose a PME that the port
+>> reports on behalf of a conventional PCI device? If that matters, would
+>> you limit this to D3cold if it were you?
+> On 0x00030009: bit 17 is PME Pending (PCIe r7.0 7.5.3.14), so clearing
+> PME Status once lets hardware promote the queued PME into bit 16
+> immediately. Doing a small bounded loop under data->lock makes sense —
+> just re-check PCI_POSSIBLE_ERROR(rtsta) and
+> FIELD_GET(PCI_EXP_RTSTA_PME_RQ_ID, rtsta) == pci_dev_id(port) on each
+> pass so a queued downstream PME isn't swallowed.
+>
+> For D3hot vs D3cold: pci_pm_default_resume_early() already sets
+> port->current_state to PCI_D0 before pm->runtime_resume runs, so
+> pcie_pme_runtime_resume() can't see prev_state directly anyway. If you
+> want to preserve conventional PCI PMEs from D3hot too, you could call
+> pcie_pme_walk_bus(port->subordinate) under down_read(&pci_bus_sem) right
+> after dropping data->lock (guarded by `if (port->subordinate)` since
+> RCECs also bind pcie_pme). It only touches non-PCIe children with
+> PMCSR.PME_Status set, doesn't clear port->pme_poll, and avoids any
+> async workqueue races.
+>
+> Thanks,
+> Priyank
 
-[ Upstream commit 72ece656abd4de8645a421fb482d7a11e6533a45 ]
 
-KASAN reported a use-after-free when an I/O passthrough command was sent
-through a multipath namespace head after the controller path that first
-created the head had been removed:
+Thanks, that makes sense. v2 clears it in a bounded loop and then walks 
+the bus as you suggested, only when a PME was cleared. Resuming from 
+D3cold already takes pci_bus_sem in pci_bridge_wait_for_secondary_bus() 
+and pci_resume_bus() so this doesn't add a new kind of nesting. I'll 
+send it shortly, now that I've tested it fully.
 
-  BUG: KASAN: slab-use-after-free in nvme_command_effects+0x192/0x200 [nvme_core]
-  Read of size 4 at addr ffff888141b14400 by task nvme/19811
-  nvme_command_effects+0x192/0x200 [nvme_core]
-  nvme_cmd_allowed+0x7e/0x1b0 [nvme_core]
-  nvme_user_cmd.constprop.0+0x1b5/0x450 [nvme_core]
-  nvme_ns_head_chr_ioctl+0xf4/0x2a0 [nvme_core]
-
-Move the log cache to the subsystem, with one entry per command set. Both
-controllers and namespace heads hold subsystem references, keeping their
-log pointers valid until subsystem release.
-
-Fixes: be93e87e7802 ("nvme: support for multiple Command Sets Supported and Effects log pages")
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Yao Sang <sangyao@kylinos.cn>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
-[Dmitry:
- - Dropped __guarded_by() usage (not available in this branch).
- - Removed changes to nvme_check_ctrl_fabric_info() - is not present
-   in this version.
- - Removed the call to nvme_init_known_nvm_effects() from
-   within nvme_init_effects() - is not present
-   in this version.]
-Suggested-by: Sasha Levin <sashal@kernel.org>
-Signed-off-by: Dmitry Kandybka <d.kandybka@gmail.com>
----
-Changes in v4:
-- Added nvme_init_effects() and nvme_init_effects_log() functions.
-  Initializes `ctrl->effects` with zero values ​​stored in `subsys->cels` 
-  when the `nvme_get_effects_log()` call fails during the initial 
-  invocation of `nvme_init_identify()`.
-- Removed nvme_init_known_nvm_effects() call from nvme_init_effects() 
-  function, as this function does not exist in the 6.1 release.
-- Added lvc-patches@linuxtesting.org list to CC.
-
-Changes in v3:
-- Moved the call to nvme_get_effects_log() into the first 
-  nvme_init_identify() call, as effects log configuration remains 
-  unchanged while the controller is connected.
-  
-Changes in v2:
-- Moved nvme_get_effects_log() call after nvme_init_subsystem() in
- nvme_init_identify(). (suggested by Sasha Levin)
-- Added subsys->lock protection around nvme_get_effects_log() to avoid
- avoid the leak. (suggested by Sasha Levin)
-- Deleted (CVE-2026-98814) label in subject.
-- Added linux-nvme@lists.infradead.org list to CC.
-
-v3: https://lore.kernel.org/all/20261217113825.48362-1-d.kandybka@gmail.com
-v2: https://lore.kernel.org/all/20261217083801.23066-1-d.kandybka@gmail.com
-v1: https://lore.kernel.org/all/20261210180830.55685-1-d.kandybka@gmail.com
-
- drivers/nvme/host/core.c | 84 ++++++++++++++++++++++++++++------------
- drivers/nvme/host/nvme.h |  2 +-
- 2 files changed, 61 insertions(+), 25 deletions(-)
-
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index f35165aa0bb7..aa192f1050d3 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -2849,9 +2849,16 @@ static void nvme_release_subsystem(struct device *dev)
- {
- 	struct nvme_subsystem *subsys =
- 		container_of(dev, struct nvme_subsystem, dev);
-+	struct nvme_effects_log *cel;
-+	unsigned long i;
- 
- 	if (subsys->instance >= 0)
- 		ida_free(&nvme_instance_ida, subsys->instance);
-+	xa_for_each(&subsys->cels, i, cel) {
-+		xa_erase(&subsys->cels, i);
-+		kfree(cel);
-+	}
-+	xa_destroy(&subsys->cels);
- 	kfree(subsys);
- }
- 
-@@ -3021,6 +3028,7 @@ static int nvme_init_subsystem(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
- 	kref_init(&subsys->ref);
- 	INIT_LIST_HEAD(&subsys->ctrls);
- 	INIT_LIST_HEAD(&subsys->nsheads);
-+	xa_init(&subsys->cels);
- 	nvme_init_subnqn(subsys, ctrl, id);
- 	memcpy(subsys->serial, id->sn, sizeof(subsys->serial));
- 	memcpy(subsys->model, id->mn, sizeof(subsys->model));
-@@ -3120,7 +3128,7 @@ int nvme_get_log(struct nvme_ctrl *ctrl, u32 nsid, u8 log_page, u8 lsp, u8 csi,
- static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
- 				struct nvme_effects_log **log)
- {
--	struct nvme_effects_log *old, *cel = xa_load(&ctrl->cels, csi);
-+	struct nvme_effects_log *old, *cel = xa_load(&ctrl->subsys->cels, csi);
- 	int ret;
- 
- 	if (cel)
-@@ -3137,7 +3145,7 @@ static int nvme_get_effects_log(struct nvme_ctrl *ctrl, u8 csi,
- 		return ret;
- 	}
- 
--	old = xa_store(&ctrl->cels, csi, cel, GFP_KERNEL);
-+	old = xa_store(&ctrl->subsys->cels, csi, cel, GFP_KERNEL);
- 	if (xa_is_err(old)) {
- 		kfree(cel);
- 		return xa_err(old);
-@@ -3209,6 +3217,51 @@ static int nvme_init_non_mdts_limits(struct nvme_ctrl *ctrl)
- 	return ret;
- }
- 
-+static int nvme_init_effects_log(struct nvme_ctrl *ctrl,
-+		u8 csi, struct nvme_effects_log **log)
-+{
-+	struct nvme_effects_log *effects, *old;
-+
-+	effects = kzalloc(sizeof(*effects), GFP_KERNEL);
-+	if (!effects)
-+		return -ENOMEM;
-+
-+	old = xa_store(&ctrl->subsys->cels, csi, effects, GFP_KERNEL);
-+	if (xa_is_err(old)) {
-+		kfree(effects);
-+		return xa_err(old);
-+	}
-+
-+	*log = effects;
-+	return 0;
-+}
-+
-+static int nvme_init_effects(struct nvme_ctrl *ctrl, struct nvme_id_ctrl *id)
-+{
-+	int ret = 0;
-+
-+	mutex_lock(&ctrl->subsys->lock);
-+	ctrl->effects = xa_load(&ctrl->subsys->cels, NVME_CSI_NVM);
-+	if (ctrl->effects)
-+		goto out_unlock;
-+
-+	if (id->lpa & NVME_CTRL_LPA_CMD_EFFECTS_LOG) {
-+		ret = nvme_get_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
-+		if (ret < 0)
-+			goto out_unlock;
-+	}
-+
-+	if (!ctrl->effects) {
-+		ret = nvme_init_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
-+		if (ret < 0)
-+			goto out_unlock;
-+	}
-+
-+out_unlock:
-+	mutex_unlock(&ctrl->subsys->lock);
-+	return ret;
-+}
-+
- static int nvme_init_identify(struct nvme_ctrl *ctrl)
- {
- 	struct nvme_id_ctrl *id;
-@@ -3222,12 +3275,6 @@ static int nvme_init_identify(struct nvme_ctrl *ctrl)
- 		return -EIO;
- 	}
- 
--	if (id->lpa & NVME_CTRL_LPA_CMD_EFFECTS_LOG) {
--		ret = nvme_get_effects_log(ctrl, NVME_CSI_NVM, &ctrl->effects);
--		if (ret < 0)
--			goto out_free;
--	}
--
- 	if (!(ctrl->ops->flags & NVME_F_FABRICS))
- 		ctrl->cntlid = le16_to_cpu(id->cntlid);
- 
-@@ -3250,7 +3297,12 @@ static int nvme_init_identify(struct nvme_ctrl *ctrl)
- 		ret = nvme_init_subsystem(ctrl, id);
- 		if (ret)
- 			goto out_free;
-+		
-+		ret = nvme_init_effects(ctrl, id);
-+		if (ret < 0)
-+			goto out_free;
- 	}
-+
- 	memcpy(ctrl->subsys->firmware_rev, id->fr,
- 	       sizeof(ctrl->subsys->firmware_rev));
- 
-@@ -5193,19 +5245,6 @@ void nvme_uninit_ctrl(struct nvme_ctrl *ctrl)
- }
- EXPORT_SYMBOL_GPL(nvme_uninit_ctrl);
- 
--static void nvme_free_cels(struct nvme_ctrl *ctrl)
--{
--	struct nvme_effects_log	*cel;
--	unsigned long i;
--
--	xa_for_each(&ctrl->cels, i, cel) {
--		xa_erase(&ctrl->cels, i);
--		kfree(cel);
--	}
--
--	xa_destroy(&ctrl->cels);
--}
--
- static void nvme_free_ctrl(struct device *dev)
- {
- 	struct nvme_ctrl *ctrl =
-@@ -5218,8 +5257,6 @@ static void nvme_free_ctrl(struct device *dev)
- 		blk_put_queue(ctrl->fabrics_q);
- 	if (!subsys || ctrl->instance != subsys->instance)
- 		ida_free(&nvme_instance_ida, ctrl->instance);
--
--	nvme_free_cels(ctrl);
- 	nvme_mpath_uninit(ctrl);
- 	nvme_auth_stop(ctrl);
- 	nvme_auth_free(ctrl);
-@@ -5253,7 +5290,6 @@ int nvme_init_ctrl(struct nvme_ctrl *ctrl, struct device *dev,
- 	spin_lock_init(&ctrl->lock);
- 	mutex_init(&ctrl->scan_lock);
- 	INIT_LIST_HEAD(&ctrl->namespaces);
--	xa_init(&ctrl->cels);
- 	init_rwsem(&ctrl->namespaces_rwsem);
- 	ctrl->dev = dev;
- 	ctrl->ops = ops;
-diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-index 338f98b45c89..5592f17a1411 100644
---- a/drivers/nvme/host/nvme.h
-+++ b/drivers/nvme/host/nvme.h
-@@ -327,7 +327,6 @@ struct nvme_ctrl {
- 	unsigned long quirks;
- 	struct nvme_id_power_state psd[32];
- 	struct nvme_effects_log *effects;
--	struct xarray cels;
- 	struct work_struct scan_work;
- 	struct work_struct async_event_work;
- 	struct delayed_work ka_work;
-@@ -409,6 +408,7 @@ struct nvme_subsystem {
- 	struct mutex		lock;
- 	struct list_head	ctrls;
- 	struct list_head	nsheads;
-+	struct xarray		cels;
- 	char			subnqn[NVMF_NQN_SIZE];
- 	char			serial[20];
- 	char			model[40];
--- 
-2.54.0
+Best regards,
+Ryan Brue
 
