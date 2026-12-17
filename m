@@ -1,82 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493825;
-	b=BAIjXYbPm6+3+FlFInmjnC6kQiK/KO2yv3h7/hs5ScwhS85GCInpGcZhN7ByepqnxEQC
-	 iU07vmsR6LQ3T0MYGV+bZwPVdjIYgm7FK3VHtAmkSj/1KMj6CW/REbHG7sRdYcQkt6WNw
-	 A3rHmazP+4t/LwAeNdvMP9Kl3fe/sQWmWjXA0Xg1/Qbc0zSnrHUG65KUdDpSfOxvPedOS
-	 VZtDUmS4pZ304BH2XSXiRvkTbLTICduXoM58Ht7lSy/ycbLERhZMuvou59XAe0XK/bW0n
-	 YzPKcPMQBh2+HgVvAA/D4CuMzCvw5pWtX7vpjAKlOwqDhgTEusFSXQNl0BytIg+N6hQ==
+	t=1797493855;
+	b=2AZSLVoY+mBQXclmyTGkk5tNsiY7qR80AdXU/b5MiWydqmNzZEux79RNMqSasXta3iKn
+	 wJ1wC/I7j6lWaDWcrlSnw37drfgER6QedQFRKJOxqTRB6lrFwZa43GyyQtQd4U+3XCfGC
+	 05JWV+DehGwnwW0araTkUqhLD7tIYKL7CbbJJXi7sxn3n5xEiXRTyVGaq90dbLyyC291C
+	 31CTFfxn3OImHILArHjIbIZabGBBWCXM8x/6bJk6w40T4uajnoJyTHhW0cHTcMpi1ANQF
+	 uW1qOlC0GUoKr3KIMq7N3az6qLoEAu2g30edbYRmV8SZGQHW4HcNv5psMHg2+nIDgVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493825;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=d6W1C0Pb+m08piIJjh5Kce+dqUF+smRdRUqQE8Up++4=;
-	b=wtYPDLAGIJijNMuo3TGLHn1JewG5PAkUrGlCx00WpI4Vk2sZl/+GMlLu45LfpUuQX9/3
-	 9kM4w7O7xYpJIRC9NrG0GwUwKUai1gRvjd6+AH/v2RuxPmFkQlK1zAYXgjbbbFLL2nyoB
-	 foISTf80BppIBIalbqO1OcV/GrZycX68Fk4pFIjBFYEdMI1G97PhN8SwNY0Yl3cCBDDeq
-	 6sFENHsssHl2UgZQ/viVI1t86pwtiK3mGiYGAVWxjl2nT9lWZxxpyCd29GV/XTYZpHciW
-	 c2k0cruzC+UKxod4UkZBCSMpazYJj8NE8GgZ+cPM2NPn2TxOEJMWmOcLZwVUYNUIjaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493855;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=g0GB3g+4rhjRUNVMyf5sM8JTJ+Tza7amhNelTerQHZA=;
+	b=4pxr387yRMe2nTojZ7NO0F7z8QuejqgYb8ke9mXMarWxYYrPUJ7OxIu8dZbfff+/HHbi
+	 n0CAnTDGXpCmbmDNsTD5WOqrSg7pP1XC7O9jK8w2e0Cxkd5x/NzFwYRxZALF6wrLWfwTp
+	 FE9dFgK55/fQIbhSvzYS0MaLSFv51FrFjOURKN28+M1iw5vnH6ZNwG2j+rQ9EEhHWxLqv
+	 YGpq3Y8Ptc3w/N/p6j0RmrhgJIkL8rg5mcMH3lz15+JIlNSdbmIL3QaPtgkOQjIvlsiEt
+	 75RcJqBfo9VXQ3zFhzL9Gpqco23zTCuaxW8o7bA62nHsGHgquJCmopdC8uPmAdwQfow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eE7EJ+yt;
-	arc=none smtp.remote-ip=203.205.221.149
-Received: from out203-205-221-149.mail.qq.com (out203-205-221-149.mail.qq.com [203.205.221.149])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=kBbrlzS7;
+	arc=none smtp.remote-ip=209.85.167.176
+Received: from mail-oi1-f176.google.com (mail-oi1-f176.google.com [209.85.167.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 412D4606A32E;
-	Thu, 17 Dec 2026 07:50:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 412D4606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5367A606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:50:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5367A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=eE7EJ+yt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1797493820; bh=d6W1C0Pb+m08piIJjh5Kce+dqUF+smRdRUqQE8Up++4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eE7EJ+ytVwSPu6/7NieIaGdUPpkAXAvfy3/LRBXEsmK5W6sMlWmj2vtRCXtbX1aUp
-	 cTvN/ikp/IRgGqyxXhkLolDSsmcJIvmOZ9/dtl6800anOithJ6RVWIH9BSBwE0ncNw
-	 UuDwCP4AO4X+OaCKxUU2GBqvfTGqKq/JcWpZN0qk=
-Received: from shuai-VMware-Virtual-Platform.. ([39.165.245.102])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id C91814E6; Thu, 17 Dec 2026 15:50:17 +0800
-X-QQ-mid: xmsmtpt1797493817tgmcz8gk1
-Message-ID: <tencent_1383C526276ADC5FA4A758C4E4D99B207009@qq.com>
-X-QQ-XMAILINFO: NGZp1yYNf7Y+QoFZV69HOAnMbamqNwaLLQc0pi4gvU/5vMmIPOHWaAhjgnQ+Ea
-	 LsseZYNtZplDoajJ2Ld0B+MKhNn7VVmvufDYeqXcGQSQPzWemMw0FePNoABaufpkvMhokDDz0cXm
-	 PQ/PQiCjza2dQDdd3U/Aj/qvwu8oHs69+wSIElkC9nfMJcWeNu03dZqON2dnRhVkTmtKPw+kgTEZ
-	 Wzq0Ahvyyc5si6RN+Ah0sbHnoUilIgocJjnixKufLrdbJEbV9+RhGuDDtC0VOKtKwMLvVeMU15HR
-	 3cjYvyCmI5Ki8RglwmK9QDo9lZm2eS8FYWf3AB09t6sQ4A+fRqt2xe/R6Aqk1FH6vMbK4MEHtTUj
-	 fAw8bs/z7hQnhchrsXzzxIMPyCGHA/00Z9fShvjtZnhTlpqJ2lbROQxY3+fT+piiV++sIdzD8RFp
-	 gDHOM/F72QTaVvUhjI/fbri7thD7ShfNXia/c79aoKE92JIZ9TZxM1H4LNuBgkPTHPgczgVJybc0
-	 JjSvZjsfS+9uCSSCLvkowvyLjaqEJ4MbojTpBu/gJBieMFBgcRjTBZUbngM54XRaCfeoTVi100Bm
-	 i98E3Hj6KoiL84NLyYVdRjn3577IYUWGY/Xo9dYgsDfXf8H+Ffhg7FeF682RS21+SO/Sq9ZuYnjW
-	 lxb2uOfSlt4JYpgIjzXGUYIM3FWroXutFNVV9klyB1BLis9RXNa3iwhA2gnqFGMBG/0UpnbVSEgh
-	 1sEOr7toAbDPdAkzhoAncCEHWKFY7RJg3nhrynEQunX2ejMotS18HQlsGD3ENbJL9np0Bx+mc8IV
-	 Cxbyzyojv+71teIgJA16amNgWd+ocFH0HP0w7I9/zb8zy0XdFKR+yHtn+BcQOvPQdb5D1dyARJmB
-	 VgaVJSKiNV3eJV6JBBZZsQrBfQb5ecl+sKEkGCtgBhRfCCAYhReo3H88UkHZaaocSVg7pPDl3rrr
-	 Zc7OQYDQGFmaXnPgxxF0ClkPFNSwx6SJoa/lE9jx/WeI61NzKE9ss4dhmj7KQyOIoQXL09Lr0QeI
-	 +fS2gl/36RGnOqTw5wgcoF+NofCxqW5t1Jt435ocLJ12B+vjy1Tq4KmxYWh6jjLZJGTrs1+HQAaz
-	 vJRXuE
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Shuai Liu <847807867@qq.com>
-To: linux-mtd@lists.infradead.org
-Cc: dwmw2@infradead.org,
-	richard@nod.at,
-	dhowells@redhat.com,
-	viro@zeniv.linux.org.uk,
-	syzbot+1989e204392f8731ab08@syzkaller.appspotmail.com,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Shuai Liu <847807867@qq.com>
-Subject: [PATCH] jffs2: fix GC thread being started on read-only mounts
-Date: Thu, 17 Dec 2026 15:50:17 +0800
-X-OQ-MSGID: <20261217075017.211386-1-847807867@qq.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <6b221735.68e0b293.1287c7.0001.GAE@google.com>
-References: <6b221735.68e0b293.1287c7.0001.GAE@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=kBbrlzS7
+Received: by mail-oi1-f176.google.com with SMTP id 5614622812f47-4b28d7c729fso316543b6e.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:50:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797493854; x=1798098654; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=g0GB3g+4rhjRUNVMyf5sM8JTJ+Tza7amhNelTerQHZA=;
+        b=kBbrlzS7nF5xzhR2+0Se50ZLulsMM4PCqqJ9vFBNpcZ4D5U4gOG+hsXROUbFv2rwLb
+         +7t3ll9LP+5A2dcKSZ/PDc4PGXXSC4+TRBHC7u6UkMX0bKmgj0fmH0XrnQrHx+R350ZT
+         gd9WGbvlAIHNVZeNkmstRwk6085GPSh69tWuQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797493854; x=1798098654;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g0GB3g+4rhjRUNVMyf5sM8JTJ+Tza7amhNelTerQHZA=;
+        b=PhtV13XhpomlWgy3lteTycmhcGGCtBNXaQb/F56xAvfgwtfpPqPykD2DRdqNPGI+yQ
+         Plw09xnL8wc5I4xKfu6dYfDXUp0UPgi+ZUDWhFtPi0XeuNANm4t72F8g80cqis3AAOJL
+         Pr/QAt9ngCRsRYiG8sx22GTap3pnIuNAPBzsUQJrJ7edAe8GNt1yovdYBoCWpIqxaNPX
+         8yRLHvFIERIUr5tXuRqkMKbV3G+w3y5/UwKaYm9u6wJJ+3IoP0jblYDeGvkazMG8NENR
+         /owjNLhJo2ZJr4XSd+2d1705Wr2PR+UPVmyXw9tBd4H0ntfqsGPvU7wQclPcu2pNY9zc
+         EICg==
+X-Forwarded-Encrypted: i=1; AL+hErHCOWfBYENzs9haF7eudSYJDUv5q3zvC/hJiLXTocBF+nz/plLJkmYhDIMxZBsEodTCq59slrI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9I31vrVvLjjW5mdxS80azfhsDbRmi/X74GD/AmvBO0Rw4DFwF
+	arLXehQviHQT5NC5Lrg7XMd74n0ni/434IBG6WqHqj8yPgN/UUF7d5AL/xMam4ZlqC0HflsCE8v
+	Flqo=
+X-Gm-Gg: AZFdTZfhv+pZ98oVU/QRKEZijznk3mUTV5NdLSqkKAlZ/OG5bqZdF+f5lGUp/5LQv3a
+	T2v/kCPsEUlnFL7XbmRpivqvjmSYxNUDByJRyiSABPGBm3OxO1HtIPAeqdpze2SNTBxOGlhY1z+
+	FA5uuipOvfyfpzSUOPWHcwtnKm4Jt7iovOIxdvtZY/uEw4XidelfN1r3reurMY8c8cAre3cwR2O
+	OLNC7W6togG5kOjgAv29OQ3JcogsJVfYEq6sD9OwpYbkURGvUIm8GIWuoK/gG4GyA6e/Pxar15v
+	rBawz2A/viXxcb1TcvGnxxRff2OGvM2yrCXvOGPE++Xe8v4xNb99z02+AqEcZcYZq9xkYU8Ul4P
+	WVymaAYUZjYWOyW4RjXcj7BiyWYZ+3FeRMV/M9MzXIsha/cMIrxPx73AGLJTH3slLlZkLD1UsaU
+	O5bjD+VrUD687AJUnrinERjemn/OpqSswJ40bChaJbnaakBHP3aqrE47WK9kVH9LCgibEcFTG30
+	JV5QbWYdjONDuWLGG6UVSZxCaKqmdQujyzavGkHT4hJS1i0/ao64jT4qRv1OG+d6Nxt0GesRmBK
+	jQecLiqhXpTVpTxbSbLCdx2zDlOH9e/uvttuGRLBZzbQ/FmX0chRvQ8nO0PZBydMhwA7kTn5nyw
+	QqLkFbufsgDg=
+X-Received: by 2002:a05:6808:150b:b0:57e:9c9d:d3d2 with SMTP id 5614622812f47-5826c55444fmr542609b6e.0.1797493854030;
+        Wed, 16 Dec 2026 23:50:54 -0800 (PST)
+Received: from mail-oa1-f49.google.com (mail-oa1-f49.google.com. [209.85.160.49])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043ecd41dsm6167639b6e.17.2026.12.16.23.50.53
+        for <stable@vger.kernel.org>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 23:50:53 -0800 (PST)
+Received: by mail-oa1-f49.google.com with SMTP id 586e51a60fabf-483a66818edso285837fac.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:50:53 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHWHrcRIxp3tIJMOedrR8i8weHbu7LJy9ctNr/kDnWIw7gHM8HTL3B58VWrlTyIXPJzL7jO0gM=@vger.kernel.org
+X-Received: by 2002:a05:7301:5781:b0:38a:5166:88f5 with SMTP id
+ 5a478bee46e88-38a72632852mr1229517eec.28.1797493482450; Wed, 16 Dec 2026
+ 23:44:42 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -86,106 +95,137 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
+ <ayJPtwzHK0gRStfQ@ashevche-desk.local> <2026121609-stinging-audio-9594@gregkh>
+ <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com>
+ <2026121630-duct-subduing-f71a@gregkh> <CADvTj4psoN-jM0nW__A24TAQh71+m+=Kzy_mVUPUb3bSgM5ZmQ@mail.gmail.com>
+In-Reply-To: <CADvTj4psoN-jM0nW__A24TAQh71+m+=Kzy_mVUPUb3bSgM5ZmQ@mail.gmail.com>
+From: Fei Shao <fshao@chromium.org>
+Date: Thu, 17 Dec 2026 15:44:02 +0800
+X-Gmail-Original-Message-ID: <CAC=S1niTm833gO1aq84Orf7fv2z9-EN1q12=i+EdShNe_6bemA@mail.gmail.com>
+X-Gm-Features: Aa3M54qSn26bqxpa9OVXhV6EhLF__TqSiQJW7LhDDdY3EJK99m3dIXllA4ODfco
+Message-ID: <CAC=S1niTm833gO1aq84Orf7fv2z9-EN1q12=i+EdShNe_6bemA@mail.gmail.com>
+Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and DMA handling
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Jiri Slaby <jirislaby@kernel.org>, 
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Jisheng Zhang <jszhang@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>, 
+	Raul E Rangel <rrangel@chromium.org>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Crescent Hsieh <crescentcy.hsieh@moxa.com>, "Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, 
+	Vinod Koul <vkoul@kernel.org>, Miquel Raynal <miquel.raynal@bootlin.com>, 
+	Ferry Toth <ftoth@exalondelft.nl>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	Tony Lindgren <tony@atomide.com>, "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, John Keeping <jkeeping@inmusicbrands.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-fspick() reconfiguration which does not mention "ro"/"rw" leaves the
-mount read-only: FSCONFIG_CMD_RECONFIGURE on a plain fspick() creates
-the fs_context with empty sb_flags and sb_flags_mask
-(fs_context_for_reconfigure(target, 0, 0)), reconfigure_super() calls
-->reconfigure() unconditionally and only afterwards updates sb->s_flags
-with the mask.
+On Thu, Dec 17, 2026 at 1:32=E2=80=AFAM James Hilliard
+<james.hilliard1@gmail.com> wrote:
+>
+> On Wed, Dec 16, 2026 at 9:17=E2=80=AFAM Greg Kroah-Hartman
+> <gregkh@linuxfoundation.org> wrote:
+> >
+> > On Wed, Dec 16, 2026 at 09:01:33AM -0700, James Hilliard wrote:
+> > > > Yeah, frankly I'm just ignoring these as it seems like nothing is b=
+eing
+> > > > tested locally and they are using us for a CI service for some reas=
+on.
+> > >
+> > > I have been testing with local sashiko runs as well, but it doesn't
+> > > seem to always match up well with the public version running on the
+> > > list, that could be due to different model configurations though.
+> >
+> > Perhaps, also due to not good enough testing?
+>
+> There are currently a very large amount of correctness issues that
+> sashiko and other tools flag in this subsystem, fixing them all at the
+> same time is obviously not feasible.
+>
+> I can easily find more bugs that need fixing, the hard part is finding
+> a good boundary for scoping fixes so that they are reviewable and
+> so that they don't trigger Sashiko for pre-existing issues that should
+> be addressed separately.
+>
+> > > > Perhaps a LLM gone rogue?
+> > >
+> > > You asked me to combine many of the patches into a single series whic=
+h
+> > > seems to have made the sashiko bot more prone to picking up additiona=
+l
+> > > pre-existing issues in surrounding code. I had kept patches split up =
+before
+> > > to narrow the scope of the issues sashiko picks up.
+> >
+> > Putting things in a series shouldn't have messed with sashiko, as the
+> > underlying issue is still there.
+>
+> I looked into how Sashiko handles this. While it reviews each patch
+> individually, it uses the state of the tree before the entire series
+> as its baseline for determining whether an issue is pre-existing. So
+> in practice it actually does mess with sashiko in a very significant way
+> that's somewhat non-obvious.
+>
+> Sashiko has some rules to try and prevent flagging pre-existing
+> issues but AFAIU when I put patches in a series Sashiko then effectively
+> widens the scope of the regression analysis for each individual patch to
+> effectively everything the entire series, even when the patches are not
+> particularly related. This may not seem like it should be a big differenc=
+e
+> but in practice it is as Sashiko is so good at identifying bugs.
+>
+> This widening of the scope is particularly problematic here due to there
+> being many pre-existing issues in this subsystem and also many existing
+> issues even in other subsystems(i.e DMA subsystem) that then get
+> flagged when the regression analysis for each patch is actually being
+> done against the changes in the entire series.
+>
+> > The point is you are "churning" out patches faster than we can review
+> > them, which implies that you are not actually testing them and they are
+> > being created by a llm, not a person :(
+>
+> Avoiding this is exactly why I was isolating patches as much as possible
+> and not putting many of them in a series originally. It's significantly m=
+ore
+> difficult to avoid Sashiko related churn when unrelated bug fixes are put
+> into a series due to how Sashiko works. It also greatly increases the
+> quantity of patches on the mailing list since I'm then re-spinning an ent=
+ire
+> series even if I'm just fixing one issue in one specific patch.
+>
+> I actually was the one who added support to Sashiko for b4 dependency
+> resolution to make it easier to keep unrelated bug fixes more narrowly
+> scoped while still allowing for stacking of further changes that touch co=
+de
+> which has pre-existing bugs on top of smaller isolated independent fixes.
+>
+> I don't know why you wanted me to combine the patches here into a series
+> when they didn't conflict and were addressing different correctness bugs.
+>
+> I had carefully designed my original fix scoping and patch splits to isol=
+ate
+> fixes and make them easier to review, combining them all like you asked
+> kind of broke a lot of that.
 
-jffs2_do_remount_fs() decides whether to start the garbage collect
-thread by testing !(fc->sb_flags & SB_RDONLY) without honouring
-fc->sb_flags_mask.  On a read-only mount this evaluates to true, so
-jffs2_gcd_mtdN is spawned while the superblock stays RDONLY, violating
-the invariant that the GC thread only runs on writable mounts.  A
-second such reconfiguration then hits BUG_ON(c->gc_task) in
-jffs2_start_garbage_collect_thread().
+Just my 2 cents.
 
-On unmount jffs2_kill_sb() gates jffs2_stop_garbage_collect_thread()
-on !sb_rdonly(sb), which is also true, so the GC thread survives the
-superblock teardown.  jffs2_put_super() then frees the raw node ref
-blocks while the still-running thread dereferences a freed
-jffs2_refblock in do_verify_xattr_datum():
+I don't think it's a binary choice between "sending 10+ individual
+patches" and "grouping them all into a single series". Scattered small
+patches are harder to track, while larger series are harder to review.
+There can be a balance, for example by grouping them into 3-4 smaller
+series where the patches are more closely related, and sending one
+series every few days (or even once a week) to avoid flooding people's
+inboxes. That also gives some time to fully test each series on real
+hardware in between, so maintainers can be more confident the changes
+won't break existing devices.
 
-  KASAN: slab-use-after-free Read in do_verify_xattr_datum
-  Read of size 4 by task jffs2_gcd_mtd0
-  ...
-  Freed by task ...:
-    jffs2_free_raw_node_refs
-    jffs2_put_super
-    jffs2_kill_sb
+Humans are not LLMs and have smaller context windows and less time.
+What we can do is help maintainers review and apply patches more
+efficiently. Making their lives easier also means your patches are
+more likely to be accepted sooner, which is a win-win.
 
-Compute the target read-only state honouring sb_flags_mask so the GC
-thread is only (re)started when the mount ends up writable, and stop
-the GC thread in jffs2_kill_sb() whenever the filesystem was
-successfully mounted (sb->s_root set) instead of gating on
-!sb_rdonly(sb).  The GC thread is only started from the successful
-mount path, so s_root also guarantees that the locks used by
-jffs2_stop_garbage_collect_thread() are initialised.
-
-Verified on x86_64 with QEMU (KASAN + mtdram): an initramfs trigger
-mounts jffs2 read-only, issues two fspick() reconfigurations (baseline
-hits the BUG_ON, fixed survives), then unmounts while waking the GC
-thread (baseline reports slab-use-after-free in jffs2_garbage_collect_pass()
-on the freed jffs2_sb_info, fixed reports nothing).
-
-Reported-by: syzbot+1989e204392f8731ab08@syzkaller.appspotmail.com
-Closes: https://syzbot.org/bug?extid=1989e204392f8731ab08
-Fixes: ec10a24f10c8 ("vfs: Convert jffs2 to use the new mount API")
-Cc: stable@vger.kernel.org
-Link: https://lore.kernel.org/all/6b221735.68e0b293.1287c7.0001.GAE@google.com/T/
-Signed-off-by: Shuai Liu <847807867@qq.com>
-
-This patch was prepared with the assistance of an AI coding assistant
-(bug triage, analysis, patch authoring and repro verification);
-reviewed and submitted by a human.
----
- fs/jffs2/fs.c    | 8 ++++++--
- fs/jffs2/super.c | 2 +-
- 2 files changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/fs/jffs2/fs.c b/fs/jffs2/fs.c
-index 05cf860307c7..871a2c96c9a1 100644
---- a/fs/jffs2/fs.c
-+++ b/fs/jffs2/fs.c
-@@ -396,8 +396,12 @@ void jffs2_dirty_inode(struct inode *inode, int flags)
- int jffs2_do_remount_fs(struct super_block *sb, struct fs_context *fc)
- {
- 	struct jffs2_sb_info *c = JFFS2_SB_INFO(sb);
-+	bool rdonly = sb_rdonly(sb);
- 
--	if (c->flags & JFFS2_SB_FLAG_RO && !sb_rdonly(sb))
-+	if (fc->sb_flags_mask & SB_RDONLY)
-+		rdonly = !!(fc->sb_flags & SB_RDONLY);
-+
-+	if (c->flags & JFFS2_SB_FLAG_RO && !rdonly)
- 		return -EROFS;
- 
- 	/* We stop if it was running, then restart if it needs to.
-@@ -411,7 +415,7 @@ int jffs2_do_remount_fs(struct super_block *sb, struct fs_context *fc)
- 		mutex_unlock(&c->alloc_sem);
- 	}
- 
--	if (!(fc->sb_flags & SB_RDONLY))
-+	if (!rdonly)
- 		jffs2_start_garbage_collect_thread(c);
- 
- 	fc->sb_flags |= SB_NOATIME;
-diff --git a/fs/jffs2/super.c b/fs/jffs2/super.c
-index 81396a092ba8..94da74111580 100644
---- a/fs/jffs2/super.c
-+++ b/fs/jffs2/super.c
-@@ -345,7 +345,7 @@ static void jffs2_put_super (struct super_block *sb)
- static void jffs2_kill_sb(struct super_block *sb)
- {
- 	struct jffs2_sb_info *c = JFFS2_SB_INFO(sb);
--	if (c && !sb_rdonly(sb))
-+	if (c && sb->s_root)
- 		jffs2_stop_garbage_collect_thread(c);
- 	kill_mtd_super(sb);
- 	kfree(c);
--- 
-2.43.0
-
+Regards,
+Fei
