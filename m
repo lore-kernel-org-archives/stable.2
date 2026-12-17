@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797484345;
-	b=bkxuyC6ynwrN9/DW0OXVXSG0Smb6OfDMpH+P7u4KHKOg70mOekjR7HlRW/pTRA+lyLxB
-	 9T9yh4DomXoc1ZR3HeyCWIg5WpTkfF5ZWrOGKcUDAdjRR/RkH9leMm4Eb4ZXz46Ns5czs
-	 UQoiVe3sURaJIX/1C+24eF+gFt1H3fR9p+ALJc9f8bkDx/9iijDanCiAqmdmcm71geibi
-	 AJh+TXgiyAosLCaUKToIhGN8IAGAxp4HcQQqv3NjrmlICZYxhxgUuTPEZnYGz/Lisu02M
-	 psf42lNIhsmAckyzK8zKIcxiQEGJBT84D6ghlFTwDbAvrdBK48ElSTItZiE9Utj1NOQ==
+	t=1797484349;
+	b=MAbqxg3eNHpBWwc1SMa9HoZCA7l7lA0xgDQurgXTjQDo9bsX4V/lXCTXe48AqQPELrsU
+	 b2kCoQAHzq6hGJj5EKZIcaZMnG4exwhQJy9+/A7uNlZWsM6COPNl3OadZddiLsg/bkkuQ
+	 zEHJLxXwDRNpBCOhTMlF63uTfX2AZcxNj82PGH3zs4ESWiUM+E/DRT1uLaqLXV/fySS2J
+	 QMsOQKfZ5fdHNJHDHG4iEMvGzig/HUkQiiDlZWEyipDL6rHJt02L013xyWPGunOWTiQgp
+	 hYQtIUIEO3C65Tgt1mbSZjm+hMoNi2g7wbEnlTvkezIr8rFqASJ2A9SHuvjHAJz5ijg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797484345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797484349;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=i6PxaPJIS4XWZtINh4R8wOBChHuUSTe8Fp0rQHxBmjc=;
-	b=FoTQti9EmIuyPd0ERPjYPXGUIlhyJWp0SUiURWK3dmtb6cgY5Dnf4I4Q9HoO8U8m78rd
-	 QWY5s5E+nr0VOyBKU9hx5g0xV5PoQatxaCkzZpE1QCJjRUuZoc3HcRrPM4bd9k+kMmQtA
-	 CE2iAwXxojBg+L9YgWRI05j9qChgNDQuFJSKL7+fTWfQCHU+Z1C1n/vdDj7NaXrp0AwXz
-	 mr1vo+xHoYAD52G8T1kg5mkazd5ZKbHDTjgajepEwqRVHn7cpjGaVTJdQotUi7lcWSF7Q
-	 1AwcVthsoHUyfz5la7pSra3NujkYni2JqD9WrkiizD1suQgdGedUtlg2xVsZtRGkcvw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=knxPQZAONpdOc8blhXxwaFoUn/05Fv8wiV+/YTH19Zg=;
+	b=jHP0BW6Bq/akADEjXpIfN4jL/mp1zOTIX7fjuYnttVSMcNRxTEyd+gtzA0Oa1/DqRnps
+	 NyzwtECG1TZUhUhpXOYKMVJiY8FuleZMtA3li+KEafRgBiQbacT3vjJrUj0T1iO+ar5K3
+	 5pp5BbgFNxTIh2G67nqSJt/3HUa3G+xRTu/Qol5KHzXg4EsKA6RCUcKmAoVAWGNzl5/uu
+	 ImTxmFUCxKCVjIHLod64QZY0cnRBrLkcstHkmljN1VEwzLc0MJTbUuslzfspzavEVYrjX
+	 tR78wjcclaZnsmrIqXjfSFbqZqV4zA3FF9HQwNfybMTM1j4bZmqCmcoI3NYrO9oBXFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=78researchlab.com;
 	spf=none smtp.mailfrom=78researchlab.com;
-	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="gaGWew/n";
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dkim=pass header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="rNA/YlB9";
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC37606A320
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 05:12:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC37606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7EEC606A320
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 05:12:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7EEC606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=78researchlab.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gaGWew/n
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce146f2b8f9so156123a12.2
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:12:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=78researchlab-com.20260707.gappssmtp.com header.i=@78researchlab-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=rNA/YlB9
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce3ecf37de5so277466a12.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 21:12:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797484344; x=1798089144; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i6PxaPJIS4XWZtINh4R8wOBChHuUSTe8Fp0rQHxBmjc=;
-        b=gaGWew/nPZcV+HAhaYneo9BLPA4e1SVyltEjRmurM4njbn/A7KRH4p9Zty3zcVNZWE
-         3HfVNO6G0ABYOyKXP7i44U5SsjYTCgRl7HyRv3XOtpcCgN4PtRs0ISVYkiJnUFAHHcYW
-         XMh9rLNikiOhu682MS7Vr2OKLuhq7hOZOLaI0pFpOAyfamVgxCT2Z9jVxLMazDtcsjDY
-         DRVHwfuQXQJxcvT1CkRa/0XkHX8kkgycLi/r21dBOu9GYT/OnQiRJjJP0hVFaBDfB/HG
-         6zG+WQAUvxa1j/dxGIyQ0KWhp3qX1dYLLgcCsfuEycioPyTafDrK/ySuxOxk+vSf+d7V
-         +RpA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797484344; x=1798089144;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=78researchlab-com.20260707.gappssmtp.com; s=20260707; t=1797484348; x=1798089148; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=i6PxaPJIS4XWZtINh4R8wOBChHuUSTe8Fp0rQHxBmjc=;
-        b=Nw6yHgLrvrj5ssnNJRmC3R0AScyaRrz0zQCQ+Vbbeiv/go+lr8EejhPD6IlB2CcE6q
-         hR0EThFhkD8NmzJys6ochu8rIlja9DAmgkhcOlgPP+2Mobw6OEU40vRKrasG6Q0xlgox
-         y3ml/HiGwD5Tv1jJjzzIYuk7PcCRE4iazdFGjYKd7Em3DwXiMwHeIT14gnEIV9N9KrNs
-         evnCkDJBIx40ndjpE0KDPHrpy5jVHnuAlUNVmFcHIGVjqwMHab5EKz3LSEgXZuVNs2LE
-         1K87Skt2howYXE5+bVxoQvXum5rwo33I1pdUIGCv47sAOREKLz47D7Hej0jhHFRz71WC
-         VfMQ==
-X-Forwarded-Encrypted: i=1; AL+hErFU9MB3PA/lsi4HjFqePGZMogfLgWoWl6bXSy8pgUDhZLnNrNVmyMpDkEmP1Gj4n1kPYdsfIco=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBHodsHPuTmidpM7lu9Zj51kKF9YYSKJuKMx61gYP8CE01iA9x
-	rx2S/9XDy6DE1cRAKiyRjlVeRku5qww77OKcU6w481sIjyoElQf2M0cRh9BmbQ0pew4=
-X-Gm-Gg: AZFdTZewgiHiDP8Md90hviXWEVHT0drind1nS+5Vq8av/0PBrXQlSCAlZnJB7yh04l0
-	wX++FxlHFBQOezr5sdaKb5kX+IHv6OUDsrF3M7jbWRK8kQpCCHajJ6Sxjtf0bwv/iXl8Sfwiy9I
-	ugQEeddsQs68k84O7l/uPIpQYZ7XwF0FMcCqhi/zmEd1injBvvivdiF92pI9/UnVWxhuTEGlG8z
-	+4S5nZUwpZDM5doESiIQpYz57PR819cgS88Q/1Lg2hISjVOIMZFeK5U/GfUR3eGQ5I2Sfq4a3pL
-	svWb5Zud6yebTqbhwETG/xCaDvtQf1upbgsq3alCZB3zWyh8ih15giSy6HRGNotM+w7khf0o0h3
-	9kQMoqvtplG5s8FxPaRlCJNezFggungnOEp76Zo1aHOTDh8bYf8PFj3eJbngj0dRUS+5Gn+Vfvf
-	JbsDOAvrU7j/NB+fNj8wVTQf7KdLicwnyw5Ux1aDnDbKL8r00jnHh552me8R1PB4xFvnz2oDVY8
-	gX/vim7G70jr/n9Be7gzHZQl5ndKQxU66CZzxM9/cdDpOIrWuoQY0gc/ZwRLwiYhj7uK+Ma+9k9
-	GW1OLppp4lWrUj0hjxGZMbWhU1GYe/P/QAXUIdvJRR1aMl+F65GDidV+L9qPeEHA2s9eKjAZaHP
-	mG1Clh+KAyvvz5DHpqXs1ig==
-X-Received: by 2002:a05:6a20:7f9c:b0:3f9:9114:8045 with SMTP id adf61e73a8af0-429e97a8da5mr901781637.43.1797484344329;
-        Wed, 16 Dec 2026 21:12:24 -0800 (PST)
+        bh=knxPQZAONpdOc8blhXxwaFoUn/05Fv8wiV+/YTH19Zg=;
+        b=rNA/YlB9guRXICh+QV2sQ0aOAj/9YkQ6eP0yiKhsoAAs7r7JFKjUk/dDcx4tzUCh3N
+         eEcq3SWAhp7W2IVBTJYA3M4EOoVas2EwQsYl/Jy1qDb3vZ6mVNV3xlefpUz4M8nOZfzG
+         bfasJe49lHkqR7U6HR21d9DyKtuxEdU5ciHmiVTrZN0MYvHNu4MN8z4G+oxx7ju9dB0C
+         btBYZmAI/s+xpDjI3AH+Lr4zItzQJEJG5lJz0zLTWS5NUsjehAHWNRl4YPARzkO58mcO
+         3lO4t2d7gm7LlxBG5i9uS0tRHzA3Ihe5NxLVc+Oqcqq2UjKk/Zz2HUbI6VYRhYfCRQUC
+         MfPg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797484348; x=1798089148;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=knxPQZAONpdOc8blhXxwaFoUn/05Fv8wiV+/YTH19Zg=;
+        b=OxiLUdBYDrrNqud50/Nd2nVYhSjB1AHHBD6x3rL7npMHk/fn3zmPpah08wwYhamsOf
+         ZfSfGa9zkFXdW3geladAgN6vlbsDW0umZsNB3uQMZAFT4i9ChbsZho6vdrME8PZiqhLE
+         JAS+cdYOCrA96VJYxW5Q7IqrhgOTvMFBdaSqkHPWaoi4WvJSClV3Lkzsi8eSTCGefod5
+         LIICfu793GFqKWweTR8uTLX1KEaA37gOUrGqLvOsTgmYJAcRV/YXtE/AjburEZ+SkKWZ
+         TIR3EKI2e+u+p5mJxrv9wwpg4WrVKT/zAoTz3Nm6deknpKAOXpFnBC5poNfOwwmL++hE
+         67JQ==
+X-Forwarded-Encrypted: i=1; AL+hErFIx3yy291nSEeDqandVAgHB5JdsR1K+2Mop//PN2uEs09mktMA9QQZYHDTzIWOVggb63ubTfs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEYgkRrrZ+5Ov9Q8tvQ0PNEM24vdLfS8K7AC6rZm0vIvb9du0Qe
+	wIDuRuIMRg9ZaUZTd5yqewyJkPO8advdWz51s8WRGpijzjBm7pCRmDQp09HuXKemFGc=
+X-Gm-Gg: AZFdTZf2YLON36yQE35f+Fjk/j9Vzs+c6gxw/4yyiSy7w9wGoexU90bskGYNcQFEnJA
+	ONoMBBlOKDdQpxMIW3Nyy6XG2WR4QJohmuG/aEr/GFGW1XK25NZlYddMgLgXPvIbbDNq45I4MPb
+	UQbo7sfwIBWZHghBIYK9nPA7Fwpb+SVbFEYfJMDBqwbH2eNBIoKdXOw/JG9ooIVhQnA6vZSTRgQ
+	Q62rzQFNZg3JSjZ4NhHxcpvDZ0Yy5DrmVQUcPoDIoi0NZTKiGavxflKmbt6oRmI3sP0e9S7q+56
+	k5WBlMN2Lr71hB6M1/C6zQNV+XcfFgwVd/QZ9Up5l/S8MbFd83xFY8X2wAJSt/TdqzWAfjyaSlF
+	BcggnALpmbRj2OkAAPamKgTvRGJch4gZQs0FLRi/Mo48ZEKInW1omo5YstO90qqZRDphJhEJC9J
+	sXxoY8pvqrN14eRV4BMF6TKWT9zWqvcdgTl6pc7neBGZLAyf7wiD4hMIjX5mKJ57nOS0iOM3re8
+	9A8pPp03uUrPesSwNXJ84bm38rqkCSErjGMYQyoJFJ4qpiVH6X9qvy2/mUMPFmr2NT1rqpdQ3qu
+	GOsE+/o/tKbzi5FD7xBDc+161E/QuepW4knTtFEG+DGiJbalV8Uoiah7huyWQUEn9vsIZcbfyOC
+	417QYe5Bw3P2ruwPAH7MCEA==
+X-Received: by 2002:a05:6a20:244e:b0:41d:f8b2:6b1d with SMTP id adf61e73a8af0-429e9384534mr872696637.41.1797484348181;
+        Wed, 16 Dec 2026 21:12:28 -0800 (PST)
 Received: from Dellsktop.tail980dc7.ts.net (mail.purplehound.io. [59.15.227.117])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae6489csm4358631a12.10.2026.12.16.21.12.22
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae6489csm4358631a12.10.2026.12.16.21.12.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 21:12:23 -0800 (PST)
+        Wed, 16 Dec 2026 21:12:27 -0800 (PST)
 From: Yonghun Shin <choam2426@78researchlab.com>
 To: asmadeus@codewreck.org,
 	ericvh@kernel.org,
@@ -86,10 +87,12 @@ To: asmadeus@codewreck.org,
 Cc: v9fs@lists.linux.dev,
 	Yonghun Shin <choam2426@78researchlab.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] 9p: raise the netfs zero point when the file grows on the server
-Date: Thu, 17 Dec 2026 14:12:10 +0900
-Message-ID: <20261217051211.288485-1-choam2426@78researchlab.com>
+Subject: [PATCH] 9p: fix use-after-free of cachetag in caches_show()
+Date: Thu, 17 Dec 2026 14:12:11 +0900
+Message-ID: <20261217051211.288485-2-choam2426@78researchlab.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217051211.288485-1-choam2426@78researchlab.com>
+References: <20261217051211.288485-1-choam2426@78researchlab.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,117 +104,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With cache=readahead or cache=mmap, a file that grows on the server
-while a client holds it open reads back as zeroes on that client in the
-new range, and a read-modify-write of the file then replaces the data on
-the server with those zeroes.
+v9fs_session_close() frees v9ses->cachetag, uname and aname, and only
+then takes v9fs_sessionlist_lock to remove the session from
+v9fs_sessionlist. caches_show() walks that list under the same lock
+and prints each session's cachetag with "%s". A read of
+/sys/fs/9p/caches that runs while an fscache mount with a cachetag is
+being unmounted can therefore find the session still on the list and
+print the freed string:
 
-netfslib does not read from the server at or above the inode's zero
-point and fills such ranges with zeroes locally instead. The zero point
-is set from the file size when the inode is set up, and after that it is
-only moved by local writes, truncation and folio release.
-v9fs_stat2inode() and v9fs_stat2inode_dotl() update i_size and
-remote_i_size when the server reports a new size, but leave the zero
-point at the old size. A read of the range the server added is then
-filled with zeroes without sending a Tread, and the zeroed folio stays
-in the page cache as uptodate.
+  BUG: KASAN: slab-use-after-free in string+0x376/0x420
+  Read of size 1 at addr ffff888002bdde80 by task f2-repro/89
+  Call Trace:
+   string+0x376/0x420
+   vsnprintf+0x3ad/0x1660
+   vscnprintf+0x12/0x30
+   sysfs_emit_at+0x129/0x130
+   caches_show+0x66/0xc0
+   sysfs_kf_seq_show+0x28c/0x490
+   seq_read_iter+0x2bc/0x1110
+   vfs_read+0x6df/0xa10
+   ksys_read+0xf7/0x1c0
+  Freed by task 92:
+   kfree+0x137/0x320
+   v9fs_session_close+0xb4/0x220
+   v9fs_kill_super+0x46/0x70
+   deactivate_locked_super+0x9f/0x120
+   cleanup_mnt+0x9a/0x130
 
-For example, with a 4096-byte file held open on a cache=mmap mount and
-4096 bytes appended to it on the server, fstat() on the open fd reports
-8192 bytes, but pread() of [4096, 8192) returns zeroes. Writing the
-whole file back stores those zeroes on the server.
+The sysfs file is world readable, so the reader can be any local user.
+The free side needs a user that can mount and unmount 9p.
 
-Move the zero point up to the size the server reports whenever that is
-above it, as AFS does when it sees a third-party change. New inodes are
-skipped, as v9fs_set_netfs_context() sets their zero point right after
-the first stat. Data that is already in the page cache is still not
-revalidated; in particular, if the old size was not folio-aligned, the
-zeroes cached past the old EOF in the last folio are still returned.
+Remove the session from the list before tearing it down, so that
+caches_show() can no longer reach a session whose cachetag is about
+to be freed. v9fs_session_close() is only called for sessions that
+v9fs_session_init() has added to the list, and nothing else in the
+function depends on the session being listed.
 
-Tested on current mainline (7.4-rc7+) with KASAN and a QEMU 10.0
-virtio-9p share, growing the file from the host while the guest held it
-open (old sizes 4096 and 65536). Without this patch the new range read
-as zeroes and the server copy was overwritten in 9 out of 9 cache=mmap
-runs and 8 out of 8 cache=readahead runs. With it, all 10 cache=mmap
-and 10 cache=readahead runs read the server data and the server copy
-was kept. cache=none was unaffected, and basic read/write/truncate/mmap
-checks gave the same results with and without this patch.
+Tested on current mainline (7.4-rc7+) with KASAN, CONFIG_9P_FSCACHE=y
+and QEMU 10.0 virtio-9p shares, with 4 threads mounting and unmounting
+cache=fscache,cachetag=... mounts in a loop while 4 uid 1000 processes
+read /sys/fs/9p/caches. Without this patch KASAN reported the
+use-after-free in 6 out of 6 runs, about one second into each run.
+With it, 5 runs of 60 seconds (27,420 mount/umount cycles in total)
+reported nothing, and basic read/write on cache=fscache and
+cache=none mounts still worked.
 
 The issue was found with an AI-assisted code review, and the analysis,
 fix and testing were done with an AI coding assistant.
 
-Fixes: 100ccd18bb41 ("netfs: Optimise away reads above the point at which there can be no data")
+Fixes: 60e78d2c993e ("9p: Add fscache support to 9p")
 Cc: stable@vger.kernel.org
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Yonghun Shin <choam2426@78researchlab.com>
 ---
- fs/9p/v9fs_vfs.h       | 16 ++++++++++++++++
- fs/9p/vfs_inode.c      |  2 +-
- fs/9p/vfs_inode_dotl.c |  4 ++--
- 3 files changed, 19 insertions(+), 3 deletions(-)
+ fs/9p/v9fs.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/fs/9p/v9fs_vfs.h b/fs/9p/v9fs_vfs.h
-index 5e7b60042..e928405a2 100644
---- a/fs/9p/v9fs_vfs.h
-+++ b/fs/9p/v9fs_vfs.h
-@@ -88,6 +88,22 @@ static inline void v9fs_invalidate_inode_attr(struct inode *inode)
- 	v9inode->cache_validity |= V9FS_INO_INVALID_ATTR;
+diff --git a/fs/9p/v9fs.c b/fs/9p/v9fs.c
+index b30ca5145..7b0ef970a 100644
+--- a/fs/9p/v9fs.c
++++ b/fs/9p/v9fs.c
+@@ -565,6 +565,15 @@ struct p9_fid *v9fs_session_init(struct v9fs_session_info *v9ses,
+ 
+ void v9fs_session_close(struct v9fs_session_info *v9ses)
+ {
++	/*
++	 * Unlink the session first: caches_show() walks the list under
++	 * v9fs_sessionlist_lock and prints v9ses->cachetag, which is freed
++	 * below.
++	 */
++	spin_lock(&v9fs_sessionlist_lock);
++	list_del(&v9ses->slist);
++	spin_unlock(&v9fs_sessionlist_lock);
++
+ 	if (v9ses->clnt) {
+ 		p9_client_destroy(v9ses->clnt);
+ 		v9ses->clnt = NULL;
+@@ -576,10 +585,6 @@ void v9fs_session_close(struct v9fs_session_info *v9ses)
+ #endif
+ 	kfree(v9ses->uname);
+ 	kfree(v9ses->aname);
+-
+-	spin_lock(&v9fs_sessionlist_lock);
+-	list_del(&v9ses->slist);
+-	spin_unlock(&v9fs_sessionlist_lock);
  }
  
-+/*
-+ * Note the file size the server reported.  Must be called with i_lock held.
-+ *
-+ * If the file grew on the server, it may now hold data above the netfs zero
-+ * point, so move the zero point up; otherwise netfslib fills reads of that
-+ * range with zeroes instead of fetching the data.  A new inode gets its zero
-+ * point from v9fs_set_netfs_context() instead.
-+ */
-+static inline void v9fs_set_remote_i_size(struct inode *inode, uoff_t size)
-+{
-+	netfs_write_remote_i_size(inode, size);
-+	if (!(inode_state_read_once(inode) & I_NEW) &&
-+	    size > netfs_inode(inode)->_zero_point)
-+		netfs_write_zero_point(inode, size);
-+}
-+
- int v9fs_open_to_dotl_flags(int flags);
- 
- #endif
-diff --git a/fs/9p/vfs_inode.c b/fs/9p/vfs_inode.c
-index 737764169..6b90862ba 100644
---- a/fs/9p/vfs_inode.c
-+++ b/fs/9p/vfs_inode.c
-@@ -1169,7 +1169,7 @@ v9fs_stat2inode(struct p9_wstat *stat, struct inode *inode,
- 	inode->i_mode = mode;
- 
- 	spin_lock(&inode->i_lock);
--	netfs_write_remote_i_size(inode, stat->length);
-+	v9fs_set_remote_i_size(inode, stat->length);
- 	if (!(flags & V9FS_STAT2INODE_KEEP_ISIZE))
- 		i_size_write(inode, stat->length);
- 	/* not real number of blocks, but 512 byte ones ... */
-diff --git a/fs/9p/vfs_inode_dotl.c b/fs/9p/vfs_inode_dotl.c
-index b224a0893..ce375a41e 100644
---- a/fs/9p/vfs_inode_dotl.c
-+++ b/fs/9p/vfs_inode_dotl.c
-@@ -656,7 +656,7 @@ v9fs_stat2inode_dotl(struct p9_stat_dotl *stat, struct inode *inode,
- 		inode->i_mode = mode;
- 
- 		spin_lock(&inode->i_lock);
--		netfs_write_remote_i_size(inode, stat->st_size);
-+		v9fs_set_remote_i_size(inode, stat->st_size);
- 		if (!(flags & V9FS_STAT2INODE_KEEP_ISIZE))
- 			i_size_write(inode, stat->st_size);
- 		inode->i_blocks = stat->st_blocks;
-@@ -688,7 +688,7 @@ v9fs_stat2inode_dotl(struct p9_stat_dotl *stat, struct inode *inode,
- 		spin_lock(&inode->i_lock);
- 		if (!(flags & V9FS_STAT2INODE_KEEP_ISIZE) &&
- 		    stat->st_result_mask & P9_STATS_SIZE) {
--			netfs_write_remote_i_size(inode, stat->st_size);
-+			v9fs_set_remote_i_size(inode, stat->st_size);
- 			i_size_write(inode, stat->st_size);
- 		}
- 		if (stat->st_result_mask & P9_STATS_BLOCKS)
+ /**
 -- 
 2.47.3
 
