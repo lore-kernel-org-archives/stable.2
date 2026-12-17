@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540996;
-	b=YkuEP6UC+v0FVFp4tGjSc02w5nmOLFHW/WplM5H0ngjGZjMvmoECDqBVYx7cgoLoNi+M
-	 4R3VoQab3eqWcw8voUcZphNXw+n0V7xlIMwId5JPkHvUa5ozKev0rOECYJuaFc5ZKnrP6
-	 3jxa9PunAyoir1zvqotw/aaxLSoQEjtn/iZLT0aNuibjN5dHW+HGm0iTn53rGAeMxdZUm
-	 pSc6Af3kpPWysJPHvibmyvdujzXAs0Aw/P0Xo04GR8ZyFqgytdrjXzD1GbWyeY+4Jb0oi
-	 c/2YQUbA5Tq9hD28gTR5jeR6WBXFT/SsopL1xZWmwla4qETldVDqx1xLWivJtRtLZbw==
+	t=1797541012;
+	b=Ddjv7nMa1ZxcsKr8MU6XhkJm5pkJPtQnVn17PnMNBo3IgOh/3m7DYmKGIDlfLTUH+4qF
+	 A/v+2zWEXd00vHFQ7bHPa/pYZO6+oZ4zroafiKbS67MeSv9I8XZv6DrdFSwL6gOmd1O23
+	 0MzQXmgW5cMABMrMliLrDJSXnMAUyipvPAwK02TPVnFeL7LYiB+lV69berof5pae70lJK
+	 /6sKhdoEzBSTOsbl5Mt92qyu0R+2DmmZl09BFHBJ8FXvm9uSW66hcZTtl0qA/Mr+hRWgw
+	 /b2hqL0z+G9PqmMFAZJPrqF0I0ed6eSOnNbG+BLzArg8708LK4H3r2LhQg5V325XLtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541012;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Hot9565gZOJUxu9cSY0kFJXgebKNd3B1kjXhDHz39xA=;
-	b=mV93/rb1DEe4yQZIxh8byGFoTw8cMwWAY1VH2kRqPZkcN5+6MvQdvcDdYMliciB3Uyhn
-	 KbPx4iEoTIj1IHDch45K5oJWrR6VrWBbI5DohH0p4gmWPTHqSsuJp+0QfW77zm/+puNqd
-	 +Bs49rkqyvZZnvFVCDiVDGhOl8DMNXQwbod6MmnG9y96+GCDM1+yys5HKlqVD1kSlhT6m
-	 x5Z/ZdpfG73nFYvlW89depDVYrSOkOWOyUH2BNkQvOuRRLM4X1IkAgArnf5iwm3UNkljS
-	 CHdRjIDxjfMJZkaAmyl7Y0USVwZIVOZ8wHwqrAau+RD3YIcBnqZAot93XxotQM791kA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=3NSk1vS1nUbe4ieDJTHWZzSAItCFO0rbAuDRXZjsmGk=;
+	b=3zh9lyYGiVgqkOI5BRZsylzPZ+WiciA9yoeoViUIBJfDdp7SiJze/2V1jvKoIjlTP/gh
+	 PkaWq55Sd22qu13mthllv8GSGOgUEo+vv/nH9NndglAMT4HO2EiZ3QiOMxfZFpxiFr7EO
+	 ub7KnMehqqe/GNdOK06aHditEeBpfJJLmxT3hNwevfQ54Tl3TukrUUq9nDofUqWD6F92d
+	 bdxqhUTjdt4it0FSurrKcHAlgBFuzGVwJdS+5DjvrFpO8GfCcSQQ8UNrct/Cb+Lgk1x/i
+	 NWT+s6kikzhWmF98FCGUUV7jLEj2bjy8b/R1iaSMPmPt6gpj83k1TFS/3L8kq/NsS6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDJFqVZe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQWnRS95;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48AF1606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 20:56:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E53606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 20:56:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LDJFqVZe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 479DE1F000D9;
-	Thu, 17 Dec 2026 20:56:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQWnRS95
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A4B01F000D9;
+	Thu, 17 Dec 2026 20:56:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797540996;
-	bh=Hot9565gZOJUxu9cSY0kFJXgebKNd3B1kjXhDHz39xA=;
+	s=k20260515; t=1797541011;
+	bh=3NSk1vS1nUbe4ieDJTHWZzSAItCFO0rbAuDRXZjsmGk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LDJFqVZe2wGQ2dGTT18F+XvhQaGruvhd1udH96hIoP/l+u8tnXVBgjUxIsJUA0S+k
-	 tf/+Kp1L2DZJI8LQSX4K9QNbJzClh/9IZbwfh7k8e3aundc6ioD91bJZ4fMnKEM7Eg
-	 7LcDWdou4v3C4P8XEODb0O4mVvC85/277552twDlnWrOj/jbgwDp5cM1o3tPPCD4ZO
-	 qdmGtoBbs/xZLehpAI5GK5+iROoxvshQMJgUKZ4HF+H1LaziW/66U9kJz13H3JRmu7
-	 kx36rR02Di4Ukz4yn7PcCFCYtbrgcQS/jAt1OnHnNCbdvNq62yzZuusiMgF/MhJ6AD
-	 WtGoZCbBzT+Sg==
+	b=DQWnRS95Pa0v4YJS3nyYI1aGN2Ow8TuNwFCeYI6Pcb0QnL9UPlIStGLpqMap6bHnx
+	 5CMKX6DNkQgIdcUw5ttBLhbID84IBtJ3SHIfEtMBUugsahlNBTbW1iuLXCs/jFt78g
+	 H9d+wKNytB3nFw8Uv8KGxq2M34L62FG2ihDgfi5xRrQNXX7I+hVfbouLYcrFvrQqKw
+	 23lIp/R3teBCV97BVjr9iXfkK7j+TOaiqZK5IWFo7w3nLhD0eMHiEzuMqBylBngVIw
+	 SLOja34I5/zW3+SjoJB66T9teiSkEOufdSyd0vgtvUjrsRxYaCbPINPfinzBNomRVi
+	 CZ01GdgehkYuw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Anandu Krishnan E <anandu.e@oss.qualcomm.com>,
-	stable@kernel.org,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-	=?UTF-8?q?Ren=C3=AA=20de=20Souza=20Pinto?= <rene@renesp.com.br>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] misc: fastrpc: fix context leak and hang on signal-interrupted invoke
-Date: Thu, 17 Dec 2026 15:56:33 -0500
-Message-ID: <20261217204934.4031113-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y] mptcp: return EOF after a DATA_FIN, as TCP does
+Date: Thu, 17 Dec 2026 15:56:49 -0500
+Message-ID: <20261217205431.358733-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121623-protrude-talon-565c@gregkh>
-References: <2026121623-protrude-talon-565c@gregkh>
+In-Reply-To: <2026121642-zippy-enforced-b5c1@gregkh>
+References: <2026121642-zippy-enforced-b5c1@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,495 +61,215 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 
-[ Upstream commit 28b1f55cba430c0a73e57bcff71cf1dabd511332 ]
+[ Upstream commit de40645ec9a26fea99bdee4f97b9fc747747ba0b ]
 
-fastrpc invokes work by sending an RPC message to the DSP and blocking
-in wait_for_completion_interruptible() until the DSP responds. If a
-signal arrives during this wait, the syscall returns -ERESTARTSYS and
-the invoke context, which holds the in-flight DMA buffers and
-completion state, is left stranded in fl->pending.
+Once an MPTCP socket has received a DATA_FIN, recv() returns the
+remaining data, then EOF. But if the connection was then reset, e.g. by
+an MP_FASTCLOSE, recv() returned an error after the data, e.g. EPIPE,
+instead of EOF as TCP does. A proxy resetting the other connection on
+read errors then dropped the data it still had to forward.
 
-On the next syscall attempt (either auto-restarted by the kernel via
-SA_RESTART or manually retried by user-space after EINTR), a fresh
-context is allocated and the RPC message is re-sent to the DSP. This
-has two consequences:
+As TCP does with a FIN, set SOCK_DONE when processing the DATA_FIN, and
+check it before the socket error in recvmsg(). With an MP_FASTCLOSE, the
+data still in the backlog is moved first, not to miss the DATA_FIN.
+After a fallback, a DATA_FIN is also emulated after a reset: only set
+SOCK_DONE after a FIN, not to hide a reset behind an EOF. This FIN is
+cleared when the first subflow is disconnected: emulate this DATA_FIN
+before scheduling the disconnection, and process it before
+disconnecting.
 
- - The original context leaks in fl->pending until the file is closed.
- - The DSP receives a duplicate invocation. If the DSP was mid-way
-   through processing the first request and had issued a reverse RPC
-   call back to the host, the retry sends a new forward request
-   instead of the expected reverse-RPC response. The DSP thread
-   waiting for that response is never woken, causing a hang.
+As with TCP, splice() then returns EOF too, and the error after an
+MP_FASTCLOSE depends on the state reached with the DATA_FIN, e.g. EPIPE
+in CLOSE_WAIT.
 
-Fix this by saving the interrupted context to a new fl->interrupted
-list on -ERESTARTSYS, instead of freeing it or leaving it on
-fl->pending. The context keeps the same reference it already held;
-only list membership changes, so the refcount stays symmetric no
-matter how many times a context is interrupted and retried. When the
-same thread retries with a matching handle and sc, the context is
-pulled back onto fl->pending and the call jumps straight to the wait,
-skipping context allocation and message re-send. A mismatched
-handle/sc falls through to a normal fresh allocation, so a thread
-that issues a different call after an interrupted one is never
-wedged.
+This was reported on GitHub, and is validated with new Packetdrill
+tests: data and a DATA_FIN are received, then an MP_FASTCLOSE; and
+after a fallback, data, a FIN and a reset. Without this patch, the
+second read() returned EPIPE in both cases:
 
-A context on fl->interrupted can be matched and reclaimed by
-fastrpc_context_restore_interrupted() on a retry while a concurrent
-kref_put() from an unrelated drain (SSR, fd close, or a delayed DSP
-response) has already dropped its refcount to zero and is waiting on
-fl->lock to unlink it in fastrpc_context_free(). Without a check, the
-retry can win that lock race, hand back a context already committed
-to being freed, and use it after the other side frees it.
-kref_get_unless_zero() closes the window: it fails if the refcount is
-already zero, so the retry falls through to a fresh allocation
-instead of resurrecting a dying context.
+  receive_fastclose_after_data_fin.pkt:27: runtime error in read call: Expected result 0 but got -1 with errno 32 (Broken pipe)
+  v1_connect_tcpfallback_fin_reset.pkt:19: runtime error in read call: Expected result 0 but got -1 with errno 32 (Broken pipe)
 
-Distinguish an interruption of the send itself (rpmsg_send() returning
--ERESTARTSYS before the message ever reaches the DSP) from an
-interruption of the wait that follows a successful send: only the
-latter is safe to park and resume without resending, since nothing is
-actually in flight in the former case. Rather than track this with an
-extra flag, give the two failure sites their own cleanup instead of
-funnelling both into the same bail: label.
+Note for the backports: the issue with an MP_FASTCLOSE comes from commit
+69800e516e96 ("mptcp: propagate fastclose error"), in v6.1. Before that,
+the modification in mptcp_check_fastclose() is not needed.
 
-ctx->args is now owned by the context (copied at alloc time) and
-freed exactly once by fastrpc_context_free(), rather than aliasing the
-caller's array, which could otherwise be freed or reused by the time
-a parked context is eventually drained.
-
-A context parked on fl->interrupted is reachable from a resumed retry,
-process exit and SSR all at once. fastrpc_context_free() now removes
-it from whichever list it is on before releasing its resources, using
-list_del_init() (plain list_del() poisons the node, which would
-otherwise break this same check if the context is freed via a race
-with one of the other drains). Because the DSP response worker
-(fastrpc_rpmsg_callback()) and the exit/SSR/fd-close paths can all end
-up scheduling the same ctx->put_work for a parked context, a
-put_work_scheduled flag checked and set under fl->lock ensures only
-one of them actually queues it.
-
-fastrpc_device_release() now also drains fl->interrupted, completing
-any parked context with -EPIPE and dropping the invoker's reference,
-so a context stuck there at fd close cannot leak it. It cannot drop
-the worker reference unconditionally, though: the DSP may still be
-using that context's buffers if it hasn't answered yet, and freeing
-them under it would be unsafe. fastrpc_release_current_dsp_process(),
-already called at the top of fastrpc_device_release(), tells the DSP
-to tear down the whole process; if that succeeds, the DSP is known to
-be done with everything for this process, so the worker reference is
-dropped too. If it doesn't succeed, the context is left exactly where
-a real response or a future SSR would still find it: still linked on
-fl->interrupted, and fl is left on cctx->users (the unlink moves from
-fastrpc_device_release() into fastrpc_user_free(), which only runs
-once fl truly has no references left) so fastrpc_notify_users() can
-still walk down to it later.
-
-The same unreachable-orphan problem exists for a timed-out kernel
-invoke (-ETIMEDOUT, only possible when kernel=true): the bail: path
-used to unconditionally unlink the context from fl->pending before
-dropping its reference, even though the DSP may still answer later.
-Leave it linked on fl->pending in that case instead, so
-fastrpc_notify_users() can still find and release it if the channel
-is torn down before that answer arrives.
-
-Remove the obsolete invoke_interrupted_mmaps mechanism from
-fastrpc_channel_ctx; context resources are now kept alive through the
-context refcount rather than by migrating mmaps to a channel-level
-list.
-
-Fixes: 387f625585d1 ("misc: fastrpc: handle interrupted contexts")
-Cc: stable@kernel.org
-Co-developed-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Signed-off-by: Anandu Krishnan E <anandu.e@oss.qualcomm.com>
-Tested-by: Renê de Souza Pinto <rene@renesp.com.br>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261127104354.8452-6-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Replaced unavailable kzalloc_objs() with kcalloc(). ]
+Fixes: 15cc10453398 ("mptcp: deliver ssk errors to msk")
+Cc: stable@vger.kernel.org
+Link: https://github.com/multipath-tcp/mptcp_net-next/issues/647
+Reviewed-by: Mat Martineau <martineau@kernel.org>
+Acked-by: Geliang Tang <geliang@kernel.org>
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-5-9f03efcb1a17@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Adapted upstream helper calls to the existing single-argument __mptcp_move_skbs(msk) interface. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/misc/fastrpc.c | 188 ++++++++++++++++++++++++++++++++---------
- 1 file changed, 146 insertions(+), 42 deletions(-)
+ net/mptcp/protocol.c | 31 +++++++++++++++++++++++++++++--
+ net/mptcp/subflow.c  | 33 ++++++++++++++++++---------------
+ 2 files changed, 47 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 8a6d320276ba5..8b4eefc4cb4ae 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -235,9 +235,12 @@ struct fastrpc_invoke_ctx {
- 	int pid;
- 	int tgid;
- 	u32 sc;
-+	u32 handle;
- 	u32 *crc;
- 	u64 ctxid;
- 	u64 msg_sz;
-+	/* set once put_work has been scheduled for this ctx, guarded by fl->lock */
-+	bool put_work_scheduled;
- 	struct kref refcount;
- 	struct list_head node; /* list of ctxs */
- 	struct completion work;
-@@ -276,7 +279,6 @@ struct fastrpc_channel_ctx {
- 	struct fastrpc_device *secure_fdevice;
- 	struct fastrpc_device *fdevice;
- 	struct fastrpc_buf *remote_heap;
--	struct list_head invoke_interrupted_mmaps;
- 	bool secure;
- 	bool unsigned_support;
- 	u64 dma_mask;
-@@ -292,6 +294,7 @@ struct fastrpc_user {
- 	struct list_head user;
- 	struct list_head maps;
- 	struct list_head pending;
-+	struct list_head interrupted;
- 	struct list_head mmaps;
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index 1e260eb29cb11..3aa3e7858b3b7 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -622,6 +622,10 @@ static bool mptcp_check_data_fin(struct sock *sk)
+ 		WRITE_ONCE(msk->rcv_data_fin, 0);
  
- 	struct fastrpc_channel_ctx *cctx;
-@@ -488,9 +491,16 @@ static void fastrpc_context_put(struct fastrpc_invoke_ctx *ctx);
- static void fastrpc_user_free(struct kref *ref)
- {
- 	struct fastrpc_user *fl = container_of(ref, struct fastrpc_user, refcount);
-+	struct fastrpc_channel_ctx *cctx = fl->cctx;
- 	struct fastrpc_invoke_ctx *ctx, *n;
- 	struct fastrpc_map *map, *m;
- 	struct fastrpc_buf *buf, *b;
-+	unsigned long flags;
-+
-+	/* fl stays on cctx->users until this point, so an SSR before fd close can still find it. */
-+	spin_lock_irqsave(&cctx->lock, flags);
-+	list_del(&fl->user);
-+	spin_unlock_irqrestore(&cctx->lock, flags);
+ 		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | RCV_SHUTDOWN);
++		/* on fallback, also emulated after a reset: check for a FIN */
++		if (!__mptcp_check_fallback(msk) ||
++		    (msk->first && sock_flag(msk->first, SOCK_DONE)))
++			sock_set_flag(sk, SOCK_DONE);
+ 		smp_mb__before_atomic(); /* SHUTDOWN must be visible first */
  
- 	if (fl->init_mem)
- 		fastrpc_buf_free(fl->init_mem);
-@@ -508,7 +518,7 @@ static void fastrpc_user_free(struct kref *ref)
- 		fastrpc_buf_free(buf);
- 	}
- 
--	fastrpc_channel_ctx_put(fl->cctx);
-+	fastrpc_channel_ctx_put(cctx);
- 	mutex_destroy(&fl->mutex);
- 	kfree(fl);
- }
-@@ -535,6 +545,12 @@ static void fastrpc_context_free(struct kref *ref)
- 	cctx = ctx->cctx;
- 	fl = ctx->fl;
- 
-+	/* list_del_init(), not list_del(): a concurrent drain may still check list_empty(). */
-+	spin_lock(&fl->lock);
-+	if (!list_empty(&ctx->node))
-+		list_del_init(&ctx->node);
-+	spin_unlock(&fl->lock);
-+
- 	for (i = 0; i < ctx->nbufs; i++)
- 		fastrpc_map_put(ctx->maps[i]);
- 
-@@ -547,6 +563,7 @@ static void fastrpc_context_free(struct kref *ref)
- 
- 	kfree(ctx->maps);
- 	kfree(ctx->olaps);
-+	kfree(ctx->args);
- 	kfree(ctx);
- 
- 	/* Release the reference taken in fastrpc_context_alloc() */
-@@ -572,6 +589,54 @@ static void fastrpc_context_put_wq(struct work_struct *work)
- 	fastrpc_context_put(ctx);
- }
- 
-+/* Schedules put_work at most once per ctx; racing callers may both try. */
-+static void fastrpc_context_schedule_put_work(struct fastrpc_invoke_ctx *ctx)
-+{
-+	bool do_schedule;
-+
-+	spin_lock(&ctx->fl->lock);
-+	do_schedule = !ctx->put_work_scheduled;
-+	ctx->put_work_scheduled = true;
-+	spin_unlock(&ctx->fl->lock);
-+
-+	if (do_schedule)
-+		schedule_work(&ctx->put_work);
-+}
-+
-+/* References held by ctx are left intact; only list membership changes. */
-+static void fastrpc_context_save_interrupted(struct fastrpc_invoke_ctx *ctx)
-+{
-+	spin_lock(&ctx->fl->lock);
-+	list_move_tail(&ctx->node, &ctx->fl->interrupted);
-+	spin_unlock(&ctx->fl->lock);
-+}
-+
-+/* Matches on handle+sc, not sc alone, to avoid resuming an unrelated call. */
-+static struct fastrpc_invoke_ctx *fastrpc_context_restore_interrupted(struct fastrpc_user *fl,
-+								      u32 handle, u32 sc)
-+{
-+	struct fastrpc_invoke_ctx *ctx = NULL, *ictx;
-+
-+	spin_lock(&fl->lock);
-+	list_for_each_entry(ictx, &fl->interrupted, node) {
-+		if (ictx->pid == current->pid && ictx->handle == handle &&
-+		    ictx->sc == sc) {
-+			/* May already be mid-teardown; don't resurrect it. */
-+			if (kref_get_unless_zero(&ictx->refcount)) {
-+				ctx = ictx;
-+				list_move_tail(&ctx->node, &fl->pending);
-+			}
-+			break;
-+		}
-+	}
-+	spin_unlock(&fl->lock);
-+
-+	if (ctx)
-+		fastrpc_context_put(ctx);
-+
-+	return ctx;
-+}
-+
- #define CMP(aa, bb) ((aa) == (bb) ? 0 : (aa) < (bb) ? -1 : 1)
- static int olaps_cmp(const void *a, const void *b)
- {
-@@ -622,7 +687,7 @@ static void fastrpc_get_buff_overlaps(struct fastrpc_invoke_ctx *ctx)
- }
- 
- static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
--			struct fastrpc_user *user, u32 kernel, u32 sc,
-+			struct fastrpc_user *user, u32 kernel, u32 handle, u32 sc,
- 			struct fastrpc_invoke_args *args)
- {
- 	struct fastrpc_channel_ctx *cctx = user->cctx;
-@@ -654,7 +719,15 @@ static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
- 			kfree(ctx);
- 			return ERR_PTR(-ENOMEM);
- 		}
--		ctx->args = args;
-+		/* Own copy: ctx may outlive the caller's args if parked on fl->interrupted. */
-+		ctx->args = kcalloc(ctx->nscalars, sizeof(*ctx->args), GFP_KERNEL);
-+		if (!ctx->args) {
-+			kfree(ctx->olaps);
-+			kfree(ctx->maps);
-+			kfree(ctx);
-+			return ERR_PTR(-ENOMEM);
-+		}
-+		memcpy(ctx->args, args, ctx->nscalars * sizeof(*args));
- 		fastrpc_get_buff_overlaps(ctx);
- 	}
- 
-@@ -664,6 +737,7 @@ static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
- 	fastrpc_user_get(user);
- 
- 	ctx->sc = sc;
-+	ctx->handle = handle;
- 	ctx->retval = -1;
- 	ctx->pid = current->pid;
- 	ctx->tgid = user->tgid;
-@@ -696,6 +770,7 @@ static struct fastrpc_invoke_ctx *fastrpc_context_alloc(
- 	fastrpc_channel_ctx_put(cctx);
- 	kfree(ctx->maps);
- 	kfree(ctx->olaps);
-+	kfree(ctx->args);
- 	kfree(ctx);
- 
- 	return ERR_PTR(ret);
-@@ -1216,8 +1291,6 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 				   struct fastrpc_invoke_args *args)
- {
- 	struct fastrpc_invoke_ctx *ctx = NULL;
--	struct fastrpc_buf *buf, *b;
--
- 	int err = 0;
- 
- 	if (!fl->sctx)
-@@ -1231,7 +1304,13 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 		return -EPERM;
- 	}
- 
--	ctx = fastrpc_context_alloc(fl, kernel, sc, args);
-+	/* Resume an interrupted invoke instead of resending to the DSP. */
-+	if (!kernel)
-+		ctx = fastrpc_context_restore_interrupted(fl, handle, sc);
-+	if (ctx)
-+		goto wait;
-+
-+	ctx = fastrpc_context_alloc(fl, kernel, handle, sc, args);
- 	if (IS_ERR(ctx))
- 		return PTR_ERR(ctx);
- 
-@@ -1243,9 +1322,17 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 	dma_wmb();
- 	/* Send invoke buffer to remote dsp */
- 	err = fastrpc_invoke_send(fl->sctx, ctx, kernel, handle);
--	if (err)
--		goto bail;
-+	if (err) {
-+		/* Never sent, so not safe to park and resume like bail: does. */
-+		spin_lock(&fl->lock);
-+		list_del_init(&ctx->node);
-+		spin_unlock(&fl->lock);
-+		fastrpc_context_put(ctx);
-+		dev_dbg(fl->sctx->dev, "Error: Invoke Failed %d\n", err);
-+		return err;
-+	}
- 
-+wait:
- 	if (kernel) {
- 		if (!wait_for_completion_timeout(&ctx->work, 10 * HZ))
- 			err = -ETIMEDOUT;
-@@ -1253,6 +1340,14 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 		err = wait_for_completion_interruptible(&ctx->work);
- 	}
- 
-+	if (err == -ETIMEDOUT)
-+		dev_warn(fl->sctx->dev,
-+			 "fastrpc_invoke: TIMEOUT ctxid=0x%llx handle=0x%x nscalars=%d\n",
-+			 ctx->ctxid, handle, ctx->nscalars);
-+	else if (err == -ERESTARTSYS)
-+		dev_dbg(fl->sctx->dev,
-+			"fastrpc_invoke: INTERRUPTED ctxid=0x%llx handle=0x%x nscalars=%d\n",
-+			ctx->ctxid, handle, ctx->nscalars);
- 	if (err)
- 		goto bail;
- 
-@@ -1269,21 +1364,16 @@ static int fastrpc_internal_invoke(struct fastrpc_user *fl,  u32 kernel,
- 		goto bail;
- 
- bail:
--	if (err != -ERESTARTSYS && err != -ETIMEDOUT) {
--		/* We are done with this compute context */
--		spin_lock(&fl->lock);
--		list_del(&ctx->node);
--		spin_unlock(&fl->lock);
--		fastrpc_context_put(ctx);
--	}
--
- 	if (err == -ERESTARTSYS) {
-+		fastrpc_context_save_interrupted(ctx);
-+	} else if (err == -ETIMEDOUT) {
-+		/* Leave linked: a late DSP answer or notify_users() still needs to reach it. */
-+		fastrpc_context_put(ctx);
-+	} else {
- 		spin_lock(&fl->lock);
--		list_for_each_entry_safe(buf, b, &fl->mmaps, node) {
--			list_del(&buf->node);
--			list_add_tail(&buf->node, &fl->cctx->invoke_interrupted_mmaps);
--		}
-+		list_del_init(&ctx->node);
- 		spin_unlock(&fl->lock);
-+		fastrpc_context_put(ctx);
- 	}
- 
- 	if (err)
-@@ -1602,13 +1692,28 @@ static int fastrpc_device_release(struct inode *inode, struct file *file)
- {
- 	struct fastrpc_user *fl = (struct fastrpc_user *)file->private_data;
- 	struct fastrpc_channel_ctx *cctx = fl->cctx;
--	unsigned long flags;
-+	struct fastrpc_invoke_ctx *ctx, *n;
-+	int release_err;
- 
--	fastrpc_release_current_dsp_process(fl);
-+	release_err = fastrpc_release_current_dsp_process(fl);
- 
--	spin_lock_irqsave(&cctx->lock, flags);
--	list_del(&fl->user);
--	spin_unlock_irqrestore(&cctx->lock, flags);
-+	/*
-+	 * Drop the invoker ref unconditionally: no retry can arrive once the
-+	 * fd is closed. Drop the worker ref only if the DSP confirmed it is
-+	 * done with the process; otherwise leave ctx linked so a real answer
-+	 * or a later SSR can still release it.
-+	 */
-+	spin_lock(&fl->lock);
-+	list_for_each_entry_safe(ctx, n, &fl->interrupted, node) {
-+		ctx->retval = -EPIPE;
-+		complete(&ctx->work);
-+		spin_unlock(&fl->lock);
-+		if (!release_err)
-+			fastrpc_context_schedule_put_work(ctx);
-+		fastrpc_context_put(ctx);
-+		spin_lock(&fl->lock);
-+	}
-+	spin_unlock(&fl->lock);
- 
- 	fastrpc_session_free(cctx, fl->sctx);
- 	file->private_data = NULL;
-@@ -1639,6 +1744,7 @@ static int fastrpc_device_open(struct inode *inode, struct file *filp)
- 	spin_lock_init(&fl->lock);
- 	mutex_init(&fl->mutex);
- 	INIT_LIST_HEAD(&fl->pending);
-+	INIT_LIST_HEAD(&fl->interrupted);
- 	INIT_LIST_HEAD(&fl->maps);
- 	INIT_LIST_HEAD(&fl->mmaps);
- 	INIT_LIST_HEAD(&fl->user);
-@@ -2409,7 +2515,6 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	rdev->dma_mask = &data->dma_mask;
- 	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
- 	INIT_LIST_HEAD(&data->users);
--	INIT_LIST_HEAD(&data->invoke_interrupted_mmaps);
- 	spin_lock_init(&data->lock);
- 	idr_init(&data->ctx_idr);
- 	data->domain_id = domain_id;
-@@ -2441,13 +2546,16 @@ static void fastrpc_notify_users(struct fastrpc_user *user)
- 	list_for_each_entry(ctx, &user->pending, node) {
- 		ctx->retval = -EPIPE;
- 		complete(&ctx->work);
--		/*
--		 * fastrpc_invoke_send() took a second reference for the
--		 * DSP response that will now never arrive since the
--		 * channel is gone; schedule the matching put the same
--		 * way a real response would via fastrpc_rpmsg_callback().
--		 */
--		schedule_work(&ctx->put_work);
-+		fastrpc_context_schedule_put_work(ctx);
-+	}
-+	/*
-+	 * Invoker ref for a parked context is released by fastrpc_user_free()
-+	 * or fastrpc_device_release(); this only drops the worker ref.
-+	 */
-+	list_for_each_entry(ctx, &user->interrupted, node) {
-+		ctx->retval = -EPIPE;
-+		complete(&ctx->work);
-+		fastrpc_context_schedule_put_work(ctx);
- 	}
- 	spin_unlock(&user->lock);
- }
-@@ -2455,7 +2563,6 @@ static void fastrpc_notify_users(struct fastrpc_user *user)
- static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- {
- 	struct fastrpc_channel_ctx *cctx = dev_get_drvdata(&rpdev->dev);
--	struct fastrpc_buf *buf, *b;
- 	struct fastrpc_user *user;
- 	unsigned long flags;
- 
-@@ -2472,9 +2579,6 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- 		fastrpc_notify_users(user);
- 	spin_unlock_irqrestore(&cctx->lock, flags);
- 
--	list_for_each_entry_safe(buf, b, &cctx->invoke_interrupted_mmaps, node)
--		list_del(&buf->node);
--
- 	if (cctx->remote_heap)
- 		fastrpc_buf_free(cctx->remote_heap);
- 
-@@ -2513,11 +2617,11 @@ static int fastrpc_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
- 	complete(&ctx->work);
- 
- 	/*
--	 * The DMA buffer associated with the context cannot be freed in
--	 * interrupt context so schedule it through a worker thread to
--	 * avoid a kernel BUG.
-+	 * Can't free the DMA buffer in interrupt context; defer to a
-+	 * worker. Guarded: notify_users()/device_release() may also be
-+	 * racing to schedule this for the same ctx.
+ 		switch (sk->sk_state) {
+@@ -827,6 +831,9 @@ static bool __mptcp_subflow_error_report(struct sock *sk, struct sock *ssk)
+ 	 * destroy the msk as needed.
  	 */
--	schedule_work(&ctx->put_work);
-+	fastrpc_context_schedule_put_work(ctx);
+ 	ssk_state = inet_sk_state_load(ssk);
++	/* a FIN received before still leads to EOF, as with TCP */
++	if (sock_flag(ssk, SOCK_DONE) && mptcp_pending_data_fin(sk, NULL))
++		sock_set_flag(sk, SOCK_DONE);
+ 	if (ssk_state == TCP_CLOSE && !sock_flag(sk, SOCK_DEAD))
+ 		mptcp_set_state(sk, ssk_state);
+ 	WRITE_ONCE(sk->sk_err, -err);
+@@ -2281,6 +2288,9 @@ static int mptcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
+ 			    signal_pending(current))
+ 				break;
+ 		} else {
++			if (sock_flag(sk, SOCK_DONE))
++				break;
++
+ 			if (sk->sk_err) {
+ 				copied = sock_error(sk);
+ 				break;
+@@ -2580,6 +2590,8 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+ void mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+ 		     struct mptcp_subflow_context *subflow)
+ {
++	struct mptcp_sock *msk = mptcp_sk(sk);
++
+ 	/* The first subflow can already be closed or disconnected */
+ 	if (subflow->close_event_done || READ_ONCE(subflow->local_id) < 0)
+ 		return;
+@@ -2587,12 +2599,21 @@ void mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+ 	subflow->close_event_done = true;
  
+ 	if (sk->sk_state == TCP_ESTABLISHED)
+-		mptcp_event(MPTCP_EVENT_SUB_CLOSED, mptcp_sk(sk), ssk, GFP_KERNEL);
++		mptcp_event(MPTCP_EVENT_SUB_CLOSED, msk, ssk, GFP_KERNEL);
+ 
+ 	/* subflow aborted before reaching the fully_established status
+ 	 * attempt the creation of the next subflow
+ 	 */
+-	mptcp_pm_subflow_check_next(mptcp_sk(sk), ssk, subflow);
++	mptcp_pm_subflow_check_next(msk, ssk, subflow);
++
++	/* On fallback, the FIN of the first subflow is cleared when it is
++	 * disconnected: process the DATA_FIN emulated from it before.
++	 */
++	if (ssk == msk->first && __mptcp_check_fallback(msk) &&
++	    READ_ONCE(msk->rcv_data_fin) && !sock_flag(sk, SOCK_DEAD)) {
++		__mptcp_move_skbs(msk);
++		mptcp_check_data_fin(sk);
++	}
+ 
+ 	__mptcp_close_ssk(sk, ssk, subflow, MPTCP_CF_PUSH);
+ }
+@@ -2668,6 +2689,11 @@ static void mptcp_check_fastclose(struct mptcp_sock *msk)
+ 	if (likely(!READ_ONCE(msk->rcv_fastclose)))
+ 		return;
+ 
++	/* a DATA_FIN received before still leads to EOF, as with TCP */
++	if (READ_ONCE(msk->rcv_data_fin))
++		__mptcp_move_skbs(msk);
++	mptcp_check_data_fin(sk);
++
+ 	mptcp_token_destroy(msk);
+ 
+ 	mptcp_for_each_subflow_safe(msk, subflow, tmp) {
+@@ -3401,6 +3427,7 @@ static int mptcp_disconnect(struct sock *sk, int flags)
+ 	atomic64_set(&msk->rcv_wnd_sent, 0);
+ 
+ 	WRITE_ONCE(sk->sk_shutdown, 0);
++	sock_reset_flag(sk, SOCK_DONE);
+ 	sk_error_report(sk);
  	return 0;
  }
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index a02817233d526..27291bba76d1c 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -1327,6 +1327,11 @@ static void mptcp_subflow_discard_data(struct sock *ssk, struct sk_buff *skb,
+ 		subflow->map_valid = 0;
+ }
+ 
++static bool subflow_is_done(const struct sock *sk)
++{
++	return sk->sk_shutdown & RCV_SHUTDOWN || sk->sk_state == TCP_CLOSE;
++}
++
+ /* sched mptcp worker to remove the subflow if no more data is pending */
+ static void subflow_sched_work_if_closed(struct mptcp_sock *msk, struct sock *ssk)
+ {
+@@ -1337,8 +1342,19 @@ static void subflow_sched_work_if_closed(struct mptcp_sock *msk, struct sock *ss
+ 		    inet_sk_state_load(sk) != TCP_ESTABLISHED)))
+ 		return;
+ 
+-	if (skb_queue_empty(&ssk->sk_receive_queue) &&
+-	    !test_and_set_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
++	if (!skb_queue_empty(&ssk->sk_receive_queue))
++		return;
++
++	/* when the fallback subflow closes the rx side, trigger a 'dummy'
++	 * ingress data fin, so that the msk state will follow along
++	 */
++	if (__mptcp_check_fallback(msk) && subflow_is_done(ssk) &&
++	    msk->first == ssk &&
++	    mptcp_update_rcv_data_fin(msk, READ_ONCE(msk->ack_seq), true))
++		mptcp_schedule_work(sk);
++
++	/* after the 'dummy' data fin: mptcp_close_ssk() checks it */
++	if (!test_and_set_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
+ 		mptcp_schedule_work(sk);
+ }
+ 
+@@ -1870,16 +1886,10 @@ static void __subflow_state_change(struct sock *sk)
+ 	rcu_read_unlock();
+ }
+ 
+-static bool subflow_is_done(const struct sock *sk)
+-{
+-	return sk->sk_shutdown & RCV_SHUTDOWN || sk->sk_state == TCP_CLOSE;
+-}
+-
+ static void subflow_state_change(struct sock *sk)
+ {
+ 	struct mptcp_subflow_context *subflow = mptcp_subflow_ctx(sk);
+ 	struct sock *parent = subflow->conn;
+-	struct mptcp_sock *msk = mptcp_sk(parent);
+ 
+ 	__subflow_state_change(sk);
+ 
+@@ -1900,13 +1910,6 @@ static void subflow_state_change(struct sock *sk)
+ 		subflow_error_report(sk);
+ 
+ 	subflow_sched_work_if_closed(mptcp_sk(parent), sk);
+-
+-	/* when the fallback subflow closes the rx side, trigger a 'dummy'
+-	 * ingress data fin, so that the msk state will follow along
+-	 */
+-	if (__mptcp_check_fallback(msk) && subflow_is_done(sk) && msk->first == sk &&
+-	    mptcp_update_rcv_data_fin(msk, READ_ONCE(msk->ack_seq), true))
+-		mptcp_schedule_work(parent);
+ }
+ 
+ void mptcp_subflow_queue_clean(struct sock *listener_sk, struct sock *listener_ssk)
 -- 
 2.53.0
 
