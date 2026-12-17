@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797514701;
-	b=xd8KM87OuijdWTFSHD89ZiH1C0Ma1dme0MbxXQIlitWRzku8klXIBPb7JxnGDqD8d20i
-	 KVD8l/b8/bQ9IZaZyvzjSAWKtu3xjS5j/qpmFB+O6CzVqDk2ntuuwGwr3VgRbFX/u4xb6
-	 Kiv65oO9LMI8WfLgvrCNs62E6Zfb2kWOnK17IwI4EH0aCNMey0Olv8CRDYP6GnBy8pLTC
-	 kRU9gJKz/n//p9Wrh8b25wtvN3/kFvaddrrWmiG7v7c/PwNvL7Jq5aloAsOHiD2Ebvybg
-	 aMF4yzlAGYMTX7rbqJRmMvRk8TgLfpdqGOogBLaj5KkDPoJncF6i5ESdh5wrJWUOTNQ==
+	b=gkRYoLYRjg1fVm2kgCBniVpB6OewD/kZ800XYkW3EWh1fpjJ0yA2YH8STCjhO5+fWNI/
+	 clO39TVTm6kwDj/W3hKjtV7cvMgPA7cC2DrYU6ut5iON9aL72bcIUHztkyqBMia1BBzwK
+	 ByCxsgqFcqw7BEWxGiQNiAiZeUtlUk9nlCK4WypbGm84p2mhgaiAO/Wxbxt3tP4WCkLBX
+	 hweIVHpBDXuywqyIt/CYr6jkbNLc9EsZ78EkQ9oivMYF9BgcvJB/D1W3IG+O4+ORGt1WB
+	 j9H3WkKbnjLPivUEPnQlNHlTauOv4TYAIgbYiSmnsS6VoqnyPlXO4kW6xcwTu7YaSkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797514701;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uqOwy2uruyX1D9MNmSy+ngcguaAV0V9qrMshNeAMWEA=;
-	b=4zMRKDBz4rx9pO59/pFuP6BOa/wO9DQikbNogD8z4rvY8uNWAgGhC91UumZxVbKz30Ee
-	 mJxsT7fCZFuFhgyYqvSA0fmMz/XRn/NBuay6RIH6MJ2ZInp2K0OvtP6/e403XyTvRWnPM
-	 Wfq89jCzD6SVXcTDrO9dYMyoZabEWp8rOeWFUxbyvvcKhlNT5Ik64PHZl51j2ity1agIG
-	 L3GGzphnO7ajB4MOBelaaiPKF06Rdn6qkx3zFE7in+skDeO3ngR3pigThnSgymVtVWB5O
-	 w41lgabtCZhd2USQkY7BGpfjCSaqhowLRUOShx8bCIlkbVH6t4iPZer15fSKoC+M6ig==
+	bh=ddEGT1n4bk+7iMIrCKTn6Cqz4MxvoZmkdfbC5NXsY60=;
+	b=ptem9KmKRnjVkosb54JPeXQYzYoROHVhqlGFyb5rCSyMIlUMkPe2eO9/ySUHtk0UEosv
+	 wxu2jXmygnvXfi5HCO2z8hSsOfjHVLiv2DyLdwmoki4NgkOqgjobgc7a2HbbsnvMxuwKv
+	 vPzAQliI2MDQsY8wlBKhX0Zkvd8oiggLUdm+MJ2PZBZ8uXcQYBQucrztFeC/pT4qIp3lN
+	 9wMCSwOJjf21ayRQ91vuELcvzQRE+U6CTYbUIXlMsTW3zrokkbaKF0+c6/7MR0OyaVJWb
+	 RuPgEU+Hjn9VQ/tFItTxKt5JgwkAB/VqZwIJKWT6kNpqsLxgc9UY1ycEz7lQqOhsNYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9nyl4zb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=erXbwxel;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D22606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:38:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B90AA606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:38:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g9nyl4zb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 23C2A1F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=erXbwxel
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D85A71F01566;
 	Thu, 17 Dec 2026 13:38:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514700;
-	bh=uqOwy2uruyX1D9MNmSy+ngcguaAV0V9qrMshNeAMWEA=;
+	s=k20260515; t=1797514701;
+	bh=ddEGT1n4bk+7iMIrCKTn6Cqz4MxvoZmkdfbC5NXsY60=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=g9nyl4zb7kOI7tS0B5gas1B8IxvjyL1Tb5BEd0S3tLtm6GFw4+nC38M7Zob/M3gXk
-	 UkjZd2I5ldEJmm6jMez5R57MMBU6qRqmRM3HC+pgYw8i3rOJ7mhdyhIZFdI6W2FP7c
-	 fMWikHgOuGYslGoMAgzROnB7RbADwUB2UKZJovh9wWmaVCOd661emkSB9TtS52Pyy+
-	 qvDK7GYOoTpCd/9VsHC56RLG3CINiw+KrSM1KK5iqRbpymHTXMZU/ZGDFmShHIxOx0
-	 lmL6Kc050BXKHAviL3AQFHTDz5L1XPONDfqkcXtTe2QMnR2rvyckFPq+Ey4IFc6UWc
-	 cEpxUhc42gOZA==
+	b=erXbwxelHifayZyJhwMxsv4xdcsoBFGwHwXOZjUu+wVg2k+9tEVLL7mMNB472mq40
+	 sYZbdIorXFkN9ZMf2V2keordZHlZyjCbxv0Bo6zZWSXpHdrOUA/1+cqMBkiZo5ta3N
+	 BcwAjMrLrDOOWDda2Rkw2KqNLs0EmODXc1z5UOq7iORa5htQaiInU0I4aOICq6+DFn
+	 cduiqOFynxgL+NqrBiwWZT9s5sry34LxnuA6OPg4+EzlZ9MuT2B0ApD5a1WQ93Haac
+	 p89tDNP9p9z9XQerRF0n9DCJ5vyZaoL6TYfFuh1zGMlOo9V3aWiG1yKCMVvgyy4Asr
+	 nXvveAJ6ckJeg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Christophe JAILLET <christophe.jaillet@wanadoo.fr>,
+Cc: Wentao Liang <vulab@iscas.ac.cn>,
 	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 1/2] Input: pinephone-keyboard - use devm_regulator_get_enable()
-Date: Thu, 17 Dec 2026 08:38:18 -0500
-Message-ID: <20261217133757.2814593-1-sashal@kernel.org>
+Subject: [PATCH 6.1.y 2/2] Input: pinephone-keyboard - fix firmware node reference leak
+Date: Thu, 17 Dec 2026 08:38:19 -0500
+Message-ID: <20261217133757.2814593-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121651-snitch-pulverize-15b0@gregkh>
+In-Reply-To: <20261217133757.2814593-1-sashal@kernel.org>
 References: <2026121651-snitch-pulverize-15b0@gregkh>
+ <20261217133757.2814593-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,68 +62,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
+From: Wentao Liang <vulab@iscas.ac.cn>
 
-[ Upstream commit 3ce6e06202b49802e8e0c4c8858717f534a308d0 ]
+[ Upstream commit 7b4177c6edc89f3626798007704cb730d225fd94 ]
 
-Use devm_regulator_get_enable() instead of hand writing it. It saves some
-line of code.
+of_get_child_by_name() returns a reference which is stored in the
+adapter's device but never released, leaking one reference on every
+probe.
 
-Signed-off-by: Christophe JAILLET <christophe.jaillet@wanadoo.fr>
-Link: https://lore.kernel.org/r/78d7a4719ed7c372a7aa62afb66d4f1561799b5f.1686985515.git.christophe.jaillet@wanadoo.fr
+The adapter device needs its firmware node while it is registered, so keep
+the reference for as long as the adapter lives: register the release as a
+devres action before the adapter is added, so that it runs after the
+adapter has been removed.
+
+While here, use device_set_node() so that dev.fwnode and dev.of_node point
+to the same node.
+
+Fixes: 63c5eb157cfd ("Input: pinephone-keyboard - support the proxied I2C bus")
+Reported-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Closes: https://lore.kernel.org/all/aqwBtYAcIiwSSMmK@google.com/
+Cc: stable@vger.kernel.org
+Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
+Link: https://patch.msgid.link/20261106110332.422167-1-vulab@iscas.ac.cn
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Stable-dep-of: 7b4177c6edc8 ("Input: pinephone-keyboard - fix firmware node reference leak")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/input/keyboard/pinephone-keyboard.c | 20 +-------------------
- 1 file changed, 1 insertion(+), 19 deletions(-)
+ drivers/input/keyboard/pinephone-keyboard.c | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
 
 diff --git a/drivers/input/keyboard/pinephone-keyboard.c b/drivers/input/keyboard/pinephone-keyboard.c
-index 0401c316f39a9..3054f34c3c4cb 100644
+index 3054f34c3c4cb..e2e11ee209d05 100644
 --- a/drivers/input/keyboard/pinephone-keyboard.c
 +++ b/drivers/input/keyboard/pinephone-keyboard.c
-@@ -318,40 +318,22 @@ static void ppkb_close(struct input_dev *input)
+@@ -318,13 +318,18 @@ static void ppkb_close(struct input_dev *input)
  	ppkb_set_scan(client, false);
  }
  
--static void ppkb_regulator_disable(void *regulator)
--{
--	regulator_disable(regulator);
--}
--
++static void ppkb_put_fwnode(void *data)
++{
++	fwnode_handle_put(data);
++}
++
  static int ppkb_probe(struct i2c_client *client)
  {
  	struct device *dev = &client->dev;
  	unsigned int phys_rows, phys_cols;
  	struct pinephone_keyboard *ppkb;
--	struct regulator *vbat_supply;
  	u8 info[PPKB_MATRIX_SIZE + 1];
- 	struct device_node *i2c_bus;
+-	struct device_node *i2c_bus;
++	struct fwnode_handle *fwnode;
  	int ret;
  	int error;
  
--	vbat_supply = devm_regulator_get(dev, "vbat");
--	error = PTR_ERR_OR_ZERO(vbat_supply);
-+	error = devm_regulator_get_enable(dev, "vbat");
- 	if (error) {
- 		dev_err(dev, "Failed to get VBAT supply: %d\n", error);
- 		return error;
- 	}
+@@ -372,15 +377,20 @@ static int ppkb_probe(struct i2c_client *client)
  
--	error = regulator_enable(vbat_supply);
--	if (error) {
--		dev_err(dev, "Failed to enable VBAT: %d\n", error);
--		return error;
--	}
--
--	error = devm_add_action_or_reset(dev, ppkb_regulator_disable,
--					 vbat_supply);
--	if (error)
--		return error;
--
- 	ret = i2c_smbus_read_i2c_block_data(client, 0, sizeof(info), info);
- 	if (ret != sizeof(info)) {
- 		error = ret < 0 ? ret : -EIO;
+ 	i2c_set_clientdata(client, ppkb);
+ 
+-	i2c_bus = of_get_child_by_name(dev->of_node, "i2c");
+-	if (i2c_bus) {
++	fwnode = device_get_named_child_node(dev, "i2c");
++	if (fwnode) {
+ 		ppkb->adapter.owner = THIS_MODULE;
+ 		ppkb->adapter.algo = &ppkb_adap_algo;
+ 		ppkb->adapter.algo_data = client;
+ 		ppkb->adapter.dev.parent = dev;
+-		ppkb->adapter.dev.of_node = i2c_bus;
+ 		strscpy(ppkb->adapter.name, DRV_NAME, sizeof(ppkb->adapter.name));
+ 
++		error = devm_add_action_or_reset(dev, ppkb_put_fwnode, fwnode);
++		if (error)
++			return error;
++
++		device_set_node(&ppkb->adapter.dev, fwnode);
++
+ 		error = devm_i2c_add_adapter(dev, &ppkb->adapter);
+ 		if (error) {
+ 			dev_err(dev, "Failed to add I2C adapter: %d\n", error);
 -- 
 2.53.0
 
