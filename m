@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519049;
-	b=A37urSD7+HxVyOuzeNWsISRKDsdg5ZuaGOJkqJZUuR3uZ4gdRaf0TeWJ3thqHe2oYqPp
-	 7gEmgGf8/NSQhpKrRolk7Sm//lFq+lXVLEFbcoRMXFthFgduBugD5iTFBnyCSRloL9dfS
-	 eU3VPXiscG/1+1CoAq2qiMEhy6D0eEGKpzsh1fW3q0M6N+5hJGL8x+M+15BzhDI8eKzDK
-	 RQUxPtrtoSdkZH1CaprNs7G6W/pF9x/RLrBhTmAVd2ru9Ye2CgR5tT7q8NZuhOqbn5+PQ
-	 ZuQkjhXfUoLXTXHiIXIwnuwftAvV8MYSmgBc5oLO3wpECFpOcBSZlRwEF+crYGk4ZfA==
+	t=1797519152;
+	b=0CBbBWiYSjdWUG2l8/hYp1/shNgbMyHfqrrM7bnE8f91Qvf2/gf/QvzxRP1gKEKEvYUE
+	 7IL5tdgLWoWSFIg0+gWIVQPwyMyA+pxN9D/eW7W/cRrbNh/njnHfsGV6KrAEoDR6/+QLx
+	 kzrkNa/S/yv6EcRAFzzTsotPB0poRwFk8ogoEl41nwus88rkloMvBej+53DbbHoHfCw+l
+	 ZF3CYGq+g3/utplIVHR94fGQOJjSQ/J7RHGZBcvDE8cwqjja68NMQHX4lizb0dcEB29Xk
+	 ppe2XT/2jhEHq5j36eXHKBukABeIzbpe6Vo9UdNZ6MmKOWhzby+UnYxlbI3SasUmmbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519152;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=g0tqJ9by81w25p7188UoaF2pC3WSSaLEE7Sx9D9c4Mw=;
-	b=ARCppDXlt6SxG6hHbWZNa0AaobgWpwziOa0qSVlqXg24cngvlbvo2QV3wWR4gWHPAwul
-	 2/CXpI8h5LNAwTlp1pehdJF83EG3JnNIuMgQ7dvnxS9S5Fiv93MQr2nRA2H/pybSm9JpK
-	 0qY3e0DB3IOq1dv90bNDmFYq5rOfjv5YqP+qrxVgIMpHO0Uxrzd/GnoBeb+5mbw0QyMSY
-	 Sqvf+HYY4XoYrZOBOixJkhoAlh/gWb3RAXBp+LUtFt+Ankre8Rh6xHvxFpII3YQOdK9S2
-	 tLwV1lf9hWPMMW0G+h/cdjLityOQCuKyGgSbVR3P+aSZAf0qMQfoOs0XscvQy/JXEbQ==
+	bh=S69cGM7AHJp9ktCMWiCWBQRbyZJl3jOwOUAjRbvmkxc=;
+	b=APEMAfxFImohfPo97Q+8LWWQTr1ky0mvi8qVSXbTPW9scxPxBR8XG85oU1Jf4/Z7s0Ud
+	 0PwVLvacbfxv3fn0+i3qCOtOgabUd18TghUFOSGtnXOAX6L6NvQGciX6/R4kuZMKO9np2
+	 khKrY9VRH5pGz5rZSUQx3snJG9iV9abBbRXBYxmwBw11+Folo+P1DNK8bVImous7klbCm
+	 3fcD+jDe8jsIaet3lhw/Da1FCh0Gqu6hkapPOSvOIB5GW9KBENXV2o7r7NQguihJHj2eB
+	 d1p5xjERNUd7ISQEJK3ABjbseF5Bk/TkC5wmZt8IzTUyXpPU3AKACbK6vaM9CA1Rf+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfWXnqzm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAIk4TQ3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294E8606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:50:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5917B606A31D;
+	Thu, 17 Dec 2026 14:52:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfWXnqzm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C2521F00936;
-	Thu, 17 Dec 2026 14:50:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RAIk4TQ3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 235051F01565;
+	Thu, 17 Dec 2026 14:52:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797519049;
-	bh=g0tqJ9by81w25p7188UoaF2pC3WSSaLEE7Sx9D9c4Mw=;
+	s=k20260515; t=1797519152;
+	bh=S69cGM7AHJp9ktCMWiCWBQRbyZJl3jOwOUAjRbvmkxc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VfWXnqzma2WbtrakORq/kJhRMFVDWXVzfq7XGnGq/T9DO79gqjvMU6ymZSiJOlyUZ
-	 p+xobxSUo/b7ZHD8ROkCnYUytKWrxOVKs1gbRji8wrRQfx7XKEuxntBKDY8MXUEOSu
-	 ZLmYlWdmv/6a+ajP/twR/tsap/j6/sy0Tge5JUNfEbZL/QZu3fUn3r5FYwB+uPJePx
-	 K86ddmbBkXSd/cI6TsbISeAa5AL2Zkg9EY4+j7S3l8Rz2wGiNl7rsbw70B0ASZmH08
-	 jxeNtHycVsN0VvqdMM73kpd9Cks8WFigED1RD4OThfJUp6HbwaBu/ZJ5WXpie14X9X
-	 z/5X4qbAycJGw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Guixin Liu <kanie@linux.alibaba.com>,
-	Christoph Hellwig <hch@lst.de>,
-	Keith Busch <kbusch@kernel.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] nvme-fcloop: initialize port structures before publishing them
-Date: Thu, 17 Dec 2026 09:50:47 -0500
-Message-ID: <20261217144455.2995890-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121639-automaker-jitters-9792@gregkh>
-References: <2026121639-automaker-jitters-9792@gregkh>
+	b=RAIk4TQ3PkF4C8kI30l5QCZkx3mavUsYUuL5cwdXC4vu0k08u50imQD7taadZJHWs
+	 +xuZzEpOBsTDvNMZ9B+IwNwaavARdxvE2p3GpNRfqV8Lk6AtpkZxXICubnmxV4IEll
+	 KnSnJbZ2ct46XdlAd81KSSyETLRmeb6RotvQodZm/2GWkVPaHJ/gMBZR7QCk2NpfR+
+	 JmEsUeCQgVUxEJpdE/aPJXhm1lGz4bgAS1GDaW+YwUiOGvbp5RROuKHZHwKCmUo3SX
+	 reMZgQK21ztu2JORKGMs7ggPKlOXi2kWErrXZY4w53L0/Uv/KzmGOkaip5o+KS1Jbu
+	 h6M/IMOY7+SwA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/3] ALSA: pcm: Reject drain during non-atomic buffer operations
+Date: Thu, 17 Dec 2026 14:51:54 +0000
+Message-ID: <20261217145221.2956327-2-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <20261217145221.2956327-1-lee@kernel.org>
+References: <20261217145221.2956327-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,103 +63,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Guixin Liu <kanie@linux.alibaba.com>
+snd_pcm_pre_start() rejects starting a SNDRV_PCM_STATE_PREPARED stream
+when runtime->buffer_accessing is negative, preventing trigger-start
+from racing with non-atomic hw_params(), hw_free(), or prepare() buffer
+operations.  However, snd_pcm_pre_drain_init() lacks the same check,
+even though snd_pcm_do_drain_init() starts a non-empty PREPARED
+playback stream into SNDRV_PCM_STATE_DRAINING via snd_pcm_do_start().
 
-[ Upstream commit d2590da0412eef1b0d625651303bfbc117d06a3c ]
+As a result, a concurrent SNDRV_PCM_IOCTL_DRAIN can transition a stream
+into DRAINING and invoke driver trigger/pointer callbacks while
+hw_params(), hw_free(), or prepare() is reallocating or freeing the
+substream's buffers and driver messages.
 
-fcloop_create_remote_port() and fcloop_create_target_port() publish the
-new port in nport before initializing its flags, lock, LS work and LS
-list, and do so without fcloop_lock. A concurrent del_remote_port or
-del_target_port write can pick up the half-initialized port and call
-flush_work() on an uninitialized work_struct and list_empty() on an
-uninitialized list head. The private area comes from kmalloc(), so
-these fields contain heap garbage.
+Reject SNDRV_PCM_STATE_PREPARED in snd_pcm_pre_drain_init() when
+runtime->buffer_accessing is negative, matching snd_pcm_pre_start().
 
-Initialize everything before publishing, and publish under fcloop_lock
-so the unlink side sees either NULL or a fully initialized port.
-
-Fixes: 38803fcffb5b ("nvme-fcloop: fix deallocation of working context")
-Fixes: 437c0b824dbd ("nvme-fcloop: add target to host LS request support")
+Fixes: acac7b5e0734 ("ALSA: pcm: Fix race between non-atomic ops and trigger-start")
 Cc: stable@vger.kernel.org
-Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
-[ sashal: Adjusted context for missing rport->flags and tport->flags initialization. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/nvme/target/fcloop.c | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/nvme/target/fcloop.c b/drivers/nvme/target/fcloop.c
-index aeeb7455fc2e7..0deb8fb534f75 100644
---- a/drivers/nvme/target/fcloop.c
-+++ b/drivers/nvme/target/fcloop.c
-@@ -1311,6 +1311,7 @@ fcloop_create_remote_port(struct device *dev, struct device_attribute *attr,
- 	struct fcloop_nport *nport;
- 	struct fcloop_rport *rport;
- 	struct nvme_fc_port_info pinfo;
-+	unsigned long flags;
- 	int ret;
- 
- 	nport = fcloop_alloc_nport(buf, count, true);
-@@ -1333,17 +1334,20 @@ fcloop_create_remote_port(struct device *dev, struct device_attribute *attr,
- 	/* success */
- 	rport = remoteport->private;
- 	rport->remoteport = remoteport;
-+	rport->nport = nport;
-+	rport->lport = nport->lport;
-+	spin_lock_init(&rport->lock);
-+	INIT_WORK(&rport->ls_work, fcloop_rport_lsrqst_work);
-+	INIT_LIST_HEAD(&rport->ls_list);
-+
-+	spin_lock_irqsave(&fcloop_lock, flags);
- 	rport->targetport = (nport->tport) ?  nport->tport->targetport : NULL;
- 	if (nport->tport) {
- 		nport->tport->remoteport = remoteport;
- 		nport->tport->lport = nport->lport;
+v1 => v2:
+ - Rebase onto latest linux-next (no functional change)
+
+ sound/core/pcm_native.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+index eea710ae59fa..270088628a99 100644
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -2168,6 +2168,10 @@ static int snd_pcm_pre_drain_init(struct snd_pcm_substream *substream,
+ 	case SNDRV_PCM_STATE_DISCONNECTED:
+ 	case SNDRV_PCM_STATE_SUSPENDED:
+ 		return -EBADFD;
++	case SNDRV_PCM_STATE_PREPARED:
++		if (atomic_read(&runtime->buffer_accessing) < 0)
++			return -EBADFD; /* during hw_params, hw_free or prepare */
++		break;
  	}
--	rport->nport = nport;
--	rport->lport = nport->lport;
- 	nport->rport = rport;
--	spin_lock_init(&rport->lock);
--	INIT_WORK(&rport->ls_work, fcloop_rport_lsrqst_work);
--	INIT_LIST_HEAD(&rport->ls_list);
-+	spin_unlock_irqrestore(&fcloop_lock, flags);
- 
- 	return count;
- }
-@@ -1413,6 +1417,7 @@ fcloop_create_target_port(struct device *dev, struct device_attribute *attr,
- 	struct fcloop_nport *nport;
- 	struct fcloop_tport *tport;
- 	struct nvmet_fc_port_info tinfo;
-+	unsigned long flags;
- 	int ret;
- 
- 	nport = fcloop_alloc_nport(buf, count, false);
-@@ -1433,16 +1438,19 @@ fcloop_create_target_port(struct device *dev, struct device_attribute *attr,
- 	/* success */
- 	tport = targetport->private;
- 	tport->targetport = targetport;
--	tport->remoteport = (nport->rport) ?  nport->rport->remoteport : NULL;
--	if (nport->rport)
--		nport->rport->targetport = targetport;
- 	tport->nport = nport;
- 	tport->lport = nport->lport;
--	nport->tport = tport;
- 	spin_lock_init(&tport->lock);
- 	INIT_WORK(&tport->ls_work, fcloop_tport_lsrqst_work);
- 	INIT_LIST_HEAD(&tport->ls_list);
- 
-+	spin_lock_irqsave(&fcloop_lock, flags);
-+	tport->remoteport = (nport->rport) ?  nport->rport->remoteport : NULL;
-+	if (nport->rport)
-+		nport->rport->targetport = targetport;
-+	nport->tport = tport;
-+	spin_unlock_irqrestore(&fcloop_lock, flags);
-+
- 	return count;
- }
- 
+ 	runtime->trigger_master = substream;
+ 	return 0;
 -- 
-2.53.0
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
