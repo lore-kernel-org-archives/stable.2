@@ -1,57 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=50.112.246.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797543964;
-	b=U/XEUktojO9v9uFwucip9YAbegn9P05jdFsgGCxOcchebQse0Zj0ermIlLf4907lqqum
-	 2v+AMhENENiABqNEidcOc4SHZfjRgnOda3oOYLjpgjUDkgSMpYde4fQ/DgVtchHjd1Cgh
-	 xXYfCiy/tQqA7aT0kYrVh+M08HBMzaluooKGwvOelZu7vmK+z4DRw7lDbx2MJ0nCwMHhx
-	 PfIhWW5nq8m/dEi+v/jRUoA/kwm8TkeKJV8QlsBz3NdIs6CToPOzFI5UVSHycyaUn/jtJ
-	 mwzjRvl7j4MNrcGe6vCdHQCWATZvQORAmV/EnsaFOL8J5H/l4feMfQ2cltuzIdyL2aw==
+	t=1797544231;
+	b=BRP1gzKEVAiL5MsL7aBdQA6AE5VGWtEfzBfJBW4JygsQCKaOIBQx2Ef/X7BoIOrk9mD2
+	 /mLwXCsWHlK+dnVQR8n5zCZg22Q0ATg5sqftVQRLehjGX+ZJHlOSrhYeRMDrqh132Qe8Q
+	 Ds7Fgja8hji1M9X0uFXND3jMgJoGknLLRfTL8S+KarpmXL2xlsCaBiIF+IGN/u/W1LI85
+	 R+zPO8ZEKtfdU84oPRoChWA+D6t/joJcSpEGmMZqowkK7W6OpfQgYZmviFXdTrF2XnOoE
+	 mB28RaUZ9xqlJO5r5uFzZkg9m1BIOCqakwdVC0ANkXemXcOfBvZH7b02zrQUX6hD1Jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797543964;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=R41sgb761lq8yPovnhdAkv6VqyccbTSsf0NUZD+xI/E=;
-	b=hKSj3AFizoDONGiTaR+VE2fOyzQg9oBROBM96G/g1wNb0OVp+FeoRJLCQ3ypBtXZ1P/U
-	 xN6xKwMn2GNiuCjSKR5ZSqN9ZGOh1jOX4GUQGadbhF/+mrcLQxuicP/J3F+3cNiAH98Ox
-	 YEuMLIUSM+JGswFTrhpc409ajibNeWrFBAvNqIyAU3NTVfxTQy5+PM280OODLWAiiMCvU
-	 xDAWz7FdaOfsEg+nCB2LhiXzcAs9RCMeuRmBqM90zFU9KfB2AGr4cAM7Pk+PA78Ypp++/
-	 DwdbT6LIiFOcGisNsHI44UTk5dFl8S9gFcrxdOR3TE5YccaIa42iLru0qYLjwLB8+vA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797544231;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=O7YD7+X0ZjX2xK/VbpkwBdn99OM791Vfh1jOZTe0HTY=;
+	b=AtrshY2R8TRBtej9hsnOMpijZGMWqjI/XXlSDWmEvQpuAKAM56eVSPu8g5gb+RN4UvmV
+	 7p6LXi05LZtOA3+1AzFk/oX0orRfGN4OAT5Xwy1IA8iyt5yFztiaU+I4mugSeeifxzwkO
+	 IkQ+HOztDODEth3N181H3TUWRl+edtH6zxk0MNkxvuCXXq9j7w2C0p1bg5j/fesnMOg/J
+	 H4zf8oBX4k9wkhkFBbUrQieHZnK73MfKV5A/kqy6QUjYX6p2YKmd3Kk53CDIqqfOhPdaI
+	 N3b12A0lWxIESLVF7juHcEsw6YIUy8S1rkU6D7XhXI+SXgxohUyuo8jZHeOIocei2JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y29LELFX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=K7LN0GE2;
+	arc=none smtp.remote-ip=50.112.246.219
+Received: from pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com [50.112.246.219])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F83606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 21:46:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D7AC606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 21:50:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D7AC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y29LELFX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EED161F000D9;
-	Thu, 17 Dec 2026 21:46:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797543963;
-	bh=R41sgb761lq8yPovnhdAkv6VqyccbTSsf0NUZD+xI/E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y29LELFXeAEK48/Bg7bBwWxAfrrHKO0h1zA9OcNsdDKHFzw/OfWNfTo4MXGuutHSN
-	 z0tMnMB9cfbu7kpbw4nOkNtmHKYzaiFOMGDaDQ6O7Jgd21WNOo5rMDVeHvNyQ2o9jd
-	 wE6C/CU4T3AARHRk7PeLErmjiS5640ND8Xz7w2HDl5rgt+u4DQ9Gdzjfgznv3ulMvW
-	 dREIJJMtAYaDWVQqg272UVa71+GB9Oq6qtah2E+/eOtV9P8MwlwH7oUsqtxQ4oBWUd
-	 rcZ6pGRFwseO8zb/+0KpyYGTCk/LWbMNIvUzU7Hi+KY5KrpMN/CCTIbNYq043Iep48
-	 wAwHTne576ZMQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: =?UTF-8?q?Christian=20G=C3=B6ttsche?= <cgzones@googlemail.com>,
-	Stephen Smalley <stephen.smalley.work@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] selinux: zero-initialize permission name array in masked av dump
-Date: Thu, 17 Dec 2026 16:46:01 -0500
-Message-ID: <20261217214458.772846-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121631-reverend-dumping-0099@gregkh>
-References: <2026121631-reverend-dumping-0099@gregkh>
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=K7LN0GE2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797544230; x=1829080230;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=O7YD7+X0ZjX2xK/VbpkwBdn99OM791Vfh1jOZTe0HTY=;
+  b=K7LN0GE2FE8FhRLIs3owN+eCsYj+3COEUpx8rvpwYBQrdpH3zyGhVy65
+   xhpulq0HC4y62XqZFJMjQfE/YDiigweup/SUhiQ0jZ01dw+PlaVkeKI9D
+   Ymgj8W4DkyMVsNfawBmcW1L61keeKPD94r7hyGt869i4tQdcx5djHdu2Y
+   TBcef9s9gL1EWo5f3SS9Mo28egA0qiJq1fEEclPkHbw6pTq7HdKPmpla0
+   9pBQ94rTEY4A/sXpCG73039G9A+Ke/nX9mjamtkucQ1qaFcwX92hrt1eR
+   1ORn+dEvrZdkYSnN/5spoQol+cD+92gbaQjnCYxSowxa+F/qYyq1QVZvb
+   A==;
+X-CSE-ConnectionGUID: Zs7LzkT0Sfu5HQpnYgij8g==
+X-CSE-MsgGUID: ejWH7dsXS4qhfGhhleKXzw==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37126481"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-015.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 21:50:30 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:22336]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.10.47:2525] with esmtp (Farcaster)
+ id abc4d9c5-131c-46db-a963-e3aa9c327089; Thu, 17 Dec 2026 21:50:30 +0000 (UTC)
+X-Farcaster-Flow-ID: abc4d9c5-131c-46db-a963-e3aa9c327089
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 21:50:29 +0000
+Received: from dev-dsk-mkbund-2b-9ea2efba.us-west-2.amazon.com (10.2.100.138)
+ by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 21:50:29 +0000
+From: Mark Bundschuh <mkbund@amazon.com>
+To: <stable@vger.kernel.org>
+CC: Mark Bundschuh <mkbund@amazon.com>
+Subject: [PATCH 6.1.y 0/5] Bluetooth: L2CAP: fix and annotate l2cap_conn::chan_l locking
+Date: Thu, 17 Dec 2026 21:50:24 +0000
+Message-ID: <20261217214957.907332-1-mkbund@amazon.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,56 +81,16 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-From: Christian Göttsche <cgzones@googlemail.com>
+The fixes of the upstream series https://lore.kernel.org/all/cover.1788013041.git.pav@iki.fi/,
+in its order.
 
-[ Upstream commit 6a471ad2f7da23c42dce84b44bf104ff9d1d2ecf ]
-
-security_dump_masked_av() declares an on-stack array
-
-	char *permission_names[SEL_VEC_MAX];
-
-and only fills the entries that correspond to permissions actually
-defined for the target class (and its common) via hashtab_map() and
-dump_masked_av_helper().  It then walks the set bits of the masked
-access vector and logs, for each bit, permission_names[index] or the
-"????" fallback when the slot is NULL.
-
-The array is never initialized, so any set bit whose index has no
-defined permission for the class reads an uninitialized stack pointer,
-which is then passed to audit_log_format("%s").
-
-Zero-initialize the array so undefined slots are NULL and are reported
-as "????", exactly as the existing fallback intends.  Rejecting such AV
-rules at load time is deliberately not done here: it would break
-policies that older toolchains legitimately produced.
-
-Cc: stable@vger.kernel.org
-Fixes: 44c2d9bdd702 ("Add audit messages on type boundary violations")
-Signed-off-by: Christian Göttsche <cgzones@googlemail.com>
-Acked-by: Stephen Smalley <stephen.smalley.work@gmail.com>
-Signed-off-by: Paul Moore <paul@paul-moore.com>
-[ sashal: Kept the permission_names array size as 32 instead of SEL_VEC_MAX. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- security/selinux/ss/services.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/security/selinux/ss/services.c b/security/selinux/ss/services.c
-index 65d76a5ceb440..971f1cc6070d7 100644
---- a/security/selinux/ss/services.c
-+++ b/security/selinux/ss/services.c
-@@ -465,7 +465,7 @@ static void security_dump_masked_av(struct policydb *policydb,
- 	char *tclass_name;
- 	char *scontext_name = NULL;
- 	char *tcontext_name = NULL;
--	char *permission_names[32];
-+	char *permission_names[32] = {};
- 	int index;
- 	u32 length;
- 	bool need_comma = false;
--- 
-2.53.0
-
+Also in this series:
+  - 608e0b7a675b ("Bluetooth: L2CAP: add l2cap_chan_close_unlocked() and
+    locking helpers") from v7.4-rc1 is included because it adds
+    l2cap_chan_close_unlocked(), which the fix calls in
+    l2cap_sock_shutdown().
