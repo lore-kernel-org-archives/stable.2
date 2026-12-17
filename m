@@ -1,101 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797479269;
-	b=br4JhUflNq37jZTRkDJfbHDJw8OekJKN82z5ru+rWacS9SwZ+eaAflZgVwZuZNybOMg5
-	 9ESDSuJBEqkp69qVlSEkBLx5YXSaABVqymcOMVReIVkKKMv7fRscScgfInxDYh0yVbEpQ
-	 1FgwRtSb1M9sPcXQhPrjlLuMU9jrl6BtIOrjpvjtd+eAHF5SPPN6glCqjzRCRgAHghbFX
-	 l3ECaOWZTO+APL20HCq3bMk+Kn50VsZk7bcFBorEr+1L8WrLDHgKVaQ310+KOIGU7Wvs2
-	 eXTAguhwedU8ZiP3avIXu1bMGv1CiRlGYe1yntE051hK35qrl/W0YY+G9EZkPz9xeXw==
+	t=1797479329;
+	b=GTpx3wLJ/ZVQr254GtN+mtNVIOYZCvC4z9K2xMjFrdwsEuKhd+cmlH68u4WmFk8Gv//u
+	 rmcf9mQd0z8nC6J0hPgcTRNu9SlnykLc17RiDAYcjo0OYqztaAz/mwCxmtXM7SmCVaka/
+	 9aqorejILiAetIVzstkK+eZRxrZzlkP5i889vRBGTd3nuabLRVUGF3QQ0CBaEfms/Au+C
+	 L6yCllZQSa7nBssjN9Y6i5fhRWVVEqx5jyO4g/lWyve5n2m/tXgkQZJEtBNpaU2CWLo38
+	 RKU03UXvJf7x4l0AHcqxI7PhsDfywvzIsolPrOncsV1pmQ8WLxAHLKa7LI6HdXCdNgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797479269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797479329;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=JK0ekGsii7SFVdNtp57zb9dJsoa7Md57Lrxyq6rTCkw=;
-	b=IgqhcljLK5Zhj+6/btBM92RFuHxLJ0wBbZSuM3ALJ+U6RaFh9uuTrz0AU93SRRRO4lFB
-	 OwUA5P7GFHySQZMFdXh9dafnX2ai7syJ5j4DcY4sSip0+xoM7A5tTd5wAzelaQVoZuZep
-	 DJb8YATjNufySCVispr7neE53nce/M2x2J5SQIBO3lpyPe1bXNhrdnTIyQ78m4/aL1tUg
-	 mKgz0D+8/F7RA74yt7g/iTVflxZePNmmJ9DwkgcapV0Qmy4MHUnnLvKJKXsVVYtzY+Wm4
-	 L5QmtE/5NEhLkl8AJf69YReGh2/mJt/tQKCfKOmchfrFBTnXuu0P8E9EhhOD4jcHVLQ==
+	bh=K3Hg5PmtG2cmV3hMz/W4w/T25x6LgQph8vX0gn7pbIw=;
+	b=nS7y5sRMTx2lLvg1CoN9UbsrUCr2GmkSWC2jxFlIVY0Hv0C6HXqIO81Do64LOocJQc+F
+	 ej2MgM3k0S67tyHKQYJ3blojGOZaaJnJGhYs/LNy1k2Xzu5NH8hG38EVoQCwmn0PmKUuk
+	 UE1upOCSzvUIl6VBaX7z/FbLFK78tgH6mnq8cSDJjNAbkb9UoTzE3cueZSB1NSeb1x/fz
+	 eduqeoLU28puCo77QMAiL/DgcR//hTt4yCrNgGoY613LYTiPyQY9FfxpscPcUsFkrJfgn
+	 p7wySadK/ZXmrxk/a2Kad9suF/rXf+I222ZGzaiCQXI1ZhBU4D1ENC3MGGjqSQdi1zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=plwOT466;
-	arc=none smtp.remote-ip=209.85.215.175
-Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	dmarc=pass header.from=googlemail.com;
+	spf=pass smtp.mailfrom=googlemail.com;
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b="P60/YTc7";
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC685606A320
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 03:47:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC685606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D968606A320
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 03:48:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D968606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=plwOT466
-Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ccca948203aso112806a12.3
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 19:47:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=P60/YTc7
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso172123f8f.0
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 19:48:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797479268; x=1798084068; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JK0ekGsii7SFVdNtp57zb9dJsoa7Md57Lrxyq6rTCkw=;
-        b=plwOT466X4BdUONxnWBfvClX/deLv3WnBwvFWcVGCnNE6kV524GOCAQs4I9TuiJU0E
-         1hYwmJLryGIx46/YQ72Svub7j6YMkooASNmiImc68XrJLvWHnFdiDAj+u3Vq6gY1Jt5Y
-         F0gAWS3BgkVvZ4kXPuMr0MDhj/fzb/x+ITgWGwFrG5rrTWKiDrhnaMXGm8HHP9DoWT6S
-         P87FArTdF29z/nuJUnRCJpzi0EuKKiv8/VQdAWaEXsXqstn/I+xHXUEPIqXsjFICPqLi
-         Ct5SgzpNJWeGKBgelx8LNYBw197DL+O0DzpdDK0kSv2bKciSbu4O2ZTv9VsaM/oXQzyS
-         tbFw==
+        d=googlemail.com; s=20260707; t=1797479328; x=1798084128; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K3Hg5PmtG2cmV3hMz/W4w/T25x6LgQph8vX0gn7pbIw=;
+        b=P60/YTc7BoMYTjrtmpYDzwbmbc1Z36hQ+UX/MGcTsngsYvp5A4Tb7TXaXE1/0tIBCN
+         mpdp+YQen1eVOpwnr5hWrs8iKDzooAP+8g7paJP76Aw+79mK1HeKF0SnTDNMegK4kcu0
+         bbTENdYqxE77XzD63qjIF66XZBXqHZirwgnx7AeTlI4nfHvLZOBLLcKfYHpKfvrt845D
+         gcMtUETvwZJdG3UbKWrvURmdD0DSwg5DG6sm9XNEWcQ101S0KY7kGMVAYUcWYbnRHIdI
+         y46cg2E/OXC0Wr+d9WzjGwNcglBFoUbJw+Svt7eQlJBb2KoQPGXs8eYbUCeUzsCjQ/50
+         Ue4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797479268; x=1798084068;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797479328; x=1798084128;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JK0ekGsii7SFVdNtp57zb9dJsoa7Md57Lrxyq6rTCkw=;
-        b=H5KPEk4NXilwCMCCmWNJww2Evshr78wOpZgtl07898Y1Tt1Zq4Wp+k5CXDexsqkxrX
-         TrIlRNnhPfun2ayeKOOX98Qe9uJhLn9Hp/buCmqqcmESMVTV3t0rLFF1C+eP9sA68Sn9
-         0LhqyjHADQvSTNtlsaNILz8efInOGETjlXB2GNlEpx4aA+OJO8MyAo4wN/nMLcW+KWKw
-         0I+H3jD091vD9pwa2zQUhDdSUDz7OHmlqKUk7LlL/jUMxI6qjHmXkUiRF4ofk4DNYBhJ
-         k1vLOrCuc2kiP0mpiG5y4oJSuVYtBzDoJvDK8IXnxFNCQ0x22q7gYN8SYTUQrEhGV1cA
-         1YJg==
-X-Forwarded-Encrypted: i=1; AL+hErExI5gHgIqD7nrJtr9Tv77Y/OzT6VgMxRk23QIy9XQTkEXQ0rEg0l4YSZuNH8GgPUZjeS+DVkw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHED/3q3TW1KKTGWViH4j6DxGAWL3tWOr8MeE9nrDD25QQ163lF
-	mLL60wcpFLmV2Ojob3z0jxB78jjqAokCUZ5Vk04s+iLHLq+ptfmj7N2e
-X-Gm-Gg: AZFdTZecqmtj9x0xF4cTAK4KRHCqyZ2CqDOL6zoaFUaA5L8idceXelorH0U7FQjDuC7
-	ppqZK5Ojoz6OtXucY20lk4AyYDVoSVoLPIsENMsH1Qs8lfTz/oLgalao+RLmCpuQpkfGB2UcBWI
-	V6DMXhS1+KA+tOQSONs9YdhxLIttTE7q8wJrPlcWf4CUZz4js+CqOdb4U5PqWrIAaxwaOnk7E+J
-	FCcisI2dYhgXl01y69OEopA0nbw8YRQ7K8/IpIeOT8WLjbzf3yC09idHRierk+K75Jxea6h1JHT
-	yo/WN6m2FYdatali+aztu02VOQk8/zktqCPbBee6ogOX53E+M8YJbAhcbbCzMGyWW62G1VuBWDn
-	um7cogmiBCL+Eqbsfa9XAsJhr4xDbvuk6nMfvs46H6vtilpxLFwLSvTeBDoGFjQKKKC6PXxRSIF
-	xtTr/VdZ2Hvy0xH4NWt98mbwqB2C6wMqj3N2HNTv2PZkvunIN4ZNpd4JmRn1s1Q4yIow3SP6BSl
-	mrF5lvus6GZlh2EJihSOKHuv4Z03jvSTbaCwSTrZ/XcC8IVeY8VnwFyq2X4zU9Du23aoMgQD1mp
-	4N5MRXGugSnrFUqMwuvXM6quygUeoMEM4yURrk3WGgnklkfYHcb2fu4mNDpuKx3AF9bpaEKVEtw
-	rJhv27654/Q==
-X-Received: by 2002:a05:6a20:a109:b0:425:6871:483f with SMTP id adf61e73a8af0-429e58fce80mr659571637.11.1797479267925;
-        Wed, 16 Dec 2026 19:47:47 -0800 (PST)
-Received: from jmaxwell-thinkpadp1gen4i.redhat.corp ([210.185.90.163])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf69568sm4207474a12.14.2026.12.16.19.47.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 19:47:47 -0800 (PST)
-From: Jon Maxwell <jmaxwell37@gmail.com>
-To: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Neal Cardwell <ncardwell@google.com>
-Cc: Jon Maxwell <jmaxwell37@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jian Johnston <jian.johnston@gmail.com>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] tcp: fix tp->retrans_out leak after non-SACK undo
-Date: Thu, 17 Dec 2026 14:47:30 +1100
-Message-ID: <20261217034734.253531-1-jmaxwell37@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=K3Hg5PmtG2cmV3hMz/W4w/T25x6LgQph8vX0gn7pbIw=;
+        b=ekAhRJgJBaDdjPtw3t/e8vrdY/j4BngrYQ34gtOVQsTYG5k7I0AEUGAmfPf0rjwLd/
+         dHZSk9gWaE1T3vPtgPFZ9wojBitnD7GRTzTlFG7TgJzX6AloFuqAs424fjW2F3vtRqhN
+         H8XiQmGfDSN2i6Lbav1u0MrUt6TLgdMHCQWqzSyEN7UBsJehVFjtyTGVFwbe1S/BoYUn
+         a7bZ8PIb04w7iyYpF7x7E1mJ1iGPlUF6MGsBUem5j3YrF9oeR0TPA5zC085xbqvR28hu
+         cKd/jtpVgwrtZcgpe3k7P5glhwRFz4UTfB858hJ6bXUMuSV+dXsB3HGzgcVRvU2qo0XA
+         BqEw==
+X-Forwarded-Encrypted: i=1; AL+hErFyCTfOEWPcIbGS3oyL7nwuNE4K61OQ7O1jGD6BGZEIccwmyrC0ahyW/JlOMJIqamNU3FIi5V0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGILLKK9qtnkI0AMNQfVtwSPepFnIXTWPMA7wWDPQJ2xijBuA7d
+	CZcrBPXWQTHpMhaqPRHc0fnwHeX0zXvs4c3bYGBqoD07yLkGjHuGT+4=
+X-Gm-Gg: AZFdTZePJjfbki8ew0bGCv4IEPAg+bAKxzAxoLkqHzvMasskCAr2HXL6bKRKGL8XEfg
+	IX5/+MYZ4nXgErvx7RyRfh+gSTkRvTQ+FI0+rQLBpSIZROOWRrfig5CorxfAggn2d0AHIKGmXQc
+	8spgcxfXAsXABbZxCsuj6LKwHcp/eUWlwxuWb+m01sIdYN+iCuktyC8hGKW/G1u2I9JpZZlAv2L
+	/de8MXEVCXn+Tg7KvTzbsECpppD4nVfN/pOQKsuvtdLTpaiKL8stycYOrQ/ipG4mOxdeQbA0jus
+	BPkb1za/dbw10qcfnInxI6tz8fhy2zC3Jb4lHtsaSb19QkC1PFJvlO0YpLHhBMFHQQTKvrvhjtZ
+	qcbNxifYRLmeBY5ZnYayMm4COWbNEY4/qiE98J+B7MQEgQNvbc3SEbJVk2qbn6+GghM0J3zj2nI
+	UdRdA7nUTyi4jvl9JzhYsdn0mL8cNXsx27LQIXOV274+MV2WS+gQLYI5wkrhCCxqJyLNVqW0mU6
+	RXwvFsbMoafssX/gsuS08TFr71Rtd/HKZ1zuD9XXd5W1p/xlD5XvbWrcT/RLyro4Wam5zml4+A7
+	1w1W/t8o6JYERjGsy7Dkbjv07PXGKscXj17MTYoo2kfifPq1e2UkMJZa4vO1N33FIRJ5Gp6byZh
+	K79pl9GGdHGtqdM5KBzV3j8YW
+X-Received: by 2002:a05:6000:2dc7:b0:4e9:afdd:f87 with SMTP id ffacd0b85a97d-4ec1f679864mr835297f8f.45.1797479327654;
+        Wed, 16 Dec 2026 19:48:47 -0800 (PST)
+Received: from [192.168.1.3] (p5b2b4153.dip0.t-ipconnect.de. [91.43.65.83])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e616sm11020842f8f.14.2026.12.16.19.48.46
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 19:48:47 -0800 (PST)
+Message-ID: <7b470bbb-be8e-4f14-a2ab-58b422bd0fc6@googlemail.com>
+Date: Thu, 17 Dec 2026 04:48:46 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,85 +92,43 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH 6.1 000/540] 6.1.196-rc1 review
+Content-Language: de-DE
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261216145245.998752809@linuxfoundation.org>
+From: Peter Schneider <pschneider1968@googlemail.com>
+In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-tcp_mark_skb_lost() only reconciles tp->retrans_out when the skb is
-already marked TCPCB_LOST.  A spurious-RTO undo, however, clears
-TCPCB_LOST on every skb in the retransmit queue
-(tcp_undo_cwnd_reduction(), unmark_loss=true) while leaving
-TCPCB_SACKED_RETRANS set and the skb still accounted in
-tp->retrans_out.
+Am 16.12.2026 um 15:44 schrieb Greg Kroah-Hartman:
+> This is the start of the stable review cycle for the 6.1.196 release.
+> There are 540 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
 
-If such a skb is later declared lost again (e.g. by the next RTO via
-tcp_enter_loss() -> tcp_timeout_mark_lost() -> tcp_mark_skb_lost()),
-the function takes the "newly lost" branch, which does not clear
-TCPCB_SACKED_RETRANS and does not decrement tp->retrans_out.  The
-subsequent tcp_retransmit_skb() then increments tp->retrans_out for the
-same segment a second time (and, since the previous retrans_stamp was
-cleared after the prior RTO episode, records a new retrans_stamp).
+Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
 
-When that retransmission is ACKed, tcp_clean_rtx_queue() removes only
-one reference and frees the skb, so tp->retrans_out remains leaked and
-forward progress continues.  On non-SACK (Reno) connections nothing
-later clears TCPCB_SACKED_RETRANS or corrects the count (the only forced
-reap in tcp_clean_rtx_queue() is gated on tcp_is_sack()).  Because
-tcp_any_retrans_done() stays true, tcp_is_non_sack_preventing_reopen()
-never zeroes tp->retrans_stamp, so retransmits_timed_out() keeps
-measuring from that retransmission and reports a premature ETIMEDOUT.
+Tested-by: Peter Schneider <pschneider1968@googlemail.com>
 
-Fix this by dropping the stale retransmit accounting in the "newly
-lost" branch as well when TCPCB_SACKED_RETRANS is still set, so the
-segment is counted exactly once across the undo/retransmit cycle.
 
-Note that the reconciliation is deliberately not done in
-tcp_undo_cwnd_reduction(): at undo time those retransmissions genuinely
-are still in flight, so tp->retrans_out is correct there.  The missing
-reconcile belongs at the point the segment is re-marked lost.
+Beste Grüße,
+Peter Schneider
 
-Before commit 686989700cab ("tcp: simplify tcp_mark_skb_lost") this
-reconciliation was performed unconditionally, independent of whether
-TCPCB_LOST was already set; that commit moved it inside the
-"if (sacked & TCPCB_LOST)" branch and so lost the
-SACKED_RETRANS-without-LOST case.
-
-Thanks to Jian Johnston for diagnosing the leaked tp->retrans_out and 
-testing and verifying this fix.
-
-Fixes: 686989700cab ("tcp: simplify tcp_mark_skb_lost")
-Cc: stable@vger.kernel.org
-Tested-by: Jian Johnston <jian.johnston@gmail.com>
-Signed-off-by: Jon Maxwell <jmaxwell37@gmail.com>
----
- net/ipv4/tcp_input.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
-
-diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
-index 61f42203dd29..92e2d2584d90 100644
---- a/net/ipv4/tcp_input.c
-+++ b/net/ipv4/tcp_input.c
-@@ -1384,6 +1384,20 @@ void tcp_mark_skb_lost(struct sock *sk, struct sk_buff *skb)
- 	} else {
- 		tp->lost_out += tcp_skb_pcount(skb);
- 		TCP_SKB_CB(skb)->sacked |= TCPCB_LOST;
-+		if (sacked & TCPCB_SACKED_RETRANS) {
-+			/* A (spurious) undo cleared TCPCB_LOST but left this
-+			 * skb accounted in tp->retrans_out. Drop that stale
-+			 * retransmit accounting before the skb is retransmitted
-+			 * again, otherwise tcp_retransmit_skb() doubles
-+			 * tp->retrans_out, the leak keeps
-+			 * tcp_any_retrans_done() true and tp->retrans_stamp is
-+			 * never cleared, causing a premature RTO timeout.
-+			 */
-+			TCP_SKB_CB(skb)->sacked &= ~TCPCB_SACKED_RETRANS;
-+			tp->retrans_out -= tcp_skb_pcount(skb);
-+			NET_ADD_STATS(sock_net(sk), LINUX_MIB_TCPLOSTRETRANSMIT,
-+				      tcp_skb_pcount(skb));
-+		}
- 		tcp_notify_skb_loss_event(tp, skb);
- 	}
- }
-
-base-commit: 11c49aab69561fecbf7640c5e0bd6c5d74f5fa84
 -- 
-2.56.1
+Climb the mountain not to plant your flag, but to embrace the challenge,
+enjoy the air and behold the view. Climb it so you can see the world,
+not so the world can see you.                    -- David McCullough Jr.
 
+OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
+Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
+https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
