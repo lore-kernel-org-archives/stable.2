@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531194;
-	b=3ssZVyKi9+vYH38lx4BlqEpjOxZpEa1f5eesZyq0iaXGQZBKPJ/m3xGqVQBEVJ0k4vHG
-	 EzgR4YYI/Sf9HCUhubWwTSrzMPJmPp1TK4FpXlDvlDBD0c7OSDFCoBOSesMmt4z/8BchD
-	 GBc14ZyxhzeVDUaj1WU7e2G/o9lGlZpSxnAfStFNLDxZOfwTGIsIr2Js8jAAmEcCZYhKJ
-	 kPcwaIAbEw2agFDm2T1TwiwLgq36YkoxFoP2l4G67Afb0GVjb7EGZvbv4Axzrqlc4aGXP
-	 LaAeiJimJPh7wnZZ+gcgBh4Qrtb0IgR7LlUO+25V0FJInoBxsv9LoENXvHhfMiaE6vA==
+	t=1797531265;
+	b=fMPRpdH/A6LsiAT9NDDXjIYeXIt2Ni6zTrxtk5Tps507ys+93AhkFt3i5ZKdMuRLi5JO
+	 jX/BxkY1ixSvFmnE32pXWyYaohVhdkEFC2xX2oPZBFb3t8eq1Hp3gaLMwTDGFxjlKRy8t
+	 48+A17gLJgFhgX6scxnn3wnZxNpNdlirQvJmsxy0Na2HgcIWRdYsv2+bLcTwJPpOEiELy
+	 Txf7x6tAFT7F7B8ZXZet9/khRemEVMPaQQwlqMvdceXqfA3WquSySDQALPS7yZjC/SHPL
+	 gzxFbjDKevsDhiBPoTtNPApONtrh0v2tD7bDqIbXskDoTbb1IzFcUj3wDmkOUGFTkkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531194;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vbdR+SK20NOnjDr5XEstEFRO1KGJrls/OVJ3XxClMY4=;
-	b=TRFAQg/rysBU/oM08QsJvgnhZoNxp6y+104BX+NgCf7X4pqF1t6ueLagK8XHkWBgvM2T
-	 4Yu7SvL0UPkyZa2O/Oi9HyjEOIsbBKGPXTsLr+IR1pwnq/qtT/647C8c66rLbuU2lHtY/
-	 BdR22aKRroCQfc4UDGigwfllgKTNiwHVOSoZ1kAO5dNCLX/89JuoVoNm+vBl2aX0tMqCA
-	 endoSWE1wvV3eve7xyNxgEJArhrAhzXhnAw5yxyzDxgg07iASL/t56IpNn4GQ+/dXF6S2
-	 wsIcAK8/GqYuLi4qTmJcDXaiUAJJuscpNz8DmCDaX8aKDqiGp2lUghQzyvVWSiOqxEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531265;
+	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=XT7M2sYIvxw981yUy+ZHlC1s87bSHPyhp/r3a2JfZLA=;
+	b=e7BBZ41wbQjoc8cWYWuMTjdZ6ELVotTb4UI9ac5ZxhOxhc1p6bjj8lRF7y/FvSPHL/eJ
+	 BHHcSImmwjQkBrtWH4GjfurWz53mNjGrw7CGhWb9ssUUUwyd4T9fWBrnDz9Hs7/i2tSak
+	 zpPys+aoSxeKu95xHJuyXMvnIu3zHJLOpFv5h+VS3ks+CgHr9Bz+jey/UVK73mYKaFsve
+	 S0rOZRLaBsHv6jUPnXk9CxMPzNPuUfiU/UcPOT8y0iElov0043svxN8AoFgLLdchVXCIR
+	 z8ex8rOCGexzreRBxUgxRKajerneAVxsPJ+HM5978QRCvRkGolfDxBhuqqRkyqWYxKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVMrw6h8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="BttLR3//";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E87606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:13:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D834B606A31D;
+	Thu, 17 Dec 2026 18:14:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gVMrw6h8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B70A1F000DA;
-	Thu, 17 Dec 2026 18:13:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BttLR3//
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6EF1B1F000DB;
+	Thu, 17 Dec 2026 18:14:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531194;
-	bh=vbdR+SK20NOnjDr5XEstEFRO1KGJrls/OVJ3XxClMY4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gVMrw6h8j2vKXHTqdatl6buXpev3fgq59qLjiBcsCvPLpIqCRLDa2sxzcojhlOJoI
-	 bwPBghdQ/ST7mB/i9bzptoaO4Jh12GMN3pk9h4h9oMENRdRKXW1i/iaw+91LxJOTpO
-	 0YA5GTY/roSRH5yylOWTYpNrN4rJRDNY6zvsJXINeK5fm2LmZe5jcbJCz8oe7b07cW
-	 IVRTioii3bOBzNS/F28nEAJf0KGacftbrzMo6ug8flpeGqd3uLoMhMqAoBxNHbOiuK
-	 A7unX49jyX1T64QE3Ey0smJebRcQ3BS618ADQllyEFgme0AhqiPlEcGMW/I4YjY5n/
-	 q+GVHlDJFbk1A==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Jianping Li <jianping.li@oss.qualcomm.com>,
-	stable@kernel.org,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] misc: fastrpc: avoid duplicate DMA mappings in fastrpc_create_maps()
-Date: Thu, 17 Dec 2026 13:13:12 -0500
-Message-ID: <20261217181237.3396076-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121612-waged-email-e61e@gregkh>
-References: <2026121612-waged-email-e61e@gregkh>
+	s=k20260515; t=1797531265;
+	bh=XT7M2sYIvxw981yUy+ZHlC1s87bSHPyhp/r3a2JfZLA=;
+	h=From:Subject:Date:To:Cc;
+	b=BttLR3//rNeE6gSjqWotdbsPptGVNKjMSh1lo2UybX6oZUs601Gtv5x06E/012wlW
+	 /Utk3PqAtyxv78i/ejRoEDvxiGuIirWalbuKLlqIvq7DjfB0u0qjmAbBxPHoVJ0ItH
+	 ggs0xBE3UTKbOA+ichsqz32qF1GMI5piCLghLFufSHyPWwoZn0N0ZggpboJHi+uDLK
+	 E5m/Xda5L1OhFA3G0Wp24Aq9TM6X80OkVGaXGO82HQ+yitXpFB1yfYqva69opaXSZA
+	 19A873isCZBFRfPBmx38wwlNZBOFvvYfyCNkJpWjF0HOpq3twkqyY8x/bCx3E/5nvJ
+	 o680B2eBv8AYQ==
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Subject: [PATCH v2 0/4] mm: various sashiko bug report fixes
+Date: Thu, 17 Dec 2026 18:14:13 +0000
+Message-Id: <20261217-sashiko-bug-fixups-v2-0-87011d1a841f@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,183 +53,80 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33NPQ6DMAxA4atEnnFFQvlJJu5RMVBwwKIiKC6IC
+ nH3qhyg6xu+d4BQZBJw6oBIGwuHGZwyiYJubOeBkHtwCkxqCm10jtLKyFPA5zqg531dBDNfFpZ
+ snlf3DhIFSyTP+4U+mkTByPIO8XM9Nv2rf7lNY4qVLTNPlbFZX9QTxZletxAHaM7z/ALWKD4Xt
+ QAAAA==
+X-Change-ID: 20261215-sashiko-bug-fixups-3f769e95584c
+To: David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
+ Peter Xu <peterx@redhat.com>, 
+ =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
+ Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
+ Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Ying Huang <huang.ying.caritas@gmail.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
+ "Gregory Price (Meta)" <gourry@gourry.net>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1487; i=ljs@kernel.org;
+ h=from:subject:message-id; bh=KroGmKr0B8K+SwAU3w2N5/HTJqMIAKSkczKizZOBhbE=;
+ b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLJV1Covlnx4ZLK6LsJ0td6CnUsSvmj8alfOuZaumbvcL
+ 49jdbdjRykLgxgXg6yYIsvzL+L7g0TC5nVe8HeDmcPKBDKEgYtTACbyWprhryDf6o2KnSYmc76u
+ nXlGzjmSdZ5H+NS2pNVP95+R64tSymX4X96WqtORX3prwvNSVafFn1qCd/5dIj9v/orGNLEs8b8
+ HOAE=
+X-Developer-Key: i=ljs@kernel.org; a=openpgp;
+ fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-From: Jianping Li <jianping.li@oss.qualcomm.com>
+A miscellaneous set of sashiko bug report fixes, various edge case stuff,
+probably the most interesting one is that I seem to have accidentally
+broken nommu with the mmap_prepare work and seemingly nobody noticed
+again :)
 
-[ Upstream commit f116b7202308edfe857ce95e9de5f806fbb6448e ]
+But that is fixed here.
 
-DMA handles passed as invoke arguments (scalars beyond nbufs) may refer
-to the same dma_buf fd as an input/output buffer argument. Taking an
-extra reference for such DMA handle maps leads to duplicate mappings and
-an unbalanced reference count, since DMA handle maps are released
-separately when the DSP returns the fd through the fdlist.
+That one is probably the only one worth sending out sooner rather than
+later.
 
-Fix this by not taking an extra reference for DMA handle arguments
-(take_ref = false) and tagging them with FASTRPC_MAP_DMA_HANDLE. As
-these maps are borrowed references, fastrpc_get_args() re-validates the
-map via fastrpc_map_lookup() before dereferencing it, so it is not used
-after being freed. fastrpc_put_args() only releases maps flagged as
-FASTRPC_MAP_DMA_HANDLE and clears the flag to guarantee the map is freed
-exactly once.
+But since the merge window is literally around the corner, maybe
+easier to just take all together then?
 
-Fixes: 10df039834f84 ("misc: fastrpc: Skip reference for DMA handles")
-Cc: stable@kernel.org
-Signed-off-by: Jianping Li <jianping.li@oss.qualcomm.com>
-Link: https://lore.kernel.org/all/20260805060940.41414-1-jianping.li@oss.qualcomm.com/
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261127104354.8452-7-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Adjusted context around FASTRPC_MAP_DMA_HANDLE and fastrpc_map_attach() to match the existing code layout. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 ---
- drivers/misc/fastrpc.c | 56 +++++++++++++++++++++++++++++++-----------
- 1 file changed, 41 insertions(+), 15 deletions(-)
+v2:
+* Propagated tags, thanks Gregory!
+* Updated 3/4 to use a stop field in struct pagemap_scan_private rather
+  than checking for lack of walk progress, avoiding a redundant second
+  walk, as per Sashiko and Gregory.
 
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index 5e65d501152d7..330de7b53f881 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -43,6 +43,9 @@
- #define INIT_FILE_NAMELEN_MAX (128)
- #define FASTRPC_DEVICE_NAME	"fastrpc"
- 
-+/* Map the DMA handle in the invoke call for backward compatibility */
-+#define FASTRPC_MAP_DMA_HANDLE  0x20000
-+
- /* Add memory to static PD pool, protection thru XPU */
- #define ADSP_MMAP_HEAP_ADDR  4
- /* MAP static DMA buffer on DSP User PD */
-@@ -224,6 +227,7 @@ struct fastrpc_map {
- 	u64 len;
- 	u64 raddr;
- 	u32 attr;
-+	u32 flags;
- 	struct kref refcount;
- };
- 
-@@ -809,7 +813,7 @@ static const struct dma_buf_ops fastrpc_dma_buf_ops = {
- };
- 
- static int fastrpc_map_attach(struct fastrpc_user *fl, int fd,
--			      u64 len, u32 attr, struct fastrpc_map **ppmap)
-+			      u64 len, u32 attr, struct fastrpc_map **ppmap, int mflags)
- {
- 	struct fastrpc_session_ctx *sess = fl->sctx;
- 	struct fastrpc_map *map = NULL;
-@@ -826,6 +830,7 @@ static int fastrpc_map_attach(struct fastrpc_user *fl, int fd,
- 
- 	map->fl = fl;
- 	map->fd = fd;
-+	map->flags = mflags;
- 	map->buf = dma_buf_get(fd);
- 	if (IS_ERR(map->buf)) {
- 		err = PTR_ERR(map->buf);
-@@ -902,13 +907,13 @@ static int fastrpc_map_attach(struct fastrpc_user *fl, int fd,
- 	return err;
- }
- 
--static int fastrpc_map_create(struct fastrpc_user *fl, int fd,
--			      u64 len, u32 attr, struct fastrpc_map **ppmap)
-+static int fastrpc_map_create(struct fastrpc_user *fl, int fd, u64 len, u32 attr,
-+			      struct fastrpc_map **ppmap, bool take_ref, int mflags)
- {
--	if (!fastrpc_map_lookup(fl, fd, ppmap, true))
-+	if (!fastrpc_map_lookup(fl, fd, ppmap, take_ref))
- 		return 0;
- 
--	return fastrpc_map_attach(fl, fd, len, attr, ppmap);
-+	return fastrpc_map_attach(fl, fd, len, attr, ppmap, mflags);
- }
- 
- /*
-@@ -978,23 +983,25 @@ static int fastrpc_create_maps(struct fastrpc_invoke_ctx *ctx)
- 	int i, err;
- 
- 	for (i = 0; i < ctx->nscalars; ++i) {
-+		bool take_ref = i < ctx->nbufs;
-+		int mflags = 0;
- 
- 		if (ctx->args[i].fd == 0 || ctx->args[i].fd == -1 ||
- 		    ctx->args[i].length == 0)
- 			continue;
- 
--		if (i < ctx->nbufs)
--			err = fastrpc_map_create(ctx->fl, ctx->args[i].fd,
--				 ctx->args[i].length, ctx->args[i].attr, &ctx->maps[i]);
--		else
--			err = fastrpc_map_attach(ctx->fl, ctx->args[i].fd,
--				 ctx->args[i].length, ctx->args[i].attr, &ctx->maps[i]);
-+		/* Set the DMA handle mapping flag for DMA handles */
-+		if (i >= ctx->nbufs)
-+			mflags = FASTRPC_MAP_DMA_HANDLE;
-+
-+		err = fastrpc_map_create(ctx->fl, ctx->args[i].fd, ctx->args[i].length,
-+					 ctx->args[i].attr, &ctx->maps[i], take_ref, mflags);
- 		if (err) {
- 			dev_err(dev, "Error Creating map %d\n", err);
- 			return -EINVAL;
- 		}
--
- 	}
-+
- 	return 0;
- }
- 
-@@ -1122,6 +1129,16 @@ static int fastrpc_get_args(u32 kernel, struct fastrpc_invoke_ctx *ctx)
- 		list[i].num = ctx->args[i].length ? 1 : 0;
- 		list[i].pgidx = i;
- 		if (ctx->maps[i]) {
-+			/* It is possible that map is created with
-+			 * mflags FASTRPC_MAP_DMA_HANDLE and take_ref
-+			 * is false. Check if map still exists or is
-+			 * being freed as take_ref is false
-+			 */
-+			if (fastrpc_map_lookup(ctx->fl, ctx->args[i].fd,
-+					       &ctx->maps[i], false)) {
-+				ctx->maps[i] = NULL;
-+				return -EINVAL;
-+			}
- 			pages[i].addr = ctx->maps[i]->dma_addr;
- 			pages[i].size = ctx->maps[i]->size;
- 		}
-@@ -1178,8 +1195,17 @@ static int fastrpc_put_args(struct fastrpc_invoke_ctx *ctx,
- 	for (i = 0; i < FASTRPC_MAX_FDLIST; i++) {
- 		if (!fdlist[i])
- 			break;
--		if (!fastrpc_map_lookup(fl, (int)fdlist[i], &mmap, false))
-+		/*
-+		 * DMA handle maps are released when the DSP returns the corresponding fd in
-+		 * fdlist. The DSP is expected to return a specific fd only once in fdlist,
-+		 * so no two fastrpc_put_args() paths should clear the DMA_HANDLE flag for
-+		 * the same map concurrently.
-+		 */
-+		if (!fastrpc_map_lookup(fl, (int)fdlist[i], &mmap, false) &&
-+		    mmap->flags == FASTRPC_MAP_DMA_HANDLE) {
-+			mmap->flags = 0;
- 			fastrpc_map_put(mmap);
-+		}
- 	}
- 
- 	return ret;
-@@ -1474,7 +1500,7 @@ static int fastrpc_init_create_process(struct fastrpc_user *fl,
- 	fl->pd = USER_PD;
- 
- 	if (init.filelen && init.filefd) {
--		err = fastrpc_map_create(fl, init.filefd, init.filelen, 0, &map);
-+		err = fastrpc_map_create(fl, init.filefd, init.filelen, 0, &map, true, 0);
- 		if (err)
- 			goto err;
- 	}
-@@ -2065,7 +2091,7 @@ static int fastrpc_req_mem_map(struct fastrpc_user *fl, char __user *argp)
- 		return -EFAULT;
- 
- 	/* create SMMU mapping */
--	err = fastrpc_map_create(fl, req.fd, req.length, 0, &map);
-+	err = fastrpc_map_create(fl, req.fd, req.length, 0, &map, true, 0);
- 	if (err) {
- 		dev_err(dev, "failed to map buffer, fd = %d\n", req.fd);
- 		return err;
+v1:
+https://lore.kernel.org/r/20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org
+
+---
+Lorenzo Stoakes (ARM) (4):
+      mm: support PFN remap mmap actions on nommu
+      mm/mprotect: do not add error to page count on page table alloc failure
+      fs/proc/task_mmu: stop PAGEMAP_SCAN walk on partial hugetlb page
+      fs/proc/task_mmu: do not read young/dirty bits of non-present PMDs
+
+ fs/proc/task_mmu.c | 14 +++++++++-----
+ mm/mprotect.c      | 25 +++++++++++++++++++------
+ mm/util.c          | 13 +++++++++++--
+ 3 files changed, 39 insertions(+), 13 deletions(-)
+---
+base-commit: c5432ea017cfbbed6509b8a666d6c91c0edd0477
+change-id: 20261215-sashiko-bug-fixups-3f769e95584c
+
+Cheers,
 -- 
-2.53.0
+Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
