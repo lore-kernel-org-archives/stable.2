@@ -1,73 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499625;
-	b=0sp75MvGessdCl4ruzerzggDfBCyA3T5fBuB5tOsEnrozn/eX2/CeI+84ZaZnnCC3zl3
-	 PW0RFmtAs52lhiZvOBhlaBQSnmvawYEsBNK2GQINgWkzO69jV+n0/wAQA2tWQs2cR50GV
-	 LqHqjajig95gFF9zywxR5qhWEb3T9D7DvAAT40K3y1war4oMCdLGtUvHYL1Kyq6nlMgjd
-	 jiYIRJx9mFvYUot9oRLI8R13aa74iaYmi6TNJrpP2M4NaNiHUt4gs3zW7efNLqcBtQjMc
-	 KQ4+LJRdd0FVcq2+6BBahOktjm5mx2UzdzcIN8HSb4Ls/6C7kFOheLHNuUBWBhAx9+w==
+	t=1797499632;
+	b=gyl9855I7cOlPG6xMp3VR5Q3xAtla/N9IPOx+df/AOyF3G8eXAfr4TenHWoZpkI+uzqY
+	 g6T/j9ADwXvooFF8zvIEaRWsVMy2+2u8vmXps29jRDBv/Jc9RiGOUZ5tuKX9WKom0UZbT
+	 pYzj921uRBWAhoYl2xpZhyKeNRMoFxhW7hmaDfD8jycwCPCJ316/z9BTQ2KLaatN8A9vn
+	 opsS3CNcZhKshFtLjhsxgXsLVAf9KRz1Rv3Pzso9R7Z0VeYw3O+Lnq+km42F892jHOpNG
+	 71ZQL4ieYyG/ElxSqSI+SjT2rSNCU/8tdDnK3BwmxqsU4Cm3Zmk53eLkCY9T0GOqQ6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499625;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
-	bh=y8XJNg9sJEuRJhblAciBRM6EUiyjzHdubAAJU/WE7uM=;
-	b=JJyNZuROHS6VoZdx8qtAYz3tWs0JsYP/OKfzFOXNf2he3i8F1eNcVCv2NUYGQch6rUrP
-	 qRszgUaSQMIXbN9O3hJUUHeZ4Dbg/GYLFZnjkc62nG452LSECp5Iol7OpFasCKE3afcg+
-	 IkJ99JTnuyno2u//pXljo5ta79XLT+ogGGBUTNrIPVWPIR/eLff1GwFrx9MSwTt6ukP7k
-	 eKEScd1fxGBq6V/6ymODPyu6IW22nMZ2lqsb3ku1WdOYTTaMlLdpofxOUSoIGhQgRNiMF
-	 JtJCbtP294Z7jyfFm3LyigtyaMCX2+3rBg6AHIR233zGpJOKG7GE1Fs8Kp6Lg/ZffCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499632;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=9XFsl0BYMOQ8wlNxfVwNHisAyua+EigeI5FWHUGph1g=;
+	b=CrjWsvi3IKBYyKJ+jmMur39NaLCQCJAHO6b6ejzU1zua6CpNnRWN6XNlK8ZlLmOhS8H3
+	 RIXQ/10Iuud5gnZFizfYgnEvKe3pl+AYRqm8SK5/LJ9+wLbTVqXw6w8SQImQ+1fp1E6yQ
+	 Ya/2g3xH4QgHd5ed8fg7LfMhhRo8t2a52m6Tyxddi35MTTVjoIFifS/WV5f7fAkarpxQz
+	 8Ws00/uK6B5YrUE1aPJD6rpuWUZ9dZgyH1EzUigWTRdOBrxSMajrN4jMl+LJ+ktrca3SL
+	 ph8QOpli4GGUKvYnEppwE7Y7oVN+xQ3YA0bEK+ds7f0QTZnav0YFarB0jio/H1HFC6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=W4rTnnoF;
-	arc=none smtp.remote-ip=185.136.64.227
-Received: from mta-64-227.siemens.flowmailer.net (mta-64-227.siemens.flowmailer.net [185.136.64.227])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=jannau.net;
+	spf=pass smtp.mailfrom=jannau.net;
+	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm3 header.b=kqi8gQ96;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O+ruXuPt;
+	arc=none smtp.remote-ip=103.168.172.145
+Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA625606A339
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:27:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA625606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6583606A32C
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:27:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6583606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=W4rTnnoF
-Received: by mta-64-227.siemens.flowmailer.net with ESMTPSA id 20261217092656bcdbdefa2d0002078c
-        for <stable@vger.kernel.org>;
-        Thu, 17 Dec 2026 10:26:56 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
- d=siemens.com; i=alexander.sverdlin@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=y8XJNg9sJEuRJhblAciBRM6EUiyjzHdubAAJU/WE7uM=;
- b=W4rTnnoFiS0OZL4I+SRPCgr78tc5rLCwa8xC1g6za7hOOHE1zq7pvzPypw6GYaQKQmLjo2
- a20ImzPts0l4v52I6F3a0O7ATnSbch+7OKddWr64Aod/U9mBSz8J+bfVCtufB+AL1uKUVQqq
- TXJbcbfABWOSncHp4FaAxqQCkitUNPiJdgWsTWkcIt7wjGi72BGhszdPZVvP+7Ms3SMbde3v
- 7Fs9AVekashBOkrnbPTlZiwb/hva/IXCvXcOMl9O+tePqVtBd/Fj6cv+R4Ac3MzU+RpygaWg
- TpcKRY3mfYwdPT9xb9k4a5fqUA6m8krfSyebkO40IiEPr06QSXcEbARA==;
-From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
-To: linux-i2c@vger.kernel.org
-Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
-	Vignesh R <vigneshr@ti.com>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
-	Tony Lindgren <tony@atomide.com>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Shubhrajyoti D <shubhrajyoti@ti.com>,
-	Felipe Balbi <balbi@ti.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	Alexander Kochetkov <al.kochet@gmail.com>,
-	linux-omap@vger.kernel.org,
-	Lukas Stockmann <lukas.stockmann@siemens.com>,
-	Antoni Pokusinski <apokusinski01@gmail.com>,
+	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm3 header.b=kqi8gQ96;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=O+ruXuPt
+Received: from phl-compute-07.internal (phl-compute-07.internal [10.202.2.47])
+	by mailfout.phl.internal (Postfix) with ESMTP id 07481EC0237
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 04:27:11 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-07.internal (MEProxy); Thu, 17 Dec 2026 04:27:11 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm3; t=1797499630; x=1797586030; bh=9XFsl0BYMO
+	Q8wlNxfVwNHisAyua+EigeI5FWHUGph1g=; b=kqi8gQ96JO/jrXEeNamtD+mVdB
+	rTtwch2RTJ1AXufagVWgFWM7FFfhJRbrODT7nb79S6ueHt3yfTMtSn4OgYysJyAU
+	uwurD2/b9aGlDrv7Bw8NQ7xZtDM/8Xuk84rur5scVmC+SjwrOBsZ2ZinQzL7YW+7
+	gTLEzYhNNj/6TdPirmN2cJaq4l8/1dH7yOUmcQ+0ns6TGNm/69V8ZiNSotd/207A
+	qYNZ25oHY4dMbg5DC+j/+qRpfCkIKL08fwpSLqv9vPWD0qZC/LwA0h4gp8NUglrt
+	kKGu2p7aNyLEDWJTcXU3d8zf/VNfSleB1MKRt29ur0atNlxeQmwluc87PWkg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797499630; x=1797586030; bh=9XFsl0BYMOQ8wlNxfVwNHisAyua+EigeI5F
+	WHUGph1g=; b=O+ruXuPtd+/E/5TDqKYY/ole2D653DBDmaIbjZ1oTR1GaSTyc7g
+	NZAE7jhCkdaoX8P5k16Tf9XxaezXiG1Ej24wq86KhA14yE40f5cnSQXZxIQNcBGY
+	OrnlSXEoe6oNY3Tm9Ru372nvORC6081MDR6eQOFS+eOA+SeaGb0jke2b3TR9ogma
+	r3CA5xfC462pgqUXuWEElnbwyyntmXI6x+qpsPmvEnX8abuaxq2OOzXkFDh0mR8Q
+	Q091SaMb4+Zrpp88YRzS2stZZRLYmmertNbdw6JJcazQW0fBmxrPSJF1h8PCh806
+	kpiMWg7pXoK33MIXa5hovPxTvwwy6JKXxbA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jannau.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797499630; d=jannau.net;
+	mf=PGpAamFubmF1Lm5ldD4=; rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:IUThI0gFi50l5nJE7dKuAt7P0UJ9MVH9XkXIIJdph+2BmUO
+	a6cJ1qoYhzIATYL0Yb5SkiRVVsbtH/9QIr7EtBpUeYBApO6CkDsInvgW1zeSR3Az
+	PUq5wdxVl/pcfKecvfOR4K5A8JM6C5yDD3lwwz1AeDL5QwjnBUQg25wqKx9CFt+B
+	7D66ZKq0Cnva4HxNIX0jU0CM3gp4814Xtih5cC2pJlfsviS13PkgU8cvADhp4gWu
+	N2k21FeYg+yCu55UDW7mHQoYPJXfmkU0coL02ZLVUvjdOAV5ulQx/BdcnxQ3BrJ3
+	vmsfyaU8w5+W6rgYA4ZkF0RI8Uh4gDJXWgK2COA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:A/PpszdVoDFzV0ijkxGSNtzKK020vj+neGqKY+Lq6wk=:RLZnUbdMZYdzS6kGC8e/qYG1NjcHPUURmPdbyvRCiTQ=;
+X-ME-Sender: <xms:7qoja-aENpf2X3bmwkinEHXS5CCNn_tbuMnGObyvDlw3Z2FKCYN9Zg>
+    <xme:7qoja-yiZek52C1tT_5wnr8RsGkZ9k4c3HITz36nabMn5j36bfPoa-2AWd895nBu5
+    E643RfK5Q5S_RCQZZZfOBity8thw-37bmJyXi7NnGxzF4eCcR8_R9Ge>
+X-ME-Received: <xmr:7qojayd3qEzu6sX5YFQ84wV-5rkN-sZZ2d7GlFn4FervrqpXhDZ7wOpvJFCDb6u2bjCsxcOpR7gOvBmYHW4YYXs-kTAeZqrPGQ>
+X-ME-Proxy-Cause: dmFkZTFjhLuxM+EMOC7Ah/rNXPg24VxiR4wNTkaAdIrSXtxg9itmsoCJJOB7NDYDAyPRup
+    cHZanKZJ883/BxrBJt8CQM6lztXlQBCufdOdeijoI4EH5ktEHanupwLNuHP049am8xfq+4
+    NZiQqDPFogcvf8b6pm+4/eN4sOPwK/48uYnq6/JnJiVapHcnkB+YB/bLM4fZBJt1cCnSzD
+    kOM5Cr2/YJXH9LLX6lZJprJvADi15I1cVv1WoX9xXMc0mQXwQzSQ9j217sXQx1vniCfyKA
+    fufn8f1sWLZiGvhLv4BgjZXJ4zKTltG2mdLgsvk8LzVbVFaOp0cCZVEdqvlEPF7yCl92fz
+    8Qr+9NpKenJUcj0yiyFIBFZAtgR8KL6LHFFTdq6G94XEEtw/gEsyvF5ZC5ATBtmuJ7gGwd
+    zn+trWlweBCNj9wXA9ouyn9qmeRIxK/ekYF0A2VWf/FRLwN7FE8VuESsz0yPXl8GcJ2xzS
+    eSCOPVAsxBmWMi8CjsB55h2SZn5/TfOycybzJECbY39jlxHoapWCnKflxlVgy4cPtCHh8s
+    efnfQlajo4M5jWRa3ziHJg0DpxVgTFPQl1hzkmHZ8N42ep76VskKNJ7yP0E1G6sCd5r4sA
+    qYAkscx60ZC/7/ZLQ2gGHL+v8eizHxbSXmbnsUjr33m1FcOHAeihlAS4D9+Q
+X-ME-Proxy: <xmx:7qoja76HNjIJEJG40SLHQNBSZwpUEVyB590LjzG0MILdwAESBrexZg>
+    <xmx:7qoja_IFzai7IyFqKHnByQ_QCzq69q-7a1pt99425ou3omsJfYOukQ>
+    <xmx:7qoja7w3CWG7xUdsIISIxkUY8C2sNekfDVZVs4esm4OqcCO34yC7ZQ>
+    <xmx:7qoja_J1NPlvIzujc_171_uNQvZwjjCNlHgp-wDBpCkMfFQMuxWO-w>
+    <xmx:7qojawiyMeUtdXNXXs3x5QbgDFtmMw9jSPVZrPK9IDzknY6SgzJWVKUU>
+Feedback-ID: i47b949f6:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 04:27:10 -0500 (EST)
+Date: Thu, 17 Dec 2026 10:27:08 +0100
+From: Janne Grunau <j@jannau.net>
+To: Willem de Bruijn <willemb@google.com>
+Cc: Sukhdeep Singh <sukhdeeps@marvell.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 5/5] i2c: omap: Reset the controller after arbitration loss
-Date: Thu, 17 Dec 2026 10:26:35 +0100
-Message-ID: <20261217092643.1091500-6-alexander.sverdlin@siemens.com>
-In-Reply-To: <20261217092643.1091500-1-alexander.sverdlin@siemens.com>
-References: <20261217092643.1091500-1-alexander.sverdlin@siemens.com>
+Subject: Re: [PATCH v5 2/3] net: atlantic: AQC113: Limit multicast filters to
+ available slots
+Message-ID: <20261217092708.GA1489325@robin.jannau.net>
+References: <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-0-0eba42c741ed@jannau.net>
+ <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-2-0eba42c741ed@jannau.net>
+ <willemb.1ba18a3e937e2@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,77 +128,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-456497:519-21489:flowmailer
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <willemb.1ba18a3e937e2@google.com>
 
-From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+On Mon, Dec 14, 2026 at 09:30:30PM -0500, Willem de Bruijn wrote:
+> Janne Grunau wrote:
+> > Since commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART,
+> > L2 filter slot, MAC address") hw_atl2_hw_multicast_list_set() uses L2
+> > filter slots based on the firmware-assigned L2 filter base index.
+> > On Apple silicon systems with AQC113 the firmware returns
+> > `l2_filters_base_index = 9` and `l2_filter_count = 29` which is
+> > less than AQ_HW_MULTICAST_ADDRESS_MAX (32).
+> > Add a new `struct aq_hw_ops` function pointer
+> > hw_get_multicast_address_max to query the number of available L2 filter
+> > slots. hw_atl_a0 and hw_atl_b0 will return AQ_HW_MULTICAST_ADDRESS_MAX
+> > and hw_atl2 may return a smaller value based on l2_filter_count..
+> > aq_nic_set_multicast_list() uses the number of available L2 filter slots
+> > to configure the packet filter to IFF_PROMISC and/or IFF_ALLMULTI based
+> > on the number of unicast and multicast addresses.
+> > 
+> > Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Janne Grunau <j@jannau.net>
+> > ---
+> >  drivers/net/ethernet/aquantia/atlantic/aq_hw.h            |  2 ++
+> >  drivers/net/ethernet/aquantia/atlantic/aq_nic.c           |  9 ++++++---
+> >  drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c |  7 +++++++
+> >  drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c |  7 +++++++
+> >  drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c  | 11 ++++++++++-
+> >  5 files changed, 32 insertions(+), 4 deletions(-)
+> > 
+> > diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
+> > index 338c956ad1f7..98b37d025e67 100644
+> > --- a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
+> > +++ b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
+> > @@ -374,6 +374,8 @@ struct aq_hw_ops {
+> >  
+> >  	int (*hw_read_module_eeprom)(struct aq_hw_s *self, u8 dev_addr,
+> >  				     u8 reg_start_addr, int len, u8 *data);
+> > +
+> > +	unsigned int (*hw_get_multicast_address_max)(struct aq_hw_s *self);
+> >  };
+> >  
+> >  struct aq_fw_ops {
+> > diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> > index 42e0fe9248f2..8ef54be36037 100644
+> > --- a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> > +++ b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> > @@ -976,11 +976,14 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
+> >  	struct aq_nic_cfg_s *cfg = &self->aq_nic_cfg;
+> >  	unsigned int packet_filter = ndev->flags;
+> >  	struct netdev_hw_addr *ha = NULL;
+> > +	unsigned int mc_address_max;
+> >  	unsigned int i = 0U;
+> >  	int err = 0;
+> >  
+> > +	mc_address_max = hw_ops->hw_get_multicast_address_max(self->aq_hw);
+> > +
+> 
+> Does this have to be a callback, or can this just be a branch here for the
+> atl2 case?
 
-On arbitration loss the controller clears CON.MST and drops off the bus,
-but the driver only reports -EAGAIN and leaves the controller as it is.
-After every other bus error the controller is reset and reinitialized.
+From the driver design it can't be a branch as the information is in
+struct hw_atl2_priv only used within hw_atl2 subdirectory. It would be
+possible add a field to struct aq_hw_s and set it in the hw_reset ops.
+I'll update to that for v6.
 
-The reset was dropped by commit b76911d2fe14
-("i2c: omap: don't reset controller if Arbitration Lost detected"), arguing
-that AL is reported correctly and that the driver never creates the
-condition of advisory 1.94 (OMAP3) / erratum i595 (OMAP4), "After an
-Arbitration is Lost the Module Incorrectly Starts the Next Transfer", as it
-always sets MST and STT together. This only considers losing arbitration to
-another master, which finishes its transfer with a STOP. Losing it to a
-glitch is different. On AM335x, with SCL briefly pulled low during a read,
-the controller reports AL and is left with
-
-  CON=8000 STAT=1000 (BB) IE=601f BUFSTAT=8003 CNT=0003
-
-i.e. no longer master and the bus considered busy, as no STOP follows.
-Without a reset, BB stays set, and omap_i2c_wait_for_bb() after the failed
-transfer and again before the next one waits the full second each time,
-until it gives up in omap_i2c_recover_bus().
-
-Reset and reinitialize the controller before returning -EAGAIN. This clears
-BB, and the bus-free detection of the BB-bit workaround runs on the next
-transfer. That detection is only done on IPs newer than OMAP3430/3530 since
-commit 23173eae7b9a
-("omap: i2c: don't check bus state IP rev3.3 and earlier"). On the older
-ones, BB would be wrong after the reset while another master is using the
-bus, which is the usual cause of an arbitration loss, so don't reset them.
-
-Fixes: b76911d2fe14 ("i2c: omap: don't reset controller if Arbitration Lost detected")
-Cc: stable@vger.kernel.org
-Cc: Alexander Kochetkov <al.kochet@gmail.com>
-Reported-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Tested-by: Lukas Stockmann <lukas.stockmann@siemens.com>
-Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
----
-Changelog:
-v2:
-- only handle IPs newer than OMAP3430/3530
-
- drivers/i2c/busses/i2c-omap.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
-index 71574741c4528..94f31a47b00e5 100644
---- a/drivers/i2c/busses/i2c-omap.c
-+++ b/drivers/i2c/busses/i2c-omap.c
-@@ -1044,8 +1044,16 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
- 		return -EIO;
- 	}
- 
--	if (omap->cmd_err & OMAP_I2C_STAT_AL)
-+	if (omap->cmd_err & OMAP_I2C_STAT_AL) {
-+		/*
-+		 * No longer master, start over from a known state. BB is 0
-+		 * after a reset, so only do this if the next transfer waits
-+		 * for the bus to be free, as another master may be using it.
-+		 */
-+		if (omap->rev > OMAP_I2C_REV_ON_3430_3530)
-+			omap_i2c_reinit(omap, polling);
- 		return -EAGAIN;
-+	}
- 
- 	if (omap->cmd_err & OMAP_I2C_STAT_NACK) {
- 		if (msg->flags & I2C_M_IGNORE_NAK)
--- 
-2.56.1
-
+Janne
