@@ -1,56 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797559080;
-	b=SJ/xjUp3pe7y7aU00EVP9EtxyAGqkSSKmMxSHq/f8f5U30XHDrd5NfU8I+dnjApyL0yo
-	 S9I7sbo2MrQ0wDTBCw+eTaeLinPS+ljRfbhkGtTRAJ+/9C9fpyLsP65pw8vLJtArcXy0s
-	 IhDQZCQTKHyhXd3mzlf5OTUabVWUFoad9ivDKiAdxyI51iLQ/WWGYopc5jL+Zr9bmekej
-	 S25yWaU7lowufoec+3RQGmEV119A1bCHCDtnLuvGAWph51a5PCMZ9JktlUnnGkyX3jyro
-	 d/FW/kTmkY29qTFFKCZxlKURy/XBHxaUizSh+lSkT32Z6iB3H8O88SCg9IxnPMpbC/A==
+	t=1797560561;
+	b=LMTiZ+IASCN2IV8BkuXJDmf8J6ELyBjniRTlAxLRBSWkFEWstDfBvuQotHCDsepm60iM
+	 njSfWG7nq8qshUPSU79Qo+ZUIYiONjJcb0AjSjTwNF7qmbvdL05+9nTdoD0tQAyZrvqH6
+	 zi/V2/MvXexFCJ+HF/xx/2kLMi32oqwUvPdKBimc8q0+Mzx9T8zUwHrzjBpfO+OuSlAmJ
+	 IpJGZQcqIOEyrvrmTl+ZAVf4B3Yf7mDZnuTxlp3+YnQmMClQn90tz7E6LFXUneGih3L7+
+	 bnaiqSgwIAzjQeV5pZ5NYTd8p4oRFf6UlMlJ/AcNnGHRjGNUKQ/QTNnDJCp/zSmi6UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797559080;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZqU3ty6vFT1mEyATtEbAgHJ00nOqFV5MFMJZARXc4q0=;
-	b=GORhrgaVv/cyGMo/1bYsovz/pAEAc9JSY5psG2VkdLwtXraUKsia7BubyNVq0TpQM5Ld
-	 3RRvOEhPoEorweDUoWYRgjqBKPkh5GRRwF+0DkstGhSU3SF21lWPCWX12upK1HZs2ByBX
-	 LcdC7QmeuDjew3qqU8kSpx68dMlsM0fAuYFpxZF1AbWUYVudx0iQ3Gleudm71BunwX9fR
-	 CxrmGsicV4YQbDn6oQGVdi6VXQq4KgDJkfJLwBkaswmwEKScyo6KUttMrTziKLuMMLynS
-	 U+6uqTOVQZMF0ZtDEb7NyBD2Iz/GmgtWXYQVUKlEvnu+p5w4u2s+JJk5DA8Td0o9qWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560561;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=C6NyDyOAYtz0HyXdhxdSm19VyeGYc1yRTGkxnob07gw=;
+	b=tAU9abQYT0Vzu+Ef+xeJhg9XQtJ1+FvMXSoCQ7Cme868UnqcAa8daimLjKEUffN3kemv
+	 37M6Np02hfSQKdBFH2rTXtdGHxjIsA39VrJ73vbsFdTATP5rnepSQ/PkvqUJflG0auxrr
+	 ZEmZWQs5duvaREX5Un80xylx7gr328C1wLFVgdtHXcB2Fap1BkNSmTQunOf3vnABFC4ba
+	 5agrW0E8nv8mr98k8dABVtGfg4xFy40PYIQlncqnnVnhx2kw59dy81rNSOvqZnvzNaeRV
+	 btt8OG2xxL3+45OpzpqGZZaxNwPx4/20Nt3v3MOE+Nhh6V3Xx4sD0M96J7RBscpbF1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OoL90Aq1;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A74606A6A9
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 01:57:59 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=G0p941ZK;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0FBB5606A333;
+	Fri, 18 Dec 2026 02:22:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FBB5606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OoL90Aq1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 367111F000DA;
-	Fri, 18 Dec 2026 01:57:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797559079;
-	bh=ZqU3ty6vFT1mEyATtEbAgHJ00nOqFV5MFMJZARXc4q0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OoL90Aq17WmLi3Q6boJumSw8hLoPwnl91I7ViO7HcYqOV66PeoR67z+W4RewGlreK
-	 VZodXpTOJ4DCUT9nn2jIkQXiMDI6wu4DORMD9Gd20GG2jk8KqDCS8IT2fXMjaVsfP3
-	 fczEobQO1ejavh6nJE5OnIDW6tfTMzkPpKN9lEmy+sSWSo8ghIgWtPyVMFOetlRNIK
-	 x3hCdkMK3bbJIVdOJSGuHpy0nQfr/syVX2vgKRFU+J5fOpkLXEFgUtwrEfdtHpEL7z
-	 5N6YIYXZrKiDnfRdm09fzqP7Pv+XMXSSRaX4mdAXuRghmH1jPdI+JWZp8HdinSaSuZ
-	 4zG1vV9FBYHcw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Tobias Schumacher <ts@linux.ibm.com>,
-	Niklas Schnelle <schnelle@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] s390/pci: Fix use-after-free race in zpci floating interrupt cleanup
-Date: Thu, 17 Dec 2026 20:57:58 -0500
-Message-ID: <20261218015723.1961574-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121637-skier-glacial-e351@gregkh>
-References: <2026121637-skier-glacial-e351@gregkh>
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=G0p941ZK
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=G0p941ZK0Lk+MhRKdzwdJXYY/XBnTYj/SsTe+5FpYX7vhwCE9FQKYOMS47ZXqwaKxDeA9pBcRN0+x
+	 O/U3zGuEYv/GgyxfUFjqfP/Jp53Mn2p41/DMcXE9/e8+KenVx4iY5YRm+OqZUzASNubXV4Uo6JY9Ae
+	 Usxufu9GHfN+0ZEM=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b2498ecc3f-fdb03;
+	Fri, 18 Dec 2026 10:22:38 +0800 (CST)
+X-RM-TRANSID:2ee16b2498ecc3f-fdb03
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr06-12006 (RichMail) with SMTP id 2ee66b2498e0ec6-caf37;
+	Fri, 18 Dec 2026 10:22:38 +0800 (CST)
+X-RM-TRANSID:2ee66b2498e0ec6-caf37
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: pablo@netfilter.org
+Cc: fw@strlen.de,
+	phil@nwl.cc,
+	netfilter-devel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	coreteam@netfilter.org,
+	lvjunyu <lvjunyu@cmss.chinamobile.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v6 1/2] netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated packets
+Date: Thu, 17 Dec 2026 19:29:30 +0800
+Message-ID: <20261217112931.303806-2-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261217112931.303806-1-lvjunyu@cmss.chinamobile.com>
+References: <20261217112931.303806-1-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,212 +76,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Tobias Schumacher <ts@linux.ibm.com>
+When MASQUERADE --random-fully rewrites the outer UDP source port and
+address of a VXLAN-encapsulated packet whose inner header has
+CHECKSUM_PARTIAL, the outer UDP checksum is not updated correctly.
 
-[ Upstream commit 422d75ad5bc96b8eb9cb3cfd9d68fc685a0a9b75 ]
+udp_set_csum() takes the LCO (Local Checksum Offload) branch for
+encapsulated CHECKSUM_PARTIAL non-GSO packets, writing a complete
+(folded and complemented) checksum into uh->check while leaving
+csum_start pointing at the inner transport header.  In this state:
 
-zpci_clear_irq() stops the adapter from raising new interrupts for the
-function, but a zpci_floating_irq_handler() already running on another CPU
-can still be scanning zdev->aibv when zpci_msi_teardown_floating() releases
-it.
+  - inet_proto_csum_replace2() is a no-op (pseudohdr=false,
+    CHECKSUM_PARTIAL)
+  - nf_csum_update() -> inet_proto_csum_replace4(pseudohdr=true)
+    takes the pseudo-header branch which treats uh->check as an
+    uncomplemented seed, applying the address delta with the wrong
+    sign
 
-Clear the zpci_ibv[] entry so no further handler picks the vector up, then
-wait for a grace period before releasing it. The handler runs inside the
-rcu_read_lock() section that do_airq_interrupt() holds across
-airq->handler(), so synchronize_rcu() drains any handler still in flight.
-Release the vector and free the summary bit only after the grace period, so
-neither can be reused while a reader still holds the old pointer.
+Whenever this check field is not the CHECKSUM_PARTIAL offload target
+it holds a complete checksum - this also happens for a UDP header
+embedded in an ICMP error, with ip_summed referring to the ICMP
+checksum.  Check if this check field is the offload target, and if it
+is not, temporarily flip ip_summed to CHECKSUM_NONE so that both the
+address and port updates use csum_replace*() (the complete-checksum
+path).
 
-zpci_ibv served both delivery modes, indexed by function under
-FLOATING and by cpu under DIRECTED. Only the floating vectors are
-published to and torn down under the interrupt handler, so split the
-directed vectors out into zpci_dibv and annotate zpci_ibv __rcu, which
-lets sparse check the accessors above.
+Test results (10 connections, single netns vxlan + veth environment):
+  Before fix: ~1080ms avg first-connection latency, 10 SYN retransmits,
+              UdpInCsumErrors incremented per connection
+  After fix:  ~29ms avg first-connection latency, 0 SYN retransmits,
+              UdpInCsumErrors unchanged
 
-Fixes: f770950a4709 ("s390/pci: Migrate s390 IRQ logic to IRQ domain API")
+This fixes the conntrack NAT path.  The follow-up patch fixes the
+flowtable fastpath.  The CHECKSUM_PARTIAL seed assumption in the
+helpers themselves is the underlying root cause; a net/core fix
+covering all users is being pursued separately, this series keeps
+the fix local to the netfilter callers until that lands.  GSO skbs
+keep the current behaviour; the checksum handling of the UDP tunnel
+GSO segmentation path needs its own validation.
+
+Fixes: 179bc67f69b6 ("net: local checksum offload for encapsulation")
 Cc: stable@vger.kernel.org
-Signed-off-by: Tobias Schumacher <ts@linux.ibm.com>
-Reviewed-by: Niklas Schnelle <schnelle@linux.ibm.com>
-Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-[ sashal: Extended the zpci_ibv to zpci_dibv rename to the existing allocation failure paths. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- arch/s390/pci/pci_irq.c | 68 ++++++++++++++++++++++-------------------
- 1 file changed, 37 insertions(+), 31 deletions(-)
 
-diff --git a/arch/s390/pci/pci_irq.c b/arch/s390/pci/pci_irq.c
-index 97cb45e0b2881..78176daece449 100644
---- a/arch/s390/pci/pci_irq.c
-+++ b/arch/s390/pci/pci_irq.c
-@@ -23,12 +23,11 @@ static enum {FLOATING, DIRECTED} irq_delivery;
-  */
- static struct airq_iv *zpci_sbv;
- 
--/*
-- * interrupt bit vectors
-- * FLOATING - interrupt bit vector per function
-- * DIRECTED - interrupt bit vector per cpu
-- */
--static struct airq_iv **zpci_ibv;
-+/* FLOATING - interrupt bit vector per function */
-+static struct airq_iv __rcu **zpci_ibv;
+---
+
+Changes in v6:
+- Shorten the comment in __udp_manip_pkt(), as suggested by Ralf Lici
+- Mention the planned net/core helper fix in the commit message
+
+Changes in v5:
+- Point Fixes at 179bc67f69b6, the commit that introduced the LCO
+  state, instead of the commit that only moved __udp_manip_pkt()
+  between files, as suggested by Sashiko AI review
+- Generalize the comment and the commit message: the offload-target
+  test applies to any UDP header whose check field is not the
+  CHECKSUM_PARTIAL target, including headers embedded in ICMP errors
+- State the scope: this series fixes the conntrack NAT and flowtable
+  paths, other UDP rewriters need separate fixes; GSO skbs keep the
+  current behaviour
+
+Changes in v3:
+- Reword comment to distinguish port delta (no-op) from address
+  delta (wrong sign) as suggested by Sashiko AI review
+
+Changes in v2:
+- Fix both address and port delta (v1 only fixed port delta)
+- Use offload-target test instead of skb->encapsulation as the LCO
+  discriminator (addresses Sashiko AI review feedback)
+- Update comment to describe both CHECKSUM_PARTIAL states
+
+v5: https://lore.kernel.org/netfilter-devel/20261214110255.103097-1-lvjunyu@cmss.chinamobile.com/
+v4: https://lore.kernel.org/netfilter-devel/20261203090554.158077-1-lvjunyu@cmss.chinamobile.com/
+v2: https://lore.kernel.org/netdev/20260921130312.686493-1-lvjunyu@cmss.chinamobile.com/
+Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
+---
+ net/netfilter/nf_nat_proto.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/net/netfilter/nf_nat_proto.c b/net/netfilter/nf_nat_proto.c
+index 64b9bac228ea..eefa4ed8fbdf 100644
+--- a/net/netfilter/nf_nat_proto.c
++++ b/net/netfilter/nf_nat_proto.c
+@@ -54,9 +54,26 @@ __udp_manip_pkt(struct sk_buff *skb,
+ 		portptr = &hdr->dest;
+ 	}
+ 	if (do_csum) {
++		/* LCO skbs carry a complete checksum despite
++		 * CHECKSUM_PARTIAL, as does any check field that is not
++		 * the offload target; temporarily flip it to CHECKSUM_NONE
++		 * so the helpers update the complete checksum.
++		 */
++		bool lco = skb->ip_summed == CHECKSUM_PARTIAL &&
++			   !skb_is_gso(skb) &&
++			   skb_checksum_start(skb) + skb->csum_offset !=
++			   (unsigned char *)&hdr->check;
 +
-+/* DIRECTED - interrupt bit vector per cpu */
-+static struct airq_iv **zpci_dibv;
- 
- /* Modify PCI: Register floating adapter interruptions */
- static int zpci_set_airq(struct zpci_dev *zdev)
-@@ -170,7 +169,7 @@ static struct irq_chip zpci_irq_chip = {
- 
- static void zpci_handle_cpu_local_irq(bool rescan)
- {
--	struct airq_iv *dibv = zpci_ibv[smp_processor_id()];
-+	struct airq_iv *dibv = zpci_dibv[smp_processor_id()];
- 	union zpci_sic_iib iib = {{0}};
- 	struct irq_domain *msi_domain;
- 	irq_hw_number_t hwirq;
-@@ -280,7 +279,9 @@ static void zpci_floating_irq_handler(struct airq_struct *airq,
- 		}
- 
- 		/* Scan the adapter interrupt vector for this device. */
--		aibv = zpci_ibv[si];
-+		aibv = rcu_dereference(zpci_ibv[si]);
-+		if (!aibv)
-+			continue;
- 		for (ai = 0;;) {
- 			ai = airq_iv_scan(aibv, ai, airq_iv_end(aibv));
- 			if (ai == -1UL)
-@@ -300,7 +301,7 @@ static int __alloc_airq(struct zpci_dev *zdev, int msi_vecs,
- {
- 	if (irq_delivery == DIRECTED) {
- 		/* Allocate cpu vector bits */
--		*bit = airq_iv_alloc(zpci_ibv[0], msi_vecs);
-+		*bit = airq_iv_alloc(zpci_dibv[0], msi_vecs);
- 		if (*bit == -1UL)
- 			return -EIO;
- 	} else {
-@@ -321,7 +322,7 @@ static int __alloc_airq(struct zpci_dev *zdev, int msi_vecs,
- 		}
- 
- 		/* Wire up shortcut pointer */
--		zpci_ibv[*bit] = zdev->aibv;
-+		rcu_assign_pointer(zpci_ibv[*bit], zdev->aibv);
- 		/* Each function has its own interrupt vector */
- 		*bit = 0;
- 	}
-@@ -343,13 +344,16 @@ static struct airq_struct zpci_airq = {
- 
- static void zpci_msi_teardown_directed(struct zpci_dev *zdev)
- {
--	airq_iv_free(zpci_ibv[0], zdev->msi_first_bit, zdev->msi_nr_irqs);
-+	airq_iv_free(zpci_dibv[0], zdev->msi_first_bit, zdev->msi_nr_irqs);
- 	zdev->msi_first_bit = -1U;
- 	zdev->msi_nr_irqs = 0;
- }
- 
- static void zpci_msi_teardown_floating(struct zpci_dev *zdev)
- {
-+	rcu_assign_pointer(zpci_ibv[zdev->aisb], NULL);
-+	synchronize_rcu();
++		if (lco)
++			skb->ip_summed = CHECKSUM_NONE;
 +
- 	airq_iv_release(zdev->aibv);
- 	zdev->aibv = NULL;
- 	airq_iv_free_bit(zpci_sbv, zdev->aisb);
-@@ -429,9 +433,9 @@ static int zpci_msi_domain_alloc(struct irq_domain *domain, unsigned int virq,
- 
- 		if (irq_delivery == DIRECTED) {
- 			for_each_possible_cpu(cpu) {
--				airq_iv_set_ptr(zpci_ibv[cpu], bit + i,
-+				airq_iv_set_ptr(zpci_dibv[cpu], bit + i,
- 						(unsigned long)zbus->msi_parent_domain);
--				airq_iv_set_data(zpci_ibv[cpu], bit + i, hwirq + i);
-+				airq_iv_set_data(zpci_dibv[cpu], bit + i, hwirq + i);
- 			}
- 		} else {
- 			airq_iv_set_ptr(zdev->aibv, bit + i,
-@@ -456,8 +460,8 @@ static void zpci_msi_clear_airq(struct irq_data *d, int i)
- 
- 	if (irq_delivery == DIRECTED) {
- 		for_each_possible_cpu(cpu) {
--			airq_iv_set_ptr(zpci_ibv[cpu], bit + i, 0);
--			airq_iv_set_data(zpci_ibv[cpu], bit + i, 0);
-+			airq_iv_set_ptr(zpci_dibv[cpu], bit + i, 0);
-+			airq_iv_set_data(zpci_dibv[cpu], bit + i, 0);
- 		}
- 	} else {
- 		airq_iv_set_ptr(zdev->aibv, bit + i, 0);
-@@ -551,7 +555,7 @@ static void __init cpu_enable_directed_irq(void *unused)
- 	union zpci_sic_iib iib = {{0}};
- 	union zpci_sic_iib ziib = {{0}};
- 
--	iib.cdiib.dibv_addr = virt_to_phys(zpci_ibv[smp_processor_id()]->vector);
-+	iib.cdiib.dibv_addr = virt_to_phys(zpci_dibv[smp_processor_id()]->vector);
- 
- 	zpci_set_irq_ctrl(SIC_IRQ_MODE_SET_CPU, 0, &iib);
- 	zpci_set_irq_ctrl(SIC_IRQ_MODE_D_SINGLE, PCI_ISC, &ziib);
-@@ -566,9 +570,9 @@ static int __init zpci_directed_irq_init(void)
- 	if (!zpci_sbv)
- 		return -ENOMEM;
- 
--	zpci_ibv = kcalloc(num_possible_cpus(), sizeof(*zpci_ibv),
--			   GFP_KERNEL);
--	if (!zpci_ibv)
-+	zpci_dibv = kcalloc(num_possible_cpus(), sizeof(*zpci_dibv),
-+			    GFP_KERNEL);
-+	if (!zpci_dibv)
- 		goto out_free_sbv;
- 
- 	for_each_possible_cpu(cpu) {
-@@ -576,12 +580,12 @@ static int __init zpci_directed_irq_init(void)
- 		 * Per CPU IRQ vectors look the same but bit-allocation
- 		 * is only done on the first vector.
- 		 */
--		zpci_ibv[cpu] = airq_iv_create(cache_line_size() * BITS_PER_BYTE,
--					       AIRQ_IV_PTR |
--					       AIRQ_IV_DATA |
--					       AIRQ_IV_CACHELINE |
--					       (!cpu ? AIRQ_IV_ALLOC : 0), NULL);
--		if (!zpci_ibv[cpu])
-+		zpci_dibv[cpu] = airq_iv_create(cache_line_size() * BITS_PER_BYTE,
-+						AIRQ_IV_PTR |
-+						AIRQ_IV_DATA |
-+						AIRQ_IV_CACHELINE |
-+						(!cpu ? AIRQ_IV_ALLOC : 0), NULL);
-+		if (!zpci_dibv[cpu])
- 			goto out_free_dibv;
+ 		nf_csum_update(skb, iphdroff, &hdr->check, tuple, maniptype);
+ 		inet_proto_csum_replace2(&hdr->check, skb, *portptr, newport,
+ 					 false);
++
++		if (lco)
++			skb->ip_summed = CHECKSUM_PARTIAL;
++
+ 		if (!hdr->check)
+ 			hdr->check = CSUM_MANGLED_0;
  	}
- 
-@@ -597,11 +601,11 @@ static int __init zpci_directed_irq_init(void)
- 
- out_free_dibv:
- 	for_each_possible_cpu(cpu) {
--		if (zpci_ibv[cpu])
--			airq_iv_release(zpci_ibv[cpu]);
-+		if (zpci_dibv[cpu])
-+			airq_iv_release(zpci_dibv[cpu]);
- 	}
--	kfree(zpci_ibv);
--	zpci_ibv = NULL;
-+	kfree(zpci_dibv);
-+	zpci_dibv = NULL;
- out_free_sbv:
- 	airq_iv_release(zpci_sbv);
- 	zpci_sbv = NULL;
-@@ -674,10 +678,12 @@ void __init zpci_irq_exit(void)
- 
- 	if (irq_delivery == DIRECTED) {
- 		for_each_possible_cpu(cpu) {
--			airq_iv_release(zpci_ibv[cpu]);
-+			airq_iv_release(zpci_dibv[cpu]);
- 		}
-+		kfree(zpci_dibv);
-+	} else {
-+		kfree(zpci_ibv);
- 	}
--	kfree(zpci_ibv);
- 	if (zpci_sbv)
- 		airq_iv_release(zpci_sbv);
- 	unregister_adapter_interrupt(&zpci_airq);
 -- 
-2.53.0
+2.43.0
+
+
 
