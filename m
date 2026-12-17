@@ -1,55 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797507204;
-	b=Xh/s83tOWgWnjkNB4SAezbnGCXxV+dm9XPqJyHJhvXiqUYhrGZuDF9uyfV0CfSjqIjUC
-	 VPSMBpWSvQAym6+zQt8MnGq79sNqzZjGHHAxfGDgUpgZPxRh707W/p7djAJSrUR1hnSkO
-	 2pYLNd2shhlvoEOC2UlhybSg/W6oDctqjQXrw+eNuymJ4q2KlwfS04geQ+ivMxIgv5VZx
-	 QshQgDvNihnTBnxT+6xaDyyzCkbtlm/35Rzl53stMijH4/AD+ccc8S/7iN6VSeqb8WvtC
-	 0S52E8nJKYieH1Z9ufbz796J7bKG4JRLI+Htemv89yWVUHrj77Mp3unpcLy5QXfmdAw==
+	t=1797507273;
+	b=SrwqWQ1Dv47rmtCdflVzeLn2xovQQBPIi4A4MNAmy52J0c3yjmzMfwZARs2boEP5g3sG
+	 DaWBw6EB51k0UN2qTclZtaalG0FdOzxS1i/XfIVQg+tc8Dl2pAmfnvv6KT7te94LdbxWb
+	 WMdTog733uGZQyLmHB9rDd8MkTyJ60rfpYjgpi1Q/bCWl+B/3SZc0yr8sBk5pPs6Jj99o
+	 wM6Px4ixubh97lvW1u9aVxEVZnPdbs7xgfsrRjCQz4BQRxGcYnC+30/j9DtANlH85nBLv
+	 Q/RQD20F0+a4TCnCFehbb2SEZEePKUC+yQJicf7Y9UF0JRAS3qIIftnWjSS4UkxzmuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797507204;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4IqKiCa0bHbYTc0jZkGrsrWB/f5wmBoCUQTxVpf6ppA=;
-	b=sy/kZHMLP9efkKCUUqfKfEynstQBxeyjRkypmMN/F/DjKK1QvVFHOiTGqSwHJKjaTvaA
-	 NF2TciEOkfv9sx8/RAGGbkOxzB9l6nAFZHJ+kQ0pq9+GXcBK3PTObWNQXyk/FkfuCCQ5w
-	 quQ3uoln/mUmSGD8lijqiyE3wjKUFw4AO83257Gq51b88DDXSVOgdYiGdNGqp12WuLPrV
-	 5dzath6T6r3MG1EaV2MVY4x1PmKjFO7Pi60f7ntGlPEKmuvHqHrERTcs+Jc3nzauIn65B
-	 qLDojv6T5kjRaLeUxQl7O2NAkAwQWNze8ilYaLPEa/zai9qhv8x5ZGggRc+IKm9KZjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797507273;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JhmqNh8yRKzH/gzqAQ6wR1OH3gwPVnjlU0i+R5Fhuyw=;
+	b=twJ6K6JFy+zJhTCPl3yhxQ8uBTPwM737Nze6XEGtYeb+HVLT6yyyf3ZYRNLVDlKkg3+9
+	 6G6ns2dvbL+GmKR9+fz9/qODw7mhf6PQhOjIzvPUqnn52edfxFwbjwcygKSVI70qtIDij
+	 PHFacPkcEG4Cbsu0o7f2c4DficbWB5vp1KxE7P0dajiVH4pxTTI8irJ21Z7fEdhp8b5OI
+	 YpKHtxONTIAv7uIlBvHxTmME9+3+RHfxZj/LA+or5YD7BV6QyP4RpXL8IWENTiWrwJ6Ef
+	 RJe4y+2too+MLpOn+yidulLFrksfVIWjE9Qb6exuiUhS4icyfDEv+n/ccOlo9tyD3zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFXXaFia;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iV58701o;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=U7b7wmuO;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DAE606A329;
-	Thu, 17 Dec 2026 11:33:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BD0606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:34:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91BD0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFXXaFia
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CAEE1F00936;
-	Thu, 17 Dec 2026 11:33:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797507204;
-	bh=4IqKiCa0bHbYTc0jZkGrsrWB/f5wmBoCUQTxVpf6ppA=;
-	h=From:To:Cc:Subject:Date;
-	b=JFXXaFiaKCBlcuufBoM5fraMtrgKIdAGNxqRZ35Ns8zyP25TIXDCnFGdxwfHRi3wo
-	 NKQpkDP+GjXORb60JuazyzklaJ+pGBh0o1ovQrJRcTzz8RUeCBFJRUTIoWzNbifQ5+
-	 9aA6nbz8XUchiBld0qKarExSZSrcZ7pKjyOipDVKSnYlKECWk2Vco6GEFOMrrHS4YM
-	 JIcmw53KbtNXDAAJQK7zXfpx2sBqj15H0ZTfydn51aV0ovum5v3wjDF8d4FjDpB8un
-	 vvacOPelH2s3xgP3NVZClKW3XOWPVr3FwgQ1QMuJ1hhcZMXb4FGa0BmlWdqssqjyte
-	 YzvgfnIelPbeA==
-From: Chao Yu <chao@kernel.org>
-To: jaegeuk@kernel.org
-Cc: linux-f2fs-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Chao Yu <chao@kernel.org>,
-	stable@vger.kernel.org,
-	Hengyu Liang <hengyul@cs.unc.edu>
-Subject: [PATCH] f2fs: fix to drop stale dentries when dirsync checkpoint fails
-Date: Thu, 17 Dec 2026 11:33:19 +0000
-Message-ID: <20261217113318.3637829-2-chao@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+	dkim=pass (1024-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iV58701o;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=U7b7wmuO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797507271;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=JhmqNh8yRKzH/gzqAQ6wR1OH3gwPVnjlU0i+R5Fhuyw=;
+	b=iV58701oXGp93Lhg6G83lwIx0hLG3RpdNqSeqQ02Gcdj9tdYY/u5UTj/B2pPFXJY1vxRHv
+	1PkUVosgqlPZuq1LD9P4h4gshYKgQljn+fXa0NsZPQD6iJbbuKeHKVBT9k6juEBlSiGohV
+	8EcwPT4jT+BXqK1bBHHF24tze+xvM0s=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-622-37Z_UPMyPpiVEtz6B2OXEg-1; Thu, 17 Dec 2026 11:34:29 +0000
+X-MC-Unique: 37Z_UPMyPpiVEtz6B2OXEg-1
+X-Mimecast-MFC-AGG-ID: 37Z_UPMyPpiVEtz6B2OXEg_1797507268
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc23a9d3ddso6869805e9.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 03:34:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797507268; x=1798112068; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JhmqNh8yRKzH/gzqAQ6wR1OH3gwPVnjlU0i+R5Fhuyw=;
+        b=U7b7wmuOwQXXzubghqYchiEL7+Bm5+S3YBqmYA4o1W+znr+e+MGvMIBrJH8o+syuh+
+         1L6yZWbowwNFa/7IR/EFOzOCuGikaOrSQFYNiohZe9kFQeugIAeX/PRzpJZ7SZK4ft1F
+         t0I4NgXKOSR385DqdK2ArGvMsVZ9PDnrL/biOass0dtXCzICFSRDpf3AzIddsDQuT0Ij
+         shmLo6ng0TXylNeksVy43rKztcA9hUeNH6+UjxMM1CEyth73xfyvtlgwTkqvGOpoK26g
+         06C7Y+tYQZ2ffxJ1L0cEM8d+08mzI4xUQUEzKZuNtF1bdzpvAA+h5CuK8SMeTwCsg02B
+         mGXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797507268; x=1798112068;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JhmqNh8yRKzH/gzqAQ6wR1OH3gwPVnjlU0i+R5Fhuyw=;
+        b=q8iRczj3YyeZ/bzNIt4qJhcW+Qt4Xw8aWZO/FzavCA4moMMbA8pFdoLzZtQxxfiI80
+         AowWyrsWq5hdgrZWa43b2D62wD7ugzVfrFsWzXzlx81EOgs2s6rYcusZtE2IjCscmzfx
+         L1a33Bw2lK1rQBTaB+hRZXH+aQ7RF6rBLulyH7BPKEzMzN1ccXqMDWmlQM8l6b4p1wki
+         2ldYfgtUXpwP6Z5WS0HMx6Scmh7ZeohPIpwHo6od1sWivuY1QMe/u1VeyiusW/qd+DHJ
+         oMWFiVmwGthbB6VMndzqAiFMfMvIUb5Hn0zZas0Ru8IKw1jgEPVLqZS/H99FV4o819MD
+         0BHg==
+X-Forwarded-Encrypted: i=1; AL+hErHoVa4YhaklkRnFencAx32ydSQMa994CFNZrTDikqfIRl3ohxcm2UMAmlSUmV+PXd9aI9mRgLQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmAigUF1MYDEC9xPyl4ToUdsmfqAQZOO21XTiiNTPLEab5PXt3
+	bbzgiqPmXAQmHJNEY1/Vy40e2M03dOeJ27A9e10PKvc/Vh9xKQT4oAn6cUS6LRJM1Qit/naZmHq
+	At+qhpDQtAkkaj6y9RtUYF2ZBF4h8GtV6q8CbrPQrMIV9ENP+jv7ka0TK41m9wPaBCQ==
+X-Gm-Gg: AZFdTZcIkJ3+g0Hg9pQQMx77ryuW8eGSE1F1xTBVbzlKBSbM/fuMu9mVPCVJNtVeQV/
+	kaR/rsqN4yXEfN92wRFe6hMk2CTt4ahCzTSPhUk2ca9Cnz8CsZpPtDX/jygAIoyBIFhRK3rvhHd
+	IXzjPK7VJTqHge0Yq0QN35tuJWrJU7JFduZB4U80XyDAWnlNmMGQBph2DbJKb2E416281VOw287
+	no1j6N00ErUvSK0XnZmNRAj3UWK8I3zUHfvW28R2EUmavIQje9pFadzq7afdvEY9ulb1/PMwmy1
+	gMN0LelHHigFSJy9bb0aESGrpeRoZsoEkY6oJghbjuPK+ZOXNBSxkVlVUDlWQlbj3ZoCVtsAfEd
+	WNJpneaJKPIQLUoWpZnXO+LgVP04N6KGtSPISeZza0OoSxQUocxueTOD16sjkv5KUlpJ6ton9vR
+	7kAahPfSKHq/Kwt5qsRyE7BhVIxKIigniPbR928LoMkLpFdwIz5jLI8t8=
+X-Received: by 2002:a05:600c:4686:b0:4bd:9511:486f with SMTP id 5b1f17b1804b1-4bd9e0b406bmr30306325e9.9.1797507268460;
+        Thu, 17 Dec 2026 03:34:28 -0800 (PST)
+X-Received: by 2002:a05:600c:4686:b0:4bd:9511:486f with SMTP id 5b1f17b1804b1-4bd9e0b406bmr30305955e9.9.1797507268092;
+        Thu, 17 Dec 2026 03:34:28 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm98604425e9.4.2026.12.17.03.34.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 03:34:27 -0800 (PST)
+Message-ID: <39644d23-a985-4fbe-8746-51b4380374e5@redhat.com>
+Date: Thu, 17 Dec 2026 12:34:24 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,105 +112,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: re-notify tx_queue_len when a qdisc resize is
+ rolled back
+To: netdev-bot+sashiko@kernel.org, jhs@mojatatu.com
+Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, willemb@google.com, horms@kernel.org, tariqt@nvidia.com,
+ eranbe@nvidia.com, jiri@resnulli.us, adrianox@gmail.com,
+ stable@vger.kernel.org
+References: <CORE-ATNO.v2.r0.20261209023921-1@mojatatu.com>
+ <179714931335.3136.17764672995718412632@kernel.org>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <179714931335.3136.17764672995718412632@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-From: Chao Yu <chao@kernel.org>
+On 12/13/26 09:08, netdev-bot+sashiko@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+> 
+> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+> 
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwork
+> know by including "pw-bot: cr" as a separate line at the end of your reply
+> (one such reply per series is enough).
+> 
+> - [Medium] The rollback notification in `netif_change_tx_queue_len()`
+>    (net/core/dev.c:10237) ignores its return value.
+> - [Low] The re-notification is added on the shared `err_rollback` label
+>    in `netif_change_tx_queue_len()` (net/core/dev.c), so it fires on both…
 
-Since commit dafb84f092a6 ("f2fs: fix to propagate error from
-f2fs_sync_fs()"), unlink, rmdir and rename on a dirsync directory return
-the checkpoint error after the directory has been changed. The VFS takes
-an error to mean that nothing happened, and skips d_delete(), d_move(),
-d_exchange() and S_DEAD, so the dcache no longer matches the directory:
-e.g. a failed rename() leaves new_dentry pointing to the overwritten inode
-whose link count has already been dropped, and a removed directory can
-still get new entries via its cwd/fd.
+I think both the above should be addressed; the `low` one using separate
+rollback labels, and the `mid` one adding the mentioned warn.
 
-Keep returning the error, since the caller asked for a durable change and
-it is not, but unhash the dentries that no longer match the directory, as
-commit d33f89b34aa3 ("f2fs: invalidate dentry cache on failed whiteout
-creation") does for the whiteout error path, so that the next lookup
-rebuilds them from the directory. Use d_drop() rather than d_invalidate()
-so that submounts below a renamed directory survive, and mark a removed
-directory S_DEAD as vfs_rmdir() and vfs_rename() would do.
-
-The create family doesn't need this: the dentry has been instantiated
-already, and the VFS doesn't undo that on error.
-
-Fixes: dafb84f092a6 ("f2fs: fix to propagate error from f2fs_sync_fs()")
-Cc: stable@vger.kernel.org
-Reported-by: Hengyu Liang <hengyul@cs.unc.edu>
-Closes: https://lore.kernel.org/linux-f2fs-devel/20261030091524.292463-1-hengyul@cs.unc.edu
-Signed-off-by: Chao Yu <chao@kernel.org>
----
- fs/f2fs/namei.c | 31 ++++++++++++++++++++++++++++---
- 1 file changed, 28 insertions(+), 3 deletions(-)
-
-diff --git a/fs/f2fs/namei.c b/fs/f2fs/namei.c
-index aaf5d988e08d..a853ffdeebdf 100644
---- a/fs/f2fs/namei.c
-+++ b/fs/f2fs/namei.c
-@@ -624,6 +624,22 @@ static int __do_unlink(struct inode *dir, struct inode *inode,
- 	return err;
- }
- 
-+/*
-+ * The directory has been changed and only the dirsync checkpoint failed.
-+ * The VFS takes the error to mean that nothing happened and skips d_move(),
-+ * d_exchange(), d_delete() and S_DEAD, so unhash the dentries that no longer
-+ * match the directory and let the next lookup rebuild them from it.
-+ */
-+static void f2fs_drop_stale_dentry(struct dentry *dentry, bool removed)
-+{
-+	struct inode *inode = d_inode(dentry);
-+
-+	/* don't allow new entries in a removed directory, as VFS does */
-+	if (removed && inode && S_ISDIR(inode->i_mode))
-+		inode->i_flags |= S_DEAD;
-+	d_drop(dentry);
-+}
-+
- static int f2fs_unlink(struct inode *dir, struct dentry *dentry)
- {
- 	int err;
-@@ -642,8 +658,11 @@ static int f2fs_unlink(struct inode *dir, struct dentry *dentry)
- 	if (IS_ENABLED(CONFIG_UNICODE) && IS_CASEFOLDED(dir))
- 		d_invalidate(dentry);
- 
--	if (IS_DIRSYNC(dir))
-+	if (IS_DIRSYNC(dir)) {
- 		err = f2fs_sync_fs(F2FS_I_SB(dir)->sb, 1);
-+		if (err)
-+			f2fs_drop_stale_dentry(dentry, true);
-+	}
- out:
- 	trace_f2fs_unlink_exit(d_inode(dentry), err);
- 	return err;
-@@ -1152,8 +1171,11 @@ static int f2fs_rename(const struct mnt_idmap *idmap, struct inode *old_dir,
- 
- 	if (IS_DIRSYNC(old_dir) || IS_DIRSYNC(new_dir)) {
- 		err = f2fs_sync_fs(sbi->sb, 1);
--		if (err)
-+		if (err) {
-+			f2fs_drop_stale_dentry(old_dentry, false);
-+			f2fs_drop_stale_dentry(new_dentry, true);
- 			return err;
-+		}
- 	}
- 
- 	f2fs_update_time(sbi, REQ_TIME);
-@@ -1324,8 +1346,11 @@ static int f2fs_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
- 
- 	if (IS_DIRSYNC(old_dir) || IS_DIRSYNC(new_dir)) {
- 		err = f2fs_sync_fs(sbi->sb, 1);
--		if (err)
-+		if (err) {
-+			f2fs_drop_stale_dentry(old_dentry, false);
-+			f2fs_drop_stale_dentry(new_dentry, false);
- 			return err;
-+		}
- 	}
- 
- 	f2fs_update_time(sbi, REQ_TIME);
--- 
-2.49.0
-
+/P
