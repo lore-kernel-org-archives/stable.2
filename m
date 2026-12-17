@@ -1,89 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797496022;
-	b=luC2f2xJRHJpp7nTnsoZYWd8H0E1fLWZrSWbko/+BN9E5cLrUkUrDU2B0cwioDNqNL/A
-	 VRLdm2wvztbzzMklj71Sdb1YAv5Nfczz6TMHDrKPQRDKX274OHMsxv9Q3+17BOUKMvBcY
-	 rDxUUkl3jkuLEeO1ojmor2wKWQnC5TAYyGjYZoMHPtZ8b1HS2RImARW8wrwpSbYTlvef6
-	 iRNTRFMuiJT4cfwklEeqgR5NUFKxeGoGRMYth7e/aQr+rf6AuxBbiRqqPWHUPiaQ7uFHE
-	 y1jH3qqOW4AJjxBp2lxXOsQeA0yIKMymjoy1cBFtBMQ/GQcdLnsjmhYCyTZjWJPy8dQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496022;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Nmev2VhNT+zQTcJbRQrHOJOKPCMlt0nzj/fJGMPyrl4=;
-	b=2ZzTg2c12LERUtx4ZJaEY8o8r5JVDvvJAgdnOply0fNaHHmNURfsnBd/TowS5PsWVhHh
-	 BjnagUd3AQOlKXPSUXPSF5P6IBLdkcUhCgrCsWkmyLsOQ6L02upC81TpRXdU6ZutKvuDB
-	 vGapGY7LHQb+2gUM4taXxkNmmStigmvzE7h2iEbI8o5sRfMnQbF7WAPAbJYoJVoP8iFqU
-	 Yh8P3wsw5WUE2h2pu6fRX51p+kxrQeeItI5cBR782dLkr7e2vWZlcr/1fESxium1spTT3
-	 tp7xSSPYcJtOEfShDUQL1bPGlO442F4Y0lVLo1Honp54aKAGjcyBXB2Hm5Q/Umcx5Ag==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NUtgxzbv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65A99606A332;
-	Thu, 17 Dec 2026 08:27:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NUtgxzbv
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797496022;
-	b=R/6VGMv1lVhr3N6JKkVrpn2CvWZzkqI6+8y1B22UGfpWw4i4RlrVnkrC4LcukXjMPXWg
-	 klRrioZPNq/NEcHQbBHaMqKUP/7Hw4dY/jaq6F+JhdIeFGm7eytvDtXWs9Lcv3u/dEy4q
-	 2JjscXUBHc4X6MkNDCrBuoauBXAjLG01BIM0KzvK/mzvAAyLma9ABXgOiU1yFkMKtGxqX
-	 3r8yK6JKe6R6FqfHQQhRFcnAd/4+309ePgKDZh4QWQoP74tkZKsSNsoo1XxWG7+1uC10F
-	 pc4yoSJd+CE19WuGXPSZ/d07pnms4mqXr+nhU3GjkgiINxoVwsL2Dpt/TbWd6bjLh5g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797496022;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=Nmev2VhNT+zQTcJbRQrHOJOKPCMlt0nzj/fJGMPyrl4=;
-	b=v4Y13WzbW1P3Y0xAvLVKJ00lxWQqAD5cU1lLYpQoD0mnQ/m4rMrauL9Zfg/2b6yKOS5L
-	 cHSb8FKKDm+6ZMqmjqY1P+GXKzBeZxynkUM1CB/kt79u/HKzgwp+WLh8TE1+XnrSHj2xq
-	 7Ea3LoRaYA7bXgv7W4GH26Ar6BfAu1mp5XYrCFSFN/mgocSCEUNDzh7yAJbxe9X3YZWOA
-	 oF72fpb8Jh7a7sqw8nqmv5rABO1VD7CxN1g3HbpRhQF5qe/jbvBPr/sIRduDEHP41gEbc
-	 nSjrWp7BUo74Fpz/Tyz/Yfy6XJSAEAnmAIUMTNAWVFoGADcZoTfqNoxxvOKHtH95h7A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797496224;
+	b=SrjuBUcNj/mo+T5XEFxLmV9XilzHAbv7K8hjyHQMLcQJC+g0AlEHdEpRnLzMO5JF6EVp
+	 0vZ2GPzAtk1DCFXF6M5wgwFUciyJvHhA8cOv3FQJCKBg/wMaz6R8snfbB1SfVZg3KF244
+	 4/f5p8c4yBczJFmtF1G86F1gOhZQRSnp9eBszAYpIVUQKS2BmyMsEY29AVjpFMoNv9mKb
+	 H3ie1hF7XWK9KYJeJ3Hlm0Y+eccKrGiCfuWV1IpYH43edDfgS79gNvTLShcRcqMjg7AbE
+	 vhQWZ0XUzbljlwSjNrkjXbAOTqQuAfGXY87oT0P3dF3PIF5Q0yJfaRszej5rZflEGjg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496224;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=KbVyjZVb/cXTRtpl9sVPJ+N2aPhXnO/w0+hDzZ0C4s8=;
+	b=AOzxqxRBi5IMuUKg0HLbb7NMOTknVdd0shUeAcOInDhK1EbNDP3RrTYrk2hxql1FI1dp
+	 ++HD/6sx4Qx9PpJwkUDlIQvkc3bVqNw1//2ABl2k++bZlmuUzlouvnZMlOOQOOC2YP2pB
+	 TNeWbVRx3Z8umIdX7rH/IQoI6uFVC6nbNiu4oGHgZLrFne2Gom2F2J9JfZulKtpXlM3pC
+	 GV5C+QMRzEDRM9ZT1co/X/DK2BTtzP8bPGuBI3DPay+d5MXNQzd1Pcqn5wAbeKfmdiZs+
+	 s/pm7+w/JrluEZhCBYC7JPi1AAQ+PhyytuDo/WTcRt1WmfrIqnV/vofLKbetCrCj4gA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=h0szk4tb;
+	arc=none smtp.remote-ip=209.85.160.170
+Received: from mail-qt1-f170.google.com (mail-qt1-f170.google.com [209.85.160.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A9A951F01565;
-	Thu, 17 Dec 2026 08:27:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797496022;
-	bh=Nmev2VhNT+zQTcJbRQrHOJOKPCMlt0nzj/fJGMPyrl4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=NUtgxzbvvDHajDZw401/fTnediQaP/nY1qMuwKfaH8gqecMLidoH5EEPwNBewLr5d
-	 LBdC0I5vIRzqO2nBdMO92E5XxFe44DBuSMsUBLU/ernM/qDXBXpQP+fC7pk7iuDJA3
-	 u+wcvaDYnXGh4mwG0+jXGenjs6eAFo1WlvPbWLnpD98Qdb7G0ht6feiT3h4zr9bGoZ
-	 pr8OuzLgVEBGA4tEPC2pUWcKA7xKVI2MB12dKyDaxB6Hmf6gkbNHJtDl+Oju1blo3s
-	 bkPpDorkvrEFWidyjfl+ePJCQpdXyKvi72Z/sBONzNqHDPMf4efTWCVYqRKalOEK82
-	 ujwhffV9dbVDQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3365F54B27;
-	Thu, 17 Dec 2026 08:27:01 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: Alasdair Kergon <agk@redhat.com>, Mike Snitzer <snitzer@kernel.org>, 
- Mikulas Patocka <mpatocka@redhat.com>, 
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: dm-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-Subject: [PATCH v3 2/2] dm-integrity: reject dirty bitmap and skip journal
- replay in inline mode
-Date: Thu, 17 Dec 2026 16:26:58 +0800
-Message-ID: <20261217082656.470-3-luob87709@gmail.com>
-In-Reply-To: <20261217082656.470-1-luob87709@gmail.com>
-References: <20261217082656.470-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2740606A334
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 08:30:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2740606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=h0szk4tb
+Received: by mail-qt1-f170.google.com with SMTP id d75a77b69052e-560211b9935so5832771cf.2
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 00:30:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797496222; x=1798101022; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=KbVyjZVb/cXTRtpl9sVPJ+N2aPhXnO/w0+hDzZ0C4s8=;
+        b=h0szk4tbAeEGDOobAIBHf/Gw97ZSWevAWGDbgGrk3GqhwHQjyQak+UTYYiyOgdOTNc
+         z2lKTBIqdgrin/7y9mv8g98FPx5gSuAm2f+lG6f4VqfaN7gFBRqHryWV4SwhuKaOMTh2
+         1ZotOm6zec9ToUWiIlucMvccqqO3JxW+Mg6bC1tkjtZ5xwp0hNVn9CCc40xEdDRUfpmv
+         SkVDlEuOiKpid7/MagvExRBqzq0IeKmc3dEjGE6goE7Zqh1IqQDG4U8KzIOawAK5giCb
+         w4IONg6/8XGNaj5LyLChVZrseJrjr9htIl4/WStsmJ0hWcVXfznj4/0+Ai4uG3fryvQC
+         s+eA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797496222; x=1798101022;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KbVyjZVb/cXTRtpl9sVPJ+N2aPhXnO/w0+hDzZ0C4s8=;
+        b=1s7OyjYN1k6AGRj8/48UWuo7I8K1x6PDmfvCYWo2PYDV9KrsJRPzp4Yc8cvZBRtnXx
+         hWO7N/GVV63pDbaVh6XlSGWL1WRLPoanoWI5DOsttX6UGbUZtvPtsR4poRqP9jBF5uh1
+         mgsyb4VpMKlQ9FjxKJJ9l6kg0CmqP0B2UuvSewFH8U0Yz+bEac5/LxeAbAgeqSk4Y3Bx
+         XhEcQwwvamFyPMT900bWccB80XlL++Py3vD3KsjPVT5jlgxWMTWxMaX0Y8IYulM+zOdG
+         ikfJ5wWTM00XbdH1LAa5Y1QiW1UbaO2uUu/W2NhVOcBqx1DRmkFa3eJ/yEtqF8eAH40B
+         Dmhg==
+X-Forwarded-Encrypted: i=1; AL+hErH4aNeRG0tjN1sFS7w9p0GjuHeHqF3HiUe4e7af4VoVIf7ut3BiVzaVWp5/jdx3R7HnJUmfVCQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uED+s7rF8FJNdmuKEwS+fSzrubx2+Ql3AHa5+RacSjgHm0hihZx
+	tT7jVcaujMhjjk0SVOfNdNS/7jSbJ4Z7zCZGqZrKjTIwVpC96FM1fFemJulP6BrXAEQ=
+X-Gm-Gg: AZFdTZcyk8/D/YvMd1sXMbzfsMI4dV1A8uh4ZPfJFpkCQHcJPur35YSSxHiP6hw9EMT
+	cLHHFbh+2DmpiyqjPKUcP76sTXhZznkOURMuURK4zPIov/EdLjNoBSZk+cKtQ7dfjqJYiyHCk4f
+	lZvU+xyMSdJ+8u9HsqxZPSf5zYAOvOQwp1pS74YRDRrE58ICVOY55Av00/5jSKKgzf2xkbx2r8G
+	4yIBvSdzQc3j6mCCqe1PsG5g5JMcRcK2BzS9fZwEsusDzJE1zEqEaoYoViYiVJSTnIgO+IZ7zbH
+	VLWbVeOwBhpJrKm7GKu5B7+jJthUTwWayJHxGZ987iLjvprr/0rrOboXameMqQjhAXtpci9OjCp
+	3SiE1sxzcIK0s+hSFrSbhevuuQ/WjnXJtt7yvKOgg4esuaIEIVTY7tMaixkxNQJeqwWe3sKmOLg
+	yucR1BWC7xT4/n796qlRWe+Z+h/bs+Qs+zk6AFMpSjhHD+eByGusxOWQKAaqdAfZMz6kAJX1Zq/
+	t7zcNpnL4Elo5chpWQ8//7UWjUZVP94pxtbgHE8/9lY5GK64Rxlw464eiCDXk/KQ5c8ueIbLD3k
+	f7wMSeLMBsPSsDM1W1YtvltraANQUfsw3p9XydKH9vNCJ1ndHjlG9lC1xDkO0VVe3G3NLo9HBuy
+	itbsqRHn/Myq5dxItIUHOoCA7R/s=
+X-Received: by 2002:a05:622a:313:b0:560:3e17:2d50 with SMTP id d75a77b69052e-560508e93edmr13182151cf.2.1797496221608;
+        Thu, 17 Dec 2026 00:30:21 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243584536esm38513086d6.38.2026.12.17.00.30.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 00:30:21 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,101 +89,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797496016; l=3282;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=hKt/X/sqOFAjQLqr+JjsAtPaENFVAYQeNssxgrp/+WQ=;
- b=G74h5IVz1uAoekSlCAYBOGwvQ9Sc0ghbGZ5vpOvyam/Nk6TLUoJ7DloMB+H4pwdCAv+8fFBuo
- G988kWVJsRQDEstSFJejWhqpZkqasIHiGcbbRTrJxbvUtjqwS7SbMnp
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 12/28] mm/gup: fail memfd_pin_folios() if folios
+ overlap
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+ Gregory Price <gourry@gourry.net>, 
+ Ying Huang <ying.huang@linux.alibaba.com>, 
+ Alistair Popple <apopple@nvidia.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>, 
+ Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>, 
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>, 
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>, 
+ Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>, 
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>, 
+ Naman Jain <namjain@linux.microsoft.com>, 
+ Michael Kelley <mhklinux@outlook.com>, 
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>, 
+ Gerd Hoffmann <kraxel@redhat.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Anshuman Khandual <anshuman.khandual@arm.com>, 
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>, 
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>, 
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org, 
+ linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>, 
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
+ Chris Mason <mason@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <20261216-fixes_core_4-v1-12-294d43c772ab@kernel.org>
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-12-294d43c772ab@kernel.org>
+Date: Thu, 17 Dec 2026 03:30:20 -0500
+Message-Id: <179749622008.2329398.9076644073235406422.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-From: Bin Luo <luob87709@gmail.com>
+On 2026-12-16 21:03 +0100, David Hildenbrand (Arm) wrote:
+> memfd_pin_folios() returns contiguous folios: each folio starts where
+> the previous one ended. Existing callers (udmabuf and iommufd) require
+> that we neither return holes nor overlaps.
+> 
+> However, a racing truncation (e.g., hole punching) can remove folios we
+> already pinned from the page cache, and a large folio can fill these
+> holes. If we then also pin that large folio, we return overlapping
+> folios.
+> 
 
-In inline mode ('I'), dm_integrity_ctr() skips create_journal() and leaves
-ic->journal as NULL with ic->journal_sections == 0, while
-ic->n_bitmap_blocks is still non-zero and ic->journal_section_sectors is
-JOURNAL_BLOCK_SECTORS.
+this hurt to read
 
-However, neither dm_integrity_ctr() nor superblock_changed() rejects
-SB_FLAG_DIRTY_BITMAP in inline mode.  If a superblock has
-SB_FLAG_DIRTY_BITMAP set (either at constructor time or modified while the
-device is suspended), dm_integrity_resume() calls rw_journal_sectors() to
-read the bitmap into ic->journal (NULL), causing an immediate NULL pointer
-dereference:
+> Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 
-  KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
-  RIP: 0010:list_get_page+0x74/0x1a0
-  Call Trace:
-   rw_journal_sectors+0x249/0x580
-   dm_integrity_resume+0x60a/0x2040
+Otherwise, i was able to reproduce this with some targeted kprobe
+nonsense that shows it's possible - though not easy.
 
-In addition, when SB_FLAG_DIRTY_BITMAP is clear, dm_integrity_resume()
-calls replay_journal(), which only skips recovery mode ('R') and not
-inline mode ('I').  If dm_integrity_failed(ic) is set (e.g. after a
-superblock read error), replay_journal() jumps to clear_journal and calls
-init_journal(ic, s, 1, erase_seq), which accesses ic->journal[0] (NULL).
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
-Reject SB_FLAG_DIRTY_BITMAP in dm_integrity_ctr() for inline mode, treat
-SB_FLAG_DIRTY_BITMAP as immutable in superblock_changed() for inline mode,
-and return early from replay_journal() when ic->mode == 'I'.
-
-Fixes: fb0987682c62 ("dm-integrity: introduce the Inline mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/md/dm-integrity.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/md/dm-integrity.c b/drivers/md/dm-integrity.c
-index 09e98e5..cc8b682 100644
---- a/drivers/md/dm-integrity.c
-+++ b/drivers/md/dm-integrity.c
-@@ -3636,7 +3636,7 @@ static void replay_journal(struct dm_integrity_c *ic)
- 	bool journal_empty;
- 	unsigned char unused, last_used, want_commit_seq;
- 
--	if (ic->mode == 'R')
-+	if (ic->mode == 'R' || ic->mode == 'I')
- 		return;
- 
- 	if (ic->journal_uptodate)
-@@ -3879,10 +3879,13 @@ static void dm_integrity_postsuspend(struct dm_target *ti)
-  */
- static bool superblock_changed(struct dm_integrity_c *ic)
- {
--	const __le32 immutable_flags = cpu_to_le32(SB_FLAG_HAVE_JOURNAL_MAC |
--						   SB_FLAG_FIXED_PADDING |
--						   SB_FLAG_FIXED_HMAC |
--						   SB_FLAG_INLINE);
-+	__le32 immutable_flags = cpu_to_le32(SB_FLAG_HAVE_JOURNAL_MAC |
-+					     SB_FLAG_FIXED_PADDING |
-+					     SB_FLAG_FIXED_HMAC |
-+					     SB_FLAG_INLINE);
-+
-+	if (ic->mode == 'I')
-+		immutable_flags |= cpu_to_le32(SB_FLAG_DIRTY_BITMAP);
- 
- 	return memcmp(ic->sb->magic, ic->sb_copy->magic, sizeof(ic->sb->magic)) != 0 ||
- 	       ic->sb->log2_interleave_sectors != ic->sb_copy->log2_interleave_sectors ||
-@@ -5291,6 +5294,11 @@ static int dm_integrity_ctr(struct dm_target *ti, unsigned int argc, char **argv
- 			ti->error = "Corrupted superblock, journal_sections is not 0";
- 			goto bad;
- 		}
-+		if (ic->sb->flags & cpu_to_le32(SB_FLAG_DIRTY_BITMAP)) {
-+			r = -EINVAL;
-+			ti->error = "Corrupted superblock, dirty bitmap not allowed in inline mode";
-+			goto bad;
-+		}
- 	}
- 	/* make sure that ti->max_io_len doesn't overflow */
- 	if (!ic->meta_dev) {
 -- 
-2.43.0
-
-
-
+Gregory Price (Meta) <gourry@gourry.net>
