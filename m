@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516123;
-	b=pkkN8kn9v5qzEggc4SOte+0C162ZQya8HvzssT5V7Q2xQLBAgysb7/rg2hdblwV5TJAM
-	 rnODgcxt48ypPIL647OT1SqdFHz2ACJ/MFujjrlz1Xz/6ZS0+a6lb9i3dK+8W0vW4uTMJ
-	 ibJSXrVTiGAhkdvwnZWqIGjEIWqxXZxfQQLtbRmyX+1Yuf8uK/DM9cjKZo+xFT6/a1W/9
-	 LiMtKuhO99g2LfFhMqw++TWJOVAVsjiP0YUumIBUgoBXAVrWLnlyAXFtZrJ8k2eCqPPTk
-	 /DX67AY2ZHz0rGK174lv3c7V/2zCJZhwNJqbl95E3PBE/vvSh1vBSKQqkNgGqpP+wjg==
+	t=1797516290;
+	b=vvWB9dr2X3mjuibB2rwXJLvR/aSpbfoGOMYV3nA1OwFwvWH+G0WKtxq24aGwlmYrrXTI
+	 j67brEauaE0jNs0WmB8pMnjosnooD2RKLwRG1rWXiMpGTwGJXPJfj7ORpZyaNyVjAWKVm
+	 vnK+yBCgoy0ahko8JgpuqnT8dLVWd6BAEuON/4p/Ey8n8P3hgCYNFmSfIAfnagjJPVRzL
+	 1WplriVnxsWcUdlfDt5rVQHynXA6ozXs8z81aFDVHXTSn3/Bj9BYVUED63z6sI5rgCfFi
+	 X6K6Kpx77dnld/4dQQUaASNmSNHoZxcIzRAJlfOATeCgzjBlm/FkkSjsxAII1lLmlxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516123;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WwIJj14Ih9hioFGeAjzreIOcYTs5WQipdHVWnsd6l5Q=;
-	b=St4JjQ/oirGSMDDkXF0nue/DlpSTPTOfOf8RJSFCtwawILmVNxoSVz824vr1yerR1qQc
-	 LDt6uPt+IQK1W8lVYVgbCbJccYdXeagg+SFAwNkMtqSSvbyW8479yWwVL+gcEYIuOMtan
-	 KpZA2qNips0pgL1ue8BANL1yZqmmTxuOMGjz3WTLE3yO02Firuabn8hiREaorsqEpEVrg
-	 FLYboHi4Zzqw/LRLzLjYYGQL6sk/4uUAKTTRgN4LbrWQC5ouYmYVQeeoquhpeuoRvuddF
-	 dDFwPlr9cCTRisR3RoBpESrhRcPd+Q3jG707vJsofcamDve9VUydbAzrSa7VW58FGBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516290;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rJ2l5wdyRzlrAEE/nzITrbrFudq/l57/RjaJyU20llU=;
+	b=wP5Wp/6Dey8Bn/gbHFmRQ7cRqQcVWzQDpcF4wQWVjUmOy+mc+WcCwWGNbSGMaT5DsM7y
+	 VAvl4W012zY01V+JsvYx3KefAerFNOVTU1PlydhUkpdOrdxzewsPPqTHg4bukFE1SEZ0I
+	 GWC3dcVbQtKw/uNkpRwQikAEUhxPd6naXaIwZ+AG9PdKR46NfVuPZCVW7I4Oc3xQVsU+v
+	 qB9saTpmiGV/FRcB6SFpgheK7LIT6aPoZ+eK/8rPJyzV79fmFt5QM8uyfV1MK8bN8+A0s
+	 AE1QS6sP7MsJJXh16NnV9K4RTFrRcXwitlMVG3kYz3au1HiLfPM9Dc1x9qeikThPYyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANAL7gP4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="hBvYE/sv";
+	arc=none smtp.remote-ip=209.85.216.51
+Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF0F3606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:02:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0318C606A32F
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:04:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0318C606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANAL7gP4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 119FB1F01564;
-	Thu, 17 Dec 2026 14:02:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516123;
-	bh=WwIJj14Ih9hioFGeAjzreIOcYTs5WQipdHVWnsd6l5Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ANAL7gP4I8JTNMkjpfu4kHYZraGETIko0ua08mK0jz3HDMYOEEIRn26QfAu20BEtO
-	 +MIzDmujiilY2MCWpMer+4gMOJ/31Yo2WhtZRFLBsBqMmdKXJP3LahezQAku2slzml
-	 eX6pQp1zpkbjjwEspIzDws80WKe7GOzl8ifuhoRyAeyfogqdfYHrvgkXF/AJupZi3E
-	 h1XuKjZU2aiWl1yJUu4j+izpGfjCzhWsYgUQ+pgiydOiwNMH7zgwvYmP5F4gmePxzH
-	 x4umZYrzVZyTuvQ8sUPJ2o+78BGrocnYRYQtrJJ66Qf93jKzTVRooZJ7I09+l6wl1l
-	 MU8k3cQnawCGg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Lee Jones <lee@kernel.org>,
-	David Heidelberg <david@ixit.cz>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y 2/2] Input: stmfts - fix i2c_smbus_read_i2c_block_data() check in status sysfs
-Date: Thu, 17 Dec 2026 09:02:01 -0500
-Message-ID: <20261217140150.2879774-2-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217140150.2879774-1-sashal@kernel.org>
-References: <2026121627-autistic-flagship-8a0c@gregkh>
- <20261217140150.2879774-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hBvYE/sv
+Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso392540a91.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 06:04:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797516289; x=1798121089; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rJ2l5wdyRzlrAEE/nzITrbrFudq/l57/RjaJyU20llU=;
+        b=hBvYE/svQQeehfn5HRI0kqoghmGY1KQACxjU+qLNpW9FwJuYbOFfKlx/x9nTeN8+js
+         NqGfc+c0xL4Qiq5eszWYHz+F7MsFA5/0/2bDoC5vd8mcqgLE6NAibYkO9DYBOAsqpzJf
+         F31XxKOUTI34jx7DPfQ7FJHsjI8yA3pue7pfdwyK0v3DRHHOJowcGdlHi600Y7Yj5ehk
+         t9lNoTwEgHfblV18Cv9S8vIG0KVxOW4mlgXVqePEdbBp5GVOgbUgf8JhF5BeYsyXG/sv
+         0Vovi9v86KGGWUnxqdVBwFswDhS7I7eTaEZ83SyQ7HEY1nDzL6UCdlrMaNEXribTbBkM
+         ak4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797516289; x=1798121089;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rJ2l5wdyRzlrAEE/nzITrbrFudq/l57/RjaJyU20llU=;
+        b=D1VfJU/NfawwQTG6PU8SuSTHqWciG55fniTFs/E+N7jLpNFSKPT/+MFRPIdF1XwbOL
+         qe2g1P6AwRSwNEK1apzhNHNyQImNF0szI+KEF/C0OTPODKHma52mzXz2DnJvaqwb1nYl
+         D24XH5n2VXSaZc8LbzQxabyeENq+xNt6wdUEpU7zSrxUgJyaXlM3eKIE/hc0Az1Bkj0w
+         8pXe+MtvWpOX85LHRUXmUuB8/KDsZAC0US7oqinPGxa2MdoJ/DCgRnSFWE3Jxva+fT2p
+         4KcxqvS3p2gkM4xg/SCJ1gl3SIeAXvcJRHX7gRP2ZXtWCDS1agGx2I9yLTS0jWkstRYw
+         meag==
+X-Forwarded-Encrypted: i=1; AL+hErGq+9TBGhBLD46KsTOovuTkMfClhCo4b3O1TZCXg6UXY4UHYtTqJIrf5q48HsDwuvSc0qwO62g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGv1t8qw2cr+vaohGnVFldkS9s0cWe+eHZ6GI/UW+W/SnqUVRsb
+	+ou9ssTUD7WTOOHkcl8pYScoKpxIMLxlVTajRaYVle+IjUf/sNMfz+KT
+X-Gm-Gg: AZFdTZesoPx4UjxOLBrbQdV+/ljFK2rRdgFUsEb1uyLE8fomWU+kPqLhoAAi/6HWU7i
+	gERqGx888yvKXQqjHyZUydhpM9yZ5J6AMbu5NHYG/k5ifhwzpAHAiiKRIwddu+dGJcamKsKSDXl
+	p0wv1csdR7ejAeRCyBBnemqDIf2tFICIkdEBqSQYgeaXThbjKjR4pQSp1/tIdhDI6Yp72OobLxP
+	yVphOXivCCu9jcqP8023CTmA0OM6hYzhsnbhIapoBDPRERE9QMU9q1Cj/CKED5Y9S2G2/dcrTuf
+	TRcfw6+xR5Iz6dJpwOKLlGxG0Gz2j3RVdeZh+J02cfKMePnNmfR2+RxatgVwNI1kCfPTT1ZlqaR
+	I7ukMX+t/sYzG3M0qQzZd5B/nafMe61nniR61BmPqRgBZ8qeUlaNqbkjbwOBXpuewnq1ffP0ee8
+	Arz3tDRB5vlcGZNhCTuMfdf5jJ7sxCwOISwpjxI/KwcDR/uNI82n80D1iIld18HbGGn8bfNM8A3
+	Bld0XbL11PUzoMt6b3ANGvYotX571hTWkFMDR/kc2m1IVwbZB3DG8lXjuLwcQf+puWePhxPiwVX
+	SfhgtnOambGLwQqNYAwLnTxcMJ8oH7et7vGcDBFQ51zr8SIEPRHJCHbkuGJnfA==
+X-Received: by 2002:a17:90b:4ac2:b0:3b0:91ce:672e with SMTP id 98e67ed59e1d1-3b97012f2dfmr1722338a91.17.1797516289248;
+        Thu, 17 Dec 2026 06:04:49 -0800 (PST)
+Received: from vineet-kernel.. ([106.51.245.14])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef72f71456sm8435291b3a.0.2026.12.17.06.04.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 06:04:48 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: linux-usb@vger.kernel.org,
+	stable@vger.kernel.org,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: Re: [PATCH] usb: misc: cytherm: check the length of replies before using them
+Date: Thu, 17 Dec 2026 14:04:23 +0000
+Message-ID: <20261217140423.171408-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <2026121437-giddy-blinked-79c9@gregkh>
+References: <20261213105451.241517-1-vineet789thakran@gmail.com> <2026121437-giddy-blinked-79c9@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,49 +100,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Lee Jones <lee@kernel.org>
+On Mon, Dec 14, 2026 at 03:08:39PM +0100, Greg KH wrote:
+> This can be made a lot simpler if you let vendor_comand() call
+> usb_control_msg_recv(), right?
 
-[ Upstream commit 82ebdcc2716d4d21acdc61fbe76bd3368f645148 ]
+It would be simpler, but I'm worried that it could break real devices.
+usb_control_msg_recv() fails unless all 8 bytes arrive, while the driver
+only uses the second one. I don't have the hardware, so I don't know how
+many bytes it really sends.
 
-i2c_smbus_read_i2c_block_data() returns the positive byte count on
-success or a negative error code on failure.  stmfts_sysfs_read_status()
-checks if (err) and returns err directly, so a normal 4-byte read
-returns 4 without formatting buf (exposing unpopulated sysfs buffer
-bytes), while a 0-byte read formats uninitialised stack memory.
+This patch accepts any reply that contains the byte the driver uses.
+cypress_cy7c63 does the same check.
 
-Return negative errors immediately and require sizeof(status) bytes to
-be read, matching stmfts_read_system_info().
+I tested both in QEMU with an emulated device, reading temp, button,
+port0 and port1:
 
-Fixes: 78bcac7b2ae1 ("Input: add support for the STMicroelectronics FingerTip touchscreen")
-Closes: https://sashiko.dev/#/bug/linux-bd87edf0-6f79-4318-8780-d69205787e7d
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Reviewed-by: David Heidelberg <david@ixit.cz>
-Link: https://patch.msgid.link/20261127201050.3532488-6-lee@kernel.org
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/input/touchscreen/stmfts.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+  reply     unpatched      this patch    usb_control_msg_recv()
+  0 bytes   heap garbage   -EIO          -EREMOTEIO
+  2 bytes   works          works         -EREMOTEIO
+  8 bytes   works          works         works
 
-diff --git a/drivers/input/touchscreen/stmfts.c b/drivers/input/touchscreen/stmfts.c
-index 6b8cd83e875f3..6157d213dd339 100644
---- a/drivers/input/touchscreen/stmfts.c
-+++ b/drivers/input/touchscreen/stmfts.c
-@@ -454,9 +454,12 @@ static ssize_t stmfts_sysfs_read_status(struct device *dev,
- 
- 	err = i2c_smbus_read_i2c_block_data(sdata->client, STMFTS_READ_STATUS,
- 					    sizeof(status), status);
--	if (err)
-+	if (err < 0)
- 		return err;
- 
-+	if (err != sizeof(status))
-+		return -EIO;
-+
- 	return sysfs_emit(buf, "%#02x\n", status[0]);
- }
- 
--- 
-2.53.0
+Is it OK to keep the patch as it is, or do you still prefer
+usb_control_msg_recv()?
 
+Thanks,
+Vineet
