@@ -1,57 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536516;
-	b=1YOVxD+qssNR798NCYuYz7E1gwWx0CNW1NwGk+lbDMOkcJO5g6mrEKsMtr+mYg/ejaOr
-	 0Qrwt6//3bduavtxt6NMxHYX7qIs3RRZ8iPAcCQEa97A59FWKkdh6sgTVgQtWrxvcoz1r
-	 RU3IspXLrafmsfw9T0zPA8v9uu3Jeia9IQB36i6peXSYyLHk/ZKIYOYOHe08B1EKuuyK7
-	 31DkZ1G3VpZ0uvTnfd5ySQTCKQRp4V7xzAw4reo0ZU/8dK1P/yH9e0+dDQD4ooluqqTbv
-	 rGEcEXNH+ARfIggifnV/o7/g3tX2juYzN8Dul4WKdHEqkvWbgurEQMkIMH+PRU89VeQ==
+	t=1797536729;
+	b=VmbQQmKxGQnBJ1Uq7Nv3QqyYKMEo31IglNA8JD9knOb7Sgx/XldOWp7/k/ZNTa418nal
+	 dGpzgY2/WYj4x1mEUhSyJUFEurOJmC3zDLTrKtNB/415x8kAMDalntzh7pEjDAhd2I+pl
+	 mwmfAd4pyakixLUsZrYQv1uK5YpKy3S4sX5FaXwfYWjuKtMVwc1ww8xbO+J8aOH+ZY0lU
+	 T2WeZV1CUdItL5u03HpVJB6Kq6vXbVxxuh5dhfZAiOt1BfvUIsX/rYZPp2uPXAL8liUb+
+	 iZDtofKwmHyKKByqkGf/csFjPmGjGmrAOpbFsWy6kdCFGDXT2DR1lJHWTar6Rsve7tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536516;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IUATz1dkewo7k8QuAexmnFOiWQz2dmRGvGbxklion2s=;
-	b=meCrNnNJ7uGDP2kTueljYW9DbTN4Xi6BltPuErTuLIGtMpjZm4G3nO/MYTB/EzZ6I0xM
-	 jfPcaRiTWO87RPvyWB1zBsRBvsduNUhN7pupe33XX9ad9fph1OdNMrvhW2bVz77BHWpua
-	 KadoKzrTiK/l4UMGiKzM+XNrTqkRmNogeyQtJx6vaindGbw0MwJG26uJivBOon/Hyg/eD
-	 DTwb+SxRJClNVmsyAS+eRw4WN0/mRmEhjHLJ9W/sLFA2poZ8K1WNVtSjaQhGrleEL8uXQ
-	 xYENdiwJWIzWUfVwGr7Zdx1h/z0FMNXYU+KoUtfaFlcd5AqCbNZG3c6UFW+UmXgPjCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536729;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=TIC5m7u1QBDfFKD+T5b8uTwDBUDu6DtGIaqBJgWsNV8=;
+	b=WN9kkkuIr2UCgZYMRbIiEuch3b+B7e39E7oEteECQdk+9yaQTPE9N7snqTsqccWLsjto
+	 Tdo/6l6B0M6yH/xmj8oNEBPk9IDk8yTRJWxpVK531fx4T0+CnEj0m4bLjFRP9xB8tPIsV
+	 kyvOjmkgIAnxIMVmUMtaswrkrlSx5uJaFWPeyCCXkIHPLEFl5WXjV3bP9LwGNlqDT1f2e
+	 G2HMmgRh8XHoxyQVqczntQfgWxt3gMaSM3tsWezbG69LpQj0fTs9fMKfbQ5iwBS/iHO+g
+	 GXxKUwUN5WAJsyoz4lTA09EP2r0lA/Wpl9YzhaeFVcU3q20YOnqZ/yp07XqfpZNAFqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euXcXzU4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NP6Xj6AC;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC623606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:41:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCD4606A32E
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:45:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFCD4606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euXcXzU4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1649B1F000D9;
-	Thu, 17 Dec 2026 19:41:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797536516;
-	bh=IUATz1dkewo7k8QuAexmnFOiWQz2dmRGvGbxklion2s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=euXcXzU477sRkIPLwq7M31+olDHzoEScbEx8EBa7hw6vZwxkfKlB73McQrn3lUTyN
-	 ehlQpzBEdwPy3ZUuY275lm8QBC/1YgDw9sMyiaEVEIHhQuH6uawWsVhtcGyHVBipYQ
-	 OFYDRg1hNBdCLTKT/hpmoOQVfAfrFnoVoLX8MB2iyimX0w73xJ8XjKAVy90Son2eki
-	 c3ccbQrDHVAltTqDO38o41SlDDukaPsIlM/t6IycHuwKqkwEZzUUZVCt5L/WZORIk/
-	 T5MWasVySG8C9QH5wp4h8j2Y40FYXD2ctpgMFuto/fGbtUkKZO44YNLR3W4rqO3P8t
-	 ALLipdn/0ciRA==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Yiming Qian <yimingqian591@gmail.com>,
-	Geliang Tang <geliang@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] mptcp: pm: kernel: c-flag: keep local_addr_used in sync
-Date: Thu, 17 Dec 2026 14:41:54 -0500
-Message-ID: <20261217194134.3919469-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121617-flammable-subzero-e529@gregkh>
-References: <2026121617-flammable-subzero-e529@gregkh>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NP6Xj6AC
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-89d6bd67045so551532b3a.0
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:45:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797536728; x=1798141528; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=TIC5m7u1QBDfFKD+T5b8uTwDBUDu6DtGIaqBJgWsNV8=;
+        b=NP6Xj6ACbfpDJzKBv40qRPjSIyXRu4rNWAkgpnEmfWgUywk6/+ljWP0u1A7d1xLUjm
+         RvfBRJMvTkfeA/EEaBnXTuTG+/z2OApMAyZ63m10bvQlhNn1V6VXiU4oLmzInMRW7P92
+         4nL6xG2o3jx758AsQt8c+MZ/hOvQY0eKkHQ6hIAQX7tF79WPYLtlJiJ5TaapG5CGV8U+
+         bexgoJAOSc5z1jrQndMelEEentv3EimVn5mHpcvPbcOvekvORSaaWomQpWYwj4j9ydIJ
+         Ivargdgse06Io3x9calq80t7BotJMGWFH1se+mk5iTDipcJ9z2cPYV1L5z07yO6hKUWS
+         iInw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797536728; x=1798141528;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TIC5m7u1QBDfFKD+T5b8uTwDBUDu6DtGIaqBJgWsNV8=;
+        b=jYQci2BIWKGlhIrcbGTzuD0s3SDcGaz63UokAstKbdUViTNGOANvooPcYdzeypkacI
+         rgilfTIoHGevWADbka+rynC9krBnI0T0q9C6RfxdFyQDUyg3Zlb2R+94vTntX7LXmI/B
+         PLFhdUcXDuLNESZLJzZPrDU4+J7mqaiqO4CgShYmMgCF5B3/TDoUuV7Hz46wB6/N4fbY
+         k9VK/X/ujEAoF39HrhG2iQH1jQbl5Ig3MTlIcvqBadqKDLJQZlKVloEzAtfr8i2mssxa
+         Ufxo7OI25dfOYQEiaR6lcdrsOq5QBYDPiZb+LQG2diaZLTkNAI7RYAjXwgwIg8hUy91e
+         Cvqg==
+X-Forwarded-Encrypted: i=1; AL+hErGs8Z+1sBmBw7YhGFLEwU895QtxLTkFTCF1U3gTMgbITR+Sv4LattJRkbbVytIOlHNS6C2jNKI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHmx/u2bKIUenrrmetLNWjI5+CCbF1JeplPme5LEOHd2t3Ctqrf
+	4YfBk1ksHgJBViUwajxilXSB1mWcycLBVnFL8uTtZgX56ibuuBGPorno
+X-Gm-Gg: AZFdTZef32iELhjToEqIVb8+KbSGMIzTtUb+GtmY5Hp+RAVAOYL/ZzLRdmK6CzbPVZw
+	qJUnMXbXeCuTu3Fy97Qn3QD8DL/d+/6TYOmEcRTDdWw7J/KEGIfjdJNMsF48D7r8JHHyMXfHUsN
+	Tr0uQXUl51C9pwS3+oRfWB2mBZOCj6UKAio5YUA1LafM5kmaYNrbuWBRkDNr7BjKMrU01lIdBvn
+	VtKnDzGT0gimIavCHMGdF6JrSRt4qgL24KCHjeo8JvxtDopl8JkfZSkptN2oawzVohUHQzRzXmo
+	J5GG25UjqWbRUo8cE1edi2XL0nnPb7PPIFERvOnfFgKTwjTG2UdRtm01Tk5CMY2/YNvyc6Cz3Pj
+	DRVXO1Z/B0P878OfrS/bmBuWllJgvCEHjo+Vc9Rwmz9PAuCdsYUFpCnx4P+77AnuKQlWoSvDAx0
+	B+KKRB3ZV72grlZRfpRem/LXGSe0PzReL9g6oXXSMrmpRyTesEqY95P3hHS2d86+xcsfDtxGStT
+	AwqSJTxNyfYqEY1MilwZ8LJ27oFNoWjdd+ti6S1h94NYTni3ELiUIlwjxhmWJtG9bKM26HmL3Dr
+	tfUI2llc3E5AdXOH58Zu9U6vvWskexKXrKtz8rO5NjL9glAY/YcoA2Z0eMnvnv3TD33UjXAa4gu
+	msw==
+X-Received: by 2002:a05:6a00:6c9e:b0:8b7:6ffa:f201 with SMTP id d2e1a72fcca58-8f1888e8842mr2965011b3a.29.1797536728005;
+        Thu, 17 Dec 2026 11:45:28 -0800 (PST)
+Received: from [10.67.48.245] ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f1d20c3750sm3219336b3a.27.2026.12.17.11.45.26
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 11:45:27 -0800 (PST)
+Message-ID: <85a02a75-58c5-4d8b-8270-d0bdbbe6948a@gmail.com>
+Date: Thu, 17 Dec 2026 11:45:25 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,71 +91,45 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Florian Fainelli <f.fainelli@gmail.com>
+Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
+ hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
+ sr@sladewatkins.com
+References: <20261216145305.510565757@linuxfoundation.org>
+Content-Language: en-US, fr-FR
+In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+On 12/16/26 06:41, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.12.123 release.
+> There are 747 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Fri, 18 Dec 2026 14:51:45 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.123-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-[ Upstream commit 0311dc00b4c1c69373b2051cdf952821e1e16af9 ]
+On ARCH_BRCMSTB using 32-bit and 64-bit ARM kernels, build tested on 
+BMIPS_GENERIC:
 
-The ID was marked as used before incrementing local_addr_used counter
-when the families were not matching.
-
-Marking endpoints as used while they are not can have an impact on the
-local_addr_used counter when endpoints not linked to the initial subflow
-are removed -- CAP_NET_ADMIN is required -- and active connections have
-such badly marked endpoints. In this case, the local counter will be
-decremented while it shouldn't. If the counter was already at 0, this
-warning will be emitted:
-
-  WARNING: net/mptcp/pm_kernel.c:1080 at __mark_subflow_endp_available+0x46/0x50, CPU#0: a.out/149
-  RIP: 0010:__mark_subflow_endp_available (net/mptcp/pm_kernel.c:1080 (discriminator 2) net/mptcp/pm_kernel.c:1076 (discriminator 2))
-  Call Trace:
-   mptcp_pm_nl_del_addr_doit (net/mptcp/pm_kernel.c:1112 net/mptcp/pm_kernel.c:1227)
-   genl_family_rcv_msg_doit (net/netlink/genetlink.c:1114)
-
-The fix is easy: increment local_addr_used similar to what is done in
-mptcp_pm_create_subflow_or_signal_addr() for the non C-flag case.
-
-Fixes: 4b1ff850e0c1 ("mptcp: pm: in-kernel: usable client side with C-flag")
-Cc: stable@vger.kernel.org
-Reported-by: Yiming Qian <yimingqian591@gmail.com>
-Closes: https://lore.kernel.org/20261006114409.117190-1-yimingqian591@gmail.com
-Reviewed-by: Geliang Tang <geliang@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-1-9f03efcb1a17@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Applied the change directly in fill_local_addresses_vec() because fill_local_addresses_vec_c_flag() is absent. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/mptcp/pm_kernel.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/net/mptcp/pm_kernel.c b/net/mptcp/pm_kernel.c
-index 6e51b16f10d97..cc32ac9f3e1e5 100644
---- a/net/mptcp/pm_kernel.c
-+++ b/net/mptcp/pm_kernel.c
-@@ -784,15 +784,17 @@ static unsigned int fill_local_addresses_vec(struct mptcp_sock *msk,
- 
- 			__clear_bit(local->addr.id, msk->pm.id_avail_bitmap);
- 
--			if (!mptcp_pm_addr_families_match(sk, &local->addr,
--							  remote))
--				continue;
--
- 			if (mptcp_addresses_equal(&local->addr, &mpc_addr,
- 						  local->addr.port))
- 				continue;
- 
-+			/* Increment before checking families, similar to non C-flag */
- 			msk->pm.local_addr_used++;
-+
-+			if (!mptcp_pm_addr_families_match(sk, &local->addr,
-+							  remote))
-+				continue;
-+
- 			msk->pm.subflows++;
- 			i++;
- 		}
+Tested-by: Florian Fainelli <florian.fainelli@broadcom.com>
 -- 
-2.53.0
-
+Florian
