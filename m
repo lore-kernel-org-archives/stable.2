@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536398;
-	b=Wsekh4Gz5Sdexn2lqeS91K0UwA2b3BxtAI5AW7GFsTigG3zIY1b8p7yxqNdiQxMqOQ4H
-	 IdQXLfoXcc9kGhRaidTabtWMkigB4ofsfW4S7/Cc9VGcLb8nF0v/WJX1IwmaP2vcXwYCa
-	 gD8JLzbtba5shFZWPAgdTFrBfZEMCgX1O02VwcGnZ1M898NuT27x/6Xyo6b2752wOTl8z
-	 NR1thIfQTqdTfebdpgJPGN1bX6mQJwt+rfEc6TYU/65L/EdihbqFSo94F4ATR0ghZXYnF
-	 LO6yR6FJwagVJu0nnUT8XSHuqWicqfl+p7QM7eV0i1qw28spkvL4ng0CDFOgmbcAykg==
+	t=1797536473;
+	b=wjA7ND/HypKQXxw3fm7Vxr0xxMATEelGxZoVHZPhJnmS5RhGX+3cyAyt3s+0Vg5603nm
+	 AH5YF932bsQWPzw20YxJTYPVX00+pIg2SK2nSxy5tQ7wUxubuJrylzTrG8R8Y1e+gY8hH
+	 OlD0SLTPYfKnl1XXU16Y2l/Sfc1j2zfk3+D7+KcRLRItzjFue8I+4Gba4beM6P9WZmiXi
+	 8sgtHWkXQkN8Qq0knsIt7iMR1Ee4BqnPYdUNhJZNGs/f4qIULENmCy3nrnsRKaijwNt+b
+	 FpoDO96a7Ukg/bramGYWk00mJTTwgEz+8/u2DJ3N0zhEMquj7ecgcAXuFD2MhD6a/ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536473;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WfFWE22dFAQMQI08jlMuHgoil9Jqtmjhefx/DmUSuW0=;
-	b=unfI93uR0GdvTRChTL4EDYFHtnlE4Qo5CcBupSjhudeo5fKbE6aOTsUQdYZ43uL0FMxQ
-	 k1thu0BfNhyyLYXTgN4uPXX6YPDs10OdPlOo8LG4o27+E0HmbCT359HPNUi4yltLp+LJB
-	 wtJTDSsW5wzahAmYVIrgC3kdakGBK8SN35txLNkHLpzgZr+uz+UE6M0c+WQXn+AG1+lb0
-	 LEBRLYLfqleH8oKTC7Z+sPDC5cMvJT0iSe7SMAZOi5sXB0900iq9t4qregf+dW54HuIg0
-	 pfG+UMVCX3CuLhy08O4pUwZfgndfOyVmDRayKlTLc1I5BkSPxFFEQ9SJnyLbG7zVSAA==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lVjiPEtkx/JwwLAVYLoqmyhxlpMkYruEw6Yf2yGL1dM=;
+	b=mL6EugTpqiLSqCdJlPaaxIfghLxQMh7TF6eSn0W/pwS7S/JeXzzD584D5OOcBfOvZKje
+	 QAf232NEb2cAmjNaUYcVpHT16eV3+lBxI1+9yO4eOviX9mKfq+3i8dEQdbcnMtHkDCAnk
+	 yurhS6WXUxyA+ZmerTjZ6q9m8h/3aBd8lmDP5v/qs8PaczfLORjy6EC96tQZoYK8vRReX
+	 Oxpdv9kFO3JLzu+5r9SNdfKsLE6NDbOSun6lkswafaWz/vkmT8rp4FF4QoaK/8X0M0TuY
+	 LUOfurG5YqjFOstBptgxVo7x4rLnUJTKzjf+TaV8yFWQcmOZky6m0t1q/aMqS4QgdQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INgfeSs+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzT0IK56;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1340C606A323;
-	Thu, 17 Dec 2026 19:39:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBA41606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:41:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=INgfeSs+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643CB1F000D9;
-	Thu, 17 Dec 2026 19:39:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BzT0IK56
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF7311F000D9;
+	Thu, 17 Dec 2026 19:41:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797536397;
-	bh=WfFWE22dFAQMQI08jlMuHgoil9Jqtmjhefx/DmUSuW0=;
+	s=k20260515; t=1797536473;
+	bh=lVjiPEtkx/JwwLAVYLoqmyhxlpMkYruEw6Yf2yGL1dM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=INgfeSs+Frpz/rdvfDPjR8YsYuR1TZYJQ2S8l1+bQJU+EGbHa50bAJ5B1sy9NwbJG
-	 ZTPFb7xK6i9juJ+FRfuCoJSRC9QvZfDkv+EXOGLcbIo0rYkmDa0Ne9pRdtoF6EoEyV
-	 Po1v6z9z8+IMf/et5Feh2UBWAFH1sskpdAsBJbwpe5xM/j+wLVr4mRog31w86ibIj2
-	 rfS3R8DcUs3rJ7//trXT1cUTuMy8hjO8nkmOdU1yU93DYftijewXmV/f+s4CUInQWg
-	 eNCyQ2r0+wmicwbU2gFFHYFAoOdekaw1RGUkPooZ0kdSm78m3ObCVBGS1zw7KtH717
-	 6rjnoOOZkNR5A==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Josef Bacik <josef@bacik.io>,
-	Markus Franke <franke.m@sebakmt.com>,
-	franm@hrz.tu-chemnitz.de,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [RESEND 5/6] w1: ds28e04: Always allocate family data to avoid NULL dereference
-Date: Thu, 17 Dec 2026 19:37:46 +0000
-Message-ID: <20261217193849.3686613-6-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-In-Reply-To: <20261217193849.3686613-1-lee@kernel.org>
-References: <20261217193849.3686613-1-lee@kernel.org>
+	b=BzT0IK56CkQ/JRjRt9uoXtGrTl8Ak9KeJNeJdAxrfQndWWp1Sjp/IT6M27jZ13UEJ
+	 +lu6eO8cDrAX+azw9opNugiEDPLbXGjksWhAz0yiWza7dISLloNQIJyvHDEHxazvBZ
+	 f4LMqXhbGg04eTthva7LZe/QTFWSwySG18brGaO4knjMvvv2Lefpx+7Vsx62HRPzp/
+	 uoQT9GsjBgWU+N1osKvgr1yqDLnaM/CeBP9VUTVnzP5piPPRgs4+w05jPkP/t//U2f
+	 QrER8utMUNKY9IDCmRiIcJPryXYIg6yD5w6Y/qpkVwEC/Oqe23arSKjSwDStsmo6se
+	 GWLW87wdhhWgA==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: =?UTF-8?q?Nils=20B=C3=BCchner?= <nils@buechner.me>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.12.y] pmdomain: mediatek: Don't power off default-off domains in probe cleanup
+Date: Thu, 17 Dec 2026 14:41:11 -0500
+Message-ID: <20261217194020.3919308-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121618-sabotage-deport-4caf@gregkh>
+References: <2026121618-sabotage-deport-4caf@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,70 +60,74 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-w1_f1C_add_slave() only allocates sl->family_data when
-w1_enable_crccheck is enabled at attach time.  Because
-w1_enable_crccheck can be toggled at runtime through the crccheck sysfs
-attribute, enabling it after a slave has attached causes subsequent
-EEPROM reads and writes to dereference a NULL sl->family_data pointer.
-Conversely, writing while crccheck is disabled skips invalidating
-f1C->validcrc, leaving stale cached pages if crccheck is later
-re-enabled.
+From: Nils Büchner <nils@buechner.me>
 
-Unconditionally allocate sl->family_data in w1_f1C_add_slave() and
-always invalidate the page CRC cache entry in w1_f1C_write().
+[ Upstream commit 18aa3ee4772f621c77d049c7650092dd51e219dd ]
 
-Fixes: fbf7f7b4e2ae ("w1: Add 1-wire slave device driver for DS28E04-100")
-Closes: https://sashiko.dev/#/bug/linux-2eaa9a0e-9abb-4060-9da4-7d85a0bb8f0a
+scpsys_remove_one_domain() runs the power-off sequence for every domain
+that reads back as on. Domains with MTK_SCPD_KEEP_DEFAULT_OFF are
+registered with genpd as off and are never powered on by the driver
+before the provider is added, so their clocks are not enabled. When the
+bootloader left such a domain on and scpsys_probe() fails (typically
+-EPROBE_DEFER) after it was added, the cleanup disables those clocks
+anyway, triggering "already disabled"/"already unprepared" warnings from
+the clock core.
+
+Seen on MT8183 Juniper once the audio domain is KEEP_DEFAULT_OFF: six
+clk_core_disable/unprepare WARNs with backtraces on every boot.
+
+Skip the power-off sequence for these domains; only drop the clock
+references.
+
+Runtime-tested on an Acer Chromebook Spin 311 (MT8183, juniper) with a
+7.0-based kernel (the hardware is not set up to boot mainline);
+build-tested on mainline with W=1. On the device with the audio
+domain marked MTK_SCPD_KEEP_DEFAULT_OFF: the six clk core warnings on
+the deferred first probe are gone and audio still works.
+
+The change and this changelog were drafted with an AI coding assistant
+during a debugging session on the hardware; they were reviewed and
+tested by the submitter.
+
+Fixes: c1f3163d8ff3 ("soc: mediatek: pm-domains: Add default power off flag")
 Cc: stable@vger.kernel.org
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Nils Büchner <nils@buechner.me>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+[ sashal: Adjusted context because scpsys_remove_one_domain() lacks the hardware voter branch. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ drivers/pmdomain/mediatek/mtk-pm-domains.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Resent rebased onto latest linux-next with Krzysztof Kozlowski's
-Reviewed-by tag folded (no functional change).
-
- drivers/w1/slaves/w1_ds28e04.c | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/w1/slaves/w1_ds28e04.c b/drivers/w1/slaves/w1_ds28e04.c
-index 30fb8415b659..dca64d608ea8 100644
---- a/drivers/w1/slaves/w1_ds28e04.c
-+++ b/drivers/w1/slaves/w1_ds28e04.c
-@@ -211,10 +211,8 @@ static int w1_f1C_write(struct w1_slave *sl, int addr, int len, const u8 *data)
- 	if (!w1_strong_pullup)
- 		msleep(tm);
+diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+index 88406e9ac63c2..994751d50f87a 100644
+--- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
++++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+@@ -595,9 +595,21 @@ static void scpsys_remove_one_domain(struct scpsys_domain *pd)
+ 		dev_err(pd->scpsys->dev,
+ 			"failed to remove domain '%s' : %d - state may be inconsistent\n",
+ 			pd->genpd.name, ret);
++
++	/*
++	 * Domains with MTK_SCPD_KEEP_DEFAULT_OFF are registered as off and were
++	 * never powered on by this driver (nothing can use them before the
++	 * provider is added), so their clocks were never enabled. If the
++	 * bootloader left one on, running the power-off sequence here would
++	 * disable clocks that are not enabled.
++	 */
++	if (MTK_SCPD_CAPS(pd, MTK_SCPD_KEEP_DEFAULT_OFF))
++		goto put_clocks;
++
+ 	if (scpsys_domain_is_on(pd))
+ 		scpsys_power_off(&pd->genpd);
  
--	if (w1_enable_crccheck) {
--		/* invalidate cached data */
--		f1C->validcrc &= ~(1 << (addr >> W1_PAGE_BITS));
--	}
-+	/* invalidate cached data */
-+	f1C->validcrc &= ~(1 << (addr >> W1_PAGE_BITS));
- 
- 	/* Reset the bus to wake up the EEPROM (this may not be needed) */
- 	w1_reset_bus(sl->master);
-@@ -381,14 +379,12 @@ static const struct attribute_group *w1_f1C_groups[] = {
- 
- static int w1_f1C_add_slave(struct w1_slave *sl)
- {
--	struct w1_f1C_data *data = NULL;
-+	struct w1_f1C_data *data;
- 
--	if (w1_enable_crccheck) {
--		data = kzalloc_obj(struct w1_f1C_data);
--		if (!data)
--			return -ENOMEM;
--		sl->family_data = data;
--	}
-+	data = kzalloc_obj(struct w1_f1C_data);
-+	if (!data)
-+		return -ENOMEM;
-+	sl->family_data = data;
- 
- 	return 0;
++put_clocks:
+ 	clk_bulk_put(pd->num_clks, pd->clks);
+ 	clk_bulk_put(pd->num_subsys_clks, pd->subsys_clks);
  }
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.53.0
 
