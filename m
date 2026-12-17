@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797494192;
-	b=z4Lu+WfOYFo+5bylTCfpM0CEMm9oQBDXs/bXvUOTMm5chp3YdeoxKWDnmxr5imYzFUqB
-	 S0G8SSSPbTI0dBxbzr/aBE47JRl14KsnIZQUivAg9A9in4bNLyz3AJESBc08okQkc18kz
-	 YTd+7pTi6d4czsY3wyyPh917BRxNbnKo2UUngpg9bf/71jHkAuyCcr+74ymnon1RY2jr4
-	 pfTAswSLGo64c1WXGLyC7qt6K/YEcHUW93id2wv+9B1r6yJStsqwcHnyb74W+OLJVvage
-	 MShXG3/mGwrj2ACkcfhzypCWXYEnwcKngEAEBm3TF24u9Xp87JBmwgFRxZMNWBPSb3A==
+	t=1797494344;
+	b=OEbKFOFgfZ4qISblvr3Dz2SLDg5CJ+DzLxJL78rGvEpCF01jH94WYEnbpHSSXw5iTYiC
+	 odWNMenD/PLgaEOM7mv51zeBf0f/jPqrY6d+lMLlQUpNAeHGlTZe+9FBAH8iQqSgU7uvi
+	 GmOLo7k1NsINARbOR1ZIg+sAT4xE0hV/aExIRwIGw1L/4x0m3kc10I6PsHLwv0cc3aRGF
+	 djhMEyAPWUKO7AVT8flJOjbnrzPHAgNbv5aMjHTwKHeE5k40+P1vKvB2RNT5qq3FOB7zM
+	 UIWkwxFJR3ytUl6a3DSTorvbPUyyu4Z9lBAQ/5vL5IU/xNH+I9LoG6/myLdrbiMYUeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797494192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797494344;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=iitTcjYIo5gUtY/Z+CRgqwp85rv1O8altZKJhBa/dz4=;
-	b=zf3kWFO29lzBABT9bLvst5cBqlvx3qwYUnqCXijoVOFOcVlNOIt8MTDjby+TVe3+SMzC
-	 xL+9t7hZv7jryAyUA9KV30rDFN0y31OxHbd9utsBSf4SYuUgCH8O26iHVDueV9do8X3Ai
-	 0+XihrcWv7j/UxlY7MKQmTuXHYRW4Zs2zSh3WJKu0UWNwGVEqLPiOJuHTxdbub2wpaOxf
-	 3rbUH8kDe/rtKt2OKBsM4yGQuzSr8q8TybuEVj3OefmgVi89C+W0ZwtSJADxjM9gs3q+x
-	 /EYX05aPspJQ+ZmbyGAEG5tH/1FTXPtSxoIhf2IHjH9vSkEpCEzUA6+x0hbqdlsU5cw==
+	bh=USPKkuRYzdaYxYVPTgBc41HSggrNvpRLiBdzRWumh+w=;
+	b=f9fFmh3QcurQyyuPN3NudpTIsNItrVd95FtGWtEAQZKKfXG1CZPgGMCK4+EC7lmjf/FJ
+	 W1GIH1p2yD+hzdZ4/K72tQrpWCn9xZa+ciM7ZnplPHO3N8BItusIGRJrZZBKXrE0yQcp4
+	 RUzp1ZpXbTIZTE/eyMST/daVP+u9EI9eLdidn/k7k83CJUUyqymWbZK2CR5IbHSp4+LKx
+	 ckXEjoRJR7LxBnmEz3pzIpF5AQx8QyVfrZ+7zXhEFv0yj1IwgBnp2DY0p7gG0GIf3jlFr
+	 jYEr/9FF6apUdv26K3DmBWBFNebbIFC9GZc0Im5PA91NcJZGFzB6e2LVlPrwQHZ/SeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAHStolk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+XkxZat;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91DAE606A32E;
-	Thu, 17 Dec 2026 07:56:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA29C606A31D;
+	Thu, 17 Dec 2026 07:59:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UAHStolk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 73C661F01564;
-	Thu, 17 Dec 2026 07:56:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+XkxZat
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DDDA1F00936;
+	Thu, 17 Dec 2026 07:58:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797494192;
-	bh=iitTcjYIo5gUtY/Z+CRgqwp85rv1O8altZKJhBa/dz4=;
+	s=k20260515; t=1797494344;
+	bh=USPKkuRYzdaYxYVPTgBc41HSggrNvpRLiBdzRWumh+w=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=UAHStolkSAkK+omBqrOxeRk0TnqwwlZkuc2wp2o7rQQQ6ykDe5cfu3Q3EBSNVJwyX
-	 iY3QsQtisyP8gaS5ivkxPxYfgdrCRnq0OdqjkH8cyKQ0UHa8dJ67wC0CaIlsaXPME0
-	 MiQGgXFzPswXrNYWLht209zGFbQk82Hm/cEP4GgJtAFOuJidiA8ZVv0NPhuz/IILYX
-	 VOQcYODBENt/lY/8Klg16TSO8Ve31zXbTKspZ0zr0RkQjsV1iAoDKoH+8U3J9Lmqkz
-	 vlsMx9Z5EgIJvoGOB+QzNw2aXO610JLxrBwDiUBKLJsaMi7Dg5CV9bXU3rYYGWd/cv
-	 jvR/AuqX+wc0A==
-Message-ID: <646e385f-d519-4288-bcad-5b7129b0a45c@kernel.org>
-Date: Thu, 17 Dec 2026 08:56:08 +0100
+	b=d+XkxZat5zWGZE27StlWQwYPrkItOaTtt9tyFVLPtprolqyNgcBvFi/keo2/tTnFb
+	 X+IQtlcG51v4O9MQ1Bj/tjuDISdH5vh8uz0nRBcsUgdAgwRpNlFaaveFZSwo921uE5
+	 GGFG43jvRj8gF47+vuhkzyGfj+9JBN5aRBHe2vsrovLxWR9KFhR87feVGzpAPVs3H6
+	 lQt2OxPZYZD5nC0x3xbBIKkZ1pnuh3VPRf6nx/++fXBWCS8PwPBcWVvmNlC7CVUG6x
+	 ho+gcAELEazs8qviGxn4NFJ+Pyvl73ehS6T0HbixNLCs2bWRXEEfDpILL8hfp3sF67
+	 Aa4GhPJuxIFaQ==
+Message-ID: <9e8f476b-cdaa-48d8-8f0b-b73a88b014ea@kernel.org>
+Date: Thu, 17 Dec 2026 08:58:55 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -52,45 +52,27 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/28] mm: various (non-urgent) fixes, part 4
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Balbir Singh <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
- Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
- Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
- Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
- Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
- Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Naman Jain <namjain@linux.microsoft.com>,
- Michael Kelley <mhklinux@outlook.com>,
- Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Anshuman Khandual <anshuman.khandual@arm.com>,
- Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
- Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
- Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
- Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
+Subject: Re: [PATCH v1 03/14] mm: synchronize pending TLB flushes before
+ installing page tables
+To: Ryan Roberts <ryan.roberts@arm.com>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>,
  "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Kemeng Shi <shikemeng@huaweicloud.com>, linux-mm@kvack.org,
- linux-cxl@vger.kernel.org, Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
- linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org,
- Chris Mason <mason@kernel.org>
-References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
- <20261216230418.a0b8c6d572679fdecfea72ef@linux-foundation.org>
+ Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
+ Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
+ Linu Cherian <linu.cherian@arm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mm@kvack.org, stable@vger.kernel.org
+References: <20261214164156.176202-1-ryan.roberts@arm.com>
+ <20261214164156.176202-4-ryan.roberts@arm.com>
+ <aa672b22-ca2e-433d-a162-f13361217184@kernel.org>
+ <abac76c8-958a-45c0-948d-717501933bf7@arm.com>
+ <0f86e4c8-4c40-46f8-a161-ff0ec27b813e@kernel.org>
+ <2b4308e1-f90e-4966-8aa8-bbcdb0822110@arm.com>
+ <d0950985-6963-4a86-b18e-80ec6669d175@arm.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -137,70 +119,45 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <20261216230418.a0b8c6d572679fdecfea72ef@linux-foundation.org>
+In-Reply-To: <d0950985-6963-4a86-b18e-80ec6669d175@arm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/17/26 08:04, Andrew Morton wrote:
-> On Wed, 16 Dec 2026 21:03:00 +0100 "David Hildenbrand (Arm)" <david@kernel.org> wrote:
-> 
->> here is another set of fixes for core MM that I will pick up once
->> ready. Nothing really urgent, mostly just low-priority things we should
->> be fixing.
+On 12/15/26 09:32, Ryan Roberts wrote:
+> On 15/12/2026 08:31, Ryan Roberts wrote:
+>> On 14/12/2026 19:35, David Hildenbrand (Arm) wrote:
+>>>
+>>> Hm. Maybe we need a new set of helpers that wrap this and clearly document why
+>>> it is required, maybe?
+>>>
+>>> Right now it's really magic where we have to use it. And people will easily get
+>>> this wrong.
+>>>
+>>>
+>>> Its all pretty ugly.
+>>>
+>>>
+>>> Maybe also for the setting part we need some proper helper functions that wrap
+>>> both operations, and clearly document when/how/why they are used?
 >>
->> Primarily fixes for AI-reported issues, with some fixes found while
->> redoing some of them properly. I include 3 patches that I rather consider
->> improvements than real fixes.
+>> If we want to make this less magical, I think we should try the approach of a
+>> special helper for an *opt-out* case; that makes it safe by default, and
+>> performant where it really matters. That's the approach I tried (and so far
+>> failed at) with burying it in set_ptes(). Let me have another go.
+
+Yeah, any of that works for me.
+
 >>
->> There are some nasty migrate_device issues, but they either need OOT
->> drivers or are harder to trigger with selected devices:
+>> If I can't make progress there, I'll try to formulate a clear spec for an opt-in
+>> helper. But it's hard to be clear about "if some completely unrelated previous
+>> operation could be racing with this one"...
 >>
->> - "mm/migrate_device: don't block on folio locks when splitting"
->> - "mm/migrate_device: split PMD migration entries of all processes"
->>
->> And some nasty GUP corner cases:
->>
->> - "mm/gup: don't follow special PMDs and PUDs"
->> - "mm/gup: fail memfd_pin_folios() if folios overlap"
->>
->> I did a bunch of testing (selftests, some targeted reproducers/tests).
->> More testing is always appreciated.
 > 
-> I fed the whole series to testbot.  Seven hours, oh my tokens.
+> I should also say, we tried the approach of modifying mmu_gather to always flush
+> before unlocking the PTL; needless to say the performance of various micros
+> (e.g. munmap) tanked...
 
-Thanks.
-
-> 
-> Rock solid.  22 of 28 bugs were reproduced and confirmed fixed.  No
-> functional regressions detected, no performance regressions measured. 
-> And it was just brutal - check the first couple of paras of the below
-> report.  Please add
-> 
-> 	Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> 	  Link: <this email>
-
-Will do.
-
-I release Sashiko review for fun and giggles.
-
-> 
-> to all 28.
-> 
-> As usual it found a bunch of unrelated, pre-existing bugs along the
-> way:
-> 
-> - mm/kasan/init.c: zero_p4d_populate(), zero_pud_populate() and
->   kasan_populate_early_shadow() drop -ENOMEM from the level below, so
->   kasan_add_zero_shadow() returns 0 and memremap_pages() proceeds with
->   no shadow for part of the range.
-> - debugfs split_huge_pages with new_order=1 on anon THP hits
->   VM_WARN_ONCE "Tried to split an unsplittable folio".
-> - lib/test_hmm.c: two lockdep splats, from memremap_pages() called
->   under mmap_lock and devmem_lock in dmirror_allocate_chunk().
-> - KSM, max_page_sharing=2: a migrated two-mapping KSM folio ended up
->   with three mappings.
-
-Yeah, all looks like priority < 0 stuff.
+Yeah, while a quick fix it's a horrible solution.
 
 -- 
 Cheers,
