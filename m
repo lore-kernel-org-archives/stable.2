@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521890;
-	b=sKt7nKYh1eCfC41FQoXkMWEpejEG9mq/4SVAhLaGmgU65RdoAFhjNNpHZFXc3kIGS4ng
-	 ycFq1HLbVdK7ZSUCUVP/juuoUIaHfXRgtjggnWk44U6TSecm3TrvI0IOXRRgtFp1OeZA2
-	 u4JDBl5QHnsUI5Hf83qcHyIEuiNShU6Dt/8OW+6oaGLyXgE76aECqM4sCJkKY8Nc4+1qh
-	 PBnWpsJissHms/vbrbGnG/fvZb1dZmIDeDOysoWjgHO1UEg40xISfylTSG8mB51atztuA
-	 2x4Sda3px2xi8cJ0WzFF211rOI8LqgqTw5xl79b6OEMeovIDBhVSmWCNIXZDCNyPU+Q==
+	t=1797521951;
+	b=p1Q0TKefuNiV+qVBAT+pG54XFu2udjPBgxR/wPKbp4Qab4LLFYRrWGrseaGo0io1GrY2
+	 O39GY/cWRKh5YRGoFtt0V1sqlkWSmhGDyTqCBAcCKYRfToXweG97QWdZEBMnC8WSPoLyP
+	 e/lfFgMcvbz9lTJ3V4f66NLvwLoZRxuf+cHWE2L81Ss52Ebn3LGJIaG6VdvQwy1pv8NHE
+	 geWnIoOASmVorv7gmIFzrcgOsqW7rhGJXvPxIXs2FYlzjKNIBBXEof0r7Eq9TVC3QDRF6
+	 JwEtE/OK0PCsVAfIMScEqn9uVlbf/Ktau8sdn05ufH+k3zqZZA5UyMM4jc1RGmHZcQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521951;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iITwsrse0lIN/JHFizreKgZFPH+VNFbq46bFEgU/EhA=;
-	b=T9e3UA3GpCve8IVkNMmQg/ENsCCThIR8zVT1jVcyJF4fXvrl1TlP9JGvANqq7crg8c/Y
-	 9yvqsPu3ELpOdsx57AsDmJKnZUoc7YB+y9iz2a//S499Zv94Y1kYY5nSgDTF8rmZ/uHpO
-	 vwnR/aH1i2WnvcniAduvoYTH+EBhhZoH4QmR4IokFqMHqcGdusKM2Z8UtKO2S37KkoF13
-	 BtHT9fMpSiC0IGbCBwNBf1+odFMSIfgHH+ciB1XI4o2ZY2Ra7wPSnxuN2Gp/+AWrnuiMg
-	 dEk91V5qihnJW34hb6L5ElS7C/SgS3RQKa8gx4FUipgRFvPncnneae1By+D4M8/wbEg==
+	bh=TyDgMtq4mP28d58Gn/8FMpe5W8cu/afpNhbgEb7frBw=;
+	b=qLWVLYZN/WIboUsC4Sks+nLjtih/G3XYCbbKDiHP5y5LlC7HLQ+sYouRzpnb5rnpadpS
+	 vzMGML35bfyyzfrMrLG+CwGXrnwWNPRz+Q+naZiAhjXpPnQahcoSNi+sFacK2OLLunlvz
+	 9QhrR5zmmTXnrgWsnxubhWtEdJwh3dG5RdU90PAIwobvIqwqaqfjoKVrVyTNPwJFmf6oL
+	 k0g7xSny5i8YgCHxnL2+275k7X4tV7n1Xwyb7ee5rvzwFXoetBNuHvqedtOXtKTWRSd+H
+	 c5wz7k5Cnqf+3s2TLsh0XmeXvsgeCrrrGo+sq0YkEj1xHhefZy0/hy75CEwetGpQ7eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHPTQCSF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZ2p8z8n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AB06606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:38:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8614606A31D;
+	Thu, 17 Dec 2026 15:39:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHPTQCSF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE2141F000D9;
-	Thu, 17 Dec 2026 15:38:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZ2p8z8n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2907E1F000D9;
+	Thu, 17 Dec 2026 15:39:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521889;
-	bh=iITwsrse0lIN/JHFizreKgZFPH+VNFbq46bFEgU/EhA=;
+	s=k20260515; t=1797521951;
+	bh=TyDgMtq4mP28d58Gn/8FMpe5W8cu/afpNhbgEb7frBw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nHPTQCSFYv2HW1sHh5xJUAIQFGGT7CIiXi1rPLFJ06tHFw3VAjWPBM8KVYa+nGnV9
-	 HQAEmFyTTm7RJzJ57npZ1nUTNRXMH36POh98yUDiYMOum774ba7Fg1VVZtOPzeaGbl
-	 YjbQ0MfptHQI/H2hYXancgtsbnLlFbvIlgS5xpCXplRPpNkAU2PFFldm8c8E2ivS8p
-	 29UKwvY1nyvLu2qo9VUhyOmL3PoH4Alc1dZT+ps0zdO2soisSvxo2dFnhoiFUM2I4n
-	 5M4OQG2tg1n0awSoG/h8gnQLQufsK78Ocjdtj9rSJIGy1gQjx3ktHvk1a9ZXhHKvgb
-	 CUdmOUtl4uMQw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Sanman Pradhan <psanman@juniper.net>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] nvmem: core: reject reads and writes beyond the device size
-Date: Thu, 17 Dec 2026 10:38:07 -0500
-Message-ID: <20261217153718.3168832-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121605-dugout-radiance-8085@gregkh>
-References: <2026121605-dugout-radiance-8085@gregkh>
+	b=nZ2p8z8njm1ejC4ri0Go8sd+BGVZO0zr3gMW11tqdBVKtJ/MJ5JWMufLFCO7JEmV1
+	 jLJ8X5gwqI8zbIAnkJm6ASFyvPRjDl4pscrt4m3exf0/ZSwDjpJuEPfywUAavSo9ua
+	 KS/8wnj57Q+ehGVRPohB4Kh6OV5MCF4ltuW9o9veIxtFguDuBDY/tkWeNtexppBeOh
+	 vfDaXJVNFfL95iqAlktXWE/vih+pvf+QBtQVBs85geSoJ7XhlaQE2SId77T+4lYOx1
+	 8Sp7zBcVw/B5OnlgCZpyMMpuwXUkQIORzQjvE4XUPnF2dynN5X8sWd5JTeDq5SPiVw
+	 lqiA2Mcwa0wMw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	linux-mmc@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/4] mmc: renesas_sdhi: Guard host->cmd access in internal DMAC issue work
+Date: Thu, 17 Dec 2026 15:38:35 +0000
+Message-ID: <20261217153859.3079590-2-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+In-Reply-To: <20261217153859.3079590-1-lee@kernel.org>
+References: <20261217153859.3079590-1-lee@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,59 +65,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Sanman Pradhan <psanman@juniper.net>
+renesas_sdhi_internal_dmac_issue_work_fn() dereferences host->cmd and
+enables TMIO_STAT_DATAEND without holding host->lock.  If a concurrent
+interrupt or error path completes the request and clears host->cmd, this
+results in a NULL pointer dereference or a corrupted IRQ mask.
 
-[ Upstream commit ae35ac13e1a527e9daae791598cbb1c11e0026f9 ]
+Protect host->cmd and tmio_mmc_enable_mmc_irqs() under host->lock with
+spin_lock_irqsave()/spin_unlock_irqrestore(), and bail out if host->cmd
+is NULL.
 
-The nvmem core passes the requested offset and length to the provider
-callbacks without checking them against the device size. The sysfs
-binary attribute is bounded by its size, but the in-kernel device and
-cell APIs are not, so a caller can request a range that extends past
-the end of the device.
-
-Add a bounds check to nvmem_access_locked(), the common entry point for
-device and cell reads and writes, so out-of-range requests are rejected
-before keepout processing or provider access, rather than relying on
-each provider to validate. The subtraction-based test avoids an
-offset + bytes overflow.
-
-Fixes: 69aba7948cbe ("nvmem: Add a simple NVMEM framework for consumers")
-Suggested-by: Srinivas Kandagatla <srini@kernel.org>
+Fixes: c330601c9c93 ("mmc: renesas_sdhi: take DMA end interrupts into account")
+Closes: https://sashiko.dev/#/bug/linux-57271e16-2f7e-4151-a686-57ab2474fe6f
 Cc: stable@vger.kernel.org
-Signed-off-by: Sanman Pradhan <psanman@juniper.net>
-Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
-Link: https://patch.msgid.link/20261201232657.537736-10-srini@kernel.org
-Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-[ sashal: Moved the bounds check from nvmem_access_locked() into both nvmem_reg_read() and nvmem_reg_write(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Tested-by: Biju Das <biju.das.jz@bp.renesas.com>
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- drivers/nvmem/core.c | 6 ++++++
- 1 file changed, 6 insertions(+)
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 788111fb3495e..96136a90a8ca2 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -146,6 +146,9 @@ static int nvmem_access_with_keepouts(struct nvmem_device *nvmem,
- static int nvmem_reg_read(struct nvmem_device *nvmem, unsigned int offset,
- 			  void *val, size_t bytes)
+v1 => v2:
+ - Fold Tested-by from Biju Das
+ - Cite renesas_sdhi_internal_dmac_issue_work_fn() accurately and drop
+   stale sibling note from commit message
+ - Rebase onto latest linux-next
+
+ drivers/mmc/host/renesas_sdhi_internal_dmac.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/drivers/mmc/host/renesas_sdhi_internal_dmac.c b/drivers/mmc/host/renesas_sdhi_internal_dmac.c
+index 247577e6e8ec..6b7ac077025d 100644
+--- a/drivers/mmc/host/renesas_sdhi_internal_dmac.c
++++ b/drivers/mmc/host/renesas_sdhi_internal_dmac.c
+@@ -500,6 +500,13 @@ static void renesas_sdhi_internal_dmac_issue_work_fn(struct work_struct *work)
  {
-+	if (offset > nvmem->size || bytes > nvmem->size - offset)
-+		return -ERANGE;
+ 	struct tmio_mmc_host *host = from_work(host, work, dma_issue);
+ 	struct renesas_sdhi *priv = host_to_priv(host);
++	unsigned long flags;
 +
- 	if (!nvmem->nkeepout)
- 		return __nvmem_reg_read(nvmem, offset, val, bytes);
++	spin_lock_irqsave(&host->lock, flags);
++	if (!host->cmd) {
++		spin_unlock_irqrestore(&host->lock, flags);
++		return;
++	}
  
-@@ -155,6 +158,9 @@ static int nvmem_reg_read(struct nvmem_device *nvmem, unsigned int offset,
- static int nvmem_reg_write(struct nvmem_device *nvmem, unsigned int offset,
- 			   void *val, size_t bytes)
- {
-+	if (offset > nvmem->size || bytes > nvmem->size - offset)
-+		return -ERANGE;
-+
- 	if (!nvmem->nkeepout)
- 		return __nvmem_reg_write(nvmem, offset, val, bytes);
+ 	tmio_mmc_enable_mmc_irqs(host, TMIO_STAT_DATAEND);
  
+@@ -512,6 +519,7 @@ static void renesas_sdhi_internal_dmac_issue_work_fn(struct work_struct *work)
+ 		if (test_bit(SDHI_DMA_END_FLAG_ACCESS, &priv->dma_priv.end_flags))
+ 			queue_work(system_bh_wq, &priv->dma_priv.dma_complete);
+ 	}
++	spin_unlock_irqrestore(&host->lock, flags);
+ }
+ 
+ static bool renesas_sdhi_internal_dmac_complete(struct tmio_mmc_host *host)
 -- 
-2.53.0
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
