@@ -1,72 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525809;
-	b=WB1LXSJLjxtDGhvK/4QTUruA/e6oUAe0BpggDafLb4HX0rRhRdqnrClA/4N9HhiHp26+
-	 QovWF8SpzNXl//fDs9v78ZToM6yscRYTjVmR8HVR25ehT2TUJ1MwvFq5aX0R4POFw/e0C
-	 rMYXkmE/DenrMpKbRL4pAprcw+5hUkVNGSE3xeOy+Ci63koyiLFxGQ30jcyM9KrYrXLE+
-	 NihnN38pu6oK/rNlSR9LwM2IIREKT8mF7sURpFFNgKZc/fGFXOPk6T3pIzDBlNNbsQ1oq
-	 L8Dyq4VCVAGRrLpXxpfuoLLp8e2UP2Bzmt2khUjP82Jjf4qR20u0LVU3MDKCBcM6qJA==
+	t=1797525962;
+	b=fFVmw6H63Tlov8qnEa0JreKTZpCHDAgB28TtpRiBhvsFbpObzlHiupNUJA+iXsVgfOgP
+	 J9hPlGe6sP6sE+rW/jBJG80gsUMJAzKq992nBF7NqVy0I7ZB0lJGC41CS2LD6Qo8sFXpp
+	 MrGRI5NGrhWx8P2t8h58JScU+KmyO1hMYtYWb9e/kv9agACvydeTrLtG6yr1TLslndExo
+	 UK/uOX0PMM+l+CAAjVyfcDWvDTE5FPd8PiOrsoEp24yptNiDBHZNq4NuBn3ua5yGeswfR
+	 V8JyHzoj1+1/AbkdW0PESN96qFgjeGX0wiQJ9JKrhBId16GuFGYA2F0UlI6YkVGvU8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525809;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525962;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Mailer:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=9MyCppZoMoBgh7pKVeGQ/BytLnpyf/Bxw7Ei46s0T5g=;
-	b=5iHo8veVkzR6ubD01f511poBgjRJoau6sP9xVBuNuUoymt7ARajqD3jxTFRFe7gJ98Gj
-	 euTuhfE9jHwg1OzbB4xjqyzBdk36DCCIgj6ks/eArpHBodWbXpllSVCObRECC+RlUUKiA
-	 r8xDupr03HQmajuheOpCCymJe7iyw8aao1fmcEUG4Xc9DfCu2g1A/YMH/rYGiKRQ3hkSJ
-	 r3AssOVeuEgF+aNC37wS6cFsJXRtMm1Wav2FaM3WG/9VmuFhz6sC1atbP5VARWJ9hKark
-	 RLZM8vO15MReSG22NdOVlxhW3vpD8nst/wr6kWxGPQr7s5afrfOwXJFsUmpU8mXGrjw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=tY7lA3UzCkFOLvqDD/xjkYaL5KphG+BAs9UDEI2a4Ts=;
+	b=whq0qJnwyPfJ48oeBwMXU2Q9sCVdjrirsdeEzBcaT+h8k9+jOSz3BSl4zc3IIzn6Ulvi
+	 N/O8mUZFWFDPtoHtwkQoOEKQTCRpcxgOVgmDaBAesi2olYs+JH8Xre6H1bu8XOZCafYTg
+	 SFVMhMsOpEcAnGe+dgZuflfV7DiiYyS8a2Ls4bc7tmwBqbOe5pvn0Of6JDsGxoptX4pJX
+	 BVuWIvwyakqJ7dCako+SiaHOn2Dm+oDCX/0S6yWdj3cqjlrUR4M1HDk+7fxmQfV3H2d45
+	 ZOYPwlo3wrg2RqpSDjKyBB7Dt8isDh8r7ERU1shdDK2McL7+QzdMBQCcoMzcilZz4uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HtXQ+tPc;
-	arc=none smtp.remote-ip=209.85.128.72
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com [209.85.128.72])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=MCjzFOLG;
+	arc=none smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D80606A323
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:43:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99D80606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC197606A329
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:46:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC197606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HtXQ+tPc
-Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a1fdde384cso6938175e9.3
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 08:43:28 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=MCjzFOLG
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f53e3f1f92so6605135ad.2
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 08:46:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797525807; x=1798130607; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9MyCppZoMoBgh7pKVeGQ/BytLnpyf/Bxw7Ei46s0T5g=;
-        b=HtXQ+tPcvCv/zuJSFAulA1dr+QvhzDDrlwSGIjZWTQtyQtMGYRUdUSIreTDfHcKVXi
-         hZhLRXeLNKnrryU3SbnICcWoTSsAtZgTdFLY3PQt/WnA4kQ7/mlRtkR21SkbfeSWQzOs
-         iX2GZRVejAppTTJzDdPtGPipOKXkuCcDJ6CfsMGVWOaDcMUiSbs6Fjv7ffePbwCWK6tc
-         SyFlZe+QhTairGxgXbmwJUNXLhNyK7dLIer1fVCU2YD1o0wpILIGwP1w46he49xS6UuO
-         FtB/Q/3ZSBBRSPOxlu7VPKrRSf+AzS8f6kzZnEuWqbnH/Ed/Ptj2BTrfe6URnbIkz8eS
-         MUOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797525807; x=1798130607;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=baylibre.com; s=google; t=1797525961; x=1798130761; darn=vger.kernel.org;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9MyCppZoMoBgh7pKVeGQ/BytLnpyf/Bxw7Ei46s0T5g=;
-        b=Wo+6ojPabbiuV+aaJ6KBVNgfR/2OLp+rKpUZpk7eCbLjN/xJoV32C8i8acORc2IjhY
-         cM4pICPTeZMxd3VL9T6iJTQRVuTfEasRmHZYt4bX3oUb7jD8KriL3FWpBny72VUW82Kz
-         0CYmuKniPKVy3KemW7tFA6b5EaozdmNfuoVW+Bzjaon3D4xa21SPwW3IdkvgqHw+1h4Y
-         sCwSZ+M9vTs9qeJQrTMO91xhX2YmEFlWUFPUZmNTeemsCREFEofV+kugd0lv0tEMQx/L
-         czdTz9OYP6TE4Ep9KxY37ynDtH8Ayu1gLI50hSS41JWK4hd6NJK6P2iyjATiYfUtgZZl
-         6GTw==
-X-Gm-Message-State: AB4q+uHTuOzdHxSJ6y78b7+RLdP3VSregbCjlNA+VVBseJ/gkUbpTLnL
-	LOVZUduv1QiRpij7+RFNtz6m386TPmW/CZGB+q/oBcpWNqmyfV4AfOCpRFurN/jl08MiAjkw/+4
-	x754cdc8pW/517eaCSBhJuo4zlKzad4aO+Nk6sTYb8RXiWuv9+8YVgOAXJUX3oGBoBmDLzOZtIH
-	KgH81kYVTdMqHuwTJKXyvLVSdJ+YrTHi8DtoG/FU8E18EGfjM=
-X-Received: from wmsy2.prod.google.com ([2002:a05:600d:6002:b0:4bb:73d5:ab38])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:1f91:b0:4b7:6a8b:9df2 with SMTP id 5b1f17b1804b1-4bd9e0ebc00mr45759325e9.25.1797525806786;
- Thu, 17 Dec 2026 08:43:26 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:43:25 +0000
+        bh=tY7lA3UzCkFOLvqDD/xjkYaL5KphG+BAs9UDEI2a4Ts=;
+        b=MCjzFOLGJ7hqK8X17o7+kQ3ZBCDbgpu2V64ZSHFDOuTOxs3dt7zr9uHnpLwPrVTVzD
+         r24ctdIhzdb0mNiPk9L+rq7LNsz0ZxvTpFK3FYMGZNIW4r5Hs29Vu+uyywNBVn2INV9J
+         HrwrVUR20ja5G/Ojj7A0SalkLmJDni+CP7xQbmKDMecvkrKOJ27olTkQ//wBARGs1wqO
+         8RhIE78vonObyL+a30P34CPauCrMRdbCIpWPtdY/Y85CGPygqSKsCdnNggRSYG0nn61Q
+         ItuQu6GI0tVM4RphM/f+wLqH/Pg6+d1+mZmGyKaJODtMIWoZ31DwheTnN+2udX/1gmsJ
+         xqJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797525961; x=1798130761;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tY7lA3UzCkFOLvqDD/xjkYaL5KphG+BAs9UDEI2a4Ts=;
+        b=J6edYLn4g/L76GKsQZc+NAMO1mmanuRISyuADsqQBnrtA+FonlEtRrPF4Eq2mHoeTK
+         vAyn7bPL/Rqe88shDJCA+lsEGjch3laCDzHPzsGLVJ8oX3WPTgD0es2sZGFzYf3/FZv0
+         f40Yao2KCg39Jt0xof5t/DNPWAOx8Wh9LH4UhyXNg11f/JQxztP2vA5wLSx/wwOVF5Ec
+         HoBhnmuj7ZKB1RroRGwuuuscoEW3OBo2TMTSHhJvYDFIl17gjYNmTk4Q201OoB55vEMC
+         R4/ObA6QeLiVjewDOfOzy0PxQ/ig/g1D4xpLBXgNTWGZTda+qk70H+C7ghMyCfho2zaf
+         L8Jg==
+X-Forwarded-Encrypted: i=1; AL+hErGv88hna7USYSQ6/WWJQxhN+3W44Z6PFu95aJ7/SsOSDDW/7oTgG6/HEXY3oVNmL8DrA6lysOg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHVWNHcYAptTN0GWv3fSazjMUDBy7apNAWdF5kyXkSpe7ceehfC
+	3QYMlguU7Ww5U1/ieRGupQS4VN/8jT3fKHsNppyDHYGb7X8F2x02rOkTTJHhRJ1sGB0=
+X-Gm-Gg: AZFdTZdZ0ylvwr02XKfLciqASaKzjo1TJCFV3EXd6NZtSTtPY8j+c8+aHKm07jlwZEs
+	UZcFGvUiRBfYFppn/ylbBt4xEyF3J8fvn9aXFred8q1ig4Rni5zpejtJwVr/GKOqo3zlbwrJAdy
+	KMpRKgMgDd2wlI+lV1uiY3afcVr9LTx/6gvY4CyER6LA/S1/VrZ6z7AJRWv3oiJ8CmwxmEO4DxU
+	gPFHhxB0VeRtXsZVwLcWBXcTqZroc/nTLjwuk+Vp9ZU8Bacbl6Y3NlZV14oc0QrltXBSIG7yeRp
+	4EjUjB+O1L57fFMfL8gR1bhevaBr00BJEXbnJffAFJyAnYlqZuaRZYa9HExEt3iHT1+Oueaikog
+	xO1ZQ7dA+Rn51FV6fyjaSQOGzEcryCjC+2yxBNEbThhT9uPOruXJhH0mZn+MAHWWtqOGmQZhVT4
+	dhpTq4pAND0mWHwVRJ64wv8RWFedD31wt5A0u9DPN8/jlZ4k2wbrlB49slBOoNHsJndZeiACPHe
+	/obwUmSqB0dN6Pf182nPVbAJ59pDJwI5Gai4Pn6X6sUjT2TQKK2obvYK9e65oFOwDVBB9qT2GmP
+	J/24KRl7I5XsKIAEWDS+zky/iQ9/IrG7NSMUEDtRH5N4yLgK
+X-Received: by 2002:a17:903:1b25:b0:2f5:65e5:76f6 with SMTP id d9443c01a7336-2f565e57730mr2310925ad.43.1797525960863;
+        Thu, 17 Dec 2026 08:46:00 -0800 (PST)
+Received: from localhost ([71.212.200.170])
+        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f56332eeedsm4487875ad.22.2026.12.17.08.46.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 08:46:00 -0800 (PST)
+From: Kevin Hilman <khilman@baylibre.com>
+To: Yige Jiang <yigejiang86@gmail.com>,
+	Nishanth Menon <nm@ti.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-omap@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] soc: ti: pm33xx: Fix nvmem reference leak on every suspend
+In-Reply-To: <rc-300c-20261202-vc-291-a46a1ec08f4f@gmail.com>
+References: <rc-300c-20261202-vc-291-a46a1ec08f4f@gmail.com>
+Date: Thu, 17 Dec 2026 08:45:59 -0800
+Message-ID: <7h1p7flut4.fsf@baylibre.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,77 +99,37 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217164304.911435-1-jpiecuch@google.com>
-Subject: [PATCH 6.12.y] sched_ext: Skip put_prev_task_scx() ENQ_LAST warning
- under core scheduling
-From: Kuba Piecuch <jpiecuch@google.com>
-To: stable@vger.kernel.org
-Cc: Kuba Piecuch <jpiecuch@google.com>, Tejun Heo <tj@kernel.org>, 
-	David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
-	Changwoo Min <changwoo@igalia.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Sasha Levin <sashal@kernel.org>, sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain
 
-Stable commit 6267ebee9f2f ("sched_ext: Don't warn on core-sched forced
-idle in put_prev_task_scx()") (upstream b7d9c359e5cf) gated the missing
-SCX_OPS_ENQ_LAST warning in put_prev_task_scx() on
-sched_cpu_cookie_match(rq, p), assuming a forced-idle CPU always has a
-cookie mismatch with @p.
+On Wed, 16 Dec 2026, Yige Jiang <yigejiang86@gmail.com> wrote:
+> am33xx_pm_end() calls devm_nvmem_device_get() on the RTC class device
+> (&omap_rtc->dev) on every suspend attempt, am33xx_pm_begin() does the
+> same for suspend-to-RAM with off-mode enabled, and am33xx_pm_rtc_setup()
+> does it once per probe. Each call takes a reference on the nvmem device
+> and on the rtc-omap module and adds a devres entry to the RTC device,
+> which pm33xx does not own, and nothing in pm33xx puts them. They are
+> only dropped when the RTC device is deleted, so every system suspend,
+> which root or a user allowed to suspend can repeat, adds one more set
+> until rtc-omap is unbound.
+>
+> Use nvmem_device_get() instead and put the nvmem device after the last
+> access to the scratch registers in each function. A failed lookup takes
+> no reference, so the error paths are unchanged.
 
-Core scheduling can also force a CPU idle when both @p and the core have
-cookie 0. If @p is an untagged sched_ext task with an expired slice, a
-cookied task is picked for this CPU (from a higher class or the local DSQ),
-and an untagged task on an SMT sibling wins the core, pick_next_task() sets
-rq->core->core_cookie to 0 and skips sched_core_find() (core_tree only
-holds cookied tasks), forcing this CPU idle. put_prev_task_scx() then sees
-sched_cpu_cookie_match(rq, p) == true (0 == 0) and trips WARN_ON_ONCE when
-SCX_OPS_ENQ_LAST is unset.
+Reviewed-by: Kevin Hilman (TI) <khilman@baylibre.com>
 
-Replace sched_cpu_cookie_match(rq, p) with !sched_core_enabled(rq),
-matching the relaxation in mainline commit d954004205c1 ("sched_ext: Fix
-rq->core_pick corruption under core scheduling").
+Tested on top of omap/for-next (v7.4-rc1-34-g7f8780639fd8) on an AM437x
+GP EVM and an AM335x ICEv2 (omap2plus_defconfig, wkup_m3 firmware
+0x192).  Over five rtcwake suspend/resume cycles,
+/sys/module/rtc_omap/refcnt goes up by one per suspend without this
+patch, and stays put with it, on both boards.
 
-This is a stable-only fix: mainline made this change in v7.3-rc1 as part
-of d954004205c1, whose remaining hunks depend on commit 4c95380701f5
-("sched/ext: Fold balance_scx() into pick_task_scx()") from v6.19 and
-cannot be backported to 6.12.y.
+Tested-by: Kevin Hilman (TI) <khilman@baylibre.com>
 
-Fixes: 6267ebee9f2f ("sched_ext: Don't warn on core-sched forced idle in put_prev_task_scx()")
-Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
----
-This patch was written with the help of an AI coding assistant. I have
-reviewed the patch and verified the tests run by the tool.
+@Nishanth.  This file touches pm33xx.c which is under drivers/soc and
+maintained by you, but is really about the legacy devices.  Should I
+update MAINTAINERS to add this file (and wkup_m3) in this dir to be
+under the OMAP2+ entry?
 
-Sasha asked for this 6.12.y version of the 6.18.y fix:
-https://lore.kernel.org/all/2026-12-14-1-daily-reply-0015@kernel.org/
-
- kernel/sched/ext.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/kernel/sched/ext.c b/kernel/sched/ext.c
-index b460a15796d8..11d3dc5850a9 100644
---- a/kernel/sched/ext.c
-+++ b/kernel/sched/ext.c
-@@ -3107,11 +3107,12 @@ static void put_prev_task_scx(struct rq *rq, struct task_struct *p,
- 		 * ops.enqueue() that @p is the only one available for this cpu.
- 		 *
- 		 * Core scheduling can force this CPU idle while @p stays
--		 * runnable. @p's cookie then won't match the core's, so skip
--		 * the warning in that case.
-+		 * runnable. @p's cookie then either doesn't match the core's
-+		 * or both are 0, so skip the warning when core scheduling is
-+		 * enabled.
- 		 */
- 		if (sched_class_above(&ext_sched_class, next->sched_class)) {
--			WARN_ON_ONCE(sched_cpu_cookie_match(rq, p) &&
-+			WARN_ON_ONCE(!sched_core_enabled(rq) &&
- 				     !static_branch_unlikely(&scx_ops_enq_last));
- 			do_enqueue_task(rq, p, SCX_ENQ_LAST, -1);
- 
-
-base-commit: d55bde4653692400e0cbb40c5400b295da34bf82
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Kevin
