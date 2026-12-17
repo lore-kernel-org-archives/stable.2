@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535474;
-	b=Pq98nu2NqUMNDvz8sORFJTeOEMYtfK7cV8vylneVqPe9zHjwl/wclAt6gzWyDIT7VNOe
-	 ZVdnE53XQDjEKMSIP4RTowkPd8F1qewfeJxS43WYTrNctl32F46HM1d0SAKZxGWdDT3Fy
-	 4wTECFYz+pNLn0pq7gYyQuI+H9F8yiouZ+d6J2ELtBJRi8co9uZ1Ger/hCr0Mbr19jG39
-	 gol99t8Cs06oI1e7nryey7bwLwWum6XiPfxGlkAjbi5BmDLDYwpDT6wV0Ni+P21fN0coX
-	 iNc5HYfAVrnt3Ao3FLXiwIN2Xj9qD/WZl0vjJKPKaURdRp6Ku2x1egxp5Mi6boy2iKg==
+	t=1797535544;
+	b=qSTmj9um/7j/Wh5j7j+t2q1AVapLlzm2WWdwOP8W4vTbR2KlhLXCKkjHVOvkDRyaYEho
+	 u5Hc3hrH5t3HJEBtWZa2GJMO+kSSfMeTZmdqg2LGDWWpY8DLA/w0Jz2VOzEF4EE/cDfU2
+	 4f+BPIALTuuu513csOZge0xLUy+xoLr7xaNw5DcIbrh71JzjIJVGoswNv0Gpk9uaiaieq
+	 FSYJ1YEx2jIqKTOZEgJ4gRBLQnHkAqL5Quf0ieYjLFgh4hUZ5+X5KwfTNMrATEjEBE2MQ
+	 BuUXZkbXnRh/YSelIr9NTikqT5T42oaeqF3W/yWy79eumIHeeVBr21suqeRM5FnBtYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535474;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IjujnWmP00qF51NvF4yMOCBKrb+3TKn5XcgptVBc3lQ=;
-	b=Tvks4vZkWhQF8VLDJBFfKMSmGz0W0aRoZ4nVLgPl7Mmg+4Rk4zY5Z0NV5CzgTlG3oqgu
-	 olicagJGq5lJv3zlWb4eXT8H632Ir3z6eU9bLpawiKVhWb0OF1jHqxqpydCLAmR1hg9uF
-	 oWBCCK+mCMLAU2ppepljGqPG3YC5ZxAJZw9+t2aIk6QOsPvMeHIfJg9X2V4cfwPDpajVW
-	 KWoS13zIKNjZzCZg5nYCiRROcosMyO61KuKXikcCJzSktH41HlM4j4F5btjel9rwdGWUZ
-	 XwLmwo+H+FPJHgtcSxFgYD24GlpymuIKACCivMA8SltnLMFoMSa4toJAlwWWL84r/lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535544;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=E0CWYbFx/pSb2Z975hnqrOCY2hZtQ+1fm2GE3Mp3wKs=;
+	b=2Y6bUdOwybRHTtqAwJ+d1GwGwk1/RaHsXEp1FZis5omKUhMY8e252pGcwE3qmrsLDoa/
+	 +20lvOmXaDyATk2y4AM0O3MHrF1zVbpYD7GIhBGpJxStx2jYI7OD2UoKtlSyNMps2koIq
+	 h8HiU9U4go3cmAJ2V/n51TtFqqEBGx0s+dIRCd67gzfCWikki0NNkiLyS4YAm/2G+8Uik
+	 qUmtXm3TTsnPCeJKHI7mFVnCifpMq1SttRuNYmxHIufpqhNWCGdILWoeFV0H3v2aeF3WS
+	 VBOPCShGf129xVOR97IXVe6TXV7/OqGHc7aT4Dd7+PWfo3ptiT0P8bsioVqwb8I3HUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ITFqOeeO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbDMLIYU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79E0606A32E
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:24:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3425A606A6A2;
+	Thu, 17 Dec 2026 19:25:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ITFqOeeO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 531D01F000D9
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:24:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbDMLIYU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519DB1F000E7;
+	Thu, 17 Dec 2026 19:25:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797535474;
-	bh=IjujnWmP00qF51NvF4yMOCBKrb+3TKn5XcgptVBc3lQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=ITFqOeeOLFm6gZZf9j6zMlVOS2Didj64vy7jPZyiiom+3aFwIlPsw2Sj7xMQeOwDA
-	 EnkiS7oivW1dt/QvEnGiZAgm1Oag3NKHtL/Wz1DlYNiao4PspFCjNN92DvyoJI8GBd
-	 vfinthZGg7ucSCuS6Y07ix3ZcXw3w3QIgRt5f5kBHITEQJqc7/8kExVcsb61arBwUW
-	 04zFkVtqr0EGZMzA5i8r39jwcQlGGx9/BTUOlMoiOPNj+RCNcpNDot8WLe55qeQn/A
-	 w0GuP+5eqjSm/uLEO/mKZOgof/dYoxrt2dLSMLu7JwMbQmyBwoshIDoepgioDkCp6U
-	 /TI9wki5Lt6QQ==
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b22635df33so10759751fa.1
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:24:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGwcz6Gn9+7zbRsx78HWxndUCPfHkw+FbLvq2IjODHOvt94LNWFVAVfcNonaD22UkRhyF3d0Fk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uETPIyr9b9fedjdsjUCgDZl7qO1bZuoRASWhJvbUOB6kUy2yAlX
-	QK1mMidU5gcQAYytKWs6vQ4r2KR0HLl7GvXUFoMW/wWSFF6bvInV2mgZl6bgPFsg8Bz/v4lQmtx
-	asGIOOEKvkGSMiyZ4cmdXls3nPoK3A3M=
-X-Received: by 2002:a05:6512:31cf:b0:5c5:5249:1807 with SMTP id
- 2adb3069b0e04-5c55af17aafmr739682e87.38.1797535472793; Thu, 17 Dec 2026
- 11:24:32 -0800 (PST)
+	s=k20260515; t=1797535544;
+	bh=E0CWYbFx/pSb2Z975hnqrOCY2hZtQ+1fm2GE3Mp3wKs=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=HbDMLIYUz80KC5r/EpqwhlL/bqawUU7oDOHaSckkteyxS49Gg/fNKrtGUMbWV2Fb3
+	 +f6svoQ3mTK78lQNpbmY7C6H1fcZo5XaL4PoNf48WcuN2skZa3rBAkU2C/ZyTkjqTf
+	 LoE83NvkP5e4tHS5PsqOOil76KmOMRqL8dSASS5TSOhCuD6Cm9bf8SRKcPaOOc8Z3y
+	 sz5O3aBcpJGVCyqj+rFWwmrKzi8FyaHOSjhxMBFNCpibDNgprLCbYeB7vrLLemS+9W
+	 nyc1OT1f4nq2fNAIbloax6airRqUp9SqP1UTu9PtaC7qwt3Yz3r2+2KgOUdWLvSzA0
+	 eP6mEQ1dU2tKw==
+Subject: Re: [PATCH net v3] net/ncsi: keep the request alive through transmit
+From: netdev-bot+sashiko@kernel.org
+To: xuyuqiabc@gmail.com
+Cc: netdev@vger.kernel.org, sam@mendozajonas.com, fercerpav@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, gwshan@linux.vnet.ibm.com,
+ joel@jms.id.au, lvsr1@lenovo.com, xuyq21@lenovo.com, stable@vger.kernel.org
+Date: Thu, 17 Dec 2026 19:25:42 +0000
+Message-ID: <179753554286.3147.2293022525564440763@kernel.org>
+In-Reply-To: <20261216072303.2220069-1-xuyuqiabc@gmail.com>
+References: <20261216072303.2220069-1-xuyuqiabc@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -59,147 +63,236 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com> <ayQyh-CFDAVJEjTz@black.igk.intel.com>
-In-Reply-To: <ayQyh-CFDAVJEjTz@black.igk.intel.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 17 Dec 2026 20:24:20 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
-X-Gm-Features: Aa3M54rDJpNnQZ0uqhfyVI2PxkKillcFJtkFtrrx_ZpAmuZnBSbshFCDwRO9Hl8
-Message-ID: <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
-	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	stable@vger.kernel.org, regressions@lists.linux.dev, 
-	Brian Norris <briannorris@chromium.org>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Andi Shyti <andi.shyti@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 17, 2026 at 8:05=E2=80=AFPM Heikki Krogerus
-<heikki.krogerus@linux.intel.com> wrote:
->
-> On Thu, Dec 17, 2026 at 04:21:55PM +0100, Rafael J. Wysocki (Intel) wrote=
-:
-> > On Wed, Dec 16, 2026 at 8:33=E2=80=AFPM Rafael J. Wysocki (Intel)
-> > <rafael@kernel.org> wrote:
-> > >
-> > > On Wed, Dec 16, 2026 at 5:48=E2=80=AFPM Rafael J. Wysocki (Intel)
-> > > <rafael@kernel.org> wrote:
-> > > >
-> > > > On Mon, Dec 14, 2026 at 1:56=E2=80=AFPM Rafael J. Wysocki (Intel)
-> > > > <rafael@kernel.org> wrote:
-> > > > >
-> > > > > On Mon, Dec 14, 2026 at 4:56=E2=80=AFAM Augusto Caringi <acaringi=
-@redhat.com> wrote:
-> > > > > >
-> > > > > > On Mon, Dec 08, 2026, Rafael J. Wysocki wrote:
-> > > > > > > Can you please ask the reporter to simply revert 29f3bb41bb31=
- and retest?
-> > > > > >
-> > > > > > Following up on the SYNA3602 touchpad regression (BZ#2592640):
-> > > > > >
-> > > > > > The revert of 29f3bb41bb31 did not fix the issue as you expecte=
-d.
-> > > > > > Further testing identified the actual culprit:
-> > > > > >
-> > > > > >   bb77d679bdf6 PM: runtime: Update last_busy in rpm_resume() fo=
-r active devices
-> > > > > >                [ Upstream commit 55b2b8af704f ]
-> > > > > >
-> > > > > > A revert of this commit on 7.3.8 was tested by the reporter acr=
-oss
-> > > > > > 4 consecutive boots, with the touchpad working correctly every =
-time and
-> > > > > > no "irq 27: nobody cared" events in any of the logs.
-> > > > > >
-> > > > > > Our analysis suggests the i2c_designware controller (LPSS I2C0)=
- goes
-> > > > > > through a D3cold transition during initialization after this co=
-mmit,
-> > > > > > at a point where i2c_dw_isr is already registered.
-> > > > >
-> > > > > So have you figured out why it did not happen before commit 55b2b=
-8af704f?
-> > > > >
-> > > > > It is unclear to me why updating last_busy would cause an unwante=
-d
-> > > > > suspend to occur.
-> > > > >
-> > > > > > The D3cold=E2=86=92D0 resume appears to generate a spurious int=
-errupt that the driver cannot
-> > > > > > handle,
-> > > > >
-> > > > > Which indicates a driver problem.
-> > > > >
-> > > > > > resulting in IRQ 27 being permanently disabled and the
-> > > > > > subsequent touchpad probe failing with -ETIMEDOUT. The 1000ms
-> > > > > > autosuspend delay set by the driver and the ~1 second gap obser=
-ved
-> > > > > > between LPSS initialization and the "nobody cared" event in the=
- boot
-> > > > > > logs are consistent with this theory.
-> > > >
-> > > > Is the i2c_designware controller a platform device or a PCI device?
-> > >
-> > > I gather from the logs attached to
-> > > https://bugzilla.redhat.com/show_bug.cgi?id=3D2592640 that it is a
-> > > platform device.
-> > >
-> > > In that case, the reason why it works without commit bb77d679bdf6 is
-> > > probably because dw_i2c_plat_probe() doesn't update last_busy (and th=
-e
-> > > driver never updates last_busy directly at all AFAICS).  Since
-> > > last_busy is zero and the device is active to start with, the
-> > > PM_RUNTIME_ACQUIRE() in i2c_dw_probe() doesn't cause an autosuspend
-> > > timer to be started and the device remains active till the first
-> > > transfer.
-> > >
-> > > With that commit in place, PM_RUNTIME_ACQUIRE() itself updates
-> > > last_busy which allows an autosuspend timer to start, so the device
-> > > gets suspended and receives an interrupt while suspended.
-> > >
-> > > If I'm not mistaken, the attached (untested) patch should make the
-> > > symptom go away.
-> > >
-> > > The expectation in the driver seems to be that the device will not be
-> > > suspended if it was active to start with and last_busy was never
-> > > updated, but if user space flips power/control auto -> on -> auto in
-> > > the meantime, it will cause the device to suspend, so the expectation
-> > > has never been actually correct.
-> > >
-> > > If the driver wants the device to never suspend before the first
-> > > transfer, it needs to ensure that explicitly.
-> >
-> > AFAICS, there's no proper synchronization between i2c_dw_isr_master()
-> > (in particular) and i2c_dw_runtime_suspend().  The
-> > pm_runtime_suspended() check in i2c_dw_isr_master() is racy and the
-> > driver uses autosuspend, which means that an autosuspend timer may
-> > trigger when interrupt processing is in progress.
-> >
-> > I think that i2c_dw_probe() should just leave the device's runtime PM
-> > counter at 1 until the above is addressed properly.
->
-> I only started looking at this issue, so no answers yet, but git-blame
-> gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
->
-> I don't yet know if it has any effect to this issue, maybe not, but it
-> changes the behaviour, and IMO should be just reverted.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Indeed, reverting commit beec6b0a30da would address the observed
-symptom if I'm not mistaken, although replacing it with
+Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
 
-guard(pm_runtime_noresume)(dev->dev);
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-would be even better.
+- [Medium] In ncsi_xmit_cmd() (net/ncsi/ncsi-cmd.c:405-417), when
+  dev_queue_xmit() returns a negative errno and timer_delete() returns…
 
-However, it would not address the general interrupt handler vs runtime
-suspend callback synchronization issue, which might still occur if
-events did not line up properly.
+Pre-existing issues:
+- [High] ncsi_unregister_dev() (net/ncsi/ncsi-manage.c:1937-1955) frees
+  ndp with kfree(ndp) at line 1954.
+- [High] ncsi_rcv_rsp() and ncsi_validate_rsp_pkt() (net/ncsi/ncsi-rsp.c)
+  never check the received frame length.
+
+--
+
+net/ncsi: keep the request alive through transmit
+
+This patch replaces the used/enabled flags in struct ncsi_request with a
+refcount. The sender holds one reference and the response timer holds a
+second, and a response or a transmit error claims the timer reference
+only if timer_delete() succeeds. The pending_req_num accounting moves
+under ndp->lock on the final put.
+
+> diff --git a/net/ncsi/ncsi-cmd.c b/net/ncsi/ncsi-cmd.c
+> index b3ff37a181d73..636cce7636602 100644
+> --- a/net/ncsi/ncsi-cmd.c
+> +++ b/net/ncsi/ncsi-cmd.c
+
+[ ... ]
+
+> @@ -389,20 +392,27 @@ int ncsi_xmit_cmd(struct ncsi_cmd_arg *nca)
+>  	else
+>  		eth_broadcast_addr(eh->h_source);
+>  
+> -	/* Start the timer for the request that might not have
+> -	 * corresponding response. Given NCSI is an internal
+> -	 * connection a 1 second delay should be sufficient.
+> +	/* Keep the sender's reference until dev_queue_xmit() returns.
+> +	 * The timer owns a second reference which a response or a transmit
+> +	 * error can claim by cancelling the timer before it expires.
+>  	 */
+> -	nr->enabled = true;
+> -	mod_timer(&nr->timer, jiffies + 1 * HZ);
+> +	skb = skb_get(nr->cmd);
+> +	spin_lock_irqsave(&ndp->lock, flags);
+> +	refcount_inc(&nr->refs);
+> +	mod_timer(&nr->timer, jiffies + HZ);
+> +	spin_unlock_irqrestore(&ndp->lock, flags);
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but
+what happens to a pending request timer when the device is torn down?
+
+ncsi_unregister_dev() frees ndp, which embeds requests[] and every
+request timer_list. It does not cancel any of the request timers first:
+
+net/ncsi/ncsi-manage.c:ncsi_unregister_dev() {
+	dev_remove_pack(&ndp->ptype);
+	...
+	disable_work_sync(&ndp->work);
+
+	kfree(ndp);
+}
+
+With this patch the timer holds its own reference on nr, which keeps
+nr->cmd alive. Only the timer callback or a successful timer_delete()
+can drop that reference. dev_remove_pack() runs first, so no response
+can arrive to cancel the timer.
+
+If a request is still in flight at teardown, can ncsi_request_timeout()
+run up to 1s after kfree(ndp)? Examples are a channel monitor GLS, a
+netlink command, or a probe to an absent package, which always waits
+the full second. The callback would then touch freed memory:
+
+ncsi_request_timeout()
+    skb_network_header(nr->cmd)            <- freed nr
+    ncsi_find_package_and_channel(ndp,...) <- freed package list
+    ncsi_put_request(nr)
+        refcount_dec_and_lock_irqsave(&nr->refs, &ndp->lock, &flags)
+        schedule_work(&ndp->work)
+        consume_skb(cmd)
+
+The timer wheel would also still link the freed timer_list. Any cmd or
+rsp skbs still attached at teardown would leak.
+
+ftgmac100_remove() calls ncsi_unregister_dev() before
+unregister_netdev(), while the interface may still be up:
+
+drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_remove() {
+	if (priv->ndev)
+		ncsi_unregister_dev(priv->ndev);
+	unregister_netdev(netdev);
+}
+
+Now that the timer owns a reference, would it be enough to call
+timer_shutdown_sync() on each request timer before kfree(ndp)? When the
+timer was still pending, its reference would also need to be dropped.
+
+>  
+> -	/* Send NCSI packet */
+> -	skb_get(nr->cmd);
+> -	ret = dev_queue_xmit(nr->cmd);
+> +	ret = dev_queue_xmit(skb);
+>  	if (ret < 0) {
+> -		ncsi_free_request(nr);
+> -		return ret;
+> +		/* If the timer was already claimed, RX or the timeout
+> +		 * handler owns completion and will report the outcome.
+> +		 */
+> +		if (timer_delete(&nr->timer))
+> +			ncsi_put_request(nr);
+> +		else
+> +			ret = 0;
+
+[Severity: Medium]
+Can this report success for a command that was never sent?
+
+Every negative return from __dev_queue_xmit() is a drop path (-EINVAL,
+-ENOMEM or -ENETDOWN). The skb is freed without being transmitted, so
+the Network Controller never sees this command.
+
+If RX won timer_delete() in ncsi_rcv_rsp(), the frame it matched cannot
+be a reply to this command. It would have to be a stale or foreign
+frame with the same 8-bit IID.
+
+ncsi_rcv_rsp() matches on hdr->id only and picks the handler from the
+response's own type. ncsi_validate_rsp_pkt() never compares that type
+with nr->cmd. So the stale response's handler has already changed
+channel state by the time this path returns 0.
+
+Before this patch the TX error was always returned to the caller. For
+example, ncsi_suspend_channel() has this on its error path:
+
+error:
+	nd->state = ncsi_dev_state_functional;
+
+With ret forced to 0, ncsi_suspend_channel(), ncsi_configure_channel()
+and ncsi_probe_channel() skip their error branches. They continue as if
+the dropped command (Select Package, Enable Channel, Set MAC and so on)
+had executed.
+
+For netlink-driven requests, userspace can get a successful reply built
+from a response that does not belong to its command.
+
+The same applies when the timeout handler claimed the timer. That path
+only reports a timeout or advances the state machine, while
+ncsi_xmit_cmd() returns 0 for a frame that was dropped.
+
+>  	}
+> +	ncsi_put_request(nr);
+>  
+> -	return 0;
+> +	return ret < 0 ? ret : 0;
+>  }
+
+[ ... ]
+
+> diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
+> index 84cc8ac0ca2f8..43282684cbfea 100644
+> --- a/net/ncsi/ncsi-rsp.c
+> +++ b/net/ncsi/ncsi-rsp.c
+> @@ -1211,18 +1211,19 @@ int ncsi_rcv_rsp(struct sk_buff *skb, struct net_device *dev,
+>  	/* Associate with the request */
+>  	spin_lock_irqsave(&ndp->lock, flags);
+>  	nr = &ndp->requests[hdr->id];
+> -	if (!nr->used) {
+> +	if (!refcount_read(&nr->refs)) {
+>  		spin_unlock_irqrestore(&ndp->lock, flags);
+>  		ret = -ENODEV;
+>  		goto err_free_skb;
+>  	}
+>  
+> -	nr->rsp = skb;
+> -	if (!nr->enabled) {
+> +	/* Only the caller that stops the timer owns its reference. */
+> +	if (!timer_delete(&nr->timer)) {
+>  		spin_unlock_irqrestore(&ndp->lock, flags);
+>  		ret = -ENOENT;
+> -		goto out;
+> +		goto err_free_skb;
+>  	}
+> +	nr->rsp = skb;
+>  
+>  	/* Validate the packet */
+>  	spin_unlock_irqrestore(&ndp->lock, flags);
+
+[Severity: High]
+This isn't a bug introduced by this patch, but since this function is
+being reworked: is the received frame length checked anywhere before
+ncsi_validate_rsp_pkt() reads the payload and checksum?
+
+Several response types have payload -1 in ncsi_rsp_handlers[]: GP,
+OEM, PLDM, QPNPR, SNPR and GMCMA. For these, the payload comes straight
+from the wire:
+
+	payload = nrh->payload;
+	if (payload < 0)
+		payload = ntohs(hdr->length);
+	ret = ncsi_validate_rsp_pkt(nr, payload);
+
+The length check in ncsi_validate_rsp_pkt() then compares that value
+with itself:
+
+	if (ntohs(h->common.length) != payload) {
+
+The checksum code then reads at offsets derived from it:
+
+	pchecksum = (__be32 *)((void *)(h + 1) + ALIGN(payload, 4) - 4);
+	if (ntohl(*pchecksum) == 0)
+		return 0;
+
+	checksum = ncsi_calculate_checksum((unsigned char *)h,
+					   sizeof(*h) + payload - 4);
+
+There is no skb->len, skb_headlen() or pskb_may_pull() check anywhere
+in ncsi-rsp.c. ftgmac100 allocates RX buffers of RX_BUF_SIZE, which is
+1536 bytes.
+
+Could a short frame with a large length field read up to about 64KB
+past the skb data in RX softirq context? The frame only needs an IID
+that matches an outstanding request and must win timer_delete(). Probe
+and netlink requests keep their timers pending for up to 1s.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216072303.2220069-1-xuyuqiabc%40gmail.com
