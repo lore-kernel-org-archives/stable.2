@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797544935;
-	b=IHykD0e/7SbqhXtHcUCqcR+/alKwgsejl54FA2njwztEc8sCdbJruaFYm9eE3N4iDaMD
-	 +FewCC8dVEZZkcaY7CyEzSCwFo7pD0WV/YmwQ8ieRJpra/4WrjWvS7tNHNpdv3P5PLcj2
-	 o6nmh/nD152RSXWHYsQs2aabHp0CfABvwgx1wdjSTugAHYe4Yc/ik9Laahq9IfB4pzvjU
-	 nQOBuG2nkChb2qkf9MkIX6eFYv4nGxrPZ8Gsuhro2SILl/XZ5l11z1xV6JmsTNr79mBkn
-	 b3lgSl9fN7FSNDFT7pARWaXxp5GdMEnpu2nPX+CHQ0HZ0ORBNf9YGm/2GFmihR5+xCQ==
+	t=1797544936;
+	b=CuTw2QKvSawFvo2zViUXWh4rBUM1txCf8J15QN+TjssnHkWfwolvqDxa5m5q8kRhQldy
+	 wfIU7Q0vt8M1M3nx1kIi/uYEbTjbcCG2rIpJSfSNYuUDH5QSmuTLgo4ttRKMT5vP6cELT
+	 eHDE1Pbkpilwjozq4RtkVCVzuQOtXbwFL18u9jVKO3vuAn1mkk5/VhBEoRa+QiW4boB31
+	 6CwXMFQ3H42d4LGD03jmkiue0cb8iohGX16nrgOyCbG6ed79hMKqZmlJoO+XuOrWXQ+zl
+	 zipFH6EWAnkUK/fuP8eBWZy2y2WYa9TVMrr5eiFDwZk1NPH1fnlRHcupb35j2sKhrBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797544935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797544936;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zONvGLBjUV8hiaaUcvUeXzRibALLKhkxIlo8CXv0suI=;
-	b=QtvbNLe2lsOcNZXtw1ZwbVfF1bhQPmmf269TleoNRKjytEFbujQvqKdlzehnv9isx9V9
-	 jbE8TJgNTIsFqSYJbUAs8ghHVzqDNm66z+gyx3ZmGMNvCgBEN0Mg47/mG/otbSKRcAkDR
-	 gCmRheZKgaMHIVn12ieMbFvhXDCWQ8QzcOHWwkP1YiZrt31qUDjJkC3KVvy730Scp/icp
-	 WTjMev5Gvgx63Tw0DXCRkuS6qJksb3tJ7Mo8FP8LDypPWkpQcGk6bjGs6g/OgJOWgj3Dz
-	 p6yL5YfO1i0j/mPKNRqDMNnbs7cSmuruDCseskkDtGuEXcW2r6It8qf4ax68Mn+wVzA==
+	bh=4Z1pxPWMaquTQY8GVMsWU+y5TdW7nCZMt3zKa5eDoJ8=;
+	b=M+8mhyrvlQUj9TGfN1CnsNBWNyXXMTP/zKwtUIee9Zih9Ca82o4g+ydsrR0ZUH55Nf8B
+	 EgFJm4JK0a9TsX4wb6hNf9Yse6xW0S2CUaiDn0NzXfv8Y7Zzf/n6Y58G5UmWZd8EegHcx
+	 ZzknbrbVc+wP4UsscThWyNapqAJMagIyVI4SySWybYEpRo1tqgzMZQAVLb+g90uRQdKEL
+	 bkvIInKUBjTZ8jiqji3onU9LP0iS2CYviQRKM+rBt2cdHaTx3RKomwTFQSjSI/0UlnQrX
+	 +E/EtkEh+R39OtHc7zsXH+A6hv0PPLc6KOBZ8JjfiyqZcNtCTU3cVYLZeUQRrUEbf3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MUd+v/6x";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H//yYtnR";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D931B606A32D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 22:02:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7800E606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 22:02:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MUd+v/6x
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4CEE1F000DA;
-	Thu, 17 Dec 2026 22:02:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H//yYtnR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1B81F000DD;
+	Thu, 17 Dec 2026 22:02:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797544935;
-	bh=zONvGLBjUV8hiaaUcvUeXzRibALLKhkxIlo8CXv0suI=;
+	s=k20260515; t=1797544936;
+	bh=4Z1pxPWMaquTQY8GVMsWU+y5TdW7nCZMt3zKa5eDoJ8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MUd+v/6xJxLMm4o+3+B/IvfTs2RyvoDxxfS82gT72amfKcTwAtBC2HZrxNBfCaRVp
-	 +ol++JwUh+w5U9Z5wShlTZJg1A0mvLvnpXopb5hGUsn4WubDsh8ldlv1UIsDnGS7R5
-	 5e+EDsvswD1Dz7WGZOam6sASpoTriVXW2617R8PE1F8/eut1gFdZdXmGfNl4tA0foE
-	 gwgz8fHJ25mqsFldf3NGMSSgjhHHbKMMw+9PLVgD/iA9DanhBETdSHlJ8WH1o7Q3Hk
-	 zoEhBNmpW+ymoGSxqAtKndfScQetinkqA/cQsnIqDeK3yTsjIN20ER1AHRFCjpOvzW
-	 8bQ/C7c5tJ5rw==
+	b=H//yYtnRriitkg7eRhreQSSAMkJfb1vsHZp+ymVbDzMP5z2FsjRswnZtesW5jubBM
+	 F6aHFjd3Vq2sFzNAy1Uzn+WnklmPzauRquIBIm3hrDmFlfMDd+bZYqPHhTB1FhG4Jx
+	 PAToDhD+sSpw+W6mRkXUnxoYeUpTph6p3hZCb1EjVwfTDCHsuU94W7PjwpTvlxu7FH
+	 raXBrTxj3by/cqaadPr4Suq79UfWKqknk7BqsGoUjWqkQMZ+ExlkeDUhLaFeAhYtn2
+	 W9/ROVqcNirc+9Asr8kYg59U1X2j0za7t6jWq2wxy71HCv/QEq5NyncxXJucQ4zKqo
+	 ARRb4tdEewBmw==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>,
+Cc: koraynilay <koray.fra@gmail.com>,
+	Ian Bridges <icb@fastmail.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 1/2] ksmbd: preserve compression state in set basic info
-Date: Thu, 17 Dec 2026 17:02:12 -0500
-Message-ID: <20261217220141.863308-1-sashal@kernel.org>
+Subject: [PATCH 6.18.y 2/2] ksmbd: fix timestamp corruption on special values
+Date: Thu, 17 Dec 2026 17:02:13 -0500
+Message-ID: <20261217220141.863308-2-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121651-boxing-ravioli-1507@gregkh>
+In-Reply-To: <20261217220141.863308-1-sashal@kernel.org>
 References: <2026121651-boxing-ravioli-1507@gregkh>
+ <20261217220141.863308-1-sashal@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,47 +63,116 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Namjae Jeon <linkinjeon@kernel.org>
+From: koraynilay <koray.fra@gmail.com>
 
-[ Upstream commit bea20b65163500b2192fa10933fbf3a7edd5044a ]
+[ Upstream commit e803eb371559d64f337d3078d5e7749716b39160 ]
 
-FILE_ATTRIBUTE_COMPRESSED is controlled by FSCTL_SET_COMPRESSION and should
-not be set directly through FileBasicInformation.  Keep the existing
-compression state when updating basic attributes and ignore the compressed
-bit supplied by the client in the basic information request.
+When a timestamp is being sent with "-1" or "-2" as its value because it
+should be ignored, as specified in MS-FSCC 2.4.7 FileBasicInformation,
+ksmbd would clobber it in both the xattr and on-disk value by setting it
+to -1.
 
+simple reproducer:
+
+echo test > file.txt
+smbclient //127.0.0.1/test -U user%pass -c "put file.txt repro.txt"
+smbclient //127.0.0.1/test -U user%pass -c "allinfo repro.txt"
+smbclient //127.0.0.1/test -U user%pass -c "setmode repro.txt +h"
+stat repro.txt # the actual file on disk behind smb
+smbclient //127.0.0.1/test -U user%pass -c "allinfo repro.txt"
+
+which would show, respectively:
+
+altname: REPRO~MQ.TXT
+create_time:    Wed Nov 11 21:23:16 2026 UTC
+access_time:    Wed Nov 11 21:23:16 2026 UTC
+write_time:     Wed Nov 11 21:23:16 2026 UTC
+change_time:    Wed Nov 11 21:23:16 2026 UTC
+attributes: A (20)
+
+  File: /tmp/repro.txt
+[...]
+Access: 1601-01-01 00:00:00.000000000 +0000
+Modify: 2026-11-11 21:58:10.145349236 +0000
+Change: 2026-11-11 21:58:10.206350216 +0000
+ Birth: 2026-11-11 21:58:10.144349220 +0000
+
+altname: REPRO~MQ.TXT
+create_time:    Wed Dec 31 23:59:59 1969 UTC
+access_time:    Mon Jan  1 00:00:04 1601 UTC
+write_time:     Wed Nov 11 21:23:16 2026 UTC
+change_time:    Wed Nov 11 21:23:16 2026 UTC
+attributes: HA (22)
+
+This patch also makes the smb2.timestamps.freeze-thaw test from
+smbtorture pass.
+
+Cc: stable@vger.kernel.org
+Fixes: e2f34481b24d ("cifsd: add server-side procedures for SMB3")
+Link: https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-fscc/16023025-8a78-492f-8b96-c873b042ac50
+Assisted-by: Gemini:3.8-flash-high antigravity-cli-1.5.3
+Signed-off-by: koraynilay <koray.fra@gmail.com>
+Reviewed-by: Ian Bridges <icb@fastmail.org>
+Tested-by: Ian Bridges <icb@fastmail.org>
 Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-Stable-dep-of: e803eb371559 ("ksmbd: fix timestamp corruption on special values")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- fs/smb/server/smb2pdu.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ fs/smb/server/smb2pdu.c | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
 diff --git a/fs/smb/server/smb2pdu.c b/fs/smb/server/smb2pdu.c
-index 69a3338070db5..da7b0a6ee29dd 100644
+index da7b0a6ee29dd..6f00426f559b9 100644
 --- a/fs/smb/server/smb2pdu.c
 +++ b/fs/smb/server/smb2pdu.c
-@@ -6570,6 +6570,8 @@ static int set_file_basic_info(struct ksmbd_file *fp,
- 	struct file *filp;
- 	struct inode *inode;
+@@ -6572,6 +6572,7 @@ static int set_file_basic_info(struct ksmbd_file *fp,
  	struct mnt_idmap *idmap;
-+	__le32 attrs_mask = FILE_ATTRIBUTE_DIRECTORY_LE |
-+		FILE_ATTRIBUTE_COMPRESSED_LE;
+ 	__le32 attrs_mask = FILE_ATTRIBUTE_DIRECTORY_LE |
+ 		FILE_ATTRIBUTE_COMPRESSED_LE;
++	s64 crtime, time;
  	int rc = 0;
  
  	if (!(fp->daccess & FILE_WRITE_ATTRIBUTES_LE))
-@@ -6612,8 +6614,9 @@ static int set_file_basic_info(struct ksmbd_file *fp,
- 		}
+@@ -6587,21 +6588,25 @@ static int set_file_basic_info(struct ksmbd_file *fp,
+ 	    (file_info->Attributes & FILE_ATTRIBUTE_TEMPORARY_LE))
+ 		return -EINVAL;
  
- 		if (!(S_ISDIR(inode->i_mode) && file_info->Attributes == FILE_ATTRIBUTE_NORMAL_LE))
--			fp->f_ci->m_fattr = file_info->Attributes |
--				(fp->f_ci->m_fattr & FILE_ATTRIBUTE_DIRECTORY_LE);
-+			fp->f_ci->m_fattr =
-+				(file_info->Attributes & ~FILE_ATTRIBUTE_COMPRESSED_LE) |
-+				(fp->f_ci->m_fattr & attrs_mask);
+-	if (file_info->CreationTime)
+-		fp->create_time = le64_to_cpu(file_info->CreationTime);
++	crtime = (s64)le64_to_cpu(file_info->CreationTime);
++	if (crtime > 0)
++		fp->create_time = crtime;
+ 
+-	if (file_info->LastAccessTime) {
++	time = (s64)le64_to_cpu(file_info->LastAccessTime);
++	if (time > 0) {
+ 		attrs.ia_atime = ksmbd_NTtimeToUnix(file_info->LastAccessTime);
+ 		attrs.ia_valid |= (ATTR_ATIME | ATTR_ATIME_SET);
+ 	}
+ 
+-	if (file_info->ChangeTime) {
+-		fp->change_time = le64_to_cpu(file_info->ChangeTime);
++	time = (s64)le64_to_cpu(file_info->ChangeTime);
++	if (time > 0) {
++		fp->change_time = time;
+ 		inode_set_ctime_to_ts(inode,
+ 				ksmbd_NTtimeToUnix(file_info->ChangeTime));
+ 	}
+ 
+-	if (file_info->LastWriteTime) {
++	time = (s64)le64_to_cpu(file_info->LastWriteTime);
++	if (time > 0) {
+ 		attrs.ia_mtime = ksmbd_NTtimeToUnix(file_info->LastWriteTime);
+ 		attrs.ia_valid |= (ATTR_MTIME | ATTR_MTIME_SET | ATTR_CTIME);
+ 	}
+@@ -6620,7 +6625,7 @@ static int set_file_basic_info(struct ksmbd_file *fp,
  	}
  
  	if (test_share_config_flag(share, KSMBD_SHARE_FLAG_STORE_DOS_ATTRS) &&
+-	    (file_info->CreationTime || file_info->Attributes)) {
++	    (crtime > 0 || file_info->Attributes)) {
+ 		struct xattr_dos_attrib da = {0};
+ 
+ 		da.version = 4;
 -- 
 2.53.0
 
