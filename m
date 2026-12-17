@@ -1,52 +1,87 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797464676;
-	b=tIWyZGghS7d0s7D+XnojtJ7T/OuKB9no6pVxUZH5GZ6lNI50OI7nl5tV0gJu4JkNJ00Z
-	 1IjzdBj05iU4U5tRkfPmNi9R+MKGZ7sQLKVmm9KfU6v9Hv3+FC1l2Zj8vukeDNEUt5f+o
-	 qrIkFOz1AX+lD8VGgSkSmzmWdPdhvSkvzS25KtP9/2k1Fq0AYQAGUefnYlXlfS7zyKzPA
-	 hKz2Jy6vnCiiw2dB/5mE85N4TZQI4Jur64z3kPGIsnym4raGBfzw5bwJAHNzN6cRu8o60
-	 LVXDNEPh3RUAdqZyRq2cVAxck5of/s6YGyGLGoBIQ5iJGQEuGGrcNYoCPbq8MfDkT8w==
+	t=1797466094;
+	b=TlmHyyVf/ne/zp03o6bdyNtabimsU8D6IR5IoO63DI5PjMzLWArTPcboa4ZK/pGwan4I
+	 aF9ZNLIUOIwdBBZOhW9EkXF2A3Y2O/SL3gVFVl2MyWopgYj6QzNVutT+cHeSKVaEhznf7
+	 40IOdJ+GX4DD4k5Lh3Eb9PsKYmIgOBsN+glmzQlYdXKLj5/PppoqK2dfpvsWm5RUHixkQ
+	 VVJXNi8DMfuI/0cJKV9tP4BscOLN68QtA8E91BUQxUHkfp1GZisnumL8Hdi6qoZIPB085
+	 75DkbFHP99Lzxg3csF28yqsFPUHJHvJhCgbT2KJ8DKzn3fCEoGRMRhIudpZ63dNdBKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464676;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hxP+MAw1HZ1c1FZ0lZKQv/hKtj0LAeKwXPoG1WMes1E=;
-	b=AjxaSt0ZW3SCOoAxU8ZTBoQEzeRHXnRDntkMNzGRuZX4+1J2E5LdFV2BB5ZTwETQNdGV
-	 Tt03rc+4Z46xy7gTMby3oGa4qteSBQLKZ6P8yM7D6whY2AL5XkrXcdeGJw39INWhpaQBc
-	 mSBWnlup7mzLKMVsKjYM5P/cS99z0LuL+0t4lVa36oI5EcFnCMluKzVfHREFAqMY4P/cD
-	 kagDF3yBxrGFdzAyT/fPNpbqAxMpAfFXqZpZ9/iIBD/JKExyk2lPBGTJAWO1xHbyotGay
-	 fG5wd6FfJ9GURb2W2wQMVkqkQ3+WG5dCSLfYJBeowdit3qUbGSp+POJINfHt6uIE6NA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466094;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=vVIeNzbb5AXsJBJD7EdmWGRsV+erJWZem1aA8l4VQH4=;
+	b=MBin4tFgrX1GUju0omCDOdYuQcir61sHf1XIoByODfHFgD4+OZG6BcVGNzsfzFfIhJHM
+	 NU49NayJ5cuZTiIV10D+GvUBnuzfTAaqatuTrst3cAphDhC5DgXMulWHGOql/MNlgjqWD
+	 YhINaofRWQ4uRHtVG1+T9pkxAAXeII/TBNdBw0yoKne4UIJWSuivsplcqZf+Lw5VDbg+E
+	 5LQdHbuuVlfGNr4XuEQC3G6u8DR3oswY9YGGdyrh2ciPeQDxAc4dBX1s3wcqUOJXeFFoh
+	 Ki+HFTVW8FNcmP85uEZ7lTQnd6Ib9S7BavvYR8T/CB10TmBpULH9WZjL6T2oZaKK4Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJP4cWju;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ayi1sV/P";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C107606A320;
-	Wed, 16 Dec 2026 23:44:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 0CE36606A321;
+	Thu, 17 Dec 2026 00:08:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KJP4cWju
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EEC91F00936;
-	Wed, 16 Dec 2026 23:44:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ayi1sV/P
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 2E70D1F00936;
+	Thu, 17 Dec 2026 00:08:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797464675;
-	bh=hxP+MAw1HZ1c1FZ0lZKQv/hKtj0LAeKwXPoG1WMes1E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KJP4cWju0XQLOnfIS83+dtFXXKhh1en5Fd7F6adzRPNpoS9NjtEZ8IoI4G8IBSPqr
-	 /LjDmxZ6g67vN2MXOjSrw2UkDTS7skcCQ5FsiGdHWNoGNtAHth8KfN9AgYjgfYpike
-	 NF5f8OnUA52+my7ErtkkCCSL/IhyeuczU7deprBaMpq8bj2GKKHYq1sI21+Xmixu9I
-	 5g1aFLxzlrEgh5EeiZMgliJzZANjBY7F6o2td5o2JltbDS/xdIDYjvn6lfo8Ohz6TX
-	 zcESIMEmBAH2vJfBD8nvMm90E8EJNukq/9NDcN7MTIHkQiqbQBSG83nLZrThZb9z2S
-	 3aYtBQG2HowwQ==
-Date: Wed, 16 Dec 2026 15:44:34 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: stable@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, Herbert Xu <herbert@gondor.apana.org.au>
-Subject: Re: Apply "crypto: algif_hash - Allow hmac(sha512) for unpriviledged
- users" to 7.3
-Message-ID: <20261216234434.GA2092@sol>
-References: <20261029230724.GB1254086@google.com>
+	s=k20260515; t=1797466093;
+	bh=vVIeNzbb5AXsJBJD7EdmWGRsV+erJWZem1aA8l4VQH4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ayi1sV/P3EfwgbsKmlEVHF5gSaYDJfDnE5PwQRiX19tK4WHlAWxZ3yRWDWboRqQWH
+	 bSp8XLMGSyBy9oR816jnve55zap/somqWmsU8rrFBCISHglYUoDeXUT1JAt0Xqb+Xo
+	 hzUhLew0H8AmlOs4ldv8VIbrLZig0nO4kgVTgx+CCmssGXWlTBCK+ehTCSPX7VZENe
+	 SbVBapBEzaoTkM3fOp81qbVeJMfcMizENOxO7sUOSXp+3/psO1cqAe8BTos16Y72sn
+	 eAeOA3z1zypyRpMmHJt5I7/pSh28XHCVkjbYHF4pkhJZFj1SGffFKAIu8yXIpLYms2
+	 uTArJrdz9FRtg==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH v4 01/37] KEYS: trusted: Validate public_len before reading key attributes
+Date: Thu, 17 Dec 2026 02:07:26 +0200
+Message-ID: <20261217000802.3450604-2-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217000802.3450604-1-jarkko@kernel.org>
+References: <20261217000802.3450604-1-jarkko@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,15 +91,35 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261029230724.GB1254086@google.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Oct 29, 2026 at 11:07:24PM +0000, Eric Biggers wrote:
-> Please apply commit 80fb9a85807177d3ca64746d59a68b1c6e8f20a6 to
-> stable/linux-7.3.y, as it fixes a regression in being able to build the
-> Fedora kernel RPM.
-> 
-> - Eric
+From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Ping.
+tpm2_load_cmd() reads the 32-bit objectAttributes field at pub + 4
+without checking that public_len is at least 8 bytes. Reject blobs with
+public_len < 8 before dereferencing pub + 4.
+
+Cc: stable@vger.kernel.org
+Fixes: e5fb5d2c5a03 ("security: keys: trusted: Make sealed key properly interoperable")
+Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+---
+ security/keys/trusted-keys/trusted_tpm2.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+index 30188a0ec676..621f8ffba17e 100644
+--- a/security/keys/trusted-keys/trusted_tpm2.c
++++ b/security/keys/trusted-keys/trusted_tpm2.c
+@@ -425,6 +425,9 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
+ 	if (private_len + 2 + public_len + 2 > blob_len)
+ 		return -E2BIG;
+ 
++	if (public_len < 8)
++		return -EINVAL;
++
+ 	pub = blob + 2 + private_len + 2;
+ 	/* key attributes are always at offset 4 */
+ 	attrs = get_unaligned_be32(pub + 4);
+-- 
+2.47.3
+
