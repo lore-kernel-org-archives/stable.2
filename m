@@ -1,93 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519021;
-	b=I/uQGG3EEvRCXWsfPC+hr+90NQvysKVZbz2lj3EIyzygwV2zN1/L8zu4zoM8r5TppEB7
-	 feCADnfnNAU8fonv08ML7OVQEJAKhpt6Pdb+5+WeBTrehUbgRVnePRwzi+83/46EgKtC9
-	 MqoaZDGWHMY3xxrAdA637b+NnovO8rAWVFzzxy1FnkZaa0PJ1qZwR4IBz8ypm4p+Rr+OF
-	 mO0QYWUDHDuSEfzoNmq+KZMlvRuRYcSvwOFpKNICGQncJtu7V1LJ2RqnZYcTqx/KwpEPH
-	 0DNiaR5hIVxKWoFfnERYyM5sblZ9/cr1NWbNXtFnmjC+9uzzFFz9ZS41k2HDufK885A==
+	t=1797519049;
+	b=A37urSD7+HxVyOuzeNWsISRKDsdg5ZuaGOJkqJZUuR3uZ4gdRaf0TeWJ3thqHe2oYqPp
+	 7gEmgGf8/NSQhpKrRolk7Sm//lFq+lXVLEFbcoRMXFthFgduBugD5iTFBnyCSRloL9dfS
+	 eU3VPXiscG/1+1CoAq2qiMEhy6D0eEGKpzsh1fW3q0M6N+5hJGL8x+M+15BzhDI8eKzDK
+	 RQUxPtrtoSdkZH1CaprNs7G6W/pF9x/RLrBhTmAVd2ru9Ye2CgR5tT7q8NZuhOqbn5+PQ
+	 ZuQkjhXfUoLXTXHiIXIwnuwftAvV8MYSmgBc5oLO3wpECFpOcBSZlRwEF+crYGk4ZfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519021;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=IbYcFFkICWMbYTa3Pm/ClZtZxYGuxNt71oOe17Bavec=;
-	b=1dugEj37uGFWLXRcupJ9/dVBtOA4D2tK5eJ2+r/9c94kAgMgG5hYPwrMpDC8X5Xb7n/F
-	 3/wEBIK5k8FwSnD6CIork1zNWrtXAQzqcU0myf9v1cpjMTxL7hBJkOBqpuIdQmZqydX9Z
-	 tNq82HVpSgeQIWK2N9pl6GFm0L4DfOjCuonJdBv4jwrtiSY6nm5YEYQNlCHrSRtC8nSMY
-	 uM2kj7Du/uAW+e5diIRlyldvTHUKU7lZ6aj80xOjd1KWaDIfmzGKiPed3vwwBEU7YiGJd
-	 8C2PY544WjfgRm4y9Nsw/MgytrTjZd9AMSuB700kJ6CkKSuJUaHey4wlDiYOa2ezSdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797519049;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=g0tqJ9by81w25p7188UoaF2pC3WSSaLEE7Sx9D9c4Mw=;
+	b=ARCppDXlt6SxG6hHbWZNa0AaobgWpwziOa0qSVlqXg24cngvlbvo2QV3wWR4gWHPAwul
+	 2/CXpI8h5LNAwTlp1pehdJF83EG3JnNIuMgQ7dvnxS9S5Fiv93MQr2nRA2H/pybSm9JpK
+	 0qY3e0DB3IOq1dv90bNDmFYq5rOfjv5YqP+qrxVgIMpHO0Uxrzd/GnoBeb+5mbw0QyMSY
+	 Sqvf+HYY4XoYrZOBOixJkhoAlh/gWb3RAXBp+LUtFt+Ankre8Rh6xHvxFpII3YQOdK9S2
+	 tLwV1lf9hWPMMW0G+h/cdjLityOQCuKyGgSbVR3P+aSZAf0qMQfoOs0XscvQy/JXEbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBATurrb;
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfWXnqzm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E45B606A329
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E45B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 294E8606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:50:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kBATurrb
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-386d1859e1cso625277eec.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 06:50:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797519019; x=1798123819; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IbYcFFkICWMbYTa3Pm/ClZtZxYGuxNt71oOe17Bavec=;
-        b=kBATurrbkEPSEVRNvOk8QzK4O0APg5zsGBQFgVtKc/+c4BZpP/yrVZW+N1sxDGnTlK
-         cYzC2LW2uwGlTVyAu3kntzcLWlR0qBSmaS1EmucnB/NCSxz3jxeTtRULf8gq3hSsbgWR
-         70uOs89kOLSTJAxFvcyaoxTbyzVnjQbZiyEGmJ7UASkcrEjh9QqWVuBbXGKKzVA6vI+n
-         F7Bi/lugrnHV6twsTfTQClQ36sJ4gxgIo/L5YskvRkusxB6REYkkNfOxyMuDECqbJdK1
-         RRFWb+iFJLKpR8chTNwFZA15m9mx4mGTd40b5R+o3EldYrMpfu2owhv6bybuFvJCNEuF
-         PAsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797519019; x=1798123819;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=IbYcFFkICWMbYTa3Pm/ClZtZxYGuxNt71oOe17Bavec=;
-        b=QxI/K6gyvrrngf0ANWhI7Em12WJymnmcsf0iIfhbN8SsyD9oPwEEwffSEVikC/JkqZ
-         1cAlmQQx/M89DUi1+MjTX4AXIRn1G0D7pgQPi4+E+nzewoiat24hboCb9I78s8hQo6BT
-         8lyfQqyWELnBJcNcdQRTcFt5A8YyW8yDO9HDUsISn06UIAsfUiDIjQlNnUiuJVsvF92p
-         lKekVfLJZRfE9v2h7S45w1Y2xFeu5D2AZhfzHQOyPZu7NZRAoSPRGm8NplznaDPYRfo5
-         WHgG2XveuL4vAskU5amD0XlXY+799wNWH+l17LWSFvIMooJoLwoRs767TGV927CKLwa2
-         DQBw==
-X-Forwarded-Encrypted: i=1; AL+hErGXbI02H3GWB2MoGxjyXJZvQqd/+sN+8/IW1eoxCPo/tq23wPLa7x92lwls9O52txvev/GqK1o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFDoEDEOjNxlUQlcFlcVqCZK151nLhZorEandNbFD3KefkR2YvK
-	FQc8ues2SKweDEZ0h94C63po56nrAbNC+bSCFwDw868x5oq7iUEq7z7i
-X-Gm-Gg: AZFdTZd/GEX8b5qX5dJV0c1bBT7ejLvXIQJL5XLKpq6dRnZ+oFw/NbNhkNfFBfYI1Yh
-	Et66PlZPYnovQTFJcO1KWFkbm0MsSOEH2235bp7Qi3uvmsxCbNzzJ6j9j1gzJgVMKjwr6DFiv8/
-	1XMVDFVhOwzUPMqm1e/DP7rstCOi8BPNrt0hyyFuhrwBurEm6oYu9r+B0GVfWAkkJDGgTmyTxbR
-	OwzejLkyH207r4COI1Ao9EJyCBMuzY1aFFeP0WNr4yBurZEC7Yab4Uq3vZahgGUdWbXjM5IJ0C4
-	OWeRIS2818MMCEojod/ztsK8YBNygDfGWA//zW/yXNKxPhohqnQCN8getcIVSoIWMpAdYHEeykh
-	LEvrexLpn0AALSGhPwbSDD76KF6VfXkMfMlo65EvHYmiZkgaJsXHJ7K+3ZRZkuRWDDpIvweg01c
-	ZmSce2TcK+pirOHlt993LkwZmEUO8PFKeMLPR90WXe3EeisWEd2Y3+/G+B8fwUNXPYO+bWZBdrA
-	qUNSDN+9JUVbsmSduH/9KLS1CHVvVCEKH6b2LpmVSCWOW5tHU2pj/z3aF9RDh5uVRw4BRNqkVI6
-	ToSLUUWWCiNiqh/AW9RzekR4ZYYJnJm8GAuqOacNrXUJnqj4GkUGG25m58E=
-X-Received: by 2002:a05:693c:63d2:b0:386:bd8:7abb with SMTP id 5a478bee46e88-38a6590981amr3226303eec.11.1797519019081;
-        Thu, 17 Dec 2026 06:50:19 -0800 (PST)
-Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ca5a3sm19350746eec.4.2026.12.17.06.50.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:50:18 -0800 (PST)
-From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Neill Kapron <nkapron@google.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH] usb: gadget: max3420_udc: do not hold spinlock across kthread_stop()
-Date: Thu, 17 Dec 2026 22:50:11 +0800
-Message-Id: <20261217145011.3934863-1-xyangxi5@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfWXnqzm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C2521F00936;
+	Thu, 17 Dec 2026 14:50:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797519049;
+	bh=g0tqJ9by81w25p7188UoaF2pC3WSSaLEE7Sx9D9c4Mw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VfWXnqzma2WbtrakORq/kJhRMFVDWXVzfq7XGnGq/T9DO79gqjvMU6ymZSiJOlyUZ
+	 p+xobxSUo/b7ZHD8ROkCnYUytKWrxOVKs1gbRji8wrRQfx7XKEuxntBKDY8MXUEOSu
+	 ZLmYlWdmv/6a+ajP/twR/tsap/j6/sy0Tge5JUNfEbZL/QZu3fUn3r5FYwB+uPJePx
+	 K86ddmbBkXSd/cI6TsbISeAa5AL2Zkg9EY4+j7S3l8Rz2wGiNl7rsbw70B0ASZmH08
+	 jxeNtHycVsN0VvqdMM73kpd9Cks8WFigED1RD4OThfJUp6HbwaBu/ZJ5WXpie14X9X
+	 z/5X4qbAycJGw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Guixin Liu <kanie@linux.alibaba.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] nvme-fcloop: initialize port structures before publishing them
+Date: Thu, 17 Dec 2026 09:50:47 -0500
+Message-ID: <20261217144455.2995890-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121639-automaker-jitters-9792@gregkh>
+References: <2026121639-automaker-jitters-9792@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,51 +62,103 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-max3420_remove() holds spin_lock_irqsave(&udc->lock, flags) across
-kthread_stop(udc->thread_task). kthread_stop() sleeps waiting for the
-thread to exit, and max3420_thread() itself acquires udc->lock, causing
-a sleeping-in-atomic bug and a potential deadlock on driver removal:
+From: Guixin Liu <kanie@linux.alibaba.com>
 
-  BUG: sleeping function called from invalid context at
-  kernel/sched/completion.c:116
-  in_atomic(): 1, irqs_disabled(): 1, non_block: 0
-  preempt_count: 1, expected: 0
-  Call Trace:
-   __might_resched+0x13f/0x250
-   __wait_for_common+0x3f/0x200
-   kthread_stop+0x80/0x220
-   max3420_remove+0x32/0x50 [max3420_udc]
+[ Upstream commit d2590da0412eef1b0d625651303bfbc117d06a3c ]
 
-Remove the spinlock around kthread_stop().
+fcloop_create_remote_port() and fcloop_create_target_port() publish the
+new port in nport before initializing its flags, lock, LS work and LS
+list, and do so without fcloop_lock. A concurrent del_remote_port or
+del_target_port write can pick up the half-initialized port and call
+flush_work() on an uninitialized work_struct and list_empty() on an
+uninitialized list head. The private area comes from kmalloc(), so
+these fields contain heap garbage.
 
-Fixes: 48ba02b2e2b1 ("usb: gadget: add udc driver for max3420")
+Initialize everything before publishing, and publish under fcloop_lock
+so the unlink side sees either NULL or a fully initialized port.
+
+Fixes: 38803fcffb5b ("nvme-fcloop: fix deallocation of working context")
+Fixes: 437c0b824dbd ("nvme-fcloop: add target to host LS request support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+[ sashal: Adjusted context for missing rport->flags and tport->flags initialization. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/usb/gadget/udc/max3420_udc.c | 5 -----
- 1 file changed, 5 deletions(-)
+ drivers/nvme/target/fcloop.c | 26 +++++++++++++++++---------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/usb/gadget/udc/max3420_udc.c b/drivers/usb/gadget/udc/max3420_udc.c
-index 6dbea43022a7e3..4779d9c74d5510 100644
---- a/drivers/usb/gadget/udc/max3420_udc.c
-+++ b/drivers/usb/gadget/udc/max3420_udc.c
-@@ -1296,15 +1296,10 @@ static int max3420_probe(struct spi_device *spi)
- static void max3420_remove(struct spi_device *spi)
- {
- 	struct max3420_udc *udc = spi_get_drvdata(spi);
--	unsigned long flags;
+diff --git a/drivers/nvme/target/fcloop.c b/drivers/nvme/target/fcloop.c
+index aeeb7455fc2e7..0deb8fb534f75 100644
+--- a/drivers/nvme/target/fcloop.c
++++ b/drivers/nvme/target/fcloop.c
+@@ -1311,6 +1311,7 @@ fcloop_create_remote_port(struct device *dev, struct device_attribute *attr,
+ 	struct fcloop_nport *nport;
+ 	struct fcloop_rport *rport;
+ 	struct nvme_fc_port_info pinfo;
++	unsigned long flags;
+ 	int ret;
  
- 	usb_del_gadget_udc(&udc->gadget);
+ 	nport = fcloop_alloc_nport(buf, count, true);
+@@ -1333,17 +1334,20 @@ fcloop_create_remote_port(struct device *dev, struct device_attribute *attr,
+ 	/* success */
+ 	rport = remoteport->private;
+ 	rport->remoteport = remoteport;
++	rport->nport = nport;
++	rport->lport = nport->lport;
++	spin_lock_init(&rport->lock);
++	INIT_WORK(&rport->ls_work, fcloop_rport_lsrqst_work);
++	INIT_LIST_HEAD(&rport->ls_list);
++
++	spin_lock_irqsave(&fcloop_lock, flags);
+ 	rport->targetport = (nport->tport) ?  nport->tport->targetport : NULL;
+ 	if (nport->tport) {
+ 		nport->tport->remoteport = remoteport;
+ 		nport->tport->lport = nport->lport;
+ 	}
+-	rport->nport = nport;
+-	rport->lport = nport->lport;
+ 	nport->rport = rport;
+-	spin_lock_init(&rport->lock);
+-	INIT_WORK(&rport->ls_work, fcloop_rport_lsrqst_work);
+-	INIT_LIST_HEAD(&rport->ls_list);
++	spin_unlock_irqrestore(&fcloop_lock, flags);
  
--	spin_lock_irqsave(&udc->lock, flags);
--
- 	kthread_stop(udc->thread_task);
--
--	spin_unlock_irqrestore(&udc->lock, flags);
+ 	return count;
+ }
+@@ -1413,6 +1417,7 @@ fcloop_create_target_port(struct device *dev, struct device_attribute *attr,
+ 	struct fcloop_nport *nport;
+ 	struct fcloop_tport *tport;
+ 	struct nvmet_fc_port_info tinfo;
++	unsigned long flags;
+ 	int ret;
+ 
+ 	nport = fcloop_alloc_nport(buf, count, false);
+@@ -1433,16 +1438,19 @@ fcloop_create_target_port(struct device *dev, struct device_attribute *attr,
+ 	/* success */
+ 	tport = targetport->private;
+ 	tport->targetport = targetport;
+-	tport->remoteport = (nport->rport) ?  nport->rport->remoteport : NULL;
+-	if (nport->rport)
+-		nport->rport->targetport = targetport;
+ 	tport->nport = nport;
+ 	tport->lport = nport->lport;
+-	nport->tport = tport;
+ 	spin_lock_init(&tport->lock);
+ 	INIT_WORK(&tport->ls_work, fcloop_tport_lsrqst_work);
+ 	INIT_LIST_HEAD(&tport->ls_list);
+ 
++	spin_lock_irqsave(&fcloop_lock, flags);
++	tport->remoteport = (nport->rport) ?  nport->rport->remoteport : NULL;
++	if (nport->rport)
++		nport->rport->targetport = targetport;
++	nport->tport = tport;
++	spin_unlock_irqrestore(&fcloop_lock, flags);
++
+ 	return count;
  }
  
- static const struct of_device_id max3420_udc_of_match[] = {
 -- 
-2.34.1
-
+2.53.0
 
