@@ -1,61 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797509686;
-	b=FOqKZ6/A+JmyZpAfBzOyVzmmwaS9Y249qgVNaKF0jycTVceYVa2Cdb9/B2WU9PIhvQI+
-	 aRwRPI1Q49tmcQgpruQ1X69TMNsh1eIrekPrlC44Q7+VJDDf7IMmtQ5BBW9SFrDqChCS2
-	 neH5YGusQBQgRtz383vIDRebYrBsAKdTUVMgEKCMaEDI0kzANg32mPVGX/T1NOTPSu0hx
-	 RXXobR8GWgOKv1hK9HEgNBYCXSoY/hLF8e//YqR161SkYmekalP57GGDrZuRH2poSnCHw
-	 4MCKoelzNMUipouuPbnmEKBdB7sZcqbsMnuj1X/VkgWlHSeP3fPEx0qWGhXxditw0GQ==
+	t=1797509993;
+	b=mGELwdPqIoOggQ7875SwKPFcDAYPeTDFAP+Grk7DzCKfvTzw+Fkgx2cZkF2Ej+yZlGnC
+	 tx333GO3v6qFeg4hjHMOFm32cWka3BlggAE9RHtB9cBC30FdjT9anGSvTq4a0gjMASQj5
+	 akJ/V7kf7dqgw/49FDTfNHJRmRlLZw6D2jhoQFHL7EmbZDfLXdWskQG+zqAgD8jtIvNcu
+	 LLPxqB7JhPtCB3bkqe0O5MJsFNnE7mpfD05v0I6HZqwazyxonUNkbkAaXzwR6GIaq8pFx
+	 sAjug5JrE+DI7byZaPZftlUNIgE69oY9bEZ/7vNkkmz+Ki9mLrt4TO3m5g7mAh2aTkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797509686;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=xhCiDBkR/VTQx9HSk8lpDz/zIoFedxohD4mY6oSdSVg=;
-	b=xoLqmSuRmGo5rIkEtmydDED+vKlKr6LUlQVMoYRVfwughHF4AWk60Kdri+G2Ya3QQP2Z
-	 6Ddfc4IWdxAWdJZb6oGJgoJtVbT5KNLuzl8fMv9Z7aux5wwP3lbDn39eShAYHcOtWPyrI
-	 CIKY1xj25eK40d8FD8x4qpoE7vUQYkCsFIIEfTdQe2kLo7j+DISKMwhgerbFGOX/zu5Y8
-	 +hCQKc47HxGwA89UHTnl7HwHT0Rg9VAc3F8oKYrGg83ZOBl/kDTNSPyRJn6GNnGQTcsJt
-	 f7fCsurMiOiMhwfOl+YZ9mTJo4CErcsbg7UXXiYhFjM/EfezA91xPDVjkKi72gXVfdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797509993;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Provags-ID:
+	 X-Spam-Flag:UI-OutboundReport;
+	bh=XyYa/5o1BVnG95sXQMUUmQWs9qcFZ5XsX2tu8t8WijE=;
+	b=Qd7BICmIgQnOuf8kB1ikTK1n4Uxu0dwsdvLueJqL2g5eUZVrMI5HGjcEHid0u4IjDgHf
+	 fgAndM98MXUZB/rM1BrMfxpsfI+kopwaNDDYao8t7j46+yVhiptPvkaK1Avebv6YbGOCK
+	 NB8B7ns83WlHne2hh29nf0PwvWv2sMktUbT6wK3OejoHM3v2E7B4asFvFeO7+HxR6RstJ
+	 mZ3vIA/0FT9nEPi0nxeuTUnk9wa2hcvSYUzzbbZmbYyIUU2hx9/AU0n/HTnkqWgUlfNuN
+	 AoW7P+Dsow0cfZ7wNIUdn3KAA1pgGOX6jNMDc9Q5VcEj0D5PXZbEeZXoduAKHiecvrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=G26qioVw;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	dmarc=pass header.from=lucasjacques.com;
+	spf=pass smtp.mailfrom=lucasjacques.com;
+	dkim=pass header.d=lucasjacques.com header.i=contact@lucasjacques.com header.a=rsa-sha256 header.s=s1-ionos header.b=MJHsl5TE;
+	arc=none smtp.remote-ip=212.227.126.133
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBCDB606A31D;
-	Thu, 17 Dec 2026 12:14:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBCDB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474FE606A33C
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:19:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 474FE606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lucasjacques.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucasjacques.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=G26qioVw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=xhCiDBkR/VTQx9HSk8lpDz/zIoFedxohD4mY6oSdSVg=; 
-	b=G26qioVw6odhfCZGv7JtNL5AFbM/E7xq9mjtZqDaW0WlEZRLgUCqkqUbXERPKR2TZIFwdRyR2LN
-	9Z7J4spDZu1o78P6VrQANZw3Mg1yDfHAmhEdQGpW9bQ6KagwlOsUtNWNSNwidKnZSnMYqc/YHjz2Q
-	c6VqgJQYP68RMbDjZFu1cluA7UrNf+zfciBAcx49O4Y7LZVSToW1tbRESEScUEnp9kJXdfWK0v3He
-	oah9I3DV+89A28HzwEA1XxhFar1XB2GVlX912h7e87vAlhmSZ6djT2cWkGZekLDC/zOQLAkMKbc8l
-	09y+vIWmG8TxZDD7WTPKEH/yTlexV+vYuW8g==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xeANa-0000000AK6Z-3Q8f;
-	Thu, 17 Dec 2026 20:14:39 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 20:14:38 +0800
-Date: Thu, 17 Dec 2026 20:14:38 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: linux-crypto@vger.kernel.org, Olivia Mackall <olivia@selenic.com>,
-	Linus Walleij <linusw@kernel.org>, Imre Kaloz <kaloz@kernel.org>,
-	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-Subject: Re: [PATCH] hwrng: ixp4xx - Remove driver providing no entropy
-Message-ID: <ayPSLr9_q8aTzGHb@gondor.apana.org.au>
-References: <20261210083159.82775-1-ebiggers@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=lucasjacques.com header.i=contact@lucasjacques.com header.a=rsa-sha256 header.s=s1-ionos header.b=MJHsl5TE
+DKIM2-Signature:  i=1; m=1; t=1797509990;
+ mf=PGNvbnRhY3RAbHVjYXNqYWNxdWVzLmNvbT4=;
+ rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+ d=lucasjacques.com;
+ s=s1-ionos:rsa-sha256:oSxT0Y3dkShXtGagi0s8JpMSvwEg
+   Ax5Q4i9KeArTmEdYgs4NR8OHvVktW5iXCs8j/HYYgLkIxiGBH1zcuy71g0OSZfZjGiURWhVjjZk
+   iHLWp0cE12+k/xARWOZBSOB+HIa1mzN/gDkVybWXSFvUhQMH4+WBMBdatgikAg8RvFik+n/Mg31
+   /q0V0GL6jB/1cUhUo+QdF6f1kF53DDPV1OQNYkM2WmhaNx6Z43UxwdcZcVxSkUCByXgbg2RbxGT
+   3rfhlB5dzDuqg4nGC+osK+UEdpXFuwpoAeKZunoFuH9lXuuvf2bmamT2zpm5UmDZsmmDqIe1+Fo
+   A/LdlFCKtCOiRg==;
+Message-Instance:  m=1;
+ h=sha256:
+   XdHuf8+5oO1pU7mYbl6/dVe+/5OyLiXPkJGP8FZxsLo=:
+   Alz8IAtRJWOBq40j2zON5lN2miVaVn1iE/qa4o/+r9U=,
+  sha512:
+   kbvWC1J2QYnwcIGb0v0rlGd8CTNvuEWXalU/xr+X6cSyTyx/CiCsI3BdnPl1BvWMkvTkhE5DT/EolhaU0x3KZg==:
+   YWp5sg/18bYDKYuV6Lhm28RhLgZ4LRToAMpeu+ET4w4fIBHZ6/oYlDlR9Il9+vWoC2ps7bX4oESndzh2VllExg==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucasjacques.com;
+	s=s1-ionos; t=1797509973; x=1798114773; i=contact@lucasjacques.com;
+	bh=XyYa/5o1BVnG95sXQMUUmQWs9qcFZ5XsX2tu8t8WijE=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=MJHsl5TEHGCuCi5w5QxZ1G5U3NmG2zwcYFEKzX9L5yEVzX/uHaFbwVIjaTuNCfEw
+	 Z4HRyu8H/LIHPGRGR9kSmEhBXjVPlQPsA+R+InHktrIh/AZjN9h8jmJyElMBTNpnM
+	 s1Gt0ZPIjseFwwSkiGnhiePLYU3FAy4zDZRXRI8zvO8bj4PJKsI+vPK/lg73lOrFg
+	 ZGG2yj6Cu1rtt7hmqZ/ZBk/inpq+6u5WnFadoyVGQ9buLP/5xfX/Q7UXp9ytqblGQ
+	 MWbYMrVlGCZrU1/04vCOFGXHVlDPGFyp58WEpzsSsspApJvUk2sEfW41Bjq4l6EBS
+	 FzFIRzAt+Cgu+qEAwQ==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue009
+ [213.165.67.103]) with ESMTPSA (Nemesis) id 1Mwfj0-1yanU72eHi-00qrJS; Thu, 17
+ Dec 2026 13:19:33 +0100
+From: Lucas Jacques <contact@lucasjacques.com>
+To: axboe@kernel.dk
+Cc: tj@kernel.org,
+	josef@bacik.io,
+	cgroups@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Lucas Jacques <contact@lucasjacques.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] blk-throttle: read jiffies once in throtl_trim_slice()
+Date: Thu, 17 Dec 2026 13:19:29 +0100
+Message-ID: <20261217121929.33229-1-contact@lucasjacques.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,55 +90,135 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210083159.82775-1-ebiggers@kernel.org>
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:ervjw+//Je9Bwi+8l0ERsS63En/qsoEEVwTIAqq9kRTnWjutdnh
+ QonSvee5eyvAwk6AYiik76whv3ccPPXuQioRKlUYv0qp1zL6rLFBb486yBFlbrsg5uORJnd
+ iUON4YdldlvRCjtriyCVALztyyEXnpinVXf8nd5KovspkQcHJVKiR6sQxGL7BTyvOCu6gfP
+ 3HnzMWKi2LS1W2VhU4SNw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:bcLDmvpftLE=;+TPLnrVgWxA56+F1dyNnZMwWyeO
+ +X54sJ4yYDyrJT5Aa9UBP1wLWTLUT+aJVKJbNtB424/7rgz5ART13/VSrjuMb/iLUx+w/tEAI
+ L7uIdA2cl5EJYCItkqsZ5Y27gUFFdeFhAbLvNIurZ5xtzFvVY6VeNgSRQGYGLM2QboezMzf6f
+ RuYm+DmhpxAdi6/osgDM/BwgX0fKDlkaHvw1l5SOQiSOCS9Ox2iQ/zXc7JapJ6blA5sSI9FQP
+ BwSB/e+mIVhPks1beHHOt56mewQRzQU2oaRj6+PigJkhlHR6jhWRK3vUsETmAXerpy2NMdFDt
+ gy0UJmswBJg8t3JW6ioSD7+yqp4BbLqPC/pcJZlDlaSCawiFP5zjzpBUFBtPrPVOZcMRv3o4O
+ EbBIPkFCZ0jPTNfCatrZW3R1ByW5rdq4rkSJCMr13IIcylvLYTcWV0VjLgAdP5WloymiLiJjt
+ +gjcDwk4y72+fX4Oc4TjIQxSwUX3hdnVnaRWcKQTtAsKdx6RcQvivZMxOYNP4mZ1DHh9zBVL8
+ ydYxLzX/92evdRjsdZX/UKR/VwYy7Ehy4ZgUuzONJDGLkX72puLU1HCI8ys3Ae+GgLzk8D4KC
+ D+vCPf+rxM5WxkvuoHnRiavwWEuNnyMeh/P0uXtrLZlHprEjHpaOi+oD0HwladMdACKknUPfZ
+ C3dUSglJBf+Y8tUq5bKg7pmzA9xuRmMGV1AAgsQqTkdJBxyGYrhZbtTM+mnoYKCB76DifVBT2
+ KjJHRNNhF+gWPkD/9tM423jFCQyvY628hT+wQIpmopi3py2ghkNysgMqRowAn6bre8eflu5rT
+ jXADWqakdw9thIxT17fOTc9IQTl412TX0A/umdMDKRntaf0gD7KACOGqGPy7qem4oWS2WzKLd
+ /F+QIOJv3Fd+yeI06jT8GllmXiqtuV5yXJBwZJt03wivfdLlkZcaKgyFTJav18F/t0kXfOPlw
+ wOKB9CHl0ZW0rC1GU0i1IpUz+Fre8w2WQ9Yq3EXwSOPUtrJDFa4LhTHOLvzuu/88SBw4cdF51
+ u1Uq0s6aXAOHdb03m93wCC0nTGjjhkkCt8PJKwYfQPQyp8PO1q4VWfRKDgMm3OKVjJV/zRlDF
+ ri/1YFN44rwoykHotcaRPxA1nRr3mWiGYnp2Ftg+sPDeycFdHIdpF8BgRHiMWPk0+MilWRv5n
+ B0vXy3RQP4Bsyckn98V+S04ZIO94nlIthUjISWPV/x+n0c8FDiUP3zVQPiiz+p9mJrmK/Y9M+
+ xpFBNyLvd7yywkuC08hJ4u1C4fniyZP0bMg/b38Q6OePUj7QSAFgv+g23E+EGeDCjKSxa4Aj6
+ lbz6bscW3VMBPhwyUB1cSDgJCFm90HsoLO0aG2xGGGfdAsRTqO3wDM3N24N5R7oDj89fu3Yfj
+ ywGdjmo9mqEPG4qZxnKed+b/ssqN2k8DfLvfdzDXkKr1nhzr2NUF5SD+92+5nYGhnmTUSxnps
+ DNxjqQfHydScPhRHG44ZLIHf7iFu9K2PJhsgm1gRbok95IWwHJnncDdTWTE36FR9U1obap2XE
+ cSqDzs554M6Ppja4MTSQKHPY28MjiiQqhlDAH9Ii75va3Qukog2q/XRZr/MgKbsO5d9q0ynEk
+ ed803vPXaBsHKtStLp74W107V58QoQhjrtRNppCQupS1lEsm7dL5ZT4UZZwwv/kF2PSP4+mvv
+ iVYhvUwNzDsfIMexpc8kbunQ83jFKnOPu+h8bNWv2NT1MUEnA2Xbz24b44a/vNejmk5jBIvBA
+ WXtFgYSSmf5WfLXXSNWLvyWBTbF1A2EfYdUfKrWDaSQ6NO78O0Q+FrVe2PmVsFyB0/DDwXM+V
+ fG7YY7VKC//GKkvVSxvxQUoxIAqoSK2B5eebchfAiwE8EvJu0ZUmeRlbMDx2Z/NL7pI0XqR8t
+ HvH3Ig3zAyAlxwtvvDWu1o+WRoHUEFZyDrjEv72pggrzRl96LYz6BbjmOSVut7dqtO1+JhEgv
+ ok5roTHf/ih6QhfeV9Vuxn9U7bEkd35zedwM4jOudLjEw4JHmGMLH8K537aus4BUIDaqIspqn
+ rGYjpEBW9K1q0S6DRuTwCAEy6FuvmB/bmLGB427BFqMOtnGFtQFUqztEX3zgo/DOwOr2LNZmq
+ OyU3JnvDenIwkCsxoXkp4Rn2pOwbZVPzq4kqkse2D8TI7049bOyhBBTpjtJhtkQ1eq9ASZudp
+ XV7A/RyT9TROfZ0Q/jLJmsiHDddrS/eJfoLZSYyt08bVHOQTCrB7Pp0NqST+MhXbgsqc7UJOZ
+ zL3wrlwKBRXd45nmjWlfmMnAvXD6Jetk3ddolhkTsZ1B8j4phpDqVuvm/6Tf5yV1i06vuXO6E
+ jtEmxo1JGZOeCu2CyWMA91Lmm8egmT56eFqteyb6WOwqvoGieU6A9jkDLxSzqhbXINQ6x5ByB
+ 8lc8te57ZMdOTypfW+hjYraH2zq/luHkuCDWrociHaPhpwrFXqt6/Nl4kHkwIWDQfWko8X0ml
+ mtvVrBf9sHLYibVaMy/kszJimxDQXmRU5LLoned1nbAecKMaRv8RiPil0xbmM5Ek+c8qv6IhV
+ PxffBzr6awviHh9qI5aaIacdQwIW4U5/wDs+jDe18T2bwwGVgAnrGs0AQgc3MZ1OoFs4G03IL
+ ESQmZrDXOs0KzkYtryCLSAK+j5X3086J5fisxY+Ac8jXOFxYR33ZgHyQToCBoW84pvIVXhgYP
+ e/AnYSpt/AiirCiDxmCdgDpgxHSil+OxySxuNhtQ45CYFXnY6/LgCcbfU6CwlpSGw9MJPcIbX
+ DbAA06YK4djKIU19TwztqRXyMfQCp9v52V4qC5f62SCTGYLhhJBpeYCEGKj5aZG6KJhIr9vpW
+ 62IeWZzNkc6EDFb+YgCLf9OnuXt2EXaf3e0JvvLxvJ6owlWo3Aoghv2U72/v8YmL1oebxHg+q
+ bicWLkl25TyPEQdEwLrJZD0xJaSTAvb/RAy/4wQjdvAKz2GIB3yiZJ0ylr8T1rjX3fZAapYhM
+ D6NqZJOqw5I2ZfHZGwxEGjDiBtlYwFY=
 
-On Thu, Dec 10, 2026 at 12:31:59AM -0800, Eric Biggers wrote:
-> Per the "Intel IXP45X and Intel IXP46X Product Line of Network
-> Processors Developer's Manual"
-> (https://www.intel.com/content/dam/www/public/us/en/documents/manuals/ixp45x-ixp46x-developers-manual.pdf),
-> the IXP45x/46x RNG is a purely digital PRNG with no physical entropy
-> source (Sections 2.1.19 and 24.1).
-> 
-> It uses a 128-bit linear feedback shift register fed by a second
-> deterministic 42-bit shift register, described as a PN (pseudo-noise)
-> sequence generator with maximal period 2^42 - 1, shifting into a
-> 16-word (64-byte) FIFO (Section 2.1.19).
-> 
-> On power-on reset, the FIFO pointers and all internal flip-flops outside
-> the FIFO are initialized, and after reset clears the unit initializes
-> itself and begins filling the FIFO (Section 24.4).  The hardware exposes
-> only a single read-only FIFO register with no control, seeding, status,
-> or health-check registers (Sections 24.1 and 24.2).
-> 
-> Consequently, as documented, it provides no true entropy at all.  After
-> power-on reset, it deterministically fills its 64-byte FIFO with the
-> same sequence on every cold boot and every chip.
-> 
-> Because ixp4xx_rng_ops left quality at 0, hwrng_register() defaulted it
-> to 1024, crediting full entropy to the kernel CSPRNG from a
-> deterministic PRNG.  Lowering quality is not a fix: any non-zero quality
-> would still allow hwrng_fillfn() to credit 256 bits of fake entropy and
-> prematurely initialize the CSPRNG, quality cannot be set to 0 to disable
-> crediting, and /dev/hwrng should not expose a deterministic PRNG.
-> 
-> Remove the driver, its Kconfig and Makefile entries, and its
-> MAINTAINERS entry.
-> 
-> Fixes: d7174bcb919c ("[PATCH] Add ixp4xx HW RNG driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Eric Biggers <ebiggers@kernel.org>
-> ---
->  MAINTAINERS                         |  1 -
->  drivers/char/hw_random/Kconfig      | 13 -----
->  drivers/char/hw_random/Makefile     |  1 -
->  drivers/char/hw_random/ixp4xx-rng.c | 76 -----------------------------
->  4 files changed, 91 deletions(-)
->  delete mode 100644 drivers/char/hw_random/ixp4xx-rng.c
+throtl_trim_slice() reads jiffies twice: once to set slice_end and once
+to compute how far slice_start advances. If the CPU stalls between the
+two reads, slice_start can pass slice_end, and the next trim of that
+group hits:
 
-Patch applied.  Thanks.
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+  BUG_ON(time_before(tg->slice_end[rw], tg->slice_start[rw]));
+
+On bare metal the window is a few instructions, but a guest vCPU can be
+descheduled by the host right there. We hit this three times on a KVM
+guest running 6.12.12, where any parent of an io.max limited cgroup can
+trigger it, with slice_start 1-2 jiffies past slice_end in the oops
+registers:
+
+  kernel BUG at block/blk-throttle.c:585!
+  RIP: 0010:throtl_trim_slice+0x2c6/0x370
+  Call Trace:
+   __blk_throtl_bio
+   submit_bio_noacct
+   bio_submit_split
+   blk_mq_submit_bio
+   blk_throtl_dispatch_work_fn
+
+Current kernels need a longer stall, more than two 100ms slices, and only
+a group without an iops limit trimming for a BIO_BPS_THROTTLED bio skips
+the slice update that would repair it, but the BUG_ON is still reachable.
+
+Read jiffies once and use it for both computations.
+
+Developed with an AI coding assistant (Claude Code, Anthropic), which
+analysed the crash and wrote this fix and a reproducer; I reviewed both.
+
+Fixes: d1ae8ffdfaa1 ("blk-throttle: Trim/adjust slice_end once a bio has b=
+een dispatched")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lucas Jacques <contact@lucasjacques.com>
+=2D--
+
+Notes:
+    Reproducer: block/for-7.5/block plus a test-only mdelay(500) after
+    throtl_set_slice_end(), in a 4-vCPU QEMU guest, with a parent cgroup
+    limited by wiops, a child limited by wbps, and 1M O_DIRECT writes from
+    the child to null_blk with max_sectors_kb=3D64. Without this patch the
+    first delay hits the BUG_ON (blk-throttle.c:666); with it, 96 delays
+    pass and the writes complete.
+
+ block/blk-throttle.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/block/blk-throttle.c b/block/blk-throttle.c
+index 78a2c6aca5f..39f1175430c 100644
+=2D-- a/block/blk-throttle.c
++++ b/block/blk-throttle.c
+@@ -658,7 +658,7 @@ static int throtl_trim_iops(struct throtl_grp *tg, boo=
+l rw,
+ /* Trim the used slices and adjust slice start accordingly */
+ static inline void throtl_trim_slice(struct throtl_grp *tg, bool rw)
+ {
+-	unsigned long time_elapsed;
++	unsigned long time_elapsed, now;
+ 	long long bytes_trim;
+ 	int io_trim;
+=20
+@@ -679,10 +679,10 @@ static inline void throtl_trim_slice(struct throtl_g=
+rp *tg, bool rw)
+ 	 * sooner, then we need to reduce slice_end. A high bogus slice_end
+ 	 * is bad because it does not allow new slice to start.
+ 	 */
+-	throtl_set_slice_end(tg, rw, jiffies + DFL_THROTL_SLICE);
++	now =3D jiffies;
++	throtl_set_slice_end(tg, rw, now + DFL_THROTL_SLICE);
+=20
+-	time_elapsed =3D rounddown(jiffies - tg->slice_start[rw],
+-				 DFL_THROTL_SLICE);
++	time_elapsed =3D rounddown(now - tg->slice_start[rw], DFL_THROTL_SLICE);
+ 	/* Don't trim slice until at least 2 slices are used */
+ 	if (time_elapsed < DFL_THROTL_SLICE * 2)
+ 		return;
+
+base-commit: f0d3edf210feb89bd99a8c27e64fb0e1a73ae1de
+=2D-=20
+2.54.0 (Apple Git-157)
+
