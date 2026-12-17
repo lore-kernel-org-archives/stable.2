@@ -1,71 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797492170;
-	b=Bt5/nw9cE/sB5u4xYutt9qoRJiqR5ytgozftgiI7jJZ4mUesRN1hoXh7pSke5VpMKH2R
-	 3xH+4mefa5JQ3x+dkYnOWXVVwS7ioQajUVS+40/8kiO0kb5cLisTQiZ6diUfBMYZYGrmk
-	 8XAE4YNya0xLyopfsuNW4BU14byd6oWkJB+Ve3XbQIjrIQt3FnqxwIJE1oH5wcfIM2E+k
-	 1pNz+gKeF+SXvpub1mvwo8YEecsumuCb+cytk6LaZTG5QGjEWEsgyIb5d1jCJWDeK14sS
-	 xpytPNVBI7NHy1uUaicyWIo7ZuX2sSnnZVqCQcWKCFENrnusdUoMADhqDNe68NHNh1Q==
+	t=1797492257;
+	b=CbYnWX/XzeMnwujHFG0zaKs3uLyleTi7VEe0sPH650lDCvk+1vp8sw/1UUNHrCt6pX2g
+	 DpPscJXMME3Xc9sCWLmRvK06nsma+8pZ8EdTyGZ7H+TninBarwYzA/b8cRwOcMBQDnkTO
+	 Wt2hYwofrvQGkIqaCoxzkZXn8EwXAT8NHAnnPajuvQEmYLavNuqX9W1687I2Kkgp2XHa3
+	 zLzHSzZFx8xovgR+cCufhTqxAqaiEwyD57zV5tWhup4leoxMX7Uf8QMDzfEU0rcGNYH3W
+	 BR/2uYlLclOS+dDvAr++WcD3OvWhfvy4bguVZ1piblxn+yh69Om0/VF6rsTyTZTnaLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797492170;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=W5rwgu7YhBG/ezxHM9XgZNwckdMZsFxK6dlL3tJD54M=;
-	b=YvjWKLklzUn42r78YeZI0yKDshJ1EzkP4KUvPzGLogT4HxvpHAZL8ZMyKZh1iibiU9le
-	 LSGkOBmK3KwsNgvC9xNHSo9P+6JMYXQYellj1xZsDSVT9NEy4DzydsOmWfPywXuPcx0oe
-	 g82i5rAELhbaY0SLLPOpS3gPEf25DdeTb2WO7FgbfD02AKG13/jeRHEn+6NdQKDUjh8TV
-	 gQzEbaraRGCKEjqTZAcj1xiH6ya6E94ZY+Ksl+uYWQefkcOXb58f7ZARkRAYCfBXaYm8u
-	 LRbUA3xVU7Gp8hAcuu+aL94ISES1a3TnF+97zq2i/rDCBaeC9qM2zQPJYkTDq5KBqTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797492257;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=RJdtGFMQ9NTGTQhT19kXQ47WsCmkih8sIsk1XP8um0E=;
+	b=LsBlBlJimJbL9eJAlGLUvTAvHlr4/M+jqN4HqoJsU4GKBDR+JEQxWsucBy5QgC383nME
+	 grst42dhwWVDuK4OG5m31w8c3OSEbAPZHGT47rvuxsiw9TI8fB9uMvfR9ERsQI3eGBXhk
+	 uYLCvgTyg+rbrR4qK4ZM3ngdnOy2EQ4GCOX18YeP2XC9QRKRRFoybtJIYFhnc/HI7VXNY
+	 m3eWttuY34053FiVCEYs1Z/6X5S3o7iFSo9zwpF7tFk9IsEwNkTl2mJ1qi6JUw97bLRjb
+	 URY4n99QhjC/TNyOAc9aEEKArGbf8Puk0l69DCjjh5Gzzb1TLJ1q5f4pQ4RQ95VRGtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gI5qo6RR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ET1thOwZ;
+	arc=none smtp.remote-ip=209.85.215.178
+Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1516C606A32E;
-	Thu, 17 Dec 2026 07:22:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18DA1606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:24:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18DA1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gI5qo6RR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7872D1F01566;
-	Thu, 17 Dec 2026 07:22:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797492169;
-	bh=W5rwgu7YhBG/ezxHM9XgZNwckdMZsFxK6dlL3tJD54M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gI5qo6RRR+LBzGrV8yfJ0fpcvSxax2h4+Mw0NWRqA83ZSXkptumCJEsgVkmRMZeNj
-	 O83mxe8ZN6/yFD7w7EFDbqHrQeRq0UBnDuKPVEmsO6tmFIvvE3ll4Dx0qWKvCgzqeL
-	 ashtYTAFUHNtIs6oycjtznmv2wfMf6l7u3pX3kjJT099z7IGT8RKn8q52xUczD6be9
-	 BTXPRiqmTJksR2q1T1jZ1cQLPpKWkaKdkMo/J5CbIWvPxXw40zgob8yowh4Y/qrZyW
-	 9DwpdTz++dMqonFNs+urJoobW2qk37k/yZxJ6gg2eTkv61V/EsoY7fTpAbjOEk4zqu
-	 ZVMjh14DIYLjg==
-From: Miguel Ojeda <ojeda@kernel.org>
-To: gregkh@linuxfoundation.org
-Cc: achill@achill.org,
-	akpm@linux-foundation.org,
-	broonie@kernel.org,
-	conor@kernel.org,
-	f.fainelli@gmail.com,
-	hargar@microsoft.com,
-	jonathanh@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	linux@roeck-us.net,
-	lkft-triage@lists.linaro.org,
-	patches@kernelci.org,
-	patches@lists.linux.dev,
-	pavel@nabladev.com,
-	rwarsow@gmx.de,
-	shuah@kernel.org,
-	sr@sladewatkins.com,
-	stable@vger.kernel.org,
-	sudipm.mukherjee@gmail.com,
-	torvalds@linux-foundation.org,
-	Miguel Ojeda <ojeda@kernel.org>
-Subject: Re: [PATCH 6.1 000/540] 6.1.196-rc1 review
-Date: Thu, 17 Dec 2026 08:22:27 +0100
-Message-ID: <20261217072227.24585-1-ojeda@kernel.org>
-In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
-References: <20261216145245.998752809@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ET1thOwZ
+Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so182554a12.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:24:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797492256; x=1798097056; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RJdtGFMQ9NTGTQhT19kXQ47WsCmkih8sIsk1XP8um0E=;
+        b=ET1thOwZDOirl3WquQNkTRlU5MHtD8fnxyDpKuBD1+9feKV9RZu/dz7tzdDKjtNg3U
+         Fhms1gDikj6uRZM8q0riLhLw7gzf4a+2f9jnq6SHFYPjdVsFaFWuYEP1k2Obp/smsG4a
+         nlyCZOCTgwzDIB+hF2I8/zFANZAsuRZ6XZ5f9NrONgR1+m9qLrOHnliaEvhf/orKabVT
+         06O9cMq1bp9ZCXmOEKk408Wb5SQlUeLpcJ7gKNakFevjY7tHHyWmL+o800R3J2KSQsrD
+         5SWzH+97X6bWPQrYha3aFOaCIkrrJd3fEZ2W+F9FgS6Tw6AhqoPYU+XLmG5mByNEiApF
+         +sRQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797492256; x=1798097056;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RJdtGFMQ9NTGTQhT19kXQ47WsCmkih8sIsk1XP8um0E=;
+        b=tNGDojtkpXRBwmatou8EDKmhxQo9/3eL2pqhNe/sEFQH9KwkBX/UY1LTjWz/+xuTuG
+         iq9fhGn5sfQMK/kaogBK++stca1FJPBJxH8bu/DcHIK7EtNLCikuRx+DzjIFpcm7ssia
+         0SjcwevC0vZGa6Wn4SIbaITZ/OSjMYBkfDcTbYR8SLPC8mRbImCRId6AOSHBFS3nKWgj
+         WWiLDBbt+AJcLNUBeXwEWpb8hJ0VTJcMy8xBtHMqZ8E+kYrAvritvWmct1KDB5kMT/Y6
+         shFlB6VhpdBoEha2tYr44JGi4fJ67HmJJe8lUkabiTvNBHWQCm+cLLxGjz8vJKlj3gnI
+         Hoyg==
+X-Gm-Message-State: AB4q+uGfDL65h1gXL8QLlYAuHHLt8AwaSlFGTo5AeG3a/KPsZO5mTBkk
+	tX3rsvBoJIlcwFEDHzpIKmaqSeYnbLfPTcufsM0ofEiLL8uAM4SlPwsxleQadg==
+X-Gm-Gg: AZFdTZdX8GHbqZt2MKC0qEToPiLvyjLfL38TlRLAqeWcri25AwyOS6A8ESm96ZeyEu8
+	gAmNNkR2Ps7OOGvCqy6tPShYdNQSW2SflJ+YTViQ/si9lm00dRYIEC9c8N7kir78Jewtv1C/Eg3
+	62r7AVJRjmG+A/00eIxrw3dwEh9kKapTymb9FnAmHcGShj12B8r9tZbtp50D8fjOiV66lwUrZGk
+	pMhInsjLHfxg35SliRyHwu1McFNNAyF/gLqcxUMbbLaagiY8rn1+/f8O6UEst0Q1G+Wz7l+B1lA
+	4K8g4LIx9shXpc8Art3bGVCaghz5U7wzhD4JOn82+h8LE4BouuUdqXe+besUdloMnvngCawDP/a
+	cJ08NItdFxzsEV3nOEHStRfqSy7y9cLUx6AKrw5xNURa3DSbvgMSPdIzdBfBoFudZWCUBTDaeZK
+	sd9PMi6CGG6k5OSECNBzirQpjlQGZJZ0Hvm4hsP2VsFm4MdZmljwHlRx5i45lkQ8jUeiIcDNaGs
+	GZQOchl8RMihOrGj+xeKGHq4XImaBQtjTvlrhR8+Veh9OpRdVXRedOhz2zCDveljLne+ccVnsvs
+	zdmTSzbuP4thcRia09goBrCk0mh1mqDza2k3OAyFuT4HyCpTH7w6mfb5LMX22e3l5vTLnmDO3YV
+	Zgu0luaeBmvIQoO0lfFbxkXc852AZ2Ak6xHhtHDJZ7EATEW8sMT37DZAhhOBySxbFrxmx0ORy2K
+	rF0io=
+X-Received: by 2002:a05:6372:4593:b0:424:2b5a:92ba with SMTP id adf61e73a8af0-429e59f60f6mr1177428637.8.1797492256305;
+        Wed, 16 Dec 2026 23:24:16 -0800 (PST)
+Received: from dev-vm-rm.hzz4ddxqtfeetjrh00qlbgyytb.rx.internal.cloudapp.net ([20.197.52.255])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80d88esm5142673a12.1.2026.12.16.23.24.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 23:24:16 -0800 (PST)
+From: rajasimandalos@gmail.com
+To: stable@vger.kernel.org
+Cc: linux-cifs@vger.kernel.org,
+	pc@manguebit.org,
+	dhowells@redhat.com,
+	sfrench@samba.org,
+	sprasad@microsoft.com,
+	bharathsm@microsoft.com,
+	gregkh@linuxfoundation.org,
+	sashal@kernel.org,
+	Rajasi Mandal <rajasimandal@microsoft.com>
+Subject: [PATCH 6.6.y] smb: client: pick channel before taking credits when resending direct writes
+Date: Thu, 17 Dec 2026 07:24:04 +0000
+Message-ID: <20261217072404.3874406-1-rajasimandalos@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,21 +103,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 15:44:17 +0100 Greg Kroah-Hartman <gregkh@linuxfoundation.org> wrote:
->
-> This is the start of the stable review cycle for the 6.1.196 release.
-> There are 540 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Fri, 18 Dec 2026 14:51:49 +0000.
-> Anything received after that time might be too late.
+From: Rajasi Mandal <rajasimandal@microsoft.com>
 
-Boot-tested under QEMU for Rust x86_64:
+[ Upstream commit de40579b903883274fe203865f29d66b168b7236 ]
 
-Tested-by: Miguel Ojeda <ojeda@kernel.org>
+Since commit 4cdad8026186 ("cifs: set replay flag for retries of write
+command"), smb2_async_writev() picks a new channel when wdata->replay is
+set. cifs_resend_wdata() takes credits from the old channel before that
+happens, so the write goes out on a different channel than the one its
+credits came from. cifs_call_async() then fails with -EAGAIN and the
+resend loops forever. If the reconnect instances happen to match, the
+write is sent with the wrong channel's credits and the credit/in_flight
+accounting of both channels is corrupted.
 
-Thanks!
+On a multichannel mount, O_DIRECT writes hang after a channel reconnect
+and the kernel logs:
 
-Cheers,
-Miguel
+  WARNING: CPU: 0 PID: 31917 at fs/smb/client/smb2ops.c:97 smb2_add_credits
+
+Pick the channel in cifs_resend_wdata() before taking credits, and stop
+re-picking it in smb2_async_writev() on replay.
+
+Upstream fixed the same issue in the netfs write path, which 6.6.y does
+not have, so this is a stable-only adaptation of that fix.
+
+Fixes: 4cdad8026186 ("cifs: set replay flag for retries of write command")
+Signed-off-by: Rajasi Mandal <rajasimandal@microsoft.com>
+Reviewed-by: Shyam Prasad N <sprasad@microsoft.com>
+---
+Only 6.6.y needs this: 5.10.y to 6.1.y don't have 4cdad8026186, and
+6.12.y and later already have de40579b9038.
+
+Tested on Azure Linux 3.0 (6.6.159) against Azure Files with
+multichannel,max_channels=4, killing one channel every few seconds
+during libaio O_DIRECT writes: the writers hung without the patch and
+passed 3/3 runs with it. The same test hangs Ubuntu's 6.8 kernel, which
+has the same code, and it no longer hangs there with the patch. I'll
+post the reproducer as a reply.
+
+ fs/smb/client/file.c    | 8 +++++++-
+ fs/smb/client/smb2pdu.c | 2 +-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 0ca0381fd7bb..8fdd153cb7b0 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -3535,7 +3535,7 @@ cifs_resend_wdata(struct cifs_writedata *wdata, struct list_head *wdata_list,
+ 	unsigned int wsize;
+ 	struct cifs_credits credits;
+ 	int rc;
+-	struct TCP_Server_Info *server = wdata->server;
++	struct TCP_Server_Info *server;
+ 
+ 	do {
+ 		if (wdata->cfile->invalidHandle) {
+@@ -3546,6 +3546,12 @@ cifs_resend_wdata(struct cifs_writedata *wdata, struct list_head *wdata_list,
+ 				break;
+ 		}
+ 
++		/*
++		 * Pick the channel before taking credits, so that the credits
++		 * always come from the channel the write is sent on.
++		 */
++		server = cifs_pick_channel(tlink_tcon(wdata->cfile->tlink)->ses);
++		wdata->server = server;
+ 
+ 		/*
+ 		 * Wait for credits to resend this wdata.
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index a93421b8c382..e51ae74da218 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -4943,7 +4943,7 @@ smb2_async_writev(struct cifs_writedata *wdata,
+ 	struct cifs_io_parms *io_parms = NULL;
+ 	int credit_request;
+ 
+-	if (!wdata->server || wdata->replay)
++	if (!wdata->server)
+ 		server = wdata->server = cifs_pick_channel(tcon->ses);
+ 
+ 	/*
