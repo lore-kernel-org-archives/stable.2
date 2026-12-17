@@ -1,60 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=64.215.233.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797525309;
-	b=EN8+htRgKwj4vpiWl/wj1fYyK4xUMONKCAwiKorPPeDJrhu2Dc1Q8UC37rtmwkfqPoe/
-	 BMJ2KhIV3inH3l8WH8UofnH783ufQL6ZHEYDPPYW7dcwKFgYEck3NjtDKAT4pMqUkIeYp
-	 c2WlyWO/zSGhv7WMssFJlf8/+ljS+KtgKEgTKfRKaqDj3N6Es2/ii7184T8HW2YrgvPiE
-	 gF5wfI3jUBYOPUBnkxNDE95+mEmeYl4LYlyOr5Al0e3OFGgCpXXJqM0JR11XsfF5LpxCI
-	 DyeX5R5fMQJwasq6EVsdC7d5F8ezKJ0+iA3t2xh1xAClHhG7sEoL519P7LzuAq+t6bA==
+	t=1797525477;
+	b=alw9PJVHWlggYsNZXOCEqkxfXAkrZcPNX+OxuYnpVeaQxEWoLY7fQSi6B7oyMZeBIXKZ
+	 f8Gks3QAvJEa+jNcMeKh8F3kHmUuU+QGtdmgvCS0kD0WgIH7RDR8FFnln1rAnB/fzx8fD
+	 p7njLpgFvIBIuVK5C6VI8tsKpN9EmUV0OLsFHIF8yiF/SYFQHqkdKaqL3gWAsO3RBhKqM
+	 hFairWUffK+H8DYdaH8+C3BbKycQ9fF9XoibythIXvksYaUM5n3d918BEctcve2WPuncW
+	 XhAMVEIttUeTTD+YG1vEoHaMbOegRvs+jdCQazGFfYvwtPMLMY1aV3rXurcZEgOFOsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797525309;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=DNJu6/Y8mbubdrGqgKun0/gKU8u9HnNQJNUdDqRa63o=;
-	b=GH1vi4oZv7Uu7Oc42POPbgtAAS7msLVR4HIh6AnMax5aO523K/UfEuK3pFe4mn40pplC
-	 E5LLGd8TD/fdVRHC4zUM/Cb/cBFc0WF4JPusMqIF8/fQMb3pggh3aOO7PCq6nf6XaYH9s
-	 wQKaVPcWG1ca3FBjl0PD1lwzLhDD6SblEwB558afJ92UQc3zBoQQgwFmfd+qywjOW+jZw
-	 vcwImAsw65la7wlyUfyEyhY0OvYfhu0TzDF9hsKwHahLirqxFHGZH4kFzPDO1R4Z62XBR
-	 eTgQgNXcVhx7r9gz7vODQf9j1emPH12SYUZi3o0X6Ub0MZt5bChTW5lvH/nS6NSU6pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797525477;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3HlkMBhhHLuWj+/8C3ZHrDotFku+72Vxef5WXHJ/XQM=;
+	b=dSoX7VQKByDdWzJ5WkUMTvlCpftyiO3oNXEj/1QFxb0MT4dA4vfOSaW6YYSzOiIZdgsd
+	 ysYel35I0qkabVIOk/MxGo5QVSSPFLyrJEV37myT+S5/aRkaoxsgMwjFE4ctXWQUYS+6R
+	 w9kN5oQ8kPOjwL/HzzvO26U3nu4eBBlwQ77OeMxLdoTieAgwLZ1QPVxRZTZ8lE1cUeV/g
+	 pV5sJqFNrjroZvtG7xJfS0cnfGEVG6Lyv/9sKI2HMHZsvwsHAi2KOyPRjkN8vrnuC7TDY
+	 ykX20vBe8vTp2Q61KiScLraw+WOixb6BeqQU7HSMbcNtgoUkQxo/s9+LlyIYbFy4u0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=janestreet.com;
-	spf=pass smtp.mailfrom=janestreet.com;
-	dkim=pass header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=khymrGJw;
-	arc=none smtp.remote-ip=64.215.233.18
-Received: from mxout5.mail.janestreet.com (mxout5.mail.janestreet.com [64.215.233.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k7AcnYyf;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E1DE606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:35:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E1DE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=janestreet.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=janestreet.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B33D7606A329
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:37:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B33D7606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=janestreet.com header.i=@janestreet.com header.a=rsa-sha256 header.s=waixah header.b=khymrGJw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=janestreet.com;
-  s=waixah; t=1797525301;
-  bh=DNJu6/Y8mbubdrGqgKun0/gKU8u9HnNQJNUdDqRa63o=;
-  h=From:To:Cc:Subject:Date;
-  b=khymrGJw3EWwpDuolghtay9GSOq22kzNpsIplTObpO/87Z9ck1qz3/8SRoX0ueuT2
-  F9ooE5At/z5n0fvaTPZFczMLfHLJ2BuYvLJ/UrgRfuye0Y41DJ2d97VRbA09LPxU/X
-  nJ9IV1bA88Fwf5xTp2EtA2fwxKR1ugnsSlvqFel9ZkxMw5hefY3GDcGIk+Qma5he3k
-  B7REh8Vepk83VkpJ2+Npq3s7u7ibIOkEmof/Q5BRqa9UTyItE9E580hwcjrjTIrDt3
-  I6zEn9HDCXXVKCVtoB3trR5Z+Q9bq7bvJ11ZW9aO02vnzSUNX4K51G/fuJU+ujkuzz
-  eHmf1Obw2G/sw==
-From: Gary Kim <gakim@janestreet.com>
-To: gakim@janestreet.com,
- 	Trond Myklebust <trondmy@kernel.org>,
- 	Anna Schumaker <anna@kernel.org>
-Cc: linux-nfs@vger.kernel.org,
- 	Jeff Layton <jlayton@kernel.org>,
- 	Christoph Hellwig <hch@lst.de>,
- 	Eric Hagberg <ehagberg@janestreet.com>,
- 	stable@vger.kernel.org
-Subject: [PATCH] nfs: account for folio support in nfs writeback congestion
-Date: Thu, 17 Dec 2026 11:31:04 -0500
-Message-ID: <20261217163125.1923680-1-gakim@janestreet.com>
-X-Mailer: git-send-email 2.54.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k7AcnYyf
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ffcf1681so1223226c88.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 08:37:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797525476; x=1798130276; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3HlkMBhhHLuWj+/8C3ZHrDotFku+72Vxef5WXHJ/XQM=;
+        b=k7AcnYyfRtR7ZZzYxEeD6CpPACTGuRnXCeFDGkz4Nyj18beveBZN+ItByzfZg4PwXA
+         Y2VEUYhC2yxvVzd6/FmVTv8ORxCoSDZ6TgAwpumrdXa+sOL0GASdFHr+ZVF6HGra03x5
+         zAWamqGnNl/Tp/HNMDFAsT4FYeYkVuINcGTXe1ClMf4Xt6lEiVBqq5GmVkLPse3DrtAI
+         3CFZv2LwpPSblYn5IEuF5AkH0lCWnpXisQFagD7mJemr3HwvLXw15t1v7i29ejfn5AhA
+         28hkIrriF7sjsf+0e6KpBw/D/+L/l3h+IRBIyevjoRhq7BQ3YHc/hPnO4VNRWcn6iMxR
+         mCKQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797525476; x=1798130276;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3HlkMBhhHLuWj+/8C3ZHrDotFku+72Vxef5WXHJ/XQM=;
+        b=XgXwP9sssepibXhx08HAt4mxSSkO0FRfVSRp1OuqwDY9y0r3+Oz5U5bhIiWcOlLOSH
+         sOIj9xPks0mEUf9CkzOebRKsR13VUTP2J7eNNbPCOlwLou17ogHUWI++vkAUQ1w4NrJG
+         vBqit9W4CsIOAwAP0FfHr0FT9KeHZx5OJtiq7np47Onc60rqEcNrSVWpYfTCfVIGDm1r
+         cG5QzEwaFNEIFuBC/hsYGqM381wD1Aj12Nq6DFqnMNRqleP3XAvsfLAJ8U6mMKHqQyQa
+         UdyFmwBD9Nbw91jZQdt9TSZCZKOZ59Bl9jY8oH3terxRgU0UIOnIw/oWFkzDHALZBz1g
+         LEGg==
+X-Forwarded-Encrypted: i=1; AL+hErEhO0NSuzscIPFrSYlN2MOdcCcxf3FcOzNzgZKj/7eeaxRePWPTBEHsauleYOfkitZ/e5TI/Vo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFNBtCjC+h05/8wzwu3RJWy2v14xvIJrOTMSry9lry6/p0PYGfl
+	Vg3zu7bVkM4dbB4qFzPAwa4xR0xqzj7LnY1D3N5GfLeyMvurkvs4EUZ5
+X-Gm-Gg: AZFdTZfNVBK3Qc833QqoAabTlmTXjXu9t+aZ6rX/qTm/Jh3dwCUpMPwfJgvVT8bXtMa
+	V3OUO00HbviK6DK4tWqH0jhGiMz+2JUGDw3GAmS+u/jPabuKg8DFAlBdHvLnqCKw9Im4CWkQrRk
+	dnhHdgNEPM0tRIa4cvm17cLk7hLXDsupnYOSM4eUP7e9OARPUVrVXYdsJ326xHl4kc6KdPUGdif
+	j+mVrljGMq9DUm+WVV1ZZurV92yO17eRlFGJGXFuOS6gmjytvQyozGUATeLfuaiB1nuMYrtJ/zI
+	G3BC1uYQIHFkXJLHNweQR9MBfEHUDjSJVy/0L/Wc77maCLO5b561RWdkmwoITbeaNsvaKocE4iZ
+	piIl/WhZn4LtCElu12ChmsBijT2BEXdICuYZ9xXQDWJatBIy/4gIIhmdBLrKNeUUQ4LAHa3vWxy
+	STcx99ZlTpVUKa62D1eS2eKVaw/1Q+As73OW1WYJFtA7+s74BKoHq5GUUtX8t2aJy2c5OUgZZho
+	TT+gUsGySapD0RUCleGYlOakdBJ7xRoyDZqk+7SyvK2p6WAwLTAJVnlMVHgc/u4VnYDryHX9LXL
+	OU+g/wueCZCGBi0496fN4cKY48QDhlFA8VauzBLOOh2DEn/J8myqpHJs5Us=
+X-Received: by 2002:a05:7300:7247:b0:389:ad60:9c8e with SMTP id 5a478bee46e88-38a725b2caamr3096092eec.9.1797525475248;
+        Thu, 17 Dec 2026 08:37:55 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a9f3sm18799135c88.2.2026.12.17.08.37.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 08:37:54 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Ricardo Ribalda <ribalda@chromium.org>,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>
+Subject: Re: [PATCH] media: uvcvideo: Fix lock order inversion in uvc_ctrl_add_event()
+Date: Fri, 18 Dec 2026 00:37:48 +0800
+Message-Id: <20261217163748.3968953-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261217162948.GD3225@killaraus.ideasonboard.com>
+References: <20261217153434.3949054-1-xyangxi5@gmail.com> <20261217162948.GD3225@killaraus.ideasonboard.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,64 +104,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-NFS_CONGESTION_ON_THRESH and NFS_CONGESTION_OFF_THRESH are expressed in
-pages, but with NFS regular files now using large folios,
-nfs_folio_set_writeback() and nfs_folio_end_writeback() adjust
-nfss->writeback by one per folio.
+On Thu, Dec 17, 2026 at 04:29:48PM +0000, Laurent Pinchart wrote:
+> How have you tested this (on real hardware) ?
 
-This can cause the effective limit on data under writeback to be higher
-than intended before setting write_congested. For instance, with 2M
-folios and a 4K page size, write_congested requires up to 512x more
-pages before triggering (128G instead of 256M). When writing a lot of
-files summing up to ~100G, this can delay the flush from a close() and
-cause it to block for minutes.
+Dear Laurent,
 
-Account for folio_nr_pages() so the threshold works as intended.
+I have not tested this on physical UVC hardware. I tested it on mainline
+7.4.0-rc7 (with CONFIG_PROVE_LOCKING=y) in QEMU/KVM using the in-tree
+dummy_hcd and raw_gadget drivers to emulate a UVC 1.10 device exposing a
+Processing Unit Brightness control and a status interrupt IN endpoint.
 
-Fixes: 49b29a573da8 ("nfs: add support for large folios")
-Cc: stable@vger.kernel.org
-Assisted-by: LLM
-Signed-off-by: Gary Kim <gakim@janestreet.com>
----
-I noticed that this issue is also addressed in Jeff Layton
-<jlayton@kernel.org>'s patch series
-(https://lore.kernel.org/all/20261211-nfs-write-congestion-v2-6-decc926ca54e@kernel.org/),
-but on top of a larger refactor of the write congestion code.
+On the host side, one thread loops VIDIOC_SUBSCRIBE_EVENT (with
+V4L2_EVENT_SUB_FL_SEND_INITIAL), VIDIOC_DQEVENT, and
+VIDIOC_UNSUBSCRIBE_EVENT on V4L2_CID_BRIGHTNESS, while a second thread
+loops VIDIOC_G_EXT_CTRLS and the emulated device streams valid control
+status change interrupt packets (with a 30 ms delay on GET_CUR).
 
-I'm hoping this is a more easily backportable version of the fix for
-current stable kernels.
+Before the patch, this triggers the lockdep circular locking warning and
+deadlocks after 5 status events (0 subscribe iterations completed). With
+the patch applied, the same test completes 476 subscribe/unsubscribe
+iterations across 796+ status events in 25 seconds with no lockdep
+warnings and no hang.
 
- fs/nfs/write.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/fs/nfs/write.c b/fs/nfs/write.c
-index 0b42d31f7a75..d583061419d9 100644
---- a/fs/nfs/write.c
-+++ b/fs/nfs/write.c
-@@ -286,18 +286,21 @@ int nfs_congestion_kb;
- static void nfs_folio_set_writeback(struct folio *folio)
- {
- 	struct nfs_server *nfss = NFS_SERVER(folio->mapping->host);
-+	long nr = folio_nr_pages(folio);
- 
- 	folio_start_writeback(folio);
--	if (atomic_long_inc_return(&nfss->writeback) > NFS_CONGESTION_ON_THRESH)
-+	if (atomic_long_add_return(nr, &nfss->writeback) >
-+	    NFS_CONGESTION_ON_THRESH)
- 		nfss->write_congested = 1;
- }
- 
- static void nfs_folio_end_writeback(struct folio *folio)
- {
- 	struct nfs_server *nfss = NFS_SERVER(folio->mapping->host);
-+	long nr = folio_nr_pages(folio);
- 
- 	folio_end_writeback_no_dropbehind(folio);
--	if (atomic_long_dec_return(&nfss->writeback) <
-+	if (atomic_long_sub_return(nr, &nfss->writeback) <
- 	    NFS_CONGESTION_OFF_THRESH) {
- 		nfss->write_congested = 0;
- 		wake_up_all(&nfss->write_congestion_wait);
--- 
-2.54.1
+Best regards,
+Yangxi
 
