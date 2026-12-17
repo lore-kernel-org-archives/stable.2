@@ -1,107 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528958;
-	b=VZm2ev9ndKr8h5Kg8C8D+L5FSM+B95L6EzCWMQ1eNOz17n3dY/7wc5nFmkhsSYPVz98C
-	 GQr9CEWeSCbdMuSfdc8qA92cEwwe6DuT+dlhxh3QdroxJFqoIc5klFvr4TjwG71K4o/en
-	 V6tb/1vTcQ0Zhi5TUWMARM2lAvUjLXoSMJa8FWCd5W3Gs8RKc81qYtDBguQS1Jy5jGvRH
-	 Z6mt2N8/wZIqPg5Piz/RAznGYM/pC0aEzqtJsJteDSHEPInXh6gBcAWsYAw7YDNPuqy82
-	 P9gv/eCS/ostJCWlQEQDgFW5SfrT/dxx07+Y+PSFnEEKSC61ODKZR9UYfSwyWNQRK5A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528958;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kqVqYxAhmu6ktLsBBrIHowqgSmIuwPXT9RUh6vwtyts=;
-	b=mIrKNVB6kHNRObFBv16O+obo3gxXrz+QcjJjAYAYfO0kUFvKwFOIemvG2+8B3jm9PH2N
-	 5uA7acAT2TJfWWYmt5yyep4IFSI3NsG/xzDB5Avotw7yW98AH17xvQzdQIRLU8gOSHb3R
-	 dO3GO+KnxzmLrGHoTpXp/TNEDXyi4LcFFMVyUaQPAGCHDe4q3wLfxDvF4G85XHSk9hY8O
-	 kyII+qsLa4Adu3BcUaPGqorhCnyOwD1g2hGLjQW1058WvOnteT4xjqIaPOj+1JZkla3WW
-	 wg1XXNsJY8wrJHfMzEr3UjSrqBsi1IK/AFVNUQBPx26O/A1vPHwE33cHAdLlKt/0bzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqzQF1bC;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797528994;
+	b=0Bcz5I6XAim5c7dMuvUAlT5i0hZAp/NH/HNGBWJYHVeHDXPFNSiBr8+kFEBgzLUhmKql
+	 ZtolUBTgvln8hUguEMazOWv2/vQiOgnjFgvMoKiFBX3PALCi0YKRLLV1uFf/0C8x+Kd+M
+	 TnaLMZrfNkNgvgUbxueotJGDiOpFKHPaxO7zNfQG5gGp4Q/odk8mRtqTD9GejovhoXdwj
+	 w8tk+FnIR87CL9+LOeqOHt4AyDssi9hNSkLhH/GQ4iW2NyawxxnVOTgLMmUZTEIQVe80T
+	 xamyg7oWYKaxJTaCRQYPeH3/Y604gUR+bSdvvw8/p4To483PkntbOF5rsM2sotMuw6w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528994;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-ZohoMailClient;
+	bh=1Z3SA60V2lHJn2ZwoMhPAGUyYIsC8ZmKBetdhKf3sA8=;
+	b=35hYDpsXRXy5C8Ez4RIN2pSv+bsdnO/ATWcxFzQOVgH1KVuw2rW0PlKb/QgFsRr5QOIz
+	 sSHfqehA9sRHlV3lXP2QWE/pkSIWXyAIfYhNYtZwVtrmIedMUtmpZZBwraw5DtxxYPKEV
+	 6ocjjcC/8bbIOXTQWL8OdyZ+jVsUxp0fUFiJfVZo1ir47KlJ020v5yueePfkTUgddb7X8
+	 +bDGh4uDd94yJFuIHpD0br3t99vA7/uERNg8vVpVHdE7eeQX8i8tEfvGsJdn32GzYKUlI
+	 8fvDxIz9BwoiMMKPHwKpxHFMsmaK+Hz6UwPSwfR/V8iAX6PwKjDUO8tt02QMW6t6/RQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=bq32nQC1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.14
+Received: from sender5-op-o14.zoho.com (sender5-op-o14.zoho.com [165.173.182.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29F89606A32E
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 17:35:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29F89606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F695606A31D;
+	Thu, 17 Dec 2026 17:36:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F695606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WqzQF1bC
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so577165a91.2
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 09:35:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797528957; x=1798133757; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kqVqYxAhmu6ktLsBBrIHowqgSmIuwPXT9RUh6vwtyts=;
-        b=WqzQF1bCqvzLxsys54ZPA1fKxZvpnJB4QjmMAMdek0V5UdWqS/chj1IeVSt/MaZKY5
-         Do+y9YT9OfKzh/IhN7wo8quJNK0QX9Vt1v7GhysXZQdZinfRupKeft5+KMZYuZO3PzRU
-         55ro1sx9E3qJmrUikm6AN9SabfUys7BmasVj370+QA01wvPCyYAVjFDoo0/DEE7iX83Q
-         +BmVMlolICHhSJ1tb7jKOJf1Xaw0EqUtJjkx45sgrO0jDAjdaFWczuwFn65zI6A8eobX
-         Buu6KffN+flVtNBRDQLM/68lDJormVi0RhPUuP0l5vG3IxyK4SQ7U2WlO+0tS4hpNRHW
-         tzXA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797528957; x=1798133757;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kqVqYxAhmu6ktLsBBrIHowqgSmIuwPXT9RUh6vwtyts=;
-        b=gbpTUaQinM6ridfvbKU1jQCMxSlFcbUthSq+7fmSLEBpcf7m+U57Z9/ODHs71WjqjT
-         xdhlvyYmZQR1k9MDSmZAEL8b8808VodYJa6CCfLsMXrTwXeNzHr0fKh6g4/zTgYvPxEK
-         Sz/mtihMQWTvQdFHsoR/SHAx1usMzrPvoXIeoPENrTXH+XGSscWPzgTTnuJ6RPj/j32u
-         q+ilNh+lhzLUVk3TMIAvIvsB3e0yy9GD4s7S33WJUQ9Fu0Zz4wTG8PBP7CoOkgX35M/w
-         8YpqHxo4ZbZ1KBCgzS8ohpu5EwRfSBQ0MsFWLvpy6mqWEli/2oNMA1TRuqgoErC7tkD6
-         6Aww==
-X-Forwarded-Encrypted: i=1; AL+hErHSpFoRznM/XYuM2LF2qEeC5AxVg9qli88UwhE5PXLO7LEZ0agpK7C7WO/0KH8JC3g/tMc1k4I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGn4Fbv9cUVPQo/IwPsifOWI6fB7JLAIxTGDGLwZgy+Juv/21yw
-	aGdGVz++4G5aBKMiEdGZC5VkOnvkP21UG9VuDyZa83WlzPVEJsvCzVGC
-X-Gm-Gg: AZFdTZfwZvVITu+tvo5eB2t/slMOQ7RSTC21UjNwJZT4Rg5/iwItJgl1IT3W3GYltAc
-	e91NRj2Xc99cCosfamYhn7qMOFdHSfTfbrPpzDo9aophl6GcVNWqg9aTeb8asUJMvDCwc5CEy7J
-	C+AYqww86fAJft4irFx2ZqKTbgVRAuN+0HEDeaS331lMyfupoFAKytxqnjOSWU7hSCVJZYbuVSd
-	g6SoEp8fNb2NLLclnCP7Izmeyt/lrP9dxvCGHPxuL37tmVqUK6ghD8TUqEIiEP8MhC61aK0K7qX
-	sncnZyHX8UMhWtOSDsXtZCcLdDrCSfsqiFH4nqaUq26KH0d1Qg5cuW1b5AW4ZHTcWGi5iVpD/TZ
-	yz4MbeNtVWovIGhmmTlXRuuNomVrI3xdhH+kwt6LFVetswO2TUKTUeEOeUehOcF0RIQ2bo/xIJ5
-	SrPMMIodzCSp60pbanv4hrBOjhZ3uN56H1rTVdXZduxCHbVLuUSHhWxs8IHqxE1zLd7w5uhE0/V
-	tiittY1kQYxV2Tufs8++H+tOn/fmvUv0xOzkikqkzpdWa9ynXMpr5uxWpHCQoVcb1B21LD1DTCM
-	/QjjYUlmvLpkN9QDnsJEuJGqT2u/UqBwkbnHjXLuv+IzeOCvjJZXWsQNHzOLGpvUC9ULJOK2RS0
-	KEIKwX1yi
-X-Received: by 2002:a17:90a:1189:b0:3b9:86c9:3997 with SMTP id 98e67ed59e1d1-3b986c939f0mr344844a91.19.1797528957340;
-        Thu, 17 Dec 2026 09:35:57 -0800 (PST)
-Received: from [127.0.0.1] ([81.88.147.213])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531d3d9sm17071573a91.17.2026.12.17.09.35.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:35:56 -0800 (PST)
-From: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com>
-To: "Beat M. Liechti" <beat@softbase.tech>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Abhinav Kumar <abhinav.kumar@linux.dev>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Sean Paul <sean@poorly.run>,
-	Marijn Suijten <marijn.suijten@somainline.org>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Federico Amedeo Izzo <federico@izzo.pro>,
-	Zhongyuan Zhang <zhongyuan026@gmail.com>,
-	linux-arm-msm@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	freedreno@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] drm/msm: fix CTL/LM swap on color management changes
-Date: Thu, 17 Dec 2026 22:35:36 +0500
-Message-ID: <20261217173536.26528-1-vladislav.poplavskiy2004@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261211065643.14520-1-beat@softbase.tech>
-References: <20261211065643.14520-1-beat@softbase.tech>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=bq32nQC1
+ARC-Seal: i=1; a=rsa-sha256; t=1797528983; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=XTQzq7hhFjGdz8Fl5i94pFYSsM5Cevdj/IC5DRCxhUSSpEQwityzTfeGVb/Nj3EfCAV8n6pFViVqti+qe6/4ApfQ2SRm6WcyUvceTDN/dwOkY6vme9i7QlEvbfxO8WF2+g/7IvPG5w+7GFiU7QzqcCdpoH7r70uCu0fDZmPIRes=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797528983; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=1Z3SA60V2lHJn2ZwoMhPAGUyYIsC8ZmKBetdhKf3sA8=; 
+	b=NFnkJMO7p1DLv5yJn/bMm1bHbUGG/q8KjmeLhzaKPWK7tNj4fKPIHBmibLkKN+dfRy3mKXNZH0SFX3vU1omL2eC3sKGAxROFa+A7QMBY6iDhN7Zn6VfgB5rquV4tSBU3IrIg4ujmmYnmyosr/SOBXZLyMEGp2+kRluG7j7dUSEk=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=bq32nQC1EDVsI+hJwYkhAeybakqMzcx6WPSx3gpfzCxom2rh0P579fWLI3/Su+4ovtqWRER+hLkQ4UhJYdSHoolJ6BpGIm5QS1xhnmzvL85fafhFlzDHKOVnl5zY74BcDSv66TW5hkhDoqmv1t0Sl8h7RMMGFNAmvsanSC+VwE/2AusAcR8SJ4LVmA0xWPDC1UunRh1z3Hen9ephUKW3adl4sGz5zU+NgDGB2nADrUTsD5veTFpGw0S1XBRtKnWwOw0fyxfwarTRQLNeitpu7J/mpFWos0pCsN6NG06Mj6kA0z8nbtkahctkSShhhCic9TNW3PPd9T+fdijm8xfMQA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=1Z3SA60V2lHJn2ZwoMhPAGUyYIsC8ZmKBetdhKf3sA8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797528980543289.57349191808066;
+	Thu, 17 Dec 2026 09:36:20 -0800 (PST)
+From: Rong Zhang <i@rong.moe>
+Subject: [PATCH v3 0/6] platform/x86: ideapad-laptop: Report battery
+ temperature and manufacture date
+Date: Fri, 18 Dec 2026 01:35:32 +0800
+Message-Id: <20261218-ideapad-battery-temp-v3-0-b6f5feef30da@rong.moe>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -111,32 +61,78 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WQQQ6CMBBFr0JmbQkt1oIr7mFcDGWQGqHYVqIh3
+ N2iLlzo8iV/3p+ZGTw5Qx72yQyOJuONHSLkmwR0h8OJmGkiQ9k2NZayiEg4YsNqDIHcgwXqR5a
+ hFFtSErXmEEdHR625v7SH45v9rT6TDqtrTXTGB+ser96JrzkQmdhxwfPfFRNnGcN2J8qGk8xqr
+ EZngx16NJdU2x7Wnkl8m9Qfk4gmrXJVYNHmUm0rZ4dT2luC4/Je1tH1Fl8RPhcsyxMpcXzOKAE
+ AAA==
+X-Change-ID: 9fdba958-ideapad-battery-temp-0a524e75acc1
+To: Ike Panhc <ikepanhc@gmail.com>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Sourajyoti Basak <wiz28@protonmail.com>, 
+ platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Rong Zhang <i@rong.moe>, stable@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.17-dev-106ec
+X-ZohoMailClient: External
 
-I hit this on a Xiaomi Pad 6 (SM8250) running Linux 7.3.8. The tablet
-has a dual-DSI panel, and a 4K TV at 30 Hz is connected over DP through
-a USB-C hub. GNOME is set to use only the external display.
+The GSBI ACPI method on some IdeaPads reports battery details which the
+ACPI battery driver does not show. This series exposes the temperature
+and the manufacture date through a power supply extension.
 
-After login, GNOME turned the panel off. About a second later the MDSS
-started taking SMMU context faults at an IOVA inside the greeter's DP
-framebuffer, in its UBWC metadata. The register dump showed the old DP
-pipe still pointing at that buffer. In the same dump the DP CRTC state
-already had ctl_0 and LM0/1, while the encoder's last flush had gone
-through ctl_1 with an empty mask. The faults did not stop, both screens
-stayed black and the compositor hung.
+The leading patches build the battery power supply extension per battery
+from pre-defined feature descriptors and merge property lists only for
+supported features.
 
-Without the series this happened on both cold boots with the TV
-attached that I tried. Warm reboots were clean. My kernel also carried
-a local patch that kept the CRTC resources on colour-only updates when
-the DSPP need did not change, and the faults happened with it in place.
+With them, call GSBI with the battery number parsed from the ACPI
+battery object name "BATx" to probe and expose temperature and
+manufacture date per battery.
 
-With both patches applied, and that local patch dropped, the same
-sequence was clean 4 times out of 4: cold boot with the TV attached,
-login, the picture moves to the TV, no SMMU faults. Replugging the hub
-in a running session, which turns the panel off the same way, was also
-clean.
+Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
+Signed-off-by: Rong Zhang <i@rong.moe>
+---
+Changes in v3:
+- Fix trailing backslash on the last line of IDEAPAD_BAT_EXT_PROPS()
+  (thanks Sashiko)
+- Adopt DECLARE_FLEX_ARRAY() to fix build failures (thanks Sashiko,
+  kernel test robot)
+- Link to v2: https://patch.msgid.link/20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe
 
-I did not test colour changes on their own, such as toggling Night
-Light.
+Changes in v2:
+- Take over the patch.
+- Add new patches to build per-battery power supply extensions
+  dynamically from feature descriptors and track registered extensions
+  per battery.
+- Parse battery indexes and pass them to GSBI.
+- Probe GSBI per battery, instead of only extending BAT0.
+- Reject zero GSBI words as stubbed.
+- Probe and expose GSBI temperature and manufacture date independently.
+- Validate dates with rtc_valid_tm() instead of open-coded checks.
+- Reject years before 2016.
+- Link to v1: https://patch.msgid.link/20261213-ideapad-battery-temp-v1-0-af629d1e50ba@protonmail.com
 
-Tested-by: Vladislav Poplavskiy <vladislav.poplavskiy2004@gmail.com> # SM8250 (Xiaomi Pad 6), DSI + DP
+---
+Rong Zhang (4):
+      platform/x86: ideapad-laptop: Register battery hook after checking features
+      platform/x86: ideapad-laptop: Initialize ACPI method arguments during declaration
+      platform/x86: ideapad-laptop: Use switch statements for battery extension properties
+      platform/x86: ideapad-laptop: Allow choosing battery extension properties
+
+Sourajyoti Basak (2):
+      platform/x86: ideapad-laptop: Report battery temperature
+      platform/x86: ideapad-laptop: Report battery manufacture date
+
+ drivers/platform/x86/lenovo/ideapad-laptop.c | 393 ++++++++++++++++++++++-----
+ 1 file changed, 331 insertions(+), 62 deletions(-)
+---
+base-commit: e3a6a03b2eae1417a60aaf995e16191c47390ac5
+change-id: 9fdba958-ideapad-battery-temp-0a524e75acc1
+
+Thanks,
+Rong
+
