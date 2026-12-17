@@ -1,55 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.83.148.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512123;
-	b=JcE8PdWAAZFCIItJqW8E+kBJ28MzwxUCXX3oCQljkLFPMHo7eNPZfRLriFdNFpdRFNa3
-	 t+6wAw7DJGCaO5l4xSRgBh3R13FRl9h/Lr7SvEAPizbqTGXO32p3ggxkH6gN0ndEl946E
-	 1FrAu2OXOHgVBnxT0b42ioisbyXYEvj+ZU9+gbQYa3mwVRVnxJQGTUg//RII/Lslvpn+P
-	 /sJ3h8WcANl/zylsSu+Yz6RlMWmyfRJBjqNkq9gtfWT4oiQwrX0cwWP9vx31vr8PRUpC5
-	 dkI4ahT4pMM5WVL21HsWN1pQSj+vRRleTMWCWvv3hokHeyX9fCJ31IoY01tLTB9Q/WA==
+	t=1797512236;
+	b=df13H0dMBOsVe7e2Qtk3gfheqNoTC3zJVAYtwTPI9Sn+Yx3uxi8RPxOy5JjDG2BpTVC2
+	 sy+EYAJwDRusOrnCL15oGsbOHs+H4zTmYh0NU5Jxl/Z7/Naycg1tmbBMXEi9fmZJOsBle
+	 ePDAOtP64zxNUA9HRG/LoBnqhnqtkeZRy3zfT6AQaiOt1hQvpnyHnkkzfj3Wrfcr/J57S
+	 k6cocHZlGzR6KAWkqZ3mH3JbtFB6Y58QqcBLTd/s8/Zf/57q5W8z20gNaayPJw5t8ZSS8
+	 oJBxo/yXpAvmkX4OUBintxtWP1Ijo6bgB+EiRT2kupbX/jsqDDaaJLTnqZK2jbf60ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512123;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wxXAeZ4YK3+/NpbR6/ADJWPCROs8MUvGWSFGH/GE5Yw=;
-	b=S2cNB232q/bitvsAa0hUQ0+t8yyErpb+KHWJtU9wRz0PjM6NodLP13VC5TajzBZ7jYsm
-	 8RkAaVK96HQ0OsmeWueWnHsmUNpnVb/UIFGvjYre40JVOkFS5+oX6nsgUXIgJ5ynrzjhe
-	 6wc7cz1j0TOKvNWNwzJKnQW1O38xoHVvm0kpmN6PIbjboeMXhdGIzrZJv4yhvkr99GGUz
-	 WWmSwnmtZA+0OJvslYSq4u76BCre7a2zbVb+kL6jf6tLMEeYumKAd4oi+pITZv4Jn67dQ
-	 63Q+o6ltAdjMQWCRyJMe0LO2hml0GCCuL6VMijEVL0mtvEN7pudmjKSuD4Q3ShVxUzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512236;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=8STrJtllUEWaGWqPp3/dcRlWIURgQjVHB+rTY8fix7M=;
+	b=RmvhZgZokR6Rn4JU1nEhbBWZZybj7fKyZ7l78A3Sp4K9ZxClnUqRKj5OYUjgClaONXtt
+	 RAiLP5SsMHLeGYuULXOrEO/0HPxD2wdlW++wff30UlafI5hPw1WIkwTL+2vhha7X+9fmJ
+	 5UVag+5cQQiSNCP5kdfB5Z/+cX06lqaGG+Y2I63ABDYwp4rcK/bs2qBrzWKUjJA7y5rwt
+	 EcxGr6MkHGIOHtv3FzFknweaZlgURGnqBg9c2TexlBmOkbebCjs1vj6Xqd9w6TU04B64+
+	 1B6885r4TKjqCFrUodBDqbD7rZ3FkPINZusvqNRMqUccgwjHSpatZaoiydgMSYyfR8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DbGHP5G7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Xtk6Gc65;
+	arc=none smtp.remote-ip=35.83.148.184
+Received: from pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com [35.83.148.184])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFBC606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:55:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6610A606A31D;
+	Thu, 17 Dec 2026 12:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6610A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DbGHP5G7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B506B1F00936;
-	Thu, 17 Dec 2026 12:55:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512123;
-	bh=wxXAeZ4YK3+/NpbR6/ADJWPCROs8MUvGWSFGH/GE5Yw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DbGHP5G7bRvy5UJ9S1TjO/qrqAA+9lHx1tJAWgl8FddLbT2pN6JwWX7dxssU+2f3d
-	 1cFCe6SlI2cZAbFQjtFTTAluCw3WnjJz1kidqyOw6C8+Jey26+tJHFD/i0W8X8qsJF
-	 hntxv+gOPFijMR62HELXbQM0eD+I2y8w7DKHvOyncoWFeUqXhnS7ZmucRfOFqkTawM
-	 sPFGbOZd3ApzsDFB5gAMqLmpg4U9UlnORgyYggZZfnsFMsJ+ZI47B73Hsj9kQFkzDn
-	 W5zZFac0BLZ1rmChGUJ0E6dJNhQGEKwvOXL2Ae0hcgNGxdOSkB6Q2HAI8UIb3OC2aI
-	 oFBS6TlXYqJtQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Lee Jones <lee@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] Input: applespi - disable touchpad registration work on removal
-Date: Thu, 17 Dec 2026 07:55:21 -0500
-Message-ID: <20261217125407.2646907-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121630-survivor-polygraph-3a2c@gregkh>
-References: <2026121630-survivor-polygraph-3a2c@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=Xtk6Gc65
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797512236; x=1829048236;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=8STrJtllUEWaGWqPp3/dcRlWIURgQjVHB+rTY8fix7M=;
+  b=Xtk6Gc65kaYyHxrUGsoc1yO2g5ZFXbcP4uegPmJerlkTtYR1c874yCgO
+   w3vsycBktlYYlqX3y+Y+BDT6id4qTb8zRn9NHEU44Pvvl2et42sHcTt1x
+   1IXcbKLpJdz2dKHwIQwWW6qoyjgu5xnqHMncId6XN1lFgaEJHeguoMNF5
+   x2E5dGc64stgeYU+i57A+4yqcGjY7qCXbG8xEvx8hHwWirQpI6bPEMih3
+   cvx/TnG27jenCHpazBiR5p09OWTD5xKk8736YJkXOChh+GWBICkfCKsgl
+   vUdk1WTlpIxIxHtHikZneZJKGBfdWGpPrsQue8HfzMPrz698cPXBuYcQG
+   Q==;
+X-CSE-ConnectionGUID: faC9uOn2SVSo2DfbBpGP8Q==
+X-CSE-MsgGUID: Cjn1yY8USuWUiXZJyn+agg==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794873600"; 
+   d="scan'208";a="37066850"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-014.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 12:57:14 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:6829]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.10.47:2525] with esmtp (Farcaster)
+ id dfe94678-342f-4ebc-be1d-f962f5a70674; Thu, 17 Dec 2026 12:57:13 +0000 (UTC)
+X-Farcaster-Flow-ID: dfe94678-342f-4ebc-be1d-f962f5a70674
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Thu, 17 Dec 2026 12:57:13 +0000
+Received: from dev-dsk-evostrov-1a-14f749d5.eu-west-1.amazon.com
+ (10.253.90.84) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Thu, 17 Dec 2026
+ 12:57:11 +0000
+From: Evgeny Ostrovsky <evostrov@amazon.com>
+To: Guo Zihao <guozh23@xiaopeng.com>, Arthur Kiyanovski <akiyano@amazon.com>,
+	David Arinzon <darinzon@amazon.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+CC: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>, <ena-linux-upstream-maintainers@amazon.com>
+Subject: Re: [PATCH net] net: ena: reject RX buffer lengths that do not fit the RX buffer
+Date: Thu, 17 Dec 2026 12:56:55 +0000
+Message-ID: <20261217125656.23779-1-evostrov@amazon.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261217072119.2322363-1-guozh23@xiaopeng.com>
+References: <20261217072119.2322363-1-guozh23@xiaopeng.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,50 +89,58 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-From: Lee Jones <lee@kernel.org>
+Hi Guo,
 
-[ Upstream commit 22b19cf2f74af7e7135d2421b85c63b69bca3d3b ]
+Thanks for the patch.
 
-applespi_probe() allocates its driver state with devm_kzalloc_obj() and
-initiates an asynchronous touchpad information query whose completion
-schedules applespi->work to allocate and register the managed touchpad
-input device in applespi_worker().
+The length the device reports in the RX completion descriptor is indeed
+not validated today. Only req_id is checked, in ena_com_rx_pkt().
 
-applespi_remove() disables the ACPI GPE and drains in-flight SPI writes
-and reads, but never disables applespi->work.  If a touchpad info
-response scheduled applespi->work just before applespi_drain_reads()
-completed, applespi_worker() can run during or after devres teardown,
-corrupting the device resource list via devm_input_allocate_device() and
-dereferencing freed driver data.
+This patch cannot be applied as it is. Details below.
 
-Disable applespi->work synchronously after applespi_drain_reads(), once
-no further SPI responses can schedule it.
+On Thu, 17 Dec 2026 15:21:19 +0800 Guo Zihao wrote:
+> Fixes: 1738cd3ed342 ("net: ena: Add a driver for Amazon Elastic Network Adapters (ENA)")
+> Cc: stable@vger.kernel.org
 
-Fixes: 038b1a05eae6 ("Input: add Apple SPI keyboard and trackpad driver")
-Closes: https://sashiko.dev/#/bug/linux-bb2fd773-6c20-468c-a092-6814f008077f
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
-Link: https://patch.msgid.link/20261127145209.2884170-3-lee@kernel.org
-Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-[ sashal: Replaced the unavailable disable_work_sync() with cancel_work_sync() in applespi_remove(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/input/keyboard/applespi.c | 1 +
- 1 file changed, 1 insertion(+)
+It is tagged as a fix and copied to stable. No ENA device is known to
+report a length larger than the RX buffer, and we have no report of this
+in the field. The AddressSanitizer run on a userspace copy of
+ena_rx_skb() does not show that a device produces such a descriptor.
+This is not a fix for an observed bug and does not belong in stable.
 
-diff --git a/drivers/input/keyboard/applespi.c b/drivers/input/keyboard/applespi.c
-index cf25177b48301..4c29894ce6e0b 100644
---- a/drivers/input/keyboard/applespi.c
-+++ b/drivers/input/keyboard/applespi.c
-@@ -1855,6 +1855,7 @@ static void applespi_remove(struct spi_device *spi)
- 	device_wakeup_disable(&spi->dev);
- 
- 	applespi_drain_reads(applespi);
-+	cancel_work_sync(&applespi->work);
- 
- 	debugfs_remove_recursive(applespi->debugfs_root);
- }
--- 
-2.53.0
+> +	for (i = 0; i < descs; i++) {
+> +		rx_info = &rx_ring->rx_buffer_info[ena_bufs[i].req_id];
+> +
+> +		if (likely(ena_bufs[i].len <= rx_info->ena_buf.len))
+> +			continue;
+> +
+> +		adapter = rx_ring->adapter;
+> +		netif_err(adapter, rx_err, rx_ring->netdev,
+> +			  "Invalid RX buffer length %u > %u. qid %u req_id %u\n",
+> +			  ena_bufs[i].len, rx_info->ena_buf.len,
+> +			  rx_ring->qid, ena_bufs[i].req_id);
+> +		ena_increase_stat(&rx_ring->rx_stats.bad_length, 1,
+> +				  &rx_ring->syncp);
+> +		ena_reset_device(adapter, ENA_REGS_RESET_RX_DESCRIPTOR_MALFORMED);
+> +		return NULL;
+> +	}
 
+The check is too late for the first descriptor. ena_clean_rx_irq() reads
+rx_ring->ena_bufs[0].len before it calls ena_rx_skb(): as the size of
+dma_sync_single_for_cpu(), and in ena_xdp_handle_buff(), where
+xdp_prepare_buff() turns it into xdp->data_end. Both still take an
+unchecked length.
+
+It also checks a value the device did not report. After XDP_PASS,
+ena_xdp_handle_buff() sets ena_bufs[0].len to xdp->data_end - xdp->data.
+A program that prepends bytes with bpf_xdp_adjust_head() makes that
+larger than ena_buf.len, and this loop then resets the device. With a
+program attached ena_buf.len is 3520 and ENA_XDP_MAX_MTU allows a frame
+of about 3512 bytes, so a prepend of more than 8 bytes on a full size
+frame is enough, and such a frame is valid today.
+
+Thanks
