@@ -1,60 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530706;
-	b=Civ4/koKdwY2DD0ON81KRtJ2hxpTCRCwENkz6vvuwz/e/M3Stmsf+hHVkngCkwlWgq9Y
-	 q+tVbo+kcqPPLZSekr3+ClNFJ5gxMYTI8hps1tB+yaw2t7Vnc+QE4lss137k3FfYotX31
-	 wfuBGlvFkxAnvYIp41xgAgM5HuPT6CKiKAgBmdHpcTWYkCrCZ+/Gh6odpCfkiMlgM0Aaz
-	 PXZPFZMusgmEmW+tqIYqwtUItl0yKsOU8aFrEQppFUABEoy3cwuAwNyzdOIPX8tHemwre
-	 HBx6ATT7uFzgB9R6cIT0a1uxkB4nvKjEZM7+UwO5n/WZtQsvkpL0kbSeku2BaxZB06w==
+	t=1797530773;
+	b=ezYSXyYLb/qA8KOfmcveqHKVooLA/oVyvSCiyPR5zFas697tND8qiGqgHyibJVuAckmk
+	 yFPwCXZpCX9jFfcYFFcEu1X/QEt/TZK01KicyElxNwYJJU/1DYFZ9ttzInsTyR6WDaZGl
+	 3pVH5lBZ2GMwEXRgxuSCTmDrJuu8HBgYGBUyelDam6zvrqo+ApHMa9FrpLjVvjj4efO5E
+	 8f/42yPPB1jykGTyT94yJVTGrUr0SKRkDaUtqXaoRWYILoC9FnkhxPjz7hPEHfr1L/qzY
+	 cwQX0TrBjSsD03lBaw7OeF+cmdJX2hgIAGtpAZEWlgtmaszFXbO29qgerRgApGrLF9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530706;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=LrekBYBWml8WC3hDFb1zPuUipF+lsnvaTcE7PR6GttM=;
-	b=fTgSmGDfr8MPJH/UxeGeIi61kH4tPJ+2/GNZNtlofL5NZM60moC+IBbS+IJiBgV2zVYP
-	 fD+UFhNNBpmVM28UxUVW20PlQy85N2EzSSDPgbdczk8EJfJDRGV8xIBtRAEALxXcRoqoH
-	 UiTgHtS4eWvWQqoZjpYOxJLjPl0AI+wTelOHFsigr2UHwjfnBlJwTPbpWpWWQg007A6YV
-	 cyiLGDyt+Z0Mj5d4y/EcumylOdi0ImczDQayBNPjKHe2KV52juRki5zK3f0NbT2SdsVDG
-	 skVmxgNiamabPM6j9lLU8ywjL00h907jO0SrXpbKCrhSHTL/aDX5PRAMK9QEN0H07gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530773;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
+	b=mHtVEQn9eGYE4yK02+SEmowX+9jD69Fi83G6csFUOyHiQsn7uR9NCR9V05E5RVq/jGTj
+	 VUtFg+VfHAVSwhww8eGVvl6K5NzM0hCzwulaf4SFMXP9fikKE+/Xim01Zoz1qb9haPviL
+	 vrf5WwpTsQxvbyErtZ+4jGVzwjIPCv6TWyi6RQee7PeiVNacW3lWJ5tZRp8JdYONej/GW
+	 qkwjYnefH83ffFRrq42WRSY5ZCM89qtwkp8orzs5o5agu/11kCtt5V0FSHUsbE37l0N93
+	 2QJHvm6YFJvXA3BPKgYVkOh4wMXXvTd3SLCq6yUbhqsUAb5Sn5dNVpJflX+TeOvNhLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyoGu8AS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OOMaMBZO;
+	arc=none smtp.remote-ip=209.85.215.199
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28737606A68A;
-	Thu, 17 Dec 2026 18:05:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F5DD606A334
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:06:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F5DD606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RyoGu8AS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C01F1F000DA;
-	Thu, 17 Dec 2026 18:05:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530706;
-	bh=LrekBYBWml8WC3hDFb1zPuUipF+lsnvaTcE7PR6GttM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RyoGu8ASgZJykzjCYyxNMwu5W7CPNAlsfJ5hJWw1ZGFOAGUEruP73AhtYrNVJCUMQ
-	 Xf/sdokugwMmdwfRZrmi+ymDdACqbhxAG2x9L3nRvDUghflsduv/iLW1Uv/EMG1a+E
-	 gvJdAIvLUwA5qOsdZOcIvjVxbiUzAQJihDJNLh7KJtmo+ER4O5lwAjJuSkfmQhM6W9
-	 Vsn+1hSrt+r6O/EQokDVlOCERJ4KkT0UxEw23whfx+qpyXjTdNXk0e8ToCJRRthyS1
-	 IOlDzSchXBT9FZNKxw2mn8f6D3twKvQ2OKJyzlucquYXPVfWtfj8DmBw1nj/sfQW2Z
-	 llBciRfelKfGQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Damien Le Moal <dlemoal@kernel.org>,
-	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
-	Hannes Reinecke <hare@kernel.org>,
-	linux-scsi@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 12/12] scsi: scsi_dh_rdac: Unlink dh_data from controller list on attach failure
-Date: Thu, 17 Dec 2026 18:01:53 +0000
-Message-ID: <20261217180314.3449707-13-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-In-Reply-To: <20261217180314.3449707-1-lee@kernel.org>
-References: <20261217180314.3449707-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OOMaMBZO
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cd5ca3840c5so1382993a12.2
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 10:06:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797530772; x=1798135572; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
+        b=OOMaMBZOPSxngmLPFHumfBSpSli+wfNwBv11AlRygJoCtfQMZyAARWeqK++72VrBwH
+         mX5ysuyrHirD/2zOhWGo7UEJFKvd6UuvZClZRLedhZEt2aXANMo2KJOoGtN/q6IKwGpk
+         NM7Vy39jHG9QPXwrYUd6S8QvYb2FEIjkNpklw+GqTrLWsRw0km2xxVhEI8meTmoKCcxg
+         xTcVCHycAjC7fLLvCtPyfrLoHpxu0h2qXy0n0PTdAgDSJ44mov1H6oalBRqy/GnlYaaW
+         CEy2duoYaGOjANejmzZ/sK5qYgZAHKkmIFG6f1klAbtcRkOExGse9YI6QszkI6FJsbDq
+         gRcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797530772; x=1798135572;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kln0q9PUxjL5rFj/10mw+8JBvE21nQLhmeWb0Q2FffY=;
+        b=FBsU4IMcfg1rUI64961HM2N6ac284JvakV6VysPe+FjRtriG81ElBOD+czkq+ArYQQ
+         oaScgEqsF4mT7G19/+EiMl4/p4ejO3UtRkAHIC88gnDBTcvuLIe9kxiLmIO5r//GxDkL
+         5dILoAYpHcuDB5mfHvAqbDs7kNZ863BSN9kP+tGdQyuZUg6E4u2bTGRYoDCUq7iILoVK
+         Y0ImiFP9OohBeelGW9IqTtpGvc4pkTn8JrkA/8iVTkIOvAUkm40uI+Ge7CS6/6SlhZXt
+         vjiHhhmEVE3PdOedRCEXmnE7jMJp4Z8Ii2B8LT27RtkUkSpZ8sVir/Q0xP7oo1OfuYk5
+         N9xw==
+X-Forwarded-Encrypted: i=1; AL+hErEbRsBJgM4YIkr8+2/H3DSTF/Z6Q4zWARWg5OxBuc7fE64f58/LLuYs5jKHPiYep9cFX+0lxYY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGKfacsOMREV7l4o5aRrYf+rY1CM0Kx7tULdlL8AMaVFJRaKpYd
+	IbeNrRy+Cj1VOuNYO0lFjJl4eC33IJaFx/nv5LLG2njV04UP++s3ofS1DcHb4tOb4ubdi9RsFmj
+	lVDEFXLPplq4kan1/dpfzleHcvL6JgT98Cw==
+X-Received: from pgcle14-n1.prod.google.com ([2002:a05:6a02:8b8e:10b0:ce1:47f7:7b69])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a20:10d1:b0:42a:1e17:e659 with SMTP id adf61e73a8af0-42a1e17e71amr2814917637.44.1797530772229;
+ Thu, 17 Dec 2026 10:06:12 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:06:11 +0000
+In-Reply-To: <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,49 +79,44 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261217-clear-root-pme-d3cold-v1-1-c3f824b84340@gmail.com>
+ <sashiko-outbox-274606@kernel.org> <151ac8f7-523f-420a-a952-275258fdb9db@gmail.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217180611.1137866-1-rathodpriyank@google.com>
+Subject: Re: [PATCH] PCI/PME: Handle PMEs without an interrupt on runtime resume
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Lukas Wunner <lukas@wunner.de>, Mika Westerberg <westeri@kernel.org>, 
+	Lyude Paul <lyude.paul@maintainer.cc>, "Derek J. Clark" <derekjohn.clark@gmail.com>, 
+	Mark Pearson <mpearson-lenovo@squebb.ca>, Timur Tabi <ttabi@nvidia.com>, 
+	John Hubbard <jhubbard@nvidia.com>, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-acpi@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-When rdac_bus_attach() fails after initialize_controller() has linked
-h->node onto h->ctlr->dh_list via list_add_rcu(), the clean_ctlr error
-path drops the controller reference and frees h without removing h->node
-or waiting for RCU readers.  If another LUN shares the controller, this
-leaves a freed entry on dh_list and causes RCU list corruption and
-use-after-free.
+Hey Ryan,
 
-Remove h->node with list_del_rcu() under list_lock and call
-synchronize_rcu() before freeing h, matching rdac_bus_detach().
+On Thu, 17 Dec 2026 09:01:55 -0600, Ryan Brue wrote:
+> Both are valid, thanks. v2 will hold a runtime PM reference until the=20
+> work item has run, flush it in pcie_pme_suspend(), and only clear=20
+> port->pme_poll if the port=E2=80=99s own PME Status was set.
 
-Fixes: 1a5dc166cd88 ("scsi_dh_rdac: update 'access_state' field")
-Closes: https://sashiko.dev/#/bug/linux-709b6172-2315-42e7-8cf9-d99637d787b8
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+Instead of scheduling data->work and downgrading the spurious-interrupt
+pci_info() globally, clearing PCI_EXP_RTSTA_PME synchronously in
+pcie_pme_runtime_resume() under data->lock (with spin_lock_irq) might
+be cleaner.
 
-v2 => v3:
- - Rebase onto latest linux-next (no functional change)
+pci_pm_default_resume() has already cleared the port's PMCSR.PME_Status
+and pci_pm_bridge_power_up_actions() has already resumed subordinate, so
+pcie_pme_handle_request() ends up walking an active bus for nothing and
+still shouldn't clear port->pme_poll when no IRQ fired. Clearing
+RTSTA_PME directly avoids the pcie_pme_suspend()/D3cold races, keeps
+pme_poll intact, and lets hardware raise any PME Pending event via a
+normal IRQ.
 
-v1 => v2:
- - Rebase onto scsi/for-next (no functional change)
-
- drivers/scsi/device_handler/scsi_dh_rdac.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/scsi/device_handler/scsi_dh_rdac.c b/drivers/scsi/device_handler/scsi_dh_rdac.c
-index 7537862c211b..2f9d906d8254 100644
---- a/drivers/scsi/device_handler/scsi_dh_rdac.c
-+++ b/drivers/scsi/device_handler/scsi_dh_rdac.c
-@@ -772,8 +772,10 @@ static int rdac_bus_attach(struct scsi_device *sdev)
- 
- clean_ctlr:
- 	spin_lock(&list_lock);
-+	list_del_rcu(&h->node);
- 	kref_put(&h->ctlr->kref, release_controller);
- 	spin_unlock(&list_lock);
-+	synchronize_rcu();
- 
- failed:
- 	kfree(h);
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+Thanks,
+Priyank
