@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797515795;
-	b=jFXdZhPkq0y2q7mMuvLVGmnLLiVADZImWzWBa5QNv7r7BL6ayVgAYBQimlew/s3BO1vZ
-	 LTKpSxovMmEL/lyEwwg7YSMpT92+XslQIwoH0++/nWJAa1XRx6hXlIa1+rx0UDGJIyi4B
-	 SaJE41XamEgjrIBvzMTuBpdIchPErZYr1XoLZBZXfbwzL2Ru/AEz5ihmxBTYQRYZIAImq
-	 Z/WZE8RDpLx939Da6mlkNRKAtGpKPCsl9C2/QqagyRua1efo+Sg7G1/7PVZby5jYkOh8N
-	 03VP4vc2pAEKsCSb7nTxQpL+mVCTWwBvER4JxWi/yxVIANjfbtWzZxxpWmDtrEc6sCw==
+	t=1797515800;
+	b=qqNay9RrO97AymLmP+nOxwbUH7TelyM97Pl9brByNhesimMDQjbpCN8svV6v+LRebaRT
+	 Sy1475i/MZlZQMW2W/5RIO+eeP0YEh8JbstKJgrKlD26hRNyvR1Voqhv7/M2KgXGGjw4v
+	 jSdcZ2FeydCLNjnrMk9BA5CncpVCxh6e4AHF7fqT8idKBeGYLicaM19ZVdoqT7FKimQV0
+	 /os9iwNNBwY9t87IduIcel//RQUadZSc5q0gfyxqE0tewBtesbbbiFE/70/1L1WeFTnHW
+	 SYXffrD12XhVXNPDALXdt4ohyLpKNZf9cCjaxC77WYRPHG/M2CMoZ5SCTVfp0jxzrBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515795;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
-	bh=QfUzmSTtP3uHouFNAgeef28DyZxGkXVULJQTgdhchLg=;
-	b=xX9jizPSHmyi+jsUrtey2HgmECL4d+hEQIIX9sw+nWLWm8t38ESIh676dppWIzPifVdu
-	 2Mo+/XjOavLT2dUlQfqdCVwG/YUK4AnOjKGqobaJDfHj3jVbP1BU93D1oYl6Okk2yWG8M
-	 iP2OvHar1b6vU5sPcaAtxf9R4fCUZjs/mZQgB+QlBkFmLYFcZMPL2afJgaihuu/UG0Yyt
-	 1GbtxTNZZmP4R9TlSH2yyblBOpZ0mVRRxad8EEkvXhTTkvcmRamroChXPC56jK31F/QZe
-	 I1VR5WuKTnof6MTSkYlQBx8D7anruElZhBXXAaBS9a9ao3E0tXh/tkusXhbb/fVeKnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515800;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=a7tHtGsKYlK5Jcsv5zbvSK0XyxSS31j//bTZgpX3SnM=;
+	b=1XJRMlYP3p+AvAm2iogSW2H8QgHbhoTXX3a014P4V1weRq56Mqh06pElbEt3VZpKHdP0
+	 An+ozQaKyAZ8XFsQCzeQi03xVZdUmgwiML/zfCJIQjGJC2uSe5Ua9tGECX86lS4RDkia8
+	 udnuj80eO8snd7Sh/OIMZkrSbRwr5MDbhK3eh1XKAhhMvhf0Cgt5RszfAeh7686751QbI
+	 MvfoehU3Seax6cgzNMTx89D2SxwsItPlubm6GNiLLWZJEd0uO6hy/B+M6zIaTS9t8akO8
+	 GLHK2IfPdUKmfYJQFgVBKXJpGvxIEMDaYlIQZzvIDeiE6UQMNn09oD3WvPRiq+C6iTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=imgtec.com;
-	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=Y3jOT3hv;
-	arc=none smtp.remote-ip=185.132.180.163
-Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7PS+E5r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 589A2606A323;
-	Thu, 17 Dec 2026 13:56:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 589A2606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A71606A329
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:56:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=Y3jOT3hv
-Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
-	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BHCcAQC1931346;
-	Thu, 17 Dec 2026 13:56:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=dk201812; bh=QfUzmSTtP3uHouFNAgeef28
-	DyZxGkXVULJQTgdhchLg=; b=Y3jOT3hvVi9Mvnyms6FIoja+b5/zYk3ekxjYgLv
-	zwyf64dgr2ngreu4z1hAdx0E5vRZP3qEC4ev1ry7sbze83jwoa2Rb/tlh+i3ckTH
-	KZD1bobNViM9V5J6hOB3MOOZ3FU6iswMP4XvJydbCm2FSQADNklMipaAzRRtNi2w
-	tLTgVM4XxHjV+lG9iCViuVj/0peg4nERPdV+n5+Fm9WWEFKY0qP2i0GV0ZqkMEoW
-	fqhrenaJKwv+HCp6IRGNgloTftHVKC1iYpc7q1j1eHArgQ/jSNTKG/GO06JAg78t
-	vPcGtXaJJ1C31ZplJueZPSqsxjWUFxI2/4zfoC8UCV7t9cg==
-Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jgy80cphx-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Thu, 17 Dec 2026 13:56:00 +0000 (GMT)
-Received: from [127.0.1.1] (172.25.128.158) by HHMAIL01.hh.imgtec.org
- (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 13:55:56 +0000
-From: Brajesh Gupta <brajesh.gupta@imgtec.com>
-Date: Thu, 17 Dec 2026 19:24:45 +0530
-Subject: [PATCH v4] drm/imagination: Validate GPU info query padding
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L7PS+E5r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88F4C1F00936;
+	Thu, 17 Dec 2026 13:56:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797515800;
+	bh=a7tHtGsKYlK5Jcsv5zbvSK0XyxSS31j//bTZgpX3SnM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=L7PS+E5rM6qHsJS+e04TWlnRn44XuapFPmpnwx4d07//gZDlCSIW3G7Oee22R0yPV
+	 dCwGNGrQ9OkzfQKnke+rFrqnjxfJHbsQigV5DwgZXfjNbuBK6np/Z6miOyo+aYI72m
+	 WN/+PRIe/I0LF9bpD0EdasVCe+KayxQo2YiPQ5UuaiwpkFRJyJnnC32H6vLiV1z8mP
+	 Ssv0c8EHW3OucQbiykKzvx+u4KyCN/6/YL143V80A0Z/rUIK74xgpPXkscJ2sk4RwV
+	 wmk06Cm7fi8h9DijmWVfGa4quHiBNYNvpSJmtHUio/bCMr12rJiETtZ4Yu0iT8SCMh
+	 utHEAStTjgKLw==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Lee Jones <lee@kernel.org>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] Input: stinger - zero-initialise driver state in stinger_connect()
+Date: Thu, 17 Dec 2026 08:56:38 -0500
+Message-ID: <20261217135603.2849077-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121618-appeasing-drier-6338@gregkh>
+References: <2026121618-appeasing-drier-6338@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,139 +59,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261217-dev_query_ioctl_fix-v4-1-95c7a9129c76@imgtec.com>
-X-B4-Tracking: v=1; b=H4sIAKTpI2sC/43NTQ6CMBAF4KuYrq2hP0hx5T2MIWUYoEZAW2w0h
- Lvb6kajMW4meZOZ703EoTXoyGYxEYveODP0IcjlgkCr+wapqUImPOFrFgat0BfnC9pbYQYYj0V
- trjRRkPNcp2wtJQmfJ4th/VB3+2d2l/KAMEYqXrTGjYO9PWo9i3e/GzyjjKpUACRCZbLMtqZrR
- oQVDB2JFZ6/Iuo7wmlCM60yJbgApvIPRPyBiIDUuk4hrbWECt+QeZ7vNw2VtlMBAAA=
-X-Change-ID: 20261202-dev_query_ioctl_fix-08c929a51644
-To: Alessio Belle <alessio.belle@imgtec.com>,
-        Luigi Santivetti
-	<luigi.santivetti@imgtec.com>,
-        Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Frank Binns <frank.binns@imgtec.com>,
-        "Matt
- Coster" <opensource@mtcoster.net>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>,
-        Brajesh Gupta
-	<brajesh.gupta@imgtec.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3278;
- i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
- bh=co2oR21sIrQ+wkcVd4ZbdYUhkJNUTSOi97QMhfu8I+Q=;
- b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrI+nrdFW9xRUPiwj5z7LdFtsOGuWx0NOOjvgf3
- gHdNGGX1GOJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCayPp6wAKCRDQJndZfgLx
- cAkiEACr/RnMhRYrgw8cmrAbVN0twBLDCpxVWhRQ4uGHEveOVjQWFrXLtsDQYVVeFQL4gVtwdHx
- 0hcDh9riJJ3B4lcQeXidKuVBGI8HUeRTG9pWAThnEAVlmQvDKbXs7r4SMODxG9mh6OhGs8E5CA2
- jTYUV2tUiZG9qJZcMdB/O1BT031NEwCnXNk3NO3C9Ode/tni+QV4THBtjvsd/G0XAmL/SR3KW7S
- yK6cdU87AdSVzlEGy8I9iHfvRyQzDXsTwHNWbQuYcF/lgKYA085qRAbAko8ukMUOl/6BKCa6nNR
- itKEGul+yBLp1va7zC6fmSu/Qw73sxXunAvNByOSu3j6+YfLRwilec1mZdrRzYetKCQ3kXUc9nj
- I2VzNQneX3wi/6VL793ZDpRwRf5eDienF/QU0xXy0i+VgC6hM3QWGTI+0JJlyBz5RLHH6Q9yoCl
- 44lBDIQpsDeAIs9i5QI29rW/ZQGgWPjN4L0Z/WX+6F2JgDaCfVJBoR3cxrOcOQtZVa2riPJlvnp
- dbTfzis+UgQ1bxhvAwSpnZkukJGmPN53AAHvQKJoC2Cqcdxm5s1MEHTgRyOHopEsnq/PgqrMsSh
- QoWdEB/UjRUzMj5X7FFXQNbADRQoDh85/Jj5PkwNA8k8pqUsHT7WM+IloTuRhOA4m2O14eWnKzz
- R6j9vwOj1OMdgxg==
-X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
- fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
-X-Authority-Analysis: v=2.4 cv=UfLE26SN c=1 sm=1 tr=0 ts=6b23e9f1 cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=x1VBDH5lXswA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=bC-a23v3AAAA:8 a=r_1tXGB3AAAA:8 a=hmXVNsKLgdk2ZzHVH-wA:9 a=QEXdDO2ut3YA:10
- a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-GUID: dCo_l8OP2qJExkcPoxIXSLusE_6tlP6k
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1NSBTYWx0ZWRfX7PIgKr6Ki/ln
- HdDN1eqsrMnU9OHaDa5Grsn2akDcC59w6GAp2Y5Q0jAKk4OkN1WSO+DK3tESeb7tAc86j8Zf3hI
- VY1etwbOoaeVu/mBxapPFoxMfSMUwKq6ZafcHWZKRRxBDjqjEeUQ+wiPUwIIpdUfOkVSBOTLD1w
- gtO6QxaScQ9iXx106IhNatznntwutL7IZAk1vJgmNK6MgpZPi3fsmKL9+E1u6iw6QLRr0uHLD0f
- 7x1Dpok9pwKpzjerhGt5euu1eMLcJcC7dhUCs4lrF92SL/N1mbd26/y10OLWSotUsmY/EaXoME9
- pmPoYBkzh92o/AudetmmB+X9yubcKjHd7nk/OoJKwPlbs9yuqJbqeoVW7k9TzULMte+9S5XPzTo
- JqWbzHnNJvDd40tC0fQZGMX1e39b9S1JEfxjypogovZ19afHZ8BhU6S88fHHUDwCZqCNyYRY/My
- pwllPxLSh8RChPOVsAQ==
-X-Proofpoint-ORIG-GUID: dCo_l8OP2qJExkcPoxIXSLusE_6tlP6k
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1NSBTYWx0ZWRfX+LdVn9sxLruo
- 3HFzDU+c+D0eRWVqWpy7WcUzj+OUyOOKOn2vFY2bvPNPl+d2N1ZHWDbjXTh9wcn7u+ZJMC1dhXt
- eWnW+JW2pAbJoluEwNSrszbu7fGEpeY=
+Content-Transfer-Encoding: 8bit
 
-Update pvr_dev_query_gpu_info_get() interface to read the full input
-structure and reject non zero padding fields to enforce padding
-restrictions.
+From: Lee Jones <lee@kernel.org>
 
-Fixes: f99f5f3ea7ef ("drm/imagination: Add GPU ID parsing and firmware loading")
-Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
+[ Upstream commit 5c49f10c44a50c6dca6ba28ca1141e85525ea1f9 ]
+
+stinger_connect() allocates struct stinger with kmalloc_obj() without
+initialising the signed packet index stinger->idx.
+
+When serial bytes arrive in stinger_interrupt(), negative values of
+stinger->idx pass the stinger->idx < STINGER_MAX_LENGTH check and cause
+stinger->data[stinger->idx++] to write before the start of stinger->data
+on the heap, corrupting stinger->dev or adjacent slab memory.  Initial
+values of 4 or greater never match the stinger->idx == 4 reset check and
+permanently wedge packet assembly.
+
+Allocate struct stinger with kzalloc_obj() so stinger->idx and the
+packet buffer start zeroed.
+
+Fixes: 17dd3f0f7aa7 ("[PATCH] drivers/input/joystick: convert to dynamic input_dev allocation")
+Closes: https://sashiko.dev/#/bug/linux-bad333c0-5b62-4ca5-ad93-204400bcba3a
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+Link: https://patch.msgid.link/20261123183200.3900004-6-lee@kernel.org
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+[ sashal: Used kzalloc(sizeof(struct stinger), GFP_KERNEL) because kzalloc_obj() is unavailable. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
-Update GPU info type handling under dev_query IOCTL to enforce
-zero padding field expectation.
----
-Changes in v4:
-- Update the return value description of pvr_dev_query_gpu_info_get().
-- Squash commits to consolidate input size updates and validation.
-- Link to v3: https://patch.msgid.link/20261208-dev_query_ioctl_fix-v3-0-faf5c5fa4cde@imgtec.com
+ drivers/input/joystick/stinger.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Changes in v3:
-- Fix wrong commit message for the commit added in v2.
-- Link to v2: https://patch.msgid.link/20261208-dev_query_ioctl_fix-v2-0-7a878323c189@imgtec.com
-
-Changes in v2:
-- Resolved the issue raised by Sashiko related to GPU info input reading.
-- Link to v1: https://patch.msgid.link/20261202-dev_query_ioctl_fix-v1-1-853cc03874b7@imgtec.com
----
- drivers/gpu/drm/imagination/pvr_drv.c | 8 ++++++++
- drivers/gpu/drm/imagination/pvr_drv.h | 2 +-
- 2 files changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/gpu/drm/imagination/pvr_drv.c b/drivers/gpu/drm/imagination/pvr_drv.c
-index 2d522a8e46ad..b61a15809f34 100644
---- a/drivers/gpu/drm/imagination/pvr_drv.c
-+++ b/drivers/gpu/drm/imagination/pvr_drv.c
-@@ -349,6 +349,8 @@ rogue_get_cdm_max_local_mem_size_regs(struct pvr_device *pvr_dev)
-  *
-  * Returns:
-  *  * 0 on success, or if size is requested using a NULL pointer, or
-+ *  * -%EINVAL if args contained non-zero reserved fields or
-+ *    if the input object is smaller than the minimum required, or
-  *  * -%E2BIG if the indicated length of the allocation is less than is
-  *    required to contain the copied data, or
-  *  * -%EFAULT if local memory could not be copied to userspace.
-@@ -365,6 +367,12 @@ pvr_dev_query_gpu_info_get(struct pvr_device *pvr_dev,
- 		return 0;
- 	}
+diff --git a/drivers/input/joystick/stinger.c b/drivers/input/joystick/stinger.c
+index 530de468cb617..d3a245aa9fb64 100644
+--- a/drivers/input/joystick/stinger.c
++++ b/drivers/input/joystick/stinger.c
+@@ -118,7 +118,7 @@ static int stinger_connect(struct serio *serio, struct serio_driver *drv)
+ 	struct input_dev *input_dev;
+ 	int err = -ENOMEM;
  
-+	err = PVR_UOBJ_GET(gpu_info, args->size, args->pointer);
-+	if (err < 0)
-+		return err;
-+	if (gpu_info._padding_c)
-+		return -EINVAL;
-+
- 	gpu_info.gpu_id =
- 		pvr_gpu_id_to_packed_bvnc(&pvr_dev->gpu_id);
- 	gpu_info.num_phantoms = rogue_get_num_phantoms(pvr_dev);
-diff --git a/drivers/gpu/drm/imagination/pvr_drv.h b/drivers/gpu/drm/imagination/pvr_drv.h
-index 4e058a6fdd5c..d28301bf8a9d 100644
---- a/drivers/gpu/drm/imagination/pvr_drv.h
-+++ b/drivers/gpu/drm/imagination/pvr_drv.h
-@@ -61,7 +61,7 @@ int pvr_set_uobj_array(const struct drm_pvr_obj_array *out, u32 min_stride, u32
- #define PVR_UOBJ_MIN_SIZE(_obj_name) _Generic(_obj_name \
- 	PVR_UOBJ_DECL(struct drm_pvr_job, hwrt) \
- 	PVR_UOBJ_DECL(struct drm_pvr_sync_op, value) \
--	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, num_phantoms) \
-+	PVR_UOBJ_DECL(struct drm_pvr_dev_query_gpu_info, _padding_c) \
- 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_runtime_info, cdm_max_local_mem_size_regs) \
- 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_quirks, _padding_c) \
- 	PVR_UOBJ_DECL(struct drm_pvr_dev_query_enhancements, _padding_c) \
-
----
-base-commit: c88084027d0e922dd925b96e5a0d184ba04a8f43
-change-id: 20261202-dev_query_ioctl_fix-08c929a51644
-
-Best regards,
---  
-Brajesh Gupta <brajesh.gupta@imgtec.com>
+-	stinger = kmalloc(sizeof(struct stinger), GFP_KERNEL);
++	stinger = kzalloc(sizeof(struct stinger), GFP_KERNEL);
+ 	input_dev = input_allocate_device();
+ 	if (!stinger || !input_dev)
+ 		goto fail1;
+-- 
+2.53.0
 
