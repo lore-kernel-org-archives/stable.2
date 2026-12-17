@@ -1,97 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510337;
-	b=RG+dff6EVyqMID+H58AX9OSaNYxJo5BOGyO2GQ85DsERT5RopOoPpmlTNPEz4tu/Co7J
-	 sFFJaKwDQzY2y/5W4oCkxcFS5jxBEzpRY0gqakFL6OJ/T+t4B99wVMRfznTUlfcltuCJX
-	 XXrq0c/o1XsLF+mBYjMTyiU3ajeBfRQNvY7AyCSOZ0sjen7BaTfGGX8sDMOsCy/vQlw63
-	 CQ3pP5tpENgrokMZxN0TIg9Qy2fonjPpAm2+XG+MFxAeGd8VlQxC1tSqkwdBCa73jmgCX
-	 hTUNpEHl2PO0om1GI3ARZbXRuKG/4u8cyWdS5siCn8hYxlOuPYxi7LOpaq/e8/TVu/A==
+	t=1797510354;
+	b=aS3t+ostxOn30T93rRzQaNkFjDwcSHT0+ohrDkWjzOhKQN6YTIT8tOnaAe/xGHQXoP+L
+	 2nP3c2k8Q2YBTDNJ1Rh0GXv3FVGFsjlQWVGNKXuU2pzcbLT2xsJmH/zTTwhAcZZOIiDV3
+	 KzWzzn7LfFHcgKSF0cwhj74zXROCfIR5dotXxSBp+p5/Fy/pFBAVrOl7XVHc3Bc7d7BnS
+	 bc7k+nCe61KxB9r/fLBHETdDrTvtxfGadWh7C+rz7z8Fvf52hU+klFI5+4fBFwkhRcVgf
+	 9cVrn/bEP06CHFlv8fv+uWt3mpPR+yVic+tEyo+WyBHLvptNaoeB3zhMccGBcUnLVhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510337;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=BzIUV7e/HKw469jcJbKLzOpiQrbNWsdAZ6uJGvf/10g=;
-	b=eAihzi26cdevSJPmdSRWcoGRwKAQ4Z8H6TT19chrJeFr+M1fSA+7kgHxMQOcGCjTaCgT
-	 A0vGb7CLyylWbGf1eMjz9gdfsQDF88jAVS/p08RF3NGx8d8bGDV33hrXXjyHJXMtSUWvU
-	 CPRkv3jqKU6CuRJT4CgJlAzVLBiP8yk6v3VEtjtUEZ5kBxrnfMuwuWrLqIZ3WJ9swaasy
-	 p+SWh2pSFL3e+vNJbTh4eNReCY1+3KIxyr+48TZ0l90mLENwvuX372c6We3OzYUKal0Cr
-	 28elxUWl+xEcMhFF14OZvJWDPbhQgmAkMtFR6ZyBYs6WvmcYbVLjkkNW7d7HcOnq+Ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510354;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
+	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=;
+	b=dJ+sy4ru2rZrWBj5kPQNID88kwzOuDWMi8AzQuGamHzrQMJKpImlPesXslcJrBzJuH92
+	 lu8CSHk+ozKMciQdCtvscQmaC951SIxnXRJ4MC3RZPf/HvbVd81csj/EOmlBN/WnmYfh2
+	 dl1SWsDgHMrpmnGf+i+93szWG7uFhzsN21OA7/Lfzma3AaAtAOutKWp/IAjONBfRL05Ky
+	 RzUpCnqwzAmkgGSmtbqMfRU3dZK5a95GjCebvZ2ge6doQGgcKEBZDYz/dAMFA/v3cqize
+	 6Q0VemFkUJRANK/BI/XKkjD0f/4LQME3k7wOISPbvOafZqxCvzvCg4WU5eF9yjtZhNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FhGSxDk0;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=morknet.de;
+	spf=pass smtp.mailfrom=morknet.de;
+	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=JMz7JN43;
+	arc=none smtp.remote-ip=212.227.126.135
+Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.135])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC3D606A323
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:25:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC3D606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FCE606A323
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:25:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71FCE606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FhGSxDk0
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ecbcb9b17fso112708f8f.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 04:25:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797510335; x=1798115135; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=BzIUV7e/HKw469jcJbKLzOpiQrbNWsdAZ6uJGvf/10g=;
-        b=FhGSxDk0SnUsHDToXZHLmWSe0u69/qmCX04mpC1PA6PAHV2CbDWeZc/PdkqE56vL7M
-         Q/0XYF6eVxgZTzDI6eggPlRvs4Z6Y6q/qWvGBaHILz3FWengsgRN6cYaEvtrMvhauww2
-         nikS8INf/I96cBQ4jAkixKb1t5vPJNraC4p0hUdFzfW3+29stYxMnzwv7qBSzA3EfCWR
-         heEyQSJ+Tw194wkvC/c4bR5HQ8vA0Y4WpjSmayuHn0mczIVEHPbsACmC0PKnLE9JOHcJ
-         /kdR+6DQA7nKuIsOD7fBab3nQpmlrLNT7tuWnMJuYB6Gp4Nx+CCDsQwc9mio21bCyffT
-         bEtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797510335; x=1798115135;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BzIUV7e/HKw469jcJbKLzOpiQrbNWsdAZ6uJGvf/10g=;
-        b=hY4w262/gBuFpmS8Oli/5p88vE2BHIM3dHkfAZtRfHGmLxp4mfOTTCzXjDkpXsi21V
-         N8AHuiWAt5rcZzByes8cUa7C3rMK/dyWjGRWAxBzdDlNfh8T7FWurGNGB5R4JCiVuMU6
-         M6X+kmqtBakvxOPFGrpYLLNPVczlCPXoyN+xdfkk3KDNM2vztUn0uoje5KhiSJZPLjIz
-         XWhYYn+QuqKl6LPqrHiLH6kpMaRlLA8t3WiDCeEoLYsab4EAH4V8dKdS+d2YL2RysUc/
-         D8R8BNQwYE3dwXOXhq3BkblYJIbrIFF3ZBqk1av1gxr0+cZi9KKhb77ut+giFNuQ8r4+
-         wZzA==
-X-Forwarded-Encrypted: i=1; AL+hErG0uZFcTiK7E7XaEWC2rgAh8c8jk4jjdjvmFXCcA3wxoJqHawoNjvapShZ1ZmUITAu9HJdRknk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEhQTtcuWS42HOCr+my/wYvuPm9CJKCzqRJaDiXyHDR6glm8aye
-	Px1WRSf7WWF8G4e8aB+C1amzoOk+BKB8QrGvvkmMGBYWOLbdjnJ3P//Qu9wJhEMg7TpdkxqdXA3
-	T/kZVtsSkyA==
-X-Gm-Gg: AZFdTZdBaH4q7QoQrVdj3LU9OkqW8hpkTBTA81vXFJo384Nmcb2fNPhOcfYmHT73rI7
-	s+hhVC8R0ce+/3R50PHV5vbVFB/jgvh5qQan0gvrfhgkfK5BVtA3PWfarg/iZ8+cUEHesNUXn0K
-	ns+DYSIoWHE/Qf4LRz/8wEIJMLJWjNMJNEUEJtVwVdmVYXso2rK2GPBfkDfXrrvhYWw12Jys/4w
-	LA9T84zc1vDLcgRg/Tt5wY5sO5wh5W4kSZMKBxA2ZQB4YgivULP7qWAR2p1QwQ8u4/tLo0+BWje
-	J7+OtBt80cEt8qO4oenM4SRjJOYHbhPyM/f+zKGyCDAdYL+SOKiH7uCP1QFbCHmrghu0iiaMzAU
-	WwMtfZvbc9u56YF6pQbIcfLdGdjC3HJxP/WOYzzCGRPC1Ruu1QIwtffN0IvpuUo3qrqDJ9uSIoQ
-	lr4iTnQkOiP4gr1HFJuDHYfP3cqViL//pw8z4fcmAgR1gmAPJeAh8y0mFafePL6cxBApHmMZPEh
-	HeyFAsOZgFvk4LV4E67lN/0THlcQlVzlbijnHv/dmbIXluUMwYkep0TFeFi+0kWQPASP9fBxvJT
-	6XEku3X9lO4hWEM3Ws7keV8Z1tgWAqke0PEcrcADyXAO+zTOIszo4gM=
-X-Received: by 2002:a05:6000:2282:b0:490:9fe2:6a39 with SMTP id ffacd0b85a97d-4ec1d79c50dmr2507563f8f.20.1797510322234;
-        Thu, 17 Dec 2026 04:25:22 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecab643c23sm1273402f8f.12.2026.12.17.04.25.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:25:21 -0800 (PST)
-Message-ID: <e567c00a3821f864ad13b3c59bba4fa7c8d84d82.camel@linaro.org>
-Subject: Re: [PATCH 6.18.y] regulator: s2mps11: fix use-after-free in
- devm_of_regulator_put_matches()
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>, stable@vger.kernel.org
-Cc: Mark Brown <broonie@kernel.org>, linux-samsung-soc@vger.kernel.org
-Date: Thu, 17 Dec 2026 12:26:01 +0000
-In-Reply-To: <20261208173114.589411-1-jbt24@mails.tsinghua.edu.cn>
-References: <20261208173114.589411-1-jbt24@mails.tsinghua.edu.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=JMz7JN43
+DKIM2-Signature:  i=1; m=1; t=1797510351;
+ mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
+ rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+ d=morknet.de;
+ s=s1-ionos:rsa-sha256:bD9VW2Jl9a5/8EQo6jS5Atm8Jxn/
+   3Z2QPte29fSfPnhtPjtMfsVh6QJPl1U6appko1eVq0q3weLUhOTbuBupuJEmpypyDOy8pcrjxhc
+   7pzbSJFe7ippLQBwsDQf4G1aLdh4YI3J7m+4tyCGr4Aoat9tfcWE0e8JqE2MOxMaZdi0Ncy/Qij
+   H/t1AfXiFkY2VSpBNDpp5rcroMhgPpf+xi1wwtGpzmCKugmhQTf1uveoe4kdgWgSOSgAWDQd3YT
+   oDGW4OYEtIPZqXQ2UD0haMwEjEdnys9jlpQXzRZActCTK52c/JS/tadCD+mZuEexK4Mj+GP+T5h
+   6VdgsIVkvjLE0A==;
+Message-Instance:  m=1;
+ h=sha256:
+   6F95OckhkFjRJM6oKloZvtZUaAjoeRwdazn0/YVRNss=:
+   5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=,
+  sha512:
+   jMlnvkhP26akxzn4spf03sz55DiKk5XCPciI79UQcYvOrbfo6+KueVq8RscngAsJrGGxqL4gobaYBB26BquW1A==:
+   eG7YANGtKMZWCewMmOxrNq3+QcX3JVZvHZHL381OG87fOMhUQa81ZBCtJqjz/gK43fA2t8KV47pRXhMu5DS7Vw==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
+	s=s1-ionos; t=1797510338; x=1798115138; i=linux-dev@morknet.de;
+	bh=5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=JMz7JN43XDFb6r0UuDkcijB0KT1roexResW9FlDWvb7DcQfiFj36zrM46q+DFwJd
+	 4/C7y7PEskqlbIOLJeiM7P/TZ+/Sm0DNrHNGhAA+5qnC/oDaoJxZLLfWGMWh66Dy8
+	 lbC7+7YJEZg9X3761CSldw5z1nLQ7U7pmZlIWpolRhrMmb5j0zHZEcdIC2DQi1bqT
+	 FUYhnKf0yJ+7VodDObV4VxvGRF9mTTMxqnSxzK3DJmAoF2pjR7YhunjRs8stBYRih
+	 C1dSHe2YBBn7a4KZrYlAQY/wBtRxGxFQrgyKuDLPceck6tSzb4EEYV4mGlHw/U1XZ
+	 YgSYzFCQ4njSX9TFXg==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue010
+ [212.227.15.167]) with ESMTPSA (Nemesis) id 1M3D7V-1xhCQR0Eqz-001zUj; Thu, 17
+ Dec 2026 13:25:38 +0100
+Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
+	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6BHCPaZJ295431
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
+	Thu, 17 Dec 2026 13:25:36 +0100
+Received: from sagittarius.morknet.de (localhost [127.0.0.1])
+	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTP id 6BHCPanX1587218;
+	Thu, 17 Dec 2026 13:25:36 +0100
+From: "Steffen A. Mork" <linux-dev@morknet.de>
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: Daniel Palmer <daniel@0x0f.com>, linux-m68k@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+        "Steffen A. Mork" <linux-dev@morknet.de>
+Subject: [PATCH] m68k: defconfig: Enable CGROUPS on Amiga
+Date: Thu, 17 Dec 2026 13:25:18 +0100
+Message-ID: <20261217122518.1587192-1-linux-dev@morknet.de>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -101,63 +94,95 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: clamav-milter 1.5.5 at scorpius
+X-Virus-Status: Clean
+X-Provags-ID: V03:K1:HlKMrZD1+IqSkXBjBheyLet4h4ObDvdhkr8XYqMRTbwR/lubr9v
+ 3/Yt5fCnNuri+M6grRQ6HsS0G8WAM5EPfvnaf8DRLlvTVjmxnMspV+v8pRqpLA+VTnDNxX7
+ +V6uaFGdFwlWYzChJcH4wyyQyPffaylq1+rFdsK7FVCR0x4aG+Vbw1X0Lw7Jl+NEYhG671y
+ GAEi/CFUZpwCYYXH/QwzA==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:yckAoira2xs=;JcDaea9LxgvtOg84j3vW2Ddk2X8
+ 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
 
-On Wed, 2026-12-09 at 01:31 +0800, Baiting Jiang wrote:
-> In mainline (v7.0+), commit 5b3c95739d67 ("regulator: s2mps11: update nod=
-e
-> parsing (allow -supply properties)") refactored s2mps11 to let the
-> regulator core handle DT parsing, dropping rdata and of_regulator_match()=
-.
-> Because that refactoring is a large feature change unsuitable for stable
-> backporting, this is a minimal stable-only fix for 6.18.y.
->=20
-> In s2mps11_pmic_probe(), rdata is allocated with kcalloc() + __free(kfree=
-)
-> and passed to s2mps11_pmic_dt_parse() -> of_regulator_match().
-> of_regulator_match() registers devm_of_regulator_put_matches(), which
-> stores the raw matches pointer (rdata) without copying the array. However=
-,
-> __free(kfree) frees rdata as soon as s2mps11_pmic_probe() returns.
->=20
-> When devres_release_all() later runs -- on probe failure or device
-> unbind -- devm_of_regulator_put_matches() iterates over the freed rdata
-> array and calls of_node_put() on stale pointers, causing a slab
-> use-after-free:
->=20
-> =C2=A0 BUG: KASAN: slab-use-after-free in devm_of_regulator_put_matches+0=
-x107/0x130
-> =C2=A0 Read of size 8 at addr 000000006177a018 by task kworker/u4:1/16
->=20
-> =C2=A0 Call Trace:
-> =C2=A0=C2=A0 devm_of_regulator_put_matches+0x107/0x130
-> =C2=A0=C2=A0 devres_release_all+0x194/0x2b0
-> =C2=A0=C2=A0 device_unbind_cleanup+0x1a/0x240
-> =C2=A0=C2=A0 really_probe+0x4ac/0x720
->=20
-> =C2=A0 Allocated by task 16:
-> =C2=A0=C2=A0 __kmalloc_noprof+0x187/0x3e0
-> =C2=A0=C2=A0 s2mps11_pmic_probe+0x293/0xc20
-> =C2=A0=C2=A0 platform_probe+0xaf/0x160
->=20
-> =C2=A0 Freed by task 16:
-> =C2=A0=C2=A0 kfree+0xe7/0x3d0
-> =C2=A0=C2=A0 s2mps11_pmic_probe+0x666/0xc20
-> =C2=A0=C2=A0 platform_probe+0xaf/0x160
->=20
-> This is the same lifetime bug fixed for max20086 in commit 6b0cd72757c6
-> ("regulator: max20086: fix invalid memory access").
->=20
-> Fix this by allocating rdata with devm_kcalloc() instead of kcalloc() +
-> __free(kfree) and dropping the unused <linux/cleanup.h> include. Because
-> rdata is added to devres before of_regulator_match(), LIFO teardown
-> ensures devm_of_regulator_put_matches() runs before rdata is freed.
->=20
-> Reproduced and verified on 6.18.y under ARCH=3Dum with CONFIG_KASAN=3Dy o=
-n
-> both probe failure and normal device unbind paths.
->=20
-> Fixes: 13b3fde808ed ("regulator: core: Use devres for releasing of_regula=
-tor_match of_nodes")
-> Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+On Debian/Sid, systemd is the preferred init system. It strictly
+requires CONFIG_CGROUPS support; without it, systemd will refuse to
+proceed with the operating system boot process. To prevent further
+warnings, the options CONFIG_CGROUP_PIDS and CONFIG_CGROUP_BPF are
+also enabled.
 
-Reviewed-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+Tested-by: Steffen A. Mork <linux-dev@morknet.de> # native Amiga 2000
+Tested-by: Steffen A. Mork <linux-dev@morknet.de> # FS-UAE virtual Amiga 3=
+000
+Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
+=2D--
+ arch/m68k/configs/amiga_defconfig | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/arch/m68k/configs/amiga_defconfig b/arch/m68k/configs/amiga_d=
+efconfig
+index e2d474e8cb8f..c32c9627e331 100644
+=2D-- a/arch/m68k/configs/amiga_defconfig
++++ b/arch/m68k/configs/amiga_defconfig
+@@ -4,6 +4,9 @@ CONFIG_POSIX_MQUEUE=3Dy
+ CONFIG_BSD_PROCESS_ACCT=3Dy
+ CONFIG_BSD_PROCESS_ACCT_V3=3Dy
+ CONFIG_LOG_BUF_SHIFT=3D16
++CONFIG_CGROUPS=3Dy
++CONFIG_CGROUP_PIDS=3Dy
++CONFIG_CGROUP_BPF=3Dy
+ # CONFIG_UTS_NS is not set
+ # CONFIG_IPC_NS is not set
+ # CONFIG_PID_NS is not set
+@@ -552,8 +555,6 @@ CONFIG_CRYPTO_USER_API_AEAD=3Dm
+ CONFIG_PRIME_NUMBERS=3Dm
+ CONFIG_CRC_ENABLE_ALL_FOR_KUNIT=3Dm
+ CONFIG_CRC_BENCHMARK=3Dy
+-CONFIG_XOR_BENCHMARK=3Dy
+-CONFIG_RAID6_PQ_KUNIT_BENCHMARK=3Dy
+ CONFIG_XZ_DEC_TEST=3Dm
+ # CONFIG_SECTION_MISMATCH_WARN_ONLY is not set
+ CONFIG_MAGIC_SYSRQ=3Dy
+=2D-=20
+2.43.0
+
