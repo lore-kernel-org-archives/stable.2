@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797541012;
-	b=Ddjv7nMa1ZxcsKr8MU6XhkJm5pkJPtQnVn17PnMNBo3IgOh/3m7DYmKGIDlfLTUH+4qF
-	 A/v+2zWEXd00vHFQ7bHPa/pYZO6+oZ4zroafiKbS67MeSv9I8XZv6DrdFSwL6gOmd1O23
-	 0MzQXmgW5cMABMrMliLrDJSXnMAUyipvPAwK02TPVnFeL7LYiB+lV69berof5pae70lJK
-	 /6sKhdoEzBSTOsbl5Mt92qyu0R+2DmmZl09BFHBJ8FXvm9uSW66hcZTtl0qA/Mr+hRWgw
-	 /b2hqL0z+G9PqmMFAZJPrqF0I0ed6eSOnNbG+BLzArg8708LK4H3r2LhQg5V325XLtA==
+	t=1797541023;
+	b=nQlYHm3lFxMDTysK5Zk8c2OpiYIpruTwq4gWFag4ixjQPrZeT1qmyNsQyuMvXWWZId2P
+	 Rdc4Hxjo0tj6A8La7SOI//IdXDupv4M2PtBMvJlZlPcjG9EUFqx4/1Yb/oLr1LrZpZaco
+	 x24z7DDx0F4b791lPPnGdlGRaLVROcIZI67SOsHjv5jYiUYUB1Io4oWyir/2Bsk2H6UK8
+	 TPR1o1KiFk0WOAFYUbCFO7CwzGGJXRFGdspzzGf/W3nN9nGpo/eevJyPGxoFzCvFBx1Df
+	 373DGtAvw4k80o59GpeFwSaSmGbFrAAJzqX7shUYQ+tXF9roGBlKEUPddhwsO8rnELg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541023;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=3NSk1vS1nUbe4ieDJTHWZzSAItCFO0rbAuDRXZjsmGk=;
-	b=3zh9lyYGiVgqkOI5BRZsylzPZ+WiciA9yoeoViUIBJfDdp7SiJze/2V1jvKoIjlTP/gh
-	 PkaWq55Sd22qu13mthllv8GSGOgUEo+vv/nH9NndglAMT4HO2EiZ3QiOMxfZFpxiFr7EO
-	 ub7KnMehqqe/GNdOK06aHditEeBpfJJLmxT3hNwevfQ54Tl3TukrUUq9nDofUqWD6F92d
-	 bdxqhUTjdt4it0FSurrKcHAlgBFuzGVwJdS+5DjvrFpO8GfCcSQQ8UNrct/Cb+Lgk1x/i
-	 NWT+s6kikzhWmF98FCGUUV7jLEj2bjy8b/R1iaSMPmPt6gpj83k1TFS/3L8kq/NsS6A==
+	bh=sCpIhADIZSbUqRTSJG8dEGP2TxnKBPJayE4eAFDWbtE=;
+	b=GmWOiauvWOzMk3msSiUiPMzSv4DYNUPzgWncL+m7LWQdr1RAvm/u0EgAsjzU7yw+Y8xa
+	 06sK42NNxhpxThFE0PzxNL2LIEm/XYWxvh2tEl7Uw9n97zMFf/PJi6l5a1m+dlu0VCyu9
+	 0YhH+tFbKKGs8zyujj/leiNYxNKYRLUcx5zBKfAXvkZuFwyED9Mn382fF3nCMC1gmFjKH
+	 wUYNXESrz4jCzv0IEQu30/y42l3FpxiHZC3gS6A4GSiB15w7dOdMAS5q/4h4JoQec3lq+
+	 Av2502b1Lr0rwYLjBxo7InQIh1NHJEkxQ+TyvlYDY83BUFtp8l9ZyBnXF7suimLv7QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQWnRS95;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLYeyxY2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E53606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 20:56:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BA78606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 20:57:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DQWnRS95
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A4B01F000D9;
-	Thu, 17 Dec 2026 20:56:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lLYeyxY2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8848E1F000D9;
+	Thu, 17 Dec 2026 20:57:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797541011;
-	bh=3NSk1vS1nUbe4ieDJTHWZzSAItCFO0rbAuDRXZjsmGk=;
+	s=k20260515; t=1797541023;
+	bh=sCpIhADIZSbUqRTSJG8dEGP2TxnKBPJayE4eAFDWbtE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DQWnRS95Pa0v4YJS3nyYI1aGN2Ow8TuNwFCeYI6Pcb0QnL9UPlIStGLpqMap6bHnx
-	 5CMKX6DNkQgIdcUw5ttBLhbID84IBtJ3SHIfEtMBUugsahlNBTbW1iuLXCs/jFt78g
-	 H9d+wKNytB3nFw8Uv8KGxq2M34L62FG2ihDgfi5xRrQNXX7I+hVfbouLYcrFvrQqKw
-	 23lIp/R3teBCV97BVjr9iXfkK7j+TOaiqZK5IWFo7w3nLhD0eMHiEzuMqBylBngVIw
-	 SLOja34I5/zW3+SjoJB66T9teiSkEOufdSyd0vgtvUjrsRxYaCbPINPfinzBNomRVi
-	 CZ01GdgehkYuw==
+	b=lLYeyxY2+VvJiUcofs4knzrImt8iraUGQ1o8UMt034/ZjHG5JMOuxRTlWWKlhsCCe
+	 6dtI6Su9w+LoDurTYz+Udc2zZaH5VThltEB8Gk7OVfpHV2YTCeezJ89QIjLiZt4Ef5
+	 NY//nDJJn4CeP013Ou4NqUqVICHNVNb8yLJ7OzCZJHRSdFfdri0S3Om+tUH4wtm15L
+	 7xoM3kC3F2rgDuTYwUZxD1tFPF62YvoXZrDLOtTfmm0f3Gx+I1ZHlqQADcjoQxNsIw
+	 POuo/w2AnodY9zJcuUnKtHYFXRSHZbO9m1/1UQrTvYaxqWlH9qQNkNioJQQURtsUwW
+	 syhRvrO1IfDkg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6.y] mptcp: return EOF after a DATA_FIN, as TCP does
-Date: Thu, 17 Dec 2026 15:56:49 -0500
-Message-ID: <20261217205431.358733-1-sashal@kernel.org>
+Subject: [PATCH 6.12.y] pmdomain: imx: gpcv2: Take a reference to each PGC node
+Date: Thu, 17 Dec 2026 15:57:00 -0500
+Message-ID: <20261217204937.4026765-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121642-zippy-enforced-b5c1@gregkh>
-References: <2026121642-zippy-enforced-b5c1@gregkh>
+In-Reply-To: <2026121632-manly-able-aafe@gregkh>
+References: <2026121632-manly-able-aafe@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,213 +62,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+From: Yige Jiang <yigejiang86@gmail.com>
 
-[ Upstream commit de40645ec9a26fea99bdee4f97b9fc747747ba0b ]
+[ Upstream commit 42b59cfdc681c5a55a974809c61f00ac708d36e1 ]
 
-Once an MPTCP socket has received a DATA_FIN, recv() returns the
-remaining data, then EOF. But if the connection was then reset, e.g. by
-an MP_FASTCLOSE, recv() returned an error after the data, e.g. EPIPE,
-instead of EOF as TCP does. A proxy resetting the other connection on
-read errors then dropped the data it still had to forward.
+The child-node iterator owns the reference to each PGC node, but
+imx_gpcv2_probe() assigns the node to a newly allocated platform device
+without taking another reference. If platform_device_add() fails,
+platform_device_put() releases the node through platform_device_release(),
+and the iterator then drops the same reference again.
 
-As TCP does with a FIN, set SOCK_DONE when processing the DATA_FIN, and
-check it before the socket error in recvmsg(). With an MP_FASTCLOSE, the
-data still in the backlog is moved first, not to miss the DATA_FIN.
-After a fallback, a DATA_FIN is also emulated after a reset: only set
-SOCK_DONE after a FIN, not to hide a reset behind an EOF. This FIN is
-cleared when the first subflow is disconnected: emulate this DATA_FIN
-before scheduling the disconnection, and process it before
-disconnecting.
+Use platform_device_set_of_node() to give the child device its own node
+reference, paired with the put in platform_device_release().
 
-As with TCP, splice() then returns EOF too, and the error after an
-MP_FASTCLOSE depends on the state reached with the DATA_FIN, e.g. EPIPE
-in CLOSE_WAIT.
-
-This was reported on GitHub, and is validated with new Packetdrill
-tests: data and a DATA_FIN are received, then an MP_FASTCLOSE; and
-after a fallback, data, a FIN and a reset. Without this patch, the
-second read() returned EPIPE in both cases:
-
-  receive_fastclose_after_data_fin.pkt:27: runtime error in read call: Expected result 0 but got -1 with errno 32 (Broken pipe)
-  v1_connect_tcpfallback_fin_reset.pkt:19: runtime error in read call: Expected result 0 but got -1 with errno 32 (Broken pipe)
-
-Note for the backports: the issue with an MP_FASTCLOSE comes from commit
-69800e516e96 ("mptcp: propagate fastclose error"), in v6.1. Before that,
-the modification in mptcp_check_fastclose() is not needed.
-
-Fixes: 15cc10453398 ("mptcp: deliver ssk errors to msk")
+Fixes: 03aa12629fc4 ("soc: imx: Add GPCv2 power gating driver")
 Cc: stable@vger.kernel.org
-Link: https://github.com/multipath-tcp/mptcp_net-next/issues/647
-Reviewed-by: Mat Martineau <martineau@kernel.org>
-Acked-by: Geliang Tang <geliang@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-5-9f03efcb1a17@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Adapted upstream helper calls to the existing single-argument __mptcp_move_skbs(msk) interface. ]
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/r/20260530004541.E04701F00898@smtp.kernel.org/
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+Signed-off-by: Ulf Hansson <ulfh@kernel.org>
+[ sashal: Replaced the unavailable platform_device_set_of_node() with device_set_node() using of_fwnode_handle(of_node_get(np)). ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- net/mptcp/protocol.c | 31 +++++++++++++++++++++++++++++--
- net/mptcp/subflow.c  | 33 ++++++++++++++++++---------------
- 2 files changed, 47 insertions(+), 17 deletions(-)
+ drivers/pmdomain/imx/gpcv2.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 1e260eb29cb11..3aa3e7858b3b7 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -622,6 +622,10 @@ static bool mptcp_check_data_fin(struct sock *sk)
- 		WRITE_ONCE(msk->rcv_data_fin, 0);
+diff --git a/drivers/pmdomain/imx/gpcv2.c b/drivers/pmdomain/imx/gpcv2.c
+index ec1fe960c16dc..b6346305cea6b 100644
+--- a/drivers/pmdomain/imx/gpcv2.c
++++ b/drivers/pmdomain/imx/gpcv2.c
+@@ -1520,7 +1520,7 @@ static int imx_gpcv2_probe(struct platform_device *pdev)
+ 		domain->genpd.power_off = imx_pgc_power_down;
  
- 		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | RCV_SHUTDOWN);
-+		/* on fallback, also emulated after a reset: check for a FIN */
-+		if (!__mptcp_check_fallback(msk) ||
-+		    (msk->first && sock_flag(msk->first, SOCK_DONE)))
-+			sock_set_flag(sk, SOCK_DONE);
- 		smp_mb__before_atomic(); /* SHUTDOWN must be visible first */
+ 		pd_pdev->dev.parent = dev;
+-		device_set_node(&pd_pdev->dev, of_fwnode_handle(np));
++		device_set_node(&pd_pdev->dev, of_fwnode_handle(of_node_get(np)));
  
- 		switch (sk->sk_state) {
-@@ -827,6 +831,9 @@ static bool __mptcp_subflow_error_report(struct sock *sk, struct sock *ssk)
- 	 * destroy the msk as needed.
- 	 */
- 	ssk_state = inet_sk_state_load(ssk);
-+	/* a FIN received before still leads to EOF, as with TCP */
-+	if (sock_flag(ssk, SOCK_DONE) && mptcp_pending_data_fin(sk, NULL))
-+		sock_set_flag(sk, SOCK_DONE);
- 	if (ssk_state == TCP_CLOSE && !sock_flag(sk, SOCK_DEAD))
- 		mptcp_set_state(sk, ssk_state);
- 	WRITE_ONCE(sk->sk_err, -err);
-@@ -2281,6 +2288,9 @@ static int mptcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
- 			    signal_pending(current))
- 				break;
- 		} else {
-+			if (sock_flag(sk, SOCK_DONE))
-+				break;
-+
- 			if (sk->sk_err) {
- 				copied = sock_error(sk);
- 				break;
-@@ -2580,6 +2590,8 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
- void mptcp_close_ssk(struct sock *sk, struct sock *ssk,
- 		     struct mptcp_subflow_context *subflow)
- {
-+	struct mptcp_sock *msk = mptcp_sk(sk);
-+
- 	/* The first subflow can already be closed or disconnected */
- 	if (subflow->close_event_done || READ_ONCE(subflow->local_id) < 0)
- 		return;
-@@ -2587,12 +2599,21 @@ void mptcp_close_ssk(struct sock *sk, struct sock *ssk,
- 	subflow->close_event_done = true;
- 
- 	if (sk->sk_state == TCP_ESTABLISHED)
--		mptcp_event(MPTCP_EVENT_SUB_CLOSED, mptcp_sk(sk), ssk, GFP_KERNEL);
-+		mptcp_event(MPTCP_EVENT_SUB_CLOSED, msk, ssk, GFP_KERNEL);
- 
- 	/* subflow aborted before reaching the fully_established status
- 	 * attempt the creation of the next subflow
- 	 */
--	mptcp_pm_subflow_check_next(mptcp_sk(sk), ssk, subflow);
-+	mptcp_pm_subflow_check_next(msk, ssk, subflow);
-+
-+	/* On fallback, the FIN of the first subflow is cleared when it is
-+	 * disconnected: process the DATA_FIN emulated from it before.
-+	 */
-+	if (ssk == msk->first && __mptcp_check_fallback(msk) &&
-+	    READ_ONCE(msk->rcv_data_fin) && !sock_flag(sk, SOCK_DEAD)) {
-+		__mptcp_move_skbs(msk);
-+		mptcp_check_data_fin(sk);
-+	}
- 
- 	__mptcp_close_ssk(sk, ssk, subflow, MPTCP_CF_PUSH);
- }
-@@ -2668,6 +2689,11 @@ static void mptcp_check_fastclose(struct mptcp_sock *msk)
- 	if (likely(!READ_ONCE(msk->rcv_fastclose)))
- 		return;
- 
-+	/* a DATA_FIN received before still leads to EOF, as with TCP */
-+	if (READ_ONCE(msk->rcv_data_fin))
-+		__mptcp_move_skbs(msk);
-+	mptcp_check_data_fin(sk);
-+
- 	mptcp_token_destroy(msk);
- 
- 	mptcp_for_each_subflow_safe(msk, subflow, tmp) {
-@@ -3401,6 +3427,7 @@ static int mptcp_disconnect(struct sock *sk, int flags)
- 	atomic64_set(&msk->rcv_wnd_sent, 0);
- 
- 	WRITE_ONCE(sk->sk_shutdown, 0);
-+	sock_reset_flag(sk, SOCK_DONE);
- 	sk_error_report(sk);
- 	return 0;
- }
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index a02817233d526..27291bba76d1c 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -1327,6 +1327,11 @@ static void mptcp_subflow_discard_data(struct sock *ssk, struct sk_buff *skb,
- 		subflow->map_valid = 0;
- }
- 
-+static bool subflow_is_done(const struct sock *sk)
-+{
-+	return sk->sk_shutdown & RCV_SHUTDOWN || sk->sk_state == TCP_CLOSE;
-+}
-+
- /* sched mptcp worker to remove the subflow if no more data is pending */
- static void subflow_sched_work_if_closed(struct mptcp_sock *msk, struct sock *ssk)
- {
-@@ -1337,8 +1342,19 @@ static void subflow_sched_work_if_closed(struct mptcp_sock *msk, struct sock *ss
- 		    inet_sk_state_load(sk) != TCP_ESTABLISHED)))
- 		return;
- 
--	if (skb_queue_empty(&ssk->sk_receive_queue) &&
--	    !test_and_set_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
-+	if (!skb_queue_empty(&ssk->sk_receive_queue))
-+		return;
-+
-+	/* when the fallback subflow closes the rx side, trigger a 'dummy'
-+	 * ingress data fin, so that the msk state will follow along
-+	 */
-+	if (__mptcp_check_fallback(msk) && subflow_is_done(ssk) &&
-+	    msk->first == ssk &&
-+	    mptcp_update_rcv_data_fin(msk, READ_ONCE(msk->ack_seq), true))
-+		mptcp_schedule_work(sk);
-+
-+	/* after the 'dummy' data fin: mptcp_close_ssk() checks it */
-+	if (!test_and_set_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
- 		mptcp_schedule_work(sk);
- }
- 
-@@ -1870,16 +1886,10 @@ static void __subflow_state_change(struct sock *sk)
- 	rcu_read_unlock();
- }
- 
--static bool subflow_is_done(const struct sock *sk)
--{
--	return sk->sk_shutdown & RCV_SHUTDOWN || sk->sk_state == TCP_CLOSE;
--}
--
- static void subflow_state_change(struct sock *sk)
- {
- 	struct mptcp_subflow_context *subflow = mptcp_subflow_ctx(sk);
- 	struct sock *parent = subflow->conn;
--	struct mptcp_sock *msk = mptcp_sk(parent);
- 
- 	__subflow_state_change(sk);
- 
-@@ -1900,13 +1910,6 @@ static void subflow_state_change(struct sock *sk)
- 		subflow_error_report(sk);
- 
- 	subflow_sched_work_if_closed(mptcp_sk(parent), sk);
--
--	/* when the fallback subflow closes the rx side, trigger a 'dummy'
--	 * ingress data fin, so that the msk state will follow along
--	 */
--	if (__mptcp_check_fallback(msk) && subflow_is_done(sk) && msk->first == sk &&
--	    mptcp_update_rcv_data_fin(msk, READ_ONCE(msk->ack_seq), true))
--		mptcp_schedule_work(parent);
- }
- 
- void mptcp_subflow_queue_clean(struct sock *listener_sk, struct sock *listener_ssk)
+ 		ret = platform_device_add(pd_pdev);
+ 		if (ret) {
 -- 
 2.53.0
 
