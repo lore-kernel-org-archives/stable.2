@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797484119;
-	b=Dt4fIkt9UM4zIPjiMsfg2MXMNlPqHtG/G9uj025fycZa8DZCnpbKg6lwvGi372r5m2zW
-	 SSIUwmaAYyEj3/rFv3RvQRYsyixTsXRAUOuqGbqpKWI6W5Ons/oGX1mS1X4GOI07gR5td
-	 HoRDROoi1AjV15jNLg9sZnTr81gT5KHoqNPcBpxFwPQPdrYjlMGdFwiKejOObgfdndQk2
-	 UFu+RkgFIO5XPdRDvPUmVLUU6NxR+FizCst02MWj52hKYN+Byi9znx1klULICkEO6dRcl
-	 3RO0qqr+b0gT6/3yqW78GGrHL8hCZOE6aDwXJXZ5C9Trk9z0SOU4E2rivLTan0VXP7w==
+	t=1797484115;
+	b=p6A4My+2gj7eK6ba11e/jSrE7p2ScmAWgPDQEbJiLExxZ4So7ruDC95tHIobmOdOUVoK
+	 0/O0Msfj7Nzr+/6gPqP+TJ/3Aj2FSk8zEUy541RdNYLGB6h2YcibbC9AyHBy6KJtKYIba
+	 UrbsEXd8nbFyU7ziSNsjFXbb2uTUXMOb0WoRuUYyJLmAbgkudpyDjjks/KMDquRlfQmqT
+	 9SA3Mu4hUUt1lTNYsH9hAtMXnSKLkW5A6cAb5ZroCKQ7Zf0tKylRwEG3MD4ZYlUMml0+j
+	 OhKzfu2/LeC5qiYlRSwUX+V/IGlBfHB4zA4Qc8gavhvoJzb3S8FzXE26EDjR4tZx6nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797484119;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797484115;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=HwavGkB1UtwMXDiXTQscyAK5uP7NQU/+sU22xQR2tI8=;
-	b=4/FNw2s3As7ActWiUxUcV66sYR2I4OCpMeWsX9WVe616YQ67JgdSpbEzart2sxSmLgLl
-	 g9+x+lXMC13K2rH4607y2hj6FlUozxFggnCvkPSB9aZiJORIf9pXiaTneUWW7cMinjOT/
-	 isgwmw9b7M7cPMnEG8noSxy0IBuwIIPnVehTdRgzXis4MEivnu4f2x79+tXijuNTUcWUB
-	 3JTExu2vpFAzD1WGZN6VOxoC9Mc8fKpg0OEcj/SK+9Zj+qm8Drfs0Oc/B1yKWPbtlqoJv
-	 pRhwpavVjTKDGBi1klGN1+m+ndFModEgE58B1EDgAek0PygQXVTOEE4HUkFuyciupvw==
+	bh=d20qcZnFTlUlyy1eucx7oUVYNVasW+/u1HW0KkmQ9AA=;
+	b=egJb01C5MDNKkDy/6cR9Lk8S9vPaADqmUhPKln/DLoxd4rAWqWqD8vw2drygNrvhvSvo
+	 cYz0t9h/gDWCR7bZT89EvrfcJmsLC7PAD43rJGj+E65ooTqX+xg1V4tZMHMx5G29Ey2ke
+	 CsBg79fsLa2nnYyK+kYlDMqfCjXwFYrVKCjUYA1L2LZOn4MG78aJu7YA9+LVJthVp446R
+	 7M5yCW3a9HH3BJCK7CEo3y6xWU1dE/BXudmMCTjelQe2DxkPCgt+MAMzV0c6jZbOTvXk+
+	 q4+9g87gw5727RVWEqto6zeRvndWtcBwBICARmn/g5LsWTm9VEX0asUStghIKeERxWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lmuswV4v;
-	arc=none smtp.remote-ip=115.124.28.219
-Received: from out28-219.mail.aliyun.com (out28-219.mail.aliyun.com [115.124.28.219])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=uMeNYbNg;
+	arc=none smtp.remote-ip=115.124.28.2
+Received: from out28-2.mail.aliyun.com (out28-2.mail.aliyun.com [115.124.28.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D22F606A680;
-	Thu, 17 Dec 2026 05:08:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D22F606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE1A606A322;
+	Thu, 17 Dec 2026 05:08:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEE1A606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lmuswV4v
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=uMeNYbNg
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797484110; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=HwavGkB1UtwMXDiXTQscyAK5uP7NQU/+sU22xQR2tI8=;
-	b=lmuswV4vf4QvQzaRsVewwEvifjIq+Jcd+2qz45m815U0iyO7HF9j4YN4uvI8yXBS8hd0zm94f+fJALy4jDDsJbmUn03KWmod85hSB/oeGbZGZb5LHob6lM9Qm3SWU0Q+hXXHt10t6fKUdRz3EEHtd5Vb11PVHqOdKBSWXDBoOrc=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04510648|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00317526-0.000289814-0.996535;FP=12451999683725319749|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kPmiE.x_1797484107;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kPmiE.x_1797484107 cluster:ay29)
+	t=1797484112; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=d20qcZnFTlUlyy1eucx7oUVYNVasW+/u1HW0KkmQ9AA=;
+	b=uMeNYbNg6qbVcK662nGGDzSP2Ix1NVShH5dVVe7OTmNTvPkUkxykrH9i4WcxDDfVwJhxJbr76HH6OFvliBA1O1zKJHX5aN1O0oSosQhDC6FcbbND+JMQ1knVw3vRwpWpLrYY4iHhOuEdCZxVeDJBiQ2w6V64Zh+XtC3UsSVntfc=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.04666089|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00265422-0.000325324-0.99702;FP=12557833583477743127|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kPmiE2T_1797484109;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kPmiE2T_1797484109 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Thu, 17 Dec 2026 13:08:29 +0800
+          Thu, 17 Dec 2026 13:08:31 +0800
 From: Fang Xieyan <fangxy@xiaopeng.com>
 To: miquel.raynal@bootlin.com
 Cc: richard@nod.at,
@@ -49,9 +49,9 @@ Cc: richard@nod.at,
 	linux-mtd@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] mtd: rawnand: diskonchip: size inftl parts[] for the worst-case partition count
-Date: Thu, 17 Dec 2026 13:08:22 +0800
-Message-ID: <20261217050823.22738-2-fangxy@xiaopeng.com>
+Subject: [PATCH v2 2/2] mtd: rawnand: diskonchip: size nftl parts[] for the worst-case partition count
+Date: Thu, 17 Dec 2026 13:08:23 +0800
+Message-ID: <20261217050823.22738-3-fangxy@xiaopeng.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261217050823.22738-1-fangxy@xiaopeng.com>
 References: <20261217050823.22738-1-fangxy@xiaopeng.com>
@@ -66,49 +66,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-inftl_scan_bbt() declares struct mtd_partition parts[5] on its stack
-and passes it to inftl_partscan().  The callee writes parts[numparts]
-from three sites: an IPL entry when show_firmware_partition is set,
-up to four BDK/BDTL entries from the i < 4 loop, and one Remainder
-entry after the loop -- a worst case of 6.  The tail entry writes
-past the caller's array.
+nftl_scan_bbt() declares struct mtd_partition parts[2] on its stack
+and passes it to nftl_partscan().  The callee writes parts[numparts]
+from three sites: a Firmware / Media Header entry when
+show_firmware_partition is set, the BDTL entry, and one Remainder
+entry when offs < mtd->size -- a worst case of 3.  The tail entry
+writes past the caller's array.
 
-Enlarge parts[] to 6.  The overflow is reachable only when
+Enlarge parts[] to 3.  The overflow is reachable only when
 show_firmware_partition != 0, so the default path is unchanged;
 memset(parts, 0, sizeof(parts)) at the call site scales with the
 array automatically.
 
-Link: https://lore.kernel.org/linux-mtd/20261214131746.53932-2-fangxy@xiaopeng.com/
+Link: https://lore.kernel.org/linux-mtd/20261214131746.53932-3-fangxy@xiaopeng.com/
 Fixes: 1a78ff6b4114 ("[MTD] DiskOnChip: Scan the entire device for Media Headers.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
 ---
-Base: mainline v7.4-rc5; inftl_partscan() unchanged since
+Base: mainline v7.4-rc5; nftl_partscan() unchanged since
 1a78ff6b4114 added show_firmware_partition.
 
-Boundary: one IPL entry (only at i == 0) + up to four BDK/BDTL
-writes from the i < 4 loop + one Remainder = 6.  New size matches
+Boundary: Firmware-header + BDTL + Remainder = 3.  New size matches
 the maximum.
 
-Testing: compile-tested against v7.4-rc5 with MTD_DOC2001.  No
-DiskOnChip Millennium board for a runtime reproducer.
+Testing: compile-tested against v7.4-rc5 with MTD_DOC2000.  No
+DiskOnChip NAND flashcard for a runtime reproducer.
 ---
  drivers/mtd/nand/raw/diskonchip.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/mtd/nand/raw/diskonchip.c b/drivers/mtd/nand/raw/diskonchip.c
-index 540b6baf8..361e12627 100644
+index 361e12627..7d01be776 100644
 --- a/drivers/mtd/nand/raw/diskonchip.c
 +++ b/drivers/mtd/nand/raw/diskonchip.c
-@@ -1167,7 +1167,7 @@ static int __init inftl_scan_bbt(struct mtd_info *mtd)
+@@ -1132,7 +1132,7 @@ static int __init nftl_scan_bbt(struct mtd_info *mtd)
  	int ret, numparts;
  	struct nand_chip *this = mtd_to_nand(mtd);
  	struct doc_priv *doc = nand_get_controller_data(this);
--	struct mtd_partition parts[5];
-+	struct mtd_partition parts[6];
+-	struct mtd_partition parts[2];
++	struct mtd_partition parts[3];
  
- 	if (nanddev_ntargets(&this->base) > doc->chips_per_floor) {
- 		pr_err("Multi-floor INFTL devices not yet supported.\n");
+ 	memset((char *)parts, 0, sizeof(parts));
+ 	/* On NFTL, we have to find the media headers before we can read the
 -- 
 2.50.1 (Apple Git-155)
 
