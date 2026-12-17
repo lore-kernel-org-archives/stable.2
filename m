@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797531293;
-	b=znOkGMZGzh74POXQmAapOpt2yvD0NiVGjMhNhgFyzIrPOjEv8OoXd+O+qvtvL0KCemQs
-	 RFkVidBbMUlwb61iQc5bqF0M5glHB6A1ypEptG+kgfK4+zvhPPMyY0kPmSvf5ZLzJ/D2j
-	 Ht04Qy1FxUMtUGvrnM6FxT7Q+Z8i5z3E4Uou1zSaoFYpFQ/wMSXnBwxN76XAqf02MAAuW
-	 Oms/V+RYzdOSrZ0KWFsU/cCH4q39K7g6XyYJzvdBTlqYZzb99e51n/flICxloY7OwKXb6
-	 xHU9QviSVI7cbTZxqt80rqRUGpeX1awvbuD6YmOVAKdX7nfZpF4UFvD6LPeiGRJcyAA==
+	t=1797531292;
+	b=vrcYMWjCKN5KGBfaec/IaIqVgZRqhFO+ile5sO9pjQQ5OmX+7I2n+iPZIBDkPwZhCFmG
+	 IUkeHiMoDNonut3fu4MxmPuyoOARbijtujdSmxVl721iDPakHkYIFlD/zH4HIdLZ2OpRZ
+	 sC24EardWDelCnzH45Q80WhY2ZE4OeRn7aTOUct6Q+yCnjhiQgrNV/uTmV0HTV23vYjw8
+	 tYdJP45lvSqS1bnh6k9vT+KJ8+Xmjttu5iXCLBJqYEXUxqGEKvavxJh+L7IeYLfFiS+Co
+	 Y49gqZMYME9wUyXSz4U0O7AjLG5JkvHpVTEews5Cb6u5IjLyya7Mdg20MeqYpMmrE+w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531293;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xSUn/DKt6TATVi80MHGSjrf7zijn6V1CKdCILeNJH54=;
-	b=tDIFr3jQrhLqdxWhYQ8Q7mB1DVNod+/JENvR6RDxOrjz6l2bQ3dD5TM6jGtp6xQxeelF
-	 ssOVHUA6Ea6arUl4wAGPGI3NQQViJTNtVu35d5SNg0MFcG17xKTp00/DHhLjoBTduS45r
-	 2kSVHmNzn9U6EVHcLmGKEpAuF5UX+dCuazzA9YfTDlh4dTt1XM49Z/6poTIp6dbG0bHp1
-	 Z99SFXrUw9sVuZzq8GXuWKbeWAueP7BXeTwTdjL99A61g/oerdQAWwuftDfXnPMDKPbdx
-	 FMhGihUwNMscuF/iQV/Cdk+587KvAWHcOQ4C9Q/vsd+o1g4tlQciAwt92brdW/rfunA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531292;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=+sxOMeu3UCUJO6iRX3TWw5FcmAnUXJFtjk0byM+e+Fk=;
+	b=I6nMNoaryg3zOScPwyF6EfG3lCdAbnCp75OuqTNBAI+BCjTz7hbtxbHmd1m7y5e59xV7
+	 S5ByHTWv05rzMeYdZrilPt2WerpSf9zP8hEUH225U+IDKvYBRjSmy2EI0g52lJuNvS2nl
+	 tBMhuyvoWmXIpF/BqT64yCkm+7QUh1LkZ6FnIDMOscZfIldI7fi0eCE7FEiuRcfXlsBAQ
+	 qMAPEBMnHjHYnA/oWkKC6ZQyOYg/xnnnDMhkwoJE9JM3V/CQAgyS3eB99XkAlmjjFenya
+	 fV7PTfzB97swMR6ZYhzKRAuvGAOVfe+xOXhOzytTu/IZ3sybVdGB5uoMLzq5SABsR1g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9S8EXOi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftmp2IvK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D4E606A32E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9FE8606A329;
 	Thu, 17 Dec 2026 18:14:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E9S8EXOi
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftmp2IvK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797531292;
-	b=pxKGiQnd3IJZ8VaRt64vONGWjIVtOunBrfc1hiwbj1qoS+QxxYVIuqBBJ7vaqKTvsDjq
-	 IsUpqZuUk4tiL46svQQotjm4cyfXAjzPxpB7R3YJO3wpsVUyAQnJCcXwsqB4NHR4yCLeZ
-	 SMksOyF4jJmG8JLFGELgdHQ2ZyV7W4KtT5OTMc5ZdfaxoeemTqxsoAhmTHBqJImNVaxtu
-	 YT8N7dxutoYZL9H6NCk7Rk9N+le+P1SMyarnxy7Ef14rVIzEhP+Dl0fa2//+fUUZ9ys+L
-	 /54p9iRPJJp3JMYTz5fXu8cTNd9mJyORQeR48upx34bywUM3zy0eiA1uPpUPpJHjhFg==
+	b=SBVcsYbCjpdxDBM7d0G4DkrV38NKrUDV76dPkSEGSKocP2pSNr0fLuOZWHMfHgJH/7RD
+	 p46PNRO8sxphe6NOsO9kN1derNce/4ISaC+IAGirWW19F3phW/93tc73K4U/rkzv3/bpV
+	 HGz8M7xKVqdXSOpzWCZz9zMYC6zTC/Qa4I2dggj3IieUogTQcTlD1oUIFpwjTqh9DCFEx
+	 j5P2pilCpDs9ut6zAEsktZAdX/qbwXtKdhI3Li9iBhbp9BNNlawAZhOk8XaIjv2LCKyS/
+	 ZHJ6gvvkuAypLCu2JE57EFwo2IbJb/GkT8lzNI49k3z6vsWwnbkNpeCD1N75cu50VUw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797531292;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=xSUn/DKt6TATVi80MHGSjrf7zijn6V1CKdCILeNJH54=;
-	b=krVV03MeJGI3DALKYcokQTcgoZi/006+6/jUNt3sG4cl5nt5qnNYXD0n+Np3igJi/mhc
-	 6FWF/k1ImrU12gWgkPjyxrVofyQirjvyGzXSC9abt1yEkSFHusMGPNQN4QIPKM3O8SWO4
-	 RkIpWowsU2nXKUdk/KNzc940CmO2sEdkekzEpB7EXJp9EBSG4xmO1F0hl6hYtpvwTv7X8
-	 jiyrVx8C2k2x1OansSodBI6g5kcnXwaVQKAhQX2Rby4oPtIbkrBdUkBgNMrKnuo6YzCmy
-	 u0dN9dGytimgkCxuNLM7CrKIV+11fV86s2IgcY9IBwSB/MLFPgY1H34SxCarICnEbOw==
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=+sxOMeu3UCUJO6iRX3TWw5FcmAnUXJFtjk0byM+e+Fk=;
+	b=SOE6eSmDJKr3re3G+CCN2WA1C8UnpeF/6rNyuWN4MTCuWIPWRz+a8tD1eGCL8pxSK9yZ
+	 +vzCQxgU/2M3ezvMTT9ylZbj+QazNhFyy4nzV01lTWuKSJDXCd6PiePECpWWJZdnHEoyv
+	 KS8nR/NnYJiv2h9Q9SvngMCJ/4ZFxa5GQ882Ab8dQejps4fQgMxEoHLdd4c2mxmT9coCm
+	 rILH6CncHWkPEF7qPysgADQ3pITWZq97mpn6NIIsMyyk7Z/pKGc39USWKtRw3M1XKO3c6
+	 5lMNoPF9kDV5pMaPCQW/Pk6qceMCnQneCLGoQOZHjMAKjYEFYfU/17C+MfCBS/YLj5g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 46DC91F000DC;
-	Thu, 17 Dec 2026 18:14:52 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D38C41F000DA;
+	Thu, 17 Dec 2026 18:14:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797531292;
-	bh=xSUn/DKt6TATVi80MHGSjrf7zijn6V1CKdCILeNJH54=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=E9S8EXOiLh9pN0RzZOA10pchzPwg/ONYv2WSybYgHw72gWeCTXNIGDbraoY81WaSI
-	 WTp6zS5JuLJbV24kVrp5DYguP3M6yJ6xhjxP7RR1G+fWTDTx5cFwASbR4iadpWT9pe
-	 9e8GRv+U9WK+ZcZvifIHB9eR/r4hH94NoVcNGdRlt/Ga1NFc5RWHQPpZAhGFhiv2b7
-	 cAvkOu/4ypYWDNRqP+3flbYMfKpYxMs66MbD7S8AGS+Hf4RFaiR8iYYhGb+8WfHt5n
-	 6YAWySZySgmsNBIii5gb136nXgH4fskFU7wNUr0l89RdowEFNCDU+YWKdYkaCsZhEB
-	 C/JOci31vjiPA==
+	bh=+sxOMeu3UCUJO6iRX3TWw5FcmAnUXJFtjk0byM+e+Fk=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ftmp2IvKilLJF63OxBcdI1gZXaUcRk5z6lQ7zI/H4ZH704X5+ac8mpDYPVtmFIUtr
+	 6QRxDs0ScY2WR4NQ124NDuSF+gL0tcWOHVttOkoK9nyGEmj4ZvoS/3xtKEbMlhjXqv
+	 GgpydTVZGcFdQ1rZM3ByPyDqhyytQG0VUyh9zuR7Q9UDXbCfqIkCPq5z+NbL0y6Ekl
+	 3M/KJ0ga0hm2ns+2WecQHEqI17ZJeZzcxSzsNlEQh58fi0YWkuyeeDf35zG/S4Sd2L
+	 NsOo2WAsqdNrPuENQ2pO9mWUkipp5QJkRioW4sA6L78Fi9YET6LJHSARxQHidOWvYh
+	 ncRwk8cy/m6cA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CCC98411C6;
+	by lkml.kernel.org (Postfix) with ESMTP id 640DA411A7;
 	Thu, 17 Dec 2026 18:14:51 +0000 (UTC)
 From: Minase Ray via B4 Relay <devnull+nemu1.2500.o.o.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 03:14:52 +0900
-Subject: [PATCH 2/2] memory: pl172: Remove child devices on driver unbind
+Subject: [PATCH 0/2] memory: Remove child devices on driver unbind
+Date: Fri, 18 Dec 2026 03:14:50 +0900
+Message-Id: <20261218-memory-remove-children-v1-0-5c248f734472@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,82 +84,56 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-memory-remove-children-v1-2-5c248f734472@gmail.com>
-References: <20261218-memory-remove-children-v1-0-5c248f734472@gmail.com>
-In-Reply-To: <20261218-memory-remove-children-v1-0-5c248f734472@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQ6CMBCE4Vche3aTdkmI+CrGg7SDLJFitkg0h
+ He36mnyHebfKMMUmU7VRoZVs86pwB8qCsM13cAai0mcNF78kSdMs73ZyqzgMOg9GhI7tHUvdXS
+ dNFTOD0Ovr1/4fPk7P7sRYfnWaN8/D9of/3oAAAA=
+X-Change-ID: 20261218-memory-remove-children-0e93f23d0b26
 To: Santosh Shilimkar <ssantosh@kernel.org>, 
  Krzysztof Kozlowski <krzk@kernel.org>
 Cc: linux-kernel@vger.kernel.org, Minase Ray <nemu1.2500.o.o@gmail.com>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797531290; l=1892;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797531290; l=1158;
  i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
- bh=xG3nQXEFRhNMpFdszFJ5k+cQzM1idAIhPgXovRAlBfU=;
- b=wfP1cbr1pNVrCT9sYfwhR4a+uRRgJqV6esIQvWGI0Mdqny4LJVW9HJZcB4OtJdB7XCkWBe7Yb
- dZW7cw+RqDpAH3Si6bZoPpramQHWlGy75mk3akSKFvXq/OqKpEgWZ7F
+ bh=JciEls2jUMfbmCXOf5pSMorIXdNDDFchMyPNq0XE0TA=;
+ b=bZBg7WpVnyiG1uoe/hOVO6BrVPgTKPlFjbdENW05+kVPvcP+zZP2NwsGJ8FCCrJX0TC0u/udb
+ N6OLdD1DXiZA9ucK3nqV7PmXm/MJunjRmUpLf9ZFBKnci7x7davHxHo
 X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
  pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
 X-Endpoint-Received: by B4 Relay for nemu1.2500.o.o@gmail.com/20261215 with
  auth_id=1884
 X-Original-From: Minase Ray <nemu1.2500.o.o@gmail.com>
 Reply-To: nemu1.2500.o.o@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+The TI AEMIF and ARM PL172 memory controller drivers create a platform
+device for each chip select child, but their remove callbacks never
+remove them. After the controller driver is unbound, the children stay
+bound even though the controller has released its clocks and memory. On
+ti-aemif, davinci_nand can then use freed data.
 
-The driver creates a device for everything connected to its chip
-selects, but never removes them. After an unbind they stay bound to
-their drivers, although the clocks of the memory controller are released
-and the memory may no longer be accessible.
+Remove the child devices before the controller resources are released.
+of_platform_depopulate() cannot be used because the devices come from
+the chip select subnodes rather than the controller node.
 
-Remove the devices first. of_platform_depopulate() cannot be used,
-because the devices come from the chip select subnodes and not from the
-node of the controller.
+Tested in User Mode Linux with emulated registers, not on hardware.
+Prepared with the help of Claude Code.
 
-Found by code inspection with the help of Claude Code, which also
-drafted the fix and this message. Tested in User Mode Linux, where
-ARM_AMBA was made selectable for the test, with emulated registers: the
-children are now removed while the clocks are still enabled. Not tested
-on hardware.
-
-Fixes: 17c50b700c3b ("memory: add ARM PL172 MultiPort Memory Controller driver")
-Cc: stable@vger.kernel.org # v6.12+
 Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
 ---
- drivers/memory/pl172.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Minase Ray (2):
+      memory: ti-aemif: Remove child devices on driver unbind
+      memory: pl172: Remove child devices on driver unbind
 
-diff --git a/drivers/memory/pl172.c b/drivers/memory/pl172.c
-index e7490480e..3e8e7f891 100644
---- a/drivers/memory/pl172.c
-+++ b/drivers/memory/pl172.c
-@@ -266,6 +266,16 @@ static int pl172_probe(struct amba_device *adev, const struct amba_id *id)
- 	return 0;
- }
- 
-+static void pl172_remove(struct amba_device *adev)
-+{
-+	/*
-+	 * The devices were created from the chip select subnodes, so
-+	 * of_platform_depopulate() would not find them.
-+	 */
-+	device_for_each_child_reverse(&adev->dev, NULL,
-+				      of_platform_device_destroy);
-+}
-+
- static const struct amba_id pl172_ids[] = {
- 	/*  PrimeCell MPMC PL172, EMC found on NXP LPC18xx and LPC43xx */
- 	{
-@@ -291,6 +301,7 @@ static struct amba_driver pl172_driver = {
- 		.name	= "memory-pl172",
- 	},
- 	.probe		= pl172_probe,
-+	.remove		= pl172_remove,
- 	.id_table	= pl172_ids,
- };
- module_amba_driver(pl172_driver);
+ drivers/memory/pl172.c    | 11 +++++++++++
+ drivers/memory/ti-aemif.c | 11 +++++++++++
+ 2 files changed, 22 insertions(+)
+---
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261218-memory-remove-children-0e93f23d0b26
 
--- 
-2.53.0
+Best regards,
+--  
+Minase Ray <nemu1.2500.o.o@gmail.com>
 
 
