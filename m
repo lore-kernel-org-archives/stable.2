@@ -1,57 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797542379;
-	b=YsJADQHbLIMaNPz9xAQcOP/X4AhpRmQmM4QFfCBvLWq59X/9w06YaHScfFTF+QgVH+vf
-	 jGOl/EslV3Q+W6BdZxDdlfH885Qc3pYJTMf0M2FA/HYcTk4RykHegKhf/tKq9VLWkTs+Q
-	 SCDppemp+U/kHN59RR+OqkLekvJnRMYx+O26Z0N+7zFJ1JIBzkVqInrsjHksQWXz7A/1Y
-	 a/mAuse1ZPKHbUcKIZUKZ2S9aqOCH8cJoNqV+UfUwW6aJGK2D+sm6u4dlPXIA1C0249u0
-	 fcTmKIdU1oW037N5njkzbn+eAyjl0hbg9Ljk4E3ROqoI8j3+RhPEZJsdN/p+DodZeRA==
+	t=1797542381;
+	b=X0M7AilIuBnIJKt8AtzhkYpbiVRqPxzJYZI8pVtrv/JwWnptnQbuPU44ty7iqZXT6OWs
+	 PB9mAeclx1sOvFI05PnKOayHxHxR/m328vGqdAZvhwdeLKmgpjOJIauGR8jHk4EVmb54s
+	 N74VrxVA5+8qJHbffR3P07Bz9+SO9uOEtq5J9oYhfBCqbnL4TZUCagtqVJlThEdirTUv0
+	 iSLlko/SYBAunQ9BZJuwdKo5TCpcXqfDKNe708zqmA+/+u0/f4XBO0Eagccs//49ubYcX
+	 UOj+V1YZy02aQCZmYRQBCHjyRhP+6/cRsl5MfHS8QM58RNi/xPgFPfN+Vq+VIScgt0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797542379;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=G96sHEF/wXaRTjMpYqLcjh4NLa37mXnI2XBMLurGTeQ=;
-	b=FbpDBEci/o6UEcIQPj5Hph6U+TEQ0M4WxKwRmDw+ju6QCzeLZ6jRTDsSB/IyPTFrjnSD
-	 jJFdkF9inM3fiaUaIOhcqSffYj6yRWrB8kdDU/3PrHBaESuBdUkZhEnB/ql4WVbBMYgsr
-	 VFVp3+Mu149lvJFvnGJSwh3j3HNVRMNoOjgGY7+HZQxl+2tRtxTH1ElF0+WWbBctX+sU9
-	 /eRSMHQHK5obv0aAihIk4fWbT8sD4NkRz5bp07LejrJsZwXC5ze3db560KWlo2zp1G4Cq
-	 3tWXgUCLKWfhQ4dg1PJiZ3b3+CIW8sOEEfL5ypDl7KVJZ/I7PoBilc1BvMuhtn4Yxbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542381;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=hg1AQig7KwiRcDST7LktR8JKKXCkw8DcaWH1Bp0GkN8=;
+	b=IrI4IvNAr/GtY3AmQt3j3QFycBY6JFLwQ68hO1zSe3LzpUkk1mrBJcgd5jN+/fuUDPT+
+	 FdbIvp2g0LC1gxnmr1ypnOLSbJZokEniEFuvPlkQimq4dQbKvjpHtnCnmfhb29eN8ih62
+	 dS/9v1B3hnKgHH8c+hVwV9/kRziq5Mbg3WjWEP0tuKGSFuJtFIUxmh+HgcxIfaV1z0Jtm
+	 S48B3rRCYc0IdELvhVgPFh8gegcwq5N0iAq8GGlLq4vljiWdm7T+abb9acebwoWGeQR9i
+	 AXEZEpxfydQSGNxPbHZx4s1ZJQn10D/WFKK2EJCnDakeADKp7vAS+VwB1u12yvrCN5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ou4pNpkH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=CxD2IoGG;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7486606A693
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 21:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B020A606A681
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 21:19:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B020A606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ou4pNpkH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8FAE1F000E4;
-	Thu, 17 Dec 2026 21:19:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797542379;
-	bh=G96sHEF/wXaRTjMpYqLcjh4NLa37mXnI2XBMLurGTeQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ou4pNpkHnqrnUZNGyuso9AQzGYCK+AS23Zgq9fu/dJGcqfEY/CJIjpbOsx9jobAHo
-	 vpAi1K+ZZNuwXCvBxhuWOWgs8ubYxjIc9P+NJoXP7zJJp4W2DAZO3hwKI001ToRKXG
-	 zSe9vqbteaXL0kq9oILrT7UsCV+cb5ji3i3bfTo1e2oGEzxEKyr5k8wPY/JrlQhcRM
-	 CzFfu5avsicolsU/qYfM9dDqtr/5DHnTD38AY79YqEeshrM5f67mG0hIbDZIazJ+T6
-	 +wPxzfCXlH7MjcKGM+zcT9DzZUUikl2ZTGvvu3sqQQMNKV1MVE1+6tUWJShsJKBLXV
-	 mIrDiELwyEYoQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] mptcp: return EOF after a DATA_FIN, as TCP does
-Date: Thu, 17 Dec 2026 16:19:37 -0500
-Message-ID: <20261217211705.461064-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121643-unrefined-finer-9250@gregkh>
-References: <2026121643-unrefined-finer-9250@gregkh>
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=CxD2IoGG
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a43c0b706so1867791eec.0
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:19:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797542380; x=1798147180; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hg1AQig7KwiRcDST7LktR8JKKXCkw8DcaWH1Bp0GkN8=;
+        b=CxD2IoGGPcRJKNtJsmBmwMMk8ro9O/DWL3qVcvNyfninrZU3xYRdKohHAZUiq64M91
+         8i7nTmemi/5gRSL5v/TiNswjkNByEJqpiBBEWoXFQ4Qw08TQOhzvgV7fiWaracqDDxre
+         xPqcApVP8XGn1/+ZSPCTqNTBM+1cy8q3mW7UoFGNR8t9XpqSIdB7arhHa59qa4otzlVj
+         lQ7HWLtL+5Xhku5f/+6+Gd8ohEkJ3LGbaVAxIiihrmT9MMZVVscBLkAGe/JmOJ/y24Ut
+         Bist4mZwC9FiL1WHQKoyAwyYF8NR3QApqjqksElTenWc0Ias2rZTwelVb4eGU+73LV3U
+         pkbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797542380; x=1798147180;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hg1AQig7KwiRcDST7LktR8JKKXCkw8DcaWH1Bp0GkN8=;
+        b=KkLgvLZHvQtZ1thSWXiGme04LqHZV52WHE/7iHyvn2hCNbLjPohEMZgJwQ2fB/a9e7
+         BRl+2IwffNL/DCXchT9TERIyw/JLNnqgT9NLUo1brtDcalldI2MVUwRHGib20vifQTk9
+         Pcng25cL1spQJQPP63Mb/IPAvv7A4fKeGJqA83bUpK0HInv1yXsOgncVZrZrHCMsTfwN
+         0LL1Y6odkEknBZs+tmLrTCEFcYlaDgcgELO9zEvVC10vx54+HLIHpN1XhXydbmFibLqe
+         0544tHSkAIPODod2HqYfQVoV9ampGqa9CWPJb+1dVGI8QBxV0BHg1ypFdMDGnuRweAsI
+         OTfw==
+X-Forwarded-Encrypted: i=1; AL+hErF34tiX8Gc2YJ/vChqyBGus9w4qIrCnKk1sTdMqQCCIBdlVGY01ujYIsUrrRTBTwhvRK8ESDi4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZf28ytiLMV4UhSLIcGdNujwSUxcGV/Dc9cDnGaWzViwYFKheq
+	evVNSfVHVPtp89rnqn7rj+qz6SsQC5OAO1PkSsWomGKOXhQ44+1T4rUEUYX8liyj5ps=
+X-Gm-Gg: AZFdTZcabbOBw6kTE7M3XjdKqvwksNGQzfAwyK7u4z/7z/fa3M91erneKAYgBIlERu6
+	O07xUIPR7LfZ7XvgvvuU5SBLuKq7e2Oly+gA3/aO5ntXdnADseDkGZnnuCa/DMU3+OcC8ZStLNo
+	e0SDKKZoyyk5HK6sEOn9n77UXSJqNmVc0lBnYIIISunXcQ4TX2K0166ol/rdQ2Y83RyVNh3Okmv
+	d+zv1OSVoiUnh4TYMar6zHlPmz+E5X2xiUGJuQcqd1GlpLjNoVLCJSoUk4BZDPWlQwTesMCripJ
+	cL83xUs8Z67Ibgr2uwgRQ4pbZ57ImKv9gkMBZ4O7YQY9iYeMexK3AUE1JlZFqYwTTRos0p9hNaR
+	yd7afV5BHcqfHhNNnWX6lvHqt+SoiXreyUk5+tO26IAevR3HiRAVZasMEt2c5QVnLLeFvaQoR4v
+	6YgdOOE/e1kNJsAJu/Yyq7cHmzf25vwSLkv49Ya6nif0l9t9Y3Aoos5+hKZlBIu2DjkM6d4S9jJ
+	hk4bZqFlnxX7eMMmfPh85+mD8DAHggdObNF2aDO0WPpM44yUS1vaJqVYjZMDzIa0LV1LbNDh6kG
+	LvDXerGVZURIhG9ttDUDIuKw7VfSWTmCDBybrQFOiBtXZC9zO/ViflBugIQLLWJUdUCn/qxLV7K
+	xccPacAlP9qoX9ttpJ89NB1uN6DWWgzvH0CXHtKG8P1HP3MDlpC64YumigYVNM5P7JF2Ldg==
+X-Received: by 2002:a05:7300:7b91:b0:386:b0f2:fb1a with SMTP id 5a478bee46e88-38a725d196bmr3847951eec.18.1797542379759;
+        Thu, 17 Dec 2026 13:19:39 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4d8e370csm25110788eec.24.2026.12.17.13.19.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 13:19:39 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Christian Brauner <brauner@kernel.org>, Josef Bacik <josef@bacik.io>, 
+ Daan De Meyer <daan@amutable.com>
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ nbd@other.debian.org, Christoph Hellwig <hch@infradead.org>, 
+ Bart Van Assche <bvanassche@acm.org>, 
+ Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>, stable@vger.kernel.org, 
+ Josef Bacik <josef@bacik.io>
+In-Reply-To: <20261217-b4-loop-nbd-stale-partitions-v5-1-705fe1209499@amutable.com>
+References: <20261217-b4-loop-nbd-stale-partitions-v5-1-705fe1209499@amutable.com>
+Subject: Re: [PATCH v5] nbd: drop stale partitions on NBD_CLEAR_SOCK
+Message-Id: <179754237880.554961.4428685696827078825.b4-ty@b4>
+Date: Thu, 17 Dec 2026 14:19:38 -0700
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,171 +102,35 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
+On Thu, 17 Dec 2026 20:51:54 +0100, Daan De Meyer wrote:
+> Commit 267ec4d7223a ("loop: fix partition scan race between udev and
+> loop_reread_partitions()") stopped disk_force_media_change() from
+> setting GD_NEED_PART_SCAN. Besides requesting a rescan, that bit was what
+> removed stale partitions on the next open, as bdev_disk_changed() drops
+> all partitions before it consults disk_has_partscan().
+> 
+> nbd_clear_sock_ioctl() relied on that. It zeroes the capacity through
+> nbd_bdev_reset(), but no longer sets GD_NEED_PART_SCAN. With a nonzero
+> max_part this doesn't matter, as nbd_open() sets the bit for a
+> disconnected device and the next open drops the partitions. With
+> max_part=0 nothing sets it, so the partitions of the disconnected device
+> are never removed, even though nbd does not set GENHD_FL_NO_PART and
+> partitions can therefore still be added with BLKPG.
+> 
+> [...]
 
-[ Upstream commit de40645ec9a26fea99bdee4f97b9fc747747ba0b ]
+Applied to for-7.5/block, thanks!
 
-Once an MPTCP socket has received a DATA_FIN, recv() returns the
-remaining data, then EOF. But if the connection was then reset, e.g. by
-an MP_FASTCLOSE, recv() returned an error after the data, e.g. EPIPE,
-instead of EOF as TCP does. A proxy resetting the other connection on
-read errors then dropped the data it still had to forward.
+[1/1] nbd: drop stale partitions on NBD_CLEAR_SOCK
+      commit: 56f24bbe55588523abf8f05a69570a1d6cc2e9b5
 
-As TCP does with a FIN, set SOCK_DONE when processing the DATA_FIN, and
-check it before the socket error in recvmsg(). With an MP_FASTCLOSE, the
-data still in the backlog is moved first, not to miss the DATA_FIN.
-After a fallback, a DATA_FIN is also emulated after a reset: only set
-SOCK_DONE after a FIN, not to hide a reset behind an EOF. This FIN is
-cleared when the first subflow is disconnected: emulate this DATA_FIN
-before scheduling the disconnection, and process it before
-disconnecting.
-
-As with TCP, splice() then returns EOF too, and the error after an
-MP_FASTCLOSE depends on the state reached with the DATA_FIN, e.g. EPIPE
-in CLOSE_WAIT.
-
-This was reported on GitHub, and is validated with new Packetdrill
-tests: data and a DATA_FIN are received, then an MP_FASTCLOSE; and
-after a fallback, data, a FIN and a reset. Without this patch, the
-second read() returned EPIPE in both cases:
-
-  receive_fastclose_after_data_fin.pkt:27: runtime error in read call: Expected result 0 but got -1 with errno 32 (Broken pipe)
-  v1_connect_tcpfallback_fin_reset.pkt:19: runtime error in read call: Expected result 0 but got -1 with errno 32 (Broken pipe)
-
-Note for the backports: the issue with an MP_FASTCLOSE comes from commit
-69800e516e96 ("mptcp: propagate fastclose error"), in v6.1. Before that,
-the modification in mptcp_check_fastclose() is not needed.
-
-Fixes: 15cc10453398 ("mptcp: deliver ssk errors to msk")
-Cc: stable@vger.kernel.org
-Link: https://github.com/multipath-tcp/mptcp_net-next/issues/647
-Reviewed-by: Mat Martineau <martineau@kernel.org>
-Acked-by: Geliang Tang <geliang@kernel.org>
-Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-5-9f03efcb1a17@kernel.org
-Signed-off-by: Paolo Abeni <pabeni@redhat.com>
-[ sashal: Replaced both mptcp_move_skbs(sk) calls with __mptcp_move_skbs(msk). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- net/mptcp/protocol.c | 31 +++++++++++++++++++++++++++++--
- net/mptcp/subflow.c  |  7 ++++---
- 2 files changed, 33 insertions(+), 5 deletions(-)
-
-diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-index 9e8bcfafe4157..3b4a2e2e92101 100644
---- a/net/mptcp/protocol.c
-+++ b/net/mptcp/protocol.c
-@@ -631,6 +631,10 @@ static bool mptcp_check_data_fin(struct sock *sk)
- 		WRITE_ONCE(msk->rcv_data_fin, 0);
- 
- 		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | RCV_SHUTDOWN);
-+		/* on fallback, also emulated after a reset: check for a FIN */
-+		if (!__mptcp_check_fallback(msk) ||
-+		    (msk->first && sock_flag(msk->first, SOCK_DONE)))
-+			sock_set_flag(sk, SOCK_DONE);
- 		smp_mb__before_atomic(); /* SHUTDOWN must be visible first */
- 
- 		switch (sk->sk_state) {
-@@ -833,6 +837,9 @@ static bool __mptcp_subflow_error_report(struct sock *sk, struct sock *ssk)
- 	 * destroy the msk as needed.
- 	 */
- 	ssk_state = inet_sk_state_load(ssk);
-+	/* a FIN received before still leads to EOF, as with TCP */
-+	if (sock_flag(ssk, SOCK_DONE) && mptcp_pending_data_fin(sk, NULL))
-+		sock_set_flag(sk, SOCK_DONE);
- 	if (ssk_state == TCP_CLOSE && !sock_flag(sk, SOCK_DEAD))
- 		inet_sk_state_store(sk, ssk_state);
- 	WRITE_ONCE(sk->sk_err, -err);
-@@ -2271,6 +2278,9 @@ static int mptcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
- 			    signal_pending(current))
- 				break;
- 		} else {
-+			if (sock_flag(sk, SOCK_DONE))
-+				break;
-+
- 			if (sk->sk_err) {
- 				copied = sock_error(sk);
- 				break;
-@@ -2588,6 +2598,8 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
- void mptcp_close_ssk(struct sock *sk, struct sock *ssk,
- 		     struct mptcp_subflow_context *subflow)
- {
-+	struct mptcp_sock *msk = mptcp_sk(sk);
-+
- 	/* The first subflow can already be closed or disconnected */
- 	if (subflow->close_event_done || READ_ONCE(subflow->local_id) < 0)
- 		return;
-@@ -2595,12 +2607,21 @@ void mptcp_close_ssk(struct sock *sk, struct sock *ssk,
- 	subflow->close_event_done = true;
- 
- 	if (sk->sk_state == TCP_ESTABLISHED)
--		mptcp_event(MPTCP_EVENT_SUB_CLOSED, mptcp_sk(sk), ssk, GFP_KERNEL);
-+		mptcp_event(MPTCP_EVENT_SUB_CLOSED, msk, ssk, GFP_KERNEL);
- 
- 	/* subflow aborted before reaching the fully_established status
- 	 * attempt the creation of the next subflow
- 	 */
--	mptcp_pm_subflow_check_next(mptcp_sk(sk), ssk, subflow);
-+	mptcp_pm_subflow_check_next(msk, ssk, subflow);
-+
-+	/* On fallback, the FIN of the first subflow is cleared when it is
-+	 * disconnected: process the DATA_FIN emulated from it before.
-+	 */
-+	if (ssk == msk->first && __mptcp_check_fallback(msk) &&
-+	    READ_ONCE(msk->rcv_data_fin) && !sock_flag(sk, SOCK_DEAD)) {
-+		__mptcp_move_skbs(msk);
-+		mptcp_check_data_fin(sk);
-+	}
- 
- 	__mptcp_close_ssk(sk, ssk, subflow, MPTCP_CF_PUSH);
- }
-@@ -2676,6 +2697,11 @@ static void mptcp_check_fastclose(struct mptcp_sock *msk)
- 	if (likely(!READ_ONCE(msk->rcv_fastclose)))
- 		return;
- 
-+	/* a DATA_FIN received before still leads to EOF, as with TCP */
-+	if (READ_ONCE(msk->rcv_data_fin))
-+		__mptcp_move_skbs(msk);
-+	mptcp_check_data_fin(sk);
-+
- 	mptcp_token_destroy(msk);
- 
- 	mptcp_for_each_subflow_safe(msk, subflow, tmp) {
-@@ -3356,6 +3382,7 @@ static int mptcp_disconnect(struct sock *sk, int flags)
- 	atomic64_set(&msk->rcv_wnd_sent, 0);
- 
- 	WRITE_ONCE(sk->sk_shutdown, 0);
-+	sock_reset_flag(sk, SOCK_DONE);
- 	sk_error_report(sk);
- 	return 0;
- }
-diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
-index 9d60c6689bd53..8c6d793e61220 100644
---- a/net/mptcp/subflow.c
-+++ b/net/mptcp/subflow.c
-@@ -1247,9 +1247,6 @@ static void subflow_sched_work_if_closed(struct mptcp_sock *msk, struct sock *ss
- 	if (!skb_queue_empty(&ssk->sk_receive_queue))
- 		return;
- 
--	if (!test_and_set_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
--		mptcp_schedule_work(sk);
--
- 	/* when the fallback subflow closes the rx side, trigger a 'dummy'
- 	 * ingress data fin, so that the msk state will follow along
- 	 */
-@@ -1257,6 +1254,10 @@ static void subflow_sched_work_if_closed(struct mptcp_sock *msk, struct sock *ss
- 	    msk->first == ssk &&
- 	    mptcp_update_rcv_data_fin(msk, READ_ONCE(msk->ack_seq), true))
- 		mptcp_schedule_work(sk);
-+
-+	/* after the 'dummy' data fin: mptcp_close_ssk() checks it */
-+	if (!test_and_set_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
-+		mptcp_schedule_work(sk);
- }
- 
- static bool mptcp_subflow_fail(struct mptcp_sock *msk, struct sock *ssk)
+Best regards,
 -- 
-2.53.0
+Jens Axboe
+
+
 
