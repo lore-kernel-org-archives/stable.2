@@ -1,104 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493225;
-	b=1he5fRP0QbzVZ6RLwU8Nj+SEhhaZ+280hVQaUJn8Op0s++JF1d4aXaTWQa5DxxYeU4Qz
-	 Hg8rai5k/acE9Kemesgi6scJ4jLcnp28BYyHO5viSo2rZYNj/BMe7WyxAVDedW1qBlU8F
-	 4OY9awU+4M6QhF8oEV9v91TLibPT7EoJ5LNtcgxPpJSEAgSp1v7JP7CjBCGH7M06fJbnp
-	 ShscK5JJh//puTaBT+KuQmn3QYPRHAbgopFWB02lTriisJT+k3JYusaftg9M7q2MGCRF7
-	 9VxSPjmKF5adqeFnoZjJwp9gjXX91N8wMHCY4+FBONO6sKksv9hbCTOR8xYOp+8FjUg==
+	t=1797493245;
+	b=Um5258CHKZzgXlvS/3AGM6qzxsyE5NCYIvJSzayhoMldSKmRUuec9b/eQggCepGSByir
+	 vcQFT6tmP2aIYnXYe+ijHkq2rrvc3YXYI+fsNDdXL/ADHSh0fj7IZKLVm/Yv3ds54O5GR
+	 8v5hVakGYandwVbnxii7mwwcFH9kZ6/vRTB1TeMYh01wyvjq83+5rN+tOGIog9WRoJs7a
+	 dSvQ3EkWptsIBVlNySybvrtSEQchdyNLkRpOOmMfnX71DPUzeOQVlfOxjT2QTdcaME7rN
+	 JqNWw9W2KMuQ6Bm1y9zq08nG3vesUukC/MoMBG88RZqfItnQWu+tu9GuEVXDkFPXdbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493245;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:X-Mailer:Content-Transfer-Encoding;
-	bh=bBec9mQJoTaVX0LpAg9ki9ztXYk+aPhJkvMnLcinZ+U=;
-	b=DoZ7wuxvFqc9UrgKmG+W9aX2gSotKeFXDFCTd9q242ELRGJ6k3/cnw30BQXmRSzPrW9J
-	 INzuAsZsgJQb/vtUJjcexUg8nJe9rtOH9iwYnrGIzKJ+iJZkUM6Jq2gGEAgmPjgfB67/V
-	 de+GDMtpe64vFW93bgIfWfgfMAJwYqL+aYNxvvP1Y+2dMy+Nx+Crqt5EhyvtcGGJ7X2cB
-	 DSYPndylRpzKQrGu8CITRvPewlV4Pi9/mQlw3JDXLpufxWycirH7mt6Fg5sRqKm5Caz8j
-	 V2OVFucHbnhbE/uBfstV0x8C2kEgYttnVzJetH7oeQh6vFoMZKh/8SbeCLwoohsEUKA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 X-Change-ID:X-Mailer:Content-Transfer-Encoding;
+	bh=rv+tKufIQxR0NDTZD/hsQ//laBqMZmDKAH6+5MPNBAI=;
+	b=E4FeiXqZaabUEuxVYpE+J7QTJg4lqUXGKYTleXvvwgMi8drHmU1GTpBNCTmhruVWP8a5
+	 K3gse3MbxM7l/SRECiouuHg1NpEyykrmZJWxgabHY3TMFwbFJDHfcnVfXhb7is7UyDZhh
+	 pAviq4eoOth7LaA+cruCulIRcHHmmPihHBlW7u8pVMRDTrMULRD1DMhD5653R1lKB+2Uy
+	 PM4Lr4sn5gpt1XxGhoF7Mmb3vTkwd/U1raoFQ/xKFw7mmzStQ5dAEtjqENjfQf5R1JoOb
+	 1r7XGs7XfeDQ7XvMxEMW49qXMZ+83kMgmuxXMS3MQPMfzM8QMWfSxNaXTCdKAm4mtrg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3Pto2Fq;
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B3D6f0kE;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FA9606A32C
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:40:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7FA9606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44588606A329
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44588606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g3Pto2Fq
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f52b18e736so3442565ad.0
-        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:40:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B3D6f0kE
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so253131a91.2
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:40:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797493224; x=1798098024; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bBec9mQJoTaVX0LpAg9ki9ztXYk+aPhJkvMnLcinZ+U=;
-        b=g3Pto2Fq00BmJjMTeNOM1nN6o8kY3FtNixvCP2fuafX9p3AnRrs3HdBJKoT1+L7qqS
-         CZ7ILt37DqAwM/AbFk7O6pbBNSLxgEBnrFC18adSu1l+pD1ZbGI4auFvF2X2CYLQWOFm
-         FtT/4YHkc+OdSPREmiyMGpDGBRV11irgsM2ZiM1MW26+1qpwX5sAJiSs0c/o7MPj1/aV
-         PXlXfjCjUypIv4z8yQ/4f2rG/WapCcIsxI0TCBIqdLB4k5WynRI7HMeRdjbTZPZLN9Z7
-         7O2u3rNOfkSiwMM6CtJgzcVVWelGl/j9pwLfufWOjY6InSROWtuUJVnwIbvPsKtHVFAX
-         TR8g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797493224; x=1798098024;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797493244; x=1798098044; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bBec9mQJoTaVX0LpAg9ki9ztXYk+aPhJkvMnLcinZ+U=;
-        b=Ph8xf0xwXsJntakioo/fINQElrkHBw7QcqKofoB8uuIiYePxsV7OqTt5uuunvJ50O+
-         ajfRLxh9zbcWgoJdFhzBLbrLhM9rVOCMzPV4wtju6aC8kHEs3hUIhp/WWZh7uduyTn+k
-         UzlWvtKr9/fTLIF8WYIHf8gPWu9zua75NPWrybN+DlJUMkWoHDKsM0CYu2V/7kUT2Qcf
-         Iyv/idrG9qNjeup1hNJFVF3Mk33Q5XFfVEG/Hq5y4IQFf9I5ccaHXFj7nPFvVxQUhRno
-         JVqiSHub76cqk/rfLhMqqWCFEcXTALbqsuHZL+mVHXic9xRl68rlx6flQOAekLozXQfU
-         R7xQ==
-X-Forwarded-Encrypted: i=1; AL+hErE7gOGtoXgtkirQRwvFLSWZsvg5RTWEwRt7Bv0A0VgqvlEtMN00o2+N5kojKDwHgQtwtS9V7MU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvRK8+YtYVQrNmNKNQRLUTRiRPuVvfQUqQVwnO8ZdVRKIK6cUi
-	rjkYmIoH3aSnPhyIJA2wGVv2GUEt2rtVZU29GxJmC4WaaG/nxYLqKIxw
-X-Gm-Gg: AZFdTZegILqbon1KjUGPyi3HWUo8C0EItNWd9C0pvOvvAt/hjSkO7No+JKc6PxzsxQE
-	fC25cppSJR8FOHcHadNAX++AfWs7OZRuNg78inmHWUh7+cwtlR79kGBsg9OydJqHspZ/CtZYM52
-	RN8W9G2sGQrzyOtut2t3BwqJkKhTXvKQhu/GJMlZFxDPX3+zGNf8nkZOh+biC4H4KrIPCnBrBUz
-	BCClL9K6/cq0LCzy4/mUyWGF46aBFV9wKD7tlBC/54F1ozM54WMmo4xbIS/QAgR2p+EiMbROR7I
-	uoHR/SbribvZrQKz8SOULtl2dlegDyvblibGdDNIv5bauozB8zlCSWqenq5cWiIJW9VmkXm6tX8
-	m6HP/eGxO6SPEEC7NQGdN4wavH3HHGCKDOwRiI8d0/PELmAGWqvvz48xVDbsRR4k/Pvh1IITXMM
-	sk4mQUVG5VqbFDLLBsZxyCGqjm7E/hiIfZFE12Sc8CAgGlJRGSnhJt+6rbW5ViYoNQva96AZ+bb
-	CjaG+NjnZMGS/RmSR8TKnl25SBCbxbhA+F8HZU/Ew/fFkFRDNkjSXhqQKBvSFFMnfXhCLEphtST
-	XgoVetZzRAkPbOG3yL4ugIaEeQZoKKvoFyvtPpLx3TYihFoTErISKqv5auToeAOPaFgaCzJy6Jc
-	49ADaub4oq3xtu2mVmovpS5R+J53sF/UI1UPgqQJL2a8SKmY=
-X-Received: by 2002:a17:903:3248:b0:2f5:1b84:b241 with SMTP id d9443c01a7336-2f548ff24a2mr10167485ad.56.1797493223961;
-        Wed, 16 Dec 2026 23:40:23 -0800 (PST)
+        bh=rv+tKufIQxR0NDTZD/hsQ//laBqMZmDKAH6+5MPNBAI=;
+        b=B3D6f0kEQcjFLuld6lA7pFiXeujTpNZmcXbNZ4T1sodVbW+qJQ25xdjQ2HOJ8gU2J2
+         RYE73qUcDQD1lON5fGScVveORgNYOK1oWPSYPXa5PaQXYBDVgNEdTsH4iCAHgnfmnK1V
+         X3SndfNqMTP2SmiLvXl0NzqdAKuTg0pUoC0xnv4UuA+krCohtDg82MyfdGAMkV2s5kog
+         X7HdryABdfVHgK+gFi68mnZ/muhHDut7Mq87I7Z3q+gbrNaj0l7pJQlTGd36Vx3YxiHg
+         oSWdr4CjIRG2AuGa5/0jWAqWAX/js0cyL7quqzYF8sh1s2CQKJso3AvlMVFCIxBTxGzG
+         MfnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797493244; x=1798098044;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rv+tKufIQxR0NDTZD/hsQ//laBqMZmDKAH6+5MPNBAI=;
+        b=z/Te9Nn2iFFCABDkxUY00Dg5wL6tuYe7JhBohHvbwTrJMA6DT4nCDtfMfPzVRBZSbw
+         mhjqm8IoqWXTReWoC3NmNg3YAJDxsZAhPo/1r4+SwVfh2YFNcoruEcsK5sv//y78n6qh
+         FLx9cRVxfIMC484rbQu1DJyo9WaQnmzu8lZoOZEgMxG+4Iruc/pdS5ECcVgOlVeJkysb
+         9ZUByJh8iLyD4EPsKGtnTCdauvVxBj1v1gzMHpd5ht04a8Uhcr1jcAsRpGq8ZMs00pKd
+         +eHyLa+QFCoGCRyWDVH1UwnYywst7cvLXHJcaytnDE1WOnY2cCWAwm5Leh18KNk1F+Ka
+         kZJw==
+X-Forwarded-Encrypted: i=1; AL+hErEFU55cLzA7X3+DPmiHiq50owLwXgPZDaQRVgKPpN+8Hj5iKEPGsxHDuj4zY/0C4eM2dGetAQM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+EYNKiJvkjiVeEOLD8KrSFA4MqAjPl0ypTx2WK2JGy+H63vdM
+	8Zb36AF+OZrWcxNqcPSYL8S9f/EEieBnd5XdYYnL+hULqDBs5uPAtEGS
+X-Gm-Gg: AZFdTZffrzmKaH9LHXERIhxNkgIzqQxLcA9ajUaB85I/Tf5DMEhIQDbJmRvUbXxs0ZW
+	1xjLFyB7b1Lz3uPg1IayEhUe9VY7UyLKplfAKXXHmszgBofasrGBrvxWTVIvs2/GUHJ3PIv3mxu
+	C0KFtlKC5PgwEja/AuqygP8HVkVv6t1mezJIMgbcpFT+1LXNKDC6gRSB28JDmL4dpTsPjTNOM6q
+	uugCqb5rwVNmltHmc6U7yveI/z216v4vEXKwoX61eNWAmRigPgEQNacsPJIhHIZXA1s8R44no81
+	IRi5UY1E99hA6ygHlpIOOgnzOSAUilQjEovFJXGx8iq/c7270XCA+ikW7sWom8o2sIYHIpI/E0E
+	s3lAdQpsMJMIbaO3/PEGcduQOedg0dLnQaJZWZ0xhfGVMF3eN5ib0CP2bamvYe/32dpZqaw0fgI
+	9oRT3EjKg2FiLAs3wFE0Czf5VMlb1zgnqWFeqiYp/cCQDWoLSTMXUmAo2hpFLjB0MUs+6wda0+U
+	0ddCcodbwZBK8UTsQRyPugVr3k6YSzLwpEQ77v7EOPor56wk+GvQqU70ZErb1lWzcI0flhVixki
+	V5Euu4UqZX+KH9VypqzsHhgSQbaktNenP916ycwNExSQwoDp5SINLh1Ce7jStvaww5+pI3l/G+6
+	RHDZQdGsbrf7O8sG9HEc8cKDQhZiVphFscS6y7lJea/AJzoU=
+X-Received: by 2002:a17:90b:3c44:b0:3b3:9ce9:f747 with SMTP id 98e67ed59e1d1-3b96fe3ad4cmr777789a91.19.1797493244415;
+        Wed, 16 Dec 2026 23:40:44 -0800 (PST)
 Received: from poil-B760M-AORUS-ELITE-AX-DDR4.. ([223.104.132.233])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a56c2fsm73163855ad.31.2026.12.16.23.40.13
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a59e2adsm7269819b3a.48.2026.12.16.23.40.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 23:40:23 -0800 (PST)
+        Wed, 16 Dec 2026 23:40:43 -0800 (PST)
 From: Shengqiang Zeng <poilandgginchi@gmail.com>
-To: Drew Fustini <fustini@kernel.org>,
-	Guo Ren <guoren@kernel.org>,
-	Fu Wei <wefu@redhat.com>,
-	Michal Wilczynski <m.wilczynski@samsung.com>,
-	=?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Benno Lossin <lossin@kernel.org>,
+To: FUJITA Tomonori <fujita.tomonori@gmail.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Andrew Lunn <andrew@lunn.ch>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>,
 	Gary Guo <gary@garyguo.net>,
-	Elle Rhumsaa <elle@weathered-steel.dev>
-Cc: linux-riscv@lists.infradead.org,
-	linux-pwm@vger.kernel.org,
+	=?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>
+Cc: netdev@vger.kernel.org,
 	rust-for-linux@vger.kernel.org,
+	llvm@lists.linux.dev,
 	stable@vger.kernel.org
-Subject: [PATCH 2/2] pwm: th1520: choose polarity from rounded cycle counts
-Date: Thu, 17 Dec 2026 15:39:45 +0800
-Message-ID: <20261217-batch4-work-v1-2-aace55174d80@gmail.com>
+Subject: [PATCH] net: phy: qt2025: request firmware before starting the MCU
+Date: Thu, 17 Dec 2026 15:40:28 +0800
+Message-ID: <20261217-batch4-work-v1-1-c79d6dcf4262@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217-batch4-work-v1-0-aace55174d80@gmail.com>
-References: <20261217-batch4-work-v1-0-aace55174d80@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,53 +123,68 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261217-batch4-work-978e25cf7392
 X-Mailer: b4 0.15.2
 Content-Transfer-Encoding: 8bit
 
-For a 3000 ns period, 1500 ns duty and 1500 ns offset at 1 MHz, selecting
-inverted polarity from the requested nanoseconds produces a 2000 ns
-offset after rounding. The callback returns status zero even though the
-offset grew. A duty shorter than one clock cycle can also produce an
-offset equal to the period, which is an invalid waveform.
+probe() starts the 8051 boot ROM before requesting and checking the
+firmware image. A missing image or an image larger than the 24 KiB program
+memory therefore leaves the micro-controller running after probe fails.
 
-Select inverted polarity only when the rounded duty and offset cycles
-reach the rounded period. Otherwise use an offset of zero so that the
-reported offset remains within the requested value.
+Request and validate the image before the first register write. The
+successful initialization sequence is unchanged, while these firmware
+errors leave the hardware untouched.
 
-Fixes: e03724aac758 ("pwm: Add Rust driver for T-HEAD TH1520 SoC")
+Fixes: fd3eaad826da ("net: phy: add Applied Micro QT2025 PHY driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
 ---
- drivers/pwm/pwm_th1520.rs | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Build-tested on x86_64 with COMPILE_TEST, LLVM=1 and CLIPPY=1 for
+rust/kernel.o and drivers/net/phy/qt2025.o. A source-order check
+confirmed that firmware requests and size validation precede the first
+MDIO write. The exported patch email passes git am --whitespace=error
+on a clean v7.4-rc5 base.
+---
+ drivers/net/phy/qt2025.rs | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/pwm/pwm_th1520.rs b/drivers/pwm/pwm_th1520.rs
-index 1c05df338e43..3ea0c2e6e578 100644
---- a/drivers/pwm/pwm_th1520.rs
-+++ b/drivers/pwm/pwm_th1520.rs
-@@ -139,12 +139,18 @@ fn round_waveform_tohw(
+diff --git a/drivers/net/phy/qt2025.rs b/drivers/net/phy/qt2025.rs
+index 470d89a0ac00..8bee36c31f87 100644
+--- a/drivers/net/phy/qt2025.rs
++++ b/drivers/net/phy/qt2025.rs
+@@ -48,6 +48,14 @@ fn probe(dev: &mut phy::Device) -> Result<()> {
+             return Err(code::ENODEV);
          }
  
-         let mut duty_cycles = ns_to_cycles(wf.duty_length_ns, rate_hz).min(u64::from(u32::MAX));
-+        let offset_cycles = ns_to_cycles(wf.duty_offset_ns, rate_hz).min(u64::from(u32::MAX));
++        // Request the firmware before touching the micro-controller. If the image is
++        // missing or too large, probe fails without leaving the 8051 running from its
++        // boot ROM with an incomplete configuration.
++        let fw = Firmware::request(c"qt2025-2.0.3.3.fw", dev.as_ref())?;
++        if fw.data().len() > SZ_16K + SZ_8K {
++            return Err(code::EFBIG);
++        }
++
+         // `MICRO_RESETN`: hold the micro-controller in reset while configuring.
+         dev.write(C45::new(Mmd::PMAPMD, 0xc300), 0x0000)?;
+         // `SREFCLK_FREQ`: configure clock frequency of the micro-controller.
+@@ -70,11 +78,6 @@ fn probe(dev: &mut phy::Device) -> Result<()> {
+         // The micro-controller will start running from the boot ROM.
+         dev.write(C45::new(Mmd::PCS, 0xe854), 0x00c0)?;
  
-         let mut ctrl_val = TH1520_PWM_CONTINUOUS_MODE;
- 
--        let is_inversed = wf.duty_length_ns > 0
--            && wf.duty_offset_ns > 0
--            && wf.duty_offset_ns >= wf.period_length_ns.saturating_sub(wf.duty_length_ns);
-+        // Select the hardware polarity from the rounded cycle counts, not from
-+        // the requested nanoseconds: truncation during the conversion can make
-+        // `duty_cycles + offset_cycles < period_cycles` even when
-+        // `duty_length_ns + duty_offset_ns >= period_length_ns`. Choosing
-+        // inverted polarity in that case would round the reported offset up
-+        // above the requested value, violating the PWM rounding contract.
-+        let is_inversed =
-+            duty_cycles > 0 && offset_cycles > 0 && duty_cycles + offset_cycles >= period_cycles;
-         if is_inversed {
-             duty_cycles = period_cycles - duty_cycles;
-         } else {
+-        let fw = Firmware::request(c"qt2025-2.0.3.3.fw", dev.as_ref())?;
+-        if fw.data().len() > SZ_16K + SZ_8K {
+-            return Err(code::EFBIG);
+-        }
+-
+         // The 24kB of program memory space is accessible by MDIO.
+         // The first 16kB of memory is located in the address range 3.8000h - 3.BFFFh.
+         // The next 8kB of memory is located at 4.8000h - 4.9FFFh.
 
--- 
-2.43.0
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261217-batch4-work-978e25cf7392
+
+Best regards,
+--  
+Shengqiang Zeng <poilandgginchi@gmail.com>
 
