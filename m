@@ -1,68 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797508444;
-	b=Idofi7ojg/NiIQ0YryXf3luRykcoqOIpPBLvmfkG5pVZocTOdvdtVi2vVNW9kPfJgD01
-	 X7c8oiiM23nG6VlCyZpC0jLiWSlNEjnjn+90xRnnA4aihvoI/sYkXXj2mrFHLwCgDRsBT
-	 ZbFj/db8dUayVUG8CilaHEzKzi2N3/kA9R7U0fS9o7zmFka12XB0KiLhFJKn6XbPAiTAc
-	 khmVuOoDco6d9OAq98gC2U7Q2JXu/Gb6kirNnV2RP+pbkCse9GRkWlLkhktqQbh/oZZya
-	 ZM30HnMcnDemNv984n+aTosWT63BXB5Ps+fVktoES3WnX5cCMpf4JdxYiChstiNS46w==
+	t=1797508572;
+	b=USFqSb28YdJbxQ6Ojc20dBNz+kkEYjArdQlLJ0PFHkh+c6zkAxd5Tj74oH8wF/+XHiXN
+	 VeElZ6aLAMPGU+UKk63MPRqoUsK1pipk/bCfow12n7nXODJsWFb7mFI4YXrE60+CWPOx9
+	 jTStSt5ZEl5O7KOQv0yjiMEivfhlYa6aPNKvfjP8EQKCnFEbRPbOvtdMX2nliqPNRix+b
+	 QmQwVBzB/j73J+Ov06HS+lviLjf+AgH5cPiddGQsjFlrMAZOHyCT82SR+12eYw4mfWHwi
+	 v5GgKCEdY7cdksJP9HFce6DCOmxpAwevjXvNAcpXX9Pt42rdZxexHVz4uxEdS2r7gXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797508444;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=mUMt0LdMv647WY6XrkiwrYIdcbXYk2Gs4jUycvqml3s=;
-	b=Eh2X1yx4jHh55VvlbsJy1Hjd8r3bL4W4trkJVVkOMOf8FaD61BB4Jf5TPAuqc/jAa8+J
-	 +GeZy+1WB0AxrlBLE0TJH+b1HoQGafS8gaSprPcKfW2kyPvzRSuCDKGzVG+wl/MCUeB/y
-	 k6bCJuXqvoMbDB7JZslGHWQZ6H8K9yac6pbISslhXFMFKtg9SVCKw1fB/+0uS17BEJbi/
-	 k94GO1RzrBWCVSL0OOQJAYVFpoC6qRMJ7XYazJGnLXtkDR0kYVrsMYRbi5Va5wnNEE+gD
-	 EgAXo6NubkqHvYLvBBstoBGmpDn9FL9dyXSYeZGAPDIInj/HmI52FwxcWNJ4T9x4/sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797508572;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=nP7bbD1Cx/V7uy/+058wyNBTkIPSN74WOgGEqMBZfZg=;
+	b=NYkb5KQtlFRtqE2zmckLU5QD5qRNz/aJ0RzH0aesV/WBdjQ9CYH9bmWVFcDwxuOgEl22
+	 RS7uhTKw/ajvi26U9L4SKa2Ffwf8rhU9Q8HSzESPOwqit2lI3eCjkpLQBoU6OIzqdxKEM
+	 Nl2kdskJhE7B92l/nCcUbUvx1VKPkZQulb5r4cfGv1D2ExTprry8CioMdGQa3dK5mS6A1
+	 kJIwxU+cI8ke/FDYZZWEd+45bZrwOn66H3RjCRRi2GpY4A+EEFJE+3vrPb9r/sJ90eI07
+	 pnJ4Aivy+rdFDEL00eZiU3ziVpJYg2YZfR1SjAz4r4M8K1kevYmhuZApY1HLGz2t5xA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jM8ZM0Zn;
-	arc=none smtp.remote-ip=198.175.65.21
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=IgGfg99m;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="SrGByF/A";
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D57F606A31D;
-	Thu, 17 Dec 2026 11:54:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D57F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD2F606A329
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:56:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCD2F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jM8ZM0Zn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797508443; x=1829044443;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=mUMt0LdMv647WY6XrkiwrYIdcbXYk2Gs4jUycvqml3s=;
-  b=jM8ZM0ZnZL0LuiSXb0llIRDHvbBw9vjhj8lv8DSF4oSyNRSTumDQEvxR
-   ASERoiAdSA805H/k0Mus3QUYclF5N5QQnbuda57vpgkKO7vakYMiEvV32
-   6+jvUgaMTbQNJGAvj9zVCzdVpD0Wi6f7AsRDhEWYpgcFny35byYhuIU4v
-   2B/lEpvY8FnnRWAzBxJ/8jjRi/tfC5dfo3NtkEUtHWtn8jTExJsIRCwne
-   ZoSoOOj27Ef2A58C6aoTR98NHX+LIFbV8MRA1ayRgQElYDU2OyOWFZVtS
-   PqjlUTWBfff68CykYMhAcgrPdtaE6l+XyDzjLdlx8EX6ncwgnp2k/Kbo4
-   A==;
-X-CSE-ConnectionGUID: InUIpvCNSFm6/V6rM5fg7w==
-X-CSE-MsgGUID: G9YAbyUtQyaVdiQGucHJjg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6764209"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6764209"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 03:54:03 -0800
-X-CSE-ConnectionGUID: NDEhbQuzS0u1oL4CuE1i8w==
-X-CSE-MsgGUID: V5CUJJXpSGSFP7u2xo/Niw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17711381"
-Received: from slindbla-desk.ger.corp.intel.com (HELO [10.245.245.185]) ([10.245.245.185])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 03:54:00 -0800
-Message-ID: <c274b1ad-246a-4131-a483-7f7e53454cfd@linux.intel.com>
-Date: Thu, 17 Dec 2026 13:53:57 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=IgGfg99m;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=SrGByF/A
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfout.stl.internal (Postfix) with ESMTP id 2AD2A1D00118
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 06:56:11 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-06.internal (MEProxy); Thu, 17 Dec 2026 06:56:11 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797508570;
+	 x=1797594970; bh=nP7bbD1Cx/V7uy/+058wyNBTkIPSN74WOgGEqMBZfZg=; b=
+	IgGfg99mE0Fue2EbCAVBe5WHg0JI1ulzggV8YwMU+k+DEn4UcXgpTVC0uD06umcv
+	5OgUEnageY9tXWckjFq9oKpp3Qqzv8BRSA3ZcjseieuPAnA8bMvjmsBGQ6u/2mtx
+	rJvhfBA+ylXyLK5hgBPswiZWDfsaRAaqQhtFUwJpZvMsvrciZNB0jpwpNKsV7SkR
+	EYM1S3NPEkZOxoCS8uob6VeXMGxGwlUvg/nC+bLB4NmAp/8Zbyxcy2eQ3Iwvd597
+	vR45eJzLaDIenb3Q/a7bFbCcOjGhkzO7LKQJlsDV9cvkNRkkdPWPb6jQ3J3oeQEH
+	UeCmFgw3gt8fF0qlxLMevA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797508570; x=
+	1797594970; bh=nP7bbD1Cx/V7uy/+058wyNBTkIPSN74WOgGEqMBZfZg=; b=S
+	rGByF/AbHOXvLP8DwjsKmEpVE2d7uBq3oI/8/4l5aMuMQmHcww+vrws1/PXUBDFz
+	nfwqF6ZqHTnPl21FZoZ8phAvnAMeVHX5s6Y5gd8dgZcrVXwO2Un0nECwX2w6oH9J
+	1xB7vc5O9VADKi9f7ZRxgpyFzdO+jJnKrWIfwrdF5a8imwJPTNCeCPQ9LJemg6uI
+	MPyMVk69PvH0/uapPzoHM7diwY1sxRrwKDRdq26M2cWQZO8Nf/lNJ3+vVjny90HR
+	XpKqGJ2cDrg0mEk8m08ADe1M7SauB7O+gF6Muzypnrx5EBwHmcAGzNZpraFDgyRr
+	3ZlFYvJl1C3I7qJGDF2wQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797508570; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Oa/z65eDBczLh3La0anirCdnjTlRjOAoXZfFamcxt/JFtVp
+	ECooKn+glFQzeyhy47P6JEuQd2Qf4Ufl8TJ5x7zVdqLlUCnMh472eHN/UnVeMtJH
+	yqxRKk3VcdVSqfTRI1p1odAM9JKs4+MTIkV+LDYYAzOLqjEFyoexogD4XsKycAho
+	Kb1zgWIsrR7ypjEAaR7kcFWOmKiRLTPRu2ZLbt6Vqr02NzMQNhDrfAJyeKqAohCN
+	EohnTGREmv+d++ofYRVvjcB8VjheDmf0HN52hQSeAMHr8v5C3W18K3pjUbRneE7J
+	wiMAl4ALpzZp5qbyPCzAFqL8Rulapaoi3AvQjdw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:zRNuCoXNblPzTOPJ83LfIU6J1UNrK6g3aEGc7Ddw5vM=:JHXqaEiNAomD0TwdvnQNNToqUFv54rEatg0+6o2fuSg=;
+X-ME-Sender: <xms:2s0ja85V9mNRky6LBKUr6ZRyYIDyTrXuZVnJ1ZmAZ0IY1ul_8pp0sA>
+    <xme:2s0ja5zr5HpC3OqhrbNtiqZ5f3VWX3R9vKqGhS-GU2LshVTYs6VvKhKvgPlasFTQg
+    GxiW01KSkofaZRq4YfmYelsme-pmCW66a6hqoVy4QqNMs9wZR_KOqHn>
+X-ME-Received: <xmr:2s0ja29gCoSpebP1ow_1g69eWzxBfa2EwFymMk36Fhh44UYL9XVPIEds6ukHumD_ZfKGWf7Lw2P9ucU94KGzxPzDDgjsq2hP>
+X-ME-Proxy-Cause: dmFkZTE6D5Ci8KJq2mEXFQsrHz0wvVpPdKAwNFYo6ucaFuMnIbKiDItxJQLS6H/NaVZ2s3
+    aHYvVY8wnnBydYcuwpVDWE61BXPf29rIB6KBIPbUWEJd6X/zegyjCUjLTx22mwkzVuwJO5
+    ljkxqcHaE/Cf0wX0cKn4mt35X8YDOJuSe589vw8alWJmYy91/7eruPKU+vxgaL6HppyowV
+    lecWcdipxqH366DaWrqKjolvTBjpI4ihfsE7mL4IBytGVd++FtSpLVB1+LvuhbWI9Tfouh
+    V9hnXjc3WGdirFttSVgux38cvuRdLnYfqdkHEvZZQA1y8HQvEj4DKK7tgytqatZ2wsBmi0
+    tEu14z0xBuRyJizPS458+fvM0VFUoV4nP3kgEebVKskXVZlzwXzYU4AeQiKzeCGV7hR0v8
+    nId44nyKCM3OALqbtZOa0IEUc4IGfUZdc4mPKkCxSjxXEk6xpe4GVEe7HcC6FGFyUYrlJd
+    p2cZo5XUFRezrLPqpVRJSpVcQe8wVRfEmM6qnmZjRqpSzpwOF0wEYbr4sZh3IoblDZxk0o
+    2zthiNoBnintwgjClAE7QTD5t6/RUn6ivo2jEEJgXLRK86+arcYdUTPV0XkjcQojHiH8oh
+    QULZ2Pmjae5AuggEuJVQoL1guVhMK1dnT0oypdRXVIOE1aGwX7fqaepdfAcQ
+X-ME-Proxy: <xmx:2s0ja1Gz1QYH9Y6sPnfC7wSyh9RYQjEmmiYAkvP2iBMmNVL80WXp4w>
+    <xmx:2s0ja4DYL_DaIv-ML8tBituThl_9Sd8X-HQZFi7Mn50shtPPJD1b-A>
+    <xmx:2s0jaxnFPZeQyogxJHxL9lZm9t9fW7rj4x8f4GDrPHnRAVhxJKX8jg>
+    <xmx:2s0jazSDN08q5ENU9jj-4elV0vAN_mmUwhDmU7d-OkErWoBhXLeKRg>
+    <xmx:2s0jayN6TA5V_6eq11GpuUcQ5PwspQHQ4HXbvgTZ1h1Eda3pTLCbjkzt>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 06:56:07 -0500 (EST)
+Message-ID: <8126cd94-61af-4316-9e7c-2c65df4a0427@pobox.com>
+Date: Thu, 17 Dec 2026 03:56:06 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -73,40 +120,67 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Revert "usb: pci-quirks: always assert xHCI OS ownership"
-To: Mario Limonciello <mario.limonciello@amd.com>,
- Mathias Nyman <mathias.nyman@intel.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, Augusto Caringi <acaringi@redhat.com>,
- rishabh.jain1198@gmail.com, McKenna Fan <blue_sun@tuta.io>,
- Quinn Schive <quinnschive@hotmail.com>, Bruno Filipe <bmilreu@gmail.com>,
- Maciej Zonski <me@zonni.pl>, stable@vger.kernel.org,
- Philipp Plocke <philipp.plocke@delta4.net>
-References: <20261215-usb-xhci-handoff-smi-v1-1-3588c433ee8f@amd.com>
+Subject: Re: [PATCH 6.18 000/986] 6.18.69-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: stable@vger.kernel.org, patches@lists.linux.dev,
+ linux-kernel@vger.kernel.org, torvalds@linux-foundation.org,
+ akpm@linux-foundation.org, linux@roeck-us.net, shuah@kernel.org,
+ patches@kernelci.org, lkft-triage@lists.linaro.org, pavel@nabladev.com,
+ jonathanh@nvidia.com, f.fainelli@gmail.com, sudipm.mukherjee@gmail.com,
+ rwarsow@gmx.de, conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261216145329.350441726@linuxfoundation.org>
+ <74409a87-4fdf-4645-adde-b13eec303c85@pobox.com>
+ <2026121702-puzzling-chomp-e48c@gregkh>
+ <2026121733-nacho-mandatory-5b87@gregkh>
 Content-Language: en-US
-From: Mathias Nyman <mathias.nyman@linux.intel.com>
-In-Reply-To: <20261215-usb-xhci-handoff-smi-v1-1-3588c433ee8f@amd.com>
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <2026121733-nacho-mandatory-5b87@gregkh>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/15/26 17:57, Mario Limonciello wrote:
-> This has caused some unexplainable cases that the system warm
-> resets from S5.
+On 12/17/26 2:29 AM, Greg Kroah-Hartman wrote:
+> On Thu, Dec 17, 2026 at 11:10:13AM +0100, Greg Kroah-Hartman wrote:
+>> On Thu, Dec 17, 2026 at 01:34:32AM -0800, Barry K. Nathan wrote:
+>>> On 12/16/26 6:37 AM, Greg Kroah-Hartman wrote:
+>>>> This is the start of the stable review cycle for the 6.18.69 release.
+>>>> There are 986 patches in this series, all will be posted as a response
+>>>> to this one.  If anyone has any issues with these being applied, please
+>>>> let me know.
+>>>>
+>>>> Responses should be made by Fri, 18 Dec 2026 14:51:43 +0000.
+>>>> Anything received after that time might be too late.
+>>>>
+>>>> The whole patch series can be found in one patch at:
+>>>> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.18.69-rc1.gz
+>>>> or in the git tree and branch at:
+>>>> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.18.y
+>>>> and the diffstat can be found below.
+>>>>
+>>>> thanks,
+>>>>
+>>>> greg k-h
+>>>
+>>> Unfortunately, a change in stable-queue after 6.18.69-rc1 introduced
+>>> a build failure (I tested stable-queue as of commit
+>>> ac050406152a1e564a64355d3430e2aba612d01f, "6.1-stable patches"):
+>>>
+>>> drivers/usb/host/xhci-hub.c: In function ‘xhci_get_port_status’:
+>>> drivers/usb/host/xhci-hub.c:1193:15: error: ‘portsc’ undeclared (first use in this function); did you mean ‘port’?
+>>>   1193 |         if (!(portsc & PORT_RESET)) {
+>>>        |               ^~~~~~
+>>>        |               port
+>>> drivers/usb/host/xhci-hub.c:1193:15: note: each undeclared identifier is reported only once for each function it appears in
+>>>
+>>> Reverting "xhci: keep port link_inactive and connected flags in sync when
+>>> polled" fixes the build error for me.
+>>
+>> Ick, you are right.  Let me go revisit these xhci patches...
 > 
-> This reverts commit 5550405351199fe78f4a3cd606c07f5ad7220e1b.
+> Ok, should all be fixed up now, thanks for pointing this out.
 > 
-> Cc: stable@vger.kernel.org
-> Reported-by: Philipp Plocke <philipp.plocke@delta4.net>
-> Closes: https://lore.kernel.org/linux-usb/323f7fe3-6fbf-45ed-8665-313753e45dd6@delta4.net/
-> Reported-by: Augusto Caringi <acaringi@redhat.com>
-> Closes: https://bugzilla.redhat.com/show_bug.cgi?id=2596433
-> Tested-by: Philipp Plocke <philipp.plocke@delta4.net>
-> Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+> greg k-h
 
-Acked-by: Mathias Nyman <mathias.nyman@linux.intel.com>
-
-Root cause still unclear after several attempts to figure it out.
-Better to revert it, and debug it with more time.
-
-Thanks
-Mathias
+Yes, this fixed the build. Thanks!
+-- 
+-Barry K. Nathan  <barryn@pobox.com>
