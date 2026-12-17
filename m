@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513511;
-	b=Cra1CPchRD1o4WtnX50/LFXnvyAQHHLV1lqSocTCVrxwpmNfyuuAGzbaqKvy2mjy46uO
-	 HXCIrBCnJOWBNFeFvSj9i7toKaLusXck8oRFxGTbuTTCUJxeVkSrlUQ4s7s2IgCpp/3s8
-	 o95LEqkAO4w2VjT8fgmdEI9E/OofBISHI/jcD0JcA4E3s3XLxpojP8zJcsf1/z5haDgEc
-	 u4VKuAsxnmOHI5WPS63B8YGVQ6MATugw70cWvHU1o/I3mWXBe7s4Z7VarqO01MLdNuUVv
-	 E8hyFiqKY0dkAUl8x14ftY0TpCazWHmTrAHzW+UsTNX4ITbGcMJEukF2cZY37e1J6qA==
+	t=1797513544;
+	b=UXKGsWvhdtXac0uPjlMCH+lgPAF54s45RBQiDwNc+K9Fn5JdYC3A2FB7jQxusT17hYRN
+	 4SBIZC6z27bLNIRUsjSkLLTypcgtPaomSW6873RqJh8sfETL/QNVRPOf7QnmqdvSi4YEL
+	 xCGjuvekQ1dM2jn/Zlux/5iSEy+caa0PxvKO9jfRlR4KH6RkXJ5vE/GTdPiQde+rMWQ3M
+	 r1oP4xWe7e7JcJUD9tYM7JMY5kmKcQQCjCU7nlLb21XduQEZq9bdmO5wdXKRSZ4aUawPT
+	 ACwqXD4UpsJebYud+/1i2qBReeq5OIge4GdO5DZYZDkuBaD/sBmE7ZWZYgcsZAENC8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513511;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513544;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9FM3NGozvnGsj9SzKYSrAzdz/vb8aNxAr1yV6RRvtSQ=;
-	b=EhmZ7WhAE2q1VyOhvIoslo2+8/I33r8F0JVXzADsPi0YKCLGRujKrIuBVeujX9E+/krn
-	 cI1XVTnlUk0Ctt4pWCw33qy2ixRKbR3GuCZ9j9v/aGp9g5p6FNppVenMN1Wurvj5qQ45E
-	 JcMWFqweDsLXSfLKwX0xrEj+/XYHC1Jqs2DEPHv52yAfj7FLRA0IjksrTx2PGFwh5rgbD
-	 +xe8RMM26i7AbYvQVJCfwo6Q4GnUnmkCrzJaX0TCjvsJ2Tg9YQtjkKGeyo6BzCba3opSq
-	 B23iFMMWbGcG/kE6lqh8qdpcGT1Rk9mGIkHBxqTDT0q2ZgD7LqQnzO9rYTmCUPw9ZEg==
+	bh=VaqTPQ+bNsu92opZrqvqHmlxjIQPsPkrE31aaIA5898=;
+	b=IHlk/IMN2rEM5Q2kFGftLamON1Jg/U3qxMNHMyMjs6/3wH6TD1EeBLfes4kwtMI+tRHg
+	 rCM6ZLJvCMoxWBglFKJDtq4ymks9wA4NhTaV60RH3/DoymUq0ojtdELUm/6zjp6i31/Nt
+	 YfJV0UeouaZna4Y3AMb5iPK5JzRxKQ2fIIXLUYK5+dy6RCOe2Hs22UjjmhsVFZ0U5quYP
+	 b891tYD61uYfgEaqBdZvPGYNU4PvZxHEMAWlZqnxEpoqGSEQ6t/BOfG9k/Cik4s9OxZHN
+	 ONbccAY7iFXF/t6ySlbHJQcKevdBxDIl12dMztFDCxqb36lmrPEtdm+rZbCt4UUwA2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmXILe9O;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chlGMJum;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED169606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:18:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2600A606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:19:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UmXILe9O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C8351F01564;
-	Thu, 17 Dec 2026 13:18:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chlGMJum
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 504BB1F01564;
+	Thu, 17 Dec 2026 13:19:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797513510;
-	bh=9FM3NGozvnGsj9SzKYSrAzdz/vb8aNxAr1yV6RRvtSQ=;
+	s=k20260515; t=1797513543;
+	bh=VaqTPQ+bNsu92opZrqvqHmlxjIQPsPkrE31aaIA5898=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UmXILe9O3ah/EMEtxG7rTXBNbUAUTPeQI4Cd7EhdP1ckJvqsk0q62J9ez+oV+7D20
-	 4hF2rMqPWABj/Kllr5IF5H6f3vuCvvr/po3K4gdEeswT73r6cXCAccC+p+MlvU/RGE
-	 ho1eRIBDkRSGYEmxGmkWUALa2EXPfiT48jrDRA6D9DFhmzcuBNEik9P5Mvsk6xcz3h
-	 G5NDLa1qwfFtTvaMfEtkqKx3AWC96l57ii0wDEyXeao4SyNLDsl4EwXNNiCKjaH4/P
-	 Kux+ZFV5LonlUcTpc+ip63lf6w2n9QT5XT+uejqBxmuYERNFI5PhvAtEOWauZ1MHlG
-	 cgrwLm9dKeqhQ==
+	b=chlGMJum4vot45LE3qQBsIZ3XnwjPDgCtHusxa6nVYrXBDPIvI5qO0/K+qlDr+WVF
+	 PjnrQ4esEjMSmd02SI+p/EPZMeGZN2eF/+/9DTEHz2ZjmD0NGKtTvKwS5UXW9Jdl9i
+	 +IUEcmzViijud912QHylKypcWno9RZ0iB8apA1VtXN3n0E6XpNLLC9P6AkVsemppkj
+	 3sAzvDfssLnJ9P/EsjfMag4vw8wG4imJUuBeOxF59549PFb+TKHl1qom+xTcRtoHYc
+	 S3gtaanMozWLFR74wUH4jxvCo+h8W02XEiskOpo87ZRuBk5//2ww713O0mH5fhYLPY
+	 CkemIjQZraDGA==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Aibing Chen <chenaibing@cmss.chinamobile.com>,
-	kernel test robot <lkp@intel.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 2/2] Input: ili210x - widen the firmware address types
-Date: Thu, 17 Dec 2026 08:18:28 -0500
-Message-ID: <20261217131739.2748302-2-sashal@kernel.org>
+Subject: [PATCH 6.1.y 1/2] Input: goodix - switch to using cleanup functions in firmware code
+Date: Thu, 17 Dec 2026 08:19:01 -0500
+Message-ID: <20261217131849.2756994-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217131739.2748302-1-sashal@kernel.org>
-References: <2026121624-pushiness-edginess-33ff@gregkh>
- <20261217131739.2748302-1-sashal@kernel.org>
+In-Reply-To: <2026121659-cabbage-fedora-0dce@gregkh>
+References: <2026121659-cabbage-fedora-0dce@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,97 +60,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-[ Upstream commit 08de403f0d57428e749f04ccaf08aa4c1ad8ffbf ]
+[ Upstream commit 777f5b42f895a1c3693ec4968023d02722acdd7c ]
 
-The firmware write command carries a 3-byte address, but the address
-variables are all u16, so an address of 0x10000 is truncated to 0.  The
-firmware blob validation explicitly allows the last block to end at
-SZ_64K, so df_end can reach 0x10000 and the dataflash area is then never
-written.
+Start using __free(firmware) to simplify the code and error handling.
 
-Widen end, start, fw_addr, ac_end and df_end to u32, from the ihex parser
-down to ili210x_firmware_update(), so that the full 3-byte address range
-reaches the command.  Use put_unaligned_be24() for the address and for
-the CRC instead of the open-coded byte shifts; the CRC is 16 bit, so its
-upper byte is the constant zero.
-
-Reported-by: kernel test robot <lkp@intel.com>
-Closes: https://lore.kernel.org/all/202112071130.VjoibOrG-lkp@intel.com/
-Fixes: c6ac8f0b4ca9 ("Input: ili210x - add ili251x firmware update support")
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
-Link: https://patch.msgid.link/20261201035212.105-1-chenaibing@cmss.chinamobile.com
-Cc: stable@vger.kernel.org
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-[ sashal: Omitted the signature change for the missing ili210x_firmware_update() wrapper. ]
+Stable-dep-of: a74c1c7406d0 ("Input: goodix - sync the irq controller while starting firmware")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/input/touchscreen/ili210x.c | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ drivers/input/touchscreen/goodix_fwupload.c | 29 +++++++++++----------
+ 1 file changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/input/touchscreen/ili210x.c b/drivers/input/touchscreen/ili210x.c
-index 264eee3e61d0a..8d21eb34b12db 100644
---- a/drivers/input/touchscreen/ili210x.c
-+++ b/drivers/input/touchscreen/ili210x.c
-@@ -583,7 +583,7 @@ static ssize_t ili210x_calibrate(struct device *dev,
- static DEVICE_ATTR(calibrate, S_IWUSR, NULL, ili210x_calibrate);
+diff --git a/drivers/input/touchscreen/goodix_fwupload.c b/drivers/input/touchscreen/goodix_fwupload.c
+index 3c33e29c7c927..888da7538c065 100644
+--- a/drivers/input/touchscreen/goodix_fwupload.c
++++ b/drivers/input/touchscreen/goodix_fwupload.c
+@@ -188,13 +188,13 @@ static int goodix_start_firmware(struct i2c_client *client)
  
- static const u8 *ili251x_firmware_to_buffer(const struct firmware *fw,
--					    u16 *ac_end, u16 *df_end)
-+					    u32 *ac_end, u32 *df_end)
+ static int goodix_firmware_upload(struct goodix_ts_data *ts)
  {
- 	const struct ihex_binrec *rec;
- 	u32 fw_addr, fw_last_addr = 0;
-@@ -684,14 +684,14 @@ static int ili251x_firmware_busy(struct i2c_client *client)
- }
- 
- static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
--					u16 start, u16 end, u8 dataflash)
-+					u32 start, u32 end, u8 dataflash)
- {
- 	struct i2c_client *client = to_i2c_client(dev);
- 	struct ili210x *priv = i2c_get_clientdata(client);
- 	u8 cmd_crc = REG_READ_DATA_CRC;
- 	u8 crcrb[4] = { 0 };
- 	u8 fw_data[33];
--	u16 fw_addr;
-+	u32 fw_addr;
+-	const struct firmware *fw;
+ 	char fw_name[64];
+ 	const u8 *data;
  	int error;
  
- 	/*
-@@ -704,10 +704,11 @@ static int ili251x_firmware_write_to_ic(struct device *dev, const u8 *fwbuf,
- 	/* Unlock write to either AC (application) or DF (dataflash) area */
- 	u8 cmd_wr[10] = {
- 		REG_WRITE_ENABLE, 0x5a, 0xa5, dataflash,
--		(end >> 16) & 0xff, (end >> 8) & 0xff, end & 0xff,
--		(crc >> 16) & 0xff, (crc >> 8) & 0xff, crc & 0xff
- 	};
+ 	snprintf(fw_name, sizeof(fw_name), "goodix/%s", ts->firmware_name);
  
-+	put_unaligned_be24(end, &cmd_wr[4]);
-+	put_unaligned_be24(crc, &cmd_wr[7]);
++	const struct firmware *fw __free(firmware) = NULL;
+ 	error = request_firmware(&fw, fw_name, &ts->client->dev);
+ 	if (error) {
+ 		dev_err(&ts->client->dev, "Firmware request error %d\n", error);
+@@ -203,60 +203,61 @@ static int goodix_firmware_upload(struct goodix_ts_data *ts)
+ 
+ 	error = goodix_firmware_verify(&ts->client->dev, fw);
+ 	if (error)
+-		goto release;
++		return error;
+ 
+ 	error = goodix_reset_no_int_sync(ts);
+ 	if (error)
+-		goto release;
++		return error;
+ 
+ 	error = goodix_enter_upload_mode(ts->client);
+ 	if (error)
+-		goto release;
++		return error;
+ 
+ 	/* Select SRAM bank 0 and upload section 1 & 2 */
+ 	error = goodix_i2c_write_u8(ts->client,
+ 				    GOODIX_REG_MISCTL_SRAM_BANK, 0x00);
+ 	if (error)
+-		goto release;
++		return error;
+ 
+ 	data = fw->data + GOODIX_FW_HEADER_LENGTH;
+ 	error = goodix_i2c_write(ts->client, GOODIX_FW_UPLOAD_ADDRESS,
+ 				 data, 2 * GOODIX_FW_SECTION_LENGTH);
+ 	if (error)
+-		goto release;
++		return error;
+ 
+ 	/* Select SRAM bank 1 and upload section 3 & 4 */
+ 	error = goodix_i2c_write_u8(ts->client,
+ 				    GOODIX_REG_MISCTL_SRAM_BANK, 0x01);
+ 	if (error)
+-		goto release;
++		return error;
+ 
+ 	data += 2 * GOODIX_FW_SECTION_LENGTH;
+ 	error = goodix_i2c_write(ts->client, GOODIX_FW_UPLOAD_ADDRESS,
+ 				 data, 2 * GOODIX_FW_SECTION_LENGTH);
+ 	if (error)
+-		goto release;
++		return error;
+ 
+ 	/* Select SRAM bank 2 and upload the DSP firmware */
+ 	error = goodix_i2c_write_u8(ts->client,
+ 				    GOODIX_REG_MISCTL_SRAM_BANK, 0x02);
+ 	if (error)
+-		goto release;
++		return error;
+ 
+ 	data += 2 * GOODIX_FW_SECTION_LENGTH;
+ 	error = goodix_i2c_write(ts->client, GOODIX_FW_UPLOAD_ADDRESS,
+ 				 data, GOODIX_FW_DSP_LENGTH);
+ 	if (error)
+-		goto release;
++		return error;
+ 
+ 	error = goodix_start_firmware(ts->client);
+ 	if (error)
+-		goto release;
++		return error;
+ 
+ 	error = goodix_int_sync(ts);
+-release:
+-	release_firmware(fw);
+-	return error;
++	if (error)
++		return error;
 +
- 	error = i2c_master_send(client, cmd_wr, sizeof(cmd_wr));
- 	if (error != sizeof(cmd_wr))
- 		return -EINVAL;
-@@ -769,7 +770,7 @@ static void ili210x_hardware_reset(struct gpio_desc *reset_gpio)
++	return 0;
  }
  
- static int ili210x_do_firmware_update(struct ili210x *priv,
--				      const u8 *fwbuf, u16 ac_end, u16 df_end)
-+				      const u8 *fwbuf, u32 ac_end, u32 df_end)
- {
- 	struct i2c_client *client = priv->client;
- 	struct device *dev = &client->dev;
-@@ -836,7 +837,7 @@ static ssize_t ili210x_firmware_update_store(struct device *dev,
- 	struct i2c_client *client = to_i2c_client(dev);
- 	struct ili210x *priv = i2c_get_clientdata(client);
- 	const char *fwname = ILI251X_FW_FILENAME;
--	u16 ac_end, df_end;
-+	u32 ac_end, df_end;
- 	int error;
- 
- 	const struct firmware *fw __free(firmware) = NULL;
+ static int goodix_prepare_bak_ref(struct goodix_ts_data *ts)
 -- 
 2.53.0
 
