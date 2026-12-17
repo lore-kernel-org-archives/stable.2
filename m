@@ -1,48 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797531270;
-	b=un+3kQ/L0086c/CjZCpELosYrN//FBeODMEke8CfPUGq8fOXgoS1HnOO1cbDsZ7YqPiv
-	 HHVurRTMr3V0J1wObEaG9ClIgs0SDoz2NFSSTfaw6n2+SznGjncHd4xeh9naZU8Cud25X
-	 ojrNxzeJMXgRrSUzAThppDWs/88nNoDZ4XECq83R2i24q6Q1RZMy1FTj6HPV/1Nu+/TSA
-	 r/jHKFTs2mdrF5pkY7sZ9dKr8HM3WCXKOE5F4yGxY4DxmVn9yE5B5bH8m3iHj5mou6oMp
-	 vbRfyNHdjIzE43fb5whHLilM/aBWn+lFzVSB2iDnbVgcEBgLC7zjxvPR1QWkFmIoAqw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797531270;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=xWJXf+Vn0hU972w4hVZVHHeGvrYciz6bdHVeEMMINYg=;
-	b=3VAEqHRfJCM6pZQG7EjAKg321UPWMKoTZWFiqSH07FQ2wntceKEokX5OzzGWwwx/nObI
-	 E36eKYcFXYSue/2u7jPWezWfD0Nq31dbs8+uyBvDImMOW9S2Ez4ia202ZpqeEorH3roTC
-	 Ny3cwjc3Zfs1F6lY30lwEoMPvYIupeHsjGmT0+8cbC4Jo7K1xrIPRi+VVJbOV8ixB2fiK
-	 Yu9CuZJbUXICof0/n4I/y+m4eiE00rHPTtEw4PfGjRK6w3CbjYVypZqnle+SqHfycCcvt
-	 uVqga2DHoDUTOTEMQhTThRjfZpA8LiECZ9IXDGrtzJcxBUQ6LCNMnNfQKf5GmmuluiQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mv/rJajL";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797531292;
+	b=4BjhsuI07L7YODkpifNR37N2xRu76fSFeIhNxrhqsmJJmeJXg1cteCA/dgzYy4kcn8+G
+	 tXs4VCN7aLqeUOIoh6oTlmTbJl6Hmi9HDg2GljbbEt1cHv1oi5ZZD06gcYJYb7LAa/x+h
+	 VRM4BKxs1E1XmVEYMeuzE7YXdNIys1+SHkFJPdm3GLylMBFksedsYyZ/Rsu1dM+fJ256S
+	 jnA9kNIaiK7bP66f1Jdh9N/0pukcOwk1YXaTZCb3aDSPF+HE0jkZ3EQ6AV4hn1etG1w/S
+	 aokSarA1JoQ2TZ5hNjursBnTpSqRaMpwz9mxE+XREQu9UBzqgayoiYQnKlRJZeAILnw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797531292;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=r1VVbCfEkXSpfQFbESV2xibkUGvlwtOl46fdqQ3O6Z4=;
+	b=t2TQSgHAAhyzbvGNw1KfptOHCwEH5Gp1xT0syTokp4Aqr06T0/1bk05LX2jMKxmZ9cIT
+	 vIGljN7SakKeNzcDOEtezv/X5AK9U+zRjmV22zIzwBceYwgulI7EyNyftxQb7Ue+7URUl
+	 /h7F0tUfB3vIlQJ2oNyY1JQjKm9gscSUNl+iEJr3lCE4dWpS2WSXcDHmuyeAfcVOAby4P
+	 1EScGGkAfJUDsf/lwMAhqd3ehp2j9feSHY0MsjngWQn9KAd+57muGSbLfEhOARBOvnD07
+	 kLTcR7tX/LRTzQDE4r1XtEoHO5pO3FJ/+H9X3G/eV1huWIiUmnZDT7jE8tjgHrtsNBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ew2AptJg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADE28606A31D;
-	Thu, 17 Dec 2026 18:14:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8E45606A31D;
+	Thu, 17 Dec 2026 18:14:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mv/rJajL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17FC21F000DA;
-	Thu, 17 Dec 2026 18:14:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ew2AptJg
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797531292;
+	b=qd3LM2Y2Eu0paDwdnucMrBOnLCcbkjezzytE6PhczaZKaH+ycRHBSOB4fA7UNao9FEkx
+	 zeeJDVa1e76a+C5vhqCyfvOJJsVRbODzK9TFgk3WLA8yIF8da4cTvFv2t3tHBoe5ky60P
+	 QzFtLRqoPEpdxVOnIdrTRoX+FegufBqzMQW2qPsQhsErbDxo6l5NnjGryrUaxGbQm0YJx
+	 1mPeIqRxpA4TqZjCtAvW98SH8SIfgZfDENpg/C4VIVIAMWm1PdSTXBQJ9+zCB7AmQ+1kA
+	 sGcAa3D3tQo9RArt6aNDT88HayJUlra6oS8dBxBa0c7oRoim7B12NFkuNVKeWdu5DFQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797531292;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=r1VVbCfEkXSpfQFbESV2xibkUGvlwtOl46fdqQ3O6Z4=;
+	b=pzmRhr4Lu6Z2L/PGylDeRQgfUlrO/bAm9A4bFRCzqtm2BZ7VAvhS9X9dEohdsENJOVsV
+	 Nf0COYqaaOveTteGNqmYTyFv3FFXQIoSwIJ2XgBTwxdaweNtWAo2i1guHqFjgDHmKNqfn
+	 vnrXcP4hZPeBCpkEM6ft50XSFC65BkOGOsuzDhbTukfbfwJzcReI8ry2P75q/jf1gMVv9
+	 laTBMx/sBmRfMDSSsTfiRHimxFq0E2LFkgPhISPKpABVUvhbyd1BwlqngJUfO/ICiemLH
+	 Mdc65juSrwXAOu7KeXVt6C1y4HmUznL46aoAtjPoGYfKrb4vcM5CIeTLSn2zc8mGbgw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 143501F000DB;
+	Thu, 17 Dec 2026 18:14:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797531270;
-	bh=xWJXf+Vn0hU972w4hVZVHHeGvrYciz6bdHVeEMMINYg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=mv/rJajLdPQ9q/g274B7/Ia/bx9z3/9fLhEvIO6xokuD3EqYmVpNGAF2/7xenSHt2
-	 dWD9qQMsjgRXmNifEJWVCedGfCeYyJPMoCefnvMXU+32bHRtv5hzG4T2FlgLc97xSp
-	 uJW/w/xFM66QzPxgstY0OO0bYXoOJm/hg82BqD8XP0UJ6trpVx+Nuc07wAB1+5vew2
-	 TqEWej9rITAW73hbZupCXHpPdbT5w3iuyLjE8jEdziCrecMq3gK+rhJyYci7hiIarP
-	 FC3GxkKPxH4IhaZEB7AvHtxZd7n5rmrxmBDfx6JOFtP19KMbeOuK0P1HJTAqTN9Plm
-	 eGDk0H71phPpw==
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Thu, 17 Dec 2026 18:14:14 +0000
-Subject: [PATCH v2 1/4] mm: support PFN remap mmap actions on nommu
+	s=k20260515; t=1797531292;
+	bh=r1VVbCfEkXSpfQFbESV2xibkUGvlwtOl46fdqQ3O6Z4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ew2AptJgLyUrPNRlsrkIpJFYIJ88UVJRObty19FAKnjhwduK4e17c2YyLM+x7nNvY
+	 yYPuNC5AgGBp7ms0Fpiixrj5iqc14tmawNMHZycP1R9PXc1RUUwTfDaqKZob4xN5/S
+	 rL82VjYpRqOEFF1Cj9Aja+QuK95VR4kpiN2KJANhsR99sAHtmm6ucYnqi1kr0SHZyn
+	 8xrMtCFML6mYPEfatDFRqE5H6NU6rlog4ZQi6R1FjB5KVtIjmBrZR0M6xsbqHF10gF
+	 Xmec5Cpzmqbmty1w7TXhRjTDS7e96AUMxXEE7IP7dNMkiNpP1ES3PERnBLyxLLLchc
+	 PKJzSMt9vk0VQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 99AB6411C3;
+	Thu, 17 Dec 2026 18:14:51 +0000 (UTC)
+From: Minase Ray via B4 Relay <devnull+nemu1.2500.o.o.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 03:14:51 +0900
+Subject: [PATCH 1/2] memory: ti-aemif: Remove child devices on driver
+ unbind
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,104 +84,78 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-memory-remove-children-v1-1-5c248f734472@gmail.com>
+References: <20261218-memory-remove-children-v1-0-5c248f734472@gmail.com>
+In-Reply-To: <20261218-memory-remove-children-v1-0-5c248f734472@gmail.com>
+To: Santosh Shilimkar <ssantosh@kernel.org>, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-kernel@vger.kernel.org, Minase Ray <nemu1.2500.o.o@gmail.com>, 
+ stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797531290; l=1804;
+ i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
+ bh=qkn0iNFkq/V0oI4+hvK4B52h2dlDvabCXD3K+NxZvFs=;
+ b=E7eSDr+stzcuIzCSjiCMKCEsMFLTyV2da2gs68eeO/hCNudq4XJXIeSk7ACKQvBmUMdnFMyNL
+ oyggFtYi7scC6cf8eBzTwxRG4T4Gxz3j2g3GXclJxXHSc6SfrwgaZtc
+X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
+ pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
+X-Endpoint-Received: by B4 Relay for nemu1.2500.o.o@gmail.com/20261215 with
+ auth_id=1884
+X-Original-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+Reply-To: nemu1.2500.o.o@gmail.com
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-sashiko-bug-fixups-v2-1-87011d1a841f@kernel.org>
-References: <20261217-sashiko-bug-fixups-v2-0-87011d1a841f@kernel.org>
-In-Reply-To: <20261217-sashiko-bug-fixups-v2-0-87011d1a841f@kernel.org>
-To: David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
- Peter Xu <peterx@redhat.com>, 
- =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
- Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
- Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
- Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Ying Huang <huang.ying.caritas@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org, 
- "Gregory Price (Meta)" <gourry@gourry.net>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2334; i=ljs@kernel.org;
- h=from:subject:message-id; bh=3aAe/wb5eaD56gHyf7dhWu6ZpggI9s2uYi2IL6PP9L0=;
- b=kA0DAAoWz53NioHifxQByyZiAGskJnzI6dGjeNh/s8jPAoKxqRh55luzDUxhYHUdrbOk+AUG0
- Yh1BAAWCgAdFiEE5/QXv1IUVp6J0E9Gz53NioHifxQFAmskJnwACgkQz53NioHifxSNxwD9GIy/
- kU2V4dKvPCMomlHayYCQIIhhOskfhtsu0hxzqNMBAJluF486bXGdvzKw58HbzUHlug7tb1XGvW1
- CWzxoEzoP
-X-Developer-Key: i=ljs@kernel.org; a=openpgp;
- fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-Commit ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
-converted /dev/mem to specify a PFN remap mmap action rather than invoking
-remap_pfn_range() directly.
+From: Minase Ray <nemu1.2500.o.o@gmail.com>
 
-However, on nommu, mmap_action_prepare() and mmap_action_complete() treat
-PFN remap actions as unsupported, issuing a warning and failing the mapping
-with -EINVAL.
+The driver creates a device for everything connected to its chip
+selects, but never removes them. After an unbind they keep running,
+although the driver has released its clock and its data. davinci_nand
+keeps a pointer to that data and passes it to aemif_set_cs_timings()
+when it resets the chip, which is then a use-after-free.
 
-This is despite nommu providing remap_pfn_range(), which simply checks that
-the address matches the PFN and sets the appropriate VMA flags.
+Remove the devices first. of_platform_depopulate() cannot be used,
+because the devices come from the chip select subnodes and not from the
+node of the controller.
 
-As a result, mmap() of /dev/mem on nommu, which previously worked, now
-fails.
+Found by code inspection with the help of Claude Code, which also
+drafted the fix and this message. Tested in User Mode Linux with
+emulated registers and a test driver in place of davinci_nand: KASAN
+reports the use-after-free before this change and not after it. Not
+tested on hardware.
 
-Fix this by having the nommu mmap action handlers invoke remap_pfn_range()
-and io_remap_pfn_range() for these actions.
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Fixes: ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
-Cc: stable@vger.kernel.org
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+Fixes: 5a7c81547c1d ("memory: ti-aemif: introduce AEMIF driver")
+Cc: stable@vger.kernel.org # v6.12+
+Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
 ---
- mm/util.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ drivers/memory/ti-aemif.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/mm/util.c b/mm/util.c
-index 8073af6708fb..f918d4f47e2e 100644
---- a/mm/util.c
-+++ b/mm/util.c
-@@ -1600,14 +1600,14 @@ int mmap_action_complete(struct vm_area_struct *vma,
- 	return mmap_action_finish(vma, action, err, is_compat);
+diff --git a/drivers/memory/ti-aemif.c b/drivers/memory/ti-aemif.c
+index f9c901611..2cc83bf1c 100644
+--- a/drivers/memory/ti-aemif.c
++++ b/drivers/memory/ti-aemif.c
+@@ -429,8 +429,19 @@ static int aemif_probe(struct platform_device *pdev)
+ 	return 0;
  }
- EXPORT_SYMBOL(mmap_action_complete);
--#else
-+#else /* CONFIG_MMU */
- int mmap_action_prepare(struct vm_area_desc *desc)
- {
- 	switch (desc->action.type) {
- 	case MMAP_NOTHING:
--		break;
- 	case MMAP_REMAP_PFN:
- 	case MMAP_IO_REMAP_PFN:
-+		break;
- 	case MMAP_SIMPLE_IO_REMAP:
- 	case MMAP_KERNEL_PAGES:
- 	case MMAP_DISCONTIG_KERNEL_PAGES:
-@@ -1628,8 +1628,17 @@ int mmap_action_complete(struct vm_area_struct *vma,
- 	switch (action->type) {
- 	case MMAP_NOTHING:
- 		break;
-+	/* Simply use nommu helpers in these cases. */
- 	case MMAP_REMAP_PFN:
-+		err = remap_pfn_range(vma, action->remap.start,
-+				action->remap.start_pfn, action->remap.size,
-+				action->remap.pgprot);
-+		break;
- 	case MMAP_IO_REMAP_PFN:
-+		err = io_remap_pfn_range(vma, action->remap.start,
-+				action->remap.start_pfn, action->remap.size,
-+				action->remap.pgprot);
-+		break;
- 	case MMAP_SIMPLE_IO_REMAP:
- 	case MMAP_KERNEL_PAGES:
- 	case MMAP_DISCONTIG_KERNEL_PAGES:
+ 
++static void aemif_remove(struct platform_device *pdev)
++{
++	/*
++	 * The devices were created from the chip select subnodes, so
++	 * of_platform_depopulate() would not find them.
++	 */
++	device_for_each_child_reverse(&pdev->dev, NULL,
++				      of_platform_device_destroy);
++}
++
+ static struct platform_driver aemif_driver = {
+ 	.probe = aemif_probe,
++	.remove = aemif_remove,
+ 	.driver = {
+ 		.name = "ti-aemif",
+ 		.of_match_table = of_match_ptr(aemif_of_match),
 
 -- 
-2.56.1
+2.53.0
+
 
