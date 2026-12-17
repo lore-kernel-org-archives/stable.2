@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513544;
-	b=brfTLBepaChQHU9B0dKgYbOxOdU4WK+6MIaOpHAA5IBQgXgl0dLz4iESmu4OEIaAAqI+
-	 W6cicupWZoysyv2dZufWSWBUgM3tmx8plhh6pItN21unHbd1cJ1laoE+7Vc9KT7aOZ54K
-	 kKb4gFR0i69yRTM33TwiATyBuPx4NXA6F8atRv1enEgXM/XqXjjCJxODsN62F8rGXdpV7
-	 Hr/RAG4mAyHNTjsj4T0pGETrGBKiWjgp+nuV9rFgBKfj8bbzWBGiNHtplt5e71VwJshn7
-	 l7QaaFIedRgWQVZXwUQyiHsq2d/D6sJtxbHWqC5oQEhtRgMtcS65NF+ODwhrjKwn8JA==
+	t=1797513890;
+	b=Zc8KsPEkM/v+0XKbQEiLUlKO+XAvfS90KzdvrdT2kvalF2aNxTVqiKWiHR8RbHT7Zqw/
+	 /iDPA30IZCGyvha06yQDoIyRnSNWvIKtsPZAuL3bM+YLePe8jJ6CT1RR6K9tBUHnnfqYV
+	 B2HPMCKed5Ro/7Ll5v/jml7TlVVYq6y/FCYxZ7N8bJb9OkAsFIkbyj59i/6ui5NqVILS8
+	 8sU3FP24HLBxNlLfkNGp6wE/HlhQnZRRJR21Syg3UPZ7tMCNLxdO5NBATYZBD4E6Ahkeg
+	 VhbBdD+tlSLCo3oWEtS7LYg26MBu30gsqD/Ch80YksL9WvTs93cmvnKlyF6aoCcBwdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513544;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513890;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dp1Tj4UynuVjJ0SU6sb9z5B2qg0XGJz0wDkTlGhDWVc=;
-	b=o+CA1eakd6lN6+lY9t25MAHUMZIvoyEsbZO/c7nhLJH4dRBHSkUkE9PnM7E7wlM3mblB
-	 1ZC1uQ4NUdgenoUzozMWk9rhXEYhL2YHRygK50+H/OQYrxplTpj7/J9MNigXWuf+yLmg5
-	 dci99wGpwMPbKbiaXdDu7ujzgsBUfi2hA3K3FAH6+zH8Fi1wlliTRAA9yA10rXTgTIro5
-	 RDnx81tXIdIc1RyqbOxXXBaVwvuLbcjNZMI0r4xUofBUNfwE6WkkiOTrrxhrSvtEKyJfN
-	 jyj8MV9I/ZRr8QqywO6cxcAz8DbE3yrj12LEIqIjHB7HtIU9mWFz20lc+yKrhNhPGdA==
+	bh=H+/yOtXN6b9AcYZ7ch4CB+2Sq+f2AMX+FYUIb6kjpGY=;
+	b=YlumWYzZp1muTx/CjFqkaBrvT756Mrq9ZRl/zRzBujgSf9Y85fMoBIcKOjMHZIFrIxEE
+	 6INfN3sGZTenIhbldUlTgsI8s60XByIS1LdTbEVywhml9wwIGYPEkDZDt9zWeaZIhpkPM
+	 6Kk8twU3SsPbq62exE7EfBsILI1JXdSZU5VurEBSI8CZSOpIjEX8cgEk63hgEdOHuvg5y
+	 BRV6wTrrg9ZhYAd9cX8tNovVBC9TYPyE2H3u3d03FQodtUtz5iSiIkz/cn3xpj7jWp5ZJ
+	 xuIWC6fhBp2bqPe8YDkzDcp22mv2j7SuMRC0VS2161P8L1Y0Fn7ecb992iZnv+ykBDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpACWsSS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHfYjZr+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C88BC606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:19:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33432606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:24:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cpACWsSS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07DBD1F01565;
-	Thu, 17 Dec 2026 13:19:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHfYjZr+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 427BF1F00936;
+	Thu, 17 Dec 2026 13:24:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797513544;
-	bh=dp1Tj4UynuVjJ0SU6sb9z5B2qg0XGJz0wDkTlGhDWVc=;
+	s=k20260515; t=1797513889;
+	bh=H+/yOtXN6b9AcYZ7ch4CB+2Sq+f2AMX+FYUIb6kjpGY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cpACWsSSX9d3sRYBt8G6Qv8CZuaN3NgZKwdgBfuCEzoTqzEIL5i6NDZlj8H1K2+st
-	 scVwhdliYxoyHal2+riPaCOWiBPcLuZriER7B3Wfla5vKvMgDrO7J9AJqaOVET7ASK
-	 qOhztzbHtDyF//wVZc/CifiCmc0eFaUi3+1TPbIiHcj+r2SOoBaLWZgbwo2cGXoAj7
-	 kAWBAMEff1YwUnnjGg3vodNPqCMl2l8sjZwO6/Y/YlncXeJTpGgox45r4HcVof+C0s
-	 BQ7iaqXwwidSvotmVFyTPfp6pLoVX0setM5H6OHBy897xGl8GixcdBKBhbB9Sjr2W4
-	 BSC/bBl+a+FFQ==
+	b=nHfYjZr+rPwugiNVTsoghMirG070fLC3fCM5fYg0MO922K3LMty8PdvKKGmr/JGhJ
+	 zMM1xI+e24PVbE0kfdaqlJex+9PlJZJioyJhqH1bThh0HIA22hdk3KbdR03VuY/lgX
+	 BBhdj7ls3qgdyb7AmZ3x4bj6KnzQ0V2/zRk0PstVStSkPAxNT+9uj/joPm9MjIvBKH
+	 TGPPqP5II7mY6f9dAONY/fHxBIZnWpDOpXZEmFkgN7a0gBfCJCQvKvR0Upxl1Smv2+
+	 4ePghPD/9RhvH2c5nfAHwnnArtKBw6r7WtI6MyS6o4Klr3L0qQW805KGRXr/YIWpCZ
+	 HbwALrmD9pW4A==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Luca Leonardo Scorcia <l.scorcia@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Mattijs Korpershoek <mkorpershoek@baylibre.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 2/2] Input: goodix - sync the irq controller while starting firmware
-Date: Thu, 17 Dec 2026 08:19:02 -0500
-Message-ID: <20261217131849.2756994-2-sashal@kernel.org>
+Subject: [PATCH 6.6.y 1/2] Input: mt6779-keypad - use devm_clk_get_enabled()
+Date: Thu, 17 Dec 2026 08:24:47 -0500
+Message-ID: <20261217132436.2788935-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217131849.2756994-1-sashal@kernel.org>
-References: <2026121659-cabbage-fedora-0dce@gregkh>
- <20261217131849.2756994-1-sashal@kernel.org>
+In-Reply-To: <2026121639-drainer-partition-1976@gregkh>
+References: <2026121639-drainer-partition-1976@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,69 +61,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Luca Leonardo Scorcia <l.scorcia@gmail.com>
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 
-[ Upstream commit a74c1c7406d06839d0eb15b69bca344e62e729fc ]
+[ Upstream commit e2e75e4202d70086c1061b692da0c979d89f7f9c ]
 
-On the Lenovo Tab E7 (TB-7104F), which has a Goodix GT-912 touch screen,
-the touch screen fails to come online after loading firmware, printing
-the error "Error reading 1 bytes from 0x8041: -6".
+Switch to using devm_clk_get_enable() helper instead of acquiring the
+clock with devm_clk_get(), enabling it, and defining and installing
+a custom devm action to call clk_disable().
 
-Comparing the upstream code with the Android stock sources, the existing
-call to goodix_int_sync should be moved between the upload of the firmware
-and the watchdog restart. With this change the touchscreen is correctly
-detected and working.
-
-Signed-off-by: Luca Leonardo Scorcia <l.scorcia@gmail.com>
-Fixes: 09182ed20c04 ("Input: goodix - add support for controllers without flash")
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Link: https://patch.msgid.link/20261124085058.128173-1-l.scorcia@gmail.com
-Cc: stable@vger.kernel.org
+Reviewed-by: Mattijs Korpershoek <mkorpershoek@baylibre.com>
+Link: https://lore.kernel.org/r/Zs4UWGKt3hLjNmoP@google.com
 Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Stable-dep-of: 5ceb392b2f93 ("Input: mt6779-keypad - enable keypad clock before programming registers")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/input/touchscreen/goodix_fwupload.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ drivers/input/keyboard/mt6779-keypad.c | 18 +-----------------
+ 1 file changed, 1 insertion(+), 17 deletions(-)
 
-diff --git a/drivers/input/touchscreen/goodix_fwupload.c b/drivers/input/touchscreen/goodix_fwupload.c
-index 888da7538c065..642a632d363c5 100644
---- a/drivers/input/touchscreen/goodix_fwupload.c
-+++ b/drivers/input/touchscreen/goodix_fwupload.c
-@@ -153,8 +153,9 @@ static int goodix_enter_upload_mode(struct i2c_client *client)
- 	return 0;
+diff --git a/drivers/input/keyboard/mt6779-keypad.c b/drivers/input/keyboard/mt6779-keypad.c
+index 19f69d167fbd8..c138801034290 100644
+--- a/drivers/input/keyboard/mt6779-keypad.c
++++ b/drivers/input/keyboard/mt6779-keypad.c
+@@ -92,11 +92,6 @@ static irqreturn_t mt6779_keypad_irq_handler(int irq, void *dev_id)
+ 	return IRQ_HANDLED;
  }
  
--static int goodix_start_firmware(struct i2c_client *client)
-+static int goodix_start_firmware(struct goodix_ts_data *ts)
- {
-+	struct i2c_client *client = ts->client;
- 	int error;
- 	u8 val;
+-static void mt6779_keypad_clk_disable(void *data)
+-{
+-	clk_disable_unprepare(data);
+-}
+-
+ static void mt6779_keypad_calc_row_col_single(unsigned int key,
+ 					      unsigned int *row,
+ 					      unsigned int *col)
+@@ -213,21 +208,10 @@ static int mt6779_keypad_pdrv_probe(struct platform_device *pdev)
+ 	regmap_update_bits(keypad->regmap, MTK_KPD_SEL, MTK_KPD_SEL_COL,
+ 			   MTK_KPD_SEL_COLMASK(keypad->n_cols));
  
-@@ -168,6 +169,10 @@ static int goodix_start_firmware(struct i2c_client *client)
- 	if (error)
- 		return error;
+-	keypad->clk = devm_clk_get(&pdev->dev, "kpd");
++	keypad->clk = devm_clk_get_enabled(&pdev->dev, "kpd");
+ 	if (IS_ERR(keypad->clk))
+ 		return PTR_ERR(keypad->clk);
  
-+	error = goodix_int_sync(ts);
-+	if (error)
-+		return error;
-+
- 	error = goodix_i2c_read(client, GOODIX_REG_SW_WDT, &val, 1);
- 	if (error)
- 		return error;
-@@ -249,11 +254,7 @@ static int goodix_firmware_upload(struct goodix_ts_data *ts)
- 	if (error)
- 		return error;
- 
--	error = goodix_start_firmware(ts->client);
+-	error = clk_prepare_enable(keypad->clk);
+-	if (error) {
+-		dev_err(&pdev->dev, "cannot prepare/enable keypad clock\n");
+-		return error;
+-	}
+-
+-	error = devm_add_action_or_reset(&pdev->dev, mt6779_keypad_clk_disable,
+-					 keypad->clk);
 -	if (error)
 -		return error;
 -
--	error = goodix_int_sync(ts);
-+	error = goodix_start_firmware(ts);
- 	if (error)
- 		return error;
- 
+ 	irq = platform_get_irq(pdev, 0);
+ 	if (irq < 0)
+ 		return irq;
 -- 
 2.53.0
 
