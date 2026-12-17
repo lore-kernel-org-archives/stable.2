@@ -1,56 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.45.100.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.147
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513147;
-	b=Hh1N6DysTcw2T6D7/cae4UU3/xa8/7AHeQkUt4zLjdVPbA3e01Y81QXT6zQZ1fVXyWlg
-	 YsMeHOjHnkn7Krx9bO2ILcPjqhjuHGrCiVeEn9wmpO6QuYumwlb0bpIIT0UmMPLnoCLDw
-	 D+IrRZM1NxFI/qVAfV4VCskdGWsffnIFjjUS937WAMRxd91wkBl2elCKVqhIPIe/AsG+a
-	 kxM2cwH+P2B6InHABgqv8MklEZAxsrNw0QraAZ6eWZuFj13dUvgq+nVXc/xHmltq0HPzm
-	 fvDw6tA1bqV18bsdp92mATU4cuDpCO23t/nn1YW5qFIQaSrsmCeoGr84eherX/ctXbg==
+	t=1797513182;
+	b=haEYBe5KweU4YF2m+J5lX3ckI7S1QoTZeb2sUe7g0jepPm+OZ69eQjgjO4zpCzKzVGAs
+	 uSUqSIHPRKhTJNDNriEaEuI/xNUEKqUNvu+Ip2aHWEby6VXbHO2eDzt0uTHa3GRrXqiz/
+	 byOxCltA6wcNKVRId+zi5lLucODfyUMz8dH8oRHXbsGT2/PQVY1o4GQuYs2y0HaZUYYeT
+	 cvDcBhk9+vZ4sEM83ssnSJvYSplco//z22TOqCIXOjQOz8yUMYDGyfOtDc4d69wGLOaSV
+	 QIp0Luwgq0eqjGPG8GCaZWeD07+E/tiJBfOScF0mwv78sMaAIhg0vrTRY1NmXVv63EQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513147;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=/e4Fr+/DH3M7P7nINGvCj1sZsIOJvSdpOVSo0ovWglY=;
-	b=W+4DBk/3WIMIlg+fQMzEGA6v84MCLYq28uX6eQbzGOg5xD32yYJsfz9hiiEz5VD8KD44
-	 tZa9H4rFQoq79q1zBy5IcNRyfZlv1tFimKi4wnBDlT5CvCx8xCsnuCO4kDluzvTkWJZpK
-	 oHAKi444ZRT8TY/7c8SfaFIvT6amVi1927xlIpcH6l1h6+06EL9rHbgQvm3pHx1pkVOrM
-	 3d7F2t+N6vjvGpaV9/26vF4Oq4kW4XNV7dFBYWxgqEIxw4dEiL2tsMhAbEnkaYKnGE7X4
-	 e7ZZ5+8NsOMHS+ABK8fPlU9tQ1KbQWgycjepTfzhYFd6xCT7Rrh7tpJBrD/0qdccEDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513182;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=zCHzLAtxJ/A/+WcfdYLyZlvFa04yRWuATVq/b7W2+eM=;
+	b=41/hb25xItkqckd+4eFk5SCrZvETD5iNDWk4GXWzBjRAgYUAbwIciXnKrbuZtPmw5isd
+	 N0tZj5AmUe9Ote4ZGy7XzYA3RO/tlFXI1luibjYFUHelOmADs2Dbo19dzPkzxCN7Fl8y9
+	 JqeG99FNCcBfdd91fOCsStvy3QUfVmpDnHRBtI2tu9ZJXoYY4BazRy6LZxU56f0TxJooT
+	 rKzAEHRrjr2lb125KUsaS/UuhRmmUO3tWEjKVBiCRAa0bwugnBuwsYT9/q5qRpDmLidnm
+	 eg+bYgw0jHB2Gdl3R6bzHF1JOboGv1QBwj4fuDwRQqsoz9wyP7hi6KOAG8aIQQTqXcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=geekplace.eu;
-	spf=pass smtp.mailfrom=geekplace.eu;
-	dkim=pass header.d=geekplace.eu header.i=@geekplace.eu header.a=rsa-sha256 header.s=202612 header.b=uHuPv492;
-	arc=none smtp.remote-ip=5.45.100.158
-Received: from zulu.geekplace.eu (zulu.geekplace.eu [5.45.100.158])
+	dmarc=pass header.from=pobox.com;
+	spf=pass smtp.mailfrom=pobox.com;
+	dkim=pass header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b="phZGp5/c";
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fYLDxaFY;
+	arc=none smtp.remote-ip=202.12.124.147
+Received: from fout-b4-smtp.messagingengine.com (fout-b4-smtp.messagingengine.com [202.12.124.147])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 124F3606A32C;
-	Thu, 17 Dec 2026 13:12:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 124F3606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=geekplace.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=geekplace.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60F16606A32C
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:13:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60F16606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=pobox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pobox.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=geekplace.eu header.i=@geekplace.eu header.a=rsa-sha256 header.s=202612 header.b=uHuPv492
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=geekplace.eu;
-	s=202612; t=1797513141;
-	bh=/e4Fr+/DH3M7P7nINGvCj1sZsIOJvSdpOVSo0ovWglY=;
-	h=From:Subject:Date:To:Cc:From;
-	b=uHuPv492+V+yeAhEYovK9pJVKWhNGCNoAVTJkLh3EC8tEtPoPebggfc8zrzLoWEme
-	 sXBnju18KTYTR/ti6jEhxcw9K/O5/+k27SYzEJAho7QKuVUBUPMb+hkVfBEDKGZ3o5
-	 VoWccS0AsHYA+VXZZ24YCR9vj+cpz+vweEDXj5U8zs8VymD00/um+dLKY+QFeRhMnD
-	 vtTdShJNKYv0jy9uVsW7LR20GM9t+UnrP/1ZrhKceZq2Z0nb3yKqKOEanOV/nZowqW
-	 pqnQ/el7XFduky7XfC7WKdNTvLJ/XgELvvcylFBwCPnZocOkVL2ZTF0Ws+dHQO1POl
-	 TT3YibB0VDMeA==
-Received: from neo-pc.sch (unknown [IPv6:2001:4090:a245:86a3:34fb:50ff:feac:591b])
-	by zulu.geekplace.eu (Postfix) with ESMTPSA id 61DA84A002E;
-	Thu, 17 Dec 2026 14:12:21 +0100 (CET)
-From: Florian Schmaus <flo@geekplace.eu>
-Subject: [PATCH v2 0/2] ext4: fix data loss when reading during inline data
- conversion
-Date: Thu, 17 Dec 2026 14:12:17 +0100
-Message-Id: <20261217-ext4-inline-readpage-v2-0-55c33154d563@geekplace.eu>
+	dkim=pass (2048-bit key, unprotected) header.d=pobox.com header.i=@pobox.com header.a=rsa-sha256 header.s=fm3 header.b=phZGp5/c;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=fYLDxaFY
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailfout.stl.internal (Postfix) with ESMTP id 857AD1D000E6
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 08:13:00 -0500 (EST)
+Received: from phl-frontend-02 ([10.202.2.161])
+  by phl-compute-01.internal (MEProxy); Thu, 17 Dec 2026 08:13:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pobox.com; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797513180;
+	 x=1797599580; bh=zCHzLAtxJ/A/+WcfdYLyZlvFa04yRWuATVq/b7W2+eM=; b=
+	phZGp5/cF5/f4bODY7h9sBaA1KdXKa6dSNJnYYyO0zcRw4/iMA0oqTP3bLpsHLcW
+	xUZWSvYuut8NOZ7mgWbE+atEfSjuiMXzSF1QVsxNaprhjsyIY430VEA2hO+ko0vB
+	46AixFVzrrmwHHshaKN3RXgEh+pmYRrCk0HtbbCDyfhHIVq9dwU/caYUAlyUwsT4
+	kwUM5eJoHCctwxWD49EvmgplonA5hmwjgDDFhT/nz+BNSGgKsDtSVtlXggBWUCYh
+	1ndk9mmsVJ/hHxoupnEwPZZ1QlGObgzY1TJammeevW/amHx5fZ58o1yOoupkaLhR
+	GvDYQ3S0UimGni6LnUUUig==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797513180; x=
+	1797599580; bh=zCHzLAtxJ/A/+WcfdYLyZlvFa04yRWuATVq/b7W2+eM=; b=f
+	YLDxaFYilqQaCKtc3knioE8ErxCW1LF2MNeYsZUxhaN5WMIyiStbsd19p+FJIVtW
+	SMJOa66dDB48/8U/E9a3ArkiACcY0r4gTLwJkceSvnWwYclkTqo38RcTNOm6YSjT
+	OV1FBb8TKnQop3HezliiYzp0ZrODUOGlRDLlpsv8uRCNapCwqL8o+3cqIeRCsZmd
+	fjZvFhCNvJ3bnmWAnq16JYAylo4y7vplhNm8425QMc7rigaPcDUd4J4FjGyv3q19
+	BWctKjtwp3gB9atOnt8QF+ojColNYndwWyzE5hyDYGRRibhhUoLT7P/XY1ESLqhD
+	LCCyR0daiZ7+u4pORIjhg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=pobox.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797513180; d=pobox.com;
+	mf=PGJhcnJ5bkBwb2JveC5jb20+;
+	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:BCq3la0IUKiw4WP0insL3Di139ZD/iYQ5xz01mxR6w41XUO
+	ktSzJKDj+qJyBLFsVcQXBnT2ttwdqlwkFQORCeu6APUq+uye0eMxiKsycwh1ymjX
+	W43Xb/wd6G6hclPD3fV2PMRGnjoyNDTKbN6pjk87JJLoBJfmB/x+wHiqnnaJ6OEe
+	tkxcNem6WX3r4af/H/SfGimWmzrM96T1VcRNam5iuf5fPQtAAAtMPEnJf57pgAt8
+	PXC8CzIyhCEA772Gs/22rYFKHMYg5J96UEyS4WoB5/IulEk3vh0sjpzEjFxyynuO
+	Axm8416jpI3UWKm4yQ3/dN29x/BDjmt5U9WZOAg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,content-language,content-transfer-encoding,content-type,
+	date,feedback-id,from,in-reply-to,message-id,mime-version,
+	references,subject,to,user-agent;
+Message-Instance: m=1; h=sha256:dLX7RQCPEmBHZE6RkCCq+IZCzAbFFdBDgh9FBNtqMaQ=:7xFKlIHRzffpdNT0zpYCdVQYtpzav+J/y0Zv+N1ustM=;
+X-ME-Sender: <xms:298ja24G4uuO7WZm7LEK_k_kVxK8oDo-vA_wyK2T0mPZLDR0T81IHA>
+    <xme:298ja7zfbq7xAVns8fIbHSs5GSzp5NoQALG_GnZJCFH-nLEbFeaFTur-20Sz8Gr-1
+    PZB-ji-a-Nrnk7G_4chdFy4Hncuh6UE1nRzip-ZgzptsCxlEVwKTvww>
+X-ME-Received: <xmr:298jaw8SnDSjtz3mpANFf1qnnScbQYPU1DRYIJHCLOK-x08gS8Gb2RQIXYjpl9RNNLVUzL04CphvoWI8lgvQzlqMblV18h63>
+X-ME-Proxy-Cause: dmFkZTFCkj9PFS90+Z4XzrZdiHpdgd43T4Iu9K/m/WGxB+B9nYZam480VvLz+mD5YCf8GB
+    JO6ggtFG/0OHfY7M5zaDsw5bo9xR0c1T/yuXbl5dglmZOdzmH2xFh3HUEpgWNFbIp7v/qa
+    oJFz2F1olVUL6RqWzjfCjG78yIi4ufjzdCYgx7kddqtYRc7BAxxLjCCXucGecf13kaG/WU
+    Dtce+X8Szb1F2hRAz8aQtXYmQLMFlaaigfhoXe97ATKvaHvHaSsy2KnjMwYas2GY9k4EWk
+    QssAZbOVh+utNKW1FL27c1ar+wtqJwBbyJ/6FA9c9ck5d6iUwHrbdYxKNbQUoSKNX0Idb1
+    9HIMvC+PD3YoXFFSJdq94noGqdSjXWy0C1ZOSlB4Kzg9Mr8Y+pmtszmERKfj9p47AsSxGL
+    zckeWLFcV3PMLw4TdXhbqlDjHq1Pc81n01OiXoYUC6rhKmbZEt3+2Ec5RwVOJo3dPk2Bih
+    /hlPv1mkwvED+7MG564/TvSno/CLluzXHxh70YoQX5x5ijj/cXmISubK3cWi9Q4Kd0iWJP
+    FbTUmG00hrPQF8lk/yYQzGCi5pbH29Ye4gjmJaWi9W4r7VhvzbuihaFt2qewb40qIolCrg
+    N2iwd4XcTz4zOO6P/gJdgzW5wHGQ/ud1YPb0M63Fii7emrobEDeiiCtiSgzQ
+X-ME-Proxy: <xmx:298ja3EU9Jl-apACfoyzajeCH26MyL4GLVy6g_NwMq_kCV3QFQPm5w>
+    <xmx:298jayDz4SjGYEmmqd7jA5lId5y-pb14SiFW-Qn2SbzuOqXUHXJ0wg>
+    <xmx:298jaznbfgr_5ASF4oL0rRrt1yMKNETifz9yglZuU2X4xcOU0zrDgA>
+    <xmx:298ja9SuTgGNAioTjaZ1pMGHVO1T4AZ5gbetrcSWzX2I9CyLKOMR6w>
+    <xmx:3N8ja_N5CkV8_tyRXuCVIE8mBOrDEhGFD4cD9tSCo-miBEGd71udw-1F>
+Feedback-ID: i6289494f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 17 Dec 2026 08:12:57 -0500 (EST)
+Message-ID: <ccd1c97e-17d3-4f5d-a882-26d4aacf1021@pobox.com>
+Date: Thu, 17 Dec 2026 05:12:56 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -60,87 +119,50 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
+Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
+ torvalds@linux-foundation.org, akpm@linux-foundation.org,
+ linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
+ lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
+ f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
+ conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
+ achill@achill.org, sr@sladewatkins.com
+References: <20261216145305.510565757@linuxfoundation.org>
+Content-Language: en-US
+From: "Barry K. Nathan" <barryn@pobox.com>
+In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIALHfI2sC/4WNQQ6CMBQFr0K6tqYtCOLKexgWpX3AV1NICwRDu
- LsFD+ByknnzVhbgCYHdkpV5zBSodxHUKWGm064FJxuZKaFyqUTKsYwZJ/cmB+6h7aCjkwlxlYU
- pMsiUxeng0dByZB/Vj8NUP2HGvbUbHYWx95/jd5a79+dillxwaW1eIi+bS1rfW+A1vLXBGROrt
- m37Aqa9lorNAAAA
-X-Change-ID: 20261203-ext4-inline-readpage-400817c74e13
-To: Theodore Ts'o <tytso@mit.edu>, 
- Andreas Dilger <adilger.kernel@dilger.ca>, 
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
- Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Zhang Yi <yi.zhang@huawei.com>, Tao Ma <boyu.mt@taobao.com>
-Cc: linux-ext4@vger.kernel.org, Florian Schmaus <flo@geekplace.eu>, 
- =?utf-8?q?Ulrich_M=C3=BCller?= <ulm@gentoo.org>, stable@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2185; i=flo@geekplace.eu;
- h=from:subject:message-id; bh=0a4buDMLcJUSmRIdxYrxRYOXreJKoKWaF2F2345d5iM=;
- b=owGbwMvMwMWoZLn8xddWhSDG02pJDNnK97d8fnvAKf+squO2u3VSNz1XhbhP5J+zjSOpb8We9
- tX8i3NtOxnXszAwcjHMFFNkmV7KOt9K8c7D7Ce/18EMYmUCmSIt0sAABCwMfLmJeaVGOkZ6ptqG
- eoZAho5RPEROj0Ejs7i4NLVIN62gyCEvvySxJDM/r1gvvyA1ryC9QC8tM60kIyO/qDgVaIReXmq
- Jpbm5qYGppZuxo5Ghi7OroZmTq4mbk6OrkZGxpaO5q4WbqYWpkYGpEQMXpwDMNbZp7P8zPmypLo
- tUV1m3pf2Po6zAtbSHqxYJTuXqlQ0OOeRzOunv3gvVF0oWhju9vCvV9+eQkFDZzdsylZOCZSybZ
- W2+7xW34V631+Hi1KD/+a+sRHeaXhQ30njE9Kq1x6LKm53nfHjZxTOvWMTStwZXVGlyygV6JzZ+
- FUkr1lp+Rlp7cbqUU9SWq1tZWJVmva9I/e4ZrmpwU3DlTc2u8Jun38Un5kSe/prNN/+mpPwVV46
- eRS+Dyk/tcIvcbs7NNX/R9N281ZqFF1ZLeU4//DDOcdmW9JUd4T8m8c8pCJvtcV034N4Omwulth
- Ei/YbnmyfKfnj9bAXv6Ys7uVm8xJ9M6Z0+23BvKVsJt8N67VdK1wE=
-X-Developer-Key: i=flo@geekplace.eu; a=openpgp;
- fpr=1357B01865B2503C18453D208CAC2A9678548E35
 
-Ulrich reported that on ext4 with 1 KiB blocks and inline_data, files
-written with many small writes can end up with NUL bytes at the end [1].
-Gentoo's portage ran into it once Python 3.14 started to read files with
-a larger buffer.
+On 12/16/26 6:41 AM, Greg Kroah-Hartman wrote:
+> This is the start of the stable review cycle for the 6.12.123 release.
+> There are 747 patches in this series, all will be posted as a response
+> to this one.  If anyone has any issues with these being applied, please
+> let me know.
+> 
+> Responses should be made by Fri, 18 Dec 2026 14:51:45 +0000.
+> Anything received after that time might be too late.
+> 
+> The whole patch series can be found in one patch at:
+> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.123-rc1.gz
+> or in the git tree and branch at:
+> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
+> and the diffstat can be found below.
+> 
+> thanks,
+> 
+> greg k-h
 
-After a delalloc conversion of inline data, ext4_readpage_inline() keeps
-handling reads until writeback, and it zero-fills folios that already
-hold written, uptodate buffers. Patch 1 fixes this and is tagged for
-stable. Patch 2 adds a KUnit case for it. It is not tagged for stable,
-as the inline data KUnit tests are new in 7.4.
+I tested 6.12.122 + stable-queue as of commit
+07859b74e53236b6364d6d210db8794dacc63c49 ("fix up xhci patches in 6.18").
+This includes all of the changes after 6.12.123-rc1, as of this writing.
 
-Tested on 7.4-rc5 with files written as in the reproducer from patch 1
-and read back through read(2), mmap, splice and sendfile. Without the
-fix, all of these return NUL bytes, and the zeroes end up on disk. With
-the fix, none do. All 562 ext4 KUnit tests pass, and the new case fails
-without the fix.
+Tested on a Lenovo ThinkPad T14 Gen 1 and an arm64 virtual machine.
+Working well, no regressions observed.
 
-[1] https://lore.kernel.org/ucxrjwzcv@gentoo.org
+Tested-by: Barry K. Nathan <barryn@pobox.com>
 
-Signed-off-by: Florian Schmaus <flo@geekplace.eu>
----
-Changes in v2:
-- Patch 2: hold a reference to the buffers while checking them, as
-  ext4_readpage_inline() unlocks the folio and reclaim could free
-  them (Sashiko)
-- Collected Reviewed-by from Jan
-- Link to v1: https://patch.msgid.link/20261203-ext4-inline-readpage-v1-0-1dd69e69f53b@geekplace.eu
-
-To: Theodore Ts'o <tytso@mit.edu>
-To: Andreas Dilger <adilger.kernel@dilger.ca>
-To: Baokun Li <libaokun@linux.alibaba.com>
-To: Jan Kara <jack@suse.cz>
-To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-To: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-To: Zhang Yi <yi.zhang@huawei.com>
-To: Tao Ma <boyu.mt@taobao.com>
-Cc: linux-ext4@vger.kernel.org
-
----
-Florian Schmaus (2):
-      ext4: don't zero uptodate buffers in ext4_readpage_inline()
-      ext4: test that ext4_readpage_inline() keeps uptodate buffers
-
- fs/ext4/inline-test.c | 42 ++++++++++++++++++++++++++++++++++++++++++
- fs/ext4/inline.c      | 40 +++++++++++++++++++++++++++++++++++++---
- 2 files changed, 79 insertions(+), 3 deletions(-)
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261203-ext4-inline-readpage-400817c74e13
-
-Best regards,
---  
-Florian Schmaus <flo@geekplace.eu>
-
+-- 
+-Barry K. Nathan  <barryn@pobox.com>
