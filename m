@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516342;
-	b=DFVX/QxbjQNgUKwFGkwrQYuZDpNtbIWDiHLSSctVx6mMzW9Ub15MRDyGq+MJLLjx/yj3
-	 eERhLv8tp5XzHnEufqzNQb5x5J3KCDWstVdcxK7lLpAp4fR7DODrCxWeaCHaqfmH7PtIQ
-	 EfO21LGt5k71gBmF1phjZyQwh1nZRHihH7lchG0zgehTKJvI0v2IVB7N45pINsXdJBymY
-	 uGQfS26SWS+eWuCvSMxrSZkfqEF1SyKeNVj74g2kyXRfdd08HJ5SvVZMe8wNpgL8g/TZB
-	 Fq0BxsNk4WoqXpr//wegva+AYU00kGpdUvqV28LVyXPwxWdDDeJjaNqqZmb/BG4tfNw==
+	t=1797516349;
+	b=zm5SkhYS8tLjnOveMDRSPn8WvAns8AQbQFbaNcRxUHBn28zmOwlvnIJ66B4asnb7mS8k
+	 yZC/b6JlRTbuhC7CsBOYeIGWunp7xOgJamjUC32PSF+H+l3IGLU2FGHvgx0kBzl9Oh23I
+	 FBgNRL7RA3IgBiMJ4AhpGL1oh98ydy+MDM0MvarTtZY1P4OVZj6X+p/E9HCro+H+3dRfh
+	 iX1lbps6CEoaFYUiTlEFOrDj7BkItiaZB1q8Md7RQc7ZCMasnIDBT8/6MxtwHB3ynBfSh
+	 aKiSNXb8O+LB3JYgSo+wbKcal5fI8TyuI46W+WG4vvAo06rQRuiI3PRZNCAZ/8HpUUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516342;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516349;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wuCQVLkB0Hra0crnCg7gmWtnDglWwt59n70AotWwLYw=;
-	b=UY+mlmkzvX+c3VGkvFMIYJpQ9cgk8JcjnyZLBObT0EM9b4tVPw835LX5Pdf7jznewiMF
-	 4vKs+U0wvV9UhsP26QT6gAQk2HNl/QbwOnR2xwKOzJlNTgG2YXqDrx3i7WYc4W5ue9027
-	 jGBGjyJDQ3rTf83EGHni6C2kAURLArpv86RS6KDzsw1PhWAJrKq2+mRflaHDh/1uWn0Ft
-	 /0CyQlK/z7ZCEHaCDs9NCUnRtiSjv1k7mQmVJ5zEWwrjuf2qMmEHMa7XoBUBUwWARKbAY
-	 ymqM3Fq2HLIxlk9xKXklFkphXT5YOw2G1uybAeDSLBVLtf74Lgv9AMxJBoQ3yQ93DAQ==
+	bh=6t1IZuTEdVEbSsDPKYIzZ1sjn5E3XtRWKCJi5EC9pko=;
+	b=Ys5fT8PU4+rnxf9gIZdEWBOyRYoewV8grDpZ8/fFhl7wEskIl/66p8F69LC2Lm4Y04rz
+	 Tnc88RSZ769A5bjdLg/A03Wm3QPIUnVIyLL+MIAkwcZA/R8DAd1MqVUeQsfGGmqZHdUJZ
+	 vJOb96Ra2UAnDnpaWHS9RiE70IrdIznalVrwpU02AOQXwPS3rSv6a0hilLdkqcgBAGqpp
+	 Bs5BPH13i21iikNVLaLi9SacQitag98tntXA2iTjUyBUI1IvHplW4wlAUBBRIBufS7DGc
+	 8JecqMXyfWsMex+LF0gHXJcNgTiFhZX/oxMEft0PSZ6ngZfYsny3WVcwr+WyUGtQgRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQX1lm2m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V84iHsMK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21028606A31D;
-	Thu, 17 Dec 2026 14:05:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ED81606A31D;
+	Thu, 17 Dec 2026 14:05:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dQX1lm2m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A21C1F00936;
-	Thu, 17 Dec 2026 14:05:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V84iHsMK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D4491F01564;
+	Thu, 17 Dec 2026 14:05:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516341;
-	bh=wuCQVLkB0Hra0crnCg7gmWtnDglWwt59n70AotWwLYw=;
+	s=k20260515; t=1797516349;
+	bh=6t1IZuTEdVEbSsDPKYIzZ1sjn5E3XtRWKCJi5EC9pko=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dQX1lm2mbJ/AN+BRhYrube+iRAonoRTfdvjmkR5C2VEEGN/qgIU+fa1mwrLkqlVwE
-	 05/uo01NUjqUlPJWHnp9XETw+Q1GhFO0lhXjAdQLnqHXO7YkWVZcO1vzRkV8CoWO1x
-	 7HRuUWy/O6CTQJ0VNxDkVgKmSnZl//LvHOPRlzPnOy+mcxpqaLBSwU+7aWs534DuR2
-	 +9fn/kLtNLi/HTt2EgF+86Nxmc44KZ5aEYK0qMkFlm6U5UP8LZSsZKQkEvIiOpFzSo
-	 IcHxSUUaMuhamvA/pHmBjDfQBspcnupzrO/h11nyra9PHquy9C3ywxKeQR3vDeBLrr
-	 Xg8/WqVPw2vRw==
+	b=V84iHsMK/hvYM2U9IBY5IOLIYNCwoZktSdR5Kac9dJN6uUVoT1hDS7E6JAfLc8b+Q
+	 ndLooxJ30jNXqqzj9Q7IrNZ0dudihsTbgV4117xTLkJ+EL+Un/GE6cwg1b2kQkYa7C
+	 AXoZtPuo8Z6vfhLf9Oz4hNKMqeXaXmZM23bnJV63U7iRpZerfGBoARTre3Un7QEixE
+	 XPR49I1cUyaHv40oMiNHniiK24uLADVbW9aP1CP13efXBRvV2QqlBIxLQ94feivdzC
+	 fVSOt5Dhwul4472DGQCA/sTk7HGP54AFexZsd9QyveuEwLnR2OhzVwm7VF0Tond0qv
+	 TqErViQUcaxRw==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
-	"Ji-Ze Hong (Peter Hong)" <peter_hong@fintek.com.tw>,
 	Marc Kleine-Budde <mkl@pengutronix.de>,
 	Vincent Mailhol <mailhol@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Kvaser AB <support@kvaser.com>,
+	Henning Colliander <henning.colliander@evidente.se>,
+	Christer Beskow <chbe@kvaser.com>,
+	Jimmy Assarsson <extja@kvaser.com>,
 	linux-can@vger.kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH v3 06/10] can: f81604: Unregister URBs before close_candev() and cancelling work
-Date: Thu, 17 Dec 2026 14:03:30 +0000
-Message-ID: <20261217140440.2825660-7-lee@kernel.org>
+Subject: [PATCH v3 07/10] can: kvaser_pciefd: Bound DMA word index against DMA buffer size
+Date: Thu, 17 Dec 2026 14:03:31 +0000
+Message-ID: <20261217140440.2825660-8-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 In-Reply-To: <20261217140440.2825660-1-lee@kernel.org>
 References: <20261217140440.2825660-1-lee@kernel.org>
@@ -65,95 +67,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-f81604_close() calls cancel_work_sync(&priv->clear_reg_work) and
-close_candev() before f81604_unregister_urbs().  An in-flight interrupt
-URB can re-schedule priv->clear_reg_work or trigger a bus-off restart
-after close_candev() has run, leaving pending work and TX activity
-racing against interface teardown or device removal.
+In kvaser_pciefd_read_buffer() and kvaser_pciefd_read_packet(), pos
+indexes a 32-bit word array (__le32 *buffer), yet the loop bound checks
+pos < KVASER_PCIEFD_DMA_SIZE (in bytes rather than words) and packet
+reads do not check remaining space before reading headers, timestamps,
+and payload words.  This allows out-of-bounds reads up to four times
+past the DMA buffer.
 
-Keep f81604_set_reset_mode() before f81604_unregister_urbs() so the
-SJA1000 is quiesced while IN endpoint URBs are still draining, then
-kill all URBs before close_candev() and cancel_work_sync() on
-priv->clear_reg_work.  Guard f81604_start_xmit() and
-f81604_set_mode(CAN_MODE_START) with netif_running(netdev) to reject
-late transmits or bus-off restarts once the interface is closing, and
-unconditionally re-enter reset mode after cancel_work_sync() (unless the
-device is already disconnected) so a racing restart worker cannot leave
-the controller out of reset mode.
+Bound pos by KVASER_PCIEFD_DMA_SIZE / sizeof(__le32) in the loop and
+validate that the header, timestamp, and data payload words fit within
+the DMA buffer before reading them.
 
-Fixes: 88da17436973 ("can: usb: f81604: add Fintek F81604 support")
-Closes: https://sashiko.dev/#/bug/linux-43317392-772f-4843-b4cf-d8287de05750
+Fixes: 26ad340e582d ("can: kvaser_pciefd: Add driver for Kvaser PCIEcan devices")
+Closes: https://sashiko.dev/#/bug/linux-b4602a33-ccf2-4d0b-af53-0cbf67d122f1
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
 v2 => v3:
- - Call f81604_set_reset_mode() in f81604_close() whenever the device is
-   still present (ret != -ENODEV) and align commit message with the
-   teardown order
+ - Bounds-check against the Classical/FD payload length while keeping the
+   existing can_fd_dlc2len() DMA packet stride intact
  - Rebase onto latest linux-next
 
 v1 => v2:
- - Guard f81604_start_xmit() and f81604_set_mode() with netif_running()
-   so late queue wakes cannot submit URBs or touch echo_skb during close
- - Disable TX, unregister URBs before close_candev(), cancel
-   clear_reg_work, disable TX again, and enter reset mode last
+ - Check KVASER_PCIEFD_RPACKET_FDF and use can_cc_dlc2len() for
+   Classical CAN frames so raw DLC 9..15 frames are not over-counted
 
- drivers/net/can/usb/f81604.c | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ .../can/kvaser_pciefd/kvaser_pciefd_core.c    | 25 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/can/usb/f81604.c b/drivers/net/can/usb/f81604.c
-index 14f39c582ca8..6fc79517d436 100644
---- a/drivers/net/can/usb/f81604.c
-+++ b/drivers/net/can/usb/f81604.c
-@@ -877,8 +877,10 @@ static int f81604_set_mode(struct net_device *netdev, enum can_mode mode)
+diff --git a/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c b/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
+index d8c9bfb20230..f33ed1596641 100644
+--- a/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
++++ b/drivers/net/can/kvaser_pciefd/kvaser_pciefd_core.c
+@@ -1556,6 +1556,7 @@ static int kvaser_pciefd_read_packet(struct kvaser_pciefd *pcie, int *start_pos,
+ 	struct kvaser_pciefd_rx_packet packet;
+ 	struct kvaser_pciefd_rx_packet *p = &packet;
+ 	u8 type;
++	const int max_pos = KVASER_PCIEFD_DMA_SIZE / sizeof(__le32);
+ 	int pos = *start_pos;
+ 	int size;
+ 	int ret = 0;
+@@ -1566,6 +1567,9 @@ static int kvaser_pciefd_read_packet(struct kvaser_pciefd *pcie, int *start_pos,
+ 		return 0;
+ 	}
  
- 	switch (mode) {
- 	case CAN_MODE_START:
-+		if (!netif_running(netdev))
-+			return -ENETDOWN;
- 		ret = f81604_start(netdev, false);
--		if (!ret && netif_queue_stopped(netdev))
-+		if (!ret && netif_running(netdev) && netif_queue_stopped(netdev))
- 			netif_wake_queue(netdev);
++	if (pos + 4 > max_pos)
++		return -EIO;
++
+ 	p->header[0] = le32_to_cpu(buffer[pos++]);
+ 	p->header[1] = le32_to_cpu(buffer[pos++]);
+ 
+@@ -1577,13 +1581,24 @@ static int kvaser_pciefd_read_packet(struct kvaser_pciefd *pcie, int *start_pos,
+ 	type = FIELD_GET(KVASER_PCIEFD_PACKET_TYPE_MASK, p->header[1]);
+ 	switch (type) {
+ 	case KVASER_PCIEFD_PACK_TYPE_DATA:
+-		ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
+ 		if (!(p->header[0] & KVASER_PCIEFD_RPACKET_RTR)) {
++			u8 dlc = FIELD_GET(KVASER_PCIEFD_RPACKET_DLC_MASK,
++					   p->header[1]);
+ 			u8 data_len;
++			int nr_words;
+ 
+-			data_len = can_fd_dlc2len(FIELD_GET(KVASER_PCIEFD_RPACKET_DLC_MASK,
+-							    p->header[1]));
+-			pos += DIV_ROUND_UP(data_len, 4);
++			if (p->header[1] & KVASER_PCIEFD_RPACKET_FDF)
++				data_len = can_fd_dlc2len(dlc);
++			else
++				data_len = can_cc_dlc2len(dlc);
++			nr_words = DIV_ROUND_UP(data_len, 4);
++			if (pos + nr_words > max_pos)
++				return -EIO;
++
++			ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
++			pos += DIV_ROUND_UP(can_fd_dlc2len(dlc), 4);
++		} else {
++			ret = kvaser_pciefd_handle_data_packet(pcie, p, &buffer[pos]);
+ 		}
  		break;
  
-@@ -950,6 +952,12 @@ static netdev_tx_t f81604_start_xmit(struct sk_buff *skb,
- 	struct urb *write_urb;
- 	int ret;
+@@ -1640,7 +1655,7 @@ static int kvaser_pciefd_read_buffer(struct kvaser_pciefd *pcie, int dma_buf)
  
-+	if (!netif_running(netdev)) {
-+		kfree_skb(skb);
-+		stats->tx_dropped++;
-+		return NETDEV_TX_OK;
-+	}
-+
- 	if (can_dev_dropped_skb(netdev, skb))
- 		return NETDEV_TX_OK;
+ 	do {
+ 		res = kvaser_pciefd_read_packet(pcie, &pos, dma_buf);
+-	} while (!res && pos > 0 && pos < KVASER_PCIEFD_DMA_SIZE);
++	} while (!res && pos > 0 && pos < KVASER_PCIEFD_DMA_SIZE / sizeof(__le32));
  
-@@ -1078,14 +1086,16 @@ static int f81604_open(struct net_device *netdev)
- static int f81604_close(struct net_device *netdev)
- {
- 	struct f81604_port_priv *priv = netdev_priv(netdev);
-+	int ret;
- 
--	f81604_set_reset_mode(priv);
--
--	netif_stop_queue(netdev);
--	cancel_work_sync(&priv->clear_reg_work);
-+	netif_tx_disable(netdev);
-+	ret = f81604_set_reset_mode(priv);
-+	f81604_unregister_urbs(priv);
- 	close_candev(netdev);
--
--	f81604_unregister_urbs(priv);
-+	cancel_work_sync(&priv->clear_reg_work);
-+	netif_tx_disable(netdev);
-+	if (ret != -ENODEV)
-+		f81604_set_reset_mode(priv);
- 
- 	return 0;
- }
+ 	/* Report ACKs in this buffer to BQL en masse for correct periods */
+ 	for (i = 0; i < pcie->nr_channels; ++i) {
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
