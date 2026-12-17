@@ -1,63 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797521973;
-	b=CX/p6nLEYjeJwLk5sjm/Za1aa43S/kX9ZfkjwkV+TvzXhrXjVnCN2Dr2v9/36K7EXTQ0
-	 ScBRDOJ6W77ZUzajy6+GUUg0BO9i4AmOdS6MmybcvdITmRhMEEGldwbrZMPxzYuJFwwlq
-	 MBgO2H6CCj9TMBHBLLg663yTECrpCIIU+SvDLYQMPTt7O3ryEEDZfjoX+f3dWpaYaG+Sf
-	 XyQENmFfMezahVSFCOryiZS5TgsnknAhA4wLgYnka/3xS0moR1+Xt75Z8KoEyg0dqFAK1
-	 qwBImndmXIkaQK/6P4Hn/IHxwWM1KPy057rUjXeBTYzUhYQKxJfkf/mGxVjIxs1Saqw==
+	t=1797522117;
+	b=jV/SYc+XbU+xYtdgccXcVKIyJdlAPsUeRvHLoyC74BkDRxqTlS+XeCQYDCJrfnxFZo+c
+	 7I+OWYNpKSAhnrfJA9MONUfjXlrOPX9+9zzfBTuLlVz+O3oTUj4N7sOjXPAfsdy7QK/7I
+	 Dr7+saQLitV2RppBV9sIGfjWai8AlO0tth0C9T+r4LdNez2mPYRl7Ki4JmmwhAJNbvjj7
+	 H92K41pPrB9kIjMAnuzK0kJVV2p7BlQEPWxqtsthhfyQewiTAB5y8ieyya0miydlYH6sH
+	 2UOgHmsE1wzLTWvIl/dpgqMVYlsuqwbs8wf+7uuGpRyO/PqhBrlvUlU2B7gKkEcVY6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797521973;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797522117;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=IKBxmqDCuVOaYynwCZd8yqcq8969xW57gbhGfCPHjtw=;
-	b=PSYVzRnyhKEQXnSoeWc0WMjkHXuB4bjZjW41smxHZyG/6tISWWB7EZj0yHZjGYvVbux5
-	 lo5b6q7SLrxj9dbevgDPruRKbEkHIFNlpr5t/T6TZfdrsiq67HsTuo/vYVj19W4JMQdAQ
-	 vvnGi8mwD5yCL7q3iB24QUV5uGLNAr4zMJtdQSw0CmQ6BBg0+yqmDmKZQkUsRscdnJRvo
-	 NJ/GIaUtbY96tH/MplfbLa7Ie38bOqyrZA3DZNfIipWkaGRRb6rAwM9f4NP3+Mt5sSF7g
-	 JjgSN9oD9nGF68SBSa+WOXdATDmaElKiaAEAV0M8pTtPz9P1UrjGsSM9WiU1JuJO34Q==
+	bh=SRTHHeLv4jVdUF2ONseilSXhYst5NXC3mU/56nDVHLM=;
+	b=xfGRBaD8gOZ7TV5KoE8PPFovCXP7O5SAXhur2rO6Rmp3/LduBqxjoAjv9jlJvm8paKaX
+	 i3XIx4tDcQfdt0zQ1XX5LOk5KmVhh5It9FN8bEP6nbnlRM2cKsHRXQ6Gx+8uC2zkLRD54
+	 HZUgg0JBPoKfRMF+jThVhKkw4F+bDcH7zwYK9JrA2d2I8f1xCLrwdoMsxJBroN1jkUh/v
+	 jY4lLGmLTFBtus22SbZPS9jXKOkguWgHnFC+phO/cVLqdHNmtu5OenKuHqNvVj6bvonyl
+	 UpFh6j+qjoE57hB/VZhotm235+LOItrAf0lL+5GUbj9petgh3pKPNCpyQyeo+un5lOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLbZpa7T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DfH+YQv/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5770606A329;
-	Thu, 17 Dec 2026 15:39:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A72606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:41:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fLbZpa7T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B37A31F000DA;
-	Thu, 17 Dec 2026 15:39:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DfH+YQv/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D5B91F000D9;
+	Thu, 17 Dec 2026 15:41:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521973;
-	bh=IKBxmqDCuVOaYynwCZd8yqcq8969xW57gbhGfCPHjtw=;
+	s=k20260515; t=1797522116;
+	bh=SRTHHeLv4jVdUF2ONseilSXhYst5NXC3mU/56nDVHLM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fLbZpa7TLrjcwJ4K6N4q9YKXU2SBgN36sKDrzvhwShq5pE8ZIj4/3wE39BH0fwSr5
-	 Q0kECp18YtOfhjLlMLqf2GBIOVwsOEHh/CIGvQy4KM+n8secW/hdK986Z7gEe42CBn
-	 TBYPXkYnk22R1zhA6TtzdcASaOy3c9+S+rEMzjzvMtchqRm39PebdSrsBfLB/JDWCD
-	 coyD0/s7tsRbTQYJczD1eibaSEUYul/kGh1HL4o4hmtfuk1Lj0xfSO7qeSGo1fAhXe
-	 e6WPlBqBk/jn45MHbbp9ddeqwQNcFkQPDBH6b6rf89hfQVdphtUn+Z86uULW1Fc8f6
-	 d6Z3VRhRzx3PQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Biju Das <biju.das.jz@bp.renesas.com>,
-	Phil Blundell <pb@handhelds.org>,
-	Samuel Ortiz <sameo@openedhand.com>,
-	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
-	Takeshi Saito <takeshi.saito.xv@renesas.com>,
-	linux-mmc@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 4/4] mmc: renesas_sdhi: Drop unused 4-tap division in manual tap correction
-Date: Thu, 17 Dec 2026 15:38:38 +0000
-Message-ID: <20261217153859.3079590-5-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261217153859.3079590-1-lee@kernel.org>
-References: <20261217153859.3079590-1-lee@kernel.org>
+	b=DfH+YQv/HoxWfxiHtFEzuxaYRsauWmsmK6/76wNdS4M1YRCh0KrEd2ukvo6M4rU3u
+	 EIZ7wI2EVkuS4yriHTyix39HpwfK34jtQyUICUtpUca2tS4mGd7qzGvZh1L+41gCZq
+	 wWpehafJMWUhUSE0jRMbFzlM7BSiC2k6Oh9D6LlK/E9wbmD5T0MjfBdtXupIqdA4L9
+	 w7EtI64LEPb/xFiavdBmRPsPV57NnP66Qj7IQ9SasNTKnNKkn+KHnlDNi4yB+zVzQD
+	 ThciDLenVqvkg5s8z4o0mUdwjKsJRREd7UvspDeYiauW+iCKZIfN/knjYUIUEDD4gv
+	 i4jimlhxbwePQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sanman Pradhan <psanman@juniper.net>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.1.y] nvmem: core: reject reads and writes beyond the device size
+Date: Thu, 17 Dec 2026 10:41:55 -0500
+Message-ID: <20261217154107.3194027-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121605-vindicate-approve-2c08@gregkh>
+References: <2026121605-vindicate-approve-2c08@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -69,62 +62,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-renesas_sdhi_check_scc_error() returns early whenever the controller is
-running in HS400 mode with the hs400_4taps quirk, so
-renesas_sdhi_manual_correction() is only ever called in 8-tap modes
-(SDR104, HS200, or 8-tap HS400).  Passing use_4tap into
-renesas_sdhi_manual_correction() and dividing priv->tap_set by two
-therefore programs half the intended tap position into
-SH_MOBILE_SDHI_SCC_TAPSET during 8-tap SDR104 or HS200 transfers on
-SoCs that have hs400_4taps set.
+From: Sanman Pradhan <psanman@juniper.net>
 
-Remove the use_4tap parameter from renesas_sdhi_manual_correction() and
-write priv->tap_set directly to SH_MOBILE_SDHI_SCC_TAPSET.
+[ Upstream commit ae35ac13e1a527e9daae791598cbb1c11e0026f9 ]
 
-Fixes: 11a219606a9b ("mmc: renesas_sdhi: Add manual correction")
-Closes: https://sashiko.dev/#/bug/linux-735317da-fe00-4630-b954-5dcc1052aaa8
+The nvmem core passes the requested offset and length to the provider
+callbacks without checking them against the device size. The sysfs
+binary attribute is bounded by its size, but the in-kernel device and
+cell APIs are not, so a caller can request a range that extends past
+the end of the device.
+
+Add a bounds check to nvmem_access_locked(), the common entry point for
+device and cell reads and writes, so out-of-range requests are rejected
+before keepout processing or provider access, rather than relying on
+each provider to validate. The subtraction-based test avoids an
+offset + bytes overflow.
+
+Fixes: 69aba7948cbe ("nvmem: Add a simple NVMEM framework for consumers")
+Suggested-by: Srinivas Kandagatla <srini@kernel.org>
 Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Signed-off-by: Sanman Pradhan <psanman@juniper.net>
+Signed-off-by: Srinivas Kandagatla <srini@kernel.org>
+Link: https://patch.msgid.link/20261201232657.537736-10-srini@kernel.org
+Signed-off-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+[ sashal: Moved the bounds check from nvmem_access_locked() into both nvmem_reg_read() and nvmem_reg_write(). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
+ drivers/nvmem/core.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
-
- drivers/mmc/host/renesas_sdhi_core.c | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/mmc/host/renesas_sdhi_core.c b/drivers/mmc/host/renesas_sdhi_core.c
-index d36c8d45b679..3c0e5dd3001b 100644
---- a/drivers/mmc/host/renesas_sdhi_core.c
-+++ b/drivers/mmc/host/renesas_sdhi_core.c
-@@ -820,7 +820,7 @@ static int renesas_sdhi_execute_tuning(struct mmc_host *mmc, u32 opcode)
- 	return ret;
- }
- 
--static bool renesas_sdhi_manual_correction(struct tmio_mmc_host *host, bool use_4tap)
-+static bool renesas_sdhi_manual_correction(struct tmio_mmc_host *host)
+diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
+index a3ab4829d1867..e957939d23e2e 100644
+--- a/drivers/nvmem/core.c
++++ b/drivers/nvmem/core.c
+@@ -164,6 +164,9 @@ static int nvmem_access_with_keepouts(struct nvmem_device *nvmem,
+ static int nvmem_reg_read(struct nvmem_device *nvmem, unsigned int offset,
+ 			  void *val, size_t bytes)
  {
- 	struct renesas_sdhi *priv = host_to_priv(host);
- 	unsigned int new_tap = priv->tap_set, error_tap = priv->tap_set;
-@@ -881,8 +881,7 @@ static bool renesas_sdhi_manual_correction(struct tmio_mmc_host *host, bool use_
- 	}
++	if (offset > nvmem->size || bytes > nvmem->size - offset)
++		return -ERANGE;
++
+ 	if (!nvmem->nkeepout)
+ 		return __nvmem_reg_read(nvmem, offset, val, bytes);
  
- 	priv->tap_set = (new_tap % priv->tap_num);
--	sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TAPSET,
--		       priv->tap_set / (use_4tap ? 2 : 1));
-+	sd_scc_write32(host, priv, SH_MOBILE_SDHI_SCC_TAPSET, priv->tap_set);
+@@ -173,6 +176,9 @@ static int nvmem_reg_read(struct nvmem_device *nvmem, unsigned int offset,
+ static int nvmem_reg_write(struct nvmem_device *nvmem, unsigned int offset,
+ 			   void *val, size_t bytes)
+ {
++	if (offset > nvmem->size || bytes > nvmem->size - offset)
++		return -ERANGE;
++
+ 	if (!nvmem->nkeepout)
+ 		return __nvmem_reg_write(nvmem, offset, val, bytes);
  
- 	return false;
- }
-@@ -933,7 +932,7 @@ static bool renesas_sdhi_check_scc_error(struct tmio_mmc_host *host,
- 	    SH_MOBILE_SDHI_SCC_RVSCNTL_RVSEN)
- 		ret |= renesas_sdhi_auto_correction(host);
- 	else
--		ret |= renesas_sdhi_manual_correction(host, use_4tap);
-+		ret |= renesas_sdhi_manual_correction(host);
- 
- 	return ret;
- }
 -- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+2.53.0
 
