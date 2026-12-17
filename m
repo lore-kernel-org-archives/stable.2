@@ -1,66 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506753;
-	b=dAniWx02dP1ufoCFPWWx7Cddd+XQYWwEgiPiE/pgHviRfINHFIcrengVjFuP93Yumyyg
-	 BHvc1+m0HKaBoEI6PmmeLcIRqAGIJIulUmECqs05MnZXJEUeakGY0+rMpHAg6GwX5Z9aK
-	 DWFPHd1sgSC35/aG2KzM0nTwMa4Atn9gGWixT3xuT/nUUO3UaAdOrV7croRTCwZay00hb
-	 fiuhZfWF+OSccmOUVwiHbAGJ+BEJPBDY4KCmbf818UVms3+bsop2yGx2U1/25tIWnq2PP
-	 oVOSGwcWaoxDxaPD51Lwqh6TEyEef3Z4fTnQiNSQYl6NO6aiH8Ia6G+CasHQSI+TA8Q==
+	t=1797506758;
+	b=KtNZzKOG1iOFJrPzdaPBlY0/VeQK5pHd40Jqe5DIHmWnp6SoMAC6zDLO1KW4hdoKLDUh
+	 leEhAbjOBqyRwBfSfFYou8gspQINxaNe145g0YWPMFo4ZwOk50ZVi2Np0hUlmLNrHHNZn
+	 fV4ZSljL+oPwPCtJcK1+9KfUED5Uj8sKCSC63F8Vzrm06UJM1IxxCmshmVFlsXIsKLJnY
+	 9Fjt6ksnibC1BPzeDK78R9uCIwVaG3n/8KmZMqeKSKAlER1/icUS2hBDz3QFUEGkOLRQ4
+	 MCvBIAK0wlR5qRD1wrfao2VWNBgFCUDTAt+4HglIHEMh+SPjWSe77VFKKoqO/F4wWpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506753;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506758;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=2lA7SD5z/Kk7upZ0oFhAJRALdg/etQu0ZW9nfhM3nSg=;
-	b=1BZ/ASAUu8yva0tGMmb+zHJH7P5Gj+ae0vDa9FOG53fEt/RKyQ4Tekzs7I2C1dUEDypQ
-	 00pSEbrt/JWLD9dBE2g35VsViKmcDEDZ7oLGEV5xwhuzdZ4KnBaYUzoZtqOwiJDIyfAT9
-	 xA9hN5w6ztCIGyQX++6em2rJ01XzdBQGP7xfjtMFvoWPXP8r26Hl693EjMS284740qX92
-	 3deot2IDto8BYZ93x7/NJELOAz/ypq+9DNhJjYafgcbjOxTtxM5PQ5FPt66YmeI/6qXxq
-	 y3DRc6Sc17itmp4/fchLoHHGp8uFTFUoHtKN3ojEMrc1aCLHspZDtXCZ0XwMc9Pr38Q==
+	bh=+PajA1KYuqWWL9xk4LLzUcKJpMQEUp+YuvumBjf05+U=;
+	b=rt/jcyh6gA5Tb7MxQTkpaylARMlU4/yhDzwmYs680Iq3kMPVWVqbKFMvC5sBZ9yWfbgu
+	 oBcP1Zh6iTiL00/rNrWY+vjjPMqdDl0xJjnywNliFqh2N6O+70PAKK1f2kqfRDY9iGZPm
+	 iwEmhauBia4eDIJc4kpNwlh+oZjv+K0JpHFgWbyMrp+vUmXjv7zkGorwUUjl4xlhEyFuR
+	 ZgYXgmLnaJ1TqDJ6N/uQxsGQEWu/0hBqNiSMu8NuDlG/8tqMe7I4pjnnDm2q/kDUBlYOX
+	 aAid4CtjCt8erXt8aLSq5hGYpysj5lYHhjE+b7L+7xvVeaytvdnXPeAnobPK67wbALA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wRgEFxYY;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=H4MABXfT;
 	arc=none smtp.remote-ip=185.246.85.4
 Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D9C606A31D;
-	Thu, 17 Dec 2026 11:25:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30D9C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F99A606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:25:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F99A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=wRgEFxYY
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=H4MABXfT
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id D54A24E4198B;
-	Thu, 17 Dec 2026 11:25:51 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 14D374E4198B;
+	Thu, 17 Dec 2026 11:25:57 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A9488604ED;
-	Thu, 17 Dec 2026 11:25:51 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2554F103C0B34;
-	Thu, 17 Dec 2026 12:25:45 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DC97D604ED;
+	Thu, 17 Dec 2026 11:25:56 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 652EC103C1F92;
+	Thu, 17 Dec 2026 12:25:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797506747; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797506752; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=2lA7SD5z/Kk7upZ0oFhAJRALdg/etQu0ZW9nfhM3nSg=;
-	b=wRgEFxYYFM1E2RbmmjGVv2baYu+DLcgYaIFkXbS8Q1WpIOSLXQdV8mzxEdTdtp5Fo+n/D3
-	zjZSl/WzgDpRhjBINDFyI8RHgR+D+9Ra7xt4dFk+F8do+0JO1m0UR02Ge/JMwm1X3UD/He
-	Z7cK0uYRK/nQOHGbrZM0MJaGcEjoJOeSvJazBa27zuWGEXRG/D03jgpJTjo77XpOf63sSA
-	nJy5+ainM+IlE1wuxelH+7c/BNwOnP5nNJxDfNn111uG8Emjo10C9UnsX0Zfmy3HM1ukmX
-	bLgvo0zN9EpBNT+PRCmGBXzFNalQKaPBh5Fg38Bl28qkz/w4rsmAsNwvgoIEhA==
+	bh=+PajA1KYuqWWL9xk4LLzUcKJpMQEUp+YuvumBjf05+U=;
+	b=H4MABXfT0ijTOEPFZBJE5oUnH1JGYQ/dfPswaHEqPjK590vM70sxqomGKttqrM+Tkg4vBs
+	CUCUMDuLcc/+3wQ08+eAHBC/vVPZZCM5jENkh/pswnqizohN4pXCv0mcq4oqsF6WvNqF+5
+	VcV3GaVjkPANVIQo510pg5rdOalrReGAip0YL4ZQ1xQ9v8jiJQiyHB1+RA+X9/HT8/oVbf
+	jvsjjH1pToQ/rWZpD9UDmgbPe9vx+mleolBZ/OYgg4feKkYIuG6V/btyZnNtbJKgrjVDYq
+	3hWQPkQEDzrDzsMicZfiQ9oiMlF9md0uIIyAM0vgV8Ul7LjfS22VQ3C0mBBH2A==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: richard@nod.at, vigneshr@ti.com, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261212044222.2937531-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212044222.2937531-1-yuanfuxie@stu.pku.edu.cn>
-Subject: Re: [PATCH] mtd: rawnand: sh_flctl: fix NULL pdev deref in flste
- IRQ handler
-Message-Id: <179750674502.120437.10364917016766368825.b4-ty@bootlin.com>
-Date: Thu, 17 Dec 2026 12:25:45 +0100
+To: Vignesh Raghavendra <vigneshr@ti.com>, 
+ Yuansheng Yang <0xbeac@gmail.com>
+Cc: Richard Weinberger <richard@nod.at>, linux-mtd@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261214083424.3846701-1-0xbeac@gmail.com>
+References: <20261214083424.3846701-1-0xbeac@gmail.com>
+Subject: Re: [PATCH] mtd: nand: ecc-bch: Clear ctx.priv when freeing engine
+ configuration
+Message-Id: <179750675128.120437.13881658186275744766.b4-ty@bootlin.com>
+Date: Thu, 17 Dec 2026 12:25:51 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -75,20 +76,23 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Sat, 12 Dec 2026 12:42:21 +0800, Yuanfu Xie wrote:
-> flctl_probe() registers flctl_handle_flste() as a shared interrupt
-> handler before flctl->pdev has been assigned.  The handler dereferences
-> flctl->pdev on its first line:
+On Mon, 14 Dec 2026 16:34:24 +0800, Yuansheng Yang wrote:
+> nand_ecc_sw_bch_init_ctx() assigns engine_conf to nand->ecc.ctx.priv and
+> frees engine_conf along with its internal buffers on subsequent failures
+> (such as nand_ecc_sw_bch_init() failure or OOB ECC layout mismatch),
+> leaving nand->ecc.ctx.priv pointing to freed memory.
 > 
->     dev_err(&flctl->pdev->dev, "flste irq: %x\n",
->             readl(FLINTDMACR(flctl)));
+> Callers such as raw NAND drivers that invoke nand_ecc_sw_bch_cleanup_ctx()
+> on their error path then see a non-NULL nand->ecc.ctx.priv and trigger a
+> use-after-free and double-free across engine_conf, bch, req_ctx, and the
+> scratch buffers:
 > 
 > [...]
 
 Applied to nand/next, thanks!
 
-[1/1] mtd: rawnand: sh_flctl: fix NULL pdev deref in flste IRQ handler
-      commit: 89cdc469dfbf9e424b6f66fb38d677b9b556d616
+[1/1] mtd: nand: ecc-bch: Clear ctx.priv when freeing engine configuration
+      commit: 0937f4b6d151899b71139facbc0cb0c3f447cc1f
 
 Patche(s) should be available on mtd/linux.git and will be
 part of the next PR (provided that no robot complains by then).
