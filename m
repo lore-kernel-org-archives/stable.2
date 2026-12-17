@@ -1,73 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523552;
-	b=0xKaWFP+kj6NcVBb64PIv0yjB1AqliWc8zGNwTu2nCamh5IG6p/eqPvkXm280ULykh4K
-	 G4yzHETlgS9fAZ92makba1St8zvyt8lU+Yjnq0sWBF3VZm3ePi9HpWwbvBDI1R8Qn3Vwq
-	 3YHNW6su8fVYvH8iE68jpHIFjgiEXMd6td+KAQ2AfYZDbSIehAZteY0QnWlF6t8f/Am7H
-	 XX3Khz9FusRTgIVBj7zQpPcbPon68CKXc35+FD4KuiRbPkysghVDFgD6DikB0APtSFFTI
-	 H7sL4IjH7tuV+/6Li2rOQRHBAVlU0nI5wCEkq1ITI7LqY4EUeWgYPBrY2e1+jYSzuFQ==
+	t=1797523641;
+	b=mYR3GcCcXQhCPXckNeAB7Bgkol6EJn6civhWbx9PkdIi9BBzHnWjTQUEkkLoawAIZfIX
+	 B736+FLAGsftKrsIT0KSN9ADEKqFljfInJGpHp8+ei186IBYd0/5TLGubsxOn3vooIHgN
+	 mRDctN7miIMA8ga75hRGrUvXiiGDBjJ6jK9blOZizJPAoR12r+4q7kdMuk0ACdlD6cbq0
+	 SSUyC6l01x1FiYK2em7lsEl68k8rJiPdaRl3kgtDHcuYuDcNvp3zdt3IzOtK+4PBOOl62
+	 mydJgH8Re/4qMRzmFZ9lX8k/NxGd/v+AoOQ29wKUHJGsUYe5vdHs3MtG7tX8LeEMaag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523552;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
-	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=LMDfdFVjjdaN4SWroUQFnJxo77+ab4ncUhkg5Imq3B4=;
-	b=yvItt84sTon+sKsQUF+bcm3Chj2bOzlFZcKS8yywi+CIU9cdL+/JG6qMZAM+OqvvOD4s
-	 yk9DxwNqfbHW/HpVtEOZC7VZfBvdhE3H7FhLcII6y6Lc1G0J6ZEN9C/T6Pn8tIABawe2L
-	 u+B7jT0O4EYgnVeaFsRHU+Ywq/TkPjUSu9v978zI4iQ8RHEgFS/IUWRKSCdg568lgWuvR
-	 jR4tosgLEh1Xh/nSgrtA0TZpibTBWAV7PPgIL6MW3e8SVxOG1cPbbW7WPTFAFrDSKT8wO
-	 wD4eIkGUh82biHIF0W50esORmJzU37KUqDQK7R4ystLaq/HyMIErjdWm/iMdxBRXW8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797523641;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=d2Ur3rIyhGaLFOJmYHnQ8k9+GqGPZMbivaSzO9yBJew=;
+	b=YnFckoEsv8UkVTxAYxa31SoM3Kqgnlf3OX2NSTLGmU6xEpqkoBCUdGAgNY5LAaMdMUX3
+	 ERZ2CmOvrKc87lv/oqwPjBEticu9kTFUoLgAdzly7uSHmgGNTi2GiJn1I2AeYQw1LGkD1
+	 bhYqB7r1c2ymAj7EBMhywYuf/CYYd2GUWpREWEa/P86yIx2IJven1Gf31/HylcZt8flZW
+	 TKClnKooAfGGSOwTK2Eqg5H2MmRgBoZDgO1RhLfUmizM2irmEtAYRBuEYnddzbZCc8dJj
+	 4A9yO6I/FaBAJrXB/0jW7l+a/zdJ6Z4M/YWNdOVcGvxTk4fZFWbjHbVgvh6FlDtfc6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TsKqtjd4;
-	arc=none smtp.remote-ip=209.85.221.69
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com [209.85.221.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGcnEjBB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59C5E606B7E9
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:05:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59C5E606B7E9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jpiecuch.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BFA4606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 16:07:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=TsKqtjd4
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4ec2ff82ad3so486663f8f.2
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 08:05:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797523551; x=1798128351; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LMDfdFVjjdaN4SWroUQFnJxo77+ab4ncUhkg5Imq3B4=;
-        b=TsKqtjd4vY/1Oof2w+0WtWNUJqeCnVs0g/o+Tniwdxe8Py7eMmAx5Zdkazm85fH6yP
-         62JJpD9zRmfrXrxUJ8Y+shFDavL+sJZR4jRXECuMdD0lPTH0ny/AUPNGyIZN6JzXknfg
-         m2/GpwAllEDUuTl8jHrBIDx/7CrsOWTN5vPSJHpTSn4Q0CfRhmQvLs3sBuWqYbTIOFW6
-         475xkQEnEz20jJUVoyIJwfnJYH6PID4VSl44PprxEcDnTEXtKXKodx/18KwlVXRTEhVT
-         52eGRmB+Bd1tWI0Q45j8HLxl65TQrgAv+Ll0b+PkEPvsHOabAYVmi9JL94RhbOYWbsir
-         8z1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797523551; x=1798128351;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LMDfdFVjjdaN4SWroUQFnJxo77+ab4ncUhkg5Imq3B4=;
-        b=SG9v87gQidSJd7Qj5whkFvkyXx1ttCTs/Xlg7xAlAQGgzt5WZBKsS5jJv/1hlghAH0
-         2nMpkqRHipmNUyV3BrpLqznlpG+FOnNx8JOA0zq6xcCS5nj0OiSz8DmZcykhPOmLjMU6
-         4R90KuxcnPMl0oAb0wVXKUuRVvwrudH/7XlGZn7sSl3nyLuYyeny4IWjHU+jzR9Y0QjF
-         DAyXZpseHL8W/knO7ogfQpEVePzfSfJe//Fq6sWM1FUF3/PSfB0eHHcQSvjnjPZtUtb0
-         KwggKxlEezO+l1QU7o14f0rw2fOCSrC3TEcx85V9pZ5ndoX04xvq9VcGIYRuzp59DdAK
-         KoNQ==
-X-Gm-Message-State: AB4q+uE0rCJQGUPBi7naZ5YqdapiXu+Yv3NtOHvp8yW2HvA31dymC+wP
-	uWAHCf/YGeUgFBVXnhDmWONFYPJAfVBxHmOZC3ea/RfO0/JMVFq6RlZdlfiDhIiJTfhOzumfep0
-	PHr/r63Y8DfnqrQ==
-X-Received: from wmbh20.prod.google.com ([2002:a05:600c:a114:b0:4bc:2a4d:9b44])
- (user=jpiecuch job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:600c:a0b:b0:4bc:19d3:778a with SMTP id 5b1f17b1804b1-4bd9dee88c5mr40337385e9.0.1797523550381;
- Thu, 17 Dec 2026 08:05:50 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:05:47 +0000
-In-Reply-To: <2026-12-14-1-daily-reply-0015@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGcnEjBB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 135B61F1F3F3;
+	Thu, 17 Dec 2026 16:07:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797523640;
+	bh=d2Ur3rIyhGaLFOJmYHnQ8k9+GqGPZMbivaSzO9yBJew=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=oGcnEjBB0ybPM8nFxW83WlZ24LWrwJ2DxuW7B9VBXYMdrbrqRRCxux+uTpBWr0Q5i
+	 7uy1aeRpCzyGmK16apEfG4LsxeN/Sq4ERhZFz+zHBQCwD8rGsYBCRb1jTE471ZpkZ0
+	 MtCKUnXzfSzr0qwHUqV0QdXHFPrhESUotmY/yjJCX5j43Q/K5wz0MaxbUOwTZByknN
+	 fV5raTTr6DGEmg6o0S0hqHgdBayjUZDN1h3J6M6BP1FSdTEkKYovpI5/5CgZf7g4IL
+	 v2Yz8kbY6nBBYCbjl/PkCE9L/Nj13veZQCxbTniHuB/Gx/AkSHEEQVD1u5rPwMREF5
+	 cILhvL6J7UUwg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Miklos Szeredi <mszeredi@redhat.com>,
+	Sashiko <sashiko-bot@kernel.org>,
+	Li Wang <liwang@kylinos.cn>,
+	German Maglione <gmaglione@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.6.y] virtiofs: fix DAX range leak on unmount
+Date: Thu, 17 Dec 2026 11:07:18 -0500
+Message-ID: <20261217160652.3272649-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121651-unmoving-mayday-a97c@gregkh>
+References: <2026121651-unmoving-mayday-a97c@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,47 +60,70 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261214141447.2096622-1-jpiecuch@google.com> <2026-12-14-1-daily-reply-0015@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261217160530.2521315-1-jpiecuch@google.com>
-Subject: Re: [PATCH 6.18.y] sched_ext: Skip put_prev_task_scx() ENQ_LAST
- warning under core scheduling
-From: Kuba Piecuch <jpiecuch@google.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: stable@vger.kernel.org, Tejun Heo <tj@kernel.org>, 
-	David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>, 
-	Changwoo Min <changwoo@igalia.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 20:09, Sasha Levin wrote:
->> This is a 6.18.y-only fix: mainline v7.2+ already applied this change in
->> d954004205c1, whose remaining hunks depend on commit 4c95380701f5
->
-> d954004205c1 ("sched_ext: Fix rq->core_pick corruption under core scheduling")
-> first appears in v7.3-rc1, not v7.2.
+From: Miklos Szeredi <mszeredi@redhat.com>
 
-Right, will fix in v2.
+[ Upstream commit af26326fe13156b7352d6fb31300322703f7d276 ]
 
->> +		 * Under core scheduling, a pick dispatches only when nothing is
->> +		 * locally runnable and can legitimately go idle with @p still
->> +		 * runnable (see do_pick_task_scx()).
->
-> do_pick_task_scx() doesn't exist in 6.18, and dispatch there happens
-> from balance_scx(), so this comment describes mainline rather than this
-> tree. Please write one that fits the 6.18 code.
+generic_shutdown_super() clears SB_ACTIVE before calling evict_inodes(),
+so at unmount time fuse_evict_inode() skipped fuse_vdax_inode_cleanup()
+for every remaining inode.  The DAX ranges owned by those inodes stay on
+fc->vdax->busy_ranges instead of being returned to the free pool, and
+fuse_vdax_conn_free() only frees free_ranges before kfree()ing the
+connection, so the busy fuse_dax_mapping objects are leaked.  Nothing
+warns about it: fuse_free_inode() kfree()s fi->vdax without checking
+that the interval tree is empty.
 
-Will do in v2. The new comment will say that core scheduling can force
-the CPU idle even when @p's cookie matches the core's (both are 0), which
-is the case this patch fixes.
+Call fuse_vdax_inode_cleanup() regardless of SB_ACTIVE.  That is what
+virtio_fs_conn_destroy() has always assumed ("Soon evict_inodes() will
+be called which will free all memory ranges belonging to all inodes").
+Unlike the FORGET in the same block, which is pointless once DESTROY has
+been sent, the DAX cleanup is the only thing there that owns memory.
 
-> 6.12 has the same false warning: it carries
-> b7d9c359e5cf ("sched_ext: Don't warn on core-sched forced idle in put_prev_task_scx()")
-> as well. Could you send a v2 for 6.18 with both points fixed, plus a
-> 6.12.y version?
+On a full unmount virtio_fs_conn_destroy() has already run by the time
+evict_inodes() is called, so the FUSE_REMOVEMAPPING requests sent by
+fuse_vdax_inode_cleanup() fail with -ENOTCONN, which
+inode_reclaim_dmap_range() ignores.  On a submount unmount the
+connection is still alive and those requests are both valid and needed.
 
-Will send v2 for 6.18 and a 6.12.y version shortly.
+Fixes: c2d0ad00d948 ("virtiofs: implement dax read/write operations")
+Cc: <stable@vger.kernel.org>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/bug/linux-3b38f8c0-5e4a-4c21-87a6-4f96cc3cf147
+Reviewed-by: Li Wang <liwang@kylinos.cn>
+Reviewed-by: German Maglione <gmaglione@redhat.com>
+Signed-off-by: Miklos Szeredi <mszeredi@redhat.com>
+[ sashal: Replaced the VDAX helpers with their older DAX equivalents. ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/fuse/inode.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Thanks,
-Kuba
+diff --git a/fs/fuse/inode.c b/fs/fuse/inode.c
+index 990411ada7474..dd04a5e77d264 100644
+--- a/fs/fuse/inode.c
++++ b/fs/fuse/inode.c
+@@ -149,11 +149,16 @@ static void fuse_evict_inode(struct inode *inode)
+ 
+ 	truncate_inode_pages_final(&inode->i_data);
+ 	clear_inode(inode);
++	/*
++	 * Must be done unconditionally: the DAX ranges owned by this inode
++	 * are freed nowhere else, so skipping this on an inactive
++	 * superblock would leak them.
++	 */
++	if (FUSE_IS_DAX(inode))
++		fuse_dax_inode_cleanup(inode);
+ 	if (inode->i_sb->s_flags & SB_ACTIVE) {
+ 		struct fuse_conn *fc = get_fuse_conn(inode);
+ 
+-		if (FUSE_IS_DAX(inode))
+-			fuse_dax_inode_cleanup(inode);
+ 		if (fi->nlookup) {
+ 			fuse_queue_forget(fc, fi->forget, fi->nodeid,
+ 					  fi->nlookup);
+-- 
+2.53.0
+
