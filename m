@@ -1,47 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495530;
-	b=cugxLsG1gxzdRRwolo6yw/I5AXUZEvKzJTCCWg60efUYIDK+ZZCyYSsHa3GPmS7TU67z
-	 GVGL2bcZvwim+c8ZvoyT1cKYke275Cn+oSM4JUoHgar37XUAa9jNf7+g4V3dNGhqXGiAC
-	 ScpM9v2CJ+ShFn4J1l03RNCOD1t4bqGMgPcEdjycLvj6RLVHflh1sDQYgCXuTaKBdSSI8
-	 yUS8/5/LgJNIzeBw+idxIDW2itfQWpW1wZ5/hQBMnEUTcywfNA0208k+D9enyYuSuo25q
-	 COCpLDO8kvTotKTvHsbCvVBVaCUcUS4ZW/QK5bW5vCMR/50UroHXtWYFout/8vY1nmQ==
+	t=1797495678;
+	b=p5M63iVuHaa3m4v9Tl8VuVbQ0PObNWiAkv4siUoyt4ppUrZJ5Iq0AfacqxLACOWGYmNu
+	 dYwlP9YM+qWIqVEdOIs2/UIDUeAuYvLLf6DT6Q25C1DRJR0xeiv4SHzJy0e98Z9a3jYOC
+	 OMlj/XVXxPCpNCkoFQI79KeyNgLLigOGb84iU6gI8y9o1us50tjqNPg7QVO/07MydgwnU
+	 HUlA5F7BR19FmkJ3hCYV9B6PcUpyiTMxB/N52fBonBiNNFm+T1TcI4InAwy7KBas5xEVr
+	 WYFLbaynDCpxBNi+cp/66PlHthNOS921JOIIk5jup2wp4v+AVV1s6R3kl6P34q7OyFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495530;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=cVJc1q3ukRYvtavKC0DFGItuGMgkUfzfvjhD8td9QbY=;
-	b=RBgco+Af8PXUjg/Z7PEn5FC8E30DCXoqAqkWWPBUDx1eFKyRiOnHdnsSSem7HW6fw5ve
-	 wDvIv1yas6rh/MUNAzM40adcbOyGXghKNWYAHUxPBu1cObHwAMbvPg+A2bnEiFYzslyRB
-	 LtKv2upEzr6QR7MJJIr9LYwIVr5PDRTyGAdeyaRZbTvG34Da8lVrqG9zlNgRf2KNbMuiN
-	 AV+uI5sTRBEmLD0jg8UqvaTX71ch6/JlR1Acbu0si5Mxi9ljg29FR0ly+bl8RDDQk/ICW
-	 nUjYt1ho/wACYRMPfbeav275FLPnkE8MJilVzhMRLSYlZzlfyQod8qqXO0Ssa4p0pdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495678;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=A5TIiYFaKMlD2C/DOAIAZQbePlh+ZOCXiqCNog4hrVM=;
+	b=NDgnUILvgFAILymxl4K9CqeRqFhacOWg+qWjlbXiv1IxPP3ZW+/ZHrvrmZcpDiU04sAw
+	 5GbjVKWx3fc1O+wMM/amvZlbMYyWovj6dziM+fgosObZZrTBLaXObULhXFuKXI5jlkOjU
+	 7mZh5Eg1q8JNO5J5OykZjQEVQug4d/jZsyGBnSuIK5FHb3FY3AJ8vCGY++3f8c0tNZOrv
+	 pXmqy1x5VedyHFpPclHuQbUB03AOopWxw9nXy29dgh7W/i5rlD1VeSZytrvI/Fozi+l+y
+	 AzWrfjOAjLjd46+4inZJSu9uGBlamYTZOFonOWAb5Lrv35ngJFvdv/ruovmyWsxjbIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iyAk+DZ5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=fkiaQvc6;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AD70606A32E;
-	Thu, 17 Dec 2026 08:18:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5D5606A31D;
+	Thu, 17 Dec 2026 08:21:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC5D5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iyAk+DZ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABFB61F01564;
-	Thu, 17 Dec 2026 08:18:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797495530;
-	bh=cVJc1q3ukRYvtavKC0DFGItuGMgkUfzfvjhD8td9QbY=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=iyAk+DZ5C3Tq6ZPU/+n/67NS91sieP9GMteJuOZObb0yEHxOAt7D+5qvZiQcUEPga
-	 Yw+nzmCmJt/niSlh/OqmKr/jtzaNiPZAvp7fCWm3t1a/IwL7Deu/MDpWD2yV/zz0zC
-	 shyLNDBiuGWlvPXWOHRCRxlPmZYUP4PnpPF0y2+0gm2wCWKO2uxi7Wlk8zOJW20usO
-	 AkvEgzYfsbRuWRmqpQrHXQHIpbWV92ZhQKTWQ7zqqF4U4mzr6L6EAHYucWE93D9JJP
-	 KSYK64SBK17RaukMzYtAph1KNS6Urk7KooMihPeiyy9mntXniA5TOwBLx5n1Yssr1X
-	 eS+TNabBKwQ9w==
-Message-ID: <387f72b2-676e-471f-9360-30711f4c827b@kernel.org>
-Date: Thu, 17 Dec 2026 09:18:46 +0100
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=fkiaQvc6
+Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71471697c;
+	Thu, 17 Dec 2026 16:21:13 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: Bjorn Helgaas <bhelgaas@google.com>
+Cc: Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jianhao Xu <jianhao.xu@seu.edu.cn>,
+	Ziwen Wang <ziwenwang@seu.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] PCI: shpchp: Fix poll timer teardown and cleanup ordering
+Date: Thu, 17 Dec 2026 17:21:06 +0900
+Message-Id: <20261217082106.2056676-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261214055035.643728-1-runyu.xiao@seu.edu.cn>
+References: <20261214055035.643728-1-runyu.xiao@seu.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,172 +59,203 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 -resend] drm/qxl: fix use-after-free and NULL pointer
- deref
-From: Jiri Slaby <jirislaby@kernel.org>
-To: airlied@redhat.com
-Cc: Gemini <gemini@google.com>, =?UTF-8?Q?Christian_K=C3=B6nig?=
- <christian.koenig@amd.com>, Tvrtko Ursulin <tvrtko.ursulin@igalia.com>,
- Gerd Hoffmann <kraxel@redhat.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- stable@vger.kernel.org, virtualization@lists.linux.dev,
- spice-devel@lists.freedesktop.org, dri-devel@lists.freedesktop.org
-References: <d9930eabe544a4bec5d55113ccd6b1bcd2998bd6.1793704291.git.jirislaby@kernel.org>
- <a2242fd8-5fed-458d-9723-e57a4d9015d6@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=jirislaby@kernel.org; keydata=
- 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
-In-Reply-To: <a2242fd8-5fed-458d-9723-e57a4d9015d6@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2831751ef03a1kunm5a95565138643
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTRpKVkIfTkgaGB9DS0NLSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pPSExVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=fkiaQvc6UL90PvR3w4gA/xQscVmIWMWKDZbcPAGtAoLKO2tK0su50yqAHp7dNW++iPUUGZ+n30JxfW+ZOnskOXXsv9nsR/VGYHF1fIjxdCjQ2Q6dtallMnS0SNC+n504Kw3A9idrgD0eHcaSHv/MXdBuBwpl0OFJFnr+KFNGV3Y=; c=relaxed/relaxed; s=default; d=seu.edu.cn; v=1;
+	bh=A5TIiYFaKMlD2C/DOAIAZQbePlh+ZOCXiqCNog4hrVM=;
+	h=date:mime-version:subject:message-id:from;
 
-Ping?
+When shpchp is loaded with shpchp_poll_mode=1, int_poll_timeout()
+calls shpc_isr(0, ctrl) and unconditionally rearms ctrl->poll_timer via
+start_int_poll_timer() -> add_timer(). However, shpchp_release_ctlr()
+cancels the timer with asynchronous timer_delete(), which neither waits
+for an in-flight callback on another CPU nor prevents rearming before
+iounmap(ctrl->creg) and kfree(ctrl) in shpc_remove() and shpc_probe()
+error paths.
 
-On 24. 11. 26, 10:33, Jiri Slaby wrote:
-> Can someone pick this up?
-> 
-> Thanks.
-> 
-> On 03. 11. 26, 12:11, Jiri Slaby (SUSE) wrote:
->> When allocating a `qxl_release` structure with `kmalloc()`, the 
->> underlying
->> memory contained uninitialized garbage. Specifically, `release- 
->> >base.flags`
->> (part of the embedded `dma_fence`) was not cleared.
->>
->> This garbage in `base.flags` caused helper functions such as
->> `dma_fence_was_initialized()` to return true even for releases where the
->> fence was never actually initialized (e.g. via `dma_fence_init()`).
->>
->> Consequently, during release cleanup in `qxl_release_free()`, the driver
->> attempted to put/free an uninitialized `dma_fence`, leading to refcount
->> underflows (`refcount_t: underflow; use-after-free`) and subsequent NULL
->> pointer dereferences in `dma_fence_signal_timestamp_locked()`.
->>
->> Fix this by switching from `kmalloc()` to `kzalloc_obj()` in
->> `qxl_release_alloc()`, ensuring all fields (including embedded fence
->> flags) are properly zero-initialized upon allocation, and remove
->> redundant explicit zero-initializations.
->>
->> The dumps in question:
->>   refcount_t: underflow; use-after-free.
->>   WARNING: lib/refcount.c:28 at refcount_warn_saturate+0x59/0x90, 
->> CPU#0: kworker/0:0/1534
->>   Modules linked in: af_packet nft_fib_inet ...
->>   CPU: 0 UID: 0 PID: 1534 Comm: kworker/0:0 Not tainted 7.1.3-1- 
->> default #1 PREEMPT(full) openSUSE Tumbleweed  
->> b041a6527f6e58424f4cd3de0fade8d408b378fd
->>   ...
->>   RIP: 0010:refcount_warn_saturate+0x59/0x90
->>   ...
->>   Call Trace:
->>    <TASK>
->>    qxl_release_free+0xee/0xf0 [qxl 
->> d93e9381353e619799d56790f5f8dda6cce491f6]
->>    qxl_garbage_collect+0xd1/0x1b0 [qxl 
->> d93e9381353e619799d56790f5f8dda6cce491f6]
->>    process_one_work+0x19e/0x3a0
->>   ...
->>
->> And then of course:
->>   BUG: kernel NULL pointer dereference, address: 0000000000000028
->>   ...
->>   RIP: 0010:dma_fence_signal_timestamp_locked+0x32/0x120
->>
->> Signed-off-by: Jiri Slaby (SUSE) <jirislaby@kernel.org>
->> Assisted-by: Gemini <gemini@google.com> # only commit log
->> Fixes: 2bcbc706dfa0 ("dma-buf: add dma_fence_was_initialized function 
->> v2")
->> Closes: https://bugzilla.suse.com/show_bug.cgi?id=1271081
->> Cc: Christian König <christian.koenig@amd.com>
->> Cc: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
->> Cc: Dave Airlie <airlied@redhat.com>
->> Cc: Gerd Hoffmann <kraxel@redhat.com>
->> Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
->> Cc: Maxime Ripard <mripard@kernel.org>
->> Cc: Thomas Zimmermann <tzimmermann@suse.de>
->> Cc: David Airlie <airlied@gmail.com>
->> Cc: Simona Vetter <simona@ffwll.ch>
->> Cc: stable@vger.kernel.org
->> ---
->> Cc: virtualization@lists.linux.dev
->> Cc: spice-devel@lists.freedesktop.org
->> Cc: dri-devel@lists.freedesktop.org
->>
->> [v2] use kzalloc_obj() instead of bare kzalloc()
->> ---
->>   drivers/gpu/drm/qxl/qxl_release.c | 6 +-----
->>   1 file changed, 1 insertion(+), 5 deletions(-)
->>
->> diff --git a/drivers/gpu/drm/qxl/qxl_release.c b/drivers/gpu/drm/qxl/ 
->> qxl_release.c
->> index 06979d0e8a9f..07dc6eafe6f7 100644
->> --- a/drivers/gpu/drm/qxl/qxl_release.c
->> +++ b/drivers/gpu/drm/qxl/qxl_release.c
->> @@ -89,17 +89,13 @@ qxl_release_alloc(struct qxl_device *qdev, int type,
->>   {
->>       struct qxl_release *release;
->>       int handle;
->> -    size_t size = sizeof(*release);
->> -    release = kmalloc(size, GFP_KERNEL);
->> +    release = kzalloc_obj(*release);
->>       if (!release) {
->>           DRM_ERROR("Out of memory\n");
->>           return -ENOMEM;
->>       }
->> -    release->base.ops = NULL;
->>       release->type = type;
->> -    release->release_offset = 0;
->> -    release->surface_release_id = 0;
->>       INIT_LIST_HEAD(&release->bos);
->>       idr_preload(GFP_KERNEL);
-> 
-> 
+In addition, shpchp_release_ctlr() calls cleanup_slots(ctrl) before
+stopping the poll timer or quiescing slot event handling (and
+shpc_probe() also calls cleanup_slots(ctrl) before shpchp_release_ctlr()
+on the sysfs creation error path). A concurrent poll callback or
+interrupt can therefore traverse ctrl->slot_list and access freed slots
+or destroyed workqueues. At the same time, freeing the IRQ before
+cleanup_slots(ctrl) in default interrupt mode would break
+CMD_INTR_PENDING wakeups for shpc_wait_cmd() while destroy_workqueue()
+and pci_hp_deregister() drain in-flight SHPC commands.
 
--- 
-js
-suse labs
+Finally, shpchp_poll_mode is a 0644 writable module parameter; changing
+it between shpc_init() and shpchp_release_ctlr() causes teardown to skip
+poll_timer deletion or run it on an uninitialized timer while leaking or
+falsely freeing the IRQ.
 
+Snapshot ctrl->poll_mode in shpc_init(), mark ctrl->releasing before
+cleanup_slots(ctrl) with timer_shutdown_sync() in poll mode or
+synchronize_irq() in interrupt mode, and skip slot event dispatch in
+shpc_isr() while ctrl->releasing is set so CMD_INTR_PENDING wakeups and
+RW1C slot status clears still function until cleanup_slots() completes,
+then mask global/command interrupts and free the IRQ. Also drop the
+premature err_cleanup_slots step in shpc_probe().
+
+An LLM assisted with this patch.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Cc: stable@vger.kernel.org # v6.2+
+Link: https://lore.kernel.org/r/c7d31a4.1b587.1a18b257651.Coremail.xuhx@hust.edu.cn
+Assisted-by: LLM
+Co-developed-by: Ziwen Wang <ziwenwang@seu.edu.cn>
+Signed-off-by: Ziwen Wang <ziwenwang@seu.edu.cn>
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+
+---
+Changes in v2:
+- Keep CMD_INTR_PENDING wakeups and IRQ registration active during
+  cleanup_slots() in interrupt mode so in-flight workqueue items and sysfs
+  callers issuing shpc_write_cmd() do not stall for the 1000 ms timeout.
+- Add ctrl->releasing and synchronize_irq() before cleanup_slots() to stop
+  slot event dispatch while still clearing RW1C slot status bits.
+
+drivers/pci/hotplug/shpchp.h      |  2 ++
+ drivers/pci/hotplug/shpchp_core.c |  4 +---
+ drivers/pci/hotplug/shpchp_hpc.c  | 40 ++++++++++++++++++-------------
+ 3 files changed, 27 insertions(+), 19 deletions(-)
+
+diff --git a/drivers/pci/hotplug/shpchp.h b/drivers/pci/hotplug/shpchp.h
+index a425530e0..9813231d4 100644
+--- a/drivers/pci/hotplug/shpchp.h
++++ b/drivers/pci/hotplug/shpchp.h
+@@ -86,6 +86,8 @@ struct controller {
+ 	unsigned long mmio_size;
+ 	void __iomem *creg;
+ 	struct timer_list poll_timer;
++	bool poll_mode;
++	bool releasing;
+ };
+ 
+ /* Define AMD SHPC ID  */
+diff --git a/drivers/pci/hotplug/shpchp_core.c b/drivers/pci/hotplug/shpchp_core.c
+index 8d6f8eea5..35827be09 100644
+--- a/drivers/pci/hotplug/shpchp_core.c
++++ b/drivers/pci/hotplug/shpchp_core.c
+@@ -282,13 +282,11 @@ static int shpc_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 
+ 	rc = shpchp_create_ctrl_files(ctrl);
+ 	if (rc)
+-		goto err_cleanup_slots;
++		goto err_out_release_ctlr;
+ 
+ 	pdev->shpc_managed = 1;
+ 	return 0;
+ 
+-err_cleanup_slots:
+-	cleanup_slots(ctrl);
+ err_out_release_ctlr:
+ 	shpchp_release_ctlr(ctrl);
+ err_out_free_ctrl:
+diff --git a/drivers/pci/hotplug/shpchp_hpc.c b/drivers/pci/hotplug/shpchp_hpc.c
+index 183bf4351..62c97da9c 100644
+--- a/drivers/pci/hotplug/shpchp_hpc.c
++++ b/drivers/pci/hotplug/shpchp_hpc.c
+@@ -268,7 +268,7 @@ static inline int shpc_wait_cmd(struct controller *ctrl)
+ 	unsigned long timeout = msecs_to_jiffies(1000);
+ 	int rc;
+ 
+-	if (shpchp_poll_mode)
++	if (ctrl->poll_mode)
+ 		rc = shpc_poll_ctrl_busy(ctrl);
+ 	else
+ 		rc = wait_event_interruptible_timeout(ctrl->queue,
+@@ -552,6 +552,12 @@ void shpchp_release_ctlr(struct controller *ctrl)
+ 		shpc_writel(ctrl, SLOT_REG(i), slot_reg);
+ 	}
+ 
++	WRITE_ONCE(ctrl->releasing, true);
++	if (ctrl->poll_mode)
++		timer_shutdown_sync(&ctrl->poll_timer);
++	else
++		synchronize_irq(ctrl->pci_dev->irq);
++
+ 	cleanup_slots(ctrl);
+ 
+ 	/*
+@@ -563,9 +569,7 @@ void shpchp_release_ctlr(struct controller *ctrl)
+ 	serr_int &= ~SERR_INTR_RSVDZ_MASK;
+ 	shpc_writel(ctrl, SERR_INTR_ENABLE, serr_int);
+ 
+-	if (shpchp_poll_mode)
+-		timer_delete(&ctrl->poll_timer);
+-	else {
++	if (!ctrl->poll_mode) {
+ 		free_irq(ctrl->pci_dev->irq, ctrl);
+ 		pci_disable_msi(ctrl->pci_dev);
+ 	}
+@@ -759,7 +763,7 @@ static irqreturn_t shpc_isr(int irq, void *dev_id)
+ 
+ 	ctrl_dbg(ctrl, "%s: intr_loc = %x\n", __func__, intr_loc);
+ 
+-	if (!shpchp_poll_mode) {
++	if (!ctrl->poll_mode) {
+ 		/*
+ 		 * Mask Global Interrupt Mask - see implementation
+ 		 * note on p. 139 of SHPC spec rev 1.0
+@@ -798,24 +802,26 @@ static irqreturn_t shpc_isr(int irq, void *dev_id)
+ 		ctrl_dbg(ctrl, "Slot %x with intr, slot register = %x\n",
+ 			 hp_slot, slot_reg);
+ 
+-		if (slot_reg & MRL_CHANGE_DETECTED)
+-			shpchp_handle_switch_change(hp_slot, ctrl);
++		if (!READ_ONCE(ctrl->releasing)) {
++			if (slot_reg & MRL_CHANGE_DETECTED)
++				shpchp_handle_switch_change(hp_slot, ctrl);
+ 
+-		if (slot_reg & BUTTON_PRESS_DETECTED)
+-			shpchp_handle_attention_button(hp_slot, ctrl);
++			if (slot_reg & BUTTON_PRESS_DETECTED)
++				shpchp_handle_attention_button(hp_slot, ctrl);
+ 
+-		if (slot_reg & PRSNT_CHANGE_DETECTED)
+-			shpchp_handle_presence_change(hp_slot, ctrl);
++			if (slot_reg & PRSNT_CHANGE_DETECTED)
++				shpchp_handle_presence_change(hp_slot, ctrl);
+ 
+-		if (slot_reg & (ISO_PFAULT_DETECTED | CON_PFAULT_DETECTED))
+-			shpchp_handle_power_fault(hp_slot, ctrl);
++			if (slot_reg & (ISO_PFAULT_DETECTED | CON_PFAULT_DETECTED))
++				shpchp_handle_power_fault(hp_slot, ctrl);
++		}
+ 
+ 		/* Clear all slot events */
+ 		slot_reg &= ~SLOT_REG_RSVDZ_MASK;
+ 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
+ 	}
+  out:
+-	if (!shpchp_poll_mode) {
++	if (!ctrl->poll_mode) {
+ 		/* Unmask Global Interrupt Mask */
+ 		serr_int = shpc_readl(ctrl, SERR_INTR_ENABLE);
+ 		serr_int &= ~(GLOBAL_INTR_MASK | SERR_INTR_RSVDZ_MASK);
+@@ -987,7 +993,9 @@ int shpc_init(struct controller *ctrl, struct pci_dev *pdev)
+ 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
+ 	}
+ 
+-	if (shpchp_poll_mode) {
++	ctrl->poll_mode = READ_ONCE(shpchp_poll_mode);
++
++	if (ctrl->poll_mode) {
+ 		/* Install interrupt polling timer. Start with 10 sec delay */
+ 		timer_setup(&ctrl->poll_timer, int_poll_timeout, 0);
+ 		start_int_poll_timer(ctrl, 10);
+@@ -1028,7 +1036,7 @@ int shpc_init(struct controller *ctrl, struct pci_dev *pdev)
+ 			      CON_PFAULT_INTR_MASK | SLOT_REG_RSVDZ_MASK);
+ 		shpc_writel(ctrl, SLOT_REG(hp_slot), slot_reg);
+ 	}
+-	if (!shpchp_poll_mode) {
++	if (!ctrl->poll_mode) {
+ 		/* Unmask all general input interrupts and SERR */
+ 		tempdword = shpc_readl(ctrl, SERR_INTR_ENABLE);
+ 		tempdword &= ~(GLOBAL_INTR_MASK | COMMAND_INTR_MASK |
