@@ -1,90 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.126.135
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797510354;
-	b=aS3t+ostxOn30T93rRzQaNkFjDwcSHT0+ohrDkWjzOhKQN6YTIT8tOnaAe/xGHQXoP+L
-	 2nP3c2k8Q2YBTDNJ1Rh0GXv3FVGFsjlQWVGNKXuU2pzcbLT2xsJmH/zTTwhAcZZOIiDV3
-	 KzWzzn7LfFHcgKSF0cwhj74zXROCfIR5dotXxSBp+p5/Fy/pFBAVrOl7XVHc3Bc7d7BnS
-	 bc7k+nCe61KxB9r/fLBHETdDrTvtxfGadWh7C+rz7z8Fvf52hU+klFI5+4fBFwkhRcVgf
-	 9cVrn/bEP06CHFlv8fv+uWt3mpPR+yVic+tEyo+WyBHLvptNaoeB3zhMccGBcUnLVhg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797510354;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version:X-Virus-Scanned:X-Virus-Status:
-	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=;
-	b=dJ+sy4ru2rZrWBj5kPQNID88kwzOuDWMi8AzQuGamHzrQMJKpImlPesXslcJrBzJuH92
-	 lu8CSHk+ozKMciQdCtvscQmaC951SIxnXRJ4MC3RZPf/HvbVd81csj/EOmlBN/WnmYfh2
-	 dl1SWsDgHMrpmnGf+i+93szWG7uFhzsN21OA7/Lfzma3AaAtAOutKWp/IAjONBfRL05Ky
-	 RzUpCnqwzAmkgGSmtbqMfRU3dZK5a95GjCebvZ2ge6doQGgcKEBZDYz/dAMFA/v3cqize
-	 6Q0VemFkUJRANK/BI/XKkjD0f/4LQME3k7wOISPbvOafZqxCvzvCg4WU5eF9yjtZhNg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morknet.de;
-	spf=pass smtp.mailfrom=morknet.de;
-	dkim=pass header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=JMz7JN43;
-	arc=none smtp.remote-ip=212.227.126.135
-Received: from mout.kundenserver.de (mout.kundenserver.de [212.227.126.135])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.6
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797510439;
+	b=zr6eWh1PCjMLEfWou2z0NPnWBafRvD79gaCanCKIOEfIG2/9LpZrhMlG1ChfYdzJVoaG
+	 abiUZpmxN7y+3Bo5xNbVkvy5hH5XLPe8O4WrNiUCikMw989scMLXkMsViX0kwoiZvu9TS
+	 rvpWvm27n+wexTu6l33khyQ58nxQi32vxrVOPCSZpRKsa7cTc+sVfZ2ET8vPPloI5e7sM
+	 qUQexnB1AtEgsusvup8K9znI+qTKo8ZLGfkJuGZHeuV6N3ONRyRGWjhmmF3yJ3l5oD2rZ
+	 9yYMn3sQIEIQKCTxTWmUOpW4ATLgqrSpgM4tyrrvBCZpmeOn2MAFyuxLxUNdnqocDOw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797510439;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=kwlVJ4HeGMB29ngyHz2oVYn+2A2LxCChyPBIEbrdDLg=;
+	b=C3UxbXPpakq49RLZZ9LLfdoXfOpIHkubj1Q33D7VTFh4ktzq0hJhzAAaUuWpfURni7VF
+	 ao08wmS0Ua+pQ0U97BV/6myaNTqK/Q5PgHrrUOixCAgtrP0JA8t6O7gtd2AA+V6LRUhn6
+	 tMXP3aPhj2phESSIKOryaQuCJnCO4vujZPsaWzNN5tD5SMWa4ps4/IRLvlLp0xkrsP/HB
+	 3sxyWFR4dnqQUuWq82hqbZExEqfEmTOrhStrtjUQuetyHactNCiJTztTE0FtGLm6mizr1
+	 xZzk2YcxlFqo4P2VqfTIF161zCntHczSQgyx9ZWzATACiuXhLnfeL20+F2PxDsk2p1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uujtIE00;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.6
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012006.outbound.protection.outlook.com [52.101.48.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FCE606A323
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 12:25:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71FCE606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morknet.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morknet.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3451C606A31D;
+	Thu, 17 Dec 2026 12:27:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3451C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=morknet.de header.i=linux-dev@morknet.de header.a=rsa-sha256 header.s=s1-ionos header.b=JMz7JN43
-DKIM2-Signature:  i=1; m=1; t=1797510351;
- mf=PGxpbnV4LWRldkBtb3JrbmV0LmRlPg==;
- rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
- d=morknet.de;
- s=s1-ionos:rsa-sha256:bD9VW2Jl9a5/8EQo6jS5Atm8Jxn/
-   3Z2QPte29fSfPnhtPjtMfsVh6QJPl1U6appko1eVq0q3weLUhOTbuBupuJEmpypyDOy8pcrjxhc
-   7pzbSJFe7ippLQBwsDQf4G1aLdh4YI3J7m+4tyCGr4Aoat9tfcWE0e8JqE2MOxMaZdi0Ncy/Qij
-   H/t1AfXiFkY2VSpBNDpp5rcroMhgPpf+xi1wwtGpzmCKugmhQTf1uveoe4kdgWgSOSgAWDQd3YT
-   oDGW4OYEtIPZqXQ2UD0haMwEjEdnys9jlpQXzRZActCTK52c/JS/tadCD+mZuEexK4Mj+GP+T5h
-   6VdgsIVkvjLE0A==;
-Message-Instance:  m=1;
- h=sha256:
-   6F95OckhkFjRJM6oKloZvtZUaAjoeRwdazn0/YVRNss=:
-   5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=,
-  sha512:
-   jMlnvkhP26akxzn4spf03sz55DiKk5XCPciI79UQcYvOrbfo6+KueVq8RscngAsJrGGxqL4gobaYBB26BquW1A==:
-   eG7YANGtKMZWCewMmOxrNq3+QcX3JVZvHZHL381OG87fOMhUQa81ZBCtJqjz/gK43fA2t8KV47pRXhMu5DS7Vw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morknet.de;
-	s=s1-ionos; t=1797510338; x=1798115138; i=linux-dev@morknet.de;
-	bh=5uwFbfCeVNI0kPdwA0+kq/14XFX5cqgjtJEheiYd8Ss=;
-	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=JMz7JN43XDFb6r0UuDkcijB0KT1roexResW9FlDWvb7DcQfiFj36zrM46q+DFwJd
-	 4/C7y7PEskqlbIOLJeiM7P/TZ+/Sm0DNrHNGhAA+5qnC/oDaoJxZLLfWGMWh66Dy8
-	 lbC7+7YJEZg9X3761CSldw5z1nLQ7U7pmZlIWpolRhrMmb5j0zHZEcdIC2DQi1bqT
-	 FUYhnKf0yJ+7VodDObV4VxvGRF9mTTMxqnSxzK3DJmAoF2pjR7YhunjRs8stBYRih
-	 C1dSHe2YBBn7a4KZrYlAQY/wBtRxGxFQrgyKuDLPceck6tSzb4EEYV4mGlHw/U1XZ
-	 YgSYzFCQ4njSX9TFXg==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue010
- [212.227.15.167]) with ESMTPSA (Nemesis) id 1M3D7V-1xhCQR0Eqz-001zUj; Thu, 17
- Dec 2026 13:25:38 +0100
-Received: from sagittarius.morknet.de (sagittarius.morknet.de [192.168.19.11])
-	by mail.morknet.de (8.18.1/8.18.1) with ESMTPS id 6BHCPaZJ295431
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NO);
-	Thu, 17 Dec 2026 13:25:36 +0100
-Received: from sagittarius.morknet.de (localhost [127.0.0.1])
-	by sagittarius.morknet.de (8.18.1/8.18.1) with ESMTP id 6BHCPanX1587218;
-	Thu, 17 Dec 2026 13:25:36 +0100
-From: "Steffen A. Mork" <linux-dev@morknet.de>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Daniel Palmer <daniel@0x0f.com>, linux-m68k@vger.kernel.org,
-        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-        "Steffen A. Mork" <linux-dev@morknet.de>
-Subject: [PATCH] m68k: defconfig: Enable CGROUPS on Amiga
-Date: Thu, 17 Dec 2026 13:25:18 +0100
-Message-ID: <20261217122518.1587192-1-linux-dev@morknet.de>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=uujtIE00
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Ippiqdr71A/LMj1WnBb1V5B2sCLEe4FrQyPLb8VfGEMXCi1kVAK+AkcymXwuUh6G5aTpYvMVeHpkLrfQbIL6NAiBPI0HTzB2waJgNlM0+YMS7srLjTrra/BVKKmBiqj+pPlfKoUzf1frmhSusg8OhlGwmVEVJwmfvARqYC+7X1qnU6qirmLLPSyDySGAALoWCUuxNBbFCWijB9EBjKqxzMD/iFvRmyyy8IpZfBclNtVPsZupYG7UH6fAKSKH37OKX+oCB5jCZJf533XshILrgckCIWuaMPzhHLjsiNdzvsAgwC4jmc2qU18RcZQjrJrwvzZ8E/hDQO9feN8E3Vc36g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kwlVJ4HeGMB29ngyHz2oVYn+2A2LxCChyPBIEbrdDLg=;
+ b=ioDbwjYtS8dE0s3CKgchWL5E5pfKL+PD7A/gnaIT+WUo25LOPvFys4e2pYF7l/Xo9FW1t1ZoqLuYxu5LuxjH9WchB3p4PoCbFHUKrmpzmpYGQHosrMfeK1Dz1lnd6iRx/3Vysfm4+EZPEoaVpDcO4oYGCvKa57maEbyb2JmfMazNfFGuOItGdG8xWYjwkldbrgcNqo0YiRkF9oNbWG1ZWdsoxknazTkqslgTYsQsRgPsWQirHF5uHEDVgoDalijTTzD0aaOxQJPI4DjHwjCLEdn6wAj+CQVnXoWxvpYKCHjyi1n6ElkX2bICh7drcEN+8vD0lKM3a27lom9xyGJbnw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=lunn.ch smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kwlVJ4HeGMB29ngyHz2oVYn+2A2LxCChyPBIEbrdDLg=;
+ b=uujtIE00KDh85Swal9csfafuoIzz3it+B5nxEEf4oxKlniy9t1ocwJHOL2dZ2wqqYgqD8gRIqlhdNh6WEPbuoEVAK7MJqGJRB3hStRwLo+SV+GIspXisltq9XXKtaGnKsxDhBa0DHl1sJ6vo0uWee7q3WeK2UL/ObS7pavPTV7s=
+Received: from LV3P221CA0019.NAMP221.PROD.OUTLOOK.COM (2603:10b6:408:2c2::11)
+ by PH7PR12MB6719.namprd12.prod.outlook.com (2603:10b6:510:1b2::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Thu, 17 Dec
+ 2026 12:27:15 +0000
+Received: from BN7PEPF000000A2.namprd04.prod.outlook.com
+ (2603:10b6:408:2c2:cafe::aa) by LV3P221CA0019.outlook.office365.com
+ (2603:10b6:408:2c2::11) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 12:27:14 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ BN7PEPF000000A2.mail.protection.outlook.com (10.167.248.154) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Thu, 17 Dec 2026 12:27:13 +0000
+Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 17 Dec
+ 2026 06:27:12 -0600
+Received: from xhdsuragupt40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Thu, 17 Dec 2026 06:27:09 -0600
+From: Suraj Gupta <suraj.gupta2@amd.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>, "David S . Miller"
+	<davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski
+	<kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+CC: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>, Michal Simek
+	<michal.simek@amd.com>, Russell King <linux@armlinux.org.uk>, "Shubhrajyoti
+ Datta" <shubhrajyoti.datta@amd.com>, Daniel Borkmann <daniel@iogearbox.net>,
+	<netdev@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<git@amd.com>, <stable@vger.kernel.org>
+Subject: [PATCH net v2 1/3] net: xilinx: axienet: Fix NULL deref on remove after MDIO setup failure
+Date: Thu, 17 Dec 2026 17:57:02 +0530
+Message-ID: <20261217122704.3807004-2-suraj.gupta2@amd.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261217122704.3807004-1-suraj.gupta2@amd.com>
+References: <20261217122704.3807004-1-suraj.gupta2@amd.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,95 +114,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-Virus-Scanned: clamav-milter 1.5.5 at scorpius
-X-Virus-Status: Clean
-X-Provags-ID: V03:K1:HlKMrZD1+IqSkXBjBheyLet4h4ObDvdhkr8XYqMRTbwR/lubr9v
- 3/Yt5fCnNuri+M6grRQ6HsS0G8WAM5EPfvnaf8DRLlvTVjmxnMspV+v8pRqpLA+VTnDNxX7
- +V6uaFGdFwlWYzChJcH4wyyQyPffaylq1+rFdsK7FVCR0x4aG+Vbw1X0Lw7Jl+NEYhG671y
- GAEi/CFUZpwCYYXH/QwzA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:yckAoira2xs=;JcDaea9LxgvtOg84j3vW2Ddk2X8
- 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
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN7PEPF000000A2:EE_|PH7PR12MB6719:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2184a9a3-84bb-4f5e-7180-08df5c3914b4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|376014|36860700016|23010399003|1800799024|7416014|11063799006|56012099006|261009223027099003|18002099003|22082099003|261026140227099003|261021123027099003|261022105027099003|261022075727099003|261028144727099003|261102123227099003|261026121527099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	Z6kp7uO0oufmlzueME8M8v/NFwsz5GI2edi0xeB+6RRylMlZc67VFKVidhorlSkixrR3D2NByzl7SqbtjXELhdCU03eXufRkdN3g/6dsdgvNIxM/jH3//+WwqsKWC9fXBmALF4nECO74l5oX5HSio9NSjolUX2EMBYhVbt/sMRdNNbaU7BssB1qJVTaPag6wE5c22ZGkXLeE5N5ZLgCgI/weeQc4yMfWibPJA6cjm8HGc8e+UHKgPgeMZmb0AxLAaPVTk0WCH16PhRB9MxUOOl52OcVgkMtSrgamp3SzCAeFsE/m/NjyrZfsVCcc6BiTr4OCvZvBI5xdGbmwoWAYm53Bq//ShLekSx3dgWxoiMnRH3a018Yq0YgyUWYkL/4QEYSnO+fO/Pha+Rbs469s2DDy3LLD4r6oe07jYXqsF9M/xkMBVO1JywLh3dhZYVnvQRpCUpSQkKnh4kB/tbrtaz/TXIuGefeV4A6Wj8e7RxK+qnXBHTFKYPgqE9moOCRiz31UTvBntFX8WMD+jtWs/WR8p28woj9qAWTzeOQNGuM8dC2jjbWEV8xF2XzjiH+B/0frtBKUsul3/XaWOoXlwyF5CpB8tSp/16bZFBT619fT0KMbYDlvRY3enpexKvw8Lf3KWR/GmvP11XBnSceG0Jwjgdwk3K5+cFKBWrJGhd0kWMk0DUza8/Jbn/RV2+PIgMoChqPTdRkYCLdKzS23+Q==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(23010399003)(1800799024)(7416014)(11063799006)(56012099006)(261009223027099003)(18002099003)(22082099003)(261026140227099003)(261021123027099003)(261022105027099003)(261022075727099003)(261028144727099003)(261102123227099003)(261026121527099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	apSC0a8HR3iNoVL8OAJTYi/hNoft0Ti3x3E5HdBlLb8zmkgCd372L1rtuvfT4lCOYYwYpVA7Cs7wL7+0nOviaYU2DxOxak07jTtsTlVcLtRHwc16cy4wKaeb2oi7oV1PcwR1Cum+LEocYsybuYtY4bbkHSob0UixgXx4n/QOCsAThLWOKwE9iKu7xbJlsd5zJGwCptkEtBuObfgeXFaE9vJMcU8z+QsT/n3BGRHK1j4F+Uq+FY3KjAcsvBgdFfASTu54519qbtA3UTxebcreeMvOMW3pnJYORtAHEYM0TAK3BWV1muHUohfhDelwM+frzbQ94fk5xKF4EuBya1wZJtwKonwiQn72LQE4SHE8JXLk/e0RjCQEJJ64Xz/aaMsTlumMmN0oqhdwtg67bKJqI2zj+EXjCDwkria+tZ68/Sot/5FERBQBFRLM8Pwzumx2
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:27:13.9771
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2184a9a3-84bb-4f5e-7180-08df5c3914b4
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BN7PEPF000000A2.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6719
 
-On Debian/Sid, systemd is the preferred init system. It strictly
-requires CONFIG_CGROUPS support; without it, systemd will refuse to
-proceed with the operating system boot process. To prevent further
-warnings, the options CONFIG_CGROUP_PIDS and CONFIG_CGROUP_BPF are
-also enabled.
+axienet_probe() only warns when axienet_mdio_setup() fails and carries on
+binding the device. Every failure path in axienet_mdio_setup() frees the
+bus and sets lp->mii_bus to NULL: an MDIO clock divisor overflow, a
+timeout waiting for the MDIO interface to become ready, and a failed
+of_mdiobus_register().
 
-Tested-by: Steffen A. Mork <linux-dev@morknet.de> # native Amiga 2000
-Tested-by: Steffen A. Mork <linux-dev@morknet.de> # FS-UAE virtual Amiga 3=
-000
-Signed-off-by: Steffen A. Mork <linux-dev@morknet.de>
-=2D--
- arch/m68k/configs/amiga_defconfig | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+axienet_remove() then calls axienet_mdio_teardown() unconditionally, which
+passes the NULL bus to mdiobus_unregister(), and that dereferences it on
+unbind or module removal.
 
-diff --git a/arch/m68k/configs/amiga_defconfig b/arch/m68k/configs/amiga_d=
-efconfig
-index e2d474e8cb8f..c32c9627e331 100644
-=2D-- a/arch/m68k/configs/amiga_defconfig
-+++ b/arch/m68k/configs/amiga_defconfig
-@@ -4,6 +4,9 @@ CONFIG_POSIX_MQUEUE=3Dy
- CONFIG_BSD_PROCESS_ACCT=3Dy
- CONFIG_BSD_PROCESS_ACCT_V3=3Dy
- CONFIG_LOG_BUF_SHIFT=3D16
-+CONFIG_CGROUPS=3Dy
-+CONFIG_CGROUP_PIDS=3Dy
-+CONFIG_CGROUP_BPF=3Dy
- # CONFIG_UTS_NS is not set
- # CONFIG_IPC_NS is not set
- # CONFIG_PID_NS is not set
-@@ -552,8 +555,6 @@ CONFIG_CRYPTO_USER_API_AEAD=3Dm
- CONFIG_PRIME_NUMBERS=3Dm
- CONFIG_CRC_ENABLE_ALL_FOR_KUNIT=3Dm
- CONFIG_CRC_BENCHMARK=3Dy
--CONFIG_XOR_BENCHMARK=3Dy
--CONFIG_RAID6_PQ_KUNIT_BENCHMARK=3Dy
- CONFIG_XZ_DEC_TEST=3Dm
- # CONFIG_SECTION_MISMATCH_WARN_ONLY is not set
- CONFIG_MAGIC_SYSRQ=3Dy
-=2D-=20
-2.43.0
+Commit 03bc7cab7d72 ("net: axienet: Fix double deregister of mdio") made
+the failure path clear lp->mii_bus to avoid unregistering the bus twice,
+but left the teardown in the remove path unguarded. Only tear the bus
+down in axienet_remove() when it was registered, as the probe error path
+already does.
+
+Fixes: 03bc7cab7d72 ("net: axienet: Fix double deregister of mdio")
+Cc: stable@vger.kernel.org
+Signed-off-by: Suraj Gupta <suraj.gupta2@amd.com>
+---
+ drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+index 8a50cad1c104..9b0897954dca 100644
+--- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
++++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+@@ -3237,7 +3237,8 @@ static void axienet_remove(struct platform_device *pdev)
+ 	if (lp->pcs_phy)
+ 		put_device(&lp->pcs_phy->dev);
+ 
+-	axienet_mdio_teardown(lp);
++	if (lp->mii_bus)
++		axienet_mdio_teardown(lp);
+ }
+ 
+ static void axienet_shutdown(struct platform_device *pdev)
+-- 
+2.25.1
 
