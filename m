@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797516427;
-	b=pVG+8+tzIsVJBkyCRKKW8dPxFbbkBUGPXyWPE9+iJD9mRDNfFV7m3rXeq+k74gFjOnFn
-	 aqwzo5dp4Nm5dopzT/MzdqPD1HS4fC+Zw75uZsW8LJow0LVer7el+RdfhzKDHb9mphzHr
-	 qj90Ko4SlpHNIGieir1naMjsWSd4V9rQ63KNQXogZaeq+BLFSu4UliBXyixBycHaG2iTB
-	 BIvoNL7OPVsExurWSdUDuE3/Vk2XOi/P72jClJWZnbuw4xMxb7i/VEQoj5hSnvGuealR+
-	 c/fZBpphEmJ1x6LsE1oUvDUdRL/xhTIxNSClo47hFhT7BzuMzpXEe+wp5s4glinacUQ==
+	t=1797516551;
+	b=vXCiN1GISC3D6x/1cLIX+l0sFnLTpSzifOJC9iJ7Y0xgLpUnaZ+LeRS+TwbrCcoXMX67
+	 FUXX4w/0Ow5DkNgFsUoCUO6gd6N/c1Qkph/lHrkPpCLJV+ogKHIpDEvy4KadWCYgUCVZD
+	 dwm9tLQJsx5cChLrmrFzALcKU+IeKdODYYPkeBoCYoQiPDX45BLw/MLkDVhhfLAVK8CGy
+	 RIdjHffsUdQtiaYN/bf19h8FK4rTzG8EYisDCtn78PVjmZsnFnUTYKUPpduz4UCDf4cCR
+	 QwZVjKbhzHlPbYpM/TvaR4hABY59+YL6aKPAzvPc9P/ffDgOUImy9kf6kG8c5RcEPEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797516427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797516551;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=MY8EmDliGKDkJhPVPzF9A/jvsbWXvN7oXHd9fJsT+lw=;
-	b=tghT5LajQv8A1cJhECDJvZmb1m+tqRTwKtvCUOpzW6OZORDp22r7/ZNPIJRCk3aNIxGz
-	 J93e823kknNPj+w0RAMVD9IO5RGse4QTzausdke7puDZiZpEp54guEdjw0QO2BfYUZwx8
-	 eI6pVFcpfRotL8b1Vhrtz4UQ3HfdCOdQVTM+haWJsVfQcuDaiq8JRHWDfDXhCpg0CkKsy
-	 StyrK4Tu6susk8R5Rm0SHxuLNwtgIlN0D9Xst3Dqb3Ywtib9xfem9+xekwDoMGB4eeCzk
-	 8B+IwbZg3XYerCXx60fTrwMl6KpDlumS8skEyosGcNKjKzXtDRxBa4/FZcVyCdIqQ8g==
+	bh=fpIixG/YQDLUw50NcmQs8Vld0ac8qqX1QVKPnospPuo=;
+	b=4PS/mOM9fu9sWZy3ZexFyReH9ruqkgFY4WGTkhqeZCH1Aojy90ihKFbs4jQyZbVea1I9
+	 51ERSKjZgGBveuj9vuvfC0eIHdBPcazoz/QABskRhoUVjJc6bslHZH0qJ09doeREW0Pfr
+	 Ow+eQF0XgVYBE99NegjQG6G5BYPvLTQMm923IeOatgjfGtpqiZy0WVVGXEkTLjuFoOwLE
+	 FA/2FDU8XPIiB9mlVnlFuEe6kO3J9lrEXVfphRGV1cxulB2ObRMIuViWynaovhxlK3Ote
+	 wG+x7S1WHhxevln2+EFx+F/Aal/W+BE39XRQB2HcclpH/Kj8fi01XfBITNegRjeaDqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lm0zHIaB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WiySYZRX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F92606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:07:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBADC606A323
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:09:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lm0zHIaB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22F181F00936;
-	Thu, 17 Dec 2026 14:07:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WiySYZRX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B1861F00936;
+	Thu, 17 Dec 2026 14:09:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516427;
-	bh=MY8EmDliGKDkJhPVPzF9A/jvsbWXvN7oXHd9fJsT+lw=;
+	s=k20260515; t=1797516551;
+	bh=fpIixG/YQDLUw50NcmQs8Vld0ac8qqX1QVKPnospPuo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lm0zHIaBLPOaNswIhJk3pk1fSVSroNnvGsKw5ulv78l56ZB/cW0VbYtBrynaJos4B
-	 RFDlCYUq/fgZW4W629PiY/KcBwGY+cKCDS/K1k1jD/97Atx0704QM39168/hqqFNhj
-	 +hdm3qSXnUnYGbqNq0ky9fzNsbqsnutvmgUVp00kDRjp/ZKJiUImvkFP7TA2hwEypH
-	 DLapXdCsQvCxyGflH95rJl8CskUcPtX1eD3K90IFZwK+47+y9727sUxCJX4QWxRuWA
-	 XtPQnW5dUZKB8Y2nIPeR2BacKpqiRid1ZzB7Tvi+wLXC6XKoctCnks2cudflQlMl64
-	 5xFq3aFBt2DeA==
+	b=WiySYZRXxwNQw8knbKIz/eh7XIhHFeOXssHnmmv+6Q3rRSE9U7gVZE/S9vfr96uMd
+	 u10w50crkcgPcWs9VFOWFJKoWHdZQCijS67lBGSEWy1Ew/ODOqxuu1VDVAP5KPOKU8
+	 Zz5JVTCfMaJET7oih+iqdVM5t+Y9vXCoq8tsI8Dr9C2Lhj7+6OE/6lOsXVqbKTDH+4
+	 QMBKCS293CPGw4dAE2MqR9DHbPkgPmw9RhnRp5GAtN0TWR3f2x9wsy/6QJImO45qKz
+	 9Hyb592+aJOoArHGCcIZrmDZxGoZ0Z2ZUjlA90CvxKxNVvyGcQVVSiqzFn2eFTdy9x
+	 fuNk0QwtxRFlQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Myeonghun Pak <mhun512@gmail.com>,
-	Ijae Kim <ae878000@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>,
+Cc: Petr Hodina <petr.hodina@protonmail.com>,
+	David Heidelberg <david@ixit.cz>,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] memstick: r592: shut down the detect timer on removal
-Date: Thu, 17 Dec 2026 09:07:06 -0500
-Message-ID: <20261217140634.2883046-1-sashal@kernel.org>
+Subject: [PATCH 6.6.y 1/2] Input: stmfts - use sysfs_emit() instead of sprintf()
+Date: Thu, 17 Dec 2026 09:09:08 -0500
+Message-ID: <20261217140858.2886348-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121644-delirious-basket-161a@gregkh>
-References: <2026121644-delirious-basket-161a@gregkh>
+In-Reply-To: <2026121627-ending-buffer-0348@gregkh>
+References: <2026121627-ending-buffer-0348@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -62,46 +62,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Myeonghun Pak <mhun512@gmail.com>
+From: Petr Hodina <petr.hodina@protonmail.com>
 
-[ Upstream commit 3552d128d3d31c2102061e11cdac3468cf3bb592 ]
+[ Upstream commit 995186145d682077470e1d4e657548d872602e6a ]
 
-r592_remove() deletes detect_timer before freeing the interrupt.
-A card insertion or removal interrupt can re-arm it in between,
-allowing r592_detect_timer() to access unmapped registers and queue
-media_checker work on the freed host.
+Follow the advice in Documentation/filesystems/sysfs.rst:
+show() should only use sysfs_emit() or sysfs_emit_at() when formatting
+the value to be returned to user space.
 
-Use timer_shutdown_sync() to wait for the callback and prevent
-re-arming. Keep timer_delete_sync() in r592_suspend(), since the
-timer is needed again after resume.
-
-Found by a static analysis tool under development.
-
-Fixes: 632644227850 ("memstick: r592: Fix UAF bug in r592_remove due to race condition")
-Cc: stable@vger.kernel.org
-Co-developed-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Ijae Kim <ae878000@gmail.com>
-Signed-off-by: Myeonghun Pak <mhun512@gmail.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-[ sashal: Adjusted the patch to replace del_timer_sync() instead of timer_delete_sync(). ]
+Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
+Signed-off-by: David Heidelberg <david@ixit.cz>
+Link: https://patch.msgid.link/20251215-fts-fixes-v1-3-8c1e3a63ebf1@ixit.cz
+Signed-off-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Stable-dep-of: 82ebdcc2716d ("Input: stmfts - fix i2c_smbus_read_i2c_block_data() check in status sysfs")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/memstick/host/r592.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/input/touchscreen/stmfts.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/memstick/host/r592.c b/drivers/memstick/host/r592.c
-index 461f5ffd02bc1..aab9d28bf47ff 100644
---- a/drivers/memstick/host/r592.c
-+++ b/drivers/memstick/host/r592.c
-@@ -827,7 +827,7 @@ static void r592_remove(struct pci_dev *pdev)
- 	/* Stop the processing thread.
- 	That ensures that we won't take any more requests */
- 	kthread_stop(dev->io_thread);
--	del_timer_sync(&dev->detect_timer);
-+	timer_shutdown_sync(&dev->detect_timer);
- 	r592_enable_device(dev, false);
+diff --git a/drivers/input/touchscreen/stmfts.c b/drivers/input/touchscreen/stmfts.c
+index 56e371fd88fa1..e774c31d32e78 100644
+--- a/drivers/input/touchscreen/stmfts.c
++++ b/drivers/input/touchscreen/stmfts.c
+@@ -410,7 +410,7 @@ static ssize_t stmfts_sysfs_chip_id(struct device *dev,
+ {
+ 	struct stmfts_data *sdata = dev_get_drvdata(dev);
  
- 	while (!error && dev->req) {
+-	return sprintf(buf, "%#x\n", sdata->chip_id);
++	return sysfs_emit(buf, "%#x\n", sdata->chip_id);
+ }
+ 
+ static ssize_t stmfts_sysfs_chip_version(struct device *dev,
+@@ -418,7 +418,7 @@ static ssize_t stmfts_sysfs_chip_version(struct device *dev,
+ {
+ 	struct stmfts_data *sdata = dev_get_drvdata(dev);
+ 
+-	return sprintf(buf, "%u\n", sdata->chip_ver);
++	return sysfs_emit(buf, "%u\n", sdata->chip_ver);
+ }
+ 
+ static ssize_t stmfts_sysfs_fw_ver(struct device *dev,
+@@ -426,7 +426,7 @@ static ssize_t stmfts_sysfs_fw_ver(struct device *dev,
+ {
+ 	struct stmfts_data *sdata = dev_get_drvdata(dev);
+ 
+-	return sprintf(buf, "%u\n", sdata->fw_ver);
++	return sysfs_emit(buf, "%u\n", sdata->fw_ver);
+ }
+ 
+ static ssize_t stmfts_sysfs_config_id(struct device *dev,
+@@ -434,7 +434,7 @@ static ssize_t stmfts_sysfs_config_id(struct device *dev,
+ {
+ 	struct stmfts_data *sdata = dev_get_drvdata(dev);
+ 
+-	return sprintf(buf, "%#x\n", sdata->config_id);
++	return sysfs_emit(buf, "%#x\n", sdata->config_id);
+ }
+ 
+ static ssize_t stmfts_sysfs_config_version(struct device *dev,
+@@ -442,7 +442,7 @@ static ssize_t stmfts_sysfs_config_version(struct device *dev,
+ {
+ 	struct stmfts_data *sdata = dev_get_drvdata(dev);
+ 
+-	return sprintf(buf, "%u\n", sdata->config_ver);
++	return sysfs_emit(buf, "%u\n", sdata->config_ver);
+ }
+ 
+ static ssize_t stmfts_sysfs_read_status(struct device *dev,
+@@ -457,7 +457,7 @@ static ssize_t stmfts_sysfs_read_status(struct device *dev,
+ 	if (err)
+ 		return err;
+ 
+-	return sprintf(buf, "%#02x\n", status[0]);
++	return sysfs_emit(buf, "%#02x\n", status[0]);
+ }
+ 
+ static ssize_t stmfts_sysfs_hover_enable_read(struct device *dev,
+@@ -465,7 +465,7 @@ static ssize_t stmfts_sysfs_hover_enable_read(struct device *dev,
+ {
+ 	struct stmfts_data *sdata = dev_get_drvdata(dev);
+ 
+-	return sprintf(buf, "%u\n", sdata->hover_enabled);
++	return sysfs_emit(buf, "%u\n", sdata->hover_enabled);
+ }
+ 
+ static ssize_t stmfts_sysfs_hover_enable_write(struct device *dev,
 -- 
 2.53.0
 
