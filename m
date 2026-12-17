@@ -1,59 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797535544;
-	b=qSTmj9um/7j/Wh5j7j+t2q1AVapLlzm2WWdwOP8W4vTbR2KlhLXCKkjHVOvkDRyaYEho
-	 u5Hc3hrH5t3HJEBtWZa2GJMO+kSSfMeTZmdqg2LGDWWpY8DLA/w0Jz2VOzEF4EE/cDfU2
-	 4f+BPIALTuuu513csOZge0xLUy+xoLr7xaNw5DcIbrh71JzjIJVGoswNv0Gpk9uaiaieq
-	 FSYJ1YEx2jIqKTOZEgJ4gRBLQnHkAqL5Quf0ieYjLFgh4hUZ5+X5KwfTNMrATEjEBE2MQ
-	 BuUXZkbXnRh/YSelIr9NTikqT5T42oaeqF3W/yWy79eumIHeeVBr21suqeRM5FnBtYA==
+	t=1797535871;
+	b=lkkhjECQdC2K6Ev7u7uYPO86Sfcd1LqpV+DBJlM9H/Iai3ObuMRGDR0VeDB7VAHHyR3i
+	 zQmah8tGiGHSr7RXZWFsXZtWSOwJSlJQWkQR2QIpfHKFDSum8rFTiz7X3LJVT7/lfkc1g
+	 91CPvNm5wn7yTmn83zj7V/FzcwfVLJOdDNpBBqR1NmYXAqz4TGGtvCO6aTLKBggxLO1Db
+	 RrKTWkA8htNM4rJ03s8wz9yD2d1d4sWS9HHnmXPrbZrke0Z3UiDrTW9TSgF1Dd2eTF/R2
+	 SWUw97RqaDJEsfnqWmigo8ebUXm45BEjkTd7rug29KeL+S95yPcCAUZ/2wQe1cswf5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797535544;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=E0CWYbFx/pSb2Z975hnqrOCY2hZtQ+1fm2GE3Mp3wKs=;
-	b=2Y6bUdOwybRHTtqAwJ+d1GwGwk1/RaHsXEp1FZis5omKUhMY8e252pGcwE3qmrsLDoa/
-	 +20lvOmXaDyATk2y4AM0O3MHrF1zVbpYD7GIhBGpJxStx2jYI7OD2UoKtlSyNMps2koIq
-	 h8HiU9U4go3cmAJ2V/n51TtFqqEBGx0s+dIRCd67gzfCWikki0NNkiLyS4YAm/2G+8Uik
-	 qUmtXm3TTsnPCeJKHI7mFVnCifpMq1SttRuNYmxHIufpqhNWCGdILWoeFV0H3v2aeF3WS
-	 VBOPCShGf129xVOR97IXVe6TXV7/OqGHc7aT4Dd7+PWfo3ptiT0P8bsioVqwb8I3HUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797535871;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=J+s/9Lwuo4TwaO3Th+PvIZeYAzHsTKpgawCH0qREqi4=;
+	b=TCzurZoBaJTgjS04uyrazJOzWKuTLkIz/pmRXrk5uU3mEXfnstw5uPgKD2BSYMX6q2Oi
+	 A9rS/VFnZST8OwxMhmmPW+CFT1XcV5mAOH3oNW/6CFWTbT6U7QJ1B+ZiycKwImjkLA3KF
+	 ael+emlKFeEB9L56wj7vJRCxLHXfdwVK0Kmv+jZy+brhaXVlDKp+SzTEBwVCkuIfSXIBz
+	 4/DkEkDi/m6ngABIjsDh0rZZQE6wYxMZGgLJ6ZmuPg4JLbHy+ymYcXOO5vFgnJ6uwNX8T
+	 kBm6W3tLkvLhUxa4LIAWVKGjo96/uFVp1f/eN/YwpfZD7ffB1QZn8buSDO+thMx2HIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbDMLIYU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JusFe95B;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3425A606A6A2;
-	Thu, 17 Dec 2026 19:25:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66ED4606A680;
+	Thu, 17 Dec 2026 19:31:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66ED4606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HbDMLIYU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 519DB1F000E7;
-	Thu, 17 Dec 2026 19:25:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797535544;
-	bh=E0CWYbFx/pSb2Z975hnqrOCY2hZtQ+1fm2GE3Mp3wKs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HbDMLIYUz80KC5r/EpqwhlL/bqawUU7oDOHaSckkteyxS49Gg/fNKrtGUMbWV2Fb3
-	 +f6svoQ3mTK78lQNpbmY7C6H1fcZo5XaL4PoNf48WcuN2skZa3rBAkU2C/ZyTkjqTf
-	 LoE83NvkP5e4tHS5PsqOOil76KmOMRqL8dSASS5TSOhCuD6Cm9bf8SRKcPaOOc8Z3y
-	 sz5O3aBcpJGVCyqj+rFWwmrKzi8FyaHOSjhxMBFNCpibDNgprLCbYeB7vrLLemS+9W
-	 nyc1OT1f4nq2fNAIbloax6airRqUp9SqP1UTu9PtaC7qwt3Yz3r2+2KgOUdWLvSzA0
-	 eP6mEQ1dU2tKw==
-Subject: Re: [PATCH net v3] net/ncsi: keep the request alive through transmit
-From: netdev-bot+sashiko@kernel.org
-To: xuyuqiabc@gmail.com
-Cc: netdev@vger.kernel.org, sam@mendozajonas.com, fercerpav@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, gwshan@linux.vnet.ibm.com,
- joel@jms.id.au, lvsr1@lenovo.com, xuyq21@lenovo.com, stable@vger.kernel.org
-Date: Thu, 17 Dec 2026 19:25:42 +0000
-Message-ID: <179753554286.3147.2293022525564440763@kernel.org>
-In-Reply-To: <20261216072303.2220069-1-xuyuqiabc@gmail.com>
-References: <20261216072303.2220069-1-xuyuqiabc@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JusFe95B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797535870; x=1829071870;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=J+s/9Lwuo4TwaO3Th+PvIZeYAzHsTKpgawCH0qREqi4=;
+  b=JusFe95BXkvl9dRMbux13NADsGz5J/yRoh4TQt1lGwGPHlo51MlJOwGM
+   AnYhg3zpB7M3Ou1a+PKgOLZ5iVNQv0M8tCmuDSdjVFpHX3NmdBdKTv4Fv
+   RrGzQ23NwbnxwE8ZQzBBJlMaTODOkPh/SmG0dmPCOq1i5b3WwX53DvmcO
+   9FpAgOXYli9NU+mDBeCyKHJuFasyNy+YREXV8Sob62phxOJfbPjaLYEXG
+   DqcwNMix6fYB3/hbodQ+8TSJEgytmIUXezY60o3D3Hii09/oyQQuqx50I
+   68Ax9Xjq0NxA6JTmEJbKIZT8KdxmNFRyEGeHAdxF19X+BiXW6E4m/Wu1A
+   g==;
+X-CSE-ConnectionGUID: eUXKRaWCSP6b4rqKWOpLDQ==
+X-CSE-MsgGUID: Eh3BuUv9Q12WQhXzla6jwQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6812167"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6812167"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 11:31:09 -0800
+X-CSE-ConnectionGUID: lnklAXVOQEy5CYmMvMl11Q==
+X-CSE-MsgGUID: iq36iQX3R4mWg2Fex7lfRQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17533355"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by orviesa005.jf.intel.com with ESMTP; 17 Dec 2026 11:31:00 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xeHBo-00000000OEv-2QWC;
+	Thu, 17 Dec 2026 19:30:56 +0000
+Date: Fri, 18 Dec 2026 03:30:41 +0800
+From: kernel test robot <lkp@intel.com>
+To: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>,
+	lgirdwood@gmail.com, broonie@kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, perex@perex.cz, tiwai@suse.com,
+	matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+	linux-sound@vger.kernel.org, linux-mediatek@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] ASoC: mediatek: mtk-btcvsd: back PCM runtime with
+ managed vmalloc buffer
+Message-ID: <20261218032344.zVlcjb88-lkp@intel.com>
+References: <20261217000841.23794-2-iasnezhkov@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,236 +87,65 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217000841.23794-2-iasnezhkov@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Ilia,
 
-Critical: 0 · High: 0 (2) · Medium: 1 · Low: 0
+kernel test robot noticed the following build errors:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+[auto build test ERROR on broonie-sound/for-next]
+[also build test ERROR on broonie-spi/for-next tiwai-sound/for-next tiwai-sound/for-linus linus/master v7.4-rc7 next-20261217]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
 
-- [Medium] In ncsi_xmit_cmd() (net/ncsi/ncsi-cmd.c:405-417), when
-  dev_queue_xmit() returns a negative errno and timer_delete() returns…
+url:    https://github.com/intel-lab-lkp/linux/commits/Ilia-Snezhkov-via-B4-Relay/ASoC-mediatek-mtk-btcvsd-back-PCM-runtime-with-managed-vmalloc-buffer/20261217-000842
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-next
+patch link:    https://lore.kernel.org/r/20261217000841.23794-2-iasnezhkov%40gmail.com
+patch subject: [PATCH 1/2] ASoC: mediatek: mtk-btcvsd: back PCM runtime with managed vmalloc buffer
+config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261218/20261218032344.zVlcjb88-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261218/20261218032344.zVlcjb88-lkp@intel.com/reproduce)
 
-Pre-existing issues:
-- [High] ncsi_unregister_dev() (net/ncsi/ncsi-manage.c:1937-1955) frees
-  ndp with kfree(ndp) at line 1954.
-- [High] ncsi_rcv_rsp() and ncsi_validate_rsp_pkt() (net/ncsi/ncsi-rsp.c)
-  never check the received frame length.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261218032344.zVlcjb88-lkp@intel.com/
 
---
+All errors (new ones prefixed by >>):
 
-net/ncsi: keep the request alive through transmit
+>> sound/soc/mediatek/common/mtk-btcvsd.c:1258:10: error: 'const struct snd_soc_component_driver' has no member named 'pcm_construct'
+    1258 |         .pcm_construct  = mtk_btcvsd_pcm_construct,
+         |          ^~~~~~~~~~~~~
+>> sound/soc/mediatek/common/mtk-btcvsd.c:1258:27: error: initialization of 'int (*)(struct snd_soc_component *)' from incompatible pointer type 'int (*)(struct snd_soc_component *, struct snd_soc_pcm_runtime *)' [-Wincompatible-pointer-types]
+    1258 |         .pcm_construct  = mtk_btcvsd_pcm_construct,
+         |                           ^~~~~~~~~~~~~~~~~~~~~~~~
+   sound/soc/mediatek/common/mtk-btcvsd.c:1258:27: note: (near initialization for 'mtk_btcvsd_snd_platform.fixup_controls')
+   sound/soc/mediatek/common/mtk-btcvsd.c:1247:12: note: 'mtk_btcvsd_pcm_construct' declared here
+    1247 | static int mtk_btcvsd_pcm_construct(struct snd_soc_component *component,
+         |            ^~~~~~~~~~~~~~~~~~~~~~~~
 
-This patch replaces the used/enabled flags in struct ncsi_request with a
-refcount. The sender holds one reference and the response timer holds a
-second, and a response or a transmit error claims the timer reference
-only if timer_delete() succeeds. The pending_req_num accounting moves
-under ndp->lock on the final put.
 
-> diff --git a/net/ncsi/ncsi-cmd.c b/net/ncsi/ncsi-cmd.c
-> index b3ff37a181d73..636cce7636602 100644
-> --- a/net/ncsi/ncsi-cmd.c
-> +++ b/net/ncsi/ncsi-cmd.c
+vim +1258 sound/soc/mediatek/common/mtk-btcvsd.c
 
-[ ... ]
-
-> @@ -389,20 +392,27 @@ int ncsi_xmit_cmd(struct ncsi_cmd_arg *nca)
->  	else
->  		eth_broadcast_addr(eh->h_source);
->  
-> -	/* Start the timer for the request that might not have
-> -	 * corresponding response. Given NCSI is an internal
-> -	 * connection a 1 second delay should be sufficient.
-> +	/* Keep the sender's reference until dev_queue_xmit() returns.
-> +	 * The timer owns a second reference which a response or a transmit
-> +	 * error can claim by cancelling the timer before it expires.
->  	 */
-> -	nr->enabled = true;
-> -	mod_timer(&nr->timer, jiffies + 1 * HZ);
-> +	skb = skb_get(nr->cmd);
-> +	spin_lock_irqsave(&ndp->lock, flags);
-> +	refcount_inc(&nr->refs);
-> +	mod_timer(&nr->timer, jiffies + HZ);
-> +	spin_unlock_irqrestore(&ndp->lock, flags);
-
-[Severity: High]
-This is a pre-existing issue and was not introduced by this patch, but
-what happens to a pending request timer when the device is torn down?
-
-ncsi_unregister_dev() frees ndp, which embeds requests[] and every
-request timer_list. It does not cancel any of the request timers first:
-
-net/ncsi/ncsi-manage.c:ncsi_unregister_dev() {
-	dev_remove_pack(&ndp->ptype);
-	...
-	disable_work_sync(&ndp->work);
-
-	kfree(ndp);
-}
-
-With this patch the timer holds its own reference on nr, which keeps
-nr->cmd alive. Only the timer callback or a successful timer_delete()
-can drop that reference. dev_remove_pack() runs first, so no response
-can arrive to cancel the timer.
-
-If a request is still in flight at teardown, can ncsi_request_timeout()
-run up to 1s after kfree(ndp)? Examples are a channel monitor GLS, a
-netlink command, or a probe to an absent package, which always waits
-the full second. The callback would then touch freed memory:
-
-ncsi_request_timeout()
-    skb_network_header(nr->cmd)            <- freed nr
-    ncsi_find_package_and_channel(ndp,...) <- freed package list
-    ncsi_put_request(nr)
-        refcount_dec_and_lock_irqsave(&nr->refs, &ndp->lock, &flags)
-        schedule_work(&ndp->work)
-        consume_skb(cmd)
-
-The timer wheel would also still link the freed timer_list. Any cmd or
-rsp skbs still attached at teardown would leak.
-
-ftgmac100_remove() calls ncsi_unregister_dev() before
-unregister_netdev(), while the interface may still be up:
-
-drivers/net/ethernet/faraday/ftgmac100.c:ftgmac100_remove() {
-	if (priv->ndev)
-		ncsi_unregister_dev(priv->ndev);
-	unregister_netdev(netdev);
-}
-
-Now that the timer owns a reference, would it be enough to call
-timer_shutdown_sync() on each request timer before kfree(ndp)? When the
-timer was still pending, its reference would also need to be dropped.
-
->  
-> -	/* Send NCSI packet */
-> -	skb_get(nr->cmd);
-> -	ret = dev_queue_xmit(nr->cmd);
-> +	ret = dev_queue_xmit(skb);
->  	if (ret < 0) {
-> -		ncsi_free_request(nr);
-> -		return ret;
-> +		/* If the timer was already claimed, RX or the timeout
-> +		 * handler owns completion and will report the outcome.
-> +		 */
-> +		if (timer_delete(&nr->timer))
-> +			ncsi_put_request(nr);
-> +		else
-> +			ret = 0;
-
-[Severity: Medium]
-Can this report success for a command that was never sent?
-
-Every negative return from __dev_queue_xmit() is a drop path (-EINVAL,
--ENOMEM or -ENETDOWN). The skb is freed without being transmitted, so
-the Network Controller never sees this command.
-
-If RX won timer_delete() in ncsi_rcv_rsp(), the frame it matched cannot
-be a reply to this command. It would have to be a stale or foreign
-frame with the same 8-bit IID.
-
-ncsi_rcv_rsp() matches on hdr->id only and picks the handler from the
-response's own type. ncsi_validate_rsp_pkt() never compares that type
-with nr->cmd. So the stale response's handler has already changed
-channel state by the time this path returns 0.
-
-Before this patch the TX error was always returned to the caller. For
-example, ncsi_suspend_channel() has this on its error path:
-
-error:
-	nd->state = ncsi_dev_state_functional;
-
-With ret forced to 0, ncsi_suspend_channel(), ncsi_configure_channel()
-and ncsi_probe_channel() skip their error branches. They continue as if
-the dropped command (Select Package, Enable Channel, Set MAC and so on)
-had executed.
-
-For netlink-driven requests, userspace can get a successful reply built
-from a response that does not belong to its command.
-
-The same applies when the timeout handler claimed the timer. That path
-only reports a timeout or advances the state machine, while
-ncsi_xmit_cmd() returns 0 for a frame that was dropped.
-
->  	}
-> +	ncsi_put_request(nr);
->  
-> -	return 0;
-> +	return ret < 0 ? ret : 0;
->  }
-
-[ ... ]
-
-> diff --git a/net/ncsi/ncsi-rsp.c b/net/ncsi/ncsi-rsp.c
-> index 84cc8ac0ca2f8..43282684cbfea 100644
-> --- a/net/ncsi/ncsi-rsp.c
-> +++ b/net/ncsi/ncsi-rsp.c
-> @@ -1211,18 +1211,19 @@ int ncsi_rcv_rsp(struct sk_buff *skb, struct net_device *dev,
->  	/* Associate with the request */
->  	spin_lock_irqsave(&ndp->lock, flags);
->  	nr = &ndp->requests[hdr->id];
-> -	if (!nr->used) {
-> +	if (!refcount_read(&nr->refs)) {
->  		spin_unlock_irqrestore(&ndp->lock, flags);
->  		ret = -ENODEV;
->  		goto err_free_skb;
->  	}
->  
-> -	nr->rsp = skb;
-> -	if (!nr->enabled) {
-> +	/* Only the caller that stops the timer owns its reference. */
-> +	if (!timer_delete(&nr->timer)) {
->  		spin_unlock_irqrestore(&ndp->lock, flags);
->  		ret = -ENOENT;
-> -		goto out;
-> +		goto err_free_skb;
->  	}
-> +	nr->rsp = skb;
->  
->  	/* Validate the packet */
->  	spin_unlock_irqrestore(&ndp->lock, flags);
-
-[Severity: High]
-This isn't a bug introduced by this patch, but since this function is
-being reworked: is the received frame length checked anywhere before
-ncsi_validate_rsp_pkt() reads the payload and checksum?
-
-Several response types have payload -1 in ncsi_rsp_handlers[]: GP,
-OEM, PLDM, QPNPR, SNPR and GMCMA. For these, the payload comes straight
-from the wire:
-
-	payload = nrh->payload;
-	if (payload < 0)
-		payload = ntohs(hdr->length);
-	ret = ncsi_validate_rsp_pkt(nr, payload);
-
-The length check in ncsi_validate_rsp_pkt() then compares that value
-with itself:
-
-	if (ntohs(h->common.length) != payload) {
-
-The checksum code then reads at offsets derived from it:
-
-	pchecksum = (__be32 *)((void *)(h + 1) + ALIGN(payload, 4) - 4);
-	if (ntohl(*pchecksum) == 0)
-		return 0;
-
-	checksum = ncsi_calculate_checksum((unsigned char *)h,
-					   sizeof(*h) + payload - 4);
-
-There is no skb->len, skb_headlen() or pskb_may_pull() check anywhere
-in ncsi-rsp.c. ftgmac100 allocates RX buffers of RX_BUF_SIZE, which is
-1536 bytes.
-
-Could a short frame with a large length field read up to about 64KB
-past the skb data in RX softirq context? The frame only needs an IID
-that matches an outstanding request and must win timer_delete(). Probe
-and netlink requests keep their timers pending for up to 1s.
+  1254	
+  1255	static const struct snd_soc_component_driver mtk_btcvsd_snd_platform = {
+  1256		.name		= BTCVSD_SND_NAME,
+  1257		.probe		= mtk_btcvsd_snd_component_probe,
+> 1258		.pcm_construct	= mtk_btcvsd_pcm_construct,
+  1259		.open		= mtk_pcm_btcvsd_open,
+  1260		.close		= mtk_pcm_btcvsd_close,
+  1261		.hw_params	= mtk_pcm_btcvsd_hw_params,
+  1262		.hw_free	= mtk_pcm_btcvsd_hw_free,
+  1263		.prepare	= mtk_pcm_btcvsd_prepare,
+  1264		.trigger	= mtk_pcm_btcvsd_trigger,
+  1265		.pointer	= mtk_pcm_btcvsd_pointer,
+  1266		.copy		= mtk_pcm_btcvsd_copy,
+  1267	};
+  1268	
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216072303.2220069-1-xuyuqiabc%40gmail.com
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
