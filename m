@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797532405;
-	b=WRtYf/c45b7rQUKqJDKrx7vEXzb5u24orB6NRLsrSfHVujd8DdrYogoSGmLcHDsbaoBE
-	 YnZkFxkl9gUJt5lYAKOkbkBqwvl02THIx3HtKCtFL6RF8t32VJopAAiM1DENL3om0K+XF
-	 vpQRh22hsSe0uC9cUqMZMnQ6zPot4VN6xbCHjFcYi0gI+Dj14/DjhG4pi+odkalXDfmbu
-	 CPdXZrPVm4Qyeoz6QFMgaluNYrOAbxkq+sCOSBRvDm9Kjk2GzznsaEQAWiAYgmRM/C2cK
-	 1wh12uVDRc+aG5C/lw6/wiinsLlshVkR1AmjFEkFCn2c58TMmvQAKi1SKmvcQAgVnsQ==
+	t=1797532418;
+	b=5JpdTSULJBdLKzuS+GqKVK8IQsCRVqBpUrhAHdJE65s5dOt+Qr+lWlxtvLYZYJNpYjFG
+	 FRzfNC/32F58FYnCSaPcKAHhzbu5JYABesvh9DWSiumX2jjTMnFGMNnxODwaYsQY+lZcC
+	 6W77gD0ddvrvlxiLGCfSaXslIeyvS0Z2xvqkkn3zfl+DXLYMkm5FolD2OeQOEeDzEUu8g
+	 tq8W9kG7jzORIbWYtxsuXcDjZA9PZJiFj2wRR8E8urs7r4bqM+wpDyxXblMU9AHEOx77K
+	 epadiRbDC3edn+ludbTO69DNaTNcMLRcb+Huh9XJMCr/MsAn+ddDikzSaL3AaqfS1mA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797532405;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=/ha+A1TJu2IxTqRHycqLnPGrXmpO4nd0FITQKDHuDHU=;
-	b=0+fEH1Y/yIl03Nz9GXkP/gBv59OSHFj9Md/wTE66x5T10IXf28TxMjx8zs473QJv8pCZ
-	 xO17nCTBLLRRNZOIhzzpwxuMAhcFvtDSHNhJA3U8llOMe3QBUatCQOJ4ywSjp+356+SHx
-	 0HKOH1i9YQDJSBxPolvS2MKC3BKH6YjMflU4q9emoTIBSMUTlKmgNr7BajrOuOGrkJUhR
-	 nuifI77uYJxl2B+L503jbv/t8Yn0MtrG7z8MUM9VfbC1W821ZQCff0kfB6wgzeKgUPDYF
-	 p5EwbyJh59kTesT+cjQEWGa/Uj0WB0ZFuIwerQZ/MaemD5aTUMtCPFMwQNzDdDZ2aqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797532418;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=T6grYt3bwiUtz97eMSqrSE51Hde8XZ+WFMbrQL9gdWo=;
+	b=BAPsmA8XJw6qDlTTfEYUEvpXINIuKSdBp+xnEceM5b+ahs06c2ql+QOLYYcn8Mcmak0g
+	 KF3D+2zdwhapMD0Wb2CpGvJo3X74omYr+Z21Qu2yjOypKuFr0ZdpMbJQG0raxbipivoIR
+	 onpKCRCTndWDRfiv0SKVXjDlcLU7AOx245jJhfX0ofGWsfgxCD+0eSh8VK4gixKwPykPf
+	 9xc046Wbi6u/LdbiOaWPoM3RSF1A6JZTSBUgZYBf1GbKbIknhWUnwXaahfCVIi9PjC8g4
+	 LwvkKyyEsbk1G21V5Zv2eIjlnJYXbeQKXL3lCxwuUVdhDlydAPez69eKj9H4kl5PCSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hf/VnNhQ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c3clRZmP;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E14C0606A31D
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:33:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74A85606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 18:33:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74A85606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hf/VnNhQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 488D41F000D9;
-	Thu, 17 Dec 2026 18:33:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797532404;
-	bh=/ha+A1TJu2IxTqRHycqLnPGrXmpO4nd0FITQKDHuDHU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hf/VnNhQjTvBYZ7STY468WQYEnWh1h6/gGvLlPmC6AEbaWagC8erZ2OMHSmyy+H3D
-	 u9j1o0I14Zq1zsl37lEOUVx1LgHsqrMkDI+2xTw/lA7KFDHUmvAQxGdJiByN8eg0yG
-	 KSL5/BYF4f3/bfcyMvVZUz0mvs9sbEzn/gT5fyuSDWFxN8fp71XVT8prrOoxoz/gNO
-	 8H/1ZBE2ctzgSllWn38BJlZFHLvwEZsD494EyMZfw0HTxrvbrDwYBuFXhqQUcn9oEw
-	 aUyY6hxWxp+gdoeZWmex/kacJ7xIxxRiFot/67TqMRSYDFJJJiOAPwWlc1GR5RS9VQ
-	 IOn5lqY9tRbfg==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Jingyi Sun <1045704958@qq.com>,
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] perf: Avoid 32-bit truncation of pgoff_start in perf_mmap_aux()
-Date: Thu, 17 Dec 2026 13:33:23 -0500
-Message-ID: <20261217183303.3518126-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121611-semifinal-fiber-44f6@gregkh>
-References: <2026121611-semifinal-fiber-44f6@gregkh>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=c3clRZmP
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f08491d837so7431055ad.0
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 10:33:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797532418; x=1798137218; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T6grYt3bwiUtz97eMSqrSE51Hde8XZ+WFMbrQL9gdWo=;
+        b=c3clRZmP+hcfBXoyhPZaw//qVuE01miFzCQ+qJzGGE0Sq1nGm4NQuVTMVeq6K/2VmO
+         /KjGOhGDoRoZNQ6KRCkqF9cOs4Ssv4V3mvgMqgRm69/pxVBLuaFXby/Ay6nAFn+dAnkb
+         UeFeLpAw+aMD+Rvw9FaocTRXSxWlot7RYrVsH0wYY0Phd+vXECvvWMt7UENXB6QE3OOS
+         hhE/OxzjtNe46ZDLjjgQ9mGmqLciQhOPKo8Vb9W2VdjVa4jAP1FKosw0r2Obc25EK1pA
+         jgej6daVchXZakzFLQpe2xvfThFgh9GOeaPhBG273jOfX4lyAHb5pDzE6lFh5e0+pEwK
+         kRzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797532418; x=1798137218;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=T6grYt3bwiUtz97eMSqrSE51Hde8XZ+WFMbrQL9gdWo=;
+        b=PzNwCQrIUiWpBk0PpWALuz2Z0UL+xl9/m0Qf7f/q6AX02QVxIQA/M8hEqUKed21qDM
+         /X+1hVh9lGMCiglJ9RJOsyoKHBms/i5+CDWKgU7rSc9S6Ga1ce5L+3BvZx0E6i2BRWnt
+         VQR7KNiE78YINg4g8Nv7E7ovKs2Ln2dAQ/7dZDvHJa4huO3WNkf/4U/bCqRXUF4UeaQX
+         nTdRtm7/LyvoTRKs532R1U0B/jka5GK45KNAYaAAU9HHi1Yb9xzlhSCJWkrWrRBCc76f
+         bBfdd/KRMJHR5dFoNhLE0PTuVy8c48T6Xqy96D6T/862VEeRmm4OIoKJITgzwvQx0xbN
+         1Ipw==
+X-Forwarded-Encrypted: i=1; AL+hErE6/2dyWbc5DHl2o+NLQYlYaJ/eAceGudvBVIg/vbB6T3skAcmb6fK+yOuUfsHSvGC+Odp06PM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGRDXhQBKNp7aQOalchtfAwzbxFao30eMeH1R3vdjchlpkh8XeR
+	CCfMNZu+fG6as7aIN/cRpWIfmzvV0xBaeP1bz2Ayxkfe8kFqESnue38OxPQFY5bcF/96VHjx7K5
+	Lnx2c01t0E3LWRkVwIUsfRHmP6glAESyviw==
+X-Received: from plbml8.prod.google.com ([2002:a17:903:34c8:b0:2e9:4bb7:2719])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:903:252:b0:2f5:4756:5aa8 with SMTP id d9443c01a7336-2f548a01eabmr21073605ad.23.1797532417615;
+ Thu, 17 Dec 2026 10:33:37 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:33:36 +0000
+In-Reply-To: <20261217082106.2056676-1-runyu.xiao@seu.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -58,61 +78,41 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261214055035.643728-1-runyu.xiao@seu.edu.cn> <20261217082106.2056676-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217183337.1294062-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2] PCI: shpchp: Fix poll timer teardown and cleanup ordering
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Runyu Xiao <runyu.xiao@seu.edu.cn>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Jianhao Xu <jianhao.xu@seu.edu.cn>, 
+	Ziwen Wang <ziwenwang@seu.edu.cn>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Jingyi Sun <1045704958@qq.com>
+Hey Runyu,
 
-[ Upstream commit c9ff120c9d6f2f38b029552bb24bd9d8158766bf ]
+On Thu, 17 Dec 2026 17:21:06 +0900, Runyu Xiao wrote:
+> Snapshot ctrl->poll_mode in shpc_init(), mark ctrl->releasing before
+> cleanup_slots(ctrl) with timer_shutdown_sync() in poll mode or
+> synchronize_irq() in interrupt mode, and skip slot event dispatch in
+> shpc_isr() while ctrl->releasing is set so CMD_INTR_PENDING wakeups and
+> RW1C slot status clears still function until cleanup_slots() completes,
+> then mask global/command interrupts and free the IRQ.
 
-In perf_mmap_aux(), `pgoff_start` is a pgoff_t (32-bit unsigned long on
-32-bit architectures), while `aux_offset` is a 64-bit u64 read from
-rb->user_page->aux_offset:
+The ctrl->poll_mode snapshot and keeping interrupts alive across
+cleanup_slots() make sense, though cleanup_slots() still looks racy
+during drain:
 
-    if (aux_offset != pgoff_start << PAGE_SHIFT)
-        return -EINVAL;
+- list_del(&slot->slot_list) runs before destroy_workqueue(slot->wq)
+  and pci_hp_deregister(), so a draining remove_board() can hit NULL in
+  shpchp_find_slot() and dereference p_slot->is_a_board.
+- cancel_delayed_work(&slot->work) is non-sync and runs before
+  destroy_workqueue(slot->wq), so an already-queued INT_BUTTON_PRESS
+  item running during drain can re-arm the 5s slot->work timer right
+  before slot->wq and slot are freed.
+- Masking SLOT_REG(i) before timer_shutdown_sync()/synchronize_irq()
+  can also race with shpc_isr() doing a read-modify-write on SLOT_REG.
 
-On 32-bit kernels, mmap2() accepts a 32-bit page offset (up to 16 TiB
-with 4 KiB pages), so `pgoff_start << PAGE_SHIFT` truncates the upper
-PAGE_SHIFT bits before promoting to u64. As a result:
-
-1. A valid AUX mapping with aux_offset >= 4 GiB matching vma->vm_pgoff
-   is falsely rejected with -EINVAL.
-2. A mismatched mapping whose vma->vm_pgoff has non-zero upper bits
-   (e.g., pgoff_start = 0x100002 with aux_offset = 0x2000) wraps to
-   0x2000 and bypasses the offset check.
-
-Observed on QEMU ARM32 (multi_v7) with vma->vm_pgoff = 0x100002:
-perf_mmap_aux() returned -EINVAL for aux_offset = 0x100002000 and
-returned 0 for mismatched aux_offset = 0x2000. With the u64 cast,
-ARM32 returns 0 and -EINVAL respectively, matching ARM64.
-
-Cast `pgoff_start` to u64 before shifting by PAGE_SHIFT.
-
-Fixes: 45bfb2e50471 ("perf: Add AUX area to ring buffer for raw data streams")
-Signed-off-by: Jingyi Sun <1045704958@qq.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/tencent_40A131780634A296AB532F77305DD80A5B07@qq.com
-[ sashal: Replaced pgoff_start with direct access to vma->vm_pgoff. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- kernel/events/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 285f55ec794dd..916fd41dde8b0 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -7370,7 +7370,7 @@ static int perf_mmap_aux(struct vm_area_struct *vma, struct perf_event *event,
- 	if (aux_offset < perf_data_size(rb) + PAGE_SIZE)
- 		return -EINVAL;
- 
--	if (aux_offset != vma->vm_pgoff << PAGE_SHIFT)
-+	if (aux_offset != (u64)vma->vm_pgoff << PAGE_SHIFT)
- 		return -EINVAL;
- 
- 	/* already mapped with a different offset */
--- 
-2.53.0
-
+Thanks,
+Priyank
