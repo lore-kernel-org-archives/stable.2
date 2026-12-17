@@ -1,59 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527754;
-	b=RSPctYMdjusAPQRkEL6wI0FHSgASK2HFPePQ51I1T0sCfIFSzuazMvMgUxZEK7f/2sqG
-	 5reWuWvzaaMMsaHiet3Tw4MqKH9oa22sLe1Fb7EguCcbKCkLvMJAvQrT5S2IuNJn7oemc
-	 IVS+xOYaNxeLJ3CPeYiL+xhB2GykDdbzDW9KMsiWNF0oEp3TUwReyH3r1SBmpXyMN6Tpw
-	 6vp6nzldDMXhMnSKM7UMfFq1uy64Lqf8r34aDloGlZpzAEKKr6C0rpu6yVEfs8P0bNoUZ
-	 nB2QqUVaI8mF/HU29jvi0PwiGtwiy6lNSD81K3ECR05+28ZkqHYJzRsSXspubSqZw9g==
+	t=1797527991;
+	b=sHM8UZU6ivaFnmBkRUwbLTHYN7kyuFQJxS043tgyRkppHJdZypPLprKOJOmd0Jir1s6P
+	 BNozEnN2Wqyx7oZP+IULCP38hvo9AcKZ5IjeSSBtxNTOjTxGDExeknC3utTbud5fXDGeu
+	 5FMfpcKD6OrYTw1NmLfpl8bivkU2cPTX6EmAsilSv1VMhuomI0M21jeCw3dJo7I1uZdfV
+	 2zSNzhVL0RJpv4l1FqeauVq571qYK790pPMzoTaaLHwSGpLaRmXiNTyzEVLqaicw5cJU6
+	 GdkHTOYIOITvRA18jDao4+psLle0F9bUVPs+92+8fEgL7X6do+WRfaC/mepLUpsLoRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527754;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=cWNVdSFp7WkPFiQV3bBSRvQbfSfhQTn91cpbS8w2seI=;
-	b=QSGpxD7X2gWPZDWpRRW76jn5abxEvE6Xni96nPxg4HGHgnkaWZHqaPzTY8jybFM+gzt7
-	 jbVsz/od1m6bPl6t4rTBKtn1udTqVFKuYbFw2G+iVTu0wgFMJ5wLqz65pSpgL8luZSUei
-	 T3uEZ5hc+GLdHN7EuBilKCgfdn7niAEmQ+Q9eapiRYbNZFhGGQ9BKxnvVr6gKJ1RVlT/2
-	 kHj8Yey9LW6YNPm2eFzDKwDvxLYLDlxuPiJc7B2pp5knfjAjrbTbh/bvMxpcMqhSKq/l2
-	 W7vGSZizicHkOlnZt9Z1lkR9cPsX2mci7yTd4NOf8s9KFQ0yFFBo1mwVWQBG0yUt1nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527991;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=s1l/VJuQWdNo7ld2aF/MKPnlZ8YxhGIQ6UKfewgeAVQ=;
+	b=RaZIx3/9s2f16GD6m9N2M1ggBpU4YEL2409zRkzCFa74vSHkCfQBCM3ZvJ4YPBUWy8Ww
+	 /9QEG1mMgHP17E9IByyyOCjko1P0PRMAw0e+eBzGv0oe+LVEkKU0G1jGnk9eRe47YPkoW
+	 mcnO6TFmQziga6anJ1gfky+p+iJMKFG1RTcIT83MKhns7GCwLewy9nEd1dIL2yXmZ0DZ9
+	 Df4MPgUCC1Vxr7QgpOw7zh3oB5A6Pyrop6sQ9oe///CbPp69da+LwL9e+rl6vjcgAo6Uh
+	 mB5k7KKo/BNNghpeYj4gzZU+90Gmbq89/msxxrWxLuula6MvsPXQE+2mNN9pN5zVMig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0yapHVU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57252606A333;
-	Thu, 17 Dec 2026 17:15:54 +0000 (UTC)
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=k+WWSMZt;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 40071606A31D;
+	Thu, 17 Dec 2026 17:19:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40071606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I0yapHVU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 964141F000DB;
-	Thu, 17 Dec 2026 17:15:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527754;
-	bh=cWNVdSFp7WkPFiQV3bBSRvQbfSfhQTn91cpbS8w2seI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I0yapHVUzqgCp57PbexpV1CWtfEtOaHwRTBXX+I+JAG7Yks0DS6PsHqiQhDPWp64y
-	 dHe5qsUuvDV+cZX5GkA70zdyOVzuoV6TbKD5fcb3jDSWdgBvVg/+ULXONRYIW7fJlo
-	 UovPNr2tgdmcAsUlI1lN/gfF7iwng62x+oZI4742cubl+YK+FvFMx1to+g8mH91ia/
-	 CiXUrrR6r3yG0okbGXoqcR3pzdrOuSmbhbDboWRi7UpHCFAl9uToMa0TNvk558tfYG
-	 HIfecufhHrYEVkQgjAs0rKWIOQhDAhLBttP8rTjWKTSmzs6u+YCnwRVVtIlfN5ePBp
-	 ZpJhlTOpMJdNg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Hans de Goede <hansg@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jeff LaBundy <jeff@labundy.com>,
-	linux-input@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 5/5] Input: goodix_berlin_spi - validate SPI max transfer size
-Date: Thu, 17 Dec 2026 17:14:46 +0000
-Message-ID: <20261217171512.3330867-6-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261217171512.3330867-1-lee@kernel.org>
-References: <20261217171512.3330867-1-lee@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=k+WWSMZt
+Received: from [192.168.1.70] (unknown [52.172.102.187])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 7120320B716C;
+	Thu, 17 Dec 2026 09:19:32 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 7120320B716C
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797527989;
+	bh=s1l/VJuQWdNo7ld2aF/MKPnlZ8YxhGIQ6UKfewgeAVQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=k+WWSMZtVOWRrBNcyl9Jsc/72dXu/3cFMt1/Uc1AdMHlmzt21Drtwf4kppcbCAZgH
+	 0E+NsBmeOkMAqKjIGgidOG4+22usxizxyrhqqirLe3CA0QXjQuCOUk2ErUUAFftBwQ
+	 txeutTokWR3YsMoUrpEAgfWJka80A8QJNVlBoM4w=
+Message-ID: <898a81ae-ef7e-4111-977a-557c8aa459fd@linux.microsoft.com>
+Date: Thu, 17 Dec 2026 22:49:29 +0530
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,47 +53,92 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 10/28] mm/gup: don't follow special PMDs and PUDs
+To: "David Hildenbrand (Arm)" <david@kernel.org>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Balbir Singh
+ <balbirs@nvidia.com>, Yang Yang <yang.yang29@zte.com.cn>,
+ Xu Xin <xu.xin@linux.dev>, Xiaokai Ran <ran.xiaokai@zte.com.cn>,
+ Oscar Salvador <osalvador@suse.de>, Dan Williams <djbw@kernel.org>,
+ Andrey Ryabinin <ryabinin.a.a@gmail.com>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Suren Baghdasaryan <surenb@google.com>,
+ Chengming Zhou <chengming.zhou@linux.dev>, Hugh Dickins <hughd@google.com>,
+ Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>,
+ Saurabh Sengar <ssengar@linux.microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Michael Kelley <mhklinux@outlook.com>,
+ Roman Kisel <romank@linux.microsoft.com>, Dave Airlie <airlied@redhat.com>,
+ Gerd Hoffmann <kraxel@redhat.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Anshuman Khandual <anshuman.khandual@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ Jens Axboe <axboe@kernel.dk>, David Howells <dhowells@redhat.com>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>,
+ Muchun Song <muchun.song@linux.dev>, Dave Jiang <dave.jiang@intel.com>,
+ Steven Price <steven.price@arm.com>, Rakie Kim <rakie.kim@sk.com>,
+ Mel Gorman <mgorman@suse.de>, David Rientjes <rientjes@google.com>,
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
+ Kemeng Shi <shikemeng@huaweicloud.com>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Lorenzo Stoakes
+ <ljs@kernel.org>, Wei Yang <richard.weiyang@gmail.com>,
+ linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+References: <20261216-fixes_core_4-v1-0-294d43c772ab@kernel.org>
+ <20261216-fixes_core_4-v1-10-294d43c772ab@kernel.org>
+Content-Language: en-US
+From: Naman Jain <namjain@linux.microsoft.com>
+In-Reply-To: <20261216-fixes_core_4-v1-10-294d43c772ab@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-goodix_berlin_spi_probe() subtracts the SPI read and write prefix
-lengths from spi_max_transfer_size() without checking that max_size
-exceeds both prefix lengths.  A controller reporting a small maximum
-transfer size causes an unsigned size_t underflow (or zero
-max_raw_read/write), bypassing regmap transfer chunking.
 
-Return -EINVAL if max_size is not strictly greater than both the read
-and write prefix lengths.
 
-Fixes: 3aa182bbc5b6 ("Input: goodix-berlin - add SPI support for Goodix Berlin Touchscreen IC")
-Closes: https://sashiko.dev/#/bug/linux-a8b8e506-08b4-44c4-bf67-3c8ef31c6da7
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+On 12/17/2026 1:33 AM, David Hildenbrand (Arm) wrote:
+> follow_huge_pmd() and follow_huge_pud() are so far not aware of special
+> mappings that don't map a normal folio; they only handle the huge zero
+> folio correctly. vmf_insert_pfn_pmd() and vmf_insert_pfn_pud() can
+> install such special mappings.
+> 
+> GUP-fast rejects such entries (special PTE/PMD/PUD bit set), but ordinary
+> GUP only rejects VM_PFNMAP, not VM_MIXEDMAP.
+> 
+> With VM_MIXEDMAP, as used by /dev/mshv_vtl_low with large PMD/PUD,
+> GUP can end up grabbing a reference on whatever pfn_to_page() returns.
+> If the PFN has no memmap, we can crash. Otherwise, we might grab
+> references on free or frozen folios. If the PMD/PUD spans multiple
+> folios, we take all references on the first folio, but unpinning drops
+> references of the other folios: we leak references on the first folio
+> and underflow the refcounts of the others.
+> 
+> Let's fix it by using vm_normal_page_pmd() and vm_normal_page_pud(), and
+> handling special entries just like follow_page_pte(): fail with -EFAULT
+> for FOLL_DUMP, keep allowing the huge zero folio, and return -EEXIST
+> otherwise.
+> 
+> This has medium urgency, as it can corrupt folio refcounts, but only
+> privileged user space on OpenHCL can trigger it through
+> /dev/mshv_vtl_low.
+> 
+> Fixes: 7bfe3b8ea6e3 ("Drivers: hv: Introduce mshv_vtl driver")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Cc: stable@vger.kernel.org
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
+>   mm/gup.c | 22 +++++++++++++++-------
+>   1 file changed, 15 insertions(+), 7 deletions(-)
+> 
 
-v2 => v3:
- - Rebase onto latest linux-next (no functional change)
+LGTM.
 
-v1 => v2:
- - Drop the match_data NULL check and only validate max_size as
-   requested by Dmitry Torokhov
+Reviewed-by: Naman Jain <namjain@linux.microsoft.com>
 
- drivers/input/touchscreen/goodix_berlin_spi.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/input/touchscreen/goodix_berlin_spi.c b/drivers/input/touchscreen/goodix_berlin_spi.c
-index 01f850f484c2..c01e37aa3d94 100644
---- a/drivers/input/touchscreen/goodix_berlin_spi.c
-+++ b/drivers/input/touchscreen/goodix_berlin_spi.c
-@@ -140,6 +140,9 @@ static int goodix_berlin_spi_probe(struct spi_device *spi)
- 		return error;
- 
- 	max_size = spi_max_transfer_size(spi);
-+	if (max_size <= max_t(size_t, ic_data->read_prefix_len,
-+			      GOODIX_BERLIN_SPI_WRITE_PREFIX_LEN))
-+		return -EINVAL;
- 
- 	regmap_config = goodix_berlin_spi_regmap_conf;
- 	regmap_config.max_raw_read = max_size - ic_data->read_prefix_len;
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+Regards,
+Naman
