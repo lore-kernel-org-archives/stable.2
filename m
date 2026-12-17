@@ -1,88 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.45.100.158
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797512981;
-	b=TKoz6UxWv+m/pW19PbURRGW6o8LlyxR+I8oh4H+C+WyUv7gb5uhu2lFxaV1L1IGADtIP
-	 nNi1BG007YtFgDjMQINVpRe2+dkUP2vvp7lmfrJUz6utMIhZVRJ605ADuEErnWBGf1HHe
-	 JqUpLqDhdSLrrfIUQLqTpzridySVGpw+TQEoCdumy9p1YCsMHlKKcI8kQq3Jw13MkTl5i
-	 PNnEVI+Vid1HoFpWlMFkp3y15omdOKLgh7VG62PWQDEs0zPQcDzGyAGZ8PeHLgtDou/QC
-	 ZtvB2XDvVAA1lvggYlUxFM8G3KH+XrHE8Dm5ihmAA/2m812qwdFcYUgfCg2uTsaEbow==
+	t=1797513146;
+	b=B+2ymzHP+0AFsR45dq1oEiA2Qu5lU6PV/CC2wGJ5J+K+g6H63KuKwYca0zbkiMQgKNCw
+	 RZs24jmrv5fOnQud4ZoWa3OmOOWu+5FezIWtEJ6+dlgJL/HFpSVfaN7BAAPo5m2p8gu3j
+	 0m2IPE0Q/X+AvwCbJdv7au/z1uyZgDq7uik9ssCQEBMiXH/QNx4jXSbtkZ7y3gASUk8ci
+	 EYpNbF9mHziL0EAkzFr5efMuhCL3pLoRZjfgtSDo5VHnsr7lEd4xU5EHkUZW0GCPoRhmV
+	 8Vd0Gv0Pds9w91Jaod9E77F2WJDZj1INKdLpqv0i2TzdD0fd/l9X6RnODC3Ski5nGLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512981;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
-	 Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=p7HyLfY99nX9dgcINRW32XtQHeOLhUazlsPVyuracs4=;
-	b=W5TvaLNXJN+RTpdY9qp+5hQvbC4tawn7T9hkaCR/D+6fm+V6zprnI7sXkoRdfbnOKCfT
-	 l6+sAtdQ8HIyUxXqjR02xoBx89zDYjrWz8+Qhfhx6rmxSW9dOdfdHLz3nFJuC+N1WBmpJ
-	 rFi26m5TM1nn8N0ztheA4hcdWeIyEVdZkWxBsGT4d2xGbrWq3dnb9OD6LE1OZ9MdsRMFM
-	 JbEso9o3jU6J613k3ZARNc7/zNQWlVdyWmYc9YJx4FLSHjXYn+/EygnPIpr4pi5BHYd7K
-	 247n+ARAzPWakqGxJHpGn1K3ZKiWLL6Aygl7YStidjaFV8Ei39d0K7QR2bZeTuvK3yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797513146;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=+HH6IQtK5yMnFrKnO68K2cXn3vabzZ4+ZverB2HF7vc=;
+	b=YcmZu0Scc1qXjGwJpqkxkBLeaTZWVv44g/DK95CPNPxOZ3hPRQxXSaKpgtpXdauYuqRH
+	 UvVvi8uQqKRrrSrw6gWKT+Daj+3Yr31Xi3cSFinubNSrYPyW6m3oKKrgGDIpwNH+rZohn
+	 gGv+XGaC3kO8cRqX2DnCvenRtI2LpV2IWi+3YkUKnca+rf4nbW3pX8f1QSnoXfQH+uP91
+	 2GBMWcnJWWcU2dYK3HjcWSYdRMokmuDwGqvb1zhk0yIHiGm84SYlC3YOK5Wni1hX+m0ox
+	 6Iywg0EsAY0StcT6TGZMJTRvSqtI+rK2GZVgZcrKqECLHOUlFk8I2dYd92Dt2sXaP6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=rY4of28g;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=geekplace.eu;
+	spf=pass smtp.mailfrom=geekplace.eu;
+	dkim=pass header.d=geekplace.eu header.i=@geekplace.eu header.a=rsa-sha256 header.s=202612 header.b="NgXZZy/u";
+	arc=none smtp.remote-ip=5.45.100.158
+Received: from zulu.geekplace.eu (zulu.geekplace.eu [5.45.100.158])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D571606A329
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 13:09:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D571606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 124D3606A329;
+	Thu, 17 Dec 2026 13:12:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 124D3606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=geekplace.eu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=geekplace.eu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=rY4of28g
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so577508f8f.1
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 05:09:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797512979; x=1798117779; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p7HyLfY99nX9dgcINRW32XtQHeOLhUazlsPVyuracs4=;
-        b=rY4of28g/Cva08ip1JaKn0omjAI/tdkl/fsSbrzP4o0XVS0Gxwq69Yhy6a2LWwitir
-         dVFXClrbOWXkKLeXa7zzIDVVrv7OmU38cioIrHygPAqilHztZf9XiwqnvXvV/kmNjnSD
-         oRuBjOVkWfQ8VnDF6akHKsxaSvmGNNRNyJ09BbBiDBx4jrZnnBv3qZ8y1qCuLUbnrxae
-         SnBKLO20rY/lOwwrvUvUGSA0tcwesg2ZLjh8hb10anVBidHv+ZxmVWoS0iI5e6JDlG1E
-         ueCFxvpsSaTwAG5ASZFaTJ2xqLQiKjDD8OWNB2aRvKYo65izV7Q7udiauV5sfzTWJc3z
-         elsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797512979; x=1798117779;
-        h=content-transfer-encoding:content-type:in-reply-to:from:references
-         :cc:to:content-language:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=p7HyLfY99nX9dgcINRW32XtQHeOLhUazlsPVyuracs4=;
-        b=AKDVX7Sv2AqaqgBfPD89ACwcfdvZWWgiumRUfcNTYc+pS76APYh6eC7ucE2H1QgGpZ
-         446hcQeJ+yWYx0LRZOo3ZSLhAsoMreByF0K6/habLmOIUILPkrunGdl1zNxNuH5WeWwR
-         WwY4ZJwojUI9ug8594jhkcGf+4tavmVgZsuO3MNSjNqkObD4Db2l2XwPTvrzcRDTNt0w
-         p2CETbRo0xTY949D1tQoqOJ7v1eZm+P73T+i9/SOMbaSfqvWPyvyP5+xTlNbY9059WWP
-         g8ehgVg2Xqr5xD52ep8eJWeWRgNiz0tvo9qo6Upsh3vCaV3zgx8DwKMq779xtxx9Q1Wq
-         KD4g==
-X-Forwarded-Encrypted: i=1; AL+hErEfNlpAtA60G1hJRjnyzz4QCDkATuA905Uiy4+ADV0Ez/JRdEIaxRLbZvOhZCrbr+fc4Ih32wM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFgwK+K5cobW+sHbk2o7UeIC5bf9zVmurBnGDq7jIm84G9bTunb
-	dCrhGwyl0UuL6U1tecKNxWUt2dZijEfehaX208XinX2cfIRHtr1Nwug=
-X-Gm-Gg: AZFdTZdVpOSitET/iHA31g5ywc3bWAlZ6/8x86LCiq8d37kh7cKKOA5xnETaoPbHtp0
-	cyMDEQ/VGwW5VLBKDtK2qqBmJNIiVgjqUBPzp97gdqlhU8wMUxqhmxj6xQt2mR3XlTMd3Ou97wk
-	w2wqFPThmG8Xt46kR48A9kSkr2G5kUFYjOeiZ1NkAF3EFr1l6gpBDjnlKd/J9VouBDeLl4lPFIy
-	8tuj8MV5KKhgbwF5P268+UbCuwnbYxJhh5kK62+3j2U4tRhw1i1zwuWTh+l2qFfi9sPhnJBWBL2
-	Pz1qipJQ3hmq6HtkjoXfaOKLQmq5uezLvjduUkx34YpjPfD0s7YgrpXCn7WtIGw9LpjReP8H7po
-	VoJ9LABoio6NQ2Y54w2J3yqYu3RUrf8oPzsfY5FVx43By8rF2KIFi4h1kVFUmJEp9dcsmBnzufK
-	Q5RhJgETTtCkACCNha4TvtlWuQDxPTKMPhk3Q+aNmALYp5il7W7WJXNCNuyZaCA2lFIRLrVGoCe
-	9vZH2jhNTg37eQM8McCWDXlO9ssQ0sC3reh9+cxXfHU+KAcWG5Ym6X3OmTS8hEqYgeq5dfLyiO/
-	+iWge4ewlzI2BfbCjMy0G0RYD7/K+QXCbC89cnThnbD/wATXgk8V+pNvWgIsaRa31wxGZrApOpu
-	53BmxxrqEeFkU6aWDVAPKWen7
-X-Received: by 2002:a05:6000:5c1:b0:4ec:6816:7c78 with SMTP id ffacd0b85a97d-4ec68167d53mr2110944f8f.26.1797512979328;
-        Thu, 17 Dec 2026 05:09:39 -0800 (PST)
-Received: from [192.168.1.3] (p5b2b4153.dip0.t-ipconnect.de. [91.43.65.83])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ebb679bb54sm6105481f8f.49.2026.12.17.05.09.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 05:09:39 -0800 (PST)
-Message-ID: <c5f38f06-a2b2-49ba-bbd4-0756b2691031@googlemail.com>
-Date: Thu, 17 Dec 2026 14:09:38 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=geekplace.eu header.i=@geekplace.eu header.a=rsa-sha256 header.s=202612 header.b=NgXZZy/u
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=geekplace.eu;
+	s=202612; t=1797513142;
+	bh=+HH6IQtK5yMnFrKnO68K2cXn3vabzZ4+ZverB2HF7vc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=NgXZZy/ur8yWnNfzuyx6dofgNYB+rs/kscDhgWFb8c5xgA98m28RgMww0ipfWveF2
+	 g/x/I+TigCkaGO4fseN5a/mTTVJtnAykuNwUAF25oKCFD/F2SAk/OPXbG+b2UU4SrM
+	 IUK+v/b+wF4NV6kprsH9Cf/+My9sz3DQ0rDTa4L9MB8+CKvaOJBW4ELvUVL03GeYwu
+	 OiEbKP7hOg9nULjjhI95vcgdLOmww0MGGjnXi6MxTdavrSmRPHHLG7i2pgk7y2+9iM
+	 b4/QOi+iJUMI6xX1KymaAw+8paLGT+3A66BPu15yggW/bTy8qjz8S0h3o9kb0pUsMr
+	 NASX7Iy/weaIg==
+Received: from neo-pc.sch (unknown [IPv6:2001:4090:a245:86a3:34fb:50ff:feac:591b])
+	by zulu.geekplace.eu (Postfix) with ESMTPSA id BE3694A00C0;
+	Thu, 17 Dec 2026 14:12:21 +0100 (CET)
+From: Florian Schmaus <flo@geekplace.eu>
+Date: Thu, 17 Dec 2026 14:12:18 +0100
+Subject: [PATCH v2 1/2] ext4: don't zero uptodate buffers in
+ ext4_readpage_inline()
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -92,43 +59,161 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
-Content-Language: de-DE
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com
-References: <20261216145342.712504757@linuxfoundation.org>
-From: Peter Schneider <pschneider1968@googlemail.com>
-In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261217-ext4-inline-readpage-v2-1-55c33154d563@geekplace.eu>
+References: <20261217-ext4-inline-readpage-v2-0-55c33154d563@geekplace.eu>
+In-Reply-To: <20261217-ext4-inline-readpage-v2-0-55c33154d563@geekplace.eu>
+To: Theodore Ts'o <tytso@mit.edu>, 
+ Andreas Dilger <adilger.kernel@dilger.ca>, 
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+ Ojaswin Mujoo <ojaswin@linux.ibm.com>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Zhang Yi <yi.zhang@huawei.com>, Tao Ma <boyu.mt@taobao.com>
+Cc: linux-ext4@vger.kernel.org, Florian Schmaus <flo@geekplace.eu>, 
+ =?utf-8?q?Ulrich_M=C3=BCller?= <ulm@gentoo.org>, stable@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5263; i=flo@geekplace.eu;
+ h=from:subject:message-id; bh=t5wXPoT/C3kuwCsYylMNo8PI73glOokfHqHPMghTSgo=;
+ b=owGbwMvMwMWoZLn8xddWhSDG02pJDNnK97eG/JAzi2STZFledfnume8SEtv/6rG7VN/ICu2cb
+ zfr6XvOTsb1LAyMXAwzxRRZppeyzrdSvPMw+8nvdTCDWJlApkiLNDAAAQsDX25iXqmRjpGeqbah
+ niGQoWMUD5HTY9DILC4uTS3STSsocsjLL0ksyczPK9bLL0jNK0gv0EvLTCvJyMgvKk4FGqGXl1p
+ iaW5uamBq6WbsaGTo4uxqaObkauLm5OhqZGRs6WjuauFmamFqZGBqxMDFKQBzzSsd9v/V+S07Pk
+ W1aumFJCX6XTig/57J+9KrC8e3unNcjPXhrb6aJ7DM8UGjhtHbQxf9fm7cv5O75M/ymb/CFpbVi
+ kev/TY9eCnbip8Cq452d1VYsJhKNy0UWPLlxIb3C9wqrvuxWWhFH+6xrX8lfevPUYZjCfdvXHly
+ p+bSHKlzOaU3enSX2fOJ2b7Tsk3evP/K3sxvRjIl29S0guQyOTQkKmZ7iOR5dIlf4o2K/jgr191
+ LZfGU7Tfflq/ID32smCU2Z0uWmweHUf8H2dUh8okbpjsvYBT7rZ2zsU3Q9PHBTnl/ncksileWBy
+ /Kd7WLulzTEJ8XbRu/+m6OTPy867GWt8XrVKVfX/Z5xziNZbXkIwA=
+X-Developer-Key: i=flo@geekplace.eu; a=openpgp;
+ fpr=1357B01865B2503C18453D208CAC2A9678548E35
 
-Am 16.12.2026 um 15:35 schrieb Greg Kroah-Hartman:
-> This is the start of the stable review cycle for the 7.3.10 release.
-> There are 1124 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
+When a file with inline data outgrows the inode, ext4 with delayed
+allocation moves the data out of the inode in two steps, and the second
+step only happens at writeback. If the block size is smaller than the
+page size, such as 1 KiB blocks on x86, reading the file between the two
+steps can replace freshly written data with zeroes, which writeback then
+puts on disk.
 
-Builds, boots and works on my 2-socket Ivy Bridge Xeon E5-2697v2 server. No dmesg oddities or regressions found.
+The first step, ext4_da_convert_inline_data_to_extent(), copies the
+inline data into the first folio and clears EXT4_STATE_MAY_INLINE_DATA.
+The inline data itself and EXT4_INODE_INLINE_DATA stay in place until
+the second step, when writeback calls ext4_destroy_inline_data(). Until
+then, ext4_read_folio() hands every folio to ext4_readpage_inline(),
+which assumes that only the first folio can hold data and zero-fills any
+other folio that is not uptodate.
 
-Tested-by: Peter Schneider <pschneider1968@googlemail.com>
+If the block size is smaller than the folio size, buffered writes that
+fill a folio only partially leave the written buffers uptodate, but not
+the folio. The last folio of a file written with small appending writes
+is a typical example. Reading such a folio through ->read_folio() before
+writeback replaces the written data with zeroes and marks the folio
+uptodate. The folio is still dirty, so writeback then puts the zeroes on
+disk as well.
 
+Whether a read hits this depends on how it accesses the folio. read(2)
+copies a range that lies within uptodate buffers directly, see
+->is_partially_uptodate(), but calls ->read_folio() if the requested
+range reaches into a buffer that is not uptodate, even one past EOF.
+Page faults and splice, e.g. sendfile(2), always call ->read_folio() for
+a folio that is not uptodate. With 1 KiB blocks and inline_data, a file
+created with a few small writes and read back in one go loses its tail.
+This prints 904 instead of 0:
 
-Beste Grüße,
-Peter Schneider
+  # mkfs.ext4 -b 1024 -O inline_data /dev/vdX && mount /dev/vdX /mnt
+  # python3 -c '
+  import os
+  fd = os.open("/mnt/f", os.O_WRONLY | os.O_CREAT | os.O_TRUNC)
+  for i in range(50):
+      os.write(fd, b"x" * 100)
+  os.close(fd)
+  fd = os.open("/mnt/f", os.O_RDONLY)
+  print(os.read(fd, 65536).count(0))'
+  904
+
+Gentoo's portage hit this once Python 3.14 started to read stdin with a
+128 KiB buffer (Gentoo bug #987733): bash had written the ebuild
+environment with many small writes, Python read it back with a tail of
+NUL bytes, causing bash to refuse to source the result.
+
+Fix this by zeroing only the buffers that are not uptodate and marking
+them uptodate, leaving the others alone. As long as the inode has inline
+data, no data blocks are allocated to the file, so a buffer that is not
+uptodate is a hole. Folios without buffers are zeroed as before.
+
+Fixes: 9c3569b50f12 ("ext4: add delalloc support for inline data")
+Reported-by: Ulrich Müller <ulm@gentoo.org>
+Closes: https://lore.kernel.org/ucxrjwzcv@gentoo.org
+Closes: https://bugs.gentoo.org/987733
+Cc: stable@vger.kernel.org
+Reviewed-by: Jan Kara <jack@suse.cz>
+Signed-off-by: Florian Schmaus <flo@geekplace.eu>
+---
+ fs/ext4/inline.c | 40 +++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 37 insertions(+), 3 deletions(-)
+
+diff --git a/fs/ext4/inline.c b/fs/ext4/inline.c
+index acdc65ce4796..d5d42b288c64 100644
+--- a/fs/ext4/inline.c
++++ b/fs/ext4/inline.c
+@@ -558,6 +558,39 @@ static int ext4_read_inline_folio(struct inode *inode, struct folio *folio)
+ 	return ret;
+ }
+ 
++/*
++ * Zero the parts of a folio beyond the inline data that are not uptodate.
++ *
++ * ext4_da_convert_inline_data_to_extent() leaves the inline data in place
++ * until writeback, so buffered writes may already have put data into this
++ * folio. With a block size smaller than the folio size, a folio that was
++ * only partially written is not uptodate, but the buffers that were written
++ * are, and they hold the only copy of that data, so keep them. All other
++ * blocks of the folio are holes: as long as the inode has inline data, no
++ * blocks are allocated for it, so they read as zeroes.
++ */
++static void ext4_inline_zero_folio(struct folio *folio)
++{
++	struct buffer_head *head = folio_buffers(folio);
++	struct buffer_head *bh;
++	size_t offset = 0;
++
++	if (!head) {
++		folio_zero_segment(folio, 0, folio_size(folio));
++		return;
++	}
++
++	bh = head;
++	do {
++		if (!buffer_uptodate(bh)) {
++			folio_zero_range(folio, offset, bh->b_size);
++			set_buffer_uptodate(bh);
++		}
++		offset += bh->b_size;
++		bh = bh->b_this_page;
++	} while (bh != head);
++}
++
+ int ext4_readpage_inline(struct inode *inode, struct folio *folio)
+ {
+ 	int ret = 0;
+@@ -569,13 +602,14 @@ int ext4_readpage_inline(struct inode *inode, struct folio *folio)
+ 	}
+ 
+ 	/*
+-	 * Current inline data can only exist in the 1st page,
+-	 * So for all the other pages, just set them uptodate.
++	 * Current inline data can only exist in the 1st page. The other
++	 * pages hold either nothing or data written after a delalloc
++	 * conversion that has not been written back yet.
+ 	 */
+ 	if (!folio->index)
+ 		ret = ext4_read_inline_folio(inode, folio);
+ 	else if (!folio_test_uptodate(folio)) {
+-		folio_zero_segment(folio, 0, folio_size(folio));
++		ext4_inline_zero_folio(folio);
+ 		folio_mark_uptodate(folio);
+ 	}
+ 
 
 -- 
-Climb the mountain not to plant your flag, but to embrace the challenge,
-enjoy the air and behold the view. Climb it so you can see the world,
-not so the world can see you.                    -- David McCullough Jr.
+2.56.1
 
-OpenPGP:  0xA3828BD796CCE11A8CADE8866E3A92C92C3FF244
-Download: https://www.peters-netzplatz.de/download/pschneider1968_pub.asc
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@googlemail.com
-https://keys.mailvelope.com/pks/lookup?op=get&search=pschneider1968@gmail.com
