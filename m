@@ -1,115 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539644;
-	b=2VJ8omloE0xZk/ae0IvKP2dvhTkKOpxJpTUJbYkYhciWoiH79rtgFc+T7VOB8QI7rHp8
-	 V+V86aYBwScq4pOS3htKlBuKs23dUh8zXTMh6CkxI0oUy1iUCm6JbYfwLVZZzO27SoktW
-	 biGbWM5eV2Gx6QMPUHMYuJRCOzKuuNJzAsmuDPG0e3i7Eu+P7W2etrZoptTFp4CvMg0cl
-	 Q7OsqlSg7BD/G1rPIrL/Jkprc+pAMmvog5h29W5HxATeptFZd6szVzPAyliBbzyzxB0PH
-	 DAkPajjJzOKHmwQy3JMIohx5JSVrWYVGTeMSnpcSdFHHOZwVYitrrZwBn70iOYKjeTQ==
+	t=1797539676;
+	b=q3ZMLQyfhKGVAXFsr5tD1EynhH0eR2L9SHlu251f7PUOXZI+Ln4meBWgzNIn1fIDHzxZ
+	 Zyx1oNPORgOVjt0ApIIuw9DjyFqs+oUMzR+j3WEtCab4NMkfAehGDVXpkMsgKdZmgP8Y1
+	 BaCtQK5fgyktklffcOpaTyGimvZqOuHhZ+DlG41wnqiWIFWuKdW5Mff1kHOUyqK9WJpB+
+	 sHGodg9+bQZJPfIpNfYQ7UHS3pRtwaB3Lc/WbF+gpSxQOiPs+DysvFlX8s6spGsdGAgnZ
+	 fAvlluRL6sGujjpnHZFFK5aiXKTsdmnKGXUy1bBIKjkhlgte3FcDKwmrpAfO9RactmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539644;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FT9OprGW21oln2N1/Y1c/lGRo6qG8h6pJ2+7nGpX4uQ=;
-	b=YVqdQgbD7on620YDXwVg7UNJb084hAu66N9sjfRsVLijeA9zvCz3K1mhCXDHTG+5QRa8
-	 ItOK8MLQjFpD8Kko4hjHxpaV/MCrADJ2cug6hDy2DN8ETA4gJVQjxmjvfjAi3fMrdieCN
-	 av7iV2m/niPkruFz0IH2Plw0DOQdQT54r8LXQmZinHogKntji5swtcQ7DQuLr+IpXznXQ
-	 g1QZwSMDT+40U2lm9rY3bSkA+mpkWYeChBkbd1O3IM/atj89vr6IkziXJdNl3AAsbuz0P
-	 sHkHeAAVGoF0AHi/AokeeJsCn3pcMFz+LkLeddHvh4XmbiNn7lwLgGI6nqAi5SyFLwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797539676;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=elRtdOUJh4N4e4GWUoF8WdsUwdIfjRKsqLXccvSMmzw=;
+	b=2a3SfoqKzLiFrrSkQHpgUnVVyZADlSOgCTp/E9oza7nPPyR6dFpkZHgo7SxaL/85HHCR
+	 MCfi3eiZ0gYjW7Dyue4SfIO5/Vgr0IX36WpL+BQBSt7rPwxM86FBjLLbKtLjPoc7uFZ9r
+	 BGiFapxNUPcRmXfcdN6Da7nNdsjpC9nLS2f+4PzwfkKpS3ru4ww+o0cm1AQSjAqY9/yT1
+	 aTF8d96zD86UzkX6cPvvOHXKnpd+lhgemPzyCO7O71I/aVqlVwAzFQxY5y4kWbUR69v1W
+	 gl2nD6QMjJtHkhE8ypFDmhCA9qrhZzdkv0Z3PdW3FdGLIw2vioQSiypQAcKtWjeD8cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bsbernd.com;
-	spf=pass smtp.mailfrom=bsbernd.com;
-	dkim=pass header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm3 header.b=kpXHqbfy;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="UHiU1/4q";
-	arc=none smtp.remote-ip=202.12.124.145
-Received: from fout-b2-smtp.messagingengine.com (fout-b2-smtp.messagingengine.com [202.12.124.145])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JU1r2Mbz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA22606A329
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 20:34:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA22606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bsbernd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bsbernd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A6A606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 20:34:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bsbernd.com header.i=@bsbernd.com header.a=rsa-sha256 header.s=fm3 header.b=kpXHqbfy;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=UHiU1/4q
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfout.stl.internal (Postfix) with ESMTP id B07AD1D00136
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 15:34:03 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Thu, 17 Dec 2026 15:34:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bsbernd.com; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797539641;
-	 x=1797626041; bh=FT9OprGW21oln2N1/Y1c/lGRo6qG8h6pJ2+7nGpX4uQ=; b=
-	kpXHqbfyfLjMBAA0yBEosSvCo02vxzFXLICgF3aDqSU5AIaVX5EGUfjBleQ9cm/A
-	N9Q96JV9zgGoGdMlE94Jkm1WX60bEOerMKO2Ipu6HYi23uv9KUG+4bGjBZH5oscU
-	9JuJ3dtgST5esq9C6Tsn6k1LJNjvOZVwhp7+Ze6sgjgzuVZ3S+0UrqN8dXPomKwE
-	HbRrRTlDmOZPx4NV424Qsi/O+ae8vkVnSWKjq0pY7Tc1438EHa0jKudvjcIErVif
-	MJtwJkUdSkAilhLpTjLDe5L8SPcuaTYLZ26lEsNeS7AeVu6dSi4SWbo2TX8+QMKh
-	p4qDfGz0bciSC5z9Zq54wQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797539641; x=
-	1797626041; bh=FT9OprGW21oln2N1/Y1c/lGRo6qG8h6pJ2+7nGpX4uQ=; b=U
-	HiU1/4qceIHVHLywYSUI7gxMCbfiZtxWafL8sLAWTpnn/34diKnaVMcnH+BRtJr2
-	5U0LBjQOLTjLlB1akCuGbCQTnGFRfXYbZ4AMAJObT6Zmmj+os62iy1+5RR2k0I1D
-	wHse18UdyJa15jyPD3VuaY7DTdQH/HSMNIhH/thpTjsc5i8xFD8Ds/xJ6pEweNf7
-	18tdidAOsI84Dx/zpr7adHW3wAYbTgWwOlPalcc1xpgUd49N3aciApdxDEKQYeB9
-	GqBn294ym1WHZ3+JBlVKVVZ1Le1YZ5bV+YJyeN0VGbW4lDKKoeqPF0jW8N9p4qZG
-	zOn/WibP/6AbbQ44LfYPw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bsbernd.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797539641; d=bsbernd.com;
-	mf=PGJlcm5kQGJzYmVybmQuY29tPg==;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:PUja/yMf2d1yij+fxrmRRNliNfGTb63Uw1/SapWn4N2bt29
-	hP5Bqz9NlXbkq7aN6BzvKpPhDVox448ONb9Xx8g/FYqOKKuehFd3XjGiQWMOFYPs
-	WxbKCLoED31A0sfx64q6Yppr/hTEJjqo+GPsw24fR4IXY/GzjPHF4szhvX1scpS8
-	fpJ7Xz/vU/REhhoL7ChQDYDduIhAtvGN8O+qbOhmm0Iw36+MmHIZVzlcI/AUZmwt
-	lDhUvqZ6rgBF9Y8jbt/zhMPLZrpZWzM1zrAzhh0kE9/Nhede7DPb9gBdp3BFXGu2
-	LLhqQajHnazZxjjcmoXwxeI1GTrgpRk9ing7AGQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-language,content-transfer-encoding,content-type,
-	date,feedback-id,from,in-reply-to,message-id,mime-version,
-	references,subject,to,user-agent;
-Message-Instance: m=1; h=sha256:42DJYoubKZ4/qNBMoIKuDFFSHlvlSCU+UGkDUtCANZg=:nnQ9+zkA1pR7pwOiMOa6aEPp92pryqKdcsH7VMvrkB8=;
-X-ME-Sender: <xms:OEcka3Kpy_2IyFcsCa-BAmcivu72iym9MWt0oE3wx772GlH7pkZBbA>
-    <xme:OEckazRjCkZKWpIWbzTwsjosnq1vzj0BFpdll9CtlxCTWFXCxy90WRYphUgbZXxM4
-    2KmhdZBycjSfShjbfNAoIStheuttRtaFj38z_nyxTOMCga3Ht5JRA>
-X-ME-Received: <xmr:OEcka_MCFn3FM354buQK-uDvnX6nHpelC_r_GLJo0CCQWwDU94fJCAhNHFuF3XPUK4fFKtkNFAGg6UOuFRiBM8n_V_fJYwpJbdvM88mjKy-GVPnzUA>
-X-ME-Proxy-Cause: dmFkZTEsH+N1CrsUjXd5nkAt84QmVmsNHkYV2SF/AqORQqci3ZOiJ/AF/y7GC6T7IVsCCj
-    sLZFgEdGE1K8hc+cGyU1No+PZV2UmXEpxPjQuFy0HlvxGN/tHnycpUdn1MAn/tM8EbjPC2
-    15bD7mQELkGxqJUbNB2DiGJtq9x3fLIF1RhD5/7hfR7TaF1pcPf8EvHAzexxtCHaZVN885
-    Pejxls4IWAlk/wdSMvFphN+j+G3kWnAXM+HG6yjdnzM3GgSOYOAZoBoay5Ve/T56lf1Sem
-    TpnMHjmY/EMTDic/Jt7TS0iwh//JSQaKSNUlUxp7hFnYDXZdjHnD0Ker5eLxbQ8lekMFZk
-    FjXbKD37VOlXqKg9vdR+zdvL4XYktTM9lUl4/DGi68WUvDhp1AkrBkkNdLE/eWOsrUG9Bq
-    zbyCE0APZlH7gM//6tBkL2m2+yLQ+oH0TysPBQl6kf6cEhoMK+S/RhMgq51f0pMfuR2C2u
-    eRmNYgISmY5PJKywEwqIC5DovvrXkMu1su3P3IkenbzHDNAYz/v8TGTRsOycRl7FCbde3c
-    4htaAM95xDBkDn17X39MCfyW3byYd1/Hxur9orml4sPMWnukyMW8xB8yuzbkTwBGHsjRa0
-    v9VFXRfzhIT5rFFQKEDK5UUc5W+V70JsXRcZU/r2xHAozjqtLPR6Ffu2sedQ
-X-ME-Proxy: <xmx:OEckawUSdM1lZf3W5l7Gq_80cvcp9GZOA0xnkI1Xo8fyuiygEEdV4w>
-    <xmx:OEcka6hLKDKUiQ5ZjCbKYJ-RbrUpatThHHk7OECoKnbuurdM74YIqA>
-    <xmx:OEckaxjGbmNOeNk8Nm_TwQhBj_qJllbaMF40jKVkUNWXF1z5yw4-nw>
-    <xmx:OEckawHzLeNgplCp3F7wEltaZbOfiV4ZAszJy3Qfx4hAKB7gzGPz0g>
-    <xmx:OUcka3WFElWSZ19wScinWKqokIIQ-BG3ccjZNN8Rhm5gqzXaZm1LpGRr>
-Feedback-ID: i5c2e48a5:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 15:33:55 -0500 (EST)
-Message-ID: <de4aa1a8-8ce6-4111-bd73-cc867124cc9c@bsbernd.com>
-Date: Thu, 17 Dec 2026 21:33:51 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JU1r2Mbz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D27D71F000D9;
+	Thu, 17 Dec 2026 20:34:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797539676;
+	bh=elRtdOUJh4N4e4GWUoF8WdsUwdIfjRKsqLXccvSMmzw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=JU1r2MbzGHx3AKs3B8DOYOEltuh0/x600QSXp8YzDFgkPMzWK33JDgVRVI67obEkq
+	 nXHWyp+vmML04XPyiD43HNJ85/aotVbPA42KBfGXkuO3G5L0BVExNA01v5q4x/TZBk
+	 CDPsV5kWxTy832803bAK42eOsVWJeqnWiHnUN0ylYm0B8auemqTsYhx86P6qEf+5+/
+	 /tJbjK/j90yMuzSCBYZym1UpK7nBLz2kdFSA9rY1j8VmeF03SmAPd7fA3+/agd5484
+	 6dKSv/5DjtThL5+QfmDBkrpt5SSCY6iyQ03w6A2GrG8adJo3DFq+w0C37lsRgvUzdm
+	 qSyxVG/Z/wpjQ==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] mptcp: return EOF after a DATA_FIN, as TCP does
+Date: Thu, 17 Dec 2026 15:34:34 -0500
+Message-ID: <20261217203355.240645-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121640-ranged-snort-320b@gregkh>
+References: <2026121640-ranged-snort-320b@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -119,109 +61,171 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/9] fuse: io-uring: end the request of a pending send on
- abort
-To: Joanne Koong <joannelkoong@gmail.com>
-Cc: fuse-devel@lists.linux.dev, Miklos Szeredi <miklos@szeredi.hu>,
- Bernd Schubert <bschubert@ddn.com>, Luis Henriques <luis@igalia.com>,
- Shuah Khan <shuah@kernel.org>, Christian Brauner <brauner@kernel.org>,
- Miklos Szeredi <mszeredi@redhat.com>, Pavel Begunkov
- <asml.silence@gmail.com>, linux-kselftest@vger.kernel.org,
- Justin Oberdorf <joberdorf@ddn.com>, stable@vger.kernel.org
-References: <20261208-fuse-fixes-for-7-5-v1-0-eb4f38af7c76@bsbernd.com>
- <20261208-fuse-fixes-for-7-5-v1-4-eb4f38af7c76@bsbernd.com>
- <CAJnrk1YiZLuofnD9Q_iRbir=Q-f3rajiV6Z52GdNNbGN2Kx7BQ@mail.gmail.com>
-From: Bernd Schubert <bernd@bsbernd.com>
-Content-Language: fr, en-US, de-DE, ru-RU
-In-Reply-To: <CAJnrk1YiZLuofnD9Q_iRbir=Q-f3rajiV6Z52GdNNbGN2Kx7BQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+From: "Matthieu Baerts (NGI0)" <matttbe@kernel.org>
 
+[ Upstream commit de40645ec9a26fea99bdee4f97b9fc747747ba0b ]
 
-On 12/15/26 01:59, Joanne Koong wrote:
-> On Mon, Dec 7, 2026 at 4:26 PM Bernd Schubert via B4 Relay
-> <devnull+bernd.bsbernd.com@kernel.org> wrote:
->>
->> From: Justin Oberdorf <joberdorf@ddn.com>
->>
->> fuse_uring_queue_fuse_req() and fuse_uring_queue_bq_req() assigned a
->> request to a ring entry and dispatched the send as task work in the
->> server's task. Until that task work ran, the request was on no list.
->>
->> A stopped server (SIGSTOP, a frozen cgroup) never ran that task work.
->> The request timeout aborted the connection, but the abort did not end
->> the request. The caller stayed in request_wait_answer() until the
->> server was continued or killed. With FUSE_HAS_SYNCFS the caller is
->> sync(2), so one stopped server blocked every sync on the host.
->>
->> Reproducer, with libfuse 3.18's example/passthrough_ll:
->>
->>   echo 10 > /proc/sys/fs/fuse/default_request_timeout
->>   passthrough_ll -f -o io_uring -o source=/some/dir /mnt/x &
->>   cat /mnt/x/file          # the ring serves
->>   kill -STOP $!
->>   stat /mnt/x/file         # from another shell
->>
->> With this patch the stat returns ECONNABORTED after the timeout, while
->> the server is still stopped.
->>
->> Entries whose send waits in task work get the state
->> FRRS_FUSE_REQ_PENDING_SEND. The abort ends their requests and marks
->> the entries FRRS_TEARDOWN. fuse_uring_send_in_task() then releases
->> the entry without ending the request a second time.
->>
->> [Bernd:
->>  - put FRRS_FUSE_REQ_PENDING_SEND entries on their own list,
->>    ent_pending_send, instead of ent_w_req_queue
->>  - end their requests in fuse_uring_abort_end_queue_requests() and
->>    mark the entries FRRS_TEARDOWN, instead of a separate function
->>    that only cleared the request of the entry
->>  - fuse_uring_send_in_task() keeps its if/else and decides from the
->>    entry state, not from the stopped queue; the cmd of an aborted
->>    entry completes with -ECANCELED
->> ]
->>
->> Fixes: c2c9af9a0b13 ("fuse: Allow to queue fg requests through io-uring")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Justin Oberdorf <joberdorf@ddn.com>
->> ---
->>  fs/fuse/dev_uring.c   | 50 ++++++++++++++++++++++++++++++++++++++++++++++++--
->>  fs/fuse/dev_uring_i.h |  9 +++++++++
->>  2 files changed, 57 insertions(+), 2 deletions(-)
-> 
-> As I understand it, the problem is this flow:
-> * the request gets assigned an entry at queueing time
-> (fuse_uring_queue_fuse_req() / fuse_uring_queue_bq_req())
-> * assigning the request takes it off fuse_req_queue and clears FR_PENDING
-> * if the server is stopped and its task work never runs, the request
-> is on no request list, so abort doesn't end it and a caller that gets
-> SIGKILL keeps waiting uninterruptibly
-> 
-> Would it be a simpler solution to assign the request to the entry when
-> the task work runs in the server's task instead? That would mirror how
-> /dev/fuse requests stay pending until the server reads them. A request
-> waiting on a stopped server would then just be an ordinary queued
-> request, which means the abort, timeout check, and
-> fuse_uring_remove_pending_req() can all handle it without changes and
-> we don't need the new list or the abort/task-work handoff. It also has
-> the added benefit of keeping the caller killable when no request
-> timeout is set.
-> 
-> WDYT?
+Once an MPTCP socket has received a DATA_FIN, recv() returns the
+remaining data, then EOF. But if the connection was then reset, e.g. by
+an MP_FASTCLOSE, recv() returned an error after the data, e.g. EPIPE,
+instead of EOF as TCP does. A proxy resetting the other connection on
+read errors then dropped the data it still had to forward.
 
-Thanks for reviewing this series and sorry for late reply!
+As TCP does with a FIN, set SOCK_DONE when processing the DATA_FIN, and
+check it before the socket error in recvmsg(). With an MP_FASTCLOSE, the
+data still in the backlog is moved first, not to miss the DATA_FIN.
+After a fallback, a DATA_FIN is also emulated after a reset: only set
+SOCK_DONE after a FIN, not to hide a reset behind an EOF. This FIN is
+cleared when the first subflow is disconnected: emulate this DATA_FIN
+before scheduling the disconnection, and process it before
+disconnecting.
 
-I'm not sure if it gets easier, one issue I see is that might schedule
-a task and when the task runs the list is empty. For example that could
-happen with timeout or with commit+fetch - the task that commits a
-result might then fetch the last entry from the list. I didn't check yet
-if that would or would not be an issue at all - I will first send an
-update about reduced/dynamic queues during the next days and then
-immediately come back to this series.
+As with TCP, splice() then returns EOF too, and the error after an
+MP_FASTCLOSE depends on the state reached with the DATA_FIN, e.g. EPIPE
+in CLOSE_WAIT.
 
+This was reported on GitHub, and is validated with new Packetdrill
+tests: data and a DATA_FIN are received, then an MP_FASTCLOSE; and
+after a fallback, data, a FIN and a reset. Without this patch, the
+second read() returned EPIPE in both cases:
 
-Thanks,
-Bernd
+  receive_fastclose_after_data_fin.pkt:27: runtime error in read call: Expected result 0 but got -1 with errno 32 (Broken pipe)
+  v1_connect_tcpfallback_fin_reset.pkt:19: runtime error in read call: Expected result 0 but got -1 with errno 32 (Broken pipe)
+
+Note for the backports: the issue with an MP_FASTCLOSE comes from commit
+69800e516e96 ("mptcp: propagate fastclose error"), in v6.1. Before that,
+the modification in mptcp_check_fastclose() is not needed.
+
+Fixes: 15cc10453398 ("mptcp: deliver ssk errors to msk")
+Cc: stable@vger.kernel.org
+Link: https://github.com/multipath-tcp/mptcp_net-next/issues/647
+Reviewed-by: Mat Martineau <martineau@kernel.org>
+Acked-by: Geliang Tang <geliang@kernel.org>
+Signed-off-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
+Link: https://patch.msgid.link/20261202-net-mptcp-misc-fixes-7-4-rc7-v1-5-9f03efcb1a17@kernel.org
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+[ sashal: Replaced both mptcp_move_skbs() calls with __mptcp_move_skbs(). ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ net/mptcp/protocol.c | 31 +++++++++++++++++++++++++++++--
+ net/mptcp/subflow.c  |  7 ++++---
+ 2 files changed, 33 insertions(+), 5 deletions(-)
+
+diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
+index cbee1cf526602..cde848573e337 100644
+--- a/net/mptcp/protocol.c
++++ b/net/mptcp/protocol.c
+@@ -639,6 +639,10 @@ static void mptcp_check_data_fin(struct sock *sk)
+ 		WRITE_ONCE(msk->rcv_data_fin, 0);
+ 
+ 		WRITE_ONCE(sk->sk_shutdown, sk->sk_shutdown | RCV_SHUTDOWN);
++		/* on fallback, also emulated after a reset: check for a FIN */
++		if (!__mptcp_check_fallback(msk) ||
++		    (msk->first && sock_flag(msk->first, SOCK_DONE)))
++			sock_set_flag(sk, SOCK_DONE);
+ 		smp_mb__before_atomic(); /* SHUTDOWN must be visible first */
+ 
+ 		switch (sk->sk_state) {
+@@ -811,6 +815,9 @@ static bool __mptcp_subflow_error_report(struct sock *sk, struct sock *ssk)
+ 	 * destroy the msk as needed.
+ 	 */
+ 	ssk_state = inet_sk_state_load(ssk);
++	/* a FIN received before still leads to EOF, as with TCP */
++	if (sock_flag(ssk, SOCK_DONE) && mptcp_pending_data_fin(sk, NULL))
++		sock_set_flag(sk, SOCK_DONE);
+ 	if (ssk_state == TCP_CLOSE && !sock_flag(sk, SOCK_DEAD))
+ 		mptcp_set_state(sk, ssk_state);
+ 	WRITE_ONCE(sk->sk_err, -err);
+@@ -2283,6 +2290,9 @@ static int mptcp_recvmsg(struct sock *sk, struct msghdr *msg, size_t len,
+ 			    signal_pending(current))
+ 				break;
+ 		} else {
++			if (sock_flag(sk, SOCK_DONE))
++				break;
++
+ 			if (sk->sk_err) {
+ 				copied = sock_error(sk);
+ 				break;
+@@ -2586,6 +2596,8 @@ static void __mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+ void mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+ 		     struct mptcp_subflow_context *subflow)
+ {
++	struct mptcp_sock *msk = mptcp_sk(sk);
++
+ 	/* The first subflow can already be closed or disconnected */
+ 	if (subflow->close_event_done || READ_ONCE(subflow->local_id) < 0)
+ 		return;
+@@ -2593,12 +2605,21 @@ void mptcp_close_ssk(struct sock *sk, struct sock *ssk,
+ 	subflow->close_event_done = true;
+ 
+ 	if (sk->sk_state == TCP_ESTABLISHED)
+-		mptcp_event(MPTCP_EVENT_SUB_CLOSED, mptcp_sk(sk), ssk, GFP_KERNEL);
++		mptcp_event(MPTCP_EVENT_SUB_CLOSED, msk, ssk, GFP_KERNEL);
+ 
+ 	/* subflow aborted before reaching the fully_established status
+ 	 * attempt the creation of the next subflow
+ 	 */
+-	mptcp_pm_subflow_check_next(mptcp_sk(sk), subflow);
++	mptcp_pm_subflow_check_next(msk, subflow);
++
++	/* On fallback, the FIN of the first subflow is cleared when it is
++	 * disconnected: process the DATA_FIN emulated from it before.
++	 */
++	if (ssk == msk->first && __mptcp_check_fallback(msk) &&
++	    READ_ONCE(msk->rcv_data_fin) && !sock_flag(sk, SOCK_DEAD)) {
++		__mptcp_move_skbs(sk);
++		mptcp_check_data_fin(sk);
++	}
+ 
+ 	__mptcp_close_ssk(sk, ssk, subflow, MPTCP_CF_PUSH);
+ }
+@@ -2711,6 +2732,11 @@ static void mptcp_check_fastclose(struct mptcp_sock *msk)
+ 	if (likely(!READ_ONCE(msk->rcv_fastclose)))
+ 		return;
+ 
++	/* a DATA_FIN received before still leads to EOF, as with TCP */
++	if (READ_ONCE(msk->rcv_data_fin))
++		__mptcp_move_skbs(sk);
++	mptcp_check_data_fin(sk);
++
+ 	mptcp_token_destroy(msk);
+ 
+ 	mptcp_for_each_subflow_safe(msk, subflow, tmp) {
+@@ -3454,6 +3480,7 @@ static int mptcp_disconnect(struct sock *sk, int flags)
+ 	atomic64_set(&msk->rcv_wnd_sent, 0);
+ 
+ 	WRITE_ONCE(sk->sk_shutdown, 0);
++	sock_reset_flag(sk, SOCK_DONE);
+ 	sk_error_report(sk);
+ 	return 0;
+ }
+diff --git a/net/mptcp/subflow.c b/net/mptcp/subflow.c
+index 82dc0ee43b4e1..b89e4f46fef4a 100644
+--- a/net/mptcp/subflow.c
++++ b/net/mptcp/subflow.c
+@@ -1376,9 +1376,6 @@ static void subflow_sched_work_if_closed(struct mptcp_sock *msk, struct sock *ss
+ 	if (!skb_queue_empty(&ssk->sk_receive_queue))
+ 		return;
+ 
+-	if (!test_and_set_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
+-		mptcp_schedule_work(sk);
+-
+ 	/* when the fallback subflow closes the rx side, trigger a 'dummy'
+ 	 * ingress data fin, so that the msk state will follow along
+ 	 */
+@@ -1386,6 +1383,10 @@ static void subflow_sched_work_if_closed(struct mptcp_sock *msk, struct sock *ss
+ 	    msk->first == ssk &&
+ 	    mptcp_update_rcv_data_fin(msk, READ_ONCE(msk->ack_seq), true))
+ 		mptcp_schedule_work(sk);
++
++	/* after the 'dummy' data fin: mptcp_close_ssk() checks it */
++	if (!test_and_set_bit(MPTCP_WORK_CLOSE_SUBFLOW, &msk->flags))
++		mptcp_schedule_work(sk);
+ }
+ 
+ static bool mptcp_subflow_fail(struct mptcp_sock *msk, struct sock *ssk)
+-- 
+2.53.0
 
