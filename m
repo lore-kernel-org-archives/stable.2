@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797518370;
-	b=LmuwcStlGn//ZjMAIUEXtSmpptMEohiUIjkJ4tVQQI3VMTD/vMKM3lCvI/QYEhsG+tjC
-	 IJe0sFakI1bH0FmHAS4axELbqmnngS3hJgJFA1bzVzAPMJFWv2DHHlsrINrTMuEAofU/j
-	 OK+JyAem4BGaITaX31t1WvFAPOoXLJehQNUsFkLsQL5qKhNn4fLBWVER6S8j1c78neqY5
-	 x4ln+C5c1KAsTurPzXsrcB9laDsdzQ1/oNYVOidR+iUpUS9NuI8W2pbwSvXA2dGbugxOC
-	 rb8yU1+0RknO/VwAQvEtD4F95ncGtIypyKKcteFHKE5a7N3tQjLVEaWiAKzRNl11r4g==
+	t=1797518533;
+	b=nz+gLFxFO7P+vqGvt//0iVvMH4gU7gTRzODG6le7m77vUsV2b1eVyZ+jxVrD2RiEhNYK
+	 gSC3y/iKXCDhoxZadrJTV+PWE8sBQwLSnE+J//aHY0AUltXHcE4AgjyqSVmlzlxFDfHa8
+	 AMUJZEkEAU7ObEf+eQzvinDvk6BwbXy9AcgRyPC18IA5WwRxeTW8KzWcYqsWzDg5vR2+8
+	 GRf1Q98z/iq4sAOCdlSQtIjmo5xfhvubc8rs6WrEd6ZG/m+RFT1S7rzkRPLbiQexl1EN/
+	 6l23NHfBsWXg7V0zr8ZKuPO8/CZZYJHKP0SCzPyTmoU/jDCInBLVGaK51I/RExjF1fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797518370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797518533;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pcRohzCp13i9X2taLeQ3cQtR+nTl27JNTsxrTdEV6pY=;
-	b=PhKPF4gMPdk4sDjrCZQLBHGe0UMspn3QbmJzP8WRfKSD5zk1LfnF06kphrT/h+pslxut
-	 eGfr8NxYMWetd3trYY3SNPWQPnYeRruRw3vuIoEt8a/RFmA1RBm27QKVr9MxPMigbo6jB
-	 T+tKKUVvVq+ukGyOJMun3SJqqGmxlNXE5S1eN6buAo830UzmQ63DkBMcgM9lcDXy1kr7Z
-	 euazRh702cbUibC4lVpTllHzQVnwanAqTsYpI/Wl3FHHhMtxMC8XgoRY4qnlpFYdWWi7J
-	 a7mvJfdLkiXN75Jrrmmqx/EgY+sPukZ8mSgRMRoQhD3FptkCFo7hUlUPFnPZwSMXOxw==
+	bh=D7jqHM5igN/g0qSUa+p8M3qhD1iKhK/V5PtypZjs3sw=;
+	b=wNYafHxlDZSxg/kg4gMfkIdormKyYysKEcCk1VsVtTfYpS13jmO5fEAcsthD/DC5bJpV
+	 Cdr5usoRYhzAFuZ8/nhbAmJ1eVaLu7xxqI4QxGeytPl9GyeZz4OTT2pHouTIlLSpHk1yo
+	 cozgsY7Fm06yxrn+g6xxhpJdvaSOmqV6Rfsq9JRKyOkJ9Zvgv/oE5rTZtMGrlSjbxOVTQ
+	 OHcnW09/Cr0/lcC62yN88CGE49noiJTkHG7GlL20pnG+cZuJ1j6ZTpWTfTMiXg6XhA++W
+	 J+Xd3xA574l2t7MUxF/qdILrisTsEhmrfyStjS+35f+VzQeSzchXH4PJibTPtrHH3Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZF6Yuv1l;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf8Vz5EK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ED98606A329
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:39:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82554606A31D
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 14:42:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZF6Yuv1l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FF231F01566;
-	Thu, 17 Dec 2026 14:39:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pf8Vz5EK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F0A01F00936;
+	Thu, 17 Dec 2026 14:42:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797518370;
-	bh=pcRohzCp13i9X2taLeQ3cQtR+nTl27JNTsxrTdEV6pY=;
+	s=k20260515; t=1797518533;
+	bh=D7jqHM5igN/g0qSUa+p8M3qhD1iKhK/V5PtypZjs3sw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZF6Yuv1lZYYnuFB9rVJvae2ZYI/d11c+udjuwMHzBbdgu8l+0ssByhPazNggMDNth
-	 o3e2klzUAvq3XuhpMojpfZX7v/W64lYb94cDsZ5fPlBKYclFuXdVZ8z08vm2/yuSxV
-	 ssTNgVG4hwzGUSr8+wog3GgYlnqFlypF6noWgw5V+4Fbwrrsni53fdrazBzZZXveSz
-	 VKWfKn5NInyOao896/kozJtYQYcV/XtYSzSbOeWgIa6sDDqVbodOE7fYnKYIM73KGy
-	 WaGg+ugOnYzEI2mc1e0UMyvEIa9JRIUGIJT84GBDSDdeYm1UMZlPflJ3DnW4PU5hyz
-	 JpVDei5LQNkjA==
+	b=Pf8Vz5EK8JGxNvOeTWXSfuV7+5aSUKW47PH1qIERfG8qmN8SMCwzjZTbzeOO2uEMi
+	 4wmdRq3U9lk924kdbUPPNJ1ik43fABHQtPWrOYfxC6UmXT9CHQt99Pm0321i7/FavJ
+	 JhyCrLJkO+3wuFjG5D2O8mVYrfCO31dn+NGEGyLRK6HNTpjqH4i9Ugoyq54KgslW1J
+	 /qZ5l3Bgen8u0x87xkBiDXaKZUClujlgRZlWxwzaZkcc69QRYuldWou0L1OZ38OEsd
+	 hSGx6BRi/MyMTWrxRVHVrUzus942AyDc9gedtx10giXtki7hfgohE5T1dXfIjxJUKO
+	 R7Hyrwr6owZ6g==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Christophe Kerello <christophe.kerello@foss.st.com>,
-	Marek Vasut <marex@nabladev.com>,
-	Ulf Hansson <ulfh@kernel.org>,
+Cc: Guixin Liu <kanie@linux.alibaba.com>,
+	Christoph Hellwig <hch@lst.de>,
+	Keith Busch <kbusch@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y 4/4] mmc: mmci: stm32: reset and restore SDMMC state on system resume
-Date: Thu, 17 Dec 2026 09:39:26 -0500
-Message-ID: <20261217143804.2926754-4-sashal@kernel.org>
+Subject: [PATCH 6.12.y] nvme-fcloop: initialize port structures before publishing them
+Date: Thu, 17 Dec 2026 09:42:11 -0500
+Message-ID: <20261217144135.2958367-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217143804.2926754-1-sashal@kernel.org>
-References: <2026121624-browbeat-reemerge-9036@gregkh>
- <20261217143804.2926754-1-sashal@kernel.org>
+In-Reply-To: <2026121639-uptown-copied-2639@gregkh>
+References: <2026121639-uptown-copied-2639@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,147 +62,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Christophe Kerello <christophe.kerello@foss.st.com>
+From: Guixin Liu <kanie@linux.alibaba.com>
 
-[ Upstream commit f552cd223c3f097cd88e25c0c4339d821f8f62be ]
+[ Upstream commit d2590da0412eef1b0d625651303bfbc117d06a3c ]
 
-On standby exit, the bootrom may reuse the SDMMC instance used as boot
-device, leaving the IP in a state not known by Linux.
+fcloop_create_remote_port() and fcloop_create_target_port() publish the
+new port in nport before initializing its flags, lock, LS work and LS
+list, and do so without fcloop_lock. A concurrent del_remote_port or
+del_target_port write can pick up the half-initialized port and call
+flush_work() on an uninitialized work_struct and list_empty() on an
+uninitialized list head. The private area comes from kmalloc(), so
+these fields contain heap garbage.
 
-STM32 variants do not set pwrreg_nopower, so MMCICLOCK, MMCIDATACTRL and
-MMCIPOWER are neither saved nor restored by mmci_save()/mmci_restore():
-their content is expected to be retained by the hardware.
+Initialize everything before publishing, and publish under fcloop_lock
+so the unlink side sees either NULL or a fully initialized port.
 
-Add a reset_on_resume variant flag. When set, and if the card is powered
-off and a reset line is available, reset the IP on system resume and
-restore the cached MMCICLOCK, MMCIDATACTRL and MMCIPOWER values.
-
-This is done from a .resume_noirq callback, so that mmci_irq() cannot run
-on a state left by the bootrom once device interrupts are re-enabled. It
-also runs before pm_runtime_force_resume(), which does not resume the
-device if it was already runtime suspended before system suspend. The
-clock is therefore enabled locally for the duration of the sequence.
-Clock and reset errors are reported to the PM core.
-
-Enable the flag for all STM32 SDMMC variants.
-
-Fixes: 46b723dd867d ("mmc: mmci: add stm32 sdmmc variant")
+Fixes: 38803fcffb5b ("nvme-fcloop: fix deallocation of working context")
+Fixes: 437c0b824dbd ("nvme-fcloop: add target to host LS request support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Christophe Kerello <christophe.kerello@foss.st.com>
-Tested-by: Marek Vasut <marex@nabladev.com>
-Signed-off-by: Ulf Hansson <ulfh@kernel.org>
-[ sashal: omitted the reset_on_resume initializer for the absent STM32 SDMMC v3 variant ]
+Signed-off-by: Guixin Liu <kanie@linux.alibaba.com>
+Reviewed-by: Christoph Hellwig <hch@lst.de>
+Signed-off-by: Keith Busch <kbusch@kernel.org>
+[ sashal: Omitted the flags initializers because neither port structure has a flags field. ]
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/mmc/host/mmci.c | 57 +++++++++++++++++++++++++++++++++++++++++
- drivers/mmc/host/mmci.h |  4 +++
- 2 files changed, 61 insertions(+)
+ drivers/nvme/target/fcloop.c | 26 +++++++++++++++++---------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/drivers/mmc/host/mmci.c b/drivers/mmc/host/mmci.c
-index 99c0651da9478..08b099061baf4 100644
---- a/drivers/mmc/host/mmci.c
-+++ b/drivers/mmc/host/mmci.c
-@@ -276,6 +276,7 @@ static struct variant_data variant_stm32_sdmmc = {
- 	.busy_detect		= true,
- 	.busy_detect_flag	= MCI_STM32_BUSYD0,
- 	.busy_detect_mask	= MCI_STM32_BUSYD0ENDMASK,
-+	.reset_on_resume	= true,
- 	.init			= sdmmc_variant_init,
- };
- 
-@@ -304,6 +305,7 @@ static struct variant_data variant_stm32_sdmmcv2 = {
- 	.busy_detect		= true,
- 	.busy_detect_flag	= MCI_STM32_BUSYD0,
- 	.busy_detect_mask	= MCI_STM32_BUSYD0ENDMASK,
-+	.reset_on_resume	= true,
- 	.init			= sdmmc_variant_init,
- };
- 
-@@ -2372,8 +2374,63 @@ static int mmci_runtime_resume(struct device *dev)
- 	return 0;
- }
- 
-+static int mmci_reset_on_resume(struct mmci_host *host)
-+{
-+	struct device *dev = mmc_dev(host->mmc);
+diff --git a/drivers/nvme/target/fcloop.c b/drivers/nvme/target/fcloop.c
+index f1b5ffc00ce88..7f641060f65c6 100644
+--- a/drivers/nvme/target/fcloop.c
++++ b/drivers/nvme/target/fcloop.c
+@@ -1317,6 +1317,7 @@ fcloop_create_remote_port(struct device *dev, struct device_attribute *attr,
+ 	struct fcloop_nport *nport;
+ 	struct fcloop_rport *rport;
+ 	struct nvme_fc_port_info pinfo;
 +	unsigned long flags;
-+	int ret;
-+
-+	if (!host->variant->reset_on_resume || !host->rst ||
-+	    host->mmc->ios.power_mode != MMC_POWER_OFF)
-+		return 0;
-+
-+	ret = clk_prepare_enable(host->clk);
-+	if (ret) {
-+		dev_err(dev, "failed to enable clock: %d\n", ret);
-+		return ret;
-+	}
-+
-+	ret = reset_control_assert(host->rst);
-+	if (ret) {
-+		dev_err(dev, "failed to assert reset: %d\n", ret);
-+		goto out;
-+	}
-+
-+	udelay(2);
-+
-+	ret = reset_control_deassert(host->rst);
-+	if (ret) {
-+		dev_err(dev, "failed to deassert reset: %d\n", ret);
-+		goto out;
-+	}
-+
-+	spin_lock_irqsave(&host->lock, flags);
-+	writel(host->clk_reg, host->base + MMCICLOCK);
-+	writel(host->datactrl_reg, host->base + MMCIDATACTRL);
-+	writel(host->pwr_reg, host->base + MMCIPOWER);
-+	mmci_reg_delay(host);
-+	spin_unlock_irqrestore(&host->lock, flags);
-+
-+out:
-+	clk_disable_unprepare(host->clk);
-+
-+	return ret;
-+}
-+
-+static int mmci_resume_noirq(struct device *dev)
-+{
-+	struct amba_device *adev = to_amba_device(dev);
-+	struct mmc_host *mmc = amba_get_drvdata(adev);
-+
-+	if (!mmc)
-+		return 0;
-+
-+	return mmci_reset_on_resume(mmc_priv(mmc));
-+}
-+
- static const struct dev_pm_ops mmci_dev_pm_ops = {
- 	SYSTEM_SLEEP_PM_OPS(pm_runtime_force_suspend, pm_runtime_force_resume)
-+	NOIRQ_SYSTEM_SLEEP_PM_OPS(NULL, mmci_resume_noirq)
- 	RUNTIME_PM_OPS(mmci_runtime_suspend, mmci_runtime_resume, NULL)
- };
+ 	int ret;
  
-diff --git a/drivers/mmc/host/mmci.h b/drivers/mmc/host/mmci.h
-index 6befbfdbc4f53..bdd557b5aea16 100644
---- a/drivers/mmc/host/mmci.h
-+++ b/drivers/mmc/host/mmci.h
-@@ -315,6 +315,9 @@ struct mmci_host;
-  * @dma_lli: true if variant has dma link list feature.
-  * @stm32_idmabsize_mask: stm32 sdmmc idma buffer size.
-  * @dma_flow_controller: use peripheral as flow controller for DMA.
-+ * @reset_on_resume: on system resume, if the card is powered off, reset the
-+ *		     IP and restore MMCICLOCK, MMCIDATACTRL and MMCIPOWER, as
-+ *		     the IP may have been used by a bootloader or the bootrom.
-  */
- struct variant_data {
- 	unsigned int		clkreg;
-@@ -362,6 +365,7 @@ struct variant_data {
- 	u32			stm32_idmabsize_mask;
- 	u32			stm32_idmabsize_align;
- 	bool			dma_flow_controller;
-+	bool			reset_on_resume;
- 	void (*init)(struct mmci_host *host);
- };
+ 	nport = fcloop_alloc_nport(buf, count, true);
+@@ -1339,17 +1340,20 @@ fcloop_create_remote_port(struct device *dev, struct device_attribute *attr,
+ 	/* success */
+ 	rport = remoteport->private;
+ 	rport->remoteport = remoteport;
++	rport->nport = nport;
++	rport->lport = nport->lport;
++	spin_lock_init(&rport->lock);
++	INIT_WORK(&rport->ls_work, fcloop_rport_lsrqst_work);
++	INIT_LIST_HEAD(&rport->ls_list);
++
++	spin_lock_irqsave(&fcloop_lock, flags);
+ 	rport->targetport = (nport->tport) ?  nport->tport->targetport : NULL;
+ 	if (nport->tport) {
+ 		nport->tport->remoteport = remoteport;
+ 		nport->tport->lport = nport->lport;
+ 	}
+-	rport->nport = nport;
+-	rport->lport = nport->lport;
+ 	nport->rport = rport;
+-	spin_lock_init(&rport->lock);
+-	INIT_WORK(&rport->ls_work, fcloop_rport_lsrqst_work);
+-	INIT_LIST_HEAD(&rport->ls_list);
++	spin_unlock_irqrestore(&fcloop_lock, flags);
+ 
+ 	return count;
+ }
+@@ -1421,6 +1425,7 @@ fcloop_create_target_port(struct device *dev, struct device_attribute *attr,
+ 	struct fcloop_nport *nport;
+ 	struct fcloop_tport *tport;
+ 	struct nvmet_fc_port_info tinfo;
++	unsigned long flags;
+ 	int ret;
+ 
+ 	nport = fcloop_alloc_nport(buf, count, false);
+@@ -1441,16 +1446,19 @@ fcloop_create_target_port(struct device *dev, struct device_attribute *attr,
+ 	/* success */
+ 	tport = targetport->private;
+ 	tport->targetport = targetport;
+-	tport->remoteport = (nport->rport) ?  nport->rport->remoteport : NULL;
+-	if (nport->rport)
+-		nport->rport->targetport = targetport;
+ 	tport->nport = nport;
+ 	tport->lport = nport->lport;
+-	nport->tport = tport;
+ 	spin_lock_init(&tport->lock);
+ 	INIT_WORK(&tport->ls_work, fcloop_tport_lsrqst_work);
+ 	INIT_LIST_HEAD(&tport->ls_list);
+ 
++	spin_lock_irqsave(&fcloop_lock, flags);
++	tport->remoteport = (nport->rport) ?  nport->rport->remoteport : NULL;
++	if (nport->rport)
++		nport->rport->targetport = targetport;
++	nport->tport = tport;
++	spin_unlock_irqrestore(&fcloop_lock, flags);
++
+ 	return count;
+ }
  
 -- 
 2.53.0
