@@ -1,79 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=94.136.29.106
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498957;
-	b=KWRRpU/WzL9KT8s+LGt+PWc/HcheUAilyGHUamRua4WSxPq+XhN78JFD7ZTNIFaJ4xk6
-	 p15UulGbpkPLTwEDDnCqLmSOGZs1l7bV692Cexael0KjO6avxdgvC6xh43qa6B9g11SvA
-	 psTzOyD9+Fe/eyv5kMh92WPgVeKXZdmaCkARp4FufCY17LUSNGMC1EzCMeXCE7wU2kLeP
-	 S/4wAtcVeHxogi0C1C2zDN5KPVUMn2qxo3v9ep9Gri/JVH1gMlRRI7o0kPiqCC7DIg/nz
-	 zeNiNOcS7pGL0gAR3onv7mYzjpWaXv1valzlZAQQdMHNVoOW56jCImsIr3eBATX73Dw==
+	t=1797499450;
+	b=sQxrxwEvi85yH48Z8uDpo3+19G9XK7FUDZs9peM2x02J72Ch78amHvGmB39kLISHJUP9
+	 amGQ0ESJBnXnDTMFXetVNPtxFoj0Ej4/7bDmQTcjWcKvrK55KLwsnkth1YByZeru8yvTm
+	 +h2dOuO4PQ/Fp6mXyKOngInGrkU32plyY1OXX5vO5zKbvR8kCzg0yUhW6PT989SsVWAwA
+	 QXDw1liDUAzXVgX8TR0Pb6nISrV7TnIZhoqFfFpGnJXfEeFXir0ejMAFO4DzSFtcR0BVG
+	 cCRGtudedeXmL3EdZS/ZKerB2ymne93GGBjkIGCfVMI/iaFyt+uuF0WNMqZLdyqi3mQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498957;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=jJTfj6Cmsg6xJXyY0R6SOtbWPSI/1upslN659KAqhD8=;
-	b=gnyqWNWlhD58BXftdh4JSmUUMPMzyDFTTfrTmAF5UG1x41LDmHyJ+xOziFxSyw0mRhX9
-	 JkTOQMukjZygFuleTEc/fEYmMxa+b8bKXBdlqIbSU3AGskLb+TPIFEdH5VELsUubedVhV
-	 dbzyZYfoAu98vruXtxhq0XuenlADuZeBGStea6Lj62dqKQ1azYpBfqBx8yjd+hraeCHpK
-	 3FPVh4mSGaRSTLbRIJXg7ZlQbKfUCUn1qGXYIcyjoqAv8dSBt5uCpfYdD3rdnqiFL8vw7
-	 z9xGqL/We9CQMnv9FbQlZa/+Q0J8fdLlSdUwojgEBErCbTmo0nm6wK8ZQRd+peG0N7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499450;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 Content-Transfer-Encoding:X-Bm-Milter-Handled:
+	 X-Bm-Transport-Timestamp;
+	bh=aV/dltBw+Das4PpG/+rNh2ZOPYX22UbmMASgTqNFSQE=;
+	b=eHbew+1FxfOGkpwdeyrSghRS3/XKmgLY6BIyxS1LJf+6IQcJjo2WuXN+/N2PHV+orlDc
+	 TZM2PcesCrY60QbRDW5oKOtSquvhq4My8qzlreMORNsdG9MGlKFpVRXm9vvaCSiwRFQPm
+	 QUUOPHHp+57JGEflfL9YqwiFna2pL11QqydvjQhyLbIQmE9716CUWb++p3TxXt31fvhAS
+	 3ZPQ8QZK9jJtL7LgTOYB2WoUs6sbLXzPHS46vIgcGdz4Ns9w27n+8Xk5JRW86dBhbG0at
+	 zn5wj+1XFFJ9oURu7jRuOLb2RvQM9PBBE/oNZ53E2cCCV1LrAoQZXuh5h6fo2zEN94w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d9WteniC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=proxmox.com;
+	spf=pass smtp.mailfrom=proxmox.com;
+	arc=none smtp.remote-ip=94.136.29.106
+Received: from proxmox-new.maurer-it.com (proxmox-new.maurer-it.com [94.136.29.106])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC590606A32C;
-	Thu, 17 Dec 2026 09:15:57 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=d9WteniC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A38421F00936;
-	Thu, 17 Dec 2026 09:15:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797498957;
-	bh=jJTfj6Cmsg6xJXyY0R6SOtbWPSI/1upslN659KAqhD8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d9WteniCPqVRCoCO93/MF8ngnODsD8NXv++PA3b6X7Ct2rgosGAkEqFj9CX1HAnqk
-	 otFk//Mg/UE5kBWuBeEA+ZDy1/JCu9c73BJyDQOEE2lTmq44afMaOlfOjroqf56J7a
-	 ph1uc9DuUZQvtVEpI3U//eyXBYvWsgSPO2Qfv/mI=
-Date: Thu, 17 Dec 2026 10:15:10 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Fei Shao <fshao@chromium.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Jisheng Zhang <jszhang@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	stable@vger.kernel.org, Leo Yu-Chi Liang <leo.liang@sifive.com>,
-	Raul E Rangel <rrangel@chromium.org>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Crescent Hsieh <crescentcy.hsieh@moxa.com>,
-	"Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Ferry Toth <ftoth@exalondelft.nl>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	Tony Lindgren <tony@atomide.com>,
-	"Matwey V. Kornilov" <matwey@sai.msu.ru>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	John Keeping <jkeeping@inmusicbrands.com>
-Subject: Re: [PATCH v2 00/16] serial: 8250: fix port reuse, runtime PM and
- DMA handling
-Message-ID: <2026121756-handgun-mardi-c91d@gregkh>
-References: <20261215-submit-serial-8250-fixes-v1-v2-0-db317bdfd2f9@gmail.com>
- <ayJPtwzHK0gRStfQ@ashevche-desk.local>
- <2026121609-stinging-audio-9594@gregkh>
- <CADvTj4qF8Wm-jCm6NQE5S_Kj2NrCja7Buik7o5_5AM2U2cwdFQ@mail.gmail.com>
- <2026121630-duct-subduing-f71a@gregkh>
- <CADvTj4psoN-jM0nW__A24TAQh71+m+=Kzy_mVUPUb3bSgM5ZmQ@mail.gmail.com>
- <CAC=S1niTm833gO1aq84Orf7fv2z9-EN1q12=i+EdShNe_6bemA@mail.gmail.com>
- <CADvTj4oYyH2kHOKiDNFtNBL_fmWDo8rgNy+YBH3a61YugSrpqg@mail.gmail.com>
- <2026121720-blitz-tipoff-3424@gregkh>
- <CADvTj4p5+dZs77-145BczZiqF+Wx1_2omsn_mPC-wMeGFncFWg@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50C69606A31D;
+	Thu, 17 Dec 2026 09:24:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50C69606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=proxmox.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proxmox.com
+Received: from proxmox-new.maurer-it.com (localhost.localdomain [127.0.0.1])
+	by proxmox-new.maurer-it.com (Proxmox) with ESMTP id 223F048C53;
+	Thu, 17 Dec 2026 10:24:01 +0100 (CET)
+From: =?UTF-8?q?Fabian=20Gr=C3=BCnbichler?= <f.gruenbichler@proxmox.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	"Jiangong.Han" <jiangong.han@windriver.com>,
+	Diego Fernando Mancera Gomez <diegomancera.dev@gmail.com>
+Cc: linux-media@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: em28xx: fix null pointer dereference
+Date: Thu, 17 Dec 2026 10:23:27 +0100
+Message-ID: <20261217-em28xx-null-fix-v1-1-6de2534f26bc@proxmox.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,36 +54,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CADvTj4p5+dZs77-145BczZiqF+Wx1_2omsn_mPC-wMeGFncFWg@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261217-em28xx-null-fix-dbc33c8efc42
+X-Mailer: b4 0.14.2
+Content-Transfer-Encoding: quoted-printable
+X-Bm-Milter-Handled: 55990f41-d878-4baa-be0a-ee34c49e34d2
+X-Bm-Transport-Timestamp: 1797499440320
 
-On Thu, Dec 17, 2026 at 02:06:48AM -0700, James Hilliard wrote:
-> On Thu, Dec 17, 2026 at 1:50 AM Greg Kroah-Hartman
-> <gregkh@linuxfoundation.org> wrote:
-> >
-> > On Thu, Dec 17, 2026 at 01:37:22AM -0700, James Hilliard wrote:
-> > > I'm just really confused why isolating independent fixes isn't the easiest
-> > > to review for maintainers. It kind of sounds to me like there's a patch
-> > > management tooling limitation for some maintainers that I'm maybe not
-> > > aware of that makes handling isolated patches more difficult?
-> >
-> > The "limitation" is you throwing tens of patches at reviewers without
-> > giving anyone a chance to actually review them.  And not helping out in
-> > reducing the load of the other patches being sent us.  Again, slow down,
-> > there is no rush here, we are all overworked and this constant churn
-> > just makes it worse.
-> 
-> I'm just confused why you want some of the independent patches put
-> in a series since doing that creates a lot more churn which I was trying
-> to minimize.
+Since audio-only extension registration has been deferred, this list=0D
+only contains primary devices, so the original UAF fix is now causing=0D
+a null pointer dereference when removing/unbinding the device.=0D
+=0D
+Fixes: 826915b6b65e ("media: em28xx: fix use-after-free of dev_next->devlis=
+t on disconnect")=0D
+Fixes: 95f76f51937f ("media: em28xx: defer audio-only extension registratio=
+n")=0D
+=0D
+Cc: stable@vger.kernel.org=0D
+=0D
+Signed-off-by: Fabian Gr=C3=BCnbichler <f.gruenbichler@proxmox.com>=0D
+---=0D
+Multiple reports with various downstream stable-based kernel versions:=0D
+=0D
+https://forum.proxmox.com/threads/crash-with-kernel-7-0-14-20-pve-and-passe=
+d-through-em28xx-tuner-on-vm-start.186799/=0D
+=0D
+ drivers/media/usb/em28xx/em28xx-core.c | 2 --=0D
+ 1 file changed, 2 deletions(-)=0D
+=0D
+diff --git a/drivers/media/usb/em28xx/em28xx-core.c b/drivers/media/usb/em2=
+8xx/em28xx-core.c=0D
+index 62a1c25a2de13e25fe25b8e8001244378d57190d..ecbadf50a1b883d31215e5ec550=
+c145b1f4b9c5b 100644=0D
+--- a/drivers/media/usb/em28xx/em28xx-core.c=0D
++++ b/drivers/media/usb/em28xx/em28xx-core.c=0D
+@@ -1262,8 +1262,6 @@ void em28xx_close_extension(struct em28xx *dev)=0D
+ 			ops->fini(dev);=0D
+ 		}=0D
+ 	}=0D
+-	if (dev->dev_next)=0D
+-		list_del(&dev->dev_next->devlist);=0D
+ 	list_del(&dev->devlist);=0D
+ 	mutex_unlock(&em28xx_devlist_mutex);=0D
+ }=0D
+=0D
+---=0D
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24=0D
+change-id: 20261217-em28xx-null-fix-dbc33c8efc42=0D
+=0D
+Best regards,=0D
+-- =0D
+Fabian Gr=C3=BCnbichler <f.gruenbichler@proxmox.com>=0D
+=0D
 
-When staring at a raft of patches to review, like I showed you, with no
-obvious "which is in what order", it's hard to handle.
-
-Try it yourself, take a dump of the list right now, and attempt to go
-through and do reviews please.  I think you will start to feel my
-pain...
-
-greg "drowning in patches" k-h
