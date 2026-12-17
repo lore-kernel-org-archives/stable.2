@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797536341;
-	b=QKdodBkqCZ1Hfm7F7o/FrgPV0IOa30tyUPjQ+boqjNomD1WOQ+vtH7/0yzrSJfRv/JOk
-	 /AjT8wNkmLq9StnX1R3Lt924sujqnV6q8GzoWuQ4vDQc2CPUv4oSa+H2w8avnL2Vymglo
-	 gJSlzOfrpATS8MPt9hML1aeiTE4nodi3546aStZdDCRkukqTyuq8Itqr3c/yVSlCs+44b
-	 wZnIh9aaa7xLRqnyP8tmFOyfZ6AQ2l7TtvL2KX1jqjVP7+A/5ebwqLliUaT18J/yhFJe8
-	 o5NN3ciom/RyLYcMFPfs5HqnGGAit3hRObD4Wqt/iOMqN5JFjjfWpRxaRhlT0OG6U8w==
+	t=1797536353;
+	b=ihBpfeZEB1UZpnF+cNm0ScIqeG3eWio+rOmeFEzzc6H52+SQgUCc9/bJVOyJcdq8KQh2
+	 b4wqvA4fX6nfpnV0FajQQAuDc47LsGLL1hzcWIscKWohVdBAsUJSDu4NdxdfVPbmHmv5E
+	 rJ7ltGhJHvqr5soHOvLZ0rlAE39oPOJ7ERPv4xoTK6puBsDNaWPgIcWNpjJzJ2lM+ygq0
+	 +jLsXh+/oLKZpr1s7j05Q4XlNn0xoy2MBc/ukiCKrj5u0hOH7FfycDUPbg1ydO+U4nm8M
+	 e4eXlcEyMULMOEKOloHZyuhBKmIqn8CN3wkNGOZnkCe1iH3iVUvJTXTK2dJZ9jqVGOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797536341;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797536353;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6MLvS7J2h44nZDXb4Q9locUiqWlmjlKOpnGM7EcwSNw=;
-	b=kxhP5+nUEjebS8KDnhddIWVkOW7mTB4+Qze8P8pcc/oRlNQtTuRYtFwgZYHgXWoisRHt
-	 OZn6514H0Jqnk4jc2kXsWinTombZcXgwVHBHGC8qnd1DWXRKi9FFb/x+m5Cm2sCR0pfPw
-	 IuCMnI1UbQ6DerDFhmaUpQfpCRuRua1UVeTdyuFjJI68UzDvItDqP/wIiZzB8y8gAMaU1
-	 g4sVu/QpxAaE9SaK+Yp/qSx7BAcx3WA8USTkSyvts77xS8bDeWvsYv7uRQmCzg3VsDRRn
-	 oZTVn1kYkv+asx/IVQRPY7nx64uAvaZOB6UNCWhhp6JZxb0nXapUwCaX9LoiPsFNRVw==
+	bh=CpO80wCaY0YTfXgfjlgfsSE0Pq7HVbpOkBTR0scOlUU=;
+	b=1Ip1ndYfBSQo4RUzqiDjSPdRo0GwZ644LYF+ynADMiT9WgJ18hpwClUNYxBtAuUjCUfK
+	 Q/xGdDcfTmPZk7PMCqkwKJuVkAhJ2MwNyExTU16/XKeo2mtsLJTDUP6qPV1VbuXaqoqPm
+	 Or1GqCI0eq2zYMVYZVkOyDa74+FwRPf9UAvJ6/8xO0jss/ZKQ+DigYtTF2cLk66qxZKw9
+	 xrC3YziZb0wQBRZ2RfciJ/vvbNwP1+z6VRdfVTrJaBdjxWE6XjThPQT9vuO5smjZUj24Q
+	 Fo0znQGaixsS6ckmMxLCWeiNuVUka4dMqnCCpSMEtJxrWYiFRy+17lhjdfGxRGOiyUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gsyw7oUJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPhHZzy+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 349CC606A31D;
-	Thu, 17 Dec 2026 19:39:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9552C606A32E;
+	Thu, 17 Dec 2026 19:39:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gsyw7oUJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E5C41F000DA;
-	Thu, 17 Dec 2026 19:38:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SPhHZzy+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC1BC1F000D9;
+	Thu, 17 Dec 2026 19:39:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797536340;
-	bh=6MLvS7J2h44nZDXb4Q9locUiqWlmjlKOpnGM7EcwSNw=;
+	s=k20260515; t=1797536353;
+	bh=CpO80wCaY0YTfXgfjlgfsSE0Pq7HVbpOkBTR0scOlUU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Gsyw7oUJWDrKedyLsRraj3zZ86Y8BjaCcM9/qKCmj7Zf4MmaGjk7LQYLeLPqjJ2uD
-	 etmoQDLLh0djN1G9NNVnePdDLFXBv5gONmNzSO45KlO6L4pgXbv4FEISENKzr9YxWk
-	 KJHePidrf3EQfk9PWtHwDuVd2m92ldmgIyhllRt6DVPjvhRdr1NUuWjMeKLikXvRLK
-	 oOcUete7hcgp1c/ryrDujtsEFxhjjeZ4UHrRX/WVHiBWkHf5QcHjW7yKSl5OY1Lev8
-	 WCW+p4DDprFf2y83n5SkmavCIvtq9eWzx4LTIDnoRGBqV4TQmDqDy5W284x3BgBtxG
-	 RlCCVkKzTWuxg==
+	b=SPhHZzy+G/SOjZp7v+uuoeGtpeeqLWA464fciQSJ7EokLpIMN4iDh2FWpNN3H1Z62
+	 eUVgFqGDO4onzgbjJAwvU/JnhGBme7cfvn056UidThf1IqvPGT2owBjC6NmCS7D4HY
+	 nvaq833Tk21iaP+JRJpEUjdhnlwJQZf7Pved6AYF57laZnR/SEZ9wpS67gGq23J0rD
+	 N4CxLV8fMGyYrbFx0ZCUBPL42q1sjeKOTQTIF6pPzcrdtd24hij8Pv5J4pRDLkNU4+
+	 eXBGZ46v02MI0HClxjKI3xzJ9/xj8xwX8sJcOSao7cC76P4qZOk5BdAda+fq7BlPbC
+	 k3n1XU69Ltu5Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org,
 	Krzysztof Kozlowski <krzk@kernel.org>,
-	Evgeniy Polyakov <zbr@ioremap.net>,
+	Josef Bacik <josef@bacik.io>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Evgeniy Polyakov <zbr@ioremap.net>,
 	David Fries <David@Fries.net>,
 	linux-kernel@vger.kernel.org
 Cc: stable@vger.kernel.org,
 	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [RESEND 1/6] w1: Free slave structure in w1_slave_release()
-Date: Thu, 17 Dec 2026 19:37:42 +0000
-Message-ID: <20261217193849.3686613-2-lee@kernel.org>
+Subject: [RESEND 2/6] w1: Synchronise thread teardown with netlink callbacks
+Date: Thu, 17 Dec 2026 19:37:43 +0000
+Message-ID: <20261217193849.3686613-3-lee@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
 In-Reply-To: <20261217193849.3686613-1-lee@kernel.org>
 References: <20261217193849.3686613-1-lee@kernel.org>
@@ -65,23 +66,22 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-w1_unref_slave() calls kfree(sl) immediately after device_unregister(),
-violating the driver model lifetime rules.  If another thread holds a
-reference on sl->dev (such as via sysfs or device iteration), the
-embedded struct device is freed while still in use, causing a
-use-after-free when w1_slave_release() later runs.  Similarly,
-__w1_attach_slave_device() calls put_device(&sl->dev) on registration
-failure, so freeing sl in w1_slave_release() means
-w1_attach_slave_device() must not touch or free sl afterwards.
+When __w1_remove_master_device() stops dev->thread via kthread_stop(),
+a concurrent w1_cn_callback() that already holds a reference on dev can
+still call wake_up_process(dev->thread) after the kthread task_struct
+has been freed, causing a use-after-free.  In addition, draining queued
+netlink commands via w1_process_cb() during teardown can execute
+W1_CMD_SLAVE_ADD or W1_CMD_SEARCH after the master has already detached
+all slaves, re-attaching a slave and leaving dev->refcnt permanently
+non-zero.
 
-Move kfree(sl) and the final atomic_dec(&master->refcnt) into
-w1_slave_release() so both the slave and its master remain valid until
-the final device reference is released.  Adjust w1_unref_slave() to
-decrement dev->refcnt only when refcnt remains non-zero, and update the
-error path in w1_attach_slave_device() accordingly.
+Clear dev->thread under dev->list_mutex before calling kthread_stop(),
+only call wake_up_process(dev->thread) in w1_cn_callback() when
+dev->thread is non-NULL, and fail queued commands with -ENODEV in
+w1_process_cb() once W1_ABORT_SEARCH is set.
 
 Fixes: 9fcbbac5ded4 ("w1: process w1 netlink commands in w1_process thread")
-Closes: https://sashiko.dev/#/bug/linux-8d066669-dde3-4c3f-a842-12383edebc99
+Closes: https://sashiko.dev/#/bug/linux-9bfa25b6-f273-41d6-9b56-ad4779ba6dd2
 Cc: stable@vger.kernel.org
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Signed-off-by: Lee Jones <lee@kernel.org>
@@ -90,59 +90,63 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 Resent rebased onto latest linux-next with Krzysztof Kozlowski's
 Reviewed-by tag folded (no functional change).
 
- drivers/w1/w1.c | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ drivers/w1/w1_int.c     | 8 +++++++-
+ drivers/w1/w1_netlink.c | 9 +++++++--
+ 2 files changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/w1/w1.c b/drivers/w1/w1.c
-index 8b33d933a582..90f2860dee3b 100644
---- a/drivers/w1/w1.c
-+++ b/drivers/w1/w1.c
-@@ -75,11 +75,17 @@ static void w1_master_release(struct device *dev)
- static void w1_slave_release(struct device *dev)
+diff --git a/drivers/w1/w1_int.c b/drivers/w1/w1_int.c
+index c140a3e92bca..f5d0f67e1001 100644
+--- a/drivers/w1/w1_int.c
++++ b/drivers/w1/w1_int.c
+@@ -171,6 +171,7 @@ EXPORT_SYMBOL(w1_add_master_device);
+ 
+ void __w1_remove_master_device(struct w1_master *dev)
  {
- 	struct w1_slave *sl = dev_to_w1_slave(dev);
-+	struct w1_master *master = sl->master;
++	struct task_struct *thread;
+ 	struct w1_netlink_msg msg;
+ 	struct w1_slave *sl, *sln;
  
- 	dev_dbg(dev, "%s: Releasing %s [%p]\n", __func__, sl->name, sl);
+@@ -186,7 +187,12 @@ void __w1_remove_master_device(struct w1_master *dev)
+ 	 */
+ 	w1_destroy_master_attributes(dev);
  
- 	w1_family_put(sl->family);
--	sl->master->slave_count--;
-+	master->slave_count--;
-+#ifdef DEBUG
-+	memset(sl, 0, sizeof(*sl));
-+#endif
-+	kfree(sl);
-+	atomic_dec(&master->refcnt);
- }
+-	kthread_stop(dev->thread);
++	mutex_lock(&dev->list_mutex);
++	thread = dev->thread;
++	dev->thread = NULL;
++	mutex_unlock(&dev->list_mutex);
++
++	kthread_stop(thread);
  
- static ssize_t name_show(struct device *dev, struct device_attribute *attr, char *buf)
-@@ -761,10 +767,8 @@ int w1_attach_slave_device(struct w1_master *dev, struct w1_reg_num *rn)
+ 	mutex_lock(&dev->mutex);
+ 	mutex_lock(&dev->list_mutex);
+diff --git a/drivers/w1/w1_netlink.c b/drivers/w1/w1_netlink.c
+index 40fbb96a793e..c1104886d707 100644
+--- a/drivers/w1/w1_netlink.c
++++ b/drivers/w1/w1_netlink.c
+@@ -451,8 +451,12 @@ static void w1_process_cb(struct w1_master *dev, struct w1_async_cmd *async_cmd)
  
- 	err = __w1_attach_slave_device(sl);
- 	if (err < 0) {
--		dev_err(&dev->dev, "%s: Attaching %s failed.\n", __func__,
--			 sl->name);
--		atomic_dec(&sl->master->refcnt);
--		kfree(sl);
-+		dev_err(&dev->dev, "%s: Attaching %02x-%012llx failed.\n",
-+			__func__, rn->family, (unsigned long long)rn->id);
- 		return err;
- 	}
+ 	mutex_lock(&dev->bus_mutex);
+ 	dev->priv = node->block;
+-	if (sl && w1_reset_select_slave(sl))
++	if (test_bit(W1_ABORT_SEARCH, &dev->flags)) {
+ 		err = -ENODEV;
++		cmd = NULL;
++	} else if (sl && w1_reset_select_slave(sl)) {
++		err = -ENODEV;
++	}
+ 	node->block->cur_msg = node->msg;
  
-@@ -806,12 +810,9 @@ int w1_unref_slave(struct w1_slave *sl)
+ 	while (mlen && !err) {
+@@ -688,7 +692,8 @@ static void w1_cn_callback(struct cn_msg *cn, struct netlink_skb_parms *nsp)
  
- 		w1_family_notify(BUS_NOTIFY_DEL_DEVICE, sl);
- 		device_unregister(&sl->dev);
--		#ifdef DEBUG
--		memset(sl, 0, sizeof(*sl));
--		#endif
--		kfree(sl);
-+	} else {
-+		atomic_dec(&dev->refcnt);
- 	}
--	atomic_dec(&dev->refcnt);
- 	return refcnt;
- }
+ 		mutex_lock(&dev->list_mutex);
+ 		list_add_tail(&node->async.async_entry, &dev->async_list);
+-		wake_up_process(dev->thread);
++		if (dev->thread)
++			wake_up_process(dev->thread);
+ 		mutex_unlock(&dev->list_mutex);
+ 		++node;
  
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
