@@ -1,62 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506768;
-	b=IrB6SsJNXL2+YQe26SPuhD7g04WISMaE9R4D/6JjQgM5Uc7/mhfBj4dQpAKTqKmIQA9l
-	 5eg5ftmMxPNo97nfTAjCaRJadGX6W4xtgbjM9o6fDzi+d8Di0GaDEpIcOP9FWMYVJEePZ
-	 di3a+46YOTCsvJdhXk37MCf7q/gHLW4sqHMaZtWw5JSlbu/v+gvr3KPJRd7SpvGxezsJ4
-	 ya7n3lH40MB42ZXIFVzEj3q+Xyu2zL+TcUe+4M7Sg9O50hZtnWNxHCnx6PZsIaYzQARAa
-	 hRQlbzZOXFFYnbPJOoLpCJX6LX0yk1MjlGQvX3bP50qJBSmfZrvxM7i/ZxayX96j27w==
+	t=1797506774;
+	b=Z5FXSHlpfHj50vZFNlnIeYCodS19rWOnUZdiJvXi+M/kLft2xXOFmUwnak4awwDvUHi8
+	 naLDBUXhYN3t4b96H7UBhrdWu6HiFIu6c8b2DNbJk/GlzUTxImqWFoBanR/ejXXGvM2XX
+	 R8IEV7LRirlE5S/UhWRr62xNY7V6xUkhn6oa3PDNVIN68GTwZtopGd4WVv0LNLdzIXsY8
+	 +m6y1SXV4RoXDxGU7X/RDubCJr4DhGphIhmIRP205H0CUPrBHtVZt35URn3ySTRqiSBuY
+	 lFofpfnWKj7KOrFRzdfcT0QixdIRgYyXTztT2S2jTMfHruBpZoy5zfP42QhRUx2dMDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506768;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=j4qghGqiqd6fGgrZagViLbjID4YwwYC1/h+25dlNgSM=;
-	b=KHBC/sCssMberGr05DwnUfT8JnFdchqznUq+4cuCMr6hLUe69GtO9EjSujAlYNgia3NE
-	 CcgjsoA9WE4OhSpco8EDSF6kymVrMAvL46eThAt8gGWmsAUiJb/IVqxUqKH9byKnFjLRc
-	 mq796hCassCpeR28b+5FQuFzhXRkyw9oEZFWJB+KLJmP9zzkXIyu2SY+IJuhwo2twVh7o
-	 LnuLUdhE/9kBkIWXoQezZLa4h+ZE0KDgbJnBGfhV9NFviR65y529Ylgic1IC4Wm3XEQz8
-	 M3R5f+iYRKzV7MYCO5JimNnEDxi24npabHbv9PvpruQzjdDZQoHRu8C6e60ylWRmI0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506774;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=how/q0nHjWAlwOPm5hD7zu59YDXVYX0d6ZNVKbf+ELc=;
+	b=IJyab5Py4cfDmxSFKQy8N6P+pP9MJHvUeGfdRF05cXKC0CS30v4KhSGgKeC/eEd4/mgz
+	 wWm/QfXXn+VpZMIF6xMAVCVhQbNGqDqoD/kkyXDs6BDrH/yZwzw3MD2zknJfWcZK0WF9y
+	 IGvXpzFB3OGKCmJD8X59VcyosQpVzQO6Zhzny6IkjT4VIz5rPhkCUTlTGecw1ZzuocLWW
+	 WpZPzP4FvJCipUVuuzoryDuWkfGxerPqpS+HQh9hIqmAOi0KOUudh97F6HNjc/RLmaYML
+	 NjJgQqz5Gn9gHJEDUAmtrmGKSLYPRgvCctbPreBCWj4vQwP13HTDKce9kGVmPolu8nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZgwn4sE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="xkdE/wP/";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB20606A6A0;
-	Thu, 17 Dec 2026 11:26:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C07E606A336
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:26:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C07E606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QZgwn4sE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5431F1F0156C;
-	Thu, 17 Dec 2026 11:26:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797506768;
-	bh=j4qghGqiqd6fGgrZagViLbjID4YwwYC1/h+25dlNgSM=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=QZgwn4sEamzBFp2Du4aludBdmjHa19afxqJcgGoeTmwRd3N+cZEvhbdhKGwjDCfjY
-	 hC528YjD6qWZ68Kfhy/KtZIbwbD2Wrf3fNql2PK5FLv3o+WY9S7hYIyqMMFHmgI9L8
-	 yj7LJ1885o+4GQDdzm6hVvi1oXUlKamnYFw+AxsqGiQ+JYMipqNWFr4H71Cl6+OTc9
-	 Vm+eiZec32KTvdcc403TAqdOynDMvCTnb0uZAYK0gSBB32pGTGyW+qdEnfMcJWrC4J
-	 kHyvPjvmTSyOU6DQRfUvegDVkTS6KLplRbc6YBXVNSkjT2YBYPJAXJTpSQ8uho6TLC
-	 m6tBeFagG9S9A==
-Subject:
- Re: [PATCH net v3 2/3] virtio_net: restore the VLAN filter table on resume
-From: netdev-bot+sashiko@kernel.org
-To: yanhaishuang@cmss.chinamobile.com
-Cc: netdev@vger.kernel.org, mst@redhat.com, jasowangio@gmail.com,
- eperezma@redhat.com, xuanzhuo@linux.alibaba.com, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, virtualization@lists.linux.dev,
- bpf@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Date: Thu, 17 Dec 2026 11:26:06 +0000
-Message-ID: <179750676688.3147.18135254320365580969@kernel.org>
-In-Reply-To: <20261214082314.15115-3-yanhaishuang@cmss.chinamobile.com>
-References: <20261214082314.15115-3-yanhaishuang@cmss.chinamobile.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xkdE/wP/
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 1C2001A1AF6;
+	Thu, 17 Dec 2026 11:26:13 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DC4A9604ED;
+	Thu, 17 Dec 2026 11:26:12 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 72840103C1F09;
+	Thu, 17 Dec 2026 12:26:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797506771; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=how/q0nHjWAlwOPm5hD7zu59YDXVYX0d6ZNVKbf+ELc=;
+	b=xkdE/wP/mvNTavlQOlS1PKKGUtfqoo6SIN0gRNfsi25avo7lMPgCG8jDkGZSUIPPJPeG8M
+	SP+LkyqiElUDsygiKxEcQklo6qSJlcYCUWUriszR9kiWqCAN9vye4qbsdiH6ISHsJmQ1zE
+	7lHRI6q+Sr3S4RUW7L4dfwjIdCHN1Rbrxo9t+o+vodyH7+Sni7jC5BopGiclbo3kK6G27m
+	7NCbzGX/sa/pf9d6ToiDo/FuwdVItsZF53UicygIlloecLkpp+Rd9KrMG6YzGH71LYRpog
+	eSRITmISJKBIPPVOtMvkNSBrl8H2PwNMwmffF1vsnI5iDOS57mw076ti2vOauw==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Richard Weinberger <richard@nod.at>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, 
+ Niravkumar L Rabara <niravkumarlaxmidas.rabara@altera.com>, 
+ Piotr Sroka <piotrs@cadence.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+ Shan-Chun Hung <schung@nuvoton.com>, Hui-Ping Chen <hpchen0nvt@gmail.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Lee Jones <lee@kernel.org>, linux-mtd@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ kernel test robot <lkp@intel.com>, Dan Carpenter <error27@gmail.com>, 
+ stable@vger.kernel.org
+In-Reply-To: <20261216-perso-upstreaming-rawnand-fixes-v5-0-bf3743f7ce32@bootlin.com>
+References: <20261216-perso-upstreaming-rawnand-fixes-v5-0-bf3743f7ce32@bootlin.com>
+Subject: Re: [PATCH v5 0/5] mtd: rawnand: cadence/nuvoton: Misc fixes
+Message-Id: <179750676730.120437.1951807613057850477.b4-ty@bootlin.com>
+Date: Thu, 17 Dec 2026 12:26:07 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,128 +77,33 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.14.3
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Wed, 16 Dec 2026 10:58:25 +0100, Miquel Raynal wrote:
+> Small series fixing a report dating from September on the Cadence
+> controller.
+> 
+> 
 
-Low priority / nit picks for your consideration:
+Applied to nand/next, thanks!
 
-- [Low] The restore loop's error handling does not match what
-  virtnet_vlan_rx_add_vid() returns, and the new field comment says…
-- [Low] A VLAN ID removed while the virtio-net device is detached for
-  suspend stays set in vi->active_vlans and is written back into the…
+[1/5] mtd: rawnand: cadence: Fix DMA device dereference when DMA is disabled
+      commit: 968644bc0520f724aab50d5b4a2acd394b7bf96e
+[2/5] mtd: rawnand: cadence: Only copy the delivered OOB bytes
+      commit: 7cdb978f3428be125f7c4e741a639c552979fa28
+[3/5] mtd: rawnand: cadence: Size the bounce buffer correctly
+      commit: 8c9e6137b84870fcc29a7f702a68d7385ec5c5b8
+[4/5] mtd: rawnand: cadence: Scan all chips before registering them
+      commit: 2a30ff479d028e26037459efcde28b236b662d6f
+[5/5] mtd: rawnand: nuvoton: Scan all chips before registering them
+      commit: bb971b043c8107ec2c31b1881616195ec520a01c
 
---
+Patche(s) should be available on mtd/linux.git and will be
+part of the next PR (provided that no robot complains by then).
 
-virtio_net: restore the VLAN filter table on resume
+Kind regards,
+Miquèl
 
-This adds an active_vlans bitmap to struct virtnet_info. The bitmap is
-updated from virtnet_vlan_rx_add_vid() and virtnet_vlan_rx_kill_vid().
-The reset during suspend empties the device VLAN filter table, so on
-resume virtnet_restore_up() writes the bitmap back to the device through
-the new virtnet_restore_vlans().
-
-> diff --git a/drivers/net/virtio_net.c b/drivers/net/virtio_net.c
-> index cb336f9cc5b39..2e854fd7f8b74 100644
-> --- a/drivers/net/virtio_net.c
-> +++ b/drivers/net/virtio_net.c
-
-[ ... ]
-
-> @@ -4006,6 +4010,8 @@ static int virtnet_vlan_rx_kill_vid(struct net_device *dev,
->  	__virtio16 *_vid __free(kfree) = NULL;
->  	struct scatterlist sg;
->  
-> +	clear_bit(vid, vi->active_vlans);
-> +
-
-[Severity: Low]
-Can a VLAN ID that is removed while the device is detached for suspend
-stay set in active_vlans?
-
-virtnet_freeze_down() calls netif_device_detach(). The device is only
-attached again at the end of virtnet_restore_up(). During that window the
-core never calls this callback:
-
-net/8021q/vlan_core.c:vlan_kill_rx_filter_info() {
-    ...
-	if (netif_device_present(dev))
-		return dev->netdev_ops->ndo_vlan_rx_kill_vid(dev, proto, vid);
-	else
-		return -ENODEV;
-}
-
-__vlan_vid_del() still drops the VID from its list:
-
-net/8021q/vlan_core.c:__vlan_vid_del() {
-    ...
-	err = vlan_kill_rx_filter_info(dev, proto, vid);
-	if (err && dev->reg_state != NETREG_UNREGISTERING)
-		netdev_warn(dev, "failed to kill vid %04x/%d\n", proto, vid);
-
-	list_del(&vid_info->list);
-	kfree(vid_info);
-    ...
-}
-
-A context that is not frozen could reach vlan_vid_del() during that
-window. One example is cleanup_net() on netns_wq unregistering a VLAN
-upper of the virtio NIC.
-
-If that happens, the clear_bit() in virtnet_vlan_rx_kill_vid() never
-runs. Would virtnet_restore_vlans() then send VIRTIO_NET_CTRL_VLAN_ADD for
-a VID that the stack no longer has configured? The bit would also stay
-set through later freeze/restore cycles until that VID is added and
-removed again.
-
->  	_vid = kzalloc_obj(*_vid);
->  	if (!_vid)
->  		return -ENOMEM;
-> @@ -5807,6 +5813,18 @@ static void virtnet_freeze_down(struct virtio_device *vdev)
->  
->  static int init_vqs(struct virtnet_info *vi);
->  
-> +static void virtnet_restore_vlans(struct virtnet_info *vi)
-> +{
-> +	unsigned int vid;
-> +
-> +	for_each_set_bit(vid, vi->active_vlans, VLAN_N_VID) {
-> +		if (virtnet_vlan_rx_add_vid(vi->dev, htons(ETH_P_8021Q), vid)) {
-> +			netdev_warn(vi->dev, "Failed to restore VLAN filters\n");
-> +			return;
-> +		}
-> +	}
-> +}
-
-[Severity: Low]
-Does the error check in virtnet_restore_vlans() match what
-virtnet_vlan_rx_add_vid() returns?
-
-virtnet_vlan_rx_add_vid() only returns non-zero when kzalloc_obj() fails.
-virtnet_send_command() can fail because of a device NAK, a
-virtqueue_add_sgs() failure or a broken cvq. In those cases the function
-only warns, then sets the bit and returns 0:
-
-	if (!virtnet_send_command(vi, VIRTIO_NET_CTRL_VLAN,
-				  VIRTIO_NET_CTRL_VLAN_ADD, &sg))
-		dev_warn(&dev->dev, "Failed to add VLAN ID %d.\n", vid);
-	set_bit(vid, vi->active_vlans);
-	return 0;
-
-So "Failed to restore VLAN filters" is never printed for a device error.
-
-The new field comment also says "VLAN IDs in the device filter table".
-In practice the bitmap holds every VID the core asked for, including
-VIDs the device rejected.
-
-On -ENOMEM, the loop returns at the first failure. Would every VID after
-that one be left out of the table the reset just emptied, with nothing
-to retry it? Tagged frames for those VIDs would still be dropped after
-resume, which is the symptom this patch fixes.
-
-Should the loop continue past a failed VID? Or should the comment and
-the warning be changed to match what the code does?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214082314.15115-1-yanhaishuang%40cmss.chinamobile.com
