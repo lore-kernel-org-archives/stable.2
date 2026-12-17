@@ -1,83 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797493618;
-	b=fpG5jHs5fsD6YI/YhPqmfVEhZRz+Vlh+0+FsSiN2wXNgjkIGfYd3vsh5rLL9pQSjFFSj
-	 ribSlooji2E8G2XVYjLyg4VE7p+FX/E6F9zGBTY4946jtpzkOR3LuE+7K82nr0eeqfuAM
-	 ANs09I7bCzUyw2JbBtW0yzyjaU9KPVjZnKAi9FYkZF1BS373+Erry3/yBJb/xotaY1beU
-	 f/GlN+4u04YEP5RIrc2FPS9hDlA1VTydRxyGrpn6vn4s4J7aEmv9CIshGKfQ9oMWYni2I
-	 JkdMUUIGkwOOHMyboaP80ah/ic5VyBI8C225Y7pwrzgaKi2gRuWYvD8L+8PH+O5WF+A==
+	t=1797493707;
+	b=deUNZYVW310bkvd5uAr7DOSaKj9xh53cGhGGPILvOXvVuEc8YqowMfyiCU3fzyXWdiWC
+	 2UIAnah3ImKYcBKpfiJeMwYIUYMO3UhBuDxFwf1OLBOK+e+B3jUHJP2QS+jJI9rgoUvzN
+	 GH6eHgPte9TX0G6I2EtezSGyv5j6OLIh3gESQwPGV8mcWYBZzr2roLScFA2j0TcR1027u
+	 jBZ1suiWWd+oqxzLf9okAYKEw34yMutSA0sX2TmGNhuwa9aslVBZQcGhRTS2SekpB9PXV
+	 7GTOViHrkZM1Jrnhj5U76sp3hyDF5zlKz9neLttaSsH4eAB22D5hTnPQglG72GG/DZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797493618;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=OEhiU1aXLo8HXaMtx5uw6T5SUVbuVnXoMwOPlMynkLk=;
-	b=qLWiWQvPRJtlo70UDqSkOqPAaO9OoNp9TnzzVAdWsb0v3kfmuNfO7nrvggCXId2b9nIp
-	 NbPBYzzts2MnRon6Y/U9W57DItKK2hCEUTVMcXCFDT0UzVJ6qneDe6di7l43CDEqfdJAU
-	 yzBIpcD7YBVVp+x1mhdCW3eXmU6uMKPwxDuCcmWq8yR6ulW5a2YsRc/tnX98vJDaWXxd3
-	 eNiK1yigH5NCe3sUSydgRjJgJG/JRPQzkO8dOIcGaFmS5pNh516bI5SJ1WhnRkvh6n4pZ
-	 3NGP4nxJMZVbxEwk4FZdYQ0oqejnAhPQswOjGjpBxIJebwvNUDAN89DAwcw/21L8nHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493707;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=6TPW1xsnBh+dC/vtVX0C2wYR3UCCxoacq9fXRNXMyoI=;
+	b=xWjx2yOfK1MAZGrxwHoJ+dacz7JkQiXPGsFNVuzkoCP3FrqLf5t7y4q5E5mstt8QDhd9
+	 lBkyWxgtFwrO3KKzmO+XGrp61kBSVmp6o7q5CgBwmlArcatW3Vfnv4JcobEq5kyOQVruI
+	 yVJhw1KiV8f0Q9N68aIG7+xewEYfWauA2hNvOwcvR9aM26wuieiCNmOfi8PoH5gp2gECq
+	 gC55YEiVzWIAYFaUB5I6shjpbsJpST4Kar2rYqCE+cTAl/H8fX5SwslesWJe+EZMlGXo+
+	 1vcM3pWVvoE6ls/L8FPd+1YNtxVNBqs2rCcosmITV481LdcQ6gBuS13j4HorLW0bV1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=UchhWip8;
-	arc=none smtp.remote-ip=54.204.34.130
-Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bnL245dk;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4D9606A32C;
-	Thu, 17 Dec 2026 07:46:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E4D9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FCD9606A32C
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 07:48:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FCD9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=UchhWip8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1797493524;
-	bh=OEhiU1aXLo8HXaMtx5uw6T5SUVbuVnXoMwOPlMynkLk=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=UchhWip8GUPEOz3K6KAKQVE/kTEnhPI9hCKcwPgIhmtsMWvRD9bsL0m30u/i/7S4M
-	 O0o7mvHfS26K1BBapi7y/3vD9DY6A5NeT0vUKs6dYAwA0VMmTciyc6OMe/58ij4PfB
-	 O66tDZC6eAEtTuNQD4SrRK+C4K98jozTaVrGWBsI=
-X-QQ-mid: esmtpsz17t1797493518t7bc7f0db
-X-QQ-Originating-IP: kQB/31gS7EIxL3Qx33WM8Q04lAzPp4dFnMVol9/kLIk=
-Received: from localhost.localdomain ( [113.57.152.160])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 17 Dec 2026 15:45:07 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 2332037447474935088
-EX-QQ-RecipientCnt: 21
-From: Wentao Guan <guanwentao@uniontech.com>
-To: gregkh@linuxfoundation.org
-Cc: achill@achill.org,
-	akpm@linux-foundation.org,
-	broonie@kernel.org,
-	conor@kernel.org,
-	f.fainelli@gmail.com,
-	hargar@microsoft.com,
-	jonathanh@nvidia.com,
-	linux-kernel@vger.kernel.org,
-	linux@roeck-us.net,
-	lkft-triage@lists.linaro.org,
-	patches@kernelci.org,
-	patches@lists.linux.dev,
-	pavel@nabladev.com,
-	rwarsow@gmx.de,
-	shuah@kernel.org,
-	sr@sladewatkins.com,
-	stable@vger.kernel.org,
-	sudipm.mukherjee@gmail.com,
-	torvalds@linux-foundation.org,
-	Wentao Guan <guanwentao@uniontech.com>
-Subject: Re: [PATCH 6.18 000/986] 6.18.69-rc1 review
-Date: Thu, 17 Dec 2026 15:45:00 +0800
-Message-ID: <23423DA96AC1748A+20261217074500.3743874-1-guanwentao@uniontech.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261216145329.350441726@linuxfoundation.org>
-References: <20261216145329.350441726@linuxfoundation.org>
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=bnL245dk
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33fb4680717so1225873eec.1
+        for <stable@vger.kernel.org>; Wed, 16 Dec 2026 23:48:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797493706; x=1798098506; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6TPW1xsnBh+dC/vtVX0C2wYR3UCCxoacq9fXRNXMyoI=;
+        b=bnL245dkBThHB8QwE/dtDnL6STcV8TF5pVXX2xn8COF/1/3O1nt1bOekJVovxRoESY
+         93lSQJFakh9bewy9iydwnIYkJ06t3XbdO3tDmsVEEpJY/kA3JqrFFnuF3BfXua2JKkSg
+         KFR0hjcraF/cO1fLrGZq13tJGGtdkhVQhPHyg=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797493706; x=1798098506;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6TPW1xsnBh+dC/vtVX0C2wYR3UCCxoacq9fXRNXMyoI=;
+        b=RDOxUhBcfbtNWAhblZF3JGIouyiEZ1rZHd64zDH3SEgfCfpgZ1MKqicKGNE574Qsv6
+         YJDVMF8eo1YgDZhXl9KqkNiJYfEMSlFtiMLkhZHnJNzArBQuar7tznlU1JPPmZbB79Nt
+         a6qO/Z5d3u6W0LH00DIC9jhJ7o/mUWFqn8EtV2NHuHkWaHkFk3NnQe2pL9NegAnxscR1
+         k4JRr76xdklNoJP5hKK26hqK2Bp0HAnizWi6k3IOXt4TRsmXbk9WL+NPkIgHDIw2aFDP
+         EueFH38xZV1XfdlaI4LHyQq4q3YYk8ZM+h/lSUMfjV4BveH36TBwcr5XJzghP5Pn5dBd
+         UDgA==
+X-Forwarded-Encrypted: i=1; AL+hErGA+xBsIBCt0QxPN/5HGE89Zk4+FCkK0VC72FEAhT+2Eml/rJo4oK39G8QAGaMypY4J9XgK60o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWCGvP9CfouBhsqlN8pqRC1SRRT3GEtkpCcD09xPfUbhIHmjI/
+	C+reywHve8qoWjd7LifJ/WkGb3AjBaAmEZdCRvdWYOd7kd3H4DTlse7TCnwC1pJeDw==
+X-Gm-Gg: AZFdTZcnVheb+mryzmaiJpI6bM9VOkT1AlK+h+1kKUPjyQK27jTGv04tDBz9UoESOlT
+	gDi5hajC+r+2wmzP3vPyjt9yT939/+LZpyRcc4UFEj5z1iaP4yKwISXGCJZ3TKEVJj2AlJr3duh
+	yIOz7J/ZFhn58l7P1YKPhBRR2qbxvE3Bz8QQ4S9o1Uw70O8UA+/0IRvUV1O1Lc74inZV7vb1Kl9
+	FGB+P/aVkkgUcZGT0wZaC2fQ2EY8TFa5Vnb2DKSA+5I+HVIDXVnTO0CaKI5ZJTMP5Z54tFRUn/K
+	JkZcPu/szJzERVBWmNHc75XiBLMv/oztUhVv7Ce9rC0dBzMK5axE+6RXxdQuc36iJH7sG90Agr+
+	8bIpojWanxmhU3BULWDFJaCykElIiRAPFeLwx/Sq0JgORuZyApPXmVVujAcVsUGftHvaRAwHMs5
+	MyqOOrLFjhv8sGCTcpfBnlLVGmslSfOxmJJ1VJqWbWkfRh8+H+WGgFk68P7qc7MJja9HNzCRxRb
+	PNlTj5eRWnRDZkCWyltOUtsccFPvxh5ptHhsppdIxwfCRgdHrfLo7+xlt4nM0WEcFULySMqQ7XA
+	6iQg84j/i7rVpDgdoP9lsELV22qDsCm5kLZynr/sAyyeryhYWXUr4UuoRr67/rVtN2lO8dkhl9X
+	+x8PrBpdK0VcxTpQ=
+X-Received: by 2002:a05:7300:80d0:b0:36a:1709:458 with SMTP id 5a478bee46e88-38a7262b5bbmr1301107eec.27.1797493706239;
+        Wed, 16 Dec 2026 23:48:26 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:d977:9565:d36c:70d8])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm20439807eec.9.2026.12.16.23.48.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 23:48:25 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:48:21 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Andrew Morton <akpm@linux-foundation.org>, 
+	Chung-Wei Lan <zwwe1f@gmail.com>
+Cc: Minchan Kim <minchan@kernel.org>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, Keith Busch <kbusch@kernel.org>, 
+	Mike Snitzer <snitzer@kernel.org>, linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH] zram: set dma alignment to page size without partial I/O
+Message-ID: <ayOSEt-0B8iGFxPX@google.com>
+References: <20261216135548.226368-1-zwwe1f@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -87,40 +97,26 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz3a-0
-X-QQ-XMAILINFO: NNHaSqFB0TH+80uyo0D6rQ+ueqjLqaxkxvg1l0wInEsmAIv4o9RQY6Z/
-	jvT0CP/y4fD3s36H1MriUVKnLIOFsh87YnKCRw6QVoGi98VcIkyNh96jyMytnSgfGK2n2fC
-	KMxQRV8v7T+J4O7JLR579lNQ99mZfS6dN0SoOz7BcsAXAI6mRaKDF6EV949YH/yaffIupSN
-	BWAFVxnU9v5QglTUVEbzD5a1NSzxKOPRPP+0v6QVNrIAc6O3ZGBuSK9hW8Gn46FgFdiNkR2
-	facr8WBitIzcfaVkhmwhsijr13KMU0RA4XPEglWh2eqe141C3X+MO/V+PAMFSKyR3Ndx+F6
-	1LPJgnbKNR35vafkg7jD4in23amjKBP1Z3GXc/XmuxWDBt8ud4RuOyKA1ldwraMqVQbhppZ
-	vIHDm2j1pXuwyYBaSdO/bUSDysaA1lAtdn1hVAICT9CLt2EXQeXEoI85yUJynSpUYzL9idG
-	nIo/nYAtq1yNDYtr0HvmlioNiIi/apSdMUb/rlJwcSnzt6u6H9PwiacxW+aBUDmB/fTftbC
-	wtP1DH2tqZgh08qM+CeuCHuwXCivRckls0VJNiI3n5IqfspUso2JXF+XcOZICvdU2QZvo6N
-	iff2S03SkDLR01JMzyUbwVGekTEO3R81RvMKC+a4xFkVJwY6cQ2h3z6yj+AQNNN5RQ/SFX1
-	B5c+lrsjLXv2o+lcqerIRPQtDY5U3PMu417h8LWLHVWhMIX3JAJmQHZhFjfpUGRsKVGmuK2
-	VJ0unn6kO0WTRe7Td1Mhkn5bOJVzx5bHsQfudYcMSjz4cwblI6NgHVpt5GbTNdxcYVZ86bC
-	F1OVMg+SMLeR0huixr13bH1gGrWJMeyRXgl4MvUfEC6+xFRxuBSnuutJRrdP4Oi+l5Pv8eo
-	eFm6TIVEcxeQsC09xvgJhMUERZUp/eYqJdrd4WwIndaj4vD5fen/tNmj23o9RaipSbEDbxN
-	YdyFeI8gUoxgfP2E+nhQx2ER+U/b4SUhKpU4iskaBnDU7h6mYMOHEaH0petUd40rtK7pIAt
-	GhLwjmmhqfZ7bKPxm3dqJHhd8aeczi0ZqIglDlhq7iYGFB4xoJQdRghsSuckVde8MvKpSMj
-	h3oltOQD6OVWq3OLwqN00hQbB9bYUGkSQ6XkAcbeLo+z4xMkY+VVOM=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216135548.226368-1-zwwe1f@gmail.com>
 
-Build tested in our x86,arm64,loongarch,riscv config successfully without error.
+On (26/12/16 21:55), Chung-Wei Lan wrote:
+> With 4K pages, zram has no partial I/O: it reads and writes each
+> bio_vec as a whole page. A write stores all of bv_page, and a read
+> fills all of it, whatever bv_offset and bv_len are. The queue limits
+> don't say so. The DMA alignment is the default of 511, so direct I/O
+> from a buffer that starts 512 bytes into a page passes the block layer
+> checks and reaches zram as bio_vecs that start or end inside a page.
+> The write then succeeds and stores the wrong data, and the read
+> changes memory before and after the buffer.
+> 
+> Set the DMA alignment to the page size when there is no partial I/O,
+> so that the block layer rejects such buffers.
+> 
+> Fixes: bf8d08532bc1 ("iomap: add support for dma aligned direct-io")
+> Fixes: b1a000d3b8ec ("block: relax direct io memory alignment")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
 
-Tested-by: Wentao Guan <guanwentao@uniontech.com>
-
-Best Regards
-Wentao Guan
-
-Log:
-Linux version 6.18.69-rc1-gbf93d52fcb62 (guanwentao@uos-PC) (aarch64-linux-gnu-gcc-12 (Deepin 12.3.0-17deepin8) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #2 SMP PREEMPT_DYNAMIC Thu Dec 17 14:53:19 CST 2026
-Linux version 6.18.69-rc1-gbf93d52fcb62 (guanwentao@uos-PC) (loongarch64-linux-gnu-gcc-12 (Deepin 12.3.0-17deepin8) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #3 SMP PREEMPT_DYNAMIC Thu Dec 17 15:11:17 CST 2026
-Linux version 6.18.69-rc1+ (guanwentao@uos-PC) (riscv64-linux-gnu-gcc-12 (Deepin 12.3.0-17deepin8) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #4 SMP PREEMPT Thu Dec 17 15:28:56 CST 2026
-Linux version 6.18.69-rc1-gbf93d52fcb62 (guanwentao@uos-PC) (gcc (Deepin 12.3.0-17deepin18) 12.3.0, GNU ld (GNU Binutils for Deepin) 2.41) #1 SMP PREEMPT_DYNAMIC Thu Dec 17 14:32:39 CST 2026
-
-
+Reviewed-by: Sergey Senozhatsky <senozhatsky@chromium.org>
