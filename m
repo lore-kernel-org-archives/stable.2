@@ -1,115 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797506551;
-	b=SpV8HnwC1inZtewZDd97fDKXV77ABWQfZ8SBTUZhR1qRGBe33/KU5t5kWgRAoFf/97S8
-	 mz/BhWmYakFdC7rVzQZj21E4H/1PGc607hf7f1yFa4I2amiV/ys07zQXPtrA0wolfQZ2q
-	 ow4f5kCA8fJZQSwS9u4gSZXBDvuqcAEVkjxWHME83nYRyFJETyZQm89woWOcNhK4ynAEt
-	 wzgxyRtImrXuQ0zjDzPfryEZN7vVDaJhjNn0QzbT6GGboVda+PCE0AxozdD2QFOKSgIT5
-	 nA+yvSFCF864oEFhJeo5Bh03+YAl48GyqKjyhKBqtlUxs7tCWZGGi2Admj3qghYDj4Q==
+	t=1797506733;
+	b=WG17QpBn1GfXBYVIxYhAhbqJt+OrMgOevamP3IJCDcixhF40qteMnXLlpQXYmAFi1smo
+	 5+A49v7G0FU20PJR9t75CQU2goQ9P+vnXAzqGLJQWGqJez7n1nj6BLpp0RJ3zIvQPzy8X
+	 P1CnGJ9nEy2NpU/JJHeDQm+KZw6zJyMStYClPY+4lv+uBHKNdNeM+Xw2xfo0wCN33wocw
+	 DFKB/AmEnA1m6kZoJmDkp2oMdCs7Ejm8uwhzQgg5leBtbKA4cekrAktH72qLcVSrQF3M6
+	 Zoomp3aKv2hdWDp1hqyT8m3YIFU1WV69+vjiP778DrIzr41dJOrq4X2s7ZE3D8zgLBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797506551;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=CUn62US8ErW0qc3MVze5YGN+6hM7OtkIFT9rJrSTP8g=;
-	b=IIYSfX6F/oHRGsflEeEay2oiguIfkGcK7iXXg1UuoyL/Di5UIvYXlP9QHrobfH7C6t1u
-	 BajT/d8D1U5BadYo2YqjTy+W8ErAHLv8znS+R39suE7seXD3ubycEc3pxGbYxcbRvw6rP
-	 GQMvLHw8xHWJG9bSfqNsqOFCtS6Q2uhGHM5ZC67Z127Q8/a7xz0PhwviyZB9iODbcXY3m
-	 RYaTScwWgPNgzCQUX8ALzUBw5vGgm7MylAQfuab0enHq4xqU0i5JfQj3nEnVao/koplFB
-	 BKwUGK/swmH4++764GzzjUkCfl8dzZDeb2ZzQ2Pm/CAakgh33oFiG1hO7X9hMI1sQzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797506733;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=t+4u95ER84/IYjNA8cElbAPZfibFZG2cpOrwp+uG0sE=;
+	b=lTqB46JK23FdY41Vkha5kTmFp0pzWOury+aoXUxKOcHGIAz0/ISK5anZI0b1z1XHT9Zs
+	 J9zLMvsET4NNAhWsRkSdMcR1AljqoQl0dQ/O2ImhqSvra9odwmrn5FkCoO2fI1aWUAlda
+	 St91k36O0a2+9Kd9EiSeIWnSMyZJ8aX6+aqKCA34Rylm99E2EPIolfB7fumajzI8PuTuF
+	 KSyGozK2n36nS3nu4syncHZdiWG9JOGSRwAtyl3y1eKGSBZGg5qvfc32IHO7b+U39y9BG
+	 ppBQN6Mo4uHu01ifffr39gQKAl2HvItkrU/LlyVjD7a2NaRjzJE3vNzglj2ZRnrDLRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm3 header.b=dTokLTKx;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b="2as/jOg1";
-	arc=none smtp.remote-ip=103.168.172.152
-Received: from fhigh-a1-smtp.messagingengine.com (fhigh-a1-smtp.messagingengine.com [103.168.172.152])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ms7jomm5;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71F7B606A682
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:22:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71F7B606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F55606A329
+	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 11:25:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F55606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm3 header.b=dTokLTKx;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=2as/jOg1
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id BA76414001AE
-	for <stable@vger.kernel.org>; Thu, 17 Dec 2026 06:22:30 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Thu, 17 Dec 2026 06:22:30 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797506550;
-	 x=1797592950; bh=CUn62US8ErW0qc3MVze5YGN+6hM7OtkIFT9rJrSTP8g=; b=
-	dTokLTKxOWaZ4N+ducMSvJ0J/hmPpqzaXKBbmf6C+nopGvwRFkEa59Ph3Rp2g6kZ
-	9oqthJjQOEgSmyxeFwikZIktaZS3jK6Lb8kDExXCTtmYztrpUAcgpNtCCL0kAAvk
-	iY9ZJ8uhVXz5lFEbAvLg/HalR45HPU4/Yp5/yJAnJga13TVNtzPzk8CZ+KI6lAOj
-	jxypJ8cwmyQTelVASQxQATh0HJcd+l9Re7PGtUpLvDXnb6dY9pAx73hg0uheeUf2
-	8smskS+kj7zJ0zer/qRlL1jVXdMJ71nG91wxlj8pSRZwNXvOABCHdSPgewkPATIp
-	U3P4ATTZ8+IqaGYYmox5PQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797506550; x=
-	1797592950; bh=CUn62US8ErW0qc3MVze5YGN+6hM7OtkIFT9rJrSTP8g=; b=2
-	as/jOg1LuGX4OR7JQVrNNRvYXhFlzczLnZxQNi5vCXGCrKIwOIqxrcB6jN2IqK3n
-	4pm1dE2q3YRTYNpuxZRG87BEhC+tXcWeREWGJpWjmEwdGuBHro7C9XbEHN/DN0DY
-	7tvIJQ09Tm+liUgtmFGstLWrXFN32HdcbE5+8XbCS0uXX13/BITojhGDnvPPAdjS
-	D83W5RyIxwzlAWIA7ZK5XK5LFfdAeMr61QP1FIeSfwkxZek6Im+imES62TUXYoFD
-	dxOMWB3GTuDwKTIeoClhjPQ/ERtbpZ3rZYXup65YFzPaZHRdW5Tsbn6eIVjXIcs8
-	rBz7iGPql8NqB/eZ6NjoA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797506550; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=; rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Hadzkt06ELpNgukBsFgdKNoSVzS9NkasN+HQhjyJkGS7xG2
-	n+eHkLQr3EA85TifBy9X4sX0sD/uYRpuAa/ORAQhgAbOpKK444eDD+Gfj1HhI7ZB
-	cQtbA/NofakD0GtZVBVEjxYZ3Yy8x/O4HD8t7JN0NixIlFuEBN4TAYxx3XflehKa
-	vSwKEliWekA7ncUzeOjBu9+9E3nTPpRZ/fJ/mej8gekQRcMLpy6dGqL/d97A4cId
-	JnyzjU4DlMGFyoXrOXwh9Ur9hZl1jx/iptwBPmBYDrnMMlQTbWQnh7LRSE6Q9+Q+
-	zthcya9nWIsgM9+RT6+hXZKh+AKi2a3aB4d1aug==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:pPFeZ15D04EwABdJHDfO1WUUR6dMhyuLWtdi+pzQptc=:D/cslPXmHDYvMtGUwjiSM2i1GhrbQnRpDw63GJXWQ7I=;
-X-ME-Sender: <xms:9sUja37D0Cv1NzmWo7jetu_e69y1A4KvdwkTbm-UfZ26s8cUhqS__g>
-    <xme:9sUjay7osIzZl_pEMLMKS4UX-0M6OJnZFtcS00BVTDGvm4fx3C86yZD0-On2H5e7x
-    dt4ZwCeCkwLpU8yy0NarkFM76Kx5yNiJmpK0m2zVPh2esvBQtqyYFlA>
-X-ME-Received: <xmr:9sUja5SYFFqlzZhcGdajNYHV0ZH5OxlSbwj2eu9ElyaV5vphpDBMWosMNFb9OK6QeY3w5YSAXxv1bPPHMW0yp_sP-TzrB1lbu6ww>
-X-ME-Proxy-Cause: dmFkZTEatkRFYpZ/whWGfDeMys1tXqiWYzcyrTroztNn9uduVSZrE14aBp47VDaPpvotuK
-    /o8yfQP1ZmGSV6EsEEDJh/57+Sf3a0L742NIct3hxPqnRi4IRnSwpQiuG/HyDZ1oRllTwh
-    Qpq8y4aPwaQjI2/buHUzFg9cDnoU8mIi4KGjb8ufQIoBjOBYSYT5nffKNiCsQ0W6K3+m5n
-    elsKf3s7oC0TDhi8SvHOUAoNMBDoCxDwK3kMfHBvDTXNDACx8O4YkhOzAsqHeAPVVusxl7
-    /XQ9Nk1/qVk6j+9xL03AV38HvsgSU/lnx4tmBgFEj8G15AqO1yISsHbCukqwDRLihpKfch
-    IF+xclAz0QXUGXW0kENC6R2LD4wBQn8l26IOffUOmcaNkamrdWvkzk4XACK5tLihwJqQLJ
-    62OO6XEVUukKbKsy8gEW2x27NczZgbqzlIyk1UqpWMy3Paj5jB9SV9LsVagF/tp0/jYXUS
-    nByIrSMJpXaZyacfOup5n7E53/XBRkU+Ayw+OecW/zdpbpwfa8W/nioaTd0PU8V6izIZUv
-    LiEqpw5yUQGN7rNXL1ufZR09r3uaAy+gPwWKSt5/LosEEFvPvTHQALTww84WFXv03H5STn
-    tTNkZze10b995jBmZHH0Uq0pAW/1X0uMQxjF5ZAgRIEGh9/RLnR9sjcs1O8g
-X-ME-Proxy: <xmx:9sUja6__u57KzMXWCI_fBtjtbhw9BD7RDYhgM2sPHq4tjmu6LVpSHg>
-    <xmx:9sUja6bZkX4kLbRh0tFGP4GXAFaa_JO4ncxz0UuxtMZwqPrkHqDbfw>
-    <xmx:9sUja7pVJelnFfnkjqti3vXyStQ8X9KCwv0_spd8jqNQhYLvnFUkHQ>
-    <xmx:9sUja-TfsBryFNrJmDe8gKtcgMCQ86AzPtAS-oNs6ak8XXvXbyA_IQ>
-    <xmx:9sUja3sf4IzGgcPPSBBtS1BN_JvFRlesS4ia0kD_uNlfUQg_LZG-Ru0M>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 17 Dec 2026 06:22:30 -0500 (EST)
-From: Janne Grunau <j@jannau.net>
-Date: Thu, 17 Dec 2026 12:22:22 +0100
-Subject: [PATCH v6 1/3] net: atlantic: AQC113: Clamp L2 filter count to [1,
- 38]
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ms7jomm5
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id EFE431A1AF6;
+	Thu, 17 Dec 2026 11:25:30 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BB2AF604ED;
+	Thu, 17 Dec 2026 11:25:30 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2D6FD103C1DBC;
+	Thu, 17 Dec 2026 12:25:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797506726; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=t+4u95ER84/IYjNA8cElbAPZfibFZG2cpOrwp+uG0sE=;
+	b=ms7jomm58YL7b9DkhkP1PkKiwQXgF1jzAuTMc9Vaj3S4et+oY5VHdf8D0Q435Rt83rij80
+	KwWb1MuAvvUHex+3OHghZ58ri6eijEeEXhxFAZpaBfkhqobzqPnvHaEeaJaPt55e5G2G0W
+	ZvKjQNrWmN9nx37bSCvJHSHg80Qe1gH109lg2c3gy2X9AwcRtHTzNOIt96fpm/YJFMNLe9
+	uvxOvpIKoueLWa5aYdMz+h1OnTCoReBATV1tecjsBw8p1NPdi5QK+meECyTmHTCZzxnbnA
+	K58ltjYK0zJtb3rJ67YJ5dtnPOsPylgPZ6P6SjgffEr7Aj24OSYghhmIrzsZ8w==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Richard Weinberger <richard@nod.at>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, 
+ James Hilliard <james.hilliard1@gmail.com>
+Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org
+In-Reply-To: <20261209-submit-toshiba-tc58nvg1s3h-id-v1-v1-1-c783ab628c0d@gmail.com>
+References: <20261209-submit-toshiba-tc58nvg1s3h-id-v1-v1-1-c783ab628c0d@gmail.com>
+Subject: Re: [PATCH] mtd: rawnand: match the full ID of the Toshiba
+ TC58NVG1S3H
+Message-Id: <179750672399.120437.7478731562428941854.b4-ty@bootlin.com>
+Date: Thu, 17 Dec 2026 12:25:23 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -120,63 +73,29 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-net-atlantic-aq113-apple-l2-filter-slots-v6-1-5bbdd0c695f1@jannau.net>
-References: <20261217-net-atlantic-aq113-apple-l2-filter-slots-v6-0-5bbdd0c695f1@jannau.net>
-In-Reply-To: <20261217-net-atlantic-aq113-apple-l2-filter-slots-v6-0-5bbdd0c695f1@jannau.net>
-To: Sukhdeep Singh <sukhdeeps@marvell.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Janne Grunau <j@jannau.net>, stable@vger.kernel.org
+Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1686; i=j@jannau.net;
- s=yk2025; h=from:subject:message-id;
- bh=D/cslPXmHDYvMtGUwjiSM2i1GhrbQnRpDw63GJXWQ7I=;
- b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmzlo5/EpZ3dd5+yimW+83aHdZLQLYU4nfOThbRluH2Xz
- nmbwPugo5SFQYyLQVZMkSVJ+2UHw+oaxZjaB2Ewc1iZQIYwcHEKwEQSRBgZXov/k5haXvksu7CG
- cYrq51m16rt3zPyh9ktos1ulpyJvKSPD3vD3H+2Ced/dLv+/7EbzJhOL+qVC4vIehhYtG7esZTN
- gAAA=
-X-Developer-Key: i=j@jannau.net; a=openpgp;
- fpr=8B336A6BE4E5695E89B8532B81E806F586338419
+X-Last-TLS-Session-Version: TLSv1.3
 
-Clamp l2_filter_count to 1 to `HW_ATL2_MAC_MAX - l2_filters_base_index`.
-One slot is required for the MAC address. The validation of the firmware
-supplied l2_filters_base_index ensures that at least 1 slot is
-avialable.
-The upper bound ensures that only valid L2 filter slots are programmed.
+On Wed, 09 Dec 2026 13:39:05 -0700, James Hilliard wrote:
+> Older Toshiba 2 Gbit SLC NAND chips return the same first five ID bytes
+> as the TC58NVG1S3H, and are therefore identified as one. The 43 nm chip
+> on the Seagate GoFlex Home, which returns 98 da 90 15 76 14 03 00, is
+> then set up with a 128-byte OOB and an 8-bit ECC requirement instead of
+> the 64-byte OOB and 1-bit requirement the Toshiba extended-ID decoder
+> derives for it. Data written with the previous layout can then fail to
+> read back.
+> 
+> [...]
 
-Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
-Cc: stable@vger.kernel.org
-Signed-off-by: Janne Grunau <j@jannau.net>
----
- drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Applied to nand/next, thanks!
 
-diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c
-index dc9b2ef4640b..38e9dd0477ed 100644
---- a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c
-+++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2_utils_fw.c
-@@ -4,6 +4,7 @@
-  */
- 
- #include <linux/iopoll.h>
-+#include <linux/minmax.h>
- 
- #include "aq_hw.h"
- #include "aq_hw_utils.h"
-@@ -628,7 +629,8 @@ int hw_atl2_utils_get_filter_caps(struct aq_hw_s *self)
- 	priv->l2_filters_base_index = filter_caps.l2_filters_base_index;
- 	if (priv->l2_filters_base_index >= HW_ATL2_MAC_MAX)
- 		priv->l2_filters_base_index = HW_ATL2_MAC_UC;
--	priv->l2_filter_count = filter_caps.l2_filter_count;
-+	priv->l2_filter_count = clamp(filter_caps.l2_filter_count, 1U,
-+				      HW_ATL2_MAC_MAX - priv->l2_filters_base_index);
- 	priv->etype_filter_base_index = filter_caps.ethertype_filter_base_index;
- 	priv->etype_filter_count = filter_caps.ethertype_filter_count;
- 	priv->etype_filter_tag_top =
+[1/1] mtd: rawnand: match the full ID of the Toshiba TC58NVG1S3H
+      commit: 66eb84b3c4722060ea9f2ceeab568ce3c199a848
 
--- 
-2.56.1
+Patche(s) should be available on mtd/linux.git and will be
+part of the next PR (provided that no robot complains by then).
+
+Kind regards,
+Miquèl
 
