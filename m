@@ -1,83 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797495522;
-	b=HPfDrHmuUOIb05kX2CSzIFRqCH6Z66olfhg7vrsT5BPDBPwLp+viAtZ0abELlnnnxHZR
-	 eS8w/qN7yvP5uq6qEq1zARMKjUXpTH52awDD73jLSoL4Zvvc4YFfs/YaV5d1on+N3HWce
-	 9tIr4YOXQZK24/2/abmpBxUpKFBfb0opArdS+TaHBATq5cDSnQj2iRSHdffRZvtMrJCQV
-	 8CrRETAMo7vv5dUBAnW9x3pL3E0wyIvHlIytb0k4XUQa1gUT0R/HK1qKVpk+PK9JxnjSI
-	 daI5MQ6sMAruiwI/SdcSd7Ubo97WBWl0rWwExk3uZAg8fYz1dYPV8z59M4Q1R9q7zNw==
+	b=Dy9uQ7Qqx0r/X8S/tSuBmeeFILjDK2GJnZATBO0/HBNzgH1EgD6FYG30+N04CRXUrdxk
+	 +xedDzrOoU9Mbk7QVsuM2djjuw6bs9CfgAH2d9smmJpVCaGoOYoCOdZ5WZy6CwKo6cYiZ
+	 CMDbWl8Lx1tWZ8wQhiGMzh7jbZgdUnKqWO+E7CZNN584S6yqNh+dMvp6YsnlO1STxy7Ul
+	 X1agLsBvF+j09vH8x3DOAQC3ygmzkOAudzI6nct8/PjP2owqnmX+jMUM0weBls7rQrmRe
+	 N87oxqq71GvxiK+5yvLk0BG8WhHSivDunK+kUdZfWQq2XmosiUXBZ6PXs2cOEFA2llA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797495522;
 	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Z6dZVhKLk5feL6+KfTVHd0s4r9eIfyC0htN0argk2vE=;
-	b=K69Z1jfI+dZuNxbbQjIJdgIoF4ZOZZFioTQaYp40fDAP3Qbof0qxPQQP7Db2umrACiP1
-	 E5fxcWzFs7EZD1eOlCGcd08K6GN6N1UKA1+M6l/csItESLXFK4SAx9wBX6XDjSz2nyo0D
-	 Vpk7i9NCDuzIgRhxFcP66TyYm2LB3dQjR1KgZ2AK8uwYUyTbShRnGbN2JGYDjFoo6JaM5
-	 OBfW0mZIsyTXsNsu0GsKptEN39F7r57Wt073GoilJ9AxFh1z9zyzQT8S16bkGsdit59L1
-	 MV3Jp6kl3rClBTxkmMj0oTp12bShCS/bl/0OrLq1nndCzgO/71NwmL7T5LCccUZd4aA==
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=wntTD4+IchOzUiWzYvw0szSZgHpOziyYEtVGOkxWEiQ=;
+	b=Us9iqGZO4kYWFCTs4ubyDO4aNJjlNQkzRoigkRW74NAK3vE0XMR/mP3tfr6iJDypXWE/
+	 wHyTw/KCnxH/r9wK9PX5ZCXSrdPjavDOpO5IDaK7jUMuTiwhvvRPYo3LHvAu82KbwtkGf
+	 icpJ9PNhqr3b5Nps5vHfPNroIrYriohWuki/1RM+HgXYHGWNIstNXEVwheLN2Ag9zCYye
+	 Xf3QwpsS3m2JVd1P4EvHUQpC6CRLwNiOv/ENxeeC7bsIQPBrcCncsWf8a1k01Fg4m71VF
+	 iSCaygF7BizfUL/+tjF16TOS120btXtdw+7rDg712o2Rh6uE0hzBE3tcUIxW7JVU7pw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGgU0X06;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEYmcL+R;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12CFB606A31D;
-	Thu, 17 Dec 2026 08:18:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D2B7606A32E;
+	Thu, 17 Dec 2026 08:18:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QGgU0X06
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KEYmcL+R
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797495521;
-	b=nmwSozI3q03lRI5GYAHuiMrdtgy7fGzFULL6aWFkIlg0hnhdRsiIc/nsQtbM+Z0ncbL7
-	 z0G50gQTq9XJk7/v3NYNFx1Ue4hmMXdJBskoDZwSLa1gTCowNJlH6LV8ziTfRmC2H/iAx
-	 RZg740ATcqxqz2wFd8qeMJNku8XkABGMpm2YrwrVOxlOYfE6vJxGXurX+ggbplExIAFlU
-	 O777Gc+SOFcpE+tuFM0PFziTd3OKLweIwDle1+8JeOBXhdYYQPJlpw/K7Vk0Jz7D45qUG
-	 Do3nYtwyRwyRRMcYgAmzGxs+j2kI2TLJw89UIOMCIKSkA+tRnOSzy4TwU9TsWkwxm0Q==
+	t=1797495522;
+	b=WTVERgEzdHXZUiJOnI7GOUIuOg1aa7ftDjKs2EOziNtrXZQwdTktyqPl7DUfZ/w768kc
+	 uu5GmklWCUqupNFOwiTra4Njc/2JiVqksHy4nuermA2qSwm2Fq2+f1f6eGJnCOUGcxAh/
+	 xZv7vAefyGyTZ3cC5wicOQYoYOVl3Jic1LIvNPRPp3j93/GN67Gqch5SAZCKNDhAhu09H
+	 4pCRcjULvS+mP9y3vQtV5CfWePyNk7BKNox7t4o7BlrEIzdHwwoTwRHwna7R9i/1ECRrb
+	 QHdswp8xeLPdlckKS1u/JCQJRXMJ8uyXtD6Nl9nbhlcoDU6CYUs7uZU2Qf5JeY8Bm0g==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797495521;
+	c=relaxed/relaxed; t=1797495522;
 	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=Z6dZVhKLk5feL6+KfTVHd0s4r9eIfyC0htN0argk2vE=;
-	b=3Ydv59gRA6VcrLNtwr9klblIKNZm99A8eA7asKrvKlKjyWfAqAHYqWb7EKLMr/8IIbUp
-	 kfZhU/ulsV30qEwaAdZ9NUSwNVeGe2fSdgfmdpxPSv3TFKrN+dIu/PXybgR3OThqQNwat
-	 eCF2vA+xrnAjjMYLIgJBsVwkugkfmFsAdZQh//EwqYtshNGNCFPLKhIUkV0HnQzrm7VpE
-	 pk+ZQXf+N4aBNGTZO7kValqb3PRob2NgqwNULybZS4GI29s8F6yNCcTeR5ECCfxMMWawb
-	 b1MFUzlXiuRC8Hajjiu3Dnk/m8pPCFajls1Bm9AxXzAHu0wa0DWhhoFicbZ3Oyd8WQQ==
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=wntTD4+IchOzUiWzYvw0szSZgHpOziyYEtVGOkxWEiQ=;
+	b=A9sLpGyfDWp5lic1RcPdrg2vLK1U9vUiNGZB+g+SJOtBIVdADqbunEJjcKd971d+x/Ze
+	 cWMaJmCyhNHoC+aK+/z3zGc5wpgbJuptCA5KwPhQj33Ib+Mi9BNaa4RBfIbqVvw/o/D+4
+	 60puH4xM6bdj/MwGbyVVxMI4zQR5BGs7RTFGShn1tiAx5bnDQF59zm2Jy7gkyRv0Wp3Ux
+	 MxfKNWd/yfImhrYDvuuBcmD5PKnwhRZ61iHglQeUYK48M+5wV+4t6X7ZdjT7nk+wFH8zz
+	 bErZdNK/s80AjdiF3JR6VVwQs1x+WYczKLuc5qNmJMKe+pHpx7rMIm+4QFZTJt9yDaA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 129BE1F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id 85C4D1F01564;
 	Thu, 17 Dec 2026 08:18:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797495521;
-	bh=Z6dZVhKLk5feL6+KfTVHd0s4r9eIfyC0htN0argk2vE=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=QGgU0X06QX4IGIflMe1eHAX2Ox02lP9EHaisvdk1kWJ0p3uGf97CAkSdPsV/JEbqj
-	 fvGbf8YotqyC0tcnifT6ZUd2rR5kA778+e4bCTEkc0Sx0l+nnHj2e4GYzeqULy/Iun
-	 x2hgNh2QBWaCYqMTdvt9QhiRPxzR0ayCl8TkWY9p62XZr0TivIxar6QTaKjL5RUMnC
-	 n8ThXXn3yCCSHDAk5EWY0yMxwsOlPy+QRkb41uI2mvw+WQkRjqsD76fnNLc23U0Uje
-	 xpk6DkPC28ydCDFY3jpVspWCHanRFt1rFQEOx1Gw6xuCixla0DYZRSmpOWjMVNFPwr
-	 fPOBXGo1DgRfA==
+	s=k20260515; t=1797495522;
+	bh=wntTD4+IchOzUiWzYvw0szSZgHpOziyYEtVGOkxWEiQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=KEYmcL+RdSYdBQ/fSHexF9f9lMJ3j91eOuRsuS9HuwXXKYi0Yg0GoH2IREnyItw4C
+	 w4FGKUN12pwtVxAZR/RsG7kokkBDtUYnZAnawEb+fvRMRuT+1PkNiyLpuUxuKN5a1n
+	 O7cID009iIgXiWLEHkmsdq8lWQLA+/PilVtSzpRC9Q3keKhf+4M5dPmUYK+eK1CHGg
+	 Do4lNGQ7WPubCxzGDPJrZho5Cx+Boc6PCffqgk/Eg1b//HcHUTgfhtzmeWPekVElHa
+	 /qt41y1avhGq+LXzizpAGuTDHVsHuk7qbXyxbsDXtNfWMQR2qd2ubGTpdkHAH5Jzy3
+	 LPY+Nkmcs2dGw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 64EC954B17;
-	Thu, 17 Dec 2026 08:18:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 12E2E54B05;
+	Thu, 17 Dec 2026 08:18:41 +0000 (UTC)
 From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
 To: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
 Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
  stable@vger.kernel.org
-Subject: [PATCH v4 0/2] ALSA: aloop: Fix format mismatch bypass via
- paused/suspended capture
-Date: Thu, 17 Dec 2026 16:18:38 +0800
-Message-ID: <20261217081838.453-1-luob87709@gmail.com>
+Subject: [PATCH v4 1/2] ALSA: pcm: Add snd_pcm_stop_single()
+Date: Thu, 17 Dec 2026 16:18:39 +0800
+Message-ID: <20261217081838.453-2-luob87709@gmail.com>
+In-Reply-To: <20261217081838.453-1-luob87709@gmail.com>
+References: <20261217081838.453-1-luob87709@gmail.com>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: stable@vger.kernel.org
@@ -90,11 +91,11 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797495518; l=1814;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797495518; l=2911;
  i=luob87709@gmail.com; h=from:subject:message-id;
- bh=eVFeLO0SWfO12DVMdZUGgGmhTdCatszM8eemdrA5AQk=;
- b=I+IV1OxHlaWHbqHOzUxWfBSHAUmT5aLht1x2HVbKqqRX9sG9foByDoqh8AyV1Heuty9zquVSk
- 4QhOwmmlUzIA38L9B7wU564cYbdhoqijpPSrsqPFkBwOL0JkWsfYQ2K
+ bh=eYNY2nB8B+y3uhTyZ/0Zwc8c3l1n15OGBWarKWWA9tA=;
+ b=d6c9NqoLaR3g96T2cLCuk1X/HSfuC/tAWqvxy0VeLCb2jxtZPSOAXRwjeMuOAEthnj/sJ6VfM
+ AsU9WkARfOyCMZn/C53LYsiXCKMc+mOlPj5ZUldFgYtOC15ednakm4q
 X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
  pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
 X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
@@ -102,44 +103,80 @@ X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
 X-Original-From: Bin Luo <luob87709@gmail.com>
 Reply-To: luob87709@gmail.com
 
-This series fixes a kernel panic in snd-aloop where a paused or suspended
-capture stream bypasses format compatibility checks when playback starts
-with incompatible parameters, as well as the locking and linked-group
-hazards when stopping the mismatched capture stream.
+From: Bin Luo <luob87709@gmail.com>
 
-Changes in v4 (addressing all 5 Sashiko AI review items on v3):
-- Split into a 2-patch series adding snd_pcm_stop_single() in ALSA PCM
-  core (matching snd_pcm_drain_done()), so loopback_stop_capture_work()
-  stops only the mismatched capture substream without disturbing linked
-  playback/OPEN peers or dropping self_group.lock under group->lock
-  contention.
-- Check cruntime->suspended_state (RUNNING or PAUSED) when matching
-  SNDRV_PCM_STATE_SUSPENDED so suspended PREPARED/XRUN capture streams
-  are not forced into DRAINING.
-- Schedule stop_capture_work on err >= 0 (instead of !err) so delayed
-  global snd_timer_start() returning 1 does not skip stopping capture.
-- Fix the Fixes: trailer to reference commit 826af7fa62e3 ("ALSA: aloop:
-  Fix racy access at PCM trigger").
+snd_pcm_stop() executes snd_pcm_action(&snd_pcm_action_stop, ...), which
+acquires the linked group lock (potentially dropping and reacquiring the
+substream lock under contention) and stops every substream linked via
+SNDRV_PCM_IOCTL_LINK.
 
-Changes in v3:
-- Defer stopping mismatched capture to cable->stop_capture_work taking
-  pcm_stream_lock_irq(); return -EIO on mismatched capture PAUSE_RELEASE
-  and RESUME; guard ops->stop() on was_active and clear stale bits on
-  prepare/hw_free/close.
+When a driver such as snd-aloop needs to stop only a single mismatched
+capture substream without disturbing a linked playback peer or dropping
+the substream lock, snd_pcm_action_single() is needed, matching what
+snd_pcm_drain_done() already does for SNDRV_PCM_STATE_SETUP.
 
-Changes in v2:
-- Replace cable->running ^ cable->pause with cable->running & ~cable->pause
-  and add copy_play_buf() mismatch guard.
+Export snd_pcm_stop_single() for callers that already hold the substream
+lock and want to stop only that substream into a target state, and have
+snd_pcm_drain_done() delegate to it.
 
-Bin Luo (2):
-  ALSA: pcm: Add snd_pcm_stop_single()
-  ALSA: aloop: Fix format mismatch bypass via paused/suspended capture
+Signed-off-by: Bin Luo <luob87709@gmail.com>
+---
+ include/sound/pcm.h     |  2 ++
+ sound/core/pcm_native.c | 21 +++++++++++++++++++--
+ 2 files changed, 21 insertions(+), 2 deletions(-)
 
- include/sound/pcm.h     |   2 +
- sound/core/pcm_native.c |  21 ++++-
- sound/drivers/aloop.c   | 197 ++++++++++++++++++++++++++++++++++------
- 3 files changed, 191 insertions(+), 29 deletions(-)
-
+diff --git a/include/sound/pcm.h b/include/sound/pcm.h
+index 1cf511f..fb4ef1c 100644
+--- a/include/sound/pcm.h
++++ b/include/sound/pcm.h
+@@ -588,6 +588,8 @@ int snd_pcm_status64(struct snd_pcm_substream *substream,
+ 		     struct snd_pcm_status64 *status);
+ int snd_pcm_start(struct snd_pcm_substream *substream);
+ int snd_pcm_stop(struct snd_pcm_substream *substream, snd_pcm_state_t status);
++int snd_pcm_stop_single(struct snd_pcm_substream *substream,
++			snd_pcm_state_t state);
+ int snd_pcm_drain_done(struct snd_pcm_substream *substream);
+ int snd_pcm_stop_xrun(struct snd_pcm_substream *substream);
+ #ifdef CONFIG_PM
+diff --git a/sound/core/pcm_native.c b/sound/core/pcm_native.c
+index 5d80b56..69ef4f4 100644
+--- a/sound/core/pcm_native.c
++++ b/sound/core/pcm_native.c
+@@ -1649,6 +1649,24 @@ int snd_pcm_stop(struct snd_pcm_substream *substream, snd_pcm_state_t state)
+ }
+ EXPORT_SYMBOL(snd_pcm_stop);
+ 
++/**
++ * snd_pcm_stop_single - try to stop only the given substream
++ * @substream: the PCM substream instance
++ * @state: PCM state after stopping the stream
++ *
++ * Unlike snd_pcm_stop(), this affects only the given substream without
++ * propagating to linked group peers or reacquiring the group lock.
++ * The caller must hold the substream lock.
++ *
++ * Return: Zero if successful, or a negative error code.
++ */
++int snd_pcm_stop_single(struct snd_pcm_substream *substream,
++			snd_pcm_state_t state)
++{
++	return snd_pcm_action_single(&snd_pcm_action_stop, substream, state);
++}
++EXPORT_SYMBOL(snd_pcm_stop_single);
++
+ /**
+  * snd_pcm_drain_done - stop the DMA only when the given stream is playback
+  * @substream: the PCM substream
+@@ -1660,8 +1678,7 @@ EXPORT_SYMBOL(snd_pcm_stop);
+  */
+ int snd_pcm_drain_done(struct snd_pcm_substream *substream)
+ {
+-	return snd_pcm_action_single(&snd_pcm_action_stop, substream,
+-				     SNDRV_PCM_STATE_SETUP);
++	return snd_pcm_stop_single(substream, SNDRV_PCM_STATE_SETUP);
+ }
+ 
+ /**
 -- 
 2.43.0
 
