@@ -1,97 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.243
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609823;
-	b=roRoTy2sJt/Y/oy0ROFLlZPofI5PQCHsMEmNn8tkSMllOt18KRAOzBZsb0fF2mWwRBpm
-	 Z6GNf1bZZbSC/hzl2qSQxiQcQ03Vk24xvReKeguTRg1i2WNr0IkrtdQ6/lbRAIXT7ANmA
-	 j2mlxUlvgr8raH6Q1272KTrA60AvJT0thTg1xIktVpLux/0YgvUXYcLmoE5ycW9VmyX+R
-	 B2hXVFtMH9Y5qHy1x9l2H9lTxgol2x0ETUaVOqVDYzx0SuEcnzyaLweduiBo1HVxLujmi
-	 cJktRLLSQ4fuaw7H3SffL73baBZjd+ss1fmlJWKAIpjxGXXiRq89Ajg0pS3r7MAKqPQ==
+	t=1797609910;
+	b=fKh25tJJ+cgT6fAyRmMN3coY6GKg7Xum8heICnWWXtyKccMCx9dcezwBWLKaxqvyyAob
+	 gG+ALVQB4G0OArI6vc8UZ4iuBgWBLwEuyqDtn636SUR3/DTYZgVScorTj/F9nAwzrROTd
+	 oahwu+sfvWmImoxK4xd3KO/yWQiQPagdjhaWLKHyBfARBccW3kf7XQBrjWGKQ/wTFzmCI
+	 iZCl8x2Xfp8apF0/RcqyxcPCtlNgBxBKLWnjZ3Q6qlhK+vR+66/6GDq1wJj2L9caxziTK
+	 nNV+A8q8LEEDWBJuszSizWNIUXqvYS9S0Okr/+xQ9TsC1h1Dbvd8OIh1F39jAy8LJ/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609823;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609910;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=ya46c1oB8waPgVcaJ11nIKeSFghDyXn3RYig3gGrAWk=;
-	b=zq3SvDO8rwIzEfQHB7aSp+eR0Bm4TIc7eUM6unr0wzQJUDwFUaCWy1WFvYxEpwac2YX2
-	 8fExWW/pEcgUaoQAI2IqDIXu4oru9NNVbp00FA6HAAeUpODzhg45Yy5hSuEm7dEkDuLzQ
-	 /isj59d6YGM9D6rB1qfU92w49R0rzW5pQL9prG6khNWfAw3HIGzECGCGuo0Is0ukB4UqB
-	 mfTiYBd2v8tvtcUgKX2ktFUWoBtThLrwn8mEhXDEuchKTTxseSOpdL/RuQoW8AepkCuTA
-	 qAdiFZRhzROtu6Hz0Y6JNoslf57/dbBYA7BItjquu9/44VI/XSiKFOoPRHaD3TtQH0w==
+	bh=AQ7InPGl4U4Yaf3iT8aFrrg+EPYvS+L1qeHCZiLtrww=;
+	b=zXVTHHMJ6sUi+vt1hlsMaBfHSaMcVa6brXjhj2pIzSD2GO0xvCepGPRq5tGiCen/Azuf
+	 vqhntd/vpXO8ZdOmENW0jy8M/ElYbEuaAVvK9lw5atOjwXEwuWjAwY4sGQgj0Re3/Tgjv
+	 heJ5Wq8zdd5dyuUbIkl4O7a6yyrcyFTRgj4LpdxEPifHbL2cPvkNkACYiAd3SUJhzrEcX
+	 DqNnViL2MWAPt7H0vb+mTKcktr66azkHrBaYMVojbKjN22nD36NLvE55jemnzgbi8u9lf
+	 eWmny5RhDZAUoFxoG/4elBAUMDAPgbjJwbTxpVaIL8/apzWU9KT5jOTvOW+3+zPkqLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uWWvxnqv;
-	arc=none smtp.remote-ip=74.125.227.198
-Received: from mail-pi2-f6.google.com (mail-pi2-f6.google.com [74.125.227.198])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RF2RxHGS;
+	arc=none smtp.remote-ip=91.218.175.243
+Received: from mta0.migadu.com (out-243.mta0.migadu.com [91.218.175.243])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73FF6606A687
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 16:03:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73FF6606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 189D1606A683
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 16:05:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 189D1606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uWWvxnqv
-Received: by mail-pi2-f6.google.com with SMTP id 41be03b00d2f7-ce3ef833b28so678524a12.0
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 08:03:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797609822; x=1798214622; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ya46c1oB8waPgVcaJ11nIKeSFghDyXn3RYig3gGrAWk=;
-        b=uWWvxnqvTozXwZB0vCT7u2EamlwDJDGLjAeXPZ3/JZ6ojHY0LAauoxiqY6lCQbH5R7
-         FNXnNiLzejbQO7VlGPCGdBnEMTjOzaVzFOCduOXv6BWsSN4BX1lQe0BeH4Ue79IDIQ9V
-         VxFMh7mWSYFRLkVwziRyY2rC7N/T1QaPGqys7qqzyeXz/0itdcF1SECCf+6Ej/mnx6tt
-         xgQc51lHdyW/0It7Whx+vNOOW1x/EzlyshbF3e0CmajSEmfMt8I5NNUvfU/b5UVkrQan
-         Z3nEvf6RkVYhHmBNDOsL7oG7LokOqM2DrkbTdsuADAYZPbn4IN54XL5+wCXqAPBjGzGB
-         FbaQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797609822; x=1798214622;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ya46c1oB8waPgVcaJ11nIKeSFghDyXn3RYig3gGrAWk=;
-        b=KDiA9vwLMOaH4TQu2LZ29XEQOiyQHqhqcFmTmo3SxZr/Z3dmRaygO9qj+Ihw4lSJmS
-         F87ko3AW9KPXlPdLVDQB2TZHrX0Dd1QMHodiMLIprqeOY4g+KhXVvE8+DM/5pJPoYa5d
-         x4Q4Zno/Y2zqYN2QMdSS9+xNqDV7hqQZcJf8COKZ0JPAh8EGhXnjvCJF4MVs9GzEyK9I
-         tfJm45gGePWeeSrUotwCh+yrhK4XbvchU8uzFlTG1+accxUPnZvpke2TZr4BFgnDAWWs
-         ibFguWvAshyndmJe7GfhBZKgO7w4ZuPq7kXcsEYuhHq/3U8+2O0iUWGwvNZQ5EKCkVPN
-         UsQw==
-X-Forwarded-Encrypted: i=1; AL+hErEHOpPfkH+VQZJ+V/4+1UgcfdJKneRurijYSJACWqIunEIOfKcUppxlVlWryJUj5xfdPnmCNBI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQ0LgCf7SUKXvsRuufE9W1DlH58yxf6CnVRyjvizp6nCMFjVH/
-	bU8KUXPKSdKDp0T0XE9tPSzw5OMUViMwE0eVynPg9pH4bxZ748tRYnop
-X-Gm-Gg: AZFdTZemmeYbL3Ixov3j/drxgpTSKt4KLVTNqJc1UmYjcLUsOIJsGwFylGzSIMe6Z96
-	bq+C7HRUCyF26RAmoGF6IAs5P69KFHLpgwRQ3qR9fLlBRNHGzW4tdnBazAulpZkeX3UrXykoS8g
-	eojvRJ577nKnqfwURMuLqii6pCeZ5JgxfIaS7IOxh45rZQvrsSbKLbA+dN5iP3o/ie9kPCHG0rP
-	dEngFfWM1tpUmF4i0Fz8mpLbd/bs3ch8VleT7u2cisCW/hKtTcWtLi1qTKqk/dromGQPXjg1Pdd
-	wsS3VDALVKKeLxsb3f0KEM0xhOqWmV4Gd15LqH+z7l3gvp5fTuaYNZ8ywwfjSQhnt1H75Ur9LML
-	fDqdbu5C8DtBGy/fjM/VK+7nlkvGZYkx8BRaq/THh/Kbf/N+T6KYdQyPeSVAG6g7k3zXs7ybRrf
-	OEnCUqjwMXrEpff8x8n1IsmGGpSwDaFcju6WXVih0LIoYdSld0PFXK/+6LJYXUhJyro+ok2NepA
-	yKDydpSEJs2NxZDOXliXtW3RE+I9gKqpBzj9i69SGfaf1RcnVlkltDEiMEfO+C9EWXL5uq3Cncj
-	lhLNlpKy1pvlOKtQ7Ib7XusJTUgl7mPS3TwbG50rqU1B0EE+ZfSuL5sP1bA=
-X-Received: by 2002:a05:6a00:94fb:b0:8e2:37a3:6bcc with SMTP id d2e1a72fcca58-8f210f00aadmr5132939b3a.53.1797609821714;
-        Fri, 18 Dec 2026 08:03:41 -0800 (PST)
-Received: from amax.cluster.local ([115.233.223.43])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f23ae86f76sm1268046b3a.57.2026.12.18.08.03.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:03:41 -0800 (PST)
-From: l1za0.sec@gmail.com
-To: davem@davemloft.net,
-	gregkh@linuxfoundation.org,
-	jirislaby@kernel.org
-Cc: yiyang13@huawei.com,
-	sparclinux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org,
-	Haocheng Yu <l1za0.sec@gmail.com>,
-	Yihe Zhang <l1zao@zju.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] tty: vcc: release machine description on allocation failure
-Date: Sat, 19 Dec 2026 00:03:28 +0800
-Message-Id: <20261218160328.3859305-1-l1za0.sec@gmail.com>
-X-Mailer: git-send-email 2.30.2
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=RF2RxHGS
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=dhRrTF0schoXHYJh25xobRYdc9mXbmAFdKj3WBIGsv8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797609905; v=1; x=1798214705;
+ b=RF2RxHGS8V4ISFXyY7sn9Z/tC5hPB84VEyFgr9Vyw2PGHMzrzGPYmLcuzDrufy6D6NWT5Zdc
+ umi1GTM8OPlZS0Ccv4bDLUyy58+hSbICaNfjViUbnjuuoJe0xBJuiOE7JATcdsnGT/0HDmjxIP7
+ 3Kn3JgzMJUpiUIoRFepAEuPc=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id badf1d97a85bcf84;
+	Fri, 18 Dec 2026 16:05:05 +0000
+X-Mizu-Trace-ID: badf1d97a85bcf84
+X-Migadu-Flow: FLOW_OUT
+From: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+To: sashal@kernel.org
+Cc: arighi@nvidia.com,
+	stable@vger.kernel.org,
+	tj@kernel.org,
+	jserv@ccns.ncku.edu.tw,
+	chia7712@gmail.com,
+	Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Subject: [PATCH 7.3.y] sched_ext: Queue the kick_sync wait from set_next_task_scx()
+Date: Sat, 19 Dec 2026 00:04:40 +0800
+Message-ID: <20261218160441.9197-1-cheng-yang.chou@linux.dev>
+X-Mailer: git-send-email 2.48.1
+In-Reply-To: <20261107050514-failed-7.3-e2859566ffbc@kernel.org>
+References: <20261107050514-failed-7.3-e2859566ffbc@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,36 +72,130 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Haocheng Yu <l1za0.sec@gmail.com>
+From: Andrea Righi <arighi@nvidia.com>
 
-vcc_probe() holds a machine description reference while looking up the
-port's domain name. If kstrdup() fails, the error path unregisters the
-TTY but never releases that reference. As a result, the old machine
-description can remain allocated after an update.
+commit e2859566ffbc3a9f33308255114ccf167124e048 upstream.
 
-Release the reference before jumping to the cleanup path, as the other
-error paths after mdesc_grab() already do.
+The SCX_KICK_WAIT wait is deferred to rq->scx.kick_sync_bal_cb, which a
+final pick queues on the local rq. Under core scheduling, a pick that
+returns a task isn't final: pick_next_task() goes on to pick the SMT
+siblings, and their dispatch can release the shared rq lock with the
+callback still queued. A CPU acquiring the rq lock in that window then
+finds a pending balance callback and triggers the warning in
+rq_pin_lock().
 
-Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-Fixes: d81ffb87aaa7 ("tty: vcc: Add check for kstrdup() in vcc_probe()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+Fix this by queuing the callback from set_next_task_scx() on SNT_PICK
+and SNT_REPICK. put_prev_set_next_task() calls it once the pick is
+final, after the core-wide selection, so the rq lock can't be dropped
+with the callback queued. If the CPU ends up running idle or a higher
+class task, no SCX task runs there and there's nothing to wait for:
+kick_sync_pending stays set and the next pick of an SCX task waits
+before running it.
+
+Also, proxy exec zaps the balance callbacks and picks again when
+find_proxy_task() fails, so clear kick_sync_pending when the callback
+runs rather than when it's queued.
+
+Fixes: 415cb193bb97 ("sched_ext: Fix SCX_KICK_WAIT deadlock by deferring wait to balance callback")
+Cc: stable@vger.kernel.org # v7.0+: c72945693b90: sched: Restart fair hrtick after same-task repicks
+Cc: stable@vger.kernel.org # v7.0+
+Suggested-by: Tejun Heo <tj@kernel.org>
+Signed-off-by: Andrea Righi <arighi@nvidia.com>
+Signed-off-by: Tejun Heo <tj@kernel.org>
+[ chengyang: no change from upstream, context differs only in line offsets ]
+Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
 ---
- drivers/tty/vcc.c | 1 +
- 1 file changed, 1 insertion(+)
+ kernel/sched/ext/ext.c | 50 ++++++++++++++++++++++++------------------
+ 1 file changed, 29 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/tty/vcc.c b/drivers/tty/vcc.c
-index 9adb533..49c03ae 100644
---- a/drivers/tty/vcc.c
-+++ b/drivers/tty/vcc.c
-@@ -630,6 +630,7 @@ static int vcc_probe(struct vio_dev *vdev, const struct vio_device_id *id)
- 	port->domain = kstrdup(domain, GFP_KERNEL);
- 	if (!port->domain) {
- 		rv = -ENOMEM;
-+		mdesc_release(hp);
- 		goto unreg_tty;
- 	}
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index b1114d6403fa..4e3f24a9d23e 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -3142,10 +3142,26 @@ static void scx_start_task_running(struct rq *rq, struct task_struct *p)
+ 	p->scx.flags |= SCX_TASK_RUN_TRACKED;
+ }
  
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
++static void kick_sync_wait_bal_cb(struct rq *rq);
++
+ static void set_next_task_scx(struct rq *rq, struct task_struct *p, enum snt_e type)
+ {
+ 	bool first = type == SNT_PICK;
+ 
++	/*
++	 * Defer the kick_sync wait to a balance callback which can drop rq lock
++	 * and enable IRQs. Waiting directly in the pick path would deadlock
++	 * against CPUs sending us IPIs (e.g., TLB flushes) while we wait for
++	 * them.
++	 *
++	 * Queue it only once the pick is final, so that the rq lock can't be
++	 * released with the callback queued (e.g., by another dispatch during
++	 * a core-wide selection). If no SCX task gets picked, there's nothing
++	 * to wait for and kick_sync_pending stays set for the next SCX pick.
++	 */
++	if (unlikely(rq->scx.kick_sync_pending) && (type == SNT_PICK || type == SNT_REPICK))
++		queue_balance_callback(rq, &rq->scx.kick_sync_bal_cb, kick_sync_wait_bal_cb);
++
+ 	if (type == SNT_REPICK)
+ 		return;
+ 
+@@ -3398,17 +3414,22 @@ static void kick_sync_wait_bal_cb(struct rq *rq)
+ 	s32 cpu;
+ 
+ 	/*
+-	 * This callback is queued and normally flushed within @rq's own
+-	 * scheduling pass. However, dispatch can drop the rq lock while it sits
+-	 * queued, and lock takers in that window (the sched class change paths,
+-	 * the scx task iterator) flush pending balance callbacks on release,
+-	 * running this one on a foreign CPU whose snapshots are unrelated. The
+-	 * kicked CPUs are already on their way to advance the kick_syncs being
+-	 * waited on. Don't get in the way.
++	 * This callback is queued once the pick is final and flushed within
++	 * @rq's own scheduling pass. If a lock taker on a foreign CPU ever
++	 * flushes it, the snapshots are unrelated to that CPU. Don't get in the
++	 * way and leave the wait pending for @rq's next pick.
+ 	 */
+ 	if (unlikely(cpu_of(rq) != smp_processor_id()))
+ 		return;
+ 
++	/*
++	 * Clear only when the wait actually runs. The callback can be dropped
++	 * without running (e.g., proxy exec zaps the balance callbacks and
++	 * picks again when find_proxy_task() fails), in which case the next
++	 * pick must queue it again.
++	 */
++	rq->scx.kick_sync_pending = false;
++
+ 	ks = __this_cpu_read(scx_kick_syncs);
+ 	ksyncs = rcu_dereference_sched(ks)->syncs;
+ 
+@@ -3604,25 +3625,12 @@ do_pick_task_scx(struct rq *rq, struct rq_flags *rf, bool force_scx)
+ 	 * NULL pick from the dl_server, the core continues picking and can
+ 	 * release the rq lock (e.g., prev_balance() or another dispatch). In
+ 	 * that case, run the deferred work from irq_work, which doesn't depend
+-	 * on the current rq lock section, and leave the kick sync wait pending
+-	 * for the next pick.
++	 * on the current rq lock section.
+ 	 */
+ 	if (p != RETRY_TASK && (p || !force_scx)) {
+ 		/* under core scheduling, see dispatch_core_pick() */
+ 		if (!core_sched)
+ 			maybe_queue_balance_callback(rq);
+-
+-		/*
+-		 * Defer to a balance callback which can drop rq lock and enable
+-		 * IRQs. Waiting directly in the pick path would deadlock against
+-		 * CPUs sending us IPIs (e.g., TLB flushes) while we wait for
+-		 * them.
+-		 */
+-		if (unlikely(rq->scx.kick_sync_pending)) {
+-			rq->scx.kick_sync_pending = false;
+-			queue_balance_callback(rq, &rq->scx.kick_sync_bal_cb,
+-					       kick_sync_wait_bal_cb);
+-		}
+ 	} else if (!core_sched && (rq->scx.flags & SCX_RQ_BAL_CB_PENDING)) {
+ 		rq->scx.flags &= ~SCX_RQ_BAL_CB_PENDING;
+ 		schedule_deferred(rq);
 -- 
-2.43.0
+2.56.0
+
