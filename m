@@ -1,60 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597925;
-	b=4d6Ds4vf1KPk0HUcLYUnRqJKj+hu1Hw2uB4o4C3PJ+08d88LGplDC1xiJSHAv1eSy4Fl
-	 eq01J9o579+7b6eHCJDXoQ+p2VrMBtxbyR6P0QGBkCW5e2utBVbRB4Qa2h03CcjHpNbp0
-	 KZCiGqB1VcmU43j00WRk9qiyJhLLmUHSzMc4csFbZOLbMJvCtEeqyfV5T/94LK75axCLw
-	 IguqqDHLDGGyYyh22s5i3zMD1mg8ZVnmG0VQbMkVd1ORjBM0t8SvXc5EpdXAADrhLRTbv
-	 420u8thM7fRtuDqXZylXL1xvIQmVY2hGu/hBSsz3IATbyesTGwmFK6Ydt2m/jNdyjWg==
+	t=1797598224;
+	b=QJ27NjzMvOpKz9h9tIJfOZXNqKELIwamHl6ORc/SJjeP7n4D0g2voiHKgVtiVW6IJAMb
+	 nEz9R+qih6YwI0s1MsP3ueCY0qtmxQ7wYHqw1PE3019V9LoTis92S5drtj+FMTgSXefv5
+	 V6joBfAZDbENNHS3qjlbaSaKt8Qoo7lyyx6XNNOsN3+v6yd9e46UHsww4lVwOLfSnlATD
+	 8M6ZpbEVRGlZL9kKNVGgDFe/gOZ0aMlMSFc/8QN7fj6/I7H3utcl/YzCCx5Dxwxt9VQZe
+	 /bX6I9rG6BOZy7u4ggvWD49hJnJ2xUAhiTKHs+g6jZqGP8m+YpuurY25/Q7gmCdqacg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597925;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=u+jBFCtWO9ae5BqqdPvTSecyFb/qz4Zz8R4HXWCQoiU=;
-	b=IZCYieJEGGJ67ZTYNdoDjJAna6qk8tpEI9W8n/vAzN+QcnjUSlRXWXtBIuUBgFQt00P2
-	 4VcoZiIw6/34mOeQna1B4lrXXCPQ1w18TTfGdkFMxkQCKO+PQRm/ge9XzKGr+iTFPZtYC
-	 wViHxzJrbyhuPlXIYLWsR9jtDtxrV7Mz9e9Sj5ETBwlLb6kSOCyOGD2VvW47yTkQndRDd
-	 c3MskycNy/Xm2lGELTYBtlbeDwN2KF8hROqI8Qwq4N/5kZZ+4CgATgTw3Y+PZXMzuoBw/
-	 WbM7NpihOfr7/TwHX73ORKVmsqTSyvcnF0u46xRU3f1fXP+Hygytj/1h6XijcffaXqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598224;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=rwy9fF6C+QU+Qf/B94vC2DwCwkL0gcMMqTYDk0iXBpk=;
+	b=3tw9cEjQlHXJjUiysDOQffqOFvCvD2ViRjQiXIKLscFpsvwh/ggXv4FQWfoacQYVtQHR
+	 nHO32fJzfA53gCNKfS5ndt5/iNBh4dFUKKaoYI000K0fGLF1Svi2GYiMgQpLqPrnVGcLA
+	 uvW4aPOCo4/l1JYuSIFwVBrpJ/JCYotgoVuLzwL3O/zg0XfWooSpaeRsdkKc2NLC+BHK7
+	 ytNLxmRerh3iHxuS8cS2nfH8WjNfqidE1P/MF4b73ITfyxpTE+xO8+XaPJPvvBgYtKFLB
+	 +KzkALUvpP/l2pwlUs2ZCdBs+BRY2wymWCDZ0oFVf80e34o0NQcDlxM0AIJCFKJvY6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzpe40Nh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=jclark.com;
+	spf=pass smtp.mailfrom=jclark.com;
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QNppvGlQ;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3153606A6AE;
-	Fri, 18 Dec 2026 12:45:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC5D7606A69F
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:50:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC5D7606A69F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzpe40Nh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D073F1F000D9;
-	Fri, 18 Dec 2026 12:45:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797597924;
-	bh=u+jBFCtWO9ae5BqqdPvTSecyFb/qz4Zz8R4HXWCQoiU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jzpe40NhsDrM5X+DMiXolZ028WQYZU7+J6PfGSF/xj4u/lGrRl9ZWNlVk7KVQEQ4H
-	 UesHEcWgJipSjDfQgsGEBJE8fsRdiXVr/m0EuspbvQv+hHlHiwEUt1ieCgrr5E0as0
-	 QiV8y/lgzUEl6ijmw1awc2HKbGTzMEY2BgYIs9Lljg2966YXAieyBlnVlENFByE/bv
-	 KsTgKOJ0SMtzVAQi81ogkylOzpZoG2NZ5KdGSGWOz1yFP53V7HRTbD/DMuNGV/jntI
-	 2VLjQohX+Oif5WD7O2D9RdmwNZvq7YR5sW0LKK6JymqDH19u+QrVq6VFd3OzQH2W/S
-	 bn1VePsE8sJTw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Stefan Metzmacher <metze@samba.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Tom Talpey <tom@talpey.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] smb: smbdirect: don't warn about a status changed by a concurrent teardown
-Date: Fri, 18 Dec 2026 07:45:22 -0500
-Message-ID: <20261218124438.2821843-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121639-luxury-tibia-fa05@gregkh>
-References: <2026121639-luxury-tibia-fa05@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QNppvGlQ
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so1198925a91.0
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 04:50:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797598222; x=1798203022; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rwy9fF6C+QU+Qf/B94vC2DwCwkL0gcMMqTYDk0iXBpk=;
+        b=QNppvGlQhPs4M7LEWohqBaD/DFSeCKAO0FZXxSqeBwonOcjySbP0B249Yx+eOeMSr1
+         HV5yubCgm4U8syf1vq1DIRPSYjrj7xvzOsgR91H8bV6JgqyWLAnbFgE6dJ368A7XMbnX
+         VxKAskrHIPXbO9ZulD1cvbu/wqVuloz28yMERml2vTpockSh/ro7zaqkY5fDD84fKwC8
+         eTn48leypmLYVOe3cEj2ZgBJLZyThQb+VqsD+Ed8Tt1MFCJ0NU8b4w2j0Ha7LYUQGdjw
+         8bd/if9rj+bLch6jYwFp5Cm2PEdv43F5qbl450RrtHFuTu2bQfiHBUNeEDwgx0SDN+kN
+         PPFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797598222; x=1798203022;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rwy9fF6C+QU+Qf/B94vC2DwCwkL0gcMMqTYDk0iXBpk=;
+        b=H53QxaAorS/7KBqV9T77Mp6U7KZiUfxazrEJm7GJcCdzIyxX4Nf3otTJsZbO1On/RG
+         eldu3PORDrLfsIMSyYrhLzES2skEJ9P96eJ8aBaJ/92WvU0EFuMfEFrjUv95WjBk1+Ud
+         dqYkUYFRdBkSI/jUsGyuWGlSWiCvtaBKQmSjPr2luvmBLaBbDEkChQazJqeRRlwD9UbD
+         g9M6cIGbIY3jzgqjOtfenCLHWSasA5i/vCZIk/wXszBrrUFAAtHE8DckYuMcKR9/MqN4
+         ypdZdqH8NRrdF7ZMAFoFczELUQU6rtD4rkjBNPkhqABjp+Jy5gaU4oRRTFK8p8TGY/PN
+         293w==
+X-Forwarded-Encrypted: i=1; AL+hErGgaBuDy79SHbB9qzKcPpWmPmdArD4MbIOjPSNofwzEJ/6D0RhcLjBThkOj3FGvQFzfwhfVh7Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGU9BL7D3+rdJVznqdJHrwnV1kpTsun96yWjcBwEfUwcFzu/Gkf
+	cnktwpI0/X7yTxX20Si5pl5DUaE4ZDlCDBdqiDNSdlTe5ijCufLtbKQHuAonkKWwwg==
+X-Gm-Gg: AZFdTZeBRQ7ONy2PVrzpbtlInjnm8yMzOOdOint+tQfmnTgfKDlOfrGA0uN64IAAAgD
+	IT1YbLTgLAuJJHIQkCe49amy215stCoAJssmaErH74W/bLrAIkMD/7kqBFNO/mRZSwXGBqVaP/f
+	8hZhVpHtVJGdzR2997gfwYyPvoyRxOmaeQzBaUqnSIYVC8XEny8+O2AJMv83kCY+g06pul5Bq60
+	JK2IDpPYUT0PMPL0vOiKwLx2vSdro69eIcNpJdYNd9bjdyJng00drktFEcTR10Ja9XV8+lijkzC
+	ETcJrGMZqeNb2qya37PdwhYpOwR0vZGLRet092SqJ14nRA9GzTITchbI4o4Y4+ZSvdgyVfHjL/N
+	tXFNxf65nRF7+uBKKKu83OiF3sFV/3QkizA5HfdiFTZWYIwHejc0OVc3l7m8yzQ04uc4fGnlWV4
+	v1GJnrEuJCGNPZkmnNrIXnJScawMk24HycGMBUtGB7as8ccwQYFbFO5pD9Dh6opr4vzvxsCkvWq
+	mB2CxdKfhmy6uPXAUYwmw4IIwTxz3M2iuLngyKiodHK+VwS30b9cZlQgYWlfDPbs5Co405EltgL
+	UNgPodaG2qpbhcFb5f0xqURIiJdmjaMiAsq4PI8Uw/mu5yHopGtbRuMPljXrkYy6jYqMuWy+gNH
+	weRvvI4C74LgSJX7dxIGnfJOPV+ShgnkR/Zhgk4Dz
+X-Received: by 2002:a17:90b:254d:b0:3b9:31c9:2505 with SMTP id 98e67ed59e1d1-3b98f476e00mr1880366a91.0.1797598222146;
+        Fri, 18 Dec 2026 04:50:22 -0800 (PST)
+Received: from cantal.lan ([58.136.231.126])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79be2ff0sm10998290b3a.30.2026.12.18.04.50.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 04:50:21 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Will Deacon <will@kernel.org>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] gpio: shared-proxy: make the module built-in if building the onboard USB hub
+Date: Fri, 18 Dec 2026 19:50:17 +0700
+Message-ID: <20261218125017.1683808-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218-gpio-shared-proxy-kconfig-usb-onboard-v2-1-f0ded4d5c1dd@oss.qualcomm.com>
+References: <20261218-gpio-shared-proxy-kconfig-usb-onboard-v2-1-f0ded4d5c1dd@oss.qualcomm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,187 +109,19 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Stefan Metzmacher <metze@samba.org>
+On Fri, Dec 18, 2026 at 11:11:12 +0100, Bartosz Golaszewski wrote:
+> Configure gpio-shared-proxy built-in if the onboard USB hub is enabled.
 
-[ Upstream commit c6173c363f6cf1d61a2182593d7d02aeac5968bf ]
+Hi Bart,
 
-syzbot reported this warning:
+This deals with the problem when USB_ONBOARD_DEV=y. It doesn't change
+what happens when USB_ONBOARD_DEV=m. I tested that configuration on a
+BeagleY-AI and it turns out that it boots fine. This is because udev
+loads modules in sysfs path order, and on this board the sysfs path of
+the gpio-shared-proxy device comes before that of the onboard_usb_dev
+device.
 
-  expected[RESOLVE_ADDR_RUNNING] != DISCONNECTED first_error=-ERESTARTSYS local=127.0.0.1:51036 remote=127.0.0.1:445
-  WARNING: fs/smb/smbdirect/connect.c:307 at smbdirect_connect_rdma_event_handler+0x1e02/0x2820 fs/smb/smbdirect/connect.c:307, CPU#1: kworker/u8:7/198
-  Workqueue: rdma_cm cma_work_handler
-  Call Trace:
-   cma_cm_event_handler+0xac/0x2c0 drivers/infiniband/core/cma.c:2181
-   cma_work_handler+0x265/0x520 drivers/infiniband/core/cma.c:3040
-
-The waiter in smbdirect_connection_wait_for_connected() was interrupted
-by a signal, so it called smbdirect_socket_schedule_cleanup(), which
-sets first_error and changes the status, without the handler lock of
-the rdma cm id, while smbdirect_connect_rdma_event_handler() was
-running.
-
-SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}() check first_error before
-the status, but there was nothing that made sure the first_error
-written before the status is also seen before it, the compiler could
-even reuse the value of the first_error check at the start of the
-event handler. So the handler saw first_error == 0 and the status
-changed by the teardown, which is not unexpected.
-
-Now __smbdirect_socket_schedule_cleanup() and, if it sets first_error
-itself, smbdirect_socket_cleanup_work() write first_error with
-WRITE_ONCE() and order it before the status changes with smp_wmb() and
-__SMBDIRECT_CHECK_STATUS_FAILED() reads both with READ_ONCE() and
-checks first_error again, after smp_rmb(), if the status is not the
-expected one, so such a status change is handled like an error
-without a warning.
-
-Fixes: 1adb2dab9727 ("smb: smbdirect: introduce SMBDIRECT_CHECK_STATUS_{WARN,DISCONNECT}()")
-Fixes: d1f187656797 ("smb: smbdirect: introduce smbdirect_connect[_sync]()")
-Cc: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Reported-by: syzbot+a989758ffc6f93223eb6@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=a989758ffc6f93223eb6
-Reviewed-by: Paulo Alcantara <pc@manguebit.org>
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Adapted shared SMB Direct teardown to separate client and server routines using READ_ONCE() for error checks because the cleanup lock is absent. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- fs/smb/client/smbdirect.c                  | 14 ++++++++++----
- fs/smb/common/smbdirect/smbdirect_socket.h | 16 +++++++++++++---
- fs/smb/server/transport_rdma.c             | 14 ++++++++++----
- 3 files changed, 33 insertions(+), 11 deletions(-)
-
-diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
-index e2b20219ba2c7..bc56faea61ec9 100644
---- a/fs/smb/client/smbdirect.c
-+++ b/fs/smb/client/smbdirect.c
-@@ -206,8 +206,8 @@ static void smbd_disconnect_rdma_work(struct work_struct *work)
- 	struct smbdirect_socket *sc =
- 		container_of(work, struct smbdirect_socket, disconnect_work);
- 
--	if (sc->first_error == 0)
--		sc->first_error = -ECONNABORTED;
-+	if (READ_ONCE(sc->first_error) == 0)
-+		WRITE_ONCE(sc->first_error, -ECONNABORTED);
- 
- 	/*
- 	 * make sure this and other work is not queued again
-@@ -220,6 +220,9 @@ static void smbd_disconnect_rdma_work(struct work_struct *work)
- 	disable_work(&sc->idle.immediate_work);
- 	disable_delayed_work(&sc->idle.timer_work);
- 
-+	/* Pairs with smp_rmb() in __SMBDIRECT_CHECK_STATUS_FAILED(). */
-+	smp_wmb();
-+
- 	switch (sc->status) {
- 	case SMBDIRECT_SOCKET_NEGOTIATE_NEEDED:
- 	case SMBDIRECT_SOCKET_NEGOTIATE_RUNNING:
-@@ -262,8 +265,8 @@ static void smbd_disconnect_rdma_work(struct work_struct *work)
- 
- static void smbd_disconnect_rdma_connection(struct smbdirect_socket *sc)
- {
--	if (sc->first_error == 0)
--		sc->first_error = -ECONNABORTED;
-+	if (READ_ONCE(sc->first_error) == 0)
-+		WRITE_ONCE(sc->first_error, -ECONNABORTED);
- 
- 	/*
- 	 * make sure other work (than disconnect_work) is
-@@ -275,6 +278,9 @@ static void smbd_disconnect_rdma_connection(struct smbdirect_socket *sc)
- 	disable_work(&sc->idle.immediate_work);
- 	disable_delayed_work(&sc->idle.timer_work);
- 
-+	/* Pairs with smp_rmb() in __SMBDIRECT_CHECK_STATUS_FAILED(). */
-+	smp_wmb();
-+
- 	switch (sc->status) {
- 	case SMBDIRECT_SOCKET_RESOLVE_ADDR_FAILED:
- 	case SMBDIRECT_SOCKET_RESOLVE_ROUTE_FAILED:
-diff --git a/fs/smb/common/smbdirect/smbdirect_socket.h b/fs/smb/common/smbdirect/smbdirect_socket.h
-index ca22b7c2d3a7f..81e490bef90df 100644
---- a/fs/smb/common/smbdirect/smbdirect_socket.h
-+++ b/fs/smb/common/smbdirect/smbdirect_socket.h
-@@ -410,14 +410,24 @@ static __always_inline void smbdirect_socket_init(struct smbdirect_socket *sc)
- 	init_waitqueue_head(&sc->mr_io.cleanup.wait_queue);
- }
- 
-+/*
-+ * A concurrent disconnect sets first_error before changing the status.
-+ * If the status is unexpected, check first_error again after smp_rmb()
-+ * so we don't warn about a status change caused by teardown.
-+ */
- #define __SMBDIRECT_CHECK_STATUS_FAILED(__sc, __expected_status, __error_cmd, __unexpected_cmd) ({ \
- 	bool __failed = false; \
--	if (unlikely((__sc)->first_error)) { \
-+	if (unlikely(READ_ONCE((__sc)->first_error))) { \
- 		__failed = true; \
- 		__error_cmd \
--	} else if (unlikely((__sc)->status != (__expected_status))) { \
-+	} else if (unlikely(READ_ONCE((__sc)->status) != (__expected_status))) { \
- 		__failed = true; \
--		__unexpected_cmd \
-+		smp_rmb(); /* pairs with smp_wmb() in the cleanup functions */ \
-+		if (READ_ONCE((__sc)->first_error)) { \
-+			__error_cmd \
-+		} else { \
-+			__unexpected_cmd \
-+		} \
- 	} \
- 	__failed; \
- })
-diff --git a/fs/smb/server/transport_rdma.c b/fs/smb/server/transport_rdma.c
-index fed0c7db224f1..09922b096e3e2 100644
---- a/fs/smb/server/transport_rdma.c
-+++ b/fs/smb/server/transport_rdma.c
-@@ -234,8 +234,8 @@ static void smb_direct_disconnect_rdma_work(struct work_struct *work)
- 	struct smbdirect_socket *sc =
- 		container_of(work, struct smbdirect_socket, disconnect_work);
- 
--	if (sc->first_error == 0)
--		sc->first_error = -ECONNABORTED;
-+	if (READ_ONCE(sc->first_error) == 0)
-+		WRITE_ONCE(sc->first_error, -ECONNABORTED);
- 
- 	/*
- 	 * make sure this and other work is not queued again
-@@ -247,6 +247,9 @@ static void smb_direct_disconnect_rdma_work(struct work_struct *work)
- 	disable_delayed_work(&sc->idle.timer_work);
- 	disable_work(&sc->idle.immediate_work);
- 
-+	/* Pairs with smp_rmb() in __SMBDIRECT_CHECK_STATUS_FAILED(). */
-+	smp_wmb();
-+
- 	switch (sc->status) {
- 	case SMBDIRECT_SOCKET_NEGOTIATE_NEEDED:
- 	case SMBDIRECT_SOCKET_NEGOTIATE_RUNNING:
-@@ -290,8 +293,8 @@ static void smb_direct_disconnect_rdma_work(struct work_struct *work)
- static void
- smb_direct_disconnect_rdma_connection(struct smbdirect_socket *sc)
- {
--	if (sc->first_error == 0)
--		sc->first_error = -ECONNABORTED;
-+	if (READ_ONCE(sc->first_error) == 0)
-+		WRITE_ONCE(sc->first_error, -ECONNABORTED);
- 
- 	/*
- 	 * make sure other work (than disconnect_work) is
-@@ -302,6 +305,9 @@ smb_direct_disconnect_rdma_connection(struct smbdirect_socket *sc)
- 	disable_work(&sc->idle.immediate_work);
- 	disable_delayed_work(&sc->idle.timer_work);
- 
-+	/* Pairs with smp_rmb() in __SMBDIRECT_CHECK_STATUS_FAILED(). */
-+	smp_wmb();
-+
- 	switch (sc->status) {
- 	case SMBDIRECT_SOCKET_RESOLVE_ADDR_FAILED:
- 	case SMBDIRECT_SOCKET_RESOLVE_ROUTE_FAILED:
--- 
-2.53.0
-
+James
