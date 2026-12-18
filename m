@@ -1,49 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604994;
-	b=TFCsz/DeprdkJwX82m/MIQwbLsg/8zg8/l+6j2wocMJ6RQok3jt3AlDlgqc/zUr7n9XJ
-	 L14Y0rRROC+SO08/UyrAWpbnw5kI6vvnduyvreOYZ9owzUCMxsZS2q1kLkeUbs5J3iECy
-	 Pb52DQw+CF6P2Wer9CO+ZmO53dytmWmrbKae4ooIWfA8sdUeJ4L7PFmGD1WOhOJl82jSN
-	 ocrE579yj72Yxn+4kOrHHRKpYAXBRVsq6qy8j/AzCpExB9uUZ8p05+/0vD7ZRUkK71+xl
-	 RYmHa1+fsGMyq/LdA9EJoq3gdAm2A1xmrix2IDSGsjgPTbeP4Z2lUyKKlnBuFoXnGJw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604994;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=8k7n/ozshZb8ndqwW7+Yv4c9EbrOz/QHFS8m+idpxyg=;
-	b=sn5COaMv59vF9ew+3SSHduc07S+/0luu6b3vCE5xYMauwnIptCY3oQARn71dSkid/+l/
-	 nk9R+j6DmXiisuOPQOfjyUSjXljGGKFphFY4oVdTmoH9d+UriAeTIiR1IZ+jsOwv24rcC
-	 cyeYUUXytv1dc2NNIbHJbDuVDssPscJ9uPsjFkLl7PMe7ypeqHCSjxiXwHPG9yHu6ye+7
-	 1XNmvKZfCWimqOKc2vgq+AO1m3icwUTtnF48NmvU1nLs/MLLTF4VlTheV06SIJ41RJguD
-	 QN0OqSJWscVJ/k4zCJYtv4uevGAucZiA8VRqC1onVnq/iLVxxVI0B+m0Fa+hncTj+5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePzI0cy8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797605071;
+	b=eExz7xRyYtEYxi+kPEsVZwvRXVZykWEd2bdn0SCcradIogw+pyauBoKtj0AxJqYSME6b
+	 nU8lLwQfukWA+tO9E6BWbmeC9ug8gIVCbIQqR5mK65TyuuQPXFRkUV0nWYkEPnckz++nM
+	 WJjDTQyRJkyGR7+BFxuu9EPDACWOr+goLhIhdtNvXz/7U9mLYXDmvsU2Pl61LMBwQVD6N
+	 X34Ic/XhgGwc+naL38YBj2ONSyTLJ9rmcPMpQLsovIpMaBT3UrB+m5yi6u52oecaJmWdS
+	 A6WQ4+n+g9QWuXBTnnEP4JfanLHMIr8AyPGrtcFflPHObDhLp95GneD6LXZJ/K68GqA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797605071;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=1UtB3yjp8OYW2qtZRFokadDA1N47B3RHJBBrJYSJq24=;
+	b=LEuGmlCHeh5VONjIJ0hXMxOMXqZyCgknqoyd9wCKuvCWnr5QEpgJtls1BKtwkAtdzMUZ
+	 GVm4FJpEvBl/pCyKTOsE5js6iNQDl0ZOSvEN2Ddy4EFV9vJV/94v4wU4U9zIPPKlJTMAn
+	 SuhwO9iYlbzcd++FH9gtgnduKysOdUSkbB07Utl9ES4FCNY4O/9pomXVUSNalTocScaRG
+	 xplqHRYo+YoZShNpa8AVTacUw7lsML4xIjGeQ/VFYzEizvY7ZFFeiE6cWobiJH59fNNhD
+	 O806Rn8942VrSKIr9RCAo1ojs0UiMktWqJsf69uLP6t5iwNPnsGeMtwdmWrPpQvX0Xw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b="HZ/XHyrQ";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0540606A32D;
-	Fri, 18 Dec 2026 14:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5482E606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 14:44:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5482E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePzI0cy8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F5F1F000DB;
-	Fri, 18 Dec 2026 14:43:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797604994;
-	bh=8k7n/ozshZb8ndqwW7+Yv4c9EbrOz/QHFS8m+idpxyg=;
-	h=From:Date:Subject:To:Cc;
-	b=ePzI0cy8dMDXqKrUhMcNKjjNTCni4O40sr9hvel/ybqG7hCUdQsqY94CYuourfG8E
-	 a/l6vRGOXM7iEanCNjx6dWFUsNKs4AlCun57aoskmpAhdtvpd3Z4ppnGcb9gNhgQ9W
-	 GshtwfsVnsxK4I57eFjMMWsgMTVKrw24kItbI7lBk2t4WoD+X1vGjdOr9J9Vk1r3uu
-	 pyrN5epE3G5tClBy6SzFqqRVAdiouE17c4i7C8kkGfIj6G2tEUVvWwQOs4jY66yz/M
-	 tK5PTmwChnI4npuBWMi4phdJKGrG4G7KntYue8JF3jx64nY2wfgnSpRZMaSFuR+aB8
-	 0RbJkW76Bxz9g==
-From: Joshua Crofts <crofts@kernel.org>
-Date: Fri, 18 Dec 2026 15:43:09 +0100
-Subject: [PATCH] iio: proximity: aw96103: fix firmware memory leak on
- allocation failure
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HZ/XHyrQ
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc36889656so13376645e9.0
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 06:44:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797605070; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kZ4cZiVwu+asj5q0AXvPOhukU+NxytOXGM9AWsjoxDWpZFQskYtgWBtYKVcBlpBxHp
+         nVfNwf9QPYKgohr6QFQAVqznh65pRs9GbqxyN6jZrL8azU9cFQRLlJCqgVlx7qD4VOOW
+         uvXh8Ux5rv1AwNHD+sRIB19Y21uU1Vyk4LC1ddoQFFwteEe2SrIHJd7WPYJ2xyvoTQBV
+         SvaPc4WfNtjznzF3mRWQAduZFrrn0hQkhJjkqCJbt7xfwO0QRJlVymz+O2JhOcZViW9I
+         I29EahhhSplZfinZDfnUFFQvCscuUN+SXDpwfpyI1eiQn5Z/wsDn4aNBh9RqDRiEVtE1
+         VknA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=1UtB3yjp8OYW2qtZRFokadDA1N47B3RHJBBrJYSJq24=;
+        fh=Au60vBw7zdUVVg2B4y4lInDYWWSdqdKJ8/6HPqba2cQ=;
+        b=KyXOHeTYCWUKU319rif4b5rGSNYJk5DOe6/QlDWNyYKKTGLzbgmHfKq1PpdVrL6CzU
+         TyOUbPakgPRnZQnmzYVV+LUmxQqMcNP3Zl1aOysAg9BTqk5IWzD3YMbxJzeNQ1SYOhg/
+         WnNqsOk0dZ/cxfiM/0X0u6aUnDMZduc9F487F65FEIR4p/tvt7zYzads/1urrjLicn4r
+         QKnav6c5htFwJl2wj2Qz4XjCke8IZOz+CN193OAAe40PF+w5UZuWW3XEyFsGQFcWOVvd
+         Llqbd/+qlWGFQ3pIXJfRDrUqWZBTmBY6fdzyK3X9zbdjtlxEJA/sCP2dAT2hNGm49CH1
+         8TCQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797605070; x=1798209870; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1UtB3yjp8OYW2qtZRFokadDA1N47B3RHJBBrJYSJq24=;
+        b=HZ/XHyrQhM9zXrjV4Pk/1QjOCKbEEXcCUghlLFvRvIO4dOAvhZL3X4AYslxjBf/+Y6
+         F6LwZiIFIKgJ1O53LwZ34M2lfAe/OcHgXBf5HuYjRQXfHOo6XJcIYQyb+QH5JrTbSWw/
+         EYJ8ehnmQb4EerQabvknV6JfJ9JrRe3c4NubBZkcrWE9j8J0xtESSd/b5S4HkkaPzCBa
+         kHjmIuwJkztqpr1l2MjlT0kYMetKcgdlDbyZ99TQBlJGp6vZTGWpX9lBRK9hDnuCUDzl
+         ZQnBsdvsJFaDXIwWnfJ6U76GQPGGH0UcSqqtVRHNxsNjUXWlL554nvP39nTi1TBMJWqN
+         p8Tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797605070; x=1798209870;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1UtB3yjp8OYW2qtZRFokadDA1N47B3RHJBBrJYSJq24=;
+        b=j+Ub7IK7svWlTo82zr47KBzdv+OYQXC+cqQuMdkSZqfhuAVyzssemf806YlVCPEgQO
+         io3Omgf7RHXcYLCL6MLVD7U6PiBlccyY955vol+HKve9ZBYNNyLDGlvbBdeV+vqQ9Nl3
+         er4TDRNAbC7RfHBb5zUfV3lAWA8f6LzYNbhkk+2uBBFP8nqN0V0ElACanCgb9u/5Shmd
+         ScEpw5cHzyV2WToAw9lH/SZjAIQI/sImXvUbDJHyIDno/L6lphF3hSFMoez6KrSc0aMO
+         H5feXVgEkHY6V8p5d5T1RCL/ovn+vuHEQnUqYmM/UVDErTA2/Hek9pV/b9nBMxvST7YP
+         T85g==
+X-Gm-Message-State: AB4q+uHcRIbK9l5eBMhG7fozhCkWNdBr4JE/V6eHuc9JQTxdNdzOVT90
+	mrjhz8QG6PAVoMDDAfdMqrI+2ocQUI67XeV4hzNUA/QtZz0J/4zaQsGlBIS1FopbJqBB6aeIVG7
+	DeJizlaqsoAXnU30btnzOJKFKA3F2p/s+YJjs/lSKeQ==
+X-Gm-Gg: AZFdTZcRdq6J4rE6iNl/hrNjTuOCKpNR9bUdDhl+WHTkm3ukN9NGMPsf3PYbatZ4XqE
+	d/x3nBY6dfk+fX5GnVleJGKtZ5jSLvo7G6USZ/JD0DH91Ow3s+jp2Kd60K6ex+5DHlb1IgDMGgl
+	FuoMwRvERbStE7zDbPREXVeDobnG46lNUXSNjvuzqMUTj5ZZbcSqe9h/AUz8H0FeIKorWdeb983
+	H1ZSYf9CifRvPnxcpdhd/zqZZzPcl1YMZPKkiO2JYsNaz0RHQ3QZ+pXZDoqCRZzKSPjMj10w2X1
+	r07IRW2pZMLln70Fy6pomGKNROYorQ6tyPi0G/IDLttDBjGycRIXiSVFGcIMxGBMfOUbxiP6r3n
+	TOHR3WR4TA9TDV0V0S5KiVAHfdInivZZbWylcMqyV20yIrFmqQ37QhyT5REqLWum7w5uAZ/gC1y
+	kitFnf4AeQhcBrPgtTrPo1u8E7tjQxydW+jQykk4BsFumfFM6hOfiBoEw=
+X-Received: by 2002:a05:600c:a117:b0:4bd:a28c:1fa5 with SMTP id
+ 5b1f17b1804b1-4bda28c1ff1mr61921905e9.30.1797605069776; Fri, 18 Dec 2026
+ 06:44:29 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,73 +103,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-aw96103-memleak-fix-v1-1-ace5188c4b0a@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAHxGJWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0ML3cRySzNDA2Pd3NTcnNTEbN20zApds5S0xBRjY4Pk5BQTJaDOgqJ
- UoDDY1OhYCL+4NCkrNbkEZJRSbS0AZP2fE3cAAAA=
-X-Change-ID: 20261218-aw96103-memleak-fix-6dfad330ccd4
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, shuaijie wang <wangshuaijie@awinic.com>
-Cc: linux-iio@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>, 
- stable@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797604992; l=1656;
- i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
- bh=sMOa7RnXqB1KYscb+dKgoVtT8Nmf0O4Hqf8koUHl6k8=;
- b=KsPmU8FT72LjsZJplWsclVIVMLFMwk5b/MIeyGWyP0lbGnygL9Q3PxFxkX5DAiysnRPV+2J3M
- nPvxaE6n32RBWp/bql3A7BYobqR7xrPgrKHCOu8sbgwFNWznUz/K2vj
-X-Developer-Key: i=crofts@kernel.org; a=ed25519;
- pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
+References: <20261215161302.1310053-1-neelx@suse.com> <2026-12-17-1-daily-reply-0004@kernel.org>
+In-Reply-To: <2026-12-17-1-daily-reply-0004@kernel.org>
+From: Daniel Vacek <neelx@suse.com>
+Date: Fri, 18 Dec 2026 15:44:18 +0100
+X-Gm-Features: Aa3M54qRRaul43flYpfT5Hk9joMySnU6Bq7htXBfZyx2nNqIo-n74xVE6ZczTM0
+Message-ID: <CAPjX3FfYGgEPUq_JKJ0HT1eP-=FWZZo3Ao3QzCb+JyQ4vtEGKA@mail.gmail.com>
+Subject: Re: [PATCH 6.12.y] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
+To: Sasha Levin <sashal@kernel.org>
+Cc: stable@vger.kernel.org, "Naulls, Peter" <PeterNaulls@eaton.com>, Qu Wenruo <wqu@suse.com>, 
+	David Sterba <dsterba@suse.com>
+Content-Type: text/plain; charset="UTF-8"
 
-If kzalloc() fails in aw96103_cfg_all_loaded(), the function returns
--ENOMEM before calling release_firmware(), leaking the firmware object.
+On Fri, 18 Dec 2026 at 13:53, Sasha Levin <sashal@kernel.org> wrote:
+> > [PATCH 6.12.y] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
+>
+> Queued for 6.12, thanks. I added the upstream commit line; the mails only
+> carry the cherry-pick line.
+>
+> The 6.6 and 6.1 versions aren't right: both delete the
+> spin_lock()/list_del_init(&cur_trans->list)/spin_unlock() block that
+> follows the TRANS_STATE_COMPLETED transition in
+> btrfs_commit_transaction(), but don't add it before
+> "cur_trans->state = TRANS_STATE_COMPLETED" as upstream and the 6.12
+> backport do. Committed transactions then never leave the list, and
+> btrfs_put_transaction() hits BUG_ON(!list_empty(&transaction->list)).
 
-Move release_firmware() to aw96103_cfg_update() so the firmware is
-always released regardless of whether loading succeeds or fails.
+Did I really do such a thing? I was resolving the merge conflict
+manually; clearly, I wasn't thinking when I did so. Let me check...
 
-Fixes: 07b241262dca ("iio: proximity: aw96103: Add support for aw96103/aw96105 proximity sensor")
-Cc: stable@vger.kernel.org
-Signed-off-by: Joshua Crofts <crofts@kernel.org>
----
- drivers/iio/proximity/aw96103.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> Could you send a v2 for 6.6 and 6.1, with a "commit <sha> upstream." line?
 
-diff --git a/drivers/iio/proximity/aw96103.c b/drivers/iio/proximity/aw96103.c
-index 2ab92fac9a0e..ca155a69cfe2 100644
---- a/drivers/iio/proximity/aw96103.c
-+++ b/drivers/iio/proximity/aw96103.c
-@@ -585,7 +585,6 @@ static int aw96103_cfg_all_loaded(const struct firmware *cont,
- 
- 	aw_bin->len = cont->size;
- 	memcpy(aw_bin->data, cont->data, cont->size);
--	release_firmware(cont);
- 	ret = aw96103_parsing_bin_file(aw_bin);
- 	if (ret)
- 		return ret;
-@@ -601,10 +600,12 @@ static void aw96103_cfg_update(const struct firmware *fw, void *data)
- 	if (fw && fw->data) {
- 		ret = aw96103_cfg_all_loaded(fw, aw96103);
- 	} else {
--		release_firmware(fw);
- 		dev_warn(aw96103->dev, "No firmware, using the default configuration\n");
- 		ret = -ENOENT;
- 	}
-+
-+	release_firmware(fw);
-+
- 	/*
- 	 * If loading the register configuration file fails,
- 	 * load the default register configuration in the driver to
+Sure. And sorry about that mess.
 
----
-base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
-change-id: 20261218-aw96103-memleak-fix-6dfad330ccd4
+--nX
 
-Best regards,
---  
-Joshua Crofts <crofts@kernel.org>
-
+> --
+> Thanks,
+> Sasha
