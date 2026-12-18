@@ -1,75 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601282;
-	b=VAGX/I5lj4UUdI1KwhE3/eEkqNEjE77kRHnhyUv7R1fkWiWI81dd7wh2aGVzqd18U/S1
-	 BPk5tmV/p8K4AvB9lCh8ncpOSgF7j6zpa4HwLVDusAOubl6RTlBcAqqmu4P5fN8ehl1yq
-	 IBltLqf3tt1UBie7TXEsHSchaWHvV64j2yT41ewKfWsBGCzBzr4Byjrgn5j6LeCDxxcfd
-	 Yb1WyqvI88rl5no4QavQyTHMpp4O0J85CPG3Jtbu3ldq5cii4utJsw0yk3/z+6nmN6TfW
-	 g9mUH9ry6yI9k1bcaVFYpTjcqBE7SnFgAw4397fBxbjyotz4dwwQwzLAekg4aqlgHlw==
+	t=1797601805;
+	b=qEaMNveEx/pUfzQibxPlQDi7cqkQ7+HQYX3vg0H5d1MfTKQRlJ1NgMJK57WA8Qevneue
+	 48zWyjiIShfDvEB4lsBN7FEzYnzKYADy6ffk9fR4IqR3+DnNLdY4ruxOq19e7hwfxxbcE
+	 1qW8ik5iE3P4hl+4JXy20LssdbhksUepEToz1OcwyNMjeoMWTJr3q+06ee+M7iZwEjJj6
+	 MkhHE5UyF00dUkyZnglo/iPbaigROVwAh5MGLqOdOCf63yr2xnSXJlPjjctu49qj0o8h7
+	 b37QuyLjIb3o06D0URWcWUi0sYoESOxpbnABWR/SEqZUcGiI46uo4lapLD36lmdlrkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601282;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=EjrNenrJLZN/Requijgek6Zu0gjz/tSL30wzr0ukTDU=;
-	b=0Wzym79r6Ga4+J/J9QfXGNitcgsLY54CmH43Y1Us50v0aWgEXddgbtenDip7pkygbzuP
-	 o0TnzX4bXxo9K/XlKOvnW8aoAIvbV7PZ9MkikqFOHvrkxBFOtr2CxVtnfbkEwygLmbNig
-	 vxu4x9b1IZKHiYGexnFDOt77UEPXOzPKqCmiRWp5x4kwAIJLwxqeRkmQXrYU+1V4pheC7
-	 FbXpE/msQSFbHemB8QPDMYvvDJ4vIuYAMTjSWcMNw1At5oilggfvpqlzGcA0hgvFOP4xO
-	 /wnO081BxxBvIPlVuVhpRyQVe14KJh7aQMNJceZDVbArXvIvOwHNz/bqG/+vzhFy5mA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601805;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID;
+	bh=/erMyeTvUzY8qITKPh05uu+N3GukowAIu+VDoMVIUDw=;
+	b=QbGmGx8MiMwn9DGFxrNgo8h9+LAf3SPozxp1JRKYkYg5mRkgTrb7LxnKZYkfUQPxvmLE
+	 aHriDzu/hzxF93e/6e6u8bl9VRpFN1qIRqb+wJ5dKKelTBrfxxLwg45sXoCpQk58Y9MQO
+	 +bZusDbfW33kf+rDFMQ9YcPmgPl9j6KkKfwc68SUwlhb8xglVYjkTFy2eAZre0RIfaKCj
+	 daiQIufwntmfgfDCF4uHvTuS5o5SXnDDdtFdS9UmfjG5nrLSK+Gz48b7lSX+tbid9UymC
+	 S0FpWGkB7Tr6c00JAOCcyvHgWlWqo6f6+nzCXrty6TOsmx+EW/EMaNG0Y6tCa7K+6ag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=FIN6kR65;
-	arc=none smtp.remote-ip=212.227.15.14
-Received: from mout.web.de (mout.web.de [212.227.15.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
+	dkim=pass header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=FDsxGBbp;
+	arc=none smtp.remote-ip=185.136.65.226
+Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F1D606A33B
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:41:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4F1D606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 691E8606A32E
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:50:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 691E8606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=FIN6kR65
-DKIM2-Signature:  i=1; m=1; t=1797601279;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:ps2yPa0Uh8SyQO18LUu2CtnqVkIl
-   6PbFze+v+MJEInUtqzpaXW8UDQL3Bu3ZfA7xiz5g5hxSA/ShLZwgJHikGOVhmGToqFykqrLh2XV
-   ITXJGz7GAuaOr9N0cMly7yap8s1c2azgnHWvlTAlB01X0yTpXhkJdW8EeqM9TPMwmYZacjK5nwE
-   JwsBUUZ28EaBS4OJPA2N8esusFih6ORdxjRSu0Pl2dLbGry+19mUgqewffWOrgZ2c+dK+U+6SyQ
-   ZEhCilPt3JsiIfUZFkdeJrmbGu5nGK1sxoWXkGaoFwSmhw2mnMV/Ky288aaSk8QshT11SQq4zs5
-   Owzd7KxPbJH6WA==;
-Message-Instance:  m=1;
- h=sha256:
-   gYSsFO2NJBi1nZYlov+dCvIDRd7/whkhDkqM/iFoSRA=:
-   aXK7jRImL13p+GF4LZrKtzoV/8r6brcQz7G8CUqqdSY=,
-  sha512:
-   3D7ySlOZsI/mNR+1mrx1Dpm1VfTKx8ytaJ0V1NWhTbpxTBJnn3ipOcPDD+iHHkHZKmPKl+Q7+NhtZf7e/RNoaA==:
-   kPTQuj3cBSQ5Fzdmcql+Ay8ESwpuWOWRm35gSL71m5zGFblGLDTyQWX3PnH0L51XFYI3VXsg5vrX4Bd3c5tQBA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1797601262; x=1798206062; i=markus.elfring@web.de;
-	bh=EjrNenrJLZN/Requijgek6Zu0gjz/tSL30wzr0ukTDU=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=FIN6kR65uyi7/FHSfhkkMWR73x4b1kkXPZQJh/QlDy8BFO8xVpmtrHPhWR3p0gxJ
-	 HPjotQdtbEFpg+uei/e9YZqgxbXvB2Z/fdiitwyEQ4SktRoVHDOP8aYOlWIn8Q6Lx
-	 UHm82q+1mWBNGZiJePUjGWe9KeM/ITNKhufvAn8skwvYfCePO4X47nb7ZwKsdfTlG
-	 frImdVPN9bsTvu4vWp2II5YtgeTx38EeNASs69qn9OyA02UPYAasqRYoASUpJBFca
-	 horSnRs579TE3aNLm2QK4ak5+OlL0QEvjyB5egjeezWGKEggd5yGUhM+w3/qiXK1S
-	 keuEbAigBclG7q24Ag==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb005
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1Mm9VU-1y53Fe122a-00qmX1; Fri, 18
- Dec 2026 14:41:02 +0100
-Message-ID: <1d8125ba-b76f-4961-a499-d6405388dd8d@web.de>
-Date: Fri, 18 Dec 2026 14:41:00 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=alexander.sverdlin@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=FDsxGBbp
+Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 202612181349592258b5595c0002079a
+        for <stable@vger.kernel.org>;
+        Fri, 18 Dec 2026 14:50:00 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
+ d=siemens.com; i=alexander.sverdlin@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=/erMyeTvUzY8qITKPh05uu+N3GukowAIu+VDoMVIUDw=;
+ b=FDsxGBbpeB/OJSkzOTKTdWOvDFlP8E+T95gr0asd2D2YdzfxysuE2BqVsu3MHJecyza16Y
+ RKmPe3bv89BTTQF0RuyczyWJohRwjFjFm+lQonAbC9EMaw57YvqjvTxpvAc4eCgnjA3j8kx7
+ tde+SVWVLoNMlvU5xaI1wJ91GpBCecg3sEIwFPyaCe2J3Cb39kKt3fHZjJWR5d2w3+B13zO0
+ ZDyLScTLunmWpsMe+7Fqdhvja7jr2vRBhedH2IA0/xpEdz0IHW0scSSIbgMYij6PuwIQdIWf
+ BH70mFqc7r0daqW4wqSPW31jC86M1bAmzG0j3fiWqCjShEuz4XuNUB4Q==;
+From: "A. Sverdlin" <alexander.sverdlin@siemens.com>
+To: linux-i2c@vger.kernel.org
+Cc: Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+	Vignesh R <vigneshr@ti.com>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Shubhrajyoti D <shubhrajyoti@ti.com>,
+	Felipe Balbi <balbi@ti.com>,
+	Wolfram Sang <wsa@kernel.org>,
+	Alexander Kochetkov <al.kochet@gmail.com>,
+	linux-omap@vger.kernel.org,
+	Lukas Stockmann <lukas.stockmann@siemens.com>,
+	Antoni Pokusinski <apokusinski01@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 3/5] i2c: omap: Never move more bytes than the message has
+Date: Fri, 18 Dec 2026 14:49:51 +0100
+Message-ID: <20261218134956.2170858-4-alexander.sverdlin@siemens.com>
+In-Reply-To: <20261218134956.2170858-1-alexander.sverdlin@siemens.com>
+References: <20261218134956.2170858-1-alexander.sverdlin@siemens.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -79,153 +77,208 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Jialin Yang <zeshimengxin71453@gmail.com>,
- dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Srinivas Kandagatla <srini@kernel.org>
-Cc: stable@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>,
- Arnd Bergmann <arnd@arndb.de>, Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
- Jianping Li <jianping.li@oss.qualcomm.com>
-References: <20261218-fastrpc-reusable-cma-v2-2-e7a1a8d46eef@gmail.com>
-Subject: Re: [PATCH v2 2/2] misc: fastrpc: release unused remote heap on
- reboot
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261218-fastrpc-reusable-cma-v2-2-e7a1a8d46eef@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:C/XZaQorPrjTIOLtiVa+3Sx16+uuu4pMllitKQUgfcBe7IBMq1+
- yBngTIi8BDkdYm+5FrHtIoal0KXuE/hMT1lLgiSLWoHa9VYI4vf+9q7UKZQLsxpsZxqSIDJ
- RencVT500kr5RwuUTAZdc33TadWuS+f3neuy1Q/vjQJnhdkkuAv8H09rJLfTGLfAJT8oJdf
- c62COK4sXeAf9l7847nng==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:fSxhwIav3fM=;89xeTcIutM9WOUHrFBajQQ3HDvA
- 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
- xZy5ArDuMZB0Mm1yZtOoGDnC
+Content-Transfer-Encoding: 8bit
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-456497:519-21489:flowmailer
 
-=E2=80=A6
-> +++ b/drivers/misc/fastrpc.c
-=E2=80=A6
->  @@ -2676,6 +2688,29 @@ static void fastrpc_release_reserved_mem(struct =
-fastrpc_channel_ctx *cctx,
->  			       DMA_ATTR_NO_KERNEL_MAPPING);
->  }
-> =20
-> +static int fastrpc_reboot_notify(struct notifier_block *nb,
-> +				 unsigned long action, void *data)
-> +{
-=E2=80=A6
-> +	spin_lock_irqsave(&cctx->lock, flags);
-> +	rdev =3D cctx->rpdev ? &cctx->rpdev->dev : NULL;
-> +	spin_unlock_irqrestore(&cctx->lock, flags);
-=E2=80=A6
+From: Alexander Sverdlin <alexander.sverdlin@siemens.com>
 
-Under which circumstances would you become interested to apply a macro cal=
-l
-like =E2=80=9Cscoped_guard(spinlock_irqsave, &cctx->lock)=E2=80=9D?
-https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/spinlock.h#=
-L642-L645
+omap_i2c_receive_data() and omap_i2c_transmit_data() trust the caller's
+byte count and don't look at buf_len. On RDR the remaining buf_len bytes
+are read regardless of how many the FIFO holds. After a disturbance on the
+bus this was observed on AM335x when a 128 byte read timed out:
 
-Regards,
-Markus
+  CON=8402 RAW=0180 (AERR, BF) CNT=001c receiver=1 buf_len=0
+
+The driver had consumed all 128 bytes while the controller still had 28 to
+receive: 28 reads hit the empty FIFO (AERR), and any further RRDY would
+have written past the end of the buffer. On XDR the remaining buf_len bytes
+are written in the same way, truncated to the u8 count, even if the
+controller only takes fewer.
+
+Both were done right once. The FIFO support read the RDR and XDR byte
+counts from BUFSTAT.RXSTAT and TXSTAT on all IPs, until commit 6d9939f65141
+("i2c: omap: split out [XR]DR and [XR]RDY") replaced them with buf_len,
+assuming that buf_len "will always contain the correct amount of data to be
+transferred". Commit ccfc86635667 ("i2c: omap: fix i207 errata handling")
+brought RXSTAT back for the i207 affected OMAP2430/OMAP3 only. The buf_len
+checks in the data movers were dropped by commit dd74548ddece
+("i2c: omap: resize fifos before each message") for the same reason.
+Restoring them was proposed in 2014 [1], but the RFC was never resent. The
+trace above shows that the assumption doesn't hold on AM335x either, which
+is not affected by i207.
+
+- On RDR and XDR, move the number of bytes the controller reports in
+  BUFSTAT.RXSTAT and TXSTAT on all IPs with a FIFO.
+- Stop at the end of the message in both directions. If the controller asks
+  for more, disable its interrupts, which would otherwise keep firing, and
+  fail the message with -EIO after resetting the controller.
+- Don't report success if a message completes with bytes outstanding: in
+  that case the read buffer was not completely filled.
+
+Link: https://lore.kernel.org/all/1417294803-14729-2-git-send-email-al.kochet@gmail.com/ [1]
+Fixes: 6d9939f65141 ("i2c: omap: split out [XR]DR and [XR]RDY")
+Fixes: dd74548ddece ("i2c: omap: resize fifos before each message")
+Cc: stable@vger.kernel.org
+Cc: Alexander Kochetkov <al.kochet@gmail.com>
+Reported-by: Lukas Stockmann <lukas.stockmann@siemens.com>
+Tested-by: Lukas Stockmann <lukas.stockmann@siemens.com>
+Co-developed-by: Lukas Stockmann <lukas.stockmann@siemens.com>
+Signed-off-by: Lukas Stockmann <lukas.stockmann@siemens.com>
+Signed-off-by: Alexander Sverdlin <alexander.sverdlin@siemens.com>
+---
+Changelog:
+v3:
+- reset and fail a message ending short right away, instead of
+  setting cmd_err outside of the IRQ thread
+v2:
+- only transfer BUFSTAT.TXSTAT bytes on XDR
+
+ drivers/i2c/busses/i2c-omap.c | 65 +++++++++++++++++++++++++++--------
+ 1 file changed, 51 insertions(+), 14 deletions(-)
+
+diff --git a/drivers/i2c/busses/i2c-omap.c b/drivers/i2c/busses/i2c-omap.c
+index f7d26c4649969..af186d2b674af 100644
+--- a/drivers/i2c/busses/i2c-omap.c
++++ b/drivers/i2c/busses/i2c-omap.c
+@@ -1037,8 +1037,16 @@ static int omap_i2c_xfer_msg(struct i2c_adapter *adap,
+ 		return -ETIMEDOUT;
+ 	}
+ 
+-	if (likely(!omap->cmd_err))
+-		return 0;
++	if (likely(!omap->cmd_err)) {
++		/* buf_len only counts down in PIO mode */
++		if (likely(use_dma || !omap->buf_len))
++			return 0;
++
++		dev_err(omap->dev, "Transfer ended %zu bytes short\n",
++			omap->buf_len);
++		omap_i2c_reinit(omap, polling);
++		return -EIO;
++	}
+ 
+ 	/* We have an error */
+ 	if (omap->cmd_err & (OMAP_I2C_STAT_ROVR | OMAP_I2C_STAT_XUDF |
+@@ -1297,12 +1305,25 @@ static int errata_omap3_i462(struct omap_i2c_dev *omap)
+ 	return 0;
+ }
+ 
+-static void omap_i2c_receive_data(struct omap_i2c_dev *omap, u8 num_bytes,
+-		bool is_rdr)
++/* The controller wants to move more data than the message has */
++static int omap_i2c_data_mismatch(struct omap_i2c_dev *omap)
++{
++	dev_err(omap->dev, "%s beyond the end of the message\n",
++		omap->receiver ? "Receiving" : "Transmitting");
++	omap_i2c_abort(omap);
++
++	return -EIO;
++}
++
++static int omap_i2c_receive_data(struct omap_i2c_dev *omap, u8 num_bytes,
++				 bool is_rdr)
+ {
+ 	u16		w;
+ 
+ 	while (num_bytes--) {
++		if (!omap->buf_len)
++			return omap_i2c_data_mismatch(omap);
++
+ 		w = omap_i2c_read_reg(omap, OMAP_I2C_DATA_REG);
+ 		*omap->buf++ = w;
+ 		omap->buf_len--;
+@@ -1311,11 +1332,14 @@ static void omap_i2c_receive_data(struct omap_i2c_dev *omap, u8 num_bytes,
+ 		 * Data reg in 2430, omap3 and
+ 		 * omap4 is 8 bit wide
+ 		 */
+-		if (omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) {
++		if ((omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) &&
++		    omap->buf_len) {
+ 			*omap->buf++ = w >> 8;
+ 			omap->buf_len--;
+ 		}
+ 	}
++
++	return 0;
+ }
+ 
+ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
+@@ -1324,6 +1348,9 @@ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
+ 	u16		w;
+ 
+ 	while (num_bytes--) {
++		if (!omap->buf_len)
++			return omap_i2c_data_mismatch(omap);
++
+ 		w = *omap->buf++;
+ 		omap->buf_len--;
+ 
+@@ -1331,7 +1358,8 @@ static int omap_i2c_transmit_data(struct omap_i2c_dev *omap, u8 num_bytes,
+ 		 * Data reg in 2430, omap3 and
+ 		 * omap4 is 8 bit wide
+ 		 */
+-		if (omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) {
++		if ((omap->flags & OMAP_I2C_FLAG_16BIT_DATA_REG) &&
++		    omap->buf_len) {
+ 			w |= *omap->buf++ << 8;
+ 			omap->buf_len--;
+ 		}
+@@ -1440,28 +1468,35 @@ static int omap_i2c_xfer_data(struct omap_i2c_dev *omap)
+ 
+ 		if (stat & OMAP_I2C_STAT_RDR) {
+ 			u8 num_bytes = 1;
++			int ret;
+ 
+-			if (omap->fifo_size)
+-				num_bytes = omap->buf_len;
+-
+-			if (omap->errata & I2C_OMAP_ERRATA_I207) {
++			if (omap->errata & I2C_OMAP_ERRATA_I207)
+ 				i2c_omap_errata_i207(omap, stat);
++
++			/* Drain what is in the FIFO, not what we expect */
++			if (omap->fifo_size)
+ 				num_bytes = (omap_i2c_read_reg(omap,
+ 					OMAP_I2C_BUFSTAT_REG) >> 8) & 0x3F;
+-			}
+ 
+-			omap_i2c_receive_data(omap, num_bytes, true);
++			ret = omap_i2c_receive_data(omap, num_bytes, true);
++			if (ret < 0)
++				break;
++
+ 			omap_i2c_ack_stat(omap, OMAP_I2C_STAT_RDR);
+ 			continue;
+ 		}
+ 
+ 		if (stat & OMAP_I2C_STAT_RRDY) {
+ 			u8 num_bytes = 1;
++			int ret;
+ 
+ 			if (omap->threshold)
+ 				num_bytes = omap->threshold;
+ 
+-			omap_i2c_receive_data(omap, num_bytes, false);
++			ret = omap_i2c_receive_data(omap, num_bytes, false);
++			if (ret < 0)
++				break;
++
+ 			omap_i2c_ack_stat(omap, OMAP_I2C_STAT_RRDY);
+ 			continue;
+ 		}
+@@ -1470,8 +1505,10 @@ static int omap_i2c_xfer_data(struct omap_i2c_dev *omap)
+ 			u8 num_bytes = 1;
+ 			int ret;
+ 
++			/* Fill in what the FIFO asks for, not what we have */
+ 			if (omap->fifo_size)
+-				num_bytes = omap->buf_len;
++				num_bytes = omap_i2c_read_reg(omap,
++							      OMAP_I2C_BUFSTAT_REG) & 0x3F;
+ 
+ 			ret = omap_i2c_transmit_data(omap, num_bytes, true);
+ 			if (ret < 0)
+-- 
+2.56.1
+
