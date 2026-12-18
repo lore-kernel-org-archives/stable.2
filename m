@@ -1,65 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.27.2.202
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797626302;
-	b=1xMxpbZEuumuJq48vGwl0kX/VDRIjhqJWGMqR/SPYF4QHdHlvfirCvliSr1IFc0WOyBd
-	 dZCWSrrWfVeeePcgZs5HCs3mo37moh0UfISEygopWu7dCpCDu+eOZYc8f5BU27Wg9AM/o
-	 JUdSTT2nZHvxX/i6BNcambvp8xGEbzpihRw/colI2jux18q62ehcK6XssnklJgJYwA0qL
-	 CPWbinPo26GSA9oP4x8TF+Aj9lO8Tc3rlQOXudneL247S0CxU74dHd00tdF99mhpiIgjz
-	 QQov0nBHwCw5rYUD1TuNHbL+SXw57CpPv8No7kugoPN3NZc6K3GlELPKy7LQB2DxH0w==
+	t=1797626640;
+	b=SjdWi6dS5S7MLu1bqCpV5uEy9CsnaY4DpUCHt8YfxsS3rv/yKnSqJ1D66T768Jy6+Zjq
+	 eOfaRhIGukAeRJje4GKWqvlZRf1JvAW0mdVDQSl0nai31buu1E2Oa2w7VOmLSSnyJymEj
+	 0l4X3fKGwqUEBIq6zays5jISP7hObw0kpm39W/HSuI0H8SDVPPQYkSPbYWUdohB7Xj5gu
+	 brT/sjrXXrErPc0FbV2pBZ+kBm4bJyHConCm/M3/KWuVdpnXqXQZXfV5Tg20ynEEjBMxa
+	 2EbM4ioHAPWwvVXcWxreICd6Kf3QUFQkzPyLXNRWcxoeBVbi2cgxLHy9Lf7+VhvsaDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797626302;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:Content-Type:Content-Transfer-Encoding:User-Agent:
-	 MIME-Version:X-TUG-Backscatter-control:X-Spam-Scanner:
-	 X-Spam-Score-relay:X-Scanned-By;
-	bh=fA/GC+pZHv6Kf3FFy1mXpuyaMKKcNX1IWiYeg4TnIPY=;
-	b=15n8pWgAMv2H2YiE0xNggk6OIzlI+e2y1yh/5u7RkC4zjL6gQlJJjuNb5W7qBQLFyB4A
-	 HamXUDSu3itWeD6qu2gJLtjhkqcduY355px86rbUGJPNsuYSqVTq3e1EiPvA7K4BbMlyH
-	 4qLcC5A1+t+9TIr7b0IjFfbaGhPPBOU4+oFaovAIAIaYeOvnTGRy9KNhQ7XFXgmzRHOiU
-	 6pq5PwrnF1EZjszM0v9hy36NCCPVvnCYasX2WcBHxPe4NTNvG81plokY8B3y8oYQ1sfTc
-	 +/yQHYTeY03t+esgS9w0Hw1BMLREKJ/7D160sqMMWYwQcUH+Tj8O5z4L5DXDb0c5nOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797626640;
+	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
+	bh=2vvVRBqJiQUgWtHxmsNGHDPbmNozZx1urtmTa0TEVd8=;
+	b=fiO742scBavO1+BKNVKx8O3vaxrreo9ObJ1K3ieKj0fdrM/dm6FSdKmax/SMB27W0Oe0
+	 uEETddjA6Jy4JfLnHw5OdrpokomxjyOqtqxhAsCan0wpMzB381OmkBT9w3H487cjSC6le
+	 TPPGeMCsCb4+pEPl2ga25nFT9Rq+pD76v2ROMk5jwNnJ5KBgL64Mr8NkEypB3/VMO2LnN
+	 W6OIQFUUo1+RoXHOATAoNPW1AR+cCbKC9yim6dNuIX2/rm6nLrs+unOrMBs0aQdBMccMV
+	 LCxwEzTkD4S9gUOLA6Iiet3t8bO9VDWwJzGkxoX+5FSFqWUZ9PelLoAhGm7FZ9zXueQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tugraz.at;
-	spf=pass smtp.mailfrom=tugraz.at;
-	dkim=pass header.d=tugraz.at header.i=@tugraz.at header.a=rsa-sha256 header.s=mailrelay header.b=rAjoaaEF;
-	arc=none smtp.remote-ip=129.27.2.202
-Received: from mailrelay.tugraz.at (mailrelay.tugraz.at [129.27.2.202])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZGJiuDxo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32394606A32E;
-	Fri, 18 Dec 2026 20:38:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32394606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tugraz.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tugraz.at
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5FA8606A6B2;
+	Fri, 18 Dec 2026 20:44:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=tugraz.at header.i=@tugraz.at header.a=rsa-sha256 header.s=mailrelay header.b=rAjoaaEF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tugraz.at;
-	s=mailrelay; t=1797626284;
-	bh=fA/GC+pZHv6Kf3FFy1mXpuyaMKKcNX1IWiYeg4TnIPY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To;
-	b=rAjoaaEFmUCn4f4LbeYBlWLDh1VjiQGh1kXLJ7oSgkhkbN1B59SaLEbo6FIFOI1MB
-	 DTs730nm/9Zy8cpthEA6oztpXSSVUudeNxOZHRKNeJkDLOBRfHTz0kMBkRE24ZIILP
-	 K2YV6u6N4Gm1752FCEaCH1kKYDZ86sZOrYTv013E=
-Received: from vra-169-79.tugraz.at (vra-169-79.tugraz.at [129.27.169.79])
-	by mailrelay.tugraz.at (Postfix) with ESMTPSA id 4jrfc96qxTz9s0w;
-	Fri, 18 Dec 2026 21:38:01 +0100 (CET)
-Message-ID: <a7b0cb335148166be02ca2624f758817d8ed08b2.camel@tugraz.at>
-Subject: Re: [PATCH v3] sched/topology: Avoid unsequenced accesses to
- jiffies in sd_init()
-From: Martin Uecker <uecker@tugraz.at>
-To: peterz@infradead.org
-Cc: bsegall@google.com, dietmar.eggemann@arm.com, juri.lelli@redhat.com, 
-	justinstitt@google.com, kprateek.nayak@amd.com,
- linux-kernel@vger.kernel.org, 	llvm@lists.linux.dev, mgorman@suse.de,
- mingo@redhat.com, morbo@google.com, 	nathan@kernel.org,
- ndesaulniers@google.com, rostedt@goodmis.org, 	stable@vger.kernel.org,
- vincent.guittot@linaro.org, vschneid@redhat.com
-Date: Fri, 18 Dec 2026 21:38:01 +0100
-In-Reply-To: <20261126115032.GE49833@noisy.programming.kicks-ass.net>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=ZGJiuDxo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5FD1E1F00AE8;
+	Fri, 18 Dec 2026 20:44:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797626640;
+	bh=2vvVRBqJiQUgWtHxmsNGHDPbmNozZx1urtmTa0TEVd8=;
+	h=Date:To:From:Subject;
+	b=ZGJiuDxoLy+UChyrZb7WJw463JJ6QqQqjJ24bza2Fdyx2WLle3ZTXd0JT5DmGbpwa
+	 Ky3wBWDkqJK7ggtIq7i20A1b/dhOxHnioDSJPL7ILPm256qCKMzlgDaMA38gNKDR+r
+	 AfrA18J3/O+08wpAA/AwUNUcWaMlkwPDAAJGCrWA=
+Date: Fri, 18 Dec 2026 12:43:59 -0800
+To: mm-commits@vger.kernel.org,x-professor@outlook.com,stable@vger.kernel.org,
+	manfred@colorfullife.com,legion@kernel.org,inanna@recursion.wtf,
+	ebiederm@xmission.com,dave@stgolabs.net,akpm@linux-foundation.org
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: + ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch added to mm-nonmm-unstable branch
+Message-Id: <20261218204400.5FD1E1F00AE8@smtp.kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,134 +50,178 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-TUG-Backscatter-control: G/VXY7/6zeyuAY/PU2/0qw
-X-Spam-Scanner: SpamAssassin 3.003001 
-X-Spam-Score-relay: 0.0
-X-Scanned-By: MIMEDefang 2.74 on 129.27.10.116
 
 
-Hi Peter,
+The patch titled
+     Subject: ipc/sem: scan a raised semaphore's waiters once per semop()
+has been added to the -mm mm-nonmm-unstable branch.  Its filename is
+     ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
 
-because I happened to see this mentioned somewhere else, some clarification=
-s
-about the C standard.
+This patch will shortly appear at
+     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
 
->=20
-> On Wed, Nov 25, 2026 at 01:03:11PM -0700, Nathan Chancellor wrote:
-> > On Wed, Nov 25, 2026 at 11:32:31AM -0800, Nick Desaulniers wrote:
-> > > On Wed, Nov 25, 2026 at 1:46=E2=80=AFAM Peter Zijlstra <peterz@infrad=
-ead.org> wrote:
-> > > >
-> > > > On Wed, Nov 25, 2026 at 12:23:35AM -0700, Nathan Chancellor wrote:
-> > > > > Clang's warning is ultimately pointing out that jiffies may have =
-two
-> > > > > separate values in this initializer because it is volatile and ac=
-cessed
-> > > > > twice and the order of these accesses is not specified. This coul=
-d
-> > > > > result in unexpected or inconsistent behavior depending on the co=
-de
-> > > > > author's intent and whether they realized the variable was volati=
-le or
-> > > > > not.
-> > > > >
-> > > > > As two separate accesses is not necessary here, add a local varia=
-ble to
-> > > > > hold the value of jiffies before the designated initializer so th=
-at a
-> > > > > consistent value is used for initializing both members, clearing =
-up the
-> > > > > warning.
-> > > >
-> > > > None of this tells me why we should not just disable that warning a=
-nd
-> > > > get on with life.
-> >=20
-> > See below, I believe this warning has general value (but maybe not
-> > here).
->=20
-> Yeah, not here.
+This patch will later appear in the mm-nonmm-unstable branch at
+    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
 
-The Clang warning has a misleading name: It implies the behavior
-is UB because the access is unsequenced while this is not the case
-for initializers.  For initializers, they are indeterminately sequenced
-which means one is sequenced after the other but the order is not specified
-(also bad not as bad as UB).=20
+Before you just go and hit "reply", please:
+   a) Consider who else should be cc'ed
+   b) Prefer to cc a suitable mailing list as well
+   c) Ideally: find the original patch on the mailing list and do a
+      reply-to-all to that, adding suitable additional cc's
 
->=20
-> > > I think the warning has value generally across the tree, even if this
-> > > particular single instance "isn't a bug, per se."
-> >=20
-> > Hard agree. Just because this particular instance is not a bug does not
-> > mean future instances won't be. We pay a small cost to silence the
-> > initial instances then we get to see what it flags in the future. If it
-> > turns out there are never bugs, we can just turn the warning off
-> > globally (we've done it before) but I'd rather have hard evidence of
-> > that first; to me, these initial instances don't count. No maintainer
-> > has objected to the other patches I have sent for the other instances o=
-f
-> > this warning and there were not all that many for how much code the
-> > kernel has.
->=20
-> I just don't understand any of this. Perhaps I'm being super dense, but
-> calling this UB is utterly stupid IMO. It is trivial to define what
-> should happen here and make the compiler do it, although perhaps it is
-> not what people expect -- but at that point you can have a warning about
-> performance, rather than it being UB.
+*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
 
-I agree. Also I would say most in the C committee nowadays agree
-with this. There is quite some effort to remove UB from the standard
-and in particular some effort to remove the UB related to sequencing.
+The -mm tree is included into linux-next via various
+branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+and is updated there most days
 
-Compilers could help by just ordering these accesses left-to-right
-and documenting that they do this.  (Function arguments are evaluated
-right-to-left on some compilers though, so this will probably remain
-implementation-defined)
+------------------------------------------------------
+From: Andrew Morton <akpm@linux-foundation.org>
+Subject: ipc/sem: scan a raised semaphore's waiters once per semop()
+Date: Thu, 17 Dec 2026 14:40:00 -0800
 
-> Most all of this is me being distrustful towards the C committee about
-> volatile; they hate it while we live by it.
+A user can make one semop() call hold a semaphore set's lock, with
+preemption disabled, for many seconds.  With 2000 tasks sleeping on one
+semaphore, a semop() of 100000 operations on that semaphore (a 600kB
+array) spent 12.2 seconds in update_queue() on a 64-CPU x86_64 KVM guest.
+A task doing semop() on another semaphore of the same set was held up for
+the same 12.2 seconds.  With this patch that semop() takes 1.3ms.  In a
+slower emulated guest, 300000 operations ran for 59 seconds and the
+kernel reported
 
-The importance of volatile is well understood in the C committee.
-(It is the C++ committee that seemed to hate volatile.)
+	watchdog: BUG: soft lockup - CPU#2 stuck for 26s! [semtest:67]
 
-> But I really don't see the difference between two jiffie reads in an
-> initializer vs two jiffie reads in random code. Its just two reads that
-> cannot be fused, big deal.
->=20
-> So they're making a big deal out of the unsequenced thing; but at the
-> same time they're eroding actual sequence points; I mean WTF ?!
->=20
-> So function calls used to be a sequence point; but then they allowed
-> auto inlining (without the use of the inline keyword), and guess what?
-> An inlined function is explicitly not a sequence point.
+The user has to be root in a user namespace which owns an IPC namespace.
+Where unprivileged user namespaces are allowed, any local user gets that
+with "unshare -Ur -i", and rootless container tools set things up the same
+way.  Ubuntu's default AppArmor policy lets only selected programs create
+user namespaces, so there it takes one of those programs.
 
-From the C standard's point of view, inlining=C2=A0has no impact on
-sequence points. There is still a sequence point before the call.
+After a semop() which changed the set, do_smart_update() calls
+update_queue() for each operation which raised a semaphore, and
+update_queue() walks all the tasks which sleep on that semaphore.  If many
+operations name the same semaphore, only the first walk can wake anything:
+the tasks on a semaphore's own queue wait to decrement that semaphore and
+nothing else, so nothing raises it in between.  With N such operations and
+W sleepers that is N * W calls to perform_atomic_semop() under sem_lock().
 
->=20
-> So they cannot be both concerned about sequence *and* erode sequence.
->=20
-> All of this just sounds like a whole pile of wankery without actual
-> merit.
+N is limited by SEMOPM in kernel.sem, 500 by default.  But since
+commit 50ec499b9a43 ("sysctl: allow change system v ipc sysctls inside
+ipc namespace") the owner of an IPC namespace can raise SEMOPM as far as
+INT_MAX.
 
-> Also; the purported justification of UB has always been room for
-> optimization, but volatile is the anti-thesis of that, it explicitly
-> does not allow optimization. Marking something with volatile as UB is
-> just batshit.
+Mark a semaphore when do_smart_update() has scanned its queue, skip it for
+the rest of that semop() and clear the marks afterwards.  The mark fits a
+hole in struct sem, which stays at 64 bytes on x86_64.  Like semval, it is
+only touched under the semaphore's lock or the array lock.
 
-I agree, there is nothing specific about volatile that would make
-this UB=C2=A0though.  And all this sequence-point related UB will hopefully
-be removed in C29. =C2=A0
+The cost is the second loop, which clears the marks: a large semop() on
+distinct semaphores, which never rescanned anything, is 5 to 12% slower,
+about 1ns per operation.  Small semop() calls are unaffected.
 
-(BTW: Removing UB from the C standard is rather painful work done by
-volunteers,=C2=A0 and any help would be much appreciated.)
+perform_atomic_semop() and do_smart_wakeup_zero() still look at each
+operation with the lock held, so the hold time remains linear in SEMOPM.
 
->=20
-> I mean, I suppose I can apply the patch, but I'm not buying any of it.
-> This is not an improvement, it actively makes clang worse!
+Fixes: 50ec499b9a43 ("sysctl: allow change system v ipc sysctls inside ipc namespace")
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Reported-by: Inanna Malick <inanna@recursion.wtf>
+Reviewed-by: Inanna Malick <inanna@recursion.wtf>
+Tested-by: Inanna Malick <inanna@recursion.wtf>
+Cc: Alexey Gladkov <legion@kernel.org>
+Cc: Davidlohr Bueso <dave@stgolabs.net>
+Cc: Eric W. Biederman <ebiederm@xmission.com>
+Cc: Manfred Spraul <manfred@colorfullife.com>
+Cc: Yingjie Wang <x-professor@outlook.com>
+Cc: <stable@vger.kernel.org>
+---
+Tested on a 64-CPU x86_64 KVM guest, CPUs pinned, host governor
+"performance".  Before and after, one .config.  Median (range):
 
+                                     before                after
+  semop() of nsops ops alternately +1 and -1 on one semaphore
+  with W sleepers, ms per semop():
+    W=1000 nsops=10000         198 (183-203)        0.19 (0.19-0.23)
+    W=2000 nsops=100000      12199 (11719-12462)    1.3 (1.1-1.4)
+  semop() of nsops raises then lowers on distinct semaphores of a
+  set of nsems, no sleepers, us per semop():
+    nsems=32000 nsops=64      0.76 (0.74-0.79)     0.80 (0.79-0.84)
+    nsems=32000 nsops=600     5.49 (5.41-5.54)     6.09 (5.90-6.13)
+    nsems=32000 nsops=32000    279 (278-280)        312 (310-313)
+    nsems=64 nsops=64         0.74 (0.74-0.75)     0.78 (0.78-0.80)
+  stress-ng --sem-sysv 64, ops/s:
+                             39371 (39305-39775)  39313 (39103-39702)
 
-Martin
+A task doing semop() on another semaphore of the set waited as long as
+the large semop() took.  Cycle counts follow the times.
 
+Wakeups, on a KASAN, lockdep and slab_debug kernel, checked against a
+model of the SysV rules (who wakes, who stays asleep, final values,
+GETNCNT and GETZCNT, EIDRM at IPC_RMID): 13 fixed cases (up to 3000
+operations on one semaphore with 24 sleepers, raises first or last, 600
+distinct semaphores with duplicates, wait-for-zero sleepers, a semop()
+failing at its last operation with EAGAIN, ERANGE and EFBIG, SEM_UNDO
+exits, SETVAL, SETALL, a large semop() which sleeps) and 1200 random ones,
+all correct.  60 seconds of 256 tasks mixing large semop() with SETVAL,
+SETALL, IPC_RMID, undo exits and timed sleepers: no warning.
+
+ ipc/sem.c |   12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+--- a/ipc/sem.c~ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop
++++ a/ipc/sem.c
+@@ -103,6 +103,7 @@ struct sem {
+ 	 */
+ 	struct pid *sempid;
+ 	spinlock_t	lock;	/* spinlock for fine-grained semtimedop */
++	bool		scanned; /* do_smart_update() did update_queue() */
+ 	struct list_head pending_alter; /* pending single-sop operations */
+ 					/* that alter the semaphore */
+ 	struct list_head pending_const; /* pending single-sop operations */
+@@ -1073,13 +1074,22 @@ static void do_smart_update(struct sem_a
+ 			 *   semaphore ops won't be able to run: If the
+ 			 *   previous value was too small, then the new
+ 			 *   value will be too small, too.
++			 *
++			 * Scan each of them once, however many operations
++			 * name it: a rescan cannot wake anyone, and it
++			 * walks all the sleepers with the array locked.
+ 			 */
+ 			for (i = 0; i < nsops; i++) {
+-				if (sops[i].sem_op > 0) {
++				struct sem *sem = &sma->sems[sops[i].sem_num];
++
++				if (sops[i].sem_op > 0 && !sem->scanned) {
++					sem->scanned = true;
+ 					otime |= update_queue(sma,
+ 							      sops[i].sem_num, wake_q);
+ 				}
+ 			}
++			for (i = 0; i < nsops; i++)
++				sma->sems[sops[i].sem_num].scanned = false;
+ 		}
+ 	}
+ 	if (otime)
+_
+
+Patches currently in -mm which might be from akpm@linux-foundation.org are
+
+userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
+userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
+userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch
+userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch
+selftests-mm-test-uffdio_zeropage-on-a-uffd-wp-marker.patch
+lib-test_xarray-fix-lockdep-splat-in-check_xa_root_offset.patch
+mm-kasan-dont-ignore-allocation-failures-when-adding-the-zero-shadow.patch
+mm-huge_memory-dont-try-order-1-splits-of-anonymous-folios-from-debugfs.patch
+mm-huge_memory-dont-try-unsupported-splits-of-swap-cache-folios-from-debugfs.patch
+mm-ksm-keep-a-full-migrated-ksm-folios-rmap_items-on-its-stable-node.patch
+mm-ksm-keep-a-migrated-ksm-folios-rmap_items-when-the-chain-allocation-fails.patch
+lib-test_hmm-dont-call-memremap_pages-under-mmap_lock.patch
+lib-test_hmm-take-migration_lock-when-evicting-device-pages-on-close.patch
+lib-test_hmm-fix-null-dereference-when-a-thp-migration-runs-out-of-device-pages.patch
+selftests-mm-dont-hardcode-mnt-huge-in-hugetlb-cgroup-tests-fix.patch
+afs-do-not-put-error-pointer-after-address-lookup-failure.patch
+ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
+loongarch-avoid-elf32-relocation-overflow-in-debug-builds.patch
+drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
 
