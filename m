@@ -1,96 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797573158;
-	b=N1paBBDlWW/cEng1mQaHy/QojPCcvycxPWg4w/h8n1nEKYGoSv13hIHr+qJ5NRm1xmpC
-	 VLwtcusGJ4rUdH/FTItFqIM64jSZ4zIpD7OTIFnRdRiJUeezFGpLPxZtlmqyCExomgFJS
-	 5nzFAhjB2WLJ6fLRyzZq70jbARXammKvKziURbClYO2l6wzPWi5XihpcYxd8KsJ+i0dU+
-	 VCbFeapiQPy2Vw82zgnXwJJId8+dArJgCmNYxVOE6sNDHPkBCpGriNufTuo45Od5AbeZ1
-	 xVt77krSfA206rLNhtqphTSQgO9Io8eMTygmnrf5Kebj+Jwq2ywZU9DgnjQ+X1RTBmA==
+	t=1797573453;
+	b=eNgquJckDulocrUD0OHxzVw4Tt38+Zrm/Gsh8gF3jKxP9uM+zhF2TpV8YrVcryBfaXUj
+	 Pnyfnge0QA4HebLYntJFZyeb8aXXePmjVU8wb4KxhBotySoHOL1pUb+dGLCuvYyEhGuf+
+	 gKH6ehQw0nOY/y0Yx7+E2uuFVezwdKT0Ngziai5JggI+8UfEnPHu7iswFZcLh04uxMuI0
+	 p39J+WEl/yvyIQaMvYTnNE9t99YQZlE7jYplevZpo/Tq6a0JwbGGRwjj4SetywbSJz3dR
+	 5xLnuDUjES2sa32CAHT3n1rppGuKM0jwuW3CFDAhhM440tfVnPPJyrwYlDu3/JDpzSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797573158;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797573453;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KdixTgQfE469eufLVcjgDMk1MO2RoPzA3BuLu5sG00M=;
-	b=huxVVU8WtQ1mwvxYj1H5Ub9E3VbFERxC2z19NMdONGDPPpoaux6QMeqk6yGS8FQp2uAC
-	 AZ59w5bI8ol0fMRCmIox04vY7IX/tRbj9NHRHTvlKKRRpF0rkyN2VMcjihmUoCyzuBY6D
-	 WDwn9ssQvOiImG2bXLYyrQExRTAVPhPa57YlCjn/udo34Das8+0pCxzy8gE1MxxcJF01p
-	 g1LW8p344+YvSLTnlEYJkwJG2YZ0xhpNokeYoGxQzsC8el1nKTFvyfX11+YJhsCDrd1Yq
-	 SxHgXrDN/pGggOCbdnoi4kVPeZxYMn15CJt19UdO6sT6FVNuEK+LN5fVMzbXZQ3vz0A==
+	bh=bf+2kaKjLTtkT5L2qMSdl6xuoJimCtwdbMvgfI3wDwI=;
+	b=KS0nH83O5Ix5Fzyz+wLpOGwfdNkHYJrJNGIEPpk7Ri+1ngApaLQty1aaiIypolNL/fLw
+	 axS8GegxAaKsau/k9od/6F/5dkmqrxDMZ6xm3YF3fN3Y6i5B+DcF/rxGOqiPXk/CWGj7a
+	 5AXFmDPn+7DMMxTkl8vT1Vey/CIx3bVprQyjTFo6hDowZhhCWH9NSSi06wGLABMTLg331
+	 6bIVtTUi8duHiSxkDbuZO1ooTrMDco/jcQUXBh0wZ4Ks5X23hJr37SwUHGBEiD7HjAZm2
+	 rfxxM64EbRWZmbqczuzV3Ri4T6bMgT+PLU3Py7xyK7CGlwkYxnx22N+/CWEHqHGNxKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ghvSKstt;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eq21gOQR;
+	arc=none smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D2D606A32C
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 05:52:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2D2D606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3ABD606A32F
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 05:57:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3ABD606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ghvSKstt
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b413997581so811765a91.2
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 21:52:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eq21gOQR
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1937876c88.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 21:57:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797573157; x=1798177957; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797573451; x=1798178251; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KdixTgQfE469eufLVcjgDMk1MO2RoPzA3BuLu5sG00M=;
-        b=ghvSKsttU2PZRFp0dK8EyBXUtOvpRBgZIvUJ1BIEp4xffUE8a9wKMETZlIfRoDOlCT
-         WTJMZSnicq6lvjFNgWaf9JnQwbMaqaQaV0/+5xR0NyCkp9jxvio6bczgxopYwxoZm+xg
-         BeKxdfJq4YYY3EWx4MVF4FvDlrcRSGTjHubt7YnnbBd6Re+dB/iAFsJKXTvOkUlZOQyZ
-         YQhObOsUhrOWdgP9ZIFY4dpbtfZFsEJSh6vpc7Rdf4dlQrzH40dwRMwFxEyglZL0x2AN
-         dOF96fsty8X0mOYSbnKDvmMaRbGa9jgRquviZRhCCdc5Dt2EQK4jDpICTGr3EWouL3CV
-         aL4A==
+        bh=bf+2kaKjLTtkT5L2qMSdl6xuoJimCtwdbMvgfI3wDwI=;
+        b=eq21gOQRDr5hELBPGYTbMTgKauJ9O7jpAML7J+wsXPfcyLfP73cxuW7kA/valrkdCt
+         BAkTR4uScbZu+pjGKHYpGcrhkXzRUixqku9XVzczXx2OZcbrzfxN8SjKSfvLRl59ABa/
+         V/iOM+jEWusLam9b8jrJ1DC/FixGPsfg2FDpo/b8Nrl1YSfPEk8p+cYbYEcHbCLVkPYW
+         DWfVjn/FNCfW9fJKU2KqipWhuD6axNI9N5Rx21u4LYxq/uUU0sUfXsnldxu+7FnsasxX
+         QTwzmQCyo+8AMQPWhZxTdEtxVeeqRfcIkIETu2CL2bjDyXG0XxCdpdO/mNDWre+ZlUiz
+         ZD8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797573157; x=1798177957;
+        d=1e100.net; s=20260707; t=1797573451; x=1798178251;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KdixTgQfE469eufLVcjgDMk1MO2RoPzA3BuLu5sG00M=;
-        b=eVxpN4Z4fEiQBJ3dwS4+v7Dt/dOd+XB843ioFR7sYoYk0sh/c6EWccF+mAWbuR3JTs
-         UK10Ys/new80KKO2y0G54ktKgObfrm5DQXo7W7KGDE2zGfaeEMoZOi8cU+xe67yllkFq
-         v1axKCUaf6sezYoSzA2m3cBYpvyDmCw6wEuK5K74M0ynOhSb96e8OTOpGxf1XlzA579G
-         82M6Y/V/QeBNt687WNl/M/POuoiAEaZLwlM9ygdxDf7R7lSPD/T8O+H1oJthP8l5e9b4
-         qcY/dsGfuI9ISZEm2WJfbYF3KGNty31zP38sL8r4RncaApC+2+/ydHYPoz4QHYMatZZy
-         uoyg==
-X-Forwarded-Encrypted: i=1; AL+hErHUuspxFZwf59O/9X2iWdmedrxE82RRhlG0Z3y1VYp3v2sPMzEi2C/pG59v9FASCAlJCOcPo8o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGAjzcJ3Hp9rAFKIRED1nd8vONi2uEpkavQlgDI3U9X1COZOUDU
-	Q43QjTrR1jfOFPHxhhLEHRVdU9mx3m3f45CkOfBjaYwsf2w2Y4aqb5Vy
-X-Gm-Gg: AZFdTZd6eqWLLGqEEl56rT+lGEesqAy2/6Lp7r0EICO26jZVxKPRyxkNSmUPpaCgNA3
-	IzrtUzq7+XWaa7GDbinfxO8TicusztyGb27XApIk8NxIbwD228yx5bBHQN0fpHkI82bdWl3BApN
-	MOPa2lgb0FHWkYUXUwBidN07bRUjfVrf0QXMBcp/mR5rH8y3R/rGj45/bSriK7VXdmWFZyiLCWm
-	plVFb6DqgzEFIlloZwcqdyGu9FhOgDky+5CjRIvoELeHcDN4iucA6LW8ib7yqoL6swagCBd0A2G
-	I67PZns2FLDnSvaRHiYv5AJkT7DjF6SlWH+FU09Sh8S1rMovkU1H5LfohW2c9MDs8kX2tNjWN66
-	PpTb0s/mQ6EscRBJuzWx0kZiO+NSjorADULV97HBSh8pX4b9dcmOAWovItekTR8AB93YMkWnuec
-	aD66YIqz5nfgEpjyhQ6UW8IgmIzr0iL6xzOVWdJ6+buk+TF372DHguQZ/6y2CM264KRakb7K4+3
-	ke6DtEWLsDItK+jycI1bt+yhAoH1a36FIR+CsrzkXMvaRm179398K7G8wSm2LojDE3mXCfJ+HF/
-	DpBF2W8KlXaDwzfzZlu3LjI0AjUWLxTDLrhfVz0AVfo+RLiXcRxIpKCEXeU=
-X-Received: by 2002:a17:90b:4490:b0:3a4:ca46:840f with SMTP id 98e67ed59e1d1-3b9701cd593mr3187467a91.8.1797573156689;
-        Thu, 17 Dec 2026 21:52:36 -0800 (PST)
+        bh=bf+2kaKjLTtkT5L2qMSdl6xuoJimCtwdbMvgfI3wDwI=;
+        b=MRzMdDXt2Mxyy5Ggk/qrTcVI6WTbRp4aBxmLg/vAqo3LqxAQy7rPQtxaTTpWHtwuzs
+         BQfvRrjT79+oEQxjP78aBee8zRnM5wArIebLMUd+DLqTfEcKFOqXox4j0eM57cOycnjy
+         fAcoEpkd5KIIW+yj9RoTmERuxaM1/+1G5YjrHiGvUuxqUzowKaGD/g059g/lqCuuaCh3
+         3IdZLO633JBXE6KMPTRfh0KzPTadKOk/EKV2fyuyOzPMpozW0xa0zXmPfvpeMFL8twZt
+         W81qfgJrvZhWQ7a1R+k6A6cja59u2yl2IssUSUcWJusKKJ6H5YbEL9S32NVH6+/ryiqB
+         SLWw==
+X-Forwarded-Encrypted: i=1; AL+hErHgbF28P1udXzmZLBnAVeMlRC0fJxRepnZ6oMz5kbmR3BalEX4DZtn8jjIx2JEi1uy6u5cBXLs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDAMjlse1V6hhFrluaCL4D/3NdrwbfCKW3u5SABimb5f3GLl2l
+	5yqd4n+JURjrKqXOvqtz9GRiakDDfRLJq7hybN3JbCSoel4RwyLsoJgPI1JInSTlPy0=
+X-Gm-Gg: AZFdTZclyYOjBSBHRKW1XbyZH4gfHYcR23wifmX91ojHTc7g0x/hxlYLGpzdAssYZj2
+	gSlnKknJzm6mZ1W/Pt+1BvpY7Y6ASOadq01NA033m8j/irGwlb/DA271pUc0dp9BLAF/pNY1ym7
+	zdJaEXEQLicYYAoB4xeTYffhb5kGjBD8OAfXJRq9uyR2xHG6ARajheL1o0W8/EVubGgJvGlsZl/
+	I11tG+2uFjOGaMitoFdb15jmovX5u7J3HZgfOvct/G0QtmoY5HQwJk0L+vzSWwL1RwJblr4GRX+
+	/V/8LV7Re7AE0ai/N69987vSmb5xb6uvSisMYiA4idOBefpFBt8x0PyWJTL+GV6fYQ6jncImAhq
+	AMYHbhkqfd4xz7JWYlV7XiYFDFBNHPNbN/eTRiap12XKa8h1/I5DJnJW5odmgWG9R4+C6PTkzQo
+	lzQQwyzZOTGURvLq42wlkITuX+w678rvjzgVswUo3gE0SIoqD84SI+R7Tt+gt2ANLpksVjbMktZ
+	pOCqKiaQhK3vN7s2OvAEQh2ZOWnm/HvWxPchj43S1CvfQGk0lltU616YNzB8c5W3LTGavtlx8ww
+	obftsEh8IZGKwWENZzfJnnOO70PXgH6Nn+BURJ9qu5h6Iak7SrnZrrKS1/0=
+X-Received: by 2002:a05:7300:d4c3:b0:389:a992:beeb with SMTP id 5a478bee46e88-38a725c2023mr5560746eec.14.1797573450956;
+        Thu, 17 Dec 2026 21:57:30 -0800 (PST)
 Received: from [127.0.1.1] ([216.195.223.48])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4c75sm23032889a91.9.2026.12.17.21.52.32
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5e9da03bsm16516745eec.3.2026.12.17.21.57.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 21:52:36 -0800 (PST)
+        Thu, 17 Dec 2026 21:57:30 -0800 (PST)
 From: Yangxi Xiang <xyangxi5@gmail.com>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
+To: Johannes Berg <johannes@sipsolutions.net>,
+	Jeff Johnson <jjohnson@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	Yangxi Xiang <xyangxi5@gmail.com>
-Subject: [PATCH] ASoC: codecs: wcd-mbhc-v2: cancel mbhc_plug_detect_work outside mbhc->lock
-Date: Fri, 18 Dec 2026 13:52:28 +0800
-Message-Id: <20261218055228.47195-1-xyangxi5@gmail.com>
+Subject: [PATCH] wifi: cw1200: avoid sleeping cancel_work_sync() under bss_loss_lock
+Date: Fri, 18 Dec 2026 13:57:23 +0800
+Message-Id: <20261218055723.49611-1-xyangxi5@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -103,40 +99,74 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-wcd_mbhc_deinit() holds mbhc->lock across
-cancel_work_sync(&mbhc->mbhc_plug_detect_work), while the work callback
-mbhc_plug_detect_fn() unconditionally acquires mbhc->lock, causing a
-deadlock whenever plug-detection work is running during teardown.
+__cw1200_cqm_bssloss_sm() is always called under
+spin_lock(&priv->bss_loss_lock) (via cw1200_cqm_bssloss_sm() and
+cw1200_tx_confirm_cb()). Calling cancel_work_sync(&priv->bss_params_work)
+and cancel_delayed_work_sync(&priv->bss_loss_work) while holding a
+spinlock sleeps in atomic context:
 
-All MBHC interrupts have already been freed via free_irq() prior to this
-point, so the interrupt handler can no longer schedule
-mbhc_plug_detect_work. Cancel mbhc_plug_detect_work before acquiring
-mbhc->lock (and before cancelling correct_plug_swch, which
-mbhc_plug_detect_fn() can schedule).
+  BUG: sleeping function called from invalid context at kernel/workqueue.c:4766
+  in_atomic(): 1, irqs_disabled(): 0, non_block: 0, pid: 104, name: busybox
+  preempt_count: 1, expected: 0
+  ...
+   #2: (&priv->bss_loss_lock){+.+.}-{3:3}, at: cw1200_stop+0xa8/0x260 [cw1200_core]
+  Call Trace:
+   <TASK>
+   __might_resched+0x13f/0x250
+   cancel_work_sync+0x53/0x80
+   __cw1200_cqm_bssloss_sm+0x30/0x150 [cw1200_core]
+   cw1200_stop+0xb6/0x260 [cw1200_core]
+   drv_stop+0x6c/0x1f0 [mac80211]
 
-Fixes: 0c105997eefd ("ASoC: codec: wcd-mbhc-v2: add support when connected behind an USB-C audio mux")
+In addition, callers such as cw1200_do_unjoin() and
+cw1200_bss_info_changed() hold priv->conf_mutex while calling
+cw1200_cqm_bssloss_sm(), whereas cw1200_bss_params_work() acquires
+priv->conf_mutex, creating an AB-BA workqueue deadlock when
+bss_params_work is active.
+
+Use the non-blocking cancel_work() and cancel_delayed_work() helpers
+inside __cw1200_cqm_bssloss_sm(). Interface stop already drains
+priv->workqueue via flush_workqueue() in cw1200_stop(), and device
+teardown drains it via destroy_workqueue() in cw1200_unregister_common().
+
+Fixes: a910e4a94f69 ("cw1200: add driver for the ST-E CW1100 & CW1200 WLAN chipsets")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
 ---
- sound/soc/codecs/wcd-mbhc-v2.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/wireless/st/cw1200/sta.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/sound/soc/codecs/wcd-mbhc-v2.c b/sound/soc/codecs/wcd-mbhc-v2.c
+diff --git a/drivers/net/wireless/st/cw1200/sta.c b/drivers/net/wireless/st/cw1200/sta.c
 index 111111111111..222222222222 100644
---- a/sound/soc/codecs/wcd-mbhc-v2.c
-+++ b/sound/soc/codecs/wcd-mbhc-v2.c
-@@ -1622,9 +1622,10 @@ void wcd_mbhc_deinit(struct wcd_mbhc *mbhc)
- 	free_irq(mbhc->intr_ids->mbhc_btn_press_intr, mbhc);
- 	free_irq(mbhc->intr_ids->mbhc_sw_intr, mbhc);
+--- a/drivers/net/wireless/st/cw1200/sta.c
++++ b/drivers/net/wireless/st/cw1200/sta.c
+@@ -151,7 +151,7 @@ void __cw1200_cqm_bssloss_sm(struct cw1200_common *priv,
+ 	int tx = 0;
  
-+	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
-+
- 	mutex_lock(&mbhc->lock);
- 	wcd_cancel_hs_detect_plug(mbhc,	&mbhc->correct_plug_swch);
--	cancel_work_sync(&mbhc->mbhc_plug_detect_work);
- 	mutex_unlock(&mbhc->lock);
+ 	priv->delayed_link_loss = 0;
+-	cancel_work_sync(&priv->bss_params_work);
++	cancel_work(&priv->bss_params_work);
  
- 	kfree(mbhc);
+ 	pr_debug("[STA] CQM BSSLOSS_SM: state: %d init %d good %d bad: %d txlock: %d uj: %d\n",
+ 		 priv->bss_loss_state,
+@@ -173,7 +173,7 @@ void __cw1200_cqm_bssloss_sm(struct cw1200_common *priv,
+ 		if (!priv->vif->p2p && !atomic_read(&priv->tx_lock))
+ 			tx = 1;
+ 	} else if (good) {
+-		cancel_delayed_work_sync(&priv->bss_loss_work);
++		cancel_delayed_work(&priv->bss_loss_work);
+ 		priv->bss_loss_state = 0;
+ 		queue_work(priv->workqueue, &priv->bss_params_work);
+ 	} else if (bad) {
+@@ -181,7 +181,7 @@ void __cw1200_cqm_bssloss_sm(struct cw1200_common *priv,
+ 		if (priv->bss_loss_state < 3)
+ 			tx = 1;
+ 	} else {
+-		cancel_delayed_work_sync(&priv->bss_loss_work);
++		cancel_delayed_work(&priv->bss_loss_work);
+ 		priv->bss_loss_state = 0;
+ 	}
+ 
 -- 
 2.34.1
 
