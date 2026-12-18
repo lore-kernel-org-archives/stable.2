@@ -1,89 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797565766;
-	b=QAzAxs00K2KEMc2cWQjeTSadB/J8O5R/UUpeeSuZrSV+RmmaiNw4mfxfS5jKMaH4I2hX
-	 KUXO9/gwsvPA8k9x1Ii0+yZfthW8VmfNJs62RVzWiE55wWaNj+qw4tETpZlVylP0K9ZcU
-	 vyqQ8JHLp2ejn9Ln7OJxTmINQMHPUgAusoYFAJOqqcpbWSP0+0wvc2KiEQxB3gu8zaHqo
-	 QkyYrd4uroNyi0Vz3Zx8f23+C8C+tK2t6yruw/AdSxHahdKtLBuRBi1qxlud5UQpzp8EW
-	 y2SVlNIE2Lik4BswZm/Czhb6EYUtMyXCLrtwzxFjnWf8wl0uPib62wEQ/6bDasgF4nQ==
+	t=1797566328;
+	b=kACbd9DL4HcO4+XKK31hOuRrtnqZqEef1/tosX+4BsiMRmZJaA+KQkNYCR/AWqSkzT78
+	 UXUJghcSSCqB0PYj/iX5ii4cDbejBQzAd/C4yZ0rQhL6XO+l5sT8TGhR1BLFrbvZ2VXy9
+	 fs/9D3wqMSg1+89wgMS8qF9TvuEznKP4AoGy4gcdoj6Ap4V08T2S8VonhlK8gT3lnIN1f
+	 3dd/iCFQC+jjlVWcKLIB6S6o2UDZ+/glhTeA2Qi8WG2F2i+ccsY7AYW35irI/CKc90zPn
+	 WeqK7Bxri420wh4jjpyCCNjBYEzwwVXhR+7vlq/fV13+P3aNSHtmNwP+pEZ/pQi14Mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797565766;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797566328;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IzRrhCV+dliAvIfEyLMucr+B7Ju6aPjML8dPC30oAHo=;
-	b=sQdT13BJSP1EmIbLf6H1Efh4l7q9KmmYiVpfmj9y7c3SLgfzqB5+776X1SYn7wNMW1OQ
-	 yMz6ZxD3KtnsJyVCeN5KbDbJVa6igTmxii9re3LXbBWz4jSm40cKOmoWUSXLpURXT8V7C
-	 KeeGqw4gyflOrBi88lxp98ZzHFEVlyKJEZCjyhHQlaAztDRe4J7Vbk47BVy2eF3nXeCYv
-	 MhWJznAVkzV3iDthDiVT1PfMANBy4yfQH/HbGbOhutfpDluFe+oaN6/O2gD9aDi5llxZ4
-	 NYPWkW0nevbU8fzrcfJ0m0xOjrm2YS1M9buPlSYyP8iBs9ZaIwsjzOBnPTbMX6uXXOA==
+	bh=dSHzww9rqJSovtgDWnQDVbN5DNqBi4oMs/leHTrYkJ4=;
+	b=F8QuKncnbeohy29Td4iGmtKD4iSNC3HK/jXIDLBFMgtwnHLQozm54dJK5ec7PDoriXET
+	 6jYOUjDD4PD0/KO7c1Yum9GEtEd41pEBMzqdxYroyDsta0g9CW5n4JPdA42UXHO3uujW4
+	 5yjkDdsxmHR32l09HmXbpCo9/nxz1gCWxR8Rio1Rl5tBPguwHDM5jVgOmOh37yZ61zqx5
+	 o2E2OkmM7RbGSkDWfDBJE2crstYjuB8BLTRhrab+jwVyMBCHoGzxumFoAkrXnacx6gwr4
+	 wyExP6uVOxZojalAvZ+8gAc1TTrqQ19xgHVd6dths0P8YwwROfdFK3IOTRqEFBQG46Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DuzrmLS7;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uLDr9VDq;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C2CC606A32D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 03:49:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C2CC606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D163606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 03:58:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D163606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DuzrmLS7
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so948596a91.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:49:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uLDr9VDq
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33fb4680717so1470723eec.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:58:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797565766; x=1798170566; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IzRrhCV+dliAvIfEyLMucr+B7Ju6aPjML8dPC30oAHo=;
-        b=DuzrmLS7C3BoJjvIvDE0zHKdCZ42oEIqnsUVnlPbzVeiFQvE3MUYIiBicGfqAsw4yI
-         jBkxaIX/rjnFlF9sqteaJocWELG6XqE671vCXP9qgafu8Ht47fvAoeMSJ4DOPU4lcnrX
-         dm6WSEjnfp6uErJ1A/ySGY0ftj6utRSVk2TX+vU61hCgjqDDRbS8I8fbzySm0Cxs0OZy
-         goP2MkzjDikxnyd4IIxWN/fPiGgX416ooKRXH7wvKKKvHoL832ANVWkYuVs+KyxMC7gm
-         PxNvefPW4l+3EFEpRd2WIdWBAk1A1Wb8zl38dTpObqH75BXq/sYAqQSrGRvaYbdl52mZ
-         LZiw==
+        d=gmail.com; s=20260707; t=1797566326; x=1798171126; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dSHzww9rqJSovtgDWnQDVbN5DNqBi4oMs/leHTrYkJ4=;
+        b=uLDr9VDqg4PhYXCiPfCe18EJQxj6ipv0edJcE7B2iH7xeovoAtSvQztAGah5rhl4IM
+         rVFpbz8ux7wJi42cn0wkKdxJOQXg+lgiSw9vDs21s+qUHc77oX92OwV5FNt4Y/GsDwiy
+         NFa3Rs9eRPDRNtN2EgE1vYqzJGjOXol/cF1xnEKmQD9lLwhyPf1gmeypU7/eOQlH0iPV
+         x2RWVAYJfEsLnZxqT5RAwil0jL2AtWtSQg2QdzY77Cg3Yz667NfrBN0X+FAceBygqMxF
+         Um2c9rVUB+paEJUpeR0eQoQq6FOfFwIEdWuhPVrERsUZdLtU1iibWh164F3bDj3B8jGV
+         76Mg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797565766; x=1798170566;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797566326; x=1798171126;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IzRrhCV+dliAvIfEyLMucr+B7Ju6aPjML8dPC30oAHo=;
-        b=SiGUIQQUJSTK7JHHD1yMtW3wmNNUjHlN8pYH/D/WiM9FZ4HrA/iIgPJt4S/mSx9yWx
-         jwpVg+b8ih3aRiZeBBbxHbDuwCiI7LxQQK9Eg9Ep7/0x1HoGzIIrVTHvUfVMWgiehnJg
-         c7hSlWI6n6n29Khqbpt22YGBqjDOjp7b4WAg26rYK9U2v2hAePcbe7sk6bnJE5OxNxxv
-         wmH/RIbdRVXuBbEnFrZ+BmiJVgxj43ZXGrDwTtKls6c7/DpLzp53uqaXbY3QcSe5sogq
-         avwEa9TuSqTCNFQVTIVddl6Z1YYGhxSrarILqQSpXsZtKVstWM3JWHSIjDWEuLQaoABJ
-         VeHg==
-X-Forwarded-Encrypted: i=1; AL+hErF12AcgOnWJhoWfENidfJ51eNHjGUUAkNGcTSkf2yq9OZxASUckDzMPmEV0Hl7J3vV4dNBl9L8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwbvzFrXpiH2sO4B7egOFgEqvxZ4aQ9lC6QoxJQElJ79P9Marz
-	nlVVnO5HbSFmj/p/sOtXBwpOaitati5g3zwT95+D0WchuvaEHWmHeTRm
-X-Gm-Gg: AZFdTZcdUZGmB03LeY+V37pkpXzvlU3OpOptuw47/ooU67uvEkOmnC0akCGAuPtmsWT
-	BEE3rZuBjkScQdyJYEPOvlL9A5KDgHASla1jVt0KpXPw5nQg096xkxKGMtdQrFfyj7gqeXbTg/X
-	pSNZGMXSqxXWsMH/5eLV7OGBdg7Y6bHbsfi41Im9gTg74fRMmcJlI4N6kZXdIAFm+uIvp+l2l/C
-	Pz0rBbSipSYsjpnoZ0Qv/3C274568H1qzbI8e2dvdWBMzIcQMZViWwnErt/5Qx4UL0Yo/RYuOIq
-	/qVYxy0vGePZkRXQUXP+/TXw73Ews1iwR+c3lPrYcCA2PBFl759luzoRyERaJq/IkYCXrLQj6po
-	IdT4tfUO+6EI/iF9lxklxb1MHQmwBKSBt5Z0ZPcS3VQPZVNFeWX33cGgwN2ERn+QGB0oiuXPYYv
-	KUxepkewCx+34o3ewppzrprEJQX0aE5XHiwP/P6WBNi7wEd7T+kmFhNUv028pl/KwPfw/vg+6T/
-	dqJcnemqAulyXIv71QkRkq5WwhQ8FRhCZOsub6fgKYTITOBLe2WcBcDQ28T9O38rLE73gUkeq73
-	FOIMyjNZBXyZdVyHX0oYoH4Vsb5KYVJAujO5q6T9OvPuUig6e1hf/+U93zmAikLflNqI0bvahcx
-	JmaMHFKxbX4fIi9jXrXcBhKBMMkUeJQ==
-X-Received: by 2002:a17:90b:4a49:b0:3b5:c6b9:7de6 with SMTP id 98e67ed59e1d1-3b98f6bbf05mr777317a91.51.1797565765689;
-        Thu, 17 Dec 2026 19:49:25 -0800 (PST)
-Received: from ?IPV6:2405:201:d028:10ff:4562:5d08:cd88:4829? ([2405:201:d028:10ff:4562:5d08:cd88:4829])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc445sm19330236a91.14.2026.12.17.19.49.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 19:49:24 -0800 (PST)
-Message-ID: <def78d80-be28-496c-85df-ec9c25c99b42@gmail.com>
-Date: Fri, 18 Dec 2026 09:19:20 +0530
+        bh=dSHzww9rqJSovtgDWnQDVbN5DNqBi4oMs/leHTrYkJ4=;
+        b=rYXf5L5iUrcaMoAeJbZNAUvtBAIsWGCBRpyHfydeWSeSRGG9nqP8TK2v7DYouIaE8p
+         FPzEp84lIrLW+sBIPKYJcpMsybdPBaQROdlJ9EPhSI0B/l7f4bQbPW8wnp6o6QZmsDSL
+         OZhA/NP+jIavsewRPkdG2l4Lxw7LO1tUx0haSHbxevD3mSTI+eGqhuCet+BLMx8iauEF
+         EA0jgTCngmqicguZf2gifpvRxvlxp5qGThHFIhnF9g2BuNaSNJorG0xwrnKK89x0TXTP
+         dWNNq0sEfALMzH1CCnikd5giIR86ha875R8xScPzPTZcQKLQ8fmiawMfB1ui3qJMHzzm
+         Uu8Q==
+X-Forwarded-Encrypted: i=1; AL+hErHodbS+Fy2ZG8HieJRNYJhvR/CFD0LjQ4ayw5Vtdivtg8MsSVQG5Ol8I34nRiiGs9mfNfZBTAo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHHpg/F2itZ4Q/iajJoFWpqAn3IJO3v9ENRFKJ7vBVLT4r82iaA
+	6ShupD1TNIYM7gfnOGXBcmgNhfcOhdLIrvT6ZwdmSGjZUHfEu6gV2m8t
+X-Gm-Gg: AZFdTZfgjzAioOWDyqeh9nm2U7MP+EQ47NLU5hU4ULgF7Yun8k+JdEYubpKp4H20SNO
+	5e7cxbEHi4bPs8yd0ItPLGuOOqR5rBs+DX4j13daW/r7KkDxkPZMpqyrvgo3bCjpuW30YQavhAG
+	6rIIwLDGu2DoDhq90o58HnlxcicYTTTVhGg3fKw3E4lzKlK+/fjciO3aDl91JvLOvTVp00D0zNI
+	oTcVa9nkQOj2CDhz+7xFrV0lzsGFmc3Weja2F0PvNLdtyDfGsjzPiQZmzYZkf3Sv+wDJE705bJx
+	qhwf3cIycBm3HDQdlvPhl7B50XaCSNtO6jLBSMIAzb68DqjXS/oaFDNC+i9bPyNfpXT2E9c13en
+	Q99Qr4UBdG9cMQTF8I3lhLzd+G1J27lHhVva6oK9jVTsfeXl22w/JRa7vo5hKRSy/d+CQ3oZZNV
+	rscJNkqZCosliwYnopvrs09SU6wOS3QGZXGJT3bj8n0kVWPpYkHSxNRlnWGtZ1RUgoBMXaYgQ+s
+	PaQ8YTjZw8SSYf83DimWOUNOwKWKqBn+YHzb1zn1g4qPX+3BrZTqJJ1Vt4fdaHDocWfUS6NvZxz
+	kUdCz7dhnu/E5dUftPx85dtEieySDgj+yyDBKBcOVvTOPejHDJMuRaeRYo0=
+X-Received: by 2002:a05:7301:2f85:b0:36a:12c1:3adb with SMTP id 5a478bee46e88-38a725f2a67mr6321548eec.20.1797566326019;
+        Thu, 17 Dec 2026 19:58:46 -0800 (PST)
+Received: from [127.0.1.1] ([216.195.223.48])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5fd0a24fsm15128381eec.16.2026.12.17.19.58.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 19:58:45 -0800 (PST)
+From: Yangxi Xiang <xyangxi5@gmail.com>
+To: Peter Chen <peter.chen@kernel.org>,
+	Pawel Laszczak <pawell@cadence.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Roger Quadros <rogerq@ti.com>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Yangxi Xiang <xyangxi5@gmail.com>
+Subject: [PATCH] usb: cdns3: call cdns_resume() outside cdns->lock
+Date: Fri, 18 Dec 2026 11:58:37 +0800
+Message-Id: <20261218035837.1345-1-xyangxi5@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -93,51 +99,56 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] remoteproc: qcom: Fix bounds check in
- qcom_pas_da_to_va()
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, andersson@kernel.org,
- mathieu.poirier@linaro.org, sibi.sankar@oss.qualcomm.com,
- quic_srichara@quicinc.com
-Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261106184312.100-1-atul.akella@gmail.com>
- <20261106184312.100-3-atul.akella@gmail.com>
- <4e5a3fbf-0056-4645-af2c-da32afb54aec@oss.qualcomm.com>
-Content-Language: en-US
-From: Atul Akella <atul.akella@gmail.com>
-In-Reply-To: <4e5a3fbf-0056-4645-af2c-da32afb54aec@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 09-12-2026 21:44, Konrad Dybcio wrote:
-> On 11/6/26 7:43 PM, Atul Akella wrote:
->> offset is calculated as da - pas->mem_reloc and stored in a
->> 32 bit signed int, while da and pas->mem_reloc are both u64.
->> For a sufficiently small da, the 64bit difference is truncated
->> into the 32 bit int, bypassing the offset < 0 underflow check
->> with a small positive value. Additionally, offset + len >
->> pas->mem_size can itself overflow when offset and len are both
->> large, providing a second bypass.
->>
->> da and len come from firmware's ELF program headers via
->> rproc_da_to_va(), and the result is used by the ELF loader
->> to write firmware segments, so a malformed firmware image can
->> cause writes outside the carveout.
->>
->> Rewrite the bounds check entirely in u64 arithmetic. Reject
->> underflow before computing offset (da < pas->mem_reloc).
->> Replace the addition based overflow check with a
->> subtraction based one (len > pas->mem_size - offset) so no
->> intermediate sum can wrap.
->>
->> Fixes: b9e718e950c3 ("remoteproc: Introduce Qualcomm ADSP PIL")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Atul Akella <atul.akella@gmail.com>
->> ---
-> 
-> https://lore.kernel.org/linux-arm-msm/20260921-b4-q6v5_address_truncation_fixes_upstream-v1-1-f19b4b947bba@oss.qualcomm.com/
-> 
-> Konrad
+cdns3_controller_resume() calls cdns_resume(cdns) while holding
+spin_lock_irqsave(&cdns->lock, flags). When power was lost during
+suspend and !cdns->role_sw, cdns_resume() can call cdns_hw_role_switch(),
+which calls sleeping functions including pm_runtime_get_sync(),
+cdns_role_stop()/cdns_role_start() (acquiring cdns->mutex), and
+pm_runtime_put_sync(), triggering:
 
-Looks like I missed that. I'll withdraw this patch.
+  BUG: sleeping function called from invalid context at kernel/locking/mutex.c:623
+  in_atomic(): 1, irqs_disabled(): 1, non_block: 0, pid: 102, name: busybox
+  preempt_count: 1, expected: 0
+  ...
+   #6: (&cdns->lock){....}-{3:3}, at: cdns3_controller_resume.isra.0+0xc4/0x130
+  Call Trace:
+   <TASK>
+   __might_resched+0x13f/0x250
+   __mutex_lock+0x62/0x1090
+   cdns_role_stop+0x3e/0x80
+   cdns_hw_role_switch.part.0+0x32/0xa0
+   cdns3_controller_resume.isra.0+0xcf/0x130
+   dpm_run_callback+0x92/0x270
+
+Move cdns_resume(cdns) before spin_lock_irqsave(&cdns->lock, flags) so
+only the cdns->in_lpm update runs under cdns->lock, matching
+cdns3_controller_suspend(). None of the role resume callbacks
+(cdns3_gadget_resume(), cdnsp_gadget_resume(), cdns_host_resume())
+expect cdns->lock to be held.
+
+Fixes: 2cf2581cd229 ("usb: cdns3: add power lost support for system resume")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yangxi Xiang <xyangxi5@gmail.com>
+---
+ drivers/usb/cdns3/cdns3-plat.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/usb/cdns3/cdns3-plat.c b/drivers/usb/cdns3/cdns3-plat.c
+index af67e8bc160c83..c33ec853a5a03b 100644
+--- a/drivers/usb/cdns3/cdns3-plat.c
++++ b/drivers/usb/cdns3/cdns3-plat.c
+@@ -292,8 +292,8 @@ static int cdns3_controller_resume(struct device *dev, pm_message_t msg)
+ 
+ 	cdns3_set_platform_suspend(cdns->dev, false, false);
+ 
+-	spin_lock_irqsave(&cdns->lock, flags);
+ 	cdns_resume(cdns);
++	spin_lock_irqsave(&cdns->lock, flags);
+ 	cdns->in_lpm = false;
+ 	spin_unlock_irqrestore(&cdns->lock, flags);
+ 	cdns_set_active(cdns, !PMSG_IS_AUTO(msg));
+-- 
+2.34.1
+
