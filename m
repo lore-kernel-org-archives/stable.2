@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598421;
-	b=5mOmPc5gmAs/E6snxD4QbBGf1LpdLEFWfYhHv5Drz6yHYWer5Ji2kh+Mfb7HFIY7fa6X
-	 tJzFCgriQ2DJjhemqKhrqe4MT2SDnnkkuu5ICyTnuOhuwHsW+FW8PMUo7CxRAEaiTK9dn
-	 SM6uCXDo44x0qUPUhYj69uGlghrau1mDWgmGEe7Tl9bEYaJp3h/HUrgnF9DSvDwkJIqt/
-	 m3k1H0E/Ttz6a+oYKG6v3pQVcKiqJv2OGvLzXAVDqYdRUdJINWrLZwbqVQyXpDfGBRt5N
-	 rvCpjjTki86jN13hRGc2YO5adANVQhUCFUe0uJTkH+k5tO5WPRWDuA5UHWoMnHfF1Zw==
+	t=1797598423;
+	b=B/wwgsfZr92K1LoYU34tvGGxIbIepnOiNt6KxnNJON12pNbZ1wrDATRfUKut2kV4ehz+
+	 Njdlyoscl0Z5y6vzla9j+7s8NUmJozUJesfX8F/17gEbnv1h3AK6jEZVSZgsj4m6EebfL
+	 YgylpyMcN9VzOtm2qUrk0zV9gqjt6UaXq+krWhX6BxyBobDshQkDFNSbw2+HOEf3KQ78I
+	 TfCHlwKZHozzChF39h10MBha2gqHj+VcxcgCCY0BusnkqILTb1XOy5Vq7f5L0uLAZ7AjH
+	 /GkCGSu173zHoIuFFi7FWwyG9zrwNG6Vhp1sNtiC/1oskSUmhe6CzbkXjfFcqQmE0qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598423;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=K+S9u3/JeyREsNvfbmaTm3Uwjm+bOtmpRMBvmr56Tqo=;
-	b=noPXINSLyHC5MVdDzandZVIES8fDQYw9c5BeSbgqK9kQBEEf3z55pBhl4+qit8F9gIQv
-	 LIkmOmzPMcI1yguxw4+oAig7pMU5nTMcpC6gTOV7Q/syrsf5hb+nVrujFqqqRnoB8Ul0o
-	 xcYhScn16bpshv8dQNWxjD0a9sgW1GDJ6U5uKLVi3KBorN5S4F9jutYEZ7eWrF3WwCQo5
-	 k3jOWCczWDkPYVE9MZRYmr4V3sbQ13vy8OKQjwE5g9zuJZf2qh4lsUQYBJ1S/OPaU06pg
-	 uEAlvpdwJke+k3GzNxyKWXCf5s8w1Q3o2NOsHWZK1WXtQniZfh9E/ox3GnZtu764HCA==
+	bh=VT5WEUxXbA85Bj53YexIFiKTrSh+8P06M5slY9ooq7Y=;
+	b=rB/GzXlj2ZUp6Bk7t/B0ahvSYIeIQGKJVEXWUy0x+sKP9tsgTFm59UqTZ0F54LrLU8PA
+	 8M5TehO4fDE3twb4NhBn6NgYHTFbQYkvsMpAY1l3ruDS7caJswl/+LbiJP/S9cEPFm/xe
+	 XbleuO+4NOQFhCx42qbIQq0ekC6Y/XHFPBVko9PZuuKbRq4u8HGIfRDLe4w6rnld04yyk
+	 dE/SXlJa6gkh5UMrqey/q9tS0wDVht+wVIQ1QrWPrVPXu0cVC3/J/6KFQWZgDXCj5DfMo
+	 i52Bu3iyl2kQaBfNtJGuUmhdLPhEoyiMGnjEDDAguCNbcOML3DarC01uYMOiEnco7jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZKtIT+w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAsLXsYU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C60E1606A6AB
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:53:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CC160A262F;
+	Fri, 18 Dec 2026 12:53:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HZKtIT+w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECD171F000E4;
-	Fri, 18 Dec 2026 12:53:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAsLXsYU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4D631F000D9;
+	Fri, 18 Dec 2026 12:53:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598421;
-	bh=K+S9u3/JeyREsNvfbmaTm3Uwjm+bOtmpRMBvmr56Tqo=;
+	s=k20260515; t=1797598423;
+	bh=VT5WEUxXbA85Bj53YexIFiKTrSh+8P06M5slY9ooq7Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HZKtIT+wdMIAXOAYFSLxaZbPU+aMg7FmkVxSiSLnbPz4gnTFilBoqVNbaduyYq1rU
-	 NklkSxDbZ8qaMnZdBEOtPLDi4bMygeb8iISLrBTu3k6dGG89PIHDnY5C2e9JqjzAg5
-	 8+gJQfVYHx/GhyWz/IleGJuBw/Xey0GXn6wd49QmP2L1qoXanRX1mDFvmTShR/BtFv
-	 15IxDbfnz1M9dZpQPXy4DVU/K+tRvAxFFZjmP5zx7JACZY9h1TLFvQAL5Emq7PtEN5
-	 FqHjjaQtC0pqW7OAk7fe7o9To9I5Z5kx6HDh6j6Y21McZZGywREkvO9NoSq8idyPZq
-	 su0vmMCkGqtbw==
+	b=cAsLXsYUzato9TsUZnwH6EihauZ2qZlzKeERcGnzz+JoVaZiTCSjJXtFMzrjr/DAZ
+	 k9tTjb15ptLuuidLP8TEEJoUy4i2/ewIm5xPKbuoVBrqvL0c+PdMfUCW0s04uxn3+j
+	 AhB+G6edZcSNz1H7oEqsxtG/KgzBttVJeQL7pqDUZ0JQ8/l+5XYoxOBS2YhVvknV3Q
+	 PivyGA19n9JW/fn4S2qqvVjbrcIcIpk3Ax4e+QUrbq8y02Nc/VRRgnZHVYdOtWZTAO
+	 3F7ObQ8kNM3lNkMwVPhnvZKnL5lcNT8+WdZDT/hcEq2jEhd6x+3ZKS3LsFg8g3fSeT
+	 VCLO0yjIMtM7g==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	gregkh@linuxfoundation.org,
-	dmitry.torokhov@gmail.com,
-	meatuni001@gmail.com,
-	Pooyan Azad <pooyan.azadparvar@gmail.com>
-Subject: Re: [PATCH 6.1.y] Input: raydium_i2c_ts - validate report parameters
-Date: Fri, 18 Dec 2026 07:52:56 -0500
-Message-ID: <2026-12-17-1-daily-reply-0038@kernel.org>
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jim Broadus <jbroadus@gmail.com>,
+	linux-integrity@vger.kernel.org,
+	Kaptan <kaptan@myarchieve.net>
+Subject: Re: Backport request: tpm_tis settle time for Nuvoton 0x00FE (6.12.y, 6.18.y)
+Date: Fri, 18 Dec 2026 07:52:58 -0500
+Message-ID: <2026-12-17-1-daily-reply-0040@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216173528.29900-1-pooyan.azadparvar@gmail.com>
-References: <20261216173528.29900-1-pooyan.azadparvar@gmail.com>
+In-Reply-To: <c3007d3f-7616-4368-af9a-3ef09fcde565@myarchieve.net>
+References: <c3007d3f-7616-4368-af9a-3ef09fcde565@myarchieve.net>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -63,9 +63,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [PATCH 6.1.y] Input: raydium_i2c_ts - validate report parameters
+> please consider these two commits for 6.12.y and 6.18.y:
+>
+>    c4d52950536b ("tpm: tpm_tis: store entire did_vid")
+>    661f4d304960 ("tpm: tpm_tis: Add settle time for some TPMs")
 
-Queued for 6.1, thanks.
+Queued both for 6.18, 6.12 and 6.6, thanks.
 
 -- 
 Thanks,
