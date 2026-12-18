@@ -1,92 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797627824;
-	b=QRJyln+yrVJYut3N8opTAJm4TvUyOuxL1/yRDlQnBmwV1Ai3+7yqQ6olPu+RkiSLbrQc
-	 D41d62c3IG8mjzVQfK+yQu0mGs8Rg3pO3l59bC+qh2Ig6y6IASZ1IxrybuxLUGbUAIgVh
-	 adX+0uwaqosKFeEs8NSRQW1nApXr4BXr6iF4qjTpf9Om1gb5DAipS7F3uaCJBNHRDtGv4
-	 QECHxwydHMxsfIy4vlihhOf+fUskTAbO86PpVuXb55pQmHDjODq5OieDxeQmxrQ56DE2E
-	 9j2M4NJs5z1Yc7EN6v4mtqI8z+TNYMqIEQFfBrr+nBDbpcz2hHh/iB3gvPA9Y3Z2iOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797627824;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=XFEm+gupkv4UE9C0DsqPMwzp9wQj0wdErxNX+e4KoDg=;
-	b=PsxH9jdowjzlu/HQk7TPB6Za0YipCNuPl/bB3OfJ4vT7coX40+oB8JQTjnYUlmZztxRF
-	 ydYD4MWjPTBUMIUaK3bGpVo5QBycc3ufWh9tmEtmkf8rkI4qOQWq+fjl0a9MVQY5YM/z1
-	 /Orq80zxCUxV/uB8ST9A22MbZmAG1ChNJyzJt5iv/zOsJc2J0yo4mdBsXUEO6Z9/P8haT
-	 lvpTEr3LUUIeD2h71tPOYjoGLFnSjhCYtePQEURYDlfREWXePhizqcKv+Z54CH6vdmOOR
-	 n3kB+4fXbI0EI5LWKkCLPLZnKq/NBBF6Ir8M3kAsHWALGNsAkbd+xORlgCJjeulQn0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="c/BdoDAt";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.115
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797627877;
+	b=qmrRfRePrhob6rifcajDWaA4CWjtQ8jceS/Fc7N76k1/nQMDDXtR1jXL3g3gx3NEskJU
+	 T3N0dR2StMvkBoVYzac/n216Jj6+b3aVWCg6NmYXMPikvzRCnXi65ejflOHJlGRhcI3Mf
+	 6KMwwi9u2HWCNLBLxe67Q6dU+j1YHivGxLj67IuYwqEZmdjsCFJpZUV3e2w/nBg45//y3
+	 U+fvp31fiWtyJo7Q9r3b8gWSV3ZO5tHZJdIPhFaQ4T+CffBTyrltlvl5vD9j7ZlMqxcqq
+	 FJFbztblSTYjPY0Mj3l/YT+U0EFdlbv/rv5CuesydP1lkiVw5uob5FHtMDIpVSphDGA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627877;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9f7agvAouJuMcTHUk7mJG4zdpVgO3QKtt/m/wEnOmSw=;
+	b=VujtbB02tabtHspM5GgcMQ6y5lDW3lpB+h+rXYOUjK5F027auPTtUTQy1UT+lGjuUlVe
+	 0YxlQL0SxFuOzbfMqBHl79MSyWQRjRRPXtHYXAKlikRwdrOTudlO1Kj2jzWjNMIUixmhD
+	 iYUv8xiDuklZg94Z1KJwH/bmTvbKHYMZitwBxmbuDcIXx5/4ytLfbAXyole8Zk0R/wwxH
+	 6BuuCmide6IMx07PtWRCWVmuJiqcSlg582KNCsW5Yms5Ssb/7nlZz0PkdUufaLqkhGHBC
+	 boNEIUnlUN0SNlemTMbetu/ihF41g9R15pGriBJyt46qXxq6wQkXk7EPZlawV1QT7Sw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=HwAJc3HB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.115
+Received: from sender-pp-f115.zoho.eu (sender-pp-f115.zoho.eu [136.143.169.115])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F085606A32D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 21:03:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F085606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D2D0606A32D;
+	Fri, 18 Dec 2026 21:04:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D2D0606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=c/BdoDAt
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJUFIO533467;
-	Fri, 18 Dec 2026 21:03:26 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=XFEm+g
-	upkv4UE9C0DsqPMwzp9wQj0wdErxNX+e4KoDg=; b=c/BdoDAtziNnZMkW0obCKk
-	QwsfE8QqGv8jFp8FzuxSiVfjvNDpLThjwZ5ZbFj3R6Or8TVzpk9ivRya0uHc0McT
-	tBo4tr++2TFylHwM5rtfKqKmnDeq4cL0CPbxsSJyT9pGytbfqu2krq2NeygDQiXA
-	NsQD13tPhb7zMDx/fiAmGNMeAOFZC7UIQnLtTXfA9SmKiRJKXDXJ9IG+hD+w/a/4
-	lLx/pOKY4/jyKyfNu/JnZQY4WlSP1Fmqd1VF0LnOsUDCdSLo93e9OEwk6NndM/+T
-	fxi/tXyjXURDCQmrZMzsuePqakFO5S5S3NVlES/hvPOGc5dYGL+1k4O6u0D8rdig
-	==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyen2rku-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 21:03:26 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJYP0B3407997;
-	Fri, 18 Dec 2026 21:03:25 GMT
-Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmdxqxpyq-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Fri, 18 Dec 2026 21:03:25 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BIL3NhE27329078
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 18 Dec 2026 21:03:23 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BEA0C58063;
-	Fri, 18 Dec 2026 21:03:23 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 4BFD658052;
-	Fri, 18 Dec 2026 21:03:19 +0000 (GMT)
-Received: from li-49acbccc-2994-11b2-a85c-d51b89e344f1.ibm.com.com (unknown [9.69.72.205])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Fri, 18 Dec 2026 21:03:19 +0000 (GMT)
-From: Pavithra <pavrampu@linux.ibm.com>
-To: ritesh.list@gmail.com
-Cc: akpm@linux-foundation.org, aneesh.kumar@linux.ibm.com, chleroy@kernel.org,
-        donettom@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
-        maddy@linux.ibm.com, mpe@ellerman.id.au, muchun.song@linux.dev,
-        npiggin@gmail.com, sshegde@linux.ibm.com, stable@vger.kernel.org,
-        Pavithra Prakash <pavrampu@linux.ibm.com>
-Subject: Re: [PATCH v2] powerpc/mm/radix: map only the requested vmemmap range with base pages
-Date: Sat, 19 Dec 2026 02:33:16 +0530
-Message-ID: <20261218210316.427320-1-pavrampu@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <5d534d2b735518722e336f2129ba6b0b5412cb6c.1797398758.git.ritesh.list@gmail.com>
-References: <5d534d2b735518722e336f2129ba6b0b5412cb6c.1797398758.git.ritesh.list@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=HwAJc3HB
+ARC-Seal: i=1; a=rsa-sha256; t=1797627835; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=ezpHK63ySfGAzvIk3d60sFgmeF5XOWjDZHvDW/+HxbOWnWeUWHCnsdzvbY2FfA/84YmdVPDshCC8jdQoJirG6hrbNkcKhRqTgthI2I7d7ieCw8QqbUfN2zUx7BaT77r1B0y3Lo3vBEgb+FHBCNgdvW5ibp98V8EEVau+JTfMC9g=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797627835; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=9f7agvAouJuMcTHUk7mJG4zdpVgO3QKtt/m/wEnOmSw=; 
+	b=h4APMJujJdafViNitd3c4f3GTnbdRLquQP6AKNZfufOATjJKN8P3w/YXKXhLEoMBO6ZFJnaTr+DuIqP4q0PrMxzs55tcuTFV01+yTzWxHGv5zViWIeWNKc7zWZ6zZNhewGhYToK9OE7XExh/Mj8kShCMys6E5nAARjMt3AHox8w=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=HwAJc3HBLfTO3ajhni+B5q7U33zkb84T4Ou2/uHosMLCUnMH9DS9gWX9kWQDxl0RD9vQVcVh0noAxlY8jH/Y8YmrCrwlae/qWtvpXodyFO688p0Fhbe+iUcPgUuKrE8cD4/6ECb6RLU4FK/gp7R/ZUs0kXTPbAcK+16F3NTHk1I=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=9f7agvAouJuMcTHUk7mJG4zdpVgO3QKtt/m/wEnOmSw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797627832681197.2002303920848;
+	Fri, 18 Dec 2026 22:03:52 +0100 (CET)
+Date: Fri, 18 Dec 2026 23:03:50 +0200
+From: Igor Velkov <iav@iav.lv>
+To: Willem de Bruijn <willemb@google.com>
+Cc: netdev-bot+sashiko@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shenwei.wang@nxp.com, f.fainelli@gmail.com, kmehltretter@gmail.com, xiaoning.wang@nxp.com, netdev@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH net] net: phy: realtek: restore the RTL8211F interrupt enable on resume
+Message-ID: <20261218-re-willem-rtl8211f-iner@iav.lv>
+In-Reply-To: <willemb.10497252ac82b@google.com>
+References: <20261213-b4-rtl8211f-iner-v1-1-43b0b9e619ac@iav.lv> <179734835269.3136.6403872952382996258@kernel.org> <20261215-194226-re-c732d033@iav.lv> <willemb.10497252ac82b@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,41 +64,26 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA4MyBTYWx0ZWRfX/QJGu7/tkB5u
- Tm3eXGFigqM2oITBQy4q2m6Q3IgjpgOGgfeNcMHrP+IJv0ON1nAH3HiRZQ5OwA+p95Np8Ek7ZKF
- Jc3h89MDZlSR0Ka07TLaD6jZqsFqEd0=
-X-Proofpoint-GUID: 2iq-p8LJSbLxhcPeCxfAQhqlxFF1eRlf
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b259f9e cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=uAbxVGIbfxUO_5tXvNgY:22 a=Uv9NjG45AAAA:20 a=VnNF1IyMAAAA:8
- a=sZKUenNezKV_LF7aaa4A:9 a=bA3UWDv6hWIuX7UZL3qL:22
-X-Proofpoint-ORIG-GUID: SEnt3ol_PgJ4PVMhz6X8PXuQaVAWYd3f
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA4MyBTYWx0ZWRfXyymZM12M2AR6
- OUn3hxN4eA7CyLjucyXXnuGBR5qmpYZEJFssnBr/ZfcwRrZ3cUaCissp/AWOIR2c6S493+HTfAA
- K8mJrT6CTErVg71a1GnEXrHAg9lrAm929y06AapUerrsTuJUl7wdv1I/VwMCJ9Iuxhv511hSGbJ
- 5CRNduevL5qMgLRjO1BSq7FOkavSB6rfEdQIvV9dnX9cdhxcciDOjSYfw0AAJ1zjhV+vr6Tv+GV
- QePwfk/dsqDRT8716J+sjXo3ygzY4CXNeKyh7ynOcDSEANOUxtTmgap8KIUfWsttTJeRLs5ie92
- dGOUY2edTW3ynVhpa+XQ7HvTkvxdrhIyff1ljBz6CYFFeXpPwUwpkxUTr2yakTbtyUDg/cMuelj
- otYyQEqdDsKH26f3p8jSLHe2kDuvpAJM0oXMXavMuE0MX1DP/IjbymowqKl2YoxIU8pHSP1CM2P
- EPTp2WU1OCN7W1qfzcg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180083
 
-Tested on Power10, 
-WARNING is not observed after applying the patch.
-Also ran ndctl regression test suite via avocado [ https://github.com/avocado-framework-tests/avocado-misc-tests/blob/master/memory/ndctl.py ]
+On Fri, Dec 18, 2026 at 15:06 -0500, Willem de Bruijn wrote:
+> But this does sound like this is papering over an issue in the wrong
+> layer. "With MAC-managed PM phylib does not program it again". Should
+> this be solved there.
 
-No issues observed. Thanks for the patch.
+A general fix, phy_init_hw() in __phy_resume(), was posted in April as
+"net: phy: Fix phy_init_hw() placement and update locking" (v3,
+<20260412140032.122841-1-biju.das.jz@bp.renesas.com>) and is not
+merged. Until then the PHY driver restores the register in .resume, as
+kszphy_resume() already does with config_intr().
 
-Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
+> If this is causing real reported issues for this device (only) and a
+> higher level fix has obvious risk to untested HW, then we can take as is.
+
+It is a real issue: on ODROID-HC4 the link does not come back after any
+resume from hibernation, 0 of 4 before the patch, 3 of 3 with it. I know
+of it on this PHY only. The general fix changes resume for every PHY; I
+can test it on stmmac with this PHY only.
+
+Igor
