@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618747;
-	b=TEU0rYP5bsWFRGHH7m8lwN0sP+iuqONeaYTmoNmVQ3delBnYJlmR6FDvYve5spUqaUH3
-	 yQvdW/dqSFw2iaUESiKtwM0GzpOfF9w0Ueh6yzrTspmIaoSM3Iye6chDWvSL5QOmMdR7E
-	 9Uopa5brTDTB5LLUEV/tOmvCsPMy+bWvakpgI7BzIhxKrcZlOvL8UyAaDlPmKwNnwbRfq
-	 YaZAscFV62286DBQFUtpS6nHmeQhQ1wEpV2le9J/ycqbm7BQHZvwiD+UaO+9+aG2iwzal
-	 yuPNqi1S7HpPsOJB5Ny4prkmguKo3DPSnHPRctkKBMi7B35nIwCiCp+nWxjYu4hQzvw==
+	t=1797619111;
+	b=WJ0ns4bKgVmBWqp3iq7F7miaYMkii3Jf2Kt8CyLXpLX/YyvpHbQP0DS2qK3vySU+5eD0
+	 MMh9dTa0/+H7qpi+ZFt3DqmvMEd56x6STf0jAcDBIniB+HxegzonjcTpSiQVqRWO/uC+z
+	 LRmjIq88sjdvSkg+c0ODCQTHaRLZVtjQccoFT/+OtxcEK7h9DdubPcOJYy36fA2KZnGvK
+	 Xo6ciZPJXLRKLyFJtaZyWGzG8TOJPGz5vA6mHbKBMjISAxIh1I8cqfUEZnIhrK0rAHwSC
+	 JGQX3kOatXqcYPrKeQeIB/kp1ELtXzWyKEU7jusfwzMG+rMFeIA68tgOlhumhS559Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618747;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619111;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=OAHgFqAriW0m/PiLl58SteQ1Hz2/fi79dGPTUYwDDW8=;
-	b=kqC0wWqz0+tq+NMEVPNqTEvmF3smBj7rlflF2Xma7Gz/EHBYoNG+Q8k4Beat1nve2sdY
-	 KR94zWk0U6EK/r2oqAXI2DSrn4I9GQdAo9JXwSLfjDAKxDCKGpN8L6qF/g5SDVMSBCb7X
-	 FbZb6mTaqIa5yYPTzsGTlUI/lxagAM4+k0KNrROLqxFsJx5ckgZo5g+wZ/wDnrAltnz8Q
-	 SAAt8imzH3x3SYrsJjhjCBqpNNusjEfIOPrzFgMVBMca1OWoVB8DRT3ZjW7efQCyp4FFr
-	 QYYOFJDf7UQbOoUYoEAqg3PCBTv6B2uRztPvo1He1LGprpBFS/BVG8NQQ6fKUhPaYIw==
+	bh=lc7Lkpe0on68rHCvl/PB9ZJQksBUXE58Q7+VFWEWu3I=;
+	b=jCU8mPGsgz+qpAc+VGusrTOEWaCuEKqGwZrofx5H3NNHMh75suR7oKoLc6l17VQSIncZ
+	 2pf/XjM8IqbkKRcDD0KuGYqWleg7EXxxiCyGzFAVH91/TJ+NnRjsi1JjGsMGT0JjFT4jt
+	 2EzGX820K8e6lqi5fLhiiaKFWPbwkM6hDREJmsiRsftOA/xNsDOwCeGMYewv1vVbwKrr3
+	 DFd0CygrUKht+lvsFt5bd1LW8oQLCB6SmIsfx5gmm4jeLRJKf7wwRhGsO+w9pAhlm2H7f
+	 7jaIE/3+g45+dTnT27O/dHesBtUqnjaEQZK6ZHl9a4cgst3YsEQsgmNoQysWiP50SxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+4f1ovO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEsUIFWK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F945606A338;
-	Fri, 18 Dec 2026 18:32:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6960606A332;
+	Fri, 18 Dec 2026 18:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n+4f1ovO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 762F61F000DB;
-	Fri, 18 Dec 2026 18:32:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OEsUIFWK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0391F000DD;
+	Fri, 18 Dec 2026 18:38:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618746;
-	bh=OAHgFqAriW0m/PiLl58SteQ1Hz2/fi79dGPTUYwDDW8=;
+	s=k20260515; t=1797619110;
+	bh=lc7Lkpe0on68rHCvl/PB9ZJQksBUXE58Q7+VFWEWu3I=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=n+4f1ovOKIQu1x0/h3sB/LWFIU7Gp8I1NbLZu2LLuH7UAzP4VDL6kyKdy+T1WMRoI
-	 9TK3rFC8uYR9jPYNUQZJyJ1i76JuNsF+V59dvbP8ZObHRFdhTixpPdf3iBYlEaQYjN
-	 tu84UIiusGeM5Gcp9H/PY22/n/dqnV5pqlu/JGsCySu6f/pGxHTAAoYznrv8ELsp1k
-	 /RB4tCctosyoVUWjvVie53oZkoR74NHQvF/SgW3BA0NLoFNSnbXSrLfy9yibBaOCUQ
-	 C/Np4wZeFW2dC7Y/+i6JWsfhogfBlYkYNRzb5GyrX8CzBhy4sFo7kFlIkr9OfRg/8O
-	 0nnPruSVXXZnA==
-Date: Fri, 18 Dec 2026 18:32:18 +0000
+	b=OEsUIFWKxo+kZYXsYwFqxu7lA4jevktEz7mxdYE3LaP7fpB3Yf1PWly/axfODpqy1
+	 Xp8EPMzEW85rAIvkDfYTj6Eybt5++1SCA7v9dBRPllCZimfqSMdNNIXkm/vuCxyOic
+	 HMjpscsDX+vhjFCVwCKtYZxNwwfSXi+vPuQQImHGvpx0vYN9bKBEu2xuh8L2M99AAy
+	 HnbHW1EqduxzYRc2rB61p5KvOAe50Nmc1/7eAzdqAZqRZd8doPEDb2Rx7q/96ChPb1
+	 wx5amYf+6hZDKvp9+69b/wK3tWPuQVMWCZ/tmfrJWfHQRVJ0X1rQXhFRjuUaPFJUsU
+	 f9TEhqccIGw4g==
+Date: Fri, 18 Dec 2026 18:38:25 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
  =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Pan Chuang <panchuang@vivo.com>, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2] iio: light: opt4060: init completion before IRQ
- request
-Message-ID: <20261218183218.7eb355be@jic23-hlaptop>
-In-Reply-To: <20261213-b190-v2-v2-1-975ed901fedb@stu.pku.edu.cn>
-References: <20261213-b190-v2-v2-1-975ed901fedb@stu.pku.edu.cn>
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v2] iio: light: st_uvis25: allocate trigger before
+ request_irq
+Message-ID: <20261218183825.09645ace@jic23-hlaptop>
+In-Reply-To: <20261213-b191-v2-v2-1-85c9c515dbcc@stu.pku.edu.cn>
+References: <20261213-b191-v2-v2-1-85c9c515dbcc@stu.pku.edu.cn>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -65,59 +64,70 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Sun, 13 Dec 2026 16:21:40 +0800
+On Sun, 13 Dec 2026 16:21:42 +0800
 Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
 
-> The threaded handler can run before devm_request_threaded_irq() returns
-> and complete() an uninitialized completion.  Initialize it before
-> requesting the IRQ.
+> The interrupt thread can run as soon as request_threaded_irq() returns
+> and dereferences hw->trig, which is allocated later.  Allocate the
+> trigger first.
 > 
-> Fixes: 0c6db4506ad0 ("iio: light: Add support for TI OPT4060 color sensor")
+> Fixes: 3025c8688c1e ("iio: light: add support for UVIS25 sensor")
 > Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-Have you checked if the driver setting initial register values is sufficient
-to ensure that no interrupt should occur after the request?  I.e. is there
-a path to this other than spurious noise on the interrupt wire or badly
-behaved interrupt controller.
+Similar to other patches, have you verified if this is a spurious
+interrupt only case?  The driver does some stuff that looks like it
+might be resetting state before this (sadly I can't find a working link
+to the datasheet).  
 
-If not, I'm fine with this change as a reasonable improvement in ordering
-/ hardening of the driver, but not as a fix that would need backporting
-to stable etc.
+As with the others, I'm fine with tidying this up as an ordering
+improvement / hardening of the driver, but perhaps not as a fix.
 
 Jonathan
 
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+
 > ---
-> Initialize the completion before requesting the threaded IRQ.
+> Allocate the trigger before requesting the IRQ.
 > ---
->  drivers/iio/light/opt4060.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  drivers/iio/light/st_uvis25_core.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
 > 
-> diff --git a/drivers/iio/light/opt4060.c b/drivers/iio/light/opt4060.c
-> index 8253a6a8bee4..09cc95c0349c 100644
-> --- a/drivers/iio/light/opt4060.c
-> +++ b/drivers/iio/light/opt4060.c
-> @@ -1201,14 +1201,14 @@ static int opt4060_setup_trigger(struct opt4060_chip *chip, struct iio_dev *idev
->  	if (!name)
->  		return -ENOMEM;
+> diff --git a/drivers/iio/light/st_uvis25_core.c b/drivers/iio/light/st_uvis25_core.c
+> index 94d5261b2663..d9d0ff5d09dc 100644
+> --- a/drivers/iio/light/st_uvis25_core.c
+> +++ b/drivers/iio/light/st_uvis25_core.c
+> @@ -192,13 +192,6 @@ static int st_uvis25_allocate_trigger(struct iio_dev *iio_dev)
+>  	if (err < 0)
+>  		return err;
 >  
-> +	init_completion(&chip->completion);
-> +
->  	ret = devm_request_threaded_irq(chip->dev, chip->irq, NULL, opt4060_irq_thread,
->  					IRQF_TRIGGER_FALLING | IRQF_ONESHOT,
->  					name, idev);
->  	if (ret)
->  		return ret;
->  
-> -	init_completion(&chip->completion);
+> -	err = devm_request_threaded_irq(dev, hw->irq, NULL,
+> -					st_uvis25_trigger_handler_thread,
+> -					irq_type | IRQF_ONESHOT,
+> -					iio_dev->name, hw);
+> -	if (err)
+> -		return err;
 > -
->  	ret = devm_mutex_init(chip->dev, &chip->irq_setting_lock);
->  	if (ret)
->  		return ret;
+>  	hw->trig = devm_iio_trigger_alloc(dev, "%s-trigger",
+>  					  iio_dev->name);
+>  	if (!hw->trig)
+> @@ -206,6 +199,13 @@ static int st_uvis25_allocate_trigger(struct iio_dev *iio_dev)
+>  
+>  	iio_trigger_set_drvdata(hw->trig, iio_dev);
+>  
+> +	err = devm_request_threaded_irq(dev, hw->irq, NULL,
+> +					st_uvis25_trigger_handler_thread,
+> +					irq_type | IRQF_ONESHOT,
+> +					iio_dev->name, hw);
+> +	if (err)
+> +		return err;
+> +
+>  	return devm_iio_trigger_register(dev, hw->trig);
+>  }
+>  
 > 
 > ---
 > base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
-> change-id: 20261212-b190-v2-14d1125df270
+> change-id: 20261212-b191-v2-9835ae361537
 > 
 > Best regards,
 
