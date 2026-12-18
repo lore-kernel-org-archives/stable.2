@@ -1,58 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618366;
-	b=hVD5J93kltuZymRChuSI8HTAoYKPnmbepm+uEfUdCLPRb7e+g0hw3jmo2lhw+BTlz0tW
-	 TeYcTP36S+FOkrdN8hZyAVs1GhuN9m3lxkjFgMjmJQQvI4ySTzTUA0X5FDnD35k6vAibS
-	 qNxu2BFdd6XFXmRPCzjKeSZ1uo3bcnzxY/XAhunZ9rMX4mnOvSq+49ojRTF9EdCCUml0J
-	 WYRCC3mbWDhcnfqbisHUc+q5VOQyWGyZMokidBstu+mUU+Kw1JAGSfWff+aC+aZ1Ka/rG
-	 Yp1LG/RP/S4X9XovlwZXJvZYQ4OfEvmkPOahnAAGefnW8AjnEZ8B/ltc0Nl96fO9aww==
+	t=1797618482;
+	b=1/F6gIr3p55lW4NtsDAqnnt836zpPV1hINi4oQGYU75azX4n/Q/oYLsWdORV1+9XezTy
+	 MljrvNSdquj9J4e49XqdGSI3D8Vj6yFpiHxm1lryYqiJDYJQFbdM2A7Wu/8nzrTh+AguC
+	 fikRhYjvjB5Wo45/Ae8qMBloVUc+wNx4IsuBfZMi/+pHoxOUhZO17Y78XzFtT13XGH6Pe
+	 xBZV0DtCu4f4raVZSNMLdtxDQJ0G/CM9KuP3ICUvweH87AloGKF5VKpopFQEckLI/ExR7
+	 KaQyfHsqukbmMunW/84q0MG2mtI7IIbWDMFxFwbvvu4hRhGC69mn/jRr7rlvlmSABKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618366;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kR5Bm2m/nfHF1tn9x8D8PdS0NqHJyxq5eB1i2/NgeAM=;
-	b=vQpu59rSRQtO8LMMatuUKX58yRKB5PDkaPMsXS/ePytYsaHDUc7nzBc85dbX6Vm/xrqm
-	 KBKA49k0FXPaOQhbhmo6qE7GB+fazVgY95/mNslLYRHk100WO+Qv1nMSkbmYvZ300XvO8
-	 S1BbU1nbW1BMAEtVE5xjDL6fZHfV9okjpUqznag8IYsc6fC9LB53PQcjU+vphc4YdFeS1
-	 5j67Yx3ZFL1enHFedM2qUVG5PUYYtjfqZEa6SNtTqNZtE3QUVQe7yYLxR1v82VjguGW58
-	 gmrVj5T2mfE904FsZ5tFym19Im7L4eo6jQfVOkNKHCXHPIA0PbcRco1tr9FgWa+Hohg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618482;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=RAdKyxV8oLeuoC1l99q5DNUhTYF1Te71LInyPr4qgy0=;
+	b=x+NNBzucVIwytvy1j+5FVWQuFb5YXPKR4VRuOzrJ6hdEX8SeXsqD6mZrM044nQ4Q16dy
+	 xmBvm4CiSItCVakcbOnrBSHwN9C8sQwPndItATXyIa6416wsFyPV9QLgHDgp/E/Q6atEO
+	 gfDldIH2NY4yHC51lpZCDNFaET7iH72B/a5Nj8xueT/1D/cISWgV2U7nt8p1ZLhZ+HeOf
+	 9miAeYYu7w+8QYB6JrU4wdoNglGWH4THL/syOSVvei1zQwqQugSTR1bajpNDBvv8G7xqp
+	 RPsFzN1C+sdrLeoraCpVLPcN5ABlUVptZlhmUi+YK3SrV7KJMABOsyyJ1FK4q3bAKDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezCbYb6c;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PJDvLBLW;
+	arc=none smtp.remote-ip=209.85.167.197
+Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACE91606A32D;
-	Fri, 18 Dec 2026 18:26:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51EF7606A683
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:28:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51EF7606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ezCbYb6c
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 282331F000D9;
-	Fri, 18 Dec 2026 18:26:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618366;
-	bh=kR5Bm2m/nfHF1tn9x8D8PdS0NqHJyxq5eB1i2/NgeAM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=ezCbYb6cnP3YqKHQ03TLEISH4cTwbBYxq1FHAhdrGQzy8mo/jX4a2/Kk4L0vbPNN2
-	 CFmLuwxUIny1V/4FTXn9M7zpvC1sh63ASiesJWXzanjjTpYu68KY/iyiCsSE4ma7cS
-	 /1QhjJwiF1qtroKwrmc6Ls+WNtbPtr0cRaglSpjOtdxJ/On7jlY5LXvd6b005UjMCb
-	 zT5tdWuF4eC+JX78fDZaG78mF6fFytZbUaXI460Puw7DQYwVBECe3iI9/QjTqBBZHA
-	 EtVd3wx7YNbdiiGym0sk5JupcCxqxDwDFLy1ZHK1ILz6DhmW9zpGP/w4vJ8KH00BnT
-	 seYLh7oB4Zlaw==
-Date: Fri, 18 Dec 2026 18:25:58 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, Daniel Lezcano
- <daniel.lezcano@kernel.org>
-Subject: Re: [PATCH v2] iio: adc: nxp-sar-adc: request the IRQ after clock
- enable
-Message-ID: <20261218182558.5dc9200c@jic23-hlaptop>
-In-Reply-To: <20261213-b187-v2-v2-1-95152df831e0@stu.pku.edu.cn>
-References: <20261213-b187-v2-v2-1-95152df831e0@stu.pku.edu.cn>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PJDvLBLW
+Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-5804fb82ddeso2943591b6e.2
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 10:28:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797618481; x=1798223281; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RAdKyxV8oLeuoC1l99q5DNUhTYF1Te71LInyPr4qgy0=;
+        b=PJDvLBLWxOyZkHHqqR2Dyq5H7ZSJtg0W0WjLVSgU9sgYe5VxhzOjY5UC3lk7P8vuKT
+         ju3yXoKrHnM1N4+YaAfwEclG/RekaOZ/1HIoPOuuBGxjelkI7ZloD24MkxhJa90He0MF
+         djnxY5rsAmMU2vXBDfJ8paqtgFasK2E3iTpVOeBbD6A7ND7HvItTr9Oiofio51/BdSVV
+         ZOzfcjXCEo3f4e9kja5J7B4Vur1XMPmC2jCFcB1fJxY1w5i3VGad/y9ZF/5XfqV+yV0k
+         q01kU3qD4A9oSxJkfnQWTU42RhEk0FI2I70Cz03ZHgl7MkWI2e+x53CVCRG1RZOhstN5
+         w25g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797618481; x=1798223281;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=RAdKyxV8oLeuoC1l99q5DNUhTYF1Te71LInyPr4qgy0=;
+        b=QjlUy/wc9kj85pcIbcyYWzUgRZQg97NOzlf+11MInyc7rdvp5jNuA2aO0KG/4DqQhV
+         JbeNUno13ZLm6FgkFWxd9YpBDZsp05zG6UQQi1KMsVUe6nCX1cel2qJnMnS1Htz5r1CP
+         vKRBNEEEVmXPA2z9skFTai4/rEyO/YcyhdqVUvSuxE2Q9eWDtuCQQaa47GUtL73U99eH
+         HL9NZj0hRLcCm4+WQwDK2NSdzE9HhfNzQvJvN/gjfXjtcIo8R/OVut0Ck1dRoiwIAEod
+         zWXFpv6t+VFILWeVBb5pLinN3/533ee2s74CI23MjHWwo+5wcMudkTnHlGxT2ztOZtn0
+         itjw==
+X-Forwarded-Encrypted: i=1; AL+hErHGS50F67Xg03GE33zOXh1TYsSx3vB3h/8A9C5RrG0roSL5CcHhM2acaLdAR7yuekLL0aJshMs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFQJUo9gl4x+hBuCsrW+dcR/TEx0xctR0PVnQmGp7QVH63ChEo8
+	+2OwaAouJlOyehqb8jvp8aBu0iRcZiZ+5waS57v6Tujud+G+rX9dgPTBa4LcOSwlTxbDQIqthIK
+	CNXS8jl5wQA8j+A177MIIA5EoRnYZaNbaDQ==
+X-Received: from ilec1-n2.prod.google.com ([2002:a05:6e02:6141:20b0:54e:aa51:59c4])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:4fd2:b0:571:846e:6f08 with SMTP id 5614622812f47-5826efaa8demr5335740b6e.5.1797618480921;
+ Fri, 18 Dec 2026 10:28:00 -0800 (PST)
+Date: Fri, 18 Dec 2026 18:27:59 +0000
+In-Reply-To: <20261218031834.2719139-2-yyh94306@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,78 +78,38 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261218031834.2719139-1-yyh94306@gmail.com> <20261218031834.2719139-2-yyh94306@gmail.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261218182759.2254562-1-rathodpriyank@google.com>
+Subject: Re: [PATCH 1/2] PCI: mediatek-gen3: Use controller max link speed for
+ link training delay
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Yanghan Ye <yyh94306@gmail.com>
+Cc: Ryder Lee <ryder.lee@mediatek.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	"=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?=" <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>, linux-pci@vger.kernel.org, 
+	linux-mediatek@lists.infradead.org, Hans Zhang <18255117159@163.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Bjorn Helgaas <helgaas@kernel.org>, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 13 Dec 2026 16:21:34 +0800
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
+Hey Yanghan,
 
-> The IRQ is requested before the clock is enabled and before the
-> completion is initialized, so the handler can read the ISR register
-> with the clock off and complete an uninitialized completion.  Move the
-> IRQ request after devm_clk_get_enabled() and init_completion() next to
-> spin_lock_init().
-> 
-> Fixes: 4434072a893e ("iio: adc: Add the NXP SAR ADC support for the s32g2/3 platforms")
+A couple of edge cases I spotted in patch 1/2:
 
-Without a path confirmed to the spurious interrupt, given we aren't even
-talking external wires here, I'd treat this as a nice to have bit of hardening
-rather than a fix suitable for backporting.
+- mtk_pcie_get_controller_max_link_speed() returns -EINVAL if
+  PCIE_BASE_CFG_SPEED reads 0. Passing that straight into
+  pci_host_common_link_train_delay() will evaluate `-EINVAL > 2` as
+  false and silently skip the delay. Handling `< 0` explicitly (or
+  failing/warning) would make that clear.
 
-It seems likely the only way we'd get an interrupt in this driver is from
-userspace interaction that can't happen until usespace interfaces are exposed
-long after these various calls.
+- On <= 5.0 GT/s controllers without SKIP_PCIE_RSTB,
+  mtk_pcie_devices_power_up() runs msleep(PCIE_T_PVPERL_MS) *before*
+  deasserting PCIE_PE_RSTB, and pci_host_common_link_train_delay(<= 2)
+  sleeps 0 ms. If the link comes up quickly in readl_poll_timeout(),
+  enumeration can start less than 100 ms after PERST# deassertion
+  (PCIe r6.0 sec 6.6.1).
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> Request the IRQ after the clock is enabled and initialize the completion next to the spinlock.
-> ---
->  drivers/iio/adc/nxp-sar-adc.c | 13 ++++++-------
->  1 file changed, 6 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/nxp-sar-adc.c b/drivers/iio/adc/nxp-sar-adc.c
-> index 2f716a2f97b8..399b0cb3af4d 100644
-> --- a/drivers/iio/adc/nxp-sar-adc.c
-> +++ b/drivers/iio/adc/nxp-sar-adc.c
-> @@ -917,6 +917,7 @@ static int nxp_sar_adc_probe(struct platform_device *pdev)
->  	info = iio_priv(indio_dev);
->  	info->vref_mV = data->vref_mV;
->  	spin_lock_init(&info->lock);
-> +	init_completion(&info->completion);
->  	info->regs = devm_platform_get_and_ioremap_resource(pdev, 0, &mem);
->  	if (IS_ERR(info->regs))
->  		return dev_err_probe(dev, PTR_ERR(info->regs),
-> @@ -928,19 +929,17 @@ static int nxp_sar_adc_probe(struct platform_device *pdev)
->  	if (irq < 0)
->  		return irq;
->  
-> -	ret = devm_request_irq(dev, irq, nxp_sar_adc_isr, 0, dev_name(dev),
-> -			       indio_dev);
-> -	if (ret < 0)
-> -		return ret;
-> -
->  	info->clk = devm_clk_get_enabled(dev, NULL);
->  	if (IS_ERR(info->clk))
->  		return dev_err_probe(dev, PTR_ERR(info->clk),
->  				     "Failed to get the clock\n");
->  
-> -	platform_set_drvdata(pdev, indio_dev);
-> +	ret = devm_request_irq(dev, irq, nxp_sar_adc_isr, 0, dev_name(dev),
-> +			       indio_dev);
-> +	if (ret < 0)
-> +		return ret;
->  
-> -	init_completion(&info->completion);
-> +	platform_set_drvdata(pdev, indio_dev);
->  
->  	indio_dev->name = data->model;
->  	indio_dev->info = &nxp_sar_adc_iio_info;
-> 
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261213-b187-v2-227ec1bad51c
-> 
-> Best regards,
-
+Thanks,
+Priyank
