@@ -1,90 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797597765;
-	b=4xJnBUKM9Ki1kU+2YPWF6Y669dVkcovwIDzaS1Oy0tcxKZXNz6C8YikUGg/3p/kDiPdt
-	 tQIWyL5Lkm+wwQaMCvt/rgatkARgc78u9yR9D8vvjO17SuizzeM4+HcYMu9T1EYYcBZHG
-	 s1UyS7G4cuu3KvsfADtTX5vuh9H4iZtTwmz8wIMMdNTsEvupX/NZotCrfQb3c7vGIOPTn
-	 4011DqCjTBZ6l4sclEI3ObFlikGU9q1+e/uH/B9ZFYrFy6wUWKcohYhhxEUKz6MtxFADt
-	 ZzRd83jQ/WYjmb/UC+kVGpm6qwzUHnWz9/vDq55Vu99lD3jcKexmKC0G2xMfcD9Fq2Q==
+	t=1797597848;
+	b=FLuBzbsvmXLRBdicqsll1gGoYdADFBfLSMdOwlw1IvoAZ5zt+iCLjVfq69AcpgEp0aCo
+	 J4MjHhRf7ciskEGLqI+37Wd6kh3BIA9wAYx+s7RsH8i7dFFYSQFBRZ7ctjRul141ACJN8
+	 Cv7WLDe0VpU3W684nC3K3eaaQIqCjP3gYVhp4n7hZKypTxfjrmY90ms0MM1iFS5OTbveN
+	 5Bqa4CTdjZ9fLnV/Sf+UePL0wAMHlKqrS22cxghMHx4PBdrf4kYbEVehakwaoZTSXOhNf
+	 XVix4aDJJkCFGG1lWB8ocxSx4AkvEC80lRTXhtUbAjShS4dFyp+zYUC/MDKZ29Ox4XQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797597765;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=/2dHQqg/AnCq8OLQ38HRjkcMQJYr1VtiD7fkuwJhNi8=;
-	b=dtk9x3sQKl7bTEDVAA5H1vPqVGOYvSSXaely28l9Cd95djZYdgT9LnwVbHVXVPxSXL+D
-	 DZOHSta95Ua62O0O/lAh615vgqYPeqqtmM1ofNz3HAQHDKZl06qn/lqf2EQERoKZlAtsA
-	 d/LBpin/0QASIyU9+s9OSYM2FQ7N8fN1toKdJnIpif2qGmXE7Tn15FEvsi9UgEC2314aA
-	 9cC9+vBYlo0cVn/LPqnAB0YzHQBF5wjoypXKSL9PP/XiaxMIXJph7T4/VbXerwwf4sAmj
-	 AD23GMrsZFq7kgMFzsIDcMCY3qK3FmkKA5cOhugnFdYknneh6wu1QpYeTqBqnIefZHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797597848;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=/9VszhCV+6/F3m6TCiNPtQJ3Mu0loRDo/0mtkwb7bFU=;
+	b=qT4bAqv3teITVurl4R2GhwFispwn+vGhx1I8sJP+u2nh6+de+nvwl1dc84/IHPBhR7Zt
+	 SkXPtCKjHKusfI4UH62jVT6UkNNykslxhd8J4dO3+VM4pRsm4Q9v/Ed8FKB1DretKF7xW
+	 ljNH3a0hZILU8YJQf4N5DUR/CJ713EzJ17zX7Is9zlCafdxKiWqg+Oa6GzLaP6nh1Bxdv
+	 I8KaJ/R+uC22zPb/NFqjqdTVytIffgoN9sOvembFuFfIrRJ97BcB9XhD5SmxysxU4YUcJ
+	 hLprbuEpX0GYbKIO3lC732DTDA4iyXj2GG91kbLM8VlNILJUe+cGcNgj3U8EfCb/9Lw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nx87WlqC;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Y02YmqDc;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C7D2606A68A;
-	Fri, 18 Dec 2026 12:42:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C7D2606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AD21606A6A0;
+	Fri, 18 Dec 2026 12:44:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AD21606A6A0
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nx87WlqC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797597764; x=1829133764;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=/2dHQqg/AnCq8OLQ38HRjkcMQJYr1VtiD7fkuwJhNi8=;
-  b=nx87WlqCSbhG3RauRKwAhrtLGG8DWBLMBcdNr7Mca/dN+hVH6gMS/QDs
-   tCeKtFuQ0/aQJzaLHXYlx43+rLABsDIrgt+Ei6rI25xV2kaDhk+YYCkDr
-   mPbVFH93I72zXcwVepKeKL6rYkg+2/AizHx0WW7laWocEpqUH48zyLA6M
-   GwtuCFvYQEiygJcNQe4N7X73AEh6ChXFtYwMybXutatEFQzMfUkhhf9Rp
-   /oRJnbUTH9imzB3FudheZWYFd0qJrA2Hy8DtdJ1VZs+RLQ1xYLpC2eiZq
-   e+BqW0Ae6DvmpB+HzumcBKGmTeG8/Q4sJGHPHqH4yJyIHyLHklbWoef2W
-   g==;
-X-CSE-ConnectionGUID: nJ5Wd9DzRP2vdT7Kzh+11A==
-X-CSE-MsgGUID: 1/p9RkoqQVOc0C6mLhG9aA==
-X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6713243"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6713243"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:42:43 -0800
-X-CSE-ConnectionGUID: UKwT3Qz1Sim/SH8/YLYE5g==
-X-CSE-MsgGUID: uWCZLS4ZQF2d9hvGyUnFag==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18055781"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa005.fm.intel.com with ESMTP; 18 Dec 2026 04:42:40 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id 1D0BF99; Fri, 18 Dec 2026 13:42:39 +0100 (CET)
-Date: Fri, 18 Dec 2026 13:42:39 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Cc: Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org,
-	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com,
-	sashal@kernel.org, linux-pm@vger.kernel.org,
-	linux-i2c@vger.kernel.org, stable@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Brian Norris <briannorris@chromium.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Andi Shyti <andi.shyti@kernel.org>
-Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
- EC.PUBS power resource left off
-Message-ID: <ayUqP3pmUdgm1eWk@black.igk.intel.com>
-References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
- <20261214035628.2306816-1-acaringi@redhat.com>
- <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
- <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
- <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
- <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
- <ayQyh-CFDAVJEjTz@black.igk.intel.com>
- <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=Y02YmqDc
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=/9VszhCV+6/F3m6TCiNPtQJ3Mu0loRDo/0mtkwb7bFU=; b=Y02YmqDcQkrCxn4lkr5yWH6pZC
+	cgVzsDJUv/vhE1ISPZ7Y94om4W5nRQ4tYRqD4hzOXcTjIOEqGVusgHDmWUL/DMyNSXXlnblUyUPom
+	5XnUD9GCFfq5yCiCfAtexYD/DxNgX10pPkxJESDvm7mebm9MtzX1xbaCbj2nm79wI800=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xeXJR-005tJp-Qk; Fri, 18 Dec 2026 13:43:53 +0100
+Date: Fri, 18 Dec 2026 13:43:53 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Xiang Mei <xmei5@asu.edu>
+Cc: Thangaraj Samynathan <Thangaraj.S@microchip.com>,
+	UNGLinuxDriver@microchip.com, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org, co+aeef9ea503bbb0ee@bugs.sh,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net] net: usb: lan78xx: reject RX frames shorter than an
+ ethernet header
+Message-ID: <9652d2cd-43b9-418d-b443-092c9796fccd@lunn.ch>
+References: <20261218071613.496639-1-xmei5@asu.edu>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,57 +70,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
+In-Reply-To: <20261218071613.496639-1-xmei5@asu.edu>
 
-> > I only started looking at this issue, so no answers yet, but git-blame
-> > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
-> > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
-> >
-> > I don't yet know if it has any effect to this issue, maybe not, but it
-> > changes the behaviour, and IMO should be just reverted.
-> 
-> Indeed, reverting commit beec6b0a30da would address the observed
-> symptom if I'm not mistaken, although replacing it with
-> 
-> guard(pm_runtime_noresume)(dev->dev);
-> 
-> would be even better.
+> Fixes: 55d7de9de6c3 ("Microchip's LAN7800 family USB 2/3 to 10/100/1000 Ethernet device driver")
 
-I agree.
+How did you decide on this commit?
 
-> However, it would not address the general interrupt handler vs runtime
-> suspend callback synchronization issue, which might still occur if
-> events did not line up properly.
-
-I'm not sure I understand? The interrupts are enabled only when there
-is a transfer after the PM counter has been incremented. When the
-transfer completes, the interrupts are disabled, and the PM counter
-should get decremented.
-
-i2c_dw_xfer()
-        # Increment the PM counter
-        PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
-
-        # Enable interrupts
-        __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
-
-                # Process interrupts
-                i2c_dw_isr_master()
-                ...
-                i2c_dw_isr_master
-                ...
-
-        # Disable interrupts
-        __i2c_dw_write_irq_mask(0)
-
-        # Done, the PM counter is decremented
-
-The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
-there to cover shared interrupts, but I'm not sure it works like that,
-so that probable needs to be fixed. However, the normal flow looks
-correct to me. Maybe I'm missing something?
-
-Thanks,
-
--- 
-heikki
+	Andrew
