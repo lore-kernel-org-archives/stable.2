@@ -1,45 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797580250;
-	b=eYug2/Lt3Slluki4oGIFVX3uYdoG6kYUImltJPTjASxVquyurN2PVj8AI/P+8OSgNMcW
-	 9TtQtgPOnkhboKKW2/1TAdsGhcJw+bvlgzuOfoybBsYbfLMP0TO7IxPr+a12mIMBKoEsp
-	 4zNJ1LIBjEbPzDD0hO5/UVUtQuDeuEWPcaYAiYBmls6Kh1854/JmrbpQ3uMN7CYF4IwIJ
-	 NGPRS84kcmfA6XbJ1QPg4izK6psgZWD3Oq+8ay6wdwlDlDx/Y7KZSMlAvb+fh5HpNEOoU
-	 LOh5cskuHqDUXOv7KPrl+Kwa96ty/PNCpyt3NYSc+ORMJ6G6PMqx/bNH9Zzl2lUyqGg==
+	t=1797580336;
+	b=K5QwJ9SzCXCfOwnavuLZWVS4GofksHgh67KazNnTQ4xvxhsmFgqIagLRbiUOUhxxVVtl
+	 w1P6MV3+GxJwtvy8olFXZshzsC+GQ5O+/5srKyTf+AnPLWnVlDi+J98EzRHEbQzlvVQV0
+	 3u2jGzJq9wQGXB0uxtwRiI6qxJY60485NADxwULFvnH7Yfo9hRaBuuYsoPIJGYwvePLfb
+	 KwNe4Ol+1YNYucpLfYzgDhRSIkhixKz8frqcGWAHXuFgyGoxAXbvbXkIxpBPTWWerTJyY
+	 BI5unZaBT/Vr6lU74VonDRqyAIBnDSSzZrZn84dhRW0dw3vjlY6EIfwfjuPJ0I4n5iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797580250;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QdhWaZVuoxhkXMlmQHBZ6eLJso5GjWRfTd2xxcCK9Tw=;
-	b=uKIo9akseacLqZyMcan6lSIfMPlva1I/VUs3aq713WxHq+Pd3iGGVTvVGaXuwkdGKpZO
-	 vm698a3+/RIE0ikxM10U4g6uns2vltOohuclwitrugHaE2gEdzTibep7vVJt7kFw+5yWI
-	 98YpD9PFiI4MSkjk404ath32nAd8mY7ji2ANVSILFSC3ahX8HfxkwVFXwXk/DsIok0KZ9
-	 IvzO2SmwghBdQGl6hACKsvFl9/ASkx9qrabQaUEhfryorV3bmb3WB3u6WTZgZqy4pXvXd
-	 JP8H9hrPm7tqGzbW3WYn+1h7imcm8/UkdhSTvYxW6G/zzSbb4ya/8oL931xqHNCM51A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580336;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=/BgwmnFUCgoQGMrZq0kBOT0lsxbFH5EHvj6f04l8xvg=;
+	b=y2wgKt/meaSBx/R8QmVRdqcWt5VLa/QxsG8FyJUXJz3VQ6FAuyReAKRbDDicv2CPPaDI
+	 uXZe2NQlb793fUa0wqedLUFYulSEi4V1GGOoF4ltSpVEz8ia4ci/z+fPxp5LeYGhKGVGb
+	 AtdsHfp4aoC/SBngP+cSX8g1Ebzb4lPv7/6KC9r1Gl2DvWOAOlgbnF8fRvoQshP4ccg4R
+	 a4zQ5Ngkv4TldF6yNGYl2ljks8SQuTMkhEGfg0JF3XD9TdRccEOqX5LlyiCXQ2SHEnN9d
+	 npWlEXokYeGar0LHwM9oozFnqA5bHMydlLnUJKSxUB+2KDQbEbOIa/aLQ+7FMZnhePA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ohb7sOuJ;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VPXSJ7IE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA97D606A339;
-	Fri, 18 Dec 2026 07:50:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41CE8606A32D;
+	Fri, 18 Dec 2026 07:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ohb7sOuJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 380331F000DA;
-	Fri, 18 Dec 2026 07:50:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797580249;
-	bh=QdhWaZVuoxhkXMlmQHBZ6eLJso5GjWRfTd2xxcCK9Tw=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Ohb7sOuJEjQBop09OFBxf5WISUEb523o0Xe2R3pmBl2tXHs6LI18kb0Zurc/Y4uPA
-	 HCRyBrN8jqGGnEUcnjXkYF7zyc+wFzV1ahBDcy7/UFBBCyuZeTyRH6wP1TreoEydKe
-	 bpNyWgbt4QkrSFvdO8uRnCkYpPvt6NizUAuNw4k5+44jq/i4vVOfz0nL3ARs4wa9P0
-	 mlrYpGPizWGFSVqPm5BDc9IJfgTmMRz29Z16W8Vakwj+4Gj2OurlMXwyoS+S54hKUl
-	 RExu5L97YQMf1JvYsSbBqs4RPitksP44TkQActdaIlEsPIRf0lUxNlbZc/yQA1gAzl
-	 lKzM8W0UtmwSQ==
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VPXSJ7IE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B2301F000D9;
+	Fri, 18 Dec 2026 07:52:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797580335;
+	bh=/BgwmnFUCgoQGMrZq0kBOT0lsxbFH5EHvj6f04l8xvg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VPXSJ7IEfgZxc4nZhj9zQdkqhWe7V62MXT05WAtLaQedS7A21ZyMCLceG1CQvcP43
+	 EeENDj8MBGLfVHzZWG+Eohgm15cCPb7qctL2/uDGG5xOhozVXGVdsiEdAIdcKcigBa
+	 A3kCiFP8NGv03jgBAB5iOljAVXwWaMWIPDRTYEd8=
+Date: Fri, 18 Dec 2026 08:47:40 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Jialin Yang <zeshimengxin71453@gmail.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>, linux-arm-msm@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+	Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Jianping Li <jianping.li@oss.qualcomm.com>, stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] misc: fastrpc: allocate reserved DMA pool before SCM
+ assign
+Message-ID: <2026121831-upriver-drizzle-1802@gregkh>
+References: <CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com>
+ <CAJ5MVFLFw3Y9HjYqU0MTK=OcmchEyrKJdYCQmFxO8Axs8_oYpw@mail.gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -49,48 +58,40 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2] tee: shm: don't warn on oversized request in
- tee_dyn_shm_alloc_helper()
-From: Sumit Garg <sumit.garg@kernel.org>
-To: Georgiy Osokin <g.osokin@auroraos.dev>
-Cc: Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
- op-tee@lists.trustedfirmware.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, lvc-project@linuxtesting.org
-In-Reply-To: <20261026150345.284404-1-g.osokin@auroraos.dev>
-References: <20261026150345.284404-1-g.osokin@auroraos.dev>
-Date: Fri, 18 Dec 2026 13:20:43 +0530
-Message-Id: <179758024384.13118.14309209785173048720.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=774; i=sumit.garg@kernel.org;
- h=from:subject:message-id; bh=gljB9pxC3sAzvYTV2zNDVPKJXrghiVYMDoP+s5Uh/10=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVnl6L6f/X/V13Rlxg+bFFzB58MuKJX/k2yl+/4Pn4m
- k3VN9kZHaUsDGJcDLJiiiypX79N2yb0rzbU6gQPzBxWJpAhDFycAjCRPm5Ghu/x2k+sv3z23LGw
- 3sE24mG6jtKWyw+frPk1c9YB96hXexUY/qfk21YfNjS+qPxY1e1r/OyNf57ce/vy4uul7lPPNnR
- cvsQIAA==
-X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
- fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAJ5MVFLFw3Y9HjYqU0MTK=OcmchEyrKJdYCQmFxO8Axs8_oYpw@mail.gmail.com>
 
-> tee_dyn_shm_alloc_helper() passes the size from TEE_IOC_SHM_ALLOC to
-> alloc_pages_exact(), which needs one physically contiguous block. A size
-> above 4 MiB (MAX_PAGE_ORDER with 4 KiB pages) is more than the page
-> allocator can serve, so it trips its order warning; on a panic_on_warn
-> kernel that is a panic.
+On Thu, Dec 17, 2026 at 02:15:34PM -0800, Jialin Yang wrote:
+> Since commit 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved
+> memory for Audio PD in probe"), fastrpc assigns the reserved-memory
+> region to the DSP at probe time without allocating it from the device's
+> DMA pool.  For a reusable shared-dma-pool region, the pages remain free
+> in the buddy allocator as MIGRATE_CMA while ownership has already been
+> transferred to the DSP.  The HLOS can then allocate, migrate or map
+> those pages through CMA, dma-heap or page migration and touch
+> XPU-protected memory, which hangs the CPU.
 > 
-> The size comes from userspace and the request fails with -ENOMEM anyway,
-> so pass __GFP_NOWARN.
+> If the device has a CMA or coherent DMA pool, allocate the entire
+> region with dma_alloc_attrs(..., DMA_ATTR_NO_KERNEL_MAPPING) before
+> calling qcom_scm_assign_mem(), and verify that the returned DMA address
+> matches the reserved-memory range.  Release the region back to the
+> HLOS and then free it to the DMA pool on remove and on probe error.
+> Regions not backed by a DMA pool (no-map reserved memory) are never in
+> the buddy allocator, so keep their previous handling.
 > 
-> Fixes: abd135ba215c ("tee: optee: add optee-specific shared pool implementation")
-> Cc: stable@vger.kernel.org
-> Cc: lvc-project@linuxtesting.org
-> Signed-off-by: Georgiy Osokin <g.osokin@auroraos.dev>
+> The DMA pool fields in struct device depend on CONFIG_DMA_CMA and
+> CONFIG_DMA_DECLARE_COHERENT, so guard their accesses with the matching
+> ifdefs to keep randconfig builds working.
+> 
+> Also set the DMA mask before devm_of_reserved_mem_device_init() so a
+> coherent pool is validated against the real mask, and initialize the
+> channel lock before the reserved memory is set up so the release path
+> can use it.  Keep the devres-managed reserved-memory lifetime instead
+> of calling of_reserved_mem_device_release() manually.
+> 
+> Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory
+> for Audio PD in probe")
 
-Yeah, feel free to add:
+Do not line-wrap this.
 
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
-
--Sumit
-
--- 
-Sumit Garg <sumit.garg@kernel.org>
