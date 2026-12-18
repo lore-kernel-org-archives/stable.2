@@ -1,62 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797600607;
-	b=WXc92V40D+4rdGU9Xe14W8cJFePZvIEgGASCPIMPhPeyy/8GJLOvbX9n2dsaI5qMF76v
-	 Y80NxlBbEzuJsHtupJ3o6V+Jp/Jkbpa5v1l0udAmHoezKl9D3c7eX514lFo+P0emKbQzV
-	 gFA0hb9O+h2jOQKXhI//7taLSAgGTK7Fyd0NtNQ2HIVlxdyqt/T/AAmDutWPA8KbKiyhB
-	 qr9uHvH+vDtdmTcOsE/AcCKFp81rELJxlejaiwLicl4uoBHqg99zZySt/Q3ViE9JlTAgt
-	 +PCQntmclUCIQWt9y9inYDiW0v16DH4cy9AumDkmq+DwWsvnJY5TyaRI3WP2aPzyajw==
+	t=1797601155;
+	b=qAx1fF+c2rOTKUEskerBgl8eLEVsc4qUMM5XWl+NmkZYOVE3DEUAHm3Y0kNZUxDJT0Vz
+	 dyfmQkdnRZETufKtcJm9N2ZB50lixp/0wMWh2rlD8Sd/e2HrdVhty6tDIKT+ThLS04axa
+	 Upbm8pI7yW7WuiDhLTumgeVqK93WrvKbmPq6ursckgyneotplMakdjudDZ+/ixmG+5kRA
+	 K/5t8AMV59gRd6oZp7dGs75mEMwW4O5aWOvbaGaODhD//0SfbZW2fsCzOrHeHRYxvCXgx
+	 uSnBrgDrSd520rQk6B/NOBAj7VguGLcqdJ8gfvax3KfDyLRhwlJsw6mwjckBj8URTYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797600607;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zWJ0kXvolMVWwgDl1qHbb+8yCCOPJk4ZsPxGTxhjEDI=;
-	b=cSj/1w87WCy/7Cs50v8BSHahXSwhrqHGswxg9itY5lMWMliFvnhtUkJZXtYlo7OFFHrG
-	 8OtkTh/ZX77+hPint1S1ZIO0Ec3wzxtA91u4b44+H87kWa5xfogzI/UVWmpnMeD0JhfWC
-	 nFkLKTM4mZKGRHBw7fwSdmIGb2k309diIe91GfxLLZJWuGZ8Iljj7HCAAFFBs/Ti5JdOe
-	 VYXX70NnL9HJoQ56V1NxbE7JSvJ6YSoA5lV+SCjXS1nj4fezpeX2svNUUBZambWfvwsEk
-	 TT8Xkd0CBHQm91fpgn2iu03Yfwgc5m6Bz6+OUDtKbxGUfb/22WSW2FvpML+H8n3XLJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601155;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
+	 UI-OutboundReport;
+	bh=NtNWtonr0AQGQv/tzznLrJeFZfS5Z2dI/WQ3leeLD7U=;
+	b=Qanpz5i7TltUPm9XZ35YVkgpDUeHMzkLXd2rPNc8mzCN8YiU7TKnEcW04LkwZu/MmIKh
+	 0rKjS7Uc9+ADhWesK8eQgBa6K6eGn/7AqRe2q3+VDbS59HSqxiNI5nmh/I5ZHf+94u2Bw
+	 +qAsDlhZvMur2V/AHCKIEOfjyNZBy4rghaBqDiZ2+4bUYb2viDV+sG1kaiTG2dpgEqSLK
+	 9qcjXHW+6elzcR+fqyLWTpKRuVHhpaW8U8Oi/y97COu9ngL0wl3kxiz3CSafW909R+jEf
+	 PpIBdAl0ZLpQuSrmo2Y/lFyFbiT4/sN8n/IC9z/BtTd5i2ljtGFZXayvtVCK+eRCB0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eN+SmBH9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oldschoolsolutions.biz;
+	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
+	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=jKxSUKGP;
+	arc=none smtp.remote-ip=217.72.192.74
+Received: from mout.kundenserver.de (mout.kundenserver.de [217.72.192.74])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E61ED606A331;
-	Fri, 18 Dec 2026 13:30:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39A6606A32F
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:39:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B39A6606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eN+SmBH9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 607D81F000DB;
-	Fri, 18 Dec 2026 13:30:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797600606;
-	bh=zWJ0kXvolMVWwgDl1qHbb+8yCCOPJk4ZsPxGTxhjEDI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eN+SmBH9pFQIn8Vs1UDfz7pBHZSVQ1AWp4Z6JNjbnUpGHkVDEeMcBIo6aSMaF4mFh
-	 0PK8A0/e/tCVUIxzE9Q4AchhqhvsKgjbq0P68Zf5G7tpzeC8s+Cu6rrO1YAkurbwUS
-	 l+nC9Gk2ngSaD1FcRaK0Au4/G6eud5nkb+AFFEef/YunE9CJB7n+3rEGGp0PwDf+wI
-	 TgdIjb9vtt58ZzEnDaMeiGRDKPiJE3Wn/RsLUjZlbuEQyFGV2ZaTjqEtWosVXtQUOq
-	 TVDxJLT8lm1znmUGl5INZIffkoXnkXLEvbNWO8FilR6DJY8St2ODj3rmqJc3fmCbIB
-	 yv83TKEvZ2Uxw==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Stefan Metzmacher <metze@samba.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.1.y] smb: client: use a counter for the nonce of encrypted messages
-Date: Fri, 18 Dec 2026 08:30:04 -0500
-Message-ID: <20261218131918.2880362-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121651-gargle-moneyless-4220@gregkh>
-References: <2026121651-gargle-moneyless-4220@gregkh>
+	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=jKxSUKGP
+DKIM2-Signature:  i=1; m=1; t=1797601152;
+ mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
+ rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
+ d=oldschoolsolutions.biz;
+ s=s1-ionos:rsa-sha256:aMbBxLNfwqPuHHhgD1JWI1Y/KIE/
+   qo95NGPlvKsuRQ2W71XZA0Fprk8M6sNssja94oqCA3pmC0z85JQUrdyyvjC1sQhwooVtkXOChs0
+   xWn0YIuOB96Y8me29BHWPbNGhPI7XP4OTwMmgkQOcV7BrWqH0ewy7J6Er8f55z4CMVUHkSlW6X0
+   eZhg+TnrfdSL47lGdoq2cGuwmWlkBWy+Oge3E/NVqDOaieBYE72KYo843BfHaQyCig39AyDC/Q5
+   F8qOlx8P++AKQDZWFAU6nsYHTHiBJ+4cRiWSqiQyieioG/ICEtrKGqT/7liCYs6kmcizRkTH4kq
+   V7RlUULZiDxhBg==;
+Message-Instance:  m=1;
+ h=sha256:
+   MMyziVfT/rUOpa3SRFYSROgb5AHYtAjPaVeqLw5OVJo=:
+   NtNWtonr0AQGQv/tzznLrJeFZfS5Z2dI/WQ3leeLD7U=,
+  sha512:
+   4IQwzTvJ4CTTuew6QCpSuDNTwDrWRfI4vDaKkQpSd91DHk0TOu8odG1s6QwzlHUvBLVOBa85qnWNYw7p09890g==:
+   cKUg+5YvzV6HdrrtpswOJ7iSlEm0Z1hDW4snFXjtkwFAaHWoT7CGul/6lNWty0NpIJaEwtJVf8uU0R+6KtW/zA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=oldschoolsolutions.biz; s=s1-ionos; t=1797601131; x=1798205931;
+	i=jens.glathe@oldschoolsolutions.biz;
+	bh=NtNWtonr0AQGQv/tzznLrJeFZfS5Z2dI/WQ3leeLD7U=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=jKxSUKGPuIxFSkIpj7iNzCvZwSJgD6jPiUcADhZWaR4wtrkSknUxefse7JSST/xi
+	 X6G/7/CW1HJIhhwHRlLKMIZWRVEXHHf3sqOPUduz7ZpmS+BI8MOvrhztdEPImogqu
+	 1TfTckyS2oLBk/MEidIfJ2JUHF8QJsTgo3A/PR11taaF6WvRrDTBmGSRsN+LGVYpa
+	 JNyvzSo0wIr7SlY9cQWduHq6oNWeJke3z90/2E2yDktOkF7ClfWsqXGm61WMTe8yg
+	 O4yVOR6NIsBnXtAC+9fGhG+neP/1Oium6jTwrxVauVxnbsaZS8yad+AWiAPntUbbh
+	 kggTDsYDQcKunYawUg==
+X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
+Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue108
+ [212.227.15.183]) with ESMTPSA (Nemesis) id 1MPosX-1y0s7E04Y7-00Otno; Fri, 18
+ Dec 2026 14:38:51 +0100
+Message-ID: <2275554e-14f8-425e-96e5-039c477dbe91@oldschoolsolutions.biz>
+Date: Fri, 18 Dec 2026 14:38:48 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,171 +82,100 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] usb: typec: ucsi: Leave the mux to the altmode driver for
+ alt mode partners
+To: Joonhoe Kim <26rote@gmail.com>, heikki.krogerus@linux.intel.com,
+ gregkh@linuxfoundation.org
+Cc: neil.armstrong@linaro.org, dmitry.baryshkov@oss.qualcomm.com,
+ tvlad744@gmail.com, linux-usb@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261103135046.1654-1-26rote@gmail.com>
+Content-Language: en-US
+From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+In-Reply-To: <20261103135046.1654-1-26rote@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:GI0F0EGuPRIk28oiZpxw0MWPgBbAu1wcNyIRntfYRzkwcpErE9T
+ KCjz4bjJYH97+ahwG8IAdbbUREZxlARcDqpB0My8OlkIBF5GzWb98ZPsIh/Tchssp9P6A3z
+ ASI2K3IVVJqTlKscSNufJA3eC5nBwHhn6Ji7OABuriQBMFZqPxiX+f3b/LQfO5B+/l37zWz
+ //z0xJ/aI8Jgu4lV60g3w==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:fiXUShe6WW0=;afcC2rwaoWxNy3XEYsz+tsoxf5d
+ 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
 
-From: Stefan Metzmacher <metze@samba.org>
+Hi Joonhoe,
 
-[ Upstream commit 00f21240b7d35885ecc74437232e56523e04ad3f ]
+On 03.11.26 14:50, Joonhoe Kim wrote:
+> Set TYPEC_STATE_USB only when the partner does not report alt mode.
+> USB4 partners keep TYPEC_STATE_USB, as they do now.
+>
+I tested this on a Microsoft Windows Dev Kit 2023 (SC8280XP) with a 4K@60
+DisplayPort monitor on the front Type-C port (8903000.phy / ae98000 DP).
 
-The nonce of an encrypted message must not be used for any other
-encrypted message within the session (MS-SMB2 3.1.4.3).
-fill_transform_hdr() filled it with random bytes, which only makes a
-collision unlikely: with 11 random bytes for AES-CCM and 12 for AES-GCM
-the probability of a collision after n messages is about n^2 / 2^89 or
-n^2 / 2^97. But with AES-CCM and AES-GCM a reused nonce reveals the XOR
-of the two plaintexts and, for AES-GCM, the authentication key, which
-allows forging messages.
+Before this patch, on hotplug `qmp_combo_mux_set()` would enter DP mode
+(mode=3D4) and get flipped back to USB (mode=3D1) ~5 ms later when UCSI
+processed the connector change.
 
-Like Samba, use a 64-bit counter of the session for the first 8 bytes
-of the nonce, followed by random bits chosen when the session is
-allocated, 32 bits for AES-GCM and 24 bits for AES-CCM. This makes the
-nonce unique for the session, also
-when several channels encrypt in parallel, see smb3_new_enc_nonce().
+With this patch applied, when `pmic_glink_altmode` switches the mux to
+DP (mode=3D4) and UCSI receives the `connector_change` with
+`partner_flags=3D0x3` (`usb=3D1`, `alt_mode=3D1`) a few ms later, the mux =
+is
+left untouched in DP mode and the display trains cleanly:
 
-fill_transform_hdr() now fails if the session isn't found, like
-crypt_message() does when it looks up the encryption key.
+[=C2=A0 371.588378] pmic_glink_altmode: notify port=3D1 svid=3D0xff01 mux_=
+ctrl=3D2=20
+orientation=3D1 pin_assignment=3D3 hpd_state=3D0 hpd_irq=3D0
+[=C2=A0 371.590659] 8903000.phy-mux: qmp_combo_mux_set() enter mode=3D4, a=
+ltmode=3D0
+[=C2=A0 371.590979] 8903000.phy-mux: qmp_combo_mux_set() exit mode=3D4,=20
+new_mode=3D1, altmode=3D0
+[=C2=A0 371.595406] ucsi_glink: connector_change con=3D2 connected=3D1=20
+change=3D0x800 partner_flags=3D0x3 usb=3D1 alt_mode=3D1 partner_type=3D2 p=
+wr_opmode=3D3
+[=C2=A0 371.595439] 8903000.phy-switch: qmp_combo_switch_set() enter=20
+new_orientation=3D2, altmode=3D0, orientation=3D2
+(no mode=3D1 overwrite from UCSI)
 
-Fixes: 026e93dc0a3e ("CIFS: Encrypt SMB3 requests before sending")
-Cc: stable@vger.kernel.org
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
-Reviewed-by: Namjae Jeon <linkinjeon@kernel.org>
-Signed-off-by: Paulo Alcantara <pc@manguebit.org>
-[ sashal: Inlined the upstream nonce-generation helper into fill_transform_hdr(). ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- fs/smb/client/cifsglob.h |  3 ++
- fs/smb/client/misc.c     |  2 ++
- fs/smb/client/smb2ops.c  | 66 ++++++++++++++++++++++++++++++++++------
- 3 files changed, 62 insertions(+), 9 deletions(-)
-
-diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
-index 27de45375c8be..b4b2b725fb57d 100644
---- a/fs/smb/client/cifsglob.h
-+++ b/fs/smb/client/cifsglob.h
-@@ -993,6 +993,9 @@ struct cifs_ses {
- 	__u16 session_flags;
- 	__u8 smb3signingkey[SMB3_SIGN_KEY_SIZE];
- 	__u8 smb3encryptionkey[SMB3_ENC_DEC_KEY_SIZE];
-+	/* see fill_transform_hdr() */
-+	atomic64_t enc_nonce_low;
-+	u32 enc_nonce_high;
- 	__u8 smb3decryptionkey[SMB3_ENC_DEC_KEY_SIZE];
- 	__u8 preauth_sha_hash[SMB2_PREAUTH_HASH_SIZE];
- 
-diff --git a/fs/smb/client/misc.c b/fs/smb/client/misc.c
-index ab34928e5ad05..3858a7e764220 100644
---- a/fs/smb/client/misc.c
-+++ b/fs/smb/client/misc.c
-@@ -85,6 +85,8 @@ sesInfoAlloc(void)
- 		spin_lock_init(&ret_buf->iface_lock);
- 		INIT_LIST_HEAD(&ret_buf->iface_list);
- 		spin_lock_init(&ret_buf->chan_lock);
-+		get_random_bytes(&ret_buf->enc_nonce_high,
-+				 sizeof(ret_buf->enc_nonce_high));
- 	}
- 	return ret_buf;
- }
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 20a166e1a5b52..eda722b273feb 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -4510,23 +4510,69 @@ smb2_dir_needs_close(struct cifsFileInfo *cfile)
- 	return !cfile->invalidHandle;
- }
- 
--static void
--fill_transform_hdr(struct smb2_transform_hdr *tr_hdr, unsigned int orig_len,
--		   struct smb_rqst *old_rq, __le16 cipher_type)
-+/*
-+ * The nonce of an encrypted message must not be used for any other encrypted
-+ * message within the session (MS-SMB2 3.1.4.3), a random nonce only makes a
-+ * collision unlikely, but with AES-GCM and AES-CCM a reused nonce reveals the
-+ * XOR of the plaintexts and allows forgeries.
-+ *
-+ * So, like Samba, the nonce is a 64-bit counter of the session followed by
-+ * random bits chosen when the session is allocated, 32 bits for AES-GCM and
-+ * 24 bits for AES-CCM.
-+ */
-+static int fill_transform_hdr(struct TCP_Server_Info *server,
-+			      struct smb2_transform_hdr *tr_hdr,
-+			      unsigned int orig_len,
-+			      struct smb_rqst *old_rq)
- {
- 	struct smb2_hdr *shdr =
- 			(struct smb2_hdr *)old_rq->rq_iov[0].iov_base;
-+	__u64 ses_id = le64_to_cpu(shdr->SessionId);
-+	__le16 cipher_type = server->cipher_type;
-+	u8 *nonce = tr_hdr->Nonce;
-+	struct cifs_ses *ses;
-+	bool found = false;
-+	u32 high = 0;
-+	u64 low = 0;
- 
- 	memset(tr_hdr, 0, sizeof(struct smb2_transform_hdr));
- 	tr_hdr->ProtocolId = SMB2_TRANSFORM_PROTO_NUM;
- 	tr_hdr->OriginalMessageSize = cpu_to_le32(orig_len);
- 	tr_hdr->Flags = cpu_to_le16(0x01);
--	if ((cipher_type == SMB2_ENCRYPTION_AES128_GCM) ||
--	    (cipher_type == SMB2_ENCRYPTION_AES256_GCM))
--		get_random_bytes(&tr_hdr->Nonce, SMB3_AES_GCM_NONCE);
--	else
--		get_random_bytes(&tr_hdr->Nonce, SMB3_AES_CCM_NONCE);
- 	memcpy(&tr_hdr->SessionId, &shdr->SessionId, 8);
-+
-+	if (CIFS_SERVER_IS_CHAN(server))
-+		server = server->primary_server;
-+
-+	spin_lock(&cifs_tcp_ses_lock);
-+	list_for_each_entry(ses, &server->smb_ses_list, smb_ses_list) {
-+		if (ses->Suid == ses_id) {
-+			low = atomic64_inc_return(&ses->enc_nonce_low);
-+			high = ses->enc_nonce_high;
-+			found = true;
-+			break;
-+		}
-+	}
-+	spin_unlock(&cifs_tcp_ses_lock);
-+
-+	if (!found)
-+		return -EAGAIN;
-+
-+	/* the counter can't wrap in practice, but never reuse a nonce */
-+	if (WARN_ON_ONCE(low == 0))
-+		return -EIO;
-+
-+	put_unaligned_le64(low, nonce);
-+	if ((cipher_type == SMB2_ENCRYPTION_AES128_GCM) ||
-+	    (cipher_type == SMB2_ENCRYPTION_AES256_GCM)) {
-+		put_unaligned_le32(high, nonce + 8);
-+	} else {
-+		nonce[8] = high;
-+		nonce[9] = high >> 8;
-+		nonce[10] = high >> 16;
-+	}
-+
-+	return 0;
- }
- 
- static void *smb2_aead_req_alloc(struct crypto_aead *tfm, const struct smb_rqst *rqst,
-@@ -4793,7 +4839,9 @@ smb3_init_transform_rq(struct TCP_Server_Info *server, int num_rqst,
- 	}
- 
- 	/* fill the 1st iov with a transform header */
--	fill_transform_hdr(tr_hdr, orig_len, old_rq, server->cipher_type);
-+	rc = fill_transform_hdr(server, tr_hdr, orig_len, old_rq);
-+	if (rc)
-+		goto err_free;
- 
- 	rc = crypt_message(server, num_rqst, new_rq, 1, server->secmech.enc);
- 	cifs_dbg(FYI, "Encrypt message returned %d\n", rc);
--- 
-2.53.0
-
+Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
