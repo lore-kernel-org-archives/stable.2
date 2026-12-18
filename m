@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596327;
-	b=vU0+qfWqimyAlX8fmgSrNsAU7C4b5JNJrIi69xUaW18nlD20+XWBjeUWU2WjCsMoYnTq
-	 2rKaaUYqv+JlfGvAwTZC2WDt4cwYhlS3K7qiZp6RxNNp5Yp3yL7XYR4gnjQMxqcUUhLT7
-	 OyG8Irb6lv+8AuKESa5us1U7rdTyk7xEbUIJuVV95WpWyCbonzY4XOlEGVGDSyQC3ounn
-	 sgJkZBKG3ul9OjvksnQbGZt7zGg/jDPvcBy88T7UYE6y8Twl4jApAPgDOsyttc0B1NYBj
-	 0uP6hystw+FMJ8aq28t+jYdMZiRD276XNO+IX0kIDlLK93yGUdRvKrXkN13tdMJ9BcA==
+	t=1797596352;
+	b=z8nmTQUlsTbFwqD7F/vDdlya8/ZmJm8pba8whiaL+zQjDGyDUTnHMtr4WBJ+zvOx1uPS
+	 nrSirOgGQkblqWj9TknmnIVazrHIlvSkh+irFncX4I5jlvGGeqd4ZOCvVkb5eWM5wsSgy
+	 6oTQe4Gm+tqkZBfqvHQ+dRus8Fz8Od7XtcGnzCgQOIym5L5BZ4dZKtLcL1GSQ+8QMjTvd
+	 7EQymL52zO3D+h06bGBUJ4+PT6lUOJxew4KMOCvZYgXqpueYvSbr9FGJ7WdyiS7H73RFO
+	 GWgVenCknfOjNzIM60cXoql7+NKjFa/EkaiBdrNGNpGoLE3n/b/m7ycabxWfQB7740A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596327;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=U6+EYPmTVUyDluwDyDWb2iyHeZ/J8A+4/5aimZaWRA8=;
-	b=wItTWMITAS8SeX5EZhlCRH4LKXJkAkL4VbjJ1jkUs/PTItChzR9vNS/wgirY18ef0fSR
-	 XyANPk1d/Acq9UvXSGnk9d4sydsq6/R4qIxqq1VhMdctCLcVoVW+x6P5LOGBoYhp4FhEs
-	 8AhUCOJXVXUVL+6PFl1aM+x7TewPPTjiDFM9a+JIsi9tbtskhBxIiz99JasjQCxmUNsxR
-	 c7/ImdY9Zbv81SzwJTUFhjnG4EL514FJmz04verTOUY4L3EGXYFfYkS9AyhRmNzUJtNfi
-	 xcWlPBKDR2Vg9jD6N8BFiO6fMJwL3yLyaqHyYH+XmHF5HDmkaNqEyBsIWcbAFJ7+EUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596352;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=86XXmwzIueokZU3TATxxxxPsxqRogGjPvm19AG4wjIw=;
+	b=x830UTZ8oy7mhplf/0ug2bXXA1lm/JKmLJWQpLJFhMWZwb9az/XRfYKgVLpdk9u4UyPj
+	 QSOgjCOwZunVjxYqkK3d0/6QJ+xW3qRrTRhRInK0PtlbpUh2HrYRS1KrtOdPZpcSms9hB
+	 HzmNvqv5dGP8acfOr3KMEyz2Uqi2dgKj2m2nWVhenlFxRvBYPE07Z7uSW5es2pe8XXrGW
+	 xNYen9pgr2iTHZ7OHRcgUL7jNPSmp24KS6k9W2a7lmtZtNsZyRQd6nJDEClC/25wU2fxM
+	 aFliaGxn608BN1uH6JBowVH6SHWxMHVBrrkPQ4m/FbkRMvZpLYQlaiJ0HQ8zR28s0DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jT3EfLq8;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0KmhAZ4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6738B606A331
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:18:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6738B606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 421F6606A32D;
+	Fri, 18 Dec 2026 12:19:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jT3EfLq8
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so1376075f8f.0
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 04:18:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797596325; x=1798201125; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U6+EYPmTVUyDluwDyDWb2iyHeZ/J8A+4/5aimZaWRA8=;
-        b=jT3EfLq81/F6BkqReSrfQ516w1Fwn/bWOthsvrhscEyMcW3H0sWZg/CVOkjT2aKtW/
-         wlsPLu2qpKiwpVvvLYDPIXSXt8KzdfQ571TMI8jwKMAogMMfHReqJDGeWobr5JckFltx
-         VJRvQT8zKYGTIWUjZZ+ez5aJmHPEwUkLrkcHgasDKcQk4Pg/IddQYeniT/JnDA8mbaMD
-         mZw3O9cwoD5PIMwVnp3AVu9qu3ICPLMXir309mP10reTC8wRuBjElfOppj53GAXEa9Np
-         AcqCIf5gUUshLzwjwTBIC42CTNWiDKIXLnvIwHbfcx/d3qV2/I4vqxutjYu8jrgQ372b
-         M4KA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797596325; x=1798201125;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=U6+EYPmTVUyDluwDyDWb2iyHeZ/J8A+4/5aimZaWRA8=;
-        b=hHFBX68CJFBnpnnxtfKtNWVJmUhsAIJIK/vYmr9nfH2SEPBjdVxIM5RisT/kHsmkQ+
-         MISV/fyZE+rHmPZRvLiH2We3FvTBTs9E9lNt09qXDtbLwJcrRbiO/vnMcR9P81AwMKGD
-         g+pBTW5r5gPEIprhqlf4VZaUtlL9mtUnkbVUF2jAyD/99xxj600r90UzJq8Wd4SPqTAb
-         /gmDEXEWDSYHgo+KrGZzA7luW/U7w/+fTpvcgZeEqSkMxvehxzFvLj3OoH87RhqKOXsC
-         HiZBdxVW9EUcpImlaByS+tK1fwfGbyHtnuO3g6SvOb3YRY7AY1Z7VyKPYyauSwo99ZMi
-         1SaA==
-X-Forwarded-Encrypted: i=1; AL+hErGy/ES1xep3ldFcYR3dXlXibGADrNCoak3YzqlzdHMjxisKeF/EdWqLePDGTLFaNcZ1iiKgtl4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHul4xF0PmFVGuH8gWImYyTIbnAv3xMi59dQdRenTGS5aJQJhEx
-	JsoJMchlwA/XrUnV6M2MB8fC4huNUEgEn/BZohyO+XyJx8gJInkF/otU
-X-Gm-Gg: AZFdTZfnkkSm70sn9zX7PujwGRx3JtM5A7HDgOQiypBTLoK6+ucKh2X7fByzP6GBMap
-	UacqpdZxiTOC5FD42K/6CnAeVH13x8MsvidOrloMZLpVh4tsgzvJikt1pQmSCjPFHkpavKXkdr2
-	wHlpBGeTJuqs6GtAPtaxMjltyWAjQXA4dEfw40GMH4/ZaQVEg3O4Z6JBleZ8YNt4QxuyL97zFzp
-	63nlbJgag7FNfyxsVPCISaz+A2pBQm6KVf3ec1hrdKPCCoySvHBCv55TFbfU5Yz4QqyL0lVAZxh
-	9CCSD/4zxJzS5nE2VA9vlzR30CQAaGuWMkpA2WLIg7festlBo0AB9Mg55KuBrYQC6W988IZ9RJd
-	0YrvOAOpy5kf0yrCGbegUYCmVVXoaLW69WF40nVOJAEvq5xpGRMfONKEsjvot1H0YLULVNud8Ae
-	a3d++t4lgs9Pah/2e3S+H97LLXszLIiq+h+3e0R0fKmW/Tz9atL8eAzSnFJNZh43vX05S4ODj6G
-	nPOXdMNEFfTXEWNvfFda9HUaXiX4VJaaKup/EvDHERxl5x+oOGkCa/6gDZUNjSovTLX1f61njSi
-	g4zeCd1F3VcnfuiUSPoKiQrey1pqB0FuyvffgksVRs380RsKq401HezJJNi5OYY=
-X-Received: by 2002:a5d:5f88:0:b0:4e4:93e9:6bbe with SMTP id ffacd0b85a97d-4ec2001aa02mr10115353f8f.33.1797596324635;
-        Fri, 18 Dec 2026 04:18:44 -0800 (PST)
-Received: from fedora ([5.131.7.59])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm19502399f8f.58.2026.12.18.04.18.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 04:18:44 -0800 (PST)
-From: Petr Vaganov <petrvaganoff@gmail.com>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	ipsec@lists.linux.dev,
-	netdev@vger.kernel.org
-Cc: Petr Vaganov <petrvaganoff@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Christian Hopps <chopps@labn.net>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net] xfrm: reject IPTFS SA creation when xfrm_iptfs module is unavailable
-Date: Fri, 18 Dec 2026 19:18:33 +0700
-Message-ID: <20261218121834.157491-1-petrvaganoff@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0KmhAZ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 478011F000D9;
+	Fri, 18 Dec 2026 12:19:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797596351;
+	bh=86XXmwzIueokZU3TATxxxxPsxqRogGjPvm19AG4wjIw=;
+	h=From:Date:Subject:To:Cc;
+	b=M0KmhAZ4q2C3oTMzRyM8clOSbkYCzq01JKzb38eFrlqAU73DnuvPYjW5GV6bRMh7l
+	 VA1Zs7T8DCSkhkQd2DSxso+uWOK4ksMDweXTD0SF6ubQgM335laCc5uTtEI1Dj7JoC
+	 lWg7wH87xCk3gAiRf/RL2Iq1+BOmLJdMwHSCyKB9MMc54iFSlRQ7NojExgs3F9XS7G
+	 zdxqRwXoogqsc4yxMHBpQONfha2ANyO8GEEknwl7pAArEtVVx6ToLlRLdRQ/RhD5a3
+	 lHmTEkI0VOWqYtAFZbnYEa3a3MVKMju3pn85pMu0+4MbDkYzWA7rGUjyr8Mz3h14RI
+	 1KMk2xTorIC3w==
+From: Joshua Crofts <crofts@kernel.org>
+Date: Fri, 18 Dec 2026 13:18:56 +0100
+Subject: [PATCH] usb: gadget: u_audio: fix use-after-free and leaks in
+ stream start path
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,51 +53,190 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-usb-gadget-audio-fix-v1-1-dbb900f597ab@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAK8kJWsC/yXMwQqDMBCE4VeRPXfBpCLiq5QeYnZM14OWrCkF8
+ d2btsdvYP6DDFlhNDYHZbzUdFsr3KWh+AhrAqtUk29977wbuNjEKUjCzqGIbjzrm6WD7+ZrRC+
+ R6vWZUedf9nb/28q0IO7fFp3nBzP/kU94AAAA
+X-Change-ID: 20261218-usb-gadget-audio-fix-d4e24f3ce6dc
+To: Neill Kapron <nkapron@google.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Ruslan Bilovol <ruslan.bilovol@gmail.com>, 
+ Felipe Balbi <felipe.balbi@linux.intel.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>
+Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org, 
+ Joshua Crofts <crofts@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797596350; l=5355;
+ i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
+ bh=gbcdRBuViKExmw1FnmoqfE6u6GVr6X1AG0EspsaA7eE=;
+ b=7vxKmNfv+x+8RyAGUAqwUuQNLivf2bYClHbMoaKisuli1N0/4Z71ya4nMVG4hZ1G+1HXqQsgv
+ Nj8vAQ/Bqt7ApYeNGcSMsU8mrDdJlT2CT92Xec2t3V8BeTEoJt2ZvMJ
+X-Developer-Key: i=crofts@kernel.org; a=ed25519;
+ pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
 
-__xfrm_init_state() silently succeeds when XFRM_MODE_IPTFS is requested
-but the xfrm_iptfs module cannot be loaded, leaving x->mode_cbs as NULL.
-Subsequently, xfrm_state_mtu() triggers WARN_ON_ONCE(1) in its default
-branch when processing an IPTFS SA during bundle creation:
+u_audio_start_capture() and u_audio_start_playback() can be entered
+while the stream endpoint is already enabled, either when the USB host
+sends SET_INTERFACE(alt=1) twice in a row without an intervening alt=0,
+or after a prior allocation failure left the endpoint enabled and its
+requests queued.
 
-  WARNING: CPU: 0 PID: 61268 at net/xfrm/xfrm_state.c:3362 xfrm_state_mtu+0x513/0x6d0
-  Call Trace:
-   xfrm_init_pmtu net/xfrm/xfrm_policy.c:4018 [inline]
-   xfrm_bundle_create net/xfrm/xfrm_policy.c:2785 [inline]
-   xfrm_resolve_and_create_bundle+0x4e59/0x5e20
-   xfrm_bundle_lookup net/xfrm/xfrm_policy.c:3114 [inline]
-   xfrm_lookup_with_ifid+0xe78/0x4820
-   xfrm_lookup net/xfrm/xfrm_policy.c:3344 [inline]
-   xfrm_lookup_route+0x63/0x350
-   ip_route_output_flow+0x239/0x2e0
-   udp_sendmsg+0x2557/0x30a0
+Because usb_ep_enable() returns 0 immediately when the endpoint is
+already enabled, the request loop re-queues requests that are already on
+the UDC's request queue, corrupting the request list (and overwriting
+prm->req_fback, leaking the previously allocated feedback request).
+On the subsequent SET_INTERFACE(alt=0), disabling the endpoint hits a
+slab-use-after-free and RCU stall:
 
-Return -EPROTONOSUPPORT early in __xfrm_init_state() to prevent creating
-an SA in an inconsistent state.
+BUG: KASAN: slab-use-after-free in vep_disable+0x28b/0x2d0
+Read of size 8 at addr ffff888010f31b68
+Call Trace:
+ vep_disable+0x28b/0x2d0
+ usb_ep_disable+0x8e/0x1e0
+ u_audio_stop_capture+0x400/0x690
+ afunc_set_alt+0x281/0x330
+ composite_setup+0x1236/0x7e60
 
-Found by fuzzing with Syzkaller.
+In addition, both stream start paths have incomplete error handling:
+- prm->ep_enabled is set before usb_ep_enable() succeeds.
+- Allocation failures in usb_ep_alloc_request() return -ENOMEM without
+  freeing previously allocated requests or disabling the endpoint.
+- Feedback request/buffer allocation failures in u_audio_start_capture()
+  return -ENOMEM without cleaning up the feedback or capture endpoints.
 
-Fixes: 7ac64f4598b4 ("xfrm: add mode_cbs module functionality")
+Fix this by stopping the active stream first if prm->ep_enabled is
+already set, setting prm->ep_enabled only after usb_ep_enable()
+succeeds, and unwinding the feedback and data endpoints on all
+allocation failures.
+
+Fixes: eb9fecb9e69b ("usb: gadget: f_uac2: split out audio core")
+Fixes: 24f779dac8f3 ("usb: gadget: f_uac2/u_audio: add feedback endpoint support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Petr Vaganov <petrvaganoff@gmail.com>
+Signed-off-by: Joshua Crofts <crofts@kernel.org>
 ---
- net/xfrm/xfrm_state.c | 3 +++
- 1 file changed, 3 insertions(+)
+Verified on x86_64 with usbip-vudc, vhci-hcd, KASAN, kmemleak and
+failslab: both duplicate SET_INTERFACE(alt=1) -> alt=0 (with
+req_number=1) and injected feedback buffer allocation failures now
+complete cleanly without KASAN reports, RCU stalls, or memory leaks.
+---
+ drivers/usb/gadget/function/u_audio.c | 36 ++++++++++++++++++++++++++---------
+ 1 file changed, 27 insertions(+), 9 deletions(-)
 
-diff --git a/net/xfrm/xfrm_state.c b/net/xfrm/xfrm_state.c
-index d7b00be32203..4f015d413417 100644
---- a/net/xfrm/xfrm_state.c
-+++ b/net/xfrm/xfrm_state.c
-@@ -3467,6 +3467,9 @@ int __xfrm_init_state(struct xfrm_state *x, struct netlink_ext_ack *extack)
- 		module_put(x->mode_cbs->owner);
- 		if (err && !x->mode_data)
- 			x->mode_cbs = NULL;
-+	} else if (x->props.mode == XFRM_MODE_IPTFS) {
-+		NL_SET_ERR_MSG(extack, "IPTFS mode requires xfrm_iptfs module");
-+		err = -EPROTONOSUPPORT;
+diff --git a/drivers/usb/gadget/function/u_audio.c b/drivers/usb/gadget/function/u_audio.c
+index 83019d359c8d..d01d843376f8 100644
+--- a/drivers/usb/gadget/function/u_audio.c
++++ b/drivers/usb/gadget/function/u_audio.c
+@@ -602,6 +602,9 @@ int u_audio_start_capture(struct g_audio *audio_dev)
+ 	int req_len, i, ret;
+ 
+ 	prm = &uac->c_prm;
++	if (prm->ep_enabled)
++		u_audio_stop_capture(audio_dev);
++
+ 	dev_dbg(dev, "start capture with rate %d\n", prm->srate);
+ 	ep = audio_dev->out_ep;
+ 	ret = config_ep_by_speed(gadget, &audio_dev->func, ep);
+@@ -612,18 +615,21 @@ int u_audio_start_capture(struct g_audio *audio_dev)
+ 
+ 	req_len = ep->maxpacket;
+ 
+-	prm->ep_enabled = true;
+ 	ret = usb_ep_enable(ep);
+ 	if (ret < 0) {
+ 		dev_err(dev, "usb_ep_enable failed for out_ep (%d)\n", ret);
+ 		return ret;
  	}
- error:
- 	return err;
--- 
-2.56.1
+ 
++	prm->ep_enabled = true;
++
+ 	for (i = 0; i < params->req_number; i++) {
+ 		if (!prm->reqs[i]) {
+ 			req = usb_ep_alloc_request(ep, GFP_ATOMIC);
+-			if (req == NULL)
+-				return -ENOMEM;
++			if (!req) {
++				ret = -ENOMEM;
++				goto err_out_ep;
++			}
+ 
+ 			prm->reqs[i] = req;
+ 
+@@ -660,8 +666,10 @@ int u_audio_start_capture(struct g_audio *audio_dev)
+ 	req_len = ep_fback->maxpacket;
+ 
+ 	req_fback = usb_ep_alloc_request(ep_fback, GFP_ATOMIC);
+-	if (req_fback == NULL)
+-		return -ENOMEM;
++	if (!req_fback) {
++		ret = -ENOMEM;
++		goto err_fback_ep;
++	}
+ 
+ 	prm->req_fback = req_fback;
+ 	req_fback->zero = 0;
+@@ -670,8 +678,10 @@ int u_audio_start_capture(struct g_audio *audio_dev)
+ 	req_fback->complete = u_audio_iso_fback_complete;
+ 
+ 	req_fback->buf = kzalloc(req_len, GFP_ATOMIC);
+-	if (!req_fback->buf)
+-		return -ENOMEM;
++	if (!req_fback->buf) {
++		ret = -ENOMEM;
++		goto err_fback_ep;
++	}
+ 
+ 	/*
+ 	 * Configure the feedback endpoint's reported frequency.
+@@ -688,6 +698,8 @@ int u_audio_start_capture(struct g_audio *audio_dev)
+ 
+ 	return 0;
+ 
++err_fback_ep:
++	free_ep_fback(prm, ep_fback);
+ err_out_ep:
+ 	set_active(prm, false);
+ 	free_ep(prm, ep);
+@@ -722,6 +734,9 @@ int u_audio_start_playback(struct g_audio *audio_dev)
+ 	unsigned int p_pktsize;
+ 
+ 	prm = &uac->p_prm;
++	if (prm->ep_enabled)
++		u_audio_stop_playback(audio_dev);
++
+ 	dev_dbg(dev, "start playback with rate %d\n", prm->srate);
+ 	ep = audio_dev->in_ep;
+ 	ret = config_ep_by_speed(gadget, &audio_dev->func, ep);
+@@ -754,18 +769,21 @@ int u_audio_start_playback(struct g_audio *audio_dev)
+ 	req_len = p_pktsize;
+ 	uac->p_residue_mil = 0;
+ 
+-	prm->ep_enabled = true;
+ 	ret = usb_ep_enable(ep);
+ 	if (ret < 0) {
+ 		dev_err(dev, "usb_ep_enable failed for in_ep (%d)\n", ret);
+ 		return ret;
+ 	}
+ 
++	prm->ep_enabled = true;
++
+ 	for (i = 0; i < params->req_number; i++) {
+ 		if (!prm->reqs[i]) {
+ 			req = usb_ep_alloc_request(ep, GFP_ATOMIC);
+-			if (req == NULL)
++			if (!req) {
++				free_ep(prm, ep);
+ 				return -ENOMEM;
++			}
+ 
+ 			prm->reqs[i] = req;
+ 
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261218-usb-gadget-audio-fix-d4e24f3ce6dc
+
+Best regards,
+--  
+Joshua Crofts <crofts@kernel.org>
 
