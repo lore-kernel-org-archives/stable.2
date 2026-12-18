@@ -1,92 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589248;
-	b=BlDcWT22DcAJNo/o6XAlfS0hwgbhXlWwmYPSMKYe7OK1rkjFfMkV+1ulb+eHjUL6KcwE
-	 Dbqk0cJuyfO14lILePq7XdA3sx4xTVOyzsstjnRIbkwqb3aREk1kR+zGTfYhQLjC7Z+LU
-	 SpJZWobrST4Ow7EwRx4x3ggn5I159MxHiAu5HzYOakoyxRGnzDbaIIzLNwuvKb1ytifKc
-	 9ns4FBWixwjEA8wUHAy7euw51H+KokWDk20pwdhJ4bLBr/XE8bkPlpIEmtXiN3aJ7aKoV
-	 Bm1piNAIVZleMaceIGnRl8v+Y6g6FgYhnQEFBu03m9XBU6qoyru/lyTizvi2FwBn79g==
+	t=1797589281;
+	b=ragsKcaL+8j+jMB6bWQHvbo7JGLoI8nJ/CQho3OJRNA7M6mTF142Lvn6HzMTMz/TZBsE
+	 WqRug4VjetOXIzLScd+xEm+wVtfuxMd6juTgO0YW1nmmWU2PvwIFsy3fF4n+jFz/8fUJq
+	 Q5268pQXTZBvMu2B53HtIYjzV1gACR46HYHa8F4L0XMurJXMxBbID2lnLTj2QCbJ1BdjL
+	 YGcRCQgjKinYlJDnNe7OOwm6z+M+HqdvRrXryYKGx0S6HDbSL90rSZcbRd3991WWPl45d
+	 z45wMYrlimlpOn2JjhoXXpZNlQhMWM7zClRnpXQ+8+6N8GtSMLa/GevmltWPGuZRfOQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589248;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6G+/AuoMi7sn+vQXqcaOUcrwvr1jRSmQH82PqRnpUv0=;
-	b=ppKKrG1rwckdmOj16Ilt27qd3s6Qpogrg5EgsN6wQrw5ty4O/uQZ0og4jQgz7LgyLM27
-	 /R0+VJnEc/OWQimuabWuK4WqSIcl6aIEO+UYaFOGTHXjd3MCwRDu38fUz7t+utnb1wAVI
-	 IbU4LIlydzNHBgOtkjR2Fv4Azpsi9mA97YUrzslPhpAjMZgvKxJ8S1BtlTKcAD6MzFp4p
-	 KCdfn8s+bwt7Vlf8Bzs+0XgPxUN66zaJNFZRFFu3YOhyaVv5yj169FkCPgTNeAkKkgITI
-	 YvaFfPObtUxGZTbpAqTPZR628k1BwM3TWWfZ2Jm6lt9eEAGOoeA9ZbXF5XKyXUwzxag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589281;
+	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=E2Wkpc1YzWplc4xN3x/S7pddoXcBU1simBUK63mwBBk=;
+	b=37xHGL1XikCjR1BshTARYxRG9Lwo5uLS/Tojl1rGNRe2Q0SAY6MYUFT9LumP3O7TpHuc
+	 MJk0uMrmEaqs9J0WLkJuw7PDU1F0ge3tuWp2c7BbjoUMYRdmvOCwaQzmS7Sp6UXlmdTJG
+	 GE89swt2kpakXBTAND3P/tPSVhAmTUAgiOCiU4yw+N/mqBxEdITeLj66KRr7NpwAGwcac
+	 bGooaBJXk2YLkDvQ27WLPSvEKwEaaAZO4A2FqzM7xUXOdxeKMKaSZMX1X85EDajsRWVrQ
+	 k/VX4fFF2vi/RB8+mwbD/k9I1zo4LlWYMeOS7Ev55n7hLfPC50mgITD+DYWq7TvFxBg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MwCTNnB+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S93U59nr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CBAA606A6B9;
-	Fri, 18 Dec 2026 10:20:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CBAA606A6B9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E9EE606A333;
+	Fri, 18 Dec 2026 10:21:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MwCTNnB+
-Received: from pengutronix.de (p20030102af17cb00ce3a85e7338f6e9b.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:ce3a:85e7:338f:6e9b])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 91D50205C5C;
-	Fri, 18 Dec 2026 11:20:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589241;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6G+/AuoMi7sn+vQXqcaOUcrwvr1jRSmQH82PqRnpUv0=;
-	b=MwCTNnB+x4aNubkVd6cBsFjm0FCUMmm51zrbiMm0qnU2In8aFg6vHbvYDkzxS3iwMN4sfL
-	Xbjsi1S73y80yffdfd1yLfyOYynXw0x+XM78+8IIAIQLQcEnqeNpkQ/YmhsFtjnuk8npnZ
-	XNcqodv57xDxk1Iz3XrtD9xLh+P3vUN6YIkCB1Nwfm4hLkWPd7bU44tZXZtREVYDrxHiD9
-	qjkVrMG0+D7/Ug2zSdN8xxs5Kb7+7z54Du8H+8LCM9bEZCy/wqfTb3UHqRw/hoobU5Vrp4
-	VxKN0AmuthjtmnQyIbr5MuJGWgZmVOF9Wv/brkTlmITQ7fV2R9Pm5UsRXKbZpA==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589241; a=rsa-sha256;
-	cv=none;
-	b=UYqPSjDfiZj7uDCPOCUib7MKeg1ZPmEzitvYQSoFuI/sZJfUeOHkpHz7dVKfQU65RuKmyv
-	OzkdansJiJ60c+ltsCL5ikFQiM0o9CcB5yKVKtOGqsfgSiXqmt1N9yUJYaraYQmarfT6Zc
-	ZxoVlngfMxz+ar5heg4UwhQ7626rLolHh72rd82vupdL9RtQIiQCg27I2FIOICRN6E73PK
-	MHlxlykQgJERt69isqsA/0vj+zMns/zNFbQWpVY5UrFReXzGEavbbvfxPbcvfXmm9XUNFn
-	D+LUFYBMRU3x3zioO6jxHCNtT7t9iZXmWcsBzCm1gx9T7qw/2WZ184Q5DwlIfg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797589241;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6G+/AuoMi7sn+vQXqcaOUcrwvr1jRSmQH82PqRnpUv0=;
-	b=FV5GDgaMbeQHkZLfjSUXIHionQY30Jf+Dmioxn5/jDGpd2VHli2032nt4kS1gveHeNyDss
-	x1igCFUQTVR3e/KPpBh3o//j+FUcA84J8+jWnQf5irvq7GBboKoyg7vA/itFlvh+hbJ5fm
-	aEs92Pn7yQTT9fgWM6gvZp2fXIgcMvg82EprKQFmarO0IxGBFXbu85C4vF16oqVx4fPmeh
-	BDqwgnDH9+KXuuHNXvbJoydxjMc+BzLCaDvnDGi74ESLK+06zsfEcJ9GbxQpRWK2TFNNf/
-	QzAYthkL4kLFjMCLpdJlyBMAMAq3i1WiXTk/honegcOGTXBbjIGEQHHGnR+TvA==
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	linux-can@vger.kernel.org,
-	mailhol@kernel.org,
-	socketcan@hartkopp.net,
-	kernel@pengutronix.de,
-	Marc Kleine-Budde <mkl@pengutronix.de>,
-	stable@vger.kernel.org
-Subject: [PATCH net-next 13/16] can: esd: acc_start_xmit(): avoid use-after-free of skb after can_put_echo_skb()
-Date: Fri, 18 Dec 2026 11:02:25 +0100
-Message-ID: <20261218102036.781628-14-mkl@pengutronix.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218102036.781628-1-mkl@pengutronix.de>
-References: <20261218102036.781628-1-mkl@pengutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S93U59nr
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797589281;
+	b=svhBoBfjyocmW97PXj/W0LmzZm7Ha4xyfZ7Lvb8VKwFdTS0ULoJ45eB0mCOopJsmgyrr
+	 WDxhsdNi3g7QT3PbpksWbit1eoBEQDBB8s9KIIFpr2jAFdRraDOFLhduIhvLoIwpAmKoJ
+	 eObJ3pnE0va+EqVv3RmTR9FhQZdMusOAb3H+8et5s1r84ZB43apIWSA0OrQVQhzf2smXJ
+	 sgtzUGRyWLBXF3vie1qXxHVOalrqVqxa2hpE/MZbNqmc0DQIWpNXX4X79vRmPCxDA72qz
+	 T2RHbodW9eScUtT7Os7vPcob25VwoUSSHPubFa4CW/XyBa6ocJMkNPeNVV6iTH9MKeA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797589281;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=E2Wkpc1YzWplc4xN3x/S7pddoXcBU1simBUK63mwBBk=;
+	b=WPrYHYUAVk4tZN4+8eR/wdOpLr7TndMUtql6AIIeSGo3dx+iDoyh029i4vAFklvQhPw0
+	 UMNEg4ZqUeP6MlRqArBuROSRwdMOjesO+pDNq6FMJtr27tQV5I+sEF1amHLTIY/NXGbbq
+	 OEoNuREyzmmMomdaQNgeIqUp6UvNhCo2j7dKWi8DAQPnl4EJMugiWum1N/wVSRcAL4F/M
+	 gpbPHt9+Xpw7X5xKb9K0Flv9QqwfmoMoSdJSY9UgudS82TksoQCq9rdi1WlXzQK9w3pXG
+	 BrErV2LlejmiUCqKWuef7PdJ4qSrnDhMlduIBwtN37TqRldYEfxNCoQReW5PIi9aZcg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 735EC1F000D9;
+	Fri, 18 Dec 2026 10:21:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797589281;
+	bh=E2Wkpc1YzWplc4xN3x/S7pddoXcBU1simBUK63mwBBk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
+	b=S93U59nrFTwJkxCBOs3X4dwL33Rb3L28CVFnkRA34yOaT0lhVq9JZ2LZ+R47G87YK
+	 cfb3VwQlu2zRfyRqTit+aHmKRr8kBAhUe/kZU06c4EE+XsZyo0s4W+7oBpUFH27mAN
+	 Iz80T8DsNGir6A/xtt4HBz3ydVqkzL7iNVnxqVmIxqzvpoPWAuiEsnhOSlqqATmfnS
+	 OuaEEfZxwJimK3HvCmCs92BVMAVEynijZduZ2rvCSbbpPvfxpJ3Uwkd1v6Ox6uzHog
+	 n5a5yue+QZgWFhZt0ofAwAHi6cnUeD7sTv08llh71IZ6r+vs1JW3X4JdmtN0D6MrNB
+	 GgDWms3dqlfzA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id F3FD655224;
+	Fri, 18 Dec 2026 10:21:19 +0000 (UTC)
+From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org
+Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
+ Arnd Bergmann <arnd@arndb.de>, Jianping Li <jianping.li@oss.qualcomm.com>, 
+ Jialin Yang <zeshimengxin71453@gmail.com>, stable@vger.kernel.org
+Subject: [PATCH v2 2/2] misc: fastrpc: release unused remote heap on reboot
+Date: Fri, 18 Dec 2026 18:21:20 +0800
+Message-Id: <20261218-fastrpc-reusable-cma-v2-2-e7a1a8d46eef@gmail.com>
+In-Reply-To: <20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com>
+References: <20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com>
+X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -96,67 +94,195 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589278; l=6319;
+ i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
+ bh=fjWm1ZQBet4s8vHGanw12Q5p76idp3XQGQSzGCrO5zQ=;
+ b=pUxoVQfuZSI+MoppZUEXc6ZRcllMB5nRinigugaXi+8z9lthgA9cAv6EXkTJEJgNxFq5pT3kq
+ fR6X/L84uA5CJg0dLqvp4CG6qWMZOP7OUuoM+huYxW+EMf+4PDZY0Wm
+X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
+ pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
+X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
+ with auth_id=1923
+X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
+Reply-To: zeshimengxin71453@gmail.com
+Content-Transfer-Encoding: 7bit
 
-After the call to can_put_echo_skb() in acc_start_xmit() the skb is invalid
-and not accessed anymore, but acc_txq_put() will access the skb's data.
+From: Jialin Yang <zeshimengxin71453@gmail.com>
 
-So far acc_txq_put() first loads the CAN data into the controller then
-starts the TX. Move the start-TX functionality into the acc_txq_start()
-function.
+fastrpc_init_reserved_mem() assigns the Audio PD reserved-memory region
+to the DSP during rpmsg probe, but driver remove does not run on reboot.
+If the Audio PD never received the heap address (audio_init_mem is
+false), a warm reset leaves the XPU assignment in place, so the next
+boot can hang when the HLOS accesses pages still owned by the DSP.
 
-In acc_start_xmit(), first load the data into the controller using
-acc_txq_put(), then can_put_echo_skb() and finally start the TX with
-acc_txq_start().
+Register a reboot notifier that returns the region to the HLOS and
+frees the DMA pool allocation when the Audio PD was never initialized.
+If audio_init_mem is true, leave the region assigned because the DSP
+may still be using it.  Place the notifier block at the end of struct
+fastrpc_channel_ctx to keep the existing field layout unchanged.
 
-Link: https://patch.msgid.link/20260929-esd-fix-skb-deref-v2-1-542e3e19fb25@pengutronix.de
-Fixes: 9721866f07e1 ("can: esd: add support for esd GmbH PCIe/402 CAN interface family")
+Detach the cached region under cctx->lock while checking
+audio_init_mem, and recheck the region under the same lock in
+fastrpc_init_create_static_process(), so userspace cannot start handing
+the heap to the DSP while it is being returned and freed.  Unregister
+the reboot notifier at the start of fastrpc_rpmsg_remove(); the blocking
+reboot notifier chain serializes unregister against an in-flight
+callback before teardown clears cctx->rpdev.  Register the notifier only
+when remote_heap_size is non-zero, so channels without a cached remote
+heap do not register an unnecessary global notifier, and unregister it
+conditionally when notifier_call is set.
+
+Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory for Audio PD in probe")
 Cc: stable@vger.kernel.org
-[mkl: update subject + commit message]
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
 ---
- drivers/net/can/esd/esdacc.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+Changes in v2:
+- Appended reboot_nb at the end of struct fastrpc_channel_ctx; no new
+  bool fields or #ifdefs.
+- Updated call sites for the patch 1 release helper rework and kept the
+  Fixes tag on a single unbroken line; v1:
+  https://lore.kernel.org/r/CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com/
 
-diff --git a/drivers/net/can/esd/esdacc.c b/drivers/net/can/esd/esdacc.c
-index 73e66f9a3781..05d41ed34a02 100644
---- a/drivers/net/can/esd/esdacc.c
-+++ b/drivers/net/can/esd/esdacc.c
-@@ -62,14 +62,17 @@ static void acc_resetmode_leave(struct acc_core *core)
- 	acc_resetmode_entered(core);
+ drivers/misc/fastrpc.c | 56 +++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 52 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
+index 65ab9b8..2f1a797 100644
+--- a/drivers/misc/fastrpc.c
++++ b/drivers/misc/fastrpc.c
+@@ -16,6 +16,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/sort.h>
+ #include <linux/of_platform.h>
++#include <linux/reboot.h>
+ #include <linux/rpmsg.h>
+ #include <linux/scatterlist.h>
+ #include <linux/slab.h>
+@@ -335,6 +336,7 @@ struct fastrpc_channel_ctx {
+ 	atomic_t ctx_seq;
+ 	u64 dma_mask;
+ 	const struct fastrpc_soc_data *soc_data;
++	struct notifier_block reboot_nb;
+ };
+ 
+ struct fastrpc_device {
+@@ -1623,6 +1625,11 @@ static int fastrpc_init_create_static_process(struct fastrpc_user *fl,
+ 	 * initialized memory pool.
+ 	 */
+ 	spin_lock_irqsave(&cctx->lock, flags);
++	if (!cctx->remote_heap_addr || !cctx->remote_heap_size) {
++		spin_unlock_irqrestore(&cctx->lock, flags);
++		err = -ENOMEM;
++		goto err_invoke;
++	}
+ 	if (!cctx->audio_init_mem) {
+ 		pages[0].addr = cctx->remote_heap_addr;
+ 		pages[0].size = cctx->remote_heap_size;
+@@ -2627,7 +2634,8 @@ static const struct of_device_id fastrpc_poll_supported_machines[] __maybe_unuse
+ };
+ 
+ static void fastrpc_release_reserved_mem(struct fastrpc_channel_ctx *cctx,
+-					 struct device *rdev)
++					 struct device *rdev,
++					 bool skip_if_used)
+ {
+ 	unsigned long flags;
+ 	void *cookie;
+@@ -2635,6 +2643,10 @@ static void fastrpc_release_reserved_mem(struct fastrpc_channel_ctx *cctx,
+ 	u64 size;
+ 
+ 	spin_lock_irqsave(&cctx->lock, flags);
++	if (skip_if_used && cctx->audio_init_mem) {
++		spin_unlock_irqrestore(&cctx->lock, flags);
++		return;
++	}
+ 	addr = cctx->remote_heap_addr;
+ 	size = cctx->remote_heap_size;
+ 	cookie = cctx->remote_heap_cookie;
+@@ -2676,6 +2688,29 @@ static void fastrpc_release_reserved_mem(struct fastrpc_channel_ctx *cctx,
+ 			       DMA_ATTR_NO_KERNEL_MAPPING);
  }
  
--static void acc_txq_put(struct acc_core *core, u32 acc_id, u32 acc_dlc,
--			const void *data)
-+static void acc_txq_put(struct acc_core *core, u32 acc_dlc, const void *data)
- {
- 	acc_write32_noswap(core, ACC_CORE_OF_TXFIFO_DATA_1,
- 			   *((const u32 *)(data + 4)));
- 	acc_write32_noswap(core, ACC_CORE_OF_TXFIFO_DATA_0,
- 			   *((const u32 *)data));
- 	acc_write32(core, ACC_CORE_OF_TXFIFO_DLC, acc_dlc);
++static int fastrpc_reboot_notify(struct notifier_block *nb,
++				 unsigned long action, void *data)
++{
++	struct fastrpc_channel_ctx *cctx = container_of(nb,
++			struct fastrpc_channel_ctx, reboot_nb);
++	struct device *rdev;
++	unsigned long flags;
++
++	spin_lock_irqsave(&cctx->lock, flags);
++	rdev = cctx->rpdev ? &cctx->rpdev->dev : NULL;
++	spin_unlock_irqrestore(&cctx->lock, flags);
++
++	/*
++	 * Driver remove does not run on reboot. When the Audio PD never
++	 * received the remote heap address, return the region to the HLOS
++	 * so a warm reset does not leave XPU-protected pages behind.
++	 */
++	if (rdev)
++		fastrpc_release_reserved_mem(cctx, rdev, true);
++
++	return NOTIFY_DONE;
 +}
 +
-+static void acc_txq_start(struct acc_core *core, u32 acc_id)
-+{
- 	/* CAN id must be written at last. This write starts TX. */
- 	acc_write32(core, ACC_CORE_OF_TXFIFO_ID, acc_id);
- }
-@@ -287,11 +290,12 @@ netdev_tx_t acc_start_xmit(struct sk_buff *skb, struct net_device *netdev)
- 		acc_id = cf->can_id & CAN_SFF_MASK;
+ static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
+ 				     struct device *rdev, u32 domain_id,
+ 				     bool has_dma_pool)
+@@ -2889,6 +2924,16 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
+ 		goto err_depopulate;
  	}
  
--	can_put_echo_skb(skb, netdev, core->tx_fifo_head, 0);
-+	acc_txq_put(core, acc_dlc, cf->data);
++	if (data->remote_heap_size) {
++		data->reboot_nb.notifier_call = fastrpc_reboot_notify;
++		err = register_reboot_notifier(&data->reboot_nb);
++		if (err) {
++			dev_err(rdev,
++				"failed to register reboot notifier: %d\n", err);
++			goto err_deregister_fdev;
++		}
++	}
++
+ 	return 0;
  
-+	can_put_echo_skb(skb, netdev, core->tx_fifo_head, 0);
- 	core->tx_fifo_head = acc_tx_fifo_next(core, tx_fifo_head);
+ err_deregister_fdev:
+@@ -2910,13 +2955,13 @@ err_depopulate:
+ 	spin_unlock_irqrestore(&data->lock, flags);
  
--	acc_txq_put(core, acc_id, acc_dlc, cf->data);
-+	acc_txq_start(core, acc_id);
+ 	of_platform_depopulate(rdev);
+-	fastrpc_release_reserved_mem(data, rdev);
++	fastrpc_release_reserved_mem(data, rdev, false);
+ 	rdev->dma_mask = NULL;
+ 	fastrpc_channel_ctx_put(data);
+ 	return err;
  
- 	return NETDEV_TX_OK;
- }
+ err_free_data:
+-	fastrpc_release_reserved_mem(data, rdev);
++	fastrpc_release_reserved_mem(data, rdev, false);
+ 	rdev->dma_mask = NULL;
+ 	dev_set_drvdata(&rpdev->dev, NULL);
+ 	kfree(data);
+@@ -2929,6 +2974,9 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
+ 	struct fastrpc_user *user;
+ 	unsigned long flags;
+ 
++	if (cctx->reboot_nb.notifier_call)
++		unregister_reboot_notifier(&cctx->reboot_nb);
++
+ 	if (cctx->fdevice)
+ 		misc_deregister(&cctx->fdevice->miscdev);
+ 
+@@ -2942,7 +2990,7 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
+ 		fastrpc_notify_users(user);
+ 	spin_unlock_irqrestore(&cctx->lock, flags);
+ 
+-	fastrpc_release_reserved_mem(cctx, &rpdev->dev);
++	fastrpc_release_reserved_mem(cctx, &rpdev->dev, false);
+ 
+ 	of_platform_depopulate(&rpdev->dev);
+ 
 -- 
-2.53.0
+2.56.1
+
+
 
