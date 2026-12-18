@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1797589246;
-	b=g5uzjYlYtdI8+LV47simU5AHxuzYdimxW+A4vYuzdh5e2byamv12O9lDl/p7PoymEtNa
-	 uHWZYIWk9xhzvZY/NGK9BUW9iewUdQJGc1+rT2uVhTnARSV2yJX3jvJx4cTGMdkv9t7pk
-	 wA1SK1wY7TgoE9R+cf+E+BrsbqpeGNu5pdPKjrLOtG4P+14dta4CBXxIKJeCGfdW2ZEsT
-	 BN273l2q8NxKDALXnSooYMe1ZbwUQPUa+d5m1CSaq+yeMo2FBLYcjznBxtE29skIyH5y2
-	 CO5Dhyvi4Ig92LYVTCfGQMDaAuCPXYUT9WnO+tB3vM0Cv/FTwSpl91V/Yq7ngQ8UAww==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797589248;
+	b=BlDcWT22DcAJNo/o6XAlfS0hwgbhXlWwmYPSMKYe7OK1rkjFfMkV+1ulb+eHjUL6KcwE
+	 Dbqk0cJuyfO14lILePq7XdA3sx4xTVOyzsstjnRIbkwqb3aREk1kR+zGTfYhQLjC7Z+LU
+	 SpJZWobrST4Ow7EwRx4x3ggn5I159MxHiAu5HzYOakoyxRGnzDbaIIzLNwuvKb1ytifKc
+	 9ns4FBWixwjEA8wUHAy7euw51H+KokWDk20pwdhJ4bLBr/XE8bkPlpIEmtXiN3aJ7aKoV
+	 Bm1piNAIVZleMaceIGnRl8v+Y6g6FgYhnQEFBu03m9XBU6qoyru/lyTizvi2FwBn79g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589248;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=XVfaiHfN1z0sLsRST89F+gSzK1DVg/e0PZJQCFq2CAk=;
-	b=M1SLILCaHybggehe1w280hzl1yjrpXPqhkeFTakiieJsmsgq8VYql8e/UXhgSxHyYedA
-	 inYAPChlVZhon95Yy28+NK66odYWfvofTfiDrK50GUOQ2UZ1d/njFyrtZvV+fDK6GjhHM
-	 sQGjFUmWe226FwE0/Ge3Dcg6bPGscJY+rhAkPU5BorZr3CpbvgC5xAdCPnzmGH0b1yoCh
-	 1tUx3g3XDPrzZXNDizXHc0LdARBQZKWd65yfAsdqTrxqHu/t0EM2brYw5UaG19FfpF9wC
-	 tNH5cQ/byYjFW9d/LjIdGv2XdcC2STWISV1nJfNQ03KJzgwx0kYvMQpbfcNOHi0cc9g==
+	bh=6G+/AuoMi7sn+vQXqcaOUcrwvr1jRSmQH82PqRnpUv0=;
+	b=ppKKrG1rwckdmOj16Ilt27qd3s6Qpogrg5EgsN6wQrw5ty4O/uQZ0og4jQgz7LgyLM27
+	 /R0+VJnEc/OWQimuabWuK4WqSIcl6aIEO+UYaFOGTHXjd3MCwRDu38fUz7t+utnb1wAVI
+	 IbU4LIlydzNHBgOtkjR2Fv4Azpsi9mA97YUrzslPhpAjMZgvKxJ8S1BtlTKcAD6MzFp4p
+	 KCdfn8s+bwt7Vlf8Bzs+0XgPxUN66zaJNFZRFFu3YOhyaVv5yj169FkCPgTNeAkKkgITI
+	 YvaFfPObtUxGZTbpAqTPZR628k1BwM3TWWfZ2Jm6lt9eEAGOoeA9ZbXF5XKyXUwzxag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ebLCaqQW;
-	arc=fail smtp.remote-ip=185.203.200.13
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MwCTNnB+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFDD6606A339;
-	Fri, 18 Dec 2026 10:20:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFDD6606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CBAA606A6B9;
+	Fri, 18 Dec 2026 10:20:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CBAA606A6B9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ebLCaqQW
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=MwCTNnB+
 Received: from pengutronix.de (p20030102af17cb00ce3a85e7338f6e9b.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:ce3a:85e7:338f:6e9b])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 55AA0205C52;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 91D50205C5C;
 	Fri, 18 Dec 2026 11:20:41 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	s=20260414; t=1797589241;
@@ -43,19 +43,19 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=XVfaiHfN1z0sLsRST89F+gSzK1DVg/e0PZJQCFq2CAk=;
-	b=ebLCaqQWRPpy9B4iEUMbewJ1pJg7SU1grg+w8PxteA+chJ9dFe6zwroH7LTcvBOs6MSBjN
-	+7NlPY3Zkoy51vIfV++pnwMsMbSd/RFauTefRPKmM1EsesD1a5fxSstiaPOitBtEmm0skN
-	luyDruBOUOWdRIewxIB3QJTsaLM7BmyTafQXP3hdCngIkgXzXEGNND69NV20/+1CpypZMQ
-	BF1/yot7i8Exni8mM88tdliPjG/hJ2FZtshktjH53Z4F78tT2KOJGOV3d7xYezOwuPI5po
-	WcH1ldgq+JDEpuVkIHGw9aP3Z6h3FSKPiIceRczv3n6LiveqzX6XudLVLBtqxg==
+	bh=6G+/AuoMi7sn+vQXqcaOUcrwvr1jRSmQH82PqRnpUv0=;
+	b=MwCTNnB+x4aNubkVd6cBsFjm0FCUMmm51zrbiMm0qnU2In8aFg6vHbvYDkzxS3iwMN4sfL
+	Xbjsi1S73y80yffdfd1yLfyOYynXw0x+XM78+8IIAIQLQcEnqeNpkQ/YmhsFtjnuk8npnZ
+	XNcqodv57xDxk1Iz3XrtD9xLh+P3vUN6YIkCB1Nwfm4hLkWPd7bU44tZXZtREVYDrxHiD9
+	qjkVrMG0+D7/Ug2zSdN8xxs5Kb7+7z54Du8H+8LCM9bEZCy/wqfTb3UHqRw/hoobU5Vrp4
+	VxKN0AmuthjtmnQyIbr5MuJGWgZmVOF9Wv/brkTlmITQ7fV2R9Pm5UsRXKbZpA==
 ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797589241; a=rsa-sha256;
 	cv=none;
-	b=V3bx9dbqGSZ4xyfhbeVOrLvv8pZx3O1oqhxSBQufQIkNy600qDiVP9GApIDx3Mco6dSz1S
-	bVmRLTE2ilaRkPDyW9AH/WG/QR8zUwbmqJTnYVo/o9lGLp9/gzm8jugHJ/cgIb/gX55HCP
-	s4waC80c5e3+sRtzxJO0CIHfBuquyQPJYX/fqO2vsCSDJRhI2jEpdKDg0UYgl/YGsBCggN
-	F1BfhbVqrFab5LbSmxxY9+snEkxkMonLVEFaDqG2aaQJOmL6vmDj0S3xF4Lxucn42/57/v
-	RJPzejQJDoPYq4YXnImudu773X7RJBtvgIfx/qdtZ2XDvQwEc2pkdkgDoiNMEA==
+	b=UYqPSjDfiZj7uDCPOCUib7MKeg1ZPmEzitvYQSoFuI/sZJfUeOHkpHz7dVKfQU65RuKmyv
+	OzkdansJiJ60c+ltsCL5ikFQiM0o9CcB5yKVKtOGqsfgSiXqmt1N9yUJYaraYQmarfT6Zc
+	ZxoVlngfMxz+ar5heg4UwhQ7626rLolHh72rd82vupdL9RtQIiQCg27I2FIOICRN6E73PK
+	MHlxlykQgJERt69isqsA/0vj+zMns/zNFbQWpVY5UrFReXzGEavbbvfxPbcvfXmm9XUNFn
+	D+LUFYBMRU3x3zioO6jxHCNtT7t9iZXmWcsBzCm1gx9T7qw/2WZ184Q5DwlIfg==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
@@ -65,12 +65,12 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=XVfaiHfN1z0sLsRST89F+gSzK1DVg/e0PZJQCFq2CAk=;
-	b=Pau6znwJyM3rWkM8DsBmOoeofz+hrP6pHsHNJr81SzvRxj9SG39wk4XVmuPTwDZ0/WREpU
-	g89IWb/r7PzX426giAuKinOjVX4FVBWyoJyo6b+jz5RgV7jk4nnmgIdcxNYIFduB0Xhdfm
-	di1hlirIBJh9S7NlndcZc4aqJU+bNIdLBg8L52HYgXS/o8KpgY8xhO86zCugyOMx8JutF+
-	ZvDNLZMMx5H2yqwjw41/chPaxXH30ra72qkV/+1W6vLtlzruzLeDJ55FJpOJ6dkaXRfruM
-	ukBp/a9CJJFTDHviZXEWPKvYT2dRIW+3gC/Z5WoWTsdtxDJv+8phL3nE/ls55Q==
+	bh=6G+/AuoMi7sn+vQXqcaOUcrwvr1jRSmQH82PqRnpUv0=;
+	b=FV5GDgaMbeQHkZLfjSUXIHionQY30Jf+Dmioxn5/jDGpd2VHli2032nt4kS1gveHeNyDss
+	x1igCFUQTVR3e/KPpBh3o//j+FUcA84J8+jWnQf5irvq7GBboKoyg7vA/itFlvh+hbJ5fm
+	aEs92Pn7yQTT9fgWM6gvZp2fXIgcMvg82EprKQFmarO0IxGBFXbu85C4vF16oqVx4fPmeh
+	BDqwgnDH9+KXuuHNXvbJoydxjMc+BzLCaDvnDGi74ESLK+06zsfEcJ9GbxQpRWK2TFNNf/
+	QzAYthkL4kLFjMCLpdJlyBMAMAq3i1WiXTk/honegcOGTXBbjIGEQHHGnR+TvA==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,13 +79,11 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
-	Fan Wu <fanwu01@zju.edu.cn>,
-	stable@vger.kernel.org,
-	Song Li <songl@zju.edu.cn>,
-	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 12/16] can: ems_usb: use usb_kill_urb() to stop the intr URB
-Date: Fri, 18 Dec 2026 11:02:24 +0100
-Message-ID: <20261218102036.781628-13-mkl@pengutronix.de>
+	Marc Kleine-Budde <mkl@pengutronix.de>,
+	stable@vger.kernel.org
+Subject: [PATCH net-next 13/16] can: esd: acc_start_xmit(): avoid use-after-free of skb after can_put_echo_skb()
+Date: Fri, 18 Dec 2026 11:02:25 +0100
+Message-ID: <20261218102036.781628-14-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218102036.781628-1-mkl@pengutronix.de>
 References: <20261218102036.781628-1-mkl@pengutronix.de>
@@ -100,53 +98,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Fan Wu <fanwu01@zju.edu.cn>
+After the call to can_put_echo_skb() in acc_start_xmit() the skb is invalid
+and not accessed anymore, but acc_txq_put() will access the skb's data.
 
-The intr URB submitted in ems_usb_start() is not anchored, and its
-completion handler ems_usb_read_interrupt_callback() resubmits it, so
-it stays in flight as long as the interface is up. But unlink_all_urbs()
-stops this URB with usb_unlink_urb(), which only initiates an
-asynchronous unlink and returns without waiting for the handler.
+So far acc_txq_put() first loads the CAN data into the controller then
+starts the TX. Move the start-TX functionality into the acc_txq_start()
+function.
 
-The handler can therefore still be running while ems_usb_disconnect()
-frees its data: it reads the transfer buffer dev->intr_in_buffer, which
-is kfree()d there, and dereferences the private context, which is
-released via free_candev() together with the network device.
+In acc_start_xmit(), first load the data into the controller using
+acc_txq_put(), then can_put_echo_skb() and finally start the TX with
+acc_txq_start().
 
-Fix this by stopping the intr URB with usb_kill_urb(), which waits
-until the handler has returned, so the frees in ems_usb_disconnect()
-happen strictly after the last callback.
-
-The handler treats the -ENOENT completion of a killed URB as terminal and
-does not take RTNL or any sleeping lock, so the resubmit loop is cut and
-no RTNL deadlock occurs.
-
-This issue was found by an in-house static analysis tool.
-
-Fixes: 702171adeed3 ("ems_usb: Added support for EMS CPC-USB/ARM7 CAN/USB interface")
+Link: https://patch.msgid.link/20260929-esd-fix-skb-deref-v2-1-542e3e19fb25@pengutronix.de
+Fixes: 9721866f07e1 ("can: esd: add support for esd GmbH PCIe/402 CAN interface family")
 Cc: stable@vger.kernel.org
-Co-developed-by: Song Li <songl@zju.edu.cn>
-Signed-off-by: Song Li <songl@zju.edu.cn>
-Signed-off-by: Fan Wu <fanwu01@zju.edu.cn>
-Link: https://patch.msgid.link/20260923030522.409344-1-fanwu01@zju.edu.cn
+[mkl: update subject + commit message]
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/usb/ems_usb.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/can/esd/esdacc.c | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/can/usb/ems_usb.c b/drivers/net/can/usb/ems_usb.c
-index 24cf8f651f8f..2d31f0b86859 100644
---- a/drivers/net/can/usb/ems_usb.c
-+++ b/drivers/net/can/usb/ems_usb.c
-@@ -748,7 +748,7 @@ static void unlink_all_urbs(struct ems_usb *dev)
+diff --git a/drivers/net/can/esd/esdacc.c b/drivers/net/can/esd/esdacc.c
+index 73e66f9a3781..05d41ed34a02 100644
+--- a/drivers/net/can/esd/esdacc.c
++++ b/drivers/net/can/esd/esdacc.c
+@@ -62,14 +62,17 @@ static void acc_resetmode_leave(struct acc_core *core)
+ 	acc_resetmode_entered(core);
+ }
+ 
+-static void acc_txq_put(struct acc_core *core, u32 acc_id, u32 acc_dlc,
+-			const void *data)
++static void acc_txq_put(struct acc_core *core, u32 acc_dlc, const void *data)
  {
- 	int i;
+ 	acc_write32_noswap(core, ACC_CORE_OF_TXFIFO_DATA_1,
+ 			   *((const u32 *)(data + 4)));
+ 	acc_write32_noswap(core, ACC_CORE_OF_TXFIFO_DATA_0,
+ 			   *((const u32 *)data));
+ 	acc_write32(core, ACC_CORE_OF_TXFIFO_DLC, acc_dlc);
++}
++
++static void acc_txq_start(struct acc_core *core, u32 acc_id)
++{
+ 	/* CAN id must be written at last. This write starts TX. */
+ 	acc_write32(core, ACC_CORE_OF_TXFIFO_ID, acc_id);
+ }
+@@ -287,11 +290,12 @@ netdev_tx_t acc_start_xmit(struct sk_buff *skb, struct net_device *netdev)
+ 		acc_id = cf->can_id & CAN_SFF_MASK;
+ 	}
  
--	usb_unlink_urb(dev->intr_urb);
-+	usb_kill_urb(dev->intr_urb);
+-	can_put_echo_skb(skb, netdev, core->tx_fifo_head, 0);
++	acc_txq_put(core, acc_dlc, cf->data);
  
- 	usb_kill_anchored_urbs(&dev->rx_submitted);
++	can_put_echo_skb(skb, netdev, core->tx_fifo_head, 0);
+ 	core->tx_fifo_head = acc_tx_fifo_next(core, tx_fifo_head);
  
+-	acc_txq_put(core, acc_id, acc_dlc, cf->data);
++	acc_txq_start(core, acc_id);
+ 
+ 	return NETDEV_TX_OK;
+ }
 -- 
 2.53.0
 
