@@ -1,45 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588508;
-	b=dqCzYk0B57SgpaRmhgqj48c66kwT4/EMgBZdffZzF8I1/jSOW5LZUtreqmIkYAmRv89A
-	 fSwuswhdFShHAKRQ3RV9ws8NzLv0oHdcWBRkqkL+r0cAw6G73FHpUFl2HLET/l3SVaEgP
-	 0b/h+mHn2v+T31TlxAAUHfB51pWx3jWYcJAz+k2zZOdWFVAeqzaWp24cgTZKnszcTncEc
-	 qV3Jv5T6gJxuZ3syCOIuDgX6+cr1lpDrc91ijFiSeD5xhBteYaMPSo9qmi51euB/v6+64
-	 LYNmbbt2WdI3ljQNptHWbCV1o+Zer/h+aaM1/mBBXOHjfYjVa2LuwzhkibjBl9KXkyA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588508;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=zC0Go8pwZozak1vvhHiyYgkxWIDnjuxe5UcbXQW1t6Y=;
-	b=WWj9pu3ZRx7fq5f4KA+BRniW6s9KBs1vWpFmUT9w7OieCq/pz2MnbKi0XOcjacUQD14W
-	 XIgC9F+8CMqjIJLb4zt0esGLCoEOMW7nv7Br4Nwln3dedZ+YPvks7o1631pnEUf3ZoyHB
-	 cm7RjnmO7XeG/hhgJXWnHxEp8upjq4smdEX8UwkBeh+/FDm36IorJEsesI80eOGTn0+wH
-	 BQud6Nbr1ifyYnVevfxF77ReyJTsEJByBEPnQtH7xsGjOJYi7/vwmeMsFM21LenblLmah
-	 Y5zREhhnVdQe1eLnqMS37DjXwrJneO+ktXpDCek37uISKuY2bmUl4SqsXcXLE+adzsQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NynPRTZi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797588564;
+	b=0+OiBJc7XOAV0FqyLWoTwoxGU4IS0yxXO9/iqb0IW+HpdD9aIZ8FRg9z8JyzFtepZeWi
+	 rCZ/TY+/fZeCsxP6kvdWcliMSZzvZE7SBQ8kImNqU1qyRwEA9goSIVn03Aas9uslj6tIE
+	 6d5xUFgSIs47afYvmRcOIg/TLHEFm7Ycom3WH8nTDfF+axBV/IbCuGGIoLYn8kEoUgOuO
+	 btkPohOPFuzVc7GnxblxBMT+A/DUnv/9TkAlCOSxq8nVJnnmgLcaBheSSH5l8VMuVRaUY
+	 akaAeOSe1JXTfFJ8ht2EdOmMtK2SV2yiewe4sUrE9YYjSE8O6Du5/7/iHzlALNropEg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588564;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=HkyQFBdl0eBC1Gmq1xTFV6VzzJeJ9z7bis6cU1OYoHY=;
+	b=G0IWLLvYl4Fzh0otyt8E8fIbnNMFLtBJmBHRzAL2UMXVScdlbkkcIZQD5F3XNptr7dpL
+	 u7snYeCgUn3vOfAhRjMXPlklyyatYzeqFkuYKHM4HlIJtIu6kT/yPbgC4IsBFnuhfuFC2
+	 erKLyIHFYbJEto9Q/6QSf6Em5cGn5yisfH8xzpOeDT/hRcOPBOVHO6NMC2wNGpL0kZ9iL
+	 bJSBvUHegqR8GGrEJGtN5TzOmAlBliCA3gbfxb74nkYh1p2OczRC6WYpEQfrULpsrg09+
+	 yPI2QwdnjbSC+qGcnFXb1+RI0k9mmDO0vCFQQ2alSek0CkKzo3KIk/GddHMJCVy01Pg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=suvQ3nNj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.8
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011008.outbound.protection.outlook.com [40.93.194.8])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E8A6606A33E;
-	Fri, 18 Dec 2026 10:08:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 864E3606A32D;
+	Fri, 18 Dec 2026 10:09:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 864E3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NynPRTZi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 058271F000DB;
-	Fri, 18 Dec 2026 10:08:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797588508;
-	bh=zC0Go8pwZozak1vvhHiyYgkxWIDnjuxe5UcbXQW1t6Y=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=NynPRTZivjPuDNaURoCm64uMq8e4gylyaCStsLH0rjgy0vPUnk1HvGne0T5RC1vVU
-	 DJ7NoWmksGwmpMP14R0eJd27+lsb8h+kv7JraypY/BOWKpUa73qX7k1BjE4WVB821b
-	 pwQqfmf8YoGYsnbrPLxM2WQXmszPWhUxVy7ZbxkrFyr3ew4eGsDwIhRPBaQD0H3pBC
-	 7jzA3fOe0v5Q8KJEwyjsxAbxWe+kfITBB6zB3WbEpE33clSTIFIc9zuwwFmPSarbiu
-	 JaXjlCBhD5/TLvorKqT94WNzEy/N9AX1gycJFSoXuuhjgehoYsQee8GrhzaCcK2273
-	 DYKrB1cSU2zTw==
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=suvQ3nNj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=mtMdzmbm2pyqR/v06MLzHBvT6NlsLgN3NSXxxT8ZRN5k3MqmEtjCp71KeLYw1TgU3i1h9/oKMsjFDRLAtpJPrCQmvK9o49HmwSw+ZhYt7W6CbPiUftbZzoopxKTCrHw7HezGeJF9Mu5tiFrIRtTiMUj0+Ld434OTSR3wGpkhTHrtClPj1I0x3Q4QRruKKyw+aYKbU5srn1CLnEfkisuP2jooPMcdM4z2wun6jFAhuFjoZ6yT7YZ0gKGVhhRDgoYftC6grL6rG8wOtdf50U5VrfzGnGMXnycfamGzB5UJjb6bf1+yMeX/9Bv5HnF09cU4EW1WM+DYLUFyNVQn/EVdfQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HkyQFBdl0eBC1Gmq1xTFV6VzzJeJ9z7bis6cU1OYoHY=;
+ b=YxV7nEC+YjA9PjcjnbSvUfwrpmxa8CGYfpA3N+SjBvnDSGMPljdK2kP59vTNblW76zjCoHSB1upi9prq1hgkbi6P1vLWxf9y8f1FtS9fHuWt2Eh1QZbVK2SEKmKWSyZCbYbzyzduybYuY9FS76nFqmcv0TrF0eGTcG0K4cjdx+igjp4I+EqGv7g0/R8r+hff1ZfxaMA28ZogIKd7CDks/s3KMkApvwTrmlCaErysvwZZ+AFIvh20D7XdpMlbQKCWak/qpccN2K+Tiu0JLNomk0yWSeSxice5X2KCJhEq+e0eauMF9ZVGxc31JQy/R0g27iSlSrZ/Yv3nDGHFPuCp6Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HkyQFBdl0eBC1Gmq1xTFV6VzzJeJ9z7bis6cU1OYoHY=;
+ b=suvQ3nNj66KHsiKa2EZdKP8QN2969LfKMMn035KYERbHSqnf3NzjZOApbX8jUKgv4cwk3poLqJ5txFdWrPY+PTR4VWHQoIKhsauzhnl8rD0du0kSwosI1g2rYK9hENLyAkevtZgmc6G/T/AL7LJwqyMjbIVOp7il3KDs/VtTlgU=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by CH3PR12MB7500.namprd12.prod.outlook.com (2603:10b6:610:148::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Fri, 18 Dec
+ 2026 10:09:16 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
+ 10:09:16 +0000
+Message-ID: <53d20c67-0d2d-4b28-895b-20e307c150d5@amd.com>
+Date: Fri, 18 Dec 2026 11:09:11 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] dma-buf/udmabuf: serialize sg_table init and map
+ bidirectionally
+To: luob87709@gmail.com, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>
+Cc: Sumit Semwal <sumit.semwal@linaro.org>,
+ Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261218062521.515-1-luob87709@gmail.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261218062521.515-1-luob87709@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR4P281CA0099.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:cb::17) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -49,74 +100,210 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 10/10] tee: optee: Check tee_shm_get_va() errors in
- handle_rpc_func_rpmb_frames()
-From: Sumit Garg <sumit.garg@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: Jens Wiklander <jenswi@kernel.org>, Sumit Garg <sumit.garg@kernel.org>, 
- Ulf Hansson <ulfh@kernel.org>, op-tee@lists.trustedfirmware.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-In-Reply-To: <20261211104200.3403178-11-lee@kernel.org>
-References: <20261211104200.3403178-1-lee@kernel.org>
- <20261211104200.3403178-11-lee@kernel.org>
-Date: Fri, 18 Dec 2026 15:37:47 +0530
-Message-Id: <179758846735.13118.17313476777215895741.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1875; i=sumit.garg@kernel.org;
- h=from:subject:message-id; bh=xAEwx4vVSOcOPh6di8P/wJUqFZXoqxMauhNUhOxEJdQ=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVWf8pX64skFws66Ch+iUsJafSTDsp56jCTqH6Pw6Bp
- ufs9ld3lLIwiHExyIopsqR+/TZtm9C/2lCrEzwwc1iZQIYwcHEKwERufmD4XxrmEzr/XcRuxT0H
- O+MkQ1p+miVKtVQ9Ovd/6qE9V8qqnjAyNJgb6ioY3UzY4eIS9nzjS8afF+VTFqgkM1g92PzFYt8
- 1NgA=
-X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
- fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|CH3PR12MB7500:EE_
+X-MS-Office365-Filtering-Correlation-Id: ae5642af-7e4f-4198-fa30-08df5ceef8b1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|7416014|376014|366016|1800799024|22082099003|18002099003|261026121527099003|10067099003|261102130727099003|261021121427099003|261021123027099003|261102123227099003|261028144727099003|261026140227099003|261009223027099003|261022105027099003|6133799003|11063799006|56012099006|5023799004;
+X-Microsoft-Antispam-Message-Info:
+	Hjn5QJc3dm4dgrZZ6VAMMSRD1ziDyJ3NW14L4Jk+MMg+Jyjqaxabp5CcdITK7MOx/ywCxDggacbc2J2aERlEoqgE6tfu7XNE9aQl63pmaR7ML0qRlWhayu7tBTTtCsmyIYJiTSnEa3szSXkkvPMJWjhHPI15yi/Eeaa7XGmcaDozgrG6fkxtNKtwFQvavz6XMnp4FceF+7IThSm9WD6Jnxufq7S6M+u1lixSy183oAfUQjYgz8uZQS4nBWsWETvBr2C4bt25aLyWrK12qzoJCauD+rSQt4kCkaVMw2oFqNNNW/qtGb7Ge9wgrR/Og3VhoEGFDdg4B+TegdNFdYT3TLMkm1+Gra2r0/8lbuQamXcqy01s+qS3tmlH0dSECz9AQezAyDW5Cy05Q0c6v9sjly21piYdAw5jZoYWWXXasCSHvjquL1jgmaFw9gIuq606RHVn/SjSQmZd41uQ8Myp4FvIqNDkPPAf9oxk39uVXLaBxvjUz8QumSPT/0QkAN9jWN69/gt8ygSIEHGOvTMKGny9sW1XJe1bn0r0/KkZNRpHfkTsIN0Xsa3kqwFKjxKMijsDuxddjTujdPIeLn26CJ2v113RCtNiVx+nJYpjqo3qSTh11oZFcUyCxpR/jWf70yfxtvu5CcQilIiBym5Sx5bJ6LW+fePl16ITWbdfiKo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(366016)(1800799024)(22082099003)(18002099003)(261026121527099003)(10067099003)(261102130727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261009223027099003)(261022105027099003)(6133799003)(11063799006)(56012099006)(5023799004);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MUd2MXptM0tWUGtRYnFtTks3SXJNNmlSTkdnbjM1cFNMQlNHM2RVMWtreW1Z?=
+ =?utf-8?B?N1dGRnVXRWhOcEJ1VXUyRXppSkY5WFVKREIzbE5Gc2ZHbDcxeXNqOXRycUd0?=
+ =?utf-8?B?bXNWNW9XRzdBZUhLTnZLdTlyUU5TaGU5Y05BenpEQ3cyQS92T2VXVGRXOFcz?=
+ =?utf-8?B?c2ZTTzdTVkJZWW15TnhFUU5xWEM4YXlCa2lmR2VnOTVpK2ZwQTlZcjlGaGN0?=
+ =?utf-8?B?UVNlazdBRFplWUFpbXQwTFU3aHdtbHpvQUJ6QjZBOGZycXl3T0h3aUNnbGMv?=
+ =?utf-8?B?VHpsUXhqME95aVVXYlZibDgzd3dmZERkRWpVL2swQVd3QmR3bmlaYTJkdGFS?=
+ =?utf-8?B?aUN5enNKaWdoL2J3RW9LZ0o1NmZIaUsrOC9pQWZxWDhSRGpKME5HTEhDVXlz?=
+ =?utf-8?B?c2phMjFUUmFKQVJXRHV1MnlkUzQvS2R2YitENXBHKzYxWHdOeVhJWTdvU0J4?=
+ =?utf-8?B?bWc2MFFvOTlqN3dwckhOYzFraGJkNEpYL3d6M2wyMTBweUNJRG1hNUFzb3I4?=
+ =?utf-8?B?MlhGUVFuZUdBN3RVMjI3V05kTlptbFZlcVhYdE9TQUZsMFJVT2k3dVQzeGEx?=
+ =?utf-8?B?eC9qaVpNYjVMeXhhMlZvQTZrR0o2L2FUTWpNNXhKR2ZWVEx3U2FaS1lsdmNm?=
+ =?utf-8?B?WXB3ellzWEo2K1ZBampiTUZQekZNdWFHb3FKZnhHejdIanUyVXYzQjNyVU9u?=
+ =?utf-8?B?Q3ZKdGY2d0tia3BaNnZGdDJZZERQOGFteXNDZ0dmNVdnaThzc09rbGVYd1N3?=
+ =?utf-8?B?NkFVUjhxUENsSTdYeFV6VzNEcVFpMGpucEh2Vll0OEYrdnBQWVBOMHh3dFM1?=
+ =?utf-8?B?Njc3SHNRc0UvVDlCdytUQlllWklTVXd5d1JTWUM1TE91SmFDK0syQVlTS0Fr?=
+ =?utf-8?B?cXpCc0U4QStkVUtJZEZIMUFJd2d6SUdnMi9jQmpnUmMwVS9weWpHTTNJOFBE?=
+ =?utf-8?B?KzdDNGJBWHVsZ2poVVRzYVFXMW5rS2NsZUtxeHlEZmkzUGdGemtjalgzMWto?=
+ =?utf-8?B?SkV3SHR4MWwvYW40dGZYc2dhM0JpUit0QUxUVFY2cmVpanVRRDF4MXp3ekwz?=
+ =?utf-8?B?L1oxYXZwakV3SDEweVc3cWhpOTZYVlBzWnZZdFhocHVjcnF2aitHMXRwR1RL?=
+ =?utf-8?B?MUJRckxvQXZKVEtycXBBS1pLVWJ0ZXZib2k5TklPKzJFZE53VGNCQmYyeDY3?=
+ =?utf-8?B?bGFjK0NCRWRWL0I4bHROVXQ3bDZQc010Y01RWWtoeU92T2dCZ1pxaEZ2ODVy?=
+ =?utf-8?B?SXowZ2dBY2pMWDFRbTZpTURGeG02NUNCYVl3NWN3MDVvMEQ0RFZrWFdMUTRX?=
+ =?utf-8?B?dzdrZkJEVWNrS0dBbHNLb05JeWNNTzJVSjFLZGl2UzI2aG56aVNpcC90a1pC?=
+ =?utf-8?B?RVFCR2FsM2kvZS9peVJUUmJlT2ErUXNXZi9EVWRQTjlFdzB5ZkRqbEF6V1hr?=
+ =?utf-8?B?RVhxR1lidGpqWnh3VGRvSk9GMml1VmpvSnh0RXNZNzJWSDhWOGhDVWNZK3ho?=
+ =?utf-8?B?SlJWR0xJM1ZETGNIc1lUTHhobDZYWVFEN0IvdjFMZFBRR0UvWDBJQ1VFYkhB?=
+ =?utf-8?B?MjNwSlBoUmpTWDcvRlNNNTRFRTlFVUljZ3UvOUVLQWlhK0ptR2JBTmE4VU1l?=
+ =?utf-8?B?TTh6UGQvOXZuZzBreE9NR2tIM2srVXZUM09tRTE0djN2YU50Z3hZRXdlU3VX?=
+ =?utf-8?B?MkJwa1JCd1k5Y1JxaEpYbDYzU1RlMTdUK0s5ZlE0T3hvQjhiNDVNemZNb1RM?=
+ =?utf-8?B?cGt3T1dWcEYrdWhENloyVGtyUEVkUmJxQ2hzVGFCMFJlcWgyNXVNcUx5bmlM?=
+ =?utf-8?B?RUpSN2MvZjJnN0lYaXd4TFVUaUpta3RxNHM2c1c0aER4Y09WejZBbzFESVVS?=
+ =?utf-8?B?SnVXKzZEOXJRUGxzVTJRVmluUWtHSVZ0WFJ5NW1NZzNFcTlCSDQ4VmZCUmYr?=
+ =?utf-8?B?cUZ4cEJUd04rNWJ5UXBZcWgyYy94OFFaZHVZTEpGdkZNdnRPaytnOHVZR3BZ?=
+ =?utf-8?B?OEJ3MWE2OVdsdnVUMTl5N2U3U2ZEa3pGNWVacGk0TkYwZmlzWWZhdTNwTG1t?=
+ =?utf-8?B?SllKTnp0eTI2YnRmaU01RkgvMU5Kd0J2NzNiK2tiSmZDcnorSURwQWtQS2dY?=
+ =?utf-8?B?NkVPaWlsZi96VEZUZ3B1VE9jU1lNNnlrdE96a3FiWi90dHMvenZxcVhoSjdU?=
+ =?utf-8?B?eTV2RDYvaGJyNFJvN0lKTjVXVUMwY0JRcFU0d2d1T3dqTkxCcFNJMnlBTVox?=
+ =?utf-8?B?Wlo3VUY1YmswUzU5NkFtMm5rclRpbHZSKy9qVks3MGRSZ1l4SE1jeFo3QjBP?=
+ =?utf-8?Q?TjljUkJBFCYeRdaWrl?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ae5642af-7e4f-4198-fa30-08df5ceef8b1
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 10:09:16.4637
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: NiZ0nEdYZ1ZMq1u8zVjWk0+zDH5jyRoeLtVWtDmaCatDlvJpKjYaCRSxv25BBQqy
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB7500
 
-> handle_rpc_func_rpmb_frames() passes the pointers returned by
-> tee_shm_get_va() directly to rpmb_route_frames() without checking
-> IS_ERR().  If an RPC parameter carries an invalid shared memory offset
-> or NULL shm, an error pointer is dereferenced.
+On 12/18/26 07:25, Bin Luo via B4 Relay wrote:
+> From: Bin Luo <luob87709@gmail.com>
 > 
-> Check IS_ERR(p0) and IS_ERR(p1) and return TEEC_ERROR_BAD_PARAMETERS,
-> matching handle_rpc_func_rpmb_probe_next().
+> dma_buf_begin_cpu_access() and dma_buf_end_cpu_access() invoke the
+> exporter's .begin_cpu_access() and .end_cpu_access() callbacks without
+> holding any lock.  In udmabuf, begin_cpu_udmabuf() lazily allocates and
+> DMA-maps ubuf->sg without synchronization, causing three issues:
 > 
-> Fixes: f0c8431568ee ("optee: probe RPMB device using RPMB subsystem")
-> Closes: https://sashiko.dev/#/bug/linux-29ab5659-1ca8-483f-b1fc-1515c3e50068
+> 1. Concurrent DMA_BUF_IOCTL_SYNC (DMA_BUF_SYNC_START) calls on a fresh
+>    udmabuf race on `if (!ubuf->sg)` and concurrently call get_sg_table().
+>    The overlapping writes to ubuf->sg leak both the displaced sg_table
+>    allocations and their active DMA mappings, and trigger overlapping
+>    cacheline warnings under CONFIG_DMA_API_DEBUG=y:
+> 
+>    DMA-API: exceeded 7 overlapping mappings of cacheline 0x000000000028a0c0
+>    WARNING: kernel/dma/debug.c:465 at add_dma_entry+0x312/0x3d0
+>     debug_dma_map_sg+0x51b/0xcb0
+>     dma_map_sgtable+0x6a/0xe0
+>     get_sg_table.isra.0+0xcc/0x150
+>     begin_cpu_udmabuf+0x161/0x230
+> 
+> 2. Assigning `ubuf->sg = get_sg_table(...)` before checking IS_ERR()
+>    transiently exposes an ERR_PTR() in ubuf->sg to concurrent
+>    begin_cpu_udmabuf() and end_cpu_udmabuf() callers.
+> 
+> 3. Mapping the cached buffer-wide ubuf->sg with the first caller's
+>    unidirectional direction (e.g., DMA_FROM_DEVICE) triggers a DMA-API
+>    direction-mismatch warning as soon as a subsequent sync uses a
+>    different direction (e.g., DMA_TO_DEVICE or DMA_BIDIRECTIONAL):
+> 
+>    DMA-API: misc udmabuf: device driver syncs DMA memory with different
+>    direction [mapped with DMA_FROM_DEVICE] [synced with DMA_BIDIRECTIONAL]
+>    WARNING: kernel/dma/debug.c:1183 at check_sync+0xd7b/0x1bd0
+>     end_cpu_udmabuf+0x13e/0x1a0
+> 
+> Serialize begin_cpu_udmabuf() and end_cpu_udmabuf() with the existing
+> dma_resv lock (buf->resv), storing ubuf->sg only after get_sg_table()
+> succeeds.  Map and unmap the cached ubuf->sg with DMA_BIDIRECTIONAL
+> (keeping DMA_ATTR_SKIP_CPU_SYNC in get_sg_table() so each sync still
+> performs only the caller-requested direction).
+> 
+> Fixes: 284562e1f348 ("udmabuf: implement begin_cpu_access/end_cpu_access hooks")
+> Fixes: fb7b1a0ab25a ("udmabuf: fix DMA direction mismatch in release_udmabuf()")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
->
-> diff --git a/drivers/tee/optee/rpc.c b/drivers/tee/optee/rpc.c
-> index b0ed4cb49452..4e06ac9250bf 100644
-> --- a/drivers/tee/optee/rpc.c
-> +++ b/drivers/tee/optee/rpc.c
-> @@ -393,6 +393,10 @@ static void handle_rpc_func_rpmb_frames(struct tee_context *ctx,
->  			    params[0].u.memref.shm_offs);
->  	p1 = tee_shm_get_va(params[1].u.memref.shm,
->  			    params[1].u.memref.shm_offs);
-> +	if (IS_ERR(p0) || IS_ERR(p1)) {
-> +		arg->ret = TEEC_ERROR_BAD_PARAMETERS;
-> +		goto out;
-> +	}
->  	if (rpmb_route_frames(rdev, p0, params[0].u.memref.size, p1,
->  			      params[1].u.memref.size)) {
->  		arg->ret = TEEC_ERROR_BAD_PARAMETERS;
-> diff --git a/drivers/tee/tee_shm.c b/drivers/tee/tee_shm.c
-> index 0ed23fdbc39f..9ae7670a3c48 100644
-> --- a/drivers/tee/tee_shm.c
-> +++ b/drivers/tee/tee_shm.c
-> @@ -639,7 +639,7 @@ EXPORT_SYMBOL_GPL(tee_shm_free);
->   */
->  void *tee_shm_get_va(struct tee_shm *shm, size_t offs)
+> Signed-off-by: Bin Luo <luob87709@gmail.com>
+
+Somebody else should judge if the removal of sg_dir is problematic, but apart from that:
+
+Reviewed-by: Christian König <christian.koenig@amd.com>
+
+> ---
+> Changes in v3:
+> - Drop the custom ubuf->lock mutex and smp_load_acquire()/smp_store_release()
+>   fast path; use the existing dma_resv lock (buf->resv) directly in
+>   begin_cpu_udmabuf() and end_cpu_udmabuf() (suggested by Christian K��nig).
+> - Re-tested with W=1, checkpatch --strict, and 500-iteration concurrent KVM
+>   regression with CONFIG_PROVE_LOCKING=y and CONFIG_DMA_API_DEBUG=y
+>   (delta=0, zero lockdep/KASAN/DMA-API warnings).
+> 
+> Changes in v2:
+> - Use lock-free smp_load_acquire()/smp_store_release() on the steady-state
+>   fast path (dropped in v3).
+>  drivers/dma-buf/udmabuf.c | 36 +++++++++++++++++++++---------------
+>  1 file changed, 21 insertions(+), 15 deletions(-)
+> 
+> diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
+> index df6dd00..71b202e 100644
+> --- a/drivers/dma-buf/udmabuf.c
+> +++ b/drivers/dma-buf/udmabuf.c
+> @@ -40,7 +40,6 @@ struct udmabuf {
+>  	struct folio **pinned_folios;
+>  
+>  	struct sg_table *sg;
+> -	enum dma_data_direction sg_dir;
+>  	struct miscdevice *device;
+>  };
+>  
+> @@ -213,7 +212,7 @@ static void release_udmabuf(struct dma_buf *buf)
+>  	struct device *dev = ubuf->device->this_device;
+>  
+>  	if (ubuf->sg)
+> -		put_sg_table(dev, ubuf->sg, ubuf->sg_dir);
+> +		put_sg_table(dev, ubuf->sg, DMA_BIDIRECTIONAL);
+>  
+>  	deinit_udmabuf(ubuf);
+>  	kfree(ubuf);
+> @@ -224,22 +223,24 @@ static int begin_cpu_udmabuf(struct dma_buf *buf,
 >  {
-> -	if (!shm->kaddr)
+>  	struct udmabuf *ubuf = buf->priv;
+>  	struct device *dev = ubuf->device->this_device;
+> +	int ret = 0;
+> +
+> +	dma_resv_lock(buf->resv, NULL);
+>  
+>  	if (!ubuf->sg) {
+> -		ubuf->sg = get_sg_table(dev, buf, direction);
+> -		if (IS_ERR(ubuf->sg)) {
+> -			int ret;
+> -
+> -			ret = PTR_ERR(ubuf->sg);
+> -			ubuf->sg = NULL;
+> -			return ret;
+> -		} else {
+> -			ubuf->sg_dir = direction;
+> +		struct sg_table *sg = get_sg_table(dev, buf, DMA_BIDIRECTIONAL);
+> +
+> +		if (IS_ERR(sg)) {
+> +			ret = PTR_ERR(sg);
+> +			goto out;
+>  		}
+> +		ubuf->sg = sg;
+>  	}
+>  
+>  	dma_sync_sgtable_for_cpu(dev, ubuf->sg, direction);
+> -	return 0;
+> +out:
+> +	dma_resv_unlock(buf->resv);
+> +	return ret;
+>  }
+>  
+>  static int end_cpu_udmabuf(struct dma_buf *buf,
+> @@ -247,12 +248,17 @@ static int end_cpu_udmabuf(struct dma_buf *buf,
+>  {
+>  	struct udmabuf *ubuf = buf->priv;
+>  	struct device *dev = ubuf->device->this_device;
+> +	int ret = 0;
+> +
+> +	dma_resv_lock(buf->resv, NULL);
+>  
+>  	if (!ubuf->sg)
+> -		return -EINVAL;
+> +		ret = -EINVAL;
+> +	else
+> +		dma_sync_sgtable_for_device(dev, ubuf->sg, direction);
+>  
+> -	dma_sync_sgtable_for_device(dev, ubuf->sg, direction);
+> -	return 0;
+> +	dma_resv_unlock(buf->resv);
+> +	return ret;
+>  }
+>  
+>  static const struct dma_buf_ops udmabuf_ops = {
 
-This is a TEE core change which isn't covered in the commit message. It
-also fixes the NULL shm dereference in handle_rpc_func_rpmb_probe_next()
-and other tee_shm_get_va() callers, so I would rather split it out as a
-separate fix.
-
--Sumit
-
--- 
-Sumit Garg <sumit.garg@kernel.org>
