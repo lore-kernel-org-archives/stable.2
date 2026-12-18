@@ -1,62 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596672;
-	b=mE7sFNNLbL6m6K6TNgc/23Bn9Yleb/tbT9dRxbay5gEeSZUclFpR2sTE+3raNUJ1CyzE
-	 YuPZq/AYuj43As4V0S4YcgvZZvLiQL1pML/D8+5vH1Y11FTJe6JCBk4vI1rpRtF/gsOUJ
-	 hFAuwoEVT5Qi1LH5ryvpC/dFqzNdFlO+dZM1/+4mVpFXu6CrNLUv7uFSDS91atFYJlCAn
-	 XnvfnEGJ2QyjaqrXCW+ncKsrCbvqdQ99bGMDkqkd0pbpr1LmxXGkI92zsarKRPt//HyYS
-	 jz48TtkvnKu4m0c6i1Or4a+zh9Yk9fCMKiKrB8zWxQR6AGTR/zN5AEGx7Y052X7abpg==
+	t=1797596737;
+	b=xXeDoUVHG1s0MSVvxCi7TW4VKGawHT7kU/diTjGhL5I8OOphpGuE3eXhozCziv4o+WNB
+	 qF5AwYl4Cjww47Yzgk0tQPdbMpy4U3gxqRjC63mKARZsrOPwa1BagptmAEpR5+kkEcK0Y
+	 GgNk4ojqdLBRMHcEMlc5loMNY+tbhM+XBe5iFB4W0MKTHF17uzRQBFUx5Z42hfus5+F01
+	 eS6WxanCNd3LuE9L6JcjEROgF5yGyV5Sg0a3jZfzmEnkLu5OyWlSr+RqKWZPjeucO89HM
+	 96EDOAW9fnXAptoOPTPbAbA0rQswjd6+S08xdjSb2+fMTgSB0u28xtuTrn2h2sczknw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596672;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=4rSz8hq/AKsleYkguygFMpakwjyVQAzC7BiLbZQ52jQ=;
-	b=sd+gneSFAVfHWheG43qZK/zm+6u/HeYwcFmgtbd2wN23qVSTNGy27hUnBpNmmkcnl9ao
-	 hNlD9M0Wr3HevqXQGsDwV37ePcRGJCrUqcmJKZnkqWSRSvQMCHCRYY740e3+UDXwswLrQ
-	 nTMjbAyUoLWpQzsptjqfByC9jNij5zzdc/otAHoXqYMOWXKEo5kcJcNHd6H0+QTQdqwAi
-	 N6EDwsSiBMsbCO51WpM7bU3/a25giBuA3aXeA7+8ykaHAAZCVY5TWt5EnKdDXiOi8+/+b
-	 xd7e3kpC0LOa89AdmHsYyCsCBYz4I8HvQbrUV0mIW0pFM3V8PKpDm8n7jdoN7nv4wEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596737;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CMnf8N5gyug4Jk19inX5mIh7AT0qarNEPJUAtPtmgYc=;
+	b=Sl6Pwv5Sw+JCB0c+48GRvIF/2hND/7rL053AwbvK1ToUbTsB7y7o7Y5ydCAvlARjp5je
+	 ek0jWoHfBR2dytUEb/7ToeOabKxzoC92Y0WO/GT5mzBjmujiDjwh/iY0UJFvEYgmROqGp
+	 WH5kplHbGYisSXcoUEpmBkNs4UcNtGYUrMMdXdMo2F/6LCHB3IL9EogEtmYw8+8OVcTRd
+	 OiI/saS+/Xt8VSgPAB3D0zBPUyhMeR91E9SVDwnU2NyI8IemJnKIpQ+124OOlrhRllsdI
+	 4UNJKIFgr3iYpb7NTBtSRyoYIYqZ8hM3HaOc37LsNHBvMfrwNUgBESSOpQySi/KWLNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDgHQcpI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=ionos.com;
+	spf=pass smtp.mailfrom=ionos.com;
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=hkUlZKAx;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A3AA606A32D;
-	Fri, 18 Dec 2026 12:24:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76C30606A688
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:25:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76C30606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eDgHQcpI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C531F000D9;
-	Fri, 18 Dec 2026 12:24:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797596672;
-	bh=4rSz8hq/AKsleYkguygFMpakwjyVQAzC7BiLbZQ52jQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eDgHQcpIpKCRXSYgHOCinBILt/b+Hbv4cQ72JPCLaMMuj3wJfT47i7mixU8TOAvK3
-	 noKo4r16UJrtINYef5TaX5fM6xu8Xo7+PeGKB8rG1BFxU/yRZ5DyRpYNlZFZyhhdqa
-	 /i3gkIcIUmzvx5+Zynr8OTx5S40vhOHDun6kYap7KbpI5F3gFYCKDWgvMNuQXm9xFH
-	 0TVh1mgrLwPEWP8GokeqKttj3yZo9kgnE6WEHNsWOOJLzdvwflJ13ulZLUiGCGVK4h
-	 ZWDaTdkJMlSeET9atn1vMTEMXs1/i2Ie23yC/Vn0IVGVkMYWmyug379EoP4icbvHE5
-	 FcJ/koQGJWHug==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Stefan Metzmacher <metze@samba.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Tom Talpey <tom@talpey.com>,
-	Tatyana Nikolova <tatyana.e.nikolova@intel.com>,
-	Jacob Moroni <jmoroni@google.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	linux-rdma@vger.kernel.org,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y] smb: smbdirect: don't expose DMA addresses as iova of our MRs
-Date: Fri, 18 Dec 2026 07:24:30 -0500
-Message-ID: <20261218122319.2751859-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=hkUlZKAx
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so5957055e9.1
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 04:25:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ionos.com; s=google; t=1797596735; x=1798201535; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CMnf8N5gyug4Jk19inX5mIh7AT0qarNEPJUAtPtmgYc=;
+        b=hkUlZKAxkEDFRxz1qQ1U5oX9hbzTNUM+zSvmlXYWwqIsOfq2JiS4HLgsE3+xcL8O+o
+         LEOyPA5yPXGzKnE6z3ibBmobLoK1gJnylRSUBXuwsYA+qDKl2z0f+jriXDFpfenjpq+9
+         +poDBax5dx6aIb9DOaBg9Y3YYXibun6qLx59zvSyQsXBNAMgLjC4NhHPagSeFv7V5SDC
+         8ncHqLoCxK9b7TcJurL+eEAZXyn/cEF/Ce85OVUC4i9j6NFzzA2cMTuVw19OYuYU+4JF
+         yJuHpjdLizlSyyWQD8lYbCVSpXz/CfjXusWsECbysJAAvwUypRB5F/nYY89fPRuJvb46
+         vDvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797596735; x=1798201535;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CMnf8N5gyug4Jk19inX5mIh7AT0qarNEPJUAtPtmgYc=;
+        b=O8eXXTNJEd+sD5UysPgtpWOqpamneOs0Opzx3tUGy9njkqHpzItwqgD+7cHqlLEKE/
+         YkENn2XxBauhEnyBdXno1IB9pWSDiALu4Bh5yMO8ol3gjXQPj3gnmRJ1TkI5+vyIHGL7
+         bd+XqI1//OoThg8eonJ4BwSJKBB46992hzj09S/O4lEJk9qpdZ1/Nq5a9khnQwp+WjRd
+         qFBpD7iy/1Fr8drUkI4WQvF8UNgchVbo3JQUQM7V3mkSG4zdhO2WUt9yHvL4J3VpwMjM
+         0sQORWnmcg0eZ91Pz2zgUdF9ozDXfH8o99uN3gtcJXHk6eV/NATRISSq/37CKvpMSFsK
+         sT/g==
+X-Forwarded-Encrypted: i=1; AL+hErHtdb34R3FNFlw1OZ7MKMUrka8qjMhCDeiGur+LlVw/Kku8nUMgVgT1/5C+leG3NIk3WGADuHg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCHkjU38YJ4gaCVzrJK3XI0RiNL+OALT7Vp1Ik3q59A53rzs0j
+	aa3w40xestVvbjAybt5AluZhSvIBrPnQJOu/zpUdZCPfhT4EHcdF5uykSbOg6R0GBHc=
+X-Gm-Gg: AZFdTZcic9ZtHQriAP/EQcBZPq5dSVnDyR8aV4EEzfcKl5sRJ/mkJ/hTR50Fo4bvABH
+	c3skuV6oFLpqRbMA3vjcD1yy4UpZn+QqFUw2DRL7EDWmrWwe2YnDfQlL2mk4ZjotjpxnaRk6CAd
+	25EL5Aj70+E16eVNoJ9H1sbPJ1c8TULcY7lAv87IMzCuWezcCMaEmu2nUYD2KECA9PxankCLim8
+	jV8cG319KE7Vx9w2QroMsQBCJJ6Ylac32ZC4JZ+u91VLUoKo7GZrA5O0Z8T2coSBDazlYrsYE1E
+	J3zL7P8SIN1MssYnqYdXj8Iuycw1DxcMDbTiVZUZeaToS56YTQwxwrFdQKOkY/+8y31qAcI+m4d
+	Ge7UiinnEfsoUT+7D+/3RYMNuED4uq3aCUjTn/P9yjLa/bNl52ZFx8K4DR7HpjGVLJ0bfPhwN8t
+	HrXtBrldO7crxHfUJVS3eSJI40CxnlV5vOoYVYUA7tsamRmRK1nKnnjiVkE3w04RJWQpxsVP4fC
+	o7AbjkOm1mFtTtkT5GyYcn0y2n9IcSMbH4IlI5CkdkidZ/eU5WvwTLQViX9LLdLO/0+/v4spOcb
+	6Il3rKufhpgtRJlt/0fW2vFKX/t45etIooKkr2wAr4/FRFa6/kC34zgYRJ/nGPvwNoRRgD917Kf
+	iiHZK1YeVLgu2RtuzAKaZb1pzS0yJcRO9PP2iNcGlNt0dxn849CM=
+X-Received: by 2002:a05:600c:4708:b0:4bd:9148:8525 with SMTP id 5b1f17b1804b1-4bd9e0f3413mr93799885e9.6.1797596734894;
+        Fri, 18 Dec 2026 04:25:34 -0800 (PST)
+Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm390950125e9.15.2026.12.18.04.25.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 04:25:34 -0800 (PST)
+From: Max Kellermann <max.kellermann@ionos.com>
+To: idryomov@gmail.com,
+	amarkuze@redhat.com,
+	xiubo.li@clyso.com,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Max Kellermann <max.kellermann@ionos.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v5 02/51] ceph: don't unregister a closed session twice
+Date: Fri, 18 Dec 2026 13:24:36 +0100
+Message-ID: <20261218122526.3429257-3-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121617-faction-unvisited-bee0@gregkh>
-References: <2026121617-faction-unvisited-bee0@gregkh>
+In-Reply-To: <20261218122526.3429257-1-max.kellermann@ionos.com>
+References: <20261218122526.3429257-1-max.kellermann@ionos.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,105 +104,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Stefan Metzmacher <metze@samba.org>
+mds_dispatch() checks that the session is registered before calling
+handle_session(), but drops mdsc->mutex in between.  If
+ceph_mdsc_close_sessions() tears the session down meanwhile, a CLOSE
+reply unregisters it a second time and triggers the BUG_ON() in
+__unregister_session().
 
-[ Upstream commit bb1a167d17eba1a77efe02e128424500bd956081 ]
+Check the registration again under mdsc->mutex, and drop the CLOSE
+reply if the session is gone: handling it would reset and kick the
+requests of its MDS rank, which may belong to a new session by then.
 
-ib_map_mr_sg() uses the DMA address of the first page as iova of the
-MR and smbdirect sends that iova to the peer as offset of the buffer
-descriptor, so the peer learns our DMA addresses, without an IOMMU
-these are the physical addresses of the buffers.
-
-The peer just uses the offset as base address of its RDMA READs and
-WRITEs, so the value is up to us, the hardware only needs the offset
-within the first page in the low bits of the iova. So keep these bits,
-leave the rest of the low 24 bits zero (more for a page size above
-16 MiB), so that the addresses the peer uses show the position within
-the MR in traces, and put random bits above them up to bit 55, which
-also makes it harder to reuse an old offset with a token whose key
-wrapped around.
-
-The top byte is always 0, so iova + length stays far below 2^64 even
-for a length of U32_MAX. This also avoids a problem with irdma: with
-an IOMMU that allocates IOVAs top-down, the first 64-bit IOVA range of
-a device ends exactly at 2^64. If that is the buffer of an MR,
-iova + length is 0 and irdma rejects the RDMA READ of the peer with
-IRDMA_AE_AMP_TO_WRAP (ae_id 0x10a), even if the last byte of the MR is
-at 2^64 - 1, so the connection is torn down.
-
-Fixes: c7398583340a ("CIFS: SMBD: Implement RDMA memory registration")
+Fixes: 2600d2dd5085 ("ceph: drop messages on unregistered mds sessions; cleanup")
 Cc: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Tatyana Nikolova <tatyana.e.nikolova@intel.com>
-Cc: Jacob Moroni <jmoroni@google.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-rdma@vger.kernel.org
-Reviewed-by: Paulo Alcantara <pc@manguebit.org>
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Applied the changes to the client's smbd_register_mr() because the shared SMB Direct implementation is absent. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
- fs/smb/client/smbdirect.c | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
+ fs/ceph/mds_client.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
-index e2b20219ba2c7..cdb64f1ac65c0 100644
---- a/fs/smb/client/smbdirect.c
-+++ b/fs/smb/client/smbdirect.c
-@@ -7,6 +7,7 @@
- #include <linux/module.h>
- #include <linux/highmem.h>
- #include <linux/folio_queue.h>
-+#include <linux/random.h>
- #define __SMBDIRECT_SOCKET_DISCONNECT(__sc) smbd_disconnect_rdma_connection(__sc)
- #include "../common/smbdirect/smbdirect_pdu.h"
- #include "smbdirect.h"
-@@ -2897,6 +2898,8 @@ struct smbdirect_mr_io *smbd_register_mr(struct smbd_connection *info,
- 	struct smbdirect_mr_io *mr;
- 	int rc, num_pages, num_mapped;
- 	struct ib_reg_wr *reg_wr;
-+	u64 random_bits, page_offset;
-+	unsigned int shift;
- 
- 	num_pages = iov_iter_npages(iter, sp->max_frmr_depth + 1);
- 	if (num_pages > sp->max_frmr_depth) {
-@@ -2941,6 +2944,32 @@ struct smbdirect_mr_io *smbd_register_mr(struct smbd_connection *info,
- 		goto map_mr_error;
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index 1e704151c675..63cfdc9a9846 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -4689,6 +4689,11 @@ static void handle_session(struct ceph_mds_session *session,
+ 			ceph_metric_bind_session(mdsc, session);
  	}
- 
-+	/*
-+	 * ib_map_mr_sg() uses the DMA address of the first page as
-+	 * iova, which goes to the peer as offset of the buffer
-+	 * descriptor. Don't expose DMA addresses (without an IOMMU
-+	 * physical addresses) to the peer, the hardware only needs
-+	 * the offset within the first page in the low bits, all
-+	 * other bits are up to us.
-+	 *
-+	 * The low 24 bits (or more for a page size above 16 MiB) are
-+	 * only that page offset, so in traces they show the position
-+	 * within the MR plus that offset (an SMB3 READ/WRITE is at
-+	 * most 16 MiB). The bits above up to bit 55 are random, which
-+	 * makes it harder to reuse an old offset with a token whose
-+	 * key wrapped around.
-+	 *
-+	 * The top byte is always 0, so iova + length stays far below
-+	 * 2^64 even for a length of U32_MAX. irdma rejects the access
-+	 * to an MR ending exactly at 2^64 with IRDMA_AE_AMP_TO_WRAP,
-+	 * which happened with an IOMMU that allocates the first
-+	 * 64-bit IOVA range at the very top.
-+	 */
-+	shift = max_t(unsigned int, 24, ilog2(mr->mr->page_size));
-+	random_bits = ((u64)get_random_u32() << shift) & GENMASK_ULL(55, 24);
-+	page_offset = mr->mr->iova & (mr->mr->page_size - 1);
-+	mr->mr->iova = random_bits | page_offset;
-+
- 	ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
- 	reg_wr = &mr->wr;
- 	reg_wr->wr.opcode = IB_WR_REG_MR;
+ 	if (op == CEPH_SESSION_CLOSE) {
++		/* ceph_mdsc_close_sessions() may have torn it down */
++		if (__verify_registered_session(mdsc, session) < 0) {
++			mutex_unlock(&mdsc->mutex);
++			return;
++		}
+ 		ceph_get_mds_session(session);
+ 		__unregister_session(mdsc, session);
+ 	}
 -- 
 2.53.0
 
