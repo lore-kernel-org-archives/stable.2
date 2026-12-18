@@ -1,73 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606779;
-	b=sEqgsP5JEGhk6/RvvTKXsdEczXcArVu4WepCMmaUE+QsM7FnGtgTU+Zqtzntx3ZEzXSk
-	 TmGA71EYQ6tFWa2+QM6T3OoBJwJOO3fIXIOMfn7WGbVfw4Zh5n4+Mpl/qmc/W1YZrZNDb
-	 eKHnbebLgEwqqstkG5jLSseSVsg4TqxzNs2kN/Wn+6h0SNpUrZ+DqtigugFn0ivdnnm84
-	 oqdMUzYwUA9gf4LABkGNvvVmJSEFhZt5I07FFClUfCR4Bz4SoHuTb5DCsinBr/AqWWJIX
-	 J4OzkZ72qMJzc08I1P92pH78NCNDAyxmvIgZ60iFWc5zSjyLCc3a7/E0TrusPTcsK+g==
+	t=1797606988;
+	b=R1KcHICCtVqE1D3LLxLzhkTOFQ5xcbERG160dwMJ2Ab1tKAE9hB6ShGjQd3h7vMuC+jE
+	 iWC7gYpeY6jD8rxIWGHxVzOut2jqx3Sj9frbASdOEUEn09nNOdJYnyf8M61LXOdkqvMp9
+	 wXRmONabKuSKE2QOv6uaDO1hQvAxdiHM3XUTwuPz75H4+qWJIbxykiq/HyZe2FKZ+3scq
+	 jKtG5ODGWHZOVY3qZTKeb4/EpIpQQ9ZAbjhalyQ3EP1whVSzkdqWKp8c8gTp2oU4QzsP9
+	 kRLeWVhlffgCu13u1e30mDZeb4aHuOSkCaKN/UeBdB9mOnZoe13NNF4iMOLZPYEMuaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606779;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=9MuCBbKZthNw4nQEd5GmVlDCH3H/sgbwxunrC0IKyXU=;
-	b=oTyWEQb6XMl9MXmlcrfdDG4T1/yDbTFctHafm1IpkdgQYT3ExXLtVIujeIbfmbTN1v0f
-	 2cJiHZIHjT42QnwDy7piTC9gFfqtWHBH70JDieBhGOz8c5v7STDWRefX851hGpWdg2oRS
-	 6cPUNpan1jFSauyuw9KB/wKBYyktshyDg+utWMSwaTGERxfxWZBX0w410RFHtlrmHY5XY
-	 PxDdLJibqz5+JmV9VuYyAk80scn/5j8LLJLmRZ77Kmy1Skdi1fe7sOpM5zpBethiIMnnk
-	 LqmjmCb5CA8HH75HuMF/dDpndDfyxxNPBNTqrkyvajnl5WuRWFRwmXslIf8sCi+iRzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606988;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=BqL++0ihKjRzbL/l+604DxU7m/7e9GzdNJV/TPpVBBE=;
+	b=s1K2EKRCbvWRKnF5MWXieDtSi9tPnYAyBCP9B/0gD0t7iH26gtesit89m+8lCXD3eAEi
+	 SWJ9ziz97iHG+OLd/he7pcOw3/trDVOaKV/T+G4wh3rOGSR+W6KsNgwSYlJurmAcmkttf
+	 uG6VwWUQ6Hv4aQQuJIXx7VyPsRYk0ioYZWkhYNAvDF3LEgWEtWdTEhMesA8ThFoJ00ijO
+	 82lCsg9a5F2Tcy8yJNOc6wSYcwzdYM/96ZI4ZIVmbYbCb9ch4px8pAlLTpMhwazMvCtpl
+	 BWB3JPhJteIc66cwaL7ETvWhr//5wVC4iskxDx8VBZZDXgQvAobjzIK4TN8hoeTu6MA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYn9Rp6Z;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="O13b8Hm/";
+	arc=none smtp.remote-ip=209.85.210.53
+Received: from mail-ot1-f53.google.com (mail-ot1-f53.google.com [209.85.210.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D57560A381F
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 15:12:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AD09606A699
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 15:16:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AD09606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYn9Rp6Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FDEB1F008B0;
-	Fri, 18 Dec 2026 15:12:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797606779;
-	bh=9MuCBbKZthNw4nQEd5GmVlDCH3H/sgbwxunrC0IKyXU=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=JYn9Rp6Z8TqeZh6rvG57b5OmcCZ9tF452beqydX58s8+XwKkSDCgLeVCfC2Fbt2+K
-	 FrwMhhwWMmh/zEXuL07h3gb2C884PjKo1ejzISVS4DciWe5jzFCE/FPCSie1xi/CTp
-	 +xVKREuD5KCBLh1qyMtZ/tdDXfCd6ahooqiQ2FX/HxJY/OWRLj0WFxFDUtfSyjzFn/
-	 RQRLwRu17CYYphrg76dahFAL2NLN8QFw5y1YlGMYOPjCDoOA1Thqb+fI7aMAQUTCPi
-	 fbwLTjvN6LPQ/8FvMaMdbKDBXil73mAeKCCmbxgNR7eCUm9oTdOg+7Mcee6LHip4cd
-	 jnMfJy1Z2ilFg==
-Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 68B58F40066;
-	Fri, 18 Dec 2026 10:12:58 -0500 (EST)
-Received: from phl-imap-15 ([10.202.2.104])
-  by phl-compute-10.internal (MEProxy); Fri, 18 Dec 2026 10:12:58 -0500
-X-ME-Sender: <xms:ek0layN9JDHHkd9tC2mr3xatGMAuXBmhzHVCldMWqj6fWjGeMdq2xg>
-    <xme:ek0la7yNyUZKrIwHJzK0nu7doef2-4I5DSFxljuvlHux_OqWEavU4tZmuABcoVab1
-    3fQKM3w3tw1rbQakfqkGNuKB3cOKEncOLQ6CIIaI0k1k9r6onOBRUh7>
-X-ME-Proxy-Cause: dmFkZTF0VJQF7mdZtzq9VOsCwr5k1kqDuuWYYJ5r8CwWZBYUSGsD/KfaUsOWqeLsTUTsxw
-    MaiqPov+pGBQvU6YL8fmH386FMatAWUoHGgzY4lupZq8G3ios+u6hRw4b44XIEKQuCQRhi
-    LIiFuTBZbNa5bUGYEBniOsqIIt33bI7QLQbe/t96SJUm+FQlSO9TIrK8GtlHhrCQZxGgga
-    3xCcoKujQDRX3vlVW7o0Nzxh9ySO989R1+Y2DTUraMiAQG84njoAdm1LufN9LpDHxYjgxK
-    qjHnTrh2HNtJcOTUB/B5mPb5GEG99BZwk4oUN/qY/NHNlkuLkNbIQK4vAOYvEAaO4UE4U8
-    Q/KnmcylFtg9hbWvhv5NI2KGY5hYXUjTMwM/Y+iOUiYhbrwGZAydAAW3k9N9w0HPsvvWsL
-    6aMwjOpy3nIjvZDKMUWW97D7vMxNy/c+3Rx8a8FLSW2MP7YmmaS7PSuvVy3rKNL+Xa+eHp
-    XTis9/BnMDW9SO1PtbE98ENasKmiEzrzVJqrpnIhjkilsKAIgkZiwvtA+4hOn6DQIBP6Y5
-    pOddDDhqYyf2KWuNjt1Kg8OvoYBuG/wvYlurwQq4M9ZVtsUBbWEgX1aHA8zU1b/5AgluJz
-    mWJ+AsXi6if0SXSonmZTxgRuLCiYin1din8ymTI1p7YwwhKpkAnqueB9w8XQ
-X-ME-Proxy: <xmx:ek0lawdTP_YwXevmWzixNa5fUqlAZ22uV3W2XT4wZPws0bXP2mYpnQ>
-    <xmx:ek0laypapGuvkJhvDGI2EKp13ykfw9UCmUqS9EI2TU8bTCbIKkvomA>
-    <xmx:ek0layMcu9H169TBAgs871W8Xo0DL-bw9_uwSAIBAiikzRSdHh2FOg>
-    <xmx:ek0la9hTAip5JxJAQ5sDFURHN3vuteAs2e7YW32YrW2hvONLnaaW8A>
-    <xmx:ek0la9v7Fwlytfk7di5By1941LKe4xHoIYmkl-ULnb8HgK_dzavb7QIK>
-Feedback-ID: ifa6e4810:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 45D15780075; Fri, 18 Dec 2026 10:12:58 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O13b8Hm/
+Received: by mail-ot1-f53.google.com with SMTP id 46e09a7af769-86621a2b4b8so700125a34.1
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 07:16:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797606981; x=1798211781; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BqL++0ihKjRzbL/l+604DxU7m/7e9GzdNJV/TPpVBBE=;
+        b=O13b8Hm/zv3JN9EbwtfMUlUSG9lOCNvlhyU5wqFSoeG4Wo7q2JWsOnCs2ajZiv/rqI
+         P/bleOCFSxOPxy1I8Ah1/4KNN5ET7suMPG83pFRBMEQxrHzws6B7M5oTeYa8rSIju4UA
+         3PLdBjRcwyToErMnBeCQqxN5W/9vsSAEEmL6AeSkZ/NdqcP3DBxtg+vMFtvL2Wcs+g8Z
+         B44oNOXXwqrLxxXILm7fmXl3RE40BzLCjiYlmuYMZU5S630l65kXLrdqptVJcJsA3x1D
+         /TxaeOxQSrz66AKOMtn7xvAsm4rSV3mcw6p6rDtrwxZa9ZJPGWhxTFLugxl2QFJHBLHz
+         kYVg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797606981; x=1798211781;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BqL++0ihKjRzbL/l+604DxU7m/7e9GzdNJV/TPpVBBE=;
+        b=tSZTXlfUqOhafQYFdD5Au9HYMfS1Uk/bc0SuO8VQ+1UQAoi90jDVrACDOAN752P2j6
+         LeYQ/Zgavj00Ypb0wItxiqRCiN9dMU49MZwkE8HtkEaRi1LKOn2mg9yJTw11eCUrRi3v
+         DXviqT6LwVEqGlsu7V2HFVwY/H1KBVXBOHS5dNpvdmpJ+vNBVQwZqvDnKVGmnHFgUoyI
+         /sUUI9R2YUF0CcW2Qo8vlKiXlhHvPH6R6bv0RohLYnW6TMiepxiWGi3mD00eoJrjsKV3
+         p2jaCvmzcAbEEm0eIxu77eLwjhkVSOu2wSsBnQzdxic8eX0OUBPRRfHBx97cao3M2Aq6
+         xPFg==
+X-Forwarded-Encrypted: i=1; AL+hErFbITo+nBy+x16p+rMPJWZ9YeF/OTbpkpfru/S0q95VpnayAsAdSy7t2bgSEhocpakhhuSwrpc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFfy3r99ZhLnutsZpXJXIj9lmrOseKIJkzd3UduW4tzFYziydQu
+	jOWW5jMpj1v4ORn46ZTOVUYjAPD8HUldnn3fAf5wtQCOqNCYwHaUIFJx
+X-Gm-Gg: AZFdTZf8Z1+/d+qlHONcdvDtShkIZsnfibJVFyUlLvCwqdas71LDwKu7UpgdsUwxuze
+	CJz48TaOwaVP8/KBU1nfUZS0aiotzy/NtIm17qSAywCPCVZF1jYPNTcdFB6NvgXdvLtWYHbTAer
+	+Xa71b2rExjtJ0Lewppt+u+te3tdB5jj46bl8rTqgMO2vytKx8gZDBgK5oT2uEYu4Mz1LL3Vmm/
+	Ejhiwmz5TUnRKOGSWRKFh4mojd/NTtx9pmdUZuIN4sTThvOzL9TvIFN3AuyIInhXbhFOZcuaBaP
+	Cs6EIrfoRmRgo3TYSUAD9mJd0rRPL5Go2hJd8Ssso9bcb8zTGpgn5G/lcniCUWM/CKt3ADEtPgk
+	zoJ898iGe3Vt6LZcXrU+bZi5+QWT3xfY6JvvdnxWxZjZENDx/syyN84Urmizv6JgAPj1zv0NVfg
+	q90RbHwTmiETNuFJ+z733iYjFSSz+6EhURyFVtpPepP+agjAXa1xEJkB3zXtp79fS2ylPmK2rF5
+	XpCvIJwekD12wt2O3a/CjwJx2kNBABh7zmG7eh7xNn0ivUAeeLAoUjdaI4lzpeKg7eS8oYNB5il
+	jPvvZmewX7eX5qqI+6cqemWpq/waus0mLHM1jEKazMJXpDK1JvYiwWhUF3r3Q74MgHJOJZ+vDg/
+	NOKtvwrK6y8wrdJk7Z5viyzbDaW6ys5u5dL5mvPreKDpXY7pROJmvB+dR6uFUwqRiAip7EuSLUz
+	fVYN/BOzv21T+dImcb8559DYVaK+IQ179KEz6GtYbnrsJX4bTx0DyiHRso4afb/w==
+X-Received: by 2002:a05:6830:b14:b0:863:6bf9:dde8 with SMTP id 46e09a7af769-86630498be4mr3882670a34.21.1797606981123;
+        Fri, 18 Dec 2026 07:16:21 -0800 (PST)
+Received: from fedora-laptop.tail348456.ts.net ([172.245.82.59])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-865961ab882sm12000639a34.18.2026.12.18.07.16.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 07:16:20 -0800 (PST)
+From: Ming Lei <tom.leiming@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	linux-block@vger.kernel.org
+Cc: Ming Lei <tom.leiming@gmail.com>,
+	Caleb Sander Mateos <csander@purestorage.com>,
+	Josef Bacik <josef@bacik.io>,
+	Shao Mingyin <shao.mingyin@zte.com.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/7] ublk: pin ublk char device over the quiesce cancel
+Date: Fri, 18 Dec 2026 16:24:32 +0100
+Message-ID: <7df73023fbc3e86d76956cbc45a2e1db19f83de6.1797605771.git.tom.leiming@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1797605771.git.tom.leiming@gmail.com>
+References: <cover.1797605771.git.tom.leiming@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,73 +103,71 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: A76Lf7sXhiFN
-Date: Fri, 18 Dec 2026 10:12:38 -0500
-From: "Chuck Lever" <cel@kernel.org>
-To: "Greg KH" <greg@kroah.com>, "Mike Snitzer" <snitzer@kernel.org>
-Cc: stable@vger.kernel.org, linux-nfs@vger.kernel.org,
- "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
- "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
- "Tom Talpey" <tom@talpey.com>
-Message-Id: <8032ac28-50bd-4fef-831b-b3f63c14c45e@app.fastmail.com>
-In-Reply-To: <2026121807-body-wildcat-dfd2@gregkh>
-References: <20261217204309.93718-1-snitzer@kernel.org>
- <2026121807-body-wildcat-dfd2@gregkh>
-Subject: Re: [PATCH 6.6.y 6.12.y 6.18.y] NFSD: Fix a dentry reference leak in
- nfsd_unlink()
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+UBLK_U_CMD_QUIESCE_DEV cancels the io commands after dropping
+ub->mutex, and nothing ties the cancel to the ublk server it is meant
+for:
 
+- on a device which isn't live, it returns 0 and still cancels. During
+  user recovery that takes the FETCH commands of the new ublk server
+  without setting ->canceling, so END_USER_RECOVERY goes on, and the
+  next request for such a tag dereferences the NULL io->cmd in
+  ublk_queue_cmd().
 
-On Fri, Dec 18, 2026, at 2:50 AM, Greg KH wrote:
-> On Thu, Dec 17, 2026 at 03:43:07PM -0500, Mike Snitzer wrote:
->> nfsd_unlink() looks up the entry to be removed, then collects the
->> parent directory's pre-operation attributes. When fh_fill_pre_attrs()
->> fails, the error path unlocks the directory but never drops the
->> reference that the lookup took on the entry.
->> 
->> fh_fill_pre_attrs() fails when getattr on the directory fails, for
->> instance with -EIO once the underlying filesystem has shut down. Each
->> REMOVE of an existing name then leaks a reference to that name's
->> dentry. The leaked reference pins no mount, so the exported
->> filesystem can still be unmounted, and generic_shutdown_super() then
->> finds the dentry in use (the last line only with
->> CONFIG_BUG_ON_DATA_CORRUPTION):
->> 
->>   BUG: Dentry ... still in use (1) [unmount of xfs dm-1]
->>   VFS: Busy inodes after unmount of dm-1 (xfs)
->>   kernel BUG at fs/super.c:647!
->> 
->> Drop the reference before taking the error path.
->> 
->> Upstream, commit bd6ede8a06e8 ("VFS/nfsd/cachefiles/ovl: introduce
->> start_removing() and end_removing()") removed this leak as part of a
->> larger rework that is not suitable for stable kernels.
->
-> Why is that rework not ok?
->
->> Fixes: a332018a91c4 ("nfsd: handle failure to collect pre/post-op attrs more sanely")
->> Cc: stable@vger.kernel.org # v6.6+
->> Signed-off-by: Mike Snitzer <snitzer@kernel.org>
->> ---
->> This is a stable-only fix: there is no upstream commit to backport.
->> Mainline does not have the leak since v6.19, where commit bd6ede8a06e8
->> ("VFS/nfsd/cachefiles/ovl: introduce start_removing() and
->> end_removing()") reworked nfsd_unlink() so that its error path ends in
->> end_removing(), which drops the dentry.  That rework belongs to a VFS
->> directory-locking series and is not suitable for stable.
->
-> Again, why not?  How many patches is needed to do that?
+- after the unlock, ublk server may exit and a new one may attach
+  before the cancel runs, with the same result.
 
-This is the start_creating / end_creating series.
+Do as ublk_stop_dev() does: hold a reference of ublk char device,
+taken under ub->mutex, over the cancel. Its release can't run, so no
+new ublk server can attach. Cancel nothing if the device isn't open:
+each command holds a reference of the file, so none is left.
 
-For 6.18.y, I'm estimating 8b45b9a88233, 4037d966f034, 7ab96df840e6,
-bd6ede8a06e8, eeec741ee0df, 8c256fba2b46, and 24c975bbdd56.
+Fixes: b465ae7b2524 ("ublk: add feature UBLK_F_QUIESCE")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ming Lei <tom.leiming@gmail.com>
+---
+ drivers/block/ublk_drv.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-For 6.12.y and 6.6.y, those plus several groundwork patches, and
-would require significant testing.
-
-
+diff --git a/drivers/block/ublk_drv.c b/drivers/block/ublk_drv.c
+index 61a5b69d1910..f974b23d05a6 100644
+--- a/drivers/block/ublk_drv.c
++++ b/drivers/block/ublk_drv.c
+@@ -5488,6 +5488,7 @@ static int ublk_ctrl_quiesce_dev(struct ublk_device *ub,
+ {
+ 	/* zero means wait forever */
+ 	u64 timeout_ms = header->data[0];
++	struct file *file = NULL;
+ 	struct gendisk *disk;
+ 	int ret = -ENODEV;
+ 
+@@ -5516,15 +5517,23 @@ static int ublk_ctrl_quiesce_dev(struct ublk_device *ub,
+ 	if (!timeout_ms)
+ 		timeout_ms = UINT_MAX;
+ 	ret = ublk_wait_for_idle_io(ub, timeout_ms);
++	/* no release, so no new ublk server, until the cancel is done */
++	if (!ret)
++		file = ublk_get_ch_file(ub);
+ 
+ put_disk:
+ 	ublk_put_disk(disk);
+ unlock:
+ 	mutex_unlock(&ub->mutex);
+ 
+-	/* Cancel pending uring_cmd */
+-	if (!ret)
++	/*
++	 * Cancel pending uring_cmd, without ub->mutex: see ublk_stop_dev().
++	 * No ublk char device means no server, and nothing to cancel.
++	 */
++	if (file) {
+ 		ublk_cancel_dev(ub);
++		fput(file);
++	}
+ 	return ret;
+ }
+ 
 -- 
-Chuck Lever
+2.56.1
+
