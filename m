@@ -1,101 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577045;
-	b=12J5oVPHSgSR9dkU1ifuRmo0qbkerfG6IKFBXf2vOhBB/HS13o5hBjbarWod4du6osvh
-	 PpISWcnVjshfjlaYCA5TcJOU9kAhHPK7VFiSHGLKWzCsA5rQM+G2hpJN2D7IhfYdCADdC
-	 77pSY2um4yUXnenHd6G+f1mNpzl7ZiCogK1mAsr+ppA4EWTU+lhY+fkqVeJiw1qEWCc+I
-	 AR00EXXtd9xL+31NwI716Gb/TpyvRqE1WeUQ1aDupehl11Q7QX4ZWT1Tb6RJyygzmZIEE
-	 33REkWVpZcmv2rPqSlLM5hgD2FSvhkRXebEkHIdaEUEWnfhNpEdbBj9lOmwowE2W4/w==
+	t=1797578180;
+	b=O+RTiRBFvZhxqL9j6fYDAGsiEbjcKKp9NyfdXzAtxtu3TAukgiQFUH4hjL/D0zPHLb9c
+	 t8fh0KJwHiDURU3Gz6QpgYlmz2mDhLadRK8TFE9g8hJIAvU3H08F2eIcK4Om5qLPAiL62
+	 2Kh2S4NyhL2nuQFUGopuHb2qR7KX1gn0lBh4a0sMf23xMrEMBci33IUiY/6E6hfDkbivj
+	 4HbnNYyvqyWIGnmHQLDG9kjpaVofOw7zXnk+6A+qicSuntVtjfcP7x0SFMsUcHAFLVqkA
+	 F45Qsvw/BM3ieAPYan2fJ4WMI08tDiVL4puWRlLHOnc1aM0TDGj3J1Jm7uzYvQIZSAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797578180;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=FZ+wOVWTnb9HuDbA1krG94mV5FUC+7gDa1v6+UEHwB0=;
-	b=FJ+1GYV9qEYn1ZAQbCcSBoE+Ucn+RbDdu5BUSS6BT/G727v6pp5tEbdXUQBbFrzNEUem
-	 Jr0yoyv7GWFFscNZOER8zHtLnZLK/vtOBlXkdzIeIJqglNLg507cIUzNI3MehEJJL2t9v
-	 PZ1TAmVAR1NpQarVju7jArMTSoTd7bjLDH5se8hh6XTJ9JPaBdslXGCQcNiAGKkS8txk7
-	 V2In/6nh2RE1xBYLP00oOTu/R0XXCrDhxm+cqswVH9V1g2yo3am2q8F7DWhdcDU+G/FbH
-	 5kl57ucxl9QEE7vvr8WU4rQLB5tgU+fJpGrIEuELTqks6NiXX1i92Ca14Dnm68OlV7g==
+	bh=gg61ive3SkLhCbezOgJtK6wG6xRu9FYc/bHfrgEHVNY=;
+	b=U0+Ge9+/rhlTgrw59wcmyVQEAMXNMCtQhZVNeRlPmdlEVi43Gypt+RngnNrMCNqp8Sae
+	 ZvqFJbjGt0gOiOfEUSMEpC9ocE48HWN3qUqPL7Rj31PcIC9SSEzByqNDVpJYBrSk19Med
+	 g06NBTKySclTawuhhSxJyObUajk7iN7+RG7gv9iT0P5lBPi9m2mn2mgnNaZ3cwXIT1oZn
+	 NUT8ZMMciNy1YoU7VTTHAP84MlFP3EK0nMFkNlJcxmPYaafmyJovHtrhDZgH12quX58M+
+	 pvpQ0h4a1FoeSwp83xFReb3JoVRqHdXq545c2BwbNgEXCU3VM3s3sxTk21MGm2L49Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=asu.edu;
 	spf=pass smtp.mailfrom=asu.edu;
-	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=sQF6kPHn;
-	arc=none smtp.remote-ip=74.125.82.51
-Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=L5QFdC9H;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75868606A6B7
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 06:57:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75868606A6B7
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 031E7606A334
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 07:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 031E7606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=sQF6kPHn
-Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1a3c08d6928so2464568c88.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 22:57:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=L5QFdC9H
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-38431138772so1923601eec.1
+        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 23:16:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=asu.edu; s=google; t=1797577040; x=1798181840; darn=vger.kernel.org;
+        d=asu.edu; s=google; t=1797578179; x=1798182979; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FZ+wOVWTnb9HuDbA1krG94mV5FUC+7gDa1v6+UEHwB0=;
-        b=sQF6kPHnhxUld2qBtovFdo6+S0vAEdk3LCZjhWSIqRMH7bOsT12N63kJuCWD04p1IN
-         FdPIOY4iTLHZFkX8F239hqUsU2tXVRenBAN6R4yb8ywaNBJ5E2UhPNAvZgL01nt0Osh+
-         f4xhZv9+yAHBoOrttR7lwbm0dJDtfduq/qi+bByzDmFHFVeU3qrTulnvKyXc2gzgqjnY
-         IqXaNrNkrAVio4Nr1hvMqOTUwKy4NDUg10/aHrLbPGkmW/ci0VA46SG9/p8Fbvlop9/h
-         jLOi/WdgGvcNANVKc/J1RMqvExvvx6vcxqYlgTos8nI67jH0Ir/tqUC+ipI+MBjmWmd7
-         xmUA==
+        bh=gg61ive3SkLhCbezOgJtK6wG6xRu9FYc/bHfrgEHVNY=;
+        b=L5QFdC9HeQ2dkaPmQlEEIGdZFRehy69Mw+ywEEpfzODb0SyFogs+DD+o8Ldi4l4UzP
+         NnLC542mOtQmvoKYPfZNdXZt0kY2emP+Y4IdohrmCUE53nhzcQo/NYNCEk1nSQYgvIjB
+         VufxKPHjsaSQRDq6Tj7ji9YP2qkTZX+H9QI/7ou9mM/Sbiq9/cnUv4e+6bo4rA+afJx8
+         zH2ZZmpN/zscabtkl899dHZXhhPXK1RTiF7bTmqwuwgMJBHGZRbgEiXEcBTVQYgz4cQm
+         k5R65qlXynVSk1hjpSG/4zTL5feFTy5nK+A14jn416bccPifzysckbkSkoPpOK1Q4J+i
+         KJDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797577040; x=1798181840;
+        d=1e100.net; s=20260707; t=1797578179; x=1798182979;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FZ+wOVWTnb9HuDbA1krG94mV5FUC+7gDa1v6+UEHwB0=;
-        b=dZr9X8EVLJgZSGR3/WliNrfuw9kIhweh4PzzkcvTnSCi3XDTymD81gCN4XA3JMQVNF
-         0yFRSTg6Aqi9sdv3drfFq25BfApYfEwYvyubBs3t3RfnmlE+URmofBYQdMzcRsd5l+3l
-         MIPgLQhnELU5BxRsMStnYFuwASgRgq7RCh/4n3HfPKe+npcbQ0penWScPoSY1Eubc18c
-         Do4jC+hyn/wi3IttV0W0x3CaWZRJMmEwIQ6ARJz7o7gDZyIXcda9Y7g5FPy81+zSLmA5
-         MeJt+F7/QFhZ9JjMSgItr+3gnAYyUuPRsZYwc5pNS85NTTKj7sdepOa17wmk8VeBg/5+
-         0dxg==
-X-Forwarded-Encrypted: i=1; AL+hErG9GxOcvDIo1ozxzlH9fOnA9vL2IkeG5LrDyTXVchU4OowbL8jv0d4qXfkXL2D/r3CwErF5/1M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZx2FAIhc3vpgzDLqxA8p5RD4GgriSOQm5sZuoIk9sZmjM3uwt
-	sEM84Ujlkynkjg/GnsI6F7g30xD4dOlBqr54d6y2EI0sgu0pHKXrgBo/sbwfqZNMWQ==
-X-Gm-Gg: AZFdTZf8/vzoPiahVhx9rolWAeDtW82veTH4DWMJmOKFEdja2BJbOJm54GqfyI3i+mA
-	5TwSbiHj3uorQivWk4pp8DoLtVI8aldXsBykDczjAtbepyF8ONO+ECrwwBIUvdrGCzIHLfGcycY
-	H1hmC27/xdjAw+eAW9VAQP8aUXELgDrNbb7QKfUaP81Fhq/csZFef/0MjwMsRZmblAMoeQaqdZt
-	WzTRYSIYAmwGCykBERGYfHke3XiOOe9IQ3HLBWeyoRmKq7dQqP/s4evxfg6HqfiXLuUb1e4Fe3C
-	9ORvjJD8wRikZwgjagmcddX2f9AUiis4UWMKPizrWzH95WKByAbYvhErigTUwJIHXtZZLtmtwew
-	Azuxn/whaCBWCrdCM1qGJV1csa5jtqxncYc0cJfZOlAnFVpvJE9CinH1mzpNvrueSNQIHknBkjH
-	ouqoSJXrESQLu3BAYGu/91Pb1GggmFW9MiOyq59rElHW2W4nn0vWuk4qJDOapBvav1dDuCVcS4Z
-	oAcm2cVeYgDTUOeCULmum4nD4U+DWjMCQI7Hael5wrzMQw9ZoDU2FNQrydc1ILXkuf4O0xB+Whe
-	PYzcjUE+pg7RZaHsgwP16he05qa0ALamWszgbNQ16W7CGPWwF6z0Zxmj7RRqyD3OMw59Q0ZH1dx
-	fUSTPybgL+C7HUt2zuRvNMFuKYrW9IZtz
-X-Received: by 2002:a05:701a:cc0f:10b0:1b8:fd6c:9cf1 with SMTP id a92af1059eb24-1be985ba153mr1063264c88.6.1797577040457;
-        Thu, 17 Dec 2026 22:57:20 -0800 (PST)
+        bh=gg61ive3SkLhCbezOgJtK6wG6xRu9FYc/bHfrgEHVNY=;
+        b=BurgDk02ow8ZBZiipKPyU5zhcBLDKYs1P9xEj229mHKxJ6PIWtTnwRD/2+v0KawGRK
+         LFgtlUVF8u5hES0nYUVjGroK0rs4giu3+ZDnou3uxtFxCbOhnF9HiNlLYfdT/VVeTVpG
+         /0iRtPvP1f85h+00CLRFE+ByrTD+1Ei6b63q9h9EYko9V5qy1zgA3UzhUQF6ACa2pzq/
+         8RbjK73mYcaoHfZxL2KTvBFUFgS9rimQNWmIcfAPJj3V8kpLWdCUYqed8c88/SU5dQ/2
+         9Mth2u2atZtBtwScrbTJ1y5dUxo8BGtNRlmazv5q+EK0UdJzVLRpYQRkEddWN9329+xM
+         pYuA==
+X-Forwarded-Encrypted: i=1; AL+hErGNnWiHy+EavNrwa/D8PmmIRaWB+V4Pul3DYaX0SvVg29a2KNTfh2QkJOCRtQPqBg1bwqGLV8w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE+M1lLXQRBU52C6sMtuXdj20ZET7E/0yzI2dfCwwF2nq3SRF08
+	fZvUBl+F7w3jsRagzYiI90yDv+imK6US5MZIWQsPfrC8LQFqoe0WXK8M7yedC9177A==
+X-Gm-Gg: AZFdTZembGZK5VP0QxmJVkrIekfwJ6HpK2lgchuL5WrDWkPXy5/8DDU8qv2H7ijEAU4
+	2joqFRe0oI4UDMW7as6oKZaorL1U6ugcgKvqLMgWjOfBQLHCuxw3nESjJty8krC1rPtoFMM9r1u
+	nSoietYPTQZqtelCMyvSSralKP17Vt9g2rbojSbyHf2vvbQY3JzA1LG5uQl84t0XhWSpm6wPgOs
+	9/dpOHR91q3Rj7XRi0Zh87flq7ObZHV6vrWxgqkjNwHu04hTBA2ZtoaVQD/gWRkvUNXto5jYyUq
+	s/D80F+7wLcOgLuNyHznMywxCs4uRTQyBlx8tAnie/m47/Y1pqq5fgxg7QnvSI2gxof8+1IG2dX
+	6oBBm+ZJUIJFzIsfEw2xibPxFVR5vTOuKqZloM+QvBai0xTbUtiCGmaXMbvdXvQ21mbRXEvv7nq
+	qI1hxWokpEPbBHOEM8DqYmmQhjP2vmxFgvnrDzil+So7e6BGFcFYZIl8Evhm08GlVsM+Hzb2kyu
+	sRO+z77/ih1P79XPreqB+CDJrY9lpfuRIBfpWtYr9g516qS0oz9fybE3B0eOLbNF1d0sUF1EiWn
+	jKkxmPv6Y4x7kdpu8g9D+4sQSFRD1I8VX8JunA3lX2atrApBldXEsGc+T5new2FEmj+XUV2suVl
+	lf9oA9/0DHiA=
+X-Received: by 2002:a05:7300:50e:b0:387:58bf:9f57 with SMTP id 5a478bee46e88-38a84d79479mr1489474eec.17.1797578178998;
+        Thu, 17 Dec 2026 23:16:18 -0800 (PST)
 Received: from p1.. (129-219-8-28.nat.asu.edu. [129.219.8.28])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78418aec6sm24220548c88.4.2026.12.17.22.57.19
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a684182a8sm13391143eec.25.2026.12.17.23.16.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 22:57:20 -0800 (PST)
+        Thu, 17 Dec 2026 23:16:18 -0800 (PST)
 From: Xiang Mei <xmei5@asu.edu>
-To: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
+To: Thangaraj Samynathan <Thangaraj.S@microchip.com>,
+	UNGLinuxDriver@microchip.com,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
+	Paolo Abeni <pabeni@redhat.com>
 Cc: netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	co+ea8c0b8f07b41260@bugs.sh,
+	co+aeef9ea503bbb0ee@bugs.sh,
 	Xiang Mei <xmei5@asu.edu>,
 	stable@vger.kernel.org
-Subject: [PATCH net] xfrm: interface: cap the headroom inherited from the lower device
-Date: Thu, 17 Dec 2026 23:57:11 -0700
-Message-ID: <20261218065711.483203-1-xmei5@asu.edu>
+Subject: [PATCH net] net: usb: lan78xx: reject RX frames shorter than an ethernet header
+Date: Fri, 18 Dec 2026 00:16:13 -0700
+Message-ID: <20261218071613.496639-1-xmei5@asu.edu>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
@@ -108,73 +107,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-An xfrm interface copies the lower device's needed_headroom verbatim in
-xfrmi_dev_init().  The field is an unsigned short and xfrmi_dev_setup()
-leaves hard_header_len at 0, so LL_RESERVED_SPACE() can reach 65536 - more
-than the u16 skb->network_header can hold.  skb_reset_network_header() then
-truncates it to 0, skb_network_offset() goes negative, and the unsigned int
-__skb_pull() in neigh_connected_output() turns that into a ~4 GiB forward
-pull.  __skb_flow_dissect() dereferences the result.
+lan78xx_rx() splits one URB into frames and rejects a frame shorter than
+the FCS, but never checks that it can also hold an ethernet header.  A
+device reporting ETH_FCS_LEN <= size < ETH_HLEN + ETH_FCS_LEN yields
+frame_len = 0..13, and eth_type_trans() then reads a full 14-byte header
+out of that skb: eth_skb_pull_mac() takes its ethhdr pointer before the
+pull, which skb_pull_inline() refuses.  The head comes from
+net_hotdata.skb_small_head_cache, so the bytes past the frame are
+uninitialised slab memory inside the object - an in-bounds read KASAN
+cannot see.  They reach userspace as sockaddr_ll.sll_addr and
+sll_protocol, eight bytes per frame to any AF_PACKET listener, and the USB
+core probes VID 0x0424/PID 0x7801 with no capability check.
 
-The lower device is attacker-supplied: netkit takes IFLA_NETKIT_HEADROOM as
-a bare nla_get_u16(), so CAP_NET_ADMIN in an owned user namespace is enough
-to create it and the xfrm interface on top of it.  A VLAN on the netkit
-device launders the same value through a device that does not set
-IFF_PHONY_HEADROOM, so honouring that flag would not be sufficient.
+Reject the frame, as usbnet's own rx_process() does for the drivers that
+use it; no conforming device emits one this short.
 
-Cap only needed_headroom, with ip_tunnel_limit_headroom(), which already
-guards the same computation in ip_tunnel_bind_dev(),
-ipip6_tunnel_bind_dev() and ip6_tnl_link_config().  The adjacent
-needed_tailroom copy needs no cap: it only sizes the allocation, and
-skb->tail and skb->end are unsigned int, so a large value wastes memory
-rather than truncating an offset.  Transmit still expands the skb when a
-packet needs more headroom.
+A 420 s run with a crafted gadget leaked 66266 distinct kernel addresses,
+including kallsyms-resolvable pointers:
 
-  BUG: unable to handle page fault for address: ffffed1024448000
-  #PF: supervisor read access in kernel mode
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  CPU: 0 UID: 1000 PID: 201 Comm: exploit Not tainted 7.4.0-rc6+
-  RIP: 0010:__skb_flow_dissect (net/core/flow_dissector.c:1215)
-  Call Trace:
-   <TASK>
-   __xfrm_decode_session (net/xfrm/xfrm_policy.c:3525)
-   xfrmi_xmit (net/xfrm/xfrm_interface_core.c:570)
-   dev_hard_start_xmit (net/core/dev.c:4088)
-   __dev_queue_xmit (net/core/dev.c:5104)
-   neigh_connected_output (net/core/neighbour.c:1665)
-   ip_finish_output2 (net/ipv4/ip_output.c:236)
-   __ip_finish_output (net/ipv4/ip_output.c:296)
-   ip_output (net/ipv4/ip_output.c:437)
-   udp_send_skb (net/ipv4/udp.c:1200)
-   udp_sendmsg (net/ipv4/udp.c:1481)
-   __sock_sendmsg (net/socket.c:798)
-   __sys_sendto (net/socket.c:2281)
-   do_syscall_64 (arch/x86/entry/syscall_64.c:61)
-   entry_SYSCALL_64_after_hwframe (arch/x86/entry/entry_64.S:130)
-  Kernel panic - not syncing: Fatal exception in interrupt
+  [!] KERNEL ADDRESS LEAKED to userspace: 0xffffffff8bf0c340
+  [!] KERNEL ADDRESS LEAKED to userspace: 0xffff888020b63200
+        kallsyms: shmem_file_operations+0
+        kallsyms: ext4_file_vm_ops+0
+
+With the patch the same reproducer leaks nothing.
 
 Cc: stable@vger.kernel.org
-Fixes: f203b76d7809 ("xfrm: Add virtual xfrm interfaces")
-Reported-by: co+ea8c0b8f07b41260@bugs.sh
+Fixes: 55d7de9de6c3 ("Microchip's LAN7800 family USB 2/3 to 10/100/1000 Ethernet device driver")
+Reported-by: co+aeef9ea503bbb0ee@bugs.sh
 Signed-off-by: Xiang Mei <xmei5@asu.edu>
 ---
- net/xfrm/xfrm_interface_core.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/net/usb/lan78xx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/xfrm/xfrm_interface_core.c b/net/xfrm/xfrm_interface_core.c
-index 52c0dc28ea74..9c06d420e336 100644
---- a/net/xfrm/xfrm_interface_core.c
-+++ b/net/xfrm/xfrm_interface_core.c
-@@ -791,7 +791,8 @@ static int xfrmi_dev_init(struct net_device *dev)
- 	dev->hw_features |= XFRMI_FEATURES;
+diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
+index f7126d802b4b..18284d487006 100644
+--- a/drivers/net/usb/lan78xx.c
++++ b/drivers/net/usb/lan78xx.c
+@@ -3962,7 +3962,7 @@ static int lan78xx_rx(struct lan78xx_net *dev, struct sk_buff *skb,
+ 			u32 frame_len;
+ 			struct sk_buff *skb2;
  
- 	if (phydev) {
--		dev->needed_headroom = phydev->needed_headroom;
-+		dev->needed_headroom =
-+			ip_tunnel_limit_headroom(phydev->needed_headroom);
- 		dev->needed_tailroom = phydev->needed_tailroom;
- 
- 		if (is_zero_ether_addr(dev->dev_addr))
+-			if (unlikely(size < ETH_FCS_LEN)) {
++			if (unlikely(size < ETH_HLEN + ETH_FCS_LEN)) {
+ 				netif_dbg(dev, rx_err, dev->net,
+ 					  "size err rx_cmd_a=0x%08x\n",
+ 					  rx_cmd_a);
 -- 
 2.43.0
 
