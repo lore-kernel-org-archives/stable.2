@@ -1,94 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613093;
-	b=seqayp+zqX79eFSUQdyVT1cSlTpOVbGUzu03Jhlxg4ndS61jJ9qYU7QAzSsff8av5RFx
-	 xDFlxCvGmZJ83Rk6vQ4pEjc+Uyvx8Bw1FKBTHroBoxEA0+ykelQvsO5kj0HoDqBEBCkne
-	 ZwXr6Bi1BiGFrYg8ODrYy+Hyk/HvDg2KcDGluedkNCiYBggrYChVtM0u2/KTwfsbMMuza
-	 MTiVrPCLOmTP7CUkf7aU2CQ0FvId4RCimDctO/JQZLL17CVMlpBEw5Q5dXO/uGKPQlJ7x
-	 VQgBBOfi0vnlVDwxC5TK52ecqW+N4HBxbzOR1LwuUpuTdoDAoFv8cRktyes6hal0LOw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613093;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=31ChB7P5OOkIpIIJjvGQ1txUdqy90FwGAhPJharm2/s=;
-	b=ARfulf8nimKU2CmR/2PQzMtTUTn6Ml7Slt2Vc/u1zHwe1+goawk0l1nFwMTzhsoHPJkx
-	 l/DM2tZD8zZYcIeWCvy61awhe9bxO9o09fGvfGlv1E8j56bQvNZs91VDrtrs3N6YIsF91
-	 3+HSDJbS/LmCvOQVhMIlG9oBM35KnLSgYbLK1ebLXBIRu75osmQ+utYp1nWPFtcrm4fgL
-	 uao7exhckWv+iaTOOWt0wIbv37U+PO/LEv2v9HpQcYEPtTdyE5Hh9jy4U5+QRcStHRNYQ
-	 pyMyFxkE7mmAcunyt2ufwA+LE181gtXfkuiNgscpRcuBYanGkr8e2TmdFW+ehvfUjvA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ftycZnbr;
-	arc=none smtp.remote-ip=209.85.161.51
-Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.39
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797613099;
+	b=iwqrI0RTrqHm62rrBC5SyJWcfHr1C32BtF3qbIHXtdgocoR9A2xsCwERhKGcx8thJ+du
+	 pG/+OJRFeUdwdWiH/yT47aUdL2019YOwxfWG/NdsluagJF0XBfM8dyynGPhsxeQVrbZJG
+	 pDG4HsWhvtMbBzPgcnI2YCyVsR8WFfrI3qms40IvlAu8l/jRixghJXu+jZXULr2RZ5wYs
+	 Naw/ANAlwf7FEE+WuCf1oKAhsl4H28WI+f6hNG5PjG99s3ya9XTNteM3SQ92AeIaUqC/w
+	 ASJOubVPtxf3L7czhKCPEMZEFlnflR31oR/CgTbanpSVcBNOZlgdy6VtyfZvy5JKXmw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613099;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=5Iu2CscIHMeHtLX+52C+7sJk2WUOHASgtaq+2dWtkOc=;
+	b=oTnFl6hvsUhplQQdEov8yafwTbUDOsZhjCQnkMdD6T0V30PbFrxQUJ/jfWW8Vb3ktpDc
+	 c0YtxnEGtGWriakQDSLbvciynHyjQ+RrYk5FJ2kywMf/fd8UnGV+e16Yi7gvWcFgm5wao
+	 V3tlre/cGqYynRDyOB/+jEaQ2j3yhFgLcFVPrX9tDd+6RplUAD92cOf2/2lKlwgl+nkll
+	 kyq/XLbLrEhJWgs+VddD2sTHaLB7F9eMyP2ucXbI9kb/iZToESksr5l9+yr04EpGYw8nU
+	 ZORCMKNwQmtrlc5qCuJaiB04IzLCHvyAd0R6lFl/ZCmju91AsqvWQs/20wrVXDIL/VA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=BqyiRU80;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.39
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011039.outbound.protection.outlook.com [40.107.130.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EB5F606A336
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 16:58:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EB5F606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D9D5606A32D;
+	Fri, 18 Dec 2026 16:58:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D9D5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=ftycZnbr
-Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-720ef8fafc8so1188822eaf.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 08:58:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797613092; x=1798217892; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=31ChB7P5OOkIpIIJjvGQ1txUdqy90FwGAhPJharm2/s=;
-        b=ftycZnbrqtAkzITRUsJgFk434/r3QwvMiYYl2Xzo9JbNUZSIjYNsRh2Tpbo3x54dVi
-         hH0wCRYrItuVlGlERYABzPgYWvWXUdPiXXIHajAwpbQkHFY+cum5hxbuLygS3pjx3v4p
-         PGtSV/m1LIC99/TpH0MM9elk10puQswqZ69rWAvvkY1yuoUHacA3wuYBFQvIWAOeMtPi
-         vtqaSpmDCYaOZeqqrvZrAFOpRIp9As/XJmH5lRcktWvmzu03OAiiFmGR68CpYZWTlZ/X
-         U98jUc02PBGx0enVZgLh0WtNyQCKS45zC7mZ1eONX7leV8bjy6Iz28kCFPgtR0UIENUn
-         7bmg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613092; x=1798217892;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=31ChB7P5OOkIpIIJjvGQ1txUdqy90FwGAhPJharm2/s=;
-        b=TUfYQwXTYRqpTA9rHIWXgGA0SJ4/0G0EdWJ9ixubw1DWU63mpm7vuTIVF4w1tjTcWh
-         e/Bd8Pl/PQep6cvaxxVvz5K/DTz39VBMOOqoaujWrGPMS1JFoSOOCfb2sUkr6ZrmgZ/D
-         xx47AnecCo7YSbLcSaX5L9ZBWek/dJiT0GUbXhH0XyIwH0wpdnBD1+zNo0hoAwKhWgUh
-         aD+FdlJCLtv9BA13NTpTDlWJdTSoqHW0xuvpj2NBJsgV90JCji/Yq/XdL2FaQK6jjBuc
-         4lP0thjr6snGNBOrx4eAOmW1iHobt6moEKcwlZch5fwCK/iLO1vG2t7To02yHtEh5Kxy
-         hA7Q==
-X-Gm-Message-State: AB4q+uEDrnfwWrZ8UQ9XpDObk4aFj4MpmrLSiCaBSLVdbo5MwDJ71C+5
-	bwVIJT2MJ3ZdnSZhYAHRR7VcLNbIRfn+T6ixLvqh0j7yzvHGpGexs6eqOCVV13Sl9/uI8lRZyWC
-	Khuw6F78=
-X-Gm-Gg: AZFdTZeUu0U7cUqlcDodBWuylj7CmQ+5Sxvu0cDsHldyy9sfo89H2C+WPGw9V8Lh9+8
-	2KkZIPGIFiDlZPL3HMFBn8nStRaBXDuCidBsBtCZ+ubnI+nvMqTo+YxQEbz+ixvWWz/ZO9kNh2I
-	cPlw8qVGnxN5Z6PTtb7+x0upgVq28VQRAmZ+Ql4KozFiAduvRypHvcnyzwYDBNm9UAC/xIePIM0
-	uUGzjlRDY0pEC/+EsiBmp+Z5cxrBDFiaVTHXJ9/db2CC5XWhEPhtuvPIKjiPJZyyCPvggwMUeOQ
-	LMl3McDfxbjTE5z5+TPMWyxk5t13eR10u02dUOfN3Lw/05evIlWhxZOGDJtO8Zw4lD01XL7V7qC
-	UDbWzMJwgJcoUge/UI94gOQK5e4O/SzJz4/iLHT7Gk9H0oWMSXV4Y7RPLZnDzGdfBw07Imb+F3H
-	M6XmMSz2GZ4wVrEKvmcLENFIbjp9dCSmSLWli63uGx6RfkKWkpwWMcdGuseTeClKaJXVceSfrlE
-	jTC7tT0L+329ZSdx9Yg5Lvk2nvKPc4p5N6EQ70Z+0aT8HO/2EjFqG4KE0/VbBdDJ+DfJ09Eyzmj
-	ynubLNav5ZqmLFqz227nUSQ4vpXB0Y5M0TtzT1NuZwau3aNzxzZuYN651+voCyaIjkX3EQxC5KX
-	nX89Kd9XEL1/EXQRkyETO7qe5ZSzZBU92Mc0uoR/3xH/U1ErrWxd8B1Z55w==
-X-Received: by 2002:a05:6820:1992:b0:719:1803:3132 with SMTP id 006d021491bc7-725d7a8271cmr3949995eaf.36.1797613092421;
-        Fri, 18 Dec 2026 08:58:12 -0800 (PST)
-Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa146602sm11042072eaf.1.2026.12.18.08.58.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:58:11 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: stable@vger.kernel.org
-Cc: io-uring@vger.kernel.org,
-	gregkh@linuxfoundation.org
-Subject: [PATCH 7.3.y 4/4] io_uring/futex: return a wait's data to the cache when it fails to arm
-Date: Fri, 18 Dec 2026 16:58:04 +0000
-Message-ID: <20261218165804.1625064-5-axboe@kernel.dk>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261218165804.1625064-1-axboe@kernel.dk>
-References: <20261218165804.1625064-1-axboe@kernel.dk>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=BqyiRU80
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qggjezGvPJwIJOMd5t7K4cjp3Y5L20hTgJiTaXKUtzQ1r2pRRAV42guG+SqTBcE0alusp2jA6qBZdqQKT6nvNBJDXTmPAY4GxJH+udOFVojGw54TAR/C937UtnENZXlAPMHlEf7CSx1QQJZwoZDD8ryVFRGGscu+GwYHy04pxDZ6Ch6sw8G+h0vJq8AtLXKB9LCjfITtwjxFxrEwpTNPWd3TiKxzbbav0W8wuSulWTBEHH6UihvbDC3Th6fav89hEBNRuQQ494ywT157ZP7m/IBR4L+Ikiu7zBD8LpzIbn4Vk8N4AhblIsDfjHS8wGL5/RBDI65u7p1F4a6V2TCxhg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=5Iu2CscIHMeHtLX+52C+7sJk2WUOHASgtaq+2dWtkOc=;
+ b=czZMHoiXyyz69I7DreyDBvfY3A158cQpPCNtiREkDQK9MvrO2RVZ/9pnmtetQzO67XQvReAX89aj2WUKY2IkE9nNDejzxed7Qe4JAK12cjSCUsFiklAuPw5PuHRGzgBDN8sRT0QfeNq2I4fFpqSH49N9zBhfxbINk0tcloE6vuoVGChqUwWU4T2iVR4Bi/qenwAiBuKyP9E9C7a1RKPkOSr4qA6iY+dAin8WTjuatU8lnt2JUxFjmFIJS7kgQLfk4jOaOyQvZsnO/N1+/TYjwatqskG5XzWeE9ZkZeZ+N+mV19+EzqgfYf/xPt2NOotuNZ6LSWrYxN8+xKvF/MPBhg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5Iu2CscIHMeHtLX+52C+7sJk2WUOHASgtaq+2dWtkOc=;
+ b=BqyiRU80EpOKygoXUW1cNzRxbKFmRtF2JCFKLM3euWc9Pwis5lDte5cjfMTcT8z9yzWrry8pROU4nKo/8mt9Y9vjcWh6d6XI8cLB08cs/Ca7caMDMs5AYlm3dmo6lpu1SeL+GhaDjNHh5kFGKHLDbWV1KwNr6HMHYW/CuzhGjCtqNUX583gLaStJOsQH76KSfq0PRarw9+za5O4g+353iaql/oqOr+WkC1TNiijNut8yj6dWIZn5OLnvbwxDDtRZWWkGe/4uWEm/fJwyH0lfE9Ef2XRFVGmWmZKP4mPoJ0EONQaOWcLJvx3glpWIL25hiiKHnNJ07MOk3rVNfta9eg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AS8PR04MB9045.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 16:58:13 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
+ 16:58:13 +0000
+Date: Fri, 18 Dec 2026 11:58:07 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Jimmy Chen <chunchichen@linux.microsoft.com>
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Frank Li <Frank.Li@nxp.com>, linux-i3c@lists.infradead.org,
+	linux-kernel@vger.kernel.org, Jeremy Kerr <jk@codeconstruct.com.au>,
+	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
+	Shubham Patil <shubhamsanjay.patil@amd.com>,
+	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>,
+	Adrian Ng Ho Yin <adrian.ho.yin.ng@altera.com>,
+	Meagan Lloyd <meaganlloyd@linux.microsoft.com>,
+	Thara Gopinath <tgopinath@linux.microsoft.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] i3c: dw: Do not complete a transfer on an IBI-only
+ interrupt
+Message-ID: <ayVmH-gFNwM_exlT@lizhi-Precision-Tower-5810>
+References: <20261218054744.358196-1-chunchichen@linux.microsoft.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218054744.358196-1-chunchichen@linux.microsoft.com>
+X-ClientProxiedBy: CPAP307CA0004.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:3::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,76 +102,114 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS8PR04MB9045:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: b2649d17-abae-43b5-91d0-d69951214a43
+request-id: 94a9dea4-2ffe-4085-b3ab-08df5d281a70
+X-MS-Office365-Filtering-Correlation-Id: 94a9dea4-2ffe-4085-b3ab-08df5d281a70
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|23010399003|7416014|1800799024|376014|18002099003|22082099003|10067099003|56012099006|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261009220027099003|261009223027099003|261021123027099003|261009221727099003|261009221227099003|261021121427099003|11063799006|261022105027099003|261009223327099003;
+X-Microsoft-Antispam-Message-Info:
+	Wiw+KjsHIq5RZQ8FDw8mT3xqMGe6n8Us8F9ZtxcOzGe/xF8ZbtHilfbOkEQlhmAVzLWSYDKKkFE9/JWAB3jTXDDgy3PuF0deAPbEynGiOGl9CyslTGnIXgxRuF5dm0fPs+3Jvx3PVeQTpMiB7k8oAUY/KvoOluX1eKm9xDi7QeyLudmsh8Wh7AWVeeSqLwKd5XM/rN6+bbFXd465IuOwsr5Lh1UAnl5JZE0M+/qX0TecbvG03ZA65jK7zKZiNkfUF3KxetjMs/FSavddiUPK9HBFhL2TTz7Txih00/meNMWuv0a38I5pD6NR195NsZl9vjvN/2CVX2apvZ9p+Yv3Hul/p1CX++9LoUYu/3txk69/8KcTav9IUXlulJGbyXKHiK5s3VVp63CFYXCQni703e6qTWbgykdl3x3mJ8ehm38LbA8jm0vvw7bXHEojm0y6yTvH+M1nLFudE07R3Cd2I9W8tDmHDP+GRJD8mJcfKO8FbUChqMGM1psh7Url0fjAoWNSZ38TCIpL+Q68uJMVobKUU+1foInddZYqwjsKlU5XTBkSTJqVQq6Xi6+UfzImPWrZbXqmwkVLNqA5UlH/hLuEr0jdmtZxr2o+c+hAqVDIwIFSjPvrslbJvAfpuNlRhy0B+T/zavHF924G/q5tOe5Y8df5ChUvrviPY4Cw9DM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(7416014)(1800799024)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261009220027099003)(261009223027099003)(261021123027099003)(261009221727099003)(261009221227099003)(261021121427099003)(11063799006)(261022105027099003)(261009223327099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?HCOqHxmZP2pyGmoy67ArUjvIhfpA6jczDVb18Nae0VZ9Vjp9sm5f26nhCCso?=
+ =?us-ascii?Q?gf5QInqVKGFu6vCsq6dfiU9seqZrgh5xDf5JR76NTZE1hy+kNnaH69G+QuNA?=
+ =?us-ascii?Q?pTaDncG+IcSsFoibECyiJ7p7lbDkm2yPofUo2huLhgx1dx4L/FHxwU8wv0Yc?=
+ =?us-ascii?Q?oVJiHztI+LRUN76Mky1fZkEHywGePPrmd3ukFWn2R7QlBloVfazGVYkSMRWO?=
+ =?us-ascii?Q?5SVacm4LbBrM7EUYlpbdYLaBIGHwt9vB81RX/qpOd37dsxyfuz7ZMLuykbIA?=
+ =?us-ascii?Q?3+0QKAxgS5GcEBkM7/QT48rO/GhldSI9hh65SRlnS3zhYUr6xArdrVJwWF7k?=
+ =?us-ascii?Q?8GJQzZf89rOnjVfrmUxieVEV9PluX50pEbh916Yq3EBJBUFEraweN99h1juz?=
+ =?us-ascii?Q?nMzFIxOGWMgxX/mORsUeoBWYFX3l3SJaYYuFVkPSqwnWwLYQDmjZNezZ9i+A?=
+ =?us-ascii?Q?HSac5bTw9WspImzqcqvFaS31trzcGZ/xWhZxCkF6Ieyw47xP4L3GtB1Sradn?=
+ =?us-ascii?Q?I5oxsHVRGYH55kQPVdbhw5pcrk8Rxa9IOnys6c1SkVXRBgSwcy2aOsHBNPwx?=
+ =?us-ascii?Q?OINTvYqoP0tVCNMa27f734KzChlPBssJ65aGJcueEzHK3OCj6JxD3ZfjWIPQ?=
+ =?us-ascii?Q?FNgV530XJQ7TZq+59bixLYv5L9i1KIWOQnh+4woxjzrcR68O5Z1FdL5Q/4pq?=
+ =?us-ascii?Q?zEa0Yg4Wgq4OWRhPL9leT6/aWrbAkTB/d0a3ac6xZ9qH2cn13kyLloFahKAP?=
+ =?us-ascii?Q?88sLddLKTboe2nkphHM3gbIf9o/FwXMGRT9p9p388kaH8EMyJs1HkcaT/Uqj?=
+ =?us-ascii?Q?6JSD4Bdj4uSBHDbUYxc7+AQw8kQ2Q9pvkPawvHEd1mdOBQ/plqNt8dM3F9U2?=
+ =?us-ascii?Q?l03PO9LaZ2x2pzt0n7KtE0Oc4caD9wIOuxTqQMhVQxXAnvS2vWjp2PN0bMnK?=
+ =?us-ascii?Q?vnPAcLn3QDLdt4urDkee1DU1LSmg/P6sLXzet8aQ/G+0WUCHn2CyYAomub4h?=
+ =?us-ascii?Q?lOhdvpkDW4uBy5aRmOsq78pT7I3/99Zu2ZUbW03xU1vBcoZkFN9Y7tahck1o?=
+ =?us-ascii?Q?agmcufRzaDpzIR4uxAg9zXsi8XGbHv3MbeuCjo3+xTl/Qk0GbURcNjzNxqK3?=
+ =?us-ascii?Q?E8RPL3DQl/9R/OQqcj3A9a0KxBUpkbpqbrKaKR56UIm/EAOqZq0ZkIwBcYOn?=
+ =?us-ascii?Q?YTRm4z2X+o1j9IpN7wiJ4VRtSZ4q+ZN3wUCrRy0WpdR8mDMMyUeUm/Bpij0q?=
+ =?us-ascii?Q?LHeJgckLkV+islVTHUtNBQsBcdmQ41R1wZ3oX1Xbnn4D1h+CVTY1baevUX8A?=
+ =?us-ascii?Q?5hu9RUGAtoweG45S6oDpPTARjTTgzJCS3KjO9C+uhDUqQJHPkEbQv0NDSbRC?=
+ =?us-ascii?Q?jHDaq+BamE/PNh0IRI3gpsYP7vtguGyvvxCl1CCfYeOb/VOB5oF02ET3NHRO?=
+ =?us-ascii?Q?ZZGf4I3AUgje30SHSTfxTZLy29jsdF2Z6CFRJFoCXMroFXxukSPGKaiUYh2t?=
+ =?us-ascii?Q?K8UVl6AL/v/w0FBK4QFdkJdAXBLrwNKf3DLseT65NoQCOBWrC+drKm7ivTRa?=
+ =?us-ascii?Q?D7Esky9RlAnZvJusCZAmm1H0e4uvL70+2kMgCzhVJLCRf0zYQDXvHj8Wn5T7?=
+ =?us-ascii?Q?IHuQfy4BVyjHuS/ttp59oCS6QDucCeG56zgB1KIbKoHdqj18a/bCUcDQW0gC?=
+ =?us-ascii?Q?G57ugMD/nykan/ckjOniNYJZGgTyDAr/Lc8iJTIHl+WdvQh6DjOeTnAHLBzY?=
+ =?us-ascii?Q?YtEUo5jI9A78cUTB+5p5uE8dOWov9Wjd35jwMnVccGpNGDkHGLk8?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 94a9dea4-2ffe-4085-b3ab-08df5d281a70
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 16:58:13.4650
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5GlK9Xzq869CmjXnegdQNg/p/3AafBJrLDgArOLIQTvcS8pI8KiObkva/eQY6gWx6renB18deLwsphK+Fdz0/Q4721PtlHMJn2otPeBr2vcBnteZZkoIJtF46PIt8tyU
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB9045
 
-From: Austin Schuh <austin.linux@gmail.com>
+On Fri, Dec 18, 2026 at 01:47:44PM +0800, Jimmy Chen wrote:
+> dw_i3c_master_irq_handler() calls dw_i3c_master_end_xfer_locked() for
+> every interrupt that is enabled in INTR_STATUS_EN. Before IBI support
+> was added only RESP_READY and TRANSFER_ERR were enabled, so every call
+> was backed by a response. Since then INTR_IBI_THLD_STAT is enabled as
+> well, and an IBI that arrives while a transfer is in flight also reaches
+> dw_i3c_master_end_xfer_locked(), with no response queued yet.
+>
+> dw_i3c_master_end_xfer_locked() does not check that a response is
+> present. It completes the current transfer with success and starts the
+> next queued one. The response of the first transfer then arrives while
+> the second one is current (every transfer uses a single command, so both
+> use TID 0) and is consumed as the second transfer's response. The second
+> transfer completes with no data, and its real response and RX data are
+> left in the FIFOs with no current transfer, which keeps RESP_READY
+> asserted.
+>
+> This was observed on a downstream 6.6 based kernel as a write
+> immediately followed by an IBI and a 65 byte read: the read returned
+> zero bytes, and the controller then raised RESP_READY at a rate of
+> roughly 230k interrupts per second until the CPU reported a soft lockup.
+>
+> Only call dw_i3c_master_end_xfer_locked() for the interrupts that report
+> a transfer result, RESP_READY and TRANSFER_ERR. IBI handling is
+> unchanged.
+>
+> Fixes: e389b1d72a62 ("i3c: dw: Add support for in-band interrupts")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jimmy Chen <chunchichen@linux.microsoft.com>
+> ---
 
-Commit 02caa5922184e99da04b37fd3336066625ea8e2e upstream.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-io_futex_wait() takes its io_futex_data from ctx->futex_cache, and a
-completed wait gives it back in io_futex_complete().  A wait that fails
-to arm kfree()s it instead.
-
-The usual failure is -EAGAIN from futex_wait_setup(): the futex word no
-longer holds the expected value.  That is routine for a waiter that
-re-arms with the value it last read, since the word changes whenever
-there is something to wake for.  Each such failure takes an object out
-of the cache for good, so the cache drains and from then on waits
-allocate.
-
-The cache exists so that arming a wait doesn't have to go to the slab
-allocator, and that matters most to the waiters that re-arm the most:
-event loops, often real-time ones.  A kmalloc() or kfree() that misses
-the per-CPU slab takes the node's list_lock, shared with every other
-user of that kmalloc size on the system, and may go on to the page
-allocator.
-
-On PREEMPT_RT list_lock is a sleeping lock.  A real-time task that
-finds it held waits for the holder, which may be any task on any CPU,
-to get to run and release it.  Priority inheritance boosts the holder
-only up to the waiter's priority, so the waiter still sits behind
-whatever outranks that on the holder's CPU, such as threaded interrupt
-handlers.  Re-arming a futex wait should not depend on any of that.
-
-Put the data back in the cache on that path too, while the submit lock
-still protects it.
-
-In an event loop re-arming one IORING_OP_FUTEX_WAIT per message under
-load, 0.39 arms per message failed with -EAGAIN, and io_futex_wait() did
-0.39 kmalloc()s and kfree()s per message.  With this change, 100,000
-waits that all fail with -EAGAIN do one kmalloc() in total.
-
-Fixes: 194bb58c6090 ("io_uring: add support for futex wake and wait")
-Assisted-by: LLM
-Signed-off-by: Austin Schuh <austin.linux@gmail.com>
-Link: https://patch.msgid.link/20261019231243.802569-1-austin.linux@gmail.com
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
----
- io_uring/futex.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/io_uring/futex.c b/io_uring/futex.c
-index 8a85ae20964b..615eaa9104b1 100644
---- a/io_uring/futex.c
-+++ b/io_uring/futex.c
-@@ -354,12 +354,16 @@ int io_futex_wait(struct io_kiocb *req, unsigned int issue_flags)
- 	}
- 
- done_unlock:
-+	if (ifd) {
-+		/* As in io_futex_complete(), or failed arms would drain it. */
-+		io_cache_free(&ctx->futex_cache, ifd);
-+		io_req_async_data_clear(req, 0);
-+	}
- 	io_ring_submit_unlock(ctx, issue_flags);
- done:
- 	if (ret < 0)
- 		req_set_fail(req);
- 	io_req_set_res(req, ret, 0);
--	io_req_async_data_free(req);
- 	return IOU_COMPLETE;
- }
- 
--- 
-2.55.0
-
+>  drivers/i3c/master/dw-i3c-master.c | 4 +++-
+>  1 file changed, 3 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/i3c/master/dw-i3c-master.c b/drivers/i3c/master/dw-i3c-master.c
+> index 34aa8f8e1..566090ac6 100644
+> --- a/drivers/i3c/master/dw-i3c-master.c
+> +++ b/drivers/i3c/master/dw-i3c-master.c
+> @@ -1527,7 +1527,9 @@ static irqreturn_t dw_i3c_master_irq_handler(int irq, void *dev_id)
+>  	}
+>
+>  	spin_lock(&master->xferqueue.lock);
+> -	dw_i3c_master_end_xfer_locked(master, status);
+> +	/* An IBI interrupt alone is not a command completion. */
+> +	if (status & INTR_MASTER_MASK)
+> +		dw_i3c_master_end_xfer_locked(master, status);
+>  	if (status & INTR_TRANSFER_ERR_STAT)
+>  		writel(INTR_TRANSFER_ERR_STAT, master->regs + INTR_STATUS);
+>  	spin_unlock(&master->xferqueue.lock);
+> --
+> 2.34.1
+>
