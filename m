@@ -1,95 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572735;
-	b=pCluStm3l4b01tpCZJfSeKFXsAUtWc34j3X4UZ7feu+dYjDmeBXjRcaCxOubF58QpRr1
-	 DdRpNLW5WcE3mIITm/L2v0NdJqS1JcNzifvDbmLKpqIYvjMElAns73vU2A9YLkxaIrH2o
-	 h6LfbnO+cltiErjf+r8NvGIza1n4n8QXLIGcghh/YDFRkmLzYG/KfOqcYTkd/gSco1sO9
-	 pZo40i7njLU4HG2mfkgbAvKwF2RgW3r7Ai00QXpJB4L+1CIuO+jSxpkvHoNhpDvIil6Kb
-	 cHq218WTvoI4WHDn37zQNKPTHpJ8UWOjX9GBkoJjujuPtx1/mFtL3Wgide78iONA1Zw==
+	t=1797572757;
+	b=ddoDbLUVrKgAcZMRGWKcOGnlPwiAiBbxz6cGytJYBsfpSn00K53J/lpO13fVz/bE74BC
+	 osDVLjn+qdBix2O0kvx+xtJWxa/g0yeml7SXIAw5pEjOqMr/NxNCmeZA6SYCDcw5VLPhL
+	 7uO2LWeBVvFiXWzdeS4lTRU2QmFIv1SzPZZHnju4q30VFlgaD8W2UwTgDB639y6BkuQhQ
+	 Fyed6FraJQ2M0oExhF7al11MyisLlCm1L1MGWCIJ7IRTq1SBaMzPDGyBC3iVXoF9w4Z/R
+	 7aXu4iyp+Gjxjgf8KQffWlCuZXA8Qo9SwHupQTJZvvnvGvjVlnmCScWg0I6vCojLAlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572735;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=do0sWWUCJKXbxAFXnZSLnQckwGNdq8gATjO3kAeeavI=;
-	b=D2mEw6U+HZfsg/aY5U62l+uCa0hnfMzL8MA8Z1ZrN55nT09RiZuztRiLtq4DcozAZyl+
-	 nLKtSuw0Einkp3Ze7XMGKqGZUReD5PQrtdNznObdVroVhDf/XIKuMUObtg+lLd5CfAxhF
-	 7yCvyj08aXnCAz3+aZw9ubDS1WOU4umBp2UvZ8PE+GtZ1OPDqdqz383cSJMsnJCknX4r9
-	 iErQmJn8GE8E2figNLKy8tKXoV/735acqCjqHXzwG1rwGGiCV94tseTONtQ7AwAMuBo6+
-	 tcZgz50nPA2KogmOKgZ0LZ7EI8HREZh2Lvz4reNYHOoe0Dd0dEksz87J3b8qrQrIe9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572757;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PNImcvWz1Pf/nMrovGAHqhiRFKKTtVrOcaa3VDWD3W8=;
+	b=wLTG4wtynpv1Re0C9srvWmF4dauDZgkzoqNifgm1h2zupYxJJxgzZKBe3gHp1MOqT1T0
+	 lZB0n05gCgAOOy7QGw9kC+MrLZarYINSvGQXI8LDAjNAnYaII/c20W5zaUTgGll8C5xnP
+	 2aOvomhPnZhuOIdhUJXQ/V1RLx1xEzYUREqEFnDpKiz2mUTsazwCSaKGdkN9J7HrvyuJi
+	 EWXJzkWIWBegDP+WPr7HXxw4p6wUjV8pW7zvypALp0jz/RMkECEFVVV7XWmCVk15OC8dI
+	 vhCvZ6LC+jEi6fE3rh+csCNHnh5BscStCxL3HBz03zGLTUmBWyT+KkrzfbLJq1UpEGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MGE7eZvy;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GcgXlzy7;
+	arc=none smtp.remote-ip=91.218.175.22
+Received: from mta0.migadu.com (out-22.mta0.migadu.com [91.218.175.22])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82AAE606A33D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 05:45:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82AAE606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4901606A32E
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 05:45:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4901606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MGE7eZvy
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce1a838a5b6so926624a12.1
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 21:45:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797572735; x=1798177535; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=do0sWWUCJKXbxAFXnZSLnQckwGNdq8gATjO3kAeeavI=;
-        b=MGE7eZvyyTL4HdJySuXOtWNZqQGs7XNDBzVuNeXXxgXnM6Lajf18b7a5+g0r+2KIC7
-         Lyctxu3LUoJuw+nGYFbs3rKGkuYt1QH+gAzf8sM+FshEXeLJwkU88w9WtcEo8V597vCQ
-         wwkSfgYuBE8I6EGZVOeNfE893RUnOMmvQtPzgvSb1KDSPJuD2u+zuL/xDUBwn4zs1G/R
-         Ucg/Ip6dhFoxLm5PCWi6ucXV7lAEoCXFrQDPSKb+jzZBeYQgcclz62S9/UoSwA9Ws78W
-         jk6Nzxrg4ulAG0gEfADDs7WnqNF5CUlRvnPYQ+wxS3wfEtKyurX26Qc+pOpDridkgITs
-         E5Eg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797572735; x=1798177535;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=do0sWWUCJKXbxAFXnZSLnQckwGNdq8gATjO3kAeeavI=;
-        b=DhMEuU3ESVM1FpyugoTv/rQXMzw3lH5DSCL+d1wTZqHU64M0u+l7XF+UoLNbt16ZYf
-         XUI28UzT5bzZhOCBQvOS/CqTE2A4HQn+EdfjLigWTnOatJ5GiyS8j33sohRnsR/Mk2IF
-         A5e1AxcIXMLBVNUL2Jk2avTVi/2TNF//we2kUqlwGBUe4/f97+VJywZTlO7ZYijALw5K
-         /vXfGzGNsM/dB7eTdkHuFlJM3LPx2R33ErmkMqbdKq5fZpoNSvvqp9/RvCfCyUrPuL6d
-         E3U6CT6D1FsL+QI/U7hxjkotnThHwBC5HvFQZG1i+SoUqyNY4HPsf4Ai30CtTaOeZOLD
-         Uujw==
-X-Forwarded-Encrypted: i=1; AL+hErGOeKqzpcWnmOBm6gM365C9veAKaczG6xbExXt8Z3+gqRnDvu6jSkuzGg00OkOwjGl9pNmoNMw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkemTcpsa3Y8p6ysy2iK1P3NwsrwVkrKDRftH8zFEaafockAUB
-	7I3WMFQFFqsut4H4PAITIrzXDbUVxWZm0cyAktPoAJlKIwiMELXbVUGd
-X-Gm-Gg: AZFdTZe2U3ivSnYi36dvgO6IGLMGV1oU34yxFNomeXVMe64xWtbW9HljIPj3GobgbJ6
-	97Gos8NCzWuw76pdkd1J81QOxJvcztMOztjBQ7/OlNzUCfuAAXYeX5YdyT0gzl//pYIzZmhlx2t
-	RcWBjXzh/kewssKUQ7TBG840dBmpwvZVBRESPUKkTrughI5RS4yuOFfgQJfTakZPb2qexv2kxaO
-	6eZy3BV5gSeFc7TEOCsil31rO+zbv8rtVuyyjh2BnHbNG7uBgajV0hPeukyRBFVMwzehjU+hxWR
-	4bN7IVIcEkJGMTfcOmSIeMPtouB2u3V4ukv5Z7GMQBKCE9/d67ALQ03wK2/IZ8zYbTUsJvDWuHS
-	xWdtVXbr0yO5JQBlOFnQ8924waUHxnjzpCPw2OPVnOqIQxCnIoMG2WGNpz8YHT5reqw/Z2bnFxS
-	I3j+nzAuijljJY2yjS+Wi4sV9PNZqzrZ0wB8a+87VQnirkkRBGrlz8h6EthQnznztvMfoYfctpU
-	JIHwjpnWN+GqY7BdpSDdqUszs/xp6rx6Uo4BwHxq7WaFYs7lqNwG3aL/0QqEo799euqokK0sMJB
-	hqjSI+xCc83yZ8WOVI/nOOFkyWLbq8INtq/A8HIRi/bIHDSvAGlh5AZolvUmV2TT
-X-Received: by 2002:a05:6372:4582:b0:423:116b:9e70 with SMTP id adf61e73a8af0-429e9d9b5d9mr4440162637.33.1797572734593;
-        Thu, 17 Dec 2026 21:45:34 -0800 (PST)
-Received: from ustb520lab-MS-7E07.. ([115.25.44.221])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8b2f9sm7813076a12.23.2026.12.17.21.45.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 21:45:34 -0800 (PST)
-From: Jiaming Zhang <r772577952@gmail.com>
-To: Andreas Gruenbacher <agruenba@redhat.com>,
-	gfs2@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 2/2] gfs2: discard mismatched I_NEW inode in gfs2_inode_lookup
-Date: Fri, 18 Dec 2026 13:45:20 +0800
-Message-ID: <20261218054520.84792-3-r772577952@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218054520.84792-1-r772577952@gmail.com>
-References: <20261218054520.84792-1-r772577952@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GcgXlzy7
+X-Envelope-To: stable@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=PNImcvWz1Pf/nMrovGAHqhiRFKKTtVrOcaa3VDWD3W8=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797572754; v=1; x=1798177554;
+ b=GcgXlzy78Oe3qPCAy5j1dKYtiV+Xsna+s5TRp4YOCPXRHVRxasC18r8Kqnf2bNapgKaTRQxs
+ JvQ/1ehyL8EHDZORM+AL9F+b6xW/uYOrEC17mt4WtSPjd4k39YXeDeXH6NviUrDbOoEx6Dt3Eay
+ s5mqw+JkM/iVlzOjuXLfIEtQ=
+X-Envelope-To: stable@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 65014b16d9323ac6;
+	Fri, 18 Dec 2026 05:45:54 +0000
+X-Mizu-Trace-ID: 65014b16d9323ac6
+X-Migadu-Flow: FLOW_OUT
+Date: Fri, 18 Dec 2026 05:44:52 GMT
+Message-ID: <179757269269.2850267.8075639672539812010@linux.dev>
+From: Lingxing Guo <lingxing.guo@linux.dev>
+To: Jan Kara <jack@suse.cz>
+Cc: Theodore Ts'o <tytso@mit.edu>,
+    Andreas Dilger <adilger.kernel@dilger.ca>,
+    Baokun Li <libaokun@linux.alibaba.com>,
+    Ojaswin Mujoo <ojaswin@linux.ibm.com>,
+    "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+    Zhang Yi <yi.zhang@huawei.com>,
+    Steven Rostedt <rostedt@goodmis.org>,
+    Masami Hiramatsu <mhiramat@kernel.org>,
+    Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+    Harshad Shirwadkar <harshadshirwadkar@gmail.com>,
+    linux-ext4@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    linux-trace-kernel@vger.kernel.org,
+    stable@vger.kernel.org,
+    Lingxing Guo <lingxing.guo@linux.dev>
+Subject: Re: [PATCH v5] ext4: reject fast commits for non-extent inodes
+In-Reply-To: <giai3gde5sovtjwhc3dmf7ywxyfhpus54b63zdz42inyqlalqb@m3f4fo4s5tye>
+References: <20261209070814.4177524-1-lingxing.guo@linux.dev>
+ <20261210085302.1836366-1-lingxing.guo@linux.dev>
+ <zkfiit5inyyizso5pxrqalxzwb5r6nzjtmbgn7fg2jxizm7sia@ksidh4dnzpkn>
+ <179748683266.1226721.93140235968984963@linux.dev>
+ <giai3gde5sovtjwhc3dmf7ywxyfhpus54b63zdz42inyqlalqb@m3f4fo4s5tye>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -99,63 +82,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-When gfs2_inode_lookup() instantiates a new inode with type DT_UNKNOWN,
-it reads the on-disk dinode via gfs2_instantiate(), unlocks the inode,
-and only then checks whether no_formal_ino matches:
+Hi Jan,
 
-		unlock_new_inode(inode);
-	}
+> So I don't think this is really about the directory is it? Why does
+> directory format matter at all? All the directory updates happen
+> through fs/ext4/namei.c so they correctly handle both formats.
 
-	if (no_formal_ino && ip->i_no_formal_ino &&
-	    no_formal_ino != ip->i_no_formal_ino) {
-		iput(inode);
-		return ERR_PTR(-ESTALE);
-	}
+I agree that the parent directory's format shouldn't matter for
+directory entry updates. The directory checks in
+ext4_fc_track_inode() and ext4_fc_track_range() in v5 are too
+broad, and I'll drop them.
 
-When gfs2_create_inode() allocates a freed block, alloc_dinode() marks
-the block GFS2_BLKST_DINODE and drops the resource group glock before
-inserting the new inode or overwriting the block.  Because
-gfs2_free_di() wipes unflushed journal metadata via gfs2_journal_wipe(),
-the block can still hold a stale dinode with di_nlink != 0 on disk.
+> EXT4_FC_TAG_CREAT records the *created* inode and then directory
+> entry update (but that doesn't contain the directory inode AFAICS).
 
-If a stale lookup (such as an NFS file handle lookup with a cold glock
-LVB) races into that window, it unlocks the stale inode and calls
-iput().  Since i_nlink != 0, the stale inode stays hashed on the LRU
-and forces gfs2_create_inode()'s insert_inode_locked4() into an
-infinite -EBUSY retry loop on a healthy filesystem.
+Yes, the created inode is exactly what I was concerned about.
+For example, in mkdir("P/D"), D itself is the created inode and
+is also a directory.
 
-Check no_formal_ino inside the DT_UNKNOWN instantiation path before
-unlock_new_inode().  On mismatch, clear the glock object and unwind
-through fail (iget_failed()) so the mismatched inode is unhashed before
-waking any concurrent creator.
+ext4_mkdir() calls ext4_fc_track_create() for D, and
+ext4_fc_commit_dentry_updates() writes an INODE record for D
+before the CREAT record.
 
-Fixes: b8e12e3599ad ("gfs2: gfs2_inode_lookup cleanup")
-Cc: stable@vger.kernel.org
-Assisted-by: Antigravity:Gemini
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
----
- fs/gfs2/inode.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+On replay, ext4_fc_replay_inode() calls
+ext4_ext_replay_set_iblocks() for non-inline inodes, including
+directories, before ext4_fc_replay_create() calls
+ext4_init_new_dir().
 
-diff --git a/fs/gfs2/inode.c b/fs/gfs2/inode.c
-index b8a06007e62e..bfa30b1fa06a 100644
---- a/fs/gfs2/inode.c
-+++ b/fs/gfs2/inode.c
-@@ -215,6 +215,12 @@ struct inode *gfs2_inode_lookup(struct super_block *sb, unsigned int type,
- 				glock_clear_object(gl, ip);
- 				goto fail;
- 			}
-+			if (no_formal_ino && ip->i_no_formal_ino &&
-+			    no_formal_ino != ip->i_no_formal_ino) {
-+				error = -ESTALE;
-+				glock_clear_object(gl, ip);
-+				goto fail;
-+			}
- 		} else {
- 			ip->i_no_formal_ino = no_formal_ino;
- 			inode->i_mode = DT2IF(type);
--- 
-2.43.0
+Also, ext4_fc_set_bitmaps_and_counters() walks the modified
+inodes at the end of replay and calls ext4_find_extent() for
+mapped blocks. It skips inline inodes but doesn't check
+EXT4_INODE_EXTENTS.
 
+> Also some testing AI did for me seems to confirm things work OK
+> (at least in this respect) with fastcommit and directories.
+
+The particular case I had in mind is a filesystem with inline_data
+enabled but without extents. D is initially inline when its CREAT
+is queued. Adding entries to D then converts it to indirect blocks
+before the fast commit snapshot is taken.
+
+In that case, checking the inode format at create time alone
+wouldn't catch the conversion.
+
+Am I missing something that already prevents D from being
+replayed as an indirect block based inode in this case?
+
+Thanks,
+Lingxing
