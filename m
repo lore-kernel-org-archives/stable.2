@@ -1,47 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797620459;
-	b=ZLbJMZQCuqS9Zse1JlBy42j0FKEzabvYEt+B9gBvMFap9uCnLk59NNEjFxMvFNGmvqYn
-	 3TZlpy43McTm1o0FSBFoUCfkauq8SXPgjqStnlxE/DvdIRKr1Q8TXdpt9BlOd57ZKUnat
-	 pmICiqGim/rGjyaRQA7SCbQkgYE0m4ps/cMXbwTJ4cqwmwdieX5qGRvbXUWUps707caQb
-	 TCMqRIAmrcxEVm05+R4WD/eupQGtuzi74a+J4XDHZmot74TOZu72awLp5XZ6Mw2jZK/gf
-	 EpYlG9hbXpu1uywyhL9ov2osdDrADx23sTzZrb/+JBaSW18A5GINxD1MK4aX9gljBrg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797620459;
-	h=Received:DKIM-Signature:Date:To:From:Subject:Message-Id;
-	bh=wmS/GXr8nCC7mdTtYtTpDf4ptCqfTTNME9ZxP3sMnFA=;
-	b=5GdJrq5T37fDrbmxdeZvkcD34PalP8SZ6uq6gABywCSecClB0McWty/JrPBmwRmmPVLt
-	 x4s4OMMpittdS2VC0XrP50/A2ZapUhppqTMTEegH2VZaQqGeLF0Gdb7SKq5Tcwo710Gjl
-	 tBONWBXI+5iQri5GSKanr0s6QpsRItNPHGbrkcuj70yWlFGuUZq8KXYJEvexNb15CQw/M
-	 B89deWa4G7dkPjZxFhTfFwRRpvRTczgTvw0kGw87WRFIWeQeh6cpwM7b1g7n1d2WxShCX
-	 pSjKuTNkxU1WJphqJ2f7KcxZCVI9SZm6CoIZ+gNMPaiBigKsHLIiYFVLjMVSbuVTR5w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GoXmZaGA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797620668;
+	b=iXIr8qBt1NV6VHzokvGqUjHugU6nYJ1mIG3Gt/PIq8n38ywytHYr53OjoPDBktIBit2p
+	 B7xKR0jbrdyW12ThnPQq/Y+czbfUSoVrNkTMl3U+DEVpfmwUBxXZCpGDureU0N0XwZZiv
+	 UL1bRsG2jrGJAI6Ws60XnJww34YLmaswJfVhD4jTv/r9w44weKvOUUGEreC64AN0X4FLM
+	 7BLXtJIqx0lVbshCvYhqYlnwh/dRJRRYCfNirJdoF9LxYukEbqtWz/DzowalgJqVUW0sh
+	 QFhLG45P1oqijTud7QE2OtD5MtDFwiHpVokUOw/kA8AUT9OY2orfJrMj9rHVOIcoCvA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797620668;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=xsEsitKp9Qm+p1T8E/A+coHgMKb20xsiDBVz9DXXTKU=;
+	b=U/N0lbscZiLt71kD6TRY2OplS98TEYbwK+NqVTQp1+Is96H+NYToOSjfkAjRYwbpwO5b
+	 CbJXu56qJsmSD2VQcp+HTM3JX3H87EtYZkqpOF51P8D01NMt1UHXhih6qmHC2zm+mfitK
+	 W5a1IoKHKbeAFLezLA+KFW6shULuCBFPte+y1QwtMo7TYhRH6eGHUp3OxHQgnf+iiQSOC
+	 PFv7ooAvSMx8q62hmhE76Rf1PEOQNNVjd/1GHcpW/L/jsOQgBS3GKf5txSgOM3Kpf9rLY
+	 4IEEjl/27dF3Qrapb+1ZlETA6RvJb19x9pWELhFZgt7dCIkBnzHnyeIN4z31vpojuRQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZsxpBG+Q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCB91606A32D;
-	Fri, 18 Dec 2026 19:00:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5015606A6A2;
+	Fri, 18 Dec 2026 19:04:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5015606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=GoXmZaGA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7705E1F000D9;
-	Fri, 18 Dec 2026 19:00:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1797620459;
-	bh=wmS/GXr8nCC7mdTtYtTpDf4ptCqfTTNME9ZxP3sMnFA=;
-	h=Date:To:From:Subject;
-	b=GoXmZaGAHdpyn9vLqEL2byWU5VbhCbNjHCn4pR//3C0vc5Y3ZFFGD+flvt6HvW0Oc
-	 DAr++UAGjR3dZKoImKmeuCIO+yvqmte1w/9gHfELqnop8sab5rnV2iyj4RB05E2n1Y
-	 zLszwM5Ny4edssMmt4T1V6dk5HhMXS3MAPgri3i0=
-Date: Fri, 18 Dec 2026 11:00:59 -0800
-To: mm-commits@vger.kernel.org,x-professor@outlook.com,stable@vger.kernel.org,
-	manfred@colorfullife.com,legion@kernel.org,inanna@recursion.wtf,
-	ebiederm@xmission.com,dave@stgolabs.net,akpm@linux-foundation.org
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: + ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch added to mm-nonmm-unstable branch
-Message-Id: <20261218190059.7705E1F000D9@smtp.kernel.org>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=ZsxpBG+Q
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 5353820127E;
+	Fri, 18 Dec 2026 20:04:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797620665;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xsEsitKp9Qm+p1T8E/A+coHgMKb20xsiDBVz9DXXTKU=;
+	b=ZsxpBG+QdaXHcWjObLOMOp3QdXQwtd17/23BZ87WSrjiQfp2z2DXVI4/K0hNXUfFvxatw0
+	QXAvGuLaYczD81VRd6QZESkfKO45u+lrOPREcgSvYQnc3E07DXjzS75Bvhc7KwYZT9cvYS
+	dvSVML3uPvtK18Twrjwe7iHwkNNctUkm+X3U/vNk/LDRvXRw988xkCOSeudTkaSLqTvmL0
+	cHUYCA57PqObnmmZ0Jk48CHEPLN5RhQoe0/Hi/phfH9TJDr0Uas+k+SEZYB/5en0igc0SW
+	j6KwVBfAMhghtxBFSXTDXW8UMzfe37Fl25cGt0wC8qQILvRHm74DEP9BWtpQnw==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797620665; a=rsa-sha256;
+	cv=none;
+	b=fXSDPR3Ds5y6n7mHzg9PXRLhagi21IiopSgFMhib7cxS0HLXgU5pUjfRKVn9N8ueWCixE9
+	G2oWF3oxdKNJ7MGF4OltFu2XjZXThyqzBB7Kld6mdOtGy5OvDePBrTQ9HvAbN0vymUFQok
+	QptkIGgIjjD5lxnN9o/DJMy1RjMKdni23hXImlKe7XtyL+4Y9kIl4fP98EOnlOKLVy6WJW
+	Vch7vMwtdAxF/FzDz5YPeUTgJc+T9u3NX9YsbYr4ZXhYzQ//tWSXb9bA/xL8g/+CSd7LP2
+	UllNAv3ROgJaSa1OmcQ+Ly4OwxR+8Ce9dEakWW7aWV16iZUcL1qH/r+62x4NQw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797620665;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=xsEsitKp9Qm+p1T8E/A+coHgMKb20xsiDBVz9DXXTKU=;
+	b=KRDdstztu+Ux8yYPU5JlqgkRk9RNU3trssEHE+LbiwMU3tWB9DUPzXYXATFcQVmHxzVInq
+	WNoL0aakUb6Ccky0HIPCJqZ4qvKRGnnSJdaZswOARfqjST7ppGR/JtO+0LTQnlmcZ2zxol
+	3IC7NuKZAEGnmtB6gh6OtLQXhXZa/r5OA5IrofzLt/Dnu/8W7I0WZR6NsqBdn4HIOasjHE
+	9uuGd3LtJCcJqNpPhDdOIoEBnXMIjWSQabJzOBAcdXbr8lQN507Q+1xFTqGXyC/+gpCr5b
+	bQSe6FlexAELfe5ZmPpYPMxXFI6o9yGCgdSiSsubFbEDEm18vuN5MKqILfQ9DQ==
+Date: Fri, 18 Dec 2026 20:04:25 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net, 
+	kernel@pengutronix.de, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, 
+	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH net-next 1/8] can: bittiming: register_candev(): reject
+ unusable bit-timing constants
+Message-ID: <20261218-hippo-of-imminent-snow-c45bea-mkl@pengutronix.de>
+References: <20261218111320.787409-1-mkl@pengutronix.de>
+ <20261218111320.787409-2-mkl@pengutronix.de>
+ <179761102637.382735.18258776849428041243@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -50,175 +90,63 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vo2hb4nksutsybid"
+Content-Disposition: inline
+In-Reply-To: <179761102637.382735.18258776849428041243@kernel.org>
 
 
-The patch titled
-     Subject: ipc/sem: scan a raised semaphore's waiters once per semop()
-has been added to the -mm mm-nonmm-unstable branch.  Its filename is
-     ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
+--vo2hb4nksutsybid
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next 1/8] can: bittiming: register_candev(): reject
+ unusable bit-timing constants
+MIME-Version: 1.0
 
-This patch will shortly appear at
-     https://git.kernel.org/pub/scm/linux/kernel/git/akpm/25-new.git/tree/patches/ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
+On 18.12.2026 16:23:46, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+>
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
 
-This patch will later appear in the mm-nonmm-unstable branch at
-    git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
+This PR is obsolete:
 
-Before you just go and hit "reply", please:
-   a) Consider who else should be cc'ed
-   b) Prefer to cc a suitable mailing list as well
-   c) Ideally: find the original patch on the mailing list and do a
-      reply-to-all to that, adding suitable additional cc's
+pw-bot: cr
 
-*** Remember to use Documentation/process/submit-checklist.rst when testing your code ***
+Marc
 
-The -mm tree is included into linux-next via various
-branches at git://git.kernel.org/pub/scm/linux/kernel/git/akpm/mm
-and is updated there most days
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
 
-------------------------------------------------------
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: ipc/sem: scan a raised semaphore's waiters once per semop()
-Date: Thu, 17 Dec 2026 14:40:00 -0800
+--vo2hb4nksutsybid
+Content-Type: application/pgp-signature; name="signature.asc"
 
-A user can make one semop() call hold a semaphore set's lock, with
-preemption disabled, for many seconds.  With 2000 tasks sleeping on one
-semaphore, a semop() of 100000 operations on that semaphore (a 600kB
-array) spent 12.2 seconds in update_queue() on a 64-CPU x86_64 KVM guest.
-A task doing semop() on another semaphore of the same set was held up for
-the same 12.2 seconds.  With this patch that semop() takes 1.3ms.  In a
-slower emulated guest, 300000 operations ran for 59 seconds and the
-kernel reported
+-----BEGIN PGP SIGNATURE-----
 
-	watchdog: BUG: soft lockup - CPU#2 stuck for 26s! [semtest:67]
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayWDtgAKCRDMOmT6rpmt
+0j8ZAQCfbPmf3zRI70DFhP4WuKXKRaWACauNrD8WsvZYSZYvzAEA2v40WDgHLy46
+DX3N1AeqMTXM1+3DfKgJO43+PPK26g0=
+=LNPe
+-----END PGP SIGNATURE-----
 
-The user has to be root in a user namespace which owns an IPC namespace.
-Where unprivileged user namespaces are allowed, any local user gets that
-with "unshare -Ur -i", and rootless container tools set things up the same
-way.  Ubuntu's default AppArmor policy lets only selected programs create
-user namespaces, so there it takes one of those programs.
-
-After a semop() which changed the set, do_smart_update() calls
-update_queue() for each operation which raised a semaphore, and
-update_queue() walks all the tasks which sleep on that semaphore.  If many
-operations name the same semaphore, only the first walk can wake anything:
-the tasks on a semaphore's own queue wait to decrement that semaphore and
-nothing else, so nothing raises it in between.  With N such operations and
-W sleepers that is N * W calls to perform_atomic_semop() under sem_lock().
-
-N is limited by SEMOPM in kernel.sem, 500 by default.  But since
-commit 50ec499b9a43 ("sysctl: allow change system v ipc sysctls inside
-ipc namespace") the owner of an IPC namespace can raise SEMOPM as far as
-INT_MAX.
-
-Mark a semaphore when do_smart_update() has scanned its queue, skip it for
-the rest of that semop() and clear the marks afterwards.  The mark fits a
-hole in struct sem, which stays at 64 bytes on x86_64.  Like semval, it is
-only touched under the semaphore's lock or the array lock.
-
-The cost is the second loop, which clears the marks: a large semop() on
-distinct semaphores, which never rescanned anything, is 5 to 12% slower,
-about 1ns per operation.  Small semop() calls are unaffected.
-
-perform_atomic_semop() and do_smart_wakeup_zero() still look at each
-operation with the lock held, so the hold time remains linear in SEMOPM.
-
-Fixes: 50ec499b9a43 ("sysctl: allow change system v ipc sysctls inside ipc namespace")
-Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-Reported-by: Inanna Malick <inanna@recursion.wtf>
-Cc: Alexey Gladkov <legion@kernel.org>
-Cc: Davidlohr Bueso <dave@stgolabs.net>
-Cc: Eric W. Biederman <ebiederm@xmission.com>
-Cc: Manfred Spraul <manfred@colorfullife.com>
-Cc: Yingjie Wang <x-professor@outlook.com>
-Cc: <stable@vger.kernel.org>
----
-Tested on a 64-CPU x86_64 KVM guest, CPUs pinned, host governor
-"performance".  Before and after, one .config.  Median (range):
-
-                                     before                after
-  semop() of nsops ops alternately +1 and -1 on one semaphore
-  with W sleepers, ms per semop():
-    W=1000 nsops=10000         198 (183-203)        0.19 (0.19-0.23)
-    W=2000 nsops=100000      12199 (11719-12462)    1.3 (1.1-1.4)
-  semop() of nsops raises then lowers on distinct semaphores of a
-  set of nsems, no sleepers, us per semop():
-    nsems=32000 nsops=64      0.76 (0.74-0.79)     0.80 (0.79-0.84)
-    nsems=32000 nsops=600     5.49 (5.41-5.54)     6.09 (5.90-6.13)
-    nsems=32000 nsops=32000    279 (278-280)        312 (310-313)
-    nsems=64 nsops=64         0.74 (0.74-0.75)     0.78 (0.78-0.80)
-  stress-ng --sem-sysv 64, ops/s:
-                             39371 (39305-39775)  39313 (39103-39702)
-
-A task doing semop() on another semaphore of the set waited as long as
-the large semop() took.  Cycle counts follow the times.
-
-Wakeups, on a KASAN, lockdep and slab_debug kernel, checked against a
-model of the SysV rules (who wakes, who stays asleep, final values,
-GETNCNT and GETZCNT, EIDRM at IPC_RMID): 13 fixed cases (up to 3000
-operations on one semaphore with 24 sleepers, raises first or last, 600
-distinct semaphores with duplicates, wait-for-zero sleepers, a semop()
-failing at its last operation with EAGAIN, ERANGE and EFBIG, SEM_UNDO
-exits, SETVAL, SETALL, a large semop() which sleeps) and 1200 random ones,
-all correct.  60 seconds of 256 tasks mixing large semop() with SETVAL,
-SETALL, IPC_RMID, undo exits and timed sleepers: no warning.
-
- ipc/sem.c |   12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
-
---- a/ipc/sem.c~ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop
-+++ a/ipc/sem.c
-@@ -103,6 +103,7 @@ struct sem {
- 	 */
- 	struct pid *sempid;
- 	spinlock_t	lock;	/* spinlock for fine-grained semtimedop */
-+	bool		scanned; /* do_smart_update() did update_queue() */
- 	struct list_head pending_alter; /* pending single-sop operations */
- 					/* that alter the semaphore */
- 	struct list_head pending_const; /* pending single-sop operations */
-@@ -1073,13 +1074,22 @@ static void do_smart_update(struct sem_a
- 			 *   semaphore ops won't be able to run: If the
- 			 *   previous value was too small, then the new
- 			 *   value will be too small, too.
-+			 *
-+			 * Scan each of them once, however many operations
-+			 * name it: a rescan cannot wake anyone, and it
-+			 * walks all the sleepers with the array locked.
- 			 */
- 			for (i = 0; i < nsops; i++) {
--				if (sops[i].sem_op > 0) {
-+				struct sem *sem = &sma->sems[sops[i].sem_num];
-+
-+				if (sops[i].sem_op > 0 && !sem->scanned) {
-+					sem->scanned = true;
- 					otime |= update_queue(sma,
- 							      sops[i].sem_num, wake_q);
- 				}
- 			}
-+			for (i = 0; i < nsops; i++)
-+				sma->sems[sops[i].sem_num].scanned = false;
- 		}
- 	}
- 	if (otime)
-_
-
-Patches currently in -mm which might be from akpm@linux-foundation.org are
-
-userfaultfd-fix-lost-wakeup-after-uffdio_writeprotect-unprotect.patch
-userfaultfd-dont-wait-on-a-missing-entry-for-a-write-protect-fault.patch
-userfaultfd-dont-wait-on-a-missing-entry-for-an-rwp-fault.patch
-userfaultfd-let-uffdio_zeropage-fill-a-uffd-wp-marker.patch
-selftests-mm-test-uffdio_zeropage-on-a-uffd-wp-marker.patch
-lib-test_xarray-fix-lockdep-splat-in-check_xa_root_offset.patch
-mm-kasan-dont-ignore-allocation-failures-when-adding-the-zero-shadow.patch
-mm-huge_memory-dont-try-order-1-splits-of-anonymous-folios-from-debugfs.patch
-mm-huge_memory-dont-try-unsupported-splits-of-swap-cache-folios-from-debugfs.patch
-mm-ksm-keep-a-full-migrated-ksm-folios-rmap_items-on-its-stable-node.patch
-mm-ksm-keep-a-migrated-ksm-folios-rmap_items-when-the-chain-allocation-fails.patch
-lib-test_hmm-dont-call-memremap_pages-under-mmap_lock.patch
-lib-test_hmm-take-migration_lock-when-evicting-device-pages-on-close.patch
-lib-test_hmm-fix-null-dereference-when-a-thp-migration-runs-out-of-device-pages.patch
-afs-do-not-put-error-pointer-after-address-lookup-failure.patch
-ipc-sem-scan-a-raised-semaphores-waiters-once-per-semop.patch
-loongarch-avoid-elf32-relocation-overflow-in-debug-builds.patch
-drivers-media-v4l2-core-v4l2-vp9c-reduce-inlining.patch
-
+--vo2hb4nksutsybid--
