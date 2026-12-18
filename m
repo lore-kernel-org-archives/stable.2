@@ -1,93 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604595;
-	b=Ueu3+4GJH1Pmlv8Xo47k53KonnvQWvWJSiaRFV4lyORAH8wsfKb8YNmTXTK5s4qgfXzO
-	 ibo8Wv/FEHOVFOXsiG5YVJO/mtg/Lk9sbSlG7u4pZCX/U2r7Zh5GAsKLS30NjN8O0GLId
-	 HYUYBRyfFhxmhFcn7qEtOO3IgFYOLLGCQun310H5RSKVVEinsaz4+pBXNzHAcLoeG2yZK
-	 bxAvB8+g/lUFGvHVhdPstwdFT19iy/55hpd9f+YMZHQmofM1cQKpE4ghUKvOwNrm6RhwS
-	 BOkE4M0wB4mTMUvDMK3OUW4URJ/l7aTqAJ4CkhuV61EWehpY37m7+3QWDF5/WoYvw2g==
+	t=1797604757;
+	b=bWnb9STNyhsc2dOvwYtveGIE19h6nADHKs8awFepGq7x+cK+xTvgaRDV1FKMSjJwPiZQ
+	 H+Z3skiWbtczUhI/vFxXvMqfWuZfHi/7Wmq1oZNI2xq/nW0mZ/XumpkKpIGOcF/A9yay6
+	 qQosovpnaIOE1JceE7c7jU/zbS0IgwhOIVMmBk5lX0OEHOJIM71sBqvwIkkVDXfvFVrYW
+	 sSS9F0OapMox075WaBvdaLZ/wegnmE07qh71RePvG0OGzHG8jsqpWyO+T9zq8rZpuuPie
+	 KIq9CsGU+coxQod2NLKoSXqdZNHmQ5br+pIKA4rpJA3IXqRLPh5qVQwgMPyeeP/moMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604595;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797604757;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xeCdzZWf8oFNnFs8o8l6cyhu2LptNrm/tzZ2BsJgv/s=;
-	b=Ub3VOwJX7bxjTdMznC2VcUqp/DvClqUt/MvDYmHkZRi2n1M8U09Akj9VBALfA32hZpYT
-	 qecItK7fCaPRVJVyULrFbEhK3l6k5+VPGNyr7QQZXkz1B2lWea3YFpq7K1jbG52L0SxMS
-	 r/47YJtjQvArg7EslGYi2jK4v958XdzKLXtbBu3h4RskQhmYnpoG2wmtD02MeN5iyDIP6
-	 CPiV6clUrImk51Fg7FQ3PyJ/pi/w39DtkTAR//jP/x0lME5y7KpFMa/jvsNBGttv+7YP9
-	 5Hb26NCU0q3S0xzlbCi4D49OEOjQFT8paJdulBjo1j85RdjV/195jDWOjDu0H663d4w==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=c7r4CP90tn0an55WsQUEyCCHSfhdJ1X4MT6brk5PWrM=;
+	b=zE17StZ89rr+GaKtOMUH5GhsICXObfD9VvL5FIvqzRKnyampdH0kptQy85ez60CneOIB
+	 ayfGCCIYewN/5six8/UZ+PRsMm2fGhUpgn2mtEnHlLCeIokU0xMXe24qUsPnWGTpTs3ZD
+	 kGM/rRsMURPzyTJnQDs5Zy9DpkizIG12TCrixj/NwLxmbtgSGC+ghFjOnd8IKiyn03Uuw
+	 wfXFLFQEsQLdTjBai4oDLVMAPDE5qS0rs8y4oN/O2neXdFcsuZynaZRxOBnl6Q9/3GFT9
+	 ASl9LA3kEWp/Wq0teNngMvpN7W5ULInm/WNVlIZG9rVVbs87QPYFwc0Wr2w9cLt3zlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prHZphVT;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGZkhbdf;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3BA606A32E
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 14:36:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A3BA606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF48606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 14:39:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEF48606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prHZphVT
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a3c08d6928so3051769c88.0
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 06:36:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGZkhbdf
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so10562815e9.1
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 06:39:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797604594; x=1798209394; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xeCdzZWf8oFNnFs8o8l6cyhu2LptNrm/tzZ2BsJgv/s=;
-        b=prHZphVT0ng2NYPVrJPmc/IUHP8T1/uW6ARZkAy7Blw+wbSgMVzhalHtqSqYMBBYKO
-         NBdQ42ALYOYecPSPJQYLJW1BVMGdJgTDWDd6zwFRXfWYs0o4b0/2+egVa1XV4cgBvjrU
-         oM4jw0MQkTTJG4SzccWc2X/jxn9LSwPRnDPxJk+42dz5WoyTYiBBXtMh9g2p+NrdJyp5
-         +6XBMYnz+adelMW7Q84oEPnlKx2Yu9lvcq60J54ziJVv6ahURts87sMNWoRuSjPT14Hn
-         kxBSqO3h45vJ28VfjZcAj/zn9TS658zipmrORcs+BFinGZFkOtinMS9CKDDn4c0YJjgi
-         jjvA==
+        d=gmail.com; s=20260707; t=1797604755; x=1798209555; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=c7r4CP90tn0an55WsQUEyCCHSfhdJ1X4MT6brk5PWrM=;
+        b=GGZkhbdfXsnuTNBIWDkKXY1erb+M7q6TyITWALQl+Q0pUV/vSNqCWAMb6iPkoj4Uca
+         rUz5FbCQU2J1OGxOyopW1RfBdR+AxsxYqnJh9PCcm+9jNw4u9/dpAn/2EbggeQxsPu4Y
+         9jnNBGAzpF3TT8kzDzYaVlVluD0+Gut3oTkDfFrgRVqzKGxMS2v5/ChCIduvoc87VIAD
+         tlDTbDzXySVuFOwJZ3bg2PJX/Pho6J87DyluJzmek20n3y1lN84S8CFAT2QAWEFlmHC8
+         b4zSlO6v+/QM9Y2PrRXQfl3nhXbLdym2GklYJ9xM2nsfn+Twjy9UbSYEtUbOqySu5sNd
+         mKCA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797604594; x=1798209394;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xeCdzZWf8oFNnFs8o8l6cyhu2LptNrm/tzZ2BsJgv/s=;
-        b=X1bZc/DyUDOHlopOBQJTdd0JfATwcGY/QB68lXymTtWmovIPveBMgedtsSexCRjHyt
-         QvNcCxr+8JMRjl/AgxucRXhMkUoMy3rK7ZZKvTZRz+c04s2TPs2D43TU7n4CBe7F6Sbu
-         Si1YSS0zgiq+g3H9wchICVbgjKLTBrbij9SzwQTaK5VBENo3AfNGpLKoLfRVfep2CuLh
-         S01/kwxLI+hSmEdRP/FdXq7172NF4ePOdc5BTP+MtNkGTEChty1D2FoezcoB6/ElNssd
-         k6AitgAYdqZrNDCd8FHF71s6nREDRB9s0LERpD/c2JasFQOPvIsB672Q8ianSgpyN86H
-         lFuQ==
-X-Forwarded-Encrypted: i=1; AL+hErGBII/MiTovx+X4UOQGeJVvX3Qf25jMlDp4cYO0JHGA/5ELRbloemZ1UToMWQlhVI2WzWQwNnc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG0O8eXFpov4kLMxSUe6+DhlyJehgeRu3AQRNFq+oT1+XsDhW2w
-	3kMNHyVwKa5wGKkabU3tn1z6HFyuWPrV7fCrbr8XUgX1OneQ/XsC580S
-X-Gm-Gg: AZFdTZfdiX1HQwJRFA0BFvqwikbCM2BWwcvSKO0sVaM8WX+3U/Clx5P/OQx5eYpC4bQ
-	eEe+ZVZSeY8SzfKkPk+DwCEign/qerIy8w0Q0tzNj90SUyG9/KJb4/f6zJzcb1l9nRAdeBZuSBl
-	oLDMCjiZwL9lrgmNV99jJflJpdGfJzIq7T2hr6EBlNx1bHcRDO8miA7tRTwCLzsZQ9qMuqEx6zL
-	BfbNZTX1HkwZt8RdahoShGyNGHu8milX0A0vXVy99nEp4j5h+i+RGK/lQhnOmGutSUwYmmoGYb4
-	UsxHQD0t+08ZCNNXYmIlxG6TB7KUwo7LgByu5jgGZjmLGDCM+6ZP6yIsQeQkLeAY3+chEBAyW6J
-	S/AFngvV/cvN4Yb5jsgclDb/rVxBVqw8egI6XzKZKwMWgMUoP2jK06ry1/4dCpLd04d3l7vBdUy
-	g89vvx/QEdNF4HhN/jcnrdpHpxmbN15aoakYrzqWRfYWSkA34NMkWkmCXmYWb9hIP2Odzg868iU
-	GdfpaXYsguTA9du3YY2B7Rue+AQHH2s1tL6yFqI2Qw4ujvDvWWDuDBDMe8fKz60n04R2jFJsUxS
-	8Cx/F8PR5x0fM09fkTfrrrSz2lUkEfKGi8cGZOnFSJ2/JwVsArz/sZ2FFYhhuJ6rGJmN8K2E
-X-Received: by 2002:a05:701a:cc5c:10b0:1b6:aa23:a352 with SMTP id a92af1059eb24-1be94258208mr2165351c88.3.1797604594237;
-        Fri, 18 Dec 2026 06:36:34 -0800 (PST)
-Received: from LAPTOP-D7M84332.localdomain ([104.28.223.141])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841dd718sm27251171c88.14.2026.12.18.06.36.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:36:33 -0800 (PST)
-From: Prapti Patra <prpatra1782@gmail.com>
-To: mchehab@kernel.org,
-	linux-media@vger.kernel.org
-Cc: obi@linuxtv.org,
-	rwarwatkar@gmail.com,
-	Prapti Patra <prpatra1782@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] media: dvb-core: dmxdev: release started TS feeds when PES filter start fails
-Date: Fri, 18 Dec 2026 14:36:03 +0000
-Message-ID: <20261218143603.95763-1-prpatra1782@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1797604755; x=1798209555;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c7r4CP90tn0an55WsQUEyCCHSfhdJ1X4MT6brk5PWrM=;
+        b=WxxLliTKxMcWDouzmPc1C8g2iDeP3wbm/DykIiUCDA+PqJg8nNrVOZgey/rUZxzkXl
+         L/0Z1VhNkC3gk7AMS09zOlH7P50e7PECkMj6+AGMDNtwupA6mNyzvpqIngGt9mvgR06q
+         EdcUrXuLocwKZACQFbJjbn1e2s0zU0KeQXlXemIERfG9SxKPDdAkXs/gUyrvFAYB2dwx
+         18z8F4CR9JubLUZXIOqkBTVkFkziFxD7pVwG30o9CoYn5/lWoNV75Ia+JKEUe+x8ka43
+         IWI3m1wISgH3nlpimOGYkDk0zfG/qjAVh1f9de7Bfn9Klc6RunuWpFROc51odlRxSGFJ
+         EixA==
+X-Forwarded-Encrypted: i=1; AL+hErEnKZ3H7NRHLWXHRi+fOWCa52PasjlSTNAt2vpHBfK6NIPecwKcsCwaGAaPym+YB875uOgpkT8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRFEafHNTlFtdNdG3vSszPaoiKfjjVtdOATrETfTJpepZaeo2z
+	/dpEzttOeRWxCV3sc0yLzYZw/KZCUmM3Dag3KnRPlHdJcYZyRO2pmsWs
+X-Gm-Gg: AZFdTZfGS06ig2ncfwhFNLCn9fGUsvRpf9s4Rd2tEic7LR00Y19Rj0ce8CowcULLDmc
+	CjaYMsLZot7L5qQS0xyf+pgmGiO4JTUWcj4J9BYxEhVr9EI1Qe2ZeL5yDMhaqQ20tmWdHajH1Uf
+	kklXdJ6fuAe3SZQWw5KXghTVFEvaktTtqp1+lK5sh4o4XuQrxHXmssowIZYS4Exg4si0GjpzRd0
+	Q5du1Xjpx3pPjr7bjPg0Zx80dcuhAC6BRhDDjBd3wfDF+3ZVykluijiUEvzISuImqW8/8/nGPHB
+	5v7MEhO3mOPKIWn4Dabd6MxPQhDwOHmWvOYzJS1ssqmRS/BPeVUzZBvr+mMGqwMDMRK5MTz+RCN
+	Y2Lcm5G6nE74JPc9xQOXoEYxMGGc6P8ebDVzHcJ+naFeTutmn7jqHJ7yr5aleOLHRepwTv4frLd
+	Vt5Ld0p7IqAZW2JhB1PHeQyQf6JOKl0+N0gW1sweJug8AtejaBL+IPGtPkYGc+YK3BjZu9Z7o5i
+	t7ModtMrlRQ6Edu41KITGmQO4T95q9mTpobmQ/BAl5beF7DzoNzSgFEzXS+wU5mrxcaILzqSgYC
+	qnmsdnkvvWMhXg3ZgJ/QraAD6qsSTRA7CpRyRelmtspQIdyyPQlOX278+Q==
+X-Received: by 2002:a05:600c:8b32:b0:4bb:6847:791f with SMTP id 5b1f17b1804b1-4bda5f440f0mr41675125e9.7.1797604754770;
+        Fri, 18 Dec 2026 06:39:14 -0800 (PST)
+Received: from foxbook (bff8.neoplus.adsl.tpnet.pl. [83.28.43.8])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda84c0980sm15139965e9.1.2026.12.18.06.39.13
+        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
+        Fri, 18 Dec 2026 06:39:14 -0800 (PST)
+Date: Fri, 18 Dec 2026 15:39:22 +0100
+From: Michal Pecio <michal.pecio@gmail.com>
+To: Colin Miller <jearil@gmail.com>
+Cc: superm1@kernel.org, acaringi@redhat.com, bhelgaas@google.com,
+ gregkh@linuxfoundation.org, linux-pci@vger.kernel.org,
+ linux-usb@vger.kernel.org, mathias.nyman@linux.intel.com,
+ niklas.neronin@linux.intel.com, philipp.plocke@delta4.net,
+ rishabh.jain1198@gmail.com, regressions@lists.linux.dev,
+ stable@vger.kernel.org
+Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
+ since "usb: pci-quirks: always assert xHCI OS ownership"
+Message-ID: <20261218153922.7c9ce73c.michal.pecio@gmail.com>
+In-Reply-To: <20261218014519.33726-1-jearil@gmail.com>
+References: <6162c0ea-22c8-423b-821a-ece4e3a1d809@kernel.org>
+	<20261218014519.33726-1-jearil@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -97,85 +103,83 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-dvb_dmxdev_filter_start() starts one TS feed per PID of a PES filter.
-If starting one of them fails, it calls dvb_dmxdev_filter_stop() to undo
-the feeds that were already started. That call does nothing, because
-dvb_dmxdev_filter_stop() returns early unless the filter is in
-DMXDEV_STATE_GO, and the filter is only moved to that state after all
-feeds have started.
+On Thu, 17 Dec 2026 17:45:19 -0800, Colin Miller wrote:
+> Before this comes back, here is a problem with it that isn't about
+> shutdown: on AMD 800 Series chipset xHCI [1022:43fd], UVC webcams
+> stop receiving any frames while the system is running. Reverting
+> 5550405351199 on top of 7.3.9 fixes it, so a fix that only changes
+> the shutdown path would leave this broken.
 
-The feeds started before the failing one are therefore left allocated
-and filtering in the demux. Closing the file does not release them
-either, as dvb_demux_release() also goes through
-dvb_dmxdev_filter_stop() while the filter is still in
-DMXDEV_STATE_SET. dvb_dmxdev_filter_reset() then frees the dmxdev_feed
-entries, so the demux feeds are lost until the driver is unloaded.
+Hi,
 
-If the leaked feed is a decoder feed, it also keeps its
-demux->pesfilter[] slot. Every later attempt to start a filter with that
-pes_type on the adapter then fails with -EINVAL. This can be triggered
-from userspace with a single PES filter: set output DMX_OUT_TSDEMUX_TAP
-and pes_type DMX_PES_VIDEO0, add a second PID with DMX_ADD_PID, and call
-DMX_START. The second feed fails because the first one already holds
-pesfilter[DMX_PES_VIDEO0], and the first one is leaked.
+This is absolutely bizarre, OS-owned bit was never supposed to have
+any effect on transfers. Are these controllers functioning normally
+except for USB 3.0 cameras?
 
-On failure, stop and release only the feeds that were started before the
-failing one, walking back from it with
-list_for_each_entry_continue_reverse(). dvb_dmxdev_start_feed() has
-already released the demux feed of the failing entry itself.
+If 5550405351199 has any effect on your system, it means that the bit
+is initially clear and we set it. Could you check what happens if the
+bit is cleared again after setting it during suspend? We want this bit
+to be set *at least* during suspend on some AMD systems.
 
-Tested in QEMU (virtme-ng) with the vidtv test driver, using a small
-program that does the sequence above and then tries to start a fresh
-single-PID DMX_PES_VIDEO0 filter. Without this patch the fresh filter
-fails with -EINVAL every time; with it, it starts normally.
+If possible, please try this alternative patch on top of the revert:
+https://lore.kernel.org/linux-usb/20261217181101.62faeb4e.michal.pecio@gmail.com/
 
-Fixes: 1cb662a31449 ("V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID")
-Cc: stable@vger.kernel.org
-Signed-off-by: Prapti Patra <prpatra1782@gmail.com>
----
- drivers/media/dvb-core/dmxdev.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+Will the cemare still work after a suspend cycle?
 
-diff --git a/drivers/media/dvb-core/dmxdev.c b/drivers/media/dvb-core/dmxdev.c
-index 6a825d9bae43..bc2406b7c979 100644
---- a/drivers/media/dvb-core/dmxdev.c
-+++ b/drivers/media/dvb-core/dmxdev.c
-@@ -767,10 +767,8 @@ static int dvb_dmxdev_filter_start(struct dmxdev_filter *filter)
- 	case DMXDEV_TYPE_PES:
- 		list_for_each_entry(feed, &filter->feed.ts, next) {
- 			ret = dvb_dmxdev_start_feed(dmxdev, filter, feed);
--			if (ret < 0) {
--				dvb_dmxdev_filter_stop(filter);
--				return ret;
--			}
-+			if (ret < 0)
-+				goto err_unwind_ts;
- 		}
- 		break;
- 	default:
-@@ -779,6 +777,20 @@ static int dvb_dmxdev_filter_start(struct dmxdev_filter *filter)
- 
- 	dvb_dmxdev_filter_state_set(filter, DMXDEV_STATE_GO);
- 	return 0;
-+
-+err_unwind_ts:
-+	/*
-+	 * dvb_dmxdev_filter_stop() can't be used here: the filter is not in
-+	 * DMXDEV_STATE_GO yet, so it would return without doing anything.
-+	 * Stop and release the feeds that were started before the failing
-+	 * one; dvb_dmxdev_start_feed() has already released that one.
-+	 */
-+	list_for_each_entry_continue_reverse(feed, &filter->feed.ts, next) {
-+		feed->ts->stop_filtering(feed->ts);
-+		dmxdev->demux->release_ts_feed(dmxdev->demux, feed->ts);
-+		feed->ts = NULL;
-+	}
-+	return ret;
- }
- 
- static int dvb_demux_open(struct inode *inode, struct file *file)
--- 
-2.43.0
+> The camera enumerates and VIDIOC_STREAMON succeeds, but VIDIOC_DQBUF
+> keeps returning EAGAIN and no frame ever completes. With uvcvideo
+> trace=0xc98, the driver selects alt setting 8, allocates 5 URBs of
+> 32x9216 bytes, and then logs nothing else. dmesg fills with about
+> 1000 lines per attempt (stock 7.3.9, Razer Kiyo Pro on 0e:00.0):
+> 
+>   xhci_hcd 0000:0e:00.0: Event dma 0x00000000fe068670 for ep 2 status 13 not part of TD at 00000000fe068660 - 00000000fe068660
+>   xhci_hcd 0000:0e:00.0: Event dma 0x00000000fe068680 for ep 2 status 13 not part of TD at 00000000fe068660 - 00000000fe068660
+>   xhci_hcd 0000:0e:00.0: Event dma 0x00000000fe0686a0 for ep 2 status 13 not part of TD at 00000000fe068660 - 00000000fe068660
+> 
+> The same happens with a Logitech BRIO on the second chipset
+> controller, 10:00.0. Kiyo Pro: directly on a root port, 5000M.
+> BRIO: behind two hubs, 5000M.
 
+This looks like a known bug of ASMedia controllers, discussed here:
+https://lore.kernel.org/linux-usb/179751008263.7.15277554674109182992.1869300770@yasunobu.dev/T/#m46b22cd10fd593d3389cac5536aaf18e15b45a53
+
+I'm shocked that it would have anything to do with USBLEGSUP.
+
+A quick test shows that clearing the bit on my ASM3142 and ASM3242
+doesn't solve the problem (the bit is already set by BIOS). I will
+later retest in an old machine whose BIOS lacks xHCI support.
+
+> No boot logged "xHCI BIOS handoff failed", so HC BIOS Owned is
+> presumably already clear at handoff here, as on Philipp's machine.
+> I can't read USBLEGSUP/USBLEGCTLSTS from user space (lockdown under
+> Secure Boot), but I can run a debug patch that prints them.
+
+That could potentially be useful to know.
+
+Has the BIOS enabled SMI on ownership request, or is it purely xHCI
+chip firmware madness?
+
+Did you see logs about quirk_usb_early_handoff taking long time?
+
+> One more observation, which I can't attribute: on the revert kernel,
+> the first Kiyo Pro capture after boot timed out on SET_CUR probe
+> control (-110). About 30 seconds later 0e:00.0 died ("xHCI host
+> controller not responding, assume dead"). After a PCI remove/rescan
+> and re-plugging the camera, it worked as above and hasn't happened
+> again. This camera is known for firmware hangs, so it may be
+> unrelated.
+
+ASMedia controllers are flakey like that, probably unrelated. But if
+you still have a log of that glitch, please post it.
+
+> During all of these runs the kernel was
+> tainted (P, O) by the NVIDIA 620.85.02 module. I can retest untainted,
+> or with a vanilla or mainline build, if that would help.
+
+I sincerely *hope* that NVIDIA drivers would have no effect...
+
+Regards,
+Michal
