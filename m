@@ -1,64 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797606404;
-	b=b8PEbAy5Kz075xgFy+Xu16Vr6X7vpxCx23QZMO2OtK4opMq7lX6eKsRRk67X2Gp+MIKC
-	 3v5otyexwSwho9E3JjslWdrfL/8AD3dkBpri3bu0k76OBTkI4mKwmz/6fny9ThPcxlcuY
-	 MmoTD6TPXYm9hsl8+ySeu68tI6XcjFar0/xBsejcZE9Cp+zEZNPy6sw6gDZKIL6xnuvQY
-	 1YXBWyopgKPjQCr609IeBuKP4xW/UDT/8WuY9Gtvc5YqzAmAAOlSIUUzNeZyHiS/AsKku
-	 +djF7/a0mIa/KlJEC7tutXJXHzHi95v1CIQWxdgCIG64isd/OJ+FszYrAcc0zPFU0FQ==
+	t=1797606779;
+	b=sEqgsP5JEGhk6/RvvTKXsdEczXcArVu4WepCMmaUE+QsM7FnGtgTU+Zqtzntx3ZEzXSk
+	 TmGA71EYQ6tFWa2+QM6T3OoBJwJOO3fIXIOMfn7WGbVfw4Zh5n4+Mpl/qmc/W1YZrZNDb
+	 eKHnbebLgEwqqstkG5jLSseSVsg4TqxzNs2kN/Wn+6h0SNpUrZ+DqtigugFn0ivdnnm84
+	 oqdMUzYwUA9gf4LABkGNvvVmJSEFhZt5I07FFClUfCR4Bz4SoHuTb5DCsinBr/AqWWJIX
+	 J4OzkZ72qMJzc08I1P92pH78NCNDAyxmvIgZ60iFWc5zSjyLCc3a7/E0TrusPTcsK+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797606404;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=JsxjYd6y95ox8fZ9E1NgJvtBipSMHoHtPAsOPIJE4Fs=;
-	b=YH/x6kdGOMpQ11ot+9dBF9ksXpTOXF0LeNU1J/R4mW0qX9xB24o4BQcamKZ7TxZvgcJX
-	 eotSDntkLilo+T9+CrhdgO94ExL5zHWYvODeP1/ZOoKLsC1qFy4owny4LPdkHxDlaIJKe
-	 earaR44bzAGAp0PytcHCznFYTL5H9x0brgbe2xOiZSunct7FvKNWxjcpDR/sNBt9WSkxk
-	 bqUe+uVR+Ccg9bNeP+BKAXqB8P8oYozofuWQ+brjQYbrqVsbjSXmOkn/cf+26NHn9tgg1
-	 91x2X0DWuuQFXd8rVb7rCF7meI84nFknPx3vm2my2sKkiN9KrPtNJRYEO/qtdRppowA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797606779;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=9MuCBbKZthNw4nQEd5GmVlDCH3H/sgbwxunrC0IKyXU=;
+	b=oTyWEQb6XMl9MXmlcrfdDG4T1/yDbTFctHafm1IpkdgQYT3ExXLtVIujeIbfmbTN1v0f
+	 2cJiHZIHjT42QnwDy7piTC9gFfqtWHBH70JDieBhGOz8c5v7STDWRefX851hGpWdg2oRS
+	 6cPUNpan1jFSauyuw9KB/wKBYyktshyDg+utWMSwaTGERxfxWZBX0w410RFHtlrmHY5XY
+	 PxDdLJibqz5+JmV9VuYyAk80scn/5j8LLJLmRZ77Kmy1Skdi1fe7sOpM5zpBethiIMnnk
+	 LqmjmCb5CA8HH75HuMF/dDpndDfyxxNPBNTqrkyvajnl5WuRWFRwmXslIf8sCi+iRzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uX2wWBng;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3B0A606A331;
-	Fri, 18 Dec 2026 15:06:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B0A606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYn9Rp6Z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D57560A381F
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 15:12:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uX2wWBng
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4A0541476;
-	Fri, 18 Dec 2026 07:06:40 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id EDC793F86F;
-	Fri, 18 Dec 2026 07:06:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797606403; bh=YnbPXicoGurZzyZOlC07YqR14rri+5BKU3mPuB8z5tM=;
-	h=From:To:Cc:Subject:Date:From;
-	b=uX2wWBngBZFvH+MGmSpoK78mSNl7ySQ/l+3f2wN9HxAmlVzR2aXyZheKkzqdNz3MZ
-	 ADpF0fzT3oX8JcjV+W4fdYfAtAObdhQUdbG2rctwdq89NcHHiCateYnww6jDFQRhnH
-	 23wazTrC56slOy0z7ng1Vz9pOy1Piy/X24ugUvLI=
-From: Jia He <justin.he@arm.com>
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	iommu@lists.linux.dev
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Alex Williamson <alex@shazbot.org>,
-	kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] iommu: Allow hardware MSI regions on unmanaged domains without an MSI cookie
-Date: Fri, 18 Dec 2026 15:06:24 +0000
-Message-Id: <20261218150624.2231800-1-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JYn9Rp6Z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FDEB1F008B0;
+	Fri, 18 Dec 2026 15:12:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797606779;
+	bh=9MuCBbKZthNw4nQEd5GmVlDCH3H/sgbwxunrC0IKyXU=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=JYn9Rp6Z8TqeZh6rvG57b5OmcCZ9tF452beqydX58s8+XwKkSDCgLeVCfC2Fbt2+K
+	 FrwMhhwWMmh/zEXuL07h3gb2C884PjKo1ejzISVS4DciWe5jzFCE/FPCSie1xi/CTp
+	 +xVKREuD5KCBLh1qyMtZ/tdDXfCd6ahooqiQ2FX/HxJY/OWRLj0WFxFDUtfSyjzFn/
+	 RQRLwRu17CYYphrg76dahFAL2NLN8QFw5y1YlGMYOPjCDoOA1Thqb+fI7aMAQUTCPi
+	 fbwLTjvN6LPQ/8FvMaMdbKDBXil73mAeKCCmbxgNR7eCUm9oTdOg+7Mcee6LHip4cd
+	 jnMfJy1Z2ilFg==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 68B58F40066;
+	Fri, 18 Dec 2026 10:12:58 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Fri, 18 Dec 2026 10:12:58 -0500
+X-ME-Sender: <xms:ek0layN9JDHHkd9tC2mr3xatGMAuXBmhzHVCldMWqj6fWjGeMdq2xg>
+    <xme:ek0la7yNyUZKrIwHJzK0nu7doef2-4I5DSFxljuvlHux_OqWEavU4tZmuABcoVab1
+    3fQKM3w3tw1rbQakfqkGNuKB3cOKEncOLQ6CIIaI0k1k9r6onOBRUh7>
+X-ME-Proxy-Cause: dmFkZTF0VJQF7mdZtzq9VOsCwr5k1kqDuuWYYJ5r8CwWZBYUSGsD/KfaUsOWqeLsTUTsxw
+    MaiqPov+pGBQvU6YL8fmH386FMatAWUoHGgzY4lupZq8G3ios+u6hRw4b44XIEKQuCQRhi
+    LIiFuTBZbNa5bUGYEBniOsqIIt33bI7QLQbe/t96SJUm+FQlSO9TIrK8GtlHhrCQZxGgga
+    3xCcoKujQDRX3vlVW7o0Nzxh9ySO989R1+Y2DTUraMiAQG84njoAdm1LufN9LpDHxYjgxK
+    qjHnTrh2HNtJcOTUB/B5mPb5GEG99BZwk4oUN/qY/NHNlkuLkNbIQK4vAOYvEAaO4UE4U8
+    Q/KnmcylFtg9hbWvhv5NI2KGY5hYXUjTMwM/Y+iOUiYhbrwGZAydAAW3k9N9w0HPsvvWsL
+    6aMwjOpy3nIjvZDKMUWW97D7vMxNy/c+3Rx8a8FLSW2MP7YmmaS7PSuvVy3rKNL+Xa+eHp
+    XTis9/BnMDW9SO1PtbE98ENasKmiEzrzVJqrpnIhjkilsKAIgkZiwvtA+4hOn6DQIBP6Y5
+    pOddDDhqYyf2KWuNjt1Kg8OvoYBuG/wvYlurwQq4M9ZVtsUBbWEgX1aHA8zU1b/5AgluJz
+    mWJ+AsXi6if0SXSonmZTxgRuLCiYin1din8ymTI1p7YwwhKpkAnqueB9w8XQ
+X-ME-Proxy: <xmx:ek0lawdTP_YwXevmWzixNa5fUqlAZ22uV3W2XT4wZPws0bXP2mYpnQ>
+    <xmx:ek0laypapGuvkJhvDGI2EKp13ykfw9UCmUqS9EI2TU8bTCbIKkvomA>
+    <xmx:ek0layMcu9H169TBAgs871W8Xo0DL-bw9_uwSAIBAiikzRSdHh2FOg>
+    <xmx:ek0la9hTAip5JxJAQ5sDFURHN3vuteAs2e7YW32YrW2hvONLnaaW8A>
+    <xmx:ek0la9v7Fwlytfk7di5By1941LKe4xHoIYmkl-ULnb8HgK_dzavb7QIK>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 45D15780075; Fri, 18 Dec 2026 10:12:58 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -68,85 +77,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A76Lf7sXhiFN
+Date: Fri, 18 Dec 2026 10:12:38 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Greg KH" <greg@kroah.com>, "Mike Snitzer" <snitzer@kernel.org>
+Cc: stable@vger.kernel.org, linux-nfs@vger.kernel.org,
+ "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
+ "Tom Talpey" <tom@talpey.com>
+Message-Id: <8032ac28-50bd-4fef-831b-b3f63c14c45e@app.fastmail.com>
+In-Reply-To: <2026121807-body-wildcat-dfd2@gregkh>
+References: <20261217204309.93718-1-snitzer@kernel.org>
+ <2026121807-body-wildcat-dfd2@gregkh>
+Subject: Re: [PATCH 6.6.y 6.12.y 6.18.y] NFSD: Fix a dentry reference leak in
+ nfsd_unlink()
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-When VFIO type1 creates an unmanaged domain for a group with an
-IOMMU_RESV_MSI region, it skips iommu_get_msi_cookie(). Writes to
-that region bypass the IOMMU. On arm64, virtio-iommu can report the
-ITS doorbell as IOMMU_RESV_MSI.
 
-Before commit 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain"),
-iommu_dma_prepare_msi() returned success if the domain had no sw_msi
-callback. It now returns -EOPNOTSUPP for this domain because it has
-no cookie. This causes its_irq_domain_alloc() to fail. For the first
-MSI-X vector, msi_handle_pci_fail() turns the error into -ENOSPC,
-which VFIO_DEVICE_SET_IRQS returns to userspace.
 
-Installing a fault handler changes the cookie type from
-IOMMU_COOKIE_NONE to IOMMU_COOKIE_FAULT_HANDLER without setting up
-an MSI mapping. For either cookie type, allow the device to use the
-doorbell address directly only if the domain is unmanaged and the
-address falls within one of the device's IOMMU_RESV_MSI regions.
+On Fri, Dec 18, 2026, at 2:50 AM, Greg KH wrote:
+> On Thu, Dec 17, 2026 at 03:43:07PM -0500, Mike Snitzer wrote:
+>> nfsd_unlink() looks up the entry to be removed, then collects the
+>> parent directory's pre-operation attributes. When fh_fill_pre_attrs()
+>> fails, the error path unlocks the directory but never drops the
+>> reference that the lookup took on the entry.
+>> 
+>> fh_fill_pre_attrs() fails when getattr on the directory fails, for
+>> instance with -EIO once the underlying filesystem has shut down. Each
+>> REMOVE of an existing name then leaks a reference to that name's
+>> dentry. The leaked reference pins no mount, so the exported
+>> filesystem can still be unmounted, and generic_shutdown_super() then
+>> finds the dentry in use (the last line only with
+>> CONFIG_BUG_ON_DATA_CORRUPTION):
+>> 
+>>   BUG: Dentry ... still in use (1) [unmount of xfs dm-1]
+>>   VFS: Busy inodes after unmount of dm-1 (xfs)
+>>   kernel BUG at fs/super.c:647!
+>> 
+>> Drop the reference before taking the error path.
+>> 
+>> Upstream, commit bd6ede8a06e8 ("VFS/nfsd/cachefiles/ovl: introduce
+>> start_removing() and end_removing()") removed this leak as part of a
+>> larger rework that is not suitable for stable kernels.
+>
+> Why is that rework not ok?
+>
+>> Fixes: a332018a91c4 ("nfsd: handle failure to collect pre/post-op attrs more sanely")
+>> Cc: stable@vger.kernel.org # v6.6+
+>> Signed-off-by: Mike Snitzer <snitzer@kernel.org>
+>> ---
+>> This is a stable-only fix: there is no upstream commit to backport.
+>> Mainline does not have the leak since v6.19, where commit bd6ede8a06e8
+>> ("VFS/nfsd/cachefiles/ovl: introduce start_removing() and
+>> end_removing()") reworked nfsd_unlink() so that its error path ends in
+>> end_removing(), which drops the dentry.  That rework belongs to a VFS
+>> directory-locking series and is not suitable for stable.
+>
+> Again, why not?  How many patches is needed to do that?
 
-Fixes: 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jia He <justin.he@arm.com>
----
-I tested VFIO_TYPE1_IOMMU with one MSI-X vector on virtio-net-pci
-in an arm64 KVM guest running v7.4-rc7. With virtio-iommu,
-VFIO_DEVICE_SET_IRQS returned -ENOSPC before the fix and 0 after it.
+This is the start_creating / end_creating series.
 
-I also checked the software MSI mapping path (IOMMU_RESV_SW_MSI)
-with SMMUv3. VFIO_DEVICE_SET_IRQS returned 0 with the fix applied.
+For 6.18.y, I'm estimating 8b45b9a88233, 4037d966f034, 7ab96df840e6,
+bd6ede8a06e8, eeec741ee0df, 8c256fba2b46, and 24c975bbdd56.
 
- drivers/iommu/iommu.c | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+For 6.12.y and 6.6.y, those plus several groundwork patches, and
+would require significant testing.
 
-diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-index b486b8bbd1fc..767e8fbd3c77 100644
---- a/drivers/iommu/iommu.c
-+++ b/drivers/iommu/iommu.c
-@@ -4223,6 +4223,25 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
- EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_done);
- 
- #if IS_ENABLED(CONFIG_IRQ_MSI_IOMMU)
-+static bool iommu_is_hw_msi_addr(struct device *dev, phys_addr_t msi_addr)
-+{
-+	struct iommu_resv_region *region;
-+	LIST_HEAD(resv_regions);
-+	bool found = false;
-+
-+	iommu_get_resv_regions(dev, &resv_regions);
-+	list_for_each_entry(region, &resv_regions, list) {
-+		if (region->type == IOMMU_RESV_MSI &&
-+		    msi_addr >= region->start &&
-+		    msi_addr - region->start < region->length) {
-+			found = true;
-+			break;
-+		}
-+	}
-+	iommu_put_resv_regions(dev, &resv_regions);
-+	return found;
-+}
-+
- /**
-  * iommu_dma_prepare_msi() - Map the MSI page in the IOMMU domain
-  * @desc: MSI descriptor, will store the MSI page
-@@ -4258,6 +4277,12 @@ int iommu_dma_prepare_msi(struct msi_desc *desc, phys_addr_t msi_addr)
- 		case IOMMU_COOKIE_IOMMUFD:
- 			ret = iommufd_sw_msi(group->domain, desc, msi_addr);
- 			break;
-+		case IOMMU_COOKIE_NONE:
-+		case IOMMU_COOKIE_FAULT_HANDLER:
-+			if (group->domain->type != IOMMU_DOMAIN_UNMANAGED ||
-+			    !iommu_is_hw_msi_addr(dev, msi_addr))
-+				ret = -EOPNOTSUPP;
-+			break;
- 		default:
- 			ret = -EOPNOTSUPP;
- 			break;
 
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-2.34.1
-
+Chuck Lever
