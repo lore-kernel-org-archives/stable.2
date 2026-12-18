@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797557320;
-	b=n8CjZS74GJ42DtbucV177j4PneftU8K5tDlGGTNIYFp1BtI8/cIXotOTBlCNvG61NUEW
-	 jR+Pg90UCImmRaWvDeyeGEYTcZ4Kb0299TexQky4dbYJ/s0/TvtsQ1SLZuWoTVDAl8u2p
-	 JNyJh9a9OvUjQgtKJM300zLuxw1KQM8KSC7J2LOulYQbGmMCb/aMhne5XJ7MoAPb3eELu
-	 c+n19p2BAN22llcFIjLjfTelQscHzmSA1L8fq3IQNNJWsXyIOSzpwnf3kSWt2LmPbf4SC
-	 Uotzyv8yh+ZNHk8+l0M8WcTxKSppds//c28NHTedFe5MvvTBtfXQsmTaIsrBI9ottcw==
+	t=1797557321;
+	b=d3BM9vJlXzZN78Sa06BjVeqisl6wa+1pY/9SzMi8/O9wYb2a/iLPlf41j6heuxxiCk+T
+	 mpwQXjWxsVnr7OoCqjFHuNvOvPyortZoEACBMG3RI6Mu7uNu1oYevfPPglR0JGkFlKqiS
+	 Piw7qwl+qJ9oFFOxH6z3buBHGiE023ZvvW25SHXnKJuqCKHNSo+jRIkx+46zaTdi8e9p2
+	 muFp4o+zFpAVRaxTUupyLU4MnddACXMkyQvjzIizzqcNEszgf87he54KDIgY217adAXkw
+	 wx4UzTddhgqYiGrrL0EeaS4p7OaUOkA6UEMfdccdvQNiu0ZoIhkot/PhO0NAJDWO57A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797557320;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797557321;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=P5+CAPewx4aSkL6OKxeRcL8F108CM+XVqf1ji39keqg=;
-	b=s6H2wIeqpDJBSD7G0GGuK/+5w6z0QYD947IvML2b66bu1w45aNcuMO8ukpEtUMlUPHNS
-	 eqxkvfyZWJRZD5eZxWj9cDzhulLptxKt9MU54N9R8KTjC3WffhfMnEhDA5nbfibvWnE88
-	 NWECc7N+ZuDX4nDR7LeCmyw/aQU2q5coGv/bm/FJqSfGyU00jO5lGRYX2fuTDw7RV0y9T
-	 VryJFkVF9yU7AUbzq1IAX3WdBcXi4dTcm0j6wzSIZlshqfqKL41BcyFbfew9G1BulL1f2
-	 4lAioYY95au0LkoimHH+mfWqdEJTO1SlRcAns8ec/ImUf08uEdYkA9l+RVE+yIlCtaQ==
+	bh=zVozA0tkhULautKQUMZMC/0Tyx20t1XYgt6MyfpfdzU=;
+	b=rb7vzMqJuC0i1EtG7lukTi4BQst/8U9bBnbkK6HXm03gsxD6HOFkBQ+R6QkycRtrVmyw
+	 tPw/nhvemj/A9sDJkOemPm1K3ODc4/wskJSV/iVLfXnji4sptEWY7s5gZIDdKgskptzBZ
+	 4vFBxsFQbbBWjn7IZHU3qdFlxjRaIufwkaOzvvNKxuRs6SDugHDLq1T+CpKhW0TOuxPNZ
+	 ms/D0FYzB6KcxxyMKwSIvxnEoCqVco/+Ws7ql44Cf942aFLzekIXGJGyydJ4n+8MG5S/4
+	 omoxPljh5wDKlUX2PTSgdNWUYeV9NDmr90bW6s13m5GBF8aYn/xm8Abbe5Gax1vB9vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyJNUBt+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKdqAo6u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBC4606A31D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 01:28:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67AA7606A31D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 01:28:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kyJNUBt+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AAC5C1F000DA;
-	Fri, 18 Dec 2026 01:28:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKdqAo6u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A5AA31F000DB;
+	Fri, 18 Dec 2026 01:28:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797557320;
-	bh=P5+CAPewx4aSkL6OKxeRcL8F108CM+XVqf1ji39keqg=;
+	s=k20260515; t=1797557321;
+	bh=zVozA0tkhULautKQUMZMC/0Tyx20t1XYgt6MyfpfdzU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kyJNUBt+EK0wF5zZRyVxGkF1cnkq6PIHJxZ1KyFarUUUNi3oDZznePRI0EFtCfSnz
-	 UrQ8fDTW3zN1lU4qziWqqAqWxs3nYKo9UC9FS64I2GHMw4pMxh4uGsilmyKQmCmE21
-	 PTLc9Ruogn36BvXENkgggZEUGd8maKwrNtsAJ1jFgPdR5Of/4xPxCLc7Yir6VbnK4O
-	 NBYoX6vK9yMvnsMHp5pCdvSPqvcLJSj+17QoyuJlNG6+enuP8s7uDeV5jWL6w3yHuS
-	 PRXEf2pWdrY+ORKzASLBcKg8vm6g0IelffeFKu2ebVkFx+PRjLime415VtS9XdKDwO
-	 BZq1QVHt+Uy8A==
+	b=BKdqAo6uG3F5/kwJdRsxHP61vQggaDlO6NZ8l7JbmTT/6sCzj4PppADcpXaft7bWJ
+	 kHihS4YpGF8pWEl6+Qw3nW77DvTNEha447Gxt1NIp2xbb1kYhLk8aUFXgZJx5t+NCE
+	 A3NqZhxqcS97FMU/x3p/nRHwsIRsTGRr7XhdeSqZce5BdWEg7803UWd/u9xdBpQCP9
+	 /wE1UFfmRohf/hWNN6HmcT8aC3pgBpWRiLo/ItnGqI5CYw0gulF23qHNvkF+uL7/9f
+	 OeMCNZNQ16jkDT5fekBWPNmL6m+SfGih0RHmEH6GqE1wZiqB5Z0DF6op8LY3+Pkyc9
+	 lSOC+w+G2LBIQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
-Cc: Carolina Jubran <cjubran@nvidia.com>,
-	Cosmin Ratiu <cratiu@nvidia.com>,
+Cc: William Tu <witu@nvidia.com>,
 	Tariq Toukan <tariqt@nvidia.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.18.y 5/8] net/mlx5e: Convert to new hwtstamp_get/set interface
-Date: Thu, 17 Dec 2026 20:28:31 -0500
-Message-ID: <20261218012815.1680477-5-sashal@kernel.org>
+Subject: [PATCH 6.18.y 6/8] net/mlx5e: Move async ICOSQ to dynamic allocation
+Date: Thu, 17 Dec 2026 20:28:32 -0500
+Message-ID: <20261218012815.1680477-6-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218012815.1680477-1-sashal@kernel.org>
 References: <2026121636-brittle-excusably-1ece@gregkh>
@@ -64,324 +63,284 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Carolina Jubran <cjubran@nvidia.com>
+From: William Tu <witu@nvidia.com>
 
-[ Upstream commit 1c7fe48a90158486a66665f1401d0b90bd390ef0 ]
+[ Upstream commit 1b080bd748409d330399c2607ea18dfbb5df802d ]
 
-Migrate from the legacy ioctl hardware timestamping interface to the
-ndo_hwtstamp_get/set operations.
+Dynamically allocate async ICOSQ. ICO (Internal Communication
+Operations) is for driver to communicate with the HW, and it's
+not used for traffic. Currently mlx5 driver has sync and async
+ICO send queues. The async ICOSQ means that it's not necessarily
+under NAPI context protection. The patch is in preparation for
+the later patch to detect its usage and enable it when necessary.
 
-Signed-off-by: Carolina Jubran <cjubran@nvidia.com>
-Reviewed-by: Cosmin Ratiu <cratiu@nvidia.com>
+Signed-off-by: William Tu <witu@nvidia.com>
 Signed-off-by: Tariq Toukan <tariqt@nvidia.com>
-Link: https://patch.msgid.link/1761819910-1011051-7-git-send-email-tariqt@nvidia.com
+Link: https://patch.msgid.link/1768376800-1607672-4-git-send-email-tariqt@nvidia.com
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Stable-dep-of: 0da1dba72616 ("net/mlx5e: XSK, Fix unintended ICOSQ change")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/net/ethernet/mellanox/mlx5/core/en.h  | 11 ++--
- .../net/ethernet/mellanox/mlx5/core/en/txrx.h |  2 +-
- .../net/ethernet/mellanox/mlx5/core/en_main.c | 57 ++++++++++---------
- .../ethernet/mellanox/mlx5/core/ipoib/ipoib.c | 34 ++++++-----
- .../ethernet/mellanox/mlx5/core/ipoib/ipoib.h |  6 +-
- .../mellanox/mlx5/core/ipoib/ipoib_vlan.c     |  9 +--
- 6 files changed, 65 insertions(+), 54 deletions(-)
+ drivers/net/ethernet/mellanox/mlx5/core/en.h  |  2 +-
+ .../ethernet/mellanox/mlx5/core/en/xsk/tx.c   |  6 +-
+ .../mellanox/mlx5/core/en_accel/ktls_rx.c     |  8 +--
+ .../mellanox/mlx5/core/en_accel/ktls_txrx.h   |  3 +-
+ .../net/ethernet/mellanox/mlx5/core/en_main.c | 67 ++++++++++++++-----
+ .../net/ethernet/mellanox/mlx5/core/en_txrx.c |  7 +-
+ 6 files changed, 65 insertions(+), 28 deletions(-)
 
 diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en.h b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-index 07b362a4b4070..2d58d7e6f29cc 100644
+index 2d58d7e6f29cc..2be6ae7b4524f 100644
 --- a/drivers/net/ethernet/mellanox/mlx5/core/en.h
 +++ b/drivers/net/ethernet/mellanox/mlx5/core/en.h
-@@ -706,7 +706,7 @@ struct mlx5e_rq {
- 	struct mlx5e_rq_stats *stats;
- 	struct mlx5e_cq        cq;
- 	struct mlx5e_cq_decomp cqd;
--	struct hwtstamp_config *hwtstamp_config;
-+	struct kernel_hwtstamp_config *hwtstamp_config;
- 	struct mlx5_clock      *clock;
- 	struct mlx5e_icosq    *icosq;
- 	struct mlx5e_priv     *priv;
-@@ -940,7 +940,7 @@ struct mlx5e_priv {
- 	u8                         max_opened_tc;
- 	bool                       tx_ptp_opened;
- 	bool                       rx_ptp_opened;
--	struct hwtstamp_config     hwtstamp_config;
-+	struct kernel_hwtstamp_config hwtstamp_config;
- 	u16                        q_counter[MLX5_SD_MAX_GROUP_SZ];
- 	u16                        drop_rq_q_counter;
- 	struct notifier_block      events_nb;
-@@ -1061,8 +1061,11 @@ void mlx5e_self_test(struct net_device *ndev, struct ethtool_test *etest,
- 		     u64 *buf);
- void mlx5e_set_rx_mode_work(struct work_struct *work);
+@@ -783,7 +783,7 @@ struct mlx5e_channel {
+ 	struct mlx5e_xdpsq         xsksq;
  
--int mlx5e_hwtstamp_set(struct mlx5e_priv *priv, struct ifreq *ifr);
--int mlx5e_hwtstamp_get(struct mlx5e_priv *priv, struct ifreq *ifr);
-+int mlx5e_hwtstamp_set(struct mlx5e_priv *priv,
-+		       struct kernel_hwtstamp_config *config,
-+		       struct netlink_ext_ack *extack);
-+int mlx5e_hwtstamp_get(struct mlx5e_priv *priv,
-+		       struct kernel_hwtstamp_config *config);
- int mlx5e_modify_rx_cqe_compression_locked(struct mlx5e_priv *priv, bool val, bool rx_filter);
+ 	/* Async ICOSQ */
+-	struct mlx5e_icosq         async_icosq;
++	struct mlx5e_icosq        *async_icosq;
  
- int mlx5e_vlan_rx_add_vid(struct net_device *dev, __always_unused __be16 proto,
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/txrx.h b/drivers/net/ethernet/mellanox/mlx5/core/en/txrx.h
-index 6760bb0336df9..7e191e1569e82 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en/txrx.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en/txrx.h
-@@ -92,7 +92,7 @@ int mlx5e_poll_rx_cq(struct mlx5e_cq *cq, int budget);
- void mlx5e_free_rx_descs(struct mlx5e_rq *rq);
- void mlx5e_free_rx_missing_descs(struct mlx5e_rq *rq);
+ 	/* data path - accessed per napi poll */
+ 	const struct cpumask	  *aff_mask;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c
+index a7e3fe275d141..7faa9c0685696 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en/xsk/tx.c
+@@ -26,10 +26,12 @@ int mlx5e_xsk_wakeup(struct net_device *dev, u32 qid, u32 flags)
+ 		 * active and not polled by NAPI. Return 0, because the upcoming
+ 		 * activate will trigger the IRQ for us.
+ 		 */
+-		if (unlikely(!test_bit(MLX5E_SQ_STATE_ENABLED, &c->async_icosq.state)))
++		if (unlikely(!test_bit(MLX5E_SQ_STATE_ENABLED,
++				       &c->async_icosq->state)))
+ 			return 0;
  
--static inline bool mlx5e_rx_hw_stamp(struct hwtstamp_config *config)
-+static inline bool mlx5e_rx_hw_stamp(struct kernel_hwtstamp_config *config)
- {
- 	return config->rx_filter == HWTSTAMP_FILTER_ALL;
- }
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-index 6ecb533aa97c3..92721663f3a5b 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
-@@ -4739,22 +4739,23 @@ static int mlx5e_hwstamp_config_ptp_rx(struct mlx5e_priv *priv, bool ptp_rx)
- 					&new_params.ptp_rx, true);
- }
+-		if (test_and_set_bit(MLX5E_SQ_STATE_PENDING_XSK_TX, &c->async_icosq.state))
++		if (test_and_set_bit(MLX5E_SQ_STATE_PENDING_XSK_TX,
++				     &c->async_icosq->state))
+ 			return 0;
  
--int mlx5e_hwtstamp_set(struct mlx5e_priv *priv, struct ifreq *ifr)
-+int mlx5e_hwtstamp_set(struct mlx5e_priv *priv,
-+		       struct kernel_hwtstamp_config *config,
-+		       struct netlink_ext_ack *extack)
- {
--	struct hwtstamp_config config;
- 	bool rx_cqe_compress_def;
- 	bool ptp_rx;
+ 		mlx5e_trigger_napi_icosq(c);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
+index 8bc8231f521fa..5d8fe252799ec 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_rx.c
+@@ -202,7 +202,7 @@ static int post_rx_param_wqes(struct mlx5e_channel *c,
  	int err;
  
- 	if (!MLX5_CAP_GEN(priv->mdev, device_frequency_khz) ||
--	    (mlx5_clock_get_ptp_index(priv->mdev) == -1))
-+	    (mlx5_clock_get_ptp_index(priv->mdev) == -1)) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "Timestamps are not supported on this device");
- 		return -EOPNOTSUPP;
+ 	err = 0;
+-	sq = &c->async_icosq;
++	sq = c->async_icosq;
+ 	spin_lock_bh(&sq->lock);
+ 
+ 	cseg = post_static_params(sq, priv_rx);
+@@ -344,7 +344,7 @@ static void resync_handle_work(struct work_struct *work)
+ 	}
+ 
+ 	c = resync->priv->channels.c[priv_rx->rxq];
+-	sq = &c->async_icosq;
++	sq = c->async_icosq;
+ 
+ 	if (resync_post_get_progress_params(sq, priv_rx)) {
+ 		priv_rx->rq_stats->tls_resync_req_skip++;
+@@ -371,7 +371,7 @@ static void resync_handle_seq_match(struct mlx5e_ktls_offload_context_rx *priv_r
+ 	struct mlx5e_icosq *sq;
+ 	bool trigger_poll;
+ 
+-	sq = &c->async_icosq;
++	sq = c->async_icosq;
+ 	ktls_resync = sq->ktls_resync;
+ 	trigger_poll = false;
+ 
+@@ -753,7 +753,7 @@ bool mlx5e_ktls_rx_handle_resync_list(struct mlx5e_channel *c, int budget)
+ 	LIST_HEAD(local_list);
+ 	int i, j;
+ 
+-	sq = &c->async_icosq;
++	sq = c->async_icosq;
+ 
+ 	if (unlikely(!test_bit(MLX5E_SQ_STATE_ENABLED, &sq->state)))
+ 		return false;
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
+index a65dc7604d65a..b00d51dedd328 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_accel/ktls_txrx.h
+@@ -50,7 +50,8 @@ bool mlx5e_ktls_rx_handle_resync_list(struct mlx5e_channel *c, int budget);
+ static inline bool
+ mlx5e_ktls_rx_pending_resync_list(struct mlx5e_channel *c, int budget)
+ {
+-	return budget && test_bit(MLX5E_SQ_STATE_PENDING_TLS_RX_RESYNC, &c->async_icosq.state);
++	return budget && test_bit(MLX5E_SQ_STATE_PENDING_TLS_RX_RESYNC,
++				  &c->async_icosq->state);
+ }
+ 
+ static inline void
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+index 92721663f3a5b..8674799396e38 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_main.c
+@@ -2566,6 +2566,47 @@ static int mlx5e_open_rxq_rq(struct mlx5e_channel *c, struct mlx5e_params *param
+ 	return mlx5e_open_rq(params, rq_params, NULL, cpu_to_node(c->cpu), q_counter, &c->rq);
+ }
+ 
++static struct mlx5e_icosq *
++mlx5e_open_async_icosq(struct mlx5e_channel *c,
++		       struct mlx5e_params *params,
++		       struct mlx5e_channel_param *cparam,
++		       struct mlx5e_create_cq_param *ccp)
++{
++	struct dim_cq_moder icocq_moder = {0, 0};
++	struct mlx5e_icosq *async_icosq;
++	int err;
++
++	async_icosq = kvzalloc_node(sizeof(*async_icosq), GFP_KERNEL,
++				    cpu_to_node(c->cpu));
++	if (!async_icosq)
++		return ERR_PTR(-ENOMEM);
++
++	err = mlx5e_open_cq(c->mdev, icocq_moder, &cparam->async_icosq.cqp, ccp,
++			    &async_icosq->cq);
++	if (err)
++		goto err_free_async_icosq;
++
++	err = mlx5e_open_icosq(c, params, &cparam->async_icosq, async_icosq,
++			       mlx5e_async_icosq_err_cqe_work);
++	if (err)
++		goto err_close_async_icosq_cq;
++
++	return async_icosq;
++
++err_close_async_icosq_cq:
++	mlx5e_close_cq(&async_icosq->cq);
++err_free_async_icosq:
++	kvfree(async_icosq);
++	return ERR_PTR(err);
++}
++
++static void mlx5e_close_async_icosq(struct mlx5e_icosq *async_icosq)
++{
++	mlx5e_close_icosq(async_icosq);
++	mlx5e_close_cq(&async_icosq->cq);
++	kvfree(async_icosq);
++}
++
+ static int mlx5e_open_queues(struct mlx5e_channel *c,
+ 			     struct mlx5e_params *params,
+ 			     struct mlx5e_channel_param *cparam)
+@@ -2577,15 +2618,10 @@ static int mlx5e_open_queues(struct mlx5e_channel *c,
+ 
+ 	mlx5e_build_create_cq_param(&ccp, c);
+ 
+-	err = mlx5e_open_cq(c->mdev, icocq_moder, &cparam->async_icosq.cqp, &ccp,
+-			    &c->async_icosq.cq);
+-	if (err)
+-		return err;
 -
--	if (copy_from_user(&config, ifr->ifr_data, sizeof(config)))
--		return -EFAULT;
+ 	err = mlx5e_open_cq(c->mdev, icocq_moder, &cparam->icosq.cqp, &ccp,
+ 			    &c->icosq.cq);
+ 	if (err)
+-		goto err_close_async_icosq_cq;
++		return err;
+ 
+ 	err = mlx5e_open_tx_cqs(c, params, &ccp, cparam);
+ 	if (err)
+@@ -2609,10 +2645,11 @@ static int mlx5e_open_queues(struct mlx5e_channel *c,
+ 	if (err)
+ 		goto err_close_rx_cq;
+ 
+-	err = mlx5e_open_icosq(c, params, &cparam->async_icosq, &c->async_icosq,
+-			       mlx5e_async_icosq_err_cqe_work);
+-	if (err)
++	c->async_icosq = mlx5e_open_async_icosq(c, params, cparam, &ccp);
++	if (IS_ERR(c->async_icosq)) {
++		err = PTR_ERR(c->async_icosq);
+ 		goto err_close_rq_xdpsq_cq;
 +	}
  
- 	/* TX HW timestamp */
--	switch (config.tx_type) {
-+	switch (config->tx_type) {
- 	case HWTSTAMP_TX_OFF:
- 	case HWTSTAMP_TX_ON:
- 		break;
-@@ -4766,7 +4767,7 @@ int mlx5e_hwtstamp_set(struct mlx5e_priv *priv, struct ifreq *ifr)
- 	rx_cqe_compress_def = priv->channels.params.rx_cqe_compress_def;
+ 	mutex_init(&c->icosq_recovery_lock);
  
- 	/* RX HW timestamp */
--	switch (config.rx_filter) {
-+	switch (config->rx_filter) {
- 	case HWTSTAMP_FILTER_NONE:
- 		ptp_rx = false;
- 		break;
-@@ -4785,7 +4786,7 @@ int mlx5e_hwtstamp_set(struct mlx5e_priv *priv, struct ifreq *ifr)
- 	case HWTSTAMP_FILTER_PTP_V2_SYNC:
- 	case HWTSTAMP_FILTER_PTP_V2_DELAY_REQ:
- 	case HWTSTAMP_FILTER_NTP_ALL:
--		config.rx_filter = HWTSTAMP_FILTER_ALL;
-+		config->rx_filter = HWTSTAMP_FILTER_ALL;
- 		/* ptp_rx is set if both HW TS is set and CQE
- 		 * compression is set
- 		 */
-@@ -4798,47 +4799,50 @@ int mlx5e_hwtstamp_set(struct mlx5e_priv *priv, struct ifreq *ifr)
+@@ -2648,7 +2685,7 @@ static int mlx5e_open_queues(struct mlx5e_channel *c,
+ 	mlx5e_close_icosq(&c->icosq);
  
- 	if (!mlx5e_profile_feature_cap(priv->profile, PTP_RX))
- 		err = mlx5e_hwstamp_config_no_ptp_rx(priv,
--						     config.rx_filter != HWTSTAMP_FILTER_NONE);
-+						     config->rx_filter != HWTSTAMP_FILTER_NONE);
- 	else
- 		err = mlx5e_hwstamp_config_ptp_rx(priv, ptp_rx);
- 	if (err)
- 		goto err_unlock;
+ err_close_async_icosq:
+-	mlx5e_close_icosq(&c->async_icosq);
++	mlx5e_close_async_icosq(c->async_icosq);
  
--	memcpy(&priv->hwtstamp_config, &config, sizeof(config));
-+	priv->hwtstamp_config = *config;
- 	mutex_unlock(&priv->state_lock);
+ err_close_rq_xdpsq_cq:
+ 	if (c->xdp)
+@@ -2667,9 +2704,6 @@ static int mlx5e_open_queues(struct mlx5e_channel *c,
+ err_close_icosq_cq:
+ 	mlx5e_close_cq(&c->icosq.cq);
  
- 	/* might need to fix some features */
- 	netdev_update_features(priv->netdev);
- 
--	return copy_to_user(ifr->ifr_data, &config,
--			    sizeof(config)) ? -EFAULT : 0;
-+	return 0;
- err_unlock:
- 	mutex_unlock(&priv->state_lock);
+-err_close_async_icosq_cq:
+-	mlx5e_close_cq(&c->async_icosq.cq);
+-
  	return err;
  }
  
--int mlx5e_hwtstamp_get(struct mlx5e_priv *priv, struct ifreq *ifr)
-+static int mlx5e_hwtstamp_set_ndo(struct net_device *netdev,
-+				  struct kernel_hwtstamp_config *config,
-+				  struct netlink_ext_ack *extack)
- {
--	struct hwtstamp_config *cfg = &priv->hwtstamp_config;
-+	struct mlx5e_priv *priv = netdev_priv(netdev);
-+
-+	return mlx5e_hwtstamp_set(priv, config, extack);
-+}
- 
-+int mlx5e_hwtstamp_get(struct mlx5e_priv *priv,
-+		       struct kernel_hwtstamp_config *config)
-+{
- 	if (!MLX5_CAP_GEN(priv->mdev, device_frequency_khz))
- 		return -EOPNOTSUPP;
- 
--	return copy_to_user(ifr->ifr_data, cfg, sizeof(*cfg)) ? -EFAULT : 0;
-+	*config = priv->hwtstamp_config;
-+
-+	return 0;
+@@ -2683,7 +2717,7 @@ static void mlx5e_close_queues(struct mlx5e_channel *c)
+ 	mlx5e_close_sqs(c);
+ 	mlx5e_close_icosq(&c->icosq);
+ 	mutex_destroy(&c->icosq_recovery_lock);
+-	mlx5e_close_icosq(&c->async_icosq);
++	mlx5e_close_async_icosq(c->async_icosq);
+ 	if (c->xdp)
+ 		mlx5e_close_cq(&c->rq_xdpsq.cq);
+ 	mlx5e_close_cq(&c->rq.cq);
+@@ -2691,7 +2725,6 @@ static void mlx5e_close_queues(struct mlx5e_channel *c)
+ 		mlx5e_close_xdpredirect_sq(c->xdpsq);
+ 	mlx5e_close_tx_cqs(c);
+ 	mlx5e_close_cq(&c->icosq.cq);
+-	mlx5e_close_cq(&c->async_icosq.cq);
  }
  
--static int mlx5e_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
-+static int mlx5e_hwtstamp_get_ndo(struct net_device *dev,
-+				  struct kernel_hwtstamp_config *config)
- {
- 	struct mlx5e_priv *priv = netdev_priv(dev);
+ static u8 mlx5e_enumerate_lag_port(struct mlx5_core_dev *mdev, int ix)
+@@ -2856,7 +2889,7 @@ static void mlx5e_activate_channel(struct mlx5e_channel *c)
+ 	for (tc = 0; tc < c->num_tc; tc++)
+ 		mlx5e_activate_txqsq(&c->sq[tc]);
+ 	mlx5e_activate_icosq(&c->icosq);
+-	mlx5e_activate_icosq(&c->async_icosq);
++	mlx5e_activate_icosq(c->async_icosq);
  
--	switch (cmd) {
--	case SIOCSHWTSTAMP:
--		return mlx5e_hwtstamp_set(priv, ifr);
--	case SIOCGHWTSTAMP:
--		return mlx5e_hwtstamp_get(priv, ifr);
--	default:
--		return -EOPNOTSUPP;
--	}
-+	return mlx5e_hwtstamp_get(priv, config);
- }
+ 	if (test_bit(MLX5E_CHANNEL_STATE_XSK, c->state))
+ 		mlx5e_activate_xsk(c);
+@@ -2877,7 +2910,7 @@ static void mlx5e_deactivate_channel(struct mlx5e_channel *c)
+ 	else
+ 		mlx5e_deactivate_rq(&c->rq);
  
- #ifdef CONFIG_MLX5_ESWITCH
-@@ -5264,13 +5268,14 @@ const struct net_device_ops mlx5e_netdev_ops = {
- 	.ndo_set_features        = mlx5e_set_features,
- 	.ndo_fix_features        = mlx5e_fix_features,
- 	.ndo_change_mtu          = mlx5e_change_nic_mtu,
--	.ndo_eth_ioctl            = mlx5e_ioctl,
- 	.ndo_set_tx_maxrate      = mlx5e_set_tx_maxrate,
- 	.ndo_features_check      = mlx5e_features_check,
- 	.ndo_tx_timeout          = mlx5e_tx_timeout,
- 	.ndo_bpf		 = mlx5e_xdp,
- 	.ndo_xdp_xmit            = mlx5e_xdp_xmit,
- 	.ndo_xsk_wakeup          = mlx5e_xsk_wakeup,
-+	.ndo_hwtstamp_get        = mlx5e_hwtstamp_get_ndo,
-+	.ndo_hwtstamp_set        = mlx5e_hwtstamp_set_ndo,
- #ifdef CONFIG_MLX5_EN_ARFS
- 	.ndo_rx_flow_steer	 = mlx5e_rx_flow_steer,
- #endif
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.c b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.c
-index 99ff692a95893..005676a22bee4 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.c
-@@ -45,6 +45,23 @@ static int mlx5i_open(struct net_device *netdev);
- static int mlx5i_close(struct net_device *netdev);
- static int mlx5i_change_mtu(struct net_device *netdev, int new_mtu);
+-	mlx5e_deactivate_icosq(&c->async_icosq);
++	mlx5e_deactivate_icosq(c->async_icosq);
+ 	mlx5e_deactivate_icosq(&c->icosq);
+ 	for (tc = 0; tc < c->num_tc; tc++)
+ 		mlx5e_deactivate_txqsq(&c->sq[tc]);
+diff --git a/drivers/net/ethernet/mellanox/mlx5/core/en_txrx.c b/drivers/net/ethernet/mellanox/mlx5/core/en_txrx.c
+index 65758e7211747..17b671f198891 100644
+--- a/drivers/net/ethernet/mellanox/mlx5/core/en_txrx.c
++++ b/drivers/net/ethernet/mellanox/mlx5/core/en_txrx.c
+@@ -180,11 +180,12 @@ int mlx5e_napi_poll(struct napi_struct *napi, int budget)
+ 	busy |= work_done == budget;
  
-+int mlx5i_hwtstamp_set(struct net_device *dev,
-+		       struct kernel_hwtstamp_config *config,
-+		       struct netlink_ext_ack *extack)
-+{
-+	struct mlx5e_priv *epriv = mlx5i_epriv(dev);
-+
-+	return mlx5e_hwtstamp_set(epriv, config, extack);
-+}
-+
-+int mlx5i_hwtstamp_get(struct net_device *dev,
-+		       struct kernel_hwtstamp_config *config)
-+{
-+	struct mlx5e_priv *epriv = mlx5i_epriv(dev);
-+
-+	return mlx5e_hwtstamp_get(epriv, config);
-+}
-+
- static const struct net_device_ops mlx5i_netdev_ops = {
- 	.ndo_open                = mlx5i_open,
- 	.ndo_stop                = mlx5i_close,
-@@ -52,7 +69,8 @@ static const struct net_device_ops mlx5i_netdev_ops = {
- 	.ndo_init                = mlx5i_dev_init,
- 	.ndo_uninit              = mlx5i_dev_cleanup,
- 	.ndo_change_mtu          = mlx5i_change_mtu,
--	.ndo_eth_ioctl            = mlx5i_ioctl,
-+	.ndo_hwtstamp_get        = mlx5i_hwtstamp_get,
-+	.ndo_hwtstamp_set        = mlx5i_hwtstamp_set,
- };
+ 	mlx5e_poll_ico_cq(&c->icosq.cq);
+-	if (mlx5e_poll_ico_cq(&c->async_icosq.cq))
++	if (mlx5e_poll_ico_cq(&c->async_icosq->cq))
+ 		/* Don't clear the flag if nothing was polled to prevent
+ 		 * queueing more WQEs and overflowing the async ICOSQ.
+ 		 */
+-		clear_bit(MLX5E_SQ_STATE_PENDING_XSK_TX, &c->async_icosq.state);
++		clear_bit(MLX5E_SQ_STATE_PENDING_XSK_TX,
++			  &c->async_icosq->state);
  
- /* IPoIB mlx5 netdev profile */
-@@ -558,20 +576,6 @@ int mlx5i_dev_init(struct net_device *dev)
- 	return 0;
- }
+ 	/* Keep after async ICOSQ CQ poll */
+ 	if (unlikely(mlx5e_ktls_rx_pending_resync_list(c, budget)))
+@@ -236,7 +237,7 @@ int mlx5e_napi_poll(struct napi_struct *napi, int budget)
  
--int mlx5i_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
--{
--	struct mlx5e_priv *priv = mlx5i_epriv(dev);
--
--	switch (cmd) {
--	case SIOCSHWTSTAMP:
--		return mlx5e_hwtstamp_set(priv, ifr);
--	case SIOCGHWTSTAMP:
--		return mlx5e_hwtstamp_get(priv, ifr);
--	default:
--		return -EOPNOTSUPP;
--	}
--}
--
- void mlx5i_dev_cleanup(struct net_device *dev)
- {
- 	struct mlx5e_priv    *priv   = mlx5i_epriv(dev);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h
-index 944549f8c2f60..8c0039c5425e2 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib.h
-@@ -88,7 +88,11 @@ struct net_device *mlx5i_pkey_get_netdev(struct net_device *netdev, u32 qpn);
- /* Shared ndo functions */
- int mlx5i_dev_init(struct net_device *dev);
- void mlx5i_dev_cleanup(struct net_device *dev);
--int mlx5i_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd);
-+int mlx5i_hwtstamp_set(struct net_device *dev,
-+		       struct kernel_hwtstamp_config *config,
-+		       struct netlink_ext_ack *extack);
-+int mlx5i_hwtstamp_get(struct net_device *dev,
-+		       struct kernel_hwtstamp_config *config);
+ 	mlx5e_cq_arm(&rq->cq);
+ 	mlx5e_cq_arm(&c->icosq.cq);
+-	mlx5e_cq_arm(&c->async_icosq.cq);
++	mlx5e_cq_arm(&c->async_icosq->cq);
+ 	if (c->xdpsq)
+ 		mlx5e_cq_arm(&c->xdpsq->cq);
  
- /* Parent profile functions */
- int mlx5i_init(struct mlx5_core_dev *mdev, struct net_device *netdev);
-diff --git a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-index dd42633c52301..9297375bf090a 100644
---- a/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-+++ b/drivers/net/ethernet/mellanox/mlx5/core/ipoib/ipoib_vlan.c
-@@ -144,7 +144,6 @@ static int mlx5i_pkey_close(struct net_device *netdev);
- static int mlx5i_pkey_dev_init(struct net_device *dev);
- static void mlx5i_pkey_dev_cleanup(struct net_device *netdev);
- static int mlx5i_pkey_change_mtu(struct net_device *netdev, int new_mtu);
--static int mlx5i_pkey_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd);
- 
- static const struct net_device_ops mlx5i_pkey_netdev_ops = {
- 	.ndo_open                = mlx5i_pkey_open,
-@@ -153,7 +152,8 @@ static const struct net_device_ops mlx5i_pkey_netdev_ops = {
- 	.ndo_get_stats64         = mlx5i_get_stats,
- 	.ndo_uninit              = mlx5i_pkey_dev_cleanup,
- 	.ndo_change_mtu          = mlx5i_pkey_change_mtu,
--	.ndo_eth_ioctl            = mlx5i_pkey_ioctl,
-+	.ndo_hwtstamp_get        = mlx5i_hwtstamp_get,
-+	.ndo_hwtstamp_set        = mlx5i_hwtstamp_set,
- };
- 
- /* Child NDOs */
-@@ -188,11 +188,6 @@ static int mlx5i_pkey_dev_init(struct net_device *dev)
- 	return mlx5i_dev_init(dev);
- }
- 
--static int mlx5i_pkey_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
--{
--	return mlx5i_ioctl(dev, ifr, cmd);
--}
--
- static void mlx5i_pkey_dev_cleanup(struct net_device *netdev)
- {
- 	mlx5i_parent_put(netdev);
 -- 
 2.53.0
 
