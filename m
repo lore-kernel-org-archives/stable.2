@@ -1,72 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618035;
-	b=HSmvkbbHk3jAH2Yb1Sk+z6x4XUgq4tIiyyUDbnPuSrWIPAw5YmPSurD2xHhLUa/K6Zoo
-	 ZdInjrVuWTaPrBXx5+Hlx+98M0+6bD8BAo9jyYdzyoh7ab74FM27nuK/rFuOqfWs8MgS/
-	 dUOXcYCFvEyaxqoVIySmcgerUqytaoGIGapU5iuS8rVkyCMylngKyZKWGBa80UkySdt5W
-	 GBxP9x/Fr2rEnoYZ7uZf729G1y8K0sPY6vbDFkrVwGqUOdC+nQZDhaUgFzz+fHqBO5XV8
-	 FG+KsarR/Cd4pCu0/Dup/gBq2whR1JXlzfpO7IpU8Lf+ODEb4/pO2knXYfxIS1lEieQ==
+	t=1797618259;
+	b=fNrRFeEGoOrUsKdy3Mb9TTVylepr6ax7j2QSIcfHtYrwrMZ4fJ1JN09mTzrC1qzz0hFL
+	 HuXnh2zC30TWL1+H4c/Y5IxVsgY1a/9iMMxDHzBGNZWUJQKKIaB0Rzt09ekYG9Bbgt0XK
+	 BKdhGRxElQCTU65AGTwSMvURu4nUd8Wl9TlmI96Ue28njX54O12GDP0aiWCUH5yRo0geC
+	 NBt0YeaoVOgNlVzrfpvCsdf6qUkkGczmMRAxEiMPraEdOb8tLsusF68OHpeYZCXoo9n65
+	 Au10Swz+18P/H0/SQ48fHSX1WOdVUqe6vZTVzQPm/vrFAneKcIUU4Hf51P7dLEkCAMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618035;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=BpAvJOMI9YlhaqXOkhbNcixVHbEv+pPTbFvsBSK1kcQ=;
-	b=xiBIWRHG8N4vfANvRzb7eeTM/bVEUE/vs/cNSj3luC/wWTOvwCRrVrGI5v451ADDsho1
-	 vXN84FKaADQDgEYMie6unTa/1D9XsjfNwVCxI2oGCa5ZF+mCsFYlSI4l+SNGo0eq4F8vo
-	 pHLxmlxdYpDnWQfK+pHI0y1UXqrpLpGJugsJW5i8Q3tXBnQ7M2EEeWO3hSuYLSCNzifba
-	 eSgH95YER89myodKg33P7YgY+Q8AYxxpV46WD3AoGmNG9wsqxJm+v6eRhWHc46eo4xlC9
-	 Zar3IIdvmQ7TJIPUkYYwyXvgHdv6Zg36hEj9D1zg6V4/574zuJzqeaYHm6upr74kE9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618259;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=l9w9c1cSQ67AgCv7hrLW0oDEWAhR8Q6NuXspJDo1vkI=;
+	b=IQ3l0wuVfEkIylzlC2U7DHIGpry1BvPL8pPOEfTUCpmiBePebDUdrtSWYT9qWIXMJu+I
+	 jA0Lj3Chfg+sPjM9UaI9RZgjfgSUSFFgVQxNJx4rt0fuQRAeOoQX1VdCsNvc2UCs8lETN
+	 XQVjk/UCpVV+c69u4/9JvULhpZVsZTCBvx8/okjjDpdVZtckprNSKu+VvVAHmL+SN8BKz
+	 ga5ClIfy2PpepsO8NQzmH+kgClCBthi9eN+sCuyp9AcMzJlbS4DqP0FzZ/JQOwMw1Uad0
+	 o+nVA8RhiJqonMUnELpE6Csmbh95JgVcqSHxOLczQ+pONoSSevQVQzkdqlUqF5YIl8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=YWwP674T;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dpi05VHm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0646B606A32E
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:20:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0646B606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E519606A32F
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:24:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=YWwP674T
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
-	by cmsmtp with ESMTPS
-	id eaBkxjIigOOJnecZGxcmhk; Fri, 18 Dec 2026 18:20:34 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ecZFxm4Si4QrnecZFxAeJQ; Fri, 18 Dec 2026 18:20:33 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b257971
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=OUXY8nFuAAAA:8
- a=VwQbUJbxAAAA:8 a=_jlGtV7tAAAA:8 a=QBRxKm9Sv4Aa3sNtOk0A:9 a=QEXdDO2ut3YA:10
- a=cAcMbU7R10T-QSRYIcO_:22 a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=BpAvJOMI9YlhaqXOkhbNcixVHbEv+pPTbFvsBSK1kcQ=; b=YWwP674T1xpl
-	FA4SjNREfU+Ht7Lq0/xweOZNp7Fvqlrb6Wht97pgToye/PzKnXIAXcc4Qu7fQxCATH0CoakzGeRed
-	u1fBP9ixfQXcrL3OvFkjWkcsmKVKse/xaWu1jsUSqNs4lINJTeBahNyUry265z6BH79DBstvrVLsV
-	IN6cL2wcFg5x5bVTjtxtzEyE8wJjIu0bw8uNdzuLAFq5m4N81Jqycf98lpdIb3JNxIa7DJsWtfer/
-	isPWls9++4b86HUH2Afl1mHmxy1EZzyR5Kmn20fkKqtAsBG6HMPGFmb4N81YOdfMmLEySDPClJkOj
-	rvmsCG3pGnPHVTwqZNmN9w==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34516)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xecZE-00000001Nm8-3eff;
-	Fri, 18 Dec 2026 23:50:32 +0530
-Message-ID: <0dedfc7d-7112-4715-80f9-80b29d29348b@roeck-us.net>
-Date: Fri, 18 Dec 2026 10:20:31 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Dpi05VHm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D81561F008B0
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:24:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797618258;
+	bh=l9w9c1cSQ67AgCv7hrLW0oDEWAhR8Q6NuXspJDo1vkI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Dpi05VHmkLdhnnPYxQYGi+vPPchTNYUCWSrhJVmqFBvV73RH0R7XwUCgG4UOoY2ir
+	 y3ivbhsB3M5NS1i0VQkHS8+Gx62m1Zfu26hsHbY8c8kORsx8tJKsY7Q3OR2cqWxWZK
+	 AO9p1P8nDa+AO0+ul6fQt0NDgCmxiuetEt3oBCwPW5QStqpg0ccE5d01fwser59bbp
+	 93GoddLNpX299USSb1qgWh/Gvr4W2pfnF+UmT2M0WHBzTl4+mIWDsYGHHUSwkAsegW
+	 kfZowt7Hx4shN9GCwHkr/qgPmn+xX9fjUDXMWrMcdfZnA1tTxi1SZH1WjNFgrW4kAD
+	 cBeUBUxZ5co+A==
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3bd18f1513fso7916471fa.1
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 10:24:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHvkoEhwceHNC5+2/oX3jkANilwzuPpwaul+asSjDDybw2A0vMPMkcKMnqcEAzNj8yVWwYVJSY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHygpgH7+Kg9KrtDwN/qg32Q/gZgoFHcKUicfzU2Lox8LBSdR15
+	xnL48xNbEIKj2mU2Jnu46k/aWc3oyIwlIuERay2m4wk2Sd2/Iwkp/nxiwco8GkxhOQuljRrN8Ib
+	jTNsaQ5sc4onh+ZudPvsNqKQ9csQlxDs=
+X-Received: by 2002:a05:651c:993:b0:3b0:3a7e:848 with SMTP id
+ 38308e7fff4ca-3bba4a4b404mr17058781fa.4.1797618257151; Fri, 18 Dec 2026
+ 10:24:17 -0800 (PST)
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,117 +59,215 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] hwmon: (ina2xx) Fix INA234 power LSB factor
-To: "Pradhan, Sanman" <sanman.pradhan@hpe.com>
-Cc: "linux-hwmon@vger.kernel.org" <linux-hwmon@vger.kernel.org>,
- Jonas Rebmann <jre@pengutronix.de>, Ian Ray <ian.ray@gehealthcare.com>,
- Sanman Pradhan <psanman@juniper.net>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261218172425.1143791-1-sanman.pradhan@hpe.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261218172425.1143791-1-sanman.pradhan@hpe.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xecZE-00000001Nm8-3eff
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:34516
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 2
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfHOItfWPRSY/9HyYFYEklMpkACytOXxUqNNP0NvFud9iEUpuln2/AJiCvxR1nW3ruI/PSsxsiOs7FIDE8rLSxP+uzgCD4YqQiDb0xDXgUO09+flHMbPG
- K58ygIm/pQitBW7m//HZQZeg3SzX7YbZPLVqFIufYq/djlVx8zc9nBtnh/oQyxlfGFGyd1pFWq23+64etFtYSJnt7FdMArvzSUMUaUQ0G4RBoh5A9YX2hkzc
+References: <CAJZ5v0htQdbmWBXgVsNeH3urtDsirtYVXxcn8CWxysz_0B+96Q@mail.gmail.com>
+ <20261214035628.2306816-1-acaringi@redhat.com> <CAJZ5v0g5sZ9kL=k-QU2rJw6o=QM_WXE82mkopN=A0dYmOc88Gg@mail.gmail.com>
+ <CAJZ5v0iTve0_1H4geQ=OkYdqKrAHX2Z1pDmYq-Rk0e79B9mf7Q@mail.gmail.com>
+ <CAJZ5v0iF6e+3--mLy7xhfYQW0280cr+G-1EVB3BHYBBdMQeUwg@mail.gmail.com>
+ <CAJZ5v0iHf2dpEuqLMVehiXv2p6woZJ3bLsztX8RxpyZjZrL6Tg@mail.gmail.com>
+ <ayQyh-CFDAVJEjTz@black.igk.intel.com> <CAJZ5v0hqW59GNk5Dk5OtJvoA_mFzm2m3rZx87akp6y-nDrgyUg@mail.gmail.com>
+ <ayUqP3pmUdgm1eWk@black.igk.intel.com> <CAJZ5v0gXO3NEV7jKCDw7ztGrKMQnPhnMh0V=k8Q2Xi2Gz2JcaA@mail.gmail.com>
+ <ayVYHNIcaa5gXYgH@black.igk.intel.com>
+In-Reply-To: <ayVYHNIcaa5gXYgH@black.igk.intel.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Fri, 18 Dec 2026 19:24:04 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
+X-Gm-Features: Aa3M54rrAzIZq6UZsm5LVnVRLAhxExtVmrKSHG5yNCWpwFMQymu6mcGa6Q40Y3I
+Message-ID: <CAJZ5v0hfZ4w9mjSViHGLbWa4waBQ1jYBbXfDBVTAj1KcWpV5Vg@mail.gmail.com>
+Subject: Re: [REGRESSION] 6.12.119+: USB-A ports on ThinkPad T480 lose power,
+ EC.PUBS power resource left off
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Augusto Caringi <acaringi@redhat.com>, linux-acpi@vger.kernel.org, 
+	christian.poetzsch@kernkonzept.com, mika.westerberg@linux.intel.com, 
+	sashal@kernel.org, linux-pm@vger.kernel.org, linux-i2c@vger.kernel.org, 
+	stable@vger.kernel.org, regressions@lists.linux.dev, 
+	Brian Norris <briannorris@chromium.org>, Andi Shyti <andi.shyti@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 12/18/26 09:24, Pradhan, Sanman wrote:
-> From: Sanman Pradhan <psanman@juniper.net>
-> 
-> Commit eeca1114d1e2 ("hwmon: (ina2xx) Shift INA234 shunt and current
-> registers") changed shunt_div for INA234 from 400 to 25 and shifts the
-> shunt voltage and current registers right by four bits. With that,
-> current_lsb_uA, which is derived from shunt_div, is the LSB of the
-> 12-bit current value and 16 times larger than before. power_lsb_uW is
-> derived from current_lsb_uA, but power_lsb_factor was left at 32. As a
-> result, power1_input and power1_crit read 16 times too high, and a
-> value written to power1_crit programs an alert limit 16 times too low.
-> 
-> The power register is a 16-bit value and is not shifted. Per the INA234
-> datasheet (SBOS844D, section 7.1.2, equation 4) its LSB is
-> 2 x CURRENT_LSB, with CURRENT_LSB the LSB of the 12-bit current value.
-> 
-> With the example in table 7-4 of the datasheet (8 mOhm shunt,
-> calibration 2048, power register 7188), the driver currently reports
-> 1150 W instead of 71.88 W.
-> 
-> Set power_lsb_factor to 2 to fix both problems. Reading and writing
-> power1_crit both use power_lsb_uW, so no other change is needed. Shunt
-> voltage, bus voltage and current readings are not affected.
-> 
-> Fixes: eeca1114d1e2 ("hwmon: (ina2xx) Shift INA234 shunt and current registers")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Sanman Pradhan <psanman@juniper.net>
+On Fri, Dec 18, 2026 at 4:58=E2=80=AFPM Heikki Krogerus
+<heikki.krogerus@linux.intel.com> wrote:
+>
+> On Fri, Dec 18, 2026 at 02:22:39PM +0100, Rafael J. Wysocki (Intel) wrote=
+:
+> > On Fri, Dec 18, 2026 at 1:42=E2=80=AFPM Heikki Krogerus
+> > <heikki.krogerus@linux.intel.com> wrote:
+> > >
+> > > > > I only started looking at this issue, so no answers yet, but git-=
+blame
+> > > > > gives me a problematic commit beec6b0a30da ("i2c: designware: Use
+> > > > > PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()").
+> > > > >
+> > > > > I don't yet know if it has any effect to this issue, maybe not, b=
+ut it
+> > > > > changes the behaviour, and IMO should be just reverted.
+> > > >
+> > > > Indeed, reverting commit beec6b0a30da would address the observed
+> > > > symptom if I'm not mistaken, although replacing it with
+> > > >
+> > > > guard(pm_runtime_noresume)(dev->dev);
+> > > >
+> > > > would be even better.
+> > >
+> > > I agree.
+> >
+> > OK, do you want me to send a patch doing that?
+>
+> Hold on. I'm still not sure I understand everything. :)
+>
+> That hack was originally introduced in commit cd998ded5c12 ("i2c:
+> designware: Prevent runtime suspend during adapter registration"), and
+> it appears to be just an optimisation. So do we need it at all,
+> especially if it hides issues like this?
 
-For my reference:
+I'd say not necessarily if the suspend vs interrupts issue is addressed.
 
-Reviewed-by: Guenter Roeck <linux@roeck-us.net>
+It is also a questionable optimization because it may cause a
+controller that is never in use to never suspend.
 
-I'll apply the patch after the upcoming commit window closes.
+I think that commit beec6b0a30da ("i2c: designware: Use
+PM_RUNTIME_ACQUIRE()/PM_RUNTIME_ACQUIRE_ERR()") was an improvement in
+that respect, but by allowing the controller to autosuspend after
+probe it uncovered the suspend vs interrupts issue.
 
-Thanks,
-Guenter
+> > > > However, it would not address the general interrupt handler vs runt=
+ime
+> > > > suspend callback synchronization issue, which might still occur if
+> > > > events did not line up properly.
+> > >
+> > > I'm not sure I understand? The interrupts are enabled only when there
+> > > is a transfer after the PM counter has been incremented. When the
+> > > transfer completes, the interrupts are disabled, and the PM counter
+> > > should get decremented.
+> >
+> > OK, I missed that part.
+> >
+> > However, it looks like the probe leaves interrupts enabled.  Otherwise
+> > the issue at hand (dropping an interrupt on the floor after probe)
+> > would not have been observed.
+>
+> No, the driver is unconditionally masking all the interrupts in
+> probe. If the interrupt is still firing, it's because a i2c child
+> device driver has started a transfer, or it's a spurious interrupt.
 
+I think it is because an i2c child device driver has started a
+transfer, but I'm not sure what the exact sequence of events is.
+
+Suspend disables the controller AFAICS, so what happens when a
+transfer is started while it is suspended?
+
+> > > i2c_dw_xfer()
+> > >         # Increment the PM counter
+> > >         PM_RUNTIME_ACQUIRE_AUTOSUSPEND()
+> > >
+> > >         # Enable interrupts
+> > >         __i2c_dw_write_irq_mask(DW_IC_INTR_MASTER_MASK)
+> > >
+> > >                 # Process interrupts
+> > >                 i2c_dw_isr_master()
+> > >                 ...
+> > >                 i2c_dw_isr_master
+> > >                 ...
+> > >
+> > >         # Disable interrupts
+> > >         __i2c_dw_write_irq_mask(0)
+> > >
+> > >         # Done, the PM counter is decremented
+> > >
+> > > The pm_runtime_suspended() call in i2c_dw_isr_master() seems to be
+> > > there to cover shared interrupts, but I'm not sure it works like that=
+,
+> > > so that probable needs to be fixed. However, the normal flow looks
+> > > correct to me. Maybe I'm missing something?
+> >
+> > The pm_runtime_suspended() call in i2c_dw_isr_master() most likely
+> > causes an interrupt is dropped, for example in
+> >
+> > https://bugzilla-attachments.redhat.com/attachment.cgi?id=3D2165085
+> >
+> > Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
+> > "irqpoll" option)
+> >
+> > as the following messages:
+> >
+> > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3ho=
+t -> D0
+> > Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D=
+0
+> >
+> > indicate a transition of the controller to D0 and it previously went to=
+ D3hot:
+> >
+> > Dec 08 16:35:37 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D=
+3hot
+> >
+> > So it looks like an interrupt triggers more or less at resume time,
+> > but before pm_runtime_suspended() in i2c_dw_isr_master() can see the
+> > change of the runtime PM status, so IRQ_NONE is returned.
+>
+> I would like to get a confirmation that a transfer has really been
+> started when this happens. Otherwise there should be no interrupts
+> coming to the driver.
+
+Let me paste the relevant log snippet without the call trace:
+
+Dec 08 16:35:38 kernel: irq 27: nobody cared (try booting with the
+"irqpoll" option)
+
+* An unhandled interrupt has been detected.
+
+Dec 08 16:35:38 kernel: CPU: 3 UID: 0 PID: 345 Comm: (udev-worker) Not
+tainted 7.3.8-300.fc45.x86_64 #1 PREEMPT(lazy)
+Dec 08 16:35:38 kernel: Hardware name: NERPA ALOSO
+I342-14MB165202G/Default string, BIOS EM_IDL8139_S10_V0.41.3
+10/26/2024
+...
+Dec 08 16:35:38 kernel: handlers:
+Dec 08 16:35:38 kernel: [<000000004d42c873>] i2c_dw_isr
+Dec 08 16:35:38 kernel: Disabling IRQ #27
+Dec 08 16:35:38 kernel: fbcon: Taking over console
+Dec 08 16:35:38 kernel: Console: switching to colour frame buffer device 24=
+0x67
+Dec 08 16:35:38 kernel: gpio gpiochip0: Bound to ACPI device INTC1055:00
+Dec 08 16:35:38 kernel: i2c_hid_acpi: unknown parameter 'quirks' ignored
+
+* i2c_hid_acpi is loaded and triggers i2c_register_driver().
+
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state change: D3hot ->=
+ D0
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0: Power state changed to D0
+
+* The controller is powered up via ACPI.
+
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0.TPD0: Power state change: D0 =
+-> D0
+Dec 08 16:35:38 kernel: ACPI: \_SB_.PC00.I2C0.TPD0: Already in D0
+
+* The touchpad is powered up via ACPI.
+
+Dec 08 16:35:40 kernel: i2c_designware i2c_designware.0: controller timed o=
+ut
+
+* __i2c_dw_xfer_one_part() runs and fails.
+
+Dec 08 16:35:40 kernel: i2c_hid_acpi i2c-SYNA3602:00: reading report
+descriptor failed
+
+* i2c_hid_parse() fails.
+
+Now, the question is what the exact timing of the unhandled interrupt
+was.  Did it really occur before __i2c_dw_xfer_one_part()?
+
+I'm actually not sure what caused the controller to be powered up
+before powering up the touchpad.  I guess the i2c core?
+
+> If there is no transfer, then issue may not even be with the
+> pm_runtime_suspended(). The interrupt could then really be a spurious
+> interrupt.
+
+Yes, it could be, but the timing is kind of suspicious.
+
+> I think Andy should also look at this. Is it possible that the
+> interrupt is actually from the idma64?
+
+Sure.
