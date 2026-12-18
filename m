@@ -1,101 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797609255;
-	b=jSQqDV3j4vLY0cwoviyAsqVTITFpdJaEN7y985ALiGzBGd2lns0zFaTakrAs2QQ+UbnI
-	 XZuIDIaLQWozHB5aI/G7dNNnjWo/zJFMqQqVNx0fSP6zek3UhjO3rq8wFi4l0oE0EExaa
-	 Daz001XRW2FZEIg2hAYMbIJYxQLzb3Vl6Il6ninG+qe08DJvUyNBRPIJgC1n8Rja3ahSD
-	 3AJ9U5BdUSyNu6x7ApSR9u9Aj7hYk2urXN/4P5PVtN7tlMaXH+rwjfX7AsVihUg+vyWEn
-	 piNXwyID550yfusjuMpHheSIYECwWtVWCKnvwbF/Py0jcJJyq/4qw97gmA2UZP2IJlg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609255;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HzdG141pGIlCzVepJQHXBVjPuYXg7yVAVimwr7AdOXw=;
-	b=rEASVX3uvM0fBlF9S5JzzgA4VPO0dXIv7ApLoLC7CERhxD5M3xPXGMsbxebPcwg2MG4d
-	 DVHvrwbJt2ivyZ71bVWwWZqDSXqMuMRcwPPhno4FInp/4ohTgtA6rK1qku0w2iwEr1xv6
-	 ISCC8xXYMxtDLOlozyjNdyFSKbsjI/z4qRIt/LiZqTgG2HFOz2Zdh+tkGHfE5ttWPPcFo
-	 Fo+SiymyHlvV0eiiAqqMBfV0lxQQjUbC7dnO6fdQOA99ccRBzFAOV7obMz2Ca4Te8llPA
-	 wSJa/meSKDD3PNFEAEcJKOKfUTjSlfAOFwQ4KdgcFeoDUPvEUW0McnOLHKdXte/OySA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CwDn6LqH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9860B606A33B
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 15:54:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9860B606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797609377;
+	b=5TSeFT352R0k7ksNHGSHbaI+/4ps+Ri7nk5QOKke11Vm7DHfUe59bj0l4jddmwZrZ7h6
+	 NaIlSE11sou0eBlHbAFpQQxL2TSb127XKi3mRq4mBRsrqSjhP9bbZ9HG0Mygk2GV/ZglU
+	 i5RHdauYpKeqMWACYto/4EM31Sc5vphFrMkq77xGpoR13ctnIUCs5UPBioUOIvsi/2Qne
+	 Bz+/jeYqZue8i4cpD/4zSeSTv3+YP3qi/mK0pdIPms8n5CEqHI1ioTEi30QbYDpeKrA+4
+	 E29vP7Rj21kf2stV1GxYL6luksclXIk/LDgp7jhAqu7kJ8ZlHKyO484OOcy6VSm/lBw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609377;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=k+/gNTzB3SAbqNxZVVQtNxxDMymPHFwQk60k30uugQU=;
+	b=2VJo/34Ekt2vDqVY5sJhNX0DpmZ0NGlL6c8hALd0gj9ynYU921p18eE6uIbuGOKebK0W
+	 U//UQjwbBXuqG91tGtpQ9Sj52TraoSs77KgAcdYbawKLgayWvHOvIPOdmYz1BiqLmUZ6Y
+	 N+RL6iRn/QAJtkdhjzAEUpInC/HCl9HdmIqgAwVJ1KOg5aM283G46BI7jlk22OywfGcZ9
+	 azkBt1NPAcnYdEEZuCAjt67zMoEyYXlZ5OmWImEZmXxumsTJVJ3z7KsD2eH4POJez7CeA
+	 C1fsIlMf76+J1TLGbVghdWa64zmoaf8rvElJoCUuUrOVFuel+V0t2Ae7TFyAazO8yJg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VCgd8HzF;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2768F606A32F;
+	Fri, 18 Dec 2026 15:56:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2768F606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CwDn6LqH
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5605ae666fcso5881cf.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 07:54:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797609253; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WmNFsQbgr7vWkwKkcB9XH+6nGxIhHPkum9HNvt8Nr38hojv5GSFvo2R+qTLkSlnBFl
-         Zfh2mNWSEpnYvt+Dh+msTbpzqlWxQDRAVrKgw0k/i1h88aZt2i3Rkpt0rtxYEzv5Wt4m
-         ZJo9Cx9TrOffMhzi+O22XQ3qkIqs93j9Ti/iTmeOJJ0oNI+IwyKqnU8pVS/oN3GuPgjY
-         Z6NklgXoiRxOqS4Bb/3J8I4Ikno22YvxdL0ulbsSoUJFkKdGoBWtqypLles3ik7492QL
-         FLejpjZUG4dS8NYBizrBfpM0byeTI63e1gre4SOFofC1wBqqr5tvJEDKCYDjzGVZiP1h
-         DGvg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HzdG141pGIlCzVepJQHXBVjPuYXg7yVAVimwr7AdOXw=;
-        fh=HPWkogzZjCZZRy7CwPVB7VgLQhrLdx7awj73CkWnoW4=;
-        b=aVHumutUn3hdlAdnsn0Ra4F5+FW/dNhjhqyWjIcH0BDAFdnyh+9KksRWpK8D1erjFz
-         msMw5oFpCu0lZwaqSwCLI7znsf7rigTOUiAbTqgktvBJYf210AtnAghIyF21YP6LEFGh
-         K4IDNy9MPY4LR8kHwMth7nMT0LmdScBHrbRMckD5rVFFyUHLdxP/SiXDGX7xH9U74xfK
-         yfqhv9EPm2LaQKD+cPyKFCLssJ2l8/OKlWvoxdG/KTO5b9qT3LHclB7K5mcvs8MsrtPf
-         46r3b9MKuon2pVIO1W9sV5N0BvXMiAXWoe2b64FJDH6exF2Fb76IjaRb8A1dru6k8sCC
-         J7iA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797609253; x=1798214053; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HzdG141pGIlCzVepJQHXBVjPuYXg7yVAVimwr7AdOXw=;
-        b=CwDn6LqHjQJGUvAbfOQOeVqQHtwjrReuSBKFqz63xr3qJ0n/EtLd0cKcVnL+jgpKve
-         Jr0NyEP1oU1+nxftQN5YSpvjohB2eDks0fH8c/NCVjACQAuzYg4WTa4Qk4CKYCII/rAg
-         5mejwPkKkHJpUMFko3FRszF/R6h2k98pHJRTzcy2VF8os73mnajF0qo4Hrh0s7t9q8cN
-         Hli+pJIeA6lr85tWwe4WYipJe6KySIprKW8+oLyhsd96RKJBR9jnK3Bi/lvF3KgoUt+8
-         /HjQXdnCreEkBeCtlPkcJ6yFi0yu+lJNfB9yso0Ppfik3OCt1IJoecfGg3mXONtA+/TX
-         deBg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797609253; x=1798214053;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HzdG141pGIlCzVepJQHXBVjPuYXg7yVAVimwr7AdOXw=;
-        b=YMWnyUVA+qvYiwXrHdJYNxOm3hTzpiRWIAcI7BSq/9iKRhuV/9P+0+ixhDQEz/NuAR
-         5OEigMGmeDpcLvB/OTFTx0mtC4ubZqQjMouc9FSxlSDXEFvtoFdfYMsesutaI7BZWR62
-         wucYOXDnKLxz+V8N8WJkmAwKAx1T3LeyStPgU3HmxtwvP9MlXDBUfUdzvFWsbdL9z2kZ
-         LEb6cCy1uAtfewdgvWPHAstQcrvsYBsTR1TgSuqbxVCsgp7OoDnFGY0FXiww2e3FbUs6
-         Zq7KeMnzA0mos5ygeUh3yI6l4vgCf08NtI+iC7WzaxXaolPraimy4yIifuC6NujTzI8N
-         XVqg==
-X-Forwarded-Encrypted: i=1; AL+hErF/lsLpxeMoBVmge3DMvYd/+dDYMnh52vCeq7m3fMk3S8en3a/eIGA4vpLFRLKrCFjH2Xd6u9U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHsBDX+4QiuHW63uXGcm+4B0Vp8FNr54eDVIGr687EkBHzR5vIs
-	KvPRV9n31tNPUGy821S1MAIi0DbjYEWg175NKUgZ63MHkYHtXJbCQHMEOmZenNblgKO5FsjBBWh
-	8Y/rQnH1tYx7taGv4JqoeMm9CGK9Z9BILJVvcnv4D
-X-Gm-Gg: AZFdTZflPhp1MzVxwPF9EyeVJIAQ6qaFX6xdqPE3GTCh4yzP17At9+Wdh3sZhyZKx7h
-	X8E8LotsPOOJIDfcVjA30nDEpmbgN4Czy4FMIJXeN73N15pMQ9rgtAdKP+1IXkztZFkAoliGyMN
-	JTzCgkxaUZuj3og+DWIBNymJ54kOGqa6D5e2+5Zjb3DKeLNw6dkpXacn33M7R9/sZqHZsWuKTBc
-	CjWksUjfK6++VhDu7uMQFuWt4RBs2CseIy8ulvaoHfq35akR0MTUFWopPIj0gH3vOePu2KD02x6
-	FQT3TL/S1FjAOV2514rJJtVpji/8Z9BQe9NuA2WdsJEBS7j49Ff/UXWWHRhdhlk419Ngauf87ku
-	zXnznTlsOSCB5cRA+D13c145Y/60B2ORrNY535DJJk3gfxtuw3ZxVxtgxzyaukvHTsIdd5cGeAw
-	/+MUJsIyVhwEwRCs8lI9iG2I29iI3Q1dBCAW80mhjAXQx1m/B0
-X-Received: by 2002:ac8:6112:0:b0:560:27eb:fc37 with SMTP id
- d75a77b69052e-5605c34f368mr8624681cf.19.1797609252769; Fri, 18 Dec 2026
- 07:54:12 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=VCgd8HzF
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8C8071476;
+	Fri, 18 Dec 2026 07:56:13 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id ABF543F86F;
+	Fri, 18 Dec 2026 07:56:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797609376; bh=T9WnwrGlwTSoqEaRW29Gej4/Jhu4hLEhxj+L3hIF1QI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=VCgd8HzFH6g+aTEdg6LKue2onyZSo1pq4YhXR+7Eujpy/037O1ZKNJBJX3iuNjdao
+	 v8QpR2TChPbGNcdZ3zq+buudbZKTunbS+vwb8jykjBP9yDw7N11Z6rVAWpEcXIfThm
+	 SNLTdPH4ernWua3vSYAsn9Nq+dbcy7vrbnfdc4Js=
+Message-ID: <7f45c1b0-d7f4-456c-b177-a29c59f858fc@arm.com>
+Date: Fri, 18 Dec 2026 15:56:13 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -105,80 +53,116 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214062028.1840087-1-xuanqiang.luo@linux.dev> <ayU0PZXA9siWI-gE@google.com>
-In-Reply-To: <ayU0PZXA9siWI-gE@google.com>
-From: Neal Cardwell <ncardwell@google.com>
-Date: Fri, 18 Dec 2026 10:53:55 -0500
-X-Gm-Features: Aa3M54od4vREltGFHSwmmQF2wUt1RsmQ5ulfnRQQ_Tzn_xw4tZxMJ-vDa8-gzKw
-Message-ID: <CADVnQymt4qjpt+UN=aFLXwb1HHfhZkLDisFQcSkGU1XituxX_A@mail.gmail.com>
-Subject: Re: [PATCH net v2 1/2] tcp: do not queue post-FIN segments in tcp_rcv_state_process()
-To: Kuniyuki Iwashima <kuniyu@google.com>
-Cc: Xuanqiang Luo <xuanqiang.luo@linux.dev>, netdev@vger.kernel.org, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, Eric Dumazet <edumazet@kernel.org>, 
-	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>, Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] iommu: Allow hardware MSI regions on unmanaged domains
+ without an MSI cookie
+To: Jia He <justin.he@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>, iommu@lists.linux.dev
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, Kevin Tian <kevin.tian@intel.com>,
+ Nicolin Chen <nicolinc@nvidia.com>, Alex Williamson <alex@shazbot.org>,
+ kvm@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261218150624.2231800-1-justin.he@arm.com>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261218150624.2231800-1-justin.he@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 8:25=E2=80=AFAM Kuniyuki Iwashima <kuniyu@google.co=
-m> wrote:
->
-> On Mon, 14 Dec 2026 15:20:27 +0900, Xuanqiang Luo wrote:
-> > From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-> >
-> > In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already bee=
-n
-> > received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
-> > past it.
-> >
-> > tcp_rcv_state_process() currently only ignores segments with
-> > !before(seq, tp->rcv_nxt) in these states and falls through to the
-> > TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
-> >
-> >   after(end_seq - th->fin, tp->rcv_nxt)
-> >
-> > An overlapping segment with seq < tp->rcv_nxt whose payload ends at
-> > tp->rcv_nxt and carries FIN (e.g. seq =3D=3D tp->rcv_nxt - 1, 1 byte of
-> > payload and FIN, so end_seq =3D=3D tp->rcv_nxt + 1) bypasses both check=
-s.
-> > tcp_data_queue() then treats it as a partial overlap, queues it after
-> > the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
-> >
-> > Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq(=
-)
-> > non-zero after EOF and causing __tcp_close() to see unread data and sen=
-d
-> > an RST (LINUX_MIB_TCPABORTONCLOSE).
-> >
-> > Per RFC 9293 section 3.10.7.4, also ignore segments with
-> > after(end_seq, tp->rcv_nxt) in these states. Pure retransmissions
-> > (seq < tp->rcv_nxt and end_seq <=3D tp->rcv_nxt, such as retransmitted
-> > FINs) continue to fall through to TCP_FIN_WAIT1/TCP_FIN_WAIT2, where
-> > after(end_seq - th->fin, tp->rcv_nxt) is always false (given the
-> > tcp_sequence() bounds), and reach tcp_data_queue() to trigger D-SACK an=
-d
-> > an immediate ACK.
-> >
-> > Note that overlapping segments carrying new payload past tp->rcv_nxt in
-> > these three states previously fell through to the TCP_FIN_WAIT1/2 reset
-> > path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
-> > seq >=3D tp->rcv_nxt segments.
-> >
-> > Reported-by: Sashiko <sashiko-bot@kernel.org>
-> > Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
-> > Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557=
-a5260
-> > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
->
-> Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+On 18/12/2026 3:06 pm, Jia He wrote:
+> When VFIO type1 creates an unmanaged domain for a group with an
+> IOMMU_RESV_MSI region, it skips iommu_get_msi_cookie(). Writes to
+> that region bypass the IOMMU. On arm64, virtio-iommu can report the
+> ITS doorbell as IOMMU_RESV_MSI.
+> 
+> Before commit 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain"),
+> iommu_dma_prepare_msi() returned success if the domain had no sw_msi
+> callback. It now returns -EOPNOTSUPP for this domain because it has
+> no cookie. This causes its_irq_domain_alloc() to fail. For the first
+> MSI-X vector, msi_handle_pci_fail() turns the error into -ENOSPC,
+> which VFIO_DEVICE_SET_IRQS returns to userspace.
+> 
+> Installing a fault handler changes the cookie type from
+> IOMMU_COOKIE_NONE to IOMMU_COOKIE_FAULT_HANDLER without setting up
+> an MSI mapping. For either cookie type, allow the device to use the
+> doorbell address directly only if the domain is unmanaged and the
+> address falls within one of the device's IOMMU_RESV_MSI regions.
+> 
+> Fixes: 06d54f00f3f5 ("iommu: Drop sw_msi from iommu_domain")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+> I tested VFIO_TYPE1_IOMMU with one MSI-X vector on virtio-net-pci
+> in an arm64 KVM guest running v7.4-rc7. With virtio-iommu,
+> VFIO_DEVICE_SET_IRQS returned -ENOSPC before the fix and 0 after it.
+> 
+> I also checked the software MSI mapping path (IOMMU_RESV_SW_MSI)
+> with SMMUv3. VFIO_DEVICE_SET_IRQS returned 0 with the fix applied.
+> 
+>   drivers/iommu/iommu.c | 25 +++++++++++++++++++++++++
+>   1 file changed, 25 insertions(+)
+> 
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index b486b8bbd1fc..767e8fbd3c77 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
+> @@ -4223,6 +4223,25 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+>   EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_done);
+>   
+>   #if IS_ENABLED(CONFIG_IRQ_MSI_IOMMU)
+> +static bool iommu_is_hw_msi_addr(struct device *dev, phys_addr_t msi_addr)
+> +{
+> +	struct iommu_resv_region *region;
+> +	LIST_HEAD(resv_regions);
+> +	bool found = false;
+> +
+> +	iommu_get_resv_regions(dev, &resv_regions);
+> +	list_for_each_entry(region, &resv_regions, list) {
+> +		if (region->type == IOMMU_RESV_MSI &&
+> +		    msi_addr >= region->start &&
+> +		    msi_addr - region->start < region->length) {
+> +			found = true;
+> +			break;
+> +		}
+> +	}
+> +	iommu_put_resv_regions(dev, &resv_regions);
+> +	return found;
+> +}
+> +
+>   /**
+>    * iommu_dma_prepare_msi() - Map the MSI page in the IOMMU domain
+>    * @desc: MSI descriptor, will store the MSI page
+> @@ -4258,6 +4277,12 @@ int iommu_dma_prepare_msi(struct msi_desc *desc, phys_addr_t msi_addr)
+>   		case IOMMU_COOKIE_IOMMUFD:
+>   			ret = iommufd_sw_msi(group->domain, desc, msi_addr);
+>   			break;
+> +		case IOMMU_COOKIE_NONE:
+> +		case IOMMU_COOKIE_FAULT_HANDLER:
+> +			if (group->domain->type != IOMMU_DOMAIN_UNMANAGED ||
+> +			    !iommu_is_hw_msi_addr(dev, msi_addr))
+> +				ret = -EOPNOTSUPP;
+> +			break;
+>   		default:
+>   			ret = -EOPNOTSUPP;
 
-Reviewed-by: Neal Cardwell <ncardwell@google.com>
+Just remove this line. I'm not sure why it was ever added - if there's 
+no MSI cookie, that just means there's clearly nothing for us to do 
+here. That shouldn't be an error. Sure it might sometimes be the case 
+that someone forgot to set up a cookie that they do need, and now their 
+MSI will go wrong (which they should probably notice fairly quickly...), 
+but it could equally be that for whatever reason they don't need one.
 
-Also looks good to the LLM I asked to review.
+On Arm at least we're liable to start seeing more things with GIC stream 
+interfaces where they can just send an EventID payload directly to an 
+ITS without it ever being an actual memory transaction, so they don't 
+need an SMMU mapping or address swizzling but they also don't need a 
+HW_MSI IOVA reservation either since normal memory accesses don't go 
+anywhere near that path (since it's right at the source where the device 
+itself knows when it's signalling an interrupt.)
 
-Thanks!
-neal
+Thanks,
+Robin.
+
+>   			break;
+> 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+
