@@ -1,52 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797590545;
-	b=V2w9UzhCKLAAKb5tO00o8pU3rIeM1tZv1HDoyF/frYwSBR3RrZv4dPLIwsmtI8YasfbQ
-	 qgqIw0/ORdb9SqKtfkC+a3w4yEIgt9ykzjKj15cafN2EufLh7PgouEfjzDCDJl7TpbH7N
-	 VzjLpoXd3iaAaD2Vx/ad53C3T6goB/EThRXClhfsCzTQ0oChptIoaEyz5LjJee7ud+/t1
-	 2X/9S0ayA59rbBvc9GvfKGzHKjQBFGlBnk8ZtgtDL0b8z3+sMKvbYu6DQgFm1cRMNtzIR
-	 d4gfE/IdX3IUwXXE4os22A8APkAAa1gW6xqIAifBeDPoCg2e1vAGtSXwkMPunyEQklw==
+	t=1797590743;
+	b=36m/y8iP2C6eHerkyX/Fh4XJRW5IMQnl8U3qOux2Ry21g6pGN7dt9hpYbyWvhQT1oERF
+	 uKWyOxhvdOpY1fKAsQemLXLBOovh4ZnY0VYEW5UbZhCqPm1YRgBn+x88bmrCt/cpx8/E8
+	 dqzNiF6m86bFkzdcE2whmB2qfASA5Plept/gUP7IYhZooSZEdNb9I8gynSjwTlg6qrVGa
+	 uBqUqTBHOA+WiXbML0UkVB8ZKNAYPv3b7NN7iIf/K5KSgRUc+v+avzPTfD5xfIwuO3vlh
+	 KawWqWDPUvL5seM33vmwcmLw0XJNRHisH24Nc8F+R2XUn6VfFt5gG1L3tBlmzbMyCag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797590545;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=jkU9OLYVtIDVb+vmUuhS2F5SGNsG34w7RcLKc6Xh53A=;
-	b=nyvwMR5+pYB/IgYzFDyF6b4sJxGkbxRI508B5m5rcREYjMEjgSRPckGq9TtHxG4ciMV5
-	 cRcLrFTl0mBHVB80beaCklLI1nHCCbj9BUzSsAGQ7NBxUpfPqTzNeealCTR4QBTlInQfm
-	 bsCCmNTWOsEl9a+Gz90orFYKPY/luNby/K0SS8hz/B80+IGEJblRpm5CFp8vnQXP90xYx
-	 yesexZJqCP7rY4/Rhk+AjK/W0oB9EIoiuBq2iaK2jQvPossbZpo1fAdGEkh0SxrK3TTd2
-	 QpM9UYs9eWyugM+x4CGiMMg8zA5FKVhqcweGJGRndnG+rijqvY9c8tTpHrdUAlegqLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797590743;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cP8J3ZibYJd6Abfaj8vwKaFnYjxZ6pkn8dL2E6Py5Q0=;
+	b=gCKQ3Y9q9TWPNjOg+jSWHskOlF/YcQqXgvVz+YP5cheW1m+OcH05hBZdoF8UHxe9LU4G
+	 5wFvqfpeS4Y6IGVvPf/cCMwkV8XPg4jMLQJ86wy9FTl5uftW0B4zxzr9JBGZZjKcViPO2
+	 eXfEaMtKrRo1GApHWfmRZeBRXA/s+ayrXuFbUIbb+8bmGXQ6lWlTFWXSARCITp0S9xFKh
+	 /vGGlAMUvoEHhE2UTLW0tt1X6UNlXhon04sPqoEgkwgyIJMZwyzOk5vhVELtZhoV8gi4M
+	 oWDBsUsN8WtfeBG9QCad0+53pJBnMuU9l+19nEJ9Sb/rN8hgo23rijTYF0m4fKUMAkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=A3NX51G7;
-	arc=none smtp.remote-ip=95.215.58.201
-Received: from mta1.migadu.com (out-201.mta1.migadu.com [95.215.58.201])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCmR7FFG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C64606A32D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 10:42:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7C64606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 001C4606A32D;
+	Fri, 18 Dec 2026 10:45:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=A3NX51G7
-X-Envelope-To: stable@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=p/I6fw6F6EwM8Bz9kdNmPGJKMgMotuCbGW0dTJFGaZ4=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797590542; v=1; x=1798195342;
- b=A3NX51G7ECyEGPZ3aaqVVTllmNLBO8BVc71Z8om7Zde/vEP1gyStWxZofirhLiB8m+/lykUz
- hrWENajh2YzieZmenxrN7f+BruZi4Vkb5dDR66JyR918LqzZ7rmc3SmENCBcXLxk9fgsPmEkH46
- u89KsE1nCmoZ0JnzHE8Ub6FU=
-X-Envelope-To: stable@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e3be3053104b22e2;
-	Fri, 18 Dec 2026 10:42:21 +0000
-X-Mizu-Trace-ID: e3be3053104b22e2
-X-Migadu-Flow: FLOW_OUT
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCmR7FFG
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D3FD41F000DA;
+	Fri, 18 Dec 2026 10:45:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797590742;
+	bh=cP8J3ZibYJd6Abfaj8vwKaFnYjxZ6pkn8dL2E6Py5Q0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NCmR7FFGqL8bMAQkqvUfrGVvpHJ5kDSNToBcig7mKnSXMc1m7YogYRKM+xPtiOLVI
+	 cAtbNaDcoiPy4ppre61p0hJgqqp1/ok0XqbMHIsawQ5wnnNZuJyylWjmEOjYmsN0g5
+	 rfiZ1XBbvoMZXwwgspKJpugIjhRj1+DuIJlrp7FRc42bBauFLZ3DTw1l5OrN+f9y6z
+	 EY0GZpYWOG85VgVqKzGxfGrMnTPzCCaM0oczo4+Xn1Xq03+jNNbklioaTLgo8dM9g+
+	 fvRKN63ZGbgHl+5ip1YXLjLHl0Ui3mSDx8VNsGYv+GxjGJmS2/0Eo4Zbgzk+muI/0o
+	 YBhmBPilwqj2A==
+Date: Fri, 18 Dec 2026 11:45:38 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Ze Huang <ze.huang@oss.qualcomm.com>
+Cc: Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] pinctrl: pinmux: fix GPIO ownership checks in strict mode
+Message-ID: <l4utfvxb33p7wb7y5rr37tsuadu4bu4r45ggskhlbb2jq6qqye@lucybvmfg6qq>
+References: <20261216-zehuang-pinctrl-strict-gpio-ownership-v1-1-e14a4dfb3643@oss.qualcomm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,45 +56,28 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] iio: imu: inv_icm42600: select IIO_KFIFO_BUF
-From: Siratul Islam <siratul.islam@linux.dev>
-To: Batu Ada Tutkun <batuadatutkun@gmail.com>
-Cc: Jean-Baptiste Maneyrol <jean-baptiste.maneyrol@tdk.com>, 
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <20261218101759.13255-1-batuadatutkun@gmail.com>
-References: <20261218101759.13255-1-batuadatutkun@gmail.com>
-Date: Fri, 18 Dec 2026 16:42:15 +0600
-Message-Id: <179759053565.2638.8522030336002814306.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openssh-sha256; t=1797590538; l=542;
- i=siratul.islam@linux.dev; h=from:subject:message-id;
- bh=p/I6fw6F6EwM8Bz9kdNmPGJKMgMotuCbGW0dTJFGaZ4=;
- b=U1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg+/WbDJbmZCHSQKMbMrWYNr61BdGVW
- 3NQdfyhdtvQb5IAAAAGcGF0YXR0AAAAAAAAAAZzaGE1MTIAAABTAAAAC3NzaC1lZDI1NTE5AAAA
- QDMiVifcxflRF34qNlWM+HVWKflxfOPQfCssss/jf3LiQlbtqe0FEeSgwdsGKnZQQA9kWIG+uMi
- jgCqtaQBY5AQ=
-X-Developer-Key: i=siratul.islam@linux.dev; a=openssh;
- fpr=SHA256:4URYBhQs9vb0OrhRK81uLHzlUhHomCc1AVj7iJwN1OE
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216-zehuang-pinctrl-strict-gpio-ownership-v1-1-e14a4dfb3643@oss.qualcomm.com>
 
-On Fri, 18 Dec 2026 13:17:59 +0300, Batu Ada Tutkun <batuadatutkun@gmail.com> wrote:
-> The inv_icm42600 driver uses devm_iio_kfifo_buffer_setup_ext()
-> but does not select IIO_KFIFO_BUF in Kconfig. This results in
-> an undefined reference when IIO_KFIFO_BUF is disabled, or built
-> as a module while the driver is built-in.
+On Wed, Dec 16, 2026 at 12:19:45AM +0800, Ze Huang wrote:
+> A GPIO request sets gpio_owner without installing a mux setting.
+> If mux_setting is NULL, a subsequent mux request causes pin_request()
+> to set gpio_ok and skip the GPIO ownership check. Even in strict
+> mode, a UART driver can then mux the pin to TX while gpioset still
+> holds the line.
 > 
-> Select IIO_KFIFO_BUF from the shared INV_ICM42600 symbol to
-> satisfy the dependency for both I2C and SPI.
+> In strict mode, allow GPIO and mux consumers to share a pin only
+> when the mux function is a GPIO function. For GPIO requests, check
+> the existing mux setting under mux_lock. For mux requests, pass the
+> requested mux setting to pin_request() and check it instead.
 > 
-> [...]
+> Always reject duplicate GPIO requests and conflicting mux owners,
+> regardless of the mux function.
+> 
+> Fixes: 11aa02d6a9c2 ("pinctrl: allow to mark pin functions as requestable GPIOs")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ze Huang <ze.huang@oss.qualcomm.com>
+> ---
 
-Reviewed-by: Siratul Islam <siratul.islam@linux.dev>
-
--- 
-Best regards,
-Sirat
-
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
