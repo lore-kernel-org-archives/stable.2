@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617397;
-	b=kMm2Ct/f9vJtI5RlgT2kYL71n4GqvQ7zBgLqegFOVCZ6IxxEwi3tF99c7VtroWcbEUBV
-	 G1fB2fltNO83piS4sQz3yEp9NKuVs+5YYZLSYKdpEUyXT/eBLr4MSV0OgIGkeAYbcnQeJ
-	 o7GKUB0Pdt4Fc9i43jAaPXFWyLxegGKND5DGjzcMTtXA+viODMzSM9vuf5c0J35VJr4B3
-	 UwCeRI3JBd97W8NUDBfyoB5IZW3BP1k9Q9SdwB/l7X1yGriUbHxrFYJfYZ8zR+zadAwnb
-	 SqFHrhbNr1rksNDtgVVPUPMdljm6qPqOujpzTh1373DiIVl+9FL7gE8K1g/U87y9nPg==
+	t=1797617400;
+	b=46vW5Q+PVl+SrleJ8iMT1j7WwYoJtZjD1lXvNpISAbWLf71zZXKWunLJnLKpeubncdKk
+	 6emleksmwnbRi1W3OkcnfBkco6dUQLDOQjjz45fa0C7EWUBZoDKXAbteBztMVUP9iST/y
+	 uHrEHd28AYMPk03H8maVDMR4xI4Efh91JACFKcWbPMWirsNK7tUzdBjAuyvYbt5Tb+dZ1
+	 EmIdsUCNn96P1wZJ8g8w/4oOlwudA3ZsyZ4IKgTnTENBzz62dD6ubIG46l6754mOuVduT
+	 bBqq9mIE1qN9Qpo/uM+6akmMdnL0ilBzZtV53IUUk5ysMGjfsDH7Dbz5DD8IEgUTVnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617400;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=zGKD5Zi+yUZht7HpTKrNqO+llOdKgx17BH35PqGWraY=;
-	b=fv5v0WCzvc3AcBctkBrzWNXYVGzaZXuodTljVjQ/KHK+YA2SxoMEzYHx4FW5deDL+Lqq
-	 Tcqmba+iiJj9ZW+B3/xszVGmQhrjEugdZzZvj46MXlomNVdAD6YAbe+sLC28WIqqN70uo
-	 yKfbtaEDShCpUhkrutAbrDTx/VXhzLanbku3PUcNvvFKX30e1EJD2rCwFYwXLqtjf8+wI
-	 NIoGekq3KdVOvCTMyubmheBjtfl9z9W6lOMO+witAS4DJgzjKJsKjfM04wuAf6fhzmiON
-	 kvm8/wM48NdymaIqAqUj5qdNzFFrm/prx5J4klsyhRvBvL6POZ44hfu6N/6Mw1d7gcg==
+	bh=go+3+CwteY12dU4Da/1nbeyawYT8M01IA3PlguOClb0=;
+	b=vVQSMTeqYWtpUW5CKl2vrDz1v/GtcDRbj2zGsf0RF9Jy6pYHJT/k63l0B10hBEpLMyrJ
+	 2RJnAOl84nsSdgDNL0Ci04WS5wDR7djdQqXbaqwJXckhrfPZyGWYSUX9DKJ2n3hB27Fb1
+	 YQqJAK2TbjXxUTzUKIa7ubRO4WivcHjw8bfUVcp2geMETodlGRX4W4cUJ06FslUWgocob
+	 ZExzyUYJg6EGz9A9OQ3FeKywdRe43ZX66BPK7aqmMjo+z8BfJkd0AycDdTqZ5Pg2Ab0bR
+	 CgxMzHsrplK4VrmamHcXbe0GXgPjaGQxIZYekxHMsc6NqDjsKIlLzB1OttGDG5mwOIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aqs52JUX;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RI3jzmmU;
+	arc=none smtp.remote-ip=209.85.160.178
+Received: from mail-qt1-f178.google.com (mail-qt1-f178.google.com [209.85.160.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A1D606A334
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18A1D606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 838F1606A333
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:10:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 838F1606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aqs52JUX
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-930c0f9c1b1so294140885a.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 10:09:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RI3jzmmU
+Received: by mail-qt1-f178.google.com with SMTP id d75a77b69052e-5365d26ccbdso25862911cf.0
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 10:10:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797617396; x=1798222196; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797617399; x=1798222199; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zGKD5Zi+yUZht7HpTKrNqO+llOdKgx17BH35PqGWraY=;
-        b=aqs52JUX8anhyHo9c1GZuvSBZtr0kC8xFopESrQDBPA5HjMVWamz1SJbqUymimbqZx
-         FlkU2hLiFhN0rGGYoQtNfE6g+72m4WP5VURTe5iW1p938D9bpJrjqgo2VASmJSWyI1Qh
-         +EQDJIumc/Jev/TRl41Lkb7kuLfJKPEoASrumRF1tJeDzLb9SiO/LEP0FPLvW8Fnah3i
-         swzM8xGbmAlxLWEm0JCfI4kgISzclBzKtQpX+UoB0G8kYCUActlC/jJdxY2gBtOHLj5e
-         BKsGZxACl7rVqmBH+qPK+1vFRUZXa58CzgidhBfBEluibjrm3bCfA/rcAiqbFulYXIvH
-         FXlg==
+        bh=go+3+CwteY12dU4Da/1nbeyawYT8M01IA3PlguOClb0=;
+        b=RI3jzmmUeUntTHOlIupEU2+P1+oh1CsgpkF4hWX0DYgGKJu4fExT/v+KZlx7RFN8Nj
+         jYvGCUi3Ni9n5cQgQ38ph0jvFfjfCIpCXISDhRNhI15mQR0G9RrrsXZCJsmKn+jM9SLE
+         1Px1IUroMQt2FDT3ejqV3pjIiPp2txrANNnSV8goEVBZIklX40vKrIdn3G/NqZ7E45GT
+         gCdQGmFOWyD2YwisIiHQPSbtnfvULyZtGwInRqiqRXnePPxjFR7qYIIEBvtslnzvBDPr
+         dQRuqnQqHLnhl3+t3RK1vSVBf5ljXoucT/j65r0rY5/6JHE+VA9Oe5ZJoCabo7PoPHSM
+         dG2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617396; x=1798222196;
+        d=1e100.net; s=20260707; t=1797617399; x=1798222199;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zGKD5Zi+yUZht7HpTKrNqO+llOdKgx17BH35PqGWraY=;
-        b=wmAZ4GmDApSvccLXmr0cmqMkGVPZaifJqxOQPjm/CJLQs5bsP8Wj60XJVowLwi98KJ
-         WfDdnQ/6sh2Xa6cRIgmq2R/VWM5HhRfsCx8MZAAKJw4tQlzXHNnWtsoHN/VkP7v2hogQ
-         ibKUHrBrPLD+EcvAITqoUse2ZGdAYa/Ilev1jmgtVgcGweB89WBmkCdO3LKGHjN0XWfI
-         5sd3ztYJ+R5wVfL+dOkxP7tYuHNFAQVzD8RFCLpW11bkk8uJ44BSfQ1QJIS3S53lGt/s
-         PwrOZLyRubb1w2oId9jdwDuiQ8JS5AFLhYbblsrR6n9Db2wE3/SkIBGgTr8Y7VIOZ1pq
-         pZng==
-X-Forwarded-Encrypted: i=1; AL+hErFjb4MABcNyKE3AtY1K9EsJ6tivYPdF5rau0Tu0OjpQBaTyt5ziF6jw8Br3ihoLiWmVE2/D8iY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHueQUPvh4Z7lRIcjF5VZRSCPyHUTpOU3sYqbfhYHT29mFoFUPx
-	C4fEe3ywOanalDLRJEWIs57ZOqVtSUdaAexd9Ph9tylwf1PXZLMGjTKq
-X-Gm-Gg: AZFdTZdv1oV6oB+zWwYWaAk9svJgj/hqiNV2UAfg/NPf2rwWBigcj/O4EedSYK+xjeo
-	ejD7J8dHDEW2wN3bdoseHXVZruvMCC4SnbkWoaERS1An3TaLEEZw+gEj6dt22N/QkYYOi2W3kgt
-	l8xDAmMRKeC5WT4TmwoxUVhQzo9aYrWqKsX/RyNXGTz2JXDHDptoNbOZHnAxHkjN/m8bVrWnDKn
-	szmJ9kwTnSbEpsS7AjxwmQ7ZVMbfLv2zvP0oXF+at5HyofrPlZxJGhFQLvb24UNy8bBGXsjZuFQ
-	XSdp5b/IcUq+KuddnzgatqLQHevPgvmKpvuBGU8k+Q6WGB8SWFdnLDVN5ENnYv6PyHOLa026U/l
-	cgcdKrgYBtpHNBcrFWJ/Ywti5A67d0XtrlRzSlNa4/POLcZBnMyNpJiQrJhQJAF1Rg/N+y/BtKs
-	b872lFiy/GwNfSyZ3jA283pZpWhSYDHx+Mx9EsRSinmqfdPVh0vieZhR5MaaCB8i/7wkGQREDb2
-	CeQEHOWThtDL/ouYciB3IzJCP7HHiF6ie7TRpJoAy7xCsUQHFKSrYD4m/ab97zPZ0YLqMa5i0/H
-	YCY6rLzNTlAdFJg4/Pf/PTrOZjdbpc4+w90+s6u2dvPZNZGPz8h24TVgqGJcbCDu3nMufp9JAbo
-	01UvLTcu806hgjApMgvzl1cft9A==
-X-Received: by 2002:a05:620a:4447:b0:950:fc70:1b76 with SMTP id af79cd13be357-950fc701d01mr312818885a.49.1797617395845;
-        Fri, 18 Dec 2026 10:09:55 -0800 (PST)
+        bh=go+3+CwteY12dU4Da/1nbeyawYT8M01IA3PlguOClb0=;
+        b=Bf2Fmul3brPOQ+EyZ7q94XVr6yEj/qARX4IHywmy9A9vNfKATukjxCFdpRQNvKfkkJ
+         Nq5ZPeulbBiwtNPz+VOhKAsXx85A7kzYeVfu5zb7nxX32xZemVsh+24JdNDVoyBLKOHp
+         Wl3d/czHxaoOrOk1Dxpq2SCRwyWcq1B2RI95EMg+1eO+1zmf0FlBpIn0piuAIMQtpjiK
+         gfzI7SFP4sEKWkG6BKxhL0cwrF6bXgRJHr8cNdGbUyX41eyAfpjU4z5QkNA9tMudJCyV
+         1VaszDZ+BdPXHXcAHGKHkJeSjfnFU2aug6ngAq9Pc4F3c/vK4+L/XkNHp0PvGearoGjq
+         keQQ==
+X-Forwarded-Encrypted: i=1; AL+hErE4zDNkxct+2/Glixav8b/AFJqYbBspNYoW3BoC0ocS/sFWHuUpX3VlpzYLF7eBIu7IdQp8mZI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhAUPqJBJmzHRYefz1gA3nqmKLdDEc8Eda2QEvvjiFirNVPc+H
+	ilpVu/wRyWEoaKA8Xot1qfudjTCuhQMPwJpg+kAVDFUrK+SuItuaJqWS
+X-Gm-Gg: AZFdTZd1gtCdKzERrmUaegjn3JJT2B8amauySXf+w1rQ+WxiExCohREWda4vworp5/S
+	uPVxf/owUsLlRjdTt3yFVvKWCZCb9PcJuN3aziE0l01ogxkjJhQfAexdRHeBD3Fc8XVsfr1EKdw
+	GnStpnVt2lsYAE06SbaDwEIKBztClLEUGLxV7TZa9pCznfCwK1FFRNw2oz0CdBjNAS0BkXjoJo+
+	41JcQZsrAP2MIlWyq7G1iFRy/kn0p7QW5gg26akRMr0cidpF8P7W7y97er/tsLf2L34cQTcYthN
+	cx5Dt2sMOifKCxv48u5nAqgc4/hfdPTIcqhW/rN3fExEjxKnuL4nAiyTNWHn2yfhLmgKoBuGJ5X
+	HNSPuqTNEeQrw/VfDEElpaU/ZEwrk/Ax2RGNgeoi1yy+kpvtFnFND/+E535GW1x9Z7kHoclFDrd
+	W4e2rq6rr2y9cskuYjVEPuzBjNGhSq+i1Vh8BGxOEocV1Sfa4yMWvietzORUqlitfNUW8M3KXYw
+	kIBuGKX5tTVoaF0YMxv+9PYWq+ghBbA4/lr/PppOAKw4WnexzQ2MwskkwSnFrINBZMMUAqofcrg
+	N0zb+PReowBHT7NhnvBtwCJ0btgIjFVYaeajHdgr2129VtkOZJGhA/qCwsoObqP4vu7MsJay1Lx
+	EG+ggzavtYww1a+sAlKy6IatkFA==
+X-Received: by 2002:ac8:5e4d:0:b0:55d:876:8691 with SMTP id d75a77b69052e-56050865ec4mr121394021cf.4.1797617399232;
+        Fri, 18 Dec 2026 10:09:59 -0800 (PST)
 Received: from localhost ([138.197.109.108])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94e49f3b6b3sm553261685a.6.2026.12.18.10.09.54
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e0b1e4dsm74671441cf.19.2026.12.18.10.09.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:09:55 -0800 (PST)
+        Fri, 18 Dec 2026 10:09:58 -0800 (PST)
 From: Nikolai Dokutovich <ndokutovich@gmail.com>
 To: Jan Kara <jack@suse.cz>,
 	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
@@ -91,9 +91,9 @@ Cc: linux-nilfs@vger.kernel.org,
 	linux-mm@kvack.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/6] nilfs2: fix 32-bit truncation of directory page offset
-Date: Fri, 18 Dec 2026 21:09:42 +0300
-Message-ID: <20261218180946.77-3-ndokutovich@gmail.com>
+Subject: [PATCH 3/6] ext2: fix 32-bit directory page offset arithmetic
+Date: Fri, 18 Dec 2026 21:09:43 +0300
+Message-ID: <20261218180946.77-4-ndokutovich@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218180946.77-1-ndokutovich@gmail.com>
 References: <20261218180946.77-1-ndokutovich@gmail.com>
@@ -108,63 +108,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nilfs_last_byte() computes the valid byte count in a directory page as:
+ext2_last_byte() stores inode->i_size in an unsigned int and subtracts
+page_nr << PAGE_SHIFT in 32-bit arithmetic, so the byte count truncates
+at the 4 GiB boundary.  ext2_readdir() computes ctx->pos as
+(n << PAGE_SHIFT) + offset, which also truncates on 32-bit kernels for
+page indices at or above 2^(32 - PAGE_SHIFT).
 
-    u64 last_byte = inode->i_size;
+Use loff_t for the last-byte calculation with a 64-bit page offset and
+use folio_pos(folio) + offset for the readdir position.
 
-    last_byte -= page_nr << PAGE_SHIFT;
-
-On 32-bit kernels the shift is evaluated in 32-bit unsigned long and
-truncates modulo 4 GiB before subtracting from 64-bit last_byte.  This
-becomes reachable for directories of 4 GiB or larger when dir_pages() is
-fixed; fix the helper first so bisection never exposes the truncation.
-
-Cast page_nr to u64 before shifting.
-
-nilfs_check_folio() also formats (folio->index << PAGE_SHIFT) + offs in
-its error messages, which wraps for pages at or above 4 GiB on 32-bit
-kernels.  Print folio_pos(folio) + offs instead.
-
-Fixes: 985ebec4ab0a ("nilfs2: fix potential out-of-bounds memory access in nilfs_find_entry()")
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Cc: stable@vger.kernel.org
 Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 ---
- fs/nilfs2/dir.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ fs/ext2/dir.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/fs/nilfs2/dir.c b/fs/nilfs2/dir.c
-index 7686ca9228fc..ccbea092be23 100644
---- a/fs/nilfs2/dir.c
-+++ b/fs/nilfs2/dir.c
-@@ -73,7 +73,7 @@ static unsigned int nilfs_last_byte(struct inode *inode, unsigned long page_nr)
+diff --git a/fs/ext2/dir.c b/fs/ext2/dir.c
+index 5de32c221a83..7bb97035a895 100644
+--- a/fs/ext2/dir.c
++++ b/fs/ext2/dir.c
+@@ -74,9 +74,11 @@ static inline unsigned ext2_chunk_size(struct inode *inode)
+ static unsigned
+ ext2_last_byte(struct inode *inode, unsigned long page_nr)
  {
- 	u64 last_byte = inode->i_size;
+-	unsigned last_byte = inode->i_size;
++	loff_t last_byte = inode->i_size;
  
 -	last_byte -= page_nr << PAGE_SHIFT;
-+	last_byte -= (u64)page_nr << PAGE_SHIFT;
++	last_byte -= (loff_t)page_nr << PAGE_SHIFT;
++	if (last_byte <= 0)
++		return 0;
  	if (last_byte > PAGE_SIZE)
  		last_byte = PAGE_SIZE;
  	return last_byte;
-@@ -169,15 +169,15 @@ static bool nilfs_check_folio(struct folio *folio, char *kaddr)
- 	error = "disallowed inode number";
- bad_entry:
- 	nilfs_error(sb,
--		    "bad entry in directory #%llu: %s - offset=%lu, inode=%llu, rec_len=%zd, name_len=%d",
--		    dir->i_ino, error, (folio->index << PAGE_SHIFT) + offs,
-+		    "bad entry in directory #%llu: %s - offset=%llu, inode=%llu, rec_len=%zd, name_len=%d",
-+		    dir->i_ino, error, folio_pos(folio) + offs,
- 		    le64_to_cpu(p->inode), rec_len, p->name_len);
- 	goto fail;
- Eend:
- 	p = (struct nilfs_dir_entry *)(kaddr + offs);
- 	nilfs_error(sb,
--		    "entry in directory #%llu spans the page boundary offset=%lu, inode=%llu",
--		    dir->i_ino, (folio->index << PAGE_SHIFT) + offs,
-+		    "entry in directory #%llu spans the page boundary offset=%llu, inode=%llu",
-+		    dir->i_ino, folio_pos(folio) + offs,
- 		    le64_to_cpu(p->inode));
- fail:
- 	return false;
+@@ -289,7 +291,7 @@ ext2_readdir(struct file *file, struct dir_context *ctx)
+ 		if (unlikely(need_revalidate)) {
+ 			if (offset) {
+ 				offset = ext2_validate_entry(kaddr, offset, chunk_mask);
+-				ctx->pos = (n<<PAGE_SHIFT) + offset;
++				ctx->pos = folio_pos(folio) + offset;
+ 			}
+ 			*(u64 *)file->private_data = inode_query_iversion(inode);
+ 			need_revalidate = false;
 -- 
 2.43.0
 
