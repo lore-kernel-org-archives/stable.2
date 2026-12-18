@@ -1,76 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797592406;
-	b=S0AjY1hDhqfj7pIuHGsZ7voQD56eetWIVDMRacIGqvDqxVGrygWL61HDSwle5YfocmEj
-	 +gV+PdCp2Ctfe/+LIGMuGOSD/nvQOyhCPLvOBzwHEwPg55nt8L3Vn4mtAGRvTxmGpoS0z
-	 0cmdWiA4XeWL9WPO38v2e+ZW2H9U1455yFN2baf7l7JKtdMMO1lrGjBeqg+3PbTlCeV8n
-	 Q8NYsOtuNjB1QmXIWkq1Go3M1noJJu6OkQ7wWt2rBV8B7PPo4wtjB/iNQ3gic+E2Ie46C
-	 FTT1LLAEBYqtrfGPIEPBWshitaf8V68Ye8HQyNZoV+K8hbUEK1G3VzPK6tYEj1CzBqA==
+	b=ybEp+onouK1aEqNCw8zz+whCVEH3gkJ3foG9C2uDZSn6h36a1nAeXV8NLVlJNXHBn2iu
+	 WPfcPSBzt6zxhTLlulOQpwp8w+sI9H35fYbtdk3UWS/Ef9jL7Ex51lE76M655Cpng/wpZ
+	 KrO5TCLK00qk/IgBiZsB45ewRGCRd28RtYzrNCAKohwxcoBwdbjsR2Y0R+CX2e4dTnMll
+	 DjPXQPym8a7/hv8Tw1RQsUjdgZzi41LKzb/c1sJmQuEKBec4NM5tdfAqFVmnIV2CSJKow
+	 J5N3vfE2ra3o0KNGX3prn/2akI55WtT4igq9MTvaS0L2jI7j8iRJ1HlcNhlUJAbLTAA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797592406;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ai5VgWuPGDb+5YkxBEAPx5Jcvqudiq/8D+OthCQogu8=;
-	b=OUr+CMvCpkdFpMdlKqjtstnP7SM6W+M0ed55B8U9mHRCocgJDKhugwws0NlD1o/sP+sD
-	 rOGi63bl1OdSK/ZGSWueAVjCrErCTvDtRQaimGKeD6j9QG7IETdTuufx6KLUHpbCFVStg
-	 DxzB1Nwn9fb6jOdy73bFNTlkBtDXDpu+kIT57duBBnNebkKEPa4i0YM5QMdVkAFc+Wsl6
-	 HDGaTi8Y5bqyHABxGWptJ35WC5u3d46kYPsvYBdMkIDldMGpNHFu1MPMMNkPdq3JfYhly
-	 lgLZ5k3SsaC76Ff75rghKOb7wCn0/A3+PlLfa413Pkjp3EF7058HeOy+Zcz0Pnn8zug==
+	bh=ENoRSEDBpjyKEIxYEkdCXK7JV252WnDxxHMyO8xJVfQ=;
+	b=qwtDBsgYk7xc7kgjfB/Vf3y5sAxYWNn46cftipoOJJXv/joJnHsRXgX1f+WjzZ9W/EHs
+	 yReCPHuNZvjYkbr7ZFY61sCv6rHLkbl/aTvftpgahcYCej4cXSWKSg6BPPNsOUBqdwZHF
+	 SyWezvN9i4+pK0CUGkWDEjK8qxNASwve0pg4/EOL41ArwszNCP/TbuH1EPCDVE6bqZAot
+	 MaCp/YMpxOLPlHpQmmo3n2IkvjTrv593IiyudiIQbmwIdazuuaQiaJbr9QqvQSkRbhUju
+	 R64kBPY8p+PrjrjOp9IiZR0f9GavRiJ/RrdfYLmpRd32IZ5mufaNfNOU9JYS8+wHjMg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=OvKyonyY;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=E39Q8JzP;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00D13606A32F;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00B84606A32D;
 	Fri, 18 Dec 2026 11:13:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00D13606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00B84606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=OvKyonyY
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=E39Q8JzP
 Received: from pengutronix.de (p20030102af17cb00ce3a85e7338f6e9b.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:ce3a:85e7:338f:6e9b])
 	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id E4F36205AB7;
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A144E205AA0;
 	Fri, 18 Dec 2026 12:13:22 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797592403;
+	s=20260414; t=1797592402;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Ai5VgWuPGDb+5YkxBEAPx5Jcvqudiq/8D+OthCQogu8=;
-	b=OvKyonyYMSwm0tgE70VnDdhGKcysA9+YOcivuPcdq9HrKJHr9bMVWTdZM/4en++4zt+MtO
-	yj9qMREaxMgzu3a+IMU7V3R5gnKroiTxLqPBIMY+3P0UAqlllqzGtxq1egSPjqvP/ORN3t
-	BdCyYcj4mt7nsyRFTsTQI3Ah+8aBlmE2RfZTLI0mo+YzgZ88n882u7yC9g3VQ6qJqATil0
-	RPLOvgAh9rtF1wMRVkwa20EHxde9S4OAyWL6sD+Yqsl5bjaSCQeznaz+5H/7gPzfVFzqDn
-	CB+vJwwR2y6o89dCNw01JOEcNbpU99BWimeINDnhEv80syACB8Xx31qmnu02nQ==
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797592403; a=rsa-sha256;
+	bh=ENoRSEDBpjyKEIxYEkdCXK7JV252WnDxxHMyO8xJVfQ=;
+	b=E39Q8JzPa2sXyzfWh/bqcv+EcO/DacbDykPwK5I0Bc1+Shkixoek6aV+Q+E/3gAcTOOhyC
+	DxZ1a96CC9QC3nXzoQFBoIR2AghFpOhS6Y7SqozVPfNE2Z8AS4gaKycqdNy8A/NpB3SrvO
+	fNxTFxYms6MFJiA48kBRGd9lgeujPv08qP1B3YmnVtRjHph+9yKS2k83/56wU4xpOT+h6z
+	UrANsE7PY4621EyIXE5vrAX5zG5cOR4Ddsn5sH0PzXeW7GiN4F3aJG5bLRRXthsgLx8poR
+	4M2EMmoAlD0/puWMN5IFOObKQyQJ8lpkdTztdvZeWFKgJMvynwkV5lX7SnmbVA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797592402; a=rsa-sha256;
 	cv=none;
-	b=Dsdo4yr2/7uCgSbO9z70T7Nmt6GsxHNRO5JAFo+y0z77ZOEw4CZ2hR55WFUQ4j3Nm81kKi
-	t6jBCSbDamtwB4R3xTPmgm6RostQlIEXAcC2JxbXOIyhi8Ct9FJlCjWw8CB5ka7uQDBbJ7
-	NdmNNdfWe1UePjEeL4QdBTb0T51qqBiMqesl9C2R5rhXIBUCl3KZ7dwYyLqe/E9Mz0YAwU
-	HwKSTAwqSN1g+wyTXIDKKy3L0mF2eRO7jUHdb1gHiQ3k3j5LFd9FVAK1kUiUU6BBlmH1Ei
-	62P42tnhD0tXng0Tw8G5/uHvmSc8U+Aal25rSkjkroYw+wsF+kVwPGqAY4nIbQ==
+	b=f8ZuIVSX5UI7Znyi2BDhL+p8l3bP2rZD+ERpBZbesVp/3kmdZ2ta0A4XwwYMgkfLrmgJcj
+	0vKxubo89D/4tqsxh8DRBHRCCZeIwzROARV19HN64Siim/YCxR/r58V1MQ4H0jlrsFifGO
+	JqThJND6t7UST6GyeUJp1aAnon1OOmPmqqlImEOX20L0whkjYkX8c+haNZH3KGc9Pt4AXl
+	bBP4pocniInZzKn675v2vFHKEPcBcwqTbod4vz/Hg/Ne8O0FuEuIBnOgM32X0Q1RE+3kTM
+	q0q2cjRzii+iIYBkWbsEoQoKV5PBuY313H4SvVIlo/dmWSd2zFO5w36JXBZoRA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
 	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797592403;
+	s=20260414; t=1797592402;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=Ai5VgWuPGDb+5YkxBEAPx5Jcvqudiq/8D+OthCQogu8=;
-	b=fHJcKe4+cVkj4EMMT3aj+V+4EuKDAgBrHtV0NdXDlhnjzijMRMgpGj9YxpN2qFglDLagVB
-	vKnNi2LagYs4GJyXoYXST51LQq9Axybk+dUlOw9y0pH6sbVwxRB9fsqrV0++x2hgZpunA4
-	F6U8QeWt9FmjPSBrpsL6ZjYhYYrelEp7RPNx7jdqb5TMbY0YuK5byTXuBVQoe1NLlvSzUb
-	AEkue/6dmchpI0PIbOY3sjQz/oYojtbgl5tqzISWVak13fB6680GzJjhR/nA2mVwRR898n
-	vnW1wkqyKtUcVNZ0rJwcOmAnHmqca1TG+UG5+NW+NGSZsAMUT1z5pK8QBgcuBw==
+	bh=ENoRSEDBpjyKEIxYEkdCXK7JV252WnDxxHMyO8xJVfQ=;
+	b=ZICQ2K+8GWs0FihoqVhJfR2aSnVguynLsJco8s8xLR9LjPj/PtQByoeBxIF3KZtwUlDKDc
+	wV2keFlbWMshg0Dqf2U2TVALcRaDLDycItmp3n0qoTNMb7e7D5Rm2ErF7F8+fawnnmeseC
+	DCeTY2yHiw0Ll5tC3azMe6bYlnEXyZ59dcVZtqkkgfdHD/HyQb/Ax97tIXAif7dixjN0uB
+	UKIGU3H4v9yfb4ICnTzf8V6FJSvZG9O95l+oK6yGVqGRU2KtBpXEAaFOWzWa8A229WChlJ
+	1sR+b+lgPnK7Fc9fBHpt54KJpPYVuY1yOZtJX1o8gD4OhHKtsfLThaMAvq0j+g==
 From: Marc Kleine-Budde <mkl@pengutronix.de>
 To: netdev@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -79,12 +79,14 @@ Cc: davem@davemloft.net,
 	mailhol@kernel.org,
 	socketcan@hartkopp.net,
 	kernel@pengutronix.de,
-	Sureshkumar S <ssureshmsd7@gmail.com>,
+	YuanZhe Liu <25031212351@stu.xidian.edu.cn>,
 	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>,
 	Marc Kleine-Budde <mkl@pengutronix.de>
-Subject: [PATCH net-next 2/8] can: bittiming: can_calc_bittiming(): fix potential divide-by-zero
-Date: Fri, 18 Dec 2026 11:45:56 +0100
-Message-ID: <20261218111320.787409-3-mkl@pengutronix.de>
+Subject: [PATCH net-next 1/8] can: bittiming: register_candev(): reject unusable bit-timing constants
+Date: Fri, 18 Dec 2026 11:45:55 +0100
+Message-ID: <20261218111320.787409-2-mkl@pengutronix.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218111320.787409-1-mkl@pengutronix.de>
 References: <20261218111320.787409-1-mkl@pengutronix.de>
@@ -99,86 +101,189 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Sureshkumar S <ssureshmsd7@gmail.com>
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
-can_calc_bittiming() scans the possible time segment combinations and
-computes the prescaler for each of them as:
+Reject unusable bit timing constants during registration, so that a device
+or driver handing out such values fails to probe instead of taking the
+kernel down later.
 
-	brp = priv->clock.freq / (tsegall * bt->bitrate)
+can_bittiming_const_valid() is the hook register_candev() uses to verify
+the constants a driver registers. The values can_calc_bittiming() and
+can_calc_pwm() depend on are not checked.
 
-bt->bitrate is supplied by userspace via IFLA_CAN_BITTIMING and
-`tsegall * bt->bitrate` is a 32 bit multiplication, so the product wraps
-to zero as soon as bt->bitrate carries enough factors of two for the
-tsegall values walked by the loop. The division then faults:
+The gs_usb driver builds its struct can_bittiming_const and its clock
+frequency from the response of the GS_USB_BREQ_BT_CONST control request, so
+both come from the USB device. A device that reports brp_inc = 0 crashes
+the kernel with a division by zero as soon as a user with CAP_NET_ADMIN
+configures a bitrate:
 
-  Oops: divide error: 0000 [#1] SMP KASAN NOPTI
-  RIP: 0010:can_calc_bittiming+0x32e/0xcc0
+  Oops: divide error: 0000 [#1] SMP KASAN
+  RIP: 0010:can_calc_bittiming+0x3dd/0xcd0
   Call Trace:
-   can_changelink+0x8ba/0x2060
-   __rtnl_newlink+0x1013/0x18a0
-   rtnl_newlink+0x6b/0xa0
-   rtnetlink_rcv_msg+0x6f9/0xb70
-   netlink_rcv_skb+0x11f/0x350
-   netlink_unicast+0x5f5/0x860
-   netlink_sendmsg+0x70a/0xba0
+   can_get_bittiming (drivers/net/can/dev/bittiming.c:146)
+   can_changelink (drivers/net/can/dev/netlink.c:594)
+   rtnetlink_rcv_msg (net/core/rtnetlink.c:7137)
 
-This does not require an absurd bit rate. With the segment limits of a
-typical controller tsegall reaches 256, so a bit rate of 16777216 is
-already enough to wrap the product, and that value is below the 20 Mbit/s
-CAN XL data bit rate ceiling. Any CAN driver providing a bittiming_const is
-affected; reproduced on dummy_can. Triggering it needs CAP_NET_ADMIN in the
-netns owning the device.
+Controllers may read the bit timing constants via USB, check the
+minimum/maximum values and avoid divide by zero in the calculation.
 
-priv->bitrate_max cannot guard against this: can_changelink() only consults
-it after can_get_bittiming() has already returned.
+Also limit the bit time to CAN_BIT_TIME_TQ_MAX and brp_max to
+CAN_BITTIMING_CONST_BRP_MAX. This ensures that their product fits into an
+int (see can_get_relative_tdco(), can_bit_time_tqmin()). The bit times of
+the currently supported controllers stay well below these limits.
 
-Since the dividend priv->clock.freq is 32 bits wide, a divisor that exceeds
-32 bits would result in a quotient of 0, which is not a valid value for
-brp.
+can_calc_bittiming() also divides by the clock frequency, gs_usb and ucan
+take it from the device as well, so reject a zero frequency while the
+device is registered.
 
-Check whether `tsegall * bt->bitrate` exceeds the value of an unsigned int,
-and abort the calculation for this value if this is the case.
+The data bit timing builds on the nominal bit timing: CAN-FD requires
+CAN-CC, CAN XL requires CAN-FD, and the XL PWM constants require CAN XL,
+validate the constants along the chain.
 
-Fixes: 39549eef3587 ("can: CAN Network device driver and Netlink interface")
-Signed-off-by: Sureshkumar S <ssureshmsd7@gmail.com>
+Fixes: d58ac89d0d38 ("can: dev: register_candev(): ensure that bittiming const are valid")
 Cc: stable@vger.kernel.org
-Closes: https://sashiko.dev/#/bug/linux-880c95de-8fd9-4e53-8531-985d9b140f44
-Co-developed-by: Marc Kleine-Budde <mkl@pengutronix.de>
-Link: https://patch.msgid.link/20261206-bittiming-fix-conversion-v5-2-ad91d197836f@pengutronix.de
+Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+[mkl: rewrite commit message
+[mkl: check brp_max]
+[mkl: check pwm{s,l}_min against 0]
+[mkl: ensure that pwms_max + pwml_max doesn't overflow]
+Link: https://patch.msgid.link/20261206-bittiming-fix-conversion-v5-1-ad91d197836f@pengutronix.de
 Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
- drivers/net/can/dev/calc_bittiming.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ drivers/net/can/dev/dev.c | 93 +++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 89 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/can/dev/calc_bittiming.c b/drivers/net/can/dev/calc_bittiming.c
-index 42498e9d3f38..8889d55fea65 100644
---- a/drivers/net/can/dev/calc_bittiming.c
-+++ b/drivers/net/can/dev/calc_bittiming.c
-@@ -6,6 +6,7 @@
-  */
- 
- #include <linux/units.h>
+diff --git a/drivers/net/can/dev/dev.c b/drivers/net/can/dev/dev.c
+index 3207c0e08712..5c7117b23a4d 100644
+--- a/drivers/net/can/dev/dev.c
++++ b/drivers/net/can/dev/dev.c
+@@ -13,6 +13,7 @@
+ #include <linux/kernel.h>
+ #include <linux/netdevice.h>
+ #include <linux/of.h>
 +#include <linux/overflow.h>
- #include <linux/can/dev.h>
+ #include <linux/slab.h>
+ #include <linux/workqueue.h>
  
- #define CAN_CALC_MAX_ERROR 500 /* max error 5% */
-@@ -117,10 +118,15 @@ int can_calc_bittiming(const struct net_device *dev, struct can_bittiming *bt,
- 	/* tseg even = round down, odd = round up */
- 	for (tseg = (btc->tseg1_max + btc->tseg2_max) * 2 + 1;
- 	     tseg >= (btc->tseg1_min + btc->tseg2_min) * 2; tseg--) {
-+		unsigned int div;
+@@ -595,15 +596,73 @@ static int can_get_termination(struct net_device *ndev)
+ 	return 0;
+ }
+ 
++/* Upper limit for the bit time in time quanta. This limit ensures that the time interval scan in
++ * `can_calc_bittiming()` remains within bounds.
++ */
++#define CAN_BIT_TIME_TQ_MAX 1024
 +
- 		tsegall = CAN_SYNC_SEG + tseg / 2;
- 
-+		if (check_mul_overflow(tsegall, bt->bitrate, &div))
-+			continue;
++/* Upper limit for the divisor of the maximum bit rate. This limit ensures that the result of
++ * `brp * can_bit_time()` remains within the range of an int.
++ */
++#define CAN_BITTIMING_CONST_BRP_MAX 65536
 +
- 		/* Compute all possible tseg choices (tseg=tseg1+tseg2) */
--		brp = priv->clock.freq / (tsegall * bt->bitrate) + tseg % 2;
-+		brp = priv->clock.freq / div + tseg % 2;
++/* Ensure that the constants are chosen such that `brp * can_bit_time()` fits into an int. */
++static_assert((u64)CAN_BIT_TIME_TQ_MAX * CAN_BITTIMING_CONST_BRP_MAX < INT_MAX);
++
+ static bool
+ can_bittiming_const_valid(const struct can_bittiming_const *btc)
+ {
+-	if (!btc)
+-		return true;
++	u32 bit_time;
++
++	/* Controllers may read the bit timing constants via USB, check the
++	 * minimum/maximum values and avoid overflows in the calculation.
++	 */
++	if (!btc->tseg1_min || btc->tseg1_min > btc->tseg1_max)
++		return false;
++
++	if (!btc->tseg2_min || btc->tseg2_min > btc->tseg2_max)
++		return false;
++
++	if (check_add_overflow(btc->tseg1_max, btc->tseg2_max, &bit_time) ||
++	    check_add_overflow(bit_time, CAN_SYNC_SEG, &bit_time) ||
++	    bit_time > CAN_BIT_TIME_TQ_MAX)
++		return false;
  
- 		/* choose brp step which is possible in system */
- 		brp = (brp / btc->brp_inc) * btc->brp_inc;
+ 	if (!btc->sjw_max)
+ 		return false;
+ 
++	if (!btc->brp_min || btc->brp_min > btc->brp_max || !btc->brp_inc)
++		return false;
++
++	if (btc->brp_max > CAN_BITTIMING_CONST_BRP_MAX)
++		return false;
++
++	return true;
++}
++
++static bool
++can_pwm_const_valid(const struct can_pwm_const *pwm_const)
++{
++	u32 shortest_symbol, longest_symbol;
++
++	if (!pwm_const->pwms_min || pwm_const->pwms_min > pwm_const->pwms_max)
++		return false;
++
++	if (!pwm_const->pwml_min || pwm_const->pwml_min > pwm_const->pwml_max)
++		return false;
++
++	if (pwm_const->pwmo_min > pwm_const->pwmo_max)
++		return false;
++
++	/* can_calc_pwm() divides by the shortest PWM symbol. */
++	if (check_add_overflow(pwm_const->pwms_min, pwm_const->pwml_min,
++			       &shortest_symbol))
++		return false;
++
++	if (check_add_overflow(pwm_const->pwms_max, pwm_const->pwml_max,
++			       &longest_symbol))
++		return false;
++
+ 	return true;
+ }
+ 
+@@ -632,8 +691,34 @@ int register_candev(struct net_device *dev)
+ 	    (priv->bittiming_const || priv->fd.data_bittiming_const))
+ 		return -EINVAL;
+ 
+-	if (!can_bittiming_const_valid(priv->bittiming_const) ||
+-	    !can_bittiming_const_valid(priv->fd.data_bittiming_const))
++	/* Validate CAN clock and CAN-CC bittiming */
++	if (priv->bittiming_const &&
++	    (!priv->clock.freq ||
++	     !can_bittiming_const_valid(priv->bittiming_const)))
++		return -EINVAL;
++
++	/* For CAN-FD:
++	 * Ensure CAN-CC bittiming and validate CAN-FD bittiming
++	 */
++	if (priv->fd.data_bittiming_const &&
++	    (!priv->bittiming_const ||
++	     !can_bittiming_const_valid(priv->fd.data_bittiming_const)))
++		return -EINVAL;
++
++	/* For CAN XL:
++	 * Ensure CAN-FD bittiming and validate CAN XL bittiming
++	 */
++	if (priv->xl.data_bittiming_const &&
++	    (!priv->fd.data_bittiming_const ||
++	     !can_bittiming_const_valid(priv->xl.data_bittiming_const)))
++		return -EINVAL;
++
++	/* For CAN XL PWM:
++	 * Ensure CAN XL bittiming and validate CAN XL PWM constants
++	 */
++	if (priv->xl.pwm_const &&
++	    (!priv->xl.data_bittiming_const ||
++	     !can_pwm_const_valid(priv->xl.pwm_const)))
+ 		return -EINVAL;
+ 
+ 	if (!priv->termination_const) {
+
+base-commit: d3b2e59b37b1d0ac7523f8af27388cd013f86b6a
 -- 
 2.53.0
 
