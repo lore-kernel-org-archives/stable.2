@@ -1,52 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593560;
-	b=fZrAnLNeNaRyz2GMXyMd8msiNxujdBU5sS3lpIssfUC/Ltrn4SzO0CQRc/6ZgIA9vFSp
-	 4hUmNO1pCDnb6TJN+Bvc3K1PQF+s5wZUnRFY1fuE5t2UQ7z1v/vq22tORpwezqrrPiKt6
-	 Wn+RHyURgc7Nh0ypSS8fSJddCn6BhGpPlpXXIj7IlNKvOqzaH72LrsgWHtvyjsg7/ejWU
-	 Sw3fCiNZLyznUSh0ODodlTFeU9mGwKBQ5TMCMiMtCPMmxaxZ+a0HHr5oTSDr4ZcRU2iV6
-	 rsiVhApOBZXiFZkQSHxTvVGmn6oSiQULcm6LPbGBfdcVArEzyQxiUdfQXQ7vWe3fu3Q==
+	t=1797593584;
+	b=w2WPkwYl8gtTuWdmqaMKzGk5dUkbIEKtn/+3y+e+Z87phh+wIIonBB71zjK1n6QFyjzK
+	 8AKh3ARyFYNXTQTdbgVNaqslTiEcJSgEWHaL/awgs0WbOkRMT5G57Euv40Cfdwu8eqddY
+	 4EwzepzJLZuCCshNYrXycrtnpic0f11/p6ciCczoKB5ahJYuP778us7Bjl4/KqHszw1lR
+	 4lkVXDmt/Y+pirPrUXUrShTxASCVcVln0TzyJfYnp2uvio/TiknFHk9reZxedD2pUf5rR
+	 L+iYJHZp5NveB+UWKfhxsC8iWl//wmlLhx03pfT29UARheRfH34kK4nn1jA8oSfh3dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593560;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=l8062pNEeGb+FWzxXOpU4TC7NHMgIVsc1AhkMUtslPg=;
-	b=Ip8eEl9Zx+FHUJ/49mYP+lriCEWZRUUfTDNE5t5aoFGZmQOJpLkMHHyitGh69duey9di
-	 PpvrLcRwqQ6s3TqQikO3hUxethTlmwYblSx0g4YzaLDgp4/N8PAD7GUSxTyvQ9pNnVdjI
-	 lLlbDB1Tsd8FJN7+UCH+NdBDn/PAnPlxV0OaHA8BHjACEfzecIfnzwjaEANjpHQI86Rrk
-	 iomHOqMbhtyNAi+MVdKvdeFlPLZCd2IJ+/B7bTjmSLOcW3BLZwxyDl+vN5MGtb9SJoqNq
-	 jhP8TtOCNRaFjTknXitE6zupmhTzDOO/8Ng/5y1K3nqRcDPjUQrep4wL61yAaGLrcKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593584;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=0N85l5NOTrehTH9kfxDwYvSdQKcWlgE42RmZKaP7pb4=;
+	b=EWSSQzYiu0VOIc61wZwdF5ZFnmXaJg0IxqETTpoF7UShnc+ggKO+T1aIA2yZHZjzRg2h
+	 xI0eyqQSQMa+O0LFHxW7+RugdWItJ03HE+EREsLP0mKjHkW8r6LruluzHBzUhyIMzsLJn
+	 0uMiSrZYJqZohTBzj0qzZGyEt4Z2O1a0Zuc9gpZhnOHzm543ow1pnWxVoc510604vUnx/
+	 p770aaq0+OM86U9j+jdFFsOzsXNbVYujcVsfCkxXlU7b1gLGyfHyGVaZPLoA9+TE8xCz1
+	 3+3wsLkKBKzwcS1xoF7yo8MxxmN2J3cdaebRDa/tElw1CF/hAMml2pPhsOaeACSEN5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kCeNwjHb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X562lsvN;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6F61606A33C;
-	Fri, 18 Dec 2026 11:32:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 003C5606A6A3
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 11:33:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 003C5606A6A3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=kCeNwjHb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E68B1F000DE;
-	Fri, 18 Dec 2026 11:32:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797593560;
-	bh=l8062pNEeGb+FWzxXOpU4TC7NHMgIVsc1AhkMUtslPg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kCeNwjHbNohgIAO8LFKN4UKsDxWsvWffWiXGT87akVDlMG28bDEu28jGtu3uLpwgu
-	 j6k/18wc0nmxexIt6x929OWNZ4FI/cS7F8ggv053sK24i6LPhhrV5vFL9tCMIiHXj1
-	 ojaD1a52uJMFZ5E94PYkME5/QISJYfk3TO/6BGi8=
-Date: Fri, 18 Dec 2026 12:32:09 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
-Cc: Alan Stern <stern@rowland.harvard.edu>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Oliver Neukum <oneukum@suse.com>, linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v1 1/1] usb: core: sysfs: return -ERESTARTSYS when device
- lock is interrupted
-Message-ID: <2026121817-scooter-unworn-7e06@gregkh>
-References: <20261218110615.3324913-1-shivakumarmar@chromium.org>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=X562lsvN
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso409496f8f.1
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 03:33:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797593582; x=1798198382; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0N85l5NOTrehTH9kfxDwYvSdQKcWlgE42RmZKaP7pb4=;
+        b=X562lsvNuA9b/5C8UJOwZRKDLPRLZ05tXyQSOPbr4+kx9Lk2teyi6+8WnJrmzKTeEP
+         CeA5zzR+tN765MgxoQfLd6PAi3rKZddbGVBUE4ZeGd0HjKOwuNAvLOzi/7EPQ7avnyIG
+         4DDoYPw/ECjgjoU4pk46mAOHbyezKUxltvsP8v22sCxK6hYNJkcSVEsn6Zi8+vZLXWal
+         nxQ5mKd2Z8SOVHpCjVHa8hJUp8x/13ygSjZf/MV3++oZLxDTTB8NLx0lA+1Etp0OH2sN
+         qsUANfleOLkf3aoDUNqiqPLz8OT9ltRSmLGMQwy8ZetXeeZND5Ho4WXFeGl9LtKeL2Wh
+         lbSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797593582; x=1798198382;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :from:references:cc:to:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0N85l5NOTrehTH9kfxDwYvSdQKcWlgE42RmZKaP7pb4=;
+        b=S3vDPiROrOk6cFwupH2LFktyECI5zj61g+OXJsR1TabOiCTa94HnmU170w4m4tvhEh
+         nbHJuXEuO/QzA2MXzxkJrhbVuRs8X91TA9pCYsMritfPPS4rgFmCOyI5UpFsK5M6BLa0
+         gMYf8DQ8xDYaSpfTRAXgqYHb8kYwf+FAUyPB8D3MsYT0gSrK1WkauJJ5SIUYWuG3eX+2
+         yLo5uRBupblNnwvFF9r/DyUy+316XoeBidfpDeQ7sHIiYEncdUiNSCVH2zPdaLigA3jb
+         vSHXmVm/u6pd1IqMlBZzwNp5RSx7FlwjlyC6tNs43Kr7VDnt2M/SiphIsTqiVhA+DPgH
+         BWQw==
+X-Forwarded-Encrypted: i=1; AL+hErEs7tDjTZGNPvABKioan/fy6/ZcPtd3LsFVAceENsrZ2cOHsFZIfZRRxYtptOMsM1T3LmoeTMU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmCndhMK2FzfIyCCPL+jPSkOas2lnNn2eMIR1tx8AUDV7bd/s0
+	iFc19wRbNmxSjs+DqYv+WuIHnu7mNKz8OAXE2n85Ffud0Xdc2n3Gs4PeQWkeQgPoU9k=
+X-Gm-Gg: AZFdTZd5CW5ibV0OUM/EwQzDdRpwmaLbYcg//Y4XbCzss7fGUGzHVN7YFNFMewMyTCM
+	spnePaPy4Ki2cYAqraYu6mIyObe1h2cxETV410H69xrj8Ids6cz0UETRYH1mcWveNyf36aM1zQo
+	wh0+wQWh1b/HbO+CCHsSb7HroDGpadgT5BhH4PfVRjqOo6v2fbeqNQK9GONdkGekr9W6gUfnAmb
+	XLeUJi0nXRc3sYayRrMxaO1rBzAoaNUJiGP0zGL9SMbhTUjATXdzuZCkrIhRidPtSZLSabNQTAp
+	q3uHuGiYuHBaUOpQTNRqMKk1okO7jNTGL0KrbfSorJ/N1Uo2p/4Tx1X0hhQjVqZKZgmB2A3ebEA
+	5sBkln1YAU+sxlkdiz1axbyiB1RCO2iMjfIM09YOTsL8G9+vGNkH9v9FUg+AD0upZAVIDrSVpjt
+	9kOdJ+oX5m7kZamOxEO0xs7IVWvIlxrU359Rv1T4qdQx9uEK+6DIu1G4X+CtqkeO+xNu61zl3VU
+	KcQYb/di44LHKlTtu40TXeUIlCMW/ydORQGn3OM62O7udW9gNI7tvQT/6zJqNe1j4Wfshl8Y19R
+	6+Iya+1fmVSS1jAc9IyDto9qbbhLo9mUk1KzmoZOUPYlwLMn6Q064G82QCKIJw==
+X-Received: by 2002:a05:600c:3f0b:b0:4bd:87f3:b2c9 with SMTP id 5b1f17b1804b1-4bd9e0f3097mr65421115e9.3.1797593582104;
+        Fri, 18 Dec 2026 03:33:02 -0800 (PST)
+Received: from [192.168.0.167] ([109.79.27.44])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfb891csm261089145e9.3.2026.12.18.03.32.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 03:33:01 -0800 (PST)
+Message-ID: <50a39b83-ba63-4037-accc-ffea6489af2f@linaro.org>
+Date: Fri, 18 Dec 2026 11:32:53 +0000
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -56,60 +90,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218110615.3324913-1-shivakumarmar@chromium.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/3] media: iris: Use firmware reported count for
+ output buffers
+To: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>,
+ Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+ Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+ Abhinav Kumar <abhinav.kumar@linux.dev>, Bryan O'Donoghue <bod@kernel.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Vedang Nagar <quic_vnagar@quicinc.com>, Hans Verkuil <hverkuil@kernel.org>,
+ Stefan Schmidt <stefan.schmidt@linaro.org>,
+ Hans Verkuil <hverkuil+cisco@kernel.org>,
+ Deepa Guthyappa Madivalara <deepa.madivalara@oss.qualcomm.com>
+Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Shigeaki Asai <asai.6265@gmail.com>
+References: <20261218-fix_dec_seek-v4-0-e05542fc5440@oss.qualcomm.com>
+ <20261218-fix_dec_seek-v4-3-e05542fc5440@oss.qualcomm.com>
+From: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Content-Language: en-GB
+In-Reply-To: <20261218-fix_dec_seek-v4-3-e05542fc5440@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 11:06:15AM +0000, Shiva kumar Martalu Gachanti wrote:
-> USB sysfs attribute callbacks that acquire the device lock via
-> usb_lock_device_interruptible() or device_lock_interruptible()
-> currently return -EINTR when interrupted.
+On 18/12/2026 09:57, Vishnu Reddy wrote:
+> Once the firmware reports its minimum output buffer count, the driver
+> caps it at 4 for VP9 and AV1. The firmware reported count can be
+> greater than 4 after a seek. The driver then reports a lower minimum
+> output buffer count than the firmware needs, the firmware reports
+> insufficient output buffers and the seek fails.
 > 
-> When a userspace process (such as usbguard-daemon) is blocked waiting
-> for the device lock while another thread (such as hub_event()) holds
-> it, entering suspend freezes userspace and interrupts
-> mutex_lock_interruptible(). Returning -EINTR prevents the kernel from
-> restarting the syscall after resume, causing userspace to fail with
-> EINTR instead of transparently retrying on thaw.
+> Use the firmware reported minimum count without capping it.
 > 
-> Return -ERESTARTSYS so interrupted sysfs reads and writes can be
-> restarted automatically on resume (or converted to -EINTR on syscall
-> exit if an un-restarted user signal is pending).
-> 
-> Fixes: 7dd9cba5bb90f ("usb: sysfs: make locking interruptible")
-> Fixes: 4e0197fbb0ee ("usb: core: sysfs: add lock to bos_descriptors_read()")
+> Fixes: e1f5d32608ec ("media: iris: Add internal buffer calculation for HEVC and VP9 decoders")
 > Cc: stable@vger.kernel.org
-> 
-> Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
-
-Again no blank line please.
-
+> Tested-by: Shigeaki Asai <asai.6265@gmail.com>
+> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
 > ---
->  drivers/usb/core/sysfs.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/usb/core/sysfs.c b/drivers/usb/core/sysfs.c
-> index cf4ef7fccbe18..9afea42726fe0 100644
-> --- a/drivers/usb/core/sysfs.c
-> +++ b/drivers/usb/core/sysfs.c
-> @@ -33,7 +33,7 @@ static ssize_t field##_show(struct device *dev,				\
->  	udev = to_usb_device(dev);					\
->  	rc = usb_lock_device_interruptible(udev);			\
->  	if (rc < 0)							\
-> -		return -ERESTARTSYS;						\
-> +		return -ERESTARTSYS;					\
->  	actconfig = udev->actconfig;					\
->  	if (actconfig)							\
->  		rc = sysfs_emit(buf, format_string,			\
-> @@ -131,7 +131,7 @@ static ssize_t  name##_show(struct device *dev,				\
->  	udev = to_usb_device(dev);					\
->  	retval = usb_lock_device_interruptible(udev);			\
->  	if (retval < 0)							\
-> -		return -ERESTARTSYS;						\
-> +		return -ERESTARTSYS;					\
-
-This change doesn't actually do anything, are you sure you tested it?
-
-thanks,
-
-greg k-h
+Reviewed-by: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
