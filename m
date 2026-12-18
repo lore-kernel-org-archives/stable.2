@@ -1,72 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612871;
-	b=qNI6b/Q65B6G1UMwFmaIoAC/EejBxyYlsGxnL0iUf21FxRxurrEzjfwah0y8piYqgjwk
-	 /eXBQT9a5EpdKz9VLBtan8HEr1C5rT16ueFQaeBCcupaCZLvOUcKE12ql+5QP90dsjqbT
-	 T9gXXYSxXLyD9XT6ys5KYUW1ISJzAu+2ehLk7jZJTlP2KMLUDBxNugPbkKYvGTatzrD7s
-	 84LJ0D4ilNi612jdo6zX8LGOIjn5ZWC7KOlklszjA3uzJ8WOhEZ9ci7DNKPsNCoQiRFaz
-	 GSOrtwnpkTkrwyjQgYBj0EybvWzYgDIetjwpFT2WnbXe9jn0byI7Vjh7kyWfj8kEAHg==
+	t=1797613088;
+	b=lDAxT6Xa6SPOhZZx9Ow4GGNTLBYqEY6eoHBtLbjw3DC90yCpT6BChwySgTj0+D6bwH4t
+	 eOqS+cIguQ7zmllMU5hlCrS3GDFLgD7F8cig2h6SIBqhQyDgXHd2IjEBrGAlsflOsmr1z
+	 ib7f7tHU4VLnUgylymg8R/aoefcdqDnu7dVw5Tepu/aDGlZl3V2RJ0jlIMgXLORgenYwe
+	 TWMQjN1DikRWrt24Zz6HdMnEARc56vo2ziFKvLouewyWgeYd3U8EbzY2tjua2PpV8TzRk
+	 HAQGE3RxRonVOb2htj8CHT7N1owHaxnX59LGf2pZh7QTmS3uwcRsItR/iUrWZd0pMvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612871;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=cez7PCxOmwAFG1NYj4TLFraBZyASI+3kv1XYkktYOO8=;
-	b=S/dHWkR7RoSOtAm/iumptwnZxiuHvlHANA8j2DgdYvttzG2Akdb3EPvYYuUP+oGPhsOC
-	 /R7IhDscb8wsm4PhKzCLFTQqx/B6V++G8XUygkY+z2/jLrd21ETFlHJlCAmDPy6Zj9ky8
-	 h5ypGM/kDU4/IM3ISwY2j/0ZNti9t0+VrMXZNKq8fkLACDmkaYEuVZX10Rvh6FC9b97dU
-	 PpH36/oZ33tPvb1Vf3lAk/At2WZgj9fMmNqOwooXc9TmobXGsfwuhv2uLE+s1Uyu6NfRe
-	 +NJrR6yY2ZzbV8hSVH6h1fGsteyhUo3CG11XQ3RTQ3aoudksXNDzO5tNMwcuUzvrdBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797613088;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=Ly1d3oxBGxjfIpOhOlge1hSMa4ubW5C4ajYSrLpzJj8=;
+	b=nIpqTkaGOHJ8aREkRmEt6D5itTCwO7LpmDy3Mlx1P95hvfZ0LR8SBSgUxo3ezjeOuT+/
+	 UlGd4qXibD77kpuUydKFWutzhKNkfg2BAeZB5JLhBSV12CRNY0Dlb00a76x0RXwgRkPIh
+	 zKMrKkcnuaQ2Sh9kfc49B1/5g2wlhxAZZdF05GWTC0T3+pxgGAU8R6cuHoGcnR42V6/i6
+	 /+Ub+b0iIu9EXXJ1o0dZnKtbGQTX2pLEVPBPrO0zzekh7tVDedH4zvusTTfdwaFihSI4N
+	 4htjtJ3z+lCG8ikjUAPZJ/Twp21DhAcLgvst/pyRKtaxEtEJQuUFjVRN1C89P/3LA+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=d3dY5mO8;
-	arc=none smtp.remote-ip=44.202.169.35
-Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=mUPmm4Lc;
+	arc=none smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A2F9606A32D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 16:54:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A2F9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D51D606A32E
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 16:58:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D51D606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=d3dY5mO8
-Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
-	by cmsmtp with ESMTPS
-	id eZtPxATAH4vCDebDyxhKUc; Fri, 18 Dec 2026 16:54:30 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id ebDxxHNrykya2ebDxxPWk8; Fri, 18 Dec 2026 16:54:30 +0000
-X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b256546
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=MvuuwTCpAAAA:8 a=OUXY8nFuAAAA:8 a=jEtzuZW0Kq_AB1JnsUsA:9 a=QEXdDO2ut3YA:10
- a=cAcMbU7R10T-QSRYIcO_:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=cez7PCxOmwAFG1NYj4TLFraBZyASI+3kv1XYkktYOO8=; b=d3dY5mO8mXpO
-	1oEeTA6Ke5K8V5pFSC9KBhnjgEIAsnvnQuSxaWAXEYOQGpIapFvc+4ORHWZp87OWnVh7kbXur5lVS
-	T9W7sxckbnAnyozkoY6Xddgx0Vat9MMuiOTA/HhKN/OK0keFG9Uvw4l2QaG35S7PIDyQ2GSsL76Xs
-	B51XddB/prwkPE8zOMldlgyoWDdXzGqaUsUCWKksYbzKdR3+29bzmaV43YaDdcsXXfJC6HIxDtaZA
-	LUu8q30f9TxGHrnG7jxqV81keT0Mm5ckNIAKtBmf2FzNZCFibdiS0K3slhFG+kU6f49Tw9ZwJP9E5
-	V37XcVZ75SZmvYMWNeR+Aw==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:56812)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xebDx-00000000k6X-1Lgg;
-	Fri, 18 Dec 2026 22:24:29 +0530
-Message-ID: <a6cfbd99-fcba-45fd-9e96-1be8d53a00dd@roeck-us.net>
-Date: Fri, 18 Dec 2026 08:54:27 -0800
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=mUPmm4Lc
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-70059e4dab6so1132550eaf.3
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 08:58:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797613086; x=1798217886; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Ly1d3oxBGxjfIpOhOlge1hSMa4ubW5C4ajYSrLpzJj8=;
+        b=mUPmm4LcaaKqapZ368VxVg4ZmXg8CnPsdCk1D68V8Plw3McwoOr7BZF0SH/pCOrAYN
+         mFEU5NLvwNI0Gc2wknfaeJGlzypbKK4jpu+AWXug8gk9N0kHAjjgkDX76SWTdpeKOh7K
+         im+PxudXF+oSY0emAMlVpFx5ujqaqv8P+RFzhs2J2eRKoO0g+p7Z5xDgP4DR/gPlbbPj
+         FPYHNsI7UPnBOvUqqYTxPfSem8JBELPN04KjPHF2PfEEB2fPIL2LbqAI4j2j2JQMbdqq
+         S8nxq4DU2L3p3I2WFSRS3uT+LBKHq1OYq/z6A3YsZ0bPlz53mXFuynGxPMhQG8olcwHl
+         7DAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797613086; x=1798217886;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Ly1d3oxBGxjfIpOhOlge1hSMa4ubW5C4ajYSrLpzJj8=;
+        b=J/ldgm/gq28rOThP2d0WSx9qRU+QDpA+EeITeR37LF1A90f6lwO+2hP2UNlDi00mEE
+         8rJN32+O7MteMWa7e8VAR5SxTmaTH8+i28YzJlAoJ/0y2t0F0Fw8XCWZKNcly0bk3NI6
+         agJy1C2fixim879CNLSpvElqxAyaQmuoZWeXLMIWcCs2OYrnib08ZME/L+CpSPRB1zJV
+         OOjWUbvCNM1hG1ImNnB8GkO9sft42v8+7EQBKBS1DvUPyK2zr4ajuecyXzrYyCwsCTLq
+         y/Dzi5S5WOcb4hMJqnUNL9OENX2BbBa2ozVksunO9Dh7SI5GlC/ZoivTKYpLnjxj4Jjr
+         388A==
+X-Gm-Message-State: AB4q+uGAUG98o5tsBFrQilm4KW7rvNj9ByOX7O8+bngwgj6niruzZuKo
+	0LqUv4mONzSQS340N6rv+EpFsT8OaViEq+zA3kzqaES2ARx5QegUYCqzTb+1OrYaz8PxLxRiJYt
+	rbxnTcfs=
+X-Gm-Gg: AZFdTZfXayDk99WStNfVKidSgvY4aFSIkn871guZ5QmFyxeil/tWDZaLbvdJq6o/Ab5
+	gTgdCLDGewVaJQALm9dfPgFozySQj1bY9XKl9Xfcoih6ZNKQ5pp5EjA1VHY8DaTYmVmP6kdS0Pl
+	aQiY/qB5JF1rrm41oJyYQrLl/b4+/FBI7kvY77auDIOqSMjhYXs3bMh32p9mODlGwn25OxaZeZO
+	OXWRk9mSJJJHiEYsRvgdTXZSEAlNfPn5FrGd5EBk54mODYWXqKT/gABowjlSD76qJQ/oIvSM2vU
+	ju52RzylbTln9KjEQBktS9vYZdDOHZk0t6shvGjLIZMiiSspFHReUXHWeG8TPcRNlZN+uO62jgG
+	/QT7lpN6qhRq9lcL6XHBi7XE84mZY9To1cHV9b5oV98CBYqoycUdqvPfWdfxZn4O3G9O+H6i+gv
+	Ub/GW9wmczdPZz5J7J79rbb9CCW0aiUB2CZPgx8PMA4Fxv2Tc6DPbObAZx4ex5d2jJkvSmeYD7b
+	C341xYWx/qEW1OcD29HathN1An279nK47x5Qf+F7EzoUxYaSgov3t83VgwvdQdEbiXGqMiqBvgA
+	hsu/6EExDtKwqFkgl/ZKxI1rdp5h68Cyr19ir7IyaDdIFloxrQ/hui+XgyVq9h365PWYGN7zcrY
+	fv6e+GKUbXE0Yv/VG1GShhgclE1GUiDJyT1FpfQjuOCvuh9sNCOONIWW2jg==
+X-Received: by 2002:a05:6820:4de7:b0:71b:7a02:9597 with SMTP id 006d021491bc7-72a2b31e07amr1692858eaf.50.1797613086357;
+        Fri, 18 Dec 2026 08:58:06 -0800 (PST)
+Received: from r7625 ([96.43.243.2])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa146602sm11042072eaf.1.2026.12.18.08.58.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 08:58:05 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: stable@vger.kernel.org
+Cc: io-uring@vger.kernel.org,
+	gregkh@linuxfoundation.org
+Subject: [PATCH 7.3.y 0/4] io_uring fixes for 7.3-stable
+Date: Fri, 18 Dec 2026 16:58:00 +0000
+Message-ID: <20261218165804.1625064-1-axboe@kernel.dk>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -76,140 +94,72 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] hwmon: (ina2xx) Fix INA234 power LSB factor
-To: "Pradhan, Sanman" <sanman.pradhan@hpe.com>
-Cc: "linux-hwmon@vger.kernel.org" <linux-hwmon@vger.kernel.org>,
- Jonas Rebmann <jre@pengutronix.de>, Ian Ray <ian.ray@gehealthcare.com>,
- Sanman Pradhan <psanman@juniper.net>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261218160926.1140775-1-sanman.pradhan@hpe.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <20261218160926.1140775-1-sanman.pradhan@hpe.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xebDx-00000000k6X-1Lgg
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:56812
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 15
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfHwP1jXBNxvKdPqLOtfSz0tj1EAISyxEWW5XB0XBoUBhe1Ml9BrLTiRnqB87d3zF+MXbrR0yTtNcFh2f7fyyyIuQBnKAg32n+xKYv4yBaYZyx0F39h5c
- +CWOdX/+TB0WDfUbSHo7GHGiAeIxnKckqu8TIs4XvD0cgLduwPz4ICm9w67OOZlRqsrGpUDs0mYY83jOINqoV6p4YqbTW7XTole7AW3kg11cIvxdppUinEov
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Hi Greg,
 
-On 12/18/26 08:09, Pradhan, Sanman wrote:
-> From: Sanman Pradhan <psanman@juniper.net>
-> 
-> Commit eeca1114d1e2 ("hwmon: (ina2xx) Shift INA234 shunt and current
-> registers") changed shunt_div for INA234 from 400 to 25 and shifts the
-> shunt voltage and current registers right by four bits. With that,
-> current_lsb_uA, which is derived from shunt_div, is the LSB of the
-> 12-bit current value and 16 times larger than before. power_lsb_uW is
-> derived from current_lsb_uA, but power_lsb_factor was left at 32, so
-> power1_input and power1_crit read 16 times too high, and a value
-> written to power1_crit programs an alert limit 16 times too low.
-> 
-> The power register is a 16-bit value and is not shifted. Per the INA234
-> datasheet (SBOS844D, section 7.1.2, equation 4) its LSB is
-> 2 x CURRENT_LSB, with CURRENT_LSB the LSB of the 12-bit current value.
-> 
-> With the example in table 7-4 of the datasheet (8 mOhm shunt,
-> calibration 2048, power register 7188), the driver currently reports
-> 1150 W instead of 71.88 W.
-> 
-> Set power_lsb_factor to 2. Shunt voltage, bus voltage and current
-> readings are not affected.
-> 
-> Fixes: eeca1114d1e2 ("hwmon: (ina2xx) Shift INA234 shunt and current registers")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Sanman Pradhan <psanman@juniper.net>
-> ---
-> v2:
-> - Commit message: power1_crit instead of power1_max, and mention that a
->    value written to power1_crit sets an alert limit 16 times too low.
-> - Commit message: "now reports" -> "currently reports".
+Here are 4 io_uring fixes for 7.3-stable. They went to Linus in
+for-7.4/io_uring-20261021, merge commit fa899d500a0e ("Merge tag
+'for-7.4/io_uring-20261021' of
+git://git.kernel.org/pub/scm/linux/kernel/git/axboe/linux"), and are in
+v7.4-rc1. They have Fixes: tags but no stable tag, which is why they
+are missing from 7.3.y.
 
-Sorry, I seem to be missing something. Does that say "I am deliberately not
-fixing a bug / introducing a bug when writing the power1_crit limit" ?
+The series applies on top of v7.3.9 plus queue-7.3 at stable-queue
+commit 5a342d11117a. It also applies to v7.3.9 alone.
 
-Guenter
+No patch needed changes, all four are the upstream commits as they are.
 
-> - No code change.
-> 
-> v1: https://lore.kernel.org/r/20261217192055.1117785-1-sanman.pradhan@hpe.com
-> 
->   drivers/hwmon/ina2xx.c | 2 +-
->   1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/hwmon/ina2xx.c b/drivers/hwmon/ina2xx.c
-> index 3ddc87986a42..7b81f77afd1f 100644
-> --- a/drivers/hwmon/ina2xx.c
-> +++ b/drivers/hwmon/ina2xx.c
-> @@ -204,7 +204,7 @@ static const struct ina2xx_config ina2xx_config[] = {
->   		.shunt_voltage_shift = 4,
->   		.bus_voltage_shift = 4,
->   		.bus_voltage_lsb = 25600,
-> -		.power_lsb_factor = 32,
-> +		.power_lsb_factor = 2,
->   		.has_alerts = true,
->   		.has_ishunt = false,
->   		.has_power_average = false,
+The patches are independent of each other.
+
+Testing: the liburing test suite (liburing-2.16-rc1-32-g7e11ed11) was
+run in KVM guests with PROVE_LOCKING on two kernels: v7.3.9, and v7.3.9
+plus the io_uring patches in queue-7.3, these, and one more io_uring
+fix that is not in mainline yet. Both kernels time out in napi-test and
+fail buf-ring, cbpf_filter, futex, read-mshot, read-mshot-fuse,
+recv-msgall-seqpacket, recv-mshot-fair, recv-mshot-limit, ringbuf-read,
+send-zerocopy, timestamp, vec-regbuf and zcrx, all from the test
+environment or from tests for fixes that 7.3 doesn't have yet. v7.3.9
+also fails bpf-ops-link and waitid; the patched kernel passes both
+(waitid is patch 3). The patched kernel failed iowait once in the suite
+run; that test is flaky here, and in 100 runs each it failed 55 times
+on v7.3.9 and twice on the patched kernel. No WARNING, BUG, lockdep or
+KASAN report in dmesg on either kernel. io_uring/ builds without
+warnings on v7.3.9 plus queue-7.3 plus this series.
+
+CVE assessment, by the io_uring maintainer:
+
+Should get a CVE:
+  2/4 io_uring/rsrc: fix accounting for cloned buffers with huge
+      pages
+
+Should not get a CVE:
+  1/4 io_uring: check for room before posting the dummy skip CQE
+      One wasted CQ slot before a CQE overflows. Nothing is lost.
+  3/4 io_uring/waitid: return -EAGAIN for a non-blocking pidfd
+      Wrong result code for the caller's own request, 0 instead of
+      -EAGAIN. Nothing beyond that request is affected.
+  4/4 io_uring/futex: return a wait's data to the cache when it
+      fails to arm
+      Performance only: failed waits allocate from slab instead of
+      the ring's cache. Nothing leaks.
+
+Austin Schuh (1):
+  io_uring/futex: return a wait's data to the cache when it fails to arm
+
+Hui Peng (2):
+  io_uring: check for room before posting the dummy skip CQE
+  io_uring/rsrc: fix accounting for cloned buffers with huge pages
+
+Nickolai Zeldovich (1):
+  io_uring/waitid: return -EAGAIN for a non-blocking pidfd
+
+ io_uring/futex.c    |  6 +++++-
+ io_uring/io_uring.c |  3 +++
+ io_uring/rsrc.c     | 42 ++++++++++++++++++++++++++++++++----------
+ io_uring/waitid.c   |  4 ++++
+ 4 files changed, 44 insertions(+), 11 deletions(-)
+
+-- 
+2.55.0
 
