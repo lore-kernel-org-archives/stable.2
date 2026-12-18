@@ -1,94 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797612464;
-	b=u44HnH9xsUV0JgHGQpvV1BNWBAdEYRNBnCrv9iGso1Naw2sB0hPeDkXFM/HBxnhDPN4a
-	 skJg4ER2d+vg1vp19PDo/v1RSNz2A4PfsNrSwfgeIIF725jRiUZ+oseRPqhHJZQ/iRI86
-	 8Nikcs1qIkAWVAWIW4NKFg63qh9rAnFXDDqEtvXjKRGyZg5TOknFrqTm0s3XVURPK4iRu
-	 7SJgo7vmM7isX3Vx3CqFUEUIN5ZheJyg0IxpqbtRxHxG05xHgBrmWR5vFw+ugCRQnv0XP
-	 GwfGSpXwZOHAwav+CTUaF2V1wu0KzT6HjY7w0p29k5d9TF+V4aeTVFFGwzfhWG2ph+w==
+	t=1797612871;
+	b=qNI6b/Q65B6G1UMwFmaIoAC/EejBxyYlsGxnL0iUf21FxRxurrEzjfwah0y8piYqgjwk
+	 /eXBQT9a5EpdKz9VLBtan8HEr1C5rT16ueFQaeBCcupaCZLvOUcKE12ql+5QP90dsjqbT
+	 T9gXXYSxXLyD9XT6ys5KYUW1ISJzAu+2ehLk7jZJTlP2KMLUDBxNugPbkKYvGTatzrD7s
+	 84LJ0D4ilNi612jdo6zX8LGOIjn5ZWC7KOlklszjA3uzJ8WOhEZ9ci7DNKPsNCoQiRFaz
+	 GSOrtwnpkTkrwyjQgYBj0EybvWzYgDIetjwpFT2WnbXe9jn0byI7Vjh7kyWfj8kEAHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612464;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nto7UC4Us1JaN+qQRk4YlJcWodukQn1yp3THkz5PiUE=;
-	b=gfbdTdtt/LgIgOoMJR+Ug9pQkGMuRTMU2vTZBSgtgCKmY66Jg5OPwKGQn0/AH6lUqTpw
-	 jbsxSCYCaQdlqypiqkhyjtSNd43qdW2AWnIjlkv8hdS8t5afGMBnwi/9YxFf+q1z7JOXV
-	 1WauVXPa/p1OfVUCt9fVfBYAFRbEesCnW+06iomqyVVDe9llPypCR287UzjyN6T93Eohw
-	 awFzQ6dOKaRRoPsTCoAU9Gnm+P8wJ5/WOCmi/AybuQw7Fp9nixZZIW72Mx12Fr9HgCs14
-	 sIpPwvwGjJa4ss4Yu2hOEPyyf3knkjbawvRGCcMftyTovSr8+BfDFwCEhK12eNo6ymQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797612871;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=cez7PCxOmwAFG1NYj4TLFraBZyASI+3kv1XYkktYOO8=;
+	b=S/dHWkR7RoSOtAm/iumptwnZxiuHvlHANA8j2DgdYvttzG2Akdb3EPvYYuUP+oGPhsOC
+	 /R7IhDscb8wsm4PhKzCLFTQqx/B6V++G8XUygkY+z2/jLrd21ETFlHJlCAmDPy6Zj9ky8
+	 h5ypGM/kDU4/IM3ISwY2j/0ZNti9t0+VrMXZNKq8fkLACDmkaYEuVZX10Rvh6FC9b97dU
+	 PpH36/oZ33tPvb1Vf3lAk/At2WZgj9fMmNqOwooXc9TmobXGsfwuhv2uLE+s1Uyu6NfRe
+	 +NJrR6yY2ZzbV8hSVH6h1fGsteyhUo3CG11XQ3RTQ3aoudksXNDzO5tNMwcuUzvrdBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Q2CiFenk;
-	arc=none smtp.remote-ip=209.85.167.172
-Received: from mail-oi1-f172.google.com (mail-oi1-f172.google.com [209.85.167.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=d3dY5mO8;
+	arc=none smtp.remote-ip=44.202.169.35
+Received: from omta036.useast.a.cloudfilter.net (omta036.useast.a.cloudfilter.net [44.202.169.35])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C90A7606A6B7
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 16:47:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C90A7606A6B7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A2F9606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 16:54:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A2F9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Q2CiFenk
-Received: by mail-oi1-f172.google.com with SMTP id 5614622812f47-580417d2c44so1270972b6e.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 08:47:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797612459; x=1798217259; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nto7UC4Us1JaN+qQRk4YlJcWodukQn1yp3THkz5PiUE=;
-        b=Q2CiFenk25aER1i7fUIkuZtoWldHKoQtvWePLU3J7NDoR9OEw+sPYfKFv8uCi3Grou
-         21F+k3jA8vQ0yILQOP5VDUPepLLSTJBDcKTI46hmlBeFOeOpA0CSdDWUH7bOBVl87Fkk
-         MVQbLA+QVjis+UWu/gawhwrvwJRx88YX4+aZ0JlGeJhLf7w/lfhwJq7T7Tz4cvjT9DWw
-         x4AX+dp/hTsg1EYbDTGaajxM01c2sb/1shcRPdfMpCeRMnkyyKmVspxkLeO9bgftacff
-         4RsyPQLmb6NhOYY3Qn0isdPUc1QbWnTMhv4FOlJYMq5IiI3FUIlMh7SB7dWa7zHwLydq
-         cX2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797612459; x=1798217259;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nto7UC4Us1JaN+qQRk4YlJcWodukQn1yp3THkz5PiUE=;
-        b=afuM7DMxxGRabwPtZax24IhScwoLAjLhoCQJOYeT0s3WHZCsP6MiFW8zMkGTHlcTLZ
-         f5DGAG19bRnpjkJtt/6kG05SiEUlfzgSykJ0NPi9cp6o9uKIWlb/0c1wdXfi+CPrnSbZ
-         2hc9jt5bDvQIF6XKEWl6ZWuHjU255uFYqhH4PM/VYNKBbUrINHQcIrnjnkfYSxCu3AN1
-         w7MTqIfsWgO0DZL8z5c5dgKM0aKdYyQRealazoGUDPRP47wuOQLMC+gO6Gw/4+QnLkmN
-         2eWq5A+/SO1aJvQlijJT17cPuPQFBSJY9Gb7xbOce0OOsqL5sssf2nJRYuURVjMBirjy
-         dorw==
-X-Gm-Message-State: AB4q+uHI5nXy0LcUazRQUBmZkEKzXAgEaJG1ICb3T8aj/1LOKXZ4JSNi
-	Qcq7lmLU/5Le0UwibV6ERtjLMB3hf0qh6hVBowVdgPki7Q8O9KVQZ+umQk10gs/vzmOsaTNTwHT
-	4kjOGqcs=
-X-Gm-Gg: AZFdTZdvcTtrWAbmG3plZX0MouNOG4QuOPr1fVpNLQdmKRN7xoURwV69MOozyfxPhVq
-	rMStZa9IVA6KcRFpI42LiwY9c8cWxFBJIT9xvHeFXatcGKnhrMeo1I+ftl5y5lg2el8p25glWKK
-	S1c3okqbUEUvseq/GTUcoyNsV18gEUspMjdehEJoi2/V+0qB11ZWIHHm023MECJTCCLqrepbQeT
-	+seBYhg+P5NT2y5895BYsZwBc9CcOfIq/6KzVZnzwpAnCpFr3YF6cEOdzhosDF39eAdnDFrESIh
-	13HYWtHSSDSU757HA9b+SdY/HLcikA3wICbJU8qgHYzl5iA0w+MdktiUbZ7vqkQfNmkD4WlS6NC
-	9FS/xeKTsOZhLPgjVdX/6q6h/pTAkPOYwwXhmbfKQS/ygIYJZv8J97U6/V9OkmE8/1NwspnlzL3
-	caWFCEZOXSqWf7DndJdruIcsx8mPb8fPcdh4oQzEod2kwjjbc2edKKqR6useCFfZ5hh/jvxHFsL
-	Oko3uXu+40I9uhKrfe+4dLHQ/zTE5AgW58aI3mDEAf9mxCcx6w/RkvP+IyA3lHthcqjg9GwaT+X
-	9cloLEorslpzeE3g0Y6rqOsJXw+fN2FNqaW9CGMVs/GL3+fNz/6xrDIubNotiwNqb/fLhhSD7VX
-	47k0GS1Q5bFqOSQ0krzWcqgTjfspDYEyB9tzI0kqG/enwpZWx2qG+l+Uxuw==
-X-Received: by 2002:a05:6808:13c4:b0:580:506f:9702 with SMTP id 5614622812f47-582730c4188mr4892480b6e.39.1797612458632;
-        Fri, 18 Dec 2026 08:47:38 -0800 (PST)
-Received: from r7625 ([96.43.243.2])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58424b8a72bsm1122885b6e.6.2026.12.18.08.47.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 08:47:37 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: stable@vger.kernel.org
-Cc: io-uring@vger.kernel.org,
-	gregkh@linuxfoundation.org
-Subject: [PATCH 6.12.y 1/1] io_uring/waitid: return -EAGAIN for a non-blocking pidfd
-Date: Fri, 18 Dec 2026 16:47:34 +0000
-Message-ID: <20261218164734.4152225-2-axboe@kernel.dk>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261218164734.4152225-1-axboe@kernel.dk>
-References: <20261218164734.4152225-1-axboe@kernel.dk>
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=d3dY5mO8
+Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
+	by cmsmtp with ESMTPS
+	id eZtPxATAH4vCDebDyxhKUc; Fri, 18 Dec 2026 16:54:30 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ebDxxHNrykya2ebDxxPWk8; Fri, 18 Dec 2026 16:54:30 +0000
+X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b256546
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
+ a=MvuuwTCpAAAA:8 a=OUXY8nFuAAAA:8 a=jEtzuZW0Kq_AB1JnsUsA:9 a=QEXdDO2ut3YA:10
+ a=cAcMbU7R10T-QSRYIcO_:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=cez7PCxOmwAFG1NYj4TLFraBZyASI+3kv1XYkktYOO8=; b=d3dY5mO8mXpO
+	1oEeTA6Ke5K8V5pFSC9KBhnjgEIAsnvnQuSxaWAXEYOQGpIapFvc+4ORHWZp87OWnVh7kbXur5lVS
+	T9W7sxckbnAnyozkoY6Xddgx0Vat9MMuiOTA/HhKN/OK0keFG9Uvw4l2QaG35S7PIDyQ2GSsL76Xs
+	B51XddB/prwkPE8zOMldlgyoWDdXzGqaUsUCWKksYbzKdR3+29bzmaV43YaDdcsXXfJC6HIxDtaZA
+	LUu8q30f9TxGHrnG7jxqV81keT0Mm5ckNIAKtBmf2FzNZCFibdiS0K3slhFG+kU6f49Tw9ZwJP9E5
+	V37XcVZ75SZmvYMWNeR+Aw==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:56812)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xebDx-00000000k6X-1Lgg;
+	Fri, 18 Dec 2026 22:24:29 +0530
+Message-ID: <a6cfbd99-fcba-45fd-9e96-1be8d53a00dd@roeck-us.net>
+Date: Fri, 18 Dec 2026 08:54:27 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -98,66 +76,140 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] hwmon: (ina2xx) Fix INA234 power LSB factor
+To: "Pradhan, Sanman" <sanman.pradhan@hpe.com>
+Cc: "linux-hwmon@vger.kernel.org" <linux-hwmon@vger.kernel.org>,
+ Jonas Rebmann <jre@pengutronix.de>, Ian Ray <ian.ray@gehealthcare.com>,
+ Sanman Pradhan <psanman@juniper.net>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>
+References: <20261218160926.1140775-1-sanman.pradhan@hpe.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261218160926.1140775-1-sanman.pradhan@hpe.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xebDx-00000000k6X-1Lgg
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:56812
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 15
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfHwP1jXBNxvKdPqLOtfSz0tj1EAISyxEWW5XB0XBoUBhe1Ml9BrLTiRnqB87d3zF+MXbrR0yTtNcFh2f7fyyyIuQBnKAg32n+xKYv4yBaYZyx0F39h5c
+ +CWOdX/+TB0WDfUbSHo7GHGiAeIxnKckqu8TIs4XvD0cgLduwPz4ICm9w67OOZlRqsrGpUDs0mYY83jOINqoV6p4YqbTW7XTole7AW3kg11cIvxdppUinEov
 
-From: Nickolai Zeldovich <nickolai@csail.mit.edu>
+Hi,
 
-Commit c82621eb2c9a00b514a459951609e04843d467bb upstream.
+On 12/18/26 08:09, Pradhan, Sanman wrote:
+> From: Sanman Pradhan <psanman@juniper.net>
+> 
+> Commit eeca1114d1e2 ("hwmon: (ina2xx) Shift INA234 shunt and current
+> registers") changed shunt_div for INA234 from 400 to 25 and shifts the
+> shunt voltage and current registers right by four bits. With that,
+> current_lsb_uA, which is derived from shunt_div, is the LSB of the
+> 12-bit current value and 16 times larger than before. power_lsb_uW is
+> derived from current_lsb_uA, but power_lsb_factor was left at 32, so
+> power1_input and power1_crit read 16 times too high, and a value
+> written to power1_crit programs an alert limit 16 times too low.
+> 
+> The power register is a 16-bit value and is not shifted. Per the INA234
+> datasheet (SBOS844D, section 7.1.2, equation 4) its LSB is
+> 2 x CURRENT_LSB, with CURRENT_LSB the LSB of the 12-bit current value.
+> 
+> With the example in table 7-4 of the datasheet (8 mOhm shunt,
+> calibration 2048, power register 7188), the driver currently reports
+> 1150 W instead of 71.88 W.
+> 
+> Set power_lsb_factor to 2. Shunt voltage, bus voltage and current
+> readings are not affected.
+> 
+> Fixes: eeca1114d1e2 ("hwmon: (ina2xx) Shift INA234 shunt and current registers")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Sanman Pradhan <psanman@juniper.net>
+> ---
+> v2:
+> - Commit message: power1_crit instead of power1_max, and mention that a
+>    value written to power1_crit sets an alert limit 16 times too low.
+> - Commit message: "now reports" -> "currently reports".
 
-IORING_OP_WAITID on a pidfd opened with PIDFD_NONBLOCK completes at
-once with res 0 and an all-zero siginfo when the child has not changed
-state, although WNOHANG was not requested. waitid(2) with the same
-arguments fails with -EAGAIN. An application that submits the same
-request it would pass to waitid(2) and treats res 0 as "the child
-changed state" sees si_signo 0 and si_pid 0 instead.
+Sorry, I seem to be missing something. Does that say "I am deliberately not
+fixing a bug / introducing a bug when writing the power1_crit limit" ?
 
-kernel_waitid_prepare() turns an O_NONBLOCK pidfd into WNOHANG in
-wo->wo_flags. kernel_waitid() then maps the resulting 0 return to
--EAGAIN when the caller did not ask for WNOHANG itself, as added in
-commit ba7d25f3dff6 ("exit: support non-blocking pidfds").
-io_waitid() uses kernel_waitid_prepare() and __do_wait() directly and
-does not do that mapping.
+Guenter
 
-Do the same check in io_waitid() before completing the request. Only
-the inline path needs it: with WNOHANG set, __do_wait() never returns
--ERESTARTSYS, so such a request is never armed on the wait queue.
-
-Reproduced on x86_64 under QEMU: with a PIDFD_NONBLOCK pidfd of a
-running child and options = WEXITED, waitid(2) fails with -EAGAIN and
-IORING_OP_WAITID completed with res 0 before the change; it completes
-with res -EAGAIN after it.
-
-Fixes: f31ecf671ddc ("io_uring: add IORING_OP_WAITID support")
-Assisted-by: LLM
-Signed-off-by: Nickolai Zeldovich <nickolai@csail.mit.edu>
-Link: https://patch.msgid.link/20261018025824.799245-1-nickolai@csail.mit.edu
-Signed-off-by: Jens Axboe <axboe@kernel.dk>
----
- io_uring/waitid.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/io_uring/waitid.c b/io_uring/waitid.c
-index 197b831c5e79..f783ca1b4c19 100644
---- a/io_uring/waitid.c
-+++ b/io_uring/waitid.c
-@@ -10,6 +10,7 @@
- #include <linux/io_uring.h>
- 
- #include <uapi/linux/io_uring.h>
-+#include <uapi/linux/wait.h>
- 
- #include "io_uring.h"
- #include "cancel.h"
-@@ -399,6 +400,9 @@ int io_waitid(struct io_kiocb *req, unsigned int issue_flags)
- 
- 	hlist_del_init(&req->hash_node);
- 	io_waitid_remove_wq(req);
-+	/* a non-blocking pidfd implies WNOHANG, report it as waitid(2) does */
-+	if (!ret && !(iw->options & WNOHANG) && (iwa->wo.wo_flags & WNOHANG))
-+		ret = -EAGAIN;
- 	ret = io_waitid_finish(req, ret);
- 
- 	io_ring_submit_unlock(ctx, issue_flags);
--- 
-2.55.0
+> - No code change.
+> 
+> v1: https://lore.kernel.org/r/20261217192055.1117785-1-sanman.pradhan@hpe.com
+> 
+>   drivers/hwmon/ina2xx.c | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/drivers/hwmon/ina2xx.c b/drivers/hwmon/ina2xx.c
+> index 3ddc87986a42..7b81f77afd1f 100644
+> --- a/drivers/hwmon/ina2xx.c
+> +++ b/drivers/hwmon/ina2xx.c
+> @@ -204,7 +204,7 @@ static const struct ina2xx_config ina2xx_config[] = {
+>   		.shunt_voltage_shift = 4,
+>   		.bus_voltage_shift = 4,
+>   		.bus_voltage_lsb = 25600,
+> -		.power_lsb_factor = 32,
+> +		.power_lsb_factor = 2,
+>   		.has_alerts = true,
+>   		.has_ishunt = false,
+>   		.has_power_average = false,
 
