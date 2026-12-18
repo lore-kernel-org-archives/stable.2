@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595860;
-	b=OQHq8vF0qOAFOvakg/UkBjnoaJ7XDn9FhoRFFK0KXzkWbnCzR+2D6lxqu4ZyTj5y58Te
-	 P9P8ZHoCqIMClwGvoWGNi8MgbdBQdS13cJQZ0dsCbDmp3rpZgFrN5mOUds1M56Z6euvbF
-	 F9A5DUst5uUnVigAaceCJDvWeBMEnLrCA92f/ZDMe6ohZMmvvxdL+nROUffP46TcL4QN4
-	 A/WDPNopx34ZV26J8+Ecd1UeIMm3Mt+kn1x0ic2WI5cTH+m+ND/TyhSuHIEWXbsr4+Y2a
-	 UmEQMGBjB4n6Z3OdGet8nUdF6H9PektIUlFZzUJUEDRYHMUogqsfpNvMljt9boVDt4A==
+	t=1797595938;
+	b=AH9Y4sAAsKrr/g/QaoyD6faum2iBAp/DTDtzgazGnVHOygZ+b5Q79DpjvwiDQWSeH5ZH
+	 59uxlmpXLWQnSfm3FgpoP22TyZeiMxIW3rYmVVFqP9b9/3qZpsRWJanV5WIxbGyOcqHmP
+	 yKVO7V5Idz9WuDuqdBIePPLJ3gQBkSHDzpQErhsT3QqAcpgxxJLCnpRs/avyNlzmB8qvw
+	 ZH5BmebMlxwfylbJ3PoXD/N+3CH78E7J15J9RAFacnzAYvn9oBGaTMCL2da+gUC8eAetI
+	 XbkUMb/3c+NUUd9NqAw25AQl7JkaqiwoONwl74xjd5Ve8ppDBpRrpg7tsWDUf2eXNYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595860;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=9kMTnou8h9KPcMgnaCJfrMF9Y9zkJfv8JTwAgNrS/zs=;
-	b=Fg7sTAD3Mtt6V3AJjAxQDYxNrK9a3kOhtIRx4hQxK6xiv48/Xq89MPT4hE+hfLD8JJBw
-	 RutH3CxlpT3BeiFHuNOhYNzt0O68Dhx+nyUbO2yjSNyH0+PdXfaj6xPIMqmX4oOj4/Fp/
-	 SJvz6cKP82fkGIhU5i7C+o5qvnDb1wCGBIZkbdX+Ye0HURgEfR6/pSh0SVQKv6LXcHExg
-	 vOlZzcSwumi/mTtR+Be/D1LG5QKW2sB41hKsInt8ZnnzK8gaS711mwN9G/RoGZDcKZ7i1
-	 N0K7AgJmE1wlTBHJ5Jn7u5SDHqLhAY4DnymMiDpqUGbUeL1m4i5JS60t8g9ssKEP+BQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595938;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9NudIEZL8p60/oyduAgJ4bzMJBzySK89WReXrK+9iwc=;
+	b=0I0QpXeKzMYNYvsWPegUSlu2oVBcjRVNT7fNQF2GVC0LH8Ag4RU7JQg9dGbksUaVkfHi
+	 45jpRfDvFXmtNqYlcB2wThO3eGyaT5Xi4OjtXCfFlnwmJHsPIUNzsXpVRPj/Fa/C4+hgP
+	 LiJCxSIle9DA3C+QUHADmuQuAcfNsLC+76h3PetsJ7aJIjjpYiMCNiyy7B0Qsc+sqx3Hs
+	 u4Xil/JjrXQ4iZ03H3yHTGThmlnqAH6ZDkf2papTgWY1WvbhVMtDV9YQ1w1mYVFDkUfS5
+	 /686vn5l0mWdSKJV5LTIh9gQm+5gGd2awJzHL/QenYwVzD5VyRb3BMKWLy2srkAPi1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7qHtbm9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1pacDiV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5795C606A32D;
-	Fri, 18 Dec 2026 12:11:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F3561606A32D;
+	Fri, 18 Dec 2026 12:12:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H7qHtbm9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07EE1F000D9;
-	Fri, 18 Dec 2026 12:10:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1pacDiV
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 505A31F000DA;
+	Fri, 18 Dec 2026 12:12:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797595859;
-	bh=9kMTnou8h9KPcMgnaCJfrMF9Y9zkJfv8JTwAgNrS/zs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=H7qHtbm9+QPD1npnqWNoj1YF/XpXCEl94PqBl5I6tgkjXpyZsIYbcHddLhlZpo9Xq
-	 8TyWlj0JmfTgNf7kO/i8pWoWtQEd6b7BjVNYAKx1jF7aP2FnknOxYkcwD3/jH+3Xh4
-	 hKG5C3wQh9mQWj4XqYPdShHYfc5NMQ8kKWcioLJR4Cvfc84SVpOx+YQ9xYxyizd8u5
-	 fZRVHS72If4H1TNL6Yly1lYk+6D1V27hl3dlVY8/XCiLnDwjIrmiR0NMzoCOJU/dhF
-	 /odCO/VMvLb6QF3PswqOO60Ujw+/MzulUh71WgM/bLpSi3HQWDMaMsZly4TT+8vzE1
-	 P89/2Xe7eCcDQ==
-From: Sasha Levin <sashal@kernel.org>
-To: stable@vger.kernel.org
-Cc: Stefan Metzmacher <metze@samba.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Tom Talpey <tom@talpey.com>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.12.y] smb: smbdirect: use separate cqes for MR registration and invalidation
-Date: Fri, 18 Dec 2026 07:10:57 -0500
-Message-ID: <20261218121017.2684311-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <2026121647-very-overlaid-1217@gregkh>
-References: <2026121647-very-overlaid-1217@gregkh>
+	s=k20260515; t=1797595937;
+	bh=9NudIEZL8p60/oyduAgJ4bzMJBzySK89WReXrK+9iwc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=I1pacDiVHqy9N68vo4lXUSlgmnBnx8H2JcWlaa4NMwmcr1DeyS1jZVCO4twvLXMwP
+	 XOFktJwE8HIAIqsGeKXqAR/W9nscVHOIvWYLqmbRTy0y207BmV3Uiqk84AiQzhN/cg
+	 6shhtmgAIceB8mhRrp/OTA1aOCcuSgfl/iwbY/FRqALZWyJ1WO/gpRQ1wgyXbcm0kF
+	 yL6mfUVcqzVMOwPh47MkEaJLP/ChIuzW+aBK8UxAvsdBG1RDZWExfjq6ckf9LzNtVj
+	 zajpNbn2funMj4EE1CveW6ZQpC3epG6jJXmR6e6coY4STnzWd2JD30TiV6Fkqunj7H
+	 dRg/8fQhaQzlg==
+Date: Fri, 18 Dec 2026 14:12:13 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: Andy Lutomirski <luto@kernel.org>, linux-kernel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, Andrei Vagin <avagin@gmail.com>,
+	Anna-Maria Behnsen <anna-maria@linutronix.de>,
+	Dmitry Safonov <0x7f454c46@gmail.com>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	stable@vger.kernel.org
+Subject: Re: [PATCH RESEND] vdso/timens: Publish frozen offsets after vvar
+ initialization
+Message-ID: <ayUjHS8ujCkTj1tO@kernel.org>
+References: <20261209221145.1259129-1-jarkko@kernel.org>
+ <87a4m2esmi.ffs@fw13>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -64,112 +63,54 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87a4m2esmi.ffs@fw13>
 
-From: Stefan Metzmacher <metze@samba.org>
+On Fri, Dec 18, 2026 at 12:27:17PM +0100, Thomas Gleixner wrote:
+> On Thu, Dec 10 2026 at 00:11, Jarkko Sakkinen wrote:
+> 
+> > Concurrent time threads can see frozen_offsets before vvar_page is
+> > published. Synchronize the froze_offset update with smp_load_acquire()
+> > and smp_store_release().
+> 
+> timens_set_vvar_page() is only invoked by timens_commit().
+> 
+> timens_commit() is invoked from three places:
+> 
+>    1) clone() -> copy_namespaces() -> timens_on_fork()
+> 
+>       If and only if the new task is not sharing the VM of the process
+>       which creates it. The new task is not live yet.
+> 
+>    2) exec() -> exec_task_namespaces() -> timens_on_fork()
+> 
+>       If the exec()'ing task gets a new name space. That task is single
+>       threaded.
+> 
+>    3) sys_setns() -> commit_nsset()
+> 
+>       If and only if the validity check in sys_setns() succeeded.
+> 
+>          sys_setns() -> validate_ns() -> ns->install()
+> 
+>       timens_install()
+>          if (!current_is_single_threaded())
+>          	return -EUSERS;
+> 
+> So where exactly is the concurrency to protect against?
 
-[ Upstream commit 108fabae9ab2430f29bc0510b158c92506f6331f ]
+I'll try to explain this better, while not claiming it is correct
+conclusion.
 
-smbdirect_connection_register_mr_io() posts a signaled IB_WR_REG_MR
-with mr->cqe.done = smbdirect_connection_mr_io_register_done, and
-smbdirect_connection_deregister_mr_io() reused the same mr->cqe for
-IB_WR_LOCAL_INV, overwriting cqe.done with
-smbdirect_connection_mr_io_local_inv_done.
+I.e., two threads calling setns() on the same timens via
+/proc/<pid>/ns/time_for_children. Both pass current_is_single_threaded(),
+and one sees frozen_offsets before the other has finished initializing
+the vvar_page.
 
-If the deregistration happens before the REG_MR completion was
-polled, that completion already ran local_inv_done(): it set the mr
-to SMBDIRECT_MR_INVALIDATED and completed invalidate_done too early,
-so the mr went back to SMBDIRECT_MR_READY (and ready.count++) while
-the LOCAL_INV was still outstanding. Its real completion later set the
-already reused mr to SMBDIRECT_MR_INVALIDATED again, leaving
-ready.count counting mrs that are no longer READY, which can make
-smbdirect_connection_get_mr_io() spin forever.
+> 
+> Thanks,
+> 
+>         tglx
 
-Rename mr->cqe to mr->reg_cqe and add a separate mr->inv_cqe for the
-LOCAL_INV.
-
-Fixes: c7398583340a ("CIFS: SMBD: Implement RDMA memory registration")
-Cc: stable@vger.kernel.org
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Reviewed-by: Paulo Alcantara <pc@manguebit.org>
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
-Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
-[ sashal: Adapted the patch from the shared SMB Direct implementation to the CIFS client's memory registration code. ]
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- fs/smb/client/smbdirect.c | 12 ++++++------
- fs/smb/client/smbdirect.h |  9 ++++++++-
- 2 files changed, 14 insertions(+), 7 deletions(-)
-
-diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
-index c4c1435e8114f..8f61d9a3f74a9 100644
---- a/fs/smb/client/smbdirect.c
-+++ b/fs/smb/client/smbdirect.c
-@@ -2015,7 +2015,7 @@ static void register_mr_done(struct ib_cq *cq, struct ib_wc *wc)
- 	if (wc->status) {
- 		log_rdma_mr(ERR, "status=%d\n", wc->status);
- 		cqe = wc->wr_cqe;
--		mr = container_of(cqe, struct smbd_mr, cqe);
-+		mr = container_of(cqe, struct smbd_mr, reg_cqe);
- 		smbd_disconnect_rdma_connection(mr->conn);
- 	}
- }
-@@ -2281,8 +2281,8 @@ struct smbd_mr *smbd_register_mr(struct smbd_connection *info,
- 		ib_inc_rkey(smbdirect_mr->mr->rkey));
- 	reg_wr = &smbdirect_mr->wr;
- 	reg_wr->wr.opcode = IB_WR_REG_MR;
--	smbdirect_mr->cqe.done = register_mr_done;
--	reg_wr->wr.wr_cqe = &smbdirect_mr->cqe;
-+	smbdirect_mr->reg_cqe.done = register_mr_done;
-+	reg_wr->wr.wr_cqe = &smbdirect_mr->reg_cqe;
- 	reg_wr->wr.num_sge = 0;
- 	reg_wr->wr.send_flags = IB_SEND_SIGNALED;
- 	reg_wr->mr = smbdirect_mr->mr;
-@@ -2324,7 +2324,7 @@ static void local_inv_done(struct ib_cq *cq, struct ib_wc *wc)
- 	struct ib_cqe *cqe;
- 
- 	cqe = wc->wr_cqe;
--	smbdirect_mr = container_of(cqe, struct smbd_mr, cqe);
-+	smbdirect_mr = container_of(cqe, struct smbd_mr, inv_cqe);
- 	smbdirect_mr->state = MR_INVALIDATED;
- 	if (wc->status != IB_WC_SUCCESS) {
- 		log_rdma_mr(ERR, "invalidate failed status=%x\n", wc->status);
-@@ -2350,8 +2350,8 @@ int smbd_deregister_mr(struct smbd_mr *smbdirect_mr)
- 		/* Need to finish local invalidation before returning */
- 		wr = &smbdirect_mr->inv_wr;
- 		wr->opcode = IB_WR_LOCAL_INV;
--		smbdirect_mr->cqe.done = local_inv_done;
--		wr->wr_cqe = &smbdirect_mr->cqe;
-+		smbdirect_mr->inv_cqe.done = local_inv_done;
-+		wr->wr_cqe = &smbdirect_mr->inv_cqe;
- 		wr->num_sge = 0;
- 		wr->ex.invalidate_rkey = smbdirect_mr->mr->rkey;
- 		wr->send_flags = IB_SEND_SIGNALED;
-diff --git a/fs/smb/client/smbdirect.h b/fs/smb/client/smbdirect.h
-index fb8db71735f32..84cbd9d6007af 100644
---- a/fs/smb/client/smbdirect.h
-+++ b/fs/smb/client/smbdirect.h
-@@ -238,7 +238,14 @@ struct smbd_mr {
- 		struct ib_reg_wr	wr;
- 		struct ib_send_wr	inv_wr;
- 	};
--	struct ib_cqe		cqe;
-+	/*
-+	 * Separate completion entries for IB_WR_REG_MR and IB_WR_LOCAL_INV:
-+	 * smbd_deregister_mr() can post the LOCAL_INV
-+	 * before the REG_MR completion was polled, and with a shared entry
-+	 * that completion would then already run the LOCAL_INV handler.
-+	 */
-+	struct ib_cqe		reg_cqe;
-+	struct ib_cqe		inv_cqe;
- 	bool			need_invalidate;
- 	struct completion	invalidate_done;
- };
--- 
-2.53.0
-
+Br, Jarkko
