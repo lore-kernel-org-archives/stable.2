@@ -1,49 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797627608;
-	b=TMOgeR626e7Se/p6ebJrzUKFCBkoAUb626EnzfX4uIVu02V3XHqdGRciOzPy9txVCnJW
-	 sMliGjpEF6cUdjjVUxfGxfEhoZrYoybAh3asc98YMNGwSZViCbzbSgLWlBdyaeQNMrhHd
-	 hxMzuWbJiPrIxfL3qA171DTqjUQvkBs27hUiiXMxb5sF6fsap+CBmuia7Fr4d8hefRDug
-	 J3Ucb8Z2uuuA2hItXfAbRnzw7uYxFjWysYzj4Mof9usyicf0RCiGC+4zsRaf/ghoNFDAT
-	 hCePzVoLbDKJdPsTmzgiaHXTjP3+7yDA+HdhIUjuU6FZTSWRxAgBlcqlNupmV0/vTFg==
+	t=1797627824;
+	b=QRJyln+yrVJYut3N8opTAJm4TvUyOuxL1/yRDlQnBmwV1Ai3+7yqQ6olPu+RkiSLbrQc
+	 D41d62c3IG8mjzVQfK+yQu0mGs8Rg3pO3l59bC+qh2Ig6y6IASZ1IxrybuxLUGbUAIgVh
+	 adX+0uwaqosKFeEs8NSRQW1nApXr4BXr6iF4qjTpf9Om1gb5DAipS7F3uaCJBNHRDtGv4
+	 QECHxwydHMxsfIy4vlihhOf+fUskTAbO86PpVuXb55pQmHDjODq5OieDxeQmxrQ56DE2E
+	 9j2M4NJs5z1Yc7EN6v4mtqI8z+TNYMqIEQFfBrr+nBDbpcz2hHh/iB3gvPA9Y3Z2iOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797627608;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=XRuMcMoXq4H8Db8HocR8Xq8n0YCAoWYTmJpF3dbSyHY=;
-	b=dnX7MF9n3QqbzExsIGR8y3z4B73ArJbZgiHX5uaJxIe83y2wlrA35BeOz6dQhyFOuB8y
-	 nBnodgq12A2n+p80uDC89HueHAZwNcSU5w8m75CzyC5HJp5S9tsUPwSZ4gCmuHSgQ8nH3
-	 6oKtMAiumhTVF3aaKUpUgpUpAcR/QEZp8pArBvETrdtw85VZazIPHXPMimFmPbKlNy5bQ
-	 Epgwz9MXkwloNc2z2+d1+j49ET3cH4JX0z4rlJ2PvIDv9F6QjF778lvLRXHwJ6gpXkalY
-	 uKzXs0dxktKbPoy7g7MJtvHZtUUn4/vZfK5Y/Y7xIpKygyrbIrbM7Cva65oksmMfzyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797627824;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=XFEm+gupkv4UE9C0DsqPMwzp9wQj0wdErxNX+e4KoDg=;
+	b=PsxH9jdowjzlu/HQk7TPB6Za0YipCNuPl/bB3OfJ4vT7coX40+oB8JQTjnYUlmZztxRF
+	 ydYD4MWjPTBUMIUaK3bGpVo5QBycc3ufWh9tmEtmkf8rkI4qOQWq+fjl0a9MVQY5YM/z1
+	 /Orq80zxCUxV/uB8ST9A22MbZmAG1ChNJyzJt5iv/zOsJc2J0yo4mdBsXUEO6Z9/P8haT
+	 lvpTEr3LUUIeD2h71tPOYjoGLFnSjhCYtePQEURYDlfREWXePhizqcKv+Z54CH6vdmOOR
+	 n3kB+4fXbI0EI5LWKkCLPLZnKq/NBBF6Ir8M3kAsHWALGNsAkbd+xORlgCJjeulQn0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bcy532Jw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="c/BdoDAt";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3593606A695;
-	Fri, 18 Dec 2026 21:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F085606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 21:03:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F085606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bcy532Jw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC8711F000DC;
-	Fri, 18 Dec 2026 21:00:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797627607;
-	bh=XRuMcMoXq4H8Db8HocR8Xq8n0YCAoWYTmJpF3dbSyHY=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=bcy532JwoDITRMFTJdaHgSjU9awy/sLa0qgmC6Nlcnen6XMpnbaNWRLA7Ur1uFf9r
-	 AhqBozpPmc5g300bZ8Tp2r9VgzQ70HaQXKSBc9OVT4jUwAIe35Su9IOSJ4+8Okrdxu
-	 RziKZKJPY3081Ow+ZFPbgOKPXd+gaeQ5MzLbbJrxt7gki3ldwrIe8splONtjtWMv3d
-	 zfJcrFyOoreg63RV6kH+D6pawOXUDSuxOa7Rm8Iq2a0dd7brXhmIJ+0NPkQpi5SpBY
-	 AgYnHLRTuM3pvuneFsJMXyK0ifi5RNSVW6svNIK5s9bLKddCfWV7O0h3+9lkUNhBLe
-	 KnKCa70mP90SQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACD43392ED58;
-	Fri, 18 Dec 2026 21:00:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=c/BdoDAt
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJUFIO533467;
+	Fri, 18 Dec 2026 21:03:26 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=XFEm+g
+	upkv4UE9C0DsqPMwzp9wQj0wdErxNX+e4KoDg=; b=c/BdoDAtziNnZMkW0obCKk
+	QwsfE8QqGv8jFp8FzuxSiVfjvNDpLThjwZ5ZbFj3R6Or8TVzpk9ivRya0uHc0McT
+	tBo4tr++2TFylHwM5rtfKqKmnDeq4cL0CPbxsSJyT9pGytbfqu2krq2NeygDQiXA
+	NsQD13tPhb7zMDx/fiAmGNMeAOFZC7UIQnLtTXfA9SmKiRJKXDXJ9IG+hD+w/a/4
+	lLx/pOKY4/jyKyfNu/JnZQY4WlSP1Fmqd1VF0LnOsUDCdSLo93e9OEwk6NndM/+T
+	fxi/tXyjXURDCQmrZMzsuePqakFO5S5S3NVlES/hvPOGc5dYGL+1k4O6u0D8rdig
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyen2rku-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 21:03:26 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIJYP0B3407997;
+	Fri, 18 Dec 2026 21:03:25 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jmdxqxpyq-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 21:03:25 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BIL3NhE27329078
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 18 Dec 2026 21:03:23 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id BEA0C58063;
+	Fri, 18 Dec 2026 21:03:23 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 4BFD658052;
+	Fri, 18 Dec 2026 21:03:19 +0000 (GMT)
+Received: from li-49acbccc-2994-11b2-a85c-d51b89e344f1.ibm.com.com (unknown [9.69.72.205])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Fri, 18 Dec 2026 21:03:19 +0000 (GMT)
+From: Pavithra <pavrampu@linux.ibm.com>
+To: ritesh.list@gmail.com
+Cc: akpm@linux-foundation.org, aneesh.kumar@linux.ibm.com, chleroy@kernel.org,
+        donettom@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
+        maddy@linux.ibm.com, mpe@ellerman.id.au, muchun.song@linux.dev,
+        npiggin@gmail.com, sshegde@linux.ibm.com, stable@vger.kernel.org,
+        Pavithra Prakash <pavrampu@linux.ibm.com>
+Subject: Re: [PATCH v2] powerpc/mm/radix: map only the requested vmemmap range with base pages
+Date: Sat, 19 Dec 2026 02:33:16 +0530
+Message-ID: <20261218210316.427320-1-pavrampu@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <5d534d2b735518722e336f2129ba6b0b5412cb6c.1797398758.git.ritesh.list@gmail.com>
+References: <5d534d2b735518722e336f2129ba6b0b5412cb6c.1797398758.git.ritesh.list@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,48 +96,41 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] bna: Keep debugfs accesses within the device resource
- lifetime
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179762760626.1954768.10213914494732414640.git-patchwork-notify@kernel.org>
-Date: Fri, 18 Dec 2026 21:00:06 +0000
-References: <20261212071241.166589-1-23159100078@stu.xidian.edu.cn>
-In-Reply-To: <20261212071241.166589-1-23159100078@stu.xidian.edu.cn>
-To: Shuo Qin <23159100078@stu.xidian.edu.cn>
-Cc: rmody@marvell.com, skalluru@marvell.com, GR-Linux-NIC-Dev@marvell.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- stable@vger.kernel.org, linux-kernel@vger.kernel.org, byu@xidian.edu.cn,
- wencheng@xidian.edu.cn, 26031212453@stu.xidian.edu.cn
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA4MyBTYWx0ZWRfX/QJGu7/tkB5u
+ Tm3eXGFigqM2oITBQy4q2m6Q3IgjpgOGgfeNcMHrP+IJv0ON1nAH3HiRZQ5OwA+p95Np8Ek7ZKF
+ Jc3h89MDZlSR0Ka07TLaD6jZqsFqEd0=
+X-Proofpoint-GUID: 2iq-p8LJSbLxhcPeCxfAQhqlxFF1eRlf
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b259f9e cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=Uv9NjG45AAAA:20 a=VnNF1IyMAAAA:8
+ a=sZKUenNezKV_LF7aaa4A:9 a=bA3UWDv6hWIuX7UZL3qL:22
+X-Proofpoint-ORIG-GUID: SEnt3ol_PgJ4PVMhz6X8PXuQaVAWYd3f
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA4MyBTYWx0ZWRfXyymZM12M2AR6
+ OUn3hxN4eA7CyLjucyXXnuGBR5qmpYZEJFssnBr/ZfcwRrZ3cUaCissp/AWOIR2c6S493+HTfAA
+ K8mJrT6CTErVg71a1GnEXrHAg9lrAm929y06AapUerrsTuJUl7wdv1I/VwMCJ9Iuxhv511hSGbJ
+ 5CRNduevL5qMgLRjO1BSq7FOkavSB6rfEdQIvV9dnX9cdhxcciDOjSYfw0AAJ1zjhV+vr6Tv+GV
+ QePwfk/dsqDRT8716J+sjXo3ygzY4CXNeKyh7ynOcDSEANOUxtTmgap8KIUfWsttTJeRLs5ie92
+ dGOUY2edTW3ynVhpa+XQ7HvTkvxdrhIyff1ljBz6CYFFeXpPwUwpkxUTr2yakTbtyUDg/cMuelj
+ otYyQEqdDsKH26f3p8jSLHe2kDuvpAJM0oXMXavMuE0MX1DP/IjbymowqKl2YoxIU8pHSP1CM2P
+ EPTp2WU1OCN7W1qfzcg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_05,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180083
 
-Hello:
+Tested on Power10, 
+WARNING is not observed after applying the patch.
+Also ran ndctl regression test suite via avocado [ https://github.com/avocado-framework-tests/avocado-misc-tests/blob/master/memory/ndctl.py ]
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+No issues observed. Thanks for the patch.
 
-On Sat, 12 Dec 2026 15:12:41 +0800 you wrote:
-> KASAN reported a use-after-free in bfa_nw_ioc_debug_fwsave() while
-> bnad_pci_remove() was tearing down the device. The debugfs callbacks
-> can still access IOC buffers and registers after the driver releases
-> them. The same ordering occurs on probe failure.
-> 
-> Publish debugfs only on paths that return success, including the
-> diagnostic path taken when bnad_ioceth_enable() fails. Remove the
-> entries before releasing any resources in bnad_pci_remove(). Keep
-> conf_mutex unlocked while waiting for active callbacks to finish,
-> since the driver information callback takes it.
-> 
-> [...]
-
-Here is the summary with links:
-  - [net] bna: Keep debugfs accesses within the device resource lifetime
-    https://git.kernel.org/netdev/net-next/c/d1f0612dcc29
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Tested-by: Pavithra Prakash <pavrampu@linux.ibm.com>
