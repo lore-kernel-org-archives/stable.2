@@ -1,57 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797619260;
-	b=FHIEl85OCBHOnjfq3C16qBsTw5F9ZEIgwJ7jM5BjZC0zhaQyqanSUufse+JDlh1MnND1
-	 EYhoPmjqojiGu4Z38OZcj8muxavTIGPPh89g4SOrGCK3mCOxd2LG9P969gc4pX6F3HQ3m
-	 IWUcdmtPvtHism678Tl+hScXsNzhmOJSc+d4AOeMNfREoYDaG2Ker168DiZEeuFRRxbhV
-	 spDbqwsPC+z+rjkMhOhA/p25QY2T7mKSTnFGjS7d36ayxtjFyjj78oDVgxekAa5YpshUj
-	 d5zWkFb6271ti5huCRr7CsSmb2UpvhbWvQoI3DYB/pJOIH9ye7EtlKc6eHKSd9yrSOQ==
+	t=1797619465;
+	b=JJd5rEd9RlaPOOaAb9+fniPz9/3JpfqQD7NHz0WBWNDSXuNUNvNEtKOak258+wLg/9J2
+	 9AHiJqDVyu6YwPBQAEb0bsdszCZx1jfgJ2+uMFLIX2m5D56JvzmmUoT3un32Q/1DjCiZs
+	 uCMX0ZmS7xH4xAgzC0+P5mQWMYw33EL2ozuYhNJIqb0hsCT2yhH0sFPmiG7nx1s5u5gMA
+	 lUJE4dpiy/bLvMSPtPXxxdS6p4mnXQW65c8GSHbNM83hi2NJA3zO6+tRGoPu6IDb5H4k9
+	 FsZ7rganNaZqcjS9qSWCflH3hcMtq75WLq0kPYTtZATKAYBIgcCig0lIByNKGrm7gNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797619260;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jevBjjLi1iFl2s+d/fDmgm2sw/VDnc/sm7xWT6ZKiWM=;
-	b=dFV8BM8omN3Ulm+hlnRElmOfgsPtZUuEhYh1mB8FDOds1JyUWoGYeDCTplPmRMrWDr1i
-	 1HVaic1sHPZnyL96/kZuEIDvVuTfpb98NykFMw000U4ZtydeHoguelLkqB+4Zedtmee10
-	 fFIH2mOKswkLZuoRYBMP+xjDZf/KMCPEzemVo0z/dcFOTslQi4S4ocpwowpzBbjd4j+RJ
-	 45SRQ4/VgFWi+mxygodicOxj7CS8o2OK7s1iRqljh7A23NQIUi59EK+xlhvQ42C2ESYHl
-	 NiUBPDxQFNmGuatB/DPj/zyG8qEG2t1oC5dNHmOXUaEe7VDw28/OQNcVF2waHLPj6jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619465;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=xwrxDUDUdt371IHohCce0zyDBCx2Qk6SwWf+/yKJbbD6fBDzO9WHf0XtVshd+mgy8KzQ
+	 FO+eKxz3P5JOQ17ypSJTbzjeBqsMRkFQ6ryIK+tvLjNo70K5pGFvjTwTheuDQBSw3sDrl
+	 ZW7LPKgysNVIQzY8pMYypmgb0fjfDnYuaeFWeWOid11fQzxDRlTIB6BWdYnRC7h/Vk0/G
+	 KQUWAfbF6+OzrJNx5oemlLE1QnkpZFRV/G0ABN98DRfq4/RR9VH9V3JuorPr4FBmtpd5K
+	 cDtUAiUorucywM5YmK8XLJs8DqfjGm7JcGXEeMg4Gz2oItHDnkYJiiV5MbNdOeqXbBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kScLjEpe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48659606A32D;
-	Fri, 18 Dec 2026 18:40:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90BC9606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:44:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90BC9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kScLjEpe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AFB11F000D9;
-	Fri, 18 Dec 2026 18:40:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797619259;
-	bh=jevBjjLi1iFl2s+d/fDmgm2sw/VDnc/sm7xWT6ZKiWM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=kScLjEpej5bh/0m07NWQczds1iita88cE0Hc+SSifKFO/9qkBkzIFvw+HJenWlLMi
-	 r0FrVPrXu+vJZO+qXEHXWjQoVirZRueSZhUh69i/icFGYk0OJ6wvVW1vBajfrQjogi
-	 bYYxScqEU9rBIUqsA/d6CSpEW1kAddNsONh+CO7RRnvsRP9IENEzwYRwvTjxhJRK0l
-	 MYfZ30AnFqRRLtI6dMy9pEt3EB3jIFyibcoyI77sHWgDwE/wUT7kfJaESYSy0GHDL9
-	 eTtWZhAudW0rhfAHT4vf9okOc2kOMSFLMYzSWr8FiYCCxok9e2k8U7n1cfv9OrYMOL
-	 QF/4GZshqBY7w==
-Date: Fri, 18 Dec 2026 18:40:54 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-iio@vger.kernel.org, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2] iio: light: vl6180: init completion before
- requesting IRQ
-Message-ID: <20261218184054.410363ac@jic23-hlaptop>
-In-Reply-To: <20261213-b192-v2-v2-1-8aa4fa9f95c3@stu.pku.edu.cn>
-References: <20261213-b192-v2-v2-1-8aa4fa9f95c3@stu.pku.edu.cn>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9LHXVPNA
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 203B41F390;
+	Fri, 18 Dec 2026 18:44:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797619442; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=yo9kFZWn0OX7JolC+sy1DNnlkNsLo9KnWjToMxai526f6z4X21A2cs6kwUYgG7oIa2MK+1
+	y0XDw3jlJgicxiGGGLfmV4JjwJt32KQlpV7X3C1SiSbfsZWbEDlPmQh1uos+UlL8s5l+pt
+	skBcxPCLvfo9B1xzyRi3wL75/CnnRdc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797619442;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=9LHXVPNASLjJ7lnfY5tazdf5z2XttklM/hAxzwbN7xUj4Wgd0V6SwIHo2vHzD68+YNDoVh
+	ERZ6f3H0ieNbDZAg==
+Authentication-Results: smtp-out2.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=yo9kFZWn;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=9LHXVPNA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797619442; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=yo9kFZWn0OX7JolC+sy1DNnlkNsLo9KnWjToMxai526f6z4X21A2cs6kwUYgG7oIa2MK+1
+	y0XDw3jlJgicxiGGGLfmV4JjwJt32KQlpV7X3C1SiSbfsZWbEDlPmQh1uos+UlL8s5l+pt
+	skBcxPCLvfo9B1xzyRi3wL75/CnnRdc=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797619442;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ovJvi+oRHE73rybIvAp1XiePVqQkr5hW05ng3Oi+a3Y=;
+	b=9LHXVPNASLjJ7lnfY5tazdf5z2XttklM/hAxzwbN7xUj4Wgd0V6SwIHo2vHzD68+YNDoVh
+	ERZ6f3H0ieNbDZAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0191C134F4;
+	Fri, 18 Dec 2026 18:44:02 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id NM2LN/F+JWsPdgAAD6G6ig
+	(envelope-from <jack@suse.cz>); Fri, 18 Dec 2026 18:44:02 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 84B5019246B; Fri, 18 Dec 2026 19:43:57 +0100 (CET)
+Date: Fri, 18 Dec 2026 19:43:57 +0100
+From: Jan Kara <jack@suse.cz>
+To: Nikolai Dokutovich <ndokutovich@gmail.com>
+Cc: Jan Kara <jack@suse.cz>, Ryusuke Konishi <konishi.ryusuke@gmail.com>, 
+	Christian Brauner <brauner@kernel.org>, Al Viro <viro@zeniv.linux.org.uk>, 
+	Matthew Wilcox <willy@infradead.org>, linux-nilfs@vger.kernel.org, linux-ext4@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Subject: Re: [PATCH 3/6] ext2: fix 32-bit directory page offset arithmetic
+Message-ID: <qv3n7jgpfl7h2ezehku6jgcnorydcnxbep5rh6xc3dbifgrhit@wv24euy6fo5a>
+References: <20261218180946.77-1-ndokutovich@gmail.com>
+ <20261218180946.77-4-ndokutovich@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,55 +115,96 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218180946.77-4-ndokutovich@gmail.com>
+X-Rspamd-Queue-Id: 203B41F390
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_TLS_LAST(0.00)[];
+	ARC_NA(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	MIME_TRACE(0.00)[0:+];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RCPT_COUNT_TWELVE(0.00)[12];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[suse.cz,gmail.com,kernel.org,zeniv.linux.org.uk,infradead.org,vger.kernel.org,kvack.org];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	MISSING_XM_UA(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.com:email]
+X-Spam-Level: 
+X-Spam-Score: -11.51
 
-On Sun, 13 Dec 2026 16:21:43 +0800
-Yuanfu Xie <yuanfuxie@stu.pku.edu.cn> wrote:
-
-> The threaded handler can run before devm_request_threaded_irq() returns
-> and complete() an uninitialized completion.  Initialize it first.
+On Fri 18-12-26 21:09:43, Nikolai Dokutovich wrote:
+> ext2_last_byte() stores inode->i_size in an unsigned int and subtracts
+> page_nr << PAGE_SHIFT in 32-bit arithmetic, so the byte count truncates
+> at the 4 GiB boundary.  ext2_readdir() computes ctx->pos as
+> (n << PAGE_SHIFT) + offset, which also truncates on 32-bit kernels for
+> page indices at or above 2^(32 - PAGE_SHIFT).
 > 
-> Fixes: 3a545861716b ("iio: light: vl6180: Added Interrupt support for single shot access")
+> Use loff_t for the last-byte calculation with a 64-bit page offset and
+> use folio_pos(folio) + offset for the readdir position.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 > Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
 > ---
-> Initialize the completion before requesting the threaded IRQ.
-
-Similar to the others, add info on how we get this interrupt.
-If it is only for spurious interrupts cases then drop the fixes
-tag and describe the patch as hardening against that.
-
-> ---
->  drivers/iio/light/vl6180.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
+>  fs/ext2/dir.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
 > 
-> diff --git a/drivers/iio/light/vl6180.c b/drivers/iio/light/vl6180.c
-> index aef8a5333442..219345866a9a 100644
-> --- a/drivers/iio/light/vl6180.c
-> +++ b/drivers/iio/light/vl6180.c
-> @@ -716,6 +716,8 @@ static int vl6180_probe(struct i2c_client *client)
->  		return ret;
+> diff --git a/fs/ext2/dir.c b/fs/ext2/dir.c
+> index 5de32c221a83..7bb97035a895 100644
+> --- a/fs/ext2/dir.c
+> +++ b/fs/ext2/dir.c
+> @@ -74,9 +74,11 @@ static inline unsigned ext2_chunk_size(struct inode *inode)
+>  static unsigned
+>  ext2_last_byte(struct inode *inode, unsigned long page_nr)
+>  {
+> -	unsigned last_byte = inode->i_size;
+> +	loff_t last_byte = inode->i_size;
 >  
->  	if (client->irq) {
-> +		init_completion(&data->completion);
-> +
->  		ret = devm_request_threaded_irq(&client->dev, client->irq,
->  						NULL, vl6180_threaded_irq,
->  						IRQF_ONESHOT,
-> @@ -723,8 +725,6 @@ static int vl6180_probe(struct i2c_client *client)
->  		if (ret)
->  			return ret;
->  
-> -		init_completion(&data->completion);
-> -
->  		data->trig = devm_iio_trigger_alloc(&client->dev, "%s-dev%d",
->  						indio_dev->name, iio_device_id(indio_dev));
->  		if (!data->trig)
-> 
-> ---
-> base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
-> change-id: 20261212-b192-v2-c0c0c00c4dee
-> 
-> Best regards,
+> -	last_byte -= page_nr << PAGE_SHIFT;
+> +	last_byte -= (loff_t)page_nr << PAGE_SHIFT;
+> +	if (last_byte <= 0)
+> +		return 0;
 
+How could last_byte be < 0 here?
+
+>  	if (last_byte > PAGE_SIZE)
+>  		last_byte = PAGE_SIZE;
+>  	return last_byte;
+> @@ -289,7 +291,7 @@ ext2_readdir(struct file *file, struct dir_context *ctx)
+>  		if (unlikely(need_revalidate)) {
+>  			if (offset) {
+>  				offset = ext2_validate_entry(kaddr, offset, chunk_mask);
+> -				ctx->pos = (n<<PAGE_SHIFT) + offset;
+> +				ctx->pos = folio_pos(folio) + offset;
+
+folio_pos() looks really awkward here. Please just use ((loff_t)n <<
+PAGE_SHIFT.
+
+								Honza
+
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
