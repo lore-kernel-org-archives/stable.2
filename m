@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598423;
-	b=B/wwgsfZr92K1LoYU34tvGGxIbIepnOiNt6KxnNJON12pNbZ1wrDATRfUKut2kV4ehz+
-	 Njdlyoscl0Z5y6vzla9j+7s8NUmJozUJesfX8F/17gEbnv1h3AK6jEZVSZgsj4m6EebfL
-	 YgylpyMcN9VzOtm2qUrk0zV9gqjt6UaXq+krWhX6BxyBobDshQkDFNSbw2+HOEf3KQ78I
-	 TfCHlwKZHozzChF39h10MBha2gqHj+VcxcgCCY0BusnkqILTb1XOy5Vq7f5L0uLAZ7AjH
-	 /GkCGSu173zHoIuFFi7FWwyG9zrwNG6Vhp1sNtiC/1oskSUmhe6CzbkXjfFcqQmE0qw==
+	t=1797598424;
+	b=0Wq4lSYrMGFXvV70jFwqNoJ3fjSsjyat/RcW9u9h4soVTNTDFeCE95iq4VSP047TPi6C
+	 PWx5h8D5B0etyysH7aHprE25U+56okt/rTKbk+WfGSDxgU9ko3LSMSmgG/5bmA64BTioQ
+	 2atbLyl8MoXjty5spfbUsZOPck3F2szOt8UQVofefqJJnU3bJ46qik2NFSh7P/bXwmhg/
+	 GSvm10YY3az6cjZzHk5qbjn1Xof1MjQM62dHQtRuAR4E4o1tpfRRtJN5VbRU0P/zlOTyC
+	 hBoV1GbPUQhu5UnghozPVUilegnfngyKNQnDlxX9RT7ct6ffN0bfEWzhssLjDptXYUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598424;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=VT5WEUxXbA85Bj53YexIFiKTrSh+8P06M5slY9ooq7Y=;
-	b=rB/GzXlj2ZUp6Bk7t/B0ahvSYIeIQGKJVEXWUy0x+sKP9tsgTFm59UqTZ0F54LrLU8PA
-	 8M5TehO4fDE3twb4NhBn6NgYHTFbQYkvsMpAY1l3ruDS7caJswl/+LbiJP/S9cEPFm/xe
-	 XbleuO+4NOQFhCx42qbIQq0ekC6Y/XHFPBVko9PZuuKbRq4u8HGIfRDLe4w6rnld04yyk
-	 dE/SXlJa6gkh5UMrqey/q9tS0wDVht+wVIQ1QrWPrVPXu0cVC3/J/6KFQWZgDXCj5DfMo
-	 i52Bu3iyl2kQaBfNtJGuUmhdLPhEoyiMGnjEDDAguCNbcOML3DarC01uYMOiEnco7jg==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7MDO/E3GwJRc2bOa9KstfdCbFzxluSV4Mb3oMV0E554=;
+	b=y2SA865lFZ6hyKqtyKt1c1QRcfiF6FC6dbiUCL5MegIt23MeN6XopPaqYd/fUb6H9iOC
+	 6TnvHkIaWGyD+0YQa1YFQ6+WgiLgEqkncz1p54LuecjPsX/62ywdgWXYUeOs5MZDYwf7u
+	 5aYO7xM79bfhb39Wf3uihzvVb1k31HEu4RGNHCklq5B5zSmi39HbD5bcnevWtQWBdkrsC
+	 j/ilfXRxmn1ZZuhwzD88LPbLHL0IWZdIml3BdGUf1Fr+IGED0cjZPNwJ6FPOFdKwDk3WT
+	 9Rf/qO7nXfGVCFW3FhkTDRbchY4PzSKlWk6a/khcH4o+l7EC74f8imTAiYCsBXSY9kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAsLXsYU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGJaq0fW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97CC160A262F;
-	Fri, 18 Dec 2026 12:53:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE4C606A33F;
+	Fri, 18 Dec 2026 12:53:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cAsLXsYU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4D631F000D9;
-	Fri, 18 Dec 2026 12:53:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGJaq0fW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B599B1F000DA;
+	Fri, 18 Dec 2026 12:53:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598423;
-	bh=VT5WEUxXbA85Bj53YexIFiKTrSh+8P06M5slY9ooq7Y=;
+	s=k20260515; t=1797598424;
+	bh=7MDO/E3GwJRc2bOa9KstfdCbFzxluSV4Mb3oMV0E554=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=cAsLXsYUzato9TsUZnwH6EihauZ2qZlzKeERcGnzz+JoVaZiTCSjJXtFMzrjr/DAZ
-	 k9tTjb15ptLuuidLP8TEEJoUy4i2/ewIm5xPKbuoVBrqvL0c+PdMfUCW0s04uxn3+j
-	 AhB+G6edZcSNz1H7oEqsxtG/KgzBttVJeQL7pqDUZ0JQ8/l+5XYoxOBS2YhVvknV3Q
-	 PivyGA19n9JW/fn4S2qqvVjbrcIcIpk3Ax4e+QUrbq8y02Nc/VRRgnZHVYdOtWZTAO
-	 3F7ObQ8kNM3lNkMwVPhnvZKnL5lcNT8+WdZDT/hcEq2jEhd6x+3ZKS3LsFg8g3fSeT
-	 VCLO0yjIMtM7g==
+	b=gGJaq0fWV9pdhVbwFqxfFOumi18NZtVtNTvzCjXqUEJ01OSCSi+lZvs0un/1MoNiX
+	 52HiPhhICLOdbXQ3dx7CTFW4XEJ8CR6uVJsrEWuvTCQL1rwmswyhKVM2wmTVYzQCZP
+	 UZmPA9tQWLN4ztxxNwepXkxD+YMCwXlciOBMNfTkcEqlf3/QXmmRcZxwjO2HLnluie
+	 C3tHhcMYywD7FxsZ7FBxwmo100X/xd/QcEDjEV6cE/i+P2sRgs+yKP+WBwu3j3ZSMa
+	 mhzNiFDNrOR3WEcu4uRb2rcKeR3YTVm5t304fjR9UxYQmLhp4bdLSQQjZa4ipdoOMa
+	 3kYZ0spLJ7BBg==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Jim Broadus <jbroadus@gmail.com>,
-	linux-integrity@vger.kernel.org,
-	Kaptan <kaptan@myarchieve.net>
-Subject: Re: Backport request: tpm_tis settle time for Nuvoton 0x00FE (6.12.y, 6.18.y)
-Date: Fri, 18 Dec 2026 07:52:58 -0500
-Message-ID: <2026-12-17-1-daily-reply-0040@kernel.org>
+	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
+	Mark Brown <broonie@kernel.org>,
+	linux-samsung-soc@vger.kernel.org,
+	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Subject: Re: [PATCH 6.18.y] regulator: s2mps11: fix use-after-free in devm_of_regulator_put_matches()
+Date: Fri, 18 Dec 2026 07:52:59 -0500
+Message-ID: <2026-12-17-1-daily-reply-0041@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <c3007d3f-7616-4368-af9a-3ef09fcde565@myarchieve.net>
-References: <c3007d3f-7616-4368-af9a-3ef09fcde565@myarchieve.net>
+In-Reply-To: <20261208173114.589411-1-jbt24@mails.tsinghua.edu.cn>
+References: <20261208173114.589411-1-jbt24@mails.tsinghua.edu.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,14 +62,13 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> please consider these two commits for 6.12.y and 6.18.y:
->
->    c4d52950536b ("tpm: tpm_tis: store entire did_vid")
->    661f4d304960 ("tpm: tpm_tis: Add settle time for some TPMs")
+> [PATCH 6.18.y] regulator: s2mps11: fix use-after-free in devm_of_regulator_put_matches()
 
-Queued both for 6.18, 6.12 and 6.6, thanks.
+Queued the 6.18, 6.12, 6.6 and 6.1 versions with André's Reviewed-by,
+thanks.
 
 -- 
 Thanks,
