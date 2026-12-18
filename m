@@ -1,99 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604353;
-	b=sSZssN/52TwAjSDMp/wWmofrrKpBnbrKMeEAUKLy3GkPYuUAkWp1Ow4/spznQcFQKzy1
-	 LkI/pnyyYzZIC4a4v1pTy6AAeDxf06buYe/xcAakj2DwmN1nMAn7eq5Dh+VY1VCj7zqIE
-	 Eh8MdN4G7Apx//yY9TB20L/6kOIRFAecw8CoY7hHSw2t/GeDtM0KOe08rFnqF3prXsFXq
-	 ZMktEkL3AG1iZ581OGKRLt1A/m/WX5gGw8q6jY/alAQkHRHNQCSp5N1U2l6dec9rWGQhx
-	 4pDshIyTUdyCpaSwsxGDl4Ciw4rsS9IWsbXWAQl5PEqGj0RweoakVuSFDEg+Dj6B1FA==
+	t=1797604595;
+	b=Ueu3+4GJH1Pmlv8Xo47k53KonnvQWvWJSiaRFV4lyORAH8wsfKb8YNmTXTK5s4qgfXzO
+	 ibo8Wv/FEHOVFOXsiG5YVJO/mtg/Lk9sbSlG7u4pZCX/U2r7Zh5GAsKLS30NjN8O0GLId
+	 HYUYBRyfFhxmhFcn7qEtOO3IgFYOLLGCQun310H5RSKVVEinsaz4+pBXNzHAcLoeG2yZK
+	 bxAvB8+g/lUFGvHVhdPstwdFT19iy/55hpd9f+YMZHQmofM1cQKpE4ghUKvOwNrm6RhwS
+	 BOkE4M0wB4mTMUvDMK3OUW4URJ/l7aTqAJ4CkhuV61EWehpY37m7+3QWDF5/WoYvw2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797604595;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=sfOcZFVLZ3St8NHty6+rPmsrmrRWzV96qru7GmVf6XQ=;
-	b=BLlU/fHuZuD27NQhTSfDvEKnKvdVafp1NVuZ2gWBjTu+/erbl2o6EG0autcDyQAueD58
-	 rx/KbAE81zZsDI5DvdIiGWY8I+KKrCKQD3jcdX75pzCUvAjNaIAWNvglbJV/1x0Rj3VNY
-	 nqTdfqSLrBqRWP2wwyK7reuC+ZWFbyyGNmTpywuudqldQmPFcWJdLYLPG3P+KOlj+a3Qd
-	 ydhhX30cdtQ9GmoX0hVUrqmpCuNCyKmiEm3dXtgpAoFG9DSHX7FUyhf0MjGivs1cXDX0g
-	 7VlXMu7fSnizin7VgEsLX2MyBEt3Vdjic+pdKqoB+o9xjtRbWMNyIKWs6/SLGOp4W0Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xeCdzZWf8oFNnFs8o8l6cyhu2LptNrm/tzZ2BsJgv/s=;
+	b=Ub3VOwJX7bxjTdMznC2VcUqp/DvClqUt/MvDYmHkZRi2n1M8U09Akj9VBALfA32hZpYT
+	 qecItK7fCaPRVJVyULrFbEhK3l6k5+VPGNyr7QQZXkz1B2lWea3YFpq7K1jbG52L0SxMS
+	 r/47YJtjQvArg7EslGYi2jK4v958XdzKLXtbBu3h4RskQhmYnpoG2wmtD02MeN5iyDIP6
+	 CPiV6clUrImk51Fg7FQ3PyJ/pi/w39DtkTAR//jP/x0lME5y7KpFMa/jvsNBGttv+7YP9
+	 5Hb26NCU0q3S0xzlbCi4D49OEOjQFT8paJdulBjo1j85RdjV/195jDWOjDu0H663d4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HXRBEyP3;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prHZphVT;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C613606A32F
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 14:32:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C613606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A3BA606A32E
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 14:36:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A3BA606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HXRBEyP3
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ec69f21c42so1288041f8f.2
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 06:32:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prHZphVT
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a3c08d6928so3051769c88.0
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 06:36:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1797604352; x=1798209152; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=sfOcZFVLZ3St8NHty6+rPmsrmrRWzV96qru7GmVf6XQ=;
-        b=HXRBEyP3oShO+i0HIcmV9C8Tt4U2Wp4BjOYLWBrgK5+mvZCN4gMjRL8hgNrSR137WL
-         t6lkmxkwfLxX182BqFgAYFdJ4+OFtn4aUCHqNHaDOy3fKW0QCyX+zK2R0J4FH+XuM/FP
-         P0P9ueHjwnnjvPVVtXy+dYomqJvCW1LYoB4imvaa0lmvZu+4N53vMaL3m1+2AcN5aOCw
-         Ecd+NzE+AYdvzU4eLJqKaRkdL4w+HLi6ahvKMsUTETqYYTumP1aZa8MpCOxz6jYErm7l
-         CFT+XBbonMd+OgBtDZFzQjotw9JQ15vUTDe/wPEL34V3k7h3L2AepeEc6JI737X3BycF
-         h9OA==
+        d=gmail.com; s=20260707; t=1797604594; x=1798209394; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xeCdzZWf8oFNnFs8o8l6cyhu2LptNrm/tzZ2BsJgv/s=;
+        b=prHZphVT0ng2NYPVrJPmc/IUHP8T1/uW6ARZkAy7Blw+wbSgMVzhalHtqSqYMBBYKO
+         NBdQ42ALYOYecPSPJQYLJW1BVMGdJgTDWDd6zwFRXfWYs0o4b0/2+egVa1XV4cgBvjrU
+         oM4jw0MQkTTJG4SzccWc2X/jxn9LSwPRnDPxJk+42dz5WoyTYiBBXtMh9g2p+NrdJyp5
+         +6XBMYnz+adelMW7Q84oEPnlKx2Yu9lvcq60J54ziJVv6ahURts87sMNWoRuSjPT14Hn
+         kxBSqO3h45vJ28VfjZcAj/zn9TS658zipmrORcs+BFinGZFkOtinMS9CKDDn4c0YJjgi
+         jjvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797604352; x=1798209152;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sfOcZFVLZ3St8NHty6+rPmsrmrRWzV96qru7GmVf6XQ=;
-        b=wT1NP4oD6MfHGaagzJ5v7sKRkrxjEoLdqT9DLq0ceu87WwD9JxxSjyA5aREGz2Q1jv
-         QWgRh/HEMy11TXT5SOmLjVTiOzpsgXeCsU9dWZ8/vyM/cGNdSsBcyMQMpUjX0SWb0M1C
-         N++ZHGhgAK4NbNdDjCulBigesiGAEhl1Fu1HENUKHc4NOyj3iqpF38ivzL3cBiOcayFq
-         7XRtBwH27VEGihRAZ1hdPGJfLoNh1PGJQgjGq8rn/Rh0aN05rfLMjk8Gd9ZSsO9OMMrv
-         tK+oFrsrrWOXTqQO4mmPIow7HnG3/3CjFDUnOOiSxa0M/RWcaELSAIMhQcbnWC5fWNtx
-         duZQ==
-X-Forwarded-Encrypted: i=1; AL+hErH+6qQI17ZxVEf1FCI4AJ3TJ7DIaHwOJ8VXEeYrDIC2GHUIF5SX/hXelYUsM2BJ/e1RrV+o61c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGc7464q5GzNKLa4URUpAxVTA8TixOBb/KT/6lyFZLAlSDODT5X
-	+nLOHXzJmq4BK1AeFJN04Apw3rYts70hZ8/6csqVtYgDUDGFMSTpPK6qrZmtfRoaw1odkO8SwP8
-	/Fcm3988y
-X-Gm-Gg: AZFdTZdwHyuPubTz3pbQBIAJ0TXAL8oTL5cwZp2MaWnPaC2M+OuAJ4mHgVnnym4IGYo
-	ErUlte6fE9XmpnjDw1JlOQjCJCnLSU9nxnQXgm3AEUpsAQX4APWDK1uL6eJmYIeC+b6jy69bYrV
-	Ecf2815oW1wGXsdirj3iw26IMjtVjU+CbaMEKRVYUgCUoQo35oSsxqgU6ojh1wwtviSaV4f9NkW
-	tqHWJShjhUtDC9yzLR+akILyW+GpIivoT/wwwxIpimNb3HB/EqJttozbNAd2XylZmVkPdIEheav
-	C9ZmGWSjWSeiZt5wOwrn3QPXlwymV2PVskogvQ7LxVXX04oeWk55Umuj+GZ66TdbD7LtZUTdHOK
-	U8dISZ88YMX0+mxzngtZNmG9boQvwAHeLfV9s81C9beaHaTHgQx9oU1MXHfB7mm2MyYAIp9Rr4z
-	4R5nQEE9trpO9rwwcAeNOPXELyZES7JPxE64xHPGln5rg64iadU5fvj55pVWezJDmtOp7hnYrxr
-	AyPQw0bhBHLLx4iaTAkPV1bkYTk3jwwP1fAPj0+vmHbIVi4cksiOhFJcyjUh37dehh18akg4/rg
-	npuCzzLh22R1M9XJMgC6u5s6mi6A7oOZpklFdu4I/EFiobBg7FBk7BCvZgyt7jwKf8uw4/iW8dl
-	3sn3INySFLSK9qpqPzvnxkf3uQeRM2Q==
-X-Received: by 2002:a5d:5c81:0:b0:4ec:e142:bbb3 with SMTP id ffacd0b85a97d-4ece142bc5emr5990100f8f.4.1797604350573;
-        Fri, 18 Dec 2026 06:32:30 -0800 (PST)
-Received: from [10.0.0.233] (tmo-074-49.customers.d1-online.com. [80.187.74.49])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e616sm21465285f8f.14.2026.12.18.06.32.29
+        d=1e100.net; s=20260707; t=1797604594; x=1798209394;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xeCdzZWf8oFNnFs8o8l6cyhu2LptNrm/tzZ2BsJgv/s=;
+        b=X1bZc/DyUDOHlopOBQJTdd0JfATwcGY/QB68lXymTtWmovIPveBMgedtsSexCRjHyt
+         QvNcCxr+8JMRjl/AgxucRXhMkUoMy3rK7ZZKvTZRz+c04s2TPs2D43TU7n4CBe7F6Sbu
+         Si1YSS0zgiq+g3H9wchICVbgjKLTBrbij9SzwQTaK5VBENo3AfNGpLKoLfRVfep2CuLh
+         S01/kwxLI+hSmEdRP/FdXq7172NF4ePOdc5BTP+MtNkGTEChty1D2FoezcoB6/ElNssd
+         k6AitgAYdqZrNDCd8FHF71s6nREDRB9s0LERpD/c2JasFQOPvIsB672Q8ianSgpyN86H
+         lFuQ==
+X-Forwarded-Encrypted: i=1; AL+hErGBII/MiTovx+X4UOQGeJVvX3Qf25jMlDp4cYO0JHGA/5ELRbloemZ1UToMWQlhVI2WzWQwNnc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG0O8eXFpov4kLMxSUe6+DhlyJehgeRu3AQRNFq+oT1+XsDhW2w
+	3kMNHyVwKa5wGKkabU3tn1z6HFyuWPrV7fCrbr8XUgX1OneQ/XsC580S
+X-Gm-Gg: AZFdTZfdiX1HQwJRFA0BFvqwikbCM2BWwcvSKO0sVaM8WX+3U/Clx5P/OQx5eYpC4bQ
+	eEe+ZVZSeY8SzfKkPk+DwCEign/qerIy8w0Q0tzNj90SUyG9/KJb4/f6zJzcb1l9nRAdeBZuSBl
+	oLDMCjiZwL9lrgmNV99jJflJpdGfJzIq7T2hr6EBlNx1bHcRDO8miA7tRTwCLzsZQ9qMuqEx6zL
+	BfbNZTX1HkwZt8RdahoShGyNGHu8milX0A0vXVy99nEp4j5h+i+RGK/lQhnOmGutSUwYmmoGYb4
+	UsxHQD0t+08ZCNNXYmIlxG6TB7KUwo7LgByu5jgGZjmLGDCM+6ZP6yIsQeQkLeAY3+chEBAyW6J
+	S/AFngvV/cvN4Yb5jsgclDb/rVxBVqw8egI6XzKZKwMWgMUoP2jK06ry1/4dCpLd04d3l7vBdUy
+	g89vvx/QEdNF4HhN/jcnrdpHpxmbN15aoakYrzqWRfYWSkA34NMkWkmCXmYWb9hIP2Odzg868iU
+	GdfpaXYsguTA9du3YY2B7Rue+AQHH2s1tL6yFqI2Qw4ujvDvWWDuDBDMe8fKz60n04R2jFJsUxS
+	8Cx/F8PR5x0fM09fkTfrrrSz2lUkEfKGi8cGZOnFSJ2/JwVsArz/sZ2FFYhhuJ6rGJmN8K2E
+X-Received: by 2002:a05:701a:cc5c:10b0:1b6:aa23:a352 with SMTP id a92af1059eb24-1be94258208mr2165351c88.3.1797604594237;
+        Fri, 18 Dec 2026 06:36:34 -0800 (PST)
+Received: from LAPTOP-D7M84332.localdomain ([104.28.223.141])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841dd718sm27251171c88.14.2026.12.18.06.36.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:32:30 -0800 (PST)
-Message-ID: <94d1fa3b92a60cdb317efd610935d81845ff3bd4.camel@amutable.com>
-Subject: Re: [PATCH] ovl: check ownership before changing system.* xattrs
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>
-Cc: Christian Brauner <brauner@kernel.org>, linux-unionfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, Chris Mason <mason@kernel.org>, 
+        Fri, 18 Dec 2026 06:36:33 -0800 (PST)
+From: Prapti Patra <prpatra1782@gmail.com>
+To: mchehab@kernel.org,
+	linux-media@vger.kernel.org
+Cc: obi@linuxtv.org,
+	rwarwatkar@gmail.com,
+	Prapti Patra <prpatra1782@gmail.com>,
 	stable@vger.kernel.org
-Date: Fri, 18 Dec 2026 15:32:28 +0100
-In-Reply-To: <20261218112032.4010454-1-amir73il@gmail.com>
-References: <20261218112032.4010454-1-amir73il@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+Subject: [PATCH] media: dvb-core: dmxdev: release started TS feeds when PES filter start fails
+Date: Fri, 18 Dec 2026 14:36:03 +0000
+Message-ID: <20261218143603.95763-1-prpatra1782@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,101 +97,85 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Fri, 2026-12-18 at 12:20 +0100, Amir Goldstein wrote:
-> From: Chris Mason <mason@kernel.org>
->=20
-> A missing permission check for system.* xattrs can let a task copy up
-> files that it doesn't own, and change xattrs that the upper fs
-> reserves
-> for the owner.
->=20
-> overlayfs works on the layers with the mounter's creds, so it has to
-> check the caller on the overlay inode first. But xattr_permission()
-> leaves system.* names to the filesystem, and only the POSIX ACLs get
-> a
-> check, in ovl_set_acl(). ovl_other_xattr_set() passes the rest on:
->=20
+dvb_dmxdev_filter_start() starts one TS feed per PID of a PES filter.
+If starting one of them fails, it calls dvb_dmxdev_filter_stop() to undo
+the feeds that were already started. That call does nothing, because
+dvb_dmxdev_filter_stop() returns early unless the filter is in
+DMXDEV_STATE_GO, and the filter is only moved to that state after all
+feeds have started.
 
-Hi Amir,
+The feeds started before the failing one are therefore left allocated
+and filtering in the demux. Closing the file does not release them
+either, as dvb_demux_release() also goes through
+dvb_dmxdev_filter_stop() while the filter is still in
+DMXDEV_STATE_SET. dvb_dmxdev_filter_reset() then frees the dmxdev_feed
+entries, so the demux feeds are lost until the driver is unloaded.
 
-> =C2=A0=C2=A0=C2=A0 vfs_setxattr()
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 xattr_permission()=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 0 for system.*
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ovl_other_xattr_set()
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ovl_xattr_set()
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ovl_copy_up()=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 as the mounter
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ovl_do_setxattr()=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0 as the mounter
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 f2fs_x=
-attr_advise_set()
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 inode_owner_or_capable()=C2=A0=C2=A0=C2=A0 tests the mounter
->=20
-> The copy up stays even if the upper fs doesn't support the name.
+If the leaked feed is a decoder feed, it also keeps its
+demux->pesfilter[] slot. Every later attempt to start a filter with that
+pes_type on the adapter then fails with -EINVAL. This can be triggered
+from userspace with a single PES filter: set output DMX_OUT_TSDEMUX_TAP
+and pes_type DMX_PES_VIDEO0, add a second PID with DMX_ADD_PID, and call
+DMX_START. The second feed fails because the first one already holds
+pesfilter[DMX_PES_VIDEO0], and the first one is leaked.
 
-nit: Isn't this something we want to fix too? For example, by doing
-probing via vfs_getxattr() before going with ovl_copy_up().
+On failure, stop and release only the feeds that were started before the
+failing one, walking back from it with
+list_for_each_entry_continue_reverse(). dvb_dmxdev_start_feed() has
+already released the demux feed of the failing entry itself.
 
-We already have "if (!value && !upperdentry) {" case in ovl_xattr_set()
-to fail early with ENODATA (I guess for this :-)), right? We can catch
-EOPNOTSUPP the same way to avoid useless copy up, no?
+Tested in QEMU (virtme-ng) with the vidtv test driver, using a small
+program that does the sequence above and then tries to start a fresh
+single-PID DMX_PES_VIDEO0 filter. Without this patch the fresh filter
+fails with -EINVAL every time; with it, it starts normally.
 
->=20
-> The fix used here is to require the owner or CAP_FOWNER on the
-> overlay
-> inode first, as ovl_set_acl() does.
->=20
-> Other tasks can no longer set or remove these xattrs on a fuse or
-> NTFS
-> upper fs. Where their calls failed with EOPNOTSUPP, ENODATA or
-> EOVERFLOW, they now fail with EPERM.
->=20
-> Fixes: 1175b6b8d963 ("ovl: do operations on underlying file system in
-> mounter's context")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: Amir Goldstein <amir73il@gmail.com>
-> ---
-> =C2=A0fs/overlayfs/xattrs.c | 8 ++++++++
-> =C2=A01 file changed, 8 insertions(+)
->=20
-> diff --git a/fs/overlayfs/xattrs.c b/fs/overlayfs/xattrs.c
-> index acc54f6138ef5..8f3d3f51fbeeb 100644
-> --- a/fs/overlayfs/xattrs.c
-> +++ b/fs/overlayfs/xattrs.c
-> @@ -222,6 +222,14 @@ static int ovl_other_xattr_set(const struct
-> xattr_handler *handler,
-> =C2=A0			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 const char *name, const voi=
-d *value,
-> =C2=A0			=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 size_t size, int flags)
-> =C2=A0{
-> +	/*
-> +	 * The VFS leaves system.* to the filesystem, and the real
-> filesystem
-> +	 * only gets to check the mounter's creds.
-> +	 */
-> +	if (strncmp(name, XATTR_SYSTEM_PREFIX,
-> XATTR_SYSTEM_PREFIX_LEN) =3D=3D 0 &&
-> +	=C2=A0=C2=A0=C2=A0 !inode_owner_or_capable(idmap, inode))
-> +		return -EPERM;
+Fixes: 1cb662a31449 ("V4L/DVB (12275): Add two new ioctls: DMX_ADD_PID and DMX_REMOVE_PID")
+Cc: stable@vger.kernel.org
+Signed-off-by: Prapti Patra <prpatra1782@gmail.com>
+---
+ drivers/media/dvb-core/dmxdev.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-just in case: For XATTR_SECURITY_PREFIX we just want to rely on
-security_inode_setxattr(), right?
+diff --git a/drivers/media/dvb-core/dmxdev.c b/drivers/media/dvb-core/dmxdev.c
+index 6a825d9bae43..bc2406b7c979 100644
+--- a/drivers/media/dvb-core/dmxdev.c
++++ b/drivers/media/dvb-core/dmxdev.c
+@@ -767,10 +767,8 @@ static int dvb_dmxdev_filter_start(struct dmxdev_filter *filter)
+ 	case DMXDEV_TYPE_PES:
+ 		list_for_each_entry(feed, &filter->feed.ts, next) {
+ 			ret = dvb_dmxdev_start_feed(dmxdev, filter, feed);
+-			if (ret < 0) {
+-				dvb_dmxdev_filter_stop(filter);
+-				return ret;
+-			}
++			if (ret < 0)
++				goto err_unwind_ts;
+ 		}
+ 		break;
+ 	default:
+@@ -779,6 +777,20 @@ static int dvb_dmxdev_filter_start(struct dmxdev_filter *filter)
+ 
+ 	dvb_dmxdev_filter_state_set(filter, DMXDEV_STATE_GO);
+ 	return 0;
++
++err_unwind_ts:
++	/*
++	 * dvb_dmxdev_filter_stop() can't be used here: the filter is not in
++	 * DMXDEV_STATE_GO yet, so it would return without doing anything.
++	 * Stop and release the feeds that were started before the failing
++	 * one; dvb_dmxdev_start_feed() has already released that one.
++	 */
++	list_for_each_entry_continue_reverse(feed, &filter->feed.ts, next) {
++		feed->ts->stop_filtering(feed->ts);
++		dmxdev->demux->release_ts_feed(dmxdev->demux, feed->ts);
++		feed->ts = NULL;
++	}
++	return ret;
+ }
+ 
+ static int dvb_demux_open(struct inode *inode, struct file *file)
+-- 
+2.43.0
 
-Despite these 2 questions this LGTM. Please feel free to add:
-
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
-
-Kind regards,
-Alex
-
-> +
-> =C2=A0	return ovl_xattr_set(dentry, inode, name, value, size,
-> flags);
-> =C2=A0}
-> =C2=A0
