@@ -1,74 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797595132;
-	b=okHs2oB0+ZwwEHYyYyUuKp67NEkWi+5C8MnB/xFQhfcgSE2UYMn20sgjKLhvKSO+ZyrB
-	 /u5lZsNCKtFPkUOMhZshoflPoE7d+Nqt5UR8GygEzQ5K6PcxkA5RNNRcaKNbTwbbOHUHw
-	 tWPheYELvbA8bfP1S2vDN0OPGjl+3ZK01wDwkOEDkhoU4G/DsTOhpjyzOXxNThts/Qa+O
-	 6c80W57VL9T7FwuDrBtcQx9WCYBiPmJiQMHJiigAiMDULjZAiwsd4EKhTaczKKMzFS6f6
-	 KfId79tUd+U09xeTYwn0EClEFOKv8uFPN9I/BlxxjOrwMvPn7FSa2sK+bi+jDo0MvnQ==
+	t=1797595415;
+	b=WeRu1oC23FjGtKFYYRQXIMT2NZ7j7H4zO6wXJCYPQb7WBKEphfxq3tl6zWsLemOnQ09h
+	 rUKBV0fWoCJNz/m93QJAdFl/dELG9f0lqc3i9E5VbMzmKl7Js/v6zBnMfpRmIHz+1AMIE
+	 7Vh7YhK86S0JzDapsZQWTO6gsuNUAvKqdmeHGhxeWnkQKjKPJOA17/BwyO8B+jmUToJE2
+	 uIIRiKGKGIPklMFVXn8o6rVNVo2cWBKUJyAjDGldxlyS07OPuw0UsK0FP/iP2YOznbBza
+	 suJhCrw5j6qlFYJB8Hl8XOZAyd2ekiUHQqsFFEvsyFd+QNazliSt+bEBPYppdSEqdww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797595132;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=PS1L7ggr67DreBEtVylfdrzG4E7dmjoYBo4zKpPNQiA=;
-	b=AfGU+orjdZJDnhZ5uqqZk+JXNNyCfNH0qk0heYD+wm7qArGNQ8a5XSqOiQ3arBQth4M/
-	 t/o11T6DAcGaiVOryvbnjMAj0ZUJAdZVWzDUQAGUUm8Psq125sfUqBH3LHrdpX5W5sR4c
-	 g2IuwiPm6vKng6Wcqi0+F469yAIT09k6mGnHjvo9lhUqcp/DhFzDkU7tgXgYoQ9aVc2Rd
-	 Q9JiUyzraowJ/X6fJlWwQ0dlrsV9SaUW36SNPqB1mnBZbPIWxwVaXU7SGRXhaoiAon2Go
-	 OqAIA6N3fOqAQX2toRIfagWBhU3LadnC7GfoHtGkQ52/DURT47trM3Yk0BCL3K240IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595415;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ZOabK49R1aIccjH+irRR+EJ70fPaWK/LCRQRZjzzvS8=;
+	b=eSEmusthoy4KpYJpUrmrtKeTeSm9yHVjX1P4s4E6HDiUupBk6Bh/M/7i5tES9PrkXQ2F
+	 DghCu5csgf6XNRwJ6qf5fRJZ06OJ/G877ytcllaOazeeecmApryvqMzJOWQkLXqq+m0ZE
+	 bmyKYLtx//FMtSaVFvbr2h1g6g06kzZgXyXNbAUtUTLvPBQBJIdwKg6aLF9hf/qoh73r2
+	 67rB/aWGL5tNueDXTmG1lmxwt9vNpCkw4JTH/+wXXni2e1/lLQtM1gwxCLCTN9r2sKxrU
+	 0/G/OExMQcN0DgCiKXJFtxlaZegEyJcCSKyMoKbm4GfAseZeus3mxj0qEV9qW70BU8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OQUutho0;
-	arc=none smtp.remote-ip=209.85.216.71
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yy7oRrQM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42825606A32D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 11:58:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42825606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--kuniyu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4213606A32D;
+	Fri, 18 Dec 2026 12:03:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OQUutho0
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b574438300so2429268a91.3
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 03:58:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797595132; x=1798199932; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PS1L7ggr67DreBEtVylfdrzG4E7dmjoYBo4zKpPNQiA=;
-        b=OQUutho0e8c12bL/B+/AWQuMSBJ0jtUoBG17x+ruqiMiXZwluWWcsuSRe3oPUuI8Z3
-         aCWvxRhwxLx9w10nHb/5eMf5zFnygm6WD1xqqzRsCMdZKb0Z2Yo5u6lxIVV7D6OBo0b7
-         9tiNHojCTDhRnjuyA2IBxUZVSlNUDllsbdFEBkF5E9VFLqy6COlG8vDnxKglyj0Y0MKo
-         m4PcBby5m5k8mQ4KC2gFK+oeheDywQFtmKStoMc8Y1qmLtsLX+KvYepVjUyuHBZqgp2o
-         XAma1Okos9gt7Do8JQGwoqXWb3Y8atuEbmb6omRQNnNK+azdA9IzJGDv5esCliEAUw/g
-         3meg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797595132; x=1798199932;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PS1L7ggr67DreBEtVylfdrzG4E7dmjoYBo4zKpPNQiA=;
-        b=cGcgCzxryx1LxdD8pgiYadCxeRPbafybZjmkpMCKNsQk8qB+rpqy7hYjDpyQqfuAwv
-         LORgT/fXGOhQgQv/wDklPf4DpsxEthBSpS34eAMXaLmlib4ueHsVB1Zj9y2L41vQX0yc
-         05PPYGyNnIYMjBuHy8X3+KKWIXNa38Q2K0vq6kqZ4FtlQKpSNavSmNWIp/+yxKnIdA0g
-         J5vK5CszDRZf2RAX26MoLH1lSVVS31S9OwSTL9QBORrJDPzE62ZIr+FJjbSXbNGtoVVp
-         4E1oZBPGDO+7ECHGImts1682kCuve8BlKiXlmQCRRrIy0/0uzu8dliU9H+tj7UcijXKH
-         ZKIw==
-X-Forwarded-Encrypted: i=1; AL+hErHz91bM8GsdAi66T12uRz4CbKC7MxhSiHQQb1J0vaOz7hZ19erMmOzseJqDj7pbHDpbQNghcxI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYI6VmV3Rqft7T+deGgMJ6CBvdgERTVyVCKqV0FWqolw0aDN7X
-	l9ddnkRAteznV6XrndWr8jYHnXRyJxM5RBqtYpZ4x4D4Xkee9jigZOaYEerChwiepGBx52Sz/7w
-	LUBxo+Q==
-X-Received: from pjto19.prod.google.com ([2002:a17:90a:c713:b0:3b4:1a46:d2f4])
- (user=kuniyu job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:4c82:b0:3b4:1934:721a
- with SMTP id 98e67ed59e1d1-3b98f6cc27bmr1757977a91.60.1797595131377; Fri, 18
- Dec 2026 03:58:51 -0800 (PST)
-Date: Fri, 18 Dec 2026 20:58:50 +0900
-In-Reply-To: <20261216120404.199298-2-edumazet@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yy7oRrQM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9211F000D9;
+	Fri, 18 Dec 2026 12:03:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797595415;
+	bh=ZOabK49R1aIccjH+irRR+EJ70fPaWK/LCRQRZjzzvS8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Yy7oRrQMrJ3kukRSvMFc0zcZhuRyfiSfD4yhgoeY0sceAVEVA/RhIFG2KYK3Awedj
+	 uQhMKIkHnvNNFbvi7xEkMkhkWkG+9csTTw20dOYXYNxDEFE8jqSCjDYirViTjL/QA8
+	 rkQIJbcvs6IP+CuohMjhrD5AirOW8rUdISl2ngJGp+Ce/es4qD058jSHrP9Hr0GQ+g
+	 XxCcz0rCRnZhit8xCr1a8Egd2Dm4I4MExrKTAF7HXdB3fnLazAnkYlZR/rA+FhGeMh
+	 lGpDAKITCORhYdcSZ78YAcSU6SOqv1FmSmR6zE+5s34uThYYbAVXjV6LJIwnF4U1Hr
+	 gNbrfecj8L1Sg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Stefan Metzmacher <metze@samba.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Tom Talpey <tom@talpey.com>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org,
+	Sasha Levin <sashal@kernel.org>
+Subject: [PATCH 6.18.y] smb: smbdirect: use separate cqes for MR registration and invalidation
+Date: Fri, 18 Dec 2026 07:03:33 -0500
+Message-ID: <20261218120252.2646281-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <2026121647-darwinism-cavalier-8b80@gregkh>
+References: <2026121647-darwinism-cavalier-8b80@gregkh>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -77,62 +63,113 @@ List-Subscribe: <mailto:stable+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261216120404.199298-1-edumazet@kernel.org> <20261216120404.199298-2-edumazet@kernel.org>
-Message-ID: <ayUf3KNTdwuklbs7@google.com>
-Subject: Re: [PATCH net 1/2] tcp: do not let tcp_data_queue_ofo() drive
- sk_forward_alloc negative
-From: Kuniyuki Iwashima <kuniyu@google.com>
-To: Eric Dumazet <edumazet@kernel.org>
-Cc: "David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
-	Neal Cardwell <ncardwell@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
-	stable@vger.kernel.org, Manas <manas@hacktron.ai>
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 13:04:03 +0100, Eric Dumazet wrote:
-> tcp_data_queue_ofo() reserves memory for the incoming skb with
-> tcp_try_rmem_schedule(), but only charges it with skb_set_owner_r()
-> at the end of the function.
-> 
-> In between, skbs from the out of order queue that are covered by
-> the new skb are freed. Since sk_mem_uncharge() reclaims eagerly,
-> sock_rfree() can give back to the protocol the pages that were
-> reserved for the new skb, leaving less than one page
-> in sk->sk_forward_alloc.
-> 
-> Charging the new skb then makes sk->sk_forward_alloc negative.
-> 
-> A negative sk_forward_alloc then confuses tcp_wmem_schedule(), which
-> can return a negative length to tcp_sendmsg_locked(), triggering
-> a WARN_ON_ONCE(bytes > INT_MAX) in check_copy_size():
-> 
-> WARNING: ./include/linux/ucopysize.h:57 at tcp_sendmsg_locked+0x1150/0x13a0
-> Call Trace:
->  <TASK>
->  tcp_sendmsg+0x2f/0x50
->  __sys_sendto+0x20f/0x230
->  __x64_sys_sendto+0x24/0x30
->  do_syscall_64+0x91/0x550
->  entry_SYSCALL_64_after_hwframe+0x76/0x7e
-> 
-> Call sk_forced_mem_schedule() before charging the skb, as done
-> in tcp_collapse() in commit 031c403d13e5 ("tcp: do not let
-> tcp_collapse() drive sk_forward_alloc negative").
-> 
-> The report does not state how the issue was discovered. It came with
-> a C reproducer using socket filters to drop selected segments, so that
-> a retransmit replaces a smaller skb in the out of order queue while
-> the host is close to the tcp_mem limit. Running it in a virtme-ng
-> guest, on an unmodified kernel and without error injection, showed
-> sk_forward_alloc at -17235 in SO_MEMINFO, followed by the warning above.
-> 
-> With this patch, three runs of the same reproducer showed a positive
-> sk_forward_alloc and no warning.
-> 
-> Fixes: 4890b686f408 ("net: keep sk->sk_forward_alloc as small as possible")
-> Cc: stable@vger.kernel.org
-> Reported-by: Manas <manas@hacktron.ai>
-> Signed-off-by: Eric Dumazet <edumazet@kernel.org>
+From: Stefan Metzmacher <metze@samba.org>
 
-Reviewed-by: Kuniyuki Iwashima <kuniyu@google.com>
+[ Upstream commit 108fabae9ab2430f29bc0510b158c92506f6331f ]
+
+smbdirect_connection_register_mr_io() posts a signaled IB_WR_REG_MR
+with mr->cqe.done = smbdirect_connection_mr_io_register_done, and
+smbdirect_connection_deregister_mr_io() reused the same mr->cqe for
+IB_WR_LOCAL_INV, overwriting cqe.done with
+smbdirect_connection_mr_io_local_inv_done.
+
+If the deregistration happens before the REG_MR completion was
+polled, that completion already ran local_inv_done(): it set the mr
+to SMBDIRECT_MR_INVALIDATED and completed invalidate_done too early,
+so the mr went back to SMBDIRECT_MR_READY (and ready.count++) while
+the LOCAL_INV was still outstanding. Its real completion later set the
+already reused mr to SMBDIRECT_MR_INVALIDATED again, leaving
+ready.count counting mrs that are no longer READY, which can make
+smbdirect_connection_get_mr_io() spin forever.
+
+Rename mr->cqe to mr->reg_cqe and add a separate mr->inv_cqe for the
+LOCAL_INV.
+
+Fixes: c7398583340a ("CIFS: SMBD: Implement RDMA memory registration")
+Cc: stable@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Reviewed-by: Paulo Alcantara <pc@manguebit.org>
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+Signed-off-by: Namjae Jeon <linkinjeon@kernel.org>
+[ sashal: adapted the patch to the pre-refactor SMB Direct code layout ]
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+ fs/smb/client/smbdirect.c                  | 12 ++++++------
+ fs/smb/common/smbdirect/smbdirect_socket.h |  9 ++++++++-
+ 2 files changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/fs/smb/client/smbdirect.c b/fs/smb/client/smbdirect.c
+index e2b20219ba2c7..634443dc8564c 100644
+--- a/fs/smb/client/smbdirect.c
++++ b/fs/smb/client/smbdirect.c
+@@ -2599,7 +2599,7 @@ int smbd_send(struct TCP_Server_Info *server,
+ static void register_mr_done(struct ib_cq *cq, struct ib_wc *wc)
+ {
+ 	struct smbdirect_mr_io *mr =
+-		container_of(wc->wr_cqe, struct smbdirect_mr_io, cqe);
++		container_of(wc->wr_cqe, struct smbdirect_mr_io, reg_cqe);
+ 	struct smbdirect_socket *sc = mr->socket;
+ 
+ 	if (wc->status) {
+@@ -2944,8 +2944,8 @@ struct smbdirect_mr_io *smbd_register_mr(struct smbd_connection *info,
+ 	ib_update_fast_reg_key(mr->mr, ib_inc_rkey(mr->mr->rkey));
+ 	reg_wr = &mr->wr;
+ 	reg_wr->wr.opcode = IB_WR_REG_MR;
+-	mr->cqe.done = register_mr_done;
+-	reg_wr->wr.wr_cqe = &mr->cqe;
++	mr->reg_cqe.done = register_mr_done;
++	reg_wr->wr.wr_cqe = &mr->reg_cqe;
+ 	reg_wr->wr.num_sge = 0;
+ 	reg_wr->wr.send_flags = IB_SEND_SIGNALED;
+ 	reg_wr->mr = mr->mr;
+@@ -3014,7 +3014,7 @@ static void local_inv_done(struct ib_cq *cq, struct ib_wc *wc)
+ 	struct ib_cqe *cqe;
+ 
+ 	cqe = wc->wr_cqe;
+-	smbdirect_mr = container_of(cqe, struct smbdirect_mr_io, cqe);
++	smbdirect_mr = container_of(cqe, struct smbdirect_mr_io, inv_cqe);
+ 	smbdirect_mr->state = SMBDIRECT_MR_INVALIDATED;
+ 	if (wc->status != IB_WC_SUCCESS) {
+ 		log_rdma_mr(ERR, "invalidate failed status=%x\n", wc->status);
+@@ -3048,8 +3048,8 @@ void smbd_deregister_mr(struct smbdirect_mr_io *mr)
+ 
+ 		/* Need to finish local invalidation before returning */
+ 		wr->opcode = IB_WR_LOCAL_INV;
+-		mr->cqe.done = local_inv_done;
+-		wr->wr_cqe = &mr->cqe;
++		mr->inv_cqe.done = local_inv_done;
++		wr->wr_cqe = &mr->inv_cqe;
+ 		wr->num_sge = 0;
+ 		wr->ex.invalidate_rkey = mr->mr->rkey;
+ 		wr->send_flags = IB_SEND_SIGNALED;
+diff --git a/fs/smb/common/smbdirect/smbdirect_socket.h b/fs/smb/common/smbdirect/smbdirect_socket.h
+index ca22b7c2d3a7f..50ac2327b927a 100644
+--- a/fs/smb/common/smbdirect/smbdirect_socket.h
++++ b/fs/smb/common/smbdirect/smbdirect_socket.h
+@@ -523,7 +523,14 @@ enum smbdirect_mr_state {
+ 
+ struct smbdirect_mr_io {
+ 	struct smbdirect_socket *socket;
+-	struct ib_cqe cqe;
++	/*
++	 * Separate completion entries for IB_WR_REG_MR and IB_WR_LOCAL_INV:
++	 * smbd_deregister_mr() can post the LOCAL_INV
++	 * before the REG_MR completion was polled, and with a shared entry
++	 * that completion would then already run the LOCAL_INV handler.
++	 */
++	struct ib_cqe reg_cqe;
++	struct ib_cqe inv_cqe;
+ 
+ 	/*
+ 	 * We can have up to two references:
+-- 
+2.53.0
+
