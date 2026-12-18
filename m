@@ -1,89 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588711;
-	b=qD9f41dJNiN5qBrg0C7ukSQSqLlL8fdrJYgyNCLZXpjzPEe1a47IoKq+qem+jAq7G4rW
-	 XQiuYe5GNagIyWtUx4ixlAWefPgwgWnuK/xAt1DOXA1EmLpdGVnffELmtXaHug+M0CHdB
-	 b51cWb+RdfNVr6Nq9bJCHksleAS4U5g5S3ZMcrLrrfTgYN5CO0yjTuUWiHt6q5USByaSz
-	 w5qJHQFbTOlgZ8s5ONRGv/1uyorSfjFGxFUdmU6P6LpSqPDMKaT8v1gCJgu+gw2Fd3W+C
-	 uw9U6wrSlYxvE7nBN1V1X0PNQy5LfpYd0HCELmE16R7GSWD0WD+B8he9LMDA2W3Rimg==
+	t=1797588790;
+	b=E27P6Eo89ldMFoAzN+BXas9hr8pZgWi9RFxGVw9tTQUE9uqPNj+uOYWRXrPTypwun7vS
+	 oY6aeo8+A1AosXio0PMKDFUERCcyQYPPrLRM9KdhwNPV0mcy6Vwb+w0IzxjnSNa9YpKK8
+	 L/60Dt69YESRXAunks6uy5T2af7ozDK+aKZZTZqK3Q8duHaXhXzFba0c+0d6X7Pxk5HUs
+	 9AjxYwaf8Mm15nHFCRxpxbHmDamxcZEMGVLKhIBmEyX6FkMjQkMGzbd+iEBMdYi5U5Ftf
+	 AXFmABEJxyOQVUZQHuaFBpn6VZ9+oZrGEe+P/xJyy+vmDu4E192xw4RZXyj7sUxVLzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588711;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797588790;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=NUAR21k4lkHW83ru4SbCLRJeBU9/TjJfsmaMvqPL4v8=;
-	b=to4ABaI03B7B7BN8G2FMw+aeQfxvxjNYzw/ytNpBukffEPIYkhOUhIee1uLmmVH6////
-	 zuuKG7r5JShOGsqbBIxmC5OBkQ/qVlDHJeg3dZcRRqbCpL7sgO5IvTo9U9IvqmFGfsPh5
-	 cX3PBqkGumEFegzaDlA498fLqx5HdmfYuYtl+QOOFUMpxoLptu6dVxFisGtP/BTPqQTfJ
-	 p+PRKVxJhUX5STa3BlHReqXeGQF5B2NLXIaBPscSvRWz4pgYZpdF+p02fnBKtMnpakRfB
-	 ut1eUn1l4geh7N/wh5L4V8aXwdchLisiB/tnfNyERJedbF0Hyd6SvjDRs6XSQ1J7e1Q==
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=6q5B+GbFGSpQWJHHB3vn3dl7DLpLZOWIynVKVisIBhY=;
+	b=zwtGFCP+6pSjUuJ1tzg5dW6zkYPdeOL7C/QKDEvsCqFU5kFFG+1uM4SgUGJZXmG9MuXV
+	 jDYZl0U9Omgt0FQ/mv02co79t3a9tL6kTwCs3ctv3KxHI2O1PzOQnlk2w5uJBcE+Nh252
+	 YYaLX7Xhrj/8fb8UMcJeRztUyxUpozMrd9fNr8PLsFbtMyJFa4GCNk0sLHIR0g3oMeTVM
+	 wfFWYmtivLRVvfRGyXaGtXs/x3/OLBYb8wnoXq9KQlxI1c3tt07jbC+ME3u4Pn6otuFUY
+	 iWtG2zTj+7XU4IZ2eivh/NlkBKcnZu41Y0L0zDh8BXvtnlVEigBkPybHJ+70tojFskQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LkB+cViK;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lE1HVi1K;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF929606A687
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 10:11:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF929606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9854606A32E
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 10:13:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9854606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LkB+cViK
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so1978587a12.0
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 02:11:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lE1HVi1K
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c4d28f75d62so264592966b.0
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 02:13:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797588707; x=1798193507; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NUAR21k4lkHW83ru4SbCLRJeBU9/TjJfsmaMvqPL4v8=;
-        b=LkB+cViKflNmXy3dHVCoWYIKN00bbPO+HlhgPnGrg2h6nnTBqi9q2O04HoeabQc1pO
-         dS4g1sMubUacBNVzCbOkWVJ8uFjfi7BXhkzccft1iOEsG0o7l5OdoNhF2IhCjHcjDSYX
-         C6A8sPd9ObQmDykLhtJZJKjVRuo1RfTmiPgGeCnhq9wb8t9pxYBH6A3Md+URUE940j4z
-         YdleflDghWw72uf2nNN4dOpNod11slsCUEApOm72C1vKTVeWnUMuuJh9Z1lHA36KlbEf
-         lPYEzjAl5GQP/wdmydDLfFrwPokf3jVCzjVflqvQ8ZOEZxCS0jcr0jGaPOjImAPCVcWt
-         hukw==
+        d=gmail.com; s=20260707; t=1797588788; x=1798193588; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=6q5B+GbFGSpQWJHHB3vn3dl7DLpLZOWIynVKVisIBhY=;
+        b=lE1HVi1KvZHW3gOo0nLlZ8Q/45eVxTic9gi6d9bYkqZoGw6kqMpc6v9bBnmoOHKkg7
+         REw9ZHzemMvpbC7bbPRoKlUBXBWWh80i9LozfDumoMLEPTV2B2EB8xsH8bXV/3VQbMZl
+         KU/sj1RGxFiAHalE47Qjhru7KMUoOiFZdLZsQkxXneDgY4ycltqAEw0CMcSRRQIcvKBn
+         x5ixgVhf8guypjT97tpz7rddd2bDHPKn2gWGQ7siRdD6qOsFeRv3v485V9n0waCF0DxH
+         RunzkIAPCrseJzAcanWOKiNIhXEBW28R/ZpxFuO5eK+17frbGBbAVfnn8M2wH1CltWLj
+         PzYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588707; x=1798193507;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NUAR21k4lkHW83ru4SbCLRJeBU9/TjJfsmaMvqPL4v8=;
-        b=Kxvf61Qv9NEw10oOxQLETRKQdrkma0fiEccxTfDEecsnTyzxbXSGHb2FiV9ZUeKcva
-         X1eIrI0NiJPGS7dlDJr/fnW0dC9KrHzPwVnNq0EORTf3Bnzw8kPjsmKEWIEuZ1Ou0Q4w
-         E9kbU+G0ZZPy64RjRls1yad9tzw/9f2/aCMyEb0J2+ZFfEhdvgjbSYg9OoA7zBjlMYzL
-         hw5mhxNHhf6hZDom824cRKIxQD2btOjcJdG18gBsOWQgHzihuLV6sGt7Ctj6WhvvtT04
-         Dkm1FiGx6OfSOBxPEyTZ60I4F5hxBdcSXCfG70NByPTqiAheChVonjXpRp3pXD5vAVQv
-         pFAg==
-X-Forwarded-Encrypted: i=1; AL+hErFNBsCuVeavM8mU+Qa4THi+PW/Dh7VUy7oXW+g95SABarG7zn8LDU3yZTm8EOBK+/wGhdnHCio=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG4Hhk5L1VTzDDxw5SUkrkKdza/6XL4cx2b6Y26gtRHHqbX0/r1
-	GKndBosVjPWui7HcwZ8RVPgYnAO8F9SvQis9KVV7J52CrkA61xrjAUEzEH7VQzRGby8=
-X-Gm-Gg: AZFdTZfVZZ2U4Ee5O61ES3hwcQIrkH8PokbQEi86Z005fbn00p/e2DRFYtvNRkcaKmi
-	bpHZS0t0YhrJFWvFValfF1a60m7omNqv0nPviwI1sz6sX4qr7mR85OZAZnHc3wv5caE+nMYyP0/
-	+cpnUJWlR6n6fYDuKP7bUXi9H3jh68y2nbO9GIQLYnCWuIxfp4r2mkkY/0yuAT+y1TVAGup8+/J
-	w37Xz7gT3b/ncEq0Jm/4oZQR0IVMehKSYmWVGTeOlmiY8wJSQNBMDwoNJqrZdJhiv4ergXS3RxH
-	s9rs8ioV1H37XwxtRGmG/DxErEC3W/M2Q888igy/4CzKU6dnFkqjs0VXKO+qrk2SYKpHJUtbDr4
-	xn6+72e+kzAtB0hFZiVPStLiCHjFGaGQQPTtIMEcZ6DDd89KJnfN/Y6M6ZUJAi2JUCeWAd62MqK
-	EbTbohxUnpt0WVzyalD6VPcyrZBSizLtIcZa4v+CdXoUvEsGoZtPOtM1kLBDNhdNgl94kmuArs8
-	pFP+5OEToF8Ri+2ZbUFFKhl62QEWlUSFZFKmsz8llgdsRIHBFGsf6p6F4Ia/jce4iInqyU/fUrQ
-	lvDwpZPOFjhfN62s0torRRlhpRyblpm/IsQsxWWj6hvUiYoTM8arajGJX5WcAJ20tS6gc2D9xmj
-	OhO7hfPFIcurKpPy8EarEUkwTS+SWhd2XMSiy/p4=
-X-Received: by 2002:a05:6402:c542:b0:6ba:6ec7:abed with SMTP id 4fb4d7f45d1cf-6cb35483337mr1909889a12.27.1797588707057;
-        Fri, 18 Dec 2026 02:11:47 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805c1d950sm3882837a12.21.2026.12.18.02.11.45
+        d=1e100.net; s=20260707; t=1797588788; x=1798193588;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=6q5B+GbFGSpQWJHHB3vn3dl7DLpLZOWIynVKVisIBhY=;
+        b=2wl49qd2d46RyxbEalnmwjWcT5cbw1WSvxnBjn4zstothnHCFtlH3VCHvwsJQdFoJI
+         57neKo/+fuwlrUSsyLZuQHdBUkyuPnoCXioKuqawhchRZ02vi/At+i1cxgwcBOiF44hH
+         4BBJN2yEtgeAwhVqXdcFMnjhsNZhaZIVVh+pXuCTprh1tTym3MJzEcYHeAF4OCWBE5w4
+         BaxMeFPBgbW/3FbMSj+8uBt8otRPiS4f5fwl7ET54/xkU5/C5fw0W9T9dvuCkwtrOW95
+         022Dm6MuGPN/gQIdxTx/Db6OSQHx9+V5r3+UA9VptpRfL5APMgJ0fo08JmNYlorfHP4l
+         vsNg==
+X-Forwarded-Encrypted: i=1; AL+hErH2QAhKPzqBFuzSnZy6iA1tHRw0wItbZ9BA6k7qanY5BfeAjwOQ+tPiQlF2BEMlBFBXv/SLumw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGXBuL+t4H2Jg+ZRSBKbMZPOU+A+vjjOH5GW2WrdSBz3iO/zSDW
+	eM646fy9GZ24b9EyAHoA4JFezR6A0PSAH6TJvKDP3h7BreN3Quk2Ylli
+X-Gm-Gg: AZFdTZfPezNiMot3owwBOOOQA3Ddp+PkJ7faQG9mKhx56vMCHzST1yqkJk9maFr4sgL
+	L9JSTCuHMm2d24jodi3TEYBQNGa9D7Nk407RSRU+9fIA5SEO4/Fbkj74geLJZ8xUOpjixDuL6TY
+	y+B4hEU/NZQVRzPrYIqTqOSINEUf7/5zi9dPjWGCCYcyKj1Q/i562mY+BMHI8+scbYH57nrgS3x
+	JwHDDHsXTt0JtmI1KogPFHmgdY2u2xg8WgpdzOsH7vk1L7NWO0ZJ6e9B0SFAwSwxv45T5NdI43W
+	TaMpixV277cU+4COrqWIqitOh6iBq5qKfjxIwuX3f7Nr5VDLcxZ/4S+QCJG6bESF2OBPi7qYyP+
+	17LTz9itNQri4IPnDtJyK2+0u0Udqs7PoOQq63DweUCJJcAU+GXJj030xnbCF0w1AEVnsGnCEFq
+	kWNHf4xEeaQJoW+TPI8XTm4HtLNaljIqpBVhqifVSCm0ZpC9jT6523zD4EVKeNp2nRnK1gWKCJQ
+	QQmInWIYWSoEEcnbbEskXjHZTaK+dMFxTiB4p4Q96uWKhf1CKAaq14iQrgjPSvYxt1ARHR3Tm1u
+	/4Wt/m6/BZTn+/MriaIDYHOXP7F3S8iGOQYslIHmHOIaIrsb68rov6Dyr3Q=
+X-Received: by 2002:a17:907:3f1e:b0:c56:7855:1f42 with SMTP id a640c23a62f3a-c56a3532fcamr331578566b.14.1797588787511;
+        Fri, 18 Dec 2026 02:13:07 -0800 (PST)
+Received: from [192.168.66.14] ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb84ef5ae2sm13568852f8f.34.2026.12.18.02.13.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:11:46 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Fri, 18 Dec 2026 10:11:38 +0000
-Subject: [PATCH RESEND v2 1/3] phy: samsung: gs101-ufs: terminate
- pre_pwr_hs config
+        Fri, 18 Dec 2026 02:13:06 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+Date: Fri, 18 Dec 2026 11:12:55 +0100
+Subject: [PATCH] drm/vkms: fix CPU lockup when a commit spans two CRTCs
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,81 +91,111 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-gs101-ufs-phy-oob-v2-1-446067929919@linaro.org>
-References: <20261218-gs101-ufs-phy-oob-v2-0-446067929919@linaro.org>
-In-Reply-To: <20261218-gs101-ufs-phy-oob-v2-0-446067929919@linaro.org>
-To: Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-phy@lists.infradead.org, linux-hardening@vger.kernel.org, 
- llvm@lists.linux.dev, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- stable@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-vkms-lock-scope-v1-1-f01390694a12@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrDtgopjiVaSLGic6Wo1kqgji3
+ Y26/Hi8fwehwCRQJjsEWlnYTxHqlYDtvlNLyE006FQXSqs3rsMo+PN2QLF+JjTGmdzpTMUV4ms
+ O5Hi7i9XnsSx1T/Z/ZeA4TpBLbzJzAAAA
+X-Change-ID: 20261218-vkms-lock-scope-77f74f231121
+To: Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Melissa Wen <melissa.srw@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ =?utf-8?q?Jos=C3=A9_Exp=C3=B3sito?= <jose.exposito89@gmail.com>, 
+ Harry Wentland <harry.wentland@amd.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Joel Winarske <joel.winarske@gmail.com>, 
+ Oarora Etimis <oaroraetimis@gmail.com>
 X-Mailer: b4 0.15.2
 
-Booting a gs101 platform with KASAN triggers a global-out-of-bounds
-read during UFS PHY calibration:
+Move vkms_output->lock from vkms_crtc_atomic_begin() to the
+composer_state update in vkms_crtc_atomic_flush(), and drop the now
+empty atomic_begin hook.  With two CRTCs in one commit, the old
+begin/flush pairing re-enabled interrupts while the second output lock
+was still held and the vblank hrtimer could deadlock on it.
 
-    BUG: KASAN: global-out-of-bounds in
-     samsung_ufs_phy_calibrate+0x144/0x530
-    Read of size 1 at addr ffff8000825a894d by task (udev-worker)/179
-    Call trace:
-     kasan_report+0xb0/0x108
-     __asan_load1+0x98/0xa0
-     samsung_ufs_phy_calibrate+0x144/0x530
-     phy_calibrate+0x70/0xc0
-     exynos_ufs_pre_pwr_mode+0x280/0x2b0 [ufs_exynos]
-     exynos_ufs_pwr_change_notify+0x208/0x2b8 [ufs_exynos]
-     ufshcd_change_power_mode+0x58/0xd0
-     ufshcd_config_pwr_mode+0xf4/0x1f0
-     ufshcd_post_device_init+0x2fc/0x4c8
-     ufshcd_init+0x12bc/0x18a0
-     ufshcd_pltfrm_init+0x200/0x3d0
-     exynos_ufs_probe+0x48/0xa0 [ufs_exynos]
-    The buggy address belongs to the variable:
-     tensor_gs101_pre_pwr_hs_config+0x2d/0x40
+Also take event_lock with spin_lock_irq()/spin_unlock_irq() in
+atomic_flush(), as it is no longer acquired with interrupts disabled.
 
-samsung_ufs_phy_calibrate() iterates through each configuration table
-with for_each_phy_cfg(), stopping only when cfg->id is 0.
-tensor_gs101_pre_pwr_hs_config[] omits the END_UFS_PHY_CFG sentinel,
-so the loop reads past the end of the two-element array into adjacent
-memory (offset 0x2d is cfg[2].id).
-
-Add the missing END_UFS_PHY_CFG terminator to
-tensor_gs101_pre_pwr_hs_config[].
-
-Fixes: c1cf725db106 ("phy: samsung-ufs: ufs: Add support for gs101 UFS phy tuning")
-Cc: stable@vger.kernel.org
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
+Fixes: 64229b846a7e ("drm/vkms: Allow to attach connectors and encoders via configfs")
+Cc: stable@vger.kernel.org # v6.19+
+Reported-by: Joel Winarske <joel.winarske@gmail.com>
+Link: https://lore.kernel.org/all/CABKMkP+JCX7V_WPM4u4bVFU4ZKxeQY3Ax7nnLrMk9E5V8jMf5Q@mail.gmail.com/
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
 ---
- drivers/phy/samsung/phy-gs101-ufs.c | 1 +
- 1 file changed, 1 insertion(+)
+Joel's reproducer creates a two-CRTC vkms device through configfs.
+Lockdep reports the nested vkms_output->lock acquisition as possible
+recursive locking; without lockdep the CPU stalls in the vblank hrtimer
+interrupt.
 
-diff --git a/drivers/phy/samsung/phy-gs101-ufs.c b/drivers/phy/samsung/phy-gs101-ufs.c
-index a15e1f453f7f..d4af94f3fed4 100644
---- a/drivers/phy/samsung/phy-gs101-ufs.c
-+++ b/drivers/phy/samsung/phy-gs101-ufs.c
-@@ -98,6 +98,7 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_pre_init_cfg[] = {
- static const struct samsung_ufs_phy_cfg tensor_gs101_pre_pwr_hs_config[] = {
- 	PHY_TRSV_REG_CFG_GS101(0x369, 0x11, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x246, 0x03, PWR_MODE_ANY),
-+	END_UFS_PHY_CFG,
- };
+Stable backport note: v6.19 uses struct drm_atomic_state * in
+atomic_flush(), so context adaptation is needed there.
+---
+ drivers/gpu/drm/vkms/vkms_crtc.c | 21 ++++-----------------
+ 1 file changed, 4 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
+index ab8ef23d93c4..3aa6d4f59bda 100644
+--- a/drivers/gpu/drm/vkms/vkms_crtc.c
++++ b/drivers/gpu/drm/vkms/vkms_crtc.c
+@@ -159,45 +159,32 @@ static int vkms_crtc_atomic_check(struct drm_crtc *crtc,
+ 	return 0;
+ }
  
- /* Calibration for HS mode series A/B */
+-static void vkms_crtc_atomic_begin(struct drm_crtc *crtc,
+-				   struct drm_atomic_commit *state)
+-	__acquires(&vkms_output->lock)
+-{
+-	struct vkms_output *vkms_output = drm_crtc_to_vkms_output(crtc);
+-
+-	/* This lock is held across the atomic commit to block vblank timer
+-	 * from scheduling vkms_composer_worker until the composer is updated
+-	 */
+-	spin_lock_irq(&vkms_output->lock);
+-}
+-
+ static void vkms_crtc_atomic_flush(struct drm_crtc *crtc,
+ 				   struct drm_atomic_commit *state)
+-	__releases(&vkms_output->lock)
+ {
+ 	struct vkms_output *vkms_output = drm_crtc_to_vkms_output(crtc);
+ 
+ 	if (crtc->state->event) {
+-		spin_lock(&crtc->dev->event_lock);
++		spin_lock_irq(&crtc->dev->event_lock);
+ 
+ 		if (drm_crtc_vblank_get(crtc) != 0)
+ 			drm_crtc_send_vblank_event(crtc, crtc->state->event);
+ 		else
+ 			drm_crtc_arm_vblank_event(crtc, crtc->state->event);
+ 
+-		spin_unlock(&crtc->dev->event_lock);
++		spin_unlock_irq(&crtc->dev->event_lock);
+ 
+ 		crtc->state->event = NULL;
+ 	}
+ 
++	/* Publish composer_state under the same lock the vblank timer takes. */
++	spin_lock_irq(&vkms_output->lock);
+ 	vkms_output->composer_state = to_vkms_crtc_state(crtc->state);
+-
+ 	spin_unlock_irq(&vkms_output->lock);
+ }
+ 
+ static const struct drm_crtc_helper_funcs vkms_crtc_helper_funcs = {
+ 	.atomic_check	= vkms_crtc_atomic_check,
+-	.atomic_begin	= vkms_crtc_atomic_begin,
+ 	.atomic_flush	= vkms_crtc_atomic_flush,
+ 	.atomic_enable	= drm_crtc_vblank_atomic_enable,
+ 	.atomic_disable	= drm_crtc_vblank_atomic_disable,
 
--- 
-2.98.0.rc1.299.g237ac43ce3-goog
+---
+base-commit: 9d3951739d71e676a1be144df83b6e3fcb6ef78a
+change-id: 20261218-vkms-lock-scope-77f74f231121
+
+Best regards,
+--  
+Oarora Etimis <oaroraetimis@gmail.com>
 
