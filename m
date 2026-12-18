@@ -1,49 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576444;
-	b=fJYclZgh7OwAYljMtNxBR3B/rqSZsU8ZSYbnIr4hnyRKYkDh+j29Af+NdaCrMn/nPndY
-	 /v/UqxiA7uCctJLY7euSiMpmxgLhzPFDQWqRcn5/JxUv6I7j3PudbWG3e1lWrnQU8uzeu
-	 eyx6tNt8t5PA1hnK2K/qSH9XV/JMYKa+5BaC9FDLHgdT8dDz/52YJQzyuCzv1Dd0PGIO5
-	 lWSvhATJfYROALiAYHmqFlv6ksoCM3R/9VO1jvPJkUuwTWjYVuKgzTga7NbzybEgGMCqz
-	 nCS948yi7+iN2gN4dr7tcSkajOIoS3qg1mAxd0DXtF/i0QARHvSSUQB4CQz6Z8RUT9w==
+	t=1797576553;
+	b=tR5nHVikfEspd2scekATouxBUUX44k8EX1r7IpwnCQYSdcHAqPzQ+OTUK4GqlxrHg4Ga
+	 0ocHcblMyDEQXkFmWWBTaQOI1cnHDK3ZUgN4n19bk+n07U2F2+Kj5Np7umh6SUMrHw1OS
+	 F/7fRzR7/QJO5MzCpWLZvGBzghZRg2rYShl7gJjIUceup4TCgC8AUDegVJ4c3QUkFSaKw
+	 FNBOohfiELzS53KLAsVWMogNQkLkiBZkjy8ZF+gE2Z9pEsMiXs/uxAyws4tUc9bBsRa4c
+	 S+hn6bD5lC4p9X+oGptNrvGlYbh2/GmYzJWI0lqy7qrcydLdbK1peR875MHrjQBJUgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576444;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576553;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=e2xg3faQY/kEyxhCsCoXlnhp5grucKBA7j2ToHiAxmQ=;
-	b=wn3geV5Zq8Tb9Czs0mnPP4SFes1UWkCGzTuQJ97GIJjXTLD6AZ52dTMSdVXlgfsNsI1q
-	 4c3VyZpDMOqj8kwzkl6bBWt9Nlm9DYE9YzwPDK/IPh0J7WvbTDHHI8ltGBowRp2EsQk3g
-	 np3DnXhHQrOEhOOkVzeVB04ULMx1H1wCNqa5gHhOEZD4Wp2/cZEkhXo1xfkuiIcaHuk+2
-	 qo4EJgnHkbL0RDB4YuaVidRruW8irzvOZ4Q5F6oTC5QLVIF94lbdeNwSKh7B1Wu3xpU6K
-	 SQK0BpkgiriINxg959k0lZYBPPOKIwYGBQaJtWZcMGgGynAz6mU8yZZ7qIQ9Y0tlyiQ==
+	bh=2x4qWxheX2rqoMbXDbJ8P2/i7AFaKTGq3X49T6LJXN4=;
+	b=yjU5P4+gkoOtNYnSZ+qDdj+Nu49OiADH9OmUvxeuw89jrXfcrBQTIwqs/eFIAI5CgQ25
+	 tgp42M8GbPj0/QOszCkAQD0zA3ENzR8qd3iciPVMjDFuCCLtlRgXAHo890XxK7/QZ/cDs
+	 YnouSsA13puSKA/n8ShEWm599MoXHr0G3SDLcUR2dCsOQ2zvQU/lBOgwuVavyolUClSK3
+	 Beazb0fzgusaKn8w6YIX+hsN3bL39SCHfAA79sTExYCoeITyIymiCFaFVH+bcSK95DeZ3
+	 Z48QxCJqhtH8GBRxL4cgguCxTg+X99PGW0ham30Q+Q7uceNUF6p5HwtlX6HTcn/ZO+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I1HXN1fq;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f0Ws3rIX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 000DB606A32F
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 06:47:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F212D606A32D;
+	Fri, 18 Dec 2026 06:49:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=I1HXN1fq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8EB31F000D9;
-	Fri, 18 Dec 2026 06:47:22 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=f0Ws3rIX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD1461F000D9;
+	Fri, 18 Dec 2026 06:49:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797576443;
-	bh=e2xg3faQY/kEyxhCsCoXlnhp5grucKBA7j2ToHiAxmQ=;
+	s=korg; t=1797576552;
+	bh=2x4qWxheX2rqoMbXDbJ8P2/i7AFaKTGq3X49T6LJXN4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=I1HXN1fqZBHqDIoIYvlzT33P/yLyVJ2H8UqRo7pd6EvW7vcbxGVra4gd1M7f6BxUU
-	 VneXVU9BMIbYh5eDAQYE9b/eOAXEZeDgbBL+f9yn8Zj7M6n++Gl5+oQYk39o5jafJ4
-	 5SJwomw9Cw0JPwoKjQTWMWCLHBA7dZ5VeKFOkJ6o=
-Date: Fri, 18 Dec 2026 07:47:10 +0100
+	b=f0Ws3rIXMLBeXaewjEKwqmC3sYe+sjvxBoCVn+dN5RmVRvyyou2gJdRFnCSu0YvPg
+	 +7W6N2L6RK1utFkyBi1OgnGbAGnhdlZCTWyeQIcOrAlSfdMVZUrrHHuLOgFXu6Nxow
+	 URtpnaKzEYfuP1gkccLydt/IcQyji3eJB438aRwc=
+Date: Fri, 18 Dec 2026 07:49:08 +0100
 From: Greg KH <gregkh@linuxfoundation.org>
-To: Kiwoong Kim <kwmad.kim@samsung.com>
-Cc: stable@vger.kernel.org
-Subject: Re: Please cherry-pick commit e510b597d8af to stable
-Message-ID: <2026121825-convent-dreamland-0831@gregkh>
-References: <CGME20261218043012epcas2p2604ac668cd2f5abc7f322cd50d4685dd@epcas2p2.samsung.com>
- <000001dd8ea8$78f49e10$6addda30$@samsung.com>
+To: Carlos Llamas <cmllamas@google.com>
+Cc: Shengqiang Zeng <poilandgginchi@gmail.com>,
+	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	Paul Moore <paul@paul-moore.com>,
+	Wedson Almeida Filho <wedsonaf@gmail.com>,
+	Matt Gilbride <mattgilbride@google.com>,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/4] rust_binder: align userspace ABI identifiers and
+ error codes
+Message-ID: <2026121856-landed-rubbing-0f34@gregkh>
+References: <20261217-binder-batch3-2-functional-v1-20261212-v2-0-3508f53cb975@gmail.com>
+ <ayRpm13gXXt7GPmk@google.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -55,24 +75,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <000001dd8ea8$78f49e10$6addda30$@samsung.com>
+In-Reply-To: <ayRpm13gXXt7GPmk@google.com>
 
-On Fri, Dec 18, 2026 at 01:30:12PM +0900, Kiwoong Kim wrote:
-> Hi,
+On Thu, Dec 17, 2026 at 11:00:43PM +0000, Carlos Llamas wrote:
+> On Thu, Dec 17, 2026 at 10:20:12AM +0800, Shengqiang Zeng wrote:
+> > These four commits align userspace-visible identifiers and error codes
+> > with the existing Binder interfaces and corresponding C implementation.
+> > 
+> > Patch 1 makes binderfs report the BINDERFS_SUPER_MAGIC UAPI value.
+> > Patch 2 maps copy failures in three ioctls to EINVAL, retaining later
+> > validation errors from set_as_manager().
 > 
-> Could you please cherry-pick the following upstream commit into active stable trees? 
-> 
-> e510b597d8afca2e790e2b5429bc5e01e3386f65
-> 
-> This patch is to avoid the situation where two UFS queries are in flight, which can lead to UFS UTP errors.
-> The situation actually happened with products.
-> The patch exists in the RC list for 7.4.
-> 
-> If it could be merged into some branches from linux-6.6.y to linux-6.18.y, it would be great.
+> Greg, could you drop Patch 2 and apply the rest? Or is a clean v3 respin
+> without the patch prefered?
 
-It does not apply to any older kernel trees, so please provide a working
-and tested backport, and cc: all of the developers involved in the
-patch, and we will be glad to consider it.
+Clean respin please.
 
 thanks,
 
