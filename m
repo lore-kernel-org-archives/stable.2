@@ -1,103 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797563927;
-	b=AtOFC4Auzhfte9FtgLHg6f6fmwLI24lbzCbcqXZf1ckwIJbSFx+84THmCLu6gnpBN0YS
-	 c8Ke2yOjhHuASBgzBKItbQ7TCL8XFDCsUGahQ9SWybxN5mOhKmmNrKfs0et2EDbOYhCvj
-	 dPo/DH3vHky4gERqtIlz+a92wJ7KT/S3rgVVOXV4pk0RMtZXjmRlKVfEdYjsptfk3Wzad
-	 as3aS12VOtIEY3d46nzoOdlBARCIkDzRnagM1vIhxeGxtos8xXC5oZ2PrTgRyD05mjX03
-	 2xbwEPiDJaF63OWnUQwvk25oMVrHf1YSO2wNbaZfV+XrL/sveCqzG/KQI4b2ql82WGA==
+	t=1797564099;
+	b=g16D0NrydpTDnqWBcFliepNZbgdwutFS4mtAvkWbAXOlmkCuHyRXB4STuK9dkERX1+U2
+	 qBmtKoJpDlwOWo2HFx3ioMaZehjCQk81aaiY9bEf3we1bpbN5RxGPsQdHFgpUx7gLOTUy
+	 3aRWNyMMYd1HlT2mYscDSt4Ij/bg8wAKDfoHRz7fDEdE/Cn0qqjP0FqgE3tgQ7zu+9VOo
+	 99nR7fBlMTkOMmcrahzpM0XWPOdXR9BqodlINtV3BMcPEibPbgao5HGywDY0jo33FZgqp
+	 cTqJp6sKNqghkSG1EIeNRxSGtW5TWTsCqoqx5FxxrUPicZkBCe6CFLu7DSiO9MLPtJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797563927;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=D4h7npKqYR/oiP+0HdNhqGdkNWbLMaAG7qWD9AFPVBk=;
-	b=xtcaZ92OiqFHaJHiYPXaJnAaF9v3eGe2WpRTpFrPIkgmwjvV4rmkpc3EGXn5T2w3WgmZ
-	 srQCONBXo70MvjcS9ipTgpwFCTfCPu7wBaIdUcU4SJftLmY8RyP9OJSrfU3s5bRKJJvvF
-	 kA0CzRKLk/ixhrluzqENVIS1qKSwaLTUfeD4RfpKG1i+dj19XqKo0dUQPU47B2TLAneAx
-	 uSENpfXGMLXy2NwUGjv0mEDqXQbekcsmc9V/eKWYMNoePV/HxpI4XK/5Wb0mJN2lle+lx
-	 qN26O/nHH3qAjLpubTsq78tRcrUapTrZvVvMbxgOKihsJr0YD0a96prTPluf8NZh6bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797564099;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Z9vafIu0eNj4wCO3bPdQi4fynOeBswxW9FeqFXr+ubo=;
+	b=nQAtb2ocCV42Iu5JqsNHHjsVsipSmoNwnZcOcmfddctAH2kagg1lKeXmxl7bwYTUKgfy
+	 f90qyT83uI0N/2tI2dmY3nArKUEyr8VhXppH1owGC3kl2IAPJEBQPLZjHu06T8qmY3qPt
+	 UT/29bn9BzGOFbdUOj74WgrQ0ie5eROLvC7FdpJZ1+WXNkMAC0KFwe0PtUSMI9P6BOAqp
+	 6uKbReHqwLQWRSZwAt/G3VLAMw58Un0b/REMQX7wCuFVow1tZSmoETDxK9lPHTDnLDZs7
+	 z3TaNyseroFYchsYlXQJTBRScZKFxhGPJ0H+Ya+BQNnqw8Z+DTlt7SbcYuXf2l5O+Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oj0McTLQ;
-	arc=none smtp.remote-ip=74.125.82.169
-Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E873C606A32C
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 03:18:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E873C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oj0McTLQ
-Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-3282db206d3so3719229eec.0
-        for <stable@vger.kernel.org>; Thu, 17 Dec 2026 19:18:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797563926; x=1798168726; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D4h7npKqYR/oiP+0HdNhqGdkNWbLMaAG7qWD9AFPVBk=;
-        b=Oj0McTLQ7+m1hlijWRRXobngCwD1UXZQXfq4w0/yTgZOA4xf14HQ1tMraVAnkGMfrQ
-         E8NL73HN3brUUNFYnKFfXaS4j2aT+qaANw/+x+snXGx73XLybFz/cScyiXPySfQ2UWnx
-         pmxP/iFWei0rj9TVKePRPGXK6GP+O+8lXnmEH2iQ+Y/6Z2wSqinfbuJJCKLkFNfA7mRF
-         sE+BQ4dBTHHUuz2BnRAC02dcqNG2nGJbiUOILm6Wb/eaLjIgQ6yyyge7SzzetcWoQP/k
-         1uqnU7Vsb0thJTi30VBm6hs4S2aDcGOqdeZOMDBW+TX0MuS5xNcf3UnZpne8i7v7ZQ3X
-         Q5xw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797563926; x=1798168726;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D4h7npKqYR/oiP+0HdNhqGdkNWbLMaAG7qWD9AFPVBk=;
-        b=FosWzpHZRaR2K6rC7j+IBgPNP9d1rfyfYU/kbY3W5yKuj63qSXMbD0XbVDNbSD/4Zg
-         10A6mYivHVgRSFULRjI6Y6l5BIOrLf09Z+wfY5j+X2Xfjb04y9CbMuDy1DqVIn7Hku8k
-         E38WjpmP2HVQS9vcbWwt4+R/MgpJ+MhPx+euljkJM/Cxcuh4mA3bldwwR1DFq1ZBHVyb
-         F2nVj+Tj/w/Y3hxZyI21ACoHNP564PMWY8roO3z0tDiSXZlzwQ2hjEFboE6XMBhpxNQm
-         2WsmJDiYvMXKmld2m+Wd1OxRa57lrMEVCG3+yrZDIZz3GcvD7hY5X4JrSlGNmpPFE3mw
-         t3/g==
-X-Forwarded-Encrypted: i=1; AL+hErEzC55vPrIKe2HHnWfAEQDofLH61B1dz+FTDN+Div6n0FkqYzTyMa0K9z63X9hkkgFjSQfCZDE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlhkN8kimbzLxYz55oY7j5dUl06d+1amd9Scww1Vpzys6p0hxi
-	8R6AwUBPv1g92xl1YKkA2JKhJCgA8owuhFgk2mCmplTneMADpKKGiqvl
-X-Gm-Gg: AZFdTZdee6Pyz66x3B8ejMtxyzmpL8ml/5pR/ckrngLWSRh07k54W6iRrXSv4mzWlEu
-	uyUEmOhKOOn//UpiGxktKzGa8QHXgbIwidwcCsPC8MWmyn0P9eaPbEKD1ExEJrz528czEIwhM1L
-	EmHmcO0qARYk3F9koXBYDz85WaiwqP3uigXeqShnh8oba2CJPeghLAQhn+Y03l/Tvr0PbZSsKpI
-	3ShFyHdFb/VH27H65dk5Xi1oDVDGNl/UkxzJHE0Yvi1910cU8hUmhaIIzLUbSUl3fgC166uluS8
-	qtBAMC9BXxG8k1xjNIjsklK4P7c22s7wFt8stTYFQ5l/XhePBsynCkzZ7mwgxxASwu0yiCJ187J
-	mjgXNPJSdfhpCwBHfNd5whPECJ1iUhxeLlTaCiH0Fqke7qOBllxqU6Go05rvH+0h0tytkLYS7YM
-	Z4E6XK13HndCNgAiXSZru1FGvf1FBGd8hZXZk3SbckHmWa8a/7DZbGjwd6i/PqemdLFqxT6GivN
-	Zw2VV3kA5sm6rtPo5ft9r0FxVQdLqos87p6CTVuKLNZ1RY1h12XaBShynpxGegosGsxG4oNdmr6
-	/QIYGFyno+vh/n5aFp09SWUzmX4dxNXV5/dq+mswFBczkb5n9Oa7z0w=
-X-Received: by 2002:a05:7300:8c15:b0:386:9a67:3be with SMTP id 5a478bee46e88-38a72613d7amr5492870eec.23.1797563925839;
-        Thu, 17 Dec 2026 19:18:45 -0800 (PST)
-Received: from yyh-VMware20-1.. ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a58a6dfcesm18099640eec.18.2026.12.17.19.18.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 19:18:45 -0800 (PST)
-From: Yanghan Ye <yyh94306@gmail.com>
-To: Ryder Lee <ryder.lee@mediatek.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>
-Cc: Rob Herring <robh@kernel.org>,
-	linux-pci@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	Hans Zhang <18255117159@163.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Yanghan Ye <yyh94306@gmail.com>,
-	Bjorn Helgaas <helgaas@kernel.org>,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3003606A32E;
+	Fri, 18 Dec 2026 03:21:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3003606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 1e180c1afa9211f19a56ed5b684f684d-20261218
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:1d34eef9-b313-47cf-b445-4fbd83a38993,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:fffc4d3cb9141abc4c8b2d9ae0cdff90,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
+	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
+	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 1e180c1afa9211f19a56ed5b684f684d-20261218
+X-User: zenghongling@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <zenghongling@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1924872600; Fri, 18 Dec 2026 11:21:30 +0800
+From: Hongling Zeng <zenghongling@kylinos.cn>
+To: linkinjeon@kernel.org,
+	hyc.lee@gmail.com
+Cc: ntfs@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	liubaolin@kylinos.cn,
+	zhongling0719@126.com,
+	Hongling Zeng <zenghongling@kylinos.cn>,
 	stable@vger.kernel.org
-Subject: [PATCH 1/2] PCI: mediatek-gen3: Use controller max link speed for link training delay
-Date: Thu, 17 Dec 2026 19:18:33 -0800
-Message-ID: <20261218031834.2719139-2-yyh94306@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218031834.2719139-1-yyh94306@gmail.com>
-References: <20261218031834.2719139-1-yyh94306@gmail.com>
+Subject: [PATCH v8 1/6] ntfs: roll back the size update when the attribute lookup fails
+Date: Fri, 18 Dec 2026 11:21:20 +0800
+Message-Id: <20261218032125.2106955-2-zenghongling@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261218032125.2106955-1-zenghongling@kylinos.cn>
+References: <20261218032125.2106955-1-zenghongling@kylinos.cn>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,96 +76,242 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In mtk_pcie_setup(), pcie->max_link_speed is only set when a valid
-"max-link-speed" property within the controller's supported range is
-present in the device tree. When no DT speed limit is configured (the
-common case for MediaTek and Airoha boards), pcie->max_link_speed
-remains 0.
+ntfs_enlarge_attribute() truncates the attribute to the end of the
+write before looking it up again, because the truncation can move the
+attribute to a different mft record. If the lookup fails, the write
+fails but the attribute stays extended.
 
-As a result, mtk_pcie_startup_port() passes 0 to
-pci_host_common_link_train_delay(), which checks `max_link_speed > 2`
-and therefore skips the 100 ms post-link-training delay required by
-PCIe r6.0 sec 6.6.1 for > 5.0 GT/s Downstream Ports during both probe
-and resume.
+Undo the truncation before returning the error. A resident resize
+shrinks the value in place without sleeping on a folio, so it is
+safe under mrec_lock. A non-resident shrink has to drop the folios
+beyond the old EOF, which cannot happen under mrec_lock: writeback
+locks a folio and waits for mrec_lock in
+ntfs_write_iomap_begin_non_resident(). Defer it to
+ntfs_inode_attr_pwrite(), which releases mrec_lock and follows
+ntfs_setattr_size(): truncate_setsize() outside the lock, then the
+size update under it, after re-checking that no concurrent write
+took over the extension. Roll the sizes back with
+__ntfs_attr_truncate_vfs() and ntfs_attr_set_data_size(): only the
+clusters the write allocated are freed, and the allocation that
+predates the write is preserved. The old allocation is
+snapshotted only for a non-resident attribute, since a resident
+allocated_size counts bytes, not clusters. If the rollback fails, mark the
+volume and sync i_size with data_size.
 
-Keep pcie->max_link_speed as the DT override (0 preserves hardware
-defaults in PCIE_SETTING_REG and LNKCTL2), and fall back to
-mtk_pcie_get_controller_max_link_speed() for
-pci_host_common_link_train_delay() when pcie->max_link_speed is 0.
+Only the named streams can drop the folios in the deferred rollback:
+the stream ioctl holds the mapping invalidate lock across the write.
+The internal attributes reach it under the base mrec_lock their
+callers hold, and the folio locks would invert against it, since the
+writeback and the resident readers take mrec_lock with the folio
+locked. Their readers and writers serialize on the base mrec_lock and
+their mappings stay kernel only, so the folios beyond the old EOF are
+left in place and i_size is synced by hand.
 
-Reported-by: Bjorn Helgaas <helgaas@kernel.org>
-Closes: https://lore.kernel.org/linux-pci/20261217224103.GA2783223@bhelgaas
-Fixes: d24e3fab6ee2 ("PCI: mediatek-gen3: Add 100 ms delay after link up")
+The deferred shrink still has to be ordered against writeback.  An
+internal attribute can hold a dirty or under-writeback folio past the old
+size, from an earlier write that skipped the synchronous path or from the
+resident conversion in ntfs_attr_truncate().  __ntfs_attr_truncate_vfs()
+frees the clusters without touching the page cache, so an in-flight bio
+could then overwrite blocks that a later allocation has handed to
+someone else.  Drain that range with filemap_write_and_wait_range()
+before taking mrec_lock: writeback takes the same lock to map its range,
+so a folio dirtied afterwards cannot be mapped before the runlist is
+truncated.
+
+Recompute the modified flag after the deferred rollback, so a failed
+write the rollback restored completely does not update the base file
+times of a named stream.
+
+Fixes: af0db57d4293 ("ntfs: update inode operations")
+Suggested-by: Hyunchul Lee <hyc.lee@gmail.com>
 Cc: stable@vger.kernel.org
-Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
+Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
+Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
 ---
- drivers/pci/controller/pcie-mediatek-gen3.c | 32 ++++++++++++---------
- 1 file changed, 18 insertions(+), 14 deletions(-)
+ fs/ntfs/inode.c | 120 ++++++++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 115 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/pci/controller/pcie-mediatek-gen3.c b/drivers/pci/controller/pcie-mediatek-gen3.c
-index 970efdcf1c..82199be284 100644
---- a/drivers/pci/controller/pcie-mediatek-gen3.c
-+++ b/drivers/pci/controller/pcie-mediatek-gen3.c
-@@ -488,14 +488,30 @@ static void mtk_pcie_devices_power_down(struct mtk_gen3_pcie *pcie)
- 	pci_pwrctrl_power_off_devices(pcie->dev);
+diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
+index 9ce6d028ebe0..adb4a4d3850a 100644
+--- a/fs/ntfs/inode.c
++++ b/fs/ntfs/inode.c
+@@ -3862,12 +3862,20 @@ s64 ntfs_inode_attr_pread(struct inode *vi, s64 pos, s64 count, u8 *buf)
  }
  
-+static int mtk_pcie_get_controller_max_link_speed(struct mtk_gen3_pcie *pcie)
+ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+-					 struct ntfs_attr_search_ctx *ctx)
++					 struct ntfs_attr_search_ctx *ctx,
++					 bool *deferred_rollback)
+ {
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+ 	struct super_block *sb = vi->i_sb;
++	unsigned long flags;
++	s64 old_data_size;
+ 	int ret;
+ 
++	/* Snapshot the rollback target under size_lock. */
++	read_lock_irqsave(&ni->size_lock, flags);
++	old_data_size = ni->data_size;
++	read_unlock_irqrestore(&ni->size_lock, flags);
++
+ 	if (pos + count <= ni->initialized_size)
+ 		return 0;
+ 
+@@ -3877,7 +3885,7 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+ 	if (NInoCompressed(ni))
+ 		return -EOPNOTSUPP;
+ 
+-	if (pos + count > ni->data_size) {
++	if (pos + count > old_data_size) {
+ 		ret = ntfs_attr_truncate(ni, pos + count);
+ 		if (ret) {
+ 			ntfs_debug("Failed to truncate attribute");
+@@ -3889,7 +3897,37 @@ static inline int ntfs_enlarge_attribute(struct inode *vi, s64 pos, s64 count,
+ 				       CASE_SENSITIVE,
+ 				       0, NULL, 0, ctx);
+ 		if (ret) {
+-			ntfs_error(sb, "Failed to look up attr %#x", ni->type);
++			int rollback_err;
++
++			/* A resident resize never sleeps on a folio under mrec_lock. */
++			if (NInoNonResident(ni)) {
++				/*
++				 * The shrink would drop folios under mrec_lock:
++				 * let the caller roll back once the lock is out.
++				 */
++				*deferred_rollback = true;
++				ntfs_error(sb, "Failed to look up attr %#x",
++					 ni->type);
++				return ret;
++			}
++			rollback_err = ntfs_attr_truncate(ni, old_data_size);
++			if (rollback_err) {
++				s64 current_data_size;
++
++				/* The sizes may be inconsistent now. */
++				read_lock_irqsave(&ni->size_lock, flags);
++				current_data_size = ni->data_size;
++				read_unlock_irqrestore(&ni->size_lock, flags);
++
++				i_size_write(vi, current_data_size);
++				NVolSetErrors(ni->vol);
++				ntfs_error(sb,
++					"Failed to look up attr %#x and roll back: %d",
++					ni->type, rollback_err);
++			} else {
++				ntfs_error(sb, "Failed to look up attr %#x",
++					ni->type);
++			}
+ 			return ret;
+ 		}
+ 	}
+@@ -4109,6 +4147,65 @@ static s64 __ntfs_inode_non_resident_attr_pwrite(struct inode *vi,
+ 	return ret ? ret : written;
+ }
+ 
++/* Undo the deferred size update like ntfs_write_rollback() does. */
++static void ntfs_inode_rollback_enlarge(struct inode *vi,
++		struct ntfs_inode *mrec_ni, s64 new_data_size,
++		s64 old_data_size, s64 old_alloc_size)
 +{
-+	u32 val;
-+	int ret;
++	struct ntfs_inode *ni = NTFS_I(vi);
++	bool stream = ntfs_inode_is_named_stream(ni);
++	unsigned long flags;
++	s64 current_data_size;
++	int rollback_err = 0;
 +
-+	val = readl_relaxed(pcie->base + PCIE_BASE_CFG_REG);
-+	val = FIELD_GET(PCIE_BASE_CFG_SPEED, val);
-+	ret = fls(val);
++	if (stream)
++		truncate_setsize(vi, old_data_size);
++	else if (NInoNonResident(ni)) {
++		/*
++		 * Internal attributes cannot drop their folios here, as that
++		 * would take the folio locks under the base mft record lock.
++		 * Drain what lies past the size to keep before taking the
++		 * lock, so that the shrink below cannot free clusters an
++		 * in-flight bio is still writing to.
++		 */
++		filemap_write_and_wait_range(vi->i_mapping,
++				max(old_data_size, old_alloc_size), -1);
++	}
 +
-+	return ret > 0 ? ret : -EINVAL;
++	mutex_lock(&mrec_ni->mrec_lock);
++	read_lock_irqsave(&ni->size_lock, flags);
++	current_data_size = ni->data_size;
++	read_unlock_irqrestore(&ni->size_lock, flags);
++	if (current_data_size == new_data_size) {
++		/* Free only what the write allocated. */
++		s64 keep = max(old_data_size, old_alloc_size);
++
++		if (ni->allocated_size > keep)
++			rollback_err = __ntfs_attr_truncate_vfs(ni, keep,
++					keep);
++		if (!rollback_err && ni->data_size != old_data_size)
++			rollback_err = ntfs_attr_set_data_size(ni,
++					old_data_size);
++	}
++	mutex_unlock(&mrec_ni->mrec_lock);
++	if (rollback_err) {
++		/* The sizes may be inconsistent now. */
++		read_lock_irqsave(&ni->size_lock, flags);
++		current_data_size = ni->data_size;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++		i_size_write(vi, current_data_size);
++		NVolSetErrors(ni->vol);
++		ntfs_error(vi->i_sb, "Failed to roll back the size update: %d",
++				rollback_err);
++	} else if (current_data_size != new_data_size) {
++		/* A concurrent write took over the extension. */
++		i_size_write(vi, current_data_size);
++	} else if (!stream) {
++		/* No folio was dropped. */
++		i_size_write(vi, old_data_size);
++	}
 +}
 +
- static int mtk_pcie_startup_port(struct mtk_gen3_pcie *pcie)
+ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool sync)
  {
- 	struct resource_entry *entry;
- 	struct pci_host_bridge *host = pci_host_bridge_from_priv(pcie);
- 	unsigned int table_index = 0;
--	int err;
-+	int max_link_speed, err;
- 	u32 val;
+ 	struct ntfs_inode *ni = NTFS_I(vi);
+@@ -4116,9 +4213,11 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 	struct ntfs_inode *mrec_ni = ntfs_inode_is_named_stream(ni) ?
+ 			base_ni : ni;
+ 	struct ntfs_attr_search_ctx *ctx;
+-	loff_t old_data_size, old_init_size;
++	loff_t old_data_size, old_init_size, old_alloc_size;
++	unsigned long flags;
+ 	s64 ret;
+ 	bool modified = false;
++	bool deferred_rollback = false;
  
-+	max_link_speed = pcie->max_link_speed;
-+	if (!max_link_speed)
-+		max_link_speed = mtk_pcie_get_controller_max_link_speed(pcie);
-+
- 	/* Set as RC mode and set controller PCIe Gen speed restriction, if any */
- 	val = readl_relaxed(pcie->base + PCIE_SETTING_REG);
- 	val |= PCIE_RC_MODE;
-@@ -595,7 +611,7 @@ static int mtk_pcie_startup_port(struct mtk_gen3_pcie *pcie)
- 		goto err_power_down_device;
- 	}
+ 	WARN_ON(!NInoAttr(ni));
  
--	pci_host_common_link_train_delay(pcie->max_link_speed);
-+	pci_host_common_link_train_delay(max_link_speed);
+@@ -4165,7 +4264,9 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
  
- 	return 0;
- 
-@@ -1167,18 +1183,6 @@ static void mtk_pcie_power_down(struct mtk_gen3_pcie *pcie)
- 				  pcie->phy_resets);
- }
- 
--static int mtk_pcie_get_controller_max_link_speed(struct mtk_gen3_pcie *pcie)
--{
--	u32 val;
--	int ret;
--
--	val = readl_relaxed(pcie->base + PCIE_BASE_CFG_REG);
--	val = FIELD_GET(PCIE_BASE_CFG_SPEED, val);
--	ret = fls(val);
--
--	return ret > 0 ? ret : -EINVAL;
--}
--
- static int mtk_pcie_setup(struct mtk_gen3_pcie *pcie)
- {
- 	int err, max_speed;
+ 	old_data_size = ni->data_size;
+ 	old_init_size = ni->initialized_size;
+-	ret = ntfs_enlarge_attribute(vi, pos, count, ctx);
++	old_alloc_size = NInoNonResident(ni) ? ni->allocated_size : 0;
++	ret = ntfs_enlarge_attribute(vi, pos, count, ctx,
++				      &deferred_rollback);
+ 	modified = ni->data_size != old_data_size ||
+ 		   ni->initialized_size != old_init_size;
+ 	if (ret)
+@@ -4208,6 +4309,15 @@ s64 ntfs_inode_attr_pwrite(struct inode *vi, s64 pos, s64 count, u8 *buf, bool s
+ 	ntfs_attr_put_search_ctx(ctx);
+ out_unlock:
+ 	mutex_unlock(&mrec_ni->mrec_lock);
++	if (deferred_rollback) {
++		ntfs_inode_rollback_enlarge(vi, mrec_ni, pos + count,
++					    old_data_size, old_alloc_size);
++		/* The rollback may have restored the sizes. */
++		read_lock_irqsave(&ni->size_lock, flags);
++		modified = ni->data_size != old_data_size ||
++			   ni->initialized_size != old_init_size;
++		read_unlock_irqrestore(&ni->size_lock, flags);
++	}
+ 	if (modified && ntfs_inode_is_named_stream(ni))
+ 		ntfs_stream_update_base_time(base_ni);
+ 	return ret;
 -- 
-2.43.0
+2.25.1
 
