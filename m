@@ -1,90 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797629077;
-	b=tzsPcwv0qKU1+tV9tqcQAHTpJI3GfkIH3Vsa3nF25eULhmf0tsPovhufRCTVw1aXE4u/
-	 oxuXXKfC5z72FFq/h7cZZOp67kQBpFHGRIrpjfTwDNmXZ5qBLT4SC4aY5ljXcqGL0EqH4
-	 iaY+SnG67LWx6T2Barn8+j4qYyCl/szebfg2Swc5Ix6VKotXNozIFmMHwFOQpnYGGFS3A
-	 AeCKIAK73tc6Rlf/YMtGxKaTFLLHEt9ajvlmZYc5+laLcL1xLQW5W7O5RQG8WF40l0dIC
-	 Yd9INh6yhmMiiajxnpwOWZduFLt7knVe/O2wXGBwbdixxIg9qtxRKNfKCp2rNuNQaRQ==
+	t=1797629163;
+	b=17fapCoLtZraKj8RQKzkDAjK3WsDlGNib6X0hVAB336PfbgIBEWQwa2R9+BMPM5XzG4D
+	 oVbZXiGKbK5DWuWDKQrfPshEpZak1Qo1t6rugnEezbxknyRIJoUADtujWsvle+okgG385
+	 VxvAQbz+iUhYOerhNcDo3s9HKTqDFDv2v7ehp1vEQui+XmojXxpUXUBAlj5MyXcGAeG9z
+	 MxZ8YtrfRx86476rpBW+laNbPcOIQa76kzctdFjiUz2dNly4UHBXUHcGweRGzY9p6DNXT
+	 qGhPF4Z//ybHttGPduoO8SdWeGzBcR7Ds7rln4juGJx9+i7Ugbjzp2ssux9d0L/o+fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797629077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797629163;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=+uyIiy1IX+2DG33GUha/vfIAtHZC6vAqOCYOd9ikqLU=;
-	b=HDOqkjHqFJ5gXTUdynPW3bSYKu5W1fVj1tHq+E3PcF4MYFa6P+NBfRThNFPO7FJfS9yG
-	 gdwwrsavETWnO+GKUrqk6B8XNRgHLCUh+qBX3uBAuWm+/Y5Ye/YJ0/WtZD2CyG8F1LS8p
-	 ifQ7+PfmyE3DWAs5DdgQLHWUnu2WVOH2kyrGHLRLNI24aq1oAf8Typy2Cfs2YMw7x+3qn
-	 tU2llXPVdgOAukp9o6w6h6kzHGp7TNPQIw67ZTy0bJdZ0ZanV0WCILBP3DDJDU3o4176W
-	 lfIFPaY1TLr5e1JKYqQJcZzM9itBY3iWhuBDG8R/Q6rnuXxX0ZUJS9xUiVn7y/8K7dQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Z56T1D9kP2JLMfvNxEr4V+ibcqW0jS7urOD+VJDmFW8=;
+	b=DV0jG8LvfHSSSuDSOmCHcs30OGnYr5xSqyowYN41ZcYiP2S5RxEBh21sSt7VqAFtc1B7
+	 rbZ5OOm+8hbFwQCw7ODTqtKwCFs1Zq8azEqRDFb6hIlJ4yknIWmF6vTQPfhdYlUevw2Ke
+	 jQ46aQJdGrF5S0aT+leTf5CL9fsAk3+yBmBv7kra3jbmc8CIAXi6wlpVgGNS56/nsiNqO
+	 M21vBIe0fG39KQls3lkLrulBj4eDG+Muh7dXAvSGL8wjCprtcqLlO2C6JDGeNRyzQql3y
+	 Kd598PZtyRDBwsnaa5VqJtrx8gY4WRZsBFW5NkQ/qagD1eL1Dt1UELe0KQBHFP0i1xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux-foundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=R3ZVvfnz;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b3ZgXPR7;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 703E1606A32F
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 21:24:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 703E1606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B70606A32E
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 21:26:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B70606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=R3ZVvfnz
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c516a192844so356942866b.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:24:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b3ZgXPR7
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ed62c3bb67so818447f8f.3
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:26:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linux-foundation.org; s=google; t=1797629075; x=1798233875; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+uyIiy1IX+2DG33GUha/vfIAtHZC6vAqOCYOd9ikqLU=;
-        b=R3ZVvfnzO8qAdsDwYtQLOCKmepXLXuxppSujctg9C2vt4l+RGKkWKcx7DGZky1Vyk+
-         u479fpcylMFOePyYaL6ouwEF5J+v5Fjk3tQBVrF8DjtmDSc9laUlrzMi8qaDPx3CK6N3
-         C3q9gu/JyrmCa4n1iMTu5DA09mbMC3a97kAT0=
+        d=gmail.com; s=20260707; t=1797629161; x=1798233961; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Z56T1D9kP2JLMfvNxEr4V+ibcqW0jS7urOD+VJDmFW8=;
+        b=b3ZgXPR7FIRQvOIciyHKdP3U4HHL+3HWFmCkW9pOyu3miafp4Dt3UxPfozMkV0mk5D
+         CZU8cY1yZXS9Nd5/5/WnL/QiEdnj0fL6yw9uv7DgwotPrvS0fjjOztOYbTm7qEKvl7sy
+         QO10285An8V3Ii4O68Oo0offTe27DNBOc91sfQg7wOwFkb0ItQ/kOeJqKiV4OaetY6lj
+         w9ZqWHsnNcz4F6S/sJ0FfDG+vRl4toCpw3f7jzZw5U5P3jJplLbDbiYVemjlJOW0h6Zy
+         T5Z+D61fgYskRDK3TEUmlWYP3xvOHsya9VTZWPtM4tJuKCjySyZ/7FjJm1fDUTgAuLqN
+         W3sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797629075; x=1798233875;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+uyIiy1IX+2DG33GUha/vfIAtHZC6vAqOCYOd9ikqLU=;
-        b=Mxiy4XLYfaow8yJha/dIXMTXzJ5kQ1g2aFFe/gz5I8IC1F+F5AARf9QKa4MS3V1ZJN
-         d46LhzNTEzfhV+AN4CqfLl+QO33ELtq1Xp7A09CmWlvpmKoufi4a/xb9yViC4omiDVZ8
-         rwMQY/2J5OCdKbr0vgFVErsLzpHKhw69mPB7WD+FnodoR3X8x1z35MhX0oAbSK6dWTxx
-         ZNfaJ0y7UbXUFKqDhT53sSK1wrhFc6gMCaslxacENKKd8R097/wlPi8NMQ0w6XAO6717
-         Dn2HYfg5AQ2oz6SOyevvbeo72M7ytOr8QEkLVtX3zgc9/4WjyokFztvIuveibXuzUAG0
-         ERLA==
-X-Forwarded-Encrypted: i=1; AL+hErHQE3xXnrbOjVMVGjtdrj+vr3Bhs0wcKy88Cm3eMGeLKaPnG7s4XcQjxWqIIqEBR9HEgEAFkzo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF39CCQWqBEcxCp8DH2VlGAGGQD/20Xt94BLp9+eGcmzu/Bw5Vc
-	4oG8kWSPLNRB4xXRD1hYuakDnVj6DPUeo6wRVFIQVKBNfZ9/l0w4cUql4kovACIrcUpNQi+fyeH
-	ml7cUtxI=
-X-Gm-Gg: AZFdTZflt4HT9CqPzzzclA/PcY9p5e0bVEmxVPBCI0o+knGzcc3KQSOmguw45giavAj
-	6/bxupIPvnuF4O+iX3e+2cPVDPHlycTvIkiklPIPXcoG6lLNjWLq36KintQgVqCV7ztbwjtQ15Q
-	xLXhteS8AXx+CfN1rQ4ILaaDQV/ETJ+OME4X8PNaRgrnyjQ6nBw/Ms+n15ZGS2xiS1zXb6W37r1
-	K5Q6RJROGrOdOqranJoOIzA/OJKc2CdyUhSixZ3kn5JTzIDNFvpus8/SxHBv6OuFaAKnC6sECbV
-	HmU/2c6IbhfnIGqdz6byT00yRld5IHFzb4ejm73kn1D/ltzb4fWx+t832vk3fKfXaMeSwnaKH2o
-	LsHxY/n3NjSjq0lmb2p0Mp0pfA3+RPwnJXyQLzM+cQUtIl32wP1QK9tO0SD6KteDWBXFM0WogDU
-	GW2GTVUBuiCc0A3hzm/07Auly+sUTrCGjo/+enf5+rVdBHXVkhzY0dnxwZxNQZRQC/twtpb+C/j
-	Bfzl2LZId1Bz07OqivAH3Znw9pBaFGGmyDsd5y6Vaf8mnP1qvSaChQE8cpjb2ziQDtsplW48Vwp
-	AnxtW6iJQVSv+TxQm3Fbn5CtxXkpxubR6yqn6aj626x9rioNEgBD1h1l8Q4xvJ0BEZTM+2A5sdS
-	aPc+Cr5WwGU3LkkUkomc4UIrUF0zbTlJygMU+2TZvMg3Zeg==
-X-Received: by 2002:a17:907:b041:20b0:c59:97b3:e30 with SMTP id a640c23a62f3a-c5997b31349mr6829266b.40.1797629074859;
-        Fri, 18 Dec 2026 13:24:34 -0800 (PST)
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com. [209.85.218.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef6cbfsm283058966b.80.2026.12.18.13.24.33
-        for <stable@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 13:24:34 -0800 (PST)
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5235be7be9so345031566b.2
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:24:33 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEgwNgnAQJxr9Z1UQaoTYdJEnPh9UA9TkqdDcfqT/PODZfZBPXeA8M063ous6Klzxh7nRDbt7g=@vger.kernel.org
-X-Received: by 2002:a17:907:6611:b0:c55:8f4d:238a with SMTP id
- a640c23a62f3a-c56bfb6d884mr301170766b.20.1797629073768; Fri, 18 Dec 2026
- 13:24:33 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797629161; x=1798233961;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Z56T1D9kP2JLMfvNxEr4V+ibcqW0jS7urOD+VJDmFW8=;
+        b=bDslcmJf8zCSmW+HJWshAU36Ap1BElrlk+D6r532u0h8JO2Fhcb/ZeyCouQzvcCFqG
+         L5YnKi8qoyDdUALRppFKFtHbCLyj+Om0PEDHZHZYbGKBExBEyDigFLg05qToEVm/lLQV
+         1G2haOJZB78eKvdJpVxTkwdTtO22FgSZcN+t5pG1XTlbR/UfSM2TCaf80SylNyB2cwP2
+         cpXaJbsU0Zat8z5hkDw9rK4AXiczPpqsmjy8JXYvGRHUy/projiXDxGjNv8tNHA22HSv
+         PimQ1LJFFsmIAc7bXBNg27y/SvYM2mgX1RwrAe0FSQENF7Alrk4q3MrDL+30ttsdkiVy
+         yT+Q==
+X-Forwarded-Encrypted: i=1; AL+hErH1AFK72rZZgBL3xoHoT/IFfuX3ituCqTrV773XshmdyfvkZCGI1GpZdvJGzT2JeUpc7AgG1Nw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8WFLN6evMFiWem7z+vfh6UB8I40wIim7SwzAPpg9ac+NQkVK/
+	/h4pKx4jC7Nwp7MoOieajxszZ6BNmtMYZKtmltdzJbrCZYFvSiPIBo0=
+X-Gm-Gg: AZFdTZdWp3QwWslHTeNa4znw0cSnw8DzAkXV4e6fyo+MZEK1RwSPANnqjC3NlENT1ij
+	Ja1H+JfiYFi/PTKVC+tB7qApc2owrNnEfISLPGILs9fkDQp3joOMV/NDHUf2bz5ks/XPEEK5qjn
+	ZvJuIjhzV4VS0qpzgAyPxfWe3/dWQcJw4wD+NP3mKMGOPSF3q1aJ3+EpUGTpATzGPZgzvao9jAz
+	4qtaabhuTxHxzYtv4ZfbaP2GRyu+BGpn/+UsozTA1pG5GQ+C50R/84Fnb5hmnjxUIp6+jSEJYS9
+	hTAezk9vdsS97srv+QwVNmG0XPjKXDOh17KZsMdZTD0SsqExV9HHDbFgX90vczBKBymQZIJ3vGD
+	Q0EWk2/Lal14sc7GpLfRhxpj+/La8Q+mw1bjR82EQU+x/cxEYth5MXfP/Pt238UNltozjv+qsYn
+	qgZ+2rIaHBhSDddaIIYjXwqwxbaZi0LedVX3EnsYm1TUMS/VH9MlWs39gbCvQ/C2C0tTF4ntTfS
+	bTFa/vgl0TLRSdxtUqsO8HizUVAuvpH7TAARKB7974bcb+rVUDB4waYZILCCUCF1iV3qXp/eKa4
+	/pfs7iltLSxMViGUHDUZnWb//uf4zDlshyFg
+X-Received: by 2002:a05:6000:4911:b0:4ec:39f6:ade3 with SMTP id ffacd0b85a97d-4ec39f6aedbmr12452904f8f.37.1797629161127;
+        Fri, 18 Dec 2026 13:26:01 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3280b0sm24142292f8f.39.2026.12.18.13.26.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 13:26:00 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	andrew+netdev@lunn.ch,
+	maheshb@google.com,
+	netdev@vger.kernel.org,
+	stable@vger.kernel.org,
+	tristan@talencesecurity.com
+Subject: Re: [PATCH] net: fix xmit recursion stack overflow on 32-bit
+Date: Fri, 18 Dec 2026 21:25:52 +0000
+Message-ID: <20261218212552.2933964-1-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261218101649.6c67eb23@pumpkin>
+References: <20261217152434.3619277-1-tristmd@gmail.com> <20261218101649.6c67eb23@pumpkin>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -94,39 +106,23 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-In-Reply-To: <20261218-work-pipe-mutex-legible-spinlock-v1-0-363587629cf2@kernel.org>
-From: Linus Torvalds <torvalds@linux-foundation.org>
-Date: Fri, 18 Dec 2026 13:24:16 -0800
-X-Gmail-Original-Message-ID: <CAHk-=whK4EJaJQ1KbJyA0XcqAaPSOL3K4brea-aaN5Cc=AXQrQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oq-DiUr7NryTE_EqPtk81NjhyN9a2Qm-RbfbKQCzHEVkyxFz70_Zha22o
-Message-ID: <CAHk-=whK4EJaJQ1KbJyA0XcqAaPSOL3K4brea-aaN5Cc=AXQrQ@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/83] pipe: don't sleep with the pipe locked
-To: Christian Brauner <brauner@kernel.org>
-Cc: linux-fsdevel@vger.kernel.org, Jeff Layton <jlayton@kernel.org>, 
-	Chris Mason <mason@kernel.org>, Josef Bacik <josef@toxicpanda.com>, 
-	David Hildenbrand <david@kernel.org>, linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
-	netdev@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	virtualization@lists.linux.dev, linux-unionfs@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	bpf@vger.kernel.org, linux-mm@kvack.org, Jens Axboe <axboe@kernel.dk>, 
-	stable@vger.kernel.org, syzbot+1f49e6ed8370198296d4@syzkaller.appspotmail.com, 
-	=?UTF-8?Q?Ahelenia_Ziemia=C5=84ska?= <nabijaczleweli@nabijaczleweli.xyz>, 
-	Kir Kolyshkin <kolyshkin@gmail.com>, syzbot+002fb7b2d0bc53bf7e75@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Fri, 18 Dec 2026 at 11:19, Christian Brauner <brauner@kernel.org> wrote:
->
-> But anyway, I'm really done burning my fingers on this and I think it's
-> at least worth throwing it out there.
+Hi David,
 
-Me likey.
+Agreed, stack-remaining would be better. The recursion count
+does not catch cases where you enter xmit already deep in the
+stack.
 
-I noticed one small oddity, but even that was minimal. I obviously
-like the pipe lock being a spinlock (as discussed earlier), and that
-nicely cleans up the watch_queue side too.
+The ~1.4K/level in the commit message is from call chain
+analysis, not instrumented ESP measurements. But the overflow
+itself is real: on i386 QEMU (Debian 12.15, 8K stacks, no
+VMAP_STACK) the kernel panics with "corrupted stack end
+detected inside scheduler".
 
-So I'm all for this.
+I think lowering the limit for 8K stacks is the right minimal
+fix for stable. A stack_not_used() approach could replace the
+whole XMIT_RECURSION_LIMIT mechanism but that is a bigger
+change.
 
-            Linus
+Tristan
