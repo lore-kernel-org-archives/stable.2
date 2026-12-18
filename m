@@ -1,78 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.72.192.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797601155;
-	b=qAx1fF+c2rOTKUEskerBgl8eLEVsc4qUMM5XWl+NmkZYOVE3DEUAHm3Y0kNZUxDJT0Vz
-	 dyfmQkdnRZETufKtcJm9N2ZB50lixp/0wMWh2rlD8Sd/e2HrdVhty6tDIKT+ThLS04axa
-	 Upbm8pI7yW7WuiDhLTumgeVqK93WrvKbmPq6ursckgyneotplMakdjudDZ+/ixmG+5kRA
-	 K/5t8AMV59gRd6oZp7dGs75mEMwW4O5aWOvbaGaODhD//0SfbZW2fsCzOrHeHRYxvCXgx
-	 uSnBrgDrSd520rQk6B/NOBAj7VguGLcqdJ8gfvax3KfDyLRhwlJsw6mwjckBj8URTYA==
+	t=1797601282;
+	b=VAGX/I5lj4UUdI1KwhE3/eEkqNEjE77kRHnhyUv7R1fkWiWI81dd7wh2aGVzqd18U/S1
+	 BPk5tmV/p8K4AvB9lCh8ncpOSgF7j6zpa4HwLVDusAOubl6RTlBcAqqmu4P5fN8ehl1yq
+	 IBltLqf3tt1UBie7TXEsHSchaWHvV64j2yT41ewKfWsBGCzBzr4Byjrgn5j6LeCDxxcfd
+	 Yb1WyqvI88rl5no4QavQyTHMpp4O0J85CPG3Jtbu3ldq5cii4utJsw0yk3/z+6nmN6TfW
+	 g9mUH9ry6yI9k1bcaVFYpTjcqBE7SnFgAw4397fBxbjyotz4dwwQwzLAekg4aqlgHlw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797601282;
 	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=NtNWtonr0AQGQv/tzznLrJeFZfS5Z2dI/WQ3leeLD7U=;
-	b=Qanpz5i7TltUPm9XZ35YVkgpDUeHMzkLXd2rPNc8mzCN8YiU7TKnEcW04LkwZu/MmIKh
-	 0rKjS7Uc9+ADhWesK8eQgBa6K6eGn/7AqRe2q3+VDbS59HSqxiNI5nmh/I5ZHf+94u2Bw
-	 +qAsDlhZvMur2V/AHCKIEOfjyNZBy4rghaBqDiZ2+4bUYb2viDV+sG1kaiTG2dpgEqSLK
-	 9qcjXHW+6elzcR+fqyLWTpKRuVHhpaW8U8Oi/y97COu9ngL0wl3kxiz3CSafW909R+jEf
-	 PpIBdAl0ZLpQuSrmo2Y/lFyFbiT4/sN8n/IC9z/BtTd5i2ljtGFZXayvtVCK+eRCB0Q==
+	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=EjrNenrJLZN/Requijgek6Zu0gjz/tSL30wzr0ukTDU=;
+	b=0Wzym79r6Ga4+J/J9QfXGNitcgsLY54CmH43Y1Us50v0aWgEXddgbtenDip7pkygbzuP
+	 o0TnzX4bXxo9K/XlKOvnW8aoAIvbV7PZ9MkikqFOHvrkxBFOtr2CxVtnfbkEwygLmbNig
+	 vxu4x9b1IZKHiYGexnFDOt77UEPXOzPKqCmiRWp5x4kwAIJLwxqeRkmQXrYU+1V4pheC7
+	 FbXpE/msQSFbHemB8QPDMYvvDJ4vIuYAMTjSWcMNw1At5oilggfvpqlzGcA0hgvFOP4xO
+	 /wnO081BxxBvIPlVuVhpRyQVe14KJh7aQMNJceZDVbArXvIvOwHNz/bqG/+vzhFy5mA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oldschoolsolutions.biz;
-	spf=pass smtp.mailfrom=oldschoolsolutions.biz;
-	dkim=pass header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=jKxSUKGP;
-	arc=none smtp.remote-ip=217.72.192.74
-Received: from mout.kundenserver.de (mout.kundenserver.de [217.72.192.74])
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=FIN6kR65;
+	arc=none smtp.remote-ip=212.227.15.14
+Received: from mout.web.de (mout.web.de [212.227.15.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B39A6606A32F
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:39:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B39A6606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oldschoolsolutions.biz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oldschoolsolutions.biz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4F1D606A33B
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 13:41:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4F1D606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=oldschoolsolutions.biz header.i=jens.glathe@oldschoolsolutions.biz header.a=rsa-sha256 header.s=s1-ionos header.b=jKxSUKGP
-DKIM2-Signature:  i=1; m=1; t=1797601152;
- mf=PGplbnMuZ2xhdGhlQG9sZHNjaG9vbHNvbHV0aW9ucy5iaXo+;
+	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=FIN6kR65
+DKIM2-Signature:  i=1; m=1; t=1797601279;
+ mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
  rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
- d=oldschoolsolutions.biz;
- s=s1-ionos:rsa-sha256:aMbBxLNfwqPuHHhgD1JWI1Y/KIE/
-   qo95NGPlvKsuRQ2W71XZA0Fprk8M6sNssja94oqCA3pmC0z85JQUrdyyvjC1sQhwooVtkXOChs0
-   xWn0YIuOB96Y8me29BHWPbNGhPI7XP4OTwMmgkQOcV7BrWqH0ewy7J6Er8f55z4CMVUHkSlW6X0
-   eZhg+TnrfdSL47lGdoq2cGuwmWlkBWy+Oge3E/NVqDOaieBYE72KYo843BfHaQyCig39AyDC/Q5
-   F8qOlx8P++AKQDZWFAU6nsYHTHiBJ+4cRiWSqiQyieioG/ICEtrKGqT/7liCYs6kmcizRkTH4kq
-   V7RlUULZiDxhBg==;
+ d=web.de;
+ s=s29768273:rsa-sha256:ps2yPa0Uh8SyQO18LUu2CtnqVkIl
+   6PbFze+v+MJEInUtqzpaXW8UDQL3Bu3ZfA7xiz5g5hxSA/ShLZwgJHikGOVhmGToqFykqrLh2XV
+   ITXJGz7GAuaOr9N0cMly7yap8s1c2azgnHWvlTAlB01X0yTpXhkJdW8EeqM9TPMwmYZacjK5nwE
+   JwsBUUZ28EaBS4OJPA2N8esusFih6ORdxjRSu0Pl2dLbGry+19mUgqewffWOrgZ2c+dK+U+6SyQ
+   ZEhCilPt3JsiIfUZFkdeJrmbGu5nGK1sxoWXkGaoFwSmhw2mnMV/Ky288aaSk8QshT11SQq4zs5
+   Owzd7KxPbJH6WA==;
 Message-Instance:  m=1;
  h=sha256:
-   MMyziVfT/rUOpa3SRFYSROgb5AHYtAjPaVeqLw5OVJo=:
-   NtNWtonr0AQGQv/tzznLrJeFZfS5Z2dI/WQ3leeLD7U=,
+   gYSsFO2NJBi1nZYlov+dCvIDRd7/whkhDkqM/iFoSRA=:
+   aXK7jRImL13p+GF4LZrKtzoV/8r6brcQz7G8CUqqdSY=,
   sha512:
-   4IQwzTvJ4CTTuew6QCpSuDNTwDrWRfI4vDaKkQpSd91DHk0TOu8odG1s6QwzlHUvBLVOBa85qnWNYw7p09890g==:
-   cKUg+5YvzV6HdrrtpswOJ7iSlEm0Z1hDW4snFXjtkwFAaHWoT7CGul/6lNWty0NpIJaEwtJVf8uU0R+6KtW/zA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=oldschoolsolutions.biz; s=s1-ionos; t=1797601131; x=1798205931;
-	i=jens.glathe@oldschoolsolutions.biz;
-	bh=NtNWtonr0AQGQv/tzznLrJeFZfS5Z2dI/WQ3leeLD7U=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=jKxSUKGPuIxFSkIpj7iNzCvZwSJgD6jPiUcADhZWaR4wtrkSknUxefse7JSST/xi
-	 X6G/7/CW1HJIhhwHRlLKMIZWRVEXHHf3sqOPUduz7ZpmS+BI8MOvrhztdEPImogqu
-	 1TfTckyS2oLBk/MEidIfJ2JUHF8QJsTgo3A/PR11taaF6WvRrDTBmGSRsN+LGVYpa
-	 JNyvzSo0wIr7SlY9cQWduHq6oNWeJke3z90/2E2yDktOkF7ClfWsqXGm61WMTe8yg
-	 O4yVOR6NIsBnXtAC+9fGhG+neP/1Oium6jTwrxVauVxnbsaZS8yad+AWiAPntUbbh
-	 kggTDsYDQcKunYawUg==
-X-UI-Sender-Class: 55c96926-9e95-11ee-ae09-1f7a4046a0f6
-Received: from client.hidden.invalid by mrelayeu.kundenserver.de (mreue108
- [212.227.15.183]) with ESMTPSA (Nemesis) id 1MPosX-1y0s7E04Y7-00Otno; Fri, 18
- Dec 2026 14:38:51 +0100
-Message-ID: <2275554e-14f8-425e-96e5-039c477dbe91@oldschoolsolutions.biz>
-Date: Fri, 18 Dec 2026 14:38:48 +0100
+   3D7ySlOZsI/mNR+1mrx1Dpm1VfTKx8ytaJ0V1NWhTbpxTBJnn3ipOcPDD+iHHkHZKmPKl+Q7+NhtZf7e/RNoaA==:
+   kPTQuj3cBSQ5Fzdmcql+Ay8ESwpuWOWRm35gSL71m5zGFblGLDTyQWX3PnH0L51XFYI3VXsg5vrX4Bd3c5tQBA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1797601262; x=1798206062; i=markus.elfring@web.de;
+	bh=EjrNenrJLZN/Requijgek6Zu0gjz/tSL30wzr0ukTDU=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
+	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 cc:content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=FIN6kR65uyi7/FHSfhkkMWR73x4b1kkXPZQJh/QlDy8BFO8xVpmtrHPhWR3p0gxJ
+	 HPjotQdtbEFpg+uei/e9YZqgxbXvB2Z/fdiitwyEQ4SktRoVHDOP8aYOlWIn8Q6Lx
+	 UHm82q+1mWBNGZiJePUjGWe9KeM/ITNKhufvAn8skwvYfCePO4X47nb7ZwKsdfTlG
+	 frImdVPN9bsTvu4vWp2II5YtgeTx38EeNASs69qn9OyA02UPYAasqRYoASUpJBFca
+	 horSnRs579TE3aNLm2QK4ak5+OlL0QEvjyB5egjeezWGKEggd5yGUhM+w3/qiXK1S
+	 keuEbAigBclG7q24Ag==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1Mm9VU-1y53Fe122a-00qmX1; Fri, 18
+ Dec 2026 14:41:02 +0100
+Message-ID: <1d8125ba-b76f-4961-a499-d6405388dd8d@web.de>
+Date: Fri, 18 Dec 2026 14:41:00 +0100
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -83,99 +80,152 @@ List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] usb: typec: ucsi: Leave the mux to the altmode driver for
- alt mode partners
-To: Joonhoe Kim <26rote@gmail.com>, heikki.krogerus@linux.intel.com,
- gregkh@linuxfoundation.org
-Cc: neil.armstrong@linaro.org, dmitry.baryshkov@oss.qualcomm.com,
- tvlad744@gmail.com, linux-usb@vger.kernel.org,
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261103135046.1654-1-26rote@gmail.com>
-Content-Language: en-US
-From: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
-In-Reply-To: <20261103135046.1654-1-26rote@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+To: Jialin Yang <zeshimengxin71453@gmail.com>,
+ dri-devel@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Srinivas Kandagatla <srini@kernel.org>
+Cc: stable@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>,
+ Arnd Bergmann <arnd@arndb.de>, Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>,
+ Jianping Li <jianping.li@oss.qualcomm.com>
+References: <20261218-fastrpc-reusable-cma-v2-2-e7a1a8d46eef@gmail.com>
+Subject: Re: [PATCH v2 2/2] misc: fastrpc: release unused remote heap on
+ reboot
+Content-Language: en-GB, de-DE
+From: Markus Elfring <Markus.Elfring@web.de>
+In-Reply-To: <20261218-fastrpc-reusable-cma-v2-2-e7a1a8d46eef@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:GI0F0EGuPRIk28oiZpxw0MWPgBbAu1wcNyIRntfYRzkwcpErE9T
- KCjz4bjJYH97+ahwG8IAdbbUREZxlARcDqpB0My8OlkIBF5GzWb98ZPsIh/Tchssp9P6A3z
- ASI2K3IVVJqTlKscSNufJA3eC5nBwHhn6Ji7OABuriQBMFZqPxiX+f3b/LQfO5B+/l37zWz
- //z0xJ/aI8Jgu4lV60g3w==
+X-Provags-ID: V03:K1:C/XZaQorPrjTIOLtiVa+3Sx16+uuu4pMllitKQUgfcBe7IBMq1+
+ yBngTIi8BDkdYm+5FrHtIoal0KXuE/hMT1lLgiSLWoHa9VYI4vf+9q7UKZQLsxpsZxqSIDJ
+ RencVT500kr5RwuUTAZdc33TadWuS+f3neuy1Q/vjQJnhdkkuAv8H09rJLfTGLfAJT8oJdf
+ c62COK4sXeAf9l7847nng==
 X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:fiXUShe6WW0=;afcC2rwaoWxNy3XEYsz+tsoxf5d
- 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
+UI-OutboundReport: notjunk:1;M01:P0:fSxhwIav3fM=;89xeTcIutM9WOUHrFBajQQ3HDvA
+ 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
+ xZy5ArDuMZB0Mm1yZtOoGDnC
 
-Hi Joonhoe,
+=E2=80=A6
+> +++ b/drivers/misc/fastrpc.c
+=E2=80=A6
+>  @@ -2676,6 +2688,29 @@ static void fastrpc_release_reserved_mem(struct =
+fastrpc_channel_ctx *cctx,
+>  			       DMA_ATTR_NO_KERNEL_MAPPING);
+>  }
+> =20
+> +static int fastrpc_reboot_notify(struct notifier_block *nb,
+> +				 unsigned long action, void *data)
+> +{
+=E2=80=A6
+> +	spin_lock_irqsave(&cctx->lock, flags);
+> +	rdev =3D cctx->rpdev ? &cctx->rpdev->dev : NULL;
+> +	spin_unlock_irqrestore(&cctx->lock, flags);
+=E2=80=A6
 
-On 03.11.26 14:50, Joonhoe Kim wrote:
-> Set TYPEC_STATE_USB only when the partner does not report alt mode.
-> USB4 partners keep TYPEC_STATE_USB, as they do now.
->
-I tested this on a Microsoft Windows Dev Kit 2023 (SC8280XP) with a 4K@60
-DisplayPort monitor on the front Type-C port (8903000.phy / ae98000 DP).
+Under which circumstances would you become interested to apply a macro cal=
+l
+like =E2=80=9Cscoped_guard(spinlock_irqsave, &cctx->lock)=E2=80=9D?
+https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/spinlock.h#=
+L642-L645
 
-Before this patch, on hotplug `qmp_combo_mux_set()` would enter DP mode
-(mode=3D4) and get flipped back to USB (mode=3D1) ~5 ms later when UCSI
-processed the connector change.
-
-With this patch applied, when `pmic_glink_altmode` switches the mux to
-DP (mode=3D4) and UCSI receives the `connector_change` with
-`partner_flags=3D0x3` (`usb=3D1`, `alt_mode=3D1`) a few ms later, the mux =
-is
-left untouched in DP mode and the display trains cleanly:
-
-[=C2=A0 371.588378] pmic_glink_altmode: notify port=3D1 svid=3D0xff01 mux_=
-ctrl=3D2=20
-orientation=3D1 pin_assignment=3D3 hpd_state=3D0 hpd_irq=3D0
-[=C2=A0 371.590659] 8903000.phy-mux: qmp_combo_mux_set() enter mode=3D4, a=
-ltmode=3D0
-[=C2=A0 371.590979] 8903000.phy-mux: qmp_combo_mux_set() exit mode=3D4,=20
-new_mode=3D1, altmode=3D0
-[=C2=A0 371.595406] ucsi_glink: connector_change con=3D2 connected=3D1=20
-change=3D0x800 partner_flags=3D0x3 usb=3D1 alt_mode=3D1 partner_type=3D2 p=
-wr_opmode=3D3
-[=C2=A0 371.595439] 8903000.phy-switch: qmp_combo_switch_set() enter=20
-new_orientation=3D2, altmode=3D0, orientation=3D2
-(no mode=3D1 overwrite from UCSI)
-
-Tested-by: Jens Glathe <jens.glathe@oldschoolsolutions.biz>
+Regards,
+Markus
