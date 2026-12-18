@@ -1,47 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797584624;
-	b=aEFjbQScVUCmWyfCu+ROFnwA8tI1dfgmfyohdovClInW+fy3CKMp0W+semNkm9qIEsS3
-	 cwu7nLDfp5sPHDIBKhKjDlrXJevq/Hc+mPYHK+mUGJkhG8yJJD0s5EYg6FvtVZzOYUL1S
-	 j7OEI6Q2OvtDXS9nSqwagX4bae4+rVAB8u1EzB08KSH9Z0yXA2O+PveM+z1zHkJu2ku+z
-	 6PU08hK5DMMDXSsp2deZzzDKS6af/dLUKRitg6GJ6h1XZOiNE7dnuJ2TzA8Piecwl8u/K
-	 HGON5dCV7z+aFkKAwOlX9Xe3cwFRlVX1ihfMtbTtZZBS0TOIMpo6fh27QH8HFqLCfhA==
+	t=1797585089;
+	b=zFswc/BuLkCKUxzmRCoWMQjMVXuJjL3Qr6J6Z46ZO4LNgLtM0G/Ru+RLdgdDLLvekzpw
+	 F8XXZV2STWyPKl0jJ6JI7lgp6IwcoOJxyvREta3O7UTVTLwfHkkRKkrI7L9ePufrMnJFS
+	 w1bOggARDvlryYtiJ87X/03P+nS6qTxXkjyvr6bfHa/GjQoL98mGoXUsHMpvLebHrpUWQ
+	 5Sv6qt6As6s8V7RiB5/535NaY3jXlT1lapwT8Hqds27hcti6RiC5EShwGSMIsviN+m0eY
+	 rf/Dgwe9qcpxcedr4SmLgTL0ZVaQHBJ93MXFnW/4geg9vgyqvtElUx47ZnBzXKouJQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797584624;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=ARCb2h1QBSfDP8EEgHGfsyD9QnT9kkoN5TZEQig3eZA=;
-	b=ldtWXTpd4QtWGCAa/5aAt52gXror8pwWRUjHPUIpqk2lWdtGk6TAAjjW7VXbe4ilJQv6
-	 /jSyAvzVdRzdf+s9/20YoiPkBWP/00Q0KSScpYj1UcnF9Rs0Ia/DRiXfHyn+6O2ORAb2+
-	 vNYvD9JK/LO5xym2yZSszbSpJ/WDBtfLPr0jxOlG5f+1CgS08mn9eWEf6yvYqgSFMKbhS
-	 90lcsyNL0jCAH08fW6npWfnoRvHHgIQTLwlMoDXV/kqaIdr+kR9jcwV0/BWUZ1WsJHYsg
-	 k+m6jZ1XyU15QKbm+o8qTHamkWsRpUWos2KXKNUT0wZZqr/9Z5YA8smwzAysfX6c78A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797585089;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gJ4+joQ8FLeVL2GpmfpCaUzlYKMFtJflMSWBSBdSRxw=;
+	b=a/LGzuaDl69O+TGtbJvBN/esWv4Al5IN78J+Um1KrrcqIyoSxxTDFPof7OP2F4SQMjaQ
+	 LhwMGK0Xx6LziQpGQC1aYCwt4mNNrHGo3dXYJHlhV60hN79nRjb1vbiJNaU6Gsh54OYZ6
+	 gMu8f7Yi9YP1F31FqxcKCm9nDmoAf3sXL4GNVLq0DcGqq/HcCqvdoa+SDkTa8iMjsG4d6
+	 tSBf8CmVMGPhb9AD92f7q9+UrPilP5m/Ahz4kiAbdSzf5j2zKScd1lORrH/yTP7RgAul0
+	 qmRgwxMpWHaWSgvpxfSI1yesPqKyBCrq0JlNlERFfwCL3HkBfxGS/mLVHR8bMyJgDog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZvCq8KY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRRWP5Zb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 800CF606A32D;
-	Fri, 18 Dec 2026 09:03:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54724606A32D;
+	Fri, 18 Dec 2026 09:11:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PZvCq8KY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B08D1F000D9;
-	Fri, 18 Dec 2026 09:03:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRRWP5Zb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A310A1F000DA;
+	Fri, 18 Dec 2026 09:11:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797584624;
-	bh=ARCb2h1QBSfDP8EEgHGfsyD9QnT9kkoN5TZEQig3eZA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=PZvCq8KY/nSeNc4yu9iZTL0EcXDVBcZvMGziewMpHkg/ZFq+lhAj+UVUOiOMzQrBz
-	 ZtGhxG0QLGp8YtGZpg76PmzH5c1fqoooCnlG2jGrkaxNRG3YQ5UcdaoeWwBT+BZgy6
-	 SxaZyoLHA35s/u1ZZX9x2X4rXmLr7DMmNOa+Stf3BU7lu5qwpe4jWQSCno/C46aBV+
-	 cyv8xCiqO4QgrafOL1pY/70AyCd0mfyURg+414IACoVkBCctLY1tWw7vrn0zpOZBl1
-	 7ipdRX+rANCcZuNCeOUoLpZ1KSG0Dq9/BZaEQACVjgR+s5Q1qiuMHou9ZlKHISlUOO
-	 /qGEAbFnlaQ5Q==
-Message-ID: <3005c1c3-b7f4-4ff8-a065-f7ed8a314ef1@kernel.org>
-Date: Fri, 18 Dec 2026 10:03:37 +0100
+	s=k20260515; t=1797585089;
+	bh=gJ4+joQ8FLeVL2GpmfpCaUzlYKMFtJflMSWBSBdSRxw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aRRWP5ZbR3rqXWDD73BrotIA3cK76ko0QPzBlPEf6uSSZf1BPsUNCKWM7L/WuerW6
+	 HjxUgW3X/55uKpdwy29tmRKFKOmG/mtB8hBC8FuJzZwDVwJZC8n08YN+Nn3492a3xE
+	 SYgdI99xoo2oCA1nzZOsLMX+r5STdaLKpzouQGZsLlid7f8RmsFriWZ6cwX+1wV2mu
+	 dVZxXp78PNZXKGa4SjUUXhWzfL03mofqeQFd4jcfJMEtcJ4MZEtvxKH2hmw0hNL/Z4
+	 L1zQPNbV1qmMkGT6pVW4sD5p73DsOWO2uUdGtkYLz65r/s/dQyS8Dbvrw/8ATcJS5m
+	 aGFmHhpfhbfGQ==
+Date: Fri, 18 Dec 2026 09:11:22 +0000
+From: Lee Jones <lee@kernel.org>
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Eddie Huang <eddie.huang@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Ryan Brue <ryanbrue.dev@gmail.com>,
+	"Tianping.Fang" <tianping.fang@mediatek.com>,
+	Sebastian Reichel <sre@kernel.org>, Ran Bi <ran.bi@mediatek.com>,
+	Yingjoe Chen <yingjoe.chen@mediatek.com>,
+	Nicolas Boichat <drinkcat@chromium.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-rtc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [RESEND v2 02/10] rtc: mt6397: handle non-DT platform device
+ matching in probe
+Message-ID: <20261218091122.GA13269@kernel.org>
+References: <20261217202727.3810229-1-lee@kernel.org>
+ <20261217202727.3810229-3-lee@kernel.org>
+ <qzanBnYO-_c8T26KGeBpw8F4o0hrtDnfbtbcP8oIMIMzJ8Gwp5Gl_4uCrCalUV8ERczP2ergCUVEqOyJx2q6X6B2eXSvCOgz9lazsJxuKh4=@protonmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -51,143 +70,42 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird Beta
-Subject: Re: [PATCH net] mptcp: fix 32-bit jiffies wraparound in
- mptcp_reset_tout_timer()
-Content-Language: fr
-To: Ian Rogers <irogers@google.com>
-Cc: Mat Martineau <martineau@kernel.org>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Geliang Tang <geliang@kernel.org>, Simon Horman <horms@kernel.org>,
- Nathan Chancellor <nathan@kernel.org>, llvm@lists.linux.dev,
- netdev@vger.kernel.org, mptcp@lists.linux.dev, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261214181332.532193-1-irogers@google.com>
-From: Matthieu Baerts <matttbe@kernel.org>
-Autocrypt: addr=matttbe@kernel.org; keydata=
- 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
- lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
-Organization: NGI0 Core
-In-Reply-To: <20261214181332.532193-1-irogers@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <qzanBnYO-_c8T26KGeBpw8F4o0hrtDnfbtbcP8oIMIMzJ8Gwp5Gl_4uCrCalUV8ERczP2ergCUVEqOyJx2q6X6B2eXSvCOgz9lazsJxuKh4=@protonmail.com>
 
-Hi Ian,
+On Thu, 17 Dec 2026, Roman Vivchar wrote:
 
-On 14/12/2026 19:13, Ian Rogers wrote:
-> In mptcp_reset_tout_timer(), `icsk_mtup.probe_timestamp` stores a 32-bit
-> `tcp_jiffies32` timestamp (often in the past, e.g. set via
-> `tcp_jiffies32 - (mptcp_close_timeout(sk) + 1)`). Commit b169e76ebad2
-> ("mptcp: fix possible integer overflow in mptcp_reset_tout_timer") added
-> an `(unsigned long)` cast to fix the non-wrapping case on 64-bit kernels:
+> Hi,
 > 
->   close_timeout = (unsigned long)inet_csk(sk)->icsk_mtup.probe_timestamp -
->                   tcp_jiffies32;
->   close_timeout += jiffies + mptcp_close_timeout(sk);
+> On Thursday, December 17th, 2026 at 10:28 PM, Lee Jones <lee@kernel.org> wrote:
 > 
-> However, promoting `probe_timestamp` to `unsigned long` before
-> subtracting `tcp_jiffies32` still breaks whenever `probe_timestamp` and
-> `tcp_jiffies32` straddle a 32-bit jiffies wraparound (which first
-> happens 5 minutes after boot due to `INITIAL_JIFFIES`, and every ~49.7
-> days thereafter at HZ=1000). When `probe_timestamp` is just below 2^32
-> and `tcp_jiffies32` has wrapped past 0,
-> `(unsigned long)probe_timestamp - tcp_jiffies32` evaluates to a positive
-> value near 2^32 instead of a small negative delta, arming
-> `mptcp_tout_timer` ~49.7 days in the future.
+> > The parent MediaTek PMIC MFD driver instantiates RTC platform
+> > subdevices even when the optional RTC child Device Tree node is omitted,
+> > and devices can also be bound via sysfs driver_override.  In those
+> > cases, of_device_get_match_data() returns NULL, yet mtk_rtc_probe()
+> > succeeds with rtc->data left NULL and mtk_rtc_write_trigger()
+> > subsequently crashes when dereferencing rtc->data->wrtgr.
+> > 
+> > Provide a platform_device_id table covering the MediaTek PMIC RTC cells
+> > and fall back to platform_get_device_id() when no OF match data is
+> > present, returning -ENODEV if neither match path provides driver data.
+> > 
+> > Fixes: 29ee40091e27 ("rtc: mt6397: Add support for the MediaTek MT6358 RTC")
+> > Closes: https://sashiko.dev/#/bug/linux-35993d35-d776-4f86-9bd2-42c6ee078f88
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
 > 
-> Read `jiffies` once into `now` inside the `probe_ts` branch, compute the
-> signed 32-bit difference `(s32)(probe_ts - (u32)now)`, and sign-extend
-> it to `long` before adding to `now + mptcp_close_timeout(sk)`. This also
-> avoids two separate volatile reads of `jiffies` and skips reading
-> `jiffies` and calling mptcp_close_timeout() when `probe_timestamp` is 0.
+> I'm not really sure if this bug can be observed during normal usage,
+> since all mt6323, 6357, 6358, 6359 and 6397 have RTC nodes in their DTs,
+> but I have reproduced the issue by removing DT node and triggering RTC
+> alarm. The driver doesn't dereference NULL pointer anymore and alarm
+> works as expected.
+> 
+> Tested-by: Roman Vivchar <rva333@protonmail.com> # mt6358
 
-Thank you for fixing this! It looks good to me, just a small note.
+Thanks for taking the time to test it.
 
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-
-(...)
-
-> diff --git a/net/mptcp/protocol.c b/net/mptcp/protocol.c
-> index cef861ea026e..12ef18ac4734 100644
-> --- a/net/mptcp/protocol.c
-> +++ b/net/mptcp/protocol.c
-> @@ -3123,19 +3123,23 @@ clear_scheduled:
->  void mptcp_reset_tout_timer(struct mptcp_sock *msk, unsigned long fail_tout)
->  {
->  	struct sock *sk = (struct sock *)msk;
-> -	unsigned long timeout, close_timeout;
-> +	u32 probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
-> +	unsigned long timeout;
-
-Sorry for this picky note, but in net, variables are declared by
-following the reversed Xmas tree order:
-
-  https://docs.kernel.org/process/maintainer-netdev.html
-
-So it should be:
-
-  struct sock *sk = (struct sock *)msk;
-  unsigned long timeout;
-  u32 probe_ts;
-
-  probe_ts = READ_ONCE(inet_csk(sk)->icsk_mtup.probe_timestamp);
-
-  if (!fail_tout && !probe_ts)
-          return;
-
-TBH, I would be fine to let this pass, but on the other hand, I guess we
-will get annoying patches trying to fix this later...
-
-Do you mind fixing this in a v2, please?
-
-If you send a v2, Clashiko has a small note about the commit message not
-mentioning why probe_timestamp is now read with READ_ONCE():
-
-https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214181332.532193-1-irogers%40google.com
-
-Cheers,
-Matt
 -- 
-Sponsored by the NGI0 Core fund.
-
+Lee Jones
