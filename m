@@ -1,60 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598386;
-	b=mgwECt47PnvXsK+L0Iz7o6iXGqalDNAg+pH7ntHp3A7vIOHamKPk9XxUewU3fY4ufLxT
-	 7p4HSH6oxs8kctreLNc0fn6QpMfOQ08uF4haoM9Iy+CkqI7HgRl5zKdmb53kWRKkKoyZC
-	 rWWYpG/2UAjmKHDyGWBv2Kh7CTbpjRHkAp9qHc9u4LO2WGE4k1w/BLFuKGnuTax5JOPum
-	 IeDwam+T5ctzKiLQazhwDwwmco+V7oV5+hDrPAx2bUisylMX+LJyqiWQ/bdRe19ostx20
-	 exgDcHQop4k2ygTrMdjh9x7Ov4QlhvLzvXm/+UD5f/7JuElyoBFupi0f64I2IGAdicQ==
+	t=1797598387;
+	b=rLF2LKHflGLa+SlUCdZU1AE3PqhojVRXcj+tGvMZaf9fEjCL69n8BvAj4/N/1s2D6VYc
+	 d6BGtNiSwGstaG2CHO5CWXU0fHzJbhGaVGumz7dCCCLQ4IstLHxpE4qmVnjHfuRBlfR39
+	 3xgCy4VqV7Sne7T1S8SWZUYKi3OoSmplotMIsBpkRtq81ylug5AMNCzu+6LpjOgxqr1s5
+	 +xr5WVLQy+CNaYaarC3uJPPiTxEa009hmp6ffR5+GrhslibIvUohLSr6IVErZIaP8nfD7
+	 uDnRMqI1/RQ0qbraVDQAyV3Dlw8qxfGNrfMjjRoZtR7iVI4Lq95xNHV01Oxo6X1oS5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598386;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598387;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zqUzt0BOFeADn8ETt78N0HVTRsLwYdsrgmk3WPhiCjE=;
-	b=hCww/uF5h2cgS+ldWfcuTEgHRiQ/J9cjH4O9lDZrZjeWGuHdm1jgtVfFP98G4yJa3e1/
-	 3aTxZA9xruAtj0h3C4t9ZP/oyVlKa85WeGGlKoGlWDHGk61IB2OsVLxFzpY25KaVz5wpB
-	 0FPnXVKZ9z24fl49lI0hFGU6bw76fAD4M7e64mXsiue6aWGPjFmkzzmXrk3OM2xFHRauS
-	 WKEfz6ow8X0kVAsxeax3Mi0fRHfNft42uCwkAGVF6NEKV7RAK5TSSLWdq43aiUhYFLYS2
-	 RrhMm7LagEsYrNdc80IWUaYxa6pTbqfjXldYD1CUcLXsgoOhRi8OK0sl+pwKVllHqyQ==
+	bh=o5YO45pbX4OgMYpc0yqpGqD3VGSttFFDVa1tLawwYAY=;
+	b=IuVYPHC6m9skrxZ2Y8yDZc7js+XulR7iRy/5synuGzkIWdW08fZUXItXAoryNSSXA6hj
+	 WOR0pDh9oiIQiuj5dT9Te8Xq0BTnjv9WkQzNmgCdqk1FN4HdGFHHe0r2Z5eKttx7WJwe4
+	 r3LEpwQdrBEHh5EjcHlAr+LhuqvHNeNvFFs2ut8is9wt7WvAb9dykbuVDc2kw6uCLjbtV
+	 hPscyv/uOS6aUjjQAhl0mIYY5zMlLCK0NHnyodi4Gum2iqJ98H7pnVsop9581gzoJpCYV
+	 SBOoinwUX6Temxw25SKo+gX5QfyzqZ/23cjBlByc9GlCehAOPjt023uCDgM7O8H4fYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt+mN9fB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbETtI5r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43452606A33B;
-	Fri, 18 Dec 2026 12:53:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E47EB606A69C
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:53:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt+mN9fB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D33221F000DB;
-	Fri, 18 Dec 2026 12:53:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mbETtI5r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 16A871F000DE;
+	Fri, 18 Dec 2026 12:53:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598385;
-	bh=zqUzt0BOFeADn8ETt78N0HVTRsLwYdsrgmk3WPhiCjE=;
+	s=k20260515; t=1797598386;
+	bh=o5YO45pbX4OgMYpc0yqpGqD3VGSttFFDVa1tLawwYAY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nt+mN9fBgARJPRPEzecB3W+3TcxT31QpVL7uAbeS8oe1EsKqA4UmEW8Q03GCh25OF
-	 xirPk7pxMn4kJjbD+cIDCrLf5d2UM6qegTH7cQs8+X5oyN03ahYNhWV0aIHv4YNQkj
-	 aRnd41/RR3PYY7mktGc4lv1jsAW7fGsZg2tJGx3P+2BMiH83hIegs/0nl8cbMuQNG5
-	 WFaw/4WULpVp0Yh2My4W89o48gevMDdOlslmWT6gbJAQ89b32GNEc1U05SogJ7jk/1
-	 UqixGOypZp2Dz1IJg4iPUuuGsbFEOX66RdMWo9UMj50XYbcw7/YXMcHB5DmLPyyk3P
-	 oa3eYQ+vlw+7g==
+	b=mbETtI5rX3izTjPbbowq/FD7ycgHJLulAieXKZaJJDxwupW9GYu0O6o8y3kSy0kF+
+	 ybBdeblqOVhTZG7d7QJFClUUpFN0Nqdabw/rfCnFsmr92DecJyLfaLzKSmqH9ka4je
+	 nrU5YLuIStng2WWtbFXPZv2OioQuHdwGjnX1H55WcVudinVLgVf26ihm8MHXPekVlK
+	 6bHrdWELc3wn3Gu9gnaa4BK+Osns1wzpBY61ogmQCQCPU5i5MCLU1DRmp9kYpMVmPz
+	 u4RgmI2ZfwR0VMO/Gwyy7/gahxtQsQstD40Pig3SuRvELy9ya1B+g/1smX9dho8oAk
+	 ERePCN4vccL/A==
 From: Sasha Levin <sashal@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	stable@vger.kernel.org
+To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	patches@lists.linux.dev,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Rafal Romanowski <rafal.romanowski@intel.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
-Subject: Re: [PATCH 6.12 165/747] ice: avoid rebuilding if MSI-X vector count is unchanged
-Date: Fri, 18 Dec 2026 07:52:21 -0500
-Message-ID: <2026-12-17-1-daily-reply-0003@kernel.org>
+	Daniel Vacek <neelx@suse.com>,
+	"Naulls, Peter" <PeterNaulls@eaton.com>,
+	Qu Wenruo <wqu@suse.com>,
+	David Sterba <dsterba@suse.com>
+Subject: Re: [PATCH 6.12.y] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
+Date: Fri, 18 Dec 2026 07:52:22 -0500
+Message-ID: <2026-12-17-1-daily-reply-0004@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <b40fedac-1d65-4a49-b074-ac20f83eb9c8@oracle.com>
-References: <b40fedac-1d65-4a49-b074-ac20f83eb9c8@oracle.com>
+In-Reply-To: <20261215161302.1310053-1-neelx@suse.com>
+References: <20261215161302.1310053-1-neelx@suse.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -66,15 +63,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> The 6.12 backport of upstream 3ce88c9ab2ca ("ice: lock VF config while
-> changing its MSI-X vector count") misses an unlock on an older error
-> exit. The mutex leak remains in the completed queue.
+> [PATCH 6.12.y] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
 
-Thanks, good catch. I fixed the 6.12 backport in the queue instead of
-dropping it: the ice_sriov_move_base_vector() failure exit of
-ice_sriov_set_msix_vec_count() now drops vf->cfg_lock before returning.
+Queued for 6.12, thanks. I added the upstream commit line; the mails only
+carry the cherry-pick line.
 
-Both patches stay.
+The 6.6 and 6.1 versions aren't right: both delete the
+spin_lock()/list_del_init(&cur_trans->list)/spin_unlock() block that
+follows the TRANS_STATE_COMPLETED transition in
+btrfs_commit_transaction(), but don't add it before
+"cur_trans->state = TRANS_STATE_COMPLETED" as upstream and the 6.12
+backport do. Committed transactions then never leave the list, and
+btrfs_put_transaction() hits BUG_ON(!list_empty(&transaction->list)).
+
+Could you send a v2 for 6.6 and 6.1, with a "commit <sha> upstream." line?
 
 -- 
 Thanks,
