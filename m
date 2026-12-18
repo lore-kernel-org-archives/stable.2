@@ -1,70 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.63.209.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581082;
-	b=TXSCqv8GUJwEW3tvawpM2bJxWlg4OeriLjW/R/XuXiME9J4jNyumVx5IOdBki5p7HLoV
-	 +9JryKj10xybRRuU7ZBt4QmI/B7me4y9epYqRzD1kLN2iHKYHsapYl2I8u4UfU8Hm7KGh
-	 y6E8NPJahMXLInZDxO1uO2U8EduYDjENGo7j8wqiYj03yLKG0qx+5mYR4Esm4zawP08E3
-	 ruCTko2dn9ICx+DmgUlXUFk7olQf5gA5SK0M6C+KEbad7A2dnp7HnA+LRo6oq9aK+2QWQ
-	 MDUdzUcPPXG2OEw5XIDxrpaFx35oE31SwXwM0j/wb19bm3UzS8U4+ZHk+sUrFVyksHw==
+	t=1797581318;
+	b=svG6ZFj4mmKxoTIyYwg/aC5T/UKXYovPgtwWw+zefe1xM1KiS+7vKnwzpQ2467QqWgRe
+	 t8t0D3P902IP8MF0CVuyDYhp4siUK/UQL/6r8jkK1yjO/v/0kQRbX/rtguabDzVHt8Ons
+	 rXkCpYXjltKn2hMqy5TV5cFaqGZDLWxUYfTekg/TKpiXIp4go6o8EG6MObwRNeIu/leEo
+	 iY4ehhsJsmAgwshZXwrgBiY1EG+zvt8cOHh2g1JjpdzxdjCCExFS4nF+gpDpn44UYWh9O
+	 ZYQ/BaKntmA4n7o2WPzJ4FzW2ohPrULVyxVIvRIaa3ZwOylKQVtpc2kmhZ2d9NN90vA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581082;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HAxqWRUqoB5oEiN48P3GU8kXZQJyu3lZ7mlvYuOWaXs=;
-	b=K2fPrfOswiOgtnywj0Ey7/1NXcFSy2WxVAjzke1erZHpP1UQT7qq4gDoZub2bbanEpVn
-	 F5gEY1YWDPNjh8T8x47fyXcclTvyjRUnN3rD8LJFPNJZ6NkGz+emHyagFWMAMfto5od+v
-	 eIgamxOJ2CieWgfXf+S9yEG+MkKraUhqPqKPiybzQBvG96QvD336OtQB4OqvZMrb6WXRQ
-	 ysymeLlIT9npkaiUj61cL9wSXhsQ2t8m/dSQRZumMtmMM35hies2mM9YzH1l3MGqoBBdZ
-	 JdbdXxXAeHtsg1gmmAKADmM3elI9cuK10OZh4KHn4hXD3B1/PdSAAaHmw2hokMwpqCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797581318;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:Organization:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Virus-Scanned:X-Virus-Status;
+	bh=9xiZnncCZY/qPrWTxrisKDweaTTy8pNG6QyqWdlfrnE=;
+	b=BDadDU+SWZlK6jKUX0V3CTYcIX8XiOpSH3r25W+XJh9u/wi27LD1Th7pW9XlxBgN60GF
+	 9jG2itAz3fEQ015u0mmIVzqrJ6JymQxVItbZxFYewtdjl/fpP+p591eroEqpzv4EgbUX1
+	 VFnYQFzIAqfs3Ny/y5MClz9c48lH23lnL3Unf5NYkr+yoxLbvJQGHmc9dgbw2rJ7pi0vU
+	 9l62M95yNrk1zie9EuUlQEjNdPnw07l/u4owSW4PH3q4+gnyjExH2CdnnlbxjbvO9LAnp
+	 +HGMXg/xztPgFqgw2nPZrEItWJ5ZlxMmn5uEGURmUEFskRcUTGYxCRbgC9NJ+Z5IFnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=emlix.com;
+	spf=pass smtp.mailfrom=emlix.com;
+	dkim=pass header.d=emlix.com header.i=@emlix.com header.a=rsa-sha256 header.s=20250930 header.b=qxIHbqwP;
+	arc=none smtp.remote-ip=178.63.209.131
+Received: from mx1.emlix.com (mx1.emlix.com [178.63.209.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9912E606A33E;
-	Fri, 18 Dec 2026 08:04:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9912E606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: a96a5a4efab911f19a56ed5b684f684d-20261218
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:73b1425b-7949-4e16-93a3-7e6b9bec9cd0,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:0415dfdd213a12744a2b4e0f8be80d4e,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|136|850|865|898,TC:nil,Content:0|15|50|9
-	9,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,O
-	SI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: a96a5a4efab911f19a56ed5b684f684d-20261218
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 839454731; Fri, 18 Dec 2026 16:04:34 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	liubaolin@kylinos.cn,
-	zhongling0719@126.com,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v10 4/6] ntfs: serialize the mmap write fault initialized size update
-Date: Fri, 18 Dec 2026 16:04:20 +0800
-Message-Id: <20261218080422.2282795-5-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261218080422.2282795-1-zenghongling@kylinos.cn>
-References: <20261218080422.2282795-1-zenghongling@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2831E606A32D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 08:08:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2831E606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=emlix.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=emlix.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=emlix.com header.i=@emlix.com header.a=rsa-sha256 header.s=20250930 header.b=qxIHbqwP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=emlix.com;
+	s=20250930; t=1797581308;
+	bh=9xiZnncCZY/qPrWTxrisKDweaTTy8pNG6QyqWdlfrnE=;
+	h=From:To:Cc:Subject:Date:From;
+	b=qxIHbqwPn8Db6QqrFNsETR/lpFiJaFWpE5c1hjS4FzdJNMXr+pxW8Dq2KCLR6I2qa
+	 Tis5wqcU0WK/0KJvWdF57ZoOKmgzXk074+GT1iRi1tmXxvzs+bvRfCsPT2LmA+AvMJ
+	 5IEmAfxdbCYuj3BZ2cdYLw09U3M3ZodYSt6/FnZc1cZQvzMLzlBcS7mf2gIpoJ57Or
+	 WJSI/8JpyK2L7VQPsNX0H9kDmTZ06DnRz2IEmIqKVFfnck2h081YaWNhXTUf72Nvvh
+	 QBaO58kXret4Sggk7MPe7QgZaQfk6cSWEPFHMLRR8JDrkLXy98c3X+HEPK+LC4moY7
+	 6yytqyGRrOZIQ==
+Received: from mailer.emlix.com (p5098be52.dip0.t-ipconnect.de [80.152.190.82])
+	(using TLSv1.2 with cipher ADH-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx1.emlix.com (Postfix) with ESMTPS id DACC55F8E8;
+	Fri, 18 Dec 2026 09:08:28 +0100 (CET)
+From: Rolf Eike Beer <eb@emlix.com>
+To: stable@vger.kernel.org
+Cc: Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>
+Subject:
+ [PATCH 6.6] sunrpc: defer rq_argp and rq_resp free until after RCU grace
+ period
+Date: Fri, 18 Dec 2026 09:08:28 +0100
+Message-ID: <Rzqa1-rPS1qTcIymL-oJGw@emlix.com>
+Organization: emlix GmbH
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -74,88 +66,95 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Virus-Scanned: clamav-milter 1.4.6 at mx1.emlix.com
+X-Virus-Status: Clean
 
-The mmap write fault path checks whether the faulting range extends
-past ni->initialized_size with an unlocked read and then calls
-ntfs_attr_set_initialized_size(), which rewrites the field and the
-MFT record with its argument unconditionally. The call is made
-without the MFT record lock that every other caller of the function
-holds, and a buffered write or a second fault extending the
-initialized size between the read and the rewrite can make the
-rewrite shrink the field again, which exposes initialized data as
-uninitialized.
+[ Upstream commit c479bde671cbe2f9e152834a8b0eb7c3c295bbaf ]
 
-Take the snapshot under size_lock, and hold the MFT record lock across
-the check and the update, so the decision is made on the value that is
-current for the record and the field can no longer regress through the
-fault path.  A fault holds the mapping invalidate lock shared, which
-shrinking takes exclusively, so the field can only move forward here: a
-snapshot that already covers the fault can skip the record lock, which is
-the steady state once ntfs_file_mmap_prepare() has extended the
-initialized size.  Skipping is the only use of that outer snapshot, since
-the update itself is decided again under the record lock.
+svc_rqst_free() frees rqstp->rq_argp and rqstp->rq_resp synchronously
+via kfree(), but defers the rqstp struct free via kfree_rcu().  After
+svc_exit_thread() calls list_del_rcu() and svc_rqst_free(), there is
+a window where RCU readers that started before list_del_rcu() can still
+traverse the thread list and find the rqstp.  These readers (e.g.
+nfsd_nl_rpc_status_get_dumpit()) dereference rqstp->rq_argp, which has
+already been freed =E2=80=94 a use-after-free.
 
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
+=46ix this by moving the kfree of rq_argp and rq_resp into an explicit
+call_rcu() callback alongside the struct free.  Resources not accessed
+by RCU readers (bvec, buffer pages, scratch folio, auth_data) remain
+synchronously freed.
+
+=46ixes: 812443865c5f ("sunrpc: add a rcu_head to svc_rqst and use kfree_rc=
+u to free it")
 Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
----
- fs/ntfs/attrib.c |  1 +
- fs/ntfs/iomap.c  | 27 +++++++++++++++++++++++----
- 2 files changed, 24 insertions(+), 4 deletions(-)
+Assisted-by: Claude:claude-opus-4-8
+Signed-off-by: Jeff Layton <jlayton@kernel.org>
+Link: https://patch.msgid.link/20260611-nfsd-testing-v2-4-5b90e276f2d9@kern=
+el.org
+Signed-off-by: Chuck Lever <cel@kernel.org>
+Signed-off-by: Rolf Eike Beer <eb@emlix.com>
+=2D--
+ net/sunrpc/svc.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/fs/ntfs/attrib.c b/fs/ntfs/attrib.c
-index 5d161f48c686..e4db3aa290c5 100644
---- a/fs/ntfs/attrib.c
-+++ b/fs/ntfs/attrib.c
-@@ -2431,6 +2431,7 @@ int ntfs_attr_set(struct ntfs_inode *ni, s64 ofs, s64 cnt, const u8 val)
- 	return ret;
+This is the fix for CVE-2026-89545. It had backports to both 6.1 and 6.12,=
+=20
+but 6.6 was omitted. I suspect it's because of collisions and noone noticed=
+=2E=20
+Compile tested only.
+
+diff --git a/net/sunrpc/svc.c b/net/sunrpc/svc.c
+index 2541044149cd2..a54fc57f3def6 100644
+=2D-- a/net/sunrpc/svc.c
++++ b/net/sunrpc/svc.c
+@@ -963,6 +963,15 @@ void svc_rqst_release_pages(struct svc_rqst *rqstp)
+ 	}
  }
- 
-+/* The caller must hold the base inode's mft record lock. */
- int ntfs_attr_set_initialized_size(struct ntfs_inode *ni, loff_t new_size)
- {
- 	struct ntfs_attr_search_ctx *ctx;
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index 9f3643b97cce..cd36f6ac90c5 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -694,10 +694,29 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 			return err;
- 	}
- 
--	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE &&
--	    iomap->offset + iomap->length > ni->initialized_size) {
--		err = ntfs_attr_set_initialized_size(ni,
--				iomap->offset + iomap->length);
-+	if (ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE) {
-+		loff_t end = iomap->offset + iomap->length;
-+		loff_t initialized_size;
+=20
++static void svc_rqst_free_rcu(struct rcu_head *head)
++{
++	struct svc_rqst *rqstp =3D container_of(head, struct svc_rqst, rq_rcu_hea=
+d);
 +
-+		/*
-+		 * A fault holds the invalidate lock shared, which shrinking
-+		 * takes exclusively, so the field can only move forward: a
-+		 * snapshot covering the fault needs no update.  Decide under
-+		 * mrec_lock, as the store is unconditional.
-+		 */
-+		read_lock_irqsave(&ni->size_lock, irqflags);
-+		initialized_size = ni->initialized_size;
-+		read_unlock_irqrestore(&ni->size_lock, irqflags);
++	kfree(rqstp->rq_resp);
++	kfree(rqstp->rq_argp);
++	kfree(rqstp);
++}
 +
-+		if (end > initialized_size) {
-+			mutex_lock(&mrec_ni->mrec_lock);
-+			read_lock_irqsave(&ni->size_lock, irqflags);
-+			initialized_size = ni->initialized_size;
-+			read_unlock_irqrestore(&ni->size_lock, irqflags);
-+			if (end > initialized_size)
-+				err = ntfs_attr_set_initialized_size(ni, end);
-+			mutex_unlock(&mrec_ni->mrec_lock);
-+		}
- 	}
- 
- 	return err;
--- 
-2.25.1
+ /*
+  * Called from a server thread as it's exiting. Caller must hold the "serv=
+ice
+  * mutex" for the service.
+@@ -974,10 +983,8 @@ svc_rqst_free(struct svc_rqst *rqstp)
+ 	svc_release_buffer(rqstp);
+ 	if (rqstp->rq_scratch_page)
+ 		put_page(rqstp->rq_scratch_page);
+=2D	kfree(rqstp->rq_resp);
+=2D	kfree(rqstp->rq_argp);
+ 	kfree(rqstp->rq_auth_data);
+=2D	kfree_rcu(rqstp, rq_rcu_head);
++	call_rcu(&rqstp->rq_rcu_head, svc_rqst_free_rcu);
+ }
+ EXPORT_SYMBOL_GPL(svc_rqst_free);
+=20
+=2D-=20
+2.56.1
+
+
+=2D-=20
+emlix GmbH
+Headquarters: Berliner Str. 12, 37073 G=C3=B6ttingen, Germany
+Phone +49 (0)551 30664-0, e-mail info@emlix.com
+District Court of G=C3=B6ttingen, Registry Number HR B 3160
+Managing Directors: Heike Jordan, Dr. Uwe Kracke
+VAT ID No. DE 205 198 055
+Office Berlin: Panoramastr. 1, 10178 Berlin, Germany
+Office Bonn: Bachstr. 6, 53115 Bonn, Germany
+Office M=C3=BCnchen: Am Knie 16, 81241 M=C3=BCnchen, Germany
+http://www.emlix.com
+
+emlix - your embedded Linux partner
+
 
