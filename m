@@ -1,118 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797622837;
-	b=jz9gMHZZCgEfd8mpSFmSaqMK85IHr79AXAuHMX3ZGZTFyr+4LNDrQpOUrhQtDyRqBSCX
-	 Qx1fki0B4IkUTwGnHl9Loit+u9Yw4pHby+hcYf8KWquP01pu03atie77mPOXJWU3pX/9o
-	 XBdwlEa2WEO+TtTPiGFYDH7Gqr05ybKuhvt/2aFlWB8PkdmN/1e6mRL4w37S1m6vWzJqT
-	 bbzHIUN+DNx9pQXE4RLjZeuKDUaY8hMBZKFr22GAQ29rGh58CbIs16GXIURSiTOO9rI1m
-	 y7VPXTIJjQHbN7PtoTuQOo5aaA7s9x8wpqZiztKMpk9O/WbLdC/xqOCZGTVM7hqb54Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622837;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=kC1LuPusQSUICnUYq9xIwH3ZzCN/60qzHg5tDOknQMU=;
-	b=QeJtvJJ+HTWlR5P95osRpyOt63+BeX/zWFkPL+HKLrcO8mVVJ2/ZsHWUZkwJGFsXIQQS
-	 2gznNH61qHJ18GhDGGAVcPhUXDXk3ldZXcwlEo/dGlDmc4JXh9OLE51t/QGSITwS5R/1C
-	 WQvh9RVY+sRDtRC2YcaAIXEe+vkE9HRyACS9SwXRLpGULfrXUGFWTkcqrAouuflDe+Q+U
-	 WKnnjxzH15UFp4OXioUXG882tsk0FbypoY1EMHoTsmJFUwpGWKpjalrCrbUp36YEgzO0F
-	 TloWXlaFuq1k3P6nce+bPAOK6uItGDZhCpy6wROGQt/47rTX3GqAPsacr7ND1xj7TGA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UfGicRjG;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b="P9GKwt/V";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797623004;
+	b=t5xScFljOIAZJnMrVIZ40UX3Czo0uyNpzobU2ntI97dvTAn21t1NcBTqY9KnQNaT4led
+	 xqjk8ibWkWQGPFyC4CfFl6u9rFskGdRd6oD7C8tpXFV/nr3UOhRSdshcjO2nWjMqAGpiD
+	 haX3vH/VQTEuGvX5agsAIYLYCy0rIMx2huRu4M1Noh1te2lrguhla3ZNOtU7JZDV8o+4F
+	 i86jQuEHWxGjv7iT79aNsnNG5Z9yxjRveQXB0dyp3DTphPrixOySb/lemlh8r2ZvJCch7
+	 /xxxBajGRVvGpNts4EhK7wiDKPbvgqWGhaE004XiacAACuZS5cQ7QhdqNJb9TDp61kw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623004;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=16+8LCeIYhepXOxrnPEAUwZe93KzIEgInoViAO/4tSI=;
+	b=YxwvZIyf1c4PUzL1HMdKgZUi098RqumnVKYcUn7/ZgB4KIruBWgT1YMIlsdiXTdJTJO/
+	 l6CBOpciD2n7I3kCq6xxunrDN/9eX64S1o/gbAknKzZ7bFUIe1qgCSZtA0UJjcIDbUYGX
+	 N+8y4U/UshXTnkri8nmNDZ+icDeFv/TkjwZcp7XSQSQp/Qf856asMFCd1gc9dCsrRJl1w
+	 2BWG6wqivsl6m46Be0U4og+VT3021bfYsv5IaGaFdJISLeVbdMVyVFYJVfxaAikdJKxXA
+	 N2UvV+ykFr1n+QWHikB8XaFR3soT3CH2TzW+aiAVUpAU33V5U9l4h0EYJrcJ+zKCeeA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Dlq2pNgp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98B9C606A32F
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 19:40:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98B9C606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3BF6606A32D;
+	Fri, 18 Dec 2026 19:43:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3BF6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UfGicRjG;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=P9GKwt/V
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797622835;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Dlq2pNgp
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 30E67205BCF;
+	Fri, 18 Dec 2026 20:43:16 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797622996;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=kC1LuPusQSUICnUYq9xIwH3ZzCN/60qzHg5tDOknQMU=;
-	b=UfGicRjG2qCicqyWoj0XPvheG02/D6yuzrsX558Krn47omaH/TqrcWDg9OVl1pkpYBaDP0
-	s+Ukzg0TCqt2rq3n0rPWC34lDD0DqNonn+ittkobx0piE1OK4UFbfvz+npnwnVz3c3jJ27
-	NVwNPHAf+qshVaLT8VwG7aTHue9fgTM=
-Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com
- [209.85.218.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-232-F69vz05EOuKZ3o51odRCJA-1; Fri, 18 Dec 2026 19:40:33 +0000
-X-MC-Unique: F69vz05EOuKZ3o51odRCJA-1
-X-Mimecast-MFC-AGG-ID: F69vz05EOuKZ3o51odRCJA_1797622832
-Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c55d3b13b11so236506466b.0
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 11:40:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797622832; x=1798227632; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kC1LuPusQSUICnUYq9xIwH3ZzCN/60qzHg5tDOknQMU=;
-        b=P9GKwt/VUJpMiGR7ZVfqEeNwXGy3qFobQPHUQebYIpeqzy61fqylOJuClNbbJIJluD
-         SxtSd0s52U0lzuDbA/hWa+fwXtQLPImnMHR6sMwPkhR7paySzTI6ZslDa6r9gKKoY99L
-         6ch5zL8vLzJNtoDJD1uUy+cPY5BQcxKfxI6/TqWlSyTSCufpbE9+evqjBmK9/djZ/bpD
-         Dhrb7SeF7NI7SL8GqlSTzF0jd1jDRGM+6GjUC75c1mfi+jhRazpJ1w0zhQUE8GSICKq4
-         kXAmXyT+xepozC0tzI+XAqNa2lldL9uYj8DXXugqvpG25MH1rN5UKemSghC1i4ptqqgk
-         jAjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797622832; x=1798227632;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kC1LuPusQSUICnUYq9xIwH3ZzCN/60qzHg5tDOknQMU=;
-        b=c2pv/eLW34+qSEKXB3rwE87pnOrjjl8vxPamESSqFSCZKosGgi7P+goqFB12Xrai3i
-         7hs7KeIVUdmdnTHjtZAMm9M7acVBsASAHvRD8Khc79a1Q5ZFJtszDspJrmGUCGCwd1DW
-         Oc9sAOubI5zIfbtFf2NHceOnVIloZbUt3hzb2ULleSUM9EBwjxEz/oEn0l/rgyDJBlVg
-         fGWpTin9XrO0lZp3MXPOIblmAkOgrZ2jupljnYNxFHuRu4eu66dYpmxTUy43cuszEaCx
-         6uZfpghlL3PE/997en9Gdb3YIizGuLoD2iiz1cUbkCjoS552h5km4wnbPcWOA8AOsgZf
-         Gs3g==
-X-Forwarded-Encrypted: i=1; AL+hErHkTaqG73nea9KRCf6uuj9fv1Yi3WpdbFaS9qHstr6SFuSaKEgBd0mnABMqaMChZks3Hurr9JA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkoGVLyf2NRE4yJ4gCKg86qfmbMAAcpX+HLnjY9AMuvpLF7kzI
-	gDA7c/URLIZc58RKuICdGAtlXc+3WQGhczqOpmK9CSlXiAIeDVbAsQPUCBoj4jYFT81hxAlWMHQ
-	RFkxeZlWn02kxLlqY6cIuP5T8PLPgPufOGboxlMnqbZPMaqp/qDaNxBIZ3A==
-X-Gm-Gg: AZFdTZdr8ihAoI4DgUEI4yBn87mfrfTjNIqMcFFSO9nVgQsOuNhmuC000/wCqaNcTHH
-	8urVDz7ufDWIs2TwmK7TSmTsC7nT1OVi0m2mh7co8xSBn60FpqwpDh6/OkxFpz8Vv4d+oYHCDyE
-	L+i1PIqKhk/UBeW897gHPXYn6hxkeX9U4pGIr4RL86v1psnpv00P54Y11WObz8ANW0DMKgHyENs
-	D67aglCXDG9zD3LH3xmI0KUhHIyzh/DCiNAZo1pb36csDxdZUMBsfPNxxTJe7o0QYEeR8sczwCK
-	1KvvNw01LQOqEEojZd4RUTHta5lsJVg88WsXVdiCnJX16j2Fl1H5tpGUuCPGWseRVuozEzT+gpk
-	+kADQBpCV7uURQ0BAr0fwH6P0PDNLpVPh5oYe9/hh8COxfm13ayJli6IfFX5+GaORFKl98ynn6L
-	+8vWiYclVunv9G3kra/jbzPN3+IdGEJd/tkDER1gQVcBJZOnhtt/14XpdwJDF7QWM83BxY0jX/h
-	GGPz+laceDlNz5XQM7rUlwuM/IUu0Bdtvzv9lQG9xgSeOpK/zR6Hp/SoIlW1gE=
-X-Received: by 2002:a17:907:d94:b0:c55:4ffb:cd96 with SMTP id a640c23a62f3a-c56a35a1a7amr469535766b.10.1797622832380;
-        Fri, 18 Dec 2026 11:40:32 -0800 (PST)
-X-Received: by 2002:a17:907:d94:b0:c55:4ffb:cd96 with SMTP id a640c23a62f3a-c56a35a1a7amr469534766b.10.1797622832027;
-        Fri, 18 Dec 2026 11:40:32 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670e934f3sm280041866b.21.2026.12.18.11.40.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 11:40:31 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Xiubo Li <xiubo.li@clyso.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	patrick.begou@univ-grenoble-alpes.fr
-Subject: Re: [PATCH v3 0/4] ceph: tell the MDS when a closed file no longer wants Fr or Fw
-Date: Fri, 18 Dec 2026 19:40:29 +0000
-Message-Id: <20261218194029.4056142-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261216-ceph-drop-stale-wanted-v3-0-326f3996b5af@clyso.com>
-References: <20261216-ceph-drop-stale-wanted-v3-0-326f3996b5af@clyso.com>
+	bh=16+8LCeIYhepXOxrnPEAUwZe93KzIEgInoViAO/4tSI=;
+	b=Dlq2pNgpun8uFf7YkT0R9kH3myrcSn01Fsew35tmxv0YMG7PcS4f5NbOy7fwyXTBcwlQsJ
+	aGYnjA9Q528SeduhGs17isTzNRGNqUibR48+2pSfWHNEwdcqnBE+Rs99T7qrUYqkT94MOE
+	VmhxITjaU9zBl6/l023AA4PI/SbL4r2mVAh9j0oyBR3BqkSOPGKuTvON91oRE6KfwHiEdQ
+	H0jVC+WA6nmXLZ9HKDr3rWIkghUQSPiI/xrODFAg1MEkTqRjwLtZOJPUTZYwzM4xqCIGvA
+	2wzAZqyRX1n30lM4IrWPAHaN2cCVDI/y5qHL5gzfyAcOcTz77w9WJ1EJiQojRQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797622996; a=rsa-sha256;
+	cv=none;
+	b=LQunFUzCTzrCxXl0DAL52RZ3PNBDqL1YOG1PlQIrvmXsldTboba53Lz/Kx9YbxDSUu5NOT
+	5jgniMjyy0EZzLc4DRYRWsDw4NyP6njYMEh98hfxWFJuycG0zY+qlmoN+YB9qZWA42XLly
+	NO6QJRbh4p/xZuULYvRJuTLs+jz4E3eWRUJc0BEK8yd7tz1XC/YgkzDuH41VLUX5svjTo0
+	WrG93dfXEt7SG2QiEbvyIuqQLE9Abi4etFVV9N49aDyV9jEfZIWDsr4IU30W57Sh2oUTQo
+	Votzz5PxrAydcrUpT9M9F5XwugT5KdwMxp4hh8nhC23A9DFIo5nTTUXFsiv5gg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797622996;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=16+8LCeIYhepXOxrnPEAUwZe93KzIEgInoViAO/4tSI=;
+	b=GEzcv8t/LwIDdg2OF5CrWi488y0m7gJ0M0hCIP67EEgJwb6RcF1n0kRPWjpNBQynnDvOQq
+	CReo4hD0pN8kUNlkY0bfobms+wlyb66FzF9U4kRTyrrDXeTAfYb87vZT5C8HWgb1I3kjKy
+	W10CeE7GI4VTZudBFjkilrnvmm6hOy0w9x69fNBCz/UVyKBLDjID+t2nJl3/wHJdNVuK0H
+	pSsPyqZdESYQfTXnjiBaAxY3BEbuIFKvfoxwVLFqHeXE0OoA+Lz44AHsqyIWDtNYQz9WFN
+	6sPZyJ85a9/2+wg1CDpfTBHpO9eJHhjWxywA91Bg0ngtr5vRkB8cYv0SkIDtMQ==
+Date: Fri, 18 Dec 2026 20:43:15 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: netdev-bot+sinfo@kernel.org
+Cc: netdev@vger.kernel.org, davem@davemloft.net, kuba@kernel.org, 
+	linux-can@vger.kernel.org, mailhol@kernel.org, socketcan@hartkopp.net, 
+	kernel@pengutronix.de, YuanZhe Liu <25031212351@stu.xidian.edu.cn>, 
+	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>, Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH net-next 1/8] can: bittiming: register_candev(): reject
+ unusable bit-timing constants
+Message-ID: <20261218-married-alligator-of-kindness-05341c-mkl@pengutronix.de>
+References: <20261218143146.824403-1-mkl@pengutronix.de>
+ <20261218143146.824403-2-mkl@pengutronix.de>
+ <179761110537.382735.413853240680488253@kernel.org>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -122,24 +91,65 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="xbxaqsj6me4se2ix"
+Content-Disposition: inline
+In-Reply-To: <179761110537.382735.413853240680488253@kernel.org>
 
-Hi Xiubo,
 
-In patch 2, __kick_flushing_caps() clears CEPH_I_KICK_FLUSH and drops
-i_ceph_lock before __send_cap() allocates the retry message. The send
-bit only serializes senders that have already allocated a message.
+--xbxaqsj6me4se2ix
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH net-next 1/8] can: bittiming: register_candev(): reject
+ unusable bit-timing constants
+MIME-Version: 1.0
 
-Suppose an xattr flush T1 fails allocation. While its retry is still
-allocating, a local chmod followed by fsync() can send T2 with only
-AUTH_EXCL dirty. The MDS can ack T2 without ever seeing the xattr.
-handle_cap_flush_ack() removes both entries, so fsync() can succeed.
-If T1's retry allocation then fails, the next kick has no T1 to resend.
+On 18.12.2026 16:25:05, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
+>
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+>
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+>
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
+>
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
 
-Please block newer auth-cap messages from passing a prepared flush
-before dropping i_ceph_lock, both on the initial send and during a
-kick. Keep them queued behind it on allocation failure until the older
-flush has been queued to the connection.
+No fixes in:
+- patch #4/#5: convert getsockopt_iter
+- patch #6: documentation clarification
+- patch #7: add new feature to CAN_BCM
 
-Thanks,
-Alex
+Fixes found by LLM, not reported by user:
+- patches #1...#3: prevent 32 bit math overflow
+- patch #8: fix statistics update in CAN_GW
+
+regards,
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--xbxaqsj6me4se2ix
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCayWM0QAKCRDMOmT6rpmt
+0j+AAQDPirEdy9U18btrWt6opl6ZhMSEeQG7bpQy1euCyWbZOgD/T7mwH6h/MjXN
+owdd1l8mVnbrMeo3OyQ+lafAAS2PUw0=
+=nv3c
+-----END PGP SIGNATURE-----
+
+--xbxaqsj6me4se2ix--
