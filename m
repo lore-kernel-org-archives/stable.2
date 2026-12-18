@@ -1,57 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797593240;
-	b=0c4nk6NVf7mEuaDce67r70BfUWtHVXkZftvSou0tFDejCKQQeVrX1uEm6WfepjvcP8tg
-	 RzzCwMUnuc1sv2WB/gOs79WtMzHQ0ezUJYr8s6JopCjR8K1wv48bxJ9jN+1vCIVt7A+bT
-	 QUp+7FJb4OA7uS2KoPprK9uBkhbc6VHFOkESkW51t6I9vAGgA5s64YRPxlum2Aw5+poF5
-	 3I+Wjv28PfZj+sb1gOGlPNqGUVgeW79TjsAWlDJi8tZ20h7xOuDMkCJWQJN43GLMJM4S9
-	 B3zAQQhJJMg+Kme27zbGbXAA6oH/0GgZbFdgO7FQvMuDoE5ak34b1tReNH70yXEXM2g==
+	t=1797593326;
+	b=huc5gCZwCXpG0BrPWPhubHh8qvFAzUSnDor1dspReoYukw5I5dCv8tMhFuiQtZGMmw6b
+	 AHRGhfnF29r2j3ihC8YQxbDN4wYJ9YBVw9Q44vpD3nUXjBlmE0uThnGDZsFhKNNWet3M/
+	 W9H5XVz95Xqcf49CCgRLbIIrNa78yxcHXp0i/30f0hbsyx3KxoeSUwAQpmxYSH2pnaB+Z
+	 KJvvJmduyEpnGsLtC0XVgOjAZSBd5bS3tm24jT7izU9ionCWWDcHn9mF3VOGUkCpkG0dz
+	 iQ2QYaaS+9V7quU3pxyK2jIGQoad7Zr+burveqQsrUMYaKtdCsd7/3wwuOOUiEjC4UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797593240;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=SQRiOIczJVbc5vEe/we6S/89U8WC0o/kE18B6deaVzc=;
-	b=KB8wOaNv1gwRMVdaWdgc6acjUtLwSZlxCFYYaNtcB/YWaHbFXHvhztrsQ3m+Rom9U+vH
-	 TGKf5GXy3e1dvUe4FWcMzMVFFaGpmrnoBQISBsIsuDfcyFbEq6lEvJ90TVNs35Y7+gUce
-	 rCtzg9O6QKXqJYX5zPRp/dc/Lku3pjYeQ+clHAlRA3jCvYOmxOBZhMtwkQt2tEU44rwIH
-	 cMe2w9tokScSNAzwpjRkaDj2Uwta7FE5iCWgSzBcX7ftisEQyNyzcO2JNgdlGOVi2LiLn
-	 dLFg4tcyy3eOYWeuouGgX617ALydhkTWbZoah583HjKDeLdY2Fw9kBascwj4vbqhexA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797593326;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GMxHQspQ512ERBNl2ciRmiUljyEuOo07EVIqEg9zU50=;
+	b=o/KcG8Kmd57VVy9KYHBAEck+cLMA+rLQnil6Sa+IUtt3mnW1/cUAf3mMPMYF0r/GTMWH
+	 tivwvB2KKv5ilDFD7ySlozXVxu4FZk7U0oJi8YRg3I+ctCpIvbA+hkbDYydTWp22JDEwB
+	 zJnERNV923GgHxo3lL/Zcd9W35pPh17J+vGk9GrKrgPL8GCFk7FbEpZfPtA8v3L7Y1Opc
+	 J1UMWz6SpDV/JavHGgXn5RgIrQEPiDRC3WayfzvDk95OsPbd8pDYvRHzLbOhoI6R6bHXQ
+	 IL3hFOZutDCQoBfOYe1JoKdk3QMC6STg2c5Knr2Yep52scELa85eZO06rN8h91fV3wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EO0u6Fi4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=lDuIAyQ3;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1297606A6BC;
-	Fri, 18 Dec 2026 11:27:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0067D606A32F
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 11:28:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0067D606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EO0u6Fi4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A7981F000E4;
-	Fri, 18 Dec 2026 11:27:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797593240;
-	bh=SQRiOIczJVbc5vEe/we6S/89U8WC0o/kE18B6deaVzc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=EO0u6Fi4/hUzrz7ErgvviAEXIgHIxQQRfilsDzCghSMekvYW/1Kbbk2fVP3X9uhlO
-	 cJvwpixNVSlmpBQhnldS/B1tzTG0EzhY9UW3BSIZ8H9kfK/9Dq4B0f1WPrSy/kFV7i
-	 FJao5SCmqujp7vo1Fd8eXCHc4P/JhTaj1j9Z2ErawyGnMTTLxG9waEGt+d2D5pcI3L
-	 nYIYCMLgZipngGAdj1nbzeQlfVzrRNU6Ub5oc3tyZoYJF4/aP1S8y1LMu4koBoUef3
-	 dCZJXkdZ/rMKrqnCusiOXN9QREbBWUDqrG3B8uf1F+cQ4qTYwBJv1DcK+TUA4Uph1O
-	 8i4KMpQOyHOzg==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Jarkko Sakkinen <jarkko@kernel.org>, Andy Lutomirski <luto@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Jarkko
- Sakkinen <jarkko@kernel.org>, Andrei Vagin <avagin@gmail.com>, Anna-Maria
- Behnsen <anna-maria@linutronix.de>, Dmitry Safonov <0x7f454c46@gmail.com>,
- Frederic Weisbecker <frederic@kernel.org>, Vincenzo Frascino
- <vincenzo.frascino@arm.com>, stable@vger.kernel.org
-Subject: Re: [PATCH RESEND] vdso/timens: Publish frozen offsets after vvar
- initialization
-In-Reply-To: <20261209221145.1259129-1-jarkko@kernel.org>
-References: <20261209221145.1259129-1-jarkko@kernel.org>
-Date: Fri, 18 Dec 2026 12:27:17 +0100
-Message-ID: <87a4m2esmi.ffs@fw13>
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=lDuIAyQ3
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a456f1491so5209945eec.1
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 03:28:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797593325; x=1798198125; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GMxHQspQ512ERBNl2ciRmiUljyEuOo07EVIqEg9zU50=;
+        b=lDuIAyQ3Vk3DPRCd3lsRmo2yy0t1a32+tW6upgidSYpTPbixP44t1BJqQVJipuIMuv
+         qy36z8QrsTiIs6uPHXEijr8zUXJP/+lvjkDh4FTXMlETrGPtJlPs1EfYcp9uPV3dnIYl
+         eF3vTiTcwlF3JVN1G71j+wez+XIJRTHYRVaS8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797593325; x=1798198125;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GMxHQspQ512ERBNl2ciRmiUljyEuOo07EVIqEg9zU50=;
+        b=YpGFCAEaEk30VPX3N4llJxhFRBw2E02f9yIRBrfl4P0Tr6a1yHwQF7OCpFKuFZ1r3q
+         I79mirHI2q9NCj5tciQkxnl3iZKA+hmsFId9P30UoNGeESY3R4hbeLVQ223M2rLxHNt3
+         TkeY7ovTcRv5LFcmOXUM1o9MxMHoBHiC7loL6/yD143nE75p2ezyoCXOpLcJ3w0XoLyY
+         kIrbtCGxW8PMvJWcwYqSIgCe10/M/q1KqqY8OOshts68pCuxagjJAqE62XbUVeJmx3/N
+         UjEfjxiL7CS4czR1WM30WITgbr7vbmJbR2601hmaG71/bjdfUhxc+KrCB89JUR+MDqbT
+         7uxg==
+X-Forwarded-Encrypted: i=1; AL+hErGgQPZxOMQE9P6OgkG6QccniwEoXnOTD+988FuhMaX0u5LJhEXazRSIPud9IHY5AfA64vn9J2k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE2z9ofZhcITqdcA5ixLgxzVgO7XEWl1VbkaYHvdvpSzihc3w4q
+	uNHJ1EhLzrJ6Ub+wG24thO3fVrVeqjI3kB9icVmDRfMgubHPaH8A8c6153RDcWlTMw==
+X-Gm-Gg: AZFdTZfGfWajNq1PNAc4V3ADzIn8jLLzAl/8j5Yb/RvEO+k29oq2XQltkBZqBYlVoc3
+	53azm96DOc/j3wtpaNyzNOwLGVWuccbIlp2YqhKx4voIPEJGbbmcXee/pm8bWi6hev+iWwo9VYl
+	WABp3HlRhppimA5espp8zO1KmXWOCsK5F8DxvmiUF4iyZrZZ9S9HZzSvqJ7EKeKvcxiSZePEPrO
+	n6HaQqTwbNQbuBI5aqJ3nO/FxNbPhxyk6ep0ZJNayIkWQoaOZPYLV3wLa0w3tfE1YFgVZ6rPqzH
+	8/rp6g/cQK/IMNePoHIdxFdTfFuYSfrONnFQALtOggqqA+OUHWL+ZUf33Tmwq4Y4pXqJsSuKv29
+	tm23Mg4KQtiZnF4QugwbzS6EdiOaOuvNFr61dn+FswiiuXV137oVgR6063irN+IfA11xYZiT2OG
+	6etBa/Fz622LSnK8QWHOtd/gR41dDnddeFFOdWmrJd7mPOMMiipH9cIKRfyOrGNctz/VAZ+xQT/
+	uliEdZLiEsWLiBCGdj1TwFJk1vYUWw/m7KfM1+Atb5rA9Gm2dV71QkYTgzeg6cDVPowgk1YVkYK
+	AcU6uQQnY22KtU2hRw8giwKwCPSJg0T7ATG/lG0oW9HhhwOQKLCMdR2Xn2k9B1AQ6lPWMCtP+G3
+	YdmSBZ9Y0A25hLlUkSRX1XTEfQIB4K3gmtoUViLBVnls=
+X-Received: by 2002:a05:7300:a286:b0:387:4975:eb1a with SMTP id 5a478bee46e88-38a7266475dmr6622348eec.29.1797593325021;
+        Fri, 18 Dec 2026 03:28:45 -0800 (PST)
+Received: from localhost (224.57.158.34.bc.googleusercontent.com. [34.158.57.224])
+        by smtp.gmail.com with UTF8SMTPSA id a92af1059eb24-1b7841d8409sm24393273c88.12.2026.12.18.03.28.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 03:28:44 -0800 (PST)
+From: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Oliver Neukum <oneukum@suse.com>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	shivakumarmar@chromium.org,
+	shivakumarmar@google.com,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/1] usb: core: sysfs: return -ERESTARTSYS when device lock is interrupted
+Date: Fri, 18 Dec 2026 11:28:38 +0000
+Message-ID: <20261218112838.3341286-1-shivakumarmar@chromium.org>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -61,40 +98,156 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10 2026 at 00:11, Jarkko Sakkinen wrote:
+USB sysfs attribute callbacks that acquire the device lock via
+usb_lock_device_interruptible() or device_lock_interruptible()
+currently return -EINTR when interrupted.
 
-> Concurrent time threads can see frozen_offsets before vvar_page is
-> published. Synchronize the froze_offset update with smp_load_acquire()
-> and smp_store_release().
+When a userspace process (such as usbguard-daemon) is blocked waiting
+for the device lock while another thread (such as hub_event()) holds
+it, entering suspend freezes userspace and interrupts
+mutex_lock_interruptible(). Returning -EINTR prevents the kernel from
+restarting the syscall after resume, causing userspace to fail with
+EINTR instead of transparently retrying on thaw.
 
-timens_set_vvar_page() is only invoked by timens_commit().
+Return -ERESTARTSYS so interrupted sysfs reads and writes can be
+restarted automatically on resume (or converted to -EINTR on syscall
+exit if an un-restarted user signal is pending).
 
-timens_commit() is invoked from three places:
+Fixes: 7dd9cba5bb90 ("usb: sysfs: make locking interruptible")
+Fixes: 4e0197fbb0ee ("usb: core: sysfs: add lock to bos_descriptors_read()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shiva kumar Martalu Gachanti <shivakumarmar@chromium.org>
+---
+v1 -> v2:
+- Include all 13 -EINTR -> -ERESTARTSYS changes (v1 accidentally only
+  exported the follow-up macro backslash alignment commit).
+  
+ drivers/usb/core/sysfs.c | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-   1) clone() -> copy_namespaces() -> timens_on_fork()
+diff --git a/drivers/usb/core/sysfs.c b/drivers/usb/core/sysfs.c
+index d22dc78457d79..9afea42726fe0 100644
+--- a/drivers/usb/core/sysfs.c
++++ b/drivers/usb/core/sysfs.c
+@@ -33,7 +33,7 @@ static ssize_t field##_show(struct device *dev,				\
+ 	udev = to_usb_device(dev);					\
+ 	rc = usb_lock_device_interruptible(udev);			\
+ 	if (rc < 0)							\
+-		return -EINTR;						\
++		return -ERESTARTSYS;					\
+ 	actconfig = udev->actconfig;					\
+ 	if (actconfig)							\
+ 		rc = sysfs_emit(buf, format_string,			\
+@@ -59,7 +59,7 @@ static ssize_t bMaxPower_show(struct device *dev,
+ 	udev = to_usb_device(dev);
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 	actconfig = udev->actconfig;
+ 	if (actconfig)
+ 		rc = sysfs_emit(buf, "%dmA\n", usb_get_max_power(udev, actconfig));
+@@ -78,7 +78,7 @@ static ssize_t configuration_show(struct device *dev,
+ 	udev = to_usb_device(dev);
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 	actconfig = udev->actconfig;
+ 	if (actconfig && actconfig->string)
+ 		rc = sysfs_emit(buf, "%s\n", actconfig->string);
+@@ -101,7 +101,7 @@ static ssize_t bConfigurationValue_store(struct device *dev,
+ 		return -EINVAL;
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 	value = usb_set_configuration(udev, config);
+ 	usb_unlock_device(udev);
+ 	return (value < 0) ? value : count;
+@@ -131,7 +131,7 @@ static ssize_t  name##_show(struct device *dev,				\
+ 	udev = to_usb_device(dev);					\
+ 	retval = usb_lock_device_interruptible(udev);			\
+ 	if (retval < 0)							\
+-		return -EINTR;						\
++		return -ERESTARTSYS;					\
+ 	retval = sysfs_emit(buf, "%s\n", udev->name);			\
+ 	usb_unlock_device(udev);					\
+ 	return retval;							\
+@@ -280,7 +280,7 @@ static ssize_t avoid_reset_quirk_store(struct device *dev,
+ 		return -EINVAL;
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 	if (val)
+ 		udev->quirks |= USB_QUIRK_RESET;
+ 	else
+@@ -335,7 +335,7 @@ static ssize_t persist_store(struct device *dev, struct device_attribute *attr,
+ 
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 	udev->persist_enabled = !!value;
+ 	usb_unlock_device(udev);
+ 	return count;
+@@ -461,7 +461,7 @@ static ssize_t level_store(struct device *dev, struct device_attribute *attr,
+ 
+ 	rv = usb_lock_device_interruptible(udev);
+ 	if (rv < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 
+ 	if (len == sizeof on_string - 1 &&
+ 			strncmp(buf, on_string, len) == 0)
+@@ -503,7 +503,7 @@ static ssize_t usb2_hardware_lpm_store(struct device *dev,
+ 
+ 	ret = usb_lock_device_interruptible(udev);
+ 	if (ret < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 
+ 	ret = kstrtobool(buf, &value);
+ 
+@@ -580,7 +580,7 @@ static ssize_t usb3_hardware_lpm_u1_show(struct device *dev,
+ 
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 
+ 	if (udev->usb3_lpm_u1_enabled)
+ 		p = "enabled";
+@@ -602,7 +602,7 @@ static ssize_t usb3_hardware_lpm_u2_show(struct device *dev,
+ 
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 
+ 	if (udev->usb3_lpm_u2_enabled)
+ 		p = "enabled";
+@@ -906,7 +906,7 @@ bos_descriptors_read(struct file *filp, struct kobject *kobj,
+ 
+ 	rc = usb_lock_device_interruptible(udev);
+ 	if (rc < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 	bos = udev->bos;
+ 	if (bos) {
+ 		desc = bos->desc;
+@@ -1195,7 +1195,7 @@ static ssize_t supports_autosuspend_show(struct device *dev,
+ 
+ 	s = device_lock_interruptible(dev);
+ 	if (s < 0)
+-		return -EINTR;
++		return -ERESTARTSYS;
+ 	/* Devices will be autosuspended even when an interface isn't claimed */
+ 	s = (!dev->driver || to_usb_driver(dev->driver)->supports_autosuspend);
+ 	device_unlock(dev);
+-- 
+2.98.0.rc1.299.g237ac43ce3-goog
 
-      If and only if the new task is not sharing the VM of the process
-      which creates it. The new task is not live yet.
-
-   2) exec() -> exec_task_namespaces() -> timens_on_fork()
-
-      If the exec()'ing task gets a new name space. That task is single
-      threaded.
-
-   3) sys_setns() -> commit_nsset()
-
-      If and only if the validity check in sys_setns() succeeded.
-
-         sys_setns() -> validate_ns() -> ns->install()
-
-      timens_install()
-         if (!current_is_single_threaded())
-         	return -EUSERS;
-
-So where exactly is the concurrency to protect against?
-
-Thanks,
-
-        tglx
