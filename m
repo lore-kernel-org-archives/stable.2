@@ -1,83 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596754;
-	b=carsE1quN08NA0jKUxcsZfp3YX17m+EJyMJcHmMjD3RtbZYBIXk3DYNKnCno+L06BKXU
-	 sJWXhq4r+I0RnMJ4x6TH9SAydUJ0zvDdg7nhLS43wdCyFvG8RFqfxfaeIaT0VH+ADxuqh
-	 Wl16NIiGa36D52lCUSe16LiaIhlPYSTvXlBdPoIXHMYkd4EKjgDLhoq9dsvJjzN2OXg2W
-	 c0m/aLRkIyVfkbGG6eOgxQSRDX1q8iqFbMkvGY815nfoPdfRTCUPU0XphYmivlob8KiMe
-	 QmqPe2F896+O6CkAOawRtIEhukO5MGRsCJd8FH7kEehmndt7JeZiFup6gvxCq+Kd/AQ==
+	t=1797596755;
+	b=3e499vMTUvvmQSV9R6F08iXhH2szhyfB+5tI3nJtpBnFN+iHl0cQNWeazbfeB7bufH5Y
+	 16Pd5LaNNkAWsuqnJgJ3kC8G1ZC4FbE3hzixzd8gbM0VwnfPEbWP+dq+4j9/LGBhClKCP
+	 KDVuSHt5tsah7H9naKLYxbIJuc0r6lC93YwxkPc/BASnMjbez9NIYSGe2bY5+nr+O5oGf
+	 4oVPtoEJ5/MHMvzojzjwT0q7eu7eLK1d6UUaMMGAHJ4ovFIrLR4bG+qec4oIPx/icPqXp
+	 2WX3MMJYfuLHb+yJyqXhvA0CowG4ihatA67nKzA/c3tg325emIDeVsFKBXI6nC3tuTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596754;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596755;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GP7tcqYKiNb4+s5cYnEaBPJM0A4XWSvvZ2tE3CFlZKE=;
-	b=xWlP/o+3XHiIqw6wPuBQ6xUkzSbs3Eiizw/AL36zqAGN0nBzknRIbW59pii7PeA4mR3k
-	 SF6kPnyUykYYqZSNNAzuwvujl/39Mq/S0kCmAh6ZUgFrZQiTpbebU7gWbvc0CeKBErhEG
-	 N7UJOWAwslDgqL1umOyV7l318az9/EtTBgufQubMHtCrSTBjXtjnGwzJgoZ/iKv/AJVVS
-	 unbjU4Y8SvNvje1DIR7K4qFA9Ue9QuXIjoYqdZMbH2A114FvW+omFEX72WKBch8Zh1IOR
-	 HdaahMAmObo6AIH2y5VupHgxVZ5/4ZbhRHqhR7KH9sRmn32HMI/r9BztnltFrufzYnQ==
+	bh=0XMZjbVJ0zlGB51gGgg3ALhdizaCkswQXkWfQVKrUnQ=;
+	b=Mg3Hl8Uv+Ocui8DhRLOZk46Z0eceobX009WFNWPdK4lDatO/8bwgy5GDoFDKcm2gCeqT
+	 y+pG4STmhj1eFfsuLaQRwQEY08ohK3LWmdtWWUEH6SEcZWpLTfKwsk8VLgjkvRMr5U59h
+	 whHjP+faO5BB5mgGL1+lb+ialDm8qpmcj/o2EkA3YN5uHvPpk9Cuc7+0LV/1egDDcmRXq
+	 S/ikXMKHfSA+e7xsqDn2E2YSmuipnb5Y4033PmtTzC3NTS2ykrjE03vAT/I/7HxxDgMgj
+	 g29ljLDPdvdVsUU3xKcv5NYenNndI00x8VqOaCiKd1U0tZPn1dSkMYBf74TN28QMzNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ionos.com;
 	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=ATrTKNes;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=S4STJemp;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C141F606D52B
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:25:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C141F606D52B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE35660A5BE8
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:25:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE35660A5BE8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ionos.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=ATrTKNes
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc28257948so14271735e9.3
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 04:25:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ionos.com header.i=@ionos.com header.a=rsa-sha256 header.s=google header.b=S4STJemp
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so18775615e9.3
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 04:25:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ionos.com; s=google; t=1797596752; x=1798201552; darn=vger.kernel.org;
+        d=ionos.com; s=google; t=1797596753; x=1798201553; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GP7tcqYKiNb4+s5cYnEaBPJM0A4XWSvvZ2tE3CFlZKE=;
-        b=ATrTKNesrPSN+fygzGGIcsEKzcH1ZCIQg6u4muZsD36nY9TwfErUCt50QqtVCyP/no
-         TeLfeY4qnIlchiki3hst/PTEd1+bFDN3Wgq+8mQts33hXTmMHiLCEFiFi7jV78CFkONH
-         NiHvxAYj9s1jufwvigSNMDHr3atL8q8v9Ac20/qhlGSgNUbwVVf+mVbMzsD7p8RLyY1z
-         OKjJSMuGkEoTag07PE5QOi6bgBetO+3+rr+Psamw5JL98yWifxwWDqVwoih5WNNyEceF
-         hjKy+p8Z/UiJOusQU7aHTKv9IpIoEeAWLw9vlGIQyLfmONIWGtfjZVsLz5Mg/vp5z5WR
-         5/cA==
+        bh=0XMZjbVJ0zlGB51gGgg3ALhdizaCkswQXkWfQVKrUnQ=;
+        b=S4STJempqtVW3Cz5XEqibMXtemf+tiv1lRZirIHnhC7aG0B5z2XDiwRB6fC42ZRQiD
+         2WgMW8GuahP1ZynGmVHn9zvKQrde1wmq6GlK7D2JaLxeJyJsvxhPCBpUIOc4IvjGpu43
+         +PnU8LmgPbU1XF7Yii8/rhrrUbzyb6qS/fd+ufurOCGwwd/bSBGEXSsU47MmFdiVy27Y
+         5hqifxrSAc0fbGsDviuodRO74dXoV23BbB6pmClrE9EXrgN5artnNFtMBji5moaRA6i/
+         ilYXBjtymnvUPnbyr4D9JaIw0jPp47tl76Lyct/szPj3cEBRc9gXVc76bBFK2qdKyqMe
+         YFKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797596752; x=1798201552;
+        d=1e100.net; s=20260707; t=1797596753; x=1798201553;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GP7tcqYKiNb4+s5cYnEaBPJM0A4XWSvvZ2tE3CFlZKE=;
-        b=ymAcvabn60+5JSo66ek3VZ4dF4b9p2nWKuzaLWuqR6aB+oT1rM44XoKk9yt9B3h3ES
-         Zv5tY2MGLu7cPK8k+lD5XzZgP1AP9rywLef3tw7IpczzXbsShba3aoN5ljnq03FJyqBZ
-         3OqVp0cCLYzUz2fZHjza/xq1ZwLXt6gmJ2svt3H9062UEN/Erd+Y/nEVPmdCayXu+Ma9
-         3JhoWVZ59WLgjeO+w+BaJSaKBYXLpJ/PyGwcaDyy9+FT96coLAVdxz7YGi0AKnXe7Svb
-         SEUf3kFUN4zmBPHaQTRDEHrrfmOJEKdUIYftX3Jstk6Xjcn9pW90a6kKIMtfWpH2cCy/
-         7G+A==
-X-Forwarded-Encrypted: i=1; AL+hErGtt5VPyc3wfQ7QUxzL1960lWDHWyxxCLda6U3iVjaDco538kqdXuBfm0DS9QVxYkePtE1CIxU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFs3sOJtX9d68MyKMwGj8sGz7Yk06fyNATS74JPZxVyXWZNZzuV
-	tg0efDz+vet4+v75thCgrF3vfgZPhBIIgKT8wkxP0QvhfNgicfI5wr9CugM0N/77Ag1z4s0myvT
-	XpbeJfEg=
-X-Gm-Gg: AZFdTZeIoqXzd84Tr/+roK0f8tIhZ7a5cbp0SJ0aKt1enPx3uhOBgtNnBz6EVrmKAz6
-	kffxK24qhk2ySvyhhAgKVs+kQy83CGe6HQsiczASpDOObhAJUvrRGeigYuOYt84SNZtiNy/Ne2Y
-	baBIcaVAh99xdqP2+eH3tnrS9Acvn3WmAJ8y7vRDg0aqW0WNUBpX2sBMC4MP81OJifBwxwc5zli
-	+lOjFYMeI/yAujiwWmuYK6wC7m5xdmwtkOYwxTO/Q5m0X7q0EwagDCiF8lBCTuLxKvwHYnE5+Xb
-	RekrBTRd0cLBxtvtPsBBxrr0E94oR90FJDdgaNDnBdRLB6EKl1xZed9jAZaTYwSa8KRj8eZVl9v
-	Qi/GVcjQl+LyCRf5dpHTUmQrjtwNu70VkPRc2KVmGsjFDbF+cqxU4v6HsYVCrKppmM9TxtvOkUs
-	mF4RWikTTZ1R8B+qSwqPieX0b05/jNbB3PCRtIyB0Nzy1pFk8EReUiGuRfqEDdlKPtcg2BS7bvw
-	L8q6ymwz9JuX3osn1HirdmhM+SRnEH45nt5JsMaD7Rnpv98BkVI55/CoDBVvmV0sMiGQXJBRdFB
-	tmxAn5u6C/YNEn/XgYVT9UVoNBRQoK2Vxz5qLMbvbEAtAN8TRRzKTyLgSuuoNuzvWMDgbDd5nqR
-	+124IA575LMfjnpSsmU2QNSlNL/l6e/DtJ6BK+25b4I2MRf4hu3U=
-X-Received: by 2002:a05:600c:3e12:b0:4bc:9068:fc5b with SMTP id 5b1f17b1804b1-4bda5f4fe9amr35614165e9.17.1797596752395;
-        Fri, 18 Dec 2026 04:25:52 -0800 (PST)
+        bh=0XMZjbVJ0zlGB51gGgg3ALhdizaCkswQXkWfQVKrUnQ=;
+        b=YbnZUvuCAsRaNaq/xY2PCUjTfUG+I0MzaLysWDlXReeJvhDu3Z+YCbAcH+4yIiNU4o
+         Mu71Blfp4GLIuWKjKEOTfsCLfmd1SdtiL/amiR83Cjdi/n8L7fb8vZejCwUwpfozWpmk
+         pYCmTTGZgzr+Rw9jruY7FqSILIl5i5sSP6p3ullT7ASJ8D83cWMeExcf0iuAK1a5HRWP
+         8X783ZBqxoGaOR0rife1WxvTk2b8AAWJ/hPzDTlCFRg3I/Vahd6thHGhbMMq1tt5hHL1
+         YnP7Nnm0tk3GaXrSyF+iHQB8rzut89SJ7BHGhI0wQwzjXBenIfFpkEYnsOOaFPu9kTE7
+         a+2Q==
+X-Forwarded-Encrypted: i=1; AL+hErGhCWifTPfmoa188HVOt8q+Je0FADUJHnNgzplK4i6RvsV0YefNhhIQVfeYGYCuwxIdh3yUtTM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAtgcjr4r8Gy6U8OrN/6UCcK6anlgKv+/URAvTTFBtiNMB37O7
+	1CtJ1duHJqyQ9NaGAE+SFSyYcGjqGS4VSNGDW2TteSmoxyryOqhFiu/APSI1ciZqvks=
+X-Gm-Gg: AZFdTZdjY3k1SyP7eaTrJlYs7pbHwZ3oj1BosXtZtGhpe2Es/QX2CI1ZOwuWQGlUVQy
+	/OLyRgQuUpbIZ+AkLTQCCILCKE+6pRj2E6UY7icooDKH+qKTHvWz06NYvZ9CX+1ARlGKFsdvf1x
+	TfGriQ3pkdB98BW2NDnBE3I/1CTKz7XWUN0PV1XJf2upz/0II2bpgwnWs+AnLg4V+dMkR5iQJ4r
+	4qqefLJUNItQZa7+q51TuGfjSwG7ruVsRUHtpgeT904KMxrv0SKev2W5y9tDKntb0OnpgQfEAWk
+	QxcjxDm9P4nqcjN+YiwhZpHJUM5XZuuRP6nRK2UyV3hcbqB5hZu/2ej6/1Vt4dJu+Z1+++6cKX8
+	2ccONYym/qcsW1YOFKyQCXWX8PHtoF+ko9Gx2OsKzxtfcG/E3+wxspGDAU0VG2ZQRgGq3hGpCck
+	71uFoCaffpb7nshvbzg7Du6P+7PvixGbZkpKV0F44UrFQfCJj0EnRW+klFtEmt3QBA5Y57qw5d9
+	a1EFjg6Q4Yxq6FDDX93dw8GbS40X08u6s3zZVuodriteKjTYXc/eV3goS0U1Zrn1pPyx3HaacC6
+	MRtLeP/Q0hgVt4ubZrlIEGBKdgRl/W4vJV3VgS0a9C68HNGCY+KfzSX+9F4Re8FJ1TeeYl/3GoC
+	g/4Bpw2aspswBcBDIpP+V79fS7m6+1leGp4wrRW5h9G7MWg/OOdY=
+X-Received: by 2002:a05:600c:4e09:b0:4bd:9efd:c3c0 with SMTP id 5b1f17b1804b1-4bd9efdc563mr89834385e9.0.1797596753103;
+        Fri, 18 Dec 2026 04:25:53 -0800 (PST)
 Received: from raven.intern.cm-ag (p200300dc6f011100023064fffe740809.dip0.t-ipconnect.de. [2003:dc:6f01:1100:230:64ff:fe74:809])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm390950125e9.15.2026.12.18.04.25.51
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm390950125e9.15.2026.12.18.04.25.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Fri, 18 Dec 2026 04:25:52 -0800 (PST)
 From: Max Kellermann <max.kellermann@ionos.com>
@@ -88,9 +87,9 @@ To: idryomov@gmail.com,
 	linux-kernel@vger.kernel.org
 Cc: Max Kellermann <max.kellermann@ionos.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v5 26/51] ceph: move the auth cap of a forwarded async create in a helper
-Date: Fri, 18 Dec 2026 13:25:00 +0100
-Message-ID: <20261218122526.3429257-27-max.kellermann@ionos.com>
+Subject: [PATCH v5 27/51] ceph: don't wait for an async create under mdsc->mutex
+Date: Fri, 18 Dec 2026 13:25:01 +0100
+Message-ID: <20261218122526.3429257-28-max.kellermann@ionos.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261218122526.3429257-1-max.kellermann@ionos.com>
 References: <20261218122526.3429257-1-max.kellermann@ionos.com>
@@ -105,109 +104,236 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Preparation for the next patch, which must skip this when there is no
-inode yet; no functional change.
+When an async create is forwarded before ceph_finish_async_create()
+has linked the new inode to the dentry, __do_request() waits for that
+with mdsc->mutex held.  ceph_finish_async_create() may need
+mdsc->mutex itself: in ceph_open() since commit 845ae9d4926f ("ceph:
+check the cephx mds auth access for open"), or indirectly, as it waits
+for snap_rwsem behind a writer that waits for a reader, such as
+send_mds_reconnect(), which may wait for mdsc->mutex.  And if filling
+the inode fails, the wait ends with a negative dentry, whose inode
+__do_request() dereferences.
 
+Instead of waiting, leave the request to ceph_finish_async_create(),
+which resends it to the MDS it was forwarded to when it is done, and
+opens the file only after that.  Track this with a request flag
+instead of the dentry flag, which nothing waits for anymore, so that
+the request of an earlier create of the same dentry is not taken for
+this one.  Move the auth cap only if there is an inode and an auth cap;
+a teardown of the session may have removed it.  Publish the inode
+with release semantics for __do_request(), and clear the resend flag
+whenever __do_request() handles the request, so that it is sent only
+once.  Until it is resent, reject replies to the request, which was not
+sent to that MDS, and cancel the resend if the request is unregistered,
+e.g. by a forward after an abort.
+
+Fixes: 0006164589ec ("ceph: update the auth cap when the async create req is forwarded")
 Cc: stable@vger.kernel.org
 Signed-off-by: Max Kellermann <max.kellermann@ionos.com>
 ---
- fs/ceph/mds_client.c | 69 ++++++++++++++++++++++++++------------------
- 1 file changed, 41 insertions(+), 28 deletions(-)
+v5:
+- reject replies before the deferred resend, and cancel the resend
+  when the request is unregistered
+---
+ fs/ceph/file.c       | 16 ++++++-------
+ fs/ceph/mds_client.c | 56 ++++++++++++++++++++++++++++++--------------
+ fs/ceph/mds_client.h |  4 ++++
+ fs/ceph/super.h      |  2 --
+ 4 files changed, 50 insertions(+), 28 deletions(-)
 
-diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
-index 659b8232b71d..cbb3333cfa5e 100644
---- a/fs/ceph/mds_client.c
-+++ b/fs/ceph/mds_client.c
-@@ -3758,6 +3758,46 @@ static int __send_request(struct ceph_mds_session *session,
- 	return err;
+diff --git a/fs/ceph/file.c b/fs/ceph/file.c
+index 7f2e2f9e6722..4212d625ef7b 100644
+--- a/fs/ceph/file.c
++++ b/fs/ceph/file.c
+@@ -683,7 +683,6 @@ static int ceph_finish_async_create(struct inode *dir, struct inode *inode,
+ 	struct ceph_mds_reply_inode in = { };
+ 	struct ceph_mds_reply_info_in iinfo = { .in = &in };
+ 	struct ceph_inode_info *ci = ceph_inode(dir);
+-	struct ceph_dentry_info *di = ceph_dentry(dentry);
+ 	struct timespec64 now;
+ 	struct ceph_string *pool_ns;
+ 	struct ceph_mds_client *mdsc = ceph_sb_to_mdsc(dir->i_sb);
+@@ -778,13 +777,15 @@ static int ceph_finish_async_create(struct inode *dir, struct inode *inode,
+ 			WARN_ON_ONCE(dn && dn != dentry);
+ 		}
+ 		file->f_mode |= FMODE_CREATED;
+-		ret = finish_open(file, dentry, ceph_open);
+ 	}
+ 
+-	spin_lock(&dentry->d_lock);
+-	clear_and_wake_up_bit(CEPH_DENTRY_ASYNC_CREATE_BIT, &di->flags);
+-	spin_unlock(&dentry->d_lock);
++	clear_bit_unlock(CEPH_MDS_R_ASYNC_PUBLISHING, &req->r_req_flags);
++
++	/* forwarded meanwhile? */
++	ceph_mdsc_resend_async_create(mdsc, req);
+ 
++	if (!ret)
++		ret = finish_open(file, dentry, ceph_open);
+ 	return ret;
  }
  
-+/*
-+ * Move the auth cap of an async created inode to the session its
-+ * create request was forwarded to.
-+ */
-+static void move_async_create_auth_cap(struct inode *inode,
-+				       struct ceph_mds_session *session)
-+{
-+	struct ceph_client *cl = session->s_mdsc->fsc->client;
-+	struct ceph_inode_info *ci = ceph_inode(inode);
-+	int mds = session->s_mds;
-+	struct ceph_cap *cap;
+@@ -916,7 +917,6 @@ int ceph_atomic_open(struct inode *dir, struct dentry *dentry,
+ 							&req->r_deleg_ino))) {
+ 			struct ceph_vino vino = { .ino = req->r_deleg_ino,
+ 						  .snap = CEPH_NOSNAP };
+-			struct ceph_dentry_info *di = ceph_dentry(dentry);
+ 
+ 			set_bit(CEPH_MDS_R_ASYNC, &req->r_req_flags);
+ 			req->r_args.open.flags |= cpu_to_le32(CEPH_O_EXCL);
+@@ -938,9 +938,7 @@ int ceph_atomic_open(struct inode *dir, struct dentry *dentry,
+ 				goto out_req;
+ 			}
+ 
+-			spin_lock(&dentry->d_lock);
+-			di->flags |= CEPH_DENTRY_ASYNC_CREATE;
+-			spin_unlock(&dentry->d_lock);
++			set_bit(CEPH_MDS_R_ASYNC_PUBLISHING, &req->r_req_flags);
+ 
+ 			err = ceph_mdsc_submit_request(mdsc, dir, req);
+ 			if (!err) {
+diff --git a/fs/ceph/mds_client.c b/fs/ceph/mds_client.c
+index cbb3333cfa5e..1e5a96096a2d 100644
+--- a/fs/ceph/mds_client.c
++++ b/fs/ceph/mds_client.c
+@@ -1381,6 +1381,9 @@ static void __unregister_request(struct ceph_mds_client *mdsc,
+ 	/* Never leave an unregistered request on an unsafe list! */
+ 	list_del_init(&req->r_unsafe_item);
+ 
++	/* cancel a deferred resend, see __do_request() */
++	clear_bit(CEPH_MDS_R_ASYNC_RESEND, &req->r_req_flags);
 +
-+	lockdep_assert_held(&session->s_mdsc->mutex);
+ 	if (req->r_tid == mdsc->oldest_tid) {
+ 		struct rb_node *p = rb_next(&req->r_node);
+ 		mdsc->oldest_tid = 0;
+@@ -3774,7 +3777,7 @@ static void move_async_create_auth_cap(struct inode *inode,
+ 
+ 	spin_lock(&ci->i_ceph_lock);
+ 	cap = ci->i_auth_cap;
+-	if (test_bit(CEPH_I_ASYNC_CREATE_BIT, &ci->i_ceph_flags) &&
++	if (cap && test_bit(CEPH_I_ASYNC_CREATE_BIT, &ci->i_ceph_flags) &&
+ 	    mds != cap->mds) {
+ 		doutc(cl, "session changed for auth cap %d -> %d\n",
+ 		      cap->session->s_mds, session->s_mds);
+@@ -3810,6 +3813,9 @@ static void __do_request(struct ceph_mds_client *mdsc,
+ 	int err = 0;
+ 	bool random;
+ 
++	/* ceph_mdsc_resend_async_create() must not send it again */
++	clear_bit(CEPH_MDS_R_ASYNC_RESEND, &req->r_req_flags);
 +
-+	spin_lock(&ci->i_ceph_lock);
-+	cap = ci->i_auth_cap;
-+	if (test_bit(CEPH_I_ASYNC_CREATE_BIT, &ci->i_ceph_flags) &&
-+	    mds != cap->mds) {
-+		doutc(cl, "session changed for auth cap %d -> %d\n",
-+		      cap->session->s_mds, session->s_mds);
-+
-+		/* Remove the auth cap from old session */
-+		spin_lock(&cap->session->s_cap_lock);
-+		cap->session->s_nr_caps--;
-+		list_del_init(&cap->session_caps);
-+		spin_unlock(&cap->session->s_cap_lock);
-+
-+		/* Add the auth cap to the new session */
-+		cap->mds = mds;
-+		cap->session = session;
-+		spin_lock(&session->s_cap_lock);
-+		session->s_nr_caps++;
-+		list_add_tail(&cap->session_caps, &session->s_caps);
-+		spin_unlock(&session->s_cap_lock);
-+
-+		change_auth_cap_ses(ci, session);
-+	}
-+	spin_unlock(&ci->i_ceph_lock);
-+}
-+
- /*
-  * send request, or put it on the appropriate wait list.
-  */
-@@ -3910,8 +3950,6 @@ static void __do_request(struct ceph_mds_client *mdsc,
+ 	if (req->r_err || test_bit(CEPH_MDS_R_GOT_RESULT, &req->r_req_flags)) {
+ 		if (test_bit(CEPH_MDS_R_ABORTED, &req->r_req_flags))
+ 			__unregister_request(mdsc, req);
+@@ -3949,27 +3955,23 @@ static void __do_request(struct ceph_mds_client *mdsc,
+ 	 * And then the auth cap will be changed.
  	 */
  	if (test_bit(CEPH_MDS_R_ASYNC, &req->r_req_flags) && req->r_num_fwd) {
- 		struct ceph_dentry_info *di = ceph_dentry(req->r_dentry);
--		struct ceph_inode_info *ci;
--		struct ceph_cap *cap;
- 
+-		struct ceph_dentry_info *di = ceph_dentry(req->r_dentry);
+-
  		/*
  		 * The request maybe handled very fast and the new inode
-@@ -3931,32 +3969,7 @@ static void __do_request(struct ceph_mds_client *mdsc,
- 			}
+-		 * hasn't been linked to the dentry yet. We need to wait
+-		 * for the ceph_finish_async_create(), which shouldn't be
+-		 * stuck too long or fail in thoery, to finish when forwarding
+-		 * the request.
++		 * hasn't been linked to the dentry yet.  Waiting for
++		 * ceph_finish_async_create() here, under mdsc->mutex, may
++		 * deadlock: let it resend the request when it is done.
+ 		 */
+-		if (!d_inode(req->r_dentry)) {
+-			err = wait_on_bit(&di->flags, CEPH_DENTRY_ASYNC_CREATE_BIT,
+-					  TASK_KILLABLE);
+-			if (err) {
+-				mutex_lock(&req->r_fill_mutex);
+-				set_bit(CEPH_MDS_R_ABORTED, &req->r_req_flags);
+-				mutex_unlock(&req->r_fill_mutex);
+-				goto out_session;
+-			}
++		if (test_bit_acquire(CEPH_MDS_R_ASYNC_PUBLISHING,
++				     &req->r_req_flags)) {
++			req->r_resend_mds = mds;
++			set_bit(CEPH_MDS_R_ASYNC_RESEND, &req->r_req_flags);
++			goto out_session;
  		}
  
--		ci = ceph_inode(d_inode(req->r_dentry));
--
--		spin_lock(&ci->i_ceph_lock);
--		cap = ci->i_auth_cap;
--		if (test_bit(CEPH_I_ASYNC_CREATE_BIT, &ci->i_ceph_flags) &&
--		    mds != cap->mds) {
--			doutc(cl, "session changed for auth cap %d -> %d\n",
--			      cap->session->s_mds, session->s_mds);
--
--			/* Remove the auth cap from old session */
--			spin_lock(&cap->session->s_cap_lock);
--			cap->session->s_nr_caps--;
--			list_del_init(&cap->session_caps);
--			spin_unlock(&cap->session->s_cap_lock);
--
--			/* Add the auth cap to the new session */
--			cap->mds = mds;
--			cap->session = session;
--			spin_lock(&session->s_cap_lock);
--			session->s_nr_caps++;
--			list_add_tail(&cap->session_caps, &session->s_caps);
--			spin_unlock(&session->s_cap_lock);
--
--			change_auth_cap_ses(ci, session);
--		}
--		spin_unlock(&ci->i_ceph_lock);
-+		move_async_create_auth_cap(d_inode(req->r_dentry), session);
+-		move_async_create_auth_cap(d_inode(req->r_dentry), session);
++		/* NULL if ceph_finish_async_create() failed */
++		if (d_inode(req->r_dentry))
++			move_async_create_auth_cap(d_inode(req->r_dentry),
++						   session);
  	}
  
  	err = __send_request(session, req, false);
+@@ -3986,6 +3988,19 @@ static void __do_request(struct ceph_mds_client *mdsc,
+ 	return;
+ }
+ 
++/*
++ * Resend an async create that was forwarded before its inode was linked,
++ * see __do_request().
++ */
++void ceph_mdsc_resend_async_create(struct ceph_mds_client *mdsc,
++				   struct ceph_mds_request *req)
++{
++	mutex_lock(&mdsc->mutex);
++	if (test_and_clear_bit(CEPH_MDS_R_ASYNC_RESEND, &req->r_req_flags))
++		__do_request(mdsc, req);
++	mutex_unlock(&mdsc->mutex);
++}
++
+ /*
+  * called under mdsc->mutex
+  */
+@@ -4269,6 +4284,13 @@ static void handle_reply(struct ceph_mds_session *session, struct ceph_msg *msg)
+ 	}
+ 	doutc(cl, "handle_reply %p\n", req);
+ 
++	/* deferred by __do_request(), not sent yet? */
++	if (test_bit(CEPH_MDS_R_ASYNC_RESEND, &req->r_req_flags)) {
++		pr_err_client(cl, "got %llu before it was sent\n", tid);
++		mutex_unlock(&mdsc->mutex);
++		goto out;
++	}
++
+ 	/* correct session? */
+ 	if (req->r_session != session) {
+ 		pr_err_client(cl, "got %llu on session mds%d not mds%d\n",
+diff --git a/fs/ceph/mds_client.h b/fs/ceph/mds_client.h
+index a1aea1dfe841..e2f1791727dd 100644
+--- a/fs/ceph/mds_client.h
++++ b/fs/ceph/mds_client.h
+@@ -363,6 +363,8 @@ struct ceph_mds_request {
+ #define CEPH_MDS_R_FSCRYPT_FILE		(9) /* must marshal fscrypt_file field */
+ #define CEPH_MDS_R_LOOKUP_HANDOFF	(10) /* r_dentry in-lookup, owned by the reply */
+ #define CEPH_MDS_R_PINNED		(11) /* took CEPH_CAP_PIN refs */
++#define CEPH_MDS_R_ASYNC_PUBLISHING	(12) /* async create not linked yet */
++#define CEPH_MDS_R_ASYNC_RESEND		(13) /* resend once it is linked */
+ 	unsigned long	r_req_flags;
+ 
+ 	struct mutex r_fill_mutex;
+@@ -652,6 +654,8 @@ ceph_mdsc_create_request(struct ceph_mds_client *mdsc, int op, int mode);
+ extern int ceph_mdsc_submit_request(struct ceph_mds_client *mdsc,
+ 				    struct inode *dir,
+ 				    struct ceph_mds_request *req);
++extern void ceph_mdsc_resend_async_create(struct ceph_mds_client *mdsc,
++					  struct ceph_mds_request *req);
+ int ceph_mdsc_wait_request(struct ceph_mds_client *mdsc,
+ 			struct ceph_mds_request *req,
+ 			ceph_mds_request_wait_callback_t wait_func);
+diff --git a/fs/ceph/super.h b/fs/ceph/super.h
+index 499197d5cbbe..ab3682ef12dc 100644
+--- a/fs/ceph/super.h
++++ b/fs/ceph/super.h
+@@ -368,8 +368,6 @@ struct ceph_dentry_info {
+ #define CEPH_DENTRY_PRIMARY_LINK	(1 << 3)
+ #define CEPH_DENTRY_ASYNC_UNLINK_BIT	(4)
+ #define CEPH_DENTRY_ASYNC_UNLINK	(1 << CEPH_DENTRY_ASYNC_UNLINK_BIT)
+-#define CEPH_DENTRY_ASYNC_CREATE_BIT	(5)
+-#define CEPH_DENTRY_ASYNC_CREATE	(1 << CEPH_DENTRY_ASYNC_CREATE_BIT)
+ 
+ struct ceph_inode_xattrs_info {
+ 	/*
 -- 
 2.53.0
 
