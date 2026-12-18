@@ -1,126 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797582164;
-	b=HXDsJKGHATIAqqrDCBIGBEOvscWlwQeotfAeN/AcrmDxftDX2niUao63HQAF/ce1osru
-	 ib7f4ZZ2fHfpqAH5gE94gm8BQld5uhOcroOXCywYk6U2Cwh0Rf0Bkj0HekNUYqapYUG6k
-	 AqjwYIW18ipc1B4NbPyB6KgIjZ7wnKF2oNK7Cje2q7+Mdatvej7iWutiN+Bc//g2UVjC1
-	 W0Cd0SLURikkOcjBSvWWpYLEEpr8Nj6iQPCzxf3pIRkRn8hTQ5jv4PITtlX27L/uVO1Be
-	 ydtJsYE1gPBpWEFhEzTKbXGNrfw3CNZli+tw2GGFRWzgRbc5lGSVE/pxih7nJNjIVrg==
+	t=1797582250;
+	b=GpxkfadgA2QbAZP+3rCv9q0pSXCMAdLTBpaw0Enob0YnI49L2UB4YVn71VDxVmJBVe8O
+	 dPjfzOD/CU0JY1iCKSrzhFWh5OWYsZwnSh2/Rgph+BTcNa9WtGYNzcGtiHs0QbgwWyp7W
+	 UE3JqpqDg2x5dJEzuvpliJwB8k5f4jbAuHDcbiPX0EKomM2BFGxCo+wUUErLHzPZrPvly
+	 yP9jJNyUa1k5bLRGMc3g5bBJ2/SBDJiDrN3YE1hadv/lyV6+YZTzE3X5aS9QIH7Zahead
+	 Rwg8+miFLWTWFdmfeTB9Zp9O+C4EDc5M+e5/uwrliBhsiYt/pVk7qPayUo2q7K7O4Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797582164;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=okV+MWVCcAbI7GYvNVIoJrR3vElZ3IqAI5wCvA8hio4=;
-	b=U0vnzuk4arGnYWTIx52NKTsqwjXt3aa/H8YDlcmowq8gmGQRysXFVXfh5W4u4qKHWJCv
-	 owW3pImW45/Nzz58bwo9dA4MTkzNk9ZSlfxuiDDpjcx3+KtthohRh35P8c2MqsDHhrCO2
-	 VluoFyej87spm7A7Q2FkhvIW5Ol2Eylp8svWVO1DHuAv4FmJa69Tz1zLhttZfdeLLdXx0
-	 adh5DI2dKMgFeU3PFI5iIEX/gqtIQRGvUp5fVHtgoJNuS3QcIl698Buurg7xQQje/+wPR
-	 VGWwxcckl/yDE8za4sVVMloZgWmUqlV4Cz4NQNDT3J6Dkz5k1FnTwI9dNSZbkxMijoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582250;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-Reinject:X-QCInternal:X-QCInternal:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=D1IK8F+WeVTTciuPygxUTjSItUOwLavZiA9btE7Y/fs=;
+	b=PfJhmaA/MvzNUuPWVcpyucF3O6RSG6HRjK877mH6CKLHlwXsoAur6ZZWU+GdUxTM/18Q
+	 fhyYV6CQhdl85t6f8UqgWYvzQ1FVE21nv9n/jeWKMg5YMuKZIgQldnFUVmf+1EQvdziML
+	 oLjdh6LcK1PmFSiBIbhkJDA9s3CtXrGnYaGlj+rjgvRdfZIxB5L7pjDlvTPPKIC9hq+pp
+	 ARPQkaXW3aeUICTqIj16FtBe04WJ1v+ap0MVonBspX46Xd0d9byiLDPUCokRbj3TjtSeR
+	 879G/PbctEpQMSBPjWuH+SnSCY48qIAfza+50duZhwOx3RYbSxsMzqZLAksNdpDzZig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=UBjqqrha;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=eNQR3BDf;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l1cSs9o8;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA30606A338
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 08:22:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDA30606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15650606A686;
+	Fri, 18 Dec 2026 08:24:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15650606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=UBjqqrha;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=eNQR3BDf
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 5B9B11400208
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 03:22:43 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Fri, 18 Dec 2026 03:22:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797582162;
-	 x=1797668562; bh=okV+MWVCcAbI7GYvNVIoJrR3vElZ3IqAI5wCvA8hio4=; b=
-	UBjqqrhauOJB2PIM/lkKWl+4IOXGmU3NrJD6U4yxfJRbfcUYyl9Ddq3fopRcJk/i
-	zf0eBxF3+aU9DWRwoETOzoRkBb/gUuYNemTShJiTxmMCtPMFtF/BoXlgx8EWUcPy
-	dCGWOoCbH1zTNILHCEZjSaoi5oget9bkgoSEx4leDItVI7zU1W1QntwrAOR0gedz
-	lc06wL68YbwzH6gZKBr843q5x+KOIw5HBe2o7sY3QiZPKPyXU6oz0Rc055DtbVsr
-	tygbiVxbBtb9YfwnItlYkzPqRnlTMk5xIu3rJVuUTAJYlFWD/dWd90R57qdyZqTe
-	94Atry4O19CnUtTie4wdfg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797582162; x=
-	1797668562; bh=okV+MWVCcAbI7GYvNVIoJrR3vElZ3IqAI5wCvA8hio4=; b=e
-	NQR3BDfGbgJZpFqcsH7PpWsJsjWNXjqp4BcxtFdVNYXj+nVQg+V5zGnqqiPe1O3N
-	H+AUAZeogNxF7o5l6d7LwP/xhrZ2mSGZBMvzXoDMxG8cVbVFIVZXV0644Hhzi8Gq
-	Nnvstt59eLuEuctnZJatqQO0e27haQHjP0a9jVvoaDs7NQ1ptfPR0eoubWM8dreN
-	ge22cIS7gYTomQFxoRSqOHktM4BPEH/4fIVna+y5eD+ZFTBrJgUd0h0Ypni4IVGF
-	nOaN7EVQtTOMlV3ciyBPbnds/JFFRKUCZc3Whxm/JOLfUQLfYA48H1FiZGTiqlW+
-	OSW9MN4orJygXT5Hrb9ig==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797582162; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:exBUUMTTq9jwvEPqdqPL0JktxxndGt/F/Z2u6HwpX7+wxVR
-	oGgbdomld1kIsIyMfjlMqCi4hd1Sq8LhyTd9Mx7Tvmic+Nwz/B/ALfIR4nurGT+h
-	RLh1uFPKhPmZqtccHkRezH4epMhdZMtT3ycYPELr1iVC786ijPVdZ+yNDa5cqS2A
-	0KYW1kIZanYZ0F8urSIIiKjJV4b1G2xg1C2B1fK/33m7QMgu9qQxOcSznHFYe73d
-	VGZ35RKAcFX6L/txdhHkZENDrXRRzMvjnBpflkzbzDFB9ba7lqkTzXuqGR4GI3AM
-	foKsB4q2SQvPWNtTO56yYBeV2fSSj7NpLWQ3U7A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:DUj+dxmDThZUqGHQfr88h/sMwT+NAQ7bqh3CyJMnS1Q=:2uXzAo+TtniJmBiZQNz3/GbPJKa5mNzwpvyfrbJzGIc=;
-X-ME-Sender: <xms:Uu0kaxnoWBGbqix4yg_vU9s0JCrFoxGxVjD4pjk15Z_Hfme2Xt3vow>
-    <xme:Uu0ka_YoIRtHnznM24h1eMiKvueIAaPt_NoQyterMVfa-HQZ5AocKEUG7FMOLzR7C
-    ucx195v1fuGcLX3g6kgexcw74GpFR3wBAmJ9IlevtojYbDSsLaz49nl>
-X-ME-Received: <xmr:Uu0ka7RJ0fUMVTi9gTM-dXaFjdeo97yHX_tIQs7lVAp3E0FozTGFSzLT7W0zeF30q1i6uSHX1cYJZRdxhm3-Qm0PPKeP5nk>
-X-ME-Proxy-Cause: dmFkZTFcyAqExHtnpX25iaIE/X39BrpFdc/zumL7/6O/R5bg9CY8CmK/44eoRL90mr6+i6
-    soaOQZqCoIlHiz4bqdMeUCx8qBCs6r0BNSSIr5ojmfhRzN/DE8MNGRL6h1sWZZoc4wVm6E
-    /I7gjB4GPlAlkCYxsI+d3Py9Ylt3rpBSyTRY3fa2Ab2ZRffS5NXgEEh/pNBRKqrDDWHHrX
-    7rCABIsE+qiNb4s3Ox7C5hWM4cZz85Lm237gzFnC1zTs1PrQIc33ZTiTPfJj4ytga31oQe
-    XGJooxvak9G1BZvYd2TZ+qtYYi9O1yx0m30PlrslPu9wWkCDwisZke5lCazwUfoVw8K3DR
-    0WFL+lnaqYHHHtlJkDdW84xOK9jF038V+PuwsRnMAcjQy74ZPuyzm+zmqifPTbA38Fms3B
-    Fh9o7fL8Zwk6u/DFcS4jF/sZgHbKlgPjon4qEz/uq+VU78wM01KuDB43RLSHXme7JOKTBM
-    y316Q5op3jE2oWyage6gpwUhyIbWRm/Bok3YG4UivkW8E0b+2H7l8/Dl2jVZCH1Mtb7Juy
-    tDTfi0jqZb4Aa2BOAnbp2AKmzb+3wVoBOXhUf72k/RaDWrJOJk42xPxfHuRvv0Ydlqfm/S
-    7QkxkovL9yrXDLXcqaNoHk2+b9KjudtPuUM5V3zzVDAzv0f4OrsMWS7Ox4Xw
-X-ME-Proxy: <xmx:Uu0kaxvP0Mk4KI6NIoYPdTPTC2ztTnl7Cv7raCVAGTyj-cA69cL-JQ>
-    <xmx:Uu0ka1GgXmB34zgIsMDJX_uPbM-Ul-YGcprxeR2ujauwiaq7e6D61A>
-    <xmx:Uu0ka6y-oCZdr5qia1eL8i-fnwVe4b4fJ-ZOjtbgSfUjTOgbhfUAbA>
-    <xmx:Uu0ka32zVpUH7eDIRGwcyWUJ6bw1Whn3U_YKtzdV7vHfwNKUBawXyQ>
-    <xmx:Uu0ka7lDqBcR3KHzOD9t8mtNIMD26NPRN5KBvDwwJbry75B_X4neaxuP>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
- 18 Dec 2026 03:22:41 -0500 (EST)
-Date: Fri, 18 Dec 2026 09:22:40 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-To: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>, linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] media: rcar-isp: Use the ConfigDMA pair size in
- the job prepare check
-Message-ID: <20261218082240.GG1104229@ragnatech.se>
-References: <20261218004914.72493-1-hyeonjunhong330@gmail.com>
- <20261218004914.72493-3-hyeonjunhong330@gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=l1cSs9o8
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Pvij1470315;
+	Fri, 18 Dec 2026 08:23:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=D1IK8F+WeVT
+	TciuPygxUTjSItUOwLavZiA9btE7Y/fs=; b=l1cSs9o8cJdy1mF4ALW+qXxZ59d
+	dfORUAmerhR3oy50mjgNw29xGiEr2OV/ydZbCvImo5g/KooZ37+805V7bVgz/P8Z
+	F2yEQTMCyqAxzs8BZ3j75abLVQS8WCWa4dbhmAOGQGGVqfxHoy660wKY4pDgqJid
+	z+TSIzgD/82fSGfIgFvy2ppaaAO0qvbyMrOns1TmMHPke67Auk1iv7Bz0res3dLn
+	wGDQWIyy7DZHBmw4lZt9meoX8vkEwC1upm+Npk6VfHtFpwXF6vE51PaxRpMm2x7G
+	surJMwpgLbN00sYORAN9g9QusDmaAvJ5HQ/4se6dvo6nvlz65F5bktbEHtg==
+Received: from apblrppmta02.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com [103.229.18.19])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmum59aww-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 08:23:50 +0000 (GMT)
+Received: from pps.filterd (apblrppmta02.qualcomm.com [127.0.0.1])
+	by APBLRPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI8Nl9W4020367;
+	Fri, 18 Dec 2026 08:23:47 GMT
+Received: from hu-devc-hyd-u24-a.qualcomm.com (hu-jthomasp-hyd.qualcomm.com [10.147.253.101])
+	by APBLRPPMTA02.qualcomm.com (PPS) with ESMTPS id 6BI8Nl2d4020355
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Fri, 18 Dec 2026 08:23:47 +0000 (GMT)
+Received: by hu-devc-hyd-u24-a.qualcomm.com (Postfix, from userid 4845913)
+	id A3BB32256D; Fri, 18 Dec 2026 13:53:47 +0530 (+0530)
+From: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
+To: gregkh@linuxfoundation.org, david@kernel.org, nkapron@google.com
+Cc: linux-usb@vger.kernel.org, linux-mm@kvack.org,
+        linux-kernel@vger.kernel.org, liam@infradead.org, vbabka@kernel.org,
+        peterz@infradead.org, prostitisgabriel@gmail.com,
+        Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>,
+        stable@vger.kernel.org
+Subject: [PATCH v2 2/2] usb: gadget: f_fs: defer mm teardown during AIO completion
+Date: Fri, 18 Dec 2026 13:53:40 +0530
+Message-ID: <20261218082340.3402819-3-jeff.pampackal@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261218082340.3402819-1-jeff.pampackal@oss.qualcomm.com>
+References: <20261218082340.3402819-1-jeff.pampackal@oss.qualcomm.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -130,58 +84,70 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261218004914.72493-3-hyeonjunhong330@gmail.com>
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-QCInternal: smtphost
+X-QCInternal: smtphost
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX4LAjeEaUcsgx
+ GAC0raEZmicckzCo6T6EyqIdKI8Qwi41ZURvgz527ExVBqKbCL0V1k9gZoZtt6K6nXgYQJ34OYc
+ c3zFcEFfu47iaNNeraTuleDgDPrO5yXeOrRrs1n3edrXslcIc0mAZ3nWlFHHYPZeeB8PbgegRKA
+ OmQ9qJ6+uihHj58FKmzobMOv5nJP4wEgEPvXUDs8aLo7r9iAHpOhUpf9RmToomL8SMmpwU0LQ4x
+ prsevnkK1APAyDPqrc1kkCZv4mTRKI+hIzbXZBpp0K4DeBQ2XYtR4edLOa12raXGeL1lYruatWc
+ WVqUX4wqi5zavqWXXfaRuVnCnYnv2cD4zAHMtOYKKMfKyDdonqXRrGK7ZQXyBjH0hvxTRyqpdlx
+ K0RpJCvHPgvZqAJEIM/aUOACfWg3mhYfercEa7BlUrMaRT5XL3A7avBTNbHceEdmh738EzMnlgG
+ ffY4jeTKwgW4Czd+TJA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX/YXJ8lzDvRQv
+ r+plj3QlVeB5eCMSp+6BoFylaHIEgfhvVOKaucxasuJ2jb4YJbvBkp2Ct/pn28o5cBUSeoJZndp
+ 8BoSR98EHRG6DxkV1mzGUe8VXzmB+cw=
+X-Proofpoint-ORIG-GUID: XNwynRTuJi7t3U2C-qfIEgLrhtMpPS3b
+X-Authority-Analysis: v=2.4 cv=MKT1C8Zl c=1 sm=1 tr=0 ts=6b24ed96 cx=c_pps
+ a=Ou0eQOY4+eZoSc0qltEV5Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=Um2Pa8k9VHT-vaBCBUpS:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=5IEb50NjEHd_YEL1Ve8A:9
+X-Proofpoint-GUID: XNwynRTuJi7t3U2C-qfIEgLrhtMpPS3b
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0 spamscore=0
+ clxscore=1011 suspectscore=0 phishscore=0 lowpriorityscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180033
 
-Hi Hyeonjun,
+FunctionFS AIO completion may release the last active mm
+reference from ffs_user_copy_worker().
 
-Thanks for your work.
+Synchronous mmput() can enter exit_aio() and wait for
+outstanding AIO completion work, potentially blocking
+the ordered FunctionFS workqueue during gadget teardown.
 
-On 2026-12-18 09:49:13 +0900, Hyeonjun Hong wrote:
-> risp_core_job_prepare() limits the number of address/value pairs in a
-> parameters buffer to (RISP_IO_PARAMS_BUF_SIZE - 8) / 16, counting 16
-> bytes for each pair. A pair is two 32-bit words, 8 bytes, which is what
-> risp_conf_dma_prepare() writes and what the VSPX transfer size is
-> computed from. A buffer holding 1024 to 2047 pairs is therefore accepted
-> when it is prepared and rejected with -EINVAL when the job is prepared.
-> 
-> Use RISP_IO_PARAMS_MAX_PAIRS so that both checks agree.
-> 
-> Fixes: 2151350f60d1 ("media: rcar-isp: Add support for ISPCORE")
-> Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+Use mmput_async() to defer final mm teardown outside the
+FunctionFS completion worker.
 
-Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+This patch depends on the preceding mmput_async() NOMMU
+compatibility change.
 
-> ---
->  drivers/media/platform/renesas/rcar-isp/core.c | 8 ++------
->  1 file changed, 2 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/media/platform/renesas/rcar-isp/core.c b/drivers/media/platform/renesas/rcar-isp/core.c
-> index 586a5adbedfa..d62bbbdd8847 100644
-> --- a/drivers/media/platform/renesas/rcar-isp/core.c
-> +++ b/drivers/media/platform/renesas/rcar-isp/core.c
-> @@ -274,12 +274,8 @@ int risp_core_job_prepare(struct rcar_isp_core *core)
->  			u32 *params_buf = (u32 *)buf->vsp_buffer.cpu_addr;
->  			u32 pairs = params_buf[0];
->  
-> -			/*
-> -			 * Check config pairs not larger then buffer.
-> -			 *
-> -			 * Remove 8 byte header and each pair is 16 bytes.
-> -			 */
-> -			if (pairs > (RISP_IO_PARAMS_BUF_SIZE - 8) / 16) {
-> +			/* Check config pairs not larger then buffer. */
-> +			if (pairs > RISP_IO_PARAMS_MAX_PAIRS) {
->  				ret = -EINVAL;
->  				goto error_return_buffers;
->  			}
-> -- 
-> 2.34.1
-> 
-> 
+Fixes: 5eb5c72c72fe ("USB: gadget: ffs: fix mm lifetime handling")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jeff Thomas Pampackal <jeff.pampackal@oss.qualcomm.com>
+---
+ drivers/usb/gadget/function/f_fs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/drivers/usb/gadget/function/f_fs.c b/drivers/usb/gadget/function/f_fs.c
+index c4fba4d11570..81dd97a7c490 100644
+--- a/drivers/usb/gadget/function/f_fs.c
++++ b/drivers/usb/gadget/function/f_fs.c
+@@ -881,7 +881,7 @@ static void ffs_user_copy_worker(struct work_struct *work)
+ 			kthread_use_mm(io_data->mm);
+ 			ret = ffs_copy_to_iter(io_data->buf, ret, &io_data->data);
+ 			kthread_unuse_mm(io_data->mm);
+-			mmput(io_data->mm);
++			mmput_async(io_data->mm);
+ 		} else {
+ 			ret = -EFAULT;
+ 		}
 -- 
-Kind Regards,
-Niklas Söderlund
+2.43.0
+
