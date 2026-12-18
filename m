@@ -1,105 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598224;
-	b=QJ27NjzMvOpKz9h9tIJfOZXNqKELIwamHl6ORc/SJjeP7n4D0g2voiHKgVtiVW6IJAMb
-	 nEz9R+qih6YwI0s1MsP3ueCY0qtmxQ7wYHqw1PE3019V9LoTis92S5drtj+FMTgSXefv5
-	 V6joBfAZDbENNHS3qjlbaSaKt8Qoo7lyyx6XNNOsN3+v6yd9e46UHsww4lVwOLfSnlATD
-	 8M6ZpbEVRGlZL9kKNVGgDFe/gOZ0aMlMSFc/8QN7fj6/I7H3utcl/YzCCx5Dxwxt9VQZe
-	 /bX6I9rG6BOZy7u4ggvWD49hJnJ2xUAhiTKHs+g6jZqGP8m+YpuurY25/Q7gmCdqacg==
+	t=1797598386;
+	b=mgwECt47PnvXsK+L0Iz7o6iXGqalDNAg+pH7ntHp3A7vIOHamKPk9XxUewU3fY4ufLxT
+	 7p4HSH6oxs8kctreLNc0fn6QpMfOQ08uF4haoM9Iy+CkqI7HgRl5zKdmb53kWRKkKoyZC
+	 rWWYpG/2UAjmKHDyGWBv2Kh7CTbpjRHkAp9qHc9u4LO2WGE4k1w/BLFuKGnuTax5JOPum
+	 IeDwam+T5ctzKiLQazhwDwwmco+V7oV5+hDrPAx2bUisylMX+LJyqiWQ/bdRe19ostx20
+	 exgDcHQop4k2ygTrMdjh9x7Ov4QlhvLzvXm/+UD5f/7JuElyoBFupi0f64I2IGAdicQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598224;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=rwy9fF6C+QU+Qf/B94vC2DwCwkL0gcMMqTYDk0iXBpk=;
-	b=3tw9cEjQlHXJjUiysDOQffqOFvCvD2ViRjQiXIKLscFpsvwh/ggXv4FQWfoacQYVtQHR
-	 nHO32fJzfA53gCNKfS5ndt5/iNBh4dFUKKaoYI000K0fGLF1Svi2GYiMgQpLqPrnVGcLA
-	 uvW4aPOCo4/l1JYuSIFwVBrpJ/JCYotgoVuLzwL3O/zg0XfWooSpaeRsdkKc2NLC+BHK7
-	 ytNLxmRerh3iHxuS8cS2nfH8WjNfqidE1P/MF4b73ITfyxpTE+xO8+XaPJPvvBgYtKFLB
-	 +KzkALUvpP/l2pwlUs2ZCdBs+BRY2wymWCDZ0oFVf80e34o0NQcDlxM0AIJCFKJvY6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598386;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=zqUzt0BOFeADn8ETt78N0HVTRsLwYdsrgmk3WPhiCjE=;
+	b=hCww/uF5h2cgS+ldWfcuTEgHRiQ/J9cjH4O9lDZrZjeWGuHdm1jgtVfFP98G4yJa3e1/
+	 3aTxZA9xruAtj0h3C4t9ZP/oyVlKa85WeGGlKoGlWDHGk61IB2OsVLxFzpY25KaVz5wpB
+	 0FPnXVKZ9z24fl49lI0hFGU6bw76fAD4M7e64mXsiue6aWGPjFmkzzmXrk3OM2xFHRauS
+	 WKEfz6ow8X0kVAsxeax3Mi0fRHfNft42uCwkAGVF6NEKV7RAK5TSSLWdq43aiUhYFLYS2
+	 RrhMm7LagEsYrNdc80IWUaYxa6pTbqfjXldYD1CUcLXsgoOhRi8OK0sl+pwKVllHqyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jclark.com;
-	spf=pass smtp.mailfrom=jclark.com;
-	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QNppvGlQ;
-	arc=none smtp.remote-ip=209.85.216.46
-Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt+mN9fB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC5D7606A69F
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:50:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC5D7606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43452606A33B;
+	Fri, 18 Dec 2026 12:53:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=QNppvGlQ
-Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b41188c8b9so1198925a91.0
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 04:50:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797598222; x=1798203022; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rwy9fF6C+QU+Qf/B94vC2DwCwkL0gcMMqTYDk0iXBpk=;
-        b=QNppvGlQhPs4M7LEWohqBaD/DFSeCKAO0FZXxSqeBwonOcjySbP0B249Yx+eOeMSr1
-         HV5yubCgm4U8syf1vq1DIRPSYjrj7xvzOsgR91H8bV6JgqyWLAnbFgE6dJ368A7XMbnX
-         VxKAskrHIPXbO9ZulD1cvbu/wqVuloz28yMERml2vTpockSh/ro7zaqkY5fDD84fKwC8
-         eTn48leypmLYVOe3cEj2ZgBJLZyThQb+VqsD+Ed8Tt1MFCJ0NU8b4w2j0Ha7LYUQGdjw
-         8bd/if9rj+bLch6jYwFp5Cm2PEdv43F5qbl450RrtHFuTu2bQfiHBUNeEDwgx0SDN+kN
-         PPFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797598222; x=1798203022;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rwy9fF6C+QU+Qf/B94vC2DwCwkL0gcMMqTYDk0iXBpk=;
-        b=H53QxaAorS/7KBqV9T77Mp6U7KZiUfxazrEJm7GJcCdzIyxX4Nf3otTJsZbO1On/RG
-         eldu3PORDrLfsIMSyYrhLzES2skEJ9P96eJ8aBaJ/92WvU0EFuMfEFrjUv95WjBk1+Ud
-         dqYkUYFRdBkSI/jUsGyuWGlSWiCvtaBKQmSjPr2luvmBLaBbDEkChQazJqeRRlwD9UbD
-         g9M6cIGbIY3jzgqjOtfenCLHWSasA5i/vCZIk/wXszBrrUFAAtHE8DckYuMcKR9/MqN4
-         ypdZdqH8NRrdF7ZMAFoFczELUQU6rtD4rkjBNPkhqABjp+Jy5gaU4oRRTFK8p8TGY/PN
-         293w==
-X-Forwarded-Encrypted: i=1; AL+hErGgaBuDy79SHbB9qzKcPpWmPmdArD4MbIOjPSNofwzEJ/6D0RhcLjBThkOj3FGvQFzfwhfVh7Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGU9BL7D3+rdJVznqdJHrwnV1kpTsun96yWjcBwEfUwcFzu/Gkf
-	cnktwpI0/X7yTxX20Si5pl5DUaE4ZDlCDBdqiDNSdlTe5ijCufLtbKQHuAonkKWwwg==
-X-Gm-Gg: AZFdTZeBRQ7ONy2PVrzpbtlInjnm8yMzOOdOint+tQfmnTgfKDlOfrGA0uN64IAAAgD
-	IT1YbLTgLAuJJHIQkCe49amy215stCoAJssmaErH74W/bLrAIkMD/7kqBFNO/mRZSwXGBqVaP/f
-	8hZhVpHtVJGdzR2997gfwYyPvoyRxOmaeQzBaUqnSIYVC8XEny8+O2AJMv83kCY+g06pul5Bq60
-	JK2IDpPYUT0PMPL0vOiKwLx2vSdro69eIcNpJdYNd9bjdyJng00drktFEcTR10Ja9XV8+lijkzC
-	ETcJrGMZqeNb2qya37PdwhYpOwR0vZGLRet092SqJ14nRA9GzTITchbI4o4Y4+ZSvdgyVfHjL/N
-	tXFNxf65nRF7+uBKKKu83OiF3sFV/3QkizA5HfdiFTZWYIwHejc0OVc3l7m8yzQ04uc4fGnlWV4
-	v1GJnrEuJCGNPZkmnNrIXnJScawMk24HycGMBUtGB7as8ccwQYFbFO5pD9Dh6opr4vzvxsCkvWq
-	mB2CxdKfhmy6uPXAUYwmw4IIwTxz3M2iuLngyKiodHK+VwS30b9cZlQgYWlfDPbs5Co405EltgL
-	UNgPodaG2qpbhcFb5f0xqURIiJdmjaMiAsq4PI8Uw/mu5yHopGtbRuMPljXrkYy6jYqMuWy+gNH
-	weRvvI4C74LgSJX7dxIGnfJOPV+ShgnkR/Zhgk4Dz
-X-Received: by 2002:a17:90b:254d:b0:3b9:31c9:2505 with SMTP id 98e67ed59e1d1-3b98f476e00mr1880366a91.0.1797598222146;
-        Fri, 18 Dec 2026 04:50:22 -0800 (PST)
-Received: from cantal.lan ([58.136.231.126])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79be2ff0sm10998290b3a.30.2026.12.18.04.50.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 04:50:21 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Will Deacon <will@kernel.org>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nt+mN9fB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D33221F000DB;
+	Fri, 18 Dec 2026 12:53:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797598385;
+	bh=zqUzt0BOFeADn8ETt78N0HVTRsLwYdsrgmk3WPhiCjE=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=nt+mN9fBgARJPRPEzecB3W+3TcxT31QpVL7uAbeS8oe1EsKqA4UmEW8Q03GCh25OF
+	 xirPk7pxMn4kJjbD+cIDCrLf5d2UM6qegTH7cQs8+X5oyN03ahYNhWV0aIHv4YNQkj
+	 aRnd41/RR3PYY7mktGc4lv1jsAW7fGsZg2tJGx3P+2BMiH83hIegs/0nl8cbMuQNG5
+	 WFaw/4WULpVp0Yh2My4W89o48gevMDdOlslmWT6gbJAQ89b32GNEc1U05SogJ7jk/1
+	 UqixGOypZp2Dz1IJg4iPUuuGsbFEOX66RdMWo9UMj50XYbcw7/YXMcHB5DmLPyyk3P
+	 oa3eYQ+vlw+7g==
+From: Sasha Levin <sashal@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v2] gpio: shared-proxy: make the module built-in if building the onboard USB hub
-Date: Fri, 18 Dec 2026 19:50:17 +0700
-Message-ID: <20261218125017.1683808-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218-gpio-shared-proxy-kconfig-usb-onboard-v2-1-f0ded4d5c1dd@oss.qualcomm.com>
-References: <20261218-gpio-shared-proxy-kconfig-usb-onboard-v2-1-f0ded4d5c1dd@oss.qualcomm.com>
+Cc: Sasha Levin <sashal@kernel.org>,
+	patches@lists.linux.dev,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Rafal Romanowski <rafal.romanowski@intel.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Harshit Mogalapalli <harshit.m.mogalapalli@oracle.com>
+Subject: Re: [PATCH 6.12 165/747] ice: avoid rebuilding if MSI-X vector count is unchanged
+Date: Fri, 18 Dec 2026 07:52:21 -0500
+Message-ID: <2026-12-17-1-daily-reply-0003@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <b40fedac-1d65-4a49-b074-ac20f83eb9c8@oracle.com>
+References: <b40fedac-1d65-4a49-b074-ac20f83eb9c8@oracle.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -109,19 +64,18 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 11:11:12 +0100, Bartosz Golaszewski wrote:
-> Configure gpio-shared-proxy built-in if the onboard USB hub is enabled.
+> The 6.12 backport of upstream 3ce88c9ab2ca ("ice: lock VF config while
+> changing its MSI-X vector count") misses an unlock on an older error
+> exit. The mutex leak remains in the completed queue.
 
-Hi Bart,
+Thanks, good catch. I fixed the 6.12 backport in the queue instead of
+dropping it: the ice_sriov_move_base_vector() failure exit of
+ice_sriov_set_msix_vec_count() now drops vf->cfg_lock before returning.
 
-This deals with the problem when USB_ONBOARD_DEV=y. It doesn't change
-what happens when USB_ONBOARD_DEV=m. I tested that configuration on a
-BeagleY-AI and it turns out that it boots fine. This is because udev
-loads modules in sysfs path order, and on this board the sysfs path of
-the gpio-shared-proxy device comes before that of the onboard_usb_dev
-device.
+Both patches stay.
 
-James
+-- 
+Thanks,
+Sasha
