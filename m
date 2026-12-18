@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797604757;
-	b=bWnb9STNyhsc2dOvwYtveGIE19h6nADHKs8awFepGq7x+cK+xTvgaRDV1FKMSjJwPiZQ
-	 H+Z3skiWbtczUhI/vFxXvMqfWuZfHi/7Wmq1oZNI2xq/nW0mZ/XumpkKpIGOcF/A9yay6
-	 qQosovpnaIOE1JceE7c7jU/zbS0IgwhOIVMmBk5lX0OEHOJIM71sBqvwIkkVDXfvFVrYW
-	 sSS9F0OapMox075WaBvdaLZ/wegnmE07qh71RePvG0OGzHG8jsqpWyO+T9zq8rZpuuPie
-	 KIq9CsGU+coxQod2NLKoSXqdZNHmQ5br+pIKA4rpJA3IXqRLPh5qVQwgMPyeeP/moMw==
+	t=1797604994;
+	b=TFCsz/DeprdkJwX82m/MIQwbLsg/8zg8/l+6j2wocMJ6RQok3jt3AlDlgqc/zUr7n9XJ
+	 L14Y0rRROC+SO08/UyrAWpbnw5kI6vvnduyvreOYZ9owzUCMxsZS2q1kLkeUbs5J3iECy
+	 Pb52DQw+CF6P2Wer9CO+ZmO53dytmWmrbKae4ooIWfA8sdUeJ4L7PFmGD1WOhOJl82jSN
+	 ocrE579yj72Yxn+4kOrHHRKpYAXBRVsq6qy8j/AzCpExB9uUZ8p05+/0vD7ZRUkK71+xl
+	 RYmHa1+fsGMyq/LdA9EJoq3gdAm2A1xmrix2IDSGsjgPTbeP4Z2lUyKKlnBuFoXnGJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797604757;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=c7r4CP90tn0an55WsQUEyCCHSfhdJ1X4MT6brk5PWrM=;
-	b=zE17StZ89rr+GaKtOMUH5GhsICXObfD9VvL5FIvqzRKnyampdH0kptQy85ez60CneOIB
-	 ayfGCCIYewN/5six8/UZ+PRsMm2fGhUpgn2mtEnHlLCeIokU0xMXe24qUsPnWGTpTs3ZD
-	 kGM/rRsMURPzyTJnQDs5Zy9DpkizIG12TCrixj/NwLxmbtgSGC+ghFjOnd8IKiyn03Uuw
-	 wfXFLFQEsQLdTjBai4oDLVMAPDE5qS0rs8y4oN/O2neXdFcsuZynaZRxOBnl6Q9/3GFT9
-	 ASl9LA3kEWp/Wq0teNngMvpN7W5ULInm/WNVlIZG9rVVbs87QPYFwc0Wr2w9cLt3zlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797604994;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=8k7n/ozshZb8ndqwW7+Yv4c9EbrOz/QHFS8m+idpxyg=;
+	b=sn5COaMv59vF9ew+3SSHduc07S+/0luu6b3vCE5xYMauwnIptCY3oQARn71dSkid/+l/
+	 nk9R+j6DmXiisuOPQOfjyUSjXljGGKFphFY4oVdTmoH9d+UriAeTIiR1IZ+jsOwv24rcC
+	 cyeYUUXytv1dc2NNIbHJbDuVDssPscJ9uPsjFkLl7PMe7ypeqHCSjxiXwHPG9yHu6ye+7
+	 1XNmvKZfCWimqOKc2vgq+AO1m3icwUTtnF48NmvU1nLs/MLLTF4VlTheV06SIJ41RJguD
+	 QN0OqSJWscVJ/k4zCJYtv4uevGAucZiA8VRqC1onVnq/iLVxxVI0B+m0Fa+hncTj+5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGZkhbdf;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePzI0cy8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEF48606A32D
-	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 14:39:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEF48606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0540606A32D;
+	Fri, 18 Dec 2026 14:43:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGZkhbdf
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so10562815e9.1
-        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 06:39:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797604755; x=1798209555; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=c7r4CP90tn0an55WsQUEyCCHSfhdJ1X4MT6brk5PWrM=;
-        b=GGZkhbdfXsnuTNBIWDkKXY1erb+M7q6TyITWALQl+Q0pUV/vSNqCWAMb6iPkoj4Uca
-         rUz5FbCQU2J1OGxOyopW1RfBdR+AxsxYqnJh9PCcm+9jNw4u9/dpAn/2EbggeQxsPu4Y
-         9jnNBGAzpF3TT8kzDzYaVlVluD0+Gut3oTkDfFrgRVqzKGxMS2v5/ChCIduvoc87VIAD
-         tlDTbDzXySVuFOwJZ3bg2PJX/Pho6J87DyluJzmek20n3y1lN84S8CFAT2QAWEFlmHC8
-         b4zSlO6v+/QM9Y2PrRXQfl3nhXbLdym2GklYJ9xM2nsfn+Twjy9UbSYEtUbOqySu5sNd
-         mKCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797604755; x=1798209555;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c7r4CP90tn0an55WsQUEyCCHSfhdJ1X4MT6brk5PWrM=;
-        b=WxxLliTKxMcWDouzmPc1C8g2iDeP3wbm/DykIiUCDA+PqJg8nNrVOZgey/rUZxzkXl
-         L/0Z1VhNkC3gk7AMS09zOlH7P50e7PECkMj6+AGMDNtwupA6mNyzvpqIngGt9mvgR06q
-         EdcUrXuLocwKZACQFbJjbn1e2s0zU0KeQXlXemIERfG9SxKPDdAkXs/gUyrvFAYB2dwx
-         18z8F4CR9JubLUZXIOqkBTVkFkziFxD7pVwG30o9CoYn5/lWoNV75Ia+JKEUe+x8ka43
-         IWI3m1wISgH3nlpimOGYkDk0zfG/qjAVh1f9de7Bfn9Klc6RunuWpFROc51odlRxSGFJ
-         EixA==
-X-Forwarded-Encrypted: i=1; AL+hErEnKZ3H7NRHLWXHRi+fOWCa52PasjlSTNAt2vpHBfK6NIPecwKcsCwaGAaPym+YB875uOgpkT8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHRFEafHNTlFtdNdG3vSszPaoiKfjjVtdOATrETfTJpepZaeo2z
-	/dpEzttOeRWxCV3sc0yLzYZw/KZCUmM3Dag3KnRPlHdJcYZyRO2pmsWs
-X-Gm-Gg: AZFdTZfGS06ig2ncfwhFNLCn9fGUsvRpf9s4Rd2tEic7LR00Y19Rj0ce8CowcULLDmc
-	CjaYMsLZot7L5qQS0xyf+pgmGiO4JTUWcj4J9BYxEhVr9EI1Qe2ZeL5yDMhaqQ20tmWdHajH1Uf
-	kklXdJ6fuAe3SZQWw5KXghTVFEvaktTtqp1+lK5sh4o4XuQrxHXmssowIZYS4Exg4si0GjpzRd0
-	Q5du1Xjpx3pPjr7bjPg0Zx80dcuhAC6BRhDDjBd3wfDF+3ZVykluijiUEvzISuImqW8/8/nGPHB
-	5v7MEhO3mOPKIWn4Dabd6MxPQhDwOHmWvOYzJS1ssqmRS/BPeVUzZBvr+mMGqwMDMRK5MTz+RCN
-	Y2Lcm5G6nE74JPc9xQOXoEYxMGGc6P8ebDVzHcJ+naFeTutmn7jqHJ7yr5aleOLHRepwTv4frLd
-	Vt5Ld0p7IqAZW2JhB1PHeQyQf6JOKl0+N0gW1sweJug8AtejaBL+IPGtPkYGc+YK3BjZu9Z7o5i
-	t7ModtMrlRQ6Edu41KITGmQO4T95q9mTpobmQ/BAl5beF7DzoNzSgFEzXS+wU5mrxcaILzqSgYC
-	qnmsdnkvvWMhXg3ZgJ/QraAD6qsSTRA7CpRyRelmtspQIdyyPQlOX278+Q==
-X-Received: by 2002:a05:600c:8b32:b0:4bb:6847:791f with SMTP id 5b1f17b1804b1-4bda5f440f0mr41675125e9.7.1797604754770;
-        Fri, 18 Dec 2026 06:39:14 -0800 (PST)
-Received: from foxbook (bff8.neoplus.adsl.tpnet.pl. [83.28.43.8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda84c0980sm15139965e9.1.2026.12.18.06.39.13
-        (version=TLS1_2 cipher=AES128-SHA bits=128/128);
-        Fri, 18 Dec 2026 06:39:14 -0800 (PST)
-Date: Fri, 18 Dec 2026 15:39:22 +0100
-From: Michal Pecio <michal.pecio@gmail.com>
-To: Colin Miller <jearil@gmail.com>
-Cc: superm1@kernel.org, acaringi@redhat.com, bhelgaas@google.com,
- gregkh@linuxfoundation.org, linux-pci@vger.kernel.org,
- linux-usb@vger.kernel.org, mathias.nyman@linux.intel.com,
- niklas.neronin@linux.intel.com, philipp.plocke@delta4.net,
- rishabh.jain1198@gmail.com, regressions@lists.linux.dev,
- stable@vger.kernel.org
-Subject: Re: [REGRESSION] xhci: poweroff warm-reboots on AMD B550/Cezanne
- since "usb: pci-quirks: always assert xHCI OS ownership"
-Message-ID: <20261218153922.7c9ce73c.michal.pecio@gmail.com>
-In-Reply-To: <20261218014519.33726-1-jearil@gmail.com>
-References: <6162c0ea-22c8-423b-821a-ece4e3a1d809@kernel.org>
-	<20261218014519.33726-1-jearil@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ePzI0cy8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F5F1F000DB;
+	Fri, 18 Dec 2026 14:43:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797604994;
+	bh=8k7n/ozshZb8ndqwW7+Yv4c9EbrOz/QHFS8m+idpxyg=;
+	h=From:Date:Subject:To:Cc;
+	b=ePzI0cy8dMDXqKrUhMcNKjjNTCni4O40sr9hvel/ybqG7hCUdQsqY94CYuourfG8E
+	 a/l6vRGOXM7iEanCNjx6dWFUsNKs4AlCun57aoskmpAhdtvpd3Z4ppnGcb9gNhgQ9W
+	 GshtwfsVnsxK4I57eFjMMWsgMTVKrw24kItbI7lBk2t4WoD+X1vGjdOr9J9Vk1r3uu
+	 pyrN5epE3G5tClBy6SzFqqRVAdiouE17c4i7C8kkGfIj6G2tEUVvWwQOs4jY66yz/M
+	 tK5PTmwChnI4npuBWMi4phdJKGrG4G7KntYue8JF3jx64nY2wfgnSpRZMaSFuR+aB8
+	 0RbJkW76Bxz9g==
+From: Joshua Crofts <crofts@kernel.org>
+Date: Fri, 18 Dec 2026 15:43:09 +0100
+Subject: [PATCH] iio: proximity: aw96103: fix firmware memory leak on
+ allocation failure
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -103,83 +53,73 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-aw96103-memleak-fix-v1-1-ace5188c4b0a@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAHxGJWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0ML3cRySzNDA2Pd3NTcnNTEbN20zApds5S0xBRjY4Pk5BQTJaDOgqJ
+ UoDDY1OhYCL+4NCkrNbkEZJRSbS0AZP2fE3cAAAA=
+X-Change-ID: 20261218-aw96103-memleak-fix-6dfad330ccd4
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, shuaijie wang <wangshuaijie@awinic.com>
+Cc: linux-iio@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>, 
+ stable@vger.kernel.org, Joshua Crofts <crofts@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797604992; l=1656;
+ i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
+ bh=sMOa7RnXqB1KYscb+dKgoVtT8Nmf0O4Hqf8koUHl6k8=;
+ b=KsPmU8FT72LjsZJplWsclVIVMLFMwk5b/MIeyGWyP0lbGnygL9Q3PxFxkX5DAiysnRPV+2J3M
+ nPvxaE6n32RBWp/bql3A7BYobqR7xrPgrKHCOu8sbgwFNWznUz/K2vj
+X-Developer-Key: i=crofts@kernel.org; a=ed25519;
+ pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
 
-On Thu, 17 Dec 2026 17:45:19 -0800, Colin Miller wrote:
-> Before this comes back, here is a problem with it that isn't about
-> shutdown: on AMD 800 Series chipset xHCI [1022:43fd], UVC webcams
-> stop receiving any frames while the system is running. Reverting
-> 5550405351199 on top of 7.3.9 fixes it, so a fix that only changes
-> the shutdown path would leave this broken.
+If kzalloc() fails in aw96103_cfg_all_loaded(), the function returns
+-ENOMEM before calling release_firmware(), leaking the firmware object.
 
-Hi,
+Move release_firmware() to aw96103_cfg_update() so the firmware is
+always released regardless of whether loading succeeds or fails.
 
-This is absolutely bizarre, OS-owned bit was never supposed to have
-any effect on transfers. Are these controllers functioning normally
-except for USB 3.0 cameras?
+Fixes: 07b241262dca ("iio: proximity: aw96103: Add support for aw96103/aw96105 proximity sensor")
+Cc: stable@vger.kernel.org
+Signed-off-by: Joshua Crofts <crofts@kernel.org>
+---
+ drivers/iio/proximity/aw96103.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-If 5550405351199 has any effect on your system, it means that the bit
-is initially clear and we set it. Could you check what happens if the
-bit is cleared again after setting it during suspend? We want this bit
-to be set *at least* during suspend on some AMD systems.
+diff --git a/drivers/iio/proximity/aw96103.c b/drivers/iio/proximity/aw96103.c
+index 2ab92fac9a0e..ca155a69cfe2 100644
+--- a/drivers/iio/proximity/aw96103.c
++++ b/drivers/iio/proximity/aw96103.c
+@@ -585,7 +585,6 @@ static int aw96103_cfg_all_loaded(const struct firmware *cont,
+ 
+ 	aw_bin->len = cont->size;
+ 	memcpy(aw_bin->data, cont->data, cont->size);
+-	release_firmware(cont);
+ 	ret = aw96103_parsing_bin_file(aw_bin);
+ 	if (ret)
+ 		return ret;
+@@ -601,10 +600,12 @@ static void aw96103_cfg_update(const struct firmware *fw, void *data)
+ 	if (fw && fw->data) {
+ 		ret = aw96103_cfg_all_loaded(fw, aw96103);
+ 	} else {
+-		release_firmware(fw);
+ 		dev_warn(aw96103->dev, "No firmware, using the default configuration\n");
+ 		ret = -ENOENT;
+ 	}
++
++	release_firmware(fw);
++
+ 	/*
+ 	 * If loading the register configuration file fails,
+ 	 * load the default register configuration in the driver to
 
-If possible, please try this alternative patch on top of the revert:
-https://lore.kernel.org/linux-usb/20261217181101.62faeb4e.michal.pecio@gmail.com/
+---
+base-commit: d0ac0ed03397698072d7b3b146b75cef734b70f9
+change-id: 20261218-aw96103-memleak-fix-6dfad330ccd4
 
-Will the cemare still work after a suspend cycle?
+Best regards,
+--  
+Joshua Crofts <crofts@kernel.org>
 
-> The camera enumerates and VIDIOC_STREAMON succeeds, but VIDIOC_DQBUF
-> keeps returning EAGAIN and no frame ever completes. With uvcvideo
-> trace=0xc98, the driver selects alt setting 8, allocates 5 URBs of
-> 32x9216 bytes, and then logs nothing else. dmesg fills with about
-> 1000 lines per attempt (stock 7.3.9, Razer Kiyo Pro on 0e:00.0):
-> 
->   xhci_hcd 0000:0e:00.0: Event dma 0x00000000fe068670 for ep 2 status 13 not part of TD at 00000000fe068660 - 00000000fe068660
->   xhci_hcd 0000:0e:00.0: Event dma 0x00000000fe068680 for ep 2 status 13 not part of TD at 00000000fe068660 - 00000000fe068660
->   xhci_hcd 0000:0e:00.0: Event dma 0x00000000fe0686a0 for ep 2 status 13 not part of TD at 00000000fe068660 - 00000000fe068660
-> 
-> The same happens with a Logitech BRIO on the second chipset
-> controller, 10:00.0. Kiyo Pro: directly on a root port, 5000M.
-> BRIO: behind two hubs, 5000M.
-
-This looks like a known bug of ASMedia controllers, discussed here:
-https://lore.kernel.org/linux-usb/179751008263.7.15277554674109182992.1869300770@yasunobu.dev/T/#m46b22cd10fd593d3389cac5536aaf18e15b45a53
-
-I'm shocked that it would have anything to do with USBLEGSUP.
-
-A quick test shows that clearing the bit on my ASM3142 and ASM3242
-doesn't solve the problem (the bit is already set by BIOS). I will
-later retest in an old machine whose BIOS lacks xHCI support.
-
-> No boot logged "xHCI BIOS handoff failed", so HC BIOS Owned is
-> presumably already clear at handoff here, as on Philipp's machine.
-> I can't read USBLEGSUP/USBLEGCTLSTS from user space (lockdown under
-> Secure Boot), but I can run a debug patch that prints them.
-
-That could potentially be useful to know.
-
-Has the BIOS enabled SMI on ownership request, or is it purely xHCI
-chip firmware madness?
-
-Did you see logs about quirk_usb_early_handoff taking long time?
-
-> One more observation, which I can't attribute: on the revert kernel,
-> the first Kiyo Pro capture after boot timed out on SET_CUR probe
-> control (-110). About 30 seconds later 0e:00.0 died ("xHCI host
-> controller not responding, assume dead"). After a PCI remove/rescan
-> and re-plugging the camera, it worked as above and hasn't happened
-> again. This camera is known for firmware hangs, so it may be
-> unrelated.
-
-ASMedia controllers are flakey like that, probably unrelated. But if
-you still have a log of that glitch, please post it.
-
-> During all of these runs the kernel was
-> tainted (P, O) by the NVIDIA 620.85.02 module. I can retest untainted,
-> or with a vanilla or mainline build, if that would help.
-
-I sincerely *hope* that NVIDIA drivers would have no effect...
-
-Regards,
-Michal
