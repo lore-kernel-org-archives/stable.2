@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598390;
-	b=Xb8RsxzBk/t5rx2BpeCILXY6blyngQnri5J2WRMDWppbPHcUHWBe8TxavSHhtwYuZyhh
-	 Qcgf2Qok4/MC0GT+iGUMM7vVCJnxADNHoaopb4f4JHLKxeLWd5c6d5POSQeOe1EB3dM4k
-	 vHydUU31ruotFS3R20aUXxa0eyQaYywlkvLz/USEiMCM1l74uBMmFf9kCZvp9bxqItTJ0
-	 Eov8QRfUlCQ+Lh5BrYVsIsZRa1AGL/PuaMnfztH9tjASuVKf2/kCHyNmWGcqPAiMfKkce
-	 STIqbPPD7rBiSRQUkVp/4QyltI4ZL4DjJFSUItRCF8O/YRGIHpmgTQ4QZXZYGXVwUQQ==
+	t=1797598395;
+	b=Lvup+n9B73ErBYWXuqX83ql77kRq7mjU4Esd2BDjK0LwKe0kLSYSEMqWhrACqfVnVzT8
+	 6n7JKyzxFJ4BV9oZbX98inBywBFZNzSI+M1rmcEXuGeaUO8TTjxVKX761IIWeYYnTZZy8
+	 +NOpuehaNZ6QXk6F7w7Kc69J/01szC75haHNgPxcxJ0wSHEBWfbZTmOlNrJkzlBgSy30X
+	 XXoPYnk+GyxZDWlQ3HsyZKBTt9jO8+5A9Hgd0ttgFyqiBWtLuiRxCt+FZ+bm1PsVd7V27
+	 0lpsQP09FMPlCeQhPWU4hrYZJ1uwsz6fiGNhz3mmuyMB1xPjAUkGLqEQK7bf5pUy/UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598395;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vk99H9MIaiqd0/pW8UdYMt3Sog41QsUtIOkP6TFKLCQ=;
-	b=vK56lDwV9zj6um5aYJ9NdSd7UIxoe+9TRQNQc2XRs+Uu2nMoJJmhNeRHZWsedgDcZCuQ
-	 PLebBegYYMrbgjjfZjhe25Lom8QhJ7/U4aH0l4Fl2P8sL6p5GbjeLrqzngDqdZ1XYMM+E
-	 I0gA6Px2nqFKTXMOQSQbntMYZq/exWB7fez0BKNg4kdQwCEHYnRahRTsw0KkOCcIWNV8Z
-	 0ZU8ySaK+6vrJ6FY9BOptrl4pli20XDcPmKS93rrSSNdKimjW7Y95pbyX6uxSHBSV/MaK
-	 DH+O+L6LMAmlDOJZZsZJW1xh0tbbp61NIwB/WZDRCkhlP1n2cGQmVGKAR50u9Nk867g==
+	bh=Yv+5c3Heg3Wi24gbK2c14rFH4lpFJUdw7e/N87QPBhs=;
+	b=o/E3Ylj0FXbZuQ3hk4itIR9gqjmeU8Id46RmqbgDjJKaXTtQsKHgp6E8Ww3wf2ZW5OwS
+	 mOybrzL7zVmmK9R3vizeTKFy99HYu29iOEvukGbyxTCpddCdLyQQHauzwf2Y3aEqpeRKR
+	 mkkH/pQbwPmLR7qBzrpvAy3rS95My/pExWcB6XG8xn4H7TQ6q1xNNb5V6LjXbpPX2Lf8e
+	 xvJYMyiXRMXOHlF4VDdhMw58diSowftf1RYbDQykXti+RNsE+81XSV6fl/A+lEE42+qmv
+	 aqxKisWUh6phjB9NN4tXiB8YxkbqSuTme3xHVCaP0jfE3d023SVljDm03O4SKkDc4pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXDhLwID;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="F6M+Yy5/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15ABB606A697;
-	Fri, 18 Dec 2026 12:53:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E9B8606A6A3;
+	Fri, 18 Dec 2026 12:53:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXDhLwID
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 166341F000DB;
-	Fri, 18 Dec 2026 12:53:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6M+Yy5/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08E921F000E4;
+	Fri, 18 Dec 2026 12:53:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598389;
-	bh=vk99H9MIaiqd0/pW8UdYMt3Sog41QsUtIOkP6TFKLCQ=;
+	s=k20260515; t=1797598395;
+	bh=Yv+5c3Heg3Wi24gbK2c14rFH4lpFJUdw7e/N87QPBhs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dXDhLwID72Qj3wlfcIJpZGstb4hTAxgQQq/3f8PNd3OfkoKXAtWcqFkrEZ6JNpm1q
-	 s9eYcEzsrqDbmQAkTMhpg5oKW0wo6RXWTE7VdgewMW70IYYcrhTziYQ6TaA6bnndVu
-	 TyjcZzirEYCI1IGv5g4rnYcIJczp2LauuQ/xBXXA+Ry2qPwm9zrMo0WOMVQX6CjHBe
-	 c0ZnuLw5m5VtYwjL5RhAVJIFbT65vAf4UM4GNyA5U4CUAs2mXUF1KIZm05jWZ9WTOY
-	 kvnAdJfHkFJmMdBPK3gn1m7I8c4AqZ6NNDLvMm2T/wYpTeLggUZyw3b0BoldHpjUio
-	 b6Q3tR6Rqczyg==
+	b=F6M+Yy5/yP1eixvdrrDtMVtYYKYZZ7KgSNCJFR6zyjGKpy8ySRYsZhhfe68hM2V8S
+	 Cni+X/kKX4305JZF5IfrqQ8WJihV0hI95FWNvdv8TR8DR1kspexItsz+2Eu6XgcblC
+	 ltD00QE8BMek6YnPawSVltBfDl4AxMi4HC3DQA2z8EbE0JjVaayGWiVe9lIo2eHc87
+	 3ayumMoWxlDPSszoNIc8iKMA3rUE7syGIImZ1tl1m3RyXQ9EHBNfNXwN+rqZjhtIG5
+	 llJ8t99yqJi286IwW9YV/bZXMf6waP7yRaSgxTojfmCVFTWbnSfPUNfMF21QvOcQzD
+	 TA8zxHAehZWXQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	"David Hildenbrand (Arm)" <david@kernel.org>,
-	netdev@vger.kernel.org,
-	Willem de Bruijn <willemb@google.com>,
+	linux-cifs@vger.kernel.org,
+	pc@manguebit.org,
+	dhowells@redhat.com,
+	sfrench@samba.org,
+	sprasad@microsoft.com,
+	bharathsm@microsoft.com,
 	gregkh@linuxfoundation.org,
-	Pedro Falcato <pfalcato@suse.de>,
-	Bjoern Doebel <doebel@amazon.de>
-Subject: Re: [PATCH 6.18] net: skbuff: limit folio refcount when rearranging skb frags
-Date: Fri, 18 Dec 2026 07:52:25 -0500
-Message-ID: <2026-12-17-1-daily-reply-0007@kernel.org>
+	Rajasi Mandal <rajasimandal@microsoft.com>,
+	rajasimandalos@gmail.com
+Subject: Re: [PATCH 6.6.y] smb: client: pick channel before taking credits when resending direct writes
+Date: Fri, 18 Dec 2026 07:52:29 -0500
+Message-ID: <2026-12-17-1-daily-reply-0011@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216151539.809418-1-doebel@amazon.de>
-References: <20261216151539.809418-1-doebel@amazon.de>
+In-Reply-To: <20261217072404.3874406-1-rajasimandalos@gmail.com>
+References: <20261217072404.3874406-1-rajasimandalos@gmail.com>
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -65,9 +68,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> [PATCH 6.18] net: skbuff: limit folio refcount when rearranging skb frags
+> [PATCH 6.6.y] smb: client: pick channel before taking credits when resending direct writes
 
-Queued for 6.18, thanks.
+Queued for 6.6 under the upstream subject, thanks.
 
 -- 
 Thanks,
