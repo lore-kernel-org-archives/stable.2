@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797617920;
-	b=Dd3BBiJKzTKjMyh+9Aqn+F5SrbvZWE1ala0675bq/eu8TUadSFOWi6rxACiNE3aUiU30
-	 /XrsHpD/VyOoj/sMyXwkLSeSmtKq9MP627xcwyYQearUEznBvZwtOkRJ9yoaM7zkOYdjt
-	 5W1l12V1SFYqW9BxcPxJmCQa4oiHVh71hI3MCDra4kLEoPrZNkqt+y4IeGymOunep9NJB
-	 yz0nuqDbDNjIYERBmZRxLhZyIMEygLSCT66vC9Gq1p4rDP6pSDEeKFfyuaejPPqa8iwdb
-	 rehYQ85HHiNEgGOu1vlPAjfsR5ooxPRcvHfYkzQNt+ONNndUBn6fBUUOpe3oZ1pg4WA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617920;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mmKajLiYciDf4opvH5Ogy45zw8tUSeHWlHHnzFYhf18=;
-	b=BxGNkE0T1732eG6hb/Hi57wk0BtTdN2AlyTvAQAmMWPYhqRE0egH/ulc/1Q46pvatS+X
-	 JuVGkcdVx62CdX/Gi9itYtvXcJxeZ3lB4vz/shsd3w8QZCx4LIJnM/0jAfPqqGd/m4twS
-	 C3yflXve2DPOuVKmAqcCnRt7pzeIgFZpEG0qtgevNar6tEBCcu1aWTcruceV3FtnguOFQ
-	 RA6HpyU/00qKzNfFFV91JNKlafIA7f14so/dquVKS0v1fEOaTf+QZHDCNvsCe7H9m4nAq
-	 b/JS4syWejvogC1PVmppaGub8+fz1NO7uC83JTDxHAe26b4pJ1jCtPdxPDnWSBM76Sw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCDGsf+r;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797618035;
+	b=HSmvkbbHk3jAH2Yb1Sk+z6x4XUgq4tIiyyUDbnPuSrWIPAw5YmPSurD2xHhLUa/K6Zoo
+	 ZdInjrVuWTaPrBXx5+Hlx+98M0+6bD8BAo9jyYdzyoh7ab74FM27nuK/rFuOqfWs8MgS/
+	 dUOXcYCFvEyaxqoVIySmcgerUqytaoGIGapU5iuS8rVkyCMylngKyZKWGBa80UkySdt5W
+	 GBxP9x/Fr2rEnoYZ7uZf729G1y8K0sPY6vbDFkrVwGqUOdC+nQZDhaUgFzz+fHqBO5XV8
+	 FG+KsarR/Cd4pCu0/Dup/gBq2whR1JXlzfpO7IpU8Lf+ODEb4/pO2knXYfxIS1lEieQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797618035;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=BpAvJOMI9YlhaqXOkhbNcixVHbEv+pPTbFvsBSK1kcQ=;
+	b=xiBIWRHG8N4vfANvRzb7eeTM/bVEUE/vs/cNSj3luC/wWTOvwCRrVrGI5v451ADDsho1
+	 vXN84FKaADQDgEYMie6unTa/1D9XsjfNwVCxI2oGCa5ZF+mCsFYlSI4l+SNGo0eq4F8vo
+	 pHLxmlxdYpDnWQfK+pHI0y1UXqrpLpGJugsJW5i8Q3tXBnQ7M2EEeWO3hSuYLSCNzifba
+	 eSgH95YER89myodKg33P7YgY+Q8AYxxpV46WD3AoGmNG9wsqxJm+v6eRhWHc46eo4xlC9
+	 Zar3IIdvmQ7TJIPUkYYwyXvgHdv6Zg36hEj9D1zg6V4/574zuJzqeaYHm6upr74kE9w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=YWwP674T;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F14E606A32D;
-	Fri, 18 Dec 2026 18:18:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0646B606A32E
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 18:20:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0646B606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCDGsf+r
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797617920;
-	b=GKLFkWDCt0F+kOyM1oy77ZwW595ACYlBMA7Ua62SA1hRnyOFNZVafRL3n2KyCoqedqWh
-	 hEHgWGZNwynd0jPZAc3Ggm4FPemjCit8ZoiyRoPx5zci9lZ/NwnhkpHu+rPcZveiVOgP3
-	 3o8iYAIRiSXxzXgodPgaetD4R0HAGpQNKG6r5DInd4+O442PTAVbIqSWV2dpfAZsrEaz9
-	 Mm656Tbv2Q7KpfZvxorodomU1lT3rTg+3UoqnVQ+mDA9FXYQUmVGgxsYdxmYMXaiD4psp
-	 G2L/5qCBehRKqpk49H0N7CygCSGH2EHH4sNGyINhDBmEfH5vudxjIFaHlREBfU0Emmw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797617920;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mmKajLiYciDf4opvH5Ogy45zw8tUSeHWlHHnzFYhf18=;
-	b=I1vY4jsm2VvP9cvootoIRKyieCZg8UttEp+OkdycRaYr1fEl1loelilBriOHqBrNZone
-	 2xq1M4Fi4eQX52eS3Iv5EpAi93OJu5Zyr3E4KeMLfd2EoAziHOAOQlaWsDuX5NjAknblC
-	 JaUTQOvNTMSOl/PkTsNRqvPkQqKGSxUycGsm9cpdVMJqHNjNJBD8Ta0WVIxXTXSOul+uK
-	 UNLCDXVSftdc2wJoVArREs1+exFkiCU6K/Img4/8fsbXn8S5nr2RKpQKGecRs05kNWrfd
-	 oBdJmE9e6k8A8bJaioj3mEluHiyOnPi54a9ClQePbt4x5u9W0NcPK6MYA7nbhG65VCg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 82F2B1F000D9;
-	Fri, 18 Dec 2026 18:18:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797617920;
-	bh=mmKajLiYciDf4opvH5Ogy45zw8tUSeHWlHHnzFYhf18=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=GCDGsf+riUqqJP3P1UVr7BNZpahzedkd0z0JtFNdg6o8IA3qlq/GYmkLIfJybvaaP
-	 TVBoL5pKeDQ9dg3gLEsJJn9LrXxXpkXJi6B6Vpdbv8TXBIAln2ifN5CZjAQhZYNXnk
-	 447knL3bdAxmoUFAXpoRBL+vqV5FwiNhTpKQy57ovTlJJ8Ur4/jY0IueTFMH1Rp+8w
-	 iO8w+kkSwA/A5H7kKmhpAThnX2dVjrsaA83/i7CZdl6H78M6IFOGb8FYoqZ15nRHbI
-	 mRJ369hlNUtKlphq3rYnKsMLgDAM4Mx3pAzsrVAO8cj3DORpvSdQOwrbhc74KZ2ygc
-	 fPJp2FWc73+Nw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D39BC55446;
-	Fri, 18 Dec 2026 18:18:38 +0000 (UTC)
-From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 01:18:38 +0700
-Subject: [PATCH v2] usb: chipidea: host: Bounce pre-mapped URBs properly
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=YWwP674T
+Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
+	by cmsmtp with ESMTPS
+	id eaBkxjIigOOJnecZGxcmhk; Fri, 18 Dec 2026 18:20:34 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id ecZFxm4Si4QrnecZFxAeJQ; Fri, 18 Dec 2026 18:20:33 +0000
+X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b257971
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=OUXY8nFuAAAA:8
+ a=VwQbUJbxAAAA:8 a=_jlGtV7tAAAA:8 a=QBRxKm9Sv4Aa3sNtOk0A:9 a=QEXdDO2ut3YA:10
+ a=cAcMbU7R10T-QSRYIcO_:22 a=nlm17XC03S6CtCLSeiRr:22 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=BpAvJOMI9YlhaqXOkhbNcixVHbEv+pPTbFvsBSK1kcQ=; b=YWwP674T1xpl
+	FA4SjNREfU+Ht7Lq0/xweOZNp7Fvqlrb6Wht97pgToye/PzKnXIAXcc4Qu7fQxCATH0CoakzGeRed
+	u1fBP9ixfQXcrL3OvFkjWkcsmKVKse/xaWu1jsUSqNs4lINJTeBahNyUry265z6BH79DBstvrVLsV
+	IN6cL2wcFg5x5bVTjtxtzEyE8wJjIu0bw8uNdzuLAFq5m4N81Jqycf98lpdIb3JNxIa7DJsWtfer/
+	isPWls9++4b86HUH2Afl1mHmxy1EZzyR5Kmn20fkKqtAsBG6HMPGFmb4N81YOdfMmLEySDPClJkOj
+	rvmsCG3pGnPHVTwqZNmN9w==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34516)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xecZE-00000001Nm8-3eff;
+	Fri, 18 Dec 2026 23:50:32 +0530
+Message-ID: <0dedfc7d-7112-4715-80f9-80b29d29348b@roeck-us.net>
+Date: Fri, 18 Dec 2026 10:20:31 -0800
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -82,134 +76,117 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-chipidea-premapped-urb-v2-1-c7b1aff636d2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4WNQQqDMBAAvxL27BYT0Yqn/kM8xM2qW6qGRKVF/
- HvRPqDHgWFmh8hBOEKldgi8SZR5gkqZRAENduoZxUGlwKSm0EaXSIN4cWzRBx6t9+xwDS22BZH
- N0syZjiBR4AN38r7CdfPjuLZPpuWsncYgcZnD5zpv+vT+TjaNGqmjQufZ3aRl/uhHK68bzSM0x
- 3F8AUPF6rPOAAAA
-X-Change-ID: 20261218-chipidea-premapped-urb-b6cca303d2fc
-To: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Dmitry Osipenko <digetx@gmail.com>, Thierry Reding <treding@nvidia.com>, 
- Peter Geis <pgwipeout@gmail.com>
-Cc: =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
- linux-usb@vger.kernel.org, linux-tegra@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Alexandre Hamamdjian <azkali.limited@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797617918; l=3779;
- i=azkali.limited@gmail.com; s=20261218; h=from:subject:message-id;
- bh=WWJSDnbUyIw6p+VXOiNEakzJDVR5uTt3v/BpTRtGEkY=;
- b=tdj2UMKA9leR8MfIuhqnt/JGjWsCogtfj0lsZrH/j+w5G/DCQ3qBXQEs/F0EpseOQSrYICzwz
- rjNunKbhr7LC/mf8O4g8guK0ET4W1Br5bumcLBhSX7B4aYqqajj30AX
-X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
- pk=76CMjtryjo7+vXWLhDyPiyjTZndpMKhUlX2ATuW10t4=
-X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20261218 with
- auth_id=1925
-X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Reply-To: azkali.limited@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] hwmon: (ina2xx) Fix INA234 power LSB factor
+To: "Pradhan, Sanman" <sanman.pradhan@hpe.com>
+Cc: "linux-hwmon@vger.kernel.org" <linux-hwmon@vger.kernel.org>,
+ Jonas Rebmann <jre@pengutronix.de>, Ian Ray <ian.ray@gehealthcare.com>,
+ Sanman Pradhan <psanman@juniper.net>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>
+References: <20261218172425.1143791-1-sanman.pradhan@hpe.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ xsFNBE6H1WcBEACu6jIcw5kZ5dGeJ7E7B2uweQR/4FGxH10/H1O1+ApmcQ9i87XdZQiB9cpN
+ RYHA7RCEK2dh6dDccykQk3bC90xXMPg+O3R+C/SkwcnUak1UZaeK/SwQbq/t0tkMzYDRxfJ7
+ nyFiKxUehbNF3r9qlJgPqONwX5vJy4/GvDHdddSCxV41P/ejsZ8PykxyJs98UWhF54tGRWFl
+ 7i1xvaDB9lN5WTLRKSO7wICuLiSz5WZHXMkyF4d+/O5ll7yz/o/JxK5vO/sduYDIlFTvBZDh
+ gzaEtNf5tQjsjG4io8E0Yq0ViobLkS2RTNZT8ICq/Jmvl0SpbHRvYwa2DhNsK0YjHFQBB0FX
+ IdhdUEzNefcNcYvqigJpdICoP2e4yJSyflHFO4dr0OrdnGLe1Zi/8Xo/2+M1dSSEt196rXaC
+ kwu2KgIgmkRBb3cp2vIBBIIowU8W3qC1+w+RdMUrZxKGWJ3juwcgveJlzMpMZNyM1jobSXZ0
+ VHGMNJ3MwXlrEFPXaYJgibcg6brM6wGfX/LBvc/haWw4yO24lT5eitm4UBdIy9pKkKmHHh7s
+ jfZJkB5fWKVdoCv/omy6UyH6ykLOPFugl+hVL2Prf8xrXuZe1CMS7ID9Lc8FaL1ROIN/W8Vk
+ BIsJMaWOhks//7d92Uf3EArDlDShwR2+D+AMon8NULuLBHiEUQARAQABzTJHdWVudGVyIFJv
+ ZWNrIChMaW51eCBhY2NvdW50KSA8bGludXhAcm9lY2stdXMubmV0PsLBgQQTAQIAKwIbAwYL
+ CQgHAwIGFQgCCQoLBBYCAwECHgECF4ACGQEFAmgrMyQFCSbODQkACgkQyx8mb86fmYGcWRAA
+ oRwrk7V8fULqnGGpBIjp7pvR187Yzx+lhMGUHuM5H56TFEqeVwCMLWB2x1YRolYbY4MEFlQg
+ VUFcfeW0OknSr1s6wtrtQm0gdkolM8OcCL9ptTHOg1mmXa4YpW8QJiL0AVtbpE9BroeWGl9v
+ 2TGILPm9mVp+GmMQgkNeCS7Jonq5f5pDUGumAMguWzMFEg+Imt9wr2YA7aGen7KPSqJeQPpj
+ onPKhu7O/KJKkuC50ylxizHzmGx+IUSmOZxN950pZUFvVZH9CwhAAl+NYUtcF5ry/uSYG2U7
+ DCvpzqOryJRemKN63qt1bjF6cltsXwxjKOw6CvdjJYA3n6xCWLuJ6yk6CAy1Ukh545NhgBAs
+ rGGVkl6TUBi0ixL3EF3RWLa9IMDcHN32r7OBhw6vbul8HqyTFZWY2ksTvlTl+qG3zV6AJuzT
+ WdXmbcKN+TdhO5XlxVlbZoCm7ViBj1+PvIFQZCnLAhqSd/DJlhaq8fFXx1dCUPgQDcD+wo65
+ qulV/NijfU8bzFfEPgYP/3LP+BSAyFs33y/mdP8kbMxSCjnLEhimQMrSSo/To1Gxp5C97fw5
+ 3m1CaMILGKCmfI1B8iA8zd8ib7t1Rg0qCwcAnvsM36SkrID32GfFbv873bNskJCHAISK3Xkz
+ qo7IYZmjk/IJGbsiGzxUhvicwkgKE9r7a1rOwU0ETofVZwEQALlLbQeBDTDbwQYrj0gbx3bq
+ 7kpKABxN2MqeuqGr02DpS9883d/t7ontxasXoEz2GTioevvRmllJlPQERVxM8gQoNg22twF7
+ pB/zsrIjxkE9heE4wYfN1AyzT+AxgYN6f8hVQ7Nrc9XgZZe+8IkuW/Nf64KzNJXnSH4u6nJM
+ J2+Dt274YoFcXR1nG76Q259mKwzbCukKbd6piL+VsT/qBrLhZe9Ivbjq5WMdkQKnP7gYKCAi
+ pNVJC4enWfivZsYupMd9qn7Uv/oCZDYoBTdMSBUblaLMwlcjnPpOYK5rfHvC4opxl+P/Vzyz
+ 6WC2TLkPtKvYvXmdsI6rnEI4Uucg0Au/Ulg7aqqKhzGPIbVaL+U0Wk82nz6hz+WP2ggTrY1w
+ ZlPlRt8WM9w6WfLf2j+PuGklj37m+KvaOEfLsF1v464dSpy1tQVHhhp8LFTxh/6RWkRIR2uF
+ I4v3Xu/k5D0LhaZHpQ4C+xKsQxpTGuYh2tnRaRL14YMW1dlI3HfeB2gj7Yc8XdHh9vkpPyuT
+ nY/ZsFbnvBtiw7GchKKri2gDhRb2QNNDyBnQn5mRFw7CyuFclAksOdV/sdpQnYlYcRQWOUGY
+ HhQ5eqTRZjm9z+qQe/T0HQpmiPTqQcIaG/edgKVTUjITfA7AJMKLQHgp04Vylb+G6jocnQQX
+ JqvvP09whbqrABEBAAHCwWUEGAECAA8CGwwFAmgrMyQFCSbODQkACgkQyx8mb86fmYHlgg/9
+ H5JeDmB4jsreE9Bn621wZk7NMzxy9STxiVKSh8Mq4pb+IDu1RU2iLyetCY1TiJlcxnE362kj
+ njrfAdqyPteHM+LU59NtEbGwrfcXdQoh4XdMuPA5ADetPLma3YiRa3VsVkLwpnR7ilgwQw6u
+ dycEaOxQ7LUXCs0JaGVVP25Z2hMkHBwx6BlW6EZLNgzGI2rswSZ7SKcsBd1IRHVf0miwIFYy
+ j/UEfAFNW+tbtKPNn3xZTLs3quQN7GdYLh+J0XxITpBZaFOpwEKV+VS36pSLnNl0T5wm0E/y
+ scPJ0OVY7ly5Vm1nnoH4licaU5Y1nSkFR/j2douI5P7Cj687WuNMC6CcFd6j72kRfxklOqXw
+ zvy+2NEcXyziiLXp84130yxAKXfluax9sZhhrhKT6VrD45S6N3HxJpXQ/RY/EX35neH2/F7B
+ RgSloce2+zWfpELyS1qRkCUTt1tlGV2p+y2BPfXzrHn2vxvbhEn1QpQ6t+85FKN8YEhJEygJ
+ F0WaMvQMNrk9UAUziVcUkLU52NS9SXqpVg8vgrO0JKx97IXFPcNh0DWsSj/0Y8HO/RDkGXYn
+ FDMj7fZSPKyPQPmEHg+W/KzxSSfdgWIHF2QaQ0b2q1wOSec4Rti52ohmNSY+KNIW/zODhugJ
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <20261218172425.1143791-1-sanman.pradhan@hpe.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xecZE-00000001Nm8-3eff
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:34516
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 2
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfHOItfWPRSY/9HyYFYEklMpkACytOXxUqNNP0NvFud9iEUpuln2/AJiCvxR1nW3ruI/PSsxsiOs7FIDE8rLSxP+uzgCD4YqQiDb0xDXgUO09+flHMbPG
+ K58ygIm/pQitBW7m//HZQZeg3SzX7YbZPLVqFIufYq/djlVx8zc9nBtnh/oQyxlfGFGyd1pFWq23+64etFtYSJnt7FdMArvzSUMUaUQ0G4RBoh5A9YX2hkzc
 
-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+On 12/18/26 09:24, Pradhan, Sanman wrote:
+> From: Sanman Pradhan <psanman@juniper.net>
+> 
+> Commit eeca1114d1e2 ("hwmon: (ina2xx) Shift INA234 shunt and current
+> registers") changed shunt_div for INA234 from 400 to 25 and shifts the
+> shunt voltage and current registers right by four bits. With that,
+> current_lsb_uA, which is derived from shunt_div, is the LSB of the
+> 12-bit current value and 16 times larger than before. power_lsb_uW is
+> derived from current_lsb_uA, but power_lsb_factor was left at 32. As a
+> result, power1_input and power1_crit read 16 times too high, and a
+> value written to power1_crit programs an alert limit 16 times too low.
+> 
+> The power register is a 16-bit value and is not shifted. Per the INA234
+> datasheet (SBOS844D, section 7.1.2, equation 4) its LSB is
+> 2 x CURRENT_LSB, with CURRENT_LSB the LSB of the 12-bit current value.
+> 
+> With the example in table 7-4 of the datasheet (8 mOhm shunt,
+> calibration 2048, power register 7188), the driver currently reports
+> 1150 W instead of 71.88 W.
+> 
+> Set power_lsb_factor to 2 to fix both problems. Reading and writing
+> power1_crit both use power_lsb_uW, so no other change is needed. Shunt
+> voltage, bus voltage and current readings are not affected.
+> 
+> Fixes: eeca1114d1e2 ("hwmon: (ina2xx) Shift INA234 shunt and current registers")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Sanman Pradhan <psanman@juniper.net>
 
-With URB_NO_TRANSFER_DMA_MAP the controller uses urb->transfer_dma, so
-replacing urb->transfer_buffer with a bounce buffer changes nothing: the
-transfer still goes to the original buffer, and for IN the untouched
-bounce buffer is then copied over the received data.
+For my reference:
 
-This breaks the SHIELD Portable (Tegra114) gamepad: its 14-byte HID
-reports never change.
+Reviewed-by: Guenter Roeck <linux@roeck-us.net>
 
-Check the alignment of transfer_dma for these URBs and drop the flag
-while the bounce buffer is in place, so the core maps it. transfer_dma
-and the flag are restored afterwards. Pre-mapped URBs without a CPU
-address or with an sg table are left alone.
+I'll apply the patch after the upcoming commit window closes.
 
-Fixes: fc53d5279094 ("usb: chipidea: tegra: Support host mode")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
----
-Tested on the NVIDIA SHIELD Portable (Tegra114, roth) on v7.4-rc7:
-the built-in gamepad reports stick and button state again.
-
-I wrote v1. The v2 rework was written by the Claude AI assistant after
-the Sashiko review; I reviewed it and tested it on the device.
----
-Changes in v2:
-- Bounce unaligned pre-mapped URBs instead of skipping all of them
-- Fixes tag points at the commit that added the bounce code
-- New subject, was "Do not bounce pre-mapped URBs"
-- Link to v1: https://patch.msgid.link/20261218-chipidea-premapped-urb-v1-1-cfc615372085@gmail.com
----
- drivers/usb/chipidea/host.c | 22 ++++++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/usb/chipidea/host.c b/drivers/usb/chipidea/host.c
-index 3862aebccb23..8c50c486b0e0 100644
---- a/drivers/usb/chipidea/host.c
-+++ b/drivers/usb/chipidea/host.c
-@@ -32,6 +32,8 @@ struct ehci_ci_priv {
- 
- struct ci_hdrc_dma_aligned_buffer {
- 	void *original_buffer;
-+	dma_addr_t original_dma;
-+	unsigned int original_flags;
- 	u8 data[];
- };
- 
-@@ -397,6 +399,10 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
- 	temp = container_of(urb->transfer_buffer,
- 			    struct ci_hdrc_dma_aligned_buffer, data);
- 	urb->transfer_buffer = temp->original_buffer;
-+	if (temp->original_flags) {
-+		urb->transfer_dma = temp->original_dma;
-+		urb->transfer_flags |= temp->original_flags;
-+	}
- 
- 	if (copy_back && usb_urb_dir_in(urb)) {
- 		size_t length;
-@@ -415,11 +421,20 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
- static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
- {
- 	struct ci_hdrc_dma_aligned_buffer *temp;
-+	bool aligned;
- 
- 	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length == 0)
- 		return 0;
--	if (IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4)
--	    && IS_ALIGNED(urb->transfer_buffer_length, 4))
-+
-+	if (urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP) {
-+		if (!urb->transfer_buffer || urb->sgt)
-+			return 0;
-+		aligned = IS_ALIGNED(urb->transfer_dma, 4);
-+	} else {
-+		aligned = IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4);
-+	}
-+
-+	if (aligned && IS_ALIGNED(urb->transfer_buffer_length, 4))
- 		return 0;
- 
- 	temp = kmalloc(sizeof(*temp) + ALIGN(urb->transfer_buffer_length, 4), mem_flags);
-@@ -431,7 +446,10 @@ static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
- 		       urb->transfer_buffer_length);
- 
- 	temp->original_buffer = urb->transfer_buffer;
-+	temp->original_dma = urb->transfer_dma;
-+	temp->original_flags = urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP;
- 	urb->transfer_buffer = temp->data;
-+	urb->transfer_flags &= ~URB_NO_TRANSFER_DMA_MAP;
- 	urb->transfer_flags |= URB_ALIGNED_TEMP_BUFFER;
- 
- 	return 0;
-
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-chipidea-premapped-urb-b6cca303d2fc
-
-Best regards,
---  
-Azkali Manad <azkali.limited@gmail.com>
-
+Thanks,
+Guenter
 
