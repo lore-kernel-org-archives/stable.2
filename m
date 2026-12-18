@@ -1,91 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797589281;
-	b=ys6gyRjhJys+5qgGvE8iL0f8+jQ41dvc3YNvq8aSN9y3mM6Qx3sZAGmOSr3dldXpw2At
-	 wPYSQ/BXidO8JffWSiBUC3fPIx+5ENcCMmcbh44lIZwQVeI9DupAeuxDWiTrxwxD/ldiZ
-	 tmxj2qhjG8wYSXrI6AX7ip/996hItKmufaW4bv8hVVWOiFX9c9QZSqRKVkQ6xKIuazmOr
-	 cPfPOnJumI28KQDUS04Av//8z74tFYsfSsiENnUue/pncrlQAoMXyGjQjwlc3hsk/wvEE
-	 /LJcHaG4YpUilFJHz1hmzfwR9cm9KTXeTcGkRM6iIwcyke8eLGex3zl2hYCufDioOQw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797589281;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RJoEx5B3qKcAKfVkdjfFmHBWYnUwJz2OOU8+0XHPFGk=;
-	b=XcwIJhA0U9e52/ASG9soC51ByeMkdBZCItLKelzmdLq/9Qr+kbeeN/Ovd4nY2mCPl3Ll
-	 oOraaBaalbEfUs23oZqRB3hr9GoRxlQ0SSt6+oMzfjrkbxHpCjXHHtH9RXK8LoqbCWhax
-	 JqGwLaIcWxBUShjaoRhZshBKfo00k4gLwrwCkaqXX2q5H07qc9ljh9Vr9tFHg9PbtdXcK
-	 Vh3BkutWyvmXh20wVqyLopPoC2gBHMHNOX0qeN3dQ8r4SoYkp9sgp+dOn/jy57cNYmySH
-	 /HuoPwbhM3EJQq1aisDAAdxlz1RTGQ2HlxyA8FMTrqWsC6iNUyPDf3eAGkvi5xrt0cw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7gjyWMr;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53246606A332;
-	Fri, 18 Dec 2026 10:21:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7gjyWMr
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797589281;
-	b=sSArgtm+Mfc21MEWUilntB1MZOlFXsHi2PKuN6V49WnR4+5u3BcFOiY3x6N4UXKeH4r0
-	 97mSBUYuT5n+znqedW3DfRLYG2z1PFy+PU3AXRZMe/5HHuhBUxG6JP0Os6pdpPyeAvbgQ
-	 dY1yJLy6wkGBkGMq/T46xMJsuSLwnUI/dIskUyvNqOM5Jbar7tR3v5vkSr3KDXFpbz0f4
-	 mv6KhKJmakWNUjUNucXoSw30UE7RT53ZzTCYdEhuaEmERgLAmu/q73ryBwpqwbn1y3rSX
-	 dK/z1GJumPEf83WV3eOaLSoxH/k73ev/dFBGfI+mhhQ2ncJxnKiPerWF6r7vLpHsG2g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797589281;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
-	 In-Reply-To:References:X-Mailer:Content-Type:MIME-Version:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RJoEx5B3qKcAKfVkdjfFmHBWYnUwJz2OOU8+0XHPFGk=;
-	b=GGosC2bwn24Irw6ecNUkZNuF36aj2x2d9e4zF5jbPExLu70z3AvrlOJnJYK+825HptU9
-	 NWlVr7ecZnLnX6vqwpfiFtj65TC6LaG6oaGlgRbgDgBaqbpe/lNeoUn8DPLgqw3EsOorP
-	 ga7WfQzBpwLy8z8DFNkU9ySFVQaqdkH26fkkq14JT0UOaQpT9Yojny89YxBMYui0CBp+e
-	 6aW6/jOFg6k+CWjwmDOqZ94PvQd3XkpXyZLqJjjjTXAG/Tska3/t8vMnL62je0Ls9XjxF
-	 AUKn2sfjufXQp0Vj3ObX1+mTiTfneP1x4gNcMRG1qj6ohXR259Pp0H3BvTICXoL4dVQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797589292;
+	b=QABWR2XkRi5hMSULnOqDaDETnlEYun31+qiZc+JLq4Sz/hZJm53iUSHfrKejB/W2zXzS
+	 OSUvp0PS57IK022YvZz6FmzQqiEbx34BJKuVaqRBaXKIVT2m4zy3V/RyEKryIzTDGlx+Y
+	 2dVKx5/eCdtPEFSXJWZaMy0e+WENni5TFOSiAqCLK/jZ90nMVSh9CYMhoANHO8/bSe+CT
+	 WfSjZhTvrgs3kedllJG5b4iraCZJJyZ/1iFX9JMAK8j/ZHLvNpsigZRVq50uwlOAfY4Th
+	 AoVfWhIMTgXaHHiwAZsG4G+WlUgHnwk8ThLcjjIF82UOU32QXOXgwMFnpaqzF4UOiRQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589292;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=2YIrjghQLA/rbVExE03EqLL/pR45XPgromt/ZM/vDVc=;
+	b=PYpMN8LUw0XtmApZr5dtm1Nk4GlWdL/it3ruF4fXvSDB9Cd9HnFcLBsf/u6A8FD14Q4S
+	 CrbbVYU1grsWkFOFK5cb8LpZV/MrcZdmIGHmz6qqrqP86/bp4ItqDlLANW+TTkle7GZ3Z
+	 JjPwHMuZOMnD0cvau4xQsi4R1NxL1hDlBRIzs+7ePel2I0i7nHEfoBEedDSf2ivnrM5NI
+	 4EonInJuCKM+z9gqKh3dFQga/zBxluQ37U8g+vT7oxKsxsCMnzKqu9Nlk0XhDkZ0sJYAn
+	 b3913fmIJY41NkWTPZFWK5Fs7HgzzWAFYcWlU+XSOYV0eXmpoBrNb3UxJnBCie0eeqw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=t2HccLXz;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 37B2F1F000DB;
-	Fri, 18 Dec 2026 10:21:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797589281;
-	bh=RJoEx5B3qKcAKfVkdjfFmHBWYnUwJz2OOU8+0XHPFGk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=k7gjyWMrsXK66uKYty+wmhIase+JqpYECaIxnwy9Y73+lV7PvM3nAMN1IEy/cB3r7
-	 t3hunfd+1cJjA2hbvpcjxt8jFXMR7Q1iwuVcZfLRbXt6+WKrhYtigb9y7Vk02Ea4tS
-	 Vn5JY+8qRWHp40Pw6k0GkStwTs9Yf+/WITh2iNXeLLvMyVid5a6d5hmlnYAXgWlRl4
-	 r89MGw8Y2u7i820An/pPXvC2Rmk/+Wi1p/0CC/zclbfvZpdtFDyvKtvlXgcgFTIvz7
-	 8ygykbK24vrKyPc6xQDqY51bOqjbDQUUualN81gaSca06KXcd11+kLjwJ34+fScMJb
-	 xG7CEbLrr+oOg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B8F235521F;
-	Fri, 18 Dec 2026 10:21:19 +0000 (UTC)
-From: Jialin Yang via B4 Relay <devnull+zeshimengxin71453.gmail.com@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org
-Cc: Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, 
- Arnd Bergmann <arnd@arndb.de>, Jianping Li <jianping.li@oss.qualcomm.com>, 
- Jialin Yang <zeshimengxin71453@gmail.com>, stable@vger.kernel.org
-Subject: [PATCH v2 1/2] misc: fastrpc: allocate reserved DMA pool before
- SCM assign
-Date: Fri, 18 Dec 2026 18:21:19 +0800
-Message-Id: <20261218-fastrpc-reusable-cma-v2-1-e7a1a8d46eef@gmail.com>
-In-Reply-To: <20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com>
-References: <20261218-fastrpc-reusable-cma-v2-0-e7a1a8d46eef@gmail.com>
-X-Mailer: b4 0.16.0
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CE4606A33D
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 10:21:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71CE4606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=t2HccLXz
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c55ae474103so241161266b.3
+        for <stable@vger.kernel.org>; Fri, 18 Dec 2026 02:21:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797589291; x=1798194091; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=2YIrjghQLA/rbVExE03EqLL/pR45XPgromt/ZM/vDVc=;
+        b=t2HccLXzIi2jThMZMFSMeXRTzokY7GxbLXzCKGWpGxQbl+QmpmBpmU6c67f0kETbGS
+         MvfpDHGG/PUbo73AxkboJX3UR6Ga+p9l989RPe6YEEF0O4QM2tXH5mVY6t3fxmfi6h7P
+         t5JbcMDLtS/u9j0YrlIW1yj0iAVXSpb2ehoZ3OS0sdS/YurwmiTYmHxV08BkLiv4TMZS
+         ocYNtel5hQDww06M/PDyBCaFA8ayFMT4hErLyHxvQDBJJ5QLt3P03Lfq4geEGV/PFPM3
+         /c/u69ArC4He4gmyQ4MRCxv9G/aUJdfNKu8EFt36S5jtSouaw3MzFQ0VF/TZjPBBVX2e
+         GBJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797589291; x=1798194091;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=2YIrjghQLA/rbVExE03EqLL/pR45XPgromt/ZM/vDVc=;
+        b=nq+dQmnSRVVYatvTnjeye5LPZJKLhtsnRVkp+Mwxw9Nv6oH6Bv253FKs/9uLgjgVU0
+         3As73CfemtUjZTza/f5vaagkRH/Y83awoKpJ9KWy87OccU3LfN6NeD7wwqWSV5iPMWGg
+         y17bY0TpDA5uy+XkmrrDOCKCIHMNcawbxViKy/YOTtkraFt/z46x+3GuoUSpRe86y8u2
+         wStpNT7/b/H20VtQSwb8n5Jo/i8Qpf/dHkbtyRAae5wqEe1en+D0UCraQRcyx0H1Fzu5
+         qoTCN/Jiu9SgHQ9zsa9J+1BY0/Jd3HLEuFC/fC9qJxlfxd/sK7TrPBQhUqtfd8GBbM+O
+         N5eQ==
+X-Forwarded-Encrypted: i=1; AL+hErF+osWFg96GZlJmoMicS0DOZ8ExfE9VXP+jhlP8IFS+83eX0upwUyHjr4T0MS72R8TXA3a3cno=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGYhd4H8Kqn1dakMtr4k6MmfdkyFpiu1rCppkzTNrAwSTyFK/sr
+	3XQwVtAaykkB1AolWDAaA1dbjD0++0nu99TdNOc3qM6k9W+ou/Tt1dhsKICORIahlVI=
+X-Gm-Gg: AZFdTZcaQGW+2oW8jv7ylWa6563VkwxbGhuQ8FjLLQzRaoq0iKBYvqxDCbMTb8cwVRH
+	UKFwSrhT7SOubNlZVm0gTOnxY4wIZ+dw65v/lXjpKFsBiXWHoXWh2ft4Kbzl30Cp+5YZZr84zqC
+	09U+oyi2qK1gZ8Wye/WaKQLxzp2NDPmVjWTuCeQYY2rfab8rnccHMr8raXyvKeL09JMnvFP9ZQF
+	yC1z9nkLyKbNXnFZq2O+UmMM+VAbRc4i33EhY2FBEnZ+th0flAgTC8ZC7QS8HgXdMU/DwVThs8i
+	OZljz7kEmHQE5VnmcwaQ5COs6HZX8MOlIt054R76AuTf7wZ9ykC58ZV1Kmeig77gniukbqRtsE8
+	wVBeMapQKmyXPuTULztxdha9fIqfltkKyAT+fD7l/BIteNOQtkXf54SvEDYXemLC5ciO/PeOVzW
+	dTmS72rNupsXs8S8h2Jujg3+Kfnh2oERRLPzjidaYOMZnDaRAlxIFrXsQPjpx9d4Gz+CrXK4ImC
+	O/LNym4dES1L3GkbghnzHeRj5AQBaKG442EOeF/zbCscHfjYt5dZnb/LYk1KtfO+iDM/tRt8mvP
+	FSoViR0PHjN4MTWJExQv8BGupJvIz5xWmddC8ZNNnACX7veHvsizlA6KcoE7Ule4zT6SYDwGSbK
+	wd4tNJIO91v40iWRB52eCXBp5MRssjav1LVlrM56C
+X-Received: by 2002:a17:907:3c8f:b0:c56:77b4:8893 with SMTP id a640c23a62f3a-c56a35c455bmr343525366b.23.1797589290841;
+        Fri, 18 Dec 2026 02:21:30 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb4d93sm252592066b.48.2026.12.18.02.21.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 02:21:30 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Date: Fri, 18 Dec 2026 10:21:29 +0000
+Subject: [PATCH v3] phy: phy-google-usb: reset USB3 PHY before init
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -95,316 +91,129 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797589278; l=10126;
- i=zeshimengxin71453@gmail.com; s=20261218; h=from:subject:message-id;
- bh=Eh6rR5tD/Z9jhBfEWMzi42fxVGe9/75Pr1CE+zxba+8=;
- b=k4Uqvk6G4XzVTRf+gnqv7RMBGuCJG3RgBhq8OpaopFe2cypwvqnRs+q/bNZQ/DUctmWumVVH9
- d0+P81KPfjPCttCAco/FQTQwi8Qlb2NsruH1+rARFBFuGbR/VDyHrjr
-X-Developer-Key: i=zeshimengxin71453@gmail.com; a=ed25519;
- pk=xGA/zC6CKBm/ULj4hGbl9eLGeKlmdx5kfHaEtEOCjVI=
-X-Endpoint-Received: by B4 Relay for zeshimengxin71453@gmail.com/20261218
- with auth_id=1923
-X-Original-From: Jialin Yang <zeshimengxin71453@gmail.com>
-Reply-To: zeshimengxin71453@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261218-lga-usbphy-init-v3-1-62e0ba556116@linaro.org>
+X-B4-Tracking: v=1; b=H4sIACgJJWsC/3XNwQqDMAyA4VeRntdhoit2p73H2KFqqgGp0royE
+ d991csYbOT0B/JlFYE8UxDXbBWeIgceXYrilImmN64jyW1qgTkqANBy6Ix8hnrqF8mOZ2kUllW
+ hyFpUIl1Nniy/DvH+SN1zmEe/HA8i7Nv/VgSZpqWSclI1aLgN7Iwfz6PvxI5F/ACY/wAwAagvt
+ qp1Y6CgL2DbtjfVkHx18AAAAA==
+X-Change-ID: 20261119-lga-usbphy-init-a624836eff26
+To: Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Vinod Koul <vkoul@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, 
+ Philipp Zabel <p.zabel@pengutronix.de>, RD Babiera <rdbabiera@google.com>, 
+ Neill Kapron <nkapron@google.com>
+Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-phy@lists.infradead.org, stable@vger.kernel.org, 
+ Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+X-Mailer: b4 0.15.2
 
-From: Jialin Yang <zeshimengxin71453@gmail.com>
+google_usb3_phy_init() assumes that the PHY is in reset and that the
+Type-C Assist (TCA) block is in its power-on state. Neither is the
+case when the driver probes for the first time on Pixel 10, where the
+boot loader has used USB before: the PHY is out of reset and
+operational (lane0 phystatus is low right away, whereas it takes about
+12ms for a PHY that really was in reset), and the TCA has been
+switched to USB already (TCA_TCPC reads 0x1).
 
-Since commit 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved
-memory for Audio PD in probe"), fastrpc assigns the reserved-memory
-region to the DSP at probe time without allocating it from the device's
-DMA pool.  For a reusable shared-dma-pool region, the pages remain free
-in the buddy allocator as MIGRATE_CMA while ownership has already been
-transferred to the DSP.  The HLOS can then allocate, migrate or map
-those pages through CMA, dma-heap or page migration and touch
-XPU-protected memory, which hangs the CPU.
+When the PHY is initialised in that state, the soft reset of the DWC3
+controller hangs in about one out of four boots on blazer (Pixel 10
+Pro, 12 of 50 boots), with DCTL.CSFTRST still set seconds later:
 
-If the region is backed by a DMA pool, allocate the entire region with
-dma_alloc_attrs(..., DMA_ATTR_NO_KERNEL_MAPPING) before calling
-qcom_scm_assign_mem(), and verify that the returned DMA address matches
-the reserved-memory range.  Cache the region and its DMA cookie only
-after the SCM assignment succeeds, and free them on probe errors and on
-remove after returning the region to the HLOS.
+    dwc3-google c400000.usb: DWC3 controller soft reset failed.
+    dwc3-google c400000.usb: error -ETIMEDOUT: failed to initialize core
 
-The probe derives whether the region is backed by a DMA pool from the
-return value of devm_of_reserved_mem_device_init(), avoiding #ifdefs on
-conditionally compiled struct device fields: plain no-map regions or
-kernels without the DMA pool allocators fail initialization and keep the
-previous handling.  Set the DMA mask and initialize the channel lock
-before the reserved-memory init so a coherent pool is validated against
-the real mask and the release path can use the lock.  Keep the
-devres-managed reserved-memory lifetime instead of calling
-of_reserved_mem_device_release() manually.
+In addition, google_usb3_phy_power_on() waits for the TCA to report
+that the transition to 'no connection' has completed. The TCA starts
+that transition by itself after a power-on reset (TCA_TCPC resets to a
+request for it). Without a power-on reset there is no such transition,
+and the wait only succeeds as long as the event is still pending from
+earlier. Just asserting the PHY resets before initialising the PHY is
+therefore not enough: the event was gone in 8 of 32 boots then, and
+powering on the PHY failed with "PoR->NC transition timeout".
 
-Fixes: 9e47ad9c562e ("misc: fastrpc: Allocate entire reserved memory for Audio PD in probe")
+So, before initialising the PHY:
+* assert its resets and drop the reference clock request, which is the
+  state google_usb3_phy_exit() leaves the PHY in
+* clear the TCA's events and request the transition to 'no
+  connection', so that google_usb3_phy_power_on() waits for a
+  transition that this initialisation has caused
+
+The resets are kept asserted for 1ms. That is the duration that has
+been tested, not a documented requirement.
+
+With this, USB came up in 20 of 20 boots on blazer, and in 25 of 25
+re-probes of the controller (unbind and bind of dwc3-google).
+
+Fixes: 8c2b331e6327 ("phy: Add USB3 PHY support to Google Tensor SoC USB PHY driver")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jialin Yang <zeshimengxin71453@gmail.com>
+Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+Reviewed-by: RD Babiera <rdbabiera@google.com>
+Tested-by: RD Babiera <rdbabiera@google.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
+Changes in v3:
+- add Cc: stable@vger.kernel.org because it will likely miss v7.4
+- no code changes
+- Link to v2: https://lore.kernel.org/r/20261209-lga-usbphy-init-v2-1-295f8b9ca13e@linaro.org
+
 Changes in v2:
-- Removed the new bool and all #ifdef guards; added only
-  remote_heap_cookie after remote_heap_size.
-- Derive has_dma_pool from devm_of_reserved_mem_device_init(), cache the
-  region only after qcom_scm_assign_mem() succeeds, and free the cookie
-  if SCM assignment fails.
-- Kept the Fixes tag on a single unbroken line; v1:
-  https://lore.kernel.org/r/CAJ5MVFLC4jO_y3jLg2GEfLiUfBrrajr1hdxc_zKnzdx+v8UNPA@mail.gmail.com/
+- rebase onto next-20261208
+- collect tags
+- Link to v1: https://lore.kernel.org/r/20261119-lga-usbphy-init-v1-1-1de4e0e6b191@linaro.org
+---
+ drivers/phy/phy-google-usb.c | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
- drivers/misc/fastrpc.c | 164 +++++++++++++++++++++++++++++++----------
- 1 file changed, 126 insertions(+), 38 deletions(-)
-
-diff --git a/drivers/misc/fastrpc.c b/drivers/misc/fastrpc.c
-index ca5af64..65ab9b8 100644
---- a/drivers/misc/fastrpc.c
-+++ b/drivers/misc/fastrpc.c
-@@ -324,6 +324,7 @@ struct fastrpc_channel_ctx {
- 	/* Audio PD reserved remote heap region */
- 	phys_addr_t remote_heap_addr;
- 	u64 remote_heap_size;
-+	void *remote_heap_cookie;
- 	u32 dsp_attributes[FASTRPC_MAX_DSP_ATTRIBUTES];
- 	struct fastrpc_device *secure_fdevice;
- 	struct fastrpc_device *fdevice;
-@@ -2625,11 +2626,63 @@ static const struct of_device_id fastrpc_poll_supported_machines[] __maybe_unuse
- 	{},
- };
- 
-+static void fastrpc_release_reserved_mem(struct fastrpc_channel_ctx *cctx,
-+					 struct device *rdev)
-+{
-+	unsigned long flags;
-+	void *cookie;
-+	phys_addr_t addr;
-+	u64 size;
-+
-+	spin_lock_irqsave(&cctx->lock, flags);
-+	addr = cctx->remote_heap_addr;
-+	size = cctx->remote_heap_size;
-+	cookie = cctx->remote_heap_cookie;
-+	cctx->remote_heap_addr = 0;
-+	cctx->remote_heap_size = 0;
-+	cctx->remote_heap_cookie = NULL;
-+	spin_unlock_irqrestore(&cctx->lock, flags);
-+
-+	if (!size)
-+		return;
-+
-+	if (cctx->vmcount) {
-+		u64 src_perms = 0;
-+		struct qcom_scm_vmperm dst_perms;
-+		int err, i;
-+
-+		for (i = 0; i < cctx->vmcount; i++)
-+			src_perms |= BIT(cctx->vmperms[i].vmid);
-+
-+		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
-+		dst_perms.perm = QCOM_SCM_PERM_RWX;
-+
-+		err = qcom_scm_assign_mem(addr, size, &src_perms,
-+					  &dst_perms, 1);
-+		if (err) {
-+			/*
-+			 * Leave the allocation unreleased: returning pages the
-+			 * DSP still owns to the buddy allocator can hang the CPU.
-+			 */
-+			dev_err(rdev,
-+				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
-+				&addr, size, err);
-+			return;
-+		}
-+	}
-+
-+	if (cookie)
-+		dma_free_attrs(rdev, size, cookie, addr,
-+			       DMA_ATTR_NO_KERNEL_MAPPING);
-+}
-+
- static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
--				     struct device *rdev, u32 domain_id)
-+				     struct device *rdev, u32 domain_id,
-+				     bool has_dma_pool)
- {
- 	struct resource res;
- 	u64 src_perms;
-+	void *cookie = NULL;
- 	int err;
- 
- 	/* Only SDSP and ADSP domains use a reserved remote heap region */
-@@ -2647,21 +2700,58 @@ static int fastrpc_init_reserved_mem(struct fastrpc_channel_ctx *cctx,
+diff --git a/drivers/phy/phy-google-usb.c b/drivers/phy/phy-google-usb.c
+index 2acdb2b0e534..4d70b2f1cfe3 100644
+--- a/drivers/phy/phy-google-usb.c
++++ b/drivers/phy/phy-google-usb.c
+@@ -8,6 +8,7 @@
+ #include <linux/bitfield.h>
+ #include <linux/cleanup.h>
+ #include <linux/clk.h>
++#include <linux/delay.h>
+ #include <linux/io.h>
+ #include <linux/iopoll.h>
+ #include <linux/kernel.h>
+@@ -366,6 +367,25 @@ static int google_usb3_phy_init(struct phy *_phy)
+ 		return 0;
  	}
  
- 	/*
--	 * Audio PD (ADSP) is a static PD: cache the region so its lifetime
--	 * is tied to the rpmsg channel instead of being controlled by
--	 * userspace.
-+	 * If the region is backed by a DMA pool, allocate it before assigning
-+	 * it to remote processors. Reusable CMA pages are still in the buddy
-+	 * allocator as MIGRATE_CMA until allocated, so assigning them to
-+	 * another VMID while they remain allocatable lets the HLOS touch
-+	 * memory owned by the DSP and hangs the CPU.
- 	 */
--	if (domain_id == ADSP_DOMAIN_ID) {
--		cctx->remote_heap_addr = res.start;
--		cctx->remote_heap_size = resource_size(&res);
-+	if (has_dma_pool) {
-+		dma_addr_t dma_addr;
-+
-+		cookie = dma_alloc_attrs(rdev, resource_size(&res), &dma_addr,
-+					 GFP_KERNEL,
-+					 DMA_ATTR_NO_KERNEL_MAPPING);
-+		if (!cookie) {
-+			dev_err(rdev, "failed to allocate reserved heap %pR\n",
-+				&res);
-+			return -ENOMEM;
-+		}
-+
-+		if (dma_addr != res.start) {
-+			dev_err(rdev,
-+				"reserved heap allocated at %pad, expected %pa\n",
-+				&dma_addr, &res.start);
-+			dma_free_attrs(rdev, resource_size(&res), cookie,
-+				       dma_addr, DMA_ATTR_NO_KERNEL_MAPPING);
-+			return -ENOMEM;
-+		}
- 	}
- 
--	if (!cctx->vmcount)
--		return 0;
-+	if (cctx->vmcount) {
-+		src_perms = BIT(QCOM_SCM_VMID_HLOS);
-+		err = qcom_scm_assign_mem(res.start, resource_size(&res),
-+					  &src_perms, cctx->vmperms,
-+					  cctx->vmcount);
-+		if (err) {
-+			if (cookie)
-+				dma_free_attrs(rdev, resource_size(&res),
-+					       cookie, res.start,
-+					       DMA_ATTR_NO_KERNEL_MAPPING);
-+			return err;
-+		}
-+	}
++	/*
++	 * The PHY might be running already, e.g. because the boot loader has
++	 * used USB. Start from the state google_usb3_phy_exit() leaves it in.
++	 */
++	ret = reset_control_bulk_assert(inst->num_rsts, inst->rsts);
++	if (ret)
++		return ret;
++	set_pmgt_ref_clk_req_n(gphy, false);
++	usleep_range(1000, 2000);
 +
 +	/*
-+	 * Cache the region so its lifetime is tied to the rpmsg channel
-+	 * instead of being controlled by userspace. Both ADSP and SDSP
-+	 * regions are cached for teardown.
++	 * Request the transition to 'no connection' the TCA does by itself
++	 * after a power-on reset, and clear the events of what happened
++	 * before: google_usb3_phy_power_on() waits for it to complete.
 +	 */
-+	cctx->remote_heap_addr = res.start;
-+	cctx->remote_heap_size = resource_size(&res);
-+	cctx->remote_heap_cookie = cookie;
- 
--	src_perms = BIT(QCOM_SCM_VMID_HLOS);
--	return qcom_scm_assign_mem(res.start, resource_size(&res), &src_perms,
--				  cctx->vmperms, cctx->vmcount);
-+	return 0;
- }
- 
- static void fastrpc_notify_users(struct fastrpc_user *user)
-@@ -2693,6 +2783,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	int i, err, domain_id = -1, vmcount;
- 	const char *domain;
- 	bool secure_dsp;
-+	bool has_dma_pool;
- 	unsigned int vmids[FASTRPC_MAX_VMIDS];
- 	const struct fastrpc_soc_data *soc_data;
- 	struct fastrpc_user *user;
-@@ -2713,9 +2804,6 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 		return -EINVAL;
- 	}
- 
--	if (devm_of_reserved_mem_device_init(rdev))
--		dev_dbg(rdev, "no reserved DMA memory for FASTRPC\n");
--
- 	vmcount = of_property_read_variable_u32_array(rdev->of_node,
- 				"qcom,vmids", &vmids[0], 0, FASTRPC_MAX_VMIDS);
- 	if (vmcount < 0)
-@@ -2727,6 +2815,22 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	if (!data)
- 		return -ENOMEM;
- 
-+	rdev->dma_mask = &data->dma_mask;
-+	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
-+	spin_lock_init(&data->lock);
++	reg = readl(gphy->usb3_tca_base + TCA_INTR_STS_OFFSET);
++	writel(reg, gphy->usb3_tca_base + TCA_INTR_STS_OFFSET);
++	writel(TCA_TCPC_VALID, gphy->usb3_tca_base + TCA_TCPC_OFFSET);
 +
-+	err = devm_of_reserved_mem_device_init(rdev);
-+	if (err)
-+		dev_dbg(rdev, "no reserved DMA memory for FASTRPC\n");
-+
-+	/*
-+	 * A successful init means the region has usable reserved-memory
-+	 * DMA pool ops; no-map or unsupported regions fail with an error.
-+	 * A disabled memory-region is rejected later when looking up the
-+	 * resource.
-+	 */
-+	has_dma_pool = !err;
-+
- 	if (vmcount) {
- 		data->vmcount = vmcount;
- 		for (i = 0; i < data->vmcount; i++) {
-@@ -2735,7 +2839,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 		}
- 	}
- 
--	err = fastrpc_init_reserved_mem(data, rdev, domain_id);
-+	err = fastrpc_init_reserved_mem(data, rdev, domain_id, has_dma_pool);
- 	if (err)
- 		goto err_free_data;
- 
-@@ -2748,10 +2852,7 @@ static int fastrpc_rpmsg_probe(struct rpmsg_device *rpdev)
- 	kref_init(&data->refcount);
- 	atomic_set(&data->ctx_seq, 0);
- 
--	rdev->dma_mask = &data->dma_mask;
--	dma_set_mask_and_coherent(rdev, DMA_BIT_MASK(32));
- 	INIT_LIST_HEAD(&data->users);
--	spin_lock_init(&data->lock);
- 	idr_init(&data->ctx_idr);
- 	data->domain_id = domain_id;
- 	data->rpdev = rpdev;
-@@ -2809,10 +2910,15 @@ err_depopulate:
- 	spin_unlock_irqrestore(&data->lock, flags);
- 
- 	of_platform_depopulate(rdev);
-+	fastrpc_release_reserved_mem(data, rdev);
-+	rdev->dma_mask = NULL;
- 	fastrpc_channel_ctx_put(data);
- 	return err;
- 
- err_free_data:
-+	fastrpc_release_reserved_mem(data, rdev);
-+	rdev->dma_mask = NULL;
-+	dev_set_drvdata(&rpdev->dev, NULL);
- 	kfree(data);
- 	return err;
- }
-@@ -2836,25 +2942,7 @@ static void fastrpc_rpmsg_remove(struct rpmsg_device *rpdev)
- 		fastrpc_notify_users(user);
- 	spin_unlock_irqrestore(&cctx->lock, flags);
- 
--	if (cctx->remote_heap_size && cctx->vmcount) {
--		u64 src_perms = 0;
--		int err, i;
--		struct qcom_scm_vmperm dst_perms;
--
--		for (i = 0; i < cctx->vmcount; i++)
--			src_perms |= BIT(cctx->vmperms[i].vmid);
--
--		dst_perms.vmid = QCOM_SCM_VMID_HLOS;
--		dst_perms.perm = QCOM_SCM_PERM_RWX;
--
--		err = qcom_scm_assign_mem(cctx->remote_heap_addr,
--					  cctx->remote_heap_size, &src_perms,
--					  &dst_perms, 1);
--		if (err)
--			dev_err(&rpdev->dev,
--				"Failed to assign memory back to HLOS: addr %pa size %#llx err %d\n",
--				&cctx->remote_heap_addr, cctx->remote_heap_size, err);
--	}
-+	fastrpc_release_reserved_mem(cctx, &rpdev->dev);
- 
- 	of_platform_depopulate(&rpdev->dev);
- 
--- 
-2.56.1
+ 	reg = readl(gphy->usb3_tca_base + TCA_CTRLSYNCMODE_CFG1_OFFSET);
+ 	reg &= ~TCA_CTRLSYNCMODE_CFG1_XA_TIMEOUT_VAL;
+ 	reg |= FIELD_PREP(TCA_CTRLSYNCMODE_CFG1_XA_TIMEOUT_VAL,
 
+---
+base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+change-id: 20261119-lga-usbphy-init-a624836eff26
 
+Best regards,
+--  
+André Draszik <andre.draszik@linaro.org>
 
