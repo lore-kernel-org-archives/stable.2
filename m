@@ -1,49 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797596352;
-	b=z8nmTQUlsTbFwqD7F/vDdlya8/ZmJm8pba8whiaL+zQjDGyDUTnHMtr4WBJ+zvOx1uPS
-	 nrSirOgGQkblqWj9TknmnIVazrHIlvSkh+irFncX4I5jlvGGeqd4ZOCvVkb5eWM5wsSgy
-	 6oTQe4Gm+tqkZBfqvHQ+dRus8Fz8Od7XtcGnzCgQOIym5L5BZ4dZKtLcL1GSQ+8QMjTvd
-	 7EQymL52zO3D+h06bGBUJ4+PT6lUOJxew4KMOCvZYgXqpueYvSbr9FGJ7WdyiS7H73RFO
-	 GWgVenCknfOjNzIM60cXoql7+NKjFa/EkaiBdrNGNpGoLE3n/b/m7ycabxWfQB7740A==
+	t=1797596389;
+	b=sdDpf9sGgm6MhR7xUZDFAJuDWlmkiUtIeutly5CCz++3KDB93fPAneJpI5eEmTQ4wg+c
+	 SFMxbtaQyN2KwsRAHUKCX6WzNUZyvwo24m+7esDWyo3FrCY7Z6o+xTENaND+4ijRZTVtX
+	 tTR9I2M6bBT6OlXikrXLabEOjJ1K7GYausaewXKYqLHKgcrgrFPT7lv9+s1zf2IaV5wQa
+	 UZbwNk1S7SyYNsbPDm880W8aQ/XwPXw3Qco2UjuFfHvzCslX4AMVNv2oSaOsta8/7hJ8Z
+	 J2V1M71vx7z108USvUzPcxWF1kj4lPgSzSWuMG1j7qfGTFCpNmiCbvp+wWpMqsZ1vOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797596352;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=86XXmwzIueokZU3TATxxxxPsxqRogGjPvm19AG4wjIw=;
-	b=x830UTZ8oy7mhplf/0ug2bXXA1lm/JKmLJWQpLJFhMWZwb9az/XRfYKgVLpdk9u4UyPj
-	 QSOgjCOwZunVjxYqkK3d0/6QJ+xW3qRrTRhRInK0PtlbpUh2HrYRS1KrtOdPZpcSms9hB
-	 HzmNvqv5dGP8acfOr3KMEyz2Uqi2dgKj2m2nWVhenlFxRvBYPE07Z7uSW5es2pe8XXrGW
-	 xNYen9pgr2iTHZ7OHRcgUL7jNPSmp24KS6k9W2a7lmtZtNsZyRQd6nJDEClC/25wU2fxM
-	 aFliaGxn608BN1uH6JBowVH6SHWxMHVBrrkPQ4m/FbkRMvZpLYQlaiJ0HQ8zR28s0DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596389;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=6YvxqqpwEfUU5ExbAv6wpOG1l97WKgzlbMGLkDzgAAQ=;
+	b=uPNe7NJdGl11QrZfQR8/H1WbpAkaomA1StDTFLk0TX53WhEOjbWakdMPYpKTXtFvtvct
+	 UrMEhEysBeCIcWXtCemMRSg+stY3O7xrJEc76uwVou/CrDKekDqoJaZAJqBGJ+lfIe13F
+	 74k8trA89SSJLORvXCvA0A8IZe/AuO4PHFvpyKrLb53mCf3W5EgoTXz/HAy0G50xOZ30r
+	 JRIHWLJjvKMz/5etLejxm6bhYkPtgBcRWX/c4jPantgs8XgAM1HAtNWmpSNcu/ef3N9rL
+	 2ZBGfBNsf2spFelKS8QSSN9eqSWzagvhYqQn+UXE/Vzxo4r9YONVBYzAFeM2l02robg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0KmhAZ4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mJ5aiakm;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 421F6606A32D;
-	Fri, 18 Dec 2026 12:19:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE09D606A689
+	for <stable@vger.kernel.org>; Fri, 18 Dec 2026 12:19:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE09D606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0KmhAZ4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 478011F000D9;
-	Fri, 18 Dec 2026 12:19:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797596351;
-	bh=86XXmwzIueokZU3TATxxxxPsxqRogGjPvm19AG4wjIw=;
-	h=From:Date:Subject:To:Cc;
-	b=M0KmhAZ4q2C3oTMzRyM8clOSbkYCzq01JKzb38eFrlqAU73DnuvPYjW5GV6bRMh7l
-	 VA1Zs7T8DCSkhkQd2DSxso+uWOK4ksMDweXTD0SF6ubQgM335laCc5uTtEI1Dj7JoC
-	 lWg7wH87xCk3gAiRf/RL2Iq1+BOmLJdMwHSCyKB9MMc54iFSlRQ7NojExgs3F9XS7G
-	 zdxqRwXoogqsc4yxMHBpQONfha2ANyO8GEEknwl7pAArEtVVx6ToLlRLdRQ/RhD5a3
-	 lHmTEkI0VOWqYtAFZbnYEa3a3MVKMju3pn85pMu0+4MbDkYzWA7rGUjyr8Mz3h14RI
-	 1KMk2xTorIC3w==
-From: Joshua Crofts <crofts@kernel.org>
-Date: Fri, 18 Dec 2026 13:18:56 +0100
-Subject: [PATCH] usb: gadget: u_audio: fix use-after-free and leaks in
- stream start path
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mJ5aiakm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797596388; x=1829132388;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=XIrDVQiJd88LtsffVK9yIEr2399Z/4Ieo86JTSitg8o=;
+  b=mJ5aiakmHe0d1KMp3/4L8BGx5VTnYjd0CS65kJzPS210hai7F4PxpY1p
+   /nLo9MuSDwGvRUTod0LGY8E1qRGmNzLMMYU/N7hRsPnCY3hZ1Y38+zOV+
+   igr4ETNaJmuK10kGMm7qAIDMOxT686aWNrtxTlpeGKdmobTcDw87OkmRB
+   gMUXG9x+bHTNSvx9N3bFM/iqEGTyyPHcWlZtu11oHPcGhLcq4w4gAUUIC
+   d+/e9Z8WJnEkGRIY+txWS1u7SPJ7PmUHYXIawOloLbwXgUVMpSW/auLSB
+   r6F2Ywrs1JvvsA+dMYOp/lHDEWzd4f3ZMfMoBuEl5C6FMP8zFnE08KnGF
+   A==;
+X-CSE-ConnectionGUID: F7zGrXQ+SWaDi520O4Y5xQ==
+X-CSE-MsgGUID: mNTkb2VqSDC4LrCDlsvx+g==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="1512549"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="1512549"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:19:47 -0800
+X-CSE-ConnectionGUID: izjbyxQqRl+2Fi0HHy85PA==
+X-CSE-MsgGUID: Y8vLkmjXTYiW/gqroX3vxg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="19961189"
+Received: from display-adls.igk.intel.com ([10.211.131.198])
+  by fmviesa013.fm.intel.com with ESMTP; 18 Dec 2026 04:19:45 -0800
+From: Mika Kahola <mika.kahola@intel.com>
+To: intel-gfx@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org
+Cc: Mika Kahola <mika.kahola@intel.com>,
+	stable@vger.kernel.org,
+	Jani Nikula <jani.nikula@intel.com>
+Subject: [PATCH v2] drm/i915/dsi: Allow 5 ms for link readiness
+Date: Fri, 18 Dec 2026 12:19:43 +0000
+Message-ID: <20261218121943.3767135-1-mika.kahola@intel.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: stable@vger.kernel.org
 List-Id: <stable.vger.kernel.org>
 List-Post: <mailto:stable@vger.kernel.org>
@@ -53,190 +79,33 @@ List-Unsubscribe: <mailto:stable+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:stable+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-usb-gadget-audio-fix-v1-1-dbb900f597ab@kernel.org>
-X-B4-Tracking: v=1; b=H4sIAK8kJWsC/yXMwQqDMBCE4VeRPXfBpCLiq5QeYnZM14OWrCkF8
- d2btsdvYP6DDFlhNDYHZbzUdFsr3KWh+AhrAqtUk29977wbuNjEKUjCzqGIbjzrm6WD7+ZrRC+
- R6vWZUedf9nb/28q0IO7fFp3nBzP/kU94AAAA
-X-Change-ID: 20261218-usb-gadget-audio-fix-d4e24f3ce6dc
-To: Neill Kapron <nkapron@google.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Ruslan Bilovol <ruslan.bilovol@gmail.com>, 
- Felipe Balbi <felipe.balbi@linux.intel.com>, 
- Jerome Brunet <jbrunet@baylibre.com>
-Cc: linux-usb@vger.kernel.org, stable@vger.kernel.org, 
- Joshua Crofts <crofts@kernel.org>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797596350; l=5355;
- i=crofts@kernel.org; s=20260422; h=from:subject:message-id;
- bh=gbcdRBuViKExmw1FnmoqfE6u6GVr6X1AG0EspsaA7eE=;
- b=7vxKmNfv+x+8RyAGUAqwUuQNLivf2bYClHbMoaKisuli1N0/4Z71ya4nMVG4hZ1G+1HXqQsgv
- Nj8vAQ/Bqt7ApYeNGcSMsU8mrDdJlT2CT92Xec2t3V8BeTEoJt2ZvMJ
-X-Developer-Key: i=crofts@kernel.org; a=ed25519;
- pk=Xd+UVoRPiiI0K3LHQ2XIcXmO0jvVuFTv9eTx3lgBphI=
+Content-Transfer-Encoding: 8bit
 
-u_audio_start_capture() and u_audio_start_playback() can be entered
-while the stream endpoint is already enabled, either when the USB host
-sends SET_INTERFACE(alt=1) twice in a row without an intervening alt=0,
-or after a prior allocation failure left the endpoint enabled and its
-requests queued.
+Some DSI panels take longer than 2.5 ms to assert LINK_READY.
+Increase the wait timeout to 5 ms to accommodate them.
 
-Because usb_ep_enable() returns 0 immediately when the endpoint is
-already enabled, the request loop re-queues requests that are already on
-the UDC's request queue, corrupting the request list (and overwriting
-prm->req_fback, leaking the previously allocated feedback request).
-On the subsequent SET_INTERFACE(alt=0), disabling the endpoint hits a
-slab-use-after-free and RCU stall:
+v2: Add stable@vger.kernel.org (Jani)
 
-BUG: KASAN: slab-use-after-free in vep_disable+0x28b/0x2d0
-Read of size 8 at addr ffff888010f31b68
-Call Trace:
- vep_disable+0x28b/0x2d0
- usb_ep_disable+0x8e/0x1e0
- u_audio_stop_capture+0x400/0x690
- afunc_set_alt+0x281/0x330
- composite_setup+0x1236/0x7e60
-
-In addition, both stream start paths have incomplete error handling:
-- prm->ep_enabled is set before usb_ep_enable() succeeds.
-- Allocation failures in usb_ep_alloc_request() return -ENOMEM without
-  freeing previously allocated requests or disabling the endpoint.
-- Feedback request/buffer allocation failures in u_audio_start_capture()
-  return -ENOMEM without cleaning up the feedback or capture endpoints.
-
-Fix this by stopping the active stream first if prm->ep_enabled is
-already set, setting prm->ep_enabled only after usb_ep_enable()
-succeeds, and unwinding the feedback and data endpoints on all
-allocation failures.
-
-Fixes: eb9fecb9e69b ("usb: gadget: f_uac2: split out audio core")
-Fixes: 24f779dac8f3 ("usb: gadget: f_uac2/u_audio: add feedback endpoint support")
 Cc: stable@vger.kernel.org
-Signed-off-by: Joshua Crofts <crofts@kernel.org>
+Signed-off-by: Mika Kahola <mika.kahola@intel.com>
+Acked-by: Jani Nikula <jani.nikula@intel.com>
 ---
-Verified on x86_64 with usbip-vudc, vhci-hcd, KASAN, kmemleak and
-failslab: both duplicate SET_INTERFACE(alt=1) -> alt=0 (with
-req_number=1) and injected feedback buffer allocation failures now
-complete cleanly without KASAN reports, RCU stalls, or memory leaks.
----
- drivers/usb/gadget/function/u_audio.c | 36 ++++++++++++++++++++++++++---------
- 1 file changed, 27 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/i915/display/icl_dsi.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/usb/gadget/function/u_audio.c b/drivers/usb/gadget/function/u_audio.c
-index 83019d359c8d..d01d843376f8 100644
---- a/drivers/usb/gadget/function/u_audio.c
-+++ b/drivers/usb/gadget/function/u_audio.c
-@@ -602,6 +602,9 @@ int u_audio_start_capture(struct g_audio *audio_dev)
- 	int req_len, i, ret;
+diff --git a/drivers/gpu/drm/i915/display/icl_dsi.c b/drivers/gpu/drm/i915/display/icl_dsi.c
+index ea0cdb7822f39..921939ffa7ea8 100644
+--- a/drivers/gpu/drm/i915/display/icl_dsi.c
++++ b/drivers/gpu/drm/i915/display/icl_dsi.c
+@@ -864,7 +864,7 @@ gen11_dsi_configure_transcoder(struct intel_encoder *encoder,
  
- 	prm = &uac->c_prm;
-+	if (prm->ep_enabled)
-+		u_audio_stop_capture(audio_dev);
-+
- 	dev_dbg(dev, "start capture with rate %d\n", prm->srate);
- 	ep = audio_dev->out_ep;
- 	ret = config_ep_by_speed(gadget, &audio_dev->func, ep);
-@@ -612,18 +615,21 @@ int u_audio_start_capture(struct g_audio *audio_dev)
- 
- 	req_len = ep->maxpacket;
- 
--	prm->ep_enabled = true;
- 	ret = usb_ep_enable(ep);
- 	if (ret < 0) {
- 		dev_err(dev, "usb_ep_enable failed for out_ep (%d)\n", ret);
- 		return ret;
+ 		ret = intel_de_wait_for_set_us(display,
+ 					       DSI_TRANS_FUNC_CONF(dsi_trans),
+-					       LINK_READY, 2500);
++					       LINK_READY, 5000);
+ 		if (ret)
+ 			drm_err(display->drm, "DSI link not ready\n");
  	}
- 
-+	prm->ep_enabled = true;
-+
- 	for (i = 0; i < params->req_number; i++) {
- 		if (!prm->reqs[i]) {
- 			req = usb_ep_alloc_request(ep, GFP_ATOMIC);
--			if (req == NULL)
--				return -ENOMEM;
-+			if (!req) {
-+				ret = -ENOMEM;
-+				goto err_out_ep;
-+			}
- 
- 			prm->reqs[i] = req;
- 
-@@ -660,8 +666,10 @@ int u_audio_start_capture(struct g_audio *audio_dev)
- 	req_len = ep_fback->maxpacket;
- 
- 	req_fback = usb_ep_alloc_request(ep_fback, GFP_ATOMIC);
--	if (req_fback == NULL)
--		return -ENOMEM;
-+	if (!req_fback) {
-+		ret = -ENOMEM;
-+		goto err_fback_ep;
-+	}
- 
- 	prm->req_fback = req_fback;
- 	req_fback->zero = 0;
-@@ -670,8 +678,10 @@ int u_audio_start_capture(struct g_audio *audio_dev)
- 	req_fback->complete = u_audio_iso_fback_complete;
- 
- 	req_fback->buf = kzalloc(req_len, GFP_ATOMIC);
--	if (!req_fback->buf)
--		return -ENOMEM;
-+	if (!req_fback->buf) {
-+		ret = -ENOMEM;
-+		goto err_fback_ep;
-+	}
- 
- 	/*
- 	 * Configure the feedback endpoint's reported frequency.
-@@ -688,6 +698,8 @@ int u_audio_start_capture(struct g_audio *audio_dev)
- 
- 	return 0;
- 
-+err_fback_ep:
-+	free_ep_fback(prm, ep_fback);
- err_out_ep:
- 	set_active(prm, false);
- 	free_ep(prm, ep);
-@@ -722,6 +734,9 @@ int u_audio_start_playback(struct g_audio *audio_dev)
- 	unsigned int p_pktsize;
- 
- 	prm = &uac->p_prm;
-+	if (prm->ep_enabled)
-+		u_audio_stop_playback(audio_dev);
-+
- 	dev_dbg(dev, "start playback with rate %d\n", prm->srate);
- 	ep = audio_dev->in_ep;
- 	ret = config_ep_by_speed(gadget, &audio_dev->func, ep);
-@@ -754,18 +769,21 @@ int u_audio_start_playback(struct g_audio *audio_dev)
- 	req_len = p_pktsize;
- 	uac->p_residue_mil = 0;
- 
--	prm->ep_enabled = true;
- 	ret = usb_ep_enable(ep);
- 	if (ret < 0) {
- 		dev_err(dev, "usb_ep_enable failed for in_ep (%d)\n", ret);
- 		return ret;
- 	}
- 
-+	prm->ep_enabled = true;
-+
- 	for (i = 0; i < params->req_number; i++) {
- 		if (!prm->reqs[i]) {
- 			req = usb_ep_alloc_request(ep, GFP_ATOMIC);
--			if (req == NULL)
-+			if (!req) {
-+				free_ep(prm, ep);
- 				return -ENOMEM;
-+			}
- 
- 			prm->reqs[i] = req;
- 
-
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261218-usb-gadget-audio-fix-d4e24f3ce6dc
-
-Best regards,
---  
-Joshua Crofts <crofts@kernel.org>
+-- 
+2.43.0
 
